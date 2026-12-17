@@ -402,7 +402,8 @@ export function annotations(
     }
     for (const place of byPriority) {
       const { name } = place
-      const t = tags.get(name)!
+      // Authored buildings and shop entrances can have no named OSM point.
+      const t = tags.get(name) ?? {}
       const area = t.place === 'suburb' || name === 'Darwin Green'
       const green = t.leisure === 'park' || t.leisure === 'garden' || name === 'Coe Fen'
       const transit = t.railway === 'station'
