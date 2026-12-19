@@ -1,6 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { statSync } from 'node:fs'
 import { direction, surroundings } from '../../client/src/audio/places'
+import { nextTake, recordingBank, recordings } from '../../client/src/audio/recordings'
 import { durations, synthesise, type Effect } from '../../client/src/audio/synthesis'
 import { listenToStreet, reportStreetSound } from '../../client/src/three/life/sources'
 
@@ -55,4 +57,42 @@ test('mono effects have bounded total memory, non-silent samples and click-free 
     if (kind !== 'noise') assert.ok(pcm[0] === 0 && pcm.at(-1) === 0, kind)
   }
   assert.ok(bytes < 1.1 * 1024 ** 2)
+})
+
+test('field recordings are distinct, small and never repeat a take immediately', () => {
+  const files = Object.values(recordings)
+  assert.equal(new Set(files.map((f) => f.href)).size, 4)
+  for (const file of files) {
+    const { size } = statSync(file)
+    assert.ok(size > 0 && size < 128 * 1024, file.href)
+  }
+  let take = nextTake()
+  for (let i = 0; i < 100; i++) {
+    const next = nextTake(take)
+    assert.ok([0, 1, 2].includes(next))
+    assert.notEqual(next, take)
+    take = next
+  }
+})
+
+test('a location loads once on demand and failures only retry after a delay', async () => {
+  const requests: URL[] = []
+  const clip = { duration: 18 } as AudioBuffer
+  const read = recordingBank(async (url) => {
+    requests.push(url)
+    if (url === recordings.ducks) throw new Error('offline')
+    return clip
+  })
+  assert.equal(read('market', 0), undefined)
+  assert.equal(read('market', 1), undefined)
+  await Promise.resolve()
+  assert.equal(read('market', 2), clip)
+  assert.deepEqual(requests, [recordings.market])
+  assert.equal(read('ducks', 3), undefined)
+  await Promise.resolve()
+  assert.equal(read('ducks', 32), undefined)
+  assert.equal(requests.length, 2)
+  assert.equal(read('ducks', 33), undefined)
+  assert.equal(read('market', 34), clip)
+  assert.deepEqual(requests, [recordings.market, recordings.ducks, recordings.ducks])
 })

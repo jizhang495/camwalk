@@ -2,6 +2,7 @@ import type { Pose } from '@camwalk/shared'
 import type { Conditions } from '../three/life/conditions'
 import { listenToStreet, type StreetSource } from '../three/life/sources'
 import { direction, surroundings, type Focus } from './places'
+import { nextTake, recorded, type Recording } from './recordings'
 import { sampleRate, type Effect } from './synthesis'
 
 export type Listening = Conditions & { talking: boolean }
@@ -10,7 +11,7 @@ const ranges = { car: 40, bus: 44, cycle: 19, punt: 26 }
 type Moving = Focus & { speed: number; time: number }
 const silent: Moving = { level: 0, pan: 0, speed: 0, time: -Infinity }
 
-// The unmuted game keeps one bank (<1.1 MiB) across room changes. No
+// The unmuted game keeps one synthetic bank (<0.9 MiB) across room changes. No
 // microphone or remote audio is sampled. Worker failure leaves voice and
 // normal control sounds available, and the next unmute retries loading.
 let bank: Promise<Map<Effect, AudioBuffer>> | undefined
@@ -64,14 +65,15 @@ function mixStreet(
   master.gain.value = 0
   master.connect(ctx.destination)
   const active = new Set<AudioBufferSourceNode>()
-  type Anchor = 'market' | 'square' | 'parade' | 'mary' | 'trinity'
+  type Anchor = Recording | 'mary' | 'trinity'
+  type Clip = Effect | { buffer: AudioBuffer; take: number }
   const anchored = new Map<AudioBufferSourceNode, (now: number) => void>()
   let field: ReturnType<typeof surroundings>
-  function source(kind: Effect, pan: number, level: number) {
+  function source(kind: Clip, pan: number, level: number) {
     const play = ctx.createBufferSource(),
       position = ctx.createStereoPanner(),
       gain = ctx.createGain()
-    play.buffer = samples.get(kind)!
+    play.buffer = typeof kind === 'string' ? samples.get(kind)! : kind.buffer
     position.pan.value = pan
     gain.gain.value = level
     gain.connect(position).connect(master)
@@ -86,21 +88,31 @@ function mixStreet(
     }
     return { play, gain, position }
   }
-  function shot(kind: Effect, volume: number, where: number | Anchor, pitch = 1, delay = 0) {
-    const anchor = typeof where === 'number' ? undefined : field[where]
-    const level = volume * (anchor?.level ?? 1)
+  function strength(where: Anchor) {
+    const { night, rain } = conditions.current
+    const level = field[where].level
+    if (where === 'mary' || where === 'trinity') return level
+    if (where === 'ducks') return level * (night ? 0.55 : rain ? 0.8 : 1)
+    return level * (night ? 0.16 : rain ? 0.56 : 1)
+  }
+  function shot(kind: Clip, volume: number, where: number | Anchor, pitch = 1, delay = 0) {
+    const level = volume * (typeof where === 'number' ? 1 : strength(where))
     if (level < 0.0003 || active.size >= 24) return
     const { play, gain, position } = source(kind, typeof where === 'number' ? where : field[where].pan, level)
     // Long bell tails and voices stay at their source as the listener turns
     // or changes location, including delayed replies after a teleport.
     if (typeof where !== 'number')
       anchored.set(play, (now) => {
-        gain.gain.setTargetAtTime(volume * field[where].level, now, 0.1)
+        gain.gain.setTargetAtTime(volume * strength(where), now, 0.1)
         position.pan.setTargetAtTime(field[where].pan, now, 0.08)
       })
     play.connect(gain)
     play.playbackRate.value = pitch
-    play.start(ctx.currentTime + delay)
+    if (typeof kind === 'string') play.start(ctx.currentTime + delay)
+    else {
+      const duration = kind.buffer.duration / 3
+      play.start(ctx.currentTime, kind.take * duration, duration)
+    }
   }
   // One shared noise buffer. Filter and crossfade beds at control rate,
   // including their stereo image as the listener turns.
@@ -142,11 +154,34 @@ function mixStreet(
   })
   const nearby = (kind: StreetSource) => (ctx.currentTime - moving[kind].time < 0.32 ? moving[kind] : silent)
   let last: Pose | undefined
+  let wasNight = false,
+    wasRaining = false
   const start = ctx.currentTime
+  const next = { market: 0, parade: 0, square: 0, ducks: start + 2 }
+  const previous: Partial<Record<Recording, number>> = {}
+  function ambience(at: Recording, level: number, now: number) {
+    if (now < next[at] || strength(at) * level < 0.0003) return
+    const buffer = recorded(at, now)
+    if (!buffer) return
+    const take = nextTake(previous[at])
+    previous[at] = take
+    const pitch = random(0.97, 1.03)
+    shot({ buffer, take }, level * random(0.87, 1.08), at, pitch)
+    // Overlap the baked fades in busy places. Leave more room between
+    // passing groups on the Parade, and let the river go quiet between calls.
+    const night = conditions.current.night
+    const gap =
+      at === 'ducks'
+        ? random(12, 29) * (night ? 3 : 1)
+        : night
+          ? random(7, 18)
+          : at === 'parade'
+            ? random(-1, 1.4)
+            : random(-1.7, -1.1)
+    next[at] = now + buffer.duration / (3 * pitch) + gap
+  }
   let nextSplash = 0,
-    nextQuack = start + 2,
-    nextSong = start + random(1, 5),
-    nextVoice = 0
+    nextSong = start + random(1, 5)
   let nextBell = start + random(8, 19),
     nextBike = start + 2,
     nextPunt = 0
@@ -161,12 +196,15 @@ function mixStreet(
     }
     if (!gain) return
     const p = listener.current
-    if (!last || last.x !== p.x || last.z !== p.z || last.yaw !== p.yaw) {
-      field = surroundings(p)
+    const moved = !last || last.x !== p.x || last.z !== p.z || last.yaw !== p.yaw
+    if (moved) field = surroundings(p)
+    if (moved || night !== wasNight || rain !== wasRaining) {
       for (const follow of anchored.values()) follow(now)
+      wasNight = night
+      wasRaining = rain
     }
     last = p
-    const { water, leaves, traffic, market, square, parade, mary, trinity, ducks } = field
+    const { water, leaves, traffic, mary, trinity } = field
     const car = nearby('car'),
       bus = nearby('bus'),
       cycle = nearby('cycle'),
@@ -196,12 +234,10 @@ function mixStreet(
       shot('lap', punt.level * 0.12, punt.pan, 0.76)
       nextPunt = now + random(2.1, 3.9)
     }
-    if (ducks.level && now >= nextQuack) {
-      const pitch = random(0.82, 1.13)
-      shot('duck', 0.044 * ducks.level, ducks.pan, pitch)
-      if (Math.random() < 0.58) shot('duck', 0.03 * ducks.level, ducks.pan, pitch * 0.92, 0.27)
-      nextQuack = now + random(7, 21) * (night ? 3 : 1)
-    }
+    ambience('ducks', 0.065, now)
+    ambience('market', 0.081, now)
+    ambience('parade', 0.052, now)
+    ambience('square', 0.072, now)
     if (!night && leaves.level && now >= nextSong) {
       const pitch = random(0.67, 1.22)
       const level = leaves.level * (rain ? 0.008 : 0.017)
@@ -213,14 +249,6 @@ function mixStreet(
     if (cycle.level > 0.38 && cycle.speed > 1 && now >= nextBike) {
       shot('ring', 0.05 * cycle.level, cycle.pan, random(0.9, 1.1))
       nextBike = now + random(17, 42)
-    }
-    if (now >= nextVoice) {
-      const hub = market.level > square.level ? 'market' : 'square'
-      const crowd = field[hub].level > parade.level ? hub : 'parade'
-      if (field[crowd].level) {
-        shot('voices', night ? 0.018 : rain ? 0.062 : 0.112, crowd, random(0.81, 1.14))
-        nextVoice = now + random(1.15, 2.25) * (night ? 4 : 1)
-      }
     }
     // Condensed, illustrative clock calls. Trinity replies on a higher bell.
     if (!night && now >= nextBell && (mary.level || trinity.level)) {
