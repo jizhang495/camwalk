@@ -11,6 +11,7 @@ import { shopApproaches, shopFootprints, shopNodes } from './shopApproaches'
 import { andrewFronts, andrewNodes, andrewShops } from './stAndrews'
 import { sidneyFurniture } from '../three/SidneyPaving'
 import { streetObstacles } from '../three/fixtures'
+import { millApproach, millBerth } from '../three/life/millBerth'
 import { city, type Vec2 } from './index'
 import { isCentre, region } from './region'
 import { navigationGrid } from './navigationGrid'
@@ -673,6 +674,13 @@ export const viewpoints: Viewpoint[] = [
 // These entrances have a viewing direction without claiming an interior preview.
 export const arrivalViews: Viewpoint[] = [
   ...viewpoints,
+  {
+    name: 'Mill Lane self-hire punts',
+    pos: millApproach,
+    view: [millBerth.x, millBerth.z],
+    pitch: -0.32,
+    aliases: ['hire a punt', 'punt hire', 'self hire', 'self hire punt', 'Scudamore’s self hire'],
+  },
   crippsApproach,
   ...shopApproaches.filter((site) => !shopPreviews.has(site.name) && !blockNames.has(site.name)),
   ...regionalApproaches,

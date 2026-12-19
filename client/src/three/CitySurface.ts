@@ -2,6 +2,7 @@ import { allTrees } from '../geo/trees'
 import { xuFence } from '../geo/xuZhimo'
 import { parsonsGate, parsonsGateHeight } from '../geo/coreJunctions'
 import { bridgeSection } from './bridgeProfile'
+import { dock, millGate, millPoint } from './life/millBerth'
 import { rails, channels } from './causeway'
 import { sidneyFurniture } from './SidneyPaving'
 import { streetObstacles } from './fixtures'
@@ -20,7 +21,7 @@ import type { Kit } from './kit'
 
 export { bridgeSection, woodenRise } from './bridgeProfile'
 
-export const dock = { x: -131.8, z: 234.4, yaw: -0.65 }
+export { dock }
 export const fountain: Vec2 = [108.7, -152.44]
 export const marketFurniture: { pos: Vec2; r: number; h: number }[] = [
   { pos: [82.8, -131.92], r: 0.31, h: 1.38 },
@@ -318,8 +319,11 @@ export function collisionTrimesh() {
     const r = f.tags.name === 'Silver Street' ? 5.6 : roadWidth(f) * 0.5 + 0.52
     return { a, b, radiusSq: r ** 2, west: Math.min(a[0], b[0]) - r, east: Math.max(a[0], b[0]) + r }
   })
+  const { u, halfWidth, ramp, height, edge } = millGate
+  const [gateX, gateZ] = millPoint(u, 0.32) // mapped bank of r1943297
   function opening(x: number, z: number) {
     if (Math.abs(x - dock.x) < 3.25 && Math.hypot(x - dock.x, z - dock.z) < 3.25) return true
+    if (Math.abs(x - gateX) < halfWidth && (x - gateX) ** 2 + (z - gateZ) ** 2 < halfWidth ** 2) return true
     if (regionalCrossing(x, z, 0.84)) return true
     for (const span of spans)
       if (x >= span.west && x <= span.east && nearest(x, z, span.a, span.b) < span.radiusSq) return true
@@ -339,6 +343,14 @@ export function collisionTrimesh() {
       wall(from, b, 1.5)
     }
   }
+  // Mill Lane's short ramp and pontoon. The outer edge keeps pedestrians
+  // clear of the water even when the hire boat has left the berth.
+  const left = (v: number) => millPoint(u - halfWidth, v)
+  const right = (v: number) => millPoint(u + halfWidth, v)
+  quad(left(ramp), right(ramp), right(0), left(0), 0, height)
+  quad(left(0), right(0), right(edge), left(edge), height, height)
+  for (const side of [left, right]) wall(side(ramp), side(edge), 1.6)
+  wall(left(edge), right(edge), 1.6)
   function barrier(x: number, z: number, r: number, h: number) {
     loop(
       Array.from(

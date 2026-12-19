@@ -14,7 +14,8 @@ import type { Kit } from './kit'
 import { present, dispose } from './Characters'
 import { target } from './layout'
 import { punt } from './Bridges'
-import { chairs, cafe, dock } from './CitySurface'
+import { chairs, cafe } from './CitySurface'
+import { anchorPunts, dock } from './life/millBerth'
 
 export const marketTargets = chairs.map((seat) => ({
   ...target('seat', 'Sit at the café', seat.x, 0.62, seat.z, 0.82, 1.24, 0.82, 3.5),
@@ -88,14 +89,6 @@ const bikeRacks = [
   [132, -152, 0.11],
   [-125, 215, 0.86],
 ]
-const punts: [number, number, number, string][] = [
-  [-162.92, 215.4, -0.98, '#893e34'],
-  [-157.6, 223.5, -0.98, '#2b5555'],
-  [-150.93, 213.68, -0.96, '#743439'],
-  [-132.14, 237.49, -0.65, '#2e4a5b'],
-  [-126.57, 242.94, -0.65, '#8e413c'],
-  [-127.81, 244.55, -0.65, '#646f4f'],
-]
 
 function MooredPunt({ data: [x, z, angle, color] }: { data: [number, number, number, string] }) {
   const body = useRef<RapierRigidBody>(null)
@@ -140,7 +133,7 @@ export function MarketLife() {
           <CuboidCollider key={side} position={[side * 2.62, 0.68, 0.49]} args={[0.06, 0.68, 1.22]} />
         ))}
       </RigidBody>
-      {punts.map((data) => (
+      {anchorPunts.map((data) => (
         <MooredPunt key={data[0]} data={data} />
       ))}
       {bikeRacks.map(([x, z, yaw]) => (

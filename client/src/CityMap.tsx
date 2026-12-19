@@ -32,6 +32,7 @@ import {
   Plus,
   Sailboat,
   Search,
+  ShipWheel,
   ShoppingBasket,
   Square,
   University,
@@ -99,6 +100,7 @@ const places: Place[] = [
   { name: 'Market Square', pos: destinations.market, Icon: ShoppingBasket, color: gold },
   { name: 'King’s College Chapel', pos: destinations.chapel, Icon: Church, color: gold },
   { name: 'Scudamore’s Mill Lane Punting Station', pos: destinations.dock, Icon: Sailboat, color: blue },
+  { ...resolveWaypoint('hire a punt')!, Icon: ShipWheel, color: mint },
   { name: 'King’s College Bridge', pos: destinations.bridge, Icon: Waves, color: blue },
   { name: 'The Eagle', pos: resolveWaypoint('The Eagle')!.pos, Icon: Beer, color: mint },
   {
@@ -346,7 +348,7 @@ function symbolPositions(v: View, me: Pose, team: Vec2[], selected?: string) {
   return places.map(({ pos, name }, index) => {
     const [x, y] = mapPoint(v, pos)
     // Keep the central marker and any selected stop at district scale.
-    // Fanning nine icons out over the neighbouring districts hides them.
+    // Fanning icons out over the neighbouring districts hides them.
     if (v.scale < 0.44 && name !== 'Market Square' && name !== selected)
       return { x, y, left: x, top: y, visible: false }
     let best: Vec2 = [x, y]

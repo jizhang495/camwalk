@@ -36,6 +36,7 @@ import { collegeGeometry } from '../../client/src/three/Pembroke'
 import { gate, collegeYaw } from '../../client/src/three/pembrokePlan'
 import { pedestrian, radius, halfHeight, standingEyeHeight } from '../../client/src/three/motor'
 import { safeLanding, followRoute } from '../../client/src/three/navigation'
+import { millBerth, millGate } from '../../client/src/three/life/millBerth'
 import { nearbyStreet, occupies, streetClear } from '../../client/src/three/streetPlan'
 import { walks } from '../../client/src/three/coveredWalks'
 import sample from '../../tools/streets/sample.json'
@@ -493,7 +494,7 @@ function assertGuidedWalk(start: Vec2, end: Vec2, speed: number, label: string) 
     if (typeof move === 'string') {
       assert.equal(move, 'arrived', label + ' at ' + JSON.stringify(p))
       assert.ok(distance([p.x, p.z], end) < 1.5, label)
-      break
+      return p
     }
     assert.ok(Math.hypot(move.x, move.z) <= speed + 0.001)
     motor.move(player, capsule, p, move.x, move.z, false)
@@ -501,6 +502,32 @@ function assertGuidedWalk(start: Vec2, end: Vec2, speed: number, label: string) 
     assert.ok(p.y >= -0.032 && p.y < 1.9)
   }
 }
+test('Walk from the Mill Lane kiosk to the self-hire punt, up the ramp and back onto the path', () => {
+  const berth = resolveWaypoint('Walk me to hire a punt')!
+  assert.deepEqual(searchWaypoints('self hire')[0], berth)
+  assert.deepEqual(resolveWaypoint('punts')?.pos, destinations.dock)
+  const landing = safeLanding(world, R, player, berth.pos)!
+  assert.ok(!landing.snapped && Math.abs(landing.yaw! - millBerth.yaw) < 0.001)
+  const p = assertGuidedWalk(destinations.dock, berth.pos, 4, berth.name)
+  const s = Math.sin(millBerth.yaw),
+    c = Math.cos(millBerth.yaw)
+  function pace(forward: number, sideways = 0) {
+    motor.move(player, capsule, p, sideways * c - forward * s, -sideways * s - forward * c, false)
+    world.step()
+  }
+  const aft = () => (p.x - millBerth.x) * s + (p.z - millBerth.z) * c
+  const across = () => (p.x - millBerth.x) * c - (p.z - millBerth.z) * s
+  // Even with the punt absent the pontoon remains safe to stand on.
+  for (let i = 0; i < 80; i++) pace(4)
+  assert.ok(Math.abs(p.y - millGate.height) < 0.02)
+  assert.ok(aft() > 3.7 && aft() < 4.25 && Math.abs(across()) < 0.2)
+  for (const direction of [1, -1]) {
+    for (let i = 0; i < 30; i++) pace(0, 4 * direction)
+    assert.ok(across() * direction > 0.4 && Math.abs(across()) < 0.6)
+  }
+  for (let i = 0; i < 50; i++) pace(-4)
+  assert.ok(distance([p.x, p.z], berth.pos) < 0.7 && Math.abs(p.y) < 0.03)
+})
 test('Central shop addresses, mapped POIs and frontage pins share a walkable stop facing the right building', () => {
   for (const { id, node, name, address, pos, view, aliases } of shopApproaches) {
     const building = city.buildings.find((b) => b.id === id)!
