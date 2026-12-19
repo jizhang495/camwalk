@@ -4,7 +4,7 @@ import { centrePiers, riverFacing } from './blocks/w27411570'
 import { serviceGate, serviceYaw, gateSpan } from './blocks/dokettGate'
 import { sections, type Row } from './MarketLanes'
 import { benetPost } from './Wayfinding'
-import { bridgeSection } from './bridgeProfile'
+import { anchorSteps, bridgeSection, deckSteps } from './bridgeProfile'
 import type { Kit } from './kit'
 import { bicycle } from './furniture'
 import { punt } from './punt'
@@ -223,6 +223,8 @@ export const southWays = new Set([
   'w225253275',
   'w225253276',
   'w148215553', // Kings Lane
+  'w1221429603', // Both bridge footways follow the raised Silver Street deck.
+  'w1488651185',
 ])
 
 function panel(k: Kit, a: V, b: V, c: V, d: V, mat: string, u: number, v: number, w: number, h: number) {
@@ -715,16 +717,17 @@ const silverSeats = [0.198, 0.402],
 function silverBridge(k: Kit) {
   const f = silverCrossing
   if (!f) return
-  const { point, height, w, angle } = bridgeSection(f)
+  const { point, height, w, angle, approach } = bridgeSection(f)
   const span = length(f.points[0], f.points.at(-1)!)
   const centre = 0.53,
     half = 2.718
   const pale = 'portland:#e6dece',
     worn = 'stone:#bfb6a5',
     cement = 'portland:#d8cdbb'
-  for (let i = 0; i < 20; i++) {
-    const t = i / 20,
-      u = (i + 1) / 20
+  for (let i = -approach; i < deckSteps + approach; i++) {
+    const t = i / deckSteps,
+      u = (i + 1) / deckSteps
+    const ramp = t < 0 || u > 1
     function at(progress: number, v: number, dy: number): V {
       const [x, z] = point(progress, v)
       return [x, height(progress) + dy, z]
@@ -754,6 +757,7 @@ function silverBridge(k: Kit) {
       if (i < 6 || i >= 17)
         for (const inset of [0.27, 0.383])
           band(x - inset * s, x - (inset + 0.042) * s, 0.012, 'marking:#d7b660')
+      if (ramp) continue
       const [px, pz] = point(t, s * w),
         y = height(t),
         rise = height(u) - y,
@@ -782,6 +786,7 @@ function silverBridge(k: Kit) {
         }
       })
     }
+    if (ramp) continue
     const zag = (t: number) => Math.abs(((t * 4) % 1) - 0.5) * 2
     // Split paint at both the slope stations and the turning points.
     const points = i % 5 === 2 ? [t, t + 0.025, u] : [t, u]
@@ -849,6 +854,22 @@ function silverBridge(k: Kit) {
   }
   const [x, z] = point(cartStation, -w + cartInset)
   k.at(x, height(cartStation) + 0.047, z, angle, silverCart.bind(null, k))
+
+  const { side, rise, run } = anchorSteps
+  const [sx, sz] = side(0, 0)
+  const stairHalf = length(side(-1, 0), side(0, 0))
+  k.at(sx, 0, sz, angle, () => {
+    for (let i = 0; i < 6; i++) {
+      const y = rise * (1 - i / 6)
+      k.box(0, y / 2, -(run * (i + 0.5)) / 6, 2 * stairHalf, y, run / 6, worn)
+      k.box(0, y - 0.018, -(run * (i + 1)) / 6, 2 * stairHalf, 0.043, 0.051, pale)
+    }
+    for (const s of [-stairHalf, stairHalf]) {
+      const rail = 'metal:#363733'
+      for (const t of [0, 0.5, 1]) k.rod(s, 0, -run * t, s, 0.95 + rise * (1 - t), -run * t, 0.038, rail)
+      k.rod(s, 0.95 + rise, 0, s, 0.95, -run, 0.039, rail)
+    }
+  })
 }
 
 function silverCart(k: Kit) {

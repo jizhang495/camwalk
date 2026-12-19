@@ -194,8 +194,10 @@ export function spawn(zone: Zone, slot: number, stop: CityStop = 'parade'): Pose
   if (zone === 'river') {
     // Both visitors arrive on the Silver Street approach, clear of The Anchor.
     const x = -134.5 + slot * 1.5,
-      z = 229.75
-    return { x, z, y: 0, yaw: Math.atan2(x + 131.8, z - 234.4), pitch: -0.16, seated: false }
+      z = 229.75,
+      // Sole heights on the sloping pavement, checked against the deck in reconstruction.test.
+      y = slot === 0 ? 1.47 : slot === 1 ? 1.17 : 0
+    return { x, z, y, yaw: Math.atan2(x + 131.8, z - 234.4), pitch: -0.16, seated: false }
   }
   if (zone === 'market') stop = 'square'
   const { x, z, yaw, pitch } = cityStops[stop]

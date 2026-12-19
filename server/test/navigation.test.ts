@@ -36,6 +36,7 @@ import { collegeGeometry } from '../../client/src/three/Pembroke'
 import { gate, collegeYaw } from '../../client/src/three/pembrokePlan'
 import { pedestrian, radius, halfHeight, standingEyeHeight } from '../../client/src/three/motor'
 import { safeLanding, followRoute } from '../../client/src/three/navigation'
+import { bridgeSection, raised, camDeckHeight } from '../../client/src/three/bridgeProfile'
 import { millBerth, millGate } from '../../client/src/three/life/millBerth'
 import { nearbyStreet, occupies, streetClear } from '../../client/src/three/streetPlan'
 import { walks } from '../../client/src/three/coveredWalks'
@@ -127,7 +128,12 @@ test('Teleport preserves open pins, finds bridge elevation and redirects blocked
   const pin: Vec2 = [5.723, -25.733]
   const { p, snapped } = land(pin)
   assert.ok(!snapped && distance([p.x, p.z], pin) < 0.01)
-  assert.ok(land(destinations.bridge).p.y > 1.4)
+  assert.ok(land(destinations.bridge).p.y > 3)
+  for (const f of city.bridges.filter(raised)) {
+    const { point, height } = bridgeSection(f)
+    const { p } = land(point(0.5, 0))
+    assert.ok(Math.abs(p.y - height(0.5)) < 0.05, f.id)
+  }
   for (const point of [fountain, [13, -9], [-158, 220], cityBoundary[0]] as Vec2[]) {
     assert.ok(land(point).snapped, 'Expected a blocked location at ' + point)
   }
@@ -499,7 +505,7 @@ function assertGuidedWalk(start: Vec2, end: Vec2, speed: number, label: string) 
     assert.ok(Math.hypot(move.x, move.z) <= speed + 0.001)
     motor.move(player, capsule, p, move.x, move.z, false)
     world.step()
-    assert.ok(p.y >= -0.032 && p.y < 1.9)
+    assert.ok(p.y >= -0.032 && (p.y < 1.9 || p.y < (camDeckHeight(p.x, p.z) ?? 0) + 0.2))
   }
 }
 test('Walk from the Mill Lane kiosk to the self-hire punt, up the ramp and back onto the path', () => {
