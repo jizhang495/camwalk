@@ -20,9 +20,11 @@ import {
 import { axisHeight, halfHeight, radius, pedestrian, standingEyeHeight } from './motor'
 import { followRoute, safeLanding, type Travel } from './navigation'
 import { focusLens, wheelZoom } from './zoom'
-import { millApproach, millBerth } from './life/millBerth'
+import { hireApproaches } from '../geo/walkingRoute'
+import { passengerEyeHeight } from './Characters'
+import type { HireFleetState } from './life/hireFleet'
 import { cameraArm } from './cameraArm'
-import { puntMode, togglePunt, updatePunt, type PuntMode, type VisitingPunts } from './life/selfHire'
+import { puntMode, togglePunt, updatePunt, type PuntMode } from './life/selfHire'
 
 export type Pad = {
   x: number
@@ -46,7 +48,7 @@ export type PilotProps = {
   toggle: () => void
   interact: (p: Place) => void
   show: (p?: Place) => void
-  visitors: VisitingPunts
+  fleet: HireFleetState
   onDeck: (mode: PuntMode) => void
   sensitivity: number
   onZoom: (zoom: number) => void
@@ -59,6 +61,7 @@ export function samplePose({ x, y, z, yaw, pitch, bodyYaw = yaw, seated, punt }:
 }
 
 const stand = makeTarget('seat', 'Stand up', 0, 0, 0, 1, 1, 1)
+const sit = makeTarget('seat', 'Sit down', 0, 0, 0, 1, 1, 1)
 const take = makeTarget('punting', 'Take control', 0, 0, 0, 1, 1, 1)
 const release = makeTarget('punting', 'Release control', 0, 0, 0, 1, 1, 1)
 const tieUp = makeTarget('punting', 'Moor & release', 0, 0, 0, 1, 1, 1)
@@ -248,7 +251,7 @@ export function Pilot(props: PilotProps) {
       if (current.current.travel) cancel.current = true
       pose.current = samplePose(position)
       motor.current?.reset()
-      body.current?.setEnabled(true)
+      body.current?.setEnabled(!position.punt && !position.seated)
       body.current?.setTranslation({ x: position.x, y: position.y + axisHeight, z: position.z }, true)
       beforeSeat.current = undefined
       previous.current = samplePose(position)
@@ -285,6 +288,7 @@ export function Pilot(props: PilotProps) {
     }
   }, [camera, gl, pose, socket, pad])
 
+  useFrame((_, dt) => props.fleet.step(dt), -3)
   useBeforePhysicsStep(() => {
     const player = body.current,
       capsule = collider.current,
@@ -362,7 +366,7 @@ export function Pilot(props: PilotProps) {
           return
         }
         if (p.punt) {
-          finish('Step ashore at Mill Lane or teleport to a pin.')
+          finish('Step ashore at your berth or teleport to a pin.')
           return
         }
         if (p.seated) {
@@ -391,9 +395,10 @@ export function Pilot(props: PilotProps) {
           if (Math.hypot(p.x - leader.pose.x, p.z - leader.pose.z) > 3)
             finish('No closer walking route to ' + label + '.')
         } else if (motion === 'arrived') {
-          if (Math.hypot(point[0] - millApproach[0], point[1] - millApproach[1]) < 0.01) {
-            p.yaw = p.bodyYaw = Math.atan2(p.x - millBerth.x, p.z - millBerth.z)
-            p.pitch = -0.32
+          const site = hireApproaches.find(({ pos }) => Math.hypot(point[0] - pos[0], point[1] - pos[1]) < 0.01)
+          if (site) {
+            p.yaw = p.bodyYaw = Math.atan2(p.x - site.view[0], p.z - site.view[1])
+            p.pitch = site.pitch
           }
           finish(arrivalMessage([p.x, p.z], point, label))
         } else if (motion === 'unreachable') finish('No walking route found. Try another pin.')
@@ -404,9 +409,9 @@ export function Pilot(props: PilotProps) {
         }
       }
     }
-    if (p.seated) return
+    if (p.seated && !p.punt) return
     if (p.punt || !guide.current) {
-      const state = updatePunt(p, dx, dz, f, s, world.timestep, current.current.visitors)
+      const state = updatePunt(p, dx, dz, f, s, world.timestep, current.current.fleet)
       if (state) {
         if (state === 'boarded') {
           player.setEnabled(false)
@@ -437,11 +442,12 @@ export function Pilot(props: PilotProps) {
         pad.current.z ||
         ['KeyW', 'KeyA', 'KeyS', 'KeyD'].some((c) => k.has(c)))
     ) {
-      Object.assign(p, beforeSeat.current, { seated: false })
-      beforeSeat.current = undefined
-      body.current?.setEnabled(true)
-      body.current?.setTranslation({ x: p.x, y: p.y + axisHeight, z: p.z }, true)
-      motor.current?.reset()
+      if (p.punt) togglePunt(p, props.fleet)
+      else {
+        Object.assign(p, beforeSeat.current, { seated: false })
+        beforeSeat.current = undefined
+        if (body.current) motor.current?.place(body.current, p)
+      }
       trigger.current = pad.current.jump = pad.current.use = false
     }
     p.yaw = Math.atan2(Math.sin(p.yaw), Math.cos(p.yaw))
@@ -456,6 +462,8 @@ export function Pilot(props: PilotProps) {
         p.yaw !== old.yaw ||
         p.bodyYaw !== old.bodyYaw ||
         p.pitch !== old.pitch ||
+        p.punt?.id !== old.punt?.id ||
+        p.punt?.seat !== old.punt?.seat ||
         p.punt?.control !== old.punt?.control ||
         p.punt?.phase !== old.punt?.phase ||
         p.punt?.steer !== old.punt?.steer ||
@@ -478,7 +486,7 @@ export function Pilot(props: PilotProps) {
     const blend = MathUtils.damp(third.current, destination, 9, dt)
     third.current = Math.abs(blend - destination) < 0.0001 ? destination : blend
     const low = p.punt?.low ?? 0
-    const height = p.seated ? 1.3 : standingEyeHeight - 0.54 * low
+    const height = p.seated ? (p.punt ? passengerEyeHeight : 1.3) : standingEyeHeight - 0.54 * low
     eye.set(p.x, p.y + height, p.z)
     camera.rotation.set(p.pitch, p.yaw, 0, 'YXZ')
     camera.getWorldDirection(forward)
@@ -490,7 +498,7 @@ export function Pilot(props: PilotProps) {
       // Leave space to see both the stroke and the bow. Bring the camera
       // down with the punter before the pole passes under an arch.
       shoulder.addScaledVector(forward, -1.5 * third.current)
-      shoulder.y += (0.08 - 1.13 * low) * third.current
+      shoulder.y += ((p.seated ? 0.8 : 0.08) - 1.13 * low) * third.current
     }
     // Sweep the complete camera arm, including the shoulder offset, against
     // the same colliders that block the capsule. Ignore the player's body.
@@ -517,7 +525,7 @@ export function Pilot(props: PilotProps) {
     aim.set(camera.position, forward)
     let best: Place | undefined
     let range = Infinity
-    const mode = puntMode(p)
+    const mode = puntMode(p, props.fleet)
     if (mode !== deck.current) {
       deck.current = mode
       props.onDeck(mode)
@@ -525,6 +533,7 @@ export function Pilot(props: PilotProps) {
     if (mode === 'till' || mode === 'berth') best = take
     else if (mode === 'helm') best = release
     else if (mode === 'moor') best = tieUp
+    else if (mode === 'sit') best = sit
     if (!mode)
       for (const place of interactions) {
         const id = place.action
@@ -554,7 +563,7 @@ export function Pilot(props: PilotProps) {
       props.show(best)
     }
     if (!paused && (trigger.current || pad.current.use) && best) {
-      if (p.punt) togglePunt(p)
+      if (p.punt) togglePunt(p, props.fleet)
       else if (best.seat) {
         beforeSeat.current = { x: p.x, y: p.y, z: p.z, bodyYaw: p.bodyYaw }
         body.current?.setEnabled(false)

@@ -1,4 +1,4 @@
-import { useRef, useEffect, useLayoutEffect, useState, type MutableRefObject } from 'react'
+import { useRef, useMemo, useEffect, useLayoutEffect, useState, type MutableRefObject } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { MathUtils } from 'three'
 import { PlayScene } from './three/PlayScene'
@@ -13,8 +13,8 @@ import { Avatar, type Effects } from './three/Characters'
 import type { Travel } from './three/navigation'
 import { Pilot, samplePose, type Pad } from './three/Pilot'
 import type { Place } from './three/layout'
-import { HirePunt } from './three/life/HirePunt'
-import type { PuntMode, VisitingPunts } from './three/life/selfHire'
+import { hireFleet, rideVisitor, type HireFleetState } from './three/life/hireFleet'
+import type { PuntMode } from './three/life/selfHire'
 
 type WorldProps = {
   travel: Travel | null
@@ -49,9 +49,9 @@ function Visitor({
   third,
   hudHidden,
   speaking,
-  visitors,
+  fleet,
 }: {
-  visitors: VisitingPunts
+  fleet: HireFleetState
   hudHidden: boolean
   speaking: boolean
   player: Player
@@ -62,24 +62,12 @@ function Visitor({
   const remote = useRef(samplePose(player)),
     target = useRef<Pose>(player)
   const ages = useRef<Effects>(noEffects())
-  const [aboard, setAboard] = useState(!!player.punt)
   useEffect(() => {
     target.current = player
-    setAboard(!!player.punt)
   }, [player])
   useEffect(() => {
-    if (pose || !aboard) return
-    visitors.add(remote)
-    return () => {
-      visitors.delete(remote)
-    }
-  }, [pose, aboard, visitors])
-  useEffect(() => {
     const moved = (id: string, p: Pose) => {
-      if (player.id === id) {
-        if (!!p.punt !== !!target.current.punt) setAboard(!!p.punt)
-        target.current = p
-      }
+      if (player.id === id) target.current = p
     }
     const effect = (id: string, kind: keyof Effects) => {
       if (player.id === id) {
@@ -105,40 +93,27 @@ function Visitor({
     const p = remote.current,
       to = target.current
     const blend = Math.hypot(p.x - to.x, p.z - to.z) > 5 ? 1 : 1 - Math.exp(-15 * dt)
+    if (to.punt) {
+      rideVisitor(p, to, fleet.hulls[to.punt.id], blend)
+      return
+    }
+    p.punt = undefined
     for (const key of ['x', 'y', 'z', 'pitch'] as const) p[key] = MathUtils.lerp(p[key], to[key], blend)
     const d = to.yaw - p.yaw
     p.yaw += Math.atan2(Math.sin(d), Math.cos(d)) * blend
     p.bodyYaw = to.bodyYaw ?? to.yaw
     p.seated = to.seated
-    const b = p.punt,
-      goal = to.punt
-    if (!goal) p.punt = undefined
-    else if (!b || goal.control !== b.control) p.punt = { ...goal }
-    else {
-      for (const key of ['x', 'z', 'speed', 'steer', 'low'] as const)
-        b[key] = MathUtils.lerp(b[key], goal[key], blend)
-      const turn = goal.yaw - b.yaw
-      b.yaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * blend
-      const reset = b.drive !== goal.drive || goal.phase < b.phase
-      b.drive = goal.drive
-      b.phase = MathUtils.lerp(b.phase, goal.phase, reset ? 1 : blend)
-      b.stroke = MathUtils.lerp(b.stroke, goal.stroke, reset ? 1 : blend)
-      if (b.control) p.bodyYaw = b.yaw
-    }
-  }, -2)
+  }, -1.5)
   return (
-    <>
-      {(pose || aboard) && <HirePunt pose={pose ?? remote} visitors={pose ? visitors : undefined} />}
-      <Avatar
-        player={player}
-        pose={pose ?? remote}
-        local={!!pose}
-        third={third}
-        ages={ages}
-        hudHidden={hudHidden}
-        speaking={speaking}
-      />
-    </>
+    <Avatar
+      player={player}
+      pose={pose ?? remote}
+      local={!!pose}
+      third={third}
+      ages={ages}
+      hudHidden={hudHidden}
+      speaking={speaking}
+    />
   )
 }
 
@@ -173,7 +148,16 @@ export function World({
   const [zoom, setZoom] = useState(1)
   const [target, show] = useState<Place>()
   const [deck, onDeck] = useState<PuntMode>()
-  const visitors = useRef<VisitingPunts>(new Set()).current
+  const fleet = useMemo(() => hireFleet(me.id), [me.id])
+  useEffect(() => {
+    socket.on('fleet', fleet.sync)
+    socket.on('moved', fleet.moved)
+    socket.emit('fleet')
+    return () => {
+      socket.off('fleet', fleet.sync)
+      socket.off('moved', fleet.moved)
+    }
+  }, [socket, fleet])
   const pad = useRef<Pad>({ x: 0, z: 0, jump: false, use: false, paused })
   // The HUD and the Three canvas commit separately. Resume input as the
   // dialog leaves the DOM, even if the canvas is still drawing its last frame.
@@ -196,13 +180,13 @@ export function World({
   }
   return (
     <div className="world">
-      <PlayScene canvas={canvas} night={night} rain={rain} suspended={!!room.lobby}>
+      <PlayScene canvas={canvas} hulls={fleet.hulls} night={night} rain={rain} suspended={!!room.lobby}>
         <StreetDetail />
         <DroppedItems socket={socket} />
         <Pilot
           {...{ travel, finishTravel }}
           walkingSpeed={preferences.walkingSpeed}
-          visitors={visitors}
+          fleet={fleet}
           onDeck={onDeck}
           centred={preferences.centred}
           notify={notify}
@@ -214,7 +198,7 @@ export function World({
           <Visitor
             key={p.id}
             player={p}
-            visitors={visitors}
+            fleet={fleet}
             socket={socket}
             third={third}
             hudHidden={hudHidden}
@@ -267,14 +251,20 @@ export function World({
                     <span>W to push off · S to reverse · A / D to steer</span>
                     <span>Stick up / down to pole · Left / right to steer</span>
                   </>
+                ) : deck === 'seated' ? (
+                  'Stand up to walk on deck'
+                ) : deck === 'sit' ? (
+                  'Choose a side to take a seat'
+                ) : deck === 'riding' ? (
+                  'Walk to the cushions to sit down'
                 ) : deck === 'berth' ? (
                   'Walk back to step ashore'
                 ) : deck === 'bow' ? (
                   'Step ashore at the bow · Steer from the stern'
                 ) : deck === 'till' ? (
-                  'Return to Mill Lane to step ashore'
+                  'Return to your berth to step ashore'
                 ) : (
-                  'Walk to the striped rear deck to take control'
+                  'Walk to the rear deck to take control'
                 )}
               </div>
             ) : (

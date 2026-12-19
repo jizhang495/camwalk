@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { Pose } from '@camwalk/shared'
+import { area, hireBerths, puntSeat, type Pose } from '@camwalk/shared'
 import { millBerth, millGate } from '../../client/src/three/life/millBerth'
-import { berthBusy, puntMode, togglePunt, updatePunt } from '../../client/src/three/life/selfHire'
+import { hireFleet, rideVisitor } from '../../client/src/three/life/hireFleet'
+import { puntMode, togglePunt, updatePunt } from '../../client/src/three/life/selfHire'
 
 const { x, z, yaw } = millBerth
 const s = Math.sin(yaw),
@@ -35,12 +36,12 @@ test('Only a walker entering through the open gate can board. The pole is on the
   const p = atGate()
   move(p, 1, -1)
   assert.equal(puntMode(p), undefined)
-  move(p, 90, 1)
+  move(p, 128, 1)
   assert.equal(puntMode(p), 'deck')
   assert.equal(p.y, 0.115)
   togglePunt(p)
   assert.equal(p.punt?.control, false)
-  move(p, 50, -1)
+  move(p, 88, -1)
   assert.equal(puntMode(p), 'berth')
   move(p, 50, -1)
   assert.equal(p.punt, undefined)
@@ -95,15 +96,116 @@ test('Steering follows the hull while looking around, releasing the pole keeps f
   assert.equal(p.yaw, b.yaw)
 })
 
-test('A second walker waits for the previous hire to clear the landing', () => {
-  const first = board(),
-    next = atGate()
-  const visitors = new Set([{ current: first }])
-  const step = () => updatePunt(next, -2 * s, -2 * c, 1, 0, 1 / 60, visitors)
-  assert.ok(berthBusy(visitors))
-  assert.equal(step(), undefined)
-  assert.equal(next.punt, undefined)
-  move(first, 360, 1)
-  assert.equal(berthBusy(visitors), false)
-  assert.equal(step(), 'boarded')
+test('One shared hull carries a seated passenger who can take over after release', () => {
+  const fleet = hireFleet('second')
+  const helm = board()
+  const state = fleet.hulls[0]
+  fleet.sync([{ ...state, driver: 'first', riders: ['first'] }])
+  const p = atGate()
+  const walk = (steps: number, f = 0) => {
+    for (let i = 0; i < steps; i++) updatePunt(p, -4 * f * s, -4 * f * c, f, 0, 1 / 60, fleet)
+  }
+  walk(40, 1)
+  assert.equal(puntMode(p, fleet), 'riding')
+  togglePunt(p, fleet)
+  assert.equal(p.punt?.control, false)
+  walk(48, 1)
+  assert.equal(puntMode(p, fleet), 'sit')
+  state.seats = ['first', null, null, null]
+  togglePunt(p, fleet)
+  assert.ok(p.seated)
+  assert.equal(p.punt?.seat, 1)
+  const seat = puntSeat(1)
+  move(helm, 358, 1)
+  move(helm, 60, 1, 1)
+  fleet.moved('first', helm)
+  fleet.step(1)
+  walk(1)
+  assert.equal(state.x, helm.punt!.x)
+  assert.ok(Math.abs(p.x - state.x - seat.x * Math.cos(state.yaw) - seat.z * Math.sin(state.yaw)) < 0.001)
+  assert.ok(Math.abs(p.z - state.z + seat.x * Math.sin(state.yaw) - seat.z * Math.cos(state.yaw)) < 0.001)
+  assert.ok(Math.abs(p.yaw - state.yaw) < 0.001)
+  assert.equal(p.seated, true)
+  // A passenger can still move out of a seat after the other player leaves.
+  fleet.sync([{ ...state, driver: undefined, seats: [null, 'second'], riders: ['second'], speed: 0 }])
+  togglePunt(p, fleet)
+  assert.equal(p.seated, false)
+  for (let i = 0; i < 50; i++) updatePunt(p, 2 * Math.sin(p.yaw), 2 * Math.cos(p.yaw), -1, 0, 1 / 60, fleet)
+  assert.equal(puntMode(p, fleet), 'till')
+  togglePunt(p, fleet)
+  assert.equal(p.punt?.control, true)
+  assert.equal(p.punt?.id, 0)
+})
+
+test('Every parked punt can be boarded, seated, steered and vacated at its own mooring', () => {
+  const fleet = hireFleet('local')
+  for (const [id, boat] of hireBerths.entries()) {
+    const { x, z, yaw, height } = boat
+    const s = Math.sin(yaw),
+      c = Math.cos(yaw)
+    const p: Pose = { x: x + 4.1 * s, z: z + 4.1 * c, y: height, yaw, pitch: 0 }
+    assert.equal(area(x, z), 'river')
+    assert.equal(area(p.x, p.z), 'river')
+    const walk = (n: number, f: number) => {
+      for (let i = 0; i < n; i++) updatePunt(p, -3 * s * f, -3 * c * f, f, 0, 1 / 60, fleet)
+    }
+    walk(88, 1)
+    assert.equal(p.punt?.id, id)
+    const hull = fleet.hulls[id]
+    hull.seats = [null, null, null, null]
+    for (const expected of [0, 1, 2, 3]) {
+      if (expected === 2) walk(100, 1)
+      assert.equal(puntMode(p, fleet), 'sit')
+      togglePunt(p, fleet)
+      assert.equal(p.punt!.seat! < 2, expected < 2)
+      const i: number = p.punt!.seat!
+      assert.equal(hull.seats[i], null)
+      hull.seats[i] = 'visitor'
+      togglePunt(p, fleet)
+    }
+    walk(150, -1)
+    assert.equal(puntMode(p, fleet), 'berth')
+    togglePunt(p, fleet)
+    assert.equal(p.punt?.control, true)
+    togglePunt(p, fleet)
+    walk(46, -1)
+    assert.equal(p.punt, undefined)
+    assert.ok(Math.abs(p.y - height) < 0.001)
+  }
+})
+
+test('A walker can reach a stray punt across touching ends once both boats stop', () => {
+  const fleet = hireFleet('rescuer')
+  const p = board()
+  Object.assign(p.punt!, { x: -230, z: 0, yaw: 0 })
+  togglePunt(p, fleet)
+  const stray = fleet.hulls[1]
+  Object.assign(stray, { x: -230, z: -8.7, yaw: 0 })
+  const onward = () => updatePunt(p, 0, -3, 1, 0, 1 / 60, fleet)
+  for (let i = 0; i < 215; i++) onward()
+  assert.equal(p.punt!.id, 0)
+  Object.assign(stray, { z: -7.5, speed: 1 })
+  onward()
+  assert.equal(p.punt!.id, 0)
+  stray.speed = 0
+  onward()
+  assert.equal(p.punt!.id, 1)
+  togglePunt(p, fleet)
+  assert.equal(p.punt!.control, true)
+})
+
+test('Spectators see one boat and returning an abandoned hire only resets that hull', () => {
+  const f = hireFleet('viewer')
+  const start = board()
+  const other = board()
+  const away = { ...f.hulls[0], x: x - 10, z: z + 2, yaw: yaw - 0.3 }
+  const adjacent = { ...f.hulls[1], x: x - 20 }
+  f.sync([away, adjacent])
+  rideVisitor(other, start, f.hulls[0], 1)
+  assert.equal(other.punt!.x, away.x)
+  assert.ok(Math.abs(other.bodyYaw! - away.yaw) < 0.001)
+  assert.equal(f.hulls[0].x, away.x)
+  f.sync([adjacent])
+  assert.equal(f.hulls[0].x, x)
+  assert.equal(f.hulls[1].x, adjacent.x)
 })
