@@ -1,7 +1,19 @@
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import R from '@dimforge/rapier3d-compat'
-import { cityBoundary, insetCityPoint, spawn, withinCity } from '@camwalk/shared'
+import {
+  anchorSlots,
+  cityBoundary,
+  dockPoint,
+  hireBerths,
+  insetCityPoint,
+  millPoint,
+  millSlots,
+  southPoint,
+  southSlots,
+  spawn,
+  withinCity,
+} from '@camwalk/shared'
 import { city, type Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import { regionalApproaches } from '../../client/src/geo/regionalApproaches'
@@ -21,6 +33,7 @@ import {
   exteriorStops,
   destinations,
   distance,
+  hireApproaches,
   landmarks,
   mapDirectory,
   publicApproach,
@@ -527,12 +540,51 @@ test('Walk from the Mill Lane kiosk to the self-hire punt, up the ramp and back 
   for (let i = 0; i < 80; i++) pace(4)
   assert.ok(Math.abs(p.y - millGate.height) < 0.02)
   assert.ok(aft() > 3.7 && aft() < 4.25 && Math.abs(across()) < 0.2)
-  for (const direction of [1, -1]) {
-    for (let i = 0; i < 30; i++) pace(0, 4 * direction)
-    assert.ok(across() * direction > 0.4 && Math.abs(across()) < 0.6)
-  }
+  // The ramp opens onto the entire pontoon. Sidestep to the neighbouring berth and back.
+  for (let i = 0; i < 30; i++) pace(0, 4)
+  assert.ok(Math.abs(across() - (millSlots[2] - millGate.u)) < 0.3 && aft() > 3.7)
+  for (let i = 0; i < 30; i++) pace(0, -4)
+  assert.ok(Math.abs(across()) < 0.2 && aft() > 3.7)
   for (let i = 0; i < 50; i++) pace(-4)
   assert.ok(distance([p.x, p.z], berth.pos) < 0.7 && Math.abs(p.y) < 0.03)
+})
+test('Walk onto every hire punt and back via the three landing stages', () => {
+  const [mill, anchor, granta] = hireApproaches
+  for (const { name, pos } of [anchor, granta]) {
+    assert.deepEqual(resolveWaypoint(name), { name, pos })
+    assertGuidedWalk(destinations.dock, pos, 4, name)
+  }
+  const routes = [
+    ...millSlots.map((u) => [mill.pos, millPoint(millGate.u, -0.75), millPoint(u, -0.75)]),
+    ...anchorSlots.map((u) => [anchor.pos, dockPoint(-0.5, -3.1), dockPoint(-0.5, 0.1), dockPoint(u, 0.1)]),
+    ...southSlots.map((u) => [granta.pos, southPoint(u - 0.7, -2.2), southPoint(u - 0.7, 0.88)]),
+  ]
+  assert.equal(routes.length, hireBerths.length)
+  for (const [i, b] of hireBerths.entries()) {
+    const route = routes[i]
+    const { p, snapped } = land(route[0])
+    assert.ok(!snapped)
+    function walk([x, z]: Vec2, steps = 500) {
+      for (let t = 0; t < steps; t++) {
+        const dx = x - p.x,
+          dz = z - p.z
+        const d = Math.hypot(dx, dz)
+        if (d < 0.035) return true
+        motor.move(player, capsule, p, (4 * dx) / d, (4 * dz) / d, false)
+        world.step()
+      }
+      return false
+    }
+    for (const point of route.slice(1)) assert.ok(walk(point), 'toward boat ' + i)
+    // The bank wall stops a walking capsule at the boarding threshold.
+    assert.ok(!walk([b.x, b.z], 50))
+    const s = Math.sin(b.yaw),
+      c = Math.cos(b.yaw)
+    assert.ok(Math.abs((p.x - b.x) * s + (p.z - b.z) * c - 4.11) < 0.1, 'stern ' + i)
+    assert.ok(Math.abs((p.x - b.x) * c - (p.z - b.z) * s) < 0.1, 'centre ' + i)
+    assert.ok(Math.abs(p.y - b.height) < 0.02, 'height ' + i)
+    for (const point of route.reverse()) assert.ok(walk(point), 'ashore from boat ' + i)
+  }
 })
 test('Central shop addresses, mapped POIs and frontage pins share a walkable stop facing the right building', () => {
   for (const { id, node, name, address, pos, view, aliases } of shopApproaches) {

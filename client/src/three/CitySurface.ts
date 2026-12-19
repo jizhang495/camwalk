@@ -2,7 +2,7 @@ import { allTrees } from '../geo/trees'
 import { xuFence } from '../geo/xuZhimo'
 import { parsonsGate, parsonsGateHeight } from '../geo/coreJunctions'
 import { anchorSteps, bridgeSection, deckSteps, raised, camDeckHeight } from './bridgeProfile'
-import { dock, millGate, millPoint } from './life/millBerth'
+import { southLanding, southOpening } from './southLanding'
 import { rails, channels } from './causeway'
 import { sidneyFurniture } from './SidneyPaving'
 import { streetObstacles } from './fixtures'
@@ -10,7 +10,7 @@ import { gibbsId, gateRadius, spring, passageEdge, wallSegments } from './blocks
 import { walks } from './coveredWalks'
 import * as THREE from 'three'
 import { city, type Vec2, type Feature } from '../geo'
-import { cityBounds } from '@camwalk/shared'
+import { cityBounds, dock, dockPoint, millGate, millPoint, millLanding } from '@camwalk/shared'
 import { perimeter } from './Perimeter'
 import { region } from '../geo/region'
 import { regionalCrossing, regionalFurniture, waterAreas } from './streetPlan'
@@ -289,8 +289,15 @@ export function collisionTrimesh() {
   })
   const { u, halfWidth, ramp, height, edge } = millGate
   const [gateX, gateZ] = millPoint(u, 0.32) // mapped bank of r1943297
+  const dc = Math.cos(dock.yaw),
+    ds = Math.sin(dock.yaw)
   function opening(x: number, z: number) {
-    if (Math.abs(x - dock.x) < 3.25 && Math.hypot(x - dock.x, z - dock.z) < 3.25) return true
+    if (southOpening(x, z)) return true
+    // Remove the bank wall only where the Anchor's long deck overlaps it.
+    const dx = x - dock.x,
+      dz = z - dock.z
+    const along = dx * dc - dz * ds
+    if (along > dock.left && along < dock.right && Math.abs(dx * ds + dz * dc) < dock.edge) return true
     if (Math.abs(x - gateX) < halfWidth && (x - gateX) ** 2 + (z - gateZ) ** 2 < halfWidth ** 2) return true
     if (regionalCrossing(x, z, 0.84)) return true
     for (const span of spans)
@@ -316,9 +323,32 @@ export function collisionTrimesh() {
   const left = (v: number) => millPoint(u - halfWidth, v)
   const right = (v: number) => millPoint(u + halfWidth, v)
   quad(left(ramp), right(ramp), right(0), left(0), 0, height)
-  quad(left(0), right(0), right(edge), left(edge), height, height)
-  for (const side of [left, right]) wall(side(ramp), side(edge), 1.6)
-  wall(left(edge), right(edge), 1.6)
+  const end = millLanding.length
+  quad(millPoint(0, 0), millPoint(end, 0), millPoint(end, edge), millPoint(0, edge), height, height)
+  for (const side of [left, right]) wall(side(ramp), side(0), 1.6)
+  wall(millPoint(0, 0), left(0), 1.6)
+  wall(right(0), millPoint(end, 0), 1.6)
+  for (const a of [0, end]) wall(millPoint(a, 0), millPoint(a, edge), 1.6)
+  wall(millPoint(0, edge), millPoint(end, edge), 1.6)
+
+  // The Anchor has a square head at the steps and a narrower east arm.
+  for (const [a, b, v] of [
+    [dock.left, dock.corner, -dock.edge],
+    [dock.corner, dock.right, dock.apron],
+  ]) {
+    quad(
+      dockPoint(a, v),
+      dockPoint(a, dock.edge),
+      dockPoint(b, dock.edge),
+      dockPoint(b, v),
+      dock.height,
+      dock.height
+    )
+  }
+  wall(dockPoint(dock.left, -dock.edge), dockPoint(dock.left, dock.edge), 1.6)
+  wall(dockPoint(dock.left, dock.edge), dockPoint(dock.right, dock.edge), 1.6)
+  wall(dockPoint(dock.right, dock.edge), dockPoint(dock.right, dock.apron), 1.6)
+  southLanding(quad, wall)
   function barrier(x: number, z: number, r: number, h: number, base?: number) {
     loop(
       Array.from(

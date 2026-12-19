@@ -1,19 +1,70 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { Pose } from '@camwalk/shared'
+import { hireBerths, withinCity, type Pose } from '@camwalk/shared'
 import { city, type Vec2 } from '../../client/src/geo'
 import { bridgeSection, raised } from '../../client/src/three/bridgeProfile'
-import { anchorPunts, millBerth, millGate, mooredPunts } from '../../client/src/three/life/millBerth'
+import { hireFleet } from '../../client/src/three/life/hireFleet'
+import { millBerth, millGate } from '../../client/src/three/life/millBerth'
+import { puntRoutes } from '../../client/src/three/life/puntMotion'
 import { canFloat, puntClearance } from '../../client/src/three/life/puntWater'
 import { togglePunt, updatePunt } from '../../client/src/three/life/selfHire'
 
-test('The hire berth clears the landing but cannot back through it or through the moored fleets', () => {
-  const { x, z, yaw } = millBerth
-  assert.ok(canFloat(x, z, yaw))
-  assert.equal(puntClearance(x, z), Infinity)
-  assert.equal(canFloat(x + 0.04 * Math.sin(yaw), z + 0.04 * Math.cos(yaw), yaw), false)
-  for (const p of mooredPunts) assert.equal(canFloat(p.x, p.z, p.yaw), false)
-  for (const [x, z, angle] of anchorPunts) assert.equal(canFloat(x, z, angle - Math.PI / 2), false)
+test('Each hire punt can push off and turn out of a full row without crossing a landing', () => {
+  assert.equal(hireBerths.length, 28)
+  for (const [id, { x, z, yaw, height }] of hireBerths.entries()) {
+    const s = Math.sin(yaw),
+      c = Math.cos(yaw)
+    assert.ok(canFloat(x, z, yaw, id))
+    assert.equal(puntClearance(x, z), Infinity)
+    assert.equal(canFloat(x + 0.04 * s, z + 0.04 * c, yaw, id), false)
+    const p: Pose = { x: x + 4.1 * s, y: height, z: z + 4.1 * c, yaw, pitch: 0 }
+    for (let i = 0; i < 36; i++) updatePunt(p, -2 * s, -2 * c, 0, 0, 1 / 60)
+    togglePunt(p)
+    const b = p.punt
+    assert.ok(b?.control && b.id === id)
+    for (let i = 0; i < 600 && Math.hypot(b.x - x, b.z - z) < 8; i++) updatePunt(p, 0, 0, 1, 0, 1 / 60)
+    // Above the weir the stern must clear the bevels before turning
+    // parallel to the narrow bank. Take the same turn on the lower Cam.
+    for (let i = 0; i < 120; i++) updatePunt(p, 0, 0, i < 60 ? 0 : 1, i < 52 ? -1 : 0, 1 / 60)
+    assert.ok(Math.hypot(b.x - x, b.z - z) > 9 && b.yaw - yaw > 0.6 && b.speed > 0.5, 'Launch from berth ' + id)
+  }
+})
+
+test('An occupied berth clears as its boat leaves but the boat itself still blocks the river', () => {
+  const hulls = hireBerths.map(({ x, z, yaw }) => ({ x, z, yaw }))
+  const { x, z, yaw } = hulls[0]
+  assert.equal(canFloat(x, z, yaw, 1, hulls), false)
+  const destination = { x: -225, z: -20, yaw: 0 }
+  hulls[0] = destination
+  assert.ok(canFloat(x, z, yaw, 1, hulls))
+  assert.ok(canFloat(destination.x, destination.z, 0, 0, hulls))
+  assert.equal(canFloat(destination.x, destination.z, 0, 1, hulls), false)
+})
+
+test('Late movement packets can leave hulls touching, but the driver can still back away', () => {
+  const fleet = hireFleet('local')
+  const p: Pose = { x: -225, y: 0.4, z: -17.14, yaw: 0, pitch: 0 }
+  const local = { x: -225, z: -20, yaw: 0 }
+  Object.assign(fleet.hulls[0], local)
+  Object.assign(fleet.hulls[1], { x: -225, z: -27.32, yaw: Math.PI })
+  p.punt = { ...local, id: 0, control: true, phase: 0, stroke: 0, drive: 0, steer: 0, speed: 0, low: 0 }
+  const b = p.punt
+  assert.equal(canFloat(b.x, b.z, b.yaw, b.id, fleet.hulls), false)
+  for (let i = 0; i < 30; i++) updatePunt(p, 0, 0, 1, 0, 1 / 60, fleet)
+  assert.equal(b.z, local.z)
+  for (let i = 0; i < 60; i++) updatePunt(p, 0, 0, -1, 0, 1 / 60, fleet)
+  assert.ok(b.z > local.z + 0.08)
+  assert.ok(canFloat(b.x, b.z, b.yaw, b.id, fleet.hulls))
+})
+
+test('All guided circuits clear the moorings on both sides of the weir and stay inside the map', () => {
+  for (const route of puntRoutes()) {
+    for (let t = 0; t < route.duration; t += 0.5) {
+      const { x, z, yaw } = route.sample(t)
+      assert.ok(withinCity(x, z, 4))
+      assert.ok(canFloat(x, z, yaw - Math.PI / 2, -1), 'Guide at ' + x + ',' + z)
+    }
+  }
 })
 
 test('Both hull ends and the sides have to clear the banks', () => {

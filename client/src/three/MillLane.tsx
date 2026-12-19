@@ -5,8 +5,7 @@ import { Panels } from './MarketPhoto'
 import { photo } from './materials'
 import { Model } from './Model'
 import type { Kit } from './kit'
-import { punt } from './Bridges'
-import { millGate, millLanding, mooredPunts } from './life/millBerth'
+import { millGate, millLanding, millSlots } from '@camwalk/shared'
 
 // Mapped edges of 14 Mill Lane, clockwise from the eastern end of the
 // long elevation. The change of plane is the corner with Granta Place.
@@ -159,8 +158,7 @@ function hireGate(k: Kit) {
   k.box(left - 0.93, 1.01, 0.04, 1.34, 0.394, 0.04, teal)
   k.sign(left - 0.93, 1.01, 0.065, 1.31, 0.365, 'SELF HIRE', teal, '#ffe1a1', 0, { border: true })
 
-  // Timber ramp at the break in the rail. Return both handrails towards
-  // the water and pick out the boarding edge in the hire boat's colours.
+  // End the ramp rails at the pontoon so walkers can reach every berth.
   const angle = Math.atan2(height, ramp)
   const board = Math.hypot(height, ramp) / 5
   for (let i = 0; i < 5; i++) {
@@ -170,11 +168,15 @@ function hireGate(k: Kit) {
   for (const side of [left, right]) {
     k.cyl(side, 0.73, edge + 0.13, 0.045, 0.049, 1.09, teal, 10)
     k.cyl(side, 1.26, edge + 0.13, 0.051, 0.051, 0.075, gold, 10)
-    for (const y of [0.57, 1.265]) k.rod(side, y, 0, side, y, edge + 0.13, 0.029, blue)
     k.rod(side, 1.265, 0, side, 1.035, ramp, 0.029, blue)
     k.rod(side, 1.035, ramp, side, 0, ramp, 0.029, blue)
   }
-  k.box(u, height - 0.018, edge + 0.055, 2 * halfWidth, 0.045, 0.11, gold)
+  for (const slot of millSlots) {
+    k.box(slot, height - 0.018, edge + 0.055, 1.34, 0.045, 0.11, gold)
+    if (slot < right) continue
+    k.cyl(slot + 0.95, 0.455, edge + 0.05, 0.067, 0.069, 1.169, blue, 9)
+    k.cyl(slot + 0.95, 1.02, edge + 0.05, 0.072, 0.072, 0.06, chalk, 9)
+  }
 }
 function wharf(k: Kit) {
   // The kiosk and floating landing sit west of the mapped edge of the
@@ -209,16 +211,10 @@ function wharf(k: Kit) {
     k.box(len / 2, 0.082, millGate.edge / 2, len, 0.239, -millGate.edge, blue)
     for (let i = 0; i < 9; i++) k.box(len / 2, 0.209, -0.089 - i * 0.178, len, 0.043, 0.168, '#8f816a')
     hireGate(k)
-    for (const { u } of mooredPunts) {
-      if (u === null) continue
-      k.cyl(u, 0.459, -1.57, 0.067, 0.069, 1.169, blue, 9)
-      k.rod(u, 0.719, -1.57, u - 0.38, 0.392, -2.256, 0.022, '#d2c6a2')
-    }
   })
   rail(k, [-105.364, 274.099], [-108.79, 271.888])
   rail(k, [-105.31, 279.911], [-111.13, 283.098])
   rail(k, [-111.19, 283.103], [-120.06, 288.166])
-  for (const boat of mooredPunts) punt(k, boat.x, boat.z, boat.yaw + Math.PI / 2, boat.color)
 }
 function architecture(k: Kit) {
   house(k)

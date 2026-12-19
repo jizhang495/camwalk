@@ -5,8 +5,6 @@ import type { Kit } from './kit'
 import { bridges, length, yawOf } from './streetPlan'
 import { coursing, surfaceCover } from './Stonework'
 
-export { punt } from './punt'
-
 const sides = [-1, 1]
 const coping = '#d8cbb2',
   stone = 'stone:#fffef7',

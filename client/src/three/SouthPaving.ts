@@ -7,7 +7,8 @@ import { benetPost } from './Wayfinding'
 import { anchorSteps, bridgeSection, deckSteps } from './bridgeProfile'
 import type { Kit } from './kit'
 import { bicycle } from './furniture'
-import { punt } from './punt'
+import { southPier } from '@camwalk/shared'
+import { southTreads } from './southLanding'
 import { length, yawOf } from './streetPlan'
 import { chapelFlags, downingFurniture, downingStreet, sedgwickMargin } from './DowningStreet'
 import { pembrokeStreet, pembrokeStreetFurniture } from './PembrokeStreet'
@@ -1439,17 +1440,50 @@ function grantaPlace(k: Kit) {
         i === 3 ? '#ddc679' : chalk
       )
   })
-  const bank: Vec2 = [-105.4, 293.92],
-    end: Vec2 = [-97.89, 318.1],
-    run = length(bank, end)
-  k.at(bank[0], 0, bank[1], yawOf(bank, end), () => {
-    k.box(run / 2, 0.048, 0.327, run, 0.24, 1.049, '#736253')
-    for (let j = 0; j < 6; j++) k.box(run / 2, 0.194, j * 0.168 - 0.088, run, 0.056, 0.151, '#8b7562')
-    for (let j = 0; j < 10; j++) {
-      const u = 1.226 + j * 2.487
-      k.cyl(u, 0.313, 0.831, 0.071, 0.078, 0.719, '#51473e', 8)
-      k.cyl(u, 0.637, 0.831, 0.074, 0.074, 0.113, chalk, 8)
-      if (j < 8) punt(k, u + 0.81, 4.786, Math.PI / 2 + (j % 3) * 0.012, j % 2 ? '#644136' : '#314255')
+  // Upper river self-hire. The customer path on w1364617546 runs
+  // alongside the full landing, one step below its timber surface.
+  const { x, z, yaw, length: run, edge, back, height, angle } = southPier
+  const timber = '#736253'
+  k.at(x, 0, z, yaw, () => {
+    k.box(run / 2, 0.048, (back + edge) / 2, run, 0.24, edge - back, timber)
+    const plank = (edge - back) / 8
+    for (let j = 0; j < 8; j++)
+      k.box(run / 2, height - 0.028, back + (j + 0.5) * plank, run, 0.056, plank - 0.009, '#8b7562')
+    for (const { left, tip, corner, right, depth } of southTreads) {
+      // The steps taper between adjacent boats. Keep the posts in the
+      // recesses so passengers can walk directly onto each stern.
+      const surface = (a: number, b: number, t: number): V => [a + t * (b - a), height, edge + t * depth]
+      const l = (t: number) => surface(left, tip, t)
+      const r = (t: number) => surface(right, corner, t)
+      for (let i = 0; i < 6; i++) {
+        const start = i / 6,
+          end = (i + 1) / 6
+        const colour = i % 2 ? '#90775d' : '#a38a6b'
+        k.tri(l(start), l(end), r(end), colour)
+        k.tri(l(start), r(end), r(start), colour)
+      }
+      for (const [a, b] of [
+        [l(0), l(1)],
+        [l(1), r(1)],
+        [r(1), r(0)],
+      ]) {
+        const floor: V = [a[0], -0.07, a[2]]
+        k.tri(a, floor, b, timber)
+        k.tri(b, floor, [b[0], -0.07, b[2]], timber)
+      }
+      k.box(
+        (right + corner) / 2 - 0.046 * Math.sin(angle),
+        height,
+        edge + depth / 2 - 0.046 * Math.cos(angle),
+        1.3,
+        0.012,
+        0.08,
+        '#efbd61',
+        0,
+        angle
+      )
+      k.cyl(right + 0.08, 0.313, edge - 0.085, 0.071, 0.078, 0.719, '#51473e', 8)
+      k.cyl(right + 0.08, 0.637, edge - 0.085, 0.074, 0.074, 0.113, chalk, 8)
     }
   })
 }

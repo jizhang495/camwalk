@@ -75,7 +75,7 @@ test('A tap plants one stroke, coasts, and S brings the stern back to the gate',
 test('Steering follows the hull while looking around, releasing the pole keeps feet on deck', () => {
   const p = board()
   const b = p.punt!
-  move(p, 262, 1)
+  move(p, 358, 1) // Clear both neighbouring hulls before turning.
   p.yaw += 0.3
   move(p, 40, 0, 1)
   assert.ok(b.yaw < yaw - 0.28 && b.steer > 0.9)

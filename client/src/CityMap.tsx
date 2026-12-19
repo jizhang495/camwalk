@@ -42,10 +42,9 @@ import {
   Zap,
   type LucideIcon,
 } from 'lucide-react'
-import { clamp, type Pose, type Player } from '@camwalk/shared'
+import { clamp, hireBerths, type Pose, type Player } from '@camwalk/shared'
 import type { Connection } from './App'
 import type { Vec2 } from './geo'
-import { millBerth } from './three/life/millBerth'
 import { pinGap } from './geo/arrival'
 import {
   coords,
@@ -64,6 +63,7 @@ import {
   destinations,
   distance,
   exteriorEntrances,
+  hireApproaches,
   inCity,
   resolveWaypoint,
   searchWaypoints,
@@ -101,7 +101,7 @@ const places: Place[] = [
   { name: 'Market Square', pos: destinations.market, Icon: ShoppingBasket, color: gold },
   { name: 'King’s College Chapel', pos: destinations.chapel, Icon: Church, color: gold },
   { name: 'Scudamore’s Mill Lane Punting Station', pos: destinations.dock, Icon: Sailboat, color: blue },
-  { ...resolveWaypoint('hire a punt')!, Icon: ShipWheel, color: mint },
+  ...hireApproaches.map(({ name, pos }) => ({ name, pos, Icon: ShipWheel, color: mint })),
   { name: 'King’s College Bridge', pos: destinations.bridge, Icon: Waves, color: blue },
   { name: 'The Eagle', pos: resolveWaypoint('The Eagle')!.pos, Icon: Beer, color: mint },
   {
@@ -284,6 +284,7 @@ function setup(canvas: HTMLCanvasElement, width: number, height: number) {
 function Minimap({ state, open }: { state: MapState; open: () => void }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const { me, path, friends, waypoint } = state
+  const berth = me.punt && hireBerths[me.punt.id]
   useLayoutEffect(() => {
     const p = setup(canvas.current!, 168, 168)
     const view = { x: me.x, z: me.z, scale: 1.38, width: 168, height: 168 }
@@ -307,7 +308,7 @@ function Minimap({ state, open }: { state: MapState; open: () => void }) {
       p.fill()
     }
     for (const place of places) dot(place.pos, place.color, 4)
-    if (me.punt) dot([millBerth.x, millBerth.z], '#106b61', 6.4, true)
+    if (berth) dot([berth.x, berth.z], '#106b61', 6.4, true)
     else if (waypoint) dot(waypoint.pos, '#e3382a', 6.4, true)
     for (const player of friends) {
       const friend = coords(player)
@@ -333,11 +334,11 @@ function Minimap({ state, open }: { state: MapState; open: () => void }) {
         N
       </span>
       <kbd>M</kbd>
-      {me.punt ? (
+      {me.punt && berth ? (
         <span className="city-direction">
           <ShipWheel size={16} />
-          <span>Mill Lane berth</span>
-          <b>{metres(Math.hypot(me.punt.x - millBerth.x, me.punt.z - millBerth.z))}</b>
+          <span>Home berth</span>
+          <b>{metres(Math.hypot(me.punt.x - berth.x, me.punt.z - berth.z))}</b>
         </span>
       ) : (
         waypoint && (
