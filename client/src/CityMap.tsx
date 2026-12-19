@@ -45,6 +45,7 @@ import {
 import { clamp, type Pose, type Player } from '@camwalk/shared'
 import type { Connection } from './App'
 import type { Vec2 } from './geo'
+import { millBerth } from './three/life/millBerth'
 import { pinGap } from './geo/arrival'
 import {
   coords,
@@ -165,7 +166,8 @@ type MapState = {
 
 const metres = (n: number) => (n >= 1000 ? (n / 1000).toFixed(1) + ' km' : Math.round(n) + ' m')
 const status = ({ metres: m, path, waypoint, me }: MapState) => {
-  if (!path.length) return 'No walking route'
+  if (me.punt && waypoint) return metres(distance(coords(me), waypoint.pos)) + ' from pin'
+  if (!path.length && (!waypoint || pinGap(coords(me), waypoint.pos))) return 'No walking route'
   if (m >= 4) return metres(m)
   const gap = waypoint && pinGap(coords(me), waypoint.pos)
   if (gap) return metres(gap) + ' from pin'
@@ -230,8 +232,8 @@ export function CityMap({
   // Re-evaluate at street scale. Connect a moving avatar to the route on
   // every frame so its tail never gets left behind.
   const { path: route, gate } = useMemo(
-    () => (waypoint ? walkingOptions(coords(me), waypoint) : { path: [] }),
-    [waypoint, Math.floor(me.x / 4), Math.floor(me.z / 4)]
+    () => (waypoint && !me.punt ? walkingOptions(coords(me), waypoint) : { path: [] }),
+    [waypoint, !!me.punt, Math.floor(me.x / 4), Math.floor(me.z / 4)]
   )
   // Trim the part behind the avatar between replans. Turning in place or
   // receiving a teammate update doesn't change the remaining distance.
@@ -305,7 +307,8 @@ function Minimap({ state, open }: { state: MapState; open: () => void }) {
       p.fill()
     }
     for (const place of places) dot(place.pos, place.color, 4)
-    if (waypoint) dot(waypoint.pos, '#e3382a', 6.4, true)
+    if (me.punt) dot([millBerth.x, millBerth.z], '#106b61', 6.4, true)
+    else if (waypoint) dot(waypoint.pos, '#e3382a', 6.4, true)
     for (const player of friends) {
       const friend = coords(player)
       const d = distance(coords(me), friend)
@@ -330,12 +333,20 @@ function Minimap({ state, open }: { state: MapState; open: () => void }) {
         N
       </span>
       <kbd>M</kbd>
-      {waypoint && (
+      {me.punt ? (
         <span className="city-direction">
-          <Footprints size={16} />
-          <span>{waypoint.name}</span>
-          <b>{status(state)}</b>
+          <ShipWheel size={16} />
+          <span>Mill Lane berth</span>
+          <b>{metres(Math.hypot(me.punt.x - millBerth.x, me.punt.z - millBerth.z))}</b>
         </span>
+      ) : (
+        waypoint && (
+          <span className="city-direction">
+            <Footprints size={16} />
+            <span>{waypoint.name}</span>
+            <b>{status(state)}</b>
+          </span>
+        )
       )}
     </button>
   )
