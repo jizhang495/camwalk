@@ -1,7 +1,7 @@
 import type { Pose } from '@camwalk/shared'
 import type { Conditions } from '../three/life/conditions'
 import { listenToStreet, type StreetSource } from '../three/life/sources'
-import { direction, strides, surroundings, type Focus } from './places'
+import { direction, surroundings, type Focus } from './places'
 import { sampleRate, type Effect } from './synthesis'
 
 export type Listening = Conditions & { talking: boolean }
@@ -10,7 +10,7 @@ const ranges = { car: 40, bus: 44, cycle: 19, punt: 26 }
 type Moving = Focus & { speed: number; time: number }
 const silent: Moving = { level: 0, pan: 0, speed: 0, time: -Infinity }
 
-// The unmuted game keeps one bank (<1.3 MiB) across room changes. No
+// The unmuted game keeps one bank (<1.1 MiB) across room changes. No
 // microphone or remote audio is sampled. Worker failure leaves voice and
 // normal control sounds available, and the next unmute retries loading.
 let bank: Promise<Map<Effect, AudioBuffer>> | undefined
@@ -141,8 +141,6 @@ function mixStreet(
     if (t - moving[kind].time > 0.025 || f.level >= moving[kind].level) moving[kind] = { ...f, speed, time: t }
   })
   const nearby = (kind: StreetSource) => (ctx.currentTime - moving[kind].time < 0.32 ? moving[kind] : silent)
-  const step = strides()
-  let side = 1
   let last: Pose | undefined
   const start = ctx.currentTime
   let nextSplash = 0,
@@ -190,12 +188,6 @@ function mixStreet(
       pass > 0.1 ? motor.pan : cycle.pan,
       pass > 0.1 ? 730 : 1700
     )
-    if (step(p, now)) {
-      const ground = field.wood.level ? 'wood' : field.grit.level ? 'grit' : 'stone'
-      shot(ground, random(0.114, 0.154), side * 0.105, random(0.86, 1.12))
-      if (rain) shot('lap', 0.022, side * 0.1, 1.85)
-      side = -side
-    }
     if (water.level && now >= nextSplash) {
       shot('lap', water.level * random(0.045, 0.073), water.pan, random(0.7, 1.45))
       nextSplash = now + random(0.38, 2.1)

@@ -4,7 +4,7 @@ import { region } from '../geo/region'
 
 type Ear = Pick<Pose, 'x' | 'z' | 'yaw'>
 export type Focus = { level: number; pan: number }
-type Edge = { a: Vec2; b: Vec2; kind: 'traffic' | 'water' | 'leaves' | 'wood' | 'grit' }
+type Edge = { a: Vec2; b: Vec2; kind: 'traffic' | 'water' | 'leaves' }
 
 // East and south are positive. The camera faces north at zero yaw. Ease
 // through the centre of a source instead of flipping ears as we pass it.
@@ -52,17 +52,14 @@ function buildIndex() {
     }
     for (const f of layer.roads) {
       if (/^(primary|secondary|trunk|tertiary|motorway)$/.test(f.tags.highway)) way('traffic', f)
-      if (/^(gravel|fine_gravel|compacted|unpaved|ground|dirt|grass)$/.test(f.tags.surface)) way('grit', f)
-      if (f.tags.surface === 'wood') way('wood', f)
     }
   }
-  for (const f of city.bridges) if (f.tags.name === 'Mathematical Bridge' && f.tags.highway) way('wood', f)
   for (const { point } of city.trees) add('leaves', point)
   for (const point of region.trees) add('leaves', point)
   return grid
 }
 let index: ReturnType<typeof buildIndex> | undefined
-const ranges = { leaves: 38, water: 37, traffic: 94, wood: 1.8, grit: 1.65 }
+const ranges = { leaves: 38, water: 37, traffic: 94 }
 
 // Great St Mary's west tower, Trinity's Great Court and the three flocks in
 // RiverBirds. Positions of the towers and the audible ranges are estimates.
@@ -79,8 +76,6 @@ export function surroundings(p: Ear) {
     leaves: { level: 0, pan: 0 },
     water: { level: 0, pan: 0 },
     traffic: { level: 0, pan: 0 },
-    wood: { level: 0, pan: 0 },
-    grit: { level: 0, pan: 0 },
     // Daytime clusters at shop windows and stalls, with a quieter perimeter.
     // https://www.youtube.com/watch?v=2SQKrPpGNkY&t=1242s (10 Aug 2025)
     // https://www.youtube.com/watch?v=lllz4SRNiTw&t=1672s (rain)
@@ -115,36 +110,4 @@ export function surroundings(p: Ear) {
     }
   }
   return fields
-}
-
-// The local pose comes from the walking controller after collision resolution.
-// Reject seats, jumps, long gaps and position discontinuities. A slow frame
-// must never cause a queue of missed steps to play on the next frame.
-export function strides() {
-  let last: Pose | undefined,
-    then = 0,
-    distance = 0,
-    next = 0
-  return (p: Pose, now: number) => {
-    const before = last,
-      elapsed = now - then
-    last = p
-    then = now
-    const travel = before ? Math.hypot(p.x - before.x, p.z - before.z) : 0
-    // The maximum 8 m/s walk can sprint at 1.6×, with Pilot emitting
-    // poses at most every 45 ms. Allow one extra interval at tick boundaries.
-    if (!before || p.seated || before.seated || elapsed > 0.45 || travel > (elapsed + 0.05) * 12.8) {
-      distance = 0
-      return false
-    }
-    const lift = p.y - before.y
-    if (lift > 0.14 && lift > travel * 0.38) next = now + 0.4
-    if (Math.abs(lift) > Math.max(0.115, travel * 0.4)) return false
-    if (travel < 0.01) return false
-    distance += travel
-    if (distance < 0.69 || now < next) return false
-    distance %= 0.69
-    next = now + 0.17
-    return true
-  }
 }

@@ -1,15 +1,12 @@
 // Original mono effects, built once on demand. Web Audio resamples on playback.
 // The only repeating signal is unmodulated noise, with independent read heads
-// for each sound. Gusts, footsteps, splashes and voices are scheduled separately.
+// for each sound. Gusts, splashes and voices are scheduled separately.
 export const sampleRate = 22050
 const tau = Math.PI * 2
 const white = () => 2 * Math.random() - 1
 
 export const durations = {
   noise: 3.7,
-  stone: 0.21,
-  wood: 0.24,
-  grit: 0.27,
   bell: 4.8,
   ring: 0.66,
   bird: 0.26,
@@ -94,12 +91,6 @@ export function synthesise(kind: Effect) {
           (0.22 * Math.sin(phase * 2) + 0.31 * Math.sin(phase * 4) + 0.22 * Math.sin(phase * 5) + 0.22 * mid)
       } else if (kind === 'lap') {
         data[i] = Math.sin(Math.PI * u ** 0.62) * (low + 0.35 * mid) * (0.6 + 0.35 * Math.sin(t * 24))
-      } else {
-        const heel = Math.exp(-t * 41),
-          toe = Math.exp(-Math.abs(t - 0.074) * 33)
-        const texture = kind === 'grit' ? 0.52 * hiss + 0.52 * mid : 0.45 * mid
-        const thump = Math.sin(tau * t * (kind === 'wood' ? 166 : 98)) * (kind === 'wood' ? 0.45 : 0.17)
-        data[i] = (heel + 0.52 * toe) * (texture + 0.68 * low) + heel * thump
       }
     }
   }

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { direction, strides, surroundings } from '../../client/src/audio/places'
+import { direction, surroundings } from '../../client/src/audio/places'
 import { durations, synthesise, type Effect } from '../../client/src/audio/synthesis'
 import { listenToStreet, reportStreetSound } from '../../client/src/three/life/sources'
 
@@ -12,7 +12,7 @@ test('Cam banks, the market, clock towers and the station blend at walking scale
   const backs = at(-230, 13)
   assert.ok(backs.water.level > 0.75 && backs.leaves.level > 0.3 && backs.ducks.level > 0.95)
   assert.equal(backs.market.level + backs.traffic.level, 0)
-  assert.ok(at(-168, 199).wood.level > 0.85)
+  assert.ok(at(-168, 199).water.level > 0.75)
   assert.ok(at(-49, -382).trinity.level > 0.99)
   assert.ok(at(1334, 1076).traffic.level > 0.8 && at(1334, 1076).square.level > 0.95)
   assert.ok(at(223, -990).water.level > 0.85)
@@ -26,35 +26,6 @@ test('sounds follow the camera on both axes and are centred directly overhead', 
   assert.ok(hear(Math.PI / 2, 0, -10).pan > 0.5)
   assert.equal(hear(0, 0, 0).pan, 0)
   assert.equal(hear(0, 30, 0).level, 0)
-})
-
-test('steps use travel, ignoring idle motion, vertical leaps, seats and teleport jumps', () => {
-  const step = strides()
-  const move = (x: number, t: number, y = 0, seated = false) =>
-    step({ x, z: 0, y, yaw: 0, pitch: 0, seated }, t)
-  assert.equal(move(0, 0), false)
-  assert.equal(move(0.35, 0.1), false)
-  assert.equal(move(0.73, 0.2), true)
-  assert.equal(move(0.731, 0.3), false)
-  assert.equal(move(0.91, 0.4, 0.39), false)
-  assert.equal(move(1.61, 0.5, 0.74), false)
-  assert.equal(move(1.95, 0.6, 0.43), false)
-  assert.equal(move(2.51, 0.7), false)
-  assert.equal(move(3.12, 0.8, 0, true), false)
-  assert.equal(move(3.58, 0.9), false)
-  assert.equal(move(-185, 1), false)
-  assert.equal(move(-184, 2), false)
-})
-
-test('maximum sprint speed survives the delay between pose and sound updates', () => {
-  const step = strides()
-  const run = (t: number, x: number) => step({ x, z: 0, y: 0, pitch: 0, yaw: 0 }, t)
-  assert.equal(run(0, 0), false)
-  assert.equal(run(0.08, 1.28), true)
-  assert.equal(run(0.16, 1.92), false)
-  assert.equal(run(0.24, 3.2), false)
-  assert.equal(run(0.32, 4.48), true)
-  assert.equal(run(0.56, 40), false)
 })
 
 test('motion reports expire with the walk even if callbacks are disposed out of order', () => {
@@ -83,5 +54,5 @@ test('mono effects have bounded total memory, non-silent samples and click-free 
     )
     if (kind !== 'noise') assert.ok(pcm[0] === 0 && pcm.at(-1) === 0, kind)
   }
-  assert.ok(bytes < 1.3 * 1024 ** 2)
+  assert.ok(bytes < 1.1 * 1024 ** 2)
 })
