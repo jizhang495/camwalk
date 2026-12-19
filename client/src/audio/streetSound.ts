@@ -3,6 +3,7 @@ import type { Conditions } from '../three/life/conditions'
 import { listenToStreet, type StreetSource } from '../three/life/sources'
 import { direction, surroundings, type Focus } from './places'
 import { nextTake, recorded, type Recording } from './recordings'
+import { saxMusic } from './saxMusic'
 import { sampleRate, type Effect } from './synthesis'
 
 export type Listening = Conditions & { talking: boolean }
@@ -64,6 +65,7 @@ function mixStreet(
   const master = ctx.createGain()
   master.gain.value = 0
   master.connect(ctx.destination)
+  const musician = saxMusic(ctx, master)
   const active = new Set<AudioBufferSourceNode>()
   type Anchor = Recording | 'mary' | 'trinity'
   type Clip = Effect | { buffer: AudioBuffer; take: number }
@@ -194,9 +196,10 @@ function mixStreet(
       gain = target
       master.gain.setTargetAtTime(target, now, target ? 0.15 : 0.035)
     }
-    if (!gain) return
+    if (!gain) return musician()
     const p = listener.current
     const moved = !last || last.x !== p.x || last.z !== p.z || last.yaw !== p.yaw
+    musician(p, moved)
     if (moved) field = surroundings(p)
     if (moved || night !== wasNight || rain !== wasRaining) {
       for (const follow of anchored.values()) follow(now)
@@ -262,6 +265,7 @@ function mixStreet(
   const timer = window.setInterval(tick, 80)
   document.addEventListener('visibilitychange', tick)
   return () => {
+    musician()
     stopListening()
     window.clearInterval(timer)
     document.removeEventListener('visibilitychange', tick)
