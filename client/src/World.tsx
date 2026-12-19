@@ -46,7 +46,7 @@ function StreetDetail() {
 function Visitor({
   player,
   socket,
-  pose,
+  self,
   third,
   hudHidden,
   speaking,
@@ -57,12 +57,14 @@ function Visitor({
   speaking: boolean
   player: Player
   socket: Connection
-  pose?: MutableRefObject<Pose>
+  self?: { pose: MutableRefObject<Pose>; ages: MutableRefObject<Effects> }
   third: MutableRefObject<number>
 }) {
   const remote = useRef(samplePose(player)),
     target = useRef<Pose>(player)
-  const ages = useRef<Effects>(noEffects())
+  const remoteAges = useRef<Effects>(noEffects())
+  const ages = self?.ages ?? remoteAges
+  const pose = self?.pose
   const { tips } = useContext(StreetConditions)
   useEffect(() => {
     target.current = player
@@ -88,7 +90,9 @@ function Visitor({
       effect(id, 'tip')
       tips?.fromPlayer(origin, ages.current.tip, !!player.item)
     }
-    socket.on('tipped', tipped)
+    // Our own throw has already started on input. Only animate other
+    // players from the server echo, or we would land two coins per press.
+    if (!pose) socket.on('tipped', tipped)
     socket.on('effect', effect)
     socket.on('moved', moved)
     return () => {
@@ -96,7 +100,7 @@ function Visitor({
       socket.off('effect', effect)
       socket.off('moved', moved)
     }
-  }, [socket, player.id, player.item, tips])
+  }, [socket, player.id, player.item, pose, ages, tips])
   useFrame((_, dt) => {
     if (pose) return
     const p = remote.current,
@@ -148,6 +152,15 @@ export function World({
   useLayoutEffect(beginTextureDetail, [])
   const { comfort, sensitivity } = preferences
   const pose = useRef(samplePose(me))
+  const ages = useRef<Effects>(noEffects())
+  const { tips } = useContext(StreetConditions)
+  function activate(place: Place) {
+    if (place.action === 'tip') {
+      ages.current.tip = performance.now() / 1000
+      tips?.fromPlayer(pose.current, ages.current.tip, !!me.item)
+    }
+    interact(place)
+  }
   const third = useRef(1)
   const [follow, setFollow] = useState(true)
   useEffect(() => {
@@ -199,7 +212,8 @@ export function World({
           onDeck={onDeck}
           centred={preferences.centred}
           notify={notify}
-          {...{ socket, pose, third, follow, toggle, pad, lock, show, localMove, interact }}
+          {...{ socket, pose, third, follow, toggle, pad, lock, show, localMove }}
+          interact={activate}
           sensitivity={(sensitivity / 100) * (comfort ? 0.6 : 1)}
           onZoom={setZoom}
         />
@@ -212,7 +226,7 @@ export function World({
             third={third}
             hudHidden={hudHidden}
             speaking={speaking.has(p.id)}
-            pose={p.id === me.id ? pose : undefined}
+            self={p.id === me.id ? { pose, ages } : undefined}
           />
         ))}
       </PlayScene>

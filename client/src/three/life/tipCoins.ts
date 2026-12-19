@@ -1,8 +1,10 @@
 import * as T from 'three'
 import { saxCase, saxYaw, type Pose } from '@camwalk/shared'
 
-export const coinFlight = 0.72
+export const tipRelease = 0.32
+export const coinFlight = 0.93
 const bounce = 0.16
+const glint = 0.44
 const capacity = 10
 
 // More landing sites than coins so the next tip lands in a fresh spot.
@@ -47,7 +49,7 @@ export function tipCoins() {
   )
   const material = new T.MeshStandardMaterial({
     color: 0xffce55,
-    emissive: 0x4c2904,
+    emissive: 0x804108,
     metalness: 0.37,
     roughness: 0.26,
   })
@@ -85,7 +87,7 @@ export function tipCoins() {
     const yaw = Math.atan2(x - saxCase.x, z - saxCase.z)
     const c = Math.cos(yaw),
       s = Math.sin(yaw)
-    toss(x + side * c - 0.52 * s, y + 1.18, z - side * s - 0.52 * c, now + 0.36)
+    toss(x + side * c - 0.52 * s, y + 1.18, z - side * s - 0.52 * c, now + tipRelease)
   }
 
   function update(seconds: number) {
@@ -112,12 +114,15 @@ export function tipCoins() {
       pose.position.lerpVectors(from, to, u)
       pose.position.y += 4.905 * (t * (coinFlight - t) + contact * (bounce - contact))
       pose.rotation.set((1 - u) * Math.PI * 5 + 0.66 * hop, saxYaw, 0.45 * Math.sin(u * Math.PI), 'YXZ')
-      // Enlarge the silhouette in flight.
-      pose.scale.setScalar(1 + Math.sin(Math.PI * u))
+      // A legible silhouette above the shoulder, then a brief flash on
+      // the velvet. The 6 cm discs stay clear of neighbouring coins.
+      const flight = Math.sin(Math.PI * u)
+      const flash = 1 - T.MathUtils.smoothstep(age - t, 0, glint)
+      pose.scale.set(1.25 + 1.3 * flight, 1 + 1.6 * flight, 1.25 + 1.3 * flight)
       pose.updateMatrix()
       coins.setMatrixAt(count, pose.matrix)
-      coins.setColorAt(count++, shine.setScalar(1 + 1.5 * hop))
-      if (age < coinFlight + bounce) wake = seconds
+      coins.setColorAt(count++, shine.setScalar(1 + 0.8 * flash + 2 * hop))
+      if (age < coinFlight + glint) wake = seconds
     }
     group.visible = count > 0
     coins.count = count

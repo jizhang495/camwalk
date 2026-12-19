@@ -4,6 +4,7 @@ import * as T from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { clamp, saxCase, type Item, type Player, type Pose, type PuntPose } from '@camwalk/shared'
 import { poleLength, poleStroke } from './life/poleStroke'
+import { coinFlight, tipRelease } from './life/tipCoins'
 
 export type Effects = { bell: number; sip: number; sparkle: number; tip: number }
 // Passenger pose and camera share the same origin on the floorboards.
@@ -801,7 +802,7 @@ export function Avatar({ player, pose, local, third, ages, hudHidden, speaking }
     // Turn the whole model, including its hand, by the shortest arc. This
     // visual turn is independent of camera input and the physics velocity.
     const tipAge = t - ages.current.tip
-    const tipping = !punt && !seated && tipAge < 0.92
+    const tipping = !punt && !seated && tipAge < tipRelease + coinFlight
     const facing = tipping ? Math.atan2(x - saxCase.x, z - saxCase.z) : bodyYaw
     const turn = facing - person.rotation.y
     const maxTurn = 4 * Math.PI * delta
@@ -868,15 +869,18 @@ export function Avatar({ player, pose, local, third, ages, hudHidden, speaking }
           sleeve.quaternion.setFromUnitVectors(down, m.axis.subVectors(worldHand, sleeve.position).normalize())
           sleeve.scale.y = worldHand.distanceTo(sleeve.position) / 0.275
         } else if (tipping && i === (gift ? 0 : 1)) {
-          // Toss with the free hand, even while carrying a snack.
-          const lift = T.MathUtils.smoothstep(Math.min(tipAge / 0.36, (0.92 - tipAge) / 0.56), 0, 1)
-          arm.rotation.set(1.07 * lift, 0, s * 0.118)
+          // Draw the free hand back, release on the upswing and follow through.
+          const windup = Math.sin(Math.PI * Math.min(1, tipAge / 0.2))
+          const lift =
+            T.MathUtils.smoothstep(tipAge, 0.1, tipRelease + 0.08) *
+            (1 - T.MathUtils.smoothstep(tipAge, tipRelease + 0.11, 1.04))
+          arm.rotation.set(1.3 * lift - 0.36 * windup, 0, s * 0.118)
           sleeve.position.set(
             s * 0.287,
             arm.position.y - 0.28 * Math.cos(arm.rotation.x),
             -0.28 * Math.sin(arm.rotation.x)
           )
-          sleeve.rotation.set(0.14 + 1.55 * lift, 0, -s * 0.052)
+          sleeve.rotation.set(0.14 + 1.86 * lift - 0.22 * windup, 0, -s * 0.052)
           sleeve.scale.y = 1
         } else if (passenger) {
           // Fold the forearms inwards to rest the hands on the raised knees.

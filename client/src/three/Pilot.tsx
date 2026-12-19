@@ -539,7 +539,13 @@ export function Pilot(props: PilotProps) {
     if (!mode)
       for (const place of interactions) {
         const id = place.action
-        if (id === 'tip' && (now < nextTip.current || !canTipSax(p))) continue
+        // The server checks the last transmitted pose. Wait for the move
+        // that crossed into reach before offering the action.
+        if (
+          id === 'tip' &&
+          (now < nextTip.current || !canTipSax(p) || !previous.current || !canTipSax(previous.current))
+        )
+          continue
         if (place.box.containsPoint(camera.position)) hit.copy(camera.position)
         else if (!aim.intersectBox(place.box, hit)) continue
         const dist = camera.position.distanceTo(hit)
