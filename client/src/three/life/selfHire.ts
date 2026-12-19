@@ -125,7 +125,7 @@ export function updatePunt(
       (visitors && berthBusy(visitors))
     )
       return
-    b = p.punt = { ...millBerth, control: false, phase: 0, stroke: 0, drive: 0, steer: 0, speed: 0, low: 0 }
+    b = p.punt = { ...millBerth, id: 0, control: false, phase: 0, stroke: 0, drive: 0, steer: 0, speed: 0, low: 0 }
   }
   const c = Math.cos(b.yaw),
     s = Math.sin(b.yaw)

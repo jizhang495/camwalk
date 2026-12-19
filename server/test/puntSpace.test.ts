@@ -7,7 +7,7 @@ import { overlapsGuide, puntSpace } from '../../client/src/three/life/puntSpace'
 import { canFloat } from '../../client/src/three/life/puntWater'
 
 function stopped(x: number, z: number, yaw: number): PuntPose {
-  return { x, z, yaw, control: true, drive: 0, speed: 0, steer: 0, phase: 0, stroke: 0, low: 0 }
+  return { id: 0, x, z, yaw, control: true, drive: 0, speed: 0, steer: 0, phase: 0, stroke: 0, low: 0 }
 }
 
 test('The Mill Pond circuit stays on the water and leaves the launch and return lane clear', () => {
