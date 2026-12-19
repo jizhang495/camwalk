@@ -1,6 +1,9 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useContext, useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Sphere, Vector3, type Group } from 'three'
+import { saxCase, saxYaw } from '@camwalk/shared'
+import { StreetConditions } from './conditions'
+import { reportStreetSound } from './sources'
 import { StreetFrustum } from '../streetFrustum'
 import { saxCorner, saxCue, songOffset } from './saxCorner'
 import type { saxPlayer } from './saxPlayer'
@@ -9,6 +12,8 @@ const { x, z } = saxCorner
 const bounds = new Sphere(new Vector3(x, 0.95, z), 1.65)
 
 export function Saxophonist() {
+  const { tips } = useContext(StreetConditions)
+  const thanked = useRef(-Infinity)
   const root = useRef<Group>(null)
   const actor = useRef<ReturnType<typeof saxPlayer>>()
   const nextLoad = useRef(0)
@@ -26,6 +31,10 @@ export function Saxophonist() {
     const distanceSq = camera.position.distanceToSquared(bounds.center)
     const time = clock.elapsedTime
     const player = actor.current
+    if (tips?.update(performance.now() / 1000)) {
+      thanked.current = time
+      reportStreetSound('coin', saxCase.x, saxCase.z, 0)
+    }
     if (!player) {
       if (distanceSq > 65 ** 2 || time < nextLoad.current) return
       nextLoad.current = Infinity
@@ -50,8 +59,15 @@ export function Saxophonist() {
     if (!player.group.visible || time < nextPose.current) return
     const ms = Date.now()
     const { note, breath } = saxCue(songOffset(ms))
-    player.update(ms / 1000, breath, note)
+    const since = time - thanked.current
+    const nod = since < 1.2 ? Math.sin((Math.PI * since) / 1.2) ** 2 : 0
+    player.update(ms / 1000, breath, note, nod)
     nextPose.current = distanceSq > 20 ** 2 ? time + 0.08 : time
   })
-  return <group ref={root} position={[x, 0.033, z]} rotation-y={-0.48} dispose={null} />
+  return (
+    <>
+      <group ref={root} position={[x, 0.033, z]} rotation-y={saxYaw} dispose={null} />
+      {tips && <primitive object={tips.group} />}
+    </>
+  )
 }

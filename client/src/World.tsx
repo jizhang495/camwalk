@@ -1,4 +1,4 @@
-import { useRef, useMemo, useEffect, useLayoutEffect, useState, type MutableRefObject } from 'react'
+import { useContext, useRef, useMemo, useEffect, useLayoutEffect, useState, type MutableRefObject } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { MathUtils } from 'three'
 import { PlayScene } from './three/PlayScene'
@@ -15,6 +15,7 @@ import { Pilot, samplePose, type Pad } from './three/Pilot'
 import type { Place } from './three/layout'
 import { hireFleet, rideVisitor, type HireFleetState } from './three/life/hireFleet'
 import type { PuntMode } from './three/life/selfHire'
+import { StreetConditions } from './three/life/conditions'
 
 type WorldProps = {
   travel: Travel | null
@@ -35,7 +36,7 @@ type WorldProps = {
   interact: (place: Place) => void
   localMove: (p: Pose) => void
 }
-const noEffects = () => ({ bell: -Infinity, sip: -Infinity, sparkle: -Infinity })
+const noEffects = () => ({ bell: -Infinity, sip: -Infinity, sparkle: -Infinity, tip: -Infinity })
 
 function StreetDetail() {
   useFrame(updateTextureDetail, 2)
@@ -62,6 +63,7 @@ function Visitor({
   const remote = useRef(samplePose(player)),
     target = useRef<Pose>(player)
   const ages = useRef<Effects>(noEffects())
+  const { tips } = useContext(StreetConditions)
   useEffect(() => {
     target.current = player
   }, [player])
@@ -81,13 +83,20 @@ function Visitor({
         if (kind === 'bell') chime([784, 1046, 1318])
       }
     }
+    const tipped = (id: string, origin: Pose) => {
+      if (id !== player.id) return
+      effect(id, 'tip')
+      tips?.fromPlayer(origin, ages.current.tip, !!player.item)
+    }
+    socket.on('tipped', tipped)
     socket.on('effect', effect)
     socket.on('moved', moved)
     return () => {
+      socket.off('tipped', tipped)
       socket.off('effect', effect)
       socket.off('moved', moved)
     }
-  }, [socket, player.id])
+  }, [socket, player.id, player.item, tips])
   useFrame((_, dt) => {
     if (pose) return
     const p = remote.current,

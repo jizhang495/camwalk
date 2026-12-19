@@ -105,19 +105,6 @@ function stand(base: Part) {
     ],
     0.014
   )
-  for (const [i, [x, z]] of [
-    [-0.32, 0],
-    [-0.287, 0.025],
-    [-0.237, -0.053],
-    [-0.19, 0.04],
-    [-0.044, -0.083],
-    [0.134, 0.052],
-    [0.183, 0.043],
-    [0.214, -0.048],
-    [0.356, 0.068],
-  ].entries()) {
-    base.rod(i % 3 ? glint : 0xc8c3b9, [x, 0.065, z - 0.817], [x, 0.073, z - 0.817], i % 2 ? 0.023 : 0.017)
-  }
 }
 
 function jacket(coat: Part) {
@@ -353,16 +340,16 @@ export function saxPlayer() {
     digits.setMatrixAt(index, segment.matrix)
   }
   let last = -Infinity
-  function update(seconds: number, intensity: number, note: number) {
+  function update(seconds: number, intensity: number, note: number, thanks = 0) {
     const t = seconds
     // At 75 bpm the player sways once per bar, lifting on half notes.
     const bar = (t * 2 * Math.PI) / 3.2
     const sway = Math.sin(bar) * (1 + 0.18 * Math.sin(0.5 * bar + 0.32))
     const lift = Math.sin(2 * bar - 0.42)
-    body.rotation.set(-0.052 + 0.061 * intensity + 0.011 * lift, 0.086 * sway, 0.054 * sway)
+    body.rotation.set(-0.052 + 0.061 * intensity + 0.011 * lift - 0.13 * thanks, 0.086 * sway, 0.054 * sway)
     body.position.y = 0.846 + 0.008 * lift + 0.011 * intensity
     // Nodding around the reed keeps the lips touching through each stroke.
-    face.rotation.set(0.06 * lift + 0.093 * (1 - intensity), 0.052 * sway, -0.055 * intensity)
+    face.rotation.set(0.06 * lift + 0.093 * (1 - intensity) - 0.16 * thanks, 0.052 * sway, -0.055 * intensity)
     const open = 1 - 0.89 * Math.max(0, Math.sin(1.61 * t) * intensity, Math.sin(t * 1.32) ** 100)
     blink.scale.y = open
     const mask = note ? fingering[(Math.round(note) + 2) % 12] : 0

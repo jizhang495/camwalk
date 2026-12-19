@@ -150,6 +150,11 @@ function mixStreet(
     tyres = bed(640, 'bandpass')
   const moving: Record<StreetSource, Moving> = { car: silent, bus: silent, cycle: silent, punt: silent }
   const stopListening = listenToStreet((kind, x, z, speed) => {
+    if (kind === 'coin') {
+      const { level, pan } = direction(listener.current, x, z, 9)
+      if (!document.hidden && ctx.state === 'running') shot('coin', 0.11 * level, pan, random(0.94, 1.06))
+      return
+    }
     const f = direction(listener.current, x, z, ranges[kind])
     const t = ctx.currentTime
     if (t - moving[kind].time > 0.025 || f.level >= moving[kind].level) moving[kind] = { ...f, speed, time: t }
