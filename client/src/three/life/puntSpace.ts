@@ -1,6 +1,6 @@
-import type { PuntPose as Hire } from '@camwalk/shared'
+import { hullGap } from '@camwalk/shared'
+import type { Hull } from './hireFleet'
 import type { PuntPose, puntRoutes } from './puntMotion'
-import { hullGap } from './puntWater'
 
 // Only the guides currently on the water obstruct the hire punt. Keep them
 // here even when behind the camera, and clear them on nightfall or unmount.
@@ -11,6 +11,16 @@ const margin = 0.15
 // Guided punts run along local +X. Include the tops of the cap rails.
 function gap(x: number, z: number, yaw: number, g: PuntPose) {
   return hullGap(x - g.x, z - g.z, Math.cos(yaw), Math.sin(yaw), Math.cos(g.yaw), Math.sin(g.yaw), 3.55, 0.73)
+}
+
+// Include unattended punts until they return home. Only project hulls
+// close enough to overlap or to be in the guide's braking distance.
+function clearance(g: PuntPose, hires: readonly Hull[]) {
+  let room = Infinity
+  for (const h of hires) {
+    if ((h.x - g.x) ** 2 + (h.z - g.z) ** 2 < 12 ** 2) room = Math.min(room, gap(h.x, h.z, h.yaw, g))
+  }
+  return room
 }
 
 export function overlapsGuide(x: number, z: number, yaw: number) {
@@ -30,7 +40,7 @@ export function puntSpace(routes: ReturnType<typeof puntRoutes>) {
     count = 0
   }
 
-  function sample(id: number, t: number, hire?: Hire) {
+  function sample(id: number, t: number, hires?: readonly Hull[]) {
     const r = routes[id],
       clock = clocks[id]
     if (clock.last !== t) {
@@ -47,15 +57,14 @@ export function puntSpace(routes: ReturnType<typeof puntRoutes>) {
       clock.last = t
     }
     const pose = r.sample(clock.at)
-    if (hire && (hire.x - pose.x) ** 2 + (hire.z - pose.z) ** 2 < 12 ** 2) {
-      const { x, z, yaw } = hire
-      let room = gap(x, z, yaw, pose)
+    if (hires?.length) {
+      let room = clearance(pose, hires)
       if (room < margin) {
         // Hold the last clear pose if the player closes the gap suddenly.
         // A guide reappearing after rain may need a clear point further back.
         clock.at = Math.max(clock.at - 1, clock.before)
         for (let back = 0; back < r.duration; back++) {
-          room = gap(x, z, yaw, r.sample(clock.at))
+          room = clearance(r.sample(clock.at), hires)
           if (room >= margin) break
           clock.at = (clock.at + r.duration - 1) % r.duration
         }
@@ -65,7 +74,7 @@ export function puntSpace(routes: ReturnType<typeof puntRoutes>) {
         // Look along the actual curved path. Keep going when passing
         // broadside or moving away, brake before a crossing or tight turn.
         for (let i = 1; i <= 3; i++) {
-          if (gap(x, z, yaw, r.sample(clock.at + i)) < Math.min(0.4, room)) {
+          if (clearance(r.sample(clock.at + i), hires) < Math.min(0.4, room)) {
             clock.target = Math.min(clock.target, Math.sqrt(Math.max(0, room - 0.4) / 2))
             break
           }

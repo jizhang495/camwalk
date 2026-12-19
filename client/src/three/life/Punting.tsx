@@ -1,10 +1,9 @@
 import { useContext, useEffect, useRef } from 'react'
-import type { PuntPose as HirePose } from '@camwalk/shared'
 import { useFrame } from '@react-three/fiber'
 import * as T from 'three'
 import { StreetFrustum } from '../streetFrustum'
 import { puntRoutes, type PuntPose } from './puntMotion'
-import { StreetConditions } from './conditions'
+import { HireTraffic, type Hull } from './hireFleet'
 import { poleStroke } from './poleStroke'
 import { puntSpace } from './puntSpace'
 import { reportStreetSound } from './sources'
@@ -225,7 +224,14 @@ export function puntFleet() {
 
   const frustum = new StreetFrustum()
   const bounds = new T.Sphere(new T.Vector3(), 6)
-  function update(camera: T.Camera, t: number, rain: boolean, night: boolean, xr = false, hire?: HirePose) {
+  function update(
+    camera: T.Camera,
+    t: number,
+    rain: boolean,
+    night: boolean,
+    xr = false,
+    hires?: readonly Hull[]
+  ) {
     space.clear()
     const eye = camera.position
     group.visible = false
@@ -234,7 +240,7 @@ export function puntFleet() {
     for (const mesh of batches) mesh.count = 0
     for (let id = 0; id < routes.length; id++) {
       if (rain && (id % 2 || id >= 6)) continue
-      const pose = space.sample(id, t, hire)
+      const pose = space.sample(id, t, hires)
       const { x, z, yaw, speed, ashore } = pose
       const distance = (x - eye.x) ** 2 + (z - eye.z) ** 2
       if (distance < 25 ** 2) reportStreetSound('punt', x, z, speed)
@@ -283,7 +289,7 @@ export function puntFleet() {
 }
 
 export function Punting({ rain, night }: { rain: boolean; night: boolean }) {
-  const { listener } = useContext(StreetConditions)
+  const hires = useContext(HireTraffic)
   const root = useRef<T.Group>(null)
   const fleet = useRef<ReturnType<typeof puntFleet>>()
   useEffect(
@@ -300,7 +306,7 @@ export function Punting({ rain, night }: { rain: boolean; night: boolean }) {
       fleet.current = puntFleet()
       root.current.add(fleet.current.group)
     }
-    fleet.current.update(camera, clock.elapsedTime, rain, night, gl.xr.isPresenting, listener?.current?.punt)
+    fleet.current.update(camera, clock.elapsedTime, rain, night, gl.xr.isPresenting, hires)
   })
   return <group ref={root} dispose={null} />
 }

@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { PuntPose } from '@camwalk/shared'
+import type { Hull } from '../../client/src/three/life/hireFleet'
 import { millBerth } from '../../client/src/three/life/millBerth'
-import { puntRoutes } from '../../client/src/three/life/puntMotion'
+import { type PuntPose, puntRoutes } from '../../client/src/three/life/puntMotion'
 import { overlapsGuide, puntSpace } from '../../client/src/three/life/puntSpace'
 import { canFloat } from '../../client/src/three/life/puntWater'
 
-function stopped(x: number, z: number, yaw: number): PuntPose {
-  return { id: 0, x, z, yaw, control: true, drive: 0, speed: 0, steer: 0, phase: 0, stroke: 0, low: 0 }
+function stopped({ x, z, yaw }: PuntPose): Hull {
+  return { x, z, yaw: yaw - Math.PI / 2, speed: 0 }
 }
 
 test('The Mill Pond circuit stays on the water and leaves the launch and return lane clear', () => {
@@ -28,38 +28,39 @@ test('The Mill Pond circuit stays on the water and leaves the launch and return 
   space.clear()
 })
 
-test('A guide brakes before a stopped punt and resumes smoothly when the player leaves', () => {
+test('A guide yields to each stranded hull and resumes smoothly as the boats return home', () => {
   const routes = puntRoutes(),
     space = puntSpace(routes)
-  const { x, z, yaw } = routes[1].sample(28)
-  const player = stopped(x, z, yaw - Math.PI / 2)
+  const first = stopped(routes[1].sample(28))
+  const second = stopped(routes[1].sample(48))
+  const hires = [second, first]
   let last = { ...routes[1].sample(0) }
-  for (let i = 0; i < 34 * 30; i++) {
+  for (let i = 0; i < 64 * 30; i++) {
     space.clear()
-    const present = i < 30 * 30
-    const guide = space.sample(1, i / 30, present ? player : undefined)
+    if (i === 30 * 30 || i === 60 * 30) hires.pop()
+    const guide = space.sample(1, i / 30, hires)
     assert.ok(Math.hypot(guide.x - last.x, guide.z - last.z) < 1.4 / 30)
     assert.ok(Math.abs(guide.speed - last.speed) < 0.06)
-    if (present) assert.equal(overlapsGuide(x, z, player.yaw), false)
-    if (i === 29 * 30) assert.equal(guide.speed, 0)
+    for (const h of hires) assert.equal(overlapsGuide(h.x, h.z, h.yaw), false)
+    if (i === 29 * 30 || i === 59 * 30) assert.equal(guide.speed, 0)
+    if (i === 36 * 30) assert.ok(guide.speed > 0.8)
     last = { ...guide }
   }
   assert.ok(last.speed > 0.8)
-  assert.ok(overlapsGuide(last.x, last.z, player.yaw))
+  assert.ok(overlapsGuide(last.x, last.z, second.yaw))
   space.clear()
-  assert.equal(overlapsGuide(last.x, last.z, player.yaw), false)
+  assert.equal(overlapsGuide(last.x, last.z, second.yaw), false)
 })
 
-test('A guide reappearing on top of the hire punt waits behind it across the circuit seam', () => {
+test('A guide reappearing among hire punts waits behind both across the circuit seam', () => {
   const routes = puntRoutes(),
     space = puntSpace(routes)
-  const { x, z, yaw } = routes[3].sample(0)
-  const player = stopped(x, z, yaw - Math.PI / 2)
+  const hires = [stopped(routes[3].sample(0)), stopped(routes[3].sample(routes[3].duration - 9))]
   for (let i = 0; i < 120; i++) {
     space.clear()
-    const guide = space.sample(3, i / 30, player)
+    const guide = space.sample(3, i / 30, hires)
     assert.ok(Number.isFinite(guide.x + guide.z + guide.yaw))
-    assert.equal(overlapsGuide(x, z, player.yaw), false)
+    for (const h of hires) assert.equal(overlapsGuide(h.x, h.z, h.yaw), false)
   }
   space.clear()
 })
