@@ -1,7 +1,5 @@
 import notes from '../../audio/music/after-the-rain.json'
-
-// Beside the end of Holy Trinity's railings, just east of tree n11328317001.
-export const saxCorner = { x: 207.2, z: -232.87 }
+export { saxCorner } from '@camwalk/shared'
 
 // The music carries on between visits, including while game sound is off.
 // 24 bars of 4/4 at 75 bpm. The score uses centiseconds and concert pitch.
