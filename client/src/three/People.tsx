@@ -4,6 +4,7 @@ import * as T from 'three'
 import { StreetFrustum } from './streetFrustum'
 import { StreetConditions, type Conditions } from './life/conditions'
 import { active, motion, pedestrians } from './life/pedestrians'
+import { Cyclists } from './life/Cyclists'
 
 const jackets = [
   0x344654, 0xad8056, 0x773f36, 0x536859, 0x2c3542, 0x906342, 0x446673, 0x302c33, 0x918272, 0x706745, 0x34333a,
@@ -354,7 +355,15 @@ export const CrowdMode = createContext<'live' | 'still' | 'hidden'>('live')
 
 export function People() {
   const mode = useContext(CrowdMode)
-  return mode === 'hidden' ? null : <Walkers still={mode === 'still'} />
+  const { night, rain } = useContext(StreetConditions)
+  if (mode === 'hidden') return null
+  if (mode === 'still') return <Walkers still />
+  return (
+    <>
+      <Walkers still={false} />
+      <Cyclists night={night} rain={rain} />
+    </>
+  )
 }
 
 function Walkers({ still }: { still: boolean }) {
