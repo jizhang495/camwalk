@@ -6,6 +6,7 @@ import { StreetConditions, type Conditions } from './life/conditions'
 import { active, motion, pedestrians } from './life/pedestrians'
 import { Cyclists } from './life/Cyclists'
 import { Punting } from './life/Punting'
+import { Traffic } from './life/Traffic'
 
 const jackets = [
   0x344654, 0xad8056, 0x773f36, 0x536859, 0x2c3542, 0x906342, 0x446673, 0x302c33, 0x918272, 0x706745, 0x34333a,
@@ -364,6 +365,7 @@ export function People() {
       <Walkers still={false} />
       <Cyclists night={night} rain={rain} />
       <Punting night={night} rain={rain} />
+      <Traffic night={night} rain={rain} />
     </>
   )
 }
