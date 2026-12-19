@@ -31,6 +31,19 @@ export const coats = {
   Lilac: '#AA82BE',
 }
 export type Point = { x: number; y: number }
+// Boat centre and stroke while aboard, including when walking on deck.
+export type PuntPose = {
+  x: number
+  z: number
+  yaw: number
+  phase: number
+  stroke: number
+  drive: number
+  steer: number
+  low: number
+  control: boolean
+  speed: number
+}
 // Metres with Y up, radians with zero facing -Z. yaw/pitch control the view.
 // At spawn and for older clients, the initial body heading defaults to yaw.
 export type Pose = {
@@ -41,6 +54,7 @@ export type Pose = {
   pitch: number
   bodyYaw?: number
   seated?: boolean
+  punt?: PuntPose
 }
 export type Profile = { name: string; coat: string }
 // Accounts created before coat preferences were saved may have only a name.

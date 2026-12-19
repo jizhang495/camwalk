@@ -16,6 +16,7 @@ import {
   type ClientEvents,
   type ServerEvents,
   type Player,
+  type PuntPose,
   type Room,
 } from '@camwalk/shared'
 import { openStore } from './store'
@@ -43,6 +44,29 @@ function freeSlot(room: Room) {
   let slot = 0
   while (room.members.some((m) => m.slot === slot)) slot++
   return slot
+}
+
+function cleanPunt(p: PuntPose | undefined, x: number, z: number): PuntPose | undefined {
+  // Allow the length of half a hull plus the step between stern and pontoon.
+  if (
+    !p ||
+    typeof p.control !== 'boolean' ||
+    ![p.x, p.z, p.yaw, p.phase, p.stroke, p.drive, p.steer, p.low, p.speed].every(Number.isFinite) ||
+    Math.hypot(p.x - x, p.z - z) > 4.4
+  )
+    return
+  return {
+    x: p.x,
+    z: p.z,
+    yaw: Math.atan2(Math.sin(p.yaw), Math.cos(p.yaw)),
+    phase: clamp(p.phase, 0, 1),
+    stroke: clamp(p.stroke, 0, 10),
+    drive: clamp(p.drive, -1, 1),
+    steer: clamp(p.steer, -1, 1),
+    low: clamp(p.low, 0, 1),
+    control: p.control,
+    speed: clamp(p.speed, -4, 4),
+  }
 }
 
 function voiceLink(a: Guest, b: Guest): VoiceLink | undefined {
@@ -378,6 +402,7 @@ export function createWorld(
           bodyYaw: bodyYaw === undefined ? undefined : Math.atan2(Math.sin(bodyYaw), Math.cos(bodyYaw)),
           pitch: clamp(pos.pitch, -1.5, 1.5),
           seated: pos.seated === true,
+          punt: teleport === true || pos.seated === true ? undefined : cleanPunt(pos.punt, x, z),
         }
         const region = area(point.x, point.z)
         // Resolve simultaneous attempts to take the same chair in server order.
@@ -505,6 +530,7 @@ export function createWorld(
         player.slot = freeSlot(room)
         if (room.lobby) {
           Object.assign(player, spawn('parade', player.slot))
+          delete player.punt
           player.zone = 'parade'
           player.bodyYaw = player.yaw
           socket.emit('warp', player)
