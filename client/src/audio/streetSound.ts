@@ -64,6 +64,9 @@ function mixStreet(
   master.gain.value = 0
   master.connect(ctx.destination)
   const active = new Set<AudioBufferSourceNode>()
+  type Anchor = 'market' | 'square' | 'parade' | 'mary' | 'trinity'
+  const anchored = new Map<AudioBufferSourceNode, (now: number) => void>()
+  let field: ReturnType<typeof surroundings>
   function source(kind: Effect, pan: number, level: number) {
     const play = ctx.createBufferSource(),
       position = ctx.createStereoPanner(),
@@ -75,6 +78,7 @@ function mixStreet(
     active.add(play)
     play.onended = () => {
       active.delete(play)
+      anchored.delete(play)
       play.disconnect()
       gain.disconnect()
       position.disconnect()
@@ -82,9 +86,18 @@ function mixStreet(
     }
     return { play, gain, position }
   }
-  function shot(kind: Effect, level: number, pan: number, pitch = 1, delay = 0) {
+  function shot(kind: Effect, volume: number, where: number | Anchor, pitch = 1, delay = 0) {
+    const anchor = typeof where === 'number' ? undefined : field[where]
+    const level = volume * (anchor?.level ?? 1)
     if (level < 0.0003 || active.size >= 24) return
-    const { play, gain } = source(kind, pan, level)
+    const { play, gain, position } = source(kind, typeof where === 'number' ? where : field[where].pan, level)
+    // Long bell tails and voices stay at their source as the listener turns
+    // or changes location, including delayed replies after a teleport.
+    if (typeof where !== 'number')
+      anchored.set(play, (now) => {
+        gain.gain.setTargetAtTime(volume * field[where].level, now, 0.1)
+        position.pan.setTargetAtTime(field[where].pan, now, 0.08)
+      })
     play.connect(gain)
     play.playbackRate.value = pitch
     play.start(ctx.currentTime + delay)
@@ -101,11 +114,18 @@ function mixStreet(
     play.playbackRate.value = random(0.79, 1.12)
     play.connect(filter).connect(gain)
     play.start(0, random(0, 3))
+    let previous = 0,
+      balance = 0,
+      frequency = hz
     return (level: number, pan = 0, freq = hz) => {
       const t = ctx.currentTime
-      gain.gain.setTargetAtTime(level, t, 0.26)
-      position.pan.setTargetAtTime(pan, t, 0.14)
-      filter.frequency.setTargetAtTime(freq, t, 0.23)
+      if (level !== previous) gain.gain.setTargetAtTime(level, t, 0.26)
+      previous = level
+      if (!level) return
+      if (pan !== balance) position.pan.setTargetAtTime(pan, t, 0.14)
+      if (freq !== frequency) filter.frequency.setTargetAtTime(freq, t, 0.23)
+      balance = pan
+      frequency = freq
     }
   }
   const wind = bed(245),
@@ -124,7 +144,6 @@ function mixStreet(
   const step = strides()
   let side = 1
   let last: Pose | undefined
-  let field: ReturnType<typeof surroundings>
   const start = ctx.currentTime
   let nextSplash = 0,
     nextQuack = start + 2,
@@ -144,7 +163,10 @@ function mixStreet(
     }
     if (!gain) return
     const p = listener.current
-    if (!last || last.x !== p.x || last.z !== p.z || last.yaw !== p.yaw) field = surroundings(p)
+    if (!last || last.x !== p.x || last.z !== p.z || last.yaw !== p.yaw) {
+      field = surroundings(p)
+      for (const follow of anchored.values()) follow(now)
+    }
     last = p
     const { water, leaves, traffic, market, square, parade, mary, trinity, ducks } = field
     const car = nearby('car'),
@@ -201,24 +223,19 @@ function mixStreet(
       nextBike = now + random(17, 42)
     }
     if (now >= nextVoice) {
-      const hub = market.level > square.level ? market : square
-      const crowd = hub.level > parade.level ? hub : parade
-      if (crowd.level) {
-        shot(
-          'voices',
-          crowd.level * (night ? 0.018 : rain ? 0.062 : 0.112),
-          crowd.pan * 0.8,
-          random(0.81, 1.14)
-        )
+      const hub = market.level > square.level ? 'market' : 'square'
+      const crowd = field[hub].level > parade.level ? hub : 'parade'
+      if (field[crowd].level) {
+        shot('voices', night ? 0.018 : rain ? 0.062 : 0.112, crowd, random(0.81, 1.14))
         nextVoice = now + random(1.15, 2.25) * (night ? 4 : 1)
       }
     }
     // Condensed, illustrative clock calls. Trinity replies on a higher bell.
     if (!night && now >= nextBell && (mary.level || trinity.level)) {
       const college = trinity.level > mary.level
-      const at = college ? trinity : mary
-      shot('bell', at.level * 0.051, at.pan, college ? 0.69 : 0.92)
-      shot('bell', at.level * 0.043, at.pan, college ? 1.17 : 0.73, 1.42)
+      const at = college ? 'trinity' : 'mary'
+      shot('bell', 0.051, at, college ? 0.69 : 0.92)
+      shot('bell', 0.043, at, college ? 1.17 : 0.73, 1.42)
       nextBell = now + random(78, 146)
     }
   }

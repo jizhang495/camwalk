@@ -46,6 +46,17 @@ test('steps use travel, ignoring idle motion, vertical leaps, seats and teleport
   assert.equal(move(-184, 2), false)
 })
 
+test('maximum sprint speed survives the delay between pose and sound updates', () => {
+  const step = strides()
+  const run = (t: number, x: number) => step({ x, z: 0, y: 0, pitch: 0, yaw: 0 }, t)
+  assert.equal(run(0, 0), false)
+  assert.equal(run(0.08, 1.28), true)
+  assert.equal(run(0.16, 1.92), false)
+  assert.equal(run(0.24, 3.2), false)
+  assert.equal(run(0.32, 4.48), true)
+  assert.equal(run(0.56, 40), false)
+})
+
 test('motion reports expire with the walk even if callbacks are disposed out of order', () => {
   const seen: string[] = []
   const previous = listenToStreet(() => seen.push('old room'))

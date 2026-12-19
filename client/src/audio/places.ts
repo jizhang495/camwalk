@@ -131,7 +131,9 @@ export function strides() {
     last = p
     then = now
     const travel = before ? Math.hypot(p.x - before.x, p.z - before.z) : 0
-    if (!before || p.seated || before.seated || elapsed > 0.45 || travel > Math.max(0.5, elapsed * 9 + 0.16)) {
+    // The maximum 8 m/s walk can sprint at 1.6×, with Pilot emitting
+    // poses at most every 45 ms. Allow one extra interval at tick boundaries.
+    if (!before || p.seated || before.seated || elapsed > 0.45 || travel > (elapsed + 0.05) * 12.8) {
       distance = 0
       return false
     }
