@@ -2,7 +2,8 @@ import { type MutableRefObject, useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as T from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { clamp, type Item, type Player, type Pose } from '@camwalk/shared'
+import { clamp, type Item, type Player, type Pose, type PuntPose } from '@camwalk/shared'
+import { poleLength, poleStroke } from './life/poleStroke'
 
 export type Effects = { bell: number; sip: number; sparkle: number }
 type Props = {
@@ -196,14 +197,8 @@ function tailoring(coat: string, skin: string, beret: boolean) {
     boot = new Sculpture()
   thigh.tube('#4b495a', [0, -0.18, 0], 0.105, 0.08, 0.36)
   thigh.oval('#4b495a', [0, -0.36, 0], [0.08, 0.08, 0.08])
-  boot.tube('#454357', [0, -0.142, 0], 0.08, 0.064, 0.284)
-  boot.tube('#eec493', [0, -0.207, 0], 0.08, 0.08, 0.061)
-  boot.tube('#7c4434', [0, -0.309, 0], 0.089, 0.08, 0.172)
-  boot.tube('#563036', [0, -0.236, 0], 0.094, 0.093, 0.034)
-  boot.oval('#743e31', [0, -0.369, -0.05], [0.091, 0.085, 0.156], undefined, 12)
-  boot.oval('#492831', [0, -0.417, -0.055], [0.096, 0.043, 0.162], undefined, 12)
-  boot.box('#693832', [0, -0.411, 0.016], [0.148, 0.066, 0.118])
-  for (let i = 0; i < 2; i++) boot.box('#cf8650', [0, -0.28 - 0.035 * i, -0.082], [0.075, 0.012, 0.021])
+  calf(boot)
+  shoe(boot)
   const upper = sleeve.mesh(),
     lower = forearm.mesh(),
     hip = thigh.mesh(),
@@ -215,6 +210,20 @@ function tailoring(coat: string, skin: string, beret: boolean) {
     hip: [hip, hip.clone()],
     knee: [knee, knee.clone()],
   }
+}
+
+function calf(boot: Sculpture) {
+  boot.tube('#454357', [0, -0.142, 0], 0.08, 0.064, 0.284)
+  boot.tube('#eec493', [0, -0.207, 0], 0.08, 0.08, 0.061)
+  boot.tube('#7c4434', [0, -0.309, 0], 0.089, 0.08, 0.172)
+  boot.tube('#563036', [0, -0.236, 0], 0.094, 0.093, 0.034)
+}
+
+function shoe(boot: Sculpture) {
+  boot.oval('#743e31', [0, -0.369, -0.05], [0.091, 0.085, 0.156], undefined, 12)
+  boot.oval('#492831', [0, -0.417, -0.055], [0.096, 0.043, 0.162], undefined, 12)
+  boot.box('#693832', [0, -0.411, 0.016], [0.148, 0.066, 0.118])
+  for (let i = 0; i < 2; i++) boot.box('#cf8650', [0, -0.28 - 0.035 * i, -0.082], [0.075, 0.012, 0.021])
 }
 
 export function present(item: Item) {
@@ -603,7 +612,98 @@ function avatarModel(coat: string, slot: number, name: string, local: boolean) {
   root.add(hand)
   const fx = particles()
   hand.add(fx.spark, fx.steam)
-  return { root, person, tag, badge, pip, head, body, hand, viewSleeve, fx }
+  let till: ReturnType<typeof tillRig> | undefined
+  function punting(pose: PuntPose | undefined, first: boolean, pitch: number) {
+    if (pose?.control) {
+      till ??= tillRig(person, body, head.face)
+      till.animate(pose, first, pitch)
+    } else if (till?.active()) till.release()
+  }
+  return { root, person, tag, badge, pip, head, body, hand, viewSleeve, fx, punting }
+}
+
+// Only build the pole and split boots for someone who takes the till. Reuse
+// their face, outfit, sleeves and hands, even in first person.
+function tillRig(person: T.Group, body: ReturnType<typeof tailoring>, face: T.Object3D) {
+  const rig = poleStroke()
+  const extras = new T.Group()
+  const shaft = new Sculpture()
+  shaft.tube('#c5c0ad', [0, poleLength / 2, 0], 0.022, 0.024, poleLength)
+  shaft.tube('#514f48', [0, 0.084, 0], 0.027, 0.032, 0.17)
+  shaft.tube('#6b4132', [0, poleLength - 0.088, 0], 0.027, 0.026, 0.184)
+  shaft.tube(brass, [0, poleLength - 0.155, 0], 0.028, 0.028, 0.017)
+  const pole = shaft.mesh()
+  const lower = new Sculpture(),
+    foot = new Sculpture()
+  calf(lower)
+  shoe(foot)
+  const shin = lower.mesh(),
+    boot = foot.mesh()
+  const legs = [shin, shin.clone()]
+  extras.add(pole)
+  for (let i = 0; i < 2; i++) {
+    const fixed = i ? boot.clone() : boot
+    const { x, z } = rig.limbs[i].ankle
+    fixed.position.set(x, 0.46, z)
+    extras.add(legs[i], fixed)
+  }
+  for (const child of extras.children) child.castShadow = child.receiveShadow = true
+  person.add(extras)
+  const axis = new T.Vector3()
+  function link(mesh: T.Mesh, start: T.Vector3, end: T.Vector3) {
+    mesh.position.copy(start)
+    mesh.quaternion.setFromUnitVectors(down, axis.subVectors(end, start).normalize())
+  }
+  function animate({ phase, stroke, drive, steer, low }: PuntPose, first: boolean, pitch: number) {
+    rig.sample(phase, stroke, drive, steer, low)
+    // The real grip sits beside the eye, outside the first-person frustum.
+    // Bring both hands and the pole forward together, keeping their contacts.
+    if (first) {
+      const reach = 0.39 - 0.24 * low
+      rig.heel.z -= reach
+      for (const { side, hand, shoulder, elbow } of rig.limbs) {
+        shoulder.set(side * 0.16, 1.075 - 0.5 * low, 0.08)
+        hand.z -= reach
+        elbow
+          .set(side * 0.127, -0.159, 0.185)
+          .setLength(0.275)
+          .add(hand)
+      }
+    }
+    extras.visible = true
+    pole.position.copy(rig.heel)
+    pole.quaternion.setFromUnitVectors(T.Object3D.DEFAULT_UP, rig.shaft)
+    face.visible = body.torso.visible = !first
+    face.position.copy(rig.head)
+    face.rotation.set(pitch * 0.55 - 0.16 * low, -0.23 - 0.19 * steer, 0)
+    body.torso.quaternion.copy(rig.torso)
+    body.torso.scale.y = 1
+    body.torso.position.set(0, -0.82, 0).applyQuaternion(rig.torso).add(rig.waist)
+    for (let i = 0; i < 2; i++) {
+      const { hip, ankle, knee, shoulder, elbow, hand } = rig.limbs[i]
+      body.knee[i].visible = false
+      link(body.hip[i], hip, knee)
+      link(legs[i], knee, ankle)
+      link(body.upper[i], shoulder, elbow)
+      body.upper[i].scale.y = first ? shoulder.distanceTo(elbow) / 0.286 : 1
+      link(body.lower[i], elbow, hand)
+      body.lower[i].scale.y = 1
+    }
+  }
+  function release() {
+    extras.visible = false
+    face.visible = body.torso.visible = true
+    face.position.set(0, 0, 0)
+    face.rotation.set(0, 0, 0)
+    body.torso.position.set(0, 0, 0)
+    body.torso.quaternion.identity()
+    for (let i = 0; i < 2; i++) {
+      body.knee[i].visible = true
+      body.hip[i].quaternion.identity()
+      body.upper[i].scale.y = 1
+    }
+  }
+  return { animate, release, active: () => extras.visible }
 }
 
 // Attached primitives opt out of Fiber disposal. Dispose every shared resource exactly once.
@@ -646,12 +746,13 @@ export function Avatar({ player, pose, local, third, ages, hudHidden, speaking }
 
   useFrame(({ camera, size: viewport }, delta) => {
     const { body, person, tag, badge, head, pip, hand, viewSleeve, fx } = rig
-    const { x, y, z, yaw, pitch, bodyYaw = yaw, seated } = pose.current
+    const { x, y, z, yaw, pitch, bodyYaw = yaw, seated, punt } = pose.current
+    const controlling = !!punt?.control
     const m = motion.current!
     const t = performance.now() / 1000
     const cameraDistance = Math.hypot(
       camera.position.x - x,
-      camera.position.y - y - (seated ? 1.3 : 1.62),
+      camera.position.y - y - (seated ? 1.3 : 1.62) + (controlling ? 0.54 * punt.low : 0),
       camera.position.z - z
     )
     const first = local && (third.current < 0.18 || cameraDistance < 0.64)
@@ -666,7 +767,7 @@ export function Avatar({ player, pose, local, third, ages, hudHidden, speaking }
     const turn = bodyYaw - person.rotation.y
     const maxTurn = 4 * Math.PI * delta
     person.rotation.y =
-      !m.init || seated || distance > 5
+      !m.init || seated || controlling || distance > 5
         ? bodyYaw
         : person.rotation.y + clamp(Math.atan2(Math.sin(turn), Math.cos(turn)), -maxTurn, maxTurn)
     m.init = true
@@ -674,26 +775,23 @@ export function Avatar({ player, pose, local, third, ages, hudHidden, speaking }
     m.z = z
     m.move = T.MathUtils.damp(
       m.move,
-      seated ? 0 : Math.min(distance / Math.max(0.001, delta * 1.48), 1),
+      seated || controlling ? 0 : Math.min(distance / Math.max(0.001, delta * 1.48), 1),
       11,
       delta
     )
-    m.step += Math.min(0.52, distance * 3.7)
-    const walk = seated ? 0 : Math.sin(m.step) * m.move
+    if (!controlling) m.step += Math.min(0.52, distance * 3.7)
+    const walk = seated || controlling ? 0 : Math.sin(m.step) * m.move
     const bob = seated ? -0.32 : Math.abs(walk) * 0.029
-    const height = 1.62 + bob
+    const height = 1.62 + bob - (controlling ? 0.54 * punt.low : 0)
     const halfY = 1 / camera.projectionMatrix.elements[5],
       halfX = 1 / camera.projectionMatrix.elements[0]
     const worldHand = m.aim
-    person.visible = !first
+    person.visible = !first || controlling
     person.position.set(x, y, z)
-    if (!first) {
-      head.face.position.y = height - 0.03
-      head.face.rotation.x = clamp(pitch, -0.74, 0.86) * Math.max(0, Math.cos(yaw - bodyYaw))
+    const look = clamp(pitch, -0.74, 0.86) * Math.max(0, Math.cos(yaw - bodyYaw))
+    rig.punting(punt, first, look)
+    if (person.visible) {
       head.blink.scale.y = (t + slot * 1.7) % 4.55 < 0.108 ? 0.1 : 1
-      // Bunch the hem up at the seat, leaving the collar aligned with the head.
-      body.torso.scale.y = seated ? 0.84 : 1
-      body.torso.position.y = bob + (1 - body.torso.scale.y) * 1.34
       if (tag) {
         tag.position.y = height + 0.49
         tag.visible = !hudHidden && camera.position.distanceToSquared(person.position) < 360
@@ -703,6 +801,13 @@ export function Avatar({ player, pose, local, third, ages, hudHidden, speaking }
         badge.position.y = height + 0.75
         badge.scale.setScalar(0.24 + Math.sin(t * 12) * 0.015)
       }
+    }
+    if (!first && !controlling) {
+      head.face.position.y = height - 0.03
+      head.face.rotation.x = look
+      // Bunch the hem up at the seat, leaving the collar aligned with the head.
+      body.torso.scale.y = seated ? 0.84 : 1
+      body.torso.position.y = bob + (1 - body.torso.scale.y) * 1.34
       for (let i = 0; i < 2; i++) {
         const s = i === 0 ? -1 : 1
         const knee = body.knee[i],
@@ -732,8 +837,8 @@ export function Avatar({ player, pose, local, third, ages, hudHidden, speaking }
         }
       }
     }
-    hand.visible = !!gift
-    if (gift) {
+    hand.visible = !!gift && !controlling
+    if (gift && !controlling) {
       viewSleeve.visible = first
       // Shorten long props in first person so even the top stays in the frame.
       const size = first && gift.long ? 0.34 : 1
