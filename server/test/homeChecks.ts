@@ -27,6 +27,7 @@ import {
   type HomePlan,
 } from '../../client/src/three/regional/homePlan'
 import { joinedEdge, paintLoft, ridgeLine, slopes, wallTop } from '../../client/src/three/regional/homeRoof'
+import { stepsOf } from '../../client/src/three/regional/homeTerracePlan'
 import { footWidth, streets } from '../../client/src/three/regional/roadSection'
 import { studies } from '../../client/src/three/regional/streetStudies'
 import { openings, paintHome, threshold } from '../../client/src/three/regional/suburbanHome'
@@ -94,9 +95,29 @@ export class Faces {
     const turn = new T.Quaternion().setFromEuler(new T.Euler(a, b, c))
     this.solid(cube, new T.Matrix4().compose(new T.Vector3(x, y, z), turn, new T.Vector3(w, h, d)))
   }
-  cyl(x: number, y: number, z: number, top: number, bottom: number, h: number, tint: string, sides = 12) {
+  cyl(
+    x: number,
+    y: number,
+    z: number,
+    top: number,
+    bottom: number,
+    h: number,
+    tint: string,
+    sides = 12,
+    a = 0,
+    b = 0,
+    c = 0
+  ) {
     this.tint(tint)
-    this.solid(new T.CylinderGeometry(top, bottom, h, sides), new T.Matrix4().setPosition(x, y, z))
+    const turn = new T.Quaternion().setFromEuler(new T.Euler(a, b, c))
+    this.solid(
+      new T.CylinderGeometry(top, bottom, h, sides),
+      new T.Matrix4().compose(new T.Vector3(x, y, z), turn, new T.Vector3(1, 1, 1))
+    )
+  }
+  ball(x: number, y: number, z: number, a: number, b: number, c: number, tint: string) {
+    this.tint(tint)
+    this.solid(new T.SphereGeometry(1, 8, 6), new T.Matrix4().makeScale(a, b, c).setPosition(x, y, z))
   }
   sign(_x: number, _y: number, _z: number, w: number, h: number, text: string, back: string, ink: string) {
     this.tint(back)
@@ -669,7 +690,7 @@ function standsOnGround(p: HomePlan) {
         const door = o.kind !== 'window'
         // Glass down to the floor is a garden door.
         if (!door && (o.low > 0.6 || o.top - o.low < 1.9)) continue
-        // A front door may have a step. A hatch above the ground is no door.
+        // A front door may have a step, or a flight up to `raise`. A hatch above the ground is no door.
         const front = block === p.main && edge.face === 'front' && o.kind !== 'passage' && o.style !== 'garage'
         if (o.low > 1.2) continue
         const w = long(edge)
@@ -680,8 +701,11 @@ function standsOnGround(p: HomePlan) {
           return walkHeight(...toWorld(p.frame, at)) - p.datum
         })
         const above = o.low - Math.max(...grounds)
+        const flight = front && stepsOf(p.options).count ? p.options.raise! : 0
+        if (flight)
+          assert.ok(above > flight - 0.1, `${p.id} buries its steps by ${(flight - above).toFixed(2)}`)
         assert.ok(
-          above > -0.03 && above < (front ? 0.4 : 0.14),
+          above > -0.03 && above < (flight ? flight + 0.1 : front ? 0.4 : 0.14),
           [p.id, edge.face, o.kind, above.toFixed(2), 'over the ground'].join(' ')
         )
       }
