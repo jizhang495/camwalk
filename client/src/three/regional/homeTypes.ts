@@ -1,5 +1,6 @@
 import { estateTypes } from './homeEstateTypes'
 import { villaTypes, type Dormer, type VillaOptions } from './homeVillaTypes'
+import { terraceTypes, withCoat, type TerraceOptions } from './homeTerraceTypes'
 
 // Suburban homes as plain data. Navigation reads this file too, so keep it
 // free of rendering code. Left and right are seen from the street, facing the
@@ -7,8 +8,11 @@ import { villaTypes, type Dormer, type VillaOptions } from './homeVillaTypes'
 // colour seen in flat daylight. The painter allows for the material scan.
 
 type Hex = `#${string}`
-/** `board` is smooth painted boarding, `plank` rough upright boards with open joints and `zinc` metal with seams. */
-type Walling = 'brick' | 'gault' | 'render' | 'dash' | 'tile' | 'board' | 'plank' | 'zinc'
+/**
+ * `board` is smooth painted boarding, `plank` rough upright boards with open joints, `zinc` metal with
+ * seams and `painted` brickwork under paint.
+ */
+type Walling = 'brick' | 'gault' | 'render' | 'dash' | 'tile' | 'board' | 'plank' | 'zinc' | 'painted'
 type Roofing = 'plain' | 'concrete' | 'pantile' | 'slate' | 'felt' | 'zinc'
 /** A wall finish with an optional colour: `dash:#b9a98c`. */
 export type Finish = Walling | `${Walling}:${Hex}`
@@ -99,6 +103,8 @@ export type Bay = {
   gable?: Finish
   /** Colour of a parapet and the plain parts of a stone bay. */
   paint?: Hex
+  /** Piers and heads in brick instead of stone. For the terraces with `thrift`. */
+  brick?: Finish
   /** A second one at the same distance from the other end. */
   twin?: boolean
   /** Sunk discs in a row on the parapet. */
@@ -136,6 +142,8 @@ export type DoorStyle =
   | 'half'
   | 'fan'
   | 'tall'
+  /** Two long panels under a fanlight. For the terraces with `thrift`. */
+  | 'long'
   | 'plank'
   | 'garage'
   /** Coloured leaded glass over two panels. */
@@ -159,7 +167,8 @@ export type Edging =
   /** No garden. The pavement runs up to the wall. */
   | 'paved'
 
-export type HomeOptions = VillaOptions & {
+type Extra = VillaOptions & TerraceOptions
+export type HomeOptions = Extra & {
   /** Front edge in the original outline, or its first and last edge on a stepped front. */
   edge?: number | [first: number, last: number]
   eaves?: number
@@ -940,6 +949,9 @@ export const homeTypes = {
   // Edwardian villas, and houses with front gables between the wars.
   ...villaTypes,
 
+  // Terraces of Petersfield and Romsey.
+  ...terraceTypes,
+
   // Small buildings in gardens and yards.
   garage: {
     ...base,
@@ -993,5 +1005,5 @@ export function resolve(type: HomeType, ...changes: (HomeChange | undefined)[]):
       bay: bay === false ? undefined : bay ? fullBay(result.bay, bay) : result.bay,
     }
   }
-  return result
+  return withCoat(result)
 }

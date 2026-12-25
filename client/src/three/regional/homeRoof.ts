@@ -19,6 +19,7 @@ import {
   type PlacedBay,
   type Plane,
 } from './homePlan'
+import { terraceStack } from './homeTerrace'
 
 // Roofs are the lowest of their slopes at every point, so hips, ridges and
 // gables always close, on a stepped outline too. A home cuts its own share
@@ -567,6 +568,7 @@ export function paintStack(k: Kit, plan: HomePlan, u: number, v: number, top: nu
     [-1, 1].map((t) => roofHeight(plan.main.planes, [u + (s * wide) / 2, v + (t * long) / 2]))
   )
   const low = Math.min(...around) - 0.35
+  if (options.thrift && !far) return terraceStack(k, plan, u, v, low, top, pots)
   k.at(u, 0, -v, 0, () => {
     for (let i = 0; i < 4; i++) {
       const w = i % 2 ? long : wide,

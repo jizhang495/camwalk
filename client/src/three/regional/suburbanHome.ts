@@ -47,6 +47,8 @@ import {
   ridgeLine,
   wallTop,
 } from './homeRoof'
+import { paintCellar, paintShop, paintSteps, shopOpening, splayOpenings } from './homeShop'
+import { cogs, terraceBay, terraceEaves, terraceOpening, terraceTrifles } from './homeTerrace'
 import type { Bay, WallPlan, Window } from './homeTypes'
 import { paintDormers, paintGables } from './homeVilla'
 
@@ -55,9 +57,10 @@ const reveal = 0.09
 
 /** Threshold of the front door over the datum of the home. */
 export function threshold(plan: HomePlan, inStreet = true) {
-  if (!inStreet) return 0.06
-  const [x, z] = toWorld(plan.frame, [plan.door, plan.options.porch === 'glazed' ? -1.45 : -0.3])
-  return walkHeight(x, z) - plan.datum + 0.07
+  const { porch, raise = 0 } = plan.options
+  if (!inStreet) return 0.06 + raise
+  const [x, z] = toWorld(plan.frame, [plan.door, porch === 'glazed' ? -1.45 : -0.3])
+  return walkHeight(x, z) - plan.datum + 0.07 + raise
 }
 /** Highest ground along the foot of an opening, over the datum of the home. */
 export function groundAt(plan: HomePlan, { p, q }: Edge, x: number, w: number, inStreet = true) {
@@ -174,6 +177,17 @@ export function openings(plan: HomePlan, block: Block, edge: Edge, inStreet = tr
     for (const [at, wd, n = 1, head, h] of about.gable ?? []) inGable(at * w, wd, n, head, h)
     return result
   }
+  if (edge.splay) {
+    const step = groundAt(plan, edge, w / 2, 1, inStreet) + 0.07
+    for (const o of splayOpenings(plan, w, step, ground, heads)) add(o)
+    return result
+  }
+  // A shopfront takes its place before the other windows of its floor.
+  const shopfront = block === plan.main && shopOpening(plan, edge, w, heads(1) - high)
+  if (shopfront) {
+    const low = groundAt(plan, edge, shopfront.x, shopfront.w, inStreet) + 0.06
+    add({ ...shopfront, low }, 0.05)
+  }
   if (block === plan.main && edge.face === 'front') {
     // Positions run from the door end to the far end.
     const place = (at: number) => u(side > 0 ? wide * (1 - at) : wide * at)
@@ -207,7 +221,10 @@ export function openings(plan: HomePlan, block: Block, edge: Edge, inStreet = tr
           x: u(plan.door),
           w: doorWidth(plan),
           low: step,
-          top: step + tall[kind],
+          top:
+            options.thrift && (kind === 'door' || kind === 'recess') && Math.abs(heads(0) - step - 2.4) < 0.3
+              ? heads(0)
+              : step + tall[kind],
           deep: deep[kind],
         },
         0.06
@@ -300,10 +317,10 @@ export function openings(plan: HomePlan, block: Block, edge: Edge, inStreet = tr
     if (two)
       add({
         x: w / 2,
-        w: Math.min(w - 0.9, 1.4),
-        low: upper - high,
+        w: Math.min(w - 0.9, options.thrift ? 0.95 : 1.4),
+        low: upper - (options.thrift ? 1.2 : high),
         top: upper,
-        lights: 2,
+        lights: options.thrift ? 1 : 2,
         plain: !front,
       })
     return result
@@ -457,7 +474,14 @@ function paintBlock(k: Kit, plan: HomePlan, block: Block) {
       const base = wing?.open ?? foot
       paintWall(k, { w, base, tops, holes: far ? [] : holes, paint, phase })
       for (const o of holes) {
-        if (o.kind === 'window') paintWindow(k, plan, o, w)
+        if (
+          options.thrift &&
+          !far &&
+          terraceOpening(k, plan, o, paint, block === plan.main && edge.face === 'front')
+        )
+          continue
+        if (o.kind === 'shop') paintShop(k, plan, o, edge)
+        else if (o.kind === 'window') paintWindow(k, plan, o, w)
         else paintDoor(k, plan, far && o.kind !== 'passage' ? { ...o, kind: 'door', deep: 0 } : o, paint)
       }
       const blocked = holes.slice()
@@ -475,15 +499,22 @@ function paintBlock(k: Kit, plan: HomePlan, block: Block) {
           const [l, r] = under(tops, up)
           for (const [a, b] of gaps(w, y, up, blocked, 0.1))
             if (Math.min(b, r) - Math.max(a, l) > 0.05)
-              panel(k, Math.max(a, l), Math.min(b, r), y, up, 0.012, coat(band), phase)
+              if (options.thrift && !far && edge.face === 'front' && /band|both/.test(options.cogged ?? ''))
+                cogs(k, Math.max(a, l), Math.min(b, r), y, bandHigh, coat(band), phase)
+              else panel(k, Math.max(a, l), Math.min(b, r), y, up, 0.012, coat(band), phase)
         }
       if (block === plan.main && plinth && !joinedEdge(edge))
         for (const [a, b] of gaps(w, foot, foot + plinthHigh, blocked, 0))
-          panel(k, a, b, foot, plinthHigh, 0.014, coat(plinth), phase)
+          panel(k, a, b, foot, plinthHigh + (options.raise ?? 0), 0.014, coat(plinth), phase)
       if (!far) paintJoints(k, plan, block, edge, w, base, tops, holes)
       if (block === plan.main && edge.face === 'front' && !far) {
-        paintDoorLintel(k, plan, edge, holes)
-        if (dentil) paintDentils(k, w, Math.min(...tops.map((t) => t[1])), coat(dentil), phase)
+        if (options.cellar && !edge.splay) paintCellar(k, plan, edge.p[0], w, threshold(plan, inStreet))
+        if (!options.arch || options.arch === 'flat') paintDoorLintel(k, plan, edge, holes)
+        if (options.thrift && !edge.splay)
+          terraceTrifles(k, plan, edge.p[0], holes, threshold(plan, inStreet) - 0.07)
+        const eaves = Math.min(...tops.map((t) => t[1]))
+        if (dentil && options.thrift) terraceEaves(k, plan, w, eaves, coat(dentil), phase)
+        else if (dentil) paintDentils(k, w, eaves, coat(dentil), phase)
         if (panels)
           for (const o of holes)
             if (o.low > 2.4 && o.w > panelFrom)
@@ -526,7 +557,9 @@ function paintBlock(k: Kit, plan: HomePlan, block: Block) {
 function paintDoorLintel(k: Kit, plan: HomePlan, { p: [u] }: Edge, holes: Hole[]) {
   const { options, side, wide, door, joined } = plan
   const { doorLintel, lintel, camber } = options
-  const hole = holes.find((o) => o.kind === 'door' && Math.abs(o.x + u - door) < 0.01)
+  const hole = holes.find(
+    (o) => (o.kind === 'door' || (options.thrift && o.kind === 'recess')) && Math.abs(o.x + u - door) < 0.01
+  )
   if (!doorLintel || !lintel || !hole) return
   const next = side && joined[side > 0 ? 1 : 0]
   const shared =
@@ -831,8 +864,11 @@ export function paintHome(k: Kit, plan: HomePlan) {
     if (inStreet) paintSeam(k, plan)
     const step = threshold(plan, inStreet)
     if (options.doorStyle !== 'garage') paintPorch(k, plan, step)
+    paintSteps(k, plan, step)
     const ground = inStreet ? Math.min(0, step - 0.1) : 0
-    for (const bay of frontBays(plan)) paintBay(k, plan, bay, ground, bayHeads(plan, bay))
+    for (const bay of frontBays(plan))
+      if (!terraceBay(k, plan, bay, ground, bayHeads(plan, bay)))
+        paintBay(k, plan, bay, ground, bayHeads(plan, bay))
     for (const { edge, bay } of endBays(plan))
       alongEdge(k, edge.p, edge.q, () => paintBay(k, plan, bay, ground, bayHeads(plan, bay)))
     paintStacks(k, plan)

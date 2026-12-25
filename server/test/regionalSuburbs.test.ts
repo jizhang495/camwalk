@@ -400,7 +400,8 @@ test('The main roof meets its walls at the eaves and hips every free end which a
         )
     if (ridges !== 'along' || p.ridge - p.eaves < 0.5) continue
     for (const end of [0, 1] as const) {
-      if (p.joined[end]) continue
+      // The slope over a splayed corner runs up into the gable beside it.
+      if (p.joined[end] || p.main.edges.some((e) => e.splay)) continue
       const wall = p.main.edges
         .filter((e) => e.face === (end ? 'right' : 'left'))
         .sort((a, b) => long(b) - long(a))[0]
@@ -443,8 +444,8 @@ test('Doors and windows stay inside their walls and each home opens at the groun
         holes.forEach((o, i) => {
           const roof = Math.min(above(o.x - o.w / 2), above(o.x + o.w / 2))
           const about = [p.id, p.type, edge.face, o.kind, o.x].join(' ')
-          // A passage runs along the party wall.
-          const beside = o.kind === 'passage' ? jamb - 0.001 : 0.05
+          // A passage runs along the party wall and a shopfront fills the whole front.
+          const beside = o.kind === 'passage' ? jamb - 0.001 : o.kind === 'shop' ? 0.049 : 0.05
           assert.ok(o.x - o.w / 2 > beside && o.x + o.w / 2 < w - beside, about + ' crosses a corner')
           assert.ok(o.top < roof - 0.05 && o.top - o.low > 0.29, about + ' reaches the roof')
           for (const c of edge.covers)
@@ -460,7 +461,7 @@ test('Doors and windows stay inside their walls and each home opens at the groun
             )
         })
         const entrances = holes.filter(
-          (o) => o.kind !== 'window' && o.style !== 'plank' && (o.style as string) !== 'garage'
+          (o) => !/window|shop/.test(o.kind) && o.style !== 'plank' && (o.style as string) !== 'garage'
         ).length
         if (block === p.main && edge.face === 'front') doors += entrances
         // The way in can lie in a porch of brick.
@@ -474,7 +475,7 @@ test('Doors and windows stay inside their walls and each home opens at the groun
       )
     const [x, z] = toWorld(p.frame, [p.door, -0.3])
     const step = threshold(p) + p.datum - walkHeight(x, z)
-    assert.ok(step > 0.02 && step < 0.24, p.id + ' doorstep ' + step)
+    assert.ok(step > 0.02 && step < 0.24 + (p.options.raise ?? 0), p.id + ' doorstep ' + step)
   }
 })
 

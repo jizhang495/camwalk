@@ -44,7 +44,7 @@ const white = '#f0efea'
 const lead = '#6b6e70'
 
 export type Hole = {
-  kind: 'window' | 'door' | 'arch' | 'recess' | 'round' | 'passage'
+  kind: 'window' | 'door' | 'arch' | 'recess' | 'round' | 'passage' | 'shop'
   /** Centre along the wall, seen from outside. */
   x: number
   w: number
@@ -503,7 +503,7 @@ const arcSteps = 8
 // Vite reads `of/2` as the start of a regular expression.
 const crown = arcSteps * 0.5
 /** Fill the corners over a round head of the given radius. */
-function spandrels(k: Kit, x: number, spring: number, r: number, wall: Coat, z = 0) {
+export function spandrels(k: Kit, x: number, spring: number, r: number, wall: Coat, z = 0) {
   for (const s of [0, 1]) {
     const corner: Vec2 = [x + (s ? r : -r), spring + r]
     const from = s ? crown : 0
@@ -519,7 +519,7 @@ function arc(x: number, spring: number, radius: number, i: number): Vec2 {
   return [x + radius * Math.cos(t), spring + radius * Math.sin(t)]
 }
 /** Ring of bricks round the head, with its soffit running back to `deep`. A coat of render or paint hides them. */
-function voussoirs(k: Kit, x: number, spring: number, r: number, deep: number, brick: Coat, wall: Coat) {
+export function voussoirs(k: Kit, x: number, spring: number, r: number, deep: number, brick: Coat, wall: Coat) {
   const hidden = brick.tint === wall.tint && !/^(brick|stock):/.test(brick.tint)
   const proud = hidden ? 0 : 0.02,
     ring = 0.225
@@ -1074,7 +1074,7 @@ function grown(line: Vec2[], by: number): Vec2[] {
   })
 }
 /** Flat top with an upright edge. */
-function capOver(k: Kit, line: Vec2[], y: number, out: number, h: number, edge: string) {
+export function capOver(k: Kit, line: Vec2[], y: number, out: number, h: number, edge: string) {
   const ring = grown(line, out)
   for (let i = 1; i < ring.length; i++)
     onFacet(k, ring[i - 1], ring[i], (l) => sheet(k, 0, l, y, y + h, 0, edge))
@@ -1091,7 +1091,7 @@ function underside(k: Kit, ring: Vec2[], y: number, tint: string) {
   }
 }
 /** Hipped roof with one slope over each side of the bay. */
-function hipOver(k: Kit, plan: HomePlan, bay: PlacedBay, line: Vec2[], y: number) {
+export function hipOver(k: Kit, plan: HomePlan, bay: PlacedBay, line: Vec2[], y: number) {
   const { options, far } = plan
   const ring = grown(line, 0.13)
   const cover = !options.hood || options.hood.startsWith('#') ? (options.cover ?? 'plain') : options.hood
