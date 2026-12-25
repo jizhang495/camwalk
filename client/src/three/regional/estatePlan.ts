@@ -13,6 +13,7 @@ import { schoolCourt, schoolCourtGround } from './catharinePlan'
 import { midwinterGround, midwinterId } from './kimberleyCorners'
 import { memorialPassages } from './memorialPlan'
 import { newCourtOpen } from './newCourtPlan'
+import { quaysideOpen } from './quaysidePlan'
 import { raisedOpen } from './sidgwickRaisedPlan'
 import { courtFloor, courtId } from './victoriaPlan'
 
@@ -267,6 +268,7 @@ for (const site of region.buildings)
   else if (site.id === courtId) flats.set(site, courtFloor)
   else if (site.id === schoolCourt.id && schoolCourtGround) flats.set(site, schoolCourtGround)
   else if (economicsOpen.has(site)) flats.set(site, economicsOpen.get(site)!)
+  else if (quaysideOpen.has(site)) flats.set(site, quaysideOpen.get(site)!)
 /**
  * What navigation needs of each block, and of the homes over a passage: the solid parts of the
  * ground floor, the ceilings of the open rest and the ways through it. The cloister below the
