@@ -50,7 +50,7 @@ import {
 // Roofs, the debating chamber, the link of 2021 and the back towards Park
 // Street. Ridges and eaves come from the laser survey of December 2019. The
 // link is younger, so its heights come from photographs.
-// https://www.geograph.org.uk/photo/6950195 (rear)
+// https://www.geograph.org.uk/photo/6950195 (back, 1 September 2021)
 // https://www.geograph.org.uk/photo/6864775 (link, 11 June 2021)
 const plum = 'brick:#b39788',
   lime = 'portland:#ddd0b6',
@@ -80,15 +80,17 @@ export function roofs(k: Kit) {
     }
   }
   const { from, to } = great
-  ridge(11.45, 2.25, 10.8, 13.9, -2.4, 4)
-  ridge((from + to) / 2, (to - from) / 2, 11.5, 16.2, great.front + 0.1, 14.5)
+  ridge(11.45, 2.25, 10.8, 13.9, -2.4, 2.5)
+  ridge((from + to) / 2, (to - from) / 2, 11.5, 16.2, great.front + 0.1, 18)
   // Pavilion: its front is not quite square to the ridge.
   const front = [place(pavilion, -0.1, 0.1), place(pavilion, pavilionLength + 0.35, 0.1)],
     back = [place(hall, -6.8, 9), place(hall, 0.35, 5)],
     peak = place(pavilion, pavilionLength / 2, 0.1),
-    rear = place(hall, -3.3, 7)
+    rear = place(hall, -3.3, 3.4)
   roof(k, [up(front[1], 9.1), up(back[1], 9.1), up(rear, 14), up(peak, 14)])
   roof(k, [up(back[0], 9.1), up(front[0], 9.1), up(peak, 14), up(rear, 14)])
+  roof(k, [up(back[1], 9.1), up(back[0], 9.1), up(rear, 14)])
+  plain(k, back[1], back[0], 3, 9.15, [], render)
 
   // Wing along the street, with a hipped end beside the link.
   const w = streetLength
@@ -283,10 +285,18 @@ export function link(k: Kit, foot: Foot) {
     const l = 3.95
     face(k, rect(l, w, base, 3.15), [], lime, 0.02)
     quad(k, [l, base, 0.02], [l, base, -1.9], [l, 3.15, -1.9], [l, 3.15, 0.02], lime)
-    k.cyl(4.72, 0.85, 0.03, 0.3, 0.3, 0.03, '#c8baa0', 16, Math.PI / 2)
-    k.box(4.72, 0.86, 0.05, 0.24, 0.3, 0.02, lime)
-    k.box(4.72, 0.86, 0.06, 0.05, 0.3, 0.02, '#c8baa0')
-    k.box(4.72, 0.9, 0.06, 0.24, 0.05, 0.02, '#c8baa0')
+    const arms: Vec2[] = [
+      [4.46, 1.2],
+      [4.47, 0.85],
+      [4.57, 0.64],
+      [4.72, 0.52],
+      [4.87, 0.64],
+      [4.97, 0.85],
+      [4.98, 1.2],
+    ]
+    face(k, arms, [], '#b9aa90', 0.03)
+    k.box(4.72, 0.88, 0.035, 0.09, 0.6, 0.03, lime)
+    k.box(4.72, 0.96, 0.035, 0.46, 0.09, 0.03, lime)
     // Recessed doors in dark metal.
     flat(k, 0.1, l, base, 3.15, -1.8, 'glass:#4b5a63')
     for (const x of [0.12, 1.1, 2.05, 3.0, 3.88])
@@ -367,9 +377,19 @@ export function link(k: Kit, foot: Foot) {
       flat(k, 0, v, low, 2.35, -0.02, 'glass:#43525a')
       for (let j = 0; j <= n; j++) k.box((v * j) / n, (low + 2.35) / 2, 0.03, 0.07, 2.35 - low, 0.1, frame)
       k.box(v / 2, low + 2.25, 0.03, v, 0.08, 0.1, frame)
-      k.box(v / 2, 2.5, 0.04, v, 0.34, 0.16, plum)
-      k.box(v / 2, 3.2, -0.02, v, 1.0, 0.1, 'metal:#5d5348')
-      for (let x = 0.15; x < v; x += 0.3) k.box(x, 3.2, 0.04, 0.03, 0.98, 0.03, 'metal:#4d443b')
+      // White plate over the doors, as on 1 September 2021. Its small upper line is not legible.
+      if (i === 5) {
+        k.box(v / 2, 2.08, 0.1, 1.7, 0.36, 0.04, '#eceae4')
+        k.sign(v / 2 + 0.16, 2.06, 0.125, 1.1, 0.26, 'UNION', '#eceae4', '#2b2f33', 0, {
+          font: 'Georgia, serif',
+        })
+        k.cyl(v / 2 - 0.6, 2.08, 0.12, 0.12, 0.12, 0.02, '#7a5a50', 12, Math.PI / 2)
+        for (const s of both) k.box(v / 2 + s * 0.08, 0.9, 0.1, 0.035, 1.1, 0.05, '#b9bcbd')
+      }
+      k.box(v / 2, 2.44, 0.05, v, 0.24, 0.16, lime)
+      k.box(v / 2, 2.66, 0.04, v, 0.24, 0.16, plum)
+      k.box(v / 2, 3.26, -0.02, v, 0.98, 0.1, 'metal:#5d5348')
+      for (let x = 0.3; x < v; x += 0.6) k.box(x, 3.26, 0.04, 0.03, 0.96, 0.03, 'metal:#756a55')
     })
   }
   // White range that shows above the bronze parapet.

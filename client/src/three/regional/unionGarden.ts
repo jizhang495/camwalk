@@ -508,6 +508,14 @@ function greatGable(k: Kit, foot: Foot) {
   })
 }
 
+/** Brick foot of a bay with the courses of the plinth beside it. */
+function bayFoot(k: Kit, bay: Bay, base: number) {
+  canted(k, bay, (v) => {
+    face(k, rect(0, v, base, 1.06), [], red)
+    bands(k, rect(0, v, base, 1.06), [], [[0.985, 1.06, black]])
+    plinth(k, 0, v, base)
+  })
+}
 /** Gabled front of the pavilion with its two-storey bay, in its own wall space. */
 export function pavilionFront(k: Kit, base: number) {
   const w = pavilionLength,
@@ -544,8 +552,8 @@ export function pavilionFront(k: Kit, base: number) {
   coping(k, 0, w, 9.2, 14.05, 0.02)
   finial(k, m, 14.05, 0.02, 1.35)
 
-  stage(k, bay, [base, 4.38], [1.36, 3.78], [1.45, 0.62], sooty, { rail: 0.52 })
-  belt(k, bay, 0.34, 0.14, 0.1, stone)
+  bayFoot(k, bay, base)
+  stage(k, bay, [1.06, 4.38], [1.36, 3.78], [1.45, 0.62], sooty, { rail: 0.52 })
   belt(k, bay, 1.1, 0.12, 0.09, stone)
   belt(k, bay, 4.3, 0.12, 0.22, worn)
   skirt(k, cantedLine(bay, 0.26), 4.42, cantedLine(bay, 0.12), 4.8, stoneTile)
@@ -639,8 +647,8 @@ export function wingFront(k: Kit, base: number) {
   for (const y of [1.18, 4.27, 5.85]) k.box(10.28, y, 0.1, 0.54, 0.24, 0.22, stone)
 
   const light = 'portland:#c4b799'
-  stage(k, bay, [base, 4.4], [1.36, 4.0], [0.74, 0.72], sooty, { n: 2, rail: 0.64 })
-  belt(k, bay, 0.34, 0.14, 0.1, stone)
+  bayFoot(k, bay, base)
+  stage(k, bay, [1.06, 4.4], [1.36, 4.0], [0.74, 0.72], sooty, { n: 2, rail: 0.64 })
   belt(k, bay, 1.1, 0.12, 0.09, stone)
   belt(k, bay, 4.4, 0.13, 0.14, stone)
   apron(k, bay, 4.52, 5.78)
@@ -656,12 +664,12 @@ export function wingFront(k: Kit, base: number) {
   lid(k, cantedLine(bay), 9.4, '#8d9298')
 
   // Gabled dormers: a round-headed one behind the parapet and a pointed one.
-  dormer(k, { x: 5.92, w: 3.1, foot: 8.7, eave: 10.35, apex: 12.75, back: 1.7 }, (z) => {
-    const arch: Arch = { x: 0, half: 1.0, foot: 9.75, spring: 9.9, rise: 1.0 }
+  dormer(k, { x: 5.92, w: 3.1, foot: 8.7, eave: 10.95, apex: 13.5, back: 2.6 }, (z) => {
+    const arch: Arch = { x: 0, half: 1.05, foot: 10.1, spring: 10.4, rise: 1.2 }
     return { arch, lights: 3, z }
   })
-  dormer(k, { x: 11.55, w: 1.95, foot: 8.7, eave: 10.4, apex: 12.35, back: 1.55 }, (z) => ({
-    arch: { x: 0, half: 0.62, foot: 9.35, spring: 9.95, rise: 0.92 },
+  dormer(k, { x: 11.55, w: 2.1, foot: 8.7, eave: 10.7, apex: 12.8, back: 2.2 }, (z) => ({
+    arch: { x: 0, half: 0.66, foot: 9.4, spring: 10.15, rise: 1.08 },
     lights: 3,
     z,
   }))
@@ -686,13 +694,14 @@ export function dormer(
         [0, apex],
         [-h, eave],
       ],
-      inner = hole(archLine(arch, 0.36))
+      rim = Math.min(0.36, h - arch.half - 0.1),
+      inner = hole(archLine(arch, rim))
     face(k, ring, [inner], brick)
     bands(k, ring, [inner], [[eave - 0.32, eave, stone]] as Band[])
     face(k, inner, [hole(archLine(arch, 0.02))], stone, 0.03)
     moulding(
       k,
-      [0.44, 0.34].map((g) => archLine({ ...arch, foot: arch.spring }, g)),
+      [rim + 0.07, rim - 0.03].map((g) => archLine({ ...arch, foot: arch.spring }, g)),
       [0.07, 0.03],
       worn
     )

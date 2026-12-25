@@ -18,7 +18,7 @@ import type { BuildingDetail } from './types'
 // https://commons.wikimedia.org/wiki/File:Cambridge_Union_Society.jpg (whole garden side, date not given)
 // https://commons.wikimedia.org/wiki/File:The_Orator_garden_-_geograph.org.uk_-_8164116.jpg (10 May 2025)
 // https://www.geograph.org.uk/photo/6864783 and 6864775 (Round Church Street, 11 June 2021)
-// https://www.geograph.org.uk/photo/6950195 (back from Park Street, 2021)
+// https://www.geograph.org.uk/photo/6950195 (back from Park Street, 1 September 2021)
 //
 // Levels count from half a metre above the middle of the ground round the
 // building: the garden rises towards the door and the street lies lower.

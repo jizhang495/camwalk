@@ -43,6 +43,11 @@ test('The Cambridge Union keeps its gables and roofs within its budget', () => {
     }
     k.rod = (x, y, z, X, Y, Z, _r, _tint, sides = 8) => note(4 * sides, [x, y, z, X, Y, Z])
     k.ball = (x, y, z) => note(80, [x, y, z])
+    // The only words are those of the photograph of 1 September 2021.
+    k.sign = (x, y, z, _w, _h, text) => {
+      note(2, [x, y, z])
+      assert.equal(text, 'UNION')
+    }
     assert.equal(union.mass!(k, site), true)
     assert.ok(count > 20_000 && count < 60_000, String(count))
     assert.ok(top > 16 && top < 17.5, String(top))
