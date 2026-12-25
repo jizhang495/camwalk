@@ -39,6 +39,16 @@ const rowans: [segment: number, along: number, height: number, crown: number][] 
 /** Low black post at the back of the grass, behind the lamp with the limit sign. */
 export const marker = beside(0, 42.4, -kerb - 1)
 
+/** Footway from the south-west end of the mapped road to the drive of 1: along the first straight and right of it. */
+export const toFirst: Vec2[] = [
+  [0.15, -5.45],
+  [0.15, -2.95],
+  [-7.4, -2.95],
+  [-7.4, -4.56],
+  [-3.78, -4.64],
+  [-3.78, -5.45],
+]
+
 /** Circle of tarmac at the end of the road. */
 export const circle = { beyond: 1.5, radius: 4.2 }
 /** Brick wall of 28 from its garage drive to the conifer, with the gap for its path. */
@@ -220,7 +230,7 @@ export const banks: [segment: number, from: number, to: number][] = [
 ]
 
 export default {
-  bounds: [2104, 1329, 2282, 1493],
+  bounds: [2104, 1329, 2282, 1509],
   trees: [
     ...rowans.map(([segment, along, height, crown]): NonNullable<PlacePlan['trees']>[number] => [
       ...beside(segment, along, -kerb - 0.85),

@@ -2,6 +2,7 @@ import type { Vec2 } from '../../../geo'
 import { rigid, terrain, type Kit } from '../../kit'
 import { foliage, leafCard } from '../../plants'
 import { yawOf } from '../../streetPlan'
+import { coat } from '../homeFinish'
 import { homePlans } from '../homePlan'
 import { kerb as stone, mown, road as tarred } from '../kerbside'
 import type { Place } from '../placePainters'
@@ -22,8 +23,8 @@ import * as g from './plans/gisborneRoad'
 // photograph, good to about half a metre.
 // Estimates: the wall beyond the third group of holes with the gap for the path, the
 // boards beyond it, depth and doors of the garage, where the footways meet at the
-// circle, and the kind of the garden fences.
-const red = 'brick:#ad6c50',
+// circle, the last metres of footway to 1, and the kind of the garden fences.
+const red = coat('brick:#a96a4e').tint,
   slab = 'matte:#e4e2da',
   walk = 'asphalt:#aaa6a0',
   apron = 'asphalt:#8f8c88',
@@ -56,8 +57,10 @@ function circle(k: Kit) {
         else k.tri(points[0], points[i], points[i - 1], tarred)
     }
   })
-  // Kerb stones, level with the road at the paths.
+  // Kerb stones, level with the road at the paths and where the straight kerbs come in.
   const low: Vec2[] = [
+    [-near, -2.2],
+    [2.2, near],
     [-1.42, -0.96],
     [-0.26, 0.42],
   ]
@@ -76,8 +79,10 @@ function paving(k: Kit) {
     outline(
       [-5.9, -5.5],
       [-0.8, -5.5],
-      ...rim(-2.14, -0.24, 0.12),
-      [11.7, -1],
+      // The mapped path runs in at a slant. The grass follows its edge.
+      ...rim(-2.14, -0.09, 0.12),
+      [11.45, 0.08],
+      [12, -0.2],
       [12, -1.4],
       [7.8, -6.9],
       [5.2, -8.2],
@@ -114,8 +119,8 @@ function paving(k: Kit) {
       [5.2, -8.2],
       [7.8, -6.9],
       [12, -1.4],
-      [12, -0.98],
-      [13.4, -0.98],
+      [12, -0.2],
+      [13.4, -0.8],
       [9.9, -6.1],
       [6.6, -9.4],
       [-4.2, -9.4],
@@ -144,6 +149,13 @@ function paving(k: Kit) {
   // In front of the garage beside 31.
   pave(k, outline([-8.15, 5.5], [-0.5, 5.5], [-1, 8.4], [-5.3, 9.6], [-5.8, 12], [-8.15, 12]), -0.004, apron)
   pave(k, outline([-20, 5.5], [-8.3, 5.5], [-8.3, 6.5], [-20, 6.5]), 0.006, mown)
+  // The mapped road ends short of 1. The footway runs on to its drive.
+  pave(
+    k,
+    g.toFirst.map(([s, right]) => g.beside(0, s, right)),
+    0.006,
+    walk
+  )
 }
 
 /** Grass over the back of the raised footway, sloping to the gardens behind it. */

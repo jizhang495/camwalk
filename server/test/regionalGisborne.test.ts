@@ -6,7 +6,15 @@ import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
 import { Kit } from '../../client/src/three/kit'
 import { homePlans, toWorld } from '../../client/src/three/regional/homePlan'
 import painter from '../../client/src/three/regional/places/gisborneRoad'
-import plan, { fences, kerb, past, road, wall } from '../../client/src/three/regional/places/plans/gisborneRoad'
+import plan, {
+  beside,
+  fences,
+  kerb,
+  past,
+  road,
+  toFirst,
+  wall,
+} from '../../client/src/three/regional/places/plans/gisborneRoad'
 import { verges } from '../../client/src/three/regional/vergePlan'
 import { nearest, occupies, roadWidth, streetClear } from '../../client/src/three/streetPlan'
 
@@ -42,7 +50,8 @@ test('The copied line of the road is the mapped one, and the painted ground fill
   }
   const k = new Survey()
   for (const _ of painter.paint(k)) continue
-  for (const [, line] of fences)
+  const first = toFirst.map(([s, right]) => beside(0, s, right))
+  for (const line of [first, ...fences.map(([, line]) => line)])
     for (const [x, z] of line) {
       seen[0] = Math.min(seen[0], x)
       seen[1] = Math.min(seen[1], z)

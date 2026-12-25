@@ -93,7 +93,7 @@ export default {
           {
             stretch: [-3.4, 0],
             plot: 6.4,
-            garden: 'hedge',
+            garden: 'open',
             drive: 'side',
             add: [
               { at: [-3.4, 0, 0.35, 9.3], wing: 5.1 },
@@ -518,7 +518,7 @@ export default {
             depth: 7.7,
             upper: 'dash:#a59377',
             stack: 'none',
-            garden: 'fence',
+            garden: 'open',
             drive: 'none',
             add: [
               { at: [0, 6.05, 7.7, 11.7], wing: [5.1, 7.2, 'hip'] },
