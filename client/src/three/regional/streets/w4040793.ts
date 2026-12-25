@@ -27,6 +27,7 @@ export default {
       lower: [[0.42, 0.75, 1, 2, 0.65]],
       upperWindows: [[0.3, 0.55, 1, 4.2, 1.1]],
       garden: 'paved',
+      footway: 1.55,
       homes: [['w172026912', 'RLRLRL', { edge: 2 }]],
     },
     {

@@ -34,7 +34,7 @@ const square = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
 ]
 
 export default {
-  bounds: [497, 589, 627, 723],
+  bounds: [497, 593, 625, 726],
   walls: [
     ...clipped.map((line, i): [string, Vec2[], number, number] => ['hedge-' + i, line, 1, 1.5]),
     ['east-wall', eastWall, 0.25, 1.9],

@@ -74,7 +74,7 @@ export const alma: [Vec2, Vec2] = [
 ]
 
 export default {
-  bounds: [500, 844, 547, 924],
+  bounds: [488, 833, 549, 933],
   trees: [[512.4, 854.6, 8, 5.5]],
   walls: [
     ['railings', [gates.post, gates.hinges[0]], 0.12, 2.1],

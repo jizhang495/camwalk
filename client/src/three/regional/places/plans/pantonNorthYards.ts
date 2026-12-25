@@ -54,7 +54,7 @@ export const leaves: Vec2[] = [
 export const house: Vec2 = [468.9, 724.8]
 
 export default {
-  bounds: [412, 673, 484, 787],
+  bounds: [412, 673, 492, 787],
   walls: [
     ...brickwork.map(([name, line, height]): [string, Vec2[], number, number] => [name, line, 0.26, height]),
     ['rail', [house, piers[0]], 0.1, 1.7],

@@ -67,9 +67,32 @@ function almaBoard(k: Kit) {
   )
 }
 
+const link = (side: number, near: number, far: number): Vec2[] => {
+  const at = ([x, z]: Vec2, out: number): Vec2 => [x + 0.208 * side * out, z + 0.978 * side * out]
+  return [at([489.1, 839.4], near), at([489.1, 839.4], far), at([495.4, 838.1], far), at([495.4, 838.1], near)]
+}
+
+/** Yard between the modern rows north of Norwich Street, open to the street. Its tarmac is an estimate. */
+const mews: Vec2[] = [
+  [533.9, 914.4],
+  [544.9, 911.9],
+  [546.8, 922.1],
+  [548.1, 929.5],
+  [548.1, 930.2],
+  [536, 932.1],
+  [534.1, 922.7],
+  [535.4, 922.4],
+]
+
 const place: Place = {
   *paint(k) {
     pave(k, yard, -0.016, 'setts:#8b8a86')
+    pave(k, mews, -0.03, 'asphalt:#c6c1b7')
+    // Tarmac and flags beside the short cycle path into Coronation Street
+    for (const side of [-1, 1]) {
+      pave(k, link(side, 1.3, 3), -0.034, 'asphalt:#c6c1b7')
+      pave(k, link(side, 3, 4.45), -0.03, 'flags:#cfc6b5')
+    }
     yield
     for (const [a, b] of [
       [gates.post, gates.hinges[0]],

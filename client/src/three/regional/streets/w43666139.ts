@@ -183,6 +183,7 @@ export default {
           'w134707029',
           'C',
           {
+            door: 9.85,
             edge: 6,
             walls: {
               right: {
@@ -387,6 +388,7 @@ export default {
           'w430553286',
           'L',
           {
+            door: -1.2,
             edge: 1,
             add: [
               {
@@ -407,6 +409,7 @@ export default {
           'w134700804',
           'R',
           {
+            door: -0.9,
             edge: 1,
             add: [
               {
@@ -470,6 +473,7 @@ export default {
           'w430553296',
           'L',
           {
+            door: -0.8,
             edge: 1,
             paint: white,
             walls: { left: { door: 0.45, upper: [[0.3, 0.8, 1]] } },
@@ -605,6 +609,7 @@ export default {
           'w430553377',
           'L',
           {
+            door: -0.95,
             edge: 1,
             add: [
               {
@@ -624,6 +629,7 @@ export default {
           'w134700796',
           'R',
           {
+            door: -1.05,
             edge: 1,
             add: [
               {

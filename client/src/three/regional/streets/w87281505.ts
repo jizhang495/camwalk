@@ -4,7 +4,8 @@ import type { StreetStudy } from '../streetStudies'
 // Grey gault brick, sashes of six over six panes, a white round-headed door case
 // and white shutters: photograph by Jo Edkins, 2019. The 1 m survey flown by the
 // Environment Agency on 11 December 2019 gives the eaves, the ridge, the lower
-// house at the south end, and a front that stands about 3 m behind its outline.
+// house at the south end, and a front about 3 m behind the mapped outline. It is
+// drawn on the outline, which is what stops a walker.
 // The party lines, door colours and rear windows are estimates.
 const gault = 'gault:#aa9d80',
   slate = 'slate:#66686c'
@@ -35,8 +36,7 @@ export default {
         [0.5, 1.1, 1],
         [0.83, 1.1, 1],
       ],
-      setBack: 3,
-      depth: 14,
+      depth: 11,
       rear: 6.4,
       outrigger: false,
       garden: 'hedge',

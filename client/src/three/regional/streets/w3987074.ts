@@ -95,6 +95,7 @@ export default {
       dentil: undefined,
       glazing: 'sash',
       doorStyle: 'none',
+      porch: 'none',
       eaves: 7.5,
       ridge: 9.4,
       ridgeAt: 4.7,
@@ -116,6 +117,7 @@ export default {
             each: {
               0: {
                 paint: green,
+                door: 7.3,
                 walls: { left: { door: 0.4 } },
                 add: [{ at: [0, 4, 9.4, 15.5], wing: [5.3, 6.6, 'gable'] }],
               },

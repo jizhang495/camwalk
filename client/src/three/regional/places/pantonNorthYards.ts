@@ -51,6 +51,21 @@ function lantern(k: Kit, [x, z]: Vec2) {
   })
 }
 
+/** Ground beside the short cycle path between the two ends of the carriageway of Panton Street. */
+const link = (side: number, near: number, far: number): Vec2[] => {
+  const at = ([x, z]: Vec2, out: number): Vec2 => [x + 0.974 * side * out, z - 0.227 * side * out]
+  return [at([474.3, 723], near), at([474.3, 723], far), at([475.7, 729], far), at([475.7, 729], near)]
+}
+
+/** Strip under the joint of two lengths of Panton Street which differ in width, where grass showed between them. */
+const joint = ([x, z]: Vec2, from: number, to: number): Vec2[] => {
+  const at = (out: number, along: number): Vec2 => [
+    x + 0.974 * out + 0.227 * along,
+    z - 0.227 * out + 0.974 * along,
+  ]
+  return [at(from, -0.4), at(to, -0.4), at(to, 0.4), at(from, 0.4)]
+}
+
 const place: Place = {
   *paint(k) {
     // Flags at the corner with Panton Street, where only a cycle path is mapped
@@ -72,6 +87,21 @@ const place: Place = {
       ],
     ] as Vec2[][])
       pave(k, corner, -0.034, 'flags:#cfc8ba')
+    yield
+    // The same north of Union Road: tarmac beside the cycle path, then flags up to the fronts
+    // On the west side the flags reach the path, because a garden wall stands closer.
+    pave(k, link(-1, 1.3, 4.45), -0.03, 'flags:#cfc8ba')
+    pave(k, link(1, 1.3, 3), -0.034, 'asphalt:#c6c1b7')
+    pave(k, link(1, 3, 4.45), -0.03, 'flags:#cfc8ba')
+    for (const at of [
+      [466.9, 689.5],
+      [481.9, 760],
+      [486.2, 777.4],
+    ] as Vec2[]) {
+      pave(k, joint(at, -2.5, 2.5), -0.034, 'asphalt:#c6c1b7')
+      pave(k, joint(at, -3.9, -2.5), -0.034, 'flags:#cfc8ba')
+      pave(k, joint(at, 2.5, 3.9), -0.034, 'flags:#cfc8ba')
+    }
     yield
     for (const [i, [, line, height]] of brickwork.entries()) {
       gardenWall(k, line, height, i % 2 ? yellow : brown, gauged, 0.24)

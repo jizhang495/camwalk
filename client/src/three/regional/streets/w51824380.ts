@@ -12,7 +12,7 @@ import type { StreetStudy } from '../streetStudies'
 // The curved gables of the first three pairs are drawn by the place pantonNorth.
 // Estimates: side doors, side windows and the backs.
 const road = 'w874663932'
-const red = 'brick:#93594a'
+const red = 'brick:#94604c'
 const stone = 'render:#e6e0d2'
 const wing: [number, number, 'gable'] = [6.7, 7.9, 'gable']
 /** The way in is at the outer side, in the passage between two pairs. */
@@ -48,7 +48,7 @@ const pair = {
   upperWindows: [[0.18, 1.05, 1]],
   stack: 'both',
   stackHigh: 1.9,
-  pots: 6,
+  pots: 2,
   rear: wing,
   garden: 'wall',
   gardenWall: 'brick:#8c5647',
@@ -63,7 +63,8 @@ export default {
       ...pair,
       roof: 'gable',
       ridge: 10.4,
-      cover: 'slate:#5b5e63',
+      cover: 'slate:#5d5f64',
+      paving: 'flags',
       bay: { wide: 3.1, at: 0.68, out: 0.85, top: 'parapet', paint: '#ddd2ba', base: red, apron: red },
       gables: [
         { wide: 3.5, at: 0.68, top: 10.3, wall: red, window: [1.2, 2, 1.35, 0.55] },
@@ -140,6 +141,8 @@ export default {
       ridge: 11.4,
       trim: '#ece8dc',
       cover: 'plain:#7b5243',
+      paving: 'flags',
+      dentil: undefined,
       bay: { wide: 3.2, out: 0.9, top: 'flat', paint: '#f0eee6', base: red, apron: 'render:#ece8dc' },
       gables: [
         {
@@ -152,7 +155,7 @@ export default {
         },
       ],
       homes: [
-        ['w134800783', 'L', west],
+        ['w134800783', 'L', { walls: { left: { ...west.walls.left, upper: [[0.3, 0.9, 1]] } } }],
         ['w134800782', 'R', { ...east, edge: 2 }],
         ['w134800781', 'L', west],
         ['w134800780', 'R', east],

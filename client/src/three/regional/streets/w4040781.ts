@@ -155,7 +155,8 @@ export default {
         ],
       },
     ],
-    // Art block of a school, with a long low wing behind. Its look is an estimate.
+    // The map calls it the art block of a school. No source of 2025 or later confirms that, so it
+    // stays without a name or a search result. Its look is an estimate.
     [
       'w169855818',
       'councilFlats',

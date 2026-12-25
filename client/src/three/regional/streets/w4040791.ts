@@ -10,7 +10,7 @@ import type { StreetStudy } from '../streetStudies'
 // Road Conservation Area Appraisal, 2012:
 // https://www.greatercambridgeplanning.org/media/1628/new-town-and-glisson-road-conservation-area-appraisal-2012.pdf
 // Estimates: every door and window here. No dated photograph shows them.
-const slate = 'slate:#62646a'
+const slate = 'slate:#65686e'
 
 export default {
   homes: [
@@ -18,7 +18,7 @@ export default {
       type: 'townHouse',
       eaves: 5.8,
       ridge: 7.3,
-      wall: 'gault:#ab9a76',
+      wall: 'gault:#ad9a74',
       cover: slate,
       loft: [],
       lower: [
@@ -41,7 +41,7 @@ export default {
       type: 'flatFront',
       eaves: 4.9,
       ridge: 6.3,
-      wall: 'gault:#a59370',
+      wall: 'gault:#a4966f',
       cover: slate,
       heads: [2.25, 4.45],
       tall: [1.35, 1.15],
@@ -63,7 +63,7 @@ export default {
       type: 'garage',
       eaves: 2.6,
       ridge: 3.3,
-      wall: 'gault:#a59370',
+      wall: 'gault:#a4966f',
       cover: slate,
       ridges: 'along',
       paint: '#4a5450',
@@ -82,9 +82,9 @@ export default {
       floors: 3,
       eaves: 8.5,
       ridge: 11.4,
-      wall: 'gault:#c6ad78',
-      cover: 'slate:#5d6066',
-      band: 'render:#ddd3bd',
+      wall: 'gault:#c3a874',
+      cover: 'slate:#5d5f64',
+      band: 'render:#d9d2bf',
       bandAt: [2.75],
       bandHigh: 0.2,
       quoins: undefined,

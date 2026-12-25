@@ -109,6 +109,7 @@ export default {
         [0.68, 1.7, 3],
       ],
       garden: 'paved',
+      footway: 0.95,
       drive: 'none',
       homes: [
         [

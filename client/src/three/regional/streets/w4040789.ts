@@ -10,8 +10,8 @@ import type { StreetStudy } from '../streetStudies'
 // coach house in 478618 of 1977.
 // Estimates: the number of houses in the terrace, its doors and the backs.
 const grey = 'gault:#938a78'
-const red = 'brick:#8f5b48'
-const slate = 'slate:#5b5d62'
+const red = 'brick:#94604c'
+const slate = 'slate:#5d5f64'
 const gabled = {
   ridges: 'across',
   ridge: 14.2,
@@ -36,7 +36,7 @@ export default {
       bandHigh: 0.2,
       cogged: 'both',
       dentil: red,
-      lintel: 'render:#d9ceb2',
+      lintel: 'render:#d9d2bf',
       heads: [3.7, 7.25],
       tall: [2, 1.95],
       panes: [1, 1],
@@ -115,7 +115,7 @@ export default {
       ridges: 'across',
       main: [0, 5.6],
       wall: 'brick:#a27258',
-      cover: 'slate:#6a696b',
+      cover: 'slate:#65686e',
       lintel: 'brick:#a27258',
       glazing: 'sash',
       doorStyle: 'none',
@@ -136,12 +136,12 @@ export default {
         eaves: 2.4,
         ridge: 3.4,
         roof: 'lean',
-        wall: 'render:#ece9df',
+        wall: 'render:#ebe8de',
         walls: { front: { door: 0.75, lower: [[0.32, 0.95, 2]] } },
         paint: '#26282a',
       },
       stack: 'both',
-      stackWall: 'gault:#a08e6c',
+      stackWall: 'gault:#a4966f',
       garden: 'none',
       homes: [['w159708249', 'R', { edge: 0 }]],
     },
@@ -151,7 +151,7 @@ export default {
       road: 'w4040791',
       eaves: 3.3,
       ridge: 5.1,
-      wall: 'gault:#a18f6c',
+      wall: 'gault:#a4966f',
       cover: slate,
       ridges: 'along',
       paint: '#3f5145',

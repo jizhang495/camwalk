@@ -80,7 +80,7 @@ export default {
           'RRLRLRLRLRLRL',
           {
             edge: 0,
-            at: [5.2, 9.6, 14.3, 19, 23.5, 27.9, 32.6, 37.2, 42.1, 47, 51.4, 55.5],
+            at: [5.2, 9.6, 14.3, 19, 23.77, 27.63, 32.87, 37.2, 42.1, 47, 51.68, 55.5],
             each: painted(1, 13, {
               0: {
                 paint: '#4f8a4a',
@@ -117,6 +117,9 @@ export default {
                 eaves: 6.6,
                 ridge: 9.6,
                 ridges: 'each',
+                // Nothing behind it: the yard house stands there
+                outrigger: false,
+                rear: false,
                 stack: 'none',
                 porch: 'none',
                 motif: false,
@@ -151,7 +154,19 @@ export default {
         [0.74, 0.9, 2],
       ],
       homes: [
-        ['w172026904', 'LRL', { edge: 5, depth: 7, eaves: 5.6, ridge: 7.6, rear: [3.2, 4.4, 'lean'] }],
+        // The other row stands against the first six metres of this front. How that end is entered is not known.
+        [
+          'w172026904',
+          'LRL',
+          {
+            edge: 5,
+            depth: 7,
+            eaves: 5.6,
+            ridge: 7.6,
+            rear: [3.2, 4.4, 'lean'],
+            each: { 0: { doorStyle: 'none', lower: [], upperWindows: [] } },
+          },
+        ],
         ['w172026861', 'LR', { edge: 0, eaves: 5.2, ridge: 6.8 }],
       ],
     },

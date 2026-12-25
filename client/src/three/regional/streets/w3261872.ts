@@ -16,7 +16,7 @@ type Row = Omit<HomeRow, 'homes'>
 // https://www.cambridge2000.com/cambridge2000/html/0004/P4060480.html
 // Estimates: Nos 20 to 24 and 30 to 32 follow their neighbours and the survey,
 // the shopfronts of Nos 10 to 16, all side doors, backs and gardens.
-const red = 'brick:#8f5b49'
+const red = 'brick:#94604c'
 const brown = 'plain:#6f5145'
 const white = '#f0eee6'
 
@@ -53,7 +53,7 @@ const villa: Row = {
   tall: [1.95, 1.75],
   stack: 'both',
   stackHigh: 1.9,
-  pots: 4,
+  pots: 2,
   garden: 'wall',
   gardenWall: 'brick:#8c5647',
   piers: 'cap',
@@ -143,6 +143,8 @@ export default {
       roof: 'gable',
       doorStyle: 'half',
       paint: '#5d3a30',
+      paving: 'flags',
+      dentil: undefined,
       bay: { ...whiteBay, at: 0.17, twin: true },
       gables: [
         { ...timbered, at: 0.17, top: 10.6, window: [1.3, 2, 1.4, 0.5] },
@@ -150,13 +152,13 @@ export default {
         { ...timbered, at: 0.83, top: 10.6, window: [1.3, 2, 1.4, 0.5] },
       ],
       lower: [],
-      upperWindows: [[0.5, 1.1, 2]],
+      upperWindows: [[0.5, 1.1, 1]],
       depth: 12.3,
       rear: [
         [6.8, [7.6, 8.4, 'hip']],
         [4, 3.3],
       ],
-      homes: [['w134800779', 'C', { walls: { left: { lower: [[0.4, 0.9, 1]], upper: [[0.4, 0.9, 1]] } } }]],
+      homes: [['w134800779', 'C', { walls: { left: { lower: [[0.4, 0.9, 1]], upper: [] } } }]],
     },
     {
       // The widest of them, alone under one broad hipped roof.
@@ -188,6 +190,8 @@ export default {
       ...villa,
       eaves: 7.4,
       ridge: 10.8,
+      paving: 'flags',
+      bay: false,
       rear: [6.6, 7.6, 'gable'],
       front: {
         eaves: 7.4,
@@ -253,8 +257,8 @@ export default {
           'L',
           {
             edge: 1,
-            coat: 'painted:#efeadb',
-            sides: 'painted:#efeadb',
+            coat: 'painted:#ece8dc',
+            sides: 'painted:#ece8dc',
             eaves: 4.6,
             ridge: 6.7,
             ridgeAt: 2,
@@ -272,8 +276,8 @@ export default {
           'R',
           {
             edge: 2,
-            coat: 'render:#e9e2cf',
-            sides: 'render:#e9e2cf',
+            coat: 'render:#e6dfcb',
+            sides: 'render:#e6dfcb',
             eaves: 4.4,
             ridge: 6.7,
             ridgeAt: 2.5,
@@ -296,8 +300,8 @@ export default {
           'R',
           {
             edge: 1,
-            coat: 'render:#ece7da',
-            sides: 'render:#ece7da',
+            coat: 'render:#ece8dc',
+            sides: 'render:#ece8dc',
             eaves: 5,
             ridge: 6.7,
             lower: [[0.66, 0.85, 1]],

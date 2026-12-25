@@ -85,7 +85,8 @@ export default {
       garden: 'privet',
       homes: [
         ['w134692229', 'L', { edge: 1, paint: '#31455c' }],
-        ['w430553325', 'R', { edge: 1, paint: '#2f4a3c' }],
+        // The avenue bends in front of this one.
+        ['w430553325', 'R', { edge: 1, footway: 5.7, paint: '#2f4a3c' }],
       ],
     },
     // Number 27, narrow and deep.

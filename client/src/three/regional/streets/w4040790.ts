@@ -30,9 +30,12 @@ export default {
         ['w172026878', 'C', { edge: 3 }],
         [
           'w172026889',
-          'C',
+          'L',
           {
+            // A house stands against the other half of this front
             edge: 7,
+            doorStyle: 'half',
+            lower: [[0.36, 1.1, 2]],
             eaves: 3,
             ridge: 4.9,
             ridges: 'along',

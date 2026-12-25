@@ -74,7 +74,7 @@ const ranges: Range[] = [
 const model: BuildingDetail = {
   id: 'w172026858',
   name: "Freemasons' Hall",
-  view: [488, 990, 470, 960, 5],
+  view: [487, 985.4, 470, 960, 5],
   wall: buff,
   roof: pantile,
   eaves: 7.8,

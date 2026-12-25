@@ -164,7 +164,7 @@ function* forecourt(k: Kit) {
     shrub(k, ...hotel(u, out), 0.8)
 }
 
-const red = like('brick:#93594a'),
+const red = like('brick:#94604c'),
   dressing = 'stone:#d9d0bd'
 type Gable = [id: string, edge: number, left: boolean]
 const plain: Gable[] = [

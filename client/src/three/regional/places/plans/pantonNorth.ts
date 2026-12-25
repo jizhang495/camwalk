@@ -29,7 +29,7 @@ export const rails: Vec2[] = [
 export const line = 6.7
 
 export default {
-  bounds: [396, 629, 487, 674],
+  bounds: [396, 629, 482, 674],
   homes: ['w159704087'],
   walls: [
     ...fronts.map(([a, b], i): [string, Vec2[], number, number] => [

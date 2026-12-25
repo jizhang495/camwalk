@@ -32,6 +32,8 @@ import type { BuildingDetail } from './types'
 // The Lensfield Hotel, Nos 53 to 57 Lensfield Road. A cream house of three
 // storeys and, west of it, a pair of the same design as Downing Terrace.
 //
+// Closed for the holidays in December 2026, to open again on 6 January 2027:
+// https://www.lensfieldhotel.co.uk/
 // Seen: geograph 7856994 of 28 July 2023 and 3922351 of 12 January 2014.
 // Measured: eaves, ridges and the falling roofs behind, from the Environment
 // Agency 1 m height survey flown on 11 December 2019.

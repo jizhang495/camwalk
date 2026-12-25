@@ -23,7 +23,8 @@ import { brickWalls, cars, close, fronts, garages, hedges, orders } from './plan
 // sides, the length and place of the garages, the trees and the planting.
 const slabs = 'flags:#c4bdb0',
   soil = 'aggregate:#76604d',
-  tarmac = 'asphalt:#a19f9b'
+  // The finish of the mapped roads, so that the road and its forecourts make one surface.
+  tarmac = 'asphalt:#c6c1b7'
 type Front = (s: number, o: number) => Vec2
 const band = (at: Front, [s, S]: Vec2, [o, O]: Vec2) => [at(s, o), at(S, o), at(S, O), at(s, O)]
 const greens = ['#5d7f45', '#46683a', '#6d8a4a', '#54703f', '#8d9a45']
@@ -99,7 +100,7 @@ function* garageCourt(k: Kit) {
 
 function* gardens(k: Kit) {
   for (const [name, line, depth, height] of hedges) {
-    hedge(k, line, height, depth, name === 'beech' ? '#a8665c' : name === 'path' ? '#7f9450' : '#6b8a52')
+    hedge(k, line, height, depth, name === 'beech' ? '#bd7a68' : name === 'path' ? '#7f9450' : '#6b8a52')
     yield
   }
   // A flagged way across the lawn between 68 to 76 and the two-storey houses.
@@ -128,6 +129,17 @@ function* gardens(k: Kit) {
 }
 
 const place: Place = {
+  // A plain roadway, without the pavements which the map would put across the forecourts.
+  ribbon(k, _f, _i, { half, point }) {
+    const [a, b, c, d] = [
+      point(0, -half, -0.014),
+      point(0, half, -0.014),
+      point(1, half, -0.014),
+      point(1, -half, -0.014),
+    ]
+    k.tri(a, b, c, tarmac)
+    k.tri(a, c, d, tarmac)
+  },
   *paint(k) {
     yield* forecourts(k)
     yield* drives(k)

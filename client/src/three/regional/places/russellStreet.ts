@@ -6,6 +6,7 @@ import { parkedCar } from '../parking'
 import type { Place } from '../placePainters'
 import { along, gardenWall, hedge, pave, sheet, shrub, stack, walls } from '../placeParts'
 import {
+  bays as parking,
   cintra,
   cintraDeep,
   cintraWide,
@@ -276,8 +277,8 @@ function* georgeCourt(k: Kit) {
   )
   const yaw = yawOf(george(0, 0), george(1, 0))
   terrain(k, () => {
-    for (let u = 14; u < 31; u += 2.75) {
-      const [x, z] = george(u, 5.3)
+    for (let i = 0; i < 7; i++) {
+      const [x, z] = george(parking.from + i * parking.wide, 5.3)
       k.at(x, 0, z, yaw, () => k.box(0, -0.018, 0, 0.09, 0.008, 4.6, 'marking:#dcdacf'))
     }
   })

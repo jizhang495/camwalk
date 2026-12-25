@@ -71,7 +71,7 @@ export default {
       wall: brown,
       eaves: 5.4,
       ridge: 7.2,
-      lintel: 'gault:#8d7d61',
+      lintel: 'gault:#857760',
       heads: [2.35, 4.9],
       tall: [1.6, 1.45],
       lower: [[0.7, 0.95, 1]],
@@ -91,7 +91,7 @@ export default {
       // Row round the corner in Coronation Street. The end house keeps the board and arch of a former shop.
       ...row,
       wall: brown,
-      sides: 'gault:#b9aa82',
+      sides: 'gault:#b3a277',
       eaves: 5.7,
       ridge: 7.2,
       panes: [3, 2],
@@ -106,14 +106,21 @@ export default {
         [
           'w151072482',
           'LLR',
-          { edge: 0, each: { 0: { paint: '#4a1f24' }, 1: { paint: '#24427a' }, 2: { paint: '#2f3a35' } } },
+          {
+            edge: 0,
+            each: {
+              0: { paint: '#4a1f24' },
+              1: { paint: '#24427a' },
+              2: { paint: '#2f3a35', outrigger: { two: 2.2, one: 1.6, eaves: 4.8, side: 'left' } },
+            },
+          },
         ],
       ],
     },
     {
       // Low studio in the yard behind the terrace.
       type: 'garage',
-      wall: 'gault:#b3a27c',
+      wall: 'gault:#b3a277',
       eaves: 3.1,
       ridge: 3.1,
       cover: 'felt:#6c6a66',

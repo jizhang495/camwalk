@@ -100,6 +100,7 @@ export default {
     'w134696832',
   ],
   // The roadway runs straight up to the forecourts and the garages.
+  ways: ['w4235431'],
   unraised: ['w4235431'],
   trees: [
     // Round the great lawn: copper beech, conifers and limes.

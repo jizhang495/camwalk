@@ -30,10 +30,13 @@ export const piers = [-1.9, middle - half - 0.35, middle + half + 0.35].map((u) 
 
 /** Front of St George's Court on Russell Street, with its car park. */
 export const george = frame([707.3, 830.4], [0.945, -0.3266])
+/** First line of the car park, clear of the way from the street to the door. */
+export const bays = { from: 15.2, wide: 2.75 }
+const bay = (i: number, v: number) => george(bays.from + (i + 0.5) * bays.wide, v)
 export const parked: [at: Vec2, paint: number][] = [
-  [george(15.4, 5.4), 0],
-  [george(18.2, 5.3), 3],
-  [george(26.4, 5.4), 5],
+  [bay(0, 5.4), 0],
+  [bay(1, 5.3), 3],
+  [bay(4, 5.4), 5],
 ]
 
 /** Low walls behind the footway, with the way in between them. */
@@ -54,7 +57,7 @@ export const yardCar = { at: [743.7, 842.6] as Vec2, yaw: 0.31, paint: 2 }
 const hostel = frame([745.9, 826.9], [0.951, -0.309])
 
 export default {
-  bounds: [704, 676, 780, 854],
+  bounds: [704, 675, 782, 855],
   trees: [
     // Behind the railings of the hostel, where photographs show rowans.
     [...hostel(4.4, 1.25), 7.5, 3.2, 'Sorbus'],
@@ -64,8 +67,8 @@ export default {
     // George IV Street and the lawn before Hanover Court. Heights from the survey.
     [708.2, 726.6, 7, 3.8],
     [704.2, 730.4, 6.8, 3.8],
-    [713.4, 735.4, 5.2, 4],
-    [708, 738.4, 4.8, 3],
+    [713.3, 737.2, 5.2, 4],
+    [707.1, 736.1, 4.8, 3],
     [720.4, 749, 8.8, 4],
     [724.4, 757.6, 7.4, 3.8],
     [716.4, 746, 7.6, 3.6],

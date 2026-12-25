@@ -14,15 +14,15 @@ import type { StreetStudy } from '../streetStudies'
 // Estimates: the backs, the heights of the low utility rooms by the service road
 // and the front of the block south of Pemberton Terrace.
 const grey = 'gault:#9b8d74'
-const brown = 'gault:#94836a'
+const brown = 'gault:#93866f'
 const slate = 'slate:#5d5f64'
-const buff = 'render:#d8bd8c'
+const buff = 'render:#d2b37b'
 /** Yellow brick, white windows of small panes and low slated hips. */
 const school = {
   roof: 'hip',
   overhang: 0.5,
-  wall: 'gault:#ad9a70',
-  cover: 'slate:#63666c',
+  wall: 'gault:#ad9a74',
+  cover: 'slate:#65686e',
   glazing: 'bars',
   frame: '#eeece4',
   sill: '#d9d0ba',
@@ -43,7 +43,7 @@ export default {
       rails: true,
       wall: grey,
       cover: slate,
-      lintel: 'gault:#a89a7e',
+      lintel: 'gault:#a4977c',
       heads: [3.25, 6.35],
       tall: [1.85, 1.7],
       lower: [[0.74, 1.05, 1]],
@@ -86,10 +86,10 @@ export default {
       raise: 0.55,
       footway: 3.7,
       rails: true,
-      wall: 'gault:#aa9c79',
+      wall: 'gault:#ad9a74',
       cover: slate,
       crest: '#5e5f62',
-      dentil: 'gault:#c3ad80',
+      dentil: 'gault:#c3a874',
       cogged: 'eaves',
       lintel: buff,
       porch: 'hood',
@@ -99,7 +99,7 @@ export default {
       heads: [3.35, 6.6],
       tall: [2, 1.8],
       cellar: [[0.7, 1]],
-      bay: { wide: 2.5, out: 0.8, top: 'hip', paint: '#d6b57c', base: 'gault:#aa9c79' },
+      bay: { wide: 2.5, out: 0.8, top: 'hip', paint: '#d6b57c', base: 'gault:#ad9a74' },
       upperWindows: [
         [0.2, 0.85, 1],
         [0.7, 1.05, 1],
@@ -124,7 +124,7 @@ export default {
       ridge: 7.6,
       wall: brown,
       coat: undefined,
-      upper: 'gault:#8d7c66',
+      upper: 'gault:#93866f',
       split: 2.75,
       sides: 'render:#a39a83',
       cover: slate,
@@ -133,7 +133,7 @@ export default {
       dentil: undefined,
       heads: [2.4, 5.2],
       tall: [1.65, 1.6],
-      bay: { wide: 2.5, out: 0.65, paint: '#d3b076', base: 'render:#e9e6dc', apron: 'gault:#8d7c66' },
+      bay: { wide: 2.5, out: 0.65, paint: '#d3b076', base: 'render:#ebe8de', apron: 'gault:#93866f' },
       porch: 'recess',
       doorStyle: 'panel',
       paint: '#d9d5c8',
@@ -142,8 +142,8 @@ export default {
       stack: 'far',
       pots: 4,
       garden: 'wall',
-      gardenWall: 'gault:#a98f68',
-      homes: [['w172029690', 'L', { wall: 'painted:#e9e6dc' }]],
+      gardenWall: 'gault:#a4966f',
+      homes: [['w172029690', 'L', { wall: 'painted:#ebe8de', footway: 2.95 }]],
     },
     {
       // Newer yellow brick house with one broad gable to the street, behind parked cars.
@@ -151,8 +151,8 @@ export default {
       eaves: 5.6,
       ridge: 7.5,
       ridges: 'across',
-      wall: 'gault:#c0a36c',
-      cover: 'slate:#63645f',
+      wall: 'gault:#c3a874',
+      cover: 'slate:#5d5f64',
       trim: '#3f4a3c',
       gutter: '#3a3f39',
       frame: '#ece9df',
@@ -175,9 +175,9 @@ export default {
       type: 'flatFront',
       eaves: 6.6,
       ridge: 8.7,
-      wall: 'gault:#a08e6d',
-      cover: 'slate:#4f5257',
-      lintel: 'gault:#ab9a78',
+      wall: 'gault:#a4966f',
+      cover: 'slate:#5d5f64',
+      lintel: 'gault:#a4977c',
       heads: [2.35, 5.4],
       tall: [0.95, 1.75],
       door: 3.35,
@@ -197,9 +197,9 @@ export default {
     {
       // The college house on the corner of Pemberton Terrace, three storeys over a cellar, then No 26 of about 1830.
       type: 'tallTownRow',
-      wall: 'gault:#8d7c62',
+      wall: 'gault:#93866f',
       cover: slate,
-      lintel: 'render:#c9a467',
+      lintel: 'render:#d2b37b',
       stackWall: brown,
       outrigger: false,
       divider: 'wall',
@@ -210,7 +210,8 @@ export default {
           'w172029684',
           'RL',
           {
-            at: [11.3],
+            // The rear wing of the outline belongs to the tall house at the corner
+            at: [11.97],
             each: {
               0: {
                 eaves: 11.5,
@@ -221,7 +222,7 @@ export default {
                 heads: [4.2, 7.9],
                 tall: [2.2, 2],
                 arch: 'segment',
-                dentil: 'gault:#8d7c62',
+                dentil: 'gault:#93866f',
                 cogged: 'eaves',
                 porch: 'round',
                 keystone: true,
@@ -260,6 +261,8 @@ export default {
                 dormers: [{ at: 0.3, wide: 1.3, roof: 'gable', up: 0.4, high: 1 }],
                 stack: 'both',
                 stackHigh: 1.6,
+                // The outline steps in behind the party wall, so the pipes run down the free corner
+                pipes: 'corner',
                 garden: 'wall',
                 gardenWall: brown,
               },
@@ -273,10 +276,11 @@ export default {
                 heads: [3.05, 6.4],
                 tall: [1.95, 1.85],
                 arch: 'gauged',
-                lintel: 'gault:#a08f70',
+                lintel: 'gault:#a4977c',
                 panes: [3, 2],
                 porch: 'round',
                 paint: '#1f2122',
+                footway: 4.55,
                 door: 6.9,
                 cellar: [],
                 rails: true,
@@ -309,9 +313,9 @@ export default {
     {
       // South of Pemberton Terrace: a tall house with a plain end wall, then a lower one.
       type: 'tallTownRow',
-      wall: 'gault:#b3a070',
+      wall: 'gault:#b29c6c',
       cover: slate,
-      stackWall: 'gault:#ad9a6c',
+      stackWall: 'gault:#ad9a74',
       outrigger: false,
       divider: 'wall',
       flank: 'wall',
@@ -348,7 +352,7 @@ export default {
                 raise: 0.7,
                 heads: [3.5, 6.9],
                 tall: [1.9, 1.7],
-                band: 'gault:#c7b588',
+                band: 'gault:#c3a874',
                 bandAt: [3.95],
                 lower: [
                   [0.55, 1.05, 1],
@@ -403,8 +407,8 @@ export default {
       eaves: 3.6,
       ridge: 6.4,
       ridges: 'across',
-      coat: 'painted:#e9e8e2',
-      sides: 'painted:#e9e8e2',
+      coat: 'painted:#ebe8de',
+      sides: 'painted:#ebe8de',
       cover: 'plain:#8a6a4c',
       trim: '#ebe8df',
       gutter: '#2f3132',
@@ -424,7 +428,7 @@ export default {
     {
       // Plant rooms of the laboratories beside the service road.
       type: 'garage',
-      wall: 'gault:#c2a473',
+      wall: 'gault:#c3a874',
       eaves: 2.7,
       ridge: 2.7,
       cover: 'felt:#6c6a66',

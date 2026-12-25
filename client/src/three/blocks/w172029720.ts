@@ -10,6 +10,8 @@ import type { BuildingDetail } from './types'
 // The Panton Arms. The yard front, spring 2022: https://www.thepantonarms.co.uk/
 // Trading under new management since October 2024:
 // https://camra.org.uk/pubs/panton-arms-cambridge-131230
+// It was the venue of a meeting on 6 July 2026:
+// https://www.cardiovascular.cam.ac.uk/events/cafe-synthetique-4
 // Eaves, ridges and the width of each range: Environment Agency 1 m lidar,
 // December 2019. The sizes of the yard windows are scaled from the photographs.
 // The wall to Coronation Street and the rear of the east range are estimated.

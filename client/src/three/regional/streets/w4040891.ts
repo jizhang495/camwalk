@@ -24,6 +24,8 @@ export default {
       upperWindows: [[0.72, 0.9, 1]],
       depth: 7.6,
       outrigger: false,
+      // Paving from the walls to the path
+      footway: 0.95,
       rear: [2.3, 2.9, 'lean'],
       homes: [
         [

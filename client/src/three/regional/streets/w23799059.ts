@@ -159,7 +159,7 @@ export default {
         [
           'w138142310',
           'L',
-          { edge: 1, eaves: 2.9, ridge: 4, wall: 'board:#6d5641', cover: 'felt:#4d4a46', paint: '#2c463c' },
+          { edge: 0, eaves: 2.9, ridge: 4, wall: 'board:#6d5641', cover: 'felt:#4d4a46', paint: '#2c463c' },
         ],
         ['w138142312', 'L', { edge: 4, eaves: 3.8, ridge: 5.6, wall: gault, cover: slate, paint: '#2c463c' }],
         [

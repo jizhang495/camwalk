@@ -8,7 +8,7 @@ import type { StreetStudy } from '../streetStudies'
 // Seen: geograph 4336898 of 20 May 2007, 1615916 of 19 February 2009, 1943735 of
 // 1 July 2010 and 6060341 of 15 February 2019.
 // Estimates: the party lines, the backs and the store in the yard.
-const brown = 'gault:#96866c'
+const brown = 'gault:#93866f'
 const slate = 'slate:#5d5f64'
 
 export default {
@@ -20,7 +20,7 @@ export default {
       ridge: 8.2,
       wall: 'gault:#a4966f',
       cover: slate,
-      lintel: 'gault:#b2a47c',
+      lintel: 'gault:#b29c6c',
       panes: [3, 2],
       heads: [2.35, 5.1],
       tall: [1.55, 1.5],
@@ -64,7 +64,7 @@ export default {
             each: {
               0: {
                 coat: 'render:#b39c63',
-                sides: 'render:#9b9a92',
+                sides: 'render:#a39a83',
                 garden: 'picket',
                 depth: 6.8,
                 paint: '#e9e6dc',
@@ -87,18 +87,18 @@ export default {
                 door: 0.95,
                 paint: '#7a4a2c',
                 garden: 'rail',
-                gardenWall: 'gault:#a8895e',
+                gardenWall: 'gault:#a4966f',
               },
               2: { paint: '#b8342c' },
               3: { paint: '#c06a92', panes: [3, 2] },
-              4: { coat: 'painted:#eceade', paint: '#2f6f86' },
+              4: { coat: 'painted:#ebe8de', paint: '#2f6f86' },
               5: {
                 floors: 3,
                 eaves: 7.9,
                 ridge: 9.2,
                 roof: 'hip',
                 depth: 7.2,
-                wall: 'painted:#ecebe5',
+                wall: 'painted:#ebe8de',
                 upper: brown,
                 split: 2.75,
                 sides: brown,
@@ -119,7 +119,7 @@ export default {
     {
       type: 'garage',
       wall: brown,
-      cover: 'slate:#6a6b6d',
+      cover: 'slate:#65686e',
       eaves: 2.3,
       ridge: 3,
       ridges: 'along',
@@ -144,8 +144,8 @@ export default {
           { at: [8.2, 13.1, -10.4, 8.7], eaves: 3, ridge: 4 },
           { at: [7.5, 12.4, -19.8, -10.2], eaves: 3, ridge: 4 },
         ],
-        wall: 'gault:#a8946c',
-        cover: 'slate:#6a6e75',
+        wall: 'gault:#a4966f',
+        cover: 'slate:#65686e',
         trim: '#c39a8e',
         frame: '#efece4',
         glazing: 'bars',
