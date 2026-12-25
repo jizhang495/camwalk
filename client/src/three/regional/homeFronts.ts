@@ -5,9 +5,11 @@ import {
   bayRing,
   cheeks,
   clip,
+  frontBays,
   porchBox,
   porchCheeks,
   porchSides,
+  roofHeight,
   type HomePlan,
   type PlacedBay,
 } from './homePlan'
@@ -61,6 +63,8 @@ export type Hole = {
   through?: boolean
   /** Height of a passage at the back, where that is lower. */
   end?: number
+  /** Height left for a lintel under a low roof. */
+  room?: number
 }
 
 // Cut the openings out of the wall in courses. The brickwork runs on round
@@ -242,12 +246,15 @@ export function casement(
   lights: number,
   glazing: Glazing,
   frame = white,
-  seed = 0
+  seed = 0,
+  /** Width of the frame of a bay, where the panes of the next side would come through behind it. */
+  corner?: number
 ) {
-  const f = 0.055,
-    deep = 0.075
+  const f = corner ?? 0.055,
+    deep = 0.075,
+    within = corner ? corner - 0.002 : 0.02
   const y = low + h / 2
-  sheet(k, x - w / 2 + 0.02, x + w / 2 - 0.02, low + 0.02, low + h - 0.02, z, room(seed + x * 7 + low * 3))
+  sheet(k, x - w / 2 + within, x + w / 2 - within, low + 0.02, low + h - 0.02, z, room(seed + x * 7 + low * 3))
   for (const s of [-1, 1]) {
     bar(k, x + s * (w / 2 - f / 2), y, z + deep / 2, f, h, deep, frame)
     bar(k, x, y + s * (h / 2 - f / 2), z + deep / 2, w - 2 * f, f, deep, frame)
@@ -321,7 +328,7 @@ export function paintWindow(k: Kit, plan: HomePlan, o: Hole, wall: number) {
   if (o.plain && options.flatBacks) {
     backWindow(k, o, frame, glazing === 'sash', seed)
     k.box(x, low - 0.028, 0.02, w + 0.09, 0.055, 0.08, sill ?? frame)
-    if (lintel) paintHead(k, x - w / 2 - 0.1, x + w / 2 + 0.1, top, coat(lintel), false, x)
+    if (lintel) paintHead(k, x - w / 2 - 0.1, x + w / 2 + 0.1, top, coat(lintel), false, x, o.room)
     return
   }
   if (glazing === 'sash') {
@@ -346,7 +353,7 @@ export function paintWindow(k: Kit, plan: HomePlan, o: Hole, wall: number) {
       smallPanes(k, options.panes, { x, w, low, top, z: -deep + 0.02, lights, sash: false }, frame)
   }
   k.box(x, low - 0.028, 0.045 - deep / 2, w + 0.09, 0.055, deep + 0.09, sill ?? frame)
-  if (lintel) paintHead(k, x - w / 2 - 0.1, x + w / 2 + 0.1, top, coat(lintel), camber && !o.plain, x)
+  if (lintel) paintHead(k, x - w / 2 - 0.1, x + w / 2 + 0.1, top, coat(lintel), camber && !o.plain, x, o.room)
   if (!jambs || o.plain) return
   const brick = coat(jambs)
   for (const s of [-1, 1]) {
@@ -361,8 +368,18 @@ export function paintWindow(k: Kit, plan: HomePlan, o: Hole, wall: number) {
   }
 }
 /** Flat head over an opening. A camber lifts the middle of its top. */
-export function paintHead(k: Kit, l: number, r: number, y: number, paint: Coat, camber = false, phase = 0) {
-  if (!camber) return panel(k, l, r, y, y + 0.21, 0.012, paint, phase)
+export function paintHead(
+  k: Kit,
+  l: number,
+  r: number,
+  y: number,
+  paint: Coat,
+  camber = false,
+  phase = 0,
+  high = 0.21
+) {
+  if (high < 0.03) return
+  if (!camber || high < 0.21) return panel(k, l, r, y, y + high, 0.012, paint, phase)
   const m = (l + r) / 2,
     q = (r - l) / 4
   const line: Vec2[] = [
@@ -429,7 +446,8 @@ function leaf(
   // A wide boarded door is a pair of leaves and has no window beside it.
   const pair = style === 'plank' && w > 1.3
   const beside = w > 1.3 && !pair ? w - 1.02 : 0
-  const door = pair ? w - 0.12 : Math.min(0.86, w - 0.12)
+  // The leaf fills the frame. A slit beside it would show the garden behind the house.
+  const door = beside ? 0.9 : w - 0.12
   const cx = x + (plan.side >= 0 ? -1 : 1) * (beside / 2)
   if (far) {
     k.box(x, y + high / 2, z + 0.02, w, high, 0.05, frame)
@@ -438,16 +456,19 @@ function leaf(
   }
   const tall = Math.min(2, high - 0.06)
   for (const s of [-1, 1]) k.box(x + s * (w / 2 - 0.03), y + high / 2, z + 0.045, 0.06, high, 0.09, frame)
-  k.box(x, y + tall + 0.03, z + 0.045, w - 0.12, 0.06, 0.09, frame)
+  // A little room over the head is more frame. More of it is a fanlight.
+  const head = high > tall + 0.15 ? 0.06 : high - tall
+  k.box(x, y + tall + head / 2, z + 0.045, w - 0.12, head, 0.09, frame)
   if (high > tall + 0.15) {
     sheet(k, x - w / 2 + 0.05, x + w / 2 - 0.05, y + tall + 0.05, y + high, z + 0.02, glass)
     k.box(x, y + high - 0.03, z + 0.045, w - 0.12, 0.06, 0.09, frame)
   }
   if (beside) {
-    const sx = cx + (plan.side >= 0 ? 1 : -1) * (door / 2 + 0.03 + beside / 2 - 0.05)
-    k.box(cx + (plan.side >= 0 ? 1 : -1) * (door / 2 + 0.03), y + tall / 2, z + 0.045, 0.06, tall, 0.09, frame)
-    k.box(sx, y + 0.35, z + 0.03, beside - 0.1, 0.7, 0.05, frame)
-    sheet(k, sx - beside / 2 + 0.05, sx + beside / 2 - 0.05, y + 0.7, y + tall, z + 0.02, glass)
+    const turn = plan.side >= 0 ? 1 : -1
+    const sx = cx + turn * (door / 2 + 0.03 + beside / 2)
+    k.box(cx + turn * (door / 2 + 0.03), y + tall / 2, z + 0.045, 0.06, tall, 0.09, frame)
+    k.box(sx, y + 0.35, z + 0.03, beside - 0.02, 0.7, 0.05, frame)
+    sheet(k, sx - beside / 2 + 0.01, sx + beside / 2 - 0.01, y + 0.7, y + tall, z + 0.02, glass)
   }
   k.box(cx, y + tall / 2, z + 0.025, door, tall, 0.05, paint)
   const front = z + 0.052
@@ -798,13 +819,25 @@ export function paintPorch(k: Kit, plan: HomePlan, threshold: number) {
             const x0 = s ? l / 2 + 0.5 : 0,
               x1 = s ? l : l / 2 - 0.5
             panel(k, x0, x1, threshold - 0.3, threshold + 0.6, 0, base)
-            casement(k, (x0 + x1) / 2, threshold + 0.6, x1 - x0, high - 0.72, -0.06, 1, 'plain', frame)
+            casement(
+              k,
+              (x0 + x1) / 2,
+              threshold + 0.6,
+              x1 - x0,
+              high - 0.72,
+              -0.06,
+              1,
+              'plain',
+              frame,
+              0,
+              0.062
+            )
           }
           leaf(k, plan, l / 2, threshold, 1, high - 0.12, -0.06, 'tall')
           k.box(l / 2, threshold - 0.07, 0.12, 1.1, 0.14, 0.34, '#a9a397')
         } else {
           panel(k, 0, l, threshold - 0.3, threshold + 0.6, 0, base)
-          casement(k, l / 2, threshold + 0.6, l, high - 0.72, -0.06, 2, 'top', frame)
+          casement(k, l / 2, threshold + 0.6, l, high - 0.72, -0.06, 2, 'top', frame, 0, 0.062)
         }
       })
     k.box(door, threshold + high, out / 2 + 0.05, w + 0.2, 0.17, out + 0.12, trim)
@@ -969,7 +1002,8 @@ export function paintBay(
             // Broad sash in front, narrow ones in the splays.
             sashes(k, l / 2, mid, -0.07, l - 0.08, topOf - sill, n > 2 ? 2 : 1, frame)
           else {
-            casement(k, l / 2, sill, l, topOf - sill, -0.075, n, sash ? 'top' : glazing, frame, seed)
+            const square = bay.shape === 'square' ? 0.077 : 0.055
+            casement(k, l / 2, sill, l, topOf - sill, -0.075, n, sash ? 'top' : glazing, frame, seed, square)
             if (options.panes && glazing === 'top')
               smallPanes(
                 k,
@@ -1126,6 +1160,34 @@ export function hipOver(k: Kit, plan: HomePlan, bay: PlacedBay, line: Vec2[], y:
         [across(t), up],
         [across(s), up],
       ])
+  }
+  // Over the eaves of the house its top runs back level to the main slope.
+  const { planes } = plan.main
+  if (frontBays(plan).some((b) => b.centre === c) && y + rise > roofHeight(planes, [c, 0]) + 0.03) {
+    const back = (u: number) => {
+      let v = 0.05
+      while (v < plan.depth / 2 && roofHeight(planes, [u, v]) < y + rise) v += 0.05
+      return -v
+    }
+    const [l, r] = [tops[0], tops.at(-1)!]
+    const [m, n]: Point[] = [l, r].map(([u, h]) => [u, h, back(u)])
+    const under = ([u, h, z]: Point): Point => [u, h - rise, z]
+    face(
+      k,
+      [l, r, n, m],
+      paint,
+      [l, r, n, m].map(([u, , z]) => [u, z])
+    )
+    face(k, [m, under(l), l], paint, [
+      [0, rise],
+      [1, 0],
+      [1, rise],
+    ])
+    face(k, [r, under(r), n], paint, [
+      [0, rise],
+      [0, 0],
+      [1, rise],
+    ])
   }
   if (!far)
     for (let i = 1; i < ring.length - 1; i++) {

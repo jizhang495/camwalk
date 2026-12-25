@@ -42,6 +42,8 @@ export type Cover = {
   joined: boolean
   /** Underside of a wing with an open passage below it. */
   low?: number
+  /** Lowest point of the other roof along the stretch. */
+  least?: number
 }
 export type Edge = {
   p: Vec2
@@ -405,8 +407,9 @@ function against(p: Vec2, q: Vec2, a: Vec2, b: Vec2, reach: number) {
   if (to - from < 0.2) return
   const gapAt = (t: number) => off(a) + ((t - along(a)) / (along(b) - along(a))) * (off(b) - off(a))
   if (Math.abs(gapAt((from + to) / 2)) >= reach) return
-  // Past the end of the neighbour the wall stands free.
-  const seam: Vec2 = [from < 0.35 ? gapAt(0) : 0, to > d - 0.35 ? gapAt(d) : 0]
+  // Past the end of the neighbour the wall stands free. The line runs on there, but never into the wall.
+  const beyond = (t: number) => Math.max(0, Math.min(reach, gapAt(t)))
+  const seam: Vec2 = [from < 0.35 ? gapAt(0) : beyond(0), to > d - 0.35 ? gapAt(d) : beyond(d)]
   return { from, to, seam }
 }
 
@@ -742,13 +745,23 @@ function drafts(
         [l, k],
       ]
       const place = k <= 0.1 ? 'front' : f >= depth - 0.1 ? 'rear' : r <= 0.1 ? 'left' : 'right'
-      wing(part, place, about, under && rect(...under, f, k))
+      wing(hug(part, place, edgesOf(body)), place, about, under && rect(...under, f, k))
     }
     let bay: Draft['bay']
     if (options.bay) {
       const size = Math.min(options.bay.wide, wide - 1.7)
       const reach = options.bay.at === undefined ? wide - size / 2 - 0.1 : options.bay.at * wide
-      bay = { ...options.bay, wide: size, centre: side > 0 ? wide - reach : reach }
+      // A bay keeps to the front wall, also where that is shorter than the home.
+      const walls = edgesOf(body).filter((e) => e.face === 'front')
+      const [from, to] = [Math.min(...walls.map((e) => e.p[0])), Math.max(...walls.map((e) => e.q[0]))]
+      const wish = side > 0 ? wide - reach : reach
+      const least = from + size / 2 + 0.02,
+        most = to - size / 2 - 0.02
+      const centre =
+        most < least || (wish > least - 0.05 && wish < most + 0.05)
+          ? wish
+          : Math.max(least, Math.min(most, wish))
+      bay = { ...options.bay, wide: size, centre }
     }
     const inset = options.door ?? Math.min(options.porch === 'arch' ? 1.1 : 0.95, wide * 0.24)
     const door = options.door === undefined && !side ? wide / 2 : side > 0 ? wide - inset : inset
@@ -826,7 +839,7 @@ function outriggers(plans: Draft[], walls: Grid, ways: Grid) {
     p.options = { ...p.options, add: [...(p.options.add ?? []), ...parts] }
     for (const { at, wing } of parts) {
       const [l, r, f, k] = at
-      const ring = rect(l, r, f, k)
+      const ring = hug(rect(l, r, f, k), 'rear', p.main.edges)
       const high = Math.abs(l + r - p.wide) < 0.6 ? (p.side > 0 ? -1 : 1) : l + r < p.wide ? -1 : 1
       const about = explain(wing)
       p.wings.push({
@@ -875,6 +888,29 @@ function parts(strip: Vec2[], place: 'front' | 'rear') {
   return result.filter(([a, b]) => b - a > 0.3).sort((s, t) => s[0] - t[0])
 }
 
+/** Bring the near side of an added part against a wall which is not square to the front. */
+function hug(part: Vec2[], place: Block['place'], edges: Edge[]) {
+  // The part is a rectangle from its front left corner round to the rear left one. Along the wall counts I.
+  const [i, near] = ({ front: [0, [3, 2]], rear: [0, [0, 1]], left: [1, [1, 2]], right: [1, [0, 3]] } as const)[
+    place!
+  ]
+  const o = 1 - i
+  const [from, to] = near.map((n) => part[n][i])
+  for (const { p, q, face } of edges) {
+    if (face !== place || Math.abs(p[o] - q[o]) < 0.03) continue
+    const [s, e] = [Math.max(from, Math.min(p[i], q[i])), Math.min(to, Math.max(p[i], q[i]))]
+    // A part at the side may run on past the end of the house.
+    if (i ? e - s < (to - from) * 0.6 : s > from + 0.1 || e < to - 0.1) continue
+    const at = (t: number) => p[o] + ((t - p[i]) / (q[i] - p[i])) * (q[o] - p[o])
+    if (near.some((n) => Math.abs(at(part[n][i]) - part[n][o]) > (i ? 0.3 : 0.75))) continue
+    return part.map((c, n): Vec2 => {
+      if (!near.some((m) => m === n)) return c
+      return i ? [at(c[1]), c[1]] : [c[0], at(c[0])]
+    })
+  }
+  return part
+}
+
 // Party walls. Use the drawn main blocks where both are in the plan and the
 // surveyed outline for any other building.
 function join(plans: Iterable<Draft>, walls: Grid, sites: Neighbours) {
@@ -891,7 +927,21 @@ function join(plans: Iterable<Draft>, walls: Grid, sites: Neighbours) {
             if (!hit) continue
             const mid: Vec2 = [(e.p[0] + e.q[0]) / 2, (e.p[1] + e.q[1]) / 2]
             const top = other.planes.length ? roofHeight(other.planes, mid) : p.eaves
-            edge.covers.push({ from: hit.from, to: hit.to, top, joined: false, low: other.wing?.open })
+            const long = Math.hypot(edge.q[0] - edge.p[0], edge.q[1] - edge.p[1])
+            const heights = [hit.from, hit.to].map((t) =>
+              roofHeight(other.planes, [
+                edge.p[0] + ((edge.q[0] - edge.p[0]) * t) / long,
+                edge.p[1] + ((edge.q[1] - edge.p[1]) * t) / long,
+              ])
+            )
+            edge.covers.push({
+              from: hit.from,
+              to: hit.to,
+              top,
+              joined: false,
+              low: other.wing?.open,
+              least: Math.min(top, ...heights),
+            })
           }
       }
     for (const [s, neighbour] of [row[p.end - 1], row[p.end + 1]].entries())
@@ -925,7 +975,8 @@ function join(plans: Iterable<Draft>, walls: Grid, sites: Neighbours) {
         let widest = 0
         for (const s of walls((a[0] + c[0]) / 2, (a[1] + c[1]) / 2, long / 2 + 0.5)) {
           if (s.owner === p.own) continue
-          const hit = against(a, c, s.a, s.b, 0.42)
+          // In the frame of the home, where a gap counts as positive. The map is its mirror image.
+          const hit = against(edge.p, edge.q, toLocal(p.frame, s.a), toLocal(p.frame, s.b), 0.42)
           if (!hit) continue
           const others = sites.get(s.owner)
           const x = a[0] + ((hit.from + hit.to) / 2 / long) * (c[0] - a[0]),
@@ -942,7 +993,9 @@ function join(plans: Iterable<Draft>, walls: Grid, sites: Neighbours) {
           const top = other ? touched(other, [x, z]) : low ? 2.3 : 9
           edge.covers.push({ from: hit.from, to: hit.to, top, joined: true })
           if (block !== p.main || (edge.face !== 'left' && edge.face !== 'right')) continue
-          if (top < p.eaves - 1 || hit.to - hit.from < p.depth * 0.4) continue
+          // Both homes have to agree, so the shallower of the two counts.
+          if (top < p.eaves - 1 || hit.to - hit.from < Math.min(p.depth, other?.depth ?? Infinity) * 0.4)
+            continue
           p.joined[edge.face === 'left' ? 0 : 1] = other ?? true
           // The wall stands free as far as the drawn front of the next house.
           if (other?.options.setBack) {
@@ -979,7 +1032,7 @@ function touched(p: Draft, at: Vec2) {
   return top
 }
 
-/** Rear wings drawn past two outlines meet on the party line as well. */
+/** Wings drawn past two outlines meet on the party line as well. */
 function pair(plans: Iterable<Draft>) {
   for (const p of plans)
     for (const next of p.joined) {
@@ -987,10 +1040,11 @@ function pair(plans: Iterable<Draft>) {
       const here = (q: Vec2) => toLocal(p.frame, toWorld(next.frame, q))
       for (const { edges, place } of p.wings)
         for (const edge of edges) {
-          if (place !== 'rear' || (edge.face !== 'left' && edge.face !== 'right')) continue
+          if (place !== 'rear' && place !== 'front') continue
+          if (edge.face !== 'left' && edge.face !== 'right') continue
           if (edge.covers.some((c) => c.joined)) continue
           for (const other of next.wings)
-            for (const e of other.place === 'rear' ? other.edges : []) {
+            for (const e of other.place === place ? other.edges : []) {
               const hit = against(edge.p, edge.q, here(e.p), here(e.q), 0.36)
               if (!hit) continue
               edge.covers.push({ from: hit.from, to: hit.to, top: other.wing!.eaves, joined: true })
@@ -1202,6 +1256,11 @@ function lift(p: Draft, wing: Block) {
   if (!slope) return
   // A lean-to as steep as the main roof stops at the wall.
   if (planes.length === 1 && Math.abs(planes[0][1]) > Math.abs(slope[1]) - 0.1) return
+  // One which would come out over the ridge stops there as well.
+  if (planes.length === 1 && Math.abs(planes[0][1]) > 0.05) {
+    const meet = (planes[0][2] - slope[2]) / (slope[1] - planes[0][1])
+    if (heightAt(slope, [(u0 + u1) / 2, meet]) > p.ridge - 0.05) return
+  }
   const line = place === 'rear' ? v0 : v1
   if (Math.abs(line - (place === 'rear' ? p.depth : 0)) > 0.2) return
   const mid = (u0 + u1) / 2
