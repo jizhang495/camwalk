@@ -4,12 +4,15 @@ import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import views from '../../client/src/geo/regionalBlockViews.json'
 import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
+import { gate, onGate } from '../../client/src/three/regional/ashbyPlan'
 import { gilesPiers, villageGate } from '../../client/src/three/regional/castleEndPlan'
 import { gardenGate, gatePosts, northGate, northLine } from '../../client/src/three/regional/emmanuelWalls'
 import { chimneyGate, churchGate, jesusLaneWalls } from '../../client/src/three/regional/jesusLaneWalls'
 import { gateLine, riverDoor } from '../../client/src/three/regional/magdalenePlan'
 import { bolton, boltonLine } from '../../client/src/three/regional/mawsonPlan'
 import { courtLeaves } from '../../client/src/three/regional/newnhamPlan'
+import { lodgeGate } from '../../client/src/three/regional/parkerPlan'
+import { kitchenGate } from '../../client/src/three/regional/places/plans/kitchenBridge'
 import { parkedCars } from '../../client/src/three/regional/parkingPlan'
 import { districtWalls, regionalWalls } from '../../client/src/three/regional/regionalWalls'
 import { driveLeaves, screenGate } from '../../client/src/three/regional/selwynPlan'
@@ -29,12 +32,13 @@ const legs = (path: Vec2[]) => path.slice(1).map((b, i): [Vec2, Vec2] => [path[i
 /** A point beside the longer face of a span, d metres out. */
 function beside(wall: Solid, d: number): [Vec2, Vec2] {
   const [p, q, r, s] = wall.points
-  const [a, b, c] = distance(p, q) >= distance(q, r) ? [p, q, r] : [q, r, s]
-  const at = frameOf(a, b),
-    half = distance(b, c) / 2
-  // The far face lies on one side of ab or the other.
-  const side = distance(at(0, half), wall.centre) < 0.01 ? 1 : -1
-  return [at(0, -side * d), at(0, side * (2 * half + d))]
+  const [a, b, c, e] = distance(p, q) >= distance(q, r) ? [p, q, r, s] : [q, r, s, p]
+  // Yard wings are not quite rectangles, so each face has its own frame.
+  const outside = (from: Vec2, to: Vec2) => {
+    const at = frameOf(from, to)
+    return distance(at(0, d), wall.centre) > distance(at(0, -d), wall.centre) ? at(0, d) : at(0, -d)
+  }
+  return [outside(a, b), outside(c, e)]
 }
 const long = (wall: Solid) => Math.max(...wall.points.map((p, i) => distance(p, wall.points[(i + 1) % 4])))
 
@@ -72,8 +76,15 @@ const gates: Record<string, Record<string, Gate>> = {
   },
   sidgwick: {
     'the Divinity garden': gateSpan.map((t) => mix(...gardenWall, t / distance(...gardenWall))) as Gate,
+    'Ashby Court': [-1.4, 1.4].map((u) => onGate(u, gate.pier.v)) as Gate,
   },
 }
+/** Open gates of the smaller sites, which are not in `districtWalls`. */
+const siteGates: Record<string, Gate> = {
+  'the gravel of Park Lodge': lodgeGate,
+  'the Kitchen Bridge': kitchenGate,
+}
+const sites = regionalWalls.filter((w) => !Object.values(districtWalls).flat().includes(w))
 // Real gates that are shut, by the start of their name.
 const shut = [
   'castle-end-museum-gate',
@@ -98,6 +109,8 @@ const closed: [what: string, x: number, z: number, r: number][] = [
   ['bed inside the long seat at Sidgwick', -556, 195, 12],
   ['garden court on the river at Magdalene', -10, -752, 8],
   ['planted moat north of the Seeley Library', -612, 210, 10],
+  ['planted strip behind the south railings of Ashby Court', -581, -97, 9],
+  ['yard of the open stair beside the Forbes Mellon Library', -539.5, -136, 2],
   // A walker still fits into these strips, but the planner’s grid does not.
   ['shrubs in front of All Saints’ Church', 398, -480, 14],
   ['gap between that church and the store', 374.5, -482.5, 2],
@@ -119,10 +132,17 @@ test('Every district lists its walls, for the planner and the ground mesh alike'
       assert.ok(listed.has(w), w.id)
       assert.ok(w.points.flat().every(Number.isFinite), w.id)
       // Walkers step over anything lower than 0.29 m. The top of a span is
-      // level, so the ground may not fall far along it.
+      // level, so the ground may not fall far along either face. One face can
+      // stand on a terrace, and the wall has to rise above that as well.
+      const top = walkHeight(...w.centre) + w.height
       assert.ok(w.height > 0.29 && w.height < 16, `${w.id} ${w.height}`)
-      const y = walkHeight(...w.centre)
-      for (const p of w.points) assert.ok(Math.abs(walkHeight(...p) - y) < 0.15 + w.height / 5, w.id)
+      const [p, q, r, s] = w.points
+      const faces = distance(p, q) >= distance(q, r) ? [[p, q], [r, s]] : [[q, r], [s, p]] // prettier-ignore
+      for (const [a, b] of faces) {
+        const y = walkHeight(...mix(a, b, 0.5))
+        assert.ok(top - y > 0.29, `${w.id} rises ${(top - y).toFixed(2)}`)
+        for (const end of [a, b]) assert.ok(Math.abs(walkHeight(...end) - y) < 0.15 + w.height / 5, w.id)
+      }
     }
   }
 })
@@ -148,8 +168,28 @@ test('A walker is stopped at both faces of every wall and stands free beside mos
   }
 })
 
+test('The walls of the smaller sites stop a walker too, and no route cuts through one', () => {
+  assert.ok(sites.length > 250, String(sites.length))
+  let round = 0
+  for (const w of sites) {
+    assert.ok((regionalFurniture as unknown[]).includes(w), w.id)
+    assert.ok(w.points.flat().every(Number.isFinite) && w.height > 0.29 && w.height < 16, w.id)
+    assert.ok(!streetClear(...w.centre, 0), w.id)
+    for (const p of beside(w, 0.25)) assert.ok(!streetClear(...p), w.id)
+    if (long(w) < 1.2) continue
+    const [from, to] = beside(w, 0.8)
+    if (!streetClear(...from, 0.75) || !streetClear(...to, 0.75)) continue
+    // Many of these gardens are closed. A route may only begin or end across their wall.
+    const path = walkingRoute(from, to)
+    for (const [p, q] of legs(path).slice(1)) assert.ok(!crossesWall(p, q), `${w.id} at ${name(p)}`)
+    const walk = legs(path).reduce((sum, [p, q]) => sum + distance(p, q), 0)
+    if (walk > distance(from, to) + 3) round++
+  }
+  assert.ok(round > 60, String(round))
+})
+
 test('Open gates let a walker through, and routes use them', () => {
-  for (const [district, list] of Object.entries(gates))
+  for (const [district, list] of Object.entries({ ...gates, sites: siteGates }))
     for (const [what, [a, b]] of Object.entries(list)) {
       const at = frameOf(a, b),
         [from, to] = [at(0, -2.4), at(0, 2.4)],
