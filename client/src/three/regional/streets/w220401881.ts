@@ -33,17 +33,18 @@ const sooty = 'gault:#85775b',
   stock = 'gault:#a28f68',
   clean = 'gault:#c2ac76'
 const white = 'render:#eceae2',
-  yellow = 'gault:#c3a263',
+  yellow = 'gault:#b3966a',
   red = 'brick:#a0563f',
   sandstone = 'render:#bda985',
-  brick = 'brick:#94573f',
-  buff = 'gault:#b7a477'
+  brick = 'brick:#a06c55',
+  buff = 'gault:#a99a78'
 
 const row = {
   road: 'w3959590',
   depth: 8,
   rear: false,
   roof: 'gable',
+  sides: 'gault:#8f8061',
   heads: [2.42, 4.95],
   tall: [1.62, 1.5],
   trim: '#3a3a38',
@@ -316,7 +317,7 @@ export default {
           {
             lower: [
               [0.56, 1.6, 3],
-              [0.89, 0.85],
+              [0.89, 0.85, 0],
             ],
             upperWindows: [
               [0.18, 0.68, 1],
@@ -533,6 +534,7 @@ export default {
       eaves: 5.7,
       ridge: 8,
       wall: 'gault:#8c7f62',
+      sides: 'gault:#8f8061',
       lintel: sandstone,
       porch: 'none',
       heads: [2.55, 4.95],
@@ -611,6 +613,7 @@ export default {
       ridge: 7.5,
       wall: 'gault:#aa9a72',
       upper: 'gault:#cdb67a',
+      sides: 'gault:#a08f69',
       split: 2.86,
       lintel: 'render:#f3f1ea',
       sill: '#f3f1ea',
