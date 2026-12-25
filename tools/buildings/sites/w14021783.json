@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "Gonville and Caius Boathouse",
+      "address": "Gonville and Caius College Boathouse, Ferry Path, Cambridge CB4",
+      "source": "https://www.geograph.org.uk/photo/5626530",
+      "windows": "Three turquoise boat doors, five turquoise French windows under hipped hoods and a glazed clubroom behind the open gable of the wing, as photographed on 30 June 2017, 28 August 2018, 28 October 2018 and 17 February 2019."
+    }
+  ],
+  "issues": [
+    "North and east walls and their openings are estimates, except the white rear gable of the wing, which a picture of 28 Ferry Path shows in part (https://capturingcambridge.org/chesterton-2/ferry-path/, saved on 8 November 2025).",
+    "The flat roof between the tiled slopes and the ridge of the wing come from the Environment Agency survey of 2022.",
+    "The low wall beside the river path stands north of the mapped path, because the map draws the path within a metre of the building.",
+    "The relief in the white gable is a simplified drawing, and the two pale plates stay blank."
+  ]
+}

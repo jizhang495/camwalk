@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "14 to 18 Victoria Avenue",
+      "address": "14 to 18 Victoria Avenue, Cambridge CB4",
+      "source": "https://www.geograph.org.uk/photo/4577980",
+      "windows": "The view along Trafalgar Street of 15 July 2015 gives both kinds of gable, all sashes, the wide windows with narrow side lights, white double doors, pipes and dishes. The south wall follows a view from Victoria Bridge of 26 December 2010 (https://www.geograph.org.uk/photo/2210735)."
+    },
+    {
+      "name": "12 Victoria Avenue",
+      "address": "12 Victoria Avenue, Cambridge CB4",
+      "source": "https://www.greatercambridgeplanning.org/media/2c5oefwk/victoria-avenue.pdf",
+      "windows": "The Historic Core Appraisal describes a gault house of two storeys and attics with a modern tiled roof. The white shopfront and timber bay stand at the edge of the view of 28 July 2022 (https://www.geograph.org.uk/photo/7239997)."
+    },
+    {
+      "name": "8 to 10 Victoria Avenue",
+      "address": "8 to 10 Victoria Avenue, Cambridge CB4",
+      "source": "https://www.greatercambridgeplanning.org/media/2c5oefwk/victoria-avenue.pdf",
+      "windows": "The appraisal describes one storey of red and brown brick with a flat roof. Shopfronts are estimates and carry no name."
+    }
+  ],
+  "issues": [
+    "The second bay, attic windows and door positions of number 12, all shop windows of 8 to 10 and every rear wall are estimates. Heights of the rear wings come from the Environment Agency survey."
+  ]
+}

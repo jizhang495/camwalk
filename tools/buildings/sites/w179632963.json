@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Springfield Court",
+      "address": "Springfield Road, Cambridge CB4",
+      "source": "https://street.co.uk/platform/properties/69acc500-f89a-466a-959f-1a83b218f002",
+      "windows": "Pictures of a letting agent, without a date, show the front with two stone bays and two arched doors, the south half of the west side, the parking under the flats and the bin store. Heights come from the Environment Agency survey of 2022."
+    }
+  ],
+  "issues": [
+    "No dated photograph was found. The north half of the west side repeats what the pictures show, with one more bay where the survey has a projection.",
+    "The walls toward the yard and the north end are an estimate. The low wall in front was seen only in part, so its length is an estimate too."
+  ]
+}
