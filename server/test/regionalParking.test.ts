@@ -18,16 +18,28 @@ const onPavement = (way: string, side: number, x: number, z: number) =>
   (way === 'w4196885' && side > 0 && x > 2467 && x < 2480.5) ||
   (way === 'w4196884' && side > 0 && ((x > 2165.5 && x < 2172.5) || (x > 2252 && x < 2261))) ||
   (way === 'w775132614' && side < 0 && z > 757 && z < 784) ||
+  // The street is drawn a little wider than the gap between its old houses.
+  (way === 'w143954794' && z > 448 && z < 536) ||
   (way === 'w3994652' && side < 0 && ((x > 1063 && x < 1064) || (x > 1140 && x < 1141.2))) ||
   (way === 'w4196804' && side < 0 && x > 2040 && x < 2049)
-// Old houses, gardens and street trees reach into the drawn footways of Hobart
-// Road. On Sturton Street north of Sleaford Street the fronts of
+// Old houses, gardens and street trees reach into the drawn footways of Hobart,
+// Mawson and Glisson Roads and Norwich Street. On Sturton Street north of Sleaford Street the fronts of
 // w134271460 and w50926432 do, and the garden walls of Oswald Terrace. The flats
 // w1000934605 stand 1.1 m from the kerb of the Corrie Road loop. The map draws
 // the fronts of 31 to 45 Suez Road up to 1 m too near the kerb. The same two homes on
 // Manhattan Drive and three rows of St Matthew's Gardens stand in the footway.
 // Somewhere across each of them there has to be room for a walker.
-const narrowed = new Set(['w4196808', 'w1113762765', 'w1113730546', 'w4241932', 'w3994652', 'w884149320'])
+const narrowed = new Set([
+  'w4196808',
+  'w1113762765',
+  'w1113730546',
+  'w4241932',
+  'w3994652',
+  'w884149320',
+  'w143954794',
+  'w3241020',
+  'w4040799',
+])
 // The same holds for a few short lengths, each a circle on the map. On Hobart Road:
 // w170463197, which faces that terrace, and the hedge at the closed junction with Suez Road.
 // On Gisborne Road: the corner gardens of w172791766, w172788363 and w172788328. The height

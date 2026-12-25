@@ -108,7 +108,6 @@ test('People walk into every passage and parking bay, and out behind it', () => 
 test('The ground in front of a home which stands back is open up to its wall', () => {
   let count = 0
   for (const p of open.filter((p) => p.options.setBack && p.id === p.site.id)) {
-    count++
     // The mapped outline begins this far in front of the wall.
     const back = p.options.setBack! + 0.4
     // Walk up to the plain wall beside a bay, a bed or a forward part of the house.
@@ -122,7 +121,9 @@ test('The ground in front of a home which stands back is open up to its wall', (
       .map((t) => t * p.wide)
       .find((at) =>
         forward.every((part) =>
-          [0.3, 0.6, 0.9].every((t) => !occupies(...toWorld(p.frame, [at, -back * t]), part, radius + 0.1))
+          [0.2, 0.4, 0.6, 0.8, 1].every(
+            (t) => !occupies(...toWorld(p.frame, [at, -back * t]), part, radius + 0.1)
+          )
         )
       )
     if (u === undefined) {
