@@ -57,7 +57,7 @@ export function paintGarden(k: Kit, plan: HomePlan) {
   paintPiers(k, plan)
 }
 
-function paintItem(k: Kit, plan: HomePlan, { kind, a, b, thick, height, colour }: Item, seed: number) {
+export function paintItem(k: Kit, plan: HomePlan, { kind, a, b, thick, height, colour }: Item, seed: number) {
   const long = Math.hypot(b[0] - a[0], b[1] - a[1])
   const yaw = Math.atan2(b[1] - a[1], b[0] - a[0])
   k.at((a[0] + b[0]) / 2, 0, -(a[1] + b[1]) / 2, yaw, () => {

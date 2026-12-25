@@ -44,6 +44,7 @@ import {
 } from '../three/streetPlan'
 import { regionalDeckHeight } from '../three/regional/bridgeDecks'
 import { openGround } from '../three/regional/estatePlan'
+import { blockPaths } from '../three/regional/homeBlockPlan'
 import { homePaths } from '../three/regional/homePlan'
 import { johnsRails } from '../three/regional/johnsRails'
 import { villageGate } from '../three/regional/castleEndPlan'
@@ -1103,6 +1104,7 @@ function grid() {
   }
   // Garden gates are a metre wide, less than one cell of the grid.
   graph.strokes(homePaths, 1, 'fitted')
+  graph.strokes(blockPaths, 1, 'fitted')
   for (const f of region.roads) if (gardenWalks.has(f.id)) stroke(f.points, 1, false, 'fitted')
   stroke(pembrokeRoute, 1.3)
   stroke(parsonsPassage, 1, false, true)

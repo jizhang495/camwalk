@@ -1099,7 +1099,7 @@ function lift(p: Draft, wing: Block) {
 }
 
 const pathHalf = 0.5
-const thickness: Record<ItemKind, number> = {
+export const thickness: Record<ItemKind, number> = {
   hedge: 0.46,
   fence: 0.1,
   picket: 0.08,

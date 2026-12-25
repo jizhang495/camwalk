@@ -14,6 +14,7 @@ import { sidgwickWall } from './regional/sidgwickWall'
 import { coleridgeFurniture } from './regional/coleridgePlan'
 import { vergeTrunks } from './regional/vergePlan'
 import { gardenEdges } from './regional/terracePlan'
+import { blockPieces } from './regional/homeBlockPlan'
 import { homePieces } from './regional/homePlan'
 import { millVineryEdges } from './regional/millVineryEdges'
 import { stationEntrances, stationFurniture, stationPiers } from './stationAccess'
@@ -258,12 +259,8 @@ function withHomes(features: Feature[]) {
     if (ready[square] === 0) {
       ready[square] = 1
       const [west, north] = [i * homeSquare - 1, j * homeSquare - 1]
-      for (const piece of homePieces({
-        west,
-        north,
-        east: west + homeSquare + 2,
-        south: north + homeSquare + 2,
-      }))
+      const box = { west, north, east: west + homeSquare + 2, south: north + homeSquare + 2 }
+      for (const piece of [...homePieces(box), ...blockPieces(box)])
         if (!added.has(piece)) {
           added.add(piece)
           add(piece)

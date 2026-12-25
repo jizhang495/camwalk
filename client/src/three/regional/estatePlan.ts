@@ -1,5 +1,6 @@
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
+import { openBlocks } from './homeBlockPlan'
 import { area, openHomes, toLocal, toWorld, type Frame, type OpenFloor, type Plane } from './homePlan'
 
 // Plan of one block of flats on the Lichfield Road estate. Every outline has
@@ -224,9 +225,10 @@ for (const site of region.buildings)
  * ground floor, the ceilings of the open rest and the ways through it.
  */
 export const openGround = {
-  get: (site: Feature) => flats.get(site) ?? openHomes.get(site),
+  get: (site: Feature) => flats.get(site) ?? openHomes.get(site) ?? openBlocks.get(site),
   *[Symbol.iterator](): Generator<[Feature, OpenFloor]> {
     yield* openHomes
+    yield* openBlocks
     yield* flats
   },
 }

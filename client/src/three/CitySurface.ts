@@ -51,6 +51,7 @@ import { perimeter } from './Perimeter'
 import { region } from '../geo/region'
 import { closedSteps, onWater, regionalCrossing, regionalFurniture, waterAreas } from './streetPlan'
 import { headroom, openGround } from './regional/estatePlan'
+import { blockEdges } from './regional/homeBlockPlan'
 import { homeEdges } from './regional/homePlan'
 import { foundationLevel } from './foundations'
 import { stationPiers } from './stationAccess'
@@ -272,7 +273,7 @@ export function collisionTrimesh(fields?: TerrainField[]) {
     const y = walkHeight((a[0] + c[0]) / 2, (a[1] + c[1]) / 2)
     points.forEach((p, i) => guardWall(p, points[(i + 1) % 4], y + 1.25, y - 0.25))
   }
-  for (const f of [...regionalFurniture, ...homeEdges()]) {
+  for (const f of [...regionalFurniture, ...homeEdges(), ...blockEdges()]) {
     const { points, height } = f
     const [a, b, c, d] = points
     const x = (a[0] + c[0]) / 2,

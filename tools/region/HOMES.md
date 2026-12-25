@@ -1,6 +1,6 @@
 # Describe a street of homes
 
-The suburban kit builds semis, council rows, bungalows, terraces and small flats with their front gardens from a few lines of data per house. This page follows the [street guide](STREETS.md). All options and their comments are in [homeTypes.ts](../../client/src/three/regional/homeTypes.ts), and [homePlan.ts](../../client/src/three/regional/homePlan.ts) works out walls, roofs, gardens and what stops a walker. Write data only. If the kit cannot say something you can see, give the building its own model under `blocks/` or ask for an option in the handoff.
+The suburban kit builds semis, council rows, bungalows, terraces and small flats with their front gardens from a few lines of data per house. This page follows the [street guide](STREETS.md). All options and their comments are in [homeTypes.ts](../../client/src/three/regional/homeTypes.ts), and [homePlan.ts](../../client/src/three/regional/homePlan.ts) works out walls, roofs, gardens and what stops a walker. Write data only. Blocks with homes above each other have [a kit of their own](FLATS.md). If neither can say something you can see, give the building its own model under `blocks/` or ask for an option in the handoff.
 
 ## The file
 

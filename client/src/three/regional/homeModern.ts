@@ -11,7 +11,7 @@ import { alongEdge, gablet, wallTop } from './homeRoof'
 // homeBlockPaint.ts uses the same pieces for whole blocks.
 
 /** Free parts of a strip from Y0 to Y1 between the openings. */
-function between(l: number, r: number, y0: number, y1: number, holes: Hole[]): Vec2[] {
+export function between(l: number, r: number, y0: number, y1: number, holes: Hole[]): Vec2[] {
   let runs: Vec2[] = [[l, r]]
   for (const o of holes) {
     if (o.low >= y1 - 1e-4 || o.top <= y0 + 1e-4) continue
@@ -87,13 +87,65 @@ export function balustrade(k: Kit, x0: number, x1: number, y: number, z: number,
   }
 }
 
+/** Dormer over a slope. U runs along the wall, V into the roof. */
+export type Dormer = {
+  u: number
+  w: number
+  low: number
+  high: number
+  lights: number
+  /** Where its front stands, where its roof meets the slope, and the foot of its front. */
+  v: number
+  back: number
+  foot: number
+  frame: string
+  wall: string
+  glazing: 'plain' | 'top' | 'bars'
+  seed: number
+  far: boolean
+  /** Without the flat lead roof, for a small gable. */
+  open?: boolean
+}
+export function dormer(k: Kit, { u, w, low, high, lights, v, back, foot, frame, wall, ...o }: Dormer) {
+  const clad = coat(wall)
+  const top = low + high,
+    half = w / 2 + 0.09,
+    level = top + 0.09
+  k.at(u, 0, -v, 0, () => {
+    if (o.far) {
+      k.box(0, (foot + level) / 2, -0.3, 2 * half, level - foot, 0.6, frame)
+      sheet(k, -w / 2 + 0.06, w / 2 - 0.06, low + 0.06, top - 0.06, 0.004, glass)
+      return
+    }
+    panel(k, -half, half, foot, low, 0, clad)
+    for (const s of [-1, 1]) panel(k, s < 0 ? -half : w / 2, s < 0 ? -w / 2 : half, low, level, 0, clad)
+    panel(k, -w / 2, w / 2, top, level, 0, clad)
+    casement(k, 0, low, w, high, -0.05, lights, o.glazing, frame, o.seed)
+    k.box(0, low - 0.025, 0.03, w + 0.12, 0.05, 0.12, frame)
+  })
+  const cheeks: [Vec2, Vec2][] = [
+    [
+      [u - half, back],
+      [u - half, v],
+    ],
+    [
+      [u + half, v],
+      [u + half, back],
+    ],
+  ]
+  for (const [a, b] of cheeks)
+    alongEdge(k, a, b, (long) => panel(k, 0, long, foot, level, 0, shaded(clad, 0.92)))
+  if (o.open) return
+  k.box(u, level + 0.05, -(v - 0.14 + back) / 2, 2 * half + 0.2, 0.1, back - v + 0.14, '#5f6365')
+  if (!o.far) k.box(u, level + 0.045, -(v - 0.15), 2 * half + 0.22, 0.12, 0.03, frame)
+}
 /** Dormers in the front slope, each with a window like those below. */
 function paintDormers(k: Kit, plan: HomePlan) {
   const { options, eaves, ridge, side, wide, far, seed, depth } = plan
   const { dormers = [], knee, dormerRoof = 'flat', frame = '#f0efea' } = options
   const front = plan.main.planes.find((p) => p[1] > 0.05)
   if (!front) return
-  const clad = coat(options.dormerWall ?? 'board:#6b6e70')
+  const wall = options.dormerWall ?? 'board:#6b6e70'
   // Those with a roof of their own come from homeVilla.ts.
   const boxes = dormers.filter((d) => Array.isArray(d))
   boxes.forEach(
@@ -102,63 +154,40 @@ function paintDormers(k: Kit, plan: HomePlan) {
       i
     ) => {
       const u = side > 0 ? wide * (1 - at) : wide * at
-      const [low, top] = [head - high, head]
-      const half = w / 2 + 0.09
+      const low = head - high,
+        level = head + 0.09
       // The front stands where the slope comes up to the sill, and the roof runs back into the slope.
       const v = Math.max(0.04, (low - 0.1 - front[2]) / front[1])
-      const level = top + 0.09
       let back = v + 0.3
       while (back < depth * 0.6 && roofHeight(plan.main.planes, [u, back]) < level + 0.02) back += 0.1
-      const foot = heightAt(front, [u, v]) - 0.12
-      k.at(u, 0, -v, 0, () => {
-        if (far) {
-          k.box(0, (foot + level) / 2, -0.3, 2 * half, level - foot, 0.6, frame)
-          sheet(k, -w / 2 + 0.06, w / 2 - 0.06, low + 0.06, top - 0.06, 0.004, glass)
-          return
-        }
-        panel(k, -half, half, foot, low, 0, clad)
-        for (const s of [-1, 1]) panel(k, s < 0 ? -half : w / 2, s < 0 ? -w / 2 : half, low, level, 0, clad)
-        panel(k, -w / 2, w / 2, top, level, 0, clad)
-        casement(
-          k,
-          0,
-          low,
-          w,
-          high,
-          -0.05,
-          lights,
-          options.glazing === 'bars' ? 'bars' : options.glazing === 'sash' ? 'top' : 'plain',
-          frame,
-          seed + i
-        )
-        k.box(0, low - 0.025, 0.03, w + 0.12, 0.05, 0.12, frame)
+      const open = dormerRoof === 'gable' && !knee && !far
+      dormer(k, {
+        u,
+        w,
+        low,
+        high,
+        lights,
+        v,
+        back,
+        foot: heightAt(front, [u, v]) - 0.12,
+        frame,
+        wall,
+        glazing: options.glazing === 'bars' ? 'bars' : options.glazing === 'sash' ? 'top' : 'plain',
+        seed: seed + i,
+        far,
+        open,
       })
-      for (const [a, b] of [
-        [
-          [u - half, back],
-          [u - half, v],
-        ],
-        [
-          [u + half, v],
-          [u + half, back],
-        ],
-      ] as [Vec2, Vec2][])
-        alongEdge(k, a, b, (long) => panel(k, 0, long, foot, level, 0, shaded(clad, 0.92)))
-      if (dormerRoof === 'gable' && !knee) {
-        gablet(k, plan, {
-          u0: u - half,
-          u1: u + half,
-          front: v,
-          eaves: level,
-          apex: Math.min(ridge - 0.08, level + half * 0.95),
-          wall: options.dormerWall ?? 'board:#6b6e70',
-          from: level - 0.02,
-        })
-        return
-      }
-      const lead = '#5f6365'
-      k.box(u, level + 0.05, -(v - 0.14 + back) / 2, 2 * half + 0.2, 0.1, back - v + 0.14, lead)
-      if (!far) k.box(u, level + 0.045, -(v - 0.15), 2 * half + 0.22, 0.12, 0.03, frame)
+      if (!open) return
+      const half = w / 2 + 0.09
+      gablet(k, plan, {
+        u0: u - half,
+        u1: u + half,
+        front: v,
+        eaves: level,
+        apex: Math.min(ridge - 0.08, level + half * 0.95),
+        wall,
+        from: level - 0.02,
+      })
     }
   )
 }

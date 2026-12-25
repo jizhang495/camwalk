@@ -21,6 +21,7 @@ import { garageRoof, paintGarage } from './regional/garages'
 import { pavedFront, shopPaving } from './regional/shopPaving'
 import { groundFloor, type StreetElevation } from './regional/groundFloor'
 import { suburbanHomes } from './regional/suburbanHome'
+import { flatBlocks } from './regional/homeBlockPaint'
 import { estate } from './regional/estatePlan'
 import { scenery } from './regional/scenery'
 
@@ -42,7 +43,7 @@ export function regionalBuilding(k: Kit, footprint: Feature, front?: Vec2, pavem
   if (duplicates.has(footprint.id)) return
   const model = buildingDetails.get(footprint.id)
   if (model?.mass?.(k, footprint)) return
-  if (!model && suburbanHomes(k, footprint)) return
+  if (!model && (suburbanHomes(k, footprint) || flatBlocks(k, footprint))) return
   const paint = scenery.get(footprint.id)
   if (paint) return paint(k, footprint)
   const b = model?.shell?.(footprint) ?? footprint
