@@ -7,7 +7,7 @@ import { blockFile, buildingFootprints } from '../../client/src/geo/buildingFoot
 import { region } from '../../client/src/geo/region'
 import { arrivalViews, distance, inCity, resolveWaypoint, viewpoints } from '../../client/src/geo/walkingRoute'
 import { openGround } from '../../client/src/three/regional/estatePlan'
-import { homePlans } from '../../client/src/three/regional/homePlan'
+import { homePlans, toWorld } from '../../client/src/three/regional/homePlan'
 import { collisionRing, occupies, streetClear } from '../../client/src/three/streetPlan'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
 
@@ -29,10 +29,11 @@ test('Regional buildings are distinct from the detailed core and block movement 
     assert.ok(!ids.has(id), id)
     ids.add(id)
     assert.ok(points.length >= 3 && points.every(([x, z]) => Number.isFinite(x + z)), id)
-    // The front of a home which stands back behind its outline is open ground,
-    // and so are the corners of a building over a cloister.
+    // The front of a home which stands back behind its outline is open ground. Try the
+    // middle of its front wall instead of a corner.
+    const back = homePlans.get(id)?.filter(({ options }) => options.setBack || options.splay) ?? []
+    // The corners of a building over a cloister are open as well.
     const floor = openGround.get(building)
-    const open = floor || homePlans.get(id)?.some((home) => home.options.setBack)
     // Walls measured in place of a deeper map outline are solid at each corner of their own.
     const ring = collisionRing(building)
     if (inCity(points[0]))
@@ -49,7 +50,9 @@ test('Regional buildings are distinct from the detailed core and block movement 
         )
       else
         assert.ok(
-          (open ? points : [points[0]]).some((p) => !streetClear(...p)),
+          back.length
+            ? back.every(({ frame, wide }) => !streetClear(...toWorld(frame, [wide / 2, 0.2])))
+            : (floor ? points : [points[0]]).some((p) => !streetClear(...p)),
           id
         )
   }
