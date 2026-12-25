@@ -20,6 +20,7 @@ import { paintStructure } from './regional/structures'
 import { garageRoof, paintGarage } from './regional/garages'
 import { pavedFront, shopPaving } from './regional/shopPaving'
 import { groundFloor, type StreetElevation } from './regional/groundFloor'
+import { homePlans } from './regional/homePlan'
 import { suburbanHomes } from './regional/suburbanHome'
 import { flatBlocks } from './regional/homeBlockPaint'
 import { estate } from './regional/estatePlan'
@@ -36,6 +37,11 @@ const sharedWalls = sharedBuildingWalls(
   (id) => buildingDetails.has(id) && !(id in estate),
   partyWalls
 )
+
+/** The homes of a row whose painter is the house kit alone. */
+export function homeRow(b: Feature) {
+  if (!duplicates.has(b.id) && !buildingDetails.has(b.id)) return homePlans.get(b.id)
+}
 
 // For buildings outside the detailed core, use the actual surveyed footprint
 // and tagged dimensions. Only the elevation facing a street gets a doorway.
