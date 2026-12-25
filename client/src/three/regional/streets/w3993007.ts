@@ -57,7 +57,6 @@ export default {
       stack: 'door',
       drive: 'full',
       paving: 'tarmac',
-      fences: [['wall', [1.8, -1.7], [5, -1.7], 0.75]],
       upperWindows: [
         [0.11, 0.8, 1],
         [0.37, 1.5, 2],

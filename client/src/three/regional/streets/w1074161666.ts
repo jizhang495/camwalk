@@ -21,6 +21,7 @@ export default {
     {
       type: 'plainRow',
       wall: 'gault:#a59572',
+      stackWall: 'gault:#a59572',
       depth: 7.8,
       outrigger: false,
       homes: [
@@ -31,7 +32,7 @@ export default {
             edge: 2,
             eaves: 5.3,
             ridge: 7.4,
-            coat: 'painted:#e9e5d8',
+            coat: 'painted:#e4ded0',
             paint: '#33413c',
             rear: [
               [3.8, [4.6, 6, 'shed']],
@@ -42,7 +43,15 @@ export default {
         [
           'w136313987',
           'R',
-          { edge: 4, eaves: 5.4, ridge: 7.4, paint: '#7a2f2b', stack: 'none', depth: 6.3, rear: [4.7, 5.9, 'gable'] },
+          {
+            edge: 4,
+            eaves: 5.4,
+            ridge: 7.4,
+            paint: '#7a2f2b',
+            stack: 'none',
+            depth: 6.3,
+            rear: [4.7, 5.9, 'gable'],
+          },
         ],
       ],
     },
@@ -56,7 +65,7 @@ export default {
         eaves: 7.7,
         ridge: 9.2,
         wall: 'gault:#b99f70',
-        cover: 'concrete:#5d5148',
+        cover: 'concrete:#5a4a41',
         roof: 'hip',
         walls: {
           0: ['WsWWsWWsW', 'WsWWsWWsW', 'WDWWDWWDW'],
@@ -74,7 +83,7 @@ export default {
         front: 11,
         eaves: 7.6,
         ridge: 10,
-        wall: 'gault:#b09a6c',
+        wall: 'gault:#b99f70',
         cover: 'concrete:#5a4a41',
         lintel: 'brick:#97543f',
         bands: [

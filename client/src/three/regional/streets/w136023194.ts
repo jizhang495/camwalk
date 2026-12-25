@@ -19,6 +19,8 @@ export default {
       ridge: 9.1,
       depth: 7.7,
       wall: 'gault:#b5a077',
+      stackWall: 'gault:#b5a077',
+      gardenWall: 'gault:#b5a077',
       cover: 'plain:#5b4a3f',
       crest: '#6a5245',
       glazing: 'sash',

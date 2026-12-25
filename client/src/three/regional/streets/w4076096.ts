@@ -14,7 +14,7 @@ import type { StreetStudy } from '../streetStudies'
 // No photograph of these fronts was found. Doors, coats, windows and dressings
 // follow the neighbouring streets in the photographs of the appraisal: painted
 // lintels, two sashes above and one below, some fronts painted white.
-const cream = 'painted:#e9e5d8',
+const cream = 'painted:#e4ded0',
   white = 'painted:#eceae4',
   red = 'brick:#94604c',
   grey = 'gault:#a59572'
@@ -27,6 +27,8 @@ export default {
       ridge: 8.1,
       depth: 8.1,
       wall: grey,
+      stackWall: grey,
+      gardenWall: grey,
       outrigger: false,
       homes: [
         [
@@ -114,6 +116,8 @@ export default {
       ridge: 7.6,
       depth: 8.2,
       wall: grey,
+      stackWall: grey,
+      gardenWall: grey,
       outrigger: false,
       homes: [
         [
@@ -142,6 +146,8 @@ export default {
       ridge: 11.3,
       depth: 9.8,
       wall: grey,
+      stackWall: grey,
+      gardenWall: grey,
       lintel: red,
       arch: 'segment',
       raise: 0,
@@ -160,8 +166,10 @@ export default {
       ridge: 7.9,
       depth: 8.6,
       wall: grey,
+      stackWall: grey,
+      gardenWall: grey,
       outrigger: false,
-      garden: 'paved',
+      garden: 'wall',
       homes: [
         [
           'w161768102',
@@ -185,7 +193,7 @@ export default {
         eaves: 7.6,
         ridge: 10.2,
         wall: 'gault:#b79a68',
-        cover: 'slate:#5f6266',
+        cover: 'slate:#66686c',
         bands: [[2.6, 0.15, 'brick:#97543f']],
         gablePosts: false,
         bars: [

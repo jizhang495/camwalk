@@ -15,6 +15,6 @@ export const court: Vec2[] = [
 ]
 
 export default {
-  bounds: [-786, -977, -760, -954],
+  bounds: [-783, -965, -769, -954],
   homes: ['w148315468'],
 } satisfies PlacePlan

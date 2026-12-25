@@ -37,7 +37,7 @@ export default {
       )
       yield
     }
-    for (const line of cheeks) gardenWall(k, line, 0.8, coat('brick:#7d5345').tint, 'stone:#a49c8c', 0.24)
+    for (const line of cheeks) gardenWall(k, line, 0.8, coat('brick:#80574a').tint, 'stone:#a49c8c', 0.24)
     terrain(k, () => {
       for (const [x, z] of tables) table(k, x, z)
       const [x, z] = post

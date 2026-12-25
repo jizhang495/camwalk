@@ -40,7 +40,7 @@ export default {
         [9, [2.4, 3.1]],
       ],
       homes: [
-        ['w158220591', 'L', { edge: 3, setBack: 1.1, paint: blue }],
+        ['w158220591', 'L', { edge: 3, setBack: 1, paint: blue }],
         ['w158220571', 'R', { edge: 3, setBack: 0.8, paint: coal }],
         ['w158220616', 'L', { edge: 5, setBack: 0.7, paint: green, coat: 'painted:#ece8dc' }],
         ['w175576355', 'R', { edge: 3, setBack: 0.7, paint: wine }],

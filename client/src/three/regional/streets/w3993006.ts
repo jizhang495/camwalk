@@ -38,7 +38,7 @@ const tall = (change: HomeChange): HomeChange => ({
   eaves: 8.3,
   ridge: 11.7,
   heads: [2.8, 5.5],
-  raise: 0.35,
+  raise: 0.33,
   garden: 'rail',
   ...change,
 })
@@ -49,7 +49,7 @@ const middle: HomeChange = {
   ridge: 9.5,
   heads: [2.8, 5.9],
   tall: [1.75, 1.75],
-  raise: 0.35,
+  raise: 0.33,
   garden: 'rail',
 }
 /** Hairdressers in 2016 and on the map since. Left unnamed. */
