@@ -110,6 +110,8 @@
   {"id":"w119609782","name":"Newnham Principal’s Lodge","pos":[-541.6,484.6],"view":[-553.4,494.3],"pitch":0.125,"aliases":["Principal's Lodge"],"connected":true,"partOf":"w628604790"},
   {"id":"w119695175","name":"White Cottage Garden Store","pos":[-680,396.4],"view":[-677,394.45],"pitch":0.0056,"aliases":[],"connected":true,"partOf":"w112682557"},
   {"id":"w119695178","name":"White Cottage","pos":[-694,396.2],"view":[-688,391.2],"pitch":0.1424,"aliases":[],"connected":true,"partOf":"w112682557"},
+  {"id":"w119880704","name":"Ann’s Court","pos":[-752.8,243],"view":[-748.5,232.4],"pitch":0.3611,"aliases":["Christopher Dobson Building","Ann's Court"],"connected":true},
+  {"id":"w119880705","name":"Ann’s Court South Range","pos":[-778,195],"view":[-774,216.4],"pitch":0.1959,"aliases":[],"connected":true,"partOf":"w119880704"},
   {"id":"w119881102","name":"Nine Hills Road","pos":[752,664],"view":[780,652],"pitch":0.1409,"aliases":[],"connected":true},
   {"id":"w119881103","name":"Former Syndicate Buildings, 1 Hills Road","pos":[715,584],"view":[726,578],"pitch":0.259,"aliases":["1 Hills Road","Former Cambridge Assessment building"],"connected":true},
   {"id":"w120124325","name":"Needham Research Institute","pos":[-1097.3,-115.5],"view":[-1089.2,-111.55],"pitch":0.1017,"aliases":[],"connected":true},

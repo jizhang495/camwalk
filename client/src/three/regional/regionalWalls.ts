@@ -1,4 +1,5 @@
 import { catharineSolids } from './catharinePlan'
+import { annsCourtSolids } from './annsCourtPlan'
 import { ashbySolids } from './ashbyPlan'
 import { belvoirBoatSolids } from './belvoirBoatsPlan'
 import { boathouseSolids } from './boathousePlan'
@@ -51,6 +52,7 @@ import { westRoadMusicSolids } from './westRoadMusicPlan'
 // loaded with streetPlan.ts, so it must not import any drawing code.
 // A single building or a short street belongs in regionalWalls below.
 export const districtWalls: Record<string, Solid[]> = {
+  annsCourt: annsCourtSolids,
   castleEnd: castleEndSolids,
   emmanuel: [...emmanuelSolids, ...parkerCollegeSolids],
   jesusLane: jesusLaneSolids,

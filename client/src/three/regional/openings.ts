@@ -1,3 +1,4 @@
+import { annsCeilings } from './annsCourtPlan'
 import { catharineRings } from './catharinePlan'
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
@@ -95,6 +96,8 @@ overhead.push(...linnettCeilings)
 overhead.push(...economicsCeilings)
 // The west bay of the Sidgwick Lecture Block over its covered way, and that porch.
 overhead.push(...teachingCeilings)
+// The storeys of Ann's Court over its arches.
+overhead.push(...annsCeilings)
 
 // The zinc canopy over the west doors of the Maxwell Centre, and the cheek on
 // each side of it, as modelled in blocks/w390253291.ts.
