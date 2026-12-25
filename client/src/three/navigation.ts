@@ -127,8 +127,10 @@ export function safeLanding(
   point: Vec2,
   referenceY?: number
 ) {
-  if (!inCity(point)) return
-  const approach = publicApproach(insetCityPoint(...point, 0.4))
+  // A building just beyond the edge of the walk can have its approach inside.
+  const subject = publicApproach(point)
+  if (!inCity(subject)) return
+  const approach = inCity(point) ? publicApproach(insetCityPoint(...point, 0.4)) : subject
   // A guard rail can block the exact pin. Keep the rings of replacement
   // positions on the requested floor, including a towpath below a span.
   const anchorLevel = anchorSteps.heightAt(...approach) ?? anchorLandingHeight(...approach)

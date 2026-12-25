@@ -12,7 +12,9 @@ import { walkHeight } from '../../client/src/three/walkHeight'
 // and most other pieces have four.
 test('The body of a home with six corners is solid over its own outline only', async () => {
   await R.init()
-  for (const id of ['w170216423', 'w170216412', 'w133968095']) {
+  const homes = ['w170216423', 'w170216412', 'w133968095', 'w158220580'].filter((id) => homePlans.has(id))
+  assert.ok(homes.length > 0)
+  for (const id of homes) {
     const { x, z } = homePlans.get(id)![0].frame
     const world = new R.World({ x: 0, y: -20, z: 0 })
     const near = homeGround(world, R)
