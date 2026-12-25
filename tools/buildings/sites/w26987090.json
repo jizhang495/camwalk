@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "Lady Mitchell Hall",
+      "address": "Lady Mitchell Hall, Sidgwick Site, Sidgwick Avenue, Cambridge CB3 9DD",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/sidgwick-site/access-guides/lady-mitchell-hall",
+      "windows": "The access guide has views of the north-west corner, the foyer and its doors dated 12 August and 4 September 2024. Cmglee shows the foyer and the north-east corner on 15 September 2018. The view P6171348 on cambridge2000.com shows the east side with its long windows, dormers and black doors on 17 June 2000. The view by Mr Addlepated shows the south-east corner and the car park on 14 April 2008. https://commons.wikimedia.org/wiki/File:Cmglee_Cambridge_University_Lady_Mitchell_Hall.jpg https://www.geograph.org.uk/photo/783137"
+    }
+  ],
+  "issues": [
+    "Heights were scaled from the photographs of 2000, 2018 and 2024 and checked against the 2022 height survey. They are good to about 0.2 m. The raised louvred box on the roof follows the survey, and only its south louvres and its colour are estimates.",
+    "No photograph shows the south end wall. An evergreen hides all but its east corner in 2000 and 2008. Its brick panels and window band are estimated from the sides. The west side repeats the east, which agrees with the view of 2024, but black doors at its south end were not seen and are left out.",
+    "The mapped foyer is 6.9 m deep. The photographs suggest about 4.6 m. The mapped outline is kept.",
+    "The model joins details of several years. The brown cabinet by the north-east wall is from 2018. The slatted store, the grit bin and the six-sided roof vent are from September 2024. The vent is not in the 2022 survey, so its place on the roof is an estimate from one view.",
+    "The car park shows the bays, boards and layout of April 2008. Kerbs, bay lines and parked cars are placed to about one metre. The western half, the hedge and the tree species are estimates from the 2022 survey and aerial map."
+  ]
+}
