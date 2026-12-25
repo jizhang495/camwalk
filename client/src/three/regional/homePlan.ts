@@ -1024,13 +1024,22 @@ function roofs(plans: Draft[]) {
     } else if (options.knee && options.ridges !== 'across' && options.ridges !== 'each') {
       // The steep slopes come first, for everything which starts at the eaves.
       const [up, within] = options.knee
+      const at = options.ridgeAt ?? depth / 2
       const steep = up / within,
-        slack = (rise - up) / (depth / 2 - within)
-      planes.push([0, steep, eaves - steep * v0], [0, -steep, eaves + steep * (v0 + depth)])
-      planes.push(
-        [0, slack, eaves + up - slack * (v0 + within)],
-        [0, -slack, eaves + up + slack * (v0 + depth - within)]
-      )
+        slack = (rise - up) / (at - within)
+      if (options.ridgeAt || options.rearEaves !== undefined) {
+        // Steep at the front only. One plain slope runs down to the rear eaves.
+        const low = options.rearEaves ?? eaves
+        const back = (ridge - low) / (depth - at)
+        planes.push([0, steep, eaves - steep * v0], [0, slack, eaves + up - slack * (v0 + within)])
+        planes.push([0, -back, low + back * (v0 + depth)])
+      } else {
+        planes.push([0, steep, eaves - steep * v0], [0, -steep, eaves + steep * (v0 + depth)])
+        planes.push(
+          [0, slack, eaves + up - slack * (v0 + within)],
+          [0, -slack, eaves + up + slack * (v0 + depth - within)]
+        )
+      }
       const free = [!first.joined[0], !last.joined[1]]
       for (const [i, end] of [roof(first, 0), roof(last, 1)].entries())
         if (free[i] && end !== 'gable')

@@ -69,10 +69,17 @@ const cost = (p: BlockPlan) => {
   return k.n
 }
 
+// Every type as it stands, and the roofs which no type has.
+const forms: [BlockType, BlockOptions?][] = [
+  ...types.map((type): [BlockType] => [type]),
+  ['gardenCourt', { gableEnd: 'left', crown: 3 }],
+  ['courtFlats', { ridgeAt: 3, rearEaves: 6.4 }],
+  ['gardenCourt', { bars: [{ at: [0, 12, 0, 11] }, { turret: [3, 2, 2.4], ridge: 14 }] }],
+]
 test('The roof of every type covers its block once and meets the top of each wall', () => {
   for (const id of outlines)
-    for (const type of types)
-      for (const volume of plan(id, type).volumes) {
+    for (const [type, changes] of forms)
+      for (const volume of plan(id, type, changes).volumes) {
         const pieces = roofPieces(volume).flat()
         const covered = pieces.reduce((s, p) => s + size(p.ring), 0)
         const about = `${type} on ${id}`
@@ -130,7 +137,7 @@ test('Doors and windows stand apart inside their wall and below the roof', () =>
 
 test('Ten flats of any type stay below six thousand triangles', () => {
   for (const type of types) {
-    if (type === 'store') continue
+    if (/store|oriel/.test(type)) continue
     const p = plan('w48472492', type)
     const flats =
       (size(p.volumes[0].ring) * (p.options.floors! + (type === 'mansardFlats' || p.options.top ? 1 : 0))) / 62
@@ -144,7 +151,7 @@ test('Ten flats of any type stay below six thousand triangles', () => {
 test('A shared door opens to the street past its posts and fences', () => {
   for (const type of types) {
     // The flats on decks have doors of their own.
-    if (/store|deck/.test(type)) continue
+    if (/store|deck|oriel/.test(type)) continue
     const p = plan('w132630019', type, { front: 3 })
     const doors = p.paths.filter((path) => path.door)
     assert.ok(doors.length, type + ' has a way in')
@@ -197,6 +204,34 @@ test('Parts of two heights have a wall between them and a small gable rises over
   assert.ok(peak > p.options.eaves! + 1)
   // Nothing opens above the low part.
   for (const o of front.openings) if (beside(front, o.x, 0)[0] > 12.5) assert.ok(o.top < 3)
+})
+
+test('A top storey keeps its distance from the edge of an L, except on the walls it may stand on', () => {
+  const p = plan('w245291298', 'cityFlats', { front: 10, top: { back: 1.8, keep: [10] } })
+  const [main, top] = p.volumes
+  assert.equal(p.volumes.length, 2)
+  assert.ok(top.ring.length > 4 && size(top.ring) > size(main.ring) * 0.4)
+  for (const corner of top.ring)
+    for (const { p: a, q: b, source } of main.walls) {
+      const long = Math.hypot(b[0] - a[0], b[1] - a[1])
+      const t = ((corner[0] - a[0]) * (b[0] - a[0]) + (corner[1] - a[1]) * (b[1] - a[1])) / long
+      if (long < 2 || t < 0 || t > long) continue
+      const off = Math.abs((corner[0] - a[0]) * (b[1] - a[1]) - (corner[1] - a[1]) * (b[0] - a[0])) / long
+      assert.ok(off > (source.includes(10) ? 0.02 : 1.7), `${corner} is ${off} from edge ${source}`)
+    }
+})
+
+test('A glazed box hangs over the door without closing it', () => {
+  const p = plan('w48472492', 'councilFlats', {
+    front: 0,
+    walls: { 0: ['www', 'wDw'] },
+    add: [{ type: 'oriel', at: [9.2, 11.2, -0.6, 0], above: 2.7, eaves: 5.4 }],
+  })
+  const front = p.volumes[0].walls.find((w) => w.source.includes(0))!
+  assert.ok(front.openings.some((o) => o.letter === 'D'))
+  const [, box] = p.volumes
+  assert.ok(box.hung && box.foot === 2.7 && Math.abs(box.options.eaves! - 5.4) < 1e-6)
+  assert.ok(!blockSolids(p).some((s) => s.id.includes('part')))
 })
 
 test('Mistakes in the data are named', () => {

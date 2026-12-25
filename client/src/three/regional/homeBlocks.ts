@@ -47,6 +47,13 @@ export type RoofOptions = {
   ridges?: 'along' | 'across'
   knee?: [up: number, within: number]
   gables?: number
+  /** The end of a hipped roof which is a gable. `front` and `rear` where the ridge runs across. */
+  gableEnd?: 'left' | 'right' | 'front' | 'rear'
+  /** Distance of the ridge from the front of its part, and the eaves behind it, where the slopes differ. */
+  ridgeAt?: number
+  rearEaves?: number
+  /** Flat top over a deep plan. The slopes run in this far. */
+  crown?: number
   /** Wall above a flat roof. */
   parapet?: number
   cover?: Cover
@@ -59,6 +66,8 @@ export type Bar = RoofOptions &
   (
     | { edge: number; deep: number; /** Longer than the wall at its left and right end. */ more?: Vec2 }
     | { at: [left: number, right: number, front: number, back: number] }
+    /** Pointed roof over a round or many-sided corner: middle in U and V, and half its width. */
+    | { turret: [u: number, v: number, radius: number]; sides?: number }
   )
 
 export type BlockOptions = RoofOptions & {
@@ -89,6 +98,8 @@ export type BlockOptions = RoofOptions & {
     keep?: number[]
     wall?: Finish
     usual?: Picture
+    /** By edge of the outline. */
+    walls?: Record<number, Picture>
     roof?: 'flat' | 'mono' | 'lean'
     rise?: number
     overhang?: number
@@ -151,6 +162,8 @@ export type BlockOptions = RoofOptions & {
   add?: ({
     type?: BlockType
     at: [left: number, right: number, front: number, back: number]
+    /** Height of its floor, for a glazed box which hangs on the wall. */
+    above?: number
   } & Omit<BlockOptions, 'add' | 'front' | 'fences' | 'paths'>)[]
   fences?: [kind: ItemKind, a: Vec2, b: Vec2, height?: number, colour?: string][]
   /**
@@ -171,6 +184,7 @@ export type BlockType =
   | 'slopeFlats'
   | 'studentRooms'
   | 'store'
+  | 'oriel'
 export type BlockRow = [id: string, type: BlockType, changes?: BlockOptions]
 
 const dark = '#3b3f43'
@@ -360,12 +374,30 @@ export const blockTypes: Record<BlockType, BlockOptions> = {
     canopy: 'none',
     paths: false,
   },
+  /** Glazed box on the wall over a door or a passage, for `add` with `above`. */
+  oriel: {
+    ...base,
+    floors: 1,
+    eaves: 5.2,
+    ridge: 5.2,
+    roof: 'flat',
+    parapet: 0,
+    overhang: 0.1,
+    wall: 'board:#e9e8e1',
+    street: ['X'],
+    usual: ['.'],
+    canopy: 'none',
+    paths: false,
+  },
 }
 
 export function resolveBlock(type: BlockType, changes: BlockOptions = {}): BlockOptions {
   const from: BlockOptions = blockTypes[type]
   if (!from) throw new Error('There is no type of block ' + type)
   const result = { ...from, ...changes }
+  // The roof keeps its height when only the walls change.
+  if (changes.eaves !== undefined && changes.ridge === undefined)
+    result.ridge = changes.eaves + from.ridge! - from.eaves!
   for (const key of ['sizes', 'finishes'] as const)
     if (from[key] && changes[key]) Object.assign(result, { [key]: { ...from[key], ...changes[key] } })
   return result

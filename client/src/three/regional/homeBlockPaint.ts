@@ -351,6 +351,11 @@ function bay(
         }
     })
   }
+  // An oriel is seen from below.
+  if (o.floor) {
+    const [a, b, c, d] = ring.map((p): Point => [p[0], base, p[1]])
+    quad(k, d, c, b, a, dim(options.trim ?? '#e9e8e1', 0.8))
+  }
   // Lead or tiles up to the wall, or a flat lid close under the eaves.
   const lead = coat('zinc:' + (options.slab ?? '#6b7074'))
   const roof = wall.stretches.find((s) => s.x0 <= o.x && s.x1 >= o.x)
@@ -632,6 +637,10 @@ function paintVolume(k: Kit, plan: BlockPlan, volume: Volume) {
       }
     })
   }
+  if (volume.hung) {
+    const [a, b, c, d] = volume.ring.map(([u, v]): Point => [u, volume.foot!, -v])
+    quad(k, d, c, b, a, dim(options.trim ?? '#e9e8e1', 0.8))
+  }
   paintTop(k, plan, volume)
 }
 
@@ -802,8 +811,10 @@ function paintTop(k: Kit, plan: BlockPlan, volume: Volume) {
       alongEdge(k, wall.p, wall.q, () => {
         for (const s of wall.stretches)
           if (s.part?.parapet) coping(k, s, s.y0 - s.part.parapet, trim, coat(options.wall ?? 'brick'), far)
-          else if (!level(s)) verge(k, s, trim)
-          else if (!far) k.box((s.x0 + s.x1) / 2, s.y0 - 0.06, 0.03, s.x1 - s.x0, 0.14, 0.08, trim)
+          else if (!level(s)) {
+            // The many sides of a turret have none.
+            if (s.part?.ring?.length === 4) verge(k, s, trim)
+          } else if (!far) k.box((s.x0 + s.x1) / 2, s.y0 - 0.06, 0.03, s.x1 - s.x0, 0.14, 0.08, trim)
       })
   if (far) return
   const main = volume === plan.volumes[0]

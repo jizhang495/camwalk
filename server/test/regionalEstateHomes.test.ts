@@ -78,6 +78,14 @@ test('A mansard bends at its knee and carries every dormer on the steep slope', 
   assert.ok(glass.length >= 4, 'two dormers have panes')
 })
 
+test('A mansard front can run down behind to lower eaves in one slope', () => {
+  const [{ main, eaves, ridge, depth, wide }] = pair('mansardRow', { ridgeAt: 2.9, rearEaves: 4.6 })
+  const at = (v: number) => roofHeight(main.planes, [wide / 2, v])
+  assert.ok(Math.abs(at(0) - eaves) < 0.15 && Math.abs(at(2.9) - ridge) < 0.15)
+  assert.ok(Math.abs(at(depth) - 4.6) < 0.15)
+  assert.ok(Math.abs(at((2.9 + depth) / 2) - (ridge + 4.6) / 2) < 0.15, 'no knee behind')
+})
+
 test('Windows in a gable stand below the slope and leave the wall round them closed', () => {
   for (const plan of pair('ownGable')) {
     const high = front(plan).filter((o) => o.low > plan.eaves - 1.5 && o.top > plan.eaves)

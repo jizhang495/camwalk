@@ -178,7 +178,10 @@ export type HomeOptions = VillaOptions & {
   /** Flat top over a deep plan. The slopes run in this far from every side. */
   crown?: number
   rearEaves?: number
-  /** Mansard: height of the steep lower slope over the eaves, and how far in from the wall it ends. */
+  /**
+   * Mansard: height of the steep lower slope over the eaves, and how far in from the wall it ends.
+   * With `ridgeAt` or `rearEaves` only the front has one, and a plain slope runs down behind.
+   */
   knee?: [up: number, within: number]
   /** One slope, highest at this side. A `left` or `right` one has each home under its own roof. */
   mono?: 'front' | 'rear' | 'left' | 'right'

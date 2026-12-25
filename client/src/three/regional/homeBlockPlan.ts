@@ -79,6 +79,8 @@ export type Volume = {
   options: BlockOptions
   /** Roof it stands on. Without one it stands on the ground. */
   foot?: number
+  /** Hangs on the wall, so its underside shows. */
+  hung?: boolean
   /** Floor levels, with the top of the walls as the last. */
   floors: number[]
   parts: Part[]
@@ -251,13 +253,41 @@ function shape(box: Box, o: RoofOptions & { overhang?: number }, slope?: number)
       ]),
     ]
   }
-  const k = slope ?? (ridge - eaves) / (span / 2)
-  const planes = [rising(true, false, k, eaves), rising(true, true, k, eaves)]
+  const low = o.rearEaves ?? eaves,
+    at = o.ridgeAt ?? span / 2
+  const k = slope ?? (ridge - eaves) / (o.crown ?? at)
+  const back = slope ?? (ridge - low) / (o.crown ?? span - at)
+  const planes = [rising(true, false, k, eaves), rising(true, true, back, low)]
+  if (o.crown) planes.push([0, 0, ridge])
   if (roof === 'hip') {
-    const end = Math.max(k, (k * span) / 2 / (run * 0.48))
-    planes.push(rising(false, false, end, eaves), rising(false, true, end, eaves))
+    const end = Math.max(k, o.crown ? 0 : (k * span) / 2 / (run * 0.48))
+    const [first, last] = lengthwise ? ['left', 'right'] : ['front', 'rear']
+    if (o.gableEnd !== first) planes.push(rising(false, false, end, eaves))
+    if (o.gableEnd !== last) planes.push(rising(false, true, end, eaves))
   }
   return [part(planes)]
+}
+
+/** Many-sided roof which rises to a point. */
+function turret([u, v, radius]: [number, number, number], sides: number, o: RoofOptions): Part {
+  const { eaves = 5.5, ridge = eaves } = o
+  const turn = (i: number) => (i * 2 * Math.PI) / sides
+  const far = radius / Math.cos(Math.PI / sides)
+  const k = (ridge - eaves) / radius
+  return {
+    ring: Array.from({ length: sides }, (_, i): Vec2 => {
+      const a = turn(i - 0.5)
+      return [u + far * Math.cos(a), v + far * Math.sin(a)]
+    }),
+    planes: Array.from({ length: sides }, (_, i): Plane => {
+      const [a, b] = [-k * Math.cos(turn(i)), -k * Math.sin(turn(i))]
+      return [a, b, eaves + k * radius - a * u - b * v]
+    }),
+    flat: k <= 0,
+    parapet: k > 0 ? 0 : (o.parapet ?? 0),
+    cover: o.cover,
+    reach: 0.35,
+  }
 }
 
 /** Large rectangles which together cover an outline whose walls stand square to each other. */
@@ -345,6 +375,10 @@ function roofOf(id: string, runs: Run[], ring: Vec2[], o: BlockOptions): Part[] 
     ridges: o.ridges,
     knee: o.knee,
     gables: o.gables,
+    gableEnd: o.gableEnd,
+    ridgeAt: o.ridgeAt,
+    rearEaves: o.rearEaves,
+    crown: o.crown,
     parapet: o.parapet,
     cover: o.cover,
     overhang: o.overhang,
@@ -354,6 +388,10 @@ function roofOf(id: string, runs: Run[], ring: Vec2[], o: BlockOptions): Part[] 
     // The first part sets the slope of the others unless they name a ridge.
     let slope: number | undefined
     for (const bar of o.bars as Bar[]) {
+      if ('turret' in bar) {
+        parts.push(turret(bar.turret, bar.sides ?? 8, { ...own, ...bar }))
+        continue
+      }
       const box = 'at' in bar ? upright(bar.at) : wallBox(named(bar.edge), bar.deep, bar.more)
       const all = { ...own, ...bar }
       const free = bar.ridge === undefined && bar.eaves === undefined
@@ -381,7 +419,8 @@ function roofOf(id: string, runs: Run[], ring: Vec2[], o: BlockOptions): Part[] 
       const narrow = Math.min(b[1] - b[0], b[3] - b[2])
       // A wider part would rise above the ridge.
       const flatter = Math.min(slope, (o.ridge! - o.eaves!) / (narrow / 2))
-      parts.push(...shape(upright(b), i ? { ...own, ridges: undefined } : own, i ? flatter : undefined))
+      const plain = { ...own, ridges: undefined, ridgeAt: undefined, rearEaves: undefined, gableEnd: undefined }
+      parts.push(...shape(upright(b), i ? plain : own, i ? flatter : undefined))
     })
   }
   for (const [edge, at = 0.5, wide, rise] of o.gablets ?? []) {
@@ -505,7 +544,7 @@ function fitted(rows: string[], count: number) {
   return rows.map((row) => line.map((i) => row[i]).join(''))
 }
 
-type Blocked = { from: number; to: number; top: number }
+type Blocked = { from: number; to: number; top: number; low?: number }
 function openingsOf(
   wall: Run & { stretches: Stretch[] },
   rows: string[],
@@ -564,8 +603,11 @@ function openingsOf(
         if (roof - low < Math.min(0.75, h0)) continue
         top = roof
       }
-      if (blocked.some((b) => b.from < x + w / 2 - 0.05 && b.to > x - w / 2 + 0.05 && b.top > low + 0.3))
-        continue
+      const shut = blocked.some(
+        (b) =>
+          b.from < x + w / 2 - 0.05 && b.to > x - w / 2 + 0.05 && b.top > low + 0.3 && (b.low ?? 0) < top - 0.1
+      )
+      if (shut) continue
       result.push({
         letter,
         x,
@@ -829,6 +871,59 @@ function wayOut(door: Vec2, out: Vec2, { world, ways }: Around, site: Feature): 
   return best
 }
 
+/**
+ * An outline moved in by its own distance on each side. A wall which would vanish is left out, and so
+ * are both sides of a bay which is narrower than that.
+ */
+function inset(runs: Run[], by: (run: Run) => number): Run[] | undefined {
+  const left = runs.map((run) => ({ ...run, by: by(run) }))
+  const way = (r: Run): Vec2 => {
+    const d = lengthOf(r)
+    return [(r.q[0] - r.p[0]) / d, (r.q[1] - r.p[1]) / d]
+  }
+  while (left.length > 2) {
+    const n = left.length
+    const joints = left.map((a, i): [Vec2, Vec2] => {
+      const b = left[(i + 1) % n]
+      const [t, s] = [way(a), way(b)]
+      const [p, q] = [beside(a, lengthOf(a), -a.by), beside(b, 0, -b.by)]
+      const turn = t[0] * s[1] - t[1] * s[0]
+      if (Math.abs(turn) < 0.12) return [p, q]
+      const f = ((q[0] - p[0]) * s[1] - (q[1] - p[1]) * s[0]) / turn
+      const at: Vec2 = [p[0] + t[0] * f, p[1] + t[1] * f]
+      return [at, at]
+    })
+    const back = left.findIndex((a, i) => {
+      const [t, s] = [way(a), way(left[(i + 1) % n])]
+      return t[0] * s[0] + t[1] * s[1] < -0.95
+    })
+    if (back >= 0) {
+      const other = (back + 1) % n
+      for (const i of [back, other].sort((a, b) => b - a)) left.splice(i, 1)
+      continue
+    }
+    const long = left.map((a, i) => {
+      const [p, q] = [joints[(i + n - 1) % n][1], joints[i][0]]
+      const t = way(a)
+      return (q[0] - p[0]) * t[0] + (q[1] - p[1]) * t[1]
+    })
+    const least = long.indexOf(Math.min(...long))
+    if (long[least] < 0.3) {
+      left.splice(least, 1)
+      continue
+    }
+    const result: Run[] = []
+    left.forEach((a, i) => {
+      result.push({ p: joints[(i + n - 1) % n][1], q: joints[i][0], source: a.source })
+      const [p, q] = joints[i]
+      if (Math.hypot(q[0] - p[0], q[1] - p[1]) > 0.03) result.push({ p, q, source: [] })
+    })
+    const ring = result.map((r) => r.p)
+    const outline = runs.map((r) => r.p)
+    return area(ring) > 4 && ring.every((p) => within(p, outline)) ? result : undefined
+  }
+}
+
 const rect = ([l, r, f, b]: [number, number, number, number]): Vec2[] => [
   [l, f],
   [r, f],
@@ -918,95 +1013,76 @@ export function planBlock([id, type, changes]: BlockRow, street: Feature[]): Blo
         const x = ((i + 0.5) * long) / steps
         const local = beside(run, x, 0.3)
         const p = toWorld(frame, local)
+        const over = additions.filter((a) => within(local, rect(a.at)))
         const top = touching.some((f) => within(p, f.points))
           ? Infinity
-          : Math.max(
-              -Infinity,
-              ...additions
-                .filter((a) => within(local, rect(a.at)))
-                .map((a) => (a.ridge ?? a.eaves ?? 2.6) + 0.1)
-            )
+          : Math.max(-Infinity, ...over.map((a) => (a.ridge ?? a.eaves ?? 2.6) + 0.1))
+        const low = top === Infinity ? 0 : Math.min(...over.map((a) => a.above ?? 0))
         const last = result.at(-1)
         if (top === -Infinity) continue
-        if (last && last.top === top && last.to > (i * long) / steps - 0.01) last.to = ((i + 1) * long) / steps
-        else result.push({ from: (i * long) / steps, to: ((i + 1) * long) / steps, top })
+        if (last && last.top === top && last.low === low && last.to > (i * long) / steps - 0.01)
+          last.to = ((i + 1) * long) / steps
+        else result.push({ from: (i * long) / steps, to: ((i + 1) * long) / steps, top, low })
       }
       return result
     },
   })
   plan.volumes.push(main)
   const outline = main.ring
+  const tall = main.floors.slice(1).map((y, i) => y - main.floors[i])
+  if (tall.some((h) => h < 2.25 || h > 4.4))
+    plan.notes.push(`storeys of ${tall.map((h) => h.toFixed(1)).join(', ')} m: check floors and eaves`)
   const { top } = options
   if (top) {
     const deck = main.options.eaves!
-    const { u0, u1, v0, v1 } = bounds(outline)
-    const boxes =
-      area(outline) > 0.87 * (u1 - u0) * (v1 - v0)
-        ? [[u0, u1, v0, v1] as [number, number, number, number]]
-        : rectangles(outline)
-    for (const box of boxes) {
-      const kept = (side: [Vec2, Vec2]) =>
-        runs.some(
-          (r) =>
-            top.keep?.some((i) => r.source.includes(i)) &&
-            side.every((p) => {
-              const d = lengthOf(r)
-              return (
-                Math.abs((r.q[0] - r.p[0]) * (p[1] - r.p[1]) - (r.q[1] - r.p[1]) * (p[0] - r.p[0])) / d < 1.1
-              )
-            })
-        )
-      const c = rect(box)
-      const [f, r, k, l] = c.map((p, i) => (kept([p, c[(i + 1) % 4]]) ? 0.03 : top.back))
-      const at: [number, number, number, number] = [box[0] + l, box[1] - r, box[2] + f, box[3] - k]
-      if (at[1] - at[0] < 1.5 || at[3] - at[2] < 1.5) continue
-      const ring = rect(at)
-      const high = top.high ?? 2.7
-      plan.volumes.push(
-        planVolume(
-          id,
-          ring.map((p, i) => ({ p, q: ring[(i + 1) % 4], source: [i] })),
-          {
-            ...options,
-            floors: 1,
-            storey: undefined,
-            ground: undefined,
-            head: undefined,
-            eaves: high,
-            ridge: high + (top.rise ?? 0),
-            roof: top.roof ?? 'flat',
-            parapet: 0,
-            overhang: top.overhang ?? 0.3,
-            wall: top.wall ?? options.wall,
-            base: undefined,
-            upper: undefined,
-            bands: undefined,
-            piers: undefined,
-            walls: undefined,
-            street: undefined,
-            clad: undefined,
-            usualClad: undefined,
-            streetClad: undefined,
-            widths: undefined,
-            usual: top.usual ?? ['F'],
-            bars: undefined,
-            gablets: undefined,
-            dormers: undefined,
-            roofLights: undefined,
-          },
-          { foot: deck, blocked: () => [] }
-        )
-      )
+    const keeps = (r: Run) => top.keep?.some((i) => r.source.includes(i))
+    const high = top.high ?? 2.7
+    const above: BlockOptions = {
+      ...options,
+      floors: 1,
+      storey: undefined,
+      ground: undefined,
+      head: undefined,
+      eaves: high,
+      ridge: high + (top.rise ?? 0),
+      roof: top.roof ?? 'flat',
+      parapet: 0,
+      overhang: top.overhang ?? 0.3,
+      wall: top.wall ?? options.wall,
+      base: undefined,
+      upper: undefined,
+      bands: undefined,
+      piers: undefined,
+      walls: top.walls,
+      street: undefined,
+      clad: undefined,
+      usualClad: undefined,
+      streetClad: undefined,
+      widths: undefined,
+      usual: top.usual ?? ['F'],
+      bars: undefined,
+      gablets: undefined,
+      dormers: undefined,
+      roofLights: undefined,
+      gableEnd: undefined,
+      ridgeAt: undefined,
+      rearEaves: undefined,
+      crown: undefined,
     }
+    const ring = inset(runs, (r) => (keeps(r) ? 0.03 : top.back))
+    if (ring) plan.volumes.push(planVolume(id, ring, above, { foot: deck, blocked: () => [] }))
+    else plan.notes.push('the top storey does not fit on this outline')
   }
-  for (const { at, type = 'store', ...rest } of additions) {
+  for (const { at, type = 'store', above, ...rest } of additions) {
     const ring = rect(at)
     const own = resolveBlock(type, rest)
+    if (above) [own.eaves, own.ridge] = [own.eaves! - above, own.ridge! - above]
     for (const key of ['wall', 'frame', 'trim', 'sill', 'rail', 'glazing', 'slab', 'cover'] as const)
       if (rest[key] === undefined && options[key] !== undefined) Object.assign(own, { [key]: options[key] })
     const sides = ring.map((p, i): Run => ({ p, q: ring[(i + 1) % 4], source: [i] }))
-    plan.volumes.push(
-      planVolume(id, sides, own, {
+    plan.volumes.push({
+      ...planVolume(id, sides, own, {
+        foot: above,
         street: sides[0],
         blocked: (run) => {
           // A side against the block itself needs no wall.
@@ -1016,8 +1092,9 @@ export function planBlock([id, type, changes]: BlockRow, street: Feature[]): Blo
           ).length
           return inside > 3 ? [{ from: 0, to: long, top: Infinity }] : []
         },
-      })
-    )
+      }),
+      hung: !!above,
+    })
   }
   for (const [kind, a, b, height = 1.8, colour] of options.fences ?? [])
     plan.items.push({ kind, a, b, thick: thickness[kind], height, colour })
@@ -1191,7 +1268,10 @@ export function blockSolids(plan: BlockPlan) {
       height
     )
   })
-  plan.options.add?.forEach(({ at, eaves = 2.6 }, i) => guard('part-' + i, rect(at), eaves))
+  plan.options.add?.forEach(({ at, eaves = 2.6, above = 0 }, i) => {
+    // A walker passes below a box which hangs on the wall.
+    if (above < 2.1) guard('part-' + i, rect(at), eaves)
+  })
   postsOf(plan).forEach(([u, v], i) => guard('post-' + i, rect([u - 0.06, u + 0.06, v - 0.06, v + 0.06]), 2.4))
   let bays = 0
   for (const { walls, foot, options } of plan.volumes)
