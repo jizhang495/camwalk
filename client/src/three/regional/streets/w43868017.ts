@@ -163,7 +163,7 @@ export default {
                   [0.76, 1.9, 3],
                   [0.9, 1.3, 2],
                 ],
-                stack: 'both',
+                stack: 'far',
                 add: [
                   { at: [0, 3.7, 4.2, 8.8], wing: { eaves: 5, roof: 'flat', wall: gault } },
                   { at: [3.8, 13, 10.4, 13.1], wing: [5.2, 6.6, 'lean'] },

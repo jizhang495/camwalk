@@ -103,6 +103,8 @@ export default {
             edge: 5,
             main: [-0.2, 8],
             depth: 12.3,
+            // On the end wall of the main roof, behind the lower side part.
+            stackIn: 3.1,
             bay: stone(white),
             side: {
               eaves: 2.75,
@@ -230,6 +232,12 @@ export default {
       stack: 'both',
       stackHigh: 1.9,
       paint: '#5b2a2a',
+      // The front wall stops short of the path to the side door of the house on the left.
+      garden: 'open',
+      fences: [
+        ['wall', [-0.35, -4.6], [4.9, -4.63], 0.62],
+        ['wall', [5.96, -4.64], [11, -4.68], 0.62],
+      ],
       homes: [['w134700795', 'C', { edge: 1 }]],
     },
     // Number 16a, on the corner of Tenison Avenue. The ridge of the front part runs back from the road, and

@@ -8,7 +8,8 @@ import type { StreetStudy } from '../streetStudies'
 //
 // No photograph of these fronts was found. Doors, windows, courses, colours and
 // backs are estimates by the height and width of the houses. The survey puts the
-// front of the row on the east side farther back than the map does.
+// front of the row on the east side 1.5 m farther back than the map does. It stands
+// on the mapped line here, because walkers cannot enter the mapped outline.
 const gault = 'gault:#ab9a76',
   slate = 'slate:#66686c',
   stone = 'render:#e4ded0',

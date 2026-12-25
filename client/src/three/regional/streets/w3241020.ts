@@ -202,7 +202,10 @@ export default {
           'RL',
           {
             at: [8.8],
-            each: { 0: { main: [2.1, 8.8], side: 2.6, paint: '#2f4a6b' }, 1: { paint: '#6a2f2c' } },
+            each: {
+              0: { main: [2.1, 8.8], side: 2.6, stackIn: 2.42, paint: '#2f4a6b' },
+              1: { paint: '#6a2f2c' },
+            },
           },
         ],
       ],
