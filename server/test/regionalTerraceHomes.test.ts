@@ -116,6 +116,15 @@ test('Each side of the house can have rooms of its own', () => {
   assert.equal(across.length, 3)
   assert.ok(across[0][1] < across[1][0] + 0.01 && across[1][1] < p.wide + 0.01)
   assert.ok(p.wings[0].wing!.eaves < 3 && p.wings[1].wing!.eaves > 4 && p.wings[2].wing!.eaves < 3)
+  // Two of two storeys lean on the house below its gutter.
+  const [q] = plan('lintelRow', {
+    outrigger: [
+      { side: 'left', two: 3 },
+      { side: 'right', two: 5 },
+    ],
+  })
+  for (const { wing } of q.wings)
+    assert.ok(wing!.roof === 'lean' && wing!.ridge! < q.eaves && wing!.eaves > 3.9)
 })
 
 test('A coat of paint covers the bricks and their courses but not the stone', () => {

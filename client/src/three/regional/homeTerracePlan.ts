@@ -46,11 +46,13 @@ export function outriggerParts(
 ): Part[] {
   const { outrigger } = options
   if (!outrigger) return []
-  if (Array.isArray(outrigger))
+  if (Array.isArray(outrigger)) {
+    // Two tall ones side by side lean on the house together. Two sheds would meet in a valley.
+    const roof = outrigger.filter(({ two = 0 }) => two > 1).length > 1 ? ('lean' as const) : undefined
     return outrigger.flatMap((one) =>
       outriggerParts(
         {
-          options: { ...options, outrigger: { wide: wide / outrigger.length, ...one } },
+          options: { ...options, outrigger: { wide: wide / outrigger.length, roof, ...one } },
           wide,
           side,
           eaves,
@@ -60,6 +62,7 @@ export function outriggerParts(
         obstacles
       )
     )
+  }
   const about = outrigger
   const {
     two = 0,
@@ -81,8 +84,11 @@ export function outriggerParts(
   let v = from
   const deep = Math.min(two, room)
   if (deep > 1) {
-    const e = about.eaves ?? Math.min(eaves - 0.6, 4.9)
-    const top = about.ridge ?? Math.min(ridge - 0.5, e + (at === 'both' ? wide / 2 : w) * 0.42)
+    const lean = roof === 'lean'
+    const e = about.eaves ?? Math.min(eaves - (lean ? 1.1 : 0.6), 4.9)
+    const top =
+      about.ridge ??
+      (lean ? Math.max(e, eaves - 0.15) : Math.min(ridge - 0.5, e + (at === 'both' ? wide / 2 : w) * 0.42))
     parts.push({
       at: [l, r, v, v + deep],
       wing: { eaves: e, ridge: roof === 'flat' ? e : top, roof, wall, cover },
