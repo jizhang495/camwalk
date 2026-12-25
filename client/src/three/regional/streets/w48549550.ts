@@ -75,7 +75,8 @@ function timbers(l: number, r: number, low: number, eaves: number, ridge: number
     above: y0,
     eaves: y1,
     ridge: y1,
-    overhang: 0,
+    // Without any, a flat top gets a coping wider than the timber.
+    overhang: 0.01,
     wall: `board:${oak}`,
     trim: oak,
     street: ['.'],
@@ -83,7 +84,7 @@ function timbers(l: number, r: number, low: number, eaves: number, ridge: number
   const rails = [low, eaves - 0.1].map((y) => strip(l + 0.12, r - 0.12, y, y + 0.17))
   const count = Math.max(4, Math.round((r - l) / 0.75))
   const posts = Array.from({ length: count - 1 }, (_, i) => l + ((i + 1) * (r - l)) / count).map((x) =>
-    strip(x - 0.07, x + 0.07, eaves + 0.07, eaves + (1 - Math.abs(x - mid) / half) * (ridge - eaves) - 0.02)
+    strip(x - 0.07, x + 0.07, eaves + 0.07, eaves + (1 - Math.abs(x - mid) / half) * (ridge - eaves) - 0.12)
   )
   return [...rails, ...posts.filter((p) => p.eaves! - p.above! > 0.3)]
 }
@@ -234,12 +235,10 @@ export default {
         overhang: 0.55,
         bars: [
           { at: [-0.1, 14.8, 0, 8.9], roof: 'gable', ridges: 'along' },
-          { at: [-4, 2, 2.7, 8.9], roof: 'gable', ridge: 7.9, ridges: 'along' },
-          { at: [12.8, 19, 2.6, 8.9], roof: 'gable', ridge: 7.9, ridges: 'along' },
+          { at: [-4.6, 2.3, 2.7, 11.5], roof: 'gable', ridge: 8.3, ridges: 'along' },
+          { at: [12.8, 19.2, 2.6, 11.4], roof: 'gable', ridge: 8.3, ridges: 'along' },
           { at: [-8.4, -2.1, -5, 11.5], ridges: 'across' },
           { at: [16.8, 22.9, -5.7, 11.5], ridges: 'across' },
-          { at: [-6, 2.3, 5, 11.5], ridges: 'along' },
-          { at: [13.6, 20, 5, 11.4], ridges: 'along' },
           { at: [22.5, 32.6, -1.3, 6.5], roof: 'flat', eaves: 3.1 },
           { at: [-10, -7.8, 1, 6.2], roof: 'flat', eaves: 2.9 },
         ],
@@ -261,7 +260,7 @@ export default {
           [19.8, 7.4, 4],
         ],
         fences: [
-          ...boundary(south, n37, ['wall', 1.8], -908, -903.2),
+          ...boundary(south, n37, ['hedge', 1.4], -908, -903.2),
           ...boundary(south, n37, ['fence', 1.8, boards], -943, -926.6),
         ],
       },
@@ -277,7 +276,7 @@ export default {
         cover: slates,
         crest: '#8a4a3c',
         sill: '#d9d2bf',
-        lintel: 'render:#d9d2bf',
+        lintel: plaster,
         door: '#30343a',
         storey: 3.55,
         eaves: 6.7,
@@ -440,8 +439,6 @@ export default {
         front: 2,
         eaves: 5.7,
         ridge: 8.2,
-        wall: 'brick:#8b5f4c',
-        stackWall: 'brick:#8b5f4c',
         glazing: 'plain',
         overhang: 0.5,
         garageDoor: '#5f4a3a',
@@ -480,7 +477,7 @@ export default {
         ],
         storey: 3.5,
         head: 2.6,
-        finishes: { p: 'render:#ddd8ca' },
+        finishes: { p: plaster },
         clad: { 0: ['..p', '...'] },
         walls: { 0: ['w.W', 'WdC'], 5: ['w.w.', 'w.Ww'], 1: ['ww', 'w.'], 2: ['...', 'wFw'] },
         widths: { 0: [3.8, 2, 4.7] },

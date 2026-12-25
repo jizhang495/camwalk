@@ -53,7 +53,7 @@ const square = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
 // https://www.parksandgardens.org/places/wolfson-college-cambridge
 // The other kinds are not known.
 export default {
-  bounds: [-1149, 621, -1120, 686],
+  bounds: [-1149, 624, -1120, 686],
   walls: [
     ...railings.map((line, i): NonNullable<PlacePlan['walls']>[number] => ['railings' + i, line, 0.12, 1.6]),
     ...yews.map((line, i): NonNullable<PlacePlan['walls']>[number] => ['yew' + i, line, 0.9, 1.7]),
@@ -66,9 +66,6 @@ export default {
   trees: [
     [-1191.8, 538.2, 21, 12],
     [-1147.8, 538.2, 20.1, 14],
-    [-1108.2, 538.2, 21.3, 10.5],
-    [-1098.2, 538.2, 18.9, 5],
-    [-1016.8, 538.2, 11.2, 4.5],
     [-1227.8, 546.8, 7.7, 9],
     [-1224.7, 558.3, 15.4, 6],
     [-1218.8, 546.8, 13.2, 7],
@@ -107,7 +104,6 @@ export default {
     [-994.2, 587.2, 13.5, 6],
     [-965.2, 625.2, 12.1, 6],
     [-953.2, 592.8, 12.7, 10],
-    [-1227.8, 655.2, 18, 6],
     [-1216.8, 649.2, 12.6, 9.5],
     [-1192.2, 671.8, 20, 14],
     [-1186.2, 653.2, 22.4, 14],

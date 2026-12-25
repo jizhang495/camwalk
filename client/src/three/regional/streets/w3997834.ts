@@ -297,7 +297,7 @@ export default {
             pots: 2,
             side: 2.5,
             front: entry(0.9, '#3c332c', [[0.7, 1.7, 3]]),
-            add: garages(0.2, -2.6, 2.7, 2, red, '#3d7273'),
+            add: garages(0.2, -2.6, 2.7, 2, red, '#35605f'),
           },
         ],
         // Open ground in front of the low part on the right.
@@ -417,7 +417,7 @@ export default {
             add: garages(8.95, -3.7),
           },
         ],
-        // The whole front of the ground floor stands out under a tiled lean-to.
+        // The ground floor stands out under a tiled lean-to, with the door set back in the middle.
         [
           'w176193857',
           'L',
@@ -426,22 +426,28 @@ export default {
             setBack: 2,
             depth: 8,
             ridge: 6.8,
-            door: 6.4,
+            door: 7,
+            doorStyle: 'half',
+            paint: '#40525c',
             ...upstairs(14, 0, 14, four, [0, 0.54]),
             add: [
               {
-                at: [0, 14, -2, 0],
+                at: [0, 6.2, -2, 0],
+                wing: { eaves: 2.6, ridge: 3.3, roof: 'lean', walls: { front: {}, right: {} } },
+              },
+              { at: [6.2, 7.8, -2, 0], wing: { eaves: 2.6, ridge: 3.3, roof: 'lean', open: 2.35 } },
+              {
+                at: [7.8, 14, -2, 0],
                 wing: {
                   eaves: 2.6,
                   ridge: 3.3,
                   roof: 'lean',
-                  paint: '#40525c',
                   walls: {
+                    left: {},
                     front: {
-                      door: 0.457,
                       lower: [
-                        [0.61, 1.8, 3],
-                        [0.84, 2.6, 4],
+                        [0.2, 1.6, 3],
+                        [0.66, 2.6, 4],
                       ],
                     },
                   },

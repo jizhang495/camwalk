@@ -292,7 +292,7 @@ export default {
     {
       type: 'roughcastVilla',
       ...roughcast,
-      wall: 'brick:#9c6450',
+      wall: red,
       eaves: 5.6,
       ridge: 9,
       depth: 10,
@@ -398,7 +398,7 @@ export default {
       // The two doors stand side by side, where the low rooms leave a gap.
       homes: [
         ['w175292551', 'R', { edge: [9, 11], door: 0.67, side: [3.4, 5.4, 'lean'] }],
-        ['w175292546', 'L', { edge: [3, 9], door: 1, side: 3.3 }],
+        ['w175292546', 'L', { edge: [3, 9], door: 1, side: 3.3, footway: 6.25 }],
       ],
     },
     // 40 and the two houses east of Barton Close.
@@ -476,8 +476,8 @@ export default {
     {
       type: 'detached',
       ...edwardian,
-      wall: 'brick:#9c6450',
-      upper: 'brick:#9c6450',
+      wall: red,
+      upper: red,
       roof: 'hip',
       eaves: 5.8,
       ridge: 8.7,
@@ -495,7 +495,7 @@ export default {
             edge: 5,
             main: [0, 10.8],
             door: 1.3,
-            gables: [{ wide: 5.2, at: 0.57, top: 8.5, wall: 'brick:#9c6450', window: [1.2, 2, 1] }],
+            gables: [{ wide: 5.2, at: 0.57, top: 8.5, wall: red, window: [1.2, 2, 1] }],
             lower: [
               [0.57, 2.6, 4],
               [0.9, 0.8, 1],
@@ -519,7 +519,7 @@ export default {
     {
       type: 'baySemi',
       upper: 'render:#dfd9c8',
-      wall: 'brick:#9c6450',
+      wall: red,
       roof: 'gable',
       eaves: 5.6,
       ridge: 7.9,

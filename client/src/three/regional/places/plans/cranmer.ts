@@ -25,7 +25,7 @@ export const seat = house(9.2, 11.3)
 // Heights and crowns are read from the Environment Agency lidar of December 2019,
 // 2 m west of where it shows them, as for the buildings. The kinds are not known.
 export default {
-  bounds: [-1150, 268, -1093, 296],
+  bounds: [-1141, 274.5, -1095, 298],
   homes: ['w148617057', 'w148617058'],
   ways: ['w148617084'],
   trees: [

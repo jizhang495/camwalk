@@ -98,9 +98,11 @@ export default {
             // Black boards in front of the hedge, round the corner with Barton Road.
             fences: [
               ['hedge', [-11, -5.5], [0, -5.5], 1.7],
-              ['hedge', [-11, -5.5], [-11, 9], 1.7],
+              ['hedge', [-11, -5.5], [-11, 2], 1.7],
+              ['hedge', [-11, 2], [-9.4, 9], 1.7],
               ['fence', [-11.6, -6.1], [6, -6.1], 1, '#2a2c2d'],
-              ['fence', [-11.6, -6.1], [-11.6, 9], 1, '#2a2c2d'],
+              ['fence', [-11.6, -6.1], [-11.6, 2.1], 1, '#2a2c2d'],
+              ['fence', [-11.6, 2.1], [-10, 9], 1, '#2a2c2d'],
             ],
           },
         ],
@@ -149,7 +151,15 @@ export default {
         [
           'w175664012',
           'R',
-          { edge: 4, ridges: 'across', ridge: 7.1, side: 2.8, paint: '#e3e0d5', walls: { right: south } },
+          {
+            edge: 4,
+            ridges: 'across',
+            ridge: 7.1,
+            side: 2.8,
+            door: 6.47,
+            paint: '#e3e0d5',
+            walls: { right: south },
+          },
         ],
         [
           'w175664015',

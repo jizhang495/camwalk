@@ -26,9 +26,12 @@ const white = '#eceae2'
 const black = '#2b2d2f'
 const red = 'brick:#8f5a48'
 const brown = 'plain:#5c4a41'
+const rust = 'plain:#8f4a3b'
 const slate = 'slate:#5d6167'
 const buff = 'gault:#b8976a'
 const cream = 'render:#e4dfd0'
+const pale = 'gault:#b99f77'
+const tan = 'brick:#a0765a'
 
 const house: BlockOptions = {
   floors: 2,
@@ -105,7 +108,7 @@ export default {
       ridge: 8.8,
       depth: 9,
       stack: 'both',
-      stackHigh: 0.5,
+      stackHigh: 0.8,
       stackIn: 0.5,
       homes: [
         [
@@ -128,7 +131,7 @@ export default {
       side: 3,
       wall: cream,
       sides: cream,
-      cover: 'plain:#6b5c50',
+      cover: brown,
       stack: 'far',
       loft: ['lights'],
       homes: [['w175664022', 'C']],
@@ -180,9 +183,9 @@ export default {
         paint: white,
         moulded: false,
         base: red,
-        apron: 'tile:#8d4f3b',
+        apron: 'tile:#8f4a3b',
       },
-      gables: [{ wide: 4, at: 0.8, top: 9.6, wall: 'tile:#8d4f3b', window: [1.2, 3] }],
+      gables: [{ wide: 4, at: 0.8, top: 9.6, wall: 'tile:#8f4a3b', window: [1.2, 3] }],
       lower: [[0.42, 1.2, 2]],
       upperWindows: [
         [0.14, 1.1, 2],
@@ -194,6 +197,9 @@ export default {
       paving: 'gravel',
       stack: 'both',
       stackHigh: 0.8,
+      // Clear of the lower wing at the end, where a pipe would hang in the air.
+      stackIn: 4.27,
+      pipes: 'stack',
       homes: [['w161867964', 'L']],
     },
     // On the lane to Tyndale Court.
@@ -214,6 +220,8 @@ export default {
       ],
       lower: [[0.5, 1.9, 3]],
       stack: 'far',
+      stackIn: 3.3,
+      pipes: 'stack',
       garden: 'none',
       drive: 'none',
       homes: [['w161867394', 'L']],
@@ -228,8 +236,8 @@ export default {
       depth: 8.9,
       main: [7.4, 19.5],
       side: { eaves: 3.6, ridge: 5.4, roof: 'cross' },
-      wall: 'brick:#a0765a',
-      sides: 'brick:#a0765a',
+      wall: tan,
+      sides: tan,
       door: 13.4,
       lower: [
         [0.49, 1.9, 3],
@@ -251,11 +259,12 @@ export default {
       'store',
       {
         ...house,
+        paths: undefined,
         front: 1,
         eaves: 5.6,
         ridge: 7.1,
         roof: 'gable',
-        wall: 'gault:#b99f77',
+        wall: pale,
         door: '#3d4a44',
         bars: [
           { at: [-0.1, 13.4, 0, 7.2] },
@@ -274,11 +283,12 @@ export default {
       'councilFlats',
       {
         ...house,
+        paths: undefined,
         front: 3,
         eaves: 5.7,
         ridge: 7.6,
         roof: 'gable',
-        wall: 'gault:#b99f77',
+        wall: pale,
         door: '#3d4a44',
         canopy: 'slab',
         slab: '#d9d6cc',
@@ -297,11 +307,12 @@ export default {
       'store',
       {
         ...house,
+        paths: undefined,
         front: 3,
         eaves: 5,
         ridge: 6.9,
         roof: 'gable',
-        wall: 'brick:#a0765a',
+        wall: tan,
         door: '#5c3b2e',
         bars: [
           { at: [2.2, 24.5, 0, 7.2] },
@@ -317,6 +328,7 @@ export default {
       'store',
       {
         ...house,
+        paths: undefined,
         front: 0,
         eaves: 5.4,
         ridge: 6.9,
@@ -380,8 +392,8 @@ export default {
         eaves: 5.2,
         ridge: 8.3,
         roof: 'gable',
-        wall: 'render:#e9e6dc',
-        cover: 'plain:#8f4a3b',
+        wall: cream,
+        cover: rust,
         door: '#5c3b2e',
         canopy: 'slab',
         slab: '#e6e4dc',
@@ -401,7 +413,7 @@ export default {
           7: ['.w.', 'w.w', 'W.w'],
         },
         dormers: [5.2, 1.2, 0.8],
-        dormerWall: 'board:#e6e4dc',
+        dormerWall: `board:${white}`,
         stacks: [[3.4, 6.6, 3]],
       },
     ],
@@ -415,7 +427,7 @@ export default {
         eaves: 5.4,
         ridge: 7.7,
         wall: 'brick:#80503f',
-        cover: 'pantile:#5f5049',
+        cover: 'pantile:#5c4a41',
         glazing: 'bars',
         garageDoor: '#2f5a4a',
         door: '#e6e4dc',
@@ -446,7 +458,7 @@ export default {
         eaves: 5.9,
         ridge: 9.4,
         wall: 'dash:#dfd8c4',
-        cover: 'plain:#7b4738',
+        cover: rust,
         glazing: 'top',
         door: '#3d4a44',
         overhang: 0.5,
@@ -476,7 +488,7 @@ export default {
             eaves: 8.25,
             ridge: 8.25,
             type: 'oriel',
-            wall: 'board:#eceae2',
+            wall: `board:${white}`,
             frame: white,
             trim: white,
             street: ['.'],
@@ -494,8 +506,8 @@ export default {
         front: 1,
         eaves: 5.8,
         ridge: 8.5,
-        wall: 'gault:#c3ae8b',
-        cover: 'plain:#55483f',
+        wall: pale,
+        cover: brown,
         glazing: 'bars',
         door: '#31424a',
         bay: [2.7, 0.8],
@@ -532,8 +544,8 @@ export default {
         glazing: 'bars',
         door: '#46382e',
         bands: [
-          [2.6, 0.3, 'brick:#a17650'],
-          [3.35, 0.3, 'brick:#a17650'],
+          [2.6, 0.3, tan],
+          [3.35, 0.3, tan],
         ],
         bars: [
           { at: [0, 7.2, 0, 11] },
@@ -591,7 +603,7 @@ export default {
         eaves: 5.4,
         ridge: 8.3,
         wall: 'render:#e6e2d6',
-        cover: 'plain:#96503d',
+        cover: rust,
         door: '#46382e',
         canopy: 'slab',
         slab: '#e6e4dc',
@@ -625,7 +637,7 @@ export default {
         ridge: 5.9,
         roof: 'hip',
         overhang: 0.4,
-        cover: 'plain:#8f4a3b',
+        cover: rust,
         frame: black,
         street: ['w.w'],
         usual: ['w'],

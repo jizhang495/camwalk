@@ -36,7 +36,7 @@ export default {
     [-1249.5, 551, 12.6, 6],
     // Two young street trees at the mouth of Pearce Close, seen in photographs of 2025. Their places
     // are read off roughly. https://www.rightmove.co.uk/properties/162067718
-    [-1307, 566.2, 4.5, 2.6],
+    [-1307, 567.1, 4.5, 2.6],
     [-1304.8, 555.4, 4.5, 2.6],
   ],
 } satisfies PlacePlan

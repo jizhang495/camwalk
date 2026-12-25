@@ -75,7 +75,7 @@ export const lamp: Vec2 = put(c, 3.4, 13.4)
 
 // The first word of each name tells ../spens.ts what to draw.
 export default {
-  bounds: [-1259, 452, -1207, 524],
+  bounds: [-1257, 454, -1206, 525.5],
   homes: houses.map((h) => h.id),
   trees: [
     // Young birches in front of the garages, 2013. Their height is an estimate.

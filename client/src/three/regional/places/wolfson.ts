@@ -49,7 +49,7 @@ function* paint(k: Kit) {
   })
   yield
   for (const line of yews) {
-    hedge(k, line, 1.65, 0.9, '#4d6d40')
+    hedge(k, line, 1.65, 0.9, '#7f9d66')
     yield
   }
   // Low planting at the foot of the railings

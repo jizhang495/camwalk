@@ -170,7 +170,7 @@ export default {
           ...boundary(north, gate, ['wall', 1.9], -780.2, -765.4),
           ...boundary(north, gate, ['wall', 1.9], -757.2, -728.4),
           ['wall', gate(-765.2, 794.3), gate(-764.4, 784.6), 1.9],
-          ['wall', gate(-757.4, 795), gate(-756.6, 787), 1.9],
+          ['wall', gate(...north(-757.2)), gate(-756.6, 787), 1.9],
         ],
       },
     ],

@@ -15,6 +15,7 @@ import { beds, front, gravel, horse, ivy, pergola, seat, statue } from './plans/
 // Estimated: all sizes, the outline of the gravel, and the exact places. The photograph of
 // the horse shows a long side of the hall with a lawn, taken here as the north side.
 const grey = '#96948b',
+  loose = 'aggregate:#cbbfa9',
   bronze = 'metal:#4f8a80',
   aged = 'matte:#8f826d',
   edge = seen('brick:#8c6a52'),
@@ -69,7 +70,7 @@ function draped(k: Kit) {
 
 function* paint(k: Kit) {
   const out = yawOf(front(0, 0), front(1, 0))
-  pave(k, gravel, -0.012, 'gravel:#8f7c62')
+  pave(k, gravel, -0.012, loose)
   yield
   // Path across the gravel to the doors
   pave(k, [front(6.3, 1.7), front(8.2, 1.7), front(6.9, 13.6), front(5, 13.6)], 0.004, 'asphalt:#a29e96')
@@ -85,7 +86,7 @@ function* paint(k: Kit) {
           k.box(0, 0.39, (s * (d - 0.22)) / 2, w + 0.06, 0.05, 0.28, '#5b5048')
           k.box((s * (w - 0.22)) / 2, 0.39, 0, 0.28, 0.05, d - 0.4, '#5b5048')
         }
-        k.box(0, 0.16, 0, w - 0.3, 0.36, d - 0.3, 'gravel:#b9ab97')
+        k.box(0, 0.16, 0, w - 0.3, 0.36, d - 0.3, loose)
         for (const [a, b, r] of [
           [-0.8, 0.3, 0.2],
           [-0.35, -0.35, 0.14],
@@ -119,7 +120,7 @@ function* paint(k: Kit) {
       }
   })
   yield
-  hedge(k, ivy, 0.65, 0.8, '#4c6b3a')
+  hedge(k, ivy, 0.65, 0.8, '#7f9d66')
   yield
   // Shrubs at the corners of the forecourt and round the statue
   for (const [i, [u, v, size]] of [

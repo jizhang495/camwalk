@@ -314,7 +314,7 @@ function* paint(k: Kit) {
     yield
   }
   for (const line of hedges) {
-    hedge(k, line, 1.5, 0.8, '#4c6b39')
+    hedge(k, line, 1.5, 0.8, '#86a35f')
     yield
   }
   along(k, paling, 0.16, () => k.box(0, 0.6, 0, 0.07, 1.35, 0.025, '#2a8790'))

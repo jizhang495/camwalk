@@ -68,6 +68,7 @@ export default {
             upper: dash,
             split: 2.9,
             stack: 'both',
+            stackIn: 0.9,
             tall: [2.5, 1.5],
             heads: [2.8, 5.2],
             bay: {
@@ -123,7 +124,7 @@ export default {
                       lower: [
                         [0.2, 1, 2],
                         [0.45, 1, 2],
-                        [0.8, 2.3, 0],
+                        [0.8, 1, 2],
                       ],
                     },
                     front: {},
@@ -145,7 +146,6 @@ export default {
             main: [0, 13.7],
             side: false,
             rear: false,
-            setBack: 0.9,
             depth: 10.5,
             eaves: 7,
             ridge: 11.1,
@@ -209,7 +209,7 @@ export default {
                       lower: [
                         [0.18, 1.1, 2],
                         [0.45, 1.1, 2],
-                        [0.82, 2.3, 0],
+                        [0.82, 1.1, 2],
                       ],
                     },
                     front: {},
@@ -294,7 +294,7 @@ export default {
             paint: '#2f4238',
             add: [
               {
-                at: [6.5, 13, -2.8, 0],
+                at: [6.9, 13, -2.8, 0],
                 wing: {
                   eaves: 6.2,
                   ridge: 9.2,
@@ -340,7 +340,7 @@ export default {
             paint: '#23375a',
             add: [
               {
-                at: [6.7, 13.6, -2.9, 0],
+                at: [7.1, 13.6, -2.9, 0],
                 wing: {
                   eaves: 6.4,
                   ridge: 8.8,
@@ -362,7 +362,10 @@ export default {
                   },
                 },
               },
-              { at: [-7.4, 0, 1.8, 5], wing: { eaves: 2.6, wall: red, garage: true, paint: '#4b5a4a' } },
+              {
+                at: [-7.4, 0, 1.8, 5],
+                wing: { eaves: 2.6, wall: red, garage: true, paint: '#4b5a4a', walls: { left: {}, rear: {} } },
+              },
             ],
           },
         ],
@@ -385,7 +388,7 @@ export default {
             paint: '#6a2b2a',
             add: [
               {
-                at: [7, 13.4, -2.2, 0],
+                at: [7.1, 13.4, -2.2, 0],
                 wing: {
                   eaves: 6.4,
                   ridge: 8.8,
@@ -580,6 +583,13 @@ export default {
               [0.8, 1.5, 2],
             ],
             paint: '#6a2b2a',
+            // The hedge ends at the path of the house against its west side.
+            garden: 'open',
+            fences: [
+              ['hedge', [-1.5, -11.55], [6.7, -11.65], 1.3],
+              ['hedge', [9.9, -11.7], [13.8, -11.75], 1.3],
+              ['hedge', [-1.44, -11.2], [-1.44, -0.9], 1.3],
+            ],
             front: {
               eaves: 7,
               ridge: 9.5,
@@ -708,6 +718,7 @@ export default {
             edge: 3,
             roof: ['gable', 'hip'],
             door: -0.9,
+            doorStyle: 'none',
             porch: 'none',
             stack: 'none',
             bay: false,
@@ -723,15 +734,9 @@ export default {
             ],
             walls: {
               left: {
-                door: 0.42,
-                lower: [
-                  [0.72, 1, 1],
-                  [0.32, 0.55, 1],
-                ],
-                upper: [
-                  [0.4, 0.8, 1],
-                  [0.8, 0.9, 1],
-                ],
+                door: 0.56,
+                lower: [[0.74, 1, 1]],
+                upper: [[0.8, 0.9, 1]],
                 gable: [
                   [0.42, 0.6, 1],
                   [0.54, 0.6, 1],
@@ -767,11 +772,8 @@ export default {
                   wall: dark,
                   walls: {
                     front: {
-                      lower: [[0.6, 0.5, 1]],
-                      upper: [
-                        [0.3, 0.45, 1],
-                        [0.8, 0.45, 1],
-                      ],
+                      lower: [[0.4, 0.5, 1]],
+                      upper: [[0.4, 0.45, 1]],
                     },
                     left: {},
                   },

@@ -158,15 +158,21 @@ const ledge = (
   usual: ['.'],
   canopy: 'none',
 })
-/** One step of a Dutch gable in front of the roof. */
-const step = (l: number, r: number, from: number, to: number): NonNullable<BlockOptions['add']>[number] => ({
+/** One step of a Dutch gable in front of the roof, with a course of brick or stone along its top. */
+const step = (
+  l: number,
+  r: number,
+  from: number,
+  to: number,
+  trim: NonNullable<BlockOptions['trim']> = '#8a5641'
+): NonNullable<BlockOptions['add']>[number] => ({
   at: [l, r, -0.3, 0.1],
   above: from,
   eaves: to,
   ridge: to,
   overhang: 0.05,
   wall: red,
-  trim: '#cdbf9f',
+  trim,
   street: ['.'],
 })
 const stacked = [
@@ -606,14 +612,14 @@ export default {
         bay: [3, 0.8],
         stacks: [[2.6, 8, 4]],
         stackWall: red,
-        // The outline of the Dutch gable, in small steps with stone copings.
+        // The outline of the Dutch gable, in small steps with a stone at the top.
         add: [
           step(0.12, 4.98, 7.2, 7.7),
           step(0.4, 4.7, 7.7, 8.2),
           step(0.95, 4.15, 8.2, 8.7),
           step(1.3, 3.8, 8.7, 9.2),
           step(1.55, 3.55, 9.2, 9.7),
-          step(1.95, 3.15, 9.7, 10.1),
+          step(1.95, 3.15, 9.7, 10.1, '#cdbf9f'),
         ],
         fences: [
           ['fence', [-3.2, -6.9], [2.2, -6.9], 1.4, '#6f5c48'],

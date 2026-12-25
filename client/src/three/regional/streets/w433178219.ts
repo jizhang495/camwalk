@@ -313,7 +313,7 @@ export default {
             edge: 5,
             rear: [5, 7.2, 'gable'],
             stack: 'door',
-            fences: [['hedge', [7.4, -2.5], [8, -13], 1.6]],
+            fences: [['hedge', [7.51, -2.5], [7.51, -13], 1.6]],
           },
         ],
         ['w175888420', 'L', { edge: 3, fences: [['hedge', [8.6, 1], [9.8, -16], 1.9]] }],

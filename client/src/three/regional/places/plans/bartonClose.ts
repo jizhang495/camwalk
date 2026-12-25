@@ -37,14 +37,14 @@ export const paling: Vec2[] = [
 ]
 
 export default {
-  bounds: [-1189, 720, -984, 793],
+  bounds: [-1189, 720, -984, 796],
   homes: ['w176009012', 'w176008987', 'w192932271', 'w192932272'],
   walls: [
     ...cornerWall.map((line, i): NonNullable<PlacePlan['walls']>[number] => ['corner' + i, line, 0.3, 1.25]),
     ...hedges.map((line, i): NonNullable<PlacePlan['walls']>[number] => ['hedge' + i, line, 0.8, 1.5]),
   ],
-  // Heights and crowns from the first echo of the survey of December 2019. Two trunks stand
-  // up to 3 m north of the highest leaves, clear of the carriageway.
+  // Heights and crowns from the first echo of the survey of December 2019. Some trunks stand
+  // up to 6 m from the highest leaves, clear of the carriageway, the cycleway and the drives.
   trees: [
     // Barton Road, north side from the west.
     [-1197, 697.8, 14, 8.5],
@@ -59,10 +59,10 @@ export default {
     [-1142.5, 719, 15.2, 10.5],
     [-1121.5, 726, 13.1, 6.8],
     [-1108.5, 725.5, 14.2, 10],
-    [-1096, 740, 11.4, 6],
+    [-1096.5, 741.3, 11.4, 6],
     [-1089, 745.6, 11.3, 5],
-    [-1066, 749.6, 11.1, 7],
-    [-1050.5, 752.4, 14.7, 10.5],
+    [-1067, 752.3, 11.1, 7],
+    [-1052.6, 750.8, 14.7, 10.5],
     [-1045, 761, 10.2, 7],
     [-1022, 759.6, 12.3, 8],
     [-1017, 759.6, 15.1, 7],
@@ -86,10 +86,10 @@ export default {
     [-1139.5, 756.5, 10, 9.5],
     [-1141, 769.5, 10.9, 10],
     [-1132, 751, 10.4, 7],
-    [-1119.5, 755.5, 11.4, 7.8],
+    [-1114.7, 755.5, 11.4, 7.8],
     [-1107, 756.6, 12.3, 8.5],
     [-1088.5, 768, 14.2, 7.5],
-    [-1028.5, 780.4, 7.8, 5.5],
+    [-1022.5, 781.4, 7.8, 5.5],
     // A blue spruce. The narrow evergreen form is the nearest to it.
     [-994.5, 790.2, 9.6, 5.5, 'Cupressus nootkatensis'],
     // The two at the corner and the row before 2 and 2A Grantchester Road.

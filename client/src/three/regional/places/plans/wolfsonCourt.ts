@@ -51,7 +51,7 @@ const figures: Vec2[] = [
 // The maple in the right bed and the round evergreen on the lawn of Lee Court are seen in
 // photographs. Their sizes are estimates.
 export default {
-  bounds: [-1077, 554, -1041, 614],
+  bounds: [-1079, 554, -1039, 612],
   walls: [['ivy', ivy, 0.8, 0.8]],
   solids: [
     ...beds.map((b, i): NonNullable<PlacePlan['solids']>[number] => ['bed' + i, box(...b), 0.45]),

@@ -164,7 +164,7 @@ export default {
             ],
           },
         ],
-        // The gable of the main part looks at the street over a flat garage.
+        // The gable of the main part looks at the street over a flat garage, whose roof runs on as a porch.
         [
           'w176178441',
           'L',
@@ -176,7 +176,10 @@ export default {
             setBack: 2.7,
             depth: 11.6,
             wall: brick,
-            add: [{ at: [2.2, 8.98, -2.7, 0], wing: { eaves: 2.75, garage: true, paint: blue } }],
+            add: [
+              { at: [5, 8.98, -2.7, 0], wing: { eaves: 2.75, garage: true, paint: blue } },
+              { at: [2.2, 5, -2.7, 0], wing: { eaves: 2.75, open: 2.45, posts: true } },
+            ],
           },
         ],
       ],
