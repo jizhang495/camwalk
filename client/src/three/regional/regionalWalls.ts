@@ -43,6 +43,7 @@ import type { Solid } from './solidSpans'
 import { sturtonYardSolids } from './sturtonYardPlan'
 import { unitarianSolids } from './unitarianPlan'
 import { trafalgarSolids } from './trafalgarPlan'
+import { westRoadMusicSolids } from './westRoadMusicPlan'
 
 // What walkers and routes have to go round in the eight newer districts:
 // walls, hedges, railings, shut gates, posts and seats. None is on the map.
@@ -67,6 +68,7 @@ export const districtWalls: Record<string, Solid[]> = {
     ...librarySolids,
     ...ashbySolids,
   ],
+  westRoadMusic: westRoadMusicSolids,
 }
 // The Cripps Building has hedges beside its cloister, the flats of Golding Road have
 // bins and the Quranic Centre a front wall. Little Trinity, the ADC Theatre and
