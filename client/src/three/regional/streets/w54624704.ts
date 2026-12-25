@@ -18,8 +18,8 @@ import type { StreetStudy } from '../streetStudies'
 // follow their neighbours, and so do the paints of Milford Street south.
 const white = 'render:#e9e6dc',
   yellow = 'gault:#c2ac78',
-  sooty = 'gault:#8f7d5d',
-  worn = 'gault:#a8976f',
+  sooty = 'gault:#83745a',
+  worn = 'gault:#a09068',
   red = 'brick:#a35a40'
 
 const one = (at: number, lower = 0.92, upper = 0.82): HomeChange => ({
@@ -34,8 +34,18 @@ const two = (at: number, near: number, far = at, wide = 0.82): HomeChange => ({
   ],
 })
 type Rooms = Exclude<HomeOptions['outrigger'], false | undefined | unknown[]>
-const left = (tall: number, low = 0, more: Rooms = {}): Rooms => ({ side: 'left', two: tall, one: low, ...more })
-const right = (tall: number, low = 0, more: Rooms = {}): Rooms => ({ side: 'right', two: tall, one: low, ...more })
+const left = (tall: number, low = 0, more: Rooms = {}): Rooms => ({
+  side: 'left',
+  two: tall,
+  one: low,
+  ...more,
+})
+const right = (tall: number, low = 0, more: Rooms = {}): Rooms => ({
+  side: 'right',
+  two: tall,
+  one: low,
+  ...more,
+})
 
 /** What the terraces on the pavement have in common. */
 const terrace: HomeChange = {
@@ -248,23 +258,49 @@ export default {
         [
           'w865475152',
           'L',
-          { ...one(0.5, 0.84), paint: '#e4e1d8', passage: [0.87, 0.82, 'arch'], outrigger: left(2.6, 1.8), stack: 'none' },
+          {
+            ...one(0.5, 0.84),
+            paint: '#e4e1d8',
+            passage: [0.87, 0.82, 'arch'],
+            quoins: white,
+            outrigger: left(2.6, 1.8),
+            stack: 'none',
+          },
         ],
         // The boarded door under the lettered arch of Proctors Buildings.
         [
           'w865475153',
           'R',
-          { ...one(0.55), paint: '#9fbabd', frame: '#a9c0c2', doorStyle: 'plank', stack: 'left', outrigger: false },
+          {
+            ...one(0.55),
+            paint: '#9fbabd',
+            frame: '#a9c0c2',
+            doorStyle: 'plank',
+            stack: 'left',
+            outrigger: false,
+          },
         ],
         [
           'w865475154',
           'L',
-          { ...one(0.64), wall: 'gault:#cdb986', paint: '#6d6a4a', outrigger: [left(2.8, 1.2), right(2.8, 2.6)] },
+          {
+            ...one(0.64),
+            wall: 'gault:#cdb986',
+            paint: '#6d6a4a',
+            outrigger: [left(2.8, 1.2), right(2.8, 2.6)],
+          },
         ],
         [
           'w865475155',
           'R',
-          { ...one(0.62), wall: worn, plinth: 'gault:#6e6350', paint: '#4d6ea3', stack: 'none', outrigger: left(0, 3) },
+          {
+            ...one(0.62),
+            wall: worn,
+            plinth: 'gault:#6e6350',
+            paint: '#4d6ea3',
+            stack: 'none',
+            outrigger: left(0, 3),
+          },
         ],
       ],
     },
@@ -276,8 +312,16 @@ export default {
       heads: [2.42, 4.68],
       wall: worn,
       homes: [
-        ['w865475156', 'R', { ...one(0.64), plinth: 'gault:#6e6350', paint: '#b8283a', stack: 'left', outrigger: left(0, 4.3) }],
-        ['w865475157', 'R', { ...one(0.64), paint: '#37474a', stack: 'left', outrigger: [left(0, 4.4), right(2.2)] }],
+        [
+          'w865475156',
+          'R',
+          { ...one(0.64), plinth: 'gault:#6e6350', paint: '#b8283a', stack: 'left', outrigger: left(0, 4.3) },
+        ],
+        [
+          'w865475157',
+          'R',
+          { ...one(0.64), paint: '#37474a', stack: 'left', outrigger: [left(0, 4.4), right(2.2)] },
+        ],
       ],
     },
     {
@@ -288,7 +332,11 @@ export default {
       heads: [2.42, 4.86],
       wall: worn,
       homes: [
-        ['w865475158', 'L', { ...one(0.64), paint: '#5b3a2f', stack: 'left', outrigger: [left(2.6, 1.5), right(0, 1)] }],
+        [
+          'w865475158',
+          'L',
+          { ...one(0.64), paint: '#5b3a2f', stack: 'left', outrigger: [left(2.6, 1.5), right(0, 1)] },
+        ],
         ['w48204310', 'R', { ...one(0.64), paint: '#33483c', stack: 'both', outrigger: right(2.5, 1.5) }],
       ],
     },
@@ -374,7 +422,11 @@ export default {
             fences: [['fence', [-1.05, 0.25], [0, 0.25], 2.3, '#66717c']],
           },
         ],
-        ['w134381450', 'L', { ...one(0.68), wall: 'gault:#c9b492', paint: '#66717c', stack: 'none', outrigger: left(2.6) }],
+        [
+          'w134381450',
+          'L',
+          { ...one(0.68), wall: 'gault:#c9b492', paint: '#66717c', stack: 'none', outrigger: left(2.6) },
+        ],
       ],
     },
     // 79: an attic over two storeys and a cellar.
@@ -389,10 +441,10 @@ export default {
       arch: 'segment',
       lintel: 'gault:#c9ab7c',
       sill: '#eceae3',
-      porch: 'round',
+      porch: 'arch',
+      porchSize: [0.95, 0.9],
       ring: 'render:#c3b28e',
       imposts: '#c3b28e',
-      raise: 0.34,
       heads: [2.95, 5.6],
       tall: [1.65, 1.5],
       homes: [
@@ -419,16 +471,36 @@ export default {
       ...clara,
       homes: [
         ['w50931340', 'L', { paint: '#2f4a3f', stack: 'both', outrigger: false }],
-        ['w50931341', 'R', { paint: '#5b2c2c', stack: 'none', outrigger: right(3.6, 0, { ...wing, wide: 2.6 }) }],
+        [
+          'w50931341',
+          'R',
+          { paint: '#5b2c2c', stack: 'none', outrigger: right(3.6, 0, { ...wing, wide: 2.6 }) },
+        ],
         ['w50931342', 'L', { paint: '#e4e1d8', outrigger: left(2.8, 0, { ...wing, wide: 2.1 }) }],
-        ['w50931343', 'R', { paint: '#3a5470', stack: 'none', outrigger: right(3.6, 0, { ...wing, wide: 2.6 }) }],
+        [
+          'w50931343',
+          'R',
+          { paint: '#3a5470', stack: 'none', outrigger: right(3.6, 0, { ...wing, wide: 2.6 }) },
+        ],
         ['w50931323', 'L', { paint: '#30383d', outrigger: left(3.3, 0, { ...wing, wide: 2.2 }) }],
-        ['w50931327', 'R', { paint: '#7a3a2c', stack: 'none', outrigger: right(3.6, 0, { ...wing, wide: 2.7 }) }],
+        [
+          'w50931327',
+          'R',
+          { paint: '#7a3a2c', stack: 'none', outrigger: right(3.6, 0, { ...wing, wide: 2.7 }) },
+        ],
         ['w50931328', 'L', { paint: '#46604f', outrigger: left(1.2, 2, { ...wing, wide: 2.1 }) }],
         ['w50931329', 'R', { paint: '#e4e1d8', stack: 'none', outrigger: right(4, 0, { ...wing, wide: 2.6 }) }],
         ['w50931330', 'L', { paint: '#2e3f55', outrigger: left(2.6, 1.6, { ...wing, wide: 2.2 }) }],
-        ['w50931331', 'R', { paint: '#6c2a2a', stack: 'none', outrigger: right(3.8, 0, { ...wing, wide: 2.6 }) }],
-        ['w50931332', 'L', { paint: '#3f5a4b', stack: 'both', outrigger: left(2.8, 0, { ...wing, wide: 2.2 }) }],
+        [
+          'w50931331',
+          'R',
+          { paint: '#6c2a2a', stack: 'none', outrigger: right(3.8, 0, { ...wing, wide: 2.6 }) },
+        ],
+        [
+          'w50931332',
+          'L',
+          { paint: '#3f5a4b', stack: 'both', outrigger: left(2.8, 0, { ...wing, wide: 2.2 }) },
+        ],
       ],
     },
 
@@ -522,16 +594,32 @@ export default {
       homes: [
         ['w50931334', 'R', { paint: '#ddd9cd', gardenWall: 'gault:#a8987a', outrigger: left(4.6, 1.4) }],
         ['w50931333', 'R', { paint: '#c9d6c6', rearDormers: [[0.7, 2, 2]], outrigger: [left(0, 4), right(5)] }],
-        ['w50931324', 'L', { paint: '#b9cfb8', loft: ['box'], garden: 'privet', outrigger: [left(4, 2), right(0, 4)] }],
+        [
+          'w50931324',
+          'L',
+          { paint: '#b9cfb8', loft: ['box'], garden: 'privet', outrigger: [left(4, 2), right(0, 4)] },
+        ],
       ],
     },
     {
       type: 'stoneBayRow',
       ...columns,
       homes: [
-        ['w50931346', 'R', { paint: '#a32b2b', gardenWall: 'brick:#7a4f41', piers: 'cap', stack: 'left', outrigger: right(5) }],
-        ['w50931345', 'L', { paint: '#33475c', gardenWall: 'brick:#7a4f41', piers: 'cap', outrigger: left(5.2) }],
-        ['w50931344', 'R', { paint: '#27453a', gardenWall: 'gault:#b09a68', stack: 'left', outrigger: [left(0, 5), right(5.2)] }],
+        [
+          'w50931346',
+          'R',
+          { paint: '#a32b2b', gardenWall: 'brick:#7a4f41', piers: 'cap', stack: 'left', outrigger: right(5) },
+        ],
+        [
+          'w50931345',
+          'L',
+          { paint: '#33475c', gardenWall: 'brick:#7a4f41', piers: 'cap', outrigger: left(5.2) },
+        ],
+        [
+          'w50931344',
+          'R',
+          { paint: '#27453a', gardenWall: 'gault:#b09a68', stack: 'left', outrigger: [left(0, 5), right(5.2)] },
+        ],
       ],
     },
   ],
