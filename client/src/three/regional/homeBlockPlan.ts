@@ -1,7 +1,6 @@
 import { insetCityPoint, withinCity } from '@camwalk/shared'
 import { city, type Feature, type Vec2 } from '../../geo'
 import { region } from '../../geo/region'
-import models from '../../geo/regionalBlockViews.json'
 import { foundationLevel } from '../foundations'
 import { letters, resolveBlock, type Bar, type BlockOptions, type BlockRow } from './homeBlocks'
 import type { Picture, RoofOptions, Size } from './homeBlocks'
@@ -53,8 +52,10 @@ export type Opening = {
   level: number
   /** From side to side of its bay. */
   cell: Vec2
-  /** Storeys of a canted bay or a glazed stair. */
+  /** Storeys of a canted bay or a stair. */
   storeys?: number
+  /** Finish of the flower box below it. */
+  box?: string
 }
 /** Stretch of a wall under one slope: from X0 to X1, with its top at both ends. */
 export type Stretch = { x0: number; x1: number; y0: number; y1: number; part?: Part }
@@ -102,6 +103,8 @@ export type BlockPlan = {
   paths: BlockPath[]
   /** Open parking and passages below the first floor, as four corners. */
   under: { ring: Vec2[]; through: boolean }[]
+  /** Paving below the access decks. */
+  strips: Vec2[][]
   /** Doors without a way to the street, and other things worth a look. */
   notes: string[]
 }
@@ -512,6 +515,7 @@ const usualSize: Record<string, Size> = {
   A: [2.5, 2.05, 1],
   C: [2.2, 1.35, 3],
   g: [1.5, 2.2, 2],
+  I: [1.75, 2.2, 2],
   X: [9, 2.25, 2],
   D: [1.55, 2.4, 2],
   d: [1, 2.1, 1],
@@ -580,18 +584,19 @@ function openingsOf(
       let wide = 1
       if (letter === 'U') while (row[i + 1] === 'U') [r, wide] = [bays[++i + 1], wide + 1]
       let x = (l + r) / 2
-      let w = Math.min(letter === 'U' ? Infinity : w0, r - l - (/[XUgT]/.test(letter) ? 0.34 : 0.3))
+      let w = Math.min(letter === 'U' ? Infinity : w0, r - l - (/[XUgIT]/.test(letter) ? 0.34 : 0.3))
       let storey = 1
       let top = level + Math.min(o.head ?? 2.2, high - 0.3)
       let low = Math.max(level + 0.04, top - h0)
       if (/[FJBR]/.test(letter)) low = Math.max(level + 0.06, Math.min(top - 1.7, low))
       if (letter === 'X') [low, top] = [level + 0.12, level + high - 0.32]
       if (letter === 's') [low, top] = [top - h0, top]
-      if (letter === 'g' || letter === 'C') {
+      if (/[gCI]/.test(letter)) {
         while (rows[f + storey]?.[i] === letter && f + storey < floors.length - 1)
           done.add(f + storey++ + ':' + i)
         const last = floors[f + storey] ?? level + high
         ;[low, top] = letter === 'g' ? [level + (f ? 0.1 : 0.5), last - 0.45] : [level, last - 0.12]
+        if (letter === 'I') [low, top] = [f ? level + 0.12 : foot, last - 0.25]
       }
       if (/[DdGLUT]/.test(letter)) {
         low = f ? level : foot
@@ -614,7 +619,7 @@ function openingsOf(
         w,
         low,
         top,
-        deep: letter === 'R' ? 1.35 : letter === 'U' ? (o.parking ?? 5.2) : 0.1,
+        deep: { R: 1.35, I: 0.6, U: o.parking ?? 5.2 }[letter] ?? 0.1,
         lights: letter === 'U' ? wide : lights,
         floor: f,
         level,
@@ -684,6 +689,7 @@ function planVolume(
   for (const [key, table] of [
     ['walls', o.walls],
     ['clad', o.clad],
+    ['boxes', o.boxes],
     ['widths', o.widths],
   ] as const) {
     const taken = new Set<Run>()
@@ -726,6 +732,16 @@ function planVolume(
     wall.bays = [0]
     for (const n of shares) wall.bays.push(wall.bays.at(-1)! + (long * n) / total)
     if (rows) wall.openings = openingsOf(wall, rows, wall.bays, o, floors, own ? [] : blocked, about.foot ?? 0)
+    const boxes = of(o.boxes, run)
+    if (boxes) {
+      const lines = storeysOfPanels(boxes, count, where)
+      if (lines[0].length !== bays) throw new Error(`${where}: boxes need the same bays as the wall`)
+      for (const opening of wall.openings) {
+        const letter = lines[opening.floor]?.[wall.bays.indexOf(opening.cell[0])] ?? '.'
+        if (letter !== '.' && !o.finishes?.[letter]) throw new Error(where + ': no finish is called ' + letter)
+        if (opening.low > opening.level + 0.5) opening.box = o.finishes?.[letter]
+      }
+    }
     const panels = cladding ?? (long < 1.7 ? undefined : front ? o.streetClad : o.usualClad)
     if (panels) {
       let lines = storeysOfPanels(panels, count, where)
@@ -772,17 +788,27 @@ function planVolume(
         foot = Math.min(foot, z0 - 0.05, z1 - 0.05)
         cut.push({ x0, x1, y0: y0 + part.parapet, y1: y1 + part.parapet, part })
       }
-      if (cut.length)
-        result.walls.push({
-          ...run,
-          source: [],
-          kind: 'step',
-          stretches: cut,
-          foot,
-          openings: [],
-          patches: [],
-          bays: [],
-        })
+      if (!cut.length) return
+      const wall: Wall = {
+        ...run,
+        source: [],
+        kind: 'step',
+        stretches: cut,
+        foot,
+        openings: [],
+        patches: [],
+        bays: [],
+      }
+      result.walls.push(wall)
+      // Rooms over a low wing look out above its roof.
+      const [x0, x1] = [cut[0].x0, cut.at(-1)!.x1]
+      if (!o.usual || x1 - x0 < 2.4) return
+      const bays = Math.max(1, Math.round((x1 - x0) / (o.pitch ?? 3.3)))
+      const rows = fitted(storeys(o.usual, count, `Block ${id}`), bays)
+      const lines = Array.from({ length: bays + 1 }, (_, b) => x0 + (b * (x1 - x0)) / bays)
+      wall.openings = openingsOf(wall, rows, lines, o, floors, [], foot).filter(
+        (e) => e.low > foot + 0.4 && !/[DdGLUTAC]/.test(e.letter)
+      )
     })
   }
   return result
@@ -930,11 +956,9 @@ const rect = ([l, r, f, b]: [number, number, number, number]): Vec2[] => [
   [r, b],
   [l, b],
 ]
-const taken = new Set(models.map((m) => m.id))
 export function planBlock([id, type, changes]: BlockRow, street: Feature[]): BlockPlan {
   const site = mapped.get(id)
   if (!site) throw new Error('Block ' + id + ': the map has no such building in the region')
-  if (taken.has(id)) throw new Error('Block ' + id + ' has a model of its own')
   const options = resolveBlock(type, changes)
   const datum = foundationLevel(site)
   if (options.levels) [options.eaves, options.ridge] = options.levels.map((y) => y - datum)
@@ -998,6 +1022,7 @@ export function planBlock([id, type, changes]: BlockRow, street: Feature[]): Blo
     items: [],
     paths: [],
     under: [],
+    strips: [],
     notes: [],
   }
   const world2 = near(site, region.buildings, 45)
@@ -1112,6 +1137,19 @@ export function planBlock([id, type, changes]: BlockRow, street: Feature[]): Blo
     if (volume.foot !== undefined) continue
     for (const wall of volume.walls) {
       if (wall.kind !== 'outer') continue
+      const row = wall.openings.filter((o) => o.letter === 'A' && !o.floor)
+      while (row.length) {
+        // The homes of a row share the paving in front of them and one way out.
+        const run = [row.shift()!]
+        while (row.length && Math.abs(row[0].cell[0] - run.at(-1)!.cell[1]) < 0.01) run.push(row.shift()!)
+        const [l, r] = [run[0].cell[0], run.at(-1)!.cell[1]]
+        plan.strips.push([beside(wall, l, 0), beside(wall, r, 0), beside(wall, r, 1.4), beside(wall, l, 1.4)])
+        if (options.paths !== undefined) continue
+        const { x, w } = run[run.length >> 1]
+        const line = wayOut(toWorld(frame, along(wall, x - w * 0.27)), direct(wall), around, site)
+        if (line) plan.paths.push({ line, wide: 1.35, door: true })
+        else plan.notes.push(`no way to the doors under the deck on edge ${wall.source.join('+')}`)
+      }
       for (const o of wall.openings.slice()) {
         if (o.floor || !/[DdGUT]/.test(o.letter)) continue
         if (volume === main && /[UT]/.test(o.letter)) {

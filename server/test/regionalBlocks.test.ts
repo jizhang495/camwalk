@@ -150,8 +150,7 @@ test('Ten flats of any type stay below six thousand triangles', () => {
 
 test('A shared door opens to the street past its posts and fences', () => {
   for (const type of types) {
-    // The flats on decks have doors of their own.
-    if (/store|deck|oriel/.test(type)) continue
+    if (/store|oriel/.test(type)) continue
     const p = plan('w132630019', type, { front: 3 })
     const doors = p.paths.filter((path) => path.door)
     assert.ok(doors.length, type + ' has a way in')
@@ -202,6 +201,8 @@ test('Parts of two heights have a wall between them and a small gable rises over
   })
   const step = p.volumes[0].walls.filter((w) => w.kind === 'step')
   assert.ok(step.some((w) => w.stretches.some((s) => s.y0 > 7 && w.foot! < 3.1)))
+  // The rooms above the low part keep their windows.
+  assert.ok(step.some((w) => w.openings.length > 2 && w.openings.every((o) => o.low > 3.1)))
   const front = p.volumes[0].walls.find((w) => w.source.includes(0))!
   const peak = Math.max(...front.stretches.flatMap((s) => [s.y0, s.y1]))
   assert.ok(peak > p.options.eaves! + 1)
@@ -235,6 +236,24 @@ test('A glazed box hangs over the door without closing it', () => {
   const [, box] = p.volumes
   assert.ok(box.hung && box.foot === 2.7 && Math.abs(box.options.eaves! - 5.4) < 1e-6)
   assert.ok(!blockSolids(p).some((s) => s.id.includes('part')))
+})
+
+test('A stair recess runs up to the eaves over its door and flower boxes hang below their windows', () => {
+  const p = plan('w48472492', 'councilFlats', {
+    front: 0,
+    walls: { 0: ['WIW', 'WIW', 'WDW'] },
+    boxes: { 0: ['a.a', '...', '...'] },
+    finishes: { a: 'render:#b9686c' },
+  })
+  const { openings } = p.volumes[0].walls.find((w) => w.source.includes(0))!
+  const [stair, ...more] = openings.filter((o) => o.letter === 'I')
+  assert.ok(!more.length && stair.storeys === 2 && stair.top > p.options.eaves! - 0.5)
+  const door = openings.find((o) => o.letter === 'D')!
+  assert.ok(stair.low > door.top && Math.abs(stair.x - door.x) < 0.01)
+  assert.deepEqual(
+    openings.filter((o) => o.box).map((o) => o.floor),
+    [2, 2]
+  )
 })
 
 test('Mistakes in the data are named', () => {

@@ -17,11 +17,12 @@ import type { Cover, Finish } from './homeTypes'
  *     s  small window    F  floor to head    J  F with a railing P  window with a panel beside it
  *     B  balcony         R  balcony set into the wall            A  access deck with a door
  *     C  canted bay      g  glazed stair     X  all glass
+ *     I  stair set back between the walls, boarded in the finish of `panel`
  *     D  shared door     d  front door       G  garage           L  louvred store doors
  *     U  open parking    T  passage right through
  */
 export type Picture = string[]
-export const letters = '.wWnsFJPBRACgXDdGLUT'
+export const letters = '.wWnsFJPBRACgIXDdGLUT'
 export type Size = [wide: number, high: number, lights: number]
 
 export type RoofShape =
@@ -139,6 +140,8 @@ export type BlockOptions = RoofOptions & {
   streetClad?: Picture
   usualClad?: Picture
   finishes?: Record<string, Finish>
+  /** Flower boxes below the windows by edge, in the same way. */
+  boxes?: Record<number, Picture>
   /** Finish beside a `P` window. */
   panel?: Finish
   rail?: Rail

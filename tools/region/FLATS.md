@@ -41,22 +41,24 @@ export default {
 
 A wall is a few lines of text. Each line is a storey, from the top. Each letter is a bay, from the left as seen from outside.
 
-| Letter      | What                                 | Letter | What                                            |
-| ----------- | ------------------------------------ | ------ | ----------------------------------------------- |
-| `.`         | Wall only                            | `D`    | Shared door with a canopy                       |
-| `w` `W` `n` | Window, wide, narrow                 | `d`    | Front door of one home                          |
-| `s`         | Small high window                    | `G`    | Garage door                                     |
-| `F`         | Window from floor to head            | `L`    | Louvred doors of a store                        |
-| `J`         | The same with a railing              | `U`    | Open parking between posts                      |
-| `P`         | Window with a panel beside it        | `T`    | Passage right through                           |
-| `B`         | Balcony with a glazed door           | `g`    | Glazed stair, one strip through all its storeys |
-| `R`         | Balcony set into the wall            | `X`    | Glass from side to side                         |
-| `A`         | Access deck with a door and a window | `C`    | Canted bay, one through all its storeys         |
+| Letter      | What                                                                            | Letter | What                                            |
+| ----------- | ------------------------------------------------------------------------------- | ------ | ----------------------------------------------- |
+| `.`         | Wall only                                                                       | `D`    | Shared door with a canopy                       |
+| `w` `W` `n` | Window, wide, narrow                                                            | `d`    | Front door of one home                          |
+| `s`         | Small high window                                                               | `G`    | Garage door                                     |
+| `F`         | Window from floor to head                                                       | `L`    | Louvred doors of a store                        |
+| `J`         | The same with a railing                                                         | `U`    | Open parking between posts                      |
+| `P`         | Window with a panel beside it                                                   | `T`    | Passage right through                           |
+| `B`         | Balcony with a glazed door                                                      | `g`    | Glazed stair, one strip through all its storeys |
+| `R`         | Balcony set into the wall                                                       | `X`    | Glass from side to side                         |
+| `A`         | Access deck with a door and a window                                            | `C`    | Canted bay, one through all its storeys         |
+| `I`         | Stair set back between the walls, boarded in the finish of `panel`, above a `D` |        |                                                 |
 
 - One line stands for every storey. Two are the upper storeys and the ground floor. Three are the top, the storeys between and the ground floor. Otherwise give a line for each storey. One line more is the loft, for windows in a gable.
 - `walls` names walls by their number. A named wall is drawn as it stands, even beside another building. `street` is the front and `usual` every other wall. These two repeat along the wall, a bay every `pitch` metres, and leave out walls against a neighbour.
 - `widths: { 3: [1, 1, 1.4, 1, 1] }` shares out a wall unevenly. `sizes: { w: [1.2, 1.3, 2] }` sets width, height and lights for a letter.
 - `clad` draws panels in the same way with letters of your own: `clad: { 3: ['a.a.a', '.....'] }, finishes: { a: 'zinc:#6d7478' }`. One letter alone covers the whole line.
+- `boxes` puts flower boxes below the windows in the same way: `boxes: { 7: ['.a.', '...'] }`.
 
 ## Types
 
@@ -91,6 +93,10 @@ A wall is a few lines of text. Each line is a storey, from the top. Each letter 
 | `solar` `plant` `stacks`                                                                     | Number of panels, housings `[u, v, wide, deep, high]` on a flat roof, chimneys `[u, v, pots]`                                                                                                                                                                                                                                                |
 | `add`                                                                                        | Stores, porches and stair towers beside the outline: `{ at: [left, right, front, back], type?, eaves, … }` in metres from the front left corner. In front of the block is negative. Its own walls are 0 front, 1 right, 2 rear, 3 left. With `above: 2.6` it hangs on the wall from that height                                              |
 | `fences` `paths`                                                                             | Boundaries from point to point. The kit finds a way from each shared door to the street. Give `paths` where it does not                                                                                                                                                                                                                      |
+
+## Together with a model
+
+A block can also have a file under `blocks/` with its `name` and `view`, and a site record. Leave out `mass` and `facade` there and the row still draws the building, with its posts, passages and paths. Add what the kit lacks in `extra(k, building, eaves)`, which runs after it in map metres. A model with `mass` or `facade` paints the whole building itself, so its row then only serves navigation.
 
 ## Roofs over an L or a T
 

@@ -490,6 +490,19 @@ function paintOpening(
     curtain(k, h, volume.floors, options.frame ?? '#50565a', plan.seed + Math.round(o.x))
     return
   }
+  if (letter === 'I') {
+    reveals(k, h, under, slab)
+    const [l, r] = [h.x - h.w / 2, h.x + h.w / 2]
+    panel(k, l, r, h.low, h.top, -h.deep, coat(options.panel ?? 'board:#8c9296'), h.x)
+    for (let s = 0; s < (o.storeys ?? 1); s++) {
+      const y = volume.floors[o.floor + s] + 0.95
+      pane(k, h.x, y, Math.min(1.2, h.w - 0.3), Math.min(1.15, h.top - y - 0.15), 0.02 - h.deep, 2, {
+        ...f,
+        close: false,
+      })
+    }
+    return
+  }
   if (letter === 'R') {
     reveals(k, h, shaded(under, 1.1), slab)
     const back = coat(options.panel ?? options.wall ?? 'brick')
@@ -509,6 +522,7 @@ function paintOpening(
     sheet(k, l, r, y - 0.055, y, 0.045, sill)
     quad(k, [l, y, 0.045], [r, y, 0.045], [r, y, -h.deep + 0.02], [l, y, -h.deep + 0.02], sill)
   }
+  if (o.box) k.box(h.x, h.low - 0.2, 0.15, h.w + 0.36, 0.29, 0.3, coat(o.box).tint)
   if (options.lintel)
     paintHead(k, h.x - h.w / 2 - 0.1, h.x + h.w / 2 + 0.1, h.top, coat(options.lintel), false, h.x)
   if (letter === 'P') {
@@ -533,9 +547,13 @@ function distant(
   k: Kit,
   o: Opening,
   holes: Hole[],
-  { frame = '#f0efea', slab = '#d9d8d2', balcony }: BlockPlan['options']
+  { frame = '#f0efea', slab = '#d9d8d2', balcony, panel }: BlockPlan['options']
 ) {
   for (const h of holes) {
+    if (o.letter === 'I') {
+      sheet(k, h.x - h.w / 2, h.x + h.w / 2, h.low, h.top, 0.01, colourOf(panel ?? 'board:#8c9296'))
+      continue
+    }
     if (/[DdGLUTO]/.test(o.letter)) {
       sheet(k, h.x - h.w / 2, h.x + h.w / 2, h.low, h.top, 0.01, '#3c4348')
       continue
@@ -1105,6 +1123,12 @@ export function paintBlockPlan(k: Kit, plan: BlockPlan) {
           )
         }
       }
+      for (const ring of plan.strips)
+        k.convexGround(
+          ring.map(([u, v]): Vec2 => [u, -v]),
+          -0.014,
+          'flags:#cfc8ba'
+        )
       for (const { ring } of plan.under)
         k.convexGround(
           ring.map(([u, v]): Vec2 => [u, -v]),
@@ -1131,10 +1155,11 @@ function posts(k: Kit, plan: BlockPlan, wall: Wall, top: number, tint: string) {
 }
 
 /** The block on this outline. Buildings outside the street files keep their own painter. */
-export function flatBlocks(k: Kit, site: Feature) {
+export function flatBlocks(k: Kit, site: Feature, extra?: (k: Kit, building: Feature, eaves: number) => void) {
   const plan = blockPlans.get(site.id)
   if (!plan) return false
   paintBlockPlan(k, plan)
+  extra?.(k, site, plan.volumes[0].options.eaves!)
   return true
 }
 export { along }

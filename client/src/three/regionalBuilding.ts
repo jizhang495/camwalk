@@ -43,7 +43,9 @@ export function regionalBuilding(k: Kit, footprint: Feature, front?: Vec2, pavem
   if (duplicates.has(footprint.id)) return
   const model = buildingDetails.get(footprint.id)
   if (model?.mass?.(k, footprint)) return
-  if (!model && (suburbanHomes(k, footprint) || flatBlocks(k, footprint))) return
+  if (!model && suburbanHomes(k, footprint)) return
+  // A block in a street file can have a model as well, for its view, its name and what the kit lacks.
+  if (!model?.facade && flatBlocks(k, footprint, model?.extra)) return
   const paint = scenery.get(footprint.id)
   if (paint) return paint(k, footprint)
   const b = model?.shell?.(footprint) ?? footprint
