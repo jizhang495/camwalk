@@ -7,11 +7,18 @@ import { region } from '../../client/src/geo/region'
 import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
 import { cityCollision } from '../../client/src/three/CitySurface'
 import { halfHeight, pedestrian, radius } from '../../client/src/three/motor'
-import { homePlans, openHomes, passageOf, toLocal, toWorld } from '../../client/src/three/regional/homePlan'
+import {
+  homePieces,
+  homePlans,
+  openHomes,
+  passageOf,
+  toLocal,
+  toWorld,
+} from '../../client/src/three/regional/homePlan'
 import { footWidth, roadSection } from '../../client/src/three/regional/roadSection'
 import { studies } from '../../client/src/three/regional/streetStudies'
 import { openings } from '../../client/src/three/regional/suburbanHome'
-import { nearest, streetClear } from '../../client/src/three/streetPlan'
+import { nearest, occupies, streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 
 // People walk through the open passages and along the pavements beside the homes of
@@ -103,7 +110,19 @@ test('The ground in front of a home which stands back is open up to its wall', (
     count++
     // The mapped outline begins this far in front of the wall.
     const back = p.options.setBack! + 0.4
-    const walked = stroll(toWorld(p.frame, [p.wide / 2, -back]), toWorld(p.frame, [p.wide / 2, 1]))
+    // Walk up to the plain wall beside a bay or a forward part of the house.
+    const [x, z] = toWorld(p.frame, [p.wide / 2, 0])
+    const box = { west: x - p.wide, east: x + p.wide, north: z - p.wide, south: z + p.wide }
+    const forward = homePieces(box).filter(({ id }) => new RegExp(`^${p.id}-(bay|wing|main-)`).test(id))
+    const u = [0.5, 0.25, 0.75]
+      .map((t) => t * p.wide)
+      .find((at) =>
+        forward.every((part) =>
+          [0.3, 0.6, 0.9].every((t) => !occupies(...toWorld(p.frame, [at, -back * t]), part, radius + 0.1))
+        )
+      )
+    assert.ok(u !== undefined, p.id)
+    const walked = stroll(toWorld(p.frame, [u, -back]), toWorld(p.frame, [u, 1]))
     assert.ok(Math.abs(walked - back + radius) < 0.2, `${p.id} ${walked}`)
   }
   assert.ok(count > 0)

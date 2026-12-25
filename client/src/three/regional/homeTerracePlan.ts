@@ -9,11 +9,12 @@ type Part = NonNullable<HomeOptions['add']>[number]
 /** A wall or way behind a home in its own frame, and how far to keep off it. */
 export type Obstacle = { a: Vec2; b: Vec2; clear: number }
 
-/** How far a strip from L to R runs back from V before it meets something. */
-export function freeBehind(l: number, r: number, v: number, obstacles: Obstacle[]) {
+/** How far a strip from L to R runs back from V before it meets something. A wall may reach into its sides by ROOM. */
+export function freeBehind(l: number, r: number, v: number, obstacles: Obstacle[], room = 0.2) {
   let free = Infinity
   for (const { a, b, clear } of obstacles) {
-    const [l0, r0] = [l + 0.2 - clear, r - 0.2 + clear]
+    const inset = (clear > 0.1 ? 0.2 : room) - clear
+    const [l0, r0] = [l + inset, r - inset]
     // Part of the line within the strip.
     let [s, t] = [0, 1]
     const d = b[0] - a[0]
@@ -79,7 +80,8 @@ export function outriggerParts(
   const w = Math.min(wide, about.wide ?? Math.max(2, wide * 0.55))
   const [l, r] = at === 'both' ? [0, wide] : at === 'left' ? [0, w] : [wide - w, wide]
   const from = back(l, r)
-  const room = freeBehind(l, r, from, obstacles)
+  // Party walls a few degrees off the front reach into the strip.
+  const room = freeBehind(l, r, from, obstacles, 0.45)
   const parts: Part[] = []
   let v = from
   const deep = Math.min(two, room)
