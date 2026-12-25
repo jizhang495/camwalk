@@ -2106,13 +2106,14 @@ export class Homes {
   /** Ground floor of a home which has a way through it or stands behind its outline. */
   open(site: Feature): OpenFloor | undefined {
     let result: OpenFloor | undefined
-    for (const p of this.drafts.get(site.id) ?? []) {
+    const homes = this.drafts.get(site.id) ?? []
+    const own = homes.every((p) => p.options.setBack || p.options.splay)
+    for (const p of homes) {
       if (p.far) continue
       if (p.options.splay) this.attach(p)
       // A home which stands back leaves the front of its outline open, and so does a splayed corner.
-      // Its own walls are solid pieces.
-      if ((p.options.setBack || p.options.splay) && p.id === site.id)
-        result = { solid: [], ceilings: [], walks: [] }
+      // Its own walls are solid pieces. In a row this holds once every home has walls of its own.
+      if (own) result = { solid: [], ceilings: [], walks: [] }
       else if (p.options.passage) {
         this.attach(p)
         result = openFloor(p) ?? result
