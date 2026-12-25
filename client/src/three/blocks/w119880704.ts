@@ -491,7 +491,7 @@ const model: BuildingDetail = {
         apron(k, p8, p9, bays[5] + 1.12)
         k.convexGround([arcadeBack[0], way.south[1], p0, arcadeBack[1]], 0.025, paving)
         k.convexGround(
-          [way.north[0], garden(0.86 - gardenWidth / 2, 0), way.south[1], way.north[1]],
+          [way.north[0], garden(0.86 - gardenWidth / 2, 0), way.south[1], arcadeBack[0], way.north[1]],
           0.025,
           paving
         )
