@@ -261,11 +261,12 @@ export function closed(
       const [x, z] = toWorld(p.frame, aim)
       const loft = roofHeight(p.main.planes, aim) - 0.25
       for (const y of [0.12 * p.eaves, 0.45 * p.eaves, 0.83 * p.eaves, loft]) {
-        const ray = new T.Vector3(Math.cos(angle), 0, Math.sin(angle))
+        const ray = new T.Vector3(Math.cos(angle), 0, Math.sin(angle)),
+          away = 200
         // A ray can graze a round ridge tile, but not twice.
         const shut = [0, 0.03].some((more) => {
-          const hit = look(k, new T.Vector3(x, p.datum + y + more, z).addScaledVector(ray, -90), ray)
-          return hit.front && hit.distance < 90
+          const hit = look(k, new T.Vector3(x, p.datum + y + more, z).addScaledVector(ray, -away), ray)
+          return hit.front && hit.distance < away
         })
         // Daylight shows through an open passage.
         const through = p.options.passage && y < 2.5
@@ -484,19 +485,19 @@ export function isSolid(p: HomePlan, k = paint([bare(p)]), garden = gardenOf(p))
     ({ wing }) => typeof wing === 'number' || !('open' in wing && wing.open)
   ).length
   assert.equal(parts, bays + ends + added + (p.options.porch === 'glazed' ? 1 : 0), p.id + ' solids')
-  // Heights count from the ground of this home, because a long row on a slope has one datum for
+  // Heights count from the ground at each place, because a long row on a slope has one datum for
   // all its roofs. The corners of the boxes meet at far fewer places than there are triangles.
-  const level = foundationLevel(p.site)
   const drawn = new Map<number, Vec2>(),
+    grounds = new Map<number, number>(),
     low = new Map<number, Point>()
-  for (const [{ points }, ground] of [
-    [k, level],
-    [garden, 0],
-  ] as const)
+  for (const { points } of [k, garden])
     for (let i = 0; i < points.length; i += 3) {
-      const [x, y, z] = [points[i], points[i + 1] - ground, points[i + 2]]
+      const [x, z] = [points[i], points[i + 2]]
       const place = Math.round(x * 1000) * 1e7 + Math.round(z * 1000)
       if (!drawn.has(place)) drawn.set(place, [x, z])
+      let ground = points === garden.points ? 0 : grounds.get(place)
+      if (ground === undefined) grounds.set(place, (ground = walkHeight(x, z)))
+      const y = points[i + 1] - ground
       if (y > 0.35 && y < 1.5 && !low.has(place)) low.set(place, [x, y, z])
     }
   const near = (x: number, z: number, ring: Vec2[]) => {
@@ -760,7 +761,9 @@ function leadsHome(streets: ReturnType<typeof listed>) {
     ids.flatMap((id) =>
       homePlans.get(id)!.flatMap((p) => {
         if (p.far || !p.garden || /none|garage/.test(p.options.doorStyle ?? '')) return []
-        const door = toWorld(p.frame, [p.door, p.options.porch === 'glazed' ? -1.85 : -0.6])
+        // In front of the porch, or at the foot of the steps.
+        const before = (p.options.porch === 'glazed' ? 1.85 : 0.6) + stepsOf(p.options).out
+        const door = toWorld(p.frame, [p.door, -before])
         return withinCity(...door) ? [{ id: p.id, door, street: onStreet(p.way.points, door) }] : []
       })
     )
