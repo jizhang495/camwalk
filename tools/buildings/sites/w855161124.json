@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "Manor Place, North Block, Unit 3",
+      "address": "Manor Place, King Street, Cambridge",
+      "source": "https://www.jesus.cam.ac.uk/articles/archive-month-manor-place-development",
+      "windows": "The college’s undated colour view of the garden side shows the stepped flats: raking brick walls, brick parapets with flower boxes, grey-framed sliding doors with solid panels, and sloping glass over the stairs. Geograph views of 26 December 2025 and 14 January 2017 show the rear with its slate mansard, rooflights and white pipes. The article names Ivor Smith and Cailey Hutton as architects. https://www.geograph.org.uk/photo/8221978 https://www.geograph.org.uk/photo/5377252 https://www.greatercambridgeplanning.org/media/j3gpyk2g/manor-street.pdf"
+    }
+  ],
+  "issues": [
+    "Depths and heights of the steps come from the public laser survey. The division of each mapped unit into two flats and a middle stair follows the photograph and the survey.",
+    "The rear wall is seen only in part, over other roofs. Its lower windows, the store-room vents and the places of the pipes are repeated from the visible bays.",
+    "The raised brick walk along the garden side, about 1.6 m above the datum, is not modelled here. The stair flights continue to the ground until it is.",
+    "Flower boxes and curtains follow the photograph in kind, not flat by flat. House numbers are not recorded."
+  ]
+}

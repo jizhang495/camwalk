@@ -1,0 +1,83 @@
+import type { Vec2 } from '../../geo'
+import { frameOf, solidBox, solidLine, solidPost, type Solid } from './solidSpans'
+
+// Obstacles in the younger courts of Jesus College that the map leaves out:
+// the iron screen on the north side of Chapel Court, the clipped yews and
+// spruces of Second Court and the stone bay on the west gable of the Waterhouse range.
+
+/** Line of the screen, from the service yard to the pier beside the footpath.
+ * The gate piers follow from the photograph and the list entry, the end pier
+ * from the laser survey. The west end is an estimate. */
+export const screen = {
+  from: 480.2,
+  to: 512.4,
+  z: -634.7,
+  /** Middles of the gate piers and their width. */
+  gate: [487.6, 492.3] as Vec2,
+  pier: 0.75,
+  wall: 1.12,
+  rail: 2.35,
+}
+export const yews: { at: Vec2; w: number; h: number; lean: Vec2 }[] = [
+  { at: [394.4, -639.4], w: 2.7, h: 3.35, lean: [0.45, -0.1] },
+  { at: [395.5, -643], w: 2.3, h: 3.1, lean: [0.5, 0.1] },
+]
+/** Blue spruces before the tower, with branches down to the grass. */
+export const spruces: { at: Vec2; h: number; reach: number }[] = [
+  { at: [415, -658.3], h: 9.6, reach: 2.1 },
+  { at: [420.6, -658.9], h: 4.6, reach: 0.95 },
+]
+/** Bay on the gable from a to b: its ends along the wall, reach and height. */
+export const westBay = { from: 0.5, to: 3.5, out: 1.05, high: 6.25 }
+const gable: [Vec2, Vec2] = [
+  [398.38, -675.98],
+  [396.19, -667.78],
+]
+
+const { from, to, z, gate, pier } = screen
+const wallEnd = pier / 2
+export const jesusCourtSolids: Solid[] = [
+  ...solidLine(
+    'jesus-screen-west',
+    [
+      [from, z],
+      [gate[0] - wallEnd, z],
+    ],
+    0.38,
+    screen.rail
+  ),
+  ...solidLine(
+    'jesus-screen-east',
+    [
+      [gate[1] + wallEnd, z],
+      [to, z],
+    ],
+    0.38,
+    screen.rail
+  ),
+  ...gate.map((x, i) => solidPost(`jesus-screen-pier-${i}`, [x, z], pier + 0.06, 3.7)),
+  solidPost('jesus-screen-pier-2', [to, z], 0.52, 2.3),
+  ...solidLine(
+    'jesus-screen-gate',
+    [
+      [gate[0] + wallEnd, z],
+      [gate[1] - wallEnd, z],
+    ],
+    0.12,
+    2.9
+  ),
+  ...yews.map((y, i) => solidPost(`jesus-second-yew-${i}`, y.at, y.w * 0.72, y.h)),
+  ...spruces.map((s, i) => solidPost(`jesus-spruce-${i}`, s.at, s.reach * 1.2, 2)),
+  (() => {
+    const w = Math.hypot(gable[1][0] - gable[0][0], gable[1][1] - gable[0][1])
+    return solidBox(
+      'jesus-west-bay',
+      frameOf(...gable),
+      (westBay.from + westBay.to - w) / 2,
+      westBay.out / 2,
+      westBay.to - westBay.from,
+      westBay.out,
+      westBay.high
+    )
+  })(),
+]

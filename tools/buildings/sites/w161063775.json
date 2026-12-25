@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "Jesus College Chapel",
+      "address": "Jesus College, Jesus Lane, Cambridge CB5 8BL",
+      "source": "https://www.geograph.org.uk/photo/168873",
+      "windows": "Robert Edwards’s view of 24 April 2006 gives the east front almost straight on: three tall lancets over an apron of ochre brick, the round light with five foils, the slit in the gable, the cross and the buttresses. A view of 2000 shows the five close lancets of the north side, the corbel table, the capped piers, the vestry and the stair turret. Another view of 2000 gives the belfry windows, five merlons a side, the pipes, the ladder, the clock dial and the later windows over the cloister. The bird’s-eye view of the 19th century is the source for the south side. The Royal Commission lists the lights, transoms and doorways. https://cambridge2000.com/cambridge2000/html/0011/PB292877.html https://cambridge2000.com/cambridge2000/html/0009/P9172544.html https://www.geograph.org.uk/photo/1057669 https://commons.wikimedia.org/wiki/File:Cambridge._Jesus_College,_Bird's_Eye_View_(3611517396).jpg https://www.british-history.ac.uk/rchme/cambs/pp81-98"
+    }
+  ],
+  "issues": [
+    "The mapped outline makes the south transept 13.2 m wide. The laser survey, the plan of 1897 and the Royal Commission give 9 m. The model builds 9.2 m and leaves a kerbed bed in the remaining 4 m. The bed and its plants are estimates.",
+    "No recent photograph of the south side was found. Its window sizes, the buttresses and the blocked arches follow the bird’s-eye view and the written survey and are estimates.",
+    "Heights come from the public laser survey, window levels from photographs scaled to it. The top of the cross, the merlons and the weathercock are estimates.",
+    "The clock dial under the west belfry window is shown in 2000. Whether it is still there and the time on it are not verified.",
+    "The creases of the old roofs on the tower are recorded by the Royal Commission. Their exact slopes are estimates."
+  ]
+}

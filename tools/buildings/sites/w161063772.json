@@ -1,0 +1,11 @@
+{
+  "frontages": [
+    {
+      "name": "Library Court Garages, Jesus College",
+      "address": "Jesus College, Jesus Lane, Cambridge CB5 8BL",
+      "source": "https://www.openstreetmap.org/way/161063772",
+      "windows": "No photograph was found. The map gives the outline with its rounded corner and calls it garages. The public laser survey gives a flat roof at 3 m."
+    }
+  ],
+  "issues": ["Brick, coping and three plank doors on the north side are estimates."]
+}

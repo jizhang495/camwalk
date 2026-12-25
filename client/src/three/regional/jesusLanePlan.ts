@@ -91,6 +91,9 @@ export const churchShrubs = { from: 9.4, gap: 0.97, count: 26, z: -3.25, sway: 0
 
 /** Low garden wall of All Saints Flats, along the middle of the street front. */
 export const flatsGarden = { from: -8.65, to: 8.75, out: 5.35 }
+/** Tall hedge before the Round Church Vicarage next door, along the middle of its front. */
+export const vicarageHedge = { from: -4.6, to: 5.1, out: 4.9, deep: 0.9, high: 2.3 }
+export const vicarageFront = (points: Vec2[]): [Vec2, Vec2] => [points[2], points[3]]
 
 /** Westcott House. X runs west along Jesus Lane, with the court at −Z. */
 export const westcottEdge = (points: Vec2[]): [Vec2, Vec2] => [points[10], points[11]]
@@ -129,6 +132,12 @@ function flatsSolids(): Solid[] {
   ]
 }
 
+function hedgeSolids(): Solid[] {
+  const at = frameOf(...vicarageFront(corners('w100328263'))),
+    { from, to, out, deep, high } = vicarageHedge
+  return solidLine('vicarage-hedge', [at(from, out), at(to, out)], deep, high)
+}
+
 function terraces(): Solid[] {
   const gate = (a: Vec2, b: Vec2) => {
     const { wide, back, high } = passageGate
@@ -162,6 +171,7 @@ export const jesusLaneSolids: Solid[] = [
     ...signals.map(([s, side], i) => solidPost('signal-' + i, signalPost(s, side), 0.17, 3.5)),
     ...churchSolids(),
     ...flatsSolids(),
+    ...hedgeSolids(),
     ...westcottSolids(),
   ].map((s) => ({ ...s, id: 'jesus-lane-' + s.id })),
 ]

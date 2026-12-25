@@ -13,6 +13,8 @@ import {
   churchPoint,
   churchReturn,
   collegeLine,
+  courtFeet,
+  courtLine,
   gateCentre,
   gateLine,
   gateOpening,
@@ -43,10 +45,13 @@ const iron = 'metal:#1f2021',
 const flags = 'pavement:#cbc5b9',
   gravel = 'aggregate:#b69c78'
 const leaf = ['#bcd592', '#d3e3a2', '#a6c181', '#dfe8ac', '#c2d48e']
-const walls: Record<'sooty' | 'red' | 'brown' | 'gault', string> = {
+const walls: Record<'sooty' | 'red' | 'brown' | 'plain' | 'patched' | 'gault', string> = {
   sooty: 'brick:#8f9791',
   red: 'brick:#a9aca3',
   brown: 'stock:#b3a084',
+  // Pale stock brick of the 20th century below Library Court.
+  plain: 'stock:#c4cdd2',
+  patched: 'stock:#777f8a',
   gault: 'stock:#e4d8b8',
 }
 
@@ -188,10 +193,22 @@ function gates(k: Kit) {
   k.ball(0, y + 1.24, 0, 0.03, 0.07, 0.03, gilt)
 }
 
+/** Upright bars with spikes between two flat rails. */
+function rails(k: Kit, w: number, low: number, high: number) {
+  for (const y of [low + 0.1, high - 0.2]) k.box(0, y, 0, w, 0.05, 0.025, iron)
+  const n = Math.round(w / 0.13)
+  for (let i = 0; i < n; i++) {
+    const x = ((i + 0.5) / n - 0.5) * w
+    k.box(x, (low + high) / 2, 0, 0.02, high - low, 0.02, iron)
+    k.cyl(x, high + 0.06, 0, 0.002, 0.024, 0.13, iron, 4)
+  }
+}
+
 const parts: Partial<Record<WallKind, (k: Kit, wall: LaneWall, start: number) => void>> = {
   sooty: masonry,
   red: masonry,
   brown: masonry,
+  plain: masonry,
   gault: masonry,
   // Weathered planks under a flat brick arch, beside No. 32.
   door(k, { width: w, height: h }) {
@@ -210,6 +227,40 @@ const parts: Partial<Record<WallKind, (k: Kit, wall: LaneWall, start: number) =>
       k.box(s * (w / 2 + 0.14), wallTop / 2, 0, 0.29, wallTop + 0.02, 0.37, 'brick:#c2afa0')
       for (const y of [0.5, 1.72]) k.box(s * (w / 2 + 0.11), y, 0, 0.24, 0.24, 0.385, stone)
     }
+  },
+  // Older bricks, dark below and pale above.
+  patched(k, wall, start) {
+    masonry(k, wall, start)
+    k.box(0, wall.height * 0.72, 0, wall.width, wall.height * 0.38, 0.344, 'stock:#d3d2c2')
+  },
+  // Brick piers with long and short stones, a moulded cap and a ball on a neck.
+  courtPier(k, { height: h }) {
+    k.box(0, h / 2 - 0.2, 0, 1.02, h + 0.2, 1.02, walls.brown)
+    k.box(0, 0.12, 0, 1.2, 0.5, 1.2, cap)
+    for (let i = 0; i < 9; i++) {
+      const l = i % 2 ? 0.24 : 0.38
+      for (const x of both)
+        for (const z of both)
+          k.box(x * (0.525 - l / 2), 0.53 + i * 0.33, z * (0.525 - l / 2), l, 0.31, l, i % 2 ? stone : cap)
+    }
+    k.box(0, h + 0.03, 0, 1.24, 0.14, 1.24, cap)
+    k.box(0, h + 0.16, 0, 1.36, 0.12, 1.36, cap)
+    k.at(0, h, 0, Math.PI / 4, () => k.cyl(0, 0.37, 0, 0.26, 0.86, 0.3, cap, 4))
+    k.cyl(0, h + 0.66, 0, 0.13, 0.27, 0.28, cap, 16)
+    k.cyl(0, h + 0.81, 0, 0.2, 0.2, 0.05, cap, 16)
+    globe(k, h + 1.1, 0.29)
+  },
+  /** Low wall with an iron railing. */
+  courtRail(k, { width: w, height: h }) {
+    const low = 0.95
+    k.box(0, low / 2 - 0.17, 0, w, low + 0.24, 0.33, walls.red)
+    k.box(0, low, 0, w, 0.1, 0.42, cap)
+    rails(k, w, low + 0.05, h)
+  },
+  courtLeaf(k, { width: w, height: h }) {
+    rails(k, w, 0.06, h)
+    k.box(0, 1.05, 0, w, 0.06, 0.03, iron)
+    for (const s of both) k.box(s * (w / 2 - 0.03), h / 2 + 0.05, 0, 0.06, h, 0.06, iron)
   },
   gatePier: (k) => gatePier(k),
   drivePier(k, { height: h }) {
@@ -468,6 +519,29 @@ export function collegeWalls(k: Kit) {
         )
       }
     crossing(k)
+  })
+}
+
+/** Wall and gate along the lane below Library Court. */
+export function courtWalls(k: Kit) {
+  if (k.scope === 'building') return
+  terrain(k, () => {
+    draw(k, 'court')
+    pave(k, 'w53142667', -1, courtFeet)
+    // Creeper hangs over the coping from the garden.
+    const line = axis(courtLine[1], courtLine[2])
+    for (let i = 0; i < 40; i++) {
+      const t = -6 + 1.2 * i + 0.4 * Math.sin(i * 3)
+      if (i % 9 === 7) continue
+      greenery(
+        k,
+        line.at(t, -0.06),
+        2.2 + 0.25 * Math.sin(i * 1.7),
+        3 + 0.12 * Math.sin(i * 2.3),
+        0.42,
+        300 + i
+      )
+    }
   })
 }
 

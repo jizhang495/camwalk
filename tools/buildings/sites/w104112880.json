@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "House on Manor Street behind 47 Jesus Lane",
+      "source": "https://www.geograph.org.uk/photo/3821507",
+      "windows": "Views of 2013 and 2017 show three storeys, a square bay with a lead roof, a door with steps along the wall and lighter brick in the upper storey. https://www.geograph.org.uk/photo/5377250"
+    }
+  ],
+  "issues": [
+    "No source gives an address for this door, so the model names it after its neighbour.",
+    "The east and south sides are not photographed. Their openings are an estimate."
+  ],
+  "lastVerified": "2026-12-25"
+}
