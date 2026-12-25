@@ -3,6 +3,8 @@ import type { Kit } from '../kit'
 import { coat, dim, face, flat, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
 import {
   capOver,
+  flaredHead,
+  headOf,
   hipOver,
   onFacet,
   paintDoor,
@@ -151,12 +153,15 @@ function segmentHead(k: Kit, x: number, w: number, top: number, deep: number, br
 }
 /** Head over an opening from L to R with its foot at Y. */
 function head(k: Kit, plan: HomePlan, o: Hole, wall: Coat, door = false) {
-  const { lintel, arch = 'flat', motif, keys } = plan.options
+  const { motif, keys } = plan.options
+  const { lintel, arch = 'flat' } = headOf(plan.options, o)
   const { x, w, top: y, deep } = o
   // Right under the eaves the lower part of it shows, or nothing.
   const high = Math.min(arch === 'gauged' ? 0.24 : 0.225, o.room ?? 1)
   if (!lintel || high < 0.03 || (arch === 'segment' && high < 0.2)) return
   const paint = coat(lintel)
+  if (arch === 'flared' || arch === 'scalloped')
+    return flaredHead(k, o, paint, arch === 'scalloped' && !door, keys)
   if (arch === 'segment') segmentHead(k, x, w, y, deep, paint, wall)
   else if (arch === 'gauged') {
     // Flat arch of bricks on end between two splayed sides.
@@ -286,9 +291,11 @@ export function terraceOpening(k: Kit, plan: HomePlan, o: Hole, paint: (y: numbe
       flush(k, x, low, w, h, -deep, lights, glazing !== 'plain', frame, n)
     else {
       // Two sashes under one head stand on either side of a stone pier.
-      const each = (w - (lights - 1) * 0.12) / lights
+      const pane = (w - (lights - 1) * 0.12) / lights
+      const middle = options.wideMiddle && lights === 3
       for (let i = 0; i < lights; i++) {
-        const at = x + (i - (lights - 1) / 2) * (each + 0.12)
+        const each = middle ? pane * (i === 1 ? 1.8 : 0.6) : pane
+        const at = x + (i - (lights - 1) / 2) * (middle ? pane * 1.2 + 0.12 : pane + 0.12)
         if (o.plain) plainSash(k, at, low, each, h, -deep, frame, n + i)
         else sash(k, at, low, each, h, -deep, each < 0.6 ? [1, 1] : panesOf(plan), frame, n + i)
         // As deep as the wall, or daylight shows past it from the side.
@@ -307,13 +314,21 @@ export function terraceOpening(k: Kit, plan: HomePlan, o: Hole, paint: (y: numbe
   if ((o.kind !== 'door' && o.kind !== 'round') || (o.style ?? options.doorStyle) === 'garage') return false
   doorLeaf(k, plan, o, o.colour ?? options.paint ?? paints[seed % paints.length])
   if (o.kind === 'round') {
-    const ring = coat(options.lintel ?? options.wall ?? 'gault'),
+    const ring = coat(options.ring ?? options.lintel ?? options.wall ?? 'gault'),
       r = w / 2
     spandrels(k, x, top - r, r, wall)
     voussoirs(k, x, top - r, r, deep, ring, wall)
     if (options.keystone) k.box(x, top + 0.13, 0.03, 0.17, 0.34, 0.09, ring.tint)
-  } else if (front) head(k, plan, o, wall, true)
-  k.box(x, low - 0.08, 0.04 - deep / 2, w + 0.1, 0.16, deep + 0.26, stoneStep)
+  } else if (front) head(k, plan, o, wall, !(o.style === 'plank' && options.storePaint))
+  k.box(
+    x,
+    low - 0.08,
+    0.04 - deep / 2,
+    w + 0.1,
+    0.16,
+    deep + 0.26,
+    o.style ? stoneStep : (options.stepColour ?? stoneStep)
+  )
   return true
 }
 
@@ -414,7 +429,9 @@ export function terraceBay(
   const top = bands.at(-1)![1] + cap
   const pier = bay.pier ?? (bay.brick ? 0.17 : 0.13),
     deep = 0.07
-  for (let i = 1; i < 4; i++)
+  for (let i = 1; i < 4; i++) {
+    // Nothing shows between two bays with one front.
+    if (bay.flush && i !== 2 && bay.square === (i > 2 ? 1 : 0)) continue
     onFacet(k, line[i - 1], line[i], (l) => {
       let y = ground - 0.25
       if (l < 0.3) return panel(k, 0, l, y, top, 0, base)
@@ -459,6 +476,7 @@ export function terraceBay(
       panel(k, 0, l, y, top, 0, work, 0, light)
       if (bay.brick && !under) panel(k, 0, l, y - 0.01, y + 0.045, 0.012, flat(stone))
     })
+  }
   if (under) return true
   if (bay.top === 'hip') hipOver(k, plan, bay, line, top)
   else if (bay.top === 'battlement' || (bay.top === 'parapet' && bay.roundels))
@@ -532,7 +550,7 @@ export function terraceStack(
       const n = seed + i * 7
       if (n % 9 === 4) continue
       const high = 0.32 + (n % 4) * 0.05
-      const clay = seed % 4 === 0 ? '#c3a67e' : n % 5 ? '#a5553c' : '#b9926b'
+      const clay = options.potColour ?? (seed % 4 === 0 ? '#c3a67e' : n % 5 ? '#a5553c' : '#b9926b')
       k.cyl(rows > 1 ? (row - 0.5) * 0.46 : 0, top + high / 2, z, 0.095, 0.115, high, clay, 6)
     }
   })

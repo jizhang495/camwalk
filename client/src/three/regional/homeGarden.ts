@@ -3,6 +3,7 @@ import type { Kit } from '../kit'
 import { coat, dim, sheet } from './homeFinish'
 import type { HomePlan, Item } from './homePlan'
 import { paintPiers, paintTiledPath } from './homeVilla'
+import { studies } from './streetStudies'
 
 const paving = {
   block: 'herringbone:#b9a493',
@@ -13,7 +14,7 @@ const paving = {
   tiles: '#6d4034',
 }
 const surfaces = ['concrete', 'gravel', 'block', 'tarmac', 'concrete'] as const
-const leaves = ['grass:#5c7a3f', 'grass:#4c6a38', 'grass:#6a7f45', 'grass:#52703f']
+const leaves = ['foliage:#6f8c4b', 'foliage:#5f7d42', 'foliage:#7a8f50', 'foliage:#658449']
 const timber = ['#8b775f', '#80725f', '#968269', '#7a746a']
 const shrubs = ['#a9b36a', '#c79b5f', '#8fa45c', '#b8824f', '#b3ae66']
 type Corner = [number, number, number]
@@ -41,10 +42,12 @@ function shades(tone: string) {
 export function paintGarden(k: Kit, plan: HomePlan) {
   const { garden, options, seed } = plan
   if (!garden) return
-  // The flags of the public footway run on to the wall, just below their back edge.
+  // The flags or the tarmac of the public footway run on to the wall, just below its back edge.
   const forecourt = options.garden === 'paved'
   const finish = forecourt
-    ? 'pavement:#cbc5b9'
+    ? studies.get(plan.way.id)?.tarmac
+      ? 'asphalt:#aaa6a0'
+      : 'pavement:#cbc5b9'
     : paving[options.paving ?? surfaces[(seed >>> 3) % surfaces.length]]
   for (const ring of garden.paving)
     k.convexGround(
@@ -63,7 +66,7 @@ export function paintItem(k: Kit, plan: HomePlan, { kind, a, b, thick, height, c
   k.at((a[0] + b[0]) / 2, 0, -(a[1] + b[1]) / 2, yaw, () => {
     const paint = plan.options
     if (kind === 'hedge') {
-      const leaf = leaves[seed % leaves.length]
+      const leaf = paint.leaves ? 'foliage:' + paint.leaves : leaves[seed % leaves.length]
       // Clipped sides with a slightly softer top.
       k.box(0, (height - 0.1) / 2, 0, long, height - 0.02, thick, leaf)
       k.box(0, height - 0.06, 0, long - 0.1, 0.12, thick - 0.12, leaf)
@@ -92,7 +95,7 @@ export function paintItem(k: Kit, plan: HomePlan, { kind, a, b, thick, height, c
       const brick = coat(paint.gardenWall ?? 'gault').tint
       k.box(0, low / 2 - 0.03, 0.11, long, low + 0.04, 0.22, brick)
       k.box(0, low, 0.105, long, 0.06, 0.25, '#b8b0a2')
-      const leaf = leaves[(seed >> 1) % leaves.length]
+      const leaf = paint.leaves ? 'foliage:' + paint.leaves : leaves[(seed >> 1) % leaves.length]
       k.box(0, (height - 0.08) / 2, -0.05, long - 0.04, height - 0.08, 0.36, leaf)
       k.box(0, height - 0.06, -0.05, long - 0.16, 0.12, 0.25, leaf)
       return
@@ -169,13 +172,15 @@ export function paintItem(k: Kit, plan: HomePlan, { kind, a, b, thick, height, c
     if (kind === 'rail') {
       const iron = 'metal:#30363a'
       const count = Math.max(2, Math.round(long / 0.14))
-      k.box(0, 0.2, 0, long, 0.42, thick, paint.gardenWall ? coat(paint.gardenWall).tint : 'stock:#dcc9a2')
-      for (const y of [0.48, height - 0.04]) k.box(0, y, 0, long, 0.035, 0.035, iron)
+      const foot = paint.railFoot ?? 0.41
+      const brick = paint.gardenWall ? coat(paint.gardenWall).tint : 'stock:#dcc9a2'
+      k.box(0, foot / 2 - 0.005, 0, long, foot + 0.01, thick, brick)
+      for (const y of [foot + 0.07, height - 0.04]) k.box(0, y, 0, long, 0.035, 0.035, iron)
       // Both faces of each upright. The edges are too thin to see.
       for (let i = 0; i <= count; i++) {
         const x = (i / count - 0.5) * (long - 0.03)
         for (const turn of [0, Math.PI])
-          k.at(x, 0, 0, turn, () => sheet(k, -0.009, 0.009, 0.42, height, 0.007, iron))
+          k.at(x, 0, 0, turn, () => sheet(k, -0.009, 0.009, foot + 0.01, height, 0.007, iron))
       }
       return
     }

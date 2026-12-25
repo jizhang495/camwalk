@@ -149,6 +149,12 @@ test('The panes of a bay end behind its corner posts', () => {
 test('A room in the loft is closed beside a hip', () => {
   shut('baySemi', { roof: 'hip', loft: ['box'] })
 })
+test('Half a gable and half a bay from each side of a party wall make a whole one', () => {
+  const bay = { shape: 'canted', storeys: 2, wide: 3, out: 0.6, top: 'flat', splay: 'door' } as const
+  for (const timber of [undefined, '#4a3b30'] as const)
+    shut('baySemi', { porch: 'none', bay, gables: [{ shared: true, wide: 5.4, out: 0.6, timber }] })
+  shut('stoneBayRow', { porch: 'none', bay: { ...bay, storeys: 1, top: 'hip' } }, plain, 0.02)
+})
 test('Tall rooms behind a home are closed up to the main roof', () => {
   for (const wing of [
     [5, 7, 'shed'],

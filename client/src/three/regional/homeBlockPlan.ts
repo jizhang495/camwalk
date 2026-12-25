@@ -1387,14 +1387,22 @@ class Blocks {
     return this.byId.keys()
   }
   /** Blocks a walker can reach which may have a piece in this part of the map. */
-  near({ west, east, north, south }: Area) {
-    const result: BlockPlan[] = []
-    for (const entry of this.byId.values()) {
-      const { box, site } = entry
-      if (box.west > east || box.east < west || box.north > south || box.south < north || isFar(site)) continue
-      result.push(this.plan(entry))
+  near(place: Area) {
+    return this.within(place).map((entry) => this.plan(entry))
+  }
+  /** Plans them one by one. */
+  *prepare(place: Area): Generator<void, void> {
+    for (const entry of this.within(place)) {
+      if (entry.plan) continue
+      this.plan(entry)
+      yield
     }
-    return result
+  }
+  private within({ west, east, north, south }: Area) {
+    return [...this.byId.values()].filter(
+      ({ box, site }) =>
+        box.west <= east && box.east >= west && box.north <= south && box.south >= north && !isFar(site)
+    )
   }
   /** Blocks which may have parking below them or a passage. */
   gaps() {
@@ -1408,13 +1416,22 @@ class Blocks {
 }
 export const blockPlans = new Blocks()
 const pieces = new Map<BlockPlan, Solid[]>()
+function piecesOf(plan: BlockPlan) {
+  let own = pieces.get(plan)
+  if (!own) pieces.set(plan, (own = blockSolids(plan)))
+  return own
+}
 /** Posts, bays, stores and fences of the blocks near a place, within reach of a walker. */
-export const blockPieces = (box: Area) =>
-  blockPlans.near(box).flatMap((plan) => {
-    let own = pieces.get(plan)
-    if (!own) pieces.set(plan, (own = blockSolids(plan)))
-    return own
-  })
+export const blockPieces = (box: Area) => blockPlans.near(box).flatMap(piecesOf)
+/** Finds them in small steps, so that the next question about this place is a quick one. */
+export function* prepareBlocks(box: Area) {
+  yield* blockPlans.prepare(box)
+  for (const plan of blockPlans.near(box)) {
+    if (pieces.has(plan)) continue
+    piecesOf(plan)
+    yield
+  }
+}
 /** Those of every block. This plans them all. */
 export const blockEdges = () =>
   blockPieces({ west: -Infinity, east: Infinity, north: -Infinity, south: Infinity })

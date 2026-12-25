@@ -66,7 +66,7 @@ export type WallPlan = {
   gable?: Window[]
   /** Centre of a door. */
   door?: number
-  /** Bay on an end wall of the main block, centred at `at`. It cannot have a gable. */
+  /** Bay on an end wall or the rear wall of the main block, centred at `at`. It cannot have a gable. */
   bay?: Partial<Bay>
   /** White name board: lettering, centre along the wall, height of its middle, width and ink. */
   board?: [text: string, at: number, y: number, wide: number, ink: Hex]
@@ -105,6 +105,11 @@ export type Bay = {
   paint?: Hex
   /** Piers and heads in brick instead of stone. For the terraces with `thrift`. */
   brick?: Finish
+  /**
+   * `door` is a canted bay with a splay at the door side only. It stands square against the far wall,
+   * where it meets that of the next home in one front and one flat top.
+   */
+  splay?: 'both' | 'door'
   /** A second one at the same distance from the other end. */
   twin?: boolean
   /** Sunk discs in a row on the parapet. */
@@ -224,8 +229,11 @@ export type HomeOptions = Extra & {
   setBack?: number
   /** Square off an outline with a set-back which is not there. */
   fill?: boolean
-  /** Metres which the house runs on past the left and right end of an old outline. */
-  stretch?: [left: number, right: number]
+  /**
+   * Metres which the house runs on past the left and right end of an old outline, then those by which
+   * it stands forward of it and runs on behind it.
+   */
+  stretch?: [left: number, right: number, front?: number, back?: number]
   /**
    * Pieces the outline lacks: left, right, front and back in metres from the front left corner.
    * Where two homes add half of one piece each, `under` is the left and right end of its whole roof.
@@ -249,8 +257,8 @@ export type HomeOptions = Extra & {
   bandAt?: number[]
   /** Leave the courses off the end walls. */
   bandOn?: 'front'
-  /** Height of one course. Two courses of bricks by default. */
-  bandHigh?: number
+  /** Height of the courses, or of each in the order of `bandAt`. Two courses of bricks by default. */
+  bandHigh?: number | number[]
   /** Painted foot of the walls. */
   plinth?: Finish
   /** Course of small brick blocks under the front eaves. */
@@ -261,9 +269,26 @@ export type HomeOptions = Extra & {
   door?: number
   doorStyle?: DoorStyle
   paint?: Hex
+  /** Step or floor below the front door. */
+  stepColour?: Hex
   porch?: Porch
-  /** Foot of a glazed porch. */
+  /** Foot of a glazed porch, and the walls under the roof of one with `porchFoot`. */
   porchBase?: Finish
+  /** Width and depth of a `hood`, `gable`, `lean` or `canopy` porch, or of the opening of `arch`, `recess` or `round`. */
+  porchSize?: [wide: number, out: number]
+  /** Its middle, as for a window. Over the door by default. A canopy may run past a free corner. */
+  porchAt?: number
+  /**
+   * A `lean` or `hood` porch which runs on to the party wall beside the door, so that two doors side by
+   * side have one roof. `porchSize` is then the width of both halves. Name it for both homes.
+   */
+  porchShared?: boolean
+  /** What carries it in place of brackets: two posts, or a wall on the side of the door end, on the far side or on both. */
+  porchFoot?: 'posts' | 'near' | 'far' | 'both'
+  /** Boards in the gable of a `gable` porch. */
+  porchFace?: Finish
+  /** Its brackets, posts and edges. They follow `trim`. */
+  porchPaint?: Hex
   /** Colour of a slab, or the covering of a tiled roof over a door or a bay. */
   hood?: Hex | Cover
   /** Open passage beside the door: centre as for a window, width and shape. Over 2 m it is a parking bay. */
@@ -284,6 +309,14 @@ export type HomeOptions = Extra & {
   sill?: Hex
   /** Heads of the window openings. */
   lintel?: Finish
+  /** Those of the upper windows, where they differ. */
+  upperLintel?: Finish
+  /** Painted band down both sides of the front windows and doors, also in the depth of the wall. */
+  reveals?: Hex
+  /** Ring of a `round` or `arch` door, where it differs from `lintel` or `quoins`. */
+  ring?: Finish
+  /** Stone block at either end of that ring. */
+  imposts?: Hex
   /** The head of the windows over the front door too. Two doors side by side share a flat one. */
   doorLintel?: boolean
   /** A head of its own over the front door, in one line from the bay to the party wall. */
@@ -294,9 +327,15 @@ export type HomeOptions = Extra & {
   camber?: boolean
   /** Block at the top of the ring over a `round` door. */
   keystone?: boolean
+  /** Colour of the store and passage doors in the front wall, which then have a head like the windows. */
+  storePaint?: Hex
+  /** Joints of a wall with every other course set back, from one height to another. */
+  ribs?: [low: number, high: number]
   /** `far` is the end away from the door. */
-  stack?: 'far' | 'door' | 'both' | 'middle' | 'none'
+  stack?: 'far' | 'door' | 'left' | 'right' | 'both' | 'middle' | 'none'
   pots?: number
+  /** All pots in one colour. The ID picks red or buff by default. */
+  potColour?: Hex
   /** From a free end wall to the middle of its stack. */
   stackIn?: number
   /** Length of the stacks, which follows the pots by default. */
@@ -313,6 +352,8 @@ export type HomeOptions = Extra & {
    * pitched roof of its own.
    */
   dormers?: (Window | Dormer)[]
+  /** Boxes in the rear slope, with places from the left as seen from the garden. */
+  rearDormers?: Window[]
   dormerRoof?: 'flat' | 'gable'
   dormerWall?: Finish
   /** Railing in front of every upper window which reaches its floor, 1.85 m high or more. */
@@ -324,6 +365,12 @@ export type HomeOptions = Extra & {
   garden?: Edging
   /** Between two front gardens. A board fence beside walls and railings, otherwise as `garden`. */
   divider?: Exclude<Edging, 'open' | 'none' | 'paved'>
+  /** Its height, where it differs from the usual one. */
+  dividerHigh?: number
+  /** Colour of hedges and privet, for example of copper beech. */
+  leaves?: Hex
+  /** Height of the brick foot under a `rail`, 0.41 m by default. */
+  railFoot?: number
   /**
    * Boundary down each open side, also beside an open front. At a corner it runs to the back of
    * the house, or to its front where the end wall stands at the footway.
