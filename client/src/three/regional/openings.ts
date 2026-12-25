@@ -12,6 +12,7 @@ import { kimberleyRings } from './kimberleyCorners'
 import { hostel, hostelWidth, house, houseWidth, railedRing } from './parkerCollegePlan'
 import { davyRings } from './davyPlan'
 import { corrieRings } from './corriePlan'
+import { hawkesRing } from './hawkesPlan'
 import { linnettCeilings, sturtonRings } from './sturtonHallsPlan'
 import { doors, toMap, type UV } from './rayDolbyDecks'
 import { criminology, criminologyRing, teachingCeilings } from './teachingPlan'
@@ -73,6 +74,9 @@ openRings.set('w408943016', greenhalghRing)
 openRings.set(criminology, criminologyRing)
 // The newer houses and the corner buildings round Catharine Street leave their outlines.
 for (const [id, walls] of catharineRings) openRings.set(id, walls)
+// The door of Hawkes House lies at the end of an open passage inside its outline.
+const [, , , , north, south] = points('w172791751')
+if (north && south) openRings.set('w172791751', hawkesRing(north, south))
 
 /** Upper storeys and door canopies above open ground, as ceilings for the camera. */
 export const overhead: { roof: Vec2[]; low: number; high: number }[] =
