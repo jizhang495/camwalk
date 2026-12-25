@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Second Court Offices, Jesus College",
+      "address": "Jesus College, Jesus Lane, Cambridge CB5 8BL",
+      "source": "https://www.geograph.org.uk/photo/1057657",
+      "windows": "The view of 6 October 2002 gives the yard side with its carriage arch, small lights on the ground floor and taller ones above, the cut corner with glazed doors under a window, and the strip of green copper roof. A second view of the same day shows the corner. https://www.geograph.org.uk/photo/528572 https://www.geograph.org.uk/photo/2617319"
+    }
+  ],
+  "issues": [
+    "The north side and the sides towards Second Court were not found in photographs. Their openings are estimates.",
+    "The laser survey shows a narrower building than the map. The model keeps the outline of the map.",
+    "The model also draws the iron screen of Chapel Court, listed grade II as entry 1139030. Its gate piers follow a photograph. The east end comes from the laser survey and the west end is an estimate. https://historicengland.org.uk/listing/the-list/list-entry/1139030 https://commons.wikimedia.org/wiki/File:Chapel_Court,_Jesus_Cambridge.png"
+  ]
+}

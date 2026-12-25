@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "56 Jesus Lane",
+      "address": "56 Jesus Lane, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/8221969",
+      "windows": "The view of December 2025 shows two windows and the door at the west end, lattice balconies on the first floor and two dormers. https://www.geograph.org.uk/photo/5377257"
+    }
+  ],
+  "issues": [
+    "The number is counted from the lights over the doors of Nos 51, 54, 57 and 58. No photograph shows it on this house.",
+    "Openings were measured in several photographs together, to about 0.1 m. The ridge follows the Environment Agency surface of 2022.",
+    "The stack behind the ridge stands in the height survey and in one distant view. Its shape is an estimate.",
+    "The garden side is not photographed. Its openings are an estimate."
+  ],
+  "lastVerified": "2026-12-25"
+}
