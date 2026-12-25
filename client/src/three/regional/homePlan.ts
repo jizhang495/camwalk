@@ -486,8 +486,8 @@ function nearestPart(b: Feature, street: Feature, { byName }: Roads) {
   return best
 }
 
-const finish = /^(brick|gault|render|dash|tile|board|plank)(:#[0-9a-f]{6})?$/i,
-  covering = /^(plain|concrete|pantile|slate|felt)(:#[0-9a-f]{6})?$/i,
+const finish = /^(brick|gault|render|dash|tile|board|plank|zinc)(:#[0-9a-f]{6})?$/i,
+  covering = /^(plain|concrete|pantile|slate|felt|zinc)(:#[0-9a-f]{6})?$/i,
   hex = /^#[0-9a-f]{6}$/i
 // Street files are written by hand. Name the building in every complaint.
 function check(b: Feature, doors: string, { type, homes: _homes, ...row }: HomeRow, change: HomeChange = {}) {
@@ -515,6 +515,9 @@ function check(b: Feature, doors: string, { type, homes: _homes, ...row }: HomeR
     for (const key of ['crest', 'trim', 'gutter', 'pipe', 'paint', 'frame', 'sill'] as const)
       look(o[key], hex, key)
     look(o.gardenWall, finish, 'gardenWall')
+    look(o.dormerWall, finish, 'dormerWall')
+    look(o.upstand, hex, 'upstand')
+    for (const patch of o.patches ?? []) look(patch[4], finish, 'patch')
     look(o.cover, covering, 'cover')
     look(o.hood, o.hood?.startsWith('#') ? hex : covering, 'hood')
     for (const bay of [o.bay, o.walls?.left?.bay, o.walls?.right?.bay]) {
@@ -928,6 +931,8 @@ function shares(a: Draft, b: Draft) {
   if (Math.abs(own(a, 'eaves') - own(b, 'eaves')) > 0.02 || Math.abs(own(a, 'ridge') - own(b, 'ridge')) > 0.02)
     return
   if (Math.abs(a.depth - b.depth) > 0.75 || a.options.ridgeAt !== b.options.ridgeAt) return
+  if (a.options.mono !== b.options.mono || /left|right/.test(a.options.mono ?? '')) return
+  if (a.options.knee?.join() !== b.options.knee?.join() || a.options.parapet !== b.options.parapet) return
   if (a.options.rearEaves !== b.options.rearEaves || a.options.crown !== b.options.crown) return
   if (a.frame.dx * b.frame.dx + a.frame.dz * b.frame.dz < 0.9975) return
   if (Math.abs(toLocal(a.frame, [b.frame.x, b.frame.z])[1]) > 0.38) return
@@ -1009,7 +1014,28 @@ function roofs(plans: Draft[]) {
     }
     const planes: Plane[] = []
     if (rise < 0.05) planes.push([0, 0, eaves])
-    else if (options.ridges === 'along') {
+    else if (options.mono) {
+      const high = options.mono
+      const over = rise / (/left|right/.test(high) ? east - west : depth)
+      if (high === 'rear') planes.push([0, over, eaves - over * v0])
+      else if (high === 'front') planes.push([0, -over, ridge + over * v0])
+      else if (high === 'right') planes.push([over, 0, eaves - over * west])
+      else planes.push([-over, 0, eaves + over * east])
+    } else if (options.knee && options.ridges !== 'across' && options.ridges !== 'each') {
+      // The steep slopes come first, for everything which starts at the eaves.
+      const [up, within] = options.knee
+      const steep = up / within,
+        slack = (rise - up) / (depth / 2 - within)
+      planes.push([0, steep, eaves - steep * v0], [0, -steep, eaves + steep * (v0 + depth)])
+      planes.push(
+        [0, slack, eaves + up - slack * (v0 + within)],
+        [0, -slack, eaves + up + slack * (v0 + depth - within)]
+      )
+      const free = [!first.joined[0], !last.joined[1]]
+      for (const [i, end] of [roof(first, 0), roof(last, 1)].entries())
+        if (free[i] && end !== 'gable')
+          planes.push(hip(i, steep, eaves), hip(i, slack, eaves + up - slack * within))
+    } else if (options.ridges === 'along') {
       const at = options.crown ?? options.ridgeAt ?? depth / 2
       const low = options.rearEaves ?? eaves
       const front = rise / at,

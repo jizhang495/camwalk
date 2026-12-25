@@ -1,7 +1,16 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { coat, dim, face, flat, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
-import { bayRing, cheeks, porchBox, porchCheeks, porchSides, type HomePlan, type PlacedBay } from './homePlan'
+import {
+  bayRing,
+  cheeks,
+  clip,
+  porchBox,
+  porchCheeks,
+  porchSides,
+  type HomePlan,
+  type PlacedBay,
+} from './homePlan'
 import { alongEdge, bayRoof, gablet, tiles } from './homeRoof'
 import type { DoorStyle } from './homeTypes'
 
@@ -84,7 +93,36 @@ export function paintWall(
     [w, flatTop, 0],
   ]
   for (const [x, y] of tops.slice().reverse()) if (y > flatTop + 0.004) ring.push([x, y, 0])
-  if (ring.length > 2)
+  if (ring.length > 2 && holes.some((h) => h.top > flatTop + 1e-4)) {
+    // Cut it round the windows which stand in it.
+    const levels = [flatTop, ...holes.flatMap((h) => [h.low, h.top]), Math.max(...tops.map((t) => t[1]))]
+      .filter((y) => y >= flatTop)
+      .sort((a, b) => a - b)
+    const outline = ring.map(([x, y]): Vec2 => [x, y])
+    const c = paint(flatTop + 0.1)
+    for (let i = 1; i < levels.length; i++) {
+      const [low, high] = [levels[i - 1], levels[i]]
+      if (high - low < 1e-4) continue
+      const inBand = clip(clip(outline, [0, 1, -low]), [0, -1, high])
+      let from = 0
+      const part = (to: number) => {
+        const piece = to - from > 1e-4 ? clip(clip(inBand, [1, 0, -from]), [-1, 0, to]) : []
+        if (piece.length)
+          face(
+            k,
+            piece.map(([x, y]): Point => [x, y, 0]),
+            c,
+            piece.map(([x, y]): Vec2 => [x + phase, y])
+          )
+      }
+      for (const h of sorted) {
+        if (h.low >= high - 1e-4 || h.top <= low + 1e-4) continue
+        part(h.x - h.w / 2)
+        from = h.x + h.w / 2
+      }
+      part(w)
+    }
+  } else if (ring.length > 2)
     face(
       k,
       ring,

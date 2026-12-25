@@ -1,12 +1,14 @@
+import { estateTypes } from './homeEstateTypes'
+
 // Suburban homes as plain data. Navigation reads this file too, so keep it
 // free of rendering code. Left and right are seen from the street, facing the
 // house. Heights are metres above the ground at the house and colours are the
 // colour seen in flat daylight. The painter allows for the material scan.
 
 type Hex = `#${string}`
-/** `board` is smooth painted boarding and `plank` rough upright boards with open joints. */
-type Walling = 'brick' | 'gault' | 'render' | 'dash' | 'tile' | 'board' | 'plank'
-type Roofing = 'plain' | 'concrete' | 'pantile' | 'slate' | 'felt'
+/** `board` is smooth painted boarding, `plank` rough upright boards with open joints and `zinc` metal with seams. */
+type Walling = 'brick' | 'gault' | 'render' | 'dash' | 'tile' | 'board' | 'plank' | 'zinc'
+type Roofing = 'plain' | 'concrete' | 'pantile' | 'slate' | 'felt' | 'zinc'
 /** A wall finish with an optional colour: `dash:#b9a98c`. */
 export type Finish = Walling | `${Walling}:${Hex}`
 /** A roof covering with an optional colour: `plain:#69554d`. */
@@ -55,6 +57,8 @@ export type Face = 'front' | 'left' | 'right' | 'rear'
 export type WallPlan = {
   lower?: Window[]
   upper?: Window[]
+  /** Windows in the gable, above the eaves. Their heads follow the slope unless they are named. */
+  gable?: Window[]
   /** Centre of a door. */
   door?: number
   /** Bay on an end wall of the main block, centred at `at`. It cannot have a gable. */
@@ -161,6 +165,14 @@ export type HomeOptions = {
   /** Flat top over a deep plan. The slopes run in this far from every side. */
   crown?: number
   rearEaves?: number
+  /** Mansard: height of the steep lower slope over the eaves, and how far in from the wall it ends. */
+  knee?: [up: number, within: number]
+  /** One slope, highest at this side. A `left` or `right` one has each home under its own roof. */
+  mono?: 'front' | 'rear' | 'left' | 'right'
+  /** Height of the wall above a flat roof. Its coping takes the colour of `trim`. */
+  parapet?: number
+  /** Party and end walls raised above the tiles, with a coping in this colour. */
+  upstand?: Hex
   cover?: Cover
   /** Hip and ridge tiles. */
   crest?: Hex
@@ -232,6 +244,8 @@ export type HomeOptions = {
   bay?: Bay
   lower?: Window[]
   upperWindows?: Window[]
+  /** Windows in a gable over the front, above the eaves. Their heads follow the slope unless they are named. */
+  gableWindows?: Window[]
   /** Doors, windows and bays of the other walls of the main block. */
   walls?: Partial<Record<'left' | 'right' | 'rear', WallPlan>>
   /** Heights of the ground and upper windows. */
@@ -266,6 +280,17 @@ export type HomeOptions = {
   stackBand?: Finish
   /** `lights` are two roof lights near the ends of the front slope. */
   loft?: ('box' | 'light' | 'lights' | 'solar' | 'dormer')[]
+  /**
+   * Dormers in the front slope, given like the windows below: `head` is the top of the glass, in a
+   * mansard by default just below the bend.
+   */
+  dormers?: Window[]
+  dormerRoof?: 'flat' | 'gable'
+  dormerWall?: Finish
+  /** Railing in front of every upper window which reaches its floor, 1.85 m high or more. */
+  juliet?: 'glass' | 'bars' | Hex | `glass:${Hex}`
+  /** Panels on the front wall: centre as for a window, width, bottom, top and finish. Windows stay open. */
+  patches?: [at: number, wide: number, low: number, high: number, finish: Finish][]
   /** Centres of the roof lights from the left of the front, where `loft` has other places or numbers. */
   roofLights?: number[]
   garden?: Edging
@@ -889,6 +914,9 @@ export const homeTypes = {
     garden: 'fence',
     pots: 2,
   },
+
+  // Since about 1980, with mansards, dormers, metal roofs and parapets.
+  ...estateTypes,
 
   // Small buildings in gardens and yards.
   garage: {

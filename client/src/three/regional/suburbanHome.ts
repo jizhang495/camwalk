@@ -15,6 +15,7 @@ import {
   type Hole,
 } from './homeFronts'
 import { paintGarden } from './homeGarden'
+import { paintModern, raised } from './homeModern'
 import {
   carportPosts,
   covered,
@@ -77,12 +78,20 @@ export function windowHead({ options, eaves }: HomePlan, floor: number) {
   const first = heads?.[1] ?? Math.min(eaves - under - Math.max(0, floors - 2) * storey, 5.75)
   return first + (floor - 1) * storey
 }
+/** Height of the roof over a point of a wall. */
+export function roofOver(tops: Vec2[], x: number) {
+  for (let i = 1; i < tops.length; i++) {
+    const [[a, y], [b, h]] = [tops[i - 1], tops[i]]
+    if (x <= b + 1e-6) return y + (Math.max(0, x - a) / (b - a || 1)) * (h - y)
+  }
+  return tops.at(-1)![1]
+}
 /** Openings of one wall, clear of its neighbours, wings and corners. */
 export function openings(plan: HomePlan, block: Block, edge: Edge, inStreet = true): Hole[] {
   const { options, seed, wide, side, eaves, far } = plan
   const w = lengthOf(edge)
   if (joinedEdge(edge) || w < 0.8) return []
-  const tops = wallTop(block.planes, edge)
+  const tops = raised(plan, block, wallTop(block.planes, edge))
   const roofAt = Math.min(...tops.map((t) => t[1]))
   const { floors = 2, tall: [low, high] = [1.35, 1.2], glazing } = options
   const result: Hole[] = []
@@ -113,6 +122,15 @@ export function openings(plan: HomePlan, block: Block, edge: Edge, inStreet = tr
     )
       return
     result.push(hole)
+  }
+  // A window in the gable stops below the slope over its two sides.
+  const inGable = (x: number, wd: number, n: number, head?: number, h = 1.3) => {
+    const roof = Math.min(...[x - wd / 2, x + wd / 2].map((at) => roofOver(tops, at)))
+    const top = Math.min(head ?? Infinity, roof - 0.3)
+    const hole: Hole = { kind: 'window', x, w: wd, low: Math.max(top - h, 2.4), top, deep: reveal, lights: n }
+    const taken = result.some((r) => Math.abs(r.x - x) < (r.w + wd) / 2 + 0.08 && r.top > hole.low - 0.05)
+    if (top - hole.low > 0.35 && x - wd / 2 > 0.1 && x + wd / 2 < w - 0.1 && !taken && !covered(edge, hole))
+      result.push(hole)
   }
   const heads = (i: number) => (i ? windowHead(plan, i) : ground)
   const u = (x: number) => x - edge.p[0]
@@ -152,6 +170,7 @@ export function openings(plan: HomePlan, block: Block, edge: Edge, inStreet = tr
         if (top < roofAt + 0.3 && !behind(at * w, wd, 2))
           add({ x: at * w, w: wd, low: top - h, top, lights: n })
       }
+    for (const [at, wd, n = 1, head, h] of about.gable ?? []) inGable(at * w, wd, n, head, h)
     return result
   }
   if (block === plan.main && edge.face === 'front') {
@@ -219,6 +238,7 @@ export function openings(plan: HomePlan, block: Block, edge: Edge, inStreet = tr
         const top = head === undefined ? heads(i) : head + (i - 1) * storey
         between({ x, w: wd, low: top - h, top, lights: n })
       }
+    for (const [at, wd, n = 1, head, h] of options.gableWindows ?? []) inGable(place(at), wd, n, head, h)
     return result
   }
   const own = longest(block, edge.face) === edge ? edge.face : undefined
@@ -412,7 +432,7 @@ function paintBlock(k: Kit, plan: HomePlan, block: Block) {
     const paint = finishOf(plan, block, edge)
     // Keep the bond running on from one house to the next.
     const phase = (a[0] * (b[0] - a[0]) + a[1] * (b[1] - a[1])) / w
-    const tops = wallTop(block.planes, edge)
+    const tops = raised(plan, block, wallTop(block.planes, edge))
     alongEdge(k, edge.p, edge.q, () => {
       if (wing?.glazed) {
         const top = Math.min(...tops.map((t) => t[1]))
@@ -816,6 +836,14 @@ export function paintHome(k: Kit, plan: HomePlan) {
     paintStacks(k, plan)
     if (!far) paintPipes(k, plan)
     paintLoft(k, plan)
+    if (options.dormers || options.upstand || options.juliet || options.patches)
+      paintModern(
+        k,
+        plan,
+        plan.main.edges
+          .filter((edge) => edge.face === 'front')
+          .map((edge) => ({ edge, holes: openings(plan, plan.main, edge, inStreet) }))
+      )
   })
   if (inStreet && plan.garden && !far)
     terrain(k, () => k.at(frame.x, 0, frame.z, yaw, () => paintGarden(k, plan)))

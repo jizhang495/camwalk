@@ -25,6 +25,7 @@ const scans: Record<string, Scan> = {
   board: { name: 'matte', mean: [1, 1, 1], colour: '#e8e6de', scale: 1 },
   // The joints are drawn on the wall.
   plank: { name: 'matte', mean: [1, 1, 1], colour: '#7d6a55', scale: 1 },
+  zinc: { name: 'matte', mean: [1, 1, 1], colour: '#5f666b', scale: 1 },
   // Roofs. The scan has the size of plain tiles.
   plain: { name: 'slate', mean: [0.17, 0.164, 0.144], colour: '#57483d', scale: 1 },
   slate: { name: 'slate', mean: [0.17, 0.164, 0.144], colour: '#737579', scale: 0.56 },

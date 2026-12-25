@@ -51,58 +51,72 @@ export default {
 - **Doors** are seen from the street, facing the house: `L`, `R` or `C` for the end where the front door is. The left house of a pair with its doors side by side in the middle is `R` and the right one `L`. With doors at the outer ends it is the other way round.
 - **Several homes in one outline** take several letters, from the left: `'RLRL'`. `at: [5.2, 10.1]` gives their party lines in metres. They are equally wide without it. `each` changes one of them, counted from 0.
 - **Edge** `i` runs from point `i` of the original outline to the next. `[first, last]` spans a stepped front. The kit picks the wall that looks most squarely at the road, so name the edge on corners.
-- **Finishes** are a material with an optional colour as seen in flat daylight, `'dash:#b9a98c'`. Walls are `brick gault render dash tile board plank`, roofs `plain concrete pantile slate felt`.
+- **Finishes** are a material with an optional colour as seen in flat daylight, `'dash:#b9a98c'`. Walls are `brick gault render dash tile board plank zinc`, roofs `plain concrete pantile slate felt zinc`.
 
 ## Types
 
 Eaves and ridge are metres above the ground at the house. Take your own from the survey and use the type for the rest.
 
-| Type | Eaves / ridge | Look |
-| --- | --- | --- |
-| `councilRow` | 5.25 / 8.25 hip | Long pale gault row, square bay under a flat hood |
-| `councilPlain` | 5.4 / 8 hip | The same family rendered, without a bay |
-| `renderedRow` | 5.1 / 8.3 hip | Rendered row, tall canted bays, recessed doors |
-| `hoodedRow` | 5.2 / 8 hip | Brick and dash, low bays each under a small tiled roof |
-| `rowOfFour` | 5.4 / 8 hip | Red brick, tall bays. Give the inner homes `bay: false` |
-| `baySemi`, `gabletSemi` | 5.1 / 7.9 and 8.1 hip | Brick and dash, tall bay, arched porch. The second has a small gable over each bay |
-| `wingPair` | 5.1 / 8.2 hip | Hipped wing coming forward at each outer end, doors in the middle |
-| `tiledSemi` | 5.3 / 8.2 hip | Brick, tile-hung tall bay, gabled porch |
-| `quoinedSemi` | 5.7 / 8.3 hip | Pale gault with red corners, low square bay |
-| `paleSemi`, `tallBaySemi` | 5.4 / 8.2 and 8.3 hip | Render, low or tall bay |
-| `detached` | 5.4 / 8.2 hip | Rendered, low bay, gabled porch |
-| `bungalow`, `lowBungalow` | 2.9 / 5.8 hip, 2.8 / 4.3 gable | Between the wars, 1960s |
-| `postWarSemi` | 5.4 / 7.3 gable | Plain brick, flat canopy |
-| `lowSemi`, `steppedRow` | 5.5 / 7.1, 5.4 / 6.9 gable | 1960s and 1970s, wide plain windows |
-| `estateRow` | 5.4 / 6.9 gable | Mottled buff terrace with a store beside each door |
-| `flats` | 8.4 flat | Three floors |
-| `buffHouse` | 5.2 / 7.6 gable | Buff brick, red bands, brown frames |
-| `infill`, `townHouse`, `newGabled` | 5.6 / 8.3, 6.7 / 9.1, 5.6 / 9.6 gable | Late twentieth century and newer |
-| `flatFront`, `cottage` | 5.6 / 8.4, 5.6 / 7.9 gable | Before 1914, no bay |
-| `gaultBay`, `gaultTallBay` | 5.9 / 7.7 gable | Gault terrace, low or tall hipped bay |
-| `gaultHood` | 5.1 / 7.8 gable | One tiled roof over bay and door |
-| `garage`, `shed` | 2.35 flat, 1.9 / 2.4 | Buildings in gardens and yards |
+| Type                               | Eaves / ridge                         | Look                                                                                                 |
+| ---------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `councilRow`                       | 5.25 / 8.25 hip                       | Long pale gault row, square bay under a flat hood                                                    |
+| `councilPlain`                     | 5.4 / 8 hip                           | The same family rendered, without a bay                                                              |
+| `renderedRow`                      | 5.1 / 8.3 hip                         | Rendered row, tall canted bays, recessed doors                                                       |
+| `hoodedRow`                        | 5.2 / 8 hip                           | Brick and dash, low bays each under a small tiled roof                                               |
+| `rowOfFour`                        | 5.4 / 8 hip                           | Red brick, tall bays. Give the inner homes `bay: false`                                              |
+| `baySemi`, `gabletSemi`            | 5.1 / 7.9 and 8.1 hip                 | Brick and dash, tall bay, arched porch. The second has a small gable over each bay                   |
+| `wingPair`                         | 5.1 / 8.2 hip                         | Hipped wing coming forward at each outer end, doors in the middle                                    |
+| `tiledSemi`                        | 5.3 / 8.2 hip                         | Brick, tile-hung tall bay, gabled porch                                                              |
+| `quoinedSemi`                      | 5.7 / 8.3 hip                         | Pale gault with red corners, low square bay                                                          |
+| `paleSemi`, `tallBaySemi`          | 5.4 / 8.2 and 8.3 hip                 | Render, low or tall bay                                                                              |
+| `detached`                         | 5.4 / 8.2 hip                         | Rendered, low bay, gabled porch                                                                      |
+| `bungalow`, `lowBungalow`          | 2.9 / 5.8 hip, 2.8 / 4.3 gable        | Between the wars, 1960s                                                                              |
+| `postWarSemi`                      | 5.4 / 7.3 gable                       | Plain brick, flat canopy                                                                             |
+| `lowSemi`, `steppedRow`            | 5.5 / 7.1, 5.4 / 6.9 gable            | 1960s and 1970s, wide plain windows                                                                  |
+| `estateRow`                        | 5.4 / 6.9 gable                       | Mottled buff terrace with a store beside each door                                                   |
+| `flats`                            | 8.4 flat                              | Three floors                                                                                         |
+| `buffHouse`                        | 5.2 / 7.6 gable                       | Buff brick, red bands, brown frames                                                                  |
+| `leanPorch`                        | 5.1 / 7.3 gable                       | Buff or red brick of the 1980s, brown frames, tiled lean-to over the door                            |
+| `garageTown`                       | 7.7 / 9.2 gable                       | Three floors, garage beside the door, wide window above. 1965 to 1990                                |
+| `mansardRow`                       | 5.9 / 9.2 mansard                     | Pale brick terrace of about 2000, steep slates with white dormers over two floors                    |
+| `gardenHip`                        | 5.7 / 8.6 hip                         | The same estates, a canted bay under a metal hip and a rendered stack                                |
+| `flushRow`, `panelRow`             | 5.5 / 8.4 gable                       | About 2015 to 2022, dark frames. The second is red with pale panels and copings over the party walls |
+| `ownGable`                         | 6.5 / 9.9 gables                      | Narrow, each home under its own steep gable                                                          |
+| `slopedRow`, `metalTop`            | 5.5 / 6.7, 5.2 / 6.9 one slope        | Buff brick with railings before tall windows, or a metal upper floor and roof                        |
+| `cubeTown`                         | 8.4 flat                              | Three floors behind a parapet, garage, glass rails                                                   |
+| `infill`, `townHouse`, `newGabled` | 5.6 / 8.3, 6.7 / 9.1, 5.6 / 9.6 gable | Late twentieth century and newer                                                                     |
+| `flatFront`, `cottage`             | 5.6 / 8.4, 5.6 / 7.9 gable            | Before 1914, no bay                                                                                  |
+| `gaultBay`, `gaultTallBay`         | 5.9 / 7.7 gable                       | Gault terrace, low or tall hipped bay                                                                |
+| `gaultHood`                        | 5.1 / 7.8 gable                       | One tiled roof over bay and door                                                                     |
+| `garage`, `shed`                   | 2.35 flat, 1.9 / 2.4                  | Buildings in gardens and yards                                                                       |
 
 ## Options
 
-| Option | What it does |
-| --- | --- |
-| `eaves` `ridge` `levels` | `levels: [eaves, ridge]` are absolute, above the Cam, and replace both. Equal values make a flat roof |
-| `roof` `ridges` `ridgeAt` `rearEaves` `crown` | `gable`, `hip` or `half`, or `[left, right]`. Party ends never hip. The ridge runs `along` the street, `across` the pair or across `each` home |
-| `depth` | From the front to the back of the main roof. It ends where the outline narrows unless you name it |
-| `rear` `side` `front` | Wings on the parts of the outline outside the main roof: a height for a flat roof, `[eaves, ridge, shape]` or an object. `rear: [[1.6, wing], [9, wing]]` are slices behind each other. `false` is open ground |
-| `main` `fill` `setBack` `stretch` | Correct an outline that is wrong: extent of the main roof, a step that is not there, a front that really stands further back, a house that is longer now |
-| `add` | Pieces the map lacks, `{ at: [left, right, front, back], wing }` from the front left corner. In front of the house is negative. `open: 2.4` in a wing leaves a clear way below it |
-| `wall` `upper` `split` `sides` | Ground floor, first floor, the height between them, and the end and rear walls |
-| `quoins` `band` `dentil` `panels` `lintel` `sill` `jambs` `plinth` | Brick and stone dressings |
-| `porch` `hood` `door` `doorStyle` `paint` | Porches are `hood gable lean canopy arch round recess glazed cheeks`. `doorStyle: 'none'` has its way in elsewhere |
-| `bay` | `shape` `canted square bow`, `storeys` 1 or 2, `wide`, `out`, `top`, `apron`, `base`, `lights`, `at`, `twin` |
-| `lower` `upperWindows` | `[at, wide, lights]` with `at` from 0 at the **door end** to 1. Without lights it is a store door, or a garage door from 1.8 m |
-| `walls` | `left`, `right` and `rear`: `lower`, `upper`, `door`, `bay`. Here `at` runs from the left as seen from outside. The kit adds a few plain windows where you name none |
-| `passage` | `[at, wide, 'arch'?]` |
-| `stack` `loft` `roofLights` | Chimneys, then `box light lights solar dormer`. `roofLights: [0.3, 0.7]` places roof lights from the left of the front |
-| `garden` `divider` `flank` `drive` `paving` | Front boundary, the one between two gardens, the one down an open side, and what the car stands on. Most semis and council rows pick garden and drive by ID until you name them |
-| `fences` | Any other boundary around the home, from point to point. It needs a `garden` |
-| `road` `footway` `crossing` `plot` | The street in front where it is not the way of the file. Then metres from the road axis to the front boundary, to the back of a footway beyond a verge, and the depth of a garden at a bend |
+| Option                                                             | What it does                                                                                                                                                                                                   |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `eaves` `ridge` `levels`                                           | `levels: [eaves, ridge]` are absolute, above the Cam, and replace both. Equal values make a flat roof                                                                                                          |
+| `roof` `ridges` `ridgeAt` `rearEaves` `crown`                      | `gable`, `hip` or `half`, or `[left, right]`. Party ends never hip. The ridge runs `along` the street, `across` the pair or across `each` home                                                                 |
+| `knee` `mono`                                                      | `knee: [2.2, 0.75]` makes a mansard: the steep slope rises 2.2 m over 0.75 m, then the usual one runs to the ridge. `mono: 'rear'` is one slope, highest at the rear                                           |
+| `parapet` `upstand`                                                | Height of the wall round a flat roof, coped in `trim`. `upstand` is the colour of the copings of party and end walls standing above the tiles                                                                  |
+| `dormers` `dormerRoof` `dormerWall`                                | `[at, wide, lights, head?, high?]` as for windows, in the front slope                                                                                                                                          |
+| `depth`                                                            | From the front to the back of the main roof. It ends where the outline narrows unless you name it                                                                                                              |
+| `rear` `side` `front`                                              | Wings on the parts of the outline outside the main roof: a height for a flat roof, `[eaves, ridge, shape]` or an object. `rear: [[1.6, wing], [9, wing]]` are slices behind each other. `false` is open ground |
+| `main` `fill` `setBack` `stretch`                                  | Correct an outline that is wrong: extent of the main roof, a step that is not there, a front that really stands further back, a house that is longer now                                                       |
+| `add`                                                              | Pieces the map lacks, `{ at: [left, right, front, back], wing }` from the front left corner. In front of the house is negative. `open: 2.4` in a wing leaves a clear way below it                              |
+| `wall` `upper` `split` `sides`                                     | Ground floor, first floor, the height between them, and the end and rear walls                                                                                                                                 |
+| `quoins` `band` `dentil` `panels` `lintel` `sill` `jambs` `plinth` | Brick and stone dressings                                                                                                                                                                                      |
+| `porch` `hood` `door` `doorStyle` `paint`                          | Porches are `hood gable lean canopy arch round recess glazed cheeks`. `doorStyle: 'none'` has its way in elsewhere                                                                                             |
+| `bay`                                                              | `shape` `canted square bow`, `storeys` 1 or 2, `wide`, `out`, `top`, `apron`, `base`, `lights`, `at`, `twin`                                                                                                   |
+| `lower` `upperWindows`                                             | `[at, wide, lights]` with `at` from 0 at the **door end** to 1. Without lights it is a store door, or a garage door from 1.8 m                                                                                 |
+| `gableWindows`                                                     | The same, above the eaves in a gable over the front                                                                                                                                                            |
+| `juliet`                                                           | `glass`, `bars` or their colour. A railing before each upper window that reaches its floor, so 1.85 m high or more                                                                                             |
+| `patches`                                                          | Panels on the front wall, `[at, wide, low, high, finish]`                                                                                                                                                      |
+| `walls`                                                            | `left`, `right` and `rear`: `lower`, `upper`, `gable`, `door`, `bay`. Here `at` runs from the left as seen from outside. The kit adds a few plain windows where you name none                                  |
+| `passage`                                                          | `[at, wide, 'arch'?]`                                                                                                                                                                                          |
+| `stack` `loft` `roofLights`                                        | Chimneys, then `box light lights solar dormer`. `roofLights: [0.3, 0.7]` places roof lights from the left of the front                                                                                         |
+| `garden` `divider` `flank` `drive` `paving`                        | Front boundary, the one between two gardens, the one down an open side, and what the car stands on. Most semis and council rows pick garden and drive by ID until you name them                                |
+| `fences`                                                           | Any other boundary around the home, from point to point. It needs a `garden`                                                                                                                                   |
+| `road` `footway` `crossing` `plot`                                 | The street in front where it is not the way of the file. Then metres from the road axis to the front boundary, to the back of a footway beyond a verge, and the depth of a garden at a bend                    |
 
 The rest of the study describes the street itself: `footway`, `tarmac`, `verges` with birches, `posts` for telegraph poles and lamps, `parking` and `limes`. See [streetStudies.ts](../../client/src/three/regional/streetStudies.ts).
 
@@ -110,7 +124,7 @@ The rest of the study describes the street itself: `footway`, `tarmac`, `verges`
 
 Joined homes share one roof when all of this agrees. Otherwise the roof steps at the party wall.
 
-- The same `ridges` (not `each`), `ridgeAt`, `rearEaves` and `crown`
+- The same `ridges` (not `each`), `ridgeAt`, `rearEaves`, `crown`, `knee`, `parapet` and `mono` (`front` or `rear`)
 - Eaves and ridge within 2 cm, and main roofs within 0.75 m in depth
 - Fronts parallel within about 4° and in line within 0.38 m
 - Foundations within 0.5 m
@@ -136,6 +150,7 @@ The page stops with the building ID when the data cannot work. The usual reasons
 
 Common mistakes:
 
+- **`undefined` to remove an option.** It keeps the type’s value. Name another value, such as `dormers: []`.
 - **No `depth` on a pair.** The outlines differ a little and the roof steps.
 - **Left and right read off the map.** Stand in the street and check the render.
 - **A house round the corner without `road`.** It faces the wrong street or has no garden.

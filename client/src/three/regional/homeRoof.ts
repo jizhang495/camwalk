@@ -1,7 +1,7 @@
 import * as T from 'three'
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { coat, colourOf, face, flat, panel, shaded, type Coat, type Point } from './homeFinish'
+import { coat, colourOf, dim, face, flat, panel, shaded, type Coat, type Point } from './homeFinish'
 import {
   area,
   bayRing,
@@ -63,6 +63,7 @@ export function overhangs(plan: HomePlan, block: Block): Vec2[] {
         ? [s / 2 + 0.002, e / 2 + 0.002]
         : [Math.max(0.02, s / 2), Math.max(0.02, e / 2)]
     }
+    if (!wing && plan.options.parapet) return even(-0.01)
     // Only a part as high as this one takes the place of its eaves.
     const eaves = block.wing?.eaves ?? plan.eaves
     if (wing && edge.covers.some((c) => !c.joined && c.to - c.from > 0.4 && c.top > eaves - 0.3)) return even(0)
@@ -218,6 +219,11 @@ export function tiles(k: Kit, plan: HomePlan, { ring, plane }: Slope, cover: str
     return
   }
   const { dx, dz } = plan.frame
+  if (cover.startsWith('zinc')) {
+    face(k, ring.map(point), paint, ring)
+    if (!plan.far) paintSeams(k, { ring, plane }, cover, lift)
+    return
+  }
   // Right and up as seen from outside, fixed to the map so that the courses
   // and joints run on over a party wall.
   const r: Vec2 = [(b * dx - a * dz) / steep, (b * dz + a * dx) / steep]
@@ -242,6 +248,28 @@ export function tiles(k: Kit, plan: HomePlan, { ring, plane }: Slope, cover: str
         piece.map(point),
         paint,
         piece.map((p) => [along(p), up(p) - n * band])
+      )
+  }
+}
+
+/** Standing seams of a metal roof, straight up the slope. */
+function paintSeams(k: Kit, { ring, plane: [a, b, c] }: Slope, cover: string, lift: number) {
+  const steep = Math.hypot(a, b)
+  const [ru, rv] = [b / steep, -a / steep]
+  const along = ring.map(([u, v]) => u * ru + v * rv)
+  const [from, to] = [Math.min(...along), Math.max(...along)]
+  const count = Math.max(1, Math.round((to - from) / 0.55))
+  const tint = dim(colourOf(cover), 1.4)
+  for (let i = 1; i < count; i++) {
+    const at = from + ((to - from) * i) / count
+    // A narrow strip of the slope itself.
+    const strip = clip(clip(ring, [ru, rv, 0.016 - at]), [-ru, -rv, at + 0.016])
+    for (let j = 2; j < strip.length; j++)
+      k.tri(
+        ...([strip[0], strip[j - 1], strip[j]].map(
+          ([u, v]): Point => [u, a * u + b * v + c + lift + 0.02, -v]
+        ) as [Point, Point, Point]),
+        tint
       )
   }
 }
@@ -413,6 +441,11 @@ export function paintRoof(k: Kit, plan: HomePlan, block: Block) {
     }
   }
   for (const { p, q, edge, out } of eavesLine(block, overhangs(plan, block))) {
+    if (block === plan.main && options.parapet && flatRoof) {
+      if (!joinedEdge(edge))
+        alongEdge(k, p, q, (w) => parapetTop(k, w, plan.eaves, options.parapet!, plan, edge))
+      continue
+    }
     if (joinedEdge(edge)) {
       if (edge.bare && !far) bareVerge(k, block, edge, edge.bare, trim)
       continue
@@ -473,7 +506,8 @@ export function paintRoof(k: Kit, plan: HomePlan, block: Block) {
           if (w < 0.1) continue
           const deep = Math.max(0.05, out)
           k.box(x, y - 0.075 + (flatRoof ? 0.05 : 0), -deep / 2, w, 0.17, deep, trim)
-          if (!far) k.box(x, y - 0.028, 0.046, w, 0.078, 0.092, gutter)
+          if (!far && !(options.mono === edge.face && block === plan.main))
+            k.box(x, y - 0.028, 0.046, w, 0.078, 0.092, gutter)
         }
         return
       }
@@ -482,6 +516,13 @@ export function paintRoof(k: Kit, plan: HomePlan, block: Block) {
       vergeBoards(k, tops, -0.035, trim)
     })
   }
+}
+/** Inner side and coping of a parapet along one edge. */
+function parapetTop(k: Kit, w: number, roof: number, high: number, { options }: HomePlan, { face }: Edge) {
+  const { wall = 'brick', upper = wall, sides, trim = '#e9e8e1' } = options
+  const paint = shaded(coat(face !== 'front' && sides ? sides : upper), 0.85)
+  k.at(w / 2, 0, -0.24, Math.PI, () => panel(k, -w / 2, w / 2, roof - 0.02, roof + high, 0, paint))
+  k.box(w / 2, roof + high + 0.025, -0.115, w + 0.03, 0.05, 0.3, trim)
 }
 function vergeBoards(k: Kit, tops: Vec2[], z: number, trim: string) {
   for (let i = 1; i < tops.length; i++) {
@@ -673,7 +714,8 @@ export function paintLoft(k: Kit, plan: HomePlan) {
   const { loft = [] } = options
   if (!loft.length) return
   const top = ridgeLine(plan)
-  const front = plan.main.planes.find((p) => p[1] > 0.05)
+  const rising = plan.main.planes.filter((p) => p[1] > 0.05)
+  const front = (options.knee ? rising.at(-1) : rising[0]) as Plane | undefined
   if (loft.includes('box')) {
     const u0 = plan.joined[0] ? 0.35 : 0.5,
       u1 = wide - (plan.joined[1] ? 0.35 : 0.5)
