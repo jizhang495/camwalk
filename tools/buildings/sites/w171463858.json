@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "1 to 6 Parker Street",
+      "address": "1–6 Parker Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/3815280",
+      "windows": "N Chadwick’s October 2013 view shows six-over-six sashes, giant brick pilasters, the painted fronts of 2 and 3 with their pedimented doors, and an arched passage with its gate. Mr Addlepated’s February 2008 view and the council appraisal of about 2006 show the higher parapet of 5 and the white front of 6. https://www.geograph.org.uk/photo/710742 https://www.greatercambridgeplanning.org/media/bippd0nj/parker-street.pdf https://historicengland.org.uk/listing/the-list/list-entry/1126119"
+    }
+  ],
+  "issues": [
+    "The yard side is not photographed. Its doors, windows and brick are estimates. The listing records the date EN 1838 there, but its place and lettering are not known, so it is not modelled.",
+    "Depth of the stacks and the number of pots are estimates. The door colours of 1 and 5 are uncertain.",
+    "The mapped carriageway runs within 0.1 to 0.4 m of the front. The real pavement is about 1.5 m wide."
+  ],
+  "lastVerified": "2026-12-25"
+}
