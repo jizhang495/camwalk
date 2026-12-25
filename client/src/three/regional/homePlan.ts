@@ -1322,13 +1322,24 @@ export const endBays = ({ options, main }: HomePlan): { edge: Edge; bay: PlacedB
 
 export const lengthOf = ({ p, q }: Pick<Edge, 'p' | 'q'>) => Math.hypot(q[0] - p[0], q[1] - p[1])
 /** Something stands against this part of the wall. X runs along the edge. */
-export const covered = (edge: Edge, o: { x: number; w: number; low: number; top: number }) =>
+export const covered = (edge: Edge, o: { x: number; w: number; low: number; top: number }, room = 0.08) =>
   edge.covers.some(
     (c) =>
       c.top > o.low - 0.05 &&
       (c.low ?? -1) < o.top &&
-      Math.min(c.to, o.x + o.w / 2 + 0.08) - Math.max(c.from, o.x - o.w / 2 - 0.08) > 0.03
+      Math.min(c.to, o.x + o.w / 2 + room) - Math.max(c.from, o.x - o.w / 2 - room) > 0.03
   )
+/** A door between what stands against the wall on both sides, and below a roof over it. */
+export function beside(edge: Edge, o: { x: number; w: number; low: number; top: number }) {
+  let [l, r, top] = [o.x - o.w / 2, o.x + o.w / 2, o.top]
+  for (const c of edge.covers) {
+    if (c.to < l || c.from > r || c.top < o.low + 0.1) continue
+    if (c.low && c.low > o.low + 1.85) top = Math.min(top, c.low - 0.01)
+    else if (c.to < o.x) l = Math.max(l, c.to)
+    else if (c.from > o.x) r = Math.min(r, c.from)
+  }
+  return r - l < 0.6 ? o : { ...o, x: (l + r) / 2, w: r - l, top }
+}
 const passageTop = 2.36
 /** Least width of wall beside a passage, which often runs along the party wall. */
 export const jamb = 0.03
@@ -1377,7 +1388,43 @@ export function porchCheeks({ door, wide }: Pick<HomePlan, 'door' | 'wide'>): Ve
   ]
 }
 
+/** Take away what stands on the paving of the home next door. */
+function keepOff(p: Draft, next: Draft) {
+  const there = (at: Vec2) => toLocal(next.frame, toWorld(p.frame, at))
+  // Rounding only: the sides of a boundary may touch the paving.
+  const on = (at: Vec2, room: number) => {
+    const [u, v] = there(at)
+    return next.garden!.paving.some((ring) =>
+      ring.every(([x, y], i) => {
+        const [z, w] = ring[(i + 1) % ring.length]
+        const turn = Math.sign(area(ring)) || 1
+        return turn * ((z - x) * (v - y) - (w - y) * (u - x)) > -room * Math.hypot(z - x, w - y)
+      })
+    )
+  }
+  p.garden!.items = p.garden!.items.flatMap((item) => {
+    const { a, b, thick, kind } = item
+    if (kind === 'screen') return [item]
+    const long = Math.hypot(b[0] - a[0], b[1] - a[1])
+    const steps = Math.max(1, Math.ceil(long / 0.1))
+    const at = (i: number): Vec2 => [a[0] + ((b[0] - a[0]) * i) / steps, a[1] + ((b[1] - a[1]) * i) / steps]
+    const line = Array.from({ length: steps + 1 }, (_, i) => at(i))
+    if (!line.some((c) => on(c, 0))) return [item]
+    const parts: Item[] = []
+    let start = -1
+    for (let i = 0; i <= steps + 1; i++) {
+      const good = i <= steps && !on(line[i], thick / 2)
+      if (good && start < 0) start = i
+      if (good || start < 0) continue
+      if (((i - 1 - start) * long) / steps >= 0.45) parts.push({ ...item, a: line[start], b: line[i - 1] })
+      start = -1
+    }
+    return parts
+  })
+}
+
 function gardens(plans: Iterable<Draft>, { walls, ways, roads, paths }: Surroundings, homes: Neighbours) {
+  const neighbours: Draft[] = []
   const clear = (p: Draft, at: Vec2, own: number, footway = false) => {
     const [x, z] = toWorld(p.frame, at)
     const { id, tags } = p.way
@@ -1431,7 +1478,9 @@ function gardens(plans: Iterable<Draft>, { walls, ways, roads, paths }: Surround
     }
     // Ground beside a free end, shared fairly with the next house.
     const beside = [0, 1].map((s) => {
-      if (p.joined[s]) return { gap: 0, next: true, whole: 0, front: 0 }
+      const joined = p.joined[s]
+      if (typeof joined === 'object') neighbours.push(joined as Draft)
+      if (joined) return { gap: 0, next: true, whole: 0, front: 0 }
       let gap = 8,
         owner = ''
       const start = s ? wide : 0,
@@ -1452,6 +1501,7 @@ function gardens(plans: Iterable<Draft>, { walls, ways, roads, paths }: Surround
       const whole = owner ? gap : 0
       // How far back the front of the next house stands.
       const other = homes.get(owner)?.at(s ? 0 : -1)
+      if (other) neighbours.push(other)
       const front = other
         ? Math.max(0, Math.min(depth, toLocal(frame, toWorld(other.frame, [s ? 0 : other.wide, 0]))[1]))
         : 0
@@ -1752,6 +1802,7 @@ function gardens(plans: Iterable<Draft>, { walls, ways, roads, paths }: Surround
     }
     p.garden = { items, paving, gates, left, right, path: walk }
   }
+  return neighbours
 }
 const rect = (u0: number, u1: number, v0: number, v1: number): Vec2[] => [
   [u0, v0],
@@ -1944,6 +1995,8 @@ export class Homes {
   private attached = new Set<Draft>()
   private roofed = new Set<Draft>()
   private planted = new Set<Draft>()
+  /** Homes with a garden of their own next to that of a home. */
+  private beside = new Map<Draft, Draft[]>()
   /** How far the walled yard behind a terrace runs back. */
   private yards = new Map<Draft, number>()
   private drafts: Neighbours = {
@@ -2000,12 +2053,23 @@ export class Homes {
     roofs([...row])
     for (const q of row) this.roofed.add(q)
   }
+  /** Lay out the ground in front of a home. The finish keeps it off the paths next door. */
+  private plant(p: Draft) {
+    if (this.beside.has(p)) return
+    this.beside.set(p, [])
+    this.roof(p)
+    for (const next of p.joined) if (typeof next !== 'boolean') this.roof(next as Draft)
+    this.beside.set(p, gardens([p], surroundings(), this.drafts))
+  }
   private finish(p: Draft) {
     if (this.planted.has(p)) return p
     this.planted.add(p)
-    this.roof(p)
-    for (const next of p.joined) if (typeof next !== 'boolean') this.roof(next as Draft)
-    gardens([p], surroundings(), this.drafts)
+    this.plant(p)
+    // Two homes a few degrees apart both claim the ground between them.
+    for (const next of this.beside.get(p) ?? []) {
+      this.plant(next)
+      if (p.garden && next.garden) keepOff(p, next)
+    }
     const back = this.yards.get(p)
     if (back !== undefined) {
       const next = p.joined[1]

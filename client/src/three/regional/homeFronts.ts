@@ -103,48 +103,52 @@ export function paintWall(
     }
     pier(w)
   }
-  // Gable above the level part.
-  const ring: Point[] = [
-    [0, flatTop, 0],
-    [w, flatTop, 0],
-  ]
-  for (const [x, y] of tops.slice().reverse()) if (y > flatTop + 0.004) ring.push([x, y, 0])
-  if (ring.length > 2 && holes.some((h) => h.top > flatTop + 1e-4)) {
-    // Cut it round the windows which stand in it.
-    const levels = [flatTop, ...holes.flatMap((h) => [h.low, h.top]), Math.max(...tops.map((t) => t[1]))]
-      .filter((y) => y >= flatTop)
-      .sort((a, b) => a - b)
-    const outline = ring.map(([x, y]): Vec2 => [x, y])
-    const c = paint(flatTop + 0.1)
-    for (let i = 1; i < levels.length; i++) {
-      const [low, high] = [levels[i - 1], levels[i]]
-      if (high - low < 1e-4) continue
-      const inBand = clip(clip(outline, [0, 1, -low]), [0, -1, high])
-      let from = 0
-      const part = (to: number) => {
-        const piece = to - from > 1e-4 ? clip(clip(inBand, [1, 0, -from]), [-1, 0, to]) : []
-        if (piece.length)
-          face(
-            k,
-            piece.map(([x, y]): Point => [x, y, 0]),
-            c,
-            piece.map(([x, y]): Vec2 => [x + phase, y])
-          )
+  // Gables above the level part. A wall with several of them has a valley between each two.
+  const valleys = tops.flatMap(([, y], i) => (tops[i - 1]?.[1] > y && tops[i + 1]?.[1] > y ? [i] : []))
+  for (const [n, end] of [...valleys, tops.length - 1].entries()) {
+    const line = tops.slice(valleys[n - 1] ?? 0, end + 1)
+    const ring: Point[] = [
+      [line[0][0], flatTop, 0],
+      [line.at(-1)![0], flatTop, 0],
+    ]
+    for (const [x, y] of line.slice().reverse()) if (y > flatTop + 0.004) ring.push([x, y, 0])
+    if (ring.length > 2 && holes.some((h) => h.top > flatTop + 1e-4)) {
+      // Cut it round the windows which stand in it.
+      const levels = [flatTop, ...holes.flatMap((h) => [h.low, h.top]), Math.max(...line.map((t) => t[1]))]
+        .filter((y) => y >= flatTop)
+        .sort((a, b) => a - b)
+      const outline = ring.map(([x, y]): Vec2 => [x, y])
+      const c = paint(flatTop + 0.1)
+      for (let i = 1; i < levels.length; i++) {
+        const [low, high] = [levels[i - 1], levels[i]]
+        if (high - low < 1e-4) continue
+        const inBand = clip(clip(outline, [0, 1, -low]), [0, -1, high])
+        let from = 0
+        const part = (to: number) => {
+          const piece = to - from > 1e-4 ? clip(clip(inBand, [1, 0, -from]), [-1, 0, to]) : []
+          if (piece.length)
+            face(
+              k,
+              piece.map(([x, y]): Point => [x, y, 0]),
+              c,
+              piece.map(([x, y]): Vec2 => [x + phase, y])
+            )
+        }
+        for (const h of sorted) {
+          if (h.low >= high - 1e-4 || h.top <= low + 1e-4) continue
+          part(h.x - h.w / 2)
+          from = h.x + h.w / 2
+        }
+        part(w)
       }
-      for (const h of sorted) {
-        if (h.low >= high - 1e-4 || h.top <= low + 1e-4) continue
-        part(h.x - h.w / 2)
-        from = h.x + h.w / 2
-      }
-      part(w)
-    }
-  } else if (ring.length > 2)
-    face(
-      k,
-      ring,
-      paint(flatTop + 0.1),
-      ring.map(([x, y]) => [x + phase, y])
-    )
+    } else if (ring.length > 2)
+      face(
+        k,
+        ring,
+        paint(flatTop + 0.1),
+        ring.map(([x, y]) => [x + phase, y])
+      )
+  }
   for (const { kind, x, w: wide, low: a, top: b, deep } of holes) {
     if (kind === 'passage') continue
     const l = x - wide / 2,
@@ -785,8 +789,15 @@ export function paintPorch(k: Kit, plan: HomePlan, threshold: number) {
   }
   if (porch === 'lean') {
     const over = bay && bay.storeys === 1
-    const from = Math.max(0.03, Math.min(door - 0.78, over ? bay.centre - bay.wide / 2 - 0.12 : door)),
+    let from = Math.max(0.03, Math.min(door - 0.78, over ? bay.centre - bay.wide / 2 - 0.12 : door)),
       to = Math.min(wide - 0.03, Math.max(door + 0.78, over ? bay.centre + bay.wide / 2 + 0.12 : door))
+    // Along a row the roofs of two homes meet at the party wall.
+    const [before, after] = plan.joined.map((next) => {
+      if (!over || typeof next === 'boolean' || next.options.porch !== 'lean') return false
+      return !!next.bay && next.bay.storeys === 1 && Math.abs(next.bay.out - bay.out) < 0.1
+    })
+    if (before && from < 0.5) from = 0
+    if (after && to > wide - 0.5) to = wide
     const out = over ? bay.out + 0.24 : 0.9
     leanRoof(k, plan, from, to, out, threshold + 2.36, threshold + 2.36 + out * 0.62, cover)
     if (options.fret) paintFret(k, plan, threshold, threshold + 2.34)
@@ -939,7 +950,9 @@ export function paintBay(
   const bands: Vec2[] = [[heads.lower - low - 0.05, heads.lower]]
   if (bay.storeys === 2) bands.push([heads.upper - high - 0.02, heads.upper])
   const roof = bay.top === 'roof' && bay.storeys === 2 ? bayRoof(plan, bay, k.scope === 'district') : undefined
-  const top = roof ? roof.level - 0.14 : bands.at(-1)![1] + (bay.walls ? 0.27 : bay.storeys === 1 ? 0.1 : 0.06)
+  const parapet = bay.top === 'parapet' || bay.top === 'battlement'
+  const over = (bay.walls ? 0.27 : bay.storeys === 1 ? 0.1 : 0.06) + (parapet ? 0.1 : 0)
+  const top = roof ? roof.level - 0.14 : bands.at(-1)![1] + over
   // The front lies between the two sides, also where those run back through a part in front of the wall.
   const lights = (side: number) => (bay.shape !== 'bow' && side === 2 ? (bay.lights ?? 3) : 1)
   for (let i = 1; i < line.length; i++) {
@@ -1062,31 +1075,8 @@ export function paintBay(
       roof.level - 0.14,
       dim(trim, 0.86)
     )
-  } else if (bay.top === 'parapet' || bay.top === 'battlement') {
-    const crenels = bay.top === 'battlement'
-    capOver(k, line, top + 0.1, 0.1, 0.12, stone)
-    const level = top + (crenels ? 0.4 : 0.62)
-    for (let i = 1; i < line.length; i++)
-      onFacet(k, line[i - 1], line[i], (l) => {
-        panel(k, 0, l, top + 0.18, level, 0, flat(stone))
-        if (bay.roundels && !far && l > 0.4) {
-          // Shaded at the top, where the hollow lies in its own shadow.
-          const count = l > 1 ? 3 : 4
-          for (let j = 0; j < count; j++) {
-            const x = (l * (j + (count > 3 ? 1 : 1.5))) / (count > 3 ? count + 1 : count + 2)
-            for (const [r, drop, z, light] of [
-              [0.075, 0, 0.004, 0.66],
-              [0.066, 0.012, 0.006, 0.9],
-            ])
-              disc(k, x, (top + 0.18 + level) / 2 - drop, z, r, dim(stone, light))
-          }
-        }
-        if (!crenels || l < 0.2) return
-        const count = Math.max(1, Math.round(l / 0.42))
-        for (let j = 0; j < count; j++)
-          k.box(((j + 0.5) * l) / count, level + 0.15, -0.05, 0.22, 0.14, 0.12, stone)
-      })
-    capOver(k, line, level, 0.05, crenels ? 0.08 : 0.1, stone)
+  } else if (parapet) {
+    parapetOver(k, bay, line, top, stone, far)
   } else if (bay.top === 'hood') {
     // A thin slab which runs on a little past the bay on either side.
     const [from, to] = [Math.max(0.02, u0 - 0.16), Math.min(plan.wide - 0.02, u1 + 0.16)]
@@ -1095,6 +1085,33 @@ export function paintBay(
     k.box((from + to) / 2, top + 0.115, (bay.out + 0.12) / 2, to - from - 0.1, 0.04, bay.out + 0.1, '#6f6d69')
   } else if (options.porch !== 'lean' || bay !== plan.bay || bay.storeys !== 1)
     capOver(k, line, top, 0.09, 0.13, trim)
+}
+/** Stone parapet over a bay, plain or with battlements and with or without a row of roundels. */
+export function parapetOver(k: Kit, bay: PlacedBay, line: Vec2[], top: number, stone: string, far = false) {
+  const crenels = bay.top === 'battlement'
+  capOver(k, line, top, 0.1, 0.12, stone)
+  const level = top + (crenels ? 0.3 : 0.52)
+  for (let i = 1; i < line.length; i++)
+    onFacet(k, line[i - 1], line[i], (l) => {
+      panel(k, 0, l, top + 0.08, level, 0, flat(stone))
+      if (bay.roundels && !far && l > 0.4) {
+        // Shaded at the top, where the hollow lies in its own shadow.
+        const count = l > 1 ? 3 : 4
+        for (let j = 0; j < count; j++) {
+          const x = (l * (j + (count > 3 ? 1 : 1.5))) / (count > 3 ? count + 1 : count + 2)
+          for (const [r, drop, z, light] of [
+            [0.075, 0, 0.004, 0.66],
+            [0.066, 0.012, 0.006, 0.9],
+          ])
+            disc(k, x, (top + 0.08 + level) / 2 - drop, z, r, dim(stone, light))
+        }
+      }
+      if (!crenels || l < 0.2) return
+      const count = Math.max(1, Math.round(l / 0.42))
+      for (let j = 0; j < count; j++)
+        k.box(((j + 0.5) * l) / count, level + 0.15, -0.05, 0.22, 0.14, 0.12, stone)
+    })
+  capOver(k, line, level, 0.05, crenels ? 0.08 : 0.1, stone)
 }
 function disc(k: Kit, x: number, y: number, z: number, r: number, tint: string) {
   const at = (i: number): Point => [x + r * Math.cos((i * Math.PI) / 5), y + r * Math.sin((i * Math.PI) / 5), z]

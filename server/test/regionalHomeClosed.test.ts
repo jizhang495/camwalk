@@ -142,6 +142,9 @@ test('No slit is left beside, over or under a front door', () => {
 test('The panes of a bay end behind its corner posts', () => {
   for (const shape of ['canted', 'square'] as const)
     shut('baySemi', { porch: 'none', bay: { shape, storeys: 2, top: 'hip' } }, plain, 0.01, 1)
+  for (const type of ['baySemi', 'stoneBayRow'] as const)
+    for (const top of ['parapet', 'battlement'] as const)
+      shut(type, { porch: 'none', bay: { shape: 'canted', storeys: 1, top, roundels: true } }, plain, 0.01, 1)
 })
 test('A room in the loft is closed beside a hip', () => {
   shut('baySemi', { roof: 'hip', loft: ['box'] })

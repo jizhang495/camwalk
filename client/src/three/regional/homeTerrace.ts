@@ -1,7 +1,17 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { coat, dim, face, flat, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
-import { capOver, hipOver, onFacet, paintDoor, room, spandrels, voussoirs, type Hole } from './homeFronts'
+import {
+  capOver,
+  hipOver,
+  onFacet,
+  paintDoor,
+  parapetOver,
+  room,
+  spandrels,
+  voussoirs,
+  type Hole,
+} from './homeFronts'
 import { bayRing, frontBays, type HomePlan, type PlacedBay } from './homePlan'
 
 // Doors, windows, bays and chimneys of the Victorian terraces. A hundred of
@@ -451,7 +461,9 @@ export function terraceBay(
     })
   if (under) return true
   if (bay.top === 'hip') hipOver(k, plan, bay, line, top)
-  else if (bay.top === 'parapet' || bay.top === 'battlement') {
+  else if (bay.top === 'battlement' || (bay.top === 'parapet' && bay.roundels))
+    parapetOver(k, bay, line, top, stone)
+  else if (bay.top === 'parapet') {
     // Two mouldings with a plain upstand between them.
     capOver(k, line, top, 0.09, 0.09, stone)
     for (let i = 1; i < 4; i++)

@@ -17,6 +17,8 @@ import {
 import { paintGarden } from './homeGarden'
 import { paintModern, raised } from './homeModern'
 import {
+  beside,
+  bounds,
   carportPosts,
   covered,
   doorWidth,
@@ -101,7 +103,7 @@ export function openings(plan: HomePlan, block: Block, edge: Edge, inStreet = tr
   const { floors = 2, tall: [low, high] = [1.35, 1.2], glazing } = options
   const result: Hole[] = []
   const ground = Math.min(windowHead(plan, 0), roofAt - 0.2)
-  function add(o: Partial<Hole> & Pick<Hole, 'x' | 'w' | 'low' | 'top'>, least = 0.1) {
+  function add(o: Partial<Hole> & Pick<Hole, 'x' | 'w' | 'low' | 'top'>, least = 0.1, room?: number) {
     const hole: Hole = { kind: 'window', deep: reveal, lights: 1, ...o }
     if (hole.kind === 'door' && block.wing?.paint) hole.colour = block.wing.paint
     hole.w = Math.min(hole.w, w - 0.3)
@@ -119,7 +121,7 @@ export function openings(plan: HomePlan, block: Block, edge: Edge, inStreet = tr
     const drop = Math.max(0, hole.top - (roofAt - 0.1))
     hole.top -= drop
     if (hole.kind === 'window' && hole.low > 2.2) hole.low = Math.max(2.4, hole.low - drop)
-    if (hole.top - hole.low < 0.3 || covered(edge, hole)) return
+    if (hole.top - hole.low < 0.3 || covered(edge, hole, room)) return
     if (
       result.some(
         (r) => Math.abs(r.x - hole.x) < (r.w + hole.w) / 2 + 0.08 && r.low < hole.top && hole.low < r.top
@@ -217,20 +219,14 @@ export function openings(plan: HomePlan, block: Block, edge: Edge, inStreet = tr
       const kind = porch === 'arch' || porch === 'recess' || porch === 'round' ? porch : 'door'
       const tall = { arch: 2.28, recess: 2.14, round: 2.54, door: 2.08 + (glazing === 'sash' ? 0.38 : 0) }
       const deep = { arch: 0.75, recess: 0.7, round: 0.13, door: reveal }
-      add(
-        {
-          kind,
-          x: u(plan.door),
-          w: doorWidth(plan),
-          low: step,
-          top:
-            options.thrift && (kind === 'door' || kind === 'recess') && Math.abs(heads(0) - step - 2.4) < 0.3
-              ? heads(0)
-              : step + tall[kind],
-          deep: deep[kind],
-        },
-        0.06
-      )
+      const top =
+        options.thrift && (kind === 'door' || kind === 'recess') && Math.abs(heads(0) - step - 2.4) < 0.3
+          ? heads(0)
+          : step + tall[kind]
+      const door = { x: u(plan.door), w: doorWidth(plan), low: step, top }
+      // The home keeps its front door beside a store and below a low roof.
+      const fit = covered(edge, door) ? beside(edge, door) : door
+      add({ kind, ...fit, deep: deep[kind] }, 0.06, fit === door ? undefined : 0)
     }
     const way = passageOf(plan)
     if (way)
@@ -859,7 +855,12 @@ function paintStacks(k: Kit, plan: HomePlan) {
       const near = Math.abs(there - v) < 1 && next.datum + next.ridge > plan.datum + ridge - 0.5
       if (near && (o === 'both' || (o === 'far' && their === 1) || (o === 'door' && their === 0))) continue
     }
-    const inset = next ? 0 : (options.stackIn ?? 0.32)
+    // At a free end it stands inside the wall of the house, which can be narrower than its outline.
+    const { u0, u1 } = bounds(plan.main.ring)
+    const off = Math.max(0, end ? wide - u1 : u0)
+    const { stackIn } = options
+    const own = stackIn === undefined ? off + 0.32 : Math.max(stackIn, off + Math.min(stackIn, 0.28))
+    const inset = next ? 0 : own
     paintStack(k, plan, end ? wide - inset : inset, v, top, pots)
   }
 }
