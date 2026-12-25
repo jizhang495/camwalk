@@ -4,7 +4,7 @@ import * as T from 'three'
 import { region } from '../../client/src/geo/region'
 import type { Kit } from '../../client/src/three/kit'
 import { estateTypes } from '../../client/src/three/regional/homeEstateTypes'
-import { cladding } from '../../client/src/three/regional/homeModern'
+import { cladding, raised } from '../../client/src/three/regional/homeModern'
 import { planHomes, roofHeight, type HomePlan } from '../../client/src/three/regional/homePlan'
 import type { HomeChange, HomeType } from '../../client/src/three/regional/homeTypes'
 import { openings, paintHome } from '../../client/src/three/regional/suburbanHome'
@@ -76,6 +76,12 @@ test('A mansard bends at its knee and carries every dormer on the steep slope', 
   assert.ok(Math.abs(at(0.75) - eaves - 2.2) < 0.2)
   const glass = paint(left).seen.filter((s) => s.tint.startsWith('glass') && s.at.y > eaves)
   assert.ok(glass.length >= 4, 'two dormers have panes')
+  // Slates as steep as these would let the top of the wall show through. An end wall keeps its height.
+  for (const edge of main.edges) {
+    const under = roofHeight(main.planes, edge.p) - raised(left, main, edge)[0][1]
+    const steep = edge.face === 'front' || edge.face === 'rear'
+    assert.ok(steep ? under > 0.02 && under < 0.05 : Math.abs(under) < 1e-6, edge.face)
+  }
 })
 
 test('A mansard front can run down behind to lower eaves in one slope', () => {

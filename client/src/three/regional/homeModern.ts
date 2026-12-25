@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { coat, colourOf, dim, panel, shaded, sheet } from './homeFinish'
 import { casement, glass, type Hole } from './homeFronts'
-import { heightAt, roofHeight, type Edge, type HomePlan } from './homePlan'
+import { heightAt, roofHeight, type Block, type Edge, type HomePlan, type Plane } from './homePlan'
 import { alongEdge, gablet, wallTop } from './homeRoof'
 
 // Parts of houses and flats built since about 1980: dormers in a mansard,
@@ -192,9 +192,20 @@ function paintDormers(k: Kit, plan: HomePlan) {
   )
 }
 
-/** Heights of a wall under a flat roof with a parapet. */
-export const raised = ({ options, main }: HomePlan, block: unknown, tops: Vec2[]) =>
-  options.parapet && block === main ? tops.map(([x, y]): Vec2 => [x, y + options.parapet!]) : tops
+/** Heights of a wall under its roof, or up to the top of a parapet. */
+export function raised({ options, main }: HomePlan, block: Block, edge: Edge): Vec2[] {
+  const tops = wallTop(block.planes, edge)
+  if (options.parapet && block === main) return tops.map(([x, y]) => [x, y + options.parapet!])
+  if (!options.knee || !steepOver(block.planes, edge)) return tops
+  return tops.map(([x, y]) => [x, y - 0.03])
+}
+/** A mansard slope passes so close to the top of its wall that the bricks would show through. */
+export function steepOver(planes: Plane[], { p, q }: Pick<Edge, 'p' | 'q'>) {
+  const long = Math.hypot(q[0] - p[0], q[1] - p[1])
+  const middle: Vec2 = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]
+  const within: Vec2 = [middle[0] - (0.1 * (q[1] - p[1])) / long, middle[1] + (0.1 * (q[0] - p[0])) / long]
+  return roofHeight(planes, within) - roofHeight(planes, middle) > 0.15
+}
 /** Party and end walls raised above the tiles under a coping. */
 function paintUpstands(k: Kit, plan: HomePlan) {
   const { options, wide, joined, main, far } = plan

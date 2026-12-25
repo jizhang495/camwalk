@@ -45,7 +45,6 @@ import {
   paintRoof,
   paintStack,
   ridgeLine,
-  wallTop,
 } from './homeRoof'
 import { paintCellar, paintShop, paintSteps, shopOpening, splayOpenings } from './homeShop'
 import { cogs, terraceBay, terraceEaves, terraceOpening, terraceTrifles } from './homeTerrace'
@@ -95,7 +94,7 @@ export function openings(plan: HomePlan, block: Block, edge: Edge, inStreet = tr
   const { options, seed, wide, side, eaves, far } = plan
   const w = lengthOf(edge)
   if (joinedEdge(edge) || w < 0.8) return []
-  const tops = raised(plan, block, wallTop(block.planes, edge))
+  const tops = raised(plan, block, edge)
   const roofAt = Math.min(...tops.map((t) => t[1]))
   const { floors = 2, tall: [low, high] = [1.35, 1.2], glazing } = options
   const result: Hole[] = []
@@ -451,7 +450,7 @@ function paintBlock(k: Kit, plan: HomePlan, block: Block) {
     const paint = finishOf(plan, block, edge)
     // Keep the bond running on from one house to the next.
     const phase = (a[0] * (b[0] - a[0]) + a[1] * (b[1] - a[1])) / w
-    const tops = raised(plan, block, wallTop(block.planes, edge))
+    const tops = raised(plan, block, edge)
     alongEdge(k, edge.p, edge.q, () => {
       if (wing?.glazed) {
         const top = Math.min(...tops.map((t) => t[1]))

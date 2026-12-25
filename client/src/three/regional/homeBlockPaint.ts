@@ -21,7 +21,7 @@ import {
 import { coat, colourOf, dim, face, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
 import { casement, glass, paintHead, paintWall, room, type Hole } from './homeFronts'
 import { paintItem } from './homeGarden'
-import { balustrade, between, cladding, dormer } from './homeModern'
+import { balustrade, between, cladding, dormer, steepOver } from './homeModern'
 import { clip, heightAt, roofHeight, toLocal, toWorld, type HomePlan, type Plane } from './homePlan'
 import { alongEdge, convexParts, creases, tiles, type Slope } from './homeRoof'
 
@@ -653,8 +653,10 @@ function paintVolume(k: Kit, plan: BlockPlan, volume: Volume) {
     }
     const all = far ? [] : [...holes.values()].flat()
     alongEdge(k, wall.p, wall.q, () => {
-      for (const { x0, x1, y0, y1 } of wall.stretches) {
+      for (const { x0, x1, y0, y1, part } of wall.stretches) {
         if (Math.max(y0, y1) < foot + 0.05) continue
+        const under =
+          part && steepOver(part.planes, { p: beside(wall, x0, 0), q: beside(wall, x1, 0) }) ? 0.03 : 0
         const cut = all.flatMap((h): Hole[] => {
           const [l, r] = [Math.max(h.x - h.w / 2, x0), Math.min(h.x + h.w / 2, x1)]
           return r - l < 0.01 ? [] : [{ ...h, x: (l + r) / 2 - x0, w: r - l }]
@@ -664,8 +666,8 @@ function paintVolume(k: Kit, plan: BlockPlan, volume: Volume) {
             w: x1 - x0,
             base: foot,
             tops: [
-              [0, y0],
-              [x1 - x0, y1],
+              [0, y0 - under],
+              [x1 - x0, y1 - under],
             ],
             holes: cut,
             paint,
