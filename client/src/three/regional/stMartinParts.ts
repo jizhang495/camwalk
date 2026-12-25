@@ -20,7 +20,7 @@ import { corner, court, floor, turn, type Box } from './stMartinPlan'
 // and the west gable in 1986 at https://capturingcambridge.org/coleridge/st-martin/
 export const brick = coat('gault:#b88f66'),
   redBrick = coat('brick:#9d6e59'),
-  slates = coat('plain:#654c42'),
+  slates = coat('plain:#625a52'),
   hungTile = coat('plain:#453e3b'),
   felt = coat('felt:#5d5e5c')
 export const stain = '#452a28',

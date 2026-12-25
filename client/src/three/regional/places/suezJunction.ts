@@ -1,8 +1,8 @@
 import type { Vec2 } from '../../../geo'
 import { rigid, terrain, type Kit } from '../../kit'
-import { clump } from '../../plants'
+import { clump, foliage, leafyShrub } from '../../plants'
 import { length, yawOf } from '../../streetPlan'
-import { hedge, pave, shrub } from '../placeParts'
+import { pave } from '../placeParts'
 import type { Place } from '../placePainters'
 import { stripe, yellow } from '../yardParts'
 import plan, { at, board } from './plans/suezJunction'
@@ -17,7 +17,7 @@ const white = 'matte:#e4e3dc',
   black = 'matte:#292b30',
   post = 'matte:#26282a',
   straw = ['#c9b98a', '#b7ad78', '#d3c59c', '#a9a86c'],
-  leaf = '#5b8443'
+  leaf = '#7c9f55'
 // Kerb on the outside of the bend, 2.95 m from the mapped middle of the road.
 const kerb: Vec2[] = [
   [2212.4, 1126],
@@ -63,14 +63,17 @@ function* paint(k: Kit) {
       )
     }
   yield
-  // The hedge has grown round, with broad leaves over a dense middle.
+  // The hedge has grown round, with broad leaves. Three domes run into each other.
   const [, [a, b], deep, high] = plan.walls.find(([name]) => name === 'hedge')!
-  hedge(k, [a, b], high - 0.25, deep - 0.45, leaf)
-  for (let i = 0; i < 5; i++) {
-    const t = 0.08 + i * 0.21,
-      lean = i % 2 ? 0.14 : -0.14
-    shrub(k, a[0] + (b[0] - a[0]) * t + lean, a[1] + (b[1] - a[1]) * t - lean / 2, high, leaf)
-    yield
+  for (const [i, t] of [0.2, 0.52, 0.84].entries()) {
+    const [x, z] = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+    rigid(k, k.ground(x, z), () =>
+      leafyShrub(k, [x, -0.03, z], deep + 0.35, high * (i === 1 ? 1.08 : 0.98), foliage(leaf), {
+        seed: i * 1.7,
+        sides: 8,
+        cards: 190,
+      })
+    )
   }
 }
 export default { paint } satisfies Place

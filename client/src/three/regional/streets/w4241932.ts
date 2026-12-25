@@ -1,4 +1,4 @@
-import type { Finish, HomeChange, HomeOptions } from '../homeTypes'
+import type { HomeChange, HomeOptions } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // Suez Road from Mill Road to Marmora Road, both sides. The old rows stand straight
@@ -17,41 +17,12 @@ import type { StreetStudy } from '../streetStudies'
 // 50, 33 to 45 and 45A to 49A, most door colours, the yards and the parked cars.
 
 const white = 'render:#e6e2d6'
-const stone = 'render:#d2b98d'
 const red = 'brick:#a5694f'
 const purple = 'brick:#5e4c48'
-const blue = 'render:#2f3d78'
 const sooty = 'gault:#a4966f'
 const clean = 'gault:#c2ae78'
 const shade = 'gault:#988c6c'
 
-type Patches = NonNullable<HomeOptions['patches']>
-/** The stone head of a doorway narrows to a point over its ring and stands on two small blocks. */
-const point = (finish: Finish): Patches => [
-  // The threshold follows the pavement, so the first course reaches down into the ring.
-  [0.172, 0.46, 2.76, 2.97, finish],
-  [0.172, 0.36, 2.97, 3.02, finish],
-  [0.172, 0.28, 3.02, 3.07, finish],
-  [0.172, 0.21, 3.07, 3.12, finish],
-  [0.172, 0.16, 3.12, 3.17, finish],
-  [0.172, 0.12, 3.17, 3.22, finish],
-  [0.028, 0.24, 2.13, 2.25, finish],
-  [0.318, 0.28, 2.13, 2.25, finish],
-]
-/** Dressings of one front with paired sashes: finish of the lower heads, of the pillar and of the doorway. */
-const dressed = (heads: Finish | undefined, pillar: Finish, doorway = pillar): Patches => [
-  ...point(doorway),
-  // Red heads over the two upper windows, up to the course under the gutter.
-  [0.27, 0.98, 5.06, 5.46, red],
-  [0.68, 0.98, 5.06, 5.46, red],
-  ...(heads
-    ? ([
-        [0.505, 0.87, 2.47, 2.85, heads],
-        [0.695, 0.87, 2.47, 2.85, heads],
-      ] satisfies Patches)
-    : []),
-  [0.6, 0.2, 0.93, 2.5, pillar],
-]
 /** One window on each floor under a white beam. */
 const single: HomeChange = {
   lintel: 'render:#dfd9c8',
@@ -62,12 +33,13 @@ const single: HomeChange = {
   lower: [[0.6, 0.92, 1]],
   upperWindows: [[0.6, 0.9, 1]],
 }
-/** Two upper windows, a pair of narrow sashes below and a stone doorway which rises to a point. */
+/** Two upper windows, a pair of narrow sashes below and a round door. places/suezNorth.ts adds the stone. */
 const paired: HomeChange = {
   porch: 'round',
-  keystone: true,
+  ring: sooty,
   arch: 'segment',
   lintel: white,
+  upperLintel: red,
   band: red,
   bandAt: [3.6, 5.46],
   bandHigh: 0.15,
@@ -217,20 +189,14 @@ export default {
       trim: '#3f3a36',
       sill: '#e6e2d6',
       walls: blank,
-      patches: dressed(undefined, white),
       outrigger: { two: 4.3, wide: 2.6, eaves: 4.9, ridge: 6.7 },
       yard: east,
       homes: [
         ['w430040748', 'L', { pipe: '#ddd8b8', paint: '#e6e4dc' }],
-        // The doorway is painted blue. Flat heads keep that colour off the windows.
-        [
-          'w430040762',
-          'R',
-          { arch: 'flat', lintel: blue, patches: dressed(white, white, blue), paint: '#e6e4dc' },
-        ],
+        ['w430040762', 'R', { paint: '#e6e4dc' }],
         ['w430040777', 'L', { paint: '#e6e4dc' }],
-        ['w430040790', 'R', { lintel: stone, patches: dressed(red, stone), sill: '#7f93a8', paint: '#e6e4dc' }],
-        ['w430040798', 'L', { lintel: stone, patches: dressed(red, stone), paint: '#e6e4dc' }],
+        ['w430040790', 'R', { lintel: red, sill: '#7f93a8', paint: '#e6e4dc' }],
+        ['w430040798', 'L', { lintel: red, paint: '#e6e4dc' }],
       ],
     },
     // 31 to 41 beyond the passage, from the front of 31.
@@ -247,10 +213,9 @@ export default {
       trim: '#3f3a36',
       sill: '#eceae3',
       walls: blank,
+      lintel: purple,
       patches: [
-        ...dressed(purple, white),
-        // White point between the heads, and a deep sill over a red course.
-        [0.6, 0.08, 2.6, 2.96, white],
+        // A deep sill over a red course.
         [0.6, 1.62, 0.8, 1, white],
         [0.6, 1.62, 0.72, 0.8, red],
       ],
@@ -310,7 +275,7 @@ export default {
       ridge: 7,
       ridges: 'across',
       roof: 'gable',
-      wall: 'brick:#a5806a',
+      wall: 'brick:#c79c80',
       cover: 'concrete:#4b423b',
       trim: '#5a4a42',
       frame: '#efeeea',

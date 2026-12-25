@@ -37,6 +37,18 @@ export default {
     [2261, 1176.5, 7.4, 3.5],
     [2257.2, 1178.3, 9, 3.5],
   ],
+  walls: [
+    // The side garden of 106 Suez Road, along the pavement. The same survey shows this hedge.
+    [
+      'hedge-106',
+      [
+        [2184.2, 1119.75],
+        [2203.2, 1123.95],
+      ],
+      0.8,
+      1.8,
+    ],
+  ],
   solids: [
     [
       'pillar-box',
