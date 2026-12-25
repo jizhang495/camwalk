@@ -1,4 +1,4 @@
-import type { Wing } from '../homeTypes'
+import type { HomeRow, Wing } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // Langham Road, Coleridge. Hipped semis with tall canted bays, and two pairs
@@ -12,8 +12,11 @@ import type { StreetStudy } from '../streetStudies'
 // https://www.geograph.org.uk/photo/5302634 (March 2017, north side),
 // https://www.geograph.org.uk/photo/6741957 (January 2021, west end) and
 // https://www.geograph.org.uk/photo/7518209 (June 2023, west end).
+// https://www.geograph.org.uk/photo/1417447 (July 2009) has the corner with Gisborne
+// Road, with the red strip and the pink end wall of w172788328.
 // The houses in the 2015 view were matched by their chimneys.
-// Estimated: door colours, rear windows and some gardens. The fronts named
+// Estimated: door colours, rear windows, some gardens and the fronts of w172927405,
+// w172788349, w172928912 and w172788367. The fronts named
 // `common` below are in none of the views and keep the usual finish. The map
 // has the outlines 2.5 to 3 m too far north for the road, so the front gardens
 // come out deeper on the north side and shallower on the south side than the
@@ -34,6 +37,17 @@ const beside = (eaves: number, at: number): Wing => ({
   eaves,
   walls: { rear: { lower: [[at, 1.7, 2]] } },
 })
+// The west end uses the same house.
+const west = {
+  type: 'baySemi',
+  depth: 7.2,
+  rear: false,
+  cover: 'plain:#494138',
+  crest: '#5a463c',
+  stackWall: 'gault:#ab9e7a',
+  gutter: darkGutter,
+} satisfies Omit<HomeRow, 'homes'>
+const red = 'painted:#b04a3c'
 
 export default {
   tarmac: true,
@@ -45,6 +59,18 @@ export default {
   // views. The gaps follow the drawn paths and drives. Lengths, places and
   // heights are estimates.
   verges: [
+    // West end. The birches at 16, 22 and 25 m stand in the view of 2009, the large one
+    // at 39 m and the young tree across the road in the one of 2023.
+    [0, -1, 7.2, 9.4],
+    [0, -1, 12.9, 19.1, 7.8, 16],
+    [0, -1, 22.6, 27.7, 7.6],
+    [0, -1, 35.7, 43.1, 9.2, 39.3],
+    [0, -1, 49.5, 52.2],
+    [0, 1, 6.3, 11.2, 7.4, 8],
+    [0, 1, 17.6, 25.6, 7.2, 22],
+    [0, 1, 35.8, 39.8, 5, 38.4],
+    [0, 1, 41.3, 43.7],
+    [0, 1, 45.4, 53.4],
     [0, -1, 52.6, 55.5, 8.4],
     [0, -1, 64.2, 69.4, 9.2],
     [0, -1, 72.1, 75.3],
@@ -80,6 +106,7 @@ export default {
   // Poles on the south side and lamps on both, in the same views. Their places
   // are read off against the houses, to a metre or two.
   posts: [
+    [0, -1, 8.2, 'lamp'],
     [0, 1, 58.2, 'pole'],
     [0, 1, 56.9, 'limit'],
     [0, 1, 110.2, 'pole'],
@@ -89,6 +116,9 @@ export default {
   ],
   // Cars at the kerb as in every view. These are examples, clear of the drives.
   parking: [
+    [0, 21.8, 1.9, 6],
+    [0, 39.4, -1.9, 1],
+    [0, 49.4, 1.9, 0],
     [0, 65, 1.9, 3],
     [0, 80.9, -1.9, 2],
     [0, 97, 1.9, 1],
@@ -302,6 +332,99 @@ export default {
         ],
       ],
     },
+    // West end, north side, from the east. Only roofs, rooms behind and hedges of the
+    // first pair are measured. The rest is in the view of 2009.
+    {
+      ...west,
+      edge: 3,
+      homes: [
+        ['w172927405', 'R', { garden: 'hedge', drive: 'none' }],
+        [
+          'w172788352',
+          'L',
+          {
+            upper: white,
+            garden: 'hedge',
+            drive: 'front',
+            paving: 'tarmac',
+            add: [{ at: [0.8, 5.6, 7.2, 8.4], wing: [1.9, 2.4, 'lean'] }],
+          },
+        ],
+        // Half a pair which never got its other half. The survey shows a short hipped
+        // roof without a chimney, rooms under a flat roof along the west side and low
+        // ones behind. White above brick, the bay under a white lid. The door is a guess.
+        [
+          'w172788347',
+          'R',
+          {
+            ridge: 7,
+            stack: 'none',
+            upper: 'render:#f0efea',
+            garden: 'hedge',
+            drive: 'front',
+            paving: 'block',
+            add: [
+              { at: [-0.9, 0, 4.4, 7.2], wing: { eaves: 5.15, wall: 'render:#f0efea' } },
+              {
+                at: [-0.9, 2.8, 7.2, 10.2],
+                wing: { eaves: 5.15, wall: 'render:#f0efea', walls: { front: {} } },
+              },
+              { at: [2.8, 6.1, 7.2, 10.2], wing: 3 },
+            ],
+            walls: { rear: { lower: [], upper: [[0.28, 1.25, 2]] } },
+          },
+        ],
+        // White, with a small tiled roof on brackets over the door.
+        [
+          'w172927398',
+          'R',
+          {
+            upper: 'render:#f0efea',
+            porch: 'lean',
+            hood: 'plain:#4a3a32',
+            garden: 'wall',
+            gardenWall: 'gault:#ab9e7a',
+            divider: 'wall',
+            drive: 'front',
+            paving: 'concrete',
+            add: [{ at: [0, 5.8, 7.2, 11.2], wing: 3 }],
+          },
+        ],
+        // The corner house. A strip of 2.9 m beside the usual front is brick painted red
+        // up to the eaves. The end wall is pale pink with red corners and one red course.
+        [
+          'w172788328',
+          'L',
+          {
+            edge: 5,
+            wall: red,
+            upper: 'render:#f4f3ee',
+            sides: 'painted:#e8d3c4',
+            quoins: red,
+            band: red,
+            bandAt: [2.75],
+            patches: [[0.163, 2.9, 2.72, 5.06, red]],
+            bay: { at: 0.82, base: red },
+            door: 4,
+            porch: 'none',
+            doorStyle: 'half',
+            paint: '#efeee8',
+            lower: [[0.17, 0.75, 1, 2.3, 1.75]],
+            upperWindows: [
+              [0.17, 0.8, 1],
+              [0.46, 0.9, 1],
+            ],
+            walls: { left: {} },
+            pipe: '#e6dcd2',
+            garden: 'fence',
+            drive: 'front',
+            paving: 'concrete',
+            fences: [['fence', [1.95, -0.6], [0.5, -6.3], 1.4, '#857766']],
+            add: [{ at: [1.4, 8.8, 7.2, 9.8], wing: { eaves: 2.8, wall: 'painted:#e8d3c4' } }],
+          },
+        ],
+      ],
+    },
     // South side, from the west.
     {
       type: 'baySemi',
@@ -494,6 +617,108 @@ export default {
           },
         ],
         ['w172928902', 'L', { depth: 7, add: [{ at: [0.2, 5.4, 7, 10.4], wing: 2.7 }] }],
+      ],
+    },
+    // West end, south side, from the east.
+    {
+      ...west,
+      edge: 1,
+      homes: [
+        // As in January 2021 and June 2023. The second was still dashed in 2021 and has
+        // since been rendered all over, its end wall too.
+        [
+          'w172928893',
+          'L',
+          {
+            garden: 'open',
+            drive: 'side',
+            paving: 'concrete',
+            add: [{ at: [1.2, 5.8, 7.2, 8.9], wing: [2.4, 3.3, 'lean'] }],
+          },
+        ],
+        [
+          'w172788327',
+          'R',
+          {
+            upper: 'render:#eeece4',
+            wall: 'render:#eeece4',
+            sides: 'render:#eeece4',
+            quoins: false,
+            bay: { base: 'render:#eeece4' },
+            garden: 'hedge',
+            drive: 'none',
+            add: [{ at: [0.2, 5.6, 7.2, 13], wing: 3.2 }],
+          },
+        ],
+        // Pale yellow with red corners. Roses grow over a gault wall with an iron gate.
+        [
+          'w172928903',
+          'L',
+          {
+            upper: 'render:#e6dfb8',
+            garden: 'privet',
+            gardenWall: 'gault:#ab9e7a',
+            piers: 'cap',
+            drive: 'none',
+            add: [
+              { at: [0.1, 6, 7.2, 11.5], wing: 2.8 },
+              { at: [0.6, 2.3, 11.5, 14.6], wing: 2.6 },
+            ],
+          },
+        ],
+        // The next three fronts are the type of the street.
+        [
+          'w172788349',
+          'R',
+          {
+            garden: 'open',
+            drive: 'full',
+            paving: 'tarmac',
+            add: [{ at: [0, 5.7, 7.2, 11.5], wing: 2.7 }],
+          },
+        ],
+        [
+          'w172928912',
+          'L',
+          {
+            garden: 'hedge',
+            drive: 'none',
+            add: [{ at: [0.2, 6, 7.2, 8.8], wing: [2, 2.8, 'lean'] }],
+          },
+        ],
+        [
+          'w172788367',
+          'R',
+          {
+            garden: 'hedge',
+            drive: 'side',
+            paving: 'gravel',
+            add: [{ at: [0, 5.2, 7.2, 8.8], wing: [2, 2.8, 'lean'] }],
+          },
+        ],
+        // Dash and dark boarded fences, 2009.
+        [
+          'w172928913',
+          'L',
+          {
+            upper: 'dash:#9c8d74',
+            garden: 'fence',
+            drive: 'side',
+            paving: 'tarmac',
+            add: [{ at: [0.1, 6.5, 7.2, 8.7], wing: 2.8 }],
+          },
+        ],
+        [
+          'w172788363',
+          'R',
+          {
+            upper: 'dash:#9c8d74',
+            garden: 'fence',
+            drive: 'none',
+            fences: [['fence', [6.75, 7], [11.9, 20.5], 1.7, '#5f5144']],
+            add: [{ at: [0, 4.9, 7.2, 8.7], wing: 2.8 }],
+          },
+        ],
       ],
     },
     {
