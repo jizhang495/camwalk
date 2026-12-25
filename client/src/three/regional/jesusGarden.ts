@@ -155,3 +155,21 @@ export function bedShrub(k: Kit, x: number, z: number, w: number, h: number, see
     k.at(x, 0, z, 0, () => leafyShrub(k, [0, 0, 0], w, h, foliage(tone), { seed }))
   )
 }
+
+/** Black standard with a square lantern. */
+export function collegeLamp(k: Kit, x: number, z: number, height: number) {
+  const iron = 'enamel:#1f2324'
+  rigid(k, k.ground(x, z), () =>
+    k.at(x, 0, z, 0.3, () => {
+      k.cyl(0, 0.35, 0, 0.075, 0.12, 0.8, iron, 10)
+      k.cyl(0, height / 2, 0, 0.036, 0.055, height - 0.6, iron, 8)
+      const y = height - 0.42
+      k.cyl(0, y, 0, 0.1, 0.05, 0.08, iron, 6)
+      k.at(0, 0, 0, Math.PI / 4, () => {
+        k.cyl(0, y + 0.24, 0, 0.2, 0.12, 0.4, 'glass:#dcdcca', 4)
+        k.cyl(0, y + 0.51, 0, 0.05, 0.24, 0.15, iron, 4)
+      })
+      k.cyl(0, y + 0.62, 0, 0.012, 0.03, 0.1, iron, 5)
+    })
+  )
+}

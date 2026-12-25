@@ -144,6 +144,20 @@ function border(k: Kit, site: Feature, [a, b, c, d]: Vec2[]) {
         { seed: i + 2, size: 0.24 }
       )
     }
+  // Two round evergreens before the border. The first is in the photograph of
+  // 2000. The survey gives the size of both.
+  for (const [n, [x, z, w, h]] of [
+    [423.5, -547.6, 3.5, 3.1],
+    [435, -547.3, 2.8, 2.5],
+  ].entries())
+    leafyShrub(
+      k,
+      [x, (k.scope === 'building' ? 0 : walkHeight(x, z) - foundationLevel(site)) - 0.05, z],
+      w,
+      h,
+      foliage('#5f7c40'),
+      { seed: 9 + n, size: 0.3 }
+    )
 }
 
 export default {

@@ -13,7 +13,11 @@ import { halfHeight, pedestrian, radius } from '../../client/src/three/motor'
 import { openGround } from '../../client/src/three/regional/estatePlan'
 import { jesusFloor, jesusOpen } from '../../client/src/three/regional/jesusPassagePlan'
 import grounds from '../../client/src/three/regional/places/jesusCollege'
+import drive from '../../client/src/three/regional/places/jesusDrive'
+import orchard from '../../client/src/three/regional/places/jesusOrchard'
 import plan from '../../client/src/three/regional/places/plans/jesusCollege'
+import drivePlan from '../../client/src/three/regional/places/plans/jesusDrive'
+import orchardPlan from '../../client/src/three/regional/places/plans/jesusOrchard'
 import { streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 
@@ -97,25 +101,42 @@ test('Routes lead from the Chimney through the courts to the avenue', () => {
 test('The grounds stay inside their bounds and leave the drive, the gates and the paths open', (t) => {
   t.mock.method(TextureLoader.prototype, 'load', () => new Texture())
   t.mock.method(RGBELoader.prototype, 'load', () => new DataTexture())
-  const k = new Kit('district')
-  for (const _ of grounds.paint(k)) continue
-  const root = k.finish()
-  t.after(() => disposeGroup(root))
-  root.updateMatrixWorld(true)
-  let triangles = 0
-  root.traverse((o) => {
-    if (!(o instanceof Mesh)) return
-    const g = o.geometry
-    triangles += ((g.index?.count ?? g.attributes.position.count) / 3) * ((o as { count?: number }).count ?? 1)
-  })
-  assert.ok(triangles < 120_000, 'triangles ' + triangles)
-  const { min, max } = new Box3().setFromObject(root)
-  const [left, back, right, forward] = plan.bounds!
-  const gaps = [min.x - left, min.z - back, right - max.x, forward - max.z]
-  for (const gap of gaps) assert.ok(gap >= 0 && gap < 4, 'bounds ' + gaps.map((v) => v.toFixed(1)))
+  for (const [name, place, { bounds }, most] of [
+    ['college', grounds, plan, 120_000],
+    ['drive', drive, drivePlan, 45_000],
+    ['orchard', orchard, orchardPlan, 25_000],
+  ] as const) {
+    const k = new Kit('district')
+    for (const _ of place.paint(k) ?? []) continue
+    const root = k.finish()
+    t.after(() => disposeGroup(root))
+    root.updateMatrixWorld(true)
+    let triangles = 0
+    root.traverse((o) => {
+      if (!(o instanceof Mesh)) return
+      const g = o.geometry
+      triangles += ((g.index?.count ?? g.attributes.position.count) / 3) * ((o as { count?: number }).count ?? 1)
+    })
+    assert.ok(triangles < most, `${name} has ${triangles} triangles`)
+    const { min, max } = new Box3().setFromObject(root)
+    const [left, back, right, forward] = bounds!
+    const gaps = [min.x - left, min.z - back, right - max.x, forward - max.z]
+    for (const gap of gaps) assert.ok(gap >= 0 && gap < 4, `${name} bounds ` + gaps.map((v) => v.toFixed(1)))
+  }
   // The drive from Jesus Lane, the avenue, both sides of Chapel Court, the
-  // path before the library and the one that ends at the lane.
-  for (const id of ['w161180038', 'w27370197', 'w27370196', 'w27370198', 'w161063845', 'w161063843']) {
+  // path before the library, the one round the garages and the one that ends at the lane.
+  const open = [
+    'w161180038',
+    'w27370197',
+    'w27370196',
+    'w27370198',
+    'w161063845',
+    'w86332914',
+    'w161063843',
+    'w92736314',
+    'w86332936',
+  ]
+  for (const id of open) {
     const { points } = region.roads.find((f) => f.id === id)!
     for (let i = 1; i < points.length; i++) {
       const [a, b] = [points[i - 1], points[i]],
