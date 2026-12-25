@@ -20,7 +20,8 @@ function* notes({ options, joined, roof, depth, eaves, ridge, wings, main, garde
   const mapped = wings.slice(0, wings.length - (options.add?.length ?? 0))
   if (options.depth === undefined && mapped.some((w) => w.place === 'rear'))
     yield `no \`depth\`, so the main roof ends where the outline narrows, at ${metres(depth)}`
-  if (options.outrigger && !mapped.some((w) => w.place === 'rear')) {
+  if (plan.replaced) yield 'the rooms named in `add` behind the house take the place of its `outrigger`'
+  else if (options.outrigger && !mapped.some((w) => w.place === 'rear')) {
     const wish = outriggerDepth(options)
     const rooms = wings.filter((w) => w.place === 'rear' && w.wing && w.wing.eaves > 2)
     const deep = rooms.length
