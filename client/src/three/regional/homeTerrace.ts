@@ -318,7 +318,8 @@ export function terraceOpening(k: Kit, plan: HomePlan, o: Hole, paint: (y: numbe
       r = w / 2
     spandrels(k, x, top - r, r, wall)
     voussoirs(k, x, top - r, r, deep, ring, wall)
-    if (options.keystone) k.box(x, top + 0.13, 0.03, 0.17, 0.34, 0.09, ring.tint)
+    const { keystone } = options
+    if (keystone) k.box(x, top + 0.13, 0.03, 0.17, 0.34, 0.09, keystone === true ? ring.tint : keystone)
   } else if (front) head(k, plan, o, wall, !(o.style === 'plank' && options.storePaint))
   k.box(
     x,

@@ -366,7 +366,10 @@ test('A bay on the rear wall is drawn and solid, and boxes stand in the rear slo
       [0.2, 0.6],
       [0.7, 0.6],
     ],
-    walls: { rear: { bay: { ...garden, brick: 'gault:#654321' }, lower: [[0.8, 0.8, 1]] } },
+    walls: { rear: { bay: { ...garden, brick: 'gault:#654321', fascia: '#fedcba' }, lower: [[0.8, 0.8, 1]] } },
+    arch: 'segment',
+    lintel: 'brick:#456123',
+    allHeads: true,
   })
   const [{ edge }] = endBays(plan)
   assert.equal(edge.face, 'rear')
@@ -374,6 +377,8 @@ test('A bay on the rear wall is drawn and solid, and boxes stand in the rear slo
   // OUT counts towards the street, so the garden side is negative.
   const deep = Math.max(edge.p[1], edge.q[1])
   near(span(drawn(plan, coat('gault:#654321').tint), 2)[0], -deep - garden.out, 0.06)
+  assert.ok(span(drawn(plan, '#fedcba'), 2)[0] < -deep - garden.out, 'the board under its roof')
+  assert.ok(span(drawn(plan, coat('brick:#456123').tint), 2)[0] < -deep + 0.05, 'heads on the rear wall')
   const boxes = drawn(plan, coat('board:#123456').tint)
   assert.ok(span(boxes, 2)[1] < -plan.depth / 2, 'they stand behind the ridge')
   const [l, r] = span(boxes, 0)
@@ -396,6 +401,7 @@ test('Heads differ by floor, and a recess takes its size and the colour of its s
   const [plan] = pair('LR', 'lintelRow', change)
   const [l, r] = span(drawn(plan, '#123456'), 0)
   assert.ok(r - l > 0.85 && r - l < 1.05, String(r - l))
+  near(span(drawn(plan, '#123456'), 2)[0], -0.5, 0.1)
   // A curved brick head has many corners, a beam four.
   const levels = (tint: string) =>
     new Set(drawn(plan, tint).flatMap((f) => f.at.map((p) => p[1].toFixed(3)))).size

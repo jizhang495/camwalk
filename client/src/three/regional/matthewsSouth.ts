@@ -9,10 +9,8 @@ type Hex = `#${string}`
 type Side = 'L' | 'R'
 type Patch = NonNullable<HomeOptions['patches']>[number]
 type Fence = NonNullable<HomeOptions['fences']>[number]
-type Piece = NonNullable<HomeOptions['add']>[number]
 type Run = [from: number, to: number]
 const white = '#ebe8df'
-const brick = 'gault:#cbb483'
 const head = 'gault:#d0b780'
 
 /**
@@ -28,32 +26,6 @@ const railings = (deep: number, ...runs: Run[]): Fence[] =>
 /** Low planting at the foot of the wall where there is no lower ground floor. */
 const planting = (...runs: Run[]): Fence[] =>
   runs.map(([a, b]): Fence => ['hedge', [a, -0.42], [b, -0.42], 0.38])
-
-/**
- * Garden room behind the house: brick with white sashes under a white band and a small slate roof. The
- * real one is splayed and runs on into the sunk yard.
- */
-const gardenRoom = (from: number, to: number, depth: number): Piece => ({
-  at: [from, to, depth, depth + 0.65],
-  wing: {
-    eaves: 2.62,
-    ridge: 3.15,
-    roof: 'lean',
-    wall: brick,
-    cover: 'slate:#5d5f5e',
-    trim: white,
-    walls: {
-      rear: {
-        lower: [
-          [0.27, 0.8, 1],
-          [0.73, 0.8, 1],
-        ],
-      },
-      left: {},
-      right: {},
-    },
-  },
-})
 
 /** Back garden: boards on the left, a clipped hedge at the end, and boards on the right of the last one. */
 export type Plot = { deep: number; from?: number; to?: number; last?: boolean }
@@ -89,7 +61,6 @@ export function southHouse(id: string, end: Side, wide: number, about: About = {
       ? planting(run(0.1, 1.6), run(3.1, shop - 0.55))
       : []
     : railings(deep, run(0.07, 1.6), run(3.1, shop - 0.52))
-  const [l, r] = run(wide - Math.min(2.65, wide * 0.7), wide - 0.22)
   return [
     id,
     end,
@@ -103,7 +74,6 @@ export function southHouse(id: string, end: Side, wide: number, about: About = {
         ],
       }),
       fences: [...front, ...(plot ? plotLines(wide, depth, plot) : [])],
-      add: [gardenRoom(l, r, depth)],
       ...change,
     },
   ]

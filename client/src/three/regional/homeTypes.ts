@@ -101,6 +101,8 @@ export type Bay = {
   at?: number
   /** Face of a gable over the bay. */
   gable?: Finish
+  /** Board under a hipped roof, where it differs from `trim`. */
+  fascia?: Hex
   /** Colour of a parapet and the plain parts of a stone bay. */
   paint?: Hex
   /** Piers and heads in brick instead of stone. For the terraces with `thrift`. */
@@ -325,8 +327,8 @@ export type HomeOptions = Extra & {
   jambs?: Finish
   /** Heads with a gentle arch along their top. */
   camber?: boolean
-  /** Block at the top of the ring over a `round` door. */
-  keystone?: boolean
+  /** Block at the top of the ring over a `round` door, in the finish of the ring or a colour of its own. */
+  keystone?: boolean | Hex
   /** Colour of the store and passage doors in the front wall, which then have a head like the windows. */
   storePaint?: Hex
   /** Joints of a wall with every other course set back, from one height to another. */

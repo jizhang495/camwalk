@@ -49,7 +49,7 @@ const behind = (left: number, right: number, two: number, one: number): Row['add
   { at: [left, right, 7.2, 7.2 + two], wing: [4.7, 5.6, 'shed'] },
   { at: [left, right, 7.2 + two, 7.2 + two + one], wing: [2.3, 3, 'lean'] },
 ]
-/** 126A to 132: red arches over door and window, thin courses in pairs. */
+/** 126A to 132: red arches over door and window, flat white heads upstairs, thin courses in pairs. */
 const thin = {
   type: 'bandedRow',
   edge: 2,
@@ -57,6 +57,9 @@ const thin = {
   sides: brown,
   arch: 'segment',
   lintel: red,
+  upperArch: 'flat',
+  upperLintel: white,
+  reveals: '#efede6',
   sill: '#e9e7df',
   frame: '#efede6',
   gutter: '#26282a',
@@ -77,7 +80,10 @@ const thin = {
   stackRows: 1,
   pots: 5,
 } satisfies Partial<Row>
-/** Zulu Cottages: one sash over another under white arches. The stacks stand over the back rooms. */
+/**
+ * Zulu Cottages: one sash over another, the lower ones under white arches, the upper ones under a flat
+ * head at the gutter. The stacks stand over the back rooms.
+ */
 const zulu = {
   type: 'plainRow',
   edge: 2,
@@ -85,6 +91,7 @@ const zulu = {
   sides: brown,
   arch: 'segment',
   lintel: 'painted:#e9e7df',
+  upperArch: 'flat',
   sill: '#e6e4dc',
   frame: '#efede6',
   gutter: '#26282a',
@@ -290,7 +297,13 @@ export default {
         [
           'w430813441',
           'R',
-          { wall: sooty, paint: '#1c1d20', glazing: 'sash', outrigger: { side: 'far', two: 3.6, one: 1.4 } },
+          {
+            wall: sooty,
+            paint: '#1c1d20',
+            glazing: 'sash',
+            reveals: '#e9e7df',
+            outrigger: { side: 'far', two: 3.6, one: 1.4 },
+          },
         ],
       ],
     },
@@ -324,12 +337,22 @@ export default {
         [
           'w430813426',
           'R',
-          { wall: 'gault:#ab9a70', paint: '#24483c', outrigger: { side: 'far', two: 3.9, one: 1.3 } },
+          {
+            wall: 'gault:#ab9a70',
+            paint: '#24483c',
+            reveals: '#e9e7df',
+            outrigger: { side: 'far', two: 3.9, one: 1.3 },
+          },
         ],
         [
           'w430813415',
           'L',
-          { wall: 'gault:#ab9a70', paint: '#2c211c', outrigger: { side: 'far', two: 3.6, one: 1 } },
+          {
+            wall: 'gault:#ab9a70',
+            paint: '#2c211c',
+            reveals: '#e9e7df',
+            outrigger: { side: 'far', two: 3.6, one: 1 },
+          },
         ],
         [
           'w430813403',

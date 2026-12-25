@@ -93,6 +93,8 @@ export type TerraceOptions = {
   arch?: Arch
   /** Heads of the upper windows where they have another shape. */
   upperArch?: Arch
+  /** Heads over the openings named in `walls` as well, not just in front. */
+  allHeads?: boolean
   /** Small sunk ornament in the middle of each stone lintel. */
   motif?: boolean
   /** Keystones over the front windows, and over the door below a flared head. */

@@ -563,12 +563,14 @@ function check(b: Feature, doors: string, { type, homes: _homes, ...row }: HomeR
     look(o.dormerWall, finish, 'dormerWall')
     look(o.porchFace, finish, 'porchFace')
     look(o.upstand, hex, 'upstand')
+    if (o.keystone !== true) look(o.keystone || undefined, hex, 'keystone')
     for (const patch of o.patches ?? []) look(patch[4], finish, 'patch')
     look(o.cover, covering, 'cover')
     look(o.hood, o.hood?.startsWith('#') ? hex : covering, 'hood')
     for (const bay of [o.bay, o.walls?.left?.bay, o.walls?.right?.bay, o.walls?.rear?.bay]) {
       for (const key of ['apron', 'base', 'gable', 'brick'] as const) look(bay?.[key], finish, 'bay ' + key)
       look(bay?.paint, hex, 'bay paint')
+      look(bay?.fascia, hex, 'bay fascia')
     }
     for (const { wall, cover } of [o.outrigger || []].flat()) {
       look(wall, finish, 'outrigger wall')

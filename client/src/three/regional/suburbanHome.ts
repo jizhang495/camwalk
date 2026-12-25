@@ -516,7 +516,13 @@ function paintBlock(k: Kit, plan: HomePlan, block: Block) {
         if (
           options.thrift &&
           !far &&
-          terraceOpening(k, plan, o, paint, block === plan.main && edge.face === 'front')
+          terraceOpening(
+            k,
+            plan,
+            o,
+            paint,
+            block === plan.main && (edge.face === 'front' || !!options.allHeads)
+          )
         )
           continue
         if (o.kind === 'shop') paintShop(k, plan, o, edge)

@@ -1,4 +1,4 @@
-import type { Home, HomeChange, HomeOptions } from './homeTypes'
+import type { Home, HomeChange, HomeOptions, WallPlan } from './homeTypes'
 
 // The town house of St Matthew's Gardens, built about 2000 and repeated all
 // round the square. From its window end W to its store end S it is five metres
@@ -11,8 +11,19 @@ const brick = 'gault:#cbb483'
 
 /** Heights over the pavement. Most backs are one long slope, those of the north block a second mansard. */
 export const longBack = { ridgeAt: 2.9, rearEaves: 5.5, depth: 7.3 } satisfies HomeOptions
-/** The mapped fronts step by a few centimetres. So each house keeps a mansard of its own, with the ridge in the middle. */
-export const steepBack = { crown: 3.65, depth: 7.3 } satisfies HomeOptions
+/**
+ * The mapped fronts step by a few centimetres. So each house keeps a mansard of its own, with the ridge
+ * in the middle. No photograph shows the back. The survey has two bumps to a house on the rear slope of 10,
+ * 12, 22 and 24, two metres or so apart, so all of them have two dormers there. Their size is that in front.
+ */
+export const steepBack = {
+  crown: 3.65,
+  depth: 7.3,
+  rearDormers: [
+    [0.3, 0.6, 2, 7.45, 0.5],
+    [0.74, 0.6, 2, 7.45, 0.5],
+  ],
+} satisfies HomeOptions
 export const townRow = {
   type: 'mansardRow',
   eaves: 6.5,
@@ -25,6 +36,7 @@ export const townRow = {
   // Segmental heads, courses and the cogged cornice are of the same brick, seen in a slightly warmer light.
   lintel: 'gault:#d0b780',
   arch: 'segment',
+  allHeads: true,
   dentil: 'gault:#c9b17f',
   cogged: 'eaves',
   band: 'gault:#c9b17f',
@@ -44,6 +56,8 @@ export const townRow = {
   tall: [1.45, 1.5],
   door: 2.35,
   porch: 'recess',
+  porchSize: [0.95, 0.75],
+  stepColour: '#8a867c',
   doorStyle: 'tall',
   paint: white,
   lower: [[0.18, 0.85, 1]],
@@ -58,7 +72,9 @@ export const townRow = {
   pots: 1,
   garden: 'open',
   paving: 'flags',
+  // Railings stand on one course of dark blue bricks.
   gardenWall: 'gault:#43464a',
+  railFoot: 0.12,
   drive: 'none',
   bins: false,
 } satisfies HomeChange & { type: 'mansardRow' }
@@ -90,29 +106,33 @@ function railings(deep: number, ...runs: [from: number, to: number][]): Fence[] 
   ])
 }
 
-type Piece = NonNullable<HomeOptions['add']>[number]
-/** Brick bay of the garden room with a white band under small slates. The real one is splayed. */
-const gardenBay = (from: number, to: number, depth: number): Piece => ({
-  at: [from, to, depth, depth + 0.65],
-  wing: {
-    eaves: 2.6,
-    ridge: 3.15,
-    roof: 'lean',
-    wall: brick,
-    cover: 'slate:#6a6f72',
-    trim: white,
-    walls: {
-      rear: {
-        lower: [
-          [0.27, 0.8, 1],
-          [0.73, 0.8, 1],
-        ],
-      },
-      left: {},
-      right: {},
+/**
+ * Garden front, seen in photographs of 92 (June 2025), 149 (February 2026) and 17 (April 2026): a splayed
+ * bay with four sashes under a white band and a small slate roof at the store end, one sash beside it and
+ * two above. The real bay runs on down into the sunk yard.
+ */
+export function gardenFront(end: 'L' | 'R', wide: number): WallPlan {
+  // From the garden the store end is on the other hand.
+  const at = (u: number) => (end === 'L' ? u : 1 - u)
+  const broad = Math.min(2.6, wide * 0.62)
+  const middle = at((0.15 + broad / 2) / wide)
+  const beside: Window = [at(0.8), 0.85, 1]
+  return {
+    bay: {
+      shape: 'canted',
+      storeys: 1,
+      wide: broad,
+      out: 0.65,
+      top: 'hip',
+      brick,
+      fascia: white,
+      lights: 2,
+      at: middle,
     },
-  },
-})
+    lower: [beside],
+    upper: [[middle, 0.85, 1], beside],
+  }
+}
 /** Paving before the store door, which the path to the front door leaves out: low strips from the footway to the wall. */
 function threshold(deep: number, from: number, to: number): Fence[] {
   const count = Math.ceil((to - from) / 0.23)
@@ -161,8 +181,6 @@ type About = {
   store?: Hex
   /** Without a lower ground floor there is no sunk yard and no railing. */
   yard?: boolean
-  /** Canted bay of the rear in the game a square one. `false` where nobody comes behind the house. */
-  bay?: boolean
   /** From the wall to the railing, which stands at the back of the footway. */
   deep?: number
   plot?: Plot
@@ -176,13 +194,12 @@ export function townHouse(
   id: string,
   end: 'L' | 'R',
   wide: number,
-  { door = '#3a4046', store = white, yard = true, bay = true, deep = 1, plot, change = {} }: About = {}
+  { door = '#3a4046', store = white, yard = true, deep = 1, plot, change = {} }: About = {}
 ): Home {
   const at = (u: number) => (end === 'L' ? u : wide - u)
   const run = (a: number, b: number): [number, number] => (end === 'L' ? [at(a), at(b)] : [at(b), at(a)])
   const depth = change.depth ?? 7.3
   const yards = [run(0.07, 1.6), run(3.1, wide * 0.86 - 0.52)]
-  const [l, r] = run(wide - 2.65, wide - 0.15)
   return [
     id,
     end,
@@ -197,21 +214,8 @@ export function townHouse(
       walls: {
         left: {},
         right: {},
-        rear: {
-          // Seen from the garden the store end is on the other hand.
-          lower: bay
-            ? [[end === 'L' ? 0.8 : 0.2, 0.85, 1]]
-            : [
-                [0.3, 0.85, 1],
-                [0.7, 0.85, 1],
-              ],
-          upper: [
-            [0.25, 0.85, 1],
-            [0.75, 0.85, 1],
-          ],
-        },
+        rear: gardenFront(end, wide),
       },
-      ...(bay && { add: [gardenBay(l, r, depth)] }),
       ...change,
     },
   ]

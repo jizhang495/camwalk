@@ -79,6 +79,8 @@ const row = {
   pots: 4,
   stackWall: 'gault:#7d7058',
 } satisfies HomeChange & { type: 'lintelRow' }
+/** 7 and 9. */
+const painted: HomeChange = { wall: sooty, paint: '#232528', doorStyle: 'long', reveals: '#eceae2' }
 const west = { ...row, edge: 0 },
   east = { ...row, edge: 2 }
 
@@ -86,7 +88,8 @@ export default {
   footway: 1.55,
   tarmac: true,
   homes: [
-    // 1 to 9. Round white heads over the doors and brick brackets under the eaves.
+    // 1 to 9. Round white heads with foot blocks over the doors and brick brackets under the
+    // eaves. 7 and 9 have the sides of their windows and doors painted white.
     {
       ...west,
       depth: 7.9,
@@ -95,6 +98,7 @@ export default {
       wall: stock,
       porch: 'round',
       keystone: true,
+      imposts: '#eceae2',
       dentil: 'gault:#7f7156',
       cogged: 'none',
       ...two(0.92, 1),
@@ -111,8 +115,8 @@ export default {
                 paint: '#33475f',
                 outrigger: room('left', 6.5, 0, { roof: 'shed', eaves: 4.6, ridge: 5.2 }),
               },
-              3: { ridge: 8, wall: sooty, paint: '#232528', doorStyle: 'long', outrigger: room('right', 3, 3) },
-              4: { wall: sooty, paint: '#232528', doorStyle: 'long', outrigger: room('left', 2.5, 2) },
+              3: { ...painted, ridge: 8, outrigger: room('right', 3, 3) },
+              4: { ...painted, outrigger: room('left', 2.5, 2) },
             },
           },
         ],
@@ -137,6 +141,8 @@ export default {
             sill: '#a79f8b',
             frame: '#2a2725',
             porch: 'round',
+            // Bricks on end, just warmer than the wall.
+            ring: 'gault:#c0a978',
             door: 1.08,
             paint: '#1f6466',
             lower: [[0.62, 0.86, 1]],

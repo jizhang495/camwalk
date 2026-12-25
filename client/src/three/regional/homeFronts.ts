@@ -757,14 +757,18 @@ export function paintDoor(k: Kit, plan: HomePlan, o: Hole, wall: (y: number) => 
       ring = coat(options.ring ?? options.lintel ?? options.quoins ?? options.wall ?? 'brick')
     spandrels(k, x, top - r, r, around)
     voussoirs(k, x, top - r, r, deep, ring, around)
-    if (options.keystone) k.box(x, top + 0.13, 0.03, 0.17, 0.34, 0.09, ring.tint)
+    const { keystone } = options
+    if (keystone) k.box(x, top + 0.13, 0.03, 0.17, 0.34, 0.09, keystone === true ? ring.tint : keystone)
     return
   }
   // Inner wall of the porch with the door in a glazed screen.
   const inner = coat(options.upper ?? 'render')
   panel(k, x - w / 2, x + w / 2, low, top, -deep + 0.002, shaded(inner, 0.7))
   leaf(k, plan, x, low, Math.min(1.02, w - 0.1), Math.min(high - 0.08, 2.32), -deep + 0.01, style)
-  k.box(x, low - 0.05, 0, w - 0.02, 0.1, 0.34, options.stepColour ?? '#8e4a38')
+  // A step with a colour of its own runs in to the door and hides the bricks of the floor.
+  if (options.stepColour)
+    k.box(x, low - 0.046, (0.17 - deep) / 2, w - 0.006, 0.1, deep + 0.17, options.stepColour)
+  else k.box(x, low - 0.05, 0, w - 0.02, 0.1, 0.34, '#8e4a38')
   if (o.kind === 'recess') return
   const around = wall(top - 0.1)
   spandrels(k, x, top - r, r, around)
@@ -1366,6 +1370,8 @@ export function hipOver(k: Kit, plan: HomePlan, bay: PlacedBay, line: Vec2[], y:
       )
     }
   for (let i = 1; i < ring.length; i++)
-    onFacet(k, ring[i - 1], ring[i], (l) => sheet(k, 0, l, y - 0.05, y + 0.06, 0, options.trim ?? '#e9e8e1'))
+    onFacet(k, ring[i - 1], ring[i], (l) =>
+      sheet(k, 0, l, y - 0.05, y + 0.06, 0, bay.fascia ?? options.trim ?? '#e9e8e1')
+    )
   underside(k, ring, y - 0.05, '#d6d3ca')
 }
