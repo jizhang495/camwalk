@@ -53,6 +53,9 @@ const two: HomeOptions['upperWindows'] = [
 /** Two lights with a moulded pillar between them. */
 const twin: HomeOptions['upperWindows'] = [[0.73, 1.5, 2]]
 
+/** Fences between the back gardens. They end at the gardens of the next street. */
+const plot = (deep: number): HomeOptions['yard'] => ({ deep, kind: 'fence', gate: 'none' })
+
 const west = {
   type: 'stoneBayRow',
   edge: 0,
@@ -77,6 +80,7 @@ const west = {
   stackRows: 1,
   pots: 4,
   gardenWall: 'gault:#a08d68',
+  yard: plot(16),
 } satisfies Partial<HomeRow>
 const east = {
   edge: 2,
@@ -85,6 +89,7 @@ const east = {
   gutter: '#25272a',
   stackRows: 1,
   gardenWall: 'gault:#a8987a',
+  yard: plot(18),
 } satisfies Partial<HomeRow>
 const cottage = {
   type: 'plainRow',
@@ -175,6 +180,7 @@ export default {
             potColour: '#d8c79e',
             walls: { left: {} },
             outrigger: false,
+            yard: false,
             garden: 'wall',
             // The garden wall runs on to the yard of the corner house. A gravel
             // path enters beside the gable.
