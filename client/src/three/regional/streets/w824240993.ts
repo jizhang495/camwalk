@@ -736,7 +736,7 @@ export default {
     },
     // Garden buildings behind 46, 40 and 38.
     { type: 'shed', edge: 1, eaves: 2.3, ridge: 3.3, homes: [['w1387835790', 'C']] },
-    { type: 'garage', edge: 3, eaves: 2.6, ridge: 2.6, homes: [['w1387835810', 'C']] },
+    { type: 'garage', wall: buff, edge: 3, eaves: 2.6, ridge: 2.6, homes: [['w1387835810', 'C']] },
     { type: 'shed', edge: 0, eaves: 2.3, ridge: 2.8, homes: [['w1387835811', 'C']] },
   ],
 } satisfies StreetStudy
