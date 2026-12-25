@@ -430,8 +430,18 @@ test('Doors and windows stay inside their walls and each home opens at the groun
         const w = long(edge)
         const holes = openings(p, block, edge)
         if (joinedEdge(edge)) assert.equal(holes.length, 0, p.id)
-        const roof = Math.min(...wallTop(block.planes, edge).map((t) => t[1]))
+        const tops = wallTop(block.planes, edge)
+        // The wall of a gable rises between its corners, with a window up there.
+        const above = (x: number) => {
+          const i = Math.max(
+              1,
+              tops.findIndex((t) => t[0] >= x)
+            ),
+            [[s, low], [e, high]] = [tops[i - 1], tops[i]]
+          return low + ((x - s) / (e - s)) * (high - low)
+        }
         holes.forEach((o, i) => {
+          const roof = Math.min(above(o.x - o.w / 2), above(o.x + o.w / 2))
           const about = [p.id, p.type, edge.face, o.kind, o.x].join(' ')
           // A passage runs along the party wall.
           const beside = o.kind === 'passage' ? jamb - 0.001 : 0.05
