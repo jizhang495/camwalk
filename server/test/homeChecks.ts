@@ -6,6 +6,7 @@ import { withinCity } from '@camwalk/shared'
 import * as T from 'three'
 import { city, type Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
+import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
 import { foundationLevel } from '../../client/src/three/foundations'
 import type { Kit } from '../../client/src/three/kit'
 import { paintGarden } from '../../client/src/three/regional/homeGarden'
@@ -658,8 +659,127 @@ function changedStreets() {
   }
 }
 
+/** Garden doors, garages and front doors stand on the ground before them. */
+function standsOnGround(p: HomePlan) {
+  for (const block of [p.main, ...p.wings])
+    for (const edge of block.edges)
+      for (const o of openings(p, block, edge)) {
+        const door = o.kind !== 'window'
+        // Glass down to the floor is a garden door.
+        if (!door && (o.low > 0.6 || o.top - o.low < 1.9)) continue
+        // A front door may have a step. A hatch above the ground is no door.
+        const front = block === p.main && edge.face === 'front' && o.kind !== 'passage' && o.style !== 'garage'
+        if (o.low > 1.2) continue
+        const w = long(edge)
+        const [du, dv] = [(edge.q[0] - edge.p[0]) / w, (edge.q[1] - edge.p[1]) / w]
+        const grounds = [-0.5, -0.25, 0, 0.25, 0.5].map((s) => {
+          const x = o.x + s * o.w
+          const at: Vec2 = [edge.p[0] + x * du + 0.3 * dv, edge.p[1] + x * dv - 0.3 * du]
+          return walkHeight(...toWorld(p.frame, at)) - p.datum
+        })
+        const above = o.low - Math.max(...grounds)
+        assert.ok(
+          above > -0.03 && above < (front ? 0.4 : 0.14),
+          [p.id, edge.face, o.kind, above.toFixed(2), 'over the ground'].join(' ')
+        )
+      }
+}
+
+/** The garden round a corner keeps off the pavement of the side street. */
+function keepsOffSideStreets(p: HomePlan) {
+  const near = spansNear(p.frame).filter(
+    ({ f: { tags } }) =>
+      tags.name && tags.name !== p.way.tags.name && /residential|tertiary|primary/.test(tags.highway)
+  )
+  for (const { kind, a, b } of p.garden?.items ?? [])
+    for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+      const at: Vec2 = [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]
+      if (at[0] > -0.1 && at[0] < p.wide + 0.1) continue
+      const [x, z] = toWorld(p.frame, at)
+      for (const { f, a, b } of near) {
+        const gap = Math.sqrt(nearest(x, z, a, b)) - roadWidth(f) / 2 - footWidth(f)
+        assert.ok(gap > -0.1, `${p.id} ${kind} stands ${gap.toFixed(2)} m in the pavement of ${f.tags.name}`)
+      }
+    }
+}
+
+const hub: Vec2 = [2359.4, 965.1] // Hobart Road
+/**
+ * Leads a route from the hub along the streets, from each home to the next, and from the street in
+ * front of every home to its door and back. So each door has a way to and from every other place.
+ */
+function leadsHome(streets: ReturnType<typeof listed>) {
+  const lost: string[] = []
+  // Most routes share their way along the streets. Look at each leg once.
+  const seen = new Set<string>()
+  function follow(id: string, from: Vec2, to: Vec2, reach: number) {
+    const route = walkingRoute(from, to)
+    if (!route.length || distance(route.at(-1)!, to) > reach)
+      return lost.push(`${id} has no way from ${from.map(Math.round)} to ${to.map(Math.round)}`)
+    for (const [i, b] of route.entries()) {
+      const a = route[i - 1]
+      if (!i || seen.has(a + ' ' + b)) continue
+      seen.add(a + ' ' + b)
+      const n = Math.ceil(distance(a, b) / 0.04)
+      for (let j = 0; j <= n; j++) {
+        const at: Vec2 = [a[0] + ((b[0] - a[0]) * j) / (n || 1), a[1] + ((b[1] - a[1]) * j) / (n || 1)]
+        if (streetClear(...at, 0)) continue
+        lost.push(`${id} has a way through something solid at ${at.map((v) => v.toFixed(1))}`)
+        break
+      }
+    }
+  }
+  let last = hub
+  const stops = streets.map(({ ids }) =>
+    ids.flatMap((id) =>
+      homePlans.get(id)!.flatMap((p) => {
+        if (p.far || !p.garden || /none|garage/.test(p.options.doorStyle ?? '')) return []
+        const door = toWorld(p.frame, [p.door, p.options.porch === 'glazed' ? -1.85 : -0.6])
+        return withinCity(...door) ? [{ id: p.id, door, street: onStreet(p.way.points, door) }] : []
+      })
+    )
+  )
+  // Go on to the street which is nearest, and along each one from end to end.
+  const left = new Set(stops.filter((list) => list.length))
+  while (left.size) {
+    const next = [...left].reduce((a, b) =>
+      distance(a[0].street, last) <= distance(b[0].street, last) ? a : b
+    )
+    left.delete(next)
+    for (const { id, door, street } of next) {
+      if (distance(last, street) > 1) {
+        follow(id, last, street, 6)
+        follow(id, street, last, 6)
+      }
+      follow(id, street, door, 1.7)
+      follow(id, door, street, 6)
+      last = street
+    }
+  }
+  assert.deepEqual(lost, [])
+}
+/** The middle of the street in front of a door, or its pavement where the street is the edge of the walk. */
+function onStreet(line: Vec2[], [x, z]: Vec2): Vec2 {
+  const middle = line
+    .slice(1)
+    .map((b, i): Vec2 => {
+      const [ax, az] = line[i]
+      const [dx, dz] = [b[0] - ax, b[1] - az]
+      const t = Math.min(1, Math.max(0, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)))
+      return [ax + t * dx, az + t * dz]
+    })
+    .reduce((a, b) => (distance(a, [x, z]) <= distance(b, [x, z]) ? a : b))
+  for (let t = 0; t < 1; t += 0.02) {
+    const at: Vec2 = [middle[0] + t * (x - middle[0]), middle[1] + t * (z - middle[1])]
+    if (streetClear(...at, 0.4)) return at
+  }
+  return middle
+}
+
 // Every fault of a street is reported at once.
 function checkStreets(streets: ReturnType<typeof listed>) {
+  if (streets.length)
+    test('A planned route leads to every front door and back to the street', () => leadsHome(streets))
   for (const { id, name, ids } of streets)
     test(`${ids.length} homes of ${name} (${id}) are closed, solid, open at their doors and light`, () => {
       const homes = ids.flatMap((home) => homePlans.get(home)!)
@@ -703,6 +823,10 @@ function checkStreets(streets: ReturnType<typeof listed>) {
         const garden = gardenOf(p)
         attempt(() => isSolid(p, faces(p), garden))
         attempt(() => keepsGardenOpen(p))
+        if (!p.far) {
+          attempt(() => standsOnGround(p))
+          attempt(() => keepsOffSideStreets(p))
+        }
         attempt(() => {
           const count = faces(p).count + garden.count
           // A block of flats counts as several homes.
