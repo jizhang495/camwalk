@@ -28,8 +28,10 @@ const onPavement = (way: string, side: number, x: number, z: number) =>
 // w1000934605 stand 1.1 m from the kerb of the Corrie Road loop. The map draws
 // the fronts of 31 to 45 Suez Road up to 1 m too near the kerb. The same two homes on
 // Manhattan Drive and three rows of St Matthew's Gardens stand in the footway.
+// The poles of York Street stand on a footway which is 1.2 m wide on the map.
 // Somewhere across each of them there has to be room for a walker.
 const narrowed = new Set([
+  'w1014648362',
   'w4196808',
   'w1113762765',
   'w1113730546',
