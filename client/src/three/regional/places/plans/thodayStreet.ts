@@ -165,6 +165,20 @@ const square = ([x, z]: Vec2, half: number): [Vec2, Vec2, Vec2, Vec2] => [
 export default {
   bounds: [2017, 334, 2109, 550],
   ways: ['w3959590'],
+  // Crowns over the back gardens in the height survey. The kinds are not known.
+  trees: [
+    [2088.8, 277, 7.1, 4],
+    [2074, 304.3, 7, 4.5],
+    [2071.8, 323, 5.5, 3.6],
+    [2081.8, 327, 12, 5],
+    [2057.8, 354, 17.8, 11],
+    [2049.8, 377, 5.9, 4],
+    [2041.7, 415, 5, 3.4],
+    [2037.7, 439, 5.1, 3.4],
+    [2024.7, 449, 5.4, 3.6],
+    [2017.7, 455, 6.2, 4],
+    [2026.7, 469, 4.8, 3.2],
+  ],
   walls: gates.map(([name, from, to, high]): [string, Vec2[], number, number] => [
     'gate-' + name,
     [on(...from).at, on(...to).at],

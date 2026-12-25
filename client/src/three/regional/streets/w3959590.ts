@@ -85,6 +85,8 @@ const plain = {
   stackRows: 1,
   pots: 5,
 } satisfies Partial<Row>
+/** Board fences and a gate to the lane behind 63 to 89, which is in sight of St Philip's Road. */
+const yard: Row['yard'] = { deep: 19, gate: 'left', kind: 'fence' }
 /** Yellow gauged bricks over the openings and down their sides, as at 36 and 40. */
 const unpainted = { lintel: yellow, arch: 'gauged' } as const
 /** 147 to 167: gault pairs of the 1930s under brown tiles, as in Catharine Street. */
@@ -141,6 +143,7 @@ export default {
       eaves: 5.8,
       ridge: 8,
       depth: 7.8,
+      yard,
       garden: 'wall',
       gardenWall: 'gault:#a39372',
       homes: [
@@ -169,6 +172,7 @@ export default {
       eaves: 5.6,
       ridge: 7.7,
       depth: 7.65,
+      yard,
       homes: [
         ['w133631856', 'L', { paint: black, stretch: [0.41, 0], outrigger: wing(2.5, 2) }],
         ['w430813504', 'R', { ...unpainted, paint: wine, outrigger: wing(3.3, 1) }],
@@ -441,8 +445,8 @@ export default {
     // and red bricks, so this one is red.
     {
       ...pair,
-      wall: 'brick:#8f5f4c',
-      stackWall: 'brick:#86594a',
+      wall: 'brick:#8f6a58',
+      stackWall: 'brick:#866355',
       depth: 8.1,
       rear: 2.7,
       homes: [
