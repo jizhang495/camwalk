@@ -13,7 +13,8 @@ import { nearest, regionalFurniture, streetClear } from '../../client/src/three/
 // side. The corner houses w172791766 and w172788328 reach the carriageway of Gisborne
 // Road. 2A Vinery Road, w134016453, and Vinery House, w132854414, reach the kerb,
 // and so do corners of w579045606 and w580266526 on Manhattan Drive, and the older
-// terrace w170463190 at the Coleridge Road end of Hobart Road.
+// terrace w170463190 at the Coleridge Road end of Hobart Road. On Ross Street the
+// corner building of Mill Road, w1093985822, is drawn up to the kerb.
 const onPavement = (way: string, side: number, x: number, z: number) =>
   (way === 'w4196885' && side > 0 && x > 2467 && x < 2480.5) ||
   (way === 'w4196884' && side > 0 && ((x > 2165.5 && x < 2172.5) || (x > 2252 && x < 2261))) ||
@@ -21,7 +22,8 @@ const onPavement = (way: string, side: number, x: number, z: number) =>
   // The street is drawn a little wider than the gap between its old houses.
   (way === 'w143954794' && z > 448 && z < 536) ||
   (way === 'w3994652' && side < 0 && ((x > 1063 && x < 1064) || (x > 1140 && x < 1141.2))) ||
-  (way === 'w4196804' && side < 0 && x > 2040 && x < 2049)
+  (way === 'w4196804' && side < 0 && x > 2040 && x < 2049) ||
+  (way === 'w143755562' && side > 0 && z > 732.5 && z < 745.5)
 // Old houses, gardens and street trees reach into the drawn footways of Hobart,
 // Mawson and Glisson Roads and Norwich Street. On Sturton Street north of Sleaford Street the fronts of
 // w134271460 and w50926432 do, and the garden walls of Oswald Terrace. The flats
