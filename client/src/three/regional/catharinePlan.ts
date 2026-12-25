@@ -65,6 +65,84 @@ export const schoolCourt = {
   arch: { from: 8.8, to: 11.2 },
 }
 
+/**
+ * Jubilee Terrace. U runs along its own front on St Philip's Road, which the
+ * survey shows further west than the outline and turned by about two degrees.
+ */
+export const jubilee = {
+  id: 'w133643337',
+  edge: 4,
+  /** Ends of its front in the frame of the outline. */
+  start: [-7.1, -1.2] as Vec2,
+  finish: [19.2, -0.1] as Vec2,
+  wide: 26.3,
+  /** Party walls of the five houses. The two flats stand east of the last. */
+  homes: [0, 4.1, 8.2, 12.3, 16.4, 20.5],
+  /** Cut corner towards Catharine Street. */
+  splay: 1.5,
+  back: 8.35,
+  /** Backs of the ground floor, of the first house and of the others. */
+  first: 9.3,
+  rear: 9.75,
+  /** Rooms of the first floor over it. */
+  rooms: [
+    [5.1, 7.7],
+    [9.7, 12.3],
+    [14.6, 16.4],
+    [16.4, 18.5],
+    [23.1, 25.8],
+  ] as Vec2[],
+  yard: 17,
+}
+/** Place on the map of a point on the front of Jubilee Terrace. */
+export const onJubilee = (() => {
+  const at = frontOf(jubilee.id, jubilee.edge)
+  if (!at) return
+  const [a, b] = [at(...jubilee.start), at(...jubilee.finish)]
+  const size = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    [c, s] = [(b[0] - a[0]) / size, (b[1] - a[1]) / size]
+  return (u: number, v: number): Vec2 => [a[0] + c * u + s * v, a[1] + s * u - c * v]
+})()
+
+/** 19 to 33 Cavendish Place, from the north. The first two homes stand back. */
+export const cavendish = {
+  id: 'w133496590',
+  edge: 2,
+  step: 4.07,
+  count: 8,
+  back: [1.1, 1.1, 0, 0, 0, 0, 0, 0],
+  /** Depth of a home, with its garden room, and the end of the yards. */
+  deep: 10.9,
+  yard: 18.4,
+  /** Two-storey wing at the south end. */
+  wing: { wide: 2.7, set: 0.3, deep: 8 },
+}
+
+/** 67 and 69 Catharine Street, with a cut corner towards St Philip's Road. */
+export const corner69 = {
+  id: 'w133641306',
+  edge: 2,
+  /** Party wall between the homes, and the corners of the outline from the front round to the back. */
+  party: 3.75,
+  splay: [
+    [7.6, 0],
+    [9.42, 1.12],
+  ] as [Vec2, Vec2],
+  /** Inner sides of the back range and the ends of its two parts. */
+  deep: 7.95,
+  range: { left: 1.7, end: 12.3 },
+  low: { left: 2.6, end: 14.7 },
+}
+/** 120 Catharine Street, between two gates. */
+export const former120 = {
+  id: 'w133636140',
+  edge: 4,
+  left: 0,
+  right: 5.2,
+  deep: 8.05,
+  range: { right: 3.34, end: 17.28 },
+}
+
 type Ring = [string, Vec2[]]
 const rings: Ring[] = [],
   solids: Solid[] = []
@@ -95,6 +173,98 @@ const rings: Ring[] = [],
       quad('sedgwick-73-bins', at, [left, 1.35], [0.85, front], 1.35)
     )
   }
+}
+if (onJubilee) {
+  const { id, wide, splay, first, rear, homes, yard } = jubilee,
+    at = onJubilee
+  const map = (...ring: Vec2[]) => ring.map(([u, v]) => at(u, v))
+  rings.push([
+    id,
+    map(
+      [0, 0],
+      [wide - splay, 0],
+      [wide, splay],
+      [wide, rear],
+      [homes[1], rear],
+      [homes[1], first],
+      [0, first]
+    ),
+  ])
+  solids.push(
+    ...solidLine('jubilee-back', map([0, first], [0, yard], [homes[5], yard]), 0.12, 1.8),
+    ...homes.slice(1).flatMap((u, i) => solidLine('jubilee-side-' + i, map([u, rear], [u, yard]), 0.12, 1.8)),
+    ...solidLine('jubilee-wall', map([homes[5] + 0.2, yard], [wide, yard]), 0.22, 2.25)
+  )
+}
+{
+  const { id, edge, step, count, back, deep, yard, wing } = cavendish,
+    at = frontOf(id, edge)
+  if (at) {
+    const map = (...ring: Vec2[]) => ring.map(([u, v]) => at(u, v))
+    const [turn, end] = [2 * step, count * step]
+    rings.push([
+      id,
+      map(
+        [0, back[0]],
+        [turn, back[0]],
+        [turn, 0],
+        [end, 0],
+        [end, wing.set],
+        [end + wing.wide, wing.set],
+        [end + wing.wide, wing.set + wing.deep],
+        [end, wing.set + wing.deep],
+        [end, deep],
+        [turn, deep],
+        [turn, deep + back[0]],
+        [0, deep + back[0]]
+      ),
+    ])
+    for (let i = 0; i <= count; i++) {
+      const v = deep + (back[Math.min(i, count - 1)] ?? 0) + (i === 2 ? back[1] : 0)
+      solids.push(...solidLine('cavendish-place-yard-' + i, map([i * step, v], [i * step, yard]), 0.12, 1.75))
+    }
+    solids.push(...solidLine('cavendish-place-back', map([0, yard], [end, yard]), 0.12, 1.75))
+  }
+}
+/** Points on the side of 67 and 69 to St Philip's Road, by their depth. */
+export const besidePhilip = (v: number): Vec2 => [9.42 - 0.0899 * (v - 1.12), v]
+{
+  const { id, edge, deep, range, low, splay } = corner69,
+    at = frontOf(id, edge)
+  if (at)
+    rings.push([
+      id,
+      (
+        [
+          [0, 0],
+          ...splay,
+          besidePhilip(low.end),
+          [low.left, low.end],
+          [low.left, range.end],
+          [range.left, range.end],
+          [range.left, deep],
+          [0, deep],
+        ] as Vec2[]
+      ).map(([u, v]) => at(u, v)),
+    ])
+}
+{
+  const { id, edge, left, right, deep, range } = former120,
+    at = frontOf(id, edge)
+  if (at)
+    rings.push([
+      id,
+      (
+        [
+          [left, 0],
+          [right, 0],
+          [right, deep],
+          [range.right, deep],
+          [range.right, range.end],
+          [left, range.end],
+        ] as Vec2[]
+      ).map(([u, v]) => at(u, v)),
+    ])
 }
 /** Ground floor of School Court on both sides of its archway. */
 export const schoolCourtGround: OpenFloor | undefined = (() => {

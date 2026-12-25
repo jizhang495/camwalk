@@ -2,10 +2,23 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { region } from '../../client/src/geo/region'
 import { Kit } from '../../client/src/three/kit'
+import cavendishPlace from '../../client/src/three/blocks/w133496590'
 import sedgwick73 from '../../client/src/three/blocks/w133504441'
+import catharine120 from '../../client/src/three/blocks/w133636140'
+import catharine67 from '../../client/src/three/blocks/w133641306'
+import jubileeTerrace from '../../client/src/three/blocks/w133643337'
 import schoolCourtRange from '../../client/src/three/blocks/w133758816'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
-import { frontOf, schoolCourt, warehouse } from '../../client/src/three/regional/catharinePlan'
+import {
+  cavendish,
+  corner69,
+  former120,
+  frontOf,
+  jubilee,
+  onJubilee,
+  schoolCourt,
+  warehouse,
+} from '../../client/src/three/regional/catharinePlan'
 import { streetClear } from '../../client/src/three/streetPlan'
 
 /** Counts triangles and finds the highest and the lowest painted point. */
@@ -59,10 +72,14 @@ function measure(model: BuildingDetail) {
   return { count, top, foot }
 }
 
-test('73 Sedgwick Street and School Court have their surveyed heights and keep to their budgets', (t) => {
+test('The corner buildings round Catharine Street have their surveyed heights and keep to their budgets', (t) => {
   for (const [model, high] of [
     [sedgwick73, 6.9],
     [schoolCourtRange, 8.7],
+    [jubileeTerrace, 8.6],
+    [cavendishPlace, 9.1],
+    [catharine67, 7.7],
+    [catharine120, 9.1],
   ] as const) {
     const { count, top, foot } = measure(model)
     t.diagnostic(`${model.name}: ${count} triangles, ${foot.toFixed(1)} to ${top.toFixed(1)} m`)
@@ -86,15 +103,34 @@ test('The archway of School Court is open and its walls are closed', () => {
     assert.ok(!streetClear(...at(u, v), 0.3), `${u}, ${v}`)
 })
 
-test('A walker reaches the porch of 73 Sedgwick Street and meets the walls behind it', () => {
-  const at = frontOf(warehouse.id, warehouse.edge)!
-  // The paved space under the first floor and the porch.
-  for (const u of [3.6, 4.6]) assert.ok(streetClear(...at(u, 1.6), 0.3), `${u} m along the front`)
-  // The house, the garden room and the gate to the next house.
-  for (const [u, v] of [
-    [2, 6],
-    [2, 19],
-    [6, 1.9],
-  ])
-    assert.ok(!streetClear(...at(u, v), 0.3), `${u}, ${v}`)
+test('A walker reaches each front and meets walls where the buildings leave their outlines', () => {
+  const s73 = frontOf(warehouse.id, warehouse.edge)!,
+    place = frontOf(cavendish.id, cavendish.edge)!,
+    south = frontOf(corner69.id, corner69.edge)!,
+    north = frontOf(former120.id, former120.edge)!
+  const open = [
+    // The paved space under the first floor of 73, and its porch.
+    s73(3.6, 1.6),
+    s73(4.6, 1.6),
+    ...jubilee.homes.slice(0, 5).map((u) => onJubilee!(u + 0.95, -0.45)),
+    ...Array.from({ length: cavendish.count }, (_, i) =>
+      place((i + 0.8) * cavendish.step, cavendish.back[i] - 0.45)
+    ),
+    south(0.8, -0.45),
+    south(6.7, -0.45),
+    north(0.3, -0.45),
+  ]
+  for (const [i, p] of open.entries()) assert.ok(streetClear(...p, 0.3), `door ${i} at ${p}`)
+  const closed = [
+    s73(2, 6),
+    s73(2, 19),
+    s73(6, 1.9),
+    onJubilee!(1, 5),
+    onJubilee!(25, 9),
+    place(34, 4),
+    place(20, 10),
+    south(5, 13.5),
+    north(2, 14),
+  ]
+  for (const [i, p] of closed.entries()) assert.ok(!streetClear(...p, 0.3), `wall ${i} at ${p}`)
 })

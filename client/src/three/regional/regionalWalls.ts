@@ -92,7 +92,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // No. 128 opposite has a garage behind it.
 // Chapel Court at Jesus College has an iron screen, Second Court two clipped yews.
 // Merton House has a garden wall and a yard wall.
-// 73 Sedgwick Street has two gates, a garden wall and a bin store.
+// 73 Sedgwick Street, Jubilee Terrace and Cavendish Place have gates, garden walls and fences.
 // The Austin Robinson Building has a fence and a gate, a porch and shrubs.
 export const regionalWalls = [
   ...Object.values(districtWalls).flat(),
