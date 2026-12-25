@@ -298,9 +298,11 @@ test('Regional deck colliders follow their profiles and join the banks in both d
       z = (first[1] + last[1]) / 2
     const y = regionalDeckHeight(x, z)
     assert.ok(y !== undefined, way.id)
-    const ray = new R.Ray({ x, y: y + 1, z }, { x: 0, y: -1, z: 0 })
-    const hit = world.castRay(ray, 1.25, true)
-    assert.ok(hit && Math.abs(hit.timeOfImpact - 1) < 0.03, way.id + ' at ' + [x, z])
+    // The deck runs on below a table on it. Look for it from under the top there.
+    const above = streetClear(x, z, 0) ? 1 : 0.1
+    const ray = new R.Ray({ x, y: y + above, z }, { x: 0, y: -1, z: 0 })
+    const hit = world.castRay(ray, above + 0.25, true)
+    assert.ok(hit && Math.abs(hit.timeOfImpact - above) < 0.03, way.id + ' at ' + [x, z])
   })
   // The enclosed gallery has private approaches, and Green Dragon
   // lies beyond the city fence. Both still need correct physical decks.

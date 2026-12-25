@@ -66,8 +66,8 @@ test('Glazed entrances follow the pavement on both uphill and downhill frontages
 test('Loading and rowing shutters meet the low edge of each bay without changing their heads', () => {
   for (const [id, index, front] of [
     ['w133378412', 2, true],
-    ['w14020329', 1, false],
-    ['w14021911', 7, false],
+    ['w13989400', 5, false],
+    ['w13989043', 9, false],
   ] as const) {
     const { ground, placed, local } = compare(id, index, front)
     const shutters = placed.filter((b) => b.d === 0.139)

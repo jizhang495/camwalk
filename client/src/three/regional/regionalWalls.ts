@@ -1,25 +1,127 @@
+import { catharineSolids } from './catharinePlan'
+import { ashbySolids } from './ashbyPlan'
+import { belvoirBoatSolids } from './belvoirBoatsPlan'
+import { boathouseSolids } from './boathousePlan'
 import { castleEndSolids } from './castleEndPlan'
+import { courtSolids } from './chapelCourtLevels'
+import { defrevilleSolids } from './defrevillePlan'
+import { crippsSolids } from './crippsPlan'
+import { davySolids } from './davyPlan'
 import { emmanuelSolids } from './emmanuelPlan'
+import { earlStreetSolids } from './earlStreetPlan'
+import { economicsSolids } from './economicsPlan'
+import { goldingSolids } from './goldingPlan'
+import { emmanuelRoadSolids } from './emmanuelRoadPlan'
+import { hamiltonSolids } from './hamiltonPlan'
+import { kimberleyCornerSolids } from './kimberleyCorners'
+import { jesusCourtSolids } from './jesusCourtsPlan'
 import { jesusLaneSolids } from './jesusLanePlan'
+import { jesusSolids } from './jesusPlan'
+import { kimberleyBoatSolids } from './kimberleyBoatsPlan'
+import { lawSolids } from './lawPlan'
+import { librarySolids } from './libraryPlan'
+import { littleTrinitySolids } from './littleTrinityPlan'
+import { lutyensSolids } from './lutyensPlan'
 import { magdaleneSolids } from './magdalenePlan'
 import { mawsonSolids } from './mawsonPlan'
+import { mertonSolids } from './mertonPlan'
 import { newnhamSolids } from './newnhamPlan'
+import { parkStreetSolids } from './parkStreetPlan'
+import { hallSolids } from './quranicCentrePlan'
+import { parkerSolids } from './parkerPlan'
+import { parkerCollegeSolids } from './parkerCollegePlan'
+import { radegundSolids } from './radegundPlan'
+import { stMartinSolids } from './stMartinPlan'
 import { selwynSolids } from './selwynPlan'
+import { sidgwickHallSolids } from './sidgwickHallsPlan'
 import { sidgwickSolids } from './sidgwickPlan'
+import { raisedSolids } from './sidgwickRaisedPlan'
+import { suezHomesSolids } from './suezHomesPlan'
+import { teachingSolids } from './teachingPlan'
+import { victoriaSolids } from './victoriaPlan'
 import type { Solid } from './solidSpans'
+import { sturtonYardSolids } from './sturtonYardPlan'
+import { unitarianSolids } from './unitarianPlan'
+import { trafalgarSolids } from './trafalgarPlan'
 
 // What walkers and routes have to go round in the eight newer districts:
 // walls, hedges, railings, shut gates, posts and seats. None is on the map.
 // Every list comes from the plan that its own painters read. This file is
 // loaded with streetPlan.ts, so it must not import any drawing code.
+// A single building or a short street belongs in regionalWalls below.
 export const districtWalls: Record<string, Solid[]> = {
   castleEnd: castleEndSolids,
-  emmanuel: emmanuelSolids,
+  emmanuel: [...emmanuelSolids, ...parkerCollegeSolids],
   jesusLane: jesusLaneSolids,
-  magdalene: magdaleneSolids,
+  magdalene: [...magdaleneSolids, ...lutyensSolids],
   mawson: mawsonSolids,
   newnham: newnhamSolids,
   selwyn: selwynSolids,
-  sidgwick: sidgwickSolids,
+  // The University Library and Ashby Court stand across West Road from the Sidgwick Site.
+  sidgwick: [
+    ...sidgwickSolids,
+    ...lawSolids,
+    ...raisedSolids,
+    ...sidgwickHallSolids,
+    ...teachingSolids,
+    ...librarySolids,
+    ...ashbySolids,
+  ],
 }
-export const regionalWalls = Object.values(districtWalls).flat()
+// The Cripps Building has hedges beside its cloister, the flats of Golding Road have
+// bins and the Quranic Centre a front wall. Little Trinity, the ADC Theatre and
+// Park Lodge have walled gardens.
+// The corner villas on De Freville Avenue have a few garden walls each. The
+// sunken Chapel Court of St John's has low walls round its lawns. The houses at
+// 13 to 16 Emmanuel Road have garden walls and gates along the pavement. The
+// Old Spring has railings, Nelson Court a gate and Springfield Court two walls.
+// The front gardens at Chesterton Road and Hamilton Road have walls and railings.
+// The cloister of Jesus College stands on piers, and a low wall bounds Outer Court.
+// The corner houses of Kimberley Road and Aylestone Road have walls, gates and posts.
+// The college boathouses by Victoria Bridge have outside stairs, a rack and low walls.
+// St Catharine’s has an iron stair, a flagpole and a fence beside the lane.
+// The houses at the end of Banhams Close reach past their outline and have hedges.
+// A yard, a gate and a notice board stand beside the Unitarian Church.
+// Victoria Street has yard wings which the map leaves out and the railings of Christ's Court.
+// 47 to 58 Jesus Lane have railed areas, a pair of lane gates and a wall on Manor Street.
+// The flats on Davy Road stand behind low rails round their green.
+// Earl Street has railed areas, a garden wall round the corner in Elm Street and
+// rooms behind the houses that the map leaves out.
+// The Courtyard in Sturton Street has a stair, stores, seats and an open gate.
+// St Martin's on Suez Road reaches past its outline and has a garage, a fence and bollards.
+// No. 128 opposite has a garage behind it.
+// Chapel Court at Jesus College has an iron screen, Second Court two clipped yews.
+// Merton House has a garden wall and a yard wall.
+// 73 Sedgwick Street has two gates, a garden wall and a bin store.
+// The Austin Robinson Building has a fence and a gate, a porch and shrubs.
+export const regionalWalls = [
+  ...Object.values(districtWalls).flat(),
+  ...crippsSolids,
+  ...goldingSolids,
+  ...hallSolids,
+  ...littleTrinitySolids,
+  ...parkStreetSolids,
+  ...parkerSolids,
+  ...radegundSolids,
+  ...defrevilleSolids,
+  ...courtSolids,
+  ...emmanuelRoadSolids,
+  ...trafalgarSolids,
+  ...hamiltonSolids,
+  ...kimberleyCornerSolids,
+  ...boathouseSolids,
+  ...jesusSolids,
+  ...belvoirBoatSolids,
+  ...kimberleyBoatSolids,
+  ...unitarianSolids,
+  ...victoriaSolids,
+  ...davySolids,
+  ...earlStreetSolids,
+  ...sturtonYardSolids,
+  ...jesusCourtSolids,
+  ...mertonSolids,
+  ...stMartinSolids,
+  ...suezHomesSolids,
+  ...economicsSolids,
+  ...catharineSolids,
+]

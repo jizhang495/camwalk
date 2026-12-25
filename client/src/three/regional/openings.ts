@@ -1,7 +1,21 @@
+import { catharineRings } from './catharinePlan'
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
+import { arcadeRoofs } from './johnsThirdPlan'
+import { raisedCeilings } from './sidgwickRaisedPlan'
+import { fisherCeilings } from './fisherPlan'
+import { crippsCeilings } from './crippsPlan'
+import { economicsCeilings } from './economicsPlan'
+import { boatRings } from './kimberleyBoatsPlan'
+import { kimberleyRings } from './kimberleyCorners'
+import { hostel, hostelWidth, house, houseWidth, railedRing } from './parkerCollegePlan'
+import { davyRings } from './davyPlan'
+import { corrieRings } from './corriePlan'
+import { linnettCeilings, sturtonRings } from './sturtonHallsPlan'
 import { doors, toMap, type UV } from './rayDolbyDecks'
+import { criminology, criminologyRing, teachingCeilings } from './teachingPlan'
+import { cafeRing, greenhalghRing } from './wesleyRangesPlan'
 
 // The map draws one outline for all storeys. These buildings stand open below
 // or beside an upper floor, so walkers need the outline of the lower walls.
@@ -36,10 +50,47 @@ if (lab.length === 10)
     mott,
     lab.filter((_, i) => i !== 3 && i !== 4)
   )
+// The street fronts of two Emmanuel College buildings stand behind railings.
+openRings.set('w161131065', railedRing(points('w161131065'), hostel, hostelWidth))
+openRings.set('w161131061', railedRing(points('w161131061'), house, houseWidth))
+// The corner shop and 17 Aylestone Road stand beside the place where the map has them.
+for (const [id, ring] of kimberleyRings) openRings.set(id, ring)
+// The boathouses and houses below Banhams Close stand square to their own fronts.
+for (const [id, ring] of boatRings) openRings.set(id, ring)
+// The flats on Davy Road are shallower than their outlines and stand apart from their stores.
+for (const [id, walls] of davyRings) openRings.set(id, walls)
+// The porches of the flats off Corrie Road stand outside their outlines.
+for (const [id, walls] of corrieRings) openRings.set(id, walls)
+
+// Linnett House stands open under its first floor, and the dance studio on
+// Sturton Street fills only the east part of its mapped outline.
+for (const [id, walls] of sturtonRings) openRings.set(id, walls)
+// The café of West Court stands on an open terrace, and the Greenhalgh Building
+// is shorter than the house that the map still shows.
+openRings.set('w1211030517', cafeRing)
+openRings.set('w408943016', greenhalghRing)
+// The white box of the Institute of Criminology stands on columns over a porch.
+openRings.set(criminology, criminologyRing)
+// The newer houses and the corner buildings round Catharine Street leave their outlines.
+for (const [id, walls] of catharineRings) openRings.set(id, walls)
 
 /** Upper storeys and door canopies above open ground, as ceilings for the camera. */
 export const overhead: { roof: Vec2[]; low: number; high: number }[] =
   lab.length === 10 ? [{ roof: lab.slice(2, 6), low: 12.9, high: 16.8 }] : []
+// The storeys over the open arcade of Third Court at St John's.
+overhead.push(...arcadeRoofs)
+// The Raised Faculty Building over the podium of the Sidgwick Site.
+overhead.push(...raisedCeilings)
+// The cloister and the link of the Fisher Building beside it.
+overhead.push(...fisherCeilings)
+// The storeys of the Cripps Building over its open cloister.
+overhead.push(...crippsCeilings)
+// The first floor of Linnett House over the way to its yard.
+overhead.push(...linnettCeilings)
+// The storeys of the Faculty of Economics over the paved space at its doors.
+overhead.push(...economicsCeilings)
+// The west bay of the Sidgwick Lecture Block over its covered way, and that porch.
+overhead.push(...teachingCeilings)
 
 // The zinc canopy over the west doors of the Maxwell Centre, and the cheek on
 // each side of it, as modelled in blocks/w390253291.ts.

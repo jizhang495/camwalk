@@ -102,17 +102,6 @@ const pane = 'glass:#6a8492',
 // https://www.sel.cam.ac.uk/alumni/supportselwyn/donation-impact/buildings/boathouse
 type Boat = { edge: number; bays: number; trim: string; upper?: string }
 const boatWalls = new Map<string, Boat>([
-  ['w14021989', { edge: 5, bays: 2, trim: '#284473', upper: 'plaster:#f2e8d0' }], // Christ's
-  ['w14020329', { edge: 1, bays: 4, trim: '#96382c' }], // Lady Margaret
-  ['w14020435', { edge: 3, bays: 5, trim: '#315749' }],
-  ['w14021783', { edge: 11, bays: 2, trim: '#516c85' }],
-  ['w14021911', { edge: 7, bays: 2, trim: '#282b33', upper: cream }],
-  ['w289755907', { edge: 3, bays: 1, trim: '#7a4242' }],
-  ['w14019593', { edge: 1, bays: 3, trim: silver }],
-  ['w14019614', { edge: 12, bays: 2, trim: '#32495c' }],
-  ['w13988679', { edge: 3, bays: 1, trim: '#274878', upper: cream }],
-  ['w13988443', { edge: 7, bays: 3, trim: '#6c777c', upper: cream }],
-  ['w13988468', { edge: 3, bays: 1, trim: '#823b48', upper: cream }],
   ['w13989043', { edge: 9, bays: 2, trim: '#668a80' }], // Goldie
   ['w13989074', { edge: 5, bays: 3, trim: '#4d3c30', upper: '#735d48' }],
   ['w13989400', { edge: 5, bays: 3, trim: '#393b39' }],
@@ -245,9 +234,7 @@ export function workplacePlan(b: Feature, h: number, floors: number, front?: Vec
     : kind === 'curtain' ||
         kind === 'fire' ||
         kind === 'tank' ||
-        kind === 'showroom' ||
-        id === 'w14019593' ||
-        id === 'w13988679'
+        kind === 'showroom'
       ? 0
       : kind === 'parade' || kind === 'library' || kind === 'portland'
         ? 2.15

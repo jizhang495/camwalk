@@ -13,6 +13,7 @@ import { openRings } from './regional/openings'
 import { sidgwickWall } from './regional/sidgwickWall'
 import { coleridgeFurniture } from './regional/coleridgePlan'
 import { vergeTrunks } from './regional/vergePlan'
+import { yardEdges } from './regional/defrevilleYardsPlan'
 import { gardenEdges } from './regional/terracePlan'
 import { blockPieces } from './regional/homeBlockPlan'
 import { homePieces } from './regional/homePlan'
@@ -20,13 +21,29 @@ import { millVineryEdges } from './regional/millVineryEdges'
 import { stationEntrances, stationFurniture, stationPiers } from './stationAccess'
 import { openGround } from './regional/estatePlan'
 import { fitzBoundary } from './regional/fitzBoundary'
+import { gardenHostelEdges } from './regional/gardenHostelPlan'
 import { hobartEdges } from './regional/hobartEdges'
+import { matthewsCornerEdges } from './regional/matthewsCornerPlan'
+import { matthewsVillaEdges } from './regional/matthewsVillaPlan'
+import { matthewsPairEdges } from './regional/matthewsPairsPlan'
+import { matthewsLodgeEdges } from './regional/matthewsLodgesPlan'
+import { mitchamsEdges } from './regional/mitchamsEdges'
+import { brackynPorches } from './regional/brackynPorches'
+import { corrieEdges } from './regional/corriePlan'
+import { hawkingEdges } from './regional/hawkingSetting'
+import { chapelEdges } from './regional/johnsChapelPlan'
 import { homertonRails } from './regional/homerton'
 import { emmanuelRails } from './regional/emmanuelBoundary'
 import { johnsRails } from './regional/johnsRails'
 import { regionalWalls } from './regional/regionalWalls'
 import { lichfieldFurniture } from './regional/lichfieldPlan'
+import { nevilleTrunks } from './regional/nevilleGrounds'
+import { pythagorasYardEdges } from './regional/pythagorasYardEdges'
+import { wesleyEdges } from './regional/wesleyRangesPlan'
 import { vineryEdges } from './regional/vineryPlan'
+import { gwydirEdges } from './regional/gwydirPlan'
+import { cornerEdges } from './regional/sturtonCornersPlan'
+import { sturtonEdges } from './regional/sturtonHallsPlan'
 import { city, type Feature, type Vec2 } from '../geo'
 import { region } from '../geo/region'
 import { xuZhimo } from '../geo/xuZhimo'
@@ -296,18 +313,52 @@ export const regionalFurniture = [
   ...fitzBoundary,
   ...regionalWalls,
   ...lichfieldFurniture,
+  ...nevilleTrunks,
   ...millVineryEdges,
   ...hobartEdges,
+  ...yardEdges,
   ...vineryEdges,
+  ...gwydirEdges,
+  ...cornerEdges,
+  ...gardenHostelEdges,
+  ...mitchamsEdges,
+  ...pythagorasYardEdges,
+  ...sturtonEdges,
+  ...brackynPorches,
+  ...corrieEdges,
+  ...matthewsVillaEdges,
+  ...wesleyEdges,
+  ...hawkingEdges,
+  ...matthewsCornerEdges,
+  ...matthewsPairEdges,
+  ...chapelEdges,
+  ...matthewsLodgeEdges,
 ]
 const solid = cells([...buildings, nevileGate, ...region.buildings, ...region.railReserves]),
   furniture = withHomes([...regionalFurniture, ...closedSteps]),
   thinWalls = withHomes([
     ...regionalWalls,
     ...lichfieldFurniture,
+    ...nevilleTrunks,
     ...millVineryEdges,
     ...hobartEdges,
+    ...yardEdges,
     ...vineryEdges,
+    ...gwydirEdges,
+    ...cornerEdges,
+    ...gardenHostelEdges,
+    ...mitchamsEdges,
+    ...pythagorasYardEdges,
+    ...sturtonEdges,
+    ...brackynPorches,
+    ...corrieEdges,
+    ...matthewsVillaEdges,
+    ...wesleyEdges,
+    ...hawkingEdges,
+    ...matthewsCornerEdges,
+    ...matthewsPairEdges,
+    ...chapelEdges,
+    ...matthewsLodgeEdges,
   ]),
   water = cells(waterAreas),
   regionalDecks = cells(
