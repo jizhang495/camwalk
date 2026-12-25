@@ -2,7 +2,7 @@ import type { HomeChange } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // York Street, west side, 1 to 127, and the two garage ranges off Abbey Court. The east
-// side is in w1014648362.ts.
+// side is in w1014648362.ts. The kerbs, lines, lamps and the ivy are in places/yorkStreetWest.ts.
 //
 // Measured: eaves, ridges, depths and the rooms behind, from the Environment Agency 1 m
 // height survey flown on 11 December 2019. It lies 2.3 m further north along the street
@@ -112,6 +112,24 @@ const slot: [number, number, number, number, number] = [0.085, 0.36, 1, 2.3, 0.7
 
 export default {
   tarmac: true,
+  footway: 1.65,
+  // By the party wall of 108 and 108a, seen in 2019.
+  posts: [[0, 1, 63.9, 'pole']],
+  // Seen in the same place in 2019 and 2024. The number of cars is an estimate.
+  parking: [
+    [0, 7.6, -2.5, 2],
+    [0, 12.8, -2.5, 1],
+    [0, 17.9, -2.5, 4],
+    [0, 28.4, -2.5, 3],
+    [0, 33.7, -2.5, 5],
+    [0, 39.1, -2.5, 0],
+    [0, 49.8, -2.5, 6],
+    [0, 55, -2.5, 1],
+    [0, 63.4, -2.5, 3],
+    [0, 73.2, -2.5, 2],
+    [0, 78.5, -2.5, 4],
+    [0, 84.2, -2.5, 0],
+  ],
   homes: [
     // The corner of Sleaford Street, twice as deep as the others.
     {
