@@ -80,7 +80,7 @@ function paving(k: Kit) {
       [-5.9, -5.5],
       [-0.8, -5.5],
       // The mapped path runs in at a slant. The grass follows its edge.
-      ...rim(-2.14, -0.09, 0.12),
+      ...rim(-2.14, -0.05, 0.12),
       [11.45, 0.08],
       [12, -0.2],
       [12, -1.4],
