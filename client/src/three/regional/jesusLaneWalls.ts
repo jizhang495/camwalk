@@ -186,7 +186,8 @@ add('courtLeaf', courtWest.at(gap[0] + 0.02, -0.2), courtWest.at(gap[0] - 0.58, 
 bays('red', courtWest, gap[1], courtWest.length, 2.6)
 bays('red', courtEast, 0, 4.4, 2.6)
 bays('plain', courtEast, 4.4, 34, 2.7)
-bays('patched', courtEast, 34, courtEast.length, 2.95)
+// It runs on to the corner of the garages.
+bays('patched', courtEast, 34, courtEast.length + 0.45, 2.95)
 // Gate of the drive w161180038. The view of 2014 shows it shut. The leaves
 // stand open here, because the map leads people through.
 // https://www.geograph.org.uk/photo/4154815 (21 June 2014)

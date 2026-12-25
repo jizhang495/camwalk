@@ -72,6 +72,10 @@ export default {
     // Beside the south gable of East House.
     [547.8, -518.8, 7.2, 7],
     [532.4, -488.2, 6.8, 5.5],
+    // Evergreens on both sides of the garages. They stand above the lane wall.
+    // https://www.geograph.org.uk/photo/7807571 (16 July 2023)
+    [524.9, -461.3, 7.2, 5.5],
+    [542.1, -458.3, 7.4, 6],
   ],
   walls: [
     ['clipped', clipped, 0.8, 1.3],

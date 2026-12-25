@@ -29,6 +29,7 @@ import {
 } from './jesusLaneWalls'
 import { wallFaces } from './laneMasonry'
 import { footWidth, roadSection } from './roadSection'
+import { creeper } from './selwynIvy'
 
 // Masonry, ironwork and paving on the spans in jesusLaneWalls. The college
 // gates open on the mapped paths, so both stay clear for walkers. The arms on
@@ -528,19 +529,40 @@ export function courtWalls(k: Kit) {
   terrain(k, () => {
     draw(k, 'court')
     pave(k, 'w53142667', -1, courtFeet)
-    // Creeper hangs over the coping from the garden.
-    const line = axis(courtLine[1], courtLine[2])
-    for (let i = 0; i < 40; i++) {
-      const t = -6 + 1.2 * i + 0.4 * Math.sin(i * 3)
-      if (i % 9 === 7) continue
-      greenery(
-        k,
-        line.at(t, -0.06),
-        2.2 + 0.25 * Math.sin(i * 1.7),
-        3 + 0.12 * Math.sin(i * 2.3),
-        0.42,
-        300 + i
-      )
+    // Creeper hangs over the coping from the garden, in one mat from the red
+    // wall to the end of the plain one.
+    const [west, east] = [axis(courtLine[0], courtLine[1]), axis(courtLine[1], courtLine[2])],
+      wide = 5.7
+    for (let i = -2; i < 6; i++) {
+      const line = i < 0 ? west : east,
+        t = (i + 0.5) * wide + (i < 0 ? west.length : 0),
+        high = i < 0 ? 2.62 : 2.72,
+        yaw = yawOf(line.at(0), line.at(1)),
+        drop = (n: number) => 0.3 + 0.16 * Math.sin(i * 1.9 + n * 2.3)
+      for (const [out, turn] of [
+        [0.13, 0],
+        [-0.13, Math.PI],
+      ]) {
+        const [x, z] = line.at(t, out)
+        rigid(k, k.ground(x, z), () =>
+          k.at(x, 0, z, yaw + turn, () =>
+            creeper(
+              k,
+              wide,
+              (u) => high + 0.19 + 0.05 * Math.sin(3 * u + i),
+              // The lower edge hangs unevenly.
+              Array.from({ length: 10 }, (_, n) => ({
+                x: (n - 4.5) * 0.57,
+                w: 0.36,
+                sill: high - 1,
+                head: high - drop(n),
+              })),
+              40 + i,
+              high - 0.46
+            )
+          )
+        )
+      }
     }
   })
 }
