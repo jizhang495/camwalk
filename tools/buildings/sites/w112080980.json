@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "Little Trinity",
+      "address": "16 Jesus Lane, Cambridge",
+      "source": "https://britishlistedbuildings.co.uk/101331853-little-trinity-cambridge-market-ward",
+      "windows": "Frontal views of 22 March 2008 and 3 June 2011 give the five bays, sashes, doorcase, pediment, stone cornice, vases and end stacks. https://www.geograph.org.uk/photo/744477 https://www.geograph.org.uk/photo/2533115 Views of 26 December 2025 give the gate, lantern, piers, white wing and its casements. https://www.geograph.org.uk/photo/8224257 https://www.geograph.org.uk/photo/8224259 https://www.geograph.org.uk/photo/8224262"
+    }
+  ],
+  "issues": [
+    "The map draws one solid block. The measured plan of 1959 and the height survey of December 2019 show an L with an open yard, which the model follows. https://capturingcambridge.org/centre/jesus-lane/16-jesus-lane-little-trinity/",
+    "No photograph shows the garden side. Its windows, the canted bay and the store in the yard are estimates from the plan of 1959 and the height survey.",
+    "The kinds and heights of the garden trees, the planting and the ground between the west wall and Park Street are estimates.",
+    "The gate is drawn shut, as in the views of 2008 to 2025. The garden wall beside No. 18 belongs to this model."
+  ]
+}
