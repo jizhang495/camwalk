@@ -148,6 +148,21 @@ const columns: HomeChange = {
 }
 
 export default {
+  // The lamp before 81 and the one beside the Old School, and the row of cars along the
+  // south side, as in the photographs of 2020. Paints are chosen here.
+  posts: [
+    [2, 1, 1.2, 'lamp'],
+    [3, 1, 38.5, 'lamp'],
+  ],
+  parking: [
+    [3, 29.2, 1.98, 2],
+    [3, 34.7, 1.95, 5],
+    [3, 40.6, 1.98, 0],
+    [3, 46, 1.96, 3],
+    [3, 51.7, 1.98, 1],
+    [3, 57.3, 1.95, 4],
+    [3, 68.2, 1.98, 6],
+  ],
   homes: [
     // Norfolk Street, north side from the corner with St Matthew's Street. A shop once, now two flats.
     {
@@ -337,7 +352,17 @@ export default {
           'L',
           { ...one(0.64), paint: '#5b3a2f', stack: 'left', outrigger: [left(2.6, 1.5), right(0, 1)] },
         ],
-        ['w48204310', 'R', { ...one(0.64), paint: '#33483c', stack: 'both', outrigger: right(2.5, 1.5) }],
+        [
+          'w48204310',
+          'R',
+          {
+            ...one(0.64),
+            paint: '#33483c',
+            stack: 'both',
+            walls: { right: { lower: [], upper: [] } },
+            outrigger: right(2.5, 1.5),
+          },
+        ],
       ],
     },
 
@@ -381,7 +406,7 @@ export default {
             paint: '#4b5a50',
             lower: [
               [0.2, 1, 1],
-              [0.82, 2.3],
+              [0.82, 2.3, 0],
             ],
             storePaint: '#56635c',
             upperWindows: [
@@ -441,10 +466,10 @@ export default {
       arch: 'segment',
       lintel: 'gault:#c9ab7c',
       sill: '#eceae3',
-      porch: 'arch',
-      porchSize: [0.95, 0.9],
-      ring: 'render:#c3b28e',
-      imposts: '#c3b28e',
+      porch: 'round',
+      keystone: true,
+      ring: 'render:#d3c6a8',
+      imposts: '#d3c6a8',
       heads: [2.95, 5.6],
       tall: [1.65, 1.5],
       homes: [
@@ -499,15 +524,21 @@ export default {
         [
           'w50931332',
           'L',
-          { paint: '#3f5a4b', stack: 'both', outrigger: left(2.8, 0, { ...wing, wide: 2.2 }) },
+          {
+            paint: '#3f5a4b',
+            stack: 'both',
+            walls: { right: { lower: [], upper: [] } },
+            outrigger: left(2.8, 0, { ...wing, wide: 2.2 }),
+          },
         ],
       ],
     },
 
-    // Milford Street, north side from Beaconsfield House.
+    // Milford Street, north side from Beaconsfield House. The first four stand at the footway.
     {
       type: 'lintelRow',
       ...gardens,
+      garden: 'paved',
       depth: 8,
       eaves: 5.4,
       ridge: 7.8,
@@ -538,7 +569,16 @@ export default {
         ],
         ['w50931325', 'L', { paint: '#6a2f2f', stack: 'none', outrigger: [left(0, 2.8), right(0, 2.8)] }],
         ['w50931339', 'R', { paint: '#2f4356', loft: ['box'], stack: 'left', outrigger: right(0, 2.5) }],
-        ['w50931338', 'L', { paint: '#37474a', stack: 'none', outrigger: left(0, 2.6) }],
+        [
+          'w50931338',
+          'L',
+          {
+            paint: '#37474a',
+            stack: 'none',
+            walls: { right: { lower: [], upper: [] } },
+            outrigger: left(0, 2.6),
+          },
+        ],
       ],
     },
     // Red brick with its gable to the street.
