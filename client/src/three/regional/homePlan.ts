@@ -1035,7 +1035,10 @@ function shares(a: Draft, b: Draft) {
   if (a.options.knee?.join() !== b.options.knee?.join() || a.options.parapet !== b.options.parapet) return
   if (a.options.rearEaves !== b.options.rearEaves || a.options.crown !== b.options.crown) return
   if (a.frame.dx * b.frame.dx + a.frame.dz * b.frame.dz < 0.9975) return
-  if (Math.abs(toLocal(a.frame, [b.frame.x, b.frame.z])[1]) > 0.38) return
+  // A bend of a few centimetres would tilt the eaves below a slope as steep as a mansard.
+  const bend = a.options.knee ? 0.025 : 0.38
+  const ends = a.options.knee ? [0, b.wide] : [0]
+  if (ends.some((u) => Math.abs(toLocal(a.frame, toWorld(b.frame, [u, 0]))[1]) > bend)) return
   return Math.abs(foundationLevel(a.site) - foundationLevel(b.site)) < 0.5
 }
 /** Outer wall at the left or right end of a main block, from the bottom to the top of its plan. */

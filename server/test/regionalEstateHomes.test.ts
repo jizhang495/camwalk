@@ -68,8 +68,7 @@ const front = (plan: HomePlan) =>
   plan.main.edges.filter((e) => e.face === 'front').flatMap((e) => openings(plan, plan.main, e))
 
 test('A mansard bends at its knee and carries every dormer on the steep slope', () => {
-  const [left, right] = pair('mansardRow')
-  assert.equal(left.roof, right.roof)
+  const [left] = pair('mansardRow')
   const { eaves, ridge, depth, main, wide } = left
   const at = (v: number) => roofHeight(main.planes, [wide / 2, v])
   assert.ok(Math.abs(at(0) - eaves) < 0.15 && Math.abs(at(depth / 2) - ridge) < 0.15)
@@ -90,6 +89,27 @@ test('A mansard front can run down behind to lower eaves in one slope', () => {
   assert.ok(Math.abs(at(0) - eaves) < 0.15 && Math.abs(at(2.9) - ridge) < 0.15)
   assert.ok(Math.abs(at(depth) - 4.6) < 0.15)
   assert.ok(Math.abs(at((2.9 + depth) / 2) - (ridge + 4.6) / 2) < 0.15, 'no knee behind')
+})
+
+test('Every home of a bent mansard row keeps level eaves, and homes in line share a roof', () => {
+  const homes = ['w884149436', 'w884149435', 'w884149434', 'w884149433', 'w884149432']
+  const plans = planHomes([
+    {
+      way: region.roads.find((f) => f.tags.name === "St Matthew's Gardens")!,
+      row: { type: 'mansardRow', edge: 1, depth: 7.3, homes: homes.map((id) => [id, 'L']) },
+    },
+  ])
+  assert.equal(plans.length, 5)
+  for (const { main, id } of plans)
+    for (const { p, q } of main.edges.filter((e) => e.face === 'front'))
+      assert.ok(Math.abs(roofHeight(main.planes, p) - roofHeight(main.planes, q)) < 0.1, id)
+  const row = {
+    type: 'mansardRow' as const,
+    depth: 7,
+    homes: [['w172788330', 'LR', { edge: 3 }]] as [string, string, HomeChange][],
+  }
+  const [left, right] = planHomes([{ way, row }])
+  assert.equal(left.roof, right.roof)
 })
 
 test('Windows in a gable stand below the slope and leave the wall round them closed', () => {

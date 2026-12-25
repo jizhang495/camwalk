@@ -192,7 +192,7 @@ Joined homes share one roof when all of this agrees. Otherwise the roof steps at
 
 - The same `ridges` (not `each`), `ridgeAt`, `rearEaves`, `crown`, `knee`, `parapet` and `mono` (`front` or `rear`)
 - Eaves and ridge within 2 cm, and main roofs within 0.75 m in depth
-- Fronts parallel within about 4° and in line within 0.38 m
+- Fronts parallel within about 4° and in line within 0.38 m, or within 2.5 cm under a mansard
 - Foundations within 0.5 m
 
 ## What walkers can do
