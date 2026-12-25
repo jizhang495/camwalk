@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Beaulands Close flats, east block",
+      "address": "Beaulands Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/149047016",
+      "windows": "Agent's pictures of No. 40 listed in June 2025, for looking only: two floors of yellow brick, a red course over the windows of each, raked ends, windows round the corners, white boards between the roofs, black gutters and an open timber stair at the east end of the north wall."
+    }
+  ],
+  "issues": [
+    "The pictures show the north end and the west side. The east and south windows are an estimate, and so is the stair of the south entrance, where the mapped path ends.",
+    "Slopes and steps of the roofs come from the Environment Agency survey of 2019, which lies about a metre west of the outline. The low hip between the two south arms is simpler than the real roofs may be."
+  ]
+}
