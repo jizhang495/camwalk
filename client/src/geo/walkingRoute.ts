@@ -919,6 +919,8 @@ const gardenWalks = new Set([
   'w137992341',
   // The passage beside No. 59 Gwydir Street.
   'w860363288',
+  // The lane beside the Fitzwilliam boathouse, 1.4 m wide between two buildings.
+  'w289757389',
 ])
 function grid() {
   const graph = navigationGrid()
