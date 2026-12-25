@@ -32,7 +32,12 @@ const wall = (line: Vec2[]): NonNullable<Yard['edges']>[number] => ({
   tint: 'gault:#b3a485',
   coping: 'matte:' + clay,
 })
-const boards = (line: Vec2[], height = 1.7, tint = '#8b867b') => ({ kind: 'palings' as const, line, height, tint })
+const boards = (line: Vec2[], height = 1.7, tint = '#8b867b') => ({
+  kind: 'palings' as const,
+  line,
+  height,
+  tint,
+})
 const privet = '#55713f'
 
 /** Tarmac at the end of the road, in the frame of Hawkes House. */
@@ -88,7 +93,11 @@ export const yard: Yard = {
       finish: 'grass:#a9bb7c',
       y: 0.004,
     },
-    { ring: [front(19.05, 5.3), front(20.55, 5.3), [2196.5, 1465], [2195.1, 1464.6]], finish: 'pavers:#b3aa9b', y: 0.012 },
+    {
+      ring: [front(19.05, 5.3), front(20.55, 5.3), [2196.5, 1465], [2195.1, 1464.6]],
+      finish: 'pavers:#b3aa9b',
+      y: 0.012,
+    },
     // From the end of the road to the wide door of the low building.
     {
       ring: [
@@ -106,9 +115,16 @@ export const yard: Yard = {
       finish: 'aggregate:#b9a98c',
       y: 0.01,
     },
-    { ring: [side(72.5, 4.5), side(75.4, 4.5), [2227.4, 1415.6], [2226.6, 1417.7]], finish: 'asphalt:#b5b0a7', y: 0.012 },
-    { ring: [side(55.6, 4.6), side(drive[0], 4.6), [2224.2, 1430.6], [2223, 1433.4]], finish: 'grass:#a9bb7c', y: 0.006 },
-    { ring: [side(drive[1], 4.6), side(73.2, 4.6), [2228.5, 1420], [2227.7, 1421.8]], finish: 'grass:#a9bb7c', y: 0.006 },
+    {
+      ring: [side(55.6, 4.6), side(drive[0], 4.6), [2224.2, 1430.6], [2223, 1433.4]],
+      finish: 'grass:#a9bb7c',
+      y: 0.006,
+    },
+    {
+      ring: [side(drive[1], 4.6), side(73.2, 4.6), [2228.5, 1420], [2227.7, 1421.8]],
+      finish: 'grass:#a9bb7c',
+      y: 0.006,
+    },
   ],
   edges: [
     // Low gault wall round the corner with a gap for the path of 66.
@@ -130,9 +146,10 @@ export const yard: Yard = {
   ],
   sheds: [
     {
-      // Low garage beside the bungalow with its end to the road, from the survey.
-      at: [2229.15, 1417.4],
-      yaw: -1.95,
+      // Low store beside the bungalow, from the survey. A fence of the next garden closes its
+      // end to the road, so the door is on the other side.
+      at: [2229.8, 1417.65],
+      yaw: 1.19,
       size: [2.3, 4.7, 2.25, 2.4],
       walls: 'matte:#a39a88',
       roof: 'matte:#6b6a66',

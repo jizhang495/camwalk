@@ -1,6 +1,17 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { block, coat, dim, flat, on, panel, sheet, slope, type Look, type Point } from '../regional/defrevilleParts'
+import {
+  block,
+  coat,
+  dim,
+  flat,
+  on,
+  panel,
+  sheet,
+  slope,
+  type Look,
+  type Point,
+} from '../regional/defrevilleParts'
 import { edgeMap, face, framed, onEdge, type Pane } from '../regional/gisborneParts'
 import { hawkes as h } from '../regional/hawkesPlan'
 import { planks } from '../regional/kimberleyCornerParts'
@@ -28,13 +39,21 @@ const look: Look = { brick: white, red: white, stone: '#d9d6cd', frame: grey }
 const { G, far, low, high, back, entry, wallEnd, wallTop, step, flatTop, end } = h
 
 /** Black gap between the render and the ground. */
-const base = (k: Kit, w: number) => k.box(w / 2, 0.01, 0.008, w, 0.16, 0.03, foot)
+const base = (k: Kit, w: number) => k.box(w / 2, -0.05, 0.008, w, 0.28, 0.03, foot)
 /** Stone slabs along the top of a wall, with their joints. */
 function coping(k: Kit, w: number, y: number, deep: number, from = 0) {
   const n = Math.max(1, Math.round((w - from) / 0.86)),
     each = (w - from) / n
   for (let i = 0; i < n; i++)
-    k.box(from + (i + 0.5) * each, y + 0.032, 0.03 - deep / 2, each - 0.014, 0.065, deep + 0.09, i % 3 ? '#99958a' : '#918d82')
+    k.box(
+      from + (i + 0.5) * each,
+      y + 0.032,
+      0.03 - deep / 2,
+      each - 0.014,
+      0.065,
+      deep + 0.09,
+      i % 3 ? '#99958a' : '#918d82'
+    )
 }
 /** White globe on a short arm. */
 function lamp(k: Kit, x: number, y: number) {
@@ -185,8 +204,8 @@ function lowWall(k: Kit) {
     panel(k, a, b, recess.top, wallTop, 0, white)
     panel(k, b, l, -0.16, wallTop, 0, white)
     k.at(step, 0, 0, -Math.PI / 2, () => panel(k, -deep, 0, wallTop - 0.5, wallTop, 0, white))
-    k.box(a / 2, 0.01, 0.008, a, 0.16, 0.03, foot)
-    k.box((b + l) / 2, 0.01, 0.008, l - b, 0.16, 0.03, foot)
+    k.box(a / 2, -0.05, 0.008, a, 0.28, 0.03, foot)
+    k.box((b + l) / 2, -0.05, 0.008, l - b, 0.28, 0.03, foot)
     // Red boards, with one narrow light in a grey frame.
     const z = -0.42
     const pane = { x: a + 0.8, w: 0.34, low: 0.35 }
@@ -204,7 +223,10 @@ function lowWall(k: Kit) {
       [b, -1],
     ])
       k.at(x, 0, 0, (s * Math.PI) / 2, () =>
-        panel(k, s > 0 ? 0 : -0.42, s > 0 ? 0.42 : 0, -0.16, recess.top, 0, { ...white, gain: white.gain * 0.85 })
+        panel(k, s > 0 ? 0 : -0.42, s > 0 ? 0.42 : 0, -0.16, recess.top, 0, {
+          ...white,
+          gain: white.gain * 0.85,
+        })
       )
     k.box(recess.x, recess.top + 0.02, -0.21, recess.w, 0.05, 0.42, '#bfbdb6')
     // Small dark number plate. It cannot be read in either photograph.

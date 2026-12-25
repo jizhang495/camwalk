@@ -25,7 +25,10 @@ function forecourt(k: Kit) {
   pave(k, on(lawn), 0.014, mown)
   along(k, on(kerb), 0.9, (size) => k.box(0, -0.01, 0, size - 0.01, 0.09, 0.13, stone))
   // Ivy that hangs over the low fence.
-  bushes(k, [hawkes(-1.25, 1.2), hawkes(-1.4, 5.4)], 0.8, 1.3, { core: ['#48602f', '#3f562c'], tints: ['#5b7a40', '#4d6b36', '#6a8a4a'] })
+  bushes(k, [hawkes(-1.25, 1.2), hawkes(-1.4, 5.4)], 0.8, 1.3, {
+    core: ['#48602f', '#3f562c'],
+    tints: ['#5b7a40', '#4d6b36', '#6a8a4a'],
+  })
 }
 
 function corner(k: Kit) {

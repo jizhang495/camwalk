@@ -120,7 +120,9 @@ export default {
       // Low part beside it.
       const low = { u: 6.35, v: 8.5, top: 2.55 }
       face(k, [low.u, deep], [low.u, low.v], low.top, look)
-      face(k, [low.u, low.v], [add.u, low.v], low.top, look, [{ x: 1.1, w: 0.95, low: 0.08, top: 2.12, transom: 0.4 }])
+      face(k, [low.u, low.v], [add.u, low.v], low.top, look, [
+        { x: 1.1, w: 0.95, low: 0.08, top: 2.12, transom: 0.4 },
+      ])
       slope(
         k,
         [
@@ -152,8 +154,10 @@ export default {
       })
       // White boards behind the gutters, and pale clay tiles on the hips.
       const y = eaves - 0.13
-      for (const v of [-over + 0.02, deep + over - 0.02]) k.box(wide / 2, y, -v, wide + 2 * over - 0.04, 0.17, 0.03, white)
-      for (const u of [-over + 0.02, wide + over - 0.02]) k.box(u, y, -deep / 2, 0.03, 0.17, deep + 2 * over - 0.04, white)
+      for (const v of [-over + 0.02, deep + over - 0.02])
+        k.box(wide / 2, y, -v, wide + 2 * over - 0.04, 0.17, 0.03, white)
+      for (const u of [-over + 0.02, wide + over - 0.02])
+        k.box(u, y, -deep / 2, 0.03, 0.17, deep + 2 * over - 0.04, white)
       const drop = (over * (ridge - eaves)) / (wide / 2)
       const clay = '#a08a75'
       for (const u of [-over, wide + over])
