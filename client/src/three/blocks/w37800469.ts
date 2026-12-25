@@ -316,7 +316,8 @@ function corner(k: Kit, s: Site, [a, d]: [Vec2, Vec2]) {
 
 const model: BuildingDetail = {
   id: 'w37800469',
-  name: 'The Petersfield',
+  // The bare name belongs to the district round it.
+  name: 'The Petersfield, Sturton Street',
   view: [1569.6, 313.6, 1580.6, 303.4, 3],
   mass(k, building) {
     onFront(k, building, 5, (s) => {

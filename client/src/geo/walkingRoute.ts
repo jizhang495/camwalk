@@ -816,18 +816,28 @@ function makeDirectory() {
     'punting station'
   )
   add('King’s College Bridge', destinations.bridge, 'bridge', 'kings bridge', 'backs')
+  // Nearby public street nodes for the district labels on the overview. A building
+  // called after its district, like the pub The Petersfield, leaves it the bare name.
+  const districts: [string, Vec2][] = [
+    ['Petersfield', [1245.5, 447.6]], // Mill Street / Mawson Road, w3241037
+    ['The Kite', [880.1, -224.7]], // Eden Street, w165503471
+    ['Castle Hill', [-554.2, -1101.9]], // Buckingham Road, w4195886
+    ['Newnham', [-838.4, 395.8]], // Grange Road / Sidgwick Avenue, w3997769
+  ]
   // Two surveyed elevations can share a building name (for instance
   // Scott’s Building and its Turing plaque). A specific pin takes priority
   // over another site's shorthand, regardless of the order of OSM IDs.
-  const names = new Set([...arrivalViews, ...exteriorStops].map((site) => normal(site.name)))
+  const names = new Set(
+    [
+      ...arrivalViews.map(({ name }) => name),
+      ...exteriorStops.map(({ name }) => name),
+      ...districts.map(([name]) => name),
+    ].map(normal)
+  )
   for (const site of arrivalViews)
     add(site.name, site.pos, ...site.aliases.filter((alias) => !names.has(normal(alias))))
   for (const site of exteriorStops) add(site.name, site.pos, ...site.aliases)
-  // Nearby public street nodes for the district labels on the overview.
-  add('Petersfield', [1245.5, 447.6]) // Mill Street / Mawson Road, w3241037
-  add('The Kite', [880.1, -224.7]) // Eden Street, w165503471
-  add('Castle Hill', [-554.2, -1101.9]) // Buckingham Road, w4195886
-  add('Newnham', [-838.4, 395.8]) // Grange Road / Sidgwick Avenue, w3997769
+  for (const [name, pos] of districts) add(name, pos)
   // Streets span multiple OSM ways. Take the midpoint of their longest
   // in-bounds segment, never the centroid of a curve across a city block.
   const roads = new Map<string, { length: number; pos: Vec2 }>()

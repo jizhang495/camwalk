@@ -820,7 +820,7 @@
   {"id":"w372486548","name":"Six Bells","pos":[1147.2,393.9],"view":[1156.4,401.6],"pitch":0.1096,"aliases":["The Six Bells","Six Bells Covent Garden"],"connected":true},
   {"id":"w375554323","name":"Girton Green, north-east range","pos":[-1858,-2985],"view":[-1859.6,-2977.9],"pitch":0.428,"aliases":[],"connected":true,"partOf":"w375554327"},
   {"id":"w375554327","name":"Girton Green","pos":[-1893,-2903],"view":[-1890.2,-2923.6],"pitch":0.1584,"aliases":[],"connected":true},
-  {"id":"w37800469","name":"The Petersfield","pos":[1569.6,313.6],"view":[1580.6,303.4],"pitch":0.0878,"aliases":[],"connected":true},
+  {"id":"w37800469","name":"The Petersfield, Sturton Street","pos":[1569.6,313.6],"view":[1580.6,303.4],"pitch":0.0878,"aliases":["The Petersfield"],"connected":true},
   {"id":"w37802804","name":"11 Sturton Street","pos":[1580.6,269.2],"view":[1574.9,272.4],"pitch":0.0336,"aliases":[],"connected":true,"partOf":"w37802809"},
   {"id":"w37802805","name":"The Courtyard, south range with the cart opening","pos":[1552.6,263.3],"view":[1556.9,269.3],"pitch":0.0298,"aliases":[],"connected":true,"partOf":"w37802809"},
   {"id":"w37802806","name":"The Courtyard, south range with the glass door","pos":[1548,263.2],"view":[1542.5,267.5],"pitch":0.0315,"aliases":[],"connected":true,"partOf":"w37802809"},
