@@ -420,7 +420,15 @@ function westWing(k: Kit, site: Feature) {
         brick
       )
       k.rod(-0.1, eave + 0.1, -0.1, 4.4, ridge + 0.14, -0.1, 0.15, ashlar, 6)
-      k.rod(5.6, 8.75, -0.1, 4.4, ridge + 0.14, -0.1, 0.15, ashlar, 6)
+      // The far slope runs on behind the smaller gable.
+      const behind: Vec2[] = [
+        [5.4, 5.4],
+        [8.05, 5.4],
+        [8.05, 6.75],
+        [5.4, 9],
+      ]
+      gableFace(k, behind, -0.02, brick)
+      k.rod(8.05, 6.85, -0.1, 4.4, ridge + 0.14, -0.1, 0.15, ashlar, 6)
       k.box(0.1, eave + 0.05, 0.02, 0.4, 0.26, 0.4, ashlar)
       // Stepped breast of the outside stack with a carved cartouche.
       k.box(4.1, 1.7, 0.3, 1.9, 4, 0.7, brick)
@@ -454,7 +462,7 @@ function westWing(k: Kit, site: Feature) {
   inCollege(k, site, () => {
     // Main ridge, the range behind it and the roofs of the twin gables.
     pitched(k, 'u', mid, [3.6, 4.95], [6.7, 5.62], ridge, -34.2, -6.35)
-    pitched(k, 'u', 4.6, [5.05, 2.5], [4.6, 6.4], 8.7, -23.4, -5.4)
+    pitched(k, 'u', 4.6, [5.05, 2.65], [4.6, 5.9], 8.7, -23.4, -5.4)
     for (const u of [-31.3, -26.3]) pitched(k, 'v', u, 2.1, 6.1, 8.85, 12.7, 9.55, 12.7)
     // Lean-to over the low end.
     tiles(k, [-41, 3.15, 13.3], [-41, 3.15, 4.7], [-34.3, 4.9, 4.7], [-34.3, 4.9, 13.3])

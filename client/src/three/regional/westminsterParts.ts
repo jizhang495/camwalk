@@ -24,7 +24,7 @@ import { foundationLevel } from '../foundations'
 // Tints are matched by eye to daylight photographs of 2008 to 2025.
 // The brick and tile scans are dark red and grey, so the tints pull them to
 // the orange-brown brick and the olive tiles.
-export const brick = 'brick:#b5a78e',
+export const brick = 'brick:#ada392',
   ashlar = 'stone:#dbdad6',
   worn = 'stone:#bfbbb2',
   tile = 'slate:#d0c49e',

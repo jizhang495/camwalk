@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { frameAt, solidBox, solidLine, solidPost, type Solid } from './solidSpans'
+import { frameAt, frameOf, solidBox, solidLine, solidPost, type Solid } from './solidSpans'
 
 // Westminster College, Cambridge. The local frame has its origin at the foot
 // of the tower where the south front starts. U runs east along that front, V
@@ -51,6 +51,15 @@ export const northWall: Vec2[] = [
 ]
 /** The mouth of the gate on Pound Hill, from east to west. */
 export const poundGate: [Vec2, Vec2] = [eastWall[eastWall.length - 1], northWall[0]]
+/** Length of one leaf of that gate. Both stand open, turned into the garden. */
+export const poundLeaf = 1.6
+/** Pillar box before the railings, in every view from 2008 to 2024. */
+export const pillarBox: Vec2 = onGate(9.75, 0.8)
+/** Street names on two posts before the wall, with the turn of the wall behind them. */
+export const streetNames: [name: string, at: Vec2, yaw: number, wide: number][] = [
+  ['NORTHAMPTON STREET', [-370.05, -686.25], 0.237, 1.5],
+  ['POUND HILL', [-307.25, -710.4], 0.618, 0.95],
+]
 /** West of the gates the wall follows Madingley Road. Its length is an estimate. */
 export const westWall: Vec2[] = [onGate(-12.1, 0), [-405.6, -695], [-421.2, -704], [-436.8, -712.8]]
 export const obelisk: Vec2 = [-381.3, -702.1]
@@ -91,6 +100,22 @@ export const westminsterEdges: Solid[] = [
     ...solidLine('westminster-railing-' + s, [onGate(s * 3.7, 0), onGate(s * 10.95, 0)], 0.4, railing),
     ...solidLine('westminster-leaf-' + s, [onGate(s * 2.42, -0.35), onGate(s * 2.5, -2.75)], 0.12, 2.6),
   ]),
+  ...([-1, 1] as const).map((s) => {
+    const half = Math.hypot(poundGate[1][0] - poundGate[0][0], poundGate[1][1] - poundGate[0][1]) / 2
+    return solidBox(
+      'westminster-pound-leaf-' + s,
+      frameOf(...poundGate),
+      s * (half - 0.04),
+      -0.95,
+      0.1,
+      poundLeaf,
+      1.9
+    )
+  }),
+  solidPost('westminster-pillar-box', pillarBox, 0.5, 1.4, gateYaw),
+  ...streetNames.map(([name, at, yaw, wide]) =>
+    solidBox('westminster-' + name.toLowerCase().replace(' ', '-'), frameAt(at, yaw), 0, 0, wide, 0.1, 1)
+  ),
   ...terrace.flatMap(([l, r], i) =>
     solidLine('westminster-terrace-' + i, [onCollege(l, terraceLine), onCollege(r, terraceLine)], 0.36, 0.55)
   ),

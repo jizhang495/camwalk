@@ -15,7 +15,10 @@ import {
   onCollege,
   onGate,
   pierSize,
+  pillarBox,
   poundGate,
+  poundLeaf,
+  streetNames,
   terrace,
   terraceLine,
   wallHigh,
@@ -23,6 +26,7 @@ import {
   westWall,
 } from './westminsterPlan'
 import { ashlar, black, taper, worn } from './westminsterParts'
+import { letterBox } from './millFixtures'
 import { parkedCar } from './parking'
 import { prism } from './wesleyCourt'
 import { both } from './wesleyRanges'
@@ -33,7 +37,7 @@ import { both } from './wesleyRanges'
 // https://www.geograph.org.uk/photo/2369331 (19 March 2011, gates and sign)
 // https://www.geograph.org.uk/photo/784835 (14 April 2008, piers and wall)
 // https://www.geograph.org.uk/photo/783938 (14 April 2008, corner of Pound Hill)
-const red = 'brick:#ae9a80',
+const red = 'brick:#a1978a',
   coping = 'stone:#bdb7ab',
   gravel = 'aggregate:#cdbd9c',
   apron = 'asphalt:#a7a29a',
@@ -46,6 +50,7 @@ export function westminsterSetting(k: Kit) {
   scrolls(k)
   poundHillGate(k)
   forecourt(k)
+  streetFurniture(k)
 }
 
 function gardenWall(k: Kit, line: Vec2[]) {
@@ -297,6 +302,10 @@ function poundHillGate(k: Kit) {
     for (const s of both) {
       k.box(s * (w / 2 + 0.22), 1.1, 0, 0.5, 2.6, 0.5, red)
       k.box(s * (w / 2 + 0.22), 2.44, 0, 0.62, 0.14, 0.62, coping)
+      const x = s * (w / 2 - 0.04)
+      k.box(x, 1.02, -0.15 - poundLeaf / 2, 0.05, 1.8, poundLeaf, '#2d2f30')
+      for (const y of [0.35, 1.7])
+        k.box(x - s * 0.04, y, -0.15 - poundLeaf / 2, 0.05, 0.12, poundLeaf, '#232526')
     }
   })
 }
@@ -307,11 +316,31 @@ function ground(k: Kit) {
     k,
     [
       onGate(-13.2, 0.1),
+      onGate(-3.6, 0.1),
+      onGate(-3.6, -0.6),
+      onGate(3.6, -0.6),
+      onGate(3.6, 0.1),
       onGate(13.2, 0.1),
       [-371.6, -683.4],
       [-380.3, -680.6],
       [-388, -679.2],
       [-398.2, -686.4],
+    ],
+    0.008,
+    apron
+  )
+  // Tarmac from the carriageway of Pound Hill to the wall, where cars park.
+  pave(
+    k,
+    [
+      [-304.4, -719.7],
+      [-307.3, -723],
+      [-316.3, -732.4],
+      [-356.6, -765.4],
+      [-351.4, -770],
+      [-314.9, -733.4],
+      [-299.4, -716.6],
+      [-303.6, -715.6],
     ],
     0.008,
     apron
@@ -347,6 +376,24 @@ function ground(k: Kit) {
     0.014,
     'flags:#b9b2a4'
   )
+}
+
+function streetFurniture(k: Kit) {
+  // No photograph shows the cipher of the box or the words on the blue plaque.
+  k.at(pillarBox[0], 0.01, pillarBox[1], gateYaw, () => letterBox(k, false))
+  k.at(gateCentre[0], 0, gateCentre[1], gateYaw, () => {
+    k.cyl(gatePiers[3] - 0.18, 2.5, pierSize / 2 + 0.045, 0.24, 0.24, 0.03, '#2a66b0', 24, Math.PI / 2)
+  })
+  for (const [name, at, yaw, wide] of streetNames)
+    k.at(at[0], 0, at[1], yaw, () => {
+      for (const s of both) k.box(s * wide * 0.4, 0.45, -0.03, 0.06, 1.1, 0.05, black)
+      k.box(0, 0.98, -0.01, wide, 0.19, 0.03, '#f0efe9')
+      k.sign(0, 0.98, 0.012, wide - 0.02, 0.17, name, '#f3f2ec', '#17181a', 0, {
+        height: 0.62,
+        weight: 700,
+        border: true,
+      })
+    })
 }
 
 function forecourt(k: Kit) {
