@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Nelson Court",
+      "address": "Trafalgar Road and Chesterton Road, Cambridge CB4",
+      "source": "https://www.geograph.org.uk/photo/5478925",
+      "windows": "Photographs of 27 July 2017 (geograph 5478925), 15 March 2015 (geograph 4475550) and 13 July 2020 (geograph 6535251) show the row of shops, its bays, dormers and stacks. The courtyard, the gate and the metal roof storeys follow the pictures of Studio 24 Architects in the RIBA listing, which carry no date (https://find-an-architect.architecture.com/studio-24-architects-llp/cambridge/nelson-court)."
+    }
+  ],
+  "issues": [
+    "The names over the shops were last read between 2015 and 2017 and may have changed, so every board is blank. The colours of the shopfronts are those of the photographs or neutral.",
+    "The rear of the shops, the yard side of the flats and the low rooms between them follow the Environment Agency survey of 2022. Their doors and windows are an estimate.",
+    "The paving, beds and bench in the courtyard follow the undated pictures. The wall toward the gardens to the south is not modelled."
+  ]
+}

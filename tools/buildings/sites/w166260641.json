@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "Boathouse Court",
+      "address": "Boathouse Court, Trafalgar Road, Cambridge CB4",
+      "source": "https://www.geograph.org.uk/photo/7103473",
+      "windows": "Glass from the terraces to the sloping roofs in brown, white, pale blue and grey timber frames, with cream panels at the floors and slatted rails before the upper doors, as photographed on 17 June 2008, 24 September 2019 and 18 February 2022."
+    }
+  ],
+  "issues": [
+    "The court side, its doors and windows and the garage doors are estimates.",
+    "Ridges, valleys, house depths and garages come from the Environment Agency survey of 2022.",
+    "The garden wall runs straight along the river path in the photographs. It follows the stepped outline of the map here, because the mapped path touches that outline.",
+    "The two houses at the west end are partly hidden by trees in the photographs."
+  ]
+}

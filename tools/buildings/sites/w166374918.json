@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "40 to 52 Chesterton Road",
+      "address": "40 to 52 Chesterton Road, Cambridge CB4",
+      "source": "https://www.geograph.org.uk/photo/5478922",
+      "windows": "The views of 27 July 2017 and 15 July 2015 (https://www.geograph.org.uk/photo/4577921) give each upper front, the timber bays, dormers, stacks and shopfront colours. The clock at number 48 is in the second one. Fascias are left without names."
+    },
+    {
+      "name": "34 to 38 Chesterton Road",
+      "address": "34 to 38 Chesterton Road, Cambridge CB4",
+      "source": "https://www.geograph.org.uk/photo/4068779",
+      "windows": "The view of 11 July 2014 gives the three round arches of number 36, the banded house with its stone bay, slated hood, bracketed eaves, rooflight, stack and crested ridge."
+    },
+    {
+      "name": "Showroom at the corner of Victoria Avenue",
+      "address": "34 Chesterton Road, Cambridge CB4",
+      "source": "https://www.geograph.org.uk/photo/7240008",
+      "windows": "The view of 28 July 2022 gives the dark fascia, white piers, shutter and door toward Victoria Avenue. An older view of 30 May 2008 shows the glazed lantern (https://www.geograph.org.uk/photo/823322)."
+    }
+  ],
+  "issues": [
+    "Heights come from the Environment Agency survey, with ridges at 8.1 m and 11.7 m. House boundaries were read from the photographs and may be 0.3 m out.",
+    "No photograph shows the rear. The wings follow heights of the survey, with estimated windows and doors."
+  ]
+}

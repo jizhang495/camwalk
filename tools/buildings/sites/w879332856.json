@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Trafalgar Road wing of 56–58 Chesterton Road",
+      "address": "56–58 Chesterton Road, Cambridge CB4",
+      "source": "https://www.geograph.org.uk/photo/6535251",
+      "windows": "A photograph of 13 July 2020 (geograph 6535251) shows the brick, the low slate roof and the tall windows of the first floor from the north. The officers' report of 4 July 2018 on 17/2157/FUL describes the planted strip and the high windows to the west."
+    }
+  ],
+  "issues": [
+    "The ground floor, the south gable and the exact number of windows are an estimate.",
+    "The cycle and bin store at the back is not modelled."
+  ]
+}
