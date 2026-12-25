@@ -13,6 +13,7 @@ import {
   endBays,
   frontBays,
   homeEdges,
+  homePieces,
   homePlans,
   homeSolids,
   jamb,
@@ -45,7 +46,7 @@ import {
 import { footWidth, streets } from '../../client/src/three/regional/roadSection'
 import { studies } from '../../client/src/three/regional/streetStudies'
 import { openings, paintHome, suburbanHomes, threshold } from '../../client/src/three/regional/suburbanHome'
-import { nearest, regionalFurniture, roadWidth, streetClear } from '../../client/src/three/streetPlan'
+import { nearest, roadWidth, streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 
 const sites = new Map(region.buildings.map((b) => [b.id, b]))
@@ -597,9 +598,13 @@ test('Everything a walker can touch outside the outline is solid, and nothing in
 })
 
 test('Garden pieces are solid for walkers and leave paths, doors, drives and mapped ways open', () => {
-  const pieces = new Map(homeEdges.map((f) => [f.id, f]))
-  assert.equal(pieces.size, homeEdges.length)
-  for (const f of homeEdges) assert.ok(regionalFurniture.includes(f), f.id)
+  const edges = homeEdges()
+  const pieces = new Map(edges.map((f) => [f.id, f]))
+  assert.equal(pieces.size, edges.length)
+  // A question about any place finds the pieces there, however far from the house they stand.
+  for (const f of edges)
+    for (const [x, z] of f.points)
+      assert.ok(homePieces({ west: x, east: x, north: z, south: z }).includes(f), f.id)
   const ways = [...region.roads, ...city.roads].filter((f) => f.tags.tunnel !== 'yes')
   const spans = ways.flatMap((f) => f.points.slice(1).map((b, i) => ({ f, a: f.points[i], b })))
   for (const p of listed) {
@@ -837,7 +842,7 @@ test('Only the listed buildings change', () => {
   const silent = new Proxy({}, { get: (_, key) => assert.fail('Unlisted building uses ' + String(key)) })
   for (const b of region.buildings)
     if (!homePlans.has(b.id)) assert.equal(suburbanHomes(silent as Kit, b), false, b.id)
-  for (const f of homeEdges) assert.ok(homePlans.has(f.id.split('-')[0]), f.id)
+  for (const f of homeEdges()) assert.ok(homePlans.has(f.id.split('-')[0]), f.id)
 })
 
 /** A pair with its doors together and what it draws, in the frame of each home. */

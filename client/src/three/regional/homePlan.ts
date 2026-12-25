@@ -3,7 +3,15 @@ import { city, type Feature, type Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import models from '../../geo/regionalBlockViews.json'
 import { foundationLevel } from '../foundations'
-import { fullBay, resolve, type Bay, type HomeChange, type HomeOptions, type HomeRow } from './homeTypes'
+import {
+  fullBay,
+  homeTypes,
+  resolve,
+  type Bay,
+  type HomeChange,
+  type HomeOptions,
+  type HomeRow,
+} from './homeTypes'
 import type { Edging, HomeType, Wing, WingRoof } from './homeTypes'
 import { studies } from './streetStudies'
 
@@ -223,47 +231,72 @@ type Segment = {
   listed?: number
 }
 const cell = 14
-// Cells around the planned homes. The rest of the city stays out of the grid.
-function around(plans: Draft[]) {
-  const cells = new Set<number>()
-  for (const { site } of plans) {
-    const xs = site.points.map((p) => p[0]),
-      zs = site.points.map((p) => p[1])
-    const r = 32
-    for (let i = Math.floor((Math.min(...xs) - r) / cell); i <= Math.floor((Math.max(...xs) + r) / cell); i++)
-      for (let j = Math.floor((Math.min(...zs) - r) / cell); j <= Math.floor((Math.max(...zs) + r) / cell); j++)
-        cells.add(i * 65536 + j)
-  }
-  return cells
-}
-function gridOf(segments: Iterable<Segment>, wanted: Set<number>) {
-  const grid = new Map<number, Segment[]>()
-  for (const s of segments) {
-    const r = s.half + 1
-    const [x0, x1] = [Math.min(s.a[0], s.b[0]) - r, Math.max(s.a[0], s.b[0]) + r]
-    const [z0, z1] = [Math.min(s.a[1], s.b[1]) - r, Math.max(s.a[1], s.b[1]) + r]
-    for (let i = Math.floor(x0 / cell); i <= Math.floor(x1 / cell); i++)
-      for (let j = Math.floor(z0 / cell); j <= Math.floor(z1 / cell); j++) {
+const square = 8
+// Streets and walls in cells of 14 m. Look up which features come near a square
+// of 8 by 8 cells once and list their segments there on the first search.
+function gridOf(features: Feature[], segments: (f: Feature) => Segment[], reach: number) {
+  const near = new Map<number, number[]>()
+  const wide = cell * square
+  features.forEach(({ points }, n) => {
+    let [x0, x1, z0, z1] = [Infinity, -Infinity, Infinity, -Infinity]
+    for (const [x, z] of points) {
+      if (x < x0) x0 = x
+      if (x > x1) x1 = x
+      if (z < z0) z0 = z
+      if (z > z1) z1 = z
+    }
+    for (let i = Math.floor((x0 - reach) / wide); i <= Math.floor((x1 + reach) / wide); i++)
+      for (let j = Math.floor((z0 - reach) / wide); j <= Math.floor((z1 + reach) / wide); j++) {
         const key = i * 65536 + j
-        if (!wanted.has(key)) continue
-        const bucket = grid.get(key)
-        if (bucket) bucket.push(s)
-        else grid.set(key, [s])
+        const list = near.get(key)
+        if (list) list.push(n)
+        else near.set(key, [n])
+      }
+  })
+  const cut: (Segment[] | undefined)[] = new Array(features.length)
+  const grid = new Map<number, Segment[]>()
+  const none: Segment[] = []
+  function fill(i: number, j: number) {
+    const [left, top] = [i * square, j * square]
+    for (let u = left; u < left + square; u++)
+      for (let v = top; v < top + square; v++) grid.set(u * 65536 + v, none)
+    for (const n of near.get(i * 65536 + j) ?? [])
+      for (const s of (cut[n] ??= segments(features[n]))) {
+        const r = s.half + 1
+        const u0 = Math.max(left, Math.floor((Math.min(s.a[0], s.b[0]) - r) / cell)),
+          u1 = Math.min(left + square - 1, Math.floor((Math.max(s.a[0], s.b[0]) + r) / cell))
+        const v0 = Math.max(top, Math.floor((Math.min(s.a[1], s.b[1]) - r) / cell)),
+          v1 = Math.min(top + square - 1, Math.floor((Math.max(s.a[1], s.b[1]) + r) / cell))
+        for (let u = u0; u <= u1; u++)
+          for (let v = v0; v <= v1; v++) {
+            const key = u * 65536 + v
+            const bucket = grid.get(key)!
+            if (bucket === none) grid.set(key, [s])
+            else bucket.push(s)
+          }
       }
   }
-  // The page plans every home before it opens, with many thousands of searches.
-  // Share the list of a single cell and mark what several cells have in common.
-  const none: Segment[] = []
+  function at(i: number, j: number) {
+    const key = i * 65536 + j
+    let bucket = grid.get(key)
+    if (!bucket) {
+      fill(Math.floor(i / square), Math.floor(j / square))
+      bucket = grid.get(key)!
+    }
+    return bucket
+  }
+  // Planning takes many thousands of searches. Share the list of a single cell
+  // and mark what several cells have in common.
   let search = 0
   return (x: number, z: number, r = 0): readonly Segment[] => {
     const [i0, i1] = [Math.floor((x - r) / cell), Math.floor((x + r) / cell)]
     const [j0, j1] = [Math.floor((z - r) / cell), Math.floor((z + r) / cell)]
-    if (i0 === i1 && j0 === j1) return grid.get(i0 * 65536 + j0) ?? none
+    if (i0 === i1 && j0 === j1) return at(i0, j0)
     const result: Segment[] = []
     search++
     for (let i = i0; i <= i1; i++)
       for (let j = j0; j <= j1; j++)
-        for (const s of grid.get(i * 65536 + j) ?? none)
+        for (const s of at(i, j))
           if (s.listed !== search) {
             s.listed = search
             result.push(s)
@@ -272,45 +305,13 @@ function gridOf(segments: Iterable<Segment>, wanted: Set<number>) {
   }
 }
 type Grid = ReturnType<typeof gridOf>
-/** Tells whether a feature can come near one of the homes. Most of the city does not. */
-function closeTo(plans: Draft[]) {
-  const box = { u0: Infinity, u1: -Infinity, v0: Infinity, v1: -Infinity }
-  for (const { site } of plans)
-    for (const [x, z] of site.points) {
-      box.u0 = Math.min(box.u0, x - 60)
-      box.u1 = Math.max(box.u1, x + 60)
-      box.v0 = Math.min(box.v0, z - 60)
-      box.v1 = Math.max(box.v1, z + 60)
-    }
-  return ({ points }: Feature) => {
-    let [west, east, north, south] = [true, true, true, true]
-    for (const [x, z] of points) {
-      west &&= x < box.u0
-      east &&= x > box.u1
-      north &&= z < box.v0
-      south &&= z > box.v1
-      if (!(west || east || north || south)) return true
-    }
-    return false
-  }
-}
-function* wallSegments(buildings: Feature[]) {
-  for (const f of buildings)
-    for (let i = 0; i < f.points.length; i++)
-      yield { a: f.points[i], b: f.points[(i + 1) % f.points.length], half: 0, owner: f.id }
-}
-function* waySegments(ways: Feature[]) {
-  for (const f of ways)
-    if (f.tags.tunnel !== 'yes')
-      for (let i = 1; i < f.points.length; i++)
-        yield {
-          a: f.points[i - 1],
-          b: f.points[i],
-          half: halfWidth(f),
-          owner: f.id,
-          name: f.tags.name,
-          kerb: boundary(f),
-        }
+const wallSegments = (f: Feature): Segment[] =>
+  f.points.map((a, i) => ({ a, b: f.points[(i + 1) % f.points.length], half: 0, owner: f.id }))
+function waySegments(f: Feature): Segment[] {
+  if (f.tags.tunnel === 'yes') return []
+  const half = halfWidth(f),
+    kerb = boundary(f)
+  return f.points.slice(1).map((b, i) => ({ a: f.points[i], b, half, owner: f.id, name: f.tags.name, kerb }))
 }
 function distance(x: number, z: number, { a, b }: Segment) {
   const dx = b[0] - a[0],
@@ -798,9 +799,7 @@ function parts(strip: Vec2[], place: 'front' | 'rear') {
 
 // Party walls. Use the drawn main blocks where both are in the plan and the
 // surveyed outline for any other building.
-function join(plans: Draft[], walls: Grid) {
-  const sites = new Map<string, Draft[]>()
-  for (const p of plans) sites.set(p.own, [...(sites.get(p.own) ?? []), p])
+function join(plans: Iterable<Draft>, walls: Grid, sites: Neighbours) {
   for (const p of plans) {
     const row = sites.get(p.own)!
     const blocks = [p.main, ...p.wings]
@@ -903,7 +902,7 @@ function touched(p: Draft, at: Vec2) {
 }
 
 /** Rear wings drawn past two outlines meet on the party line as well. */
-function pair(plans: Draft[]) {
+function pair(plans: Iterable<Draft>) {
   for (const p of plans)
     for (const next of p.joined) {
       if (typeof next === 'boolean' || next.site === p.site) continue
@@ -1196,9 +1195,7 @@ export function porchCheeks({ door, wide }: Pick<HomePlan, 'door' | 'wide'>): Ve
   ]
 }
 
-function gardens(plans: Draft[], walls: Grid, ways: Grid) {
-  const homes = new Map<string, Draft[]>()
-  for (const p of plans) homes.set(p.own, [...(homes.get(p.own) ?? []), p])
+function gardens(plans: Iterable<Draft>, { walls, ways, roads, paths }: Surroundings, homes: Neighbours) {
   const clear = (p: Draft, at: Vec2, own: number, footway = false) => {
     const [x, z] = toWorld(p.frame, at)
     const { id, tags } = p.way
@@ -1215,15 +1212,6 @@ function gardens(plans: Draft[], walls: Grid, ways: Grid) {
     }
     return true
   }
-  // Every part of the streets in front, and the paths along them.
-  const streets = new Map<string, Segment[]>(plans.map((p) => [p.way.tags.name ?? p.way.id, []]))
-  for (const s of waySegments(region.roads.filter((f) => streets.has(f.tags.name ?? f.id))))
-    streets.get(s.name ?? s.owner)!.push(s)
-  const paths = new Set(
-    [...region.roads, ...city.roads]
-      .filter((f) => /^(footway|cycleway|path)$/.test(f.tags.highway) && f.tags.footway !== 'crossing')
-      .map((f) => f.id)
-  )
   for (const p of plans) {
     const { options, frame, wide, door, depth, seed } = p
     const { garden = 'open', drive = 'none' } = options
@@ -1232,8 +1220,9 @@ function gardens(plans: Draft[], walls: Grid, ways: Grid) {
     // The garden ends at the back of the footway. On the larger roads that is a
     // way of its own.
     const [mx, mz] = toWorld(frame, [wide / 2, 0])
-    const lines = streets
-      .get(way.tags.name ?? way.id)!
+    // Every part of the street in front, and the paths along it.
+    const lines = (way.tags.name ? roads.byName.get(way.tags.name)! : [way])
+      .flatMap(waySegments)
       .map((s) => ({ ...s, half: options.footway ?? boundary(way) }))
     if (options.footway === undefined)
       for (const s of ways(mx, mz, 24)) if (paths.has(s.owner)) lines.push({ ...s, half: s.half + 0.55 })
@@ -1692,55 +1681,241 @@ export function homeSolids(p: HomePlan) {
   return solids
 }
 
-/** Plan homes from street data. The first pass finds party walls between all of them. */
-export function planHomes(rows: { way: Feature; row: HomeRow }[]): HomePlan[] {
-  const sites = new Map(region.buildings.map((b) => [b.id, b]))
-  const roads = roadIndex()
-  // A model of its own has the whole building and its garden.
-  const taken = new Set(models.map((m) => m.id))
-  const plans: Draft[] = []
-  for (const { way, row } of rows)
-    for (const [id, doors = 'L', change] of row.homes) {
-      const site = sites.get(id)
-      if (!site) throw new Error('Home ' + id + ': the map has no such building in the region')
-      if (taken.has(id))
-        throw new Error('Home ' + id + ' has a model of its own. Take it off the list of ' + way.id)
-      plans.push(...drafts(site, way, row, doors, roads, change))
-    }
-  const near = around(plans)
-  const close = closeTo(plans)
-  const walls = gridOf(wallSegments(region.buildings.filter(close)), near)
-  join(plans, walls)
-  pair(plans)
-  for (const p of plans)
-    if (!/garage|none/.test(p.options.doorStyle ?? ''))
-      for (const { centre, wide } of frontBays(p))
-        if (Math.abs(p.door - centre) < wide / 2 + 0.4)
-          throw new Error('Home ' + p.id + ': the bay covers the door. Move it with `at` or make it narrower')
-  roofs(plans)
-  gardens(plans, walls, gridOf(waySegments([...region.roads, ...city.roads].filter(close)), near))
-  for (const { garden, options } of plans)
-    for (const [kind, a, b, height = 1.8, colour] of options.fences ?? [])
-      garden?.items.push({ kind, a, b, thick: thickness[kind], height, colour })
-  return plans
+type Neighbours = Pick<ReadonlyMap<string, Draft[]>, 'get' | 'has'>
+type Surroundings = { walls: Grid; ways: Grid; roads: Roads; paths: Set<string> }
+type Box = { west: number; east: number; north: number; south: number }
+type Entry = {
+  site: Feature
+  way: Feature
+  row: HomeRow
+  doors: string
+  change?: HomeChange
+  /** Everything that belongs to the home stands in here. */
+  box: Box
+  drafts?: Draft[]
+}
+let mapped: (Surroundings & { sites: Map<string, Feature>; taken: Set<string> }) | undefined
+function surroundings() {
+  if (mapped) return mapped
+  const ways = [...region.roads, ...city.roads]
+  return (mapped = {
+    walls: gridOf(region.buildings, wallSegments, 1),
+    ways: gridOf(ways, waySegments, 9),
+    roads: roadIndex(),
+    paths: new Set(
+      ways
+        .filter((f) => /^(footway|cycleway|path)$/.test(f.tags.highway) && f.tags.footway !== 'crossing')
+        .map((f) => f.id)
+    ),
+    sites: new Map(region.buildings.map((b) => [b.id, b])),
+    // A model of its own has the whole building and its garden.
+    taken: new Set(models.map((m) => m.id)),
+  })
+}
+const layers = ({ row, change }: Pick<Entry, 'row' | 'change'>): HomeChange[] => [
+  homeTypes[row.type],
+  row,
+  ...Object.values(row.each ?? {}),
+  ...(change ? [change, ...Object.values(change.each ?? {})] : []),
+]
+/** How far the pieces of a home can stand from its outline. The garden ends at the street in front. */
+function reachOf(entry: Pick<Entry, 'row' | 'change'>) {
+  let reach = 32
+  const include = (...points: Vec2[]) => {
+    for (const [u, v] of points) reach = Math.max(reach, Math.hypot(u, v) + 5)
+  }
+  for (const { drive, plot, add, fences } of layers(entry)) {
+    if (drive === 'garage') reach = Math.max(reach, 50)
+    if (plot) include([5, plot])
+    for (const { at } of add ?? []) include([at[0], at[2]], [at[1], at[2]], [at[0], at[3]], [at[1], at[3]])
+    for (const [, a, b] of fences ?? []) include(a, b)
+  }
+  return reach
+}
+function boxOf(points: Vec2[], reach: number): Box {
+  const { u0, u1, v0, v1 } = bounds(points)
+  return { west: u0 - reach, east: u1 + reach, north: v0 - reach, south: v1 + reach }
 }
 
-/** Solids of every home within reach of a walker. */
-export const homeEdges: Solid[] = []
-/** Middle of every garden path, from the footway to the door, in map metres. */
-export const homePaths: Vec2[][] = []
-/** Homes whose outline is not solid all over: one passage each at most, or a front which stands back. */
-export const openHomes = new Map<Feature, OpenFloor>()
-/** Homes by building ID, from the left of each outline. */
-export const homePlans = new Map<string, HomePlan[]>()
-const listed = region.roads.flatMap((way) => studies.get(way.id)?.homes?.map((row) => ({ way, row })) ?? [])
-if (listed.length)
-  for (const plan of planHomes(listed)) {
-    if (!plan.far) homeEdges.push(...homeSolids(plan))
-    if (plan.garden?.path) homePaths.push(plan.garden.path.map((p) => toWorld(plan.frame, p)))
-    // A home which stands back leaves the front of its outline open. Its own walls are solid pieces.
-    const back = plan.options.setBack && plan.id === plan.site.id
-    const open = plan.far ? undefined : back ? { solid: [], ceilings: [], walks: [] } : openFloor(plan)
-    if (open) openHomes.set(plan.site, open)
-    homePlans.set(plan.site.id, [...(homePlans.get(plan.site.id) ?? []), plan])
+/**
+ * Homes from street data by building ID, from the left of each outline. Thousands of homes are listed
+ * and a walk sees a few hundred, so each one is planned when somebody asks for it or for a place near it.
+ * The result does not depend on the order: a home reads the outlines of its neighbours as they were drafted,
+ * and a roof is laid over all the homes below it at once.
+ */
+export class Homes {
+  private list: Entry[] = []
+  private byId = new Map<string, Entry[]>()
+  private known = new Map<string, HomePlan[]>()
+  private attached = new Set<Draft>()
+  private roofed = new Set<Draft>()
+  private planted = new Set<Draft>()
+  private drafts: Neighbours = {
+    has: (id) => this.byId.has(id),
+    get: (id) => this.byId.get(id)?.flatMap((entry) => this.draft(entry)),
   }
+
+  constructor(rows: { way: Feature; row: HomeRow }[]) {
+    if (!rows.length) return
+    const { sites, taken } = surroundings()
+    for (const { way, row } of rows)
+      for (const [id, doors = 'L', change] of row.homes) {
+        const site = sites.get(id)
+        if (!site) throw new Error('Home ' + id + ': the map has no such building in the region')
+        if (taken.has(id))
+          throw new Error('Home ' + id + ' has a model of its own. Take it off the list of ' + way.id)
+        const entry = { site, way, row, doors, change, box: boxOf(site.points, reachOf({ row, change })) }
+        this.list.push(entry)
+        this.byId.set(id, [...(this.byId.get(id) ?? []), entry])
+      }
+  }
+
+  private draft(entry: Entry) {
+    return (entry.drafts ??= drafts(
+      entry.site,
+      entry.way,
+      entry.row,
+      entry.doors,
+      surroundings().roads,
+      entry.change
+    ))
+  }
+  /** Find what stands against the walls. */
+  private attach(p: Draft) {
+    if (this.attached.has(p)) return
+    this.attached.add(p)
+    join([p], surroundings().walls, this.drafts)
+    pair([p])
+    if (/garage|none/.test(p.options.doorStyle ?? '')) return
+    for (const { centre, wide } of frontBays(p))
+      if (Math.abs(p.door - centre) < wide / 2 + 0.4)
+        throw new Error('Home ' + p.id + ': the bay covers the door. Move it with `at` or make it narrower')
+  }
+  /** Lay the roof over this home and every one which can lie under it. */
+  private roof(p: Draft) {
+    if (this.roofed.has(p)) return
+    const row = new Set([p])
+    for (const q of row) {
+      this.attach(q)
+      for (const [end, next] of q.joined.entries()) {
+        if (typeof next === 'boolean') continue
+        this.attach(next as Draft)
+        if (next.joined[1 - end] === q) row.add(next as Draft)
+      }
+    }
+    roofs([...row])
+    for (const q of row) this.roofed.add(q)
+  }
+  private finish(p: Draft) {
+    if (this.planted.has(p)) return p
+    this.planted.add(p)
+    this.roof(p)
+    for (const next of p.joined) if (typeof next !== 'boolean') this.roof(next as Draft)
+    gardens([p], surroundings(), this.drafts)
+    for (const [kind, a, b, height = 1.8, colour] of p.options.fences ?? [])
+      p.garden?.items.push({ kind, a, b, thick: thickness[kind], height, colour })
+    return p
+  }
+  private plans(entry: Entry): HomePlan[] {
+    return this.draft(entry).map((p) => this.finish(p))
+  }
+
+  /** All homes in the order of their rows. */
+  all() {
+    return this.list.flatMap((entry) => this.plans(entry))
+  }
+  /** Homes a walker can reach which have a piece in this part of the map, and a few more. */
+  near({ west, east, north, south }: Box) {
+    const result: HomePlan[] = []
+    for (const entry of this.list) {
+      const { box } = entry
+      if (box.west > east || box.east < west || box.north > south || box.south < north) continue
+      if (this.draft(entry).every((p) => p.far)) continue
+      for (const p of this.plans(entry)) if (!p.far) result.push(p)
+    }
+    return result
+  }
+  /** Ground floor of a home which has a way through it or stands behind its outline. */
+  open(site: Feature): OpenFloor | undefined {
+    let result: OpenFloor | undefined
+    for (const p of this.drafts.get(site.id) ?? []) {
+      if (p.far) continue
+      // A home which stands back leaves the front of its outline open. Its own walls are solid pieces.
+      if (p.options.setBack && p.id === site.id) result = { solid: [], ceilings: [], walks: [] }
+      else if (p.options.passage) {
+        this.attach(p)
+        result = openFloor(p) ?? result
+      }
+    }
+    return result
+  }
+  /** Buildings which may have an open ground floor. */
+  gaps() {
+    return this.list.filter((e) => layers(e).some((o) => o.passage || o.setBack)).map((e) => e.site)
+  }
+
+  has(id: string) {
+    return this.byId.has(id)
+  }
+  get(id: string) {
+    let plans = this.known.get(id)
+    if (!plans) {
+      plans = this.byId.get(id)?.flatMap((entry) => this.plans(entry))
+      if (plans) this.known.set(id, plans)
+    }
+    return plans
+  }
+  get size() {
+    return this.byId.size
+  }
+  keys() {
+    return this.byId.keys()
+  }
+  *values() {
+    for (const id of this.byId.keys()) yield this.get(id)!
+  }
+  *[Symbol.iterator](): Generator<[string, HomePlan[]]> {
+    for (const id of this.byId.keys()) yield [id, this.get(id)!]
+  }
+}
+
+/** Plan all homes of some rows. */
+export const planHomes = (rows: { way: Feature; row: HomeRow }[]) => new Homes(rows).all()
+
+/** Homes of the street files. */
+export const homePlans = new Homes(
+  region.roads.flatMap((way) => studies.get(way.id)?.homes?.map((row) => ({ way, row })) ?? [])
+)
+const solids = new Map<HomePlan, Solid[]>()
+/** Garden walls, bays and other solid pieces of the homes near a place, within reach of a walker. */
+export const homePieces = (box: Box) =>
+  homePlans.near(box).flatMap((p) => {
+    let pieces = solids.get(p)
+    if (!pieces) solids.set(p, (pieces = homeSolids(p)))
+    return pieces
+  })
+/** Those of every home. This plans them all, so leave it to tests and tools. */
+export const homeEdges = () =>
+  homePieces({ west: -Infinity, east: Infinity, north: -Infinity, south: Infinity })
+/** Middle of the garden paths near a place, from the footway to the door, in map metres. */
+export const homePaths = (box: Box) =>
+  homePlans
+    .near(box)
+    .flatMap(({ garden, frame }) => (garden?.path ? [garden.path.map((p) => toWorld(frame, p))] : []))
+
+const floors = new Map<Feature, OpenFloor | null | undefined>(homePlans.gaps().map((site) => [site, null]))
+/** Homes whose outline is not solid all over: one passage each at most, or a front which stands back. */
+export const openHomes = {
+  get(site: Feature) {
+    let floor = floors.get(site)
+    if (floor === null) floors.set(site, (floor = homePlans.open(site)))
+    return floor
+  },
+  has: (site: Feature) => openHomes.get(site) !== undefined,
+  *[Symbol.iterator](): Generator<[Feature, OpenFloor]> {
+    for (const site of floors.keys()) {
+      const floor = openHomes.get(site)
+      if (floor) yield [site, floor]
+    }
+  },
+}
