@@ -36,6 +36,12 @@ const positions: [number, number, number?, number?][] = [
   [2454.1, 1644, 1643.1, 2449.6],
   // w3959599. Likewise at the north end of Vinery Road, behind the east footway.
   [2432, 138.3, 139.75, 2434.1],
+  // w3128389. Planes of Sturton Street, behind the bollards of the park.
+  // See places/plans/sturtonNorth.ts.
+  [1505.5, -248.1, -250.22, 1506.51],
+  [1480.8, -299.1, -301.06, 1484.59],
+  [1476.4, -311, -310.39, 1481.01],
+  [1473.9, -318.5, -319.14, 1477.55],
 ]
 
 const key = (x: number, z: number) => Math.round(x * 10) * 131072 + Math.round(z * 10)
