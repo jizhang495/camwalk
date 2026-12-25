@@ -17,6 +17,7 @@ import { anchorSteps } from './bridgeProfile'
 import { cafe, marketFurniture, fountain } from './CitySurface'
 import { regionalFloor, walkHeight } from './walkHeight'
 import { axisHeight, halfHeight, radius, sameLevel, standingEyeHeight } from './motor'
+import { nearGround } from './nearGround'
 import { regionalCrossing, streetClear } from './streetPlan'
 import { regionalDeck, regionalDeckHeight } from './regional/bridgeDecks'
 import { onRailwayBelowDeck } from './regional/railBoundary'
@@ -54,6 +55,7 @@ function facing(point: Vec2) {
 // Constrain the fixed ray to the intended level. A ray from street level
 // could reach the bank below a bridge. A ray from the sky hits roofs.
 export function probeFloor(world: Rapier.World, rapier: typeof Rapier, x: number, z: number, feet?: number) {
+  nearGround(world, x, z)
   const floor = walkHeight(x, z, feet)
   // Probe from inside the standing capsule. A low soffit can leave
   // enough clearance for the walker despite being below two metres.
