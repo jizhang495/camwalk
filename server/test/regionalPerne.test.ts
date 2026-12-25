@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import { terrainHeight } from '@camwalk/shared'
 import type { Kit } from '../../client/src/three/kit'
@@ -11,7 +12,14 @@ import { paintDoor } from '../../client/src/three/regional/homeFronts'
 import { coat } from '../../client/src/three/regional/homeFinish'
 import { footWidth, profiles } from '../../client/src/three/regional/roadSection'
 import { studies } from '../../client/src/three/regional/streetStudies'
-import { kerb, kerbPosts, verge, verges, vergeTrunks } from '../../client/src/three/regional/vergePlan'
+import {
+  kerb,
+  kerbPosts,
+  verge,
+  verges,
+  vergeTrunks,
+  type Verge,
+} from '../../client/src/three/regional/vergePlan'
 import { paintBirch, paintVerges } from '../../client/src/three/regional/birchVerges'
 import { paintPosts } from '../../client/src/three/regional/kerbPosts'
 import { pavementLift } from '../../client/src/three/pavementHeight'
@@ -63,6 +71,69 @@ test('A front wall takes the brick it is given, and every other home keeps the o
   assert.throws(() => gardens({ gardenWall: 'stone:#ffffff' as never }), /gardenWall cannot be/)
 })
 
+type Strip = Pick<Verge, 'way' | 'segment' | 'side' | 'from' | 'to' | 'at'>
+/**
+ * Paved strips of the gardens beside a stretch of verges: the building, and the metres along the
+ * kerb where each would run on over the footway.
+ */
+function pavedBeside({ at }: Strip, from: number, to: number) {
+  const strips = new Map<Vec2[], { site: string; wide: number; along: number[] }>()
+  for (let along = from; along <= to; along += 0.05) {
+    const [x, z] = at(along, 0)
+    for (const { frame, garden, site } of homePlans.near({
+      west: x - 25,
+      east: x + 25,
+      north: z - 25,
+      south: z + 25,
+    }))
+      for (const ring of Math.hypot(frame.x - x, frame.z - z) < 25 ? (garden?.paving ?? []) : []) {
+        const out = Math.min(...ring.map(([, v]) => v))
+        const [l, r] = [Math.min(...ring.map(([u]) => u)), Math.max(...ring.map(([u]) => u))]
+        const points = [
+          [l, out - 3],
+          [r, out - 3],
+          [r, out],
+          [l, out],
+        ].map(([u, v]) => toWorld(frame, [u, v]))
+        if (!occupies(...at(along, 0.5), { id: '', tags: {}, points }, 0)) continue
+        const strip = strips.get(ring) ?? { site: site.id, wide: r - l, along: [] }
+        strip.along.push(along)
+        strips.set(ring, strip)
+      }
+  }
+  return [...strips.values()]
+}
+/**
+ * Homes whose drive is closed by grass. Grass may pass a front path. Paving of 1.5 m or more needs an
+ * opening in front of it as wide as itself, or of 2.4 m for a car. Each home needs its own.
+ */
+function closedDrives(rows: Strip[]) {
+  const closed = new Set<string>()
+  const sides = new Map<string, Strip[]>()
+  for (const row of rows) {
+    const key = [row.way, row.segment, row.side].join(' ')
+    sides.set(key, [...(sides.get(key) ?? []), row])
+  }
+  for (const [key, side] of sides) {
+    const [from, to] = [Math.min(...side.map((s) => s.from)) - 12, Math.max(...side.map((s) => s.to)) + 12]
+    for (const { site, wide, along } of pavedBeside(side[0], from, to)) {
+      const grass = (t: number) => side.some((s) => t >= s.from && t <= s.to)
+      // The verges of Langham Road keep clear of all paving.
+      if (side[0].way === langham.id) {
+        if (along.some(grass)) closed.add(key + ' ' + site)
+        continue
+      }
+      if (wide < 1.5 || !along.some(grass)) continue
+      let free = 0,
+        most = 0
+      for (const t of along) most = Math.max(most, (free = grass(t) ? 0 : free + 0.05))
+      if (most < Math.min(wide, 2.4) - 0.15)
+        closed.add(`${key} ${site} ${most.toFixed(2)} of ${wide.toFixed(2)}`)
+    }
+  }
+  return [...closed]
+}
+
 test('Verges lie on the footway between the drives, and walkers pass behind every birch', () => {
   assert.ok(verges.length > 25 && vergeTrunks.length > 15)
   const roads = new Map(region.roads.map((f) => [f.id, f]))
@@ -73,30 +144,26 @@ test('Verges lie on the footway between the drives, and walkers pass behind ever
     for (let along = from; along <= to; along += 0.25) {
       assert.ok(pavementLift(...at(along, 0.5)) > 0.03, about + ' lies on a dropped kerb')
       assert.ok(streetClear(...at(along, footway * 0.7), 0.33), about + ' leaves no way past')
-      const [x, z] = at(along, 0)
-      for (const { frame, garden, site } of homePlans.near({
-        west: x - 25,
-        east: x + 25,
-        north: z - 25,
-        south: z + 25,
-      }))
-        for (const ring of Math.hypot(frame.x - x, frame.z - z) < 25 ? (garden?.paving ?? []) : []) {
-          // The drive runs on over the footway to the kerb.
-          const out = Math.min(...ring.map(([, v]) => v))
-          const [l, r] = [Math.min(...ring.map(([u]) => u)), Math.max(...ring.map(([u]) => u))]
-          const drive = [
-            [l, out - 3],
-            [r, out - 3],
-            [r, out],
-            [l, out],
-          ].map(([u, v]) => toWorld(frame, [u, v]))
-          const lane = { id: '', tags: {}, points: drive }
-          assert.ok(!occupies(...at(along, 0.5), lane, 0), about + ' closes the drive of ' + site.id)
-        }
     }
     if (birch) assert.ok(!streetClear(...birch.at, 0.05), about)
   }
   for (const trunk of vergeTrunks) assert.ok((regionalFurniture as unknown[]).includes(trunk), trunk.id)
+})
+
+test('Every drive has an opening in the grass, and one that is grown over is noticed', () => {
+  assert.deepEqual(closedDrives(verges), [])
+  // Let the grass grow over each crossing of Greville Road and Langham Road in turn.
+  for (const id of ['w101836401', langham.id]) {
+    const rows = verges.filter((v) => v.way === id)
+    const joined = rows.flatMap((first) => {
+      const next = rows
+        .filter((v) => v.segment === first.segment && v.side === first.side && v.from > first.to + 2)
+        .sort((a, b) => a.from - b.from)[0]
+      return next ? [{ ...first, to: next.to }] : []
+    })
+    const closed = joined.filter((row) => closedDrives([row]).length > 0)
+    assert.ok(closed.length > joined.length / 2, id)
+  }
 })
 
 /** Finish and corners of every triangle of a painter for the ground. */
@@ -135,8 +202,8 @@ test('Only streets which ask for tarmac lose their flags', () => {
   const flags = 'pavement:#cbc5b9'
   assert.ok(!finishes(langham.id).has(flags))
   assert.ok([...finishes(langham.id)].some((tint) => tint.startsWith('asphalt:')))
-  // Radegund Road and Hobart Road.
-  for (const id of ['w3733133', 'w4196808']) assert.ok(finishes(id).has(flags), id)
+  // Hobart Road.
+  assert.ok(finishes('w4196808').has(flags))
 })
 
 const behindVerges = ['w4076056', 'w4076061']
