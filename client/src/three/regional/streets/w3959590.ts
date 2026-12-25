@@ -124,7 +124,7 @@ export default {
   tarmac: true,
   // Poles and lamps on the west pavement, about every 45 and 35 m. Their places are estimates.
   posts: [
-    [7, 1, 51.8, 'pole'],
+    [7, 1, 49.4, 'pole'],
     [7, 1, 123.4, 'pole'],
     [7, 1, 171.8, 'pole'],
     [8, 1, 24, 'pole'],
@@ -132,7 +132,7 @@ export default {
     [7, 1, 23.8, 'lamp'],
     [7, 1, 86, 'lamp'],
     [7, 1, 152, 'lamp'],
-    [8, 1, 42, 'lamp'],
+    [8, 1, 46.7, 'lamp'],
   ],
   homes: [
     // 63 and 65, wider than the rest. 63 has its end wall on St Philip's Road.
@@ -246,26 +246,15 @@ export default {
           'R',
           { stack: 'none', coat: 'painted:#e6e2d6', paint: grey, outrigger: { two: 3.7, one: 1, side: 'both' } },
         ],
-        // The roof runs on to 117 over a gap in the outlines, so a passage as at 50 is likely.
-        [
-          'w430553185',
-          'L',
-          {
-            paint: green,
-            stretch: [0, 1.5],
-            passage: [0.88, 1, 'arch'],
-            lower: [[0.5, 0.98, 1]],
-            upperWindows: [[0.5, 0.98, 1]],
-            outrigger: { two: 3.7, one: 1.5, wide: 2.7 },
-          },
-        ],
+        ['w430553185', 'L', { stack: 'none', paint: green, outrigger: wing(3.7, 1.5) }],
       ],
     },
-    // 117 to 121, and the later flats 121A to 121C a step behind them.
+    // 117 to 121, and the later flats 121A to 121C a step behind them. The roof runs on
+    // to 115 over a gap in the outlines, so a passage as at 50 is likely there.
     {
       ...plain,
       edge: [0, 2],
-      at: [4.6, 9.2, 13.8],
+      at: [6.1, 10.7, 15.3],
       eaves: 5.8,
       ridge: 8,
       depth: 7.7,
@@ -275,8 +264,15 @@ export default {
           'w133631869',
           'RLRC',
           {
+            stretch: [1.5, 0],
             each: {
-              0: { paint: navy, outrigger: wing(2.8, 1) },
+              0: {
+                paint: navy,
+                passage: [0.87, 1, 'arch'],
+                lower: [[0.5, 0.98, 1]],
+                upperWindows: [[0.5, 0.98, 1]],
+                outrigger: { two: 2.8, one: 1, wide: 2.8 },
+              },
               1: { paint: black, outrigger: wing(2.8, 1) },
               2: { paint: wine, outrigger: wing(2.8, 1) },
               3: {
@@ -465,6 +461,16 @@ export default {
           {
             edge: 2,
             main: [2.9, 8.8],
+            door: 3.75,
+            lower: [
+              [0.16, 1.2, 2],
+              [0.74, 1.75, 3],
+            ],
+            upperWindows: [
+              [0.16, 1.2, 2],
+              [0.44, 0.8, 1],
+              [0.76, 1.5, 3],
+            ],
             side: [4.9, 6.6, 'hip'],
             rear: [4.5, 5.5, 'hip'],
             paint: navy,

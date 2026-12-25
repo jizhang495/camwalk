@@ -38,8 +38,8 @@ export function on(s: number, r: number): { at: Vec2; along: Vec2 } {
 export type Edge = [s: number, kerb: number, back: number][]
 export const west: Edge = [
   [0, 2.95, 4.43],
-  [336, 2.95, 4.43],
-  [338.4, 2.45, 5.2],
+  [336.2, 2.95, 4.43],
+  [337, 2.45, 5.2],
   [347.8, 2.45, 5.2],
   [349.5, 2.95, 4.43],
   [354, 2.95, 4.43],
@@ -135,12 +135,19 @@ export const cars = (
   }
 })
 
-/** Kerbed bed with shrubs and a tree in front of 63. The pavement runs behind it. */
-export const bed = { s: [339.4, 347], r: [2.5, 3.95], tree: [342.2, 3.3] } as const
-export const tree = { at: on(...bed.tree).at, h: 8.2, r: 2.9, girth: 0.17 }
+/**
+ * Kerbed island with shrubs and a tree before 63 and 65. The pavement runs behind it. The way
+ * to both front doors through its middle is an estimate, and the tree stands 1.5 m north of its
+ * place in the height survey for that.
+ */
+export const beds: { s: Vec2; r: Vec2 }[] = [
+  { s: [337.2, 341.6], r: [2.5, 3.95] },
+  { s: [344.5, 347.2], r: [2.5, 3.95] },
+]
+export const tree = { at: on(340.5, 3.25).at, h: 8.2, r: 2.9, girth: 0.17 }
 /** Black bollards at the corners, and the round signs that close the street to all but cycles. */
 export const bollards: Vec2[] = [on(348, 3.2).at, on(348.2, 4.7).at, on(347.6, -3.35).at, on(347.9, -4.85).at]
-export const signs: Vec2[] = [on(347.45, 2.75).at, on(346.6, -3.25).at]
+export const signs: Vec2[] = [on(347.6, 2.75).at, on(346.6, -3.25).at]
 /** Boards across the gaps between the homes, from and to a place along the street and beside it. */
 export const gates: [name: string, from: Vec2, to: Vec2, high: number][] = [
   ['6a', [126.75, 12.6], [129.3, 12.6], 1.8],
@@ -156,7 +163,7 @@ const square = ([x, z]: Vec2, half: number): [Vec2, Vec2, Vec2, Vec2] => [
   [x - half, z + half],
 ]
 export default {
-  bounds: [2015, 330, 2112, 548],
+  bounds: [2017, 334, 2109, 550],
   ways: ['w3959590'],
   walls: gates.map(([name, from, to, high]): [string, Vec2[], number, number] => [
     'gate-' + name,
@@ -174,16 +181,11 @@ export default {
         number,
       ]
     }),
-    [
-      'bed',
-      [
-        on(bed.s[0], bed.r[0]).at,
-        on(bed.s[1], bed.r[0]).at,
-        on(bed.s[1], bed.r[1]).at,
-        on(bed.s[0], bed.r[1]).at,
-      ],
+    ...beds.map(({ s, r }, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => [
+      'bed-' + i,
+      [on(s[0], r[0]).at, on(s[1], r[0]).at, on(s[1], r[1]).at, on(s[0], r[1]).at],
       0.7,
-    ],
+    ]),
     ['trunk', square(tree.at, 0.2), 4],
     ...[...bollards, ...signs].map((at, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => [
       'post-' + i,

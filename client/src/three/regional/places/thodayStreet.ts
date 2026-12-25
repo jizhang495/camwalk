@@ -12,7 +12,7 @@ import { roadSection } from '../roadSection'
 import { strip } from '../ruralParts'
 import {
   bays,
-  bed,
+  beds,
   bollards,
   cars,
   east,
@@ -145,9 +145,7 @@ const boards = [
 ]
 
 /** Kerbed bed with low shrubs. */
-function planter(k: Kit) {
-  const [s0, s1] = bed.s,
-    [r0, r1] = bed.r
+function planter(k: Kit, { s: [s0, s1], r: [r0, r1] }: (typeof beds)[number]) {
   const corners = [on(s0, r0).at, on(s1, r0).at, on(s1, r1).at, on(s0, r1).at]
   terrain(k, () => {
     k.convexGround(corners, 0.13, 'soil:#6a5a49')
@@ -226,7 +224,7 @@ const place: Place = {
       terrain(k, () => parkedCar(k, car))
       yield
     }
-    planter(k)
+    for (const bed of beds) planter(k, bed)
     broadTree(k, {
       ...tree,
       clear: 2.6,
