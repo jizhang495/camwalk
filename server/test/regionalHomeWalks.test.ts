@@ -108,6 +108,7 @@ test('People walk into every passage and parking bay, and out behind it', () => 
 test('The ground in front of a home which stands back is open up to its wall', () => {
   let count = 0
   for (const p of open.filter((p) => p.options.setBack && p.id === p.site.id)) {
+    count++
     // The mapped outline begins this far in front of the wall.
     const back = p.options.setBack! + 0.4
     // Walk up to the plain wall beside a bay, a bed or a forward part of the house.
@@ -116,17 +117,16 @@ test('The ground in front of a home which stands back is open up to its wall', (
     const forward = homePieces(box).filter(({ id }) =>
       new RegExp(`^${p.id}-(bay|wing|main-|beds|bins)`).test(id)
     )
-    // The last two are the ways to a door at either end, beside a bed as wide as the rest.
-    const u = [0.5, 0.25, 0.75, 0.13, 0.87]
-      .map((t) => t * p.wide)
-      .find((at) =>
-        forward.every((part) =>
-          [0.2, 0.4, 0.6, 0.8, 1].every(
-            (t) => !occupies(...toWorld(p.frame, [at, -back * t]), part, radius + 0.1)
-          )
+    // The last three are the ways to a door, at either end or in a recess, beside a bed or a
+    // storey over the front as wide as the rest.
+    const plain = [...[0.5, 0.25, 0.75, 0.13, 0.87].map((t) => t * p.wide), p.door].filter((at) =>
+      forward.every((part) =>
+        [0.2, 0.4, 0.6, 0.8, 1].every(
+          (t) => !occupies(...toWorld(p.frame, [at, -back * t]), part, radius + 0.1)
         )
       )
-    if (u === undefined) {
+    )
+    if (!plain.length) {
       // A porch and a bed take up the whole front. Walk up to the porch, which holds the door.
       const porch = homePieces(box)
         .filter(({ id }) => id.startsWith(p.id + '-wing-'))
@@ -141,12 +141,19 @@ test('The ground in front of a home which stands back is open up to its wall', (
     }
     // Start behind the wall or hedge of a front garden, if there is one.
     const edge = homePieces(box).filter(({ id }) =>
-      new RegExp(`^${p.id}-(wall|hedge|privet|rail|fence)-`).test(id)
+      new RegExp(`^${p.id}-(wall|hedge|privet|rail|fence|picket)-`).test(id)
     )
-    const start = [back, back - 0.3, back - 0.6, back - 0.9].find((v) =>
-      edge.every((part) => !occupies(...toWorld(p.frame, [u, -v]), part, radius + 0.05))
-    )
-    assert.ok(start !== undefined && start > Math.min(back, 0.7) - 0.01, p.id + ' has a closed front garden')
+    // A low wall or a rail can stand too close to the house for that, with the way to the door beside it.
+    const [walk] = plain.flatMap((u) => {
+      const start = [back, back - 0.3, back - 0.6, back - 0.9].find((v) =>
+        [0, 0.2, 0.4, 0.6, 0.8, 1].every((t) =>
+          edge.every((part) => !occupies(...toWorld(p.frame, [u, -v * t]), part, radius + 0.05))
+        )
+      )
+      return start !== undefined && start > Math.min(back, 0.7) - 0.01 ? [{ u, start }] : []
+    })
+    assert.ok(walk, p.id + ' has a closed front garden')
+    const { u, start } = walk
     const walked = stroll(toWorld(p.frame, [u, -start]), toWorld(p.frame, [u, 1]))
     assert.ok(Math.abs(walked - start + radius) < 0.2, `${p.id} ${walked}`)
   }
