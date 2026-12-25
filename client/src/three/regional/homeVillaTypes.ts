@@ -10,7 +10,7 @@ type Hex = `#${string}`
 export type FrontGable = {
   /** Width of its wall at the foot. */
   wide: number
-  /** Centre, from 0 at the door end to 1 at the far end. Default: over the bay, or the middle. */
+  /** Centre, from 0 at the door end to 1 at the far end. Default: over the bay, or both bays, or the middle. */
   at?: number
   /** Top of the gable above the ground. Default: about 60 degrees, but just below the main ridge. */
   top?: number

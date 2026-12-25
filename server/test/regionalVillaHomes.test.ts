@@ -15,6 +15,7 @@ import {
 import type { HomeChange, HomeType } from '../../client/src/three/regional/homeTypes'
 import {
   gableCuts,
+  homeGables,
   openPorch,
   placeDormer,
   placeGable,
@@ -135,7 +136,7 @@ test('The roof of a gable is closed from behind, from the side and from above, a
     const faces = plans.flatMap((p) => paint(p).faces).filter(({ a, b, c }) => Math.max(a.y, b.y, c.y) > eaves)
     for (const plan of plans) {
       const abouts = [
-        ...(plan.options.gables ?? []).map((g) => placeGable(plan, g)),
+        ...homeGables(plan).map(({ about }) => about),
         ...(plan.options.dormers ?? []).map((d) => (Array.isArray(d) ? undefined : placeDormer(plan, d))),
       ]
       for (const about of abouts) {
@@ -174,6 +175,27 @@ test('The roof of a gable is closed from behind, from the side and from above, a
       }
     }
   }
+})
+
+test('A house with a bay on each side of its door has a gable over both', () => {
+  const [plan] = planHomes([
+    {
+      way: region.roads.find((f) => f.id === 'w3994644')!,
+      row: {
+        type: 'gabledVilla',
+        roof: 'hip',
+        porch: 'hood',
+        bay: { twin: true, wide: 2.3 },
+        gables: [{ wide: 2.9 }],
+        homes: [['w36146964', 'C', { edge: 0 }]],
+      },
+    },
+  ])
+  const middles = homeGables(plan).map(({ about }) => (about.u0 + about.u1) / 2)
+  assert.equal(middles.length, 2)
+  assert.ok(Math.abs(middles[0] + middles[1] - plan.wide) < 0.01)
+  assert.ok(Math.abs(middles[0] - middles[1]) > 3)
+  assert.equal(gableCuts(plan).length, 2)
 })
 
 test('No gutter crosses the face of a gable, and one above the eaves leaves the gutter whole', () => {

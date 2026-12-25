@@ -2,10 +2,10 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { coat, colourOf, dim, face, flat, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
 import { casement, leanRoof, onFacet, paintWall, paintWindow, room, type Hole } from './homeFronts'
-import { clip, roofHeight, type HomePlan, type PlacedBay, type Plane } from './homePlan'
+import { clip, frontBays, roofHeight, type HomePlan, type PlacedBay, type Plane } from './homePlan'
 import { alongEdge, creases, tiles, type Slope } from './homeRoof'
 import type { Finish } from './homeTypes'
-import { openPorch, placeDormer, placeGable, porchPosts, postThick, type CrossRoof } from './homeVillaPlan'
+import { homeGables, openPorch, placeDormer, porchPosts, postThick, type CrossRoof } from './homeVillaPlan'
 
 // Front gables, dormers, turrets, balconies and the white joinery of the
 // Edwardian villas. Everything is cut to the slope of the main roof, so the
@@ -223,9 +223,8 @@ export function paintSpikes(k: Kit, plan: HomePlan, ridge: { p: Point; q: Point 
 /** Leave the main eaves out where a gable stands on the front wall, or they would show through it. */
 export function aroundGables(plan: HomePlan, parts: Slope[]): Slope[] {
   let result = parts
-  for (const gable of plan.options.gables ?? []) {
-    const about = placeGable(plan, gable)
-    if (!about || about.front < -0.4 || about.low > plan.eaves + 0.3) continue
+  for (const { about } of homeGables(plan)) {
+    if (about.front < -0.4 || about.low > plan.eaves + 0.3) continue
     result = result.flatMap(({ ring, plane }) =>
       [
         clip(ring, [0, 1, -0.01]),
@@ -242,10 +241,8 @@ export function aroundGables(plan: HomePlan, parts: Slope[]): Slope[] {
 
 export function paintGables(k: Kit, plan: HomePlan) {
   const { options, far, seed } = plan
-  const { gables = [], frame = white, trim = white } = options
-  for (const gable of gables) {
-    const about = placeGable(plan, gable)
-    if (!about) continue
+  const { frame = white, trim = white } = options
+  for (const { gable, about } of homeGables(plan)) {
     const { u0, u1, front, base, low, apex } = about
     const mid = (u0 + u1) / 2,
       half = (u1 - u0) / 2
@@ -283,7 +280,7 @@ export function paintGables(k: Kit, plan: HomePlan) {
     // Boarded underside back to the wall.
     k.tri([u0, base, 0], [u1, base, 0], [u1, base, -front], dim(trim, 0.8))
     k.tri([u0, base, 0], [u1, base, -front], [u0, base, -front], dim(trim, 0.8))
-    if (far || (plan.bay && plan.bay.storeys === 2 && Math.abs(plan.bay.centre - mid) < 0.8)) continue
+    if (far || frontBays(plan).some((bay) => bay.storeys === 2 && Math.abs(bay.centre - mid) < 0.8)) continue
     for (const u of [u0 + 0.12, u1 - 0.12]) {
       k.box(u, base - 0.05, -front / 2, 0.1, 0.1, -front, trim)
       k.box(u, base - 0.32, 0.06, 0.1, 0.56, 0.1, trim)

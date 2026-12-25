@@ -30,11 +30,12 @@ export type CrossRoof = {
   hip?: boolean
 }
 /** A gable never crosses a party wall and stays under the ridge. */
-export function placeGable(plan: HomePlan, gable: FrontGable): CrossRoof | undefined {
+export function placeGable(plan: HomePlan, gable: FrontGable, other = false): CrossRoof | undefined {
   const { wide, bay, eaves, ridge } = plan
   if (!frontSlope(plan)) return
   const half = Math.min(gable.wide, wide) / 2
-  const wish = gable.at === undefined ? (bay?.centre ?? wide / 2) : along(plan, gable.at)
+  const over = bay ? (other ? wide - bay.centre : bay.centre) : wide / 2
+  const wish = gable.at === undefined ? over : along(plan, gable.at)
   const centre = Math.max(half, Math.min(wide - half, wish))
   const out = gable.out ?? 0
   const low = gable.low ?? eaves
@@ -50,6 +51,14 @@ export function placeGable(plan: HomePlan, gable: FrontGable): CrossRoof | undef
     within: free(plan, 0.2),
   }
 }
+/** Every gable of a home. One without a place of its own stands over each of two bays. */
+export const homeGables = (plan: HomePlan): { gable: FrontGable; about: CrossRoof }[] =>
+  (plan.options.gables ?? []).flatMap((gable) =>
+    (gable.at === undefined && plan.bay?.twin ? [false, true] : [false]).flatMap((other) => {
+      const about = placeGable(plan, gable, other)
+      return about ? [{ gable, about }] : []
+    })
+  )
 /** Foot, sides and roof of a dormer, or nothing where the roof is too low for one. */
 export function placeDormer(plan: HomePlan, dormer: Dormer): CrossRoof | undefined {
   const main = frontSlope(plan)
@@ -91,11 +100,10 @@ export function placeDormer(plan: HomePlan, dormer: Dormer): CrossRoof | undefin
 }
 /** Stretches of the front eaves which a gable breaks. */
 export const gableCuts = (plan: HomePlan): Vec2[] =>
-  (plan.options.gables ?? []).flatMap((gable): Vec2[] => {
-    const about = placeGable(plan, gable)
+  homeGables(plan).flatMap(({ about }): Vec2[] =>
     // One which begins above the eaves leaves the gutter alone.
-    return about && about.low < plan.eaves + 0.3 ? [[about.u0 - 0.13, about.u1 + 0.13]] : []
-  })
+    about.low < plan.eaves + 0.3 ? [[about.u0 - 0.13, about.u1 + 0.13]] : []
+  )
 
 /** Post of a porch or a balcony. */
 export const postThick = 0.11
