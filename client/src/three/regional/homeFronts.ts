@@ -20,6 +20,7 @@ import {
   paintBalcony,
   paintFret,
   mouldBay,
+  skirtBay,
   smallPanes,
   stainedGlass,
   turretOver,
@@ -811,7 +812,7 @@ export function paintPorch(k: Kit, plan: HomePlan, threshold: number) {
   }
 }
 /** Small tiled roof against the wall. */
-function leanRoof(
+export function leanRoof(
   k: Kit,
   plan: HomePlan,
   from: number,
@@ -980,12 +981,13 @@ export function paintBay(
           k.box(l / 2, sill - 0.02, 0.025, l + 0.05, 0.05, 0.13, options.sill && sash ? options.sill : frame)
         }
         panel(k, 0, l, topOf, topOf + 0.06, 0, flat(frame))
-        if (bay.moulded && !far && !n && bands[1]) mouldBay(k, l, [topOf, bands[1][0]], stone)
+        if (bay.moulded && !bay.skirt && !far && !n && bands[1]) mouldBay(k, l, [topOf, bands[1][0]], stone)
         y = topOf + 0.06
       })
       if (top > y + 0.005) panel(k, 0, l, y, top, 0, flat(sash ? stone : frame))
     })
   }
+  if (bay.skirt && bands[1]) skirtBay(k, plan, line, [bands[0][1] + 0.05, bands[1][0]])
   // Corner posts.
   if (!far && !bay.walls)
     for (const [u, out] of line.slice(1, -1))

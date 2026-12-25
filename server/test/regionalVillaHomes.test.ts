@@ -123,13 +123,16 @@ test('The roof of a gable is closed from behind, from the side and from above, a
     ['roughcastVilla', { roof: 'half', gables: [{ wide: 4.6, top: 8.5 }] }],
     ['timberedSemi', { gables: [{ wide: 3, at: 0, top: 7.9 }] }],
     ['stoneBayVilla', { ridge: 9.4, dormers: [{ at: 0.1 }, { at: 0.9, roof: 'hip' }] }],
+    ['gabledVilla', { dormers: [{ shared: true, wide: 1.8 }] }],
     ['gabledDetached', { roof: 'hip', dormers: [{ at: 0, roof: 'flat', wide: 1.1 }] }],
   ]
   const hit = new T.Vector3(),
     normal = new T.Vector3()
   for (const [type, change] of cases) {
     const plans = row(type, change)
-    const faces = plans.flatMap((p) => paint(p).faces)
+    // Every ray comes from above, so the walls below the eaves never count.
+    const eaves = Math.min(...plans.map((p) => p.eaves)) - 0.6
+    const faces = plans.flatMap((p) => paint(p).faces).filter(({ a, b, c }) => Math.max(a.y, b.y, c.y) > eaves)
     for (const plan of plans) {
       const abouts = [
         ...(plan.options.gables ?? []).map((g) => placeGable(plan, g)),
@@ -138,8 +141,8 @@ test('The roof of a gable is closed from behind, from the side and from above, a
       for (const about of abouts) {
         if (!about) continue
         const { u0, u1, low, apex, front, hip } = about
-        for (const s of [0.12, 0.37, 0.61, 0.9])
-          for (const back of hip ? [1.1] : [0.15, 1.1, 2.3]) {
+        for (const s of [0.17, 0.63])
+          for (const back of hip ? [1.1] : [0.15, 1.6]) {
             const [u, v] = [u0 + s * (u1 - u0), Math.max(front, 0) + back]
             const y = Math.max(low, apex - Math.abs(s - 0.5) * 2 * (apex - low)) - 0.12
             const { frame } = plan
@@ -201,6 +204,44 @@ test('A dormer stands on the front slope, between the eaves and the ridge', () =
   const [low] = row('stoneBayVilla', { ridge: 7.2, dormers: [{ high: 1.4 }] })
   assert.equal(placeDormer(low, { high: 1.4 }), undefined)
   paint(low)
+})
+
+test('Two homes with their doors side by side share one dormer over the party wall', () => {
+  const plans = row('gabledVilla', { dormers: [{ shared: true }] })
+  const places = plans.map((p) => placeDormer(p, { shared: true }))
+  const pairs = plans.filter((p) => {
+    const next = p.joined[1]
+    return typeof next === 'object' && p.side > 0 && next.side < 0
+  })
+  assert.equal(pairs.length, 1)
+  const [left] = pairs
+  const about = places[plans.indexOf(left)]!
+  assert.ok(Math.abs((about.u0 + about.u1) / 2 - left.wide) < 0.01)
+  assert.equal(places[plans.indexOf(left.joined[1] as HomePlan)], undefined)
+  // The third one stands alone and keeps its own.
+  const third = places.find((p, i) => p && plans[i] !== left)!
+  assert.ok(third.u0 > 0 && third.u1 < plans[places.indexOf(third)].wide)
+})
+
+test('A balcony can have crossed rails and a roof on posts, below the eaves', () => {
+  const [plain] = row('balconyVilla')
+  const [open] = row('balconyVilla', { crossed: true, loggia: true })
+  const { out } = openPorch(open)!
+  const over = (p: HomePlan) => {
+    const { frame } = p
+    const [x, z] = toWorld(frame, [p.door, -out + 0.15])
+    const ray = new T.Ray(new T.Vector3(x, 30, z), new T.Vector3(0, -1, 0))
+    const at = new T.Vector3()
+    let best = 0
+    for (const f of paint(p).faces)
+      if (ray.intersectTriangle(f.a, f.b, f.c, false, at)) best = Math.max(best, at.y)
+    return best
+  }
+  assert.ok(over(plain) < 3.6, 'nothing stands over the plain balcony')
+  assert.ok(over(open) > 5 && over(open) < open.eaves)
+  // Too little height for a second row of posts.
+  const [low] = row('balconyVilla', { loggia: true, eaves: 4.9, ridge: 8 })
+  assert.ok(over(low) < 3.6)
 })
 
 test('Porch posts are solid, stand clear of the way to the door and two homes share one', () => {

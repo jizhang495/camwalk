@@ -39,6 +39,11 @@ export type Dormer = {
   up?: number
   /** Front and cheeks. Slates or tiles of the roof by default. */
   wall?: Finish
+  /**
+   * One dormer over the party wall between two doors. Name it for both homes, best in the row. `at`
+   * has no meaning then.
+   */
+  shared?: boolean
 }
 export type VillaOptions = {
   gables?: FrontGable[]
@@ -51,6 +56,10 @@ export type VillaOptions = {
    * from the bay to the party wall.
    */
   fret?: Hex
+  /** Crossed rails in place of the turned balusters of a balcony. */
+  crossed?: boolean
+  /** Second row of posts on a balcony with a small roof on them below the eaves. */
+  loggia?: boolean
   /** Small panes across and down in the upper sash or the top lights. */
   panes?: [across: number, down: number]
   /** Oversailing courses in three steps under the pots. */
@@ -228,6 +237,7 @@ export const villaTypes = {
       shape: 'square',
       base: weathered,
       apron: weathered,
+      skirt: true,
     },
     gables: [{ wide: 3.7, out: 0.9, wall: 'render:#e8e3d4', timber: '#3a322c', window: [1.2, 2] }],
     upperWindows: [[0.22, 0.85, 1, undefined, 2.05]],
@@ -262,7 +272,7 @@ export const villaTypes = {
   /** Red brick below, roughcast above, with a gable and small panes over each tiled bay. */
   roughcastVilla: {
     ...cosy,
-    bay: { ...whiteBay, base: red, apron: 'tile:#8d4f3b', top: 'hip' },
+    bay: { ...whiteBay, base: red, apron: 'render:#e1dccd', skirt: true, top: 'hip' },
     gables: [{ wide: 3.8, wall: 'render:#e1dccd', timber: '#4a3c33', window: [1.3, 3, 0.95] }],
     upperWindows: [[0.2, 0.8, 1]],
   },

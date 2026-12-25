@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { coat, colourOf, dim, face, flat, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
-import { casement, onFacet, paintWall, paintWindow, room, type Hole } from './homeFronts'
+import { casement, leanRoof, onFacet, paintWall, paintWindow, room, type Hole } from './homeFronts'
 import { clip, roofHeight, type HomePlan, type PlacedBay, type Plane } from './homePlan'
 import { alongEdge, creases, tiles, type Slope } from './homeRoof'
 import type { Finish } from './homeTypes'
@@ -419,6 +419,47 @@ export function mouldBay(k: Kit, l: number, [low, high]: Vec2, stone: string) {
   sheet(k, 0.155, l - 0.145, a + 0.015, b - 0.03, 0.007, stone)
 }
 
+/** Small roof round a bay over its lower windows. */
+export function skirtBay(k: Kit, plan: HomePlan, line: Vec2[], [low, high]: Vec2) {
+  const { options, far } = plan
+  const trim = options.trim ?? white
+  const paint = coat(options.cover ?? 'plain')
+  const c = (line[0][0] + line.at(-1)![0]) / 2
+  const by = 0.2
+  const rise = Math.min(0.85, (high - low) * 0.68)
+  const ring = line.map(([u, out], i): Vec2 => {
+    const end = i === 0 || i === line.length - 1
+    return [u + Math.sign(u - c) * by * (Math.abs(u - c) > 0.05 ? 1 : 0), end ? 0 : out + by]
+  })
+  for (let i = 1; i < line.length; i++) {
+    const [a, b, s, t] = [ring[i - 1], ring[i], line[i], line[i - 1]]
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1])
+    const along = (p: Vec2) => ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / l
+    const up = Math.hypot(rise, by)
+    face(
+      k,
+      [
+        [a[0], low + 0.05, a[1]],
+        [b[0], low + 0.05, b[1]],
+        [s[0], low + rise, s[1]],
+        [t[0], low + rise, t[1]],
+      ],
+      paint,
+      [
+        [0, 0],
+        [l, 0],
+        [along(s), up],
+        [along(t), up],
+      ]
+    )
+    if (far) continue
+    onFacet(k, a, b, (w) => sheet(k, 0, w, low - 0.04, low + 0.06, 0, trim))
+    const under = dim(trim, 0.8)
+    const y = low - 0.04
+    k.tri([a[0], y, a[1]], [s[0], y, s[1]], [b[0], y, b[1]], under)
+    k.tri([a[0], y, a[1]], [t[0], y, t[1]], [s[0], y, s[1]], under)
+  }
+}
 /** Stone between two windows of a bay, from the wall face back to the glass. */
 export function bayPier(k: Kit, a: number, b: number, low: number, high: number, long: number, stone: string) {
   sheet(k, a, b, low, high, 0.006, stone)
@@ -572,6 +613,7 @@ export function paintBalcony(k: Kit, plan: HomePlan, step: number) {
   k.box(x, deck + 0.17, out / 2, long - 0.02, 0.02, out - 0.1, lead)
   paintFret(k, plan, step, deck)
   k.box(x, step - 0.12, out / 2, long - 0.02, 0.24, out - 0.04, '#8e4a38')
+  if (options.loggia) paintLoggia(k, plan, deck + 0.16, porch)
   const [foot, rail] = [deck + 0.24, deck + 0.92]
   const runs: [Vec2, Vec2][] = [
     [
@@ -594,6 +636,38 @@ export function paintBalcony(k: Kit, plan: HomePlan, step: number) {
       k.box(w / 2, rail, 0, w, 0.06, 0.09, tint)
       k.box(w / 2, foot, 0, w, 0.05, 0.06, tint)
       if (far) return k.box(w / 2, (rail + foot) / 2, 0, w, 0.4, 0.02, tint)
+      if (options.crossed) {
+        // Two rails from corner to corner between each pair of posts.
+        const fields = Math.max(1, Math.round(w / 0.85))
+        const h = rail - foot
+        for (let i = 0; i <= fields; i++)
+          k.box(
+            Math.max(0.045, Math.min(w - 0.045, (i * w) / fields)),
+            (rail + foot) / 2 + 0.06,
+            0,
+            0.09,
+            h + 0.16,
+            0.09,
+            tint
+          )
+        for (let i = 0; i < fields; i++)
+          for (const s of [-1, 1]) {
+            const x = ((i + 0.5) * w) / fields
+            k.box(
+              x,
+              (rail + foot) / 2,
+              s * 0.004,
+              Math.hypot(w / fields, h) - 0.06,
+              0.045,
+              0.03,
+              tint,
+              0,
+              0,
+              s * Math.atan2(h, w / fields)
+            )
+          }
+        return
+      }
       const count = Math.max(2, Math.round(w / 0.15))
       for (let i = 0; i <= count; i++) {
         const u = Math.max(0.05, Math.min(w - 0.05, (i * w) / count))
@@ -601,6 +675,51 @@ export function paintBalcony(k: Kit, plan: HomePlan, step: number) {
         else k.box(u, (rail + foot) / 2 + 0.06, 0, 0.09, rail - foot + 0.16, 0.09, tint)
       }
     })
+}
+
+/** Posts on a balcony which carry a small roof below the eaves. */
+function paintLoggia(
+  k: Kit,
+  plan: HomePlan,
+  deck: number,
+  { l, r, out }: { l: number; r: number; out: number }
+) {
+  const { options, far, eaves } = plan
+  const tint = options.fret ?? options.trim ?? white
+  const deep = out + 0.12
+  const high = eaves - 0.1,
+    low = high - Math.min(0.55, deep * 0.55)
+  if (low < deck + 1.9) return
+  leanRoof(k, plan, l, r, deep, low, high, options.cover ?? 'plain')
+  const size = Math.min(0.5, (r - l) * 0.36)
+  for (const [u, d] of porchPosts(plan)) {
+    const from = deck + 0.98
+    k.box(u, (deck + low) / 2, d, 0.09, low - deck, 0.09, tint)
+    if (far) continue
+    k.box(u, from, d, 0.13, 0.06, 0.13, tint)
+    // Brackets which bend away from the post on both sides.
+    for (const s of [-1, 1]) {
+      // The post between two homes has them for both.
+      const beyond = s > 0 ? u + size > r + 0.05 : u - size < l - 0.05
+      if (beyond && !(s > 0 && r > plan.wide - 0.01 && plan.joined[1])) continue
+      const at = (t: number): Vec2 => [size * (1 - Math.cos(t)), low - 0.08 - size * (1 - Math.sin(t))]
+      for (const t of [0, Math.PI / 4]) {
+        const [a, b] = [at(t), at(t + Math.PI / 4)]
+        k.box(
+          u + (s * (a[0] + b[0])) / 2,
+          (a[1] + b[1]) / 2,
+          d,
+          Math.hypot(b[0] - a[0], b[1] - a[1]) + 0.02,
+          0.05,
+          0.045,
+          tint,
+          0,
+          0,
+          s * Math.atan2(b[1] - a[1], b[0] - a[0])
+        )
+      }
+    }
+  }
 }
 
 /** Red, black and buff tiles laid in lozenges between two borders. */

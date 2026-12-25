@@ -56,15 +56,24 @@ export function placeDormer(plan: HomePlan, dormer: Dormer): CrossRoof | undefin
   if (!main) return
   const { wide = 1.3, high = 1, up = 0.6, roof = 'gable', at = 0.5 } = dormer
   const half = wide / 2
+  // Two homes with their doors side by side have one between them. The left one draws it.
+  const same = (end: 0 | 1) => {
+    const next = plan.joined[end]
+    if (!dormer.shared || typeof next !== 'object' || next.roof !== plan.roof) return false
+    const beside = end ? plan.side > 0 && next.side < 0 : plan.side < 0 && next.side > 0
+    return beside && (next.options.dormers ?? []).some((d) => !Array.isArray(d) && d.shared)
+  }
+  if (same(0)) return
+  const pair = same(1)
   const base = plan.eaves + up
   const low = base + high + 0.16
-  let centre = Math.max(half + 0.15, Math.min(plan.wide - half - 0.15, along(plan, at)))
+  let centre = pair ? plan.wide : Math.max(half + 0.15, Math.min(plan.wide - half - 0.15, along(plan, at)))
   // The roof of the house covers its back. Beside a hip it stands a little farther in.
   const covered = (u: number) => {
     const v = (low - main[2] - main[0] * u) / main[1]
     return plan.main.planes.every((p) => p[0] * u + p[1] * v + p[2] > low - 0.02)
   }
-  for (let i = 0; i < 60 && !(covered(centre - half) && covered(centre + half)); i++)
+  for (let i = 0; !pair && i < 60 && !(covered(centre - half) && covered(centre + half)); i++)
     centre += centre < plan.wide / 2 ? 0.05 : -0.05
   const front = (base - main[2] - main[0] * centre) / main[1]
   const apex = roof === 'flat' ? low : Math.min(low + half * 0.95, plan.ridge - 0.04)
@@ -76,7 +85,7 @@ export function placeDormer(plan: HomePlan, dormer: Dormer): CrossRoof | undefin
     base: base - 0.12,
     low,
     apex,
-    within: free(plan, 0),
+    within: [free(plan, 0)[0], pair ? centre + half + 0.3 : free(plan, 0)[1]],
     hip: roof === 'hip',
   }
 }

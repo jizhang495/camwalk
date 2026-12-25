@@ -81,6 +81,8 @@ export type Bay = {
   rise?: number
   /** Cornice over the lower windows and panels in the stone between the floors. */
   moulded?: boolean
+  /** Small roof over the lower windows of a tall bay, in the tiles of the house. */
+  skirt?: boolean
   /** Bay of solid brick with a window in each side, in place of glazing from corner to corner. */
   walls?: Finish
   /** Panel between the floors. Follows the upper wall by default. */
