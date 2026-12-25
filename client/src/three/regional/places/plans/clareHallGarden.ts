@@ -13,7 +13,7 @@ export const lamps: Vec2[] = [
 export const bed: [...Vec2, number] = [-967.6, -6.9, 1.8]
 
 export default {
-  bounds: [-979, -46, -937, 12],
+  bounds: [-976, -45, -942, 6],
   homes: ['w161481369'],
   ways: ['w161481488', 'w161481426', 'w161481431', 'w161481486', 'w161481422', 'w161481439', 'w164112991'],
   // Heights and places from the survey of December 2019. The last three are estimates.

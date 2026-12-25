@@ -95,7 +95,7 @@ const piers = [
   [-906.19, -663.5],
 ].flatMap(([x, z]) => Array.from({ length: 9 }, (_, i): Vec2 => [x + i * 0.749, z - i * 4.184]))
 export default {
-  bounds: [-965, -718, -809, -548],
+  bounds: [-967, -718, -810, -547],
   homes: ['w176200423', 'w176200429'],
   walls: [
     ...hedges.map(([line, height, depth], i): [string, Vec2[], number, number] => [

@@ -146,7 +146,7 @@ function tier(
 }
 
 /** Glass lantern with two rings of zinc and the flues of the ventilation. */
-function lantern(k: Kit, y: number) {
+export function lantern(k: Kit, y: number) {
   k.cyl(0, y + 0.06, 0, 1.85, 2, 0.24, disc, 16)
   k.cyl(0, y + 1.1, 0, 1.12, 1.72, 1.9, clear, 16)
   for (let i = 0; i < 8; i++) {
@@ -154,7 +154,8 @@ function lantern(k: Kit, y: number) {
       [s, c] = [Math.sin(a), Math.cos(a)]
     k.rod(1.75 * s, y + 0.15, 1.75 * c, 1.14 * s, y + 2.06, 1.14 * c, 0.035, steel, 4)
   }
-  k.cyl(0, y + 2.1, 0, 1.5, 1.4, 0.14, disc, 16)
+  // The same taper as the disc above, so both share one shape
+  k.cyl(0, y + 2.1, 0, 1.5, 1.395, 0.14, disc, 16)
   k.cyl(0, y + 2.38, 0, 1.12, 1.12, 0.44, steel, 16)
   k.cyl(0, y + 2.68, 0, 2, 1.86, 0.16, disc, 16)
   for (const s of [-0.28, 0.28]) k.cyl(s, y + 3.1, 0, 0.21, 0.21, 0.75, edge, 10)

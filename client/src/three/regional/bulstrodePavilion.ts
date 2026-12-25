@@ -2,12 +2,12 @@ import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
 import {
-  clear,
   coursed,
   dark,
   edge,
   foot,
   glass,
+  lantern,
   panel,
   quad,
   ribbon,
@@ -237,17 +237,7 @@ function tower(k: Kit) {
     k.box(0, 18.5, 0, w, 0.16, d, zinc)
     k.box(0, 18.38, 0, w - 0.1, 0.06, d - 0.1, timber)
   }
-  const y = 18.6
-  k.cyl(0, y + 0.06, 0, 1.85, 2, 0.24, zinc, 14)
-  k.cyl(0, y + 1.1, 0, 1.12, 1.72, 1.9, clear, 14)
-  for (let i = 0; i < 7; i++) {
-    const [s, c] = [Math.sin((i * Math.PI) / 3.5), Math.cos((i * Math.PI) / 3.5)]
-    k.rod(1.75 * s, y + 0.15, 1.75 * c, 1.14 * s, y + 2.06, 1.14 * c, 0.035, steel, 4)
-  }
-  k.cyl(0, y + 2.1, 0, 1.5, 1.4, 0.14, zinc, 14)
-  k.cyl(0, y + 2.38, 0, 1.12, 1.12, 0.44, steel, 14)
-  k.cyl(0, y + 2.68, 0, 2, 1.86, 0.16, zinc, 14)
-  for (const s of [-0.28, 0.28]) k.cyl(s, y + 3.1, 0, 0.21, 0.21, 0.75, edge, 8)
+  lantern(k, 18.6)
 }
 
 /** Strip of high windows towards the court, under one slope between the towers. */

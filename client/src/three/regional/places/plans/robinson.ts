@@ -17,7 +17,7 @@ const side = (p: Vec2, s: number): Vec2 => [
 // Trees stand where the lidar survey of December 2019 shows them. Bare crowns
 // are thin in it, so most widths are estimated from the college's aerial view.
 export default {
-  bounds: [-931, -95, -808, -37],
+  bounds: [-929, -95, -808, -36],
   // The courts lie on a deck above the car park, inside the outline of the
   // building. Their mapped ways would run through the ground below it.
   ways: [

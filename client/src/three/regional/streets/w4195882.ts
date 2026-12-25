@@ -47,6 +47,8 @@ export default {
       garden: 'hedge',
       drive: 'none',
       paving: 'block',
+      // The loop turns away from the last front.
+      each: { 5: { plot: 7 } },
       homes: [['w148315490', 'RLRLRL']],
     },
   ],

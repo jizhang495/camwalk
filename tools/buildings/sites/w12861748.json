@@ -1,6 +1,11 @@
 {
   "frontages": [
     {
+      "name": "Faculty of Mathematics, with both of its departments, page of 2026",
+      "address": "Wilberforce Road, Cambridge, CB3 0WA",
+      "source": "https://www.maths.cam.ac.uk/"
+    },
+    {
       "name": "East front to the terrace",
       "source": "https://commons.wikimedia.org/wiki/File:CMS_Central_Core_01.jpg"
     },

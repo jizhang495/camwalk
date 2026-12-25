@@ -7,7 +7,7 @@ import type { StreetStudy } from '../streetStudies'
 // survey flown on 11 December 2019. The mapped outlines lie about a metre west of it.
 // Seen: every front of the west side, the back of No. 31 Madingley Road and the roof of No. 1, in an
 //   oblique view of the Centre from the east, about 2003: https://www.cullinanstudio.com/project-cms
-// Known: No. 1, one storey of brick round a court, was built by John Youngman for himself in 1965.
+// Known: No. 1, one storey of brick round a court, was built in 1965.
 //   No. 31 Madingley Road, 1931 to 1932, is by Marshall Sisson: red brick, flat roofs, bands of cast
 //   stone, two-light windows in rows and the entrance under a wide slab.
 //   West Cambridge Conservation Area Appraisal (Cambridge City Council, 2011) and

@@ -3,7 +3,7 @@ import type { PlacePlan } from '../../places'
 // Trees, hedges and fences round Madingley Road, Grange Road and Lucy
 // Cavendish College. Sources and estimates are in ../ladyMargaret.ts.
 export default {
-  bounds: [-819, -955, -541, -672],
+  bounds: [-813, -828.5, -572, -674],
   walls: [
     // Clipped evergreen hedges on both sides of Madingley Road, open at each drive
     [

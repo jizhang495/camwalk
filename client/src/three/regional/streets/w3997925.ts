@@ -152,7 +152,15 @@ export default {
       eaves: 5.6,
       ridge: 7.5,
       side: { eaves: 2.75, garage: true },
-      add: [{ at: [8, 11.8, 3.3, 9.6], wing: { eaves: 5.75, walls: { front: { upper: [[0.5, 2.2, 4]] } } } }],
+      add: [
+        {
+          at: [8, 11.8, 3.3, 9.6],
+          wing: {
+            eaves: 5.75,
+            walls: { front: { upper: [[0.5, 2.2, 4]] }, right: { lower: [], upper: [[0.5, 1.2, 2]] } },
+          },
+        },
+      ],
       door: 3.9,
       porch: 'hood',
       lower: [
@@ -242,8 +250,11 @@ export default {
       ridge: 7.7,
       gables: [{ wide: 5.2, at: 0.17, low: 5.5, top: 7.6 }],
       side: { eaves: 4.9, ridge: 6, roof: 'gable' },
-      rear: 5.5,
+      rear: false,
       add: [
+        // Flat parts beside and between the two wings
+        { at: [-4.7, 0.2, 5.5, 8.25], wing: 5.5 },
+        { at: [5.7, 10.4, 5.5, 7.75], wing: 5.5 },
         { at: [0.2, 5.7, 5.5, 9.4], wing: [5.55, 7.5, 'gable'] },
         { at: [10.4, 16.05, 5.5, 9.4], wing: [5.55, 7.2, 'gable'] },
       ],
@@ -373,6 +384,7 @@ export default {
       side: 2.95,
       front: { eaves: 2.4, ridge: 3.2, roof: 'lean', garage: true },
       rear: false,
+      stack: 'door',
       add: [{ at: [0, 4.6, 5.6, 9.9], wing: 5.6 }],
       door: 5.4,
       porch: 'hood',

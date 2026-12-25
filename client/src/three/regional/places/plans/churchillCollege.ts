@@ -46,7 +46,7 @@ const square = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
 ]
 
 export default {
-  bounds: [-1049, -1021, -926, -935],
+  bounds: [-1043, -1021.5, -910, -929.5],
   // Tops and crowns from the height survey of December 2019. Kinds are not known. Six more are mapped.
   trees: [
     // Lawn west of the ranges

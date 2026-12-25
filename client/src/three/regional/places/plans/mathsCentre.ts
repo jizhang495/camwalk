@@ -76,7 +76,7 @@ const box = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
 // Trees stand where the Environment Agency 1 m survey of December 2019 shows
 // their tops. Their kinds are not known, and crowns are estimated.
 export default {
-  bounds: [-1138, -756, -952, -597],
+  bounds: [-1136, -745, -965, -600],
   homes: ['w135773999', 'w135774098', 'w157567650'],
   ways: ['w135774062', 'w135774064', 'w135774026', 'w135774030'],
   closed: ['w135774026', 'w135774030'],

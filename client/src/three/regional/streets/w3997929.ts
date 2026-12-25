@@ -79,7 +79,9 @@ export default {
             side: [2.6, 4.2, 'lean'],
             wall: buff,
             cover: brown,
-            stack: 'both',
+            stack: 'door',
+            // The road bends in front of it
+            footway: 4.95,
           },
         ],
         ['w113148071', 'C', { eaves: 6.1, ridge: 8.9, wall: white, cover: brown, porch: 'arch' }],
@@ -196,6 +198,8 @@ export default {
             rear: 5.4,
             // The way in is beside the low front part
             side: { eaves: 3, walls: { front: { door: 0.36, lower: [[0.72, 1.5, 2]] } } },
+            doorStyle: 'none',
+            stack: 'door',
             wall: buff,
             cover: brown,
           },

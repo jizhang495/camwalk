@@ -17,7 +17,7 @@ import type { P3 } from './placeParts'
 // St John's College School, Grange Road, with Saxmeadham and the boarding house.
 // Senior House from the road: Wikimedia Commons, St John's College School, 25
 // August 2025. Saxmeadham: Commons, 16 October 2021, and list entry 1422623
-// (1911, A. B. Mitchell for F. Gowland Hopkins). Boarding house: report on
+// (1911, A. B. Mitchell). Boarding house: report on
 // 07/0973/FUL, 25 October 2007, which calls it three storeys behind trees.
 // Outlines of the roofs, eaves, ridges and flat parts: Environment Agency 1 m
 // LiDAR, 11 December 2019. It also shows buildings that the map has missed.

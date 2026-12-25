@@ -69,7 +69,7 @@ export const pond: Vec2[] = [
 export const lights = [-52, -18, 16, 50, 84].map((b) => polar(17.45, b))
 
 export default {
-  bounds: [-922, -988, -859, -902],
+  bounds: [-919, -986, -859, -902.5],
   homes: ['w148315488'],
   // Tops, heights and crowns from the height survey of December 2019, less what has no room here.
   trees: [

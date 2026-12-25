@@ -72,6 +72,8 @@ export default {
         { at: 0.67, wide: 1.5, lights: 3, roof: 'gable' },
       ],
       stack: 'door',
+      // The kit would hang its downpipe at the mapped width, in the air beyond the main house.
+      pipes: 'stack',
       stackWall: red,
       stackHead: 'corbel',
       stackHigh: 1.4,

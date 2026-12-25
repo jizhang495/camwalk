@@ -70,7 +70,7 @@ export const bollards: Vec2[] = [
 
 // The first word of each wall names its treatment in ../adamsRoad.ts.
 export default {
-  bounds: [-1165, -287, -822, -108],
+  bounds: [-1165, -287, -822, -112],
   trees: [
     // Beyond the hedge of the Old Field.
     ...(

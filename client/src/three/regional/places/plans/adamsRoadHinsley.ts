@@ -42,7 +42,7 @@ export const beds: [from: number, to: number, r: number][] = [
 ]
 
 export default {
-  bounds: [-1370, -227, -1253, -114],
+  bounds: [-1369, -225, -1252, -130],
   ways: ['w161481456'],
   unraised: ['w161481456'],
   trees: [

@@ -1,7 +1,6 @@
 import type { PlacePlan } from '../../places'
 
 export default {
-  bounds: [-818, -788, -587, -696],
   homes: [
     'w169842514',
     'w169842513',

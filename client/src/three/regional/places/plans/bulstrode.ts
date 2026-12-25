@@ -71,7 +71,7 @@ export const mouth: Vec2[] = [
 ]
 
 export default {
-  bounds: [-1183, -732, -1144, -657],
+  bounds: [-1183, -729, -1144, -657],
   trees: [
     // Front gardens and verges of Bulstrode Gardens
     [-1263.5, -808.5, 5.2, 4.9],

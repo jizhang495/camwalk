@@ -77,6 +77,8 @@ export default {
         [0.67, 1.5, 3],
         [0.88, 1.5, 3],
       ],
+      // The road bends towards the right end of this front.
+      plot: 7.6,
       homes: [['w148315494', 'L']],
     },
     // The long outbuilding behind them.
