@@ -13,6 +13,17 @@ import {
 } from './homePlan'
 import { alongEdge, bayRoof, gablet, tiles } from './homeRoof'
 import type { DoorStyle } from './homeTypes'
+import {
+  backWindow,
+  bayPier,
+  brickSide,
+  paintBalcony,
+  paintFret,
+  mouldBay,
+  smallPanes,
+  stainedGlass,
+  turretOver,
+} from './homeVilla'
 
 export const glass = 'glass:#354153'
 // Curtains, blinds and lit walls behind the panes differ from room to room.
@@ -306,6 +317,12 @@ export function paintWindow(k: Kit, plan: HomePlan, o: Hole, wall: number) {
     sheet(k, x - w / 2, x + w / 2, low, top, -deep, frame)
     return
   }
+  if (o.plain && options.flatBacks) {
+    backWindow(k, o, frame, glazing === 'sash', seed)
+    k.box(x, low - 0.028, 0.02, w + 0.09, 0.055, 0.08, sill ?? frame)
+    if (lintel) paintHead(k, x - w / 2 - 0.1, x + w / 2 + 0.1, top, coat(lintel), false, x)
+    return
+  }
   if (glazing === 'sash') {
     const pairs = Math.max(1, lights)
     const each = (w - (pairs - 1) * 0.1) / pairs
@@ -314,8 +331,19 @@ export function paintWindow(k: Kit, plan: HomePlan, o: Hole, wall: number) {
       if (o.plain) casement(k, at, low, each, h, -deep, 1, 'top', frame, seed)
       else sashes(k, at, low + h / 2, -deep, each, h, seed % 3 ? 1 : 2, frame)
       if (i) k.box(at - each / 2 - 0.05, low + h / 2, -deep / 2, 0.12, h, deep + 0.02, options.sill ?? frame)
+      if (options.panes && !o.plain)
+        smallPanes(
+          k,
+          options.panes,
+          { x: at, w: each, low, top, z: -deep + 0.04, lights: 1, sash: true },
+          frame
+        )
     }
-  } else casement(k, x, low, w, h, -deep, lights, o.plain ? 'mixed' : glazing, frame, seed)
+  } else {
+    casement(k, x, low, w, h, -deep, lights, o.plain ? 'mixed' : glazing, frame, seed)
+    if (options.panes && !o.plain && glazing === 'top')
+      smallPanes(k, options.panes, { x, w, low, top, z: -deep + 0.02, lights, sash: false }, frame)
+  }
   k.box(x, low - 0.028, 0.045 - deep / 2, w + 0.09, 0.055, deep + 0.09, sill ?? frame)
   if (lintel) paintHead(k, x - w / 2 - 0.1, x + w / 2 + 0.1, top, coat(lintel), camber && !o.plain, x)
   if (!jambs || o.plain) return
@@ -442,6 +470,10 @@ function leaf(
       sunk(s * 0.19 - 0.12, s * 0.19 + 0.12, 0.2, 0.78)
       sunk(s * 0.19 - 0.12, s * 0.19 + 0.12, 0.95, 1.45)
     }
+  } else if (style === 'stained') {
+    sheet(k, cx - 0.31, cx + 0.31, y + 0.98, y + tall - 0.12, front, frame)
+    stainedGlass(k, cx, y + 1.02, y + tall - 0.16, 0.54, front + 0.004, seed)
+    for (const s of [-1, 1]) sunk(s * 0.19 - 0.12, s * 0.19 + 0.12, 0.2, 0.82)
   } else if (style === 'plank') {
     const joints = pair ? Math.round(door / 0.3) : 2
     for (let i = -joints; i <= joints; i++) {
@@ -644,6 +676,7 @@ export function paintDoor(k: Kit, plan: HomePlan, o: Hole, wall: (y: number) => 
 export function paintPorch(k: Kit, plan: HomePlan, threshold: number) {
   const { options, door, wide, side, bay, far, seed } = plan
   const { porch = 'none', trim = '#e9e8e1', hood } = options
+  if (porch === 'balcony') return paintBalcony(k, plan, threshold)
   const slab = hood?.startsWith('#') ? hood : '#5c5854'
   const cover = !hood || hood.startsWith('#') ? (options.cover ?? 'plain') : hood
   if (porch === 'hood') {
@@ -734,7 +767,8 @@ export function paintPorch(k: Kit, plan: HomePlan, threshold: number) {
       to = Math.min(wide - 0.03, Math.max(door + 0.78, over ? bay.centre + bay.wide / 2 + 0.12 : door))
     const out = over ? bay.out + 0.24 : 0.9
     leanRoof(k, plan, from, to, out, threshold + 2.36, threshold + 2.36 + out * 0.62, cover)
-    if (!over && !far)
+    if (options.fret) paintFret(k, plan, threshold, threshold + 2.34)
+    else if (!over && !far)
       for (const s of [-1, 1]) k.box(door + s * 0.62, threshold + 2.02, 0.26, 0.07, 0.72, 0.07, trim, -0.78)
     return
   }
@@ -864,14 +898,14 @@ export function paintBay(
   const { frame = white, tall: [low, high] = [1.35, 1.2], trim = '#e9e8e1', glazing = 'mixed' } = options
   const stone = bay.paint ?? '#e6e2d6'
   const line = bayFacets(bay)
-  const foot = coat(bay.base ?? options.wall ?? 'brick')
-  const apron = coat(bay.apron ?? options.upper ?? options.wall ?? 'brick')
+  const foot = coat(bay.walls ?? bay.base ?? options.wall ?? 'brick')
+  const apron = coat(bay.walls ?? bay.apron ?? options.upper ?? options.wall ?? 'brick')
   const sash = glazing === 'sash'
   // Bands of glazing, each as sill and head.
   const bands: Vec2[] = [[heads.lower - low - 0.05, heads.lower]]
   if (bay.storeys === 2) bands.push([heads.upper - high - 0.02, heads.upper])
   const roof = bay.top === 'roof' && bay.storeys === 2 ? bayRoof(plan, bay, k.scope === 'district') : undefined
-  const top = roof ? roof.level - 0.14 : bands.at(-1)![1] + (bay.storeys === 1 ? 0.1 : 0.06)
+  const top = roof ? roof.level - 0.14 : bands.at(-1)![1] + (bay.walls ? 0.27 : bay.storeys === 1 ? 0.1 : 0.06)
   // The front lies between the two sides, also where those run back through a part in front of the wall.
   const lights = (side: number) => (bay.shape !== 'bow' && side === 2 ? (bay.lights ?? 3) : 1)
   for (let i = 1; i < line.length; i++) {
@@ -883,6 +917,10 @@ export function paintBay(
       continue
     }
     onFacet(k, line[i - 1], line[i], (l) => {
+      if (bay.walls && !far) {
+        const about = { l, from: ground - 0.25, top, lights: lights(i), phase: line[i - 1][0] }
+        return brickSide(k, plan, bay.walls, about, bands)
+      }
       let y = ground - 0.25
       if (options.plinth) panel(k, 0, l, y, plinthHigh, 0.014, coat(options.plinth))
       bands.forEach(([sill, topOf], n) => {
@@ -915,25 +953,41 @@ export function paintBay(
             const each = l / Math.min(n, 2)
             for (let x = 0; x < l + 0.01; x += each) {
               const [a, b] = [Math.max(0, x - pier / 2), Math.min(l, x + pier / 2)]
-              k.box((a + b) / 2, mid, -0.04, b - a, topOf - sill, 0.09, stone)
+              if (bay.moulded) bayPier(k, a, b, sill, topOf, l, stone)
+              else k.box((a + b) / 2, mid, -0.04, b - a, topOf - sill, 0.09, stone)
               if (b < l) sashes(k, x + each / 2, mid, -0.07, each - pier, topOf - sill, 1, frame)
+              if (b < l && options.panes)
+                smallPanes(
+                  k,
+                  options.panes,
+                  { x: x + each / 2, w: each - pier, low: sill, top: topOf, z: -0.03, lights: 1, sash: true },
+                  frame
+                )
             }
           } else if (sash && n > 1)
             // Broad sash in front, narrow ones in the splays.
             sashes(k, l / 2, mid, -0.07, l - 0.08, topOf - sill, n > 2 ? 2 : 1, frame)
           else {
             casement(k, l / 2, sill, l, topOf - sill, -0.075, n, sash ? 'top' : glazing, frame, seed)
+            if (options.panes && glazing === 'top')
+              smallPanes(
+                k,
+                options.panes,
+                { x: l / 2, w: l, low: sill, top: topOf, z: -0.055, lights: n, sash: false },
+                frame
+              )
           }
           k.box(l / 2, sill - 0.02, 0.025, l + 0.05, 0.05, 0.13, options.sill && sash ? options.sill : frame)
         }
         panel(k, 0, l, topOf, topOf + 0.06, 0, flat(frame))
+        if (bay.moulded && !far && !n && bands[1]) mouldBay(k, l, [topOf, bands[1][0]], stone)
         y = topOf + 0.06
       })
       if (top > y + 0.005) panel(k, 0, l, y, top, 0, flat(sash ? stone : frame))
     })
   }
   // Corner posts.
-  if (!far)
+  if (!far && !bay.walls)
     for (const [u, out] of line.slice(1, -1))
       for (const [sill, topOf] of bands)
         k.box(u, (sill + topOf) / 2, out - 0.035, 0.085, topOf - sill, 0.085, bay.paint ?? frame)
@@ -950,6 +1004,8 @@ export function paintBay(
     })
   } else if (bay.top === 'hip') {
     hipOver(k, plan, bay, line, top)
+  } else if (bay.top === 'turret') {
+    turretOver(k, plan, bay, line, top)
   } else if (roof) {
     for (const part of roof.parts) tiles(k, plan, part, options.cover ?? 'plain')
     if (!far)

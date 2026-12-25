@@ -48,6 +48,7 @@ import {
   wallTop,
 } from './homeRoof'
 import type { Bay, WallPlan, Window } from './homeTypes'
+import { paintDormers, paintGables } from './homeVilla'
 
 const storey = 2.65
 const reveal = 0.09
@@ -379,7 +380,8 @@ export function bayHeads(plan: HomePlan, bay: Bay | PlacedBay) {
   const { eaves, options } = plan
   const { top } = bay
   const lower = Math.min(windowHead(plan, 0), eaves - 0.35)
-  const room = top === 'roof' && 'centre' in bay ? eaves - bayRoof(plan, bay).level + 0.21 : 0.24
+  const room =
+    top === 'roof' && 'centre' in bay ? eaves - bayRoof(plan, bay).level + 0.21 : bay.walls ? 0.45 : 0.24
   const upper = Math.min(eaves - (top === 'hip' ? 0.42 : room), options.heads?.[1] ?? 5.75)
   return { lower, upper }
 }
@@ -844,6 +846,8 @@ export function paintHome(k: Kit, plan: HomePlan) {
           .filter((edge) => edge.face === 'front')
           .map((edge) => ({ edge, holes: openings(plan, plan.main, edge, inStreet) }))
       )
+    if (options.gables) paintGables(k, plan)
+    if (options.dormers) paintDormers(k, plan)
   })
   if (inStreet && plan.garden && !far)
     terrain(k, () => k.at(frame.x, 0, frame.z, yaw, () => paintGarden(k, plan)))

@@ -2,6 +2,8 @@ import * as T from 'three'
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { coat, colourOf, dim, face, flat, panel, shaded, type Coat, type Point } from './homeFinish'
+import { aroundGables, paintCrest, paintSpikes } from './homeVilla'
+import { gableCuts } from './homeVillaPlan'
 import {
   area,
   bayRing,
@@ -424,7 +426,8 @@ export function paintRoof(k: Kit, plan: HomePlan, block: Block) {
   const flatRoof = block.planes.length === 1 && Math.hypot(block.planes[0][0], block.planes[0][1]) < 0.02
   if (wing && flatRoof && gardenWall(block)) return paintCoping(k, plan, block)
   const cover = wing?.cover ?? (flatRoof && !wing?.glazed ? 'felt' : (options.cover ?? 'plain'))
-  const parts = slopes(plan, block)
+  const whole = slopes(plan, block)
+  const parts = options.gables && !wing ? aroundGables(plan, whole) : whole
   if (wing?.glazed)
     for (const { ring, plane } of parts) {
       const at = (p: Vec2): Point => [p[0], heightAt(plane, p), -p[1]]
@@ -435,10 +438,13 @@ export function paintRoof(k: Kit, plan: HomePlan, block: Block) {
     const kind = cover.split(':')[0]
     const crest =
       options.crest ?? (kind === 'plain' ? '#7d4c3b' : kind === 'slate' ? '#5e5f62' : colourOf(cover))
-    for (const { p, q } of creases(parts)) {
+    const lines = creases(parts)
+    for (const { p, q } of lines) {
       const radius = far ? 0.12 : 0.1
       k.rod(p[0], p[1] + 0.025, p[2], q[0], q[1] + 0.025, q[2], radius, crest, far ? 4 : 6)
+      if (options.crested && !wing && !far && Math.abs(p[1] - q[1]) < 0.02) paintCrest(k, p, q, crest)
     }
+    if (!wing) paintSpikes(k, plan, lines)
   }
   for (const { p, q, edge, out } of eavesLine(block, overhangs(plan, block))) {
     if (block === plan.main && options.parapet && flatRoof) {
@@ -486,6 +492,16 @@ export function paintRoof(k: Kit, plan: HomePlan, block: Block) {
               ])
             )
           }
+        if (block === plan.main && edge.face === 'front')
+          for (const [from, to] of gableCuts(plan))
+            runs.splice(
+              0,
+              runs.length,
+              ...runs.flatMap(([a, b]): Vec2[] => [
+                [a, Math.min(b, from - p[0])],
+                [Math.max(a, to - p[0]), b],
+              ])
+            )
         // A lower part may also end inside a taller one which stands a little farther back.
         if (wing)
           for (const taller of plan.wings) {
@@ -588,7 +604,12 @@ export function paintStack(k: Kit, plan: HomePlan, u: number, v: number, top: nu
         )
     }
     if (far) collar(top - 0.2, 0.2, 0.05, band)
-    else {
+    else if (options.stackHead === 'corbel') {
+      // Three courses, each a little farther out, and a brick on edge above them.
+      ;[0.04, 0.085, 0.13].forEach((out, i) => collar(top - 0.46 + i * 0.1, 0.1, out, i % 2 ? wall : band))
+      collar(top - 0.16, 0.16, 0.06, wall)
+      k.box(0, top + 0.02, 0, wide + 0.04, 0.06, long + 0.04, '#a39c90')
+    } else {
       collar(top - 0.32, 0.1, 0.045, band)
       collar(top - 0.15, 0.15, 0.045, band)
       k.box(0, top + 0.02, 0, wide - 0.02, 0.06, long - 0.02, '#a39c90')

@@ -94,7 +94,9 @@ function paintDormers(k: Kit, plan: HomePlan) {
   const front = plan.main.planes.find((p) => p[1] > 0.05)
   if (!front) return
   const clad = coat(options.dormerWall ?? 'board:#6b6e70')
-  dormers.forEach(
+  // Those with a roof of their own come from homeVilla.ts.
+  const boxes = dormers.filter((d) => Array.isArray(d))
+  boxes.forEach(
     (
       [at, w, lights = 2, head = knee ? eaves + knee[0] - 0.16 : Math.min(ridge - 0.5, eaves + 2), high = 1.2],
       i

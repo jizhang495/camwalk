@@ -13,6 +13,7 @@ import {
   type HomeRow,
 } from './homeTypes'
 import type { Edging, HomeType, Wing, WingRoof } from './homeTypes'
+import { porchPosts, postThick } from './homeVillaPlan'
 import { studies } from './streetStudies'
 
 // Lay out the suburban homes named in the street files. The walls, roofs and
@@ -550,11 +551,11 @@ function check(b: Feature, doors: string, { type, homes: _homes, ...row }: HomeR
 
 /** Width of the front door with its frame and the light beside it. */
 export function doorWidth({ options, wide }: Pick<HomePlan, 'options' | 'wide'>) {
-  const { porch, doorStyle, glazing } = options
+  const { porch, doorStyle, glazing, sideLight } = options
   if (porch === 'arch' || porch === 'recess') return 1.16
   if (porch === 'round') return 1.04
   const beside = doorStyle === 'panel' && glazing !== 'sash' && porch !== 'glazed' && wide > 5.6
-  return beside ? 1.38 : 0.96
+  return beside || sideLight ? 1.38 : 0.96
 }
 /** Bricks at an open corner of the front, with the longest of their teeth. */
 export const quoin = { wide: 0.34, tooth: 0.115 }
@@ -1104,6 +1105,7 @@ const thickness: Record<ItemKind, number> = {
   picket: 0.08,
   wall: 0.23,
   rail: 0.08,
+  privet: 0.46,
   ranch: 0.1,
   screen: 0.08,
   bins: 0.72,
@@ -1463,11 +1465,13 @@ function gardens(plans: Iterable<Draft>, { walls, ways, roads, paths }: Surround
             ? 0.62 + (seed % 3) * 0.1
             : k === 'screen'
               ? 1.8
-              : k === 'beds'
-                ? 0.62
-                : k === 'bins'
-                  ? 1.07
-                  : 0.92
+              : k === 'privet'
+                ? 1.15 + (seed % 4) * 0.14
+                : k === 'beds'
+                  ? 0.62
+                  : k === 'bins'
+                    ? 1.07
+                    : 0.92
     // Keep only the runs which leave every mapped way open.
     function add(k: ItemKind, a: Vec2, b: Vec2, least = k === 'hedge' ? 0.6 : 0.45) {
       const long = Math.hypot(b[0] - a[0], b[1] - a[1])
@@ -1523,7 +1527,9 @@ function gardens(plans: Iterable<Draft>, { walls, ways, roads, paths }: Surround
         from = Math.max(from, g1 + slack + askew)
       }
       // Each home keeps the boundary on its left. The last one closes the row.
-      const divider: ItemKind = options.divider ?? (edging === 'wall' || edging === 'rail' ? 'fence' : edging)
+      const divider: ItemKind =
+        options.divider ??
+        (edging === 'wall' || edging === 'rail' ? 'fence' : edging === 'privet' ? 'hedge' : edging)
       const half = thickness[divider] / 2 + 0.03
       for (const t of [0, 1]) {
         if (t && beside[1].next) continue
@@ -1663,6 +1669,10 @@ export function homeSolids(p: HomePlan) {
     )
   }
   if (options.porch === 'glazed') guard('porch', rect(...porchSides(p), -porchBox.out, 0), porchBox.high)
+  porchPosts(p, true).forEach(([u, out], i) => {
+    const half = postThick / 2
+    guard('fret-' + i, rect(u - half, u + half, -out - half, half - out), 2.4)
+  })
   if (options.fill || options.stretch || options.setBack)
     // The added parts follow below.
     [p.main, ...p.wings.slice(0, p.wings.length - (options.add?.length ?? 0))].forEach(({ ring, wing }, i) => {

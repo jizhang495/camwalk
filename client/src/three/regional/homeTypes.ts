@@ -1,4 +1,5 @@
 import { estateTypes } from './homeEstateTypes'
+import { villaTypes, type Dormer, type VillaOptions } from './homeVillaTypes'
 
 // Suburban homes as plain data. Navigation reads this file too, so keep it
 // free of rendering code. Left and right are seen from the street, facing the
@@ -75,7 +76,13 @@ export type Bay = {
    * `flat` lies under the eaves on a tall bay. `hood` is one flat slab over the bay. `roof` carries
    * the main slope down over a tall bay, and over both where two of them meet at a party wall.
    */
-  top: 'flat' | 'hip' | 'gable' | 'parapet' | 'battlement' | 'hood' | 'roof'
+  top: 'flat' | 'hip' | 'gable' | 'parapet' | 'battlement' | 'hood' | 'roof' | 'turret'
+  /** Height of a turret over the eaves. 1.7 m by default. */
+  rise?: number
+  /** Cornice over the lower windows and panels in the stone between the floors. */
+  moulded?: boolean
+  /** Bay of solid brick with a window in each side, in place of glazing from corner to corner. */
+  walls?: Finish
   /** Panel between the floors. Follows the upper wall by default. */
   apron?: Finish
   /** Below the ground-floor window. Follows the lower wall by default. */
@@ -120,6 +127,8 @@ export type Porch =
   | 'glazed'
   /** One flat roof on a brick wall at either side of the door. */
   | 'cheeks'
+  /** Balcony with a turned balustrade over the door, level with the front of the bay. */
+  | 'balcony'
 export type DoorStyle =
   | 'panel'
   | 'half'
@@ -127,6 +136,8 @@ export type DoorStyle =
   | 'tall'
   | 'plank'
   | 'garage'
+  /** Coloured leaded glass over two panels. */
+  | 'stained'
   /** No door in the front wall. The way in is at the side, off a passage or in a front extension. */
   | 'none'
 export type Edging =
@@ -135,6 +146,8 @@ export type Edging =
   | 'picket'
   | 'wall'
   | 'rail'
+  /** Clipped privet over a low brick wall. */
+  | 'privet'
   /** Dark posts with three open boards. */
   | 'ranch'
   /** Low loose shrubs behind the footway. */
@@ -144,7 +157,7 @@ export type Edging =
   /** No garden. The pavement runs up to the wall. */
   | 'paved'
 
-export type HomeOptions = {
+export type HomeOptions = VillaOptions & {
   /** Front edge in the original outline, or its first and last edge on a stepped front. */
   edge?: number | [first: number, last: number]
   eaves?: number
@@ -281,10 +294,11 @@ export type HomeOptions = {
   /** `lights` are two roof lights near the ends of the front slope. */
   loft?: ('box' | 'light' | 'lights' | 'solar' | 'dormer')[]
   /**
-   * Dormers in the front slope, given like the windows below: `head` is the top of the glass, in a
-   * mansard by default just below the bend.
+   * Dormers in the front slope. Boxes of a newer house are given like the windows below: `head` is the
+   * top of the glass, in a mansard by default just below the bend. An object is an older one with a
+   * pitched roof of its own.
    */
-  dormers?: Window[]
+  dormers?: (Window | Dormer)[]
   dormerRoof?: 'flat' | 'gable'
   dormerWall?: Finish
   /** Railing in front of every upper window which reaches its floor, 1.85 m high or more. */
@@ -306,7 +320,7 @@ export type HomeOptions = {
    * `garage` leads to a garage in front of the house. The paving is picked by ID unless it is named.
    */
   drive?: 'side' | 'front' | 'full' | 'garage' | 'none'
-  paving?: 'block' | 'gravel' | 'concrete' | 'tarmac' | 'flags'
+  paving?: 'block' | 'gravel' | 'concrete' | 'tarmac' | 'flags' | 'tiles'
   /** Brick of a front wall, also below a railing. The ID picks gault or red where it is not named. */
   gardenWall?: Finish
   /** Front boundary and drive picked by ID where the row and the home name neither. */
@@ -917,6 +931,9 @@ export const homeTypes = {
 
   // Since about 1980, with mansards, dormers, metal roofs and parapets.
   ...estateTypes,
+
+  // Edwardian villas, and houses with front gables between the wars.
+  ...villaTypes,
 
   // Small buildings in gardens and yards.
   garage: {

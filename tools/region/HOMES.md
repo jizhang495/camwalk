@@ -90,6 +90,38 @@ Eaves and ridge are metres above the ground at the house. Take your own from the
 | `gaultHood`                        | 5.1 / 7.8 gable                       | One tiled roof over bay and door                                                                     |
 | `garage`, `shed`                   | 2.35 flat, 1.9 / 2.4                  | Buildings in gardens and yards                                                                       |
 
+### Villas and houses with gables
+
+For De Freville, Chesterton Road, St Barnabas Road, Glisson Road and the better houses of Romsey and Coleridge. They are in [homeVillaTypes.ts](../../client/src/three/regional/homeVillaTypes.ts).
+
+| Type                | Eaves / ridge   | Look                                                                        |
+| ------------------- | --------------- | --------------------------------------------------------------------------- |
+| `stoneBayVilla`     | 6.1 / 8.7 gable | Gault pair, stone bays through both floors, round-headed doors side by side |
+| `battlementVilla`   | 6.1 / 8.7 gable | The same with a low stone bay under battlements. Most of Kimberley Road     |
+| `turretVilla`       | 6.1 / 8.7 gable | Tall bay with a slated turret and a spike                                   |
+| `redDressedTerrace` | 5.8 / 8.3 gable | Gault terrace with red window heads and brick bays under turrets            |
+| `gabledVilla`       | 6.1 / 9.6 gable | Tall bay below an attic gable with timbers                                  |
+| `balconyVilla`      | 6.1 / 9.8 gable | The same, with a white balcony on turned posts between the bays             |
+| `verandaVilla`      | 6.1 / 8.7 gable | One slate roof over low bays and the porch between them                     |
+| `roughcastVilla`    | 5.4 / 8.6 gable | Red brick below, roughcast above, gable and small panes over each bay       |
+| `timberedSemi`      | 5.2 / 8.1 hip   | 1930s, timbered gable carried forward over each tall bay                    |
+| `gabledDetached`    | 5.2 / 8.6 hip   | 1930s, one broad tile-hung gable and a bow window                           |
+
+Their options work with every other type too.
+
+| Option                                       | What it does                                                                                                                                                                           |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gables`                                     | Gables on the front wall, `{ wide, at, top, low, out, wall, timber, window }`. Over the bay unless `at` names a place. Each has its own roof running back into the main one            |
+| `dormers` with an object                     | `{ at, wide, lights, high, roof, up, wall }`, a dormer with its own `gable`, `hip` or `flat` roof on the front slope. A list `[at, wide, lights]` gives the plain box of a newer house |
+| `bay` with `top: 'turret'`                   | A slated spire over the bay. `rise` is its height above the eaves. `moulded` adds a cornice and sunk panels in stone, `walls` builds the bay in brick                                  |
+| `crested` `finial` `stackHead`               | Pierced ridge tiles, spikes on gables and turrets, and stacks which widen in three steps                                                                                               |
+| `fret`                                       | Turned posts, a lattice and brackets under a `lean` porch, in white or a colour                                                                                                        |
+| `porch: 'balcony'`                           | A balcony over the front door, from the bay to the party wall                                                                                                                          |
+| `panes` `sideLight`                          | Small panes `[across, down]` in the top lights or upper sashes, and a window beside the front door                                                                                     |
+| `doorStyle: 'stained'`                       | Leaded coloured glass over two panels                                                                                                                                                  |
+| `piers` `garden: 'privet'` `paving: 'tiles'` | Gate piers with a `cap` or a `ball`, a clipped hedge behind a low wall, and a path of black, red and buff tiles                                                                        |
+| `flatBacks`                                  | Draws the windows at the back and sides flat. These types have it, and it saves a third of the triangles                                                                               |
+
 ## Options
 
 | Option                                                             | What it does                                                                                                                                                                                                   |
