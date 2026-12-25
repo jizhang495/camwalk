@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Cycle shelter, Emmanuel College",
+      "address": "Emmanuel College, St Andrew's Street, Cambridge",
+      "source": "https://www.openstreetmap.org/way/161131048",
+      "windows": "The map records covered cycle parking here. No photograph was found."
+    }
+  ],
+  "issues": [
+    "Only the outline, the use on the map and the height of 2.6 m in the 2022 survey are known. The boards, the posts, the open side and the bicycles are estimates."
+  ]
+}

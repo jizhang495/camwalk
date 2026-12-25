@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "2–7 Victoria Street",
+      "address": "2–7 Victoria Street, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s22224/Kite%20Appendix%202_CAA.pdf",
+      "windows": "The appraisal of 2014 gives six houses of two storeys with two windows above, one below, round-headed doorways, six-panelled doors and two stacks over Nos 4 and 5. An estate agent’s views of 2020 to 2025 fix the order of doors and windows, the painted front of No 2 with its second door to the yard, and the pots."
+    },
+    {
+      "name": "Grantham House, 8 Victoria Street",
+      "address": "8 Victoria Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1131402",
+      "windows": "Mr Addlepated’s view of 23 December 2008 shows three storeys over a basement, an attic dormer, white lintels, floral and dentil eaves, the red iron balcony, red shutters, tiled steps and the name on the door case."
+    },
+    {
+      "name": "9 Victoria Street",
+      "address": "9 Victoria Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1131402",
+      "windows": "The same view shows the bay of two storeys with stone surrounds and the blue round-headed door."
+    },
+    {
+      "name": "10–18 Victoria Street",
+      "address": "10–18 Victoria Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1131399",
+      "windows": "Mr Addlepated’s views of 2008 show the row and the end wall of No 18, https://www.geograph.org.uk/photo/710731 too. The openings of Nos 12 to 18 follow estate agents’ views of 2024 and before."
+    }
+  ],
+  "issues": [
+    "The map gives one outline for 17 houses. Party lines come from the 2022 height survey and the photographs. Those of Nos 14 to 18 are the least certain.",
+    "The openings of Nos 10 and 11 are read from a small view of 2008. Their door colours, the rear windows and most yard wings are estimates.",
+    "No 8 stands back from the mapped line by an estimated 1.45 m. The survey puts its rear 2 m behind the outline.",
+    "The map tags the row as a veterinary building. It is a terrace of houses."
+  ]
+}

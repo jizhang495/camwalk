@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "3 Emmanuel Road",
+      "address": "3 Emmanuel Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1257709",
+      "windows": "Mr Addlepated, 17 February 2009, is a straight view of the front: four giant brick pilasters, dentil cornice, parapet, three sashes above and two below, and the pedimented doorcase."
+    },
+    {
+      "name": "Yard wall and link",
+      "source": "https://www.geograph.org.uk/photo/711205",
+      "windows": "Mr Addlepated, 22 February 2008, shows the red brick wall, its door and the small roof behind. N Chadwick, 26 June 2021, shows the same in green: https://www.geograph.org.uk/photo/7176442"
+    }
+  ],
+  "issues": [
+    "Listed Grade II, NHLE 1331856. The front door was bright blue in 2009 and dark green in 2013 and 2021. The model uses the later colour. https://www.geograph.org.uk/photo/3815284",
+    "The rear wing and the back wall are estimates from the height survey of 2022."
+  ],
+  "lastVerified": "2026-12-25"
+}
