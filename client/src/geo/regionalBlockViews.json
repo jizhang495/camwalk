@@ -466,6 +466,7 @@
   {"id":"w147318805","name":"St Edmund’s College entrance cycle shelter","pos":[-562.8,-961.5],"view":[-567,-956.5],"pitch":-0.0276,"aliases":[],"connected":true,"partOf":"w60375445"},
   {"id":"w147318813","name":"St Edmund’s College Chapel","pos":[-610.6,-976.4],"view":[-605.9,-990.6],"pitch":0.1604,"aliases":["St Edmund’s Chapel","St Edmund's College Chapel"],"connected":true},
   {"id":"w147318816","name":"Brian Heap Building","pos":[-612.5,-971.4],"view":[-629.8,-977.9],"pitch":0.1514,"aliases":["The Brian Heap Building"],"connected":true},
+  {"id":"w147987669","name":"Westminster College","pos":[-385,-684.5],"view":[-377.6,-727.1],"pitch":0.0996,"aliases":["Westminster and Cheshunt College"],"connected":true},
   {"id":"w147987916","name":"Squash and Badminton Courts, Old Field","pos":[-787,-372],"view":[-794.5,-379],"pitch":0.2224,"aliases":["Trinity College Sports Centre","Squash and Badminton courts"],"connected":true},
   {"id":"w147987917","name":"Old Field Pavilion, Trinity College","pos":[-826,-350],"view":[-814.8,-359.9],"pitch":0.0481,"aliases":["Pavilion"],"connected":true},
   {"id":"w148113995","name":"Homerton College","pos":[1420.3,2073.1],"view":[1371.2,2087.1],"pitch":0.0591,"aliases":["Mary Allan Building"],"connected":true},
