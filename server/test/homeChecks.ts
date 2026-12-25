@@ -592,7 +592,9 @@ function keepsGardenOpen(p: HomePlan) {
   )
   const out = Math.max(...garden.paving.map((r) => -Math.min(...r.map((q) => q[1]))))
   // The mapped outline of a home which really stands back is solid as well.
-  const first = (p.options.setBack ?? 0) + (p.options.porch === 'glazed' ? 1.85 : 0.6)
+  // The steps up to a raised door are solid too.
+  const { setBack = 0, porch } = p.options
+  const first = setBack + (porch === 'glazed' ? 1.85 : 0.6) + stepsOf(p.options).out
   for (let v = first, u = p.door; v < out + 0.3; v += 0.25) {
     // Behind a garage of its own the path turns off the drive.
     const lane = garden.gates[0]

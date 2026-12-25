@@ -5,9 +5,11 @@ import {
   bayRing,
   cheeks,
   clip,
+  frontBays,
   porchBox,
   porchCheeks,
   porchSides,
+  roofHeight,
   type HomePlan,
   type PlacedBay,
 } from './homePlan'
@@ -61,6 +63,8 @@ export type Hole = {
   through?: boolean
   /** Height of a passage at the back, where that is lower. */
   end?: number
+  /** Height left for a lintel under a low roof. */
+  room?: number
 }
 
 // Cut the openings out of the wall in courses. The brickwork runs on round
@@ -99,48 +103,52 @@ export function paintWall(
     }
     pier(w)
   }
-  // Gable above the level part.
-  const ring: Point[] = [
-    [0, flatTop, 0],
-    [w, flatTop, 0],
-  ]
-  for (const [x, y] of tops.slice().reverse()) if (y > flatTop + 0.004) ring.push([x, y, 0])
-  if (ring.length > 2 && holes.some((h) => h.top > flatTop + 1e-4)) {
-    // Cut it round the windows which stand in it.
-    const levels = [flatTop, ...holes.flatMap((h) => [h.low, h.top]), Math.max(...tops.map((t) => t[1]))]
-      .filter((y) => y >= flatTop)
-      .sort((a, b) => a - b)
-    const outline = ring.map(([x, y]): Vec2 => [x, y])
-    const c = paint(flatTop + 0.1)
-    for (let i = 1; i < levels.length; i++) {
-      const [low, high] = [levels[i - 1], levels[i]]
-      if (high - low < 1e-4) continue
-      const inBand = clip(clip(outline, [0, 1, -low]), [0, -1, high])
-      let from = 0
-      const part = (to: number) => {
-        const piece = to - from > 1e-4 ? clip(clip(inBand, [1, 0, -from]), [-1, 0, to]) : []
-        if (piece.length)
-          face(
-            k,
-            piece.map(([x, y]): Point => [x, y, 0]),
-            c,
-            piece.map(([x, y]): Vec2 => [x + phase, y])
-          )
+  // Gables above the level part. A wall with several of them has a valley between each two.
+  const valleys = tops.flatMap(([, y], i) => (tops[i - 1]?.[1] > y && tops[i + 1]?.[1] > y ? [i] : []))
+  for (const [n, end] of [...valleys, tops.length - 1].entries()) {
+    const line = tops.slice(valleys[n - 1] ?? 0, end + 1)
+    const ring: Point[] = [
+      [line[0][0], flatTop, 0],
+      [line.at(-1)![0], flatTop, 0],
+    ]
+    for (const [x, y] of line.slice().reverse()) if (y > flatTop + 0.004) ring.push([x, y, 0])
+    if (ring.length > 2 && holes.some((h) => h.top > flatTop + 1e-4)) {
+      // Cut it round the windows which stand in it.
+      const levels = [flatTop, ...holes.flatMap((h) => [h.low, h.top]), Math.max(...line.map((t) => t[1]))]
+        .filter((y) => y >= flatTop)
+        .sort((a, b) => a - b)
+      const outline = ring.map(([x, y]): Vec2 => [x, y])
+      const c = paint(flatTop + 0.1)
+      for (let i = 1; i < levels.length; i++) {
+        const [low, high] = [levels[i - 1], levels[i]]
+        if (high - low < 1e-4) continue
+        const inBand = clip(clip(outline, [0, 1, -low]), [0, -1, high])
+        let from = 0
+        const part = (to: number) => {
+          const piece = to - from > 1e-4 ? clip(clip(inBand, [1, 0, -from]), [-1, 0, to]) : []
+          if (piece.length)
+            face(
+              k,
+              piece.map(([x, y]): Point => [x, y, 0]),
+              c,
+              piece.map(([x, y]): Vec2 => [x + phase, y])
+            )
+        }
+        for (const h of sorted) {
+          if (h.low >= high - 1e-4 || h.top <= low + 1e-4) continue
+          part(h.x - h.w / 2)
+          from = h.x + h.w / 2
+        }
+        part(w)
       }
-      for (const h of sorted) {
-        if (h.low >= high - 1e-4 || h.top <= low + 1e-4) continue
-        part(h.x - h.w / 2)
-        from = h.x + h.w / 2
-      }
-      part(w)
-    }
-  } else if (ring.length > 2)
-    face(
-      k,
-      ring,
-      paint(flatTop + 0.1),
-      ring.map(([x, y]) => [x + phase, y])
-    )
+    } else if (ring.length > 2)
+      face(
+        k,
+        ring,
+        paint(flatTop + 0.1),
+        ring.map(([x, y]) => [x + phase, y])
+      )
+  }
   for (const { kind, x, w: wide, low: a, top: b, deep } of holes) {
     if (kind === 'passage') continue
     const l = x - wide / 2,
@@ -242,12 +250,15 @@ export function casement(
   lights: number,
   glazing: Glazing,
   frame = white,
-  seed = 0
+  seed = 0,
+  /** Width of the frame of a bay, where the panes of the next side would come through behind it. */
+  corner?: number
 ) {
-  const f = 0.055,
-    deep = 0.075
+  const f = corner ?? 0.055,
+    deep = 0.075,
+    within = corner ? corner - 0.002 : 0.02
   const y = low + h / 2
-  sheet(k, x - w / 2 + 0.02, x + w / 2 - 0.02, low + 0.02, low + h - 0.02, z, room(seed + x * 7 + low * 3))
+  sheet(k, x - w / 2 + within, x + w / 2 - within, low + 0.02, low + h - 0.02, z, room(seed + x * 7 + low * 3))
   for (const s of [-1, 1]) {
     bar(k, x + s * (w / 2 - f / 2), y, z + deep / 2, f, h, deep, frame)
     bar(k, x, y + s * (h / 2 - f / 2), z + deep / 2, w - 2 * f, f, deep, frame)
@@ -321,7 +332,7 @@ export function paintWindow(k: Kit, plan: HomePlan, o: Hole, wall: number) {
   if (o.plain && options.flatBacks) {
     backWindow(k, o, frame, glazing === 'sash', seed)
     k.box(x, low - 0.028, 0.02, w + 0.09, 0.055, 0.08, sill ?? frame)
-    if (lintel) paintHead(k, x - w / 2 - 0.1, x + w / 2 + 0.1, top, coat(lintel), false, x)
+    if (lintel) paintHead(k, x - w / 2 - 0.1, x + w / 2 + 0.1, top, coat(lintel), false, x, o.room)
     return
   }
   if (glazing === 'sash') {
@@ -346,7 +357,7 @@ export function paintWindow(k: Kit, plan: HomePlan, o: Hole, wall: number) {
       smallPanes(k, options.panes, { x, w, low, top, z: -deep + 0.02, lights, sash: false }, frame)
   }
   k.box(x, low - 0.028, 0.045 - deep / 2, w + 0.09, 0.055, deep + 0.09, sill ?? frame)
-  if (lintel) paintHead(k, x - w / 2 - 0.1, x + w / 2 + 0.1, top, coat(lintel), camber && !o.plain, x)
+  if (lintel) paintHead(k, x - w / 2 - 0.1, x + w / 2 + 0.1, top, coat(lintel), camber && !o.plain, x, o.room)
   if (!jambs || o.plain) return
   const brick = coat(jambs)
   for (const s of [-1, 1]) {
@@ -361,8 +372,18 @@ export function paintWindow(k: Kit, plan: HomePlan, o: Hole, wall: number) {
   }
 }
 /** Flat head over an opening. A camber lifts the middle of its top. */
-export function paintHead(k: Kit, l: number, r: number, y: number, paint: Coat, camber = false, phase = 0) {
-  if (!camber) return panel(k, l, r, y, y + 0.21, 0.012, paint, phase)
+export function paintHead(
+  k: Kit,
+  l: number,
+  r: number,
+  y: number,
+  paint: Coat,
+  camber = false,
+  phase = 0,
+  high = 0.21
+) {
+  if (high < 0.03) return
+  if (!camber || high < 0.21) return panel(k, l, r, y, y + high, 0.012, paint, phase)
   const m = (l + r) / 2,
     q = (r - l) / 4
   const line: Vec2[] = [
@@ -429,7 +450,8 @@ function leaf(
   // A wide boarded door is a pair of leaves and has no window beside it.
   const pair = style === 'plank' && w > 1.3
   const beside = w > 1.3 && !pair ? w - 1.02 : 0
-  const door = pair ? w - 0.12 : Math.min(0.86, w - 0.12)
+  // The leaf fills the frame. A slit beside it would show the garden behind the house.
+  const door = beside ? 0.9 : w - 0.12
   const cx = x + (plan.side >= 0 ? -1 : 1) * (beside / 2)
   if (far) {
     k.box(x, y + high / 2, z + 0.02, w, high, 0.05, frame)
@@ -438,16 +460,19 @@ function leaf(
   }
   const tall = Math.min(2, high - 0.06)
   for (const s of [-1, 1]) k.box(x + s * (w / 2 - 0.03), y + high / 2, z + 0.045, 0.06, high, 0.09, frame)
-  k.box(x, y + tall + 0.03, z + 0.045, w - 0.12, 0.06, 0.09, frame)
+  // A little room over the head is more frame. More of it is a fanlight.
+  const head = high > tall + 0.15 ? 0.06 : high - tall
+  k.box(x, y + tall + head / 2, z + 0.045, w - 0.12, head, 0.09, frame)
   if (high > tall + 0.15) {
     sheet(k, x - w / 2 + 0.05, x + w / 2 - 0.05, y + tall + 0.05, y + high, z + 0.02, glass)
     k.box(x, y + high - 0.03, z + 0.045, w - 0.12, 0.06, 0.09, frame)
   }
   if (beside) {
-    const sx = cx + (plan.side >= 0 ? 1 : -1) * (door / 2 + 0.03 + beside / 2 - 0.05)
-    k.box(cx + (plan.side >= 0 ? 1 : -1) * (door / 2 + 0.03), y + tall / 2, z + 0.045, 0.06, tall, 0.09, frame)
-    k.box(sx, y + 0.35, z + 0.03, beside - 0.1, 0.7, 0.05, frame)
-    sheet(k, sx - beside / 2 + 0.05, sx + beside / 2 - 0.05, y + 0.7, y + tall, z + 0.02, glass)
+    const turn = plan.side >= 0 ? 1 : -1
+    const sx = cx + turn * (door / 2 + 0.03 + beside / 2)
+    k.box(cx + turn * (door / 2 + 0.03), y + tall / 2, z + 0.045, 0.06, tall, 0.09, frame)
+    k.box(sx, y + 0.35, z + 0.03, beside - 0.02, 0.7, 0.05, frame)
+    sheet(k, sx - beside / 2 + 0.01, sx + beside / 2 - 0.01, y + 0.7, y + tall, z + 0.02, glass)
   }
   k.box(cx, y + tall / 2, z + 0.025, door, tall, 0.05, paint)
   const front = z + 0.052
@@ -764,8 +789,15 @@ export function paintPorch(k: Kit, plan: HomePlan, threshold: number) {
   }
   if (porch === 'lean') {
     const over = bay && bay.storeys === 1
-    const from = Math.max(0.03, Math.min(door - 0.78, over ? bay.centre - bay.wide / 2 - 0.12 : door)),
+    let from = Math.max(0.03, Math.min(door - 0.78, over ? bay.centre - bay.wide / 2 - 0.12 : door)),
       to = Math.min(wide - 0.03, Math.max(door + 0.78, over ? bay.centre + bay.wide / 2 + 0.12 : door))
+    // Along a row the roofs of two homes meet at the party wall.
+    const [before, after] = plan.joined.map((next) => {
+      if (!over || typeof next === 'boolean' || next.options.porch !== 'lean') return false
+      return !!next.bay && next.bay.storeys === 1 && Math.abs(next.bay.out - bay.out) < 0.1
+    })
+    if (before && from < 0.5) from = 0
+    if (after && to > wide - 0.5) to = wide
     const out = over ? bay.out + 0.24 : 0.9
     leanRoof(k, plan, from, to, out, threshold + 2.36, threshold + 2.36 + out * 0.62, cover)
     if (options.fret) paintFret(k, plan, threshold, threshold + 2.34)
@@ -798,13 +830,25 @@ export function paintPorch(k: Kit, plan: HomePlan, threshold: number) {
             const x0 = s ? l / 2 + 0.5 : 0,
               x1 = s ? l : l / 2 - 0.5
             panel(k, x0, x1, threshold - 0.3, threshold + 0.6, 0, base)
-            casement(k, (x0 + x1) / 2, threshold + 0.6, x1 - x0, high - 0.72, -0.06, 1, 'plain', frame)
+            casement(
+              k,
+              (x0 + x1) / 2,
+              threshold + 0.6,
+              x1 - x0,
+              high - 0.72,
+              -0.06,
+              1,
+              'plain',
+              frame,
+              0,
+              0.062
+            )
           }
           leaf(k, plan, l / 2, threshold, 1, high - 0.12, -0.06, 'tall')
           k.box(l / 2, threshold - 0.07, 0.12, 1.1, 0.14, 0.34, '#a9a397')
         } else {
           panel(k, 0, l, threshold - 0.3, threshold + 0.6, 0, base)
-          casement(k, l / 2, threshold + 0.6, l, high - 0.72, -0.06, 2, 'top', frame)
+          casement(k, l / 2, threshold + 0.6, l, high - 0.72, -0.06, 2, 'top', frame, 0, 0.062)
         }
       })
     k.box(door, threshold + high, out / 2 + 0.05, w + 0.2, 0.17, out + 0.12, trim)
@@ -906,7 +950,9 @@ export function paintBay(
   const bands: Vec2[] = [[heads.lower - low - 0.05, heads.lower]]
   if (bay.storeys === 2) bands.push([heads.upper - high - 0.02, heads.upper])
   const roof = bay.top === 'roof' && bay.storeys === 2 ? bayRoof(plan, bay, k.scope === 'district') : undefined
-  const top = roof ? roof.level - 0.14 : bands.at(-1)![1] + (bay.walls ? 0.27 : bay.storeys === 1 ? 0.1 : 0.06)
+  const parapet = bay.top === 'parapet' || bay.top === 'battlement'
+  const over = (bay.walls ? 0.27 : bay.storeys === 1 ? 0.1 : 0.06) + (parapet ? 0.1 : 0)
+  const top = roof ? roof.level - 0.14 : bands.at(-1)![1] + over
   // The front lies between the two sides, also where those run back through a part in front of the wall.
   const lights = (side: number) => (bay.shape !== 'bow' && side === 2 ? (bay.lights ?? 3) : 1)
   for (let i = 1; i < line.length; i++) {
@@ -969,7 +1015,8 @@ export function paintBay(
             // Broad sash in front, narrow ones in the splays.
             sashes(k, l / 2, mid, -0.07, l - 0.08, topOf - sill, n > 2 ? 2 : 1, frame)
           else {
-            casement(k, l / 2, sill, l, topOf - sill, -0.075, n, sash ? 'top' : glazing, frame, seed)
+            const square = bay.shape === 'square' ? 0.077 : 0.055
+            casement(k, l / 2, sill, l, topOf - sill, -0.075, n, sash ? 'top' : glazing, frame, seed, square)
             if (options.panes && glazing === 'top')
               smallPanes(
                 k,
@@ -1028,31 +1075,8 @@ export function paintBay(
       roof.level - 0.14,
       dim(trim, 0.86)
     )
-  } else if (bay.top === 'parapet' || bay.top === 'battlement') {
-    const crenels = bay.top === 'battlement'
-    capOver(k, line, top + 0.1, 0.1, 0.12, stone)
-    const level = top + (crenels ? 0.4 : 0.62)
-    for (let i = 1; i < line.length; i++)
-      onFacet(k, line[i - 1], line[i], (l) => {
-        panel(k, 0, l, top + 0.18, level, 0, flat(stone))
-        if (bay.roundels && !far && l > 0.4) {
-          // Shaded at the top, where the hollow lies in its own shadow.
-          const count = l > 1 ? 3 : 4
-          for (let j = 0; j < count; j++) {
-            const x = (l * (j + (count > 3 ? 1 : 1.5))) / (count > 3 ? count + 1 : count + 2)
-            for (const [r, drop, z, light] of [
-              [0.075, 0, 0.004, 0.66],
-              [0.066, 0.012, 0.006, 0.9],
-            ])
-              disc(k, x, (top + 0.18 + level) / 2 - drop, z, r, dim(stone, light))
-          }
-        }
-        if (!crenels || l < 0.2) return
-        const count = Math.max(1, Math.round(l / 0.42))
-        for (let j = 0; j < count; j++)
-          k.box(((j + 0.5) * l) / count, level + 0.15, -0.05, 0.22, 0.14, 0.12, stone)
-      })
-    capOver(k, line, level, 0.05, crenels ? 0.08 : 0.1, stone)
+  } else if (parapet) {
+    parapetOver(k, bay, line, top, stone, far)
   } else if (bay.top === 'hood') {
     // A thin slab which runs on a little past the bay on either side.
     const [from, to] = [Math.max(0.02, u0 - 0.16), Math.min(plan.wide - 0.02, u1 + 0.16)]
@@ -1061,6 +1085,33 @@ export function paintBay(
     k.box((from + to) / 2, top + 0.115, (bay.out + 0.12) / 2, to - from - 0.1, 0.04, bay.out + 0.1, '#6f6d69')
   } else if (options.porch !== 'lean' || bay !== plan.bay || bay.storeys !== 1)
     capOver(k, line, top, 0.09, 0.13, trim)
+}
+/** Stone parapet over a bay, plain or with battlements and with or without a row of roundels. */
+export function parapetOver(k: Kit, bay: PlacedBay, line: Vec2[], top: number, stone: string, far = false) {
+  const crenels = bay.top === 'battlement'
+  capOver(k, line, top, 0.1, 0.12, stone)
+  const level = top + (crenels ? 0.3 : 0.52)
+  for (let i = 1; i < line.length; i++)
+    onFacet(k, line[i - 1], line[i], (l) => {
+      panel(k, 0, l, top + 0.08, level, 0, flat(stone))
+      if (bay.roundels && !far && l > 0.4) {
+        // Shaded at the top, where the hollow lies in its own shadow.
+        const count = l > 1 ? 3 : 4
+        for (let j = 0; j < count; j++) {
+          const x = (l * (j + (count > 3 ? 1 : 1.5))) / (count > 3 ? count + 1 : count + 2)
+          for (const [r, drop, z, light] of [
+            [0.075, 0, 0.004, 0.66],
+            [0.066, 0.012, 0.006, 0.9],
+          ])
+            disc(k, x, (top + 0.08 + level) / 2 - drop, z, r, dim(stone, light))
+        }
+      }
+      if (!crenels || l < 0.2) return
+      const count = Math.max(1, Math.round(l / 0.42))
+      for (let j = 0; j < count; j++)
+        k.box(((j + 0.5) * l) / count, level + 0.15, -0.05, 0.22, 0.14, 0.12, stone)
+    })
+  capOver(k, line, level, 0.05, crenels ? 0.08 : 0.1, stone)
 }
 function disc(k: Kit, x: number, y: number, z: number, r: number, tint: string) {
   const at = (i: number): Point => [x + r * Math.cos((i * Math.PI) / 5), y + r * Math.sin((i * Math.PI) / 5), z]
@@ -1126,6 +1177,34 @@ export function hipOver(k: Kit, plan: HomePlan, bay: PlacedBay, line: Vec2[], y:
         [across(t), up],
         [across(s), up],
       ])
+  }
+  // Over the eaves of the house its top runs back level to the main slope.
+  const { planes } = plan.main
+  if (frontBays(plan).some((b) => b.centre === c) && y + rise > roofHeight(planes, [c, 0]) + 0.03) {
+    const back = (u: number) => {
+      let v = 0.05
+      while (v < plan.depth / 2 && roofHeight(planes, [u, v]) < y + rise) v += 0.05
+      return -v
+    }
+    const [l, r] = [tops[0], tops.at(-1)!]
+    const [m, n]: Point[] = [l, r].map(([u, h]) => [u, h, back(u)])
+    const under = ([u, h, z]: Point): Point => [u, h - rise, z]
+    face(
+      k,
+      [l, r, n, m],
+      paint,
+      [l, r, n, m].map(([u, , z]) => [u, z])
+    )
+    face(k, [m, under(l), l], paint, [
+      [0, rise],
+      [1, 0],
+      [1, rise],
+    ])
+    face(k, [r, under(r), n], paint, [
+      [0, rise],
+      [0, 0],
+      [1, rise],
+    ])
   }
   if (!far)
     for (let i = 1; i < ring.length - 1; i++) {
