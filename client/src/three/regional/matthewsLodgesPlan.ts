@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import { apart, meet, outOf, towards } from './matthewsCornerPlan'
+import { matthewsPlantingEdges } from './matthewsPlantingPlan'
 import { solidLine, solidPost, solidQuad, type Solid } from './solidSpans'
 
 // Outlines of the two entrance blocks of St Matthew's Gardens and of what stands in
@@ -132,7 +133,7 @@ export function cornerBay(): Vec2[] {
 
 const map = ([x, y]: Vec2): Vec2 => [x, -y]
 type Quad = [Vec2, Vec2, Vec2, Vec2]
-/** Wings, posts, railings and the bay, which stand outside the outlines on the map. */
+/** Wings, posts, railings, planting and the bay, which stand outside the outlines on the map. */
 export const matthewsLodgeEdges: Solid[] = [
   ...[...lodges().values()].flatMap(({ id, turned, gable, stair, canopies, rails }) => [
     solidQuad(`${id}-gable`, [...gable.feet, gable.front[1], gable.front[0]].map(map) as Quad, 8),
@@ -147,4 +148,5 @@ export const matthewsLodgeEdges: Solid[] = [
     ...rails.flatMap((line, i) => solidLine(`${id}-rail-${i}`, line.map(map), 0.06, 0.98)),
   ]),
   solidQuad('w884149371-bay', cornerBay().map(map) as Quad, 5),
+  ...matthewsPlantingEdges,
 ]

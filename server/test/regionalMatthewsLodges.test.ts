@@ -2,13 +2,20 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
+import { regionalTreePoint } from '../../client/src/geo/trees'
 import { Kit } from '../../client/src/three/kit'
 import { doorsAt, gableHalf, lodges, plus } from '../../client/src/three/regional/matthewsLodgesPlan'
 import { paintLodge } from '../../client/src/three/regional/matthewsLodges'
 import { paintPavilion, paintShaft } from '../../client/src/three/regional/matthewsPavilions'
+import { lodgeHedges, lodgeShrubs } from '../../client/src/three/regional/matthewsPlantingPlan'
+import entrance, {
+  boards,
+  cornerHedge,
+  rails,
+} from '../../client/src/three/regional/places/plans/matthewsEntrance'
 import { paintFlats, paintHouse } from '../../client/src/three/regional/matthewsSouthWest'
 import { outOf, towards } from '../../client/src/three/regional/matthewsCornerPlan'
-import { crossesWall, streetClear } from '../../client/src/three/streetPlan'
+import { crossesWall, nearest, roadWidth, streetClear } from '../../client/src/three/streetPlan'
 
 type P = [number, number, number]
 const by = new Map(region.buildings.map((b) => [b.id, b]))
@@ -41,7 +48,8 @@ function faces(id: string, paint: (k: Kit, site: (typeof region.buildings)[numbe
     })
     if (finish.startsWith('slate:')) roof.push(points)
   }
-  const real = (...values: number[]) => assert.ok(values.every(Number.isFinite), `${id} has a part at ${values}`)
+  const real = (...values: number[]) =>
+    assert.ok(values.every(Number.isFinite), `${id} has a part at ${values}`)
   k.box = (x, y, z, w, h, d) => {
     real(x, y, z)
     assert.ok(Math.min(w, h, d) > 0, `${id} has an empty box ${w} ${h} ${d}`)
@@ -127,4 +135,88 @@ test('A walker reaches both doors of the gabled wings and not the garden behind 
       assert.ok(crossesWall(near, far), `${id} has an open railing`)
     }
   }
+})
+
+test('Hedges, shrubs, rails, boards and trees keep clear of the kerbs, the paths, the walls and the mapped trees', () => {
+  const plants = [
+    ...Object.values(lodgeShrubs)
+      .flat()
+      .map(([x, z, width]) => ({ x, z, r: width / 2 })),
+    ...entrance.trees.map(([x, z]) => ({ x, z, r: 0.2, tree: true })),
+    ...boards.map(([[x, z]]) => ({ x, z, r: 0.4 })),
+    ...[
+      ...Object.values(lodgeHedges).flat(),
+      cornerHedge,
+      ...rails.map((line) => ({ line, depth: 0.15 })),
+    ].flatMap(({ line, depth }) =>
+      line.slice(1).flatMap((b, i) => {
+        const a = line[i],
+          n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.4)
+        return Array.from({ length: n + 1 }, (_, j) => ({
+          x: a[0] + ((b[0] - a[0]) * j) / n,
+          z: a[1] + ((b[1] - a[1]) * j) / n,
+          r: depth / 2,
+        }))
+      })
+    ),
+  ]
+  for (const { x, z, r, tree } of plants as { x: number; z: number; r: number; tree?: true }[]) {
+    const spot = `plant at ${x.toFixed(1)}, ${z.toFixed(1)}`
+    for (const way of region.roads) {
+      // A path has no footway of its own.
+      const beside = way.id === 'w4678126' ? 2 : way.tags.highway === 'residential' ? 1.48 : 0.1
+      for (let i = 1; i < way.points.length; i++)
+        assert.ok(
+          Math.sqrt(nearest(x, z, way.points[i - 1], way.points[i])) > roadWidth(way) / 2 + beside + r,
+          `${spot} stands on ${way.id}`
+        )
+    }
+    if (!tree)
+      for (const [a, b] of entrance.trees)
+        assert.ok(Math.hypot(a - x, b - z) > r + 0.2, `${spot} holds a trunk`)
+    for (const { id, points } of region.buildings) {
+      if (Math.hypot(points[0][0] - x, points[0][1] - z) > 60) continue
+      points.forEach((p, i) =>
+        assert.ok(
+          !inside([x, z], points) && Math.sqrt(nearest(x, z, p, points[(i + 1) % points.length])) > r,
+          `${spot} touches ${id}`
+        )
+      )
+    }
+  }
+})
+
+test('The bounds of the entrance hold its painted ground, and every tree replaces a mapped one', async () => {
+  const { default: place } = await import('../../client/src/three/regional/places/matthewsEntrance')
+  const k = new Kit()
+  const [left, back, right, forward] = entrance.bounds
+  let count = 0
+  const reach = [Infinity, Infinity, -Infinity, -Infinity]
+  const seen = (x: number, z: number) => {
+    count++
+    reach[0] = Math.min(reach[0], x)
+    reach[1] = Math.min(reach[1], z)
+    reach[2] = Math.max(reach[2], x)
+    reach[3] = Math.max(reach[3], z)
+  }
+  k.tri = (...corners) => {
+    for (const [x, , z] of corners.slice(0, 3) as P[]) if (Math.hypot(x, z) > 100) seen(x, z)
+  }
+  k.rod = (x, _y, z, X, _Y, Z) => (seen(x, z), seen(X, Z))
+  const { at } = Kit.prototype
+  k.at = function (x, y, z, yaw, draw) {
+    seen(x, z)
+    at.call(this, x, y, z, yaw, draw)
+  }
+  k.sign = () => {}
+  for (const _ of place.paint(k));
+  assert.ok(count > 100)
+  for (const spare of [reach[0] - left, reach[1] - back, right - reach[2], forward - reach[3]])
+    assert.ok(spare > 0.6 && spare < 4, `Spare ground ${spare.toFixed(1)}`)
+  const mapped = region.trees.map(regionalTreePoint)
+  for (const [x, z] of entrance.trees)
+    assert.ok(
+      mapped.some(([a, b]) => Math.hypot(a - x, b - z) < 1.2),
+      `New tree at ${x}, ${z}`
+    )
 })

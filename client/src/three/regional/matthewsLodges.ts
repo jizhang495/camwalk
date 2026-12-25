@@ -34,6 +34,7 @@ import {
   type Opening,
   type Point,
 } from './matthewsLodgeParts'
+import { lodgePlanting } from './matthewsPlanting'
 
 // The two blocks of flats at the entrance of St Matthew's Gardens, 1 to 15 on the
 // north side and 235 to 249 on the south side, built about 2000 as mirror images.
@@ -324,9 +325,10 @@ function stack(b: Shell, p: Vec2, q: Vec2) {
       z,
       p[0]
     )
-    const shade = { ...buff, gain: buff.gain * 0.72 }
-    // The recess, its back and its sides.
-    sheetOf(k, arch, [], { ...buff, gain: buff.gain * 0.86 }, z - 0.34, p[0])
+    const shade = { ...buff, gain: buff.gain * 0.72 },
+      reveal = { ...buff, gain: buff.gain * 0.46 }
+    // The recess, its back and its sides. It lies in shade in every photograph.
+    sheetOf(k, arch, [], { ...buff, gain: buff.gain * 0.6 }, z - 0.34, p[0])
     for (let i = 0; i < arch.length; i++) {
       if (!i) continue
       const [m, o] = [arch[i], arch[(i + 1) % arch.length]]
@@ -341,10 +343,10 @@ function stack(b: Shell, p: Vec2, q: Vec2) {
         [0, 1, 2],
         [0, 2, 3],
       ])
-        k.tri(quad[e], quad[f], quad[g], shade.tint, [coords[e], coords[f], coords[g]], [
-          shade.gain,
-          shade.gain,
-          shade.gain,
+        k.tri(quad[e], quad[f], quad[g], reveal.tint, [coords[e], coords[f], coords[g]], [
+          reveal.gain,
+          reveal.gain,
+          reveal.gain,
         ])
     }
     for (const s of both) {
@@ -601,6 +603,7 @@ export function paintLodge(k: Kit, site: Feature) {
   b.wall(o[0], o[1], (w, at) => pipe(k, at(w - 0.12), s * 0.3, edge, b.foot(o[0], o[1]), 0.5))
   b.wall(wing.feet[1], o[2], (w, at) => pipe(k, at(w - 0.1), s * 0.25, edge, b.foot(wing.feet[1], o[2]), 0.5))
   yard(b, plan)
+  if (b.street) lodgePlanting(k, site)
 
   // Sight lines use the same roof.
   if (b.street)

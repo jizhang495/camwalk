@@ -6,6 +6,7 @@ import { apart, meet, outOf, towards } from './matthewsCornerPlan'
 import { soldiers } from './matthewsCornerParts'
 import { plus } from './matthewsLodgesPlan'
 import { black, both, buff, coat, dim, down, louvres, ridge, roofFace, sheet, Shell, stone, tile, trim, type Opening, type Point } from './matthewsLodgeParts'
+import { lodgePlanting } from './matthewsPlanting'
 
 // The small buildings round the lawn of St Matthew's Gardens, over the car park.
 //
@@ -145,7 +146,10 @@ export function paintPavilion(k: Kit, site: Feature) {
       k.rod(-0.03, edge - 0.02, 0.05, w + 0.03, edge - 0.02, 0.05, 0.055, black, 8)
     })
   })
-  if (b.street) roofProfiles.set(site, () => b.level + 3.6)
+  if (b.street) {
+    lodgePlanting(k, site)
+    roofProfiles.set(site, () => b.level + 3.6)
+  }
   return true
 }
 
