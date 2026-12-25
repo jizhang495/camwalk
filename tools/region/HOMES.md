@@ -210,6 +210,8 @@ node --import tsx --test server/test/regionalSuburbs.test.ts
 npm run verify:streets -- --way w4196883 --front w172791848
 ```
 
+The kit test checks every type, and the homes of the street files with changes that are not on another branch yet. Name street files or buildings to check others: `HOMES=w4196885,w172788330 node --import tsx --test server/test/regionalSuburbs.test.ts`. It lists every fault of a street at once. `npm test` checks all homes, in the four `regionalHomes` files.
+
 The first command lists what the kit made of each home and marks with `!` where the roof steps, a window is hidden or a garden is missing. Some of these are right for the real house. With IDs it prints every wall and opening, or the numbered outline of a building not listed yet. After the kit test run [regionalHomeWalks](../../server/test/regionalHomeWalks.test.ts), which plans a walk to nearly every front door and back, and [regionalHomeFinish](../../server/test/regionalHomeFinish.test.ts).
 
 The page stops with the building ID when the data cannot work. The usual reasons are an ID outside the region, a building with its own model, an edge or finish that does not exist, `fences` without a garden, a bay on the rear wall and a bay over the front door. The kit test also finds a building listed in two places.
