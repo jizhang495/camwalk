@@ -20,9 +20,9 @@ export function paintCromwellTrees(k: Kit, way: string, segment: number) {
       clear: 2.2,
       tints: leaf,
       bark: '#6b6459',
-      limbs: 15,
-      sprays: 38,
-      size: 0.52,
+      limbs: 17,
+      sprays: 54,
+      size: 0.5,
       tight: 0.85,
     })
     // Along the kerb, which runs the same way at all three.
@@ -35,9 +35,9 @@ export function paintCromwellTrees(k: Kit, way: string, segment: number) {
         clear: 0.08,
         tints: shrub,
         bark: '#5b5145',
-        limbs: 4,
-        sprays: 13,
-        size: 0.24,
+        limbs: 5,
+        sprays: 24,
+        size: 0.15,
       })
   }
 }
