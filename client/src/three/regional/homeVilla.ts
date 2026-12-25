@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { coat, colourOf, dim, face, flat, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
 import { casement, onFacet, paintWall, paintWindow, room, type Hole } from './homeFronts'
-import { clip, heightAt, type HomePlan, type PlacedBay, type Plane } from './homePlan'
+import { clip, roofHeight, type HomePlan, type PlacedBay, type Plane } from './homePlan'
 import { alongEdge, creases, tiles, type Slope } from './homeRoof'
 import type { Finish } from './homeTypes'
 import { openPorch, placeDormer, placeGable, porchPosts, postThick, type CrossRoof } from './homeVillaPlan'
@@ -63,7 +63,14 @@ function crossRoof(k: Kit, plan: HomePlan, about: CrossRoof, sides: Coat) {
   ]
   if (hip) planes.push([0, slope, low - slope * (front - 0.02)])
   const [l, r] = [Math.max(u0 - beside, within[0]), Math.min(u1 + beside, within[1])]
-  const [near, back] = [front - ahead, Math.min(plan.depth, meets(mid, apex) + 0.05)]
+  const near = front - ahead
+  let back = Math.min(plan.depth, meets(mid, apex) + 0.05)
+  // Near a hip the main roof is lower than this ridge, which then runs on to the slope at the back.
+  const rear = plan.main.planes.find((p) => p[1] < -0.05)
+  if (rear && roofHeight(plan.main.planes, [mid, back]) < apex - 0.05) {
+    planes.push(rear)
+    back = plan.depth
+  }
   const outline: Vec2[] = [
     [l, near],
     [r, near],
@@ -99,8 +106,10 @@ function crossRoof(k: Kit, plan: HomePlan, about: CrossRoof, sides: Coat) {
     const u = s ? r : l
     const y = low - slope * (s ? u - u1 : u0 - u)
     const v = Math.max(near, meets(u, y))
-    if (heightAt(main, [mid, back]) > apex - 0.2)
-      k.rod(u, y + 0.02, -v, mid, apex, -meets(mid, apex), 0.05, lead, 4)
+    const end = meets(mid, apex)
+    // The other side of the ridge meets a hip along another line, which stays without.
+    if (roofHeight(plan.main.planes, [(u + mid) / 2, (v + end) / 2]) > (y + apex) / 2 - 0.1)
+      k.rod(u, y + 0.02, -v, mid, apex, -end, 0.05, lead, 4)
     // Closed eaves along the side.
     const deep = v - near
     if (!hip && deep > 0.2) k.box(u + (s ? -1 : 1) * 0.07, y - 0.03, -(v + near) / 2, 0.15, 0.1, deep, trim)
@@ -612,7 +621,7 @@ export function paintTiledPath(k: Kit, ring: Vec2[]) {
   for (const s of [0, 1]) {
     const [p, q] = s ? [1 - edge, 1] : [0, edge]
     band(p, q, '#33302e')
-    band(s ? p - edge * 0.6 : q, s ? p : q + edge * 0.6, '#cdbb96')
+    band(s ? p - edge * 0.6 : q, s ? p : q + edge * 0.6, '#b5a27c')
   }
   const free = 1 - 3.4 * edge
   const rows = Math.max(1, Math.round(long / 0.34)),
@@ -625,7 +634,7 @@ export function paintTiledPath(k: Kit, ring: Vec2[]) {
       k.convexGround(
         [at(s, t - f), at(s + e, t), at(s, t + f), at(s - e, t)],
         y,
-        (i + j) % 2 ? '#2f2d2c' : '#d3c39f'
+        (i + j) % 2 ? '#2f2d2c' : '#a9936e'
       )
     }
 }

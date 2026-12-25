@@ -10,7 +10,7 @@ const paving = {
   concrete: 'asphalt:#e6dfd0',
   tarmac: 'asphalt:#8f8c88',
   flags: 'flags:#cfc8ba',
-  tiles: '#7f4434',
+  tiles: '#6d4034',
 }
 const surfaces = ['concrete', 'gravel', 'block', 'tarmac', 'concrete'] as const
 const leaves = ['grass:#5c7a3f', 'grass:#4c6a38', 'grass:#6a7f45', 'grass:#52703f']

@@ -64,10 +64,10 @@ export type VillaOptions = {
 }
 
 const weathered = 'gault:#b7a37a'
-const red = 'brick:#a0604a'
+const red = 'brick:#94604c'
 const stone = '#ddd0b0'
 const slate = 'slate:#66686c'
-const terracotta = '#a4523c'
+const terracotta = '#8f4c3a'
 
 const villa: HomeOptions = {
   flatBacks: true,
@@ -138,7 +138,7 @@ const cosy: HomeOptions = {
   eaves: 5.4,
   ridge: 8.6,
   overhang: 0.3,
-  cover: 'plain:#74493a',
+  cover: 'plain:#6b473b',
   crest: '#844636',
   trim: '#eceae2',
   gutter: '#e4e2da',
