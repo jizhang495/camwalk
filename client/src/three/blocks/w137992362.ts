@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { sashWindow } from './sashWindow'
 import { pitch, plate, type Point } from '../regional/magdaleneRiver'
-import { pipe, streetDoor } from '../regional/magdaleneStreet'
+import { forecourt, pipe, streetDoor } from '../regional/magdaleneStreet'
 import { along } from '../regional/wallFrame'
 import type { BuildingDetail } from './types'
 
@@ -12,8 +12,8 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/4357770 (10 January 2015)
 // The number follows from its place beyond No. 30. The parapet follows the 2022
 // lidar surface. The openings are scaled from the photographs.
-const pink = 'matte:#dfae9d',
-  red = 'matte:#8f3a30',
+const pink = 'matte:#e5c0b1',
+  red = 'matte:#84352c',
   dark = 'enamel:#3a2523',
   coping = 'stone:#8c857a'
 const high = 7.4,
@@ -49,7 +49,7 @@ const model: BuildingDetail = {
     if (p.length !== 4) return false
     const top = (w: number) => {
       // String course under the tall parapet, and its dark coping.
-      k.box(w / 2, string, 0.06, w + 0.2, 0.12, 0.2, 'matte:#b9786a')
+      k.box(w / 2, string, 0.06, w + 0.2, 0.12, 0.2, 'matte:#c4958a')
       k.box(w / 2, string + 0.09, 0.09, w + 0.26, 0.06, 0.26, coping)
       k.box(w / 2, high + 0.04, -0.08, w + 0.16, 0.1, 0.36, coping)
     }
@@ -97,6 +97,7 @@ const model: BuildingDetail = {
     })
     // Magdalene Street.
     along(k, p[1], p[2], (w) => {
+      forecourt(k, p[1], p[2])
       const front = 2.72
       plate(k, rect(0, base, w, high), [rect(0.7, 0.72, 3.8, 2.4), rect(5.5, 0.72, 9.5, 2.4)], pink)
       top(w)

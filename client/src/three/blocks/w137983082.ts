@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { pitch, plate, type Point } from '../regional/magdaleneRiver'
-import { fascia, framedSash, pipe, shopWindow, stack, streetDoor } from '../regional/magdaleneStreet'
+import { fascia, forecourt, framedSash, pipe, shopWindow, stack, streetDoor } from '../regional/magdaleneStreet'
 import { along } from '../regional/wallFrame'
 import type { BuildingDetail } from './types'
 
@@ -10,7 +10,7 @@ import type { BuildingDetail } from './types'
 // https://commons.wikimedia.org/wiki/File:29_Magdalene_Street,_Cambridge.jpg (14 August 2022)
 // https://www.geograph.org.uk/photo/6822109 (9 July 2016)
 // Eaves and ridge follow the 2022 lidar surface. The rear is an estimate.
-const pink = 'matte:#e9c3b4',
+const pink = 'matte:#ecd0c3',
   painted = 'paintedStock:#eecdbd',
   red = 'matte:#a8382d',
   slate = 'slate:#9ba0a4'
@@ -38,6 +38,7 @@ const model: BuildingDetail = {
       eaves = 5.05,
       ridge = 7.75
     along(k, p[1], p[2], (w) => {
+      forecourt(k, p[1], p[2])
       // Shop: small panes, two pairs of red doors and a painted brick riser.
       const parts: [number, number][] = [
         [0, 0.35],
@@ -113,7 +114,7 @@ const model: BuildingDetail = {
       )
       k.box(w / 2, ridge + 0.03, -2.9, w + 0.1, 0.1, 0.24, 'slate:#7d7f80')
       stack(k, 0.5, -3.1, 0.7, 1.3, 6.8, 9, 'stock:#b89f86', 3)
-      stack(k, 9, -3.6, 0.62, 0.9, 6.6, 8.6, 'brick:#b3806a', 2)
+      stack(k, 9, -3.6, 0.62, 0.9, 6.6, 8.6, 'brick:#cfae9c', 2)
     })
     const end = (x0: number, y0: number) => (w: number) =>
       plate(

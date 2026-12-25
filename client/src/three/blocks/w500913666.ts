@@ -9,6 +9,7 @@ import {
   lead,
   leadDark,
   leaf,
+  paveWay,
   pierced,
   red,
   tile,
@@ -169,13 +170,14 @@ const model: BuildingDetail = {
       k.box((w + deep) / 2 - 0.2, back + 0.1, -(deep + 7.4) / 2, w + deep, 0.24, 7.6 - deep, lead)
       k.box((w + deep) / 2 - 0.2, back + 0.24, -(deep + 7.4) / 2, w + deep, 0.05, 7.8 - deep, leadDark)
       for (const x of [3.35, mid, 13.1]) hippedDormer(k, x, 11.75, -1.1, 1.55, 1.5, 3.2, { rise: 0.7 })
-      // Walls, ceiling and lamps of the way through.
+      // Paving, walls, ceiling and lamps of the way through.
+      paveWay(k, l, r, 12.05, 'flags:#c9c3b7', 0.6)
       for (const [x, from, to] of [
         [l, 0, d1],
         [r, 0, d1],
       ])
         along(k, x === l ? [x, -from] : [x, -to], x === l ? [x, -to] : [x, -from], (run) =>
-          plate(k, rect(0, base, run, clear), [], 'brick:#ddb5a4')
+          plate(k, rect(0, base, run, clear), [], 'brick:#d8b8ab')
         )
       k.tri(at(l, clear, 0), at(l, clear, d1), at(r, clear, d1), 'plaster:#d8d3c6')
       k.tri(at(l, clear, 0), at(r, clear, d1), at(r, clear, 0), 'plaster:#d8d3c6')

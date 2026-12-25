@@ -2,9 +2,9 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { sashWindow } from './sashWindow'
 import { pitch, plate, type Point } from '../regional/magdaleneRiver'
-import { pipe, stack, streetDoor } from '../regional/magdaleneStreet'
+import { forecourt, pipe, stack, streetDoor } from '../regional/magdaleneStreet'
 import { axes, pubId, ways } from '../regional/quaysidePlan'
-import { outline } from '../regional/quaysideParts'
+import { outline, paveWay } from '../regional/quaysideParts'
 import { along } from '../regional/wallFrame'
 import type { BuildingDetail } from './types'
 
@@ -83,6 +83,7 @@ const model: BuildingDetail = {
       back = 7.5
     const F = axes(p[1], p[2])
     along(k, p[1], p[2], (w) => {
+      forecourt(k, p[1], p[2])
       const first = [2.6, 5.9, 8.85],
         second = [2.7, 5.9, 9.05, 12.05]
       const holes = [
@@ -158,6 +159,7 @@ const model: BuildingDetail = {
       k.cyl(9.75, 4.86, 0.66, 0.03, 0.18, 0.16, ink, 6)
       sign(k, 6.9, 5.5)
       const deep = F.local(p[0])[1]
+      paveWay(k, l, r, 5.3, 'flags:#c9c3b7', 0.5)
       along(k, [l, 0], [l, -5.45], (run) => plate(k, rect(0, base, run, 3.15), [], wall))
       along(k, [r, -5.25], [r, 0], (run) => plate(k, rect(0, base, run, 3.15), [], wall))
       k.tri(at(l, 3.12, 0), at(l, 3.12, 5.45), at(r, 3.12, 5.25), '#6a5f52')
@@ -187,8 +189,8 @@ const model: BuildingDetail = {
         slate
       )
       k.box(w / 2, ridge + 0.03, -2.75, w + 0.1, 0.1, 0.24, 'slate:#7d7f80')
-      stack(k, w - 0.42, -3, 0.66, 1.5, 9.2, 11.4, 'brick:#a8745e', 4)
-      stack(k, 0.5, -3.4, 0.66, 1, 9, 11.2, 'brick:#a8745e', 2)
+      stack(k, w - 0.42, -3, 0.66, 1.5, 9.2, 11.4, 'brick:#cfae9c', 4)
+      stack(k, 0.5, -3.4, 0.66, 1, 9, 11.2, 'brick:#cfae9c', 2)
     })
     along(k, p[0], p[1], (w) => {
       plate(

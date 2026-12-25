@@ -21,7 +21,7 @@ const rect = (l: number, b: number, r: number, t: number): Vec2[] => [
 const model: BuildingDetail = {
   id: 'w23694484',
   name: 'O Block, Magdalene College',
-  view: [-99.25, -647.05, -105, -640.8, 5],
+  view: [-98, -622.3, -106, -631.3, 5],
   wall: brick,
   roof: lead,
   eaves: high,

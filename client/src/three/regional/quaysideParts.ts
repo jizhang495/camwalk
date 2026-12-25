@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { spray } from '../blocks/planting'
-import type { Kit } from '../kit'
+import { terrain, type Kit } from '../kit'
 import { plate } from './magdaleneRiver'
 
 // Construction shared by the 1989 Quayside blocks and the houses round them.
@@ -10,7 +10,7 @@ import { plate } from './magdaleneRiver'
 // https://www.geograph.org.uk/photo/5621146 (30 June 2017)
 // https://www.geograph.org.uk/photo/6024715 (12 January 2019)
 // https://www.geograph.org.uk/photo/3109070 (26 August 2012)
-export const red = 'brick:#ecc3b2',
+export const red = 'brick:#dcbdb0',
   soldier = 'brick:#d9a996',
   lead = 'metal:#8d959b',
   leadDark = 'metal:#5d666d',
@@ -190,6 +190,27 @@ export function cantedBay(
       k.tri(cap[0], cap[3], cap[2], paint)
     }
   }
+}
+
+/** Paving under a storey, from the wall line in to a depth, clear of the grass around it. */
+export function paveWay(k: Kit, l: number, r: number, depth: number, tint: string, out = 0.4) {
+  if (k.scope === 'building') return
+  const n = Math.ceil((depth + 2 * out) / 1.5)
+  terrain(k, () => {
+    for (let i = 0; i < n; i++) {
+      const [a, b] = [i, i + 1].map((j) => out - ((depth + 2 * out) * j) / n)
+      k.convexGround(
+        [
+          [l, b],
+          [l, a],
+          [r, a],
+          [r, b],
+        ],
+        -0.036,
+        tint
+      )
+    }
+  })
 }
 
 /** A round pipe down a wall, with collars. */

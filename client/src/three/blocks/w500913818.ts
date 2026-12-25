@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import type { Kit } from '../kit'
+import { terrain, type Kit } from '../kit'
 import { sashWindow } from './sashWindow'
 import { pitch, plate, type Point } from '../regional/magdaleneRiver'
 import { axes, mainId } from '../regional/quaysidePlan'
@@ -50,6 +50,22 @@ const eaves = 11,
   mitre = 0.569,
   top = eaves + 6.8 * rise,
   curb = top + 0.55
+/** Paved ground between this block and the arch house, in map metres. */
+const yardGround: Vec2[][] = [
+  [
+    [-24.3, -634.2],
+    [-21.7, -636.4],
+    [-19.7, -653.3],
+    [-32, -642.9],
+  ],
+  [
+    [-21.7, -636.4],
+    [-19.2, -632.9],
+    [-3.4, -639.5],
+    [0.3, -648],
+    [-19.7, -653.3],
+  ],
+]
 const foot = (k: Kit) => (k.scope === 'building' ? -0.12 : -0.75)
 const at = (s: number, h: number, d: number): Point => [s, h, -d]
 const rect = (l: number, b: number, r: number, t: number): Vec2[] => [
@@ -477,6 +493,11 @@ const model: BuildingDetail = {
       front = axes(p[6], corner)
     const L = front.w
 
+    // The service yard behind the arch, paved between the walls.
+    if (k.scope !== 'building')
+      terrain(k, () => {
+        for (const ring of yardGround) k.convexGround(ring, -0.04, 'asphalt:#b5afa6')
+      })
     // The wing along the quay, seen from the river.
     along(k, corner, end, () => {
       pavilion(k, base)

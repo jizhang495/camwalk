@@ -756,7 +756,7 @@
   {"id":"w23694373","name":"Lutyens Building, Magdalene College","pos":[-130,-657.7],"view":[-141.7,-640.3],"pitch":0.157,"aliases":["Lutyens Building"],"connected":true,"partOf":"w137975134"},
   {"id":"w23694402","name":"Bright’s Building, Magdalene College","pos":[-14.2,-699.6],"view":[-34.9,-711.6],"pitch":0.1786,"aliases":["Ramsay Hall (Bright's Building)"],"connected":true,"partOf":"w137975134"},
   {"id":"w23694476","name":"Pepys Library","pos":[-66,-727.5],"view":[-45.55,-745.6],"pitch":0.1426,"aliases":[],"connected":true,"partOf":"w137975134"},
-  {"id":"w23694484","name":"O Block, Magdalene College","pos":[-99.25,-647.05],"view":[-105,-640.8],"pitch":0.3727,"aliases":["O Block"],"connected":true},
+  {"id":"w23694484","name":"O Block, Magdalene College","pos":[-98,-622.3],"view":[-106,-631.3],"pitch":0.269,"aliases":["O Block"],"connected":true},
   {"id":"w242463243","name":"Coleridge Community College Auditorium","pos":[2312.8,1168.3],"view":[2355.4,1184.2],"pitch":0.0334,"aliases":[],"connected":true,"partOf":"w44023552"},
   {"id":"w24620470","name":"S, T and V Blocks, Wolfson College","pos":[-1206.5,587.5],"view":[-1226,599.5],"pitch":0.144,"aliases":[],"connected":true,"partOf":"w24620505"},
   {"id":"w24620505","name":"Wolfson College","pos":[-1132,634],"view":[-1129,610.5],"pitch":0.0809,"aliases":["Wolfson College Dining Hall","Dining Hall, Gallery & Club Room"],"connected":true},

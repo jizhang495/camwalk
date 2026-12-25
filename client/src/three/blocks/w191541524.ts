@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { pitch, plate, type Point } from '../regional/magdaleneRiver'
 import { archId, axes, ways } from '../regional/quaysidePlan'
-import { downpipe, leadDark, leaf, pierced, slate, white, type Hole } from '../regional/quaysideParts'
+import { downpipe, leadDark, leaf, paveWay, pierced, slate, white, type Hole } from '../regional/quaysideParts'
 import { bigCasement, framedGable, post, quatrefoil, rail, timber } from '../regional/quaysideTimber'
 import { along } from '../regional/wallFrame'
 import type { BuildingDetail } from './types'
@@ -156,6 +156,7 @@ const model: BuildingDetail = {
           slate
         )
       k.box(mid, apex + 0.22, -2.8, 0.24, 0.09, 6.8, leadDark)
+      paveWay(k, l, r, 5.95, 'flags:#bdb7ab', 0.5)
       // The way through: brick sides, a boarded ceiling on beams.
       along(k, [l, 0], [l + 0.04, -5.98], (run) =>
         plate(k, rect(0, base, run, clear), [], 'paintedStock:#e4ded0')
@@ -169,6 +170,7 @@ const model: BuildingDetail = {
 
     // Quayside face, with the door to the rooms above at its left end.
     along(k, p[9], p[10], (w) => {
+      paveWay(k, 0, w + 0.6, 0.1, 'flags:#c9c3b7', 0.9)
       shop(k, w, base, 0.12, [{ l: 1.55, r: 5.35, bays: 3 }])
       k.box(0.72, 1.7, 0.03, 1.3, 3.4, 0.08, 'enamel:#2b468f')
       k.box(0.72, 1.18, 0.07, 0.86, 2.1, 0.06, '#e8e6de')
@@ -199,6 +201,7 @@ const model: BuildingDetail = {
     // Bridge Street face, under two smaller gables.
     const flank = D.local(p[2])
     along(k, p[10], p[0], (w) => {
+      paveWay(k, 0, D.local(p[1])[0] - 0.3, 0.1, 'flags:#c9c3b7', 1.6)
       shop(k, w, base, 0.3, [
         { l: 0.5, r: 3.1, bays: 3 },
         { l: 4.25, r: 6.4, bays: 2 },

@@ -74,8 +74,8 @@ const model: BuildingDetail = {
       k.box(7.6, ridge + 0.04, -3.4, 15.8, 0.12, 0.26, 'slate:#8a7463')
       k.box(9, 9.04, -12, 16.4, 0.12, 0.26, 'slate:#8a7463')
       k.box(8, valley + 0.03, -8.2, 16, 0.08, 0.5, 'metal:#7d8286')
-      stack(k, 12.5, -3.9, 1.1, 0.7, 8.2, 10.9, 'brick:#a8745e', 3)
-      stack(k, 5.4, -12.4, 1.1, 0.7, 8, 10.5, 'brick:#a8745e', 3)
+      stack(k, 12.5, -3.9, 1.1, 0.7, 8.2, 10.9, 'brick:#cfae9c', 3)
+      stack(k, 5.4, -12.4, 1.1, 0.7, 8, 10.5, 'brick:#cfae9c', 3)
       // Low parts at the south-west end.
       const flat = [
         q[0],
@@ -126,6 +126,20 @@ const model: BuildingDetail = {
         k.box(run - 3.8, 4.6, 0.045, 0.84, 1.14, 0.03, 'glass:#3d4a5a')
       })
       along(k, [joint, 0], [joint, 1.72], (run) => plate(k, rect(0, base, run, 5.6), [], render))
+      // Cheek between the two slopes where the front steps out.
+      along(k, [joint, -3.4], [joint, 1.95], (run) =>
+        plate(
+          k,
+          [
+            [0, ridge - 0.02],
+            [3.4, eaves - 0.15],
+            [run, 5.15],
+            [run, 5.28],
+          ],
+          [],
+          render
+        )
+      )
     })
     // White wall to the river, with sashes and casements that follow no grid.
     along(k, p[4], p[5], (w) => {
