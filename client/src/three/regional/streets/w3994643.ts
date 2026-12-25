@@ -753,7 +753,7 @@ export default {
         [
           'w578667901',
           'R',
-          { main: [1.3, 5.5], side: false, stackIn: 1.62, add: [wing([2.2, 5.32, 7.1, 10.8], 4.5, 6.2)] },
+          { main: [1.3, 5.8], side: false, stackIn: 1.62, add: [wing([2.2, 5.32, 7.1, 10.8], 4.5, 6.2)] },
         ],
       ],
     },

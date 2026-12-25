@@ -23,6 +23,7 @@ import {
   type HomePlan,
 } from '../../client/src/three/regional/homePlan'
 import type { HomeChange, HomeRow, HomeType } from '../../client/src/three/regional/homeTypes'
+import { yardItems } from '../../client/src/three/regional/homeTerracePlan'
 import { homeGables } from '../../client/src/three/regional/homeVillaPlan'
 import { studies } from '../../client/src/three/regional/streetStudies'
 import { paintHome } from '../../client/src/three/regional/suburbanHome'
@@ -426,4 +427,22 @@ test('Railings stand on a kerb as low as you name it', () => {
   }
   near(foot({}), 0.41, 0.001)
   near(foot({ railFoot: 0.12 }), 0.12, 0.001)
+})
+
+test('The walls of a yard begin at the rear wall where the house is narrower than its plot', () => {
+  const [plan] = pair('LR', 'lintelRow', { yard: { deep: 4 } })
+  const { wide, depth } = plan
+  // Nothing of the house stands within 0.9 m of the right side.
+  const ring: Vec2[] = [
+    [0, depth],
+    [0, 0],
+    [wide - 1.5, 0],
+    [wide - 1.5, depth],
+  ]
+  const items = yardItems({ ...plan, main: { ...plan.main, ring }, wings: [] }, depth + 4, true)
+  assert.ok(items.length > 3)
+  for (const { a, b } of items) {
+    assert.ok([...a, ...b].every(Number.isFinite), 'every end is a number')
+    assert.ok(Math.min(a[1], b[1]) > depth - 0.01)
+  }
 })

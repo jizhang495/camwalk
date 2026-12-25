@@ -173,7 +173,7 @@ export default {
           'R',
           {
             ...tower(0.65),
-            main: [0.45, 5.4],
+            main: [0.45, 5.7],
             side: false,
             stackIn: 0.77,
             loft: ['box'],
@@ -203,7 +203,7 @@ export default {
             paint: '#4c6585',
             roofLights: [0.35, 0.7],
             ...low(0.65),
-            main: [0.45, 5.4],
+            main: [0.45, 5.7],
             side: false,
             stackIn: 0.77,
             loft: ['box', 'light'],
@@ -238,7 +238,7 @@ export default {
           'R',
           {
             ...painted(0.65),
-            main: [0.45, 5.4],
+            main: [0.45, 5.7],
             side: false,
             stackIn: 0.77,
             loft: ['box'],
@@ -270,7 +270,7 @@ export default {
           'R',
           {
             ...painted(0.65),
-            main: [0.45, 5.4],
+            main: [0.45, 5.7],
             side: false,
             stackIn: 0.77,
             add: [wing([1.6, 5.4, 7.8, 13.3], 5.1, 7.3), wing([1.6, 5.4, 13.3, 14.9], 2.6, 3.2)],
@@ -407,7 +407,7 @@ export default {
           'R',
           {
             ...low(0.62),
-            main: [1.4, 7.5],
+            main: [1.4, 7.8],
             side: false,
             stackIn: 1.72,
             loft: ['box'],

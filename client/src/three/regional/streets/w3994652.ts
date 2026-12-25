@@ -26,10 +26,10 @@ const buff = 'brick:#a98250',
   grey = 'tile:#8b8479',
   render = 'render:#eceae4'
 
-/** Brick piers at the party walls and the white strip under the stair window. */
+/** Brick piers at the party walls, up to the gutter, and the white strip under the stair window. */
 const piers = (brick: string): Patches => [
-  [0.024, 0.23, 0, 5.4, brick as 'brick'],
-  [0.976, 0.23, 0, 5.4, brick as 'brick'],
+  [0.024, 0.23, 0, 5.2, brick as 'brick'],
+  [0.976, 0.23, 0, 5.2, brick as 'brick'],
   [0.128, 0.56, 2.62, 3.9, render],
 ]
 /** Shade under the lap of each board, right of the stair window. */
