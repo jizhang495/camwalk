@@ -1,17 +1,20 @@
+import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { clump, foliage, leafyShrub } from '../plants'
 import { ground } from '../regional/catharineParts'
 import { cavendish as plan } from '../regional/catharinePlan'
-import { endWall, flank, row, scroll, sideWing, type Home } from '../regional/cavendishRow'
+import { endWall, flank, row, scroll, sideWing, yellow, type Home } from '../regional/cavendishRow'
 import { onFront, type Site } from '../regional/gwydirParts'
-import { boardFence } from '../regional/placeParts'
+import { railings } from '../regional/parkerParts'
+import { boardFence, gardenWall } from '../regional/placeParts'
 import type { BuildingDetail } from './types'
 
 // 19 to 33 Cavendish Place, eight homes in the east row, with no. 19 at the
 // north end. cavendishRow.ts names the photographs and draws the design which
 // the three rows share.
 // The pictures of September 2025 show nos 19 and 21 set back, the curved walls
-// at the north end and at the step, and the door of no. 23. The wing at the
+// at the north end and at the step, the door of no. 23 and the walled bed at
+// the corner, whose size and shrubs are estimates. The wing at the
 // south end is known from the survey and from its twin at no. 16. The colours
 // of the doors from no. 25 on are estimates, taken from the row opposite.
 const { step, count, back, deep, yard, wing } = plan
@@ -57,6 +60,8 @@ function forecourt(k: Kit, s: Site) {
     end = count * step + wing.wide
   ground(k, 0.012, 'setts:#c6bfb0', [0, -back[0]], [2 * step, -back[0]], [2 * step, out], [0, out])
   ground(k, 0.012, 'setts:#c6bfb0', [2 * step, 0], [end, 0], [end, out], [2 * step, out])
+  // Darker setts at the kerb, which runs a little askew to the row.
+  ground(k, 0.012, 'setts:#8d8981', [0, out], [end, out], [end, plan.kerb[1]], [0, plan.kerb[0]])
   const leaf = [foliage('#6d8450'), foliage('#83946a'), foliage('#5c7444')]
   for (let i = 0; i < count; i++) {
     const x = i * step,
@@ -99,6 +104,26 @@ function forecourt(k: Kit, s: Site) {
   }
 }
 
+/** Raised bed at the corner of no. 19, in a low curved wall with railings and full of shrubs. */
+function planter(k: Kit, s: Site) {
+  const line = plan.planter.map(([u, v]): Vec2 => [u, -v])
+  gardenWall(k, line, 0.42, yellow.tint, 'stock:#c9b58a', 0.2)
+  for (let i = 1; i < line.length; i++) {
+    const [a, b] = [line[i - 1], line[i]]
+    railings(k, a, b, s.grade((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) + 0.46, 0.3)
+  }
+  ground(k, 0.03, 'soil:#6a5a49', ...line.slice(1))
+  const shrubs: [number, number, number, number, string][] = [
+    [0.8, 2.05, 1.3, 1.6, '#5f7a3f'],
+    [1.75, 2.2, 1.25, 1.35, '#6f8a45'],
+    [0.85, 3.05, 1.35, 1.95, '#7d8a45'],
+    [1.75, 3.3, 1.3, 1.55, '#57733c'],
+    [1.25, 4.3, 1.5, 1.4, '#7a7a3e'],
+  ]
+  for (const [i, [u, z, wide, high, tint]] of shrubs.entries())
+    leafyShrub(k, [u, s.grade(u, z), z], wide, high, foliage(tint), { seed: 40 + i, cards: 90 })
+}
+
 export default {
   id: 'w133496590',
   name: '19 to 33 Cavendish Place',
@@ -113,11 +138,12 @@ export default {
       flank(k, s, 0, -back[0], false)
       endWall(k, s, turn, 0, scroll(back[0]), 'left')
       flank(k, s, turn, -back[0], true, 8.2)
-      endWall(k, s, end - 0.34, 0, scroll(), 'right')
+      endWall(k, s, end - 0.3, 0, scroll(), 'right')
       flank(k, s, end, 0, true)
       sideWing(k, s, end, 0, wing.wide, wing.deep)
       yards(k)
       forecourt(k, s)
+      if (k.scope !== 'building') planter(k, s)
     })
     return true
   },

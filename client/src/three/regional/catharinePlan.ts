@@ -116,6 +116,20 @@ export const cavendish = {
   yard: 18.4,
   /** Two-storey wing at the south end. */
   wing: { wide: 2.7, set: 0.3, deep: 8 },
+  /** Kerb of the road before the north and the south end. */
+  kerb: [6.95, 6.6],
+  /** Low wall round the bed at the north corner. */
+  planter: [
+    [0.2, -1.5],
+    [0.2, -4],
+    [0.45, -4.75],
+    [1.05, -5.15],
+    [1.7, -5.05],
+    [2.2, -4.5],
+    [2.35, -3.8],
+    [2.35, -1.5],
+    [0.2, -1.5],
+  ] as Vec2[],
 }
 
 /** 67 and 69 Catharine Street, with a cut corner towards St Philip's Road. */
@@ -223,7 +237,10 @@ if (onJubilee) {
       const v = deep + (back[Math.min(i, count - 1)] ?? 0) + (i === 2 ? back[1] : 0)
       solids.push(...solidLine('cavendish-place-yard-' + i, map([i * step, v], [i * step, yard]), 0.12, 1.75))
     }
-    solids.push(...solidLine('cavendish-place-back', map([0, yard], [end, yard]), 0.12, 1.75))
+    solids.push(
+      ...solidLine('cavendish-place-back', map([0, yard], [end, yard]), 0.12, 1.75),
+      ...solidLine('cavendish-place-bed', map(...cavendish.planter), 0.2, 0.95)
+    )
   }
 }
 /** Points on the side of 67 and 69 to St Philip's Road, by their depth. */

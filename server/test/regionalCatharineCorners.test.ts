@@ -129,6 +129,7 @@ test('A walker reaches each front and meets walls where the buildings leave thei
     onJubilee!(25, 9),
     place(34, 4),
     place(20, 10),
+    place(0.2, -3),
     south(5, 13.5),
     north(2, 14),
   ]

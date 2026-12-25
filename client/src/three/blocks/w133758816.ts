@@ -341,6 +341,8 @@ function courtSide(k: Kit, s: Site) {
         {
           from: x(arch.to),
           to: x(arch.from),
+          // The paving runs through without a sill.
+          low: s.grade(10, -back - 0.3) - 0.02,
           top: 2.28,
           deep: 0.02,
           arch: 0.36,

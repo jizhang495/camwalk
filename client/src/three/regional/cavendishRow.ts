@@ -13,12 +13,14 @@ import { glazing } from './stMartinParts'
 // https://www.rightmove.co.uk/properties/167495258 and of nos 2 to 16 across
 // the road (March 2026) at https://www.rightmove.co.uk/properties/173747705
 // The heights follow the 2019 survey.
-export const yellow = coat('gault:#d3b486'),
-  rearBrick = coat('gault:#c4ae8d'),
-  slates = coat('slate:#4c5159')
+export const yellow = coat('gault:#e6c894'),
+  rearBrick = coat('gault:#d2bd99'),
+  slates = coat('slate:#77777a')
 export const white = '#f0efea',
   stone = '#cfc6b3',
   coping = '#4a4c4e',
+  /** Weathered stone on the curved walls. */
+  weathered = '#b3ab9c',
   lead = '#8b9094',
   black = '#25272a'
 const bands: Bands = [[99, yellow]],
@@ -128,7 +130,8 @@ export function row(k: Kit, s: Site, { from, step, homes, doorLeft = false, pipe
       ]
     })
     side(k, s, [l, at(0)], [r, at(0)], { tops: parapet, bands, items, phase: l }, (w) => {
-      course(k, 0, w, band, band + 0.13, yellow, 0.075)
+      course(k, 0, w, band - 0.07, band + 0.02, yellow, 0.05)
+      course(k, 0, w, band + 0.02, band + 0.15, yellow, 0.12)
       k.box(w / 2, parapet + 0.03, -0.14, w, 0.06, 0.4, coping)
       for (const p of pipes) {
         const x = (p - i) * step
@@ -313,7 +316,7 @@ export function endWall(
   z: number,
   profile: Vec2[],
   outer: 'left' | 'right',
-  thick = 0.34
+  thick = 0.3
 ) {
   const base = (which: string) => (outer === which ? undefined : section.parapet - 0.4)
   for (let i = 1; i < profile.length; i++) {
@@ -345,7 +348,7 @@ export function endWall(
       thick + 0.08,
       0.08,
       Math.hypot(long, t - y) + 0.03,
-      stone,
+      weathered,
       Math.atan2(t - y, long)
     )
   }
