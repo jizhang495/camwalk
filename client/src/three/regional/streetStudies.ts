@@ -1,4 +1,6 @@
 import type { Vec2 } from '../../geo'
+import { dataFiles } from './dataFiles'
+import type { BlockRow } from './homeBlocks'
 import type { HomeRow } from './homeTypes'
 import type { ShopStyle } from './parade'
 import type { TerraceStudy } from './terracePlan'
@@ -37,6 +39,8 @@ export type StreetStudy = {
   // Suburban houses, bungalows and small flats by type. See homeTypes.ts.
   // The way can be a footpath. Any building ID may be listed once.
   homes?: HomeRow[]
+  // Blocks of flats and other long buildings with one roof. See homeBlocks.ts.
+  blocks?: BlockRow[]
   parade?: [id: string, row: ShopRow][]
   parking?: [segment: number, along: number, offset: number, paint: number][]
   // Limes on the verges of this way beyond the edge of the walk, placed like the
@@ -45,23 +49,11 @@ export type StreetStudy = {
 }
 
 // Keep these files data only. Navigation uses the same garden gates, bays
-// and parked vehicles as the renderer. The Node tools run synchronously
-// under tsx and do not transform Vite's glob.
-function fromDisk() {
-  const folder = process.getBuiltinModule('node:path').join(import.meta.dirname, 'streets')
-  const fs = process.getBuiltinModule('node:fs')
-  const load = process.getBuiltinModule('node:module').createRequire(import.meta.url)
-  const files: Record<string, StreetStudy> = {}
-  for (const name of fs.readdirSync(folder).sort()) {
-    if (/^[wr].*\d\.ts$/.test(name)) files[name] = load('./streets/' + name).default
-  }
-  return files
-}
-
+// and parked vehicles as the renderer.
 const files =
   import.meta.env?.MODE !== undefined
     ? import.meta.glob<StreetStudy>('./streets/[wr]*[0-9].ts', { eager: true, import: 'default' })
-    : fromDisk()
+    : dataFiles<StreetStudy>('streets', /^[wr].*\d\.ts$/)
 
 export const studies = new Map<string, StreetStudy>()
 export const shopRows = new Map<string, ShopRow>()
