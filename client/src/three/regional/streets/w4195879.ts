@@ -96,6 +96,8 @@ const courtHouses: HomeRow = {
   garden: 'open',
   drive: 'full',
   paving: 'block',
+  // The main roof ends 0.7 m inside the outline.
+  stackIn: 1,
   add: courtParts,
   homes: [
     ['w148315504', 'L', { garden: 'hedge' }],
