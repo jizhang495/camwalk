@@ -1,5 +1,6 @@
 import type { Feature, Marker, Vec2 } from '../../geo'
 import { boundarySpan } from './boundarySpan'
+import { dataFiles } from './dataFiles'
 
 /**
  * The solid and planted parts of one group of streets or grounds. Keep each
@@ -36,19 +37,10 @@ export type PlacePlan = {
 type Level = 'deck' | 'ground'
 type Guard = Feature & { height: number; centre: Vec2; level?: Level }
 
-// The Node tools run synchronously under tsx and do not transform the glob.
-function fromDisk() {
-  const folder = process.getBuiltinModule('node:path').join(import.meta.dirname, 'places/plans')
-  const load = process.getBuiltinModule('node:module').createRequire(import.meta.url)
-  const files: Record<string, PlacePlan> = {}
-  for (const name of process.getBuiltinModule('node:fs').readdirSync(folder).sort())
-    if (name.endsWith('.ts')) files[name] = load('./places/plans/' + name).default
-  return files
-}
 const files =
   import.meta.env?.MODE !== undefined
     ? import.meta.glob<PlacePlan>('./places/plans/*.ts', { eager: true, import: 'default' })
-    : fromDisk()
+    : dataFiles<PlacePlan>('places/plans', /\.ts$/)
 
 export const places = new Map<string, PlacePlan>()
 for (const [path, plan] of Object.entries(files)) places.set(path.split('/').at(-1)!.slice(0, -3), plan)

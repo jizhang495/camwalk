@@ -295,7 +295,7 @@ test('Growing face buffers preserve kerb precision, winding and exact Three norm
   disposeGroup(group)
 })
 
-test('Live plain Kit triangles keep their geometry and pack only the attributes read in the walk', (t) => {
+test('Live Kit triangles keep their geometry and pack the attributes read in the walk', (t) => {
   const make = (scope: 'district' | 'building' = 'district') => {
     const kit = new Kit(scope)
     for (const tint of ['#725232', 'metal:#a67753', '!#ffa623', 'glass:#783424']) {
@@ -322,15 +322,17 @@ test('Live plain Kit triangles keep their geometry and pack only the attributes 
     assert.deepEqual(data.position.array, source.position.array)
     for (const key of ['position', 'normal', 'color', 'uv']) {
       assert.deepEqual(exported[i].geometry.attributes[key].array, source[key].array)
-      if (i === 3) assert.deepEqual(data[key].array, source[key].array)
     }
-    if (i === 3) continue
-    assert.equal(
-      Object.values(mesh.material).some((p) => p instanceof T.Texture),
-      false
-    )
-    assert.equal(mesh.material.onBeforeCompile, T.Material.prototype.onBeforeCompile)
-    assert.equal(data.uv, undefined)
+    // Glass reads its texture coordinates, the three plain finishes have none.
+    if (i === 3) assert.deepEqual(data.uv.array, source.uv.array)
+    else {
+      assert.equal(
+        Object.values(mesh.material).some((p) => p instanceof T.Texture),
+        false
+      )
+      assert.equal(mesh.material.onBeforeCompile, T.Material.prototype.onBeforeCompile)
+      assert.equal(data.uv, undefined)
+    }
     assert.ok(data.normal.normalized && data.normal.array instanceof Int16Array)
     assert.ok(data.color.normalized && data.color.array instanceof Uint16Array)
     for (const [key, scale] of [
@@ -386,7 +388,7 @@ test('Rigid triangles shade shared materials per corner, in full and compact bat
     const color = mesh.geometry.getAttribute('color')
     assert.equal(color.normalized, k.scope === 'district')
     for (const [i, scale] of [0.2, 0.7, 1, 1, 1, 1].entries()) {
-      const rgb = new T.Color().fromBufferAttribute(color, i)
+      const rgb = new T.Color().fromBufferAttribute(color, mesh.geometry.index?.getX(i) ?? i)
       assert.ok(Math.abs(rgb.r - tint.r * scale) < 0.00001)
       assert.ok(Math.abs(rgb.g - tint.g * scale) < 0.00001)
       assert.ok(Math.abs(rgb.b - tint.b * scale) < 0.00001)
@@ -394,6 +396,42 @@ test('Rigid triangles shade shared materials per corner, in full and compact bat
   }
   const city = new Kit()
   assert.throws(() => terrain(city, () => shade(city)), /uniform triangle tint/)
+})
+
+test('Rectangles of the walk store common corners once and keep every triangle of the full model', (t) => {
+  const paint = (k: Kit) =>
+    k.at(3, 1, -2, 0.7, () => {
+      const wall = (x: number, color: string, coords?: [number, number][]) => {
+        k.tri([x, 0, 0], [x + 1, 0, 0], [x + 1, 2, 0], color, coords)
+        k.tri([x, 0, 0], [x + 1, 2, 0], [x, 2, 0], color, coords)
+      }
+      wall(0, 'glass:#a65')
+      wall(1, 'glass:#a66')
+      // The second triangle starts its own texture and the last one its own tint.
+      wall(2, 'glass:#a66', [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+      ])
+      k.tri([2, 0, 0], [3, 2, 0], [2, 2, 0], 'glass:#333')
+    })
+  const full = build(paint)
+  t.after(beginTextureDetail())
+  const live = build(paint)
+  t.after(() => [full, live].forEach((g) => disposeGroup(g)))
+  const [a, b] = [full, live].map((g) => (g.children[0] as T.Mesh).geometry)
+  assert.equal(a.attributes.position.count, 21)
+  assert.equal(b.attributes.position.count, 4 + 4 + 5 + 3)
+  assert.equal(b.index?.count, 21)
+  for (let i = 0; i < 21; i++)
+    for (const [name, error] of Object.entries({ position: 0, uv: 0, color: 1e-5, normal: 2e-5 }))
+      for (let n = 0; n < a.attributes[name].itemSize; n++) {
+        const [p, q] = [
+          a.attributes[name].getComponent(i, n),
+          b.attributes[name].getComponent(b.index!.getX(i), n),
+        ]
+        assert.ok(Math.abs(p - q) <= error, `${name} ${i}: ${p} ${q}`)
+      }
 })
 
 test('Opposite kerb ramps retain their area without a collapsed triangle at either tip', (t) => {

@@ -37,4 +37,4 @@ Image descriptions for the [Hotels.com listing](https://tw.hotels.com/en/ho33995
 
 ## Navigation checks
 
-The [navigation tests](../../server/test/navigation.test.ts) exercise shop aliases, original pins and landing direction. In the [destination audit](../../tools/verification/README.md#destination-checks), check that both Photo-Me results show the Grand Arcade entrance and different pins. The original level 2 landing shifted 42.56 m towards the service road. The revised audit measures arrival at the public entrance. The indoor distance to the machine remains outside the playable walk.
+The [navigation tests](../../server/test/navigationShops.test.ts) exercise shop aliases, original pins and landing direction. In the [destination audit](../../tools/verification/README.md#destination-checks), check that both Photo-Me results show the Grand Arcade entrance and different pins. The original level 2 landing shifted 42.56 m towards the service road. The revised audit measures arrival at the public entrance. The indoor distance to the machine remains outside the playable walk.

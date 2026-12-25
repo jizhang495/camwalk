@@ -25,12 +25,19 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks(id) {
+        manualChunks(id, { getModuleInfo }) {
           if (id.includes('/@dimforge/rapier3d-compat/')) return 'rapier-physics'
           if (id.endsWith('/geo/city.json')) return 'cambridge-buildings'
           if (id.endsWith('/geo/landscape.json')) return 'cambridge-landscape'
           if (id.endsWith('/geo/region.json')) return 'cambridge-region'
           if (id.endsWith('/geo/heights.json')) return 'cambridge-heights'
+          // The homes, gardens and walls of the streets grow with the map. A file of them that
+          // imports nothing gives the same values whichever chunk runs first.
+          if (
+            /\/three\/regional\/(streets|places\/plans)\/\w+\.ts$/.test(id) &&
+            !getModuleInfo(id)?.importedIds.length
+          )
+            return 'cambridge-streets'
           if (id.includes('/three/build/three.core')) return 'three-core'
           if (id.includes('/three/build/three.module')) return 'webgl'
           // Fiber imports Three. Keep it out of the DOM runtime used by sign-in and the lobby.
