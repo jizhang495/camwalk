@@ -10,13 +10,37 @@ import { nearest, regionalFurniture, streetClear } from '../../client/src/three/
 
 // Mapped outlines which cover a footway, with or without parked cars. The homes
 // beside Langham Road are drawn too far north, so w172791799 stands on the south
-// side. 2A Vinery Road, w134016453, and Vinery House, w132854414, reach the kerb.
+// side. The corner houses w172791766 and w172788328 reach the carriageway of Gisborne
+// Road. 2A Vinery Road, w134016453, and Vinery House, w132854414, reach the kerb,
+// and so do corners of w579045606 and w580266526 on Manhattan Drive, and the older
+// terrace w170463190 at the Coleridge Road end of Hobart Road.
 const onPavement = (way: string, side: number, x: number, z: number) =>
   (way === 'w4196885' && side > 0 && x > 2467 && x < 2480.5) ||
-  (way === 'w775132614' && side < 0 && z > 757 && z < 784)
+  (way === 'w4196884' && side > 0 && ((x > 2165.5 && x < 2172.5) || (x > 2252 && x < 2261))) ||
+  (way === 'w775132614' && side < 0 && z > 757 && z < 784) ||
+  (way === 'w3994652' && side < 0 && ((x > 1063 && x < 1064) || (x > 1140 && x < 1141.2))) ||
+  (way === 'w4196804' && side < 0 && x > 2040 && x < 2049)
 // Old houses, gardens and street trees reach into the drawn footways of Hobart
-// Road. Somewhere across each of them there has to be room for a walker.
-const narrowed = new Set(['w4196808'])
+// Road. On Sturton Street north of Sleaford Street the fronts of
+// w134271460 and w50926432 do, and the garden walls of Oswald Terrace. The flats
+// w1000934605 stand 1.1 m from the kerb of the Corrie Road loop. The map draws
+// the fronts of 31 to 45 Suez Road up to 1 m too near the kerb. The same two homes on
+// Manhattan Drive and three rows of St Matthew's Gardens stand in the footway.
+// Somewhere across each of them there has to be room for a walker.
+const narrowed = new Set(['w4196808', 'w1113762765', 'w1113730546', 'w4241932', 'w3994652', 'w884149320'])
+// The same holds for a few short lengths, each a circle on the map. On Hobart Road:
+// w170463197, which faces that terrace, and the hedge at the closed junction with Suez Road.
+// On Gisborne Road: the corner gardens of w172791766, w172788363 and w172788328. The height
+// survey has those houses 3.5 m further from the road than the map.
+const narrows: [x: number, z: number, reach: number][] = [
+  [2043, 1097.4, 4.6],
+  [2212, 1131.2, 2.2],
+  [2166, 1484.3, 1.5],
+  [2174.5, 1473.4, 1.5],
+  [2241, 1398.2, 2],
+  [2251.2, 1384.8, 2.5],
+]
+const narrowedAt = (x: number, z: number) => narrows.some(([u, v, r]) => Math.hypot(x - u, z - v) < r)
 
 test('The parked rows keep both footways, through lanes and the Burleigh aisle open', () => {
   for (const obstacle of parkingGuards) {
@@ -38,7 +62,10 @@ test('The parked rows keep both footways, through lanes and the Burleigh aisle o
           // A footway behind a verge can narrow to the kerb at a house on the corner.
           const offsets = [0.5, 0.42, 0.67].map((t) => footWidth(road) * t)
           if (footWidth(road) > 2) offsets.push(localFootway / 2)
-          const across = side && narrowed.has(id) ? Array.from({ length: 29 }, (_, n) => 0.05 * (n + 1)) : []
+          const across =
+            side && (narrowed.has(id) || narrowedAt(x, z))
+              ? Array.from({ length: 29 }, (_, n) => 0.05 * (n + 1))
+              : []
           const open = (offs: number[], r: number) =>
             offs.some((off) => {
               const [u, , v] = point(j / d, side * (half + off), 0)

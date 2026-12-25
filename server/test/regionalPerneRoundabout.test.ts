@@ -28,6 +28,7 @@ import {
 } from '../../client/src/three/regional/perneRoundabout'
 import { terrace } from '../../client/src/three/regional/perneTerrace'
 import { villas } from '../../client/src/three/regional/perneVillas'
+import { libraryDrive } from '../../client/src/three/regional/libraryDrive'
 import { scenery, type Scenery } from '../../client/src/three/regional/scenery'
 
 const site = (id: string) => region.buildings.find((b) => b.id === id)!
@@ -276,11 +277,13 @@ test('Garden walls, hedges and islands stay beyond the walk, so none needs a col
 })
 
 test('The scenery stands beyond the walk and has no pin on the map', () => {
-  // Adkins Corner has a test of its own.
-  const rest = [...scenery.keys()].filter((id) => id !== 'r10326739')
+  // Adkins Corner has a test of its own. So does the scenery inside the walk:
+  // the marquee and the shrubs behind Jesus Lane and the private buildings on the library drive.
+  const inner = ['w1410122090', 'w1410122091', ...libraryDrive.map((b) => b.id)]
+  const rest = [...scenery.keys()].filter((id) => id !== 'r10326739' && !inner.includes(id))
   assert.deepEqual(rest.sort(), models.map(([model]) => model.id).sort())
   for (const id of scenery.keys()) {
-    for (const p of site(id).points) assert.ok(!withinCity(...p), id)
+    if (!inner.includes(id)) for (const p of site(id).points) assert.ok(!withinCity(...p), id)
     assert.ok(!regionalBlockViews.some((view) => view.id === id), id)
   }
 })

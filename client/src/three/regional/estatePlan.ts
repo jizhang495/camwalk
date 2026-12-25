@@ -1,6 +1,20 @@
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
+import { chapelCourtOpen } from './chapelCourtPlan'
+import { crippsOpen } from './crippsPlan'
+import { economicsOpen } from './economicsPlan'
+import { fisherGround, fisherId } from './fisherPlan'
+import { stairGround } from './goldingPlan'
+import { openBlocks } from './homeBlockPlan'
 import { area, openHomes, toLocal, toWorld, type Frame, type OpenFloor, type Plane } from './homePlan'
+import { thirdCourtOpen } from './johnsThirdPlan'
+import { jesusFloor, jesusOpen } from './jesusPassagePlan'
+import { schoolCourt, schoolCourtGround } from './catharinePlan'
+import { midwinterGround, midwinterId } from './kimberleyCorners'
+import { memorialPassages } from './memorialPlan'
+import { newCourtOpen } from './newCourtPlan'
+import { raisedOpen } from './sidgwickRaisedPlan'
+import { courtFloor, courtId } from './victoriaPlan'
 
 // Plan of one block of flats on the Lichfield Road estate. Every outline has
 // a long bar with an open stair in the middle, a square end unit behind it and
@@ -27,9 +41,10 @@ export const upperHead = 4.98
 
 /**
  * Every block: the edge of its original outline on the stair side, and the side of the flight as
- * seen from there. The store has the opposite back corner.
+ * seen from there. The store has the opposite back corner. Where the map leaves out the open
+ * ground on both sides of the bridge, its depth follows.
  */
-export const estate: Record<string, [edge: number, flight: -1 | 1]> = {
+export const estate: Record<string, [edge: number, flight: -1 | 1, gap?: number]> = {
   w172664131: [9, -1],
   w172664145: [9, -1],
   w172664168: [4, 1],
@@ -49,6 +64,14 @@ export const estate: Record<string, [edge: number, flight: -1 | 1]> = {
   w173045558: [11, 1],
   w173047010: [11, -1],
   w173047011: [11, -1],
+  // Neville Road. The depths come from the height survey of December 2019, good to about 0.3 m. The
+  // survey has the stair box of 63–73, 27–37 and 39–49 on this side. The rest follows the blocks above.
+  w171774853: [6, -1, 2.2],
+  w171774818: [6, -1, 2],
+  w171774854: [5, -1, 2],
+  w171774847: [2, -1, 1.8],
+  w171774816: [2, -1, 2],
+  w171774840: [5, -1, 2],
 }
 
 export type Flats = {
@@ -79,17 +102,29 @@ function inside([x, z]: Vec2, ring: Vec2[]) {
   return result
 }
 const between = ([a, b]: Vec2, [c, d]: Vec2, t: number): Vec2 => [a + t * (c - a), b + t * (d - b)]
+const span = 3.4
+/** Cuts the open ground into an outline which shows bar and end unit as one T. */
+function opened([p0, p1, p2, right, p6, p7, left, p11]: Vec2[], gap: number): Vec2[] {
+  const down = (p: Vec2, q: Vec2) => between(p, q, gap / Math.hypot(q[0] - p[0], q[1] - p[1]))
+  const p5 = down(right, p6),
+    p8 = down(left, p7)
+  // As on Lichfield Road the bridge leads to the middle of the unit.
+  const middle = (p5[0] + p8[0]) / 2
+  const at = (p: Vec2, q: Vec2, side: -1 | 1) =>
+    between(p, q, (middle + (side * span) / 2 - p[0]) / (q[0] - p[0]))
+  return [p0, p1, p2, at(p11, p2, 1), at(p8, p5, 1), p5, p6, p7, p8, at(p8, p5, -1), at(p11, p2, -1), p11]
+}
 
 export function planFlats(site: Feature): Flats {
   const { points } = site
-  const [edge, flight] = estate[site.id]
+  const [edge, flight, gap] = estate[site.id]
   const a = points[edge],
     b = points[(edge + 1) % points.length]
   const d = Math.hypot(b[0] - a[0], b[1] - a[1])
   const frame = { x: a[0], z: a[1], dx: (b[0] - a[0]) / d, dz: (b[1] - a[1]) / d }
   const order = points.map((_, i) => points[(edge + i) % points.length])
   // One outline has a survey point in the middle of a party wall.
-  const ring = order
+  const mapped = order
     .filter((p, i) => {
       const q = order[(i + order.length - 1) % order.length],
         r = order[(i + 1) % order.length]
@@ -97,6 +132,7 @@ export function planFlats(site: Feature): Flats {
       return Math.abs((r[0] - q[0]) * (p[1] - q[1]) - (r[1] - q[1]) * (p[0] - q[0])) / long > 0.15
     })
     .map((p) => toLocal(frame, p))
+  const ring = gap && mapped.length === 8 ? opened(mapped, gap) : mapped
   if (ring.length !== 12 || area(ring) < 0) throw new Error('Not an estate block: ' + site.id)
   const [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11] = ring
   const bridge = [p10, p3, p4, p9]
@@ -213,16 +249,37 @@ function walks(plan: Flats): [stair: Vec2[], bridge: Vec2[]] {
   const world = (line: Vec2[]) => line.map((p) => toWorld(plan.frame, p))
   return [world(stair), world([out(-1), out(1)])]
 }
-/**
- * What navigation needs of each block, and of the homes over a passage: the solid parts of the
- * ground floor, the ceilings of the open rest and the ways through it.
- */
-export const openGround = new Map<Feature, OpenFloor>(openHomes)
+const flats = new Map<Feature, OpenFloor>()
 for (const site of region.buildings)
   if (site.id in estate) {
     const plan = planFlats(site)
-    openGround.set(site, { solid: lowerStorey(plan), ceilings: ceilings(plan), walks: walks(plan) })
-  }
+    flats.set(site, { solid: lowerStorey(plan), ceilings: ceilings(plan), walks: walks(plan) })
+  } else if (newCourtOpen[site.id]) flats.set(site, newCourtOpen[site.id])
+  else if (crippsOpen.has(site)) flats.set(site, crippsOpen.get(site)!)
+  else if (chapelCourtOpen.has(site)) flats.set(site, chapelCourtOpen.get(site)!)
+  else if (site.id in thirdCourtOpen) flats.set(site, thirdCourtOpen[site.id])
+  else if (site.id in raisedOpen) flats.set(site, raisedOpen[site.id])
+  else if (site.id === fisherId) flats.set(site, fisherGround)
+  else if (memorialPassages.has(site)) flats.set(site, memorialPassages.get(site)!)
+  else if (stairGround.has(site)) flats.set(site, stairGround.get(site)!)
+  else if (jesusOpen.has(site.id)) flats.set(site, jesusFloor(site))
+  else if (site.id === midwinterId) flats.set(site, midwinterGround)
+  else if (site.id === courtId) flats.set(site, courtFloor)
+  else if (site.id === schoolCourt.id && schoolCourtGround) flats.set(site, schoolCourtGround)
+  else if (economicsOpen.has(site)) flats.set(site, economicsOpen.get(site)!)
+/**
+ * What navigation needs of each block, and of the homes over a passage: the solid parts of the
+ * ground floor, the ceilings of the open rest and the ways through it. The cloister below the
+ * Cripps Building has its own plan.
+ */
+export const openGround = {
+  get: (site: Feature) => flats.get(site) ?? openHomes.get(site) ?? openBlocks.get(site),
+  *[Symbol.iterator](): Generator<[Feature, OpenFloor]> {
+    yield* openHomes
+    yield* openBlocks
+    yield* flats
+  },
+}
 
 /** Two slopes over a bar, rising from its long walls. */
 export function barPlanes({ bar }: Flats, { near, ridge, far, at }: Profile): [Plane, Plane] {

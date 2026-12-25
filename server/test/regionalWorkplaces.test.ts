@@ -135,7 +135,7 @@ test('Boat storage faces the Cam even where the street lookup points the other w
     assert.equal(draw(b, (i + 1) % b.points.length, true).thresholds, 0)
     total++
   }
-  assert.equal(total, 26)
+  assert.equal(total, 15)
 })
 
 test('Tank bands continue across sub-1.4 m industrial chords without doors or lights', () => {

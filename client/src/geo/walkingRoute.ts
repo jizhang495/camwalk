@@ -44,12 +44,15 @@ import {
 } from '../three/streetPlan'
 import { regionalDeckHeight } from '../three/regional/bridgeDecks'
 import { openGround } from '../three/regional/estatePlan'
+import { blockPaths } from '../three/regional/homeBlockPlan'
 import { homePaths } from '../three/regional/homePlan'
 import { johnsRails } from '../three/regional/johnsRails'
 import { villageGate } from '../three/regional/castleEndPlan'
 import { gardenGate } from '../three/regional/emmanuelWalls'
 import { chimneyGate, churchGate } from '../three/regional/jesusLaneWalls'
 import { riverDoor } from '../three/regional/magdalenePlan'
+import { lodgeGate } from '../three/regional/parkerPlan'
+import { kitchenGate } from '../three/regional/places/plans/kitchenBridge'
 import { screenGate } from '../three/regional/selwynPlan'
 import { stationThresholds } from '../three/stationAccess'
 import { visibleWall, fountain, cafe, chairs, marketFurniture } from '../three/CitySurface'
@@ -902,7 +905,8 @@ export function resolveWaypoint(query: string): Waypoint | undefined {
 export const distance = (a: Vec2, b: Vec2) => Math.hypot(a[0] - b[0], a[1] - b[1])
 
 // Footways between the garden walls, wings and beds of Hobart Road, Marmora
-// Road and Mill Road. They are open for a walker, but some stretches have less
+// Road and Mill Road, and the steps between two ranges of Buckingham Court.
+// They are open for a walker, but some stretches have less
 // room than the grid asks for.
 const gardenWalks = new Set([
   'w653141156',
@@ -912,6 +916,9 @@ const gardenWalks = new Set([
   'w653216348',
   'w944575892',
   'w4196812',
+  'w137992341',
+  // The passage beside No. 59 Gwydir Street.
+  'w860363288',
 ])
 function grid() {
   const graph = navigationGrid()
@@ -1071,10 +1078,41 @@ function grid() {
     false,
     'fitted'
   )
+  // The yard end of the passage beside 59 Gwydir Street, as narrow as the passage.
+  stroke(
+    [
+      [1482, 112.97],
+      [1477.5, 113.05],
+    ],
+    1,
+    false,
+    'fitted'
+  )
+  // The pavement between the fronts of Trafalgar Street and the parked cars, about
+  // a metre wide. Seven front doors open on to it.
+  stroke(
+    [
+      [617.7, -1104.4],
+      [595.1, -1101.85],
+    ],
+    1,
+    false,
+    'fitted'
+  )
   // Gates that stand open, also at an angle: the way to the river at Magdalene,
   // its village, the Chimney at Jesus, the churchyard of All Saints, the
-  // garden behind Emmanuel and the screen at Selwyn, just 1.24 m wide.
-  const gates = [riverDoor, villageGate, chimneyGate, churchGate, gardenGate, screenGate]
+  // garden behind Emmanuel, the gravel of Park Lodge, the Kitchen Bridge of
+  // St John's and the screen at Selwyn, just 1.24 m wide.
+  const gates = [
+    riverDoor,
+    villageGate,
+    chimneyGate,
+    churchGate,
+    gardenGate,
+    lodgeGate,
+    kitchenGate,
+    screenGate,
+  ]
   for (const [[x, z], [u, v]] of gates) {
     const t = 1.6 / Math.hypot(u - x, v - z)
     stroke(
@@ -1086,7 +1124,7 @@ function grid() {
   }
   // The stairs and bridges of the Lichfield Road flats are less than 3 m wide,
   // and so are the passages between the homes.
-  for (const { walks } of openGround.values()) for (const walk of walks) stroke(walk, 1, false, 'fitted')
+  for (const [, { walks }] of openGround) for (const walk of walks) stroke(walk, 1, false, 'fitted')
   // The footway between a parked car and the garden walls is not two cells wide.
   for (const { way, segment, centre } of parkedCars) {
     const f = region.roads.find((road) => road.id === way)!
@@ -1102,7 +1140,8 @@ function grid() {
     stroke([beside(-4), beside(4)], 0.7, false, 'fitted')
   }
   // Garden gates are a metre wide, less than one cell of the grid.
-  for (const path of homePaths) stroke(path, 1, false, 'fitted')
+  graph.strokes(homePaths, 1, 'fitted')
+  graph.strokes(blockPaths, 1, 'fitted')
   for (const f of region.roads) if (gardenWalks.has(f.id)) stroke(f.points, 1, false, 'fitted')
   stroke(pembrokeRoute, 1.3)
   stroke(parsonsPassage, 1, false, true)

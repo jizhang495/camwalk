@@ -2,9 +2,25 @@ import { terrainHeight } from '@camwalk/shared'
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import { length } from '../streetPlan'
+import { buckinghamFloors } from './buckinghamDecks'
+import { courtFloors } from './chapelCourtLevels'
+import { chapelWalkFloors } from './chapelCourtPlan'
+import { crippsFloors } from './crippsPlan'
+import { economicsFloors } from './economicsPlan'
 import type { Floor } from './placeFloors'
+import { arcadeFloors } from './johnsThirdPlan'
 import { rayDolbyFloors } from './rayDolbyDecks'
+import { libraryFloors } from './libraryPlan'
+import { memorialFloors } from './memorialPlan'
+import { mertonFloors } from './mertonPlan'
+import { cloisterFloors } from './newCourtPlan'
+import { riverCourtFloors } from './riverCourtPlan'
+import { cafeFloors } from './wesleyRangesPlan'
 import { footWidth, roadSection } from './roadSection'
+import { raisedFloors } from './sidgwickRaisedPlan'
+import { rampFloors } from './sidgwickHallsPlan'
+import { studioFloors } from './sturtonHallsPlan'
+import { wayFloors } from './teachingPlan'
 
 type Point = [number, number, number]
 type Lane = {
@@ -590,8 +606,26 @@ function millSteps(roads: Map<string, Feature>, left: Point, right: Point) {
   connection(stairs, p, right, base(-0.96), base(0.96), 3)
 }
 
-/** Raised squares, ramps and flights in the western places. */
-export const placedFloors = rayDolbyFloors
+/** Raised squares, passages, ramps, flights and open walks in the western places and the courts. */
+export const placedFloors = [
+  ...rayDolbyFloors,
+  ...libraryFloors,
+  ...cloisterFloors,
+  ...arcadeFloors,
+  ...crippsFloors,
+  ...buckinghamFloors,
+  ...chapelWalkFloors,
+  ...courtFloors,
+  ...memorialFloors,
+  ...riverCourtFloors,
+  ...studioFloors,
+  ...mertonFloors,
+  ...cafeFloors,
+  ...raisedFloors,
+  ...economicsFloors,
+  ...rampFloors,
+  ...wayFloors,
+]
 export const placedWays: ReadonlySet<string> = new Set(placedFloors.map((floor) => floor.way))
 
 function build() {

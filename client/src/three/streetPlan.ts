@@ -13,19 +13,37 @@ import { openRings } from './regional/openings'
 import { sidgwickWall } from './regional/sidgwickWall'
 import { coleridgeFurniture } from './regional/coleridgePlan'
 import { vergeTrunks } from './regional/vergePlan'
+import { yardEdges } from './regional/defrevilleYardsPlan'
 import { gardenEdges } from './regional/terracePlan'
-import { homeEdges } from './regional/homePlan'
+import { blockPieces } from './regional/homeBlockPlan'
+import { homePieces } from './regional/homePlan'
 import { millVineryEdges } from './regional/millVineryEdges'
 import { stationEntrances, stationFurniture, stationPiers } from './stationAccess'
 import { openGround } from './regional/estatePlan'
 import { fitzBoundary } from './regional/fitzBoundary'
+import { gardenHostelEdges } from './regional/gardenHostelPlan'
 import { hobartEdges } from './regional/hobartEdges'
+import { matthewsCornerEdges } from './regional/matthewsCornerPlan'
+import { matthewsVillaEdges } from './regional/matthewsVillaPlan'
+import { matthewsPairEdges } from './regional/matthewsPairsPlan'
+import { matthewsLodgeEdges } from './regional/matthewsLodgesPlan'
+import { mitchamsEdges } from './regional/mitchamsEdges'
+import { brackynPorches } from './regional/brackynPorches'
+import { corrieEdges } from './regional/corriePlan'
+import { hawkingEdges } from './regional/hawkingSetting'
+import { chapelEdges } from './regional/johnsChapelPlan'
 import { homertonRails } from './regional/homerton'
 import { emmanuelRails } from './regional/emmanuelBoundary'
 import { johnsRails } from './regional/johnsRails'
 import { regionalWalls } from './regional/regionalWalls'
 import { lichfieldFurniture } from './regional/lichfieldPlan'
+import { nevilleTrunks } from './regional/nevilleGrounds'
+import { pythagorasYardEdges } from './regional/pythagorasYardEdges'
+import { wesleyEdges } from './regional/wesleyRangesPlan'
 import { vineryEdges } from './regional/vineryPlan'
+import { gwydirEdges } from './regional/gwydirPlan'
+import { cornerEdges } from './regional/sturtonCornersPlan'
+import { sturtonEdges } from './regional/sturtonHallsPlan'
 import { city, type Feature, type Vec2 } from '../geo'
 import { region } from '../geo/region'
 import { xuZhimo } from '../geo/xuZhimo'
@@ -209,9 +227,14 @@ export function occupies(x: number, z: number, f: Feature, r = 0) {
   return inside(x, z, collisionRing(f), r) && !f.holes?.some((h) => inside(x, z, h, 0))
 }
 function cells(features: Feature[], margin = 1, width = 16) {
+  const { add, at } = grid(margin, width)
+  features.forEach(add)
+  return at
+}
+function grid(margin: number, width: number) {
   const grid = new Map<number, readonly Feature[]>()
   const cell = (x: number) => Math.floor(x / width)
-  for (const f of features) {
+  function add(f: Feature) {
     // Scan the ring once. Long river polygons can cover thousands of cells.
     let west = Infinity,
       north = Infinity,
@@ -236,7 +259,32 @@ function cells(features: Feature[], margin = 1, width = 16) {
         grid.set(key, bucket ? bucket.concat(single) : single)
       }
   }
-  return (x: number, z: number) => grid.get(cell(x) * 2048 + cell(z))
+  return { add, at: (x: number, z: number) => grid.get(cell(x) * 2048 + cell(z)) }
+}
+// The gardens of thousands of homes are planned as somebody comes near them.
+// Add those of a square of 32 m on the first question about a place in it.
+const homeSquare = 32
+function withHomes(features: Feature[]) {
+  const { add, at } = grid(1, 16)
+  features.forEach(add)
+  const added = new Set<Feature>()
+  const ready = new Uint8Array(512 * 512)
+  return (x: number, z: number) => {
+    const i = Math.floor(x / homeSquare),
+      j = Math.floor(z / homeSquare)
+    const square = (i + 256) * 512 + j + 256
+    if (ready[square] === 0) {
+      ready[square] = 1
+      const [west, north] = [i * homeSquare - 1, j * homeSquare - 1]
+      const box = { west, north, east: west + homeSquare + 2, south: north + homeSquare + 2 }
+      for (const piece of [...homePieces(box), ...blockPieces(box)])
+        if (!added.has(piece)) {
+          added.add(piece)
+          add(piece)
+        }
+    }
+    return at(x, z)
+  }
 }
 // The Lammas Land bridge occupies its own mapped water polygon. Only the
 // two adjoining reaches are open water at walking height. Their shared
@@ -250,11 +298,11 @@ const trunks = Array.from(streetTrees, ([key, [x, z]]) => ({
   height: 3,
   id: 'tree-' + key,
 }))
+// The gardens of the homes are not in this list. See withHomes above.
 export const regionalFurniture = [
   ...trunks,
   ...stationFurniture,
   ...gardenEdges,
-  ...homeEdges,
   ...sidgwickWall,
   ...coleridgeFurniture,
   ...vergeTrunks,
@@ -265,19 +313,52 @@ export const regionalFurniture = [
   ...fitzBoundary,
   ...regionalWalls,
   ...lichfieldFurniture,
+  ...nevilleTrunks,
   ...millVineryEdges,
   ...hobartEdges,
+  ...yardEdges,
   ...vineryEdges,
+  ...gwydirEdges,
+  ...cornerEdges,
+  ...gardenHostelEdges,
+  ...mitchamsEdges,
+  ...pythagorasYardEdges,
+  ...sturtonEdges,
+  ...brackynPorches,
+  ...corrieEdges,
+  ...matthewsVillaEdges,
+  ...wesleyEdges,
+  ...hawkingEdges,
+  ...matthewsCornerEdges,
+  ...matthewsPairEdges,
+  ...chapelEdges,
+  ...matthewsLodgeEdges,
 ]
 const solid = cells([...buildings, nevileGate, ...region.buildings, ...region.railReserves]),
-  furniture = cells([...regionalFurniture, ...closedSteps]),
-  thinWalls = cells([
+  furniture = withHomes([...regionalFurniture, ...closedSteps]),
+  thinWalls = withHomes([
     ...regionalWalls,
-    ...homeEdges,
     ...lichfieldFurniture,
+    ...nevilleTrunks,
     ...millVineryEdges,
     ...hobartEdges,
+    ...yardEdges,
     ...vineryEdges,
+    ...gwydirEdges,
+    ...cornerEdges,
+    ...gardenHostelEdges,
+    ...mitchamsEdges,
+    ...pythagorasYardEdges,
+    ...sturtonEdges,
+    ...brackynPorches,
+    ...corrieEdges,
+    ...matthewsVillaEdges,
+    ...wesleyEdges,
+    ...hawkingEdges,
+    ...matthewsCornerEdges,
+    ...matthewsPairEdges,
+    ...chapelEdges,
+    ...matthewsLodgeEdges,
   ]),
   water = cells(waterAreas),
   regionalDecks = cells(
