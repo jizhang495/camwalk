@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "1 Montague Road",
+      "address": "1 Montague Road, Cambridge",
+      "source": "https://www.openstreetmap.org/way/169445971",
+      "windows": "No photograph found shows this house. The 2019 survey has a front range of one and a half storeys with its gable to Montague Road, ridge 6.4 m, and a lower arm to the east at the back."
+    }
+  ],
+  "issues": [
+    "Brick, slate, windows, door, hood and chimney follow the neighbours and are an estimate. The age of the house is unknown.",
+    "The survey stands about 0.6 m east of the mapped outline. The model keeps the outline."
+  ],
+  "lastVerified": "2026-12-25"
+}
