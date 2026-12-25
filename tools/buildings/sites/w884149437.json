@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "1 to 15 St Matthew’s Gardens",
+      "address": "1 to 15 St Matthew's Gardens, Cambridge CB1",
+      "source": "https://www.geograph.org.uk/photo/5708613",
+      "windows": "South front, stack and gabled wing, 9 April 2007 and 16 March 2018: https://www.geograph.org.uk/photo/394222 https://www.geograph.org.uk/photo/5708613. East front with its canopy, and the wall with French windows beside the gable, April 2026: https://www.rightmove.co.uk/properties/174888791"
+    }
+  ],
+  "issues": [
+    "The flat numbers come from the gaps between the numbered houses and an Ordnance Survey extract. No sign shows them, so none is lettered.",
+    "The wing towards the loop road, two canopies in front of it and the stair wing in the yard stand outside the mapped outline. They are measured in the public height survey of 11 December 2019.",
+    "The two doors under the canopies of the gabled wing, the slit in its gable and all windows and doors in the yard are estimates. No photograph shows them.",
+    "Heights follow courses of brick in the pictures of April 2026 and the height survey. The building stands on the ground of the game. In reality the yard behind it lies about 2.5 m lower.",
+    "The canopy and the railings on the loop road stand closer to the wall than in the photograph, because the footway of the game is narrower."
+  ]
+}
