@@ -118,8 +118,8 @@ export const cars = (
     [-1, 198.3, 3],
     [-1, 180.8, 1],
     [-1, 171.4, 4],
-    [-1, 147.1, 0],
-    [-1, 138.5, 6],
+    [-1, 142.9, 0],
+    [-1, 134.2, 6],
   ] as [side: -1 | 1, s: number, paint: number][]
 ).map(([side, s, paint]) => {
   const out = side > 0 ? kerbAt(west, s) + onto.west : kerbAt(east, s) + onto.east
@@ -165,8 +165,12 @@ const square = ([x, z]: Vec2, half: number): [Vec2, Vec2, Vec2, Vec2] => [
 export default {
   bounds: [2017, 334, 2109, 550],
   ways: ['w3959590'],
-  // Crowns over the back gardens in the height survey. The kinds are not known.
+  // Crowns in the height survey: three before the semis on the east side, up to 4 m from their
+  // place to keep the drives open, then those over the west gardens. The kinds are not known.
   trees: [
+    [...on(20.8, -6.2).at, 9.5, 5.5],
+    [...on(30.6, -6.4).at, 9.5, 5.5],
+    [...on(60.6, -6.4).at, 10, 5.5],
     [2088.8, 277, 7.1, 4],
     [2074, 304.3, 7, 4.5],
     [2071.8, 323, 5.5, 3.6],

@@ -36,7 +36,7 @@ const black = '#1e2023',
   grey = '#5d7484'
 type Row = NonNullable<StreetStudy['homes']>[number]
 
-/** 67 to 103: red courses at the heads below and the sills above, and a cogged cornice. */
+/** 67 to 103: red courses over the lower heads and at the sills above, and a cogged cornice. */
 const banded = {
   type: 'bandedRow',
   edge: 0,
@@ -48,7 +48,7 @@ const banded = {
   gutter: '#26282a',
   cover: 'slate:#66686c',
   band: red,
-  bandAt: [2.46, 2.66, 3.24],
+  bandAt: [2.72, 2.9, 3.24],
   bandHigh: [0.075, 0.075, 0.15],
   bandOn: 'front',
   dentil: red,

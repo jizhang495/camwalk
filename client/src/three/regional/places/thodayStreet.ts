@@ -52,9 +52,12 @@ function drives() {
   const [x, z] = on(60, 0).at
   for (const p of homePlans.near({ west: x - 34, east: x + 34, north: z - 62, south: z + 62 })) {
     if (p.way.id !== way) continue
-    for (const [a, b] of p.garden?.gates ?? []) {
+    // The front of the garden, where the path of the home starts.
+    const front = p.garden?.path?.[0][1]
+    if (front === undefined) continue
+    for (const [a, b] of p.garden!.gates) {
       if (b - a < 1.9) continue
-      const [q, r] = [a, b].map((u) => station(toWorld(p.frame, [u, 6])))
+      const [q, r] = [a, b].map((u) => station(toWorld(p.frame, [u, front])))
       if (!q || !r) continue
       dropped[q.r > 0 ? 'west' : 'east'].push([Math.min(q.s, r.s), Math.max(q.s, r.s)])
     }
