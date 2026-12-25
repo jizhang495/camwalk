@@ -23,9 +23,9 @@ import type { StreetStudy } from '../streetStudies'
 // conservation area appraisal of 2010 calls that common.
 const white = 'render:#efede6',
   yellow = 'gault:#cda75f'
-const brown = 'gault:#a08f6c',
-  sooty = 'gault:#93825f',
-  clean = 'gault:#c2ac78'
+const brown = 'gault:#9d8f71',
+  sooty = 'gault:#8a7d63',
+  clean = 'gault:#bdab7f'
 const red = 'brick:#9a513d'
 const black = '#1e2023',
   navy = '#26384d',
@@ -122,6 +122,18 @@ const wing = (two: number, one: number, other = 0): Row['outrigger'] =>
 
 export default {
   tarmac: true,
+  // Poles and lamps on the west pavement, about every 45 and 35 m. Their places are estimates.
+  posts: [
+    [7, 1, 51.8, 'pole'],
+    [7, 1, 123.4, 'pole'],
+    [7, 1, 171.8, 'pole'],
+    [8, 1, 24, 'pole'],
+    [3, 1, 21.5, 'lamp'],
+    [7, 1, 23.8, 'lamp'],
+    [7, 1, 86, 'lamp'],
+    [7, 1, 152, 'lamp'],
+    [8, 1, 42, 'lamp'],
+  ],
   homes: [
     // 63 and 65, wider than the rest. 63 has its end wall on St Philip's Road.
     {
@@ -144,10 +156,11 @@ export default {
             paint: navy,
             scraper: false,
             walls: { left: { upper: [[0.72, 0.9, 1]] } },
+            footway: 5.25,
             outrigger: wing(2.7, 1),
           },
         ],
-        ['w430813498', 'L', { paint: green, lower: [[0.66, 1.3, 2]], stretch: [0, 0.41], outrigger: wing(2.7, 1) }],
+        ['w430813498', 'L', { paint: green, footway: 5.25, lower: [[0.66, 1.3, 2]], stretch: [0, 0.41], outrigger: wing(2.7, 1) }],
       ],
     },
     // 67 to 89.
@@ -181,7 +194,7 @@ export default {
       tall: [1.7, 1.6],
       lower: [[0.66, 1.25, 2]],
       upperWindows: [[0.62, 1.25, 2]],
-      wall: 'gault:#ab9a76',
+      wall: 'gault:#a69778',
       garden: 'wall',
       homes: [
         ['w430813546', 'L', { stack: 'both', paint: navy, outrigger: false }],
@@ -269,6 +282,7 @@ export default {
               3: {
                 eaves: 5.6,
                 ridge: 7.3,
+                door: 4.23,
                 wall: 'gault:#b8a47a',
                 sides: 'gault:#b8a47a',
                 cover: 'concrete:#584d4b',
@@ -427,9 +441,12 @@ export default {
         ['w430376275', 'R', { edge: 0, paint: pale, garden: 'hedge', drive: 'side' }],
       ],
     },
-    // 157 and 159. A low side part stands south of 157.
+    // 157 and 159. A low side part stands south of 157. The pairs of Ross Street mix gault
+    // and red bricks, so this one is red.
     {
       ...pair,
+      wall: 'brick:#8f5f4c',
+      stackWall: 'brick:#86594a',
       depth: 8.1,
       rear: 2.7,
       homes: [
