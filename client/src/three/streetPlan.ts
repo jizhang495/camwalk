@@ -22,6 +22,7 @@ import { stationEntrances, stationFurniture, stationPiers } from './stationAcces
 import { openGround } from './regional/estatePlan'
 import { fitzBoundary } from './regional/fitzBoundary'
 import { gardenHostelEdges } from './regional/gardenHostelPlan'
+import { cromwellEdges } from './regional/cromwellEdges'
 import { hobartEdges } from './regional/hobartEdges'
 import { matthewsCornerEdges } from './regional/matthewsCornerPlan'
 import { matthewsVillaEdges } from './regional/matthewsVillaPlan'
@@ -317,6 +318,7 @@ export const regionalFurniture = [
   ...nevilleTrunks,
   ...millVineryEdges,
   ...hobartEdges,
+  ...cromwellEdges,
   ...yardEdges,
   ...vineryEdges,
   ...gwydirEdges,
@@ -344,6 +346,7 @@ const solid = cells([...buildings, nevileGate, ...region.buildings, ...region.ra
     ...nevilleTrunks,
     ...millVineryEdges,
     ...hobartEdges,
+    ...cromwellEdges,
     ...yardEdges,
     ...vineryEdges,
     ...gwydirEdges,

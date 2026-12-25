@@ -7,10 +7,12 @@ import type { StreetStudy } from '../streetStudies'
 //
 // Measured in the Environment Agency 1 m height survey flown on 11 December 2019:
 // eaves, ridges, hips, the broad gables over two bays, box lofts, and the length and
-// height of the rooms behind. The survey lies 3 to 4 m east of the outlines, which
-// keep their place because the mapped road is shifted with them. Only the row 116 to
-// 126 is drawn about 4 m too far east. It keeps its outline too, in line with its
-// neighbours to the north, and has deeper front gardens.
+// height of the rooms behind. It also shows both kerbs and the front walls. The kerbs
+// lie within 0.7 m of the mapped road, and so does the front of 116 to 126. The
+// outlines from 48 to 114 stand 2.5 to 3.5 m too near the road, so `setBack` puts
+// those houses where the survey has them, behind gardens deep enough for a car. The
+// outlines from 36 to 46 are out by the same amount, but so are the garages behind
+// them, and they keep their place.
 //
 // Seen in photographs:
 // 60, 62, 64 and 66: https://www.rightmove.co.uk/properties/90063207 (2026)
@@ -28,7 +30,7 @@ const buff = 'gault:#b7a076',
   white = 'render:#f1efe9',
   cream = 'render:#ebe6d8',
   panel = 'render:#ece9e0',
-  tiles = 'plain:#75604f',
+  tiles = 'plain:#776148',
   stack = 'brick:#83533f'
 
 type Rooms = Exclude<NonNullable<HomeChange['outrigger']>, false | unknown[]>
@@ -89,9 +91,9 @@ const plainPair = {
 // Rows with the bays in pairs. Two doors side by side share one tiled lean-to.
 const row = {
   type: 'rowOfFour',
-  cover: 'plain:#6f5a49',
+  cover: 'plain:#6b5a43',
   crest: '#64503f',
-  hood: 'plain:#6b5a4c',
+  hood: 'plain:#75614a',
   stackWall: stack,
   stackBand: stack,
   stackHigh: 1.1,
@@ -106,9 +108,25 @@ const row = {
   screen: false,
 } satisfies Omit<HomeRow, 'homes'>
 /** Half of the gable over the two bays at the end of a row. */
-const gable: HomeChange = { gables: [{ shared: true, wide: 5.2, wall: white, timber: '#33302c' }] }
+const gable: HomeChange = { gables: [{ shared: true, wide: 5.2, top: 7.35, wall: white, timber: '#33302c' }] }
 
 export default {
+  footway: 1.9,
+  tarmac: true,
+  // Telegraph poles and slim grey lamps stand on the west side, as in 2012.
+  posts: [
+    [8, 1, 52, 'lamp'],
+    [9, 1, 6, 'pole'],
+    [9, 1, 24, 'lamp'],
+    [9, 1, 38, 'pole'],
+    [9, 1, 60, 'lamp'],
+  ],
+  // East side, between the drives.
+  parking: [
+    [8, 68.2, -1.93, 4],
+    [9, 10.4, -1.93, 1],
+    [9, 31.9, -1.93, 6],
+  ],
   homes: [
     // 38 and 36, at the corner of Sedgwick Street.
     {
@@ -132,10 +150,10 @@ export default {
       edge: 2,
       eaves: 5.4,
       ridge: 8.2,
-      depth: 8.4,
+      depth: 8.3,
       homes: [
-        ['w430376498', 'L', { outrigger: shed('right', 3.6), garden: 'wall', paint: '#33465a' }],
-        ['w132619138', 'R', { wall: white, outrigger: flat('left', 4), garden: 'hedge', paint: '#26282a' }],
+        ['w430376498', 'L', { garden: 'wall', paint: '#33465a' }],
+        ['w132619138', 'R', { wall: white, garden: 'hedge', paint: '#26282a' }],
       ],
     },
     // 46 and 44
@@ -193,7 +211,7 @@ export default {
       ridge: 8.2,
       setBack: 2.7,
       depth: 8.15,
-      gables: [{ shared: true, wide: 5.4, wall: white, timber: '#2f2d2a' }],
+      gables: [{ shared: true, wide: 5.4, top: 7.75, wall: white, timber: '#2f2d2a' }],
       homes: [
         [
           'w430376525',
@@ -286,7 +304,7 @@ export default {
       cover: 'plain:#8a6a52',
       gutter: '#3a3d42',
       porchPaint: '#2f4a63',
-      gables: [{ shared: true, wide: 5.2, wall: white, timber: '#2f4a63' }],
+      gables: [{ shared: true, wide: 5.2, top: 7.9, wall: white, timber: '#2f4a63' }],
       homes: [
         [
           'w430376557',
@@ -310,6 +328,7 @@ export default {
           {
             roof: ['hip', 'gable'],
             sides: 'gault:#c6b690',
+            walls: { right: { lower: [[0.7, 0.5, 1, 2.1, 0.9]], upper: [[0.64, 0.7, 1]] } },
             bay: { base: white },
             loft: ['box', 'lights'],
             add: [
@@ -371,6 +390,8 @@ export default {
             outrigger: shed('right', 3),
             garden: 'fence',
             paint: '#e8e6df',
+            drive: 'front',
+            paving: 'gravel',
           },
         ],
         [
@@ -382,12 +403,20 @@ export default {
             garden: 'open',
             drive: 'front',
             paint: '#7a2f2a',
+            paving: 'block',
           },
         ],
         [
           'w430755444',
           'L',
-          { outrigger: [flat('left', 2), flat('right', 5, 3)], garden: 'hedge', paint: '#26282a' },
+          {
+            outrigger: [flat('left', 2), flat('right', 5, 3)],
+            garden: 'hedge',
+            drive: 'front',
+            paving: 'block',
+            paint: '#26282a',
+            bay: { base: panel, apron: 'render:#e9e1c8' },
+          },
         ],
         [
           'w430755440',
@@ -398,9 +427,20 @@ export default {
             garden: 'open',
             drive: 'front',
             paint: '#e8e6df',
+            paving: 'concrete',
           },
         ],
-        ['w430755436', 'L', { ...gable, outrigger: shed('right', 5), garden: 'wall', paint: '#33465a' }],
+        [
+          'w430755436',
+          'L',
+          {
+            ...gable,
+            outrigger: shed('right', 5),
+            garden: 'wall',
+            paint: '#33465a',
+            bay: { base: terrace },
+          },
+        ],
         [
           'w132630637',
           'R',
@@ -424,7 +464,18 @@ export default {
       depth: 7.1,
       homes: [
         ['w430755489', 'L', { outrigger: shed('right', 4.8), garden: 'fence', paint: '#26282a' }],
-        ['w430755487', 'R', { outrigger: flat('left', 4.8), garden: 'hedge', paint: '#e8e6df' }],
+        [
+          'w430755487',
+          'R',
+          {
+            outrigger: flat('left', 4.8),
+            garden: 'hedge',
+            paint: '#e8e6df',
+            drive: 'front',
+            paving: 'gravel',
+            bay: { base: terrace },
+          },
+        ],
         [
           'w430755481',
           'L',
@@ -436,13 +487,40 @@ export default {
             paint: '#5b2f2c',
           },
         ],
-        ['w430755477', 'R', { outrigger: flat('both', 4.8), garden: 'wall', paint: '#3c5144' }],
+        [
+          'w430755477',
+          'R',
+          {
+            outrigger: flat('both', 4.8),
+            garden: 'wall',
+            paint: '#3c5144',
+            drive: 'front',
+            paving: 'block',
+            bay: { base: terrace },
+          },
+        ],
         [
           'w430755472',
           'L',
-          { outrigger: flat('both', 5, 3), garden: 'open', drive: 'front', paint: '#26282a' },
+          {
+            outrigger: flat('both', 5, 3),
+            garden: 'open',
+            drive: 'front',
+            paint: '#26282a',
+            paving: 'block',
+            bay: { base: terrace, apron: 'render:#e8e0c6' },
+          },
         ],
-        ['w430755467', 'R', { wall: white, outrigger: flat('both', 2.6), garden: 'picket', paint: '#e8e6df' }],
+        [
+          'w430755467',
+          'R',
+          {
+            wall: white,
+            outrigger: flat('both', 2.6),
+            garden: 'picket',
+            paint: '#e8e6df',
+          },
+        ],
         [
           'w430755462',
           'L',
@@ -457,7 +535,14 @@ export default {
         [
           'w132630636',
           'R',
-          { pipe: '#2b3f63', outrigger: flat('both', 2.5), garden: 'fence', paint: '#7a2f2a' },
+          {
+            pipe: '#2b3f63',
+            outrigger: flat('both', 2.5),
+            garden: 'fence',
+            paint: '#7a2f2a',
+            drive: 'front',
+            paving: 'concrete',
+          },
         ],
       ],
     },
@@ -479,9 +564,21 @@ export default {
             outrigger: [{ side: 'left', two: 3.4, one: 2, eaves: 5, ridge: 5.5 }, shed('right', 3)],
             garden: 'hedge',
             paint: '#26282a',
+            bay: { base: northern },
           },
         ],
-        ['w430755210', 'R', { ...gable, outrigger: flat('both', 2.7), garden: 'fence', paint: '#e8e6df' }],
+        [
+          'w430755210',
+          'R',
+          {
+            ...gable,
+            outrigger: flat('both', 2.7),
+            garden: 'fence',
+            paint: '#e8e6df',
+            drive: 'front',
+            paving: 'block',
+          },
+        ],
         [
           'w430755205',
           'L',
@@ -491,9 +588,21 @@ export default {
             garden: 'open',
             drive: 'front',
             paint: '#35506b',
+            paving: 'block',
           },
         ],
-        ['w430755199', 'R', { outrigger: flat('both', 4.2), garden: 'hedge', paint: '#26282a' }],
+        [
+          'w430755199',
+          'R',
+          {
+            outrigger: flat('both', 4.2),
+            garden: 'hedge',
+            paint: '#26282a',
+            drive: 'front',
+            paving: 'gravel',
+            bay: { base: northern, apron: 'render:#e4dfd2' },
+          },
+        ],
         [
           'w430755195',
           'L',
@@ -507,7 +616,14 @@ export default {
         [
           'w430755190',
           'R',
-          { bay: { base: northern }, outrigger: flat('both', 2.3), garden: 'hedge', paint: '#e8e6df' },
+          {
+            bay: { base: northern },
+            outrigger: flat('both', 2.3),
+            garden: 'hedge',
+            paint: '#e8e6df',
+            drive: 'front',
+            paving: 'block',
+          },
         ],
         [
           'w430755184',
@@ -517,9 +633,23 @@ export default {
             outrigger: [flat('left', 1.8, 3.2), flat('right', 3.4, 3.3)],
             garden: 'fence',
             paint: '#3c5144',
+            drive: 'front',
+            paving: 'concrete',
           },
         ],
-        ['w132630633', 'R', { ...gable, outrigger: flat('both', 2.6), garden: 'privet', paint: '#7a2f2a' }],
+        [
+          'w132630633',
+          'R',
+          {
+            ...gable,
+            outrigger: flat('both', 2.6),
+            garden: 'privet',
+            paint: '#7a2f2a',
+            drive: 'front',
+            paving: 'block',
+            bay: { base: northern },
+          },
+        ],
       ],
     },
     // 126 to 116. The row runs on into 128 and 130.
@@ -541,6 +671,7 @@ export default {
             garden: 'hedge',
             paving: 'block',
             paint: '#26282a',
+            bay: { base: orange },
           },
         ],
         [
@@ -584,8 +715,8 @@ export default {
             ...gable,
             loft: ['box'],
             outrigger: { side: 'both', one: 5.3, low: 3.9, lowRoof: 'flat' },
-            garden: 'open',
-            paving: 'gravel',
+            garden: 'hedge',
+            drive: 'none',
             paint: '#5b2f2c',
           },
         ],
@@ -606,7 +737,7 @@ export default {
     },
     // Garden buildings behind 46, 40 and 38.
     { type: 'shed', edge: 1, eaves: 2.3, ridge: 3.3, homes: [['w1387835790', 'C']] },
-    { type: 'garage', edge: 3, eaves: 2.4, ridge: 2.8, homes: [['w1387835810', 'C']] },
+    { type: 'garage', edge: 3, eaves: 2.6, ridge: 2.6, homes: [['w1387835810', 'C']] },
     { type: 'shed', edge: 0, eaves: 2.3, ridge: 2.8, homes: [['w1387835811', 'C']] },
   ],
 } satisfies StreetStudy
