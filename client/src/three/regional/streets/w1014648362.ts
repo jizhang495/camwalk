@@ -30,7 +30,7 @@ const white = 'render:#eceae3',
   buff = 'gault:#b5a582',
   yellow = 'gault:#c3b182',
   straw = 'gault:#cbbb92',
-  red = 'brick:#97523c'
+  red = 'brick:#8b5343'
 
 /** Rooms behind the left and the right half of a house: height of the walls and depth in metres. */
 type Room = [high: number, deep: number] | 0
