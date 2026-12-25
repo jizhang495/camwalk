@@ -103,7 +103,7 @@ export function pedestrian(world: World) {
       held = true
     ) {
       const dt = world.timestep
-      nearGround(world, p.x, p.z)
+      nearGround(world, p.x, p.z, true)
       if (
         jump &&
         (grounded || descending) &&

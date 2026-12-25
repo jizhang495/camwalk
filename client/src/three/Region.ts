@@ -27,6 +27,7 @@ import { expandDeckBounds, regionalDeck } from './regional/bridgeDecks'
 import { railFenceJoins } from './regional/railBoundary'
 import { perimeter, paintPerimeter } from './Perimeter'
 import { parkMouth } from './regional/parkStreet'
+import { homePlans } from './regional/homePlan'
 import { footWidth } from './regional/roadSection'
 import { packsFor, painters } from './regional/placePainters'
 import { placeHomes, places, placeTrees, placeWays } from './regional/places'
@@ -487,6 +488,8 @@ function chunks() {
         yield
       }
       const nearby = nearbyRoads(key)
+      // The first home of a street needs those beside it. Plan them all before the first is drawn.
+      yield* homePlans.prepare(c.buildings)
       for (const b of c.buildings) {
         const level = foundationLevel(b)
         // One long terrace would hold up several frames.

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import path from 'node:path'
-import { test } from 'node:test'
+import { after, test } from 'node:test'
 import * as T from 'three'
 import { createServer } from 'vite'
 import type { Marker } from '../../client/src/geo'
@@ -8,8 +8,12 @@ import { region } from '../../client/src/geo/region'
 import { build, Kit } from '../../client/src/three/kit'
 import { placeHomes, places, placeTrees, placeWays } from '../../client/src/three/regional/places'
 
-// Load the district code as the game does. Vite supplies the file lists.
-async function game(t: { after(done: () => Promise<void>): void }) {
+// Load the district code as the game does. Vite supplies the file lists. Reading
+// the whole client takes a while, so two tests share it.
+let loaded: ReturnType<typeof load> | undefined
+const game = () => (loaded ??= load())
+after(async () => (await loaded)?.close())
+async function load() {
   const server = await createServer({
     configFile: false,
     root: path.join(import.meta.dirname, '../../client'),
@@ -18,18 +22,20 @@ async function game(t: { after(done: () => Promise<void>): void }) {
     optimizeDeps: { noDiscovery: true },
     server: { middlewareMode: true, hmr: false, ws: false, watch: null },
   })
-  t.after(() => server.close())
-  const load = <M>(file: string) => server.ssrLoadModule('/src/three/' + file) as Promise<M>
+  const read = <M>(file: string) => server.ssrLoadModule('/src/three/' + file) as Promise<M>
   const painting =
-    await load<typeof import('../../client/src/three/regional/placePainters')>('regional/placePainters.ts')
+    await read<typeof import('../../client/src/three/regional/placePainters')>('regional/placePainters.ts')
   await Promise.all(painting.placePacks.map((pack) => pack.load()))
-  return { ...painting, ...(await load<typeof import('../../client/src/three/Region')>('Region.ts')) }
+  const drawing = await read<typeof import('../../client/src/three/Region')>('Region.ts')
+  return { ...painting, ...drawing, close: () => server.close() }
 }
 
 test('Tiles draw every ground, street, home and tree of a place', async (t) => {
-  const { painters, regionalDistricts, outerWood } = await game(t)
+  const { painters, regionalDistricts, outerWood } = await game()
   const drawn = new Set<string>()
-  for (const [name, place] of painters)
+  const real = [...painters]
+  t.after(() => real.forEach(([name, place]) => painters.set(name, place)))
+  for (const [name, place] of real)
     painters.set(name, {
       id: name,
       paint: place.paint && (() => void drawn.add(name)),
@@ -43,7 +49,7 @@ test('Tiles draw every ground, street, home and tree of a place', async (t) => {
     ...region.roads.filter((f) => ways.includes(f.id)).map((f) => f.points[0]),
   ])
   for (const district of regionalDistricts)
-    if (spots.some(([x, z]) => district.near(x, z, 200))) district.paint(new Kit())
+    if (spots.some(([x, z]) => district.near(x, z, 1))) district.paint(new Kit())
   const missing = [
     ...[...places].filter(([, { bounds }]) => bounds).map(([name]) => name),
     // The ground of a place can cover a way in one piece.
@@ -95,8 +101,8 @@ test('The bounds of a place fit its painted ground', async (t) => {
 
 // Two finishes at one height flicker, e.g. the square w164348387 and the paths
 // across it.
-test('The outline of a square lies apart from the paths that cross it', async (t) => {
-  const { regionalDistricts } = await game(t)
+test('The outline of a square lies apart from the paths that cross it', async () => {
+  const { regionalDistricts } = await game()
   const levels = new Map<number, Set<string>>()
   class Survey extends Kit {
     override tri(...[a, b, c, finish]: Parameters<Kit['tri']>) {

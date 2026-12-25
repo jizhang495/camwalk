@@ -84,8 +84,9 @@ test('People walk into every passage and parking bay, and out behind it', () => 
     if (!way) continue
     count++
     assert.ok(openHomes.has(p.site), p.id)
+    // Clear of the front, but short of a car which stands partly on the pavement.
     const [from, to]: Vec2[] = [
-      [way.u, -1],
+      [way.u, -0.65],
       [way.u, way.through ? way.deep + 1 : way.deep - 0.6],
     ].map((q) => toWorld(p.frame, q as Vec2))
     const long = distance(from, to)
@@ -109,11 +110,14 @@ test('The ground in front of a home which stands back is open up to its wall', (
   for (const p of open.filter((p) => p.options.setBack && p.id === p.site.id)) {
     // The mapped outline begins this far in front of the wall.
     const back = p.options.setBack! + 0.4
-    // Walk up to the plain wall beside a bay, a forward part of the house or a garden wall.
+    // Walk up to the plain wall beside a bay, a bed or a forward part of the house.
     const [x, z] = toWorld(p.frame, [p.wide / 2, 0])
     const box = { west: x - p.wide, east: x + p.wide, north: z - p.wide, south: z + p.wide }
-    const forward = homePieces(box).filter(({ id }) => id !== p.id + '-main')
-    const u = [0.5, 0.25, 0.75]
+    const forward = homePieces(box).filter(({ id }) =>
+      new RegExp(`^${p.id}-(bay|wing|main-|beds|bins)`).test(id)
+    )
+    // The last two are the ways to a door at either end, beside a bed as wide as the rest.
+    const u = [0.5, 0.25, 0.75, 0.13, 0.87]
       .map((t) => t * p.wide)
       .find((at) =>
         forward.every((part) =>
@@ -122,11 +126,29 @@ test('The ground in front of a home which stands back is open up to its wall', (
           )
         )
       )
-    // Garages, wings and garden walls can stand before the whole front.
-    if (u === undefined) continue
-    count++
-    const walked = stroll(toWorld(p.frame, [u, -back]), toWorld(p.frame, [u, 1]))
-    assert.ok(Math.abs(walked - back + radius) < 0.2, `${p.id} ${walked}`)
+    if (u === undefined) {
+      // A porch and a bed take up the whole front. Walk up to the porch, which holds the door.
+      const porch = homePieces(box)
+        .filter(({ id }) => id.startsWith(p.id + '-wing-'))
+        .map(({ points }) => points.map((q) => toLocal(p.frame, q)))
+        .find((ring) => ring.some(([a]) => a < p.door) && ring.some(([a]) => a > p.door))
+      assert.ok(porch, p.id + ' is closed along its whole front')
+      const front = Math.min(...porch.map(([, v]) => v))
+      assert.ok(front < 0, p.id)
+      const walked = stroll(toWorld(p.frame, [p.door, front - 1.2]), toWorld(p.frame, [p.door, 1]))
+      assert.ok(Math.abs(walked - 1.2 + radius) < 0.2, `${p.id} ${walked}`)
+      continue
+    }
+    // Start behind the wall or hedge of a front garden, if there is one.
+    const edge = homePieces(box).filter(({ id }) =>
+      new RegExp(`^${p.id}-(wall|hedge|privet|rail|fence)-`).test(id)
+    )
+    const start = [back, back - 0.3, back - 0.6, back - 0.9].find((v) =>
+      edge.every((part) => !occupies(...toWorld(p.frame, [u, -v]), part, radius + 0.05))
+    )
+    assert.ok(start !== undefined && start > Math.min(back, 0.7) - 0.01, p.id + ' has a closed front garden')
+    const walked = stroll(toWorld(p.frame, [u, -start]), toWorld(p.frame, [u, 1]))
+    assert.ok(Math.abs(walked - start + radius) < 0.2, `${p.id} ${walked}`)
   }
   assert.ok(count > 0)
 })
