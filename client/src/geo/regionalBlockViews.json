@@ -199,6 +199,7 @@
   {"id":"w133762433","name":"Whewell House","pos":[-779,-376],"view":[-768.2,-362],"pitch":0.1305,"aliases":[],"connected":true,"partOf":"w133762415"},
   {"id":"w133762435","name":"Inscription for the First Eastern General Hospital","pos":[-590.4,-112.2],"view":[-582.2,-111.6],"pitch":-0.0704,"aliases":[],"connected":true,"partOf":"w133762432"},
   {"id":"w133762446","name":"Silbury House","pos":[-779,-340.5],"view":[-770,-326],"pitch":0.1351,"aliases":[],"connected":true,"partOf":"w133762415"},
+  {"id":"w133765513","name":"Faculty of Music garden store","pos":[-717,231],"view":[-710.6,229.2],"pitch":-0.0421,"aliases":[],"connected":true,"partOf":"w112682562"},
   {"id":"w133765514","name":"Faculty of Music plant store","pos":[-722,222.5],"view":[-714.8,223.4],"pitch":-0.011,"aliases":[],"connected":true,"partOf":"w112682562"},
   {"id":"w133964144","name":"The Earl of Beaconsfield","pos":[1674,634],"view":[1690,618],"pitch":0.124,"aliases":["Earl of Beaconsfield","133 Mill Road"],"connected":true},
   {"id":"w134013026","name":"Davison House","pos":[2425.6,672.4],"view":[2433.5,667.6],"pitch":0.184,"aliases":["Brookfields Hospital"],"connected":true},

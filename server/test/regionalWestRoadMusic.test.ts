@@ -5,6 +5,7 @@ import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import house from '../../client/src/three/blocks/w112685873'
 import hallModel from '../../client/src/three/blocks/w112682562'
+import small from '../../client/src/three/blocks/w133765513'
 import store from '../../client/src/three/blocks/w133765514'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
 import { Kit } from '../../client/src/three/kit'
@@ -86,11 +87,12 @@ function inside(x: number, z: number, ring: Vec2[], margin: number) {
   return hit && near > margin
 }
 
-test('The concert hall, its store and 17 West Road have closed roofs over their whole plan', () => {
+test('The concert hall, its stores and 17 West Road have closed roofs over their whole plan', () => {
   for (const [model, limit] of [
     [hallModel, 60_000],
     [house, 25_000],
     [store, 1_500],
+    [small, 500],
   ] as const) {
     const { faces, count } = capture(model),
       ring = site(model.id).points
