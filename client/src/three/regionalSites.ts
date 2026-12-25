@@ -1,6 +1,10 @@
 import type { Vec2 } from '../geo'
 import type { Kit } from './kit'
-import { ivory, pale, iron } from './blocks/regionalDetails'
+import { iron } from './blocks/regionalDetails'
+
+// The stone of New Court beside it, as in regional/newCourtStone.ts.
+const pale = 'stone:#f0eef0',
+  ivory = 'stone:#fffaf6'
 
 // Enclosed Gothic crossing at St John's, viewed from Wren Bridge. The
 // gallery and its roof share a rigid datum across both pieces of the path.
