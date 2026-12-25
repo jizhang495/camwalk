@@ -1,4 +1,5 @@
 import type { Vec2 } from '../../../geo'
+import { region } from '../../../geo/region'
 import { rigid, terrain, type Kit } from '../../kit'
 import { foliage, leafyShrub } from '../../plants'
 import { length } from '../../streetPlan'
@@ -9,6 +10,7 @@ import { collegeDatum } from '../jesusWork'
 import type { Place } from '../placePainters'
 import { pave } from '../placeParts'
 import { lightBicycle } from '../stEdmundsCycles'
+import { stripe } from '../yardParts'
 import { bicycles, chains, conifers, lamps, libraryBed, libraryBedAt, roundBench } from './plans/jesusCollege'
 
 // Paths, planting and furniture around Chapel Court, Jesus College.
@@ -214,6 +216,13 @@ export default {
   *paint(k) {
     // The boundary wall and the drive gate on Jesus Lane.
     courtWalls(k)
+    // White dashes along the parking bays below the wall.
+    stripe(k, region.roads.find(({ id }) => id === 'w53142667')!.points, [43.2, 84.5], -0.96, {
+      wide: 0.08,
+      dash: 1,
+      gap: 1.05,
+      y: 0.001,
+    })
     yield
     yield* margins(k)
     yield* baskets(k)
