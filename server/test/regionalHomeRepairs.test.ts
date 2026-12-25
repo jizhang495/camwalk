@@ -9,6 +9,7 @@ import { coat, flat } from '../../client/src/three/regional/homeFinish'
 import { paintBay, paintPorch, paintWall } from '../../client/src/three/regional/homeFronts'
 import { frontBays, planHomes, toLocal, toWorld, type HomePlan } from '../../client/src/three/regional/homePlan'
 import { terraceBay } from '../../client/src/three/regional/homeTerrace'
+import { outriggerParts } from '../../client/src/three/regional/homeTerracePlan'
 import { homeTypes, type HomeChange, type HomeType } from '../../client/src/three/regional/homeTypes'
 import { bayHeads, openings, paintHome } from '../../client/src/three/regional/suburbanHome'
 import { Faces, inside } from './homeChecks'
@@ -139,6 +140,19 @@ test('A terrace bay has its battlements and roundels', () => {
   assert.ok(homeTypes.stoneBayRow.thrift && plain.painted)
   assert.ok(count({ storeys: 1, top: 'battlement' }).count > plain.count + 60)
   assert.ok(count({ storeys: 1, top: 'parapet', roundels: true }).count > plain.count + 60)
+})
+
+test('Rooms behind a house stand beside party walls which run a few degrees askew', () => {
+  const rooms = (lean: number, clear = 0.05) =>
+    outriggerParts(
+      { options: { outrigger: { two: 3.4, side: 'left' } }, wide: 4.6, side: 1, eaves: 5.2, ridge: 7.4 },
+      () => 8,
+      [{ a: [0, 7], b: [lean, 13], clear }]
+    )
+  for (const lean of [0, 0.2, 0.4]) assert.deepEqual(rooms(lean)[0].at.slice(2), [8, 11.4], String(lean))
+  assert.equal(rooms(2.5).length, 0)
+  // A way behind the house keeps its room.
+  assert.equal(rooms(0.2, 1).length, 0)
 })
 
 test('Walls and hedges leave the paths of the homes next door open', () => {

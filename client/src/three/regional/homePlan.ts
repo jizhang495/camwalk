@@ -110,6 +110,8 @@ export type HomePlan = {
   /** Only ever seen from a distance. */
   far: boolean
   garden?: Garden
+  /** Rooms named in `add` stand where its outrigger would be. */
+  replaced?: true
 }
 
 export const toWorld = ({ x, z, dx, dz }: Frame, [u, v]: Vec2): Vec2 => [
@@ -802,6 +804,7 @@ function outriggers(plans: Draft[], walls: Grid, ways: Grid) {
     // An outline which has its own rear part needs no more, unless the data asks for it.
     const end = Math.max(p.depth, ...p.main.ring.map((q) => q[1]))
     const own = p.wings.some((w) => w.place === 'rear')
+    if (own && outrigger && p.options.add?.some(({ at }) => at[2] > p.depth - 1)) p.replaced = true
     if (own && !yard) continue
     const rooms = outrigger && !own ? outriggerDepth(p.options) + 1 : 0
     const deep = Math.max(rooms, yard ? yard.deep + 1 : 0)
