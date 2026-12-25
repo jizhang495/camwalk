@@ -9,10 +9,12 @@ import { cityCollision } from '../../client/src/three/CitySurface'
 import { foundationLevel } from '../../client/src/three/foundations'
 import { halfHeight, pedestrian, radius } from '../../client/src/three/motor'
 import { estate, headroom, openGround } from '../../client/src/three/regional/estatePlan'
+import { homePlans } from '../../client/src/three/regional/homePlan'
+import { nevilleTrees } from '../../client/src/three/regional/nevilleGrounds'
 import { nearest, streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 
-// The stairs of the flats on Lichfield Road are open to both sides. A person
+// The stairs of the flats on Lichfield Road and Neville Road are open to both sides. A person
 // walks in beside the flight, past the store and out below the bridge.
 let world: R.World, body: R.RigidBody, capsule: R.Collider, motor: ReturnType<typeof pedestrian>
 before(async () => {
@@ -54,7 +56,6 @@ function stroll(line: Vec2[], about: string) {
 }
 
 test('People walk through every stair passage of the estate in both directions', () => {
-  assert.equal(blocks.length, 19)
   assert.deepEqual(blocks.map((b) => b.id).sort(), Object.keys(estate).sort())
   for (const { id, walks } of blocks) {
     const [line] = walks
@@ -105,6 +106,30 @@ test('The mapped paths run below the bridges', () => {
   }
 })
 
+test('The paths among the flats on Neville Road stay open from end to end', () => {
+  for (const way of ['w171774820', 'w171774826', 'w171774827']) {
+    const { points } = region.roads.find((f) => f.id === way)!
+    // The last one is drawn along the very wall of 39–49, so only its route is tested.
+    if (way !== 'w171774827') for (const line of [points, points.slice().reverse()]) stroll(line, way)
+    for (const [i, to] of points.entries()) {
+      if (!i) continue
+      for (const [a, b] of [
+        [points[i - 1], to],
+        [to, points[i - 1]],
+      ]) {
+        const route = walkingRoute(a, b)
+        assert.ok(route.length > 1 && lengths(route) < 1.15 * distance(a, b) + 2, `${way} ${i}`)
+      }
+    }
+  }
+  for (const { at, block } of nevilleTrees) {
+    assert.ok(!streetClear(...at), block + ' has a tree without a trunk')
+    for (const f of region.roads)
+      for (const [i, p] of f.points.entries())
+        if (i) assert.ok(nearest(...at, f.points[i - 1], p) > 1.2 ** 2, `${block} ${at} stands on ${f.id}`)
+  }
+})
+
 test('The storey above stops a jump, and the walls beside a passage stay solid', () => {
   for (const { id, site, walks, solid } of blocks) {
     const p = stroll(walks[0].slice(0, 3), id)
@@ -136,6 +161,8 @@ test('The storey above stops a jump, and the walls beside a passage stay solid',
 test('Every other building near the estate is as solid as its outline', () => {
   let count = 0
   for (const b of region.buildings) {
+    // The front of a home which stands back is open ground. See regionalHomeWalks.
+    if (homePlans.get(b.id)?.some((home) => home.options.setBack)) continue
     if (b.id in estate || !blocks.some(({ site }) => distance(b.points[0], site.points[0]) < 90)) continue
     count++
     for (const [i, p] of b.points.entries()) {
