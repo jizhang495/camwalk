@@ -36,7 +36,7 @@ const white = 'render:#eceae2',
   yellow = 'gault:#b3966a',
   red = 'brick:#a0563f',
   sandstone = 'render:#bda985',
-  brick = 'brick:#a06c55',
+  brick = 'brick:#94604c',
   buff = 'gault:#a99a78'
 
 const row = {
@@ -217,7 +217,7 @@ export default {
       cogged: 'eaves',
       outrigger: { two: 3, one: 1.8, wide: 3.1, roof: 'shed', eaves: 4.9, ridge: 6.15 },
       homes: [
-        ['w430813384', 'R', { ...three, paint: '#33475f', stretch: [0.48, 0] }],
+        ['w430813384', 'R', { ...three, paint: '#33475f', stretch: [0.48, 0], stack: 'none' }],
         ['w430813377', 'L', { edge: 2, ...three, wall: dark, paint: '#7a2f2b' }],
         ['w430813371', 'R', { edge: 2, wall: clean, paint: '#1f2f45' }],
         ['w430813366', 'L', { edge: 2, paint: '#e2e1db' }],
@@ -227,11 +227,12 @@ export default {
           'L',
           {
             ...three,
+            stack: 'none',
             paint: '#232528',
             outrigger: { two: 3.4, one: 2, wide: 3.3, roof: 'shed', eaves: 4.9, ridge: 6.15 },
           },
         ],
-        ['w430813358', 'R', { wall: dark, paint: '#4b6b57' }],
+        ['w430813358', 'R', { stack: 'none', wall: dark, paint: '#4b6b57' }],
         [
           'w430813354',
           'L',
@@ -284,6 +285,7 @@ export default {
             wall: clean,
             paint: '#8a2f2a',
             stretch: [0, 0.52],
+            stack: 'none',
             outrigger: { two: 3.6, one: 1.2, wide: 3.1, roof: 'shed', eaves: 4.9, ridge: 6.15 },
           },
         ],
@@ -306,7 +308,7 @@ export default {
       garden: 'wall',
       outrigger: { two: 4.3, wide: 3.1, roof: 'shed', eaves: 5.45, ridge: 6.9 },
       homes: [
-        ['w430813459', 'R', { paint: '#26384d' }],
+        ['w430813459', 'R', { stack: 'none', paint: '#26384d' }],
         ['w430813457', 'L', { wall: clean, lintel: yellow, arch: 'gauged', paint: '#232528' }],
         ['w430813452', 'R', { edge: 2, wall: dark, paint: '#e2e1db' }],
         ['w430813448', 'L', { loft: ['box'], paint: '#2f4a3f' }],
@@ -609,6 +611,7 @@ export default {
       type: 'bandedRow',
       edge: 0,
       depth: 7.7,
+      rear: false,
       eaves: 5.8,
       ridge: 7.5,
       wall: 'gault:#aa9a72',
