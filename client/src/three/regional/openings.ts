@@ -18,6 +18,7 @@ import { linnettCeilings, sturtonRings } from './sturtonHallsPlan'
 import { doors, toMap, type UV } from './rayDolbyDecks'
 import { criminology, criminologyRing, teachingCeilings } from './teachingPlan'
 import { cafeRing, greenhalghRing } from './wesleyRangesPlan'
+import { unionId, unionRing } from './unionPlan'
 
 // The map draws one outline for all storeys. These buildings stand open below
 // or beside an upper floor, so walkers need the outline of the lower walls.
@@ -78,6 +79,8 @@ for (const [id, walls] of catharineRings) openRings.set(id, walls)
 // The door of Hawkes House lies at the end of an open passage inside its outline.
 const [, , , , north, south] = points('w172791751')
 if (north && south) openRings.set('w172791751', hawkesRing(north, south))
+// The entrance gables of the Cambridge Union stand side by side, with steps and beds before them.
+openRings.set(unionId, unionRing)
 
 /** Upper storeys and door canopies above open ground, as ceilings for the camera. */
 export const overhead: { roof: Vec2[]; low: number; high: number }[] =
