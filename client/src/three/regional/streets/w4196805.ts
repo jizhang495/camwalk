@@ -65,7 +65,10 @@ const side = (left: number, front: number, back: number, high: number): Piece =>
     eaves: high,
     walls: { front: { lower: [[0.5, 1.1, 2]] }, left: {}, right: {}, rear: { door: 0.5 } },
   })
-/** Boarded shed in the back garden with its door towards the house. */
+/**
+ * Boarded shed in the back garden with its door towards the house. Heights count from the floor
+ * of the house. Where the garden rises behind it, add the rise.
+ */
 const shed = (
   left: number,
   right: number,
@@ -149,7 +152,7 @@ export default {
             footway: 6.4,
             drive: 'none',
             walls: flank.left,
-            add: [side(-2.3, 0.9, 8.2, 2.9), shed(1.1, 5.1, 19, 22.4)],
+            add: [side(-2.3, 0.9, 8.2, 2.9), shed(1.1, 5.1, 19, 22.4, 2.75)],
           },
         ],
         [
@@ -177,7 +180,7 @@ export default {
             drive: 'front',
             fences: [hedge(0.3, 5.5, 1.3)],
             yard: back(24),
-            add: [shed(0.8, 4.8, 26, 30.8, 2.5, '#6d5f50')],
+            add: [shed(0.8, 4.8, 26, 30.8, 3.25, '#6d5f50')],
           },
         ],
         ['w430376637', 'L', { garden: 'open', drive: 'front', add: [room(0.1, 3.9, 8.2, 10.4, [2.5, 3.2])] }],
@@ -213,7 +216,7 @@ export default {
             drive: 'front',
             walls: flank.right,
             fences: [hedge(0.36, 8.6, 2.5), ['hedge', [0.8, -8.3], [2.1, -8.3], 2.5]],
-            add: [shed(0.2, 2.5, 12, 15.8, 2.2)],
+            add: [shed(0.2, 2.5, 12, 15.8, 2.6)],
           },
         ],
       ],

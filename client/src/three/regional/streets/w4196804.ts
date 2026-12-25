@@ -58,7 +58,10 @@ const room = (left: number, right: number, front: number, back: number, wing: Wi
   at: [left, right, front, back],
   wing,
 })
-/** Boarded shed in the back garden with its door towards the house. No eaves hang below 1.5 m. */
+/**
+ * Boarded shed in the back garden with its door towards the house. No eaves hang below 1.5 m.
+ * Heights count from the floor of the house. Where the garden rises behind it, add the rise.
+ */
 const shed = (
   left: number,
   right: number,
@@ -195,7 +198,7 @@ export default {
                 walls: flank.left,
                 fences: [hedge(5.5, 5.8, 1), ['hedge', [-0.95, 7.6], [-0.95, 14], 1.9]],
               },
-              1: { garden: 'hedge', drive: 'none', add: [shed(0.1, 1.6, 15.6, 18, 2.3)] },
+              1: { garden: 'hedge', drive: 'none', add: [shed(0.1, 1.6, 15.6, 18, 2.75)] },
               2: { garden: 'fence', drive: 'front', fences: [hedge(5.4, 5.8, 1.1)] },
               3: { garden: 'open', drive: 'front', add: [room(0.4, 4.2, 8.2, 11.5, [2.5, 3.3, 'lean'])] },
               4: { garden: 'picket', drive: 'front', divider: 'hedge' },
@@ -405,8 +408,8 @@ export default {
                 loft: ['box'],
                 add: [room(0.2, 5.3, 8.2, 10.4, [2.2, 3.2, 'lean'])],
               },
-              5: { garden: 'hedge', drive: 'none', add: [shed(2.5, 5.2, 19.2, 22, 2)] },
-              6: { garden: 'open', drive: 'front', paint: '#2a2e35', add: [shed(1.2, 3, 19.4, 22.4, 1.9)] },
+              5: { garden: 'hedge', drive: 'none', add: [shed(2.5, 5.2, 19.2, 22, 2.65)] },
+              6: { garden: 'open', drive: 'front', paint: '#2a2e35', add: [shed(1.2, 3, 19.4, 22.4, 2.65)] },
               7: {
                 garden: 'hedge',
                 drive: 'none',
