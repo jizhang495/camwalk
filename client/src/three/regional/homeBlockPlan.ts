@@ -1163,10 +1163,10 @@ export function planBlock([id, type, changes]: BlockRow, street: Feature[]): Blo
   return plan
 }
 
-/** Posts of canopies, balconies and decks, in U and V. */
+/** Posts of balconies, decks and open parking, in U and V. */
 export function postsOf({ volumes, options }: BlockPlan): Vec2[] {
   const posts: Vec2[] = []
-  for (const { walls, foot, options: own } of volumes) {
+  for (const { walls, foot } of volumes) {
     if (foot !== undefined) continue
     for (const wall of walls) {
       const decks = wall.openings.filter((o) => o.letter === 'A' && o.floor === 1)
@@ -1181,9 +1181,6 @@ export function postsOf({ volumes, options }: BlockPlan): Vec2[] {
       if (stands)
         for (const o of wall.openings.filter((o) => o.letter === 'B' && o.floor === 1))
           for (const s of [-1, 1]) posts.push(beside(wall, o.x + s * (balconyWide(o) / 2 - 0.06), out - 0.06))
-      if (own.canopy === 'gable')
-        for (const o of wall.openings.filter((o) => o.letter === 'D' && !o.floor))
-          for (const s of [-1, 1]) posts.push(beside(wall, o.x + s * 1.05, 1.1))
     }
   }
   return posts

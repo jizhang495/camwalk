@@ -215,7 +215,7 @@ function door(k: Kit, o: Opening, h: Hole, plan: BlockPlan, colour: string, fram
     k.box(d1 - 0.05, low + 1.05, z + 0.08, 0.03, 0.42, 0.04, '#b9bcbd')
   }
 }
-/** Cover over a shared door, on posts if it has a small roof of its own. */
+/** Cover over a shared door, on brackets if it has a small roof of its own. */
 function canopy(k: Kit, x: number, y: number, plan: BlockPlan, small: boolean) {
   const {
     canopy: kind = 'slab',
@@ -230,9 +230,30 @@ function canopy(k: Kit, x: number, y: number, plan: BlockPlan, small: boolean) {
     k.box(x, y + 0.07, out / 2, w, 0.14, out, slab)
     return
   }
+  if (kind === 'hood') {
+    const [half, out, rise] = [1.05, 0.95, 0.5]
+    const at = (u: number, v: number, z: number): Point => [x + u * half, y + v, z]
+    const lead = coat('zinc:' + (slab.startsWith('#') ? slab : '#6b7074'))
+    const [l, r, a, b] = [at(-1, 0.02, out), at(1, 0.02, out), at(-0.55, rise, 0), at(0.55, rise, 0)]
+    for (const points of [
+      [l, r, b, a],
+      [at(-1, 0.02, 0), l, a],
+      [r, at(1, 0.02, 0), b],
+    ])
+      face(
+        k,
+        points,
+        lead,
+        points.map((p): Vec2 => [p[0] + p[2], p[1]])
+      )
+    k.box(x, y - 0.02, out / 2, 2 * half, 0.09, out, trim)
+    for (const s of [-1, 1]) k.box(x + s * (half - 0.14), y - 0.3, 0.16, 0.08, 0.5, 0.32, trim)
+    return
+  }
   const [half, out, rise] = [1.2, 1.25, 0.75]
   for (const s of [-1, 1]) {
     k.box(x + s * 1.05, y - 0.04, out / 2, 0.12, 0.16, out, trim)
+    k.box(x + s * 1.05, y - 0.34, 0.2, 0.09, 0.55, 0.4, trim)
     const [a, b]: Point[] = [
       [x + s * (half + 0.08), y - 0.02, 0],
       [x + s * (half + 0.08), y - 0.02, out + 0.1],
@@ -536,9 +557,44 @@ function distant(
     k.box(o.x, o.level + 0.4, (balcony?.[0] ?? 1.35) / 2, balconyWide(o), 1.1, balcony?.[0] ?? 1.35, slab)
 }
 
+/** Fill the corners above a flat curve, with a course of brick round it. */
+function arch(k: Kit, l: number, r: number, top: number, wall: Coat, ring: Coat) {
+  const w = r - l,
+    rise = Math.min(0.55, w * 0.15)
+  const radius = (w * w) / 4 / (2 * rise) + rise / 2
+  const n = Math.max(6, Math.round(w / 0.55))
+  // On the curve, or as far outside it.
+  const at = (i: number, out: number, z: number): Point => {
+    const [u, v] = [(i / n - 0.5) * w, Math.sqrt(radius * radius - ((i / n - 0.5) * w) ** 2)]
+    const far = 1 + out / radius
+    return [(l + r) / 2 + u * far, top - radius + v * far, z]
+  }
+  for (let i = 0; i < n; i++) {
+    const [a, b] = [at(i, 0, 0), at(i + 1, 0, 0)]
+    const up = (p: Point): Point => [p[0], top + 0.01, p[2]]
+    const flat = (p: Point): Vec2 => [p[0], p[1]]
+    face(k, [a, b, up(b), up(a)], wall, [a, b, up(b), up(a)].map(flat))
+    const [c, d] = [at(i, 0, -0.34), at(i + 1, 0, -0.34)]
+    quad(k, d, c, up(c), up(d), shaded(wall, 0.6).tint)
+    quad(k, c, d, b, a, ring.tint)
+    const [p, q, e, f] = [at(i, 0, 0.012), at(i + 1, 0, 0.012), at(i + 1, 0.23, 0.012), at(i, 0.23, 0.012)]
+    const long = w / n
+    // Bricks on end.
+    face(k, [p, q, e, f], ring, [
+      [0, i * long],
+      [0, (i + 1) * long],
+      [0.23, (i + 1) * long],
+      [0.23, i * long],
+    ])
+  }
+}
 /** Room below the first floor: walls, ceiling and posts. */
-function parking(k: Kit, wall: Wall, h: Hole, o: Opening, paint: Coat, foot: number) {
+function parking(k: Kit, wall: Wall, h: Hole, o: Opening, paint: Coat, foot: number, ring?: Coat) {
   const [l, r, z] = [h.x - h.w / 2, h.x + h.w / 2, -h.deep]
+  const spans = o.letter === 'U' ? o.lights : 1
+  if (ring)
+    for (let i = 0; i < spans; i++)
+      arch(k, l + (i * h.w) / spans, l + ((i + 1) * h.w) / spans, h.top, paint, ring)
   reveals(k, { ...h, deep: Math.min(h.deep, 12) }, shaded(paint, 0.85))
   if (o.letter === 'U') {
     panel(k, l, r, foot, h.top, z, shaded(paint, 0.5), h.x)
@@ -632,8 +688,11 @@ function paintVolume(k: Kit, plan: BlockPlan, volume: Volume) {
             far
           )
         else if (far) distant(k, o, own, options)
-        else if (/[UT]/.test(o.letter)) parking(k, wall, own[0], o, paint(o.top), foot)
-        else paintOpening(k, plan, volume, wall, o, own, paint, steps.get(o)!)
+        else if (/[UTO]/.test(o.letter)) {
+          const ring = options.arch ? coat(options.lintel ?? options.wall ?? 'brick') : undefined
+          if (o.letter !== 'O') parking(k, wall, own[0], o, paint(o.top), foot, ring)
+          else if (ring) arch(k, o.x - o.w / 2, o.x + o.w / 2, o.top, paint(o.top), ring)
+        } else paintOpening(k, plan, volume, wall, o, own, paint, steps.get(o)!)
       }
     })
   }
@@ -775,6 +834,15 @@ function paintTop(k: Kit, plan: BlockPlan, volume: Volume) {
       turn(wall, after) ? outOf(after, options) : 0,
     ]
     alongEdge(k, wall.p, wall.q, () => {
+      if (options.gablePosts && !far)
+        wall.stretches.forEach((s, j) => {
+          const next = wall.stretches[j + 1]
+          if (!next || s.y1 < s.y0 + 0.4 || next.y1 > next.y0 - 0.4 || next.x1 - s.x0 > 6.5) return
+          const drop = Math.min(0.75, (s.y1 - s.y0) * 0.6)
+          const wide = (2 * drop * (s.x1 - s.x0)) / (s.y1 - s.y0)
+          k.box(s.x1, s.y1 - drop / 2 + 0.2, 0.07, 0.1, drop + 0.5, 0.09, trim)
+          k.box(s.x1, s.y1 - drop, 0.07, wide, 0.11, 0.08, trim)
+        })
       for (const s of wall.stretches) {
         const [x0, x1] = [s.x0 < 0.02 ? -ends[0] : s.x0, s.x1 > long - 0.02 ? long + ends[1] : s.x1]
         const [x, w] = [(x0 + x1) / 2, x1 - x0]
@@ -1012,7 +1080,7 @@ export function paintBlockPlan(k: Kit, plan: BlockPlan) {
         0,
         ...wall.openings.filter((o) => /[AB]/.test(o.letter)).map((o) => (o.floor ? o.level : 0))
       )
-      if (top) posts(k, plan, wall, top, options.canopy === 'gable' ? '#d9d8d2' : slab)
+      if (top) posts(k, plan, wall, top, slab)
     }
   })
   if (k.scope !== 'district' || far) return
@@ -1048,7 +1116,7 @@ export function paintBlockPlan(k: Kit, plan: BlockPlan) {
     })
   )
 }
-/** Posts below balconies, decks and canopies, from the ground to the highest slab. */
+/** Posts below balconies and decks, from the ground to the highest slab. */
 function posts(k: Kit, plan: BlockPlan, wall: Wall, top: number, tint: string) {
   const long = lengthOf(wall)
   for (const p of postsOf(plan)) {

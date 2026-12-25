@@ -187,6 +187,9 @@ test('A passage runs right through and the parking stays open', () => {
       )
     )
   assert.ok(solid(1.5, 3) && !solid(13, 2) && solid(13, 7))
+  // The curve over it is filled up to the wall above.
+  const plain = plan('w132630019', 'courtFlats', { front: 3, walls: { 3: ['wwwww', 'wTwUU'] }, arch: false })
+  assert.ok(cost(p) > cost(plain) + 100 && cost(p) < cost(plain) + 400)
   // The far wall has the same opening.
   assert.ok(p.volumes[0].walls.some((w) => w.openings.some((o) => o.letter === 'O')))
 })

@@ -89,6 +89,8 @@ export type BlockOptions = RoofOptions & {
   /** Dormers above the long eaves: metres from one to the next, width and height of the glass. */
   dormers?: [step: number, wide?: number, high?: number]
   dormerWall?: Finish
+  /** A white post and beam in the top of each small gable. */
+  gablePosts?: boolean
   /** Roof lights halfway up the long slopes: metres from one to the next. */
   roofLights?: number
   /** Storey set back behind the edge of a flat roof. `keep` names the walls it stands flush with. */
@@ -145,7 +147,10 @@ export type BlockOptions = RoofOptions & {
   /** Colour of the balcony slabs, the canopies and the decks. */
   slab?: string
   bay?: [wide: number, out: number]
-  canopy?: 'slab' | 'gable' | 'none'
+  /** Over the shared doors: a slab, or a small gable or a lead hood on brackets. */
+  canopy?: 'slab' | 'gable' | 'hood' | 'none'
+  /** Curved brick heads over passages and parking, in the finish of `lintel`. */
+  arch?: boolean
   door?: string
   garageDoor?: string
   /** How far the parking runs in under the block. */
@@ -223,6 +228,8 @@ export const blockTypes: Record<BlockType, BlockOptions> = {
       [5.6, 0.15, 'brick:#97543f'],
     ],
     canopy: 'gable',
+    arch: true,
+    gablePosts: true,
     street: ['wWw', 'wDw'],
     sizes: { W: [1.8, 1.3, 3] },
   },
@@ -240,6 +247,7 @@ export const blockTypes: Record<BlockType, BlockOptions> = {
     usual: ['Jw', 'ww'],
     rail: '#2b2e31',
     slab: '#6b7074',
+    canopy: 'hood',
   },
   /** The same estate with steep slates and white dormers over the brick floors. */
   mansardFlats: {
@@ -254,6 +262,8 @@ export const blockTypes: Record<BlockType, BlockOptions> = {
     dormerWall: 'board:#5f6468',
     glazing: 'top',
     sill: '#e9e6dc',
+    slab: '#6b7074',
+    canopy: 'hood',
     street: ['ww', 'wD'],
   },
   /** Council flats of about 1960 to 1980. Plain brick, wide windows and a low roof. */

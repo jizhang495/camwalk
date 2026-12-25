@@ -35,9 +35,19 @@ function print(plan: BlockPlan, title: string) {
   }
   console.log(`${plan.id}  ${title}  ${metres(u)} by ${metres(v)} m${plan.far ? '  far' : ''}`)
   for (const note of plan.notes) console.log('  ! ' + note)
-  const bare = roofPieces(main).at(-1)!
-  if (bare.length && main.parts.some((p) => !p.flat))
-    console.log('  ! no part of the roof reaches everywhere, a flat piece fills the rest. See `bars`')
+  if (main.parts.some((p) => !p.flat))
+    for (const { ring } of roofPieces(main).at(-1)!) {
+      const size = Math.abs(
+        ring.reduce((s, [u, v], i) => {
+          const [a, b] = ring[(i + 1) % ring.length]
+          return s + (u * b - a * v) / 2
+        }, 0)
+      )
+      if (size > 0.8)
+        console.log(
+          `  ! no slope reaches ${ring[0].map(metres).join(', ')}: ${metres(size)} square metres stay flat. See \`bars\``
+        )
+    }
 }
 
 const wanted = process.argv.slice(2)
