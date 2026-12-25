@@ -1,7 +1,17 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { coat, dim, face, flat, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
-import { capOver, hipOver, onFacet, paintDoor, room, spandrels, voussoirs, type Hole } from './homeFronts'
+import {
+  capOver,
+  hipOver,
+  onFacet,
+  paintDoor,
+  parapetOver,
+  room,
+  spandrels,
+  voussoirs,
+  type Hole,
+} from './homeFronts'
 import { bayRing, frontBays, type HomePlan, type PlacedBay } from './homePlan'
 
 // Doors, windows, bays and chimneys of the Victorian terraces. A hundred of
@@ -140,9 +150,12 @@ function segmentHead(k: Kit, x: number, w: number, top: number, deep: number, br
   }
 }
 /** Head over an opening from L to R with its foot at Y. */
-function head(k: Kit, plan: HomePlan, x: number, w: number, y: number, deep: number, wall: Coat, door = false) {
+function head(k: Kit, plan: HomePlan, o: Hole, wall: Coat, door = false) {
   const { lintel, arch = 'flat', motif, keys } = plan.options
-  if (!lintel) return
+  const { x, w, top: y, deep } = o
+  // Right under the eaves the lower part of it shows, or nothing.
+  const high = Math.min(arch === 'gauged' ? 0.24 : 0.225, o.room ?? 1)
+  if (!lintel || high < 0.03 || (arch === 'segment' && high < 0.2)) return
   const paint = coat(lintel)
   if (arch === 'segment') segmentHead(k, x, w, y, deep, paint, wall)
   else if (arch === 'gauged') {
@@ -153,22 +166,22 @@ function head(k: Kit, plan: HomePlan, x: number, w: number, y: number, deep: num
       [
         [l - 0.02, y, 0.006],
         [r + 0.02, y, 0.006],
-        [r + 0.11, y + 0.24, 0.006],
-        [l - 0.11, y + 0.24, 0.006],
+        [r + 0.02 + high * 0.375, y + high, 0.006],
+        [l - 0.02 - high * 0.375, y + high, 0.006],
       ],
       paint,
       [
         [0, l - 0.02],
         [0, r + 0.02],
-        [0.24, r + 0.11],
-        [0.24, l - 0.11],
+        [high, r + 0.02 + high * 0.375],
+        [high, l - 0.02 - high * 0.375],
       ]
     )
   } else if (!door) {
     // A beam of stone. Its foot shows as a dark line.
-    panel(k, x - w / 2 - 0.1, x + w / 2 + 0.1, y, y + 0.225, 0.018, paint)
+    panel(k, x - w / 2 - 0.1, x + w / 2 + 0.1, y, y + high, 0.018, paint)
     sheet(k, x - w / 2 - 0.1, x + w / 2 + 0.1, y - 0.008, y, 0.012, '#77715f')
-    if (motif)
+    if (motif && high > 0.2)
       for (const [u, v] of [
         [0, 0.15],
         [-0.035, 0.1],
@@ -181,7 +194,8 @@ function head(k: Kit, plan: HomePlan, x: number, w: number, y: number, deep: num
           '#8d8778'
         )
   }
-  if (keys && !door) k.box(x, y + (arch === 'segment' ? 0.12 : 0.13), 0.02, 0.15, 0.3, 0.07, '#e4ded0')
+  if (keys && !door && high > 0.2)
+    k.box(x, y + (arch === 'segment' ? 0.12 : 0.13), 0.02, 0.15, 0.3, 0.07, '#e4ded0')
 }
 
 /** Leaf, frame and fanlight. Y is the threshold and Z the back of the leaf. */
@@ -282,12 +296,12 @@ export function terraceOpening(k: Kit, plan: HomePlan, o: Hole, paint: (y: numbe
       }
     }
     if (low > 0.4) k.box(x, low - 0.035, 0.02 - deep / 2, w + 0.12, 0.07, deep + 0.1, sill)
-    if (front && !o.plain) head(k, plan, x, w, top, deep, wall)
+    if (front && !o.plain) head(k, plan, o, wall)
     return true
   }
   if (o.kind === 'recess' && front) {
     paintDoor(k, plan, o, paint)
-    head(k, plan, x, w, top, deep, wall, true)
+    head(k, plan, o, wall, true)
     return true
   }
   if ((o.kind !== 'door' && o.kind !== 'round') || (o.style ?? options.doorStyle) === 'garage') return false
@@ -298,7 +312,7 @@ export function terraceOpening(k: Kit, plan: HomePlan, o: Hole, paint: (y: numbe
     spandrels(k, x, top - r, r, wall)
     voussoirs(k, x, top - r, r, deep, ring, wall)
     if (options.keystone) k.box(x, top + 0.13, 0.03, 0.17, 0.34, 0.09, ring.tint)
-  } else if (front) head(k, plan, x, w, top, deep, wall, true)
+  } else if (front) head(k, plan, o, wall, true)
   k.box(x, low - 0.08, 0.04 - deep / 2, w + 0.1, 0.16, deep + 0.26, stoneStep)
   return true
 }
@@ -447,7 +461,9 @@ export function terraceBay(
     })
   if (under) return true
   if (bay.top === 'hip') hipOver(k, plan, bay, line, top)
-  else if (bay.top === 'parapet' || bay.top === 'battlement') {
+  else if (bay.top === 'battlement' || (bay.top === 'parapet' && bay.roundels))
+    parapetOver(k, bay, line, top, stone)
+  else if (bay.top === 'parapet') {
     // Two mouldings with a plain upstand between them.
     capOver(k, line, top, 0.09, 0.09, stone)
     for (let i = 1; i < 4; i++)

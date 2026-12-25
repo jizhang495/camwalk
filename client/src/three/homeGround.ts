@@ -1,4 +1,5 @@
 import type Rapier from '@dimforge/rapier3d-compat'
+import { ShapeUtils, Vector2 } from 'three'
 import { blockPieces } from './regional/homeBlockPlan'
 import { homePieces } from './regional/homePlan'
 import { walkHeight } from './walkHeight'
@@ -13,28 +14,34 @@ const around = Array.from({ length: (2 * rings + 1) ** 2 }, (_, n) => {
   return { i, j, ring: Math.max(Math.abs(i), Math.abs(j)) }
 }).sort((a, b) => a.ring - b.ring)
 
-/** Four sides and a lid for each piece, from 25 cm below the ground at its middle. */
+/** Sides and a lid for each piece, from 25 cm below the ground at its middle. */
 function mesh(pieces: ReturnType<typeof homePieces>) {
-  const vertices = new Float32Array(pieces.length * 24),
-    indices = new Uint32Array(pieces.length * 30)
-  let [v, n] = [0, 0]
+  const vertices: number[] = [],
+    indices: number[] = []
   for (const { points, height } of pieces) {
     const [a, , c] = points,
       y = walkHeight((a[0] + c[0]) / 2, (a[1] + c[1]) / 2)
-    const low = v / 3
-    for (const h of [y - 0.25, y + height])
-      for (const [x, z] of points) {
-        vertices[v++] = x
-        vertices[v++] = h
-        vertices[v++] = z
-      }
-    const face = (p: number, q: number, r: number, s: number) => {
-      for (const i of [p, q, r, p, r, s]) indices[n++] = low + i
+    const low = vertices.length / 3,
+      n = points.length
+    for (const h of [y - 0.25, y + height]) for (const [x, z] of points) vertices.push(x, h, z)
+    for (let i = 0; i < n; i++) {
+      const [p, q] = [low + i, low + ((i + 1) % n)]
+      indices.push(p, q, q + n, p, q + n, p + n)
     }
-    for (let i = 0; i < 4; i++) face(i, (i + 1) % 4, 4 + ((i + 1) % 4), 4 + i)
-    face(7, 6, 5, 4)
+    // Most pieces have four corners. The body of a home can have more and turn inwards.
+    const lid =
+      n === 4
+        ? [
+            [3, 2, 1],
+            [3, 1, 0],
+          ]
+        : ShapeUtils.triangulateShape(
+            points.map(([x, z]) => new Vector2(x, z)),
+            []
+          )
+    for (const corners of lid) indices.push(...corners.map((i) => low + n + i))
   }
-  return { vertices, indices }
+  return { vertices: new Float32Array(vertices), indices: new Uint32Array(indices) }
 }
 
 /** Gives the world the home pieces near each place that is named to it. */
