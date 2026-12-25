@@ -281,8 +281,9 @@ export function closed(
 export function meets(p: HomePlan) {
   const next = p.joined[1]
   if (typeof next === 'boolean') return false
-  assert.equal(next.joined[0], p, p.id)
+  // A much taller neighbour, or one round a corner, keeps its own free end. Then each has its own roof.
   if (next.roof !== p.roof) return false
+  assert.equal(next.joined[0], p, p.id)
   for (let v = 0.2; v < p.depth; v += 0.4) {
     const [x, z] = toWorld(p.frame, [p.wide, v])
     const { x: ox, z: oz, dx, dz } = next.frame
