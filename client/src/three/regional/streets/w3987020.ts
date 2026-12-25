@@ -4,9 +4,9 @@ import type { StreetStudy } from '../streetStudies'
 // Sturton Street is a model of its own with the same bricks, courses and levels.
 //
 // Seen on photographs:
-// https://www.geograph.org.uk/photo/5995654 (May 2018, from Sturton Street)
+// https://www.geograph.org.uk/photo/5995654 (12 May 2018, from Sturton Street)
 // 40 to 46 on pictures of the campus by its architects, Richard Murphy
-// Architects, April 2016.
+// Architects, shown in April 2016.
 //
 // Measured: eaves, ridges and the lines of the walls, Environment Agency 1 m
 // height survey flown on 11 December 2019.
@@ -76,6 +76,22 @@ const older = {
 export default {
   footway: 1.2,
   tarmac: true,
+  posts: [
+    [0, 1, 86.2, 'lamp'],
+    [0, 1, 22.6, 'lamp'],
+    [0, 1, 102, 'pole'],
+    [0, -1, 37, 'pole'],
+  ],
+  // On the south side only. The north side has double yellow lines.
+  parking: [
+    [0, 28.4, 1.95, 1],
+    [0, 34.6, 1.93, 4],
+    [0, 41, 1.95, 2],
+    [0, 53.2, 1.92, 0],
+    [0, 59.5, 1.95, 3],
+    [0, 71.8, 1.94, 5],
+    [0, 81, 1.95, 2],
+  ],
   homes: [
     // 76 to 52, one roof.
     {

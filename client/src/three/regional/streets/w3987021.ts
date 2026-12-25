@@ -4,10 +4,10 @@ import type { StreetStudy } from '../streetStudies'
 // brick with three red courses, red toothed eaves, thick stone heads and one
 // sash above another. Late Victorian by type, no date was found.
 //
-// Seen on photographs, 5 and 3 September 2019 and later:
-// https://www.geograph.org.uk/photo/8140155 (both sides, looking east)
-// https://www.geograph.org.uk/photo/6559158 (30 and its porch)
-// https://www.geograph.org.uk/photo/6334489 (the corner of Sturton Street)
+// Seen on photographs:
+// https://www.geograph.org.uk/photo/8140155 (both sides, 2 September 2025)
+// https://www.geograph.org.uk/photo/6559158 (30 and its porch, 17 February 2019)
+// https://www.geograph.org.uk/photo/6334489 (corner of Sturton Street, 2 December 2019)
 //
 // Measured: eaves and ridges of each group and the lines of its walls,
 // Environment Agency 1 m height survey flown on 11 December 2019. The mapped
@@ -54,7 +54,33 @@ const front = {
 } as const
 
 export default {
-  footway: 1.5,
+  // About 1.5 m in the photographs. A little less leaves room for the front walls
+  // on the north side, because the mapped way runs 1.1 m north of the true middle.
+  footway: 1.3,
+  posts: [
+    [0, 1, 18.5, 'lamp'],
+    [0, 1, 42.2, 'lamp'],
+    [0, -1, 48.3, 'lamp'],
+    [0, -1, 20.8, 'pole'],
+  ],
+  // Cars on both sides, one lane free. None on the double lines by Sturton Street.
+  parking: [
+    [0, 15.5, 1.95, 4],
+    [0, 21.6, 1.92, 1],
+    [0, 27.9, 1.95, 3],
+    [0, 39.4, 1.93, 5],
+    [0, 45.6, 1.95, 2],
+    [0, 57.2, 1.92, 0],
+    [0, 63.3, 1.95, 1],
+    [0, 74.8, 1.93, 4],
+    [0, 24.7, -1.94, 2],
+    [0, 30.9, -1.95, 0],
+    [0, 36.8, -1.92, 5],
+    [0, 42.9, -1.95, 3],
+    [0, 54.4, -1.93, 1],
+    [0, 60.6, -1.95, 4],
+    [0, 72.1, -1.92, 2],
+  ],
   homes: [
     // 2 to 12, one roof.
     {
