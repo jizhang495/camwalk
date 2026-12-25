@@ -38,7 +38,7 @@ const ink = '#26282a',
   oxblood = '#6b2c27',
   sage = '#7e9180'
 const box: HomeChange = { loft: ['box'] }
-const white: HomeChange = { coat: 'painted:#e6e0d0' }
+const white: HomeChange = { coat: 'painted:#e4ded0' }
 /** A second floor built out to the front of the roof. */
 const raised: HomeChange = { dormers: [[0.5, 3.4, 4]], loft: ['box'] }
 
@@ -55,6 +55,7 @@ export default {
       gardenWall: grey,
       bay: { top: 'battlement' },
       outrigger: { two: 2.6, one: 1.6, eaves: 4.7, ridge: 5.8 },
+      yard: { deep: 9, gate: 'none' },
       homes: [
         [
           'w144217610',
@@ -95,7 +96,9 @@ export default {
       type: 'infill',
       thrift: true,
       edge: 0,
-      main: [6.9, 13.8],
+      // Clear of the row round the corner.
+      stretch: [0, -0.45],
+      main: [6.6, 13.35],
       eaves: 5.6,
       ridge: 5.6,
       parapet: 0.2,
@@ -105,6 +108,11 @@ export default {
       gardenWall: grey,
       side: 2.4,
       paint: ink,
+      lower: [[0.35, 2.2, 2]],
+      upperWindows: [
+        [0.1, 1.1, 1],
+        [0.36, 2.1, 2],
+      ],
       homes: [['w175573304', 'R']],
     },
     // East side, at Alpha Road.
@@ -144,7 +152,13 @@ export default {
       gardenWall: grey,
       garden: 'wall',
       side: [2.8, 3.8, 'lean'],
+      stack: 'door',
       outrigger: false,
+      lower: [[0.46, 1, 1]],
+      upperWindows: [
+        [0.14, 0.8, 1],
+        [0.46, 0.98, 1],
+      ],
       homes: [['w136107236', 'L', { paint: sage }]],
     },
     // House behind the gardens at the bend, number 13A.
@@ -241,6 +255,8 @@ export default {
       bay: { top: 'hip' },
       rear: [4.7, 5.7, 'shed'],
       outrigger: false,
+      // Back gardens run down to Magrath Avenue.
+      yard: { deep: 14, gate: 'left' },
       homes: [
         [
           'w175421676',

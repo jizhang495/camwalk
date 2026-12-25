@@ -60,7 +60,7 @@ export default {
       homes: [
         ['w176486649', 'R', { edge: 1, paint: doors[3] }],
         ['w176486647', 'L', { edge: 3, paint: doors[1] }],
-        ['w176486648', 'R', { edge: 1, paint: doors[2] }],
+        ['w176486648', 'R', { edge: 1, paint: doors[2], depth: 7.2 }],
         ['w176486646', 'L', { edge: 1, paint: doors[0], depth: 7.2 }],
         ['w176486645', 'R', { edge: 3, paint: doors[1] }],
         ['w162154022', 'L', { edge: 3, paint: doors[4] }],
@@ -94,7 +94,7 @@ export default {
       road: victoria,
       eaves: 5.8,
       ridge: 8.4,
-      depth: 8.4,
+      depth: 8.2,
       wall: gault,
       lintel: stone,
       rear: [2.6, 3.6, 'lean'],
@@ -106,6 +106,7 @@ export default {
           'RLRL',
           {
             edge: 8,
+            at: [6.88, 12.06, 17.24],
             each: {
               0: { paint: doors[1] },
               1: { paint: doors[0] },
@@ -170,6 +171,7 @@ export default {
       shop: { paint: '#41505c', door: 'none', round: 2.2, high: 2.7 },
       splay: { end: 'right', size: 1.1, door: true },
       outrigger: false,
+      stack: 'middle',
       homes: [['w162211000', 'R', { paint: '#41505c' }]],
     },
 

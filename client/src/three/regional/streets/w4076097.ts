@@ -25,6 +25,8 @@ export default {
       ridge: 7.9,
       depth: 6.2,
       wall: 'gault:#a59572',
+      stackWall: 'gault:#a59572',
+      gardenWall: 'gault:#a59572',
       outrigger: false,
       garden: 'wall',
       homes: [
@@ -34,7 +36,7 @@ export default {
           {
             each: {
               0: { paint: '#33413c' },
-              1: { coat: 'painted:#e9e5d8', paint: '#7a2f2b' },
+              1: { coat: 'painted:#e4ded0', paint: '#7a2f2b' },
               2: { paint: '#2b3d57', walls: { right: { upper: [[0.5, 0.9, 1]] } } },
             },
           },
@@ -51,7 +53,7 @@ export default {
       knee: [2.35, 0.95],
       depth: 6.9,
       overhang: 0.14,
-      wall: 'gault:#d3b98a',
+      wall: 'gault:#cfb789',
       cover: 'zinc:#84888a',
       crest: '#777c7f',
       trim: '#777c7f',

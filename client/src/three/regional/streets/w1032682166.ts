@@ -26,7 +26,7 @@ import type { StreetStudy } from '../streetStudies'
 // 1 m height survey of 11 December 2019 and the mapped outlines. No photograph of
 // the terraces was found. Which house has a bay, a dormer or paint, all doors and
 // every back are estimates.
-const cream = 'painted:#e9e5d8',
+const cream = 'painted:#e4ded0',
   white = 'painted:#eceae4',
   grey = 'gault:#a59572',
   red = 'brick:#94604c',
@@ -50,6 +50,8 @@ export default {
       ridge: 8.5,
       depth: 7.4,
       wall: grey,
+      stackWall: grey,
+      gardenWall: grey,
       footway: 11.75,
       homes: [
         [
@@ -86,6 +88,8 @@ export default {
       ridge: 8,
       depth: 7.6,
       wall: grey,
+      stackWall: grey,
+      gardenWall: grey,
       footway: 12.25,
       homes: [
         [
@@ -100,7 +104,7 @@ export default {
             each: {
               0: { coat: cream, paint: doors[0], walls: { left: { upper: [[0.4, 0.85, 1]] } } },
               1: { coat: white, paint: doors[1] },
-              2: { coat: 'painted:#dcd6c4', paint: doors[2] },
+              2: { coat: 'painted:#c5cbc3', paint: doors[2] },
             },
           },
         ],
@@ -114,6 +118,8 @@ export default {
       ridge: 11.1,
       depth: 9.7,
       wall: grey,
+      stackWall: grey,
+      gardenWall: grey,
       raise: 0.7,
       cellar: [[0.68, 0.9]],
       heads: [3.05, 5.75],
@@ -174,6 +180,8 @@ export default {
       ridge: 14.2,
       depth: 11,
       wall: grey,
+      stackWall: grey,
+      gardenWall: grey,
       raise: 1.25,
       heads: [4, 7.3],
       tall: [2.05, 1.85],
@@ -213,11 +221,11 @@ export default {
       ridge: 7.6,
       depth: 7.4,
       roof: 'hip',
-      wall: 'gault:#ad9a6d',
+      wall: 'gault:#a59572',
       cover: slate,
       frame: '#45525a',
       arch: 'gauged',
-      lintel: 'gault:#bba67d',
+      lintel: 'gault:#c0ac80',
       stack: 'both',
       pots: 4,
       outrigger: false,
@@ -252,7 +260,7 @@ export default {
         ridge: 12.4,
         ridges: 'across',
         wall: 'gault:#cdae78',
-        cover: 'slate:#5f6266',
+        cover: 'slate:#66686c',
         lintel: 'gault:#cdae78',
         bands: [
           [3, 0.24, 'brick:#97543f'],
@@ -285,7 +293,7 @@ export default {
           { at: [2.5, 6.2, 9.2, 14.8], eaves: 5.4, ridge: 7, ridges: 'across' },
         ],
         wall: 'gault:#cdae78',
-        cover: 'slate:#5f6266',
+        cover: 'slate:#66686c',
         lintel: 'gault:#cdae78',
         bands: [
           [2.7, 0.24, 'brick:#97543f'],
@@ -297,7 +305,14 @@ export default {
         walls: { 5: ['W.w', 'W.w', 'W.D'] },
       },
     ],
-    // The student housing at the corner of Histon Road, described beside its model.
+    // Student housing of 2014 to 2016 at the corner of Histon Road. People live here,
+    // so it has no search result. Planning report on 11/0876/FUL, 19 October 2011:
+    // pale reconstituted stone with shop windows at street level, buff brick with
+    // upright windows in groups on two floors, a slated fourth floor set back behind
+    // the parapet and a curved corner. Recessed entrances on Histon Road.
+    // https://democracy.cambridge.gov.uk/documents/s6319/110876FUL%20Service%20Station%20Histon%20Rd.pdf
+    // https://www.cambridge2000.com/cambridge2000/html/2016/P6076897m.html
+    // The number of windows, the colours and the back are estimates.
     [
       'w363147744',
       'studentRooms',

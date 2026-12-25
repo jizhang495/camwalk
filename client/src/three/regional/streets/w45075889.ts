@@ -262,6 +262,7 @@ export default {
           'RLRLRL',
           {
             edge: 1,
+            depth: 7.5,
             each: {
               0: {
                 coat: white,
@@ -335,7 +336,7 @@ export default {
             at: [5.5, 10.8],
             ridge: 8.6,
             dormers: [{ at: 0.5, wide: 1.2, lights: 2, high: 0.95, up: 0.35 }],
-            each: { 0: { paint: ink }, 1: { paint: oxblood }, 2: { paint: blue } },
+            each: { 0: { paint: ink, door: 0.7 }, 1: { paint: oxblood }, 2: { paint: blue } },
           },
         ],
       ],
@@ -454,6 +455,7 @@ export default {
                 dormers: [{ at: 0.3, wide: 1.2, lights: 2, high: 0.95, up: 0.45 }],
               },
               3: {
+                door: 0.7,
                 coat: cream,
                 paint: ink,
                 lintel: red,

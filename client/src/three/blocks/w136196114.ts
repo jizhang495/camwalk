@@ -9,6 +9,8 @@ import type { BuildingDetail } from './types'
 //   https://www.geograph.org.uk/photo/7796847
 // The whole front seen from the south, 7 September 2013:
 //   https://commons.wikimedia.org/wiki/File:The_Grapes,_Cambridge.JPG
+// Open under this name: food hygiene inspection of 29 September 2026,
+//   https://ratings.food.gov.uk/business/1473248
 // Date: https://www.cambridge2000.com/cambridge2000/html/0006/P6271534.html
 // Heights: Environment Agency 1 m height survey, 11 December 2019.
 // Estimated: the rear and south walls.

@@ -2,7 +2,9 @@ import { facing } from '../regional/castleHillParts'
 import { hipped, pane, sash } from '../regional/groveParts'
 import type { BuildingDetail } from './types'
 
-// Huntingdon Road Surgery, built about 1910 as a house called Rolleston.
+// Huntingdon Road Surgery, built about 1910 as a house called Rolleston. The practice
+// gives this address beside its news of 16 October 2026:
+//   https://www.huntingdonroadsurgery.nhs.uk/
 // Walls and roof with their sources: regional/streets/w4195886.ts. The study of
 // 2009 also names a hipped dormer in the middle. Its size is an estimate.
 export default {

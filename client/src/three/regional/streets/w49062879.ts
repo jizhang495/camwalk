@@ -290,6 +290,8 @@ export default {
       ],
     },
     // Red double-fronted villa with stone bays and three attic windows.
+    // The road runs askew to these villas, so the garden walls are placed by hand.
+    // Each one ends where the garden of the next house begins, clear of its gate.
     {
       type: 'stoneBayVilla',
       edge: 0,
@@ -326,8 +328,13 @@ export default {
         wall: 'zinc:#8b9196' as const,
       })),
       rear: [5.9, 6.9, 'gable'],
-      piers: 'cap',
       gardenWall: red,
+      garden: 'open',
+      fences: [
+        ['wall', [-0.85, -9.87], [4.66, -12.51], 0.9],
+        ['wall', [5.72, -13.02], [10.05, -15.09], 0.9],
+        ['hedge', [-0.64, -9.7], [-0.64, -0.9], 1.2],
+      ],
       homes: [['w166456173', 'C']],
     },
     // Two tall villas and the narrow pair at the corner.
@@ -343,7 +350,7 @@ export default {
       thrift: true,
       raise: 0.5,
       heads: [3.1, 6.1],
-      tall: [1.9, 1.7],
+      tall: [1.88, 1.7],
       band: stone,
       bandAt: [3.6],
       crest: '#8f4c3a',
@@ -358,6 +365,11 @@ export default {
       stack: 'both',
       stackWall: red,
       gardenWall: red,
+      garden: 'open',
+      fences: [
+        ['wall', [0, -6.49], [0.42, -6.7], 0.85],
+        ['wall', [1.48, -7.23], [10.05, -11.51], 0.85],
+      ],
       homes: [['w166456159', 'L']],
     },
     {
@@ -375,14 +387,19 @@ export default {
       bay: { ...tallBay, wide: 2.7, top: 'hip' },
       gardenWall: gault,
       homes: [
-        // Two stone lions lie on its gate piers.
         [
           'w166456164',
           'L',
           {
             edge: 4,
             depth: 7,
-            piers: 'cap',
+            garden: 'open',
+            bins: false,
+            fences: [
+              ['wall', [0, -7.02], [0.42, -7.21], 0.85],
+              ['wall', [1.48, -7.68], [5.8, -9.61], 0.85],
+              ['wall', [0.09, -6.93], [0.09, -0.9], 0.8],
+            ],
             upperWindows: [
               [0.16, 0.9, 1],
               [0.42, 0.9, 1],

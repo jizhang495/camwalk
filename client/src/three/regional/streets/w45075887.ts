@@ -144,6 +144,7 @@ export default {
           {
             edge: 7,
             setBack: 0.6,
+            depth: 6.9,
             each: { 0: { paint: green }, 1: { paint: oxblood }, 2: { paint: navy, coat: cream } },
           },
         ],

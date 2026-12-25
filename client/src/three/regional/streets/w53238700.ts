@@ -55,6 +55,14 @@ export default {
         ],
       ],
     },
-    { type: 'garage', edge: 3, eaves: 2.85, side: false, wall: 'gault:#8f8069', homes: [['w166456177', 'C']] },
+    {
+      type: 'garage',
+      edge: 3,
+      eaves: 2.85,
+      ridge: 2.85,
+      side: false,
+      wall: 'gault:#8f8069',
+      homes: [['w166456177', 'C']],
+    },
   ],
 } satisfies StreetStudy

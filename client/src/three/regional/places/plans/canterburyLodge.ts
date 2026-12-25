@@ -55,7 +55,7 @@ const post = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
 
 // Lodge, gates and railings of the cemetery on Histon Road.
 export default {
-  bounds: [-440, -1381, -422, -1312],
+  bounds: [-440, -1381, -432, -1312],
   homes: ['w136312587', 'w136312595'],
   walls: [
     ['rail-south', rails[0], 0.3, 1.9],
