@@ -27,8 +27,8 @@ const hedges: [from: number, to: number, height: number][] = [
 const sides = [68.5, 98, 134.8, 160.4, 189.2, 211, 246.5]
 /** Inner corner of the lawn behind the pavilion, by the lane. */
 const yard: Vec2[] = [
-  [-1242.2, -431.4],
-  [-1247.4, -404.6],
+  [-1243.25, -431.4],
+  [-1249.75, -404.6],
   [-1268.6, -407.2],
 ]
 

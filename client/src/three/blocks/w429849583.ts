@@ -36,7 +36,7 @@ const low = (at: number[]): Light => ({ y: 1.2, h: 1.25, w: 1.1, at, lights: 2 }
 export default {
   id: 'w429849583',
   name: 'Perne Library',
-  aliases: ['Peterhouse Library', 'Peterhouse old library'],
+  aliases: ['Peterhouse old library'],
   view: [116, 338, 105.65, 341.4, 5],
   wall: brick,
   eaves,

@@ -225,7 +225,8 @@ export default {
             depth: 12.4,
           },
         ],
-        ['w134800772', 'R', { ...east, edge: [0, 3], depth: 12.4 }],
+        // The street runs askew here. The hedge fills the wall out as far as its gate piers.
+        ['w134800772', 'R', { ...east, edge: [0, 3], depth: 12.4, garden: 'privet' }],
       ],
     },
     {

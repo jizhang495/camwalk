@@ -52,6 +52,10 @@ const middle: HomeChange = {
   raise: 0.33,
   garden: 'rail',
 }
+/** Rooms across the back, as deep as the map has them. */
+const rooms = (two: number): HomeChange => ({
+  outrigger: { side: 'both', two, eaves: 4.7, ridge: 5.4, roof: 'gable' },
+})
 /** Hairdressers in 2016 and on the map since. Left unnamed. */
 const shop: HomeChange = { lower: [], shop: { paint: '#33383b', door: 'left' } }
 /** Wing towards the road with a wide white window, under a half-timbered gable. */
@@ -63,10 +67,12 @@ const timbered = (at: number, wide: number, out: number): HomeChange => ({
 export default {
   homes: [
     // South side from Mitcham's Corner. The three-storey houses stand back
-    // behind railings.
+    // behind railings. Every house names a `setBack`, or the mapped outline
+    // would stay solid in front of theirs.
     {
       type: 'lintelRow',
       edge: [18, 20],
+      setBack: 0.01,
       eaves: 5.9,
       ridge: 8,
       depth: 7.6,
@@ -74,7 +80,6 @@ export default {
       lintel: stone,
       heads: [2.55, 5.2],
       panes: [2, 1],
-      rear: [4.7, 5.4, 'gable'],
       homes: [
         [
           'w176494086',
@@ -83,6 +88,7 @@ export default {
             at: [6.2, 10.4, 15.2, 20, 24.8, 29.8, 34.8, 41.4, 46.2, 51, 55.8, 60.6, 65.4, 70.2],
             each: {
               0: {
+                outrigger: { two: 1.3, wide: 3.8, eaves: 4.7, ridge: 5.4, roof: 'gable' },
                 eaves: 6.7,
                 ridge: 8.8,
                 wall: yellow,
@@ -102,6 +108,7 @@ export default {
               },
               // Narrow newer house in mottled brick.
               1: {
+                ...rooms(7.1),
                 eaves: 7.3,
                 ridge: 8.8,
                 floors: 2,
@@ -146,14 +153,33 @@ export default {
               5: { ...middle, porch: 'round', paint: '#26313d' },
               6: { ...middle, porch: 'round', paint: '#2b3f63' },
               // Stands forward with a bare gable towards the railings.
-              7: { eaves: 7.2, ridge: 9.3, depth: 7.8, heads: [2.6, 5.7], paint: '#2f6aa0', panes: [2, 2] },
-              8: { ...low, coat: 'painted:#ece8dc', paint: '#33453a' },
-              9: { ...low, ...shop, wall: 'gault:#8f8069' },
-              10: { ...low, coat: 'painted:#ece8dc', paint: '#26313d' },
-              11: { ...low, paint: '#7d2c2b' },
-              12: { ...low, ridge: 7.7, coat: 'render:#d9d6cd', paint: '#2b3f63' },
-              13: { ...low, wall: 'gault:#8f8069', paint: '#33453a' },
-              14: { ...low, ...shop, coat: 'painted:#ece8dc' },
+              7: {
+                ...rooms(4.2),
+                eaves: 7.2,
+                ridge: 9.3,
+                depth: 7.8,
+                heads: [2.6, 5.7],
+                paint: '#2f6aa0',
+                panes: [2, 2],
+              },
+              8: { ...low, ...rooms(4.3), coat: 'painted:#ece8dc', paint: '#33453a' },
+              9: { ...low, ...rooms(4.2), ...shop, wall: 'gault:#8f8069' },
+              10: { ...low, ...rooms(6.7), coat: 'painted:#ece8dc', paint: '#26313d' },
+              11: { ...low, ...rooms(6.8), paint: '#7d2c2b' },
+              12: {
+                ...low,
+                outrigger: { side: 'left', two: 3.9, wide: 4, eaves: 4.7, ridge: 5.4, roof: 'gable' },
+                ridge: 7.7,
+                coat: 'render:#d9d6cd',
+                paint: '#2b3f63',
+              },
+              13: { ...low, outrigger: { two: 2.4 }, wall: 'gault:#8f8069', paint: '#33453a' },
+              14: {
+                ...low,
+                outrigger: { side: 'far', two: 2.3, wide: 1.62, eaves: 4.7, ridge: 5.4, roof: 'gable' },
+                ...shop,
+                coat: 'painted:#ece8dc',
+              },
             },
           },
         ],

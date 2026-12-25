@@ -66,6 +66,8 @@ export default {
           'RLRLRL',
           {
             edge: 2,
+            // The mapped back runs a little askew. A straight one keeps the pipes against the wall.
+            depth: 11,
             each: {
               0: {
                 ...gabled,

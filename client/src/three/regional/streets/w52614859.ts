@@ -71,6 +71,11 @@ const ends = {
     [0.7, 0.95, 1],
   ],
 } as { lower: [number, number, number][]; upper: [number, number, number][] }
+const two: [number, number, number][] = [
+  [0.3, 1.2, 1],
+  [0.72, 1.2, 1],
+]
+const pairs = { lower: two, upper: two }
 
 /** Tall house of the 1880s: gable, door above its steps, gable, with low tiled bays. */
 const tall = {
@@ -421,7 +426,8 @@ export default {
       ],
       homes: [['w171234467', 'LL', { edge: 0, at: [13] }]],
     },
-    // Red brick of 1895 at the corner of St Paul's Road, between two turreted bays.
+    // Red brick of 1895 at the corner of St Paul's Road, between two turreted bays. To keep it light
+    // only the one at the corner has its turret here. The other is the part of the outline in front.
     {
       ...villa,
       road: 'w3128570',
@@ -445,9 +451,19 @@ export default {
           {
             edge: 8,
             main: [-5.4, 12.5],
-            side: [7, 8.4, 'gable'],
-            front: 1.2,
-            rear: [7, 8.4, 'gable'],
+            overhang: 0,
+            side: { eaves: 7, ridge: 8.4, roof: 'gable', walls: { left: pairs } },
+            front: {
+              eaves: 7.1,
+              roof: 'flat',
+              walls: { front: { lower: [[0.5, 1.2, 1]], upper: [[0.5, 1.2, 1]] } },
+            },
+            rear: {
+              eaves: 7,
+              ridge: 8.4,
+              roof: 'gable',
+              walls: { left: { upper: [[0.5, 1.1, 1]] }, right: {}, rear: {} },
+            },
             door: 4.4,
             porch: 'hood',
             paint: '#33453f',
@@ -455,8 +471,7 @@ export default {
               shape: 'canted',
               wide: 3.8,
               out: 1.1,
-              at: -0.22,
-              twin: true,
+              at: 1.16,
               top: 'turret',
               rise: 1.9,
               ...coat(cream),
@@ -471,19 +486,18 @@ export default {
               [0.51, 1.2, 2],
               [0.66, 0.9, 1],
             ],
+            panes: [1, 1],
             walls: {
-              right: {
-                lower: [
-                  [0.35, 1.3, 2],
-                  [0.75, 1.3, 2],
-                ],
+              right: pairs,
+              rear: {
                 upper: [
-                  [0.35, 1.3, 2],
-                  [0.75, 1.3, 2],
+                  [0.2, 1.1, 1],
+                  [0.65, 1.1, 1],
                 ],
               },
             },
-            stack: 'both',
+            stack: 'far',
+            pots: 3,
           },
         ],
       ],

@@ -69,6 +69,18 @@ export default {
               [0.76, 1, 1],
             ],
             stack: 'far',
+            // The yard lies lower than the street, so the side windows keep a sill.
+            rear: {
+              eaves: 2.7,
+              walls: {
+                left: {
+                  lower: [
+                    [0.25, 1.2, 1, 2.45, 1.4],
+                    [0.75, 1.2, 1, 2.45, 1.4],
+                  ],
+                },
+              },
+            },
           },
         ],
         [

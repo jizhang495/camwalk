@@ -266,7 +266,9 @@ export function closed(
         // A ray can graze a round ridge tile, but not twice.
         const shut = [0, 0.03].some((more) => {
           const hit = look(k, new T.Vector3(x, p.datum + y + more, z).addScaledVector(ray, -away), ray)
-          return hit.front && hit.distance < away
+          // Uphill the ray can pass under the ground and meet a wall from below.
+          const [u, v] = [x + ray.x * (hit.distance - away), z + ray.z * (hit.distance - away)]
+          return hit.distance < away && (hit.front || p.datum + y + more < walkHeight(u, v))
         })
         // Daylight shows through an open passage.
         const through = p.options.passage && y < 2.5

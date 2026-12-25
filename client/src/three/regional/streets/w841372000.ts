@@ -38,6 +38,8 @@ for (let i = 0; i < 18; i++) {
     paint: doors[(i * 5 + (i >> 2)) % 6],
     ...([3, 10, 11].includes(i) && { coat: 'painted:#ece8dc' as const }),
     ...(i === 14 && { coat: 'render:#e6ddc8' as const }),
+    // The yards of the top three lie a metre over the lowest floors, so their rooms behind rise as well.
+    ...(i > 14 && { rear: [2.5 + up, 3.6 + up, 'lean'] as const }),
   }
 }
 

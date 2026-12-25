@@ -82,7 +82,7 @@ export default {
   // outlines on the east side cover part of theirs.
   tarmac: true,
   posts: [
-    [1, 1, 90.3, 'lamp'],
+    [1, 1, 87.4, 'lamp'],
     [1, -1, 52, 'lamp'],
     [5, -1, 24, 'lamp'],
   ],

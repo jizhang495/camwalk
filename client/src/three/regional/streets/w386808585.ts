@@ -101,11 +101,19 @@ export default {
           'RRRRRRRLRRRRRR',
           {
             // The front bends beside 161. Up to half a metre is taken off the bend, so that the
-            // roof runs through.
+            // roof runs through. Every house names a `setBack`, or the mapped outline would stay
+            // solid in front of the doors at the bend.
             at: [5.47, 10.93, 16.4, 21.86, 27.33, 32.8, 38.26, 43.55, 48.84, 54.13, 59.42, 64.72, 70.01],
             each: {
-              0: { wall: dark, eaves: 5.9, ridge: 7.8, paint: '#6a5f9c', bay: { top: 'hip', roundels: false } },
-              1: { setBack: 0.09, paint: ink, bay: { paint: '#cbb891' } },
+              0: {
+                setBack: 0.01,
+                wall: dark,
+                eaves: 5.9,
+                ridge: 7.8,
+                paint: '#6a5f9c',
+                bay: { top: 'hip', roundels: false },
+              },
+              1: { setBack: 0.09, depth: 7.63, paint: ink, bay: { paint: '#cbb891' } },
               2: { setBack: 0.18, paint: green, bay: { paint: '#cbb891' } },
               3: { setBack: 0.27, wall: yellow, lintel: 'render:#79b2c6', paint: '#2a5a9c' },
               4: {
@@ -117,7 +125,7 @@ export default {
               },
               5: { setBack: 0.45, coat: white, paint: navy },
               6: {
-                setBack: 0.54,
+                setBack: 0.58,
                 coat: white,
                 paint: scarlet,
                 porch: 'gable',
@@ -128,7 +136,7 @@ export default {
                   [0.7, 1.2, 2],
                 ],
               },
-              7: { setBack: 0.54, paint: scarlet },
+              7: { setBack: 0.58, paint: scarlet },
               8: { setBack: 0.45, paint: brown, bay: { top: 'hip', roundels: false } },
               9: {
                 setBack: 0.36,
@@ -159,7 +167,12 @@ export default {
                 bay: { shape: 'square', wide: 2.7, out: 0.5, top: 'flat', lights: 4 },
               },
               12: { setBack: 0.09, paint: navy, porch: 'round', bay: { wide: 2.7, lights: 2 } },
-              13: { paint: scarlet },
+              13: {
+                setBack: 0.01,
+                paint: scarlet,
+                outrigger: false,
+                add: [{ at: [0.9, 4.05, 7.8, 12], wing: 2.7 }],
+              },
             },
           },
         ],
@@ -339,7 +352,9 @@ export default {
       edge: [5, 7],
       eaves: 5.9,
       ridge: 7.4,
-      depth: 6.5,
+      // The mapped rear wall runs askew. Cut square, it meets the pipes and the eaves.
+      setBack: 0.01,
+      depth: 6.2,
       wall: dark,
       stackWall: dark,
       arch: 'flat',
@@ -365,18 +380,19 @@ export default {
               2: { paint: ink },
               3: { paint: scarlet },
               4: { paint: navy },
-              5: { wall: pale, paint: navy, plaque: [0.3, 4.5, 0.62, 0.3] },
+              5: { setBack: 0.05, wall: pale, paint: navy, plaque: [0.3, 4.5, 0.62, 0.3] },
               6: {
+                setBack: 0.05,
                 paint: '#7d8286',
                 upperWindows: [
                   [0.16, 0.8, 1],
                   [0.7, 0.98, 1],
                 ],
               },
-              7: { setBack: 0.18, paint: navy },
-              8: { setBack: 0.12, paint: green },
+              7: { setBack: 0.03, paint: navy },
+              8: { setBack: 0.11, paint: green },
               9: {
-                setBack: 0.07,
+                setBack: 0.06,
                 paint: navy,
                 porch: 'none',
                 upperWindows: [

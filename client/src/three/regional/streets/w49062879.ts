@@ -443,7 +443,7 @@ export default {
   // Cars line both kerbs in the photographs of 2015 and 2022.
   parking: [
     [0, 12, 2.9, 2],
-    [0, 24, 2.9, 0],
-    [0, 30, 2.9, 5],
+    [1, 5, 2.9, 0],
+    [1, 11, 2.9, 5],
   ],
 } satisfies StreetStudy
