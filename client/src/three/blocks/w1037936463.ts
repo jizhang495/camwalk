@@ -78,14 +78,13 @@ const model: BuildingDetail = {
         k,
         p,
         [
-          { l: 0.2, r: 3.45, goods: 'fashion', trim: violet, board: { low: 2.6, high: 3.52, tint: '#38387f' } },
-          { l: 4.4, r: 5.6, goods: 'fashion', trim: violet, door: [5, 1.15], board: { low: 2.6, high: 3.52, tint: '#38387f' }, deep: 0.5 },
-          { l: 6.6, r: 9.95, goods: 'fashion', trim: violet, board: { low: 2.6, high: 3.52, tint: '#38387f', text: 'CANCER RESEARCH UK', ink: '#eef0f8', at: [6.2, 3.06, 3.5, 0.4] }, over: [5.6, 11.1] },
+          { l: 0.2, r: 3.45, goods: 'fashion', trim: violet, board: { low: 2.6, high: 3.52, tint: '#38387f', text: 'CANCER RESEARCH UK', ink: '#eef0f8', at: [6.2, 3.06, 3.5, 0.4] }, over: [0.1, w - 0.08] },
+          { l: 4.4, r: 5.6, goods: 'fashion', trim: violet, door: [5, 1.15], board: { low: 2.6, high: 3.52, tint: '#38387f' }, over: [5, 5], deep: 0.5 },
+          { l: 6.6, r: 9.95, goods: 'fashion', trim: violet, board: { low: 2.6, high: 3.52, tint: '#38387f' }, over: [8, 8] },
         ],
         head,
         shopBrick
       )
-      k.box(5.6, 3.06, 0.028, w - 0.2, 0.9, 0.17, 'enamel:#38387f')
       // Dotted letter C of the sign.
       for (let i = 0; i < 11; i++) {
         const t = 0.7 + (i * (2 * Math.PI - 1.4)) / 10

@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { backFront, plot, side } from '../regional/fitzroyParts'
-import { letters, light, wall, type Hole } from '../regional/fitzroySouthParts'
+import { light, wall, type Hole } from '../regional/fitzroySouthParts'
 import { brown, cream, fronts, hanging, iron, opening, orange, pane, range } from '../regional/burleighParts'
 import type { BuildingDetail } from './types'
 
@@ -13,7 +13,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/7928875 (21 August 2024, from the south)
 // Heights follow the 2019 survey. The rear is an estimate.
 const blue = 'enamel:#1d3f9b',
-  putty = 'plaster:#e4dac4',
+  putty = 'matte:#ddd3bd',
   split = 7.5,
   head = 3.05
 
@@ -77,7 +77,6 @@ const model: BuildingDetail = {
         split,
         w
       )
-      letters(k, 10.9, 3.18, 0.128, 0.7, 0.3, '15', '#8d2f33')
       hanging(k, 0.3, 3.05, 0.56, 0.62, blue)
     })
     return true

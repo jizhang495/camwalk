@@ -1,6 +1,6 @@
 import { backFront, pipe, plot, side } from '../regional/fitzroyParts'
-import { apron, letters, rakedPipe, wall } from '../regional/fitzroySouthParts'
-import { framed, fronts, hanging, iron, opening, range, red, solid } from '../regional/burleighParts'
+import { apron, rakedPipe, wall } from '../regional/fitzroySouthParts'
+import { framed, fronts, hanging, iron, letters, opening, range, red, solid } from '../regional/burleighParts'
 import type { Vec2 } from '../../geo'
 import type { BuildingDetail } from './types'
 
@@ -46,7 +46,8 @@ const model: BuildingDetail = {
         [b1, t1, b2, t2] = [4.12, 5.5, 6.85, 8.05]
       range(k, {
         ring: [r[0], r[1], ...back],
-        low: (i) => (i === 2 ? rear - 0.1 : base),
+        // The next house stands against the right end up to its parapet.
+        low: (i) => (i === 1 ? 7.45 : i === 2 ? rear - 0.1 : base),
         top,
         tint: red,
         skip: [0],
@@ -99,8 +100,9 @@ const model: BuildingDetail = {
       }
 
       // Stores behind, along Burleigh Place.
-      range(k, { ring: [back[1], back[0], ...r.slice(2)], low: base, top: rear, tint: 'gault:#99755f', skip: [0] })
-      for (const i of [3, 4, 5, 6]) side(k, r[i], r[(i + 1) % 8], (long) => backFront(k, long, base, rear, { every: 3 }))
+      range(k, { ring: [back[1], back[0], ...r.slice(2)], low: base, top: rear, tint: 'gault:#99755f', skip: [0, 1] })
+      for (const i of [3, 4, 5, 6])
+        side(k, r[i], r[(i + 1) % 8], (long) => k.at(0, 0, 0.012, 0, () => backFront(k, long, base, rear, { every: 3 })))
       for (const x of [4.75, 18.55]) pipe(k, x, head + 0.9, top - 0.5, 0.09, iron)
       side(k, back[0], back[1], (long) => {
         for (const x of [3.5, long - 3.6]) rakedPipe(k, x, rear, top - 0.3, 0.2, iron)

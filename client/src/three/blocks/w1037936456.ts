@@ -36,6 +36,7 @@ const model: BuildingDetail = {
           { a: r[1], b: r[2], out: 0 },
           { a: r[2], b: r[3], h: 6.6, slope, out: 0.05 },
           { a: r[4], b: r[5], h: 6.2, slope, out: 0.15 },
+          { a: r[5], b: r[0], out: 0.15 },
         ],
         'slate:#6f6d6d'
       )

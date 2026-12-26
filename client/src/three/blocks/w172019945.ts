@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import { backFront, plot, side } from '../regional/fitzroyParts'
-import { letters, light, wall } from '../regional/fitzroySouthParts'
-import { fronts, hanging, iron, opening, pane, range, sooty, white } from '../regional/burleighParts'
+import { light, wall } from '../regional/fitzroySouthParts'
+import { fronts, hanging, iron, letters, opening, pane, range, sooty, white } from '../regional/burleighParts'
 import type { BuildingDetail } from './types'
 
 // 51 Burleigh Street, the Vacuum Cleaner Centre: a narrow flat-roofed shop with a
@@ -39,10 +39,10 @@ const model: BuildingDetail = {
           { l: 3.75, r: 4.75, goods: 'home', trim: 'enamel:#4b4d4c', board: { low: 2.64, high: 3.7, tint: '#edeeee' } },
         ],
         head,
-        'grate:#8a857b'
+        'matte:#6f6b63'
       )
       // Roller shutter over the door.
-      k.box(4.25, 1.3, -0.3, 0.96, 2.6, 0.05, 'grate:#4f5049')
+      for (let y = 0.1; y < 2.6; y += 0.1) k.box(4.25, y, -0.045, 0.96, 0.085, 0.05, 'metal:#5a5a52')
       letters(k, w / 2 + 0.1, 3.46, 0.128, 3.5, 0.4, 'THE VACUUM', crimson)
       letters(k, w / 2 + 0.1, 3.12, 0.128, 4, 0.4, 'CLEANER CENTRE', crimson)
       letters(k, w / 2 + 0.3, 2.83, 0.128, 2.6, 0.22, 'Repairs · Spares · Sales', crimson)

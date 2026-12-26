@@ -9,7 +9,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/7928875 (21 August 2024, painted pale lilac grey)
 // Heights and rooflights follow the 2019 survey. The brick end wall shows above
 // no. 21. The rear is an estimate. The boards are blank: both tenants of 2008 have gone.
-const panel = 'plaster:#c9c8d3',
+const panel = 'matte:#c3c2cd',
   brick = 'gault:#a8916f',
   frame = 'enamel:#dfdedd',
   top = 6.8,
@@ -29,7 +29,7 @@ const model: BuildingDetail = {
       range(k, { ring: r, low: base, top, tint: brick, skip: [0] })
       wall(k, r[0], r[1], head, top, panel, [{ l: 0.55, r: w - 0.55, b: 4.98, t: 5.95, paint: light({ cols: 11, paint: frame, deep: 0.14, jamb: panel, glass: pane, stile: 0.09, bar: 0.11 }) }])
       // Deep roof edge, the sill of the ribbon and the joints of the panels.
-      k.box(w / 2, top - 0.08, 0.12, w + 0.04, 0.24, 0.62, 'portland:#bdb7aa')
+      k.box(w / 2, top - 0.08, 0.12, w + 0.04, 0.24, 0.62, 'portland:#d2ccbf')
       k.box(w / 2, 4.95, 0.05, w - 0.9, 0.07, 0.16, frame)
       for (let x = 0.72; x < w - 0.3; x += 0.73) k.box(x, 4.42, 0.002, 0.022, 0.96, 0.012, 'matte:#8f8f98')
       k.box(w / 2, 6.3, 0.002, w - 0.02, 0.02, 0.012, 'matte:#8f8f98')

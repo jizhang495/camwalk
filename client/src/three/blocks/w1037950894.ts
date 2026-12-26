@@ -21,7 +21,8 @@ const model: BuildingDetail = {
     if (site.points.length !== 4) return false
     plot(k, site, 3, (p) => {
       const { w, ring: r, base } = p
-      range(k, { ring: r, low: base, top: 5.9, tint: render, skip: [0] })
+      // The left wall stands against no. 15, which is higher.
+      range(k, { ring: r, low: base, top: 5.9, tint: render, skip: [0, 3] })
       wall(k, r[0], r[1], head, 5.9, render, [opening(1.75, 0.95, 4.15, 5.3, sash('enamel:#f3f3f1', ''))], iron)
       fronts(k, p, [{ l: 0.35, r: w - 0.35, goods: 'home', trim: 'enamel:#d7d4cb', door: [2.9, 1], board: { low: 2.65, high: 3.3, tint: '#efede8' }, over: [0.12, w - 0.12] }], head, render)
       hanging(k, w - 0.5, 3.75, 0.9, 0.6, 'enamel:#25292b')

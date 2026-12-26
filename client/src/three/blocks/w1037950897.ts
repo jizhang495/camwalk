@@ -62,7 +62,8 @@ const model: BuildingDetail = {
       for (const x of [11.1, w - 0.3]) pipe(k, x, 3.4, 5.4, -back + 0.1, iron)
       // The higher house shows its end over the lower one.
       wall(k, s, b, 4.4, top, whites)
-      wall(k, c, r[2], base, top, sooty)
+      // A little inside the line that the map shares with Gibson House.
+      wall(k, [c[0] - 0.04, c[1]], [r[2][0] - 0.04, r[2][1]], base, top, sooty)
       r.slice(2, 6).forEach((q, i) => wall(k, q, r[i + 3], base, cover([low, high]), sooty, i === 0 ? [opening(1.4, 1.1, 1.6, 2.7, light({ cols: 2, jamb: sooty })), opening(3.2, 0.9, 3.9, 5, light({ jamb: sooty }))] : []))
       wall(k, r[6], a, base, lowTop, sooty)
       // Flat roof of the shops.

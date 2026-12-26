@@ -38,7 +38,7 @@ const model: BuildingDetail = {
           [
             { a, b, h: 6.2, slope: 0.45, out: 0.18 },
             { a: b, b: c, out: 0.12 },
-            { a: r[4], b: d, h: 6.2, slope: 0.45, out: 0.15 },
+            { a: r[5], b: d, h: 6.2, slope: 0.45, out: 0.15 },
             { a: d, b: a, out: 0.12 },
           ],
           slates
@@ -57,7 +57,8 @@ const model: BuildingDetail = {
       wall(k, r[5], d, base, top, brick, [opening(1.7, 1.1, 1, 2.2, lights), opening(1.7, 1.1, 4, 5.2, lights)])
       wall(k, d, r[6], base, cover([lean]), brick, [opening(2.6, 1.1, 1, 2.2, lights)])
       wall(k, d, a, 3.4, top, brick)
-      wall(k, r[6], r[0], base, cover([lean]), brick)
+      // A little inside the line that the map shares with nos 54–56.
+      wall(k, [r[6][0] + 0.05, r[6][1]], [0.05, 0], base, cover([lean]), brick)
       range(k, {
         ring: [b, r[1], r[2], r[3], r[4]],
         low: base,

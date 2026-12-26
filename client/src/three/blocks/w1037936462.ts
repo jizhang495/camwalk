@@ -1,8 +1,8 @@
 import type { Vec2 } from '../../geo'
 import { panes, pipe, plot, rect, side, sides } from '../regional/fitzroyParts'
 import { cornerCut, cornerShop } from '../regional/burleighPlan'
-import { cover, facing, floor, letters, level, light, masonry, outside, pier, Roof, wall, type Hole } from '../regional/fitzroySouthParts'
-import { hanging, iron, opening, pane, rail, slates, solid } from '../regional/burleighParts'
+import { cover, facing, floor, level, light, masonry, outside, pier, Roof, wall, type Hole } from '../regional/fitzroySouthParts'
+import { hanging, iron, letters, opening, pane, rail, slates, solid } from '../regional/burleighParts'
 import { pitch } from '../regional/magdaleneRiver'
 import { strip } from '../regional/wallFrame'
 import { displayCase } from './shopDisplays'
@@ -16,10 +16,10 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/5337061 (27 October 2016, corner and balcony)
 // https://www.geograph.org.uk/photo/6221764 (3 May 2019, shop window)
 // Ridge and eaves follow the 2019 survey. The measures of the openings are read from
-// the photographs. The wall towards the flats behind is an estimate.
+// the photographs. The flats behind stand against the rear wall.
 const brick = 'gault:#bd9a70',
   course = solid('gault:#a5855f'),
-  green = 'enamel:#1f4a40',
+  green = 'enamel:#235a4a',
   teal = 'enamel:#2d5a5c',
   cream = 'portland:#d8cfb8',
   pearl = 'enamel:#eceeee'
@@ -86,7 +86,6 @@ const model: BuildingDetail = {
       hanging(k, 2.85, 3.3, 0.7, 0.4, pearl, 'BritishRedCross', '#26282a')
       wall(k, f, g, 3.7, top, brick)
       wall(k, g, h, 3.7, top, brick, [opening(0.75, 0.8, 3.8, 5.8, window())])
-      wall(k, r[1], h, 3.7, tray, brick)
       level(k, [f, [w, 0], h, g], 3.75, 'matte:#8b867e', 1)
       strip(k, [turn, tray, -0.1], [w, tray, -0.1], 0.09, 0.26, course)
       rail(k, [turn, 0.1], [w - 0.02, 0.1], tray + 0.04, 0.42, green, 0.16)
@@ -112,8 +111,11 @@ const model: BuildingDetail = {
         for (const [v, z] of [[6.07, 0.11], [5.99, 0.05]]) k.box(x, v, z, 0.95, 0.1, 0.14 + z, green)
         for (const t of [5.3, 5.7]) k.box(at(t), 5.75, 0.01, 0.14, 0.2, 0.04, cream)
       })
-      wall(k, r[1], r[2], base, top, brick)
-      wall(k, r[2], r[3], base, top, brick, [opening(2.4, 1, 4.2, 5.5, window()), opening(6.6, 1, 4.2, 5.5, window())])
+      // Party walls, a little inside the lines that the map shares with the neighbours.
+      // The one to no. 48 starts behind the terrace, the rear one has the flats against it.
+      const t = (q: Vec2): Vec2 => [q[0] - 0.05, q[1] - 0.05]
+      wall(k, [h[0] - 0.02, deep], t(r[2]), base, top, brick)
+      wall(k, t(r[2]), [r[3][0], r[3][1] - 0.05], base, top, brick)
 
       // The recessed walls behind the balcony, with a glazed door in each.
       const door = light({ paint: green, deep: 0.12, jamb: brick, sill: course, glass: pane, stile: 0.1 })

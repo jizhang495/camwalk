@@ -46,7 +46,7 @@ const model: BuildingDetail = {
       for (const [x, wide] of [[2.1, 3], [6, 3]]) {
         const d = r[2][1] - 0.5
         k.box(x, 7.02, -(d - 1.2), wide, 1.3, 2.4, lead)
-        k.box(x, 7.7, -(d - 1.1), wide + 0.2, 0.1, 2.8, 'metal:#777c80')
+        k.box(x, 7.7, -(d - 1.1), wide + 0.2, 0.1, 2.8, 'matte:#6b7074')
         k.box(x, 7.12, -d - 0.02, wide - 0.6, 0.8, 0.04, pane)
         for (const u of [-1, 0, 1]) k.box(x + (u * (wide - 0.7)) / 2, 7.12, -d - 0.04, 0.09, 0.9, 0.06, white)
         for (const y of [6.7, 7.54]) k.box(x, y, -d - 0.04, wide - 0.6, 0.08, 0.06, white)

@@ -9,7 +9,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/919198 (12 August 2008, nearly the whole front)
 // https://www.geograph.org.uk/photo/1558146 (28 October 2009, right pier)
 // https://www.geograph.org.uk/photo/7928875 (21 August 2024, left end)
-// Height follows the 2019 survey. The rear is an estimate, and so is the board.
+// Height follows the 2019 survey. The rear is an estimate, and so are the doors.
 const brick = 'gault:#bd9058',
   top = 6.9,
   head = 2.98
@@ -52,8 +52,8 @@ const model: BuildingDetail = {
         k,
         p,
         [
-          { l, r: 5.25, goods: 'home', trim: white, door: [4.55, 1.15], board: { low: 2.96, high: 3.3, tint: '#eceded' }, deep: 0.62 },
-          { l: 5.25, r: q, goods: 'prints', trim: white, door: [6.2, 1.05], board: { low: 2.96, high: 3.3, tint: '#eceded' }, deep: 0.62 },
+          { l, r: 5.25, goods: 'home', trim: white, door: [4.55, 1.15], board: { low: 2.88, high: 2.97, tint: '#eceded' }, deep: 0.62 },
+          { l: 5.25, r: q, goods: 'prints', trim: white, door: [6.2, 1.05], board: { low: 2.88, high: 2.97, tint: '#eceded' }, deep: 0.62 },
         ],
         head,
         brick

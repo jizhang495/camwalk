@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import type { Display } from '../blocks/shopDisplays'
 import { panes, shop, side, sides, type Plot } from './fitzroyParts'
-import { letters, pier, wall, type Hole } from './fitzroySouthParts'
+import { pier, wall, type Hole } from './fitzroySouthParts'
 import { coat } from './homeFinish'
 import { pitch, type Point } from './magdaleneRiver'
 import { strip } from './wallFrame'
@@ -20,10 +20,10 @@ export const red = paint('#985844'),
   cream = 'portland:#ddd4bf',
   white = 'enamel:#eceded',
   black = 'enamel:#24262a',
-  render = 'plaster:#e8e8e6',
+  render = 'matte:#e3e3df',
   roofing = 'matte:#5f6262',
   slates = 'slate:#8b8c90',
-  lead = 'metal:#5b5f64',
+  lead = 'matte:#565b60',
   iron = 'metal:#2b2d2e',
   pane = 'glass:#55646c'
 
@@ -73,17 +73,38 @@ export type Front = {
   /** How far the glass stands behind the wall. */
   deep?: number
 }
+/** Painted letters, fine enough to be read from close by. */
+export function letters(k: Kit, x: number, y: number, z: number, w: number, h: number, text: string, ink: string, font = 'Arial,Helvetica,sans-serif') {
+  k.sign(x, y, z, w, h, text, 'transparent', ink, 0, { font, weight: 700, height: 0.8, border: false, tracking: 0.04, pixelsPerMetre: 480 })
+}
 /** Shop windows between piers, each below its board. The wall above them starts at HEAD. */
 export function fronts(k: Kit, p: Plot, shops: Front[], head: number, tint: string, from = 0, to = p.w) {
   let at = from
+  const deepest = -Math.max(0.5, ...shops.map((s) => (s.deep ?? 0.36) + 0.1))
   for (const { l, r } of [...shops, { l: to, r: to }]) {
-    if (l - at > 0.02) pier(k, at, l, p.base, head, 0, -0.5, tint)
+    if (l - at > 0.02) pier(k, at, l, p.base, head, 0, deepest, tint)
     at = r
   }
   shops.forEach((s, i) => {
     const { l, r, board: b, deep = 0.36, over: [a, z] = [l, r] } = s
     shop(k, s, p.grade, Math.min(head, b.low + 0.04), i * 2 + Math.round(l), -deep)
-    k.box((l + r) / 2, (head + Math.min(head, b.low)) / 2 - 0.02, -0.29, r - l, 0.1, 0.44, s.trim)
+    // Panels close what is too narrow for a window beside the door.
+    if (s.door)
+      for (const [u, v] of [
+        [l, s.door[0] - s.door[1] / 2],
+        [s.door[0] + s.door[1] / 2, r],
+      ])
+        if (v - u > 0.01 && v - u <= 0.5) k.box((u + v) / 2, (p.base + head) / 2, -deep - 0.02, v - u, head - p.base, 0.12, s.trim)
+    // Ceiling behind the board. A door that stands far back also has sides and a floor.
+    const back = Math.max(0.51, deep + 0.1)
+    k.box((l + r) / 2, (head + Math.min(head, b.low)) / 2 - 0.02, -(back + 0.07) / 2, r - l, 0.1, back - 0.07, s.trim)
+    if (deep > 0.45) {
+      const foot = p.grade((l + r) / 2) - 0.02
+      k.box((l + r) / 2, foot - 0.1, -deep / 2, r - l, 0.2, deep, 'stone:#aaa396')
+      for (const x of [l + 0.03, r - 0.03]) k.box(x, (p.base + head) / 2, -deep / 2 - 0.05, 0.06, head - p.base, deep - 0.02, s.trim)
+    }
+    // One board can serve several units. The others then give it no width.
+    if (z - a < 0.05) return
     k.box((a + z) / 2, (b.low + b.high) / 2, 0.03, z - a - 0.02, b.high - b.low, 0.18, b.tint)
     k.box((a + z) / 2, b.high + 0.02, 0.05, z - a, 0.05, 0.24, iron)
     if (b.text && b.at) letters(k, b.at[0], b.at[1], 0.128, b.at[2], b.at[3], b.text, b.ink ?? '#f2f2f0', b.font)
