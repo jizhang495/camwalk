@@ -58,7 +58,7 @@ export const aprons: Vec2[][] = [
   ],
   // The corner of New Street and Sturton Street.
   [
-    [1446.8, -359.6],
+    [1452.6, -358.5],
     [1452.6, -361],
     [1448, -363.8],
     [1440, -360.8],
