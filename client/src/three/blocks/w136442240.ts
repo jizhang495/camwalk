@@ -20,8 +20,8 @@ import {
   type V3,
   type Window,
 } from '../regional/castleEndTimber'
+import { bayOut, bays, hall, rakeOut, rakes, solarRoom } from '../regional/mertonHallPlan'
 import {
-  barnack,
   box,
   buff,
   facet,
@@ -54,10 +54,10 @@ import type { BuildingDetail } from './types'
 // from the older plate, to about 0.4 m. The yard front is an estimate apart
 // from its white leaning wall, gabled south bay, three dormers and door hood.
 // The frame runs along the garden front from the shaped gable to the solar.
-const W = 28.96,
+const W = hall.width,
   joint = 9.76, // 16th and 17th-century work meet
   solar = 23.4,
-  rear = (x: number) => -6.44 + (0.71 * x) / W,
+  rear = (x: number) => -hall.gable + (0.71 * x) / W,
   crown = (x: number) => rear(x) / 2
 
 const white = '#f2f0ea',
@@ -263,7 +263,7 @@ function bay(
   [a, b, c, d]: [number, number, number, number],
   o: { back?: number; out?: number; sill: number; head: number; door?: number; wall?: string }
 ) {
-  const { back = 0, out = 0.84, sill, head, wall = limed } = o
+  const { back = 0, out = bayOut, sill, head, wall = limed } = o
   const plan: P2[] = [
     [a, back],
     [b, out],
@@ -344,7 +344,7 @@ function studdedRange(f: Front) {
   studs(k, x0, 13.65, g(12) + 0.12, 2.04, 0, 0.39, [doorway], 2)
   studs(k, 16.86, x1, g(17) + 0.12, 2.04, 0, 0.36, [], 3)
   gardenDoor(k, 11.75, g(11.75) + 0.02, 0.86, 1.97, 0.02)
-  bay(k, base, g(15.2), [13.72, 14.7, 15.8, 16.8], { sill: 0.22, head: 1.84, wall: plaster })
+  bay(k, base, g(15.2), bays.studded, { sill: 0.22, head: 1.84, wall: plaster })
   pipe(k, 13.42, 2.34, g(13.4))
   pipe(k, 17.16, 3.72, g(17.2))
   k.rod(17.16, 4.3, 0.24, 17.16, 3.95, 0.12, 0.05, cream, 7)
@@ -367,8 +367,8 @@ function extensionFront(f: Front) {
     paned(k, o.x, o.y, o.w, o.h, { ...casement, cols: 3, rows: i ? 6 : 8, z: 0.015 })
   })
   paned(k, 9.18, 2.72, 0.42, 1.4, { cols: 2, rows: 6, frame: white, bar: white, f: 0.05, z: 0.01 })
-  bay(k, base, grade(2.6, 0.5), [1.2, 2.1, 3.1, 4.0], { sill: 0.3, head: 1.86, door: 1 })
-  bay(k, base, grade(8.4, 0.5), [6.95, 7.9, 8.9, 9.7], { sill: 0.42, head: 1.86 })
+  bay(k, base, grade(2.6, 0.5), bays.first, { sill: 0.3, head: 1.86, door: 1 })
+  bay(k, base, grade(8.4, 0.5), bays.second, { sill: 0.42, head: 1.86 })
   // Old joints and rainwater pipes in the plaster.
   k.box(9.76, 3.3, 0.012, 0.1, 2.6, 0.05, '#77706a')
   pipe(k, 4.7, 3.9, grade(4.7, 0.3))
@@ -495,7 +495,7 @@ function oldGable(f: Front) {
     k.box(x, 2.0, 0.17, 0.13, 0.36, 0.2, oak, -0.55)
     k.box(x, 2.14, 0.32, 0.13, 0.17, 0.2, oak, -0.3)
   }
-  bay(k, base, grade(21.3, 0.5), [19.98, 20.75, 21.75, 22.5], {
+  bay(k, base, grade(21.3, 0.5), bays.oldGable, {
     sill: 0.36,
     head: 1.76,
     door: 1,
@@ -553,9 +553,7 @@ function solarFront(f: Front) {
   const { k, base, grade } = f,
     z = -0.04
   const window: Hole = { x: 26.05, y: 3.12, w: 1.14, h: 1.58 }
-  const l = 23.76,
-    r = W - 0.12,
-    out = 1.08,
+  const { l, r, out } = solarRoom,
     top = 3.02
   plain(k, solar - 0.1, W, base, 2.7, z, buff.bed)
   masonry(
@@ -740,7 +738,7 @@ function stacks(k: Kit) {
 // Northampton Street. x runs from the yard corner to the garden corner.
 function shapedGable(f: Front) {
   const { k, base } = f
-  along(k, [0, -6.44], [0, 0], (w) => {
+  along(k, [0, -hall.gable], [0, 0], (w) => {
     const c = w / 2
     const curve: P2[] = []
     for (let i = 0; i <= 7; i++) {
@@ -782,11 +780,8 @@ function shapedGable(f: Front) {
     k.box(c, 5.3, 0.025, w + 0.04, 0.1, 0.09, 'stock:#dcc8b6')
     plain(k, 2.1, 4.88, 1.6, 4.5, 0.012, 'stock:#f6ead3')
     // Raking 18th-century buttresses die out under the bands.
-    for (const [l, r] of [
-      [0.62, 2.1],
-      [w - 1.56, w - 0.02],
-    ]) {
-      const out = 1.3,
+    for (const [l, r] of rakes) {
+      const out = rakeOut,
         top = 5.2
       const y = base
       facet(

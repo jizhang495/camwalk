@@ -13,7 +13,6 @@ import {
   white,
 } from './crippsBays'
 import {
-  beams,
   cloisterFloor,
   commonRoom,
   courtPlanting,
@@ -21,6 +20,7 @@ import {
   openStairs,
   rooms,
   roundStair,
+  seatBeams,
 } from './crippsGround'
 import { mertonCourt } from './crippsLodge'
 import { arms, inner, levels, type ArmName } from './crippsPlan'
@@ -57,7 +57,7 @@ export function eastGround(k: Kit) {
     for (const z of [-1.5, -8.1])
       k.cyl(28.8, (roof + slabs.low) / 2, z, 0.13, 0.13, slabs.low - roof, stone, 10)
   })
-  rooms(k, 'long', [2.6, 48.25], inner.long, -9.05, {
+  rooms(k, 'long', [2.62, 48.25], inner.long, -9.05, {
     stairs: [
       { at: [10.85, 12], up: -1 },
       { at: [31.1, 32.35], up: 1 },
@@ -77,11 +77,7 @@ export function eastGround(k: Kit) {
   // The edge stone of the hall, above the slope to the Fisher Building.
   inArm(k, 'middle', () => stand(k, [31.65, 31.95, -6.2, -1.8], -1.4, -0.39, concrete))
   roundStair(k)
-  beams(k, 'river', 'front', 5.4, 30.1)
-  beams(k, 'river', 'back', 6.7, 34)
-  beams(k, 'link', 'back', -2.9, 10.2)
-  beams(k, 'middle', 'back', 0.8, 21.9, false)
-  beams(k, 'middle', 'back', 25.7, 28.3, false)
+  seatBeams(k, 'w158932407')
   kerb(k, 'long', 'front', 0.4, 14.1)
   kerb(k, 'long', 'front', 18.4, 25)
   kerb(k, 'long', 'front', 29, 41.7)
@@ -111,7 +107,7 @@ export function westGround(k: Kit) {
     ],
     doors: [17.1, 45.4],
   })
-  beams(k, 'brook', 'front', 4.4, 42.2)
+  seatBeams(k, 'w158932420')
   courtPlanting(k, 'w158932420')
   mertonCourt(k)
 }

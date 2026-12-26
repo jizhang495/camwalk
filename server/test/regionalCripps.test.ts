@@ -13,6 +13,7 @@ import {
   crippsWalks,
   ends,
   paved,
+  seatOut,
   spot,
   type Arm,
 } from '../../client/src/three/regional/crippsPlan'
@@ -55,7 +56,7 @@ test('The bays fit the mapped outline and do not overlap', () => {
         const slack = i && [bay.kind, bays[i - 1].kind].includes('box') ? 0.7 : 0.06
         if (i) assert.ok(bay.from > bays[i - 1].to - slack, `${name} ${side} ${i} overlaps`)
         if (bay.kind !== 'box') continue
-        const out = side === 'fronts' ? arm.front + 1.27 : arm.back - 1.27
+        const out = side === 'fronts' ? arm.front + seatOut : arm.back - seatOut
         const place = spot(arm, (bay.from + bay.to) / 2, out)
         const off = Math.min(...sites.map((id) => toWall(place, id)))
         assert.ok(off < 0.75, `${name} ${side} box at ${bay.from} is ${off.toFixed(2)} m off`)

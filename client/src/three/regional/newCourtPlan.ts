@@ -110,6 +110,18 @@ function beside(outline: Vec2[], u: number, side: -1 | 1): Vec2[] {
   })
 }
 const ranges = (region.buildings.find((b) => b.id === 'w158913912')?.points ?? []).map(toPlan)
+/**
+ * Garden side of the link east of the tower, with the corner of the river end. Between these
+ * points newCourtRanges.ts draws straight walls where the map has a step, so the outline of
+ * the walkers takes the drawn corners.
+ */
+export const eastLink: Vec2[] = [
+  [36, -44.1],
+  [37, -38.6],
+  [37, -37.45],
+  [11.51, -37.45],
+]
+if (ranges.length) ranges.splice(35, 5, ...eastLink)
 
 /** Walkers can pass through both buildings. Each entry lists the parts of its outline that stay solid. */
 export const newCourtOpen: Record<string, OpenFloor> = {

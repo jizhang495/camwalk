@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
+import { flowerBed } from '../regional/chapelCourtLevels'
 import { library, penroseRange, west } from '../regional/chapelCourtPlan'
 import {
   aged,
@@ -14,7 +15,6 @@ import {
   lead,
   leaded,
   northward,
-  oak,
   parapet,
   penroseBrick,
   penroseTile,
@@ -49,7 +49,7 @@ import type { BuildingDetail } from './types'
 // St John's College. A gabled bay with a carved coat of arms over its door
 // stands beside the library, a timber bell turret rises behind it and three
 // tall arched windows light the ground floor towards the north.
-// https://commons.wikimedia.org/wiki/File:St_John%27s_College_Cambridge_chapel_court_02.JPG
+// https://commons.wikimedia.org/wiki/File:St_John%27s_College,_Cambridge,_chapel_court_02.JPG
 // https://www.geograph.org.uk/photo/6010736 (9 December 2018)
 // https://c20society.org.uk/?p=34386 (undated view by Tim Soar, with
 // the green board of the College Office beside the door)
@@ -61,7 +61,7 @@ const brick = 'stock:#c79c88',
   worn = 'stone:#c8b89a'
 // Survey lines of the range, in the frame of the library front.
 const bay = { l: 26.42, r: 29.87, v: 2.86, mid: 28.1, shoulder: 12.42, apex: 14.6 }
-const wall = { l: 30.02, r: 39.17, v: 1.13, back: -11.7 }
+const wall = { l: 30.02, r: 39.17, v: flowerBed.wall, back: -11.7 }
 const top = 15.9
 
 function doorway(k: Kit) {
@@ -399,8 +399,9 @@ export default {
       stack(k, 31.6, -7, 1.0, 1.5, 15.5, 19.2, 2)
       // Raised flower bed with a stone kerb below the tall windows.
       if (k.scope === 'district') {
-        block(k, 30.9, 39.1, wall.v, wall.v + 1.15, foot, 0.86, penroseBrick)
-        block(k, 30.84, 39.14, wall.v + 1.0, wall.v + 1.2, 0.86, 0.98, dressing)
+        const { l, r, deep, top, kerb } = flowerBed
+        block(k, l, r, wall.v, wall.v + deep, foot, top, penroseBrick)
+        block(k, l - 0.06, r + 0.04, wall.v + deep - 0.15, wall.v + deep + 0.05, top, top + kerb, dressing)
       }
     })
     return true

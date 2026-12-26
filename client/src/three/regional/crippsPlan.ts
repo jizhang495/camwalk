@@ -35,6 +35,8 @@ export const soffit = 2.25,
   storey = 2.72,
   below = soffit - storey
 export const levels = { eaves: soffit + 3 * storey, beam: 11.05, top: 11.65, pier: 11.75, deck: 10.95 }
+/** How far a window seat stands out from the face of the piers. */
+export const seatOut = 1.27
 
 // ---------------------------------------------------------------- Elevations
 
@@ -791,8 +793,9 @@ export const crippsFloors = paved.map(({ floor }) => floor)
 
 /** The stone rooms behind the cloister, with the round wall of the main stair. */
 export const block: Vec2[] = [
-  [-2.9, -1.7],
-  [0, -1.7],
+  // A low wall closes the deep window at this end.
+  [-2.9, -0.32],
+  [0, -0.32],
   [0, -0.02],
   [23.9, -0.02],
   [23.9, -4.5],
@@ -812,7 +815,7 @@ const corners = ([a, b, c, d]: Rect): Vec2[] => [
   [a, c],
 ]
 const ring = (name: ArmName, points: Vec2[]) => points.map(([u, v]) => at(name, u, v))
-/** Footings of the piers along the open sides. */
+/** Footings of the piers along the open sides, and the lowest window seats. */
 function footings(name: ArmName) {
   const { fronts, backs, front, back, posts } = arms[name] as Arm
   const { rooms } = arms[name] as Arm
@@ -824,7 +827,21 @@ function footings(name: ArmName) {
         ({ from, to }): Rect =>
           side === 'front' ? [from, to, front - deep, front] : [from, to, back, back + deep]
       )
-  return [...piers(fronts, 'front'), ...piers(backs, 'back'), ...posts].map((r) => ring(name, corners(r)))
+  // Below the rooms the window seats stand on the ground.
+  const seats = (bays: Bay[], side: 'front' | 'back') =>
+    bays
+      .filter(({ kind, from, to }) => kind === 'box' && under(side, (from + to) / 2))
+      .map(
+        ({ from, to }): Rect =>
+          side === 'front' ? [from, to, front, front + seatOut] : [from, to, back - seatOut, back]
+      )
+  return [
+    ...piers(fronts, 'front'),
+    ...piers(backs, 'back'),
+    ...posts,
+    ...seats(fronts, 'front'),
+    ...seats(backs, 'back'),
+  ].map((r) => ring(name, corners(r)))
 }
 const solids: Record<string, Vec2[][]> = {
   [east]: [
@@ -969,6 +986,36 @@ export const hedges: { arm: ArmName; from: number; to: number; v: number; height
   { arm: 'brook', from: 40.9, to: 43.7, v: -9.95, height: 1.1 },
 ]
 export const hedge = { depth: 0.85 }
+/** Openings between the piers of one side at the ground. */
+export function gaps(name: ArmName, side: 'front' | 'back', from: number, to: number) {
+  const arm: Arm = arms[name],
+    edge = arm[side]
+  const stops = [
+    ...(side === 'front' ? arm.fronts : arm.backs).filter((b) => b.kind === 'pier').map((b) => [b.from, b.to]),
+    ...arm.posts
+      .filter(([, , c, d]) => Math.min(Math.abs(c - edge), Math.abs(d - edge)) < 0.3)
+      .map(([a, b]) => [a, b]),
+  ].sort((a, b) => a[0] - b[0])
+  const result: [number, number][] = []
+  let at = from
+  for (const [a, b] of [...stops, [to, to]]) {
+    if (a > to + 0.01 || b < from) continue
+    if (a - at > 0.5) result.push([at, a])
+    at = Math.max(at, b)
+  }
+  return result
+}
+/** White beams at the height of a seat, which close the bays without a way in. */
+export const beams: { arm: ArmName; side: 'front' | 'back'; from: number; to: number; slope: boolean }[] = [
+  { arm: 'river', side: 'front', from: 5.4, to: 30.1, slope: true },
+  { arm: 'river', side: 'back', from: 6.7, to: 34, slope: true },
+  { arm: 'link', side: 'back', from: -2.9, to: 10.2, slope: true },
+  { arm: 'middle', side: 'back', from: 0.8, to: 21.9, slope: false },
+  { arm: 'middle', side: 'back', from: 25.7, to: 28.3, slope: false },
+  { arm: 'brook', side: 'front', from: 4.4, to: 42.2, slope: true },
+]
+/** Section of a beam: its middle inside the edge and above the paving, its depth and height. */
+export const beam = { inset: 0.34, y: 0.56, d: 0.34, h: 0.5 }
 /** Flower pot in the way in from Merton Court. */
 export const pots: Vec2[] = [at('brook', 32.6, -10.6)]
 export const crippsSolids: Solid[] = [
@@ -984,6 +1031,20 @@ export const crippsSolids: Solid[] = [
     )
   ),
   ...pots.map((place, i) => solidPost('cripps-pot-' + i, place, 0.6, 0.5)),
+  ...beams.flatMap(({ arm, side, from, to }, i) => {
+    const v = arms[arm][side] - (side === 'front' ? beam.inset : -beam.inset)
+    return gaps(arm, side, from, to).flatMap(([a, b], j) =>
+      solidLine(
+        `cripps-beam-${i}-${j}`,
+        ring(arm, [
+          [a, v],
+          [b, v],
+        ]),
+        beam.d,
+        beam.y + beam.h / 2
+      )
+    )
+  }),
   ...solidLine(
     'merton-court-wall',
     [lodgeAt(courtWall.u, courtWall.from), lodgeAt(courtWall.u, courtWall.to)],

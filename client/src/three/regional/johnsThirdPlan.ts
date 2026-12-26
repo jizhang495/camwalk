@@ -2,6 +2,7 @@ import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import type { OpenFloor } from './homePlan'
 import type { Floor } from './placeFloors'
+import { solidLine, type Solid } from './solidSpans'
 
 // Plan of Third Court at St John's College: the open arcade of the west range,
 // the passage through the south range and the level walk in front of both. The
@@ -34,6 +35,17 @@ export function crossing(p: Line, q: Line): Vec2 {
 
 // The library, from its river end to Second Court.
 export const libraryFront = lineOf([-102.3, -506.7], [-72.2, -491.2])
+/** Its garden side in five double bays, with a buttress between each two. */
+export const libraryGarden = lineOf([-67.8, -500.3], [-97.8, -515.1])
+export const libraryButtress = { half: 0.36, out: 1.12, at: [1, 2, 3, 4].map((i) => (libraryGarden.w * i) / 5) }
+export const thirdCourtSolids: Solid[] = libraryButtress.at.flatMap((x, i) =>
+  solidLine(
+    'johns-library-buttress-' + i,
+    [on(libraryGarden, x), on(libraryGarden, x, libraryButtress.out)],
+    2 * libraryButtress.half,
+    3
+  )
+)
 
 // The court front of the west range, from the south range to the library. The
 // last bay is a screen across the gap that lets light into the library.

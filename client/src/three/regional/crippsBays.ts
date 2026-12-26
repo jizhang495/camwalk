@@ -6,6 +6,7 @@ import {
   cloister,
   ends,
   levels,
+  seatOut,
   soffit,
   spot,
   storey,
@@ -228,7 +229,7 @@ function slot(k: Kit, { from, to, back = 1.5 }: Bay, floors: number[], rooms: bo
 
 /** A projecting window seat. Splayed fins stand at its corners, with a tall pane behind each. */
 function boxWindow(k: Kit, { from, to, mid }: Bay, floors: number[], wrap: boolean) {
-  const out = 1.27,
+  const out = seatOut,
     [x, w] = between(from, to)
   const edge = 0.37,
     high = storey - 0.4

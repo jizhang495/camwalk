@@ -4,8 +4,11 @@ import { foliage, leafyShrub } from '../plants'
 import { concrete, dark, inArm, pane, roach, sheetAt, stand, steel, stone, white, yawOf } from './crippsBays'
 import {
   arms,
+  beam,
+  beams,
   cloister,
   flights,
+  gaps,
   hedge,
   hedges,
   paved,
@@ -15,6 +18,7 @@ import {
   spot,
   type Arm,
   type ArmName,
+  type Bay,
 } from './crippsPlan'
 
 // The open cloister of the Cripps Building: paving, steps, the walls of rougher
@@ -73,36 +77,19 @@ export function cloisterFloor(k: Kit, site: string) {
   })
 }
 
-/** Openings between the piers of one side at the ground. */
-function gaps(arm: Arm, side: 'front' | 'back', from: number, to: number) {
-  const edge = side === 'front' ? arm.front : arm.back
-  const stops = [
-    ...(side === 'front' ? arm.fronts : arm.backs).filter((b) => b.kind === 'pier').map((b) => [b.from, b.to]),
-    ...arm.posts
-      .filter(([, , c, d]) => Math.min(Math.abs(c - edge), Math.abs(d - edge)) < 0.3)
-      .map(([a, b]) => [a, b]),
-  ].sort((a, b) => a[0] - b[0])
-  const result: [number, number][] = []
-  let at = from
-  for (const [a, b] of [...stops, [to, to]]) {
-    if (a > to + 0.01 || b < from) continue
-    if (a - at > 0.5) result.push([at, a])
-    at = Math.max(at, b)
-  }
-  return result
+/** White beams between the piers of one map building, some over a stone slope down to the bank. */
+export function seatBeams(k: Kit, site: string) {
+  for (const { arm, ...line } of beams) if (arms[arm].site === site) beamLine(k, arm, line)
 }
-
-/** A white beam between the piers at the height of a seat, over a stone slope down to the bank. */
-export function beams(k: Kit, name: ArmName, side: 'front' | 'back', from: number, to: number, slope = true) {
-  const arm: Arm = arms[name],
+function beamLine(k: Kit, name: ArmName, { side, from, to, slope }: Omit<(typeof beams)[number], 'arm'>) {
+  const edge = arms[name][side],
     s = side === 'front' ? 1 : -1
-  const edge = arm[side]
   inArm(k, name, () => {
-    for (const [a, b] of gaps(arm, side, from, to)) {
+    for (const [a, b] of gaps(name, side, from, to)) {
       const y = paving[name]((a + b) / 2) - cloister,
         x = (a + b) / 2,
         w = b - a
-      k.box(x, y + 0.56, edge - s * 0.34, w, 0.5, 0.34, white)
+      k.box(x, y + beam.y, edge - s * beam.inset, w, beam.h, beam.d, white)
       // The edge of the paving, and the ground stop below it.
       k.box(x, y - 0.71, edge - s * 0.2, w, 1.4, 0.42, concrete)
       if (!slope) continue
@@ -127,7 +114,7 @@ export function kerb(k: Kit, name: ArmName, side: 'front' | 'back', from: number
   const arm: Arm = arms[name],
     s = side === 'front' ? 1 : -1
   inArm(k, name, () => {
-    for (const [a, b] of gaps(arm, side, from, to))
+    for (const [a, b] of gaps(name, side, from, to))
       k.box(
         (a + b) / 2,
         paving[name]((a + b) / 2) - cloister - 0.6 + height,
@@ -161,13 +148,15 @@ export function rooms(
     const slots = (s > 0 ? arm.backs : arm.fronts).filter(
       (b) => b.kind === 'slot' && b.from > from && b.to < to
     )
-    const cuts = [
-      ...new Set([from, ...stairs.flatMap(({ at }) => at), ...slots.flatMap((b) => [b.from, b.to]), to]),
-    ].sort((a, b) => a - b)
+    // The core ends 2 cm inside the piers beside a slot, so that no face lies in the plane of theirs.
+    const ends = ({ from, to }: Bay): Vec2 => [from - 0.02, to + 0.02]
+    const cuts = [...new Set([from, ...stairs.flatMap(({ at }) => at), ...slots.flatMap(ends), to])].sort(
+      (a, b) => a - b
+    )
     for (const [i, b] of cuts.slice(1).entries()) {
       const a = cuts[i],
         u = (a + b) / 2
-      const notch = slots.find((slot) => u > slot.from && u < slot.to)
+      const notch = slots.find((slot) => u > ends(slot)[0] && u < ends(slot)[1])
       const near = stairs.some(({ at }) => u > at[0] && u < at[1]) ? line - s * 1.5 : line
       const far = notch ? (s > 0 ? arm.back : arm.front) + s * (notch.back! + 0.04) : outer
       stand(k, [a, b, far, near], base, top, roach)
@@ -354,7 +343,7 @@ export function roundStair(k: Kit) {
       )
     }
     stand(k, [22.42, 22.62, -4.75, -1.9], -2.7, soffit, roach)
-    stand(k, [21.4, 23.95, -1.9, -0.02], -2.7, soffit + 0.04, roach)
+    stand(k, [21.4, 23.95, -1.9, -0.62], -2.7, soffit + 0.04, roach)
     // Winding treads round the end of the middle wall.
     for (let i = 0; i < 6; i++) {
       const a = -(Math.PI * (i + 0.5)) / 6

@@ -14,7 +14,7 @@ import {
   traceried,
 } from '../regional/johnsLibraryWork'
 import { courtGround } from '../regional/johnsThirdGround'
-import { libraryFront, lineOf, on } from '../regional/johnsThirdPlan'
+import { libraryButtress, libraryFront, libraryGarden, lineOf, on } from '../regional/johnsThirdPlan'
 import {
   boarded,
   cornerStones,
@@ -29,7 +29,6 @@ import {
   ogeeMerlons,
   onCourt,
   opening,
-  pale,
   parapet,
   pierced,
   rosy,
@@ -82,7 +81,7 @@ const lower = 4.0,
 const bays = 10,
   pitch = libraryFront.w / bays
 const centre = (i: number) => pitch * (i + 0.5)
-const garden = lineOf([-67.8, -500.3], [-97.8, -515.1]),
+const garden = libraryGarden,
   party = lineOf([-72.2, -491.2], [-67.8, -500.3]),
   west = lineOf([-97.8, -515.1], [-102.3, -506.7])
 
@@ -243,14 +242,15 @@ function gardenFront(k: Kit, w: number, base: number) {
     [10.84, 0.1, 0.15, stained],
   ])
   parapet(k, [[0, 12.0], [w, 12.0]], string, mellow, { cap: 0.12 }) // prettier-ignore
-  for (let i = 1; i < 5; i++)
-    k.at((w * i) / 5, 0, 0, 0, () =>
+  const { half, out } = libraryButtress
+  for (const x of libraryButtress.at)
+    k.at(x, 0, 0, 0, () =>
       buttress(
         k,
-        0.36,
+        half,
         [
-          [1.12, base],
-          [1.12, 1.0],
+          [out, base],
+          [out, 1.0],
           [1.02, 1.12],
           [1.02, 3.9],
           [0.72, 4.5],
@@ -465,7 +465,7 @@ function riverEnd(k: Kit, base: number) {
         river,
         { stone: ashlar, foot: 1.75 }
       )
-      k.box(0, 11.7, 0.02, 0.92, 1.0, 1.0, ashlar)
+      k.box(0, 11.7, 0.02, 0.96, 1.0, 1.0, ashlar)
       k.at(0, 0, 0.04, 0, () => pinnacle(k, 12.2, 0.66, 4.05))
     })
 }

@@ -29,6 +29,8 @@ import { lutyensSolids } from './lutyensPlan'
 import { magdaleneSolids } from './magdalenePlan'
 import { mawsonSolids } from './mawsonPlan'
 import { mertonSolids } from './mertonPlan'
+import { mertonHallSolids } from './mertonHallPlan'
+import { thirdCourtSolids } from './johnsThirdPlan'
 import { newnhamSolids } from './newnhamPlan'
 import { parkStreetSolids } from './parkStreetPlan'
 import { parkTerraceEdges } from './parkTerracePlan'
@@ -104,7 +106,8 @@ export const districtWalls: Record<string, Solid[]> = {
 // St Martin's on Suez Road reaches past its outline and has a garage, a fence and bollards.
 // No. 128 opposite has a garage behind it and shrubs in front.
 // Chapel Court at Jesus College has an iron screen, Second Court two clipped yews.
-// Merton House has a garden wall and a yard wall.
+// Merton House has a garden wall and a yard wall. Merton Hall has window bays and
+// the Old Library of St John's buttresses that stand outside the mapped outline.
 // 73 Sedgwick Street, Jubilee Terrace and Cavendish Place have gates, garden walls and fences.
 // The Austin Robinson Building has a fence and a gate, a porch and shrubs.
 // Clough Hall has railings, a hedge, seats and cycle stands.
@@ -136,6 +139,8 @@ export const regionalWalls = [
   ...sturtonYardSolids,
   ...jesusCourtSolids,
   ...mertonSolids,
+  ...mertonHallSolids,
+  ...thirdCourtSolids,
   ...stMartinSolids,
   ...suezHomesSolids,
   ...economicsSolids,

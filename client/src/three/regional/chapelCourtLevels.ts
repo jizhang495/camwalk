@@ -2,7 +2,7 @@ import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import { northAt, west, westAt, axis, porch } from './chapelCourtPlan'
 import type { Floor } from './placeFloors'
-import { frameAt, solidLine, solidPost, type Solid } from './solidSpans'
+import { frameAt, solidBox, solidLine, solidPost, type Solid } from './solidSpans'
 
 // Levels of the sunken court between the library and the Chapel. The survey
 // has a round floor at 7.0 m below lawns and paths at 7.8 m. The game's ground
@@ -273,6 +273,8 @@ const wallSolids = courtWalls
     }))
   )
   .filter((s) => s.height > 0.29)
+/** Raised bed below the tall windows of the north range by Penrose, in the frame of the library front. */
+export const flowerBed = { l: 30.9, r: 39.1, wall: 1.13, deep: 1.15, top: 0.86, kerb: 0.12 }
 export const courtSolids: Solid[] = [
   ...wallSolids,
   ...solidLine('chapel-court-bastion', bastionLine, bastion.thick, 0.5, 2).map((s) => ({
@@ -280,4 +282,13 @@ export const courtSolids: Solid[] = [
     height: bastion.coping - ground(s.centre),
   })),
   ...pots.map(({ place, size }, i) => solidPost('chapel-court-pot' + i, place, size, 0.8, west.yaw)),
+  solidBox(
+    'chapel-court-bed',
+    westAt,
+    (flowerBed.l + flowerBed.r) / 2,
+    flowerBed.wall + flowerBed.deep / 2,
+    flowerBed.r - flowerBed.l,
+    flowerBed.deep,
+    flowerBed.top
+  ),
 ]
