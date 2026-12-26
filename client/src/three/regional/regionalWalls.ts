@@ -50,6 +50,7 @@ import type { Solid } from './solidSpans'
 import { sturtonYardSolids } from './sturtonYardPlan'
 import { unitarianSolids } from './unitarianPlan'
 import { trafalgarSolids } from './trafalgarPlan'
+import { westRoadHouseSolids } from './westRoadHousesPlan'
 import { westRoadMusicSolids } from './westRoadMusicPlan'
 import { toiletSolids } from './commonToiletsPlan'
 import { newSquareSolids } from './newSquarePlan'
@@ -80,6 +81,7 @@ export const districtWalls: Record<string, Solid[]> = {
     ...librarySolids,
     ...ashbySolids,
   ],
+  westRoadHouses: westRoadHouseSolids,
   westRoadMusic: westRoadMusicSolids,
 }
 // The Cripps Building has hedges beside its cloister, the flats of Golding Road have

@@ -36,6 +36,7 @@ import { unionId, unionRing } from './unionPlan'
 import { championId, championRing } from './kingStreetPlan'
 import { churchRing } from './stMartinPlan'
 import { drumRing, toilets } from './commonToiletsPlan'
+import { westRoadRings } from './westRoadHousesPlan'
 import { corner as newSquareCorner, cornerRing } from './newSquarePlan'
 import { graftonCeilings, graftonId, graftonRing } from './graftonPlan'
 import { thodayRings } from './thodayCornersPlan'
@@ -91,6 +92,9 @@ openRings.set('w171463868', sevenARing(points('w171463868')))
 for (const [id, ring] of kimberleyRings) openRings.set(id, ring)
 // The corners below the turrets of Richmond Terrace and St John's Road are cut off.
 for (const [id, ring] of richmondRings(points)) openRings.set(id, ring)
+||||||| parent of 80c3d441 (Draft the four Selwyn houses on West Road and Grange Road)
+// The hostels on West Road and 38 and 40 Grange Road have bays and a recess that the map leaves out.
+for (const [id, ring] of westRoadRings) openRings.set(id, ring)
 // The boathouses and houses below Banhams Close stand square to their own fronts.
 for (const [id, ring] of boatRings) openRings.set(id, ring)
 // The shops of 15 and 16 Bridge Street stand back under two jetties, with a way in to Jordan’s Yard.
