@@ -3,14 +3,18 @@ import { test } from 'node:test'
 import { withinCity } from '@camwalk/shared'
 import { region } from '../../client/src/geo/region'
 import views from '../../client/src/geo/regionalBlockViews.json'
+import { radius } from '../../client/src/three/motor'
 import { blockPlans } from '../../client/src/three/regional/homeBlockPlan'
 import { roofPieces } from '../../client/src/three/regional/homeBlockPaint'
 import { homePlans } from '../../client/src/three/regional/homePlan'
 import { duplicateOutlines } from '../../client/src/three/regional/outlines'
 import { placeHomes } from '../../client/src/three/regional/places'
+import { roadSection } from '../../client/src/three/regional/roadSection'
 import { scenery } from '../../client/src/three/regional/scenery'
 import { shopRows } from '../../client/src/three/regional/streetStudies'
 import { terracePlots } from '../../client/src/three/regional/terracePlan'
+import { streetClear } from '../../client/src/three/streetPlan'
+import { walkHeight } from '../../client/src/three/walkHeight'
 import { assignments } from '../../tools/region/batches.mjs'
 
 // Survey #78. Follow the full building ID even if its street belongs to another
@@ -108,6 +112,73 @@ const adjoining = new Set([
 ])
 
 const buildings = assignments(region).filter((e) => e.kind === 'buildings' && withinCity(...e.anchor))
+
+test('The five paved passages leave space for a walker through both thresholds', () => {
+  // Follow the visible paving. The source line can run through a party wall
+  // or trace the perimeter of the passage, as it does at Selwyn.
+  const drive = roadSection(region.roads.find((r) => r.id === 'w1494372473')!, 0)
+  function approach(t: number, offset: number): [number, number] {
+    const [x, , z] = drive.point(t, offset, 0)
+    return [x, z]
+  }
+  const lanes: [string, [number, number][]][] = [
+    [
+      'Causewayside',
+      [
+        approach(-2.71 / drive.d, -0.245),
+        approach(0, 1.985),
+        approach(1, 2.075),
+        approach(1 + 2.48 / drive.d, -0.37),
+      ],
+    ],
+    [
+      'Selwyn',
+      [
+        [-820.3, 332.4],
+        [-817.3, 332.6],
+        [-808.8, 333.2],
+        [-802.6, 333.7],
+      ],
+    ],
+    [
+      'Varsity House',
+      [
+        [1442.049, -413.71],
+        [1440.37, -413.338],
+        [1428.85, -410.785],
+        [1427.258, -410.433],
+        [1426.116, -410.179],
+      ],
+    ],
+    [
+      'Winstanley Court',
+      [
+        [1987.631, -16.726],
+        [1975.347, -22.081],
+      ],
+    ],
+    [
+      'Ditchburn',
+      [
+        [1378.5, 299.4],
+        [1385, 301.9],
+      ],
+    ],
+  ]
+  for (const [name, points] of lanes) {
+    for (let i = 1; i < points.length; i++) {
+      const [x0, z0] = points[i - 1]
+      const [x1, z1] = points[i]
+      const steps = Math.ceil(Math.hypot(x1 - x0, z1 - z0) / 0.04)
+      for (let j = 0; j <= steps; j++) {
+        const x = x0 + ((x1 - x0) * j) / steps
+        const z = z0 + ((z1 - z0) * j) / steps
+        assert.ok(streetClear(x, z, radius, false, walkHeight(x, z)), name + ' blocked at ' + [x, z])
+      }
+    }
+  }
+})
+
 const blocks = new Set(views.map((v) => v.id))
 const duplicates = duplicateOutlines(region.buildings)
 function rendererCount(id: string) {

@@ -29,8 +29,13 @@ export default {
             road: 'w58535225',
             eaves: 5.2,
             ridge: 6.9,
-            depth: 7.47,
-            rear: [4.93, 6.42, 'gable'],
+            // The court corner has only 2.68 m between the mapped
+            // outline and the kerb at the playable edge. Allow 0.68 m
+            // for the roof overhang and recess on the High Street side.
+            // Keep the return on its mapped garden line.
+            setBack: 0.68,
+            depth: 6.79,
+            add: [{ at: [0, 4.96, 6.79, 14.52], wing: [4.93, 6.42, 'gable'] }],
             lower: [
               [0.23, 2.39, 3],
               [0.77, 2.33, 3],

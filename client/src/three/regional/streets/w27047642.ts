@@ -248,8 +248,9 @@ export default {
       heads: [2.14, 4.97],
       cover: 'plain:#644e43',
       homes: [
-        ['w430755415', 'L', { paint: navy, porch: 'none', garden: 'beds' }],
-        ['w430755413', 'R', { ...redStack, ...canopy, paint: oxide, garden: 'wall' }],
+        // Keep the southern return open and bring the two doors together.
+        ['w430755415', 'R', { paint: navy, porch: 'none', garden: 'open', paving: 'block' }],
+        ['w430755413', 'L', { ...redStack, ...canopy, paint: oxide, garden: 'wall' }],
         ['w430755409', 'L', { ...canopy, paint: pine, garden: 'wall', paving: 'block' }],
         ['w430755400', 'R', { ...narrow, paint: slate, upper: ivory, split: 2.72 }],
         ['w430755396', 'L', { ...redStack, paint: chalk, garden: 'hedge' }],

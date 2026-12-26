@@ -137,6 +137,13 @@ export default {
         walls: { 2: ['.w', '.T'], 0: ['w', '.'] },
         widths: { 2: [0.188, 1.65] },
         sizes: { w: [1, 1.2, 2], T: [1.31, 2.65, 0] },
+        // Estimate 3.15 m of flags along w134565688 beyond the skew eastern return.
+        paths: [
+          [
+            [1.01, 4.28],
+            [0.965, 7.43],
+          ],
+        ],
       },
     ],
     [

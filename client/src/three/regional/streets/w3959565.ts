@@ -88,7 +88,7 @@ export default {
       'courtFlats',
       {
         ...rail,
-        walls: { 0: ['WnwW', 'WDwW'], 2: ['Wwwn'], 3: ['.n..', 'nWWn'] },
+        walls: { 0: ['WnwW', 'WDwW'], 2: ['Wwwn'] },
         widths: { 0: [3.03, 2.44, 2.29, 3.07] },
         gablets: [[0, 0.39, 4.74, 1.34]],
       },

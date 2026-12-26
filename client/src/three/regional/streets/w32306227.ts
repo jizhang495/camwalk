@@ -18,6 +18,10 @@ import type { StreetStudy } from '../streetStudies'
 const avenue = {
   type: 'councilPlain',
   road: 'w23911370',
+  // The route has only the northern footway at the playable perimeter.
+  // Set back the hedges and continue the drives across the grass strip.
+  footway: 6.6,
+  crossing: 4.65,
   edge: 0,
   wall: 'render:#e7ddc5',
   cover: 'plain:#715044',

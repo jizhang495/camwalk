@@ -129,7 +129,8 @@ export default {
       eaves: 4.95,
       ridge: 7.2,
       outrigger: false,
-      garden: 'hedge',
+      // A straight hedge cuts across the skew approach at the bend.
+      garden: 'open',
       homes: [
         [
           'w73493594',

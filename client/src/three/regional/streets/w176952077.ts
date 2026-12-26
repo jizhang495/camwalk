@@ -113,7 +113,9 @@ export default {
             each: {
               0: { paint: '#344b58', garden: 'rail', panes: [2, 1] },
               1: { paint: '#375246', porch: 'none', loft: ['light'] },
-              2: { paint: '#713d38', garden: 'privet', paving: 'tiles', doorStyle: 'stained' },
+              // The street turns away at the corner. Leave room to
+              // approach this door obliquely across an open garden.
+              2: { paint: '#713d38', garden: 'open', door: 1.3, paving: 'tiles', doorStyle: 'stained' },
             },
           },
         ],

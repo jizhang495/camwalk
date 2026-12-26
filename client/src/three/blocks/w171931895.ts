@@ -108,7 +108,8 @@ export default {
   id: 'w171931895',
   name: 'DFS Cambridge',
   aliases: ['DFS'],
-  view: [2225, -982.38, 2236.4, -964.65, 4.03],
+  // On w1361715771, sighting the entrance between the two roadside trees.
+  view: [2221.8, -978.85, 2236.4, -964.65, 4.03],
   eaves,
   roofRise: 1.8,
   mass(k, site) {
