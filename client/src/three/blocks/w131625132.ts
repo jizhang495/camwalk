@@ -31,7 +31,7 @@ function yard(wall: Wall) {
 export default {
   id: 'w131625132',
   name: 'Downing west yard D039',
-  view: [254.57, 228.271, 254.329, 220.676, 1.809],
+  view: [253.275, 225.311, 254.329, 220.676, 1.809],
   wall: brick,
   roof,
   eaves,
