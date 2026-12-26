@@ -18,9 +18,9 @@ export function paintCyprusTrees(k: Kit, way: string) {
         girth: tree.girth,
         tints: tree.narrow ? needles : leaf,
         bark: '#675d51',
-        limbs: tree.narrow ? 13 : 12,
-        sprays: tree.r > 3 ? 62 : 44,
-        size: tree.r > 3 ? 0.68 : 0.48,
+        limbs: tree.r > 3 ? 20 : 13,
+        sprays: tree.r > 3 ? 74 : 46,
+        size: tree.r > 3 ? 0.86 : 0.5,
         tight: 0.8,
       })
 }

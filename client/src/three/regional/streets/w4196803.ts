@@ -46,28 +46,26 @@ export default {
   tarmac: true,
   posts: [
     [0, 1, 38.5, 'lamp'],
-    [0, -1, 62.2, 'pole'],
-    [0, 1, 73.6, 'lamp'],
-    [0, -1, 98.2, 'pole'],
-    [0, 1, 110.6, 'lamp'],
-    [0, -1, 139.5, 'pole'],
+    [0, -1, 59.3, 'pole'],
+    [0, 1, 76, 'lamp'],
+    [0, -1, 107.4, 'pole'],
+    [0, 1, 114.6, 'lamp'],
+    [0, -1, 133.2, 'pole'],
   ],
-  // The survey has cars along both kerbs. None stand opposite each other here, so that
-  // routes find a way between them.
+  // The survey has cars along both kerbs. These stand between the pairs of front doors and
+  // none opposite another, so that routes find a way between them.
   parking: [
-    [0, 45.2, -1.9, 3],
-    [0, 52.8, 1.9, 0],
-    [0, 58.6, 1.88, 5],
-    [0, 66.4, -1.9, 1],
-    [0, 71.9, -1.88, 6],
-    [0, 80.4, 1.9, 2],
-    [0, 86.2, 1.91, 4],
-    [0, 93.6, -1.9, 0],
-    [0, 102.2, 1.9, 6],
-    [0, 107, -1.88, 2],
-    [0, 115.4, 1.9, 1],
-    [0, 121.4, -1.9, 5],
-    [0, 131.2, -1.9, 4],
+    [0, 47.9, -1.9, 3],
+    [0, 58.9, -1.88, 5],
+    [0, 69.6, -1.9, 1],
+    [0, 75.1, 1.9, 0],
+    [0, 79.9, -1.88, 6],
+    [0, 90, 1.9, 2],
+    [0, 100.3, -1.9, 4],
+    [0, 106.7, 1.88, 6],
+    [0, 114.2, 1.9, 1],
+    [0, 122.2, -1.9, 2],
+    [0, 132.9, -1.88, 5],
   ],
   homes: [
     // East side, odd numbers. 1 and 3.
@@ -154,11 +152,13 @@ export default {
       stack: 'none',
       homes: [['w132705109', 'R', { paint: '#33453f', outrigger: { two: 2.3, one: 2 }, yard: shed(east) }]],
     },
-    // 21 to 25.
+    // 21 to 25. On the map they stand so far forward that no pavement is left. They are drawn
+    // 0.35 m further back, in line with 9 to 17.
     {
       ...wide,
       type: 'lintelRow',
       edge: 2,
+      setBack: 0.35,
       eaves: 5.7,
       ridge: 7.5,
       depth: 7.6,
