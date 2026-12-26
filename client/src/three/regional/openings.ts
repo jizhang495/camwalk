@@ -23,6 +23,8 @@ import { cafeRing, greenhalghRing } from './wesleyRangesPlan'
 import { unionId, unionRing } from './unionPlan'
 import { championId, championRing } from './kingStreetPlan'
 import { churchRing } from './stMartinPlan'
+import { drumRing, toilets } from './commonToiletsPlan'
+import { corner as newSquareCorner, cornerRing } from './newSquarePlan'
 
 // The map draws one outline for all storeys. These buildings stand open below
 // or beside an upper floor, so walkers need the outline of the lower walls.
@@ -91,6 +93,10 @@ openRings.set(unionId, unionRing)
 openRings.set(championId, championRing(points(championId)))
 // St Martin's Church is narrower than its outline, and its main doors stand in a recess.
 openRings.set('w165213144', churchRing)
+// The rounded house at 35 New Square stands outside the mapped line, and the
+// dome of the toilets on Midsummer Common covers a walk round their walls.
+openRings.set(newSquareCorner.id, cornerRing)
+openRings.set(toilets.id, drumRing)
 
 /** Upper storeys and door canopies above open ground, as ceilings for the camera. */
 export const overhead: { roof: Vec2[]; low: number; high: number }[] =

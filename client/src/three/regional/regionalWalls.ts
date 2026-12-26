@@ -48,6 +48,9 @@ import { sturtonYardSolids } from './sturtonYardPlan'
 import { unitarianSolids } from './unitarianPlan'
 import { trafalgarSolids } from './trafalgarPlan'
 import { westRoadMusicSolids } from './westRoadMusicPlan'
+import { toiletSolids } from './commonToiletsPlan'
+import { newSquareSolids } from './newSquarePlan'
+import { eastHouseSolids } from './jesusEastHousePlan'
 
 // What walkers and routes have to go round in the eight newer districts:
 // walls, hedges, railings, shut gates, posts and seats. None is on the map.
@@ -135,4 +138,7 @@ export const regionalWalls = [
   ...economicsSolids,
   ...catharineSolids,
   ...cloughSolids,
+  ...newSquareSolids,
+  ...toiletSolids,
+  ...eastHouseSolids,
 ]
