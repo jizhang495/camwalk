@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "Thornton Close, hipped roofs on the south side",
+      "source": "https://commons.wikimedia.org/wiki/File:Thornton_Close_-_geograph.org.uk_-_3154119.jpg",
+      "windows": "Geograph 3154119, 1 September 2012. Looking along this stretch of Thornton Close the right-hand row has red brick, pale casements with small opening lights below the eaves, brown hips and brick stacks. The April 2022 cultural heritage statement dates the estate to the 1960s. https://www.scambs.gov.uk/media/c5agd5ld/cd126-environmental-statement-appendix-84-cultural-heritage-statement-april-2022.pdf#page=13"
+    },
+    {
+      "name": "Low side and garden return",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The regional catalogue has no fitted height here. Environment Agency 2022 composite surface minus terrain near TL 4325 6083 suggests a short crest around 7.7 m over the main body, with a much lower strip continuing behind it. An attached garage and porch are documented elsewhere on the street in undated particulars at https://media.onthemarket.com/properties/8407933/1292016079/document-0.pdf."
+    }
+  ],
+  "issues": [
+    "The hedge and neighbouring buildings conceal the ground floor in the 2012 street view. The left-hand garage, flat roof extent, joinery, hood, chimney position, side and rear windows are inferred. The surface and map are slightly displaced. The walls retain the mapped position."
+  ]
+}
