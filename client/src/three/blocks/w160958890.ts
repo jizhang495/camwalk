@@ -1,4 +1,5 @@
 import { butteryFront } from '../regional/butteryFront'
+import { avenueBacks } from '../regional/newnhamAvenue'
 import { inFrame } from '../regional/newnhamLibrary'
 import type { BuildingDetail } from './types'
 
@@ -21,6 +22,7 @@ const model: BuildingDetail = {
   roofRise: 0,
   mass(k, site) {
     inFrame(k, site, 12, 13, (p, base) => butteryFront(k, p, base))
+    avenueBacks(k)
     return true
   },
 }

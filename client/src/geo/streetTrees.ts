@@ -5,6 +5,17 @@ import type { Vec2 } from './index'
 // estimating stem positions on the verge beyond the 1.88 m footways.
 // Each row is the source X and Z, optionally followed by the stem Z and the stem X.
 const positions: [number, number, number?, number?][] = [
+  // w3997769 between the college buildings. The planes stand at the kerb here, with the pavement
+  // between them and the wall of the library, https://www.geograph.org.uk/photo/5525372 (2017).
+  // The kerb follows residentialKerbs.ts.
+  [-736.8, 400.2, 400.35],
+  [-717.2, 400.2, 400.47],
+  [-697.5, 400.3, 400.5],
+  [-677.7, 400.6, 401.05],
+  [-664, 400.8, 401.62],
+  [-647, 400.8, 401.99],
+  [-630.5, 401.3, 402.31],
+  [-603.8, 401.8, 402.37],
   // w3997769, then w1590428804, west to east
   [-601, 393.6],
   [-593.9, 402.1, 405.8],

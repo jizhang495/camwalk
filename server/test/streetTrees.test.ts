@@ -19,6 +19,7 @@ test('Each guarded street tree matches one rendered stem, with the avenue clear 
     assert.equal(streetClear(...p, 0.01), false, p.join())
     if (p[0] > 0) continue
     count++
+    if (p[0] < -602) continue // At the kerb before Newnham College, see below.
     assert.equal(pavementLift(...p), 0)
     for (const f of [east, west]) {
       const clearance = roadWidth(f) / 2 + footWidth(f) + 0.5
@@ -26,7 +27,25 @@ test('Each guarded street tree matches one rendered stem, with the avenue clear 
         assert.ok(nearest(...p, f.points[i - 1], f.points[i]) >= clearance ** 2, p.join())
     }
   }
-  assert.equal(count, 21)
+  assert.equal(count, 29)
+})
+
+test('The planes before Newnham College stand behind the kerb, with room to walk between them and the walls', () => {
+  const planes = [...streetTrees.values()].filter(([x]) => x < -602)
+  assert.equal(planes.length, 8)
+  for (const [x, z] of planes) {
+    const i = west.points.findIndex((p, j) => j && x < p[0]) - 1
+    const { point, half, d } = roadSection(west, i)
+    const t = (x - west.points[i][0]) / (west.points[i + 1][0] - west.points[i][0])
+    const [, , kerb] = point(t, half, 0)
+    assert.ok(z > kerb + 0.35, `${x} stands on the road`)
+    assert.ok(pavementLift(x, z) > 0, `${x} stands behind the pavement`)
+    // Along the avenue past the stem, as wide as a walker needs.
+    for (let s = -1.5; s <= 1.5; s += 0.25) {
+      const [px, , pz] = point(t + s / d, half, 0)
+      assert.ok(streetClear(px, z - kerb + pz + 0.75, 0.33), `${x}: no way past at ${s}`)
+    }
+  }
 })
 
 test('No tree between Vinery Road and Perne Road stands in a carriageway', () => {

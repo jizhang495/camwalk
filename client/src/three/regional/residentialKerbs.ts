@@ -14,6 +14,23 @@ export type KerbFit = {
 }
 
 export const residentialKerbs: Record<string, KerbFit | undefined> = {
+  // Sidgwick Avenue before Newnham College. The mapped line runs close to the south side, only
+  // 2.8 m from the Buttery. Bring that kerb in for the pavement and the planes, as in
+  // https://www.geograph.org.uk/photo/5525372 (2017), with 4.6 m or more of road left.
+  w3997769: {
+    kerbs: [undefined, [0, 0], [0, -1.2], [0, -1.2], [0, 0]],
+    bends: {
+      1: [[10, 0, -1.2]],
+      2: [
+        [6, 0, -1.2],
+        [14, -0.3, -1.6],
+        [45, -0.3, -1.6],
+        [55, 0, -1.2],
+      ],
+      3: [[30, 0, -1.2]],
+    },
+  },
+
   // Lawrence Weaver Road. Allow 1.4 m each side for the red cycle lanes.
   // Keep the mitre at the NIAB entrance, taper into the divided approach
   // at the south end and finish at the flush crossing on Galton Road.

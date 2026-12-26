@@ -187,7 +187,8 @@ test('Both pavements of Elsworth Place pass the two gables at the Hills Road ent
 })
 
 test('The fitted kerbs leave room for a car and keep the inside of each bend from folding over', () => {
-  const ways = new Map(coverage.filter((e) => e.kind === 'roads').map(({ feature }) => [feature.id, feature]))
+  // Sidgwick Avenue lies outside those batches, so look the ways up on the whole map.
+  const ways = new Map(region.roads.map((way) => [way.id, way]))
   for (const [id, fit] of Object.entries(residentialKerbs)) {
     const way = ways.get(id)!
     assert.ok(way && fit, id)
