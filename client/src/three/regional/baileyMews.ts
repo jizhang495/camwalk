@@ -54,8 +54,8 @@ import { hedge } from './placeParts'
 // Seen: https://www.geograph.org.uk/photo/6447929 (30 April 2020), the flats above the common with
 // two gables on a bay, single gable, hood and paired roof windows, and the flats behind them.
 // https://www.geograph.org.uk/photo/5455386 (9 July 2017), the end of the corner block on Auckland
-// Road. Sale and letting pictures of the mews without a date (rightmove.co.uk) were looked at for
-// the garages, the diamonds in the gables, the way through and the garden walls.
+// Road. The garages, the diamonds in the gables, the way through and the garden walls are estimates
+// from undated sale pictures, which cannot be cited.
 // Measured: eaves, ridges, bays and the step in the roof in the Environment Agency 1 m survey of
 // 11 December 2019. The roof of the town houses is level while the ground falls to the north.
 // Estimates: all rear and end walls, the stairs, the open front of the shelter and the ages of

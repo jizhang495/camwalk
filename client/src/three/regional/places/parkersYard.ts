@@ -7,7 +7,7 @@ import { bins, fence, yard } from './plans/parkersYard'
 
 // Old concrete slabs in front of Parker's Terrace, tarmac beyond them, wheeled bins along
 // the wall of the works and a black boarded fence at the end. All of it is on
-// https://www.geograph.org.uk/photo/4583241 (25 July 2015). Sizes are estimates.
+// https://www.geograph.org.uk/photo/4583241 (22 July 2015). Sizes are estimates.
 const slabs = ['#9a978f', '#918e87', '#a09d95', '#8b8982', '#96938b']
 
 export default {

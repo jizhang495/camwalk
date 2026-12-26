@@ -2,13 +2,13 @@
   "frontages": [
     {
       "name": "Front of No 43",
-      "source": "https://www.rightmove.co.uk/",
-      "windows": "Garage, white door in a porch, two windows and a gablet over the door, as sale pictures of this row without a date show."
+      "source": "https://www.openstreetmap.org/way/877670323",
+      "windows": "The map gives the outline. Garage, white door in a porch, two windows and a gablet over the door."
     }
   ],
   "issues": [
     "Roof lines, eaves, bays and stacks follow the Environment Agency 1 m height survey of 11 December 2019.",
-    "All six houses follow one design. The garden side is an estimate."
+    "The front is an estimate from undated sale pictures of this row, which cannot be cited. All six houses follow one design. The garden side is an estimate."
   ],
   "lastVerified": "2026-12-26"
 }

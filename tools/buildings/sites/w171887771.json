@@ -2,8 +2,8 @@
   "frontages": [
     {
       "name": "Mews front with four bays of paired gables",
-      "source": "https://www.rightmove.co.uk/",
-      "windows": "Sale pictures without a date show dark windows, orange gables with a diamond of open bricks, slated hoods over garden doors, a way through two storeys high and low garden walls. They were looked at and are not used in the walk."
+      "source": "https://www.openstreetmap.org/way/171887771",
+      "windows": "The map gives the outline. Dark windows, orange gables with a diamond of open bricks, slated hoods over garden doors, a way through two storeys high and low garden walls."
     },
     {
       "name": "Seen from the common behind the block above it",
@@ -13,7 +13,7 @@
   ],
   "issues": [
     "Roof lines, eaves, bays and stacks follow the Environment Agency 1 m height survey of 11 December 2019.",
-    "The rear and end walls, with the stairs in them, are estimates. The survey shows single gablets at the back, which are drawn over the stairs.",
+    "The front to the mews is an estimate from undated sale pictures, which cannot be cited. The rear and end walls, with the stairs in them, are estimates. The survey shows single gablets at the back, which are drawn over the stairs.",
     "The building date is not documented."
   ],
   "lastVerified": "2026-12-26"

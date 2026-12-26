@@ -23,7 +23,7 @@ import type { BuildingDetail } from './types'
 
 // 1 to 11 Portugal Street, the late Victorian terrace on the north-west side: seven stone
 // bays, five raised doors and a white timber oriel in the gable on New Park Street.
-// https://www.geograph.org.uk/photo/3928365 (17 April 2014)
+// https://www.geograph.org.uk/photo/3928365 (20 March 2014)
 // https://www.geograph.org.uk/photo/6586631 (31 August 2020)
 // https://www.geograph.org.uk/photo/7795857 (April 2024, with boarded windows: shown glazed)
 // The rear has not been photographed. Its walls follow the map, its windows are estimates.

@@ -6,10 +6,10 @@ import { guards, type Edge, type Yard } from '../../yardPlan'
 
 // The paved court of Evening Court, with the small beds before its houses.
 //
-// Seen: brick paving, shrubs and a path of blocks before No 3 in undated pictures of its listing at
-// https://search.savills.com (for looking only). The low wall and the hedge at the mouth of the court are in
+// Seen: the low wall and the hedge at the mouth of the court in
 // https://www.geograph.org.uk/photo/732592 (2008).
-// Estimates: the outline of the paving, the beds and the plants.
+// Estimates: brick paving, shrubs and the path of blocks before No 3, from undated sale pictures which cannot
+// be cited, the outline of the paving, the beds and the plants.
 const [one, two, three, four, five] = eveningCourt
 const bed = (a: Vec2, b: Vec2, height: number, tint: string, depth = 0.7): Edge => ({ kind: 'leaves', line: [a, b], height, depth, tint }) // prettier-ignore
 

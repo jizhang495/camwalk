@@ -23,7 +23,7 @@ import type { BuildingDetail } from './types'
 // 37 Pretoria Road, a house of the 1920s or 30s beside the passage to Ferry Path. One slope
 // of red clay tiles falls from the ridge to the head of the door and runs on over the
 // garage, with a gabled dormer in roughcast and a flat one near the ridge.
-// https://www.rightmove.co.uk/properties/49441521 (agent's photograph, sold December 2017)
+// https://www.rightmove.co.uk/properties/49441521 (agent's photograph, 2017)
 // Heights follow the survey of 2022, which also gives the shape of the back. The
 // windows at the back and on the north side are estimates.
 const red = coat('brick:#97634a'),

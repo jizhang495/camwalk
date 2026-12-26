@@ -130,7 +130,7 @@ export const fences: [name: string, line: Vec2[]][] = [
 ]
 /**
  * Low walls with piers before 137 to 147, open at each door: https://www.geograph.org.uk/photo/6860712
- * (5 June 2021). They stand nearer to the fronts than in the picture, so that the pavement stays open.
+ * (7 June 2021). They stand nearer to the fronts than in the picture, so that the pavement stays open.
  */
 export const fronts: [from: number, to: number][] = [
   [181, 186.05],

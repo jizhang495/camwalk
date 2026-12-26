@@ -2,12 +2,12 @@
   "frontages": [
     {
       "name": "3 Evening Court",
-      "source": "https://search.savills.com",
-      "windows": "Undated listing pictures: cream banded ground floor with a window and a recessed yellow door, brown-buff brick with red arches, one dormer and solar panels, and at the rear a canted bay under an iron balcony."
+      "source": "https://www.openstreetmap.org/way/172135433",
+      "windows": "The map gives the outline. Cream banded ground floor with a window and a recessed yellow door, brown-buff brick with red arches, one dormer and solar panels, and at the rear a canted bay under an iron balcony."
     }
   ],
   "issues": [
-    "The upper windows of the west end are not shown.",
+    "The fronts are estimates from undated sale pictures, which cannot be cited. The upper windows of the west end are not shown.",
     "Outlines follow the map. Eaves, ridges, stacks and the line of each front follow the Environment Agency 1 m survey of 11 December 2019."
   ],
   "lastVerified": "2026-12-26"

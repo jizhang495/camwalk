@@ -9,10 +9,9 @@ import { downpipe } from './tenisonMasonry'
 
 // Evening Court, nine town houses of the late 1990s in one design.
 //
-// Seen: the listing of No 3 at https://search.savills.com (pictures savills-ec-0 to -3, date not shown, for looking
-// only): cream banded ground floor, recessed yellow door, brown-buff brick with red arches, dormers with
-// white gables, and at the rear a canted bay under an iron balcony. Fronts of Nos 7 to 9 behind the building
-// society in https://www.geograph.org.uk/photo/732592 (2008) and https://www.geograph.org.uk/photo/4824040 (2016).
+// Estimated from undated sale pictures of No 3, which cannot be cited: cream banded ground floor, recessed
+// yellow door, brown-buff brick with red arches, dormers with white gables, and at the rear a canted bay under
+// an iron balcony. Seen: fronts of Nos 7 to 9 behind the building society in https://www.geograph.org.uk/photo/732592 (2008) and https://www.geograph.org.uk/photo/4824040 (2016).
 // Measured: eaves and ridges in the Environment Agency survey of 11 December 2019.
 // Estimates: which houses have a garage, the colours of the other doors and the rears of Nos 1, 2 and 4 to 9.
 const buff: Look = { brick: coat('gault:#b08c62'), red: coat('brick:#b0502f'), stone: '#e9e4d6', frame: '#f3f2ee' }

@@ -1456,7 +1456,7 @@
   {"id":"w172664187","name":"221–231 Lichfield Road","pos":[2333.3,1701],"view":[2346,1708.8],"pitch":0.0883,"aliases":[],"connected":true,"partOf":"w173044319"},
   {"id":"w172664199","name":"4a Lichfield Road","pos":[1983.6,1629.6],"view":[1991,1646.4],"pitch":0.0283,"aliases":[],"connected":true},
   {"id":"w172783942","name":"Cambridge Quranic Centre","pos":[2069.3,1233.3],"view":[2075.5,1224.8],"pitch":0.0966,"aliases":["Brethren Meeting Room"],"connected":true},
-  {"id":"w172791751","name":"Hawkes House","pos":[2146,1506.2],"view":[2158.173728117225,1508.4091952659141],"pitch":0.0501,"aliases":[],"connected":true},
+  {"id":"w172791751","name":"Hawkes House","pos":[2146,1506.2],"view":[2158.173728117225,1508.4091952659141],"pitch":0.0501,"aliases":["39 Gisborne Road"],"connected":true},
   {"id":"w172791759","name":"Low building at the end of Gisborne Road","pos":[2147.1,1501.6],"view":[2138.4,1508],"pitch":0.0204,"aliases":[],"connected":true},
   {"id":"w172791761","name":"35 Gisborne Road","pos":[2217.2,1420.2],"view":[2225.9,1426.6],"pitch":0.0019,"aliases":[],"connected":true},
   {"id":"w172791781","name":"The Dumpling Tree","pos":[2448.6,1656.4],"view":[2435.6,1645.8],"pitch":0.0845,"aliases":["59 Perne Road"],"connected":true},

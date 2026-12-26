@@ -2,12 +2,12 @@
   "frontages": [
     {
       "name": "Side to the mews",
-      "source": "https://www.rightmove.co.uk/"
+      "source": "https://www.openstreetmap.org/way/171887784"
     }
   ],
   "issues": [
     "Roof lines, eaves, bays and stacks follow the Environment Agency 1 m height survey of 11 December 2019.",
-    "One sale picture without a date shows a corner of its slated roof on orange brick. The open side, the piers and the small vent on the ridge are estimates."
+    "The slates and the orange brick are estimates from a corner of the roof in an undated sale picture, which cannot be cited. The open side, the piers and the small vent on the ridge are estimates."
   ],
   "lastVerified": "2026-12-26"
 }

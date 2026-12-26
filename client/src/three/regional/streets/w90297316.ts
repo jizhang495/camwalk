@@ -3,7 +3,7 @@ import type { StreetStudy } from '../streetStudies'
 // Parker's Terrace, five sooty cottages under red pantiles in a concrete yard off East
 // Road. Early Victorian by look, no date was found.
 //
-// Seen on a photograph: https://www.geograph.org.uk/photo/4583241 (2 to 5, 25 July 2015).
+// Seen on a photograph: https://www.geograph.org.uk/photo/4583241 (2 to 5, 22 July 2015).
 // Measured: eaves, ridge and rear wings, Environment Agency 1 m height survey flown on
 // 11 December 2019. Estimated: the front of 1, the door sides of 1 and 5, all backs.
 const soot = 'gault:#786950',

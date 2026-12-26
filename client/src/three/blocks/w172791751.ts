@@ -327,6 +327,7 @@ const at = edgeMap(
 export default {
   id: 'w172791751',
   name: 'Hawkes House',
+  aliases: ['39 Gisborne Road'],
   view: [2146, 1506.2, ...at(4.6, 0.2), 2.3],
   mass(k, b) {
     onEdge(k, b, 4, () => {

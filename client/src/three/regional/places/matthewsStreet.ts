@@ -28,8 +28,8 @@ import {
 
 // Surface of St Matthew's Street. The hump with its triangles, yellow lines, cars and lamp at Carlow, and
 // the ivy and bush at the corner of Vicarage Terrace: https://www.geograph.org.uk/photo/6396606 (23
-// February 2020). Cars and lamp before the church: https://www.geograph.org.uk/photo/5913692 (23 August
-// 2018). Hedge and trees north of it: https://www.geograph.org.uk/photo/6540839 (12 July 2020). The row
+// February 2020). Cars and lamp before the church: https://www.geograph.org.uk/photo/5913692 (27 August
+// 2018). Hedge and trees north of it: https://www.geograph.org.uk/photo/6540839 (18 July 2020). The row
 // of cars before the hall: https://www.geograph.org.uk/photo/5913727. Estimated: tarmac on the pavements
 // north and south of these views, where lines and bays end, the paths to the doors of Farran and
 // Inveran, the lamps south of Edward Street and by the hall, and the plants before the day centre.
