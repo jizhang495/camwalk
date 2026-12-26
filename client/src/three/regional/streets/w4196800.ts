@@ -199,8 +199,12 @@ export default {
           {
             paint: '#9c2f2a',
             walls: { right: { gable: [[0.5, 1.05, 2]] } },
-            // The low wall and its shrubs run on round the corner into Marmora Road.
+            // The low wall and its shrubs run on round the corner into Marmora Road. The boards
+            // of the garden keep to the back of its pavement, which is not square to the house.
+            yard: false,
             fences: [
+              ['fence', [4.38, 8.8], [3.85, 20.2], 1.75],
+              ['fence', [0, 20.2], [3.85, 20.2], 1.75],
               ['wall', [4.4, -1.15], [5.85, -1.1], 0.42, '#d6cfbb'],
               ['wall', [5.85, -1.1], [4.68, 8.2], 0.42, '#d6cfbb'],
               ['hedge', [5.3, -0.6], [4.85, 4.6], 0.95],
