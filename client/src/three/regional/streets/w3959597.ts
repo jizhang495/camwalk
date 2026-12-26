@@ -81,6 +81,13 @@ export default {
     [0, 52.9, 1.9, 5],
     [0, 73.8, 1.9, 2],
     [0, 93.5, -1.9, 0],
+    [0, 55.5, -1.9, 2],
+    [0, 67.5, -1.9, 6],
+    [0, 81.2, -1.9, 1],
+    [0, 7.5, 1.9, 3],
+    [0, 22.6, 1.9, 0],
+    [0, 45.1, 1.9, 6],
+    [0, 65.9, 1.9, 4],
   ],
   homes: [
     // 167 and 169. The outline has the wing behind the left house. 169 has bins on gravel beside the path.

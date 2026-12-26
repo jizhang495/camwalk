@@ -1,14 +1,40 @@
 import type { Vec2 } from '../../../geo'
-import { region } from '../../../geo/region'
-import { terrain, type Kit } from '../../kit'
-import { length, yawOf } from '../../streetPlan'
+import { absolute, terrain, type Kit } from '../../kit'
+import { yawOf } from '../../streetPlan'
+import { broadTree } from '../castleEndTrees'
 import { homePlans, toWorld } from '../homePlan'
 import { kerbside, type Kerbside } from '../kerbside'
 import { streetParking } from '../parking'
+import { boardFence } from '../placeParts'
 import type { Place } from '../placePainters'
-import { roadSection } from '../roadSection'
-import { strip } from '../ruralParts'
-import { bays, east, end, gates, kerbAt, lines, on, onto, west, type Edge } from './plans/rossStreet'
+import {
+  bollards as drawBollards,
+  drivesOn,
+  marksOn,
+  pear,
+  pierWall,
+  planks,
+  plantedBed,
+  streetSigns,
+} from '../rossRoad'
+import type { Edge } from '../sturtonEdges'
+import {
+  bays,
+  bed,
+  bollards,
+  east,
+  end,
+  fences,
+  frontLine,
+  fronts,
+  gates,
+  lines,
+  on,
+  onto,
+  signs,
+  tree,
+  west,
+} from './plans/rossStreet'
 
 // The surface of Ross Street north of St Philip's Road. Photographs:
 // - tarmac pavements, cars half on them inside broken white marks and double yellow
@@ -16,96 +42,46 @@ import { bays, east, end, gates, kerbAt, lines, on, onto, west, type Edge } from
 //   https://www.geograph.org.uk/photo/5231450 (December 2016)
 // - yellow lines at the mouth of Bill Briggs Court:
 //   https://www.geograph.org.uk/photo/8092207 (18 June 2025)
-// Estimated: the exact ends of bays and lines, and the boards between the terraces.
+// - planted bed with a pear before 64, and the gable of 64 with red courses and a pale board:
+//   https://www.geograph.org.uk/photo/6307402 (27 October 2019) and
+//   https://www.geograph.org.uk/photo/5624391 (10 December 2017)
+// - raised table before 179 with white triangles on its ramp:
+//   https://www.geograph.org.uk/photo/5280979 (13 February 2017)
+// Estimated: the exact ends of bays and lines, the boards between the terraces, the fences of
+// the back gardens, and the north ramp of the table.
 const way = 'w143755560'
-const yellow = 'marking:#cbb057',
-  pale = 'marking:#d3d1c8'
+const marks = marksOn(way, { [-1]: west, 1: east })
 
-/** Place along the street and beside it of a point on the map. */
-function station([x, z]: Vec2) {
-  let best: { s: number; r: number } | undefined
-  let start = 0
-  const { points } = region.roads.find((f) => f.id === way)!
-  points.slice(1).forEach(([u, v], i) => {
-    const [a, b] = points[i],
-      d = Math.hypot(u - a, v - b),
-      [dx, dz] = [(u - a) / d, (v - b) / d]
-    const t = Math.max(0, Math.min(d, (x - a) * dx + (z - b) * dz)),
-      [ox, oz] = [x - a - dx * t, z - b - dz * t],
-      r = Math.hypot(ox, oz) * Math.sign(dx * oz - dz * ox)
-    if (!best || Math.abs(r) < Math.abs(best.r)) best = { s: start + t, r }
-    start += d
-  })
-  return best
-}
-/** Dropped kerbs in front of the drives of the council houses, read from the gates of their gardens. */
-let dropped: Record<'west' | 'east', Vec2[]> | undefined
-function drives() {
-  if (dropped) return dropped
-  dropped = { west: [], east: [] }
-  for (const p of homePlans.near({ west: 2130, east: 2290, north: 210, south: 400 })) {
-    if (p.way.id !== way) continue
-    const front = p.garden?.path?.[0][1]
-    if (front === undefined) continue
-    for (const [a, b] of p.garden!.gates) {
-      if (b - a < 1.9) continue
-      const [q, r] = [a, b].map((u) => station(toWorld(p.frame, [u, front])))
-      if (!q || !r) continue
-      dropped[q.r > 0 ? 'east' : 'west'].push([Math.min(q.s, r.s), Math.max(q.s, r.s)])
-    }
-  }
-  return dropped
-}
+/** Dropped kerbs in front of the drives of the council houses. */
+let dropped: ReturnType<typeof drivesOn> | undefined
+const drives = () => (dropped ??= drivesOn(way, { west: 2130, east: 2290, north: 210, south: 400 }))
 const side = (edge: Edge, drives: Vec2[], mouths: Vec2[] = []): Kerbside => ({
   line: edge.map(([s, kerb, back]) => [s, kerb, kerb, back]),
   open: [[0, 5], ...mouths, [end - 6, end]],
   drives,
 })
 
-/** Strips along one side, `inset` metres into the road from the kerb. */
-function along(
-  k: Kit,
-  which: -1 | 1,
-  from: number,
-  to: number,
-  inset: number,
-  wide: number,
-  finish: string,
-  y = -0.003
-) {
-  const edge = which > 0 ? east : west
-  const section = roadSection(region.roads.find((road) => road.id === way)!, 0)
-  const cuts = [from, ...edge.map((p) => p[0]).filter((s) => s > from && s < to), to]
-  cuts.slice(1).forEach((q, j) => {
-    const p = cuts[j]
-    const at = (out: number): Vec2 => [which * (kerbAt(edge, p) - out), which * (kerbAt(edge, q) - out)]
-    strip(k, section, at(inset - wide / 2), at(inset + wide / 2), finish, y, p / section.d, q / section.d)
-  })
-}
-/** Height of the pavement over the ground, as in kerbside.ts. */
-const pavement = (r: number) => (r < 2.95 ? 0.018 : 0.03 + (0.036 * (r - 2.95)) / 1.48)
-
-/** Upright boards from one map point to another. */
-function planks(k: Kit, a: Vec2, b: Vec2, high: number, tints: string[]) {
-  const w = length(a, b),
-    n = Math.max(2, Math.round(w / 0.15))
-  k.at(a[0], 0, a[1], yawOf(a, b), () => {
-    for (let i = 0; i < n; i++)
-      k.box(
-        ((i + 0.5) * w) / n,
-        high / 2 - 0.03,
-        i % 2 ? 0.012 : 0,
-        w / n + 0.01,
-        high - (i % 3) * 0.008,
-        0.022,
-        tints[(i * 5 + (i >> 2)) % tints.length]
-      )
-  })
-}
 const boards = [
   ['#6b5a49', '#63533f', '#735f4b'],
   ['#5d4436', '#553d31', '#654b3b'],
 ]
+
+const timber = ['#8a7558', '#7d6b53', '#94805f']
+
+/** Red courses and a pale board on the south gable of 64, 7 m wide. */
+function gable(k: Kit) {
+  const home = [...homePlans.near({ west: 2085, east: 2106, north: 550, south: 572 })]
+    .filter((p) => p.site.id === 'w129692324')
+    .at(-1)!
+  const [a, b] = [toWorld(home.frame, [home.wide, 0]), toWorld(home.frame, [home.wide, home.depth])]
+  absolute(k, () =>
+    k.at(a[0], home.datum, a[1], yawOf(a, b), () => {
+      for (const y of [0.92, 3.36, 5.18]) k.box(home.depth / 2, y, 0.012, home.depth, 0.075, 0.03, 'brick:#a4553d')
+      k.box(2.55, 3.93, 0.02, 1.75, 0.42, 0.04, 'render:#d6cfb8')
+      k.cyl(3.55, 4.36, 0.03, 0.2, 0.2, 0.05, '#d9d6cb', 20, Math.PI / 2)
+    })
+  )
+}
 
 const place: Place = {
   ribbon(k, f, index, section) {
@@ -115,14 +91,11 @@ const place: Place = {
   },
   *paint(k) {
     terrain(k, () => {
-      for (const [which, from, to] of lines)
-        for (const inset of [0.2, 0.33]) along(k, which, from, to, inset, 0.05, yellow)
-      for (const [which, from, to] of bays)
-        for (let s = from; s < to - 0.5; s += 2) {
-          along(k, which, s, s + 0.95, 2.05 - onto, 0.07, pale)
-          const r = kerbAt(which > 0 ? east : west, s) + onto + 0.12
-          along(k, which, s + 0.2, s + 0.75, -onto - 0.12, 0.06, pale, pavement(r) + 0.004)
-        }
+      for (const [which, from, to] of lines) marks.double(k, which, from, to)
+      for (const [which, from, to] of bays) marks.bay(k, which, from, to, onto)
+      marks.band(k, 286.8, 292.6, 'asphalt:#a9a7a4', -0.006)
+      marks.teeth(k, 285.5, 286.8, [-1.9, 0.1, 2.1])
+      marks.teeth(k, 293.9, 292.6, [-1.9, 0.1, 2.1])
     })
     yield
     terrain(k, () =>
@@ -130,6 +103,17 @@ const place: Place = {
         planks(k, on(...from), on(...to), high, boards[i % boards.length])
       )
     )
+    terrain(k, () => {
+      for (const [a, b] of fronts) pierWall(k, frontLine(a), frontLine(b), 0.86, 'brick:#7f4f40')
+    })
+    yield
+    plantedBed(k, bed)
+    broadTree(k, { ...pear, ...tree })
+    drawBollards(k, bollards)
+    streetSigns(k, signs)
+    gable(k)
+    yield
+    terrain(k, () => fences.forEach(([, line], i) => boardFence(k, line, 1.65, timber[i % timber.length])))
   },
 }
 export default place

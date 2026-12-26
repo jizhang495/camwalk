@@ -46,6 +46,9 @@ const narrow: HomeOptions['upperWindows'] = [
   [0.78, 0.66, 1],
 ]
 
+/** Fences between the back gardens. Their length is an estimate. */
+const plot = (deep: number): HomeOptions['yard'] => ({ deep, kind: 'fence', gate: 'none' })
+
 const east = {
   edge: 2,
   setBack: 3,
@@ -54,6 +57,7 @@ const east = {
   stackRows: 1,
   gardenWall: 'gault:#94845f',
   potColour: '#b0573c',
+  yard: plot(15),
 } satisfies Partial<HomeRow>
 const bays = {
   type: 'stoneBayRow',
@@ -103,14 +107,21 @@ export default {
   tarmac: true,
   // The kerbs are in places/plans/rossStreet.ts. The west kerb stands 1.5 to 2.8 m from
   // the mapped line, so cars on that side stand closer to it. Which bays are taken is
-  // illustrative. Pole and lamps from the photographs of 2016 to 2023.
+  // illustrative. Poles and lamps from the photographs of 2016 to 2025, within some 3 m.
   posts: [
     [0, -1, 14, 'lamp'],
+    [0, -1, 89.3, 'lamp'],
+    [0, -1, 94.8, 'pole'],
     [0, 1, 101, 'lamp'],
     [0, -1, 199.3, 'pole'],
     [1, -1, 9, 'lamp'],
+    [5, -1, 2.6, 'pole'],
+    [6, 1, 3.4, 'lamp'],
+    [7, -1, 21, 'pole'],
+    [8, 1, 8.4, 'lamp'],
+    [11, -1, 8.6, 'pole'],
   ],
-  // No car stands across a front door, so that every home can be reached.
+  // No car stands across a front door or a drive, so that every home can be reached.
   parking: [
     [0, 15, 2.35, 1],
     [0, 23.8, 2.35, 4],
@@ -128,10 +139,28 @@ export default {
     [0, 136.8, 2.35, 1],
     [0, 147, 2.35, 5],
     [0, 157, 2.35, 0],
+    [0, 167.5, 2.35, 6],
     [0, 177, 2.35, 2],
-    [0, 95.5, -1.35, 3],
+    [0, 99.6, -1.3, 2],
     [0, 166.8, -1.1, 4],
-    [0, 191.8, -1.8, 1],
+    [0, 191.8, -1.25, 1],
+    [1, 8.8, -2.35, 0],
+    [1, 17, -2.35, 5],
+    [1, 25, -2.35, 3],
+    [1, 4.4, 2.35, 6],
+    [1, 13.2, 2.35, 1],
+    // Before the council houses, between their drives and paths.
+    [2, 6.3, -1.9, 2],
+    [3, 3.1, -1.9, 4],
+    [7, 2.5, -1.9, 1],
+    [7, 17.8, -1.9, 6],
+    [8, 5.7, -1.9, 0],
+    [10, 8.4, -1.9, 5],
+    [6, 3.9, 1.9, 2],
+    [7, 12.3, 1.9, 3],
+    [7, 25.6, 1.9, 4],
+    [11, 2.4, 1.9, 0],
+    [11, 17.2, 1.9, 1],
   ],
   homes: [
     // East side, from St Philip's Road. Sooty brick, painted bays with flat tops.
@@ -166,6 +195,8 @@ export default {
               3: {
                 paint: '#2f4a3f',
                 bay: bay('#e2d8c0', '#2f5a48'),
+                // The gable is yellow. Its courses are in places/rossStreet.ts.
+                sides: 'gault:#b7a36e',
                 walls: { right: {} },
                 outrigger: { two: 3.5, one: 1.5, wide: 3.2, roof: 'shed' },
               },
@@ -480,6 +511,7 @@ export default {
       garden: 'wall',
       gardenWall: 'brick:#7f4f40',
       outrigger: { two: 4, one: 1.5, wide: 2.8, roof: 'shed', eaves: 5.2, ridge: 6.6 },
+      yard: plot(14),
       homes: [
         [
           'w129701624',
@@ -488,10 +520,10 @@ export default {
             // Room for the path beside 151, see regional/openings.ts.
             stretch: [-0.2, 0],
             each: {
-              0: { paint: '#e6e4dc', walls: { left: {} } },
-              1: { paint: '#a3283a' },
+              0: { paint: '#e6e4dc', walls: { left: {} }, bins: true },
+              1: { paint: '#a3283a', bins: true },
               2: { paint: '#2f56a0' },
-              3: { paint: '#e6e4dc' },
+              3: { paint: '#e6e4dc', bins: true },
               4: { paint: '#e6e4dc' },
               5: { paint: '#2f56a0' },
               6: { paint: '#2f4a3f', garden: 'privet' },

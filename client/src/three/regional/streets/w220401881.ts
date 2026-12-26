@@ -633,6 +633,8 @@ export default {
       potColour: '#b0573c',
       lower: [[0.72, 1.35, 2]],
       upperWindows: [[0.72, 1.35, 2]],
+      // The front walls and the kerb are in places/plans/rossStreet.ts.
+      yard: { deep: 14, kind: 'fence', gate: 'none' },
       outrigger: { two: 4.5, wide: 3, roof: 'shed', eaves: 5.4, ridge: 6.9 },
       homes: [
         [
