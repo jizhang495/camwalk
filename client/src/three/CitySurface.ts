@@ -288,10 +288,21 @@ export function collisionTrimesh(fields?: TerrainField[]) {
   }
   for (const [a, b] of railFenceJoins) wall(a, b, 1.35)
   function shelter(roof: Vec2[], low: number, high: number) {
-    const [a, b, c, d] = roof
-    quad(a, b, c, d, low, low)
-    quad(d, c, b, a, high, high)
-    roof.forEach((point, i) => absoluteWall(point, roof[(i + 1) % 4], high, low))
+    if (roof.length === 4) {
+      const [a, b, c, d] = roof
+      quad(a, b, c, d, low, low)
+      quad(d, c, b, a, high, high)
+    } else {
+      // Storeys over a corner or a bent passage have three corners, or more than four.
+      const flat = roof.map(([x, z]) => new THREE.Vector2(x, z))
+      for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(flat, []))
+        for (const y of [low, high]) {
+          const n = p.length / 3
+          for (const i of [a, b, c]) p.push(roof[i][0], y, roof[i][1])
+          faces.push(n, n + 1, n + 2)
+        }
+    }
+    roof.forEach((point, i) => absoluteWall(point, roof[(i + 1) % roof.length], high, low))
   }
   shelter(classicsLink.points, classicsLink.low, classicsLink.high)
   for (const { roof, low, high } of overhead) shelter(roof, low, high)

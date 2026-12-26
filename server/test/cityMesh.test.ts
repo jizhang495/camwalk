@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import R from '@dimforge/rapier3d-compat'
+import { ShapeUtils, Vector2 } from 'three'
 import { cityCollision, collisionTrimesh } from '../../client/src/three/CitySurface'
+import { overhead } from '../../client/src/three/regional/openings'
 
 test('The fixed city mesh can be inspected after the physics world is released', async () => {
   await R.init()
@@ -37,4 +39,25 @@ test('The fixed city mesh can be inspected after the physics world is released',
   b.vertices = replacement
   assert.equal(b.vertices, replacement)
   assert.deepEqual(b.indices, indices)
+})
+
+test('Storeys over open ground close all their area, whatever their number of corners', async () => {
+  await R.init()
+  const world = new R.World({ x: 0, y: -20, z: 0 })
+  try {
+    cityCollision().attach(world, R)
+    world.step()
+    assert.ok(overhead.some((o) => o.roof.length !== 4))
+    for (const { roof, low } of overhead)
+      for (const corners of ShapeUtils.triangulateShape(
+        roof.map(([x, z]) => new Vector2(x, z)),
+        []
+      )) {
+        const [x, z] = [0, 1].map((axis) => corners.reduce((sum, i) => sum + roof[i][axis] / 3, 0))
+        const hit = world.castRay(new R.Ray({ x, y: low - 0.02, z }, { x: 0, y: 1, z: 0 }), 0.05, true)
+        assert.ok(hit, `no ceiling ${low.toFixed(2)} m up at ${x.toFixed(1)}, ${z.toFixed(1)}`)
+      }
+  } finally {
+    world.free()
+  }
 })
