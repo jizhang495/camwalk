@@ -163,3 +163,19 @@ test('Hedges, walls and wings leave the mapped ways and the gates open', () => {
         assert.ok(!streetClear(...onMap(villa)((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), 0.3), villa)
       }
 })
+
+test('Porches and rooms outside the mapped outlines stop a walker', () => {
+  const built: [Villa, string, Vec2][] = [
+    ['corner', 'garden room of 38', [-0.8, 8]],
+    ['allendale', 'porch of 36', [5.5, 1.5]],
+    ['georges', 'porch of 56', [5.9, 1.7]],
+    ['briarcroft', 'bay of 89', [3.05, 0.4]],
+  ]
+  for (const [villa, where, p] of built) assert.ok(!streetClear(...onMap(villa)(...p), 0.1), where)
+  // Both porches of 38 to 44 are open up to their doors.
+  for (const u of [6.2, 16.7]) assert.ok(streetClear(...onMap('corner')(u, 1.4), 0.33), `door at ${u}`)
+  // The gate of 89 stands open inside its hedge.
+  const gate = defrevilleSolids.find((s) => s.id.includes('briarcroft-gate'))!
+  assert.ok(!streetClear(...gate.centre, 0.1))
+  assert.ok(streetClear(934.6, -847.2, 0.33))
+})

@@ -24,7 +24,7 @@ import {
   type Look,
 } from '../regional/defrevilleParts'
 import { deodar } from '../regional/defrevilleTrees'
-import { onMap, place, plots } from '../regional/defrevillePlan'
+import { kingsfordPorch, onMap, place, plots } from '../regional/defrevillePlan'
 import { downpipe, leaves } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
 
@@ -91,8 +91,7 @@ function front(k: Kit) {
 /** Panelled door with side lights behind a flat porch on two pairs of posts. */
 function entrance(k: Kit, x: number) {
   const { stone } = look
-  const out = 1.25,
-    half = 1.12,
+  const { out, half, inset } = kingsfordPorch,
     floor = 0.24
   panel(k, x - 0.95, x + 0.95, 0.1, 2.8, -0.24, flat(white))
   leaves(k, x, floor, 0.98, 2.1, -0.19, 1, '#34463f', [
@@ -110,8 +109,8 @@ function entrance(k: Kit, x: number) {
   k.box(x, 0.02, out + 0.22, 2 * half - 0.2, 0.2, 0.42, 'stone:#a9a18c')
   k.box(x, floor + 0.006, out / 2, 2 * half - 0.1, 0.012, out - 0.1, '#74483a')
   for (const s of [-1, 1]) {
-    const u = x + s * (half - 0.14)
-    for (const z of [0.1, out - 0.14]) {
+    const u = x + s * (half - inset)
+    for (const z of [0.1, out - inset]) {
       k.box(u, floor + 0.12, z, 0.28, 0.24, 0.28, stone)
       k.cyl(u, floor + 1.32, z, 0.095, 0.115, 2.16, stone, 14)
       for (const [y, r] of [

@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { grounds, onPlot, streetName } from '../regional/defrevilleGrounds'
+import { cornerFront, cornerStacks, cornerVeranda } from '../regional/defrevillePlan'
 import {
   block,
   coat,
@@ -8,11 +9,9 @@ import {
   dim,
   flat,
   ground,
-  leadRoof,
   lid,
   mullioned,
   on,
-  onFacet,
   panel,
   rim,
   roof,
@@ -49,13 +48,11 @@ const slate = coat('slate:#6b6660'),
   boards = '#2b2a2a',
   deck = '#77736c'
 
-/** Front of the gables. The bays stand out to the outline. */
-const face = 0.65,
-  back = 10.3,
+/** Front of the gables, whose bays stand out to the outline, and the wall behind the balconies. */
+const { face, inner } = cornerFront,
+  { back } = cornerVeranda,
   apex = 9.9,
   eaves = 6.75
-/** Wall behind the balconies. */
-const inner = 1.9
 const gables: { from: number; to: number; ridge: number }[] = [
   { from: 0, to: 4.5, ridge: apex },
   { from: 6.85, to: 10.95, ridge: 9.6 },
@@ -83,8 +80,8 @@ function headTimbers(k: Kit, x: number, ridge: number, pitch: number) {
 }
 
 /** Two-storey window in white timber. The lower half can be left out. */
-function bay(k: Kit, x: number, { lower = true, rail = true, half = 1.62 } = {}) {
-  const line = splay(x, half, half - 0.56, 0.64)
+function bay(k: Kit, x: number, { lower = true, rail = true, half = cornerFront.bay.half } = {}) {
+  const line = splay(x, half, half - 0.56, cornerFront.bay.out)
   const wide = spread(line, 0.22)
   if (lower) {
     sides(k, line, (l) => panel(k, 0, l, -0.16, 0.8, 0, look.brick))
@@ -280,7 +277,7 @@ function recess(k: Kit, from: number, to: number, open: boolean) {
         archedHead(k, a, b, 3.28, 0.62, 0.01)
     } else {
       // A brick wall closes the left half of this porch.
-      const half = l * 0.44
+      const half = l * cornerFront.shut
       panel(k, 0, half, -0.16, 3.28, 0, look.brick)
       on(k, [half, 0], [half, depth], (d) => panel(k, 0, d, 0, 3.28, 0, look.brick))
       k.box(half / 2, 1.9, 0.01, 0.42, 0.86, 0.05, white)
@@ -330,12 +327,13 @@ function north(k: Kit) {
 }
 /** Glazed garden room below the north bay and the open porch between it and the stack. */
 function veranda(k: Kit) {
-  const out = 1.35
+  const { out, right, posts, line } = cornerVeranda,
+    [r0, r1, r2] = cornerVeranda.room
   const room: Vec2[] = [
-    [0.05, 0],
-    [0.55, out],
-    [3.9, out],
-    [3.9, 0],
+    [r0, 0],
+    [r1, out],
+    [r2, out],
+    [r2, 0],
   ]
   sides(k, room, (l, i) => {
     panel(k, 0, l, -0.16, 0.42, 0, look.brick)
@@ -343,12 +341,11 @@ function veranda(k: Kit) {
     mullioned(k, l, 0.5, 3.08, [1, 4, 2][i], { transom: 0.68 })
     panel(k, 0, l, 3.08, 3.36, 0, flat(white))
   })
-  const right = 6.72
   k.box((3.9 + right) / 2, 0.04, out / 2, right - 3.9, 0.16, out, '#7c4c3e')
   // Beam and arches on turned posts.
   k.box((3.9 + right) / 2, 3.22, out - 0.06, right - 3.9, 0.28, 0.12, white)
   k.at(right - 0.06, 0, out / 2, Math.PI / 2, () => k.box(0, 3.22, 0, out, 0.28, 0.12, white))
-  for (const x of [5.28, right - 0.07]) post(k, x, out - 0.07, 0.1, 3.1, 0.14)
+  for (const x of posts) post(k, x, line, 0.1, 3.1, 0.14)
   for (const [a, b] of [
     [3.95, 5.2],
     [5.36, right - 0.15],
@@ -545,7 +542,8 @@ function stacks(k: Kit) {
   })
   // The breast is wider up to the eaves, where its shoulders lean back.
   const [low, high] = [6.75, 7.5]
-  block(k, [-0.42, 0.3], [2.02, 3.53], [-0.16, low], look.brick)
+  const [w0, w1, v0, v1] = cornerStacks.north
+  block(k, [w0, w1], [v0, v1], [-0.16, low], look.brick)
   for (const [v, w] of [
     [2.02, 2.2],
     [3.53, 3.35],
@@ -572,8 +570,8 @@ function stacks(k: Kit) {
   stack(k, { ...about, u: [10.5, 11.4], v: [3.8, 6], foot: 7.4, top: 10.8, pots: 8, rows: 2, flare: 0.22 })
   stack(k, {
     ...about,
-    u: [21.28, 22.3],
-    v: [2.05, 3.5],
+    u: [cornerStacks.south[0], cornerStacks.south[1]],
+    v: [cornerStacks.south[2], cornerStacks.south[3]],
     foot: -0.16,
     top: 10.75,
     pots: 6,
@@ -647,8 +645,7 @@ const model: BuildingDetail = {
   mass(k) {
     onPlot(k, 'corner', () => {
       for (const gable of gables) front(k, gable)
-      recess(k, 4.5, 6.85, false)
-      recess(k, 15.05, 17.4, true)
+      cornerFront.porches.forEach(([from, to], i) => recess(k, from, to, i > 0))
       north(k)
       wall(k, [21.88, face], [21.88, back], eaves, look, {
         lights: [sideSash(5.2, 3.95, 5.5), sideSash(7.6, 3.95, 5.5), sideSash(5.2, 0.9, 2.7)],

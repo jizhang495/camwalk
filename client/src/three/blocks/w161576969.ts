@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { grounds, onPlot, streetName } from '../regional/defrevilleGrounds'
+import { georgesBay, georgesLowBay, georgesPorch, georgesStacks } from '../regional/defrevillePlan'
 import {
   block,
   brickHead,
@@ -67,7 +68,7 @@ const sash = (x: number, low: number, top: number, w = 0.86): Light => ({
 
 /** Splayed bay of painted brick with a red head over each sash. */
 function bay(k: Kit, x: number) {
-  const line = splay(x, 1.75, 0.82, 0.86)
+  const line = splay(x, ...georgesBay)
   const storeys: Vec2[] = [
     [1.3, 3],
     [4.25, 5.72],
@@ -294,7 +295,7 @@ function walls(k: Kit) {
 
 /** Low bay with a tiled roof. */
 function lowBay(k: Kit, x: number) {
-  const line = splay(x, 1.35, 0.92, 0.7)
+  const line = splay(x, ...georgesLowBay)
   const edge = spread(line, 0.2)
   sides(k, line, (l, i) => {
     panel(k, 0, l, -0.16, 1, 0, painted)
@@ -322,8 +323,8 @@ function lowBay(k: Kit, x: number) {
 /** Dark timber porch in the angle, open in front and glazed behind. */
 function porch(k: Kit) {
   const timber = '#2b2523',
-    [from, to] = [wing, 6.95],
-    [open, shut, back] = [0.35, 1.05, near]
+    from = wing,
+    { to, open, shut, back } = georgesPorch
   const low = 2.75,
     top = 4.3
   roof(k, {
@@ -465,8 +466,7 @@ const model: BuildingDetail = {
       walls(k)
       porch(k)
       roofs(k)
-      stack(k, [8, 9.35], [near - 0.28, near + 0.5], 6.15, 8.3, -0.16)
-      stack(k, [9.2, 9.98], [9.7, 10.9], 5.9, 8.6, -0.16)
+      georgesStacks.forEach(([l, r, f, b], i) => stack(k, [l, r], [f, b], i ? 5.9 : 6.15, i ? 8.6 : 8.3, -0.16))
       if (k.scope === 'building') return
       ground(
         k,

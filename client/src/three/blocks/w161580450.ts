@@ -2,7 +2,15 @@ import type { Vec2 } from '../../geo'
 import { terrain, type Kit } from '../kit'
 import { broadTree } from '../regional/castleEndTrees'
 import { grounds, onPlot } from '../regional/defrevilleGrounds'
-import { gardenTrees, onMap } from '../regional/defrevillePlan'
+import {
+  briarcroftFront,
+  briarcroftLeaf,
+  briarcroftRoom,
+  briarcroftStack,
+  gardenTrees,
+  motorHouse as motorPlan,
+  onMap,
+} from '../regional/defrevillePlan'
 import {
   coat,
   course,
@@ -18,7 +26,6 @@ import {
   rooflight,
   sides,
   skirt,
-  splay,
   stack,
   stoneLights,
   valley,
@@ -52,12 +59,9 @@ const eaves = 6.6,
   ridge = 9.6,
   apex = 9.85
 /** Front of the gabled part and of the wall to its right. */
-const face = 0.9,
-  set = 1.6,
-  rear = 10.4,
+const { face, set, rear, gable } = briarcroftFront,
   end = 12.4
-const gable = 5.7,
-  north = 9.84,
+const north = 9.84,
   wing = 3.2
 const middle = (set + rear) / 2
 
@@ -77,8 +81,7 @@ function strings(k: Kit, w: number, gaps: Vec2[] = []) {
 
 /** Square bay in buff stone: three sashes in front, one at each side. */
 function bay(k: Kit, x: number) {
-  const half = 1.8,
-    out = 0.9
+  const { half, out } = briarcroftFront.bay
   const line: Vec2[] = [
     [x - half, 0],
     [x - half, out],
@@ -196,7 +199,7 @@ function walls(k: Kit) {
         }
         strings(k, w, [[1.25, 4.85]])
         course(k, w, 6.05, 0.16, red, [[1.25, 4.85]])
-        bay(k, 3.05)
+        bay(k, briarcroftFront.bay.u)
         downpipe(k, 0.16, 6.3, 0.05)
       },
     }
@@ -336,16 +339,11 @@ function rooms(k: Kit) {
     gutter: '#3c4042',
   })
   // Glazed room with a brick foot and a slated roof.
-  const line: Vec2[] = [
-    [-0.75, rear - 0.6],
-    [-0.75, rear + 1.5],
-    [0.35, rear + 2.75],
-    [a, rear + 2.75],
-  ]
+  const line = briarcroftRoom
   const corner: Vec2[] = [line[3], line[2], line[1], line[0], [0, rear - 0.6]]
   for (let i = 1; i < corner.length; i++)
     on(k, corner[i - 1], corner[i], (l) => {
-      panel(k, 0, l, -0.16, 0.8, 0, look.brick)
+      panel(k, 0, l, -0.45, 0.8, 0, look.brick)
       const n = Math.max(1, Math.round(l / 0.62))
       k.box(l / 2, 0.82, 0.02, l + 0.03, 0.09, 0.14, white)
       mullioned(k, l, 0.86, 2.95, n, { transom: 0.76, small: 2 })
@@ -444,13 +442,15 @@ function stacks(k: Kit) {
     high: 0.6,
     flare: 0.17,
   }
-  stack(k, { ...about, u: [-0.34, 0.45], v: [5.25, 6.75], foot: -0.16, top: 11.2, bands: [9.9], pots: 3 })
+  stack(k, { ...about, ...briarcroftStack, foot: -0.16, top: 11.2, bands: [9.9], pots: 3 })
   stack(k, { ...about, u: [4.55, 5.7], v: [3.75, 4.6], foot: 7.2, top: 10.9, bands: [9.4], pots: 3 })
 }
 
 /** The former motor house south of the drive. */
 function motorHouse(k: Kit) {
-  const [a, b, near, far] = [-17.2, -10.8, 3.2, 9.8]
+  const { a, b, near, far } = motorPlan
+  // The ground falls away behind it.
+  const base = -0.45
   const low = 2.7,
     top = 5.9,
     mid = (b - a) / 2
@@ -458,6 +458,7 @@ function motorHouse(k: Kit) {
   // Coarser than the kit's pebbledash, whose repeats show at this distance.
   const dash = { ...coat('dash:#ab967d'), scale: 6 }
   wall(k, [a, near], [b, near], low, home, {
+    base,
     lights: [1.95, 4.45].map((x) => ({
       x,
       w: 2.1,
@@ -479,6 +480,7 @@ function motorHouse(k: Kit) {
   })
   const plain = (x: number, w = 1.1): Light => ({ x, w, low: 1.1, top: 2.25, panes: [2, 2], head: 'none' })
   wall(k, [b, near], [b, far], low, home, {
+    base,
     lights: [{ x: 1.5, w: 0.95, low: 0.02, top: 2.15, panes: 'open', head: 'none' }, plain(4.4)],
     more: () => {
       panel(k, 1.03, 1.97, 0.02, 2.15, -0.1, flat(white))
@@ -498,9 +500,9 @@ function motorHouse(k: Kit) {
       [b - a, low],
     ],
     home,
-    { lights: [plain(2, 1.2), plain(4.4, 1.2)] }
+    { base, lights: [plain(2, 1.2), plain(4.4, 1.2)] }
   )
-  wall(k, [a, far], [a, near], low, home)
+  wall(k, [a, far], [a, near], low, home, { base })
   roof(k, {
     u: [a, b],
     v: [near, far],
@@ -553,7 +555,8 @@ function gate(k: Kit) {
       k.box(u, 0.72, 4.1, 0.24, 1.5, 0.24, paint)
       k.box(u, 1.5, 4.1, 0.3, 0.07, 0.3, dim(paint, 0.85))
     }
-    k.at(-11.25, 0, 3.95, -Math.PI / 2 + 0.25, () => {
+    const { hinge, turn } = briarcroftLeaf
+    k.at(hinge[0], 0, -hinge[1], turn, () => {
       k.box(1.05, 0.72, 0, 2.05, 1.1, 0.045, paint)
       for (let i = 0; i < 14; i++) k.box(0.1 + i * 0.146, 0.72, 0.027, 0.02, 1.06, 0.012, dim(paint, 0.78))
       for (const y of [0.22, 1.24]) k.box(1.05, y, 0, 2.08, 0.09, 0.07, dim(paint, 0.94))
@@ -575,7 +578,8 @@ const model: BuildingDetail = {
       rooms(k)
       roofs(k)
       stacks(k)
-      motorHouse(k)
+      // Its floor lies a step below that of the house, like the drive.
+      k.at(0, -0.2, 0, 0, () => motorHouse(k))
       if (k.scope === 'building') return
       const gravel = 'aggregate:#c9ad86'
       ground(

@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { grounds, onPlot, streetName } from '../regional/defrevilleGrounds'
+import { allendalePorch } from '../regional/defrevillePlan'
 import {
   coat,
   course,
@@ -9,14 +10,12 @@ import {
   dim,
   flat,
   ground,
-  leadRoof,
   lid,
   on,
   panel,
   rim,
   roof,
   rooflight,
-  sheet,
   sides,
   skirt,
   splay,
@@ -264,7 +263,8 @@ function walls(k: Kit) {
 /** Flat-roofed porch in the angle. The front door faces the avenue. */
 function porch(k: Kit) {
   const { stone, brick, red } = look
-  const [end, front, high] = [6.5, 0.72, 3.46]
+  const { end, front } = allendalePorch,
+    high = 3.46
   const floor = 0.14,
     x = 0.78
   wall(k, [wing, front], [end, front], high, look, {

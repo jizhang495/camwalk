@@ -41,12 +41,14 @@ export type Boundary = {
   high: number
   deep: number
 }
+/** Place, size and height. */
+type Post = [Vec2, number, number]
 type Plot = {
   boundaries: Boundary[]
   /** Parts of the house outside the outline on the map. */
-  wings: { ring: [Vec2, Vec2, Vec2, Vec2]; high: number }[]
-  /** Single posts and stems: place, size and height. */
-  posts: [Vec2, number, number][]
+  wings: { ring: Quad; high: number }[]
+  /** Single posts and stems. */
+  posts: Post[]
 }
 const hedge = (high: number, ...line: Vec2[]): Boundary => ({ kind: 'hedge', line, high, deep: 0.62 })
 const wall = (high: number, ...line: Vec2[]): Boundary => ({ kind: 'wall', line, high, deep: 0.24 })
@@ -54,12 +56,85 @@ const wall = (high: number, ...line: Vec2[]): Boundary => ({ kind: 'wall', line,
 const fence = (...line: Vec2[]): Boundary => ({ kind: 'fence', line, high: 1.8, deep: 0.1 })
 /** The low brown boards round No. 56. */
 const boards = (...line: Vec2[]): Boundary => ({ kind: 'boards', line, high: 0.92, deep: 0.1 })
-const box = (u0: number, u1: number, v0: number, v1: number): [Vec2, Vec2, Vec2, Vec2] => [
+type Quad = [Vec2, Vec2, Vec2, Vec2]
+const box = (u0: number, u1: number, v0: number, v1: number): Quad => [
   [u0, v0],
   [u1, v0],
   [u1, v1],
   [u0, v1],
 ]
+
+/** A splayed bay before a wall which looks towards the avenue: its middle, half its width, its front and its depth. */
+const splayed = (u: number, v: number, half: number, front: number, out: number): Quad => [
+  [u - half, v],
+  [u - front, v - out],
+  [u + front, v - out],
+  [u + half, v],
+]
+
+/**
+ * Front of 38 to 44: the wall of the gables, the wall at the back of the two porches between them, and
+ * both porches. The first has a brick wall across `shut` of its width.
+ */
+export const cornerFront = {
+  face: 0.65,
+  inner: 1.9,
+  bay: { half: 1.62, front: 1.06, out: 0.64 },
+  shut: 0.44,
+  porches: [
+    [4.5, 6.85],
+    [15.05, 17.4],
+  ] as Vec2[],
+}
+/** Garden room and porch of 38 on Humberstone Road. X runs from the back of the house at v = 10.3 to the avenue. */
+export const cornerVeranda = {
+  back: 10.3,
+  out: 1.35,
+  room: [0.05, 0.55, 3.9],
+  right: 6.72,
+  posts: [5.28, 6.65],
+  line: 1.28,
+}
+/** Breasts of the outer stacks, which rise from the ground: left, right, front and back. */
+export const cornerStacks = { north: [-0.42, 0.3, 2.02, 3.53], south: [21.28, 22.3, 2.05, 3.5] } as const
+
+/** Brick porch of 36 in the angle of its two ranges: its right side and its front. */
+export const allendalePorch = { end: 6.5, front: 0.72 }
+
+/** Timber porch of 56: right side, posts of the open part, the door behind them, and the wall of the house. */
+export const georgesPorch = { to: 6.95, open: 0.35, shut: 1.05, back: 2.4 }
+/** Bays of 56: middle, half the width, half of the front, and depth. The low ones stand on the end walls. */
+export const georgesBay = [1.75, 0.82, 0.86] as const
+export const georgesLowBay = [1.35, 0.92, 0.7] as const
+/** Feet of its two stacks: left, right, front and back. */
+export const georgesStacks = [
+  [8, 9.35, 2.12, 2.9],
+  [9.2, 9.98, 9.7, 10.9],
+] as const
+
+/** Columns of the porch of 24 are this far to both sides of its middle and in front of the wall. */
+export const kingsfordPorch = { u: 4.57, face: 0.7, half: 1.12, out: 1.25, inset: 0.14 }
+
+/** Front of 89: the gabled part with its bay, and the wall to the right of it, which is set back. */
+export const briarcroftFront = {
+  gable: 5.7,
+  face: 0.9,
+  set: 1.6,
+  bay: { u: 3.05, half: 1.8, out: 0.9 },
+  rear: 10.4,
+}
+/** Its stack on the south side, and the glazed room at the back. */
+export const briarcroftStack = { u: [-0.34, 0.45] as Vec2, v: [5.25, 6.75] as Vec2 }
+export const briarcroftRoom: Vec2[] = [
+  [-0.75, 9.8],
+  [-0.75, 11.9],
+  [0.35, 13.15],
+  [2.75, 13.15],
+]
+/** Open leaf of the gate to the drive. It is turned in from the hedge. */
+export const briarcroftLeaf = { hinge: [-11.25, -3.95] as Vec2, turn: Math.PI / 2 - 0.25, long: 2.08 }
+/** The former motor house south of the drive. */
+export const motorHouse = { a: -17.2, b: -10.8, near: 3.2, far: 9.8 }
 
 export const plots: Record<Villa, Plot> = {
   corner: {
@@ -74,17 +149,47 @@ export const plots: Record<Villa, Plot> = {
       fence([-3.5, 12.1], [-3.5, 23.4]),
     ],
     wings: [],
-    posts: [],
+    // Posts of the porches.
+    posts: [
+      ...cornerVeranda.posts.map((x): Post => [[-cornerVeranda.line, cornerVeranda.back - x], 0.14, 3]),
+      ...cornerFront.porches.flatMap(([from, to], i): Post[] =>
+        (i
+          ? [from + 0.07, (from + to) / 2, to - 0.07]
+          : [from + (to - from) * cornerFront.shut + 0.06, to - 0.07]
+        ).map((u) => [[u, cornerFront.face + 0.09], 0.11, 3])
+      ),
+    ],
   },
   allendale: {
     boundaries: [wall(0.62, [0.5, -4], [12.1, -4], [13, -3.1], [13, 4.4]), fence([13, 5.4], [12.95, 14.4])],
-    wings: [{ ring: box(3.9, 8.7, 9.35, 14.2), high: 6 }],
+    wings: [
+      { ring: box(3.9, 8.7, 9.35, 14.2), high: 6 },
+      { ring: box(4.6, allendalePorch.end, allendalePorch.front, 2.75), high: 3.5 },
+    ],
     posts: [[[13.25, 4.9], 0.75, 1.3]],
   },
   georges: {
     boundaries: [boards([2.1, -5], [12.6, -5], [13.5, -4.1], [13.5, 13.4])],
-    wings: [{ ring: box(1.4, 9.7, 8.55, 13), high: 5.4 }],
-    posts: [],
+    wings: [
+      { ring: box(1.4, 9.7, 8.55, 13), high: 5.4 },
+      { ring: box(4.8, georgesPorch.to, georgesPorch.shut, georgesPorch.back + 0.05), high: 2.8 },
+      { ring: splayed(2.415, 0.5, ...georgesBay), high: 6.1 },
+      // On the gable to Aylestone Road, and on the back of the lower range.
+      {
+        ring: splayed(6.15, 0, ...georgesLowBay).map(([v, out]): Vec2 => [10.9 - out, v]) as Quad,
+        high: 3.4,
+      },
+      {
+        ring: splayed(6.45, 0, ...georgesLowBay).map(([u, out]): Vec2 => [u, 12.95 - out]) as Quad,
+        high: 3.4,
+      },
+      // The stacks widen towards their feet.
+      ...georgesStacks.map(([l, r, f, b]) => ({
+        ring: box(l - 0.18, r + 0.18, f - 0.18, b + 0.18),
+        high: 5.8,
+      })),
+    ],
+    posts: [4.95, georgesPorch.to - 0.12].map((u): Post => [[u, georgesPorch.open + 0.08], 0.15, 2.7]),
   },
   pair: {
     boundaries: [
@@ -107,7 +212,16 @@ export const plots: Record<Villa, Plot> = {
   },
   kingsford: {
     boundaries: [hedge(1.5, [-6.3, -5.5], [2.9, -5.5]), hedge(1.5, [7.1, -5.5], [22.4, -5.5])],
-    wings: [],
+    wings: [
+      // Back of the link to the north wing, which the map leaves out.
+      { ring: box(-2.1, 0, 9.9, 12.4), high: 4.2 },
+      // The two front columns of the porch.
+      ...[-1, 1].map((s) => {
+        const { u, face, half, out, inset } = kingsfordPorch
+        const [x, y] = [u + s * (half - inset), face - out + inset]
+        return { ring: box(x - 0.14, x + 0.14, y - 0.14, y + 0.14), high: 2.8 }
+      }),
+    ],
     // The deodar first, then the gate piers.
     posts: [
       [[11.42, -0.68], 0.8, 3],
@@ -117,7 +231,7 @@ export const plots: Record<Villa, Plot> = {
   },
   briarcroft: {
     boundaries: [hedge(1.25, [-6.7, -4.1], [11.6, -4.1])],
-    wings: [{ ring: box(-17.2, -10.8, 3.2, 9.8), high: 2.8 }],
+    wings: [{ ring: box(motorHouse.a, motorHouse.b, motorHouse.near, motorHouse.far), high: 2.8 }],
     posts: [
       [[-6.95, -4.1], 0.3, 1.5],
       [[-11.4, -4.1], 0.3, 1.5],
@@ -163,7 +277,17 @@ export const defrevilleSolids: Solid[] = (Object.keys(plots) as Villa[]).flatMap
   const at = onMap(villa),
     { boundaries, wings, posts } = plots[villa]
   const id = 'defreville-' + villa
+  const { hinge, turn, long } = briarcroftLeaf
   return [
+    // The gate stands open, so it is no boundary.
+    ...(villa === 'briarcroft'
+      ? solidLine(
+          id + '-gate',
+          [at(...hinge), at(hinge[0] + Math.cos(turn) * long, hinge[1] + Math.sin(turn) * long)],
+          0.08,
+          1.3
+        )
+      : []),
     ...boundaries.flatMap(({ kind, line, high, deep }, i) =>
       solidLine(
         `${id}-${kind}-${i}`,
@@ -180,3 +304,87 @@ export const defrevilleSolids: Solid[] = (Object.keys(plots) as Villa[]).flatMap
     ),
   ]
 })
+
+/** Outlines of the lower walls where doors stand back from the outline on the map, or rooms before it. */
+export const defrevilleRings: [string, Vec2[]][] = (
+  [
+    ['corner', 8, cornerRing],
+    ['briarcroft', 4, briarcroftRing],
+  ] as const
+).flatMap(([villa, corners, ring]): [string, Vec2[]][] => {
+  const { id } = place(villa),
+    at = onMap(villa),
+    { points } = region.buildings.find((b) => b.id === id)!
+  // A resurvey of the map falls back to its own outline.
+  if (points.length !== corners) return []
+  return [[id, ring().map(([u, v]) => at(u, v))]]
+})
+/** 38 to 44, from the back of the garden room round the front to the low wings in the yard. */
+function cornerRing(): Vec2[] {
+  const { face, inner, bay, shut, porches } = cornerFront,
+    { back, out, room } = cornerVeranda,
+    [west, , front, rear] = cornerStacks.north,
+    [, east, f, b] = cornerStacks.south
+  const side = (x: number, u = 0): Vec2 => [u, back - x]
+  const window = (from: number, to: number) => splayed((from + to) / 2, face, bay.half, bay.front, bay.out)
+  const [[p, q], [r, s]] = porches
+  const wall = p + (q - p) * shut
+  return [
+    side(room[0]),
+    side(room[1], -out),
+    side(room[2], -out),
+    side(room[2]),
+    [0, rear],
+    [west, rear],
+    [west, front],
+    [0, front],
+    [0, face],
+    ...window(0, p),
+    [p, face],
+    [wall, face],
+    [wall, inner],
+    [q, inner],
+    [q, face],
+    // The two middle houses share a front.
+    ...window(q, 10.95),
+    ...window(10.95, r),
+    [r, face],
+    [r, inner],
+    [s, inner],
+    [s, face],
+    ...window(s, 21.88),
+    [21.88, face],
+    [21.88, f],
+    [east, f],
+    [east, b],
+    [21.88, b],
+    [21.86, 18.33],
+    [12.93, 18.33],
+    [12.93, 10.28],
+    [5.55, 10.28],
+    [5.55, 23.7],
+    [0, 23.7],
+  ]
+}
+function briarcroftRing(): Vec2[] {
+  const { gable, face, set, bay, rear } = briarcroftFront,
+    { u, v } = briarcroftStack
+  return [
+    [0, face],
+    [bay.u - bay.half, face],
+    [bay.u - bay.half, face - bay.out],
+    [bay.u + bay.half, face - bay.out],
+    [bay.u + bay.half, face],
+    [gable, face],
+    [gable, set],
+    [9.84, set],
+    [9.84, 14.05],
+    [2.75, 14.05],
+    ...briarcroftRoom.slice().reverse(),
+    [0, rear - 0.6],
+    [0, v[1]],
+    [u[0], v[1]],
+    [u[0], v[0]],
+    [0, v[0]],
+  ]
+}

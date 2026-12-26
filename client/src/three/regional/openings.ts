@@ -19,6 +19,7 @@ import { kimberleyRings } from './kimberleyCorners'
 import { oneAndTwoRing } from './emmanuelRoadPlan'
 import { beaulandsRings } from './beaulandsPlan'
 import { belvoirRings } from './belvoirBoatsPlan'
+import { defrevilleRings } from './defrevillePlan'
 import { hostel, hostelWidth, house, houseWidth, railedRing } from './parkerCollegePlan'
 import { sevenARing } from './parkerPlan'
 import { davyRings } from './davyPlan'
@@ -74,6 +75,8 @@ if (lab.length === 10)
 for (const [id, ring] of belvoirRings) openRings.set(id, ring)
 // The stairs of three of the flats in Beaulands Close stand in deeper recesses.
 for (const [id, ring] of beaulandsRings) openRings.set(id, ring)
+// The doors of some villas on De Freville Avenue stand back between their bays.
+for (const [id, ring] of defrevilleRings) openRings.set(id, ring)
 // The street fronts of two Emmanuel College buildings stand behind railings.
 openRings.set('w161131065', railedRing(points('w161131065'), hostel, hostelWidth))
 openRings.set('w161131061', railedRing(points('w161131061'), house, houseWidth))
