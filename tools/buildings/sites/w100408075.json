@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Peterhouse north gallery, Old Court",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0004/P4240780.html",
+      "windows": "24 April 2000. Three round arches and engaged columns in the gallery to the left of the Chapel. Paired lights and battlements above.",
+      "address": "Trumpington Street"
+    },
+    {
+      "name": "Peterhouse north gallery, First Court",
+      "source": "https://www.british-history.ac.uk/rchme/cambs/pp156-167",
+      "windows": "RCHME, 1959. The north walk projects one bay beyond the south walk. The fourth arch faces First Court. The upper parapet on the Old Court side is embattled.",
+      "address": "Trumpington Street"
+    }
+  ],
+  "issues": [
+    "The high northern end is inferred as the return of Burrough’s Building from the map and roof survey. Its openings, the roof junction and the door behind the arcade are estimated.",
+    "Low chains show where the solid mapped footprint stops the walk through the arcade. These are added for navigation and absent from the photograph."
+  ],
+  "lastVerified": "2026-12-26"
+}

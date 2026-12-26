@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Peterhouse Chapel, Old Court",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0004/P4240780.html",
+      "windows": "24 April 2000. Three shallow arches, paired columns and a boarded central door below a three-light traceried window, shell niches and clock.",
+      "address": "Trumpington Street"
+    },
+    {
+      "name": "Peterhouse Chapel, Trumpington Street",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6171323.html",
+      "windows": "17 June 2000. Five-light pointed east window with tiers of traceried lights. Sheltered niches, scrolled parapet, pediment and cross between octagonal turrets.",
+      "address": "Trumpington Street"
+    },
+    {
+      "name": "Peterhouse Chapel, First Court",
+      "source": "https://www.british-history.ac.uk/rchme/cambs/pp156-167",
+      "windows": "RCHME, 1959. Four bays on each flank divided by smaller octagonal buttresses. Three-light windows and a plain parapet.",
+      "address": "Trumpington Street"
+    }
+  ],
+  "issues": [
+    "The mapped eaves and ridge inform the roof behind the parapet. The projecting mouldings, clock, finials and turret heights are scaled from photographs. Carved arms and tracery are simplified."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Burrough’s Building, Peterhouse",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0008/P8242168.html",
+      "windows": "24 August 2000. Trumpington Street pediment and cartouche, one upper sash, a three-part Palladian window, blind niche and rusticated ground floor. Alternating window pediments on First Court.",
+      "address": "Trumpington Street"
+    },
+    {
+      "name": "Burrough’s Building, First Court and churchyard",
+      "source": "https://www.british-history.ac.uk/rchme/cambs/pp156-167",
+      "windows": "RCHME, 1959. Seven bays on First Court, centred on a six-panel door. The brick north front has five windows to a floor including two sham openings on the ground floor.",
+      "address": "Trumpington Street"
+    }
+  ],
+  "issues": [
+    "The exact spacing and positions of the blind openings on the churchyard side are inferred. The west end continues on PET012. Cornice projections, roof material tint and raised carving are approximate."
+  ],
+  "lastVerified": "2026-12-26"
+}
