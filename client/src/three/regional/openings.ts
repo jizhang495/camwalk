@@ -1,4 +1,5 @@
 import { yorkMarksRings } from './yorkMarksPlan'
+import { laneRings } from './quaysideLanePlan'
 import { millId, millRing } from './romseyMillPlan'
 import { janesCeilings, janesRings } from './janesCourtPlan'
 import { wc, wcRing } from './hemingfordPlan'
@@ -346,6 +347,9 @@ openRings.set('w133058848', anLacRing)
 
 // The flats of Timber Works step back beside their joints, and two ways lead through them.
 for (const [id, walls] of timberRings) openRings.set(id, walls)
+
+// Wyng Gardens stands behind a planted bed, and the door of 5 Thompson's Lane in a recess.
+for (const [id, ring] of laneRings) openRings.set(id, ring)
 
 /** Upper storeys and door canopies above open ground, as ceilings for the camera. */
 export const overhead: { roof: Vec2[]; low: number; high: number }[] =

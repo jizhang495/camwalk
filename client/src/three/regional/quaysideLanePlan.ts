@@ -1,7 +1,9 @@
+import { terrainHeight } from '@camwalk/shared'
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import { axes } from './quaysidePlan'
-import { bayRing, frameOf, solidBox, solidLine, solidPost, solidQuad, solidShrub, type Solid } from './solidSpans'
+import { foundationLevel } from '../foundations'
+import { bayRing, solidLine, solidPost, solidQuad, type Solid } from './solidSpans'
 
 // Plan of the hotel on Park Street, the synagogue and the terraces of Portugal Street:
 // where people can walk, and what stops them. Nothing in this file draws anything, so
@@ -130,93 +132,193 @@ export const hedge: [Vec2, Vec2] = hotelFits
       [1, 0],
     ]
 
-// 1 to 11 Portugal Street stand behind railed basement areas with stone steps to their
-// doors, and so do 4 to 10 opposite. Bays and doors are read from photographs of 2012 to
-// 2024: https://www.geograph.org.uk/photo/6586631 https://www.geograph.org.uk/photo/3928365
+// The two terraces of Portugal Street, with railed areas, stone bays and steps to raised
+// doors. Bays, doors and dormers are read from photographs of 2012 to 2024, in metres from
+// the left end of each front as seen from the street:
+// https://www.geograph.org.uk/photo/6586631 https://www.geograph.org.uk/photo/3928365
+// https://www.geograph.org.uk/photo/7795857
 export const oddId = 'w165739069',
   evenId = 'w165739070'
-export type House = {
-  /** Party walls in metres along the front. */
-  l: number
-  r: number
-  /** Middle of its bay and of its door, and whether the bay has an upper storey. */
-  bay: number
-  door: number
-  tall?: boolean
+export type Row = {
+  id: string
+  front: ReturnType<typeof axes>
+  bays: { x: number; tall?: boolean }[]
+  /** Half width of a bay at the wall and in front, and its depth. */
+  bay: { half: number; front: number; out: number }
+  doors: number[]
+  dormers: number[]
+  stacks: number[]
+  /** Railing in front of the wall, and the ground floor above the foundation. */
+  rail: number
+  floor: number
 }
-/** Half width of a bay at the wall and in front, and its depth. */
-export const bay = { half: 1.5, front: 0.92, out: 0.85 }
-const oddFront = site(oddId)?.points ?? []
-export const oddFits = oddFront.length === 23
-// The mapped front bends by 2 degrees at its north end. The houses stand in one line.
-export const odd = oddFits ? axes(oddFront[0], oddFront[2]) : axes([0, 0], [1, 0])
-export const oddHouses: House[] = Array.from({ length: 6 }, (_, i) => {
-  const each = odd.w / 6,
-    l = i * each,
-    // Doors stand in pairs. The house by New Park Street has its door towards the garden end.
-    right = i % 2 === 0
-  return {
-    l,
-    r: l + each,
-    bay: l + (right ? 2.05 : each - 2.05),
-    door: l + (right ? each - 1.05 : 1.05),
-    tall: i === 1 || i === 3,
+const none = axes([0, 0], [1, 0])
+const oddRing = site(oddId)?.points ?? [],
+  evenRing = site(evenId)?.points ?? []
+export const oddFits = oddRing.length === 23,
+  evenFits = evenRing.length === 24
+// The mapped front of 1 to 11 bends by 2 degrees at its north end. The houses stand in one line.
+export const oddRow: Row = {
+  id: oddId,
+  front: oddFits ? axes(oddRing[0], oddRing[2]) : none,
+  bays: [{ x: 2.1 }, { x: 8.9, tall: true }, { x: 13.1 }, { x: 20.7 }, { x: 25.1 }, { x: 32.4 }, { x: 37.1 }],
+  bay: { half: 1.28, front: 0.74, out: 0.8 },
+  doors: [5.35, 16.3, 17.5, 28.15, 29.35],
+  dormers: [5.35, 8.9, 13.1, 20.7, 25.1, 32.4],
+  stacks: [11, 16.9, 28.75, 35.1],
+  rail: 1.62,
+  floor: 0.78,
+}
+/** The map draws the bays of 4 to 10 as steps in the front. The wall behind them is one line. */
+export const evenRow: Row = {
+  id: evenId,
+  front: evenFits ? axes(evenRing[6], evenRing[23]) : none,
+  bays: [{ x: 3.05, tall: true }, { x: 6.9 }, { x: 13.7 }, { x: 18 }],
+  bay: { half: 1.15, front: 0.66, out: 0.9 },
+  doors: [9.75, 10.95, 21],
+  dormers: [6.9, 13.7, 18],
+  stacks: [5, 12.3, 20],
+  rail: 1.62,
+  floor: 0.78,
+}
+export const railHigh = 1.1
+/** One flight for each door or pair of doors. */
+export const flights = ({ doors }: Row) => {
+  const groups: { l: number; r: number }[] = []
+  for (const x of doors) {
+    const last = groups[groups.length - 1]
+    if (last && x - last.r < 1) last.r = x + 0.6
+    else groups.push({ l: x - 0.6, r: x + 0.6 })
   }
-})
-/** Depth of the paved areas before both fronts, from the wall. */
-export const areas = { odd: 1.55, even: 0.72 }
-/** Clear width of the steps at each door. */
-export const stairs = { half: 0.62, out: 1.5, rise: 0.75 }
-const evenRing = site(evenId)?.points ?? []
-export const evenFits = evenRing.length === 24
-/** The main wall of 4 to 10, behind the bays that the map draws. */
-export const even = evenFits ? axes(evenRing[14], evenRing[22]) : axes([0, 0], [1, 0])
-
-export const railHigh = 1.05
-/** Railings of both rows, as lines on the map. They stand open at each flight of steps. */
-export const oddRails: Vec2[][] = oddFits
-  ? oddHouses.flatMap(({ l, r, door }) => {
-      const o = areas.odd,
-        s = stairs.half
-      const left = door - s,
-        right = door + s
-      const line = (...q: Vec2[]) => q.map(([x, z]) => odd.map([x, -z]))
-      return [
-        ...(left - l > 0.7 ? [line([l + 0.06, o], [left, o], [left, 0.1])] : [line([left, o], [left, 0.1])]),
-        ...(r - right > 0.7 ? [line([right, 0.1], [right, o], [r - 0.06, o])] : [line([right, o], [right, 0.1])]),
-      ]
-    })
-  : []
+  return groups
+}
+/** Treads of a flight from the door down: distances from the wall and heights above the foundation. */
+export function treads(row: Row, { l, r }: { l: number; r: number }) {
+  const f = site(row.id)
+  if (!f) return []
+  const ground = terrainHeight(...row.front.map([(l + r) / 2, -1.9])) - foundationLevel(f),
+    n = Math.max(2, Math.round((row.floor - ground) / 0.16))
+  const landing = Math.max(0.4, row.rail - (n - 1) * 0.28)
+  return Array.from({ length: n }, (_, i) => ({
+    from: i ? landing + (i - 1) * 0.28 : 0,
+    to: landing + i * 0.28,
+    y: row.floor - (i * (row.floor - ground)) / n,
+    ground,
+  }))
+}
+/** Railings from the wall, as distances along the front and out from it. They leave the steps open. */
+export function railings(row: Row): Vec2[][] {
+  const o = row.rail,
+    lines: Vec2[][] = []
+  let from: Vec2[] = [
+    [0.05, 0.05],
+    [0.05, o],
+  ]
+  for (const { l, r } of flights(row)) {
+    lines.push([...from, [l - 0.06, o], [l - 0.06, 0.05]])
+    from = [
+      [r + 0.06, 0.05],
+      [r + 0.06, o],
+    ]
+  }
+  const w = row.front.w - 0.05
+  if (w - from[1][0] > 0.4) lines.push([...from, [w, o], [w, 0.05]])
+  else lines.push(from)
+  return lines
+}
+const rowSolids = (row: Row, name: string): Solid[] => {
+  const at = ([x, o]: Vec2) => row.front.map([x, -o])
+  return [
+    ...railings(row).flatMap((line, i) => solidLine(`${name}-rail-${i}`, line.map(at), 0.06, railHigh, 2)),
+    ...bayRings(row).map((ring, i) => solidQuad(`${name}-bay-${i}`, ring, 3.9)),
+    ...flights(row).flatMap((flight, i) =>
+      treads(row, flight).map(({ from, to, y, ground }, j) =>
+        solidQuad(
+          `${name}-step-${i}-${j}`,
+          [at([flight.l, from]), at([flight.r, from]), at([flight.r, to]), at([flight.l, to])],
+          Math.max(0.1, y - ground)
+        )
+      )
+    ),
+  ]
+}
+const bayRings = ({ bays, bay, front }: Row) =>
+  bays.map(({ x }) => bayRing(x, bay).map(([s, o]) => front.map([s, o])) as [Vec2, Vec2, Vec2, Vec2])
 
 // The synagogue of 1937 behind its front of the 1980s. A ramp between low brick walls leads
 // to the glass porch. https://cambridge2000.com/cambridge2000/html/2024/P6078293o.html
 export const synagogueId = 'w207703969'
 const syn = site(synagogueId)?.points ?? []
 export const synagogueFits = syn.length === 6
-export const porch = { l: 3.35, r: 5.95 }
-const synFront = synagogueFits ? axes(syn[4], syn[5]) : axes([0, 0], [1, 0])
+export const porch = { l: 3.1, r: 6 }
+export const synagogueFront = synagogueFits ? axes(syn[4], syn[5]) : none
+/** Low brick walls beside the way to the porch, as distances along the front and out from it. */
 export const rampWalls: Vec2[][] = synagogueFits
   ? [
       [
-        [2.9, 0.1],
-        [2.9, 2.6],
+        [2.75, 0.05],
+        [2.75, 2.7],
       ],
       [
-        [6.5, 0.1],
-        [6.5, 2.6],
+        [6.3, 0.05],
+        [6.3, 2.7],
       ],
-    ].map((line) => line.map(([s, o]) => synFront.map([s, -o])))
+    ].map((line) => line.map(([s, o]) => synagogueFront.map([s, -o])))
   : []
 
-// 5 Thompson's Lane: the ground floor under the west block stands back under a canopy.
+// 5 Thompson's Lane: the ground floor of the west block stands back under a canopy.
 export const fiveId = 'w296485517'
+const five = site(fiveId)?.points ?? []
+export const fiveFits = five.length === 8
+export const fiveFront = fiveFits ? axes(five[6], five[7]) : none
+export const recess = { deep: 0.55, from: 0.35 }
 
-// Wyng Gardens has a planted bed behind a low brick wall along Thompson's Lane.
+// Wyng Gardens. The map draws its west front 2 m too near to Thompson's Lane, along the low
+// wall of the bed before it. The lidar surface of 2022 shows the wall itself. The round
+// corner stands open to the pavement.
 export const wyngId = 'w482007153'
 const wyng = site(wyngId)?.points ?? []
 export const wyngFits = wyng.length === 18
-export const wyngFront = wyngFits ? axes(wyng[15], wyng[16]) : axes([0, 0], [1, 0])
-export const wyngBed = { l: 0.4, r: 21.2, out: 0.95, high: 0.55 }
+export const wyngFrame = wyngFits ? axes(wyng[15], wyng[16]) : none
+export const wyngPlan = {
+  /** North and south ends along the lane, west front and east wall in from the mapped front. */
+  north: -13.88,
+  south: 28.96,
+  west: 2,
+  east: 15.28,
+  /** Radius of the round corner, and the south end of the bed. */
+  r: 3.6,
+  bed: 21.4,
+}
+/** Round corner from the west front to the south wall. T runs from 0 to 1. */
+export const drum = (t: number, r = wyngPlan.r): Vec2 => {
+  const a = (t * Math.PI) / 2,
+    c = [wyngPlan.south - wyngPlan.r, wyngPlan.west + wyngPlan.r]
+  return [c[0] + r * Math.sin(a), c[1] - r * Math.cos(a)]
+}
+
+/** Walls as people meet them, where they leave the outline. */
+export const laneRings: [string, Vec2[]][] = []
+if (wyngFits)
+  laneRings.push([
+    wyngId,
+    [
+      ...[
+        [wyngPlan.bed, 0] as Vec2,
+        [wyngPlan.bed, wyngPlan.west] as Vec2,
+        ...Array.from({ length: 7 }, (_, i) => drum(i / 6)),
+      ].map(wyngFrame.map),
+      ...wyng.slice(3, 16),
+    ],
+  ])
+if (fiveFits) {
+  const { deep, from } = recess,
+    at = fiveFront.map
+  laneRings.push([
+    fiveId,
+    [five[0], ...five.slice(1, 7), at([8.79, 0]), at([8.79, from]), at([8.79 - deep, from]), at([8.79 - deep, 4.4])],
+  ])
+}
 
 export const laneSolids: Solid[] = [
   ...(hotelFits
@@ -226,15 +328,7 @@ export const laneSolids: Solid[] = [
         ...tables.map((p, i) => solidPost('wilde-table-' + i, p, 0.8, 2.5)),
       ]
     : []),
-  ...oddRails.flatMap((line, i) => solidLine('portugal-street-rail-' + i, line, 0.06, railHigh, 2)),
-  ...(oddFits
-    ? oddHouses.flatMap(({ bay: x }, i) => {
-        const [a, b, c, d] = bayRing(x, bay).map(([s, o]) => odd.map([s, o])) as [Vec2, Vec2, Vec2, Vec2]
-        return [solidQuad('portugal-street-bay-' + i, [a, b, c, d], 3.9)]
-      })
-    : []),
+  ...(oddFits ? rowSolids(oddRow, 'portugal-odd') : []),
+  ...(evenFits ? rowSolids(evenRow, 'portugal-even') : []),
   ...rampWalls.flatMap((line, i) => solidLine('synagogue-ramp-' + i, line, 0.24, 0.9)),
 ]
-void frameOf
-void solidBox
-void solidShrub

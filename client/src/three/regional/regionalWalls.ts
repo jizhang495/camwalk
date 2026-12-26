@@ -1,4 +1,5 @@
 import { janesSolids } from './janesCourtPlan'
+import { laneSolids } from './quaysideLanePlan'
 import { lichfieldHouseSolids } from './lichfieldHousesPlan'
 import { catharineSolids } from './catharinePlan'
 import { ridleyCourtSolids } from './ridleyCourtPlan'
@@ -172,6 +173,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // The single houses of Lichfield Road have bays, porches and garden walls.
 // Timber Works has two ways through its flats. The blocks to the south of the second one stand here.
 // Park Street Primary School has two walled yards with gates and a barrier at the kerb, 1 Park Parade a garden wall.
+// The terraces of Portugal Street have railed areas and steps, the hotel on Park Street has beds and tables in its court.
 // 286 Mill Road has a shop, a store and yard walls outside its outline, 300 two rear wings.
 // The houses on Coleridge Road have bays, a carport, garden walls, hedges and fences.
 // The shops of the Beehive Centre have white columns, bollards and a boarded screen.
@@ -262,4 +264,5 @@ export const regionalWalls = [
   ...wcSolids,
   ...millRoadEastSolids,
   ...romseyLandmarkSolids,
+  ...laneSolids,
 ]
