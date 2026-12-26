@@ -190,8 +190,51 @@ test('Both pavements of Elsworth Place pass the two gables at the Hills Road ent
   }
 })
 
+test('Both pavements stay open through the bends at Randal Way, Longworth Avenue and Comar Mews', () => {
+  // All three houses obstructed the pavement across a survey boundary.
+  // Walk the whole way, including both drops and the opposite frontage.
+  for (const id of ['w656658119', 'w1576149901', 'w486177983']) {
+    for (const side of [-1, 1]) checkPavement(id, side, [0.25, 0.5, 0.75])
+  }
+})
+
+test('The Camside walk stays inside the boundary past the bungalow, garages and lamp', () => {
+  // Only the inside part of the right-hand pavement is in the city.
+  checkPavement('w4008131', 1, [0.6, 0.64, 0.68])
+})
+
+function checkPavement(id: string, side: number, tracks: number[]) {
+  const way = region.roads.find((r) => r.id === id)!
+  const width = footWidth(way)
+  assert.ok(width > 2 * radius, id)
+  for (let i = 0; i + 1 < way.points.length; i++) {
+    const section = roadSection(way, i)
+    const { d, half, point } = section
+    const steps = Math.ceil(d / 0.1)
+    for (let j = 0; j <= steps; j++)
+      for (const track of tracks) {
+        const [x, , z] = point(j / steps, side * (half + track * width), 0)
+        const ok = withinCity(x, z, radius) && streetClear(x, z, radius, false, walkHeight(x, z))
+        assert.ok(ok, id + ' blocked at ' + [x, z])
+      }
+    // Compare the centres of the drawn triangles, including the ramps.
+    // Dropped flags below the asphalt have no effect on walking height.
+    let faces = 0
+    raisedFootway(way, i, side, section, {
+      tri(a, b, c, finish) {
+        if (!/^(pavement|asphalt):/.test(finish)) return
+        const [x, y, z] = a.map((v, k) => (v + b[k] + c[k]) / 3)
+        assert.ok(Math.abs(pavementLift(x, z) - Math.max(0, y)) < 0.006, id + ' height at ' + [x, z])
+        faces++
+      },
+    })
+    assert.ok(faces > 0, id + ' missing pavement on segment ' + i)
+  }
+}
+
 test('The fitted kerbs leave room for a car and keep the inside of each bend from folding over', () => {
-  const ways = new Map(coverage.filter((e) => e.kind === 'roads').map(({ feature }) => [feature.id, feature]))
+  // Later corrections include streets outside the original 128 batches.
+  const ways = new Map(region.roads.map((way) => [way.id, way]))
   for (const [id, fit] of Object.entries(residentialKerbs)) {
     const way = ways.get(id)!
     assert.ok(way && fit, id)

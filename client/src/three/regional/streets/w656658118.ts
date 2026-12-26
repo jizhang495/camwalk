@@ -101,8 +101,8 @@ export default {
       ],
     },
     // The two close-set gables on the unnamed arm of Randal Way.
-    // Keep the dropped end by w693642726. The next apron reaches
-    // under the taper towards the flats at Randal Way.
+    // The short block paths at the dropped end are in randalMouth.
+    // Beyond the ramp carry the flags to the new back edge at 2.83 m.
     {
       type: 'ownGable',
       road: 'w656658119',
@@ -115,8 +115,8 @@ export default {
       garden: 'paved',
       drive: 'none',
       homes: [
-        ['w693642725', 'L', { footway: 3.49 }],
-        ['w693642726', 'R', { wall: russet }],
+        ['w693642725', 'L', { footway: 3.12 }],
+        ['w693642726', 'R', { wall: russet, garden: 'none' }],
       ],
     },
   ],
