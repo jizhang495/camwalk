@@ -21,7 +21,7 @@ import { on } from '../regional/defrevilleParts'
 // The roof has two ranges at an angle, as in the Environment Agency survey of
 // 11 December 2019: eaves at 2.4 m and ridges at 6 m. Estimates: windows on the sides
 // away from the road, the front door, and the exact places of the front windows.
-const brick = coat('gault:#c7a678'),
+const brick = coat('gault:#c49c76'),
   tiles = coat('pantile:#4c4039'),
   frame = '#33241e',
   board = '#3a2d27'

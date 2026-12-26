@@ -80,6 +80,9 @@ function porch(h: House) {
   k.box((from + to) / 2 - 0.05, 2.27, out + 0.15, to - from + 0.16, 0.12, 0.03, board)
   k.box((from + to) / 2 - 0.05, 3.03, 0.04, to - from + 0.14, 0.09, 0.07, '#5d6165')
   k.box((from + to) / 2, 2.36, out / 2, to - from - 0.2, 0.02, out, '#b9b3a6')
+  // Boarded end of the roof beside the bay.
+  k.tri([to - 0.03, 2.2, out], [to - 0.03, 2.2, 0], [to - 0.03, 3, 0], board)
+  k.tri([to - 0.03, 2.2, out], [to - 0.03, 3, 0], [to - 0.03, 2.38, out], board)
   k.box((from + to) / 2 + 0.05, g - 0.1, out / 2, to - from - 0.3, 0.26, out - 0.05, '#8c5140')
 }
 

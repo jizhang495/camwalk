@@ -24,9 +24,10 @@ import { spandrels } from '../regional/homeFronts'
 // Roofs follow the Environment Agency survey of 11 December 2019. Estimates: the side
 // towards No 30a, the garden side, the door inside the porch and all tints, since the
 // view was taken in evening light.
-const cream = coat('render:#dfcba0'),
+const cream = coat('render:#ecd8b0'),
   brick = coat('brick:#9a5b45'),
   tiles = coat('plain:#5f5046')
+const soldier = coat('brick:#7f4c3c').tint
 const w = 6.74,
   d = 10.8,
   step = 4.3,
@@ -107,12 +108,12 @@ function garage(h: House) {
       ])
         for (let i = 0; i < n; i++) {
           const w = (r - l) / n
-          k.box((i + 0.5) * w, (y + t) / 2, 0.004, w - 0.01, t - y - 0.01, 0.022, i % 3 ? brick.tint : 'brick:#8a5a48')
+          k.box((i + 0.5) * w, (y + t) / 2, 0.004, w - 0.01, t - y - 0.01, 0.022, i % 3 ? brick.tint : soldier)
         }
     },
   })
-  h.side([r, gate], [r, end], { top: soffit + 0.03, wall: brick, base: top - 0.01, lights: [{ at: 3.4, w: 0.8, low: 3.7, top: 4.7 }] })
-  h.side([r, gate], [r, end], { top: top, wall: brick })
+  h.side([r, gate], [r, step], { top, wall: brick })
+  h.side([r, step], [r, end], { top: soffit + 0.03, wall: brick, lights: [{ at: 2, w: 0.8, low: 3.7, top: 4.7 }] })
   k.box((l + r) / 2, top + 0.03, -(gate + step) / 2, r - l + 0.06, 0.07, step - gate + 0.08, '#5b5d5e')
 }
 

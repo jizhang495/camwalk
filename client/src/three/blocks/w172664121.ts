@@ -22,7 +22,7 @@ const w = 15.5,
 
 /** Thin courses of split stone in several greys. */
 function stone({ k }: House, l: number, r: number, low: number, top: number, hole: [number, number, number, number]) {
-  const tones = ['#8d8a84', '#a19d95', '#77756f', '#b0a99b', '#97928a', '#69675f', '#a59886']
+  const tones = ['#96928b', '#aaa59b', '#807d77', '#b9b2a3', '#a09a90', '#726f69', '#aea08c']
   const high = 0.062
   let n = 0
   for (let y = low; y < top - 0.02; y += high) {
@@ -38,7 +38,7 @@ function stone({ k }: House, l: number, r: number, low: number, top: number, hol
       }
       if (b - a > 0.02) {
         const out = 0.03 + ((n * 5) % 4) * 0.007
-        k.box((a + b) / 2, y + high / 2, out / 2, b - a - 0.006, high - 0.006, out, 'stone:' + tones[(n * 3 + (n >> 2)) % tones.length])
+        k.box((a + b) / 2, y + high / 2, out / 2, b - a - 0.006, high - 0.006, out, tones[(n * 3 + (n >> 2)) % tones.length])
       }
       x += size
       n++

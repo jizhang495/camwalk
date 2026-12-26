@@ -49,8 +49,8 @@ const rect = (u0: number, u1: number, v0: number, v1: number): [Vec2, Vec2, Vec2
 
 const redWall = 'brick:#8d5a48',
   redCap = 'brick:#9a6550',
-  buffWall = 'gault:#c2a077',
-  paleWall = 'gault:#dfd0ae'
+  buffWall = 'gault:#bd9670',
+  paleWall = 'painted:#cbb993'
 
 /** Splayed bays: middle, half the width at the wall and in front, and depth. */
 export const bays = {
@@ -144,8 +144,8 @@ export const houses = {
     b: [1945.3, 1638.4],
     parts: [['pot', rect(5.35, 5.75, -0.54, -0.14), 1.1]],
     edgings: [
-      { kind: 'wall', line: [[0.4, -1.12], [4, -0.86], [5.95, -0.88]], high: 0.66, tint: paleWall, cap: 'stone:#cfcac0', piers: true },
-      { kind: 'wall', line: [[7.25, -0.92], [11, -1.14], [15.2, -1.48]], high: 0.66, tint: paleWall, cap: 'stone:#cfcac0', piers: true },
+      { kind: 'wall', line: [[0.4, -1.12], [4, -0.86], [5.95, -0.88]], high: 0.66, tint: paleWall, cap: '#bdb8ae', piers: true },
+      { kind: 'wall', line: [[7.25, -0.92], [11, -1.14], [15.2, -1.48]], high: 0.66, tint: paleWall, cap: '#bdb8ae', piers: true },
       // Hedge and tall fence of the garden to the west, up to the corner house.
       { kind: 'hedge', line: [[16, -1.35], [18.7, -1.5]], high: 1.9, thick: 0.7, tint: '#56703a' },
       { kind: 'fence', line: [[18.8, -1.62], [25.2, -1.98]], high: 1.8, tint: '#80725f' },

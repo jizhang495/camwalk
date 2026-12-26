@@ -22,7 +22,7 @@ import { houses, porch1 } from '../regional/lichfieldHousesPlan'
 // The long western slope, the eaves and the ridge follow the Environment Agency survey
 // of 11 December 2019. Estimates: the front door and window under the slope, the east
 // side, the back, and all tints, since both views were taken at sunset.
-const brick = coat('gault:#9d8a72'),
+const brick = coat('gault:#988064'),
   red = coat('brick:#8a4f3e'),
   tiles = coat('concrete:#54463c'),
   frame = '#3a2a22',

@@ -134,9 +134,14 @@ export function hipped(
         ])
       })
       // No crease where one slope runs on into the next part.
+      const same = (p: Plane, q: Plane) => p.every((c, m) => Math.abs(c - q[m]) < 1e-6)
       const level = (other: Plane, a: Vec2, b: Vec2) =>
-        Math.hypot(other[0] - plane[0], other[1] - plane[1]) > 1e-6 &&
+        !same(other, plane) &&
         [a, b].every((m) => Math.abs(heightAt(other, m) - heightAt(plane, m)) < 2e-3)
+      const lift = (other: Plane, a: Vec2, b: Vec2) => {
+        const m: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
+        return heightAt(other, m) - heightAt(plane, m)
+      }
       for (const piece of pieces) {
         lay(k, piece, side, body.edge, paint)
         piece.forEach((a, m) => {
@@ -147,7 +152,20 @@ export function hipped(
             heightAt(plane, [u, v]) + up,
             -v,
           ]
-          if (body.sides.some((s, j) => j > i && s.plane && level(s.plane, a, b)))
+          const fold = body.sides.find((s, j) => j > i && s.plane && level(s.plane, a, b))?.plane
+          // Another part may carry this slope on over the fold, and then it is not there.
+          const smooth =
+            fold &&
+            all.some(
+              (other, o) =>
+                o !== n &&
+                within(other, a, b) &&
+                other.sides.some((s) => s.plane && same(s.plane, plane)) &&
+                !other.sides.some((s) => s.plane && same(s.plane, fold)) &&
+                other.sides.every((s) => !s.plane || lift(s.plane, a, b) > -1e-3)
+            )
+          if (smooth) return
+          if (fold)
             k.rod(...at(a, 0.005), ...at(b, 0.005), ridge, crest, 6)
           else if (
             all.some(
