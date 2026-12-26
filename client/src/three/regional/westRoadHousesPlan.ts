@@ -143,6 +143,16 @@ export const piers: { at: Vec2; yaw: number; size: number; high: number }[] = [
   { at: [-726.9, 154.6], yaw: 0.09, size: 0.68, high: 2.2 },
 ]
 
+/** Shrubs along West Road before no. 21, seen from the air. The way to its front door stays open. */
+export const streetHedge = {
+  line: [
+    [-757.4, 158.1],
+    [-746.6, 157.2],
+  ] as Vec2[],
+  high: 1.5,
+  deep: 0.9,
+}
+
 const west = onMap(hostel)
 const { u0, u1, v0, v1 } = annexe
 export const westRoadHouseSolids: Solid[] = [
@@ -158,5 +168,6 @@ export const westRoadHouseSolids: Solid[] = [
   ),
   ...solidLine('hostel-leaf', leaf, 0.07, gateHigh),
   ...solidLine('hostel-gate', fixed, 0.07, gateHigh),
+  ...solidLine('hostel-hedge', streetHedge.line, streetHedge.deep, streetHedge.high),
   ...piers.map(({ at, yaw, size, high }, i) => solidPost(`hostel-pier-${i}`, at, size + 0.1, high, yaw)),
 ]

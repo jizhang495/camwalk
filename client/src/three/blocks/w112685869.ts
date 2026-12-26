@@ -6,6 +6,7 @@ import { forty, fortyPlan } from '../regional/westRoadHousesPlan'
 import {
   apron,
   bayFace,
+  between,
   black,
   cast,
   door,
@@ -90,8 +91,8 @@ function roofs(k: Kit) {
   roof(k, { axis: 'u', at: s.at, from: at, to: 7.52, ridge: s.ridge, tan: s.tan, low: 1.3, high: 4.05, tint: tile, gutters: [false, true] })
   k.box(4.45, n.ridge - n.tan * 3.13 - 0.07, n.at - 3.13, 6.1, 0.12, 0.13, 'metal:#252725')
   // Green copper flat between the two rear ridges.
-  flat(k, -0.8, 7.3, -1.85, 0.85, 8.5, 'matte:#6f9f8d')
-  for (let i = 1; i < 9; i++) k.box(-0.8 + i * 0.9, 8.52, -0.5, 0.035, 0.04, 2.6, 'matte:#5f8d7c')
+  flat(k, -0.8, 7.3, -1.85, 0.85, 8.5, 'matte:#64897c')
+  for (let i = 1; i < 9; i++) k.box(-0.8 + i * 0.9, 8.52, -0.5, 0.035, 0.04, 2.6, 'matte:#56796d')
   roof(k, {
     axis: 'u',
     at: west.at,
@@ -255,11 +256,14 @@ function southAndEast(k: Kit) {
       ],
       skin
     )
-    for (const [r, wide] of [
-      [s, 3],
-      [n, 3],
-    ] as [typeof n, number][])
-      k.at(at(r.at), 0, 0, 0, () => timbered(k, gable(wide * 2, 0, r.ridge - 0.03, r.tan), 7.6))
+    // The boards of the two gables meet in the valley.
+    for (const [r, l, e] of [
+      [s, 5.75, 0.62],
+      [n, -1.52, -5.65],
+    ] as [typeof n, number, number][]) {
+      studs(k, between(at(r.at), r.ridge - 0.03, r.tan, at(r.at) - 3, at(r.at) + 3), 7.6, 0.04)
+      k.at(0, 0, 0.27, 0, () => verge(k, between(at(r.at), r.ridge - 0.03, r.tan, at(l), at(e)), 0, black))
+    }
   })
 }
 

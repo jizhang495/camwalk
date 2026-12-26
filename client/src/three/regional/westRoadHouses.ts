@@ -9,11 +9,11 @@ import { facing } from './westRoadMusic'
 // uses round Ann's Court. The tints were chosen from the photographs named in
 // the models. Roofs are drawn as whole runs that pass into one another, which
 // gives every valley without a seam.
-export const red = 'brick:#d2a591',
+export const red = 'brick:#cfab9b',
   moulded = 'brick:#8f6f63',
   reveal = 'brick:#b08a7a',
-  hung = 'slate:#d99a80',
-  scale = 'slate:#e5a78c',
+  hung = 'slate:#f3b6a2',
+  scale = 'slate:#ffc6b2',
   tile = 'slate:#a08d86',
   bright = 'slate:#e0937a',
   ridgeTile = 'brick:#a5705e',
@@ -105,6 +105,12 @@ export const gable = (w: number, x: number, top: number, tan: number): Vec2[] =>
   [-w / 2, top - tan * (x + w / 2)],
   [x, top],
   [w / 2, top - tan * (w / 2 - x)],
+]
+/** The same between two given ends, for a gable that meets another in a valley. */
+export const between = (x: number, top: number, tan: number, l: number, r: number): Vec2[] => [
+  [l, top - tan * (x - l)],
+  [x, top],
+  [r, top - tan * (r - x)],
 ]
 const heightAt = (top: Line, x: number) => {
   if (typeof top === 'number') return top
@@ -519,13 +525,28 @@ export function door(
   k.box(x, floor - 0.03, 0.1, w + 0.2, 0.09, 0.42, 'stone:#b9b2a4')
 }
 
-/** Overhanging tiles along a level eave with a gutter. The slope faces north (-1) or south (1). */
-export function eave(k: Kit, u0: number, u1: number, v: number, y: number, tan: number, dir: 1 | -1, reach = 0.3) {
-  const a: Point = [u0, y, v],
-    b: Point = [u1, y, v],
-    c: Point = [u1, y - tan * reach, v + dir * reach],
-    d: Point = [u0, y - tan * reach, v + dir * reach]
-  tiles(k, [a, b, c, d], tile)
-  under(k, [a, b, c, d])
-  k.box((u0 + u1) / 2, y - tan * reach - 0.07, v + dir * reach, u1 - u0, 0.12, 0.13, iron)
+/**
+ * Overhanging tiles along a level eave with a gutter. The eave runs from `from` to
+ * `to` along the axis, and the slope falls towards the lower (-1) or higher (1) side.
+ */
+export function eave(
+  k: Kit,
+  axis: 'u' | 'v',
+  from: number,
+  to: number,
+  side: number,
+  y: number,
+  tan: number,
+  dir: 1 | -1,
+  reach = 0.3
+) {
+  const p = (s: number, t: number, h: number): Point => (axis === 'u' ? [s, h, t] : [t, h, s]),
+    out = side + dir * reach,
+    low = y - tan * reach
+  const ring = [p(from, side, y), p(to, side, y), p(to, out, low), p(from, out, low)]
+  tiles(k, ring, tile)
+  under(k, ring)
+  const mid = p((from + to) / 2, out, low - 0.07)
+  if (axis === 'u') k.box(...mid, to - from, 0.12, 0.13, iron)
+  else k.box(...mid, 0.13, 0.12, to - from, iron)
 }

@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "23 West Road",
+      "address": "23 West Road, Cambridge",
+      "source": "https://www.sel.cam.ac.uk/alumni/anns-court-north",
+      "windows": "The college brochure of 2025 shows the whole garden front: two gabled square bays with threefold sashes, a brick recess with four segment-headed sashes under a lead roof with an iron balcony rail, two white hipped dormers, moulded brick bands, an iron ladder and the low east wing with a dark door, a fanlight and a roughcast stair box."
+    },
+    {
+      "name": "23 West Road, west front",
+      "address": "23 West Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/2408001",
+      "windows": "Photograph of 9 April 2010: white bay window with a lead roof on the ground floor, one tall sash on either side above it and a three-light attic window with a round-headed middle light in a broad brick gable."
+    }
+  ],
+  "issues": [
+    "Ridges, valleys and stacks follow the 2022 surface and views from the air on https://www.sel.cam.ac.uk/node/5626. The camera of the brochure view was solved from six corners on the map, which places the bays and the recess to about 0.3 metres.",
+    "The windows and doors towards West Road, the iron stair there, the attic window to the east and the windows of the low wing towards the gate are estimates.",
+    "The brick store against the west side is not on the map. Its place and height come from the 2022 surface, its south gable from the photograph of 2010, its door is an estimate.",
+    "Deeds from 1890 in the college archive suggest the date. No source for the architect was found."
+  ]
+}

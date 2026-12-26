@@ -1,9 +1,10 @@
 import type { Vec2 } from '../../geo'
-import { type Kit, rigid } from '../kit'
+import { type Kit, rigid, terrain } from '../kit'
 import { tiles } from '../regional/selwynRange'
 import { fill, light } from '../regional/selwynStone'
 import { bush, leaves } from '../regional/rayDolbyPlants'
-import { brown, brownPlan } from '../regional/westRoadHousesPlan'
+import { hedge } from '../regional/placeParts'
+import { brown, brownPlan, streetHedge } from '../regional/westRoadHousesPlan'
 import {
   apron,
   bayFace,
@@ -122,7 +123,7 @@ function roofs(k: Kit) {
       high: 2.37,
       gutters: [false, false],
     })
-  eave(k, 8.32, 10.05, front, ridge - tan * reachS, tan, 1)
+  eave(k, 'u', 8.32, 10.05, front, ridge - tan * reachS, tan, 1)
   const wallN = street.ridge - street.tan * reachN
   for (const u of dormers)
     roof(k, {
@@ -141,8 +142,8 @@ function roofs(k: Kit) {
     [dormers[0] + small.half, dormers[1] - small.half],
     [dormers[1] + small.half, 11.8],
   ])
-    eave(k, a, b, back, wallN, street.tan, -1)
-  eave(k, 9.76, 11.8, 1.65, street.ridge - street.tan * 2.95, street.tan, 1)
+    eave(k, 'u', a, b, back, wallN, street.tan, -1)
+  eave(k, 'u', 9.76, 11.8, 1.65, street.ridge - street.tan * 2.95, street.tan, 1)
 }
 
 function gardenFront(k: Kit) {
@@ -417,7 +418,7 @@ function eastSide(k: Kit) {
   })
 }
 
-/** Evergreen shrubs below the garden windows, low enough to brush past. */
+/** Evergreen shrubs below the garden windows, low enough to brush past, and the hedge towards West Road. */
 function planting(k: Kit) {
   const [x, z] = brown.at,
     c = Math.cos(brown.turn),
@@ -435,4 +436,20 @@ function planting(k: Kit) {
       pz = z - u * s + v * c
     rigid(k, k.ground(px, pz), () => bush(k, px, -0.03, pz, size, i * 7 + 2, i % 3 ? leaves.dark : leaves.sage))
   })
+  hedge(k, streetHedge.line, streetHedge.high, streetHedge.deep, '#5f7f45')
+  // Stone paving runs past the shrubs.
+  k.at(x, 0, z, brown.turn, () =>
+    terrain(k, () =>
+      k.convexGround(
+        [
+          [-12.2, 8.1],
+          [-12.2, 9.4],
+          [10.6, 9.4],
+          [10.6, 8.1],
+        ],
+        0.02,
+        'flags:#b3a78f'
+      )
+    )
+  )
 }

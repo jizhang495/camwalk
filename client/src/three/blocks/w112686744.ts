@@ -3,7 +3,6 @@ import { type Kit, rigid, terrain } from '../kit'
 import { annexe, fixed, gateHigh, hostel, leaf, piers, stair } from '../regional/westRoadHousesPlan'
 import {
   apron,
-  bayFace,
   black,
   cast,
   ceiling,
@@ -11,6 +10,7 @@ import {
   course,
   door,
   dormer,
+  eave,
   eavesBand,
   face,
   flat,
@@ -153,7 +153,9 @@ function roofs(k: Kit) {
   ] as [typeof south, number, number][])
     roof(k, { axis: 'v', at: r.at, from: 0.8, to: end, ridge: r.top, tan: r.tan, low: wide, high: wide })
   const [a, b, c] = north
-  roof(k, { axis: 'v', at: a.at, from: -8.6, to: -1.6, ridge: a.top, tan: a.tan, low: 3.2, high: 2.6, gutters: [true, false] })
+  roof(k, { axis: 'v', at: a.at, from: -8.6, to: -1.6, ridge: a.top, tan: a.tan, low: 2.94, high: 2.6, gutters: [false, false] })
+  // Its western eave stops at the broad west gable.
+  eave(k, 'v', -8.6, -3.92, -9.04, a.top - a.tan * 2.94, a.tan, -1)
   roof(k, { axis: 'v', at: b.at, from: -8.6, to: -0.8, ridge: b.top, tan: b.tan, low: 3.7, high: 3.8, gutters: [false, false] })
   roof(k, { axis: 'v', at: c.at, from: -8.6, to: -1.6, ridge: c.top, tan: c.tan, low: 2.8, high: 3.95, gutters: [false, false] })
   // Dormers with hipped roofs look over the garden, two with lead flats stand in the valleys.
@@ -294,17 +296,27 @@ function westFront(k: Kit) {
     wall(k, w, low, 6.52, [{ x: 0.9, w: 0.75, sill: 4.75, head: 6, nx: 2, ny: 2 }], skin)
   )
   // A white bay window under a lead roof.
-  const faces: [Vec2, Vec2, number][] = [
-    [[-9.05, -1.9], [-10.9, -1.85], 2],
-    [[-10.9, -1.85], [-10.9, 2.55], 5],
-    [[-10.9, 2.55], [-9.1, 2.55], 2],
+  const faces: [Vec2, Vec2, Pane][] = [
+    [[-9.05, -1.9], [-10.9, -1.85], { x: -0.1, w: 0.8, sill: 0.88, head: 3.3, nx: 2, ny: 2 }],
+    [[-10.9, -1.85], [-10.9, 2.55], { x: 0, w: 3.4, sill: 0.88, head: 3.3, look: 'triple', nx: 3, ny: 2 }],
+    [[-10.9, 2.55], [-9.1, 2.55], { x: 0.1, w: 0.8, sill: 0.88, head: 3.3, nx: 2, ny: 2 }],
   ]
-  for (const [a, b, n] of faces)
+  for (const [a, b, o] of faces)
     face(k, a, b, (w) => {
-      bayFace(k, w, low, 0.86, 3.35, n, 4)
-      k.box(0, 0.42, 0.02, w + 0.06, 0.07, 0.07, moulded)
+      wall(k, w, low, 3.42, [o], { plinth: 0.42 })
+      k.box(0, 3.46, 0.03, w + 0.08, 0.2, 0.12, white)
+      k.box(0, 3.61, 0.08, w + 0.2, 0.1, 0.24, white)
+      // Round heads inside the upper lights.
+      if (o.look)
+        for (const [x, r] of [
+          [-1.24, 0.72],
+          [-0.36, 0.62],
+          [0.36, 0.62],
+          [1.24, 0.72],
+        ])
+          hood(k, { x, w: r, spring: 2.86, rise: r / 2 }, -0.045, 0.035, 0.02, white, 3)
       for (let i = 0, m = Math.round(w / 0.2); i < m; i++)
-        k.box(((i + 0.5) / m - 0.5) * w, 3.52, 0.1, 0.09, 0.09, 0.09, white)
+        k.box(((i + 0.5) / m - 0.5) * w, 3.53, 0.1, 0.09, 0.07, 0.09, white)
     })
   const out: Vec2[] = [
       [-9.05, -2.1],
@@ -581,7 +593,28 @@ function grounds(k: Kit) {
       })
     )
   terrain(k, () => {
-    const gravel = 'flags:#c9b083'
+    // Tarmac between the house and West Road.
+    k.convexGround(
+      [
+        [-786.5, 157.9],
+        [-786.5, 166.5],
+        [-770.3, 165.5],
+        [-770.3, 156.6],
+      ],
+      0.016,
+      'asphalt:#8d8d8b'
+    )
+    k.convexGround(
+      [
+        [-770.3, 156.6],
+        [-770.3, 160],
+        [-762.4, 159.8],
+        [-762.4, 156],
+      ],
+      0.016,
+      'asphalt:#8d8d8b'
+    )
+    const gravel = 'aggregate:#d3b887'
     k.convexGround(
       [
         [-786.4, 181.3],

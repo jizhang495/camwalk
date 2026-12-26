@@ -5,6 +5,7 @@ import { tiles } from '../regional/selwynRange'
 import { thirtyEight, thirtyEightPlan } from '../regional/westRoadHousesPlan'
 import {
   bayFace,
+  between,
   black,
   cast,
   door,
@@ -172,8 +173,14 @@ function walls(k: Kit) {
       ],
       skin
     )
-    for (const r of [s, n])
-      k.at(at(r.at), 0, 0, 0, () => timbered(k, gable(5, 0, r.ridge - 0.03, r.tan), 7.5))
+    // The boards of the two gables meet in the valley.
+    for (const [r, l, e] of [
+      [s, 5.7, 1.65],
+      [n, -1.45, -6.28],
+    ] as [typeof n, number, number][]) {
+      studs(k, between(at(r.at), r.ridge - 0.03, r.tan, at(r.at) - 2.5, at(r.at) + 2.5), 7.5, 0.04)
+      k.at(0, 0, 0.27, 0, () => verge(k, between(at(r.at), r.ridge - 0.03, r.tan, at(l), at(e)), 0, black))
+    }
   })
 }
 
