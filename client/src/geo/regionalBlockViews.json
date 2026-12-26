@@ -1450,6 +1450,7 @@
   {"id":"w31775561","name":"Faulkes Gatehouse","pos":[-993,-650],"view":[-980,-654],"pitch":0.1689,"aliases":[],"connected":true},
   {"id":"w32543572","name":"Cambridge School of Visual and Performing Arts Dance Studio","pos":[1466.7863940307248,-350.61824603312414],"view":[1479.8379541640859,-347.92997928942873],"pitch":0.054,"aliases":["Howard Mallett Centre"],"connected":true},
   {"id":"w326366990","name":"203 Coleridge Road","pos":[1875.9,1741.7],"view":[1893.1,1740],"pitch":0.1106,"aliases":[],"connected":true},
+  {"id":"w326366991","name":"House south of 205 Coleridge Road","pos":[1874.5,1754.1],"view":[1890.2,1760.9],"pitch":0.1233,"aliases":[],"connected":true},
   {"id":"w326366992","name":"205 Coleridge Road","pos":[1876.8,1745.9],"view":[1892.5,1752.7],"pitch":0.1233,"aliases":[],"connected":true},
   {"id":"w329732237","name":"Rank Building, West Court","pos":[281,-509],"view":[280,-521.3],"pitch":0.2779,"aliases":["Rank Building"],"connected":true},
   {"id":"w329732238","name":"Webb Building, West Court","pos":[320,-586.2],"view":[292,-568.3],"pitch":0.0996,"aliases":["Webb Building"],"connected":true},
