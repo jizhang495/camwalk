@@ -128,6 +128,7 @@ import { churchId as wesleyId, churchRing as wesleyRing } from './wesleyChurchPl
 import { arcade as kingStreetArcade, arcadeCeiling, kingStreetNorthRings } from './kingStreetNorthPlan'
 import { eightBRing, nineARing, nineRing } from './places/plans/conistonEnd'
 import { yardRings } from './places/plans/hintonYard'
+import { parsonageRings } from './parsonagePlan'
 import { combRings } from './edenBackwayPlan'
 import { cornerId as pikesCorner, cornerRing as pikesCornerRing } from './pikesWalkPlan'
 import { passageCeiling, passageId, passageRing } from './shortStreetPlan'
@@ -530,3 +531,5 @@ for (const [id, ring] of northRings) openRings.set(id, ring)
 openRings.set(passageId, passageRing)
 overhead.push(passageCeiling)
 openRings.set(pikesCorner, pikesCornerRing)
+// The room at the north end of Parsonage Street and its yard stand before the mapped outline.
+for (const [id, ring] of parsonageRings) openRings.set(id, ring)
