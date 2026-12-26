@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "B&Q Cambridge",
+      "address": "400 Newmarket Road, Cambridge CB5 8JH",
+      "source": "https://www.diy.com/store/cambridge/BQ_CAG687",
+      "windows": "Orange lettering, bowed canopy, sliding doors and glazed displays. Compare N Chadwick, 27 October 2018, https://www.geograph.org.uk/photo/6442343 and Mr Ignavy, 30 July 2023, https://www.geograph.org.uk/photo/7563782"
+    }
+  ],
+  "issues": [
+    "OSM December 2026 footprint and EA 2022 roof heights. Entrance placed towards the retail park car park and footway. Canopy dimensions, signage layout, stock, returns, roof divisions and loading doors are estimates."
+  ]
+}

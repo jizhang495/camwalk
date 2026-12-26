@@ -1,0 +1,170 @@
+import type { StreetStudy } from '../streetStudies'
+import type { BlockOptions } from '../homeBlocks'
+
+// Kite conservation area appraisal (2014), Warkworth Terrace. Grey
+// stock with brick bands, red heads and slate. Door order, yard sheds
+// and back windows estimated. No assumption about the office tenants.
+// https://www.greatercambridgeplanning.org/media/zjzh4vxb/the-kite-conservation-area-appraisal.pdf
+const terrace: BlockOptions = {
+  wall: 'gault:#b9a783',
+  cover: 'slate:#5a5a62',
+  frame: '#ece8dd',
+  glazing: 'bars',
+  door: '#314745',
+  trim: '#eee0c8',
+  sizes: { w: [1.14, 1.58, 2] },
+  sill: '#e3d6bd',
+  usual: ['w'],
+  paths: false,
+  overhang: 0.16,
+  lintel: 'brick:#a65743',
+  gutter: '#333432',
+  canopy: 'hood',
+}
+export default {
+  blocks: [
+    [
+      'w172005209',
+      'councilFlats',
+      {
+        ...terrace,
+        front: 0,
+        eaves: 12,
+        ridge: 14.4,
+        floors: 3,
+        head: 2.87,
+        sizes: { w: [1.3, 1.97, 2] },
+        walls: {
+          0: ['wwwwwwwwwwwwwwwwwwwwwwww', 'dwwdwwdwwdwwdwwdwwdwwdww'],
+          1: ['n.'],
+          2: ['wwnwwnwwnwwnwwnwwnwwnwwn', 'wwdwwdwwdwwdwwdwwdwwdwwd'],
+          3: ['.n'],
+        },
+        bands: [
+          [3.89, 0.15, 'brick:#a85f48'],
+          [7.94, 0.13, 'brick:#a85f48'],
+          [11.65, 0.21, 'brick:#a35e44'],
+        ],
+        stacks: [
+          [0.85, 4.25, 3],
+          [7.64, 4.25, 4],
+          [15.01, 4.25, 4],
+          [22.59, 4.25, 4],
+          [30, 4.25, 4],
+          [37.59, 4.25, 4],
+          [45.06, 4.25, 4],
+          [52.61, 4.25, 4],
+          [59.3, 4.25, 3],
+        ],
+      },
+    ],
+    [
+      'w170821101',
+      'councilFlats',
+      {
+        ...terrace,
+        front: 11,
+        eaves: 6.2,
+        ridge: 8.7,
+        floors: 2,
+        walls: {
+          11: ['wwwwwwwwwwww', 'wddwwddwwddw'],
+          12: ['.w.n.'],
+          3: ['wnw', 'wdw'],
+          7: ['wn', 'dw'],
+          10: ['.wn'],
+        },
+        bars: [
+          { at: [0, 32.32, 0, 9.39] },
+          { at: [25.45, 32.33, 4.4, 16.17] },
+          { at: [14.83, 24.1, 4.25, 15.5] },
+          { at: [3.3, 10.6, 4.2, 14.45] },
+        ],
+        stacks: [
+          [5.29, 4.4, 3],
+          [16.14, 4.4, 4],
+          [26.91, 4.4, 3],
+        ],
+      },
+    ],
+    [
+      'w170821100',
+      'store',
+      {
+        front: 0,
+        eaves: 2.81,
+        ridge: 3.5,
+        roof: 'gable',
+        wall: 'gault:#b9a27f',
+        garageDoor: '#5e5e57',
+        cover: 'felt:#5a5e5a',
+        walls: { 0: ['GG'], 1: ['.d.'], 3: ['s.s.'] },
+      },
+    ],
+    [
+      'w172005207',
+      'mansardFlats',
+      {
+        ...terrace,
+        front: 3,
+        eaves: 7.8,
+        ridge: 10.7,
+        floors: 2,
+        knee: [1.98, 0.83],
+        dormers: [4.14, 0.96, 1.19],
+        dormerWall: 'zinc:#62646b',
+        wall: 'brick:#a3684a',
+        walls: { 3: ['wWwWw', 'wWDWw'], 5: ['wnnw'], 6: ['WwwW'], 8: ['wwn'], 1: ['wwWw', 'wdWw'] },
+      },
+    ],
+    [
+      'w166261404',
+      'studentRooms',
+      {
+        front: 10,
+        paths: false,
+        floors: 3,
+        eaves: 8.7,
+        ridge: 8.7,
+        wall: 'gault:#bfaa86',
+        panel: 'board:#746e64',
+        frame: '#f1eadb',
+        usual: ['w'],
+        parapet: 0.21,
+        walls: {
+          10: ['wwPggPww', 'wwPDDPww'],
+          9: ['wWwwWw'],
+          1: ['ww'],
+          4: ['wP'],
+          6: ['Ww'],
+          7: ['nwn', 'ndn'],
+        },
+      },
+    ],
+    // Deep single-storey range behind the Mud Lane frontages.
+    [
+      'w170821095',
+      'store',
+      {
+        front: 12,
+        eaves: 3.7,
+        ridge: 5.9,
+        roof: 'hip',
+        crown: 4.5,
+        cover: 'slate:#656169',
+        wall: 'gault:#ba9c73',
+        frame: '#f1efdf',
+        usual: ['W'],
+        glazing: 'top',
+        walls: {
+          12: ['WWWDWWnWWDWWW'],
+          3: ['WwDWw'],
+          4: ['WWWnWWWDWWWnWWWDWW'],
+          5: ['wWWwWww'],
+          13: ['nwWwn'],
+        },
+        roofLights: 7.1,
+      },
+    ],
+  ],
+} satisfies StreetStudy

@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Hartington Grove Friends Meeting House",
+      "address": "91–93 Hartington Grove, Cambridge CB1 7UB",
+      "source": "https://heritage.quaker.org.uk/files/Cambridge%20Hartington%20Grove%20LM.pdf",
+      "windows": "Johanna Roethe, 10 July 2014, sections 2.1–2.2. Render above brick on the original hipped house. Lower 1920s meeting room on the south-east side with an annex. Yellow brick and a single pitch on the 2003–04 wing."
+    },
+    {
+      "name": "Hartington Grove Meeting",
+      "source": "https://cambridge.quakermeeting.org/hartington-grove-meeting/",
+      "windows": "The Meeting identifies this location for worship. The entrance opens towards Hartington Grove."
+    }
+  ],
+  "issues": [
+    "The regional survey gives a 3.9–7.6 m range. Roof divisions, window spacing, entrance court and timber sign are estimated on the 16 December 2026 OSM footprint."
+  ]
+}

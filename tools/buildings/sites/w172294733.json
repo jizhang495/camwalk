@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Old Swiss",
+      "address": "149 Cherry Hinton Road, Cambridge",
+      "source": "https://www.old-swiss.com/pdfs/oldswiss-brochure_250529_BB_v1.pdf",
+      "windows": "2025 particulars. Dark tiled upper walls, warm window frames, a glazed ground floor with a shallow canopy, pale chimney and red brick facing Cherry Hinton Road."
+    },
+    {
+      "name": "Former Swiss Laundry",
+      "source": "https://www.piparchitecture.co.uk/pip-portfolio/swiss-laundry",
+      "windows": "The architects describe a new entrance range with single-pitch roofs above a café."
+    },
+    {
+      "name": "Buildings A to E",
+      "source": "https://democracy.cambridge.gov.uk/documents/s58739/Planning%20Report%20-%202104948S73%20-%20149%20Cherry%20Hinton%20Road.pdf",
+      "windows": "2022 Council report records the existing and proposed roof changes and reinstatement of the chimney."
+    }
+  ],
+  "issues": [
+    "The OSM footprint unites several wings. Individual roof steps, front and rear heights, service openings, cladding divisions, chimney position and height are estimates. Keep the lane open. No tenant signage."
+  ]
+}

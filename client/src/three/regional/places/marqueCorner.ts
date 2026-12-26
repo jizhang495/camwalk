@@ -1,0 +1,280 @@
+import { ShapeUtils, Vector2 } from 'three'
+import type { Feature, Vec2 } from '../../../geo'
+import { region } from '../../../geo/region'
+import type { Elevation } from '../../blocks/types'
+import { foundationLevel } from '../../foundations'
+import type { Kit } from '../../kit'
+import type { Place } from '../placePainters'
+import { sheet, threshold, walls, type P3 } from '../placeParts'
+
+// The Marque, Hills Road and Cherry Hinton Road. Barry Shaw's independent
+// review (2015) for Cambridge City Council, paras 38, 67-71, 75-79. Use the
+// 2012 elevations and 2014 photograph for the two different treatments of
+// the flanking blocks and the heavy screen at the corner.
+// https://democracy.cambridge.gov.uk/documents/s28175/Barry%20Shaw%20Report.pdf
+// 10 storeys and 31 m at the corner per the Living Screens proposal,
+// five-storey brick wings in the completed scheme. The EA 2022 composite range of
+// 14.4 / 19.6 m is across the joint. Estimate the shared slab levels, roof
+// housings, colours, window divisions, shopfronts, guardrails and backs.
+// No occupant names. Leave the two mapped outside stairways unobstructed.
+//
+// The two rings in OSM (774e0cc2a) overlap. Split the lower street walls
+// where the screen begins, then carry just the upper five floors on the
+// smaller ring. Both painters measure from the same floor.
+
+const ground = 3.86
+const rise = 2.97
+const junction = ground + 4 * rise
+const crown = ground + 9 * rise
+const metal = 'metal:#444549'
+const glass = 'glass:#455560'
+const cream = '#d7d4c9'
+const reveal = '#383737'
+const slab = '#a79e93'
+const sideBrick = 'stock:#c7b9a2'
+
+function panel(k: Kit, x: number, bottom: number, top: number, wide: number, z: number, finish: string) {
+  const a = x - wide / 2,
+    b = x + wide / 2
+  sheet(
+    k,
+    [
+      [a, bottom, z],
+      [b, bottom, z],
+      [b, top, z],
+      [a, top, z],
+    ],
+    finish
+  )
+}
+
+function roof(k: Kit, ring: Vec2[], top: number) {
+  const points = ring.map(([x, z]) => new Vector2(x, z))
+  const vertex = (i: number): P3 => [ring[i][0], top, ring[i][1]]
+  for (const [a, b, c] of ShapeUtils.triangulateShape(points, [])) {
+    const up =
+      (points[b].x - points[a].x) * (points[c].y - points[a].y) <
+      (points[c].x - points[a].x) * (points[b].y - points[a].y)
+    k.tri(vertex(a), vertex(up ? b : c), vertex(up ? c : b), '#716e69')
+  }
+}
+
+// A fixed light with a narrower opening light in the apartments.
+// A central mullion instead for the screens at street level.
+function light(k: Kit, x: number, bottom: number, top: number, wide: number, opening: number) {
+  panel(k, x, bottom, top, wide, 0.032, reveal)
+  panel(k, x, bottom + 0.09, top - 0.09, wide - 0.17, 0.054, glass)
+  panel(k, x + opening * wide, bottom + 0.05, top - 0.05, 0.063, 0.072, metal)
+  panel(k, x, bottom - 0.04, bottom + 0.035, wide + 0.065, 0.084, 'metal:#837e73')
+}
+
+// The shorter openings in the brick wings have a folded metal lining.
+// Give the nearer jambs real depth for views along either pavement.
+function lining(k: Kit, x: number, y: number, wide: number) {
+  k.box(x, y + 0.42, 0.12, wide + 0.18, 0.084, 0.26, 'metal:#98897c')
+  for (const side of [-1, 1]) {
+    const edge = x + (side * wide) / 2
+    k.box(edge, y + 1.51, 0.092, 0.074, 2.1, 0.208, 'metal:#635950')
+  }
+}
+
+function balcony(k: Kit, x: number, y: number, wide: number, deep: number) {
+  k.box(x, y - 0.04, deep / 2, wide, 0.16, deep, slab)
+  panel(k, x, y + 0.06, y + 1.06, wide - 0.1, deep - 0.04, 'glass:#63757b')
+  for (const side of [-1, 1]) {
+    const a = x + side * (wide / 2 - 0.05)
+    const edge: P3[] = [
+      [a, y + 0.06, 0.08],
+      [a, y + 1.06, 0.08],
+      [a, y + 1.06, deep - 0.04],
+      [a, y + 0.06, deep - 0.04],
+    ]
+    sheet(k, side === 1 ? edge : edge.reverse(), 'glass:#556468')
+  }
+  for (const m of [-0.48, 0, 0.48]) panel(k, x + wide * m, y + 0.04, y + 1.09, 0.043, deep - 0.016, metal)
+  k.box(x, y + 1.08, deep - 0.04, wide, 0.048, 0.067, 'metal:#a7a6a0')
+}
+
+// The wall of glass and metal has an outer layer of pale panels. Keep
+// the supports visible from below. The panel joints break on alternate
+// floors. The corner blades are narrower than the ones across the face.
+function screen(k: Kit, wide: number, first: number, end: number, windows: string) {
+  const bay = wide / windows.length
+  const start = ground + (first - 1) * rise,
+    stop = ground + (end - 1) * rise
+  panel(k, 0, start, stop, wide, 0.012, 'metal:#444648')
+  for (let i = 0; i < windows.length; i++) {
+    const x = (i + 0.5) * bay - wide / 2
+    const terrace = windows[i] === 'B'
+    for (let floor = first; floor < end; floor++) {
+      const y = ground + (floor - 1) * rise
+      light(k, x, y + 0.12, y + 2.64, bay - 0.34, i % 2 ? 0.21 : -0.21)
+      if (terrace) balcony(k, x, y, bay - 0.16, 1.16)
+      else panel(k, x, y + 0.17, y + 0.83, bay - 0.51, 0.101, 'metal:#595e5e')
+      if (bay > 3.2) panel(k, x, y + 0.26, y + 2.57, 0.052, 0.109, metal)
+    }
+  }
+  for (let i = 0; i <= windows.length; i++) {
+    const u = i * bay - wide / 2
+    const x = u + (i === 0 ? 0.13 : i === windows.length ? -0.13 : 0)
+    k.box(x, (start + stop) / 2, 0.72, 0.105, stop - start, 1.31, metal)
+    const blade = i === 0 || i === windows.length ? 0.26 : i % 3 === 1 ? 0.52 : 0.31
+    k.box(x, (start + stop) / 2, 1.365, blade, stop - start, 0.165, cream)
+  }
+  for (let floor = first; floor < end; floor++) {
+    const y = ground + (floor - 1) * rise
+    k.box(0, y - 0.04, 0.72, wide, 0.14, 1.42, 'metal:#777977')
+    k.box(0, y + 0.015, 1.427, wide, 0.28, 0.138, cream)
+    // A second, heavier panel over selected bays, on the lattice
+    // outside the balconies. The glass stays visible through it.
+    for (let i = floor % 2; i < windows.length; i += 2) {
+      const x = (i + 0.5) * bay - wide / 2
+      const width = bay * (windows[i] === 'B' ? 0.58 : 0.84)
+      k.box(x, y + 0.35, 1.425, width, 0.38, 0.13, '#cac9bc')
+      panel(k, x, y + 0.32, y + 0.346, width, 1.5, '#8b8b83')
+    }
+  }
+  if (end === 10) k.box(0, stop + 0.05, 0.76, wide, 0.31, 1.56, cream)
+}
+
+// F is a flush window pair, n is a narrow opening, B is a full balcony,
+// g a glazed stair and J a taller opening with a flush guard.
+function rooms(k: Kit, w: number, bays: string, first: number, end: number) {
+  const step = w / bays.length
+  for (let i = 0; i < bays.length; i++) {
+    const kind = bays[i],
+      x = (i + 0.5) * step - w / 2
+    if (kind === '.') continue
+    const wide = kind === 'n' ? 1.07 : kind === 'g' || kind === 'B' ? step - 0.39 : Math.min(2.27, step - 0.74)
+    const tall = kind === 'B' || kind === 'J' || kind === 'g'
+    if (tall) panel(k, x, ground + (first - 1) * rise, ground + (end - 1) * rise, wide + 0.17, 0.014, '#655a52')
+    for (let floor = first; floor < end; floor++) {
+      const y = ground + (floor - 1) * rise
+      light(k, x, y + (tall ? 0.09 : 0.47), y + 2.53, wide, i % 2 ? 0.22 : -0.22)
+      if (!tall) lining(k, x, y, wide)
+      if (kind === 'B') balcony(k, x, y, step - 0.14, 1.18)
+      if (kind === 'J') {
+        panel(k, x, y + 0.09, y + 1.06, wide + 0.08, 0.17, 'glass:#607177')
+        k.box(x, y + 1.08, 0.168, wide + 0.12, 0.044, 0.065, metal)
+      }
+    }
+  }
+}
+
+function lobby(k: Kit, site: Feature, face: Elevation, bays: string) {
+  const bay = face.w / bays.length
+  for (let i = 0; i < bays.length; i++) {
+    const x = bay * (i + 0.5) - face.w / 2,
+      kind = bays[i]
+    const sill = threshold(k, site, face, x)
+    if (kind === '.') continue
+    if (kind === 'L') {
+      panel(k, x, sill + 0.05, 3.05, bay - 0.24, 0.035, metal)
+      for (let j = 0; j < 14; j++) panel(k, x, 0.32 + j * 0.19, 0.36 + j * 0.19, bay - 0.32, 0.066, '#66645c')
+      continue
+    }
+    const door = kind === 'D'
+    const width = bay - (kind === 'w' ? 0.87 : 0.17)
+    const base = door ? sill : sill + (kind === 'w' ? 0.74 : 0.22)
+    light(k, x, base, 3.21, width, 0)
+    k.box(x, 2.57, 0.105, width, 0.069, 0.08, metal)
+    if (door) {
+      for (const dir of [-1, 1]) {
+        k.box(x + dir * 0.94, (sill + 2.56) / 2, 0.128, 0.091, 2.56 - sill, 0.128, metal)
+        k.box(x + dir * 0.14, sill + 1.1, 0.168, 0.045, 0.62, 0.076, 'metal:#c2baaa')
+      }
+      k.box(x, 3.28, 0.634, Math.min(width + 0.21, 3.76), 0.142, 1.27, 'metal:#626667')
+      panel(k, x, 3.055, 3.112, 1.78, 0.143, '#ccc5b4')
+    }
+    if (kind !== 'w') {
+      k.box(x - bay * 0.5 + 0.05, 1.75, 0.105, 0.124, 3.49, 0.21, metal)
+      panel(k, x, 3.27, 3.65, bay - 0.036, 0.132, 'metal:#343638')
+    }
+  }
+}
+
+const streetFaces: Record<number, [string, string]> = {
+  // South return, east side of Hills Road wing, central court.
+  0: ['wDww.', 'FJnFJ'],
+  1: ['LL.wwDww.wLw', 'BFFnnBFgFJFFB'],
+  2: ['XDDX', 'BFFB'],
+  3: ['wDw.wwDwwL', 'BFJnFgFBFnF'],
+  4: ['wDwwL', 'JnFFJ'],
+  // Cherry Hinton Road, followed by the two folds at the junction.
+  5: ['XDX.XXXXDX.XXXDX', 'FFJnnFBBFgFnJFFJ'],
+  6: ['XXDXXX', 'BFBFFB'],
+  7: ['X', 'F'],
+  8: ['X', 'F'],
+  9: ['XXXDXX', 'BFFBFB'],
+  10: ['XXDX.XXXXDX..XXDXXL', 'FJBFnFFJgFFnFBFFJFnF'],
+}
+const lowerScreenEdges = [2, 6, 7, 8, 9]
+
+function wings(k: Kit, site: Feature) {
+  const corner = region.buildings.find((f) => f.id === 'w384977572')!
+  const ring = [...site.points.slice(0, 6), corner.points[5], ...site.points.slice(6), corner.points[0]]
+  walls(
+    k,
+    site,
+    junction,
+    (face, base, i) => {
+      const [street, upper] = streetFaces[i]
+      const tower = lowerScreenEdges.includes(i)
+      const brick = i === 5 ? 'brick:#926d58' : i === 10 ? 'stock:#c2b29a' : sideBrick
+      panel(k, 0, base, ground, face.w, 0, tower ? '#555558' : 'brick:#806557')
+      panel(k, 0, ground, junction, face.w, 0, tower ? '#444342' : brick)
+      lobby(k, site, face, street)
+      if (tower) screen(k, face.w, 1, 5, upper)
+      else {
+        rooms(k, face.w, upper, 1, 5)
+        k.box(0, ground - 0.084, 0.085, face.w, 0.18, 0.21, slab)
+        k.box(0, junction + 0.149, -0.058, face.w, 0.32, 0.23, brick)
+        k.box(0, junction + 0.33, -0.058, face.w, 0.066, 0.34, 'metal:#77766f')
+      }
+    },
+    ring
+  )
+  roof(k, ring, junction)
+  // Recessed lift housings on the roof behind the brick parapet.
+  for (const [x, z, yaw, wide] of [
+    [1306.4, 1708.1, -1.217, 8.31],
+    [1334.6, 1665.4, -0.218, 7.32],
+  ]) {
+    k.at(x, junction, z, yaw, () => {
+      k.box(0, 1.49, 0, wide, 2.98, 5.62, 'metal:#6d6967')
+      k.box(0, 3.05, 0, wide + 0.23, 0.16, 5.85, 'metal:#898783')
+      for (const u of [-1.28, 1.28]) {
+        panel(k, u, 0.52, 2.39, 1.8, 2.83, metal)
+        for (let j = 0; j < 8; j++) panel(k, u, 0.66 + 0.21 * j, 0.71 + 0.21 * j, 1.76, 2.87, '#878683')
+      }
+    })
+  }
+}
+
+const towerFaces = ['FnJF', 'BFFgFB', 'BFFB', 'nFJFFn', 'BFFn', 'BFBFFB', 'F', 'F', 'BFFBFB']
+
+function tower(k: Kit, site: Feature) {
+  const base = region.buildings.find((f) => f.id === 'w326545377')!
+  const correction = k.scope === 'building' ? 0 : foundationLevel(base) - foundationLevel(site)
+  k.at(0, correction, 0, 0, () => {
+    walls(k, site, crown, (face, _, i) => {
+      // The first two returns and the two inner court returns emerge
+      // from the roof. Above the street keep the same bay rhythm below
+      // and above the split, including the two short faces at the point.
+      const outer = i === 2 || i >= 5
+      panel(k, 0, junction, crown, face.w, 0, outer ? '#454549' : '#807971')
+      if (outer) screen(k, face.w, 5, 10, towerFaces[i])
+      else rooms(k, face.w, towerFaces[i], 5, 10)
+      k.box(0, crown + 0.15, -0.04, face.w, 0.3, 0.2, cream)
+      k.box(0, crown + 0.326, -0.04, face.w, 0.053, 0.3, 'metal:#807d78')
+    })
+    roof(k, site.points, crown)
+    k.at(1290.8, crown, 1656.2, -0.217, () => {
+      k.box(0, 0.67, 0, 7.7, 1.34, 6.14, 'metal:#65615f')
+      k.box(0, 1.37, 0, 7.94, 0.093, 6.38, 'metal:#8a8782')
+      for (const x of [-2.24, 0, 2.24]) k.box(x, 1.48, 0.35, 1.68, 0.18, 2.34, 'metal:#515354')
+    })
+  })
+}
+
+export default { homes: { w326545377: wings, w384977572: tower } } satisfies Place

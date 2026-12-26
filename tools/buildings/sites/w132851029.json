@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "The Brook",
+      "address": "25 Brookfields, Cambridge CB1 3NW",
+      "source": "https://www.brookcambridge.com/",
+      "windows": "The pub lists this address and trading name on its 2026 site. Central entrance and lantern, broad ground-floor lights, red brick accents and baskets use the exterior photograph at https://media-cdn.tripadvisor.com/media/photo-s/28/21/d9/47/pub-front.jpg. Compare the earlier pub frontage at https://bestbeergarden.blogspot.com/2020/09/live-sports-pub-at-brook-in-cambridge.html."
+    }
+  ],
+  "issues": [
+    "The north face follows edge 1 of https://www.openstreetmap.org/way/132851029. The EA regional survey gives 4.9 m eaves and 8.4 m ridge. The west gable joins the Brookfields terrace at w132851028.",
+    "Joinery divisions, exact paint and lettering, pots, and the east and yard windows are estimates. CAMRA lists an earlier exterior from August 2017 at https://camra.org.uk/pubs/brook-cambridge-131440."
+  ],
+  "lastVerified": "2026-12-26"
+}

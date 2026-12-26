@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Pembroke College Boathouse",
+      "address": "Cutter Ferry Lane, Cambridge",
+      "source": "https://britishlistedbuildings.co.uk/101268362-pembroke-college-boathouse-cambridge-west-chesterton-ward",
+      "windows": "Four banks of small-pane cross casements between close vertical studs, with a separate smaller window set high in each gable. A low extension beside the two principal doors uses the same pale blue timber finish. See also N Chadwick, 6 January 2019. https://www.geograph.org.uk/photo/6467646"
+    }
+  ],
+  "issues": [
+    "Cambridge City Council, Cambridge Boathouses, April 2010, Pembroke chapter. https://greatercambridgeplanning-uat.azurewebsites.net/media/3pfasb3v/cambridge-boathouses.pdf#page=24",
+    "The twin roof ridges and low outer lean-to are fitted within one outline. Stud spacing, paint tones and rear windows are estimates. The arched upper lights are simplified to rectangular casements.",
+    "The model uses the w1246837105 street study for its shell. The public viewpoint is on the opposite bank, with no arrival on the private boat apron."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Emmanuel College Boathouse",
+      "address": "River Cam, downstream of Cutter Ferry Bridge, Cambridge",
+      "source": "https://www.emma.cam.ac.uk/support-us/areas-of-support/emmanuel-boat-club",
+      "windows": "The five casement groups are under a timber gable and long eaves. The boat entrances are separated by fixed lights and white timber panels. Dated frontal view from 15 August 2000. https://www.cambridge2000.com/cambridge2000/html/0008/P8152097.html"
+    }
+  ],
+  "issues": [
+    "Cambridge City Council, Cambridge Boathouses, April 2010, Emmanuel chapter. https://greatercambridgeplanning-uat.azurewebsites.net/media/3pfasb3v/cambridge-boathouses.pdf#page=25",
+    "The front gable projection, sizing of the extensions, positions of stacks and lane doors are inferred. The crest and stairs to the landing are omitted.",
+    "The model uses the w1246837105 street study for its shell. The public viewpoint is on the opposite bank, with no arrival on the private boat apron."
+  ]
+}

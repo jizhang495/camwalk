@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Cherry Hinton Constitutional Club",
+      "address": "142–144 Cherry Hinton Road, Cambridge CB1 7AJ",
+      "source": "https://democracy.cambridge.gov.uk/documents/s37999/161108FUL%20-%20Constitutional%20Club%20Cherry%20Hinton%20Road.pdf",
+      "windows": "Council report 16/1108/FUL, section 1.4. A decorated two-storey, flat-roofed part adjoins one half of a Victorian pair. The next half at no. 146 is w172228395."
+    },
+    {
+      "name": "Albion Rooms",
+      "source": "https://camra.org.uk/pubs/cherry-hinton-constitutional-club-cambridge-131395",
+      "windows": "The club is for members. Yellow brickwork, arched street windows and a sign over the entrance."
+    },
+    {
+      "name": "South frontage",
+      "source": "https://www.geograph.org.uk/photo/7831969",
+      "windows": "John Sutton, 2024. Street view of the club on the south side of Cherry Hinton Road."
+    }
+  ],
+  "issues": [
+    "The two distinct roofs follow the 6.5–9.1 m regional range. The rear wing heights, parapet details and sign dimensions are estimates. Omit the proposed extra storey and any current tenant label at no. 146."
+  ]
+}
