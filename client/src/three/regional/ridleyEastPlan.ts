@@ -285,14 +285,7 @@ export const ridleySolids: Solid[] = [
   ...hedges.flatMap(({ a, b, height, depth }, i) => solidLine('ridley-hedge-' + i, [a, b], depth, height)),
   ...leaves.flatMap(({ a, b, height }, i) => solidLine('ridley-leaf-' + i, [a, b], 0.08, height)),
   ...shrubs.flatMap(([x, z, w, h], i) => solidShrub('ridley-shrub-' + i, [x, z], w, h)),
-  solidQuad(
-    'ridley-board',
-    [-1, 1].flatMap((s) => [
-      [board[0] - s * 0.06, board[1] - 0.36 * s],
-      [board[0] + s * 0.06, board[1] - 0.36 * s],
-    ]) as Vec2[],
-    2
-  ),
+  plate('ridley-board', plain, board[0] - 0.06, board[0] + 0.06, board[1] - 0.36, board[1] + 0.36, 2),
   solidPost('ridley-corner-pier', cornerPier.at, cornerPier.width, cornerPier.top),
   ...solidLine('ridley-thicket', [thicket.a, thicket.b], thicket.depth, thicket.height),
   ...yews.flatMap(([x, z, w, h], i) => solidShrub('ridley-yew-' + i, [x, z], w, h)),

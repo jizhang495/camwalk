@@ -44,6 +44,7 @@ import {
   window,
   type Crown,
   type Gable,
+  type Point,
   type Gothic,
   type Light,
   type Win,
