@@ -24,6 +24,7 @@ import { mitreOpen } from './mitrePlan'
 import { newCourtOpen } from './newCourtPlan'
 import { ridleyGround, ridleyId } from './ridleyEastPlan'
 import { quaysideOpen } from './quaysidePlan'
+import { laneOpen } from './quaysideLanePlan'
 import { raisedOpen } from './sidgwickRaisedPlan'
 import { gwydirOpen } from './gwydirPlan'
 import { courtFloor, courtId } from './victoriaPlan'
@@ -298,6 +299,7 @@ for (const site of region.buildings)
   else if (site.id === briggsStreet.id && briggsStreetGround) flats.set(site, briggsStreetGround)
   else if (economicsOpen.has(site)) flats.set(site, economicsOpen.get(site)!)
   else if (quaysideOpen.has(site)) flats.set(site, quaysideOpen.get(site)!)
+  else if (laneOpen.has(site)) flats.set(site, laneOpen.get(site)!)
   else if (bridgeLaneOpen.has(site)) flats.set(site, bridgeLaneOpen.get(site)!)
   else if (mitreOpen.has(site)) flats.set(site, mitreOpen.get(site)!)
   else if (bridgeArcadeOpen.has(site)) flats.set(site, bridgeArcadeOpen.get(site)!)
