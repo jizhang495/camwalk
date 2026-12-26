@@ -21,7 +21,7 @@ const brick = 'gault:#b3a27c',
   cleaned = 'gault:#c2b084',
   dull = 'gault:#a29474',
   panel = 'dash:#ece9e0',
-  red = 'brick:#74483a',
+  red = 'brick:#86543e',
   white = 'render:#efeee8',
   black = '#33302c'
 
@@ -34,9 +34,9 @@ const house = {
   wall: brick,
   sides: brick,
   quoins: false,
-  plinth: 'brick:#7a5448',
-  cover: 'plain:#4c4138',
-  crest: '#5b4c41',
+  plinth: 'brick:#8c6655',
+  cover: 'plain:#5b4b3b',
+  crest: '#6a5748',
   overhang: 0.28,
   bay: {
     shape: 'canted',
@@ -67,6 +67,8 @@ const house = {
   drive: 'none',
   screen: false,
   flatBacks: true,
+  // The garden walls stand 5.7 m from the axis, behind a road of 8 m and a narrow footway.
+  footway: 5.7,
 } satisfies Omit<HomeRow, 'homes'>
 /** One gable over both bays of a pair, level with their fronts. */
 const gable = (timber: `#${string}` = black, wall: `render:#${string}` = white): HomeOptions => ({
@@ -171,9 +173,8 @@ function reach([, door, { gabled = 0, far, near, across }]: Home, deep: number) 
 }
 
 export default {
-  // The garden walls stand 5.7 m from the axis. The kit draws the road narrower than it
-  // is, so the beds of the trees take the kerb side of a broad footway.
-  footway: 2.5,
+  // From the kerb, 4 m from the axis. Trees stand in beds between the parked cars.
+  footway: 1.45,
   tarmac: true,
   posts: [
     [0, 1, 10.4, 'lamp'],
@@ -186,26 +187,42 @@ export default {
     [5, -1, 103.2, 'pole'],
     [5, 1, 125.4, 'pole'],
   ],
-  // On both sides between the beds, clear of the paths to the doors and of the drives.
+  // At both kerbs between the beds and the drives, with a gap here and there. Both are illustrative.
   parking: [
-    [2, 5.3, -1.93, 2],
-    [4, 16.4, -1.93, 6],
-    [5, 17.3, -1.93, 3],
-    [5, 26.1, -1.93, 4],
-    [5, 64, -1.93, 1],
-    [5, 81.8, -1.93, 2],
-    [5, 93, -1.93, 0],
-    [5, 109.8, -1.93, 7],
-    [5, 118.3, -1.93, 6],
-    [4, 15.4, 1.93, 3],
-    [5, 7.9, 1.93, 7],
-    [5, 28.2, 1.93, 2],
-    [5, 37.2, 1.93, 5],
-    [5, 66.8, 1.93, 4],
-    [5, 84.3, 1.93, 6],
-    [5, 103.8, 1.93, 1],
-    [5, 111.9, 1.93, 2],
-    [5, 131.1, 1.93, 3],
+    [0, 10.6, -2.98, 4],
+    [2, 5.3, -2.98, 2],
+    [4, 3.6, -2.98, 0],
+    [4, 15.2, -2.98, 6],
+    [5, 3.6, -2.98, 3],
+    [5, 14.4, -2.98, 1],
+    [5, 19.6, -2.98, 4],
+    [5, 25.6, -2.98, 2],
+    [5, 36.9, -2.98, 5],
+    [5, 64, -2.98, 1],
+    [5, 75.8, -2.98, 0],
+    [5, 81, -2.98, 2],
+    [5, 86.4, -2.98, 7],
+    [5, 104.8, -2.98, 3],
+    [5, 110.2, -2.98, 6],
+    [5, 121, -2.98, 0],
+    [1, 7.8, 2.98, 1],
+    [4, 11.9, 2.98, 3],
+    [4, 16.6, 2.98, 0],
+    [5, 2.6, 2.98, 5],
+    [5, 12.4, 2.98, 7],
+    [5, 22, 2.98, 1],
+    [5, 27.2, 2.98, 2],
+    [5, 37.4, 2.98, 4],
+    [5, 48.6, 2.98, 6],
+    [5, 65, 2.98, 4],
+    [5, 75.4, 2.98, 0],
+    [5, 80.6, 2.98, 3],
+    [5, 85.8, 2.98, 6],
+    [5, 99.8, 2.98, 1],
+    [5, 105, 2.98, 7],
+    [5, 110.2, 2.98, 2],
+    [5, 123, 2.98, 5],
+    [5, 133.4, 2.98, 3],
   ],
   homes: [
     // 80 to 66
@@ -445,7 +462,7 @@ export default {
             paint: '#e9e7e0',
           },
         ],
-        // Pale green render from side to side, leaded lights and a red fence with a green rail.
+        // Pale green render from side to side. Its red and green fence is in places/bramptonGardensSouth.ts.
         [
           'w430755215',
           'L',
@@ -455,11 +472,6 @@ export default {
             bay: { apron: 'render:#dfe1d2', base: 'render:#dfe1d2' },
             gutter: '#26392f',
             garden: 'open',
-            divider: 'fence',
-            fences: [
-              ['fence', [1.3, -5.05], [4.4, -5.05], 0.95, '#532a25'],
-              ['fence', [4.45, -5], [4.45, -2.2], 1.05, '#35614a'],
-            ],
             paint: '#f0efea',
           },
         ],

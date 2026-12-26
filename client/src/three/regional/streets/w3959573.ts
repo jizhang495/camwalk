@@ -9,7 +9,7 @@ import type { StreetStudy } from '../streetStudies'
 //
 // Measured in the Environment Agency 1 m height survey flown on 11 December 2019: ridges, hips,
 // gables, stacks, the rooms behind, the longer end house at 123, the lean-to beside 125 and the
-// garages at the lane. Seen in photographs:
+// garages at the lane. The wooden pickets of 85, 87, 133 and 135 are in places/. Seen in photographs:
 // - 79 to 91, front and back: https://www.rightmove.co.uk/properties/87712341 (2026)
 // - 111 with 109 and 107, front, back and garages: https://www.rightmove.co.uk/properties/151800185 (2024)
 // - 131 to 135: https://www.rightmove.co.uk/properties/160884524 (2026)
@@ -21,7 +21,7 @@ const brick = 'gault:#b3a27c',
   cleaned = 'gault:#c2b084',
   dull = 'gault:#a29474',
   panel = 'dash:#ece9e0',
-  red = 'brick:#74483a',
+  red = 'brick:#86543e',
   white = 'render:#efeee8',
   black = '#33302c'
 
@@ -35,9 +35,9 @@ const house = {
   wall: brick,
   sides: brick,
   quoins: false,
-  plinth: 'brick:#7a5448',
-  cover: 'plain:#4c4138',
-  crest: '#5b4c41',
+  plinth: 'brick:#8c6655',
+  cover: 'plain:#5b4b3b',
+  crest: '#6a5748',
   overhang: 0.28,
   bay: {
     shape: 'canted',
@@ -68,6 +68,7 @@ const house = {
   drive: 'none',
   screen: false,
   flatBacks: true,
+  footway: 5.7,
 } satisfies Omit<HomeRow, 'homes'>
 /** One gable over both bays of a pair, level with their fronts. */
 const gable = (timber: `#${string}` = black, wall: `render:#${string}` = white): HomeOptions => ({
@@ -200,7 +201,7 @@ const ends: number[] = []
 const natural = '#a08c68'
 
 export default {
-  // As on the long piece, so that the two meet in one line.
+  // The road is narrower here, between two strips of grass. The gardens go on in one line.
   footway: 2.5,
   tarmac: true,
   verges: [
@@ -391,11 +392,6 @@ export default {
             porchFoot: 'far',
             porchBase: 'brick:#7b5a45',
             garden: 'open',
-            divider: 'picket',
-            fences: [
-              ['picket', [1.25, -4.9], [4.3, -4.9], 0.95],
-              ['picket', [4.33, -4.8], [4.33, -1.1], 0.95],
-            ],
             paint: '#f0efea',
             doorStyle: 'fan',
             bins: true,
@@ -407,8 +403,6 @@ export default {
           { gabled: 3.1, shed: [0.05, 3, 29.4, 34.2, 2.1, 2.4, 3] },
           {
             garden: 'open',
-            divider: 'picket',
-            fences: [['picket', [0.08, -4.9], [3.1, -4.9], 0.95]],
             paint: '#8a9ba6',
           },
         ],
@@ -714,7 +708,6 @@ export default {
             divider: 'fence',
             fences: [
               ['fence', [1.25, -4.9], [2.1, -4.9], 1, natural],
-              ['picket', [2.15, -4.9], [4.3, -4.9], 0.95],
             ],
             paint: '#1f7a4c',
             doorStyle: 'half',
@@ -730,15 +723,14 @@ export default {
             ...end('right'),
             ...gable(),
             screen: false,
-            wall: 'render:#c79a6c',
-            sides: 'render:#c79a6c',
-            bay: { apron: 'render:#c79a6c', base: 'render:#c79a6c' },
-            plinth: 'render:#b98d62',
+            wall: 'render:#cfab86',
+            sides: 'render:#cfab86',
+            bay: { apron: 'render:#cfab86', base: 'render:#cfab86' },
+            plinth: 'render:#bf9b78',
             porchPaint: '#2b2a28',
             garden: 'open',
             divider: 'hedge',
             fences: [
-              ['picket', [0.08, -4.9], [3.1, -4.9], 0.95],
               ['hedge', [6.1, -4.4], [6.1, 0.7], 2.8],
               ['hedge', [6.25, 0.8], [6.25, 22.4], 2.1],
               ['fence', [6.25, 22.5], [4.4, 27.7], 1.8],

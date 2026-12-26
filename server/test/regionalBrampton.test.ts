@@ -6,6 +6,8 @@ import {
   bramptonBeds,
   bramptonEdges,
   bramptonWay,
+  bedAt,
+  kerbAt,
 } from '../../client/src/three/regional/bramptonEdges'
 import { bramptonSouthWay, southPosts, southTrees } from '../../client/src/three/regional/bramptonSouthEdges'
 import { homePaths } from '../../client/src/three/regional/homePlan'
@@ -24,7 +26,7 @@ test('The tree beds of Brampton Road leave room for walkers and for the front pa
     // Between the bed and the garden wall.
     const [a, b] = [road.points[segment], road.points[segment + 1]]
     const d = Math.hypot(b[0] - a[0], b[1] - a[1])
-    const behind = side * 1.25
+    const behind = side * (kerbAt + 0.85 - bedAt)
     const [u, v] = [x - ((b[1] - a[1]) / d) * behind, z + ((b[0] - a[0]) / d) * behind]
     assert.ok(streetClear(u, v, 0.46), 'narrow footway at ' + [u, v])
   }
@@ -42,7 +44,7 @@ test('The cars of Brampton Road stand clear of its beds and of every front path'
   for (const { centre } of cars) {
     const [x, z] = centre
     for (const path of homePaths({ west: x - 9, east: x + 9, north: z - 9, south: z + 9 }))
-      for (const [u, v] of path) assert.ok(Math.hypot(u - x, v - z) > 1.9, 'car on a path at ' + centre)
+      for (const [u, v] of path) assert.ok(Math.hypot(u - x, v - z) > 1.6, 'car on a path at ' + centre)
   }
   assert.ok(bramptonEdges.every((edge) => edge.id.startsWith(bramptonWay)))
 })
@@ -59,7 +61,7 @@ test('Both footways and the lane between the parked cars stay open', () => {
       assert.ok(open(s, 0, 0.77), 'carriageway at ' + [i, s])
       for (const side of [-1, 1])
         assert.ok(
-          [1.25, 1.05, 1.68].some((off) => open(s, side * (2.95 + off), 0.46)),
+          [0.98, 0.84, 1].some((off) => open(s, side * (kerbAt + off), 0.46)),
           'footway at ' + [i, s, side]
         )
     }

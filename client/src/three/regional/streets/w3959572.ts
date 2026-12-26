@@ -17,7 +17,7 @@ import type { StreetStudy } from '../streetStudies'
 // four outlines without an address: 10 and 12, 26 and 28, 30 to 36, 38 and 40.
 const brick = 'gault:#b9a679',
   panel = 'dash:#ece9e0',
-  stack = 'brick:#74483a',
+  stack = 'brick:#86543e',
   arch = 'brick:#a4553d',
   white = 'render:#efeee8',
   black = '#33302c',
@@ -33,9 +33,9 @@ const semi = {
   wall: brick,
   sides: brick,
   quoins: false,
-  plinth: 'brick:#8a5344',
-  cover: 'plain:#4c4138',
-  crest: '#5b4c41',
+  plinth: 'brick:#8f6250',
+  cover: 'plain:#5b4b3b',
+  crest: '#6a5748',
   overhang: 0.28,
   bay: {
     shape: 'canted',
@@ -360,6 +360,7 @@ export default {
             divider: 'hedge',
             dividerHigh: 2,
             paint: '#eceae4',
+            leaves: '#6f8a3e',
             fences: corner,
             add: [
               { at: [0.2, 5.4, 16.5, 22.4], wing: { ...store, eaves: 2.2, ridge: 3, wall: 'gault:#b19e7a' } },

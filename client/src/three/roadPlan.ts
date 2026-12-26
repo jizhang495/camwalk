@@ -21,6 +21,10 @@ export function roadWidth({ id, tags }: Feature) {
   // https://www.geograph.org.uk/photo/8140155 (2 September 2025) and
   // https://www.geograph.org.uk/photo/6559158 (17 February 2019).
   if (id === 'w3987021') return 5.9
+  // Brampton Road from Fairfax Road to Coldham's Lane. An estate agent's view from straight
+  // above has 8 to 8.5 m from kerb to kerb, with cars on both sides and a lane between them:
+  // https://www.rightmove.co.uk/properties/87712341 (seen in 2026). The tag for its class is 5.9 m.
+  if (id === 'w307506876') return 8
   if (tags.bridge) {
     const widths: Record<string, number> = {
       "King's College Bridge": 5.24,

@@ -1,10 +1,13 @@
 import { rigid, type Kit } from '../kit'
-import { bramptonSouthWay, southPosts, southTrees } from './bramptonSouthEdges'
+import { bramptonSouthWay, centreLine, southPosts, southTrees } from './bramptonSouthEdges'
+import { dashes } from './laidPavement'
 import { broadTree } from './castleEndTrees'
 
 /** Upright street trees and posts with a red band by Fairfax Road. Places are in bramptonSouthEdges.ts. */
 export function paintBramptonSouth(k: Kit, way: string, segment: number) {
   if (way !== bramptonSouthWay || segment !== 1) return
+  // White dashes down the middle, bending out into Fairfax Road. The same photograph has them.
+  dashes(k, centreLine, 2, 3.4, 0.1)
   for (const tree of southTrees)
     broadTree(k, {
       ...tree,

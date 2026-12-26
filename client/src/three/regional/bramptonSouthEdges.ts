@@ -19,6 +19,9 @@ const at = (along: number, out: number): Vec2 => [
   from[1] + dz * along + dx * out,
 ]
 
+/** From the mouth at Fairfax Road to the lanes. */
+export const centreLine: Vec2[] = [[2111.1, 207], from, to, [2106.4, 172.6]]
+
 const girth = 0.11
 export const southTrees = (
   [
