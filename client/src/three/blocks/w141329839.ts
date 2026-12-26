@@ -33,10 +33,18 @@ const model: BuildingDetail = {
       k.box(9.55, 1.28, -0.66, 1.8, 2.55, 0.05, '#3a4042')
       for (const x of [9.1, 10]) flat(k, x - 0.38, x + 0.38, 0.12, 2.45, -0.62, 'glass:#5b6b6e')
     })
+    // The recess ends against the laboratory.
+    on(k, p[2], p[3], (w) => flat(k, 0, w, base, 3.45, -0.02, concrete))
     on(k, p[3], p[4], (w) => screen(k, [0, w], [base, 3.45], -0.3, { step: 1.8, rails: [2.55] }))
     on(k, p[4], p[0], (w) => {
       flat(k, 0, w * 0.55, base, 3.45, -0.2, concrete)
       screen(k, [w * 0.55, w], [base, 3.45], -0.7, { step: 1.5, rails: [2.55] })
+      // Both ends of the recess
+      for (const [x, s] of [
+        [w * 0.55, 1],
+        [w, -1],
+      ])
+        k.at(x, 0, -0.45, (s * Math.PI) / 2, () => flat(k, -0.25, 0.25, base, 3.45, 0, concrete))
     })
     on(k, p[0], p[1], (w) => flat(k, 0, w, base, 3.45, -0.2, concrete))
     // The upstand runs on in the band of the laboratory

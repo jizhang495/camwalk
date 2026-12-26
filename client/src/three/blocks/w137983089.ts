@@ -502,6 +502,8 @@ function fifteen(k: Kit, f: Front) {
   ])
   // Rear wall, two low kitchens and the long wing toward the college.
   along(k, [x1, -5.25], [x0, -5.25], (w) => plain(k, 0, w, base, 5.05, 0, cream))
+  // It meets the rear wall of the range on Northampton Street at the inner corner.
+  along(k, f.local([-167.24, -729.89]), [x1, -5.25], (w) => plain(k, 0, w, base, 4.65, 0, cream))
   leanTo(
     k,
     [
@@ -630,7 +632,7 @@ function seventeen(k: Kit, f: Front) {
   along(k, [w, -0.24], [0, -0.24], (v) => plain(k, 0, v, 10.2, top, 0, stock))
   pitched(k, roof, { x0: 0, x1: w, tint: 'slate:#b9c0c6', ridge: 'slate:#6d7378' })
   chimney(k, { x: w - 0.45, z: -2.3, w: 0.72, d: 1.9, foot: 9, top: 13.5, tint: 'stock:#d8c9a8', pots: [1, 4] })
-  chimney(k, { x: 0.35, z: -1.5, w: 0.7, d: 1.1, foot: 9, top: 12.9, tint: 'stock:#d8c9a8', pots: [1, 2] })
+  chimney(k, { x: 0.36, z: -1.5, w: 0.7, d: 1.1, foot: 9, top: 12.9, tint: 'stock:#d8c9a8', pots: [1, 2] })
 }
 function seventeenRear(k: Kit, f: Front) {
   rearRange(k, {

@@ -70,7 +70,7 @@ function partyWall(k: Kit, w: number) {
     x = w / 2 - 7.55,
     stock = 'stock:#dbd0ae'
   k.box(w / 2 - 3.095, 5.744, 0.018, 6.334, 0.104, 0.172, iron)
-  k.box((cut + end) / 2, 6.666, -0.099, cut - end, eave - 5.712, 0.201, stock)
+  k.box((cut + end) / 2, 6.666, -0.089, cut - end, eave - 5.712, 0.201, stock)
   k.box(x, 7.514, -0.156, 0.794, 2.504, 0.584, stock)
   k.box(x, 8.612, -0.156, 0.858, 0.076, 0.646, stock)
   k.box(x, 8.811, -0.156, 0.927, 0.153, 0.703, stock)

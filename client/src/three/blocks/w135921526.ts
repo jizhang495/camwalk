@@ -52,7 +52,7 @@ const model: BuildingDetail = {
           [13.3, w - 0.1],
         ]
         for (const [a, b] of lights) {
-          k.box((a + b) / 2, (rail + 0.17 + top) / 2, 0.015, b - a, top - rail - 0.17, 0.03, steel)
+          k.box((a + b) / 2, (rail + 0.17 + top) / 2, 0.01, b - a, top - rail - 0.17, 0.04, steel)
           panel(k, a + 0.05, b - 0.05, rail + 0.24, top - 0.05, 0.034, glass)
         }
         for (const i of [1, 4, 5]) {
@@ -63,7 +63,7 @@ const model: BuildingDetail = {
         // A boarded door and two sliding panels.
         for (const [a, b, z] of [
           [0.15, 1.38, 0.03],
-          [4.15, 7.08, 0.09],
+          [4.15, 7.08, 0.082],
           [7.02, 9.95, 0.05],
         ]) {
           k.box((a + b) / 2, (sill + rail) / 2, z, b - a, rail - sill, 0.06, cedar)

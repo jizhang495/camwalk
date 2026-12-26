@@ -113,8 +113,8 @@ export function stairSide(k: Kit, w: number) {
   pierced(k, [0, w], [foot, top - 0.3], [...holes, screen], brick)
   holes.forEach((hole, i) => light(k, hole, i * 3 + 1, i === 2))
   k.box(1.65, 1.77, 0.02, 2.14, 0.16, 0.14, precast)
-  for (const y of [4.45, 7.75]) k.box(l / 2, y, -0.02, l + 0.06, 0.3, 0.16, precast)
-  k.box((l + w) / 2, 7.75, -0.02, w - l, 0.3, 0.16, precast)
+  for (const y of [4.45, 7.742]) k.box(l / 2, y, -0.02, l + 0.06, 0.3, 0.16, precast)
+  k.box((l + w) / 2, 7.742, -0.02, w - l, 0.3, 0.16, precast)
   lining(k, screen, 0.3, brick)
   k.at(0, 0, -0.3, 0, () => pierced(k, [l, r], [0.9, 7.6], [], 'matte:#4a3a30'))
   // Courses of headers with a gap between every pair, over the dark stair

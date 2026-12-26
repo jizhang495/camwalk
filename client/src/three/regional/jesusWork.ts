@@ -560,9 +560,11 @@ export function courtStack(
 ) {
   const cap = top - 0.72,
     head = cap - 0.5,
-    low = Math.max(foot, 10.7)
+    low = Math.max(foot, 10.7),
+    // The dark core begins just inside the plain foot.
+    core = low > foot ? low - 0.05 : foot
   k.at(x, 0, z, yaw, () => {
-    k.box(0, (foot + cap) / 2, 0, size - 0.16, cap - foot, deep - 0.16, 'brick:#8d6f64')
+    k.box(0, (core + cap) / 2, 0, size - 0.16, cap - core, deep - 0.16, 'brick:#8d6f64')
     if (low > foot) k.box(0, (foot + low) / 2, 0, size, low - foot, deep, tint)
     for (const [turn, w, out] of [
       [0, size, deep / 2],

@@ -312,6 +312,8 @@ export function link(k: Kit, foot: Foot) {
       [0, base + 0.95, -1.8],
       'flags:#b9b4a8'
     )
+    // Ceiling of the porch, from the frame back over the doors.
+    quad(k, [0, 3.15, -1.9], [l, 3.15, -1.9], [l, 3.15, -0.38], [0, 3.15, -0.38], lime)
     // Closes the porch below its floor, where the street falls away.
     k.box(l / 2, base + 0.46, -0.9, l, 0.92, 1.84, lime)
     // Projecting frame of limestone with upright fins.

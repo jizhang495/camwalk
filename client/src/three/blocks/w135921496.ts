@@ -62,7 +62,7 @@ function gable(k: Kit, x: number, base: number, half: Shape, depth: number, back
       [c - half[0][0], base],
     ]
   fan(k, face(x), 0.004, tint)
-  if (back) k.at(x, 0, -depth, Math.PI, () => fan(k, face(0), 0, tint))
+  if (back) k.at(x, 0, 0.008 - depth, Math.PI, () => fan(k, face(0), 0, tint))
   coping(k, line, depth, terracotta, 0.12, back)
 }
 

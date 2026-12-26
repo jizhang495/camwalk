@@ -21,7 +21,7 @@ const green = '#1f5a46',
 /** Black foot, green board under the eaves. */
 const dressed = (k: Kit, w: number, top = 5.5) => {
   k.box(0, 0.24, 0.02, w, 0.62, 0.05, black)
-  k.box(0, top - 0.17, 0.04, w, 0.3, 0.08, green)
+  k.box(0, top - 0.17, 0.035, w, 0.3, 0.09, green)
 }
 const line = (k: Kit, x: number, y: number, long: number, turn: number) =>
   k.box(x, y, 0.04, long, 0.07, 0.03, white, 0, 0, turn)

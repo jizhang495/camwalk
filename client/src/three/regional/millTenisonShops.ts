@@ -479,7 +479,8 @@ export function fascia(
   const { cornice = paint, out = 0.13 } = options
   const x = (l + r) / 2,
     w = r - l
-  k.box(x, (bottom + top) / 2, out / 2 - 0.05, w, top - bottom, out + 0.1, paint)
+  // The board starts inside the lower moulding, which has the only face from below.
+  k.box(x, (bottom + 0.02 + top) / 2, out / 2 - 0.05, w, top - bottom - 0.02, out + 0.1, paint)
   k.box(x, bottom + 0.03, out / 2 - 0.03, w, 0.06, out + 0.14, cornice)
   k.box(x, top + 0.03, out / 2 - 0.02, w, 0.06, out + 0.17, cornice)
   k.box(x, top + 0.09, out / 2, w, 0.06, out + 0.24, cornice)

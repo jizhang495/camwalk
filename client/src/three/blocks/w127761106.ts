@@ -326,6 +326,8 @@ function porch(k: Kit, wall: Wall) {
     strip(k, w, low - 0.08, 0.14, 0.1, pale)
   })
   wall([west + 2 * half, -0.15], [west + 2 * half, 0.6], (w, base) => lancetWall(k, w, base, low, []))
+  // Nave wall behind the porch, between its roof and the clerestory
+  wall([west, south], [5.94, south], (w, base) => lancetWall(k, w, base, 7.2, []), low)
   // Roof across the end of the aisle, with the ridge at right angles to it.
   k.at(axis, 0, 0, Math.PI / 2, () => {
     // Local X now runs north to south reversed, so the slab spans the depth.
@@ -610,7 +612,7 @@ const model: BuildingDetail = {
         [-south, 1],
         [-north, -1],
       ])
-        slope(k, west - 0.12, naveEast, [z + s * 0.42, eaves - 0.55], [-middle, ridge + 0.03], slate)
+        slope(k, west - 0.12, naveEast - 0.012, [z + s * 0.42, eaves - 0.55], [-middle, ridge + 0.03], slate)
       crest(k, west, naveEast - 0.2, ridge + 0.08, -middle)
       // The coped east gable stands clear of the nave slates. Only its
       // upper edge rises behind the lower roof of the chancel.

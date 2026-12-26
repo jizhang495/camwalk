@@ -216,18 +216,21 @@ const model: BuildingDetail = {
         masonry(k, w, base, i === 2 ? 9.7 : 11.5, i === 2 ? 'plaster:#ded7c8' : gault)
       )
     elevation(k, site, p[0], p[1], (w, base) => {
-      outline(
-        k,
-        w,
-        base,
-        [
-          [0, 10.66],
-          [2.9, ridge],
-          [4.65, valley],
-          [7, 11.7],
-          [w, 9.7],
-        ],
-        gault
+      // A hair behind the higher gable of the next house, which stands on the same line.
+      k.at(0, 0, -0.01, 0, () =>
+        outline(
+          k,
+          w,
+          base,
+          [
+            [0, 10.66],
+            [2.9, ridge],
+            [4.65, valley],
+            [7, 11.7],
+            [w, 9.7],
+          ],
+          gault
+        )
       )
     })
     return true

@@ -221,9 +221,9 @@ export function lights(
 
 /** Weathered label over an opening and a plain sill under it. */
 export function hood(k: Kit, x: number, w: number, head: number, z = 0, sill?: number) {
-  k.box(x, head + 0.05, z + 0.035, w, 0.1, 0.17, worn)
+  k.box(x, head + 0.05, z + 0.06, w, 0.1, 0.12, worn)
   k.box(x, head + 0.135, z + 0.085, w + 0.16, 0.08, 0.27, worn)
-  if (sill !== undefined) k.box(x, sill - 0.045, z + 0.05, w + 0.06, 0.09, 0.2, worn)
+  if (sill !== undefined) k.box(x, sill - 0.045, z + 0.075, w + 0.06, 0.09, 0.15, worn)
 }
 
 type Light = { sill: number; head: number; count: number; transom?: number }

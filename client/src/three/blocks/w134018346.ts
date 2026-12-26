@@ -154,15 +154,6 @@ function fascia(k: Kit, from: number, to: number, open: [start: boolean, end: bo
     ],
     white
   )
-  quad(
-    [
-      [a[0], fasciaFoot, 0],
-      [b[0], fasciaFoot, 0],
-      [b[0], fasciaFoot, low],
-      [a[0], fasciaFoot, low],
-    ],
-    '#d9d9d5'
-  )
   if (open[0])
     quad(
       [

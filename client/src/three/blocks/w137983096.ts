@@ -43,7 +43,7 @@ function doorway(k: Kit, o: Opening, step: number, base: number, paint: string) 
   k.box(x, step + 0.86, -0.095, w - 0.14, 0.13, 0.045, paint)
   k.box(x, step + 0.12, -0.095, w - 0.14, 0.2, 0.045, paint)
   k.box(x + w / 2 - 0.15, step + 1.04, -0.06, 0.035, 0.12, 0.05, 'metal:#b7b2a4')
-  k.box(x, (step + base) / 2, 0.11, w + 0.3, step - base, 0.5, 'brick:#99948f')
+  k.box(x, (step - 0.03 + base) / 2, 0.11, w + 0.3, step - 0.03 - base, 0.5, 'brick:#99948f')
   k.box(x, step - 0.03, 0.13, w + 0.34, 0.06, 0.54, 'stone:#a49a88')
 }
 

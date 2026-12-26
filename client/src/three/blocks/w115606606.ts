@@ -79,7 +79,7 @@ function ashEnd(k: Kit, w: number, foot: number) {
 function weatherboards(k: Kit, w: number, base: number, top: number) {
   k.box(w / 2, (base + top) / 2, 0.019, w + 0.029, top - base, 0.066, '#473d36')
   for (let i = 0, low = base; low < top - 0.17; low += 0.17, i++)
-    sheet(k, 0, w, low, low + 0.144, 0.054, i % 3 ? '#554940' : '#594d44')
+    sheet(k, 0, w, low, low + 0.144, 0.062, i % 3 ? '#554940' : '#594d44')
   k.box(w / 2, base, 0.055, w, 0.155, 0.156, iron)
 }
 

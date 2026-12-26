@@ -27,7 +27,7 @@ const cream = '#e6dcc0',
   teal = '#668b93',
   tile = 'slate:#b79a85',
   split = 4.27,
-  deep = 5.64
+  deep = 5.62
 
 // Segmental brick head over the ground-floor window of the right cottage.
 function arch(k: Kit, x: number, y: number, w: number) {
@@ -87,8 +87,8 @@ const model: BuildingDetail = {
         x1: w,
         tint: tile,
         sag: 0.05,
-        left: { tint: cream, base: 4 },
-        right: { tint: '#a3927f', base: 4 },
+        left: { tint: cream, base },
+        right: { tint: '#a3927f', base },
         flash: '#c3c5c4',
       })
       gutter(k, 0, w, eaves - 0.17, 0.27)

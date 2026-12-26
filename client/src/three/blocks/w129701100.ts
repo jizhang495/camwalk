@@ -136,6 +136,8 @@ function lowRooms(k: Kit, s: Site) {
       k.cyl(1.9, 2.66, 0.05, 0.07, 0.07, 0.1, '#7a7466', 8, Math.PI / 2)
     }
   )
+  // Short return behind the corner, as far as the entrance.
+  side(k, s, P([long, deep]), P([entrance.front, deep]), { tops: eaves, bands })
   // Left end wall, and the strip of wall over the roof of the entrance.
   side(k, s, P([0, hall.from]), P([0, 0]), { tops: eaves, bands }, (w) => lowWall(k, w))
   const o = 0.24,

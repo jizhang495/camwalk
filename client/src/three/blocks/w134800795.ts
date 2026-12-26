@@ -126,7 +126,7 @@ function stoneSide(k: Kit, p: Vec2, q: Vec2, at: number[], door = false) {
       eared(k, o, o.sill, 0.17)
       if (o.sill > 0.5) ledge(k, o)
     }
-    course(k, w, [foot, 0.42], 0.06, stained)
+    course(k, w, [foot, 0.412], 0.06, stained)
     patches(k, w, [0.8, 8], holes, Math.round(w), at.length * 31 + Math.round(p[1] * 3))
   })
 }
@@ -191,7 +191,7 @@ function west(k: Kit) {
     })
   )
   // The same wall above the ceiling, where it shows between the beam and the south side
-  wall(k, [0.4, porch], [width, porch], [7.65, 8.72], ketton)
+  wall(k, [0.4, porch], [width, porch], [7.7, 8.72], ketton)
   // End of the range, seen from inside the portico
   wall(k, [0.36, porch], [0.36, -1.77], [floor, 7.7], ketton)
   wall(k, [0.35, -1.77], [0.35, porch], [floor, 7.7], ketton)

@@ -61,7 +61,8 @@ export function side(
     const holes = openings(w)
     wall(k, [0, w], [low, high], finish, holes, '#b8ab93')
     for (const [i, o] of holes.entries()) {
-      sash(k, o, { blind: i % 5 === 2 ? 0.4 : 0, ...look })
+      // The sill covers the lining at the foot of the opening.
+      sash(k, { ...o, sill: o.sill + 0.008 }, { blind: i % 5 === 2 ? 0.4 : 0, ...look })
       if (look.arch) head(k, o, look.high ?? 0.28, look.arch)
     }
     paint?.(w)

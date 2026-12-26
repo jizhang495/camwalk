@@ -118,6 +118,16 @@ const model: BuildingDetail = {
         front: () => ({ holes: low, look: slim, flat: true }),
         back: () => ({ holes: low, look: slim, flat: true }),
       })
+      // This range is half a metre deeper than the last one.
+      part(k, {
+        ...range,
+        at: [22, 23, 45.4, 45.9],
+        top: 8.2,
+        front: false,
+        right: false,
+        back: false,
+        roof: false,
+      })
       // Rooms with roof lights in the courts
       part(k, { ...range, at: [8, 28.5, 17, 36.8], top: 3.6 })
       part(k, { ...range, at: [38, 63.5, 16, 36.8], top: 4.6 })

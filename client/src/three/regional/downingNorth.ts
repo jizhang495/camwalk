@@ -356,7 +356,7 @@ export function range(k: Kit, front: Front) {
     grille(x, 4.02, 0.5)
   }
   for (const { x } of low) {
-    k.box(x, 1.26, 0, 1.33, 0.08, 0.16, weathered)
+    k.box(x, 1.268, 0, 1.33, 0.08, 0.16, weathered)
     k.at(x, 0, 0.06, 0, () => grille(0, 0.42, 0.5))
   }
   for (const u of pipes) downpipe(k, at(u))

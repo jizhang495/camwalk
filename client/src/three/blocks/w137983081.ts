@@ -91,9 +91,24 @@ function no25(k: Kit, grade: Grade) {
   wall(k, [0, 0], [0, z1], first, second, cream)
   wall(k, [0, 0], [0, z2], second, eave, cream)
   wall(k, [w, 0.02], [w, back], 2.9, eave, cream)
+  // Below, the corner beside the rear wall of No. 24 keeps to the line of the yard.
+  const yardEnd = 9.06
+  wall(k, [w, rear], [yardEnd, rear], base, 2.9, cream)
+  wall(k, [yardEnd, rear], [yardEnd, back], base, 2.9, cream)
+  facet(
+    k,
+    [
+      [yardEnd, 2.9, rear],
+      [w, 2.9, rear],
+      [w, 2.9, back],
+      [yardEnd, 2.9, back],
+    ],
+    cream
+  )
   wall(k, [w, z1], [w, 0], first, second, cream)
   wall(k, [w, z2], [w, 0], second, eave, cream)
-  wall(k, [w, back], [0, back], base, eave, yard)
+  wall(k, [w, back], [0, back], 2.9, eave, yard)
+  wall(k, [yardEnd, back], [0, back], base, 2.9, yard)
   const foot = eave - 0.03,
     slope = (ridge - foot) / (lip - mid)
   const at = (z: number) => ridge - Math.abs(z - mid) * slope

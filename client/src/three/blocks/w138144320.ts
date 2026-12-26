@@ -161,7 +161,7 @@ export default {
       site,
       [p[3], p[4], p[5], p[6]],
       4,
-      [{}, { rows: [base(1)] }, {}, null],
+      [{}, { rows: [base(1)] }, {}, {}],
       { ...skin, bands: [] },
       { cap: stone }
     )

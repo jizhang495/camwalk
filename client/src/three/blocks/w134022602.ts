@@ -54,8 +54,8 @@ function shop(k: Kit, x: number, X: number) {
     [l, y, 0.03],
   ] as P3[]
   face(k, canvas, awning)
-  // Seen from below, in its own shade
-  face(k, [...canvas].reverse(), '#565a5f')
+  // Seen from below, in its own shade and just under the cloth
+  face(k, canvas.map(([u, v, z]): P3 => [u, v - 0.008, z - 0.008]).reverse(), '#565a5f')
   for (const [q, side] of [
     [l, 1],
     [r, -1],
@@ -146,9 +146,10 @@ function colonnade(k: Kit, x: number, X: number) {
 function court(k: Kit, x: number, X: number, back: number) {
   const front = -0.75
   block(k, [x, X], [foot, 0.08], [back, 0], 'flags:#cfc4b0', 'tf')
-  block(k, [x - 1, x], [ground, flat], [back, front], cream, 'r')
-  block(k, [X, X + 1], [ground, flat], [back, front], cream, 'l')
-  rect(k, x, X, ground, flat, back, cream)
+  // These sides end at the back of the piers.
+  block(k, [x - 1, x], [ground, flat], [back, -0.9], cream, 'r')
+  block(k, [X, X + 1], [ground, flat], [back, -0.9], cream, 'l')
+  rect(k, x, X, ground, flat - 0.1, back, cream)
   for (let i = 1; i < 8; i++) rect(k, x, X, i * 0.5 - 0.01, i * 0.5 + 0.02, back + 0.008, '#a99768')
   // Dark timber doorway with gilt letters, between two plain openings.
   const mid = (x + X) / 2

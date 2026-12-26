@@ -279,7 +279,7 @@ function range(k: Kit, w: number, groups: number[], wide = 5) {
       const half = wide / 2 - 0.2
       for (const s of [-1, 1]) pair(k, x + s * (half / 2 + 0.2), half, y, h, -0.22)
       k.cyl(x, y + h / 2, -0.06, 0.17, 0.17, h, stone, 10)
-      k.box(x, y - 0.09, 0.08, wide + 0.3, 0.18, 0.34, stone)
+      k.box(x, y - 0.082, 0.08, wide + 0.3, 0.18, 0.34, stone)
       from = to
     }
   })
@@ -533,7 +533,7 @@ function walls(k: Kit, which: keyof typeof shares) {
               sill: pale,
             })
             pair(k, 0, 2.2, y, h, -0.22)
-            k.box(0, y - 0.09, 0.08, 2.4, 0.18, 0.3, stone)
+            k.box(0, y - 0.082, 0.08, 2.4, 0.18, 0.3, stone)
           }
         else face(k, -w / 2, w / 2, low, parapet, 0, brick)
         courses(k, w)

@@ -135,7 +135,7 @@ function doors(k: Kit, x: number, w: number, foot: number, top: number, tint: st
     transom = Math.min(top - 0.12, Math.max(foot + 2.05, top - 0.42))
   k.box(x, (foot + top) / 2, z - 0.05, w, top - foot, 0.05, tint)
   k.box(x, (transom + top) / 2, z, w, top - transom, 0.1, oak)
-  k.box(x, foot - 0.09, 0.04, w + 0.06, 0.18, 0.46, 'stone:#c9c2b4')
+  k.box(x, foot - 0.082, 0.04, w + 0.06, 0.18, 0.46, 'stone:#c9c2b4')
   for (const s of both)
     k.box(x + s * (w / 2 - 0.05), (foot + transom) / 2, z + 0.01, 0.1, transom - foot, 0.12, fin)
   const leaf = (w - 0.2) / leaves
@@ -253,7 +253,7 @@ function lantern(k: Kit) {
           s * ((half - lift * cos) / 2 - drop * sin),
           y + (lift * sin) / 2 - drop * cos,
         ]
-        const [x, y] = along((eave + ridge) / 2, 0.05, -0.04)
+        const [x, y] = along((eave + ridge) / 2, 0.058, -0.04)
         k.box(x, y, arm - 0.035, slope - 0.04, 0.1, 0.09, flashing, 0, 0, -s * angle)
         const [u, v] = along((eave + ridge) / 2, 0.21, 0.2)
         k.box(u, v, arm - 0.28, slope - 0.46, 0.2, 0.44, s > 0 ? oak : fin, 0, 0, -s * angle)
@@ -403,7 +403,7 @@ const model: BuildingDetail = {
           const deep = 2.3,
             step = foot(0)
           for (const t of both)
-            k.at(t * 2.025, 0, -deep / 2, (-t * Math.PI) / 2, () => masonry(k, deep, base, 2.47, brick))
+            k.at(t * 2.033, 0, -deep / 2, (-t * Math.PI) / 2, () => masonry(k, deep, base, 2.47, brick))
           k.box(0, 2.48, -deep / 2, 4.05, 0.05, deep, oak)
           k.box(0, step - 0.1, -deep / 2 + 0.1, 4.05, 0.2, deep + 0.2, 'flags:#cfc8ba')
           k.at(0, 0, -deep, 0, () => {

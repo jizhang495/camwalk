@@ -61,7 +61,7 @@ const model: BuildingDetail = {
         })
       }
       reveal(k, recess, 0, 0.62, '#d3c6c0')
-      k.box(4.42, foot - 0.09, -0.12, 1.4, 0.18, 0.62, 'stone:#aaa294')
+      k.box(4.42, foot - 0.082, -0.12, 1.4, 0.18, 0.62, 'stone:#aaa294')
       door(k, 4.42, foot, 1.06, 2.24, '#b8443b', { z: -0.6, knob: 1 })
       plinth(k, f, 0, w, 0, 0.18, [[3.72, 5.12]])
       const roof: Section = [

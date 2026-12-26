@@ -325,9 +325,9 @@ function boundary(k: Kit, side: number, width: number, number: number) {
 
 // The alternating red quoins continue just around each gable corner.
 export function quoins(k: Kit, x: number, h: number, direction: number) {
-  face(k, x + direction * 0.0995, h / 2, 0.021, 0.241, h, red)
+  face(k, x + direction * 0.0995, h / 2, 0.03, 0.241, h, red)
   for (let i = 0; i < h / 0.239; i += 2)
-    face(k, x + direction * 0.2845, 0.111 + i * 0.239, 0.021, 0.129, 0.239, red)
+    face(k, x + direction * 0.2845, 0.111 + i * 0.239, 0.03, 0.129, 0.239, red)
 }
 
 export function guestPair(k: Kit, w: number, h: number, first: 27 | 31, wall: string) {

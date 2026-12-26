@@ -105,7 +105,7 @@ function opening(k: Kit, o: Opening, brick = buff) {
     const y = sill + ((h - arch) * i) / (up - (arch ? 0.5 : 0))
     k.box(x, y, deep + 0.03, w, i === up - 1 ? 0.07 : 0.035, 0.05, bar)
   }
-  k.box(x, sill - 0.035, 0.02, w + 0.08, 0.07, 0.12, soldier)
+  k.box(x, sill - 0.027, 0.02, w + 0.08, 0.07, 0.12, soldier)
   if (!arch) {
     const n = Math.max(3, Math.round((w + 0.12) / 0.078))
     for (let i = 0; i < n; i++)

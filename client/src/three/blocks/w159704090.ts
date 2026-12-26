@@ -177,7 +177,7 @@ function wing(k: Kit, [a, b, c, d]: [Vec2, Vec2, Vec2, Vec2]) {
     'matte:#6d7073'
   )
   face(k, a, b, (n) => {
-    band(k, [-0.1, n + 0.1], [eaves - 0.08, eaves + 0.06], 0.22, pipe)
+    band(k, [-0.1, n + 0.1], [eaves - 0.08, eaves + 0.06], 0.22, pipe, 0.02)
     for (const x of [2.4, 6.2, 10, 13.8, 17.4]) {
       k.box(x, 6.35, -0.62, 1.25, 1.5, 0.9, '#d9d7d0')
       k.box(x, 6.35, -0.16, 0.95, 1.1, 0.03, 'glass:#3a4654')

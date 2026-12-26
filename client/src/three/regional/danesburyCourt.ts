@@ -330,7 +330,7 @@ function roof(k: Kit, s: Site, r: Range) {
     tiled(k, corners, pantile, (porchOut - out) * Math.hypot(1, pitch))
     const w = x1 - x0,
       c = (x0 + x1) / 2
-    k.box(c, y(out) - 0.1, z(out - 0.02), w, 0.15, 0.03, fascia)
+    k.box(c, y(out) - 0.104, z(out - 0.02), w, 0.158, 0.03, fascia)
     k.box(c, y(out) - 0.02, z(out + 0.045), w, 0.085, 0.095, gutter)
     k.box(c, y(out) - 0.165, z(out / 2 - 0.01), w, 0.02, out + 0.02, '#a8a79f')
   }

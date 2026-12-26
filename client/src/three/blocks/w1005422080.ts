@@ -20,7 +20,14 @@ const low = 10.7, // Parapets of the west and east parts
 
 /** Wall with a browner ground storey of recessed courses. */
 function brickwork(k: Kit, [l, r]: [number, number], top: number, holes: Hole[], foot = -0.35) {
-  pierced(k, [l, r], [foot, course], holes, brown)
+  // Openings that begin higher up belong to the pale brick alone.
+  pierced(
+    k,
+    [l, r],
+    [foot, course],
+    holes.filter(([, , s]) => s < course),
+    brown
+  )
   pierced(k, [l, r], [course, top], holes, buff)
   for (let y = 0.45; y < course; y += 0.6) {
     let from = l
@@ -89,7 +96,7 @@ function southEast(k: Kit, w: number) {
     const [l, r, s] = hole
     lining(k, hole, 0, -0.1, buff)
     casement(k, hole, { frame, back: -0.1, lights: 2, glass: 'glass:#8b9793' })
-    k.box((l + r) / 2, s - 0.16, 0.7, r - l + 0.5, 0.28, 1.4, rail)
+    k.box((l + r) / 2, s - 0.16, 0.695, r - l + 0.5, 0.28, 1.41, rail)
     bars(k, l - 0.22, r + 0.22, s, 1.36)
     for (const x of [l - 0.22, r + 0.22]) k.at(x, 0, 0.7, Math.PI / 2, () => bars(k, -0.66, 0.66, s, 0))
   }

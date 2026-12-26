@@ -101,7 +101,7 @@ const model: BuildingDetail = {
         z: bz + 0.04,
         glass: 'glass:#6b737a',
       })
-      fascia(k, front, r, 2.84, 3.33, black, { cornice: '#121416' })
+      fascia(k, front, r, 2.832, 3.33, black, { cornice: '#121416' })
       gabledPier(k, w / 2, 0.42, black, edge)
       // Shaded capitals on the board, blue below the gold.
       for (const [dx, dy, dz, tint] of [
