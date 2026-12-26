@@ -66,6 +66,7 @@ import { dollsCloseSolids } from './dollsClosePlan'
 import { eastHouseSolids } from './jesusEastHousePlan'
 import { lodgeSolids } from './mastersLodgePlan'
 import { manorSolids } from './manorPlan'
+import { yorkMarksSolids } from './yorkMarksPlan'
 
 // What walkers and routes have to go round in the eight newer districts:
 // walls, hedges, railings, shut gates, posts and seats. None is on the map.
@@ -129,7 +130,9 @@ export const districtWalls: Record<string, Solid[]> = {
 // The buildings of Ross Street have low walls, bays, rails and a brick store.
 // Christ Church on Newmarket Road has flint walls, railings and tombs round it.
 // School Court and Bill Briggs Court have bays, a porch and stores outside their outlines.
+// The flats at York Terrace have stair towers, steps and railings, York Street Medical Practice posts and shrubs.
 export const regionalWalls = [
+  ...yorkMarksSolids,
   ...Object.values(districtWalls).flat(),
   ...annsCourtSolids,
   ...manorSolids,

@@ -1,3 +1,4 @@
+import { yorkMarksRings } from './yorkMarksPlan'
 import { annsCeilings } from './annsCourtPlan'
 import { libraryCeilings } from './annsLibraryPlan'
 import { catharineRings } from './catharinePlan'
@@ -308,3 +309,6 @@ if (from && to) {
 
 /** Walls that a camera on a raised floor beside them could otherwise look over, in metres. */
 export const tallWalls = new Map([[dolby, 11]])
+// The flats at York Terrace have a drive under them, 26 and 33 to 39b Abbey Walk stand back from
+// their mapped fronts, and a verandah runs along York Street Medical Practice.
+for (const [id, walls] of yorkMarksRings) openRings.set(id, walls)
