@@ -28,7 +28,7 @@ const painted = (first: number, count: number, more: Record<number, HomeChange> 
 const red = 'brick:#a8573f'
 const rowe: HomeOptions = {
   floors: 3,
-  wall: 'gault:#a99a75',
+  wall: 'gault:#a0977f',
   lintel: 'render:#ece8dc',
   sill: '#ece8dc',
   cover: 'plain:#66483b',
@@ -65,7 +65,7 @@ const rowe: HomeOptions = {
   ],
   stack: 'far',
   stackHead: 'corbel',
-  stackWall: 'gault:#a99a75',
+  stackWall: 'gault:#a0977f',
   stackHigh: 1.2,
   pots: 4,
   garden: 'rail',
@@ -99,7 +99,7 @@ export default {
               // The centrepiece opposite Warkworth Terrace
               11: {
                 paint: '#1f2326',
-                lintel: 'gault:#a99a75',
+                lintel: 'gault:#a0977f',
                 sill: '#b3a285',
                 gables: [{ wide: 6.2, at: 0.5, top: 13.9 }],
               },

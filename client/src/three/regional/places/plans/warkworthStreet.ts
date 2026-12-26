@@ -2,6 +2,7 @@ import { bollards, lamp } from '../../warkworthPlan'
 import type { PlacePlan } from '../../places'
 import type { Edge } from '../../sturtonEdges'
 import { plot } from '../../yardPlan'
+import { behind, facing, parkedRow, ruler, solids, type Offsets, type Thing } from '../../laidStreet'
 
 // Warkworth Street. The map draws its line nearer to the south side than the survey does, so the
 // south kerb stands in from the usual width. Kerbs are read from
@@ -49,6 +50,45 @@ export const bays: [side: -1 | 1, from: number, to: number][] = [[1, 11.5, 137.5
  * yellow laburnum before No. 43. */
 export const laburnum: [x: number, z: number, high: number, wide: number] = [832.1, -71, 3, 2.3]
 
+/** Cars in those bays, as in photo/5469608 and photo/7533278, with gaps to cross. Their models and
+ * colours are illustrative, and so are the bicycles at the railings (photo/7769605). */
+export const way = ruler([
+  [960.6, 15.7],
+  [842.8, -62.4],
+  [845.1, -67.7],
+  [859.3, -90.8],
+])
+const kerb: Offsets = [
+    [0, 2.95],
+    [174.2, 2.95],
+  ],
+  rail: Offsets = [
+    [0, 4.4],
+    [174.2, 4.4],
+  ]
+export const cars = parkedRow(way, kerb, [
+  [15.2, 2],
+  [21.6, 5, true],
+  [28.4, 0, true],
+  [34.9, 3],
+  [47.2, 6, true],
+  [53.8, 1, true],
+  [72.6, 4],
+  [79.2, 2, true],
+  [91.8, 0, true],
+  [98.3, 6],
+  [105, 3, true],
+  [118.2, 5],
+  [124.8, 1, true],
+  [131.6, 2, true],
+])
+const leaning = (s: number, kind: number, turn = 0): Thing => ({
+  at: behind(way, rail, s, -0.26),
+  yaw: facing(way, rail, s) + turn,
+  kind,
+})
+export const bikes = [leaning(41.4, 2, 0.04), leaning(66.2, 5, Math.PI), leaning(111.8, 7, -0.03)]
+
 export default {
   bounds: [813, -102, 961, 11],
   ways: [street],
@@ -56,6 +96,8 @@ export default {
   solids: [
     ['lamp', plot(lamp, 0, 0.24, 0.24), 3.6],
     ...bollards.map((at, i): [string, ReturnType<typeof plot>, number] => ['bollard-' + i, plot(at, 0, 0.16, 0.16), 1]),
+    ...solids.cars(cars),
+    ...solids.bikes(bikes),
     ['laburnum', plot([laburnum[0], laburnum[1]], 0, 1.5, 1.5), 3],
   ],
 } satisfies PlacePlan

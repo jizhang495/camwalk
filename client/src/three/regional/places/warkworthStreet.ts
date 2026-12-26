@@ -32,7 +32,8 @@ import {
   terraceHomes,
   yard,
 } from '../warkworthPlan'
-import { bays, kerbs, laburnum, lines, mouths, street } from './plans/warkworthStreet'
+import { bays, bikes, cars, kerbs, laburnum, lines, mouths, street } from './plans/warkworthStreet'
+import { bikes as drawBikes, parked } from '../parkerFurniture'
 
 // The road of Warkworth Street and what the kit for homes lacks on its two terraces: the walls
 // beside the steps, basement windows below the bays and the red brickwork of No. 12.
@@ -201,7 +202,7 @@ export default {
     // Paving of both rows of areas, of Warkworth House and round the new houses at the corner.
     const slabs = 'flags:#b3ada0',
       tarmac = 'asphalt:#aeaaa2'
-    pave(k, quad(north, -0.4, -1.6, north.w + 0.4, 1.25), 0.012, slabs)
+    pave(k, quad(north, -0.4, -2.2, north.w + 0.4, 1.25), 0.012, slabs)
     yield
     pave(k, quad(south, 0.05, 0.66, south.w + 0.4, 2.85), 0.012, slabs)
     pave(k, quad(south, south.w + 0.05, 0.6, south.w + 2.2, 11), 0.008, tarmac)
@@ -270,6 +271,9 @@ export default {
       bush(k, x, z, high, wide, ['#3f6b35', '#4f7d40', '#33582b'])
     }
     bush(k, ...laburnum, ['#6b8a3d', '#7f9c48', '#59772f'], 1, '#d8bf3a')
+    yield
+    parked(k, cars)
+    drawBikes(k, bikes)
     yield
     gasLamp(k, lamp)
     for (const [x, z] of bollards)

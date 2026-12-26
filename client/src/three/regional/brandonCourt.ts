@@ -10,7 +10,7 @@ import { box, doors, eachWall, gabled, gutter, iron, slopes, walling, white, typ
 // gables and pairs of small white windows almost flush with the brick.
 // Description: Kite conservation area appraisal, 4.4.11. The estate is seen in
 // https://www.geograph.org.uk/photo/710692 (2008), from the Prospect Row side.
-export const brandonBrick = 'gault:#b09c76'
+export const brandonBrick = 'gault:#a3957c'
 const roof = 'slates:#5f6166',
   verge = '#4c4a47',
   eaves = 5.35,
