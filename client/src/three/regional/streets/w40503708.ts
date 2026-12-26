@@ -50,15 +50,15 @@ export default {
   tarmac: true,
   // Two poles in the photographs, beside the pavement of the east side.
   posts: [
-    [0, -1, 32.3, 'pole'],
-    [0, -1, 82.6, 'pole'],
+    [0, 1, 32.3, 'pole'],
+    [0, 1, 91.3, 'pole'],
   ],
   // One side only, between the front doors. The lane beside them is as wide as a car.
   parking: [
-    [0, 21.4, -1.95, 1],
-    [0, 32.5, -1.95, 4],
-    [0, 48.9, -1.95, 6],
-    [0, 59.5, -1.95, 0],
+    [0, 21.4, -1.25, 1],
+    [0, 32.5, -1.25, 4],
+    [0, 48.9, -1.6, 6],
+    [0, 59.5, -1.6, 0],
     [0, 74.1, -1.95, 3],
     [0, 91.8, -1.95, 2],
     [0, 101.9, -1.95, 5],

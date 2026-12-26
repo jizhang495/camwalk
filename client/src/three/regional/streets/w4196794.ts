@@ -106,18 +106,18 @@ export default {
   // Seen: the lamp and the pole beside No. 3 and a pole halfway down the east side.
   posts: [
     [2, -1, 5.4, 'lamp'],
-    [2, -1, 8, 'pole'],
+    [2, -1, 1.5, 'pole'],
     [3, -1, 27.4, 'pole'],
-    [3, -1, 52.5, 'lamp'],
+    [3, -1, 45, 'lamp'],
   ],
   // Cars stand on the west side only. The east side has double yellow lines.
   parking: [
-    [2, 3.2, 1.2, 3],
-    [2, 9.4, 1.2, 1],
-    [3, 11.6, 1.2, 4],
-    [3, 22.2, 1.2, 0],
-    [3, 32, 1.2, 5],
-    [3, 42, 1.2, 2],
+    [2, 3.2, 1.9, 3],
+    [2, 9.4, 1.9, 1],
+    [3, 11.6, 0.93, 4],
+    [3, 22.2, 1, 0],
+    [3, 32, 1.05, 5],
+    [3, 42, 1.05, 2],
   ],
   homes: [
     // East side from the north. 3 and 5 are a pair in gault with red bands.
