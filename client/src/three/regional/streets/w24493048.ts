@@ -116,6 +116,30 @@ export default {
         // and runs to the survey point between courtyard edges 3 and 4.
         widths: { 6: [2.65, 2.65, 2.65, 4.2, 2.993, 2.993, 2.993, 2.993, 2.993] },
         sizes: { T: [3.82, 2.1, 0] },
+        // The two court doors share the last metre to w853003472. Stop
+        // the cross path at the side of the flags before the drive turns.
+        paths: [
+          [
+            [14.694, 8.487],
+            [14.694, 17.26],
+          ],
+          [
+            [4.853, 16.241],
+            [14.019, 16.241],
+          ],
+          [
+            [7.696, 32.142],
+            [7.687, 40.192],
+          ],
+          [
+            [-3.15, 21.127],
+            [-11.7, 21.143],
+          ],
+          [
+            [12.424, -0.35],
+            [12.424, -1.9],
+          ],
+        ],
         walls: {
           0: ['JFP', 'wFF'],
           1: ['wPPgPww', 'FFFDwLw'],

@@ -77,10 +77,17 @@ export default {
             garden: 'open',
             front: { eaves: 5.5, ridge: 8.623, roof: 'gable', garage: true },
             wall: 'gault:#c6a877',
-            lower: [[0.301, 2.03, 3]],
+            // The right-hand 8.5 m is the garage gable. The recessed
+            // entrance and three window groups share the first 7.9 m.
+            lower: [
+              [0.061, 1.062, 2],
+              [0.268, 1.403, 2],
+              [0.4, 1.419, 2],
+            ],
             upperWindows: [
-              [0.136, 1.312, 2],
-              [0.341, 1.804, 3],
+              [0.061, 1.062, 2],
+              [0.238, 1.327, 2],
+              [0.4, 1.419, 2],
             ],
           },
         ],
@@ -150,8 +157,9 @@ export default {
       cover: 'concrete:#644c40',
       door: 4.905,
       rear: [5.84, 9.049, 'gable'],
-      drive: 'front',
-      garden: 'beds',
+      // The double garage and front door share this short block-paved apron.
+      drive: 'full',
+      garden: 'open',
       porch: 'lean',
       lower: [
         [0.139, 2.302, 3],
@@ -224,6 +232,14 @@ export default {
         canopy: 'slab',
         parking: 5.18,
         widths: { 11: [4.27, 2.35, 2.64] },
+        // Turn onto the final stretch of w135695828 square to its edge.
+        paths: [
+          [
+            [5.46, -0.35],
+            [5.46, -3.7],
+            [2.188, -3.517],
+          ],
+        ],
         finishes: { r: 'board:#925a3c', g: 'gault:#a09580' },
         walls: {
           0: ['FBP', 'FFP'],
