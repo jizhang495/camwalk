@@ -240,12 +240,14 @@ export function southTerrace(k: Kit) {
       start = end - wing.deep,
       t = terraceLevel
     sheet(k, [-4.3, podium.wall], [start, end], (_, v) => (v === end ? t : courtLevel), slabs)
-    sheet(k, [-4.2, passage.east], [end, 60.2], t, slabs)
+    // The slabs of the covered way of Lecture Block A begin at this line.
+    const way = 79.605
+    sheet(k, [-4.2, way], [end, 60.2], t, slabs)
     sheet(k, [-4, 18.72], [60.2, 71.5], t, slabs)
     sheet(k, [33.1, 76.8], [60.2, 71.5], t, slabs)
     sheet(k, [76.8, 86.2], [60.2, 67.1], t, slabs)
-    // The slabs of the covered way of Lecture Block A end on this strip and stay above it.
-    sheet(k, [passage.east, 86.2], [58.4, 60.2], (_, v) => (v === 58.4 ? t - 0.025 : t), slabs)
+    // They end on this strip and stay above it.
+    sheet(k, [way, 86.2], [58.4, 60.2], (_, v) => (v === 58.4 ? t - 0.025 : t), slabs)
     sheet(
       k,
       [passage.west, passage.east],
