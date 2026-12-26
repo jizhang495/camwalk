@@ -28,7 +28,7 @@ const square = (x: number, z: number, half: number): [Vec2, Vec2, Vec2, Vec2] =>
   [x - half, z + half],
 ]
 export default {
-  bounds: [2070, 742, 2283, 784],
+  bounds: [2072, 749, 2282, 782],
   solids: [
     ...lamps.map(([x, z], i): NonNullable<PlacePlan['solids']>[number] => [
       'lamp' + i,

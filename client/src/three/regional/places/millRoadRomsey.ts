@@ -14,7 +14,7 @@ import { box, lamps, shrubs } from './plans/millRoadRomsey'
 // Parts of the homes of Mill Road which the kit cannot say: the pedimented door of 223, the round
 // window in the gable of 251, the dark hood over 279 and 281 and the gateway beside 304. The
 // photographs are named in streets/w143755556.ts. Sizes are read against the doors beside them.
-const white = coat('render:#e6e1d4').tint,
+const white = '#e6e1d4',
   red = coat('brick:#875042').tint,
   iron = 'metal:#26292b'
 

@@ -117,7 +117,8 @@ const terrace = {
   paving: 'concrete',
   gardenWall: 'gault:#9c8a66',
 } satisfies HomeChange
-const lowStone = (paint: `#${string}`): HomeChange['bay'] => ({
+/** The stone begins at the sill where a brick is named. */
+const lowStone = (paint: `#${string}`, foot: Finish = `render:${paint}`): HomeChange['bay'] => ({
   shape: 'canted',
   storeys: 1,
   wide: 2.3,
@@ -125,7 +126,7 @@ const lowStone = (paint: `#${string}`): HomeChange['bay'] => ({
   top: 'parapet',
   lights: 1,
   paint,
-  base: `render:${paint}`,
+  base: foot,
   apron: `render:${paint}`,
 })
 const tallStone = (paint: `#${string}`, apron: Finish): HomeChange['bay'] => ({
@@ -160,10 +161,8 @@ const saw = {
   yard: { deep: 14, kind: 'fence', gate: 'none' },
 } satisfies Partial<HomeRow>
 
-// One car stands at the kerb here in the photograph of 269.
 export default {
   tarmac: true,
-  parking: [[14, 30.5, -1.9, 0]],
   homes: [
     // Nine houses in one outline, from Hobart Road. The roof steps down twice
     // and up again to the painted gable on Madras Road.
@@ -536,7 +535,7 @@ export default {
             sides: 'gault:#8d7d5e',
             lintel: `render:${cream}`,
             heads: [2.5, 5.75],
-            bay: lowStone(cream),
+            bay: lowStone(cream, buff),
             potColour: '#9c4a35',
             dormers: [
               { at: 0.55, wide: 1.75, lights: 2, high: 0.92, up: 0.15, roof: 'hip', wall: 'zinc:#4d4b57' },
@@ -613,7 +612,7 @@ export default {
             heads: [2.5, 5.55],
             tall: [1.65, 1.62],
             lintel: `render:${white}`,
-            bay: { ...lowStone('#e3d8c4'), top: 'hip' },
+            bay: { ...lowStone('#e3d8c4', buff), top: 'hip' },
             hood: 'zinc:#cfc5b2',
             ring: `render:${white}`,
             keystone: false,
@@ -650,7 +649,7 @@ export default {
             lintel: `render:${cream}`,
             sill: cream,
             heads: [2.5, 5.2],
-            bay: { ...lowStone(cream), roundels: true },
+            bay: { ...lowStone(cream, dark), roundels: true },
             plaque: [0.4, 4.6, 0.62, 0.36, 'ANNERDALE HOUSE'],
             outrigger: { side: 'left', two: 3, one: 2.5, wide: 2.8, eaves: 5, ridge: 5.9 },
           },
@@ -673,7 +672,7 @@ export default {
             heads: [2.5, 5.1],
             lintel: `render:${white}`,
             sill: white,
-            bay: { ...lowStone('#e4dfd3'), top: 'hip' },
+            bay: { ...lowStone('#e4dfd3', dark), top: 'hip' },
             hood: slateHip,
             outrigger: { side: 'right', two: 3, one: 1, wide: 3.3, eaves: 5.2, ridge: 6 },
           },
@@ -694,7 +693,7 @@ export default {
       ],
       lintel: `render:${white}`,
       sill: white,
-      bay: lowStone(white),
+      bay: lowStone(white, old),
       gardenWall: 'gault:#7c6a55',
       homes: [
         [
@@ -731,13 +730,14 @@ export default {
         ],
       ],
     },
-    // 233 and 235. The outlines take in their stone bays.
+    // 233 and 235. The outlines take in their stone bays, and that of 235 comes to half a metre from
+    // the kerb. Both houses stand 0.35 m further back here, so that the pavement stays open.
     {
       ...terrace,
       type: 'stoneBayRow',
       edge: [9, 3],
       fill: true,
-      setBack: 1,
+      setBack: 1.35,
       footway: near,
       eaves: 6.2,
       ridge: 8.2,
@@ -750,7 +750,7 @@ export default {
       gutter: '#e6e5df',
       heads: [2.55, 5.3],
       upperWindows: twin,
-      bay: { ...lowStone(white), roundels: true },
+      bay: { ...lowStone(white, dark), roundels: true, wide: 2.1, out: 0.55, at: 0.66 },
       potColour: '#a5553c',
       gardenWall: 'gault:#7f7157',
       paving: 'tiles',
@@ -860,7 +860,7 @@ export default {
       heads: [2.5, 4.95],
       tall: [1.7, 1.45],
       arch: 'segment',
-      crest: '#a34a34',
+      crest: '#8f5040',
       crested: true,
       potColour: '#9c4a35',
       yard: { deep: 13, kind: 'fence', gate: 'none' },
@@ -882,14 +882,14 @@ export default {
                   [0.7, 0.86, 1],
                 ],
                 stack: 'none',
-                gardenWall: 'brick:#8c3f31',
+                gardenWall: 'brick:#85584b',
                 outrigger: { side: 'left', two: 3, one: 1, wide: 2.3, eaves: 5, ridge: 6.4 },
               },
               1: {
                 wall: 'gault:#8b7552',
-                lintel: 'brick:#9a4a34',
+                lintel: 'brick:#8f5443',
                 porch: 'arch',
-                ring: 'brick:#9a4a34',
+                ring: 'brick:#8f5443',
                 band: 'brick:#8f4a38',
                 bandAt: [3.75],
                 bandHigh: 0.09,
@@ -921,7 +921,7 @@ export default {
                 ring: `render:${white}`,
                 paint: '#e4e2da',
                 dentil: 'gault:#ccb377',
-                band: 'brick:#a25a43',
+                band: 'brick:#93604f',
                 bandAt: [0.75, 2.95, 3.45, 4.95],
                 bandHigh: 0.1,
                 bandOn: 'front',
@@ -1045,7 +1045,7 @@ export default {
               },
               2: {
                 bay: { ...tallStone(sand, old), top: 'flat', camber: true },
-                wall: 'gault:#a08659',
+                wall: 'gault:#988660',
                 paint: '#27356d',
                 stack: 'right',
                 pots: 7,
@@ -1132,7 +1132,7 @@ export default {
       bandHigh: 0.09,
       dentil: redBrick,
       cogged: 'eaves',
-      crest: '#a34a34',
+      crest: '#8f5040',
       heads: [2.6, 5.35],
       tall: [1.7, 1.55],
       upperWindows: twin,
@@ -1163,6 +1163,7 @@ export default {
               },
               1: {
                 coat: 'painted:#d9d6e6',
+                sides: 'painted:#d9d6e6',
                 lintel: 'render:#e1dfea',
                 sill: '#e4e3ea',
                 bay: { ...lowStone('#e1dfea'), top: 'flat' },
@@ -1180,18 +1181,18 @@ export default {
               2: {
                 lintel: 'render:#a9a7a1',
                 sill: '#a9a7a1',
-                bay: { ...lowStone('#a9a7a1'), top: 'battlement' },
+                bay: { ...lowStone('#a9a7a1', 'gault:#8f8062'), top: 'battlement' },
                 paint: '#23273f',
                 stack: 'none',
-                gardenWall: 'brick:#8c4335',
+                gardenWall: 'brick:#85584b',
                 rear: [4.9, 7.1, 'shed'],
               },
               3: {
                 lintel: 'render:#d6c8a8',
                 sill: '#d6c8a8',
                 sides: 'gault:#b9a980',
-                quoins: 'brick:#8d4a3a',
-                bay: { ...lowStone('#d6c8a8'), top: 'flat' },
+                quoins: 'brick:#8a5346',
+                bay: { ...lowStone('#d6c8a8', 'gault:#8f8062'), top: 'flat' },
                 trim: '#33353a',
                 doorStyle: 'half',
                 paint: '#e9e8e3',
@@ -1214,10 +1215,10 @@ export default {
       depth: 8,
       wall: 'gault:#85765b',
       sides: 'gault:#ada07c',
-      band: 'brick:#8b3f31',
+      band: 'brick:#7f463a',
       bandAt: [3.3, 4.5, 6.05],
       bandHigh: [0.1, 0.1, 0.3],
-      dentil: 'brick:#8b3f31',
+      dentil: 'brick:#7f463a',
       cogged: 'eaves',
       lintel: `render:${cream}`,
       sill: cream,
@@ -1270,8 +1271,11 @@ export default {
         [0.42, 1.1, 2],
         [0.75, 2.2, 3],
       ],
-      garden: 'open',
-      drive: 'none',
+      garden: 'wall',
+      gardenWall: 'brick:#8f7264',
+      drive: 'front',
+      paving: 'tarmac',
+      bins: false,
       homes: [['w129695122', 'R']],
     },
     // 308, 306 and 304, flat fronts on the pavement.
