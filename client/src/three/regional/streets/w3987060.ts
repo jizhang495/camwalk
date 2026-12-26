@@ -1,7 +1,7 @@
 import type { HomeChange, HomeOptions, HomeRow } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
-// Ainsworth Street, east side: 2 to 24, 30 to 72 and 80 to 108, terraces of about
+// Ainsworth Street, east side: 2 to 24, 30 to 72 and 80 to 110, terraces of about
 // 1865 to 1880. Left is north, so the numbers rise from left to right. The west
 // side is in w37800279.ts, and ../places/ainsworthStreet.ts plants the empty plots.
 //
@@ -10,7 +10,9 @@ import type { StreetStudy } from '../streetStudies'
 // lies 2 to 3 m east of the outlines, which stay where the map has them.
 // Seen in photographs of single houses on https://capturingcambridge.org, which
 // carry upload dates only: 52 to 62, 72, 80 to 84 and 88 to 106 with their heads,
-// paint and doors, 86 and 108 at the door only, and a dairy shop at 8 long ago.
+// paint and doors, 86 and 108 at the door only, the front of 110 under a creeper, with
+// its door bricked up, and a dairy shop at 8 long ago. The gardens end where the survey
+// shows the last line across them.
 // Estimated: the fronts and doors of 6 and 10 to 50, 64 to 70 and all rear windows.
 // One front in three is painted, as in the photographs of the rest of the street.
 const white = 'render:#eeece4',
@@ -42,6 +44,8 @@ const row = {
   pots: 5,
   gardenWall: 'gault:#a08d68',
 } satisfies Partial<HomeRow>
+/** Boards round a back garden as deep as the survey shows it. */
+const boards = (deep: number): HomeOptions['yard'] => ({ deep, kind: 'fence', high: 1.7, gate: 'none' })
 /** One sash over another. */
 const single: HomeOptions = {
   heads: [2.38, 5],
@@ -274,6 +278,7 @@ export default {
       lintel: 'render:#c9ab6a',
       arch: 'flared',
       rear: [2.4, 3.2],
+      yard: boards(15),
       homes: [
         [
           'w67665898',
@@ -313,6 +318,7 @@ export default {
       arch: 'gauged',
       lintel: 'gault:#c0ac88',
       ring: 'gault:#c0ac88',
+      yard: boards(15),
       homes: [
         [
           'w67665910',
@@ -333,6 +339,7 @@ export default {
       depth: 7.1,
       rear: [4.2, 5],
       garden: 'wall',
+      yard: boards(15),
       homes: [
         [
           'w37654917',
@@ -363,6 +370,7 @@ export default {
       // The front bends a little at 16.
       ridgeAt: 3.8,
       outrigger: false,
+      yard: boards(13),
       homes: [
         ['w67665902', 'L', { ...double, paint: '#3c5a72', rear: [4.7, 5.4] }],
         ['w67665884', 'R', { paint: black, rear: [4.7, 5.4] }],
@@ -379,6 +387,7 @@ export default {
       depth: 7.6,
       outrigger: false,
       rear: [2.3, 2.9],
+      yard: boards(10),
       homes: [
         ['w67665897', 'R', { coat: 'painted:#edeeea', paint: '#54707f' }],
         ['w67665885', 'L', { paint: '#7a2f27', wall: 'gault:#ab9a76', stack: 'none' }],
@@ -392,6 +401,7 @@ export default {
       ridge: 7.25,
       depth: 7.4,
       rear: false,
+      yard: boards(17),
       homes: [
         [
           'w37655516',
@@ -442,6 +452,7 @@ export default {
       arch: 'scalloped',
       upperArch: 'flat',
       rear: false,
+      yard: boards(21),
       homes: [['w37655518', 'RLRLRL', { each: orleans }]],
     },
     // 60 to 68 stand behind small front gardens.
@@ -456,6 +467,7 @@ export default {
       rear: false,
       garden: 'wall',
       divider: 'wall',
+      yard: boards(21),
       homes: [
         [
           'w37655519',
@@ -498,6 +510,7 @@ export default {
       rear: false,
       garden: 'wall',
       divider: 'wall',
+      yard: boards(21),
       homes: [
         [
           'w134445335',
@@ -548,6 +561,7 @@ export default {
       depth: 7.6,
       rear: false,
       divider: 'wall',
+      yard: boards(22),
       homes: [
         [
           'w134445338',
@@ -559,6 +573,53 @@ export default {
           },
         ],
       ],
+    },
+    // 110, Florence Villa on the corner of Hooper Street. Its door to this street is bricked up.
+    {
+      ...row,
+      edge: 4,
+      wall: 'gault:#85755a',
+      sides: 'gault:#85755a',
+      eaves: 6.6,
+      ridge: 7.55,
+      depth: 8.1,
+      roof: 'hip',
+      lintel: 'gault:#8f7d5f',
+      arch: 'gauged',
+      trim: '#ebe9e2',
+      gutter: '#b9bab6',
+      heads: [2.45, 5.6],
+      tall: [1.75, 1.6],
+      door: 0.8,
+      doorStyle: 'none',
+      stepColour: '#8a7a62',
+      doorLintel: false,
+      lower: [
+        [0.17, 1, 1],
+        [0.55, 1, 1],
+      ],
+      upperWindows: [
+        [0.17, 0.95, 1],
+        [0.55, 0.95, 1],
+      ],
+      rear: [5.9, 6.9],
+      outrigger: false,
+      stack: 'none',
+      garden: 'hedge',
+      walls: {
+        right: {
+          door: 0.62,
+          lower: [
+            [0.2, 1.05, 1],
+            [0.86, 0.95, 1],
+          ],
+          upper: [
+            [0.2, 0.95, 1],
+            [0.78, 0.95, 1],
+          ],
+        },
+      },
+      homes: [['w37800285', 'R', { plaque: [0.62, 5.2, 0.6, 0.35] }]],
     },
   ],
 } satisfies StreetStudy

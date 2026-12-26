@@ -1,7 +1,7 @@
 import type { Home, HomeChange, HomeRow } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
-// The estate at the east end of Sleaford Street, 50 to 136 and 51 to 63, of about 1988. Two rows
+// The estate at the east end of Sleaford Street, 50 to 136 and 51 to 77, of about 1988. Two rows
 // stand back to back in each block, with one ridge over the wall between them, so every home
 // is half a house deep. Their fronts look on lawns and slab paths. ../places/sleafordEstate.ts
 // draws the ground, the black gables of the porches and the railings over the flat ones.
@@ -16,7 +16,7 @@ import type { StreetStudy } from '../streetStudies'
 // ridges. The survey has 51 to 61 about 2.5 m farther west and 98 to 108 up to 1.8 m farther
 // north than the outlines, which stay where the map has them.
 // Estimated: the doors of every home not named above, the windows in the end walls and
-// number 63, whose neighbours are not built yet.
+// the whole look of 63 to 77, of which no photograph was found. The survey shows their dormers.
 const buff = 'gault:#cda971',
   red = 'brick:#a8573f',
   black = '#2f3032',
@@ -236,15 +236,36 @@ export default {
       walls: blank,
       homes: [home('w134125334', 'R', 4), home('w134125341', 'R', 4.2), home('w134125332', 'R', 4.7)],
     },
-    // 63. The map cuts off its south corner.
+    // 63. The map cuts off its south corner, so its front turns a little from that of 65.
     {
       ...estate,
       edge: 4,
       depth: 4.7,
+      ridge: 8.95,
       walls: blank,
       stretch: [0, 2.1],
       side: false,
       homes: [home('w48468264', 'R', 4.4)],
+    },
+    // 69 to 65 beside it, facing south-west, then 71 to 77 behind them
+    {
+      ...estate,
+      edge: 3,
+      depth: 4.7,
+      walls: blank,
+      homes: [home('w48468267', 'L', 4.4), home('w48468274', 'L', 4.4), home('w48468273', 'L', 4.2)],
+    },
+    {
+      ...estate,
+      edge: 1,
+      depth: 4.75,
+      walls: blank,
+      homes: [
+        home('w48468272', 'R', 4.4),
+        home('w48468270', 'R', 4.2),
+        home('w48468269', 'R', 4.6),
+        home('w48468268', 'R', 4.5),
+      ],
     },
   ],
 } satisfies StreetStudy

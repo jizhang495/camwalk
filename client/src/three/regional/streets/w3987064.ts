@@ -18,6 +18,7 @@ const back = (left: [two: number, to: number], right: [two: number, to: number])
     to ? [{ side, two, one: Math.max(0, to - two) }] : []
   return [...part('left', left), ...part('right', right)]
 }
+const boards = (deep: number): HomeOptions['yard'] => ({ deep, kind: 'fence', high: 1.7, gate: 'none' })
 const row = {
   type: 'lintelRow',
   wall: brown,
@@ -56,6 +57,7 @@ export default {
       tall: [1.6, 1.45],
       lower: [[0.68, 0.98, 1]],
       upperWindows: [[0.62, 0.98, 1]],
+      yard: boards(21),
       homes: [
         [
           'w37798354',
@@ -91,6 +93,7 @@ export default {
       tall: [1.7, 1.55],
       rear: [4.8, 5.9, 'shed'],
       outrigger: false,
+      yard: boards(16),
       homes: [
         [
           'w134440049',

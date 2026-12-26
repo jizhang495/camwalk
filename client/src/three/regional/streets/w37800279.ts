@@ -2,7 +2,7 @@ import type { Vec2 } from '../../../geo'
 import type { HomeOptions, HomeRow } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
-// Ainsworth Street, west side: 3 to 37, 49 to 77 and 87 to 93, terraces of about 1865
+// Ainsworth Street, west side: 3 to 37, 49 to 77 and 87 to 101, terraces of about 1865
 // to 1880. Left is south, so the numbers fall from left to right. This file is named
 // after the way beside 87. Pavements, lamps and cars are in w3987060.ts with the east
 // side.
@@ -12,7 +12,7 @@ import type { StreetStudy } from '../streetStudies'
 // houses and boxes on the rear roofs. It lies 2 m east of the outlines, which stay
 // where the map has them. It shows 57 running on 3 m north of its outline.
 // Seen in photographs: 65 to 71 on an estate agent's undated picture, the front doors
-// of 87 to 93 on https://capturingcambridge.org (online by March 2021).
+// of 87 to 97 on https://capturingcambridge.org (online by March 2021).
 // The gardens of 3 to 33 end 20 m behind the fronts there. That boards part them is an
 // estimate, like the fronts and doors of 3 to 63 and 73 to 77 and all rear windows. In this
 // street two doors stand side by side and the chimneys at the other party walls, as at
@@ -44,6 +44,8 @@ const yard = (wide: number, south: number, north?: number): HomeOptions['fences'
     ? [['fence', [wide, north], [wide, end], 1.7] as [kind: 'fence', from: Vec2, to: Vec2, high: number]]
     : []),
 ]
+
+const boards = (deep: number): HomeOptions['yard'] => ({ deep, kind: 'fence', high: 1.7, gate: 'none' })
 
 /** One sash over another, straight on the pavement. */
 const row = {
@@ -286,6 +288,7 @@ export default {
       rear: false,
       garden: 'wall',
       gardenWall: 'gault:#a08d68',
+      yard: boards(8),
       homes: [
         ['w67665886', 'R', { eaves: 5.4, depth: 8, paint: '#6f8878' }],
         [
@@ -306,6 +309,8 @@ export default {
       door: 0.62,
       lower: [[0.7, 0.9, 1]],
       upperWindows: [[0.68, 0.88, 1]],
+      footway: 2.9,
+      yard: boards(18),
       homes: [
         [
           'w37798722',
@@ -335,6 +340,8 @@ export default {
       arch: 'flared',
       upperArch: 'flat',
       stretch: [0, 2.9],
+      footway: 2.9,
+      yard: boards(17),
       homes: [
         [
           'w37798725',
@@ -399,6 +406,8 @@ export default {
       eaves: 5.5,
       ridge: 7.4,
       depth: 6.5,
+      footway: 2.9,
+      yard: boards(16),
       homes: [
         [
           'w134522211',
@@ -447,6 +456,7 @@ export default {
       heads: [2.45, 5.15],
       tall: [1.65, 1.5],
       door: 0.8,
+      yard: boards(19),
       homes: [
         [
           'w37800281',
@@ -491,6 +501,39 @@ export default {
                 outrigger: back([3, 6.5], [0, 0]),
               },
               3: { reveals: '#e8ebf0', paint: '#6b1d33', outrigger: back([5.5, 5.5], [0, 3]) },
+            },
+          },
+        ],
+      ],
+    },
+    // 101 to 95. The survey has the row end 3.9 m before the south end of its outline.
+    {
+      ...row,
+      ...double,
+      wall: clean,
+      sides: clean,
+      eaves: 5.6,
+      ridge: 7.35,
+      depth: 6.3,
+      arch: 'flared',
+      heads: [2.45, 5.1],
+      tall: [1.65, 1.5],
+      porch: 'round',
+      ring: white,
+      imposts: '#eeece4',
+      keystone: true,
+      yard: boards(18),
+      homes: [
+        [
+          'w37800282',
+          'RLRL',
+          {
+            at: [8.6, 13.3, 18],
+            each: {
+              0: { main: [3.9, 8.6], side: false, wall: brown, sides: brown, paint: navy, outrigger: back([0, 0], [0, 3]) },
+              1: { wall: brown, paint: green, stack: 'left', outrigger: back([3.6, 3.6], [0, 0]) },
+              2: { paint: '#9cc3e0', doorStyle: 'half', stack: 'left', outrigger: back([0, 3], [2.6, 4.4]) },
+              3: { paint: '#4c211d', doorStyle: 'fan', outrigger: back([2.6, 4.4], [0, 6]) },
             },
           },
         ],

@@ -108,8 +108,11 @@ export const slabs: Vec2[][] = [
   ],
   [[1780.15, -2.5], [1781.9, -3], [1785.45, 9.9], [1784, 11.5], [1783.6, 10.05]], // prettier-ignore
   [[1772.3, -0.3], [1771.9, -1.65], [1779.8, -3.9], [1781.9, -3], [1780.15, -2.5]], // prettier-ignore
-  // 63
+  // Round 63 to 77
   [[1805.2, 1.7], [1807.6, 5.9], [1806.2, 8.1], [1803.6, 2.6]], // prettier-ignore
+  [[1798.6, -9.5], [1805.2, 1.7], [1803.6, 2.6], [1796.9, -8.5]], // prettier-ignore
+  [[1806.7, -14.6], [1808.2, -15.5], [1818, -0.1], [1816.2, 0.3]], // prettier-ignore
+  [[1798.6, -9.5], [1796.9, -8.5], [1796.4, -10], [1805.9, -16.2], [1808.2, -15.5], [1806.7, -14.6]], // prettier-ignore
 ]
 
 /** Blocks of Ivy Court, from the pavement of the arm to the walls. The drives of the kit lie on them. */
@@ -185,6 +188,9 @@ export const hedges: Hedge[] = [
     2,
     1.3,
   ],
+  // Along Vera's Way and round the lawn west of 51 to 55
+  ['vera', [[1756, 0], [1777, -8.1], [1799, -16.6]], 1.1, 1.9], // prettier-ignore
+  ['lawn-west', [[1754.6, 1.6], [1752.6, 8.4], [1760.6, 10.9], [1768.6, 13]], 0.8, 1], // prettier-ignore
   // Along the railway
   [
     'railway-north',
@@ -291,7 +297,7 @@ export const shrubs: [x: number, z: number, size: number][] = [
 ]
 
 export default {
-  bounds: [1740, -6, 1850, 101],
+  bounds: [1740, -18, 1850, 101],
   ways: ['w3987015', 'w48468230'],
   unraised: ['w3987015', 'w48468230'],
   kerbs: {

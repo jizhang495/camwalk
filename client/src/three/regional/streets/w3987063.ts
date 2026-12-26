@@ -21,6 +21,7 @@ const back = (left: [two: number, to: number], right: [two: number, to: number])
     to ? [{ side, two, one: Math.max(0, to - two) }] : []
   return [...part('left', left), ...part('right', right)]
 }
+const boards = (deep: number): HomeOptions['yard'] => ({ deep, kind: 'fence', high: 1.7, gate: 'none' })
 const row = {
   type: 'plainRow',
   wall: brown,
@@ -59,6 +60,8 @@ export default {
       ridge: 7,
       depth: 7.3,
       roof: ['half', 'gable'],
+      footway: 2.9,
+      yard: boards(9),
       homes: [
         [
           'w45101726',
@@ -114,6 +117,7 @@ export default {
       ridge: 7.2,
       depth: 6.2,
       heads: [2.35, 4.88],
+      yard: boards(8),
       homes: [
         [
           'w37798164',
@@ -144,6 +148,7 @@ export default {
       depth: 6.2,
       heads: [2.42, 5.2],
       tall: [1.65, 1.5],
+      yard: boards(8),
       homes: [
         [
           'w37798166',
@@ -168,6 +173,7 @@ export default {
       depth: 6,
       heads: [2.42, 5.2],
       tall: [1.65, 1.5],
+      yard: boards(8),
       homes: [
         ['w37798167', 'R', { paint: '#37607a', stack: 'none', outrigger: false }],
         [
