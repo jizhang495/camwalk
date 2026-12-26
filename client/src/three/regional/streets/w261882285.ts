@@ -231,6 +231,7 @@ export default {
         cover: roof,
         walls: { 0: ['LLG'], 3: ['s'] },
         // Turn past the end house into the parking lane w1460179585.
+        mitrePaths: true,
         paths: [
           [
             [7.125, -0.02],

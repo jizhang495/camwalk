@@ -104,6 +104,7 @@ export default {
       'cityFlats',
       {
         ...corner,
+        mitrePaths: true,
         balcony: [1.26],
         walls: { 0: ['Jw', 'Fw'], 1: ['wsww', 'LwDw'], 2: ['wF', 'wF'], 3: ['BwgwB', 'FwDwF'] },
         fences: [

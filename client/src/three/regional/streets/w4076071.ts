@@ -161,6 +161,7 @@ export default {
         ],
         walls: { 4: ['wwww'], 5: ['ww'], 7: ['nn', 'dd'], 9: ['ww'], 10: ['wwww'], 1: ['ww'], 3: ['ww'] },
         // One path meets the side of the drive and one meets the end.
+        mitrePaths: true,
         paths: [
           [
             [7.34, 8.09],

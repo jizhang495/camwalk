@@ -295,6 +295,7 @@ export default {
       'w136308293',
       'boxFlats',
       {
+        mitrePaths: true,
         front: 6,
         floors: 3,
         eaves: 9.1,

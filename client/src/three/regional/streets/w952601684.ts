@@ -45,6 +45,7 @@ export default {
         frame: '#e4e1d1',
         door: '#51473e',
         walls: { 0: ['LdW'], 1: ['ws'], 3: ['ssnw'], 4: ['ww'], 5: ['wsw'], 7: ['sw'] },
+        mitrePaths: true,
         paths: [
           [
             [3.25, 0],

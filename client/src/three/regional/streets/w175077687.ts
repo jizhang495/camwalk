@@ -242,6 +242,7 @@ export default {
         pitch: 3.3,
         sizes: { W: [2.05, 1.5, 3] },
         roofLights: 5,
+        mitrePaths: true,
         paths: [
           [
             [4.82, 0],

@@ -155,6 +155,7 @@ export default {
       'cityFlats',
       {
         ...avenue,
+        mitrePaths: true,
         walls: {
           0: ['RFF', 'FFD'],
           1: ['FPJF', 'FFdF'],
@@ -172,6 +173,7 @@ export default {
       'cityFlats',
       {
         ...avenue,
+        mitrePaths: true,
         walls: {
           0: ['RJFFPJR', 'FFFXFFF'],
           1: ['FRJgFRJ', 'FFFDFdF'],

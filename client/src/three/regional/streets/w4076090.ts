@@ -235,6 +235,7 @@ export default {
         wall: 'gault:#ae9c7b',
         cover: 'concrete:#665d55',
         gutter: '#424343',
+        mitrePaths: true,
         paths: [
           [
             [4.8, 0],

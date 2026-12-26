@@ -116,6 +116,7 @@ export default {
       {
         front: 8,
         // Return the third path to the pavement before the turning head.
+        mitrePaths: true,
         paths: [
           [
             [-6.92, 0.24],

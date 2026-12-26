@@ -201,6 +201,7 @@ export default {
       'w1566454269',
       'cityFlats',
       {
+        mitrePaths: true,
         front: 2,
         floors: 3,
         eaves: 9.1,

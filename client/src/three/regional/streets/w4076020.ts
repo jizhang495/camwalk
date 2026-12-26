@@ -57,6 +57,7 @@ export default {
         clad: { 5: ['bb..t.bbb..t.bb'], 6: ['b..t.bb..t.bb.b'], 7: ['b..t.bb..t.b'] },
         // Keep the Histon Road pavement clear. The garden door meets the
         // short spur of Rackham Close at the edge of its turning head.
+        mitrePaths: true,
         paths: [
           [
             [22.5, 0],
@@ -100,6 +101,7 @@ export default {
         },
         bands: [[2.68, 0.17, 'board:#e0dacc']],
         // Shared path to the east side of the turning head.
+        mitrePaths: true,
         paths: [
           [
             [5.06, 0],
@@ -134,6 +136,7 @@ export default {
         front: 3,
         // The central two paths turn square to the angled spur w4076021.
         // The end stair connects to the footpath beside the turning head.
+        mitrePaths: true,
         paths: [
           [
             [4.3, -0.02],

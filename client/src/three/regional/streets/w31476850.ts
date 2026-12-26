@@ -539,6 +539,7 @@ export default {
         walls: { 1: ['WwnwW', 'WwnwW'], 3: ['wwWnwW', 'wwdnwW'], 5: ['wwWwwWwwW'] },
         upper: 'dash:#d7c7ad',
         // The shared drive w762176779 curves round to the next house.
+        mitrePaths: true,
         paths: [
           [
             [6.59, -0.35],
@@ -568,6 +569,7 @@ export default {
         usual: ['wnW'],
         canopy: 'gable',
         gablets: [[5, 0.5, 4.8, 2.26]],
+        mitrePaths: true,
         paths: [
           [
             [22.97, -3.02],

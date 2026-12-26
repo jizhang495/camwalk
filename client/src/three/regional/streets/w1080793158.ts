@@ -212,6 +212,7 @@ export default {
         overhang: 0.2,
         door: '#ddb752',
         // Gate to the west. Turn across the court beyond the deck posts.
+        mitrePaths: true,
         paths: [
           [
             [5.58, 0],

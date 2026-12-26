@@ -75,6 +75,7 @@ export default {
         clad: { 2: ['s'], 6: ['s'], 12: ['s'], 16: ['s'] },
         usual: ['.'],
         // Stop at the flags and at the head of the rear service spur.
+        mitrePaths: true,
         paths: [
           [
             [11.42, 2.73],
@@ -226,6 +227,7 @@ export default {
         },
         sizes: { ...stock.sizes, T: [3.74, 2.72, 0] },
         solar: 10,
+        mitrePaths: true,
         paths: [
           [
             [17.72, -0.25],

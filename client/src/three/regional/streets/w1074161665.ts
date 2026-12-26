@@ -246,6 +246,7 @@ export default {
         front: 2,
         // Meet the square end of the shared Brookwood House drive on
         // its axis so neither corner of the path projects onto the asphalt.
+        mitrePaths: true,
         paths: [
           [
             [9.83, -0.02],

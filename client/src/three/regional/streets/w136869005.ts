@@ -86,6 +86,7 @@ export default {
       'councilFlats',
       {
         ...court,
+        mitrePaths: true,
         paths: [
           [
             [4.18, 0],
@@ -105,6 +106,7 @@ export default {
       'councilFlats',
       {
         ...court,
+        mitrePaths: true,
         paths: [
           [
             [1.62, 0],
@@ -144,6 +146,7 @@ export default {
       'councilFlats',
       {
         ...court,
+        mitrePaths: true,
         paths: [
           [
             [1.3, 0],
@@ -165,6 +168,7 @@ export default {
       'councilFlats',
       {
         ...court,
+        mitrePaths: true,
         paths: [
           [
             [4.16, 0],
@@ -185,6 +189,7 @@ export default {
       'councilFlats',
       {
         ...court,
+        mitrePaths: true,
         paths: [
           [
             [1.38, 0],

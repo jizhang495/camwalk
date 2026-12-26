@@ -73,6 +73,7 @@ export default {
           [2, 0.786, 4.36, 1.96],
         ],
         walls: { 2: ['wBwgwBw', 'wWwDwWw'], 3: ['w.s'], 0: ['wWwnwWw', 'wWwWwWw'], 1: ['s.w'] },
+        mitrePaths: true,
         paths: [
           [
             [9.28, -0.2],

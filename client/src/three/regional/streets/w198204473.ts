@@ -55,6 +55,7 @@ export default {
         eaves: 8.1,
         ridge: 8.1,
         walls: { 0: stairs, 1: end, 2: rooms, 3: end },
+        mitrePaths: true,
         paths: [
           [
             [10.3, -0.1],
@@ -120,6 +121,7 @@ export default {
           6: end,
           7: ['WwPgPwW', 'WwPDPwW'],
         },
+        mitrePaths: true,
         paths: [
           [
             [9.7, -0.05],
@@ -148,6 +150,7 @@ export default {
         ...court,
         front: 3,
         walls: { 0: end, 1: rooms, 2: end, 3: stairs },
+        mitrePaths: true,
         paths: [
           [
             [10.4, -0.1],

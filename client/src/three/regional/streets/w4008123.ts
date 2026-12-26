@@ -233,6 +233,7 @@ export default {
         parking: 5.18,
         widths: { 11: [4.27, 2.35, 2.64] },
         // Turn onto the final stretch of w135695828 square to its edge.
+        mitrePaths: true,
         paths: [
           [
             [5.46, -0.35],

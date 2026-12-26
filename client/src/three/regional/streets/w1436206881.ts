@@ -28,6 +28,7 @@ export default {
         // between this room and the Linda Sinclair classrooms. Turn in
         // the inner court to the middle door of the 1935 assembly hall.
         // Paving is estimated. Both building outlines are unchanged.
+        mitrePaths: true,
         paths: [
           [
             [15.04, -1.43],

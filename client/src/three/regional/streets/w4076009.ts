@@ -32,6 +32,7 @@ export default {
         ...court,
         front: 1,
         // The eastern pair open beside the elbow of the service road.
+        mitrePaths: true,
         paths: [
           [
             [1.36, -0.02],

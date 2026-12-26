@@ -287,6 +287,7 @@ export default {
         door: '#365345',
         canopy: 'slab',
         slab: '#dfdfd0',
+        mitrePaths: true,
         paths: [
           [
             [9.18, -0.05],

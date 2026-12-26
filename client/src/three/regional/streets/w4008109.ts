@@ -351,6 +351,7 @@ export default {
       'gardenCourt',
       {
         ...apartments,
+        mitrePaths: true,
         front: 2,
         eaves: 12.5,
         ridge: 13.8,

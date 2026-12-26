@@ -156,6 +156,7 @@ export default {
         balcony: [1.31],
         canopy: 'slab',
         walls: { 2: ['WBWWBWWBW', 'WFWWFWWFW'], 0: ['WgWwWgWW', 'WDWwWDWW'], 1: ['sn'], 3: ['nWn'] },
+        mitrePaths: true,
         paths: [
           [
             [20.19, 12.37],

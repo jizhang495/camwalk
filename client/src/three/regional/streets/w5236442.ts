@@ -41,6 +41,7 @@ export default {
       'courtFlats',
       {
         ...twins,
+        mitrePaths: true,
         front: 11,
         ridge: 10.3,
         walls: {
@@ -118,6 +119,7 @@ export default {
       'w103374553',
       'councilFlats',
       {
+        mitrePaths: true,
         front: 3,
         floors: 2,
         eaves: 5.5,

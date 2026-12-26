@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { withinCity } from '@camwalk/shared'
+import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import views from '../../client/src/geo/regionalBlockViews.json'
 import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
+import { Kit } from '../../client/src/three/kit'
 import { axisHeight, radius } from '../../client/src/three/motor'
 import { headroom } from '../../client/src/three/regional/estatePlan'
 import { along, blockPlans } from '../../client/src/three/regional/homeBlockPlan'
-import { roofPieces } from '../../client/src/three/regional/homeBlockPaint'
+import { paintBlockPlan, roofPieces } from '../../client/src/three/regional/homeBlockPaint'
 import { homePlans } from '../../client/src/three/regional/homePlan'
 import { placeHomes } from '../../client/src/three/regional/places'
 import { footWidth, roadSection } from '../../client/src/three/regional/roadSection'
@@ -81,6 +83,37 @@ test('Flats and workshops have complete elevations and a roof over each mapped v
         assert.ok(Math.abs(end - width) < 0.02, id)
         for (const o of openings) {
           assert.ok(o.w > 0 && o.x >= o.w / 2 && o.x + o.w / 2 <= width && o.top > o.low, id)
+        }
+      }
+    }
+  }
+})
+
+test('The flags meet across the garage turns at Howes Place and around the Blinco store', () => {
+  for (const id of ['w1460179583', 'w172294669']) {
+    const plan = blockPlans.get(id)!
+    const flags: Vec2[][] = []
+    const k = new Kit()
+    k.convexGround = (ring, _level, finish) => {
+      if (finish.startsWith('flags:')) flags.push(ring)
+    }
+    paintBlockPlan(k, plan)
+    assert.ok(
+      plan.paths.some((p) => p.line.length > 2),
+      id
+    )
+    for (const { line } of plan.paths) {
+      const run = flags.splice(0, line.length - 1)
+      assert.equal(run.length, line.length - 1, id)
+      for (const [i, ring] of run.entries()) {
+        if (i) {
+          assert.ok(distance(ring[0], run[i - 1][1]) < 0.001, id)
+          assert.ok(distance(ring[3], run[i - 1][2]) < 0.001, id)
+        }
+        // A shared diagonal must not fold back over a shorter run.
+        for (let j = 0; j < 4; j++) {
+          const [a, b, c] = [ring[j], ring[(j + 1) % 4], ring[(j + 2) % 4]]
+          assert.ok((b[0] - a[0]) * (c[1] - a[1]) < (b[1] - a[1]) * (c[0] - a[0]), id)
         }
       }
     }

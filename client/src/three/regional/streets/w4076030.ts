@@ -77,6 +77,7 @@ export default {
           37: ['n'],
           38: ['WwnnwW'],
         },
+        mitrePaths: true,
         paths: [
           [
             [8.75, 1.2],
