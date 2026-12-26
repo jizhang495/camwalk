@@ -75,7 +75,7 @@ export default {
   id: 'w139269917',
   name: 'Castle House cycle shelter',
   partOf: 'w137995633',
-  view: [-195.455, -845.961, -194.394, -856.81, 1.55],
+  view: [-195.455, -845.961, -194.394, -856.81, 2.55],
   wall: brick,
   roof: sheeting,
   eaves,
