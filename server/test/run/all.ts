@@ -16,8 +16,10 @@ import { failure, none, write, type Counts, type Message } from './report'
 // Options such as --test-name-pattern=... go on to Node. --test-concurrency=... sets the number of
 // processes. The results are printed as TAP with the sums at the end.
 const share = 16
-// These get a process of their own. They change what the next file would find, or wait for a server.
-const alone = /registerHooks|\.listen\(|globalThis|delete process\.env|process\.env(\.\w+|\[\w+\])? = /
+// These get a process of their own. They change what the next file would find, wait for a server, or
+// note what is loaded, and whatever an earlier file has loaded is not asked for again.
+const alone =
+  /registerHooks|\.listen\(|globalThis|delete process\.env|process\.env(\.\w+|\[\w+\])? = |Loader\.prototype, '\w+', (async )?\([\w.]/
 // So do the longest: walks through the whole town, all homes, the whole catalogue and the whole client.
 // They start first.
 const long = /openCity\(|checkShare\(|loadCatalogue\(|from 'vite'/
