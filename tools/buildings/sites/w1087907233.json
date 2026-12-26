@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "Ramanujan House",
+      "address": "20 Park Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7602062",
+      "windows": "John Sutton’s views of 25 April 2021 show both gables with the box windows, the glazed stair and the side to the yard. His views of 4 March, 11 June and 12 October 2021 show both gables from the north and the side to Round Church Street, and those of 18 December 2021 and 4 February 2022 its shop front with the grey cabinets. The view of 20 September 2023 shows the fence with the number and PARK STREET. Bays, storeys and roofs were measured on seven of these photographs together. https://www.geograph.org.uk/photo/6817688 https://www.geograph.org.uk/photo/6817682 https://www.geograph.org.uk/photo/6769104 https://www.geograph.org.uk/photo/6768965 https://www.geograph.org.uk/photo/6864775 https://www.geograph.org.uk/photo/6989132 https://www.geograph.org.uk/photo/7046622 https://www.geograph.org.uk/photo/7087333 https://www.geograph.org.uk/photo/6950195"
+    }
+  ],
+  "issues": [
+    "The name comes from OpenStreetMap only. The builder’s announcement confirms student rooms of Trinity College over a shop here. The architect and the tenant of the shop were not found, so the glass carries no name. https://www.morgansindallconstruction.com/news/trinity-appoints-morgan-sindall-construction-to-deliver-landmark-10-million-student-accommodation-scheme/",
+    "The building is younger than the laser survey. Its measures come from photographs, scaled on the length of the mapped outline, and may be 0.3 m out, its place about 1 m. The mapped outline is 2.4 m wider than the 14 m in the committee report of 2016 and in the photographs, so the wall to Round Church Street stands back from it.",
+    "The two western stacks, the plant on the flat roof, the rooflights to Round Church Street, the end wall towards the Union and the insides of the porches are partly or wholly estimates.",
+    "The street name plate at the corner cannot be read on the photographs and is left blank. The brick panels of the ground floor to the yard follow a view from the side, so their pattern is an estimate."
+  ],
+  "lastVerified": "2026-12-26"
+}

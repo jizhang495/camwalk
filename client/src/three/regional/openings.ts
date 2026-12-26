@@ -58,6 +58,7 @@ import { hawkingRing, recess } from './hawkingPlan'
 import { mitchell, mitchellRing } from './sidgwickHallsPlan'
 import { cafeRing, greenhalghRing } from './wesleyRangesPlan'
 import { unionId, unionRing } from './unionPlan'
+import { ramanujanCeilings, ramanujanId, ramanujanRing } from './ramanujanPlan'
 import { championId, championRing } from './kingStreetPlan'
 import { almsId, almsRing, runId, runRing } from './kingStreetEastPlan'
 import { churchRing } from './stMartinPlan'
@@ -200,6 +201,8 @@ const [, , , , north, south] = points('w172791751')
 if (north && south) openRings.set('w172791751', hawkesRing(north, south))
 // The entrance gables of the Cambridge Union stand side by side, with steps and beds before them.
 openRings.set(unionId, unionRing)
+// The cut corner, the porches and the pavement of Ramanujan House lie inside its mapped outline.
+openRings.set(ramanujanId, ramanujanRing)
 // Two passages lead through the cottages of Lower Park Street to the garden behind them.
 for (const [id, walls] of passageRings) openRings.set(id, walls)
 // The corner door of the Champion of the Thames stands back under the first floor.
@@ -281,6 +284,8 @@ if (hawkingRing) {
   const floor = terrainHeight(...recess[0])
   overhead.push({ roof: recess, low: floor + 2.5, high: floor + 8 })
 }
+// The first floor of Ramanujan House over its cut corner and porches.
+overhead.push(...ramanujanCeilings)
 // The storeys of Ann's Court over its arches.
 overhead.push(...annsCeilings)
 // The upper floor of the flats on Honey Hill over that loggia.

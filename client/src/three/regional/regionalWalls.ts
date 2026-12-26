@@ -2,6 +2,7 @@ import { catharineSolids } from './catharinePlan'
 import { ridleySolids } from './ridleyEastPlan'
 import { rossSolids } from './rossPlan'
 import { thodayCourtSolids } from './thodayCourtsPlan'
+import { ramanujanSolids } from './ramanujanPlan'
 import { annsCourtSolids } from './annsCourtPlan'
 import { annsLibrarySolids } from './annsLibraryPlan'
 import { ashbySolids } from './ashbyPlan'
@@ -166,6 +167,7 @@ export const regionalWalls = [
   ...beaulandsSolids,
   ...kimberleyBoatSolids,
   ...unitarianSolids,
+  ...ramanujanSolids,
   ...victoriaSolids,
   ...davySolids,
   ...earlStreetSolids,
