@@ -47,10 +47,18 @@ const pitch = (ridge - eaves) / -axis,
   wingRidge = 7,
   over = 0.22
 
-/** Round arch of headers over a square-headed opening. */
+/** Round arch of headers over an opening, whose head is a white-framed light. */
 function arch(k: Kit, x: number, spring: number, r: number, ring = 0.23) {
   const n = 10,
-    z = 0.014
+    z = 0.024
+  for (const [wide, out, tint] of [
+    [r - 0.02, 0.008, trim],
+    [r - 0.1, 0.016, 'glass:#4b5963'],
+  ] as const)
+    for (let i = 0; i < n; i++) {
+      const rim = (t: number): V3 => [x + wide * Math.cos(t), spring + 0.02 + wide * Math.sin(t), out]
+      k.tri([x, spring + 0.02, out], rim((Math.PI * i) / n), rim((Math.PI * (i + 1)) / n), tint)
+    }
   for (let i = 0; i < n; i++) {
     const [a, b] = [i / n, (i + 1) / n].map((t) => Math.PI * (1 - t))
     const at = (t: number, d: number): V3 => [x + d * Math.cos(t), spring + d * Math.sin(t), z]
@@ -111,6 +119,8 @@ function facade(s: Stage, o: HaymarketHouse, w: number) {
       // Flat heads of the same brick above the upper windows are hidden by the red
       // course under the gutter.
       k.box(w / 2, eaves - 0.13, 0.02, w, 0.16, 0.05, red)
+      // The free corner is dressed in red brick
+      if (o.end) k.box(0.11, (eaves - 0.2 + s.foot) / 2, 0.004, 0.23, eaves - 0.2 - s.foot, 0.03, red)
       // Four panels under a fanlight, white frame
       const { x, w: wide } = door,
         light = 0.42,
@@ -161,6 +171,19 @@ function endWall(s: Stage, deep: number) {
   ]
   s.wall({ a: [0, -deep], b: [0, 0], top: crown, tint: pale }, (w) => {
     const u = (v: number) => v - w / 2
+    // Branches of a climber trained along wires, bare in the view of April 2015
+    const bark = '#6a5743',
+      root = u(deep - 0.3)
+    k.rod(root, s.ground(0, -0.3) - 0.05, 0.1, root + 0.05, 3.1, 0.07, 0.035, bark, 6)
+    for (let i = 0; i < 4; i++) {
+      const y = 1.15 + i * 0.62,
+        reach = 1.9 - (i % 2) * 0.35
+      for (let j = 0; j < 4; j++) {
+        const at = (t: number): V3 => [root - reach * t, y + 0.05 * Math.sin(t * 9 + i), 0.09]
+        k.rod(...at(j / 4), ...at((j + 1) / 4), 0.024 - j * 0.003, bark, 5)
+      }
+      k.rod(root, y, 0.09, root + 0.25, y + 0.1, 0.09, 0.02, bark, 5)
+    }
     // Broad breast on the wall, a hand deep
     k.box(u(mid), 2.9, 0.03, 2.8, 7.4, 0.06, pale)
     for (const [l, r] of [

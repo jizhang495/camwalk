@@ -369,6 +369,19 @@ function ground(k: Kit) {
     apron,
     9
   )
+  // The tip between the two streets, under both raised pavements.
+  pave(
+    k,
+    [
+      [-304.3, -712.6],
+      [-300, -710.4],
+      [-296.4, -712.4],
+      [-298.7, -717.6],
+      [-303.9, -717.8],
+    ],
+    -0.033,
+    apron
+  )
   // Loose gravel before the railings, as in every view from the road.
   for (const s of both)
     pave(
@@ -531,6 +544,10 @@ function forecourt(k: Kit) {
     [26.4, 1.1, 0.9],
     [30.2, 1.2, 1.2],
     [-1.2, 3.3, 0.9],
+    // Beside the round bay and the stack, in the view of 31 March 2000
+    [-4.7, 3.9, 0.85],
+    [-5.2, 10.6, 1],
+    [-5.1, 12, 0.8],
     [3, 12.5, 0.6],
     [6, 12.5, 0.7],
     [9, 12.5, 0.6],

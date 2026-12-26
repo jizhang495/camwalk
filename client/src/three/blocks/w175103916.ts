@@ -19,6 +19,7 @@ import {
   type V3,
 } from '../regional/castleEndTimber'
 import { iron, opening, sash, type SashPlan } from '../regional/northamptonRange'
+import { houseDoor } from '../regional/placeParts'
 import { boardBlack, lead, metalWindow, tar } from '../regional/storeyParts'
 import { bend, mertonRadius as r } from '../regional/storeyPlan'
 import type { BuildingDetail } from './types'
@@ -361,7 +362,7 @@ function yard(k: Kit, foot: number) {
           paned(k, x, 2.55, 0.9, 1.05, { lights: 2, cols: 1, rows: 3 })
           paned(k, x, 0.8, 0.95, 1.1, { lights: 2, cols: 1, rows: 3 })
         }
-        k.box(3.4, 1, 0.02, 0.86, 2, 0.08, '#4b5450')
+        houseDoor(k, 3.4, 0, '#4b5450', '#e4e0d4')
         gutter(k, 0, w, 3.85, 0.2)
         downpipe(k, w - 0.3, 3.85, foot, 0.01, 0.2)
       }

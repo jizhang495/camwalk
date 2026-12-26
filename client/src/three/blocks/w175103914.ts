@@ -19,6 +19,7 @@ import {
   type Section,
 } from '../regional/castleEndTimber'
 import { rake } from '../regional/northamptonRange'
+import { houseDoor } from '../regional/placeParts'
 import { bays, bulge } from '../regional/storeyPlan'
 import { boardBlack, bowWindow, gauged, hippedDormer, lead } from '../regional/storeyParts'
 import type { BuildingDetail } from './types'
@@ -50,7 +51,7 @@ const deep = 5.55,
   porch = -20.27
 const brick = 'brick:#c8cdc6',
   gauge = 'brick:#aca79e',
-  rear = 'brick:#cdc49c',
+  rear = 'brick:#c3c5ae',
   stock = 'stock:#d9cdb2',
   tile = 'slate:#cbb696',
   paint = '#d3d4c6'
@@ -212,7 +213,7 @@ function southEast(k: Kit, f: Front) {
         const t = (i + 0.5) / 6,
           x = w / 2 + s * (w / 2) * (1 - t) - s * 0.3,
           y = eaves + (ridge - eaves) * t - 0.26
-        k.box(x, y, 0.004, 0.36, 0.42, 0.014, 'brick:#ccccb8', 0, 0, -s * Math.atan(slope))
+        k.box(x, y, 0.004, 0.36, 0.42, 0.014, 'brick:#b5b8a2', 0, 0, -s * Math.atan(slope))
       }
     paned(k, 0.62, 3.78, 0.52, 0.72, { cols: 2, rows: 2 })
     paned(k, 4.1, 3.72, 0.58, 0.84, { cols: 2, rows: 2 })
@@ -245,7 +246,7 @@ function angle(k: Kit, f: Front) {
   along(k, [end, -18.36], [deep, gable], (w) => {
     plain(k, 0, w, f.base, top + 0.16, 0, stock)
     for (const x of [1.6, 6.9]) paned(k, x, 1, 1.1, 1.1, { lights: 2, cols: 1, rows: 2 })
-    k.box(4.2, 1.02, 0.02, 0.9, 2.04, 0.08, '#4b5450')
+    houseDoor(k, 4.2, 0.02, '#4b5450', '#e4e0d4')
     k.box(w / 2, top + 0.18, -0.12, w, 0.06, 0.3, 'stone:#a39c8c')
   })
   // Wall beside the yard of number 25

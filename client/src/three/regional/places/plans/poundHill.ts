@@ -92,16 +92,24 @@ export const backWall: Vec2[] = [
 
 /** Party lines of the five houses along the front, in metres from the end. */
 export const parties = [0, 5.25, 10.22, 15.05, 20.52, 26.27]
-/** Low front walls either side of each path. */
+/** Low front walls either side of each path. The first house has a hedge instead. */
 export const frontWalls: Vec2[][] = parties.slice(1).flatMap((r, i) => {
   const l = parties[i],
     middle = (l + r) / 2
+  if (!i) return []
   return [
     [terrace(l + 0.02, 1.32), terrace(middle - 0.62, 1.32)],
     [terrace(middle + 0.62, 1.32), terrace(r - 0.02, 1.32)],
   ]
 })
 export const frontHigh = 0.5
+/** Loose light green shrubs before the first house, on both sides of its path. */
+export const laurels: Vec2[][] = [
+  [terrace(0.15, 0.78), terrace(1.85, 0.78)],
+  [terrace(3.4, 0.78), terrace(5.1, 0.78)],
+]
+/** Pale street lamps on the line of the front walls. */
+export const terraceLamps: Vec2[] = [terrace(0.12, 1.5), terrace(10.22, 1.45)]
 
 const plan: PlacePlan = {
   bounds: [-385, -818, -296, -738],
@@ -124,6 +132,7 @@ const plan: PlacePlan = {
     ['yard', yardWall, wallThick, 2],
     ['island', island, 2.2, 1.35],
     ['back', backWall, 0.24, 1.9],
+    ...laurels.map((line, i): NonNullable<PlacePlan['walls']>[number] => ['laurel-' + i, line, 0.9, 1.05]),
     ...frontWalls.map((line, i): NonNullable<PlacePlan['walls']>[number] => ['front-' + i, line, 0.24, frontHigh]),
   ],
   solids: [
@@ -131,6 +140,7 @@ const plan: PlacePlan = {
     ['lane-pier', plot(lanePier, -0.64, 0.5, 0.5), 2.2],
     ['bollard', plot(bollard, 0, 0.2, 0.2), 1],
     ...lamps.map(([at], i): NonNullable<PlacePlan['solids']>[number] => ['lamp-' + i, plot(at, 0, 0.18, 0.18), 5]),
+    ...terraceLamps.map((at, i): NonNullable<PlacePlan['solids']>[number] => ['terrace-lamp-' + i, plot(at, 0, 0.16, 0.16), 5]),
     ['column', plot(inside(column.at, column.out + column.r), 0, 2 * column.r, 2 * column.r), 2.6],
     ['sign', plot(carSign, 0, 0.12, 0.12), 2.4],
     ...cars.map(({ at, yaw, scale }, i): NonNullable<PlacePlan['solids']>[number] => ['car-' + i, plot(at, yaw, 1.8, 4.4 * scale), 1.45]),

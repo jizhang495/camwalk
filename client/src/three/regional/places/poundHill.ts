@@ -22,11 +22,13 @@ import {
   lamps,
   lanePaving,
   lanePier,
+  laurels,
   parties,
   range,
   school,
   sideDoor,
   terrace,
+  terraceLamps,
   wallThick,
   yardWall,
 } from './plans/poundHill'
@@ -234,15 +236,17 @@ function* fronts(k: Kit) {
     const [l, r] = [parties[i], parties[i + 1]],
       m = (l + r) / 2
     pave(k, [terrace(m - 0.58, 0.02), terrace(m - 0.58, 1.55), terrace(m + 0.58, 1.55), terrace(m + 0.58, 0.02)], -0.012, i % 2 ? 'flags:#b9b1a1' : 'pavers:#b98f7c')
-    for (const [j, u] of [l + 0.75, r - 0.75].entries()) {
-      const size = i || j ? 0.55 + ((i * 3 + j * 5) % 4) * 0.13 : 1.05
-      shrub(k, ...terrace(u, 0.72), size, tints[(i * 2 + j) % 6])
-    }
+    if (i)
+      for (const [j, u] of [l + 0.75, r - 0.75].entries())
+        shrub(k, ...terrace(u, 0.72), 0.75 + ((i * 3 + j * 5) % 4) * 0.13, tints[(i * 2 + j) % 6])
     if (i % 2) shrub(k, ...terrace(m + 1.15, 0.6), 0.4, tints[(i + 3) % 6])
     yield
   }
-  // Rounded laurel at the corner
-  shrub(k, ...terrace(1.6, 0.8), 0.95, '#6f8c46')
+  // Loose shrubs fill the garden of the first house, in the view of 18 April 2015
+  const fresh = ['#a9c25a', '#93b34d', '#b9cc6b', '#86a648']
+  for (const [i, [[x, z], [u, v]]] of laurels.entries())
+    for (const [j, t] of [0.22, 0.78].entries()) bush(k, x + (u - x) * t, z + (v - z) * t, 0.6, 1.2, 71 + i * 2 + j, fresh)
+  for (const at of terraceLamps) stand(k, at, 2.437, () => column(k, 5.2, 'metal:#c9cdcc'))
 }
 
 function* paint(k: Kit) {
