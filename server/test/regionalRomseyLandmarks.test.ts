@@ -13,6 +13,7 @@ import standard from '../../client/src/three/blocks/w134111534'
 import hall from '../../client/src/three/blocks/w225925619'
 import club from '../../client/src/three/blocks/w225925620'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
+import { foundationLevel } from '../../client/src/three/foundations'
 import * as plan from '../../client/src/three/regional/romseyLandmarksPlan'
 import { streetClear } from '../../client/src/three/streetPlan'
 
@@ -38,7 +39,7 @@ function measure(model: BuildingDetail) {
     level -= y
   }
   k.place = (_level, paint) => paint()
-  k.ground = () => 0
+  k.ground = () => foundationLevel(site)
   k.box = (x, y, z, w, h, d, finish) => {
     assert.ok(
       [x, z].every(Number.isFinite) && Math.min(w, h, d) > 0,

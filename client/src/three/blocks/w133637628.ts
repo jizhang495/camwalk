@@ -13,7 +13,7 @@ export default {
   id: 'w133637628',
   name: 'Unity Court, Mill Road',
   aliases: ['Co-op, Mill Road', 'Well Pharmacy, Mill Road'],
-  view: [1920.5, 738.5, 1915.8, 722.6, 3.4],
+  view: [1909.7, 730.8, 1908.6, 719.1, 3.4],
   eaves: 5.7,
   mass: paintUnityCourt,
 } satisfies BuildingDetail

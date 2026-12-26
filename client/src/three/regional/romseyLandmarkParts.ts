@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import type { Kit } from '../kit'
+import { terrain, type Kit } from '../kit'
 import { strip } from './barnabasChurch'
 import { shaded, type Coat } from './homeFinish'
 import type { P3 } from './placeParts'
@@ -294,6 +294,8 @@ type Doors = {
   /** Height of the leaves. The rest is a light, or boards of the same paint up to `solid`. */
   high: number
   solid?: number
+  /** Rows of small panels in the boards over the leaves. */
+  boards?: number
   /** Panels as shares of the height, from the foot. */
   rows?: Vec2[]
   light?: string
@@ -309,6 +311,7 @@ export const doors =
     leaves = 1,
     high,
     solid = high,
+    boards = 1,
     rows = [
       [0.06, 0.4],
       [0.47, 0.94],
@@ -326,15 +329,14 @@ export const doors =
     if (solid > high) {
       k.box(o.x, o.y + high, z + 0.055, w, 0.06, 0.05, paint)
       for (let i = 0; i < 2 * leaves; i++)
-        k.box(
-          o.x + ((i + 0.5) / (2 * leaves) - 0.5) * w,
-          o.y + (high + solid) / 2,
-          z + 0.05,
-          w / (2 * leaves) - 0.12,
-          solid - high - 0.18,
-          0.018,
-          paint
-        )
+        for (let j = 0; j < boards; j++) {
+          const tall = (solid - high - 0.08) / boards,
+            x = o.x + ((i + 0.5) / (2 * leaves) - 0.5) * w,
+            y = o.y + high + 0.06 + (j + 0.5) * tall,
+            [a, b] = [w / (2 * leaves) - 0.1, tall - 0.08]
+          k.box(x, y, z + 0.047, a, b, 0.012, dark)
+          k.box(x, y - 0.012, z + 0.052, a - 0.03, b - 0.05, 0.014, paint)
+        }
     } else k.box(o.x, o.y + high, z + 0.045, w, 0.07, 0.05, frame)
     for (let i = 0; i < leaves; i++) {
       const x = o.x + ((i + 0.5) / leaves - 0.5) * w,
@@ -500,6 +502,28 @@ export function chimney(
   box(top - 0.2, top - 0.02, 0.07, cap)
   for (let i = 0; i < pots; i++)
     k.cyl(u, top + 0.19, -d + ((i + 0.5) / pots - 0.5) * (long - 0.05), 0.1, 0.125, 0.42, pot, 8)
+}
+/** Paving from the walls out to the mapped footway, which covers its far edge. */
+export function pave(k: Kit, [l, r]: Vec2, [from, to]: Vec2, tint: string) {
+  if (k.scope === 'building') return
+  const [n, m] = [r - l, to - from].map((w) => Math.max(1, Math.ceil(w / 1.6)))
+  terrain(k, () => {
+    for (let i = 0; i < n; i++)
+      for (let j = 0; j < m; j++) {
+        const [a, b] = [i, i + 1].map((t) => l + ((r - l) * t) / n),
+          [p, q] = [j, j + 1].map((t) => from + ((to - from) * t) / m)
+        k.convexGround(
+          [
+            [a, p],
+            [a, q],
+            [b, q],
+            [b, p],
+          ],
+          -0.034,
+          tint
+        )
+      }
+  })
 }
 /** Pier of brick in raised bands, with a joint between them. */
 export function banded(k: Kit, [l, r]: Vec2, [b, t]: Vec2, out: number, coat: Coat, back = 0) {

@@ -10,6 +10,7 @@ import {
   hipped,
   inFront,
   panes,
+  pave,
   ridge,
   saddle,
   slope,
@@ -602,6 +603,7 @@ function street(k: Kit, site: Feature) {
 
 export function paintUnityCourt(k: Kit, site: Feature) {
   inFront(k, unity, () => {
+    pave(k, [-0.4, end + 0.4], [0.05, 5], 'flags:#b3a493')
     upper(k)
     shops(k)
     side(k)

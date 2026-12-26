@@ -15,7 +15,7 @@ export default {
   id: 'w132703006',
   name: 'Romsey Town Labour Club',
   aliases: ['Romsey Labour Club'],
-  view: [2116.6, 755.4, 2115.8, 770, 2.6],
+  view: [2117, 758.6, 2115.8, 770, 2.6],
   eaves: 4.2,
   mass: paintLabourClub,
 } satisfies BuildingDetail

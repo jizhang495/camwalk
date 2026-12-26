@@ -14,7 +14,7 @@ export default {
   id: 'w225925620',
   name: 'Salisbury Club, 272 Mill Road',
   aliases: ['Salisbury House Club', 'Salisbury Conservative Club'],
-  view: [2036.2, 750.6, 2039.6, 766.2, 3.8],
+  view: [2038, 756.8, 2039.6, 766.2, 3.8],
   eaves: 4,
   mass: paintSalisbury,
 } satisfies BuildingDetail

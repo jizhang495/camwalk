@@ -14,9 +14,9 @@ import {
   hipped,
   inFront,
   panes,
+  pave,
   saddle,
   sashes,
-  sheet,
   slope,
   wall,
   type Gap,
@@ -26,10 +26,10 @@ import { gutter, lid, pipe } from './romseyShopParts'
 
 // The Salisbury Club at 272 Mill Road: the Dutch gable of 1891, the plain gable of 1909 beside it,
 // the flat bay of the 1920s and the hall in the yard. Sources are in blocks/w225925620.ts.
-const brick = coat('brick:#8c4a38'),
-  rubbed = coat('brick:#a5523c'),
-  moulded = coat('brick:#6f3a2f'),
-  bright = coat('brick:#a04c34'),
+const brick = coat('brick:#8a5a48'),
+  rubbed = coat('brick:#a06450'),
+  moulded = coat('brick:#6c463a'),
+  bright = coat('brick:#9c614b'),
   stock = coat('gault:#8f8370'),
   slates = coat('slate:#6a6d73'),
   cream = '#ded3b4',
@@ -91,7 +91,7 @@ function oldFront(k: Kit, rise: number) {
     h: 1.55,
     deep: 0.12,
     sill: 'stone:#8d8272',
-    fit: panes({ cols: -2, rails: [0.72], frame: white, glass: 'glass:#59636b' }),
+    fit: panes({ cols: -2, rails: [0.8], frame: white, glass: 'glass:#59636b' }),
   })
   const gaps: Gap[] = [
     slit(mid - 3.66),
@@ -110,6 +110,7 @@ function oldFront(k: Kit, rise: number) {
         leaves: 2,
         high: 2.42,
         solid: 3.24 - rise,
+        boards: 2,
         rays: 12,
         frame: white,
         light: 'glass:#54606c',
@@ -370,6 +371,7 @@ function shopBay(k: Kit, rise: number) {
 
 export function paintSalisbury(k: Kit, site: Feature) {
   inFront(k, club, () => {
+    pave(k, [-0.2, 22.7], [0.05, 3], 'flags:#b9b2a4')
     const ground = (u: number) => (k.scope === 'building' ? 0 : k.ground(u, 0.4) - foundationLevel(site))
     oldFront(k, ground(4.7) + 0.09)
     newFront(k, ground(14) + 0.07)
@@ -515,7 +517,6 @@ export function paintSalisbury(k: Kit, site: Feature) {
     k.cyl(u, 4.35, -d, 0.035, 0.06, 8.7 + 0.5, '#d8d5cd', 10)
     k.ball(u, 9, -d, 0.06, 0.06, 0.06, '#d8d5cd')
     for (const y of [1.9, 3.4]) k.box(u, y, -d - 0.05, 0.18, 0.09, 0.22, '#27406f')
-    void sheet
   })
   return true
 }

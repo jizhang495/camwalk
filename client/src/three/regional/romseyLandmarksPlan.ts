@@ -134,14 +134,14 @@ export const romseyLandmarkRings: [id: string, ring: Vec2[]][] = [
 
 /** Timber planters, a bin and cycle stands before the Co-op, [u, d, width, depth]. */
 export const planters: [number, number, number, number][] = [
-  [23.4, -3.55, 3.1, 0.95],
-  [9.6, -3.55, 2.6, 0.95],
+  [23.4, -3.15, 3.1, 0.95],
+  [13.6, -3.3, 2.6, 0.95],
 ]
 export const coopBins: Vec2[] = [[20.6, -1.35]]
 export const coopStands: Vec2[] = [
-  [13.2, -3.4],
-  [14.1, -3.4],
-  [15, -3.4],
+  [16.4, -3.3],
+  [17.3, -3.3],
+  [18.2, -3.3],
 ]
 /** Flagpole between the gables of the club. */
 export const flagpole: Vec2 = [9.62, -0.17]

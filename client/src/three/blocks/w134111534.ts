@@ -12,7 +12,7 @@ export default {
   id: 'w134111534',
   name: 'The Royal Standard, 292 Mill Road',
   aliases: ['The Royal Standard', '292 Mill Road'],
-  view: [2209, 757, 2205.3, 772.4, 4.6],
+  view: [2208.6, 762.6, 2205.3, 772.4, 4.6],
   eaves: 6.9,
   mass: paintRoyalStandard,
 } satisfies BuildingDetail

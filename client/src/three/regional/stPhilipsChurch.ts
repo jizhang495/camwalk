@@ -13,6 +13,7 @@ import {
   inFront,
   openings,
   panes,
+  pave,
   quoin,
   ridge,
   ringOf,
@@ -29,16 +30,17 @@ import { gutter, lid, pipe } from './romseyShopParts'
 // St Philip's Church on the corner of Mill Road and Thoday Street. The nave, porch and transepts are
 // of 1889 to 1891, the café and lobby before them and the rooms to the west of 2011 and 2012.
 // Sources are in blocks/w133631854.ts, the frame in romseyLandmarksPlan.ts.
-const buff = coat('gault:#c8b48c'),
-  pale = coat('gault:#d6c49c'),
-  red = coat('brick:#aa4a33'),
+const buff = coat('gault:#bba680'),
+  pale = coat('gault:#c9b58e'),
+  red = coat('brick:#a4543f'),
   dark = coat('gault:#5b5149'),
-  tiles = coat('plain:#7c4a39'),
+  tiles = coat('plain:#64473b'),
   slates = coat('slate:#74787c'),
   brown = '#5b534c',
   lead = '#6d7175',
   weathered = 'stone:#8d8577',
-  shade = 'glass:#3a4147'
+  shade = 'glass:#3a4147',
+  paving = 'flags:#b09c8d'
 const foot = -0.55,
   eaves = 5.02,
   crest = 9.45,
@@ -952,6 +954,8 @@ function centre(k: Kit) {
 
 export function paintStPhilips(k: Kit) {
   inFront(k, church, () => {
+    pave(k, [-6.4, 17], [-1.7, 4.6], paving)
+    pave(k, [8, 17], [-15.4, -1.7], paving)
     southGable(k)
     aisles(k)
     roofs(k)

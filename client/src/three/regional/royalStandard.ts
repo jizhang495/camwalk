@@ -5,10 +5,10 @@ import { coat } from './homeFinish'
 import {
   block,
   chimney,
-  cut,
   doors,
   hipped,
   inFront,
+  pave,
   quad,
   ridge,
   saddle,
@@ -25,7 +25,7 @@ import { gutter, letters, lid, pipe, run, shopfront } from './romseyShopParts'
 // on curved braces, and a bar with dark timber and glazed bricks before it.
 // Sources are in blocks/w134111534.ts.
 const stucco = coat('render:#e4e1d9'),
-  slates = coat('slate:#666c73'),
+  slates = coat('slate:#626466'),
   old = coat('brick:#a07a55'),
   red = coat('brick:#9a4f38'),
   glazed = coat('brick:#50242a'),
@@ -308,6 +308,7 @@ function barFront(k: Kit) {
 
 export function paintRoyalStandard(k: Kit) {
   inFront(k, pub, () => {
+    pave(k, [-4.1, 8.5], [-2, 4.2], 'flags:#b9b2a4')
     front(k)
     roofs(k)
     barFront(k)
@@ -382,7 +383,6 @@ export function paintRoyalStandard(k: Kit) {
       over: 0.2,
       ends: [0, 0.12],
     })
-    void cut
   })
   return true
 }

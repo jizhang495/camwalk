@@ -7,7 +7,7 @@ export default {
   id: 'w225925619',
   name: 'Hall behind the Salisbury Club',
   partOf: 'w225925620',
-  view: [2036.2, 750.6, 2039.6, 766.2, 3.8],
+  view: [2011, 797, 2029.8, 797, 4],
   eaves: 5.5,
   mass: paintSalisburyHall,
 } satisfies BuildingDetail
