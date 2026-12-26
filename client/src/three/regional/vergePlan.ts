@@ -61,12 +61,18 @@ export const kerbPosts = [...studies].flatMap(([id, { posts = [] }]) =>
 export type KerbPost = (typeof kerbPosts)[number]
 
 type Trunk = Feature & { height: number }
-const trunk = (id: string, [x, z]: Vec2): Trunk => ({
-  ...boundarySpan([x - 0.15, z], [x + 0.15, z], 'square'),
-  id,
-  height: 3,
-})
+// Align the square guard with the kerb. On a diagonal street an
+// axis-aligned corner can project 6 cm farther into the footway.
+function trunk(id: string, [x, z]: Vec2, yaw = 0): Trunk {
+  const dx = 0.15 * Math.cos(yaw)
+  const dz = -0.15 * Math.sin(yaw)
+  return {
+    ...boundarySpan([x - dx, z - dz], [x + dx, z + dz], 'square'),
+    id,
+    height: 3,
+  }
+}
 export const vergeTrunks: Trunk[] = [
   ...verges.flatMap(({ way, birch }, i) => (birch ? [trunk(way + '-birch-' + i, birch.at)] : [])),
-  ...kerbPosts.map(({ way, kind, at }, i) => trunk(way + '-' + kind + '-' + i, at)),
+  ...kerbPosts.map(({ way, kind, at, yaw }, i) => trunk(way + '-' + kind + '-' + i, at, yaw)),
 ]

@@ -465,6 +465,15 @@ test('The rail closes the bank and both Riverside pavements stay clear', () => {
     }
   }
   const road = region.roads.find((r) => r.id === 'w3875326')!
+  // At segment 10 the controller caught the corner of the lamp guard
+  // at 4 m/s despite passing a static check on the exact centre line.
+  // Leave a further 3 cm towards the kerb for the approach to the bend.
+  const lamps = kerbPosts.filter((p) => p.way === road.id && p.side === 1)
+  assert.equal(lamps.length, 6)
+  for (const { at: [x, z], yaw } of lamps) {
+    const gap = footWidth(road) / 2 - 0.205 - 0.03
+    assert.ok(streetClear(x + gap * Math.sin(yaw), z + gap * Math.cos(yaw), radius + clearance))
+  }
   for (let i = 0; i + 1 < road.points.length; i++) {
     const { point, half, d } = roadSection(road, i)
     const middle = half + footWidth(road) / 2
