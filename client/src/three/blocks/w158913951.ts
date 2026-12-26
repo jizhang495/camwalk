@@ -710,7 +710,7 @@ function gardenSide(k: Kit, foot: number) {
       pierced(k, -r, -l, 5, 11.75, penroseBrick, bays.map(gap))
       for (const bay of bays) stoneWindow(k, bay)
       course(k, -r, -l, 8.75)
-      block(k, -r + 0.01, -l - 0.01, 0, 0.12, 11.62, 11.78, steel)
+      block(k, -r + 0.01, -l - 0.01, 0.01, 0.12, 11.62, 11.78, steel)
     }
   })
   // Reading rooms built out along the garden.

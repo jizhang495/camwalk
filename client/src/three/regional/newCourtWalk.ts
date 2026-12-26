@@ -129,7 +129,7 @@ function* southWall(k: Kit, side: -1 | 1) {
         ],
         dressed
       )
-      pinnacle(k, x, 0.16, { foot: 4.5, neck: 7.12, top: 8.65, half: 0.16 })
+      pinnacle(k, x, 0.17, { foot: 4.5, neck: 7.12, top: 8.65, half: 0.16 })
     }
   })
   // Corbels of the vault along the wall.

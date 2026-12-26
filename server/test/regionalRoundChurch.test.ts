@@ -5,7 +5,7 @@ import { region } from '../../client/src/geo/region'
 import church from '../../client/src/three/blocks/w92878394'
 import { Kit } from '../../client/src/three/kit'
 import yard from '../../client/src/three/regional/places/roundChurchyard'
-import plan, { centre } from '../../client/src/three/regional/places/plans/roundChurchyard'
+import plan, { centre, church as inChurch } from '../../client/src/three/regional/places/plans/roundChurchyard'
 import { length, streetClear } from '../../client/src/three/streetPlan'
 
 const site = region.buildings.find((b) => b.id === church.id)!
@@ -72,6 +72,14 @@ test('The churchyard wall leaves the gate, both mapped paths and the west door o
   }
   // From the pavement of Bridge Street through the gate to the west door
   walkable([x, z], [88.6, -489.8], 0.5)
+  // The pilasters of the door and the south-west buttress stand out from the mapped walls.
+  for (const [u, v] of [
+    [-7.75, -1.8],
+    [-7.75, 1.8],
+    [3.8, 9.65],
+  ])
+    assert.equal(streetClear(...inChurch(u, v), 0.1), false, [u, v].join(' '))
+  assert.ok(streetClear(...inChurch(-8.1, 0), 0.4))
   for (const [tx, tz] of plan.trees) assert.ok(Math.hypot(tx - centre[0], tz - centre[1]) > 9)
 })
 

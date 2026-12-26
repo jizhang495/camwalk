@@ -241,7 +241,8 @@ export function bay(k: Kit, o: Opening, floor: number) {
   const l = zones[0][1] + 0.03,
     n = 9,
     u = (zones[1][0] - l - 0.03) / n
-  k.box(l + (n * u) / 2, (low + top) / 2, -0.27, n * u, top - low, 0.1, green[2])
+  // It reaches back between the posts, so that nobody sees past its edge.
+  k.box(l + (n * u) / 2, (low + top) / 2, -0.3, n * u, top - low, 0.16, green[2])
   for (let i = 0; i < n; i++)
     k.box(l + (i + 0.5) * u, (low + top) / 2, -0.2, u - 0.035, top - low, 0.05, green[i % 2])
 
@@ -262,7 +263,7 @@ export function bay(k: Kit, o: Opening, floor: number) {
   for (let i = 0; i < 4; i++)
     wall(short[0] + 0.4 * i, short[0] + 0.4 * (i + 1), stones[(i * 2) % stones.length])
   // The ceiling starts behind the metal box, whose underside has the same height.
-  const front = -0.52
+  const front = -0.53
   quad(k, [0, under, front], [0, under, back], [w, under, back], [w, under, front], 'metal:#59646a')
   quad(k, [0, floor, 0.02], [w, floor, 0.02], [w, floor, back], [0, floor, back], 'york:#cbbda3')
   const x = 4.55,

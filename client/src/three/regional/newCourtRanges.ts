@@ -1043,7 +1043,8 @@ function* riverFront(k: Kit) {
   ]
   course(
     k,
-    plan.slice(1),
+    // Its first end stands just outside the wall of the first piece, whose back shows from the walk.
+    [[plan[1][0] + 0.01, plan[1][1]], ...plan.slice(2)],
     [
       [0.95, bank],
       [0.42, -0.55],

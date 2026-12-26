@@ -48,12 +48,15 @@ export const hedges: [name: string, line: Vec2[], depth: number, height: number]
 export const boards: Vec2[] = [west(3.45, 1.5), west(1.68, 1.5), north(3.45, 1.5)]
 export const headstone: Vec2 = church(2.2, 8.65)
 
-const square = (
-  name: string,
-  [x, z]: Vec2,
-  r: number,
-  height: number
-): NonNullable<PlacePlan['solids']>[number] => [
+type PlaceSolid = NonNullable<PlacePlan['solids']>[number]
+/** A block of the church, which the mapped outline leaves out: from and to, east along the axis and south. */
+const block = (name: string, [u, U]: Vec2, [v, V]: Vec2, height: number): PlaceSolid => [
+  name,
+  [church(u, v), church(U, v), church(U, V), church(u, V)],
+  height,
+]
+
+const square = (name: string, [x, z]: Vec2, r: number, height: number): PlaceSolid => [
   name,
   [
     [x - r, z - r],
@@ -82,5 +85,9 @@ export default {
     square('pier', pier, 0.35, 1.95),
     square('headstone', headstone, 0.25, 0.9),
     square('yew', [91.8, -506.6], 1.1, 1.8),
+    // South-west buttress of the chancel aisle, and the pilasters on both sides of the west door.
+    block('buttress', [3.46, 4.15], [9.3, 9.8], 5),
+    block('door-north', [-7.88, -7.3], [-2.03, -1.55], 2.4),
+    block('door-south', [-7.88, -7.3], [1.55, 2.03], 2.4),
   ],
 } satisfies PlacePlan
