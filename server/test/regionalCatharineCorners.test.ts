@@ -43,6 +43,12 @@ function measure(model: BuildingDetail) {
     level -= y
   }
   k.place = (_level, paint) => paint()
+  // A parked car stands at its height above the sea, not above the floor of the house. Count its faces alone.
+  k.absolute = (paint) => {
+    const before = { top, foot }
+    paint()
+    ;({ top, foot } = before)
+  }
   k.ground = () => 0
   k.box = (x, y, z, w, h, d, finish) => {
     assert.ok(
