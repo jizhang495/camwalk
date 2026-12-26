@@ -19,6 +19,7 @@ import {
   vestry,
   wing,
 } from '../regional/christChurchPlan'
+import { coat } from '../regional/homeFinish'
 import { along, pave } from '../regional/placeParts'
 import { chapelWindow, cutFace, reveal, skin, type Opening } from '../regional/stEdmundsChapelStone'
 import type { BuildingDetail } from './types'
@@ -36,16 +37,17 @@ import type { BuildingDetail } from './types'
 // Measured: walls, parapets and ridge in the Environment Agency survey of 11 December 2019.
 // Estimates: turret heights (from the proportions of the photographs), the lower halves of
 // the side windows, the room behind the glass, and the places of the headstones.
-const brick = 'brick:#a4502f',
-  upper = 'brick:#7d4636',
-  old = 'brick:#85402c',
+const brick = coat('brick:#a35a3e').tint,
+  upper = coat('brick:#7f5243').tint,
+  old = coat('brick:#86503f').tint,
+  fresh = coat('brick:#a85f43').tint,
   stone = 'portland:#e4d8bc',
   weathered = 'portland:#b3a88e',
   dome = 'portland:#9d977c',
   slate = 'slate:#7f868d',
-  zinc = 'metal:#7f888d',
+  zinc = 'metal:#a7afb3',
   frame = 'metal:#33383d',
-  white = '#ebe8df',
+  knapped = 'flint:#b9b3a8',
   foot = -0.5
 
 /** A brick wall from a to b, seen from outdoors, with windows cut into it. */
@@ -224,7 +226,6 @@ function gables(k: Kit) {
       louvre(k, g, 14.05)
       crowned(k, line, 13)
       cross(k, g, 16.2, -0.2)
-      // Darker brick above the string course, as in the photographs.
     },
   })
   for (const s of [-1, 1])
@@ -331,6 +332,9 @@ function sides(k: Kit) {
         k.rod(start + 0.3, 7.6, 0.1, start + 0.3, 13, 0.1, 0.05, 'metal:#2f3133', 6)
       },
     })
+    // The nave runs on past both ends of the aisle.
+    for (const [a, b] of [[nave.north, from], [to, nave.south]]) // prettier-ignore
+      wall(k, [s * nave.u, s > 0 ? b : a], [s * nave.u, s > 0 ? a : b], 7.42)
     // Lead-flashed slates of the aisle, behind the parapet.
     const a = u - 0.35
     slope(k, [[s * a, 7.75, from], [s * a, 7.75, to], [s * nave.u, 9.45, to], [s * nave.u, 9.45, from]], slate) // prettier-ignore
@@ -409,7 +413,7 @@ function entrance(k: Kit) {
   for (const s of [-1, 1]) {
     const run = (a: Vec2, b: Vec2, paint: (w: number) => void) => {
       const [p, q] = [a, b].map(([u, v]): Vec2 => [s * u, v])
-      wall(k, ...((s > 0 ? [p, q] : [q, p]) as [Vec2, Vec2]), top, { finish: 'brick:#a95636', paint })
+      wall(k, ...((s > 0 ? [p, q] : [q, p]) as [Vec2, Vec2]), top, { finish: fresh, paint })
     }
     run([corner, front], [inner, front], (w) => room(w, w / 2, [s > 0 ? 'l' : 'r']))
     run([outer, back], [corner, front], (w) => room(w, w / 2, [s > 0 ? 'r' : 'l']))
@@ -450,9 +454,9 @@ function entrance(k: Kit) {
         k.rod(m + s * 0.17, 0.5, 0.12, m + s * 0.17, 2.4, 0.12, 0.022, 'metal:#c9cbca', 8)
         for (const y of [0.7, 2.2]) k.rod(m + s * 0.17, y, 0.02, m + s * 0.17, y, 0.12, 0.014, 'metal:#c9cbca', 6)
       }
-      const hand = 'Segoe Script, Brush Script MT, cursive'
+      const hand = 'Brush Script MT, Segoe Script, Comic Neue, cursive'
       k.box(m, 3.42, -0.005, 2, 0.86, 0.03, '#4b5252')
-      k.sign(m, 3.56, 0.018, 1.75, 0.46, 'Christ Church', '#4b5252', '#f1f2e8', 0, { font: hand, height: 0.72, border: false }) // prettier-ignore
+      k.sign(m, 3.56, 0.018, 1.75, 0.46, 'Christ Church', '#4b5252', '#f1f2e8', 0, { font: hand, weight: 500, height: 0.72, border: false }) // prettier-ignore
       k.sign(m, 3.17, 0.018, 1.45, 0.2, 'CAMBRIDGE', '#4b5252', '#f1f2e8', 0, { font: 'Arial, sans-serif', height: 0.75, tracking: 0.22, border: false }) // prettier-ignore
     })
   pane([glass.half, glass.front], [-glass.half, glass.front], [2.38, 4.42], true)
@@ -469,8 +473,8 @@ function entrance(k: Kit) {
     for (let i = 1; i < 6; i++) {
       const [[p, a], [q, b]] = [levels[j - 1], levels[j]]
       const at = (r: Vec2[], n: number, y: number) => [r[n][0], y, r[n][1]] as [number, number, number]
-      k.tri(at(p, i, a), at(p, i - 1, a), at(q, i - 1, b), j > 1 ? 'metal:#a3abae' : zinc)
-      k.tri(at(p, i, a), at(q, i - 1, b), at(q, i, b), j > 1 ? 'metal:#a3abae' : zinc)
+      k.tri(at(p, i, a), at(p, i - 1, a), at(q, i - 1, b), j > 1 ? 'metal:#c3cacd' : zinc)
+      k.tri(at(p, i, a), at(q, i - 1, b), at(q, i, b), j > 1 ? 'metal:#c3cacd' : zinc)
     }
   for (let i = 2; i < 6; i++) {
     const at = (r: Vec2[], n: number, y: number) => [r[n][0], y, r[n][1]] as [number, number, number]
@@ -478,7 +482,7 @@ function entrance(k: Kit) {
     k.tri(at(lowerEdge, 0, y0), at(lowerEdge, i - 1, y0), at(lowerEdge, i, y0), '#d9d6cc')
   }
   k.box(0, y1 - 0.02, -0.2, 12, 0.06, 1.7, zinc)
-  for (let i = -5; i <= 5; i++) k.box(i * 0.8, y1 + 0.02, -2.9, 0.04, 0.05, 5.6, 'metal:#a3abae')
+  for (let i = -5; i <= 5; i++) k.box(i * 0.8, y1 + 0.02, -2.9, 0.04, 0.05, 5.6, 'metal:#c3cacd')
   for (const s of [-1, 1]) k.box(s * 5.3, (top + y1) / 2, -0.3, 1.3, y1 - top, 1.4, zinc)
 }
 
@@ -487,15 +491,27 @@ function churchyard(k: Kit) {
   const strip = flintWalls[1]
   pave(k, [[1106.5, -456], [1109.9, -402.1], [strip[2][0], -402.4], strip[1], strip[0]], 0.016, 'grass:#78a556') // prettier-ignore
   const court: Vec2[] = [[-9.6, -11.75], [10.4, -11.75], [10, -3.4], [9.4, -1.8], [8, -3.4], [4.9, -3.4], [3.4, -4.9], [-3.4, -4.9], [-4.9, -3.4], [-8, -3.4], [-9.4, -1.8]] // prettier-ignore
-  pave(k, court.map(([u, v]) => churchPoint(u, v)), 0.03, 'flags:#cfc3ab') // prettier-ignore
+  pave(k, court.map(([u, v]) => churchPoint(u, v)), 0.03, 'pavement:#dccdb0') // prettier-ignore
+  // The public pavement runs up to the railings. The map leaves grass there.
+  const kerbside: Vec2[] = [[-21.6, -11.75], [-21.6, -15.4], [9, -17.2], [23, -18], [23, -11.75]] // prettier-ignore
+  pave(k, kerbside.map(([u, v]) => churchPoint(u, v)), 0.02, 'pavement:#c4bfb4') // prettier-ignore
   terrain(k, () => {
     k.box(...grid(0.4, -11.7), 20, 0.02, 0.16, 'metal:#5d6061', 0, turn)
   })
-  for (const line of flintWalls)
-    along(k, line, 3, (size) => {
+  for (const [j, line] of flintWalls.entries())
+    along(k, line, 3, (size, i) => {
       const { high, deep } = flint
-      k.box(0, 0.1, 0, size + 0.01, 0.8, deep + 0.05, old)
-      k.box(0, 0.94, 0, size + 0.01, 0.9, deep, 'flint:#c3bcae')
+      k.box(0, -0.02, 0, size + 0.01, 0.6, deep + 0.05, old)
+      k.box(0, 0.85, 0, size + 0.01, 1.2, deep - 0.04, old)
+      // The scan of the flints at a third of its size, so that each is a few inches wide.
+      for (const s of [-1, 1])
+        k.at(0, 0, (s * deep) / 2, s > 0 ? 0 : Math.PI, () => {
+          const l = -size / 2,
+            [y0, y1] = [0.27, 1.4]
+          const uv = (x: number, y: number): Vec2 => [(x + (i + j) * 1.7) * 3, y * 3]
+          k.tri([l, y0, 0], [-l, y0, 0], [-l, y1, 0], knapped, [uv(l, y0), uv(-l, y0), uv(-l, y1)])
+          k.tri([l, y0, 0], [-l, y1, 0], [l, y1, 0], knapped, [uv(l, y0), uv(-l, y1), uv(l, y1)])
+        })
       k.box(0, 1.46, 0, size + 0.01, 0.16, deep + 0.08, old)
       k.box(0, high - 0.17, 0, size + 0.01, 0.28, deep + 0.02, old)
       k.box(0, high, 0, size + 0.01, 0.1, deep + 0.16, weathered)

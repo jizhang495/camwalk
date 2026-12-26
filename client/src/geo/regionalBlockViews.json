@@ -450,6 +450,7 @@
   {"id":"w137027741","name":"49 New Square","pos":[691.6,-331.8],"view":[689.8,-344.3],"pitch":0.2272,"aliases":[],"connected":true},
   {"id":"w137040675","name":"Gonville & Caius · West Road Lodge","pos":[-490.8,131.13],"view":[-500.3,142.02],"pitch":0.12,"aliases":["Gonville & Caius","West Road Lodge"],"connected":true},
   {"id":"w137144590","name":"Tea House","pos":[1118.5,-375.5],"view":[1130.9,-381.4],"pitch":0.0958,"aliases":["Tea House restaurant","11 Napier Street"],"connected":true},
+  {"id":"w137145303","name":"Christ Church","pos":[1087.9,-459.6],"view":[1085.1,-447.3],"pitch":0.3299,"aliases":["Christ Church of St Andrew The Less"],"connected":true},
   {"id":"w137148787","name":"Gonville Hotel","pos":[743,447.5],"view":[760,452],"pitch":0.159,"aliases":["The Gonville Hotel"],"connected":true},
   {"id":"w137151155","name":"Grain & Hop Store","pos":[638.6,360],"view":[630,368.4],"pitch":0.1906,"aliases":[],"connected":true},
   {"id":"w137151170","name":"The Prince Regent","pos":[634.4,456.5],"view":[641.2,449.8],"pitch":0.1374,"aliases":[],"connected":true},
