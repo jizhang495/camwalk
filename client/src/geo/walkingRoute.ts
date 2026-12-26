@@ -931,6 +931,14 @@ const gardenWalks = new Set([
   'w860363288',
   // The lane beside the Fitzwilliam boathouse, 1.4 m wide between two buildings.
   'w289757389',
+  // The path from Bridge Street past the Round Church to the garden of the Cambridge Union.
+  'w1087907234',
+  // The paths between the terraces of Thoday Street and Ross Street.
+  'w151748339',
+  'w152277741',
+  'w220401881',
+  // The lane between the gardens on both sides of Suez Road.
+  'w653215684',
 ])
 function grid() {
   const graph = navigationGrid()
@@ -992,7 +1000,7 @@ function grid() {
     false,
     'fitted'
   )
-  // These lines keep to the middle of gaps of about 1.3 m between mapped
+  // These lines keep to the middle of gaps of 1.3 to 1.5 m between mapped
   // buildings: w1263787527 beside Young's Court, and w147495445 from
   // St Andrew's Street to Downing Place.
   for (const line of [
@@ -1012,6 +1020,14 @@ function grid() {
       [415.4, 140.2],
       [413.3, 143.5],
       [410.4, 145.6],
+    ],
+    // The end of w152277741 at Ross Street, where the mapped line runs close to the south wall.
+    [
+      [2115.5, 450.3],
+      [2117.4, 450.97],
+      [2120.2, 452.05],
+      [2123.5, 453.3],
+      [2125.8, 454.7],
     ],
   ] satisfies Vec2[][])
     stroke(line, 1, false, 'fitted')

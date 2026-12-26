@@ -90,7 +90,7 @@ export const lines: [side: -1 | 1, from: number, to: number][] = [
 /** The cars stand partly on the pavement, as the marks allow: metres over the kerb. */
 export const onto = { west: 0.45, east: 0.32 }
 // Which bays are taken and the paint of the cars are illustrative. No car stands across a
-// front door, so that every home can be reached from the street.
+// front door, so that every home can be reached from the street, nor before the path at 207 m.
 export const cars = (
   [
     [1, 331.7, 4],
@@ -114,7 +114,6 @@ export const cars = (
     [-1, 256.1, 4],
     [-1, 246.4, 5],
     [-1, 226.8, 2],
-    [-1, 207.3, 6],
     [-1, 198.3, 3],
     [-1, 180.8, 1],
     [-1, 171.4, 4],

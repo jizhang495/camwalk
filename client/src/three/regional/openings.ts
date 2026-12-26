@@ -85,6 +85,20 @@ for (const [id, ring] of belvoirRings) openRings.set(id, ring)
 for (const [id, ring] of beaulandsRings) openRings.set(id, ring)
 // The doors of some villas on De Freville Avenue stand back between their bays.
 for (const [id, ring] of defrevilleRings) openRings.set(id, ring)
+// 128 Thoday Street and 151 Ross Street end beside the paths w151748339 and w220401881, for which
+// the map leaves only 0.95 m. Their end walls stand 0.2 m further back, as in the street files.
+for (const [id, a, b] of [
+  ['w430813384', [2079.1, 417.9], [2086.3, 420.8]],
+  ['w129701624', [2147.9, 377.3], [2138.9, 374.2]],
+] satisfies [string, Vec2, Vec2][]) {
+  const d = Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.2
+  openRings.set(
+    id,
+    points(id).map(([x, z]) =>
+      [a, b].some((p) => p[0] === x && p[1] === z) ? [x - (b[1] - a[1]) / d, z + (b[0] - a[0]) / d] : [x, z]
+    )
+  )
+}
 // The street fronts of two Emmanuel College buildings stand behind railings.
 openRings.set('w161131065', railedRing(points('w161131065'), hostel, hostelWidth))
 openRings.set('w161131061', railedRing(points('w161131061'), house, houseWidth))

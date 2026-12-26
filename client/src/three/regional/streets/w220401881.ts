@@ -217,7 +217,7 @@ export default {
       cogged: 'eaves',
       outrigger: { two: 3, one: 1.8, wide: 3.1, roof: 'shed', eaves: 4.9, ridge: 6.15 },
       homes: [
-        ['w430813384', 'R', { ...three, paint: '#33475f', stretch: [0.48, 0], stack: 'none' }],
+        ['w430813384', 'R', { ...three, paint: '#33475f', stretch: [-0.2, 0], stack: 'none' }],
         ['w430813377', 'L', { edge: 2, ...three, wall: dark, paint: '#7a2f2b' }],
         ['w430813371', 'R', { edge: 2, wall: clean, paint: '#1f2f45' }],
         ['w430813366', 'L', { edge: 2, paint: '#e2e1db' }],
@@ -344,7 +344,6 @@ export default {
             lintel: yellow,
             arch: 'gauged',
             paint: '#232528',
-            stretch: [0, 0.48],
           },
         ],
       ],
