@@ -102,6 +102,21 @@ const towardsWall: Reach = ([x, z]) => {
   return { gap: d - 0.1, to: [(foot[0] - x) / d, (foot[1] - z) / d] }
 }
 
+// Only the buildings beside the two streets can stand behind their pavements.
+let beside: typeof region.buildings | undefined
+function houses() {
+  const line = [...lane.points, ...park.points],
+    [xs, zs] = [0, 1].map((axis) => line.map((p) => p[axis]))
+  const [west, east, north, south] = [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)]
+  return region.buildings.filter(
+    ({ points }) =>
+      points.some(([x]) => x > west - 40) &&
+      points.some(([x]) => x < east + 40) &&
+      points.some(([, z]) => z > north - 40) &&
+      points.some(([, z]) => z < south + 40)
+  )
+}
+
 /** The same towards the houses, square to one length of the street and no further than a pace. */
 function towardsHouses(way: typeof lane, index: number, side: 1 | -1): Reach {
   const [a, b] = [way.points[index], way.points[index + 1]],
@@ -111,8 +126,8 @@ function towardsHouses(way: typeof lane, index: number, side: 1 | -1): Reach {
     let gap = 0
     // The garden wall further up Park Street has flags of its own.
     if (way === park && z < eastWall.house[1] + 0.2) return { gap, to }
-    while (gap < fall && !region.buildings.some((f) => occupies(x + to[0] * gap, z + to[1] * gap, f)))
-      gap += 0.05
+    beside ??= houses()
+    while (gap < fall && !beside.some((f) => occupies(x + to[0] * gap, z + to[1] * gap, f))) gap += 0.05
     return { gap: gap < 0.1 ? 0 : gap, to }
   }
 }

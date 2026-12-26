@@ -1,6 +1,13 @@
 import type { BuildingRecord } from './records'
 
+// A search reads the names of thousands of buildings, the same ones for every query.
+const plain = new Map<string, string>()
 export function normalize(text: string) {
+  let key = plain.get(text)
+  if (key === undefined) plain.set(text, (key = simplify(text)))
+  return key
+}
+function simplify(text: string) {
   return text
     .normalize('NFD')
     .toLowerCase()

@@ -110,9 +110,11 @@ export function planStairFlats(site: Feature): StairPlan {
   const outline = points.map((p) => toLocal(frame, p))
   if (area(outline) < 0) throw new Error('Outline runs the other way: ' + site.id)
   const [l, r] = row.link
-  const near = region.buildings.filter(
-    ({ id, points: [p] }) => id !== site.id && Math.hypot(p[0] - a[0], p[1] - a[1]) < 60
-  )
+  const near = region.buildings.filter(({ id, points }) => {
+    const p = points[0]
+    // Most buildings are much further away, which one look tells.
+    return Math.abs(p[0] - a[0]) < 60 && id !== site.id && Math.hypot(p[0] - a[0], p[1] - a[1]) < 60
+  })
   // Just outside the wall, at a quarter, a half and three quarters.
   const taken = (p: Vec2, q: Vec2) => {
     const out = 0.35 / Math.hypot(q[0] - p[0], q[1] - p[1])

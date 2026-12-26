@@ -410,16 +410,19 @@ function against(p: Vec2, q: Vec2, a: Vec2, b: Vec2, reach: number) {
     v = (q[1] - p[1]) / d
   const e = Math.hypot(b[0] - a[0], b[1] - a[1])
   if (d < 0.05 || e < 0.05 || Math.abs((u * (b[0] - a[0]) + v * (b[1] - a[1])) / e) < 0.985) return
-  const along = (r: Vec2) => (r[0] - p[0]) * u + (r[1] - p[1]) * v
-  const off = (r: Vec2) => (r[0] - p[0]) * v - (r[1] - p[1]) * u
-  const from = Math.max(0, Math.min(along(a), along(b))),
-    to = Math.min(d, Math.max(along(a), along(b)))
+  // Thousands of pairs come past here and few of them meet, so nothing is set up in advance.
+  const along0 = (a[0] - p[0]) * u + (a[1] - p[1]) * v,
+    along1 = (b[0] - p[0]) * u + (b[1] - p[1]) * v
+  const from = Math.max(0, Math.min(along0, along1)),
+    to = Math.min(d, Math.max(along0, along1))
   if (to - from < 0.2) return
-  const gapAt = (t: number) => off(a) + ((t - along(a)) / (along(b) - along(a))) * (off(b) - off(a))
-  if (Math.abs(gapAt((from + to) / 2)) >= reach) return
+  const off0 = (a[0] - p[0]) * v - (a[1] - p[1]) * u,
+    off1 = (b[0] - p[0]) * v - (b[1] - p[1]) * u
+  const gapAt = [(from + to) / 2, 0, d].map((t) => off0 + ((t - along0) / (along1 - along0)) * (off1 - off0))
+  if (Math.abs(gapAt[0]) >= reach) return
   // Past the end of the neighbour the wall stands free. The line runs on there, but never into the wall.
-  const beyond = (t: number) => Math.max(0, Math.min(reach, gapAt(t)))
-  const seam: Vec2 = [from < 0.35 ? gapAt(0) : beyond(0), to > d - 0.35 ? gapAt(d) : beyond(d)]
+  const [first, last] = [gapAt[1], gapAt[2]].map((gap) => Math.max(0, Math.min(reach, gap)))
+  const seam: Vec2 = [from < 0.35 ? gapAt[1] : first, to > d - 0.35 ? gapAt[2] : last]
   return { from, to, seam }
 }
 

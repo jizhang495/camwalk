@@ -632,15 +632,12 @@ export class Kit {
     const flat = !coords && projectsOnGround(a, b, c)
     if (this.level === true) {
       if (shade) throw new Error('Terrain clipping requires a uniform triangle tint')
-      const project = (p: Vec, i: number) => {
-        const v = this.point.fromArray(p).applyMatrix4(this.base)
+      const [p, q, r] = [a, b, c].map((corner, i) => {
+        const v = this.point.fromArray(corner).applyMatrix4(this.base)
         const q: GroundPoint = [v.x, v.y, v.z]
-        if (!flat) q.uv = coords ? coords[i] : [p[0], p[1]]
+        if (!flat) q.uv = coords ? coords[i] : [corner[0], corner[1]]
         return q
-      }
-      const p = project(a, 0),
-        q = project(b, 1),
-        r = project(c, 2)
+      })
       // The shelter atlas needs the original kerb line. Clipping would
       // break it into many short lines at unrelated survey boundaries.
       if ((finish === 'grate' || finish === 'stone' || finish === 'metal') && p[1] >= -0.1 && p[1] <= 0.13) {

@@ -225,12 +225,16 @@ export function facadeRing(points: Vec2[], tolerance = 0.06, lower?: Vec2[]) {
   return line.length < 3 ? points : line
 }
 
+/** Whether the box round an edge comes this close, which is quicker to tell than the distance. */
+const beside = (x: number, z: number, a: Vec2, b: Vec2, r: number) =>
+  (a[0] < b[0] ? x > a[0] - r && x < b[0] + r : x > b[0] - r && x < a[0] + r) &&
+  (a[1] < b[1] ? z > a[1] - r && z < b[1] + r : z > b[1] - r && z < a[1] + r)
 function inside(x: number, z: number, loop: Vec2[], r: number) {
   let result = false
   for (let i = 0, j = loop.length - 1; i < loop.length; j = i++) {
     const a = loop[i],
       b = loop[j]
-    if (r > 0 && nearest(x, z, a, b) < r * r) return true
+    if (r > 0 && beside(x, z, a, b, r + 1e-6) && nearest(x, z, a, b) < r * r) return true
     if (a[1] > z !== b[1] > z && x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0]) result = !result
   }
   return result
@@ -449,9 +453,12 @@ export function crossesWall(from: Vec2, to: Vec2) {
   const a = thinWalls(...from),
     b = thinWalls((from[0] + to[0]) / 2, (from[1] + to[1]) / 2),
     c = thinWalls(...to)
-  const cut = (f: Feature) => cutsRing(from, to, f.points) && !inside(...from, f.points, 0)
-  return !!(a?.some(cut) || (b !== a && b?.some(cut)) || (c !== a && c !== b && c?.some(cut)))
+  return (
+    cutsAny(from, to, a) || (b !== a && cutsAny(from, to, b)) || (c !== a && c !== b && cutsAny(from, to, c))
+  )
 }
+const cutsAny = (from: Vec2, to: Vec2, walls: readonly Feature[] = []) =>
+  walls.some((f) => cutsRing(from, to, f.points) && !inside(...from, f.points, 0))
 function cutsRing([x, z]: Vec2, [u, v]: Vec2, ring: Vec2[]) {
   const dx = u - x,
     dz = v - z
@@ -493,7 +500,9 @@ export function regionalCrossing(x: number, z: number, margin: number, accept?: 
       f.points.some((v, i) => i > 0 && nearest(x, z, v, f.points[i - 1]) < (roadWidth(f) * 0.5 + margin) ** 2)
   )
 }
-const lowWalls = city.walls.filter((w) => ['w95406723', 'w95406726', 'w147488083', 'w158932507'].includes(w.id))
+const lowWalls = city.walls
+  .filter((w) => ['w95406723', 'w95406726', 'w147488083', 'w158932507'].includes(w.id))
+  .map(({ points }) => ({ points, box: boxOf([points]) }))
 // The enclosed Bridge of Sighs joins two private college buildings.
 // Its centre must not become an isolated public route or landing.
 export const privateGallery = 'w172186487'
@@ -505,13 +514,39 @@ const crossing = (x: number, z: number) =>
   bridges.some((b) =>
     b.points.some((v, i) => i > 0 && nearest(x, z, v, b.points[i - 1]) < (roadWidth(b) * 0.5 + 0.35) ** 2)
   )
+type Box = [west: number, east: number, north: number, south: number]
+function boxOf(rings: Vec2[][]): Box {
+  const box: Box = [Infinity, -Infinity, Infinity, -Infinity]
+  for (const ring of rings)
+    for (const [x, z] of ring) {
+      if (x < box[0]) box[0] = x
+      if (x > box[1]) box[1] = x
+      if (z < box[2]) box[2] = z
+      if (z > box[3]) box[3] = z
+    }
+  return box
+}
+const reaches = ([west, east, north, south]: Box, x: number, z: number, r: number) =>
+  x > west - r - 1e-6 && x < east + r + 1e-6 && z > north - r - 1e-6 && z < south + r + 1e-6
+// Most footprints in the cell of a place lie further away from it. A box round everything that
+// `occupies` looks at in one of them tells so at once.
+const boxes = new Map<Feature, Box>()
+function covers(f: Feature, x: number, z: number, r: number) {
+  let box = boxes.get(f)
+  if (!box) {
+    const walk = walks[f.id]
+    const open = walk ? { solid: [walk.lower] } : openGround.get(f)
+    boxes.set(f, (box = boxOf(open?.solid ?? [collisionRing(f), ...(stationPiers.get(f) ?? [])])))
+  }
+  return reaches(box, x, z, r) && occupies(x, z, f, r)
+}
 export function onWater(x: number, z: number, r: number) {
-  return water(x, z)?.some((b) => occupies(x, z, b, r)) ?? false
+  return water(x, z)?.some((b) => covers(b, x, z, r)) ?? false
 }
 export function streetClear(x: number, z: number, r = 0.33, camera = false, feet?: number) {
   if (!withinCity(x, z, r)) return false
   if (!pembrokeClear(x, z, r)) return false
-  if (solid(x, z)?.some((b) => occupies(x, z, b, r))) return false
+  if (solid(x, z)?.some((b) => covers(b, x, z, r))) return false
   if (camera) return true
   if (furniture(x, z)?.some((f) => inside(x, z, f.points, r) && onLevel(f, x, z, feet))) return false
   if (x > -233 && x < -209 && z > -230 && z < -208)
@@ -523,7 +558,11 @@ export function streetClear(x: number, z: number, r = 0.33, camera = false, feet
         if (nearest(x, z, line[i - 1], line[i]) < (r + 0.85) ** 2) return false
   }
   if (
-    lowWalls.some((w) => w.points.some((a, i) => i > 0 && nearest(x, z, a, w.points[i - 1]) < (r + 0.14) ** 2))
+    lowWalls.some(
+      ({ points, box }) =>
+        reaches(box, x, z, r + 0.14) &&
+        points.some((a, i) => i > 0 && nearest(x, z, a, points[i - 1]) < (r + 0.14) ** 2)
+    )
   )
     return false
   if (
