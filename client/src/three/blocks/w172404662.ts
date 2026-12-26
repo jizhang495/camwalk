@@ -51,13 +51,13 @@ const model: BuildingDetail = {
       const holes = [
         humped(k, 2.45, 0.86, 0.86, 2.36, 1),
         humped(k, 2.45, 0.86, 3.6, 5.2, 1),
-        door(k, 4.45, grade(4.45), '#244a40', 'hump', { w: 0.9, high: 2.44, flush: true }),
+        door(k, 4.45, grade(4.45), '#1f4037', 'hump', { w: 0.9, high: 2.44, flush: true }),
         ...[6.85, 11.45, 14.75].flatMap((x) => [
           humped(k, x, 1.5, 0.86, 2.36, 2),
           humped(k, x, 1.5, 3.6, 5.2, 2),
         ]),
         ...[9.15, 17.35].flatMap((x) => [
-          door(k, x, grade(x), '#244a40', 'hump', { w: 0.9, high: 2.44, flush: true }),
+          door(k, x, grade(x), '#1f4037', 'hump', { w: 0.9, high: 2.44, flush: true }),
           humped(k, x, 0.72, 3.6, 5.2, 1),
         ]),
       ]

@@ -95,8 +95,8 @@ const model: BuildingDetail = {
     const [l, r] = [row.map(row.length - cut, 0), side.map(cut, 0)]
     onFace(k, site, richmondLevel, l, r, (w, base, grade) =>
       k.at(w / 2, 0, 0, 0, () => {
-        splay(k, w, base, bare, 'stone:#c2aa88', { colour: '#1c2b26', floor: grade(w / 2) })
-        turret(k, { moulding: 'stone:#ad9c86', relief: 'stone:#978772' })
+        splay(k, w, base, bare, 'stone:#b9ad9a', { colour: '#1c2b26', floor: grade(w / 2) })
+        turret(k, { moulding: 'stone:#a89e90', relief: 'stone:#948a7b' })
       })
     )
     gable(
