@@ -56,6 +56,29 @@ export const aprons: Vec2[][] = [
     [1350.5, -290],
     [1345.5, -293.5],
   ],
+  // From there to the pavements at the corner of New Street and Young Street.
+  [
+    [1338.8, -287.3],
+    [1343.6, -285.9],
+    [1341.7, -287.3],
+  ],
+  [
+    [1338.8, -287.3],
+    [1341.7, -287.3],
+    [1341.7, -293.3],
+    [1341.2, -293.3],
+  ],
+  [
+    [1341.1, -293.1],
+    [1343.1, -293.1],
+    [1343.4, -297.6],
+  ],
+  [
+    [1347.8, -284.1],
+    [1351, -283.9],
+    [1351, -282.9],
+    [1350.1, -283.2],
+  ],
   // The corner of New Street and Sturton Street.
   [
     [1452.6, -358.5],
@@ -144,7 +167,7 @@ const square = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
   [x - r, z - r],
 ]
 export default {
-  bounds: [1340, -364, 1462, -282],
+  bounds: [1338, -365, 1462, -282],
   trees: trees.map(([[x, z], high, crown]): [number, number, number, number] => [x, z, high, crown]),
   walls: [
     ['seat', seat, 0.42, seatHigh],

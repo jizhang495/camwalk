@@ -61,6 +61,14 @@ export const signals = [junction(2.5, -4.55), junction(2.5, 4.55)].map(({ at, al
   at,
   yaw: Math.atan2(-u, -v),
 }))
+/** The end of Caroline Place, which the map leaves short of the pavement. */
+export const mouth: Vec2[] = [
+  [1125.2, -106.3],
+  [1121.2, -107.65],
+  [1119.45, -105.25],
+  [1119, -104.55],
+  [1124.05, -102.85],
+]
 /** Telephones with a red cap, open to the side given. */
 export const phones: { at: Vec2; yaw: number }[] = [
   { at: [1158.8, -144.1], yaw: Math.atan2(-0.76, -0.65) },

@@ -19,6 +19,7 @@ import {
   lamps,
   lines,
   menu,
+  mouth,
   noEntry,
   noMotors,
   oaks,
@@ -164,6 +165,7 @@ function hoodedBin(k: Kit) {
 export default {
   *paint(k) {
     pave(k, apron, -0.012, 'pavement:#b3aea4')
+    pave(k, mouth, -0.022, 'asphalt:#c6c1b7')
     pave(k, fronts, 0.03, 'flags:#b5afa6')
     for (const at of oaks) stand(k, at, 0, () => oak(k))
     stand(k, noMotors.at, noMotors.yaw, () => roadSign(k, 2.65, 0.3, 2.3, '#efefea', () => motors(k)))
