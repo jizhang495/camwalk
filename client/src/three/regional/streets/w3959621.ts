@@ -2,7 +2,7 @@ import type { Wing } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // Seymour Street, both sides from Vinery Road to the bend, 110 and 112 at its south
-// end, 4 to 12 Janes Court and 16 to 24 Wycliffe Road. The almshouses have a model
+// end, 4 to 12 Janes Court and 15 to 25 Wycliffe Road. The almshouses have a model
 // of their own and 1A is listed with 70 and 72 Vinery Road.
 //
 // Measured: roofs and rear wings, from the Environment Agency 1 m height survey
@@ -14,8 +14,8 @@ import type { StreetStudy } from '../streetStudies'
 // Janes Court: https://www.geograph.org.uk/photo/4803294 (24 January 2016).
 // 23 and 24 Wycliffe Road: https://www.geograph.org.uk/photo/2774743 (17 January 2012).
 // Estimated: the fronts of 1B, 13 to 35, 28, 34, 44A, 110 and 112 Seymour Street, of
-// which no clear photograph was found, and 16 to 22 Wycliffe Road, which follow 23
-// and 24. Doors, gardens and colours not named above are estimates too.
+// which no clear photograph was found, and 15 to 22 Wycliffe Road, which follow 23
+// to 25. Doors, gardens and colours not named above are estimates too.
 
 // Old gault of the small houses, and what was added behind them.
 const oldGault = 'gault:#b3a67f'
@@ -41,6 +41,13 @@ export default {
     [0, 119, 1.9, 5],
     [0, 133.5, -1.9, 0],
     [0, 141, 1.9, 2],
+    // Beside the limes and across from them, as in the photographs of 2017 and October 2024.
+    [10, 78, 1.9, 4],
+    [10, 84.5, 1.9, 0],
+    [10, 33, -1.9, 4],
+    [11, 8, 1.9, 1],
+    [11, 14, 1.9, 3],
+    [11, 26, -1.9, 2],
   ],
   homes: [
     // North side.
@@ -261,7 +268,7 @@ export default {
       wall: 'brick:#997e6c',
       cover: 'concrete:#5a4b42',
       garden: 'hedge',
-      homes: [['w133619945', 'RL']],
+      homes: [['w133619945', 'RL', { stepColour: '#8e4a38' }]],
     },
     // South side. The outline of 8 is still that of the shop which stood here
     // until 2018. The survey shows the new pair 2 m wider to the east and 4.7 m
@@ -466,6 +473,7 @@ export default {
           'w133625084',
           'R',
           {
+            stepColour: '#8e4a38',
             edge: 1,
             eaves: 4.5,
             ridge: 6.4,
@@ -519,6 +527,7 @@ export default {
           'w133625080',
           'R',
           {
+            stepColour: '#8e4a38',
             edge: 1,
             ridges: 'across',
             roof: 'gable',
@@ -567,10 +576,9 @@ export default {
             frame: '#f2f1ec',
             porch: 'none',
             doorStyle: 'none',
-            garden: 'wall',
-            flank: 'fence',
-            gardenWall: 'brick:#80695e',
-            drive: 'side',
+            // places/plans/seymourTable.ts has the wall with its pierced blocks and the gate.
+            garden: 'none',
+            drive: 'none',
             lower: [
               [0.27, 1.7, 2],
               [0.72, 1.3, 2],
@@ -597,6 +605,7 @@ export default {
           'w133625078',
           'L',
           {
+            stepColour: '#8e4a38',
             edge: 1,
             ridges: 'across',
             eaves: 4.6,
@@ -621,6 +630,7 @@ export default {
           'w133620894',
           'C',
           {
+            stepColour: '#8e4a38',
             edge: 1,
             ridges: 'across',
             eaves: 2.7,
@@ -635,6 +645,7 @@ export default {
           'w133620907',
           'L',
           {
+            stepColour: '#8e4a38',
             edge: [1, 3],
             eaves: 3,
             ridge: 4.9,
@@ -671,8 +682,8 @@ export default {
         [0.34, 0.75, 1, 5, 2.15],
         [0.76, 1.15, 2, 5, 1.55],
       ],
-      // The real box hangs over a strip of shrubs. The court is mapped up to the walls
-      // here, so a foot of brick keeps walkers from under it.
+      // The real box hangs over a strip of shrubs. A foot of brick behind them keeps walkers
+      // from under it. places/plans/janesCourt.ts has the strip and the back gardens.
       add: [
         {
           at: [3.35, 5.75, -0.5, 0],
@@ -724,6 +735,8 @@ export default {
         [0.76, 1.6, 2],
       ],
       homes: [
+        // 15 and 25 close the rows of 16 and 23.
+        ['w132572873', 'L', { edge: 1, paint: '#36506b' }],
         ['w859866491', 'R', { edge: 1 }],
         ['w859866490', 'L', { edge: 1, paint: '#5a2f28' }],
         ['w859866492', 'L', { edge: 0 }],
@@ -747,6 +760,21 @@ export default {
           },
         ],
         ['w859866506', 'L', { edge: 3, depth: 8, ridge: 6.9 }],
+        // Wide windows on both floors beyond the black pipe.
+        [
+          'w132572871',
+          'R',
+          {
+            edge: 3,
+            depth: 8,
+            ridge: 6.9,
+            lower: [[0.33, 1.9, 2]],
+            upperWindows: [
+              [0.33, 1.9, 2],
+              [0.8, 0.8, 1],
+            ],
+          },
+        ],
       ],
     },
   ],
