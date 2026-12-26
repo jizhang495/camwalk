@@ -810,7 +810,7 @@ function shapedGable(f: Front) {
           [s, 0, 0],
           sooty
         )
-      k.box((l + r) / 2, 5.12, 0.035, r - l, 0.22, 0.07, 'stock:#c6b8ae')
+      k.box((l + r) / 2, 5.12, 0.03, r - l, 0.22, 0.08, 'stock:#c6b8ae')
     }
     chimney(k, {
       x: c,

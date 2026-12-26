@@ -35,6 +35,8 @@ export const flights = {
   front: { u: 7.1, v: 0, half: 0.64, sides: [0.88, 0.88], landing: 0.95, treads: 8, run: 0.25 },
   porch: { u: 14.95, v: 1.93, half: 0.64, sides: [0.64, 0.64], landing: 0.75, treads: 8, run: 0.27 },
 } satisfies Record<string, Flight>
+/** Middle of the iron rails inside the edge of the steps and of the landing. */
+export const railIn = 0.03
 export const reach = (f: Flight) => f.landing + f.treads * f.run
 
 /** Both flights as walking floors, listed in `placedFloors` in bridgeDecks.ts. */
@@ -74,7 +76,24 @@ export const link = { u: [-3.17, 0] as Vec2, v: [6.2, 9.68] as Vec2, low: 2.05, 
 
 const [west, east] = link.u,
   [near, far] = link.v
+/** The rails on both sides of each flight, in short pieces that follow the steps. */
+const railSolids = Object.entries(flights).flatMap(([name, f]) =>
+  [-1, 1].flatMap((s) => {
+    const at = (along: number, out: number) => onHouse(f.u + s * along, f.v - out)
+    const outer = f.sides[s < 0 ? 0 : 1] - railIn,
+      inner = f.half - railIn,
+      edge = f.landing - railIn
+    const id = `merton-${name}-rail${s}`
+    return [
+      ...solidLine(id + '-landing', [at(outer, 0.02), at(outer, edge)], 0.05, 0.9),
+      ...(outer > inner + 0.05 ? solidLine(id + '-turn', [at(outer, edge), at(inner, edge)], 0.05, 0.9) : []),
+      ...solidLine(id, [at(inner, edge), at(inner, reach(f) - 0.05)], 0.05, 0.9, 0.6),
+    ]
+  })
+)
+
 export const mertonSolids: Solid[] = [
+  ...railSolids,
   ...solidLine('merton-garden', gardenWall, wallTop.deep, wallTop.high),
   ...solidLine('merton-yard', yardWall, 0.3, yardTop),
   solidQuad(

@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { coat, dim, face, panel, sheet, type Coat, type Point } from './homeFinish'
 import { ring, type Hole } from './tenisonMasonry'
-import type { Flight } from './mertonPlan'
+import { railIn, type Flight } from './mertonPlan'
 
 // Joinery, arches and steps of Merton House and its outbuildings, drawn after the
 // photographs named in blocks/w158932436.ts. Every piece is placed in the frame of a
@@ -244,8 +244,8 @@ export function flight(k: Kit, f: Flight, top: number, foot: number, rail = 0.92
   const end = landing + treads * run - 0.05
   for (const [i, side] of [l, r].entries()) {
     const s = both[i],
-      u = side - s * 0.03,
-      inner = s * (half - 0.03)
+      u = side - s * railIn,
+      inner = s * (half - railIn)
     k.box(u, top + rail, landing / 2, 0.045, 0.02, landing - 0.02, iron)
     const n = Math.round(landing / 0.13)
     for (let j = 0; j <= n; j++) post(u, 0.02 + ((landing - 0.05) * j) / n, top, rail, j === n ? 0.03 : 0.016)

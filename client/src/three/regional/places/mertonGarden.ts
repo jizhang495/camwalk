@@ -10,12 +10,14 @@ import { thicket, tuft } from '../ruralParts'
 import { stand } from '../yardParts'
 import {
   backHedges,
+  bed,
   gateHinge,
   gateTip,
   ivyWall,
   pinkWall,
   range,
   rear,
+  roses,
   shrubs,
   thicketLine,
   whiteWall,
@@ -141,10 +143,8 @@ function* paint(k: Kit) {
   yield
 
   // Leggy roses in an uneven row behind the hoops.
-  for (let i = 0; i < 22; i++) {
-    const u = 10.1 + i * 0.77 + 0.2 * Math.sin(i * 4.1),
-      line = u < 20 ? 5.75 - (u - 10) * 0.075 : 5 - (u - 20) * 0.29
-    rose(k, range(u, line - 0.3 * ((i * 5) % 3) - 0.25), 0.75 + ((i * 7) % 5) * 0.09, blooms[(i * 3) % 4])
+  for (const [i, [at, h]] of roses.entries()) {
+    rose(k, at, h, blooms[(i * 3) % 4])
     if (i % 6 === 5) yield
   }
   yield
@@ -184,14 +184,7 @@ function* paint(k: Kit) {
   pave(k, [onHouse(-0.4, -0.9), onHouse(18.6, -0.9), onHouse(18.6, 0.2), onHouse(-0.4, 0.2)], -0.029, flags)
   pave(
     k,
-    [
-      onHouse(-7.4, 0.3),
-      onHouse(-7.4, -2.4),
-      onHouse(3.4, -2.4),
-      onHouse(3.4, -0.9),
-      onHouse(-0.3, -0.9),
-      onHouse(-0.1, 0.5),
-    ],
+    bed.map(([u, v]) => onHouse(u, v)),
     -0.034,
     soil
   )

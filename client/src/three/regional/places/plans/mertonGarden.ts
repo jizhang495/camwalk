@@ -62,6 +62,29 @@ export const shrubs: [x: number, z: number, size: number, tint: string][] = [
   [-360, -640.2, 2.4, '#5b7743'],
 ]
 
+/** Bed of tall plants beside the front of Merton House, up to the yard wall north of its corner. */
+export const bed: Vec2[] = [
+  [-7.4, 0.3],
+  [-7.4, -2.4],
+  [3.4, -2.4],
+  [3.4, -0.9],
+  [-0.3, -0.9],
+  [-0.1, 0.5],
+]
+const inBed = (l: number, r: number, from: number, to: number) =>
+  [
+    [l, from],
+    [r, from],
+    [r, to],
+    [l, to],
+  ].map(([u, v]) => onHouse(u, v)) as [Vec2, Vec2, Vec2, Vec2]
+/** Leggy roses in an uneven row behind the hoops, with their height. */
+export const roses: [at: Vec2, h: number][] = Array.from({ length: 22 }, (_, i) => {
+  const u = 10.1 + i * 0.77 + 0.2 * Math.sin(i * 4.1),
+    line = u < 20 ? 5.75 - (u - 10) * 0.075 : 5 - (u - 20) * 0.29
+  return [range(u, line - 0.3 * ((i * 5) % 3) - 0.25), 0.75 + ((i * 7) % 5) * 0.09]
+})
+
 const plan: PlacePlan = {
   bounds: [-420, -681, -347, -617],
   trees: [
@@ -107,8 +130,23 @@ const plan: PlacePlan = {
     ['front-gate', [gateHinge, gateTip], 0.08, 1.15],
     ['ivy', ivyWall, 0.6, 1.15],
     ...backHedges.map((line, i): NonNullable<PlacePlan['walls']>[number] => ['back-' + i, line, 0.55, 1.15]),
-    ['thicket', thicketLine, 1, 2.3],
+    // Its leaves stand out round the line, up to the screen wall.
+    ['thicket', [...thicketLine, [-357.1, -676.05]], 1.25, 2.3],
   ],
-  solids: shrubs.map(([x, z, size], i) => ['shrub-' + i, plot([x, z], 0, 0.6 * size, 0.6 * size), size]),
+  solids: [
+    ...shrubs.map(([x, z, size], i): NonNullable<PlacePlan['solids']>[number] => [
+      'shrub-' + i,
+      plot([x, z], 0, 0.6 * size, 0.6 * size),
+      size,
+    ]),
+    ...roses.map(([at, h], i): NonNullable<PlacePlan['solids']>[number] => [
+      'rose-' + i,
+      plot(at, 0, 0.45, 0.45),
+      h,
+    ]),
+    // The paved edge along the front stays open beside the bed.
+    ['bed-north', inBed(bed[0][0] + 0.1, bed[4][0], bed[1][1] + 0.1, 0.35), 1],
+    ['bed-front', inBed(bed[4][0], bed[2][0], bed[2][1] + 0.1, bed[3][1]), 1],
+  ],
 }
 export default plan

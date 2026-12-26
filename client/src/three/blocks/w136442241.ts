@@ -41,8 +41,8 @@ import {
   stones,
   trefoil,
   weathered,
-  type Stage,
 } from '../regional/oldHallMasonry'
+import { D, W, diagonal, eastSide, lawnSide, westSide, yardSide } from '../regional/pythagorasPlan'
 import type { BuildingDetail } from './types'
 
 // The School of Pythagoras, a stone hall of about 1200 raised over an
@@ -60,9 +60,7 @@ import type { BuildingDetail } from './types'
 // The north-east end and most of the yard side have no dated modern photograph.
 // They follow the RCHM text of 1959. The mapped steps give the yard door.
 // The canted bay is not on the RCHM plan and its date is not established.
-const W = 22.14, // along the lawn
-  D = 10.22,
-  head = 7.2,
+const head = 7.2,
   crest = 11.7,
   lip = 0.35,
   eave = 6.89,
@@ -223,16 +221,6 @@ function ventilator(k: Kit, x: number, section = lawn, sill = 8.98) {
     },
   })
 }
-
-// Upper stage, middle stage with its offset at the string course, then the
-// deep foot over a moulded plinth.
-const tall = (w: number, d: number): Stage[] => [
-  { w: w + 0.24, d: d + 0.13, top: 0.28, cap: 0.14 },
-  { w: w + 0.06, d, top: 2, cap: 0.45 },
-  { w: w + 0.04, d: d * 0.76, top: 3.82, cap: 0.36 },
-  { w, d: d * 0.52, top: 5.75, cap: 0.68 },
-]
-const pilaster = (d = 0.35): Stage[] => [{ w: 0.55, d, top: 3.12, cap: 0.48 }]
 
 function loop(k: Kit, x: number, sill: number, h: number, ring: string) {
   const cut = box(x, sill, 0.17, h)
@@ -499,22 +487,10 @@ function lawnFront(f: Front) {
       )
   }
   for (const s of [-1, 1]) k.box(18.85 + s * 0.6, 1.9, 0.014, 0.3, 0.1, 0.05, 'portland:#d8d0ba')
-  buttress(k, 4.3, base, tall(0.62, 0.82), joints, 'portland:#b7b3a6', weathered, greyed)
-  for (const x of [7.55, 10.8, 14, 17.2]) buttress(k, x, base, pilaster(), joints, barnack, weathered, squared)
+  buttress(k, lawnSide.deep[0], base, lawnSide.deep[1], joints, 'portland:#b7b3a6', weathered, greyed)
+  for (const [x, stages] of lawnSide.flat) buttress(k, x, base, stages, joints, barnack, weathered, squared)
   // Flat angle buttress at the east corner.
-  buttress(
-    k,
-    W - 0.34,
-    base,
-    [
-      { w: 0.68, d: 0.3, top: 3.8, cap: 0.3 },
-      { w: 0.6, d: 0.17, top: 6.15, cap: 0.24 },
-    ],
-    joints,
-    'portland:#d9d3bf',
-    weathered,
-    buff.tints
-  )
+  buttress(k, lawnSide.angle[0], base, lawnSide.angle[1], joints, 'portland:#d9d3bf', weathered, buff.tints)
   k.rod(10.27, 6.86, 0.34, 10.27, 6.6, 0.12, 0.05, 'enamel:#a3938f', 8)
   k.rod(10.27, 6.62, 0.12, 10.27, grade(10.3) + 0.02, 0.12, 0.05, 'enamel:#a3938f', 8)
   for (const y of [0.9, 2.7, 4.5, 6.3]) k.box(10.27, y, 0.1, 0.17, 0.07, 0.13, 'enamel:#978784')
@@ -584,8 +560,8 @@ function westEnd(f: Front) {
     for (const s of [-1, 1]) k.box(6.9 + s * 0.36, 0.64, 0.006, 0.13, 1.3, 0.05, 'portland:#d6cbaf')
     k.box(6.9, 1.34, 0.006, 0.9, 0.17, 0.05, 'portland:#d6cbaf')
     k.box(6.9, -0.03, 0.03, 0.86, 0.09, 0.14, 'portland:#ddd9c7')
-    buttress(k, 0.45, base, tall(0.72, 1.02), joints, 'portland:#b7b3a6', weathered, greyed)
-    buttress(k, 3.72, base, tall(0.74, 1.06), joints, 'portland:#b7b3a6', weathered, greyed)
+    for (const [x, stages] of westSide)
+      buttress(k, x, base, stages, joints, 'portland:#b7b3a6', weathered, greyed)
     porch(k, base, grade(-1.5, -8.2))
     k.at(0, 0, 0, 0, () => dormer(k))
     k.rod(-0.02, 6.7, 0.12, -0.02, 2.95, 0.12, 0.045, black, 7)
@@ -732,16 +708,12 @@ function eastEnd(f: Front) {
     for (const s of [-1, 1])
       for (let i = 0; i < 6; i++)
         k.box(8.8 + s * 0.5, 4.3 + i * 0.3, 0.01, 0.16 + (i % 2) * 0.1, 0.285, 0.05, barnack)
-    buttress(k, 0.34, base, corner, joints, 'portland:#d9d3bf', weathered, buff.tints)
-    buttress(k, w - 0.34, base, corner, joints, 'portland:#d9d3bf', weathered, buff.tints)
+    for (const [x, stages] of eastSide)
+      buttress(k, x, base, stages, joints, 'portland:#d9d3bf', weathered, buff.tints)
     for (const x of [0.8, 6.9]) k.rod(x, 6.75, 0.09, x, base + 0.1, 0.09, 0.042, black, 7)
     ventilator(k, 5.1, eastSection, 8.5)
   })
 }
-const corner: Stage[] = [
-  { w: 0.68, d: 0.3, top: 3.8, cap: 0.3 },
-  { w: 0.6, d: 0.17, top: 6.15, cap: 0.24 },
-]
 const eastSection: Section = [
   [lip, eave],
   [hip1 - W, crest],
@@ -799,7 +771,8 @@ function yardFront(f: Front) {
       [south, 11.68, 'matte:#43352b'],
     ] as const) {
       jambs(k, cut, 0, 0.3, barnack)
-      door(k, x, low(x), x < 5 ? 0.95 : 0.92, low(x) + 2.0, tint, {
+      // The frame stands a finger's breadth inside the stone.
+      door(k, x, low(x), x < 5 ? 0.93 : 0.9, low(x) + 2.0, tint, {
         kind: 'plank',
         set: 0.26,
         frame: tint,
@@ -840,9 +813,8 @@ function yardFront(f: Front) {
         k.box(2.85 + s * 0.27, 4.6 + i * 0.29, 0.006, 0.18 + (i % 2) * 0.08, 0.275, 0.05, barnack)
     plain(k, 5.1, 7.5, 6.15, head, 0.012, 'stock:#dfcdc8')
     lancets(k, 6.3, true)
-    for (const x of [4.75, 7.85, 10.92])
-      buttress(k, x, base, pilaster(0.32), joints, barnack, weathered, squared)
-    buttress(k, 0.34, base, corner, joints, 'portland:#d9d3bf', weathered, buff.tints)
+    for (const [x, stages] of yardSide.flat) buttress(k, x, base, stages, joints, barnack, weathered, squared)
+    buttress(k, yardSide.angle[0], base, yardSide.angle[1], joints, 'portland:#d9d3bf', weathered, buff.tints)
     k.rod(9.0 - 0.75, 6.75, 0.1, 9.0 - 0.75, low(8.3) + 0.05, 0.1, 0.042, black, 7)
   })
 }
@@ -939,9 +911,9 @@ function cantedBay(f: Front) {
 function southCorner(f: Front) {
   const { k, base } = f
   // The corner buttress stands diagonally, half on each wall.
-  k.at(0, 0, 0, -Math.PI / 4, () =>
-    k.at(0, 0, -0.12, 0, () =>
-      buttress(k, 0, base, tall(0.7, 0.92), joints, 'portland:#b7b3a6', weathered, greyed)
+  k.at(0, 0, 0, diagonal.turn, () =>
+    k.at(0, 0, -diagonal.back, 0, () =>
+      buttress(k, 0, base, diagonal.stages, joints, 'portland:#b7b3a6', weathered, greyed)
     )
   )
 }

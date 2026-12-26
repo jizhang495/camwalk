@@ -76,7 +76,7 @@ const model: BuildingDetail = {
         k.box(5.45, 1, 0.025, 0.86, 1.96, 0.05, 'enamel:#12241f')
         for (const s of both) k.box(5.45 + s * 0.47, 1.02, 0.035, 0.08, 2.04, 0.08, '#e9e7df')
         k.box(5.45, 2.03, 0.035, 1.02, 0.08, 0.08, '#e9e7df')
-        k.box(v / 2, foot + (0.2 - foot) / 2, 0.012, v, 0.2 - foot, 0.024, 'matte:#2b2c2e')
+        k.box(v / 2, foot + (0.2 - foot) / 2, 0.007, v, 0.2 - foot, 0.034, 'matte:#2b2c2e')
       })
       along(k, [-0.13, -6.53], [0, 0], (v) => {
         plain(k, 0, v, foot, 3.4, 0, buff)
