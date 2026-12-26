@@ -7,7 +7,7 @@ import { guards, plot } from '../../yardPlan'
 // figures and photographs are in squareGardens.ts.
 const closed = guards(yard)
 export default {
-  bounds: [635, -291, 814, -174],
+  bounds: [634, -289, 811, -175],
   ways: Object.keys(kerbs),
   kerbs,
   walls: closed.walls,
