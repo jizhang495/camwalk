@@ -8,14 +8,14 @@ import { falconId } from '../regional/newStreetWorksPlan'
 import { hedge } from '../regional/placeParts'
 import type { BuildingDetail } from './types'
 
-// Falcon House, 20 Occupation Road: three storeys of red-brown brick with a flat roof. The two
+// Falcon House, 20 Occupation Road: three storeys of brown brick with a flat roof. The two
 // upper floors stand over a recessed ground floor on the road.
 // https://www.geograph.org.uk/photo/7928873 (Hugh Venables, 21 August 2024, the road front)
 // https://www.geograph.org.uk/photo/4078268 (Hugh Venables, 15 July 2014, the plain south wall
 // with two white blind windows, before 75 New Street was built against it)
 // Heights follow the survey of 2019. The recess behind the hedge, the door and the east end to
 // the car park are estimates.
-const brick = coat('gault:#9a6f52'),
+const brick = coat('gault:#9b7b5f'),
   frame = '#4a4d50',
   top = 9.1,
   floor = 2.75,

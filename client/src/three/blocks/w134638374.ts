@@ -49,9 +49,9 @@ const dark = coat('gault:#66543f'),
   orange = coat('brick:#a5694c'),
   yellow = coat('render:#e6dcb0'),
   slate = coat('slate:#6a625c')
-const stone = 'stone:#b5a88f',
+const stone = 'portland:#cbbda1',
   navy = '#20284a',
-  film = '#2f3f86',
+  film = '#38467f',
   sheeting = 'metal:#b7bbba',
   trim = '#d3d7d7',
   blue = '#2450a0',
@@ -169,7 +169,7 @@ function front(k: Kit, s: Site) {
   })
   // Board of 2026 over the door.
   k.box(19.2, 3.38, 0.09, 4.2, 1.34, 0.14, film)
-  k.sign(19.2, 3.46, 0.168, 3.8, 0.96, 'Mackay', '#2f3f86', '#f2f3f7', 0, {
+  k.sign(19.2, 3.46, 0.168, 3.8, 0.96, 'Mackay', film, '#f2f3f7', 0, {
     border: false,
     font: 'Arial,sans-serif',
     weight: 700,
@@ -184,8 +184,8 @@ function front(k: Kit, s: Site) {
     [29.8, 31, 6.92],
   ])
     k.box((a + b) / 2, (6.6 + top) / 2, -0.14, b - a, top - 6.6, 0.36, stone)
-  k.box(19, 6.63, 0.02, 24, 0.1, 0.16, 'stone:#a5977d')
-  k.box(19, 7.24, 0.045, 15.36, 0.08, 0.06, 'stone:#a5977d')
+  k.box(19, 6.63, 0.02, 24, 0.1, 0.16, 'portland:#b9ab8f')
+  k.box(19, 7.24, 0.045, 15.36, 0.08, 0.06, 'portland:#b9ab8f')
   k.box(3.5, 6.5, -0.12, 7.04, 0.1, 0.36, stone)
   for (const x of [7.1, 30.35]) {
     downpipe(k, x, s.grade(x, 0.3), 5.95, 0.1, '#232426', 0.06)
@@ -503,9 +503,11 @@ function yard(k: Kit, b: Feature) {
       k.box(w / 2, 1.45, 0, 0.04, 0.85, 0.9, '#4b4a44')
     })
   )
-  const concrete = 'pavement:#aaa398',
+  const concrete = 'asphalt:#a9a296',
     tar = 'asphalt:#96928c'
   pave(k, [p[2], [1406.8, -357.6], [1402.3, -370.4], [1396, -371.6], [1387.4, -366], p[4], p[3]], -0.03, concrete)
+  // Worn tarmac between the fence and the pavement of the street.
+  pave(k, [fenceAt(-0.6), fenceAt(-0.6, -2.4), fenceAt(31.6, -2.4), fenceAt(31.6)], -0.03, tar)
   pave(k, [p[1], p[2], [1377.9, -341.8], [1359, -332.6]], -0.03, tar)
   // The pavement before the shop, up to the kerb of East Road, and round the corner.
   pave(k, [F(31, 0), F(0, 0), F(0, -1.6), F(-9.6, -1.2), F(-9.6, -5), F(34, -5), F(34, 17.3), F(31, 17.3)], -0.03, tar)

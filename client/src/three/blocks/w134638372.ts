@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { archBricks, course, downpipe, plane, side, type Item } from '../regional/catharineParts'
-import { archRing, door, lights, onEdge, onFront, stack, type Bands, type Opening, type Site } from '../regional/gwydirParts'
+import { door, lights, onEdge, onFront, stack, type Bands, type Opening, type Site } from '../regional/gwydirParts'
 import { coat, dim, panel, sheet, type Point } from '../regional/homeFinish'
 import { item, P, up } from '../regional/newStreetWorksParts'
 import { hallAt, hallId, hedge as hedgeLine, link } from '../regional/newStreetWorksPlan'
@@ -122,10 +122,10 @@ function hall(k: Kit, s: Site) {
           undefined,
           2.28,
           (c, o) => {
-            door(c, { ...o, round: true }, { paint: blue, frame: blue, kind: 'boards', step: '#8d857a' })
-            archRing(c, o, 'brick:#c2603f', 0.24, 0.04, 0.012)
+            door(c, o, { paint: blue, frame: blue, kind: 'boards', step: '#8d857a' })
+            archBricks(c, o, 0.42, red, 0.25, '#d9a48c')
           },
-          { deep: 0.14 }
+          { deep: 0.14, arch: 0.42 }
         ),
       ],
     },
@@ -246,7 +246,7 @@ function hall(k: Kit, s: Site) {
         slim(3.0, 0.62, 2.6, 5.02, 4.05),
         slim(5.5, 0.72, 2.6, 5.12, 4.1),
         slim(4.23, 0.32, 5.62, 6.32),
-        slim(9.55, 0.46, 2.52, 3.2),
+        slim(9.55, 0.46, 2.2, 2.92),
       ],
     },
     (w) => {
@@ -268,7 +268,7 @@ function hall(k: Kit, s: Site) {
       }
       strip(k, 0, 2.69, 2.84)
       strip(k, 3.31, 5.14, 2.84)
-      strip(k, 5.86, 8.6, 2.84)
+      strip(k, 5.86, 9, 2.84)
       at(4.72, [
         [2.68, 3.32],
         [5.13, 5.87],
@@ -281,7 +281,6 @@ function hall(k: Kit, s: Site) {
       ])
         k.box(x, y, 0.01, 0.16, 0.24, 0.02, blue)
       k.box(5.2, 0.95, 0.02, 0.24, 0.2, 0.04, '#6a5a4c')
-      k.box(w - 0.16, 1.35, 0.012, 0.32, 2.7, 0.03, 'stock:#6f6250')
     }
   )
   // North side: the aisle in the east, the main eaves in the west.

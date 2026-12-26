@@ -8,6 +8,11 @@ import { coat, dim, face, sheet, type Coat, type Point } from './homeFinish'
 // and the halls beside them. Points are u along a front from its left end and v into the plot.
 export const P = ([u, v]: Vec2): Vec2 => [u, -v]
 export const up = ([u, v]: Vec2, y: number): Point => [u, y, -v]
+/** A darker shade of a finish, such as metal:#b7bbba. */
+const shade = (tint: string, by: number) => {
+  const cut = tint.indexOf('#')
+  return tint.slice(0, cut) + dim(tint.slice(cut), by)
+}
 export const one = (paint: Coat): Bands => [[99, paint]]
 
 /** Window or door by its middle. */
@@ -98,7 +103,7 @@ export function metalSlope(k: Kit, a: Point, b: Point, c: Point, d: Point, tint:
   for (let i = 0; i <= n; i++) {
     const t = Math.min(0.998, Math.max(0.002, i / n)),
       [p, q] = [mix(a, b, t), mix(d, c, t)]
-    k.rod(p[0], p[1] + 0.012, p[2], q[0], q[1] + 0.012, q[2], rib, dim(tint, 0.86), 4)
+    k.rod(p[0], p[1] + 0.012, p[2], q[0], q[1] + 0.012, q[2], rib, shade(tint, 0.86), 4)
   }
 }
 

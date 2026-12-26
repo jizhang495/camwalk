@@ -15,10 +15,10 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/7928873 (Hugh Venables, 21 August 2024: the north end of that side)
 // Heights follow the survey of 2019. The windows of the New Street front east of the balconies,
 // the ground floor and the back are estimates in the manner of the side that is seen.
-const brick = coat('gault:#b9936a'),
+const brick = coat('gault:#b48d66'),
   grey = '#868d92',
   dark = '#43484d',
-  bronze = '#7d5a3a',
+  bronze = '#694a33',
   smoke = 'glass:#4a4f55',
   top = 8.8,
   coping = '#7c8286'
@@ -48,7 +48,7 @@ function west(k: Kit, s: Site) {
         }, { deep: 0.35 }),
       ],
     },
-    (w) => {
+    () => {
       // The bay of two floors stands forward in its grey frame.
       const [l, r, out] = [1.55, 3.6, 0.28]
       for (const [low, high] of [
@@ -63,7 +63,6 @@ function west(k: Kit, s: Site) {
       }
       k.box(2.55, 2.92, 0.42, 2.5, 0.16, 1, dark)
       downpipe(k, 4.35, s.grade(-0.3, -9), top - 0.3, 0.07, '#4b5054', 0.045)
-      k.box(w / 2, 0.02, 0.006, w, 0.5, 0.04, '#77695a')
     }
   )
 }
