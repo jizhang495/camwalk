@@ -97,5 +97,5 @@ export const beds: Area[] = [
 ]
 
 export default {
-  bounds: [1945, 599, 1982, 661],
+  bounds: [1945, 605, 1981, 660],
 } satisfies PlacePlan

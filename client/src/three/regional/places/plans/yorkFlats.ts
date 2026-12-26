@@ -86,7 +86,7 @@ const square = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
   [x - r, z + r],
 ]
 export default {
-  bounds: [1579, -128, 1637, -74],
+  bounds: [1581, -124, 1629, -76],
   ways: ['w50921049'],
   unraised: ['w50921049'],
   trees: [[...west(14.3, 3.1), 8.5, 3.6, 'Betula']],

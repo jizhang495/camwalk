@@ -38,7 +38,7 @@ const box = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
   [x - r, z + r],
 ]
 export default {
-  bounds: [1540, -226, 1569, -176],
+  bounds: [1550, -219, 1566, -181],
   walls: [['bed', bed, 0.24, 0.5]],
   solids: [
     ...carSolids(cars),
