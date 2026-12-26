@@ -28,8 +28,9 @@ export default {
           'RLLR',
           {
             each: {
-              // The first two gates meet the pavement obliquely at the bend.
-              0: { paint: '#493a31', garden: 'hedge', plot: 10.7, crossing: 4.16 },
+              // Keep the hedge behind the oblique corner of Oyster Row.
+              // The path continues across the verge to the Garlic Row flags.
+              0: { paint: '#493a31', garden: 'hedge', plot: 9.1, crossing: 2.56 },
               1: { paint: '#654038', crossing: 4.36 },
               2: { paint: '#42534d', crossing: 4.6 },
               3: { paint: '#343e48' },

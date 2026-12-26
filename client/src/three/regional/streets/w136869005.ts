@@ -56,9 +56,13 @@ export default {
           'R',
           { road: 'w4076008', edge: 0, paint: red, garden: 'open', plot: 0.6, drive: 'none' },
         ],
-        // The pavement reaches this side door. A separate walk would
-        // run over the kerb at the narrowing end of the close.
-        ['w430114048', 'L', { edge: 1, ridges: 'across', paint: '#526258', garden: 'none', drive: 'none' }],
+        // A short run of flags from the side door to the pavement
+        // where the road narrows between this house and the flats.
+        [
+          'w430114048',
+          'L',
+          { edge: 1, ridges: 'across', paint: '#526258', garden: 'open', plot: 1.1, drive: 'none' },
+        ],
         [
           'w136867980',
           'R',

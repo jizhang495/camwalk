@@ -392,19 +392,20 @@ export default {
     // The four rows across the middle turn ninety degrees. The central
     // pair face each other across the pedestrian route, the outer pair face
     // out towards the two long arms of Ayrton.
+    // The western hedge follows the kerb past the service room. The gap
+    // from the mapped axis tapers back towards the Milne crossing.
     {
       ...narrow,
       road: 'w906215734',
       edge: 2,
       garden: 'hedge',
-      footway: 4.88,
-      crossing: 4.61,
       homes: [
-        ['w1463172872', 'L', { crossing: 4.34 }],
-        ['w1463172873', 'R'],
-        ['w1463172874', 'L'],
-        ['w1463172875', 'R'],
-        ['w1463172876', 'L'],
+        // The first gate faces across the inside of the bend.
+        ['w1463172872', 'L', { footway: 6.9, crossing: 4.4 }],
+        ['w1463172873', 'R', { footway: 6.73, crossing: 6.38 }],
+        ['w1463172874', 'L', { footway: 6.58, crossing: 6.3 }],
+        ['w1463172875', 'R', { footway: 6.43, crossing: 6.05 }],
+        ['w1463172876', 'L', { footway: 6.25, crossing: 5.96 }],
       ],
     },
     {

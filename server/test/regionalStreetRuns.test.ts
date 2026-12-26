@@ -7,12 +7,15 @@ import views from '../../client/src/geo/regionalBlockViews.json'
 import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
 import { Kit } from '../../client/src/three/kit'
 import { axisHeight, radius } from '../../client/src/three/motor'
+import { pavementLift } from '../../client/src/three/pavementHeight'
 import { headroom } from '../../client/src/three/regional/estatePlan'
+import { raisedFootway } from '../../client/src/three/regional/footways'
 import { along, blockPlans } from '../../client/src/three/regional/homeBlockPlan'
 import { paintBlockPlan, roofPieces } from '../../client/src/three/regional/homeBlockPaint'
 import { homePlans, toLocal, toWorld } from '../../client/src/three/regional/homePlan'
 import { placeHomes } from '../../client/src/three/regional/places'
-import { footWidth, roadSection } from '../../client/src/three/regional/roadSection'
+import { residentialKerbs } from '../../client/src/three/regional/residentialKerbs'
+import { footWidth, profiles, roadSection } from '../../client/src/three/regional/roadSection'
 import { studies } from '../../client/src/three/regional/streetStudies'
 import { kerbPosts, verges } from '../../client/src/three/regional/vergePlan'
 import { nearest, streetClear } from '../../client/src/three/streetPlan'
@@ -89,6 +92,19 @@ test('Flats and workshops have complete elevations and a roof over each mapped v
   }
 })
 
+// The paving must turn the same way at all four corners, so neither
+// half of the panel folds back across the diagonal shared by its triangles.
+function assertPanel(ring: Vec2[], winding: 1 | -1, where: string) {
+  assert.equal(ring.length, 4, where)
+  for (let i = 0; i < 4; i++) {
+    const a = ring[i],
+      b = ring[(i + 1) % 4],
+      c = ring[(i + 2) % 4]
+    const cross = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    assert.ok(winding * cross > 0, where)
+  }
+}
+
 test('The flags meet across the garage turns at Howes Place and around the Blinco store', () => {
   for (const id of ['w1460179583', 'w172294669']) {
     const plan = blockPlans.get(id)!
@@ -110,11 +126,7 @@ test('The flags meet across the garage turns at Howes Place and around the Blinc
           assert.ok(distance(ring[0], run[i - 1][1]) < 0.001, id)
           assert.ok(distance(ring[3], run[i - 1][2]) < 0.001, id)
         }
-        // A shared diagonal must not fold back over a shorter run.
-        for (let j = 0; j < 4; j++) {
-          const [a, b, c] = [ring[j], ring[(j + 1) % 4], ring[(j + 2) % 4]]
-          assert.ok((b[0] - a[0]) * (c[1] - a[1]) < (b[1] - a[1]) * (c[0] - a[0]), id)
-        }
+        assertPanel(ring, -1, id)
       }
     }
   }
@@ -168,6 +180,129 @@ test('Both pavements of Elsworth Place pass the two gables at the Hills Road ent
         assert.ok(streetClear(x, z, radius, false, walkHeight(x, z)), 'blocked at ' + [x, z])
       }
     }
+  }
+})
+
+test('The fitted kerbs leave room for a car and keep the inside of each bend from folding over', () => {
+  const ways = new Map(coverage.filter((e) => e.kind === 'roads').map(({ feature }) => [feature.id, feature]))
+  for (const [id, fit] of Object.entries(residentialKerbs)) {
+    const way = ways.get(id)!
+    assert.ok(way && fit, id)
+    assert.ok(fit.kerbs.length <= way.points.length, id)
+    assert.deepEqual(profiles.get(way)?.kerbs, fit.kerbs, id)
+    for (const key of Object.keys(fit.bends ?? {})) {
+      const i = Number(key)
+      assert.ok(fit.kerbs[i] && fit.kerbs[i + 1], id)
+    }
+    const width = footWidth(way)
+    for (let i = 0; i + 1 < way.points.length; i++) {
+      const { d, half, point, bends } = roadSection(way, i)
+      const [a, b] = [way.points[i], way.points[i + 1]]
+      const at = (t: number, offset: number): Vec2 => {
+        const [x, , z] = point(t, offset, 0)
+        return [x, z]
+      }
+      // The two short turns on Halifax Road used to put the far end
+      // of a paving slab behind its start on the inside of the curve.
+      const edges = [-half, half]
+      if (way.tags.sidewalk !== 'right') edges.unshift(-half - width)
+      if (way.tags.sidewalk !== 'left') edges.push(half + width)
+      let t = 0
+      for (const u of [...(bends ?? []), 1]) {
+        assert.ok(u > t && u <= 1, id)
+        // Measure across the street. An oblique mitre can make a lane
+        // look wider than it is if we just take its diagonal length.
+        for (const s of [t, u]) {
+          const left = at(s, -half),
+            right = at(s, half)
+          const span = (b[0] - a[0]) * (right[1] - left[1]) - (b[1] - a[1]) * (right[0] - left[0])
+          assert.ok(span / d >= 2.9, id)
+        }
+        for (let j = 1; j < edges.length; j++) {
+          const l = edges[j - 1],
+            r = edges[j]
+          assertPanel([at(t, l), at(u, l), at(u, r), at(t, r)], 1, id + ' segment ' + i)
+        }
+        t = u
+      }
+    }
+  }
+})
+
+test('Marshall Road bends around the gable and regains its line after the garage approach', () => {
+  const way = region.roads.find((r) => r.id === 'w4235902')!
+  const [a, b] = way.points
+  const section = roadSection(way, 0)
+  const { d, point, half, bends } = section
+  assert.equal(half, 2.9)
+  // No mapped vertices at the gable. Check the displacement against
+  // the original street line and both painted lips against the bends.
+  const cuts = [11, 23, 42, 66]
+  assert.deepEqual(
+    bends?.map((t) => Math.round(t * d * 100) / 100),
+    cuts
+  )
+  for (const [s, shift] of [
+    [5, 0],
+    [11, 0],
+    [23, 2.89],
+    [30, 2.89],
+    [42, 2.89],
+    [66, 0],
+    [75, 0],
+  ]) {
+    const [x, , z] = point(s / d, 0, 0)
+    const lateral = ((b[0] - a[0]) * (z - a[1]) - (b[1] - a[1]) * (x - a[0])) / d
+    assert.ok(Math.abs(lateral - shift) < 0.001, 'at ' + s + ' m')
+  }
+  for (const side of [-1, 1]) {
+    const painted: Vec2[] = []
+    raisedFootway(way, 0, side, section, {
+      tri(p, q, r) {
+        for (const [x, , z] of [p, q, r]) painted.push([x, z])
+      },
+    })
+    for (const s of cuts) {
+      const [x, , z] = point(s / d, side * half, 0)
+      assert.ok(
+        painted.some((p) => distance(p, [x, z]) < 0.001),
+        'missing kerb at ' + s + ' m'
+      )
+    }
+  }
+})
+
+test('Both raised walks follow the carriageway through tapers between survey points', () => {
+  const stretches: [string, number, number, number][] = [
+    ['w4235438', 0, 85, 97.5], // Ravensworth Gardens, last 4.6 m of a long terrace
+    ['w4235902', 0, 13, 67], // Both kerbs pass the gable on Marshall Road
+    ['w161848544', 0, 181, 273], // Kingfisher Way, before and after the service hut
+    ['w161848544', 1, 0, 18], // Return to full width past the corner
+    ['w4076089', 0, 13, 86], // Halifax Road, Huntingdon Road to the first long row
+  ]
+  for (const [id, i, from, to] of stretches) {
+    const way = region.roads.find((r) => r.id === id)!
+    const { d, half, point } = roadSection(way, i)
+    const width = footWidth(way)
+    assert.ok(to <= d, id)
+    for (let s = from; s <= to; s += 0.25)
+      for (const side of [-1, 1]) {
+        const at = (offset: number): Vec2 => {
+          const [x, , z] = point(s / d, side * (half + offset), 0)
+          return [x, z]
+        }
+        const where = id + ' at ' + s + ' m, side ' + side
+        assert.ok(Math.abs(pavementLift(...at(width / 2)) - 0.048) < 0.002, where)
+        assert.equal(pavementLift(...at(-0.1)), 0, where)
+        // A lamp can stand on the centre line. Keep a clear route past it.
+        assert.ok(
+          [width / 2, radius, width - radius].some((r) => {
+            const [x, z] = at(r)
+            return streetClear(x, z, radius, false, walkHeight(x, z))
+          }),
+          where
+        )
+      }
   }
 })
 

@@ -10,6 +10,10 @@ import type { StreetStudy } from '../streetStudies'
 // towards the road. Low pitches from the EA 1 m survey, local flight date
 // unknown. The western house has no height return. Garage use of the
 // projecting arms, casements, individual finishes and boundaries estimated.
+//
+// Carry the existing drives to the back of the pavement on w4076080.
+// The verge narrows as the road swings away from the flats towards
+// the garages. Fit the crossings to that line, leaving each gate in place.
 
 const grey = 'render:#c7c5bf'
 const warm = 'brick:#9f7059'
@@ -33,6 +37,7 @@ export default {
           'C',
           {
             paint: '#40483b',
+            crossing: 3.54,
             garden: 'hedge',
             drive: 'side',
             paving: 'gravel',
@@ -68,6 +73,7 @@ export default {
           {
             door: 1.7,
             paint: '#364862',
+            crossing: 3.66,
             garden: 'beds',
             paving: 'block',
             rear: [4.85, 6.15, 'gable'],
@@ -95,6 +101,7 @@ export default {
           'C',
           {
             paint: '#3f5951',
+            crossing: 3.96,
             garden: 'hedge',
             drive: 'side',
             paving: 'concrete',
@@ -134,6 +141,7 @@ export default {
           'R',
           {
             paint: '#333f41',
+            crossing: 4.1,
             door: 5.5,
             garden: 'hedge',
             lower: [
@@ -153,6 +161,7 @@ export default {
           'R',
           {
             paint: '#4a382d',
+            crossing: 4.3,
             eaves: 5.1,
             depth: 11.9,
             door: 3.8,
@@ -175,6 +184,7 @@ export default {
           'R',
           {
             paint: '#294458',
+            crossing: 4.51,
             wall: grey,
             eaves: 5.3,
             ridge: 6.8,

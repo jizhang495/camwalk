@@ -83,8 +83,10 @@ export default {
         ['w1460179576', 'R', { wall: cream, paint: '#495b60' }],
       ],
     },
-    // The south-east side is broken by the shared drive. The second
-    // terrace stands almost on the kerb in the mapped geometry.
+    // The second terrace stands 2.84–3.19 m from the mapped axis.
+    // On this side of the shared drive and beyond, the adjusted kerb
+    // puts the back of the pavement at 2.83 m. Run the paths and paved
+    // thresholds just under that edge, keeping the planting in place.
     {
       type: 'flushRow',
       edge: 2,
@@ -99,6 +101,7 @@ export default {
       tall: [1.4, 1.5],
       garden: 'beds',
       paving: 'flags',
+      crossing: 3.03,
       homes: [
         ['w1460179591', 'L', { paint: '#495655' }],
         ['w1460179590', 'R', { wall: cream, rear: 2.7, paint: '#3e3c39' }],
@@ -115,6 +118,7 @@ export default {
       depth: 11.35,
       frame: '#edece5',
       garden: 'paved',
+      footway: 3.11,
       porch: 'recess',
       upperWindows: [
         [0.23, 0.86, 1],
@@ -139,6 +143,7 @@ export default {
       frame: '#e5e5df',
       porch: 'hood',
       garden: 'paved',
+      footway: 3.11,
       walls: {
         right: {
           lower: [

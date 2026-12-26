@@ -269,6 +269,8 @@ export default {
             depth: 9.92,
             eaves: 6.28,
             ridge: 8.61,
+            // Bring the twin bays in from the edge of the drive w952601684.
+            bay: { at: 0.762 },
             roof: 'hip',
             stack: 'both',
             rear: [5.36, 6.65, 'gable'],

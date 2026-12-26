@@ -34,7 +34,7 @@ export default {
   // OSM records lighting. Approximate positions at breaks in the frontages.
   posts: [
     [1, 1, 19.8, 'lamp'],
-    [1, -1, 46.2, 'lamp'],
+    [1, 1, 46.2, 'lamp'],
   ],
   homes: [
     // Richmond Road, north-west side. Keep the taller first pair together.
@@ -354,8 +354,9 @@ export default {
             eaves: 6.1,
             ridge: 8.3,
             each: {
-              0: { paint: doors[1], plot: 3.45, garden: 'beds', crossing: 4.39 },
-              1: { paint: doors[3], garden: 'privet' },
+              // Follow the splay of the footway on the outside of the bend.
+              0: { paint: doors[1], plot: 3.45, garden: 'beds', crossing: 3.9 },
+              1: { paint: doors[3], garden: 'privet', crossing: 5.83 },
               // The last two doors return to the bend via halifaxCourt.
               2: { paint: doors[4], loft: ['light'] },
               3: { paint: doors[2] },
@@ -366,6 +367,7 @@ export default {
           'w161765568',
           'RLRL',
           {
+            crossing: 5.45,
             depth: 9.9,
             eaves: 6,
             ridge: 8.1,
@@ -381,6 +383,7 @@ export default {
           'w161765571',
           'RLRL',
           {
+            crossing: 5.32,
             depth: 8.3,
             eaves: 5.3,
             ridge: 7.9,

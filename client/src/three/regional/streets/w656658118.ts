@@ -100,7 +100,9 @@ export default {
         ['w860344376', 'R', { eaves: 6.12, wall: clay, crossing: 4.7 }],
       ],
     },
-    // Two fronts right against the path on the unnamed northern stub.
+    // The two close-set gables on the unnamed arm of Randal Way.
+    // Keep the dropped end by w693642726. The next apron reaches
+    // under the taper towards the flats at Randal Way.
     {
       type: 'ownGable',
       road: 'w656658119',
@@ -113,7 +115,7 @@ export default {
       garden: 'paved',
       drive: 'none',
       homes: [
-        ['w693642725', 'L'],
+        ['w693642725', 'L', { footway: 3.49 }],
         ['w693642726', 'R', { wall: russet }],
       ],
     },

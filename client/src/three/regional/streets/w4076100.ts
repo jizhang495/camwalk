@@ -32,11 +32,19 @@ export default {
   blocks: [
     // South-east of the drive. Flats above the inner ends face across the
     // narrow drive, so reserve the projecting bays for the courtyard.
+    // Fit all four entrance walks to the shifted footways, ending at
+    // the middle of the flags on either side of the drive.
     [
       'w190736501',
       'councilFlats',
       {
         ...court,
+        paths: [
+          [
+            [3.98, 0],
+            [3.98, -0.85],
+          ],
+        ],
         front: 10,
         walls: { 10: ['WwW', 'WDW'], 1: ['.'], 4: ['wCw'], 7: ['WwW'], 8: ['sW'], 0: ['ws'] },
         bars: [{ at: [-0.35, 8.2, -0.1, 24.7] }, { at: [-7.55, 14.5, 8.35, 18.6] }],
@@ -47,6 +55,12 @@ export default {
       'councilFlats',
       {
         ...court,
+        paths: [
+          [
+            [3.91, 0],
+            [3.91, -0.94],
+          ],
+        ],
         front: 10,
         walls: { 10: ['WwW', 'WDW'], 7: ['.'], 4: ['WCw'], 1: ['WwW'], 11: ['ws'], 8: ['Ws'] },
         bars: [{ at: [-0.75, 7.8, -0.1, 24.6] }, { at: [-7.85, 11.1, 7.95, 18.1] }],
@@ -60,6 +74,12 @@ export default {
       'councilFlats',
       {
         ...court,
+        paths: [
+          [
+            [4.18, 0],
+            [4.18, -3.25],
+          ],
+        ],
         front: 2,
         eaves: 8.7,
         ridge: 10.8,
@@ -76,6 +96,12 @@ export default {
       'councilFlats',
       {
         ...court,
+        paths: [
+          [
+            [4.3, 0],
+            [4.3, -3.85],
+          ],
+        ],
         front: 2,
         eaves: 8.65,
         walls: { 2: ['wWw', 'wDw'], 5: ['.'], 8: ['WwW'], 11: ['wCw'], 0: ['wsW'], 3: ['ws'] },

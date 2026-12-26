@@ -99,6 +99,9 @@ export default {
           'C',
           {
             edge: 0,
+            // Keep the beds behind the tapered kerb opposite the gable of w925188066.
+            // The flags meet the outer edge of the pavement, 5.12 m from the mapped axis.
+            footway: 5.3,
             eaves: 7.28,
             ridge: 9.7,
             floors: 3,

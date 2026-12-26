@@ -125,7 +125,9 @@ export default {
         ['w884948928', 'R', { paint: '#3c534f' }],
         ['w884948929', 'L', { paint: '#34416b' }],
         ['w884948930', 'R', { paint: '#743237' }],
-        ['w134670101', 'L', { paint: '#302f3d' }],
+        // The far end of the forecourt meets the turning flags of
+        // w4235438, about 30 cm nearer the axis than the rest of the row.
+        ['w134670101', 'L', { paint: '#302f3d', footway: 3.08 }],
       ],
     },
   ],

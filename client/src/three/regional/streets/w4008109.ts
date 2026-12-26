@@ -148,6 +148,9 @@ export default {
       ...town,
       edge: 1,
       road: 'w1442546021',
+      // The pavement bends in front of the first garage, then recedes
+      // from the green. Tuck all four aprons under that taper.
+      footway: 3.55,
       eaves: 8.86,
       ridge: 11.84,
       depth: 14.28,
@@ -186,13 +189,14 @@ export default {
         ['w131414424', 'R', { paint: '#373d43', plot: 7.02 }],
       ],
     },
-    // On the short spurs the wall can be less than three metres from
-    // the road centre. Carry the hard paving right up to the door.
+    // The six eastern garages on the west spur have narrow paved
+    // strips between the fronts and the footway as it tapers past.
     {
       type: 'garageTown',
       ...town,
       edge: 2,
       road: 'w1576149901',
+      footway: 2.53,
       eaves: 9.91,
       ridge: 11.72,
       depth: 14.38,
@@ -209,8 +213,10 @@ export default {
         ['w803111678', 'L'],
         ['w803111679', 'R', { paint: '#384b45' }],
         ['w803111680', 'L', { paint: '#6b4a3b' }],
-        ['w803111681', 'R'],
-        ['w131412552', 'L', { paint: '#384b45' }],
+        // At the western end the flags already meet the garage
+        // doors. A separate apron here would reach the asphalt.
+        ['w803111681', 'R', { garden: 'none' }],
+        ['w131412552', 'L', { paint: '#384b45', garden: 'none' }],
       ],
     },
     {

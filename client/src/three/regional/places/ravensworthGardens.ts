@@ -25,6 +25,53 @@ function slide(k: Kit) {
 
 export default {
   *paint(k) {
+    // Short apron at w905426258 opposite spur w905426259. Estimate the
+    // tarmac to the width of the door, tucked under the raised flags.
+    pave(
+      k,
+      [
+        [1229.41, 887.74],
+        [1224.31, 886.57],
+        [1224.11, 887.43],
+        [1229.22, 888.6],
+      ],
+      -0.026,
+      'asphalt:#8b8581'
+    )
+    yield
+    // The estimated kerb at the south turn of w4235438 leaves the last
+    // door (w884948934) behind the bend. Continue the flags from the gate
+    // round the foot of w134670096, below the edge of the raised pavement.
+    const flags = 'pavement:#cbc5b9'
+    pave(
+      k,
+      [
+        [1289.78, 911.29],
+        [1291.91, 908.23],
+        [1292.67, 906.17],
+        [1293.8, 906.8],
+        [1296.3, 907.4],
+        [1295.6, 910.3],
+        [1295.04, 912.71],
+        [1289.75, 911.48],
+      ],
+      -0.04,
+      flags
+    )
+    // The end of the north row (w884948926) projects beyond the mitre.
+    // Carry the shallow forecourt to the walk between arches, w893732803.
+    pave(
+      k,
+      [
+        [1267.1, 879.5],
+        [1272.3, 880.7],
+        [1272.18, 881.16],
+        [1266.96, 880.01],
+      ],
+      -0.04,
+      flags
+    )
+    yield
     // Separate dark pads leave the surrounding grass visible.
     const mat = 'asphalt:#72534b'
     pave(

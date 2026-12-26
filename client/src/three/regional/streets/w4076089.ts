@@ -50,13 +50,15 @@ export default {
   tarmac: true,
   // OSM records lighting. Approximate positions at breaks in the frontages.
   posts: [
-    [0, -1, 46, 'lamp'],
+    [0, -1, 58, 'lamp'],
     [0, -1, 91.7, 'lamp'],
     [0, -1, 130.5, 'lamp'],
     [0, -1, 165.1, 'lamp'],
   ],
   homes: [
     // North-west side. The first long roof has a much deeper last wing.
+    // The estimated taper from Huntingdon Road ends at 82 m. Carry the
+    // first two pairs of door paths across the narrowing verge.
     {
       type: 'stoneBayRow',
       depth: 8.2,
@@ -78,10 +80,10 @@ export default {
           {
             edge: 2,
             each: {
-              0: { paint: doors[0], loft: ['lights'], garden: 'privet' },
-              1: { paint: doors[3], coat: cream, stack: 'door' },
-              2: { paint: doors[1], garden: 'rail', loft: ['box'] },
-              3: { paint: doors[5], garden: 'wall' },
+              0: { paint: doors[0], loft: ['lights'], garden: 'privet', crossing: 5.7 },
+              1: { paint: doors[3], coat: cream, stack: 'door', crossing: 5.76 },
+              2: { paint: doors[1], garden: 'rail', loft: ['box'], crossing: 6 },
+              3: { paint: doors[5], garden: 'wall', crossing: 6.06 },
               4: { paint: doors[2], garden: 'beds' },
               5: {
                 paint: doors[0],
@@ -199,10 +201,11 @@ export default {
             eaves: 6.1,
             ridge: 8,
             each: {
+              // Carry the tiled paths to the inside of the Halifax Road bend.
               0: { paint: doors[1], crossing: 6.21 },
-              1: { paint: doors[3], coat: cream },
-              2: { paint: doors[2], garden: 'rail' },
-              3: { paint: doors[5], loft: ['light'] },
+              1: { paint: doors[3], coat: cream, crossing: 6.21 },
+              2: { paint: doors[2], garden: 'rail', crossing: 5.77 },
+              3: { paint: doors[5], loft: ['light'], crossing: 5.65 },
             },
           },
         ],
@@ -217,11 +220,12 @@ export default {
             ridge: 8.8,
             bay: { wide: 2.4, lights: 2 },
             each: {
-              0: { paint: doors[2], garden: 'privet' },
+              0: { paint: doors[2], garden: 'privet', crossing: 5.1 },
               1: {
                 paint: doors[3],
                 garden: 'open',
                 plot: 2.87,
+                crossing: 4.97,
                 loft: ['light'],
                 bay: false,
                 lower: [[0.69, 1.65, 2]],
@@ -256,7 +260,7 @@ export default {
           {
             each: {
               // The two open plots have different walks to the splayed footway.
-              0: { paint: doors[3], garden: 'open', plot: 2.35, crossing: 1.08 },
+              0: { paint: doors[3], garden: 'open', plot: 2.35, crossing: 0.96 },
               1: { paint: doors[4], loft: ['light'], garden: 'open', plot: 2.35, crossing: 2.38 },
               2: { paint: doors[2], garden: 'privet' },
               3: { paint: doors[0] },
@@ -372,6 +376,7 @@ export default {
           'w161764269',
           'RL',
           {
+            crossing: 6.09,
             each: {
               0: { paint: doors[1], garden: 'wall' },
               1: { paint: doors[0], loft: ['light'] },
@@ -396,7 +401,7 @@ export default {
         [0.5, 0.94, 1],
         [0.79, 1.42, 2],
       ],
-      homes: [['w161764271', 'C', { paint: doors[3] }]],
+      homes: [['w161764271', 'C', { paint: doors[3], crossing: 5.81 }]],
     },
   ],
 

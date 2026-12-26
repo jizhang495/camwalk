@@ -58,20 +58,23 @@ export default {
     )
     yield
 
-    // The other two projecting garage fronts on this arm. Only a narrow
-    // sill separates w135695839 from the footway. At w135695827 the
-    // drive turns from the lane end between the wing and w135695831.
+    // The side arm now clears the corner of w135695831. Its garage
+    // opens onto the main lane, beside the return of the pavement.
+    // The flags on the opposite side reach w135695839 directly.
     pave(
       k,
       [
-        [1689.943, -1386.899],
-        [1691.878, -1388.802],
-        [1691.978, -1388.7],
-        [1690.101, -1386.74],
+        [1690.261, -1379.021],
+        [1692.866, -1376.356],
+        [1691.645, -1375.163],
+        [1688.564, -1377.363],
       ],
       level,
       blocks
     )
+
+    // At w135695827 the drive turns from the lane end between the
+    // wing and w135695831.
     pave(
       k,
       [

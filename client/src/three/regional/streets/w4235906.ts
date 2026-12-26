@@ -73,20 +73,20 @@ export default {
           26: ['WwwW'],
           27: ['.wWw.'],
         },
-        // The drive runs obliquely to the stairs. Tuck each path under
-        // the back edge of the footway, clear of the carriageway.
+        // Follow the tapered kerb opposite the garages. The paths reach
+        // 10–17 cm beneath the flags, clear of the carriageway.
         paths: [
           [
             [14.88, 12.09],
-            [14.88, 14.66],
+            [14.88, 16.13],
           ],
           [
             [33.54, 9.17],
-            [33.54, 13.99],
+            [33.54, 15.23],
           ],
           [
             [52.72, 6.15],
-            [52.72, 13.3],
+            [52.72, 14.3],
           ],
         ],
       },
