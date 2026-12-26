@@ -16,7 +16,7 @@ import { cityCollision } from '../../client/src/three/CitySurface'
 import { till } from '../../client/src/three/life/puntDeck'
 import { axisHeight, standingEyeHeight } from '../../client/src/three/motor'
 import { probeFloor } from '../../client/src/three/navigation'
-import { overhead } from '../../client/src/three/regional/openings'
+import { canopyCheeks } from '../../client/src/three/regional/openings'
 import { bridges, streetClear } from '../../client/src/three/streetPlan'
 
 function puntArm(yaw: number, pitch: number, low: number) {
@@ -149,10 +149,8 @@ test('The camera stays out of the zinc canopy over the Maxwell Centre doors', as
   cityCollision().attach(world, R)
   world.step()
   const ball = new R.Ball(cameraRadius)
-  // The north and south ends of the canopy, each with a cheek hanging from it.
-  const ends = overhead.slice(-2)
   let shortened = 0
-  for (const { roof, low, high } of ends) {
+  for (const { roof, low, high } of canopyCheeks) {
     const [x, z] = [0, 1].map((i) => roof.reduce((sum, p) => sum + p[i] / 4, 0))
     for (let i = 0; i < 24; i++) {
       const yaw = (i * Math.PI) / 12,

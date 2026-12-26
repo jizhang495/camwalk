@@ -541,6 +541,8 @@ if (from && to) {
       high: floor + high,
     })
 }
+/** The two cheeks, at the north and south end of that canopy. */
+export const canopyCheeks = overhead.slice(-2)
 
 /** Walls that a camera on a raised floor beside them could otherwise look over, in metres. */
 export const tallWalls = new Map([[dolby, 11]])
