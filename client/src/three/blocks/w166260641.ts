@@ -247,7 +247,7 @@ function shell(k: Kit, h: House, foot: number, i: number) {
   }
   // Slates, with a deep verge on timber in front.
   const verge = 0.95
-  const [a, b] = [l - (d < 0 ? 0.3 : west ? 0 : 0.45), r + (d > 0 ? 0.02 : east ? 0 : 0.5)]
+  const [a, b] = [l - (d < 0 ? 0.3 : west ? 0 : 0.45), r + (d > 0 ? 0.02 : east ? 0 : 0.65)]
   const y = (u: number) => above(h, u)
   slope(
     k,
@@ -425,14 +425,18 @@ function courtSide(k: Kit, foot: number, ring: Vec2[], grade: (u: number, v: num
   })
   // The free side of the first house.
   const [a, b] = [houses[0], ring[9]]
-  wall(k, [a.r, a.front], [b[0], b[1]], a.tops[1] - 0.24, look, {
+  // It runs outwards to the back, so its top falls with the slates.
+  const free = Math.hypot(b[0] - a.r, b[1] - a.front),
+    end = above(a, b[0]) - 0.24
+  wall(k, [a.r, a.front], b, [[0, a.tops[1] - 0.24], [free, end]], look, {
     base: foot,
     lights: [
       { x: 3.4, w: 0.9, low: 4, top: 5.1, panes: [1, 1], head: 'brick' },
       { x: 8.2, w: 0.9, low: 4, top: 5.1, panes: [1, 1], head: 'brick' },
     ],
-    more: (w) => downpipe(k, w - 0.3, 6.9, foot + 0.2, '#7f8486'),
+    more: (w) => downpipe(k, w - 0.3, end - 0.05, foot + 0.2, '#7f8486'),
   })
+  wall(k, b, [a.r, a.back], [[0, end], [Math.hypot(b[0] - a.r, b[1] - a.back), a.tops[1] - 0.24]], look, { base: foot })
   // Garages with flat roofs along the court, and garden walls between them.
   const roofs: [number, number, number, number][] = [
     [-2.9, 4.7, 19.4, 22.75],
