@@ -43,7 +43,6 @@ import { hostel, hostelWidth, house, houseWidth, railedRing } from './parkerColl
 import { sevenARing } from './parkerPlan'
 import { norfolkRings } from './norfolkCornersPlan'
 import { clarendonRings } from './clarendonPlan'
-||||||| parent of 864cd629 (Model St Matthew's Church and the west side of St Matthew's Street)
 import { stMatthewsBlockRings } from './stMatthewsBlocksPlan'
 import { stMatthewsRings } from './stMatthewsPlan'
 import { davyRings } from './davyPlan'
