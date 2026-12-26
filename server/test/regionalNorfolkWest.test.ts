@@ -17,7 +17,7 @@ import { streetClear } from '../../client/src/three/streetPlan'
 
 /** Highest point of each building over its ground floor. */
 const tops: [BuildingDetail, number, number][] = [
-  [cafe, 8.4, 9],
+  [cafe, 8, 8.8],
   [vintage, 11.6, 12.3],
   [empty, 12, 13],
   [snacks, 10.2, 10.8],

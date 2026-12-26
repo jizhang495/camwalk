@@ -32,8 +32,10 @@ export const bed: [Vec2, Vec2, Vec2, Vec2] = [from(3.4, 0.9), from(11.6, 0.9), f
 export const planter = 0.95
 /** Fence behind the tables, from the back of the café to the bed. */
 export const fence: Vec2[] = [from(0.15, 9.6), from(3.4, 9.6)]
-/** Wooden posts at the edges of the pavements. */
-export const posts: Vec2[] = [from(1.4, -1.35), from(4.6, -1.3), from(7.8, -1.25), from(11, -1.2)]
+/** Wooden posts: one before the bed, two at the sides of the cycle gap and one farther along that side. */
+export const posts: Vec2[] = [from(4.9, -1.3), from(4.1, -7.75), from(9.6, -7.75), from(-2.3, -7.8)]
+/** Pole with the sign at the end of the cycle route. */
+export const pole = from(-4, -7.8)
 /** Surround of the serving hatch on the west wall: metres from the front, then out. */
 export const hatch: [Vec2, Vec2, Vec2, Vec2] = [from(0, 3.02), from(0, 5.82), from(0.29, 5.82), from(0.29, 3.02)]
 
@@ -48,7 +50,7 @@ export const rails: Vec2[][] = [
   [beside(3.15, 1.1), beside(5.4, 1.1)],
 ]
 export const machine = beside(0.3, 0.72)
-export const plate: Vec2[] = [beside(3.5, 0.45), beside(4.5, 0.45)]
+export const plate: Vec2[] = [beside(4.5, 0.45), beside(3.5, 0.45)]
 
 const square = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
   [x - r, z - r],
@@ -58,7 +60,7 @@ const square = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
 ]
 
 export default {
-  bounds: [1132, -126, 1185, -98],
+  bounds: [1133, -133, 1183, -88],
   ways: Object.keys(kerbs),
   kerbs,
   // The great tree in the bed is 15 m high in the 2019 height survey.
@@ -75,6 +77,7 @@ export default {
     ['planter', bed, planter],
     ['hatch', hatch, 2.8],
     ['machine', square(machine, 0.2), 1.75],
+    ['pole', square(pole, 0.05), 3],
     ...posts.map((p, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => ['post-' + i, square(p, 0.08), 1.05]),
   ],
 } satisfies PlacePlan

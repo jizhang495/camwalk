@@ -46,6 +46,8 @@ function shop(k: Kit, s: Site) {
     k.ball(2.6, 2.6, -0.6, 0.1, 0.1, 0.1, 'light:#ffc170')
     k.ball(3.7, 2.66, -0.7, 0.1, 0.1, 0.1, 'light:#ffc170')
   })
+  // Boards between the window and the uprights.
+  for (const x of [1.67, 4.06]) k.box(x, 2.0, -0.02, 0.16, 2.1, 0.12, green)
   k.box(2.88, 3.03, 0.02, 2.5, 0.26, 0.1, green)
   k.box(2.88, 1.05, 0.07, 2.5, 0.1, 0.2, green)
   // Door on the left over one stone step.
@@ -168,7 +170,7 @@ const model: BuildingDetail = {
   id: 'w134383289',
   name: 'Flea Vintage',
   aliases: ['9 Norfolk Street'],
-  view: [1159, -123.5, 1161.6, -110.9, 3.6],
+  view: [1161.4, -118.6, 1161.6, -110.9, 3.6],
   mass(k, building) {
     onFront(k, building, 1, (s) => {
       shop(k, s)

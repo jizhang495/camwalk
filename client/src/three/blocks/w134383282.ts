@@ -271,8 +271,8 @@ function backs(k: Kit, s: Site) {
       sill(k, o, '#b7ad9a')
     }
   })
-  // The flank of No. 9 closes the front part of this side.
-  strip(k, s, C, D, [0, 4.6], { tops: 6.4, bands: rear })
+  // It runs behind the flank of No. 9 and closes the view over the low room there.
+  strip(k, s, C, D, [0, Math.hypot(C[0], C[1]) - 0.3], { tops: 6.4, bands: rear })
 }
 
 function roof(k: Kit, s: Site) {

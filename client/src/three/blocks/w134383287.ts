@@ -67,10 +67,9 @@ function shop(k: Kit, s: Site) {
   // Leaning board over the shop.
   k.box(W / 2, 3.5, 0.13, W - 0.16, 0.58, 0.05, '#e2e4e4', 0.16)
   k.box(W / 2, 3.24, 0.09, W - 0.12, 0.08, 0.2, '#c9cfd2')
-  k.box(0.52, 3.5, 0.165, 0.32, 0.4, 0.012, '#d98b3a', 0.16)
   // Round sign standing out from the wall.
   const [x, y, z, r] = [1.25, 4.18, 0.72, 0.46]
-  k.cyl(x, y, z, r, r, 0.07, '#2f63a6', 28, 0, 0, Math.PI / 2)
+  k.cyl(x, y, z, r, r, 0.05, '#2f63a6', 28, 0, 0, Math.PI / 2)
   board(k, x, y, z, 0.88, 0.88, (c, w) => {
     const m = w / 2
     c.fillStyle = '#2f63a6'

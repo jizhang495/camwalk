@@ -123,7 +123,7 @@ function roof(k: Kit, s: Site) {
 const model: BuildingDetail = {
   id: 'w134383288',
   name: '11 Norfolk Street',
-  view: [1163.4, -122, 1165.5, -109.6, 3.6],
+  view: [1167.2, -116.6, 1165.5, -109.6, 3.6],
   mass(k, building) {
     onFront(k, building, 1, (s) => {
       shop(k, s)

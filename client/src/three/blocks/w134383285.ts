@@ -12,7 +12,7 @@ import type { BuildingDetail } from './types'
 // https://capturingcambridge.org/petersfield/norfolk-street/13-norfolk-street/. The dormers are
 // also in https://www.geograph.org.uk/photo/3983832 (2014) and in a view of April 1974 on the
 // same page. Eaves and ridge follow the 2019 height survey. The depth of the lobby is an estimate.
-const red = coat('brick:#8d5138'),
+const red = coat('brick:#90644d'),
   taupe = '#8d8378',
   render = coat('dash:#8f765c'),
   stock = coat('gault:#cdb47d'),
@@ -182,7 +182,7 @@ function roof(k: Kit, s: Site) {
   k.cyl(m - 0.04, top + 0.26, mid, 0.17, 0.17, 0.07, '#8f4a38', 12, 0, 0, Math.PI / 2)
   eavesBoard(k, [0, 0], [W, 0], eaves, { trim: black, gutter: black, out: over, drop: over * t, ends: [0.05, 0.05] })
   for (const x of [2.7, 6.2]) {
-    dormer(k, x, { w: 1.2, eaves, slope: t, back: 1.35, side: 9.85, peak: 10.62, face: 'slate:#54585c', slate: 'slate:#6c6f73', trim: '#e3e2dc', frame: '#e9e8e3', cols: 2 })
+    dormer(k, x, { w: 1.2, eaves, slope: t, back: 1.35, side: 9.85, peak: 10.62, face: 'slate:#858b90', slate: 'slate:#7a7e83', trim: '#e3e2dc', frame: '#e9e8e3', cols: 2 })
     crest(k, [x, 10.62, -1.15], [x, 10.62, -4.1])
   }
 }
