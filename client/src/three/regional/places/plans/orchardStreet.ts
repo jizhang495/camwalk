@@ -41,6 +41,16 @@ export default {
   walls: [
     ['garden', gardenWall.line, gardenWall.deep, gardenWall.high],
     ['corner-rail', cornerBed, 0.14, 1.1],
+    // The wisteria stands out from the end wall of the cottages.
+    [
+      'wisteria',
+      [
+        [742.64, -169.83],
+        [745.36, -173.65],
+      ],
+      0.6,
+      2,
+    ],
   ],
   solids: [
     ...bedSolids,

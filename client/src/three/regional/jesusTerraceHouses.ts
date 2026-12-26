@@ -160,6 +160,8 @@ export function jesusTerrace(k: Kit, site: Feature) {
     })
     k.box((plot + last) / 2, 4.47, -10.02, last - plot, 0.1, 0.1, dark)
     yardRooms(k, rooms, base)
+    // The last yard building reaches past the end of the row, so its front shows over the garden wall.
+    brick(k, [end, -7], [43.4, -7], base, 3.58, sooty)
     gutter(k, plot, end + 0.12, 0, look.top)
     // Slim stacks on every party wall and at the south end, mostly with red pots.
     for (let i = 1; i < homes; i++)

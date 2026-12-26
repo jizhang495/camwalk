@@ -75,6 +75,10 @@ export function brandonSouth(k: Kit, site: Feature) {
     undefined,
     ring
   )
+  // The roof goes on over the recess in the west gable, which needs a ceiling.
+  const [x, z] = f.map([1.88, 6.65]),
+    [a, b] = [p[33], p[0]]
+  k.at(x, 0, z, Math.atan2(a[1] - b[1], b[0] - a[0]), () => k.box(0, brandonEaves + 0.02, 0, 3.72, 0.08, 2.6, '#cfcabd'))
   // The tall link rises out of the roofs along Prospect Row.
   riser(k, f, [30.65, 7.2], [40.1, 7.2], brandonEaves - 0.4, high)
   riser(k, f, [30.65, 11.7], [30.65, 7.2], brandonEaves - 0.4, high)

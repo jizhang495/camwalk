@@ -140,7 +140,7 @@ export function orchardShop(k: Kit, base: number, y: number) {
     base,
     y + 2.62,
     coat,
-    [opening(arch - 3.5, 0.84, y + 0.22, y + 2.42, 0.18)],
+    [opening(arch - 3.5, 0.85, y + 0.22, y + 2.42, 0.18)],
     (o) => {
       roundDoor(k, o.x, y + 0.22, {
         a: 0.42,
