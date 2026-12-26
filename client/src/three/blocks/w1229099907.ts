@@ -23,6 +23,8 @@ import {
   type Light,
 } from '../regional/bridgeLaneParts'
 import { plate } from '../regional/magdaleneRiver'
+import { tiled } from '../regional/hillsRoadStreet'
+import { axes } from '../regional/quaysidePlan'
 import { downpipe } from '../regional/quaysideParts'
 import { along, strip } from '../regional/wallFrame'
 import { doorSteps, zimbabweId } from '../regional/zimbabwePlan'
@@ -34,7 +36,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/5560993 (6 October 2017)
 // Cornice, ridge and the shared stack follow Wortley Lodge next door. The wing follows the 2022 height
 // survey. The number of bays in the lane front and the whole back are estimates.
-const buff = 'stock:#eadbb9',
+const buff = 'stock:#fbe9c6',
   arch = 'stock:#f3e6c6'
 const eaves = 7.65,
   ridge = 10.8,
@@ -58,6 +60,7 @@ const model: BuildingDetail = {
     const [u, v, s, t] = [b[0] - a[0], b[1] - a[1], d[0] - c[0], d[1] - c[1]]
     const m = ((c[0] - a[0]) * t - (c[1] - a[1]) * s) / (u * t - v * s)
     const end: Vec2 = [a[0] + u * m, a[1] + v * m]
+    paving(k, p)
     lane(k, p[0], p[1], foot(p[0], p[1]))
     gable(k, p[1], end, foot(p[1], p[2]))
     along(k, p[2], p[3], (w) => entrance(k, w, foot(p[2], p[3])))
@@ -101,6 +104,15 @@ const model: BuildingDetail = {
   },
 }
 export default model
+
+/** Worn setts between the flags and the kerb of the lane, and round the steps to Maltings Yard. */
+function paving(k: Kit, p: Vec2[]) {
+  if (k.scope === 'building') return
+  const [f, g] = [axes(p[0], p[1]), axes(p[1], p[2])],
+    setts = 'setts:#a9adb0'
+  tiled(k, [f.map([0, -1.3]), f.map([0, -2.35]), f.map([f.w, -2.35]), f.map([f.w, -1.3])], -0.036, setts)
+  tiled(k, [g.map([-2.35, 0]), g.map([-2.35, -3.7]), g.map([6.4, -3.7]), g.map([6.4, 0])], -0.037, setts)
+}
 
 /** Black flat edge of the wing. */
 const parapet = (k: Kit, w: number) => k.box(w / 2, wing + 0.07, 0.03, w + 0.12, 0.16, 0.2, black)
@@ -165,8 +177,24 @@ function gable(k: Kit, a: Vec2, b: Vec2, base: number) {
       end = 2.6,
       tread = (landing - foot) / (risers - 1)
     const y0 = -0.2
-    k.box((landing + end) / 2, (high - 0.05 + y0) / 2, out / 2, end - landing, high - 0.05 - y0, out, 'stock:#d9c6a0')
-    k.box((landing + end) / 2, high - 0.03, out / 2 + 0.01, end - landing + 0.02, 0.06, out + 0.03, 'stone:#a9a294')
+    k.box(
+      (landing + end) / 2,
+      (high - 0.05 + y0) / 2,
+      out / 2,
+      end - landing,
+      high - 0.05 - y0,
+      out,
+      'stock:#d9c6a0'
+    )
+    k.box(
+      (landing + end) / 2,
+      high - 0.03,
+      out / 2 + 0.01,
+      end - landing + 0.02,
+      0.06,
+      out + 0.03,
+      'stone:#a9a294'
+    )
     for (let i = 1; i < risers; i++) {
       const y = (high * i) / risers,
         x = foot + (i - 0.5) * tread
@@ -185,7 +213,15 @@ function gable(k: Kit, a: Vec2, b: Vec2, base: number) {
       const x = foot + ((end - 0.04 - foot) * i) / n,
         y = Math.min(high, ((x - foot) / (landing - foot)) * high)
       const post = i === 0 || i === n || i === 12
-      k.box(x, y + top / 2 + (post ? 0.02 : 0), z, post ? 0.04 : 0.016, top + (post ? 0.04 : -0.06), post ? 0.04 : 0.016, black)
+      k.box(
+        x,
+        y + top / 2 + (post ? 0.02 : 0),
+        z,
+        post ? 0.04 : 0.016,
+        top + (post ? 0.04 : -0.06),
+        post ? 0.04 : 0.016,
+        black
+      )
     }
   })
 }
@@ -202,6 +238,15 @@ function entrance(k: Kit, w: number, base: number) {
   lining(k, roundRing(x, foot, out * 2, spring), 0, -0.03, buff)
   lining(k, roundRing(x, foot, inner * 2, spring), -0.03, -0.2, white)
   archedDoor(k, x, foot, inner * 2, spring, -0.2, '#e4e2da')
+  // White panels over the dark ones of the shared door.
+  const h = spring - foot
+  for (const s of sides)
+    for (const [y, high] of [
+      [0.17, 0.2],
+      [0.47, 0.28],
+      [0.8, 0.24],
+    ])
+      k.box(x + s * inner * 0.42, foot + h * y, -0.133, inner * 0.5, h * high - 0.07, 0.016, '#d3d1c8')
   k.box(x + 0.85, foot + 1.35, 0.02, 0.12, 0.2, 0.03, 'metal:#a5a9ab')
   parapet(k, w)
 }

@@ -1,16 +1,15 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { lining } from './bridgeLaneParts'
 import { pitch, plate, rect, type Point } from './magdaleneRiver'
 
 // Brickwork, black timber and roofs of Bishop Bateman Court. Painters of openings work in the frame
 // of a wall: X from its left end as seen from outside, Y above the foundation, +Z facing outdoors.
-export const buff = 'stock:#f0d9b4',
-  soldier = 'stock:#e6c795',
+export const buff = 'stock:#ffe8c2',
+  soldier = 'stock:#f4d6a4',
   black = 'matte:#24262a',
   board = 'matte:#1d1f23',
   slate = 'slate:#8d8b89',
-  rafter = 'matte:#6d3a2a',
+  rafter = 'matte:#4c3427',
   red = 'matte:#8f3226',
   strut = 'matte:#4d211d',
   sillStone = 'stone:#b9b0a0',
@@ -63,7 +62,7 @@ export function envelope(
 /** An opening of any outline, cut by the caller with `plate` and lined here in brick. */
 export type Gap = { ring: Vec2[]; deep: number; fill: (k: Kit) => void }
 const sill = (k: Kit, x: number, y: number, w: number) =>
-  k.box(x, y - 0.035, 0.02, w + 0.08, 0.07, 0.2, sillStone)
+  k.box(x, y - 0.02, 0.02, w + 0.08, 0.07, 0.2, sillStone)
 
 /** Tall window with a black frame. Wide ones stand deep in the brick, with a low panel and one casement. */
 export function slot(x: number, y: number, w: number, h: number, deep: number, light = false): Gap {
@@ -82,7 +81,7 @@ export function slot(x: number, y: number, w: number, h: number, deep: number, l
         k.box(x - w * 0.18, y + h / 2, z + 0.02, t, h - 2 * t, 0.07, black)
         k.box(x, y + 0.2, z + 0.02, w - 2 * t, 0.32, 0.06, board)
       }
-      k.box(x, y - 0.035, 0.02 - deep / 2, w + 0.06, 0.07, deep + 0.12, sillStone)
+      k.box(x, y - 0.02, 0.02 - deep / 2, w + 0.06, 0.07, deep + 0.12, sillStone)
     },
   }
 }
@@ -116,7 +115,8 @@ export function office(x: number, w: number, y = 0.7, h = 1.32): Gap {
       }
       k.box(x, y + h / 2, -0.095, 0.1, h - 0.18, 0.08, black)
       for (const s of sides)
-        for (const t of sides) k.box(x + s * (w / 4) + t * (w / 4 - 0.08), y + h / 2, -0.105, 0.035, h - 0.2, 0.05, board)
+        for (const t of sides)
+          k.box(x + s * (w / 4) + t * (w / 4 - 0.08), y + h / 2, -0.105, 0.035, h - 0.2, 0.05, board)
       sill(k, x, y, w)
     },
   }
@@ -138,6 +138,16 @@ export function doorway(x: number, w: number, h = 2.35, deep = 0.95, base = 0): 
   }
 }
 
+/** Line an opening from the face back to a depth, with its bricks at their true size. */
+export function reveal(k: Kit, ring: Vec2[], deep: number, tint: string) {
+  ring.forEach(([x, y], i) => {
+    const [u, v] = ring[(i + 1) % ring.length],
+      upright = Math.abs(v - y) > Math.abs(u - x)
+    const at = (a: number, b: number, d: number): Vec2 => (upright ? [d, b] : [a, d])
+    k.tri([x, y, 0], [u, v, 0], [u, v, -deep], tint, [at(x, y, 0), at(u, v, 0), at(u, v, deep)])
+    k.tri([x, y, 0], [u, v, -deep], [x, y, -deep], tint, [at(x, y, 0), at(u, v, deep), at(x, y, deep)])
+  })
+}
 /** A brick wall of any outline with its openings lined and filled. */
 export function brickwork(k: Kit, outline: Vec2[], gaps: Gap[], tint = buff) {
   plate(
@@ -147,7 +157,7 @@ export function brickwork(k: Kit, outline: Vec2[], gaps: Gap[], tint = buff) {
     tint
   )
   for (const g of gaps) {
-    lining(k, g.ring, 0, -g.deep, tint)
+    reveal(k, g.ring, g.deep, tint)
     g.fill(k)
   }
 }
@@ -234,10 +244,33 @@ export function oriel(k: Kit, x: number, pipe = true) {
   // Its own small slate roof stands forward of the main eaves, hipped at both ends.
   const e = w / 2 + 0.16,
     [front, y0, y1, back] = [1.12, 8.12, 8.72, -0.35]
-  pitch(k, [[x - e, y0, front], [x + e, y0, front], [x + e - 0.3, y1, back], [x - e + 0.3, y1, back]], slate)
+  pitch(
+    k,
+    [
+      [x - e, y0, front],
+      [x + e, y0, front],
+      [x + e - 0.3, y1, back],
+      [x - e + 0.3, y1, back],
+    ],
+    slate
+  )
   for (const s of sides)
-    pitch(k, [[x + s * e, y0, front], [x + s * e, y0 - 0.05, -0.1], [x + s * (e - 0.3), y1, back]], slate)
-  quad([x - e, y0 - 0.02, front], [x + e, y0 - 0.02, front], [x + e, y0 - 0.02, 0], [x - e, y0 - 0.02, 0], rafter)
+    pitch(
+      k,
+      [
+        [x + s * e, y0, front],
+        [x + s * e, y0 - 0.05, -0.1],
+        [x + s * (e - 0.3), y1, back],
+      ],
+      slate
+    )
+  quad(
+    [x - e, y0 - 0.02, front],
+    [x + e, y0 - 0.02, front],
+    [x + e, y0 - 0.02, 0],
+    [x - e, y0 - 0.02, 0],
+    rafter
+  )
   k.box(x, y0 - 0.03, front, 2 * e + 0.02, 0.1, 0.05, black)
   for (let i = 0; i < 5; i++) k.box(x + (i / 2 - 1) * 0.86, y0 - 0.1, 0.9, 0.09, 0.14, 0.42, rafter)
   if (!pipe) return

@@ -10,7 +10,12 @@ import type { OpenFloor } from './homePlan'
 export const batemanId = 'w27539153'
 
 /** A street front. Q runs along it from the round corner, D runs into the building. */
-export type Range = { at: (q: number, d: number) => Vec2; end: number }
+export type Range = {
+  at: (q: number, d: number) => Vec2
+  /** Q and D of a map point. */
+  local: (p: Vec2) => Vec2
+  end: number
+}
 export type Court = {
   lane: Range
   street: Range
@@ -36,6 +41,17 @@ export const piers: Vec2[] = [
 export const shop = { left: -31, right: 23, glass: 6.15, plinth: 6.6 }
 export const stair = { wide: 1.2, long: 4.4 }
 export const step = 23.65
+/** Doorways that stand back in the brick: middle and width in metres from the outer corner, and depth. */
+export type Recess = { s: number; w: number; deep: number }
+export const laneDoor: Recess = { s: 11.6, w: 1.3, deep: 0.95 }
+export const streetDoors: Recess[] = [
+  { s: 11.6, w: 1.6, deep: 0.95 },
+  { s: 15.2, w: 1.7, deep: 0.95 },
+]
+/** Gateway in the low east end, as far as its iron gate. */
+export const gateway: Recess = { s: 31.86, w: 2.6, deep: 1.45 }
+/** Covered stair before the south gable: from the lane along the gable, and its depth. */
+export const porch = { l: 3, r: 9.4, out: 1.75 }
 
 const less = (a: Vec2, b: Vec2): Vec2 => [a[0] - b[0], a[1] - b[1]]
 const dot = (a: Vec2, b: Vec2) => a[0] * b[0] + a[1] * b[1]
@@ -63,7 +79,11 @@ export function courtPlan(site: Feature): Court | undefined {
       centre[0] + along[0] * q + inward[0] * (d - reach),
       centre[1] + along[1] * q + inward[1] * (d - reach),
     ]
-    return { at, end: dot(less(end, centre), along) }
+    const local = (p: Vec2): Vec2 => {
+      const c = less(p, centre)
+      return [dot(c, along), dot(c, inward) + reach]
+    }
+    return { at, local, end: dot(less(end, centre), along) }
   }
   const street = range(v, p[9])
   street.end -= 4.3
@@ -100,6 +120,10 @@ if (site && plan) {
     lane.at(r, pier),
     lane.at(l, pier),
   ]
+  const notch = (range: Range, { s, w, deep: d }: Recess) => {
+    const [l, r] = [corner + s - w / 2, corner + s + w / 2]
+    return [range.at(l, 0), range.at(l, d), range.at(r, d), range.at(r, 0)]
+  }
   batemanOpen.set(site, {
     solid: [
       [
@@ -107,10 +131,18 @@ if (site && plan) {
         ...bow,
         lane.at(corner - stair.wide, 0.1),
         lane.at(corner, 0),
+        ...notch(lane, laneDoor),
         lane.at(from, 0),
         lane.at(from, deep),
         lane.at(lane.end, deep),
         ...p.slice(0, 10),
+        ...[gateway, ...[...streetDoors].reverse()].flatMap((r) => notch(street, r).reverse()),
+      ],
+      [
+        lane.at(lane.end - 0.1, porch.l),
+        lane.at(lane.end - 0.1, porch.r),
+        lane.at(lane.end + porch.out, porch.r),
+        lane.at(lane.end + porch.out, porch.l),
       ],
       ...piers.map(([l, r]) => box(l, r)),
       box(lane.end - 0.7, lane.end),

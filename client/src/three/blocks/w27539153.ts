@@ -1,16 +1,20 @@
 import type { Vec2 } from '../../geo'
 import { foundationLevel, wallProfile } from '../foundations'
-import type { Kit } from '../kit'
+import { terrain, type Kit } from '../kit'
 import {
   batemanId,
   corner,
   courtPlan,
   depth,
+  gateway,
+  laneDoor,
   piers,
+  porch,
   reach,
   shop,
   stair,
   step,
+  streetDoors,
   undercroft,
   type Court,
   type Range,
@@ -22,7 +26,6 @@ import {
   braces,
   brickwork,
   buff,
-  disc,
   doorway,
   envelope,
   eye,
@@ -40,7 +43,10 @@ import {
   type Gap,
   type Plane,
 } from '../regional/batemanParts'
-import { footway, lining } from '../regional/bridgeLaneParts'
+import { footway } from '../regional/bridgeLaneParts'
+import { tiled } from '../regional/hillsRoadStreet'
+import { strip as band } from '../regional/madingleyRoad'
+import { paveWay } from '../regional/quaysideParts'
 import { pitch, plate, rect, type Point } from '../regional/magdaleneRiver'
 import { along, strip } from '../regional/wallFrame'
 import type { BuildingDetail } from './types'
@@ -62,7 +68,7 @@ import type { BuildingDetail } from './types'
 const eaves = 8.35,
   rise = 0.52,
   ridge = 6.3,
-  low = 5.4,
+  low = 5.6,
   court = 5.15,
   over = 0.8
 const peak = eaves + rise * ridge
@@ -111,19 +117,37 @@ const start = [3.05, 3.92, 9.2, 10.1]
 
 /** Brick courses on end over the ground-floor openings, and the pipes at the corners. */
 function trim(k: Kit, spans: Vec2[]) {
-  for (const [l, r, y = 2.02] of spans as [number, number, number?][]) onEnd(k, Math.min(l, r), Math.max(l, r), y)
+  for (const [l, r, y = 2.02] of spans as [number, number, number?][])
+    onEnd(k, Math.min(l, r), Math.max(l, r), y)
 }
 const cornerPipe = (k: Kit, x: number, top: number) => {
   k.cyl(x, top / 2, 0.08, 0.05, 0.05, top, black, 7)
   for (let y = 0.6; y < top; y += 1.8) k.cyl(x, y, 0.08, 0.066, 0.066, 0.07, black, 7)
 }
 
+/**
+ * Flags, a stone kerb and double yellow lines along the lane front. The mapped carriageway runs up to
+ * the wall, so they lie on its edge, like those on the west side in `bridgeLaneStreet.ts`.
+ */
+function pavement(k: Kit, lane: Range) {
+  if (k.scope === 'building') return
+  const wide = 1.25,
+    line = (d: number) => [lane.at(corner + 0.3, -d), lane.at(lane.end + 0.4, -d)],
+    [a, b] = line(0),
+    [c, d] = line(wide),
+    long = Math.hypot(b[0] - a[0], b[1] - a[1])
+  tiled(k, [a, c, d, b], -0.003, 'flags:#c4bdb0', [(b[0] - a[0]) / long, (b[1] - a[1]) / long])
+  terrain(k, () => {
+    band(k, line(wide), -0.06, 0.06, -0.001, -0.001, 'stone:#a7a298')
+    for (const r of [0.22, 0.36]) band(k, line(wide + r), -0.03, 0.03, 0.001, 0.001, 'marking:#d7b653')
+  })
+}
 function laneFront(k: Kit, lane: Range, foot: Foot) {
   const [a, b] = [lane.at(corner, 0), lane.at(lane.end, 0)],
     base = foot(a, b)
+  pavement(k, lane)
   // X is S here. The front runs from the round corner on the left to the gable on the right.
   along(k, a, b, (w) => {
-    footway(k, w)
     const at = (q: number) => q - corner,
       { from, clear, pier, deep } = undercroft
     const gaps = [
@@ -135,14 +159,22 @@ function laneFront(k: Kit, lane: Range, foot: Foot) {
       office(1.85, 1.8),
       office(5.05, 1.9),
       office(8.35, 1.9),
-      doorway(11.6, 1.3),
+      doorway(laneDoor.s, laneDoor.w, 2.35, laneDoor.deep),
     ]
     const stands = [...piers.map(([l, r]): Vec2 => [at(l), at(r)]), [w - 0.7, w] as Vec2]
     const outline: Vec2[] = [
       [0, base],
       [at(from), base],
     ]
-    for (const [l, r] of stands) outline.push(...([[outline.at(-1)![0], clear], [l, clear], [l, base], [r, base]] as Vec2[]))
+    for (const [l, r] of stands)
+      outline.push(
+        ...([
+          [outline.at(-1)![0], clear],
+          [l, clear],
+          [l, base],
+          [r, base],
+        ] as Vec2[])
+      )
     outline.push([w, 8.15], [2, 8.15], [0, 8.03])
     brickwork(k, outline, gaps)
     trim(k, [
@@ -189,11 +221,13 @@ function streetFront(k: Kit, street: Range, foot: Foot) {
   const [a, b] = [street.at(street.end, 0), street.at(corner, 0)],
     base = foot(a, b)
   along(k, a, b, (w) => {
+    // Flags in the recesses and up to the brick.
+    paveWay(k, 0, w, 1.2, 'flags:#c4bdb0', 0.5)
     // S runs from the round corner on the right to the low east end on the left.
     const at = (s: number) => w - s,
       drop = at(step - corner)
-    const gate = 29.9 - corner,
-      half = 1.3,
+    const gate = gateway.s,
+      half = gateway.w / 2,
       head = 2.95
     const arch: Vec2[] = [
       [at(gate) - half, 0],
@@ -213,10 +247,9 @@ function streetFront(k: Kit, street: Range, foot: Foot) {
       eye(at(18.5), 1.42, 0.3),
       ...[1.85, 5.05, 8.35, 21.4, 24.6].map((s) => office(at(s), s < 20 ? 1.9 : 1.7)),
       office(at(27.6), 1.15),
-      doorway(at(11.6), 1.6),
-      doorway(at(15.2), 1.7),
+      ...streetDoors.map(({ s, w, deep }) => doorway(at(s), w, 2.35, deep)),
       doorway(at(gate + 3.3), 0.95, 2.15, 0.3),
-      eye(at(gate + 3.4), 4.05, 0.44),
+      eye(at(gate + 3.4), 4.1, 0.44),
       slot(at(gate - 0.6), 3.7, 0.36, 1.05, 0.15),
       {
         ring: arch,
@@ -254,8 +287,8 @@ function streetFront(k: Kit, street: Range, foot: Foot) {
     oriel(k, at(24.72))
     cornerPipe(k, 0.12, low - 0.2)
     // Low eaves of the east end, then the brick return above its slope.
-    k.box(drop / 2, low - 0.12, 0.32, drop, 0.12, 0.14, black)
-    k.box(drop / 2, low - 0.08, 0.16, drop, 0.04, 0.34, rafter)
+    k.box(drop / 2, low - 0.6, 0.38, drop, 0.12, 0.12, black)
+    k.box(drop / 2, low - 0.62, 0.17, drop, 0.04, 0.34, rafter)
     k.at(drop, 0, 0, -Math.PI / 2, () => {
       const turn = (d: number): number => -d
       plate(
@@ -269,7 +302,14 @@ function streetFront(k: Kit, street: Range, foot: Foot) {
         [],
         buff
       )
-      strip(k, [turn(3.05), eaves + rise * 3.05 + 0.02, 0.05], [turn(-over), eaves - rise * over + 0.02, 0.05], 0.16, 0.1, black)
+      strip(
+        k,
+        [turn(3.05), eaves + rise * 3.05 + 0.02, 0.065],
+        [turn(-over), eaves - rise * over + 0.02, 0.065],
+        0.16,
+        0.1,
+        black
+      )
     })
   })
 }
@@ -295,7 +335,14 @@ function roofs(k: Kit, plan: Court) {
     // Boards under the open eaves.
     pitch(
       k,
-      ([[0, eave, 0.13], [end, eave, 0.13], [end, 0.02, 0.13], [0, 0.02, 0.13]] as Point[]).map(([q, d, t]): Point => {
+      (
+        [
+          [0, eave, 0.13],
+          [end, eave, 0.13],
+          [end, 0.02, 0.13],
+          [0, 0.02, 0.13],
+        ] as Point[]
+      ).map(([q, d, t]): Point => {
         const [x, z] = place([q, d])
         return [x, eaves + rise * d - t, z]
       }),
@@ -306,12 +353,13 @@ function roofs(k: Kit, plan: Court) {
     along(k, a, b, (w) => {
       const n = Math.round(w / 0.46),
         lean = Math.atan(rise)
-      for (let i = 0; i < n; i++)
-        k.box(((i + 0.5) * w) / n, eaves - 0.38, 0.38, 0.075, 0.15, 0.9, rafter, lean)
+      for (let i = 0; i < n; i++) k.box(((i + 0.5) * w) / n, eaves - 0.38, 0.38, 0.075, 0.15, 0.9, rafter, lean)
       // Slate edge and a black gutter board.
       k.box(w / 2, eaves - rise * over + 0.0, over + 0.02, w, 0.09, 0.05, black)
     })
-    const [c, d] = flip ? [range.at(mitre, edge), range.at(end, edge)] : [range.at(end, edge), range.at(mitre, edge)]
+    const [c, d] = flip
+      ? [range.at(mitre, edge), range.at(end, edge)]
+      : [range.at(end, edge), range.at(mitre, edge)]
     along(k, c, d, (w) => k.box(w / 2, court - 0.52, 0.02, w, 0.1, 0.12, black))
   }
   const place = (p: Vec2) => street.at(...p),
@@ -346,7 +394,6 @@ function roofs(k: Kit, plan: Court) {
     return [x, 9.9, z]
   })
   strip(k, corners[0], corners[1], 0.07, 0.16, lead)
-  k.at(...level(street, step + 3.6, 1.55, low + fall * 1.55), plan.yaw, () => {})
   along(k, street.at(step + 4.4, 1.45), street.at(step + 3.2, 1.45), (w) => {
     k.box(w / 2, low + fall * 1.45 + 0.05, 0, w, 1.15, 0.07, 'metal:#83888a', -Math.atan(1 / fall))
     k.box(w / 2, low + fall * 1.45 + 0.07, 0.03, w - 0.16, 1, 0.07, pane, -Math.atan(1 / fall))
@@ -366,16 +413,13 @@ function roofs(k: Kit, plan: Court) {
     })
   }
 }
-const level = (range: Range, q: number, d: number, y: number): [number, number, number] => {
-  const [x, z] = range.at(q, d)
-  return [x, y, z]
-}
 
 /** South gable towards WYNG Gardens, with its broad stack and a covered stair at the first floor. */
 function gable(k: Kit, lane: Range, base: number) {
   const { deep, clear, pier } = undercroft
   along(k, lane.at(lane.end, 0), lane.at(lane.end, depth), (w) => {
-    const top = (d: number) => Math.min(eaves + rise * d, behind[0] + behind[2] * d, back[0] + back[2] * d) - 0.03
+    const top = (d: number) =>
+      Math.min(eaves + rise * d, behind[0] + behind[2] * d, back[0] + back[2] * d) - 0.03
     const arched: Vec2[] = [
       [5.35, 8.95],
       [6.45, 8.95],
@@ -420,33 +464,62 @@ function gable(k: Kit, lane: Range, base: number) {
       [ridge, 8.5],
       [8.5, w + 0.3],
     ])
-      strip(
-        k,
-        [c, top(c) + 0.02, 0.07],
-        [d, top(d) + 0.02, 0.07],
-        0.13,
-        0.12,
-        'matte:#3a3733'
-      )
+      strip(k, [c, top(c) + 0.02, 0.07], [d, top(d) + 0.02, 0.07], 0.13, 0.12, 'matte:#3a3733')
     // The stack rises in the plane of the gable.
     k.box(5.75, 12.05, -0.42, 3.1, 2.7, 0.84, buff)
     k.box(5.75, 13.43, -0.42, 3.16, 0.07, 0.9, 'stone:#7d7a72')
     // Covered stair: a brick cheek on the lane side, timber posts and a door under a slated gable.
-    const out = 1.75,
-      [l, r, mid] = [3, 9.4, 6.2],
+    const { l, r, out } = porch,
+      mid = (l + r) / 2,
       ridgeY = 5.75,
       eaveY = 2.85,
       slope = (ridgeY - eaveY) / (mid - l)
     const under = (x: number) => ridgeY - slope * Math.abs(x - mid) - 0.14
-    plate(k, [[l, base], [4.9, base], [4.9, under(4.9)], [l, under(l)]], [], buff, out)
+    plate(
+      k,
+      [
+        [l, base],
+        [4.9, base],
+        [4.9, under(4.9)],
+        [l, under(l)],
+      ],
+      [],
+      buff,
+      out
+    )
     k.at(l, 0, 0, -Math.PI / 2, () => plate(k, rect(0, base, out, under(l)), [], buff))
-    plate(k, [[4.9, base], [r, base], [r, under(r)], [r, 2.6], [4.9, 2.6]], [], buff, out - 0.02)
+    plate(
+      k,
+      [
+        [4.9, base],
+        [r, base],
+        [r, under(r)],
+        [r, 2.6],
+        [4.9, 2.6],
+      ],
+      [],
+      buff,
+      out - 0.02
+    )
     k.at(r, 0, out - 0.02, Math.PI / 2, () => plate(k, rect(0, base, out - 0.02, under(r)), [], buff))
-    plate(k, [[4.9, 2.6], [r, 2.6], [r, under(r)], [mid, under(mid)], [4.9, under(4.9)]], [], 'matte:#6a4b36', 0.35)
+    plate(
+      k,
+      [
+        [4.9, 2.6],
+        [r, 2.6],
+        [r, under(r)],
+        [mid, under(mid)],
+        [4.9, under(4.9)],
+      ],
+      [],
+      'matte:#6a4b36',
+      0.35
+    )
     k.box((4.9 + r) / 2, 2.62, out / 2, r - 4.9, 0.06, out - 0.06, 'matte:#6f675c')
     k.box(6.1, 3.68, 0.38, 1, 2.05, 0.05, 'matte:#7c3524')
     k.box(6.95, 3.68, 0.38, 0.6, 2.05, 0.05, pane)
-    for (const x of [4.95, 5.55, 7.35, r - 0.06]) k.box(x, (2.6 + under(x)) / 2, out - 0.06, 0.12, under(x) - 2.6, 0.12, 'matte:#8a6a4c')
+    for (const x of [4.95, 5.55, 7.35, r - 0.06])
+      k.box(x, (2.6 + under(x)) / 2, out - 0.06, 0.12, under(x) - 2.6, 0.12, 'matte:#8a6a4c')
     for (let i = 0; i < 24; i++) {
       const x = 5.05 + i * 0.182
       if (under(x) > 3.5) k.box(x, 3.1, out - 0.06, 0.035, 0.9, 0.035, 'matte:#8a6a4c')
@@ -455,7 +528,16 @@ function gable(k: Kit, lane: Range, base: number) {
     for (const s of sides) {
       const e = mid + s * (mid - l + 0.35),
         y = ridgeY - slope * (mid - l + 0.35)
-      pitch(k, [[e, y, out + 0.25], [mid, ridgeY, out + 0.25], [mid, ridgeY, 0], [e, y, 0]], slate)
+      pitch(
+        k,
+        [
+          [e, y, out + 0.25],
+          [mid, ridgeY, out + 0.25],
+          [mid, ridgeY, 0],
+          [e, y, 0],
+        ],
+        slate
+      )
       strip(k, [e, y - 0.02, out + 0.22], [mid, ridgeY - 0.02, out + 0.22], 0.16, 0.06, 'matte:#3a3733')
     }
   })
@@ -466,11 +548,20 @@ function eastEnd(k: Kit, street: Range, p: Vec2[], foot: Foot) {
   const [a, b] = [street.at(street.end, depth), street.at(street.end, 0)]
   along(k, a, b, (w) => {
     brickwork(k, rect(0, foot(a, b), w, low - 0.1), [eye(9.2, 4.4, 0.3)])
-    k.box(w / 2, low - 0.12, 0.3, w, 0.1, 0.12, 'metal:#a8adaf')
-    k.box(w / 2, low - 0.07, 0.15, w, 0.04, 0.32, rafter)
+    k.box(w / 2, low - 0.58, 0.37, w, 0.1, 0.12, 'metal:#a8adaf')
+    k.box(w / 2, low - 0.62, 0.17, w, 0.04, 0.34, rafter)
     // Canopy of ribbed glass over the bins.
     const [l, r, y0, y1, out] = [w - 5, w - 0.5, 3.5, 2.95, 1.35]
-    pitch(k, [[l, y1, out], [r, y1, out], [r, y0, 0.02], [l, y0, 0.02]], 'glass:#5a615c')
+    pitch(
+      k,
+      [
+        [l, y1, out],
+        [r, y1, out],
+        [r, y0, 0.02],
+        [l, y0, 0.02],
+      ],
+      'glass:#5a615c'
+    )
     for (let i = 0; i <= 7; i++) {
       const x = l + ((r - l) * i) / 7
       k.rod(x, y0 + 0.03, 0.02, x, y1 + 0.03, out, 0.03, 'matte:#6b665b', 4)
@@ -482,7 +573,12 @@ function eastEnd(k: Kit, street: Range, p: Vec2[], foot: Foot) {
   const yard = (c: Vec2, d: Vec2, gate: boolean) =>
     along(k, c, d, (w) => {
       const base = foot(c, d)
-      plate(k, rect(0, base, w, wallTop), gate ? [rect(w / 2 - 0.5, 0.02, w / 2 + 0.5, wallTop - 0.05)] : [], 'stock:#cdbd9c')
+      plate(
+        k,
+        rect(0, base, w, wallTop),
+        gate ? [rect(w / 2 - 0.5, 0.02, w / 2 + 0.5, wallTop - 0.05)] : [],
+        'stock:#cdbd9c'
+      )
       k.box(w / 2, wallTop + 0.04, -0.11, w + 0.02, 0.1, 0.27, 'stock:#a39a86')
       if (!gate) return
       for (const s of sides) k.box(w / 2 + s * 0.62, 1.12, 0, 0.26, 2.24, 0.3, 'stock:#f3e6c6')
@@ -521,8 +617,17 @@ function eastEnd(k: Kit, street: Range, p: Vec2[], foot: Foot) {
       const [y0, y1] = [height(c), height(d)]
       brickwork(
         k,
-        [[0, foot(c, d)], [w, foot(c, d)], [w, y1 - 0.02], [0, y0 - 0.02]],
-        w > 6 ? [office(2, 1.3, 0.9, 1), doorway(5.2, 1, 2.1, 0.14)] : w > 4.2 ? [slot(w / 2, 0.9, 0.5, 1.1, 0.14)] : []
+        [
+          [0, foot(c, d)],
+          [w, foot(c, d)],
+          [w, y1 - 0.02],
+          [0, y0 - 0.02],
+        ],
+        w > 6
+          ? [office(2, 1.3, 0.9, 1), doorway(5.2, 1, 2.1, 0.14)]
+          : w > 4.2
+            ? [slot(w / 2, 0.9, 0.5, 1.1, 0.14)]
+            : []
       )
       strip(k, [-0.02, y0, 0.05], [w + 0.02, y1, 0.05], 0.12, 0.1, black)
     })
@@ -531,11 +636,27 @@ function eastEnd(k: Kit, street: Range, p: Vec2[], foot: Foot) {
 
 /** Two storeys of brick to the court, and bands of dormer lights in the steep slope above. */
 function courtSide(k: Kit, { lane, street }: Court, p: Vec2[], foot: Foot) {
-  const runs: [Vec2, Vec2][] = [
-    [p[0], p[1]],
-    [p[1], p[2]],
+  // The wall goes up to the underside of the slates, wherever the mapped line leaves their level edge.
+  const top = (range: Range, q: Vec2) => back[0] + back[2] * range.local(q)[1] - 0.02
+  const runs: [Vec2, Vec2, Range][] = [
+    [p[0], p[1], lane],
+    [p[1], p[2], street],
   ]
-  for (const [a, b] of runs) {
+  // Above the store the same wall closes the roof of the east end.
+  along(k, p[2], street.at(street.end, depth), (w) =>
+    plate(
+      k,
+      [
+        [0, 1.5],
+        [w, 1.5],
+        [w, court - 0.02],
+        [0, top(street, p[2])],
+      ],
+      [],
+      buff
+    )
+  )
+  for (const [a, b, range] of runs) {
     along(k, a, b, (w) => {
       const gaps: Gap[] = []
       const n = Math.floor(w / 3.7)
@@ -544,10 +665,19 @@ function courtSide(k: Kit, { lane, street }: Court, p: Vec2[], foot: Foot) {
         gaps.push(slot(x - 0.4, 3, 0.4, 1.5, 0.15), slot(x + 0.4, 3, 0.4, 1.5, 0.15))
         gaps.push(i % 3 === 1 ? doorway(x, 1.2, 2.15, 0.4) : office(x, 1.5, 0.85, 1.15))
       }
-      brickwork(k, rect(0, foot(a, b), w, court - 0.02), gaps)
+      brickwork(
+        k,
+        [
+          [0, foot(a, b)],
+          [w, foot(a, b)],
+          [w, top(range, b)],
+          [0, top(range, a)],
+        ],
+        gaps
+      )
       cornerPipe(k, w * 0.52, court - 0.3)
       // Dormers follow the depth of the slope, not the line of the wall, which leaves it a little.
-      const z = -(inSlope(6.75) - depth) * -1
+      const z = inSlope(6.75) - depth
       for (let i = 0; i < Math.floor(w / 6.5); i++) {
         const x = ((i + 0.5) * w) / Math.floor(w / 6.5)
         k.box(x, 7.42, z - 0.62, 3.1, 1.36, 1.3, black)
@@ -560,12 +690,14 @@ function courtSide(k: Kit, { lane, street }: Court, p: Vec2[], foot: Foot) {
       }
     })
   }
-  void lane
-  void street
 }
 
 const rad = Math.PI / 180
-const polar = (turn: number, r: number, y: number): Point => [r * Math.sin(turn * rad), y, r * Math.cos(turn * rad)]
+const polar = (turn: number, r: number, y: number): Point => [
+  r * Math.sin(turn * rad),
+  y,
+  r * Math.cos(turn * rad),
+]
 
 /** The round timber corner, as last photographed in October 2019. Taken down in March 2026. */
 function roundCorner(k: Kit, plan: Court) {
@@ -591,7 +723,8 @@ function roundCorner(k: Kit, plan: Court) {
   returns(street.at(corner, 0), street.at(corner, inner), true, [])
   returns(lane.at(corner, inner), lane.at(corner, 0), false, [])
   along(k, lane.at(corner, inner), lane.at(corner, 0), (w) => {
-    for (const x of [w - 1.35, w - 1]) k.cyl(x, 2.45, 0.02, 0.105, 0.105, 0.05, 'matte:#141516', 12, Math.PI / 2)
+    for (const x of [w - 1.35, w - 1])
+      k.cyl(x, 2.45, 0.02, 0.105, 0.105, 0.05, 'matte:#141516', 12, Math.PI / 2)
     // Brick stair to the first floor along the return, with a black handrail.
     const n = 18,
       top = 3.35
@@ -599,7 +732,15 @@ function roundCorner(k: Kit, plan: Court) {
       const y = ((i + 1) * top) / n,
         x = w + 0.05 - ((i + 0.5) * stair.long) / n
       k.box(x, y / 2 - 0.06, stair.wide / 2, stair.long / n + 0.001, y + 0.12, stair.wide, 'stock:#dcbf94')
-      k.box(x + 0.012, y - 0.02, stair.wide / 2, stair.long / n + 0.03, 0.05, stair.wide + 0.02, 'stock:#c7a173')
+      k.box(
+        x + 0.012,
+        y - 0.02,
+        stair.wide / 2,
+        stair.long / n + 0.03,
+        0.05,
+        stair.wide + 0.02,
+        'stock:#c7a173'
+      )
     }
     const z = stair.wide - 0.05
     k.rod(w + 0.1, 1.05, z, w - stair.long + 0.2, top + 0.9, z, 0.028, black, 7)
@@ -614,6 +755,13 @@ function roundCorner(k: Kit, plan: Court) {
     }
   })
 
+  if (k.scope === 'district')
+    terrain(k, () => {
+      // Pavement round the shop, inside the mapped outline.
+      const edge = [-42, -28, -14, 0, 14, 28, 42].map((t) => plan.round(t, 8.6))
+      for (let i = 1; i < edge.length; i++)
+        k.convexGround([plan.round(0, 2), edge[i - 1], edge[i]], -0.034, 'flags:#c4bdb0')
+    })
   k.at(centre[0], 0, centre[1], yaw, () => {
     const wall = (turn: number, r: number, paint: () => void) => {
       const [x, , z] = polar(turn, r, 0)
@@ -628,7 +776,9 @@ function roundCorner(k: Kit, plan: Court) {
         [c, s] = [Math.cos(yaw), Math.sin(yaw)]
       return [x * c - z * s, under + 0.02, x * s + z * c]
     }
-    const arc = Array.from({ length: 9 }, (_, i) => polar(ends[0] + ((ends[1] - ends[0]) * i) / 8, R - 0.03, under + 0.02))
+    const arc = Array.from({ length: 9 }, (_, i) =>
+      polar(ends[0] + ((ends[1] - ends[0]) * i) / 8, R - 0.03, under + 0.02)
+    )
     pitch(k, [p(street.at(corner, inner)), ...arc, p(lane.at(corner, inner))], 'matte:#33251f')
     // Raking struts in dark red from the head of the skirt roof to the rim.
     const feet = [-27, -17, -5, 6, 16],
@@ -662,12 +812,32 @@ function drum(k: Kit, wall: Turn, R: number, ends: number[], under: number, rail
       // One brace rises towards the post in the middle of the bay.
       const s = i % 2 ? 1 : -1,
         run = Math.hypot(w - 0.1, rail - under - 0.3)
-      k.box(0, (under + rail) / 2, 0.045, run, 0.09, 0.05, black, 0, 0, -s * Math.atan2(rail - under - 0.3, w - 0.1))
+      k.box(
+        0,
+        (under + rail) / 2,
+        0.045,
+        run,
+        0.09,
+        0.05,
+        black,
+        0,
+        0,
+        -s * Math.atan2(rail - under - 0.3, w - 0.1)
+      )
       for (const y of [under + 0.07, rail, head + 0.05]) k.box(0, y, 0.03, w + 0.02, 0.13, 0.1, black)
       const pale = i === 2 || i === 3 || i === 4
-      k.box(0, (rail + head) / 2, -0.01, w - 0.2, head - rail - 0.1, 0.03, pale ? 'glass:#93a7bb' : i === 5 ? 'glass:#a9adad' : pane)
+      k.box(
+        0,
+        (rail + head) / 2,
+        -0.01,
+        w - 0.2,
+        head - rail - 0.1,
+        0.03,
+        pale ? 'glass:#93a7bb' : i === 5 ? 'glass:#a9adad' : pane
+      )
       for (const t of sides) k.box(t * (w / 2 - 0.09), (rail + head) / 2, 0.025, 0.09, head - rail, 0.09, black)
-      for (const t of sides) k.box(0, (rail + head) / 2 + t * ((head - rail) / 2 - 0.09), 0.02, w - 0.24, 0.05, 0.07, board)
+      for (const t of sides)
+        k.box(0, (rail + head) / 2 + t * ((head - rail) / 2 - 0.09), 0.02, w - 0.24, 0.05, 0.07, board)
       boards(k, 0, head + 0.12, top - 0.1, w - 0.02, 0)
     })
   for (let i = 0; i <= bays; i++) {
@@ -682,7 +852,8 @@ function drum(k: Kit, wall: Turn, R: number, ends: number[], under: number, rail
       }
       if (i > 0 && i < bays) k.box(0, (rail + head) / 2 - 0.2, 0.1, 0.13, head - rail + 0.35, 0.06, '#dcdfdf')
     })
-    if (i < bays) wall(turn + bay / 2, R, () => k.box(0, (under + top) / 2, 0, 0.11, top - under + 0.12, 0.16, black))
+    if (i < bays)
+      wall(turn + bay / 2, R, () => k.box(0, (under + top) / 2, 0, 0.11, top - under + 0.12, 0.16, black))
   }
 }
 
@@ -701,11 +872,22 @@ function skirt(k: Kit, wall: Turn, quad: (a: Point, b: Point, c: Point, d: Point
       door = i === 1,
       slim = i === 0 || i === 5
     if (!door) {
-      quad(polar(a, plinth, foot), polar(b, plinth, foot), polar(b, glass + 0.16, sill), polar(a, glass + 0.16, sill), 'stock:#e3bf92')
+      quad(
+        polar(a, plinth, foot),
+        polar(b, plinth, foot),
+        polar(b, glass + 0.16, sill),
+        polar(a, glass + 0.16, sill),
+        'stock:#e3bf92'
+      )
       wall(mid, glass + 0.06, () => k.box(0, sill + 0.03, 0, w + 0.08, 0.08, 0.28, 'stone:#c9bea9'))
     } else
       for (const t of [a, b]) {
-        const [p, q, r, s] = [polar(t, plinth, foot), polar(t, glass - 0.3, foot), polar(t, glass - 0.3, sill), polar(t, glass + 0.16, sill)]
+        const [p, q, r, s] = [
+          polar(t, plinth, foot),
+          polar(t, glass - 0.3, foot),
+          polar(t, glass - 0.3, sill),
+          polar(t, glass + 0.16, sill),
+        ]
         k.tri(p, q, r, 'stock:#e3bf92')
         k.tri(p, r, s, 'stock:#e3bf92')
       }
@@ -732,8 +914,19 @@ function skirt(k: Kit, wall: Turn, quad: (a: Point, b: Point, c: Point, d: Point
     const [a, b] = [polar(t, glass, 0), polar(t, 4.45, 0)],
       line: [Point, Point] = s < 0 ? [b, a] : [a, b]
     along(k, [line[0][0], line[0][2]], [line[1][0], line[1][2]], (long) => {
-      const rise = (x: number) => 2.35 + ((s < 0 ? x : long - x) < 0 ? 0 : 0) + (1.4 * (s < 0 ? long - x : x)) / long
-      plate(k, [[0, foot], [long, foot], [long, rise(long) + 0.12], [0, rise(0) + 0.12]], [], s < 0 ? buff : black)
+      const rise = (x: number) =>
+        2.35 + ((s < 0 ? x : long - x) < 0 ? 0 : 0) + (1.4 * (s < 0 ? long - x : x)) / long
+      plate(
+        k,
+        [
+          [0, foot],
+          [long, foot],
+          [long, rise(long) + 0.12],
+          [0, rise(0) + 0.12],
+        ],
+        [],
+        s < 0 ? buff : black
+      )
     })
   }
   const [r0, y0, r1, y1] = [7.35, 2.42, 4.4, 3.86]
@@ -743,7 +936,13 @@ function skirt(k: Kit, wall: Turn, quad: (a: Point, b: Point, c: Point, d: Point
   for (let i = 0; i < m; i++) {
     const lower = (j: number) => l + ((r - l) * j) / m,
       upper = (j: number) => lt + ((rt - lt) * j) / m
-    quad(polar(lower(i), r0, y0), polar(lower(i + 1), r0, y0), polar(upper(i + 1), r1, y1), polar(upper(i), r1, y1), slate)
+    quad(
+      polar(lower(i), r0, y0),
+      polar(lower(i + 1), r0, y0),
+      polar(upper(i + 1), r1, y1),
+      polar(upper(i), r1, y1),
+      slate
+    )
     quad(
       polar(lower(i), r0, y0 - 0.07),
       polar(lower(i + 1), r0, y0 - 0.07),
@@ -773,7 +972,13 @@ function cone(k: Kit, half: number, quad: (a: Point, b: Point, c: Point, d: Poin
   const [ring, lip, out] = [4.6, 5, reach + over]
   for (let i = 0; i < n; i++) {
     const [a, b] = [turn(i), turn(i + 1)]
-    quad(polar(a, out, at(out)), polar(b, out, at(out)), polar(b, ring - 0.1, at(ring - 0.1)), polar(a, ring - 0.1, at(ring - 0.1)), slate)
+    quad(
+      polar(a, out, at(out)),
+      polar(b, out, at(out)),
+      polar(b, ring - 0.1, at(ring - 0.1)),
+      polar(a, ring - 0.1, at(ring - 0.1)),
+      slate
+    )
     quad(
       polar(a, out, at(out) - 0.13),
       polar(b, out, at(out) - 0.13),
@@ -800,7 +1005,13 @@ function cone(k: Kit, half: number, quad: (a: Point, b: Point, c: Point, d: Poin
       mid = a + each / 2,
       open = Math.abs(mid) < 100
     quad(polar(a, lip, y1 - 0.08), polar(b, lip, y1 - 0.08), polar(b, 0.02, apex), polar(a, 0.02, apex), slate)
-    quad(polar(a, lip, y1 - 0.15), polar(b, lip, y1 - 0.15), polar(b, ring - 0.1, y1 + 0.02), polar(a, ring - 0.1, y1 + 0.02), 'matte:#2b2724')
+    quad(
+      polar(a, lip, y1 - 0.15),
+      polar(b, lip, y1 - 0.15),
+      polar(b, ring - 0.1, y1 + 0.02),
+      polar(a, ring - 0.1, y1 + 0.02),
+      'matte:#2b2724'
+    )
     const w = 2 * ring * Math.tan((each / 2) * rad),
       [x, , z] = polar(mid, ring, 0)
     k.at(x, 0, z, mid * rad, () => {
