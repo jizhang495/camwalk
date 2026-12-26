@@ -705,6 +705,7 @@
   {"id":"w171774847","name":"63–73 Neville Road","pos":[2219.4,1649.6],"view":[2212.6,1637.6],"pitch":0.0954,"aliases":["Neville Road flats","Neville Road estate flats"],"connected":true},
   {"id":"w171774853","name":"27–37 Neville Road","pos":[2187.4,1661.4],"view":[2182.6,1671],"pitch":0.1224,"aliases":[],"connected":true,"partOf":"w171774847"},
   {"id":"w171774854","name":"51–61 Neville Road","pos":[2197.6,1643],"view":[2187.2,1636.6],"pitch":0.1077,"aliases":[],"connected":true,"partOf":"w171774847"},
+  {"id":"w171900574","name":"11–12 Fair Street","pos":[799.2,-389.2],"view":[805.4,-379.6],"pitch":0.1665,"aliases":["The Hopbine"],"connected":true},
   {"id":"w172026858","name":"Freemasons' Hall","pos":[487,985.4],"view":[470,960],"pitch":0.1082,"aliases":[],"connected":true},
   {"id":"w172026859","name":"St Mary's School, Bateman Street","pos":[520,971],"view":[512,988],"pitch":0.226,"aliases":["St Mary's School"],"connected":true},
   {"id":"w172026869","name":"Eden House","pos":[650.6,962.8],"view":[648.9,972.9],"pitch":0.3135,"aliases":["Woodlands Surgery"],"connected":true},
@@ -1049,6 +1050,7 @@
   {"id":"w93136313","name":"Beaulands Close flats, east block","pos":[1007.4,-795.6],"view":[1022.4,-803.4],"pitch":0.0779,"aliases":[],"connected":true},
   {"id":"w93407153","name":"Olisa Library, Fitzwilliam College","pos":[-762.5,-1227],"view":[-752,-1229],"pitch":0.3432,"aliases":["Fitzwilliam College Library"],"connected":true},
   {"id":"w93900071","name":"All Saints’ Church","pos":[375.2,-498.9],"view":[386.4,-479.6],"pitch":0.3371,"aliases":["All Saints Jesus Lane","Church of All Saints","All Saints' Church"],"connected":true},
+  {"id":"w93900094","name":"Eden Chapel","pos":[806.2,-297.6],"view":[819.4,-307.4],"pitch":0.1993,"aliases":["Eden Baptist Church"],"connected":true},
   {"id":"w93900112","name":"Grafton Centre roof parking","pos":[1118,-199],"view":[1118.5,-221.8],"pitch":0.4249,"aliases":[],"connected":true,"partOf":"w172147515"},
   {"id":"w95408670","name":"Master’s Lodge, Emmanuel College","pos":[453.5,-28],"view":[464,-21.4],"pitch":0.106,"aliases":["Master's Lodge"],"connected":true},
   {"id":"w95408684","name":"Table Tennis Room, Emmanuel College","pos":[492,-44],"view":[502.5,-36.4],"pitch":0.0247,"aliases":["Table Tennis Room"],"connected":true},
@@ -1061,7 +1063,12 @@
   {"id":"w970372393","name":"University Arms","pos":[504.5,231.5],"view":[516.3,221.3],"pitch":0.2097,"aliases":["University Arms Hotel"],"connected":true},
   {"id":"w970679163","name":"Bartlam Library and Quarry Whitehouse Auditorium","pos":[-776,196.5],"view":[-794.7,189],"pitch":0.3916,"aliases":["Bartlam Library","Quarry Whitehouse Auditorium","Bartlam Library / Quarry Whitehouse Auditorium"],"connected":true},
   {"id":"w972898533","name":"School House and Dining Hall, The Leys School","pos":[205.5,851],"view":[205.9,841],"pitch":0.4075,"aliases":["School House & Dining Hall"],"connected":true,"partOf":"w138144307"},
+  {"id":"w972910235","name":"9–15 Fitzroy Street","pos":[856.5,-299.2],"view":[865.5,-310.2],"pitch":0.1891,"aliases":[],"connected":true},
+  {"id":"w972910237","name":"31–39 Fitzroy Street","pos":[938.5,-302.6],"view":[945.4,-314.1],"pitch":0.2144,"aliases":[],"connected":true},
+  {"id":"w972910238","name":"Laurie & McConnal building","pos":[868.2,-297.6],"view":[884.6,-310.9],"pitch":0.3337,"aliases":["17 Fitzroy Street","Laurie and McConnal"],"connected":true},
+  {"id":"w972913151","name":"5–7 Fitzroy Street","pos":[833.5,-298.9],"view":[840,-308.7],"pitch":0.2434,"aliases":[],"connected":true},
   {"id":"w972913152","name":"Gibson House","pos":[1041.91,-231.28],"view":[1036.09,-225.13],"pitch":0.2207,"aliases":["57–61 Burleigh Street"],"connected":true},
+  {"id":"w972913153","name":"19–29 Fitzroy Street","pos":[903.5,-300.8],"view":[914,-311.9],"pitch":0.214,"aliases":[],"connected":true},
   {"id":"w98523431","name":"Forbes Mellon Library, Clare College","pos":[-568.9,-121.4],"view":[-546.9,-121.65],"pitch":0.123,"aliases":["Forbes Mellon Library","Ashby Court"],"connected":true},
   {"id":"w98523434","name":"Memorial Court · Ashby Court Range","pos":[-561.5,-112.1],"view":[-549.5,-104.8],"pitch":0.205,"aliases":["Memorial Court","Ashby Court Range"],"connected":true,"partOf":"w139285980"}
 ]
