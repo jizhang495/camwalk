@@ -81,7 +81,7 @@ export const gates: [name: string, from: Vec2, to: Vec2, high: number][] = [
 ]
 
 export default {
-  bounds: [2080, 379, 2156, 571],
+  bounds: [2080, 379, 2154, 567],
   ways: ['w143755560'],
   walls: gates.map(([name, from, to, high]): [string, Vec2[], number, number] => [
     'gate-' + name,

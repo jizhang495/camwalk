@@ -167,7 +167,7 @@ export const facing = Math.atan2(-0.748, -0.6635)
 const { walls, solids } = guards(yard)
 
 export default {
-  bounds: [2127, 1413, 2233, 1523],
+  bounds: [2135, 1413, 2233, 1523],
   trees: [
     // Apple tree on the lawn of Hawkes House.
     [...hawkes(0.9, 3.2), 3.6, 3.6, 'Malus'],

@@ -86,7 +86,7 @@ const square = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
   [x - r, z + r],
 ]
 export default {
-  bounds: [1600, -269, 1696, 20],
+  bounds: [1591, -269, 1696, 20],
   ways: ['w1103282170', 'w1103282181'],
   solids: [
     ...lamps.map(({ at }, i): [string, ReturnType<typeof square>, number] => [
