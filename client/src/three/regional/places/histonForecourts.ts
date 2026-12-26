@@ -62,11 +62,13 @@ function drain(k: Kit, line: Line, left: number, right: number, out: number) {
 // https://democracy.cambridge.gov.uk/documents/g1108/Public%20reports%20pack%2005th-Feb-2014%2009.30%20Planning.pdf?T=10#page=39
 function* parade(k: Kit) {
   const aisle = along([-402.2, -1800.8], [-395.5, -1849.5])
-  // w119566077, from the turn off Windsor Road to the grocery.
+  // w119566077, from the turn off Windsor Road to the grocery. The
+  // southern edge follows the block crossing up to the first bay.
   pave(
     k,
     [
       [-404.72, -1801.01],
+      [-402.2, -1800.8],
       [-396.16, -1803.35],
       [-392.22, -1830.7],
       [-390.16, -1843.25],
@@ -222,6 +224,7 @@ function corner(k: Kit) {
       [-399.2, -1780.2],
       [-399.9, -1774.3],
       [-403.7, -1756.05],
+      [-412.5, -1757.8],
     ],
     base,
     tar
@@ -278,8 +281,8 @@ function* supermarkets(k: Kit) {
       [-412.6, -1735.04],
       [-408.72, -1751.56],
       [-413.73, -1752.79],
-      [-412.54, -1757.61],
-      [-416.48, -1758.57],
+      [-412.5, -1757.8],
+      [-416.5, -1758.6],
       [-440.76, -1762.98],
     ],
     base,
@@ -313,7 +316,8 @@ function* supermarkets(k: Kit) {
   bays(k, end, 2.34, 7, 2.68, -59.84, -55.38)
   yield
   // w29207870. The two southbound arms split the lower parking area
-  // into three parts. Leave the tapered ends unmarked.
+  // into three parts. Follow the inside of the curved flags from the
+  // link w1586842670 to w1586842674, leaving the verge beyond them.
   const south = along([-503.6, -1713.6], [-455.3, -1704.2])
   pave(
     k,
@@ -322,12 +326,14 @@ function* supermarkets(k: Kit) {
       [-501.69, -1697.68],
       [-502.92, -1693.06],
       [-487.43, -1685.79],
-      [-477.48, -1681.4],
-      [-472.44, -1681.13],
-      [-469.37, -1683.04],
-      [-467.63, -1685.34],
-      [-465.52, -1689.49],
-      [-462.81, -1693.97],
+      [-480.63, -1682.79],
+      [-480.73, -1682.26],
+      [-477.15, -1680.75],
+      [-471.92, -1680.75],
+      [-469.97, -1681.99],
+      [-467.52, -1684.44],
+      [-464.56, -1690.35],
+      [-462.55, -1693.98],
       [-465.61, -1695.21],
       [-462.46, -1705.15],
       [-501.05, -1712.93],
@@ -383,11 +389,34 @@ function* supermarkets(k: Kit) {
       [-417.3, -1692.6],
       [-419.6, -1690.8],
       [-423.6, -1690.5],
-      [-435.9, -1696.8],
+      [-429.34, -1692.54],
+      [-436.08, -1696.49],
       [-436.72, -1699.53],
     ],
     -0.037,
     service
+  )
+  // The separate lengths of flags end square at the bends beside the
+  // two service crossings. Continue the paving below each open joint.
+  pave(
+    k,
+    [
+      [-463.9, -1690],
+      [-464.66, -1690.32],
+      [-464.59, -1690.44],
+    ],
+    -0.03,
+    'pavement:#dbd6cb'
+  )
+  pave(
+    k,
+    [
+      [-438.1, -1696.8],
+      [-437.8, -1697.56],
+      [-437.64, -1697.48],
+    ],
+    -0.03,
+    'pavement:#dbd6cb'
   )
   const kiosk = along([-428.3, -1728], [-413.2, -1725.3])
   panel(k, kiosk, 0, 15.29, 0, 1.42, flags)
@@ -477,7 +506,7 @@ function tyreCentre(k: Kit) {
       [-434.4, -1622.6],
       [-441.4, -1624.6],
       [-440.4, -1626.4],
-      [-429.29, -1624.02],
+      [-428.82, -1624.02],
       [-434.1, -1590.7],
       [-441.8, -1592],
       [-484.41, -1611.37],
@@ -485,10 +514,10 @@ function tyreCentre(k: Kit) {
     base,
     tar
   )
-  // The existing public way continues along Histon Road to the east.
-  // Keep the lighter strip from reception to its back edge.
+  // Reception stands at an angle to w141699670. Run the flags to the
+  // back of the public walk at both ends of the window.
   const reception = along([-436.1, -1616], [-434.4, -1622.6])
-  panel(k, reception, 0.05, 6.64, 0, 5.1, flags)
+  pave(k, [reception(0.05, 0), reception(6.64, 0), reception(6.64, 5.28), reception(0.05, 5.78)], floor, flags)
   panel(k, reception, 0.16, 6.49, 1.99, 2.15, block, paint)
   const lot = along([-436.64, -1600.4], [-434.26, -1615.04])
   pave(

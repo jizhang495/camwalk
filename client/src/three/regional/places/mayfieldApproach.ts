@@ -69,7 +69,7 @@ function entrance(k: Kit) {
     [
       [-519.27, -2010.66],
       [-520.81, -2015.06],
-      [-526.31, -2014.23],
+      [-526.34, -2014.38],
       [-525.8, -2011.54],
     ],
     -0.027,
@@ -143,9 +143,20 @@ function forecourt(k: Kit) {
 
 function cycles(k: Kit) {
   pave(k, slab, -0.035, 'aggregate:#a4a49f')
+  // Return the cycle approach to the front of the recessed doors on
+  // edge 19 of r5507354, beneath the last bend of w1234018756.
   pave(
     k,
-    [slab[1], slab[2], [-547.96, -2027.9], [-545.48, -2025.4], [-547.22, -2023.1], [-551.79, -2024.61]],
+    [
+      slab[1],
+      slab[2],
+      [-547.96, -2027.9],
+      [-545.48, -2025.4],
+      [-547.46, -2022.62],
+      [-549.05, -2022.42],
+      [-549.43, -2021.81],
+      [-552.38, -2023.93],
+    ],
     -0.037,
     'aggregate:#b6b1a6'
   )

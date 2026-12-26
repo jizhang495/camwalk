@@ -34,7 +34,7 @@ function grasses(k: Kit, [x, z]: Vec2, [u, v]: Vec2) {
 // https://www.chestertonmill.com/media/e1vjubhf/the-office-availability-050521.pdf#page=1
 function* approach(k: Kit) {
   // Shoulder from the end of French's Road to the turning into the
-  // workspaces. The mapped service lane runs clear through the middle.
+  // workspaces. The inner edges run under the service lane w28621692.
   pave(
     k,
     [
@@ -49,8 +49,8 @@ function* approach(k: Kit) {
   pave(
     k,
     [
-      [-166.05, -1599.08],
-      [-161.61, -1617.44],
+      [-166.38, -1599.15],
+      [-161.93, -1617.53],
       [-160.15, -1617.11],
       [-164.61, -1598.77],
     ],
@@ -95,6 +95,21 @@ function* approach(k: Kit) {
   grasses(k, [-182.4, -1602.11], [-185.8, -1602.69])
   grasses(k, [-162.22, -1604.27], [-161.04, -1608.56])
   yield
+  // Beyond the school hedge, w167062621 stands just back from the
+  // private lane w4076031 on the 16 December 2026 map. Estimate a
+  // short strip of flags from the door to the edge of the lane.
+  pave(
+    k,
+    [
+      [-192.698, -1603.254],
+      [-191.402, -1603.046],
+      [-191.56, -1602.09],
+      [-192.84, -1602.3],
+    ],
+    -0.028,
+    'flags:#cfc8ba'
+  )
+  yield
 }
 
 export default {
@@ -107,6 +122,9 @@ export default {
         [-231.1, -1664.5],
         [-224.8, -1663.3],
         [-222.5, -1675.9],
+        // Square the apron off at the end of the office against w28621673.
+        [-222.07, -1678.25],
+        [-218.35, -1677.5],
         [-216.2, -1678.3],
         [-208.9, -1675.9],
         [-212.6, -1659.3],
@@ -118,6 +136,13 @@ export default {
         [-210.8, -1641.1],
         [-204.3, -1634.8],
         [-187.8, -1631.1],
+        // Follow the return beside French's Loft to the last windows
+        // of w167079860, just overlapping w1549980787 and w1549980788.
+        [-187.2, -1632.96],
+        [-186.9, -1635.4],
+        [-186.89, -1635.6],
+        [-185.66, -1640.78],
+        [-185, -1640.6],
         [-186.5, -1635.1],
         [-173.2, -1631.3],
         [-171.6, -1636.8],

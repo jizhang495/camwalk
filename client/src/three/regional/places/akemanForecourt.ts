@@ -9,17 +9,18 @@ import { pave, shrub } from '../placeParts'
 
 export default {
   *paint(k) {
-    // The broad frontage stops at the separately mapped public walk.
+    // Carry the apron just under the edge of w1443062666 through
+    // all three turns in the separately mapped public walk.
     // Door paths and the raised thresholds belong to the two blocks.
     pave(
       k,
       [
         [-94.8, -1693.1],
-        [-93.42, -1699.91],
-        [-68.35, -1695.04],
-        [-65.24, -1695.36],
-        [-60.72, -1694.44],
-        [-56.64, -1692.2],
+        [-93.32, -1700.38],
+        [-68.34, -1695.45],
+        [-65.14, -1695.75],
+        [-60.43, -1694.79],
+        [-56.31, -1692.97],
         [-59.4, -1685.7],
       ],
       -0.033,
