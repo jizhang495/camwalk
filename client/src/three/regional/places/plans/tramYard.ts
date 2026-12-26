@@ -45,6 +45,7 @@ export default {
   ],
   solids: [
     ['porch', quad(porch.l, 0.1, porch.r, -porch.out), 2.9],
+    ['shrub', about([1.35, -1.75], 1.1, 1.1), 1.5],
     ['settle', quad(settle.l, -settle.out + 0.1, settle.r, -settle.out - 0.45), 1.25],
     ...verandaPosts.map((s, i): [string, Quad, number] => [
       'post-' + i,

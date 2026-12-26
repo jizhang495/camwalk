@@ -106,7 +106,7 @@ function corbels(k: Kit, w: number, from = 0, to = w) {
     [7.08, 0.1, 0.15],
   ])
     block(k, x, y, out / 2, wide + 2 * out, h, out, red)
-  k.box(x, 7.16, 0.09, wide + 0.36, 0.06, 0.2, 'metal:#8d9499')
+  k.box(x, 7.172, 0.09, wide + 0.36, 0.06, 0.2, 'metal:#8d9499')
   block(k, x, 7.42, 0.035, wide + 0.06, 0.46, 0.09, 'gault:#94896f')
   block(k, x, cap + 0.05, -0.08, wide + 0.12, 0.12, 0.36, 'gault:#7d7564')
 }

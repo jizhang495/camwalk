@@ -100,28 +100,30 @@ export const towers = [-4.4, 3.6, 11.6]
 export const towerWide = 2.7
 /** Open parking bay at street level. */
 export const bay = { l: towers[1] + towerWide, r: towers[2] }
+/** Depth of that bay behind the front wall. People can walk in. */
+export const bayDeep = 4.1
 export const gardenRing: Vec2[] = [
   ...garden.slice(0, 9),
   court.map([courtStart, 0]),
   court.map([bay.l, 0]),
-  court.map([bay.l, courtSet]),
-  court.map([bay.r, courtSet]),
+  court.map([bay.l, courtSet + bayDeep]),
+  court.map([bay.r, courtSet + bayDeep]),
   court.map([bay.r, 0]),
   garden[12],
 ]
 /** Wall with grey railings south of Garden Court, after the gate at its corner. */
 export const courtWall: [Vec2, Vec2] = [court.map([18.4, 0.15]), court.map([38, 0.15])]
 export const courtGate: [Vec2, Vec2] = [court.map([17.05, 0.15]), court.map([18.25, 0.15])]
-/** Paving from the front of Garden Court to the kerb, with the parking bay and the garden gate. */
+/** Paving from the front of Garden Court to the pavement of plans/adamEveStreet.ts, with the parking bay and the garden gate. */
 export const courtPath: Vec2[] = (
   [
     [courtStart, 0.05],
     [courtStart, -2.1],
-    [0, -3.2],
-    [3.6, -4.05],
-    [8.5, -4.35],
-    [17, -4.75],
-    [18.3, -4.75],
+    [0, -2.2],
+    [3.6, -2.35],
+    [8.5, -2.65],
+    [17, -3.1],
+    [18.3, -3.1],
     [18.3, 0.05],
     [bay.r, 0.05],
     [bay.r, courtSet + 0.05],

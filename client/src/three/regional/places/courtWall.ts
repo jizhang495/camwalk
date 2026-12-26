@@ -16,7 +16,6 @@ function* paint(k: Kit) {
   // Footways between the walls and the mapped ones. Their tarmac is an estimate.
   pave(k, courtPath, 0.03, 'asphalt:#a39d94')
   pave(k, adamPath, 0.03, 'asphalt:#a39d94')
-  along(k, courtPath.slice(3, 6), 3, (size) => k.box(0, -0.02, 0, size, 0.12, 0.13, 'stone:#aaa69c'))
   yield
   along(k, courtWall, 2.5, (size) => {
     k.box(0, courtWallHigh / 2 - 0.12, 0, size + 0.01, courtWallHigh + 0.1, 0.24, brick)

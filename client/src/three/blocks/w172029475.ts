@@ -112,7 +112,7 @@ function dormer(k: Kit, x: number, front: number, top: number, back: number) {
 const model: BuildingDetail = {
   id: 'w172029475',
   name: 'Garden Court',
-  view: [977.6, -7.4, 988.2, -13.1, 5.6],
+  view: [977.6, -7.4, 988.4, -14.9, 5.6],
   wall: scanOf(brick),
   roof: scanOf(slate),
   eaves,
@@ -219,6 +219,8 @@ const model: BuildingDetail = {
       flat(0, n1)
       flat(n1 + towerWide, n2)
       flat(pair[1] + towerWide, long)
+      // The same wall at the foot of the towers.
+      for (const s of [n1, n2, pair[1]]) walling(k, box(s, base, s + towerWide, 2.62), brick)
       // White balcony box beside the last tower, and a canopy over the middle doors.
       const e = pair[1] + towerWide
       block(k, e + 0.95, 2.95, courtSet / 2, 1.9, 1.05, courtSet, side)

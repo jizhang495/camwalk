@@ -166,7 +166,8 @@ export function walling(k: Kit, ring: Vec2[], tint: string, lights: Light[] = []
   lights.forEach((o) => {
     const { head } = o
     if (head) tinted(k, head, (scan) => gauged(k, o, scan, o.high ?? 0.23))
-    if (o.ledge) k.box(o.x, o.sill - 0.04, 0.03, o.w + 0.16, 0.08, 0.16, o.ledge)
+    // Its top lies a little over the brick of the opening.
+    if (o.ledge) k.box(o.x, o.sill - 0.032, 0.03, o.w + 0.16, 0.08, 0.16, o.ledge)
     ;(o.fill ?? glaze)(k, o)
   })
 }
