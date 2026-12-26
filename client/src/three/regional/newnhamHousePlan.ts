@@ -228,7 +228,7 @@ export const newnhamHouseEdges: Solid[] = [
     solidShrub('newnham-house-bush-' + i, [x, z], wide, high)
   ),
   ...border.flatMap(([u, v, wide, high], i) =>
-    solidShrub('newnham-house-shrub-' + i, plan(u, v), 1.3 * wide, high)
+    solidShrub('newnham-house-shrub-' + i, plan(u, v), 1.6 * wide, 1.06 * high)
   ),
 ]
 

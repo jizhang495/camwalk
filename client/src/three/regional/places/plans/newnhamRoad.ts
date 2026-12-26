@@ -67,7 +67,7 @@ export const cabinet = { at: wall(3.7, 0.24), yaw: wallYaw, wide: 0.86, deep: 0.
 
 /** Flags between the pavement and the foot of the wall. */
 export const wallFoot: Vec2[] = [
-  ...[147.3, 149, 150.5, 152, 153.5, 155, 158, 161, 162.4].map((s) => street.at(s, 5.82)),
+  ...[147.3, 149, 150.5, 152, 153.5, 155, 158, 161, 162.4].map((s) => street.at(s, 5.7)),
   wall(-3.17, -0.05),
   wall(9.9, -0.05),
 ]
@@ -112,6 +112,15 @@ export const growth: [x: number, z: number, wide: number, high: number][] = [
 
 export default {
   bounds: [-293, 409, -228, 569],
+  // Crowns of the laser survey in the garden between the terrace and the river. The tall one
+  // stands a few metres nearer to the houses than its crown, which leans over the water.
+  trees: [
+    [-235.2, 444.5, 12.7, 11],
+    [-238.6, 421.5, 19, 10],
+    [-242.5, 432, 7, 7],
+    [-249, 462.5, 6.6, 5.2],
+    [-243, 398, 7.7, 5.3],
+  ],
   walls: [
     ['rail', rail, 0.08, railHigh],
     ['fence', fence, 0.12, fenceHigh],
@@ -121,6 +130,11 @@ export default {
     ...signals.slice(0, 2).map(({ at, yaw }, i) => ['signal-' + i, boxAt(at, yaw, 0.16, 0.16), 3.4]),
     ...lamps.map(({ at, yaw }, i) => ['lamp-' + i, boxAt(at, yaw, 0.18, 0.18), 7]),
     ['cabinet', boxAt(cabinet.at, cabinet.yaw, cabinet.wide, cabinet.deep), cabinet.high],
+    ...overWall.map(([x, z, wide, high], i) => [
+      'shrub-' + i,
+      boxAt([x, z], wallYaw, 0.7 * wide, 0.7 * wide),
+      high,
+    ]),
     ...hoops.map(({ at, yaw, bikes }, i) => ['hoop-' + i, boxAt(at, yaw, bikes ? 1.7 : 0.78, bikes ? 0.7 : 0.1), bikes ? 1.05 : 0.8]), // prettier-ignore
   ] as [string, Corners, number][],
 } satisfies PlacePlan

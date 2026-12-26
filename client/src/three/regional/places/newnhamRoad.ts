@@ -183,7 +183,7 @@ function* paint(k: Kit) {
     })
   )
   yield
-  tiled(k, wallFoot, 0.048, 'pavement:#c9c2b3')
+  tiled(k, wallFoot, 0.04, 'pavement:#c9c2b3')
   const r = rng(5466)
   for (const [x, z, w, h] of overWall) bush(k, r, x, z, w, h, evergreen)
   yield

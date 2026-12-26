@@ -33,8 +33,9 @@ test('Malting Lane, Church Rate Walk and both pavements of Newnham Road stay ope
   assert.deepEqual(blocked(steps(1, laneStreet.long - 1).map((s) => laneStreet.at(s, 0))), [], 'lane')
   const walk = region.roads.find((r) => r.id === 'w989055314')!
   assert.deepEqual(blocked(along(walk.points)), [], 'walk')
-  for (const side of [-1, 1])
-    assert.deepEqual(blocked(steps(20, 200).map((s) => road.at(s, side * 4.95))), [], 'pavement ' + side)
+  // The houses south of the garden wall leave a pavement of only 0.7 m on the west side.
+  for (const [right, to] of [[-4.95, 200], [4.4, 168]]) // prettier-ignore
+    assert.deepEqual(blocked(steps(20, to).map((s) => road.at(s, right))), [], 'pavement ' + right)
 })
 test('The fences, the rail and the cycle hoops stop a walker', () => {
   for (const line of [cornerFence, gardenFence, rail, pitFence]) assert.deepEqual(closed(along(line)), [])
