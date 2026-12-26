@@ -1,5 +1,6 @@
+import { ShapeUtils, Vector2 } from 'three'
 import type { Vec2 } from '../../geo'
-import type { Kit } from '../kit'
+import { rigid, terrain, type Kit } from '../kit'
 import { panel } from '../wallPanel'
 import { bar, facade, type Opening } from './kingstonTerraces'
 import { roof, run } from './romseyShopParts'
@@ -12,6 +13,46 @@ export const foot = (k: Kit, deep = 0.7) => (k.scope === 'building' ? -0.12 : -d
 /** Rectangle of one finish on a wall. Without a second height it runs up to the roof. */
 export type Part = { x?: Vec2; y: [low: number, high?: number]; finish: string; boards?: string[] }
 
+/** An opening with a thin sill of its own finish, in place of the stone one of `facade`. */
+export type Cut = Opening & { ledge?: string }
+
+/** Doors that start below the part they belong to take a strip of it down to its foot. */
+function withDoors(parts: Part[], openings: Opening[]): Part[] {
+  let all = parts
+  for (const o of openings) {
+    const holds = (s: Part) => {
+      const [l, r] = s.x ?? [-Infinity, Infinity],
+        y = o.y + o.h / 2
+      return o.x > l && o.x < r && y > s.y[0] && y < (s.y[1] ?? Infinity)
+    }
+    const owner = all.find(holds)
+    if (!owner || owner.y[0] <= o.y + 0.001) continue
+    // Wide enough for the windows above it.
+    const near = openings.filter((q) => Math.abs(q.x - o.x) < (q.w + o.w) / 2),
+      from = Math.min(...near.map((q) => q.x - q.w / 2)) - 0.14,
+      to = Math.max(...near.map((q) => q.x + q.w / 2)) + 0.14
+    const below = all.filter(
+      (s) => s !== owner && s.y[0] < owner.y[0] && (s.x?.[0] ?? -Infinity) < to && (s.x?.[1] ?? Infinity) > from
+    )
+    const foot = Math.min(...below.map((s) => s.y[0]))
+    const split = (s: Part): Part[] => {
+      const [l, r] = s.x ?? [NaN, NaN]
+      return [
+        { ...s, x: [l, from] },
+        { ...s, x: [to, r] },
+      ]
+    }
+    all = all.flatMap((s) =>
+      s === owner
+        ? [...split(s), { ...s, x: [from, to] as Vec2, y: [foot, s.y[1]] as Part['y'] }]
+        : below.includes(s)
+          ? split(s)
+          : [s]
+    )
+  }
+  return all
+}
+
 /** One wall under a level or sloping top, made of parts that do not overlap. */
 export function skin(
   k: Kit,
@@ -19,17 +60,19 @@ export function skin(
   b: Vec2,
   [left, right]: Vec2,
   parts: Part[],
-  openings: Opening[] = [],
+  openings: Cut[] = [],
   more?: (w: number) => void
 ) {
   run(k, a, b, (w) => {
     const top = (x: number) => left + ((right - left) * x) / w
+    const whole = parts.map((s): Part => ({ ...s, x: s.x ?? [0, w] }))
     for (const {
       x: [l, r] = [0, w],
       y: [low, high = Infinity],
       finish,
       boards,
-    } of parts) {
+    } of withDoors(whole, openings)) {
+      if (r - l < 0.01) continue
       const own = openings.filter(
         (o) => o.x > l && o.x < r && o.y + o.h / 2 > low && o.y + o.h / 2 < Math.min(high, top(o.x))
       )
@@ -47,7 +90,56 @@ export function skin(
       facade(k, shape, finish, own)
       if (boards) planks(k, [l, r], [low, Math.min(p, q)], boards, own)
     }
+    for (const o of openings) if (o.ledge) k.box(o.x, o.y - 0.012, 0.02, o.w + 0.05, 0.035, 0.1, o.ledge)
     more?.(w)
+  })
+}
+
+/** Projecting course with gaps at the doors. */
+export function courseRound(k: Kit, [l, r]: Vec2, y: number, finish: string, openings: Opening[] = []) {
+  let from = l
+  const gaps = openings
+    .filter((o) => o.y < y && o.y + o.h > y && o.x > l && o.x < r)
+    .map((o): Vec2 => [o.x - o.w / 2 - 0.14, o.x + o.w / 2 + 0.14])
+    .sort((p, q) => p[0] - q[0])
+  for (const [s, e] of [...gaps, [r, r] as Vec2]) {
+    if (s - from > 0.05) course(k, [from, s], y, finish)
+    from = e
+  }
+}
+
+/** Fence of upright boards, each a little different. Every bay stands on its own ground. */
+export function plankFence(k: Kit, line: Vec2[], height: number, tints: string[]) {
+  line.slice(1).forEach((end, j) => {
+    const start = line[j],
+      long = Math.hypot(end[0] - start[0], end[1] - start[1]),
+      bays = Math.max(1, Math.round(long / 1.83)),
+      wide = long / bays,
+      yaw = Math.atan2(start[1] - end[1], end[0] - start[0])
+    for (let i = 0; i < bays; i++) {
+      const t = (i + 0.5) / bays,
+        [x, z] = [start[0] + (end[0] - start[0]) * t, start[1] + (end[1] - start[1]) * t]
+      rigid(k, k.ground(x, z), () =>
+        k.at(x, 0, z, yaw, () => {
+          panel(k, 0, height / 2 - 0.02, 0, wide, height, '#4f3b28')
+          const n = Math.round(wide / 0.15)
+          for (let b = 0; b < n; b++)
+            for (const s of [-1, 1])
+              panel(
+                k,
+                ((b + 0.5) / n - 0.5) * wide,
+                height / 2,
+                s * 0.014,
+                wide / n - 0.012,
+                height,
+                tints[(b * 5 + i * 3 + j) % tints.length]
+              )
+          for (const s of i === bays - 1 ? [-1, 1] : [-1])
+            k.box((s * wide) / 2, height / 2, 0, 0.1, height + 0.06, 0.1, tints[1])
+          k.box(0, height + 0.01, 0, wide, 0.04, 0.07, tints[0])
+        })
+      )
+    }
   })
 }
 
@@ -174,3 +266,25 @@ export const gableShape = (w: number, low: number, [left, right]: Vec2, [mid, pe
   [mid, peak],
   [0, left],
 ]
+
+/** Paving over the ground from corners [u, d], in pieces small enough to follow a slope. */
+export function surface(k: Kit, ring: Vec2[], finish: string, y = 0.022) {
+  const flat = ring.map(([u, d]) => new Vector2(u, -d))
+  const piece = (a: Vector2, b: Vector2, c: Vector2, depth: number) => {
+    const sides = [a.distanceTo(b), b.distanceTo(c), c.distanceTo(a)],
+      long = Math.max(...sides)
+    if (long > 3.5 && depth < 9) {
+      const [p, q, r] = long === sides[0] ? [a, b, c] : long === sides[1] ? [b, c, a] : [c, a, b],
+        m = p.clone().add(q).multiplyScalar(0.5)
+      piece(p, m, r, depth + 1)
+      piece(m, q, r, depth + 1)
+      return
+    }
+    const down = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x) > 0
+    const [p, q, r] = down ? [a, c, b] : [a, b, c]
+    k.tri([p.x, y, p.y], [q.x, y, q.y], [r.x, y, r.y], finish)
+  }
+  terrain(k, () => {
+    for (const [a, b, c] of ShapeUtils.triangulateShape(flat, [])) piece(flat[a], flat[b], flat[c], 0)
+  })
+}

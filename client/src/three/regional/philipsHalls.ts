@@ -1,12 +1,25 @@
 import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
+import { broadTree } from './castleEndTrees'
 import { box4, facade, lights, type Opening } from './kingstonTerraces'
 import { as, black, white } from './philipsMillParts'
 import { pave, type P3 } from './placeParts'
 import { gutter, inRow, lid, pavement, pipe, roof, run, slates } from './romseyShopParts'
-import { foot, gableShape, pitch, skin, slab } from './philipsSedleyParts'
-import { alfred, carving, centre, kelly, patioHouse, scouts, workYard } from './philipsSedleyPlan'
+import { foot, gableShape, pitch, skin, slab, surface } from './philipsSedleyParts'
+import {
+  alfred,
+  carving,
+  centre,
+  centreTrees,
+  kelly,
+  path37,
+  patioHouse,
+  scouts,
+  within,
+  workYard,
+  yard37,
+} from './philipsSedleyPlan'
 
 // The former family centre in Malta Road, the scout hut in Marmora Road, Alfred Court, Kelly Court
 // and the Carving Workshop in St Philip's Road and the bungalow behind Belgrave Road. No photograph
@@ -68,7 +81,7 @@ export function familyCentre(k: Kit, site: Feature) {
   if (site.points.length !== 8) return false
   inRow(k, site, centre, () => {
     const f = foot(k),
-      brick = as('brick:#8f6650'),
+      brick = as('gault:#94745a'),
       boards = as('board:#e9e6dc'),
       tiles = as('plain:#5a4338')
     const eaves = 2.6,
@@ -141,7 +154,6 @@ export function familyCentre(k: Kit, site: Feature) {
           brick,
           wide ? [win(2.4), win(6.5)] : [win(2.6), door(6.4, 0.02, '#7c3b34')]
         )
-        boardedGable(k, w, eaves + 0.05, m, ridge - 0.06, boards)
       })
     skin(
       k,
@@ -231,6 +243,53 @@ export function familyCentre(k: Kit, site: Feature) {
     k.box(u - 1.15, 2.35, 3.4, 2.3, 0.2, 0.05, boards)
     k.box(u - 1.15, 2.35, 0.1, 2.3, 0.2, 0.05, boards)
     for (const d of [0.4, 3.2]) k.box(u - 2.15, 2.26 / 2 - 0.3, d, 0.09, 2.86, 0.09, '#7c3b34')
+    if (k.scope !== 'building') {
+      // Car park on the west with a path along the front. Their edges are estimates.
+      surface(
+        k,
+        [
+          [-17.9, 0.6],
+          [-0.05, 0.6],
+          [-0.05, 8.6],
+          [-17.9, 8.6],
+        ],
+        'asphalt:#8a8783'
+      )
+      surface(
+        k,
+        [
+          [-1.6, -1.7],
+          [11.5, -1.7],
+          [11.5, -0.03],
+          [-1.6, -0.03],
+        ],
+        'flags:#bab4a7'
+      )
+      surface(
+        k,
+        [
+          [-1.6, -0.03],
+          [-0.05, -0.03],
+          [-0.05, 0.6],
+          [-1.6, 0.6],
+        ],
+        'flags:#bab4a7'
+      )
+      surface(
+        k,
+        [
+          [11.5, -3.5],
+          [13.82, -3.5],
+          [13.82, -0.03],
+          [11.5, -0.03],
+        ],
+        'flags:#bab4a7'
+      )
+      for (const t of centreTrees) {
+        const [u, d] = within(centre, t.at)
+        broadTree(k, { ...t.tree, at: [u, -d] })
+      }
+    }
     k.box(8.6, ridge - 0.02, -mid - 0.7, 0.62, 1.3, 0.62, brick)
     k.box(8.6, ridge + 0.66, -mid - 0.7, 0.74, 0.1, 0.74, stone)
   })
@@ -342,6 +401,29 @@ export function scoutHut(k: Kit, site: Feature) {
     ] as [Vec2, Vec2][]) {
       run(k, a, b, (w) => k.box(w / 2, y - 0.06, 0.2, w, 0.16, 0.03, boards))
       run(k, a, b, (w) => k.box(w / 2, y + 0.01, 0.27, w, 0.09, 0.1, black))
+    }
+    if (k.scope !== 'building') {
+      // Paths from both pavements to the doors.
+      surface(
+        k,
+        [
+          [14.05, 1.6],
+          [18.1, 1.6],
+          [18.1, 4.2],
+          [14.05, 4.2],
+        ],
+        'flags:#b5afa3'
+      )
+      surface(
+        k,
+        [
+          [0.05, -5.9],
+          [1.7, -5.9],
+          [1.7, -0.7],
+          [0.05, -0.7],
+        ],
+        'flags:#b5afa3'
+      )
     }
     run(k, [14, deep], [0, deep], (w) => pipe(k, w - 0.2, f, eaves - 0.1, black))
     run(k, [0, 0], [14, 0], (w) => pipe(k, w - 0.2, f, eaves - 0.1, black))
@@ -636,6 +718,21 @@ export function carvingWorkshop(k: Kit, site: Feature) {
       right = 9.88,
       rear = 12.7,
       split = 6.7
+    if (k.scope !== 'building')
+      // Concrete from the end of the lane to the doors.
+      surface(
+        k,
+        [
+          [0.1, -0.03],
+          [0.1, -4.4],
+          [1.2, -7.4],
+          [7.4, -7.2],
+          [7.4, -5.25],
+          [4.97, -5.25],
+          [4.97, -0.03],
+        ],
+        'asphalt:#b1aca3'
+      )
     // West range: high at the back of the lane, falling to the valley.
     const [high, low] = [3.4, 2.5]
     const ground = pavement(k, carving, 2.5, 0.6) + 0.03
@@ -902,7 +999,16 @@ export function belgraveBungalow(k: Kit, site: Feature) {
       k.box(3.4, 2.02, 0.4, 1.5, 0.07, 0.8, dark)
     })
     run(k, [-2.3, 3.85], [0, 3.9], (w) =>
-      facade(k, gableShape(w, f, [eaves, eaves + 0.75], [w * 0.98, eaves + 0.76]), brick)
+      facade(
+        k,
+        [
+          [0, f],
+          [w, f],
+          [w, ridge - 0.04],
+          [0, eaves],
+        ],
+        brick
+      )
     )
     wall([0, 3.9], [0, 0])
     run(k, [0, 4.4], [0, 0], (w) =>
@@ -931,29 +1037,10 @@ export function belgraveBungalow(k: Kit, site: Feature) {
     run(k, [10.95, 0], [6.8, 0], (w) =>
       facade(k, gableShape(w, eaves - 0.02, [eaves, eaves], [w / 2, ridge - 0.02]), brick)
     )
-    run(k, [0, 2.3], [-2.3, 2.3], (w) =>
-      facade(
-        k,
-        [
-          [0, eaves - 0.1],
-          [w, eaves - 0.1],
-          [w, eaves],
-          [0, ridge - 0.02],
-        ],
-        brick
-      )
-    )
-    lid(
-      k,
-      [
-        [-2.3, 2.3],
-        [0, 2.3],
-        [0, 3.9],
-        [-2.3, 3.86],
-      ],
-      eaves - 0.02,
-      dark
-    )
+    // The slope of the east wing runs on into the north range, with a small gable beside it.
+    const peak = ridge - 0.02
+    roof(k, tiles, [0.05, 2.2, peak], [0.05, 3.9, peak], [2.42, 3.9, eaves], [2.42, 2.2, eaves])
+    roof(k, brick, [0.02, 2.2, peak - 0.01], [0.02, 3.9, peak - 0.01], [0.02, 3.9, eaves - 0.05])
     if (k.scope !== 'building')
       pave(
         k,
@@ -966,6 +1053,18 @@ export function belgraveBungalow(k: Kit, site: Feature) {
         0.02,
         'flags:#c4beb1'
       )
+    // The yard shared with No. 35, from its archway to the front door. Its edge follows the open
+    // ground of the height survey, its surface that under the arch.
+    if (k.scope !== 'building') {
+      const map = (ring: Vec2[], finish: string) =>
+        surface(
+          k,
+          ring.map((q) => within(patioHouse, q)),
+          finish
+        )
+      map(yard37, 'asphalt:#8f8c88')
+      map(path37, 'flags:#c4beb1')
+    }
   })
   return true
 }

@@ -2,13 +2,13 @@ import type { Feature, Vec2 } from '../../geo'
 import { rigid, type Kit } from '../kit'
 import { panel } from '../wallPanel'
 import { broadTree } from './castleEndTrees'
-import { bar, box4, facade, lights, type Opening } from './kingstonTerraces'
+import { bar, facade, lights, type Opening } from './kingstonTerraces'
 import { as } from './philipsMillParts'
-import { boardFence, lampColumn, pave } from './placeParts'
+import { lampColumn, pave } from './placeParts'
 import { inRow, pipe, roof, run } from './romseyShopParts'
 import { frameAt } from './solidSpans'
 import { lightBicycle } from './stEdmundsCycles'
-import { course, foot, skin, slab, type Part } from './philipsSedleyParts'
+import { course, courseRound, foot, plankFence, skin, slab, type Cut, type Part } from './philipsSedleyParts'
 import {
   bedHeight,
   beds,
@@ -30,15 +30,15 @@ import {
 // and https://sedleycourt.co.uk/. Roofs, the range before the front and the beds come from the
 // height survey flown on 11 December 2019. The other elevations repeat what the pictures show.
 const brick = as('gault:#d3b17c'),
-  render = as('render:#e2dbcf'),
-  white = as('board:#e9ebe9'),
+  render = '#dcd4c7',
+  white = '#e4e6e4',
   cap = 'stone:#cdc6b9',
   metal = 'metal:#71817f',
   sheet = 'metal:#7d8988',
   soffit = '#dfe0dc',
   frame = '#f1f1ee',
   timber = '#8f6748',
-  cedar = ['#bd8a63', '#b27e58', '#c6946d', '#b98660', '#ab7850'],
+  cedar = ['#c5a083', '#bd9678', '#ccaa8e', '#c19b7d', '#b68f72'],
   blue = 'enamel:#1c438c',
   spandrel = 'enamel:#12477d'
 const panes = ['glass:#55707f', 'glass:#60798a', 'glass:#4b6473', 'glass:#7d929b']
@@ -59,7 +59,7 @@ const main = { front: 8.75, ridge: 9.4, back: 8.3, mid: 5, from: 4.6, to: 26 }
 const skinTop = 7
 
 const tone = (x: number, i: number) => panes[Math.abs(Math.round(x * 3) + i * 2) % panes.length]
-const window = (x: number, floor: number, w = 1.06, h = 1.12, cols = 1, y = sills[floor]): Opening => ({
+const window = (x: number, floor: number, w = 1.06, h = 1.12, cols = 1, y = sills[floor]): Cut => ({
   x,
   y,
   w,
@@ -69,7 +69,7 @@ const window = (x: number, floor: number, w = 1.06, h = 1.12, cols = 1, y = sill
   transom: 0.42,
   frame,
   glass: [tone(x, floor), tone(x, floor)],
-  sill: frame,
+  ledge: frame,
   depth: 0.075,
 })
 const rooms = (xs: number[], floors = [0, 1, 2]) => floors.flatMap((i) => xs.map((x) => window(x, i)))
@@ -93,7 +93,7 @@ export function sedleyCourt(k: Kit, site: Feature) {
       more?: (w: number) => void
     ) =>
       skin(k, p[i], p[(i + 1) % 28], tops, grounded(parts), openings, (w) => {
-        if (parts.includes(plinth)) course(k, [0, w], 0.84, cap)
+        if (parts.includes(plinth)) courseRound(k, [0, w], 0.84, cap, openings)
         more?.(w)
       })
     /** Brick up to the second floor, as on the wall towards Malta Road. */
@@ -524,9 +524,9 @@ function stairGlass(k: Kit, w: number, h: number, low: number) {
 function lobbyRange(k: Kit, f: number) {
   const [l, r] = lobby.box,
     { out } = lobby
-  const wide = (x: number): Opening => ({ ...window(x, 0, 3.1, 1.22, 3), y: 1.08 })
+  const wide = (x: number): Cut => ({ ...window(x, 0, 3.1, 1.22, 3), y: 1.08 })
   run(k, [l, -out], [r, -out], (w) => {
-    facade(k, box4([0, w], [f, 2.42]), brick, [wide(3.55), wide(9)])
+    skin(k, [0, 0], [w, 0], [2.42, 2.42], [{ y: [f], finish: brick }], [wide(3.55), wide(9)])
     panel(k, w / 2, 2.68, 0, w, 0.52, render)
     // A notice board hangs between the windows. Its text is not readable.
     panel(k, 6.28, 1.95, 0.02, 1.1, 0.72, '#e7eaec')
@@ -704,6 +704,18 @@ function yard(k: Kit) {
   cells([7.4, 23.3], [-20.6, -4.9], grey)
   cells([23.3, 26.3], [-20.6, -4.9], red)
   cells([5.7, 26.3], [-23.1, -20.6], red)
+  // Out to the bend of the drive.
+  const bend = (...ring: Vec2[]) =>
+    pave(
+      k,
+      ring.map(([u, d]): Vec2 => [u, -d]),
+      0.035,
+      red
+    )
+  bend([5.7, -23.1], [8.65, -25.9], [8.5, -28.5], [11.2, -26.5], [11.2, -23.1])
+  bend([11.2, -23.1], [11.2, -26.5], [13.8, -24.5], [16, -24.1], [16, -23.1])
+  bend([16, -23.1], [16, -24.1], [19.5, -24.1], [20.5, -24.6], [21.5, -25.3], [21.5, -23.1])
+  bend([21.5, -23.1], [21.5, -25.3], [23.9, -27.3], [26.3, -27.3], [26.3, -23.1])
   for (const { u, d, tree } of beds) {
     const level = k.ground((u[0] + u[1]) / 2, -(d[0] + d[1]) / 2)
     rigid(k, level, () => {
@@ -738,14 +750,14 @@ function yard(k: Kit) {
   })
   const [u, d] = within(sedley, lampAt)
   lampColumn(k, u, -d, Math.PI / 2, 5.4)
-  boardFence(
+  plankFence(
     k,
     gardenFence.map((q): Vec2 => {
       const [x, y] = within(sedley, q)
       return [x, -y]
     }),
     fenceHeight,
-    '#9a7650'
+    ['#a58560', '#9a7a56', '#b08f69', '#937350', '#a88a66']
   )
   // Red paving under the shelters along the fence.
   const map = (...ring: Vec2[]) =>
@@ -758,8 +770,8 @@ function yard(k: Kit) {
       0.03,
       red
     )
-  map([2111.6, 1031.7], [2116, 1031.7], [2116, 1035.6], [2111.6, 1034.6])
-  map([2116, 1031.7], [2120.6, 1031.7], [2120.9, 1036.4], [2116, 1035.6])
+  map([2111.6, 1031.7], [2116, 1031.7], [2116, 1036.7], [2111.6, 1035.4])
+  map([2116, 1031.7], [2120.6, 1031.7], [2120.9, 1036.4], [2118.5, 1037.4], [2116, 1036.7])
   map([2120.6, 1031.7], [2125.4, 1030.4], [2126.6, 1033.4], [2120.9, 1036.4])
 }
 

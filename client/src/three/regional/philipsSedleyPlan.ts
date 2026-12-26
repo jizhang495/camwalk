@@ -68,6 +68,56 @@ export const lampAt: Vec2 = at(sedley, [6.6, -20.4])
 /** The open yard behind the carving workshop. */
 export const workYard = { from: 5.6, to: 9.9, front: 6.8, back: 12.6, high: 2.1 }
 
+/** The yard between 35 and 37 Belgrave Road, up to the paving under the archway, and the path to the door. */
+export const yard37: Vec2[] = [
+  [2229.5, 645.3],
+  [2230.5, 641.8],
+  [2226.6, 640.6],
+  [2227.6, 636.2],
+  [2217.2, 633],
+  [2213.6, 645.2],
+  [2225.5, 646.2],
+]
+export const path37: Vec2[] = [
+  [2212, 643.2],
+  [2211.3, 645.8],
+  [2213.45, 645.7],
+  [2214.15, 643.35],
+]
+/**
+ * Trees at the family centre: one over its north wall, as high as the survey has it, and a birch on
+ * the east, where the sale particulars name birches. The kind of the first is an estimate.
+ */
+const leaves = { limbs: 13, sprays: 44, tight: 0.9 }
+export const centreTrees = [
+  {
+    at: [2151.2, 977.9] as Vec2,
+    tree: {
+      ...leaves,
+      h: 8.4,
+      r: 3.3,
+      girth: 0.16,
+      clear: 2.6,
+      size: 0.5,
+      tints: ['#5f7d3c', '#6d8b46', '#54703a'],
+      bark: '#6b6053',
+    },
+  },
+  {
+    at: [2176.4, 981] as Vec2,
+    tree: {
+      ...leaves,
+      h: 10.2,
+      r: 2.9,
+      girth: 0.13,
+      clear: 2.4,
+      size: 0.4,
+      tints: ['#7f9a4b', '#8da858', '#6f8a42'],
+      bark: '#d5d2c8',
+    },
+  },
+]
+
 const box = (id: string, [a, b]: Vec2, [c, d]: Vec2, high: number) =>
   solidBox(id, frameAt(sedley.origin, sedley.yaw), (a + b) / 2, -(c + d) / 2, b - a, d - c, high)
 export const philipsSedleySolids: Solid[] = [
@@ -95,6 +145,8 @@ export const philipsSedleySolids: Solid[] = [
   }),
   ...solidLine('sedley-fence', gardenFence, 0.12, fenceHeight, 2),
   solidPost('sedley-lamp', lampAt, 0.16, 5),
+  ...centreTrees.map(({ at: p, tree }, i) => solidPost('centre-tree-' + i, p, 2 * tree.girth + 0.06, 3)),
+  ...[0.4, 3.2].map((v) => solidPost('centre-post-' + v, at(centre, [11.7, -v]), 0.12, 2.3, centre.yaw)),
 ]
 /** Where a hoop stands along its shelter. */
 export function cycleAt(long: number, count: number, i: number) {
