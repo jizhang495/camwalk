@@ -42,7 +42,7 @@ const high = 9.3,
   low = 6.02,
   crown = 10.3,
   ridge = 7.42,
-  cement = 'plaster:#a9a69c',
+  cement = 'render:#a9a69c',
   tall = plan.hawks.stoops[0].floor,
   floor = plan.hawks.stoops[1].floor,
   J = pinkFrom
@@ -50,7 +50,7 @@ const high = 9.3,
 const model: BuildingDetail = {
   id: 'w172399440',
   name: '16–18 Portugal Place',
-  view: [81.9, -615.8, 86.2, -623.6, 3.2],
+  view: [78.4, -613.6, 84.6, -620.8, 3.4],
   wall: yellow,
   roof: slate,
   eaves: high,
@@ -150,7 +150,7 @@ const model: BuildingDetail = {
         ],
         slate
       )
-      stack(k, J - 0.4, -4.1, 0.72, 1.9, 8.8, 12, 'stock:#a29a89', 4)
+      stack(k, J - 0.4, -4.1, 0.72, 1.9, 8.8, 12, 'gault:#948a72', 4)
       stack(k, 12.6, -6.2, 1.5, 0.62, 5.6, 8.9, gault, 4)
     })
     // North end of No. 18: one window over another, with shutters below.

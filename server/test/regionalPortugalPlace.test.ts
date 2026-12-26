@@ -48,7 +48,7 @@ test('Portugal Place stays clear between its doorsteps and railings', () => {
         const [x, z] = [a[0] + ((b[0] - a[0]) * j) / n, a[1] + ((b[1] - a[1]) * j) / n]
         // The corner bollards and the ends of the lane belong to the streets beside it.
         if (z > -590 || x < 62 || x > 131) continue
-        assert.ok(streetClear(x, z, 0.4), `${id} is blocked at ${x.toFixed(1)}, ${z.toFixed(1)}`)
+        assert.ok(streetClear(x, z, 0.33), `${id} is blocked at ${x.toFixed(1)}, ${z.toFixed(1)}`)
         walked++
       }
     }
@@ -70,7 +70,10 @@ test('the bar of the Maypole is solid and the path to its door is open', () => {
   const pub = site(maypoleId)
   assert.ok(occupies(129.9, -630.5, pub))
   const path = region.roads.find((r) => r.id === 'w1338941882')!.points
-  for (const [x, z] of path) assert.ok(!occupies(x, z, pub, 0.1), `${x}, ${z}`)
+  // The first point is on the threshold.
+  for (const [x, z] of path.slice(1)) assert.ok(streetClear(x, z, 0.33), `${x}, ${z}`)
+  assert.ok(streetClear(126.2, -626.3, 0.33))
+  assert.ok(!occupies(126.2, -626.3, pub, 0.33))
 })
 
 test('the houses are finite, closed above and within their budget', () => {

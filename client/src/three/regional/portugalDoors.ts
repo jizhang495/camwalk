@@ -14,9 +14,9 @@ import { along } from './wallFrame'
 // https://commons.wikimedia.org/wiki/File:23-27_Portugal_Place,_Cambridge.jpg (31 October 2021)
 // https://commons.wikimedia.org/wiki/File:28-29_Portugal_Place,_Cambridge.jpg (31 October 2021)
 // Brick is tinted towards grey, because the scan itself is a warm yellow.
-export const gault = 'stock:#d9d3c4',
-  gaultArch = 'stock:#e6dcc4',
-  yellow = 'stock:#ebe0c0',
+export const gault = 'gault:#b5a88a',
+  gaultArch = 'gault:#cdbf98',
+  yellow = 'gault:#cbb988',
   white = 'paintedStock:#f1efe9',
   cream = 'paintedStock:#f0e9dc',
   mint = 'paintedStock:#e8efe8',

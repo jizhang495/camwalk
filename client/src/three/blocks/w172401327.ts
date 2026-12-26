@@ -21,7 +21,7 @@ const model: BuildingDetail = {
   id: 'w172401327',
   name: '22A Portugal Place',
   partOf: 'w172401330',
-  view: [83, -630.2, 78.6, -627.2, 3.4],
+  view: [84.7, -626.4, 78.7, -627.1, 3.6],
   wall: brick,
   roof: tile,
   eaves,
@@ -45,7 +45,7 @@ const model: BuildingDetail = {
       stack(k, 0.45, -3.6, 0.7, 1.6, 7.6, 10.3, brick, 4)
     })
     sectionRoof(k, quad, side.slice(1), leadFlat)
-    sectionEnd(k, p[0], p[3], side, base, 'stock:#c9b99f', false)
+    sectionEnd(k, p[0], p[3], side, base, 'gault:#a3957a', false)
     sectionEnd(k, p[1], p[2], side, base, gault, true)
     const mix = (a: Vec2, b: Vec2): Vec2 => [a[0] + (b[0] - a[0]) * cut, a[1] + (b[1] - a[1]) * cut]
     along(k, mix(p[1], p[2]), mix(p[0], p[3]), (w) => {

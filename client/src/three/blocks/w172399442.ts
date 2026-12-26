@@ -40,7 +40,7 @@ import type { BuildingDetail } from './types'
 const eaves = 6.25,
   crest = 4.3,
   shop = 'enamel:#22292d',
-  render = 'plaster:#f2efe6',
+  render = 'render:#efece4',
   floor = plan.south.stoops[0].floor
 
 const model: BuildingDetail = {

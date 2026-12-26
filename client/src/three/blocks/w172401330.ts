@@ -15,7 +15,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/4448741 (26 April 2015)
 // https://www.geograph.org.uk/photo/7795864 (27 April 2024)
 // The end wall and the rear wing are seen from above only, so their windows are estimates.
-const end = 'stock:#c9b99f',
+const end = 'gault:#a3957a',
   wing = 8.2
 
 const model: BuildingDetail = {

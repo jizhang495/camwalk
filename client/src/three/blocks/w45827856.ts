@@ -20,10 +20,10 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/743014 (29 March 2008), high windows of the bar
 // The north side is seen from the lane in https://www.geograph.org.uk/photo/7373042
 // (28 December 2022). Roofs follow the 2022 lidar surface.
-const gault = 'stock:#e0d3b4',
-  red = 'brick:#cf8f7c',
+const gault = 'gault:#bfae84',
+  red = 'brick:#a5705c',
   tile = 'slate:#a98f7c',
-  render = 'plaster:#dcdce0',
+  render = 'render:#d5d5da',
   board = 'enamel:#8dc5ae',
   fascia = '#cfd0cd',
   eaves = 6,
@@ -127,24 +127,26 @@ const model: BuildingDetail = {
       // Tiled roof between two gables, with three stacks on its ridge.
       const m = 3.55,
         n = S.local(p[3])[1],
-        u = S.local(p[4])
+        u = S.local(p[4]),
+        // The west gable stands askew.
+        head = (u[0] * m) / u[1] - 0.1
       planes(
         k,
         [
-          [at(-0.1, eaves + 0.06, -0.36), at(w + 0.12, eaves + 0.06, -0.36), at(w + 0.12, ridge, m), at(-0.1, ridge, m)],
+          [at(-0.1, eaves + 0.06, -0.36), at(w + 0.12, eaves + 0.06, -0.36), at(w + 0.12, ridge, m), at(head, ridge, m)],
           [
-            at(-0.1, ridge, m),
+            at(head, ridge, m),
             at(w + 0.12, ridge, m),
             at(w + 0.12, eaves + 0.06, n + 0.3),
-            at(-0.1, eaves + 0.06, u[1] + 0.3),
+            at(u[0] - 0.15, eaves + 0.06, u[1] + 0.3),
           ],
         ],
         tile
       )
       k.at(0, 0, -m, 0, () => k.box(w / 2, ridge + 0.03, 0, w + 0.2, 0.1, 0.24, 'slate:#96796a'))
-      stack(k, w - 0.42, -m, 0.8, 0.95, 8, 10.5, 'stock:#a2927a', 2)
-      stack(k, 6.4, -m - 0.3, 0.75, 0.9, 7.9, 9.9, 'stock:#a2927a', 1)
-      stack(k, 1.1, -m - 0.2, 0.75, 0.9, 7.9, 9.9, 'stock:#a2927a', 1)
+      stack(k, w - 0.42, -m, 0.8, 0.95, 8, 10.5, 'gault:#85795f', 2)
+      stack(k, 6.4, -m - 0.3, 0.75, 0.9, 7.9, 9.9, 'gault:#85795f', 1)
+      stack(k, 1.1, -m - 0.2, 0.75, 0.9, 7.9, 9.9, 'gault:#85795f', 1)
       canopy(k, w)
     })
     // East gable in pale render above the bar.
@@ -255,7 +257,7 @@ function canopy(k: Kit, w: number) {
   k.box((l + r) / 2, y + 0.115, deep / 2, r - l + 0.28, 0.03, deep + 0.28, 'felt:#7f8283')
   k.box(w + out / 2 + 0.06, y, -3.7, out + 0.12, 0.2, 7.4, fascia)
   k.box(w + out / 2 + 0.06, y + 0.115, -3.7, out + 0.18, 0.03, 7.5, 'felt:#7f8283')
-  k.box(w + out - pier / 2, (high - 0.6) / 2, deep - pier / 2, pier, high + 0.5, pier, 'brick:#cf8f7c')
+  k.box(w + out - pier / 2, (high - 0.6) / 2, deep - pier / 2, pier, high + 0.5, pier, 'brick:#a5705c')
   // Lights under the edge.
   for (let x = l + 0.6; x < r; x += 1.1) k.ball(x, high - 0.1, deep - 0.05, 0.05, 0.06, 0.05, '#f3ead0')
 }

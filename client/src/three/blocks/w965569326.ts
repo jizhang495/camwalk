@@ -42,7 +42,7 @@ const eaves = 6.75,
 const model: BuildingDetail = {
   id: 'w965569326',
   name: '28–29 Portugal Place',
-  view: [67.5, -592.6, 65.1, -596.4, 3.4],
+  view: [69.3, -597.6, 64.6, -594.7, 4],
   wall: gault,
   roof: purple,
   eaves,
@@ -126,10 +126,10 @@ const model: BuildingDetail = {
           ]
         plate(k, light ? line.map(([x, y]): Vec2 => [w - x, y]).reverse() : line, [], tint)
         if (light)
-          sash(k, { x: 1.55, sill: 8.75, w: 0.62, h: 0.72, lights: 1 }, 'plaster:#d9d6b4')
+          sash(k, { x: 1.55, sill: 8.75, w: 0.62, h: 0.72, lights: 1 }, 'render:#d2cfae')
       })
     end(p[3], p[0], base, gault, false)
-    end(p[1], p[2], 5.9, 'plaster:#d9d6b4', true)
+    end(p[1], p[2], 5.9, 'render:#d2cfae', true)
     along(k, p[2], p[3], (w) =>
       fronts(
         k,

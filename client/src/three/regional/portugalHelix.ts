@@ -9,10 +9,10 @@ import { along } from './wallFrame'
 // render, dark blue-grey frames and one mansard roof over both. The section of
 // the roof follows the 2022 lidar surface and the east gable in the photograph
 // of 29 March 2008: https://www.geograph.org.uk/photo/743014
-export const render = 'plaster:#e2e5e4',
+export const render = 'render:#dfe3e4',
   frame = 'enamel:#4a515c',
   eaves = 9.15,
-  soot = 'stock:#cbbfa6'
+  soot = 'gault:#a89a7c'
 /** Share of the depth and height of every fold of the roof. */
 export const section: Vec2[] = [
   [0, eaves],
@@ -81,10 +81,10 @@ export function eastGable(k: Kit, rear: Vec2, front: Vec2, base: number) {
     plate(k, [[0, base], [w, base], ...top], [], soot)
     const m = w * 0.5
     k.box(m, 11.1, -0.36, 3.1, 4.8, 0.72, soot)
-    k.box(m, 13.35, -0.36, 3.24, 0.22, 0.86, 'stock:#9d9483')
+    k.box(m, 13.35, -0.36, 3.24, 0.22, 0.86, 'gault:#85795f')
     k.box(m, 13.53, -0.36, 3.16, 0.14, 0.78, 'stone:#6f675c')
     // Yellow breast that runs up the wall on the garden side.
-    k.box(m - 1.15, (base + 13.4) / 2, 0.08, 0.85, 13.4 - base, 0.18, 'stock:#e6d8b0')
+    k.box(m - 1.15, (base + 13.4) / 2, 0.08, 0.85, 13.4 - base, 0.18, 'gault:#c9b684')
     for (let i = 0; i < 8; i++)
       k.cyl(
         m - 1.35 + i * 0.385,

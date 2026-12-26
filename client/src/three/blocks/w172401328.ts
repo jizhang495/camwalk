@@ -14,7 +14,7 @@ import type { BuildingDetail } from './types'
 // render above it. No photograph shows a door of its own in this front.
 // https://www.geograph.org.uk/photo/6224647 (30 July 2019)
 // https://www.geograph.org.uk/photo/7373042 (28 December 2022)
-const brown = 'stock:#b3a48f'
+const brown = 'gault:#968a72'
 
 const model: BuildingDetail = {
   id: 'w172401328',
@@ -54,7 +54,7 @@ const model: BuildingDetail = {
           { sill: 4.2, h: 1.7, cheek: 0.62, pane: 1.12, lights: 1 },
           { sill: 6.95, h: 1.5, cheek: 0.62, pane: 1.12, lights: 1 },
         ],
-        { tint: render, frame, under: 'plaster:#cfd4d4' }
+        { tint: render, frame, under: 'render:#cbd0d1' }
       )
       const [l, r, out] = plan.nineteen.areas[0]
       area(k, l, r, out, ground(1.7, out), true)

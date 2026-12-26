@@ -100,7 +100,7 @@ export const fronts = {
     id: 'w172399440',
     edge: 7,
     corners: 8,
-    stoops: [{ x: 5.3, w: 1.1, out: 0.95, floor: 0.92, rail: 'plain' }],
+    stoops: [{ x: 5.3, w: 1.1, out: 0.72, floor: 0.92, rail: 'plain' }],
   },
   calder: {
     id: 'w172401324',

@@ -15,8 +15,8 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/6064281 (19 February 2019), every side to the streets
 // https://www.geograph.org.uk/photo/6082347 (8 March 2019), the shop from Park Street
 // The side to the yard is hidden, so its windows are estimates.
-const brick = 'stock:#d3c3a6',
-  pale = 'stock:#efe3c2',
+const brick = 'gault:#a89a78',
+  pale = 'gault:#cdbd8f',
   tint = 'slate:#8f959b',
   grey = 'enamel:#6d7887',
   redDoor = 'enamel:#b3202c',
@@ -113,7 +113,7 @@ const model: BuildingDetail = {
       for (const x of [l, r - 0.15]) wallDormer(k, x)
       // Roof in front of and behind the ridge, short of the yard at the south end.
       const cut = 5.06,
-        turn = 2.2
+        turn = 2.05
       for (let i = 1; i < 4; i++) {
         const [a, b] = [folds[i - 1], folds[i]]
         planes(k, [[at(0, a[1], a[0]), at(w, a[1], a[0]), at(w, b[1], b[0]), at(0, b[1], b[0])]], tint)
@@ -127,9 +127,9 @@ const model: BuildingDetail = {
         ],
         tint
       )
-      stack(k, 0.3, -3.6, 0.62, 1.7, 7.5, 11.7, 'stock:#c4b597', 4)
-      stack(k, 4, -3.1, 0.7, 1.5, 9, 11.1, 'stock:#c4b597', 4)
-      stack(k, w - 0.35, -3.6, 0.62, 1.4, 7.5, 11.2, 'stock:#c4b597', 3)
+      stack(k, 0.3, -3.6, 0.62, 1.7, 7.5, 11.7, 'gault:#9f9172', 4)
+      stack(k, 4, -3.1, 0.7, 1.5, 9, 11.1, 'gault:#9f9172', 4)
+      stack(k, w - 0.35, -3.6, 0.62, 1.4, 7.5, 11.2, 'gault:#9f9172', 3)
     })
     // South gable above the shop, with a coping along both slopes.
     const back = F.map([shop, 5.06])
