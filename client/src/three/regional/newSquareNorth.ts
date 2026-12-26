@@ -35,9 +35,9 @@ import { slope } from './wesleyCourt'
 // Eaves, ridges, stacks and the walls of No 35 follow the 2022 height survey.
 // Estimates: door colours, everything towards the yards, the west door of No 48,
 // and the front of No 35, which no photograph shows.
-const sooty = 'stock:#b1a68c',
-  arches = 'stock:#c2b48f',
-  clean = 'stock:#cbbd9b',
+const sooty = 'stock:#a2a59a',
+  arches = 'stock:#bdc0ac',
+  clean = 'stock:#c4c6b2',
   slate = slates,
   dark = '#2c2b29'
 const eaves = 6.22,

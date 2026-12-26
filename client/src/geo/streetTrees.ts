@@ -42,6 +42,14 @@ const positions: [number, number, number?, number?][] = [
   [1480.8, -299.1, -301.06, 1484.59],
   [1476.4, -311, -310.39, 1481.01],
   [1473.9, -318.5, -319.14, 1477.55],
+  // w1558096022. Planes along the raised walk of Maids' Causeway. The mapped points stand in the
+  // middle of it. The stems are estimated beside its rails, on the outer side where the bank has room.
+  [702.8, -413.8, -414.65],
+  [716.6, -414.9, -415.65],
+  [728.2, -415.8, -417.6],
+  [742.5, -416.3, -418.7],
+  [765.5, -419.2, -420.5],
+  [780.5, -420.8, -421.6],
 ]
 
 const key = (x: number, z: number) => Math.round(x * 10) * 131072 + Math.round(z * 10)

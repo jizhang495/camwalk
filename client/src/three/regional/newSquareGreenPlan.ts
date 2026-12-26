@@ -1,4 +1,5 @@
 import type { Vec2 } from '../../geo'
+import { terraceAt } from './newSquarePlan'
 
 // The green of New Square and its lime avenue. Seen in:
 //   https://www.geograph.org.uk/photo/5365147, posts with one rail, a gap in them, setts at the
@@ -18,6 +19,15 @@ export const rails: Vec2[][] = [
   [[675.1, -327.4], [671.2, -316.2], [664.6, -300.6]],
   [[663.4, -297.7], [648, -260.9]],
 ] // prettier-ignore
+/** Timber pole on the edge of the lawn before the pediment, in https://www.geograph.org.uk/photo/5337088 and 6955837. The wires are estimates. */
+export const pole = {
+  at: [762.9, -301.7] as Vec2,
+  high: 8.6,
+  ends: [30.8, 36.9, 46.2, 52.3, 58.5, 64.6].map((u): [number, number, number] => {
+    const [x, z] = terraceAt(u, 0.2)
+    return [x, 6, z]
+  }),
+}
 export const lanterns: { at: Vec2; yaw: number; high: number }[] = [
   { at: [756.4, -286.1], yaw: 0.4, high: 6.4 },
   { at: [706.4, -276.4], yaw: 0.4, high: 6.4 },
