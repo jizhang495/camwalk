@@ -200,9 +200,9 @@ export function arched(
       const spring = h.head - h.w / 2
       for (const e of [-1, 1])
         k.box(h.x + e * (h.w / 2 + 0.12), (h.sill + spring) / 2, 0.01, 0.24, spring - h.sill, 0.06, stone)
-      k.box(h.x, spring, -0.16, h.w, 0.07, 0.07, frame)
+      k.box(h.x, spring, -0.155, h.w - 0.02, 0.07, 0.07, frame)
       if (h.w > 0.7) k.box(h.x, (h.sill + h.head) / 2, -0.165, 0.06, h.head - h.sill, 0.06, frame)
-      k.box(h.x, h.sill + 0.04, -0.16, h.w, 0.08, 0.08, frame)
+      k.box(h.x, h.sill + 0.05, -0.155, h.w - 0.02, 0.08, 0.08, frame)
     }
     for (const p of panes) {
       glazing(k, p)

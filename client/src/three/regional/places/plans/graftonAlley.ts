@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../../../geo'
-import { bushes, fittingSolids, fittingWalls, row, type Fittings } from '../../graftonFittings'
+import { bushes, type Fittings, fittingSolids, fittingWalls, leafEnds, row } from '../../graftonFittings'
 import type { PlacePlan } from '../../places'
 import { guards, parked, type Yard } from '../../yardPlan'
 
@@ -12,11 +12,18 @@ import { guards, parked, type Yard } from '../../yardPlan'
 // The flats of Stanton House stood there. They are not on the map of December 2026.
 const hoarding: Vec2[] = [[1106, -354.6], [1113.4, -356.4], [1115.6, -358.6], [1116.1, -370], [1114.9, -387.2], [1113.4, -402.6], [1109.8, -402.2], [1087, -400.4], [1077, -399.8], [1068.6, -396.4], [1067.8, -380], [1084, -378], [1086.4, -372], [1086.6, -353]] // prettier-ignore
 const red = 'herringbone:#e0b49a'
+/** Kerbs of the lane before the flats and before the old wall. */
+export const kerbs: Record<'flats' | 'wall', Vec2[]> = {
+  flats: [[1108.2, -348.2], [1094, -347.1], [1082, -346.3], [1046, -343.8], [1044, -343.6]], // prettier-ignore
+  wall: [[1088, -351], [1103.6, -352.4]], // prettier-ignore
+}
 
 export const yard: Yard = {
   paving: [
     { ring: [[1117, -388], [1130.2, -388.9], [1131.4, -376.3], [1155.8, -378.7], [1169.6, -375.4], [1146, -374.3], [1140.9, -373.9], [1134.5, -370.2], [1125, -368.1], [1125.8, -353.3], [1118, -352.8], [1109.5, -352.2], [1106, -353.8], [1113.6, -356], [1115.8, -358.4], [1116.4, -370]], finish: red }, // prettier-ignore
-    { ring: [[1106, -353.8], [1109.5, -352.2], [1118, -352.8], [1118.6, -347.4], [1104, -346.6], [1082, -345.4], [1044, -342.6], [1043.6, -348.2], [1062, -349.6], [1086.6, -352.4]], finish: red }, // prettier-ignore
+    // The lane, and the tarmac under the roofs of the flats behind the row of bollards
+    { ring: [[1106, -353.8], [1109.5, -352.2], [1118, -352.8], [1118.6, -348.6], ...kerbs.flats, [1043.6, -348.2], [1062, -349.6], [1070, -350.6], [1086.4, -352.8]], finish: red }, // prettier-ignore
+    { ring: [...kerbs.flats, [1044, -341], [1086.8, -343.8], [1092, -344.2], [1110, -345.4], [1118.6, -346.2], [1118.6, -348.6]], finish: 'asphalt:#a39b8f' }, // prettier-ignore
     { ring: [hoarding[0], ...hoarding.slice(1)], finish: 'aggregate:#a99a80' },
     { ring: [[1062.4, -376.6], [1067.6, -377.8], [1083.4, -376.2], [1085.6, -371.4], [1085.8, -353], [1079.7, -350.6], [1066.4, -350.4], [1064.6, -363]], finish: 'asphalt:#b9b1a4', y: -0.02 }, // prettier-ignore
   ],
@@ -54,7 +61,8 @@ export const fittings: Fittings = {
   stands: [[[1127.6, -376.8], [1127.4, -380], 3, [1, 0, 1]]],
   hoarding,
 }
-const { walls, solids } = guards(yard)
+const { walls: lines, solids } = guards(yard)
+const walls = [...lines, ...leafEnds(yard)]
 
 export default {
   bounds: [1043, -404, 1171, -341],

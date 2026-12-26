@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../../../geo'
-import { fittingSolids, fittingWalls, row, type Fittings } from '../../graftonFittings'
+import { type Fittings, fittingSolids, fittingWalls, leafEnds, row } from '../../graftonFittings'
 import { north, point } from '../../graftonPlan'
 import type { PlacePlan } from '../../places'
 import { guards, parked, plot, type Yard } from '../../yardPlan'
@@ -83,7 +83,8 @@ export const fittings: Fittings = {
     [1239.8, -318.4, -1.5, '#2d5f94'],
   ],
 }
-const { walls, solids } = guards(yard)
+const { walls: lines, solids } = guards(yard)
+const walls = [...lines, ...leafEnds(yard)]
 
 export default {
   bounds: [1198, -401, 1275, -308],
@@ -100,7 +101,7 @@ export default {
     ...fittingSolids(fittings),
     ...gantry.map((p, i): NonNullable<PlacePlan['solids']>[number] => [
       'gantry-' + i,
-      plot(p, 0, 0.4, 0.4),
+      plot(p, 0, 0.9, 0.5),
       2.4,
     ]),
     ...machines.map(([p], i): NonNullable<PlacePlan['solids']>[number] => [

@@ -16,6 +16,7 @@ import {
   type Cut,
   type Site,
 } from '../regional/graftonParts'
+import * as plan from '../regional/graftonPlan'
 import { flat } from '../regional/homeFinish'
 import { along } from '../regional/wallFrame'
 import type { Kit } from '../kit'
@@ -157,17 +158,8 @@ export default {
     east(s, p[5], p[6])
     front(s, p[6], p[7], { brick: brown, top: 12.7, coping: '#a79a84' })
     // The outline has seven sides round the ramp. Draw it as the circle that it is.
-    const [cx, cz] = [1218.05, -382.9]
-    const angle = ([x, z]: Vec2) => Math.atan2(z - cz, x - cx)
-    const from = angle(p[8]),
-      to = angle(p[14])
-    const sweep = ((from - to) % (2 * Math.PI)) + (from < to ? 2 * Math.PI : 0)
-    const n = 18
-    const round = Array.from({ length: n - 1 }, (_, i): Vec2 => {
-      const t = from - (sweep * (i + 1)) / n
-      return [cx + 11.05 * Math.cos(t), cz + 11.05 * Math.sin(t)]
-    })
-    const ramp = [p[7], p[8], ...round, p[14], p[15]]
+    const { x: cx, z: cz } = plan.drum
+    const ramp = plan.rampLine(p)
     drum(s, ramp)
     north(s, p[15], p[17], 6)
     north(s, p[17], p[0], 9.5)
@@ -197,7 +189,7 @@ export default {
       [1229, -349],
     ])
     k.at(1210, 0, -344.5, 0.064, () => {
-      k.box(0, deckTop + 1.4, 0, 6, 2.8, 3, brown.tint)
+      k.box(0, deckTop + 1.35, 0, 6, 2.9, 3, brown.tint)
       k.box(0, deckTop + 2.86, 0, 6.3, 0.12, 3.3, dark)
     })
     return true

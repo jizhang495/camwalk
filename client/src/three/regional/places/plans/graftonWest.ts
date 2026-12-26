@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../../../geo'
-import { bushes, fittingSolids, row, type Fittings } from '../../graftonFittings'
+import { bushes, type Fittings, fittingSolids, leafEnds, row } from '../../graftonFittings'
 import type { PlacePlan } from '../../places'
 import { guards, parked, type Yard } from '../../yardPlan'
 
@@ -87,10 +87,16 @@ export const fittings: Fittings = {
     [985.8, -368.6 - 0.9, 0.1, '#6a3b35'],
   ],
 }
-const { walls, solids } = guards(yard)
+const { walls: lines, solids } = guards(yard)
+const walls = [...lines, ...leafEnds(yard)]
 
 export default {
   bounds: [948, -448, 1051, -270],
   walls,
-  solids: [...solids, ...fittingSolids(fittings)],
+  solids: [
+    ...solids,
+    ...fittingSolids(fittings),
+    // Open stair at the corner of the flats
+    ['stair', [[1042.9, -337.6], [1042, -337.6], [1042, -339.6], [1042.8, -339.6]], 2.4], // prettier-ignore
+  ],
 } satisfies PlacePlan

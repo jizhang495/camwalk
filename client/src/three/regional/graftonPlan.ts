@@ -1,7 +1,7 @@
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
-import { frameOf, solidPost, type Solid } from './solidSpans'
+import { frameOf, solidPost, solidQuad, type Solid } from './solidSpans'
 
 // Plan of the Grafton Centre, in the numbering of its mapped outline. Point i
 // starts edge i, and every edge runs from left to right seen from outside. The
@@ -61,12 +61,40 @@ export const chapel: Vec2[] = graftonMapped
   : []
 /** The ranges north of the car park stand in front of the mapped line. */
 export const north = { east: [1204.7, -377.6] as Vec2, west: [1163.4, -375.2] as Vec2 }
+/** The car park east of the centre. Its ramp is a circle where the map has seven sides. */
+export const carParkId = 'r546315'
+export const drum = { x: 1218.05, z: -382.9, r: 11.05 }
+export function rampLine(p: Vec2[]): Vec2[] {
+  const angle = ([x, z]: Vec2) => Math.atan2(z - drum.z, x - drum.x)
+  const from = angle(p[8]),
+    to = angle(p[14]),
+    n = 18
+  const sweep = ((from - to) % (2 * Math.PI)) + (from < to ? 2 * Math.PI : 0)
+  const round = Array.from({ length: n - 1 }, (_, i): Vec2 => {
+    const t = from - (sweep * (i + 1)) / n
+    return [drum.x + drum.r * Math.cos(t), drum.z + drum.r * Math.sin(t)]
+  })
+  return [p[7], p[8], ...round, p[14], p[15]]
+}
+const carPark = region.buildings.find((b) => b.id === carParkId)?.points ?? []
+/** Its outline as a walker meets it, or none if the map has changed. */
+export const carParkRing: Vec2[] =
+  carPark.length === 18 ? [...carPark.slice(0, 7), ...rampLine(carPark), ...carPark.slice(16)] : []
 /** Slated hood beside the brick tower at Napier Street. */
 export const hood: Vec2[] = [
   [1146.1, -374.2],
   [1140.9, -373.85],
   [1140.75, -370.5],
 ]
+
+/**
+ * The low brick store beside the lane behind the flats, and the footbridge from their first floor to the
+ * stair at its wall. The map joins all three in one outline, but the lane runs on below the bridge:
+ * https://www.geograph.org.uk/photo/5630974 (1 August 2017) and /8142781 (22 July 2025).
+ */
+export const storeRing: Vec2[] = graftonMapped ? [...outline.slice(81, 89), [1083.1, -350.9]] : []
+export const bridge = { west: 1083.4, east: 1086.7, front: -343.9, back: -350.7, deck: 3.35, foot: 1077.9, stair: [-349.35, -350.35] as Vec2 } // prettier-ignore
+const stairCorner: Vec2 = [1086.95, -344.05]
 
 /** The outline as a walker meets it. */
 export const graftonRing: Vec2[] = !graftonMapped
@@ -81,7 +109,9 @@ export const graftonRing: Vec2[] = !graftonMapped
       north.east,
       north.west,
       ...hood,
-      ...outline.slice(72, 100),
+      ...outline.slice(72, 81),
+      stairCorner,
+      ...outline.slice(94, 100),
       point(100),
       ...laneShop,
       point(102),
@@ -100,9 +130,21 @@ export const flats = {
 export const flatsFrame = frameOf(flats.from, flats.to)
 export const flatsLong = Math.hypot(flats.to[0] - flats.from[0], flats.to[1] - flats.from[1])
 
+const middle = ([a, b]: Vec2, [c, d]: Vec2): Vec2 => [(a + c) / 2, (b + d) / 2]
+/** The store in convex pieces, the stair and the posts of the bridge. */
+const storeSolids = ([a, b, c, d, e, f, g, h, i]: Vec2[]): Solid[] => [
+  solidQuad('grafton-store-0', [b, c, d, e], 2.6),
+  solidQuad('grafton-store-1', [e, f, g, h], 2.6),
+  solidQuad('grafton-store-2', [h, i, a, b], 2.6),
+  solidQuad('grafton-store-3', [b, e, h, middle(h, b)], 2.6),
+  solidQuad('grafton-stair', [[bridge.foot - 0.3, bridge.stair[0]], [bridge.west, bridge.stair[0]], [bridge.west, bridge.stair[1]], [bridge.foot - 0.3, bridge.stair[1]]], 3.3), // prettier-ignore
+  solidPost('grafton-bridge-west', [bridge.west + 0.1, bridge.back + 0.1], 0.26, 3),
+  solidPost('grafton-bridge-east', [bridge.east - 0.1, bridge.back + 0.1], 0.26, 3),
+]
 export const graftonEdges: Solid[] = !graftonMapped
   ? []
   : [
+      ...storeSolids(storeRing),
       ...[...square.columns, ...lane.columns].map((p, i) => solidPost('grafton-column-' + i, p, 0.62, 3.5)),
       ...flats.hoods.flatMap((s, i) =>
         [0.12, flats.hood - 0.12].map((d, j) =>
@@ -118,8 +160,15 @@ export const graftonCeilings = [
         [laneShop, point(101)],
       ]
     : []),
-].map(([ring, corner]) => ({
-  roof: [...(ring as Vec2[]), corner as Vec2],
-  low: terrainHeight(...(corner as Vec2)) + 3.6,
-  high: terrainHeight(...(corner as Vec2)) + 8,
-}))
+]
+  .map(([ring, corner]) => ({
+    roof: [...(ring as Vec2[]), corner as Vec2],
+    low: terrainHeight(...(corner as Vec2)) + 3.6,
+    high: terrainHeight(...(corner as Vec2)) + 8,
+  }))
+  // The footbridge over the lane
+  .concat({
+    roof: [[bridge.west, bridge.front], [bridge.east, bridge.front], [bridge.east, bridge.back], [bridge.west, bridge.back]], // prettier-ignore
+    low: terrainHeight(bridge.west, -347) + 3,
+    high: terrainHeight(bridge.west, -347) + 6.4,
+  })

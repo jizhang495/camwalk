@@ -20,7 +20,7 @@ export default {
         k.ball(0, 3.32, 0, 0.21, 0.21, 0.21, 'glass:#e6e6dc')
       })
     yield* paintFittings(k, fittings)
-    mark(k, [[1036.6, -508.6], [1033, -520.8]], { wide: 0.07, finish: yellow, y: -0.01 }) // prettier-ignore
-    mark(k, [[1070.8, -533.8], [1082.4, -540]], { wide: 0.07, finish: yellow, y: -0.01 }) // prettier-ignore
+    mark(k, [[1037.1, -511.6], [1034, -521.4]], { wide: 0.07, finish: yellow, y: -0.01 }) // prettier-ignore
+    mark(k, [[1063.5, -534.1], [1073.3, -539.2], [1082, -543.4]], { wide: 0.07, finish: yellow, y: -0.01 }) // prettier-ignore
   },
 } satisfies Place

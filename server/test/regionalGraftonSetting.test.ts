@@ -14,6 +14,7 @@ import graftonEast from '../../client/src/three/regional/places/graftonEast'
 import graftonEntrance from '../../client/src/three/regional/places/graftonEntrance'
 import graftonWest from '../../client/src/three/regional/places/graftonWest'
 import graftonYard from '../../client/src/three/regional/places/graftonYard'
+import parsonageYards from '../../client/src/three/regional/places/parsonageYards'
 
 const painters: Record<string, Place> = {
   aucklandGardens,
@@ -25,6 +26,7 @@ const painters: Record<string, Place> = {
   graftonEntrance,
   graftonWest,
   graftonYard,
+  parsonageYards,
 }
 const guards = placeGuards.filter(({ id }) => Object.keys(painters).some((name) => id.startsWith(name + '-')))
 const inside = ([x, z]: Vec2, ring: Vec2[]) => {

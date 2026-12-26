@@ -252,7 +252,7 @@ function arcade(s: Site) {
     // Dark canopy on brackets over the sliding doors.
     k.box(w / 2, 3.2, 0.4, w, 0.26, 0.95, '#50585c')
     for (const x of [w * 0.25, w * 0.5, w * 0.75]) k.box(x, 3.62, 0.36, 0.07, 0.1, 0.95, '#3f4649', 0.6)
-    sheet(k, 0, w, g - 0.3, 3.1, -0.02, 'glass:#45525a')
+    sheet(k, 0, w, g - 0.3, 3.1, 0, 'glass:#45525a')
     k.box(w / 2, 2.55, 0.02, w, 0.12, 0.1, '#50585c')
     k.box(w / 2, g + 0.06, 0.02, w, 0.16, 0.1, '#50585c')
     for (const x of [0.06, 1.35, 2.65, 3.55, 4.45, 5.35, 6.25, 7.5, w - 0.06])
@@ -273,7 +273,8 @@ function arcade(s: Site) {
     })
   })
   const side = chapel[0]
-  along(k, point(2), point(3), (w) => {
+  // The glass runs on to the café, which stands 1.5 m behind the outline.
+  along(k, point(2), side, (w) => {
     sheet(k, 0, w, -0.3, high, 0, 'glass:#8db1bb')
     for (const y of [3.3, 5.2, 7.1, 9, high - 0.05]) k.box(w / 2, y, 0.02, w, 0.06, 0.06, bars)
     for (const x of [0.05, w / 2, w - 0.05]) k.box(x, high / 2, 0.02, 0.07, high, 0.08, bars)

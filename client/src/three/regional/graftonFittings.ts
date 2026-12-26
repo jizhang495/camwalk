@@ -100,3 +100,15 @@ export function askew(origin: Vec2, v: Vec2, u: Vec2, garden: Parameters<typeof 
     shrubs: shrubs?.map(([x, z, size, tint]) => [...at([x, z]), size, tint]),
   }
 }
+
+/** The loose ends of the planted edges of a yard, which reach a little beyond their line. */
+export const leafEnds = ({ edges = [] }: Yard): NonNullable<PlacePlan['walls']> =>
+  edges.flatMap(({ kind, line, height, depth = 1 }, i) =>
+    kind !== 'leaves'
+      ? []
+      : [line, line.slice().reverse()].map(([a, b], j): NonNullable<PlacePlan['walls']>[number] => {
+          const l = Math.hypot(a[0] - b[0], a[1] - b[1]) / (0.45 * depth)
+          const tip: Vec2 = [a[0] + (a[0] - b[0]) / l, a[1] + (a[1] - b[1]) / l]
+          return [`tip-${i}-${j}`, [a, tip], 0.76 * depth, height]
+        })
+  )

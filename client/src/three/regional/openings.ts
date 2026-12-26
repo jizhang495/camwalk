@@ -116,7 +116,7 @@ import { drumRing, toilets } from './commonToiletsPlan'
 import { westRoadRings } from './westRoadHousesPlan'
 import { corner as newSquareCorner, cornerRing } from './newSquarePlan'
 import { dollsCloseCeilings, dollsCloseRings } from './dollsClosePlan'
-import { graftonCeilings, graftonId, graftonRing } from './graftonPlan'
+import { carParkId, carParkRing, graftonCeilings, graftonId, graftonRing } from './graftonPlan'
 import { thodayRings } from './thodayCornersPlan'
 import { thodayCourtRings } from './thodayCourtsPlan'
 import { bowRing, cornerId } from './johnsBow'
@@ -374,6 +374,7 @@ const methodist = points('w166383909')
 if (methodist.length === 10) openRings.set('w166383909', methodistRing(methodist))
 // Shop windows of the Grafton Centre stand behind columns, and its café and north ranges beside their outline.
 if (graftonRing.length) openRings.set(graftonId, graftonRing)
+if (carParkRing.length) openRings.set(carParkId, carParkRing)
 // The Empress, 191 Mill Road and the flats behind it stand partly beside their outlines on Thoday Street.
 for (const [id, ring] of thodayRings) openRings.set(id, ring)
 // School Court leaves a garden and two recesses open, and the north range of Bill Briggs Court a yard.

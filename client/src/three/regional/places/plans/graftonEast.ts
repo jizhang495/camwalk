@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../../../geo'
-import { fittingSolids, fittingWalls, row, type Fittings } from '../../graftonFittings'
+import { type Fittings, fittingSolids, fittingWalls, leafEnds, row } from '../../graftonFittings'
 import { point } from '../../graftonPlan'
 import type { PlacePlan } from '../../places'
 import { guards, parked, type Yard } from '../../yardPlan'
@@ -91,8 +91,6 @@ export const yard: Yard = {
     [1246.6, -296.2, 1.3, '#6f8a45'],
     [1244.4, -299.4, 0.9, '#7f9061'],
     [1249.8, -301.6, 1.2, '#5d7f45'],
-    [1206, -258.6, 0.8, '#8c9a55'],
-    [1204.2, -261.4, 0.7, '#6f8a45'],
     [1189.2, -217.4, 1.1, '#6f8a45'],
     [1187.2, -213.2, 0.9, '#7f9061'],
   ],
@@ -140,7 +138,8 @@ export const crossings: [Vec2, Vec2][] = [
     [1197.6, -265.6],
   ],
 ]
-const { walls, solids } = guards(yard)
+const { walls: lines, solids } = guards(yard)
+const walls = [...lines, ...leafEnds(yard)]
 
 export default {
   bounds: [1137, -310, 1255, -205],

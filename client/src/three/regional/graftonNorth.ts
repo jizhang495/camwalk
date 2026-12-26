@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { along as at, flats, flatsLong, hood, north, point } from './graftonPlan'
+import { along as at, bridge, flats, flatsLong, hood, north, point, storeRing } from './graftonPlan'
 import {
   block,
   brown,
@@ -116,8 +116,10 @@ function deckFlats(s: Site) {
         ] as [number, number, number][]
         if (o < 0) k.tri(b, a, c, '#d3bf9e')
         else k.tri(a, b, c, '#d3bf9e')
-        if (o < 0) k.tri(a, b, c, '#8b7d68')
-        else k.tri(b, a, c, '#8b7d68')
+        // Inside of the cheek, a board's width behind its face
+        const [p, q, r] = [a, b, c].map(([x, y, z]): typeof a => [x - o * 0.03, y, z])
+        if (o < 0) k.tri(p, q, r, '#8b7d68')
+        else k.tri(q, p, r, '#8b7d68')
       }
       k.box((l + r) / 2, low - 0.03, reach + 0.14, r - l + 0.2, 0.14, 0.1, dark)
       for (const e of [l + 0.12, r - 0.12])
@@ -221,14 +223,15 @@ function deckFlats(s: Site) {
   )
 }
 
-/** Low brick enclosure for bins and cycles beside the flats, under slates that fall both ways. */
+/** Low brick store for bins and cycles beside the lane, under slates that fall both ways. */
 function enclosure(s: Site) {
   const { k } = s
-  const path = [80, 81, 82, 83, 84, 85, 86, 87, 88].map(point)
-  for (let i = 0; i < path.length - 1; i++)
-    front(s, path[i], path[i + 1], { brick: brown, top: 2.15 }, (w) => {
-      if (i === 4) door(k, w / 2, 1.8, paving(s, path[i], path[i + 1], w / 2), 1.95, '#4d3a33')
+  const n = storeRing.length
+  storeRing.forEach((a, i) =>
+    front(s, a, storeRing[(i + 1) % n], { brick: brown, top: 2.15 }, (w) => {
+      if (i === 3) door(k, w / 2, 1.8, paving(s, a, storeRing[i + 1], w / 2), 1.95, '#4d3a33')
     })
+  )
   const profile: Cut[] = [
     [0, 2.15],
     [0.3, 2.08, flat(timber)],
@@ -237,27 +240,89 @@ function enclosure(s: Site) {
     [-1.35, 3.1, tiles],
     [-1.35, 0, brown],
   ]
-  section(k, path, profile)
-  gable(
-    k,
-    path,
-    [
-      [0, 0],
-      [0, 2.15],
-      [-1.3, 3.15],
-    ],
-    'first',
-    brown,
-    0
-  )
-  for (let i = 88; i < 93; i++) front(s, point(i), point(i + 1), { brick: brown, top: 3.1 })
-  fill(
-    k,
-    [point(88), point(89), point(90), point(91), point(92), point(93), point(94), [1086.8, -344], point(80)],
-    3.05,
-    felt
-  )
-  fill(k, path, 0.12, flat('#77736b'))
+  section(k, storeRing, profile, true)
+  fill(k, storeRing, 0.12, flat('#77736b'))
+}
+
+/** Footbridge from the first floor of the flats over the lane, under glass in a red frame, and its stair. */
+function footbridge(s: Site) {
+  const { k } = s
+  const { west, east, front: from, back, deck, foot, stair } = bridge
+  const [mid, wide, z, long] = [(west + east) / 2, east - west, (from + back) / 2, from - back]
+  k.box(mid, deck - 0.15, z, wide, 0.3, long, '#b9ad96')
+  // Parapets. The west side is open at the stair.
+  const side = (x: number, a: number, b: number) => {
+    k.box(x, deck + 0.51, (a + b) / 2, 0.07, 0.92, Math.abs(a - b), guard)
+    k.box(x, deck + 1.01, (a + b) / 2, 0.13, 0.07, Math.abs(a - b), '#2f2724')
+  }
+  side(east, from, back)
+  side(west, from, stair[0])
+  k.box(mid, deck + 0.51, back, wide, 0.92, 0.07, guard)
+  k.box(mid, deck + 1.01, back, wide, 0.07, 0.13, '#2f2724')
+  for (const x of [west + 0.06, east - 0.06]) {
+    for (let i = 0; i <= 3; i++) k.box(x, deck + 1.2, from - 0.3 - (i * (long - 0.4)) / 3, 0.1, 2.4, 0.1, red)
+    k.box(x, deck / 2 - 0.2, back + 0.1, 0.2, deck + 0.2, 0.2, red)
+    k.box(x, deck + 2.4, z, 0.1, 0.1, long, red)
+  }
+  // Pitched roof of glass
+  const rise = 0.7,
+    pitch = Math.atan2(rise, wide / 2),
+    run = Math.hypot(rise, wide / 2)
+  for (const o of [-1, 1]) {
+    k.box(mid + (o * wide) / 4, deck + 2.44 + rise / 2, z, run, 0.03, long, 'glass:#a4b8bd', 0, 0, -o * pitch)
+    for (let i = 0; i <= 5; i++)
+      k.box(
+        mid + (o * wide) / 4,
+        deck + 2.47 + rise / 2,
+        from - (i * long) / 5,
+        run,
+        0.06,
+        0.06,
+        red,
+        0,
+        0,
+        -o * pitch
+      )
+  }
+  k.box(mid, deck + 2.5 + rise, z, 0.1, 0.08, long, red)
+  // Warning of the headroom on both faces
+  for (const [x, o] of [
+    [west, -1],
+    [east, 1],
+  ]) {
+    // prettier-ignore
+    k.box(x + o * 0.03, deck - 0.2, -347, 0.05, 0.44, 3, '#dfb02d')
+    for (const e of [-1.38, -1.1, 1.1, 1.38])
+      k.box(x + o * 0.058, deck - 0.2, -347 + e, 0.012, 0.44, 0.14, '#1d1d1c', 0.5)
+  }
+  // Stair along the wall of the store, with red rails and a sloping roof of glass
+  const steps = 19,
+    going = (west - foot) / steps,
+    slant = Math.atan2(deck, west - foot),
+    slope = Math.hypot(deck, west - foot),
+    [near, far] = stair,
+    [x, deep] = [(west + foot) / 2, near - far]
+  for (let i = 0; i < steps; i++)
+    k.box(
+      foot + (i + 0.5) * going,
+      ((i + 0.6) * deck) / steps,
+      (near + far) / 2,
+      going + 0.03,
+      0.07,
+      deep,
+      '#a49d90'
+    )
+  for (const side of [near - 0.03, far + 0.03]) {
+    k.box(x, deck / 2 - 0.08, side, slope, 0.28, 0.06, red, 0, 0, slant)
+    for (const up of [0.55, 1.05]) k.box(x, deck / 2 + up, side, slope, 0.05, 0.05, red, 0, 0, slant)
+    for (let i = 0; i <= 5; i++) {
+      const t = 0.02 + (i / 5) * 0.94
+      const tall = i % 5 ? 1.05 : 2.3
+      k.box(foot + t * (west - foot), t * deck + tall / 2, side, 0.06, tall, 0.06, red)
+    }
+  }
+  k.box(x, deck / 2 + 2.35, (near + far) / 2, slope, 0.03, deep + 0.2, 'glass:#a4b8bd', 0, 0, slant)
+  for (const side of [near, far]) k.box(x, deck / 2 + 2.38, side, slope, 0.07, 0.07, red, 0, 0, slant)
 }
 
 /** Side entrance under a steep slate roof with skylights. */
@@ -576,6 +641,7 @@ function ranges(s: Site) {
 export function graftonNorth(s: Site) {
   deckFlats(s)
   enclosure(s)
+  footbridge(s)
   sideDoor(s)
   ranges(s)
 }

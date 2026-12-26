@@ -147,7 +147,8 @@ function store(s: Site) {
     [-3.4, 9, brown],
   ]
   section(k, path, profile)
-  gable(k, path, [[0, 3], ...profile.slice(1, 13).map(([o, y]): Cut => [o, y])], 'last', brown, 3)
+  for (const end of ['first', 'last'] as const)
+    gable(k, path, [[0, 3], ...profile.slice(1, 13).map(([o, y]): Cut => [o, y])], end, brown, 3)
   // Strips of windows between dark posts, and struts below the upper eaves.
   for (let i = 0; i < path.length - 1; i++) {
     const [a, b] = [path[i], path[i + 1]]
