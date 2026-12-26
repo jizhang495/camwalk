@@ -100,16 +100,16 @@ export function namaste(k: Kit, s: Site) {
       const m = 9.2
       k.box(m, y + 3.22, 0.09, 10.5, 0.56, 0.12, '#77736e')
       k.box(m, y + 3.51, 0.11, 10.56, 0.04, 0.17, '#5e5b57')
-      k.sign(m, y + 3.21, 0.162, 5.4, 0.46, 'NAMASTE VILLAGE', '#77736e', '#f0c65a', 0, { font: 'Arial', weight: 700, height: 0.62, border: false, tracking: 0.08 }) // prettier-ignore
+      k.sign(m, y + 3.21, 0.153, 10.46, 0.46, 'NAMASTE VILLAGE', '#77736e', '#f0c65a', 0, { font: 'Arial', weight: 700, height: 0.62, border: false, tracking: 0.08 }) // prettier-ignore
       // Bells hang on both ends of the board in gilt.
       for (const [x, n] of [[4.95, 5], [13.2, 6]])
         for (let i = 0; i < n; i++) {
           const u = x + (i - (n - 1) / 2) * 0.24,
             d = 0.1 + ((i * 7) % 5) * 0.05
-          k.box(u, y + 3.46 - d / 2, 0.158, 0.012, d, 0.012, '#d9b45a')
-          k.ball(u, y + 3.44 - d, 0.165, 0.045, 0.05, 0.025, '#e9c668')
+          k.box(u, y + 3.46 - d / 2, 0.166, 0.012, d, 0.012, '#d9b45a')
+          k.ball(u, y + 3.44 - d, 0.172, 0.045, 0.05, 0.025, '#e9c668')
         }
-      k.cyl(6.36, y + 3.21, 0.162, 0.13, 0.13, 0.02, '#f3d27a', 14, Math.PI / 2)
+      k.cyl(6.36, y + 3.21, 0.166, 0.13, 0.13, 0.02, '#f3d27a', 14, Math.PI / 2)
       downpipe(k, 8.72, y, eaves - 0.1, 0.07, '#e6e0cf')
       // Lamps on a line below the gutter.
       for (let i = 0; i <= 26; i++) k.ball(0.3 + (i * (w - 0.6)) / 26, eaves - 0.33 - 0.05 * Math.abs(Math.sin(i * 1.57)), 0.3, 0.035, 0.05, 0.035, 'glow:#ffdf9a') // prettier-ignore
