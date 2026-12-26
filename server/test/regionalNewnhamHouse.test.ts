@@ -92,7 +92,7 @@ test('The bay of Newnham House and the porch of the lodge stop a walker where th
   const { from, to, out } = house.bay
   assert.ok(!streetClear(...plan(-out + 0.1, (from + to) / 2), 0.2))
   assert.ok(streetClear(...plan(-out - 0.4, (from + to) / 2), 0.33))
-  assert.ok(streetClear(...plan(-0.5, from - 0.5), 0.2), 'the corner beside the bay is open')
+  assert.ok(streetClear(...plan(-0.6, to + 0.3), 0.2), 'the corner beside the bay is open')
   assert.ok(!streetClear(...lodge(lodgePorch.s, lodgePorch.out - 0.1), 0.2))
   assert.ok(streetClear(...lodge(lodgePorch.s, lodgePorch.out + 0.45), 0.33))
 })

@@ -2,11 +2,10 @@ import type { Feature, Vec2 } from '../../geo'
 import { rng } from '../../art/pixel'
 import { elevation, opening, type Opening, type Point } from '../blocks/botolphMasonry'
 import type { Kit } from '../kit'
-import { strip } from './barnabasChurch'
 import { coat } from './homeFinish'
 import { joinery } from './maltingHouse'
 import { archLine, stack } from './maltingLaneParts'
-import { footway, privet } from './newnhamHouseGarden'
+import { footway, privet, rooted } from './newnhamHouseGarden'
 import { brickwork, curtained, downpipe, iron, slab, wallAlong, white } from './newnhamHouseParts'
 import {
   gateHigh,
@@ -20,13 +19,14 @@ import {
   lodgeHedges,
   lodgeLong,
   lodgePorch,
+  lodgeShrub,
   northWall,
   roadHigh,
   shortWall,
   wallThick,
   yews,
 } from './newnhamHousePlan'
-import { bush, evergreen, hedge as clipped, laurel, yewClump } from './newnhamPlanting'
+import { bush, climber, evergreen, hedge as clipped, laurel, yewClump } from './newnhamPlanting'
 import { pave } from './placeParts'
 
 // Mogford Lodge, Newnham Road, called Ashton House until 2023. Grade II, entry 1346213:
@@ -73,17 +73,14 @@ function casement(k: Kit, o: Opening, closed: number) {
 }
 
 function streetFront(k: Kit, site: Feature) {
-  elevation(k, site, lodge(0, 0), lodge(lodgeLong, 0), (w, base, grade) => {
+  elevation(k, site, lodge(0, 0), lodge(lodgeLong, 0), (w, base) => {
     const u = (s: number) => s - w / 2,
       bays = [3.04, 6.52, 10.02]
     const upper = bays.map((s) => opening(u(s), 1.28, 3.76, 5.06, 0.08)),
       lower = [bays[0], bays[2]].map((s) => opening(u(s), 1.28, 1.02, 2.5, 0.08))
-    const g = grade(u(lodgePorch.s)),
-      door = opening(u(lodgePorch.s), 0.94, g + 0.14, g + 2.22, 0.12)
-    brickwork(k, w, base, [[front, render]], [...upper, ...lower, door])
+    brickwork(k, w, base, [[front, render]], [...upper, ...lower])
     upper.forEach((o, i) => casement(k, o, [0.8, 0.3, 0][i]))
     lower.forEach((o, i) => casement(k, o, i ? 0.3 : 0.8))
-    panelled(k, door)
     // Lead over the wall head, where the front hides the gutter.
     k.box(0, front + 0.02, -0.1, w + 0.1, 0.1, 0.34, 'metal:#7c8387')
     // The party wall stands through the roof under a white coping, with a pipe below it.
@@ -242,16 +239,33 @@ function roofs(k: Kit) {
     const eave = axis + side * (half + over)
     slab(
       k,
-      [at(eave, end, low), at(eave, Math.min(meet(low), out), low), at(axis, meet(wing.ridge), wing.ridge), at(axis, end, wing.ridge)],
+      [
+        at(eave, end, low),
+        at(eave, Math.min(meet(low), out), low),
+        at(axis, meet(wing.ridge), wing.ridge),
+        at(axis, end, wing.ridge),
+      ],
       back,
       [-side * 0.42, 1, -side * 0.9]
     )
-    k.rod(...at(eave + side * 0.05, out, low + 0.03), ...at(eave + side * 0.05, end, low + 0.03), 0.055, iron, 6)
+    k.rod(
+      ...at(eave + side * 0.05, out, low + 0.03),
+      ...at(eave + side * 0.05, end, low + 0.03),
+      0.055,
+      iron,
+      6
+    )
     // Boards along the west gable.
     const [p, q] = [at(eave, end, low + 0.02), at(axis, end, wing.ridge + 0.02)]
     k.rod(...p, ...q, 0.05, white, 4)
   }
-  k.rod(...at(axis, meet(wing.ridge), wing.ridge + 0.02), ...at(axis, end, wing.ridge + 0.02), 0.08, 'matte:#5d5142', 7)
+  k.rod(
+    ...at(axis, meet(wing.ridge), wing.ridge + 0.02),
+    ...at(axis, end, wing.ridge + 0.02),
+    0.08,
+    'matte:#5d5142',
+    7
+  )
 }
 
 function chimneys(k: Kit) {
@@ -268,36 +282,45 @@ function chimneys(k: Kit) {
   put(9.6, 9.9, [0.66, 0.9], 6.2, 8.6, [[0.4, clay]])
 }
 
-/** Porch on the line of the hedge: a low arch, a plain frieze and a mossy flat roof. */
+/**
+ * Porch almost on the line of the hedge: a wide low arch with the door close behind it, a plain
+ * frieze and a mossy roof in two steps.
+ */
 function porch(k: Kit, site: Feature) {
   const { s, half, out } = lodgePorch,
-    high = 2.92
+    high = 2.86,
+    set = 0.26
   elevation(k, site, lodge(s - half, out), lodge(s + half, out), (w, base, grade) => {
     const g = grade(0),
-      o = opening(0, 1.16, g + 0.12, g + 2.46, 0.24),
+      o = opening(0, 1.8, base + 0.01, g + 2.4, set),
       rise = 0.24
     brickwork(k, w, base, [[high, render]], [o])
     const curve = archLine(o, rise, false)
     for (let i = 1; i < curve.length; i++) {
       const [[l, a], [r, b]] = [curve[i - 1], curve[i]]
       slab(k, [[l, a, 0], [r, b, 0], [r, o.head, 0], [l, o.head, 0]], render, [0, 0, 1], a) // prettier-ignore
-      slab(k, [[l, a, 0], [r, b, 0], [r, b, -0.24], [l, a, -0.24]], returns, [0, -1, 0]) // prettier-ignore
+      slab(k, [[l, a, 0], [r, b, 0], [r, b, -set], [l, a, -set]], returns, [0, -1, 0]) // prettier-ignore
     }
-    strip(k, archLine(o, rise, false, 0.05), 0.035, 0, 0.03, white)
-    for (const t of [-1, 1]) k.box(t * 0.62, (o.sill + o.head - rise) / 2, 0.012, 0.075, o.head - rise - o.sill, 0.03, white)
-    // Inner faces, ceiling and floor of the recess in front of the house door.
-    for (const t of [-1, 1])
-      slab(k, [[t * 0.66, base, -0.24], [t * 0.66, base, -out + 0.01], [t * 0.66, high - 0.1, -out + 0.01], [t * 0.66, high - 0.1, -0.24]], returns, [-t, 0, 0], base) // prettier-ignore
-    k.box(0, high - 0.13, -out / 2 - 0.1, 1.3, 0.05, out - 0.24, '#d9dccf')
-    k.box(0, g + 0.02, -out / 2 + 0.08, 1.3, 0.2, out + 0.1, york)
-    // Flat roof with a moulding below it.
-    k.box(0, high - 0.02, -out / 2 + 0.03, w + 0.12, 0.1, out + 0.1, green)
-    k.box(0, high + 0.08, -out / 2 + 0.06, w + 0.3, 0.1, out + 0.22, green)
-    k.box(0, high + 0.17, -out / 2 + 0.08, w + 0.46, 0.09, out + 0.3, 'stone:#8f927c')
-    k.box(0, high + 0.225, -out / 2 + 0.06, w + 0.3, 0.03, out + 0.2, 'stone:#8c9170')
+    k.at(0, 0, -set, 0, () => {
+      const door = opening(0, 1.02, g + 0.14, g + 2.23, 0.06)
+      brickwork(k, o.w + 0.02, base, [[o.head, returns]], [door])
+      panelled(k, door)
+      for (const t of [-1, 1]) k.box(t * 0.53, g + 1.15, 0.02, 0.09, 2.2, 0.05, white)
+      k.box(0, g + 2.27, 0.02, 1.15, 0.08, 0.05, white)
+      k.box(-0.02, g + 2.345, 0.008, 0.28, 0.05, 0.016, dark)
+      k.box(0, g + 0.02, set / 2 + 0.1, 1.24, 0.22, set + 0.32, 'portland:#a99a88')
+    })
+    k.box(0, high - 0.27, 0.012, w + 0.02, 0.035, 0.03, green)
+    // Cornice on three sides, then slabs that are green with moss.
+    k.box(0, high - 0.02, -out / 2 + 0.03, w + 0.12, 0.08, out + 0.1, green)
+    k.box(0, high + 0.065, -out / 2 + 0.07, w + 0.3, 0.1, out + 0.2, green)
+    k.box(0, high + 0.135, -out / 2 + 0.08, w + 0.36, 0.05, out + 0.22, 'matte:#a9ae88')
+    k.box(0, high + 0.18, -out / 2 - 0.04, w + 0.2, 0.06, out, 'matte:#9ba279')
+    k.box(0, high + 0.235, -out / 2 - 0.2, w + 0.06, 0.06, out - 0.34, 'matte:#a6ab84')
   })
   for (const t of [-1, 1] as const) {
-    const [a, b] = t < 0 ? [lodge(s - half, 0), lodge(s - half, out)] : [lodge(s + half, out), lodge(s + half, 0)]
+    const [a, b] =
+      t < 0 ? [lodge(s - half, 0), lodge(s - half, out)] : [lodge(s + half, out), lodge(s + half, 0)]
     elevation(k, site, a, b, (w, base) => brickwork(k, w, base, [[high, returns]]))
   }
 }
@@ -305,14 +328,31 @@ function porch(k: Kit, site: Feature) {
 function frontGarden(k: Kit, site: Feature) {
   const r = rng(733)
   for (const [i, [a, b]] of lodgeHedges.entries()) {
-    clipped(k, lodge(b, hedgeOut), lodge(a, hedgeOut), hedgeHigh, hedgeDeep, privet, 'grass:#8fa355')
+    clipped(k, lodge(b, hedgeOut), lodge(a, hedgeOut), hedgeHigh, hedgeDeep, privet, 'grass:#93b45c')
+    // The face to the pavement is close and leafy.
+    elevation(
+      k,
+      site,
+      lodge(a, hedgeOut + hedgeDeep / 2),
+      lodge(b, hedgeOut + hedgeDeep / 2),
+      (w, _, grade) => {
+        const g = grade(0)
+        climber(k, 61 + i, [-w / 2, w / 2], () => g + hedgeHigh - 0.02, [], privet, { density: 64, size: 0.25, foot: g + 0.28 }) // prettier-ignore
+      }
+    )
     // Older growth rises over the hedge at both ends of the house.
-    bush(k, r, ...lodge(i ? 12.1 : 1.35, 0.95), i ? 1.5 : 2, i ? 3.2 : 3.5, laurel)
+    bush(k, r, ...lodge(i ? 11.9 : 1.35, 0.72), i ? 1.4 : 1.7, i ? 3.1 : 3.4, laurel)
     // Stone kerb at the foot of the hedge.
-    elevation(k, site, lodge(a, gateOut + 0.12), lodge(b + (i ? 0 : 0.02), gateOut + 0.12), (w, base, grade) => {
-      const g = (grade(-w / 2) + grade(w / 2)) / 2
-      k.box(0, (g + 0.26 + base) / 2 - 0.05, 0, w, g + 0.36 - base, 0.2, york)
-    })
+    elevation(
+      k,
+      site,
+      lodge(a, gateOut + 0.12),
+      lodge(b + (i ? 0 : 0.02), gateOut + 0.12),
+      (w, base, grade) => {
+        const g = (grade(-w / 2) + grade(w / 2)) / 2
+        k.box(0, (g + 0.26 + base) / 2 - 0.05, 0, w, g + 0.36 - base, 0.2, 'matte:#c5beac')
+      }
+    )
   }
   // Green walls with a dark door at each end.
   lodgeGates.forEach(({ from, to, door: s }, i) =>
@@ -333,7 +373,7 @@ function frontGarden(k: Kit, site: Feature) {
       for (const y of [0.5, 1.4]) k.box(x, o.sill + y, -0.092, 0.6, 0.66, 0.012, 'enamel:#454d48')
       if (!i) k.box(x, o.sill + 1.62, -0.082, 0.52, 0.09, 0.012, '#dfe0d6')
       k.box(0, top + 0.04, -gateThick / 2, w + 0.1, 0.1, gateThick + 0.12, i ? york : green)
-      k.box(x, g, 0.05, 1, 0.12, 0.4, york)
+      k.box(x, g + 0.012, 0.05, 1, 0.12, 0.4, york)
     })
   )
   wallAlong(k, site, shortWall, roadHigh, wallThick, coat('gault:#a59b86'), { cap: 'round' })
@@ -341,10 +381,10 @@ function frontGarden(k: Kit, site: Feature) {
   // The pavement is wide here. Flags run on from the kerbside paving to the hedge.
   const [p, q] = [lodge(-1.05, gateOut), lodge(13.9, gateOut)],
     near = (v: Vec2, d: number): Vec2 => [v[0] + 0.932 * d, v[1] - 0.362 * d]
-  pave(k, [near(p, -0.1), near(q, -0.1), near(q, 5), near(p, 4)], 0.02, flags)
-  footway(k, northWall, [3.9, 3.85, 3.8, 3.8], 0.1, flags)
+  pave(k, [near(p, -0.1), near(q, -0.1), near(q, 5.2), near(p, 4)], 0.02, flags)
+  footway(k, northWall, [4.7, 4.6, 4.4, 4.2], 0.1, flags)
   yewClump(k, yews.slice(0, 3))
-  bush(k, r, ...lodge(-2.2, -4.6), 2, 2.6, evergreen)
+  rooted(k, r, ...lodgeShrub, evergreen)
 }
 const flags = 'flags:#c3bba9'
 

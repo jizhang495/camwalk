@@ -55,6 +55,9 @@ export const garden: [Vec2, Vec2] = [
   [-308.75, 507.25],
   [-307.15, 507.04],
 ]
+/** Its leaf stands open against the garden side of the wall. */
+const inGarden = frameOf(...garden)
+export const leaf: Vec2[] = [inGarden(-0.72, -0.3), inGarden(-0.72, -1.4)]
 export const eastWall: Vec2[] = [
   [-307.15, 507.04],
   [-288, 503.95],
@@ -67,11 +70,7 @@ export const pergola = [0.3, 2.75, 5.2, 7.65, 10.1, 12.55]
 export const pergolaHigh = 4.25
 /** Short end of the pergola beside the west rooms, and the fence of the garden beyond. */
 export const wallEnd: Vec2 = [-337.95, 507.7]
-export const fence: Vec2[] = [
-  [-381, 506.75],
-  [-342.8, 507.35],
-  wallEnd,
-]
+export const fence: Vec2[] = [[-381, 506.75], [-342.8, 507.35], wallEnd]
 export const fenceHigh = 1.85
 
 /** Wall on Newnham Road by its outer face, from the lane to the drive. Left to right from the road. */
@@ -105,16 +104,13 @@ export const lodgeFront: [Vec2, Vec2] = [
   [-300.1, 431.9],
 ]
 const onLodge = frameOf(...lodgeFront)
-export const lodgeLong = Math.hypot(
-  lodgeFront[1][0] - lodgeFront[0][0],
-  lodgeFront[1][1] - lodgeFront[0][1]
-)
+export const lodgeLong = Math.hypot(lodgeFront[1][0] - lodgeFront[0][0], lodgeFront[1][1] - lodgeFront[0][1])
 export const lodge = (s: number, out: number): Vec2 => onLodge(s - lodgeLong / 2, out)
-export const lodgePorch = { s: 6.5, half: 1.35, out: 1.72 }
-/** Clipped hedge in front of the house, by its middle. */
+export const lodgePorch = { s: 6.5, half: 1.34, out: 1.4 }
+/** Clipped hedge in front of the house, by its middle. It has grown over both sides of the porch. */
 export const lodgeHedges: [number, number][] = [
-  [0.35, 5.1],
-  [7.9, 12.2],
+  [0.35, 5.9],
+  [7.2, 12.2],
 ]
 export const hedgeOut = 1.25
 export const hedgeDeep = 0.86
@@ -130,12 +126,7 @@ export const gateHigh = 2.4
 /** From the north pier of the drive to the lodge. */
 export const shortWall: Vec2[] = [lodge(-1, gateOut), [-290.72, 443.05]]
 /** North of the lodge the survey shows a wall 1.2 to 1.9 m high, about 9 m from the middle of the road. */
-export const northWall: Vec2[] = [
-  lodge(13.9, gateOut),
-  [-303.9, 414.5],
-  [-306.7, 405.6],
-  [-309.6, 390.5],
-]
+export const northWall: Vec2[] = [lodge(13.9, gateOut), [-303.9, 414.5], [-306.7, 405.6], [-309.6, 390.5]]
 /** Trees behind the walls: foot and radius of each stem. */
 export const trunks = {
   gate: { at: [-288.7, 454] as Vec2, girth: 0.4 },
@@ -153,6 +144,26 @@ export const yews: [x: number, z: number, high: number, wide: number][] = [
   [...lodge(16.4, -3.3), 7.8, 1.8],
   [-302.6, 503.2, 6.2, 1.7],
 ]
+
+/** Loose shrubs beside the gates, along the drive and over the lane wall, with width and height. */
+export const shrubs: [x: number, z: number, wide: number, high: number, dark?: boolean][] = [
+  [-270.6, 498.4, 2.2, 2.7],
+  [-290, 449.2, 1.9, 2.3],
+  [-292.6, 450.6, 2.1, 2, true],
+  [-299.6, 453.1, 2, 1.7],
+  [-275.6, 500.6, 1.9, 2.5, true],
+  [-284.5, 502.2, 2.1, 2.6],
+  [-292.6, 503, 2.2, 2.7, true],
+  [-304.8, 504.6, 1.9, 2.5],
+  [-310.6, 505.8, 1.3, 2.5],
+  // In the narrow bed between the house and the lane.
+  [-314.2, 507.35, 0.75, 2.65],
+  [-316.6, 507.6, 0.7, 2.75],
+  [-324.3, 507.6, 1.5, 2.9],
+  [-326.6, 507.6, 1.4, 2.7],
+]
+/** At the foot of the south end of the lodge, clear of the drive. */
+export const lodgeShrub: [x: number, z: number, wide: number, high: number] = [...lodge(-0.55, -1.3), 1, 1.7]
 
 /** Loose shrubs before the east front, as places in the plan with width and height. */
 export const border: [u: number, v: number, wide: number, high: number][] = [
@@ -172,7 +183,7 @@ export const border: [u: number, v: number, wide: number, high: number][] = [
   [-2.2, 14.6, 1.1, 0.8],
   [-2.3, 16, 1.2, 0.65],
   [-2.2, 17.4, 1.2, 0.85],
-  [-0.9, 19.4, 1.6, 1.2],
+  [-0.9, 19.75, 1.4, 1.2],
   [-0.95, 21.1, 1.7, 1.05],
   [-0.9, 22.8, 1.6, 1.3],
   [-0.9, 24.7, 1.7, 1.5],
@@ -192,9 +203,11 @@ const lodgeBox = (id: string, s: number, out: number, w: number, d: number, high
   solidBox('mogford-' + id, lodge, s, out, w, d, high)
 
 export const newnhamHouseEdges: Solid[] = [
-  ...wall('lane', [...laneWall], wallThick, laneHigh),
+  ...wall('lane', [pergolaWall[1], ...laneWall], wallThick, laneHigh),
   ...wall('east', eastWall, wallThick, laneHigh),
   ...wall('end', [wallEnd, pergolaWall[0]], wallThick, laneHigh),
+  // The open leaf of the garden gate.
+  ...solidLine('newnham-house-leaf', leaf, 0.08, 1.8),
   ...solidLine('newnham-house-fence', fence, 0.1, fenceHigh, 6),
   ...wall('panel', cornerPanel, wallThick, 1.9),
   ...wall('yard', yardGate, 0.1, 1.9),
@@ -203,18 +216,19 @@ export const newnhamHouseEdges: Solid[] = [
   ...wall('short', shortWall, wallThick, roadHigh),
   ...wall('north', northWall, wallThick, roadHigh),
   lodgeBox('porch', lodgePorch.s, lodgePorch.out / 2, 2 * lodgePorch.half, lodgePorch.out, 3.1),
-  ...lodgeHedges.map(([a, b], i) =>
-    lodgeBox('hedge-' + i, (a + b) / 2, hedgeOut, b - a, hedgeDeep, hedgeHigh)
-  ),
+  ...lodgeHedges.map(([a, b], i) => lodgeBox('hedge-' + i, (a + b) / 2, hedgeOut, b - a, hedgeDeep, hedgeHigh)),
   ...lodgeGates.map(({ from, to }, i) =>
     lodgeBox('gate-' + i, (from + to) / 2, gateOut - gateThick / 2, to - from, gateThick, gateHigh)
   ),
   ...Object.entries(trunks).map(([id, { at, girth }]) =>
     solidPost('newnham-house-tree-' + id, at, 2.1 * girth, 3)
   ),
-  ...yews.map(([x, z, , wide], i) => solidPost('newnham-house-yew-' + i, [x, z], 1.25 * wide, 5)),
+  ...yews.map(([x, z, , wide], i) => solidPost('newnham-house-yew-' + i, [x, z], 1.6 * wide, 5)),
+  ...[...shrubs, lodgeShrub].flatMap(([x, z, wide, high], i) =>
+    solidShrub('newnham-house-bush-' + i, [x, z], wide, high)
+  ),
   ...border.flatMap(([u, v, wide, high], i) =>
-    solidShrub('newnham-house-shrub-' + i, plan(u, v), wide, high)
+    solidShrub('newnham-house-shrub-' + i, plan(u, v), 1.3 * wide, high)
   ),
 ]
 

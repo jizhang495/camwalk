@@ -2,7 +2,6 @@ import type { Feature, Vec2 } from '../../geo'
 import { elevation, opening, type Opening, type Point } from '../blocks/botolphMasonry'
 import type { Kit } from '../kit'
 import { yawOf } from '../roadPlan'
-import { strip } from './barnabasChurch'
 import { coat, face, type Coat } from './homeFinish'
 import { flat, joinery } from './maltingHouse'
 import { stack } from './maltingLaneParts'
@@ -27,8 +26,11 @@ const buff = coat('gault:#cbc1a8'),
   pale = coat('gault:#d0c5a7'),
   red = coat('gault:#ac715a'),
   head = coat('gault:#c6bb9f'),
+  shadow = coat('gault:#7a6f59'),
   slates = coat('slate:#54544f'),
   stone = 'portland:#f3eee1',
+  /** Pale stone of the bay, which has no visible joints. */
+  frieze = 'matte:#d6ccb4',
   soffit = '#e4e0d2',
   clay = 'matte:#a8644a',
   yellow = 'matte:#c9b083'
@@ -100,12 +102,12 @@ function eastFront(k: Kit, site: Feature) {
     }
     slab(k, [[u(plain), base, -set], [u(plain), base, 0], [u(plain), eaves, 0], [u(plain), eaves, -set]], buff, [-1, 0, 0], base) // prettier-ignore
     const middle = u(long - 2.85),
-      arch = opening(middle, 2.36, base + 0.02, 3.8, 0.12),
+      arch = opening(middle, 2.2, base + 0.02, 3.72, 0.16),
       upper = opening(middle, 1.04, 4.44, 6.04, 0.11)
     brickwork(k, long - plain, base, [[eaves, buff]], [arch, upper], u((plain + long) / 2))
     curtained(k, upper, 3, 4, 0.9)
     trim(k, upper, head, white)
-    blindArch(k, arch, 0.78)
+    blindArch(k, arch, 0.55)
     k.at(0, 0, -arch.depth, 0, () => {
       const lower = opening(middle, 1.08, 0.86, 3.16, 0.08)
       brickwork(k, arch.w + 0.02, base, [[arch.head, buff]], [lower], middle)
@@ -126,7 +128,9 @@ function eastFront(k: Kit, site: Feature) {
     const leaf = ['#a9b465', '#8f9f55', '#bcc37a', '#7f9150', '#c4b46c']
     const patch = (seed: number, l: number, r: number, reach: (d: number) => number, foot = 0.2) =>
       climber(k, seed, [u(l), u(r)], (x) => reach(x + w / 2), closed, leaf, { density: 26, size: 0.5, foot })
-    patch(11, 0.2, 4.6, (d) => (d < 1.5 ? 4 : d < 3 ? 3.6 + (d - 1.5) * 0.8 : Math.max(2.2, 5.6 - (d - 3) * 1.6)))
+    patch(11, 0.2, 4.6, (d) =>
+      d < 1.5 ? 4 : d < 3 ? 3.6 + (d - 1.5) * 0.8 : Math.max(2.2, 5.6 - (d - 3) * 1.6)
+    )
     patch(12, 3.7, 7.3, (d) => (d < 5.1 ? 3.6 + (d - 3.7) * 0.8 : Math.max(3.4, 5.3 - Math.abs(d - 5.9) * 1.1)))
     patch(13, 7.25, 8.75, (d) => 4.9 - Math.abs(d - 8) * 1.4)
     patch(14, 11.2, w - 0.05, (d) => 3.2 + (d - 11.2) * 0.62, 1.2)
@@ -134,7 +138,10 @@ function eastFront(k: Kit, site: Feature) {
 
   // Pedimented bay with a sash in three parts on each floor.
   const { from, to, out } = bay,
-    band: [number, Coat][] = [[6.12, dark]]
+    band: [number, Coat][] = [
+      [3.3, pale],
+      [6.12, buff],
+    ]
   const wide = to - from
   wall(
     k,
@@ -153,7 +160,15 @@ function eastFront(k: Kit, site: Feature) {
         else {
           joinery(k, o, { cols: 1, rows: 2, sash: true, frame: 0.1 })
           for (const s of [-1, 1])
-            k.box(o.x + s * o.w * 0.3, (o.sill + o.head) / 2, 0.028 - o.depth, o.w * 0.22, 2.02, 0.006, 'glass:#a89f8c')
+            k.box(
+              o.x + s * o.w * 0.3,
+              (o.sill + o.head) / 2,
+              0.028 - o.depth,
+              o.w * 0.22,
+              2.02,
+              0.006,
+              'glass:#a89f8c'
+            )
         }
       })
       // Sills in one piece under each group of three.
@@ -201,7 +216,12 @@ function eastFront(k: Kit, site: Feature) {
   ])
     slab(
       k,
-      [at(-out + 0.02, v, 6.46), at(-over + 0.05, v, 6.46), at(reach + 0.1, axis, peak), at(-out + 0.02, axis, peak)],
+      [
+        at(-out + 0.02, v, 6.46),
+        at(-over + 0.05, v, 6.46),
+        at(reach + 0.1, axis, peak),
+        at(-out + 0.02, axis, peak),
+      ],
       slates,
       [0, 1, s]
     )
@@ -250,44 +270,54 @@ function modern(k: Kit, o: Opening) {
   k.box(o.x, o.sill - 0.03, 0, o.w + 0.04, 0.07, 0.14 + o.depth, stone)
 }
 
-/** Brickwork above a half-elliptical arch, its soffit and a ring of bricks on end. */
+/** Brickwork above a low arch, its soffit and a ring of bricks on end. */
 function blindArch(k: Kit, o: Opening, rise: number) {
-  const n = 14,
-    top = (u: number) => o.head - rise + rise * Math.sqrt(Math.max(0, 1 - ((2 * u) / o.w) ** 2)),
-    line: Vec2[] = []
-  for (let i = 0; i <= n; i++) {
-    // Closer steps at the springing, where the curve turns fastest.
-    const t = -Math.cos((i / n) * Math.PI) / 2,
-      u = t * o.w
-    line.push([o.x + u, top(u)])
+  const n = 12,
+    r = (o.w * o.w) / 8 / rise + rise / 2,
+    turn = Math.asin(o.w / 2 / r)
+  // Shade along the sides of the recess.
+  for (const s of [-1, 1]) {
+    const x = o.x + s * (o.w / 2 - 0.012),
+      top = o.head - rise
+    slab(k, [[x, o.sill, -o.depth], [x, o.sill, 0], [x, top, 0], [x, top, -o.depth]], shadow, [-s, 0, 0]) // prettier-ignore
+    k.box(
+      o.x + s * (o.w / 2 - 0.03),
+      (o.sill + top) / 2,
+      0.004 - o.depth,
+      0.036,
+      top - o.sill,
+      0.006,
+      'matte:#6f6553'
+    )
+  }
+  const at = (i: number, out: number): Vec2 => {
+    const a = ((2 * i) / n - 1) * turn
+    return [o.x + (r + out) * Math.sin(a), o.head - r + (r + out) * Math.cos(a)]
   }
   for (let i = 0; i < n; i++) {
-    const [[l, a], [r, b]] = [line[i], line[i + 1]]
-    const ring: Vec2[] = [
+    const [[l, a], [m, b]] = [at(i, 0), at(i + 1, 0)],
+      [[p, c], [q, d]] = [at(i, 0.23), at(i + 1, 0.23)]
+    const above: Vec2[] = [
       [l, a],
-      [r, b],
-      [r, o.head],
+      [m, b],
+      [m, o.head],
       [l, o.head],
     ]
-    face(k, ring.map(([x, y]): Point => [x, y, 0]), buff, ring) // prettier-ignore
-    slab(k, [[l, a, 0], [r, b, 0], [r, b, -o.depth], [l, a, -o.depth]], dark, [0, -1, 0]) // prettier-ignore
+    face(k, above.map(([x, y]): Point => [x, y, 0]), buff, above) // prettier-ignore
+    slab(k, [[l, a, 0], [m, b, 0], [m, b, -o.depth], [l, a, -o.depth]], shadow, [0, -1, 0]) // prettier-ignore
+    slab(k, [[l, a, 0.006], [m, b, 0.006], [q, d, 0.006], [p, c, 0.006]], { ...head, turn: Math.PI / 2 }, [0, 0, 1]) // prettier-ignore
+    // Shade in the corner below the soffit.
+    const [[u, e], [v, f]] = [at(i, -0.07), at(i + 1, -0.07)]
+    slab(k, [[u, e, 0.006 - o.depth], [v, f, 0.006 - o.depth], [m, b, 0.006 - o.depth], [l, a, 0.006 - o.depth]], shadow, [0, 0, 1]) // prettier-ignore
   }
-  strip(
-    k,
-    line.map(([x, y]): Vec2 => [o.x + (x - o.x) * 1.09, o.head - rise + (y - o.head + rise) * 1.14]),
-    0.105,
-    0,
-    0.014,
-    'stock:#d8d4c2'
-  )
 }
 
 /** Plain stone frieze between two mouldings. */
 function entablature(k: Kit, w: number, foot: number, top: number) {
-  k.box(0, (foot + top) / 2, 0.005, w + 0.03, top - foot, 0.05, stone)
-  k.box(0, foot + 0.02, 0.03, w + 0.08, 0.06, 0.08, stone)
-  k.box(0, top + 0.03, 0.05, w + 0.14, 0.08, 0.14, stone)
-  k.box(0, top + 0.1, 0.08, w + 0.22, 0.07, 0.2, stone)
+  k.box(0, (foot + top) / 2, 0.005, w + 0.03, top - foot, 0.05, frieze)
+  k.box(0, foot + 0.02, 0.03, w + 0.08, 0.06, 0.08, frieze)
+  k.box(0, top + 0.03, 0.05, w + 0.14, 0.08, 0.14, frieze)
+  k.box(0, top + 0.1, 0.08, w + 0.22, 0.07, 0.2, frieze)
 }
 
 function pediment(k: Kit, w: number) {
@@ -299,14 +329,19 @@ function pediment(k: Kit, w: number) {
       [half, foot],
       [0, peak],
     ]
-  k.at(0, 0, 0.02, 0, () =>
+  k.at(
+    0,
+    0,
+    0.02,
+    0,
+    () =>
     face(k, line.map(([x, y]): Point => [x, y, 0]), dark, line) // prettier-ignore
   )
   const long = Math.hypot(half, peak - foot),
     turn = Math.atan2(peak - foot, half)
   for (const s of [-1, 1])
-    k.box((s * half) / 2, (foot + peak) / 2 + 0.07, 0, long + 0.22, 0.15, 0.34, 'portland:#d9d2c0', 0, 0, -s * turn)
-  k.box(0, foot + 0.02, 0.03, w + 0.3, 0.05, 0.3, 'portland:#d9d2c0')
+    k.box((s * half) / 2, (foot + peak) / 2 + 0.07, 0, long + 0.22, 0.15, 0.34, frieze, 0, 0, -s * turn)
+  k.box(0, foot + 0.02, 0.03, w + 0.3, 0.05, 0.3, frieze)
   // Quatrefoil in a stone block with cut corners.
   const y = 7.02,
     ring = Array.from({ length: 8 }, (_, i): Point => {
@@ -316,7 +351,17 @@ function pediment(k: Kit, w: number) {
   flat(k, ring, stone, [0, 0, 1])
   for (let i = 0; i < 4; i++) {
     const a = (i * Math.PI) / 2
-    k.cyl(0.075 * Math.cos(a), y + 0.075 * Math.sin(a), 0.036, 0.078, 0.078, 0.02, 'matte:#26241f', 10, Math.PI / 2)
+    k.cyl(
+      0.075 * Math.cos(a),
+      y + 0.075 * Math.sin(a),
+      0.036,
+      0.078,
+      0.078,
+      0.02,
+      'matte:#26241f',
+      10,
+      Math.PI / 2
+    )
   }
   k.box(0, y, 0.037, 0.12, 0.12, 0.02, 'matte:#26241f')
 }
@@ -352,8 +397,19 @@ function northFront(k: Kit, site: Feature) {
   wall(k, site, [end, -0.03], [yard, -0.1], [[2.9, shaded]], [[2.4, 1.1, 1.05, 2.15]], (holes) =>
     holes.forEach((o) => curtained(k, o, 3, 2, 0.5))
   )
-  wall(k, site, [yard, -0.1], [yard, annex.from], [[2.9, shaded]], [[2.2, 1.1, 1.05, 2.15], [6, 1.1, 1.05, 2.15]], (holes) => // prettier-ignore
-    holes.forEach((o) => curtained(k, o, 3, 2, 0.5))
+  wall(
+    k,
+    site,
+    [yard, -0.1],
+    [yard, annex.from],
+    [[2.9, shaded]],
+    [
+      [2.2, 1.1, 1.05, 2.15],
+      [6, 1.1, 1.05, 2.15],
+    ],
+    (
+      holes // prettier-ignore
+    ) => holes.forEach((o) => curtained(k, o, 3, 2, 0.5))
   )
   slab(k, [at(end, -0.2, 2.96), at(yard + 0.14, -0.2, 2.96), at(yard + 0.14, annex.from, 2.96), at(end, annex.from, 2.96)], felt, up) // prettier-ignore
   coping(k, [end, -0.1], [yard + 0.02, -0.1], 2.93)
@@ -385,7 +441,8 @@ function entrance(k: Kit, o: Opening) {
   }
   k.box(o.x, top + 0.05, z + 0.05, o.w, 0.1, 0.11, white)
   k.box(o.x, (top + o.head) / 2 + 0.05, z + 0.02, o.w - 0.2, o.head - top - 0.1, 0.03, 'glass:#4a5964')
-  for (const t of [-0.25, 0, 0.25]) k.box(o.x + t * o.w, (top + o.head) / 2, z + 0.045, 0.025, o.head - top, 0.03, white)
+  for (const t of [-0.25, 0, 0.25])
+    k.box(o.x + t * o.w, (top + o.head) / 2, z + 0.045, 0.025, o.head - top, 0.03, white)
   k.box(o.x, o.head + 0.28, 0.2, 2, 0.12, 0.44, white)
   k.box(o.x, o.head + 0.36, 0.22, 2.08, 0.05, 0.5, lead)
   k.box(o.x, o.sill + 0.95, z + 0.06, 0.24, 0.05, 0.02, 'metal:#b79a55')
@@ -403,8 +460,16 @@ function laneEnds(k: Kit, site: Feature) {
     holes.forEach((o) => modern(k, o))
     downpipe(k, -w / 2 + 0.3, base + 0.1, eaves)
   })
-  wall(k, site, [low, 17.5], [low, south + 0.06], [[4.3, pale]], [1.8, 4.3, 6.8].map((d) => [d, 1.2, 1.1, 2.4]), (holes) => // prettier-ignore
-    holes.forEach((o) => modern(k, o))
+  wall(
+    k,
+    site,
+    [low, 17.5],
+    [low, south + 0.06],
+    [[4.3, pale]],
+    [1.8, 4.3, 6.8].map((d) => [d, 1.2, 1.1, 2.4]),
+    (
+      holes // prettier-ignore
+    ) => holes.forEach((o) => modern(k, o))
   )
   raked(k, site, [low, south + 0.06], [east, south + 0.06], 4.3, 5.7, ends)
   wall(k, site, [east, 17.5], [east, south], [[eaves, pale]], [], undefined, { from: 4.2 })
@@ -429,14 +494,28 @@ function laneEnds(k: Kit, site: Feature) {
     (holes) => holes.forEach((o) => modern(k, o))
   )
   // The older rooms round the court.
-  wall(k, site, [court, 14.46], [11.86, 14.46], [[6.62, dark]], [[1.2, 0.95, 0.9, 2.7], [3.2, 0.95, 0.1, 2.4], [1.2, 0.95, 4.2, 5.7], [3.2, 0.95, 4.2, 5.7]], (holes) => // prettier-ignore
-    holes.forEach((o, i) => {
-      if (i === 1) {
-        k.box(o.x, (o.sill + o.head) / 2, -0.08, o.w, o.head - o.sill, 0.05, 'enamel:#22302b')
-        k.box(o.x, o.sill + 1.6, -0.05, o.w - 0.3, 0.7, 0.02, 'glass:#4a5964')
-      } else curtained(k, o, 3, 4, 0.5)
-      trim(k, o, head, i === 1 ? undefined : stone)
-    })
+  wall(
+    k,
+    site,
+    [court, 14.46],
+    [11.86, 14.46],
+    [[6.62, dark]],
+    [
+      [1.2, 0.95, 0.9, 2.7],
+      [3.2, 0.95, 0.1, 2.4],
+      [1.2, 0.95, 4.2, 5.7],
+      [3.2, 0.95, 4.2, 5.7],
+    ],
+    (
+      holes // prettier-ignore
+    ) =>
+      holes.forEach((o, i) => {
+        if (i === 1) {
+          k.box(o.x, (o.sill + o.head) / 2, -0.08, o.w, o.head - o.sill, 0.05, 'enamel:#22302b')
+          k.box(o.x, o.sill + 1.6, -0.05, o.w - 0.3, 0.7, 0.02, 'glass:#4a5964')
+        } else curtained(k, o, 3, 4, 0.5)
+        trim(k, o, head, i === 1 ? undefined : stone)
+      })
   )
   wall(k, site, [11.86, 14.46], [11.86, 17.5], [[eaves, dark]], [[1.5, 0.95, 4.2, 5.7]], (holes) =>
     holes.forEach((o) => curtained(k, o, 3, 4, 0.5))
@@ -478,13 +557,35 @@ function westSide(k: Kit, site: Feature) {
       Math.min(2.5, top - 0.5),
     ])
   const outer = lean(annex.out)
-  wall(k, site, [annex.out, annex.from], [annex.out, annex.to], [[0.9, red], [outer, pale]], row(outer, 4, annex.to - annex.from), (holes) => // prettier-ignore
-    holes.forEach((o) => modern(k, o))
+  wall(
+    k,
+    site,
+    [annex.out, annex.from],
+    [annex.out, annex.to],
+    [
+      [0.9, red],
+      [outer, pale],
+    ],
+    row(outer, 4, annex.to - annex.from),
+    (
+      holes // prettier-ignore
+    ) => holes.forEach((o) => modern(k, o))
   )
   raked(k, site, [annex.out, annex.to], [rooms, annex.to], outer, lean(rooms), brick)
   const inner = lean(rooms)
-  wall(k, site, [rooms, annex.to], [rooms, wing], [[0.9, red], [inner, pale]], [[1.5, 1.4, 1.15, 2.5]], (holes) => // prettier-ignore
-    holes.forEach((o) => modern(k, o))
+  wall(
+    k,
+    site,
+    [rooms, annex.to],
+    [rooms, wing],
+    [
+      [0.9, red],
+      [inner, pale],
+    ],
+    [[1.5, 1.4, 1.15, 2.5]],
+    (
+      holes // prettier-ignore
+    ) => holes.forEach((o) => modern(k, o))
   )
   raked(k, site, [rooms, wing], [west, wing], inner, lean(west), [[3.9, red], [6, pale]]) // prettier-ignore
 }
@@ -571,7 +672,7 @@ function roofs(k: Kit) {
   slab(k, [at(m, f, edge), at(n, f, edge), c], slates, [0, 1, -1])
   gutter(k, [n, s1], [m, s1], [0, -1])
   gutter(k, [n, 14.46], [n, s1], [-1, 0])
-  flat(k, [at(n, 14.62, edge), at(l, 14.62, edge), at(l, f, edge), at(n, f, edge)], lead, up)
+  flat(k, [at(n, 14.62, edge), at(l, 14.62, edge), at(l, f, edge), at(n, f, edge)], 'matte:#74787a', up)
   coping(k, [court, 14.5], [11.9, 14.5], 6.6)
 
   // Lean-to roofs beside both wings.
@@ -595,7 +696,7 @@ function verge(k: Kit, a: Corner, b: Corner, y: number, v: number) {
   const [p, q] = [plan(...a), plan(...b)],
     w = Math.hypot(q[0] - p[0], q[1] - p[1])
   k.at((p[0] + q[0]) / 2, 0, (p[1] + q[1]) / 2, yawOf(p, q), () =>
-    k.box(0, (y + v) / 2 - 0.05, 0, Math.hypot(w, v - y), 0.16, 0.05, white, 0, 0, Math.atan2(v - y, w))
+    k.box(0, (y + v) / 2 - 0.05, 0, Math.hypot(w, v - y), 0.16, 0.05, iron, 0, 0, Math.atan2(v - y, w))
   )
 }
 

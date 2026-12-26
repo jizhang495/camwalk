@@ -2,7 +2,7 @@ import type { Feature, Vec2 } from '../../geo'
 import { rng } from '../../art/pixel'
 import { elevation } from '../blocks/botolphMasonry'
 import { foundationLevel } from '../foundations'
-import type { Kit } from '../kit'
+import { rigid, type Kit } from '../kit'
 import { walkHeight } from '../walkHeight'
 import { broadTree, type Tree } from './castleEndTrees'
 import { coat } from './homeFinish'
@@ -27,13 +27,14 @@ import {
   plan,
   roadHigh,
   roadWall,
+  shrubs,
   trunks,
   wallEnd,
   wallThick,
   yardGate,
   yews,
 } from './newnhamHousePlan'
-import { bush, evergreen, hedge as clipped, laurel, yewClump } from './newnhamPlanting'
+import { bush, evergreen, hedge as clipped, laurel, yewClump, type Random } from './newnhamPlanting'
 import { along, boardFence, hedge, pave } from './placeParts'
 
 // Garden of Newnham House: the wall with its hedge and the gate on Newnham Road, the walls and
@@ -59,6 +60,11 @@ export function beside(line: Vec2[], d: number): Vec2[] {
       l = Math.hypot(b[0] - a[0], b[1] - a[1])
     return [p[0] - ((b[1] - a[1]) * d) / l, p[1] + ((b[0] - a[0]) * d) / l]
   })
+}
+/** A shrub with branches down to the ground, so that it is broad at its foot. */
+export function rooted(k: Kit, r: Random, x: number, z: number, w: number, h: number, tints: string[]) {
+  const sunk = 0.2 * h
+  k.at(0, -sunk, 0, 0, () => bush(k, r, x, z, w, h + sunk, tints))
 }
 export const privet = ['#b9c878', '#a5b768', '#c9d58c', '#94a85c']
 /** Strip of paving along the foot of a wall. */
@@ -127,30 +133,10 @@ function hedges(k: Kit) {
   // Clipped hedge behind the whole length of the wall, highest near the lane.
   const line = beside(roadWall, -0.95)
   clipped(k, line[0], line[1], 2.35, 0.95, privet, 'grass:#8fa355')
-  hedge(k, line.slice(1, 4), 2, 0.9, '#a9c46f')
-  hedge(k, [line[3], [-286.9, 452.4]], 1.95, 0.9, '#a9c46f')
+  hedge(k, line.slice(1, 4), 2, 0.9, '#cfe690')
+  hedge(k, [line[3], [-287.62, 452.74]], 1.95, 0.9, '#cfe690')
   const r = rng(4127)
-  // Loose shrubs beside the gates, along the drive and over the lane wall.
-  for (const [x, z, w, h, dark] of [
-    [-270.6, 498.4, 2.2, 2.7, 0],
-    [-290, 449.2, 1.9, 2.3, 0],
-    [-292.6, 450.6, 2.1, 2, 1],
-    [-299.6, 453.1, 2, 1.7, 0],
-    [-275.6, 500.6, 1.9, 2.5, 1],
-    [-284.5, 502.2, 2.1, 2.6, 0],
-    [-292.6, 503, 2.2, 2.7, 1],
-    [-304.8, 504.6, 1.9, 2.5, 0],
-    [-310.6, 505.8, 1.3, 2.5, 0],
-  ] as const)
-    bush(k, r, x, z, w, h, dark ? evergreen : laurel)
-  // Creepers and shrubs in the narrow bed between the house and the lane.
-  for (const [x, z, w, h] of [
-    [-314.2, 507.35, 0.75, 2.65],
-    [-316.6, 507.6, 0.7, 2.75],
-    [-324.3, 507.6, 1.5, 2.9],
-    [-326.6, 507.6, 1.4, 2.7],
-  ])
-    bush(k, r, x, z, w, h, laurel)
+  for (const [x, z, w, h, dark] of shrubs) rooted(k, r, x, z, w, h, dark ? evergreen : laurel)
 }
 
 function laneSide(k: Kit, site: Feature) {
@@ -165,7 +151,9 @@ function laneSide(k: Kit, site: Feature) {
   elevation(k, site, ...garden, (w, _, grade) => {
     const g = grade(0)
     for (const s of [-1, 1]) k.box((s * w) / 2 - s * 0.05, g + 0.95, -0.2, 0.1, 1.9, 0.1, 'matte:#5a5146')
-    k.at(-w / 2 + 0.1, 0, -0.24, Math.PI / 2, () => boards(k, 0.6, g + 0.06, 1.15, 1.75, 0, '#4f5b50', '#3b463d', 7))
+    k.at(-w / 2 + 0.1, 0, -0.24, Math.PI / 2, () =>
+      boards(k, 0.6, g + 0.06, 1.15, 1.75, 0, '#4f5b50', '#3b463d', 7)
+    )
   })
 
   // Brick piers on the wall carry a long white beam. Dark timbers run back to the house.
@@ -194,9 +182,7 @@ function laneSide(k: Kit, site: Feature) {
     [0.02, west],
     [west, pergola[pergola.length - 1] + 0.35],
   ])
-    elevation(k, site, spot(from), spot(to), (w) =>
-      k.box(0, pergolaHigh - 0.15, -0.09, w, 0.29, 0.13, white)
-    )
+    elevation(k, site, spot(from), spot(to), (w) => k.box(0, pergolaHigh - 0.15, -0.09, w, 0.29, 0.13, white))
   boardFence(k, fence, fenceHigh, '#b3a184')
   // Joints of the upright boards on the side of the lane.
   along(k, fence, 0.24, () => k.box(0, 1, 0.017, 0.014, 1.6, 0.012, 'matte:#85765d'))
@@ -249,8 +235,22 @@ function eastBorder(k: Kit) {
   const edge = (a: Vec2, b: Vec2, c: Vec2, d: Vec2, finish: string, y: number) =>
     pave(k, [plan(...a), plan(...b), plan(...c), plan(...d)], y, finish)
   edge([-2.55, 0.1], [-2.55, from - 0.8], [0, from - 0.8], [0, 0.1], 'soil:#5b4a3a', 0.018)
-  edge([-2.9, from - 0.8], [-2.9, to + 0.6], [-out + 0.2, to + 0.6], [-out + 0.2, from - 0.8], 'soil:#5b4a3a', 0.018)
-  edge([-1.9, to + 0.6], [-1.9, house.south - 0.4], [0, house.south - 0.4], [0, to + 0.6], 'soil:#5b4a3a', 0.018)
+  edge(
+    [-2.9, from - 0.8],
+    [-2.9, to + 0.6],
+    [-out + 0.2, to + 0.6],
+    [-out + 0.2, from - 0.8],
+    'soil:#5b4a3a',
+    0.018
+  )
+  edge(
+    [-1.9, to + 0.6],
+    [-1.9, house.south - 0.4],
+    [0, house.south - 0.4],
+    [0, to + 0.6],
+    'soil:#5b4a3a',
+    0.018
+  )
   const line: [number, number, number][] = [
     [0.1, from - 0.8, -2.55],
     [from - 0.8, to + 0.6, -2.9],
@@ -260,7 +260,16 @@ function eastBorder(k: Kit) {
   const silverLeaf = ['#b6c4b4', '#a3b3a4', '#c6d0c0']
   border.forEach(([u, v, w, h], i) => {
     const [x, z] = plan(u, v)
-    bush(k, r, x, z, 1.32 * w, 1.06 * h, h < 0.62 ? silverLeaf : i % 3 ? laurel : evergreen, h < 0.62 ? 'grass:#8b9a88' : undefined)
+    bush(
+      k,
+      r,
+      x,
+      z,
+      1.32 * w,
+      1.06 * h,
+      h < 0.62 ? silverLeaf : i % 3 ? laurel : evergreen,
+      h < 0.62 ? 'grass:#8b9a88' : undefined
+    )
   })
 }
 
@@ -269,6 +278,11 @@ export function grounds(k: Kit, site: Feature) {
   hedges(k)
   laneSide(k, site)
   eastBorder(k)
-  for (const t of trees) broadTree(k, t)
+  for (const t of trees) {
+    broadTree(k, t)
+    // The stem narrows gradually above the fork.
+    const [x, z] = t.at
+    rigid(k, k.ground(x, z), () => k.cyl(x, t.clear + 0.8, z, 0.6 * t.girth, 1.08 * t.girth, 1.6, t.bark, 9))
+  }
   yewClump(k, yews.slice(3))
 }
