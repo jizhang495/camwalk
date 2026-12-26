@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Botany Building, north quadrangle and south service lane",
+      "address": "Downing Site, Downing Street",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/department-of-plant-sciences-botany-building",
+      "windows": "AccessAble exterior and entrance photographs, 6 August 2024 (image metadata). Three-light windows with small crosses above the transoms flank a five-bay stone base. The twin stair entrances have glazed roundels above paired oak doors. The rear shows four arched dormers in a raised brick attic, vents and a mixture of single, twin and wider groups."
+    },
+    {
+      "name": "Botany School and 1934 extension",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1446109",
+      "windows": "The list entry establishes the 6–5–6 plan of the 1904 north front, Clipsham dressings, giant pilasters, seven steps, greenhouse and east fire escape. The later wing has two five-bay elevations and a higher number of shorter storeys."
+    },
+    {
+      "name": "Tennis Court Road and west gate",
+      "source": "https://www.paulevansarchitects.co.uk/project/university-of-cambridge-plant-sciences/",
+      "windows": "The architect's undated road view shows the continuous sill below the short top windows, metal attic, central three-light stone bay over the south doorway and narrower framed pair facing the street."
+    },
+    {
+      "name": "West gate approach",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/university-of-cambridge-parking-central-sites",
+      "windows": "Downing Site parking photograph of 23 July 2024 (image metadata) confirms the southern stone doorcase and dark metal casements beside the gate."
+    }
+  ],
+  "issues": [
+    "The survey eaves and ridge anchor the original range. The roof outline, later attic equipment, service doors, individual rear spacings and remaining basement exposure are estimates.",
+    "Steps are recessed into the mapped wall and the ramp is represented in relief. The spiral stair ends at a high landing so pedestrians retain the existing clear route. Full projections and walkable access would need coordinated changes to the ground and collision model.",
+    "Corinthian capitals, lamp fittings and the carvings around the roundels are simplified."
+  ]
+}

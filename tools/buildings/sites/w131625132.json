@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "D039 beside the covered cycle stands",
+      "address": "Tennis Court Road",
+      "source": "https://www.openstreetmap.org/way/131625132",
+      "windows": "The four-sided university outline shares its long eastern wall with covered bicycle parking. D029 is a different outbuilding across the short gap to the north."
+    },
+    {
+      "name": "Roofscape at the Tennis Court Road railings",
+      "source": "https://www.greatercambridgeplanning.org/media/tgnpsg3y/tennis-court-road.pdf#page=6",
+      "windows": "The 2016 Cambridge Historic Core Appraisal records pantile roofs on the cycle sheds behind the Downing Site gates. It does not identify the smaller D039 outline separately."
+    },
+    {
+      "name": "Adjacent west gate outbuilding",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/university-of-cambridge-parking-central-sites",
+      "windows": "The first two Downing Site parking photographs, 23 July 2024 (image metadata), show the red brickwork, dark fascia, ventilation grille and tiled hip at D029. This is a local comparison only. D039 is screened from the gate."
+    }
+  ],
+  "issues": [
+    "No direct dated view or confirmed use for D039 was found. The single-storey enclosure, materials, ventilation openings, height and roof shape follow the neighbouring outbuilding. The yard-facing doors are an estimate."
+  ]
+}

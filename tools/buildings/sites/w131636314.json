@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "West Building, museum quadrangle",
+      "address": "Downing Site, Tennis Court Road",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/department-of-archaeology-west-building",
+      "windows": "The approach image of 14 August 2024 and door photograph of 7 August (image metadata) show a broad four-light stone-framed stack, narrow vertical windows, ground-level guards and twin glazed doors by the downpipe. The projecting stair has paired and triple lights under a zinc skirt and a dark louvred top."
+    },
+    {
+      "name": "Tennis Court Road",
+      "source": "https://www.paulevansarchitects.co.uk/project/university-of-cambridge-plant-sciences/",
+      "windows": "The architect's undated street view puts the banded brick West Building between the older museum and Botany. Four, two and two lights at first and second floors become four and six at the top. A timber door with louvres stands near the southern end."
+    }
+  ],
+  "issues": [
+    "The 15.9 m parapet and approximate stair tower height follow the survey. Roof setbacks, the narrow return at the Botany join and the tower glazing away from the court are estimated.",
+    "The western of the two mapped court openings reads as a broad window above a basement rail in the photographs. The visible guard is close to the wall and the cellar area is not excavated. The single public-facing door in the image is beside the tower."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "frontages": [
+    {
+      "name": "School of Agriculture, south entrance",
+      "address": "Downing Site, Downing Street",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0009/P9052384.html",
+      "windows": "Cambridge 2000, 5 September 2000. The eastern projection has a rusticated fan over double doors, narrow side windows and a triangular hood above its central first-floor window. Twin stone crosses continue towards the square open copper cupola."
+    },
+    {
+      "name": "Genetics Building, north and east walls",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/genetics-library",
+      "windows": "The exterior image dated 7 August 2024 in its metadata shows the pair under a plain curved pediment at the east end, two stacks, the segmental heads along the north ground floor and a plainer cornice and window pattern on the wing at right."
+    },
+    {
+      "name": "Former School of Agriculture, 1909 to 1926",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1448951",
+      "windows": "The list entry gives Ancaster limestone on plum brick, nineteen bays facing Downing College, the two projecting fronts, 1913 copper cupola, clay hips and seven western bays. The western projection has a ground-floor window in place of the original building's doorway."
+    },
+    {
+      "name": "Western return and service lane",
+      "source": "https://www.geograph.org.uk/photo/7373030",
+      "windows": "Mr Ignavy, Geograph, 2022. View west from the east shelters towards the three paired windows at the end of the lane, covered ramp and stair in the angle of the wings."
+    },
+    {
+      "name": "West wing facing Tennis Court Road",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/university-of-cambridge-parking-central-sites",
+      "windows": "The Downing Site gate view of 23 July 2024 (image metadata) shows paired metal casements, square lintels with dropped keystones and broad stone dressings between floors."
+    }
+  ],
+  "issues": [
+    "Heights are estimated against the neighbouring Botany Building and the entrance photographs. Dome ribs, carving, coats of arms, stack positions, basement lights and the masked western return are approximate.",
+    "The stepped south entrance has a compressed curved foot and the upper steps are recessed into the wall. The rear stair stops at a high landing. The glazed ramp enclosure is compressed at path level. Full-depth landings and walkable changes of level would require collision and approach work.",
+    "The service lane door nodes set the entrance positions. The exact treatment of the third north opening and the basement access are uncertain."
+  ]
+}
