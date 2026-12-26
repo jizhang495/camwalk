@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Pembroke College garden corner by the library",
+      "address": "Southwest corner of Pembroke College Library, beside Red Buildings lawn",
+      "source": "https://commons.wikimedia.org/wiki/File:The_library_and_clock_tower,_Pembroke_College,_Cambridge_-_geograph.org.uk_-_3925967.jpg",
+      "windows": "Richard Humphrey's photograph of 10 April 2014 shows a low red brick boundary with light coping stretching behind the shrub border. There is no tall extension against the west gable. The chimney behind the wall belongs to the separate Peterhouse Brewhouse."
+    },
+    {
+      "name": "Garden elevation",
+      "source": "https://homepages.bluffton.edu/~sullivanm/england/cambridge/pembrokewaterhouse/waterhouse.html",
+      "windows": "Mary Ann Sullivan's west view, published in 2003, also shows the tall oriel clear above the planting. The lower brickwork is screened."
+    },
+    {
+      "name": "Corner footprint",
+      "source": "https://www.openstreetmap.org/way/136601305",
+      "windows": "The mapped 2.25 by 2.44 metre structure meets the library at one corner. No opening or function is recorded."
+    }
+  ],
+  "issues": [
+    "The garden border hides the structure. Its low height follows the visible boundary scale. The shallow roof, timber leaves, ironwork and ventilation on the hidden return are estimates. The use is unknown."
+  ],
+  "lastVerified": "2026-12-26"
+}

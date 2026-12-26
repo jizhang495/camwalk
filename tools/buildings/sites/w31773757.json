@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Orchard Building lawn front, Pembroke College",
+      "address": "East side of the bowling green, west of Tennis Court Road",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0004/P4240783.html",
+      "windows": "The 24 April 2000 photograph shows fifteen axes of white small-pane sashes above three square-headed entrances, pale block jambs, continuous sill courses, grey buff brick and a shallow green metal roof. The entrance centres match the mapped west wall divisions."
+    },
+    {
+      "name": "Orchard Building service side",
+      "source": "https://www.greatercambridgeplanning.org/media/tgnpsg3y/tennis-court-road.pdf#page=2",
+      "windows": "The 2016 Historic Core Appraisal identifies the Orchard Building set back behind the high wall immediately south of New Court."
+    },
+    {
+      "name": "Orchard Building service lane",
+      "source": "https://www.accessable.co.uk/pembroke-college/access-guides/buttery",
+      "windows": "The fifth staff car park photo shows the rear white small-pane sashes, circular vents, buff brickwork and continuous stone sill and plinth courses. The image file was last modified on 14 May 2025. Photo 22 in the college access group shows the three broad stone steps, deep jambs and paired handles on the lawn side. That file was last modified on 14 June 2025."
+    }
+  ],
+  "issues": [
+    "The short returns, exact vent positions, sash lifts, chimney dimensions and copper seams are estimated. The step depths are reduced to fit the available doorway clearance. The existing hedge and seats are retained."
+  ],
+  "lastVerified": "2026-12-26"
+}

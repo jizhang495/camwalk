@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Master’s Lodge garden front, Pembroke College",
+      "address": "West end of Foundress Court, Pembroke College",
+      "source": "https://ericparryarchitects.co.uk/projects/pembroke-college-cambridge/",
+      "windows": "The architect's north garden photograph 014, credited to Dirk Lindner © 2013 in the image metadata, shows four pairs of glazed doors, a broad recessed glass balcony with a metal canopy, five separate punched windows above and a tall stair link on the left."
+    },
+    {
+      "name": "Master’s Lodge south side",
+      "source": "https://ericparryarchitects.co.uk/wp-content/uploads/fly-images/2010/93.PCC_Pembroke-College-Cambridge-Dirk-Lindner-001-scaled-768x800-c.jpg",
+      "windows": "Lindner's service entrance photograph 001, also credited © 2013, and the architect's rear elevation show three narrow ground doors under a glazed rail, simple openings, a high chimney and vertical stair glazing on the right."
+    }
+  ],
+  "issues": [
+    "The west end, balcony depth and the lower east entrance behind the garden boundary are estimates. The entrance follows the mapped position. The photograph dates above are copyright years. The architect's wider photograph 16 has a creation date of 15 May 2009."
+  ],
+  "lastVerified": "2026-12-26"
+}

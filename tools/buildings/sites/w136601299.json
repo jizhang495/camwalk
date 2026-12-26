@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "New Court north gate, Pembroke College",
+      "address": "South side of Pembroke Street between the Caroe screen and Tennis Court Road",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0008/P8122052.html",
+      "windows": "The 12 August 2000 view of the north-west corner shows stone quoins, narrow stair lights, the projecting three-light bay, a triangular hood over the entrance bay, pediments with oculi and an open balustrade broken by square chimney groups."
+    },
+    {
+      "name": "North-east corner arch",
+      "source": "https://gilbertscott.org/buildings/pembroke-college-new-court",
+      "windows": "The historic Cornell photograph shows the arched opening on the north range and the immediately adjacent staircase on the east return. The door and gate positions follow mapped wall divisions."
+    },
+    {
+      "name": "Pembroke Street frontage",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1125512",
+      "windows": "The Grade II* listing for Scott's 1883 ranges identifies basement lights, a rusticated ground storey with Gibbs surrounds, transomed upper windows, Dutch gables and a tiled roof."
+    },
+    {
+      "name": "Street oriels",
+      "source": "https://www.geograph.org.uk/photo/4935556",
+      "windows": "N Chadwick’s photograph of 9 January 2016 shows the canted oriels with two transoms between plain cross windows. Basement pairs have small arches at the west end, while most of the street uses single rectangular vents."
+    }
+  ],
+  "issues": [
+    "The precise street bay count, gate leaves, baluster carving, chimney tops and the wall looking into Chimney Court are estimated. The gate is closed on both sides because there is no through route in the current footprint. The screen and the shared wall with w136601300 retain their mapped positions."
+  ],
+  "lastVerified": "2026-12-26"
+}

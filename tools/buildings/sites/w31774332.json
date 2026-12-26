@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Foundress Court south range, Pembroke College",
+      "address": "South side of Foundress Court between the Tennis Court Road range and the Master’s Lodge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0004/P4050453.html",
+      "windows": "The 5 April 2000 photograph looks into the south-east corner. The three-storey frame turns onto the south side on the right, with paired tall lights between blind panels, glazed low panels and a roof lantern."
+    },
+    {
+      "name": "South range from the gardens",
+      "source": "https://ericparryarchitects.co.uk/projects/pembroke-college-cambridge/",
+      "windows": "The architect's photograph 16, with a creation date of 15 May 2009 in the image metadata, shows the three broad pairs of bays between stair links. The southern elevation drawing shows a low return with two slit windows."
+    }
+  ],
+  "issues": [
+    "The lower service return skews the whole-footprint eaves estimate. The main parapet follows the height of the adjoining east range and the roof grid. The return height, glazing, lantern position and details behind the garden wall are approximate. The street-facing sundial is on the separate east range."
+  ],
+  "lastVerified": "2026-12-26"
+}
