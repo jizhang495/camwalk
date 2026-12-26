@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Brick arch beneath the long hip",
+      "address": "Madingley Road, south side west of Hedgerley Close, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/sdse15zx/suburbs-and-approaches-madingley-road.pdf#page=15",
+      "windows": "The February 2009 Madingley Road survey, p. 11, describes the 1933 brick house, prominent roof slopes and round brick entrance arch. The arch and grouped lights face the road. The May 2024 Wilberforce parking plan, sheet 1, locates the footprint. https://www.greatercambridge.org.uk/asset-library/Sustainable-Transport/Active-Travel-Projects/Resident-Parking-Schemes/Wilberforce/Wilberforce-RPS-Technical-drawing-section-details.pdf#page=1"
+    }
+  ],
+  "issues": [
+    "The model uses a 5.6 m eave and 8.5 m ridge. The hip ends are simplified across the rectangular outline. Environment Agency 2022 composite surface model, 1 m grid. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+    "No dated exterior photograph was verified. The arch width, pale brick surround, fanlight, paired stacks, pane bars, colours and garden glazing are estimates. Multiple labels on the plan do not establish separate outside entrances."
+  ]
+}

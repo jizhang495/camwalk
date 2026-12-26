@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Rendered house with an entrance gable",
+      "address": "Madingley Road, south side towards Clerk Maxwell Road, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/sdse15zx/suburbs-and-approaches-madingley-road.pdf#page=15",
+      "windows": "The February 2009 Madingley Road survey, p. 11, describes the rendered frontage with a prominent entrance gable. The small road projection on the parking plan and the broader rear return inform the two cross roofs. The May 2024 Wilberforce parking plan, sheet 1, locates the footprint. https://www.greatercambridge.org.uk/asset-library/Sustainable-Transport/Active-Travel-Projects/Resident-Parking-Schemes/Wilberforce/Wilberforce-RPS-Technical-drawing-section-details.pdf#page=1"
+    }
+  ],
+  "issues": [
+    "The broad roof reaches about 8 m. The eave is estimated at 4.89 m between the lower front and the 5.4 m composite survey estimate. Environment Agency 2022 composite surface model, 1 m grid. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+    "No dated exterior photograph was verified. The front gable sits flush with the mapped wall. The doorway, arrangement of upper lights, roof junctions, stack and colours are estimates. Storey count is uncertain."
+  ]
+}

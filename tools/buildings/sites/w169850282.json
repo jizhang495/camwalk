@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Western entrance court and garage",
+      "address": "Hedgerley Close, west side at Madingley Road, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/sdse15zx/suburbs-and-approaches-madingley-road.pdf#page=16",
+      "windows": "The February 2009 Madingley Road survey, p. 12, describes the two 1938 corner houses, their horizontal lines and shallow roofs. It notes replacement windows on this side. The Cambridge planning report of 4 January 2006 identifies the garage opposite the eastern house. https://democracy.cambridge.gov.uk/Data/Planning/20060104/Agenda/Item%204.1%20-%20051079FUL%201%20Hedgerley%20Close.pdf#page=1 The May 2024 Wilberforce parking plan, sheet 1, locates the footprint. https://www.greatercambridge.org.uk/asset-library/Sustainable-Transport/Active-Travel-Projects/Resident-Parking-Schemes/Wilberforce/Wilberforce-RPS-Technical-drawing-section-details.pdf#page=1"
+    }
+  ],
+  "issues": [
+    "The 5–7.5 m survey range includes a distinctly lower forward arm. A 5.25 m main eave and 2.77 m garage eave are estimates. Environment Agency 2022 composite surface model, 1 m grid. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+    "No dated exterior photograph was verified. The parking plan suggests a deeper garage than the mapped outline. The model keeps the mapped length. Door positions, replacement frame colours, panes, rear glazing and stack position remain uncertain."
+  ]
+}
