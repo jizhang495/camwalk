@@ -113,6 +113,7 @@ import { flats as rowFlats, flatsCeilings, flatsRing as rowRing } from './castle
 import { southRings } from './fitzroySouthPlan'
 import { manorRings } from './manorPlan'
 import { burleighRings } from './burleighPlan'
+import { churchId as wesleyId, churchRing as wesleyRing } from './wesleyChurchPlan'
 import { arcade as kingStreetArcade, arcadeCeiling, kingStreetNorthRings } from './kingStreetNorthPlan'
 import { eightBRing, nineARing, nineRing } from './places/plans/conistonEnd'
 import { yardRings } from './places/plans/hintonYard'
@@ -301,6 +302,8 @@ openRings.set(runId, runRing(points(runId)))
 openRings.set(almsId, almsRing)
 // Cromwell Court has an arcade before its shops, and the almshouses beside it stand behind railings.
 for (const [id, walls] of kingStreetNorthRings(points)) openRings.set(id, walls)
+// The map draws the upper walls of the Wesley Methodist Church. Its aisles stand outside them.
+openRings.set(wesleyId, wesleyRing)
 // St Martin's Church is narrower than its outline, and its main doors stand in a recess.
 openRings.set('w165213144', churchRing)
 // Christ Church on Newmarket Road has a wider glass porch than the map shows.

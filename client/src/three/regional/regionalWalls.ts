@@ -3,6 +3,8 @@ import { janesSolids } from './janesCourtPlan'
 import { laneSolids } from './quaysideLanePlan'
 import { lichfieldHouseSolids } from './lichfieldHousesPlan'
 import { catharineSolids } from './catharinePlan'
+import { courtSolids as epworthSolids } from './epworthCourtPlan'
+import { churchSolids as wesleySolids } from './wesleyChurchPlan'
 import { ridleyCourtSolids } from './ridleyCourtPlan'
 import { coleridgeVillaSolids } from './coleridgeVillasPlan'
 import { ridleySolids } from './ridleyEastPlan'
@@ -239,6 +241,8 @@ export const regionalWalls = [
   ...economicsSolids,
   ...settingSolids,
   ...catharineSolids,
+  ...epworthSolids,
+  ...wesleySolids,
   ...leahSolids,
   ...clarendonSolids,
   ...prospectSolids,

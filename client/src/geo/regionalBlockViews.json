@@ -73,6 +73,8 @@
   {"id":"w100355817","name":"66 Jesus Lane","pos":[606.3,-430.8],"view":[599.8,-424.8],"pitch":0.3787,"aliases":[],"connected":true},
   {"id":"w100355818","name":"65 Jesus Lane","pos":[590.6,-434.3],"view":[593.9,-426.1],"pitch":0.379,"aliases":[],"connected":true},
   {"id":"w100355820","name":"72 Jesus Lane","pos":[649.1,-423.3],"view":[637,-416.5],"pitch":0.2885,"aliases":[],"connected":true},
+  {"id":"w100355821","name":"Epworth Court","pos":[606.5,-341.8],"view":[605.8,-346.5],"pitch":0.4542,"aliases":[],"connected":true},
+  {"id":"w100355822","name":"Wesley Methodist Church","pos":[645.5,-404.5],"view":[642.4,-387.8],"pitch":0.193,"aliases":[],"connected":true},
   {"id":"w100355823","name":"48 Jesus Lane","pos":[451.3,-472.7],"view":[448.6,-462],"pitch":0.2245,"aliases":[],"connected":true},
   {"id":"w100357131","name":"West Wing, 49 Jesus Lane","pos":[457.6,-468.4],"view":[457.2,-455.2],"pitch":0.2605,"aliases":[],"connected":true,"partOf":"w100357135"},
   {"id":"w100357135","name":"49 Jesus Lane","pos":[468.2,-467.7],"view":[465.7,-457],"pitch":0.3264,"aliases":[],"connected":true},
