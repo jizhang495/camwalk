@@ -1,7 +1,9 @@
 import { hedge, pave, shrub } from '../placeParts'
 import type { Place } from '../placePainters'
 import { lantern, meters } from './goldingGreen'
-import plan, { aprons, lanterns, shrubs } from './plans/ashburyClose'
+import { parked } from '../parkerFurniture'
+import { terrain } from '../../kit'
+import plan, { aprons, cars, forecourt, lanterns, posts, shrubs } from './plans/ashburyClose'
 
 // What stands between the homes of Ashbury Close, in the parts of the same estate on Golding
 // Road. Photographs by John Sutton, CC BY-SA 2.0:
@@ -41,6 +43,11 @@ export default {
     yield
     for (const [, line, depth, height] of plan.walls) hedge(k, line, height, depth, '#4f7040')
     yield
-    for (const apron of aprons) pave(k, apron, -0.026, 'asphalt:#c6c1b7')
+    for (const apron of [...aprons, forecourt]) pave(k, apron, -0.026, 'asphalt:#c6c1b7')
+    yield
+    terrain(k, () => {
+      for (const [x, z] of posts) k.box(x, 0.4, z, 0.15, 1.1, 0.15, '#7d6c55')
+    })
+    parked(k, cars)
   },
 } satisfies Place

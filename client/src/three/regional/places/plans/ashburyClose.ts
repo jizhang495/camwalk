@@ -1,4 +1,5 @@
 import type { Vec2 } from '../../../../geo'
+import { solids, type ParkedCar } from '../../laidStreet'
 import type { PlacePlan } from '../../places'
 
 // Trees, lanterns and planting between the homes of Ashbury Close. ../ashburyClose.ts draws
@@ -50,6 +51,45 @@ export const aprons: Vec2[][] = [
     [1991.4, 1544.8],
     [1982.2, 1551.7],
   ],
+]
+/**
+ * Before the fronts of Ashbury Terrace: tarmac from the doors to the drive. The view of 2 February
+ * 2019 (6042063) has a row of cars there, seen from the lawns, and timber posts beside the grass.
+ * The outline and the places of cars and posts are estimates.
+ */
+export const forecourt: Vec2[] = [
+  [1998.8, 1491.4],
+  [1999.9, 1486.3],
+  [2000.6, 1486.5],
+  [2001.1, 1484.3],
+  [2001.8, 1484.5],
+  [2002.9, 1479.5],
+  [2005.5, 1480.0],
+  [2006.5, 1475.4],
+  [2005.3, 1475.2],
+  [2006.0, 1472.2],
+  [2007.1, 1472.4],
+  [2008.5, 1465.9],
+  [2012.6, 1466.8],
+  [2014.3, 1458.5],
+  [2015.9, 1458.9],
+  [2014.8, 1466.0],
+  [2022.5, 1469.1],
+  [2019.7, 1475.5],
+  [2013.3, 1483.0],
+  [2002.3, 1492.2],
+]
+export const cars: ParkedCar[] = [
+  { at: [2011.2, 1479.9], yaw: -0.214, paint: 3 },
+  { at: [2012.0, 1477.4], yaw: 2.928, paint: 0 },
+  { at: [2012.2, 1474.8], yaw: -0.214, paint: 6 },
+  { at: [2013.5, 1470.1], yaw: 2.928, paint: 2 },
+]
+export const posts: Vec2[] = [
+  [2022.9, 1485.6],
+  [2025, 1483.1],
+  [2027.1, 1480.6],
+  [2029, 1477.6],
 ]
 
 const square = ([x, z]: Vec2, half: number): [Vec2, Vec2, Vec2, Vec2] => [
@@ -112,6 +152,8 @@ export default {
     ],
   ],
   solids: [
+    ...solids.cars(cars),
+    ...solids.posts('post', posts, 0.16, 1),
     ...lanterns.map((at, i): NonNullable<PlacePlan['solids']>[number] => [
       'lantern-' + i,
       square(at, 0.08),
