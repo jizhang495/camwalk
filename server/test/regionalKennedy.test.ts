@@ -108,7 +108,7 @@ test('The porch of the Buttery is open where it is drawn, and the old recess is 
   assert.ok(streetClear(-678.6, 401, 0.3), 'in front of the porch')
   assert.ok(streetClear(-678.6, 404.2, 0.3), 'inside the porch')
   assert.ok(streetClear(-676, 404.4, 0.3), 'from the ramp')
-  assert.ok(!streetClear(-677, 402.3, 0.1), 'brick pier')
+  assert.ok(!streetClear(-677, 403.2, 0.1), 'brick pier')
   assert.ok(!streetClear(-684, 403.6, 0.1), 'behind the first windows')
   assert.ok(!streetClear(-678.6, 406.6, 0.1), 'behind the doors')
 })
