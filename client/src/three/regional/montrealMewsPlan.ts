@@ -61,19 +61,20 @@ export const stair = { from: 12.5, to: 15.7, front: 0.6, back: 11.4 },
 
 /** Bollard and cabinet at the corner of Mill Road, as seen in 2018. */
 export const bollard = on(mill, -1.15, -0.35),
-  cabinet = { v: 2.55, out: 0.95, w: 1.05, d: 0.42, high: 1.12 }
+  cabinet = { v: 2.55, out: 0.95, w: 0.98, d: 0.42, high: 1.05 }
 
 export const montrealRings: [string, Vec2[]][] = [
   [mill.id, millRing],
   [range.id, rangeRing],
   [court.id, box(court, [0, under.from], [0, courtSize.d])],
+  // The door of the stair stands back between the two gables.
+  [back.id, quad(back, [[0, 0], [stair.from, 0], [stair.from, stair.front], [stair.to, stair.front], [stair.to, 0], [backSize.w, 0], [backSize.w, backSize.d], [stair.to, backSize.d], [stair.to, stair.back], [stair.from, stair.back], [stair.from, backSize.d], [0, backSize.d]])], // prettier-ignore
 ]
 export const montrealSolids: Solid[] = [
   solidQuad('mews-pier', quad(range, [[way.to, north.v[0]], [north.to, north.v[0]], [north.to, 2.4], [way.to, 2.4]]), 6), // prettier-ignore
   solidQuad('mews-gap', quad(range, [[way.to, 2.3], [north.to, 2.3], [north.to - 0.2, north.v[1]], [way.to, north.v[1]]]), 6), // prettier-ignore
   solidQuad('mews-drive', box(range, [drive.from, drive.from + drive.wall], drive.v), 5),
   solidQuad('ashtead-east', box(court, [under.to, courtSize.w], [0, courtSize.d]), 8),
-  solidQuad('ashtead-stair', box(back, [stair.from, stair.to], [backSize.d - 0.1, stair.back]), 5),
   solidPost('mews-bollard', bollard, 0.2, 1),
   solidQuad('mews-cabinet', box(mill, [onGable(cabinet.v, cabinet.out + cabinet.d)[0], onGable(cabinet.v, cabinet.out)[0]], [cabinet.v - cabinet.w / 2, cabinet.v + cabinet.w / 2]), cabinet.high), // prettier-ignore
 ]

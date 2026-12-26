@@ -29,7 +29,7 @@ import { sited } from './napierParts'
 // 11 December 2019. Openings were scaled along the front from the two views of 2017.
 // Estimates: the north side of 1 to 6, its doors under the hoods, the whole of 7 to 10, of which no
 // photograph was found, and the year, which is judged by the look of the buildings.
-const buff = coat('gault:#bda57e'),
+const buff = coat('gault:#a9936e'),
   red = coat('brick:#a2583f'),
   slates = newSlate
 const frame = '#3d2a23',
@@ -85,7 +85,6 @@ function flatDoor(k: Kit, x: number, w: number, foot: number, top: number, z = -
   k.box(x, foot - 0.03, 0.02, w + 0.1, 0.08, 0.44, '#a39d92')
 }
 
-
 export function ashteadFront(k: Kit) {
   const site = plan.court,
     { w, d, step } = plan.courtSize,
@@ -98,7 +97,7 @@ export function ashteadFront(k: Kit) {
     const beam = (x: number) => {
       const l = way.to - way.from
       redSoldiers(k, x, way.high, l + 0.3, red, 0.27, 0.014)
-      k.box(x, way.high + 0.02, -0.12, l, 0.045, 0.22, dim('#a2583f', 0.8))
+      k.box(x, way.high + 0.032, -0.12, l, 0.045, 0.22, dim('#a2583f', 0.8))
     }
     const list: Pane[] = [
       slim(1.25, second),
@@ -196,7 +195,9 @@ export function ashteadFront(k: Kit) {
     for (const u of [1.6, 10.5]) k.cyl(u, 11.25, -5.9, 0.06, 0.06, 0.5, '#4a4d50', 8)
     k.cyl(18, 10, -6.2, 0.06, 0.06, 0.6, '#4a4d50', 8)
     if (k.scope === 'building') return
-    // Drive, and the strip between the walls and the footway.
+    // Drive, and the strips between the walls and the footway.
+    ground(k, [[-0.1, -0.95], [from, -1.5], [from, 0], [-0.1, 0]], 'asphalt:#a9a69f', -0.03) // prettier-ignore
+    ground(k, [[to, -2], [w + 0.1, -1.75], [w + 0.1, 0], [to, 0]], 'asphalt:#a9a69f', -0.03) // prettier-ignore
     ground(k, [[from, -1.4], [to, -1.4], [to, d + 0.6], [from, d + 0.6]], 'asphalt:#a9a69f', -0.012) // prettier-ignore
     for (const [a, b] of [[-0.1, from], [to, w + 0.1]]) ground(k, [[a, -1.25], [b, -1.25], [b, 0.1], [a, 0.1]], 'pavers:#b98f80', -0.013) // prettier-ignore
   })
@@ -320,7 +321,8 @@ export function ashteadBack(k: Kit) {
     )
     slope(k, [[from, flatTop + 0.03, -front + 0.05], [to, flatTop + 0.03, -front + 0.05], [to, flatTop + 0.03, -deep - 0.05], [from, flatTop + 0.03, -deep - 0.05]], flat('#6b6d6c')) // prettier-ignore
     if (k.scope === 'building') return
+    // Path from the drive under 1 to 6, whose course is not known.
+    ground(k, [[11.1, -20.6], [12.7, -20.6], [14.5, -2.1], [12.9, -2.1]], 'asphalt:#a9a69f', -0.03) // prettier-ignore
     ground(k, [[from + 0.2, -2.2], [to - 0.2, -2.2], [to - 0.2, front + 0.2], [from + 0.2, front + 0.2]], 'pavers:#b98f80', -0.012) // prettier-ignore
   })
 }
-

@@ -39,6 +39,7 @@ test('Montreal Mews, the corner shop and Ashtead Court are sound, light and as h
     }
     k.box = (...args) => {
       assert.ok(args.slice(0, 6).every((n) => Number.isFinite(n)), model.id) // prettier-ignore
+      if (!args[7] && !args[9]) top = Math.max(top, args[1] + args[4] / 2)
       size += 12
       return box.apply(k, args)
     }

@@ -229,7 +229,7 @@ export function cornerShop(k: Kit) {
     openWall(k, party, [0, 0], under(planes, party, [0, 0]), cream, [], { ...about, base: 4.4 })
     roof(k)
     if (k.scope !== 'building')
-      paving(k, [[-0.1, -0.35], [9.3, -0.35], [10.8, 0.65], [8.2, 12.7], [7.7, 12.5], [9.8, 1.2], [8.9, 0.3], [-0.1, 0.3]]) // prettier-ignore
+      paving(k, [[-0.1, -1.45], [9.35, -1.25], [10.95, 0.55], [8.2, 12.7], [7.7, 12.5], [9.8, 1.2], [8.9, 0.3], [-0.1, 0.3]]) // prettier-ignore
   })
 }
 /** Tarmac up to the walls, drawn in convex parts along the footway. */
