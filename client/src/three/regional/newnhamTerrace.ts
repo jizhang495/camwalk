@@ -1091,7 +1091,7 @@ function planting(k: Kit) {
     [62.6, 3.2, 1.6, 2.2],
   ]) {
     const [x, z] = spot(s, out)
-    bush(k, r, x, z, w, h, laurel)
+    bush(k, r, x, z, w, h, laurel, 'foliage:#5d7f45')
   }
   // The dark evergreen before the low part of no. 5, in 2010 and 2020.
   const [x, z] = spot(38, 3.1)
