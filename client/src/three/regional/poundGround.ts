@@ -52,6 +52,8 @@ export function poundGround(k: Kit, part: PoundPart) {
     if (m.length !== 7) return
     kerbside(k, m.slice(2, 6), [...peter, ...pound])
     pave(k, [[-336.17, -839.63], [-335.75, -840.6], m[2]], -0.032, flags)
+    // Corner of the two pavements, between two rays
+    pave(k, [[-329.22, -853.72], [-328.3, -855.0], [-328.95, -855.85]], -0.032, flags)
   }
   if (part === 'hall') {
     const h = ringOf('w192248560'),
