@@ -1,14 +1,14 @@
 import { terrain, type Kit } from '../../kit'
 import { kerbside } from '../kerbside'
 import { streetParking } from '../parking'
-import { pave } from '../placeParts'
+import { boardFence, pave } from '../placeParts'
 import type { Place } from '../placePainters'
 import { boardedDoor, roadside } from '../roadside'
 import { strip } from '../ruralParts'
 import { kerbAt } from '../sturtonEdges'
 import { kerbMarks, kerbOf } from '../sturtonKerb'
 import { masonry } from '../yardParts'
-import { archway, at, axis, bays, drives, eastDrives, garage, kerbs, lines, mouths, piers, store, table } from './plans/belgraveRoad'
+import { archway, at, boards, axis, bays, drives, eastDrives, garage, kerbs, lines, mouths, piers, store, table } from './plans/belgraveRoad'
 
 // The road, the kerbs and both pavements of Belgrave Road, with its yellow lines and bays.
 const [edges] = Object.values(kerbs)
@@ -39,7 +39,7 @@ function archWay(k: Parameters<Ribbon>[0], section: Parameters<Ribbon>[3]) {
   strip(k, section, -13.7, -6.85, 'asphalt:#8f8c88', 0.012, from / section.d, to / section.d)
 }
 
-const brick = masonry('brick:#8d6c55'),
+const brick = masonry('brick:#806a55'),
   buff = masonry('gault:#a08c68'),
   tile = 'stone:#8f8779',
   blue = 'matte:#6f9ab0'
@@ -103,6 +103,7 @@ export default {
     brickStore(k)
     yield
     whiteGarage(k)
+    boardFence(k, boards, 1.7, '#877056')
   },
   ribbon(k, f, index, section) {
     if (!index) {

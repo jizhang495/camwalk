@@ -18,9 +18,9 @@ export const yard: Yard = {
     { ring: [at(14.7, 4.3), at(29.4, 4.3), at(29.4, 5.9), at(22.4, 5.9), at(22.4, 12), at(14.7, 12)], finish: 'asphalt:#a19c93', y: -0.012 },
   ],
   edges: [
-    { kind: 'board', line: [at(-1.5, 4.62), at(14.6, 4.62)], height: 1.65, tint: '#7f6d55' },
-    { kind: 'board', line: [at(14.6, 4.7), at(14.6, 12.2)], height: 1.65, tint: '#7f6d55' },
-    { kind: 'board', line: [at(14.65, 12.2), at(23.4, 12.2)], height: 1.65, tint: '#8a7558' },
+    { kind: 'board', line: [at(0.2, 4.62), at(14.6, 4.62)], height: 1.65, tint: '#95826a' },
+    { kind: 'board', line: [at(14.6, 4.7), at(14.6, 12.2)], height: 1.65, tint: '#95826a' },
+    { kind: 'board', line: [at(14.65, 12.2), at(23.4, 12.2)], height: 1.65, tint: '#9c8767' },
   ],
   shrubs: [
     [...at(2.2, 6), 1.1, '#6d7f49'],

@@ -32,6 +32,6 @@ export const yard: Yard = {
   cars: [parked(at(24.3, -14.8), at(24.3, 0), 0, 1.02)],
 }
 export default {
-  bounds: [2237, 787, 2260, 807],
+  bounds: [2237, 787, 2260, 808],
   ...guards(yard),
 } satisfies PlacePlan

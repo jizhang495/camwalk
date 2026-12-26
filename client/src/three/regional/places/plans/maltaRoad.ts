@@ -39,9 +39,9 @@ const side = (i: number): [k: number, into: -1 | 1] => (i % 2 ? [i + 1, 1] : [i,
 const rear = 20.95,
   foot = 28.4,
   screen = 29.75
-/** The ways behind both archways, between their fences. */
+/** The ways behind both archways, between a party line and a fence of their own. */
 export const ways: Vec2[] = [
-  [107.6, 108.95],
+  [110.8, 112.08],
   [75.9, 77.25],
 ]
 const timber = ['#8a7558', '#7d6c56', '#96836a', '#83735e']
@@ -53,7 +53,7 @@ const gardens: Edge[] = [
     height: 1.7,
     tint: timber[(k * 3) % 4],
   })),
-  ...ways.map(([, s], i): Edge => ({ kind: 'board', line: [at(s, rear), at(s, foot)], height: 1.7, tint: timber[i] })),
+  ...[ways[0][0], ways[1][1]].map((s, i): Edge => ({ kind: 'board', line: [at(s, rear), at(s, foot)], height: 1.7, tint: timber[i] })),
   ...(
     [
       [party(0), ways[0][1]],
@@ -66,7 +66,7 @@ const gardens: Edge[] = [
 const cycleStores = homes.map((i): Shed => {
   const [k, into] = side(i),
     // One store makes room for the way beside its party line.
-    s = i === 11 ? ways[1][1] + 1 : party(k) + into * 0.98
+    s = i === 11 ? ways[1][1] + 1 : i === 4 ? ways[0][0] - 1 : party(k) + into * 0.98
   return { at: at(s, 27.7), yaw: east, size: [1.75, 1.1, 1.72, 1.72], walls: 'matte:#84725a', roof: '#4b4a48', door: '#75644e' }
 })
 
@@ -108,9 +108,12 @@ export const yard: Yard = {
     { ring: quad(party(0), party(17), foot, screen), finish: 'pavers:#a39a8c' },
     ...ways.map(([a, b]) => ({ ring: quad(a, b, 20.6, foot), finish: 'pavers:#a39a8c', y: -0.028 })),
     ...beds.map((k) => ({ ring: quad(party(k) - 0.36, party(k) + 0.36, treeBeds.includes(k) ? 4.75 : 5.85, 10.2), finish: 'grass:#7f7a55', y: 0.012 })),
+    // Between two spaces the paving of the houses leaves a joint.
+    ...[1, 3, 5, 7, 9, 11, 13, 15].map((k) => ({ ring: quad(party(k) - 0.16, party(k) + 0.16, 4.5, 10.45), finish: 'herringbone:#b9a493', y: 0.006 })),
     // The drive beside 1a and the flags in front of the railed yard
     { ring: quad(22.1, 27.45, -4.35, -17), finish: 'pavers:#9d8f84', y: -0.012 },
     { ring: [at(6.2, -4.3), at(22.1, -4.3), at(22.1, -7.1), at(5.6, -7.1)], finish: 'flags:#a9a59d', y: 0.004 },
+    { ring: [at(4.5, -4.5), at(6.3, -4.3), at(6.3, -7.1), at(4.8, -7.1), at(3.6, -13.6), at(3.7, -14.8), at(2, -14.8)], finish: 'flags:#a9a59d', y: 0.004 },
   ],
   edges: [
     ...gardens,
@@ -149,7 +152,7 @@ export const cabinets: [s: number, r: number, wide: number, high: number, tint: 
 const { walls, solids } = guards(yard)
 const box = (s0: number, s1: number, r0: number, r1: number) => quad(s0, s1, r0, r1) as unknown as Quad
 export default {
-  bounds: [2116, 762, 2204, 895],
+  bounds: [2116, 760, 2204, 928],
   trees: [
     // Behind the boards, 7 m high in the survey without its leaves
     [...at(43, 12.6), 7.8, 5.4],

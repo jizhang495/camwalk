@@ -14,7 +14,7 @@ import { kerbs, mouths } from './plans/narrowStreets'
 const white = 'marking:#dcdacf'
 const gault = masonry('gault:#b8a274'),
   red = masonry('brick:#a0553d'),
-  brown = masonry('brick:#8f6650')
+  brown = masonry('brick:#80624f')
 
 function markings(k: Kit) {
   const way = 'w4196800',
@@ -108,7 +108,7 @@ function gable(k: Kit) {
         sill = 4.8,
         spring = 6.05,
         frame = 'enamel:#ecebe5',
-        glass = 'glass:#39454c'
+        glass = 'enamel:#36424a'
       const arc = (j: number, by: number): Vec2 => [Math.cos((j * Math.PI) / 14) * by, spring + Math.sin((j * Math.PI) / 14) * by]
       k.box(0, (sill + spring) / 2, 0.012, 2 * r, spring - sill, 0.016, glass)
       for (let j = 0; j < 14; j++) {
@@ -126,9 +126,9 @@ function gable(k: Kit) {
       k.box(0, sill - 0.05, 0.05, 2 * r + 0.3, 0.1, 0.16, 'stone:#8f887b')
       // A leaping fish over two arms
       const iron = 'matte:#1f2123',
-        foot = 8.7
+        foot = 8.34
       k.at(0, 0, -0.35, 0, () => {
-        k.cyl(0, foot + 0.55, 0, 0.014, 0.022, 1.3, iron, 6)
+        k.cyl(0, foot + 0.45, 0, 0.014, 0.022, 1.5, iron, 6)
         k.box(0, foot + 0.62, 0, 0.62, 0.02, 0.02, iron)
         k.box(0, foot + 0.62, 0, 0.02, 0.02, 0.62, iron)
         const fish: Vec2[] = [[-0.3, 1.14], [-0.16, 1.05], [0.02, 1.08], [0.18, 1.2], [0.3, 1.38], [0.14, 1.36], [-0.06, 1.3], [-0.22, 1.24]]

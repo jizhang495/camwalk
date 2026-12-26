@@ -31,7 +31,7 @@ const dark = 'gault:#746651'
 const gault = 'gault:#b9a673'
 const pale = 'gault:#cbb98c'
 const pink = 'gault:#c2a27c'
-const red = 'brick:#97503d'
+const red = 'brick:#7f4b3d'
 const cream = '#e8e1cf'
 const head = 'render:#eceae3'
 const stone = 'render:#d2c4a4'
@@ -66,7 +66,8 @@ const whiteBay = {
   panes: [1, 1],
   gutter: black,
   upperWindows: pair,
-  bay: { paint: '#f0efea' },
+  // Wide stone piers between the sashes, as at 51A, 53, 75 and 91
+  bay: { paint: '#f0efea', pier: 0.24 },
 } satisfies HomeChange
 
 export default {
@@ -156,7 +157,7 @@ export default {
       motif: true,
       dentil: pink,
       cogged: 'eaves',
-      bay: { wide: 2.3, roundels: true, paint: '#d2c4a4', base: pink },
+      bay: { wide: 2.3, pier: 0.3, roundels: true, paint: '#d2c4a4', base: pink },
       stackRows: 1,
       pots: 4,
       potColour: '#cbb68e',
@@ -205,7 +206,7 @@ export default {
                 paint: '#e6e4dc',
                 bay: { top: 'hip', roundels: false, paint: '#f0efea', base: dark },
                 stack: 'none',
-                gardenWall: 'brick:#8a4a3e',
+                gardenWall: 'brick:#7b4a40',
                 walls: { right: {} },
                 outrigger: { one: 2.4, side: 'left' },
               },
@@ -257,7 +258,7 @@ export default {
       ridge: 8.1,
       depth: 7.2,
       wall: brown,
-      sides: 'render:#8a6a4c',
+      sides: 'render:#a08468',
       lintel: head,
       sill: '#eceae3',
       panes: [1, 1],
@@ -290,7 +291,7 @@ export default {
       sill: cream,
       doorLintel: true,
       hood: 'plain:#7c332b',
-      bay: { top: 'hip', wide: 2.15, lights: 1, base: red, paint: cream, at: 0.68 },
+      bay: { top: 'hip', wide: 2.15, lights: 1, pier: 0.28, base: red, paint: cream, at: 0.68 },
       upperWindows: [
         [0.17, 0.78, 1],
         [0.68, 1.3, 2],
@@ -477,7 +478,7 @@ export default {
       stackRows: 1,
       pots: 5,
       potColour: '#a5452f',
-      gardenWall: 'brick:#8a4a3e',
+      gardenWall: 'brick:#7b4a40',
       yard,
       homes: [
         [

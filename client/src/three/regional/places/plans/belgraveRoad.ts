@@ -72,7 +72,9 @@ export { axis }
 export const store = { from: 18.7, to: 27, near: -7.02, far: -10.9, high: 2.85 }
 export const garage = { from: 35.1, to: 38.2, near: 5.3, far: 10.2, high: 2.15 }
 /** Brick piers on both sides of the drive to the garage. */
-export const piers: Vec2[] = [at(34.55, 2.2), at(38.5, 4.5)]
+export const piers: Vec2[] = [at(34.55, 2.75), at(38.5, 4.85)]
+/** Boards at the back of the pavement beside the yard of 263 Mill Road. */
+export const boards: Vec2[] = [at(25.9, 1.95), at(33.4, 2.1), at(34.4, 2.65)]
 const box = ({ from, to, near, far }: Omit<typeof store, 'high'>): Quad => [at(from, near), at(to, near), at(to, far), at(from, far)]
 
 type Run = [side: -1 | 1, from: number, to: number]
@@ -91,9 +93,10 @@ export const bays: Run[] = [
 ]
 
 export default {
-  bounds: [2202, 726, 2229, 746],
+  bounds: [2200, 726, 2229, 746],
   ways: Object.keys(kerbs),
   kerbs,
+  walls: [['boards', boards, 0.1, 1.7]],
   solids: [
     ['store', box(store), store.high],
     ['garage', box(garage), garage.high],
