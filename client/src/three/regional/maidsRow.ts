@@ -109,7 +109,7 @@ const west: Home[] = [
     ],
     cellar: { xs: [1.95] },
     stoop: stoops.no32,
-    entry: { tint: '#191c22', ribs: 0 },
+    entry: { tint: '#191c22', ribs: 4 },
     // No 30 does not cover the whole of this side.
     ends: [6.6, -1],
     stack: { back: 4.2, plan: [0.72, 1.7], top: 13.1, pots: [red, red, '#7a4a3b', red, red] },
@@ -307,7 +307,7 @@ export function maidsRow(k: Kit, site: Feature) {
     const g3 = yard(42, -14.4)
     outshot(k, [39.97, 44.2], [-9, -14], base, [g3 + 2.95, g3 + 2.5], 'stock:#bcb8aa', [opening(1.2, 1, g3 + 0.9, g3 + 2, 0.1), opening(3, 0.9, g3 + 0.1, g3 + 2.1, 0.1)])
     const g4 = yard(5.4, -18.2)
-    outshot(k, [4.1, 6.65], [-9.8, -17.85], base, [g4 + 2.4, g4 + 2.2], sooty, [], flat)
+    outshot(k, [4.1, 6.42], [-9.8, -17.85], base, [g4 + 2.4, g4 + 2.2], sooty, [], flat)
   })
   onFront(k, site, fronts.west.edge, (_, base, grade) => {
     const g = grade(17.5, -12.8)
