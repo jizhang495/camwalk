@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -34,9 +35,21 @@ test('The stored values of streets and places are those of their files', () => {
     for (const [name, value] of Object.entries(values))
       assert.deepStrictEqual(value, load('./' + folder + '/' + name).default, name)
     // A source that reads other files by itself would hide them from the list.
-    const store = deserialize(readFileSync(path.join(data, folder.replace('/', '-') + '.bin')))
-    const sources = new Set(Object.values<{ needs: object }>(store).flatMap(({ needs }) => Object.keys(needs)))
-    assert.ok(sources.size > 80)
+    // Each value is in one of two lists. Other test files may replace a list at any time, but never remove it.
+    const lists = [
+      ['.json', (list: Buffer) => JSON.parse(list.toString())],
+      ['.v8', deserialize],
+    ] as const
+    const sources = new Set<string>()
+    for (const [end, read] of lists) {
+      const file = path.join(data, folder.replace('/', '-') + end)
+      if (!existsSync(file)) continue
+      const stored: Record<string, { needs: object }> = read(readFileSync(file))
+      // The list can still name a file that has been taken away since.
+      for (const [name, { needs }] of Object.entries(stored))
+        if (name in values) for (const source of Object.keys(needs)) sources.add(source)
+    }
+    assert.ok(sources.size > 80, folder + ' has ' + sources.size + ' stored sources')
     for (const file of sources)
       if (file.endsWith('.ts'))
         assert.doesNotMatch(
