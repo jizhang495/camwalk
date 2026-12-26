@@ -11,6 +11,7 @@ import { castleEndSolids } from './castleEndPlan'
 import { christChurchSolids } from './christChurchPlan'
 import { clarendonSolids } from './clarendonPlan'
 import { napierSolids } from './napierPlan'
+import { newParkSolids } from './newParkPlan'
 import { cloughSolids } from './cloughPlan'
 import { courtSolids } from './chapelCourtLevels'
 import { defrevilleSolids } from './defrevillePlan'
@@ -129,6 +130,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // Willow Walk has two side gates, and garden walls along the lane behind it.
 // The buildings of Ross Street have low walls, bays, rails and a brick store.
 // Christ Church on Newmarket Road has flint walls, railings and tombs round it.
+// The 1996 houses on New Park Street and Portugal Street have railed light wells, stairs and a forecourt.
 // School Court and Bill Briggs Court have bays, a porch and stores outside their outlines.
 // The flats at York Terrace have stair towers, steps and railings, York Street Medical Practice posts and shrubs.
 export const regionalWalls = [
@@ -185,4 +187,5 @@ export const regionalWalls = [
   ...christChurchSolids,
   ...thodayCourtSolids,
   ...napierSolids,
+  ...newParkSolids,
 ]

@@ -32,6 +32,7 @@ import { boatRings } from './kimberleyBoatsPlan'
 import { richmondCeilings, richmondRings } from './richmondYards'
 import { buttery, butteryRing } from './kennedyPlan'
 import { parkParadeRings } from './parkParadePlan'
+import { newParkRings } from './newParkPlan'
 import { kimberleyRings } from './kimberleyCorners'
 import { maltingLaneRings } from './maltingLanePlan'
 import { oneAndTwoRing } from './emmanuelRoadPlan'
@@ -139,6 +140,8 @@ for (const [id, ring] of maltingLaneRings) openRings.set(id, ring)
 for (const [id, ring] of richmondRings(points)) openRings.set(id, ring)
 // The houses on Park Parade stand behind front gardens that the map leaves out.
 for (const [id, ring] of parkParadeRings(points)) openRings.set(id, ring)
+// 21 to 27 Portugal Street stand 2.8 m behind their outline, and the corner beside them has a splay.
+for (const [id, ring] of newParkRings) openRings.set(id, ring)
 // The hostels on West Road and 38 and 40 Grange Road have bays and a recess that the map leaves out.
 for (const [id, ring] of westRoadRings) openRings.set(id, ring)
 // The porch of Newnham’s Buttery stands at its east end, open on two sides.
