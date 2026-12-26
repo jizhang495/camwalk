@@ -1,9 +1,9 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { panes, pipe, plot, rect, rooflight, side, sides, type Plot } from '../regional/fitzroyParts'
-import { masonry, wall, type Hole } from '../regional/fitzroySouthParts'
+import { type Hole } from '../regional/fitzroySouthParts'
 import { plate } from '../regional/magdaleneRiver'
-import { archWindow, at, clay, cream, dim, hood, quoins, redBrick, returns, sash, shape, small, sooty, stack, stone, wing } from '../regional/paradiseParts'
+import { archWindow, at, clay, cream, dim, hood, masonry, quoins, redBrick, returns, sash, shape, small, sooty, stack, stone, wall, wing } from '../regional/paradiseParts'
 import { strip } from '../regional/wallFrame'
 import type { BuildingDetail } from './types'
 

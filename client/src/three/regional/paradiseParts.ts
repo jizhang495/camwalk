@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { panes, rect, sides, type Plot } from './fitzroyParts'
-import { masonry, Roof, wall, type Eave, type Hole } from './fitzroySouthParts'
+import { masonry, Roof, wall as face, type Eave, type Hole } from './fitzroySouthParts'
 export { masonry } from './fitzroySouthParts'
 import { coat } from './homeFinish'
 import { plate, type Point } from './magdaleneRiver'
@@ -209,6 +209,20 @@ export function darker(finish: string, by = 0.76) {
   return [n >> 16, (n >> 8) & 255, n & 255]
     .map((c) => Math.round(c * by).toString(16).padStart(2, '0'))
     .join('')
+}
+
+/** Openings down to the ground end just above the foot of the wall, so that they stay inside it. */
+const lifted = (holes: Hole[], base: number) =>
+  holes.map((h): Hole => ({ ...h, b: Math.max(h.b, base + 0.03), ring: h.ring?.map(([x, y]): Vec2 => [x, Math.max(y, base + 0.03)]) }))
+/** Wall from A to B up to the roof, with its openings cut out. */
+export function wall(k: Kit, a: Vec2, b: Vec2, base: number, top: number | ((p: Vec2) => number), tint: string, holes: Hole[] = [], coping?: string) {
+  face(k, a, b, base, top, tint, lifted(holes, base), coping)
+}
+/** Every wall of the outline that has not been drawn by hand. */
+export function otherWalls(k: Kit, p: Plot, drawn: number[], top: (q: Vec2) => number, tint: string, coping?: string, holes: Record<number, Hole[]> = {}) {
+  p.ring.forEach((a, i) => {
+    if (!drawn.includes(i)) wall(k, a, p.ring[(i + 1) % p.ring.length], p.base, top, tint, holes[i], coping)
+  })
 }
 
 /** Part of the front from S0 to S1. Openings are given in the frame of the whole front. */

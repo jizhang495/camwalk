@@ -53,6 +53,7 @@ import { beaulandsRings } from './beaulandsPlan'
 import { belvoirRings } from './belvoirBoatsPlan'
 import { defrevilleRings } from './defrevillePlan'
 import { passageCeilings, passageRings } from './lowerParkPlan'
+import { paradiseCeilings, paradiseRings } from './paradisePlan'
 import { hostel, hostelWidth, house, houseWidth, railedRing } from './parkerCollegePlan'
 import { sevenARing } from './parkerPlan'
 import { norfolkRings } from './norfolkCornersPlan'
@@ -219,6 +220,8 @@ for (const [id, walls] of norfolkRings) openRings.set(id, walls)
 for (const [id, walls] of [...stMatthewsRings, ...stMatthewsBlockRings, ...vicarageRings]) openRings.set(id, walls)
 // The shop corners of 22 to 30 Fitzroy Street and of 75 Burleigh Street stand back under their first floors.
 for (const [id, walls] of southRings(points)) openRings.set(id, walls)
+// Car ports under 20 to 27 and 80 to 86 Paradise Street, and a way through 37 to 41.
+for (const [id, walls] of paradiseRings) openRings.set(id, walls)
 // The stairs and gates of Manor Place stand back behind its outlines.
 for (const [id, walls] of manorRings(points)) openRings.set(id, walls)
 // The corner door of 46–47 Burleigh Street stands under a balcony.
@@ -342,6 +345,8 @@ overhead.push(...fisherCeilings)
 overhead.push(...crippsCeilings)
 // The bedrooms over the two passages of Lower Park Street.
 overhead.push(...passageCeilings)
+// The upper floors over the car ports and the way through on Paradise Street.
+overhead.push(...paradiseCeilings)
 // The first floor of Linnett House over the way to its yard.
 overhead.push(...linnettCeilings)
 // The storeys of the Faculty of Economics over the paved space at its doors.

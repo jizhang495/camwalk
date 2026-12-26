@@ -2,9 +2,9 @@ import { Mesh, MeshStandardMaterial, PlaneGeometry } from 'three'
 import type { Vec2 } from '../../geo'
 import { paintedSheet, type Kit } from '../kit'
 import { panes, plot, rect, side, sides, type Plot } from '../regional/fitzroyParts'
-import { cover, facing, otherWalls, Roof, wall, type Hole } from '../regional/fitzroySouthParts'
+import { cover, facing, Roof, type Hole } from '../regional/fitzroySouthParts'
 import { plate, type Point } from '../regional/magdaleneRiver'
-import { arc, at, front, main, masonry, returns, sash, shape, small, welsh, wing } from '../regional/paradiseParts'
+import { arc, at, front, main, masonry, otherWalls, returns, sash, shape, small, wall, welsh, wing } from '../regional/paradiseParts'
 import type { BuildingDetail } from './types'
 
 // Co-operative Funeral Services, 28 to 34 James Street: a works of the
@@ -18,8 +18,8 @@ import type { BuildingDetail } from './types'
 // survey. The south and rear walls are estimates.
 const brick = 'gault:#dccd9e',
   stone = 'portland:#dfcfb0',
-  frame = 'enamel:#4a5251',
-  board = 'enamel:#454b4b',
+  frame = 'enamel:#5d6765',
+  board = 'enamel:#565d5d',
   glass = 'glass:#3c444b',
   black = 'metal:#24272a',
   plinth = 'matte:#3a3c3e'
@@ -141,7 +141,7 @@ function office(x: number, y: number): Hole {
       k.box(d, (y + 2.1) / 2, -0.17, 0.98, 2.1 - y, 0.05, frame)
       for (const s of sides) {
         plate(k, arc(d + s * 0.19, y + 1.42, 0.13, 0.42, 0, 2 * Math.PI, 14).slice(1), [], glass, -0.138)
-        k.box(d + s * 0.19, y + 0.45, -0.14, 0.24, 0.5, 0.02, 'enamel:#3b4242')
+        k.box(d + s * 0.19, y + 0.45, -0.14, 0.24, 0.5, 0.02, 'enamel:#4c5554')
       }
       k.box(d + 0.4, y + 1.05, -0.12, 0.05, 0.2, 0.07, 'metal:#b9bbb8')
       for (const u of [l + 0.06, l + 1.13, r - 0.05]) k.box(u, (y + 2.1) / 2, -0.12, 0.1, 2.1 - y, 0.12, frame)
@@ -193,7 +193,7 @@ function carriage(k: Kit, l: number, r: number, y: number, base: number) {
     const x = l + (i + 0.5) * u
     k.box(x, (y + top) / 2, z, u - 0.015, top - y, 0.06, frame)
     panes(k, x, y + 2.3, z + 0.03, u - 0.2, 1.7, 3, 6, frame, { stile: 0.03, bar: 0.022, glass: 'glass:#4b4f50' })
-    for (let j = 1; j < 5; j++) k.box(l + i * u + (u * j) / 5, y + 0.7, z + 0.034, 0.012, 1.2, 0.012, 'enamel:#353b3b')
+    for (let j = 1; j < 5; j++) k.box(l + i * u + (u * j) / 5, y + 0.7, z + 0.034, 0.012, 1.2, 0.012, 'enamel:#454d4c')
     for (const v of [0.12, 1.34]) k.box(x, y + v, z + 0.04, u - 0.04, 0.14, 0.03, frame)
   }
   k.box(l + u * 1.5, y + 1.55, z + 0.075, 0.36, 0.28, 0.01, 'enamel:#d9dad4')

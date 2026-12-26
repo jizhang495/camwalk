@@ -1,10 +1,10 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { panes, pipe, plot, rect, side, sides, type Plot } from '../regional/fitzroyParts'
-import { cover, facing, level, otherWalls, Roof, wall, type Hole } from '../regional/fitzroySouthParts'
+import { cover, facing, level, Roof, type Hole } from '../regional/fitzroySouthParts'
 import { plate, type Point } from '../regional/magdaleneRiver'
 import { columns } from '../regional/paradisePlan'
-import { arc, at, clay, front, hips, hood, pale, returns, sash, shape, sooty } from '../regional/paradiseParts'
+import { arc, at, clay, front, hips, hood, otherWalls, pale, returns, sash, shape, sooty, wall } from '../regional/paradiseParts'
 import type { BuildingDetail } from './types'
 
 // Guthrie Court, Paradise Street: flats of the 1990s behind six square columns
@@ -15,9 +15,9 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/7783945 (28 May 2024)
 // Widths and heights of the front are measured in the square view, the roof
 // heights in the 2019 survey. The walls towards the garden are partly estimates.
-const render = 'plaster:#dd9f88',
-  deep = 'plaster:#c98870',
-  cream = 'plaster:#e8e4da',
+const render = 'matte:#dfa08a',
+  deep = 'matte:#cf8f78',
+  cream = 'matte:#e9e5da',
   teal = 'enamel:#6fb3a6',
   white = 'enamel:#eef0ee',
   coping = 'metal:#c9ccca',
@@ -102,7 +102,7 @@ function column(k: Kit, x: number, foot: number, end: -1 | 0 | 1) {
     zc = (z0 + z1) / 2,
     neck = 7.18
   k.box(x, (foot + neck) / 2, zc, w, neck - foot, z1 - z0, cream)
-  k.box(x, foot + 0.3, zc + 0.02, w + 0.1, 0.3, z1 - z0 + 0.06, 'plaster:#b9b6a6')
+  k.box(x, foot + 0.3, zc + 0.02, w + 0.1, 0.3, z1 - z0 + 0.06, 'matte:#bdb9a8')
   // Half of the capital: a quarter round below an upright side.
   const lip = 0.3,
     half = (s: number): Vec2[] =>
@@ -116,7 +116,7 @@ function column(k: Kit, x: number, foot: number, end: -1 | 0 | 1) {
     returns(k, ring, z - z0, cream, z)
     if (!end) {
       k.cyl(0, 0.63, z + 0.012, 0.235, 0.235, 0.03, teal, 24, Math.PI / 2)
-      k.cyl(0, 0.63, z + 0.004, 0.265, 0.265, 0.02, 'plaster:#cfcabc', 24, Math.PI / 2)
+      k.cyl(0, 0.63, z + 0.004, 0.265, 0.265, 0.02, 'matte:#cfcabc', 24, Math.PI / 2)
     }
   })
 }
@@ -181,7 +181,7 @@ function street(k: Kit, p: Plot) {
 /** The storey behind the parapets: metal walls, bands of glass and a thin roof that stands out all round. */
 function penthouse(k: Kit) {
   const ring: Vec2[] = [[2.9, 3], [16.7, 3], [16.6, 14.6], [2.8, 14.6]],
-    lid = hips(ring, e, 0.13, 'metal:#8f9496', 0.75)
+    lid = hips(ring, e, 0.13, 'metal:#6b7174', 0.75)
   ring.forEach((a, i) =>
     side(k, a, ring[(i + 1) % 4], (w) => {
       plate(k, rect(0, bed - 0.1, w, e), [], metal)
@@ -249,7 +249,7 @@ const model: BuildingDetail = {
         6: [
           {
             ...at(3.45, base, 1.15, 2.3 - base, (q, h) => {
-              returns(q, shape(h.l, h.b, h.r, h.t), 0.5, 'plaster:#c4614e')
+              returns(q, shape(h.l, h.b, h.r, h.t), 0.5, 'matte:#c4614e')
               q.box((h.l + h.r) / 2, (h.b + h.t) / 2, -0.5, h.r - h.l, h.t - h.b, 0.03, 'matte:#2b2826')
             }),
           },
