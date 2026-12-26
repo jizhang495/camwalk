@@ -16,8 +16,8 @@ import { footGault } from './w165370805'
 // https://commons.wikimedia.org/wiki/File:Cambridge_Quayside_Magdalene_Bridge.jpg (22 June 2011)
 // Measured on that picture. Ridge and eaves agree with the 2022 lidar surface.
 // The sides away from the river and all of the back are estimates.
-const oak = 'matte:#7a5036',
-  dark = 'matte:#5f3f2c',
+const oak = 'matte:#8a6242',
+  dark = 'matte:#745039',
   glass = 'glass:#465463',
   white = '#eceae2',
   steel = 'enamel:#3b4148'
@@ -55,7 +55,8 @@ export default {
       F = axes(p[3], p[4]),
       q = p.map(F.local)
     along(k, p[3], p[4], (w) => {
-      const wall = ([s, d]: Vec2, [t, e]: Vec2, paint: (run: number) => void) => along(k, [s, -d], [t, -e], paint)
+      const wall = ([s, d]: Vec2, [t, e]: Vec2, paint: (run: number) => void) =>
+        along(k, [s, -d], [t, -e], paint)
       const L = q[5][1],
         back = L + 0.35,
         side = q[1][0]
@@ -96,7 +97,14 @@ export default {
       k.cyl((1.95 + 2.9) / 2, 11.2, -0.26, 0.13, 0.16, 0.85, '#b56e4c', 10)
 
       // River side: brick below, a long timber window under the eaves above the balcony.
-      const lights: Light[] = [1.3, 2.7, 4.1].map((x) => ({ x, sill: 0.35, w: 1.05, h: 2.4, plain: true, lights: 2 }))
+      const lights: Light[] = [1.3, 2.7, 4.1].map((x) => ({
+        x,
+        sill: 0.35,
+        w: 1.05,
+        h: 2.4,
+        plain: true,
+        lights: 2,
+      }))
       wall([w, 0], [w, L], (run) => {
         front(k, run, base, 4.6, footGault, lights)
         const cuts = [rect(0.12, 5.1, 5.6, 7.05), rect(7.2, 5.6, 11.6, 6.9)]
@@ -127,7 +135,16 @@ export default {
       )
       wall(q[1], q[2], (run) => {
         plate(k, rect(0, base, run, slope(side)), [], footGault)
-        plate(k, [[0, slope(side) - 0.01], [run, slope(side) - 0.01], [run, slope(0)]], [], footGault)
+        plate(
+          k,
+          [
+            [0, slope(side) - 0.01],
+            [run, slope(side) - 0.01],
+            [run, slope(0)],
+          ],
+          [],
+          footGault
+        )
         k.box(run / 2, 5.95, 0.02, run - 0.24, 1.1, 0.04, glass)
         for (const s of [0.12, run - 0.12]) k.box(s, 5.95, 0.03, 0.09, 1.2, 0.1, oak)
         for (const y of [5.4, 6.5]) k.box(run / 2, y, 0.03, run - 0.16, 0.09, 0.1, oak)
@@ -139,9 +156,24 @@ export default {
         notch = q[1][1] - 0.45,
         far = back
       const roofs: Point[][] = [
-        [at(verge.yard, slope(verge.yard), notch), at(verge.yard, slope(verge.yard), near), at(mid, ridge, near), at(mid, ridge, notch)],
-        [at(side - 0.35, slope(side - 0.35), far), at(side - 0.35, slope(side - 0.35), notch), at(mid, ridge, notch), at(mid, ridge, far)],
-        [at(verge.river, slope(verge.river), near), at(verge.river, slope(verge.river), far), at(mid, ridge, far), at(mid, ridge, near)],
+        [
+          at(verge.yard, slope(verge.yard), notch),
+          at(verge.yard, slope(verge.yard), near),
+          at(mid, ridge, near),
+          at(mid, ridge, notch),
+        ],
+        [
+          at(side - 0.35, slope(side - 0.35), far),
+          at(side - 0.35, slope(side - 0.35), notch),
+          at(mid, ridge, notch),
+          at(mid, ridge, far),
+        ],
+        [
+          at(verge.river, slope(verge.river), near),
+          at(verge.river, slope(verge.river), far),
+          at(mid, ridge, far),
+          at(mid, ridge, near),
+        ],
       ]
       planes(k, roofs, slate)
       for (const ring of roofs) {
@@ -192,7 +224,8 @@ export default {
       for (let i = 1; i < rim.length; i++) {
         const [a, b] = [rim[i - 1], rim[i]]
         strip(k, at(a[0], deck - 0.17, a[1]), at(b[0], deck - 0.17, b[1]), 0.36, 0.06, oak)
-        for (const y of [0.12, 0.3, 0.48, 0.66, 0.84]) strip(k, at(a[0], deck + y, a[1]), at(b[0], deck + y, b[1]), 0.022, 0.022, white)
+        for (const y of [0.12, 0.3, 0.48, 0.66, 0.84])
+          strip(k, at(a[0], deck + y, a[1]), at(b[0], deck + y, b[1]), 0.022, 0.022, white)
         strip(k, at(a[0], deck + 1.06, a[1]), at(b[0], deck + 1.06, b[1]), 0.06, 0.07, white)
         const run = Math.hypot(b[0] - a[0], b[1] - a[1]),
           posts = Math.max(1, Math.round(run / 0.9))

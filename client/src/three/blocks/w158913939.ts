@@ -12,8 +12,8 @@ import { footGault } from './w165370805'
 // https://commons.wikimedia.org/wiki/File:Cambridge_Quayside_Magdalene_Bridge.jpg (22 June 2011)
 // and agree with the 2022 lidar surface. No photograph shows the brick storeys:
 // their windows are an estimate.
-const hung = 'slate:#7c838b',
-  pale = 'slate:#b3b8bd',
+const hung = 'slate:#c3ccd6',
+  pale = 'slate:#dfe2e4',
   flash = 'metal:#c4c9cc',
   frame = 'enamel:#2b3034',
   foot = 7.9,
@@ -36,7 +36,8 @@ function band(k: Kit, w: number) {
     const [l, r] = [x + solid / 2, x + each - solid / 2],
       m = (l + r) / 2
     for (const u of [l + 0.05, m, r - 0.05]) k.box(u, y, -0.28, 0.09, h, 0.1, frame)
-    for (const v of [foot + 0.12, foot + h * 0.56, head - 0.16]) k.box(m, v, -0.29, r - l, v > foot + h * 0.6 ? 0.2 : 0.08, 0.1, frame)
+    for (const v of [foot + 0.12, foot + h * 0.56, head - 0.16])
+      k.box(m, v, -0.29, r - l, v > foot + h * 0.6 ? 0.2 : 0.08, 0.1, frame)
   }
   k.box(w / 2, foot + 0.02, -0.12, w + 0.04, 0.09, 0.42, flash)
 }

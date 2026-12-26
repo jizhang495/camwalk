@@ -1,7 +1,7 @@
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
-import type { Kit } from '../kit'
+import { terrain, type Kit } from '../kit'
 import { at, lead, rect } from '../regional/bridgeLaneParts'
 import { plate } from '../regional/magdaleneRiver'
 import { axes } from '../regional/quaysidePlan'
@@ -21,13 +21,68 @@ const coping = 'stone:#a49c8a',
   board = 'enamel:#d4d7d8',
   frame = '#eceae3',
   black = 'enamel:#22262a',
+  flags = 'flags:#c4bdb0',
   top = 5.5
+
+/** The court between 34 and 35, this house and the Warehouse, and its mouth on the street. */
+const court: Vec2[][] = [
+  [
+    [-58.75, -634.7],
+    [-64.65, -640],
+    [-62.3, -642.6],
+    [-56.4, -637.3],
+  ],
+  [
+    [-58.4, -630.2],
+    [-62.1, -631],
+    [-58.7, -634.7],
+    [-54.9, -633.7],
+  ],
+  [
+    [-58.4, -630.2],
+    [-64, -624.5],
+    [-70.3, -622.1],
+    [-62.1, -631],
+  ],
+  [
+    [-64, -624.5],
+    [-60.9, -621.6],
+    [-75, -606.3],
+    [-70.3, -622.1],
+  ],
+  [
+    [-75, -606.3],
+    [-81.8, -611.7],
+    [-81.8, -614.1],
+    [-76.1, -620.7],
+  ],
+  [
+    [-75, -606.3],
+    [-76.1, -620.7],
+    [-77, -621.4],
+    [-73.7, -625.2],
+    [-70.3, -622.1],
+  ],
+]
+function paveCourt(k: Kit) {
+  if (k.scope === 'building') return
+  terrain(k, () => {
+    for (const ring of court) {
+      const turn = ring.reduce((sum, [x, z], i) => {
+        const [u, v] = ring[(i + 1) % ring.length]
+        return sum + z * u - x * v
+      }, 0)
+      k.convexGround(turn > 0 ? ring : ring.slice().reverse(), -0.036, flags)
+    }
+  })
+}
 
 /** A wall of small panes between white bars, set back a hand's breadth. */
 function paned(k: Kit, l: number, r: number, low: number, high: number, bays: number) {
   const each = (r - l) / bays
   k.box((l + r) / 2, (low + high) / 2, -0.22, r - l, high - low, 0.02, 'shopWindow:#6f6a60')
-  for (let i = 0; i < bays; i++) leaf(k, l + (i + 0.5) * each, (low + high) / 2, -0.12, each - 0.02, high - low, 3, 4, frame, 0.055)
+  for (let i = 0; i < bays; i++)
+    leaf(k, l + (i + 0.5) * each, (low + high) / 2, -0.12, each - 0.02, high - low, 3, 4, frame, 0.055)
   k.box((l + r) / 2, low - 0.04, 0.01, r - l + 0.1, 0.08, 0.18, frame)
 }
 
@@ -46,9 +101,10 @@ export default {
       base = alone ? -0.12 : -0.9,
       F = axes(p[1], p[2])
     const foot = (s: number) => (alone ? 0 : terrainHeight(...F.map([s, -0.15])) - foundationLevel(site) + 0.02)
+    paveCourt(k)
     // Towards the street: a door at the left, then two wide windows.
     along(k, p[1], p[2], (w) => {
-      paveWay(k, 0, w, 0, 'flags:#c4bdb0', 1.9)
+      paveWay(k, 0, w, 0, flags, 5)
       const f = foot(1.4),
         head = f + 2.42
       const holes = [

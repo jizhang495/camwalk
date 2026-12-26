@@ -33,8 +33,8 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/6958084 (5 October 2020, all four fronts)
 // Roofs follow the 2022 lidar surface. The top of 34 and 35 is outside both
 // pictures, and the yard side has not been seen: both are estimates.
-const brick = 'stock:#cdbda9',
-  arch = 'stock:#c2b096',
+const brick = 'stock:#efdcc6',
+  arch = 'stock:#dcc6ac',
   coping = 'stone:#a9a190',
   teal = 'enamel:#7fa9ab',
   navy = 'enamel:#3b4650',
@@ -112,7 +112,7 @@ export default {
         h,
         ledge: 'stone:#8f897c',
       })
-      footway(k, L, 2.6)
+      footway(k, L, 5)
 
       // 37 and the bay over the carriage arch.
       const low37 = foot(1.8),
@@ -124,7 +124,8 @@ export default {
         tops.low,
         brick,
         [0.95, 2.35].map((x) => sash(x, 4.2, 1.66, 0.95)),
-        arch
+        arch,
+        [rect(0.2, base + 0.1, 3.34, 3)]
       )
       k.at(0.12, 0, 0.03, 0, () =>
         shopfront(
@@ -179,7 +180,8 @@ export default {
             sash(s - joint.bakery, 4.2, 1.72),
             sash(s - joint.bakery, 6.8, 1.46),
           ]),
-          arch
+          arch,
+          [rect(0.15, base + 0.1, w - 0.22, 3.4)]
         )
         k.at(0.06, 0, 0.03, 0, () =>
           shopfront(
@@ -195,7 +197,7 @@ export default {
               { l: 3.82, r: 5.24, bays: 3, sill: 0.42 },
               { l: 5.56, r: 6.16, bays: 1, sill: 0.42 },
             ],
-            { foot: foot(10.5), head: 2.98, low: 3.12, high: 3.68, cornice: 0.36, bar: 2.52 }
+            { foot: foot(10.5), head: 2.98, low: 3.12, high: 3.68, cornice: 0.36, bar: 2.52, dining: true }
           )
         )
         // Pilasters on both sides of each window, as far as the fascia.
@@ -228,9 +230,18 @@ export default {
         halfRound(k, door.x, door.spring, door.w / 2, 0.24, arch)
         plate(k, roundRing(door.x, base, door.w + 0.1, door.spring), [], '#181a1a', -0.6)
         k.box(door.x, (f + 1.7) / 2, -0.52, door.w, 1.7 - f, 0.06, 'enamel:#232a2f')
-        for (const s of [-1, 0, 1]) k.box(door.x + s * 0.45, (f + 1.7) / 2, -0.48, 0.1, 1.7 - f, 0.03, 'enamel:#2a3238')
+        for (const s of [-1, 0, 1])
+          k.box(door.x + s * 0.45, (f + 1.7) / 2, -0.48, 0.1, 1.7 - f, 0.03, 'enamel:#2a3238')
         for (const y of [f + 0.1, f + 0.9, 1.64]) k.box(door.x, y, -0.48, door.w, 0.1, 0.03, 'enamel:#2a3238')
-        k.box((joint.passage + joint.tall) / 2, tops.passage + 0.04, -0.14, joint.tall - joint.passage, 0.08, 0.34, coping)
+        k.box(
+          (joint.passage + joint.tall) / 2,
+          tops.passage + 0.04,
+          -0.14,
+          joint.tall - joint.passage,
+          0.08,
+          0.34,
+          coping
+        )
         // The back of that wall.
         k.at((joint.passage + joint.tall) / 2, 0, -0.28, Math.PI, () =>
           plate(k, rect(-0.85, 2.9, 0.85, tops.passage), [], brick)
@@ -250,7 +261,8 @@ export default {
             sash(s - joint.tall, 4.42, 1.78, 1.06),
             sash(s - joint.tall, 7.1, 1.7, 1.06),
           ]),
-          arch
+          arch,
+          [rect(0.36, base + 0.1, 8.56, 3.4)]
         )
         k.at(0.26, 0, 0.03, 0, () =>
           shopfront(
@@ -282,13 +294,17 @@ export default {
       // Flanks and backs, anticlockwise from the bridge.
       const ridge = 11.75,
         eave = 8.5,
-        end = q[7][1]
-      wall([L, 0], [L, end], [
-        [1, eave],
-        [0.5, ridge],
-        [0.06, tops.tall],
-        [0, tops.tall],
-      ])
+        end = q[8][1]
+      wall(
+        [L, 0],
+        [L, end],
+        [
+          [1, eave],
+          [0.5, ridge],
+          [0.06, tops.tall],
+          [0, tops.tall],
+        ]
+      )
       wall(q[8], q[9], eave, { lights: [sash(2.1, 4.4, 1.6), sash(2.1, 1, 1.7)] })
       wall(q[9], q[10], eave, {
         lights: [3, 7.5, 12, 16.5].flatMap((x) => [sash(x, 4.3, 1.5, 0.95), sash(x, 1, 1.6, 0.95)]),
@@ -346,15 +362,7 @@ export default {
         joinery(k, o, arch)
         downpipe(k, w - 0.42, 3.1, 10.2)
       })
-      flat(
-        [
-          [joint.passage, 0.3],
-          [joint.tall, 0.3],
-          line(joint.tall),
-          line(joint.passage),
-        ],
-        3.1
-      )
+      flat([[joint.passage, 0.3], [joint.tall, 0.3], line(joint.tall), line(joint.passage)], 3.1)
       // The back of 36 over its lower range.
       wall([joint.passage, 11], [q[1][0], 11], tops.bakery, { low: 6.3 })
 
@@ -373,7 +381,9 @@ export default {
         g
       )
       const crest = (a: Vec2, b: Vec2, y: number) =>
-        along(k, [a[0], -a[1]], [b[0], -b[1]], (w) => k.box(w / 2, y + 0.02, -0.14, w + 0.06, 0.26, 0.34, coping))
+        along(k, [a[0], -a[1]], [b[0], -b[1]], (w) =>
+          k.box(w / 2, y + 0.02, -0.14, w + 0.06, 0.26, 0.34, coping)
+        )
       crest([joint.bakery, 0], [joint.passage, 0], tops.bakery - 0.06)
       crest([joint.passage, 0], [joint.passage, 11], tops.bakery - 0.06)
       crest([joint.passage, 11], [q[1][0], 11], tops.bakery - 0.06)
@@ -387,7 +397,12 @@ export default {
       // 37 with its hipped corner, the arch bay, and the wing behind them.
       tile.push(
         [at(0, 7.1, 0.2), at(joint.arch, 7.1, 0.2), at(joint.arch, 8.5, 3.1), at(2, 8.5, 3.1)],
-        [at(joint.arch, tops.eave, -0.12), at(joint.bakery, tops.eave, -0.12), at(joint.bakery, 8.5, 3.1), at(joint.arch, 8.5, 3.1)],
+        [
+          at(joint.arch, tops.eave, -0.12),
+          at(joint.bakery, tops.eave, -0.12),
+          at(joint.bakery, 8.5, 3.1),
+          at(joint.arch, 8.5, 3.1),
+        ],
         [at(-o, 7, 14.85), at(-o, 7, 0.2), at(2, 8.5, 3.1), at(2, 8.5, 14.85)],
         [at(2, 8.5, 3.1), at(q[2][0], 8.5, 3.1), at(q[2][0], 7.2, 4.3), at(2, 7.2, 4.3)],
         [at(5.3, 5.78, 3.1), at(5.3, 5.78, 14.85), at(2, 8.5, 14.85), at(2, 8.5, 3.1)]
@@ -398,10 +413,30 @@ export default {
         far = (s: number) => rear(s) + 0.14
       slates.push(
         [at(joint.tall, 10.45, 0.2), at(L, 10.45, 0.2), at(L, ridge, 3.95), at(joint.tall, ridge, 3.95)],
-        [at(L, eave - 0.05, end + o), at(joint.tall, eave - 0.05, end + o), at(joint.tall, ridge, 3.95), at(L, ridge, 3.95)],
-        [at(joint.tall - 0.1, eave - 0.05, far(joint.tall)), at(joint.tall - 0.1, eave - 0.05, end + o), at(m, ridge, 3.95), at(m, ridge, far(m))],
-        [at(q[9][0] + o, eave - 0.05, end + o), at(q[10][0] + o, eave - 0.05, far(q[10][0])), at(m, ridge, far(m)), at(m, ridge, 3.95)],
-        [at(joint.passage + 0.1, 6.45, 11), at(joint.passage + 0.1, 6.45, far(joint.passage)), at(n, 8.65, far(n)), at(n, 8.65, 11)],
+        [
+          at(L, eave - 0.05, end + o),
+          at(joint.tall, eave - 0.05, end + o),
+          at(joint.tall, ridge, 3.95),
+          at(L, ridge, 3.95),
+        ],
+        [
+          at(joint.tall - 0.1, eave - 0.05, far(joint.tall)),
+          at(joint.tall - 0.1, eave - 0.05, end + o),
+          at(m, ridge, 3.95),
+          at(m, ridge, far(m)),
+        ],
+        [
+          at(q[9][0] + o, eave - 0.05, end + o),
+          at(q[10][0] + o, eave - 0.05, far(q[10][0])),
+          at(m, ridge, far(m)),
+          at(m, ridge, 3.95),
+        ],
+        [
+          at(joint.passage + 0.1, 6.45, 11),
+          at(joint.passage + 0.1, 6.45, far(joint.passage)),
+          at(n, 8.65, far(n)),
+          at(n, 8.65, 11),
+        ],
         [at(q[0][0] - o, 6.42, far(q[0][0])), at(q[0][0] - o, 6.42, 11), at(n, 8.65, 11), at(n, 8.65, far(n))]
       )
       planes(k, tile, tileOld)

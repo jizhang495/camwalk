@@ -1,0 +1,12 @@
+{
+  "frontages": [
+    {
+      "name": "33A Bridge Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_Quayside_Magdalene_Bridge.jpg",
+      "windows": "The view of 22 June 2011 from the quay shows the brick gable with its central stack between two glazed corners, the wide timber eaves, and the balcony with a round end on one white column."
+    }
+  ],
+  "issues": [
+    "The sides away from the river, the back and the outer part towards the yard are estimates. Ridge and eaves agree with the 2022 lidar surface."
+  ]
+}
