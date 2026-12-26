@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Department of Veterinary Medicine",
+      "address": "West Cambridge Site, Madingley Road, Cambridge CB3 0ES",
+      "source": "https://www.vet.cam.ac.uk/news/celebrating-70-years-cambridge-vet-school-building",
+      "windows": "The Department's 20 October 2025 anniversary account dates the teaching block to 1955. The Architects’ Journal (27 October 1955, https://www.usmodernist.org/AJUK/AJUK-1955-10-27.pdf#page=82) shows the projecting staircase and long pitched range. See also the brickwork, white casements and lawn at https://www.bio.cam.ac.uk/departments/veterinary-medicine and https://www.vet.cam.ac.uk/about."
+    },
+    {
+      "name": "Department Reception",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/department-of-veterinary-medicine-main-teaching-block",
+      "windows": "Signed main entrance on the front with steps. The east projection meets the heads of w164365665 and w164365671 beside the curved drive. Keep the five entrances distinct and the game viewpoint on the footway across the lawn. The department's directions describe controlled vehicle access (https://www.vet.cam.ac.uk/about/directions)."
+    }
+  ],
+  "issues": [
+    "No regional height fit for w28103209. Three visible banks of windows are modelled on the front. The access guide records four internal levels. The extent of the upper floor, roof pitches, bay counts, mullions, canopy, colours and side and rear door positions are estimates.",
+    "The two mapped stair approaches retain their shared ground levels. Step profiles, ramp gradients and rails remain unresolved. The rounded west return follows the 16 December 2026 map. The hospital reception to the south belongs to adjoining w129857426."
+  ]
+}
