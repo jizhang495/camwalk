@@ -55,9 +55,10 @@ export function kerbside(
   const width = footWidth(f),
     crown = half + width,
     toe = crown + 0.43
+  // On a kerb which stands further out it falls to 18 mm.
   const lift = (r: number) =>
     r < half
-      ? 0.018
+      ? 0.018 + 0.012 * Math.max(0, 1 - (half - r) / 0.15)
       : r <= crown
         ? 0.03 + (0.036 * (r - half)) / width
         : r < toe
@@ -100,17 +101,20 @@ export function kerbside(
     const heightAt = (r: number, e: number, low: number) => mix(low, lift(r) || -0.008, up[e])
     /** A surface between two offsets. `low` is its height across a junction. A ramp starts at the kerb. */
     const surface = (from: Vec2, to: Vec2, finish: string, low: number, ramp = false) => {
-      const breaks = [0, 1]
-      if (ramp) breaks.push(Math.min(0.9, 0.45 / (to[0] - from[0])))
+      const wide = [to[0] - from[0], to[1] - from[1]]
+      /** Lines along the surface, as offsets at both ends. Neighbours bend at the same offsets, so they meet. */
+      const lines: Vec2[] = [from, to]
+      const within = (r: number) =>
+        wide.map((w, e) => Math.max(from[e] + 0.01 * w, Math.min(to[e] - 0.01 * w, r))) as Vec2
+      if (ramp) lines.push(wide.map((w, e) => from[e] + Math.min(0.9 * w, 0.45)) as Vec2)
       for (const r of [half, crown, toe])
-        if (r > Math.min(...from) + 0.02 && r < Math.max(...to) - 0.02)
-          breaks.push(Math.max(0.01, Math.min(0.99, (r - from[0]) / (to[0] - from[0]))))
-      const stops = [...new Set(breaks)].sort((p, q) => p - q)
-      stops.slice(1).forEach((q, j) => {
-        const p = stops[j],
-          at = (v: number): Vec2 => [mix(from[0], to[0], v), mix(from[1], to[1], v)]
-        const height = (v: number) => at(v).map((r, e) => (ramp && !v ? -0.001 : heightAt(r, e, low))) as Vec2
-        const [l, r] = [at(p), at(q)].map((v) => v.map((w) => side * w) as Vec2)
+        if (r > Math.min(...from) + 0.02 && r < Math.max(...to) - 0.02) lines.push(within(r))
+      lines.sort((p, q) => p[0] + p[1] - q[0] - q[1])
+      const height = (line: Vec2) =>
+        line.map((r, e) => (ramp && line === from ? -0.001 : heightAt(r, e, low))) as Vec2
+      lines.slice(1).forEach((q, j) => {
+        const p = lines[j]
+        const [l, r] = [p, q].map((v) => v.map((w) => side * w) as Vec2)
         strip(k, section, l, r, finish, [height(p), height(q)], t, u)
       })
     }

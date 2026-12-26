@@ -15,18 +15,18 @@ const yellow = 'marking:#cbb057',
   buff = 'tactile:#cdbf9f'
 
 /**
- * The kerb line for `kerbside`. The back of the pavement goes in short steps, each as far as its wider
- * end, because a slanting back edge opens cracks where two pieces meet. The fronts hide the steps.
+ * The kerb line for `kerbside`, in short pieces where the kerb or the back of the pavement moves. A
+ * slanting back edge reaches up to 80 mm further than it is measured, below the fronts.
  */
 export const kerbOf = (edge: Edge, open: Vec2[], drives: Vec2[]): Kerbside => ({
   line: edge.slice(1).flatMap(([s, kerb, back], i) => {
     const [s0, kerb0, back0] = edge[i],
       n = Math.max(1, Math.ceil(Math.max(Math.abs(back - back0), Math.abs(kerb - kerb0)) / 0.08))
     return Array.from({ length: n }, (_, j) => {
-      const outer = Math.max(...[j, j + 1].map((v) => back0 + ((back - back0) * v) / n))
       // A hair apart, so that each end keeps its own width.
       const end = (v: number, inset: number): [number, number, number, number] => {
-        const at = kerb0 + ((kerb - kerb0) * v) / n
+        const at = kerb0 + ((kerb - kerb0) * v) / n,
+          outer = back0 + ((back - back0) * v + Math.abs(back - back0)) / n
         return [s0 + ((s - s0) * v) / n + inset, at, at, outer]
       }
       return [end(j, i + j ? 1e-5 : 0), end(j + 1, 0)]
