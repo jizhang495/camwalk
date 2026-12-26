@@ -40,7 +40,7 @@ const { l, r, clear, deep } = way
 const model: BuildingDetail = {
   id: tavernId,
   name: '25–26 Bridge Street',
-  view: [-22.2, -595.4, -14.2, -604.8, 3.6],
+  view: [-21.7, -596, -14.2, -604.8, 3.6],
   wall: render,
   roof: tileOld,
   eaves,
