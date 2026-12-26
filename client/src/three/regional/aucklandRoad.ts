@@ -103,6 +103,8 @@ export function bethShalom(k: Kit) {
       for (const y of [0.06, 2.2, high - 0.05]) k.box(1.25, y, 0.028, 2.5, 0.08, 0.076, '#c9cccb')
       k.box(1.36, 1.1, 0.08, 0.04, 0.6, 0.05, steel)
       for (let i = 0; i < 3; i++) k.box(2.5 + ((i + 0.5) * (w - 2.5)) / 3, high / 2 - 0.1, -0.02, (w - 2.5) / 3 - 0.02, high + 0.2, 0.05, grey) // prettier-ignore
+      // Dark backing, so that the joints between the panels stay closed.
+      k.box((w + 2.44) / 2, high / 2 - 0.1, -0.06, w - 2.46, high + 0.2, 0.02, '#3b3f41')
       k.cyl(3, 1.55, 0.02, 0.17, 0.17, 0.03, '#e7e8e4', 20, Math.PI / 2)
     })
     on(k, [to, deep], [to, 0], (w) => panel(k, 0, w, -0.5, high, 0, stock))
