@@ -202,7 +202,7 @@ export function oriel(k: Kit, x: number, pipe = true) {
     out = 0.65,
     low = 2.95,
     top = 8.02
-  k.box(x, (low + top) / 2, out / 2 - 0.02, w - 0.06, top - low, out - 0.04, board)
+  k.box(x, (low + top) / 2, out / 2 - 0.03, w - 0.06, top - low, out, board)
   const levels: [number, number][] = [
     [3.2, 4.68],
     [5.95, 7.4],

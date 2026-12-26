@@ -629,7 +629,7 @@ function eastEnd(k: Kit, street: Range, p: Vec2[], foot: Foot) {
             ? [slot(w / 2, 0.9, 0.5, 1.1, 0.14)]
             : []
       )
-      strip(k, [-0.02, y0, 0.05], [w + 0.02, y1, 0.05], 0.12, 0.1, black)
+      strip(k, [-0.02, y0, 0.065], [w + 0.02, y1, 0.065], 0.12, 0.1, black)
     })
   }
 }
@@ -709,11 +709,10 @@ function roundCorner(k: Kit, plan: Court) {
     head = 7.42
   const inner = 4.35
   // Brick returns at both ends of the fronts, and the wall at the back of the open corner.
-  const tall: Vec2[] = [
-    [0, 8.03],
-    [1.1, 8.62],
-    [inner, 8.62],
-  ]
+  // They end under the slates of the cone.
+  const tall = [0, 1.1, 2.4, inner].map(
+    (d): Vec2 => [d, eaves + rise * (reach - Math.hypot(corner, reach - d)) - 0.03]
+  )
   const returns = (a: Vec2, b: Vec2, outerLeft: boolean, gaps: Gap[]) =>
     along(k, a, b, (w) => {
       const x = (d: number) => (outerLeft ? d : w - d)
