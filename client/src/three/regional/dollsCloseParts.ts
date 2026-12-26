@@ -32,8 +32,8 @@ export function sash(k: Kit, { x, w, sill: low, head, depth }: Opening, seed = 0
     const upper = s > 0,
       face = z + (upper ? 0.036 : 0.014),
       mid = y + (s * (h / 2 - 0.05)) / 2
-    k.box(x + s * (w / 2 - 0.035), y, z + 0.045, 0.07, h, 0.09, chalk)
-    k.box(x, y + s * (h / 2 - 0.035), z + 0.04, w - 0.1, 0.07, 0.08, chalk)
+    k.box(x + s * (w / 2 - 0.039), y, z + 0.041, 0.07, h, 0.09, chalk)
+    k.box(x, y + s * (h / 2 - 0.039), z + 0.036, w - 0.1, 0.07, 0.08, chalk)
     panel(k, x, mid, face, w - 0.12, h / 2 - 0.05, glass, upper ? 0.92 : 1, upper ? 0.6 : 0.92)
     for (let i = 1; i < columns; i++)
       panel(k, x + (i / columns - 0.5) * (w - 0.14), mid, face + 0.012, 0.024, h / 2 - 0.06, chalk)
@@ -61,8 +61,8 @@ export function lowLight(k: Kit, o: Opening, bars = 3) {
     z = 0.02 - depth
   panel(k, x, y, z, w, h, 'glass:#2b3237', 0.9, 0.6)
   for (const s of both) {
-    k.box(x + s * (w / 2 - 0.035), y, z + 0.03, 0.07, h, 0.07, chalk)
-    k.box(x, y + s * (h / 2 - 0.035), z + 0.03, w, 0.07, 0.07, chalk)
+    k.box(x + s * (w / 2 - 0.039), y, z + 0.03, 0.07, h - 0.012, 0.07, chalk)
+    k.box(x, y + s * (h / 2 - 0.039), z + 0.028, w - 0.02, 0.07, 0.07, chalk)
   }
   for (let i = 1; i < bars; i++) panel(k, x + (i / bars - 0.5) * w, y, z + 0.03, 0.03, h - 0.1, chalk)
   if (h > 0.45) panel(k, x, y, z + 0.031, w - 0.1, 0.026, chalk)
@@ -173,7 +173,15 @@ export function steps(k: Kit, x: number, top: number, ground: number, wide = 1.1
   for (let i = 0; i < n; i++) {
     const y = top - i * rise,
       deep = 0.24 + i * 0.24
-    k.box(x + (i ? 0.02 : 0), y - rise / 2 - 0.03, deep / 2, wide + i * 0.16, rise + 0.06, deep, step)
+    k.box(
+      x + (i ? 0.02 : 0),
+      y - rise / 2 - 0.03,
+      deep / 2 - 0.015,
+      wide + i * 0.16,
+      rise + 0.06,
+      deep + 0.03,
+      step
+    )
   }
 }
 
@@ -195,7 +203,7 @@ export function wallLantern(k: Kit, x: number, y: number) {
 export function eavesLine(k: Kit, l: number, r: number, y: number, board = '#2c2b29', out = 0.12) {
   const x = (l + r) / 2,
     w = r - l
-  k.box(x, y - 0.07, out / 2, w, 0.09, out, board)
+  k.box(x, y - 0.07, out / 2 - 0.01, w, 0.09, out + 0.02, board)
   k.box(x, y - 0.03, out + 0.06, w, 0.1, 0.11, dark)
 }
 export { paint }

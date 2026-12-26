@@ -1,9 +1,11 @@
 import type { Feature } from '../../geo'
 import { opening, type Opening, type Point } from '../blocks/botolphMasonry'
-import { foundationLevel } from '../foundations'
+import { foundationLevel, wallFooting } from '../foundations'
 import type { Kit } from '../kit'
+import { yawOf } from '../streetPlan'
+import { walkHeight } from '../walkHeight'
 import { chimney, flagged, ridgeTiles, roof } from './earlStreetParts'
-import { gateAt, gateHigh, gates } from './dollsClosePlan'
+import { gateAt, gateHigh, gates, shortRow } from './dollsClosePlan'
 import {
   dark,
   doorcase,
@@ -60,6 +62,24 @@ function handrail(k: Kit, x: number, ground: number, top: number) {
   }
 }
 
+/** Set out a house between its party walls on the common line of the row. */
+function inRow(k: Kit, site: Feature, draw: (w: number, base: number, grade: Grade) => void) {
+  const { from, to, parties } = shortRow,
+    [l, r] = parties[site.id],
+    yaw = yawOf(from, to),
+    [c, s] = [Math.cos(yaw), Math.sin(yaw)],
+    [x0, z0] = [from[0] + l * c, from[1] - l * s],
+    p = site.points,
+    level = foundationLevel(site),
+    street = k.scope === 'district'
+  const base = street
+    ? Math.min(...p.map((q, i) => wallFooting(q, p[(i + 1) % p.length], level, -0.16)))
+    : -0.02
+  k.at(x0, 0, z0, yaw, () =>
+    draw(r - l, base, (x, z) => (street ? walkHeight(x0 + x * c + z * s, z0 - x * s + z * c) - level : 0))
+  )
+}
+
 export function shortStreetHouse(k: Kit, site: Feature) {
   const p = site.points
   flagged(k, p[3], p[0], ['w3986766'], [0, site.id === 'w303098380' ? 1.3 : 0])
@@ -67,7 +87,7 @@ export function shortStreetHouse(k: Kit, site: Feature) {
   const down = lift(site),
     top = T - down,
     ridge = R - down
-  onFront(k, site, 3, (w, base, grade) => {
+  inRow(k, site, (w, base, grade) => {
     const deep = 9.2,
       back = 4.6
     const upper = (x: number) => opening(x, 0.88, 3.8 - down, 5.24 - down, 0.12),

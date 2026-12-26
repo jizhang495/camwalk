@@ -1,6 +1,6 @@
 import { rigid } from '../../kit'
 import { laneGates, laneWalls } from '../dollsClosePlan'
-import { beds, besideWalk, yard } from '../dollsCloseYard'
+import { beds, besideWalk, spiky, yard } from '../dollsCloseYard'
 import { gardenWall } from '../placeParts'
 import type { Place } from '../placePainters'
 import { paintYard } from '../yardParts'
@@ -23,17 +23,21 @@ const place: Place = {
             k.box(0, 0.03, s * 0.43, b - a, 0.12, 0.08, 'stone:#b9b4a8')
             k.box((s * (b - a)) / 2, 0.03, 0, 0.08, 0.12, 0.94, 'stone:#b9b4a8')
           }
-          for (let i = 0; i < 26; i++) {
-            const t = i * 2.4,
-              lean = 0.16 + (i % 5) * 0.11,
-              high = 0.72 + (i % 4) * 0.1,
-              u = Math.cos(t) * lean,
-              v = Math.sin(t) * lean * 0.6
-            k.rod(u * 0.2 + 1.2, 0.04, v * 0.2, u + 1.2, high, v, 0.02, i % 3 ? '#5f7a52' : '#74895a', 3)
-          }
         })
       )
     }
+    rigid(k, k.ground(...spiky), () =>
+      k.at(spiky[0], 0, spiky[1], 0.0743, () => {
+        for (let i = 0; i < 26; i++) {
+          const t = i * 2.4,
+            lean = 0.16 + (i % 5) * 0.11,
+            high = 0.72 + (i % 4) * 0.1,
+            u = Math.cos(t) * lean,
+            v = Math.sin(t) * lean * 0.6
+          k.rod(u * 0.2, 0.04, v * 0.2, u, high, v, 0.02, i % 3 ? '#5f7a52' : '#74895a', 3)
+        }
+      })
+    )
     yield
     for (const { at, yaw, w, high, tint } of laneGates)
       rigid(k, k.ground(...at), () =>

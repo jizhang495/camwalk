@@ -45,7 +45,29 @@ const hostelRing: Vec2[] = [
   [777, -370.6],
 ]
 /** The ground floor stands open between the hostel and No 5. */
+/** The four houses of Short Street stand on one line. The map gives each corner to 0.1 m only,
+ * so walls set out from each outline would gape at the back. */
+export const shortRow = {
+  from: [670.2, -370.6] as Vec2,
+  to: [672.7, -355] as Vec2,
+  parties: {
+    w303098377: [0, 3.946],
+    w303098378: [3.946, 7.891],
+    w303098379: [7.891, 11.754],
+    w303098380: [11.754, 15.799],
+  } as Record<string, Vec2>,
+}
 export const dollsCloseRings: [string, Vec2[]][] = [
+  // 1B Willow Walk ends 1.35 m short of its outline, where the gate to No 2 stands.
+  [
+    'w172306876',
+    [
+      [688.3, -357.3],
+      [691.26, -357.58],
+      [690.32, -367.63],
+      [687.5, -367.4],
+    ],
+  ],
   ['w137027729', hostelRing],
   [
     'w137027737',

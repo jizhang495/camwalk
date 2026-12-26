@@ -72,6 +72,8 @@ export const besideWalk = (x: number, out: number): Vec2 => [
   x + 0.074 * out,
   -351.5 - ((x - 667.9) * 10.1) / 135.7 + 0.997 * out,
 ]
+/** The sword-leaved plant in the first bed. */
+export const spiky = besideWalk(679.7, -2.46)
 const soil = 'grass:#7d7450'
 for (const [a, b] of beds)
   paving.push({
@@ -84,7 +86,6 @@ const shrubs: NonNullable<Yard['shrubs']> = (
     [676.2, 0.5, '#6f8a45'],
     [677.3, 0.62, '#5d7f45'],
     [678.6, 0.8, '#5b7a52'],
-    [680, 0.55, '#8c9a55'],
     [681, 0.5, '#4f7038'],
     [685.4, 0.7, '#4f7038'],
     [686.6, 0.55, '#6f8a45'],
