@@ -290,7 +290,7 @@ export function shellyLong(k: Kit, b: Feature) {
 /** Gravel of Albion Yard and the flags before 26 to 29 Shelly Row. */
 export function yardGround(k: Kit) {
   if (k.scope === 'building') return
-  pave(k, [[-386.8, -870.6], [-389.2, -876.3], [-394.8, -882.1], [-389.5, -887.2], [-383, -893.3], [-395.5, -919.4], [-400.3, -914.8], [-396.8, -911.6], [-399.6, -906.1], [-403.7, -901.7], [-408.1, -897.1], [-411, -893.4], [-406.3, -888.3], [-403.6, -884.6], [-391.4, -872]], -0.06, 'aggregate:#b7a07a') // prettier-ignore
+  pave(k, [[-386.8, -870.6], [-389.2, -876.3], [-394.8, -882.1], [-389.5, -887.2], [-383, -893.3], [-395.5, -919.4], [-400.3, -914.8], [-398.6, -913.2], [-402, -908.4], [-403.7, -901.7], [-408.1, -897.1], [-411, -893.4], [-406.3, -888.3], [-403.6, -884.6], [-391.4, -872]], -0.06, 'aggregate:#b7a07a') // prettier-ignore
   kerbside(k, long.front, ['w1587152501'])
 }
 
@@ -336,7 +336,7 @@ export function yardFour(k: Kit, b: Feature) {
         upper(2.55, 0.65, e - 1.35, e - 0.32, 1),
         upper(3.7, 0.65, e - 1.35, e - 0.32, 1),
         upper(5.2, 0.7, e - 1.35, e - 0.32, 1),
-        { ...french(3.65, 1.1, y + 4.75, 2), low: y + 2.75 },
+        { ...french(3.42, 1.05, y + 4.75, 2), low: y + 2.75 },
         upper(2.3, 0.6, y + 3.55, y + 4.7, 1),
         porch(2.35, 0.9, y + 2.2, '#4c3a30'),
         porch(3.55, 0.9, y + 2.2, '#4c3a30'),
@@ -348,10 +348,10 @@ export function yardFour(k: Kit, b: Feature) {
       for (const x of [0.12, w - 0.12]) downpipe(k, x, y - 0.2, e - 0.3)
       for (const x of [1.0, w - 0.95]) glassBox(k, x, y + 3.35, y + 4.55)
       // Balcony between them.
-      k.box(3.65, y + 2.7, 0.3, 1.6, 0.12, 0.62, plum)
-      for (const h of [0.14, 1.0]) k.box(3.65, y + 2.74 + h, 0.6, 1.6, 0.05, 0.05, plum)
-      for (let i = 0; i <= 13; i++) k.box(2.87 + i * 0.12, y + 3.3, 0.6, 0.022, 0.9, 0.022, plum)
-      for (const x of [2.87, 4.43]) k.box(x, y + 3.74, 0.3, 0.05, 0.05, 0.6, plum)
+      k.box(3.42, y + 2.7, 0.3, 1.3, 0.12, 0.62, plum)
+      for (const h of [0.14, 1.0]) k.box(3.42, y + 2.74 + h, 0.6, 1.3, 0.05, 0.05, plum)
+      for (let i = 0; i <= 10; i++) k.box(2.79 + i * 0.126, y + 3.3, 0.6, 0.022, 0.9, 0.022, plum)
+      for (const x of [2.79, 4.05]) k.box(x, y + 3.74, 0.3, 0.05, 0.05, 0.6, plum)
     }) // prettier-ignore
     const n = -c[1]
     gable(k, s, [w, 0], c, right, true, [upper(n * 0.4, 0.4, y + 5.6, y + 6.8, 1)])

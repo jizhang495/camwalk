@@ -5,7 +5,7 @@ import type { BuildingDetail } from './types'
 export default {
   id: 'w147549439',
   name: "18 to 24 St Peter's Street",
-  view: [-352.8, -887.1, -360.0, -875.9, 3.6],
+  view: [-351.1, -884.6, -362.4, -878.0, 3.6],
   mass: (k, b) => {
     if (b.points.length !== 7) return false
     zincHouse(k, b)
