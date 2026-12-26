@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Darwin Portico, Master's Garden",
+      "source": "https://www.christs.cam.ac.uk/sites/default/files/2024-02/20240202_090946.jpg",
+      "windows": "Christ's College photograph of 2 February 2024. Three round arches on white brick piers with red imposts and projecting keys, flanked by two square doors and circular eyes in gauged red brick. The bronze and interpretation boards can be seen through the open front."
+    },
+    {
+      "name": "Inside the loggia",
+      "source": "https://www.christs.cam.ac.uk/sites/default/files/IMG_20220914_113419.jpg",
+      "windows": "14 September 2022, looking along the arcade. The unpainted inner brickwork, light ceiling, paving, stone pedestal and bronze bust are visible in profile."
+    },
+    {
+      "name": "Roof and garden elevation",
+      "source": "https://www.usmodernist.org/AJUK/AJUK-1927-03-09.pdf#page=9",
+      "windows": "The Architects' Journal of 9 March 1927, printed page 347, shows Harold Tomlinson's loggia facing the garden water channel. The full elevation shows wide end piers and a low hipped roof with rolled tiles."
+    },
+    {
+      "name": "Position behind P staircase",
+      "source": "https://www.christs.cam.ac.uk/sites/default/files/inline-files/A-2025-College-map_4.pdf",
+      "windows": "The 2025 college plan identifies the Summer House footprint at the west end of the channel as the Darwin Portico. The smaller pavilion near Y staircase is w147487983."
+    }
+  ],
+  "issues": [
+    "Heights and arch widths are estimated from the photographed openings. The rear wall against Hobson Street, rainwater fittings, tile colour, bust and exhibition displays are approximations.",
+    "The five openings are visible but the mapped building footprint remains solid. Shallow exhibit cords indicate the limit of the walk. These are a game convention."
+  ],
+  "lastVerified": "2026-12-26"
+}

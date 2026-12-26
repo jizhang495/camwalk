@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Second Court, east range",
+      "source": "https://www.christs.cam.ac.uk/sites/default/files/inline-images/Second%20Court%209.JPG",
+      "windows": "8 September 2014. Three storeys of hooded lights, a triple at the north end, four oak entrances with lamps, singles beside the corner. The C, D and E stair positions follow the college plan and the mapped vertices. The other photographs on https://www.christs.cam.ac.uk/grounds/second-court show the pointed heads and the change in bay spacing."
+    },
+    {
+      "name": "Return to Hall",
+      "source": "https://www.christs.cam.ac.uk/sites/default/files/inline-images/Christ%27s%20Second%20Court%203.jpg",
+      "windows": "Two pairs per floor on the taller corner. The adjoining part has two triples on each of two floors, three white dormers and a short stack above slate."
+    },
+    {
+      "name": "Christ's Lane",
+      "source": "https://www.greatercambridgeplanning.org/media/5hzcxylz/drummer-street-and-christ-s-lane.pdf#page=2",
+      "windows": "City appraisal 2016, page 2, looking towards St Andrew's Street. Stock brick, staggered sashes and barred lower lights alternate with pale blocked openings. The college view towards the park shows the last bays at https://www.christs.cam.ac.uk/sites/default/files/Christ%27s%20Lane-2.png."
+    },
+    {
+      "name": "Upper Hall and service end",
+      "source": "https://democracy.cambridge.gov.uk/documents/b19123/Planning%20Drawing%20Pack%2029%20Oct%202025%2029th-Oct-2025%2010.00%20Planning.pdf?T=9#page=14",
+      "windows": "29 October 2025 planning pack, pages 4–6 and 14. The drawing of the adjoining library shows the taller bank of windows, a service opening and the lower wall to the west. Only the existing college wing is represented."
+    }
+  ],
+  "issues": [
+    "The longitudinal ridge follows the main 2019 height profile. The isolated 14.7 m peak behind F is not clear on the aerial in the planning pack or the court photographs. The return ridge is estimated from the adjacent Hall.",
+    "The lane sash spacing, hatches, grilles, rear service return and blank end behind trees are partly inferred. The window and entrance positions on the long court elevation use the 2014 view and the mapped door at the south end.",
+    "The Hall junction and the First Court range are separate footprints. No new routes have been added."
+  ],
+  "lastVerified": "2026-12-26"
+}

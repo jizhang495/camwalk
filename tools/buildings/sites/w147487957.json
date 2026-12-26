@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Senior Combination Room, Second Court",
+      "source": "https://www.accessable.co.uk/christ-s-college/access-guides/formal-hall-and-senior-combination-room",
+      "windows": "25 August 2021 exterior photographs in Outside Access. A single oak door with boarded side panels and a triangular head stands under the thin canopy beside the projecting stone wall. The guide gives a 76 cm clear opening. Photographs in Eating and Drinking show two smaller windows opposite tall glazed doors flanking a fireplace."
+    },
+    {
+      "name": "Hall junction and service range",
+      "source": "https://www.christs.cam.ac.uk/sites/default/files/inline-images/Christ%27s%20Second%20Court%203.jpg",
+      "windows": "The pale wall, timber service screens, brown brick and flat roof sit below the great window of the Hall. Service door centres follow the college map data, nodes 1607012502 and 1607012503."
+    },
+    {
+      "name": "Master's Garden side",
+      "source": "https://www.christs.cam.ac.uk/sites/default/files/inline-files/A-2025-College-map_4.pdf",
+      "windows": "The 2025 map identifies the private SCR west of the path across Second Court and shows a low flat return with two rooflights."
+    }
+  ],
+  "issues": [
+    "The 3.28 m parapet, canopy depth and main door position are scaled from the entrance photographs. The chimney, rooflights, arrangement of the garden openings seen inside, and unphotographed flanks are estimates.",
+    "The two mapped service doors are distinct from the entrance in the recess. Canopy posts are kept close to the wall and the steps are omitted to match the walk."
+  ],
+  "lastVerified": "2026-12-26"
+}

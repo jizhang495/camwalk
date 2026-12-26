@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Master's Lodge, garden gables",
+      "source": "https://www.christs.cam.ac.uk/sites/default/files/2025-02/2008%20Magazine.pdf#page=66",
+      "windows": "The Refurbishment of the Master's Lodge, Christ's College Magazine 2008, printed page 65. The garden photograph after the 2007 work shows the light end gable with offset windows, a smaller brick gable with French doors below one window, and two small dormers before the Chapel."
+    },
+    {
+      "name": "Master's Lodge, garden wing",
+      "source": "https://democracy.cambridge.gov.uk/documents/b19123/Planning%20Drawing%20Pack%2029%20Oct%202025%2029th-Oct-2025%2010.00%20Planning.pdf?T=9#page=4",
+      "windows": "The aerial on page 4 and phase diagram on page 5 of the 29 October 2025 planning pack distinguish the 1936 L-shaped wing from the narrow older link between the Chapel and the court lodge."
+    },
+    {
+      "name": "Master's Garden",
+      "source": "https://www.christs.cam.ac.uk/sites/default/files/inline-files/A-2025-College-map_4.pdf",
+      "windows": "The college's 2025 map shows two windows along the long garden front, one on the projecting end, two on the south return and two on the link. Its roof drawing and the December 2019 height survey show a long pitch and a shorter cross ridge."
+    },
+    {
+      "name": "Chapel car park and return",
+      "source": "https://www.accessable.co.uk/christ-s-college/access-guides/formal-hall-and-senior-combination-room",
+      "windows": "The Chapel Car Park photographs of 15 August 2024 show the screening hedge and adjacent brick and stone of the Chapel. The Second Court view at https://www.christs.cam.ac.uk/sites/default/files/inline-images/Christ%27s%20Second%20Court%203.jpg shows parapet and sash details at the junction beyond the original Lodge."
+    }
+  ],
+  "issues": [
+    "The 2008 photograph is oblique. Gable widths, the position of the French doors along the west wall, mullions, chimney heights and finishes are estimates. The partly screened car park end and the older link rely on the illustrative college map and views across Second Court.",
+    "The name on the footprint covers the garden wing. The court entrance and original oriel are on the adjoining w147487954."
+  ],
+  "lastVerified": "2026-12-26"
+}
