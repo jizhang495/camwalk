@@ -97,6 +97,7 @@ export default {
             garden: 'open',
             paint: green,
             plot: 3.4,
+            crossing: 4.16,
           },
         ],
         ['w486142362', 'R', { eaves: 5.1, ridge: 8.05, depth: 7.88, paint: red }],
@@ -337,6 +338,7 @@ export default {
           'w486142411',
           'C',
           {
+            crossing: 2,
             eaves: 4.95,
             ridge: 7.7,
             depth: 5.25,
@@ -368,6 +370,7 @@ export default {
           'w486142332',
           'C',
           {
+            crossing: 2,
             eaves: 5.12,
             ridge: 8.14,
             wall: deep,

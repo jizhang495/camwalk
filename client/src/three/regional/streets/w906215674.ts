@@ -64,8 +64,11 @@ export default {
       flatBacks: true,
       walls: { rear: back },
       garden: 'paved',
+      // A 35 cm skirt takes the paving just under the 1.64 m walk.
+      // The last apron follows its turn along the path to Ash.
+      footway: 1.1,
       homes: [
-        ['w640386489', 'R', { walls: { rear: back, left: flank } }],
+        ['w640386489', 'R', { road: 'w938363223', walls: { rear: back, left: flank } }],
         ['w906215694', 'R'],
         ['w906215693', 'R', { wall: 'brick:#867564' }],
         ['w906215692', 'R'],

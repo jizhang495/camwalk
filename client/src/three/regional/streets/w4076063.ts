@@ -14,6 +14,8 @@ import type { StreetStudy } from '../streetStudies'
 // doors, garden materials, additions and the rear windows are estimates.
 // places/margaretRoad paints the verges and drive crossings. The western
 // footway narrows by the service road and widens at the shared-use path.
+// The last paving strips follow the narrowing verge and the actual ends
+// of the footways. At the last western house they reach the shared path.
 const west = 6.65
 const east = 5.45
 const red = 'brick:#92583f'
@@ -54,7 +56,11 @@ export default {
         [0.41, 1.25, 2],
       ],
       homes: [
-        ['w918489019', 'R', { door: 1.45, paint: '#624839', garden: 'hedge', drive: 'side', paving: 'block' }],
+        [
+          'w918489019',
+          'R',
+          { crossing: 6.5, door: 1.45, paint: '#624839', garden: 'hedge', drive: 'side', paving: 'block' },
+        ],
       ],
     },
     // Three pairs. Work south from St Margaret's Road with doors at
@@ -83,7 +89,11 @@ export default {
       ridge: 8.1,
       depth: 8.7,
       homes: [
-        ['w172912757', 'R', { door: 1.65, paint: green, garden: 'open', rear: [2.55, 3.6, 'lean'] }],
+        [
+          'w172912757',
+          'R',
+          { crossing: 6.05, door: 1.65, paint: green, garden: 'open', rear: [2.55, 3.6, 'lean'] },
+        ],
         [
           'w172912832',
           'L',
@@ -214,7 +224,13 @@ export default {
       porch: 'canopy',
       side: { eaves: 2.55, ridge: 3.75, roof: 'gable', garage: true, paint: '#c6c4b4' },
       rear: 2.7,
-      homes: [['w172912798', 'R', { garden: 'open', drive: 'full', paint: '#654635', paving: 'block' }]],
+      homes: [
+        [
+          'w172912798',
+          'R',
+          { crossing: 4.65, garden: 'open', drive: 'full', paint: '#654635', paving: 'block' },
+        ],
+      ],
     },
     // West of the path. A two-storey wing followed by two much lower houses.
     {
@@ -232,7 +248,11 @@ export default {
       upperWindows: [[0.18, 1.4, 2]],
       porch: 'hood',
       homes: [
-        ['w172912835', 'L', { door: 1.6, garden: 'beds', drive: 'none', paving: 'gravel', paint: green }],
+        [
+          'w172912835',
+          'L',
+          { crossing: 4.65, door: 1.6, garden: 'beds', drive: 'none', paving: 'gravel', paint: green },
+        ],
       ],
     },
     {
@@ -248,7 +268,11 @@ export default {
       lower: [[0.69, 1.4, 2]],
       front: { eaves: 3, ridge: 4.35, roof: 'hip', walls: { front: { lower: [[0.5, 3.1, 4]] } } },
       homes: [
-        ['w172912813', 'R', { door: 8.45, garden: 'hedge', drive: 'side', paving: 'concrete', paint: white }],
+        [
+          'w172912813',
+          'R',
+          { crossing: 4.65, door: 8.45, garden: 'hedge', drive: 'side', paving: 'concrete', paint: white },
+        ],
       ],
     },
     {
@@ -265,7 +289,13 @@ export default {
       lower: [],
       front: [2.95, 4.35, 'hip'],
       rear: [2.65, 3.55, 'gable'],
-      homes: [['w172912759', 'C', { door: 8.5, plot: 11.9, garden: 'open', drive: 'none', paint: '#45575b' }]],
+      homes: [
+        [
+          'w172912759',
+          'C',
+          { crossing: 4.35, door: 8.5, plot: 11.9, garden: 'open', drive: 'none', paint: '#45575b' },
+        ],
+      ],
     },
 
     // Eastern side, returning to the shared-use path. The first projection
@@ -281,7 +311,11 @@ export default {
       cover: 'concrete:#594d43',
       rear: [2.45, 3.15, 'lean'],
       homes: [
-        ['w172912818', 'L', { door: 2.2, garden: 'beds', drive: 'front', paint: '#603e32', paving: 'gravel' }],
+        [
+          'w172912818',
+          'L',
+          { crossing: 5.1, door: 2.2, garden: 'beds', drive: 'front', paint: '#603e32', paving: 'gravel' },
+        ],
       ],
     },
     {
@@ -304,7 +338,11 @@ export default {
       ],
       porch: 'hood',
       homes: [
-        ['w172912794', 'R', { door: 1.65, garden: 'open', drive: 'side', paving: 'block', paint: '#4c372b' }],
+        [
+          'w172912794',
+          'R',
+          { crossing: 5.25, door: 1.65, garden: 'open', drive: 'side', paving: 'block', paint: '#4c372b' },
+        ],
       ],
     },
     {
@@ -426,7 +464,15 @@ export default {
         [
           'w172912821',
           'L',
-          { door: 1.85, plot: 7, garden: 'open', drive: 'none', paving: 'block', paint: '#604132' },
+          {
+            crossing: 4.95,
+            door: 1.85,
+            plot: 7,
+            garden: 'open',
+            drive: 'none',
+            paving: 'block',
+            paint: '#604132',
+          },
         ],
       ],
     },
@@ -459,7 +505,15 @@ export default {
         [
           'w172912777',
           'C',
-          { door: 7.65, plot: 6.1, drive: 'none', garden: 'open', paving: 'gravel', paint: '#3f5749' },
+          {
+            crossing: 2.48,
+            door: 7.65,
+            plot: 6.1,
+            drive: 'none',
+            garden: 'open',
+            paving: 'gravel',
+            paint: '#3f5749',
+          },
         ],
       ],
     },

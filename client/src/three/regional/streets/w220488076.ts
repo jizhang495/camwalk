@@ -72,8 +72,9 @@ const attic = {
 
 export default {
   homes: [
-    // A six-house row stands well back from the block-paved spur. Paths and
-    // parking run across the shared court rather than up to a separate lane.
+    // A six-house row stands well back from the block-paved spur. The
+    // plots step away from the footway by 5 to 30 cm towards the end.
+    // The last drive and the corner door meet the paving in wellbrookCourts.
     {
       type: 'infill',
       ...pair,
@@ -94,11 +95,11 @@ export default {
           'R',
           { paint: '#794235', road: 'w1369947965', plot: 1.35, garden: 'paved', drive: 'none' },
         ],
-        ['w1098930184', 'L', { paint: '#344c41' }],
-        ['w1098930185', 'R', { paint: '#374654', garden: 'beds' }],
-        ['w1098930186', 'L', { paint: '#e7e3d9', garden: 'beds' }],
-        ['w1098930187', 'R', { paint: '#385353' }],
-        ['w237854458', 'L', { paint: '#7d352b' }],
+        ['w1098930184', 'L', { paint: '#344c41', crossing: 4.53 }],
+        ['w1098930185', 'R', { paint: '#374654', garden: 'beds', crossing: 4.49 }],
+        ['w1098930186', 'L', { paint: '#e7e3d9', garden: 'beds', crossing: 4.38 }],
+        ['w1098930187', 'R', { paint: '#385353', crossing: 4.38 }],
+        ['w237854458', 'L', { paint: '#7d352b', crossing: 4.34 }],
       ],
     },
     // The footprint at the back of the spur lacks a reliable height.

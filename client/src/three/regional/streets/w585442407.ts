@@ -128,7 +128,10 @@ export default {
       juliet: 'bars',
       walls: { rear: back },
       flatBacks: true,
+      // South of the walk, carry each metre-wide strip across the grass
+      // to the 1.64 m footway. The planting stays at the garden line.
       footway: 2.04,
+      crossing: 1.01,
       garden: 'beds',
       paving: 'flags',
       homes: [

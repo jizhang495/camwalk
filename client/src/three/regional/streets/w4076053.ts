@@ -215,7 +215,7 @@ export default {
       homes: [
         ['w925188070', 'L', { paint: dark }],
         ['w925188073', 'R', { paint: sage, lower: [[0.72, 1.27, 2]], garden: 'open' }],
-        ['w925188068', 'L', { paint: red, walls: { left: { upper: [[0.54, 0.83, 1]] } } }],
+        ['w925188068', 'L', { paint: red, walls: { left: { upper: [[0.54, 0.83, 1]] } }, crossing: 4.18 }],
       ],
     },
     // The taper of the last section leaves no room for cars by the end.
@@ -232,7 +232,7 @@ export default {
       porch: 'lean',
       hood: warm,
       homes: [
-        ['w925188067', 'R', { paint: dark, garden: 'beds' }],
+        ['w925188067', 'R', { paint: dark, garden: 'beds', crossing: 4.59 }],
         ['w925188076', 'L', { paint: sage, door: 1.21, lower: [[0.72, 1.67, 2]] }],
       ],
     },
@@ -254,7 +254,8 @@ export default {
         [
           'w925188075',
           'L',
-          { paint: dark, garden: 'paved', plot: 0.85, walls: { left: { upper: [[0.44, 0.86, 1]] } } },
+          // A path turns across the front to the end of the street in wellbrookEnds.
+          { paint: dark, garden: 'none', walls: { left: { upper: [[0.44, 0.86, 1]] } } },
         ],
       ],
     },

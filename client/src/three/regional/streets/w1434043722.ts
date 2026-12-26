@@ -473,6 +473,7 @@ export default {
           {
             ...centre,
             edge: 4,
+            crossing: 6.05,
             eaves: 6,
             ridge: 7.8,
             depth: 8.86,
@@ -491,6 +492,7 @@ export default {
           {
             ...centre,
             edge: 2,
+            crossing: 4.62,
             eaves: 5.7,
             ridge: 7.4,
             footway: 4.76,
@@ -505,6 +507,7 @@ export default {
           {
             ...centre,
             edge: 4,
+            crossing: 4.62,
             eaves: 5.88,
             ridge: 7.6,
             depth: 8.3,
@@ -520,6 +523,7 @@ export default {
           'L',
           {
             edge: 6,
+            crossing: 4.47,
             eaves: 5.6,
             ridge: 7.52,
             depth: 9.1,
@@ -857,6 +861,7 @@ export default {
           {
             ...centre,
             edge: 0,
+            crossing: 4.43,
             eaves: 5.7,
             ridge: 7.7,
             wall: plum,
@@ -885,6 +890,7 @@ export default {
           'C',
           {
             edge: [2, 6],
+            crossing: 4.02,
             eaves: 3.2,
             ridge: 4.7,
             depth: 5.3,

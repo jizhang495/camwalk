@@ -65,13 +65,17 @@ const avenue: HomeChange = {
   patches: [[0.5, 1.79, 0, 3.1, 'zinc:#665548']],
   garden: 'paved',
   paving: 'flags',
+  // Measure each apron from its own cycleway. The 35 cm skirt tucks
+  // 8 cm under the 2.9 m paving. Allow more at the two bends by Walton.
+  footway: 1.72,
   walls: { rear },
   flatBacks: true,
 }
-const west: HomeChange = { ...avenue, edge: 1 }
+const west: HomeChange = { ...avenue, edge: 1, road: 'w906215676' }
 const east: HomeChange = {
   ...avenue,
   edge: 3,
+  road: 'w501347214',
   wall: 'brick:#8b7966',
   upper: 'brick:#c9b89c',
   dormerWall: 'zinc:#d3c9b4',
@@ -177,10 +181,10 @@ export default {
       ...east,
       depth: 13.29,
       homes: [
-        ['w640386503', 'C', { walls: { rear, left: flank } }],
+        ['w640386503', 'C', { footway: 1.69, walls: { rear, left: flank } }],
         ['w906215697', 'C'],
         ['w906215696', 'C'],
-        ['w906215695', 'C', { walls: { rear, right: flank } }],
+        ['w906215695', 'C', { footway: 1.62, walls: { rear, right: flank } }],
       ],
     },
   ],

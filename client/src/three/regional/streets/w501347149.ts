@@ -159,10 +159,12 @@ export default {
   ],
   homes: [
     // Milne north side, from the Ridgeway to the western arm of Ayrton.
-    // Use the parallel cycleway as the edge of the gardens.
-    { ...narrow, edge: 3, homes: [['w1463172892', 'R']] },
+    // The mapped cycleway ends 28 cm short of these paths. Carry just
+    // the paving another 35 cm, leaving the beds on the garden line.
+    { ...narrow, edge: 3, crossing: 4.33, homes: [['w1463172892', 'R']] },
     {
       ...paired,
+      crossing: 4.33,
       homes: [
         ['w1463172891', 'R', { edge: 7 }],
         ['w1463172890', 'L', { edge: 1 }],
@@ -170,12 +172,13 @@ export default {
         ['w1463172888', 'L', { edge: 1 }],
       ],
     },
-    { ...narrow, edge: 3, homes: [['w1463172887', 'L']] },
+    { ...narrow, edge: 3, crossing: 4.33, homes: [['w1463172887', 'L']] },
 
     // Two terraces either side of the pedestrian route to the green spine.
-    { ...narrow, edge: 3, homes: [['w1463172883', 'R']] },
+    { ...narrow, edge: 3, crossing: 4.33, homes: [['w1463172883', 'R']] },
     {
       ...paired,
+      crossing: 4.33,
       homes: [
         ['w1463172884', 'R', { edge: 7 }],
         ['w1463172885', 'L', { edge: 1 }],
@@ -191,6 +194,7 @@ export default {
       garden: 'hedge',
       road: 'w906215730',
       footway: 2.2,
+      crossing: 1.63,
       homes: [
         ['w1302322141', 'L'],
         ['w1302322142', 'R'],
@@ -198,6 +202,7 @@ export default {
     },
     {
       ...paired,
+      crossing: 4.33,
       homes: [
         ['w1302322133', 'R', { edge: 7 }],
         ['w1302322132', 'L', { edge: 1 }],
@@ -207,13 +212,14 @@ export default {
         ['w1302322136', 'L', { edge: 1 }],
       ],
     },
-    { ...narrow, edge: 3, homes: [['w1302322143', 'L']] },
+    { ...narrow, edge: 3, crossing: 4.33, homes: [['w1302322143', 'L']] },
 
     // At the bend the fronts continue along the path above Milne Gardens.
     {
       ...narrow,
       road: 'w906215730',
       edge: 3,
+      crossing: 1.35,
       homes: [
         ['w1302322149', 'R'],
         ['w1302322148', 'L'],
@@ -224,8 +230,10 @@ export default {
       road: 'w906215730',
       garden: 'hedge',
       footway: 2.2,
+      crossing: 1.63,
       homes: [
-        ['w1302322144', 'R', { edge: 7 }],
+        // The turn of the path leaves a wider verge at the first gate.
+        ['w1302322144', 'R', { edge: 7, crossing: 1 }],
         ['w1302322145', 'L', { edge: 1 }],
         ['w1302322146', 'R', { edge: 7 }],
         ['w1302322147', 'L', { edge: 1 }],
@@ -233,11 +241,14 @@ export default {
     },
 
     // Milne south side. Little more than a threshold between these houses
-    // and the cycleway. Keep the three crossings and the service lane free.
+    // and the cycleway. Take the flags to the track's own edge, 1.45 m
+    // from its axis, with 5 cm underlap from the 35 cm paved skirt.
     {
       ...narrow,
       edge: 1,
       garden: 'paved',
+      road: 'w906215676',
+      footway: 1.75,
       homes: [
         ['w1463230894', 'R'],
         ['w1463230895', 'L'],
@@ -247,6 +258,8 @@ export default {
     {
       ...roofTerrace,
       garden: 'paved',
+      road: 'w906215676',
+      footway: 1.75,
       homes: [
         ['w1463230917', 'R', { edge: 3 }],
         ['w1463230914', 'L', { edge: 5 }],
@@ -262,6 +275,8 @@ export default {
       ...narrow,
       edge: 1,
       garden: 'paved',
+      road: 'w906215676',
+      footway: 1.75,
       homes: [
         ['w1463230890', 'R'],
         ['w1463230893', 'L'],
@@ -275,6 +290,7 @@ export default {
       road: 'w1458822967',
       garden: 'hedge',
       footway: 2.2,
+      crossing: 1.63,
       homes: [
         ['w1463172920', 'L', { edge: 6 }],
         ['w1463172917', 'R', { edge: 4 }],
@@ -286,8 +302,10 @@ export default {
       road: 'w1458822967',
       garden: 'hedge',
       footway: 2.2,
+      crossing: 1.63,
       homes: [
-        ['w1463172911', 'R', { edge: 4 }],
+        // The Ridgeway bends away beside the walk to the rear court.
+        ['w1463172911', 'R', { edge: 4, crossing: 1.08 }],
         ['w1463172908', 'L', { edge: 6 }],
         ['w1463172905', 'R', { edge: 4 }],
         ['w1463172902', 'L', { edge: 6 }],
@@ -295,21 +313,25 @@ export default {
     },
 
     // Ayrton, north perimeter. The ecological buffer lies behind the pairs.
+    // Bridge the 18 cm turf strip outside the hedges. Widen the overlap
+    // on the skew approaches at the bends, keeping the hedge line fixed.
     {
       ...narrow,
       road: 'w1463191566',
       edge: 3,
       garden: 'hedge',
       footway: 4.88,
+      crossing: 4.61,
       homes: [
         ['w1463172901', 'R'],
         ['w1463172900', 'L'],
-        ['w1463172899', 'R'],
+        ['w1463172899', 'R', { crossing: 4.05 }],
       ],
     },
     {
       ...paired,
       road: 'w1463191566',
+      crossing: 4.6,
       homes: [
         ['w1463172881', 'R', { edge: 7 }],
         ['w1463172882', 'L', { edge: 1 }],
@@ -324,7 +346,7 @@ export default {
         ['w1463172877', 'R', { edge: 7 }],
         ['w1463172878', 'L', { edge: 1 }],
         ['w1302322131', 'R', { edge: 7 }],
-        ['w1302322130', 'L', { edge: 1 }],
+        ['w1302322130', 'L', { edge: 1, crossing: 4.52 }],
         ['w1302322129', 'R', { edge: 7 }],
         ['w1302322128', 'L', { edge: 1 }],
         ['w1302322127', 'R', { edge: 7 }],
@@ -340,10 +362,12 @@ export default {
       road: 'w1463191566',
       edge: 1,
       homes: [
-        ['w1463172893', 'R'],
-        ['w1463172894', 'L'],
-        ['w1463172895', 'R'],
-        ['w1463172896', 'L'],
+        // The first threshold sits across the bend. A short open plot
+        // takes its 1 m strip to the far corner of the pavement.
+        ['w1463172893', 'R', { garden: 'open', plot: 2.28 }],
+        ['w1463172894', 'L', { crossing: 4.6 }],
+        ['w1463172895', 'R', { crossing: 4.6 }],
+        ['w1463172896', 'L', { crossing: 4.43 }],
         ['w1463172897', 'R'],
         ['w1463172898', 'L', { garden: 'paved' }],
       ],
@@ -354,6 +378,7 @@ export default {
       edge: 1,
       garden: 'hedge',
       footway: 4.88,
+      crossing: 4.61,
       homes: [
         ['w1302322155', 'R'],
         ['w1302322154', 'L'],
@@ -373,8 +398,9 @@ export default {
       edge: 2,
       garden: 'hedge',
       footway: 4.88,
+      crossing: 4.61,
       homes: [
-        ['w1463172872', 'L'],
+        ['w1463172872', 'L', { crossing: 4.34 }],
         ['w1463172873', 'R'],
         ['w1463172874', 'L'],
         ['w1463172875', 'R'],
@@ -384,6 +410,7 @@ export default {
     {
       ...narrow,
       road: 'w1458822975',
+      crossing: 0.77,
       edge: 0,
       homes: [
         ['w1302322161', 'R'],
@@ -396,6 +423,7 @@ export default {
     {
       ...narrow,
       road: 'w1458822975',
+      crossing: 0.77,
       edge: 2,
       homes: [
         ['w1302322170', 'L'],
@@ -411,32 +439,35 @@ export default {
       edge: 0,
       garden: 'hedge',
       footway: 4.88,
+      crossing: 4.61,
       homes: [
         ['w1302322156', 'R'],
         ['w1302322157', 'L'],
         ['w1302322158', 'R'],
         ['w1302322159', 'L'],
-        ['w1302322160', 'R'],
+        ['w1302322160', 'R', { crossing: 4.34 }],
       ],
     },
 
-    // The eastern return, toward the cut through to Gildenhowe.
+    // The eastern return, toward the cut through to Gildenhowe. The first
+    // three gates meet the short shared walk in places/ayrtonApproach.
+    // Match the third gate separately as its house stands further back.
     {
       ...narrow,
       road: 'w1360908054',
       edge: 2,
       homes: [
-        ['w1302322112', 'R', { plot: 2.1 }],
-        ['w1302322114', 'L', { plot: 2.2 }],
+        ['w1302322112', 'R', { plot: 2.1, crossing: 4.48 }],
+        ['w1302322114', 'L', { plot: 2.2, crossing: 4.55 }],
       ],
     },
     {
       ...paired,
       road: 'w1360908054',
       homes: [
-        ['w1302322113', 'R', { edge: 4, plot: 2.2 }],
+        ['w1302322113', 'R', { edge: 4, plot: 2.2, crossing: 3.44 }],
         ['w1302322115', 'L', { edge: 6 }],
-        ['w1302322116', 'R', { edge: 4 }],
+        ['w1302322116', 'R', { edge: 4, crossing: 4.55 }],
         ['w1302322117', 'L', { edge: 6 }],
       ],
     },
@@ -445,6 +476,7 @@ export default {
       road: 'w1360908054',
       garden: 'hedge',
       footway: 4.88,
+      crossing: 4.61,
       homes: [
         ['w1302322118', 'R', { edge: 4 }],
         ['w1302322119', 'L', { edge: 6 }],

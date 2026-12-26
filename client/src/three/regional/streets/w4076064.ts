@@ -141,6 +141,7 @@ export default {
           'L',
           {
             edge: 2,
+            crossing: 5.8,
             eaves: 5.9,
             ridge: 7.6,
             depth: 8,
@@ -457,7 +458,10 @@ export default {
             stack: 'far',
             stackWall: plum,
             garden: 'hedge',
-            each: { 0: { porch: 'glazed', paving: 'gravel' }, 1: { paint: blue, porch: 'lean' } },
+            each: {
+              0: { porch: 'glazed', paving: 'gravel', crossing: 5.9 },
+              1: { paint: blue, porch: 'lean' },
+            },
           },
         ],
       ],
@@ -480,7 +484,8 @@ export default {
             edge: 2,
             eaves: 5.8,
             ridge: 7.6,
-            plot: 8.2,
+            // Open lawn beside the double garage. Run the flags to the widened pavement.
+            plot: 18.11,
             drive: 'none',
             paving: 'flags',
             garden: 'open',

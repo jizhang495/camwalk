@@ -286,7 +286,9 @@ export default {
         ['w242629577', 'R', { paint: '#354655', wall: cream, rear: [2.6, 3.3] }],
       ],
     },
-    // West side, opposite the office entrance.
+    // West side, opposite the office entrance. The mapped footway is on
+    // the far side only. Extend both drives across the 1.67 m grass verge
+    // to the near edge of the carriageway, keeping the hedges back.
     {
       type: 'cottage',
       eaves: 5.85,
@@ -297,6 +299,7 @@ export default {
       garden: 'hedge',
       drive: 'front',
       paving: 'gravel',
+      crossing: 3.33,
       homes: [
         ['w486142359', 'L', { edge: 3, paint: '#77433f', rear: [2.55, 3.1] }],
         ['w925210917', 'R', { edge: 1, wall: cream, paint: '#324a44', rear: 2.65 }],

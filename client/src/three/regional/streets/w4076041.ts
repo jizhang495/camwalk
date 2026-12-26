@@ -14,6 +14,8 @@ import type { StreetStudy } from '../streetStudies'
 // Unfitted ranges borrow from adjacent homes. Where two halves meet, fit
 // a common roof to the pair. Access in the deep plots, the front at the
 // St Margaret's corner, windows, colours, planting and wing uses estimated.
+// Both bends have a small residual verge between the drive and the asphalt.
+// Carry the gravel and the double garage drive onto the footway.
 const buff = 'gault:#c6ac7c'
 const red = 'brick:#8d5b47'
 const cream = 'render:#e1d9c7'
@@ -174,7 +176,11 @@ export default {
         [0.33, 1.1, 2],
       ],
       homes: [
-        ['w925170524', 'L', { door: 1.4, garden: 'hedge', drive: 'front', paving: 'gravel', paint: green }],
+        [
+          'w925170524',
+          'L',
+          { crossing: 4.82, door: 1.4, garden: 'hedge', drive: 'front', paving: 'gravel', paint: green },
+        ],
       ],
     },
     {
@@ -299,7 +305,13 @@ export default {
         [0.71, 1.55, 2],
         [0.87, 1.8, 3],
       ],
-      homes: [['w238560399', 'C', { garden: 'open', drive: 'front', paving: 'gravel', paint: '#364d4d' }]],
+      homes: [
+        [
+          'w238560399',
+          'C',
+          { crossing: 5, garden: 'open', drive: 'front', paving: 'gravel', paint: '#364d4d' },
+        ],
+      ],
     },
     // Two houses behind the street line, with elongated wings on the same
     // side of each front. Stop their drives in the court, well short of the
@@ -468,7 +480,7 @@ export default {
       bins: false,
       paving: 'block',
       homes: [
-        ['w925168462', 'R', { door: 1.9, footway: 5.38, garden: 'hedge', paint: green }],
+        ['w925168462', 'R', { crossing: 4.75, door: 1.9, footway: 5.38, garden: 'hedge', paint: green }],
         ['w925168460', 'L', { door: 1.6, garden: 'beds', paint: '#844437', paving: 'gravel' }],
       ],
     },

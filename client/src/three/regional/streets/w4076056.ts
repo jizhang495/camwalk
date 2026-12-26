@@ -125,6 +125,9 @@ export default {
             garden: 'hedge',
             drive: 'front',
             paving: 'concrete',
+            // The verge narrows around the bend. The drive meets the next
+            // house's path at the back edge of the tapering footway.
+            crossing: 5.56,
             porch: 'lean',
             paint: '#824835',
           },
@@ -153,8 +156,20 @@ export default {
       ridge: 8.1,
       cover: 'plain:#69473a',
       homes: [
-        ['w1368846474', 'L', { garden: 'hedge', drive: 'none', rear: [2.6, 3.35], paint: '#5a4438' }],
-        ['w171767393', 'R', { paving: 'block', porch: 'hood', paint: '#41585c' }],
+        // Continue the paths over the last 0.4 m of verge at the bend.
+        [
+          'w1368846474',
+          'L',
+          {
+            garden: 'hedge',
+            drive: 'none',
+            crossing: 6.01,
+            paving: 'concrete',
+            rear: [2.6, 3.35],
+            paint: '#5a4438',
+          },
+        ],
+        ['w171767393', 'R', { paving: 'block', crossing: 6.04, porch: 'hood', paint: '#41585c' }],
       ],
     },
     {

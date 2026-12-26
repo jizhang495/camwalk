@@ -11,6 +11,8 @@ import type { StreetStudy } from '../streetStudies'
 // https://www.onthemarket.com/details/17156692/ (checked 26 Dec 2026).
 // Paired roofs share a range. Unfitted heights, garage uses, door positions,
 // bays, garden finishes and the divisions of the rear wings are estimates.
+// Leave the walls behind the walk. The paving crosses the last 10 to
+// 35 cm where the surveyed verge tapers around the two bends.
 const brick = 'brick:#945e48'
 const plaster = 'render:#e5dfce'
 const dark = 'concrete:#5c5049'
@@ -93,7 +95,14 @@ export default {
         [
           'w172912809',
           'R',
-          { paint: '#762f26', garden: 'privet', gardenWall: brick, paving: 'gravel', rear: [2.4, 3.2, 'lean'] },
+          {
+            crossing: 6.1,
+            paint: '#762f26',
+            garden: 'privet',
+            gardenWall: brick,
+            paving: 'gravel',
+            rear: [2.4, 3.2, 'lean'],
+          },
         ],
       ],
     },
@@ -131,6 +140,7 @@ export default {
           'w172912767',
           'R',
           {
+            crossing: 6.1,
             edge: 3,
             door: 2.45,
             upperWindows: [[0.33, 1, 2]],
@@ -160,7 +170,7 @@ export default {
       drive: 'front',
       paving: 'gravel',
       homes: [
-        ['w172912784', 'L', { door: 1.8, garden: 'beds', paint: '#637064' }],
+        ['w172912784', 'L', { crossing: 6.2, door: 1.8, garden: 'beds', paint: '#637064' }],
         [
           'w172912771',
           'R',
@@ -207,7 +217,13 @@ export default {
       ],
       rear: [2.8, 3.6, 'hip'],
       porch: 'glazed',
-      homes: [['w172912807', 'C', { garden: 'beds', drive: 'none', paving: 'gravel', paint: '#ece6d7' }]],
+      homes: [
+        [
+          'w172912807',
+          'C',
+          { crossing: 6.35, garden: 'beds', drive: 'none', paving: 'gravel', paint: '#ece6d7' },
+        ],
+      ],
     },
     {
       type: 'paleSemi',
@@ -241,6 +257,7 @@ export default {
           'w172912817',
           'L',
           {
+            crossing: 6.2,
             edge: 5,
             door: 1.85,
             garden: 'beds',
@@ -271,7 +288,11 @@ export default {
         [0.45, 0.88, 1],
       ],
       homes: [
-        ['w172912778', 'R', { door: 1.7, garden: 'open', drive: 'full', paving: 'gravel', paint: '#365548' }],
+        [
+          'w172912778',
+          'R',
+          { crossing: 6.35, door: 1.7, garden: 'open', drive: 'full', paving: 'gravel', paint: '#365548' },
+        ],
         ['w172912816', 'L', { door: 2.05, garden: 'hedge', drive: 'none', paint: '#303d4a', porch: 'hood' }],
       ],
     },
@@ -291,7 +312,11 @@ export default {
       lower: [[0.4, 0.95, 1]],
       glazing: 'bars',
       homes: [
-        ['w172912797', 'R', { door: 1.68, garden: 'beds', paving: 'gravel', drive: 'side', paint: '#2e4649' }],
+        [
+          'w172912797',
+          'R',
+          { crossing: 6.1, door: 1.68, garden: 'beds', paving: 'gravel', drive: 'side', paint: '#2e4649' },
+        ],
       ],
     },
   ],

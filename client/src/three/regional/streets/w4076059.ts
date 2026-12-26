@@ -279,6 +279,7 @@ export default {
           'R',
           {
             edge: 1,
+            crossing: 3.01,
             eaves: 5.2,
             ridge: 7.8,
             ridges: 'across',
@@ -305,6 +306,8 @@ export default {
           'w171772104',
           'C',
           {
+            // At the turn, the far corner of the drive is over three metres short of the walk.
+            crossing: 2.71,
             eaves: 6,
             ridge: 7.7,
             plot: 10.2,
@@ -452,7 +455,15 @@ export default {
         [
           'w171772076',
           'C',
-          { eaves: 5.9, ridge: 7.6, garden: 'ranch', paving: 'block', porch: 'glazed', wall: dark },
+          {
+            crossing: 5.69,
+            eaves: 5.9,
+            ridge: 7.6,
+            garden: 'ranch',
+            paving: 'block',
+            porch: 'glazed',
+            wall: dark,
+          },
         ],
       ],
     },
@@ -593,6 +604,7 @@ export default {
           {
             footway: 6.4,
             garden: 'open',
+            crossing: 5.14,
             eaves: 5.5,
             ridge: 8.1,
             wall: red,
@@ -709,6 +721,7 @@ export default {
           'C',
           {
             edge: 2,
+            crossing: 5.72,
             eaves: 4.2,
             footway: 6.25,
             ridge: 8,
@@ -857,6 +870,8 @@ export default {
             depth: 6.92,
             rear: [2.46, 3.48, 'cross'],
             plot: 8.35,
+            // The drive shares the block apron of w171772049.
+            paving: 'block',
             door: 6,
             lower: [
               [0.14, 2.55, 3],
@@ -878,6 +893,7 @@ export default {
           'L',
           {
             edge: 3,
+            crossing: 3.07,
             eaves: 5.7,
             ridge: 7.9,
             depth: 9.16,
@@ -933,6 +949,7 @@ export default {
           'C',
           {
             edge: 5,
+            crossing: 3.47,
             eaves: 5.3,
             ridge: 7.3,
             depth: 9.65,

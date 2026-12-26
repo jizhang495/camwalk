@@ -7,6 +7,9 @@ import type { StreetStudy } from '../streetStudies'
 // https://homes.bidwells.co.uk/properties/huxley-row-cambridge-cambridgeshire/rps_bid-CAM250300/
 // No usable EA section. Estimate the lower garden rooms on the deeper
 // plots, top slopes, colours, door sides and garden planting.
+// Keep planting 2.17 m off the axis on both sides. The flags alone cross
+// the grass to the 1.64 m footway, overlapping its edge by 6–8 cm.
+const approach = { footway: 2.17, crossing: 1.01 }
 const garden: WallPlan = {
   lower: [[0.5, 4.59, 3, 2.55, 2.41]],
   upper: [
@@ -32,7 +35,7 @@ export default {
       edge: 0,
       depth: 10.83,
       ridgeAt: 5.41,
-      footway: 2.17,
+      ...approach,
       eaves: 9.45,
       ridge: 9.45,
       parapet: 0.43,
@@ -89,7 +92,7 @@ export default {
       type: 'cubeTown',
       edge: 2,
       depth: 10.85,
-      footway: 2.17,
+      ...approach,
       eaves: 9.28,
       ridge: 10.15,
       mono: 'rear',

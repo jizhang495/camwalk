@@ -11,6 +11,7 @@ import type { StreetStudy } from '../streetStudies'
 // return, the house at the head a shallow rise across an irregular plan.
 // Matching design to plot, use of the small detached ranges as garages,
 // the relation's height, finishes and glazing are estimates.
+// Carry the gravel across the remaining lip at the head of the drive.
 const pale = 'gault:#bca886'
 const timber = 'plank:#8b7056'
 const frame = '#414446'
@@ -89,7 +90,13 @@ export default {
         [0.7, 2.6, 3],
         [0.89, 2, 2],
       ],
-      homes: [['w918489015', 'C', { door: 10.2, plot: 6.5, garden: 'open', drive: 'front', paving: 'gravel' }]],
+      homes: [
+        [
+          'w918489015',
+          'C',
+          { crossing: 1.88, door: 10.2, plot: 6.5, garden: 'open', drive: 'front', paving: 'gravel' },
+        ],
+      ],
     },
   ],
   // Keep both sides of the narrow bend open. No new boundary or posts.

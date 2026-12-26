@@ -77,6 +77,14 @@ export default {
         bars: [{ at: [0, 17.95, 0, 14.8] }, { at: [3.35, 12.82, 11.2, 17.92], eaves: 3.05, ridge: 3.95 }],
         walls: { 2: ['.'], 3: ['WWwgWW', 'WWwDWW'], 4: ['.'], 7: ['WWW'] },
         widths: { 3: [1, 1, 0.8, 1, 1, 1] },
+        // Carry the flags at the glazed entrance just under the edge of
+        // the service road. Its centre line is 6.77 m from this elevation.
+        paths: [
+          [
+            [10.186, -0.35],
+            [10.186, -5.06],
+          ],
+        ],
       },
     ],
     [

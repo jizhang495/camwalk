@@ -99,6 +99,30 @@ export default {
         widths: { 2: [1, 1, 1.5, 1, 1, 1, 1.5], 4: [1.5, 1, 1, 1, 1, 1.5] },
         clad: { 3: ['b.', '..'] },
         finishes: { b: 'zinc:#736554' },
+        // From the five thresholds in face order. Keep the fourth run
+        // 10 cm longer to lap both corners under the bend in w938363223.
+        paths: [
+          [
+            [6.257, 29.893],
+            [2.88, 32.129],
+          ],
+          [
+            [0.5, 11.214],
+            [-12.014, 12.165],
+          ],
+          [
+            [1.476, -0.35],
+            [1.476, -0.9],
+          ],
+          [
+            [15.033, 6.285],
+            [17.938, 2.338],
+          ],
+          [
+            [25.213, 19.471],
+            [29.183, 17.821],
+          ],
+        ],
       },
     ],
     // Beech. Edge 6 is the west abutment. The shared entrance faces the

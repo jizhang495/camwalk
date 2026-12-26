@@ -12,6 +12,7 @@ import type { StreetStudy } from '../streetStudies'
 // OSM outlines and regional EA 1 m roof ranges at 60b48e4c. Roofs missing
 // on w204826638, wing heights, openings, boundaries and
 // surface finishes estimated.
+// Short returns meet the side drives at the mapped edge of their asphalt.
 const red = 'brick:#824e3f'
 const brown = 'plain:#654738'
 const light = 'render:#e1dac8'
@@ -46,7 +47,11 @@ export default {
         [0.82, 2.55, 4],
       ],
       homes: [
-        ['w204826638', 'C', { plot: 6.8, garden: 'beds', drive: 'front', paving: 'gravel', paint: '#34473b' }],
+        [
+          'w204826638',
+          'C',
+          { crossing: 1.55, plot: 6.8, garden: 'beds', drive: 'front', paving: 'gravel', paint: '#34473b' },
+        ],
       ],
     },
     {
@@ -103,7 +108,7 @@ export default {
       drive: 'front',
       paving: 'gravel',
       homes: [
-        ['w204826650', 'C', { depth: 8.95, garden: 'open', paint: '#38453f' }],
+        ['w204826650', 'C', { crossing: 2, depth: 8.95, garden: 'open', paint: '#38453f' }],
         [
           'w204826648',
           'C',

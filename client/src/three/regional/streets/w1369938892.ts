@@ -97,6 +97,7 @@ export default {
           'C',
           {
             edge: 3,
+            crossing: 4.48,
             // Meet the other ridge halfway down the diagonal party wall.
             depth: 7.305,
             ridgeAt: 3.6525,
@@ -123,6 +124,7 @@ export default {
           'C',
           {
             edge: 3,
+            crossing: 4.17,
             depth: 5.55,
             garden: 'open',
             plot: 2.08,
@@ -149,7 +151,7 @@ export default {
           'C',
           {
             footway: 4.92,
-            crossing: 4.43,
+            crossing: 3.19,
             edge: 2,
             eaves: 5.04,
             ridge: 7.9,
@@ -176,6 +178,7 @@ export default {
           'w486142395',
           'R',
           {
+            crossing: 4.41,
             eaves: 5.04,
             ridge: 7.9,
             plot: 0.94,
@@ -228,8 +231,7 @@ export default {
             ...hall,
             eaves: 5.06,
             ridge: 7.9,
-            plot: 1.8,
-            garden: 'paved',
+            garden: 'none', // Short return at the end of the kerb in wellbrookEnds.
             roof: 'hip',
             walls: { right: { upper: [[0.33, 0.9, 1]] } },
           },
