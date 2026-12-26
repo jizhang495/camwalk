@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Brookfields Hospital, Victorian ward",
+      "address": "Brookfields Hospital, 351 Mill Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/44555",
+      "windows": "David Gruar, 28 August 2005: gault brick, tall white sashes, a cross gable with a triangle of raised brick, slates."
+    },
+    {
+      "name": "Brookfields Hospital, Victorian ward",
+      "address": "Brookfields Hospital, 351 Mill Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1866674",
+      "windows": "Hugh Venables, 1 May 2010: the west side and the south gable with its closed arched window."
+    }
+  ],
+  "issues": [
+    "Heights and the lobby at the south end follow the height survey of 11 December 2019.",
+    "The east side and the north end repeat the west and the south and are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}
