@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "Post Office Terrace service court",
+      "address": "Post Office Terrace, behind 9–11 St Andrew’s Street",
+      "source": "https://www.camcycle.org.uk/magazine/newsletter101/article3/",
+      "windows": "Cambridge Cycling Campaign Newsletter 101, 2012. The captioned yard view shows three broad louvre banks between narrow metal-framed windows. The pale return to the left has arched multi-pane lights, partly filled openings, exposed pipework and a raised loading door."
+    },
+    {
+      "name": "Glazed range on the service lane",
+      "address": "Post Office Terrace",
+      "source": "https://telephone-exchanges.org.uk/wp-content/uploads/2024/12/Cambridge-Central_ATE.jpg",
+      "windows": "Steve Mole’s photograph, uploaded in December 2024, shows the two-storey light metal grid and brown spandrels beyond the exchange arches. A blue-grey panelled end rises beside the brick upper storey with its isolated grille and square opening."
+    },
+    {
+      "name": "Former Post Office rear range",
+      "address": "9–11 St Andrew’s Street",
+      "source": "https://britishpostofficearchitects.weebly.com/1934---st-andrews-street.html",
+      "windows": "The building account quoting The Builder of 11 January 1935 records Cambridge white bricks on the secondary elevations. The bank frontage belongs to w1039074775."
+    },
+    {
+      "name": "Exchange and Post Office junction",
+      "source": "https://cdn.novaloca.com/docs/34_191A3U00_78a1c616-06c8-4835-b1ee-ba65bff56c66.pdf#page=2",
+      "windows": "The May 2023 Grand Arcade first-floor plan labels the long western range Telephone Exchange and the crossing wing Post Office. It establishes the junction independently of current tenants."
+    }
+  ],
+  "issues": [
+    "The two photographs have publication dates only. Bay widths, glazing divisions, colours, loading platform depths and details in the narrow west and south passages are estimates. The forecourt shed seen in 2012 lies outside this outline.",
+    "The Environment Agency survey of 11 December 2019 suggests a 14.5 m flat roof beside a taller return near 19 m, with a 20.9 m local high point. The roof step and housings are approximate.",
+    "The lower glazed range appears to project about 5 m past the mapped north wall near (275.8, -68.6). Its screen follows the mapped wall to keep the service lane clear. The access rails in the yard are shallow for the same reason."
+  ],
+  "lastVerified": "2026-12-26"
+}
