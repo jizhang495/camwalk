@@ -23,8 +23,7 @@ const render = coat('render:#d9d8d1'),
   edge = '#6c7072',
   deck = '#8b8c88'
 const { deep, back } = plan,
-  high = 2.72,
-  top = 5.7
+  top = 5.65
 const lower: Bands = [[99, render]],
   boxes: Bands = [[99, pale]],
   metal: Bands = [[99, black]]
@@ -53,181 +52,170 @@ function boarded(k: Kit, s: Site, u: Vec2, v: Vec2, bands: Bands, faces: Faces, 
 function cap(k: Kit, u: Vec2, v: Vec2) {
   lid(k, u, v, top + 0.02, deck, edge)
 }
-function seams(k: Kit, w: number, low: number, head: (x: number) => number) {
-  const n = Math.round(w / 0.43)
-  for (let i = 0; i <= n; i++) {
-    const x = Math.min(w - 0.015, Math.max(0.015, (i * w) / n)),
-      y = head(x)
-    k.box(x, (low + y) / 2, 0.016, 0.022, y - low, 0.034, '#2c2e31')
-  }
-}
-
 export function northHouse(k: Kit, s: Site) {
-  const { wide, black: b } = plan
-  shell(k, s, [b[1], wide], [0, deep], lower, {
-    front: { tops: high, items: [glazed(1.65, 2.3, 3), leaf(3.9, 0.95, 2.15, '#54585a', { frame })] },
+  const { wide, black: b, low } = plan,
+    { front: f, high } = low
+  shell(k, s, [b[1], wide], [f, deep], lower, {
+    front: { tops: high, items: [glazed(2.4, 3.4, 4)] },
     back: { tops: high, items: [glazed(2.4, 3.4, 4)] },
   })
-  lid(k, [b[1], wide], [0, back + 0.1], high + 0.02, deck, '#e2e1da')
-  // Black wing: its roof falls to the north, and the south wall runs up as a parapet.
+  lid(k, [b[1], wide], [f, back + 0.1], high + 0.02, deck, frame)
+  // Metal wing: its roof falls to the north, and the south wall runs up as a parapet.
   const w = b[1] - b[0],
+    [cut, head] = [0.75, 5.5],
     heads: Vec2[] = [
-      [0, 4.35],
-      [0.5, 4.9],
-      [w, 5.25],
+      [0, 4],
+      [cut, 4.75],
+      [w, 5],
     ]
-  const roof = (x: number) => (x < 0.5 ? 4.35 + x * 1.1 : 4.9 + ((x - 0.5) * 0.35) / (w - 0.5))
+  const roof = (x: number) => (x < cut ? 4 + x : 4.75 + ((x - cut) * 0.25) / (w - cut))
+  // Openings as from, to, low and top. The seams end above and below them.
+  const seamed = (long: number, from: number, top: (x: number) => number, ...holes: number[][]) => {
+    const n = Math.round(long / 0.43)
+    for (let i = 0; i <= n; i++) {
+      const x = Math.min(long - 0.015, Math.max(0.015, (i * long) / n)),
+        hit = holes.filter(([a, z]) => x > a - 0.07 && x < z + 0.07).sort((p, q) => p[2] - q[2])
+      let y = from
+      for (const [l, h] of [...hit.map(([, , l, h]) => [l - 0.08, h + 0.03]), [top(x), 0]]) {
+        if (l - y > 0.05) k.box(x, (l + y) / 2, 0.016, 0.022, l - y, 0.034, '#2c2e31')
+        y = h
+      }
+    }
+  }
   shell(k, s, b, [0, deep], metal, {
-    front: { tops: heads, items: [glazed(2.4, 1.5, 2)], paint: () => seams(k, w, 2.3, roof) },
+    front: {
+      tops: heads,
+      items: [leaf(1.05, 1.02, 2.15, '#6a6e70', { frame, lights: 1 }), slot(2.5, 1, 0.95, 2.15)],
+      paint: () => seamed(w, 0.05, roof, [0.54, 1.56, 0, 2.15], [2, 3, 0.95, 2.15]),
+    },
     back: {
       tops: heads.map(([x, y]): Vec2 => [w - x, y]).reverse(),
-      items: [glazed(2.2, 2.6, 3), slot(2.2, 1.6, 3.4, 4.6, 2)],
-      paint: () => seams(k, w, 4.7, (x) => roof(w - x)),
+      items: [glazed(1.8, 2.2, 3), slot(1.7, 1.6, 3.4, 4.5, 2)],
+      paint: () => seamed(w, 0.05, (x) => roof(w - x), [0.7, 2.9, 0, 2.25], [0.9, 2.5, 3.4, 4.5]),
     },
     left: {
-      tops: 4.35,
-      items: [slot(5.6, 0.7, 3, 4.05), slot(2.2, 1.1, 1.2, 2.1, 2)],
-      paint: (long) =>
-        seams(k, long, 0.05, (x) => (Math.abs(x - 5.6) < 0.4 || Math.abs(x - 2.2) < 0.6 ? 1.1 : 4.35)),
+      tops: 4,
+      items: [slot(5.6, 0.7, 2.8, 3.8), slot(2.2, 1.1, 1.2, 2.1, 2)],
+      paint: () => seamed(deep, 0.05, () => 4, [5.25, 5.95, 2.8, 3.8], [1.65, 2.75, 1.2, 2.1]),
+    },
+    // Wide window over the yard, a third of it in a frame of its own.
+    right: {
+      tops: head,
+      items: [slot(1.8, 0.85, 3.22, 4.47), slot(3.29, 2.05, 3.22, 4.47), glazed(1.35, 1.6, 2)],
+      paint: () => {
+        seamed(
+          back,
+          0.05,
+          () => head,
+          [1.375, 4.315, 3.22, 4.47],
+          [0.55, 2.15, 0, 2.25],
+          [f - 0.1, back, 0, high]
+        )
+        k.box(deep / 2, head + 0.01, -0.07, deep + 0.04, 0.05, 0.2, '#2b2d30')
+      },
     },
   })
-  const parapet: Vec2[] = [
-    [0, 5.25],
-    [0.95, 5.75],
-    [deep, 5.75],
-  ]
-  side(
-    k,
-    s,
-    P([b[1], 0]),
-    P([b[1], deep]),
-    {
-      tops: parapet,
-      base: high - 0.1,
-      bands: metal,
-      items: [
-        {
-          ...pane(2.05, 2.2, 3.32, 4.56, { parts: 3, frame: '#54575a', sill: '#3a3c3f' }),
-        },
-      ],
-    },
-    () => {
-      const n = 8
-      for (let i = 0; i <= n; i++) {
-        const x = 0.02 + (i * (back - 0.04)) / n,
-          y = x < 0.95 ? 5.25 + (x * 0.5) / 0.95 : 5.75
-        const hit = x > 0.9 && x < 3.2
-        if (hit) {
-          k.box(x, (high + 3.26) / 2, 0.016, 0.022, 3.26 - high, 0.034, '#2c2e31')
-          k.box(x, (4.6 + y) / 2, 0.016, 0.022, y - 4.6, 0.034, '#2c2e31')
-        } else k.box(x, (high + y) / 2, 0.016, 0.022, y - high, 0.034, '#2c2e31')
-      }
-      verge(k, parapet, '#2b2d30', { z: 0, high: 0.05, deep: 0.16 })
-    }
-  )
-  k.at(b[1] - 0.14, 0, -deep, Math.PI * 1.5, () =>
-    patch(
-      k,
-      [
-        [0, 5.1],
-        [deep, 5.1],
-        [deep, 5.25],
-        [deep - 0.95, 5.75],
-        [0, 5.75],
-      ],
-      black
-    )
-  )
-  const over = 0.05
+  // Inner side and front end of the parapet.
+  k.tri(at([b[1] - 0.45, -0.004], 4.97), at([b[1], -0.004], 4.99), at([b[1], -0.004], head), '#34363a')
+  k.box(b[1] - 0.09, (4.9 + head) / 2, -deep / 2, 0.15, head - 4.9, deep - 0.02, '#34363a')
+  const over = 0.05,
+    [n, c] = [b[0] - 0.02, b[0] + cut]
   plane(
     k,
     s,
     black,
-    4.9,
-    at([b[0] + 0.5, -over], 4.92),
-    at([b[1], -over], 5.27),
-    at([b[1], deep + over], 5.27),
-    at([b[0] + 0.5, deep + over], 4.92)
+    4.75,
+    at([c, -over], 4.77),
+    at([b[1], -over], 5.02),
+    at([b[1], deep + over], 5.02),
+    at([c, deep + over], 4.77)
   )
   plane(
     k,
     s,
     black,
-    4.35,
-    at([b[0] - 0.02, -over], 4.35),
-    at([b[0] + 0.5, -over], 4.92),
-    at([b[0] + 0.5, deep + over], 4.92),
-    at([b[0] - 0.02, deep + over], 4.35)
+    4,
+    at([n, -over], 4),
+    at([c, -over], 4.77),
+    at([c, deep + over], 4.77),
+    at([n, deep + over], 4)
   )
   const u: Vec2 = [b[1], wide - 0.06]
   boarded(k, s, u, [back, deep], boxes, {
-    front: { tops: top, base: high - 0.15, items: [slot(0.5, 0.7, 2.8, 4.7), slot(3.15, 1.25, 3.4, 4.65, 2)] },
-    right: { tops: top, base: high - 0.15, paint: () => downpipe(k, 0.35, high, top - 0.45, 0.08) },
-    back: { tops: top, base: high, items: [slot(1.4, 1.5, 3.4, 4.7, 2), slot(3.6, 0.8, 3.4, 4.7)] },
+    front: { tops: top, base: high, items: [slot(0.56, 0.8, 2.42, 4.68), slot(3.27, 1.25, 3.32, 4.55, 2)] },
+    right: { tops: top, base: high, paint: () => downpipe(k, 0.35, high, top - 0.45, 0.08) },
+    back: { tops: top, base: high, items: [slot(1.4, 1.5, 3.3, 4.6, 2), slot(3.6, 0.8, 3.3, 4.6)] },
   })
   k.box(u[1] + 0.09, top - 0.36, -back - 0.35, 0.16, 0.22, 0.2, '#4b4e50')
   cap(k, u, [back, deep])
 }
 
 export function southHouse(k: Kit, s: Site) {
-  const { wideSouth: wide, gap } = plan
-  shell(k, s, [0, wide], [0, deep], lower, {
+  const { wideSouth: wide, mid, box, low } = plan,
+    { front: f, high } = low,
+    [l, m] = mid.u
+  shell(k, s, [0, wide], [f, deep], lower, {
     front: {
       tops: high,
-      items: [glazed(3.2, 3.4, 4), leaf(6.6, 0.95, 2.15, '#54585a', { frame }), glazed(1, 0.8, 1)],
+      items: [leaf(1, 1.02, 2.15, '#6a6e70', { frame, lights: 1 }), glazed(3.4, 2.6, 3), glazed(6.6, 2.6, 3)],
     },
     right: { tops: high },
-    back: { tops: high, items: [glazed(2.8, 3.4, 4), pane(6.4, 1.6, 0.95, 2.2, { frame, sill: frame })] },
+    back: { tops: high, items: [glazed(2.8, 3.4, 4), pane(6.4, 1.6, 0.95, 2.15, { frame, sill: frame })] },
   })
-  lid(k, [0, wide], [0, back + 0.1], high + 0.02, deck, '#e2e1da')
-  lid(k, [0, gap.to], [back, gap.back + 0.1], high + 0.02, deck)
-  boarded(k, s, [0, gap.to], [gap.back, deep], boxes, {
-    front: { tops: top - 0.25, base: high - 0.1, items: [slot(0.9, 0.7, 2.85, 4.7)] },
-    back: { tops: top - 0.25, base: high - 0.02 },
+  lid(k, [0, wide], [f, deep - 0.05], high + 0.02, deck, frame)
+  const tall = (at: number) => slot(at, 0.66, 2.42, 4.68)
+  // Set-back part with narrow windows round its north corner.
+  boarded(k, s, mid.u, [mid.front, deep], boxes, {
+    left: { tops: top, base: high, items: [tall(deep - mid.front - 0.62)] },
+    front: { tops: top, base: high, items: [tall(0.6), tall(m - l - 0.6)] },
+    back: { tops: top, base: high, items: [slot(1.8, 1.5, 3.3, 4.6, 2)] },
   })
-  lid(k, [0, gap.to], [gap.back, deep], top - 0.23, deck, edge)
-  const u: Vec2 = [gap.to, wide]
-  boarded(k, s, u, [back, deep], boxes, {
-    left: { tops: top, base: high - 0.1, items: [slot(deep - back - 1.1, 0.62, 2.85, 4.7)] },
-    front: { tops: top, base: high - 0.15, items: [slot(0.7, 0.7, 2.8, 4.75), slot(5.7, 0.7, 2.8, 4.75)] },
-    right: { tops: top, base: high, paint: () => downpipe(k, 0.4, 0.1, top - 0.45, 0.08) },
-    back: { tops: top, base: high, items: [slot(1.6, 1.5, 3.4, 4.7, 2), slot(4.9, 1.5, 3.4, 4.7, 2)] },
+  boarded(k, s, [m, wide], [box, deep], boxes, {
+    left: { tops: top, base: high, items: [tall(deep - box - 0.75)] },
+    front: {
+      tops: top,
+      base: high,
+      items: [pane(0.58, 0.68, 2.38, 4.7, { parts: 1, frame, sill: frame, deep: 0.07, transom: 0.37 })],
+    },
+    right: { tops: top, base: high, paint: () => downpipe(k, 0.4, high, top - 0.45, 0.08) },
+    back: { tops: top, base: high, items: [slot(1.9, 1.5, 3.3, 4.6, 2)] },
   })
-  k.box(wide + 0.09, top - 0.36, -back - 0.4, 0.16, 0.22, 0.2, '#4b4e50')
-  cap(k, u, [back, deep])
+  k.box(wide + 0.09, top - 0.36, -box - 0.4, 0.16, 0.22, 0.2, '#4b4e50')
+  cap(k, [l, m + 0.05], [mid.front, deep])
+  cap(k, [m, wide], [box, deep])
 }
 
 /** Woven fence to the pavement with the shared gate, which stands open. */
 export function northYard(k: Kit) {
   const map = frameOf({ id: plan.north, edge: plan.edge })
   if (!map || k.scope === 'building') return
-  const { fence, gate, wide, black: b } = plan
-  wovenPanels(
-    k,
-    [map(b[0], 0.6), map(fence.from, 0.6), map(fence.from, fence.line), map(gate[0], fence.line)],
-    fence.high
-  )
-  wovenPanels(k, [map(gate[1], fence.line), map(wide, fence.line)], fence.high)
-  along(k, [map(gate[1], fence.line + 0.06), map(gate[1], fence.line + 1.06)], 2, (w) => {
-    const wood = '#8d8472'
-    for (let i = 0; i < 8; i++)
-      k.box(
-        -w / 2 + ((i + 0.5) * w) / 8,
-        0.95,
-        0,
-        w / 8 - 0.012,
-        1.76,
-        0.022,
-        dim(wood, 0.92 + ((i * 3) % 4) * 0.05)
-      )
-    for (const y of [0.35, 1.6]) k.box(0, y, -0.035, w, 0.1, 0.045, dim(wood, 0.82))
-  })
+  const { fence, gate, black: b } = plan
+  wovenPanels(k, [map(b[1], 0), map(fence.from, fence.line), map(gate[0], fence.line)], fence.high)
 }
 export function southYard(k: Kit) {
   const map = frameOf({ id: plan.south, edge: plan.edge })
   if (!map || k.scope === 'building') return
-  const { fence, wideSouth: w } = plan
-  wovenPanels(k, [map(0, fence.line), map(w, fence.line), map(w, 0)], fence.high)
+  const {
+    fence: { line, high },
+    wideSouth: w,
+    gate: [, g],
+  } = plan
+  wovenPanels(k, [map(g, line), map(w, line), map(w, 0)], high)
+  along(k, [map(g, line + 0.08), map(g, line + 1.06)], 2, (long) => {
+    const wood = '#8d8472',
+      n = 8
+    for (let i = 0; i < n; i++)
+      k.box(
+        ((i + 0.5) / n - 0.5) * long,
+        0.95,
+        0,
+        long / n - 0.012,
+        1.76,
+        0.022,
+        dim(wood, 0.92 + ((i * 3) % 4) * 0.05)
+      )
+    for (const y of [0.35, 1.6]) k.box(0, y, -0.035, long, 0.1, 0.045, dim(wood, 0.82))
+  })
 }
 
 /** Open garage of both houses at the north end of the plot, with a store behind a picket gate. */
@@ -308,17 +296,23 @@ export function carport(k: Kit, s: Site) {
   for (let i = 0; i < 9; i++) k.box(l - 1.35 + i * 0.13, 0.95, -sf + 0.04, 0.085, 1.65, 0.025, '#dedbd0')
   for (const y of [0.35, 1.45]) k.box(l - 0.83, y, -sf + 0.022, 1.2, 0.09, 0.03, '#cfccc0')
   if (k.scope === 'building') return
-  floor(
-    k,
-    [
-      [l + 0.1, -b + 0.1],
-      [plan.fence.from - 0.05, -b + 0.1],
-      [plan.fence.from - 0.05, 3.35],
-      [l + 0.1, 3.35],
-    ],
-    0.01,
-    'asphalt:#77777a'
-  )
+  // Drive before the garage and the metal wing.
+  const [n, end] = [plan.black[0] - 0.05, plan.fence.from - 0.05]
+  for (const [x0, x1, z] of [
+    [l + 0.1, n, -b + 0.1],
+    [n, end, 0.02],
+  ])
+    floor(
+      k,
+      [
+        [x0, z],
+        [x1, z],
+        [x1, 3.35],
+        [x0, 3.35],
+      ],
+      0.01,
+      'asphalt:#77777a'
+    )
   plan.bins.u.forEach((x, i) => {
     const tint = ['#2f4a7c', '#2c4470', '#3d6b48'][i],
       z = -plan.bins.v

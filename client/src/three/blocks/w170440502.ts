@@ -15,7 +15,7 @@ import type { BuildingDetail } from './types'
 // Ridge and eaves come from the height survey of 2019. Trees hide the south end of the front, so
 // its windows are estimates, like the back and the south side.
 const { wide, low: room, gable, front, deep, wall } = plan,
-  brick = coat('brick:#8c624e'),
+  brick = coat('brick:#8a6552'),
   head = coat('brick:#83503c'),
   tiles = coat('plain:#625549'),
   white = '#efeee8',

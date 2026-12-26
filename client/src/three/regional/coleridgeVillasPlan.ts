@@ -152,7 +152,10 @@ export const lichfield = {
   tree: { at: [-4, -1.6] as Vec2, girth: 0.1 },
 }
 
-/** 203 and 205. The black wing reaches past the outline to the north. */
+/**
+ * 203 and 205. Widths and depths come from the picture of 2017, measured by the fence posts, which
+ * stand 1.93 m apart. The boxes of the upper floor stand in steps behind the fence.
+ */
 export const modern = {
   north: 'w326366990',
   south: 'w326366992',
@@ -160,14 +163,17 @@ export const modern = {
   wide: 7.96,
   wideSouth: 8.4,
   deep: 8,
-  black: [-1.3, 3.1] as Vec2,
-  /** Upper boxes stand back over the ground floor. */
-  back: 3.6,
-  /** Recess between the two boxes, on 205. */
-  gap: { to: 1.8, back: 5.8 },
-  fence: { line: -3.3, from: -3.4, high: 1.85 },
-  /** Shared gate, standing open. */
-  gate: [2.7, 3.75] as Vec2,
+  /** Metal wing of 203 beside the drive, and the front of its boarded box. */
+  black: [-0.6, 3] as Vec2,
+  back: 5,
+  /** Ground floor of both houses behind the yard. */
+  low: { front: 2.4, high: 2.35 },
+  /** Upper floor of 205: a gap, a set-back part and a box that stands forward. */
+  mid: { u: [1.1, 4.7] as Vec2, front: 5.8 },
+  box: 3,
+  fence: { line: -3.3, from: 2.65, high: 1.85 },
+  /** Shared gate on the boundary, standing open: its ends on the ground of 203 and of 205. */
+  gate: [7.36, 0.43] as Vec2,
   carport: { u: [-13, -7.4] as Vec2, v: [-2.6, 2.8] as Vec2, store: -15.6, high: 2.25 },
   /** Three wheeled bins beside the open end of the garage. */
   bins: { u: [-6.85, -6.2, -5.55], v: 2.1 },
@@ -365,32 +371,43 @@ for (const [name, house] of Object.entries(twins)) {
   const at = frameOf({ id: modern.north, edge: modern.edge }),
     next = frameOf({ id: modern.south, edge: modern.edge })
   if (at && next) {
-    const { wide, wideSouth, deep, black, fence, gate, carport } = modern
+    const { wide, wideSouth, deep, black, low, fence, gate, carport } = modern
     open(
       modern.north,
       (
         [
           [black[0], 0],
-          [wide, 0],
+          [black[1], 0],
+          [black[1], low.front],
+          [wide, low.front],
           [wide, deep],
           [black[0], deep],
         ] as Vec2[]
       ).map((p) => at(...p))
     )
+    open(
+      modern.south,
+      (
+        [
+          [0, low.front],
+          [wideSouth, low.front],
+          [wideSouth, deep],
+          [0, deep],
+        ] as Vec2[]
+      ).map((p) => next(...p))
+    )
     const { u, v, store, high } = carport,
       { bins } = modern
     solids.push(
-      ...line(at, 'coleridge-203-fence', [fence.from, gate[0]], fence.line, 0.12, fence.high),
-      ...line(at, 'coleridge-203-more', [gate[1], wide], fence.line, 0.12, fence.high),
-      // The open leaf of the gate stands inside the yard.
-      ...solidLine('coleridge-203-gate', [at(gate[1], fence.line), at(gate[1], fence.line + 1)], 0.08, 1.8),
       ...solidLine(
-        'coleridge-203-north',
-        [at(fence.from, fence.line), at(fence.from, 0.6), at(black[0], 0.6)],
+        'coleridge-203-fence',
+        [at(black[1], 0), at(fence.from, fence.line), at(gate[0], fence.line)],
         0.12,
         fence.high
       ),
-      ...line(next, 'coleridge-205-fence', [0, wideSouth], fence.line, 0.12, fence.high),
+      // The open leaf of the gate stands inside the yard.
+      ...solidLine('coleridge-203-gate', [next(gate[1], fence.line), next(gate[1], fence.line + 1)], 0.08, 1.8),
+      ...line(next, 'coleridge-205-fence', [gate[1], wideSouth], fence.line, 0.12, fence.high),
       ...solidLine('coleridge-205-end', [next(wideSouth, fence.line), next(wideSouth, 0)], 0.12, fence.high),
       ...solidLine('coleridge-carport-back', [at(u[1], v[1]), at(u[0], v[1])], 0.14, high),
       ...solidLine('coleridge-carport-front', [at(u[1], v[0]), at(u[0], v[0])], 0.14, high),

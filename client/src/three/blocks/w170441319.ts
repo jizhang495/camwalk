@@ -29,7 +29,7 @@ import type { BuildingDetail } from './types'
 // all by John Sutton, CC BY-SA 2.0. Eaves and ridge come from the height survey of 2019. No picture
 // shows the front to Coleridge Road or the south side, so both are estimates.
 const { wide, deep, bay, garage, fence, end, tree } = plan,
-  brick = coat('brick:#876150'),
+  brick = coat('brick:#7f6454'),
   head = coat('brick:#7d4c3a'),
   tiles = coat('plain:#48413c'),
   hung = coat('tile:#7d6a58'),
