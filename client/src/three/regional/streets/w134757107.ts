@@ -13,7 +13,7 @@ const gault = 'stock:#e8d9bb',
   pale = 'plaster:#eee7d8'
 export default {
   // Oblique views along both approaches. Keep the current opening plan.
-  joinery: ['w1037950899', 'w1037979576', 'w972910237', 'w172019949'],
+  joinery: ['w1037950899', 'w1037979576', 'w172019949'],
   parade: [
     // North-east side from Burleigh Place to Adam and Eve Street.
     ['w1037936456', { edge: 5, wall: red, shops: ['berry', 'pine'] }],
