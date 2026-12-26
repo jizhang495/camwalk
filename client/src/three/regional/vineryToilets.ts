@@ -11,11 +11,11 @@ import { coat, dim, face, flat, panel, sheet, type Coat, type Point } from './ho
 const white = coat('render:#e9e8e4'),
   plinth = coat('render:#4b4c4d')
 const teal = '#2f7f78',
-  metal = '#4d5257',
+  metal = '#6b7177',
   steel = '#b3b7b9',
   black = '#1d1f21'
-const timbers = ['#a9713f', '#b98250', '#9a6538', '#b0794a', '#a36b3b']
-const wood = coat('plank:#b07a4b')
+const timbers = ['#b08558', '#bf9468', '#a2774c', '#b88d60', '#ab7f53']
+const wood = coat('plank:#ab8159')
 const bands: [number, Coat][] = [
   [0.14, plinth],
   [99, white],
@@ -256,7 +256,7 @@ function metalBand(k: Kit) {
       const n = Math.round(w / 0.4)
       for (let j = middle ? n : 0; j < n; j++) {
         const x = ((j + 0.5) * w) / n
-        k.box(x, (low + Math.min(y0, y1)) / 2, 0.014, 0.022, Math.min(y0, y1) - low, 0.03, '#3f4448')
+        k.box(x, (low + Math.min(y0, y1)) / 2, 0.014, 0.022, Math.min(y0, y1) - low, 0.03, '#5a6066')
       }
     })
   })
@@ -271,7 +271,7 @@ function metalBand(k: Kit) {
       0.62,
       (c, W, H) => {
         c.clearRect(0, 0, W, H)
-        c.fillStyle = '#c3c8cb'
+        c.fillStyle = '#dde1e3'
         c.strokeStyle = '#8d9498'
         for (const [text, y, size] of [
           ['PUBLIC TOILETS', 0.2, 0.27],
@@ -303,7 +303,7 @@ function roof(k: Kit, s: Site) {
   plane(k, s, flat('#c6cacb'), 3, ...ring.map((p) => up(p)))
   // Dark boards below, wound the other way.
   const under = ring.map((p) => up(p, -thick))
-  for (let i = 1; i < under.length - 1; i++) k.tri(under[0], under[i], under[i + 1], '#2f3337')
+  for (let i = 1; i < under.length - 1; i++) k.tri(under[0], under[i], under[i + 1], '#4a4f53')
   ring.forEach((p, i) => {
     const q = ring[(i + 1) % ring.length]
     const [a, b, e, f] = [up(p, -thick), up(q, -thick), up(q, 0.02), up(p, 0.02)]
@@ -318,7 +318,7 @@ function roof(k: Kit, s: Site) {
     const [y0, y1] = [roofAt(p[1]), roofAt(q[1])],
       long = r - 0.1 - 5.05
     k.at((p[0] + q[0]) / 2, (y0 + y1) / 2 - thick - 0.06, (p[1] + q[1]) / 2, -a, () =>
-      k.box(0, 0, 0, long, 0.13, 0.05, '#53585c', 0, 0, Math.atan2(y1 - y0, long))
+      k.box(0, 0, 0, long, 0.13, 0.05, '#747a7e', 0, 0, Math.atan2(y1 - y0, long))
     )
   }
 }

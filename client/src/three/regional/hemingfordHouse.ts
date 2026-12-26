@@ -2,7 +2,7 @@ import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { foliage } from '../plants'
 import { downpipe, ground, plane, side, type Item } from './catharineParts'
-import { creeper } from './defrevilleParts'
+import { climber, creeper } from './defrevilleParts'
 import { eavesBoard, lights, onEdge, onFront, ridge, sash, sill, stack, verge, type Site } from './gwydirParts'
 import { house } from './hemingfordPlan'
 import { coat, dim, face, flat, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
@@ -15,7 +15,7 @@ const brick = coat('gault:#ae9d72'),
   flank = coat('gault:#8b7c5c'),
   tiles = coat('tile:#5b4a3f'),
   slate = coat('slate:#62666c'),
-  red = coat('brick:#85523f')
+  red = coat('brick:#80574a')
 const cream = '#ebdfc3',
   green = '#4f7466',
   stone = '#e6e2d6'
@@ -520,10 +520,10 @@ function climbers(k: Kit, s: Site) {
     k,
     [
       [0.55, g + 0.15],
-      [0.9, 1.7],
-      [1.35, 2.75],
+      [0.85, 1.5],
+      [1.2, 2.25],
     ],
-    0.95,
+    0.9,
     120,
     deepGreen.tints,
     0.42,
@@ -533,7 +533,7 @@ function climbers(k: Kit, s: Site) {
     k,
     [
       [1.0, g + 0.3],
-      [1.5, 2.4],
+      [1.5, 2.1],
     ],
     0.8,
     70,
@@ -541,53 +541,71 @@ function climbers(k: Kit, s: Site) {
     0.4,
     0.68
   )
-  creeper(
+  climber(
     k,
     [
-      [2.75, g + 0.1],
-      [2.65, 1.4],
-      [2.35, 2.6],
-      [2.6, 3.35],
-      [3.25, 3.0],
-      [3.35, 2.0],
+      [2.72, g + 0.1],
+      [2.65, 1.2],
+      [2.5, 2.3],
+      [2.6, 3.2],
+      [3.1, 2.9],
+      [3.25, 2],
     ],
     0.95,
-    330,
+    230,
     pale.tints,
     0.36,
-    0.5
+    0.74
+  )
+  climber(
+    k,
+    [
+      [2.0, 3.45],
+      [2.7, 3.7],
+      [3.3, 3.2],
+      [3.55, 2.5],
+    ],
+    0.5,
+    80,
+    pale.tints,
+    0.3,
+    0.66
   )
   creeper(
     k,
     [
-      [2.0, 3.55],
-      [2.7, 3.95],
-      [3.3, 3.3],
-      [3.6, 2.5],
+      [3.1, g + 0.4],
+      [3.3, 1.8],
+      [3.35, 3.2],
     ],
-    0.5,
+    0.6,
     90,
     pale.tints,
-    0.3,
-    0.42
+    0.34,
+    0.3
   )
-  const pinks = ['#e6c3d3', '#dba9c2', '#efd6e0']
-  for (let i = 0; i < 170; i++) {
-    const a = i * 2.4,
-      r = Math.sqrt((i + 0.5) / 170),
-      x = 2.72 + 0.86 * r * Math.cos(a),
-      y = 2.72 + 1.2 * r * Math.sin(a),
-      z = 0.78 + 0.16 * Math.sqrt(1 - r * r) + ((i * 0.618) % 1) * 0.08
-    // Four petals, turned a little each way.
-    const t = i * 1.1,
-      size = 0.045,
-      tip = (j: number): Point => [
-        x + size * Math.cos(t + (j * Math.PI) / 2),
-        y + size * Math.sin(t + (j * Math.PI) / 2),
-        z + (j % 2) * 0.02,
-      ]
-    k.tri(tip(0), tip(1), tip(2), pinks[i % 3])
-    k.tri(tip(0), tip(2), tip(3), pinks[i % 3])
+  // Uneven steps, so that the flowers lie in drifts.
+  const pinks = ['#d9a9c0', '#e3bccf', '#cf97b3', '#ecd3de'],
+    chance = (i: number, step: number) => (Math.sin(i * step) * 43758.5) % 1
+  for (let i = 0; i < 330; i++) {
+    const a = Math.PI * chance(i + 1, 12.9898),
+      r = Math.sqrt(Math.abs(chance(i + 1, 78.233))),
+      x = 2.74 + 0.82 * r * Math.cos(a),
+      y = 2.7 + 1.18 * r * Math.sin(a),
+      z = 0.82 + 0.14 * Math.sqrt(1 - r * r) + 0.07 * Math.abs(chance(i + 1, 37.719))
+    // Four narrow petals round the middle.
+    const size = 0.034 + 0.016 * Math.abs(chance(i + 1, 4.898))
+    for (let j = 0; j < 4; j++) {
+      const t = i * 1.1 + (j * Math.PI) / 2,
+        [c, q] = [Math.cos(t), Math.sin(t)],
+        half = size * 0.42
+      k.tri(
+        [x, y, z],
+        [x + size * c + half * q, y + size * q - half * c, z + 0.014],
+        [x + size * c - half * q, y + size * q + half * c, z + 0.014],
+        pinks[(i + (j >> 1)) % 4]
+      )
+    }
   }
 }
 
@@ -648,7 +666,7 @@ function frontGarden(k: Kit, s: Site) {
       (x1 - x0) * 1.02 - 0.012,
       0.1,
       wall.deep + 0.03,
-      ['#8f5b48', '#7f4c3c', '#9a6550'][i % 3],
+      ['#8a6152', '#7b5143', '#946b5b'][i % 3],
       0,
       0,
       Math.atan2(h1 - h0, x1 - x0)
@@ -660,7 +678,7 @@ function frontGarden(k: Kit, s: Site) {
       k.at(x, 0, z, (i * Math.PI) / 2, () =>
         panel(k, -size / 2, size / 2, foot - 0.15, foot + high, size / 2, i % 2 ? shaded(red, 0.9) : red)
       )
-    k.box(x, foot + high + 0.03, z, size + 0.05, 0.07, size + 0.05, '#7f4c3c')
+    k.box(x, foot + high + 0.03, z, size + 0.05, 0.07, size + 0.05, '#7b5143')
   }
   post(wall.to - 0.1, 0.32, 1.04)
   post(pier.x, pier.size, pier.high)
