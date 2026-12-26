@@ -163,12 +163,18 @@ function* shrubs(k: Kit) {
     [-8.4, 0.7, 1.4, '#5a7a43'],
     [-13.6, -10.2, 1.1, '#8c9a55'],
     [-16.4, -10, 1.3, '#a0a862'],
+    // Clipped evergreens and tall shrubs along the lane, in views from the garden and the air
+    [-11, -9.9, 2, '#48663a'],
+    [-18.6, -9.4, 2.1, '#4b6b3c'],
+    [-21.6, -8.6, 1.6, '#7f9a50'],
   ] as [number, number, number, string][])
     shrub(k, ...school(u, v), size, tint)
   yield
   bush(k, ...school(-11.4, -2.4), 0.75, 1.1, 61, gold)
   bush(k, ...school(-12, -8.9), 0.6, 0.75, 62, grey)
-  bush(k, ...school(-19, -9.9), 0.7, 1, 63, gold)
+  bush(k, ...school(-19.4, -7.7), 0.7, 1, 63, gold)
+  // Orange flowers by the wall of the lane
+  bush(k, ...school(-15, -9.5), 0.65, 0.95, 64, ['#d98a2f', '#6f8f45', '#e0a23c', '#7f9f52'])
 }
 
 function lane(k: Kit) {
