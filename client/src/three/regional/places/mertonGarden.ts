@@ -7,7 +7,7 @@ import { gardenWall as listedWall, onHouse } from '../mertonPlan'
 import { hedge, pave, shrub } from '../placeParts'
 import type { Place } from '../placePainters'
 import { thicket, tuft } from '../ruralParts'
-import { masonry, stand } from '../yardParts'
+import { stand } from '../yardParts'
 import {
   backHedges,
   gateHinge,
@@ -105,7 +105,7 @@ function* paint(k: Kit) {
   )
   pave(
     k,
-    [[-387.6, -660.4], range(-2.3, 7.2), range(5, 7), range(5, 9.4), [-387.6, -670.2]],
+    [[-387.15, -660.3], range(-2.3, 7.2), range(5, 7), range(5, 9.4), [-386.9, -670.2]],
     over,
     'pavement:#dbd6cb'
   )

@@ -7,7 +7,6 @@ import { courtLevel, type Line } from './johnsThirdPlan'
 import {
   block,
   hole,
-  iron,
   lead,
   sheet,
   stoneLight,
@@ -653,4 +652,3 @@ export function boarded(k: Kit, x: number, step: number, line: Vec2[], z: number
   }
   k.ball(x + half - 0.16, step + 1.02, z + 0.05, 0.04, 0.04, 0.035, 'metal:#8c8166')
 }
-export { iron, lead }

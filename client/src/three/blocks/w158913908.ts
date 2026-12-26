@@ -19,7 +19,6 @@ import {
   type Line,
 } from '../regional/johnsThirdPlan'
 import {
-  architrave,
   boarded,
   cornerStones,
   crest,
@@ -60,7 +59,6 @@ import {
   stoneLight,
   up,
   wall,
-  type Hole,
   type Light,
   type Point,
 } from '../regional/magdaleneCourt'
@@ -385,6 +383,8 @@ function roofs(k: Kit) {
   k.at(joint[0], 0, joint[1], turn(southBack), () =>
     pierced(k, 0, wallLine.w, low.gutter - 0.6, gutter + 0.02, 0, plum, [])
   )
+  // The gutter behind it, which would be open to the sky in the corner of the wing.
+  sheet(k, back(-wallLine.w, 0, gutter), back(0, 0, gutter), back(0, 0.75, gutter), back(-wallLine.w, 0.75, gutter), lead) // prettier-ignore
 
   // The roof of the wing runs into the slope behind.
   const river = (x: number, d: number, y: number): Point => up(on(southRiver, x, -d), y)

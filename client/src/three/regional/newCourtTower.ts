@@ -52,7 +52,6 @@ import {
   ground,
   sash,
   storeys,
-  type Bays,
   type Gap,
   type Rows,
 } from './newCourtRanges'

@@ -1,7 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import {
-  across,
   aged,
   arch,
   battlements,
@@ -15,10 +14,8 @@ import {
   dressed,
   fill,
   fillet,
-  finial,
   gault,
   glass,
-  headLine,
   hole,
   hoodMould,
   ketton,
@@ -47,7 +44,7 @@ import {
   type Point,
 } from './newCourtStone'
 import { foliage, leafCard } from '../plants'
-import { pitch, sweep } from './selwynStone'
+import { pitch } from './selwynStone'
 
 // The ranges of New Court: a gabled pavilion at each end of the front, with
 // the wings behind them and two links that run to the tower. Heights were read
@@ -1210,5 +1207,3 @@ function* riverFront(k: Kit) {
   )
   chimneys(k, 40.6, -44.6, 0.24, { count: 3, foot: 15.6, base: 17, cap: 18.6, top: 18.95 })
 }
-
-export { across, finial, headLine, sweep }

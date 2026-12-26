@@ -1,4 +1,3 @@
-import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import {
   bar,

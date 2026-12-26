@@ -51,7 +51,7 @@ import type { BuildingDetail } from './types'
 // stair turret ends the range and a glass lantern lights the crossing.
 // Heights were measured from photographs and checked against the 2022 survey.
 // https://www.geograph.org.uk/photo/2731248
-// https://commons.wikimedia.org/wiki/File:St_John%27s_College_Cambridge_chapel_court_01.JPG
+// https://commons.wikimedia.org/wiki/File:St_John%27s_College,_Cambridge,_chapel_court_01.JPG
 // https://c20society.org.uk/?p=34386
 
 const pale = 'plaster:#d9d3c6',
@@ -397,15 +397,15 @@ function openPorch(k: Kit, foot: number) {
       block(k, ...spread(a, b, s), inner, front, 0.88, band.cill, libraryBrick)
     // Wall below the second glazed corner.
     pierOf(k, [...spread(4.15, half, s), 1.95, 4.83], foot, band.cill)
-    // Stone beams, a little lower over the middle.
+    // Stone beams, a little lower over the middle. They stand 2 to 3 cm proud of the brick on every side.
     const beam = (a: number, b: number, v: number, V: number, y: number) =>
       block(k, ...spread(a, b, s), v, V, y, band.low, ketton)
-    beam(corner, notch, inner, front + 0.03, lintel.middle)
-    beam(notch, half + 0.03, inner, front - 0.47, lintel.middle)
-    beam(pair[1], corner, inner, front + 0.028, lintel.outer)
-    beam(0, pair[1], inner, front + 0.03, lintel.middle)
+    beam(corner - 0.02, notch + 0.02, inner - 0.02, front + 0.03, lintel.middle)
+    beam(notch, half + 0.03, inner - 0.02, front - 0.47, lintel.middle)
+    beam(pair[1], corner, inner - 0.02, front + 0.028, lintel.outer)
+    beam(0, pair[1], inner - 0.02, front + 0.03, lintel.middle)
     beam(corner, half + 0.028, 4.83, inner, lintel.outer)
-    beam(4.15, half + 0.03, 1.95, 4.83, lintel.middle)
+    beam(4.13, half + 0.03, 1.95, 4.85, lintel.middle)
     // Brickwork above them. The middle stands a brick's depth behind the sides.
     const bricks = (a: number, b: number, v: number, V: number) =>
       block(k, ...spread(a, b, s), v, V, band.low, band.cill, libraryBrick)

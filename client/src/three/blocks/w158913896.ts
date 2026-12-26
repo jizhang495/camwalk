@@ -166,10 +166,12 @@ function floors(k: Kit, base: number) {
       [r, v],
       [l, v],
     ])
-  slab(0, long, -back, 0.02, 0)
+  // The nosings of the steps take the last 12 cm of every tread, 2 cm of it in front of the riser.
+  const nose = 0.12
+  slab(0, long, -back, 0, 0)
   const [from, to] = walk.steps,
     n = 12
-  slab(from, to, 0, walk.first, 0)
+  slab(from, to, 0, walk.first - nose, 0)
   const u = (i: number) => from + ((to - from) * i) / n
   const edge = 'stone:#b9ad95',
     riser = 'stone:#8d826d'
@@ -186,8 +188,8 @@ function floors(k: Kit, base: number) {
         k,
         at(0, upper, v + 0.02),
         at(1, upper, v + 0.02),
-        at(1, upper, v - 0.12),
-        at(0, upper, v - 0.12),
+        at(1, upper, v - nose),
+        at(0, upper, v - nose),
         edge
       )
       const face = (h: number, d: number): Point[] =>
@@ -199,8 +201,8 @@ function floors(k: Kit, base: number) {
       if (j < 2)
         quad(
           k,
-          at(0, lower, v + walk.tread),
-          at(1, lower, v + walk.tread),
+          at(0, lower, v + walk.tread - nose),
+          at(1, lower, v + walk.tread - nose),
           at(1, lower, v),
           at(0, lower, v),
           'stone:#c4b89f'

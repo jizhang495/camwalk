@@ -18,7 +18,6 @@ import {
   type Hole,
   type P2,
   type Section,
-  type V3,
 } from '../regional/castleEndTimber'
 import { pantiles } from '../regional/memorialCourt'
 import {

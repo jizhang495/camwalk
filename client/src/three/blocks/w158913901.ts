@@ -1,4 +1,3 @@
-import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { pavePassage } from '../regional/chapelCourtGround'
 import { north, passage, rangeLength } from '../regional/chapelCourtPlan'

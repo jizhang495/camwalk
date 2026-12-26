@@ -6,13 +6,11 @@ import {
   arch,
   both,
   buttress,
-  cinquefoil,
   course,
   cover,
   deep,
   dressed,
   fillet,
-  finial,
   headLine,
   hoodMould,
   ketton,
@@ -755,4 +753,3 @@ function interior(k: Kit) {
     })
   }
 }
-export { cinquefoil, finial }
