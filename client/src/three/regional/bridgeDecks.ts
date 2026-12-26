@@ -13,6 +13,7 @@ import { rayDolbyFloors } from './rayDolbyDecks'
 import { libraryFloors } from './libraryPlan'
 import { memorialFloors } from './memorialPlan'
 import { mertonFloors } from './mertonPlan'
+import { moundFloors } from './moundPlan'
 import { cloisterFloors } from './newCourtPlan'
 import { riverCourtFloors } from './riverCourtPlan'
 import { cafeFloors } from './wesleyRangesPlan'
@@ -625,6 +626,7 @@ export const placedFloors = [
   ...economicsFloors,
   ...rampFloors,
   ...wayFloors,
+  ...moundFloors,
 ]
 export const placedWays: ReadonlySet<string> = new Set(placedFloors.map((floor) => floor.way))
 

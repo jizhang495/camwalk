@@ -22,6 +22,7 @@ import { kimberleyCornerSolids } from './kimberleyCorners'
 import { jesusCourtSolids } from './jesusCourtsPlan'
 import { jesusLaneSolids } from './jesusLanePlan'
 import { jesusSolids } from './jesusPlan'
+import { kennedySolids } from './kennedyPlan'
 import { kimberleyBoatSolids } from './kimberleyBoatsPlan'
 import { lawSolids } from './lawPlan'
 import { librarySolids } from './libraryPlan'
@@ -115,7 +116,8 @@ export const districtWalls: Record<string, Solid[]> = {
 // the Old Library of St John's buttresses that stand outside the mapped outline.
 // 73 Sedgwick Street, Jubilee Terrace and Cavendish Place have gates, garden walls and fences.
 // The Austin Robinson Building has a fence and a gate, a porch and shrubs.
-// Clough Hall has railings, a hedge, seats and cycle stands.
+// Clough Hall has railings, a hedge, seats and cycle stands. The porch of the Buttery has a pier,
+// and the Mound of Newnham College a stone seat.
 // The buildings of Ross Street have low walls, bays, rails and a brick store.
 export const regionalWalls = [
   ...Object.values(districtWalls).flat(),
@@ -158,6 +160,7 @@ export const regionalWalls = [
   ...economicsSolids,
   ...catharineSolids,
   ...cloughSolids,
+  ...kennedySolids,
   ...newSquareSolids,
   ...toiletSolids,
   ...eastHouseSolids,

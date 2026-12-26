@@ -19,6 +19,7 @@ import { gardenId, gardenRing, shedId, shedRing } from './tramYardPlan'
 import { honeyCeilings, honeyRings } from './honeyHillPlan'
 import { boatRings } from './kimberleyBoatsPlan'
 import { richmondCeilings, richmondRings } from './richmondYards'
+import { buttery, butteryRing } from './kennedyPlan'
 import { kimberleyRings } from './kimberleyCorners'
 import { oneAndTwoRing } from './emmanuelRoadPlan'
 import { beaulandsRings } from './beaulandsPlan'
@@ -114,6 +115,8 @@ for (const [id, ring] of kimberleyRings) openRings.set(id, ring)
 for (const [id, ring] of richmondRings(points)) openRings.set(id, ring)
 // The hostels on West Road and 38 and 40 Grange Road have bays and a recess that the map leaves out.
 for (const [id, ring] of westRoadRings) openRings.set(id, ring)
+// The porch of Newnham’s Buttery stands at its east end, open on two sides.
+openRings.set(buttery, butteryRing(points(buttery)))
 // The boathouses and houses below Banhams Close stand square to their own fronts.
 for (const [id, ring] of boatRings) openRings.set(id, ring)
 // The shops of 15 and 16 Bridge Street stand back under two jetties, with a way in to Jordan’s Yard.
