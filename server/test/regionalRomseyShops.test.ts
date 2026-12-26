@@ -14,6 +14,7 @@ import {
   slateRange,
   vicarage,
 } from '../../client/src/three/regional/romseyShopsPlan'
+import { foundationLevel } from '../../client/src/three/foundations'
 import { streetClear } from '../../client/src/three/streetPlan'
 import type { Feature, Vec2 } from '../../client/src/geo'
 
@@ -38,7 +39,7 @@ test('the Mill Road shops from 226 to 270 draw finite shapes within their budget
     const finite = (...p: number[]) => assert.ok(p.every(Number.isFinite), id)
     k.at = (x, y, z, yaw, inner) => (finite(x, y, z, yaw), inner())
     k.place = (_level, inner) => inner()
-    k.ground = () => 0
+    k.ground = () => foundationLevel(site(id))
     k.box = (x, y, z, w, h, d, finish) => {
       finite(x, y, z)
       assert.ok(Math.min(w, h, d) > 0, `${id}: ${finish} ${[x, y, z, w, h, d]}`)
