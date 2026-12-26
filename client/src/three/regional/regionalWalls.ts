@@ -56,6 +56,7 @@ import { westRoadMusicSolids } from './westRoadMusicPlan'
 import { toiletSolids } from './commonToiletsPlan'
 import { newSquareSolids } from './newSquarePlan'
 import { eastHouseSolids } from './jesusEastHousePlan'
+import { lodgeSolids } from './mastersLodgePlan'
 
 // What walkers and routes have to go round in the eight newer districts:
 // walls, hedges, railings, shut gates, posts and seats. None is on the map.
@@ -108,6 +109,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // The Courtyard in Sturton Street has a stair, stores, seats and an open gate.
 // St Martin's on Suez Road reaches past its outline and has a garage, a fence and bollards.
 // No. 128 opposite has a garage behind it and shrubs in front.
+// The Master's Lodge of St John's College has a wall along Bridge Street and open gates.
 // Chapel Court at Jesus College has an iron screen, Second Court two clipped yews.
 // Merton House has a garden wall and a yard wall. Merton Hall has window bays and
 // the Old Library of St John's buttresses that stand outside the mapped outline.
@@ -142,6 +144,7 @@ export const regionalWalls = [
   ...earlStreetSolids,
   ...sturtonYardSolids,
   ...jesusCourtSolids,
+  ...lodgeSolids,
   ...mertonSolids,
   ...mertonHallSolids,
   ...thirdCourtSolids,
