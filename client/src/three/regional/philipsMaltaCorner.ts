@@ -4,7 +4,7 @@ import { panel } from '../wallPanel'
 import { bar, box4, facade, lights, pane } from './kingstonTerraces'
 import { apron, gutter, inRow, letters, lid, pavement, pipe, roof, run, stack, wallTo } from './romseyShopParts'
 import { along, pave } from './placeParts'
-import { as, band, corbel, gable, lead, ledge, white } from './philipsMillParts'
+import { as, band, corbel, gable, lead, ledge, lit, white } from './philipsMillParts'
 import { malta, maltaCorner } from './philipsMillPlan'
 
 // 286 and 286A Mill Road, at the west corner of Malta Road.
@@ -12,14 +12,16 @@ import { malta, maltaCorner } from './philipsMillPlan'
 // 3 March 2023 and 3 October 2020, the side on Malta Road with the stores behind:
 // https://www.geograph.org.uk/photo/7640156 and https://www.geograph.org.uk/photo/6927553
 // Heights come from the 2019 survey. The back towards the gardens is an estimate.
-const brick = 'stock:#fff8e8',
+// The photographs show a paler brick than the scan, so its walls are drawn brighter by `pale`.
+const brick = 'stock:#f7f9ec',
+  pale = 1.68,
   shade = as('gault:#a99578'),
   garden = as('brick:#8a6652'),
-  tiles = as('plain:#62493e'),
+  tiles = as('plain:#5c4a3f'),
   warm = as('plain:#735042'),
   bright = as('plain:#8a5442'),
-  maroon = '#754a40',
-  deep = '#543a35',
+  maroon = '#6f5047',
+  deep = '#4e3b37',
   tarmac = 'asphalt:#a29c95',
   curtain = 'glass:#aaa79c'
 const eaves = 5.6,
@@ -37,13 +39,15 @@ export function maltaHouse(k: Kit, site: Feature) {
   inRow(k, site, maltaCorner, () => {
     const foot = k.scope === 'building' ? -0.12 : -0.5,
       grade = (u: number, out = 0.3) => pavement(k, maltaCorner, u, out)
-    front(k, foot, grade)
-    side(k, foot)
-    roofs(k)
-    shop(k, foot, grade(0.8, 0.6))
-    bay(k, foot)
-    store(k, foot)
-    yard(k, foot, grade)
+    lit(k, brick, pale, () => {
+      front(k, foot, grade)
+      side(k, foot)
+      roofs(k)
+      shop(k, foot, grade(0.8, 0.6))
+      bay(k, foot)
+      store(k, foot)
+      yard(k, foot, grade)
+    })
     apron(k, [-1.7, long + 0.5], 4.1, tarmac)
     if (k.scope !== 'building')
       pave(
@@ -338,7 +342,7 @@ function store(k: Kit, foot: number) {
   wallTo(k, line[0], line[1], [foot, high], shade)
   wallTo(k, line[2], line[3], [foot, high], shade)
   run(k, line[1], line[2], (w) => {
-    const face = '#6c473d',
+    const face = '#624b44',
       post = '#533730'
     panel(k, w / 2, (foot + low) / 2, 0, w, low - foot, face)
     // Windows over boards, each in its own frame.

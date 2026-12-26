@@ -15,6 +15,20 @@ export const white = '#ecebe6',
   black = '#26282a',
   lead = 'metal:#74787a'
 
+/** Draw with the loose faces of one finish brighter than its scan. Boxes keep the scan. */
+export function lit(k: Kit, tint: string, gain: number, paint: () => void) {
+  const plain = k.tri,
+    own = Object.hasOwn(k, 'tri')
+  k.tri = (a, b, c, colour, uv, shade) =>
+    plain.call(k, a, b, c, colour, uv, colour === tint ? [gain, gain, gain] : shade)
+  try {
+    paint()
+  } finally {
+    if (own) k.tri = plain
+    else delete (k as { tri?: Kit['tri'] }).tri
+  }
+}
+
 /** A line of places moved outwards, with mitred corners. It runs left to right as seen from outside. */
 export function outset(line: Vec2[], by: number): Vec2[] {
   const normal = (i: number): Vec2 => {

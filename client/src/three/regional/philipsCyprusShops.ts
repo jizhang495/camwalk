@@ -29,6 +29,7 @@ import {
   gable,
   lead,
   ledge,
+  lit,
   slopeWall,
   white,
 } from './philipsMillParts'
@@ -541,7 +542,7 @@ function rear298(k: Kit, f: number, E: (d: number) => Vec2, W: (d: number) => Ve
   )
 
   // Block at the end in orange brick under a slope to the east.
-  const orange = as('gault:#c08e5e'),
+  const orange = as('gault:#a9866f'),
     [from, to] = [yard298.to, 26.9],
     [side, tall] = [5.55, 6.5]
   const window = (x: number, y: number, w = 1.15, h = 1.15): Opening => ({
@@ -598,13 +599,13 @@ function rear298(k: Kit, f: number, E: (d: number) => Vec2, W: (d: number) => Ve
     )
 }
 
-const weathered = as('gault:#a08d6e'),
-  redBrick = as('brick:#97503c'),
-  graphite = '#3d4244'
+const weathered = as('gault:#aaa07f'),
+  redBrick = as('brick:#804b30'),
+  graphite = '#565c59'
 /** 300: a broad gault house above one long shop front. */
 export function gaultShop(k: Kit, site: Feature) {
   if (site.points.length !== 4) return false
-  inRow(k, site, cyprusEast, () => {
+  const paint = () => {
     const f = foot(k),
       base = pavement(k, cyprusEast, 5),
       wide = 11.33,
@@ -708,7 +709,8 @@ export function gaultShop(k: Kit, site: Feature) {
     wings(k, f)
     funeral(k, f, base, [low, high])
     apron(k, [-0.4, wide + 0.6], 1.5, 'asphalt:#a29c95')
-  })
+  }
+  inRow(k, site, cyprusEast, () => lit(k, weathered, 1.25, paint))
   return true
 }
 /** Flat head of red bricks on end. */
