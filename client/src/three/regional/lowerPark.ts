@@ -418,22 +418,21 @@ function tunnel(k: Kit, f: Frame, h: Home) {
     ])
       k.tri(ring[i], ring[j], ring[m], tint, [uv[i], uv[j], uv[m]], [light[i], light[j], light[m]])
   }
-  // White paint behind both ends. Daylight does not reach the middle.
-  const paint = 'paintedStock:#c4c0b3'
+  // Bare brick at both ends, as in photograph 6833058. Daylight does not reach the middle.
   for (const [from, to, near, far] of [
-    [0, 0.17, 0.9, 0.7],
-    [0.17, 0.5, 0.62, 0.45],
-    [0.5, 0.83, 0.45, 0.62],
-    [0.83, 1, 0.7, 0.9],
+    [0, 0.17, 0.82, 0.5],
+    [0.17, 0.5, 0.5, 0.3],
+    [0.5, 0.83, 0.3, 0.5],
+    [0.83, 1, 0.5, 0.82],
   ]) {
-    side(middle(a, d, from), middle(a, d, to), from > 0.1 && to < 0.9 ? brick : paint, near, far)
-    side(middle(b, c, to), middle(b, c, from), from > 0.1 && to < 0.9 ? brick : paint, far, near)
+    side(middle(a, d, from), middle(a, d, to), brick, near, far)
+    side(middle(b, c, to), middle(b, c, from), brick, far, near)
   }
   const at = ([x, z]: Vec2): P => [x, high, z]
-  k.tri(at(a), at(b), at(c), 'matte:#a39884')
-  k.tri(at(a), at(c), at(d), 'matte:#a39884')
-  k.tri(at(c), at(b), at(a), 'matte:#a39884')
-  k.tri(at(d), at(c), at(a), 'matte:#a39884')
+  k.tri(at(a), at(b), at(c), 'matte:#7d7362')
+  k.tri(at(a), at(c), at(d), 'matte:#7d7362')
+  k.tri(at(c), at(b), at(a), 'matte:#7d7362')
+  k.tri(at(d), at(c), at(a), 'matte:#7d7362')
   if (k.scope === 'district') pave(k, [a, b, c, d], 0.034, flags)
 }
 
@@ -672,9 +671,9 @@ export function cottages(k: Kit, site: Feature) {
     if (site.id === 'w100417621') {
       for (const line of kerbWalls) lowWall(k, line)
       trees.forEach((at, i) => maple(k, at, i))
-      lamp(k, lamps[0])
+      heritageLamp(k, lamps[0])
     }
-    if (site.id === 'w100417644') lamp(k, lamps[1])
+    if (site.id === 'w100417644') heritageLamp(k, lamps[1])
   }
   return true
 }
@@ -882,7 +881,7 @@ export function tallCottage(k: Kit, site: Feature) {
     )
   }
   clipped(k, hedgeLine, hedge.h, hedge.d, '#86a85c')
-  lamp(k, lamps[2])
+  heritageLamp(k, lamps[2])
   return true
 }
 
@@ -922,7 +921,7 @@ function picket(k: Kit, line: Vec2[]) {
   })
 }
 /** Black column with a square glazed lantern under a ball. */
-function lamp(k: Kit, [x, z]: Vec2) {
+export function heritageLamp(k: Kit, [x, z]: Vec2) {
   const post = 'metal:#1d2022'
   rigid(k, k.ground(x, z), () =>
     k.at(x, 0, z, 0.6, () => {

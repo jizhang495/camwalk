@@ -2,7 +2,11 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
+import { backAt, kerbAt } from '../../client/src/three/regional/sturtonEdges'
 import { streetClear } from '../../client/src/three/streetPlan'
+import * as street from '../../client/src/three/regional/places/plans/lowerParkStreet'
+import * as garden from '../../client/src/three/regional/places/plans/parkStreetGarden'
+import { walkingRoute } from '../../client/src/geo/walkingRoute'
 import {
   backLine,
   bollards,
@@ -10,6 +14,7 @@ import {
   fromAxis,
   frontLine,
   frontOf,
+  gardenFence,
   homes,
   kerbWalls,
   lamps,
@@ -88,5 +93,46 @@ test('both passages of Lower Park Street lead to the garden, between solid walls
       [u, v] = [(b[1] - a[1]) / d, (a[0] - b[0]) / d]
     for (const s of [-1.6, -0.75, 0.75, 1.6])
       assert.ok(!streetClear(x + u * s, z + v * s, 0.33), 'no wall beside the passage of ' + no)
+  }
+})
+
+test('the street, its gates and the shared garden stay open between their furniture', () => {
+  // Both pavements, from the corner of Park Street to the paths of the Green.
+  for (const side of [-1, 1] as const)
+    for (let s = 5; s < street.end - 4; s += 0.5) {
+      if (street.open[side].some(([a, b]) => s > a - 0.5 && s < b + 0.5)) continue
+      const [kerb, back] = [kerbAt(street.edges[side], s), backAt(street.edges[side], s)]
+      const free = [0.2, 0.35, 0.5, 0.65, 0.8].some((t) =>
+        streetClear(...street.at(s, side * (kerb + (back - kerb) * t)), 0.3)
+      )
+      // The barrier before the school gate stands on the pavement, and people step round it.
+      const gate = side < 0 && s > 17 && s < 22
+      assert.ok(free || gate, `no room on side ${side} at ${s}`)
+    }
+  const things = [...street.bikes, ...street.bins, ...street.cars, ...garden.bikes, garden.table].map(
+    ({ at }) => at
+  )
+  for (const p of [
+    ...things,
+    street.lamp,
+    street.column.at,
+    street.cycleSign.at,
+    garden.barbecue,
+    garden.sign.at,
+    ...gardenFence,
+  ])
+    assert.ok(!streetClear(...p, 0.33), 'nothing at ' + p)
+  const last = walkingRoute([163, -560], [159.4, -650.9]).at(-1)!
+  assert.ok(gap(last, [159.4, -650.9]) < 2, 'no way to the school gate')
+  for (const id of ['w1383797167', 'w1383797168', 'w612275852', 'w127718138']) {
+    const { points } = region.roads.find((f) => f.id === id)!
+    points.slice(1).forEach((b, i) => {
+      const a = points[i],
+        n = Math.ceil(gap(a, b))
+      for (let j = 1; j < n; j++) {
+        const p: Vec2 = [a[0] + ((b[0] - a[0]) * j) / n, a[1] + ((b[1] - a[1]) * j) / n]
+        assert.ok(streetClear(...p, 0.36), `${id} is shut at ${p}`)
+      }
+    })
   }
 })

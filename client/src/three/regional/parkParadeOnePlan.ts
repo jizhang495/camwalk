@@ -99,7 +99,7 @@ export const apron: Vec2[] = [
   [202.84, -667.61],
 ]
 /** Dense evergreen at the corner, over 3 m high. */
-export const bush = { at: front(-0.05, 0.62), w: 1.55, h: 3.2 }
+export const bush = { at: front(-0.4, 0.62), w: 2.3, h: 3.3 }
 export const frontAt = front
 
 export const houseSolids: Solid[] = [

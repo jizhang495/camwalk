@@ -214,9 +214,10 @@ const place = (no: number, side: number, distance: number): Vec2 => {
   return wall.at(u, outTo(wall, u, distance))
 }
 
-/** Low brick wall along the pavement, in two pieces between the paths to 21, 22 and 23. */
+/** Low brick wall along the pavement, in pieces between the paths to 20, 21, 22 and 23. */
 export const kerbWall = { d: 0.23, h: 0.35 }
 export const kerbWalls: [Vec2, Vec2][] = [
+  [place(20, -0.72, 4.66), place(21, 0.72, 4.66)],
   [place(21, -0.72, 4.66), place(22, 0.72, 4.66)],
   [place(22, -0.72, 4.66), place(23, 0.72, 4.66)],
 ]
@@ -245,6 +246,16 @@ export const hedgeLine: Vec2[] = [
   front43.at(0.05, fence.out - 0.42),
 ]
 
+/**
+ * Boarded fence between the gardens of the two terraces, from the wall on Park Street. It is seen in
+ * photograph 744253, and the height survey shows parts of it as far as the trees.
+ */
+export const gardenFence: Vec2[] = [
+  [148.05, -617.3],
+  [158.5, -616.5],
+  [175.6, -615],
+]
+
 /** Bollards across the end of Park Street, w27421491, from the wall of 19 to the west. */
 export const bollards: Vec2[] = [3.6, 1.35, -0.9, -3.15].map((d) => [141.8 + d * 0.995, -629.6 + d * 0.096])
 
@@ -254,6 +265,7 @@ export const lowerParkSolids: Solid[] = [
   ...lamps.map((p, i) => solidPost('lamp-' + i, p, 0.24, 3)),
   ...trees.map((p, i) => solidPost('tree-' + i, p, 0.34, 3)),
   ...fences.flatMap((line, i) => solidLine('fence-' + i, line, 0.08, fence.h)),
+  ...solidLine('garden-fence', gardenFence, 0.1, 1.75),
   ...solidLine('hedge', hedgeLine, hedge.d, hedge.h),
   ...bollards.map((p, i) => solidPost('bollard-' + i, p, 0.2, 1.1)),
 ].map((s) => ({ ...s, id: 'lower-park-' + s.id }))
