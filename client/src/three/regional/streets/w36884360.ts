@@ -1,12 +1,11 @@
 import type { HomeChange, HomeRow } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
-// Coldham's Lane, 181 to 241 on the north side and 256 to 298 on the south.
+// Coldham's Lane, 179 to 249 on the north side and 256 to 306 on the south.
 //
 // The north side is one council design in five rows: long hipped roofs of brown
 // tiles, yellow gault, a splayed bay under a flat lead top, and a chimney on
-// every second party wall, between two bays. 179 and 243 belong to other
-// districts. The rows run on into them.
+// every second party wall, between two bays.
 //
 // Measured on the Environment Agency 1 m height survey flown on 11 December
 // 2019: eaves, ridges, hipped ends, chimneys, wings, rear rooms, garages, and
@@ -17,7 +16,7 @@ import type { StreetStudy } from '../streetStudies'
 // 203, with the edges of 199, 201 and 205, front and back (August 2024),
 // https://www.rightmove.co.uk/properties/151810823
 // 256 to 272 (21 August 2024), https://www.geograph.org.uk/photo/7928840
-// 288 to 298 (21 August 2024), https://www.geograph.org.uk/photo/7928830
+// 288 to 306 (21 August 2024), https://www.geograph.org.uk/photo/7928830
 // 235 to 241 with their roofs, and the lamp opposite 229, from above 30 Vinery Way
 // (January 2026), https://www.rightmove.co.uk/properties/171409856
 // The pavement and other rows of the same design (22 August 2017),
@@ -176,13 +175,24 @@ export default {
     [9, -1, 40, 'pole'],
   ],
   homes: [
-    // 181 to 193.
+    // 179 to 193.
     fenced(
       {
         ...council,
         ridge: 8.15,
         depth: 9,
         homes: [
+          // A flat extension runs far back, past the side of the house.
+          [
+            'w133269349',
+            'L',
+            {
+              ...open,
+              ...single,
+              add: [{ at: [-1, 5.8, 9, 16.5], wing: [3.3, 3.8] }],
+              paint: '#35506b',
+            },
+          ],
           ['w430376319', 'R', { ...open, paint: '#5b2f2c' }],
           ['w430376322', 'L', { ...beside(8.4, 0.8), ...single, paint: '#e6e3da' }],
           ['w430376325', 'R', { ...behind('wall', 1.1), paint: '#27415a', doorStyle: 'fan' }],
@@ -363,8 +373,8 @@ export default {
       24,
       5.66
     ),
-    // 235 to 241, seen from the air. The roof runs on over 243 to 249. The first two have
-    // newer tiles, and the fronts of 237 and 239 are white.
+    // 235 to 249. 235 to 241 are seen from the air: the first two have newer tiles, and the fronts of
+    // 237 and 239 are white. The box behind the roof of 247 and its low room are in the height survey.
     fenced(
       {
         ...council,
@@ -404,9 +414,18 @@ export default {
             },
           ],
           ['w430376390', 'R', { ...behind('hedge', 1), paint: '#6d2a26', doorStyle: 'fan' }],
+          ['w430376393', 'L', { ...beside(6, 0.8), ...single, paint: '#e6e3da' }],
+          ['w430376395', 'R', { ...behind('hedge', 0.9), glazing: 'mixed', paint: '#2f4a3c' }],
+          [
+            'w430376398',
+            'L',
+            { ...beside(6, 0.9), loft: ['box'], add: [room(0.5, 5.2, 8.75, 13.2, 3.1)], paint: '#3a3d3f' },
+          ],
+          ['w430376399', 'R', { ...behind('wall', 0.9), paint: '#7b2620' }],
         ],
       },
-      24
+      24,
+      5.7
     ),
 
     // 258 and 256 at Vinery Road. The left house has grown at the back, with a
@@ -828,7 +847,7 @@ export default {
         ],
       ],
     },
-    // 298, the right half of a pair with 300.
+    // 300 and 298.
     fenced(
       {
         ...winged,
@@ -836,6 +855,21 @@ export default {
         depth: 6.5,
         ridge: 7.6,
         homes: [
+          [
+            'w856816086',
+            'R',
+            {
+              wall: 'render:#b9c6cf',
+              add: [
+                wing(0, 3.3, 2.9, 6.6, [[0.5, 1.4, 3]], [[0.5, 1.2, 2]]),
+                { at: [0, 3.2, 6.5, 8.6], wing: { eaves: 5.3, ridge: 6.6, roof: 'hip', walls: { rear: { upper: [[0.5, 1, 2]] }, left: {}, right: {} } } },
+                { at: [3.4, 5.7, 6.5, 13.3], wing: { eaves: 2.8, roof: 'flat', walls: { rear: { door: 0.4 }, left: {}, right: {} } } },
+              ],
+              garden: 'open',
+              drive: 'full',
+              paint: '#e6e3da',
+            },
+          ],
           [
             'w133058843',
             'L',
@@ -856,5 +890,92 @@ export default {
       14,
       5.61
     ),
+    // 304 and 302. The outlines have their wings, a little too wide.
+    {
+      ...winged,
+      setBack: 3.2,
+      depth: 6.55,
+      ridge: 7.7,
+      door: 0.6,
+      garden: 'open',
+      drive: 'full',
+      homes: [
+        [
+          'w430376438',
+          'R',
+          {
+            wall: 'render:#e6e1d6',
+            stretch: [0, 1.07],
+            side: false,
+            add: [wing(0, 3.4, 3.2, 6.8, [[0.5, 1.5, 3]], [[0.55, 1.1, 2]])],
+            paint: '#5b2f2c',
+          },
+        ],
+        [
+          'w133058847',
+          'L',
+          {
+            edge: 3,
+            wall: 'render:#e4dcc6',
+            stretch: [1.11, 0],
+            side: false,
+            add: [wing(1.7, 5.05, 3.2, 6.8, [[0.5, 1.3, 2]], [[0.5, 1.1, 2]])],
+            paint: '#e6e3da',
+          },
+        ],
+      ],
+    },
+    // 306, on the corner of Coldhams Place, with a gabled wing on the right and a low roof beside it.
+    {
+      type: 'postWarSemi',
+      edge: 1,
+      homes: [
+        [
+          'w133058838',
+          'L',
+          {
+            eaves: 5.4,
+            ridge: 7.9,
+            setBack: 2.2,
+            depth: 6.6,
+            roof: 'gable',
+            wall: 'render:#e0d2ac',
+            cover: 'pantile:#6a4639',
+            crest: '#5f3f34',
+            trim: '#f0eee6',
+            gutter: '#2b2b2b',
+            lower: [],
+            upperWindows: [[0.28, 0.8, 1]],
+            add: [
+              {
+                at: [4, 7.8, -2.2, 0],
+                wing: {
+                  eaves: 5.4,
+                  ridge: 7.4,
+                  roof: 'gable',
+                  walls: { front: { upper: [[0.5, 1.8, 3]], lower: [[0.5, 1.8, 3]] }, left: {}, right: {} },
+                },
+              },
+            ],
+            porch: 'lean',
+            hood: 'pantile:#6a4639',
+            walls: {
+              left: {
+                upper: [
+                  [0.3, 0.7, 1],
+                  [0.6, 0.7, 1],
+                ],
+                lower: [[0.45, 0.8, 1]],
+              },
+              right: {},
+            },
+            stack: 'none',
+            garden: 'privet',
+            drive: 'front',
+            paint: '#6d2a26',
+          },
+        ],
+      ],
+    },
   ],
 } satisfies StreetStudy
