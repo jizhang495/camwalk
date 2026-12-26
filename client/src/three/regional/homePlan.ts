@@ -44,6 +44,8 @@ export type Cover = {
   low?: number
   /** Lowest point of the other roof along the stretch. */
   least?: number
+  /** The other wall lies a few centimetres behind this one, which shows. */
+  behind?: boolean
 }
 export type Edge = {
   p: Vec2
@@ -755,13 +757,15 @@ function drafts(
     const main: Vec2 = options.main ?? steps(middle, wide)
     let body = middle
     const low = options.side ?? 2.5
+    // A crooked survey leaves a sliver beside the main walls, which is not a wing.
+    const strip = (part: Vec2[]) => (part.length && bounds(part).u1 - bounds(part).u0 < 0.15 ? [] : part)
     if (main[0] > -Infinity) {
       body = cut(body, [1, 0, -main[0]])
-      if (low !== false) wing(cut(middle, [-1, 0, main[0]]), 'left', low)
+      if (low !== false) wing(strip(cut(middle, [-1, 0, main[0]])), 'left', low)
     }
     if (main[1] < Infinity) {
       body = cut(body, [-1, 0, main[1]])
-      if (low !== false) wing(cut(middle, [1, 0, -main[1]]), 'right', low)
+      if (low !== false) wing(strip(cut(middle, [1, 0, -main[1]])), 'right', low)
     }
     if (front === 0) wingsAt('front', -Infinity, 0, options.front ?? 2.7)
     if (back < Infinity) {
@@ -972,6 +976,17 @@ function hug(part: Vec2[], place: Block['place'], edges: Edge[]) {
   return part
 }
 
+/**
+ * Two walls of a home which face the same way are not one wall seen from both sides. Where the survey
+ * runs a few centimetres off the main block, the outer one shows.
+ */
+function outside(edge: Edge, e: Edge) {
+  const [du, dv] = [e.q[0] - e.p[0], e.q[1] - e.p[1]]
+  if ((edge.q[0] - edge.p[0]) * du + (edge.q[1] - edge.p[1]) * dv <= 0) return false
+  const [u, v] = [(edge.p[0] + edge.q[0]) / 2 - e.p[0], (edge.p[1] + edge.q[1]) / 2 - e.p[1]]
+  return (u * dv - v * du) / Math.hypot(du, dv) > 0.028
+}
+
 // Party walls. Use the drawn main blocks where both are in the plan and the
 // surveyed outline for any other building.
 function join(plans: Iterable<Draft>, walls: Grid, sites: Neighbours) {
@@ -1002,6 +1017,7 @@ function join(plans: Iterable<Draft>, walls: Grid, sites: Neighbours) {
               joined: false,
               low: other.wing?.open,
               least: Math.min(top, ...heights),
+              behind: outside(edge, e),
             })
           }
       }

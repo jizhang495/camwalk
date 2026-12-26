@@ -11,6 +11,7 @@ import {
   Homes,
   bayRing,
   endBays,
+  homePlans,
   homeSolids,
   planHomes,
   porchFeet,
@@ -26,7 +27,7 @@ import type { HomeChange, HomeRow, HomeType } from '../../client/src/three/regio
 import { yardItems } from '../../client/src/three/regional/homeTerracePlan'
 import { homeGables } from '../../client/src/three/regional/homeVillaPlan'
 import { studies } from '../../client/src/three/regional/streetStudies'
-import { paintHome } from '../../client/src/three/regional/suburbanHome'
+import { bayHeads, paintHome, threshold } from '../../client/src/three/regional/suburbanHome'
 import { Faces, bare } from './homeChecks'
 
 // Options which several streets asked for. A pair has its two homes side by side: `doors` names their doors.
@@ -460,4 +461,31 @@ test('Sashes of a stone bay can have curved heads, in a low bay and a tall one',
     // stone in place of the frame over each side.
     assert.equal(count(true) - count(false), storeys * 3 * (4 + 8 + 2))
   }
+})
+
+test('A lean-to over a bay clears its windows where the door steps go down', () => {
+  const row = homePlans.get('w162295178')!
+  const lowest = row.reduce((a, b) => (threshold(b) < threshold(a) ? b : a))
+  assert.ok(threshold(lowest) < -0.4, 'the ground still falls along this row')
+  const roof = drawn(lowest, coat(lowest.options.cover!).tint).filter((f) =>
+    f.at.some((p) => p[2] > 0.3 && p[1] < 3.6)
+  )
+  const { lower } = bayHeads(lowest, lowest.bay!)
+  // The stone over the windows is 8 cm high and the tiles are 24 cm further out.
+  assert.ok(span(roof, 1)[0] > lower - 0.1, span(roof, 1)[0] + ' over ' + lower)
+})
+
+test('The walls of a side wing do not disappear where the survey is a few centimetres out', () => {
+  // A strip of 5 cm at the left is left out, and the wing at the right is kept.
+  const places = (id: string) => homePlans.get(id)![0].wings.map((w) => w.place)
+  assert.deepEqual(places('w161867964'), ['right'])
+  // The side wing starts 8 cm outside the main wall, so that part of its own wall shows.
+  const [plan] = homePlans.get('w165739833')!
+  const wing = plan.wings.find((w) => w.place === 'right')!
+  const outer = wing.edges.find((e) => e.face === 'right' && e.p[1] < 0.1)!
+  assert.ok(outer.p[0] < plan.main.edges.reduce((u, e) => Math.max(u, e.p[0]), 0) + 0.01)
+  assert.deepEqual(
+    outer.covers.map((c) => c.behind),
+    [true]
+  )
 })

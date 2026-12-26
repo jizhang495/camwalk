@@ -775,8 +775,11 @@ export function paintDoor(k: Kit, plan: HomePlan, o: Hole, wall: (y: number) => 
   voussoirs(k, x, top - r, r, deep, brick, around)
 }
 
-/** Roof, posts or glazing in front of the door. */
-export function paintPorch(k: Kit, plan: HomePlan, threshold: number) {
+/**
+ * Roof, posts or glazing in front of the door. `bayHead` is the top of the lower windows in the bay,
+ * over which a lean-to can run.
+ */
+export function paintPorch(k: Kit, plan: HomePlan, threshold: number, bayHead = 0) {
   const { options, door, wide, side, bay, far, seed } = plan
   const { porch = 'none', hood } = options
   const trim = options.porchPaint ?? options.trim ?? '#e9e8e1'
@@ -907,7 +910,9 @@ export function paintPorch(k: Kit, plan: HomePlan, threshold: number) {
     if (!over) ({ l: from, r: to, out } = small)
     else if (small.shared === 0) from = 0
     else if (small.shared === 1) to = wide
-    leanRoof(k, plan, from, to, out, threshold + 2.36, threshold + 2.36 + out * 0.62, cover)
+    // It hangs from the door step, but clears the stone over the windows of a bay where the ground falls.
+    const low = over ? Math.max(threshold + 2.36, bayHead + 0.08 + 0.01 - 0.24 * 0.62) : threshold + 2.36
+    leanRoof(k, plan, from, to, out, low, low + out * 0.62, cover)
     if (options.fret) paintFret(k, plan, threshold, threshold + 2.34)
     else if (!over && options.porchFoot) paintFeet(k, plan, threshold, threshold + 2.3, trim)
     else if (!over && !far)

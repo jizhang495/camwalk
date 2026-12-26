@@ -436,7 +436,7 @@ function paintBlock(k: Kit, plan: HomePlan, block: Block) {
       block === plan.main
         ? []
         : edge.covers
-            .filter((c) => !c.joined && !c.low && c.top > wing!.eaves - 0.3)
+            .filter((c) => !c.joined && !c.low && !c.behind && c.top > wing!.eaves - 0.3)
             .sort((s, t) => s.from - t.from)
     if (shut.some((c) => c.to - c.from > w * 0.8)) {
       // A gable or the high side of a lean-to shows over a lower roof against it.
@@ -945,7 +945,7 @@ export function paintHome(k: Kit, plan: HomePlan) {
     }
     if (inStreet) paintSeam(k, plan)
     const step = threshold(plan, inStreet)
-    if (options.doorStyle !== 'garage') paintPorch(k, plan, step)
+    if (options.doorStyle !== 'garage') paintPorch(k, plan, step, plan.bay && bayHeads(plan, plan.bay).lower)
     paintSteps(k, plan, step)
     const ground = inStreet ? Math.min(0, step - 0.1) : 0
     for (const bay of frontBays(plan))
