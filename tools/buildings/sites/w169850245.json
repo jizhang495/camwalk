@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Eastern catslide roof seen from Madingley Road",
+      "address": "Bulstrode Gardens, east side near the junction, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s59494/22-01870-HFUL%2015%20Bulstrode%20Gardents.pdf",
+      "windows": "Cambridge City Council’s report of 14 June 2022, sections 2.1–3.1 and 8.3, describes a side slope down to a single storey facing the junction, a hip, flat and hipped rear additions, a porch and bay glazing. The undated Bidwells description records brick, tiles and two front rooms with bays. https://www.bidwells.co.uk/properties/bulstrode-gardens-cambridge-cb3-0en/rps_bid-CAM180358/ Sheet 2 of the May 2024 Wilberforce parking scheme confirms the L-shaped footprint. https://www.greatercambridge.org.uk/asset-library/Sustainable-Transport/Active-Travel-Projects/Resident-Parking-Schemes/Wilberforce/Wilberforce-RPS-Technical-drawing-section-details.pdf#page=2"
+    }
+  ],
+  "issues": [
+    "The committee granted a roof alteration and extensions in June 2022. Completion is unverified, so the model uses the form described before the works. https://democracy.cambridge.gov.uk/ieListDocuments.aspx?CId=181&MeetingId=4165",
+    "The Environment Agency 2022 composite gives 4.6–6.8 m. No dated exterior photograph was verified. The lower eave, widths and locations of each addition, porch, bay depths, window spacing and roof colours are estimated. The review view stays on the public footway because the council describes Bulstrode Gardens as private."
+  ]
+}
