@@ -18,7 +18,7 @@ import type { StreetStudy } from '../streetStudies'
 //   https://www.geograph.org.uk/photo/6757214 (18 February 2021)
 // 72 to 94, 122 to 134, 121 to 135, most door colours and all rear walls are
 // estimates. 124 and 126 are infills after the war by their energy records.
-const usual = 'gault:#a59471',
+const usual = 'gault:#9f8f6d',
   sooty = 'gault:#7f7156',
   pale = 'gault:#c0ae86',
   red = 'brick:#a4553d'
@@ -97,10 +97,44 @@ const arches = {
   pots: 4,
   potColour: '#b0573c',
   garden: 'none',
+  yard: { deep: 19, kind: 'fence', gate: 'left' },
 } satisfies Partial<HomeRow>
 
 export default {
   tarmac: true,
+  // The kerbs are in places/plans/rossStreet.ts. The west kerb stands 1.5 to 2.8 m from
+  // the mapped line, so cars on that side stand closer to it. Which bays are taken is
+  // illustrative. Pole and lamps from the photographs of 2016 to 2023.
+  posts: [
+    [0, -1, 14, 'lamp'],
+    [0, 1, 101, 'lamp'],
+    [0, -1, 197, 'pole'],
+    [1, -1, 9, 'lamp'],
+  ],
+  parking: [
+    [0, 13.5, 2.4, 1],
+    [0, 19, 2.4, 4],
+    [0, 30.5, 2.4, 0],
+    [0, 36, 2.4, 5],
+    [0, 46.5, 2.4, 2],
+    [0, 57.5, 2.4, 6],
+    [0, 63.5, 2.4, 3],
+    [0, 73, 2.4, 1],
+    [0, 79, 2.4, 5],
+    [0, 88.5, 2.4, 0],
+    [0, 107.5, 2.4, 4],
+    [0, 113, 2.4, 2],
+    [0, 119, 2.4, 6],
+    [0, 140.5, 2.4, 1],
+    [0, 146.5, 2.4, 3],
+    [0, 157, 2.4, 0],
+    [0, 162.5, 2.4, 5],
+    [0, 173, 2.4, 2],
+    [0, 95.5, -1.5, 3],
+    [0, 131.5, -1.05, 6],
+    [0, 168, -1.35, 4],
+    [0, 188, -1.9, 1],
+  ],
   homes: [
     // East side, from St Philip's Road. Sooty brick, painted bays with flat tops.
     // The outline steps back behind the shorter rear wing of the corner house.
@@ -115,8 +149,16 @@ export default {
           {
             edge: 4,
             each: {
-              0: { paint: '#27333f', bay: bay('#e6dfcc'), outrigger: { two: 3, one: 2, wide: 3.2, roof: 'shed' } },
-              1: { paint: '#e4dcc4', bay: bay('#ddd19f'), outrigger: { two: 3, one: 2, wide: 3.2, roof: 'shed' } },
+              0: {
+                paint: '#27333f',
+                bay: bay('#e6dfcc'),
+                outrigger: { two: 3, one: 2, wide: 3.2, roof: 'shed' },
+              },
+              1: {
+                paint: '#e4dcc4',
+                bay: bay('#ddd19f'),
+                outrigger: { two: 3, one: 2, wide: 3.2, roof: 'shed' },
+              },
               2: {
                 paint: '#5b2a28',
                 bay: bay('#e5dccb', '#34403a'),
@@ -153,8 +195,16 @@ export default {
           {
             each: {
               0: { paint: '#3a4a40', outrigger: { two: 2.5, one: 1.5, wide: 2.3 } },
-              1: { paint: '#7a2f2b', bay: bay(cream), outrigger: { two: 3, one: 1.5, wide: 2.6, roof: 'shed' } },
-              2: { paint: '#24303d', garden: 'privet', outrigger: { two: 3, one: 1.5, wide: 2.6, roof: 'shed' } },
+              1: {
+                paint: '#7a2f2b',
+                bay: bay(cream),
+                outrigger: { two: 3, one: 1.5, wide: 2.6, roof: 'shed' },
+              },
+              2: {
+                paint: '#24303d',
+                garden: 'privet',
+                outrigger: { two: 3, one: 1.5, wide: 2.6, roof: 'shed' },
+              },
               3: { paint: '#d9d5c8', outrigger: { one: 3, side: 'door' }, stack: 'none' },
             },
           },
@@ -271,7 +321,9 @@ export default {
       door: 0.72,
       pots: 4,
       garden: 'wall',
-      outrigger: { two: 3, one: 2, wide: 3.1, roof: 'shed' },
+      // The survey puts the stacks over the paired doors and the wings on the other side.
+      stack: 'door',
+      outrigger: { side: 'far', two: 3, one: 2, wide: 3.1, roof: 'shed' },
       homes: [
         [
           'w129685988',
@@ -296,7 +348,7 @@ export default {
                 paint: '#e4e1d8',
                 garden: 'open',
                 stack: 'none',
-                outrigger: { one: 2.5 },
+                outrigger: { side: 'far', one: 2.5 },
               },
               5: {
                 wall: 'gault:#a48f6c',
@@ -311,9 +363,9 @@ export default {
                 paint: '#3f5a6c',
                 garden: 'open',
                 stack: 'none',
-                outrigger: { one: 2.5 },
+                outrigger: { side: 'far', one: 2.5 },
               },
-              6: { paint: '#7b8f93' },
+              6: { paint: '#7b8f93', stack: 'none' },
               7: { paint: '#e4e1d8', garden: 'hedge' },
               8: { paint: '#24303d', garden: 'hedge' },
               9: {
