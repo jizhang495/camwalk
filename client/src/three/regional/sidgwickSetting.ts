@@ -46,7 +46,6 @@ export const patches: Patch[] = [
       [-492.3, 150.9],
       [-485.4, 201.4],
       [-545.2, 201.4],
-      [-545.2, 198.8],
     ],
   },
   {
@@ -290,8 +289,8 @@ export const yards: Patch[] = [
     ring: [
       [-623.6, 378.2],
       [-624, 369.4],
-      [-617.2, 371.2],
-      [-616.4, 378.2],
+      [-616, 370.6],
+      [-614.9, 378.2],
     ],
   },
   {
@@ -319,12 +318,11 @@ export const gardenWall: { line: Vec2[]; high: number; deep: number } = {
 
 /** Conifers and broad trees by height, crown radius and girth. */
 export const settingTrees: Record<'hawking' | 'law' | 'lectures' | 'economics', Planted[]> = {
-  hawking: [
-    { at: [-548.4, 148.6], kind: 'broad', h: 13.4, r: 4.4, girth: 0.34 },
+  hawking: [{ at: [-548.4, 148.6], kind: 'broad', h: 13.4, r: 4.4, girth: 0.34 }],
+  // The first two stand north of the garden wall.
+  law: [
     { at: [-541.6, 199], kind: 'broad', h: 9.6, r: 3, girth: 0.2 },
     { at: [-498.4, 209.4], kind: 'broad', h: 9.2, r: 3.4, girth: 0.22 },
-  ],
-  law: [
     { at: [-551.6, 217.4], kind: 'broad', h: 9.6, r: 3.6, girth: 0.24 },
     { at: [-491.4, 236.4], kind: 'broad', h: 7, r: 2.2, girth: 0.16 },
     { at: [-484.4, 232.6], kind: 'broad', h: 11.4, r: 3.3, girth: 0.26 },

@@ -13,7 +13,7 @@ function conifer(k: Kit, { at: [x, z], h, r, girth, kind }: Planted) {
   const red = kind === 'redwood',
     tints = red ? ['#8b9c6e', '#9cad7e', '#788a5f', '#aab786'] : ['#7a9a8c', '#8ba99b', '#6a8c7e', '#9ab2a4'],
     bark = red ? 'matte:#6b4a3c' : 'matte:#6a5b4e',
-    heart = red ? 'grass:#4d5f3f' : 'grass:#46604f',
+    heart = red ? 'grass:#7b9065' : 'grass:#76917c',
     low = red ? 0.9 : 0.8
   // Boughs form uneven storeys, so the outline is never a plain cone.
   const reach = (t: number) => r * (red ? Math.min(1, 0.74 + t * 2) * (1 - t) ** 0.72 : (1 - t) ** 0.85) + 0.12
@@ -75,9 +75,11 @@ export function plant(k: Kit, p: Planted) {
     clear: birch ? 1.7 : Math.min(2.4, p.h * 0.32),
     radius: p.r,
     leaves: Math.round(p.h * p.r * (birch ? 34 : 22)),
-    size: birch ? 0.3 : 0.62,
+    size: birch ? 0.3 : 0.74,
     girth: p.girth,
     bark: birch ? 'matte:#d9d6cb' : court.bark,
-    tints: birch ? ['#cfdc92', '#dbe3a2', '#bccc80'] : court.tints,
+    tints: birch ? ['#cfdc92', '#dbe3a2', '#bccc80'] : ['#a9c486', '#bcd397', '#94b174', '#c9d9a2'],
+    // Leaves inside the crown close it against the sky.
+    core: p.kind === 'broad' ? 'grass:#7f9c60' : undefined,
   })
 }

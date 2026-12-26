@@ -22,7 +22,7 @@ const under = -0.048,
 const finishes: Record<Patch['ground'], string> = {
   lawn: 'grass:#78a556',
   drive: 'asphalt:#c6c1b7',
-  setts: 'setts:#9b9c9d',
+  setts: 'setts:#a6b0bd',
   slabs: 'flags:#c4c4bb',
 }
 const brick = 'stock:#b7a089',
