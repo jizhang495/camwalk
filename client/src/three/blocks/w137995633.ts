@@ -15,7 +15,8 @@ import {
   shapedGable,
   tudor,
 } from '../regional/clareCourtParts'
-import { door, lights, onFront, sash, sill, stack, wall, type Bands, type Site } from '../regional/gwydirParts'
+import { door } from '../regional/clareDoor'
+import { lights, onFront, sash, sill, stack, wall, type Bands, type Site } from '../regional/gwydirParts'
 import type { BuildingDetail } from './types'
 
 // Castlebrae, Castle Court of Clare College, built in 1889 for Agnes Lewis and Margaret
@@ -127,10 +128,7 @@ function main(k: Kit, s: Site, y: number) {
   downpipe(k, p7[0] - 0.2, s.grade(p7[0], 0.4), top - 0.3, p7[1] + 0.09, wine, 0.055)
   // Garden side: a wide gable, a chimney and the lower kitchen wing.
   const len = Math.hypot(p12[0] - p11[0], p12[1] - p11[1]),
-    on = (d: number): Vec2 => [
-      p11[0] + ((p12[0] - p11[0]) * d) / len,
-      p11[1] + ((p12[1] - p11[1]) * d) / len,
-    ]
+    on = (d: number): Vec2 => [p11[0] + ((p12[0] - p11[0]) * d) / len, p11[1] + ((p12[1] - p11[1]) * d) / len]
   const wide = 7.95
   side(k, s, p11, on(wide), {
     tops: y + 6.8,
@@ -230,6 +228,10 @@ function main(k: Kit, s: Site, y: number) {
   wall(k, s, back(ends[1] - 3.8), p13, { tops: y + 6.6, bands, base: y + 6.19 })
 
   const roof = { paint: redTile, trim: board, gutter: wine }
+  // Ends of the roofs that stand clear of the lower ones beside them.
+  side(k, s, [-7.9, -8.6], [-7.9, -0.75], { tops: [[0, top], [3.925, y + crest], [7.85, top]], bands, base: top - 0.6 }) // prettier-ignore
+  wall(k, s, [6.36, -8.4], [6.36, -14.4], { tops: y + 7.1, bands, base: y + 5.9 })
+  wall(k, s, [0.08, -14.4], [0.08, -8.4], { tops: y + 7.1, bands, base: y + 5.9 })
   ridged(k, s, { ...roof, from: -8, to: 10.35, near: -0.75, far: -8.6, eaves: top, ridge: y + crest, boards: 'near', over: [0, -0.2] }) // prettier-ignore
   ridged(k, s, { ...roof, turn: true, from: -14.45, to: -0.3, near: 6.4, far: 0.04, eaves: y + 7.1, ridge: y + crest, out: 0.12, over: [0.12, 0], trim: undefined }) // prettier-ignore
   ridged(k, s, { ...roof, from: p13[0], to: 3.2, near: -5.9, far: -14.75, eaves: y + 6.6, ridge: y + crest - 0.1, hips: [3.3, 0], boards: 'far' }) // prettier-ignore
@@ -324,7 +326,8 @@ function gateTower(k: Kit, s: Site, y: number) {
   archedWall(k, s, [w - thick, -deep], [w - thick, -thick], { ...inner, from: 0.02 + pier - 0.02, to: deep - pier - thick, low: flank.low }) // prettier-ignore
   archedWall(k, s, [thick, -thick], [thick, -deep], { ...inner, from: pier - thick, to: deep - pier - thick, low: flank.low }) // prettier-ignore
   k.box(w / 2, y + 3.76, -deep / 2 - 0.1, w - 0.3, 0.1, deep, '#d9cfb9')
-  for (const x of [1.35, w / 2, w - 1.35]) k.box(x, y + 3.66, -deep / 2 - 0.1, 0.16, 0.14, deep - 0.7, '#5a4030')
+  for (const x of [1.35, w / 2, w - 1.35])
+    k.box(x, y + 3.66, -deep / 2 - 0.1, 0.16, 0.14, deep - 0.7, '#5a4030')
   // Back of the tower above the roofs.
   wall(k, s, [w, -deep - 0.4], [0, -deep - 0.4], { tops: roof + 0.8, bands, base: y + 6.4 })
   for (const [x, sx] of [
@@ -428,7 +431,7 @@ function westWing(k: Kit, s: Site, y: number) {
   wall(k, s, far, low, { tops: y + 2.4, bands })
   wall(k, s, low, [left - 0.05, end], { tops: [[0, y + 2.4], [Math.hypot(low[0] - left + 0.05, low[1] - end), y + 3.2]], bands }) // prettier-ignore
   wall(k, s, [far[0], end], far, { tops: [[0, y + 3.2], [end - far[1], y + 2.4]], bands }) // prettier-ignore
-  ridged(k, s, { from: low[0], to: far[0], near: end, far: low[1], at: end, eaves: [y + 3.2, y + 2.4], ridge: y + 3.2, boards: 'far', paint: redTile, trim: board, gutter: wine, out: 0.15 }) // prettier-ignore
+  ridged(k, s, { from: low[0], to: far[0], near: end, far: low[1], at: end, eaves: [y + 3.2, y + 2.4], ridge: y + 3.2, paint: redTile, out: 0.06 }) // prettier-ignore
 
   const roof = { paint: redTile, trim: board, gutter: wine, ridge: y + 10.5 }
   ridged(k, s, { ...roof, turn: true, from: end, to: -1.95, near: 6.9, far: left, at: 3.3, eaves: [y + 7.05, y + 6.31], boards: 'far', over: [0.12, 0] }) // prettier-ignore

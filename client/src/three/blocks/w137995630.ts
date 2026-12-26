@@ -4,7 +4,8 @@ import { downpipe, plane, side, soldiers, type Item } from '../regional/catharin
 import { archedWall, ridged } from '../regional/clareCourtParts'
 import { saintsBay, saintsPorch, saintsSteps } from '../regional/clareCourtPlan'
 import { cased } from '../regional/clareWhiteHouses'
-import { door, lights, onFront, stack, verge, wall, type Bands, type Site } from '../regional/gwydirParts'
+import { door } from '../regional/clareDoor'
+import { lights, onFront, stack, verge, wall, type Bands, type Site } from '../regional/gwydirParts'
 import { coat, type Point } from '../regional/homeFinish'
 import type { BuildingDetail } from './types'
 
@@ -97,7 +98,7 @@ function paint(k: Kit, s: Site) {
   const [near, nearR] = [-2.15, -2.74]
   side(k, s, [p[0][0], near], [2.6, near], { tops: eaves, bands, items: [...column(0.85), ...floors.slice(1).map((v, i) => window(2.75, 1.05, v, v + [1.75, 1.45][i]))] }) // prettier-ignore
   side(k, s, [w - 2.6, nearR], p[5], { tops: eaves, bands, items: [...column(5.65), ...floors.slice(1).map((v, i) => window(3.75, 1.05, v, v + [1.75, 1.45][i]))] }) // prettier-ignore
-  const gable = (a: Vec2, b: Vec2, front: number, back: number, flip: boolean) => {
+  const gable = (a: Vec2, b: Vec2, front: number, back: number, flip: boolean, rise = 0) => {
     const n = Math.hypot(b[0] - a[0], b[1] - a[1]),
       at = (d: number) => (flip ? d : n - d)
     side(k, s, a, b, {
@@ -108,7 +109,7 @@ function paint(k: Kit, s: Site) {
     const line: Vec2[] = [
       [0, eaves],
       [Math.abs((flip ? front : back) - mid), crest],
-      [n, eaves],
+      [n, eaves + rise],
     ]
     // The gable hangs over a dark moulding.
     const out = 0.18,
@@ -118,21 +119,28 @@ function paint(k: Kit, s: Site) {
       bands: [[99, slatey]],
       base: eaves - 0.02,
       items: [cased(line[1][0], 0.8, y + 12.2, y + 13.7, { panes: 1, rows: 1, casing: '#e4e1d8' })],
-    }, () => verge(k, [[-0.4, eaves - 0.12], [line[1][0], crest + 0.16], [n + 0.4, eaves - 0.12]], 0.16, navy, 0.34, 0.14)) // prettier-ignore
+    }, () => verge(k, [[-0.4, eaves - 0.12], [line[1][0], crest + 0.16], [n + 0.4 * (rise ? 0 : 1), eaves + rise - 0.12]], 0.16, navy, 0.34, 0.14)) // prettier-ignore
     k.at(a[0], 0, a[1], (sign * Math.PI) / 2, () => {
       k.box(n / 2, eaves - 0.05, 0.12, n + 0.3, 0.26, 0.26, navy)
       k.box(n / 2, eaves - 0.24, 0.06, n + 0.2, 0.14, 0.14, navy)
     })
   }
   gable([left - 0.3, rear], p[0], near, rear, false)
-  gable(p[5], [right, rear], nearR, rear, true)
-  side(k, s, [right, rear], [left - 0.3, rear], {
+  // A path cuts off the north corner, so the roof ends higher up there.
+  const cut = p[6][1],
+    nick = p[10][0],
+    rise = ((crest - eaves) * (cut - rear)) / (mid - rear)
+  gable(p[5], [right, cut], nearR, cut, true, rise)
+  side(k, s, [right, cut], [nick, cut], { tops: eaves + rise, bands, items: column(1.5) })
+  side(k, s, [nick, cut], [nick, rear], { tops: [[0, eaves + rise], [cut - rear, eaves]], bands }) // prettier-ignore
+  side(k, s, [nick, rear], [left - 0.3, rear], {
     tops: eaves,
     bands,
-    items: [1.5, 4.4, 7.6, 10.8, 14.2, 17.2].flatMap((x) => column(x)),
+    items: [1.4, 4.4, 7.6, 10.8, 13.4].flatMap((x) => column(x)),
   })
   const roof = { paint: tiles, trim: navy, gutter: navy, cap: '#5c4a42' }
-  ridged(k, s, { ...roof, from: left - 0.3, to: right, near: near - 0.1, far: rear, at: mid, eaves, ridge: crest, over: [0.36, 0.36], out: 0.42 }) // prettier-ignore
+  ridged(k, s, { ...roof, from: left - 0.3, to: nick, near: near - 0.1, far: rear, at: mid, eaves, ridge: crest, over: [0.36, 0], out: 0.42 }) // prettier-ignore
+  ridged(k, s, { ...roof, from: nick, to: right, near: near - 0.1, far: cut, at: mid, eaves: [eaves, eaves + rise], ridge: crest, over: [0, 0.36], out: 0.42 }) // prettier-ignore
 
   // The front block under one wide gable.
   const top = y + 8.6,

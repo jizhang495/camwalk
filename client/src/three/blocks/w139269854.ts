@@ -34,7 +34,7 @@ function paint(k: Kit, s: Site) {
     items: [...doors, ...upper.map((x) => steelLight(x, 1.0, y + 3.05, y + 5.0, [0.85, 0.65, 0.45]))],
   }, () => {
     for (const x of posts) {
-      k.box(x, y + 1.15, 0.0, 0.14, 2.3, 0.06, panelWhite)
+      k.box(x, y + 1.15, 0.0, 0.16, 2.3, 0.06, panelWhite)
       for (const t of [-1, 1]) k.box(x + t * 1.14, y + 1.9, 0.06, 0.12, 0.62, 0.12, '#dfe3dc')
     }
     for (const x of upper) k.box(x, y + 5.18, 0.0, 1.1, 0.34, 0.05, steel)

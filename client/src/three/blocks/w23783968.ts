@@ -54,8 +54,7 @@ function block(k: Kit, s: Site) {
           z = 0.012
         k.tri([l, foot, z], [r, foot, z], [r, top(r), z], panelWhite)
         k.tri([l, foot, z], [r, top(r), z], [l, top(l), z], panelWhite)
-        for (const i of [1, 2, 3])
-          k.box((l + w) / 2, first + i * storey - 0.13, 0.0, w - l, 0.22, 0.05, steel)
+        for (const i of [1, 2, 3]) k.box((l + w) / 2, first + i * storey - 0.13, 0.0, w - l, 0.22, 0.05, steel)
         k.box((l + r) / 2, first - 0.13, 0, wide, 0.24, 0.05, steel)
         k.box((l + w) / 2, y - 0.4, 0.0, w - l, 1.4, 0.03, '#4a3b36')
       }
@@ -109,7 +108,8 @@ function block(k: Kit, s: Site) {
   flap([a[0], 0.15], [58.4, 0.15], [58.36, -7], [a[0], -7])
   flap([50.5, -7], [58.36, -7], p[39], p[0], [50.5, -7.76])
   for (let i = 2; i < 21; i += 2) flap(p[i - 1], p[i], p[i + 1])
-  for (let i = 3; i < 21; i += 2) flap(p[i], [p[i][0], -6.9], [p[Math.min(i + 2, 21)][0], -6.9], p[Math.min(i + 2, 21)])
+  for (let i = 3; i < 21; i += 2)
+    flap(p[i], [p[i][0], -6.9], [p[Math.min(i + 2, 21)][0], -6.9], p[Math.min(i + 2, 21)])
   for (const [l, r] of [
     [q30, q32],
     [q34, q36],
@@ -184,6 +184,8 @@ function southWing(k: Kit, s: Site) {
     items: across.flatMap((x) => [y + 0.6, y + 3.4, y + 6.1].map((v) => steelLight(x - 0.4, 1.3, v, v + 1.6, [0.9, 0.5]))),
   }) // prettier-ignore
   wall(k, s, p[22], p[23], { tops: eaves, bands })
+  // Gable at the back, seen over the corner beside the long block.
+  wall(k, s, [w, back + 0.05], [0, back + 0.05], { tops: [[0, eaves], [w / 2, crest], [w, eaves]], bands, base: eaves - 0.5 }) // prettier-ignore
   // Copper roof, wide over the balcony.
   const over = 0.45,
     lean = (crest - eaves) / (w / 2)
@@ -200,7 +202,8 @@ function southWing(k: Kit, s: Site) {
     from = -0.15,
     to = back + 1.6
   k.box(-out / 2, floor - 0.12, (from + to) / 2, out, 0.2, from - to, '#c4c1b7')
-  for (let z = from - 0.3; z > to; z -= bay) k.box(-out / 2 + 0.15, floor - 0.3, z, out - 0.3, 0.22, 0.22, '#b6b3a9')
+  for (let z = from - 0.3; z > to; z -= bay)
+    k.box(-out / 2 + 0.15, floor - 0.3, z, out - 0.3, 0.22, 0.22, '#b6b3a9')
   const rail = '#1d2022'
   for (const v of [0.12, 1.02]) {
     k.box(-out + 0.06, floor + v, (from + to) / 2, 0.05, 0.05, from - to, rail)

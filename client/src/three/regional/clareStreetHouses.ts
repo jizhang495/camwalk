@@ -3,7 +3,8 @@ import type { Kit } from '../kit'
 import { downpipe, plane, side, type Item } from './catharineParts'
 import { sashes } from './castleStreetHouses'
 import { ridged } from './clareCourtParts'
-import { door, lights, stack, type Bands, type Site } from './gwydirParts'
+import { door } from './clareDoor'
+import { lights, stack, type Bands, type Site } from './gwydirParts'
 import { coat, dim, type Point } from './homeFinish'
 
 // Nos. 10, 12 and 14 to 20 Castle Street, east side, and Hillside behind Chesterton Lane.
@@ -84,7 +85,7 @@ export function fourHouses(k: Kit, s: Site) {
           kit.box(o.x, o.top + 0.14, 0.03, 1.5, 0.28, 0.12, paleBand)
           kit.box(o.x, o.top + 0.33, 0.07, 1.62, 0.1, 0.22, paleBand)
           for (const t of [-1, 1])
-            kit.box(o.x + t * 0.62, (o.low + o.top) / 2, 0.02, 0.2, o.top - o.low, 0.08, paleBand)
+            kit.box(o.x + t * 0.632, (o.low + o.top) / 2, 0.02, 0.2, o.top - o.low, 0.08, paleBand)
         },
       }
     )
@@ -164,8 +165,8 @@ export function numberTwelve(k: Kit, s: Site) {
   side(k, s, p[2], p[3], { tops: high, bands, items: [sashes(2.9, 0.9, y + 3.5, y + 5.0)] })
   side(k, s, p[3], [l, p[3][1]], { tops: high, bands })
   const roof = { paint: nightSlate, trim: '#d9d3c4', gutter: soot, cap: '#4a4b50', turn: true }
-  ridged(k, s, { ...roof, from: back - 2, to: 0, near: r - 0.03, far: l, eaves: high, ridge: y + 7.75, hips: [0, 2.4], over: [0, 0.22], out: 0.22 }) // prettier-ignore
-  ridged(k, s, { ...roof, from: p[2][1], to: back, near: p[1][0], far: p[2][0], at: 2.7, eaves: high, ridge: y + 7.3, hips: [3.2, 0], over: [0.22, 0.12], out: 0.22 }) // prettier-ignore
+  ridged(k, s, { ...roof, from: back - 1.6, to: 0, near: r - 0.03, far: l, eaves: high, ridge: y + 7.75, hips: [2, 2.4], over: [0, 0.22], out: 0.22 }) // prettier-ignore
+  ridged(k, s, { ...roof, from: p[2][1], to: back, near: p[1][0], far: p[2][0], at: 2.7, eaves: high, ridge: y + 7.3, hips: [3.2, 2.2], over: [0.22, 0.12], out: 0.22 }) // prettier-ignore
   stack(k, { x: 3.9, z: back - 0.4, wide: 1.0, long: 0.6, low: y + 7, top: y + 9.1, pots: 2, brick: greyBuff })
 }
 

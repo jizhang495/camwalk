@@ -3,7 +3,8 @@ import type { Kit } from '../kit'
 import { course, downpipe, side, type Item } from '../regional/catharineParts'
 import { redTile, ridged } from '../regional/clareCourtParts'
 import { cased, crowned, plinthGrey, white, whiteStack } from '../regional/clareWhiteHouses'
-import { door, lights, onFront, type Bands, type Site } from '../regional/gwydirParts'
+import { door } from '../regional/clareDoor'
+import { lights, onFront, type Bands, type Site } from '../regional/gwydirParts'
 import type { BuildingDetail } from './types'
 
 // Braeside, 7 Chesterton Lane, a neo-Georgian house of 1928 on the green of Castle Court.
@@ -26,7 +27,8 @@ function paint(k: Kit, s: Site) {
     ]
   const lead = 'metal:#7d8388',
     trim = '#33383b'
-  const tall = (at: number, wide = 0.96) => cased(at, wide, y + 0.68, y + 2.52, { panes: wide > 0.8 ? 3 : 2, casing })
+  const tall = (at: number, wide = 0.96) =>
+    cased(at, wide, y + 0.68, y + 2.52, { panes: wide > 0.8 ? 3 : 2, casing })
   const high = (at: number, wide = 0.96) => cased(at, wide, y + 3.68, y + 4.86, { casement: wide > 0.8 ? 3 : 2, rows: 3, casing }) // prettier-ignore
   const front: Item[] = [
     ...[1.5, 3.36, 10.86, 12.68].flatMap((x) => [tall(x), high(x)]),

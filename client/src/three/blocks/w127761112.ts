@@ -1,7 +1,8 @@
 import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { onLine, plane, side, type Item } from '../regional/catharineParts'
-import { door, lights, onFront, wall, type Bands, type Site } from '../regional/gwydirParts'
+import { door } from '../regional/clareDoor'
+import { lights, onFront, wall, type Bands, type Site } from '../regional/gwydirParts'
 import { coat, dim, type Point } from '../regional/homeFinish'
 import type { BuildingDetail } from './types'
 
@@ -160,6 +161,7 @@ function front(k: Kit, s: Site, y: number, parts: Part[], [from, to]: Vec2, turn
       })
     }
     if (!(mitred && turn === 'left')) flank(l, true)
+    else side(k, s, [l, -0.3], [l, v], { tops: y + low, bands })
     if (!(mitred && turn === 'right')) flank(r, false)
   }
   const cuts: Slope['cuts'] = []
@@ -199,7 +201,8 @@ function court(k: Kit, s: Site, y: number) {
   for (const i of [16, 20, 25]) side(k, s, p[i], p[i + 1], { tops: two, bands, items: window(long(i)) })
   for (const i of [28, 32, 34, 36, 40, 42])
     side(k, s, p[i], p[i + 1], { tops: backOne(y, p[i][1]), bands, items: window(long(i)) })
-  for (const i of [33, 35, 41]) side(k, s, p[i], p[i + 1], { tops: backOne(y, Math.min(p[i][1], p[i + 1][1])) + 0.5, bands }) // prettier-ignore
+  for (const i of [33, 35, 41])
+    side(k, s, p[i], p[i + 1], { tops: [[0, backOne(y, p[i][1])], [long(i), backOne(y, p[i + 1][1])]], bands }) // prettier-ignore
   // Low entrances with flat lead roofs.
   const porch = (ids: number[], face: number) => {
     const ring = [...ids.map((i) => p[i]), p[ids.at(-1)! + 1]]
@@ -220,6 +223,10 @@ function court(k: Kit, s: Site, y: number) {
   porch([26, 27], 26)
   porch([29, 30, 31], 30)
   porch([37, 38, 39], 38)
+  // Behind the entrance in the corner of the two ranges.
+  const nook: Vec2 = [p[26][0], p[28][1]]
+  wall(k, s, p[26], nook, { tops: two, bands, base: lid })
+  wall(k, s, nook, p[28], { tops: backOne(y, p[28][1]), bands, base: lid })
   for (const [a, b] of [[17, 20], [21, 25]]) wall(k, s, p[a], p[b], { tops: two, bands, base: lid }) // prettier-ignore
   for (const [a, b] of [[29, 32], [37, 40]]) wall(k, s, p[a], p[b], { tops: backOne(y, p[a][1]), bands, base: lid }) // prettier-ignore
 }
@@ -247,7 +254,7 @@ function roofs(k: Kit, s: Site, y: number) {
   // Hip at the north-west end.
   const z0 = p[42][1] - 0.3
   skin(y + gutter[1], [west, backOne(y, z0), z0], [west, y + gutter[1], gutter[0]], [tip, top, ridge[0]])
-  side(k, s, p[43], [p[44][0], gutter[0] - 0.2], { tops: y + gutter[1], bands, items: [ribbon(3.6, 1.6, y + 3.1, y + 4.6)] }) // prettier-ignore
+  side(k, s, p[43], [p[44][0], gutter[0] - 0.2], { tops: [[0, backOne(y, p[43][1])], [gutter[0] - 0.2 - p[43][1], y + gutter[1]]], bands, items: [ribbon(3.6, 1.6, y + 3.1, y + 4.6)] }) // prettier-ignore
   side(k, s, [p[44][0], gutter[0] - 0.2], p[44], { tops: y + low, bands })
   // Inner slope and gable of the second range.
   const x2 = 4.12 - 0.3,

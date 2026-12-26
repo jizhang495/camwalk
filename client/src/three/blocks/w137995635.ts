@@ -3,7 +3,8 @@ import type { Kit } from '../kit'
 import { downpipe, side, type Item } from '../regional/catharineParts'
 import { redTile, ridged } from '../regional/clareCourtParts'
 import { cased, tar, whiteBrick, whiteStack } from '../regional/clareWhiteHouses'
-import { door, onFront, wall, type Bands, type Site } from '../regional/gwydirParts'
+import { door } from '../regional/clareDoor'
+import { onFront, wall, type Bands, type Site } from '../regional/gwydirParts'
 import type { BuildingDetail } from './types'
 
 // Ethelreda, 3 Chesterton Lane, a low range of two storeys behind the garden wall. It
@@ -30,7 +31,11 @@ function paint(k: Kit, s: Site) {
     cased(at, wide, y + 3.45, y + 4.75),
   ]
   const run = (a: Vec2, b: Vec2, items: Item[] = [], tops = eaves) => side(k, s, a, b, { tops, bands, items })
-  run(p[4], p[5], [1.7, 4.6, 7.6, 10.45, 13.45, 16.35].flatMap((x) => pair(x)))
+  run(
+    p[4],
+    p[5],
+    [1.7, 4.6, 7.6, 10.45, 13.45, 16.35].flatMap((x) => pair(x))
+  )
   run(p[5], p[6], pair(4.1))
   run(p[6], p[7])
   run(p[7], p[8])
@@ -69,7 +74,16 @@ function paint(k: Kit, s: Site) {
   ridged(k, s, { turn: true, from: a[1], to: d[1], near: -0.02, far: b[0], at: -0.03, eaves: [high, low], ridge: high, boards: 'far', paint: redTile, trim, gutter, out: 0.2 }) // prettier-ignore
 
   const roof = { paint: redTile, trim, gutter, eaves, out: 0.3 }
-  ridged(k, s, { ...roof, from: 0, to: w, near: 0, far: -7.25, ridge: y + 7.3, hips: [3.5, 3.5], over: [0.3, 0.3] })
+  ridged(k, s, {
+    ...roof,
+    from: 0,
+    to: w,
+    near: 0,
+    far: -7.25,
+    ridge: y + 7.3,
+    hips: [3.5, 3.5],
+    over: [0.3, 0.3],
+  })
   ridged(k, s, { ...roof, turn: true, from: p[16][1], to: -4, near: 4.38, far: -0.02, ridge: y + 6.75, hips: [2.4, 0], over: [0.3, 0] }) // prettier-ignore
   ridged(k, s, { ...roof, turn: true, from: p[8][1], to: -4, near: w - 0.05, far: 12, ridge: y + 6.95, hips: [2.9, 0], over: [0.3, 0] }) // prettier-ignore
   for (const [x, z] of [

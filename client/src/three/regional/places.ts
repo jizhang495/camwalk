@@ -104,5 +104,5 @@ export const placeGuards: Guard[] = [
 ]
 // The planner goes round the thin walls of these places. Without them it can lead through
 // a fence into a small front garden.
-const fenced = ['ferryPath']
+const fenced = ['ferryPath', 'clareCourt']
 export const placeFences = placeGuards.filter(({ id }) => fenced.some((name) => id.startsWith(name + '-')))

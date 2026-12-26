@@ -5,7 +5,8 @@ import { course, side, type Item } from '../regional/catharineParts'
 import { ridged } from '../regional/clareCourtParts'
 import { hillGrey, nightSlate, paleBand, soot } from '../regional/clareStreetHouses'
 import { crowned } from '../regional/clareWhiteHouses'
-import { door, onFront, stack, wall, type Bands, type Site } from '../regional/gwydirParts'
+import { door } from '../regional/clareDoor'
+import { onFront, stack, wall, type Bands, type Site } from '../regional/gwydirParts'
 import { coat } from '../regional/homeFinish'
 import type { BuildingDetail } from './types'
 
@@ -61,7 +62,7 @@ function paint(k: Kit, s: Site) {
   side(k, s, p[2], p[3], { tops: eaves, bands })
   side(k, s, [p[0][0], p[0][1]], p[1], { tops: eaves, bands })
   crowned(k, s, {
-    base: { l: -0.32, r: w + 0.32, near: 0.32, far: back - 0.75 },
+    base: { l: -0.32, r: w + 0.32, near: 0.32, far: back - 0.5 },
     eaves: [eaves - 0.05, eaves - 0.05],
     crown: { l: 2.4, r: w - 2.1, near: -2.6, far: -7.7 },
     top,
@@ -70,7 +71,8 @@ function paint(k: Kit, s: Site) {
   })
   k.box(w / 2, eaves - 0.08, 0.36, w + 0.7, 0.12, 0.12, soot)
   k.box(w / 2, eaves - 0.16, 0.16, w + 0.4, 0.1, 0.3, '#d9d3c4')
-  k.box(w / 2, eaves - 0.08, back - 0.78, w + 0.7, 0.12, 0.12, soot)
+  k.box(w / 2, eaves - 0.08, back - 0.53, w + 0.7, 0.12, 0.12, soot)
+  k.box(w / 2, eaves - 0.12, back - 0.05, w + 0.5, 0.06, 0.95, '#d9d3c4')
   for (const x of [-0.36, w + 0.36]) k.box(x, eaves - 0.08, (back - 0.4) / 2, 0.12, 0.12, -back + 1.1, soot)
   // Flat lead over the shallow part at the east corner.
   k.box((w + p[6][0]) / 2 + 0.05, eaves + 0.03, (p[6][1] + p[7][1]) / 2, p[6][0] - w + 0.25, 0.12, p[6][1] - p[7][1] + 0.2, 'metal:#8d949a') // prettier-ignore

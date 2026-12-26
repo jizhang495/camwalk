@@ -3,7 +3,8 @@ import type { Kit } from '../kit'
 import { downpipe, side } from '../regional/catharineParts'
 import { ridged } from '../regional/clareCourtParts'
 import { cased, tar, whiteBrick, whiteStack } from '../regional/clareWhiteHouses'
-import { door, lights, onFront, sill, type Bands, type Site } from '../regional/gwydirParts'
+import { door } from '../regional/clareDoor'
+import { lights, onFront, sill, type Bands, type Site } from '../regional/gwydirParts'
 import { coat } from '../regional/homeFinish'
 import type { BuildingDetail } from './types'
 
@@ -66,7 +67,11 @@ function paint(k: Kit, s: Site) {
       },
     ],
   }) // prettier-ignore
-  side(k, s, p[5], p[6], { tops: eaves - 0.1, bands, items: [cased(2.4, 1.05, y + 1, y + 2.4, { casement: 2 })] })
+  side(k, s, p[5], p[6], {
+    tops: eaves - 0.1,
+    bands,
+    items: [cased(2.4, 1.05, y + 1, y + 2.4, { casement: 2 })],
+  })
   side(k, s, p[6], p[7], { tops: eaves - 0.1, bands, items: [cased(2.6, 1.05, y + 1, y + 2.4), cased(6.2, 1.05, y + 1, y + 2.4)] }) // prettier-ignore
   side(k, s, p[7], p[0], { tops: eaves - 0.1, bands, items: [cased(2.2, 1.05, y + 1, y + 2.4), cased(5.9, 1.05, y + 1, y + 2.4)] }) // prettier-ignore
   side(k, s, p[0], p[1], { tops: eaves, bands })
