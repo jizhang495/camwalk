@@ -97,7 +97,10 @@ export function glazing(
   for (const v of rails) k.box(x, v, z + deep / 2 - 0.016, w - 2 * bar, bar, deep - 0.014, frame)
 }
 
-/** The room behind a shop window: back, sides, floor and ceiling seen from the street. */
+/**
+ * The room behind a shop window: back, sides, floor and ceiling seen from the street.
+ * They start behind the reveal of the opening, which the wall draws itself.
+ */
 export function showroom(
   k: Kit,
   l: number,
@@ -105,18 +108,20 @@ export function showroom(
   low: number,
   top: number,
   deep: number,
-  tint = '#57595a'
+  tint = '#57595a',
+  reveal = 0
 ) {
   const quad = (a: Point, b: Point, c: Point, d: Point, paint: string) => {
     k.tri(a, b, c, paint)
     k.tri(a, c, d, paint)
   }
-  const z = -deep
+  const z = -deep,
+    y = -reveal
   quad([l, low, z], [r, low, z], [r, top, z], [l, top, z], tint)
-  quad([l, low, 0], [l, low, z], [l, top, z], [l, top, 0], dim(tint, 0.8))
-  quad([r, low, z], [r, low, 0], [r, top, 0], [r, top, z], dim(tint, 0.8))
-  quad([l, low, 0], [r, low, 0], [r, low, z], [l, low, z], dim(tint, 0.9))
-  quad([l, top, z], [r, top, z], [r, top, 0], [l, top, 0], dim(tint, 0.6))
+  quad([l, low, y], [l, low, z], [l, top, z], [l, top, y], dim(tint, 0.8))
+  quad([r, low, z], [r, low, y], [r, top, y], [r, top, z], dim(tint, 0.8))
+  quad([l, low, y], [r, low, y], [r, low, z], [l, low, z], dim(tint, 0.9))
+  quad([l, top, z], [r, top, z], [r, top, y], [l, top, y], dim(tint, 0.6))
 }
 /** Thin dark verge along the edge of a roof, from one point of the plan to another. */
 export function edging(k: Kit, a: Point, b: Point, tint = '#3d3c3c', thick = 0.05) {

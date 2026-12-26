@@ -46,7 +46,8 @@ const dash: Look = { brick: coat('dash:#8c8473'), red: coat('dash:#8c8473'), sto
 export const dark: Look = { brick: coat('gault:#928468'), red: coat('gault:#a08a68'), stone: '#c9c2b0' }
 export const slates = coat('slate:#66676a')
 const brown = coat('slate:#675f58')
-const head = 2.5
+const head = 2.5,
+  reveal = 0.07
 
 const upper = (x: number, w: number, sill: number, top: number, panes: Light['panes'] = [2, 1]): Light => ({
   x,
@@ -80,14 +81,23 @@ const hole = (l: number, r: number, sill: number, top = head): Light => ({
   top,
   panes: 'open',
   head: 'none',
-  deep: 0.07,
+  deep: reveal,
 })
-function display(k: Kit, l: number, r: number, sill: number, posts: number[], frame: string, rail = 2.05) {
-  showroom(k, l, r, sill, head, 1.6, '#6a6862')
+function display(
+  k: Kit,
+  l: number,
+  r: number,
+  sill: number,
+  posts: number[],
+  frame: string,
+  rail = 2.05,
+  deep = 1.6
+) {
+  showroom(k, l, r, sill, head, deep, '#6a6862', reveal)
   glazing(k, l, r, sill, head, -0.06, { posts, rails: [rail], frame, bar: 0.06, glass: 'plateGlass:#a1b7be' })
 }
 function glassDoor(k: Kit, l: number, r: number, frame: string) {
-  showroom(k, l, r, 0.03, head, 1.6, '#6a6862')
+  showroom(k, l, r, 0.03, head, 1.6, '#6a6862', reveal)
   glazing(k, l, r, 0.03, head, -0.07, { rails: [2.05], frame, bar: 0.09, glass: 'plateGlass:#a1b7be' })
   k.box((l + r) / 2, 0.16, -0.03, r - l - 0.1, 0.2, 0.05, frame)
   k.box(r - 0.16, 1.1, 0.02, 0.03, 0.42, 0.04, 'metal:#b9bcbc')
@@ -108,8 +118,9 @@ function shops(k: Kit) {
       base,
       lights: [hole(0.35, 4.05, 0.92), hole(4.12, 4.95, 0.03)],
       more: () => {
-        display(k, 0.35, 4.05, 0.92, [1.58, 2.82], blue)
-        showroom(k, 4.12, 4.95, 0.03, head, 1.6, '#55534e')
+        // Shallow, because the east end runs back at an angle.
+        display(k, 0.35, 4.05, 0.92, [1.58, 2.82], blue, 2.05, 0.9)
+        showroom(k, 4.12, 4.95, 0.03, head, 1.6, '#55534e', reveal)
         k.at(4.535, 0, 0, 0, () =>
           leaves(k, 0, 0.04, 0.8, 2.42, -0.06, 1, blue, [
             [0.16, 0.86, false],
@@ -124,6 +135,8 @@ function shops(k: Kit) {
       },
     }
   )
+  // Its east end goes on from the gable of the house.
+  on(k, [east(face), face], [0, 0], (w) => panel(k, 0, w, base, 3.24, 0, coat('gault:#a3957a')))
   // White front with a glazed door in the middle.
   wall(k, [5.75, 0], [first, 0], 3.15, pale, {
     base,
@@ -177,6 +190,13 @@ function shops(k: Kit) {
     const l = 0.3,
       r = 5
     showroom(k, l, r, 0.03, head, 1.4, '#54504a')
+    // Roughcast piers on both sides of the glass and the sill of the door.
+    for (const [a, b, top] of [
+      [0, l, head],
+      [l, 1.35, 0.03],
+      [r, second - first, head],
+    ])
+      panel(k, a, b, base, top, 0, dash.brick)
     glazing(k, 1.35, r, 0.72, head, 0.0, {
       posts: [2.55, 3.8],
       frame: '#3a3634',
@@ -430,7 +450,7 @@ function rear(k: Kit) {
       on(k, ring[i], ring[(i + 1) % ring.length], () => {
         for (const y of top > 4 ? [0.95, 3.5] : [0.95]) {
           k.box(x, y + 0.6, 0.01, 1.0, 1.26, 0.04, white)
-          casements(k, { x, w: 0.92, sill: y, head: y + 1.2 }, 0.03, 2, 1, 1, white)
+          casements(k, { x, w: 0.92, sill: y, head: y + 1.2 }, 0.045, 2, 1, 1, white)
         }
       })
   }

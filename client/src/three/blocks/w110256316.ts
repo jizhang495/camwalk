@@ -241,7 +241,7 @@ function fascia(k: Kit, l: number, r: number, base = 2.45, high = 0.8) {
 }
 function shopWindow(k: Kit, l: number, r: number, posts: number[], frame: string, bikes: number[]) {
   const [low, head] = [0.32, 2.42]
-  showroom(k, l, r, low, head, 1.9, '#4c4f50')
+  showroom(k, l, r, low, head, 1.9, '#4c4f50', 0.08)
   glazing(k, l, r, low, head, -0.07, { posts, frame, bar: 0.06, glass: 'plateGlass:#a1b7be' })
   bikes.forEach((x, i) =>
     k.at(x, low + 0.02, -0.55 - (i % 2) * 0.5, i % 2 ? Math.PI : 0.1, () =>
@@ -275,7 +275,7 @@ function shop(k: Kit) {
     more: (w) => {
       shopWindow(k, 1.03, 3.55, [2.3], '#232c6b', [1.75, 2.7])
       shopWindow(k, 5.5, 7.8, [6.6], blue, [6.1, 7.1])
-      showroom(k, 4.29, 5.06, 0.03, 2.42, 1.9, '#3a3c3d')
+      showroom(k, 4.29, 5.06, 0.03, 2.42, 1.9, '#3a3c3d', 0.08)
       for (const x of [4.31, 5.04]) k.box(x, 1.22, -0.02, 0.07, 2.4, 0.12, '#232c6b')
       // The shop door stands open against the side of the passage.
       k.at(4.36, 0, -0.45, -Math.PI / 2 + 0.12, () => {

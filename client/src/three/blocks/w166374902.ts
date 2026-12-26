@@ -64,7 +64,7 @@ function shop(k: Kit) {
     lights: [hole(0.72, 4.75, 0.62), hole(4.75, 5.72, 0.04)],
     more: () => {
       const white = '#e9e7e0'
-      showroom(k, 0.72, 4.75, 0.62, top, 1.8, '#65625c')
+      showroom(k, 0.72, 4.75, 0.62, top, 1.8, '#65625c', 0.08)
       glazing(k, 0.72, 4.75, 0.62, top, -0.07, {
         posts: [2.06, 3.41],
         rails: [2.02],

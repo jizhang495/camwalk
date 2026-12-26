@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { frameAt, solidLine, solidPost, type Solid } from './solidSpans'
+import { bayRing, frameAt, solidBox, solidLine, solidPost, solidQuad, type Solid } from './solidSpans'
 
 // Plots round the north end of Trafalgar Road and Ferry Path. Each plan starts
 // at the left end of a front, seen from the street: u runs along it and v into
@@ -88,10 +88,19 @@ export const springfieldWall: { side: Vec2[]; front: Vec2[]; pier: Vec2 } = {
   ],
   pier: [8.7, springfieldYard],
 }
+/** Stone bays on its street front: their middles, half the width at the wall and in front, and depth. */
+export const springfieldBays = { at: [2.9, 6.6], half: 1.28, front: 0.74, out: 0.95 }
+/** Bench and young tree in the court of Nelson Court, in the frame of its flats. */
+export const courtBench = { u: 19.2, v: -6.6, turn: 0.5, w: 2.1, d: 0.5 }
+export const courtTree: Vec2 = [17.9, -3.9]
+/** Boarded screen from the back of 2a Trafalgar Road towards the court: its start and length. */
+export const cottageScreen = { u: 6.9425, v: 7.15, long: 1.6 }
 
 const spring = onMap('spring'),
   parade = onMap('parade'),
-  springfield = onMap('springfield')
+  springfield = onMap('springfield'),
+  court = onMap('court'),
+  cottage = onMap('cottage')
 export const trafalgarSolids: Solid[] = [
   ...solidLine(
     'spring-wall',
@@ -125,5 +134,25 @@ export const trafalgarSolids: Solid[] = [
     springfieldWall.front.map(([u, v]) => springfield(u, v)),
     0.26,
     0.72
+  ),
+  ...springfieldBays.at.map((x, i) => {
+    const [a, b, c, d] = bayRing(x, springfieldBays).map(([u, v]) => springfield(u, v))
+    return solidQuad('springfield-bay-' + i, [a, b, c, d], 3)
+  }),
+  solidBox(
+    'nelson-bench',
+    frameAt(court(courtBench.u, courtBench.v), place('court').yaw + courtBench.turn),
+    0,
+    0,
+    courtBench.w,
+    courtBench.d,
+    0.5
+  ),
+  solidPost('nelson-tree', court(...courtTree), 0.7, 2, place('court').yaw),
+  ...solidLine(
+    'cottage-screen',
+    [0, cottageScreen.long].map((d) => cottage(cottageScreen.u + d, cottageScreen.v)),
+    0.1,
+    1.8
   ),
 ]

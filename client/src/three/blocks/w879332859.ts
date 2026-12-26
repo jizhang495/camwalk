@@ -13,7 +13,17 @@ import {
   type Point,
 } from '../regional/defrevilleParts'
 import { downpipe } from '../regional/tenisonMasonry'
-import { coping, grey, hung, metalWindow, mixed, newSlate, opening, speckle } from '../regional/trafalgarCorner'
+import {
+  coping,
+  grey,
+  hung,
+  metalWindow,
+  mixed,
+  newSlate,
+  opening,
+  reveal,
+  speckle,
+} from '../regional/trafalgarCorner'
 import { dormer, glazing, onFront, showroom } from '../regional/trafalgarParts'
 import type { BuildingDetail } from './types'
 
@@ -54,7 +64,7 @@ const curve = Array.from({ length: steps + 1 }, (_, i): Vec2 => {
 /** Shop window: dark frame, transom and a board for the name of a tenant. */
 function shopfront(k: Kit, l: number, r: number, posts: number[], low = 0.42) {
   const top = 2.62
-  showroom(k, l, r, low, 3.1, 1.5, '#6b6c6a')
+  showroom(k, l, r, low, 3.1, 1.5, '#6b6c6a', reveal)
   glazing(k, l, r, low, top, -0.1, {
     posts,
     rails: [2.12],
@@ -66,7 +76,7 @@ function shopfront(k: Kit, l: number, r: number, posts: number[], low = 0.42) {
   k.box((l + r) / 2, 2.86, -0.015, r - l - 0.1, 0.38, 0.012, dim(grey, 1.35))
 }
 function doorway(k: Kit, l: number, r: number) {
-  showroom(k, l, r, 0.03, 3.1, 1.5, '#6b6c6a')
+  showroom(k, l, r, 0.03, 3.1, 1.5, '#6b6c6a', reveal)
   glazing(k, l, r, 0.03, 2.62, -0.12, { rails: [2.12], frame: grey, bar: 0.085, glass: 'plateGlass:#a1b7be' })
   k.box((l + r) / 2, 2.86, -0.05, r - l, 0.48, 0.06, grey)
   k.box(r - 0.17, 1.1, -0.03, 0.03, 0.5, 0.04, 'metal:#b9bcbc')

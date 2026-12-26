@@ -15,7 +15,7 @@ import {
 } from './defrevilleParts'
 import { sapling, tree, type Species } from './sidgwickPlanting'
 import { edging, glazing, lowRange, louvres, planting } from './trafalgarParts'
-import { nelsonGate as plan } from './trafalgarPlan'
+import { courtBench, courtTree, nelsonGate as plan } from './trafalgarPlan'
 
 // The two blocks of flats in the yard of Nelson Court by Studio 24 Architects.
 // u runs along the courtyard from north to south, v into the plot. The fronts
@@ -112,9 +112,17 @@ function front(k: Kit, a: Vec2, b: Vec2, tops: Vec2, bays: Bay[]) {
   )
 }
 
-type Loft = { u: Vec2; v: Vec2; crown: number; low: Vec2; high: number }
+type Loft = {
+  u: Vec2
+  v: Vec2
+  crown: number
+  low: Vec2
+  high: number
+  /** Where the metal starts over the brick of the rear wall and of the two sides. */
+  foot: { rear: number; sides: Vec2 }
+}
 /** Metal roof storey: a steep side to the north, a long shallow one to the south and a gable half in glass. */
-function loft(k: Kit, { u, v, crown, low, high }: Loft, deck: number) {
+function loft(k: Kit, { u, v, crown, low, high, foot }: Loft, deck: number) {
   const P = (x: number, y: number, z: number): Point => [x, y, -z]
   slope(k, [P(u[0], low[0], v[0]), P(u[0], low[0], v[1]), P(crown, high, v[1]), P(crown, high, v[0])], zinc)
   slope(k, [P(u[1], low[1], v[0]), P(u[1], low[1], v[1]), P(crown, high, v[1]), P(crown, high, v[0])], zinc)
@@ -134,14 +142,15 @@ function loft(k: Kit, { u, v, crown, low, high }: Loft, deck: number) {
   }
   const gable = (flip: boolean, paint?: () => void) =>
     on(k, [flip ? u[1] : u[0], v[flip ? 1 : 0]], [flip ? u[0] : u[1], v[flip ? 1 : 0]], (w) => {
-      const line = outline(flip)
+      const line = outline(flip),
+        base = flip ? foot.rear : deck
       for (const [a, b] of [
         [line[0], line[1]],
         [line[1], line[2]],
       ]) {
         const corners: Point[] = [
-          [a[0], deck, 0],
-          [b[0], deck, 0],
+          [a[0], base, 0],
+          [b[0], base, 0],
           [b[0], b[1], 0],
           [a[0], a[1], 0],
         ]
@@ -152,7 +161,7 @@ function loft(k: Kit, { u, v, crown, low, high }: Loft, deck: number) {
         const [a, b] = x < line[1][0] ? [line[0], line[1]] : [line[1], line[2]]
         return a[1] + ((x - a[0]) / (b[0] - a[0])) * (b[1] - a[1])
       }
-      for (let x = 0.4; x < w; x += 0.45) k.box(x, (deck + y(x)) / 2, 0.012, 0.025, y(x) - deck, 0.028, seam)
+      for (let x = 0.4; x < w; x += 0.45) k.box(x, (base + y(x)) / 2, 0.012, 0.025, y(x) - base, 0.028, seam)
       for (const [a, b] of [
         [line[0], line[1]],
         [line[1], line[2]],
@@ -179,7 +188,7 @@ function loft(k: Kit, { u, v, crown, low, high }: Loft, deck: number) {
   })
   for (const [i, side] of [u[0], u[1]].entries())
     on(k, i ? [side, v[0]] : [side, v[1]], i ? [side, v[1]] : [side, v[0]], (w) =>
-      panel(k, 0, w, deck, low[i], 0, zinc)
+      panel(k, 0, w, foot.sides[i], low[i], 0, zinc)
     )
   k.box(crown, high + 0.03, -(v[0] + v[1]) / 2, 0.16, 0.06, v[1] - v[0], seam)
 }
@@ -201,7 +210,19 @@ function blocks(k: Kit) {
   front(k, north[0], north[1], [6.05, 6.05], storeys(1.72, 2.55, 'none'))
   front(k, north[1], north[2], [6.05, 6.05], storeys(2.35, 3.55, 'right', true))
   terrace(k, [...north, [10.4, deep], [2.2, deep]], deck)
-  loft(k, { u: [2.2, 10.4], v: [3.3, deep], crown: 3.75, low: [8.1, 8.55], high: 9.8 }, deck - 0.05)
+  const under = deck - 0.05
+  loft(
+    k,
+    {
+      u: [2.2, 10.4],
+      v: [3.3, deep],
+      crown: 3.75,
+      low: [8.1, 8.55],
+      high: 9.8,
+      foot: { rear: 6.1, sides: [6.05, under] },
+    },
+    under
+  )
   // Glass guard on the terrace, with a steel rail.
   for (const [a, b] of [
     [north[0], north[1]],
@@ -222,7 +243,18 @@ function blocks(k: Kit) {
   const last = storeys(1.45, 2.45, 'right', true)
   front(k, south[1], south[2], [6.5, 7.35], [last[0], { ...last[1], glass: 'none' }])
   terrace(k, [...south, [17.6, 1.7], [21.5, 1.8], [21.5, deep], [12.2, deep]], deck)
-  loft(k, { u: [12.2, 21.5], v: [2.5, deep], crown: 13.9, low: [8.2, 8.55], high: 9.8 }, deck - 0.05)
+  loft(
+    k,
+    {
+      u: [12.2, 21.5],
+      v: [2.5, deep],
+      crown: 13.9,
+      low: [8.2, 8.55],
+      high: 9.8,
+      foot: { rear: 6.1, sides: [under, 6.2] },
+    },
+    under
+  )
   // South corner: passage to the cycles under a white wall, beside a brick pier.
   wall(
     k,
@@ -418,11 +450,11 @@ function court(k: Kit) {
   planting(k, [6.4, -2.35], [9.4, -2.75], 0.85, 4)
   planting(k, [20.6, -7.6], [21.6, -1.6], 1.05, 5)
   // A small tree in the gravel, between two short stakes.
-  const [u, v] = [17.9, -3.9]
+  const [u, v] = courtTree
   tree(k, u, -v, young)
   for (const x of [-0.24, 0.24]) k.cyl(u + x, k.ground(u, -v) + 0.45, -v, 0.045, 0.045, 1.1, '#9b7a55', 8)
-  k.at(19.2, 0, 6.6, 0.5, () => {
-    for (const z of [-0.2, -0.07, 0.07, 0.2]) k.box(0, 0.45, z, 2.1, 0.05, 0.1, '#9b6a44')
+  k.at(courtBench.u, 0, -courtBench.v, courtBench.turn, () => {
+    for (const z of [-0.2, -0.07, 0.07, 0.2]) k.box(0, 0.45, z, courtBench.w, 0.05, 0.1, '#9b6a44')
     for (const x of [-0.8, 0.8]) k.box(x, 0.21, 0, 0.09, 0.42, 0.42, '#53504d')
   })
 }

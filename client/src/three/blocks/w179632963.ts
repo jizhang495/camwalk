@@ -23,7 +23,7 @@ import {
 } from '../regional/defrevilleParts'
 import { arch, downpipe } from '../regional/tenisonMasonry'
 import { dormer, flecks, onFront } from '../regional/trafalgarParts'
-import { springfieldWall, springfieldYard } from '../regional/trafalgarPlan'
+import { springfieldBays, springfieldWall, springfieldYard } from '../regional/trafalgarPlan'
 import type { BuildingDetail } from './types'
 
 // Springfield Court, flats of about 1985 at the corner of Springfield Road.
@@ -60,7 +60,7 @@ const pipe = (k: Kit, x: number, top: number, low = 0.05) => downpipe(k, x, top,
 
 /** Two stone storeys under a stepped parapet. */
 function bay(k: Kit, x: number) {
-  const line = splay(x, 1.28, 0.74, 0.95)
+  const line = splay(x, springfieldBays.half, springfieldBays.front, springfieldBays.out)
   sides(k, line, (l, i) => {
     const lights = { stone, pier: i === 1 ? 0.2 : 0.15, middle: 0.12, frame: white }
     panel(k, 0, l, -0.3, 0.92, 0, coat('render:' + stone))
@@ -112,14 +112,14 @@ function house(k: Kit) {
     more: (w) => {
       mottle(k, w, 0, eaves - 0.1, [
         ...lights,
-        ...[2.9, 6.6].map((x): Light => ({ x, w: 2.7, low: -1, top: 7 })),
+        ...springfieldBays.at.map((x): Light => ({ x, w: 2.7, low: -1, top: 7 })),
       ])
       for (const x of doors) {
         archedDoor(k, x)
         arch(k, { x, w: 1.0, sill: 0.04, head: 2.75, rise: 0.5 }, 0.23, look.red.tint)
         k.box(x, 2.86, 0.03, 0.14, 0.26, 0.05, '#ded7c4')
       }
-      for (const x of [2.9, 6.6]) bay(k, x)
+      for (const x of springfieldBays.at) bay(k, x)
       for (const x of [1.45, 4.75, 8.05]) pipe(k, x, eaves - 0.15)
       k.box(w / 2, eaves - 0.03, 0.12, w, 0.12, 0.13, '#e9e7df')
     },

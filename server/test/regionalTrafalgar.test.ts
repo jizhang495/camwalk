@@ -13,7 +13,13 @@ import nelson from '../../client/src/three/blocks/w166374878'
 import cottage from '../../client/src/three/blocks/w166374926'
 import springfield from '../../client/src/three/blocks/w179632963'
 import { Kit } from '../../client/src/three/kit'
-import { onMap, trafalgarSolids } from '../../client/src/three/regional/trafalgarPlan'
+import {
+  cottageScreen,
+  courtBench,
+  onMap,
+  springfieldBays,
+  trafalgarSolids,
+} from '../../client/src/three/regional/trafalgarPlan'
 import { nearest, streetClear } from '../../client/src/three/streetPlan'
 
 const models: [BuildingDetail, budget: number][] = [
@@ -93,4 +99,14 @@ test('Walls and railings leave the mapped ways and the door of the pub open', ()
   ]
   for (const [u, v] of open) assert.ok(streetClear(...onMap('spring')(u, v), 0.3), `${u}, ${v}`)
   assert.ok(!streetClear(...onMap('spring')(6.2, -3.62), 0.3))
+})
+
+test('The bays of Springfield Court, the bench and the boarded screen stop a walker', () => {
+  const { u, v, long } = cottageScreen
+  for (const at of [
+    ...springfieldBays.at.map((x) => onMap('springfield')(x, -springfieldBays.out / 2)),
+    onMap('court')(courtBench.u, courtBench.v),
+    onMap('cottage')(u + long / 2, v),
+  ])
+    assert.ok(!streetClear(...at, 0.25), String(at))
 })

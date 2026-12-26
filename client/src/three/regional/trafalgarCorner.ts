@@ -16,6 +16,8 @@ export const newSlate = coat('slate:#6b7076'),
   coping = '#ada189'
 
 /** Opening for a dark metal window, with a brick sill of the wall's own colour. */
+/** Depth of the brick beside a window. */
+export const reveal = 0.13
 export const opening = (x: number, w: number, low: number, top: number): Light => ({
   x,
   w,
@@ -23,7 +25,7 @@ export const opening = (x: number, w: number, low: number, top: number): Light =
   top,
   panes: 'open',
   head: 'none',
-  deep: 0.13,
+  deep: reveal,
 })
 /** Metal window in such an opening, divided into lights side by side. */
 export function metalWindow(k: Kit, { x, w, low, top }: Light, lights = 1, rail?: number) {

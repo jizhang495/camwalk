@@ -3,6 +3,7 @@ import type { Kit } from '../kit'
 import { coat, panel, stack, wall, type Light, type Look } from '../regional/defrevilleParts'
 import { downpipe, leaves } from '../regional/tenisonMasonry'
 import { glazing, onFront, planting, skewRoof, threshold } from '../regional/trafalgarParts'
+import { cottageScreen } from '../regional/trafalgarPlan'
 import type { BuildingDetail } from './types'
 
 // 2a Trafalgar Road, a small house beside the gate of Nelson Court. A
@@ -128,9 +129,18 @@ function rest(k: Kit) {
   })
   if (k.scope === 'building') return
   // Boarded screen from the south corner of the house to the edge of the court.
-  k.at(south(back), 0, -back, 0, () => {
+  k.at(cottageScreen.u, 0, -cottageScreen.v, 0, () => {
     // Level boards on both sides of the posts.
-    for (let i = 0; i < 15; i++) k.box(0.8, 0.12 + i * 0.118, 0, 1.6, 0.1, 0.05, i % 3 ? '#74452f' : '#683d29')
+    for (let i = 0; i < 15; i++)
+      k.box(
+        cottageScreen.long / 2,
+        0.12 + i * 0.118,
+        0,
+        cottageScreen.long,
+        0.1,
+        0.05,
+        i % 3 ? '#74452f' : '#683d29'
+      )
     for (const u of [0.06, 0.8, 1.55]) k.box(u, 0.9, 0, 0.08, 1.8, 0.08, '#5d3826')
   })
 }
