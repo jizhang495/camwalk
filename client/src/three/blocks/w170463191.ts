@@ -204,7 +204,7 @@ function dormer(k: Kit, s: Site) {
 export default {
   id: plan.id,
   name: '113 Coleridge Road',
-  view: [1996.2, 1216.4, 2012.6, 1209.2, 3.6],
+  view: [2000.8, 1197.1, 2012.9, 1207.8, 3.6],
   mass: (k, b) => {
     onFront(k, b, plan.edge, (s) => {
       walls(k, s)

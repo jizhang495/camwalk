@@ -8,7 +8,7 @@ import type { BuildingDetail } from './types'
 export default {
   id: plan.north,
   name: '203 Coleridge Road',
-  view: [1871, 1748.6, 1887.4, 1743.4, 3.6],
+  view: [1875.9, 1741.7, 1893.1, 1740, 3.6],
   mass: (k, b) => {
     onFront(k, b, plan.edge, (s) => {
       northHouse(k, s)

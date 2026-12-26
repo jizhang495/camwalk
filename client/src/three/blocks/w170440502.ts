@@ -120,7 +120,7 @@ function walls(k: Kit, s: Site) {
 export default {
   id: plan.id,
   name: '169 Coleridge Road',
-  view: [1936, 1493.6, 1957.6, 1499.4, 3.4],
+  view: [1942.3, 1493.2, 1959.9, 1499.1, 3.4],
   mass: (k, b) => {
     onFront(k, b, plan.edge, (s) => {
       walls(k, s)
