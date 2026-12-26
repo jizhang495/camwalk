@@ -124,8 +124,9 @@ function entry(k: Kit, east: boolean) {
 
 export default {
   id: 'w681114797',
-  name: 'Trinity College · Hall Screens porch',
-  view: [-81.435, -308.939, -89.609, -310.124, 4.5],
+  name: 'West doorway of the Trinity Screens',
+  // Face the terrace doorway. The Great Court end is the Half-Moon Steps pin.
+  view: [-111.62, -314.338, -103.506, -312.794, 4.5],
   wall: ketton,
   roof: slates,
   // The southern survey ring is founded 0.388 m higher than the Hall.

@@ -59,7 +59,8 @@ function balconies(k: Kit, w: number) {
 export default {
   id: 'w681114793',
   name: 'Trinity College · Allhusen balconies',
-  view: [-116.672, -308.167, -104.606, -306.236, 4.995],
+  // Mark the room itself and retain the balcony sightline from across the terrace.
+  view: [-116.672, -308.167, -98.206, -305.212, 6.753],
   wall: ashlar,
   roof: 'metal:#939492',
   roofRise: 0,

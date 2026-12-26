@@ -101,7 +101,8 @@ function tower(k: Kit, inside: boolean) {
 export default {
   id: 'w139308028',
   name: 'East gatehouse of Clare Old Court',
-  view: [-107.805, -125.7, -125.21, -123.3, 6.55],
+  // Sight along the passage, leaving the outer doorway pin for the college entrance.
+  view: [-107.805, -125.7, -132.2, -122.336, 8.506],
   wall: ketton,
   roof,
   eaves: cornice - 0.412,
