@@ -241,6 +241,8 @@ export const causewayBacks: Ground = {
       sheds: [2],
     }),
     {
+      // The yard before 1a Brunswick Terrace.
+      paving: [{ ring: [[877.2, -481.9], [878.7, -472.6], [879.2, -472.4], [880.7, -477.2], [887.5, -478.2], [886.9, -483.4]], finish: 'asphalt:#a7a49e' }], // prettier-ignore
       edges: [
         wall([[845.95, -450.3], ...denmoreWall], 2.2),
         wall(laneFoot),
@@ -283,6 +285,7 @@ export const brunswickGardens: Ground = {
     {
       paving: [
         { ring: [[842.2, -517], [860.9, -519.9], [862.3, -521.1], [864.7, -503.4], [862.9, -503.5], [841.9, -500.8]], finish: 'brick:#8f7061' }, // prettier-ignore
+        { ring: [[843.3, -481], [851.6, -482.1], [852.3, -477], [844, -475.8]], finish: 'asphalt:#a7a49e' }, // prettier-ignore
         { ring: [[843.2, -516.4], [849.4, -517.3], [849.6, -514.6], [843.4, -513.7]], finish: 'grass:#8b8a5c', y: -0.02 }, // prettier-ignore
       ],
       edges: [

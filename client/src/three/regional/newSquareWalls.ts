@@ -60,12 +60,12 @@ edges.push(
   { kind: 'hedge', line: line(3 * house + 2.4, 1.6, 4 * house - 0.4), height: 1.25, depth: 0.5, tint: '#4f6f3a' },
   { kind: 'hedge', line: line(42.6, 1.6, 46.4), height: 1.15, depth: 0.5, tint: '#5f7f41' },
   { kind: 'hedge', line: line(2 * house + 2.4, 1.55, 3 * house - 0.4), height: 1.35, depth: 0.55, tint: '#5a7a3c' },
-  { kind: 'leaves', line: line(5 * house - 1.6, 1, 5 * house - 0.8), height: 2.3, depth: 0.8, tint: '#4a6340' },
-  { kind: 'leaves', line: line(7 * house + 1.5, 1.15, 7 * house + 2.9), height: 1.8, depth: 0.9, tint: '#7f9445' },
   { kind: 'hedge', line: line(10 * house + 1.4, 1.55, 11 * house - 2.6), height: 1.2, depth: 0.5, tint: '#4f7038' }
 )
 for (const [u, v, size, tint] of [
   [house + 2.9, 1.15, 1.15, '#a8687f'],
+  [5 * house - 1.2, 1, 1.2, '#4a6340'],
+  [7 * house + 2.2, 1.15, 1.25, '#7f9445'],
   [0.9, 1.1, 1.2, '#4c6d3b'],
   [6 * house + 3.4, 1.15, 0.8, '#6d8a8a'],
   [9 * house + 1.4, 1.2, 0.8, '#6f8a45'],
