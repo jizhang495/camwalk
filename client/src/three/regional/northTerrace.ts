@@ -76,7 +76,7 @@ function endHouse(k: Kit, w: number, deep: number) {
     inner = 1.7
   const { brick } = seventies
   // The lane side runs from the south (x = 0) to the common.
-  const cedar = '#a87f55'
+  const cedar = '#a98a67'
   elevation(k, [0, deep], [0, 0], [[0, 4.6], [3.2, 4.6], [3.21, 5.6], [deep, 5.6]], seventies, { // prettier-ignore
     base: -1,
     doors: [{ x: 6.8, w: 2.8, foot: -0.05, top: 2.3, deep: 0.22 }],

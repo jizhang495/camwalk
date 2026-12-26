@@ -8,7 +8,7 @@ import { coat, deck, onWall, panel, slope, type Look } from './causewayParts' //
 const brick = coat('gault:#c1ab82'),
   look: Look = { brick, red: coat('gault:#b19b72'), stone: '#cfc9bc', frame: '#5b6166' },
   grey = '#565c61',
-  timber = '#a07f58',
+  timber = '#9f8768',
   zinc = coat('zinc:#7d868b')
 
 /** Roof that bends along the front. Points are along the front and up. */

@@ -14,7 +14,7 @@ const brick = coat('gault:#b59f78'),
 export default {
   id: vicarage.id,
   name: '21 Parsonage Street, the Vicarage',
-  view: [980.4, -517.5, 969.2, -516.6, 2.9],
+  view: [981.2, -508.8, 967.7, -514.2, 2.9],
   mass: (k, b) => {
     const g = land(k, b, vicarage),
       lift = g(5.3, -0.4)
