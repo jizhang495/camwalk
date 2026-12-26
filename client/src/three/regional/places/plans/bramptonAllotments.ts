@@ -113,6 +113,14 @@ export const poles = (
 ).map(([s, r, size]) => [onTrack(s, r - size / 2), onTrack(s, r + size / 2)] as [Vec2, Vec2])
 
 const { walls, solids } = guards(yard)
+/** The leaves of a bush hang over both ends of its line, so walkers stop that much earlier. */
+const over = 0.8
+const around = walls.map(([id, line, ...size]): (typeof walls)[number] => {
+  const [a, b] = [line[0], line[line.length - 1]],
+    d = Math.hypot(b[0] - a[0], b[1] - a[1])
+  const [u, v] = [((b[0] - a[0]) / d) * over, ((b[1] - a[1]) / d) * over]
+  return [id, [[a[0] - u, a[1] - v], ...line.slice(1, -1), [b[0] + u, b[1] + v]], ...size]
+})
 export default {
   ways: ['w1442161498'],
   bounds: [2162, -51, 2293, 198],
@@ -125,6 +133,6 @@ export default {
     [2224.4, 11.4, 5.4, 3.6],
     [2233.2, -18.4, 4.8, 3.4],
   ],
-  walls: [...walls, ...poles.map((line, i): (typeof walls)[number] => ['poles-' + i, line, 0.8, 1.9])],
+  walls: [...around, ...poles.map((line, i): (typeof walls)[number] => ['poles-' + i, line, 0.8, 1.9])],
   solids,
 } satisfies PlacePlan
