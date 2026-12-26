@@ -64,6 +64,18 @@ export default {
     [-382.5, -1550.2, 14.4, 7],
     [-370.3, -1557.9, 14.5, 10],
     [-340.5, -1549, 13, 11.4],
+    // Small crowns between Westfield Lane and the backs of the
+    // Huntingdon Road houses, opposite St Christopher's Avenue. Here
+    // use the centres of six clusters in TL4055 where first and last
+    // returns differ by over 1.5 m. Estimate each spread from the area
+    // of those cells over 2.5 m above the ground. These may be groups
+    // of shrubs. Exact stems and garden boundaries are unknown.
+    [-729.2, -1390.1, 3.8, 3],
+    [-721.9, -1385.6, 3, 3.4],
+    [-728.8, -1370.4, 6.1, 5.4],
+    [-718.3, -1374.3, 5.8, 3.2],
+    [-714.9, -1368, 4.4, 4.6],
+    [-708.3, -1362.8, 4.6, 3.2],
     // French’s Road, Harvey Goodwin Gardens and Erasmus Close
     [-192.6, -1574.7, 13.9, 12.2],
     [-142.2, -1553.2, 13.8, 11],
