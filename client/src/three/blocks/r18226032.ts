@@ -300,7 +300,7 @@ function courtGround(k: Kit) {
   const tint = 'flags:#d9cfba'
   terrain(k, () => {
     k.convexGround([at(from, -0.4), at(to, -0.4), courtEdge(to), courtEdge(from)], 0.02, tint)
-    k.convexGround([courtEdge(-5.5), courtEdge(12.4), at(12.65, 25.8), at(-6.4, 24.5)], 0.02, tint)
+    k.convexGround([courtEdge(-5.5), courtEdge(12.4), at(12.65, 25.8), at(-6.4, 24.5), at(-6.75, 23.3)], 0.02, tint)
     k.convexGround([at(-6.6, 24.4), at(12.65, 25.7), at(-2.3, 34), at(-2.1, 38.5), at(-6, 38.5)], 0.02, tint)
     // Planted bed in a corten edge along the north-west wall, with a timber bench before it.
     const [a, b, c, d] = bedRing()

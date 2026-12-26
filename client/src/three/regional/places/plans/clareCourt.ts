@@ -183,7 +183,7 @@ export const bench = { at: [-153.5, -895.6] as Vec2, yaw: yawOf([-155.9, -894.7]
 
 const { walls, solids } = guards(yard)
 export default {
-  bounds: [-229, -948, -65, -809],
+  bounds: [-229, -947, -65, -808],
   trees: [
     [-142, -849, 14.6, 8],
     [-147.4, -848.6, 9, 5.5],

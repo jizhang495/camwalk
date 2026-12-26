@@ -202,6 +202,8 @@ function carPark(k: Kit) {
   // Tarmac before the range, brick pavers before the offices and the terrace
   const split = (out: number) => range(16.4 + out * 0.04, out)
   pave(k, [range(-1.6, -0.1), range(-1.2, 9.5), range(6, 15.5), split(20), split(-0.1)], -0.03, tarmac)
+  // Joint between the car park, the bays of Westminster College and the road
+  pave(k, [[-353.6, -772.2], [-351.6, -771.6], [-350.8, -769.4], [-352.6, -769]], -0.045, tarmac)
   pave(k, [split(-0.1), split(20), [-357.6, -791.9], [-360.6, -795.4], [-363.5, -797.8], [-368.7, -791.6], [-370, -792.4], [-372.7, -789.3], [-375.4, -791.5], [-378.7, -788.2], [-371.2, -781.9], [-373.7, -778.4]], -0.031, bricks)
   for (const u of bays) stripe(k, [range(u, 0.4), range(u, 5)], [0, 4.6], 0)
   stand(k, carSign, Math.atan2(0.6178, -0.7863), () => {
