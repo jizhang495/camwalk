@@ -227,7 +227,8 @@ test('A route from one side of a wall to the other goes round it', () => {
 test('Cameras and parked cars keep clear of the walls', () => {
   for (const { id, pos } of views) assert.ok(streetClear(...(pos as Vec2), 0.45), id)
   for (const { centre, yaw, scale, way } of parkedCars) {
-    const at = (u: number, v: number): Vec2 => [
+    // A car points along its own Z axis, as parking.ts draws it.
+    const at = (v: number, u: number): Vec2 => [
       centre[0] + u * Math.cos(yaw) + v * Math.sin(yaw),
       centre[1] - u * Math.sin(yaw) + v * Math.cos(yaw),
     ]
