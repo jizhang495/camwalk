@@ -256,9 +256,9 @@ export function plainWall(
     paint?.(w, grade)
   })
 }
-/** White sill under an opening. */
+/** White sill under an opening. Its top lies just over the painted reveal. */
 export const sillOf = (k: Kit, o: Opening, tint = white, out = 0.07) =>
-  k.box(o.x, o.sill - 0.04, (out - o.depth) / 2, o.w + 0.12, 0.08, out + o.depth, tint)
+  k.box(o.x, o.sill - 0.035, (out - o.depth) / 2, o.w + 0.12, 0.08, out + o.depth, tint)
 export const pipe = (k: Kit, x: number, low: number, high: number, tint = iron) => {
   k.cyl(x, (low + high) / 2, 0.08, 0.042, 0.042, high - low, tint, 8)
   for (let y = low + 0.5; y < high; y += 1.7) k.box(x, y, 0.05, 0.14, 0.05, 0.1, tint)

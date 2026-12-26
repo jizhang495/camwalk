@@ -79,7 +79,8 @@ export function joinery(k: Kit, o: Opening, { cols, rows, posts = 0, sash = fals
     h = head - sill,
     y = (sill + head) / 2,
     z = -depth
-  k.box(x, y, z + 0.012, w, h, 0.024, glass)
+  // The pane ends inside its frame, so that no two faces share a plane.
+  k.box(x, y, z + 0.0145, w - 0.02, h - 0.02, 0.019, glass)
   for (const s of [-1, 1]) {
     k.box(x + (s * (w - frame)) / 2, y, z + 0.055, frame, h, 0.11, white)
     k.box(x, y + (s * (h - frame)) / 2, z + 0.053, w - 2 * frame, frame, 0.106, white)
