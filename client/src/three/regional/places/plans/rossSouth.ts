@@ -29,6 +29,15 @@ export const west: Edge = [
 ]
 export const east: Edge = [
   [0, 2.95, 4.43],
+  // Dutch's Corner and the brick screen of its car park stand on the mapped pavement.
+  [9.5, 2.95, 4.43],
+  [12.6, 2.4, 4.43],
+  [12.9, 2.4, 3.4],
+  [26.1, 2.6, 3.6],
+  [26.4, 2.7, 3.72],
+  [32, 2.75, 3.73],
+  [32.4, 2.78, 4.43],
+  [36, 2.95, 4.43],
   // The garden walls of Holland Place stand nearer to the road.
   [56, 2.95, 4.43],
   [63, 3.45, 4.92],

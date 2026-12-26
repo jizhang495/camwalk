@@ -12,8 +12,7 @@ export const mill: Site = { id: 'w651715777', left: [2513.1, 859.1], right: [249
   court: Site = { id: 'w132830976', left: [2510.5, 845.2], right: [2531.1, 850.2] },
   back: Site = { id: 'w132837262', left: [2517.5, 813.6], right: [2544.3, 820.1] }
 
-const quad = (site: Site, points: Vec2[]) =>
-  points.map(([u, v]) => on(site, u, v)) as [Vec2, Vec2, Vec2, Vec2]
+const quad = (site: Site, points: Vec2[]) => points.map(([u, v]) => on(site, u, v)) as [Vec2, Vec2, Vec2, Vec2]
 const box = (site: Site, [a, b]: Vec2, [c, d]: Vec2) => quad(site, [[a, c], [b, c], [b, d], [a, d]]) // prettier-ignore
 
 // Mill Road block. Its gable on Montreal Road stands a little askew to the front, and a lower part
@@ -59,8 +58,8 @@ export const under = { from: 9.1, to: 14.4, high: 2.85, wall: 0.35 },
 export const stair = { from: 12.5, to: 15.7, front: 0.6, back: 11.4 },
   backSize = { w: 27.58, d: 8.74 }
 
-/** Bollard and cabinet at the corner of Mill Road, as seen in 2018. */
-export const bollard = on(mill, -1.15, -0.35),
+/** Bollard and cabinet at the corner of Mill Road, as seen in 2018, at the back of the pavement. */
+export const bollard = on(mill, -0.7, -0.35),
   cabinet = { v: 2.55, out: 0.95, w: 0.98, d: 0.42, high: 1.05 }
 
 export const montrealRings: [string, Vec2[]][] = [
