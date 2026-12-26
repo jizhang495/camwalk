@@ -6,6 +6,10 @@ import { wayFrame, type Edge } from '../../sturtonEdges'
 // Eden Street between Elm Street and the paved end at Fitzroy Street, with the garden walls
 // and forecourts of the saw-tooth houses on the Backway.
 //
+// The lane has tarmac, a stone channel and double yellow lines in these photographs:
+//   https://www.geograph.org.uk/photo/5868817 (10 August 2018)
+//   https://www.geograph.org.uk/photo/1217739 (17 February 2009)
+//
 // The mapped line runs 1.7 to 2.6 m from 64 to 73, which stand on the pavement, and 5.5 to
 // 7.3 m from 1 to 42 opposite, which have front gardens. So the road lies west of that line
 // in the south. Fronts are measured. The kerbs are read from photographs to about 0.3 m:
@@ -70,11 +74,33 @@ const strips = (on: typeof along, stops: number[], left: (s: number) => number, 
     const a = stops[i]
     return [on(a, left(a)).at, on(b, left(b)).at, on(b, right(b)).at, on(a, right(a)).at]
   })
-const reach = [4.5, 12, 20, 28, 36, 44, 52, 60, 62.8, 70, 76, 81.9]
-/** Ground of the lane between the garden walls, and the drain along its middle. */
+/** Value at a distance along the lane, on a line through the given places. */
+const between = (line: Vec2[]) => (s: number) => {
+  const i = Math.min(line.length - 1, Math.max(1, line.findIndex((p) => p[0] >= s))),
+    [a, b] = [line[i - 1], line[i]],
+    t = Math.min(1, Math.max(0, (s - a[0]) / (b[0] - a[0])))
+  return a[1] + (b[1] - a[1]) * t
+}
+/**
+ * The mapped line is not the middle of the lane. The back rooms of Portland Place stand 0.5 to 1 m
+ * west of it and the garden walls of 1 to 42 stand 2.3 to 2.6 m east of it.
+ */
+const teeth = between([[29, -0.48], [59.2, -0.99]]),
+  court = between([[76, -1.23], [106.4, -2.2]]),
+  gardens = between([[40, 2.29], [62, 2.65], [66, 2.65], [80, 2.29], [88, 2.42], [105, 2.42], [108, 2.29], [116, 2.21]]),
+  middle = between([[62, 0.86], [76, 0.62], [106, 0.08]])
+const reach = [4.5, 12, 20, 28, 36, 44, 52, 60, 62.8, 70, 76, 81.9, 88, 95, 101, 107.4, 114.6]
+const doubled = (stops: number[], at: (s: number) => number) =>
+  [0, 0.13].flatMap((d) => strips(along, stops, (s) => at(s) + d - 0.025, (s) => at(s) + d + 0.025))
+/** Tarmac of the lane from wall to wall, the drain along its middle and its double yellow lines. */
 export const lane = {
-  ground: strips(along, reach, () => -2.3, () => 2.4),
-  channel: strips(along, reach, () => -0.14, () => 0.14),
+  ground: strips(along, reach, () => -2.3, (s) => gardens(s) + 0.08),
+  channel: strips(along, reach, (s) => middle(s) - 0.14, (s) => middle(s) + 0.14),
+  yellow: [
+    ...doubled([29.2, 36, 44, 52, 59], (s) => teeth(s) + 0.26),
+    ...doubled([77, 81.9, 88, 95, 101, 106], (s) => court(s) + 0.16),
+    ...doubled(reach.slice(1), (s) => gardens(s) - 0.4),
+  ],
 }
 /** Pavement in front of 50 to 52, which stand farther back than the kerbs reach. */
 export const frontage: Vec2[][] = [

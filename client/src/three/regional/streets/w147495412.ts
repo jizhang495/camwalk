@@ -66,6 +66,7 @@ export default {
                         roof: 'shed',
                         wall: 'gault:#c3b490',
                         paint: black,
+                        trim: '#4d4a47',
                         walls: { rear: { door: 0.14, lower: [] } },
                       },
                     },

@@ -52,6 +52,21 @@ function whiteHeads(k: Kit, site: string) {
   }
 }
 
+/** A roof light in every low roof behind 3 to 9 Portland Place, as in photograph 1182442 (17 February 2009). */
+function roofLights(k: Kit) {
+  for (const { frame, datum, wings } of homePlans.get('w171465036') ?? []) {
+    const [[fall, , top]] = wings[0].planes,
+      u = 1.95,
+      v = 10.85
+    k.at(frame.x, datum, frame.z, Math.atan2(-frame.dz, frame.dx), () => {
+      const y = top + fall * u,
+        tilt = Math.atan(fall)
+      k.box(u, y + 0.05, -v, 1.02, 0.1, 0.8, 'metal:#56585a', 0, 0, tilt)
+      k.box(u + 0.01, y + 0.1, -v, 0.86, 0.03, 0.64, 'glass:#9fb2bd', 0, 0, tilt)
+    })
+  }
+}
+
 const place: Place = {
   ribbon(k, f, index, section) {
     kerbside(k, f, index, section, -1, sides[-1])
@@ -73,11 +88,13 @@ const place: Place = {
     // Tarmac from wall to wall on the Backway, with a stone channel along its middle.
     for (const ring of lane.ground) pave(k, ring, 0.006, 'asphalt:#c0bab0')
     for (const ring of frontage) pave(k, ring, 0.034, 'asphalt:#aeaaa2')
-    for (const ring of lane.channel) pave(k, ring, 0.03, 'stone:#9d988e')
+    for (const ring of lane.channel) pave(k, ring, 0.02, 'flags:#96938c')
+    for (const ring of lane.yellow) pave(k, ring, 0.024, 'marking:#cbb057')
     yield
     whiteHeads(k, 'w172031010')
     yield
     whiteHeads(k, 'w1037979572')
+    roofLights(k)
     yield
     for (const ring of forecourts) pave(k, ring, 0.028, 'flags:#b9b2a4')
     gardenWall(k, laneWall, 1.9, old, worn, 0.24)
