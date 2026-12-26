@@ -55,7 +55,7 @@ export const yard: Yard = {
 const behind = guards(yard)
 export default {
   bounds: [2499, 611, 2513, 632],
-  trees: [[2519.8, 621.8, 5.8, 4.4, 'Acer']],
+  trees: [[2519.6, 623, 5.8, 4.4, 'Acer']],
   walls: [
     ...behind.walls,
     ['front', [front(wall.from, wall.out), front(wall.to, wall.out)], 0.3, wall.high],
