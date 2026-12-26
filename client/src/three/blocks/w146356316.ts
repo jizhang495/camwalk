@@ -75,7 +75,7 @@ const model: BuildingDetail = {
       const mid = (porch.from + porch.to) / 2,
         wide = porch.to - porch.from
       k.box(mid, c + 0.03, back / 2, wide, 0.06, -back, '#d5d5cf')
-      k.box(mid, (c + front) / 2 + 0.05, -0.12, wide, front - c + 0.1, 0.22, dark)
+      k.box(mid, (c + front) / 2 + 0.035, -0.12, wide, front - c + 0.13, 0.22, dark)
       k.rod(0.28, front - 0.03, 0.17, w - 0.28, front - 0.03, 0.17, 0.065, dark, 8)
       const g = s.ground(column.at, column.out)
       k.cyl(column.at, (g + c) / 2 - 0.05, -column.out - column.r, column.r, column.r, c - g + 0.1, red, 16)

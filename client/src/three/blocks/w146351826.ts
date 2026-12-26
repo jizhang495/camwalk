@@ -356,7 +356,7 @@ function schoolroom(s: Stage) {
         k.box(x + t * 0.225, entry + v, -0.101, 0.3, tall, 0.012, '#2f3034')
     k.box(x + 0.22, entry + 0.75, -0.09, 0.24, 0.07, 0.015, '#8d8f90')
     head(k, x, entry + h, 0.95, clean)
-    k.box(x, entry - 0.06, 0.06, 1.05, 0.12, 0.4, stone)
+    k.box(x, entry - 0.075, 0.06, 1.05, 0.12, 0.4, stone)
     k.box(x - 0.1, entry + h + 0.95, 0.09, 0.22, 0.3, 0.16, '#dfe0dc')
     k.cyl(x - 0.12, entry + h + 0.42, 0.05, 0.12, 0.12, 0.09, '#e6e4d9', 12, Math.PI / 2)
     for (const p of [6.5, 11.3, schoolEnd - 0.26]) pilaster(k, at(at0(p)), 0.46, s.foot, y - 0.25, clean, 0.08)

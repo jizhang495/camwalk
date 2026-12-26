@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
+import { column, inside } from '../../poundHillPlan'
 import { parked, plot, type Vehicle } from '../../yardPlan'
 
 // Pound Hill above The Punter: the walls round the old school, the garden of School
@@ -86,7 +87,7 @@ export const frontWalls: Vec2[][] = parties.slice(1).flatMap((r, i) => {
 export const frontHigh = 0.5
 
 const plan: PlacePlan = {
-  bounds: [-385, -820, -298, -737],
+  bounds: [-385, -818, -296, -738],
   ways: ['w146623237', 'w1113776311'],
   trees: [
     [...school(-23.4, -9.2), 5.2, 4.2, 'Gleditsia'],
@@ -113,6 +114,7 @@ const plan: PlacePlan = {
     ['lane-pier', plot(lanePier, -0.64, 0.5, 0.5), 2.2],
     ['bollard', plot(bollard, 0, 0.2, 0.2), 1],
     ...lamps.map(([at], i): NonNullable<PlacePlan['solids']>[number] => ['lamp-' + i, plot(at, 0, 0.18, 0.18), 5]),
+    ['column', plot(inside(column.at, column.out + column.r), 0, 2 * column.r, 2 * column.r), 2.6],
     ['sign', plot(carSign, 0, 0.12, 0.12), 2.4],
     ...cars.map(({ at, yaw, scale }, i): NonNullable<PlacePlan['solids']>[number] => ['car-' + i, plot(at, yaw, 1.8, 4.4 * scale), 1.45]),
     ['stair', plot(school(17.3, 1.4), Math.atan2(-0.6008, 0.7994), 4.6, 1.1), 1.9],
