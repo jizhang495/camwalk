@@ -39,7 +39,11 @@ const entry = (at: number, w: number, tint: string): Item => ({
   to: at + w / 2,
   top: 2.2,
   deep: 0.14,
-  paint: (k, o) => door(k, o, { paint: tint, frame: white, kind: 'glazed', step: '#a29c90' }),
+  paint: (k, o) => {
+    door(k, o, { paint: tint, frame: white, kind: 'glazed', step: '' })
+    // The step lies a finger over the bricks of the opening.
+    k.box(o.x, o.low - 0.068, 0.02 - o.deep / 2, o.w + 0.12, 0.16, o.deep + 0.22, '#a29c90')
+  },
 })
 /** Coping of the flat roofs. */
 const coping = (k: Kit, p: Vec2, q: Vec2, y: number) => {

@@ -71,7 +71,11 @@ const leaf = (at: number, w: number, head: number, tint: string, deep = 0.3, ove
   top: head,
   deep,
   lining: '#e2dfd6',
-  paint: (k, p) => door(k, p, { paint: tint, frame: white, over, kind: 'panels', step: '#8f897e' }),
+  paint: (k, p) => {
+    door(k, p, { paint: tint, frame: white, over, kind: 'panels', step: '' })
+    // The step lies a finger over the lining of the opening.
+    k.box(p.x, p.low - 0.068, 0.02 - deep / 2, w + 0.12, 0.16, deep + 0.22, '#8f897e')
+  },
 })
 
 function thoday(k: Kit, s: Site, corner: Vec2) {
