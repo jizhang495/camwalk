@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "William Smith Close, west return of the north court",
+      "address": "William Smith Close, Cambridge CB1 3QE",
+      "source": "https://alto5-alto-media.s3.amazonaws.com/KBV2N6rHQVDkqhXUdi7B8Dj6uVQ/F2dVl9paEy7EcrTtVgqdmpIIKVk/Brochure/%5B0%5D/d9UZUDcJJkCOvHC6dpTocw.pdf#page=1",
+      "windows": "The Bush & Co brochure advertising October 2024 availability shows an off-centre stack of broad, paired lights under a plain gable, with smaller high-transom windows on the eaves side. The cover of Pocock & Shaw’s July 2021 brochure shows the close’s vertical red brick panels and dark projecting sills. https://media.onthemarket.com/properties/10683867/1361446908/document-0.pdf#page=1"
+    }
+  ],
+  "issues": [
+    "Neither brochure securely identifies this particular return. The gable window position, exact bay sizes, stair glazing, door hood and south elevation are estimates from other views of the development.",
+    "The centre of the west wall coincides with the end of OpenStreetMap footway w1000340467. Only the northern 5.4 m of the east side is clear of w1000340483. The model adds no access across the lawn.",
+    "The EA 2022 survey gives 7.7 m eaves and a 9.9 m ridge parallel to edge 0. The model keeps the ridge and raises the eaves to 7.86 m to line up over the 9 cm difference in foundation levels."
+  ]
+}
