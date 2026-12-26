@@ -79,16 +79,17 @@ export default {
         ['w430114134', 'R', { wall: cream, garden: 'hedge', paint: '#724539' }],
       ],
     },
-    // Last pair on the bend with Garden Walk. Its other half, w161613803,
-    // belongs to the adjoining study.
+    // Last pair on the bend with Garden Walk. The roof matches w161613803
+    // across the batch boundary, with a longer back addition on this half.
     {
       type: 'councilPlain',
       road: 'w4076012',
       edge: 5,
       eaves: 5.5,
       ridge: 7.4,
-      depth: 7.9,
-      rear: [2.4, 3.25, 'lean'],
+      depth: 6.2,
+      cover: 'plain:#62493b',
+      rear: [2.55, 3.35, 'lean'],
       wall: cream,
       porch: 'hood',
       garden: 'hedge',

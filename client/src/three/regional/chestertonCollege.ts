@@ -52,9 +52,10 @@ function range(
     (elevation, base, i) => {
       const { w } = elevation
       const { high = top, wall: finish = brick, windows = [], look, doors = [], trim, more } = sides[i] ?? {}
-      const entries = doors.map(([x, width]) =>
-        opening(x, width, threshold(k, site, elevation, x - w / 2) + 0.04, 2.39, 0.24)
-      )
+      const entries = doors.map(([x, width]) => {
+        const sill = threshold(k, site, elevation, x - w / 2) + 0.04
+        return opening(x, width, sill, Math.max(2.39, sill + 2.14), 0.24)
+      })
       k.at(-w / 2, 0, 0, 0, () => {
         wall(k, [0, w], [foot ?? base, high], finish, [...windows, ...entries], '#ada99c')
         for (const hole of windows) light(k, hole, look ?? { across: 4, bars: [0.71], sill: stone })
@@ -118,13 +119,17 @@ export function school(k: Kit, site: Feature) {
     },
   })
   const single: Vec2[] = [[0.96, 2.86]]
+  // The ground rises nearly a metre towards the music block. The western
+  // classrooms and library return have a higher run of sills.
+  const west: Vec2[] = [[1.53, 3.08], two[1]]
+  const westReturn: Vec2[] = [[1.44, 3.18]]
   range(k, site, 6.5, russet, {
-    0: old(bank(0.8, 19.2, 5, 2.84), [0.48]),
-    1: old(bank(0.6, 7.7, 2, 2.55)),
+    0: old(bank(0.8, 19.2, 5, 2.84, west), [0.48]),
+    1: old(bank(0.6, 7.7, 2, 2.55, west)),
     2: old(
       [
-        ...bank(0.45, 6.2, 2, 2.12),
-        ...bank(13.35, 34.1, 5, 3.15),
+        ...bank(0.45, 6.2, 2, 2.12, west),
+        ...bank(13.35, 34.1, 5, 3.15, west),
         ...bank(37.4, 58, 5, 3.15),
         ...bank(91.6, 111.65, 5, 3.04),
         ...bank(115, 136.1, 5, 3.04),
@@ -160,9 +165,12 @@ export function school(k: Kit, site: Feature) {
       [0.37, 22.6, 26.4, 48.64],
       [[24.5, 2.16]]
     ),
-    14: returns([...bank(0.6, 13.8, 4, 2.51, single), ...bank(17.4, 34.1, 4, 2.8, single)], [[15.6, 1.93]]),
-    15: returns(bank(0.55, 14.65, 4, 2.58, single)),
-    16: returns(bank(0.63, 32.9, 9, 2.72, single)),
+    14: returns(
+      [...bank(0.6, 13.8, 4, 2.51, westReturn), ...bank(17.4, 34.1, 4, 2.8, westReturn)],
+      [[15.6, 1.93]]
+    ),
+    15: returns(bank(0.55, 14.65, 4, 2.58, westReturn)),
+    16: returns(bank(0.63, 32.9, 9, 2.72, westReturn)),
   })
   fronted(k, site, 2, (p) => {
     // A separate flat deck around each nested hall. The roof over the
@@ -207,7 +215,7 @@ function hall(k: Kit, site: Feature, eaves: number, library: boolean) {
   const end: Side = { windows: bank(0.55, 9, 3, 1.87, [[4.36, eaves - 0.6]]), trim: slate }
   // Start these walls just below the perimeter deck. Extending them
   // down to ground level would blank out the library's lower windows.
-  range(k, site, eaves, russet, { 0: end, 1: flank, 2: end, 3: flank }, site.points, 3.2)
+  range(k, site, eaves, russet, { 0: end, 1: flank, 2: end, 3: flank }, site.points, 3.04)
   hip(k, site.points, eaves, 9.6, 4.44)
 }
 export const library = (k: Kit, site: Feature) => hall(k, site, 6.6, true)
