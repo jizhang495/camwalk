@@ -381,7 +381,7 @@ export default {
         [0.77, 1.25, 2],
       ],
       depth: 9,
-      plot: 2,
+      plot: 1.2,
       homes: [
         ['w129695139', 'RLRLRLRL', { at: [4.45, 8.9, 13.27, 17.63, 22, 27.27, 32.53], sides: 'brick:#a9805a' }],
       ],

@@ -361,6 +361,9 @@ export function plainSide(
       for (const s of [-0.6, 0, 0.6]) k.box(x + s, low + 1.05, 0.04, 0.08, 2.1, 0.08, brown)
       k.box(x, 2.12, 0.04, 1.28, 0.1, 0.08, brown)
       k.box(x, 0.12, 0.04, 1.2, 0.2, 0.06, brown)
+      // The ground outside lies up to 0.3 m lower.
+      k.box(x, -0.25, 0.26, 1.6, 0.5, 0.52, stone)
+      k.box(x, -0.4, 0.66, 1.6, 0.5, 0.3, stone)
     })
     if (door) hood(k, [a + 0.6, b - 0.6], front, 2.35, 0.8, 2.62)
     for (const [p, q] of [[[b, front], [b, 0]], [[a, 0], [a, front]]] as [Vec2, Vec2][]) // prettier-ignore

@@ -9,7 +9,6 @@ import {
   comb,
   cover,
   deck,
-  letters,
   light,
   oriel,
   otherWalls,
@@ -44,6 +43,24 @@ const nero = 'enamel:#5c9cd8',
   black = 'enamel:#22262a',
   blue = 'enamel:#8fbfe0',
   white = 'enamel:#e6e8e8'
+
+/** Lettering that fills its board. A cut-out without a ground of its own breaks up at a distance. */
+const board = (
+  k: Kit,
+  [x, y, z]: [number, number, number],
+  [w, h]: Vec2,
+  text: string,
+  ground: string,
+  size: number,
+  tracking = 0.02
+) =>
+  k.sign(x, y, z, w, h, text, ground.slice(-7), '#17181a', 0, {
+    font: 'Arial,Helvetica,sans-serif',
+    height: size / h,
+    border: false,
+    tracking,
+    pixelsPerMetre: 240,
+  })
 
 /** Window with its board, set in the brickwork of a side wall. */
 export const showcase = (board: string, trim: string, i: number) => (k: Kit, h: { l: number; r: number; b: number; t: number }) =>
@@ -99,7 +116,7 @@ function front(k: Kit, p: Plot, top: (q: Vec2) => number) {
     shop(k, { ...s, door: 'door' in s ? [...s.door] : undefined }, grade, head - 0.02, i * 3)
     k.box((s.l + s.r) / 2, 3.2, -0.09, s.r - s.l, 0.66, 0.1, [blue, black, nero][i])
   })
-  letters(k, 20.7, 3.2, -0.03, 2.9, 0.42, 'CAFFÈ NERO', '#17181a', undefined, 0.02)
+  board(k, [20.7, 3.2, -0.03], [6.18, 0.64], 'CAFFÈ NERO', nero, 0.336)
   k.box(w / 2, 3.86, 0.02, w - 0.1, 0.2, 0.06, band)
   for (const x of [3.15, 9.7, 16.9, 24]) rakedPipe(k, x, base, eave, out)
 }
@@ -130,11 +147,11 @@ const model: BuildingDetail = {
         k.box((2.7 + 2.7 + long) / 2, 3.86, 0.02, long, 0.2, 0.06, band)
         for (const x of [3.2, 9.4]) rakedPipe(k, x, base, eave, out)
         k.box(10.7, 1.05, 0.05, 1.15, 0.36, 0.03, 'enamel:#eceeec')
-        letters(k, 10.7, 1.14, 0.07, 1.05, 0.17, 'EDEN STREET', '#1b1d1f')
-        letters(k, 10.7, 0.96, 0.07, 0.85, 0.17, 'BACKWAY', '#1b1d1f')
+        board(k, [10.7, 1.138, 0.07], [1.14, 0.176], 'EDEN STREET', '#eceeec', 0.136, 0.04)
+        board(k, [10.7, 0.962, 0.07], [1.14, 0.176], 'BACKWAY', '#eceeec', 0.136, 0.04)
       })
       wall(k, f, r[2], base, head, brick, [{ l: 0.6, r: 6.1, b: grade(w) + 0.45, t: head - 0.04, paint: showcase(nero, black, 5) }])
-      side(k, f, r[2], () => letters(k, 3.35, 3.21, 0.02, 2.9, 0.42, 'CAFFÈ NERO', '#17181a', undefined, 0.02))
+      side(k, f, r[2], () => board(k, [3.35, 3.21, 0.012], [5.48, 0.58], 'CAFFÈ NERO', nero, 0.336))
 
       // Eden Street, drawn from its south end.
       const [g, h] = [toward(r[0], r[10], 2.7), toward(r[0], r[1], 2.7)],

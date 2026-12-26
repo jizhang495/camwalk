@@ -217,7 +217,8 @@ function raisedGardens(k: Kit) {
 }
 
 function* paint(k: Kit) {
-  // From the garden walls to the bed along the fences. It widens to the road.
+  // From the garden walls to the bed along the fences. It widens to the road, and lies on the ends
+  // of the garden paths, which reach a little past the walls.
   const west = -2.5,
     east = 1.22
   pave(
@@ -229,18 +230,18 @@ function* paint(k: Kit) {
       beside(-1123.6, east),
       beside(-1123.6, west),
     ],
-    -0.02,
+    -0.004,
     tar
   )
   for (let z = -1123.6; z < -1015; z += 18.05) {
     const to = Math.min(-1015.3, z + 18.05)
-    pave(k, [beside(z, west), beside(z, east), beside(to, east), beside(to, west)], -0.02, tar)
+    pave(k, [beside(z, west), beside(z, east), beside(to, east), beside(to, west)], -0.004, tar)
     pave(k, [beside(z, east), beside(z, line), beside(to, line), beside(to, east)], -0.034, soil)
   }
   pave(
     k,
     [beside(-1015.3, west), beside(-1015.3, 1.4), beside(-1013.6, 1.4), beside(-1013.6, west + 0.6)],
-    -0.022,
+    -0.004,
     tar
   )
   pave(
@@ -296,7 +297,8 @@ function* paint(k: Kit) {
   }
   palings(k, corner, 1.65, '#9b7d58')
   for (const [from, to, height] of overgrown) {
-    thicket(k, [beside(to, line + 0.75), beside(from, line + 0.75)], 1.1, height, { sprays: 4 })
+    // Most sprays grow on the right of the line, here towards the fence. It stands far enough back for them.
+    thicket(k, [beside(from, line + 1.15), beside(to, line + 1.15)], 1.1, height, { sprays: 11, size: 0.8 })
     yield
   }
   // Roses, box and climbers in the front gardens, thickest from 7 to 12 and at 25.

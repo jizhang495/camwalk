@@ -231,7 +231,7 @@ export function Neighbourhood({ sample, preparedGround }: NeighbourhoodProps = {
     setView(plan.current)
     stream.select(plan.current.wanted)
     stream.buildPending(Infinity)
-    const onLoss = () => stream.clearRecent()
+    const onLoss = () => stream.loseContext()
     canvas.addEventListener('webglcontextlost', onLoss)
     return () => {
       canvas.removeEventListener('webglcontextlost', onLoss)

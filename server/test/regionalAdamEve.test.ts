@@ -31,7 +31,8 @@ test('Both roads keep a pavement beside the narrow fronts', () => {
 })
 
 test('The bay under Garden Court is open, and telephones and hoops stop a walker', () => {
-  for (let d = -1; d < courtSet + 3; d += 0.5) assert.ok(streetClear(...(court.map([(bay.l + bay.r) / 2, d]) as Vec2), 0.33))
+  for (let d = -1; d < courtSet + 3; d += 0.5)
+    assert.ok(streetClear(...(court.map([(bay.l + bay.r) / 2, d]) as Vec2), 0.33))
   assert.ok(!streetClear(...(court.map([(bay.l + bay.r) / 2, courtSet + 5]) as Vec2), 0.33))
   for (const { at } of [...phones, ...hoops]) assert.ok(!streetClear(...at, 0.2))
 })
@@ -47,9 +48,16 @@ test('The three places are finite and within their budget', (t) => {
       tri.apply(k, args)
     }
     k.box = (...args) => {
-      assert.ok(args.slice(0, 6).every((v) => Number.isFinite(v)) && Math.min(args[3], args[4], args[5]) > 0, name)
+      assert.ok(
+        args.slice(0, 6).every((v) => Number.isFinite(v)) && Math.min(args[3], args[4], args[5]) > 0,
+        name
+      )
       size += 12
       box.apply(k, args)
+    }
+    // Glazing bars and other shapes which all streets share.
+    k.stamp = (shape) => {
+      size += (shape.index ?? shape.attributes.position).count / 3
     }
     for (const _ of place.paint(k)) void _
     t.diagnostic(`${name}: ${size} triangles`)

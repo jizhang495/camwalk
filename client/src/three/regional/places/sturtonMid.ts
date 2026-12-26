@@ -1,9 +1,12 @@
-import { rigid, type Kit } from '../../kit'
+import { region } from '../../../geo/region'
+import { rigid, terrain, type Kit } from '../../kit'
 import { foliage, leafyShrub } from '../../plants'
 import { homePlans, toWorld } from '../homePlan'
-import { kerbside } from '../kerbside'
+import { kerb, kerbside, road, walk } from '../kerbside'
 import { streetParking } from '../parking'
 import type { Place } from '../placePainters'
+import { roadSection } from '../roadSection'
+import { strip } from '../ruralParts'
 import { flowers, front, named } from '../sturtonFronts'
 import { kerbMarks, kerbOf, patches } from '../sturtonKerb'
 import { bays, drives, east, lines, west } from './plans/sturtonMid'
@@ -19,6 +22,22 @@ import { bays, drives, east, lines, west } from './plans/sturtonMid'
 const way = 'w1113762765'
 const left = kerbOf(west, [[67.4, 70.84]], drives)
 const right = kerbOf(east, [[0, 3.4]], [])
+
+/**
+ * The street bends by two degrees at Milford Street, where its two mapped ways meet. Each ends square to
+ * its own line, which leaves a wedge between them on the east side, 13 cm wide at the back of the pavement.
+ */
+function bend(k: Kit) {
+  const [south, north] = [way, 'w3128389'].map((id) => region.roads.find((f) => f.id === id)!),
+    [a, b] = [roadSection(south, south.points.length - 2), roadSection(north, 0)]
+  const wedge: typeof a = { ...a, point: (t, r, h) => (t ? b.point(0, r, h) : a.point(1, r, h)) }
+  terrain(k, () => {
+    strip(k, wedge, 0, 2.95, road, -0.009)
+    strip(k, wedge, 2.95, 3.08, kerb, 0.004)
+    strip(k, wedge, 3.08, [4.22, 4.6], walk, -0.028)
+    for (const inset of [0.2, 0.33]) strip(k, wedge, 2.925 - inset, 2.975 - inset, 'marking:#cbb057', -0.003)
+  })
+}
 
 /** Cornice of the former shop round the corner of Sleaford Street, on brackets. */
 function cornice(k: Kit) {
@@ -93,6 +112,7 @@ const place: Place = {
     kerbMarks(k, way, edges, lines, bays, { [-1]: left, 1: right })
     // Before the shop on the corner of Sleaford Street.
     patches(k, way, edges, [[1, 3.4, 6.6, 'tarmac']])
+    bend(k)
     yield
     cornice(k)
     cypress(k)

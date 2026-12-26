@@ -127,7 +127,7 @@ const { walls, solids } = guards(yard)
 export const notice: Vec2 = [755.1, -1013.62]
 
 export default {
-  bounds: [716, -1143, 812, -991],
+  bounds: [716, -1143, 812, -990],
   trees: [
     [728.5, -1121.8, 10.1, 6.2],
     [721.8, -1056, 4.5, 3],

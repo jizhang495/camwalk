@@ -129,16 +129,17 @@ export const flat = (tint: string, gain = 1): Coat => ({ tint, gain, scale: 1 })
 /** The same paint in a recess. */
 export const shaded = (c: Coat, by: number): Coat => ({ ...c, gain: c.gain * by })
 const dims = new Map<string, string>()
-/** A darker or lighter shade of plain paint. */
+/** A darker or lighter shade of a paint. A finish named before it, as in brick:#a16b54, stays. */
 export function dim(hex: string, by: number) {
   const key = hex + by
   let result = dims.get(key)
   if (!result) {
+    const at = hex.indexOf('#')
     const part = (i: number) =>
-      Math.min(255, Math.round(Number.parseInt(hex.slice(i, i + 2), 16) * by))
+      Math.min(255, Math.round(Number.parseInt(hex.slice(at + i, at + i + 2), 16) * by))
         .toString(16)
         .padStart(2, '0')
-    dims.set(key, (result = '#' + part(1) + part(3) + part(5)))
+    dims.set(key, (result = hex.slice(0, at) + '#' + part(1) + part(3) + part(5)))
   }
   return result
 }

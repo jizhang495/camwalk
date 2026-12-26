@@ -1198,4 +1198,23 @@ export default {
       homes: [['w134560244', 'L', { paint: '#2c3f36' }]],
     },
   ],
+  blocks: [
+    // The public house has a model of its own. Its row only keeps the pavement across the street open
+    // for routes, between the doors of Nos. 19 and 21 and the bed of the closure.
+    [
+      'w50928339',
+      'store',
+      {
+        front: 5,
+        eaves: 6.1,
+        ridge: 7.5,
+        paths: [
+          [
+            [-0.6, -8.2],
+            [12, -8.05],
+          ],
+        ],
+      },
+    ],
+  ],
 } satisfies StreetStudy

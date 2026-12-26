@@ -80,7 +80,12 @@ export default {
       stack: 'far',
       stackHigh: 1.7,
       side: 3,
-      rear: [4.3, 6.9, 'gable'],
+      // The survey has the gabled part as wide as the front, and the low side running on beside it.
+      rear: false,
+      add: [
+        { at: [0.1, 8.76, 6.8, 9.48], wing: [4.3, 6.9, 'gable'] },
+        { at: [8.76, 10.82, 6.8, 9.48], wing: 3 },
+      ],
       outrigger: false,
       garden: 'fence',
       homes: [['w166961536', 'L', { paint: '#39513f' }]],

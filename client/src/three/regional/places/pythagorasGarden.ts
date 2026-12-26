@@ -199,7 +199,14 @@ function* paint(k: Kit) {
     3
   )
   yield
-  thicket(k, evergreens, 1.2, 2.6, { core: ['#6c8a58', '#63804f'], tints: ['#86a56a', '#94b277', '#7a9a60'] })
+  // Dense enough for people who pass within a metre on the pavement
+  thicket(k, evergreens, 1.2, 2.6, {
+    core: ['#55703f', '#4d6739'],
+    tints: ['#86a56a', '#94b277', '#7a9a60', '#6b8a52'],
+    rough: 0.22,
+    sprays: 15,
+    size: 0.72,
+  })
   yield
 
   // Small red pier, fixed panels and both leaves of the gates.

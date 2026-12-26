@@ -239,7 +239,7 @@ function back(k: Kit, site: Feature, datum: number, high: number, tint: string) 
   })
 }
 
-/** Gravel yard between No. 48 and the railings of No. 49. */
+/** Gravel yard between No. 48 and the railings of No. 49, with the flags of the street running on before it. */
 function yard(k: Kit, site: Feature) {
   const west = frontOf(site.id).at,
     east = frontOf('w100357135').at
@@ -249,7 +249,9 @@ function yard(k: Kit, site: Feature) {
     return at(u, v)
   }
   const [a, b] = [west(0, 0), east(corner.right + 0.12, 0)]
-  lay(k, [a, out(west, 0), out(east, corner.right + 0.12), b], gravel)
+  const [p, q] = [west(0, reach + 0.1), east(corner.right + 0.12, reach + 0.12)]
+  lay(k, [a, p, q, b], gravel)
+  lay(k, [p, out(west, 0), out(east, corner.right + 0.12), q], flags)
   lay(k, [a, b, east(corner.right + 0.12, -10.2), west(0, -11.5)], gravel)
 }
 

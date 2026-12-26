@@ -171,6 +171,9 @@ const node = ([x, z]: Vec2) => Math.round(x * 10) * 131072 + Math.round(z * 10)
 export const clearance = 4.6,
   ramp = 1.5
 
+// Crispin Place leaves East Road on the side without a pavement, so the kerb opposite runs on past it.
+const passing: Record<string, string | undefined> = { w54624712: 'w1115334660', w1115334660: 'w54624712' }
+
 // A mapped way can end at an ordinary bend. Continue a matching pair of
 // pavements around it, sharing the mitre across separately loaded cells.
 // Drop the edge at junctions, including streets that end at an interior node.
@@ -210,14 +213,14 @@ function streetProfiles() {
         if (neighbours) cuts.push(stations[i])
         continue
       }
-      const other = neighbours?.length === 2 && !interior.has(key) && neighbours.find((g) => g !== f)
+      const past = neighbours?.find((g) => g.id === passing[f.id])
+      const other = past ?? (neighbours?.length === 2 && !interior.has(key) && neighbours.find((g) => g !== f))
       if (
         other &&
         profiles.has(other) &&
         roadWidth(other) === roadWidth(f) &&
         footWidth(other) === footWidth(f) &&
-        !/^(left|right)$/.test(f.tags.sidewalk) &&
-        !/^(left|right)$/.test(other.tags.sidewalk)
+        (past || (!/^(left|right)$/.test(f.tags.sidewalk) && !/^(left|right)$/.test(other.tags.sidewalk)))
       ) {
         const next = node(other.points[0]) === key ? other.points[1] : other.points.at(-2)!
         if (i) profile.after = next

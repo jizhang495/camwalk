@@ -1,5 +1,6 @@
 import { bikes as drawBikes, bins as drawBins, column, parked, stand } from '../parkerFurniture'
 import type { Place } from '../placePainters'
+import { pave } from '../placeParts'
 import { banded, laid, routeSign } from '../richmondLay'
 import { bikes, bins, cars, lamps, posts, sign, warning } from './plans/newParkStreet'
 
@@ -11,6 +12,8 @@ const red = 'enamel:#b3242b',
 export default {
   *paint(k) {
     yield* laid(k, 'newParkStreet')
+    // The gravel way to the back lies from gable to gable.
+    pave(k, [[79.3, -704.7], [82.8, -708.5], [84.2, -710.1], [88, -709.6], [82.7, -701.5], [82, -699.6], [81, -702.3]], -0.045, 'aggregate:#baa382') // prettier-ignore
     parked(k, cars)
     yield
     drawBikes(k, bikes)

@@ -2,6 +2,7 @@ import type { Vec2 } from '../../../geo'
 import { rigid, terrain, type Kit } from '../../kit'
 import { length } from '../../streetPlan'
 import { bollard as keepLeft, signal } from '../madingleyFurniture'
+import { kerb, low } from '../madingleyRoad'
 import { along, pave } from '../placeParts'
 import type { Place } from '../placePainters'
 import { hoops } from '../sidgwickFurniture'
@@ -150,6 +151,38 @@ const junction: Vec2[][] = [
   ],
 ]
 
+const islandTops: Vec2[][] = [
+  [
+    [551, -1144.6],
+    [553.5, -1143.5],
+    [555.1, -1146.2],
+    [552.4, -1145.3],
+  ],
+  [
+    [557, -1145.6],
+    [555.2, -1142.3],
+    [559.9, -1136.2],
+    [559.95, -1144.7],
+    [558.9, -1145.3],
+  ],
+]
+/** The island on the left. They fall to the road at both ends. */
+const islandKerbs: Vec2[][] = [
+  [
+    [547.6, -1145.35],
+    [549.6, -1145.1],
+    [552.6, -1143.82],
+    [553.5, -1143.42],
+  ],
+  [
+    [555.2, -1142.25],
+    [555.8, -1141.5],
+    [559.9, -1136.1],
+    [559.98, -1143.8],
+    [560, -1144.7],
+  ],
+]
+
 /** Dark timber post with a chamfered head and a pale band. */
 function timberPost(k: Kit) {
   k.box(0, 0.4, 0, 0.15, 1.05, 0.15, 'matte:#3a322b')
@@ -207,6 +240,12 @@ function* paint(k: Kit) {
     yield
   }
   for (const ring of junction) pave(k, ring, -0.048, 'pavers:#b59f92')
+  // Kerbs along the open sides of both islands, down to the level of the cycle crossings between them
+  for (const ring of islandTops) pave(k, ring, 0.012, 'pavers:#b59f92')
+  terrain(k, () => {
+    for (const line of islandKerbs)
+      kerb(k, low({ line, lift: line.map((_, i) => +(i > 0 && i < line.length - 1)) }, 0.6), -1)
+  })
   yield* paintYard(k, yard)
   // Garden wall of the pub.
   const brick = 'brick:#a5765b'

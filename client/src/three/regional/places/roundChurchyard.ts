@@ -178,6 +178,8 @@ function* paint(k: Kit) {
     level.under,
     'flags:#cfc7b8'
   )
+  // From the end of that wall to the path
+  pave(k, [[94.6, -513.6], [96.2, -514.6], [97.4, -513.5], [95.6, -512.5]], level.under, 'flags:#cfc7b8')
   // Slabs on both sides of the narrow path, up to the wall and the houses
   const slabs = 'flags:#c9c5bc'
   pave(k, [path(0.4, 0), path(18.4, 0.1), path(24, 0), path(24, -0.95), path(0.4, -0.95)], level.under, slabs)

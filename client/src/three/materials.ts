@@ -517,6 +517,38 @@ function leafLitter() {
   map.anisotropy = 4
   return new T.MeshStandardMaterial({ map, roughness: 0.99, alphaTest: 0.37 })
 }
+// A garden fence has some twelve thousand boards in one street. Draw them on
+// one sheet to each side: upright boards which weather in three shades, with
+// the dark board behind the joints between them.
+export const fenceBoards = 12
+function boardedFence() {
+  const cached = maps.get('fence')
+  if (cached) return cached
+  const wide = 32,
+    data = new Uint8Array(fenceBoards * wide * 4).fill(255)
+  for (let i = 0; i < fenceBoards; i++) {
+    const shade = i % 2 ? [1, 0.94, 1.04][(i * 5 + (i >> 2)) % 3] : 0.82
+    // A board overlaps the joint after it by a finger's width.
+    const from = i * wide + (i % 2 ? 0 : 2)
+    for (let u = from; u < (i + 1) * wide + (i % 2 ? 2 : 0); u++) {
+      const at = (u % (fenceBoards * wide)) * 4
+      data.fill(Math.round((255 * shade) / fenceLight), at, at + 3)
+    }
+  }
+  const map = new T.DataTexture(data, fenceBoards * wide, 1)
+  map.colorSpace = T.SRGBColorSpace
+  map.wrapS = T.RepeatWrapping
+  map.magFilter = T.LinearFilter
+  map.minFilter = T.LinearMipmapLinearFilter
+  map.generateMipmaps = true
+  map.anisotropy = 8
+  map.userData.shared = true
+  map.needsUpdate = true
+  maps.set('fence', map)
+  return map
+}
+/** The tint of a fence is that of its lightest boards. */
+export const fenceLight = 1.04
 // Two fans of blades side by side: fine grass, then stems with flower spikes.
 // Plain pixels are enough for a small clump, and the tint gives the colour.
 function bladeFans() {
@@ -589,6 +621,8 @@ export function surface(name: string, instanced = false): T.Material {
     })
   if (name === 'blades')
     return new T.MeshStandardMaterial({ map: bladeFans(), roughness: 0.94, alphaTest: 0.32 })
+  if (name === 'fence')
+    return new T.MeshStandardMaterial({ map: boardedFence(), roughness: 0.86, metalness: 0.025 })
   if (name === 'xuMosaic') return xuMosaic()
   if (name === 'xuGravel') {
     const grit = surface('aggregate') as T.MeshStandardMaterial

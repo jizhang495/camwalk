@@ -8,10 +8,10 @@ import { guards, parked, type Yard } from '../../yardPlan'
 // Seen, on https://www.geograph.org.uk/photo/ : 8298252 concrete slabs with joints and yellow lines, 710659 and
 // 6978349 the way under the bridge with bins and vans.
 // Estimates: edges of the concrete, places of cars and bins.
-const lane: Vec2[] = [[1023.2, -275.1], [1027.8, -277.1], [1035.5, -277.2], [1106, -211.9]] // prettier-ignore
+export const lane: Vec2[] = [[1023.2, -275.1], [1027.8, -277.1], [1035.5, -277.2], [1106, -211.9]] // prettier-ignore
 export const yard: Yard = {
   paving: [
-    { ring: [[1021.6, -278.3], [1020.9, -293.2], [1029, -293.6], [1029, -290.6], [1036.8, -290.6], [1037, -283.8], [1038.5, -282.4], [1050.4, -283.1], [1051.2, -268], [1057.5, -262.5], [1069.8, -263.2], [1072.8, -260], [1096.1, -261.4], [1098.1, -229.5], [1101.1, -229.3], [1112, -219.1], [1138, -220.8], [1157, -221.6], [1157, -215], [1110.9, -212.4], [1106, -210.4], [1098, -206.6], [1030.6, -270.6], [1024, -273.2], [1022.4, -273.2]], finish: 'asphalt:#cbbca6' }, // prettier-ignore
+    { ring: [[1021.6, -278.3], [1020.9, -293.2], [1029, -293.6], [1029, -290.6], [1036.8, -290.6], [1037, -283.8], [1038.5, -282.4], [1050.4, -283.1], [1051.2, -268], [1057.5, -262.5], [1069.8, -263.2], [1072.8, -260], [1096.1, -261.4], [1098.1, -229.5], [1101.1, -229.3], [1112, -219.1], [1141.5, -222.05], [1157, -221.6], [1157, -215], [1110.9, -212.4], [1106, -210.4], [1098, -206.6], [1030.6, -270.6], [1024, -273.2], [1022.4, -273.2]], finish: 'asphalt:#cbbca6' }, // prettier-ignore
   ],
   cars: [
     parked([1058.4, -259.4], [1062, -256], 2, 1.05),
@@ -26,7 +26,15 @@ export const joints: Vec2[][] = [
   [[1040, -282], [1047.4, -274.6]], [[1051.4, -270.4], [1096.8, -248.6]], [[1075, -260], [1066, -249.4]], [[1085, -260.6], [1074.6, -241]],
   [[1096.6, -256], [1083, -233]], [[1098, -236], [1088.4, -228]], [[1022, -284], [1036.8, -284.6]],
 ] // prettier-ignore
-export const lines = { lane, near: 2.5 }
+/** Yellow lines this far from the middle of the lane. Those on the right give way to the two low buildings. */
+export const lines: { near: number; spans: [side: number, span: Vec2][] } = {
+  near: 2.5,
+  spans: [
+    [-1, [8, 104]],
+    [1, [8, 26.9]],
+    [1, [62.6, 104]],
+  ],
+}
 export const fittings: Fittings = {
   lamps: [
     [1050, -266.8, 4.6],
@@ -47,6 +55,7 @@ const { walls, solids } = guards(yard)
 
 export default {
   bounds: [1019, -297, 1160, -206],
+  ways: ['w147495402'],
   walls,
   solids: [
     ...solids,

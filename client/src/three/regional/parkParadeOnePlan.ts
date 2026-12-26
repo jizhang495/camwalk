@@ -86,15 +86,22 @@ export const gardenWalls: Vec2[][] = [
   [front(-0.95, -0.1), front(-0.95, setback - 0.12), front(garden.door - garden.gate / 2, setback - 0.12)],
   [front(garden.door + garden.gate / 2, setback - 0.12), front(w - 0.02, setback - 0.12)],
 ]
-/** Paving from the walls to just under both pavements, round the corner. The map leaves it as grass. */
+/** Where the tarmac of Lower Park Street meets the flags of Park Parade, square to the kerb. */
+const joint: [Vec2, Vec2] = [front(-1.07, setback - 0.12), [210.44, -671.3]]
+/** Paving from the front garden to just under the pavement. The map leaves it as grass. */
 export const apron: Vec2[] = [
-  house.side,
-  left,
-  front(-1.07, 0),
-  front(-1.07, setback - 0.12),
+  joint[0],
   front(w, setback - 0.12),
   front(w, setback + 3.08),
   [213.8, -673.3],
+  joint[1],
+]
+/** The same along the side wall, with the tarmac of that street: geograph.org.uk/photo/7493582. */
+export const sideApron: Vec2[] = [
+  house.side,
+  left,
+  front(-1.07, 0),
+  ...joint,
   [205.99, -668.65],
   [202.84, -667.61],
 ]

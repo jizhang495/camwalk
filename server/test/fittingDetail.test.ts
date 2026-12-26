@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as T from 'three'
+import { terrainHeight } from '@camwalk/shared'
 import { build, disposeGroup, Kit } from '../../client/src/three/kit'
+import { parkedCar } from '../../client/src/three/regional/parking'
 import { beginTextureDetail } from '../../client/src/three/textureDetail'
 
 function drawState(mesh: T.InstancedMesh, camera: T.Camera, height = 720, xr = false, sun?: T.Camera) {
@@ -232,4 +234,59 @@ test('Bounds include rotated rails and stay conservative on special passes and a
   batch.instanceMatrix.needsUpdate = true
   assert.equal(drawState(batch, camera).count, 172)
   assert.equal(drawState(batch, camera, 720, false, new T.OrthographicCamera()).count, 172)
+})
+
+test('Parked cars of all streets share three shapes, with plainer wheels far away', (t) => {
+  t.after(beginTextureDetail())
+  const row = (x: number) =>
+    build((k) => {
+      for (const i of [0, 1, 2])
+        parkedCar(k, { centre: [x + i * 7, -300], yaw: 1.5, scale: 0.9, height: 1.05, paint: i })
+    })
+  const [near, next] = [row(1400), row(1500)]
+  const parts = near.children as T.InstancedMesh[]
+  assert.deepEqual(
+    parts.map((part) => part.count),
+    [3, 3, 12]
+  )
+  assert.deepEqual(
+    next.children.map((part) => (part as T.Mesh).geometry),
+    parts.map((part) => part.geometry)
+  )
+  // A street which goes leaves the shapes to the others.
+  let released = 0
+  for (const { geometry } of parts) geometry.addEventListener('dispose', () => released++)
+  disposeGroup(next)
+  assert.equal(released, 0)
+  // Every tyre stands on the road and no panel is below it.
+  const [body, , wheels] = parts
+  const corner = new T.Vector3(),
+    place = new T.Matrix4()
+  const lowest = ({ geometry }: T.Mesh, count: number) => {
+    let low = Infinity
+    for (let i = 0; i < count; i++) {
+      corner.fromBufferAttribute(geometry.attributes.position, i).applyMatrix4(place)
+      low = Math.min(low, corner.y - terrainHeight(corner.x, corner.z))
+    }
+    return low
+  }
+  const { count } = wheels.geometry.drawRange
+  for (let i = 0; i < wheels.count; i++) {
+    wheels.getMatrixAt(i, place)
+    assert.ok(Math.abs(lowest(wheels, count) + 0.009) < 0.01)
+  }
+  body.getMatrixAt(0, place)
+  assert.ok(lowest(body, body.geometry.attributes.position.count) > 0.05)
+
+  const camera = new T.PerspectiveCamera(75, 16 / 9, 0.1, 310)
+  camera.position.set(1407, 20, -290)
+  assert.deepEqual(drawState(wheels, camera, 1080).range, { start: 0, count })
+  camera.position.z = -140
+  const far = drawState(wheels, camera, 1080).range
+  assert.equal(far.start, count)
+  assert.ok(far.count * 3 < count)
+  camera.zoom = 4
+  camera.updateProjectionMatrix()
+  assert.equal(drawState(wheels, camera, 1080).range.start, 0)
+  disposeGroup(near)
 })

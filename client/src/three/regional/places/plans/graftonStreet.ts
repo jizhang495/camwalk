@@ -53,10 +53,11 @@ export const yellow: [side: Side, from: number, to: number][] = [
   [1, 101.6, 128],
 ]
 export const bays: [side: Side, from: number, to: number][] = [[1, 12.4, 100.6]]
-/** Bricks on the road at the east end. */
+/** Bricks on the road at the east end, up to the line of the kerb in Adam and Eve Street, with a row of setts at both ends. */
 export const table: Vec2[][] = [
-  [at(127.6, -1.06), at(140.4, -1.3), at(140.4, 2.2), at(127.6, 2.3)],
+  [at(127.6, -1.06), at(136.75, -1.14), at(136.05, 2.25), at(127.6, 2.3)],
   [at(127.2, -1.06), at(127.6, -1.06), at(127.6, 2.3), at(127.2, 2.3)],
+  [at(136.75, -1.14), at(137.15, -1.16), at(136.45, 2.25), at(136.05, 2.25)],
 ]
 export const poles: Vec2[] = [at(65.4, -3.12), at(23.1, -2.735)]
 export const yard: Yard = {

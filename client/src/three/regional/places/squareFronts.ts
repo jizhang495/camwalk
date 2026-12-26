@@ -1,5 +1,6 @@
 import { rigid, type Kit } from '../../kit'
 import { paintBirch } from '../birchVerges'
+import { cornerKerb } from '../cornerKerb'
 import { kerbside } from '../kerbside'
 import { streetParking } from '../parking'
 import { parked } from '../parkerFurniture'
@@ -9,6 +10,7 @@ import {
   birch,
   cars,
   columns,
+  elmCorner,
   gates,
   kerbs,
   lantern,
@@ -66,6 +68,7 @@ const place: Place = {
   *paint(k) {
     for (const id of ways) kerbMarks(k, id, kerbs[id], lines[id], [], sides[id])
     yield* paintYard(k, yard)
+    cornerKerb(k, elmCorner)
     for (const { at, yaw, high } of piers)
       rigid(k, k.ground(...at), () =>
         k.at(at[0], 0, at[1], yaw, () => {

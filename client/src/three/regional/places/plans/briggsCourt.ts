@@ -25,6 +25,13 @@ export const paving: Vec2[][] = [
   area([8.05, 30.05], [7.5, 10.4]),
   area([15.45, 30], [10.4, 17.5]),
 ]
+/** Under the edges of the court and of the car park beside it. */
+export const wedge: Vec2[] = [
+  [2085.9, 494.2],
+  [2104.6, 500.9],
+  [2104.3, 501.6],
+  [2085.6, 494.9],
+]
 
 /**
  * Brick planters, along the front and out from it. The picture shows the first one in one piece.

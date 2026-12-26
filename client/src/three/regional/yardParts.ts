@@ -50,13 +50,13 @@ export function rails(k: Kit, line: Vec2[], height: number, wall: string, coping
   })
 }
 
-export function edge(k: Kit, { kind, line, height, tint, depth = depths[kind], coping }: Edge) {
+export function edge(k: Kit, { kind, line, height, tint, depth = depths[kind], coping, sprays = 4.5 }: Edge) {
   if (kind === 'board') boardFence(k, line, height, tint)
   else if (kind === 'palings') palings(k, line, height, tint)
   else if (kind === 'wall')
     gardenWall(k, line, height, masonry(tint), masonry(coping ?? 'stone:#b8ae9c'), depth - 0.02)
   else if (kind === 'hedge') hedge(k, line, height, depth, tint)
-  else if (kind === 'leaves') thicket(k, line, depth, height, { sprays: 4.5, core: [tint, dim(tint, 0.92), dim(tint, 1.08)] })
+  else if (kind === 'leaves') thicket(k, line, depth, height, { sprays, core: [tint, dim(tint, 0.92), dim(tint, 1.08)] })
   else rails(k, line, height, masonry(tint), masonry(coping ?? 'stone:#b8ae9c'))
 }
 

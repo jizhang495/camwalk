@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import type { Kit } from '../kit'
+import { later, type Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 import {
   cream,
@@ -481,7 +481,7 @@ const model: BuildingDetail = {
   extra(k, b) {
     residentialRoofs(k, b.points)
     k.at(2371.5, 0, 776.6, streetYaw, () => {
-      atrium(k)
+      later(k, () => atrium(k))
       k.box(0, -0.086, -5.683, 32.136, 0.216, 11.362, 'portland:#c5b9a8')
       // Centre of the mapped circular garden path and four quarter beds.
       k.cyl(-0.2, 0.16, 6.76, 1.24, 1.16, 0.35, pale, 32)
@@ -506,7 +506,7 @@ const model: BuildingDetail = {
         }
     })
     k.at(2371.5, 0, 776.6, hallYaw, () => {
-      k.at(-10.478, 0, -49.86, 0, () => prayerHall(k))
+      k.at(-10.478, 0, -49.86, 0, () => later(k, () => prayerHall(k)))
     })
   },
   facade(k, { a, w }) {

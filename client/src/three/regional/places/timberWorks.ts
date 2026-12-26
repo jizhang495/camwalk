@@ -1,12 +1,14 @@
 import type { Vec2 } from '../../../geo'
 import { rigid, terrain, type Kit } from '../../kit'
 import { foliage, leafyShrub } from '../../plants'
+import { kerb } from '../graftonFittingsParts'
 import type { Place } from '../placePainters'
 import { along, lampColumn, pave } from '../placeParts'
 import { at, yaw } from '../timberWorksPlan'
 import { masonry, noWaiting, palings, rails } from '../yardParts'
 import { offset } from '../yardPlan'
 import {
+  bank,
   beds,
   benches,
   bin,
@@ -27,6 +29,8 @@ import {
   parkLamps,
   planters,
   play,
+  railStreet,
+  railWalk,
   rampWall,
   rods,
   saplings,
@@ -259,7 +263,16 @@ export default {
   *paint(k) {
     for (const ring of courts) pave(k, onMap(ring), -0.013, 'flags:#d3cdbf')
     yield
+    // The ground between the street and the walk along the fence of the railway, which run apart to the north.
+    const walk = (s: number) => offset(railWalk, s, 0.77),
+      street = (s: number) => offset(railStreet, s, -2.93)
+    const paving = 'pavement:#dbd6cb'
+    pave(k, [walk(9), street(4), street(187.4), walk(194.2), walk(81.07)], -0.024, paving)
+    pave(k, [[1828.4, 200.6], [1831.4, 202.1], [1828.2, 202]], -0.024, paving) // prettier-ignore
+    kerb(k, [street(4), street(187.4)], 0.015)
+    yield
     pave(k, onMap(green), -0.004, 'grass:#86ab5e')
+    pave(k, bank.map(([s, r]) => offset(eastStreet, s, r)), -0.012, 'grass:#78a556') // prettier-ignore
     // The way from one play area to the other.
     pave(k, onMap([[14.5, 54.6], [21.4, 54.6], [20.6, 56.4], [14, 56.4]]), -0.038, 'asphalt:#aaa69d') // prettier-ignore
     // Bands of the play areas, each a little over the one below.

@@ -196,7 +196,7 @@ export function front(
     wall.startsWith('stock') || wall.startsWith('painted') ? paint : wall
   )
   for (const x of house.cellar ?? [])
-    k.at(l + x, foot(l + x) - look.step, z, 0, () => cellarLight(k, 0, -0.14, arch))
+    k.at(l + x, foot(l + x) - look.step, z, 0, () => cellarLight(k, 0, -0.14, arch === 'none' ? wall : arch))
 }
 
 /** Heights of a roof from the street to the yard, as [metres back, height]. */
@@ -425,8 +425,18 @@ export function flagged(k: Kit, a: Vec2, b: Vec2, ways: string[], ends: Vec2 = [
       const [p, q] = [line[i - 1], line[i]]
       if (!p.d || !q.d) continue
       const c: Point = [q.x + q.d * out[0], y, q.z + q.d * out[1]]
-      k.tri([p.x, y, p.z], [p.x + p.d * out[0], y, p.z + p.d * out[1]], c, tint)
-      k.tri([p.x, y, p.z], c, [q.x, y, q.z], tint)
+      // Courses along the front, like those of the raised pavement beside them
+      const [s, t] = [i - 1, i].map((j) => (j / n) * long)
+      k.tri([p.x, y, p.z], [p.x + p.d * out[0], y, p.z + p.d * out[1]], c, tint, [
+        [s, 0],
+        [s, -p.d],
+        [t, -q.d],
+      ])
+      k.tri([p.x, y, p.z], c, [q.x, y, q.z], tint, [
+        [s, 0],
+        [t, -q.d],
+        [t, 0],
+      ])
     }
   })
 }

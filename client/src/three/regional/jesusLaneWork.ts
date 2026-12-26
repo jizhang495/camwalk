@@ -529,6 +529,8 @@ export function courtWalls(k: Kit) {
   terrain(k, () => {
     draw(k, 'court')
     pave(k, 'w53142667', -1, courtFeet)
+    // Between this strip and the one along the college wall, before the open gate
+    patch(k, [[459.8, -473.8], [462.3, -473], [462.3, -471.3], [459.8, -472.1]], -0.04, flags) // prettier-ignore
     // Creeper hangs over the coping from the garden, in one mat from the red
     // wall to the end of the plain one.
     const [west, east] = [axis(courtLine[0], courtLine[1]), axis(courtLine[1], courtLine[2])],

@@ -35,6 +35,27 @@ export const yard: Yard = {
       ],
       finish: 'flags:#b9b1a1',
     },
+    // Corners between the car park and the pavement of Ross Street.
+    {
+      ring: [
+        [2030.05, 722.4],
+        [2031, 720],
+        [2032.5, 720.6],
+        [2031.45, 723],
+      ],
+      finish: 'asphalt:#8d8a87',
+      y: 0.012,
+    },
+    {
+      ring: [
+        [2024.85, 733.5],
+        [2025, 732.3],
+        [2025.9, 732.1],
+        [2025.3, 733.5],
+      ],
+      finish: 'asphalt:#8d8a87',
+      y: -0.012,
+    },
   ],
   edges: [
     {

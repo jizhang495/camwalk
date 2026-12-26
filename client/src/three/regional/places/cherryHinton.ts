@@ -1,11 +1,14 @@
 import type { Vec2 } from '../../../geo'
+import { region } from '../../../geo/region'
 import { foundationLevel } from '../../foundations'
 import { rigid, terrain, type Kit } from '../../kit'
+import { footwayBack } from '../footwayBack'
 import { homePlans, toWorld } from '../homePlan'
 import { closeBoards } from '../closeBoards'
 import { parkedCar } from '../parking'
-import { boardFence, glazed, hedge, pave, shrub } from '../placeParts'
+import { boardFence, glazed, hedge, pave, shrub, type P3 } from '../placeParts'
 import type { Place } from '../placePainters'
+import { footWidth } from '../roadSection'
 import { cars, fences, heading, hedges, panels, paths, potted, rails, stub } from './plans/cherryHinton'
 
 // What stands between the homes of Cherry Hinton Road around Neville Road and Lichfield
@@ -79,50 +82,145 @@ const strips: { back: Vec2[]; foot: Vec2[]; front: Vec2[] }[] = [
   // 265
   {
     back: [
-      [2167.72, 1847.53],
-      [2159.14, 1845.76],
+      [2167.65, 1847.69],
+      [2166.72, 1847.47],
+      [2159.14, 1845.75],
     ],
     foot: [
-      [2167.83, 1847.08],
+      [2167.76, 1847.24],
+      [2166.83, 1847.02],
       [2159.26, 1845.32],
     ],
     front: [
-      [2168.38, 1844.78],
+      [2168.34, 1844.78],
+      [2167.4, 1844.58],
       [2159.88, 1843.03],
     ],
   },
-  // 260 to 276, from the west
+  // 260 to 276, from the west. The end is cut off towards the lawn beside 276.
   {
     back: [
       [2162.92, 1859.21],
       [2169.74, 1860.76],
       [2213.53, 1872.33],
+      [2215, 1872.72],
     ],
     foot: [
       [2162.82, 1859.66],
       [2169.63, 1861.21],
       [2213.43, 1872.78],
+      [2214.49, 1873.05],
     ],
     front: [
       [2162.6, 1860.69],
       [2169.37, 1862.23],
       [2213.19, 1873.8],
+      [2213.3, 1873.83],
     ],
   },
 ]
 
-/** One strip in lengths of about 5 m, between two lines with a height each. */
-function lay(k: Kit, a: Vec2[], up: number, b: Vec2[], down: number) {
+/**
+ * The footways round the corner of Neville Road and of Lichfield Road, where a strip ends at one:
+ * along the forecourt, then where the footway comes down to the road.
+ */
+const corners: { along: [Vec2, Vec2]; down: Vec2 }[] = [
+  // 265
+  {
+    along: [
+      [2168.34, 1844.78],
+      [2167.65, 1847.67],
+    ],
+    down: [2167.3, 1849.14],
+  },
+  // 267
+  {
+    along: [
+      [2177.57, 1850.06],
+      [2178.21, 1847.36],
+    ],
+    down: [2177.22, 1851.51],
+  },
+  // 293
+  {
+    along: [
+      [2290.94, 1875.73],
+      [2290.26, 1878.61],
+    ],
+    down: [2289.92, 1880.07],
+  },
+  // 295
+  {
+    along: [
+      [2301.75, 1881.31],
+      [2302.14, 1879.66],
+    ],
+    down: [2301.4, 1882.78],
+  },
+]
+
+/** Usual height of the back of a footway. It drops to the road at the corners. */
+const raised = 0.066
+const road = 'w436110096'
+const street = ([-1, 1] as const).map((side) => footwayBack(road, side))
+const wide = footWidth(region.roads.find((f) => f.id === road)!)
+type Mark = { at: Vec2; t: number; y: number }
+
+/** Height of the footway of Cherry Hinton Road at a point, which rises from the kerb to the back. */
+function onFootway([x, z]: Vec2) {
+  let best = { off: Infinity, y: raised }
+  for (const line of street)
+    for (let i = 1; i < line.length; i++) {
+      const [a, b] = [line[i - 1], line[i]],
+        [u, v] = [b.at[0] - a.at[0], b.at[1] - a.at[1]]
+      const t = Math.min(1, Math.max(0, ((x - a.at[0]) * u + (z - a.at[1]) * v) / (u * u + v * v)))
+      const off = Math.hypot(x - a.at[0] - t * u, z - a.at[1] - t * v)
+      if (off < best.off) best = { off, y: a.y + t * (b.y - a.y) }
+    }
+  const lift = (best.y + 0.037) / 0.103
+  return -0.037 + lift * (0.067 + 0.036 * Math.max(0, 1 - best.off / wide))
+}
+
+/** The back edge between two points with the height of the footway there, in lengths of about 5 m. */
+function edge(a: Vec2, b: Vec2): Mark[] {
+  const d = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    [u, v] = [(b[0] - a[0]) / d, (b[1] - a[1]) / d]
+  const drawn = street
+    .flat()
+    .map(({ at: [x, z], y }) => ({
+      s: (x - a[0]) * u + (z - a[1]) * v,
+      r: (z - a[1]) * u - (x - a[0]) * v,
+      y,
+    }))
+    .filter(({ r }) => Math.abs(r) < 0.3)
+    .sort((p, q) => p.s - q.s)
+  const level = (s: number) => {
+    const i = drawn.findIndex((p) => p.s >= s)
+    if (i < 1) return raised
+    const [p, q] = [drawn[i - 1], drawn[i]]
+    return p.y + ((q.y - p.y) * (s - p.s)) / (q.s - p.s)
+  }
+  const n = Math.max(1, Math.round(d / 5))
+  const stops = [
+    ...Array.from({ length: n + 1 }, (_, i) => (d * i) / n),
+    ...drawn.map(({ s }) => s).filter((s) => s > 0.05 && s < d - 0.05),
+  ].sort((p, q) => p - q)
+  return stops.map((s) => ({ at: [a[0] + u * s, a[1] + v * s], t: s / d, y: level(s) }))
+}
+
+/** One strip between two lines. The first is at a height or follows the footway. */
+function lay(k: Kit, a: Vec2[], up: number | 'footway', b: Vec2[], down: number) {
   terrain(k, () => {
     for (let i = 1; i < a.length; i++) {
-      const n = Math.max(1, Math.round(Math.hypot(a[i][0] - a[i - 1][0], a[i][1] - a[i - 1][1]) / 5))
-      const at = (line: Vec2[], j: number, y: number): [number, number, number] => [
-        line[i - 1][0] + ((line[i][0] - line[i - 1][0]) * j) / n,
-        y,
-        line[i - 1][1] + ((line[i][1] - line[i - 1][1]) * j) / n,
+      const marks = edge(a[i - 1], a[i])
+      const high = ({ at: [x, z], y }: Mark): P3 => [x, up === 'footway' ? y : up, z]
+      const low = ({ t }: Mark): P3 => [
+        b[i - 1][0] + (b[i][0] - b[i - 1][0]) * t,
+        down,
+        b[i - 1][1] + (b[i][1] - b[i - 1][1]) * t,
       ]
-      for (let j = 0; j < n; j++) {
-        const [p, q, r, s] = [at(a, j, up), at(a, j + 1, up), at(b, j + 1, down), at(b, j, down)]
+      for (let j = 1; j < marks.length; j++) {
+        const [p, q, r, s] = [high(marks[j - 1]), high(marks[j]), low(marks[j]), low(marks[j - 1])]
         k.tri(p, r, q, tarmac)
         k.tri(p, s, r, tarmac)
       }
@@ -185,9 +283,25 @@ function details287(k: Kit) {
 export default {
   *paint(k) {
     for (const { back, foot, front } of strips) {
-      lay(k, back, 0.066, foot, 0.006)
+      lay(k, back, 'footway', foot, 0.006)
       lay(k, foot, 0.006, front, 0.001)
       yield
+    }
+    for (const { along, down } of corners) {
+      const [a, b] = along,
+        d = Math.hypot(b[0] - a[0], b[1] - a[1])
+      const inside = ([x, z]: Vec2): Vec2 => [x - (0.45 * (b[1] - a[1])) / d, z + (0.45 * (b[0] - a[0])) / d]
+      lay(k, along, raised, along.map(inside), 0.005)
+      // The two footways come down at different places. A slope takes up the step between them.
+      const last = b[1] > a[1],
+        corner = last ? b : a
+      const p = [corner, down, inside(down), inside(corner)].map(
+        (at, i): P3 => [at[0], i ? onFootway(at) + 0.001 : raised, at[1]]
+      )
+      const faces = last ? [0, 2, 1, 0, 3, 2] : [0, 1, 2, 0, 2, 3]
+      terrain(k, () => {
+        for (let i = 0; i < 6; i += 3) k.tri(p[faces[i]], p[faces[i + 1]], p[faces[i + 2]], tarmac)
+      })
     }
     for (const [i, [name, line]] of fences.entries()) {
       if (besideFootway.has(name)) closeBoards(k, line, 1.8, weathered)

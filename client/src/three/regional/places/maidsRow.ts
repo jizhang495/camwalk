@@ -23,6 +23,7 @@ import {
   wideOf,
 } from '../maidsRowPlan'
 import { along, gardenWall, hedge, pave, shrub } from '../placeParts'
+import { pavementMargin } from '../pavementMargin'
 import type { Place } from '../placePainters'
 
 // Front gardens on the south side of Maids' Causeway. The photographs of about 2022 cited in
@@ -163,6 +164,29 @@ const place: Place = {
     pave(k, [n29(3.0, 0), n29(4.4, 0), n29(4.4, 4.7), n29(3.0, 4.7)], 0.01, 'flags:#b9b0a0')
     pave(k, [n31(0, 0), n31(5.6, 0), n31(6, 4.5), n31(0, 4.8)], 0.01, 'setts:#8b8d8c')
     pave(k, [n33(0.55, 0), n33(6.85, 0), n33(6.85, 4.3), n33(0.5, 4.4)], 0.008, 'asphalt:#74767a')
+    // Both run on to the public footway, which stands a little higher.
+    pavementMargin(
+      k,
+      'w36884541',
+      -1,
+      [
+        [25.4, 6.1],
+        [31.6, 6.7],
+      ],
+      'setts:#8b8d8c',
+      0.01
+    )
+    pavementMargin(
+      k,
+      'w36884541',
+      -1,
+      [
+        [31.6, 6.7],
+        [38.75, 7.15],
+      ],
+      'asphalt:#74767a',
+      0.008
+    )
     yield
     for (const { line, high, rails } of forecourts) {
       if (rails) {

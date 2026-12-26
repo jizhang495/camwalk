@@ -43,6 +43,7 @@ import {
   pair,
   pairArea,
   pairSteps,
+  paving,
   rearLine,
   sideBay,
   sideWall,
@@ -54,6 +55,16 @@ import { nearest, occupies, streetClear } from '../../client/src/three/streetPla
 const models = [n72, n71, n70, n69, n68, n67, n66, n65, n64, n63, n62, workshop]
 const site = (id: string) => region.buildings.find((f) => f.id === id)!
 const apart = ([a, b]: Vec2, [c, d]: Vec2) => Math.hypot(a - c, b - d)
+
+test('The pavement starts at the area railings of every house', () => {
+  for (const [id, { place }] of Object.entries({ ...houses, ...pair })) {
+    const near = (id in pair ? pairArea : area) + 0.08,
+      line = frontLine(place),
+      [a, b] = [line.at(0, near), line.at(line.w, near)]
+    for (const [p, q] of paving(place, near))
+      for (const v of [p, q]) assert.ok(nearest(...v, a, b) < 0.03 ** 2, `${id}: grass before the railings`)
+  }
+})
 
 test('The plan of 62 to 72 Jesus Lane follows the mapped party lines', () => {
   for (const [id, { place }] of Object.entries({ ...houses, ...pair })) {

@@ -81,7 +81,8 @@ function* paint(k: Kit) {
       [60, -580],
     ],
     -0.03,
-    'flags:#b7ae9e'
+    // As the mapped ways that cross here
+    'flags:#e3dacc'
   )
   // Asphalt of Blackmoor Head Yard from wall to wall, below its mapped way.
   pave(

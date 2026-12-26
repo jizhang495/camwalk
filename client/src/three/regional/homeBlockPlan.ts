@@ -1445,8 +1445,11 @@ class Blocks {
     return this.within(place).map((entry) => this.plan(entry))
   }
   /** Plans them one by one. */
-  *prepare(place: Area): Generator<void, void> {
-    for (const entry of this.within(place)) {
+  *prepare(wanted: Area | { id: string }[]): Generator<void, void> {
+    const entries = Array.isArray(wanted)
+      ? wanted.flatMap(({ id }) => this.byId.get(id) ?? [])
+      : this.within(wanted)
+    for (const entry of entries) {
       if (entry.plan) continue
       this.plan(entry)
       yield

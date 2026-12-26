@@ -104,6 +104,7 @@ class Patch {
     g.setAttribute('color', new T.BufferAttribute(this.colors.slice(0, this.count * 3), 3, true))
     g.setAttribute('uv', new T.BufferAttribute(this.uv.slice(0, this.count * 2), 2))
     g.setAttribute('normal', groundNormals(positions, indices))
+    g.computeBoundingSphere()
     return g
   }
 }

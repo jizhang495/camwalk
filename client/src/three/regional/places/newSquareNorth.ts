@@ -1,5 +1,6 @@
 import { streetPlate } from '../emmanuelRoadParts'
 import { rigid } from '../../kit'
+import { dim } from '../homeFinish'
 import { leaves, piers, plates, yard } from '../newSquareWalls'
 import type { Place } from '../placePainters'
 import { paintYard } from '../yardParts'
@@ -33,9 +34,13 @@ const place: Place = {
           for (let i = 0; i < n; i++) {
             const x = ((i + 0.5) / n - 0.5) * w,
               top = high + bow * (1 - (2 * x / w) ** 2)
-            k.box(x, top / 2 + 0.03, 0, w / n - 0.006, top - 0.06, 0.035, 'matte:' + tint)
+            // No two boards weather alike.
+            k.box(x, top / 2 + 0.03, 0, w / n - 0.006, top - 0.06, 0.035, 'matte:' + dim(tint, [1, 0.91, 1.05, 0.96][i % 4]))
           }
-          for (const y of [0.35, high - 0.3]) k.box(0, y, 0, w - 0.04, 0.12, 0.06, 'matte:' + tint)
+          // The ledges are on the garden side of a gate that is shut, above a stone threshold.
+          for (const y of [0.35, high - 0.3])
+            k.box(0, y, bow ? 0 : -0.025, w - 0.04, 0.12, 0.06, 'matte:' + tint)
+          if (!bow) k.box(0, -0.045, 0, w, 0.15, 0.5, 'stone:#a39c90')
         })
       )
     yield

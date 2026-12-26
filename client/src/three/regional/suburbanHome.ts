@@ -1,3 +1,4 @@
+import { terrainHeight } from '@camwalk/shared'
 import type { Feature, Vec2 } from '../../geo'
 import { terrain, type Kit } from '../kit'
 import { foundationLevel, wallProfile } from '../foundations'
@@ -927,7 +928,9 @@ function paintPipes(k: Kit, plan: HomePlan) {
       k.cyl(x, (top - 0.1) / 2, z + 0.055, 0.034, 0.034, top - 0.1, gutter, 6)
       return
     }
-    k.cyl(x, (top - 0.25) / 2, z + turn * 0.055, 0.034, 0.034, top - 0.25, gutter, 6)
+    // Down to the pavement, also where the street falls away from the floor of the row.
+    const foot = Math.max(-1.5, Math.min(0, terrainHeight(...toWorld(plan.frame, [x, -z])) - plan.datum))
+    k.cyl(x, (top - 0.25 + foot) / 2, z + turn * 0.055, 0.034, 0.034, top - 0.25 - foot, gutter, 6)
     k.rod(x, top - 0.26, z + turn * 0.055, x, top, z + turn * (overhang + 0.02), 0.034, gutter, 6)
   }
   if (u === undefined) return

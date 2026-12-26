@@ -3,6 +3,7 @@ import type { Kit } from '../kit'
 import { door, onEdge, onFront, opening, pipe, pitch, ridge, sash, slope, verge, wall, type Bands, type Opening } from '../regional/gwydirParts'
 import { coat, sheet, type Point } from '../regional/homeFinish'
 import { lid } from '../regional/sixSixParts'
+import { wallIvy } from '../regional/wallIvy'
 import type { BuildingDetail } from './types'
 
 // 168 East Road, flats of the 1980s: three storeys of yellow-brown brick under two hipped dormers,
@@ -17,6 +18,8 @@ const bricks = coat('gault:#a07447'),
 const brick: Bands = [[99, bricks]]
 const slates = coat('slate:#55575a')
 const brown = '#3f2a20'
+/** Outline of the ivy on the gable, in metres from its front corner and up. */
+const ivy: Vec2[] = [[1.3, 0], [0.9, 3.4], [0.6, 6.6], [1, 8.6], [2.7, 10.1], [4.2, 11.2], [5.5, 10.4], [6.8, 8.9], [7.3, 5.6], [6.6, 2.8], [7, 0]] // prettier-ignore
 const eaves = 8.95,
   ridgeAt = 4.2,
   top = 11.8,
@@ -118,13 +121,8 @@ const model: BuildingDetail = {
       wall(k, s, [0, -back], [0, 0], { tops: gable, bands: brick }, () => verge(k, gable, 0.035, '#3a3b3d', 0.12, 0.07))
       wall(k, s, [w, 0], [w, -back], { tops: mirrored, bands: brick }, () => {
         verge(k, mirrored, 0.035, '#3a3b3d', 0.12, 0.07)
-        // Ivy up to the ridge.
-        for (let i = 0; i < 46; i++) {
-          const x = 1.1 + ((i * 2.71) % 6),
-            y = 0.8 + ((i * 1.93) % 8.4),
-            size = 0.5 + ((i * 7) % 5) * 0.09
-          k.box(x, y, 0.035, size * 1.25, size, 0.07, ['foliage:#5a4d2e', 'foliage:#6b5a35', 'foliage:#4c5230', 'foliage:#745d38'][i % 4], 0, 0, i)
-        }
+        // Open brown ivy up to the ridge. The brick shows between the leaves and along both corners.
+        wallIvy(k, 168, ivy, '#8a7440', { close: false, size: 0.44, each: 2 })
       })
       const windows = [opening(1.9, 1.05, 3.4, 4.6, 0.1), opening(1.9, 1.05, 6.2, 7.4, 0.1), opening(4.4, 0.6, 6.2, 7.4, 0.1), opening(4.4, 0.6, 3.4, 4.6, 0.1)]
       wall(k, s, [w, -back], [0, -back], { tops: rear, bands: brick, ops: windows }, () => {

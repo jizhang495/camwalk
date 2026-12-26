@@ -168,6 +168,8 @@ function* paint(k: Kit) {
   }
   path(beside(48.35, 5.3), beside(48.35, 11.05), 1.05, 9)
   yield
+  // The drive runs under the slabs, up to the pavement and the house.
+  pave(k, [six(-15.9, -4.27), six(-15.75, -2.95), six(-2.65, -2.95), six(-2.65, -4.27)], 0, 'asphalt:#b9b3a5')
   path(six(-15.6, -3.68), six(-2.65, -3.68), 1.1, 21)
   pave(k, [six(-15.6, -2.95), six(-10.1, -2.95), six(-10.1, 0), six(-15.6, 0)], 0.012, 'asphalt:#b9b3a5')
   yield

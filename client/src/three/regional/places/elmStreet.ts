@@ -249,6 +249,13 @@ const place: Place = {
       steps(28, 136.2, 40, (s) => elm.at(s, 1.6)),
       steps(28, 136.2, 40, (s) => elm.at(s, yardWall.out - 0.1))
     )
+    // The same tarmac before the garden between those walls and Emmanuel Road
+    strip(
+      steps(21.1, 28, 3, (s) => elm.at(s, 1.6)),
+      steps(21.1, 28, 3, (s) => elm.at(s, yardWall.out - 0.1))
+    )
+    // Flags to the foot of the yard wall on the north side
+    pave(k, [[653.9, -241.7], [655.4, -241.75], [665.4, -236.2], [665, -235.6], [654.5, -240.6]], -0.03, 'pavement:#cbc5b9') // prettier-ignore
     // Double yellow lines on both sides of the lane, and tarmac up to the garden of No. 16.
     const lane: Vec2[] = [elm.at(20, 0), elm.at(82.8, 0), elm.at(93.7, 0), elm.at(104, 0), elm.at(198, 0)]
     for (const span of [

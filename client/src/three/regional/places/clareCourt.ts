@@ -1,4 +1,5 @@
 import { rigid, terrain, type Kit } from '../../kit'
+import { pave } from '../castleEndGround'
 import type { Place } from '../placePainters'
 import { paintYard } from '../yardParts'
 import { bench, boardPoint, chess, lamps, stones, yard } from './plans/clareCourt'
@@ -49,6 +50,9 @@ function chessman(k: Kit, x: number, z: number, tall: number, kind: number, tint
 export default {
   *paint(k) {
     yield* paintYard(k, yard)
+    // Pavement of Chesterton Lane to the foot of the garden wall, and to the white house beside it
+    pave(k, [[-117.9, -832], [-131.4, -813.5], [-133, -810.3], [-133.4, -808.6], [-131.9, -808.5], [-127.8, -815], [-119.7, -825.5], [-116.2, -829.2], [-115.9, -830.9]], -0.036, 'pavement:#dbd6cb') // prettier-ignore
+    pave(k, [[-115.95, -830.9], [-107, -841.9], [-104.4, -841.9], [-105.4, -840], [-112, -834.4], [-114.6, -831.2]], -0.036, 'pavement:#dbd6cb') // prettier-ignore
     yield
     // Pale and dark squares of the board between the pavers.
     terrain(k, () => {

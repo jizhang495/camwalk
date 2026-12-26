@@ -1,6 +1,6 @@
 import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
-import { rigid, type Kit } from '../kit'
+import { later, rigid, type Kit } from '../kit'
 import { stems } from './castleEndPlan'
 
 // Mature trees of the two churchyards, the green by Kettle’s Yard and the
@@ -193,7 +193,8 @@ const direction = (r: Random): V => {
   return [f * Math.cos(t), y, f * Math.sin(t)]
 }
 
-export function broadTree(k: Kit, t: Tree) {
+export const broadTree = (k: Kit, t: Tree) => later(k, () => grow(k, t))
+function grow(k: Kit, t: Tree) {
   const [x, z] = t.at,
     r = rng(Math.round(Math.abs(x * 97 + z * 53)))
   const [ex, ez] = t.lean ?? [0, 0]
@@ -279,7 +280,8 @@ export function broadTree(k: Kit, t: Tree) {
 }
 
 /** A lime cut back to a knuckle, with a season or two of upright shoots. */
-export function pollard(k: Kit, [x, z]: Vec2) {
+export const pollard = (k: Kit, at: Vec2) => later(k, () => cutBack(k, at))
+function cutBack(k: Kit, [x, z]: Vec2) {
   const r = rng(Math.round(Math.abs(x * 71 + z * 29))),
     bark = '#5f564b'
   rigid(k, k.ground(x, z), () =>

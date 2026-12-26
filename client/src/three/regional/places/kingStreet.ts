@@ -6,6 +6,7 @@ import { behind, edge } from '../laidStreet'
 import { dropped, kerb, low, strip } from '../madingleyRoad'
 import { bikes as drawBikes, column, parked, plate, stand } from '../parkerFurniture'
 import type { Place } from '../placePainters'
+import { pave } from '../placeParts'
 import { cycleStand } from '../stEdmundsCycles'
 import { tiled } from '../stationRoadParts'
 import { bikes, bollards, cars, fingerPost, islands, lamps, meter, plates, routeSign } from './plans/kingStreet'
@@ -41,6 +42,8 @@ function island(k: Kit, { ring, yaw, posts, hoops }: (typeof islands)[number], i
 const place: Place = {
   *paint(k) {
     layRoad(k, road)
+    // Floor of the covered corner at Belmont Place, under the thresholds and the pavement
+    pave(k, [[555.6, -380.6], [555.6, -378], [558.9, -378.6], [558.9, -384.7], [557.2, -383.3], [557, -380.6]], -0.045, 'pavement:#cbc6ba') // prettier-ignore
     yield
     for (const { lay, ...pavement } of pavements) {
       if (!lay) {
