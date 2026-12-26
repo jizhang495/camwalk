@@ -1,12 +1,11 @@
 import type { Vec2 } from '../../geo'
 import { terrain, type Kit } from '../kit'
 import { strip } from './barnabasChurch'
-import { shaded, type Coat } from './homeFinish'
+import { face, shaded, type Coat } from './homeFinish'
 import type { P3 } from './placeParts'
 import { run } from './romseyShopParts'
 import type { Front } from './romseyLandmarksPlan'
 import { triangles } from './stEdmundsChapelStone'
-import { cover } from './wallFrame'
 
 // Walls with real openings, brick arches and roofs for the church, the clubs and the pub on Mill
 // Road in Romsey. Plans are given as [u, d], see romseyLandmarksPlan.ts. In a wall X runs from its
@@ -383,13 +382,60 @@ export const doors =
       strip(k, headLine({ ...o, w: o.w * 0.3, rise: (o.rise ?? 0) * 0.3 }, 0, 6), 0.02, z + 0.03, 0.03, frame)
   }
 
+/** Height of 26 courses of the roof scan, which has a ridge at its top. */
+const courses = 2.689
 /** Piece of roof through places [u, d, y]. The courses start at the first two. */
-export const slope = (k: Kit, coat: Coat, ...points: P3[]) =>
-  cover(
-    k,
-    points.map(([u, d, y]): P3 => [u, y, -d]),
-    coat
-  )
+export function slope(k: Kit, coat: Coat, ...points: P3[]) {
+  type Corner = [place: P3, uv: Vec2]
+  const at = points.map(([u, d, y]): P3 => [u, y, -d]),
+    [a, b] = at,
+    long = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2])
+  const ring = at.map((p): Corner => {
+    const d = p.map((c, i) => c - a[i]),
+      along = d.reduce((sum, c, i) => sum + (c * (b[i] - a[i])) / long, 0)
+    return [p, [along, Math.sqrt(Math.max(0, Math.hypot(...d) ** 2 - along ** 2))]]
+  })
+  // Seen from above the corners have to run anticlockwise.
+  const turn = at.reduce((sum, p, i) => {
+    const q = at[(i + 1) % at.length]
+    return sum + p[2] * q[0] - p[0] * q[2]
+  }, 0)
+  if (turn < 0) ring.reverse()
+  /** The part of an outline above or below a line across the slope. */
+  const part = (list: Corner[], v: number, side: 1 | -1) =>
+    list.flatMap((p, i): Corner[] => {
+      const q = list[(i + 1) % list.length],
+        [e, f] = [side * (p[1][1] - v), side * (q[1][1] - v)],
+        t = e / (e - f)
+      const mix = (m: number, n: number) => m + (n - m) * t
+      return [
+        ...(e >= 0 ? [p] : []),
+        ...(e * f < 0
+          ? [
+              [
+                [mix(p[0][0], q[0][0]), mix(p[0][1], q[0][1]), mix(p[0][2], q[0][2])],
+                [mix(p[1][0], q[1][0]), v],
+              ] as Corner,
+            ]
+          : []),
+      ]
+    })
+  // A long slope starts the scan again before it comes to its ridge.
+  const step = courses / coat.scale,
+    n = Math.max(1, Math.ceil(Math.max(...ring.map(([, uv]) => uv[1])) / step - 0.01))
+  for (let i = 0; i < n; i++) {
+    let band = ring
+    if (i) band = part(band, i * step, 1)
+    if (i < n - 1) band = part(band, (i + 1) * step, -1)
+    if (band.length > 2)
+      face(
+        k,
+        band.map(([p]) => p),
+        coat,
+        band.map(([, [u, v]]): Vec2 => [u, v - i * step])
+      )
+  }
+}
 type Ridge = {
   half: number | Vec2
   eaves: number

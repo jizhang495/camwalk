@@ -1,8 +1,7 @@
 import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
-import { rng } from '../../art/pixel'
-import { spray } from '../XuGarden'
+import { foliage, leafyShrub } from '../plants'
 import { strip } from './barnabasChurch'
 import { coat, shaded } from './homeFinish'
 import {
@@ -349,31 +348,13 @@ function sportsHall(k: Kit, floor: number, ground: number) {
   })
 }
 
+const leaves = ['#56713f', '#6d8650'].map(foliage)
 function shrubs(k: Kit, level: number) {
   for (const [i, [u, d, high, r]] of growth.entries())
-    k.at(u, k.ground(u, -d) - level, -d, 0, () => {
-      const random = rng(31 + i),
-        n = Math.round(24 + 26 * r * high)
-      k.ball(0, high * 0.45, 0, r * 0.72, high * 0.45, r * 0.72, '#2f3f26')
-      for (let j = 0; j < n; j++) {
-        const v = (j + 0.5) / n,
-          a = j * 2.39996,
-          w = Math.sqrt(1 - (1.7 * v - 0.7) ** 2) * r * 0.76
-        spray(
-          k,
-          random,
-          [w * Math.cos(a), 0.05 + v * high * 0.88, w * Math.sin(a)],
-          0.24 + random(0.14),
-          leaves[i % 2],
-          5
-        )
-      }
-    })
+    k.at(u, k.ground(u, -d) - level, -d, 0, () =>
+      leafyShrub(k, [0, -0.04, 0], 2.1 * r, high, leaves[i % 2], { seed: i * 1.7, sides: 7 })
+    )
 }
-const leaves = [
-  ['#4a6636', '#5d7a44', '#3d5730'],
-  ['#6b8a4c', '#7f9b5e', '#58773f'],
-]
 
 export function paintLabourClub(k: Kit, site: Feature) {
   inFront(k, labour, () => {

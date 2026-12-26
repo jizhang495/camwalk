@@ -418,7 +418,7 @@ export function paintRomseyHouse(k: Kit) {
     for (const [a, b, side, top, to] of roofs) {
       const d = (a + b) / 2
       saddle(k, roofTile, [0, d], [to, d], {
-        half: (b - a) / 2,
+        half: a ? (b - a) / 2 : [(b - a) / 2, 0],
         eaves: side,
         top,
         over: a && b < south ? 0.02 : 0.18,
@@ -426,6 +426,8 @@ export function paintRomseyHouse(k: Kit) {
       })
       ridge(k, [-0.2, d, top], [to, d, top], '#6a4a3f')
     }
+    // The front slope ends in a valley beside the framed gable.
+    slope(k, roofTile, [-0.2, -0.18, 5.25], [left - 0.1, -0.18, 5.25], [8, 2.225, 8.6], [-0.2, 2.225, 8.6])
     saddle(k, roofTile, [(left + east) / 2, 0], [(left + east) / 2, 14.8], {
       half: (east - left) / 2,
       eaves,
@@ -537,7 +539,7 @@ export function paintRomseyHouse(k: Kit) {
       ends: [0.1, 0.2],
     })
     ridge(k, [17.24, n - 0.1, crown], [17.24, f + 0.2, crown], '#6a4a3f')
-    gutter(k, [0, -0.2], [left, -0.2], eaves - 0.18, iron)
+    gutter(k, [0, -0.2], [left - 0.12, -0.2], eaves - 0.18, iron)
     gutter(k, [east, -0.24], [west, -0.24], 2.32, iron)
   })
   return true
