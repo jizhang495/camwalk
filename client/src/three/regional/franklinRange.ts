@@ -38,11 +38,11 @@ import { climber, creeper, gardenWall, pathLight, plant, rail } from './newnhamP
 // and planting. U runs south along the garden front from its north corner and
 // V out of it. See blocks/w26987100.ts for the sources and estimates.
 export const brick = 'brick:#f2b995',
-  tile = 'slate:#c79683'
+  tile = 'slate:#d29b84'
 const white = '#f3f1ea',
-  render = 'plaster:#efece4',
+  render = '#eceae2',
   stone = 'portland:#e9e5da',
-  zinc = 'enamel:#2f343b',
+  zinc = 'enamel:#474e57',
   black = 'enamel:#23272b',
   dark = '#1d1f21',
   glass = 'glass:#36424f',
@@ -116,7 +116,7 @@ export function casement(
     }
 }
 const sill = (k: Kit, x: number, y: number, w: number, tint = white, out = 0.05) =>
-  k.box(x, y - 0.025, (out - 0.16) / 2, w + 0.06, 0.05, 0.16 + out, tint)
+  k.box(x, y - 0.013, (out - 0.16) / 2, w + 0.06, 0.05, 0.16 + out, tint)
 
 /** Windows of one long front, by distance from its left end. */
 const columns = Array.from({ length: houses }, (_, i) => [i * house + column, (i + 1) * house - column]).flat()
@@ -135,7 +135,7 @@ function dormer(k: Kit, x: number, seed: number) {
     y = (low + top) / 2
   k.box(x, y, (front - 2.6) / 2, w, top - low, 2.6 + front, zinc)
   for (const s of sides) {
-    k.box(x + s * (w / 2 - 0.08), y, front + 0.06, 0.16, top - low, 0.2, white)
+    k.box(x + s * (w / 2 - 0.07), y, front + 0.06, 0.16, top - low, 0.2, white)
     // Standing seams on the cheeks, and the bolt of the sun blind.
     k.box(x + s * (w / 2 + 0.006), y, front - 0.75, 0.012, top - low, 0.03, black)
     k.box(x + s * (w / 2 + 0.03), top - 0.3, front - 0.16, 0.06, 0.05, 0.05, '#c9cbc8')
@@ -154,7 +154,7 @@ function rooflight(k: Kit, x: number, up: number, w: number, l: number) {
   const tilt = Math.atan(pitch)
   k.at(x, at(up), -up, 0, () => {
     k.box(0, 0.045, 0.02, w, 0.09, l, zinc, tilt)
-    k.box(0, 0.075, 0.05, w - 0.16, 0.06, l - 0.18, 'glass:#5d7088', tilt)
+    k.box(0, 0.075, 0.05, w - 0.16, 0.06, l - 0.18, 'glass:#2c3742', tilt)
   })
 }
 // One long slope with its eaves, and the parts that both fronts share.
@@ -239,7 +239,7 @@ function balcony(k: Kit, base: number, i: number) {
     [r, 1],
   ])
     k.box(x + s * 0.08, (base + slab) / 2, mid, 0.16, slab - base, long, render)
-  k.box((l + r) / 2, lobby.high + 0.05, (back + end) / 2, r - l + 0.3, 0.1, back - end, '#e4e1d8')
+  k.box((l + r) / 2, lobby.high + 0.05, (back - 0.2 + end) / 2, r - l + 0.3, 0.1, back - 0.2 - end, '#e4e1d8')
   const entry = (x: number) => {
     k.box(x, 1.05 + base / 2, 0.03, 1.06, 2.16 - base, 0.06, white)
     k.box(x, 1.06, 0.07, 0.94, 2.08, 0.05, '#f6f5f0')
@@ -358,7 +358,7 @@ function end(k: Kit, base: number, dated: boolean) {
     [-1.55, 0.64],
     [1.63, 0.6],
   ]) {
-    casement(k, x, 2.89, 3.9, w, 3, { tint: black, leaves: 1, z: -0.12 })
+    casement(k, x, 2.89, 3.9, w, 0, { tint: black, leaves: 1, z: -0.12 })
     casement(k, x, 3.9, 5.25, w, x > 0 ? 0 : 1, { tint: black, leaves: 1, z: -0.12 })
     k.rod(x - w / 2 - 0.08, 4.05, 0.05, x + w / 2 + 0.08, 4.05, 0.05, 0.026, timber, 8)
     for (const s of sides) k.box(x + s * (w / 2 - 0.08), 4.02, -0.01, 0.025, 0.05, 0.12, black)
@@ -450,8 +450,8 @@ function creepers(k: Kit) {
   ]
   runs.forEach(([l, r], i) =>
     climber(k, 71 + i, [l + 0.12, r - 0.12], (x) => 5.2 + 0.4 * wave(x + i), near(l, r), creeper, {
-      size: 0.6,
-      density: 15,
+      size: 0.68,
+      density: 25,
       foot: 0.25,
     })
   )
@@ -461,7 +461,7 @@ function creepers(k: Kit) {
     for (let i = 0; i < houses; i++) {
       const [p, q] = [Math.max(0.6, i * house), Math.min(long - 0.6, (i + 1) * house)],
         m = (i + 0.5) * house
-      climber(k, 91 + i, [p, q], (x) => 5.25 + 0.3 * wave(x * 0.8 + i), [...near(p, q), [m - 0.5, m + 0.5, 2.95, 4.1], [long - r - 1.2, long - l + 1.2, 0, 2.7]], creeper, { size: 0.72, density: 9, foot: 0.3 }) // prettier-ignore
+      climber(k, 91 + i, [p, q], (x) => 5.25 + 0.3 * wave(x * 0.8 + i), [...near(p, q), [m - 0.5, m + 0.5, 2.95, 4.1], [long - r - 1.2, long - l + 1.2, 0, 2.7]], creeper, { size: 0.8, density: 11, foot: 0.3 }) // prettier-ignore
     }
   })
 }
@@ -512,7 +512,7 @@ export function franklinGrounds(k: Kit) {
       for (let i = 0; i < edges.length; i += 2) {
         const ring = rect(edges[i] + 0.05, edges[i + 1] - 0.05, 0.02, 1.15)
         level(k, ring, 0.02, soil)
-        plant(k, ring, 'border', 210 + i, 0.98)
+        plant(k, ring, i % 4 ? 'shade' : 'lavender', 210 + i, 0.92)
       }
       level(
         k,
@@ -526,8 +526,8 @@ export function franklinGrounds(k: Kit) {
         gravel
       )
       balconies.forEach(({ from, to, l, r }, i) => {
-        level(k, rect(from, to, -bay.back, 1.15), 0.006, 'concrete:#c9c1b0')
-        level(k, rect(l, r, i === through ? -deep - 0.5 : -lobby.back, -bay.back), 0.006, 'concrete:#c9c1b0')
+        level(k, rect(from, to, -bay.back, 1.15), 0.006, 'concrete:#918a7d')
+        level(k, rect(l, r, i === through ? -deep - 0.5 : -lobby.back, -bay.back), 0.006, 'concrete:#918a7d')
       })
       // Bed on the side of the lane, narrower towards Newnham Walk.
       const { l, r } = balconies[through]
@@ -582,7 +582,7 @@ export function franklinGrounds(k: Kit) {
         k.at(x, 0, z, i * 1.9, () =>
           leafyShrub(k, [0, 0, 0], w, h, foliage(['#5f7f3f', '#4a6a37', '#8a6b35', '#6d8b45'][i % 4]), {
             seed: 20 + i,
-            size: h > 2 ? 0.62 : 0.44,
+            size: h > 2 ? 0.8 : 0.44,
           })
         )
       )

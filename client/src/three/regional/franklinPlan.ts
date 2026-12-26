@@ -1,7 +1,7 @@
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import type { OpenFloor } from './homePlan'
-import { frameAt, solidLine, solidPost, solidQuad, solidShrub, type Solid } from './solidSpans'
+import { frameAt, solidBox, solidLine, solidPost, solidShrub, type Solid } from './solidSpans'
 
 // Plan of the Rosalind Franklin Building of Newnham College, w26987100, of
 // the cycle store beside it, w160959057, and of the walls, gates and planting
@@ -25,7 +25,7 @@ export const through = 2
 /** Middle of the windows, from the walls between the houses. */
 export const column = 2.07
 /** The gable walls stand back beside a mass that is this wide on both sides of the ridge. */
-export const gable = { half: 3.67, back: 0.4 }
+export const gable = { half: 3.67, back: 0.5 }
 
 const bays = Array.from({ length: houses }, (_, i) => {
   const from = i * house + bay.from
@@ -154,18 +154,45 @@ export const shrubs: [x: number, z: number, w: number, h: number][] = [
     ]
   ),
   // Behind the wall on Newnham Walk.
-  [-501.6, 482.6, 2.6, 2.7],
-  [-497.4, 482.9, 2.2, 2.3],
-  [-492.6, 482.4, 3.2, 3.9],
-  [-486.4, 482.9, 3, 3.3],
-  [-479.8, 483, 3.4, 4],
-  [-472.4, 482.6, 3.3, 3.6],
-  [-463.4, 483.2, 3, 3.2],
-  [-453.6, 483.9, 3.2, 3.6],
-  [-446.4, 484.6, 2.8, 2.9],
+  [-501.8, 482.2, 3, 3.3],
+  [-498.1, 482.6, 2.6, 2.9],
+  [-494.6, 482, 3.8, 4.7],
+  [-490.6, 482.5, 3.4, 4],
+  [-486.6, 482.2, 4, 5],
+  [-482.4, 482.7, 3.4, 4.1],
+  [-478.4, 482.4, 3.8, 4.6],
+  [-473, 482.6, 3.6, 4.2],
+  [-466.2, 483, 3.4, 3.6],
+  [-458.4, 483.4, 3.6, 4.1],
+  [-450, 484, 3.2, 3.4],
 ]
+export const storeId = 'w160959057'
+const storeEnds: [Vec2, Vec2] = [
+  [-513.4, 421.1],
+  [-517.3, 484.7],
+]
+/** The cycle store from its north-west corner: U runs south along its open side, V out of it. */
+export const storePlan = frameAt(
+  storeEnds[0],
+  Math.atan2(storeEnds[0][1] - storeEnds[1][1], storeEnds[1][0] - storeEnds[0][0])
+)
+/** Length, distance in to the screen behind the stands, and the stands: along the front and in from it. */
+export const storeRun = { long: 63.71, inner: 1.95, posts: 19, stand: 1 }
+const bayStep = (storeRun.long - 0.12) / (storeRun.posts - 1)
+export const storePosts = Array.from({ length: storeRun.posts }, (_, i) => 0.06 + i * bayStep)
+export const hoops = storePosts.slice(0, -1).flatMap((x) => [x + 0.28 * bayStep, x + 0.72 * bayStep])
+/** Hoops with a bicycle beside them. */
+export const parked = [2, 9, 20]
+/** The closed part of the store, behind its stands. */
+export const storeRing: Vec2[] = [
+  [-511.5, 485.1],
+  [-507.6, 421.5],
+  storePlan(0, -storeRun.inner),
+  storePlan(storeRun.long, -storeRun.inner),
+]
+
 /** Lamp on a post before the north gable, and low lights along the garden path. */
-export const lamp: Vec2 = [-528.6, 416.4]
+export const lamp: Vec2 = [-535.1, 417.7]
 export const lights: Vec2[] = [2.2, 17.2, 29.2, 42.6, 55.4].map((u) => inPlan(u, 1.32))
 
 export const franklinSolids: Solid[] = [
@@ -178,6 +205,20 @@ export const franklinSolids: Solid[] = [
   ...rails.flatMap((line, i) => solidLine('franklin-rail-' + i, line, 0.08, railing)),
   ...solidLine('franklin-rail-leaf', railLeaf, 0.08, railing),
   ...shrubs.flatMap(([x, z, w, h], i) => solidShrub('franklin-shrub-' + i, [x, z], w, h)),
+  ...[0.06, storeRun.long - 0.06].flatMap((u, i) =>
+    solidLine('franklin-store-end-' + i, [storePlan(u, 0), storePlan(u, -storeRun.inner)], 0.12, 2.6)
+  ),
+  ...storePosts.map((u, i) => solidPost('franklin-store-post-' + i, storePlan(u, -0.1), 0.1, 2.6)),
+  ...hoops.map((u, i) =>
+    solidBox(
+      'franklin-hoop-' + i,
+      storePlan,
+      u,
+      -storeRun.stand,
+      ...((parked.includes(i) ? [0.5, 1.7] : [0.1, 0.8]) as Vec2),
+      0.85
+    )
+  ),
   solidPost('franklin-lamp', lamp, 0.12, 3),
   ...lights.map((p, i) => solidPost('franklin-light-' + i, p, 0.13, 1)),
 ]

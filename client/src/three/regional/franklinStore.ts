@@ -1,5 +1,6 @@
 import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { hoops, parked, storePosts, storeRun } from './franklinPlan'
 import { inFrame, side, sides } from './newnhamLibrary'
 
 // Long covered cycle store between the Rosalind Franklin Building and Ridley
@@ -35,8 +36,7 @@ export function cycleStore(k: Kit, site: Feature) {
   inFrame(k, site, 2, 3, (p, base) => {
     const long = p[3][0],
       deep = -(p[0][1] + p[1][1]) / 2,
-      inner = -1.95,
-      posts = 19
+      inner = -storeRun.inner
     // Boards on the two ends and the back, and a screen behind the racks.
     for (const [a, b] of [
       [p[3], p[0]],
@@ -56,28 +56,20 @@ export function cycleStore(k: Kit, site: Feature) {
     k.box(long / 2, top + 0.13, -deep / 2 + 0.02, long + 0.3, 0.1, deep + 0.45, sheet)
     k.box(long / 2, top + 0.19, -deep / 2 + 0.02, long + 0.16, 0.03, deep + 0.3, 'felt:#66686a')
     k.box(long / 2, top + 0.03, -0.1, long, 0.12, 0.09, steel)
-    for (let i = 0; i < posts; i++) {
-      const x = 0.06 + (i * (long - 0.12)) / (posts - 1)
+    for (const x of storePosts) {
       k.box(x, (base + top) / 2, -0.1, 0.09, top - base, 0.09, steel)
       k.box(x, top - 0.02, inner / 2, 0.07, 0.12, -inner, steel)
     }
     k.box(long / 2, 0.01, inner / 2, long - 0.2, 0.05, -inner - 0.1, 'concrete:#a9a59b')
-    // Stands in every other bay, set square to the front, with a few cycles.
-    const step = (long - 0.12) / (posts - 1)
-    for (let i = 0; i < posts - 1; i++)
-      for (const t of [0.28, 0.72]) {
-        const x = 0.06 + (i + t) * step
-        for (const s of sides) k.box(x, 0.4, -1 + s * 0.36, 0.045, 0.78, 0.045, hoop)
-        k.box(x, 0.79, -1, 0.045, 0.045, 0.77, hoop)
-      }
-    ;[
-      [1.28, '#30594e'],
-      [4.72, '#7c3a30'],
-      [10.28, '#3b4f6b'],
-    ].forEach(([i, tint], j) =>
-      k.at(0.18 + (i as number) * step, 0.03, -0.98, j % 2 ? 0.04 : Math.PI - 0.05, () =>
-        cycle(k, tint as string)
-      )
+    // Two stands to a bay, set square to the front, with a few cycles.
+    const z = -storeRun.stand
+    for (const x of hoops) {
+      for (const s of sides) k.box(x, 0.4, z + s * 0.36, 0.045, 0.78, 0.045, hoop)
+      k.box(x, 0.79, z, 0.045, 0.045, 0.77, hoop)
+    }
+    const tints = ['#30594e', '#7c3a30', '#3b4f6b']
+    parked.forEach((n, i) =>
+      k.at(hoops[n] + 0.14, 0.03, z, i % 2 ? 0.04 : Math.PI - 0.05, () => cycle(k, tints[i]))
     )
   })
 }

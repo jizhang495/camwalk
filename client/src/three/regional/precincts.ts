@@ -18,7 +18,7 @@ const eaves = 4.55,
 /** Brown timber window with a brick sill. */
 function window(k: Kit, x: number, [low, high]: [number, number], w: number, seed: number) {
   casement(k, x, low, high, w, seed, { tint: frame, z: -0.09, leaves: w > 1.3 ? 3 : w > 0.7 ? 2 : 1 })
-  k.box(x, low - 0.04, -0.03, w + 0.1, 0.08, 0.18, plinth)
+  k.box(x, low - 0.028, -0.03, w + 0.1, 0.08, 0.18, plinth)
   // Soldier course over the head.
   k.box(x, high + 0.11, 0.004, w + 0.24, 0.215, 0.012, 'brick:#d4a189')
 }
@@ -103,7 +103,7 @@ export function precincts(k: Kit, site: Feature) {
       ]
       plane(k, slope, tile)
       k.box((w - 0.05) / 2, e - lip - 0.06, z(over - 0.02), w + 0.24, 0.13, 0.03, frame)
-      k.box(w / 2, e - lip - 0.11, z(over / 2), w + 0.2, 0.03, over, '#cfc8ba')
+      k.box(w / 2, e - lip - 0.11, z(over / 2 - 0.04), w + 0.2, 0.03, over - 0.08, '#cfc8ba')
       k.rod(-0.1, e - lip, z(over + 0.06), w + 0.1, e - lip, z(over + 0.06), 0.06, gutter, 8)
       for (const x of [0.5, w - 0.5]) k.rod(x, base, z(0.08), x, e - lip, z(0.08), 0.04, gutter, 6)
       // Verges of the gables.

@@ -105,7 +105,7 @@ import { thodayRings } from './thodayCornersPlan'
 import { thodayCourtRings } from './thodayCourtsPlan'
 import { bowRing, cornerId } from './johnsBow'
 import { ridleyCeilings } from './ridleyEastPlan'
-import { franklinCeilings } from './franklinPlan'
+import { franklinCeilings, storeId, storeRing } from './franklinPlan'
 import { rossRings } from './rossPlan'
 import { flatsRings } from './robertsFlatsPlan'
 import { castlebrae, castlebraeCeilings, castlebraeRing } from './castlebraePlan'
@@ -206,6 +206,8 @@ for (const [id, ring] of maypoleRings) openRings.set(id, ring)
 for (const [id, ring] of westRoadRings) openRings.set(id, ring)
 // The porch of Newnham’s Buttery stands at its east end, open on two sides.
 openRings.set(buttery, butteryRing(points(buttery)))
+// Newnham’s cycle store beside the Rosalind Franklin Building is open in front of its screen.
+openRings.set(storeId, storeRing)
 // The corner of 270 Mill Road is cut off below its cornice.
 openRings.set('w129692491', splayRing(points('w129692491')))
 // 300 Mill Road has a recessed door, the yard of 298 is open, and Beechwood House ends short of its outline.
