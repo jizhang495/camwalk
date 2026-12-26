@@ -3,6 +3,7 @@ import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
 import { yawOf } from '../roadPlan'
+import { coat } from './homeFinish'
 import { sheet, stack, type P3 } from './placeParts'
 
 // Fairsford Place: one mansard design for all homes but the corner house, which is in
@@ -16,15 +17,19 @@ import { sheet, stack, type P3 } from './placeParts'
 // only. Heights follow the survey flown on 11 December 2019. The row across the south end
 // can be made out in the photo of 2017: one wide dormer to a home, blue door, white garage.
 // Estimated: doors and garages of 2 to 6, 9 to 12, 14 and 15, every back, and the yards.
-export const brick = 'stock:#cbb288',
-  pale = 'stock:#d6c096',
-  stone = 'stone:#d3bf98',
-  dressing = 'stone:#a89c86',
-  slate = 'slate:#5b626b',
+const gault = coat('gault:#b9a67e')
+export const brick = gault.tint,
+  pale = 'stock:#ffffe6',
+  facing = 'stone:#fffdf4',
+  stone = 'matte:#cbb68f',
+  dressing = 'stone:#d3c8b4',
+  slate = coat('plain:#62676e').tint,
   lead = 'metal:#4a4c50',
   white = '#efeee9',
   black = '#1c1d1f'
-const joint = '#a8946f',
+// The scans are darker than the pale brick and the smooth stone of the photographs.
+const gains: Record<string, number> = { [brick]: gault.gain, [facing]: 1.55 }
+const joint = '#a3906c',
   pane = 'glass:#3a434e'
 
 export const cornice = 6.42
@@ -63,9 +68,14 @@ export type Home = {
   rear?: Rear
 }
 
+/** One triangle in its true colour. Exports keep the plain scan. */
+export function tri(k: Kit, a: P3, b: P3, c: P3, finish: string, uv?: Vec2[]) {
+  const gain = k.scope === 'district' ? (gains[finish] ?? 1) : 1
+  k.tri(a, b, c, finish, uv, gain > 1 ? [gain, gain, gain] : undefined)
+}
 export function rect(k: Kit, l: number, r: number, b: number, t: number, z: number, finish: string) {
-  k.tri([l, b, z], [r, b, z], [r, t, z], finish)
-  k.tri([l, b, z], [r, t, z], [l, t, z], finish)
+  tri(k, [l, b, z], [r, b, z], [r, t, z], finish)
+  tri(k, [l, b, z], [r, t, z], [l, t, z], finish)
 }
 export type Hole = { x: number; w: number; low: number; top: number }
 
@@ -90,11 +100,11 @@ export function wall(k: Kit, [l, r]: Vec2, [b, t]: Vec2, holes: Hole[], finish: 
           [x, top, near],
         ],
         uv = ring.map(([, y, d]): Vec2 => [d, y])
-      k.tri(ring[0], ring[1], ring[2], finish, [uv[0], uv[1], uv[2]])
-      k.tri(ring[0], ring[2], ring[3], finish, [uv[0], uv[2], uv[3]])
+      tri(k, ring[0], ring[1], ring[2], finish, [uv[0], uv[1], uv[2]])
+      tri(k, ring[0], ring[2], ring[3], finish, [uv[0], uv[2], uv[3]])
     }
-    k.tri([p, top, back], [q, top, back], [q, top, z], finish)
-    k.tri([p, top, back], [q, top, z], [p, top, z], finish)
+    tri(k, [p, top, back], [q, top, back], [q, top, z], finish)
+    tri(k, [p, top, back], [q, top, z], [p, top, z], finish)
     from = q
   }
   if (r > from) rect(k, from, r, b, t, z, finish)
@@ -126,8 +136,8 @@ export function marginSash(k: Kit, { x, w, low, top }: Hole, z = -0.1, arch = tr
       [l - 0.06, top + 0.225, 0.008],
     ],
     uv = p.map(([u, v]): Vec2 => [v - top, u])
-  k.tri(p[0], p[1], p[2], pale, [uv[0], uv[1], uv[2]])
-  k.tri(p[0], p[2], p[3], pale, [uv[0], uv[2], uv[3]])
+  tri(k, p[0], p[1], p[2], pale, [uv[0], uv[1], uv[2]])
+  tri(k, p[0], p[2], p[3], pale, [uv[0], uv[2], uv[3]])
 }
 
 /** Panelled door with a leaded light over it, between flat stone strips. */
@@ -194,7 +204,7 @@ function garage(k: Kit, x: number, y: number, top: number, w: number, painted: b
       '#bfbfb9'
     )
   k.box(x, y + 0.88, z + 0.045, 0.05, 0.09, 0.03, black)
-  strips(k, x, w, y, top, painted ? 'plaster:#e9e7df' : stone)
+  strips(k, x, w, y, top, painted ? 'matte:#e4e2da' : stone)
 }
 
 /** Black carriage lantern on a bracket. */
@@ -309,9 +319,9 @@ function gable(k: Kit, x: number, side: -1 | 1, deep: number, foot: number, lit:
       ...top.map(([d, y]): P3 => [at(d), y, 0]),
       [at(side < 0 ? deep : 0), cornice, 0],
     ]
-    for (let i = 2; i < ring.length; i++) k.tri(ring[0], ring[i - 1], ring[i], brick)
+    for (let i = 2; i < ring.length; i++) tri(k, ring[0], ring[i - 1], ring[i], brick)
     const back = [...top].reverse().map(([d, y]): P3 => [at(d), y, -0.3])
-    for (let i = 2; i < back.length; i++) k.tri(back[0], back[i - 1], back[i], brick)
+    for (let i = 2; i < back.length; i++) tri(k, back[0], back[i - 1], back[i], brick)
     for (let i = 1; i < up.length; i++) {
       const [p, q] = [up[i - 1], up[i]].map(([d, y]) => [at(d), y]),
         run = Math.hypot(q[0] - p[0], q[1] - p[1])
@@ -393,8 +403,8 @@ function rearWall(k: Kit, l: number, r: number, foot: number, home: Home) {
       k.at(x, 0, 0, (side * Math.PI) / 2, () => {
         const [p, q] = side < 0 ? [-deep - low, -deep] : [deep, deep + low],
           [s, t] = side < 0 ? [2.4, 2.9] : [2.9, 2.4]
-        k.tri([p, foot, 0], [q, foot, 0], [q, t, 0], brick)
-        k.tri([p, foot, 0], [q, t, 0], [p, s, 0], brick)
+        tri(k, [p, foot, 0], [q, foot, 0], [q, t, 0], brick)
+        tri(k, [p, foot, 0], [q, t, 0], [p, s, 0], brick)
       })
   }
   if (bay) {
@@ -425,8 +435,8 @@ function rearWall(k: Kit, l: number, r: number, foot: number, home: Home) {
   }
 }
 function rect3(k: Kit, l: number, r: number, near: number, far: number, y: number, finish: string) {
-  k.tri([l, y, near], [r, y, near], [r, y, far], finish)
-  k.tri([l, y, near], [r, y, far], [l, y, far], finish)
+  tri(k, [l, y, near], [r, y, near], [r, y, far], finish)
+  tri(k, [l, y, near], [r, y, far], [l, y, far], finish)
 }
 
 /** White casement on a back wall, with two leaves. */
@@ -479,7 +489,7 @@ export function paintHome(k: Kit, site: Feature, home: Home) {
     const lower = (home.windows ?? []).map((u) => ({ x: l + u, w: 0.98, low: 0.94, top: head }))
     const ground: Hole[] = [door, ...lower]
     if (gate !== undefined) ground.push({ x: gate, w: wide, low: step(gate) - 0.02, top: head })
-    wall(k, [p, q], [foot, 2.94], ground, stone)
+    wall(k, [p, q], [foot, 2.94], ground, facing)
     // Joints stop at the strips beside each door.
     let from = p
     for (const { x, w, low } of [...ground].sort((a, b) => a.x - b.x)) {
@@ -506,7 +516,22 @@ export function paintHome(k: Kit, site: Feature, home: Home) {
       [free.right, r - pier / 2],
     ] as const) {
       if (!open) continue
-      k.box(x, (foot + 6.36) / 2, -0.12, pier, 6.36 - foot, 0.35, brick)
+      const [a, b] = [x - pier / 2, x + pier / 2]
+      rect(k, a, b, foot, 6.36, 0.055, brick)
+      for (const [u, near, far] of [
+        [a, 0, 0.055],
+        [b, 0.055, 0],
+      ]) {
+        const ring: P3[] = [
+            [u, foot, near],
+            [u, foot, far],
+            [u, 6.36, far],
+            [u, 6.36, near],
+          ],
+          uv = ring.map(([, y, d]): Vec2 => [d, y])
+        tri(k, ring[0], ring[1], ring[2], brick, [uv[0], uv[1], uv[2]])
+        tri(k, ring[0], ring[2], ring[3], brick, [uv[0], uv[2], uv[3]])
+      }
       k.box(x, 2.965, 0.075, pier + 0.04, 0.07, 0.1, dressing)
       k.box(x, 5.6, 0.065, pier + 0.02, 0.075, 0.05, pale)
       k.box(x, cornice - 0.01, -0.06, pier + 0.08, 0.12, 0.5, dressing)

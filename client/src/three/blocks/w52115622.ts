@@ -7,7 +7,7 @@ const row: BuildingDetail = {
   name: 'Fairsford Place, 6 to 8',
   partOf: 'w52115624',
   view: [1589.4, -145.6, 1588.8, -134.4, 4],
-  wall: 'stock:#cbb288',
+  wall: 'gault:#b9a67e',
   roof: 'slate:#5b626b',
   mass(k, b) {
     paintHome(k, b, homes[b.id])

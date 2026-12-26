@@ -27,7 +27,7 @@ import plan, {
 // https://www.geograph.org.uk/photo/5512027 (26 August 2017). The front garden of 22 with
 // its hoop railings: https://www.rightmove.co.uk/properties/168394178 (2025), looked at only.
 // Estimated: the edging before 1 to 12, the second lamp, all back gardens and the fences.
-const blocks = 'herringbone:#c3a692',
+const blocks = 'herringbone:#ece4d2',
   edging = 'portland:#b9b2a4',
   black = '#1f2022'
 
@@ -125,7 +125,7 @@ const place: Place = {
           east(u - 0.35, v + 0.24),
         ],
         -0.004,
-        'grate:#6f6a63'
+        'matte:#4b4845'
       )
     yield
     pave(k, garden, 0.002, 'aggregate:#7a6650')

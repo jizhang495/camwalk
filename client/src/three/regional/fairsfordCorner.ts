@@ -16,6 +16,7 @@ import {
   rows,
   slate,
   stone,
+  tri,
   wall,
   white,
   type Hole,
@@ -37,6 +38,8 @@ const wide = 8.29,
   ridge = 8.25,
   over = 0.35,
   cut = 0.5
+/** Ground in front of the door. */
+export const cornerDoor = onRow(front, 2, 0.75)
 /** How far the north wall has moved out at the back of the main block. */
 const lean = 0.33
 const band: Vec2 = [2.72, 3.12],
@@ -68,7 +71,7 @@ function face(k: Kit, [l, r]: Vec2, foot: number, top: number, holes: Hole[], st
   )
   const w = r - l
   k.box((l + r) / 2, (band[0] + band[1]) / 2, -0.02, w, band[1] - band[0], 0.17, stone)
-  k.box((l + r) / 2, band[1] + 0.02, 0.02, w + 0.03, 0.07, 0.25, 'stone:#a89c86')
+  k.box((l + r) / 2, band[1] + 0.02, 0.02, w + 0.03, 0.07, 0.25, 'stone:#d3c8b4')
 }
 
 export function paintCorner(k: Kit, site: Feature) {
@@ -95,7 +98,7 @@ export function paintCorner(k: Kit, site: Feature) {
     for (const hole of upper) marginSash(k, hole)
     // The cut corner and the underside of the stone over it
     k.at(wide - cut, 0, 0, Math.PI / 4, () => rect(k, 0, cut * Math.SQRT2, foot, band[0], 0, brick))
-    k.tri([wide - cut, band[0], 0], [wide, band[0], -cut], [wide, band[0], 0], stone)
+    tri(k, [wide - cut, band[0], 0], [wide, band[0], -cut], [wide, band[0], 0], stone)
     eave(k, -0.12, wide + over, eaves - 0.24)
 
     // Hipped roof, against the gable of number 2 at its south end
@@ -181,7 +184,7 @@ export function paintCorner(k: Kit, site: Feature) {
     })
     k.at(long, 0, 0, Math.PI / 2, () => {
       rect(k, 0, wing.deep, foot, wing.eaves, 0, brick)
-      k.tri([0, wing.eaves, 0], [wing.deep, wing.eaves, 0], [mid, wing.ridge, 0], brick)
+      tri(k, [0, wing.eaves, 0], [wing.deep, wing.eaves, 0], [mid, wing.ridge, 0], brick)
       casement(k, mid, 3.8, 0.8, 0.95)
     })
   })
