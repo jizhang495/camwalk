@@ -2,9 +2,9 @@ import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
 import type { Edge } from '../../sturtonEdges'
 
-// Kerbs of four streets whose fronts stand too near to the mapped line for a road and two
+// Kerbs of five streets whose fronts stand too near to the mapped line for a road and two
 // pavements of the usual width: Hemingford Road south of St Philip's Road, Ainsworth Street,
-// Romsey Terrace and Norfolk Street. Both pavements run up to the fronts, which are measured, and
+// Romsey Terrace, Norfolk Street and Napier Street. Both pavements run up to the fronts, which are measured, and
 // leave about 0.95 m at the narrowest. The kerbs are estimates. Cars, poles and lamps are in
 // streets/ with the homes.
 
@@ -192,6 +192,24 @@ export const kerbs = {
       [178, 2.95, 4.43],
     ],
   },
+  // Napier Street, east side on the left
+  w51837729: {
+    [-1]: [
+      [0, 2.95, 4.43],
+      [23, 2.95, 4.43],
+      [29.2, 2.3, 3.5],
+      [48.7, 2.3, 3.36],
+      [49.2, 2.3, 3.31],
+      [80.6, 2.4, 3.57],
+      [81, 2.4, 4.43],
+      [86, 2.95, 4.43],
+      [98.1, 2.95, 4.43],
+    ],
+    1: [
+      [0, 2.95, 4.43],
+      [98.1, 2.95, 4.43],
+    ],
+  },
 } satisfies Record<string, Sides>
 
 /** Where a side street leaves no kerb, from one distance to another. */
@@ -231,6 +249,17 @@ export const mouths: Record<keyof typeof kerbs, Record<-1 | 1, Vec2[]>> = {
       [12, 20],
       [56, 64],
       [174.9, 178],
+    ],
+  },
+  w51837729: {
+    [-1]: [
+      [0, 4.6],
+      [49.4, 52.7],
+      [94, 98.1],
+    ],
+    1: [
+      [0, 4.6],
+      [94, 98.1],
     ],
   },
 }

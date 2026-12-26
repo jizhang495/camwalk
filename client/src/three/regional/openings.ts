@@ -3,6 +3,13 @@ import { libraryCeilings } from './annsLibraryPlan'
 import { catharineRings } from './catharinePlan'
 import { churchRing as methodistRing } from './castleStreetPlan'
 import { churchId as christId, churchRing as christRing } from './christChurchPlan'
+import {
+  napierCeilings,
+  north as cobbleNorth,
+  northRing,
+  row as napierRow,
+  rowRing as napierRing,
+} from './napierPlan'
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
@@ -186,6 +193,9 @@ openRings.set(almsId, almsRing)
 openRings.set('w165213144', churchRing)
 // Christ Church on Newmarket Road has a wider glass porch than the map shows.
 openRings.set(christId, christRing)
+// A lane and an arched passage lead under the row on Napier Street.
+openRings.set(napierRow.id, napierRing)
+openRings.set(cobbleNorth.id, northRing)
 // The rounded house at 35 New Square stands outside the mapped line, and the
 // dome of the toilets on Midsummer Common covers a walk round their walls.
 openRings.set(newSquareCorner.id, cornerRing)
@@ -261,6 +271,8 @@ overhead.push(...dollsCloseCeilings)
 overhead.push(...graftonCeilings)
 // The rooms in the tower of Castlebrae.
 overhead.push(...castlebraeCeilings)
+// The rooms over the lane and the passage of Napier Street.
+overhead.push(...napierCeilings)
 
 // The zinc canopy over the west doors of the Maxwell Centre, and the cheek on
 // each side of it, as modelled in blocks/w390253291.ts.

@@ -97,7 +97,15 @@ function crowned(k: Kit, line: Vec2[], back: number, thick = 0.42) {
       k.box(a, (p + q) / 2, -thick / 2, 0.06, Math.abs(p - q), thick - 0.02, upper)
       continue
     }
-    k.box(l + Math.abs(b - a) / 2, p + 0.045, -thick / 2 + 0.03, Math.abs(b - a) + 0.12, 0.09, thick + 0.14, weathered)
+    k.box(
+      l + Math.abs(b - a) / 2,
+      p + 0.045,
+      -thick / 2 + 0.03,
+      Math.abs(b - a) + 0.12,
+      0.09,
+      thick + 0.14,
+      weathered
+    )
   }
   k.at(0, 0, -thick, Math.PI, () => {
     const top = line.map(([x, y]): Vec2 => [-x, y])
@@ -156,7 +164,13 @@ function turret(k: Kit, u: number, v: number, stages: Stage[], out: number) {
         [across + 0.2, to],
         [next[2], to + 0.16],
       ]
-      skin(k, rings.length, 8, (j, i) => [corner(rings[j][0], i)[0], rings[j][1], corner(rings[j][0], i)[1]], stone)
+      skin(
+        k,
+        rings.length,
+        8,
+        (j, i) => [corner(rings[j][0], i)[0], rings[j][1], corner(rings[j][0], i)[1]],
+        stone
+      )
     })
     const [, top, across] = stages[stages.length - 1]
     const rings: Vec2[] = [
@@ -174,7 +188,13 @@ function turret(k: Kit, u: number, v: number, stages: Stage[], out: number) {
       [0.28, 2.2],
       [0.02, 2.36],
     ].map(([a, y]): Vec2 => [a * across, top + y * out])
-    skin(k, rings.length, 8, (j, i) => [corner(rings[j][0], i)[0], rings[j][1], corner(rings[j][0], i)[1]], dome)
+    skin(
+      k,
+      rings.length,
+      8,
+      (j, i) => [corner(rings[j][0], i)[0], rings[j][1], corner(rings[j][0], i)[1]],
+      dome
+    )
   })
 }
 
@@ -294,8 +314,7 @@ function sides(k: Kit) {
             const y = 2.95 + j * 0.52
             k.box(x, y, out * 0.6, wide - 0.02, 0.26, 0.05, stone)
           }
-          for (const t of [-1, 1])
-            k.box(x + t * (wide / 2 - 0.09), 4.55, out * 0.6, 0.18, 3.5, 0.04, stone)
+          for (const t of [-1, 1]) k.box(x + t * (wide / 2 - 0.09), 4.55, out * 0.6, 0.18, 3.5, 0.04, stone)
           for (let j = 0; j < 4; j++) k.box(x, 0.4 + j * 0.56, out, wide + 0.02, 0.27, 0.05, stone)
         }
       },
@@ -327,8 +346,7 @@ function sides(k: Kit) {
         k.box(w / 2, nave.wall + 0.05, -0.12, w, 0.1, 0.44, weathered)
         k.box(w / 2, nave.wall - 0.3, -0.25, w, 0.6, 0.2, brick)
         for (let i = 0; i <= bays; i++)
-          for (const t of [-0.22, 0.22])
-            k.box(start + i * pitch + t, 11.55, 0.02, 0.1, 2.95, 0.05, old)
+          for (const t of [-0.22, 0.22]) k.box(start + i * pitch + t, 11.55, 0.02, 0.1, 2.95, 0.05, old)
         k.rod(start + 0.3, 7.6, 0.1, start + 0.3, 13, 0.1, 0.05, 'metal:#2f3133', 6)
       },
     })
@@ -382,7 +400,12 @@ function vestryRoom(k: Kit) {
       for (const x of [w * 0.19, w / 2, w * 0.81]) {
         k.box(x, 2.5, 0.012, 1.02, 1.72, 0.05, stone)
         k.box(x, 2.5, 0.03, 0.66, 1.4, 0.03, 'leaded:#5a6672')
-        for (const [u, y, a, h] of [[-0.35, 2.5, 0.05, 1.42], [0.35, 2.5, 0.05, 1.42], [0, 3.22, 0.72, 0.05]] as const) // prettier-ignore
+        for (const [
+          u,
+          y,
+          a,
+          h,
+        ] of [[-0.35, 2.5, 0.05, 1.42], [0.35, 2.5, 0.05, 1.42], [0, 3.22, 0.72, 0.05]] as const) // prettier-ignore
           k.box(x + u, y, 0.05, a, h, 0.06, weathered)
         k.box(x, 1.72, 0.07, 1.1, 0.13, 0.2, stone)
       }
@@ -433,7 +456,11 @@ function entrance(k: Kit) {
   for (const s of [-1, 1]) {
     k.box(s * (inner + 0.03), glass.top / 2, -2.2, 0.06, glass.top, 2.4, '#e6d8ba')
     k.box(s * 3, 1.15, -0.91, 1.5, 2.3, 0.05, '#6b4a30')
-    for (const [x, z] of [[2.2, -3.2], [3.5, -2.6]] as const) { // prettier-ignore
+    for (const [x, z] of [
+      [2.2, -3.2],
+      [3.5, -2.6],
+    ] as const) {
+      // prettier-ignore
       k.box(s * x, 0.3, z, 0.7, 0.42, 0.7, '#5b3a30')
       k.box(s * x, 0.62, z + 0.28, 0.7, 0.5, 0.16, '#5b3a30')
     }
@@ -452,7 +479,8 @@ function entrance(k: Kit) {
       for (const x of [m - 0.06, m + 0.06, m - 1.02, m + 1.02]) k.box(x, 1.45, 0.02, 0.09, 2.85, 0.1, frame)
       for (const s of [-1, 1]) {
         k.rod(m + s * 0.17, 0.5, 0.12, m + s * 0.17, 2.4, 0.12, 0.022, 'metal:#c9cbca', 8)
-        for (const y of [0.7, 2.2]) k.rod(m + s * 0.17, y, 0.02, m + s * 0.17, y, 0.12, 0.014, 'metal:#c9cbca', 6)
+        for (const y of [0.7, 2.2])
+          k.rod(m + s * 0.17, y, 0.02, m + s * 0.17, y, 0.12, 0.014, 'metal:#c9cbca', 6)
       }
       const hand = 'Brush Script MT, Segoe Script, Comic Neue, cursive'
       k.box(m, 3.42, -0.005, 2, 0.86, 0.03, '#4b5252')

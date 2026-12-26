@@ -89,6 +89,11 @@ export const christChurchSolids: Solid[] = [
   ...railLines.flatMap((line, i) => solidLine('christ-rail' + i, line, rail.deep, rail.high)),
   ...piers.map((p, i) => solidPost('christ-pier' + i, p, 0.62, 2.2, turn)),
   ...tombs.map(([u, v, w, d, h], i) => ({
-    ...solidLine('christ-tomb' + i, [churchPoint(u - w / 2, v), churchPoint(u + w / 2, v)], Math.max(d, 0.2), h)[0],
+    ...solidLine(
+      'christ-tomb' + i,
+      [churchPoint(u - w / 2, v), churchPoint(u + w / 2, v)],
+      Math.max(d, 0.2),
+      h
+    )[0],
   })),
 ]
