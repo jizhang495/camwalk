@@ -6,7 +6,8 @@ import type { PlacePlan } from '../../places'
 // https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc
 // The broadest return stands on the playing-field side beyond the cycle
 // link. Use the clusters for approximate heights and spacing, with stems
-// estimated in the clear grass between drives. Spread and survival of
+// estimated in the clear grass between drives. Allow 0.6–1.2 m of growth
+// since 2019 for four small trees beside the walks. Spread and survival of
 // individual trees are uncertain. April 2026 views in ../windsorVerges.ts.
 export default {
   ways: ['w4076085', 'w1113776313', 'w1204501395', 'w136841242'],
@@ -14,7 +15,7 @@ export default {
     // Western end to the cycle link
     [-848.05, -2121.13, 9.8, 6.4],
     [-831.63, -2093.42, 7.1, 6.1],
-    [-818.57, -2079.69, 4.6, 3.5],
+    [-818.57, -2079.69, 5.2, 3.5],
     [-811.88, -2083.01, 4.8, 3.6],
     [-806.04, -2066.42, 6.3, 4.6],
     [-793.54, -2053.33, 6.4, 4.6],
@@ -26,11 +27,11 @@ export default {
     [-749.72, -2007.1, 8.1, 6.3],
     // Cycle link towards Oxford Road
     [-726.51, -1985.9, 13.6, 9.3],
-    [-710.01, -1980.47, 4.8, 3.9],
-    [-714.77, -1975.19, 4.1, 3.1],
+    [-710.01, -1980.47, 5.5, 3.9],
+    [-714.77, -1975.19, 5.3, 3.1],
     [-700.29, -1961.97, 8.2, 6.9],
     [-681.63, -1954.52, 6.6, 5.3],
-    [-675.39, -1939.19, 4.4, 3.7],
+    [-675.39, -1939.19, 5.6, 3.7],
     [-661.19, -1926.19, 9.4, 7.2],
     [-640.77, -1917.26, 5.5, 4.2],
   ],
