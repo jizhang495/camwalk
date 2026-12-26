@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Stepped depot, Brickyard Industrial Estate",
+      "address": "Coldhams Road, Cambridge CB1 3EW",
+      "source": "https://democracy.cambridge.gov.uk/documents/s12096/4AppendixCTechnicalAppendixPart5Sites877908Additional2Maps.pdf#page=17",
+      "windows": "Cambridge City Council’s 1 September 2011 Site 617 plan identifies the stepped range south of the Units 5–7 yard, with the label 2 to 3 on the middle section."
+    },
+    {
+      "name": "West elevation and southern return",
+      "source": "https://cambridgeretailpark-future.com/wp-content/uploads/2025/05/Cambridge-Retail-Park-Banners-May-2025.pdf#page=1",
+      "windows": "In Railpen’s May 2025 exhibition views on boards 1 and 4 the railway end carries a broad pale sign and a much narrower opening at the right. Dark upper cladding contrasts with the red brick base. The long wall towards the small office has few openings and a second section of roof steps towards it."
+    },
+    {
+      "name": "Units 2 and 3, loading side",
+      "source": "https://bulkloader.prd.pl.artirix.com.s3.amazonaws.com/47bb5329-a396-4fbd-aa57-36a65e724a1f_Details.pdf#page=2",
+      "windows": "Barker Storey Matthews, LG/6691, revision 190307.V4, gives 5.37 m eaves, two mezzanines, brick and metal elevations, two folding loading doors and daylight panels in the roof. The stated ground floor areas total about 300 m²."
+    },
+    {
+      "name": "Extent of the transport base",
+      "source": "https://www.bsigroup.com/en-GB/products-and-services/assessment-and-certification/validation-and-verification/client-directory-profile/NHSBT_-0047396612-083/",
+      "windows": "BSI’s directory for certificate OHS 597411 identifies the Cambridge Team and Transport site as Units 2, 3 and 4. The donor centre has a different address."
+    }
+  ],
+  "issues": [
+    "The footprint covers about 503 m². Including a third bay at the east end is an inference from the plan, the published areas and the address. The exact internal unit lines and the sign lettering are unconfirmed, so only unit numbers are shown.",
+    "Use the agent’s eaves estimate and the regional 6.8 m ridge. The hips, bay positions, daylight panel count, further shutter and mezzanine windows facing the yard are estimates. The May 2025 views have no separate capture date."
+  ]
+}
