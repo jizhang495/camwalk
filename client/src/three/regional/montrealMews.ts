@@ -97,7 +97,8 @@ function shopWindow(k: Kit) {
     on(k, line[i - 1], line[i], (l) => {
       const post = i === 1 ? 0.36 : 0.14
       const wide = l - post - 0.1
-      panel(k, 0, l, -0.5, sill - 0.09, 0, gault, i)
+      // It stands 2 cm proud and laps over the walls at both ends.
+      panel(k, i === 1 ? -0.03 : 0, i === 3 ? l + 0.03 : l, -0.5, sill - 0.09, 0, gault, i)
       k.box(l / 2, sill - 0.05, 0.03, l + 0.06, 0.1, 0.16, '#96705a')
       // Frames of two sashes, with a broad board at the cut corner.
       sheet(k, 0, l, sill, high, -0.1, 'glass:#333d45')
@@ -280,7 +281,7 @@ function outside(k: Kit) {
   strip(9.3, 11.9, 1.25, chips, -0.012)
   // Tarmac from the walls to the footway, under the slate chips, and in the cut corner under the first floor.
   ground(k, [[2.4, -2.5], [17.95, -2.5], [17.95, 0.1], [2.4, 0.1]], tarmac, -0.03) // prettier-ignore
-  ground(k, [[-1.9, -1.9], [2.42, -2.5], [2.42, 0.05], [-1.3, 1.22]], tarmac, -0.03) // prettier-ignore
+  ground(k, [[-1.9, -1.9], [2.42, -2.5], [2.42, 0.05], [0.3, 1.3], [-1.45, 1.3]], tarmac, -0.03) // prettier-ignore
   ground(k, [plan.onGable(1.2, 1.35), plan.onGable(1.2, -0.3), plan.onGable(11.9, -0.3), plan.onGable(11.9, 3.05)], tarmac, -0.03) // prettier-ignore
   ground(k, [[-0.4, -0.4], [3.7, -0.4], [3.7, 0.3], [0.3, 1.5], [-0.5, 1.5]], tarmac, -0.011) // prettier-ignore
   const { v, out, w, d, high } = plan.cabinet

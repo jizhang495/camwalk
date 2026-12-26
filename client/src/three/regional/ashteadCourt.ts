@@ -197,7 +197,7 @@ export function ashteadFront(k: Kit) {
     if (k.scope === 'building') return
     // Drive, and the strips between the walls and the footway.
     ground(k, [[-0.1, -0.95], [from, -1.5], [from, 0], [-0.1, 0]], 'asphalt:#a9a69f', -0.03) // prettier-ignore
-    ground(k, [[to, -2], [w + 0.1, -1.75], [w + 0.1, 0], [to, 0]], 'asphalt:#a9a69f', -0.03) // prettier-ignore
+    ground(k, [[from - 0.4, -3], [to + 0.6, -3], [to + 3, -2.2], [w + 0.1, -1.75], [w + 0.1, 0], [from - 0.4, 0]], 'asphalt:#a9a69f', -0.03) // prettier-ignore
     ground(k, [[from, -1.4], [to, -1.4], [to, d + 0.6], [from, d + 0.6]], 'asphalt:#a9a69f', -0.012) // prettier-ignore
     for (const [a, b] of [[-0.1, from], [to, w + 0.1]]) ground(k, [[a, -1.25], [b, -1.25], [b, 0.1], [a, 0.1]], 'pavers:#b98f80', -0.013) // prettier-ignore
   })

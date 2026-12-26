@@ -178,11 +178,11 @@ export function cornerShop(k: Kit) {
     const tops = under(planes, west, low)
     const door: Opening = { x: 6.9, w: 0.8, low: Math.max(0.03, floorAt(k, site, 9.2, 7.4) + 0.05), top: 2.3, kind: 'own', deep: 0.24 } // prettier-ignore
     const above = [upper(1.3, 0.8), upper(4.45, 0.86), upper(7.5, 0.72, 3.15, 4.62)],
-      ground = [upper(4.45, 0.9, 0.85, 2.42), upper(8.1, 0.72, 0.75, 2.22)],
+      street = [upper(4.45, 0.9, 0.85, 2.42), upper(8.1, 0.72, 0.75, 2.22)],
       side: Opening = { x: 1.42, w: 2, low: 0.82, top: 2.72, kind: 'own', deep: 0.12 }
-    openWall(k, west, low, tops, cream, [...above, ...ground, side, door], { ...about, more: (w) => {
+    openWall(k, west, low, tops, cream, [...above, ...street, side, door], { ...about, more: (w) => {
       for (const o of above) whiteWindow(k, o, black)
-      for (const o of ground) whiteWindow(k, o, '#cfc8b6')
+      for (const o of street) whiteWindow(k, o, '#cfc8b6')
       shopWindow(k, side.x, side.w, side.low, side.top, [[1, '#aeb4b2']])
       board(k, side.x, 2.4)
       foot(k, w, [[6.5, 7.3]])
@@ -228,8 +228,10 @@ export function cornerShop(k: Kit) {
     openWall(k, step, party, under(planes, step, party), cream, [], about)
     openWall(k, party, [0, 0], under(planes, party, [0, 0]), cream, [], { ...about, base: 4.4 })
     roof(k)
-    if (k.scope !== 'building')
+    if (k.scope !== 'building') {
+      ground(k, [[8, -1.7], [10.4, -1.7], [11.4, 0.2], [10.4, 0.8], [9, 0]], 'asphalt:#a9a69f', -0.03) // prettier-ignore
       paving(k, [[-0.1, -1.45], [9.35, -1.25], [10.95, 0.55], [8.2, 12.7], [7.7, 12.5], [9.8, 1.2], [8.9, 0.3], [-0.1, 0.3]]) // prettier-ignore
+    }
   })
 }
 /** Tarmac up to the walls, drawn in convex parts along the footway. */
