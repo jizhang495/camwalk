@@ -9,6 +9,11 @@
       "name": "Eastern gable and lower western roof",
       "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
       "windows": "EA flight P_10771 on 11 December 2019. Local 1 m last returns minus terrain give about 2.6–2.9 m over most of the western wing, with two raised patches around 3.6 m. The eastern wing rises to 4.0–4.6 m along its centre."
+    },
+    {
+      "name": "Roof behind the Trumpington Street frontages",
+      "source": "https://www.greatercambridgeplanning.org/media/zqdb4yro/old-press-mill-lane-spd.pdf#page=8",
+      "windows": "Cambridge City Council, Old Press/Mill Lane SPD, January 2010, plan 1. The aerial view credited to The GeoInformation Group in 2008 shows a low inset roof and a pale rectangular rooflight. The eastern end is in shadow. The image does not resolve the pitch or exact number of rooflights."
     }
   ],
   "issues": [
