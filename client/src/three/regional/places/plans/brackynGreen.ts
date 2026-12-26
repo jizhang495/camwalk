@@ -106,11 +106,13 @@ export const yard: Yard = {
 const verge = (sites: Vec2[], sizes: Vec2[]) =>
   sites.map((at, i) => avenueTree(at, ...sizes[i % sizes.length], 'upright'))
 
-/** Whitebeams on both verges of the main arm, north then south side. */
+/**
+ * Whitebeams on both verges of the main arm, north then south side. The new wing of 78 Coleridge
+ * Road takes the first place on the north side.
+ */
 export const whitebeams = [
   ...verge(
     [
-      [2016, 1083.3],
       [2002.3, 1080.4],
       [1988.6, 1077.5],
       [1974.9, 1074.6],
@@ -120,11 +122,11 @@ export const whitebeams = [
       [1917.2, 1062.3],
     ],
     [
-      [8.4, 6.8],
       [7.6, 6.2],
       [8.8, 7],
       [6.8, 5.5],
       [8, 6.5],
+      [8.4, 6.8],
     ]
   ),
   ...verge(

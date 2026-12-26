@@ -22,8 +22,9 @@ export default {
   footway: 4,
   tarmac: true,
   // Grass between the kerb and the path, open at the drives. The trees are in places/plans/brackynGreen.ts.
+  // The new wing of 78 Coleridge Road reaches up to the first strip, which begins behind it.
   verges: [
-    [0, 1, 9, 33],
+    [0, 1, 22, 33],
     [0, 1, 36, 62],
     [0, 1, 65, 76],
     [0, 1, 80.5, 92],
