@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { Vector3 } from 'three'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import hostel from '../../client/src/three/blocks/w26194150'
@@ -11,9 +12,11 @@ import {
   terraceSteps,
   terraceWalls,
 } from '../../client/src/three/regional/gardenHostelPlan'
+import { gardenStores } from '../../client/src/three/regional/gardenStores'
 import { libraryDrive } from '../../client/src/three/regional/libraryDrive'
 import { scenery } from '../../client/src/three/regional/scenery'
 import { nearest, streetClear } from '../../client/src/three/streetPlan'
+import { Faces, corners, inside, look } from './homeChecks'
 
 const site = (id: string) => region.buildings.find((b) => b.id === id)!
 const away = ([x, z]: Vec2, ring: Vec2[]) =>
@@ -119,5 +122,52 @@ test('Small buildings on the library drive follow their outlines and surveyed he
       )
     const inside = seen.filter((p) => p[1] < 2)
     for (const p of inside) assert.ok(away([p[0], p[2]], points) < 8.5, `${b.id} at ${p}`)
+  }
+})
+
+test('The two garden buildings beside the Sidgwick Site are closed and follow their outlines', () => {
+  // Ridge above the ground, from the survey, and the least height of a roof.
+  const heights: Record<string, Vec2> = { w119695177: [4.65, 2.8], w771358344: [4.9, 2.2] }
+  assert.deepEqual(gardenStores.map((b) => b.id).sort(), Object.keys(heights))
+  for (const b of gardenStores) {
+    assert.equal(scenery.get(b.id), b.paint)
+    const { points } = site(b.id),
+      [ridge, least] = heights[b.id]
+    const k = new Faces('building')
+    b.paint(k as unknown as Kit, site(b.id))
+    const seen = corners(k)
+    assert.ok(seen.length > 300 && seen.flat().every(Number.isFinite), b.id)
+    assert.ok(Math.abs(Math.max(...seen.map((p) => p[1])) - ridge) < 0.1, b.id)
+    for (const [x, , z] of seen)
+      assert.ok(inside([x, z], points) || away([x, z], points) < 0.5, `${b.id} at ${x}, ${z}`)
+    // From above there is a roof everywhere, with its upper side out.
+    const [x0, x1] = [Math.min, Math.max].map((f) => f(...points.map((p) => p[0]))),
+      [z0, z1] = [Math.min, Math.max].map((f) => f(...points.map((p) => p[1])))
+    let spots = 0
+    for (let x = x0; x < x1; x += 0.7)
+      for (let z = z0; z < z1; z += 0.7) {
+        if (!inside([x, z], points)) continue
+        spots++
+        const { distance, front } = look(k, new Vector3(x, 20, z), new Vector3(0, -1, 0))
+        assert.ok(front && 20 - distance > least && 20 - distance < ridge + 0.1, `${b.id} roof at ${x}, ${z}`)
+      }
+    assert.ok(spots > 60, `${b.id} ${spots} spots`)
+    // From each side there is a wall on the outline.
+    points.forEach((p, i) => {
+      const q = points[(i + 1) % points.length],
+        d = Math.hypot(q[0] - p[0], q[1] - p[1])
+      let [u, v] = [(q[1] - p[1]) / d, -(q[0] - p[0]) / d]
+      const [mx, mz] = middle(p, q)
+      if (inside([mx + u * 0.1, mz + v * 0.1], points)) [u, v] = [-u, -v]
+      for (let t = 0.3; t < d; t += 0.6)
+        for (const y of [0.3, 1.3, 2.1]) {
+          const [x, z] = [p[0] + ((q[0] - p[0]) * t) / d + u * 3, p[1] + ((q[1] - p[1]) * t) / d + v * 3]
+          const { distance, front } = look(k, new Vector3(x, y, z), new Vector3(-u, 0, -v))
+          assert.ok(
+            front && Math.abs(distance - 3) < 0.25,
+            `${b.id} side ${i}, ${t.toFixed(1)} m, ${y} m up: ${distance}`
+          )
+        }
+    })
   }
 })

@@ -1611,7 +1611,7 @@
   {"id":"w26216870","name":"Buckingham Court south-west range","pos":[-243,-661],"view":[-228,-660.5],"pitch":0.1534,"aliases":[],"connected":true,"partOf":"w137992302"},
   {"id":"w26216892","name":"Master's Lodge, Magdalene College","pos":[-141,-789.6],"view":[-122.2,-785.2],"pitch":0.1903,"aliases":["Master's Lodge"],"connected":true,"partOf":"w137975134"},
   {"id":"w26378099","name":"Faculty of English","pos":[-584.6,180.4],"view":[-592.2,173],"pitch":0.1331,"aliases":["English Faculty"],"connected":true},
-  {"id":"w26378100","name":"Stephen Hawking Building · West Road","pos":[-511,122.6],"view":[-518,146.6],"pitch":0.1555,"aliases":["Stephen Hawking Building","Gonville & Caius · Stephen Hawking Building","The Stephen Hawking Building (Gonville & Caius College)","West Road"],"connected":true},
+  {"id":"w26378100","name":"Stephen Hawking Building","pos":[-511,122.6],"view":[-518,146.6],"pitch":0.1555,"aliases":["Gonville & Caius · Stephen Hawking Building","The Stephen Hawking Building (Gonville & Caius College)"],"connected":true},
   {"id":"w26378136","name":"Raised Faculty Building","pos":[-590,266.5],"view":[-577,281],"pitch":0.2667,"aliases":[],"connected":true},
   {"id":"w26378137","name":"Marshall Library of Economics","pos":[-622,262],"view":[-622.4,275.8],"pitch":0.3678,"aliases":["Austin Robinson Building"],"connected":true,"partOf":"w132558143"},
   {"id":"w26378138","name":"Faculty of Law","pos":[-590.4,267.9],"view":[-572,254],"pitch":0.2675,"aliases":["David Williams Building","Squire Law Library","Law Faculty"],"connected":true},
