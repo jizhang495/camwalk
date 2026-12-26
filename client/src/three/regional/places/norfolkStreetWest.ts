@@ -49,10 +49,11 @@ export default {
     terrain(k, () => k.convexGround(bed, planter - 0.12, 'soil:#5b4a3a'))
     yield
     const greens = ['#58743f', '#6b8449', '#7d8f52', '#4d6b3c']
-    for (let i = 0; i < 6; i++)
-      for (let j = 0; j < 4; j++) {
-        const [x, z] = from(4.2 + i * 1.32 + (j % 2) * 0.4, 1.7 + j * 1.95 + (i % 2) * 0.35)
-        const size = 0.55 + ((i * 5 + j * 3) % 4) * 0.2 + j * 0.16
+    for (let i = 0; i < 8; i++)
+      for (let j = 0; j < 7; j++) {
+        const [x, z] = from(4 + i * 1 + (j % 2) * 0.35, 1.5 + j * 1.05 + (i % 2) * 0.3)
+        // Low flowers along the street, taller shrubs behind them.
+        const size = 0.62 + ((i * 5 + j * 3) % 4) * 0.14 + j * 0.11
         k.at(0, planter - 0.2, 0, 0, () => shrub(k, x, z, size, greens[(i + j * 3) % 4]))
         yield
       }

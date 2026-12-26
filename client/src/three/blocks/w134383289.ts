@@ -15,7 +15,8 @@ const white = coat('painted:#efeee9'),
   green = '#1f8f67',
   cream = '#ece3c4',
   pink = '#dcb0b4',
-  brown = coat('gault:#8a7050')
+  brown = coat('gault:#93795a'),
+  pale = coat('gault:#a8916b')
 const eaves = 9.85,
   top = 11.25,
   mid = -3.45,
@@ -111,22 +112,18 @@ function sides(k: Kit, s: Site) {
   flank(k, s, C, w, [[0, eaves], [-mid, top + 0.05], [Math.hypot(w[0] - C[0], back), low]], brown, [], (n) => {
     k.box(2.62, 11.05, -0.24, 1.86, 1.9, 0.52, sooty.tint)
     k.box(2.62, 12.03, -0.24, 1.96, 0.1, 0.62, grimy.tint)
-    // Gable wall of the back rooms, a little proud of the rest.
-    const line: Vec2[] = [
-      [3.55, 11.5],
-      [4.75, 11.72],
-      [n - 0.02, 9.9],
-    ]
-    for (let i = 0; i < 2; i++) {
-      const [a, b] = [line[i], line[i + 1]]
-      const m = 6
-      for (let j = 0; j < m; j++) {
-        const x0 = a[0] + ((b[0] - a[0]) * j) / m,
-          x1 = a[0] + ((b[0] - a[0]) * (j + 1)) / m,
-          y = a[1] + ((b[1] - a[1]) * (j + 0.5)) / m
-        k.box((x0 + x1) / 2, (y + 6.2) / 2, -0.1, x1 - x0, y - 6.2, 0.32, 'stock:#a8906a')
-      }
-    }
+    // Gable wall of the back rooms, a little proud of the rest and higher than the roof.
+    k.at(0, 0, 0.06, 0, () => {
+      const [a, m] = [3.55, 4.75]
+      strip(k, s, [0, 0], [n, 0], [a, n - 0.02], { base: 7.4, tops: [[0, 11.5], [m - a, 11.72], [n - 0.02 - a, 9.9]], bands: [[99, pale]] })
+      // Its top and the edge towards the street.
+      for (const [x0, y0, x1, y1] of [
+        [a, 11.5, m, 11.72],
+        [m, 11.72, n - 0.02, 9.9],
+      ])
+        k.box((x0 + x1) / 2, (y0 + y1) / 2, -0.17, Math.hypot(x1 - x0, y1 - y0), 0.07, 0.36, '#8f8473', 0, 0, Math.atan2(y1 - y0, x1 - x0))
+      strip(k, s, [a, -0.34], [a, 0], [0, 0.34], { base: 7.4, tops: 11.5, bands: [[99, pale]] })
+    })
     // Lead where the slates of the café meet the wall.
     k.box(1.3, 7.42, 0.02, 2.95, 0.12, 0.05, '#8b8d8f', 0, 0, 0.434)
     k.box(3.0, 7.95, 0.02, 0.5, 0.12, 0.05, '#8b8d8f')

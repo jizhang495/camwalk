@@ -13,9 +13,9 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/3983832 (11 March 2014).
 // Heights are scaled from these and agree with the 2019 height survey, which also gives the
 // ridge of the rear wing. The back towards Caroline Place is an estimate.
-const crimson = coat('painted:#a9444a'),
-  rust = coat('render:#b4543e'),
-  orange = coat('render:#b4491f'),
+const crimson = coat('painted:#b96064'),
+  rust = coat('render:#c37a66'),
+  orange = coat('render:#c66f4b'),
   mauve = '#8f807b',
   board1 = '#e4e0d9',
   white = '#e9e8e3',
@@ -82,8 +82,8 @@ function street(k: Kit, s: Site) {
       for (const d of [-1, 1]) k.box(o.x + d * 0.54, 5.16, 0.006, 0.09, 1.72, 0.024, white)
     }
     cogs(k, [0, W], eaves - 0.17, black)
-    pipe(k, 5.8, 4.15, eaves - 0.1, 0.06, '#93393e')
-    k.rod(5.8, 4.17, 0.06, 6.5, 3.98, 0.1, 0.045, '#93393e', 6)
+    pipe(k, 5.8, 4.15, eaves - 0.1, 0.06, '#a5565a')
+    k.rod(5.8, 4.17, 0.06, 6.5, 3.98, 0.1, 0.045, '#a5565a', 6)
     k.box(8.42, 5.98, 0.05, 0.19, 0.3, 0.1, white)
   })
   // Painted brick under the windows, then the windows themselves.
@@ -166,7 +166,7 @@ function street(k: Kit, s: Site) {
 
 function west(k: Kit, s: Site) {
   const [, , , , P, Q] = s.ring
-  const upper = opening(1.3, 0.94, 4.28, 6.02, 0.13, '#8d3a2c'),
+  const upper = opening(1.3, 0.94, 4.28, 6.02, 0.13, '#a05a4b'),
     hatch = opening(4.42, 0.98, 1.72, 2.86, 0.1, pale)
   wall(
     k,
@@ -183,9 +183,8 @@ function west(k: Kit, s: Site) {
       ops: [upper, hatch],
     },
     (w) => {
-      const a = (x: number) => s.foot(P, Q) + 0 * x
       sash(k, upper, { frame: white })
-      sill(k, upper, '#8d3a2c', 0.08, 0.09, 0.1)
+      sill(k, upper, '#a05a4b', 0.08, 0.09, 0.1)
       // Rough edge of the render over the slates, and the step before the low end.
       const line: Vec2[] = [
         [-0.05, eaves + 0.06],
@@ -195,7 +194,7 @@ function west(k: Kit, s: Site) {
       for (let i = 1; i < 3; i++) {
         const [x, y] = line[i - 1],
           [u, v] = line[i]
-        k.box((x + u) / 2, (y + v) / 2 - 0.05, -0.1, Math.hypot(u - x, v - y), 0.12, 0.21, '#a04a37', 0, 0, Math.atan2(v - y, u - x))
+        k.box((x + u) / 2, (y + v) / 2 - 0.05, -0.1, Math.hypot(u - x, v - y), 0.12, 0.21, '#ad6a58', 0, 0, Math.atan2(v - y, u - x))
       }
       k.box(7.5, 6.72, -0.12, 1.15, 0.85, 0.23, rust.tint)
       k.cyl(6.55, 7.25, -0.4, 0.13, 0.15, 0.85, '#6c6a64', 10)
@@ -211,7 +210,7 @@ function west(k: Kit, s: Site) {
         c.fillText('Mediterranean Café Bistro & Restaurant', bw / 2, bh * 0.88, bw * 0.92)
       })
       // Serving hatch in its own small shopfront.
-      const base = a(4.4)
+      const base = s.foot(P, Q)
       for (const x of [3.42, 5.42]) {
         k.box(x, (base + 3.3) / 2, 0.12, 0.72, 3.3 - base, 0.26, pale)
         k.box(x, 0.45, 0.14, 0.8, 0.75, 0.3, pale)
@@ -226,6 +225,7 @@ function west(k: Kit, s: Site) {
       }
       k.box(4.42, 1.66, 0.12, 1.28, 0.07, 0.3, pale)
       k.box(4.42, 3.08, 0.02, 1.3, 0.44, 0.07, pale)
+      for (const d of [-0.57, 0.57]) k.box(4.42 + d, 2.28, 0.02, 0.17, 1.2, 0.07, pale)
       sash(k, hatch, { frame: white })
       // Teal board with the folded awning on it.
       k.box((1.25 + w) / 2, 3.5, 0.24, w - 1.25, 0.32, 0.48, teal)
@@ -302,7 +302,7 @@ function roof(k: Kit, s: Site) {
   eavesBoard(k, B, C, 6.4, { trim: black, gutter: black, out: g, drop: g * t, ends: [g, g] })
   eavesBoard(k, C, [D[0], -10.2], 6.4, { trim: black, gutter: black, out: g, drop: g * t, ends: [g, 0] })
   // Stump of the chimney that stood on the ridge.
-  k.box(W - 0.75, top + 0.12, mid, 0.62, 0.42, 0.5, 'gault:#6f6b62'.replace('gault', 'stock'))
+  k.box(W - 0.75, top + 0.12, mid, 0.62, 0.42, 0.5, 'stock:#8d877b')
 }
 
 const model: BuildingDetail = {
