@@ -76,13 +76,13 @@ export function listedHouse(k: Kit, site: Feature) {
       ],
       small = wide(look.small, levels.small, 0.62)
     const way = hole(X(look.door), radius * 2, 1, spring + radius, 0.22),
-      cellar = (n === 62 ? look.ground : [3.0, 4.4]).map((t) => hole(X(t), 1, 0.17, 0.68, 0.08))
+      cellar = (n === 62 ? look.ground : [3.0, 4.4]).map((t) => hole(X(t), 1.12, 0.1, 0.68, 0.08))
     const band = 0.82
     // White paint on the area walls stops at the steps.
     const [a, b] = [X(pairSteps.half), X(w)].sort((p, q) => p - q)
     wall(k, a, b, f.base, band, whitewash, cellar, true)
     wall(k, a > 0 ? 0 : b, a > 0 ? a : w, f.base, band, brick, [], true)
-    for (const o of cellar) light(k, o, 4)
+    for (const o of cellar) light(k, o, 3, 'glass:#93a0ab')
     wall(k, 0, w, band, roof.eave, brick, [way, small, ...top, ...arched], false, white)
     for (const o of [...top, ...arched]) houseSash(k, o, { trim: white, sill: sills, glass: 'glass:#37424c' })
     houseSash(k, small, { columns: 2, rows: 1, trim: white, sill: sills, glass: 'glass:#4a555e' })

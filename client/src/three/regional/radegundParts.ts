@@ -122,11 +122,11 @@ export function window(k: Kit, o: Hole, lights: Lights = {}, arch = true) {
   if (arch) flatArch(k, o, 0.3, 0.12, rubbed)
 }
 /** Low window of the basement. */
-export function light(k: Kit, o: Hole, columns = 4) {
+export function light(k: Kit, o: Hole, columns = 4, glass = 'glass:#2d3439') {
   const { x, w, sill, head, depth } = o,
     y = (sill + head) / 2,
     h = head - sill
-  panel(k, x, y, 0.004 - depth, w, h, 'glass:#2d3439', 1, 0.7)
+  panel(k, x, y, 0.004 - depth, w, h, glass, 1, 0.7)
   for (const s of both) {
     k.box(x + s * (w / 2 - 0.035), y, 0.04 - depth, 0.07, h, 0.08, white)
     k.box(x, y + s * (h / 2 - 0.03), 0.04 - depth, w - 0.1, 0.06, 0.08, white)

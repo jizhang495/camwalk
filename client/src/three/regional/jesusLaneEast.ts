@@ -160,10 +160,10 @@ export function eastHouse(k: Kit, site: Feature) {
 }
 
 /** Smooth asphalt before the row and flags before the older pair, with a stone kerb along the service road. */
-export const footpath = 'asphalt:#c6c1b7'
+export const footpath = 'asphalt:#99948d'
 export function pavement(k: Kit, place: number, near: number) {
   for (const piece of paving(place, near)) lay(k, piece, place < 8 ? footpath : flags)
-  if (place < 7) for (const piece of paving(place, near, 0.14)) lay(k, piece, 'portland:#a3a19a', -0.03)
+  if (place < 7) for (const piece of paving(place, near, true)) lay(k, piece, 'portland:#d2cfc6', -0.028)
 }
 
 /** Low red door of the basement beside the steps. */
