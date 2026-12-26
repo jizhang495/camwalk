@@ -127,10 +127,10 @@ export const lamps: [s: number, r: number][] = [
   [106.9, 3.22],
   [124.95, -4.36],
   [73.6, 3.2],
-  [25.8, 3.55],
+  [29.4, 3.55],
   [38.7, -4.55],
   [92.9, -4.8],
-  [141.2, 4.05],
+  [136.3, 4.05],
 ]
 /** Fluted iron pipe on the kerb before School Court, cut down to 1.2 m. */
 export const pipe = on(109, 3.23).at

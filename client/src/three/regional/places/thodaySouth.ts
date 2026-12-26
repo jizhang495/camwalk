@@ -38,6 +38,8 @@ import {
 //   https://www.geograph.org.uk/photo/6499520 (5 June 2020)
 // - lamp against the front of 20 and the cabinet beside it, marks before 8 to 12:
 //   https://capturingcambridge.org/romsey/thoday-street/ (September 2021)
+// - name plate on 39:
+//   https://www.geograph.org.uk/photo/4956311 (19 February 2016)
 // - no-entry sign at the Mill Road corner:
 //   https://www.geograph.org.uk/photo/5644223 (5 January 2018)
 // Estimated: the other lamps, the ends of bays and yellow lines, which bays are taken, the
@@ -181,6 +183,23 @@ function noEntry(k: Kit) {
   )
 }
 
+/** Street name on the front of 39 beside the corner, between the red courses. */
+function name(k: Kit) {
+  const [a, b]: Vec2[] = [
+      [1992.2, 610.9],
+      [2015.1, 553.3],
+    ],
+    d = length(a, b),
+    at = 1 - 0.73 / d,
+    [x, z] = [a[0] + (b[0] - a[0]) * at, a[1] + (b[1] - a[1]) * at]
+  rigid(k, k.ground(x, z), () =>
+    k.at(x, 0, z, yawOf(a, b), () => {
+      k.box(0, 3, 0.02, 1.3, 0.16, 0.024, '#e9e7df')
+      k.sign(0, 3, 0.034, 1.26, 0.14, 'THODAY STREET', '#efeee8', '#1f2021', 0, { border: false })
+    })
+  )
+}
+
 /** Kerbed bed with low shrubs round its tree. */
 function planter(k: Kit) {
   const {
@@ -264,6 +283,7 @@ const place: Place = {
     stench(k)
     box(k)
     noEntry(k)
+    name(k)
     yield
     terrain(k, () =>
       gates.forEach(([, from, to, high], i) =>

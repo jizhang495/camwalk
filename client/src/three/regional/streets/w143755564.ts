@@ -154,11 +154,18 @@ export default {
               10: { wall: clean, paint: green },
               11: { ...coat('#ddd7c7', 'render'), paint: black },
               12: { ...unpainted, paint: pale, loft: ['box'] },
-              // 39, with a single wide sash and a window in the wall to St Philip's Road.
+              // 39 on the corner: a wide sash between two narrow ones, one above it, and a
+              // window beside the corner in the wall to St Philip's Road.
               13: {
                 paint: teal,
+                reveals: '#efede6',
                 lower: [[0.64, 1.45, 3]],
-                walls: { right: { lower: [[0.78, 0.9, 1]], upper: [] } },
+                wideMiddle: true,
+                upperWindows: [
+                  [0.2, 0.66, 1],
+                  [0.64, 0.95, 1],
+                ],
+                walls: { right: { lower: [[0.2, 0.85, 1]], upper: [] } },
                 outrigger: { two: 3.4, one: 1 },
                 yard: { deep: 17, gate: 'left', kind: 'fence' },
               },
