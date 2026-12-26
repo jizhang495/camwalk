@@ -1,5 +1,8 @@
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
+import { churchillFloors } from './churchillCourtPlan'
+import { hotelGround } from './eddingtonHotelPlan'
+import { fennersFloors } from './fennersPassage'
 import { openBlocks } from './homeBlockPlan'
 import { area, openHomes, toLocal, toWorld, type Frame, type OpenFloor, type Plane } from './homePlan'
 
@@ -232,6 +235,11 @@ export const openGround = {
     yield* flats
   },
 }
+
+// These passages run under non-residential buildings. Their plans share the
+// ground-floor outlines with the painters, including the piers between bays.
+for (const floors of [churchillFloors, hotelGround, fennersFloors])
+  for (const [site, floor] of floors) flats.set(site, floor)
 
 /** Two slopes over a bar, rising from its long walls. */
 export function barPlanes({ bar }: Flats, { near, ridge, far, at }: Profile): [Plane, Plane] {
