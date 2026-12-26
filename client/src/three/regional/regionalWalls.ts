@@ -83,6 +83,7 @@ import { newSquareSolids } from './newSquarePlan'
 import { dollsCloseSolids } from './dollsClosePlan'
 import { eastHouseSolids } from './jesusEastHousePlan'
 import { lodgeSolids } from './mastersLodgePlan'
+import { paradiseSolids } from './paradisePlan'
 import { deckSolids } from './manorDeckPlan'
 import { manorSolids } from './manorPlan'
 import { yorkMarksSolids } from './yorkMarksPlan'
@@ -169,6 +170,7 @@ export const regionalWalls = [
   ...yorkMarksSolids,
   ...Object.values(districtWalls).flat(),
   ...annsCourtSolids,
+  ...paradiseSolids,
   ...manorSolids,
   ...deckSolids,
   ...annsLibrarySolids,
