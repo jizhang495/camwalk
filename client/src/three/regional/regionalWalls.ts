@@ -1,6 +1,7 @@
 import { franklinSolids } from './franklinPlan'
 import { janesSolids } from './janesCourtPlan'
 import { laneSolids } from './quaysideLanePlan'
+import { quaysideSettingSolids } from './quaysideSettingPlan'
 import { lichfieldHouseSolids } from './lichfieldHousesPlan'
 import { catharineSolids } from './catharinePlan'
 import { courtSolids as epworthSolids } from './epworthCourtPlan'
@@ -237,6 +238,7 @@ export const regionalWalls = [
   ...sturtonYardSolids,
   ...jesusCourtSolids,
   ...clementSolids,
+  ...quaysideSettingSolids,
   ...portugalSolids,
   ...portugalPlaceSolids,
   ...lodgeSolids,

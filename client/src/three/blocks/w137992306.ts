@@ -125,6 +125,11 @@ const model: BuildingDetail = {
         k.box(run - 3.8, 4.6, 0.02, 1, 1.3, 0.07, frame)
         k.box(run - 3.8, 4.6, 0.045, 0.84, 1.14, 0.03, 'glass:#3d4a5a')
       })
+      // The two short walls between the gables and the front to the yard, above the low roof.
+      along(k, [1, -8.2], [0, -8.2], (run) => plate(k, rect(0, low - 0.1, run, valley), [], render))
+      along(k, [q[11][0] + 0.02, -q[11][1]], [1, -15.7], (run) =>
+        plate(k, rect(0, low - 0.1, run, eaves), [], render)
+      )
       along(k, [joint, 0], [joint, 1.72], (run) => plate(k, rect(0, base, run, 5.6), [], render))
       // Cheek between the two slopes where the front steps out.
       along(k, [joint, -3.4], [joint, 1.95], (run) =>
@@ -175,7 +180,8 @@ const model: BuildingDetail = {
           [0, 5.2],
         ],
         [],
-        render
+        render,
+        -0.03
       )
     )
     along(k, p[8], p[9], (w) =>
@@ -189,7 +195,8 @@ const model: BuildingDetail = {
           [0, valley + 0.4],
         ],
         [],
-        render
+        render,
+        -0.03
       )
     )
     // The yard behind the arch of the Pickerel.

@@ -83,7 +83,7 @@ function paned(k: Kit, l: number, r: number, low: number, high: number, bays: nu
   k.box((l + r) / 2, (low + high) / 2, -0.22, r - l, high - low, 0.02, 'shopWindow:#6f6a60')
   for (let i = 0; i < bays; i++)
     leaf(k, l + (i + 0.5) * each, (low + high) / 2, -0.12, each - 0.02, high - low, 3, 4, frame, 0.055)
-  k.box((l + r) / 2, low - 0.04, 0.01, r - l + 0.1, 0.08, 0.18, frame)
+  k.box((l + r) / 2, low - 0.03, 0.01, r - l + 0.1, 0.08, 0.18, frame)
 }
 
 export default {

@@ -257,7 +257,7 @@ const model: BuildingDetail = {
         out = -1.4
       pitch(
         k,
-        [at(w, 10.3, out - 0.2), at(end, 10.3, out - 0.2), at(end, 13.7, ridge), at(w, 13.7, ridge)],
+        [at(w, 9.2, out - 0.2), at(end, 9.2, out - 0.2), at(end, 13.7, ridge), at(w, 13.7, ridge)],
         'slate:#a08672'
       )
       pitch(
@@ -294,11 +294,11 @@ const model: BuildingDetail = {
       k.cyl(c, 16.8, -c, 0.02, 0.05, 0.36, leadDark, 6)
     })
 
-    // The pale flank and front corner of No. 30, which the map counts here.
-    along(k, p[0], p[1], (w) => plate(k, rect(0, base, w, 10.4), [], grey))
+    // The pale flank and front corner of No. 30, which the map counts here. Its parapet runs on from there.
+    along(k, p[0], p[1], (w) => plate(k, rect(0, base, w, 9.3), [], grey))
     along(k, p[1], p[2], (w) => {
-      plate(k, rect(0, base, w, 10.4), [], grey)
-      k.box(w / 2, 10.36, 0.09, w, 0.2, 0.2, '#e4e6e0')
+      plate(k, rect(0, base, w, 9.3), [], grey)
+      k.box(w / 2, 9.26, 0.09, w, 0.2, 0.2, '#e4e6e0')
       k.box(w / 2, 6.6, 0.03, w, 0.1, 0.08, '#e4e6e0')
     })
     along(k, p[2], p[3], (w) =>
@@ -309,17 +309,18 @@ const model: BuildingDetail = {
           [w, base],
           [w, 10.9],
           [5.8, 13.7],
-          [0, 10.4],
+          [0, 9.3],
         ],
         [],
-        brick
+        brick,
+        -0.03
       )
     )
 
     // Yard side: plain brick under a flat roof. Openings are estimates.
     const flat = 11.2
     const plain = (x: number, sill: number) => {
-      k.box(x, sill + 0.65, 0.01, 1.12, 1.42, 0.06, white)
+      k.box(x, sill + 0.65, 0, 1.12, 1.42, 0.05, white)
       for (const s of sides) leaf(k, x + s * 0.25, sill + 0.65, 0.03, 0.48, 1.3, 1, 3)
       k.box(x, sill - 0.08, 0.05, 1.2, 0.08, 0.14, 'stone:#bdb5a5')
     }

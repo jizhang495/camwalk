@@ -11,7 +11,7 @@ import {
   tileOld,
   type Light,
 } from '../regional/bridgeLaneParts'
-import { joints, office, officeId } from '../regional/bridgeLanePlan'
+import { joints, office, officeId, officeSide } from '../regional/bridgeLanePlan'
 import { plate, type Point } from '../regional/magdaleneRiver'
 import { along } from '../regional/wallFrame'
 import type { BuildingDetail } from './types'
@@ -138,11 +138,7 @@ const model: BuildingDetail = {
         k.box(t(3.55), 11.14, -0.15, 2.95, 0.08, 0.34, concrete, 0, 0, (left ? 1 : -1) * Math.atan2(2, 2.1))
       })
     const line = (d: number) => 0.057 * d
-    const E = [F.local(east[0]), F.local(east[1]), F.local(p[1]), F.local(p[2])]
-    const right = (d: number) => {
-      const [a, b] = d < E[1][1] ? [E[0], E[1]] : [E[2], E[3]]
-      return a[0] + ((b[0] - a[0]) * (d - a[1])) / (b[1] - a[1])
-    }
+    const right = officeSide
     const inner = (d: number) => (d < 10.7 ? 0.6 + 0.02 * d : line(d))
     gable(east[0], F.map([right(4.3), 4.3]), false)
     gable(F.map([inner(4.3), 4.3]), middle[0], true)

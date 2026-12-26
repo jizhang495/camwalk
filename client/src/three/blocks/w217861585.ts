@@ -220,7 +220,7 @@ const model: BuildingDetail = {
     // Brick back wall with the chimney, and a plastered field near the lane.
     along(k, p[1], p[2], (w) => {
       plate(k, rect(0, base, w, eaves), [], brick)
-      plate(k, rect(w - 3.6, 2.5, w, eaves), [], ochre, 0.02)
+      plate(k, rect(w - 3.6, 2.5, w, eaves), [], ochre, 0.012)
       pane(k, w - 1.9, 3.6, 0.95, 1.15, 1, 3, 4)
       plate(k, rect(w - 3.4, base, w, 0.75), [], '#dcd6c6', 0.015)
       for (const x of [1.6, 4.1]) pane(k, x, 3.7, 0.95, 1.2, 1, 3, 4)

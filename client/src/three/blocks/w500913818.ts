@@ -507,7 +507,7 @@ const model: BuildingDetail = {
       const m = (d: number) => mitre * d
       pitch(k, [at(m(0.3), 11.23, 0.3), at(b, 11.23, 0.3), at(b, top, 6.8), at(m(6.8), top, 6.8)], tile)
       pitch(k, [at(m(9.2), top, 9.2), at(b, top, 9.2), at(b, 13.3, 12.97), at(8.09, 12.8, 13.45)], tileTop)
-      k.box((m(8) + b) / 2, (top + curb) / 2, -8, b - m(8), curb - top + 0.02, 2.4, lead)
+      k.box((m(8) + b - 0.02) / 2, (top + curb) / 2, -8, b - 0.02 - m(8), curb - top + 0.02, 2.4, lead)
       k.box((m(8) + b) / 2, curb + 0.03, -8, b - m(8) + 0.1, 0.06, 2.6, leadDark)
       // A step in the walls, and a blank end above the lower slates.
       along(k, [b, 0], [b, -13], () =>
@@ -683,10 +683,10 @@ const model: BuildingDetail = {
         tile
       )
       pitch(k, [at(e, top, 9.2), at(m(9.2), top, 9.2), at(20.16, 12.8, 13.83), at(e, 12.68, 13.8)], tileTop)
-      k.box((m(8) + e) / 2, (top + curb) / 2, -8, m(8) - e, curb - top + 0.02, 2.4, lead)
+      k.box((m(8) + e - 0.02) / 2, (top + curb) / 2, -8, m(8) - e + 0.02, curb - top + 0.02, 2.4, lead)
       k.box((m(8) + e) / 2, curb + 0.03, -8, m(8) - e + 0.1, 0.06, 2.6, leadDark)
       // Plant and stair behind the ridge, clad in lead.
-      k.box(1.1, 15.05, -10.35, 13, 4.7, 6.7, lead)
+      k.box(1.08, 15.05, -10.35, 13, 4.7, 6.7, lead)
       k.box(1.1, 17.44, -10.35, 13.2, 0.08, 6.9, leadDark)
       k.box(1.4, 18.4, -11.05, 3.4, 2, 5.1, lead)
       k.box(1.4, 19.44, -11.05, 3.6, 0.08, 5.3, leadDark)

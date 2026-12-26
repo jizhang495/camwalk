@@ -119,8 +119,8 @@ const model: BuildingDetail = {
       for (const x of [0.42, 4.02, 5.28, 9.78]) k.box(x, 1.32, 0.05, 0.18, 2.5, 0.1, red)
       pipe(k, 0.14, 0.09, base, string)
     })
-    along(k, p[2], p[3], (w) => plate(k, rect(0, base, w, high), [], pink))
-    along(k, p[3], p[0], (w) => plate(k, rect(0, base, w, high), [], pink))
+    along(k, p[2], p[3], (w) => plate(k, rect(0, base, w, high), [], pink, -0.03))
+    along(k, p[3], p[0], (w) => plate(k, rect(0, base, w, high), [], pink, -0.03))
     const roof = p.map(([x, z]): Point => [x, 6.75, z])
     pitch(k, roof, 'metal:#8b9196')
     // Inner faces of the parapet.

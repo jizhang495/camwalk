@@ -203,7 +203,8 @@ const model: BuildingDetail = {
           [0, back],
         ],
         [],
-        wall
+        wall,
+        -0.03
       )
     })
     along(k, p[2], p[3], (w) =>
@@ -217,7 +218,8 @@ const model: BuildingDetail = {
           [0, eaves],
         ],
         [],
-        wall
+        wall,
+        -0.03
       )
     )
     along(k, p[3], p[0], (w) => {
@@ -226,7 +228,7 @@ const model: BuildingDetail = {
       plate(k, rect(0, base, a, 3.15), [], wall)
       plate(k, rect(b, base, w, 3.15), [], wall)
       plate(k, rect(0, 3.15, w, back), [], wall)
-      k.box((a + b) / 2, 3.24, 0.03, b - a + 0.3, 0.24, 0.12, ink)
+      k.box((a + b) / 2, 3.22, 0.03, b - a + 0.3, 0.24, 0.12, ink)
       for (const x of [1.9, 5.8, 9.4]) light(k, x, 5.4, 0.82, 1.3)
     })
     return true

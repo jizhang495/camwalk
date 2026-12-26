@@ -179,8 +179,8 @@ const model: BuildingDetail = {
         along(k, x === l ? [x, -from] : [x, -to], x === l ? [x, -to] : [x, -from], (run) =>
           plate(k, rect(0, base, run, clear), [], 'brick:#d8b8ab')
         )
-      k.tri(at(l, clear, 0), at(l, clear, d1), at(r, clear, d1), 'plaster:#d8d3c6')
-      k.tri(at(l, clear, 0), at(r, clear, d1), at(r, clear, 0), 'plaster:#d8d3c6')
+      k.tri(at(l, clear - 0.01, 0), at(l, clear - 0.01, d1), at(r, clear - 0.01, d1), 'plaster:#d8d3c6')
+      k.tri(at(l, clear - 0.01, 0), at(r, clear - 0.01, d1), at(r, clear - 0.01, 0), 'plaster:#d8d3c6')
       for (const d of [2, 5, 8, 11]) {
         k.box(mid, clear - 0.05, -d, r - l, 0.1, 0.12, 'enamel:#7c8488')
         k.cyl(mid, clear - 0.02, -d + 1.2, 0.12, 0.12, 0.04, '!#ffeccb', 10)

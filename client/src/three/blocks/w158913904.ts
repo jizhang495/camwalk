@@ -115,7 +115,7 @@ function front(
   }
   brickCornice(k, 0, w, eave - 0.6)
   gutter(k, 0, w, eave + 0.02, slope.z + 0.08)
-  k.box(w / 2, eave - 0.06, 0.1, w, 0.02, 0.22, dark)
+  k.box(w / 2, eave - 0.06, 0.11, w, 0.02, 0.22, dark)
   for (const x of pipes) lanternPipe(k, x, 0, 8.72)
   for (const [x, size] of dormers) copperDormer(k, x, size, 10.28, 11.72, slope)
 }

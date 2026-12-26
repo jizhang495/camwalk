@@ -51,6 +51,16 @@ export const joints = () => {
   }
 }
 
+/** East side of the long range of 27–28, in the frame of its front: metres along it at depth D. */
+export const officeSide = (d: number) => {
+  const p = ring(officeId),
+    F = office(),
+    { east } = joints(),
+    [e0, e1, f0, f1] = [east[0], east[1], p[1], p[2]].map(F.local),
+    [a, b] = d < e1[1] ? [e0, e1] : [f0, f1]
+  return a[0] + ((b[0] - a[0]) * (d - a[1])) / (b[1] - a[1])
+}
+
 /** Covered way to the garden at the right end of 25–26, in metres along the front. */
 export const way = { l: 10.8, r: 12.05, clear: 2.75, deep: 3.68 }
 export const bridgeLaneOpen = new Map<Feature, { solid: Vec2[][]; ceilings: Vec2[][]; walks: Vec2[][] }>()
