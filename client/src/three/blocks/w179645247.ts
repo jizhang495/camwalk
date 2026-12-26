@@ -9,7 +9,7 @@ import type { BuildingDetail } from './types'
 // Pinkish buff brick, white sashes and plain white doors. The gable carries a
 // broad stack, and the ground floor is cut back under the corner of the upper one.
 // Estate agent's photograph without a date, Rightmove listing 94449483:
-// https://www.rightmove.co.uk/house-prices/
+// https://www.rightmove.co.uk/properties/94449483 (withdrawn, its preview still carries the photograph)
 // Trafalgar Street, 15 July 2015: https://www.geograph.org.uk/photo/4577980
 // The same street, 24 September 2019: https://www.geograph.org.uk/photo/6666987
 // Victoria Avenue, 28 July 2022: https://www.geograph.org.uk/photo/7240008

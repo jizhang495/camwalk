@@ -11,7 +11,8 @@ import { notice, yard } from './plans/pretoriaGardens'
 // and the yellow lines and dashes at the river end of Pretoria Road in
 //   https://www.geograph.org.uk/photo/4839849 (25 February 2016)
 // The oriel of 41, the nameplate and the notice to cyclists are in the sale
-// photograph of 41, sold on 11 May 2018: https://www.rightmove.co.uk/house-prices/
+// photograph of 41, sold on 11 May 2018:
+//   https://www.rightmove.co.uk/house-prices/details/a0eeb61a-b578-49ef-b337-2958bf7c263b
 const cream = '#ebe8e2',
   board = 'painted:#cdc6b8',
   slate = 'slate:#5f646b'
