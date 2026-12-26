@@ -1,6 +1,13 @@
 {
+  "frontages": [
+    {
+      "name": "Building beside 170–180 Lichfield Road",
+      "source": "https://environment.data.gov.uk/survey",
+      "windows": "No photograph found."
+    }
+  ],
   "issues": [
-    "No address, use or photograph is known. The council’s site plan of September 2023 leaves this building outside the estate, so it probably belongs to a garden of Neville Road.",
-    "Walls of about 4.1 m, a ridge at 6.6 m from east to west and gables at both ends are read from the survey of 11 December 2019. Brick, tiles, the door and all windows are estimates."
+    "No address, use or date is known. The council’s site plan of September 2023 ends before it.",
+    "Walls of about 4.1 m, a ridge at 6.6 m from east to west and gables at both ends are read from the Environment Agency 1 m survey of 11 December 2019. Brick, tiles, the door and all windows are estimates."
   ]
 }

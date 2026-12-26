@@ -22,8 +22,8 @@ const corner = 'w173043293',
 type Tree = { block: string; at: Vec2; h: number; r: number; clear: number; girth: number }
 export const westTrees: Tree[] = [
   // Two large trees in the strip at the footway, cut back to knuckles in January 2021 and grown out since.
-  { block: corner, at: [2230.4, 1582.4], h: 11.5, r: 3.7, clear: 3, girth: 0.3 },
-  { block: corner, at: [2234.7, 1583.9], h: 10.6, r: 3.1, clear: 3.2, girth: 0.25 },
+  { block: corner, at: [2230.4, 1582.4], h: 11.5, r: 3.7, clear: 3, girth: 0.25 },
+  { block: corner, at: [2234.7, 1583.9], h: 10.6, r: 3.1, clear: 3.2, girth: 0.21 },
   // Small spreading tree on the lawn
   { block: corner, at: [2232.1, 1573.6], h: 5.8, r: 2.7, clear: 1.6, girth: 0.12 },
 ]

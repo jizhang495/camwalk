@@ -53,7 +53,7 @@ const blocks: Record<string, [joined: string, more?: FlatOptions]> = {
   w173043293: ['outer', { numbersRight: true, pipe: 'right', board: true, tall: 0.6 }],
   w173043298: ['right outer', { short: true, end: lopsided }],
   w173044329: ['left outer', { numbersRight: true, pipe: 'left', board: true, bar: lopsided }],
-  w173044325: ['right outer', { short: true }],
+  w173044325: ['right', { short: true }],
   w173047004: ['right outer'],
   w173047006: ['right'],
   w173047003: ['right outer'],
@@ -270,13 +270,16 @@ test('The ground at the west end is open along its paths and solid where somethi
     }
   for (const { at } of [...westTrees, ...westShrubs]) assert.ok(!streetClear(...at, 0.1), String(at))
   for (const { centre } of westCars) assert.ok(!streetClear(...centre, 0.1), String(centre))
-  // Just outside and just inside each wall of the garages.
+  // Three quarters of a metre outside each wall of the garages, and just inside.
   const { ring } = westGarages
-  const middle = [0, 1].map((i) => ring.reduce((s, p) => s + p[i] / 4, 0)) as Vec2
   for (const [i, a] of ring.entries()) {
-    const b = ring[(i + 1) % 4]
-    const at = (t: number): Vec2 => [0, 1].map((n) => middle[n] + t * ((a[n] + b[n]) / 2 - middle[n])) as Vec2
-    assert.ok(!streetClear(...at(0.97), 0.05), 'garage wall ' + i)
-    assert.ok(streetClear(...at(1.4), 0.33), 'beside garage wall ' + i)
+    const b = ring[(i + 1) % 4],
+      d = Math.hypot(b[0] - a[0], b[1] - a[1])
+    const at = (out: number): Vec2 => [
+      (a[0] + b[0]) / 2 + (out * (b[1] - a[1])) / d,
+      (a[1] + b[1]) / 2 - (out * (b[0] - a[0])) / d,
+    ]
+    assert.ok(!streetClear(...at(-0.1), 0.05), 'garage wall ' + i)
+    assert.ok(streetClear(...at(0.75), 0.33), 'beside garage wall ' + i)
   }
 })

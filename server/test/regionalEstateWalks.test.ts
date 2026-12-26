@@ -10,6 +10,7 @@ import { foundationLevel } from '../../client/src/three/foundations'
 import { halfHeight, pedestrian, radius } from '../../client/src/three/motor'
 import { estate, headroom, openGround } from '../../client/src/three/regional/estatePlan'
 import { homePlans } from '../../client/src/three/regional/homePlan'
+import { openRings } from '../../client/src/three/regional/openings'
 import { nevilleTrees } from '../../client/src/three/regional/nevilleGrounds'
 import { nearest, streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
@@ -176,6 +177,8 @@ test('Every other building near the estate is as solid as its outline', () => {
     if (b.id in estate || !blocks.some(({ site }) => distance(b.points[0], site.points[0]) < 90)) continue
     // The front of a home which stands back is open ground. See regionalHomeWalks.
     if (homePlans.get(b.id)?.some((home) => home.options.setBack)) continue
+    // Some models have a smaller ground floor than the map, with tests of their own.
+    if (openRings.has(b.id)) continue
     count++
     for (const [i, p] of b.points.entries()) {
       const q = b.points[(i + 1) % b.points.length]

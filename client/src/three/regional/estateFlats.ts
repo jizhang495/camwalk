@@ -407,7 +407,8 @@ function stairHall(k: Kit, plan: Flats, seed: number) {
     slope = Math.atan2(storey, run)
   k.box(
     fromFlight(plan, wide / 2 + 0.03),
-    storey / 2 - 0.16,
+    // Low enough to hide the steps from below, where the photograph has one smooth face.
+    storey / 2 - 0.25,
     -(foot + top) / 2,
     wide - 0.06,
     0.16,
@@ -581,6 +582,9 @@ export function paintFlats(k: Kit, site: Feature, options: FlatOptions = {}) {
     paintSide(k, plan, { from: right[2], to: right[3], planes, holes: near }, (w) => {
       doorways(near)
       downpipe(k, w - 0.12, profile.far, black)
+      // Two white vents stand on the slope over the short windows.
+      if (options.short)
+        for (const x of [4.5, 5.85]) k.cyl(x, profile.far + 0.42, -0.5, 0.055, 0.055, 0.66, white, 8)
     })
     const lawn = level([bar[3][0] + kitchenRamp.door, bar[3][1] + 0.3])
     const away = options.gardenDoors

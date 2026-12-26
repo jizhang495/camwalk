@@ -17,7 +17,7 @@ import { parkedCar } from './parking'
 import { along, garageDoor, pave, shrub } from './placeParts'
 
 const leaf = ['#6f8a55', '#5f7a49', '#7f9863', '#8ba073'],
-  bark = '#7a7264',
+  bark = '#665f53',
   tarmac = 'asphalt:#8d8a85',
   // The brick of the flats
   buff = 'gault:#b3a187'
@@ -96,7 +96,7 @@ export function paintWest(k: Kit, site: Feature, options: FlatOptions) {
         girth,
         tints: leaf,
         bark,
-        stems: tall ? 3 : 2,
+        stems: 2,
         limbs: tall ? 18 : 11,
         sprays: tall ? 60 : 40,
         size: 0.3 + h * 0.045,

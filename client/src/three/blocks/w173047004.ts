@@ -10,7 +10,7 @@ const model: BuildingDetail = {
   id: 'w173047004',
   name: '110–120 Lichfield Road',
   partOf: 'w173044319',
-  view: [2281.4, 1728.6, 2287.2, 1722, 3],
+  view: [2274.4, 1732.4, 2281.2, 1723.6, 3],
   eaves: 5.4,
   roofRise: 1.5,
   mass: (k, site) => paintWest(k, site, { numbers: [110, 120] }),
