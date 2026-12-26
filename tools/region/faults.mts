@@ -1116,6 +1116,12 @@ class Scene {
         given?.set(t, missed + 1)
         return
       }
+      // The lawn hides the foot of a wall which reaches down into a slope.
+      const [ox, oy, oz] = k.origin
+      for (let r = distance; r > 0; r--) {
+        const [x, y, z] = at(r)
+        if (y + oy < terrainHeight(x + ox, z + oz) - 0.05) return
+      }
       return { t, distance, at }
     }
     const rays = views.reduce((s, v) => s + ((v.right - v.left) * Math.max(0, v.up + 0.1)) / v.step ** 2, 0)
