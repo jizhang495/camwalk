@@ -69,7 +69,7 @@ import {
 export type Pad = {
   x: number
   z: number
-  jump: boolean
+  onTouchJump?: (pointerId: number) => void
   blink?: 'aim' | 'facing'
   onBlink: (readyAt: number) => void
   onRizzStart: () => void
@@ -144,7 +144,10 @@ export function Pilot(props: PilotProps) {
   const keys = useRef(new Set<string>())
   const [gamepad] = useState(gamepadControls)
   const gamepadUnavailable = useRef(false)
-  const controllerJump = useRef(false)
+  // A tap can start and end between physics steps. Consume its press once,
+  // independently of whether the control is still held on the next step.
+  const pendingJump = useRef<'keyboard' | 'touch' | 'controller'>()
+  const jumpPointer = useRef<number>()
   const previous = useRef<Pose>()
   const nextTip = useRef(0)
   const cursor = useRef<Vector2>()
@@ -186,6 +189,8 @@ export function Pilot(props: PilotProps) {
   const body = useRef<RapierRigidBody>(null)
   const collider = useRef<RapierCollider>(null)
   const { world, rapier } = useRapier()
+  // The invisible extensions above railings only constrain movement.
+  const visibleScenery = rapier.QueryFilterFlags.ONLY_FIXED | rapier.QueryFilterFlags.EXCLUDE_SENSORS
   const shoreCheck = useRef<{
     boat: NonNullable<Pose['punt']>
     control: boolean
@@ -235,18 +240,13 @@ export function Pilot(props: PilotProps) {
     if (!pipGaze) return
     pipGaze.current = () => {
       const ray = new Ray(camera.position, camera.getWorldDirection(new Vector3()))
-      const stop = world.castRay(
-        new rapier.Ray(ray.origin, ray.direction),
-        pipGazeRange,
-        true,
-        rapier.QueryFilterFlags.ONLY_FIXED
-      )
+      const stop = world.castRay(new rapier.Ray(ray.origin, ray.direction), pipGazeRange, true, visibleScenery)
       return readPipGaze(pose.current, ray, camera.zoom, interactions, stop?.timeOfImpact)
     }
     return () => {
       pipGaze.current = undefined
     }
-  }, [camera, interactions, pipGaze, pose, rapier, world])
+  }, [camera, interactions, pipGaze, pose, rapier, visibleScenery, world])
   const deck = useRef<PuntMode>()
   const trigger = useRef(false)
   const mouse = useRef<PointerLockControls>()
@@ -273,6 +273,13 @@ export function Pilot(props: PilotProps) {
     input.onPauseChange = (paused) => {
       controls.enabled = !paused
       if (paused) clearSceneInput()
+    }
+    input.onTouchJump = (pointerId) => {
+      if (input.paused || jumpPointer.current !== undefined) return
+      jumpPointer.current = pointerId
+      pendingJump.current = 'touch'
+      clearQueuedCasts()
+      cancel.current = current.current.travel?.id
     }
     controls.minPolarAngle = 0.16
     controls.maxPolarAngle = Math.PI - 0.16
@@ -381,6 +388,7 @@ export function Pilot(props: PilotProps) {
     }
     function releaseTouch(e: PointerEvent) {
       gesture.end(e.pointerId)
+      if (jumpPointer.current === e.pointerId) jumpPointer.current = undefined
     }
     function reset() {
       keys.current.clear()
@@ -391,8 +399,8 @@ export function Pilot(props: PilotProps) {
       clearQueuedCasts()
       trigger.current = false
       pad.current.x = pad.current.z = 0
-      pad.current.jump = pad.current.use = false
-      controllerJump.current = false
+      pad.current.use = false
+      jumpPointer.current = pendingJump.current = undefined
       gesture.reset()
     }
     function clearSceneInput() {
@@ -459,7 +467,7 @@ export function Pilot(props: PilotProps) {
         cancel.current = current.current.travel?.id
       }
       if (e.code === 'KeyE') trigger.current = true
-      if (e.code === 'Space') pad.current.jump = true
+      if (e.code === 'Space') pendingJump.current = 'keyboard'
     }
     function release(e: KeyboardEvent) {
       keys.current.delete(e.code)
@@ -488,7 +496,7 @@ export function Pilot(props: PilotProps) {
     canvas.addEventListener('contextmenu', contextMenu)
     canvas.addEventListener('pointermove', swipe)
     canvas.addEventListener('pointerleave', clearCursor)
-    canvas.addEventListener('lostpointercapture', releaseTouch)
+    window.addEventListener('lostpointercapture', releaseTouch)
     window.addEventListener('pointerup', releaseTouch)
     window.addEventListener('pointercancel', releaseTouch)
     document.addEventListener('pointerlockerror', unavailable)
@@ -499,6 +507,7 @@ export function Pilot(props: PilotProps) {
     current.current.lock('idle')
     return () => {
       delete input.onPauseChange
+      delete input.onTouchJump
       reset()
       socket.off('warp', warp)
       canvas.removeEventListener('wheel', wheel)
@@ -506,7 +515,7 @@ export function Pilot(props: PilotProps) {
       canvas.removeEventListener('contextmenu', contextMenu)
       canvas.removeEventListener('pointermove', swipe)
       canvas.removeEventListener('pointerleave', clearCursor)
-      canvas.removeEventListener('lostpointercapture', releaseTouch)
+      window.removeEventListener('lostpointercapture', releaseTouch)
       window.removeEventListener('pointerup', releaseTouch)
       window.removeEventListener('pointercancel', releaseTouch)
       document.removeEventListener('pointerlockerror', unavailable)
@@ -617,6 +626,7 @@ export function Pilot(props: PilotProps) {
     } catch {
       // A host page can block the Gamepad API for embedded walks.
       gamepad.suspend()
+      if (pendingJump.current === 'controller') pendingJump.current = undefined
       showRizzCharge()
       gamepadUnavailable.current = true
       return
@@ -642,7 +652,8 @@ export function Pilot(props: PilotProps) {
     } = gamepad.read(pads, paused, focused, open, performance.now())
     showRizzCharge(canCharge ? chargingRizz : undefined)
     if (activity || !connected) current.current.onGamepadActivity(activity)
-    if (!connected || !focused || paused || panel) controllerJump.current = false
+    if (pendingJump.current === 'controller' && (!connected || !focused || paused || panel))
+      pendingJump.current = undefined
     if (panel) current.current.onGamepadPanel(panel)
     if (menuInput) onMenuInput?.(menuInput)
     if (mapInput) onMapInput?.(mapInput, dt)
@@ -653,7 +664,7 @@ export function Pilot(props: PilotProps) {
       clearQueuedCasts()
       current.current.onGamepadTakeover()
     }
-    if (jumpPressed) controllerJump.current = true
+    if (jumpPressed) pendingJump.current ??= 'controller'
     if (interactPressed) trigger.current = true
     if (blinkPressed) pad.current.blink = 'facing'
     if (canCharge && castRizz) pendingRizz.current.add(castRizz)
@@ -678,6 +689,9 @@ export function Pilot(props: PilotProps) {
         1.39
       )
     }
+    const jump = !paused && !!pendingJump.current
+    // Seated walkers consume the press to stand up in the interaction frame.
+    if (!p.seated) pendingJump.current = undefined
     const crossing = shoreJump.current
     if (crossing) {
       crossing.elapsed += world.timestep
@@ -687,24 +701,22 @@ export function Pilot(props: PilotProps) {
         shoreJump.current = undefined
         kcc.place(player, p)
       }
-      controllerJump.current = pad.current.jump = false
       return
     }
     const now = performance.now()
     advanceCasts(now)
     if (pendingRizz.current.size) tryRizz(player, p, now)
+    const jumpHeld = !paused && (k.has('Space') || jumpPointer.current !== undefined || controls.jumpHeld)
     // Keep gravity and camera controls live. A new walk command can
     // start at impact, without waiting for the recovery animation.
     if (casting.current.length && !p.punt && !p.seated) {
-      kcc.move(player, capsule, p, 0, 0, false, controls.jumpHeld)
-      controllerJump.current = pad.current.jump = false
+      kcc.move(player, capsule, p, 0, 0, false, jumpHeld)
       return
     }
     const f = paused ? 0 : held('KeyW') - held('KeyS') - pad.current.z - controls.z
     const s = paused ? 0 : held('KeyD') - held('KeyA') + pad.current.x + controls.x
     const sprinting = k.has('ShiftLeft') || k.has('ShiftRight') || controls.sprint
     const speed = walkingSpeed * (sprinting ? 1.6 : 1)
-    const jump = !paused && (pad.current.jump || (controllerJump.current && 'variable'))
     const scale = speed / Math.max(1, Math.hypot(f, s))
     let dx = (s * Math.cos(p.yaw) - f * Math.sin(p.yaw)) * scale
     let dz = (-s * Math.sin(p.yaw) - f * Math.cos(p.yaw)) * scale
@@ -836,7 +848,6 @@ export function Pilot(props: PilotProps) {
         shoreJump.current = { from, to, elapsed: 0 }
         p.punt = undefined
         p.bodyYaw = Math.atan2(from.x - to.x, from.z - to.z)
-        controllerJump.current = pad.current.jump = false
         return
       }
     }
@@ -847,12 +858,10 @@ export function Pilot(props: PilotProps) {
           player.setEnabled(false)
           kcc.reset()
         } else if (state === 'landed') kcc.place(player, p)
-        controllerJump.current = pad.current.jump = false
         return
       }
     }
-    kcc.move(player, capsule, p, dx, dz, jump, !paused && controls.jumpHeld)
-    controllerJump.current = pad.current.jump = false
+    kcc.move(player, capsule, p, dx, dz, jump && 'variable', jumpHeld)
     const lawn = onPembrokeLawn(p.x, p.z)
     if (lawn && !inGrass.current) current.current.notify('Pip · Keep off the grass! The daisies are studying.')
     inGrass.current = lawn
@@ -867,8 +876,7 @@ export function Pilot(props: PilotProps) {
       !paused &&
       (trigger.current ||
         pad.current.use ||
-        pad.current.jump ||
-        controllerJump.current ||
+        pendingJump.current ||
         gamepad.input.x ||
         gamepad.input.z ||
         pad.current.x ||
@@ -881,7 +889,8 @@ export function Pilot(props: PilotProps) {
         beforeSeat.current = undefined
         if (body.current) motor.current?.place(body.current, p)
       }
-      controllerJump.current = trigger.current = pad.current.jump = pad.current.use = false
+      pendingJump.current = undefined
+      trigger.current = pad.current.use = false
     }
     p.yaw = Math.atan2(Math.sin(p.yaw), Math.cos(p.yaw))
     const now = performance.now(),
@@ -982,12 +991,7 @@ export function Pilot(props: PilotProps) {
         // Allow a small margin at its surface for the fixture's own collider.
         if (
           dist > 0.3 &&
-          world.castRay(
-            new rapier.Ray(camera.position, forward),
-            dist - 0.3,
-            true,
-            rapier.QueryFilterFlags.ONLY_FIXED
-          )
+          world.castRay(new rapier.Ray(camera.position, forward), dist - 0.3, true, visibleScenery)
         )
           continue
         if (id === 'seat' && p.seated) continue
