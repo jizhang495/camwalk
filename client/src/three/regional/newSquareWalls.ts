@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { doorOf, garden, house, terraceAt } from './newSquarePlan'
+import { doorOf, garden, house, terraceAt, villa, villaAt } from './newSquarePlan'
 import type { Edge, Yard } from './yardPlan'
 
 // Garden walls round 35 to 49 New Square, along Willow Walk and on Fair Street.
@@ -159,7 +159,16 @@ export const shut: [string, Vec2[], number, number][] = leaves
     0.1,
     1.9,
   ])
-export const yard: Yard = { edges, shrubs, bins }
+// Ways in behind the open gates: to the door of No 49, to the side door of No 48
+// and off Fair Street. Their courses and finishes are estimates.
+const entry = (villa.l + villa.r) / 2,
+  gravel = 'aggregate:#b9ab92'
+const paving: NonNullable<Yard['paving']> = [
+  { ring: [terraceAt(gate - 0.7, 1.55), terraceAt(gate + 0.7, 1.55), villaAt(entry + 0.8, 1.2), villaAt(entry - 0.8, 1.2)], finish: gravel },
+  { ring: [terraceAt(-1.62, 1.6), terraceAt(-0.45, 1.6), terraceAt(-0.45, -6), terraceAt(-1.62, -6)], finish: 'flags:#b9b1a1' },
+  { ring: [fair(0.32), fair(0.43), [798.2, -325.9], [798.4, -322.4]], finish: gravel },
+]
+export const yard: Yard = { paving, edges, shrubs, bins }
 /** Name plates: https://www.geograph.org.uk/photo/5941808 has the first, the list entry photographs the second. */
 export const plates = {
   square: { at: terraceAt(-45.6, front + 0.36), yaw: yawTerrace },

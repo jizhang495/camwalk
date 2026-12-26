@@ -424,4 +424,3 @@ export function newSquareCorner(k: Kit, site: Feature) {
 function ridgeTilesBetween(k: Kit, a: Point, b: Point) {
   k.rod(...a, ...b, 0.09, 'slate:#77767a', 6)
 }
-export { arches, clean, sooty }
