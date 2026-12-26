@@ -228,12 +228,36 @@ class Recorder {
   tri(a: Vec, b: Vec, c: Vec, tint: string) {
     const flat = this.level === true && Math.max(a[1], b[1], c[1]) - Math.min(a[1], b[1], c[1]) < 0.0005
     this.begin(tint, 'tri', flat)
-    const world = [a, b, c].map((p, i) => {
-      const v = this.corners[i].fromArray(p).applyMatrix4(this.base)
-      v.y += this.level === true ? terrainHeight(v.x, v.z) : this.level
-      return v
-    })
-    this.add(world[0], world[1], world[2])
+    const world = [a, b, c].map((p, i) => this.corners[i].fromArray(p).applyMatrix4(this.base))
+    if (this.level === true) this.drape(world[0], world[1], world[2])
+    else {
+      for (const v of world) v.y += this.level
+      this.add(world[0], world[1], world[2])
+    }
+  }
+  /** Kit cuts what lies on the terrain at its folds, so a long sheet follows each hollow. */
+  private drape(a: T.Vector3, b: T.Vector3, c: T.Vector3) {
+    const ground = (v: T.Vector3) => terrainHeight(v.x, v.z)
+    const sides = [
+      [a, b, c],
+      [b, c, a],
+      [c, a, b],
+    ].map(([u, v, w]) => ({ u, v, w, long: Math.hypot(u.x - v.x, u.z - v.z) }))
+    const bent = ({ u, v, long }: (typeof sides)[0]) =>
+      long > 1.5 &&
+      [0.25, 0.5, 0.75].some((s) => {
+        const straight = ground(u) * (1 - s) + ground(v) * s
+        return Math.abs(terrainHeight(u.x + (v.x - u.x) * s, u.z + (v.z - u.z) * s) - straight) > 0.015
+      })
+    const { u, v, w, long } = sides.reduce((m, s) => (s.long > m.long ? s : m))
+    if (long > 12 || sides.some(bent)) {
+      const middle = u.clone().lerp(v, 0.5)
+      this.drape(u, middle, w)
+      this.drape(middle, v, w)
+      return
+    }
+    const [p, q, r] = [a, b, c].map((v) => v.clone().setY(v.y + ground(v)))
+    this.add(p, q, r)
   }
   convexGround(ring: Vec2[], y: number, tint: string) {
     const [a, ...rest] = ring.map(([x, z]): Vec => [x, y, z])
@@ -1057,20 +1081,23 @@ class Scene {
     let top = -Infinity
     for (let i = 1; i < own * 9; i += 3) top = Math.max(top, p[i])
     const ring = site.points.map(([x, z]): Vec2 => [x - k.origin[0], z - k.origin[2]])
-    const views = this.eyes.map((eye) => {
-      const middle = Math.atan2(-eye[2], -eye[0])
-      let [left, right, near] = [Infinity, -Infinity, Infinity]
-      for (const [x, z] of ring) {
-        const turn = Math.atan2(z - eye[2], x - eye[0]) - middle,
-          a = Math.atan2(Math.sin(turn), Math.cos(turn))
-        left = Math.min(left, a)
-        right = Math.max(right, a)
-        near = Math.min(near, Math.hypot(x - eye[0], z - eye[2]))
-      }
-      if (inside(eye[0], eye[2], ring)) [left, right] = [-Math.PI, Math.PI]
-      const up = Math.min(1.2, Math.atan2(top - eye[1], Math.max(1, near)))
-      return { eye, middle, left: left - 0.03, right: right + 0.03, up, step: 0.27 / Math.max(4, near + 2) }
-    })
+    // Whoever stands in an open hall sees nothing but the backs of its walls.
+    const views = this.eyes
+      .filter((eye) => this.hidden(eye) < 0.45)
+      .map((eye) => {
+        const middle = Math.atan2(-eye[2], -eye[0])
+        let [left, right, near] = [Infinity, -Infinity, Infinity]
+        for (const [x, z] of ring) {
+          const turn = Math.atan2(z - eye[2], x - eye[0]) - middle,
+            a = Math.atan2(Math.sin(turn), Math.cos(turn))
+          left = Math.min(left, a)
+          right = Math.max(right, a)
+          near = Math.min(near, Math.hypot(x - eye[0], z - eye[2]))
+        }
+        if (inside(eye[0], eye[2], ring)) [left, right] = [-Math.PI, Math.PI]
+        const up = Math.min(1.2, Math.atan2(top - eye[1], Math.max(1, near)))
+        return { eye, middle, left: left - 0.03, right: right + 0.03, up, step: 0.27 / Math.max(4, near + 2) }
+      })
     type View = (typeof views)[number]
     /** The surface in this direction if it is the inside of the building. */
     const look = ({ eye, middle }: View, a: number, e: number, given?: Map<number, number>) => {
@@ -1176,6 +1203,17 @@ class Scene {
       // and a balcony under the roof has a floor.
       const floored = under && this.n[under.t * 3 + 1] > 0.95
       const [ux, , uz] = this.world(...centre.at(centre.distance - 0.3))
+      // A shed for cycles has a roof and no walls.
+      const [sx, sy, sz] = centre.at(centre.distance - 0.6)
+      const sides = Array.from({ length: 8 }, (_, i) => {
+        const hit = this.hit(
+          [sx, sy - 0.3, sz],
+          [Math.cos((i * Math.PI) / 4), 0, Math.sin((i * Math.PI) / 4)],
+          40
+        )
+        return hit && hit.t < own ? 0 : 1
+      }).reduce<number>((a, b) => a + b, 0)
+      if (flat > 0.3 && sides > 3 && y - foundationLevel(site) < 4) continue
       if (flat > 0.3 && (deep < 2 || floored || this.reach(ux, uz))) continue
       const part = k.parts[k.part[centre.t]]
       gaps.push({
