@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Nos. 1 to 4 to Newnham Road",
+      "address": "1–4 Newnham Terrace, Newnham Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/5525575",
+      "windows": "N Chadwick's view of 20 May 2017 and Alan Murray-Rust's of 26 December 2010 at https://www.geograph.org.uk/photo/2210861 show twelve bays in three storeys, painted architraves with bracketed cornices, the band of discs, the doors in black, blue, green and red, the stacks and the name plate. The square view of 5 October 2000 at https://cambridge2000.com/cambridge2000/html/0010/PA052672.html gives the measures of no. 1."
+    },
+    {
+      "name": "Nos. 5 to 8 to Newnham Road",
+      "address": "5–8 Newnham Terrace, Newnham Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6438338",
+      "windows": "John Sutton's view of 10 April 2020 and JThomas's of 10 June 2017 at https://www.geograph.org.uk/photo/5426559 show the upper floors, the four storeys of no. 7, the white bay of no. 8, the gables and the stacks. The canted bays and the lower windows of nos. 5 and 6 follow an undated view of a flood, taken to be that of 1947, at https://capturingcambridge.org/newnham/newnham-road/1-newnham-terrace-newnham-road/."
+    },
+    {
+      "name": "River side and south gable",
+      "source": "https://www.geograph.org.uk/photo/7432526",
+      "windows": "John Sutton's views of 15 March 2023 and 25 October 2021 (https://www.geograph.org.uk/photo/7000395) and Roger Kidd's of 17 November 2011 (https://www.geograph.org.uk/photo/2701041) show the blank gable of no. 8, the bay of three floors and the porch of no. 7, the stair windows, the dormers and the pots."
+    }
+  ],
+  "issues": [
+    "Roof levels follow the 1 m laser survey, over the pavement of Newnham Road. Window sizes and places are scaled from photographs by eye, good to about 0.2 m.",
+    "No clear view shows the river side of nos. 1 to 5. Its windows, its doors and the low rooms behind nos. 1 and 5 are estimates on the mapped outline.",
+    "The ground floors of nos. 6 to 8 are hidden by planting in every recent view. The colours of their doors are estimates.",
+    "The white bay of no. 8 is seen only at its head. Its lower part is an estimate.",
+    "The gardens lie 0.5 m over the pavement on the survey. Here only the beds are raised. The door of no. 6 stands 0.9 m south of its mapped steps, as the wall begins there.",
+    "The glazed link from no. 1 to the dining hall is left out, because the two outlines touch on the map."
+  ],
+  "lastVerified": "2026-12-26"
+}
