@@ -22,6 +22,7 @@ import { along, pave } from '../placeParts'
 import plan, {
   benches,
   between,
+  boardwalkEdges,
   eastBaskets,
   eastTail,
   lifebuoys,
@@ -32,6 +33,7 @@ import plan, {
   southLeg,
   spur,
   spurRail,
+  timber,
   treadRails,
   westLeg,
 } from './plans/hauserPond'
@@ -45,7 +47,7 @@ import plan, {
 // the hollow of the pond and the marsh, with an estimated bed. The ramp and the
 // boards keep the coarse slope around it, so they stand 0.4 to 0.7 m above the
 // water, and the baskets rise from it in two tiers. Rod count, bench size,
-// planting and all tints are estimates.
+// timber edge height, planting and all tints are estimates.
 const slabs = 'flags:#cfbb9e',
   channel = 'metal:#6a7781',
   weathered = 'wood:#7d7366',
@@ -78,10 +80,12 @@ function deck(k: Kit, outline: Vec2[], [from, to]: Vec2[], y = 0, tint = boards)
 }
 
 function rampAndRails(k: Kit) {
-  const west = between(shift(ramp, 2), -519.72, -483.15),
-    east = between(shift(ramp, -2), -519.23, -482.6)
-  // Two planar halves meet at the bend.
-  pave(k, [west[0], west[1], east[1], east[0]], -0.01, slabs)
+  // Cut both sides on the edge of hauserSquare.floor. The square and
+  // ramp share the terrain datum, including at the head of the bridge.
+  const west = between(shift(ramp, 2), -519.7171, -483.15),
+    east = between(shift(ramp, -2), -519.2451, -482.6)
+  // The timber bridge (w164021957) meets the paved path at the bend.
+  deck(k, [west[0], west[1], east[1], east[0]], ramp, -0.01)
   pave(k, [...west.slice(1), ...east.slice(1).reverse()], -0.01, slabs)
   // Edge channels stop at the treads and at Coton Path.
   for (const line of [
@@ -100,23 +104,25 @@ function rampAndRails(k: Kit) {
 
 function boardwalk(k: Kit) {
   const inner = shift(southLeg, 1.3), // West edge of the leg beside the ramp
-    corner: Vec2 = [-1875.54, -505.26],
-    [near, far] = [shift(westLeg, -1.3), shift(westLeg, 1.3)]
+    [corner, near] = boardwalkEdges.reeds,
+    far = boardwalkEdges.north[1]
   const beside = (z: number): Vec2 => between(shift(ramp, 2.05), z, z + 1)[0]
   const start = between(inner, -483.55, -487.4)
   deck(k, [...start, corner, beside(-504.9), beside(-483.1)], [southLeg[1], southLeg[0]])
-  deck(k, [corner, near[1], far[1], [-1872.05, far[0][1] + 0.24], beside(-504.9)], westLeg)
+  deck(k, [corner, near, far, treadRails[1][0], beside(-504.9)], westLeg)
   // Four broad treads lead to the ramp. Pale nosings mark their edges.
   terrain(k, () => {
     for (let i = 0; i < 4; i++)
       k.box(-1873.35 + i * 0.36, 0.004, -506.12 + i * 0.04, 0.05, 0.008, 2.5, 'marking:#cfc7b8', 0, -0.11)
   })
-  // The raised edge runs down past the boards on the side of the water.
-  along(k, between(inner, -483.95, -505.4), 2.6, (size) =>
-    k.box(0, 0.09, 0, size + 0.02, 0.34, 0.15, weathered)
-  )
-  for (const line of [[corner, near[1]], far])
-    along(k, line, 2.6, (size) => k.box(0, -0.12, 0, size + 0.02, 0.56, 0.15, weathered))
+  // The timber upstand doubles as the water guard. It runs down past
+  // the boards, with a deeper face across the open water.
+  for (const [name, line] of Object.entries(boardwalkEdges)) {
+    const depth = name === 'side' ? 0.08 : 0.4
+    along(k, line, 2.6, (size) =>
+      k.box(0, (timber.height - depth) / 2, 0, size + 0.02, timber.height + depth, timber.width, weathered)
+    )
+  }
   for (const [x, z] of benches)
     rigid(k, terrainHeight(x, z), () =>
       k.at(x, 0, z, yawOf(southLeg[0], southLeg[1]), () => {
@@ -465,7 +471,7 @@ function fittings(k: Kit) {
     'flags:#e3dacc'
   )
   // The same paving meets the whole width of the boards.
-  const [near, far] = [shift(westLeg, -1.3)[1], shift(westLeg, 1.3)[1]]
+  const [near, far] = [boardwalkEdges.reeds[1], boardwalkEdges.north[1]]
   pave(k, [near, far, [-1914.9, -512.5], [-1912.3, -508.6]], -0.0145, 'flags:#e3dacc')
 }
 
