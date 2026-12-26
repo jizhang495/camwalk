@@ -1,8 +1,8 @@
-import { bicycles, columns, fairLantern, planes, poles } from '../../kiteStreetPlan'
+import { columns, fairLantern, planes, poles } from '../../kiteStreetPlan'
 import { solids } from '../../laidStreet'
 import type { PlacePlan } from '../../places'
 
-// Lamps, poles, bicycles and young planes north of the Kite. The sources stand in kiteStreetPlan.ts.
+// Lamps, poles and young planes north of the Kite. The sources stand in kiteStreetPlan.ts.
 export default {
   bounds: [597, -502, 904, -397],
   trees: planes,
@@ -20,6 +20,5 @@ export default {
       5
     ),
     ...solids.posts('lantern', [fairLantern], 0.3, 4),
-    ...solids.bikes(bicycles),
   ],
 } satisfies PlacePlan

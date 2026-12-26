@@ -1,6 +1,6 @@
 import { lantern } from '../kiteFurniture'
-import { bicycles, columns, fairLantern, poles } from '../kiteStreetPlan'
-import { bikes, column, wirePole } from '../parkerFurniture'
+import { columns, fairLantern, poles } from '../kiteStreetPlan'
+import { column, wirePole } from '../parkerFurniture'
 import type { Place } from '../placePainters'
 
 export default {
@@ -11,7 +11,5 @@ export default {
     }
     for (const { at, yaw, high, black } of columns) column(k, at, yaw, high, black ? '#26282a' : undefined)
     lantern(k, fairLantern, -Math.PI / 2, 4.6)
-    yield
-    bikes(k, bicycles)
   },
 } satisfies Place

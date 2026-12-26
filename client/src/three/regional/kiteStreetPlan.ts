@@ -1,6 +1,4 @@
 import type { Vec2 } from '../../geo'
-import { laid } from './kiteGrounds'
-import type { Thing } from './laidStreet'
 
 // Street furniture north of the Kite.
 // Seen: the two timber poles on the north side of Maids' Causeway in the photographs of Nos 27 to 33
@@ -9,7 +7,8 @@ import type { Thing } from './laidStreet'
 // The columns on Jesus Lane in https://britishlistedbuildings.co.uk/101068782. The column on Brunswick Terrace
 // in the particulars of No 9 (2025), https://www.rightmove.co.uk/properties/165689528.
 // Measured: the planes and their height, from the Environment Agency survey of 2022.
-// Estimates: every place to about two metres, the wires, and which railings hold a bicycle.
+// Estimates: every place to about two metres, and the wires. No bicycles are drawn against the area railings
+// of 65 to 71 Jesus Lane: which railings hold one is not known, and they closed the pavement beside the areas.
 type End = [x: number, y: number, z: number]
 export const poles: { at: Vec2; high: number; ends: End[] }[] = [
   {
@@ -35,13 +34,3 @@ export const columns: { at: Vec2; yaw: number; high: number; black?: boolean }[]
   { at: [637.5, -420.75], yaw: Math.PI, high: 9 },
   { at: [901.05, -499.4], yaw: 1.35, high: 5.8 },
 ]
-/** Bicycles against the railings of 65 to 71 Jesus Lane, which stand 1.4 m before the fronts. */
-const jesus = laid([632, -417.4], [579.2, -429.1], -1)
-export const bicycles: Thing[] = [
-  [3.1, 0],
-  [8.6, 1],
-  [10.2, 3],
-  [20.9, 2],
-  [33.2, 0],
-  [34.6, 1],
-].map(([u, kind], i) => ({ at: jesus(u, 1.74), yaw: -0.218 + (i % 2) * Math.PI + ((i % 3) - 1) * 0.05, kind }))
