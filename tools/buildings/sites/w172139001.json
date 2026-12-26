@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "Luard Road eastern gabled bay",
+      "source": "https://www.j-architecture.com/_files/ugd/c3d746_354687f41cf44bfa97c18ea29f664774.pdf#page=12",
+      "windows": "Justine Rattray Architecture’s November 2014 roof survey shows the first north-side house back from Hills Road with a parallel ridge and a small front cross gable. The easternmost mapped bay and the stepped back of the OSM outline fix the wall positions."
+    },
+    {
+      "name": "Stone entrance detail",
+      "source": "https://capturingcambridge.org/queen-ediths/luard-road/1-luard-road-wexcombe/",
+      "windows": "Capturing Cambridge dates the house to 1907 and documents the carved stone above the door. The model omits the inscription."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 2022 composite suggests eaves near 6.2 m and a ridge near 8.3 m. The survey drawing simplifies the rear. I estimated the service wing, brick colour, bay glazing, window positions and chimney from this outline and the local palette on page 10. No clear photograph of this elevation was available."
+  ]
+}
