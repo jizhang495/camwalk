@@ -19,7 +19,7 @@ import { leaf } from '../regional/quaysideParts'
 import { yawOf } from '../streetPlan'
 import type { BuildingDetail } from './types'
 
-// Epworth Court, sheltered flats of 1995 for the Wesley site.
+// Epworth Court, flats of 1995 for the Wesley site.
 // https://housingcare.org/housing-care/facility-info-3055-epworth-court-cambridge-england
 // Brick for two storeys, white render between green posts for the third, wide eaves on black rafters and
 // hipped roofs of brown tile. South front with its bays and balconies: geograph.org.uk/photo/3491981

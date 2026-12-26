@@ -19,7 +19,7 @@ import { linnett, linnettPoint } from '../regional/sturtonHallsPlan'
 import { boxAlong, casement, soffit } from '../regional/sturtonParts'
 import type { BuildingDetail } from './types'
 
-// Linnett House, sheltered flats on the east side of Sturton Street. Two golden
+// Linnett House, flats on the east side of Sturton Street. Two golden
 // brown brick fronts with white casements stand either side of a deep notch. The
 // north one hangs over a recessed ground floor and the open way to the yard.
 // A higher storey steps up in the middle of the roof and a wing runs east.

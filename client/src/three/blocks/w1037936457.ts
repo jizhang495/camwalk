@@ -1,6 +1,6 @@
 import { backFront, pipe, plot, side } from '../regional/fitzroyParts'
 import { apron, rakedPipe, wall } from '../regional/fitzroySouthParts'
-import { framed, fronts, hanging, iron, letters, opening, range, red, solid } from '../regional/burleighParts'
+import { framed, fronts, hanging, iron, opening, range, red, solid } from '../regional/burleighParts'
 import type { Vec2 } from '../../geo'
 import type { BuildingDetail } from './types'
 
@@ -13,7 +13,7 @@ import type { BuildingDetail } from './types'
 // https://greatercambridgeplanning.org/media/al1b4arq/cd1019a-grafton-centre-redevelopment-daylight-sunlight-report-part-1.pdf
 // Heights follow the 2019 survey. The bays are measured from the photographs,
 // the rear is an estimate. Nos 11 and 12 belong to the site of the Grafton Centre
-// redevelopment. The model shows the row of 2023.
+// redevelopment. The model shows the row of 2023, without the names of shops that have closed.
 const dark = 'gault:#7f6250',
   soldier = solid('brick:#8d4a38')
 const top = 9.1,
@@ -84,12 +84,11 @@ const model: BuildingDetail = {
           { l: 8.45, r: 14, goods: 'fashion', trim: heart, door: [11.2, 1.2], board: { low: 2.8, high: 3.95, tint: heart, text: 'British Heart Foundation', at: [11.2, 3.38, 4.7, 0.62] }, over: [8.3, 14.1] },
           { l: 14.35, r: 17.7, goods: 'prints', trim: 'enamel:#d9d7de', board: { low: 2.9, high: 3.85, tint: lilac }, over: [14.15, 18.9] },
           { l: 17.7, r: 18.7, goods: 'home', trim: 'enamel:#4c3f7d', door: [18.2, 0.95], board: { low: 2.94, high: 3.8, tint: lilac }, deep: 0.8 },
-          { l: 19.2, r: 25.2, goods: 'home', trim: navy, door: [20.1, 1.1], board: { low: 2.9, high: 3.9, tint: navy, text: 'CATCH', ink: '#e8e6df', at: [22, 3.42, 2.6, 0.62] }, over: [19, 25.5] },
+          { l: 19.2, r: 25.2, goods: 'home', trim: navy, door: [20.1, 1.1], board: { low: 2.9, high: 3.9, tint: navy }, over: [19, 25.5] },
         ],
         head,
         solid('gault:#5b4a43')
       )
-      letters(k, 24.3, 3.42, 0.128, 1.3, 0.34, 'FISH & CHIPS', '#e0893a')
       hanging(k, 14.05, 3.55, 0.62, 0.8, heart)
       hanging(k, 18.95, 4.2, 0.6, 0.66, 'enamel:#8a72bb')
       // Awnings of nos 9 and 12.

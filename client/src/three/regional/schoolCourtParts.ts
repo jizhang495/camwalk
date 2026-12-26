@@ -4,7 +4,7 @@ import { onEdge } from './gwydirParts'
 import { course, soldiers, type Item } from './catharineParts'
 import { coat, dim, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
 
-// Brick, slates, windows and doors of School Court, the sheltered flats between
+// Brick, slates, windows and doors of School Court, the flats between
 // Catharine Street and Thoday Street. Both ranges share them.
 // Seen on: https://www.geograph.org.uk/photo/8058106 (27 May 2025, the canted
 // corner of the Catharine Street range), the page of Capturing Cambridge on

@@ -9,8 +9,8 @@ import { sashWindow } from './sashWindow'
 import type { BuildingDetail } from './types'
 
 // 67 Bridge Street with the last two bays of No. 68: the carriage arch with its
-// round iron gates, the blue door, and the blue and white gallery front with
-// two hipped dormers.
+// round iron gates, the blue door, and the blue and white shopfront with two
+// hipped dormers. The gallery of 2022 has closed, so the front has no name.
 // https://historicengland.org.uk/listing/the-list/list-entry/1068753
 // https://commons.wikimedia.org/wiki/File:67_Bridge_Street,_Cambridge.jpg (14 August 2022)
 // https://commons.wikimedia.org/wiki/File:68_Bridge_Street,_Cambridge.jpg (14 August 2022)
@@ -65,7 +65,6 @@ function roundGates(k: Kit, x: number, w: number, foot: number, high: number, z:
 const model: BuildingDetail = {
   id: 'w1288738599',
   name: '67 Bridge Street',
-  aliases: ['The Hockney Gallery'],
   view: [88.8, -470.3, 84.4, -466.5, 3.6],
   wall: render,
   roof: tile,
@@ -183,10 +182,6 @@ const model: BuildingDetail = {
           pixelsPerMetre: 360,
           font: 'Arial,sans-serif',
         }
-        k.sign(6.42, 3.045, 0.014, 3.1, 0.17, 'THE  HOCKNEY  GALLERY', 'transparent', '#27323d', 0, {
-          ...style,
-          tracking: 0.12,
-        })
         k.sign(w - 0.5, 3.03, 0.014, 0.32, 0.2, '67', 'transparent', '#27323d', 0, style)
         // White cornice, white wall and one wide sash with narrow side panes.
         k.box(mid, 3.2, 0.05, wide, 0.07, 0.14, white)

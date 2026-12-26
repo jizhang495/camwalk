@@ -1,17 +1,17 @@
 import type { Vec2 } from '../../geo'
 import { backFront, plot, side } from '../regional/fitzroyParts'
 import { light, wall } from '../regional/fitzroySouthParts'
-import { fronts, hanging, iron, letters, opening, pane, range, sooty, white } from '../regional/burleighParts'
+import { fronts, hanging, iron, opening, pane, range, sooty, white } from '../regional/burleighParts'
 import type { BuildingDetail } from './types'
 
-// 51 Burleigh Street, the Vacuum Cleaner Centre: a narrow flat-roofed shop with a
-// white wall of windows upstairs and a white board as wide as the front.
-// https://www.geograph.org.uk/photo/7928875 (21 August 2024, boards and window; to let then)
+// 51 Burleigh Street: a narrow flat-roofed shop with a white wall of windows
+// upstairs and a white board as wide as the front. The board is blank, because
+// the shop was to let in August 2024 and has another tenant since.
+// https://www.geograph.org.uk/photo/7928875 (21 August 2024, boards and window)
 // https://www.geograph.org.uk/photo/6221764 (3 May 2019, front from the south)
 // Heights follow the 2019 survey. The rear is an estimate.
 const top = 6.35,
-  head = 2.8,
-  crimson = '#c0242f'
+  head = 2.8
 
 const model: BuildingDetail = {
   id: 'w172019945',
@@ -43,9 +43,6 @@ const model: BuildingDetail = {
       )
       // Roller shutter over the door.
       for (let y = 0.1; y < 2.6; y += 0.1) k.box(4.25, y, -0.045, 0.96, 0.085, 0.05, 'metal:#5a5a52')
-      letters(k, w / 2 + 0.1, 3.46, 0.128, 3.5, 0.4, 'THE VACUUM', crimson)
-      letters(k, w / 2 + 0.1, 3.12, 0.128, 4, 0.4, 'CLEANER CENTRE', crimson)
-      letters(k, w / 2 + 0.3, 2.83, 0.128, 2.6, 0.22, 'Repairs · Spares · Sales', crimson)
       hanging(k, 4.9, 4.2, 0.95, 0.5, 'enamel:#eceded')
       for (const x of [0.17, 4.93]) k.box(x, 1.5, 0.012, 0.24, 1.9, 0.02, 'enamel:#e9e4e2')
       k.box(w / 2, top - 0.02, 0, w, 0.06, 0.3, iron)

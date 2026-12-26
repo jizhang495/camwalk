@@ -30,7 +30,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/3957388 (19 February 2014, east end)
 // https://www.geograph.org.uk/photo/4161835 (21 June 2014, corner of Belmont Place)
 // https://www.geograph.org.uk/photo/7651104 (3 March 2023, whole front)
-// Colours of the fascias are those of 2023. Only the name of the cycle shop is legible then.
+// Colours of the fascias are those of 2023. They have no names, because the tenants have changed.
 const { bays, pier, deep, head } = arcade
 /** Loggias stand at both ends and in the fourth and ninth bay. */
 const open = [0, 3, 8, 11]
@@ -104,7 +104,7 @@ export default {
   id: 'w172317135',
   name: '91 to 101 King Street',
   partOf: 'r2298535',
-  aliases: ['Flat Planet Cycles', '99 King Street'],
+  aliases: ['99 King Street'],
   view: [540.5, -369.8, 540.6, -376.3, 4],
   wall: brick,
   roof: slate,
@@ -128,13 +128,6 @@ export default {
         k.box(mid(i), 2.57, -0.12, clear, 0.46, 0.08, fascias[i])
         k.box(mid(i), 2.33, -0.1, clear, 0.03, 0.12, white)
       }
-      k.sign(mid(8), 2.57, -0.074, clear - 0.2, 0.36, 'FLAT PLANET CYCLES', 'transparent', '#d6cf4a', 0, {
-        border: false,
-        font: 'Impact,"Arial Narrow",sans-serif',
-        weight: 500,
-        height: 0.86,
-        pixelsPerMetre: 340,
-      })
       // The striped pole of the barber between the sixth and seventh bay.
       const pole = piers[6]
       k.box(pole, 2.3, 0.1, 0.05, 0.05, 0.22, dark)

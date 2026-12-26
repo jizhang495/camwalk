@@ -26,7 +26,7 @@ import {
 } from '../regional/schoolCourtParts'
 import type { BuildingDetail } from './types'
 
-// The street range of School Court, sheltered flats of buff brick with red
+// The street range of School Court, flats of buff brick with red
 // courses. A canted corner under a hipped roof breaks out of the front, and a
 // brick arch leads to the court.
 // The sources are named in schoolCourtParts.ts. They show the front from the

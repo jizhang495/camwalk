@@ -5,7 +5,7 @@ import { arches, loggia } from '../regional/honeyHillPlan'
 import { both, slope, stage, type Hole, type P2, type Stage, type V3 } from '../regional/laneStage'
 import type { BuildingDetail } from './types'
 
-// Flats for older residents on Honey Hill, C. J. Bourne, 1957 to 1959. Two storeys of
+// Flats on Honey Hill, C. J. Bourne, 1957 to 1959. Two storeys of
 // brown brick under dark pantiles, with the same casements as the bungalows beside
 // them, pale green shutters and three brick arches to the green.
 // Cambridge 2000, Honey Hill, 16 April 2000 (long front, gable, dates and architect)

@@ -104,7 +104,6 @@ const model: BuildingDetail = {
             ],
           })
           vinyl(0.22, w - 0.1)
-          letters(k, 'WE SPECIALISE IN', [1.35, step + 1.93, 0.0], [1.5, 0.15], ['transparent', '#f4f1ea'], { height: 0.8 })
           // Panels of small print, too small to read from the street.
           for (const x of [0.62, 1.98])
             for (let i = 0; i < 7; i++)
@@ -112,14 +111,6 @@ const model: BuildingDetail = {
           k.box(1.33, step + 1.2, 0, 0.36, 0.4, 0.01, '#e9ecec')
           k.box(1.33, step + 1.27, 0.006, 0.26, 0.2, 0.01, blue)
           k.box(1.33, step + 0.84, 0, 0.34, 0.2, 0.01, orange)
-          letters(k, 'Profad Care Agency', [1.32, 3.17, 0.152], [1.4, 0.2], ['transparent', '#6a7076'], {
-            weight: 400,
-            height: 0.86,
-          })
-          k.box(0.33, 3.14, 0.146, 0.36, 0.22, 0.012, blue)
-          k.box(0.33, 3.07, 0.153, 0.36, 0.05, 0.012, '#e9f2f4')
-          letters(k, 'Profad', [0.33, 2.94, 0.152], [0.42, 0.15], ['transparent', '#3d4348'], { height: 0.9 })
-          k.box(2.33, 3.17, 0.146, 0.36, 0.14, 0.012, '#563a6c')
         },
       })
       wall(plot, {

@@ -325,27 +325,8 @@ const fronts: Front[] = [
     more(k) {
       hung(k, fronts[6].windows[0], 3, 2)
       dormer(k, [0.1, 6, -0.4], 0.88, 0.98, 1.3, { lights: 1, rows: 2 })
-      const lettering = { border: false, weight: 600, height: 0.82, tracking: 0.04, pixelsPerMetre: 320 }
-      k.sign(0, 2.8, 0.144, 3.5, 0.34, 'CAMBRIDGE STRINGS', '#1f2d50', '#f1eee4', 0, lettering)
       k.box(-1.55, 4.02, 0.5, 0.03, 0.03, 0.96, iron)
       k.box(-1.55, 3.66, 0.6, 0.03, 0.64, 0.74, '#efede6')
-      for (const s of sides)
-        for (const [i, text] of ['CAMBRIDGE', 'STRINGS'].entries())
-          k.sign(
-            -1.55 + s * 0.018,
-            3.74 - i * 0.17,
-            0.6,
-            0.66,
-            0.15,
-            text,
-            '#efede6',
-            '#2b2f3a',
-            (s * Math.PI) / 2,
-            {
-              ...lettering,
-              pixelsPerMetre: 420,
-            }
-          )
     },
   },
   {
@@ -711,7 +692,6 @@ export default {
   id: 'w1037990953',
   name: '70 to 84 King Street',
   aliases: [
-    'Cambridge Strings',
     '70 King Street',
     '72 King Street',
     '74 King Street',

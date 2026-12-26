@@ -3,7 +3,7 @@ import { terrain, type Kit } from '../kit'
 import { face, flat, sheet, type Coat, type Point } from './homeFinish'
 import { lights, onEdge, room, sill, type Opening } from './gwydirParts'
 
-// Parts shared by the chapel, the hall, the sheltered flats and the dance
+// Parts shared by the chapel, the hall, the flats and the dance
 // studio on Sturton Street. Everything is drawn in the frame of one front:
 // X from left to right as seen from outside, everything behind it has a
 // negative Z.

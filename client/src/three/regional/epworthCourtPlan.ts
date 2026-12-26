@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import { bayRing, frameOf, solidLine, solidQuad, solidShrub, type Solid } from './solidSpans'
 
-// Epworth Court, King Street: sheltered flats of 1995 between the Wesley Methodist Church and the path
+// Epworth Court, King Street: flats of 1995 between the Wesley Methodist Church and the path
 // along Christ's Pieces. The frame lies on the long south front, X to the east and Z to the park.
 export const courtId = 'w100355821'
 export const southFront: [Vec2, Vec2] = [

@@ -8,8 +8,9 @@ import { annex, salon, shop, shopCorners, stair } from './vineryShopPlan'
 
 // The shop with a flat above it and the hair salon beside it, 4 Vinery Way.
 //
-// https://www.geograph.org.uk/photo/7818869 (Hugh Venables, 20 December 2017) gives the signs, the
-// shop fronts, the render, the brick cornices and the stair at the side.
+// https://www.geograph.org.uk/photo/7818869 (Hugh Venables, 20 December 2017) gives the boards, the
+// shop fronts, the render, the brick cornices and the stair at the side. Both shops have changed hands
+// since, so their boards have no names. The Post Office counter is still here in 2026.
 // https://www.geograph.org.uk/photo/743104 (Keith Edkins, 29 March 2008) shows the same building with
 // the older signs, the red forecourt, the pillar box and the hoops.
 // The Environment Agency survey of 11 December 2019 gives the roofs, the depth of the salon and the
@@ -94,8 +95,6 @@ export function vineryShop(k: Kit, site: Feature) {
         k.box(2.15, 2.88, 0.14, 4.08, 0.6, 0.03, '#e9e9e6')
         k.box(8.95, 2.88, 0.14, 1.66, 0.6, 0.03, '#ececea')
         const plain = { border: false, font: 'Arial' }
-        k.sign(2.3, 2.88, 0.17, 3, 0.46, 'Costcutter', 'transparent', '#1d1f22', 0, { ...plain, weight: 900, height: 0.86 })
-        k.sign(6.95, 2.78, 0.146, 1.9, 0.27, 'Vinery Store', 'transparent', '#b9d23c', 0, { ...plain, weight: 700, height: 0.8 })
         oval(k, 8.95, 2.88, 0.158, 0.24)
         k.sign(8.95, 2.88, 0.18, 0.36, 0.2, 'POST OFFICE', 'transparent', '#ffffff', 0, { ...plain, weight: 700, height: 0.42 })
         // Brick band over the sign, with two lamps.
@@ -121,14 +120,6 @@ export function vineryShop(k: Kit, site: Feature) {
           k.box(8.95 + s * 0.034, 3.63, 0.42, 0.012, 0.12, 0.54, '#d5202b')
         }
         k.box(8.95, 4.1, 0.08, 0.04, 0.04, 0.16, '#55585a')
-        // White tree of the shop chain on the second window, and pale letters on the first.
-        k.cyl(3.3, 1.66, -0.1, 0.44, 0.44, 0.012, '#dfe5e4', 14, Math.PI / 2)
-        for (let i = 0; i < 9; i++) {
-          const t = (i / 9) * Math.PI * 2
-          k.cyl(3.3 + 0.4 * Math.cos(t), 1.66 + 0.4 * Math.sin(t), -0.1, 0.15, 0.15, 0.011, '#dfe5e4', 9, Math.PI / 2)
-        }
-        k.box(3.3, 0.82, -0.1, 0.07, 0.9, 0.012, '#dfe5e4')
-        for (const [y, w0] of [[1.92, 0.5], [1.68, 0.8], [1.44, 0.62]]) k.box(1.25, y, -0.1, w0, 0.13, 0.012, '#dfe5e4')
         cornice(k, w, E, over, [0, 0.12])
       },
     })
@@ -289,7 +280,6 @@ export function vinerySalon(k: Kit, site: Feature) {
         k.box(0.06, 1.3 + base / 2, -0.19, 0.08, 2.6 - base, 0.4, boxes)
         k.at(-from, 0, 0, 0, () => {
           shopFront(k, parlour, 4)
-          k.sign(-3.5, 2.9, 0.146, 4.4, 0.46, 'Vinery Hair Studio', 'transparent', '#f0e3e0', 0, { font: 'Georgia,serif', border: false, weight: 700, height: 0.8 })
           // Folded blind under the sign.
           k.box(-3.2, 2.56, 0.17, 5.9, 0.09, 0.2, '#8a3247')
           k.box(-3.2, 2.5, 0.25, 5.9, 0.12, 0.02, '#a94a5c')

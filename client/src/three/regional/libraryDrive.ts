@@ -200,9 +200,8 @@ const two: Vec2[] = [
   [3.45, 4.75],
 ]
 
-// University Library Custodian's Lodge. The library's porter and maintenance
-// engineer lived here in 1939. Its date is not known. Brick and tiles follow the
-// library, which is a guess.
+// University Library Custodian's Lodge. Its date is not known. Brick and tiles
+// follow the library, which is a guess.
 const lodge = building(
   'w133762413',
   [-617.4, -1.6],

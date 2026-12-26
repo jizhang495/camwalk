@@ -29,7 +29,7 @@ import { brownRidge, casement, streetDoor, whiteBay } from '../regional/thodayCo
 import { thodaySchool as plan } from '../regional/thodayCourtsPlan'
 import type { BuildingDetail } from './types'
 
-// School Court on Thoday Street, sheltered flats of the city council in place of St Philip's
+// School Court on Thoday Street, flats of the city council in place of St Philip's
 // Junior School: a long range of pale yellow brick straight on its flower bed, with red courses,
 // a red and buff course under the gutter, white casements and navy doors.
 //

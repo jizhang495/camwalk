@@ -3,7 +3,7 @@ import { coat } from '../regional/homeFinish'
 import { band, cover, dentils, forecourt, holeOf, joinery, quoins, type Light } from '../regional/millRoadEastParts'
 import { kitchens } from '../regional/millRoadEastPlan'
 import { bar, onPlot, painted, pipe, plain, rect, rendered, slope, stack, wall, type Plot } from '../regional/millRoadWork'
-import { letters, shopfront, type Unit } from '../regional/romseyShopParts'
+import { shopfront, type Unit } from '../regional/romseyShopParts'
 import type { Kit } from '../kit'
 import type { BuildingDetail } from './types'
 
@@ -14,7 +14,8 @@ import type { BuildingDetail } from './types'
 // Hugh Venables, 29 November 2015, https://www.geograph.org.uk/photo/4805802
 // 26 August 2021, https://www.geograph.org.uk/photo/6944679
 // The fronts were measured in these views. Ridges and the roof behind the parapet
-// follow the 2019 survey. The north side is an estimate.
+// follow the 2019 survey. The north side is an estimate. The kitchen shop of 2021 has
+// closed, so the boards have no words.
 const cast = rendered('#e6e4de'),
   grey = '#767983',
   pale = '#e3e2dd',
@@ -35,7 +36,6 @@ const peak = { u: 7.7, y: 8.8 },
 /** Shopfront: underside and top of the fascia. */
 const head = 2.9,
   top = 3.42
-const name = 'CAMBRIDGE KITCHENS & BATHROOMS'
 
 /** Raised flat surround of the white windows. */
 function surround(k: Kit, o: Light) {
@@ -45,30 +45,16 @@ function surround(k: Kit, o: Light) {
   k.box(o.x, o.low - 0.05, 0.04, o.w + 0.34, 0.1, 0.16, '#dedcd5')
 }
 
-/** Board on a bracket with the name reading upwards. */
+/** Hanging board on a bracket. */
 function board(k: Kit, x: number, y: number) {
   k.box(x, y, 0.6, 0.06, 1.25, 0.86, '#83868f')
   k.box(x, y + 0.5, 0.09, 0.04, 0.04, 0.2, iron)
   k.box(x, y - 0.5, 0.09, 0.04, 0.04, 0.2, iron)
-  for (const s of [-1, 1])
-    for (const [i, text] of ['CAMBRIDGE', 'KITCHENS &', 'BATHROOMS'].entries())
-      k.sign(
-        x + s * 0.034,
-        y,
-        0.6 + s * (0.24 - i * 0.24),
-        1.1,
-        0.19,
-        text,
-        'transparent',
-        i < 2 ? '#eceae4' : '#c9a08f',
-        (s * Math.PI) / 2,
-        { font: 'Arial,Helvetica,sans-serif', weight: 400, height: 0.8, border: false, pixelsPerMetre: 260, vertical: true }
-      )
 }
 
 function shop(plot: Plot) {
   const { k, floor } = plot
-  const units = (p: Vec2, q: Vec2, list: Unit[], step: number, label?: number, sill = 0.5) =>
+  const units = (p: Vec2, q: Vec2, list: Unit[], step: number, sill = 0.5) =>
     wall(plot, {
       p,
       q,
@@ -95,7 +81,6 @@ function shop(plot: Plot) {
         // Bold cornice with a dark lead edge, and a dark plinth.
         k.box(w / 2, top - 0.04, 0.2, w + 0.3, 0.09, 0.22, grey)
         k.box(w / 2, top + 0.03, 0.2, w + 0.34, 0.05, 0.26, '#3e4247')
-        if (label) letters(k, name, [w / 2, (head + top) / 2 - 0.02, 0.153], [label, 0.24], ['transparent', '#e8e6e0'], { weight: 400 })
       },
     })
   const { u, v } = kitchens.window
@@ -103,7 +88,7 @@ function shop(plot: Plot) {
   const glass = (w: number, lights = 1): Unit => ({ w, kind: 'glass', lights, plain: true })
   const pier = (w: number): Unit => ({ w, kind: 'solid', paint: pale })
   const post = (w: number): Unit => ({ w, kind: 'solid' })
-  units([u[0], v[0]], [u[1], v[0]], [post(0.12), glass(2.5), pier(0.3), glass(2.9, 2), post(0.12)], step, 4.2)
+  units([u[0], v[0]], [u[1], v[0]], [post(0.12), glass(2.5), pier(0.3), glass(2.9, 2), post(0.12)], step)
   units([u[0], v[1]], [u[0], v[0]], [glass(1)], step)
   units([u[1], v[0]], [u[1], v[1]], [glass(1)], step)
   const doorAt = kitchens.door
@@ -111,13 +96,12 @@ function shop(plot: Plot) {
     [u[1], 0],
     doorAt[0],
     [post(0.32), { w: 0.92, kind: 'door' }, pier(0.6), glass(3.15, 2), pier(0.3)],
-    step,
-    3.6
+    step
   )
   const corner = Math.max(0.02, floor(12.3, 0) + 0.03)
   units(...doorAt, [pier(0.22), { w: 0.94, kind: 'door' }, pier(0.22)], corner)
   const side = kitchens.side
-  units([side.u[1], side.v[0]], [side.u[1], side.v[1]], [pier(0.55), glass(4.35, 3), pier(0.45)], corner, 3)
+  units([side.u[1], side.v[0]], [side.u[1], side.v[1]], [pier(0.55), glass(4.35, 3), pier(0.45)], corner)
   units([side.u[1], side.v[1]], [wide, side.v[1]], [pier(1)], corner)
   const foot = Math.min(plot.foot([0, 0], [wide, 0]), 0)
   for (const [p, q] of [
@@ -409,7 +393,6 @@ function side(plot: Plot) {
 const model: BuildingDetail = {
   id: 'w134016454',
   name: '297 Mill Road',
-  aliases: ['Cambridge Kitchens & Bathrooms'],
   view: [2304.2, 785.6, 2297.2, 774.4, 4.2],
   wall: 'gault:#a08d68',
   roof: slates,

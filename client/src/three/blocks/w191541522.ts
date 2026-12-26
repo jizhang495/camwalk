@@ -61,13 +61,6 @@ const model: BuildingDetail = {
       for (let i = 0; i < 3; i++)
         k.box(3.6, 0.1 + i * 0.1, 0.12 - i * 0.14, 1.1 - i * 0.08, 0.1, 0.5, 'stock:#e3dac6')
       for (const x of [0.1, 3.08, 4.12, w - 0.1]) k.box(x, 1.6, 0.05, 0.16, 2.6, 0.1, blue)
-      // Lettered so on 14 August 2022.
-      k.sign(2.5, 3.08, 0.15, 2, 0.28, 'Typically British', 'transparent', '#e9ddb8', 0, {
-        border: false,
-        weight: 700,
-        height: 0.72,
-        pixelsPerMetre: 280,
-      })
 
       const x = 2.7,
         lights: Light[] = [

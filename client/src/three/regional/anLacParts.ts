@@ -24,7 +24,7 @@ import {
 import { sheet } from './homeFinish'
 import { coat, facing, frameOn, heightAt, onPlan, rake, slope, wall, type Bed, type Plane } from './planBlocks'
 
-// An Lac House, 280 Coldham's Lane: sheltered homes round a garden court, one storey under big roofs
+// An Lac House, 280 Coldham's Lane: homes round a garden court, one storey under big roofs
 // of brown plain tiles, and the gate over the drive.
 //
 // Court, north-east front with the main door, yellow brown brick with cream bands, blue-green

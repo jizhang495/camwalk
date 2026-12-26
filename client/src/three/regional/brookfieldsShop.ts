@@ -13,8 +13,9 @@ import { sited } from './napierParts'
 // Seen: https://www.geograph.org.uk/photo/776689 (25 April 2008), both fronts, the splayed door, the
 // stacks, the iron crosses over the windows, the street plate and the low part behind.
 // https://www.geograph.org.uk/photo/5366808 (27 April 2017), the shop window on Brookfields with yellow and
-// blue sheets under a blue board "Kip McGrath Education Centres". A blue board is still there in
-// https://www.geograph.org.uk/photo/6923008 (3 October 2020), behind a scaffold. The tenant today is not known.
+// blue sheets under a blue board. A blue board is still there in
+// https://www.geograph.org.uk/photo/6923008 (3 October 2020), behind a scaffold. The tenant has changed since,
+// so the board has no words.
 // Part of the terrace is older than 1886, and Nos 1 to 7 are "now combined": J. McGill, Mill Road
 // History Society, building and site report 19, 2021.
 // Measured: ridge, slopes and the low end in the survey of 11 December 2019. Openings were scaled along
@@ -86,16 +87,12 @@ function shopWindow(k: Kit, x: number, w: number, low: number, top: number, shee
   k.box(x, low - 0.045, 0.05, w + 0.1, 0.09, 0.2, white)
 }
 /** Board over a shop window between two small brackets, with a strip of lead on top. */
-function board(k: Kit, x: number, w: number, text?: [string, string]) {
+function board(k: Kit, x: number, w: number) {
   const [y0, y1] = [2.76, 3.16],
     y = (y0 + y1) / 2
   k.box(x, y, 0.075, w, y1 - y0, 0.15, blue)
   for (const s of both) k.box(x + s * (w / 2 + 0.05), y, 0.085, 0.1, y1 - y0 + 0.04, 0.19, '#d9d6cc')
   k.box(x, y1 + 0.045, 0.1, w + 0.26, 0.07, 0.24, '#7d8386')
-  if (!text) return
-  const style = { font: 'Arial,Helvetica,sans-serif', border: false, pixelsPerMetre: 320 }
-  k.sign(x - w * 0.19, y, 0.153, w * 0.56, 0.32, text[0], blue, '#f3f3ef', 0, { ...style, weight: 700, height: 0.8 })
-  k.sign(x + w * 0.29, y - 0.05, 0.153, w * 0.36, 0.15, text[1], blue, '#e6e9ee', 0, { ...style, weight: 600, height: 0.8 }) // prettier-ignore
 }
 /** Black foot of the walls. */
 function foot(k: Kit, w: number, gaps: Vec2[] = [], high = 0.3) {
@@ -160,7 +157,7 @@ export function cornerShop(k: Kit) {
       for (const o of front) whiteWindow(k, o, black)
       for (const o of lower) whiteWindow(k, o, '#cfc8b6')
       shopWindow(k, wide.x, wide.w, wide.low, wide.top, [[1, '#c7b53c'], [0, '#34508f']])
-      board(k, wide.x, 2.56, ['Kip McGrath', 'EDUCATION CENTRES'])
+      board(k, wide.x, 2.56)
       foot(k, w)
       cross(k, 5.55, 2.72)
       k.box(5.5, 3.02, 0.06, 0.2, 0.26, 0.12, '#c9c1a2')

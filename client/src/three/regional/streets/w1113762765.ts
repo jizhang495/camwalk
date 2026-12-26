@@ -667,7 +667,7 @@ export default {
         ],
       ],
     },
-    // One low roof as far as the sheltered flats.
+    // One low roof as far as the flats.
     {
       ...row,
       edge: 5,
