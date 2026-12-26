@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Yard front of the garages",
+      "source": "https://www.geograph.org.uk/photo/8005709",
+      "windows": "The photograph of 28 March 2025 shows black garage doors under a dark fascia, a flat roof with iron rails and no windows. One of 30 July 2019 shows the painted wall of the yard beside them. https://www.geograph.org.uk/photo/6224564"
+    }
+  ],
+  "issues": [
+    "The 2022 lidar surface gives 3.3 m for the garages and open ground in the western half. The wall between them, the lean-to in the yard and the rear walls are estimates.",
+    "The outside stair from the roof to the yard is left out."
+  ]
+}

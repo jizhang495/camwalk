@@ -5,7 +5,7 @@ import type { PlacePlan } from '../../places'
 // The holly beside Portugal Place overhangs its railings:
 // https://www.geograph.org.uk/photo/6224637 (30 July 2019)
 export default {
-  bounds: [8, -598, 86, -546],
+  bounds: [8, -597, 86, -549],
   trees: [
     [59.6, -586.9, 11, 6.5, 'Ilex'],
     [44.2, -589.6, 12, 7.5],

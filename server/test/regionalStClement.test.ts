@@ -12,6 +12,8 @@ import no4 from '../../client/src/three/blocks/w172399444'
 import showroom from '../../client/src/three/blocks/w172399436'
 import no8 from '../../client/src/three/blocks/w172399435'
 import range from '../../client/src/three/blocks/w217907764'
+import garages from '../../client/src/three/blocks/w1019985998'
+import lockUps from '../../client/src/three/blocks/w1019985991'
 import { Kit } from '../../client/src/three/kit'
 import {
   clementSolids,
@@ -74,6 +76,8 @@ test('the church and its neighbours are finite, closed above and within their bu
     [showroom, 7, 9, 25000],
     [no8, 6, 11, 25000],
     [range, 6, 10, 25000],
+    [lockUps, 3, 5, 25000],
+    [garages, 3, 5, 25000],
   ] as const) {
     const { id } = model,
       k = new Kit('building'),
@@ -111,7 +115,7 @@ test('the church and its neighbours are finite, closed above and within their bu
     assert.ok(model.mass!(k, site(id)), id)
     assert.ok(top > low && top < high, id + ' height ' + top)
     assert.ok(triangles < budget, id + ' has ' + triangles)
-    // Every place in the outline lies under a roof.
+    // Every place in the outline lies under a roof. The garages have an open yard with a floor.
     const f = site(id),
       n = f.points.length
     const [mx, mz] = f.points.reduce(([a, b], [x, z]) => [a + x / n, b + z / n], [0, 0])
@@ -122,7 +126,10 @@ test('the church and its neighbours are finite, closed above and within their bu
         const over = roofs.some(([a, b, c]) => {
           const side = (p: T.Vector3, q: T.Vector3) => (q.x - p.x) * (v - p.z) - (q.z - p.z) * (u - p.x)
           const [i, j, l] = [side(a, b), side(b, c), side(c, a)]
-          return Math.max(a.y, b.y, c.y) > 2.3 && (Math.max(i, j, l) <= 1e-6 || Math.min(i, j, l) >= -1e-6)
+          return (
+            Math.max(a.y, b.y, c.y) > (model === garages ? 0.05 : 2.3) &&
+            (Math.max(i, j, l) <= 1e-6 || Math.min(i, j, l) >= -1e-6)
+          )
         })
         if (!over) assert.fail(id + ' is open above ' + u.toFixed(1) + ', ' + v.toFixed(1))
       }
