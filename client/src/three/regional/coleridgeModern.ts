@@ -60,6 +60,8 @@ export function northHouse(k: Kit, s: Site) {
     back: { tops: high, items: [glazed(2.4, 3.4, 4)] },
   })
   lid(k, [b[1], wide], [f, back + 0.1], high + 0.02, deck, frame)
+  // The fronts of the row turn by half a degree here, and a cover strip closes the joint.
+  for (const v of [f - 0.01, deep + 0.01]) k.box(wide, high / 2, -v, 0.14, high, 0.05, '#cfcec7')
   // Metal wing: its roof falls to the north, and the south wall runs up as a parapet.
   const w = b[1] - b[0],
     [cut, head] = [0.75, 5.5],

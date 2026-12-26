@@ -90,9 +90,10 @@ export function gambrel(k: Kit, s: Site, plan: Gambrel, look: Look) {
   )
   const flank = (hand: 'left' | 'right'): Item[] => {
     const X = (v: number) => (hand === 'right' ? v : deep - v)
+    // A low room at the side holds the door itself.
     const own = look.door.side === hand
     return [
-      ...(own ? [leaf(X(3.9), 0.95, 2.1, look.door.paint, { frame: look.bay.frame })] : []),
+      ...(own && !room ? [leaf(X(3.9), 0.95, 2.1, look.door.paint, { frame: look.bay.frame })] : []),
       pane(X(2.2), 0.7, 1.2, 2.15, { parts: 1, frame: look.bay.frame }),
       ...(own && room ? [] : [pane(X(7.4), 1.1, 1.1, 2.15, { frame: look.bay.frame })]),
       pane(X(10.6), 1.3, 1, 2.15, { frame: look.bay.frame }),

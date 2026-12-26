@@ -164,8 +164,9 @@ function porchRoom(k: Kit, s: Site) {
 
 function dormer(k: Kit, s: Site) {
   const [f, b] = [0.75, 5.35],
-    [l, r] = [0.35, 3.4],
-    [y, Y] = [6.92, 7.84],
+    // The roof rises to the ridge of the gable and ends there.
+    [l, r] = [0.35, 2.78],
+    [y, Y] = [6.92, 7.82],
     clad: Bands = [[99, hung]]
   side(k, s, P([l, b]), P([l, f]), { tops: y, base: 5.6, bands: clad })
   for (const [p, q, tops] of [
@@ -195,6 +196,7 @@ function dormer(k: Kit, s: Site) {
       )
     )
   k.box(l - 0.06, y, -(f + b) / 2, 0.06, 0.16, b - f + 0.2, '#eceae2')
+  k.box(r + 0.07, Y - 0.05, -(f + b) / 2, 0.06, 0.24, b - f + 0.12, '#eceae2')
 }
 
 export default {
@@ -231,10 +233,10 @@ export default {
           eaves,
         },
         {
-          u: [0.25, 3.45],
+          u: [0.25, 2.88],
           v: [0.68, 5.42],
           loose: true,
-          slopes: [[0.302, 0, 6.87]],
+          slopes: [[0.37, 0, 6.845]],
           paint: coat('felt:#56585a'),
           eaves: 6.9,
         },

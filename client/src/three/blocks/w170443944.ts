@@ -320,7 +320,11 @@ export default {
       )
       k.rod(south, ridge + 0.02, -middle, north, ridge + 0.02, -middle, 0.09, '#5b5046', 6)
       gutter(k, [0, 0], [wide, 0], eaves, slope, { trim: dark, tint: dark, out: 0.22 })
-      gutter(k, [north + bend, deep], [south - bend, deep], eaves, slope, { trim: dark, tint: dark, out: 0.22 })
+      gutter(k, [north + bend, deep + 0.012], [south - bend, deep + 0.012], eaves, slope, {
+        trim: dark,
+        tint: dark,
+        out: 0.22,
+      })
       for (const [x, long] of [
         [0.1, 1.05],
         [mid, 1.15],
