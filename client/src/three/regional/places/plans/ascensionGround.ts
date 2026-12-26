@@ -104,7 +104,7 @@ type Tree = NonNullable<PlacePlan['trees']>[number]
 const tree = (u: number, v: number, h: number, w: number, genus: string): Tree => [...point(u, v), h, w, genus]
 
 export default {
-  bounds: [-1215, -1587, -1152, -1485],
+  bounds: [-1215, -1586, -1160, -1484],
   trees: [
     tree(-12.83, 15.32, 12.1, 4.1, 'Taxus'),
     tree(4.22, 10.45, 11.6, 4.55, 'Taxus'),

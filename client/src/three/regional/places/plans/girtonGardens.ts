@@ -7,9 +7,9 @@ import type { PlacePlan } from '../../places'
 export default {
   bounds: [-1916, -2317, -1905, -2303],
   trees: [
-    // Around Wilderspin Close, including the pair beyond the turning head.
+    // Around Wilderspin Close. The crown 8 m north of the easternmost
+    // trunk is already in thorntonGardens.
     [-1959.9, -2693.5, 11.7, 10],
-    [-1894.1, -2648.6, 14.1, 8],
     [-1893.4, -2640.6, 12.8, 8],
     [-1941.6, -2635.9, 9.9, 7],
 

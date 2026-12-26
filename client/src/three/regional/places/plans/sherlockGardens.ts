@@ -5,7 +5,7 @@ import type { PlacePlan } from '../../places'
 // their OSM surfaces. Tree positions, sizes and species are estimates.
 // See the painter for sources and the street files for doors and gates.
 export default {
-  bounds: [-1060, -1700, -966, -1609],
+  bounds: [-1043, -1692, -972, -1614],
   trees: [
     [-1040.33, -1648.37, 7.3, 4.7],
     [-1045.68, -1642.74, 5.6, 3.9, 'Prunus'],
