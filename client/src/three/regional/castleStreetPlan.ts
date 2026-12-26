@@ -135,7 +135,7 @@ export const greenRail: Vec2[] = [
   [-291.8, -887.5],
   [-283.8, -876.2],
 ]
-export const greenTree = { at: [-295.6, -877.4] as Vec2, girth: 0.34 }
+export const greenTree = { at: [-295.6, -877.4] as Vec2, girth: 0.42 }
 export const greenShrubs: { at: Vec2; r: number; h: number }[] = [
   { at: [-286.4, -876], r: 1.0, h: 1.7 },
   { at: [-288.3, -876.2], r: 1.2, h: 2.0 },
@@ -155,6 +155,7 @@ export const castleStreetEdges: Solid[] = [
   ...[-1, 1].map((t) =>
     solidBox('castle-24-planter' + t, court, giles.mid + t * 6.95, giles.out / 2, 10, giles.out, 1.2)
   ),
+  solidBox('castle-24-rear-bay', frameAt([-223.7, -861], yawOf([-223.7, -861], [-233.7, -873.8])), 12.55, 0.24, 2.5, 0.48, 8), // prettier-ignore
   solidBox('castle-24-steps', court, giles.mid, giles.steps / 2, 3.2, giles.steps, 1),
   ...frontWalls.flatMap((points, i) => solidLine('castle-37-wall-' + i, points, 0.3, 1.45)),
   ...lodgeRails.flatMap((points, i) => solidLine('castle-42-rail-' + i, points, 0.1, 1.1)),
