@@ -29,10 +29,10 @@ import type { StreetStudy } from '../streetStudies'
 // finished, the front of 70, door colours, most garden edges and what cars stand on, the
 // sizes of side windows, and the places of lamps, poles and cars to a few metres.
 
-const orange = 'plain:#b2613e'
-const pantiles = 'pantile:#bb6640'
-const red = 'brick:#8c5847'
-const tan = 'dash:#b59e70'
+const orange = 'plain:#9c593c'
+const pantiles = 'pantile:#a95f3e'
+const red = 'brick:#80594a'
+const tan = 'dash:#ae9572'
 const buff = 'gault:#b9a374'
 const white = 'render:#e9e7df'
 const cream = 'render:#e3d9bd'
@@ -45,9 +45,12 @@ const room = (left: number, right: number, front: number, back: number, wing: Wi
   wing,
 })
 
+/** Boards between the back gardens, which run on further than anybody can see from the road. */
+const boards = { deep: 17, kind: 'fence', high: 1.6, gate: 'none' } as const
+
 /** Half of the forward part which 62 and 64 share, from left to right, and the whole of its roof. */
 const forward = ([left, right]: [number, number], under: [number, number]): Piece => ({
-  at: [left, right, -3, 0],
+  at: [left, right, -2.5, 0],
   under,
   wing: {
     eaves: 5.5,
@@ -60,7 +63,7 @@ const forward = ([left, right]: [number, number], under: [number, number]): Piec
 /** Rendered pairs of 6 to 22: low bays, doors at the outer ends, one buff stack between them. */
 const early: HomeChange = {
   cover: orange,
-  crest: '#a4553b',
+  crest: '#8f4f39',
   stackWall: buff,
   stackBand: 'brick:#a8573f',
   pots: 5,
@@ -74,6 +77,7 @@ const early: HomeChange = {
     [0.7, 1.25, 2],
   ],
   footway: 5.8,
+  yard: boards,
 }
 const coat = (wall: NonNullable<HomeOptions['wall']>): HomeChange => ({ wall, upper: wall, sides: wall })
 
@@ -100,6 +104,7 @@ const gablets: HomeChange = {
     gable: 'render:#e9e5d8',
   },
   upperWindows: [[0.17, 0.8, 1]],
+  yard: boards,
 }
 
 /** Roughcast pairs near Davy Road with red bricks at the corners. */
@@ -114,6 +119,7 @@ const quoined: HomeChange = {
   gutter: '#5a4a42',
   glazing: 'top',
   footway: 5.8,
+  yard: boards,
 }
 
 export default {
@@ -194,9 +200,11 @@ export default {
       eaves: 5.8,
       ridge: 8.25,
       depth: 7.7,
+      porch: 'canopy',
+      hood: '#d9d6cc',
       homes: [
         ['w430040673', 'L', { ...coat(tan), garden: 'hedge', drive: 'side', paint: '#7c3027' }],
-        ['w132705709', 'R', { ...coat('dash:#c0ad84'), garden: 'hedge', drive: 'side', paint: '#e6e4dc' }],
+        ['w132705709', 'R', { ...coat('dash:#bda883'), garden: 'hedge', drive: 'side', paint: '#e6e4dc' }],
       ],
     },
     // 20 and 22, broader. A box in the rear slope and a gable on the north end of 20.
@@ -229,9 +237,9 @@ export default {
     {
       type: 'gabletSemi',
       ...gablets,
-      wall: 'brick:#744b3e',
-      upper: 'brick:#744b3e',
-      sides: 'brick:#744b3e',
+      wall: 'brick:#6b4c41',
+      upper: 'brick:#6b4c41',
+      sides: 'brick:#6b4c41',
       edge: 0,
       eaves: 5.6,
       ridge: 8.3,
@@ -241,11 +249,7 @@ export default {
       crest: '#5b463c',
       bay: { apron: 'dash:#a89c84', base: 'dash:#a89c84', gable: 'render:#e9e5d8' },
       homes: [
-        [
-          'w430040779',
-          'L',
-          { frame: '#7a583a', garden: 'fence', drive: 'front', paint: '#6b4428' },
-        ],
+        ['w430040779', 'L', { frame: '#7a583a', garden: 'fence', drive: 'front', paint: '#6b4428' }],
         [
           'w132705705',
           'R',
@@ -373,7 +377,7 @@ export default {
       upper: tan,
       sides: tan,
       cover: orange,
-      crest: '#a4553b',
+      crest: '#8f4f39',
       roof: ['hip', 'gable'],
       homes: [
         [
@@ -390,7 +394,14 @@ export default {
         [
           'w170463202',
           'R',
-          { edge: 2, rear: [5.4, 6.8, 'gable'], loft: ['box'], garden: 'hedge', drive: 'front', paint: '#e6e3da' },
+          {
+            edge: 2,
+            rear: [5.4, 6.8, 'gable'],
+            loft: ['box'],
+            garden: 'hedge',
+            drive: 'front',
+            paint: '#e6e3da',
+          },
         ],
       ],
     },
@@ -406,6 +417,8 @@ export default {
       footway: 5.5,
       roof: 'gable',
       loft: ['box'],
+      porch: 'canopy',
+      hood: '#d9d6cc',
       homes: [
         ['w430040933', 'L', { ...coat(white), garden: 'wall', drive: 'side', paint: '#34495b' }],
         ['w170463193', 'R', { ...coat(white), garden: 'hedge', drive: 'none', paint: '#e9e7e0' }],
@@ -431,21 +444,21 @@ export default {
         ['w170463187', 'R', { ...coat(tan), garden: 'hedge', drive: 'side', paint: '#6a2d28' }],
       ],
     },
-    // 62 and 64. The middle comes forward by 3 m under one broad hip. The doors stand in the ends
-    // beside it below tiled porches. The mapped steps differ by half a metre, so both are drawn from
-    // their front walls.
+    // 62 and 64. The middle comes forward by 2.5 m under one broad hip. The doors stand in the ends
+    // beside it below tiled porches. The mapped steps differ by half a metre. Both follow the shorter.
     {
       type: 'wingPair',
       road: 'w1113730550',
       edge: 2,
       eaves: 5.5,
       ridge: 7.6,
-      depth: 5.7,
+      depth: 6.2,
       side: false,
       rear: false,
+      yard: boards,
       footway: 5.5,
       cover: pantiles,
-      crest: '#a4553b',
+      crest: '#8f4f39',
       gutter: black,
       quoins: false,
       stackWall: 'brick:#935341',
@@ -466,26 +479,26 @@ export default {
           'w170463205',
           'L',
           {
-            stretch: [2.75, 0, -3, 0],
+            stretch: [2.75, 0, -2.5, 0],
             main: [0, 7.05],
             stack: 'both',
             garden: 'fence',
             drive: 'none',
             paint: '#efeee9',
-            add: [forward([2.75, 7.05], [2.75, 11.55]), room(2, 7, 5.7, 11.4, 3)],
+            add: [forward([2.75, 7.05], [2.75, 11.55]), room(2, 7, 6.2, 11.4, 3)],
           },
         ],
         [
           'w430553419',
           'R',
           {
-            stretch: [0, 2.9, -3, 0],
+            stretch: [0, 2.9, -2.5, 0],
             main: [0, 7.4],
             stack: 'far',
             garden: 'fence',
             drive: 'none',
             paint: '#efeee9',
-            add: [forward([0, 4.5], [-4.3, 4.5]), room(0, 3.4, 5.7, 11.4, 3)],
+            add: [forward([0, 4.5], [-4.3, 4.5]), room(0, 3.4, 6.2, 11.4, 3)],
           },
         ],
       ],
@@ -503,7 +516,7 @@ export default {
       footway: 5.5,
       ridges: 'across',
       cover: pantiles,
-      crest: '#a4553b',
+      crest: '#8f4f39',
       gutter: black,
       stackWall: 'brick:#8a4c3b',
       stackBand: 'brick:#6f4032',
@@ -517,6 +530,7 @@ export default {
           {
             ...coat('render:#eceef0'),
             frame: '#4a5157',
+            flatBacks: true,
             doorStyle: 'none',
             porch: 'none',
             bay: { at: 0.6 },
@@ -537,6 +551,16 @@ export default {
                     left: { door: 0.8, lower: [[0.5, 0.45, 1]], upper: [[0.75, 0.9, 2]] },
                     rear: { upper: [[0.5, 1.2, 2]] },
                   },
+                },
+              },
+              // The same roof carried on into the older one, up to the valley between them.
+              {
+                at: [0, 3, 0.05, 7.6],
+                wing: {
+                  eaves: 5.6,
+                  ridge: 7.9,
+                  roof: 'hip',
+                  walls: { front: {}, left: {}, right: {}, rear: {} },
                 },
               },
               room(-3.5, 0, 7.6, 11, 3),
@@ -635,12 +659,13 @@ export default {
       depth: 8.5,
       footway: 5.8,
       roof: 'hip',
-      wall: 'brick:#93604d',
-      sides: 'brick:#93604d',
+      wall: 'brick:#85604f',
+      sides: 'brick:#85604f',
       cover: 'plain:#6d5247',
       stack: 'far',
       stackWall: 'brick:#8c5644',
       side: [5.3, 6.4, 'hip'],
+      yard: boards,
       homes: [
         [
           'w170461002',
@@ -658,17 +683,19 @@ export default {
       ridge: 7.4,
       depth: 6.6,
       footway: 5.8,
-      wall: 'brick:#9a5f49',
-      sides: 'brick:#9a5f49',
+      wall: 'brick:#8b604d',
+      sides: 'brick:#8b604d',
       cover: 'plain:#7a5546',
       side: false,
       rear: false,
+      yard: boards,
       stack: 'far',
       homes: [
         [
           'w170461004',
           'C',
           {
+            flatBacks: true,
             bay: { at: 0.8, wide: 2.2 },
             lower: [[0.2, 1.5, 2]],
             upperWindows: [
@@ -702,8 +729,8 @@ export default {
       upper: 'render:#d9d2c0',
       sides: 'render:#d9d2c0',
       split: 2.7,
-      cover: 'plain:#95503f',
-      crest: '#8d4b3b',
+      cover: 'plain:#85503f',
+      crest: '#7d4a3b',
       stack: 'none',
       bay: false,
       front: {
@@ -718,7 +745,8 @@ export default {
       },
       porch: 'lean',
       hood: 'plain:#8f5a48',
-      door: 4.0,
+      door: 4,
+      yard: boards,
       dormers: [[0.27, 1.7, 2]],
       lower: [[0.16, 1, 2]],
       upperWindows: [[0.27, 1.1, 2]],
@@ -756,7 +784,7 @@ export default {
       stack: 'none',
       stackWall: 'gault:#ab9566',
       bay: { shape: 'square', storeys: 1, wide: 2.4, out: 0.5, top: 'flat', lights: 4 },
-      gables: [{ wide: 2.7, at: 0.7, out: 0.3, wall: 'render:#e8e2cf', timber: '#5a4434' }],
+      gables: [{ wide: 2.6, at: 0.7, out: 0.3, top: 7.1, wall: 'render:#e8e2cf', timber: '#5a4434' }],
       upperWindows: [
         [0.2, 0.7, 1],
         [0.7, 1.5, 3],
@@ -828,6 +856,7 @@ export default {
         roof: 'hip',
         walls: { front: { lower: [[0.5, 2.3, 4]], upper: [[0.5, 1.5, 4]] }, left: {}, right: {} },
       },
+      door: 0.6,
       upperWindows: [[0.1, 0.6, 1]],
       homes: [
         [
@@ -835,7 +864,10 @@ export default {
           'RL',
           {
             at: [6.2],
-            each: { 0: { garden: 'hedge', drive: 'side' }, 1: { garden: 'hedge', drive: 'none' } },
+            each: {
+              0: { garden: 'open', drive: 'none', fences: [['hedge', [0.4, -7.3], [4.4, -7.3], 1.7]] },
+              1: { garden: 'open', drive: 'none', fences: [['hedge', [1.8, -7.3], [6.3, -7.3], 1.8]] },
+            },
           },
         ],
       ],
