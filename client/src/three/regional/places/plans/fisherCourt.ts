@@ -3,6 +3,7 @@ import { fisherSolids, toMap } from '../../fisherPlan'
 import type { PlacePlan } from '../../places'
 
 type Wall = NonNullable<PlacePlan['walls']>[0]
+type Solid = NonNullable<PlacePlan['solids']>[0]
 
 /** Middle of the brook from the avenue to the Cripps Building, from the 1 m survey. */
 export const brook: Vec2[] = [
@@ -93,18 +94,25 @@ export default {
   ways: ['w23659277', 'w158932464'],
   walls: [
     ...reaches.map((line, i): Wall => ['brook-' + i, line, 2 * brookHalf, 0.45]),
-    [
-      'evergreens',
-      [
-        [-218.6, -566.1],
-        [-224.9, -565.4],
-      ],
-      2.6,
-      1.6,
-    ],
     ['edging', edging, 0.1, 0.32],
   ],
-  solids: fisherSolids,
+  solids: [
+    ...fisherSolids,
+    // Leaves stand out all round the thick part of each shrub.
+    ...shrubs.map(([[x, z], size], i): Solid => {
+      const r = 0.42 * size
+      return [
+        'shrub-' + i,
+        [
+          [x - r, z - r],
+          [x + r, z - r],
+          [x + r, z + r],
+          [x - r, z + r],
+        ],
+        0.95 * size,
+      ]
+    }),
+  ],
   // Crowns in the 2019 survey, with each stem set beside the water. The kinds are not known.
   trees: [
     [-256.6, -552.9, 14.5, 8],

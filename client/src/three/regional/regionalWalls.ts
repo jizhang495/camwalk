@@ -106,6 +106,7 @@ import { westRoadHouseSolids } from './westRoadHousesPlan'
 import { westRoadMusicSolids } from './westRoadMusicPlan'
 import { toiletSolids } from './commonToiletsPlan'
 import { newSquareSolids } from './newSquarePlan'
+import { newCourtSolids } from './newCourtPlan'
 import { dollsCloseSolids } from './dollsClosePlan'
 import { eastHouseSolids } from './jesusEastHousePlan'
 import { lodgeSolids } from './mastersLodgePlan'
@@ -180,6 +181,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // the Old Library of St John's buttresses that stand outside the mapped outline.
 // The pavilion in the Scholars' Garden of St John's stands in a yew hedge, and the railings on
 // Sidgwick Avenue start at a gate pier.
+// New Court has buttresses, bays and planting outside its own.
 // 73 Sedgwick Street, Jubilee Terrace and Cavendish Place have gates, garden walls and fences.
 // The rows across the road from it have fences, a brick wall and cars, 1 and 2 Leah Manning Close
 // garden walls and boards, and the garage of 3 Wetenhall Road a gate.
@@ -268,6 +270,7 @@ export const regionalWalls = [
   ...scholarsGardenSolids,
   ...sidgwickRailingSolids,
   ...thirdCourtSolids,
+  ...newCourtSolids,
   ...stMartinSolids,
   ...suezHomesSolids,
   ...economicsSolids,

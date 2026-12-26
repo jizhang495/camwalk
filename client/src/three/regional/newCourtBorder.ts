@@ -1,6 +1,7 @@
 import type { Kit } from '../kit'
 import { absolute, terrain } from '../kit'
 import { clump, foliage, leafCard, leafyShrub } from '../plants'
+import { noise, shrubs } from './newCourtPlan'
 
 // The border on the Backs below the cloister, in late summer: yellow daisies
 // and heleniums, Russian sage, asters and grasses with low edging in front.
@@ -13,10 +14,6 @@ const green = foliage('#5d7a3f'),
   sage = foliage('#8d82b0'),
   cream = foliage('#dcdcc4')
 type Look = typeof green
-const noise = (i: number) => {
-  const f = Math.sin(i * 127.1 + 311.7) * 43758.5453
-  return f - Math.floor(f)
-}
 
 /** A leafy clump with its flowers scattered over the top. */
 export function flowering(
@@ -116,29 +113,6 @@ export function* border(k: Kit, from: number, to: number, back: number, front: n
   })
 }
 
-/** Middle of the shrubs before each pavilion: along the front, out from it, width and height. */
-const west = [-50.9, -49.2, -47.3, -45.6, -43.8, -42.1, -40.4, -38.7, -37.2],
-  east = [35.3, 37.1, 39, 40.8, 42.6, 44.3]
-const beside: [x: number, z: number, w: number, h: number][] = [
-  // Low and clipped by the path before the west pavilion, and round its corner.
-  ...west.map((x, i): [number, number, number, number] => [
-    x,
-    5.45 + 0.2 * noise(i),
-    2.7 + 0.5 * noise(i + 5),
-    1 + 0.3 * noise(i + 9),
-  ]),
-  [-51.2, 3.6, 1.9, 1],
-  [-51.2, 1.9, 1.7, 0.85],
-  // Taller laurels stand from the cloister to the oriel of the east pavilion.
-  ...east.map((x, i): [number, number, number, number] => [
-    x,
-    5.75 + 0.3 * noise(i + 20),
-    3.3 + 0.5 * noise(i + 25),
-    2.1 + 0.6 * noise(i + 29),
-  ]),
-  [46.4, 5.6, 2.4, 1.3],
-]
-
 /**
  * Evergreens in front of both pavilions, on 12 December 2011 in the west and on
  * 30 July 2016 in the east. The kinds and the spacing are estimates.
@@ -162,7 +136,7 @@ export function evergreens(k: Kit) {
           'aggregate:#5d4c3b'
         )
   })
-  beside.forEach(([x, z, w, h], i) =>
+  shrubs.forEach(([x, z, w, h], i) =>
     absolute(k, () =>
       leafyShrub(k, [x, k.ground(x, z), z], w, h, [dark, dark, green, dark, grey][i % 5], {
         seed: i,

@@ -44,6 +44,7 @@ import {
   type Point,
 } from './newCourtStone'
 import { foliage, leafCard } from '../plants'
+import { corner as angle, corners, westBay, wing as wingPlan } from './newCourtPlan'
 import { pitch } from './selwynStone'
 
 // The ranges of New Court: a gabled pavilion at each end of the front, with
@@ -432,10 +433,10 @@ function corner(k: Kit, u: number, v: number, turn: number, base = ground, tall 
     buttress(
       k,
       0,
-      0.62,
+      angle.wide,
       base,
       [
-        { top: 4.1, out: 0.95 },
+        { top: 4.1, out: angle.out },
         { top: 8.1, out: 0.78 },
         { top: 12.0, out: 0.6 },
         { top: 14.4, out: 0.42 },
@@ -496,9 +497,7 @@ export function* westRange(k: Kit) {
   const [w, e, s, n] = [-50.15, -36.05, 4.4, -21.25]
   k.at((w + e) / 2, 0, s, 0, () => gabled(k))
   yield
-  corner(k, w, s, -Math.PI / 4)
-  corner(k, e, s, Math.PI / 4)
-  corner(k, e, n, (3 * Math.PI) / 4)
+  for (const at of corners.west) corner(k, ...at)
   yield
   courtSide(k, [e, s], [e, n], false)
   yield
@@ -793,8 +792,8 @@ export function creeper(k: Kit, w: number, gaps: Gap[], seed: number, reach = 12
 
 /** The west front, simplified from the Royal Commission’s account of its bays. */
 function westFront(k: Kit) {
-  const face = -50.15,
-    wing = -48.45,
+  const { face, half, forward } = westBay,
+    wing = wingPlan.u,
     block = -51.3
   // A bay projects from the middle of the pavilion between angle buttresses.
   front(k, [face, -21.25], [face, 4.4], {
@@ -808,40 +807,40 @@ function westFront(k: Kit) {
       [22.5, 1],
     ]),
   })
-  const c = -8.4
-  k.at(face - 0.45, 0, c, -Math.PI / 2, () => {
+  const c = westBay.v
+  k.at(face - forward, 0, c, -Math.PI / 2, () => {
     const windows = pavilionRows.slice(1).map((r): Casement => ({ x: 0, n: 4, ...r }))
     windows.push({ x: -1.6, n: 1, ...pavilionRows[0] }, { x: 1.6, n: 1, ...pavilionRows[0] })
     pierced(
       k,
-      -3.1,
-      3.1,
+      -half,
+      half,
       ground,
       high.foot,
       ketton,
       windows.map((o) => hole(o))
     )
     for (const o of windows) casement(k, o, { fine: false })
-    k.at(-3.1, 0, 0, 0, () => {
-      bands(k, 6.2, ground)
-      battlements(k, 6.2, high)
+    k.at(-half, 0, 0, 0, () => {
+      bands(k, 2 * half, ground)
+      battlements(k, 2 * half, high)
     })
     for (const s of both) {
-      wall(k, s < 0 ? [-3.1, -0.45] : [3.1, 0], s < 0 ? [-3.1, 0] : [3.1, -0.45], (w) => {
+      wall(k, s < 0 ? [-half, -forward] : [half, 0], s < 0 ? [-half, 0] : [half, -forward], (w) => {
         quad(k, [0, ground, 0], [w, ground, 0], [w, 14.7, 0], [0, 14.7, 0], ketton)
       })
-      buttress(k, s * 3.1, 0.6, ground, [
-        { top: 4.1, out: 0.7 },
+      buttress(k, s * half, westBay.wide, ground, [
+        { top: 4.1, out: westBay.out },
         { top: 8.1, out: 0.55 },
         { top: 13.8, out: 0.35 },
       ])
-      pinnacle(k, s * 3.1, 0.06, { foot: 13.4, neck: 15.9, top: 18.1, half: 0.24 })
+      pinnacle(k, s * half, 0.06, { foot: 13.4, neck: 15.9, top: 18.1, half: 0.24 })
       // Blind panels tie the three wide windows together.
       for (const top of [7.95, 11.45])
         for (const x of [0.35, 1.05]) cinquefoil(k, s * x, top - 0.35, 0.3, top, 0.03, dressed, false)
     }
   })
-  corner(k, face, -21.25, (-3 * Math.PI) / 4)
+  for (const at of corners.front) corner(k, ...at)
   wall(k, [-48.45, -21.25], [face, -21.25], (w) => {
     quad(k, [0, ground, 0], [w, ground, 0], [w, high.foot, 0], [0, high.foot, 0], ketton)
     battlements(k, w, high)
@@ -859,10 +858,10 @@ function westFront(k: Kit) {
       [17.0, 2],
     ]),
   })
-  k.at(wing, 0, -40.4, -Math.PI / 2, () => {
-    for (const x of [4.4, 7.9, 11.4, 15.0])
-      buttress(k, x, 0.55, ground, [
-        { top: 4.1, out: 0.7 },
+  k.at(wing, 0, wingPlan.v, -Math.PI / 2, () => {
+    for (const x of wingPlan.at)
+      buttress(k, x, wingPlan.wide, ground, [
+        { top: 4.1, out: wingPlan.out },
         { top: 8.1, out: 0.5 },
         { top: 12.6, out: 0.3 },
       ])
@@ -900,7 +899,6 @@ function westFront(k: Kit) {
       { x: 4.35, n: 3, ...five[3] },
     ],
   })
-  for (const v of [n, s]) corner(k, block, v, v === n ? (-3 * Math.PI) / 4 : -Math.PI / 4, ground, true)
   wall(k, [block, s], [wing, s], (span) => {
     quad(k, [0, ground, 0], [span, ground, 0], [span, tall.foot, 0], [0, tall.foot, 0], ketton)
     battlements(k, span, tall)
@@ -965,9 +963,7 @@ export function* eastRange(k: Kit) {
   const [w, e, s, n] = [34.95, 49.2, 4.5, -21.25]
   k.at((w + e) / 2, 0, s, 0, () => gabled(k))
   yield
-  corner(k, w, s, -Math.PI / 4)
-  corner(k, e, s, Math.PI / 4)
-  corner(k, w, n, (-3 * Math.PI) / 4)
+  for (const at of corners.east) corner(k, ...at)
   yield
   courtSide(k, [w, n], [w, s], true)
   yield
@@ -1054,8 +1050,8 @@ function* riverFront(k: Kit) {
       [0.34, -0.5],
       [0.17, 0.25],
       [0.12, 0.34],
-      [0, 0.46],
-      [0, bank],
+      [-0.02, 0.46],
+      [-0.02, bank],
     ],
     dressed
   )

@@ -2,7 +2,7 @@ import { absolute, terrain, type Kit } from '../kit'
 import { foundationLevel } from '../foundations'
 import { border } from '../regional/newCourtBorder'
 import { gate } from '../regional/newCourtGate'
-import { cloister, datum, gatehouse, origin, paved, steps, yaw } from '../regional/newCourtPlan'
+import { borders, cloister, datum, gatehouse, origin, paved, steps, yaw } from '../regional/newCourtPlan'
 import { cloisterWalk } from '../regional/newCourtWalk'
 import type { BuildingDetail } from './types'
 
@@ -27,9 +27,8 @@ export default {
       if (k.scope === 'district') absolute(k, () => k.at(0, datum, 0, 0, () => paving(k)))
       else k.at(0, shift, 0, 0, () => paving(k))
       if (k.scope !== 'district') return
-      const { west, east, south } = cloister
-      for (const _ of border(k, west + 0.3, gatehouse.west - 1.1, south + 0.62, 6.75, 5));
-      for (const _ of border(k, gatehouse.east + 1.1, east - 0.3, south + 0.62, 6.75, 61));
+      const { runs, back, front } = borders
+      for (const [i, [l, r]] of runs.entries()) for (const _ of border(k, l, r, back, front, 5 + 56 * i));
       // Gravel runs from the path on the lawn to the foot of the steps.
       terrain(k, () =>
         k.convexGround(
@@ -82,7 +81,7 @@ function paving(k: Kit) {
       front = steps.top + 0.06 + i * steps.tread,
       back = front - (i ? steps.tread : 0.3),
       half = steps.half + 0.1
-    k.box(middle, top - 0.3, (front + back) / 2, half * 2, 0.6, front - back, riser)
+    k.box(middle, top - 0.31, (front + back) / 2, half * 2, 0.58, front - back, riser)
     k.box(
       middle,
       top - 0.02,

@@ -59,8 +59,8 @@ test('A walker can cross the cloister, the entrance and the way below the link',
     [
       'link',
       [
-        [passage.east - 1.5, -7.35],
-        [passage.west + 1.5, -7.35],
+        [passage.east - 1.5, -7.2],
+        [passage.west + 1.5, -7.2],
       ].map((p) => toMap(p as Vec2)),
     ],
     ['footbridge', [[-250, -568.6] as Vec2, [-243.7, -563.6] as Vec2]],

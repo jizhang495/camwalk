@@ -2,6 +2,7 @@ import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import type { OpenFloor } from './homePlan'
 import type { Floor } from './placeFloors'
+import { frameAt, solidBox, solidQuad, solidShrub, type Solid } from './solidSpans'
 
 // The plan of New Court at St John’s College, for its painters and for the
 // people who walk through its cloister. Nothing here draws. U runs east along
@@ -40,7 +41,14 @@ export const gatehouse = {
   front: 1.97,
   back: 1.75,
   side: 1.62,
+  /** Thickness of the walls, and how far the mouldings widen both arches at their outer face. */
+  thick: 0.6,
+  deep: 0.62,
+  splay: 0.58,
+  slope: 0.42,
 }
+/** The gates fold back against the side walls: distance from the wall, their depth and thickness. */
+export const gates = { gap: 0.34, depth: 1.92, thick: 0.09 }
 
 /** The square block in the middle of the ranges, with the way through it from the gate to the garden. */
 export const tower = {
@@ -53,6 +61,36 @@ export const tower = {
   walk: -0.2,
   half: 0.93,
 }
+
+const eighth = Math.PI / 4
+/** Buttresses across the corners of the ranges: place and turn. */
+export const corners: Record<'west' | 'front' | 'east', [u: number, v: number, turn: number][]> = {
+  west: [
+    [-50.15, 4.4, -eighth],
+    [-36.05, 4.4, eighth],
+    [-36.05, -21.25, 3 * eighth],
+  ],
+  /** Along the west front: the pavilion and the block at its north end. */
+  front: [
+    [-50.15, -21.25, -3 * eighth],
+    [-51.3, -49.1, -3 * eighth],
+    [-51.3, -40.4, -eighth],
+  ],
+  east: [
+    [34.95, 4.5, -eighth],
+    [49.2, 4.5, eighth],
+    [34.95, -21.25, -3 * eighth],
+  ],
+}
+export const corner = { wide: 0.62, out: 0.95 }
+/** Bay in the middle of the west front, with a buttress at each end. V is the middle of it. */
+export const westBay = { face: -50.15, v: -8.4, half: 3.1, forward: 0.45, wide: 0.6, out: 0.7 }
+/** Buttresses along the wing to the north of it, from its end at V. */
+export const wing = { u: -48.45, v: -40.4, at: [4.4, 7.9, 11.4, 15.0], wide: 0.55, out: 0.7 }
+/** Bay with the door of the tower, and the foot of the buttresses in front of it and at its sides. */
+export const doorBay = { half: 3.7, forward: 0.45, at: 3.22, wide: 0.62, out: 0.95, side: 0.56, back: -0.18 }
+/** Square foot of the turrets towards the garden: spacing from the axis and half its sides. */
+export const turrets = { span: 9.8, v: tower.north + 0.55, a: 1.76, b: 1.72 }
 
 /** Floor of the walk above the datum. It falls a little from the gate to both ends. */
 export const paved = (u: number) =>
@@ -86,10 +124,37 @@ for (const side of [-1, 1] as const) {
   })
   const g = gatehouse,
     out = side < 0 ? g.west - 0.2 : g.east + 0.2,
-    edges = (half: number): Vec2 => (side < 0 ? [out, g.middle - half] : [g.middle + half, out])
+    wall = side < 0 ? g.west + g.thick : g.east - g.thick,
+    leaf = wall - side * (gates.gap + gates.thick / 2),
+    aside = (u: number) => g.middle + side * u
   const walk = (cloister.north + cloister.thick + cloister.south - cloister.thick) / 2
-  solid.push(rect(...edges(g.front), walk + g.side, g.south + 0.75))
-  solid.push(rect(...edges(g.back), g.north - 0.6, walk - g.side))
+  const s = g.south - g.deep,
+    n = g.north + g.thick
+  // Both corners follow the splays of the arches and leave the hall open up to its walls.
+  const corners: Vec2[][] = [
+    [
+      [out, g.south + 0.9],
+      [aside(g.front + g.splay), g.south + 0.9],
+      [aside(g.front + g.splay), g.south],
+      [aside(g.front), s],
+      [leaf, s],
+      [leaf, s - 0.05 - gates.depth],
+      [wall, s - 0.05 - gates.depth],
+      [wall, walk + g.side],
+      [out, walk + g.side],
+    ],
+    [
+      [out, walk - g.side],
+      [wall, walk - g.side],
+      [wall, n],
+      [aside(g.back), n],
+      [aside(g.back + g.slope), g.north + 0.14],
+      [aside(3.74), g.north],
+      [aside(3.74), g.north - 0.8],
+      [out, g.north - 0.8],
+    ],
+  ]
+  for (const ring of corners) solid.push(ring.map(toMap))
 }
 const middle = (cloister.north + cloister.thick + cloister.south - cloister.thick) / 2
 /** The ways through the walls: along the walk, through the gate and on through the tower. */
@@ -198,3 +263,87 @@ export const newCourtCeilings = (
   low: datum + low,
   high: datum + high,
 }))
+
+// ---- Planting in front of the cloister and of both pavilions
+export const noise = (i: number) => {
+  const f = Math.sin(i * 127.1 + 311.7) * 43758.5453
+  return f - Math.floor(f)
+}
+/** Flower borders below the cloister: both ends, and the depths at the wall and at the path. */
+export const borders = {
+  runs: [
+    [cloister.west + 0.3, gatehouse.west - 1.1],
+    [gatehouse.east + 1.1, cloister.east - 0.3],
+  ] as Vec2[],
+  back: cloister.south + 0.62,
+  front: 6.75,
+  /** Front of the tall plants in the back row. */
+  tall: 5.2,
+}
+const westRow = [-50.9, -49.2, -47.3, -45.6, -43.8, -42.1, -40.4, -38.7, -37.2],
+  eastRow = [35.3, 37.1, 39, 40.8, 42.6, 44.3]
+/** Middle of the shrubs before each pavilion: along the front, out from it, width and height. */
+export const shrubs: [x: number, z: number, w: number, h: number][] = [
+  // Low and clipped by the path before the west pavilion, and round its corner.
+  ...westRow.map((x, i): [number, number, number, number] => [
+    x,
+    5.45 + 0.2 * noise(i),
+    2.7 + 0.5 * noise(i + 5),
+    1 + 0.3 * noise(i + 9),
+  ]),
+  [-51.2, 3.6, 1.9, 1],
+  [-51.2, 1.9, 1.7, 0.85],
+  // Taller laurels stand from the cloister to the oriel of the east pavilion.
+  ...eastRow.map((x, i): [number, number, number, number] => [
+    x,
+    5.75 + 0.3 * noise(i + 20),
+    3.3 + 0.5 * noise(i + 25),
+    2.1 + 0.6 * noise(i + 29),
+  ]),
+  [46.4, 5.6, 2.4, 1.3],
+]
+
+/** What stands outside both outlines: buttresses, the bays between them, turrets and planting. */
+function solidsOutside(): Solid[] {
+  const at = (u: number, v: number, turn: number) => frameAt(toMap([u, v]), yaw + turn)
+  /** A piece that stands `out` in front of a wall. */
+  const foot = (id: string, frame: ReturnType<typeof frameAt>, x: number, w: number, out: number, from = 0) =>
+    solidBox('new-court-' + id, frame, x, from + out / 2, w, out, 3)
+  const front = at(westBay.face, westBay.v, -Math.PI / 2),
+    side = at(wing.u, wing.v, -Math.PI / 2),
+    door = at(tower.axis, tower.south, 0),
+    both = [-1, 1]
+  return [
+    ...Object.entries(corners).flatMap(([name, list]) =>
+      list.map((c, i) => foot(`corner-${name}-${i}`, at(...c), 0, corner.wide, corner.out))
+    ),
+    foot('west-bay', front, 0, 2 * westBay.half, westBay.forward),
+    ...both.map((s) =>
+      foot(`west-bay${s}`, front, s * westBay.half, westBay.wide, westBay.out, westBay.forward)
+    ),
+    ...wing.at.map((x, i) => foot('wing-' + i, side, x, wing.wide, wing.out)),
+    ...both.flatMap((s) => {
+      const { half, forward, at: x, wide, out, side: deep, back } = doorBay
+      const inner = tower.walk - tower.axis + s * tower.half
+      return [
+        foot('door' + s, door, (inner + s * half) / 2, Math.abs(s * half - inner), forward),
+        foot('door-buttress' + s, door, s * x, wide, out, forward),
+        solidBox(`new-court-door-side${s}`, door, s * (half + out / 4), forward + back, out / 2, deep, 3),
+      ]
+    }),
+    ...both.map((s) => {
+      const { span, v, a, b } = turrets,
+        u = tower.axis + s * span
+      return solidQuad('new-court-turret' + s, rect(u - a, u + a, v - b, v + b) as [Vec2, Vec2, Vec2, Vec2], 3)
+    }),
+    ...borders.runs.map(([l, r], i) =>
+      solidQuad(
+        'new-court-border-' + i,
+        rect(l, r, borders.back, borders.tall) as [Vec2, Vec2, Vec2, Vec2],
+        1.2
+      )
+    ),
+    ...shrubs.flatMap(([x, z, w, h], i) => solidShrub('new-court-shrub-' + i, toMap([x, z]), w, h)),
+  ]
+}
+export const newCourtSolids = solidsOutside()

@@ -31,6 +31,7 @@ import {
   sweep,
 } from '../regional/fisherParts'
 import {
+  benchOn,
   cloisterWall,
   datum,
   frame,
@@ -42,6 +43,8 @@ import {
   piers,
   posts,
   toMap,
+  rough,
+  windowFace,
 } from '../regional/fisherPlan'
 import type { BuildingDetail } from './types'
 
@@ -197,7 +200,7 @@ function paint(k: Kit, site: Feature) {
       const x = (v: number) => (Math.abs(v - a[1]) / len - 0.5) * w
       const [l, r] = [x(passage.south), x(passage.north)].sort((p, q) => p - q)
       const base = foot(a, b)
-      masonry(k, w, base, sill, stone, [opening((l + r) / 2, r - l, base, soffit + 0.05, 0.3)], '#d9d4c6')
+      masonry(k, w, base, sill, stone, [opening((l + r) / 2, r - l, base, soffit + 0.04, 0.3)], '#d9d4c6')
     })
   flat(
     k,
@@ -448,13 +451,13 @@ function cloister(k: Kit, roof: (p: Vec2) => number) {
   // Rough-faced wall, turning towards the lawn once in each bay.
   const street = k.scope === 'district'
   const floor = (p: Vec2) => (street ? terrainHeight(...toMap(p)) : 1) + datum
-  const wall = cloisterWall.slice(4)
-  for (let i = 1; i < wall.length; i++) {
-    const [a, b] = [wall[i - 1], wall[i]],
+  for (let i = 1; i < rough.length; i++) {
+    const [a, b] = [rough[i - 1], rough[i]],
       base = Math.min(floor(a), floor(b)) - 0.15
     along(k, a, b, (w) => {
       const y = (floor(a) + floor(b)) / 2
-      const facet = i % 3 === 2 && i < 10
+      const facet = windowFace(i),
+        long = benchOn(i)
       const o = opening(-0.15, 0.78, y + 0.92, y + 2.05, 0.1)
       masonry(k, w, base, soffit, roach, facet ? [o] : [])
       if (facet) {
@@ -462,8 +465,7 @@ function cloister(k: Kit, roof: (p: Vec2) => number) {
         k.tri([0.14, o.sill, 0.012], [0.21, o.sill, 0.012], [0.21, y + 0.42, 0.004], '#6d675b')
       }
       // Seat of hardwood boards on steel brackets.
-      if (!facet && w > 1.5) {
-        const long = Math.min(3.3, w - 0.35)
+      if (long) {
         for (let j = 0; j < 4; j++) k.box(0, y + 0.44, 0.13 + j * 0.1, long, 0.035, 0.085, hardwood)
         for (const h of [0.66, 0.77]) k.box(0, y + h, 0.075, long, 0.09, 0.035, hardwood, -0.15)
         for (let j = 0; j < 3; j++) k.box((j - 1) * long * 0.42, y + 0.36, 0.22, 0.05, 0.13, 0.42, gutter)

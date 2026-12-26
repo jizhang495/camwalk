@@ -196,6 +196,29 @@ export const tables: [u: number, v: number, along: 'u' | 'v'][] = [
   [39.8, 14.9, 'v'],
   [31.2, 28.2, 'u'],
 ]
+type Seat = [x: number, z: number, yaw: number]
+/** Chairs round a table and the length of the bench on its other side, in the frame of the table. */
+const settings: { chairs: Seat[]; bench?: [x: number, z: number, w: number] }[] = [
+  {
+    chairs: [
+      [-0.6, -0.86, 0],
+      [0.1, -0.95, 0.14],
+      [0.75, -0.84, -0.06],
+      [1.5, 0.05, -Math.PI / 2],
+    ],
+    bench: [0, 0.82, 1.5],
+  },
+  {
+    chairs: [
+      [-0.55, 0.85, Math.PI],
+      [0.5, 0.88, Math.PI - 0.12],
+      [-0.5, -0.86, 0.1],
+      [0.55, -0.85, 0],
+      [-1.45, -0.1, Math.PI / 2],
+    ],
+  },
+]
+export const seatsAt = (table: number) => settings[table % 2]
 export const redBenches: [u: number, v: number][] = [
   [11.4, 15],
   [28.8, 22.1],
@@ -204,6 +227,25 @@ export const oakBenches: [u: number, v: number, length: number][] = [
   [15.2, 17.6, 2.9],
   [10.3, 26.3, 2.9],
 ]
+
+export const noise = (i: number) => {
+  const f = Math.sin(i * 91.7 + 47.3) * 43758.5453
+  return f - Math.floor(f)
+}
+/** Sweet box and witch hazel below the redwoods, in rows. Every seventeenth plant is a tall hazel. */
+export const understorey: { u: number; v: number; i: number; hazel: boolean }[][] = []
+export const hazel = { w: 1.7, h: 1.8 }
+for (let v = 39.6, i = 0; v < 47.4; v += 1.1) {
+  const row: (typeof understorey)[0] = []
+  for (let u = 3.6; u < 41.8; u += 1.2) {
+    i++
+    const a = u + 0.5 * (noise(i) - 0.5)
+    // Leave the paved way from the tower and the stems of the trees clear.
+    if (Math.abs(a - 34.4) < 1.9) continue
+    row.push({ u: a, v: v + 0.4 * (noise(i + 300) - 0.5), i, hazel: i % 17 === 0 })
+  }
+  understorey.push(row)
+}
 
 /** Level of the garden at a point: a raised piece where there is one, or the ground. */
 export function surface(u: number, v: number) {

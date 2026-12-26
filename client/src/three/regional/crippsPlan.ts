@@ -596,6 +596,18 @@ export const flights: { arm: ArmName; rect: Rect; up: -1 | 1 }[] = [
   { arm: 'brook', rect: [8.8, 13.2, -6.1, -3.9], up: -1 },
   { arm: 'brook', rect: [37.5, 41.9, -6.1, -3.9], up: -1 },
 ]
+/**
+ * The straight part of an open stair: it climbs from `start` to `end` over the half of the
+ * platform with the lower V, up to a half landing with standing room below it.
+ */
+export function flightOf({ arm, rect: [u0, u1, v0, v1], up }: (typeof flights)[number]) {
+  const start = up > 0 ? u0 : u1,
+    foot = paving[arm](start) - cloister + 0.51
+  const tread = 0.28,
+    riser = 0.168,
+    count = Math.round((soffit - 0.5 - foot) / riser)
+  return { start, end: start + up * count * tread, near: (v0 + v1) / 2, foot, count, tread, riser }
+}
 for (const [front, back, side] of [
   [0.15, -3.4, 'front'],
   [-5.6, -9.75, 'back'],
@@ -791,22 +803,33 @@ for (let i = 0, n = 14; i < n; i++) {
 }
 export const crippsFloors = paved.map(({ floor }) => floor)
 
+/** West end of the rooms of the middle range, behind the window beside it. */
+export const middleEnd = { u: -3.9, v: -2.25 }
+/** The main stair winds up behind a round wall. Its foot lies in a recess beside the hall. */
+export const winding = { u: 22.65, v: -4.75, r: 1.27, thick: 0.2, wall: 22.62, south: -1.9, east: 23.95 }
+const turn = (part: number): Vec2 => {
+  const a = Math.PI * (1 + part),
+    r = winding.r + winding.thick / 2
+  return [winding.u + r * Math.cos(a), winding.v + r * Math.sin(a)]
+}
+
 /** The stone rooms behind the cloister, with the round wall of the main stair. */
 export const block: Vec2[] = [
   // A low wall closes the deep window at this end.
   [-2.9, -0.32],
   [0, -0.32],
   [0, -0.02],
-  [23.9, -0.02],
-  [23.9, -4.5],
-  [23.55, -5.5],
-  [22.7, -6.1],
-  [21.9, -5.9],
+  [winding.east, -0.02],
+  [winding.east, winding.south],
+  [winding.wall, winding.south],
+  [winding.wall, winding.v],
+  ...[1, 0.75, 0.5, 0.25].map(turn),
   [21.4, -5.2],
   [19, -5.2],
   [19, inner.middle],
-  [-4, inner.middle],
-  [-5.6, -3.6],
+  [middleEnd.u, inner.middle],
+  [middleEnd.u, middleEnd.v],
+  [-2.9, middleEnd.v],
 ]
 const corners = ([a, b, c, d]: Rect): Vec2[] => [
   [a, d],
@@ -822,11 +845,12 @@ function footings(name: ArmName) {
   const under = (side: 'front' | 'back', u: number) => rooms?.side === side && u > rooms.from && u < rooms.to
   const piers = (bays: Bay[], side: 'front' | 'back') =>
     bays
-      .filter(({ kind, from, to }) => kind === 'pier' && !under(side, (from + to) / 2))
-      .map(
-        ({ from, to }): Rect =>
-          side === 'front' ? [from, to, front - deep, front] : [from, to, back, back + deep]
-      )
+      // Beside the rooms only the last pier stands clear of their walls. It is not as deep.
+      .filter(({ kind, from, to }) => kind === 'pier' && !(under(side, from) && under(side, to)))
+      .map(({ from, to }): Rect => {
+        const far = under(side, (from + to) / 2) ? 0.95 : deep
+        return side === 'front' ? [from, to, front - far, front] : [from, to, back, back + far]
+      })
   // Below the rooms the window seats stand on the ground.
   const seats = (bays: Bay[], side: 'front' | 'back') =>
     bays
@@ -851,11 +875,33 @@ const solids: Record<string, Vec2[][]> = {
   ],
   [west]: [
     ...(['brook', 'garden'] as const).flatMap(footings),
-    ring('garden', corners([-5.2, 54.1, -10.5, inner.garden])),
+    ring('garden', [
+      [-5.2, inner.garden],
+      [54.1, inner.garden],
+      [54.1, arms.garden.back],
+      // People can step up to the glass in the two broad slots.
+      ...arms.garden.backs
+        .filter(({ kind, from, to }) => kind === 'slot' && to - from > 1.2)
+        .reverse()
+        .flatMap(({ from, to, back = 0 }): Vec2[] => [
+          [to, arms.garden.back],
+          [to, arms.garden.back + back],
+          [from, arms.garden.back + back],
+          [from, arms.garden.back],
+        ]),
+      [-5.2, arms.garden.back],
+    ]),
   ],
   [lodge]: [...lodgeRooms, lodgeWall].map((span) => lodgeRing(span)),
 }
-for (const { arm, rect } of flights) solids[arms[arm].site].push(ring(arm, corners(rect)))
+for (const flight of flights) {
+  const { arm, rect } = flight,
+    { start, end, near } = flightOf(flight)
+  solids[arms[arm].site].push(
+    ring(arm, corners([rect[0], rect[1], near, rect[3]])),
+    ring(arm, corners([Math.min(start, end), Math.max(start, end), rect[2], near]))
+  )
+}
 
 /** The way through the whole building, and the ways into it from the courts. */
 export const crippsWalks: Record<string, Vec2[][]> = {
@@ -1014,8 +1060,11 @@ export const beams: { arm: ArmName; side: 'front' | 'back'; from: number; to: nu
   { arm: 'middle', side: 'back', from: 25.7, to: 28.3, slope: false },
   { arm: 'brook', side: 'front', from: 4.4, to: 42.2, slope: true },
 ]
-/** Section of a beam: its middle inside the edge and above the paving, its depth and height. */
-export const beam = { inset: 0.34, y: 0.56, d: 0.34, h: 0.5 }
+/**
+ * Section of a beam: its middle inside the edge and above the paving, its depth and height. The
+ * upper part of the stone slope outside it stands above a low bank as far out as `bank`.
+ */
+export const beam = { inset: 0.34, y: 0.56, d: 0.34, h: 0.5, bank: 0.2 }
 /** Flower pot in the way in from Merton Court. */
 export const pots: Vec2[] = [at('brook', 32.6, -10.6)]
 export const crippsSolids: Solid[] = [
@@ -1031,8 +1080,9 @@ export const crippsSolids: Solid[] = [
     )
   ),
   ...pots.map((place, i) => solidPost('cripps-pot-' + i, place, 0.6, 0.5)),
-  ...beams.flatMap(({ arm, side, from, to }, i) => {
-    const v = arms[arm][side] - (side === 'front' ? beam.inset : -beam.inset)
+  ...beams.flatMap(({ arm, side, from, to, slope }, i) => {
+    const [back, front] = [beam.inset + beam.d / 2, slope ? beam.bank : beam.d / 2 - beam.inset]
+    const v = arms[arm][side] + ((side === 'front' ? 1 : -1) * (front - back)) / 2
     return gaps(arm, side, from, to).flatMap(([a, b], j) =>
       solidLine(
         `cripps-beam-${i}-${j}`,
@@ -1040,7 +1090,7 @@ export const crippsSolids: Solid[] = [
           [a, v],
           [b, v],
         ]),
-        beam.d,
+        front + back,
         beam.y + beam.h / 2
       )
     )

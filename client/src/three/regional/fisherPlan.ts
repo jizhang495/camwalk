@@ -117,11 +117,35 @@ export const posts: Quad[] = [27.05, 27.75].map((v) => [
   [0.1, v + 0.32],
 ])
 
+/** Seats of hardwood boards along the rough wall, one on each long face between the windows. */
+export const bench = { long: 3.3, deep: 0.44, end: 0.35 }
+export const rough = cloisterWall.slice(4)
+/** Whether the face that ends at point i of the rough wall has the narrow window. */
+export const windowFace = (i: number) => i % 3 === 2 && i < 10
+/** Length of the seat on that face, or nothing. */
+export const benchOn = (i: number) => {
+  const [a, b] = [rough[i - 1], rough[i]],
+    w = Math.hypot(b[0] - a[0], b[1] - a[1])
+  return !windowFace(i) && w > 1.5 ? Math.min(bench.long, w - bench.end) : undefined
+}
+const benches: [string, Quad, number][] = rough.slice(1).flatMap((b, i): [string, Quad, number][] => {
+  const a = rough[i],
+    w = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    long = benchOn(i + 1)
+  if (!long) return []
+  const on = (s: number): Vec2 => {
+    const t = 0.5 + (s * long) / (2 * w)
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+  }
+  return [['bench-' + i, slab(on(-1), on(1), bench.deep).map(toMap) as Quad, 0.8]]
+})
+
 const world = (q: Quad) => q.map(toMap) as Quad
 /** What walkers go round in the open parts, each a convex outline. */
 export const fisherSolids: [name: string, outline: Quad, height: number][] = [
   ...pairs.flatMap((v, i) => piers(v).map((q, j): [string, Quad, number] => [`pier-${i}-${j}`, world(q), 3])),
   ...posts.map((q, i): [string, Quad, number] => ['post-' + i, world(q), 3]),
+  ...benches,
 ]
 
 /** Ceilings over the open parts, in metres above the ground of the walk. */

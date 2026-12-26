@@ -23,7 +23,7 @@ import {
   seatBeams,
 } from './crippsGround'
 import { mertonCourt } from './crippsLodge'
-import { arms, inner, levels, type ArmName } from './crippsPlan'
+import { arms, inner, levels, middleEnd, type ArmName } from './crippsPlan'
 
 // The two map buildings of the Cripps Building at St John's, put together from
 // the shared bays. Each is drawn on its own, as they load by district.
@@ -57,7 +57,8 @@ export function eastGround(k: Kit) {
     for (const z of [-1.5, -8.1])
       k.cyl(28.8, (roof + slabs.low) / 2, z, 0.13, 0.13, slabs.low - roof, stone, 10)
   })
-  rooms(k, 'long', [2.62, 48.25], inner.long, -9.05, {
+  // They start at the common room, so that no gap leads out to the water between them.
+  rooms(k, 'long', [1.55, 48.25], inner.long, -9.05, {
     stairs: [
       { at: [10.85, 12], up: -1 },
       { at: [31.1, 32.35], up: 1 },
@@ -67,7 +68,7 @@ export function eastGround(k: Kit) {
   })
   commonRoom(k)
   // Rooms of the middle range, with a stair behind the notch at their east end.
-  rooms(k, 'middle', [-3.9, 0], inner.middle, -2.25, { doors: [-1.2] })
+  rooms(k, 'middle', [middleEnd.u, 0], inner.middle, middleEnd.v, { doors: [-1.2] })
   rooms(k, 'middle', [0, 19], inner.middle, -0.62, { doors: [11.2] })
   rooms(k, 'middle', [19, 21.45], -5.15, -0.62)
   inArm(k, 'middle', () => {
@@ -75,7 +76,7 @@ export function eastGround(k: Kit) {
       stand(k, [19 + i * 0.05, 20.3 - i * 0.3, -6.35, -5.2], -1, -0.38 + (i + 1) * 0.17, white)
   })
   // The edge stone of the hall, above the slope to the Fisher Building.
-  inArm(k, 'middle', () => stand(k, [31.65, 31.95, -6.2, -1.8], -1.4, -0.39, concrete))
+  inArm(k, 'middle', () => stand(k, [31.65, 31.94, -6.2, -1.86], -1.4, -0.39, concrete))
   roundStair(k)
   seatBeams(k, 'w158932407')
   kerb(k, 'long', 'front', 0.4, 14.1)

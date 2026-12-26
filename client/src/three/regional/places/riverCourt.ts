@@ -10,8 +10,10 @@ import {
   flight,
   garden,
   gardenYaw,
+  hazel,
   kindAt,
   levels,
+  noise,
   oakBenches,
   oval,
   plots,
@@ -19,9 +21,11 @@ import {
   redBenches,
   rill,
   rise,
+  seatsAt,
   surface,
   tables,
   terraces,
+  understorey,
   walk,
   type Kind,
   type Leaf,
@@ -50,10 +54,6 @@ const riven = 'flags:#eedfbe',
   oak = 'matte:#c39a66',
   oakShade = 'matte:#a98252'
 
-const noise = (i: number) => {
-  const f = Math.sin(i * 91.7 + 47.3) * 43758.5453
-  return f - Math.floor(f)
-}
 const box = ([u0, u1, v0, v1]: Plot): Vec2[] =>
   [
     [u0, v0],
@@ -394,20 +394,14 @@ function* perennials(k: Kit) {
 }
 
 /** Sweet box and witch hazel below the redwoods. */
-function* understorey(k: Kit) {
+function* underRedwoods(k: Kit) {
   const box = foliage('#547a38'),
-    hazel = foliage('#7d8f42')
-  let i = 0
-  for (let v = 39.6; v < 47.4; v += 1.1) {
-    for (let u = 3.6; u < 41.8; u += 1.2) {
-      i++
-      const a = u + 0.5 * (noise(i) - 0.5),
-        b = v + 0.4 * (noise(i + 300) - 0.5)
-      // Leave the paved way from the tower and the stems of the trees clear.
-      if (Math.abs(a - 34.4) < 1.9) continue
-      const [x, z] = garden([a, b])
+    leaves = foliage('#7d8f42')
+  for (const row of understorey) {
+    for (const { u, v, i, hazel: tall } of row) {
+      const [x, z] = garden([u, v])
       rigid(k, k.ground(x, z), () => {
-        if (i % 17 === 0) leafyShrub(k, [x, 0, z], 1.7, 1.8, hazel, { seed: i, cards: 80, size: 0.42 })
+        if (tall) leafyShrub(k, [x, 0, z], hazel.w, hazel.h, leaves, { seed: i, cards: 80, size: 0.42 })
         else if (i % 3)
           clump(k, [x, -0.02, z], 0.42 + 0.2 * noise(i + 70), 1.15, noise(i) < 0.5 ? '#668a48' : '#557540', {
             seed: i,
@@ -449,25 +443,9 @@ function table(k: Kit, u: number, v: number, turn: boolean, seed: number) {
     for (let i = 0; i < 9; i++) k.box(0, 0.735, -0.44 + i * 0.11, 2.05, 0.024, 0.092, red)
     k.box(0, 0.7, 0, 1.9, 0.05, 0.84, red)
     for (const s of [-1, 1]) for (const t of [-1, 1]) k.box(s * 0.9, 0.35, t * 0.4, 0.045, 0.7, 0.045, red)
-    if (seed % 2)
-      for (const [x, z, yaw] of [
-        [-0.55, 0.85, Math.PI],
-        [0.5, 0.88, Math.PI - 0.12],
-        [-0.5, -0.86, 0.1],
-        [0.55, -0.85, 0],
-        [1.45, 0.1, -Math.PI / 2],
-      ])
-        chair(k, x, z, yaw)
-    else {
-      for (const [x, z, yaw] of [
-        [-0.6, -0.86, 0],
-        [0.1, -0.95, 0.14],
-        [0.75, -0.84, -0.06],
-        [1.5, 0.05, -Math.PI / 2],
-      ])
-        chair(k, x, z, yaw)
-      slatted(k, 0, 0.82, 1.5)
-    }
+    const { chairs, bench } = seatsAt(seed)
+    for (const seat of chairs) chair(k, ...seat)
+    if (bench) slatted(k, ...bench)
   })
 }
 function slatted(k: Kit, x: number, z: number, w: number) {
@@ -588,7 +566,7 @@ const place: Place = {
         if (part[1] - part[0] > 0.05) pave(k, box(part), -0.006, finish.soil)
     }
     yield
-    yield* understorey(k)
+    yield* underRedwoods(k)
     for (const [i, [u, v, line]] of tables.entries()) table(k, u, v, line === 'v', i)
     for (const [u, v] of redBenches) stand(k, u, v, true, () => slatted(k, 0, 0, 1.5))
     for (const [u, v, w] of oakBenches) stand(k, u, v, false, () => bench(k, w))

@@ -7,6 +7,7 @@ import {
   beam,
   beams,
   cloister,
+  flightOf,
   flights,
   gaps,
   hedge,
@@ -16,6 +17,7 @@ import {
   pots,
   soffit,
   spot,
+  winding,
   type Arm,
   type ArmName,
   type Bay,
@@ -61,7 +63,8 @@ export function cloisterFloor(k: Kit, site: string) {
       // The riser below the edge of the paving.
       const [x, , z] = mid(p, q, 0.5)
       k.at(x, 0, z, Math.atan2(p[2] - q[2], q[0] - p[0]), () => {
-        k.box(0, p[1] - cloister - 0.355, 0, w, 0.7, 0.05, white)
+        // The ends stay 1 cm inside the piers beside them.
+        k.box(0, p[1] - cloister - 0.355, 0, w - 0.02, 0.7, 0.05, white)
       })
       for (let i = 0; i < steps; i++) {
         // The first tread lies one riser below the head.
@@ -69,8 +72,8 @@ export function cloisterFloor(k: Kit, site: string) {
         const [x, , z] = mid(mid(p, s, t), mid(q, r, t), 0.5)
         const y = p[1] - ((i + 1) * drop) / (steps + 0) + drop / steps / 2 - cloister
         k.at(x, 0, z, Math.atan2(p[2] - q[2], q[0] - p[0]), () => {
-          k.box(0, y - 0.6, 0, w, 1.2, run / steps + 0.02, white)
-          k.box(0, y - 0.015, 0, w, 0.036, run / steps + 0.05, 'flags:#dccbad')
+          k.box(0, y - 0.6, 0, w - 0.02, 1.2, run / steps + 0.02, white)
+          k.box(0, y - 0.015, 0, w - 0.02, 0.036, run / steps + 0.05, 'flags:#dccbad')
         })
       }
     }
@@ -171,7 +174,7 @@ export function rooms(
       // The flight starts across the opening and goes on behind the wall.
       for (let i = 0; i < 4; i++) {
         const start = up > 0 ? a + 0.25 + i * 0.28 : b - 0.25 - i * 0.28
-        const end = up > 0 ? b : a
+        const end = up > 0 ? b - 0.01 : a + 0.01
         stand(
           k,
           [Math.min(start, end), Math.max(start, end), deep, deep + s * 1.05],
@@ -193,7 +196,8 @@ export function rooms(
 
 /** An open concrete stair, which starts from a low platform and turns up through the soffit. */
 export function openStairs(k: Kit, site: string) {
-  for (const { arm, rect, up } of flights) {
+  for (const flight of flights) {
+    const { arm, rect, up } = flight
     if (arms[arm].site !== site) continue
     const [u0, u1, v0, v1] = rect
     // The floor goes on below the flight, with the same falls as the walk beside it.
@@ -211,21 +215,17 @@ export function openStairs(k: Kit, site: string) {
       const width = u1 - u0
       const span = (a: number, b: number): Vec2 => [Math.min(along(a), along(b)), Math.max(along(a), along(b))]
       // Three levels of the platform. The flight rises beside it.
-      const near = (v0 + v1) / 2
+      const { start, near, foot: y, count, tread, riser } = flightOf(flight)
       for (const [a, b, top] of [
         [0, 0.8, 0.17],
         [0.8, width - 0.8, 0.34],
         [width - 0.8, width, 0.51],
       ]) {
         const [l, r] = span(a, b)
-        const y = paving[arm]((l + r) / 2) - cloister
-        stand(k, [l, r, near, v1], y - 0.8, y + top, concrete)
+        const floor = paving[arm]((l + r) / 2) - cloister
+        stand(k, [l, r, near, v1], floor - 0.8, floor + top, concrete)
       }
-      const start = along(width),
-        y = paving[arm](start) - cloister + 0.51
       // Up to a half landing, which hangs just below the ceiling.
-      const count = Math.round((soffit - 0.5 - y) / 0.168),
-        tread = 0.28
       const middle = (v0 + near) / 2 - 0.02,
         wide = near - v0 - 0.12
       // The landing where the flight turns.
@@ -234,14 +234,14 @@ export function openStairs(k: Kit, site: string) {
       for (let i = 0; i < count; i++)
         k.box(
           start + up * (0.5 * tread + i * tread),
-          y + (i + 0.5) * 0.168 + 0.02,
+          y + (i + 0.5) * riser + 0.02,
           middle,
           tread + 0.03,
           0.2,
           wide,
           white
         )
-      const [length, rise] = [count * tread, count * 0.168]
+      const [length, rise] = [count * tread, count * riser]
       const lean = Math.atan2(rise, length) * up
       k.box(
         start + (up * length) / 2,
@@ -269,7 +269,7 @@ export function openStairs(k: Kit, site: string) {
         lean
       )
       for (let i = 0; i < count - 2; i += 2) {
-        const low = y + i * 0.168
+        const low = y + i * riser
         k.box(start + up * (i + 0.5) * tread, (low + soffit) / 2, v0 + 0.06, 0.06, soffit - low, 0.06, steel)
       }
       k.box(start - up * 0.5, (y + soffit) / 2, v0 + 0.06, 0.07, soffit - y, 0.07, steel)
@@ -325,7 +325,7 @@ export function openStairs(k: Kit, site: string) {
 export function roundStair(k: Kit) {
   inArm(k, 'middle', () => {
     const y = paving.middle(22) - cloister,
-      [u, v, r] = [22.65, -4.75, 1.27]
+      { u, v, r, thick, wall, south, east } = winding
     // A half circle of short lengths, open towards the passage below its end.
     const n = 12
     for (let i = 0; i < n; i++) {
@@ -336,14 +336,14 @@ export function roundStair(k: Kit) {
         v + r * Math.sin(a),
         (Math.PI * (r + 0.1)) / n + 0.02,
         soffit + 2.7,
-        0.2,
+        thick,
         roach,
         0,
         Math.PI / 2 - a
       )
     }
-    stand(k, [22.42, 22.62, -4.75, -1.9], -2.7, soffit, roach)
-    stand(k, [21.4, 23.95, -1.9, -0.62], -2.7, soffit + 0.04, roach)
+    stand(k, [wall - 0.2, wall, v, south], -2.7, soffit, roach)
+    stand(k, [21.4, east, south, -0.62], -2.7, soffit + 0.04, roach)
     // Winding treads round the end of the middle wall.
     for (let i = 0; i < 6; i++) {
       const a = -(Math.PI * (i + 0.5)) / 6

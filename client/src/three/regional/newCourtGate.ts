@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { cloister, gatehouse } from './newCourtPlan'
+import { cloister, gatehouse, gates } from './newCourtPlan'
 import {
   aged,
   arch,
@@ -41,8 +41,15 @@ const foot = -0.6
 const half = 2.7
 /** Underside of the coping of the south gable. */
 const rake = (x: number) => 10.16 - Math.abs(x) * 0.42
-const deepThick = 0.62
-const hall = { w: west + 0.6, e: east - 0.6, s: south - deepThick, n: north + 0.6, crown: 7.1, spring: 3.35 }
+const { deep: deepThick, thick, splay: reach } = gatehouse
+const hall = {
+  w: west + thick,
+  e: east - thick,
+  s: south - deepThick,
+  n: north + thick,
+  crown: 7.1,
+  spring: 3.35,
+}
 
 export function* gate(k: Kit) {
   k.at(middle, 0, south, 0, () => southFront(k))
@@ -62,7 +69,6 @@ export function* gate(k: Kit) {
 const main = arch(0, front, foot, 3.5, 3.24, 0, dressed)
 
 function southFront(k: Kit) {
-  const reach = 0.58
   pierced(
     k,
     -half,
@@ -542,8 +548,8 @@ function northFront(k: Kit) {
     [{ ...arch(0, frame, foot, square, 0, 0.14, dressed) }]
   )
   k.at(0, 0, -0.14, 0, () => {
-    pierced(k, -frame, frame, foot, square, ketton, [parallel(o, 0.42)])
-    orders(k, o, 0.42, 0, 0.5, 5, [dressed, pale])
+    pierced(k, -frame, frame, foot, square, ketton, [parallel(o, gatehouse.slope)])
+    orders(k, o, gatehouse.slope, 0, 0.5, 5, [dressed, pale])
     hoodMould(k, o, 0.48, 0, 0.09, 0.09, dressed)
     // Tracery in the spandrels.
     for (const s of both) {
@@ -733,11 +739,11 @@ function interior(k: Kit) {
   )
   // The gates fold back against the side walls behind the south arch.
   for (const f of both) {
-    const u = f < 0 ? w + 0.34 : e - 0.34,
-      depth = 1.92
+    const { gap, depth, thick: board } = gates,
+      u = f < 0 ? w + gap : e - gap
     k.at(u, 0.22, s - 0.05, f < 0 ? Math.PI / 2 : -Math.PI / 2, () => {
       const c = f < 0 ? depth / 2 : -depth / 2
-      k.box(c, 2.1, 0, depth, 4.1, 0.09, oak)
+      k.box(c, 2.1, 0, depth, 4.1, board, oak)
       for (let i = 0; i < 4; i++)
         for (let j = 0; j < 7; j++)
           k.box(

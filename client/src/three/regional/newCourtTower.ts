@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { tower as plan } from './newCourtPlan'
+import { doorBay as bayPlan, tower as plan, turrets } from './newCourtPlan'
 import {
   aged,
   arch,
@@ -62,7 +62,7 @@ import { pitch } from './selwynStone'
 // a square-on photograph of 2017 and checked against the roof survey.
 const { axis, west, east, south, north, half } = plan
 /** Spacing of the turrets from the axis, and half the width of an octagonal shaft. */
-const span = 9.8,
+const { span } = turrets,
   apothem = 1.53
 const rows: Rows = [
   { sill: 1.4, top: 2.86, label: 3.27 },
@@ -73,8 +73,7 @@ const rows: Rows = [
 const top = { foot: 16.24, head: 16.62, gap: 17.62, top: 18.27 }
 const wide = { pitch: 1.62, slot: 0.64, thick: 0.34 }
 /** The bay with the door stands forward of the wall on either side of it. */
-const forward = 0.45,
-  bay = 3.7
+const { forward, half: bay } = bayPlan
 const iron = 'enamel:#20231f'
 
 export function* tower(k: Kit) {
@@ -86,7 +85,7 @@ export function* tower(k: Kit) {
   for (const s of both) {
     turret(k, axis + s * span, south, s, true)
     yield
-    turret(k, axis + s * span, north + 0.55, s, false)
+    turret(k, axis + s * span, turrets.v, s, false)
     yield
   }
   roof(k)
@@ -132,25 +131,25 @@ function* doorBay(k: Kit) {
       strip(k, 0, w, 0, string(15.46, 15.6, 0.09), dressed, false)
     })
     const stages = [
-      { top: 4.85, out: 0.95 },
+      { top: 4.85, out: bayPlan.out },
       { top: 8.15, out: 0.78 },
       { top: 11.5, out: 0.6 },
       { top: 15.2, out: 0.4 },
     ]
-    buttress(k, s * 3.22, 0.52, ground, stages, pale, 0.6)
-    plinth(k, s * 3.22, 0.62, 0.95)
+    buttress(k, s * bayPlan.at, bayPlan.wide - 0.1, ground, stages, pale, 0.6)
+    plinth(k, s * bayPlan.at, bayPlan.wide, bayPlan.out)
     // A second buttress turns the corner against the side of the bay.
-    k.at(s * bay, 0, -0.18, (s * Math.PI) / 2, () => {
+    k.at(s * bay, 0, bayPlan.back, (s * Math.PI) / 2, () => {
       buttress(
         k,
         0,
-        0.46,
+        bayPlan.side - 0.1,
         ground,
         stages.map((q) => ({ ...q, out: q.out * 0.5 })),
         pale,
         0.45
       )
-      plinth(k, 0, 0.56, 0.475)
+      plinth(k, 0, bayPlan.side, bayPlan.out / 2)
     })
     // The shafts of the pinnacles carry on up in front of the parapet.
     k.box(s * 3.36, 17.4, -0.24, 0.64, 1.6, 0.64, pale)
@@ -580,7 +579,7 @@ function turret(k: Kit, x: number, z: number, side: number, fair: boolean) {
   )
   if (fair) return
   // Square below, with stone at the corners.
-  const [a, b] = [1.76, 1.72]
+  const { a, b } = turrets
   const square: Vec2[] = [
     [x - a, z + b],
     [x + a, z + b],

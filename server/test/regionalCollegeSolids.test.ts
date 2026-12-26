@@ -5,7 +5,19 @@ import { region } from '../../client/src/geo/region'
 import { chapelAt, plan } from '../../client/src/three/regional/johnsChapelPlan'
 import { flowerBed } from '../../client/src/three/regional/chapelCourtLevels'
 import { westAt } from '../../client/src/three/regional/chapelCourtPlan'
-import { arms, beam, beams, gaps, seatOut, spot, type Arm } from '../../client/src/three/regional/crippsPlan'
+import {
+  arms,
+  beam,
+  beams,
+  flightOf,
+  flights as openStairs,
+  gaps,
+  seatOut,
+  spot,
+  winding,
+  type Arm,
+} from '../../client/src/three/regional/crippsPlan'
+import { toMap as fisherAt, bench, benchOn, rough } from '../../client/src/three/regional/fisherPlan'
 import { libraryButtress, libraryGarden, on } from '../../client/src/three/regional/johnsThirdPlan'
 import {
   bayOut,
@@ -15,7 +27,20 @@ import {
   rakes,
   solarRoom,
 } from '../../client/src/three/regional/mertonHallPlan'
-import { eastLink, toMap } from '../../client/src/three/regional/newCourtPlan'
+import {
+  corner as cornerPier,
+  corners as cornerPiers,
+  doorBay,
+  eastLink,
+  gatehouse,
+  gates,
+  shrubs,
+  toMap,
+  tower,
+  turrets,
+  westBay,
+  wing,
+} from '../../client/src/three/regional/newCourtPlan'
 import { chapelSolids } from '../../client/src/three/regional/jesusChapelPlan'
 import { cutEnds, porchEnds } from '../../client/src/three/regional/jesusPassagePlan'
 import {
@@ -213,4 +238,50 @@ test('Drawn walls of the courts of St John’s College and of Merton Hall stop w
     rakes.map(([a, b]) => front(-0.8, (a + b) / 2 - hall.gable)),
     0
   )
+})
+
+test('Buttresses, turrets and benches of St John’s beyond the river stop walkers, and its doors stay open', () => {
+  const [sin, cos] = [Math.sin, Math.cos]
+  for (const [u, v, turn] of Object.values(cornerPiers).flat()) {
+    const out = (d: number) => toMap([u + d * sin(turn), v + d * cos(turn)])
+    stops('a corner of New Court', [out(cornerPier.out - 0.1)], 0)
+  }
+  stops('the west bay', [toMap([westBay.face - westBay.forward + 0.05, westBay.v])], 0)
+  stops(
+    'the west wing',
+    wing.at.map((x) => toMap([wing.u - wing.out + 0.1, wing.v + x])),
+    0
+  )
+  for (const s of [-1, 1]) {
+    const { half, forward, at, out } = doorBay
+    stops('the bay of the tower door', [toMap([tower.axis + s * (half - 0.1), tower.south + forward - 0.1])], 0)
+    stops('a buttress by the door', [toMap([tower.axis + s * at, tower.south + forward + out - 0.1])], 0)
+    stops('a garden turret', [toMap([tower.axis + s * turrets.span, turrets.v - turrets.b + 0.1])], 0)
+    // The splays of the gate and the leaves folded back inside it.
+    const g = gatehouse,
+      wall = s < 0 ? g.west + g.thick : g.east - g.thick
+    stops('a leaf of the gate', [toMap([wall - s * gates.gap, g.south - g.deep - gates.depth])], 0)
+    leaves('the hall of the gate', [toMap([wall - s * 0.45, g.north + g.thick + 0.45])])
+    leaves('the arch to the court', [toMap([g.middle + s * (g.back + 0.35), g.north - 0.35])])
+  }
+  leaves('the tower door', [toMap([tower.walk, tower.south + 1]), toMap([tower.walk, tower.south - 1])])
+  stops(
+    'a laurel',
+    shrubs.filter(([, , , h]) => h > 1.2).map(([u, v]) => toMap([u, v]))
+  )
+
+  // Below the low half of each stair people see the paving, and the main stair starts in a recess.
+  for (const flight of openStairs) {
+    const { end } = flightOf(flight),
+      { arm, rect, up } = flight
+    stops('a stair', [spot(arms[arm], end - up * 0.4, rect[2] + 0.3)], 0)
+  }
+  leaves('the foot of the main stair', [spot(arms.middle, winding.u + 0.7, winding.south - 0.6)])
+
+  for (let i = 1; i < rough.length; i++) {
+    if (!benchOn(i)) continue
+    const [a, b] = [rough[i - 1], rough[i]]
+    assert.ok(benchOn(i)! >= bench.long / 3)
+    stops('a seat of the Fisher Building', [fisherAt([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2])], 0.2)
+  }
 })
