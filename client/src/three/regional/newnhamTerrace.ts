@@ -42,8 +42,8 @@ import { hedge, pave } from './placeParts'
 // Heights are from the 1 m laser survey, over the pavement of Newnham Road.
 const sooty = coat('gault:#787265'),
   brown = coat('gault:#877c66'),
-  worn = coat('gault:#a89d7e'),
-  clean = coat('gault:#bbac85'),
+  worn = coat('gault:#9a8f77'),
+  clean = coat('gault:#a2967c'),
   garden = coat('gault:#8c8169'),
   cream = '#e9e4d6',
   white = '#f2f0e8',

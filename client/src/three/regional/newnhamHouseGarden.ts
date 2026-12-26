@@ -47,9 +47,9 @@ import { along, boardFence, hedge, pave } from './placeParts'
 const grey = coat('gault:#a59b86'),
   bright = coat('gault:#c0ae8b'),
   old = coat('gault:#9b8a6c'),
-  brown = coat('gault:#97705a'),
-  worn = coat('gault:#86654f'),
-  red = coat('gault:#b0735b'),
+  brown = coat('gault:#8d7560'),
+  worn = coat('gault:#7f6a55'),
+  red = coat('gault:#a4765f'),
   silver = '#aaa69b',
   setts = 'setts:#dccfc3'
 
@@ -183,9 +183,9 @@ function laneSide(k: Kit, site: Feature) {
     [west, pergola[pergola.length - 1] + 0.35],
   ])
     elevation(k, site, spot(from), spot(to), (w) => k.box(0, pergolaHigh - 0.15, -0.09, w, 0.29, 0.13, white))
-  boardFence(k, fence, fenceHigh, '#b3a184')
+  boardFence(k, fence, fenceHigh, '#6f6658')
   // Joints of the upright boards on the side of the lane.
-  along(k, fence, 0.24, () => k.box(0, 1, 0.017, 0.014, 1.6, 0.012, 'matte:#85765d'))
+  along(k, fence, 0.24, () => k.box(0, 1, 0.017, 0.014, 1.6, 0.012, 'matte:#5b5244'))
 }
 /** From the lane wall back to the south wall of the west wing. */
 function southGap([x, z]: Vec2) {

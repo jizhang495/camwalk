@@ -65,6 +65,19 @@ const wall = frameOf(...gardenWall),
 /** Dark cabinet against that wall, a few metres south of the gable. */
 export const cabinet = { at: wall(3.7, 0.24), yaw: wallYaw, wide: 0.86, deep: 0.4, high: 1.28 }
 
+/** Flags between the pavement and the foot of the wall. */
+export const wallFoot: Vec2[] = [
+  ...[147.3, 149, 150.5, 152, 153.5, 155, 158, 161, 162.4].map((s) => street.at(s, 5.82)),
+  wall(-3.17, -0.05),
+  wall(9.9, -0.05),
+]
+/** Shrubs that show above the wall in 5466175 (25 March 2017) and 5396671 (17 February 2017). */
+export const overWall: [x: number, z: number, wide: number, high: number][] = [
+  [...wall(7, -1.15), 2.1, 2.75],
+  [...wall(3.4, -1.25), 2.4, 3],
+  [...wall(-3.6, -1.2), 2, 2.65],
+]
+
 /** Cycle hoops on the cobbles, across the row, and the number of bicycles at each. */
 export const hoops: (Post & { bikes: number })[] = [2, 1, 0, 2, 1, 1, 0].map((bikes, i) => {
   const s = 141.2 + i * 1.18
@@ -91,14 +104,14 @@ export const fence: Vec2[] = [
 export const fenceHigh = 1.12
 /** Low growth on the bank behind the rail: place, width and height. */
 export const growth: [x: number, z: number, wide: number, high: number][] = [
-  [-247.95, 507.9, 0.9, 1.3],
-  [-248.5, 511, 0.9, 1.5],
-  [-249, 513.9, 0.9, 1.2],
-  [-249.25, 515.9, 0.8, 1.6],
+  [-247.7, 508, 1.3, 0.8],
+  [-248.2, 511.2, 1.1, 0.7],
+  [-248.6, 513.8, 1.4, 0.95],
+  [-248.9, 516, 1, 0.75],
 ]
 
 export default {
-  bounds: [-309, 374, -227, 594],
+  bounds: [-293, 409, -228, 569],
   walls: [
     ['rail', rail, 0.08, railHigh],
     ['fence', fence, 0.12, fenceHigh],

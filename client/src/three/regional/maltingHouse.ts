@@ -352,7 +352,7 @@ function eastFront(k: Kit, site: Feature) {
     const lights = [-1.5, 1.5].map((x) => opening(bowAxis + x, 1.06, ground + 1.17, ground + 2.24, 0.07))
     masonry(k, w, base, 4.7, gault, [door, ...lights], white)
     for (const o of lights) joinery(k, o, { cols: 4, rows: 3, posts: 1 })
-    k.box(bowAxis, ground - 0.02, 0.1, 1.2, 0.16, 0.5, stone)
+    k.box(bowAxis, ground - 0.012, 0.1, 1.2, 0.16, 0.5, stone)
     k.box(bowAxis, ground + 2.2, 0.0, 1.32, 0.13, 0.12, white)
     for (const s of [-1, 1]) k.box(bowAxis + s * 0.6, ground + 1.12, 0.0, 0.13, 2.12, 0.12, white)
     // Flags between the columns, level with the pavement.

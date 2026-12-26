@@ -49,10 +49,10 @@ import { sillPots } from './maltingLaneParts'
 // and 7000395 (25 October 2021), all John Sutton, and 7498554 (Mark Percy, 23 May 2023).
 // Bays and storeys without planting: https://capturingcambridge.org/newnham/newnham-road/
 // 14-newnham-road-granta-hotel-inn/ (1925). Heights are from the 1 m laser survey.
-const pale = coat('gault:#cbc19b'),
-  worn = coat('gault:#b5a884'),
+const pale = coat('gault:#c0b898'),
+  worn = coat('gault:#aba287'),
   river = coat('gault:#ab8c68'),
-  back = coat('gault:#a89b7a'),
+  back = coat('gault:#9f957b'),
   slates = 'slate:#8f9498',
   lead = 'metal:#b5bfc6',
   coping = '#988c74',

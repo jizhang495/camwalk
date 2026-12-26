@@ -9,9 +9,11 @@ import type { PlacePlan } from '../../places'
 // CC BY-SA 2.0 on Geograph:
 //   6721782 (John Sutton, 3 January 2021), 783063 and 787379 (Mr Addlepated, 14 April 2008)
 //   and 8337677 (John Sutton, 9 June 2026): the brick footway, its kerb, the three rows of
-//   setts beside it, the patched tarmac and the car before the garage of The Loft
+//   setts beside it and the patched tarmac
 //   6767172 (John Sutton, 2 March 2021) and 5525588 (N Chadwick, 20 May 2017): both corners
 //   of Newnham Road and their yellow lines
+//   787377 (Mr Addlepated, 14 April 2008): the narrow pavement along the fence, with its own
+//   kerb and row of setts
 //   4055266 (N Chadwick, 28 May 2014): the setts at the west end, the signs, the lamp and
 //   the car on the gravel
 // Widths are fitted between the walls, everything along the lane is scaled by eye.
@@ -56,12 +58,13 @@ export const southBack: Vec2[] = [
   [-307.3, 510.48],
   [lane.cottage, laneLine(lane.cottage) - 0.02],
   [lane.loft, laneLine(lane.loft) - 0.02],
-  [-338.1, 510.98],
-  [-350.4, 510.98],
+  // As far as the leaves of the doors, which stand back in the wall.
+  [-338.1, 511.3],
+  [-350.4, 511.3],
   [-377.1, 511.73],
   [-379.4, 511.8],
 ]
-/** The strip before The Loft: tarmac where the car stands, then the bed behind the white rail. */
+/** The strip before The Loft: tarmac before the garage, then the bed behind the white rail. */
 const [cottage, loft] = loftFront
 const part = (t: number): Vec2 => [cottage[0] + (loft[0] - cottage[0]) * t, cottage[1] + (loft[1] - cottage[1]) * t] // prettier-ignore
 export const apron: Vec2[] = [
@@ -79,12 +82,12 @@ export const bed: Vec2[] = [
 
 /** Fence of the fellows' garden and walls on the other side, from the west. */
 const northWall: Vec2[] = [
-  [-380.9, 506.75],
-  [-342.8, 507.35],
+  [-343.2, 507.36],
   [-337.95, 507.7],
   ...pergolaWall,
   ...laneWall.slice(1),
   ...eastWall.slice(0, 2),
+  [-273.4, 501.78],
 ]
 // Every kerb runs from left to right as seen from the road, with the ground behind it on its left.
 /** The corner of Newnham Road, a flagged pavement that ends where the lane narrows. */
@@ -94,6 +97,14 @@ export const northBack: Vec2[] = [
   [-268, 500.85],
   [-268.62, 499.2],
   [-267.72, 498.3],
+]
+
+/** Flags between the pavement of Newnham Road and the timber gates beside the corner. */
+export const gateFlags: Vec2[] = [
+  [-268.57, 497.04],
+  [-267.81, 499.16],
+  [-268.3, 499.33],
+  [-269.06, 497.22],
 ]
 
 // West end. The kerbs open towards Ridley Hall Road and Newnham Walk.
@@ -112,9 +123,10 @@ export const westKerb: Vec2[] = [
   [-391.1, 500.1],
   [-387.2, 504.35],
   [-384.2, 506.55],
-  [-381, 507.25],
+  [-381, 507.45],
+  [-344.2, 508.02],
 ]
-export const westBack: Vec2[] = [[-391.25, 491.6], ...cornerFence.slice(0, 4).reverse()]
+export const westBack: Vec2[] = [[-391.25, 491.6], ...cornerFence.slice(0, 4).reverse(), [-343.2, 507.36]]
 export const farKerb: Vec2[] = [
   [-391.1, 508.1],
   [-394.4, 504.75],
@@ -164,7 +176,7 @@ export const patches: [s: number, right: number, long: number, wide: number, pal
   [31.2, 0.45, 2.6, 1.5, false],
   [35.8, 0.1, 0.5, 2.4, true],
   [43.5, 0.5, 1.1, 0.9, true],
-  [57.5, 0.1, 5.2, 1.1, false],
+  [57.5, -0.1, 5.2, 1.1, false],
   [66, 0.05, 1.8, 0.8, true],
   [89, 0.2, 7, 1.3, false],
   [101, 0.6, 1.6, 1.2, true],
@@ -197,11 +209,11 @@ export const lamps: { at: Vec2; yaw: number; high: number }[] = [
   { at: [-393.6, 507.75], yaw: 2.36, high: 6.2 },
   { at: [-387.78, 521.5], yaw: -1.37, high: 5 },
 ]
-/** The car before the garage of The Loft, and the small silver one on the gravel. */
-export const cars: ParkedCar[] = [
-  { at: [-315.6, 511.62], yaw: Math.PI, paint: 3 },
-  { at: [-397.3, 507.9], yaw: 2.96, paint: 4 },
-]
+/**
+ * The small silver car on the gravel. The dark one before the garage of The Loft is left out,
+ * because it would close the doors behind it.
+ */
+export const cars: ParkedCar[] = [{ at: [-397.3, 507.9], yaw: 2.96, paint: 4 }]
 /** Two wheeled bins at the railings of the cottages, as in 2203457 (20 December 2010). */
 const railingYaw = Math.atan2(-(540.5 - 518.8), -395.3 + 391.2) + Math.PI
 export const bins: Thing[] = [19.55, 20.3].map((t, i) => ({
@@ -211,7 +223,7 @@ export const bins: Thing[] = [19.55, 20.3].map((t, i) => ({
 }))
 
 export default {
-  bounds: [-403, 490, -263, 546],
+  bounds: [-403, 488, -263, 546],
   ways: ['w3997939', 'w989055314', 'w1113776298'],
   unraised: ['w3997939', 'w989055314', 'w1113776298'],
   // Crowns over the garden walls, from the 1 m laser survey. The dark ones are evergreens in

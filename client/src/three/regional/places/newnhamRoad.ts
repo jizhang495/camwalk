@@ -4,7 +4,7 @@ import { rigid, terrain, type Kit } from '../../kit'
 import { edge } from '../laidStreet'
 import { noWaiting } from '../laidPavement'
 import { strip } from '../madingleyRoad'
-import { bush, laurel } from '../newnhamPlanting'
+import { bush, evergreen, laurel } from '../newnhamPlanting'
 import { column, stand } from '../parkerFurniture'
 import type { Place } from '../placePainters'
 import { along } from '../placeParts'
@@ -21,10 +21,12 @@ import {
   half,
   hoops,
   lamps,
+  overWall,
   rail,
   railHigh,
   signals,
   street,
+  wallFoot,
   yellow,
   zigzags,
 } from './plans/newnhamRoad'
@@ -47,8 +49,7 @@ function band(k: Kit, [s, S]: Vec2, [l, r]: Vec2, finish: string, y: number) {
   }
 }
 /** One painted mark between two places, above the strips of fresh tarmac. */
-const mark = (k: Kit, a: Vec2, b: Vec2, wide = 0.1) =>
-  strip(k, [a, b], -wide / 2, wide / 2, up, up, white)
+const mark = (k: Kit, a: Vec2, b: Vec2, wide = 0.1) => strip(k, [a, b], -wide / 2, wide / 2, up, up, white)
 
 function lines(k: Kit) {
   for (const [side, from, to] of yellow) {
@@ -139,7 +140,7 @@ function signal(k: Kit) {
 }
 
 function* pond(k: Kit) {
-  tiled(k, cobbles, 0.012, 'cobble:#b8ac9b')
+  tiled(k, cobbles, 0.012, 'cobble:#aeb4b8')
   hoops.forEach(({ at, yaw, bikes }, i) => stand(k, at, yaw, () => cycleStand(k, i * 3 + 1, bikes)))
   yield
   along(k, rail, 1.9, (size, _, last) => {
@@ -181,6 +182,10 @@ function* paint(k: Kit) {
       k.box(0.09, high * 0.6, deep / 2 + 0.012, 0.03, 0.12, 0.02, '#2f3634')
     })
   )
+  yield
+  tiled(k, wallFoot, 0.048, 'pavement:#c9c2b3')
+  const r = rng(5466)
+  for (const [x, z, w, h] of overWall) bush(k, r, x, z, w, h, evergreen)
   yield
   yield* pond(k)
 }

@@ -16,6 +16,7 @@ import {
   cornerFence,
   farBack,
   farKerb,
+  gateFlags,
   lamps,
   northBack,
   northKerb,
@@ -34,7 +35,7 @@ import {
 } from './plans/maltingLane'
 
 // The photographs stand in plans/maltingLane.ts. The patches of the tarmac are placed by eye.
-const tar = 'asphalt:#aba69e',
+const tar = 'asphalt:#b0a89c',
   old = 'asphalt:#918d87',
   pale = 'asphalt:#c3bdb3',
   footTar = 'asphalt:#9c9791',
@@ -42,8 +43,8 @@ const tar = 'asphalt:#aba69e',
   flags = 'pavement:#c9c2b3',
   basalt = 'stone:#666a6c',
   granite = 'stone:#a9a69f',
-  gutter = 'setts:#b3a094',
-  cobbles = 'setts:#c0b2a3',
+  gutter = 'setts:#a4abb0',
+  cobbles = 'setts:#c2c7c9',
   white = 'marking:#d9d7cb',
   red = 'asphalt:#a9584e',
   steel = 'metal:#9aa0a1'
@@ -74,7 +75,9 @@ function* road(k: Kit) {
   // Three rows of setts beside it.
   terrain(k, () => strip(k, southKerb.slice(turn - 1), 0.01, 0.4, -0.004, -0.007, gutter))
   footway(k, northKerb, northBack, flags, granite)
+  tiled(k, gateFlags, 0.045, flags)
   footway(k, westKerb, westBack, footTar, granite)
+  terrain(k, () => strip(k, westKerb.slice(-2), 0.01, 0.27, -0.004, -0.007, gutter))
   footway(k, farKerb, farBack, footTar, granite)
   yield
   for (const line of yellow) noWaiting(k, line)
@@ -143,7 +146,7 @@ function* paint(k: Kit) {
   yield* road(k)
   speed(k)
   yield
-  boardFence(k, cornerFence, 1.85, '#9b7d58')
+  boardFence(k, cornerFence, 1.85, '#8a6f4e')
   // Joints between the upright boards, on the side of the street.
   cornerFence.slice(1).forEach((b, i) => {
     const a = cornerFence[i],
@@ -151,7 +154,7 @@ function* paint(k: Kit) {
       yaw = Math.atan2(a[1] - b[1], b[0] - a[0])
     for (let s = 0.14; s < long; s += 0.145)
       stand(k, [a[0] + ((b[0] - a[0]) * s) / long, a[1] + ((b[1] - a[1]) * s) / long], yaw, () =>
-        k.box(0, 1, -0.018, 0.012, 1.6, 0.008, 'matte:#6f5a40')
+        k.box(0, 1, -0.018, 0.012, 1.6, 0.008, 'matte:#6b5f4c')
       )
   })
   yield
