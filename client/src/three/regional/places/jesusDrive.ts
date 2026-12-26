@@ -98,11 +98,11 @@ function notice(k: Kit) {
     k.at(x, 0, z, 0.1, () => {
       for (const s of [-1, 1]) {
         k.box((s * board.w) / 2, 0.42, 0, 0.05, 0.94, 0.05, '#1c1d1e')
-        for (const y of [0.3, 0.56, 0.82]) k.box((s * board.w) / 2, y, 0, 0.056, 0.1, 0.056, '#e0b62c')
+        for (const y of [0.3, 0.56, 0.82]) k.box((s * board.w) / 2, y, 0, 0.074, 0.1, 0.074, '#e0b62c')
       }
       k.box(0, 0.52, 0.02, board.w - 0.05, 0.5, 0.02, '#17181a')
       for (const [i, text] of ['NO', 'VEHICLES', 'BEYOND', 'THIS POINT'].entries())
-        k.sign(0, 0.7 - 0.12 * i, 0.034, i ? 0.5 : 0.16, 0.1, text, '#17181a', '#e9e6dc')
+        k.sign(0, 0.7 - 0.12 * i, 0.043, i ? 0.5 : 0.16, 0.1, text, '#17181a', '#e9e6dc')
     })
   )
 }
@@ -138,7 +138,7 @@ export default {
     for (const [x, z] of bollards)
       rigid(k, k.ground(x, z), () => {
         k.box(x, 0.45, z, 0.2, 1.1, 0.2, timber)
-        k.box(x, 0.8, z, 0.208, 0.07, 0.208, '#dedbd0')
+        k.box(x, 0.8, z, 0.224, 0.07, 0.224, '#dedbd0')
       })
     yield
     for (const { at: centre, yaw, paint, scale } of cars ?? []) {

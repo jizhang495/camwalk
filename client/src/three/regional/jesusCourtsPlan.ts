@@ -69,8 +69,8 @@ export const jesusCourtSolids: Solid[] = [
   ...yews.map((y, i) => solidPost(`jesus-second-yew-${i}`, y.at, y.w * 0.72, y.h)),
   ...spruces.map((s, i) => solidPost(`jesus-spruce-${i}`, s.at, s.reach * 1.2, 2)),
   // The round evergreens before the Master’s Lodge, see blocks/w161063781.ts.
-  solidPost('jesus-master-bush-0', [423.5, -547.6], 2.1, 2.6),
-  solidPost('jesus-master-bush-1', [435, -547.3], 1.7, 2.1),
+  solidPost('jesus-master-bush-0', [423.5, -547.6], 2.6, 2.6),
+  solidPost('jesus-master-bush-1', [435, -547.3], 2.1, 2.1),
   (() => {
     const w = Math.hypot(gable[1][0] - gable[0][0], gable[1][1] - gable[0][1])
     return solidBox(

@@ -20,7 +20,7 @@ export default {
     [380, -643.6, 9, 8],
   ],
   solids: [
-    ['cedar', plot([cedar[0], cedar[1]], 0, 3.2, 3.2), 2],
+    ['cedar', plot([cedar[0], cedar[1]], 0, 5.4, 5.4), 2],
     ['cypress', plot([cypress[0], cypress[1]], 0, 7, 7), 2],
   ],
 } satisfies PlacePlan as PlacePlan
