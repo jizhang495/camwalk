@@ -87,10 +87,7 @@ export function frontOf(site: Feature, a: Vec2, b: Vec2) {
     w,
     yaw,
     lift,
-    local: ([x, z]: Vec2): Vec2 => [
-      (x - a[0]) * c - (z - a[1]) * s,
-      -((x - a[0]) * s + (z - a[1]) * c),
-    ],
+    local: ([x, z]: Vec2): Vec2 => [(x - a[0]) * c - (z - a[1]) * s, -((x - a[0]) * s + (z - a[1]) * c)],
     world: (x: number, d: number): Vec2 => [a[0] + x * c - d * s, a[1] - x * s - d * c],
   }
 }
@@ -332,7 +329,14 @@ export function groundFloor(k: Kit, w: number, base: number, steps: Step[], gate
   })
   // Concrete edge under the upper wall, and the ceiling of the recesses.
   k.box(w / 2, (head + edge) / 2, -0.07, w, edge - head, 0.26, concrete)
-  sheet(k, [0, head + 0.01, -0.19], [w, head + 0.01, -0.19], [w, head + 0.01, deep], [0, head + 0.01, deep], concrete)
+  sheet(
+    k,
+    [0, head + 0.01, -0.19],
+    [w, head + 0.01, -0.19],
+    [w, head + 0.01, deep],
+    [0, head + 0.01, deep],
+    concrete
+  )
   k.box(w / 2, 2.96, 0.012, w, 0.03, 0.045, line)
 }
 
@@ -342,13 +346,19 @@ export const half = 0.72
 export function passage(k: Kit, gate: number, rear: (x: number) => number, floor: number) {
   const [l, r] = [gate - half, gate + half],
     at = (x: number, y: number, back: boolean): Point => [x, y, back ? -rear(x) : deep]
-  for (const x of [l, r])
-    sheet(k, at(x, floor - 0.3, false), at(x, floor - 0.3, true), at(x, head, true), at(x, head, false), manorBrick, [
-      [0, floor - 0.3],
-      [rear(x), floor - 0.3],
-      [rear(x), head],
-      [0, head],
+  // Both sides face into the passage.
+  for (const [x, a, b] of [
+    [l, false, true],
+    [r, true, false],
+  ] as const) {
+    const run = (back: boolean) => (back ? rear(x) : 0)
+    sheet(k, at(x, floor - 0.3, a), at(x, floor - 0.3, b), at(x, head, b), at(x, head, a), manorBrick, [
+      [run(a), floor - 0.3],
+      [run(b), floor - 0.3],
+      [run(b), head],
+      [run(a), head],
     ])
+  }
   sheet(k, at(l, head, false), at(r, head, false), at(r, head, true), at(l, head, true), concrete)
   sheet(k, at(l, floor, false), at(r, floor, false), at(r, floor, true), at(l, floor, true), 'flags:#bdb6a8')
   for (const [z, face] of [
@@ -520,8 +530,22 @@ function courtSide(k: Kit, f: Front, a: Vec2, b: Vec2, seed: number, exit?: Vec2
     const x = (w * (i + 0.5)) / Math.floor(w / 2.3)
     if (door !== undefined && Math.abs(x - door) < 1.25) continue
     const wideLight = (i + seed) % 2 === 0
-    windows.push({ x, y: 3.75, w: wideLight ? 1.25 : 0.7, h: Math.min(1.1, top - 4.1), lights: wideLight ? 2 : 1 })
-    if (free(x, 0.7)) windows.push({ x, y: 1.2, w: wideLight ? 1.25 : 0.7, h: 1.15, lights: wideLight ? 2 : 1, veil: !wideLight })
+    windows.push({
+      x,
+      y: 3.75,
+      w: wideLight ? 1.25 : 0.7,
+      h: Math.min(1.1, top - 4.1),
+      lights: wideLight ? 2 : 1,
+    })
+    if (free(x, 0.7))
+      windows.push({
+        x,
+        y: 1.2,
+        w: wideLight ? 1.25 : 0.7,
+        h: 1.15,
+        lights: wideLight ? 2 : 1,
+        veil: !wideLight,
+      })
   }
   const holes = windows.map(holeOf)
   if (door !== undefined) {

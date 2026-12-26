@@ -1,5 +1,6 @@
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
+import { stairWell } from './manorPlan'
 import { plot, type Floor } from './placeFloors'
 import { frameOf, solidLine, solidQuad, type Solid } from './solidSpans'
 
@@ -42,12 +43,30 @@ export const edges: Edge[] = (() => {
   ]
 })()
 
+/** Corners of the six units along their garden front, from the west. */
+const fronts: Vec2[] = [
+  [428.2, -409.6],
+  [441.9, -406.5],
+  [455.8, -403.3],
+  [469.4, -400.2],
+  [482.6, -397.2],
+  [496.6, -394],
+  [509.8, -391.3],
+]
+/** Middle of each stair, looking out to the garden: metres to the right and forward. */
+export const stairs = fronts.slice(1).map((b, i) => frameOf(fronts[i], b))
+/** Landing of the stairs, and where their slope through the treads begins and ends. */
+export const climb = { landing: 5.28, from: 3.02, to: 1.67 }
+
 export const deckFloors: Floor[] = (() => {
   // The first figure runs east and the second north.
   const toMap = ([u, n]: Vec2) => onWalk(u, -n),
     way = 'manor-walk',
     { from, inner, outer } = walkway
-  const main = [...edges.map((e): Vec2 => [e.from, e.to]), ...flights.map((u): Vec2 => [u - flight.half, u + flight.half])]
+  const main = [
+    ...edges.map((e): Vec2 => [e.from, e.to]),
+    ...flights.map((u): Vec2 => [u - flight.half, u + flight.half]),
+  ]
   return [
     ...main.map(([a, b]) => {
       const closed = b < walkway.wide + 0.01 && edges.some((e) => e.from === a)
@@ -74,6 +93,15 @@ export const deckFloors: Floor[] = (() => {
       (x, n) => (n < 1 ? walkTop : beside(x, -n)),
       'ns'
     ),
+    ...stairs.flatMap((frame) => {
+      const on = ([x, n]: Vec2) => frame(x, -n),
+        wide: Vec2 = [-stairWell.half, stairWell.half]
+      return [
+        plot(on, way, wide, [-0.02, climb.to], walkTop, ''),
+        plot(on, way, wide, [climb.to, climb.from], (_, n) => (n === climb.to ? walkTop : climb.landing), ''),
+        plot(on, way, wide, [climb.from, stairWell.deep], climb.landing, ''),
+      ]
+    }),
   ]
 })()
 export const railHigh = 1.02
@@ -108,10 +136,7 @@ export const deckSolids: Solid[] = [
     [-1, 1].flatMap((s) =>
       solidLine(
         `manor-flight-${i}-${s}`,
-        [
-          onWalk(u + s * (flight.half + 0.05), walkway.inner),
-          onWalk(u + s * (flight.half + 0.05), reach),
-        ],
+        [onWalk(u + s * (flight.half + 0.05), walkway.inner), onWalk(u + s * (flight.half + 0.05), reach)],
         0.12,
         top,
         0.6

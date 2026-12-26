@@ -291,7 +291,9 @@ function garden(
       // The soffit runs back from the front of the flat above.
       const above = i ? tiers[i - 1].front : fascia
       if (i) k.box((p + q) / 2, t.over + 0.07, above - deep - 0.12, q - p, 0.16, 0.26, concrete)
-      quad(at(b, t.over, above), at(a, t.over, above), at(a, t.over, t.glass), at(b, t.over, t.glass), concrete)
+      // It ends behind the metal edge of the roof.
+      const lip = i ? above : above - 0.065
+      quad(at(b, t.over, lip), at(a, t.over, lip), at(a, t.over, t.glass), at(b, t.over, t.glass), concrete)
       glazing(
         k,
         a + (at(a, 0, t.glass)[0] - a),

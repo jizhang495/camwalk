@@ -16,7 +16,17 @@ import m121 from '../../client/src/three/blocks/w855161121'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
 import { Kit } from '../../client/src/three/kit'
 import { bays, half } from '../../client/src/three/regional/manorPlaceStreet'
-import { flight, flights, guards, onWalk, ramp, walkTop, walkway } from '../../client/src/three/regional/manorDeckPlan'
+import {
+  flight,
+  flights,
+  climb,
+  guards,
+  onWalk,
+  ramp,
+  stairs,
+  walkTop,
+  walkway,
+} from '../../client/src/three/regional/manorDeckPlan'
 import { manorGate, manorWall } from '../../client/src/three/regional/manorPlan'
 import { streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
@@ -108,12 +118,24 @@ test('The raised walk can be reached by its flights and ramp and is guarded else
   const far = walkway.inner + flight.treads * flight.run + 0.4
   for (const u of flights)
     falls(
-      Array.from({ length: 14 }, (_, i) => onWalk(u, walkway.inner - 0.3 + (i * (far - walkway.inner + 0.3)) / 13)),
+      Array.from({ length: 14 }, (_, i) =>
+        onWalk(u, walkway.inner - 0.3 + (i * (far - walkway.inner + 0.3)) / 13)
+      ),
       'flight ' + u
     )
   falls(
     Array.from({ length: 40 }, (_, i) => onWalk((ramp.from + ramp.to) / 2 + 0.05, -i * 0.31)),
     'ramp'
   )
+  // Each stair of the flats climbs from the walk to its door.
+  for (const frame of stairs)
+    for (let n = -0.3; n < 3.05; n += 0.15) {
+      const p = frame(0, -n),
+        y = walkHeight(...p)
+      assert.ok(
+        streetClear(...p, 0.33) && y > walkTop - 0.02 && y < climb.landing + 0.02,
+        `stair at ${p}: ${y}`
+      )
+    }
   for (const [[a, b], [c, d]] of guards) assert.ok(!streetClear(...onWalk((a + c) / 2, (b + d) / 2), 0.2))
 })

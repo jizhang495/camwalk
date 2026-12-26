@@ -24,6 +24,7 @@ import {
   tower,
   type Light,
 } from '../regional/manorPlaceStreet'
+import { cabinets } from '../regional/manorPlan'
 import type { BuildingDetail } from './types'
 
 // Corner of Manor Street and King Street: a brick tower with a window round
@@ -61,20 +62,28 @@ export default {
           [v, e] = f.local(back)
         return d + ((e - d) * (x - u)) / (v - u)
       }
-    flank(k, g, mansard, north, t, [
-      { x: 1.7, w: 1.25, low: 1.2, high: 2.35 },
-      { x: 4.6, w: 0.7, low: 1.2, high: 2.35 },
-      { x: 1.7, w: 1.25, low: 3.75, high: 4.8 },
-      { x: 4.6, w: 0.7, low: 3.75, high: 4.8 },
-    ], () => {
-      for (const [y, h] of [
-        [1.2, 1.15],
-        [3.75, 1.05],
-      ]) {
-        casement(k, { x: 1.7, y, w: 1.25, h, lights: 2 })
-        casement(k, { x: 4.6, y, w: 0.7, h, veil: y < 2 })
+    flank(
+      k,
+      g,
+      mansard,
+      north,
+      t,
+      [
+        { x: 1.7, w: 1.25, low: 1.2, high: 2.35 },
+        { x: 4.6, w: 0.7, low: 1.2, high: 2.35 },
+        { x: 1.7, w: 1.25, low: 3.75, high: 4.8 },
+        { x: 4.6, w: 0.7, low: 3.75, high: 4.8 },
+      ],
+      () => {
+        for (const [y, h] of [
+          [1.2, 1.15],
+          [3.75, 1.05],
+        ]) {
+          casement(k, { x: 1.7, y, w: 1.25, h, lights: 2 })
+          casement(k, { x: 4.6, y, w: 0.7, h, veil: y < 2 })
+        }
       }
-    })
+    )
     const exit = f.world(gate, rear(gate)),
       along = length(t, exit)
     k.at(t[0], f.lift, t[1], yawOf(t, back), () => {
@@ -135,8 +144,8 @@ export default {
       k.box(w - 1.5, 2.96, 0.012, 3, 0.03, 0.045, '#c6beab')
       k.sign(w - 0.85, 2.82, 0.03, 1.15, 0.17, 'MANOR STREET', '#e9e7df', '#26282a', 0, { font: 'Arial' })
       // Two service cabinets stand against the wall.
-      k.box(w - 4.6, foot + 0.72, 0.26, 1.25, 1.2, 0.46, '#2f3a33')
-      k.box(w - 3, foot + 0.66, 0.24, 0.55, 1.05, 0.42, '#23272a')
+      for (const { from, w: wide, d, h } of cabinets)
+        k.box(w - from, foot + 0.12 + h / 2, 0.03 + d / 2, wide, h, d, wide > 1 ? '#2f3a33' : '#23272a')
     })
 
     // Front of the tower.

@@ -5,7 +5,19 @@ import type { Kit } from '../kit'
 import { manorBrick } from './manorPlaceNorth'
 import { sheet } from './magdaleneCourt'
 import { foliage, leafyShrub } from '../plants'
-import { bed, edges, flight, flights, guards, onWalk, railHigh, ramp, walkTop, walkway } from './manorDeckPlan'
+import {
+  bed,
+  edges,
+  flight,
+  flights,
+  guards,
+  onWalk,
+  railHigh,
+  ramp,
+  stairs,
+  walkTop,
+  walkway,
+} from './manorDeckPlan'
 
 // The raised brick walk of Manor Place with its flights, ramp and planting. See
 // the plan for the evidence. Brick paving, steel rails and plants are an
@@ -20,6 +32,18 @@ const leaves = ['#56713d', '#6b8347', '#4c6639']
 /** Paint in metres along and in front of the flats, with y = 0 on the walk. */
 export function raisedWalk(k: Kit, level: number) {
   const [a, b] = [onWalk(0, 0), onWalk(80, 0)]
+  // Paving runs in to the foot of each stair.
+  for (const frame of stairs) {
+    const [o, p] = [frame(0, 0), frame(1, 0)]
+    k.at(o[0], walkTop - level, o[1], yawOf(o, p), () =>
+      sheet(k, [-1, 0.003, 0], [1, 0.003, 0], [1, 0.003, -1.95], [-1, 0.003, -1.95], paving, [
+        [0, 0],
+        [2, 0],
+        [2, 1.95],
+        [0, 1.95],
+      ])
+    )
+  }
   k.at(a[0], walkTop - level, a[1], yawOf(a, b), () => {
     const low = (u: number, v: number) => terrainHeight(...onWalk(u, v)) - walkTop - 0.15
     const { from, to, inner, outer } = walkway
@@ -111,12 +135,20 @@ export function raisedWalk(k: Kit, level: number) {
     for (let i = 0; i < n; i++) {
       const [p, q] = [(-long * i) / n, (-long * (i + 1)) / n],
         [y, v] = [(foot * i) / n, (foot * (i + 1)) / n]
-      sheet(k, [ramp.from, low(ramp.from, p), p], [ramp.from, low(ramp.from, q), q], [ramp.from, v + 0.08, q], [ramp.from, y + 0.08, p], brick, [
-        [p, low(ramp.from, p)],
-        [q, low(ramp.from, q)],
-        [q, v + 0.08],
-        [p, y + 0.08],
-      ])
+      sheet(
+        k,
+        [ramp.from, low(ramp.from, p), p],
+        [ramp.from, low(ramp.from, q), q],
+        [ramp.from, v + 0.08, q],
+        [ramp.from, y + 0.08, p],
+        brick,
+        [
+          [p, low(ramp.from, p)],
+          [q, low(ramp.from, q)],
+          [q, v + 0.08],
+          [p, y + 0.08],
+        ]
+      )
     }
     const tilt = Math.atan2(foot, long)
     k.box(ramp.from + 0.08, foot / 2 + 0.06, -long / 2, 0.2, 0.08, Math.hypot(long, foot), coping, -tilt)
