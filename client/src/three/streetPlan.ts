@@ -24,6 +24,7 @@ import { fitzBoundary } from './regional/fitzBoundary'
 import { gardenHostelEdges } from './regional/gardenHostelPlan'
 import { cromwellEdges } from './regional/cromwellEdges'
 import { hobartEdges } from './regional/hobartEdges'
+import { maltaEdges } from './regional/maltaEdges'
 import { matthewsCornerEdges } from './regional/matthewsCornerPlan'
 import { matthewsVillaEdges } from './regional/matthewsVillaPlan'
 import { matthewsPairEdges } from './regional/matthewsPairsPlan'
@@ -321,6 +322,7 @@ export const regionalFurniture = [
   ...millVineryEdges,
   ...hobartEdges,
   ...cromwellEdges,
+  ...maltaEdges,
   ...yardEdges,
   ...vineryEdges,
   ...gwydirEdges,
@@ -351,6 +353,7 @@ const solid = cells([...buildings, nevileGate, ...region.buildings, ...region.ra
     ...millVineryEdges,
     ...hobartEdges,
     ...cromwellEdges,
+    ...maltaEdges,
     ...yardEdges,
     ...vineryEdges,
     ...gwydirEdges,
