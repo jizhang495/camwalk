@@ -61,7 +61,8 @@ function arms(k: Kit) {
 export default arcadeHouse({
   id: 'w1212210964',
   name: 'Heraldic panel at 21 St Andrew’s Street',
-  view: [379.551, -7.502, 369.332, -2.097, 5.715],
+  // Sight through the panel to keep the shop door marker clear.
+  view: [379.551, -7.502, 363.675, 0.895, 7.949],
   shopTop: 4.28,
   threshold: 0.936,
   inside: '#594431',

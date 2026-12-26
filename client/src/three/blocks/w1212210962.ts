@@ -13,7 +13,8 @@ const brown = 'stock:#a28a79',
 export default arcadeHouse({
   id: 'w1212210962',
   name: 'Keyed brick lintels at 24 St Andrew’s Street',
-  view: [385.985, 9.5, 377.966, 13.406, 4.5],
+  // Mark the body of No. 24. The spa pin is on the door.
+  view: [385.985, 9.5, 372.212, 16.209, 6.523],
   shopTop: 3.773,
   threshold: -0.915,
   inside: 'plaster:#bb9e8e',

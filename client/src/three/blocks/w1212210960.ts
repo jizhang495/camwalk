@@ -28,7 +28,8 @@ const stock = 'stock:#d3c1a7',
 export default arcadeHouse({
   id: 'w1212210960',
   name: 'Café doorway at 20 St Andrew’s Street',
-  view: [376.621, -14.638, 365.691, -9.173, 5.94],
+  // The café entrance already has a map pin on the front wall.
+  view: [376.621, -14.638, 359.967, -6.311, 8.171],
   frontEnd: 2,
   shopTop: 4.404,
   threshold: -0.011,

@@ -86,7 +86,8 @@ function rear(k: Kit, x: number, y: number, h: number) {
 export default {
   id: 'w131662342',
   name: 'Parsons Court grey-brick return',
-  view: [145.305, -27, 145.55, -19.51, 4.02],
+  // Aim through the gault return so the AV Services entrance stays selectable.
+  view: [145.305, -27, 145.759, -13.113, 6.018],
   wall: gault,
   roof: 'slate:#828387',
   facade(k, { a, w, h }) {

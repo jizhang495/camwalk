@@ -190,7 +190,8 @@ function rear(k: Kit, w: number) {
 export default {
   id: 'w119578565',
   name: 'Mond Laboratory entrance drum',
-  view: [103.8, 58.25, 109.18, 65.19, 3.23],
+  // Leave the crocodile carving on its own pin outside the laboratory.
+  view: [103.8, 58.25, 113.101, 70.248, 4.36],
   wall: brick,
   roofRise: 0,
   roof: 'metal:#8e8c82',

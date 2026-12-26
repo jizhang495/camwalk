@@ -61,7 +61,8 @@ function doorcase(k: Kit, x: number) {
 export default arcadeHouse({
   id: 'w1212210963',
   name: 'Fanlight and dormers at 22 St Andrew’s Street',
-  view: [382.1, -1.568, 372.738, 4.016, 5.985],
+  // The shop pin sits on the fanlight axis at the threshold.
+  view: [382.1, -1.568, 367.241, 7.294, 8.513],
   shopTop: 4.29,
   threshold: 1.511,
   inside: 'plaster:#e3c8a3',
