@@ -35,11 +35,16 @@ test('Walls and lobbies outside the mapped outlines stop a walker and never clos
   for (const { id, points } of region.roads) {
     for (let i = 1; i < points.length; i++) {
       const [p, q] = [points[i - 1], points[i]]
+      // Most roads of the town are too far away from all of them.
+      const beside = near.filter((n) =>
+        n.every((v, k) => v > Math.min(p[k], q[k]) - 40.01 && v < Math.max(p[k], q[k]) + 40.01)
+      )
+      if (!beside.length) continue
       const steps = Math.ceil(distance(p, q) / 0.25)
       for (let j = 0; j <= steps; j++) {
         const x = p[0] + ((q[0] - p[0]) * j) / steps,
           z = p[1] + ((q[1] - p[1]) * j) / steps
-        if (!near.some((n) => distance(n, [x, z]) < 40) || !streetClear(x, z, 0.33, true)) continue
+        if (!beside.some((n) => distance(n, [x, z]) < 40) || !streetClear(x, z, 0.33, true)) continue
         assert.ok(streetClear(x, z, 0.33), `${id} ${x} ${z}`)
       }
     }
