@@ -48,7 +48,7 @@ const garage = (left: number, right: number, front: number, back: number, paint:
 
 const white = 'render:#e9e7df'
 const cream = 'render:#e6dfc4'
-const ochre = 'dash:#c8ac78'
+const ochre = 'dash:#b8a27c'
 const redWall = 'brick:#8f5444'
 const gaultWall = 'gault:#b7a57c'
 const redBrick = 'brick:#8a5a48'
@@ -100,13 +100,13 @@ const corner: HomeChange = {
 
 /** Pale brick pairs after the war: brown tiles, red-brown sills, a canopy on slim posts. */
 const gaultPair: HomeChange = {
-  wall: 'gault:#b7a47c',
-  sides: 'gault:#b7a47c',
+  wall: 'gault:#ad9c7c',
+  sides: 'gault:#ad9c7c',
   cover: 'concrete:#5a4b43',
   crest: '#66564c',
   sill: '#7c4236',
   roof: 'gable',
-  stackWall: 'gault:#ab9971',
+  stackWall: 'gault:#a39271',
   porch: 'hood',
   porchFoot: 'posts',
   porchSize: [2.3, 1],
@@ -136,7 +136,7 @@ const southPair: HomeChange = {
   roof: 'hip',
   wall: 'render:#e6e0d0',
   upper: 'render:#e6e0d0',
-  sides: 'gault:#c0ab7a',
+  sides: 'gault:#b8a67f',
   quoins: 'brick:#985c4a',
   cover: 'plain:#6b5145',
   crest: '#7d5a4a',
@@ -189,7 +189,7 @@ export default {
       ridge: 7.6,
       roof: 'hip',
       ...coat('render:#e6ddc6'),
-      cover: 'pantile:#b8623f',
+      cover: 'pantile:#a9613f',
       crest: '#a5573a',
       stack: 'middle',
       stackWall: 'brick:#74503f',
@@ -210,6 +210,7 @@ export default {
           'w170461020',
           'C',
           {
+            flatBacks: true,
             garden: 'wall',
             gardenWall: 'brick:#80503c',
             flank: 'wall',
@@ -236,14 +237,14 @@ export default {
       depth: 5.1,
       rear: [5.3, 6.5, 'hip'],
       roof: 'gable',
-      wall: 'gault:#b3a071',
-      sides: 'gault:#b3a071',
+      wall: 'gault:#aa9b76',
+      sides: 'gault:#aa9b76',
       cover: 'slate:#62666c',
       stack: 'both',
       stackWall: 'gault:#a9976b',
       pots: 4,
       sill: '#7a4034',
-      lintel: 'brick:#8d5644',
+      lintel: 'gault:#aa9b76',
       glazing: 'plain',
       lower: [
         [0.2, 1.7, 3],
@@ -271,8 +272,8 @@ export default {
       ridge: 8.45,
       depth: 8.6,
       roof: ['gable', 'hip'],
-      wall: 'gault:#bda878',
-      cover: 'plain:#a85f3f',
+      wall: 'gault:#b5a37c',
+      cover: 'plain:#9b5c42',
       crest: '#8f4f3a',
       stackWall: 'brick:#96573f',
       stackBand: 'brick:#7e4636',
@@ -316,8 +317,8 @@ export default {
       ridge: 8.1,
       depth: 7.6,
       roof: ['hip', 'gable'],
-      wall: 'gault:#b9a577',
-      sides: 'gault:#b9a577',
+      wall: 'gault:#b2a17c',
+      sides: 'gault:#b2a17c',
       cover: 'plain:#4c4b4d',
       crest: '#5a5657',
       stackWall: 'brick:#b06447',
@@ -376,6 +377,7 @@ export default {
           'w170450275',
           'LR',
           {
+            flatBacks: true,
             each: {
               0: { roofLights: [0.35, 0.75], loft: ['lights'], garden: 'hedge', drive: 'front', paint: '#e6e4dc' },
               1: { roofLights: [0.35], loft: ['light'], garden: 'privet', drive: 'none', paint: '#6d2f2a' },
@@ -395,8 +397,8 @@ export default {
       ridge: 8.4,
       depth: 8.9,
       roof: 'hip',
-      wall: 'gault:#bca779',
-      sides: 'gault:#bca779',
+      wall: 'gault:#b4a37d',
+      sides: 'gault:#b4a37d',
       cover: 'plain:#7a5240',
       crest: '#8d5240',
       stackWall: 'brick:#8a5140',
@@ -556,7 +558,7 @@ export default {
       side: [5.4, 6.7, 'hip'],
       rear: [5.2, 6.8, 'hip'],
       ...coat(ochre),
-      cover: 'plain:#a6603f',
+      cover: 'plain:#9a5c42',
       crest: '#9a523a',
       stackWall: 'brick:#a65a3e',
       stackBand: 'brick:#8d4a35',
@@ -573,6 +575,7 @@ export default {
           'w170450281',
           'LR',
           {
+            flatBacks: true,
             each: {
               0: { garden: 'hedge', drive: 'side', paint: '#e6e4dc' },
               1: { garden: 'fence', drive: 'front', paint: '#7c3027' },
@@ -609,6 +612,7 @@ export default {
           'w170440503',
           'LR',
           {
+            flatBacks: true,
             each: {
               0: { garden: 'fence', drive: 'none', paint: '#33363b' },
               1: { garden: 'fence', drive: 'front', paint: '#e6e4dc' },
@@ -629,7 +633,7 @@ export default {
       side: [5.6, 7, 'hip'],
       rear: [5.2, 6.7, 'hip'],
       ...coat(ochre),
-      cover: 'plain:#a6603f',
+      cover: 'plain:#9a5c42',
       crest: '#9a523a',
       stackWall: 'brick:#a65a3e',
       pots: 6,
@@ -644,9 +648,19 @@ export default {
           'w170440499',
           'LR',
           {
+            flatBacks: true,
             each: {
               0: { garden: 'hedge', drive: 'front', paint: '#e6e4dc' },
-              1: { garden: 'hedge', drive: 'none', paint: '#4a3328' },
+              // The garden runs on in front of the set-back end.
+              1: {
+                garden: 'hedge',
+                drive: 'none',
+                paint: '#4a3328',
+                fences: [
+                  ['hedge', [5.4, -9.5], [8.9, -9.5], 1.3],
+                  ['hedge', [8.9, -9.5], [8.9, 1], 1.3],
+                ],
+              },
             },
           },
         ],
@@ -684,6 +698,7 @@ export default {
           'w170440501',
           'LR',
           {
+            flatBacks: true,
             each: {
               0: { garden: 'hedge', drive: 'none', loft: ['light'], paint: '#e6e4dc' },
               1: {
@@ -707,12 +722,12 @@ export default {
       depth: 8.5,
       roof: ['hip', 'gable'],
       quoins: false,
-      wall: 'brick:#a95f42',
-      sides: 'brick:#a95f42',
+      wall: 'brick:#9c614a',
+      sides: 'brick:#9c614a',
       cover: 'plain:#6e5a48',
       crest: '#7a6250',
       stack: 'far',
-      stackWall: 'brick:#a95f42',
+      stackWall: 'brick:#9c614a',
       stackBand: 'brick:#8d4a35',
       pots: 2,
       gutter: '#e9e7e0',
@@ -818,7 +833,7 @@ export default {
       roof: 'hip',
       wall: redBrick,
       upper: white,
-      sides: redBrick,
+      sides: white,
       split: 2.75,
       cover: 'plain:#4d403a',
       crest: '#5a4a42',
@@ -878,7 +893,7 @@ export default {
         [
           'w170441317',
           'L',
-          { cover: 'concrete:#87403a', crest: '#87403a', drive: 'front', paint: '#b08a4a' },
+          { cover: 'concrete:#7b403a', crest: '#7b403a', drive: 'front', paint: '#b08a4a' },
         ],
         [
           'w430040705',
@@ -932,13 +947,13 @@ export default {
     {
       type: 'postWarSemi',
       edge: 6,
+      fill: true,
       eaves: 5.3,
       ridge: 7.5,
-      depth: 6.6,
+      depth: 8,
       roof: 'gable',
-      side: [5, 6.2, 'cross'],
-      rear: [4.9, 6.2, 'gable'],
-      ...coat('brick:#aa5f42'),
+      rear: 2.6,
+      ...coat('brick:#9c6049'),
       cover: 'concrete:#6f5545',
       crest: '#6f5545',
       frame: '#5a3a2a',
@@ -1099,7 +1114,7 @@ export default {
         ['w430040720', 'R', { garden: 'hedge', drive: 'none', paint: '#6d2f2a' }],
       ],
     },
-    // 199 and 201.
+    // 199 and 201. The boarded carport in front of 201 is open in the photographs. Here it has a door.
     {
       type: 'tallBaySemi',
       ...southPair,
@@ -1110,7 +1125,26 @@ export default {
       upper: 'render:#e9e6dc',
       homes: [
         ['w170441318', 'L', { garden: 'hedge', drive: 'none', paint: '#e6e4dc' }],
-        ['w430040740', 'R', { garden: 'hedge', drive: 'front', paint: '#33363b' }],
+        [
+          'w430040740',
+          'R',
+          {
+            garden: 'hedge',
+            drive: 'garage',
+            paint: '#33363b',
+            add: [
+              room(0.3, 4.5, -9, -4.4, {
+                eaves: 2.3,
+                ridge: 3.3,
+                roof: 'gable',
+                wall: 'plank:#9a968c',
+                cover: 'slate:#54575b',
+                garage: true,
+                paint: '#7d6348',
+              }),
+            ],
+          },
+        ],
       ],
     },
 
@@ -1158,7 +1192,7 @@ export default {
       depth: 8.5,
       roof: 'gable',
       ...coat('render:#e6e1d3'),
-      cover: 'plain:#8d4b3b',
+      cover: 'plain:#7f493d',
       crest: '#84463a',
       stack: 'left',
       stackWall: 'brick:#a3543d',
@@ -1191,7 +1225,7 @@ export default {
       roof: 'hip',
       ...coat(cream),
       quoins: false,
-      cover: 'plain:#a85c3f',
+      cover: 'plain:#985943',
       crest: '#97503a',
       front: {
         eaves: 5.7,
@@ -1210,6 +1244,7 @@ export default {
           'w170450286',
           'RL',
           {
+            flatBacks: true,
             at: [6.1],
             each: {
               0: { garden: 'hedge', drive: 'none', paint: '#6d2f2a' },
@@ -1230,7 +1265,7 @@ export default {
       depth: 8.6,
       roof: 'hip',
       ...coat(cream),
-      cover: 'plain:#a65a3e',
+      cover: 'plain:#965842',
       crest: '#97503a',
       stackWall: 'brick:#5f4438',
       stackBand: 'brick:#74503f',
@@ -1413,7 +1448,7 @@ export default {
           'w170443929',
           'R',
           {
-            ...coat('dash:#b39a72'),
+            ...coat('dash:#a08c6c'),
             cover: 'pantile:#5a4638',
             frame: '#3a3431',
             glazing: 'bars',
@@ -1533,8 +1568,8 @@ export default {
           'L',
           {
             ...coat('render:#ecebe6'),
-            cover: 'pantile:#98453a',
-            crest: '#98453a',
+            cover: 'pantile:#8d4b3e',
+            crest: '#8d4b3e',
             loft: ['box', 'lights'],
             roofLights: [0.36, 0.7],
             garden: 'open',
@@ -1582,7 +1617,7 @@ export default {
       edge: 0,
       depth: 8.6,
       ...coat('render:#e2d1a6'),
-      cover: 'pantile:#a3573c',
+      cover: 'pantile:#99573f',
       crest: '#ab6146',
       stackWall: 'gault:#c0a05e',
       stackBand: 'gault:#ab8d52',
