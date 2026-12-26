@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../../geo'
 import type { Place } from '../placePainters'
 import { alongParts, gardenWall, hedge, pave, shrub } from '../placeParts'
+import { doubleYellows } from '../residentialLines'
 import { villas } from '../shaftesburyVillas'
 import plan from './plans/shaftesbury'
 
@@ -9,7 +10,10 @@ import plan from './plans/shaftesbury'
 // Gault boundary walls, iron rails, the open drives at Nos. 1 and 2,
 // copper beech behind No. 3 and high wall returning onto Fitzwilliam Road.
 // Garden layouts, rail sections, decorative planting and tree positions
-// here are estimates. The west copse lies in the Accordia plan.
+// here are estimates. Most of the west copse lies in the Accordia plan.
+// April 2026, looking south past No. 3. Paired yellow lines, clipped hedge
+// and rail on the west footway. Their dimensions and ends are estimated.
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=dwRzHaI5OJBlgoIOc61--Q&heading=171.58&pitch=-6.30&fov=90
 const stock = 'stock:#d9c7a6',
   red = 'brick:#d79971',
   iron = 'metal:#353b37'
@@ -125,10 +129,18 @@ const planting: Vec2[] = [
   [922.4, 1581.1],
   [937.2, 1576.2],
   [938.9, 1575.8],
+  // Beside the north bay at No. 3, behind the wall and off the drive.
+  [899.46, 1460.42],
+  [899.66, 1461.7],
+  [900.03, 1463.2],
 ]
 const place: Place = {
   homes: villas,
   *paint(k) {
+    // Follow the two kerbs from the copse path to the Henslow Mews
+    // entrance. Stop short of the junction, 7 mm above the carriageway.
+    doubleYellows(k, 'w4040827', [0, 65], [0, 174.43])
+    yield
     for (const [i, line] of drives.entries()) {
       pave(
         k,
@@ -153,6 +165,15 @@ const place: Place = {
     )
     yield
     for (const [id, line, depth, h] of plan.walls ?? []) {
+      if (id === 'copse') {
+        hedge(k, line, h, depth - 0.14, '#506b40')
+        yield* alongParts(k, line, 2.3, (d, j, last) => {
+          for (const y of [0.49, 1.02]) k.box(0, y, -0.46, d, 0.046, 0.046, iron)
+          k.box(-d / 2 + (j ? 0 : 0.035), 0.5, -0.46, 0.07, 1.19, 0.07, iron)
+          if (last) k.box(d / 2 - 0.035, 0.5, -0.46, 0.07, 1.19, 0.07, iron)
+        })
+        continue
+      }
       const rails = id.startsWith('rail'),
         school = id.startsWith('school')
       if (id.startsWith('hedge') || id === 'arts') hedge(k, line, h, depth, '#567045')

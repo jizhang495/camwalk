@@ -28,6 +28,27 @@ const posts: Vec2[] = [
   [848.7, 1599.4],
   [849.1, 1602.6],
 ]
+// Richard Foster Road, October 2018. Estimated pot centres against the
+// brick piers between openings, clear of the vehicle and pedestrian doors.
+const pots: Vec2[] = [
+  [703.35, 1472.8],
+  [700.16, 1451.49],
+  [696.62, 1427.85],
+  [722.85, 1466.28],
+]
+type Solid = NonNullable<PlacePlan['solids']>[number]
+function square(name: string, [x, z]: Vec2, r: number, h: number): Solid {
+  return [
+    name,
+    [
+      [x - r, z - r],
+      [x + r, z - r],
+      [x + r, z + r],
+      [x - r, z + r],
+    ],
+    h,
+  ]
+}
 const plan: PlacePlan = {
   bounds: [675, 1354, 872, 1622],
   homes: [
@@ -120,16 +141,10 @@ const plan: PlacePlan = {
     'w1113730533',
     'w161848543',
   ],
-  solids: posts.map(([x, z], i) => [
-    'post-' + i,
-    [
-      [x - 0.078, z - 0.078],
-      [x + 0.078, z - 0.078],
-      [x + 0.078, z + 0.078],
-      [x - 0.078, z + 0.078],
-    ],
-    0.86,
-  ]),
+  solids: [
+    ...posts.map((p, i) => square('post-' + i, p, 0.078, 0.86)),
+    ...pots.map((p, i) => square('pot-' + i, p, 0.223, 0.43)),
+  ],
   trees: [
     // North gardens behind the cycle path
     [696.4, 1367.1, 10.4, 7.2],
@@ -211,6 +226,26 @@ const plan: PlacePlan = {
       ],
       0.17,
       1.76,
+    ],
+    // Gilmour Road, October 2024. The two leaves sit back in the gap
+    // between the first studios. The estimated opening leaves 1.35 m clear.
+    [
+      'gate-west',
+      [
+        [771.37, 1397.39],
+        [771.7, 1396.12],
+      ],
+      0.096,
+      1.91,
+    ],
+    [
+      'gate-east',
+      [
+        [773.85, 1397.02],
+        [773.14, 1395.91],
+      ],
+      0.096,
+      1.91,
     ],
     [
       'studio-3',

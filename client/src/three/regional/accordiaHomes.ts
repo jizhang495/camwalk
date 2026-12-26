@@ -19,8 +19,12 @@ import {
   weathered,
   windowBay,
 } from './accordiaParts'
+import { reveal } from './eddingtonElevations'
+import { coat } from './homeFinish'
+import { paintWall, type Hole } from './homeFronts'
 import { downpipe, fronted, pierced, rooflight, type Opening } from './ironworksParts'
 import { sheet, threshold, walls } from './placeParts'
+import { vine } from './storeysWayParts'
 
 // ACRA, Accordia Design Guide, 16 March 2020, pp.16, 25–37. The letters
 // below identify families in the address schedules, not individual homes.
@@ -139,10 +143,76 @@ function villa(kind: 'FCB06' | 'ABA01' | 'FCB07', party: number): Draw {
   }
 }
 
+// Pale brick and large boarded doors on Richard Foster Road, October 2018.
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=V4N0Eq-b4H1J38o1tnkQVw&heading=350.95&pitch=-6.30&fov=90
+// Recessed red timber and climbers on the studio side of Gilmour Road, October 2024.
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=dG4GvQYEvTx45yqrQi4FLg&heading=261.74&pitch=-6.30&fov=90
+// Door stains, reveal depths and the extent of each plant are estimates.
+const gault = coat('gault:#cbbda1')
+const darkOak = 'matte:#815c40',
+  redTimber = 'matte:#894735'
+
+// Use the street kit's colour correction for the pale faces. The door
+// openings take their own timber or metal linings in place of brick.
+function mewsWall(k: Kit, width: number, base: number, top: number, cuts: Opening[]) {
+  k.at(-width / 2, 0, 0, 0, () =>
+    paintWall(k, {
+      w: width,
+      base,
+      tops: [
+        [0, top],
+        [width, top],
+      ],
+      paint: () => gault,
+      holes: cuts.map<Hole>(({ x, y, w, h, deep = 0.2, lining }) => ({
+        x: x + width / 2,
+        w,
+        low: y,
+        top: y + h,
+        deep,
+        lights: 0,
+        kind: lining ? 'passage' : 'window',
+      })),
+    })
+  )
+  for (const { x, y, w, h, deep = 0.2, lining, fill } of cuts) {
+    if (lining) reveal(k, x, y + h / 2, w, h, -deep, 0, lining)
+    if (fill) k.at(x, y, -deep, 0, () => fill(k, w, h, deep))
+  }
+}
+
+function mewsGarage(x: number, y: number, w: number, timber: string, deep = 0.47, head = 2.34): Opening {
+  const door = garage(x, y, w, timber)
+  return {
+    ...door,
+    deep,
+    h: head - y,
+    fill(k, width, h, d) {
+      door.fill?.(k, width, h, d)
+      // Slim metal stops down both jambs and a weather strip across the sill.
+      for (const s of [-1, 1]) k.box(s * (width / 2 - 0.033), h / 2, 0.062, 0.066, h - 0.065, 0.055, frame)
+      k.box(0, 0.031, d - 0.062, width, 0.009, 0.104, 'metal:#746e64')
+    },
+  }
+}
+
+// Train the stems on the narrow brick pier. Only the high growth turns
+// across the lintel so the full width of the opening remains clear.
+function climber(k: Kit, x: number, low: number, reach: number, seed: number) {
+  k.rod(x, low, 0.067, x + 0.075, 1.68, 0.052, 0.018, '#67523a', 5)
+  k.rod(x + 0.075, 1.68, 0.052, x, 2.72, 0.061, 0.014, '#766041', 5)
+  vine(k, [x - 0.1, x + 0.1], [low + 0.17, 2.87], { seed, size: 0.29, leaves: 110 })
+  vine(k, [x + Math.min(0, reach), x + Math.max(0, reach)], [2.83, 3.12], {
+    seed: seed + 1,
+    size: 0.36,
+    leaves: 73,
+  })
+}
+
 // The four long, low footprints on Gilmour Road are the paired annexe
 // buildings. Keep both garage openings below the studio windows.
 // https://media.onthemarket.com/properties/2232890/doc_1_0.pdf (2015)
-function studios(k: Kit, site: Feature) {
+function studios(k: Kit, site: Feature, trellis?: Side) {
   const high = 5.59
   walls(k, site, high, (face, base, i) => {
     const { w } = face,
@@ -151,9 +221,13 @@ function studios(k: Kit, site: Feature) {
       const x = (s * w) / 4
       if (i === 0) {
         const opening = x - s * 0.62
-        cuts.push(garage(opening, threshold(k, site, face, opening) + 0.015, w * 0.307, oak))
+        const step = threshold(k, site, face, opening) + 0.015
+        cuts.push(
+          trellis ? mewsGarage(opening, step, w * 0.307, redTimber) : garage(opening, step, w * 0.307, oak)
+        )
         const u = s * (w / 2 - 0.9)
-        cuts.push(entrance(u, threshold(k, site, face, u) + 0.025, 1.17, weathered, s))
+        cuts.push(entrance(u, threshold(k, site, face, u) + 0.025, 1.17, trellis ? redTimber : weathered, s))
+        if (s === trellis) climber(k, s * (w / 2 - 1.7), step, -s * 1.82, Math.round(face.x))
         cuts.push(windowBay(x, 3.39, 3.89, 1.68, 3, 0.24))
       } else if (i === 2) {
         cuts.push(windowBay(x, 2.91, 3.74, 2.27, 3))
@@ -161,13 +235,9 @@ function studios(k: Kit, site: Feature) {
         cuts.push(windowBay(x, 1.14, 2.7, 1.14))
       }
     }
-    pierced(
-      k,
-      [-w / 2, w / 2],
-      [base, 2.67],
-      buff,
-      cuts.filter((o) => o.y < 2.67)
-    )
+    const lower = cuts.filter((o) => o.y < 2.67)
+    if (trellis && i === 0) mewsWall(k, w, base, 2.67, lower)
+    else pierced(k, [-w / 2, w / 2], [base, 2.67], buff, lower)
     pierced(
       k,
       [-w / 2, w / 2],
@@ -184,6 +254,7 @@ function studios(k: Kit, site: Feature) {
 type Cell = {
   w: number
   front: boolean
+  mews: boolean
   index: number
   step: (x: number) => number
   foot: number
@@ -199,7 +270,8 @@ function row(
   high: number,
   draw: Family,
   party: number[] = [],
-  corner?: number
+  corner?: number,
+  mewsSide?: number
 ): Draw {
   return (k, site) => {
     walls(k, site, high, (face, foot, i) => {
@@ -210,7 +282,15 @@ function row(
         for (let j = 0; j < count; j++) {
           const centre = -half + w * (j + 0.5)
           const step = (x: number) => threshold(k, site, face, centre + x) + 0.022
-          const cell = { w, front: i === front, index: i === front ? j : count - 1 - j, step, foot, high }
+          const cell = {
+            w,
+            front: i === front,
+            mews: i === mewsSide,
+            index: i === front ? j : count - 1 - j,
+            step,
+            foot,
+            high,
+          }
           k.at(centre, 0, 0, 0, () => {
             for (const c of draw(k, cell)) cuts.push({ ...c, x: centre + c.x })
           })
@@ -233,7 +313,8 @@ function row(
           )
         }
       } else if (!party.includes(i)) cuts.push(...flank(face.w, high))
-      pierced(k, [-half, half], [foot, high], buff, cuts)
+      if (i === mewsSide) mewsWall(k, face.w, foot, high, cuts)
+      else pierced(k, [-half, half], [foot, high], buff, cuts)
       if (!party.includes(i)) trim(k, face.w, high)
     })
     deck(k, site.points, high - 0.02)
@@ -243,12 +324,13 @@ function row(
 // MLA01 and MLA02. The west sides address the service courts with garages
 // and red timber-clad studios. On the pedestrian boulevard a dark framed
 // bay shelters the recessed entry. The narrow upper windows are paired.
-const avenue: Family = (k, { w, front, index, step, foot, high }) => {
+const avenue: Family = (k, { w, front, mews, index, step, foot, high }) => {
   const x = w * 0.226
   const shade = [0, 0.37, 0, 0.14, 0.57, 0][index % 6]
   if (!front) {
+    if (mews && (index === 3 || index === 9)) climber(k, -w / 2, step(-w / 2), 0.91, index)
     const cuts = [
-      garage(-w * 0.123, step(-w * 0.123), w * 0.56, oak),
+      (mews ? mewsGarage : garage)(-w * 0.123, step(-w * 0.123), w * 0.56, mews ? darkOak : oak),
       entrance(w * 0.306, step(w * 0.306), 1.22, frame),
     ]
     if (index % 2 === 0) {
@@ -309,7 +391,14 @@ const facingAvenue: Family = (k, { w, front, index, step, foot, high }) => {
 
 // FCB09 and FCB10. On the mews side each carport has a pedestrian door
 // beside it. On the garden side floor-to-ceiling sliders face the lawns.
-function court(front: number, count: number, high: number, crown: number, corner = false): Draw {
+function court(
+  front: number,
+  count: number,
+  high: number,
+  crown: number,
+  corner = false,
+  lane?: 'Gilmour'
+): Draw {
   return (k, site) => {
     row(
       front,
@@ -325,8 +414,10 @@ function court(front: number, count: number, high: number, crown: number, corner
           return cuts
         }
         const cuts = [
-          corner ? windowBay(x, 0.81, 1.46, 1.53) : entrance(x, step(x), 1.58, frame),
-          garage(-x * 0.64, step(-x * 0.64), w * 0.421),
+          corner ? windowBay(x, 0.81, 1.46, 1.53) : entrance(x, step(x), 1.58, lane ? redTimber : frame),
+          lane
+            ? mewsGarage(-x * 0.64, step(-x * 0.64), w * 0.421, redTimber)
+            : garage(-x * 0.64, step(-x * 0.64), w * 0.421),
         ]
         if (corner || w > 7.1) {
           oriel(k, -x * 0.73, 2.8, 0.47 * w, 2.61, copper, 0.47, 3)
@@ -339,7 +430,8 @@ function court(front: number, count: number, high: number, crown: number, corner
         return cuts
       },
       [],
-      corner ? 3 : undefined
+      corner ? 3 : undefined,
+      lane ? front : undefined
     )(k, site)
     fronted(k, site, front, (width, d, at) => {
       const w = width / count
@@ -375,34 +467,31 @@ function court(front: number, count: number, high: number, crown: number, corner
 // access lane. Retain the open upper terraces described in the 2017 report.
 // https://democracy.cambridge.gov.uk/documents/s38505/ENFORCEMENT%20CE5734%20-%20Report.pdf
 function richardFoster(k: Kit, site: Feature) {
-  row(3, 9, 6.06, (k, { w, front, index, step }) => {
-    const x = 0.225 * w
-    if (front) {
-      oriel(k, x, 2.86, w * 0.394, 2.76, copper, 0.72, 3)
+  row(
+    3,
+    9,
+    6.06,
+    (k, { w, front, index, step }) => {
+      const x = 0.225 * w
+      if (front) {
+        oriel(k, x, 2.86, w * 0.394, 2.76, copper, 0.72, 3)
+        return [
+          windowBay(0, 0.09, w - 0.95, 2.39, 5),
+          windowBay(-x, 3.45, w * 0.36, 2.12, 3, index === 4 ? 0.51 : 0),
+        ]
+      }
+      if (index === 6 || index === 1) climber(k, 0.48, step(0.48), -1.52, index)
+      if (index === 4 || index === 7) climber(k, 3.85, step(3.85), -1.21, index)
       return [
-        windowBay(0, 0.09, w - 0.95, 2.39, 5),
-        windowBay(-x, 3.45, w * 0.36, 2.12, 3, index === 4 ? 0.51 : 0),
+        entrance(x, step(x), 1.93, darkOak),
+        windowBay(0, 3.45, w * 0.64, 2.09, 4),
+        mewsGarage(-x, step(-x), w * 0.43, index === 4 || index === 6 ? oak : darkOak, 0.74, 2.63),
       ]
-    }
-    const cuts = [entrance(x, step(x), 1.93, weathered), windowBay(0, 3.45, w * 0.64, 2.09, 4)]
-    const y = step(-x)
-    cuts.push(
-      opening(
-        -x,
-        y,
-        w * 0.43,
-        2.63 - y,
-        (k, width, h, d) => {
-          panel(k, 0, h / 2, 0.012, width, h, 'matte:#34342d')
-          boards(k, 0, h * 0.4, 0.025, width, 0.8 * h, 'matte:#50493e')
-          k.box(0, 0.01, d / 2, width, 0.04, d, 'stone:#aba398')
-        },
-        1.16,
-        'matte:#8b7c69'
-      )
-    )
-    return cuts
-  })(k, site)
+    },
+    [],
+    undefined,
+    1
+  )(k, site)
   fronted(k, site, 3, (width, d) => {
     const w = width / 9
     for (let j = 0; j < 9; j++) {
@@ -510,9 +599,9 @@ export const houses: Record<string, Draw> = {
   w161784727: villa('ABA01', 3),
   w161784738: villa('FCB06', 1),
   w161784368: villa('FCB06', 3),
-  w210229145: studios,
-  w210229147: studios,
-  w210229138: studios,
+  w210229145: (k, s) => studios(k, s, 1),
+  w210229147: (k, s) => studios(k, s, -1),
+  w210229138: (k, s) => studios(k, s, -1),
   w210229129: studios,
   // Gilmour Road, Henslow Mews, Copse Way. Pairs overlooking the copse.
   w161815602: villa('FCB07', 0),
@@ -533,8 +622,8 @@ export const houses: Record<string, Draw> = {
   w161815603: villa('FCB07', 2),
   // The two service lanes behind the western Aberdeen Avenue rows.
   w161809963: richardFoster,
-  w161809961: row(1, 1, 11.63, avenue, [0], 2),
-  w161809965: row(1, 16, 11.63, avenue, [0, 2]),
+  w161809961: row(1, 1, 11.63, avenue, [0], 2, 3),
+  w161809965: row(1, 16, 11.63, avenue, [0, 2], undefined, 3),
   w161810662: row(1, 1, 11.63, avenue, [2], 0),
   w172944074: row(1, 1, 11.42, avenue, [0], 2),
   w161790642: row(1, 11, 11.42, avenue, [2]),
@@ -543,8 +632,8 @@ export const houses: Record<string, Draw> = {
   w161790644: row(3, 4, 11.7, facingAvenue),
   w161790640: row(3, 4, 11.98, facingAvenue),
   // North to south across the four green courts, including the corner units.
-  w161815606: court(2, 1, 5.88, 8.57, true),
-  w161785529: court(2, 7, 5.88, 8.57),
+  w161815606: court(2, 1, 5.88, 8.57, true, 'Gilmour'),
+  w161785529: court(2, 7, 5.88, 8.57, false, 'Gilmour'),
   w161815604: court(0, 1, 5.88, 8.57, true),
   w161785994: court(0, 7, 5.88, 8.57),
   w161790654: court(2, 8, 5.83, 0),

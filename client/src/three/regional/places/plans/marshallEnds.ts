@@ -43,7 +43,7 @@ function post(name: string, [x, z]: Vec2, half: number, height: number): Solid {
 }
 
 export default {
-  bounds: [1412, 1945, 1650, 2018],
+  bounds: [1408, 1945, 1650, 2018],
   walls: [
     ['low', low, 0.23, 1.14],
     ['high', high, 0.23, 1.36],

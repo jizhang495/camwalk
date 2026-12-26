@@ -1,9 +1,10 @@
 import type { Vec2 } from '../../../geo'
-import { terrain } from '../../kit'
+import { rigid, terrain, type Kit } from '../../kit'
+import { clump, foliage, leafyShrub } from '../../plants'
 import { brassBuilding, lightBuilding } from '../accordiaFlats'
 import { houses } from '../accordiaHomes'
 import type { Place } from '../placePainters'
-import { boardFence, hedge, pave, shrub } from '../placeParts'
+import { along, boardFence, hedge, pave, shrub, type P3 } from '../placeParts'
 import plan from './plans/accordia'
 
 // Interpave's 2009 and 2011 visits, pp.3, 5–7, show flush garage courts
@@ -40,8 +41,31 @@ const courts: Record<string, [number, number, number]> = {
 }
 const buff = 'flags:#ddcdb7',
   edge = 'flags:#b9ad9c'
+// Richard Foster Road, October 2018. Diagonal blocks run right across
+// the drive, continuing behind the straight side course to the garages.
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=V4N0Eq-b4H1J38o1tnkQVw&heading=350.95&pitch=-6.30&fov=90
+// Gilmour Road, October 2024. Greyer blocks, also without a dark stripe.
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=dG4GvQYEvTx45yqrQi4FLg&heading=261.74&pitch=-6.30&fov=90
+const foster = ['flags:#c3b9a9', 'flags:#c6bfb2', 'flags:#c3b9a9']
+const gilmour = ['flags:#a7a49e', 'flags:#afafb0', 'flags:#a7a49e']
+
+// Use the edge of the drive for the direction of the blocks, even where
+// the end of a panel is cut diagonally at the return.
+function blockwork(k: Kit, a: P3, b: P3, c: P3, d: P3, finish: string, diagonal: boolean) {
+  const dx = d[0] - a[0],
+    dz = d[2] - a[2],
+    span = Math.hypot(dx, dz)
+  const uv = ([x, , z]: P3): Vec2 => {
+    const u = ((x - a[0]) * dx + (z - a[2]) * dz) / span,
+      v = ((z - a[2]) * dx - (x - a[0]) * dz) / span
+    return diagonal ? [(u + v) * 1.86, (v - u) * 2.43] : [u * 2.63, v * 3.44]
+  }
+  k.tri(a, b, c, finish, [uv(a), uv(b), uv(c)])
+  k.tri(a, c, d, finish, [uv(a), uv(c), uv(d)])
+}
 const ribbon: NonNullable<Place['ribbon']> = (k, f, i, { point, d, half }) => {
   const limits = courts[f.id]
+  const blocks = f.id === 'w4040825' ? foster : f.id === 'w4040826' ? gilmour : undefined
   const avenue = f.id === 'w161809966',
     morland = f.id === 'w4040893'
   const run = avenue ? 1.5 : morland ? 1.2 : half
@@ -52,6 +76,11 @@ const ribbon: NonNullable<Place['ribbon']> = (k, f, i, { point, d, half }) => {
   // A fixed-width drain between diagonal panels, with straight margins
   // against the buildings. At a bend share the same mitred vertices.
   const section = (s: number, left = l, right = r) => {
+    if (blocks) {
+      // The west garages on Richard Foster Road draw closer to the axis.
+      const border = blocks === gilmour ? 1.5 : i === 0 ? 0.57 + s / d : 1.57 - (1.05 * s) / d
+      return { s, offsets: [left, left + border, right - (blocks === gilmour ? 1.22 : 0.4), right] }
+    }
     const centre = (left + right) / 2,
       verge = Math.min(0.98, (right - left) * 0.12)
     const offsets = limits
@@ -74,9 +103,11 @@ const ribbon: NonNullable<Place['ribbon']> = (k, f, i, { point, d, half }) => {
     f.id === 'w134683697'
       ? [section(0), section(72.5), section(78.7, -2.18, 2.24), section(d, -2.08, 2.24)]
       : [section(0), section(d)]
-  const courses = limits
-    ? [buff, edge, buff, 'flags:#ab9e8d', buff, edge, buff]
-    : [edge, avenue || morland ? buff : 'aggregate:#d5c3ab', edge]
+  const courses =
+    blocks ??
+    (limits
+      ? [buff, edge, buff, 'flags:#ab9e8d', buff, edge, buff]
+      : [edge, avenue || morland ? buff : 'aggregate:#d5c3ab', edge])
   for (let j = 1; j < sections.length; j++) {
     const { s, offsets: near } = sections[j - 1],
       { s: end, offsets: far } = sections[j]
@@ -89,6 +120,10 @@ const ribbon: NonNullable<Place['ribbon']> = (k, f, i, { point, d, half }) => {
         q = point(s / d, b, y),
         u = point(end / d, c, y),
         v = point(end / d, e, y)
+      if (blocks) {
+        blockwork(k, p, q, u, v, finish, band === 1)
+        continue
+      }
       const diagonal = limits && (band === 2 || band === 4)
       const uv = (x: number, z: number): Vec2 =>
         diagonal ? [(x + z) * 1.78, (z - x) * 1.78] : [x * 2.5, z * 2.5]
@@ -101,12 +136,6 @@ const ribbon: NonNullable<Place['ribbon']> = (k, f, i, { point, d, half }) => {
 // Fill the bays behind the straight mews. Retain the public paths through
 // the courts as the top surface where a driveway runs up to them.
 const aprons: Vec2[][] = [
-  [
-    [701.9, 1399.2],
-    [712.5, 1397.9],
-    [727.4, 1492.3],
-    [716.6, 1493.9],
-  ],
   [
     [718.8, 1516.8],
     [734.2, 1514.6],
@@ -242,16 +271,56 @@ const borders: Vec2[] = [
   [712.6, 1620.2],
   [710.4, 1620.6],
 ]
+// The October 2024 view shows a dark barred gate. Its position between
+// the studios, bar spacing, height and opening angle are estimates.
+function gardenGate(k: Kit, line: Vec2[], height: number) {
+  const iron = 'metal:#303433'
+  along(k, line, Infinity, (span) => {
+    const half = span / 2
+    k.box(-half, height / 2 - 0.04, 0, 0.092, height + 0.08, 0.092, iron)
+    k.box(half - 0.027, height / 2, 0, 0.054, height - 0.16, 0.05, iron)
+    for (const y of [0.115, height - 0.115]) k.box(0, y, 0, span, 0.07, 0.056, iron)
+    for (let j = 1; j < 11; j++) k.box(span * (j / 11 - 0.5), height / 2, 0, 0.023, height - 0.28, 0.023, iron)
+  })
+}
+
+// Small pots seen on Richard Foster Road in October 2018. Keep each
+// planting on the same footprint as its solid rim.
+function pot(k: Kit, x: number, z: number, grasses: boolean) {
+  rigid(k, k.ground(x, z), () => {
+    const clay = grasses ? 'matte:#965d44' : 'matte:#685c50'
+    k.cyl(x, 0.17, z, 0.209, 0.148, 0.414, clay, 10)
+    k.cyl(x, 0.396, z, 0.223, 0.223, 0.068, clay, 10)
+    k.cyl(x, 0.431, z, 0.19, 0.19, 0.009, 'matte:#453b2d', 10)
+    if (grasses) clump(k, [x, 0.426, z], 0.48, 0.4, '#a0ab65', { seed: x, cards: 13 })
+    else leafyShrub(k, [x, 0.415, z], 0.46, 0.56, foliage('#628141'), { cards: 35, size: 0.166, seed: z })
+  })
+}
+
 const place: Place = {
   homes: { ...houses, w161790648: brassBuilding, w171043445: lightBuilding },
   ribbon,
   *paint(k) {
+    // Meet the right margin of the two arms at their common mitre.
+    // The opposite edge follows the garage thresholds.
+    terrain(k, () =>
+      blockwork(
+        k,
+        [717.82115, court, 1493.69798],
+        [727.2, court, 1492.2],
+        [713.194, court, 1400.5787],
+        [703.23068, court, 1402.2878],
+        foster[1],
+        true
+      )
+    )
     for (const [j, ring] of aprons.entries()) {
-      pave(k, ring, j === 8 ? path : drive, j === 8 ? 'aggregate:#d5c3ab' : buff)
+      pave(k, ring, j === 7 ? path : drive, j === 7 ? 'aggregate:#d5c3ab' : buff)
       yield
     }
     for (const [name, line, depth, height] of plan.walls ?? []) {
-      if (name.startsWith('studio')) boardFence(k, line, height, '#927962')
+      if (name.startsWith('gate-')) gardenGate(k, line, height)
+      else if (name.startsWith('studio')) boardFence(k, line, height, '#927962')
       else hedge(k, line, height, depth, '#637648')
       yield
     }
@@ -259,9 +328,14 @@ const place: Place = {
       shrub(k, x, z, [0.82, 0.64, 0.94, 0.73][i % 4], ['#667b42', '#53653a', '#827e4b'][i % 3])
       if (i % 4 === 3) yield
     }
-    for (const [, ring] of plan.solids ?? []) {
+    for (const [name, ring] of plan.solids ?? []) {
       const x = (ring[0][0] + ring[2][0]) / 2,
         z = (ring[0][1] + ring[2][1]) / 2
+      if (name.startsWith('pot-')) {
+        pot(k, x, z, name === 'pot-0' || name === 'pot-3')
+        yield
+        continue
+      }
       terrain(k, () => {
         k.box(x, 0.37, z, 0.156, 0.98, 0.156, 'matte:#977855')
         k.box(x, 0.77, z, 0.16, 0.028, 0.16, 'metal:#625744')
