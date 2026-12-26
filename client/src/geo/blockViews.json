@@ -1,5 +1,7 @@
 [
   {"id":"r14376982","name":"12–15 St Edward’s Passage","pos":[52.5,-69],"view":[50.76,-73.62],"pitch":0.0969,"aliases":[],"connected":true},
+  {"id":"r18902596","name":"David Attenborough Building on Corn Exchange Street","pos":[224.198,31.757],"view":[196.482,28.886],"pitch":0.3195,"aliases":["David Attenborough Building"],"connected":true},
+  {"id":"r18902598","name":"Whale Hall glass entrance court","pos":[197.11,92.21],"view":[213.3,87.4],"pitch":0.2055,"aliases":["Museum of Zoology"],"connected":false},
   {"id":"r2196957","name":"G. David Bookseller · 16 St Edward’s Passage","pos":[61.23,-86.551],"view":[60.71,-90.239],"pitch":0.161,"aliases":["Market Hostel (King's College)","G. David Bookseller","16 St Edward’s Passage"],"connected":true},
   {"id":"r2214089","name":"Trinity College · Whewell’s Court, east range","pos":[128.32,-416.11],"view":[123.41,-412.19],"pitch":0.3371,"aliases":["Whewell's Court G to P","Trinity College","Whewell’s Court, east range"],"connected":true},
   {"id":"r3240","name":"Whewell’s Court, Trinity College","pos":[29.64,-355.09],"view":[42.61,-360],"pitch":0.3518,"aliases":["Whewell's Courts A to F"],"connected":true},
