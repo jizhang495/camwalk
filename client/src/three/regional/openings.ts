@@ -2,6 +2,7 @@ import { annsCeilings } from './annsCourtPlan'
 import { libraryCeilings } from './annsLibraryPlan'
 import { catharineRings } from './catharinePlan'
 import { churchRing as methodistRing } from './castleStreetPlan'
+import { churchId as christId, churchRing as christRing } from './christChurchPlan'
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
@@ -169,6 +170,8 @@ openRings.set(runId, runRing(points(runId)))
 openRings.set(almsId, almsRing)
 // St Martin's Church is narrower than its outline, and its main doors stand in a recess.
 openRings.set('w165213144', churchRing)
+// Christ Church on Newmarket Road has a wider glass porch than the map shows.
+openRings.set(christId, christRing)
 // The rounded house at 35 New Square stands outside the mapped line, and the
 // dome of the toilets on Midsummer Common covers a walk round their walls.
 openRings.set(newSquareCorner.id, cornerRing)

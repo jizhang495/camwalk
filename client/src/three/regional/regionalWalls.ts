@@ -7,6 +7,7 @@ import { beaulandsSolids } from './beaulandsPlan'
 import { belvoirBoatSolids } from './belvoirBoatsPlan'
 import { boathouseSolids } from './boathousePlan'
 import { castleEndSolids } from './castleEndPlan'
+import { christChurchSolids } from './christChurchPlan'
 import { cloughSolids } from './cloughPlan'
 import { courtSolids } from './chapelCourtLevels'
 import { defrevilleSolids } from './defrevillePlan'
@@ -119,6 +120,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // Clough Hall has railings, a hedge, seats and cycle stands. The porch of the Buttery has a pier,
 // and the Mound of Newnham College a stone seat.
 // The buildings of Ross Street have low walls, bays, rails and a brick store.
+// Christ Church on Newmarket Road has flint walls, railings and tombs round it.
 export const regionalWalls = [
   ...Object.values(districtWalls).flat(),
   ...annsCourtSolids,
@@ -165,4 +167,5 @@ export const regionalWalls = [
   ...toiletSolids,
   ...eastHouseSolids,
   ...rossSolids,
+  ...christChurchSolids,
 ]
