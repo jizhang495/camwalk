@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "24 to 28 Grafton Street",
+      "address": "24–28 Grafton Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6455909",
+      "windows": "The view of 27 April 2020 from the east end shows brown gault without lintels, white reveals, one sash over another, narrow paired doors with round heads, a narrow house, a white house and the stacks."
+    },
+    {
+      "name": "37 to 39 Grafton Street, former Suffolk Temperance Hotel",
+      "address": "37–39 Grafton Street, Cambridge",
+      "source": "https://www.cambridge.gov.uk/media/5791/the-kite-conservation-area-appraisal_lw_final-with-maps.pdf",
+      "windows": "The draft Kite Conservation Area Appraisal of 26 November 2013 names the former hotel, its fine brick detailing, and its sashes with margin lights, two over two and four over four panes. The height survey of 2019 shows the taller part."
+    }
+  ],
+  "issues": [
+    "The numbers along the row, all openings beyond 28, the front of the hotel in detail, the house at the corner of City Road and all of the rear are estimates from the outline, the widths and the height survey. A photograph of the white house with the arched blue door shows 22 on the north side, not 24."
+  ]
+}

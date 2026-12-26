@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "20 John Street",
+      "address": "20 John Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6455910",
+      "windows": "The view of 27 April 2020 along the street shows mixed orange-brown brick with a blue-grey band, dark timber windows, slits, the sloping top of the part beside 18, and the recessed door under a dark window."
+    }
+  ],
+  "issues": [
+    "The windows of the front beyond the door and all of the rear are estimates. Heights are from the survey of 2019."
+  ]
+}

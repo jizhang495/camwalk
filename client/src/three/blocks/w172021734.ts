@@ -24,7 +24,7 @@ import type { BuildingDetail } from './types'
 // narrow white doors in pairs under round heads. 37 to 39 were the Suffolk Temperance
 // Hotel, half a storey taller, with finer brickwork and margin lights in the sashes.
 // https://www.geograph.org.uk/photo/6455909 (27 April 2020, from the east end)
-// Kite Conservation Area Appraisal, Cambridge City Council, 2014 (37 to 39)
+// Kite Conservation Area Appraisal, Cambridge City Council, draft of 26 November 2013 (37 to 39)
 // The openings beyond 28, the party lines, the corner of City Road and the backs are
 // estimates from the widths on the map and the height survey of 2019.
 const brown = 'gault:#9f937a',
@@ -107,7 +107,7 @@ const model: BuildingDetail = {
     })
     hotel()
     const last: Home[] = [0, 1, 2, 3].map((i) => {
-      const w = 5.1,
+      const w = 20.5 / 4,
         plan = i % 2 ? east(w, paints[i + 3]) : west(w, paints[i + 3])
       return { to: 86.5 + w * (i + 1), brick: [pale, brown, sooty, brown][i], ...plan, upper: [w * 0.27, w * 0.73], foot: false }
     })

@@ -11,7 +11,7 @@ import type { BuildingDetail } from './types'
 // to the street has three tall lights in four tiers under segmental heads, a black hoist
 // between them, a grey board with the name, and a buff ground floor.
 // https://www.geograph.org.uk/photo/6455910 (27 April 2020)
-// Kite Conservation Area Appraisal, Cambridge City Council, 2014 (the conversion)
+// Kite Conservation Area Appraisal, Cambridge City Council, draft of 26 November 2013 (the conversion)
 // Only the gable and the start of the east wall are in the photograph. The rest is an estimate.
 const eaves = 7.7,
   ridge = 10.4,
@@ -25,7 +25,7 @@ const model: BuildingDetail = {
   id: 'w171282510',
   name: 'The Old Stables, John Street',
   aliases: ['The Old Stables'],
-  view: [1002.7, -85.6, 999.4, -80.2, 4.6],
+  view: [1006.2, -83.8, 999.3, -80.4, 4.6],
   wall: scanOf(upper),
   roof: scanOf('slates:#6d6a68'),
   eaves,

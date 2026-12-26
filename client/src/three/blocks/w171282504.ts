@@ -15,7 +15,7 @@ const eaves = 6.5,
 const model: BuildingDetail = {
   id: 'w171282504',
   name: '17 John Street',
-  view: [1010, -83.4, 1005.2, -76, 3.8],
+  view: [1006.2, -83.8, 1004.6, -76, 3.8],
   wall: scanOf(brick),
   roof: scanOf(slate),
   eaves,

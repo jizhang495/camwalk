@@ -7,6 +7,7 @@ import {
   house,
   leaded,
   pierced,
+  plate,
   redPot,
   sash,
   scanOf,
@@ -19,7 +20,7 @@ import {
 import { lintel, splay } from '../regional/johnStreetPlan'
 import { axes, type Axes } from '../regional/quaysidePlan'
 import { downpipe } from '../regional/quaysideParts'
-import { doors, sides, slate } from '../regional/tramYardParts'
+import { box, sides, slate } from '../regional/tramYardParts'
 import { wallIvy } from '../regional/wallIvy'
 import type { BuildingDetail } from './types'
 
@@ -30,7 +31,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/3165637 (6 October 2012, whole front of 15 with its climber)
 // https://www.geograph.org.uk/photo/6455910 (27 April 2020, 13 and 14)
 // https://www.geograph.org.uk/photo/1119492 (August 1972, three widths of casement, garage bay)
-// The Kite Conservation Area Appraisal of 2014 names 15 as the former public house.
+// The draft Kite Conservation Area Appraisal of 26 November 2013 names 15 as the former public house.
 // The rear is an estimate. The height survey of 2019 has the eaves, the ridge and the rear wings.
 const eaves = 5.7,
   ridge = 7.45,
@@ -148,12 +149,33 @@ function archRing(k: Kit, { x, sill, w, h, arch = 0 }: Opening) {
 }
 
 function gable(k: Kit, { w, base, ground, ring }: Wall) {
-  const outline: Vec2[] = [[splay, base], ...ring.slice(1), [0, lintel], [splay, lintel]]
-  pierced(k, outline, paint, [
+  const wallRing: Vec2[] = [[splay, base], ...ring.slice(1), [0, lintel], [splay, lintel]]
+  pierced(k, wallRing, paint, [
     leaded(2.72, 0.98, 1.26, 1.4, 2),
     leaded(6.85, 0.98, 0.5, 1.4, 1),
   ])
   k.box((w + splay) / 2, (base + ground(4)) / 2 + 0.16, 0.012, w - splay, ground(4) - base + 0.32, 0.024, tar)
+}
+
+/** Two leaves of three panels each, with a letter plate and a knob. */
+function pair(k: Kit, { x, sill: foot, w, h, deep = 0.08 }: Opening) {
+  const each = (w - 0.02) / 2,
+    z = -deep
+  plate(k, box(x - w / 2, foot, x + w / 2, foot + h), [], '#8e8b80', z - 0.02)
+  for (const s of sides) {
+    const c = x + (s * each) / 2
+    k.box(c, foot + h / 2, z, each - 0.012, h - 0.02, 0.04, cream)
+    for (const [low, high] of [
+      [0.14, 0.78],
+      [0.92, 1.5],
+      [1.64, h - 0.14],
+    ]) {
+      k.box(c, foot + (low + high) / 2, z + 0.021, each - 0.2, high - low, 0.006, '#a9a698')
+      k.box(c, foot + (low + high) / 2, z + 0.026, each - 0.28, high - low - 0.08, 0.008, cream)
+    }
+  }
+  k.box(x - each / 2, foot + 0.85, z + 0.03, 0.28, 0.07, 0.014, 'metal:#a58b55')
+  k.box(x + 0.07, foot + 1.02, z + 0.05, 0.05, 0.05, 0.06, 'metal:#7d6a42')
 }
 
 /** Double doors across the corner, between plain posts. */
@@ -170,15 +192,10 @@ function cornerDoor(k: Kit, site: Feature, f: Axes) {
         [0, lintel + 0.04],
       ],
       cream,
-      [{ ...way, fill: (kit, o) => doors(kit, o, { leaves: 2, paint: cream, glass: 1 }) }]
+      [{ ...way, fill: pair }]
     )
     for (const s of sides) k.box(w / 2 + s * (w / 2 - 0.05), 1.3, 0.015, 0.1, 2.75, 0.05, cream)
     k.box(w / 2, 2.44, 0.02, w - 0.1, 0.1, 0.07, cream)
-    // Rails and panels, a letter box on the left leaf.
-    for (const s of sides)
-      for (const y of [0.55, 1.05, 1.62]) k.box(w / 2 + s * 0.3, foot + y, -0.035, 0.44, 0.045, 0.03, '#bfbbac')
-    k.box(w / 2 - 0.3, foot + 0.98, -0.015, 0.3, 0.09, 0.02, 'metal:#a58b55')
-    k.box(w / 2 + 0.08, foot + 1, -0.01, 0.05, 0.05, 0.05, 'metal:#7d6a42')
     k.box(w / 2, foot - 0.06, 0.02, w - 0.1, 0.13, 0.3, 'stone:#aaa294')
   })
 }
