@@ -48,7 +48,9 @@ export default {
         ['w803111656', 'L', { paint: '#3c4454' }],
         ['w803111655', 'R', { paint: '#62625a' }],
         ['w803111654', 'L'],
-        ['w803111653', 'R', { paint: '#374654' }],
+        // Put the last entrance at the inside of the return so the path
+        // can finish at the row without running into the next garden.
+        ['w803111653', 'L', { paint: '#374654', plot: 2.36 }],
       ],
     },
   ],

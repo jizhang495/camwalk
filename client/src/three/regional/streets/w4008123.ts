@@ -139,9 +139,24 @@ export default {
         [
           'w135695844',
           'R',
-          { frame: '#ede8de', paint: '#705049', stack: 'door', pots: 2, garden: 'open', plot: 1.96 },
+          // Both paths meet the outside of the curve on w4008123.
+          {
+            frame: '#ede8de',
+            paint: '#705049',
+            stack: 'door',
+            pots: 2,
+            garden: 'open',
+            plot: 1.96,
+            crossing: 3.8,
+          },
         ],
-        ['w135695845', 'R', { eaves: 5.7, ridge: 8.9, wall: russet, paint: '#473a34', garden: 'privet' }],
+        // Keep the 2.89 m garage opening clear of a hedge across the
+        // bend. Both short aprons are fitted in chestertonApproaches.
+        [
+          'w135695845',
+          'R',
+          { eaves: 5.7, ridge: 8.9, wall: russet, paint: '#473a34', garden: 'open', crossing: 3.65 },
+        ],
       ],
     },
     {
@@ -238,7 +253,7 @@ export default {
           [
             [5.46, -0.35],
             [5.46, -3.7],
-            [2.188, -3.517],
+            [2.126, -3.514],
           ],
         ],
         finishes: { r: 'board:#925a3c', g: 'gault:#a09580' },

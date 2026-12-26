@@ -177,7 +177,10 @@ export default {
           [
             [5.02, -0.04],
             [5.02, -3.88],
-            [-4.82, -3.88],
+            // Return square to the west edge of the parking spur.
+            [1.08, -3.88],
+            [-3.08, -5.85],
+            [-4.82, -5.81],
           ],
         ],
         fences: [

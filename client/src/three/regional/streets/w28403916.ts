@@ -102,8 +102,8 @@ export default {
       crossing: 1.12,
       homes: [
         ['w28410626', 'L', { paint: '#485957', garden: 'picket' }],
-        ['w430319490', 'R', { paint: '#7e422e', upper: 'board:#e6dfcf' }],
-        ['w430319500', 'L', { paint: '#eeede7', garden: 'hedge', flank: 'fence' }],
+        ['w430319490', 'R', { paint: '#7e422e', upper: 'board:#e6dfcf', crossing: 1.01 }],
+        ['w430319500', 'L', { paint: '#eeede7', garden: 'hedge', flank: 'fence', crossing: 1.01 }],
       ],
     },
   ],

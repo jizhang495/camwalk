@@ -30,7 +30,10 @@ export default {
       eaves: 5.7,
       ridge: 7.4,
       porch: 'hood',
-      garden: 'beds',
+      // A single strip meets the oblique Church Street pavement. The
+      // near and far corners of the back edge are 8.41 and 9.16 m out.
+      garden: 'open',
+      plot: 8.95,
       paving: 'flags',
       drive: 'none',
       homes: [['w131311045', 'L', { paint: '#405456' }]],
@@ -78,10 +81,14 @@ export default {
         front: 2,
         eaves: 6,
         ridge: 7.3,
+        // Turn across the head of New Court and meet the side of the
+        // shorter path at w131311019 above the public footway.
+        mitrePaths: true,
         paths: [
           [
             [5.37, 0],
-            [11.58, -23.89],
+            [11.592, -18.108],
+            [15.337, -23.785],
           ],
         ],
         walls: { 2: ['WsWwW', 'WDWwW'], 0: ['WwWWwW'], 3: ['sW'] },

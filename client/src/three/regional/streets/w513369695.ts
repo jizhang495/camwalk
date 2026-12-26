@@ -173,8 +173,13 @@ export default {
       ],
       homes: [
         ['w878027591', 'L', { paint: '#314751' }],
-        ['w878027592', 'R', { paint: '#482728' }],
-        ['w878027593', 'L', { edge: 3, depth: 9.85, lower: [[0.694, 1.176, 1]], garden: 'beds' }],
+        // The two gate mouths straddle the kink in Church Street.
+        ['w878027592', 'R', { paint: '#482728', crossing: 4.49 }],
+        [
+          'w878027593',
+          'L',
+          { edge: 3, depth: 9.85, lower: [[0.694, 1.176, 1]], garden: 'beds', crossing: 4.49 },
+        ],
       ],
     },
     {

@@ -62,7 +62,11 @@ export default {
       homes: [
         ['w26986859', 'R', { plot: 4.8, crossing: 14.4, flank: 'hedge', paint: '#345750' }],
         ['w430319364', 'L', { plot: 4.7, crossing: 14.4, garden: 'hedge', paint: '#efede2' }],
-        ['w430319371', 'R', { plot: 4.5, upper: 'dash:#c7bda4', garden: 'beds', paint: '#7b382d' }],
+        [
+          'w430319371',
+          'R',
+          { plot: 4.5, crossing: 5.35, upper: 'dash:#c7bda4', garden: 'beds', paint: '#7b382d' },
+        ],
         ['w430319382', 'L', { porch: 'glazed', garden: 'hedge', paint: '#395365' }],
         ['w430319388', 'R', { garden: 'fence', paint: '#ebebe4' }],
         ['w430319394', 'L', { upper: 'render:#ede6d7', garden: 'beds', paint: '#483f38' }],
@@ -89,7 +93,7 @@ export default {
         ['w49302431', 'L', { paint: '#eae9de', garden: 'fence' }],
         ['w430319399', 'R', { upper: cream, paint: '#37616b', porch: 'glazed' }],
         ['w430319402', 'L', { garden: 'picket', paint: '#7a332b' }],
-        ['w430319407', 'R', { upper: 'dash:#c3b59e', garden: 'beds', paint: '#464642' }],
+        ['w430319407', 'R', { upper: 'dash:#c3b59e', garden: 'beds', paint: '#464642', crossing: 5.36 }],
       ],
     },
     // South side, one end on either side of the path.

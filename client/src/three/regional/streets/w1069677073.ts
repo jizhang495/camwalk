@@ -95,8 +95,17 @@ export default {
       homes: [
         ['w580266506', 'R', { paint: '#784839', upper: 'board:#c4c5bb', garden: 'open' }],
         ['w580266507', 'L', { paint: chalk, upper: tile, garden: 'picket' }],
-        ['w580266508', 'R', { paint: blue, garden: 'hedge', yard: { kind: 'fence', deep: 10, gate: 'right' } }],
-        ['w580266509', 'L', { paint: chalk, upper: 'tile:#604b43', yard: { kind: 'fence', deep: 8 } }],
+        // Allow for the half-metre wedge between these gates and the bend.
+        [
+          'w580266508',
+          'R',
+          { paint: blue, garden: 'hedge', crossing: 4.05, yard: { kind: 'fence', deep: 10, gate: 'right' } },
+        ],
+        [
+          'w580266509',
+          'L',
+          { paint: chalk, upper: 'tile:#604b43', crossing: 4.05, yard: { kind: 'fence', deep: 8 } },
+        ],
       ],
     },
     // Front lawns widen out as the carriageway swings west.
@@ -108,9 +117,10 @@ export default {
       depth: 9.37,
       yard: { kind: 'fence', deep: 8.2, gate: 'right' },
       homes: [
-        ['w580266510', 'L', { paint: '#393d3d', garden: 'open', upper: tile }],
-        ['w580266511', 'R', { paint: chalk, wall: 'painted:#e8e5de', garden: 'beds' }],
-        ['w170216405', 'L', { paint: '#574337', upper: 'board:#899491', plot: 6.3 }],
+        ['w580266510', 'L', { paint: '#393d3d', garden: 'open', upper: tile, crossing: 4.6 }],
+        ['w580266511', 'R', { paint: chalk, wall: 'painted:#e8e5de', garden: 'beds', crossing: 4.05 }],
+        // At the stepped end the path runs two metres past the garden.
+        ['w170216405', 'L', { paint: '#574337', upper: 'board:#899491', plot: 6.3, crossing: 2.52 }],
       ],
     },
     {
@@ -120,6 +130,7 @@ export default {
       ridge: 7.14,
       depth: 9,
       yard: { kind: 'fence', deep: 8.6, gate: 'left' },
+      crossing: 4.62,
       homes: [
         ['w170216480', 'R', { paint: blue, garden: 'picket' }],
         ['w580266513', 'L', { paint: chalk, upper: tile, garden: 'beds' }],

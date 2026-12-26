@@ -24,10 +24,12 @@ export default {
       cover: 'slate:#656873',
       paving: 'flags',
       garden: 'open',
+      // The first gate faces the straight section just past the bend.
+      // The last one turns onto the return in chestertonApproaches.
       homes: [
-        ['w1381004773', 'L', { paint: '#41565a' }],
-        ['w1381004774', 'R', { paint: '#403632' }],
-        ['w1381004775', 'L', { paint: '#2f4743' }],
+        ['w1381004773', 'R', { paint: '#41565a', plot: 2.76 }],
+        ['w1381004774', 'R', { paint: '#403632', crossing: 0.77 }],
+        ['w1381004775', 'L', { paint: '#2f4743', crossing: 0.77 }],
         ['w1381004776', 'R', { paint: '#494245', depth: 8.36, plot: 1.65 }],
       ],
     },

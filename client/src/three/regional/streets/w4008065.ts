@@ -98,7 +98,7 @@ export default {
       loft: ['lights'],
       homes: [
         ['w430319432', 'R', { paint: '#6d3327', garden: 'hedge' }],
-        ['w131419807', 'L', { paint: '#35475b', garden: 'open' }],
+        ['w131419807', 'L', { paint: '#35475b', garden: 'open', crossing: 4.9 }],
       ],
     },
     {
@@ -145,7 +145,7 @@ export default {
         ['w131419456', 'L', { paint: '#2d3c4a', garden: 'hedge' }],
         ['w430319398', 'R', { paint: '#734135' }],
         ['w430319405', 'L', { paint: '#305049', garden: 'open' }],
-        ['w430319410', 'R', { paint: '#30363a', loft: [], garden: 'open' }],
+        ['w430319410', 'R', { paint: '#30363a', loft: [], garden: 'open', crossing: 4.67 }],
       ],
     },
     // The two deep projections share the same width, but the western one
@@ -296,7 +296,11 @@ export default {
           [
             [18.39, 6.65],
             [20.2, 6.65],
-            [20.2, -3.6],
+            // Take the path around the corner, then square the last
+            // flags to the north edge of the skew lane w118943791.
+            [20.2, -1.48],
+            [17.59, -4.22],
+            [17.36, -5.76],
           ],
         ],
         fences: [

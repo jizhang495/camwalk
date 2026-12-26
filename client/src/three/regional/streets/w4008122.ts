@@ -37,9 +37,10 @@ export default {
         [0.442, 0.41, 3.041, 5.089, panel],
       ],
       homes: [
-        ['w853003484', 'R', { paint: '#3c4145', garden: 'open' }],
-        ['w853003485', 'L', { paint: '#594338' }],
-        ['w853003486', 'R', { paint: '#52443b' }],
+        // Carry the first three strips just under the footway at the bend.
+        ['w853003484', 'R', { paint: '#3c4145', garden: 'open', crossing: 4.6 }],
+        ['w853003485', 'L', { paint: '#594338', crossing: 4.6 }],
+        ['w853003486', 'R', { paint: '#52443b', crossing: 4.6 }],
         ['w853003487', 'L', { paint: '#394044', garden: 'open' }],
         ['w853003488', 'R', { paint: '#394044', garden: 'open' }],
         ['w853003489', 'L', { paint: '#433732' }],

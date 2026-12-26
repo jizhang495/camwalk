@@ -33,6 +33,9 @@ const town = {
   juliet: '#354045',
   heads: [2.28, 5.02],
   drive: 'full',
+  // The drives meet the sides of the paved lane. A small common apron
+  // in marinerApproaches closes the gap beyond the mapped head.
+  crossing: 2,
   garden: 'open',
   bins: false,
   paving: 'block',

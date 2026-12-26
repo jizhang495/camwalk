@@ -128,7 +128,20 @@ export default {
     // north-west side. Place the projecting balconies towards the court.
     ['w853003500', 'slopeFlats', { ...walk, walls: { ...walk.walls, 3: ['nwF', 'nwF'] } }],
     ['w853003501', 'slopeFlats', { ...walk, walls: { 2: ['Pww', 'Fdw'], 0: ['BFF', 'wwF'] } }],
-    ['w853003502', 'slopeFlats', { ...walk, walls: { 2: ['wwP', 'wdF'], 0: ['FFB', 'Fww'] } }],
+    [
+      'w853003502',
+      'slopeFlats',
+      {
+        ...walk,
+        paths: [
+          [
+            [3.748, -0.35],
+            [3.748, -1.27],
+          ],
+        ],
+        walls: { 2: ['wwP', 'wdF'], 0: ['FFB', 'Fww'] },
+      },
+    ],
     ['w853003503', 'slopeFlats', { ...walk, walls: { ...walk.walls, 1: ['Fwn', 'Fwn'] } }],
     [
       'w853003499',
@@ -137,6 +150,13 @@ export default {
         ...walk,
         levels: [11.15, 13.06],
         front: 0,
+        // The path reaches the oblique edge of w65696384.
+        paths: [
+          [
+            [4.987, -0.35],
+            [4.987, -5.55],
+          ],
+        ],
         ridges: 'across',
         walls: { 0: ['wJ', 'wD'], 1: ['BPwF', 'FPwF'], 2: ['nw'], 3: ['wPBw', 'wPFw'] },
       },

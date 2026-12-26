@@ -72,7 +72,11 @@ export default {
       paving: 'flags',
       drive: 'none',
       homes: [
-        ['w26986872', 'L', { paint: '#465644', fences: [['hedge', [3.2, -0.83], [5.95, -0.83], 0.63]] }],
+        [
+          'w26986872',
+          'L',
+          { paint: '#465644', crossing: 5.91, fences: [['hedge', [3.2, -0.83], [5.95, -0.83], 0.63]] },
+        ],
         ['w430319589', 'R', { wall: white, paint: '#2a3b4c', porch: 'glazed', porchBase: stock }],
         ['w430319591', 'L', { paint: '#f0ede2', fences: [['hedge', [3.2, -1.05], [6.1, -1.05], 0.57]] }],
         ['w430319592', 'R', { wall: 'dash:#c2b9a4', paint: '#754535' }],
@@ -123,7 +127,7 @@ export default {
           { paint: '#e6e4db', wall: 'render:#d7d2c6', fences: [['hedge', [0.76, -0.85], [3.42, -0.85], 0.56]] },
         ],
         ['w430319574', 'L', { paint: '#4f685e' }],
-        ['w26986867', 'R', { paint: '#383b39', wall: white }],
+        ['w26986867', 'R', { paint: '#383b39', wall: white, crossing: 5.91 }],
       ],
     },
   ],

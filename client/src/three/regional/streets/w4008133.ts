@@ -207,6 +207,8 @@ export default {
             rear: [6.6, 9.28, 'hip'],
             eaves: 6.76,
             paint: '#344635',
+            // The inside corner falls a metre short of the straight footway.
+            crossing: 3.73,
             garden: 'open',
             fences: [['hedge', [8.32, -1.41], [12.44, -1.41], 0.61]],
           },
@@ -219,9 +221,19 @@ export default {
       eaves: 6.2,
       ridge: 8.9,
       homes: [
-        ['w131419800', 'L', { depth: 11.97, eaves: 6.1, ridge: 8.8, paint: '#693732', garden: 'hedge' }],
-        ['w131419814', 'R', { depth: 12.04, paint: '#2e4b42', paving: 'gravel', wall: 'brick:#a66a52' }],
-        ['w131419806', 'L', { depth: 12.24, paint: '#2c3749', garden: 'open', plot: 4.6 }],
+        // The kerb turns away from the plots here. Carry the drives
+        // increasingly far across the grass to the back of the pavement.
+        [
+          'w131419800',
+          'L',
+          { depth: 11.97, eaves: 6.1, ridge: 8.8, paint: '#693732', garden: 'hedge', crossing: 4.8 },
+        ],
+        [
+          'w131419814',
+          'R',
+          { depth: 12.04, paint: '#2e4b42', paving: 'gravel', wall: 'brick:#a66a52', crossing: 4.45 },
+        ],
+        ['w131419806', 'L', { depth: 12.24, paint: '#2c3749', garden: 'open', plot: 4.6, crossing: 3.94 }],
         [
           'w131419804',
           'R',
@@ -229,6 +241,7 @@ export default {
             edge: 0,
             road: 'w731794814',
             depth: 11.09,
+            crossing: 2,
             paint: '#6b312a',
             drive: 'none',
             garden: 'open',
@@ -251,7 +264,8 @@ export default {
             paint: '#29384f',
             plot: 7.15,
             footway: 8.15,
-            crossing: 4.75,
+            // The angled verge widens by another 2.13 m at the near corner.
+            crossing: 2.55,
             garden: 'hedge',
             wall: 'brick:#99563f',
           },

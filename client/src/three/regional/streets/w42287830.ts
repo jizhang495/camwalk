@@ -114,7 +114,8 @@ export default {
   ],
   homes: [
     // Rear pair beside the Church Street run, on the same alignment as
-    // w934957266–8 across the batch boundary.
+    // w934957266–8 across the batch boundary. stAndrewsApproaches
+    // joins all five garden paths behind the street row.
     {
       type: 'infill',
       edge: 0,
@@ -178,8 +179,9 @@ export default {
       depth: 13.64,
       homes: [
         ['w131414417', 'R', { paint: '#284643' }],
-        ['w934957281', 'L'],
-        ['w934957280', 'R', { paint: '#39425a' }],
+        // The shared drive corners meet the angled back of the footway.
+        ['w934957281', 'L', { crossing: 4.42 }],
+        ['w934957280', 'R', { paint: '#39425a', crossing: 4.42 }],
         ['w934957279', 'L'],
       ],
     },
@@ -196,7 +198,7 @@ export default {
       homes: [
         ['w934957278', 'R', { depth: 13.92 }],
         ['w934957277', 'L', { depth: 13.92, paint: '#505966' }],
-        ['w934957276', 'L', { depth: 11.51, paint: '#29453d' }],
+        ['w934957276', 'L', { depth: 11.51, paint: '#29453d', crossing: 4.59 }],
       ],
     },
 
@@ -348,6 +350,7 @@ export default {
       outrigger: false,
       lower: [[0.674, 1.51, 2]],
       garden: 'beds',
+      crossing: 4.52,
       homes: [['w131417829', 'L']],
     },
 
@@ -365,7 +368,7 @@ export default {
       gardenWall: stock,
       homes: [
         ['w430319401', 'L', { paint: '#344747' }],
-        ['w131416878', 'R', { paint: '#4c4b45' }],
+        ['w131416878', 'R', { paint: '#4c4b45', crossing: 4.47 }],
       ],
     },
     {

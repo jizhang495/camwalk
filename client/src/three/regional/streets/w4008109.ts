@@ -57,7 +57,10 @@ const park: HomeChange = {
   wall: cream,
   lower: [[0.673, 1.94, 3]],
   garden: 'beds',
+  // The garden beds stand 1.43 m from the rec path axis. Run the
+  // metre-wide gates just over its edge at 0.82 m.
   footway: 1.43,
+  crossing: 1.02,
   paving: 'flags',
   walls: {
     rear: {
@@ -127,11 +130,15 @@ export default {
         { at: 0.76, wide: 1.76, lights: 2, roof: 'gable' },
       ],
       homes: [
-        ['w131412547', 'C', { edge: 1, roof: 'hip', paint: '#45595c', garden: 'open', plot: 1.98 }],
+        [
+          'w131412547',
+          'C',
+          { edge: 1, roof: 'hip', paint: '#45595c', garden: 'open', plot: 1.98, crossing: 4.57 },
+        ],
         [
           'w131414434',
           'C',
-          { edge: 3, wall: buff, roof: 'gable', paint: '#4b4e57', footway: 5.02, crossing: 4.6 },
+          { edge: 3, wall: buff, roof: 'gable', paint: '#4b4e57', footway: 5.02, crossing: 4.37 },
         ],
       ],
     },
@@ -173,7 +180,8 @@ export default {
         ['w803111686', 'R'],
         ['w803111687', 'L', { paint: '#3c4353' }],
         ['w803111688', 'R', { paint: '#354a47' }],
-        // The drive fans out where the curve leaves the building line.
+        // longworthApproaches fills the two wedges where the avenue
+        // turns away from the straight edges of the drives.
         ['w803111689', 'L', { plot: 3.26 }],
         ['w131414424', 'R', { paint: '#373d43', plot: 7.02 }],
       ],
@@ -280,7 +288,10 @@ export default {
       ridge: 11.15,
       depth: 13.4,
       wall: buff,
+      // A paved apron has its own 35 cm lip. Bring it to the asphalt
+      // without carrying raised flags across the recreation path.
       garden: 'paved',
+      footway: 1.15,
       homes: [
         ['w803111667', 'L', { paint: '#465054' }],
         ['w803111668', 'R'],

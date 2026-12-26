@@ -60,7 +60,8 @@ export default {
       garden: 'wall',
       gardenWall: 'gault:#ad9874',
       footway: 4.92,
-      crossing: 4.64,
+      // The outer flag line falls away from this half of Manor Cottages.
+      crossing: 4.29,
       paving: 'flags',
       upperWindows: [
         [0.17, 0.79, 1],
