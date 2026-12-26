@@ -25,13 +25,11 @@ import { homesTree } from '../regional/suezHomesPlan'
 import type { Item } from '../regional/sturtonYardParts'
 import type { BuildingDetail } from './types'
 
-// 130 Suez Road, eight flats with support round a garden which opens to the
-// south, reached past no. 128. The Care Quality Commission lists eight
-// self-contained flats at this address. One storey under a broad tiled roof with
-// a gable at the end of each arm. The survey of 11 December 2019 gives a level
-// ridge at 5.4 m over the floor and eaves at 2.5 m, and no stacks. No photograph
-// was found: see suezHomes.ts for the estimates. The rooms repeat in mirrored
-// pairs, two flats on each side of an arm.
+// 130 Suez Road, flats round a garden which opens to the south, reached past
+// no. 128. One storey under a broad tiled roof with a gable at the end of each
+// arm. The survey of 11 December 2019 gives a level ridge at 5.4 m over the floor
+// and eaves at 2.5 m, and no stacks. No photograph was found: see suezHomes.ts for
+// the estimates. The windows repeat in mirrored pairs, two on each side of an arm.
 const eaves = 2.48,
   rise = 2.94,
   out = 0.38,
@@ -71,7 +69,7 @@ function walls(k: Kit, s: Site) {
   side(k, s, ...edge(0), { tops: eaves, items: pair(0, true) }, spouts([0.3, 7.65]))
   side(k, s, ...edge(1), { tops: eaves, phase: 5 })
   side(k, s, ...edge(2), { tops: eaves, phase: 1, items: pair(0.2, true) }, spouts([7.85, 15.3]))
-  // Gable nearest the road, with the common door.
+  // Gable nearest the road, with the main door.
   const c = wide(3) / 2
   side(
     k,
@@ -88,7 +86,7 @@ function walls(k: Kit, s: Site) {
       vent(k, c, 3.9)
     }
   )
-  // Outer sides and the common rooms at the bend.
+  // Outer sides and the bend.
   side(
     k,
     s,

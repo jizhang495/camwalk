@@ -23,11 +23,10 @@ import {
 import { garage, shrubs } from '../regional/suezHomesPlan'
 import type { BuildingDetail } from './types'
 
-// 128 Suez Road, opposite St Martin's, which opened it as a care home for people
-// with learning disabilities about 1986. Two storeys, 13 m wide, with a gable at
-// each end and a lower wing behind its north end. The survey of 11 December 2019
-// gives the eaves at 5.1 m, the ridges at 8.1 m and 6.7 m and a flat garage that
-// the map leaves out. No photograph was found: see suezHomes.ts for the estimates.
+// 128 Suez Road, a house of two storeys, 13 m wide, with a gable at each end and a
+// lower wing behind its north end. The survey of 11 December 2019 gives the eaves at
+// 5.1 m, the ridges at 8.1 m and 6.7 m and a flat garage that the map leaves out.
+// No photograph was found: see suezHomes.ts for the estimates.
 const wide = 12.95,
   deep = 8.5,
   /** The wing behind: its south side and its end. */

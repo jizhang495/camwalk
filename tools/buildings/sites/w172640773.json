@@ -3,12 +3,11 @@
     {
       "name": "130 Suez Road",
       "address": "130 Suez Road, Cambridge CB1 3QD",
-      "source": "https://www.cqc.org.uk/location/1-1830130093",
-      "windows": "The Care Quality Commission lists eight self-contained flats with support at this address. The Environment Agency survey of 11 December 2019 gives one storey, a level ridge 5.4 m above the floor round both bends, gables at the ends of the arms and no stacks."
+      "source": "https://www.openstreetmap.org/way/172640773",
+      "windows": "The map gives the outline. The Environment Agency survey of 11 December 2019 (https://environment.data.gov.uk/survey) gives one storey, a level ridge 5.4 m above the floor round both bends, gables at the ends of the arms and no stacks."
     }
   ],
   "issues": [
-    "No photograph was found. The rooms are laid out as mirrored pairs of flats on both sides of each arm. Openings, brick, tiles, the common door in the eastern gable and the way to it are estimates.",
-    "The provider has changed since the listing, so no name or sign is shown."
+    "No photograph was found. The rooms are laid out as mirrored pairs of flats on both sides of each arm. Openings, brick, tiles, the main door in the eastern gable and the way to it are estimates."
   ]
 }

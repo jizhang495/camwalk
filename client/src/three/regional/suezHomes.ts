@@ -5,11 +5,9 @@ import { coat, dim, panel, sheet, type Coat } from './homeFinish'
 import { glazing, windowed } from './stMartinParts'
 import type { Item } from './sturtonYardParts'
 
-// Brick, roofs, windows and doors of the two supported homes behind St Martin's
-// on Suez Road, no. 128 and the eight flats of no. 130. The case study named in
-// stMartinParts.ts dates the home at no. 128 to about 1986. No photograph of
+// Brick, roofs, windows and doors of 128 and 130 Suez Road. No photograph of
 // either was found, so everything here except the outlines and the heights is an
-// estimate for housing of that time: buff brick with upright heads, brown
+// estimate for housing of the 1980s: buff brick with upright heads, brown
 // concrete tiles, white boards and casements.
 export const buff = coat('gault:#b4966e'),
   head = coat('gault:#9c7a56'),
