@@ -18,6 +18,7 @@ import {
   hostelPorch,
   peterWalls,
   planFrame,
+  type Front,
 } from '../../client/src/three/regional/boathousePlan'
 import { nearest, streetClear } from '../../client/src/three/streetPlan'
 
@@ -116,4 +117,21 @@ test('Walkers keep to the drawn walls of 28 Ferry Path and Peterhouse', () => {
     at = planFrame('peterhouse')
   assert.ok(streetClear(...at(low.r + 0.5, deep + 6), 0.3))
   assert.ok(!streetClear(...at(low.r, deep + 6), 0.3))
+})
+
+test('Walkers beside the boathouses meet the drawn walls and not the mapped outlines', () => {
+  const open: [string, Front, number, number][] = [
+    ['ground between the sheds of Queens’', 'queens', 2.3, 8],
+    ['under the balcony of Christ’s', 'christs', 4, 0.7],
+    ['under the landing of its stair', 'christs', 18.2, 0.75],
+    ['ground before 48 Pretoria Road', 'tower', 4, 0.7],
+  ]
+  for (const [name, front, u, v] of open) assert.ok(streetClear(...planFrame(front)(u, v), 0.33), name)
+  const closed: [string, Front, number, number][] = [
+    ['fence beside the red shed', 'queens', 4.6, 2],
+    ['steps of Christ’s', 'christs', 12.7, 0.8],
+    ['stack of Christ’s', 'christs', 17.9, 7.4],
+    ['rear of 28 Ferry Path', 'hostel', -1, 10],
+  ]
+  for (const [name, front, u, v] of closed) assert.ok(!streetClear(...planFrame(front)(u, v), 0.33), name)
 })

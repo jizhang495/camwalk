@@ -13,7 +13,7 @@ import {
   yard,
   type RailLook,
 } from '../regional/boathouseParts'
-import { christsStair } from '../regional/boathousePlan'
+import { christsStack, christsStair, christsSteps, christsWalls } from '../regional/boathousePlan'
 import {
   block,
   coat,
@@ -52,13 +52,9 @@ const blue = '#2c57a4',
 /** Level of the slipway at the doors, counted from the foundation. */
 const slip = -0.98
 /** The old range starts here, the rebuilt one lies to its left. */
-const split = 7.6,
-  wide = 17.6,
-  long = 26.9,
-  notch = 22.2,
-  gallery = 6.4
+const { split, wide, long, notch, gallery } = christsWalls
 /** The walls stand back behind the balcony. */
-const face = 1.45,
+const { face } = christsWalls,
   deck = 3.35
 const west = { eaves: [6.1, 5.85] as Vec2, ridge: 9.1, at: 3.8 },
   east = { eaves: [5.85, 5.65] as Vec2, ridge: 9.4, at: 12.6 }
@@ -321,10 +317,10 @@ function ground(k: Kit, foot: number) {
       }
       for (const [i, y] of [0.56, 0.36, 0.16].entries())
         k.box(
-          w / 2 + 0.1,
+          christsSteps.u - split,
           (y + foot) / 2,
           0.24 + i * 0.3,
-          9 + i * 0.3,
+          christsSteps.w + i * 0.3,
           y - foot,
           0.62 - i * 0.02,
           'stone:#b1a68f'
@@ -387,9 +383,8 @@ function rest(k: Kit, foot: number) {
     downpipe(k, 4.9, 5.5, foot + 0.3, blue)
     downpipe(k, w - 0.25, 5.5, foot + 0.3, blue)
   })
-  const s0 = face + 5.35,
-    s1 = face + 6.7
-  block(k, [wide, wide + 0.62], [s0 - 0.12, s1 + 0.12], [foot, 4.15], brick)
+  const [s0, s1] = christsStack.v
+  block(k, [wide, wide + christsStack.out], [s0 - christsStack.beside, s1 + christsStack.beside], [foot, 4.15], brick)
   taper(k, wide + 0.2, (s0 + s1) / 2, [4.15, 4.55], [0.42, (s1 - s0) / 2 + 0.12], [0.3, (s1 - s0) / 2], {
     ...brick,
     gain: brick.gain * 0.85,

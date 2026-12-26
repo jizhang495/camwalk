@@ -40,7 +40,7 @@ import { grantaCeilings } from './grantaPlan'
 import { crippsCeilings } from './crippsPlan'
 import { timberId, timberJetty, timberRing } from './bridgeRowPlan'
 import { economicsCeilings } from './economicsPlan'
-import { peterRing } from './boathousePlan'
+import { boathouseRings, peterRing } from './boathousePlan'
 import { hamiltonRings, julietCeiling } from './hamiltonPlan'
 import { avenueShopsRing, mitchamsRings } from './mitchamsPlan'
 import { springfieldCeiling, trafalgarRings } from './trafalgarPlan'
@@ -290,6 +290,7 @@ for (const [id, ring] of [...warkworthRings, ...brandonRings]) openRings.set(id,
 for (const [id, ring] of jesusRings) openRings.set(id, ring)
 // The boathouse of Peterhouse is narrower than its outline.
 openRings.set('w14021911', peterRing)
+for (const [id, ring] of boathouseRings) openRings.set(id, ring)
 // So are The Hamiltons and 94 Chesterton Road. Their neighbours have porches, recesses and yards that the
 // map leaves out, and 13 Hamilton Road stands over an open parking bay.
 for (const [id, ring] of [...hamiltonRings, ...mitchamsRings, ...trafalgarRings]) openRings.set(id, ring)

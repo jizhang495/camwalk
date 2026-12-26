@@ -179,7 +179,7 @@ function glazing(k: Kit, h: House) {
     // Cream panels at the floors, with rails above and below them.
     for (const y of [2.72, 5.42]) {
       if (y + 0.4 > m) continue
-      k.box((a + b) / 2, y, 0.016, b - a, 0.4, 0.03, frame === '#b8c6d6' ? '#c9d3dd' : '#d9cba4')
+      k.box((a + b) / 2, y, 0.011, b - a, 0.4, 0.04, frame === '#b8c6d6' ? '#c9d3dd' : '#d9cba4')
       for (const s of [-1, 1]) k.box((a + b) / 2, y + s * 0.21, 0.03, b - a, 0.075, 0.12, frame)
     }
     for (let i = 0; i < bays; i++) k.box(a + w * i, 5.42, 0.04, 0.075, 0.4, 0.1, frame)
@@ -296,7 +296,7 @@ function terraceOf(k: Kit, h: House, foot: number, i: number) {
   const { l, r, edge, front, frame } = h
   const out = edge + 1.35
   if (front - out < 0.4) return
-  slab(k, [l + 0.1, r - 0.1], [out, front], terrace, 0.16, '#8f8a80')
+  slab(k, [l + 0.1, r - 0.1], [out, front + 0.02], terrace, 0.16, '#8f8a80')
   slab(k, [l + 0.1, r - 0.1], [out - 0.06, out + 0.06], terrace + 0.03, 0.3, '#a59f93')
   // Timber rails with level slats.
   const tint = i === 1 ? '#7c6a55' : dim(frame, 0.95)

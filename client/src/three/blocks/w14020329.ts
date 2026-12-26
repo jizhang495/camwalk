@@ -13,7 +13,7 @@ import {
   underside,
   yard,
 } from '../regional/boathouseParts'
-import { margaretRack } from '../regional/boathousePlan'
+import { margaretRack, margaretStep } from '../regional/boathousePlan'
 import {
   coat,
   dim,
@@ -90,12 +90,12 @@ function base(k: Kit, foot: number, grade: (u: number, v: number) => number) {
       const step = grade(3.5, -0.8)
       for (let i = 0; i < 2; i++)
         k.box(
-          3.6,
+          margaretStep.u,
           (step - 0.4 + (0.0 - i * 0.17)) / 2,
-          0.22 + i * 0.32,
-          3.9 + i * 0.5,
+          margaretStep.out / 2 + i * 0.32,
+          margaretStep.w + i * 0.5,
           Math.max(0.1, 0.0 - i * 0.17 - step + 0.4),
-          0.44,
+          margaretStep.out,
           'stone:#9a968c'
         )
       downpipe(k, bay[1] + 0.12, 5.2, grade(18, -0.2) - 0.05, '#4a3f3a')

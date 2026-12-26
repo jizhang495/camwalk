@@ -15,7 +15,7 @@ import {
   yard,
   type RailLook,
 } from '../regional/boathouseParts'
-import { queensSpiral } from '../regional/boathousePlan'
+import { queensPlan, queensSpiral } from '../regional/boathousePlan'
 import {
   coat,
   dim,
@@ -53,7 +53,7 @@ const black = '#26282b',
   slate = coat('slate:#77716c')
 const slip = -0.42
 /** Every wing slides this far to the left for each metre into the site. */
-const lean = -0.38
+const { lean } = queensPlan
 const front: Vec2 = [6.65, 36.38]
 const beam: Vec2 = [2.42, 2.72],
   parapet = 4.42,
@@ -61,9 +61,9 @@ const beam: Vec2 = [2.42, 2.72],
   between = 3.72
 type Wing = { l: number; r: number; ridge: number; top: number; eaves: number; back: number }
 const wings: Wing[] = [
-  { l: 6.65, r: 13.4, ridge: 10, top: 7.8, eaves: 5.75, back: 19.8 },
-  { l: 18.7, r: 24.5, ridge: 21.6, top: 8.1, eaves: 5.95, back: 20.3 },
-  { l: 29.7, r: 36.38, ridge: 33.1, top: 7.75, eaves: 5.65, back: 20.8 },
+  { ...queensPlan.wings[0], ridge: 10, top: 7.8, eaves: 5.75 },
+  { ...queensPlan.wings[1], ridge: 21.6, top: 8.1, eaves: 5.95 },
+  { ...queensPlan.wings[2], ridge: 33.1, top: 7.75, eaves: 5.65 },
 ]
 /** Overhang beside the ridge and in front of the gable. */
 const over = 0.62,
@@ -383,8 +383,8 @@ function backs(k: Kit, foot: number) {
   )
   // Flat roofs between the wings, and the wall which closes them at the rear.
   for (const [a, b, v] of [
-    [wings[0].r, wings[1].l, 20],
-    [wings[1].r, wings[2].l, 20.5],
+    [wings[0].r, wings[1].l, queensPlan.between[0]],
+    [wings[1].r, wings[2].l, queensPlan.between[1]],
   ]) {
     slope(
       k,
@@ -410,7 +410,7 @@ function backs(k: Kit, foot: number) {
 
 function boatShed(k: Kit, foot: number, grade: (u: number, v: number) => number) {
   // The red shed: upright boards, open slats along the side and a grey sheet roof.
-  const [l, r, back] = [0.35, 3.95, 13]
+  const { l, r, back } = queensPlan.shed
   const [mid, side, top] = [(l + r) / 2, 2.72, 3.55]
   const y = grade(mid, -0.2)
   k.at(0, 0, 0, 0, () => {
@@ -490,7 +490,7 @@ const model: BuildingDetail = {
         k.box(...P(32.6 + i * 0.25, 1.5 + (i - 2) * 0.1, 8.9), 0.02, 0.02, 0.55, '#9a9ea0', 0, 0.4)
       if (k.scope !== 'district') return
       // Fence between the shed and the brick wall, and the tarmac in front.
-      on(k, at(4, 2), at(front[0], 2), (w) => boarding(k, 0, w, foot, grade(5, 1.7) + 1.8, 0, '#7a5c43', 0.16))
+      on(k, at(4, queensPlan.fence), at(front[0], queensPlan.fence), (w) => boarding(k, 0, w, foot, grade(5, 1.7) + 1.8, 0, '#7a5c43', 0.16))
       yard(k, slip, [
         [-9, -1],
         [0, 0],

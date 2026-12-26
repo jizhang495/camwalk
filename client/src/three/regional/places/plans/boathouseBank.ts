@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
-import { guards, parked, plot, type Quad, type Yard } from '../../yardPlan'
+import { guards, parked, plot, thicketEnds, type Quad, type Yard } from '../../yardPlan'
 
 // The north bank between Victoria Bridge and the boathouse of Peterhouse: one
 // tarmac hard with a concrete edge to the river, and what stands on it.
@@ -242,6 +242,7 @@ export default {
   walls: [...walls, ['court-gate', gate, 0.1, 1.5], ['court-rails', rails, 0.06, 1.4]],
   solids: [
     ...solids,
+    ...thicketEnds(yard),
     ...stands.map((at, i): [string, Quad, number] => ['stand-' + i, stand(at), 0.8]),
     ['boat', plot(boat.at, boat.yaw, boat.long, 0.7), 1.05],
     ['shelter', plot(shelter.at, shelter.yaw, shelter.w, shelter.d), 2.3],

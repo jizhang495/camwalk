@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { yawOf } from '../roadPlan'
-import { frameAt, solidBox, solidLine, solidPost, type Frame, type Solid } from './solidSpans'
+import { frameAt, solidBox, solidLine, solidPost, solidQuad, type Frame, type Solid } from './solidSpans'
 
 // What a walker has to go round beside the boathouses between Victoria Bridge
 // and Fort St George Bridge: outside stairs, a boat rack and low walls. Points
@@ -52,8 +52,37 @@ export const planFrame = (id: Front): Frame => {
 }
 
 export type Box = { u: number; v: number; w: number; d: number }
-/** Stair from the balcony of Christ’s down to the slipway, from its foot to its head. */
-export const christsStair = { foot: 22.6, head: 18.8, v: 0.75, wide: 1.3 }
+/** Stair from the balcony of Christ’s down to the slipway. From `under` to its head people fit below it. */
+export const christsStair = { foot: 22.6, under: 20, head: 18.8, v: 0.75, wide: 1.3 }
+/**
+ * Walls of Christ’s behind its balcony, whose posts stand on the mapped outline, the stone
+ * steps before the old doors, and the foot of the stack on the side to Victoria Avenue.
+ */
+export const christsWalls = { wide: 17.6, split: 7.6, face: 1.45, long: 26.9, notch: 22.2, gallery: 6.4 }
+export const christsSteps = { u: 12.7, w: 9, out: 1.15 }
+export const christsStack = { v: [6.8, 8.15] as Vec2, out: 0.62, beside: 0.12 }
+/** The upper step before the doors of Lady Margaret. */
+export const margaretStep = { u: 3.6, w: 3.9, out: 0.44 }
+/**
+ * Queens’: every wing slides to the left for each metre into the site. The outer sides of
+ * the three wings with their backs, the flat parts between them, the red shed and the fence
+ * between the shed and the brick wall.
+ */
+export const queensPlan = {
+  lean: -0.38,
+  wings: [
+    { l: 6.65, r: 13.4, back: 19.8 },
+    { l: 18.7, r: 24.5, back: 20.3 },
+    { l: 29.7, r: 36.38, back: 20.8 },
+  ],
+  between: [20, 20.5],
+  shed: { l: 0.35, r: 3.95, back: 13 },
+  fence: 2,
+}
+/** Ground floor of 48 Pretoria Road, which stands back under the timber boxes and has a glazed corner. */
+export const towerGround = { l: 0.6, r: 8.95, front: 1.2, back: 8.55, corner: { u: 6.1, front: 1.05, back: 8.95 } }
+/** Rear of the old part of 28 Ferry Path, across a notch in the mapped outline. */
+export const hostelRear = { r: -0.3, back: 12.8 }
 /** Boats lie in this rack beside Victoria Bridge. */
 export const margaretRack: Box = { u: -1.5, v: 5.4, w: 1.7, d: 9.4 }
 /** Middle and radius of the two spiral stairs. */
@@ -117,6 +146,57 @@ export const peterRing = (() => {
   ]
 })()
 
+const lean = ([u, v]: Vec2): Vec2 => [u + queensPlan.lean * v, v]
+const queensRing = (({ wings: [a, b, c], between: [ab, bc], shed, fence }) =>
+  (
+    [
+      [shed.l, 0],
+      [shed.r, 0],
+      [shed.r, fence],
+      [a.l, fence],
+      [a.l, 0],
+      [c.r, 0],
+      [c.r, c.back],
+      [c.l, c.back],
+      [c.l, bc],
+      [b.r, bc],
+      [b.r, b.back],
+      [b.l, b.back],
+      [b.l, ab],
+      [a.r, ab],
+      [a.r, a.back],
+      [a.l, a.back],
+      [a.l, fence + 0.06],
+      [shed.r, fence + 0.06],
+      [shed.r, shed.back],
+      [shed.l, shed.back],
+    ] as Vec2[]
+  ).map(lean))(queensPlan)
+const christsRing: Vec2[] = (({ wide, face, long, notch, gallery }) => [
+  [0, face],
+  [wide, face],
+  [wide, long],
+  [gallery, long],
+  [gallery, notch],
+  [0, notch],
+])(christsWalls) as Vec2[]
+const towerRing: Vec2[] = (({ l, r, front, back, corner }) => [
+  [l, front],
+  [corner.u, front],
+  [corner.u, corner.front],
+  [r, corner.front],
+  [r, corner.back],
+  [l, back],
+])(towerGround) as Vec2[]
+/** Three more buildings whose walls stand behind their mapped outlines. */
+export const boathouseRings: [id: string, ring: Vec2[]][] = (
+  [
+    ['w14020435', 'queens', queensRing],
+    ['w14021989', 'christs', christsRing],
+    ['w204395814', 'tower', towerRing],
+  ] as [string, Front, Vec2[]][]
+).map(([id, front, ring]) => [id, ring.map(([u, v]) => planFrame(front)(u, v))])
+
 const box = (id: string, front: Front, { u, v, w, d }: Box, height: number) =>
   solidBox(id, planFrame(front), u, v, w, d, height)
 const post = (id: string, front: Front, { u, v, r }: { u: number; v: number; r: number }) =>
@@ -133,8 +213,53 @@ export const boathouseSolids: Solid[] = [
   box(
     'christs-stair',
     'christs',
-    { u: (17.6 + christsStair.foot) / 2, v: christsStair.v, w: christsStair.foot - 17.6, d: christsStair.wide },
+    {
+      u: (christsStair.under + christsStair.foot) / 2,
+      v: christsStair.v,
+      w: christsStair.foot - christsStair.under,
+      d: christsStair.wide,
+    },
     2
+  ),
+  box(
+    'christs-steps',
+    'christs',
+    {
+      u: christsSteps.u,
+      v: christsWalls.face - christsSteps.out / 2,
+      w: christsSteps.w + 0.6,
+      d: christsSteps.out,
+    },
+    0.5
+  ),
+  box(
+    'christs-stack',
+    'christs',
+    {
+      u: christsWalls.wide + christsStack.out / 2,
+      v: (christsStack.v[0] + christsStack.v[1]) / 2,
+      w: christsStack.out,
+      d: christsStack.v[1] - christsStack.v[0] + 2 * christsStack.beside,
+    },
+    4
+  ),
+  box(
+    'margaret-step',
+    'margaret',
+    { u: margaretStep.u, v: -margaretStep.out / 2, w: margaretStep.w, d: margaretStep.out },
+    0.4
+  ),
+  solidQuad(
+    'hostel-rear',
+    (
+      [
+        [-1.54, 8.24],
+        [0.35, 8.24],
+        [-0.08, hostelRear.back],
+        [-1.67, hostelRear.back],
+      ] as Vec2[]
+    ).map(([u, v]) => planFrame('hostel')(u, v)) as [Vec2, Vec2, Vec2, Vec2],
+    5
   ),
   box('margaret-rack', 'margaret', margaretRack, 2),
   post('queens-spiral', 'queens', queensSpiral),

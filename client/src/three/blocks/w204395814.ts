@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { lights, onPlan, railing, slab, stud, underside } from '../regional/boathouseParts'
-import { towerHedge } from '../regional/boathousePlan'
+import { towerGround, towerHedge } from '../regional/boathousePlan'
 import { coat, flat, on, panel, slope, type Point } from '../regional/defrevilleParts'
 import { sheet } from '../regional/homeFinish'
 import { hedge } from '../regional/tenisonMasonry'
@@ -95,7 +95,8 @@ function south(k: Kit, foot: number) {
     })
   })
   // Pale ground floor, with the garden room in the corner.
-  on(k, [0.6, front + 0.25], [6.1, front + 0.25], (w) => {
+  const { l, r, corner: bay, ...plan } = towerGround
+  on(k, [l, plan.front], [bay.u, plan.front], (w) => {
     panel(k, 0, w, foot, lift, 0, coat('render:' + render))
     pane(k, 0.15, 1.15, 1.45, 2.25, 2)
     pane(k, 3.2, 4.8, 0.95, 2.25, 2)
@@ -106,8 +107,8 @@ function south(k: Kit, foot: number) {
     for (const y of [0.1, 2.25, lift - 0.07])
       k.box(w / 2, y, 0.02, w, 0.1, 0.12, y > 2 && y < 3 ? '#3e4442' : '#b9c4b8')
   }
-  on(k, [6.1, front + 0.1], [8.95, front + 0.1], (w) => corner(w, 3))
-  on(k, [8.95, front + 0.1], [8.95, front + 3.1], (w) => corner(w, 3))
+  on(k, [bay.u, bay.front], [r, bay.front], (w) => corner(w, 3))
+  on(k, [r, bay.front], [r, front + 3.1], (w) => corner(w, 3))
 }
 
 function others(k: Kit, foot: number) {
@@ -122,7 +123,7 @@ function others(k: Kit, foot: number) {
     // The boards lean out towards the foot, so the window stands clear of them at its sill.
     k.at(0, 0, z(4.3), 0, () => pane(k, 5.4, 6.4, 4.3, 5.3, 1))
   })
-  on(k, [8.95, front + 3.1], [8.95, back - 0.2], (w) => panel(k, 0, w, foot, lift, 0, coat('render:' + render)))
+  on(k, [towerGround.r, front + 3.1], [towerGround.r, towerGround.corner.back], (w) => panel(k, 0, w, foot, lift, 0, coat('render:' + render)))
   // West side over the low box, then the box itself.
   on(k, [tall.left, back], [tall.left, front - 0.1], (w) => {
     boards(k, flatRoof - 0.1, tall.rear[0], () => [0, w])
@@ -137,7 +138,7 @@ function others(k: Kit, foot: number) {
     boards(k, shelf, flatRoof, () => [0, w])
     pane(k, 4.4, 6, 6.7, 7.9, 2)
   })
-  on(k, [0.6, back - 0.6], [0.6, front + 0.25], (w) => {
+  on(k, [towerGround.l, towerGround.back], [towerGround.l, towerGround.front], (w) => {
     panel(k, 0, w, foot, lift, 0, coat('render:' + render))
     k.box(3.2, 1.1, 0.02, 1.0, 2.2, 0.08, '#4b4138')
     pane(k, 4.6, 5.8, 1.2, 2.3, 2)
@@ -155,7 +156,7 @@ function others(k: Kit, foot: number) {
     boards(k, lift, flatRoof, () => [0, w - 0.1])
     pane(k, 1, 2.6, 4.1, 5.3, 2)
   })
-  on(k, [8.95, back - 0.2], [0.6, back - 0.6], (w) => {
+  on(k, [towerGround.r, towerGround.corner.back], [towerGround.l, towerGround.back], (w) => {
     panel(k, 0, w, foot, lift, 0, coat('render:' + render))
     k.box(2.2, 1.1, 0.02, 1.0, 2.2, 0.08, '#4b4138')
     pane(k, 4.4, 5.6, 1.2, 2.3, 2)

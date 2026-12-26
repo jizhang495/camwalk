@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { rigid, terrain } from '../kit'
 import { boarding, lights, onPlan, slab, stud, yard } from '../regional/boathouseParts'
-import { hostelPorch, hostelRails, hostelWall } from '../regional/boathousePlan'
+import { hostelPorch, hostelRails, hostelRear, hostelWall } from '../regional/boathousePlan'
 import {
   block,
   coat,
@@ -343,11 +343,12 @@ const model: BuildingDetail = {
         gutter: black,
       })
       // Rear walls.
-      wall(k, [-0.3, 12.8], [-7.54, 12.8], eaves, look, {
+      const { r: side, back } = hostelRear
+      wall(k, [side, back], [-7.54, back], eaves, look, {
         base: foot,
         lights: [plain(1.8, 3.7, 5), plain(5.2, 3.7, 5)],
       })
-      wall(k, [-0.3, 5.6], [-0.3, 12.8], eaves, look, { base: foot, lights: [plain(4.4, 3.7, 5)] })
+      wall(k, [side, 5.6], [side, back], eaves, look, { base: foot, lights: [plain(4.4, 3.7, 5)] })
       wall(k, [4.6, 8.8], [0.4, 8.8], 5.2, look, { base: 2.4, lights: [plain(2.1, 3.8, 4.9)] })
       wall(k, [0.4, 8.8], [0.4, 5], 5.2, look, { base: 2.4 })
       wall(k, [4.65, 5.4], [4.5, 8.8], 5.2, look, { base: foot })
