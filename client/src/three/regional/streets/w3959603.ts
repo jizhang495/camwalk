@@ -158,7 +158,6 @@ export default {
   ],
   parking: [
     [0, 9.3, 1.9, 3],
-    [0, 15, 1.9, 0],
     [0, 26, 1.9, 5],
     [0, 31.4, 1.9, 1],
     [0, 37.6, 1.9, 2],
@@ -171,9 +170,8 @@ export default {
     [0, 33.8, -1.9, 6],
     [0, 39.4, -1.9, 0],
     [0, 45.6, -1.9, 4],
-    [1, 4.6, -1.9, 5],
-    [1, 11, -1.9, 0],
-    [1, 17.4, -1.9, 3],
+    [1, 7.9, -1.9, 5],
+    [1, 17.2, -1.9, 3],
   ],
   homes: [
     // East side from St Philip's Road. Seen from the street, north is on the left.
@@ -185,7 +183,7 @@ export default {
         ['w430813488', 'L', { paint: '#9a6a34', outrigger: { two: 4.5, one: 2 } }],
         ['w430813491', 'R', { paint: black, outrigger: { two: 6.5, one: 1 } }],
         ['w430813493', 'L', { paint: door, outrigger: { two: 5, one: 1 } }],
-        ['w430813496', 'R', { paint: navy, outrigger: { two: 4.5, one: 0.5 } }],
+        ['w430813496', 'R', { paint: navy, outrigger: { two: 4.5 } }],
         [
           'w430813500',
           'L',
@@ -204,12 +202,12 @@ export default {
           'L',
           { wall: pale, stackWall: pale, paint: grey, loft: ['box'], outrigger: { two: 6.5 } },
         ],
-        ['w430813508', 'R', { coat: 'render:#e6dcc2', paint: navy, outrigger: { two: 6.5, one: 0.5 } }],
-        ['w430813510', 'L', { paint: blue, garden: 'hedge', outrigger: { two: 5.5, one: 0.5 } }],
+        ['w430813508', 'R', { coat: 'render:#e6dcc2', paint: navy, outrigger: { two: 6.5 } }],
+        ['w430813510', 'L', { paint: blue, garden: 'hedge', outrigger: { two: 5.5 } }],
         [
           'w430813512',
           'R',
-          { paint: '#2f6b45', garden: 'privet', loft: ['box'], outrigger: { two: 6, one: 0.5, eaves: 6 } },
+          { paint: '#2f6b45', garden: 'privet', loft: ['box'], outrigger: { two: 6, eaves: 6 } },
         ],
       ],
     },
@@ -222,8 +220,8 @@ export default {
       homes: [
         ['w134019850', 'L', { paint: door, loft: ['box'], outrigger: { two: 6, one: 2.5 } }],
         ['w430813516', 'R', { coat: 'render:#eceae3', paint: green, outrigger: { two: 5.5, one: 1 } }],
-        ['w430813521', 'L', { paint: blue, outrigger: { two: 5, one: 0.5 } }],
-        ['w430813526', 'R', { paint: black, garden: 'privet', outrigger: { two: 5.5, one: 0.5 } }],
+        ['w430813521', 'L', { paint: blue, outrigger: { two: 5 } }],
+        ['w430813526', 'R', { paint: black, garden: 'privet', outrigger: { two: 5.5 } }],
         // Corner of Romsey Road. A rendered lean-to stands against the free gable.
         [
           'w430813531',
@@ -291,7 +289,7 @@ export default {
             ],
           },
         ],
-        ['w430813313', 'L', { paint: '#8b9095', loft: ['box'], outrigger: { two: 3, one: 0.5 } }],
+        ['w430813313', 'L', { paint: '#8b9095', loft: ['box'], outrigger: { two: 3 } }],
         [
           'w430813318',
           'R',
@@ -350,6 +348,7 @@ export default {
     {
       ...east,
       type: 'redArchRow',
+      bay: false,
       eaves: 6.3,
       ridge: 8.3,
       depth: 7.8,
@@ -379,7 +378,7 @@ export default {
         [
           'w134023658',
           'L',
-          { paint: crimson, gardenWall: 'brick:#8d5f4b', outrigger: { two: 5.5, one: 0.5, eaves: 5.6 } },
+          { paint: crimson, gardenWall: 'brick:#8d5f4b', outrigger: { two: 5.5, eaves: 5.6 } },
         ],
         ['w430376238', 'R', { paint: '#1f3a36', gardenWall: 'gault:#b3a27c', outrigger: { two: 5.5, one: 2 } }],
       ],
@@ -421,6 +420,7 @@ export default {
     {
       ...west,
       type: 'lintelRow',
+      bay: false,
       eaves: 6.2,
       ridge: 8,
       depth: 7.7,
@@ -530,9 +530,9 @@ export default {
     {
       ...redCourses,
       homes: [
-        ['w134025091', 'R', { paint: door, loft: ['box'], outrigger: { two: 3, one: 0.5 } }],
-        ['w430813524', 'L', { paint: door, ring: stone, loft: ['box'], outrigger: { two: 3.5, one: 0.5 } }],
-        ['w430813529', 'R', { paint: door, outrigger: { two: 3, one: 0.5 } }],
+        ['w134025091', 'R', { paint: door, loft: ['box'], outrigger: { two: 3 } }],
+        ['w430813524', 'L', { paint: door, ring: stone, loft: ['box'], outrigger: { two: 3.5 } }],
+        ['w430813529', 'R', { paint: door, outrigger: { two: 3 } }],
         ['w430813533', 'L', { paint: green, loft: ['box'], outrigger: { two: 2.5, one: 1 } }],
         [
           'w430813536',
@@ -543,14 +543,14 @@ export default {
             ring: stone,
             garden: 'privet',
             loft: ['box'],
-            outrigger: { two: 3, one: 0.5 },
+            outrigger: { two: 3 },
           },
         ],
         ['w430813540', 'L', { paint: blue, outrigger: { two: 2, one: 1 } }],
-        ['w430813545', 'R', { eaves: 6.2, ridge: 7.9, paint: door, outrigger: { two: 3, one: 0.5 } }],
+        ['w430813545', 'R', { eaves: 6.2, ridge: 7.9, paint: door, outrigger: { two: 3 } }],
         ['w430813549', 'L', { eaves: 6.2, ridge: 7.9, paint: door, outrigger: { two: 2.5, one: 2 } }],
-        ['w430813555', 'R', { eaves: 6.2, ridge: 7.9, paint: crimson, outrigger: { two: 3, one: 0.5 } }],
-        ['w430813561', 'L', { eaves: 6.2, ridge: 7.9, paint: crimson, outrigger: { two: 3, one: 0.5 } }],
+        ['w430813555', 'R', { eaves: 6.2, ridge: 7.9, paint: crimson, outrigger: { two: 3 } }],
+        ['w430813561', 'L', { eaves: 6.2, ridge: 7.9, paint: crimson, outrigger: { two: 3 } }],
         [
           'w430813566',
           'R',
@@ -562,11 +562,7 @@ export default {
             outrigger: { two: 3, one: 2.5 },
           },
         ],
-        [
-          'w430813310',
-          'L',
-          { eaves: 6.2, ridge: 7.9, paint: navy, ring: stone, outrigger: { two: 2.5, one: 0.5 } },
-        ],
+        ['w430813310', 'L', { eaves: 6.2, ridge: 7.9, paint: navy, ring: stone, outrigger: { two: 2.5 } }],
       ],
     },
     // The same builder, with a flat red head over each door.
@@ -579,7 +575,7 @@ export default {
       heads: [2.42, 5.4],
       homes: [
         ['w430813315', 'R', { paint: black, outrigger: { two: 3, one: 1.5 } }],
-        ['w430813321', 'L', { paint: door, outrigger: { two: 2.5, one: 0.5 } }],
+        ['w430813321', 'L', { paint: door, outrigger: { two: 2.5 } }],
         ['w430813325', 'R', { paint: blue, loft: ['box'], outrigger: { two: 3, one: 2.5 } }],
         [
           'w430813329',
@@ -672,12 +668,14 @@ export default {
       garden: 'wall',
       gardenWall: 'brick:#7e5546',
       paving: 'flags',
+      drive: 'none',
       homes: [['w134025101', 'L', { paint: door, rear: [5.6, 6.5, 'shed'] }]],
     },
     // Red frieze and courses, round red arches, doors side by side.
     {
       ...west,
       type: 'redArchRow',
+      bay: false,
       eaves: 6.3,
       ridge: 7.9,
       depth: 8.4,
@@ -727,6 +725,8 @@ export default {
       heads: [2.42, 5.2],
       loft: ['light'],
       garden: 'privet',
+      // The mapped street ends in front of its south corner.
+      plot: 2.4,
       homes: [['w134025095', 'R', { paint: '#3f8f5a', rear: [5.6, 6.4, 'shed'], outrigger: false }]],
     },
   ],
