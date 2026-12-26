@@ -54,7 +54,7 @@ export const verge: Vec2[] = [lane(37, 1.66), [-294.4, -754.2], [-282.2, -744.5]
 export const parasol: Vec2 = pub(-1.35, -4.1)
 
 const plan: PlacePlan = {
-  bounds: [-314, -759, -266, -714],
+  bounds: [-312, -759, -264, -714],
   ways: ['w146623241'],
   trees: [[...house(4.3, 1.75), 16, 13, 'Acer']],
   walls: [

@@ -76,7 +76,7 @@ const square = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
   [x - r, z + r],
 ]
 export default {
-  bounds: [1569, -78, 1637, 47],
+  bounds: [1589, -79, 1638, 48],
   ways: ['w3987067'],
   kerbs: { w3987067: kerbs },
   walls: [['garden', [wall[0], wallEnd[1]], 0.24, 2]],

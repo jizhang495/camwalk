@@ -28,7 +28,9 @@ const onPavement = (way: string, side: number, x: number, z: number) =>
   (way === 'w3994652' && side < 0 && ((x > 1063 && x < 1064) || (x > 1140 && x < 1141.2))) ||
   (way === 'w4196804' && side < 0 && x > 2040 && x < 2049) ||
   (way === 'w143755562' && side > 0 && z > 732.5 && z < 745.5) ||
-  (way === 'w3987020' && side < 0 && x > 1456 && x < 1469)
+  (way === 'w3987020' && side < 0 && x > 1456 && x < 1469) ||
+  // The corner of w1040561424 is drawn in the bend of Seymour Street, 1.3 m from its middle.
+  (way === 'w3959621' && side < 0 && x > 2602 && z > 810 && z < 815.3)
 // Old houses, gardens and street trees reach into the drawn footways of Hobart,
 // Mawson and Glisson Roads and Norwich Street. On Sturton Street north of Sleaford Street the fronts of
 // w134271460 and w50926432 do, and the garden walls of Oswald Terrace. The flats
@@ -66,6 +68,11 @@ const narrows: [x: number, z: number, reach: number][] = [
   [2174.5, 1473.4, 1.5],
   [2241, 1398.2, 2],
   [2251.2, 1384.8, 2.5],
+  // The block w133619931 on Seymour Street and the fronts from w430040834 to w430040887 on
+  // Malta Road leave 0.9 m.
+  [2457.2, 597.2, 5.4],
+  [2150.5, 884.9, 5],
+  [2147.7, 893.3, 5],
   // Petworth Street begins in the middle of Sturton Street, beside a parked car.
   [1493.7, -267.2, 0.6],
 ]
