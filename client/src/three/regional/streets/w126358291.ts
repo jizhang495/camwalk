@@ -41,38 +41,6 @@ const hall: BlockOptions = {
 }
 export default {
   blocks: [
-    // w1155024701 meets the first portal at u=12.53. End wall towards
-    // the bicycle path, high blank party wall at the other side.
-    [
-      'w48425606',
-      'store',
-      {
-        ...hall,
-        front: 2,
-        eaves: 7.8,
-        ridge: 10.8,
-        walls: { 0: ['.GL..G.'], 1: ['.L..w...L.'], 2: ['.FFFDFXF.'] },
-        widths: { 2: [3.03, 3.32, 3.22, 1.47, 2.98, 2.37, 3.17, 3.33, 3.46] },
-        clad: { 0: ['.aa..a.'], 2: ['b..sss..b'] },
-      },
-    ],
-    // w1155024697 meets the second door at u=9.77. The footprint steps
-    // out to the west behind the front. Keep one ridge over both parts.
-    [
-      'w48425610',
-      'store',
-      {
-        ...hall,
-        front: 4,
-        eaves: 7.4,
-        ridge: 10.5,
-        frame: '#363c40',
-        bars: [{ at: [-0.2, 26.3, -0.1, 44.78], ridges: 'across' }],
-        walls: { 1: ['.L..'], 2: ['.G..GL.'], 4: ['.FXDFFF.'] },
-        widths: { 4: [2.8, 2.8, 2.68, 2.98, 3, 3, 3, 2.99] },
-        clad: { 2: ['.s..sa.'], 4: ['a.sss..a'] },
-      },
-    ],
     // East hall and the low corner shop. The west frontage turns to a
     // chamfered entrance before the footway and cycleway diverge.
     [
