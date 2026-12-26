@@ -60,6 +60,7 @@ test('Orchard Street and Elm Street are closed from the street, the yards and ab
     const group = k.finish()
     t.after(() => disposeGroup(group))
     const triangles = meshes(group, model.id)
+    t.diagnostic(model.id + ' ' + triangles)
     // Two of these outlines hold thirteen and fifteen houses.
     const most = model === cottageRange || model === row ? 60000 : 30000
     assert.ok(triangles < most, model.id + ' has ' + triangles + ' triangles')
@@ -122,6 +123,7 @@ test('Beds, railings and walls leave the pavements, the doors and the footpath o
     const group = k.finish()
     t.after(() => disposeGroup(group))
     const triangles = meshes(group, name)
+    t.diagnostic(name + ' ' + triangles)
     assert.ok(triangles < 90000, name + ' has ' + triangles + ' triangles')
   }
   for (const { id, view } of models) assert.ok(streetClear(view[0], view[1], 0.4), id)

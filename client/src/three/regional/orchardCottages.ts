@@ -331,8 +331,9 @@ function racemes(
       const h = 0.17 + random(0.17),
         wide = 0.042 + random(0.028),
         tint = lilac[Math.floor(random(4))]
-      k.cyl(x, y - h / 2, z + random(0.1), wide, 0.012, h, tint, 5)
-      k.ball(x, y, z + 0.05, wide * 1.15, 0.06, wide * 1.15, tint)
+      const reach = z + random(0.1)
+      k.cyl(x, y - h / 2, reach, wide, 0.012, h, tint, 5)
+      k.cyl(x, y + 0.025, reach, 0.015, wide, 0.05, tint, 5)
     }
   }
 }
