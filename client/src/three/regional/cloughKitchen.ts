@@ -118,12 +118,24 @@ export function kitchens(k: Kit, p: Vec2[], base: number) {
     k.box(x, peak + 0.22, (from + to) / 2, 0.62, 0.5, l, dark)
     k.box(x, peak + 0.5, (from + to) / 2 - 0.15, 1.05, 0.08, l + 0.5, 'enamel:#4a5054')
     for (const s of sides)
-      for (let i = 0; i < 3; i++) k.box(x + s * 0.32, peak + 0.08 + i * 0.14, (from + to) / 2, 0.05, 0.05, l, zinc)
+      for (let i = 0; i < 3; i++)
+        k.box(x + s * 0.32, peak + 0.08 + i * 0.14, (from + to) / 2, 0.05, 0.05, l, zinc)
     // Pairs of rooflights in the outer slopes.
     for (const s of sides)
       for (let i = 0; i < 3; i++) {
         const slope = Math.atan2(peak - eave, half)
-        k.box(x + s * 2.1, peak - (2.1 * (peak - eave)) / half + 0.06, front + 4 + i * 3.6, 1.3, 0.06, 0.8, dusk, 0, 0, -s * slope)
+        k.box(
+          x + s * 2.1,
+          peak - (2.1 * (peak - eave)) / half + 0.06,
+          front + 4 + i * 3.6,
+          1.3,
+          0.06,
+          0.8,
+          dusk,
+          0,
+          0,
+          -s * slope
+        )
       }
   }
   // Zinc link between the two ranges, with plant on it.

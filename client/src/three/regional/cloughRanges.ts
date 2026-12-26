@@ -244,8 +244,7 @@ function courtFront(k: Kit, x0: number, x1: number, z0: number, z1: number, base
   for (let i = 0; i < bays; i++) section.push([x0 + (i + 0.5) * bay, 11.25], [x0 + (i + 1) * bay, 10.1])
   section[section.length - 1][0] = x1 - 0.1
   roof(k, 'z', Math.min(z0, z1) + 0.4, spine - 0.8, section)
-  for (let i = 0; i < bays; i++)
-    k.box(x0 + (i + 0.5) * bay, 11.27, (z0 - 6) / 2, 0.22, 0.1, -z0 - 6, ridgeTile)
+  for (let i = 0; i < bays; i++) k.box(x0 + (i + 0.5) * bay, 11.27, (z0 - 6) / 2, 0.22, 0.1, -z0 - 6, ridgeTile)
 }
 // Frontispiece of the middle bay, all in rubbed brick.
 function entrance(k: Kit, x: number) {
@@ -301,14 +300,25 @@ function entrance(k: Kit, x: number) {
     k.cyl(0, 2.86, 0.52, 0.12, 0.05, 0.06, iron, 6)
     for (let i = 0; i < 6; i++) {
       const t = (i * Math.PI) / 3
-      k.rod(0.11 * Math.sin(t), 2.88, 0.52 + 0.11 * Math.cos(t), 0.17 * Math.sin(t), 3.24, 0.52 + 0.17 * Math.cos(t), 0.012, iron, 4)
+      k.rod(
+        0.11 * Math.sin(t),
+        2.88,
+        0.52 + 0.11 * Math.cos(t),
+        0.17 * Math.sin(t),
+        3.24,
+        0.52 + 0.17 * Math.cos(t),
+        0.012,
+        iron,
+        4
+      )
     }
     // Upper window with an arched hood and a scalloped apron.
     k.box(0, 8.62, 0.02, 3.1, 1.6, 0.1, rubbed)
     k.at(0, 0, 0.08, 0, () => venetian(k, 0, 7.98, 1.16, 9.16, 1.1, 0.34))
     k.box(0, 7.9, 0.12, 3.24, 0.12, 0.24, dusky)
     k.box(0, 7.5, 0.03, 2.9, 0.62, 0.12, rubbed)
-    for (let i = -2; i < 3; i++) k.cyl(i * 0.58, 7.22, 0.03, i % 2 ? 0.2 : 0.28, i % 2 ? 0.2 : 0.28, 0.12, rubbed, 12, Math.PI / 2)
+    for (let i = -2; i < 3; i++)
+      k.cyl(i * 0.58, 7.22, 0.03, i % 2 ? 0.2 : 0.28, i % 2 ? 0.2 : 0.28, 0.12, rubbed, 12, Math.PI / 2)
     for (const s of sides) k.box(s * 1.14, 9.46, 0.1, 0.9, 0.12, 0.3, dusky)
     ribbon(k, arc(0, 9.16, 0.68, 0.68, 0, Math.PI, 10), 0.06, 0.16, 0.12, rubbed)
     ribbon(k, arc(0, 9.18, 0.84, 0.84, 0.3, Math.PI - 0.3, 10), 0.12, 0.13, 0.32, dusky)
@@ -365,8 +375,7 @@ function wingEnd(
       if (y > low) sash(k, x, y, u, h, { cols, rows: h > 1.5 ? 4 : h > 0.9 ? 3 : 2 })
     for (const x of pipes) pipe(k, x, Math.max(base, low), shoulders - 0.7)
     for (const [x, half, rise, foot] of gables) {
-      if (foot > shoulders)
-        k.box(x, (shoulders + foot) / 2, -0.17, 2 * half, foot - shoulders, 0.34, red)
+      if (foot > shoulders) k.box(x, (shoulders + foot) / 2, -0.17, 2 * half, foot - shoulders, 0.34, red)
       wavy(k, x, foot, { half, rise, broad: half > 2.9, plaque: true })
     }
     k.box(0, shoulders + 0.03, -0.14, w, 0.08, 0.4, dusky)
@@ -492,7 +501,9 @@ export function westWing(k: Kit, p: Vec2[], base: number) {
     k.box(0, 0.3, 0.02, d, 0.6 - 2 * base, 0.1, rubbed)
   })
   modillions(k, p[65], p[66], 7.35)
-  k.at(p[65][0], 0, (p[65][1] + p[66][1]) / 2, -Math.PI / 2, () => roundDormer(k, 0.4, -0.45, 7.75, 9.55, 1.6, 2.6))
+  k.at(p[65][0], 0, (p[65][1] + p[66][1]) / 2, -Math.PI / 2, () =>
+    roundDormer(k, 0.4, -0.45, 7.75, 9.55, 1.6, 2.6)
+  )
   const a = p[67],
     b = p[68],
     stages: Vec2[] = [

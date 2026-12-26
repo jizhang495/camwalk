@@ -32,7 +32,16 @@ export const leaves: Vec2[][] = [
     [-722.85, 405.15],
   ],
 ]
-export const hedgeRun = { height: 1.75, depth: 0.42, lines: [[[-764.6, 402.75], [-749.6, 403.05]]] as [Vec2, Vec2][] }
+export const hedgeRun = {
+  height: 1.75,
+  depth: 0.42,
+  lines: [
+    [
+      [-764.6, 402.75],
+      [-749.6, 403.05],
+    ],
+  ] as [Vec2, Vec2][],
+}
 
 // The straight frame of the building, as in the model.
 export const cloughFrame = { at: [-746.9, 428.4] as Vec2, yaw: Math.atan2(428.4 - 430.1, 27.4) }
@@ -76,7 +85,13 @@ export const cloughSolids: Solid[] = [
   ...hoops.flatMap(({ from, to, count }, i) =>
     Array.from({ length: count }, (_, j) => {
       const t = (j + 0.5) / count
-      return solidPost('clough-hoop-' + i + '-' + j, inPlan(from[0] + (to[0] - from[0]) * t, from[1]), 0.7, 0.8, cloughFrame.yaw)
+      return solidPost(
+        'clough-hoop-' + i + '-' + j,
+        inPlan(from[0] + (to[0] - from[0]) * t, from[1]),
+        0.7,
+        0.8,
+        cloughFrame.yaw
+      )
     })
   ),
 ]

@@ -84,7 +84,8 @@ function hallWindow(k: Kit, x: number, low: number, spring: number, w: number) {
   k.at(x, 0, z, 0, () => {
     panes(k, 0, low, w, spring - low, 1, 1, { cill: false, frame: 0.1 })
     const rim = arc(0, spring, r - 0.09, r - 0.09, 0, Math.PI, 12)
-    for (let i = 1; i < rim.length; i++) k.tri([0, spring, 0.03], [...rim[i - 1], 0.03], [...rim[i], 0.03], pane)
+    for (let i = 1; i < rim.length; i++)
+      k.tri([0, spring, 0.03], [...rim[i - 1], 0.03], [...rim[i], 0.03], pane)
     ribbon(k, arc(0, spring, r - 0.05, r - 0.05, 0, Math.PI, 12), 0.04, 0.1, 0.14, white)
     const inner = r - slim
     for (const s of sides) {
@@ -102,7 +103,8 @@ function hallWindow(k: Kit, x: number, low: number, spring: number, w: number) {
     const rows = 4
     for (let j = 1; j < rows; j++)
       k.box(0, low + ((spring - low) * j) / rows, 0.05, w - 0.12, j === 2 ? 0.08 : 0.04, 0.07, white)
-    for (let j = 1; j < rows * 2; j += 2) k.box(0, low + ((spring - low) * j) / rows / 2, 0.036, w - 0.14, 0.014, 0.02, '#5c6468')
+    for (let j = 1; j < rows * 2; j += 2)
+      k.box(0, low + ((spring - low) * j) / rows / 2, 0.036, w - 0.14, 0.014, 0.02, '#5c6468')
     k.box(0, (low + spring) / 2, 0.036, 0.014, spring - low, 0.02, '#5c6468')
     k.box(0, low - 0.05, 0.12, w + 0.12, 0.1, 0.3, dusky)
   })
@@ -192,12 +194,11 @@ function glazedBay(k: Kit, line: Vec2[], base: number, wallZ: number) {
   for (let i = 1; i < steps.length; i++)
     for (let n = 0; n < sidesOf; n++) {
       const t = (Math.PI * 2 * (n + 0.5)) / sidesOf
-      panel(
-        k,
-        [at(steps[i - 1], n), at(steps[i - 1], n + 1), at(steps[i], n + 1), at(steps[i], n)],
-        lead,
-        [Math.cos(t) * 0.6, 0.8, Math.sin(t) * 0.6]
-      )
+      panel(k, [at(steps[i - 1], n), at(steps[i - 1], n + 1), at(steps[i], n + 1), at(steps[i], n)], lead, [
+        Math.cos(t) * 0.6,
+        0.8,
+        Math.sin(t) * 0.6,
+      ])
       // Rolled seams on every rib of the lower dome.
       if (i > 2 && i < 7 && n % 2) {
         const p = at(steps[i - 1], n),
@@ -232,7 +233,8 @@ function cupola(k: Kit, x: number, z: number) {
           const y = 11.05 + j * 0.46,
             r = (1.06 - (0.18 * (y - 10.7)) / 2.05) * Math.cos(Math.PI / 8) + 0.015,
             w = r * Math.tan(Math.PI / 8)
-          for (const s of sides) k.box((s * w) / 2, y + 0.12, r, w * 1.2, 0.09, 0.02, '#33393c', 0, 0, -s * 0.72)
+          for (const s of sides)
+            k.box((s * w) / 2, y + 0.12, r, w * 1.2, 0.09, 0.02, '#33393c', 0, 0, -s * 0.72)
         }
         // Arched opening between white posts.
         const r = 0.8 * Math.cos(Math.PI / 8),
@@ -244,7 +246,8 @@ function cupola(k: Kit, x: number, z: number) {
         k.box(0, 14.33, r, w + 0.04, 0.2, 0.14, white)
       })
     }
-    const slab = (r: number, y: number, h: number, finish: string) => k.cyl(0, y, 0, r, r, h, finish, 8, 0, Math.PI / 8)
+    const slab = (r: number, y: number, h: number, finish: string) =>
+      k.cyl(0, y, 0, r, r, h, finish, 8, 0, Math.PI / 8)
     slab(1.02, 12.82, 0.14, lead)
     slab(0.96, 12.98, 0.2, 'metal:#7e888b')
     slab(0.86, 13.08, 0.1, white)
@@ -259,7 +262,8 @@ function cupola(k: Kit, x: number, z: number) {
       [0.3, 15.66],
       [0.1, 15.74],
     ]
-    for (let i = 1; i < dome.length; i++) band(dome[i - 1][0], dome[i - 1][1], dome[i][0], dome[i][1], 'metal:#9fb0a8')
+    for (let i = 1; i < dome.length; i++)
+      band(dome[i - 1][0], dome[i - 1][1], dome[i][0], dome[i][1], 'metal:#9fb0a8')
     k.cyl(0, 15.85, 0, 0.07, 0.13, 0.28, 'metal:#6d777a', 8)
     k.ball(0, 16.05, 0, 0.12, 0.12, 0.12, 'metal:#6d777a')
     k.cyl(0, 17.2, 0, 0.02, 0.055, 2.3, 'metal:#5f696c', 7)
@@ -332,7 +336,18 @@ export function diningHall(k: Kit, p: Vec2[], base: number) {
   side(k, corner, p[45], (w) => {
     k.box(0, (base + cornice) / 2, -0.15, w, cornice - base, 0.3, red)
     k.box(0, 0.35, 0.02, w, 0.7 - 2 * base, 0.12, rubbed)
-    for (const s of sides) pilaster(k, s * (w / 2 - 0.5), 0.9, [[0.7, 3.6], [3.75, 6.3]], 0.13, bright)
+    for (const s of sides)
+      pilaster(
+        k,
+        s * (w / 2 - 0.5),
+        0.9,
+        [
+          [0.7, 3.6],
+          [3.75, 6.3],
+        ],
+        0.13,
+        bright
+      )
     k.box(0, (cornice + 8) / 2, -0.17, w, 8 - cornice, 0.34, red)
     for (const s of sides) {
       k.box(s * (w / 2 - 0.3), 7.3, -0.05, 0.6, 1.5, 0.5, rubbed)
@@ -455,10 +470,13 @@ export function link(k: Kit, p: Vec2[], base: number, behind: number) {
       k.box(0, terrace - 0.06, -0.2, 1.72, 0.2, 0.86, white)
     })
   k.box((west + b[0]) / 2, terrace - 0.06, z - lean + 0.06, b[0] - west, 0.18, 0.5, white)
-  deck(k, west, p[31][0] + 0.2, behind, z - lean + 0.2, terrace)
+  deck(k, west, b[0], behind, z - lean + 0.2, terrace)
+  deck(k, b[0] - 0.02, p[31][0] + 0.2, behind, -1.56, terrace)
+  k.box((b[0] + p[31][0]) / 2, terrace - 0.05, -1.56, p[31][0] - b[0] + 0.3, 0.16, 0.24, white)
   // The rail steps forward over every window.
   const rail: Vec2[] = [[west + 0.05, z - 0.42]]
-  for (const x of lights) rail.push([x - 0.8, z - 0.42], [x - 0.8, z + 0.12], [x + 0.8, z + 0.12], [x + 0.8, z - 0.42])
+  for (const x of lights)
+    rail.push([x - 0.8, z - 0.42], [x - 0.8, z + 0.12], [x + 0.8, z + 0.12], [x + 0.8, z - 0.42])
   rail.push([b[0], z - 0.42], [b[0], z - 1.5], [p[31][0] + 0.1, z - 1.5])
   for (let i = 1; i < rail.length; i++) balustrade(k, rail[i - 1], rail[i], terrace + 0.03, false)
 }

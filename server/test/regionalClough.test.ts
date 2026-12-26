@@ -74,9 +74,7 @@ test('railings, seats and shrubs of Clough Hall leave every mapped way free', ()
   for (const way of ways)
     for (const s of cloughSolids)
       for (const [x, z] of s.points) {
-        const away = Math.sqrt(
-          Math.min(...way.points.slice(1).map((q, i) => nearest(x, z, way.points[i], q)))
-        )
+        const away = Math.sqrt(Math.min(...way.points.slice(1).map((q, i) => nearest(x, z, way.points[i], q))))
         assert.ok(away > roadWidth(way) / 2 + 0.15, `${s.id} on ${way.id}: ${away.toFixed(2)}`)
       }
 })

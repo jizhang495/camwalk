@@ -7,7 +7,6 @@ import {
   fanlight,
   iron,
   lead,
-  leadFlat,
   pane,
   panes,
   plane,
@@ -28,7 +27,11 @@ import {
 // the plane of one wall. See blocks/w125079761.ts for the sources.
 export const dusky = 'brick:#a87463',
   // Clean rubbed brick of the hall, more orange than the strings.
-  bright = 'brick:#ecb08e'
+  bright = 'brick:#ecb08e',
+  // Weathered sheet on level roofs and on the backs of the copings. Clean
+  // metal or paint there turns as pale as the sky.
+  flatLead = 'felt:#66686a',
+  dullLead = 'matte:#666c6e'
 
 // A flat panel that faces a given way, whichever way its corners run.
 export function panel(k: Kit, points: Point[], finish: string, toward: Point) {
@@ -63,7 +66,7 @@ export function roof(
     const a = section[i - 1],
       b = section[i]
     const level = Math.abs(a[1] - b[1]) < 0.02
-    panel(k, [at(a, from), at(b, from), at(b, to), at(a, to)], level ? leadFlat : finish, [0, 1, 0])
+    panel(k, [at(a, from), at(b, from), at(b, to), at(a, to)], level ? flatLead : finish, [0, 1, 0])
     for (const n of [0, 1]) {
       const end = caps[n],
         t = n ? to : from,
@@ -77,7 +80,7 @@ export function roof(
     }
   }
 }
-export function deck(k: Kit, x0: number, x1: number, z0: number, z1: number, y: number, finish = leadFlat) {
+export function deck(k: Kit, x0: number, x1: number, z0: number, z1: number, y: number, finish = flatLead) {
   panel(
     k,
     [
@@ -149,7 +152,15 @@ function casement(
   }
   for (let j = 1; j < rows; j++) {
     const main = rail > 0 && Math.abs(j / rows - rail) < 0.26 / rows
-    k.box(x, y + ih * (j / rows - 0.5), main ? 0.048 : 0.043, iw, main ? 0.056 : 0.03, main ? 0.058 : 0.03, white)
+    k.box(
+      x,
+      y + ih * (j / rows - 0.5),
+      main ? 0.048 : 0.043,
+      iw,
+      main ? 0.056 : 0.03,
+      main ? 0.058 : 0.03,
+      white
+    )
   }
   if (rail > 0 && Math.abs(rail * rows - Math.round(rail * rows)) > 0.26)
     k.box(x, y + ih * (rail - 0.5), 0.048, iw, 0.056, 0.058, white)
@@ -170,7 +181,8 @@ export function sash(
   if (!flat) {
     // The frame follows the curve of the brick head.
     const line = arcHead(x, top - 0.01, w, rise)
-    for (let i = 1; i < line.length; i++) k.tri([x, top - 0.01, 0.1], [...line[i], 0.1], [...line[i - 1], 0.1], white)
+    for (let i = 1; i < line.length; i++)
+      k.tri([x, top - 0.01, 0.1], [...line[i], 0.1], [...line[i - 1], 0.1], white)
   }
   if (!trim) return
   // Only the face of the brick head can be seen, so it is drawn flat.
@@ -254,7 +266,15 @@ const broadWave: Vec2[] = [
   [0.7, 3.86],
   [0.2, 4.35],
 ]
-type Gable = { broad?: boolean;  half: number; rise: number; depth?: number; plaque?: boolean; ball?: boolean; brick?: string }
+type Gable = {
+  broad?: boolean
+  half: number
+  rise: number
+  depth?: number
+  plaque?: boolean
+  ball?: boolean
+  brick?: string
+}
 /** A shaped gable that stands on the wall at height y, drawn in the plane of that wall. */
 export function wavy(
   k: Kit,
@@ -286,8 +306,18 @@ export function wavy(
         const nx = (s * (d - b)) / run,
           ny = (-s * (c - a)) / run
         const at = (u: number, v: number, out: number, z: number): Point => [u + nx * out, v + ny * out, z]
-        const front: Point[] = [at(a, b, -0.07, 0.08), at(c, d, -0.07, 0.08), at(c, d, 0.08, 0.08), at(a, b, 0.08, 0.08)]
-        const under: Point[] = [at(a, b, -0.07, 0), at(c, d, -0.07, 0), at(c, d, -0.07, 0.08), at(a, b, -0.07, 0.08)]
+        const front: Point[] = [
+          at(a, b, -0.07, 0.08),
+          at(c, d, -0.07, 0.08),
+          at(c, d, 0.08, 0.08),
+          at(a, b, 0.08, 0.08),
+        ]
+        const under: Point[] = [
+          at(a, b, -0.07, 0),
+          at(c, d, -0.07, 0),
+          at(c, d, -0.07, 0.08),
+          at(a, b, -0.07, 0.08),
+        ]
         const over: Point[] = [
           at(a, b, 0.08, 0.1),
           at(c, d, 0.08, 0.1),
@@ -296,7 +326,7 @@ export function wavy(
         ]
         panel(k, front, dusky, [0, 0, 1])
         panel(k, under, dusky, [-nx, -ny, 0])
-        panel(k, over, lead, [nx, ny + 0.01, 0])
+        panel(k, over, dullLead, [nx, ny + 0.01, 0])
       }
     }
     const top = y + rise
@@ -333,7 +363,14 @@ export function aedicule(k: Kit, x: number, y: number, w: number, tall: number, 
       r = w * 0.27
     k.ball(0, c, 0.05, r * 0.36, low * 0.23, 0.13, carved)
     for (const s of sides) {
-      ribbon(k, arc(s * r * 0.95, y + low * 0.8, r * 0.62, low * 0.24, Math.PI, Math.PI * 2, 5), 0.04, 0.11, 0.12, carved)
+      ribbon(
+        k,
+        arc(s * r * 0.95, y + low * 0.8, r * 0.62, low * 0.24, Math.PI, Math.PI * 2, 5),
+        0.04,
+        0.11,
+        0.12,
+        carved
+      )
       ribbon(
         k,
         [
@@ -484,7 +521,12 @@ export function oriel(k: Kit, line: Vec2[], stages: Stage[], front: number, cols
     (line[0][1] + line[line.length - 1][1]) / 2,
   ]
   for (let i = 1; i < lip.length; i++)
-    panel(k, [[lip[i - 1][0], top + 0.1, lip[i - 1][1]], [lip[i][0], top + 0.1, lip[i][1]], back], lead, [0, 1, 0])
+    panel(
+      k,
+      [[lip[i - 1][0], top + 0.1, lip[i - 1][1]], [lip[i][0], top + 0.1, lip[i][1]], back],
+      lead,
+      [0, 1, 0]
+    )
   pediment(k, a, b, top + 0.1, 0.24)
 }
 /** A white triangular head with its lead roof running back. */
@@ -562,7 +604,15 @@ export function tripartite(k: Kit, x: number, wide: number, narrow: number, floo
 }
 
 // Round-headed light between two narrow ones, on the axis of the court front.
-export function venetian(k: Kit, x: number, low: number, w: number, spring: number, reach: number, slim: number) {
+export function venetian(
+  k: Kit,
+  x: number,
+  low: number,
+  w: number,
+  spring: number,
+  reach: number,
+  slim: number
+) {
   panes(k, x, low, w, spring - low + 0.04, 4, 3, { mid: true, cill: false, frame: 0.08 })
   fanlight(k, x, spring, w, 5, 0.08)
   for (const s of sides)
@@ -570,8 +620,18 @@ export function venetian(k: Kit, x: number, low: number, w: number, spring: numb
 }
 
 /** Dark glass with lead cames between two heights on one face. */
-export function cames(k: Kit, x: number, low: number, w: number, h: number, cols: number, rows: number, z: number) {
+export function cames(
+  k: Kit,
+  x: number,
+  low: number,
+  w: number,
+  h: number,
+  cols: number,
+  rows: number,
+  z: number
+) {
   k.box(x, low + h / 2, z, w, h, 0.03, pane)
-  for (let i = 1; i < cols; i++) k.box(x + w * (i / cols - 0.5), low + h / 2, z + 0.02, 0.014, h, 0.012, '#5c6468')
+  for (let i = 1; i < cols; i++)
+    k.box(x + w * (i / cols - 0.5), low + h / 2, z + 0.02, 0.014, h, 0.012, '#5c6468')
   for (let j = 1; j < rows; j++) k.box(x, low + (h * j) / rows, z + 0.02, w, 0.014, 0.012, '#5c6468')
 }

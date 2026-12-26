@@ -71,21 +71,22 @@ export function cloughGrounds(k: Kit) {
         [-749.5, 408.2],
         [-715.1, 408.2],
         [-715.4, 414.2],
-        [-716.8, 415.2],
+        [-716.9, 416.6],
+        [-722.8, 416.1],
         [-743.6, 415.2],
         [-750.3, 414.7],
         [-750.1, 411.2],
       ],
     ] as Vec2[][])
       level(k, ring, -0.016, paving)
-    for (const line of [...rails, ...leaves]) for (let i = 1; i < line.length; i++) railing(k, line[i - 1], line[i])
-    for (const p of [rails[0][0], rails[0][1], rails[0][2], [-738.6, 402.77] as Vec2, rails[0][3], rails[1][0]]) post(k, p)
+    for (const line of [...rails, ...leaves])
+      for (let i = 1; i < line.length; i++) railing(k, line[i - 1], line[i])
+    for (const p of [rails[0][0], rails[0][1], rails[0][2], [-738.6, 402.77] as Vec2, rails[0][3], rails[1][0]])
+      post(k, p)
     for (const [a, b] of hedgeRun.lines) hedge(k, a, b, hedgeRun.height, hedgeRun.depth, beech, 'grass:#6f8450')
     k.at(cloughFrame.at[0], 0, cloughFrame.at[1], cloughFrame.yaw, () => {
       hoops.forEach(({ from, to, count }, i) =>
-        stands(k, from, to, count, [
-          [i ? 1 : 3, (kit) => bicycle(kit, i ? '#40667a' : '#7d3b38', !i)],
-        ])
+        stands(k, from, to, count, [[i ? 1 : 3, (kit) => bicycle(kit, i ? '#40667a' : '#7d3b38', !i)]])
       )
       for (const [u, v] of seats) seat(k, u, v)
       // Shallow borders under the windows. Doors keep their paths.
