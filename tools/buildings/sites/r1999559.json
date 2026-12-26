@@ -1,0 +1,40 @@
+{
+  "frontages": [
+    {
+      "name": "West Court, Churchill College",
+      "address": "Churchill College, Storey’s Way, Cambridge CB3 0DS",
+      "source": "https://www.chu.cam.ac.uk/about/contact/",
+      "windows": "The address is for the college. West Court stands west of the library, between the playing fields and the central buildings."
+    },
+    {
+      "name": "Outer ranges and covered walk",
+      "source": "https://docs.planning.org.uk/20251223/179/T7D9S1DXHQ200/p4wanmbsu729is11.pdf#page=4",
+      "windows": "The December 2025 Fabric Thermal Upgrade statement identifies the photographs on page 4 as West Court. A plain brick stair tower breaks the bands of concrete. The windows turn the corners of the bays over short brick walls. Pages 5, 8 and 9 show hardwood frames, a boarded panel beside a glazed entrance, projecting concrete bases, copper flashings and glazed stair roofs. The photographs have no separate exposure dates."
+    },
+    {
+      "name": "Playing fields, South Court link and inner elevations",
+      "source": "https://docs.planning.org.uk/20251223/179/T7D9S1DXHQ200/zc9acmmp5izmk11b.pdf#page=17",
+      "windows": "The December 2025 heritage study, printed pages 67–68, shows the three different floor plans and the later security lobbies. Bay positions and widths follow the plans scaled to the mapped outside walls and inner court. The two-storey link to South Court fixes the orientation."
+    },
+    {
+      "name": "Staircases 53–58",
+      "source": "https://docs.planning.org.uk/20251223/179/T7D9S1DXHQ200/8cbvizez1k7p3uek.pdf#page=14",
+      "windows": "The December 2025 scope statement locates six stairs, four against the outer walls and two set into the ranges."
+    },
+    {
+      "name": "North range",
+      "source": "https://docs.planning.org.uk/20251223/179/T7D9S1DXHQ200/5iaz1mciyib22ptp.pdf#page=22",
+      "windows": "The heritage impact assessment, section 6.2.1.2, places the water tank enclosure behind the stair tower facing North Court."
+    },
+    {
+      "name": "College renovation programme",
+      "source": "https://www.chu.cam.ac.uk/churchill-college-renovation-plan/",
+      "windows": "The college scheduled work at West Court from July 2026. The model records the existing building in the December 2025 survey. The finished alterations have not been verified."
+    }
+  ],
+  "issues": [
+    "The regional survey gives a flat roof at 8.6 m. Parapet height, stair heads, tank dimensions, bay projection, curtain positions, narrow lights and door details are estimates based on the planning sections and photographs.",
+    "The mapped footprint is solid at ground level. Ground-floor bays project less than in the sections, and the undercroft facing the library and walks around the court are shallow recesses. A playable walk through the range would need a coordinated change to the ground plan. The adjoining two-storey link remains part of r1999562."
+  ],
+  "lastVerified": "2026-12-26"
+}
