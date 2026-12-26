@@ -247,7 +247,9 @@ function wing(
   tint: string,
   holes: Rear,
   /** The ridge runs on into the slates of the front range. */
-  into = 1.4
+  into = 1.4,
+  /** Where one side comes down low, the wall east of this place is square up to its windows. */
+  split = r
 ) {
   const o = 0.14,
     fall = (a: number, b: number) => (y.ridge - a) / Math.abs(b),
@@ -257,20 +259,33 @@ function wing(
   k.box(y.at, y.ridge + 0.02, (near + into + far) / 2, 0.19, 0.09, near + into - far, 'slate:#77767a')
   brick(k, [l, far], [l, near], base, y.l, tint)
   brick(k, [r, near], [r, far], base, y.r, tint)
-  const square = Math.min(y.l, y.r) - 0.06
-  back(k, [l, r], far, base, square, tint, holes)
+  const edge = y.r + (r - split) * fr - 0.04,
+    square = Math.min(y.l, edge) - 0.06
+  back(k, [l, split], far, base, square, tint, holes)
   gable(
     k,
-    [r, far],
+    [split, far],
     [l, far],
     square,
     [
-      [0, y.r - 0.04],
-      [r - y.at, y.ridge - 0.04],
-      [r - l, y.l - 0.04],
+      [0, edge],
+      [split - y.at, y.ridge - 0.04],
+      [split - l, y.l - 0.04],
     ],
     tint
   )
+  if (split < r)
+    gable(
+      k,
+      [r, far],
+      [split, far],
+      base,
+      [
+        [0, y.r - 0.04],
+        [r - split, edge],
+      ],
+      tint
+    )
 }
 /** A low room with a roof that falls to the garden. */
 function lowRoom(k: Kit, [l, r]: Vec2, [near, far]: Vec2, base: number, [high, low]: Vec2, tint: string, holes: Rear) {
@@ -348,7 +363,7 @@ export const ten = (k: Kit, site: Feature, v: Villa) =>
       back(k, [7.1, v.w], -v.deep, base, T.rear, tint, [upstairs(1.3), upstairs(3.1), downstairs(1.3), exit(3.1, ground)])
       back(k, [0, 7.1], -v.deep, 4.4, T.rear, tint, [])
       gutter(k, 7.1, v.w, -v.deep - 0.2, T.rear - 0.13)
-      wing(k, [0, 7.1], [-v.deep, -9.9], base, { l: 8.05, r: 4.75, ridge: 9.4, at: 2.35 }, tint, [upstairs(5.2)], 1.6)
+      wing(k, [0, 7.1], [-v.deep, -9.9], base, { l: 8.05, r: 4.75, ridge: 9.4, at: 2.35 }, tint, [upstairs(2)], 1.6, 3.9)
       lowRoom(k, [0, 7.1], [-9.9, -13.55], base, [3.45, 2.65], tint, [
         opening(1.4, 1.2, 0.95, 2.2, 0.1),
         { ...opening(3.4, 0.95, grade(3.4, -14) + 0.1, 2.3, 0.1), door: '#46534c' },
@@ -448,7 +463,7 @@ export const fourteen = (k: Kit, site: Feature, v: Villa) =>
       gable(k, [r, -v.deep], [r, far], base, [[0, 8.2], [-v.deep - far, low]], tint)
       gutter(k, l - 0.1, r + 0.1, far - 0.19, low - 0.07)
       gutter(k, r, v.w, -v.deep - 0.2, T.rear - 0.13)
-      back(k, [l, r], far, base, low, tint, [upstairs(1.6), upstairs(4.15), upstairs(6.7), downstairs(6.7, 1.2)])
+      back(k, [l, r], far, base, low, tint, [upstairs(1.6), upstairs(4.15), upstairs(6.7), downstairs(0.95)])
       // The low garden room is hardly visible in the survey. Its glass is an estimate.
       lowRoom(k, [0.9, 6.9], [far, far - 2.45], base, [2.95, 2.35], tint, [
         opening(1.5, 1.7, 0.7, 2.05, 0.1),

@@ -123,7 +123,7 @@ const place: Place = {
     for (const [i, v] of all.entries()) {
       const gate = gardenGates[i],
         foot = frameOfFront(v)(v.w / 2, doorSteps.out - 0.1)
-      strip(k, besideWay(gate[0] - 0.05, fenceLine - 0.75), foot, 1.25, 0.012, 'flags:#cbbfa9')
+      strip(k, besideWay(gate[0] - 0.05, fenceLine + 0.02), foot, 1.25, 0.012, 'flags:#cbbfa9')
       yield
       const b: Vec2 = [gate[0] + gateHalf - 0.02, gate[1] + 0.05]
       along(k, [b, [b[0] + 0.12, b[1] + 0.95]], 2, (size) => {
@@ -153,6 +153,8 @@ const place: Place = {
         })
       )
     }
+    // The corner between the crossings of Short Street, inside the mapped line of w1558096032.
+    pave(k, [[664.6, -408.6], [674, -409.3], [676.6, -413.5], [674.5, -417.2], [669.9, -416.6], [665.5, -412.9]], 0.004, 'asphalt:#c0bcb4')
     // Slabs from the wall of the house to the footway.
     const front = house(-1, 0)[0]
     for (let i = 0; i < 4; i++) {
