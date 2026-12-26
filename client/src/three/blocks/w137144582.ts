@@ -24,7 +24,7 @@ import {
   stack,
 } from '../regional/causewayParts'
 import { buddhist, houseArea, planters, ramp } from '../regional/causewayPlan'
-import { clump } from '../plants'
+import { foliage, leafyShrub } from '../plants'
 import { downpipe } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
 
@@ -183,19 +183,19 @@ function theatreFront(k: Kit) {
     },
   }) // prettier-ignore
   k.box((houseWide + W) / 2, hall + 0.02, 0.1, wide + 0.02, 0.05, 0.26, '#cfcec7')
-  onWall(k, [W, 0], [W, 16.3], (w) => {
+  onWall(k, [W, 0], [13, 16.3], (w) => {
     panel(k, 0, 0.4, -0.6, hall, 0, render)
     panel(k, 0.4, w, -0.6, 3.6, 0, coat('painted:#dcdad2'))
     panel(k, 0.4, 10.2, 3.6, 5.95, 0, rear.brick)
   })
-  onWall(k, [W, 10.2], [houseWide, 10.2], (w) => panel(k, 0, w, 3, 5.95, 0, rear.brick))
+  onWall(k, [13.3, 10.2], [houseWide, 10.2], (w) => panel(k, 0, w, 3, 5.95, 0, rear.brick))
   // Back of the tall front over the flat roof behind it.
   onWall(k, [W, 0.3], [houseWide, 0.3], (w) => panel(k, 0, w, 5.7, hall, 0, render))
-  onWall(k, [W, 0], [W, 0.4], (w) => panel(k, 0, w, 5.9, hall, 0.004, render))
-  deck(k, [[houseWide, 0.25], [W, 0.25], [W, 10.2], [houseWide, 10.2]], 5.9, 'matte:#77797a') // prettier-ignore
+  onWall(k, [W, 0], [W - 0.02, 0.4], (w) => panel(k, 0, w, 5.9, hall, 0.004, render))
+  deck(k, [[houseWide, 0.25], [W - 0.02, 0.25], [13.3, 10.2], [houseWide, 10.2]], 5.9, 'matte:#77797a') // prettier-ignore
   for (const [a, b] of [
-    [[W, 0.4], [W, 10.2]],
-    [[W, 10.2], [houseWide, 10.2]],
+    [[W - 0.02, 0.4], [13.3, 10.2]],
+    [[13.3, 10.2], [houseWide, 10.2]],
   ] as [Vec2, Vec2][])
     onWall(k, a, b, (w) => k.box(w / 2, 5.95, -0.1, w, 0.09, 0.26, '#7d8183')) // prettier-ignore
 }
@@ -233,10 +233,10 @@ function sunburst(k: Kit, x: number, w: number, foot: number, top: number) {
 
 function theatre(k: Kit) {
   // Low flat rooms between the house and the auditorium.
-  wall(k, [-0.7, 10.2], [5.5, 10.2], 3.1, rear, { base: 2.7 })
   wall(k, [5.2, 16.8], [5.8, 10.2], 3.1, rear, { lights: [{ x: 3.2, w: 1.2, low: 1, top: 2.2, panes: [2, 1], head: 'brick' }] }) // prettier-ignore
+  wall(k, [11.25, 17.3], [10.2, 17.2], 3.1, rear)
   wall(k, [10.2, 17.2], [5.2, 16.8], 3.1, rear)
-  deck(k, [[5.8, 10.2], [W, 10.2], [13.2, 16.3], [10.4, 17.2], [5.2, 16.8]], 3.02, 'matte:#6f7170') // prettier-ignore
+  deck(k, [[5.8, 10.2], [13.3, 10.2], [13, 16.3], [11.25, 17.3], [10.2, 17.2], [5.2, 16.8]], 3.02, 'matte:#6f7170') // prettier-ignore
   for (const [a, b] of [[[5.2, 16.8], [5.8, 10.2]], [[10.2, 17.2], [5.2, 16.8]]] as [Vec2, Vec2][]) onWall(k, a, b, (w) => k.box(w / 2, 3.1, -0.1, w, 0.09, 0.26, '#7d8183')) // prettier-ignore
   // Auditorium under one slate roof with its ridge running back from the road.
   const [l, r] = [11.2, 28.9],
@@ -246,12 +246,12 @@ function theatre(k: Kit) {
   wall(k, [l, near], [r, near], gable, rear)
   wall(k, [r, near], [r, far], low, rear, { lights: [3, 7, 11].map((x) => ({ x, w: 1, low: 4.4, top: 5.6, panes: [2, 1] as [number, number], head: 'brick' as const })) }) // prettier-ignore
   wall(k, [l, far], [l, near], low, rear)
-  wall(k, [r, far], [l, far], gable, rear, { base: 6 })
+  wall(k, [r, far], [l, far], gable, rear, { base: 3 })
   roof(k, { u: [l, r], v: [near, far], along: 'v', eaves: low, ridge: 10.5, ends: ['gable', 'plain'], verge: 0.1, over: 0.16, cover: slates, board: '#7d7568', gutter }) // prettier-ignore
   // Lean-to along Wellington Street.
-  wall(k, [8.9, 32.5], [8.8, 21.4], 1.9, rear)
-  wall(k, [8.8, 21.3], [l, 21.1], [[0, 1.9], [2.4, 3.6]], rear) // prettier-ignore
-  slope(k, [[8.7, 1.85, -21.2], [l, 3.7, -21.1], [l, 3.7, -29.6], [8.7, 1.85, -29.6]], slates) // prettier-ignore
+  wall(k, [9.25, 29.7], [8.72, 21.35], 1.9, rear)
+  wall(k, [8.72, 21.35], [l, 21.1], [[0, 1.9], [2.5, 3.6]], rear) // prettier-ignore
+  slope(k, [[8.62, 1.85, -21.2], [l, 3.7, -21], [l, 3.7, -29.65], [9.15, 1.85, -29.65]], slates) // prettier-ignore
   stage(k)
 }
 
@@ -269,12 +269,22 @@ function stage(k: Kit) {
   slope(k, [P(u1 + 0.12, v1 + 0.12, foot), P(u0 - 0.12, v1 + 0.12, foot), P(u0 + t, v1 - t, top), P(u1 - t, v1 - t, top)], steep) // prettier-ignore
   slope(
     k,
-    [P(u0 - 0.12, v1 + 0.12, foot), P(u0 - 0.12, v0, foot), P(u0 + t, v0, top), P(u0 + t, v1 - t, top)],
+    [
+      P(u0 - 0.12, v1 + 0.12, foot),
+      P(u0 - 0.12, v0 - 1.2, foot),
+      P(u0 + t, v0 - 1.2, top),
+      P(u0 + t, v1 - t, top),
+    ],
     steep
   )
   slope(
     k,
-    [P(u1 + 0.12, v0, foot), P(u1 + 0.12, v1 + 0.12, foot), P(u1 - t, v1 - t, top), P(u1 - t, v0, top)],
+    [
+      P(u1 + 0.12, v0 - 1.2, foot),
+      P(u1 + 0.12, v1 + 0.12, foot),
+      P(u1 - t, v1 - t, top),
+      P(u1 - t, v0 - 1.2, top),
+    ],
     steep
   )
   deck(k, [[u0 + t, v0 - 1.2], [u1 - t, v0 - 1.2], [u1 - t, v1 - t], [u0 + t, v1 - t]], top, 'matte:#6f7376') // prettier-ignore
@@ -285,16 +295,16 @@ function stage(k: Kit) {
   ] of [[[u0 + t, v1 - t], [u0 + t, v0 - 1.2]], [[u1 - t, v0 - 1.2], [u1 - t, v1 - t]], [[u1 - t, v1 - t], [u0 + t, v1 - t]]] as [Vec2, Vec2][]) // prettier-ignore
     onWall(k, a, b, (w) => k.box(w / 2, top, 0, w, 0.12, 0.14, '#4d5256'))
   for (const [a, b, c] of [
-    [u0, 9.9, 1],
+    [u0, 9.35, 1],
     [u1, 32.4, -1],
   ] as const) {
     const [l, r] = [Math.min(a, b), Math.max(a, b)],
       n0 = c > 0 ? 29.6 : 30,
       [yl, yr] = c > 0 ? [3.5, 4.95] : [4.95, 3.4]
     slope(k, [P(l - (c > 0 ? 0.12 : 0), n0, yl), P(r + (c > 0 ? 0 : 0.12), n0, yr), P(r + (c > 0 ? 0 : 0.12), v1, yr), P(l - (c > 0 ? 0.12 : 0), v1, yl)], slates) // prettier-ignore
-    wall(k, [r, v1], [l, v1], [[0, yr], [r - l, yl]], rear) // prettier-ignore
+    wall(k, [r, v1], [c > 0 ? 9.8 : l, v1], [[0, yr], [r - l, yl]], rear) // prettier-ignore
     wall(k, [l, n0], [r, n0], [[0, yl], [r - l, yr]], rear, { base: -0.3 }) // prettier-ignore
-    if (c > 0) wall(k, [b, v1], [b, n0], 3.5, rear)
+    if (c > 0) wall(k, [9.8, v1], [b, n0], 3.5, rear)
     else
       gridWall(k, [b, n0], [b, v1], 3.4, { ...rear, frame: '#4a4f52' }, [2.4, 6.4].map((x) => ({ x, w: 1.2, low: 1.1, top: 2.4, cols: 2, rows: 2 }))) // prettier-ignore
   }
@@ -307,7 +317,7 @@ function forecourt(k: Kit) {
       k.box(0, 0.27, 0, 0.5, 0.56, 0.5, '#1c2a58')
       k.box(0, 0.55, 0, 0.56, 0.07, 0.56, '#24356c')
       k.box(0, 0.575, 0, 0.44, 0.04, 0.44, '#4a3a2c')
-      clump(k, [0, 0.56, 0], 0.62, 0.55 + (i % 3) * 0.12, ['#5f7f49', '#6e8b4f', '#57763f'][i % 3], { seed: i + 2 }) // prettier-ignore
+      leafyShrub(k, [0, 0.5, 0], 0.75 + (i % 3) * 0.14, 0.62, foliage(['#5f7f49', '#6e8b4f', '#57763f'][i % 3]), { seed: i + 2 }) // prettier-ignore
     })
   const { from, to, out, high } = ramp
   for (const [i, u] of [from, to].entries()) {
@@ -315,7 +325,7 @@ function forecourt(k: Kit) {
     for (let j = 0; j < n; j++) {
       const v = -0.15 - ((j + 0.5) / n) * (out - 0.15)
       k.box(u, high / 2 - 0.15, -v, 0.23, high + 0.3, (out - 0.15) / n + 0.01, 'gault:#d0b68a')
-      k.box(u, high + 0.03, -v, 0.3, 0.07, (out - 0.15) / n + 0.01, 'stone:#b9b4a9')
+      k.box(u, high + 0.03, -v, 0.3, 0.07, (out - 0.15) / n + 0.01, '#c4beb0')
     }
     if (i) railings(k, [[u, 0.2], [u, out - 0.2]], { foot: high, high: 0.72, spears: false }) // prettier-ignore
     else railings(k, [[u, 0.2], [u, out * 0.55]], { foot: high, high: 0.85, spears: false }) // prettier-ignore

@@ -21,7 +21,7 @@ export const yard: Yard = {
     { ring: [...back(4.6, 58.6), ...out([on(corner, 17.6, 0.3), on(corner, 0, 0.3), on(pair, 0, 0.3), on(terrace, 0, 0.3)])], finish: 'pavement:#cbc5b9' }, // prettier-ignore
     { ring: [...back(124.6, 153.6), ...out([on(villas, 17.7, 0.3), on(villas, -0.1, 0.3), on(villas, -0.1, 2.7), on(villas, -12.2, 2.7)])], finish: 'pavement:#cbc5b9' }, // prettier-ignore
     { ring: [...back(153.6, 174.6), ...out([on(villas, -12.2, 2.7), on(opticians, 19.9, 0.3), on(opticians, 0, 0.3)])], finish: 'asphalt:#a39f97' }, // prettier-ignore
-    { ring: [...back(174.6, 187.4), ...out([on(buddhist, 13.9, 0.3), on(buddhist, 0, 0.3), on(offices, 20.6, 0.4)])], finish: 'brick:#a8705a' }, // prettier-ignore
+    { ring: [...back(174.6, 187.4), ...out([on(buddhist, 13.9, 0.3), on(buddhist, 0, 0.3), on(offices, 20.6, 0.4)])], finish: 'brick:#8d6a58' }, // prettier-ignore
     { ring: [...back(187.4, 206.4), ...out([on(offices, 20.6, 0.4), on(offices, -0.2, 0.4)])], finish: 'flags:#b4b1aa' }, // prettier-ignore
   ],
   cars: [

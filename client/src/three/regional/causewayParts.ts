@@ -15,7 +15,7 @@ import { arch, ring, smallSash } from './tenisonMasonry'
 export const sooty = coat('gault:#9d8b6b'),
   gault = coat('gault:#b9a67c'),
   brown = coat('brick:#8f6650'),
-  redBrick = coat('brick:#99503e'),
+  redBrick = coat('brick:#8b5b49'),
   whitewash = coat('painted:#e6e3d9'),
   slates = coat('slate:#6b6f73')
 export const cream = '#efece3',
@@ -195,7 +195,7 @@ export function door(
   const h = top - foot,
     t = 0.06,
     leaf = w - 2 * t
-  for (const s of [-1, 1]) k.box(x + s * (w / 2 - t / 2), foot + h / 2, z + 0.03, t, h, 0.1, frame)
+  for (const s of [-1, 1]) k.box(x + s * (w / 2 - t / 2 - 0.004), foot + h / 2, z + 0.03, t, h, 0.1, frame)
   k.box(x, top - 0.02, z + 0.035, leaf, 0.07, 0.1, frame)
   k.box(x, foot + (h - 0.05) / 2, z, leaf, h - 0.05, 0.05, paint)
   const rows: [low: number, high: number, glass?: boolean][] =
@@ -220,7 +220,8 @@ export function door(
   if (fan) fanlight(k, x, top + 0.02, w / 2 - 0.01, fan, z + 0.03, bars, frame)
   if (light) {
     k.box(x, top + light / 2 + 0.01, z + 0.02, leaf, light - 0.02, 0.03, 'glass:#354153')
-    for (const s of [-1, 1]) k.box(x + s * (w / 2 - t / 2), top + light / 2, z + 0.03, t, light, 0.1, frame)
+    for (const s of [-1, 1])
+      k.box(x + s * (w / 2 - t / 2 - 0.004), top + light / 2, z + 0.03, t, light, 0.1, frame)
     k.box(x, top + light - 0.03, z + 0.032, leaf, 0.06, 0.09, frame)
   }
 }

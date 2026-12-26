@@ -88,6 +88,8 @@ export const causewaySolids: Solid[] = [
     [villaSide.x - 0.7, villaSide.x + 0.7],
     0.34
   ),
+  box(villas, 'christ-villas-corner', [-2.75, -0.1], [7.5, 9.05], 6),
+  box(offices, 'generator-stairs', [12.3, 14.9], [10.9, 15.1], 12),
   solidPost('christ-villas-turret', on(villas, turret.u, turret.v), 2 * turret.r, 9, Math.PI / 4),
   ...[-1, 1].map((s) => solidPost('mansion-column' + s, on(mansion, porch.x + s * (porch.half - 0.28), -porch.out + 0.28), 0.5, 3)), // prettier-ignore
   box(sixtySix, 'maids-bay', [bay.x - bay.half, bay.x + bay.half], [-bay.out, 0.05], 3.4),

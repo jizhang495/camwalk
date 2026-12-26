@@ -63,6 +63,7 @@ function gable(k: Kit) {
   })
   onWall(k, [1.3, 0.62], [0, 0.62], (w) => panel(k, 0, w, -0.4, 3, 0, white.brick))
   onWall(k, [0, 5.9], [0, 0.4], (w) => panel(k, 0, w, -0.4, 2.7, 0, white.brick))
+  onWall(k, [1.3, 5.9], [0, 5.9], (w) => panel(k, 0, w, -0.4, 2.7, 0, white.brick))
   const way = { x: 2.72, w: 0.95, foot: 0.12, top: 2.62 }
   range(k, {
     u: [1.3, 4.9],
@@ -134,14 +135,13 @@ function row(k: Kit) {
   const doors = cells.map((u) => archedDoor(u + 1.1, 0.9, 0.14, 2.1))
   range(k, {
     u: [8.55, 19.9],
-    v: [0, 5.4],
+    v: [0, 6.8],
     look: tan,
-    eaves,
+    eaves: [eaves, 4.75],
     ridge,
     at: 2.9,
     ends: ['plain', 'gable'],
     over: 0.18,
-    skip: ['back'],
     sashes: { front: sashes },
     doors: { front: doors },
     more: {

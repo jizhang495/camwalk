@@ -160,7 +160,8 @@ function roofs(k: Kit) {
   )
   range(k, { u: [10, W - 0.05], v: [D, 12.5], look: red, along: 'u', eaves: [9.2, 6.4], ridge: 9.25, at: D + 0.15, ends: ['plain', 'plain'], over: [0, 0.2], skip: ['front'], sashes: { right: [one(1.2, 4.7, 6.1, 0.9)], back: [one(2, 4.4, 5.8), one(5.6, 4.4, 5.8), one(2, 1.4, 3), one(5.6, 1.4, 3)] } }) // prettier-ignore
   range(k, { u: [11, 17.6], v: [12.5, 14.9], look: red, along: 'u', eaves: [5.6, 3.6], ridge: 5.65, at: 12.6, ends: ['plain', 'plain'], over: [0, 0.18], skip: ['front'], sashes: { back: [one(2, 1.2, 2.6)] } }) // prettier-ignore
-  range(k, { u: [-0.65, 10], v: [D, 13.1], look: buff, along: 'u', eaves: [6.6, 5], ridge: 6.65, at: D + 0.1, ends: ['plain', 'plain'], over: [0, 0.18], skip: ['front', 'right'], sashes: { back: [one(2.2, 3.4, 4.7), one(6.8, 3.4, 4.7), one(2.2, 1, 2.6), one(6.8, 1, 2.6)] } }) // prettier-ignore
+  range(k, { u: [4.7, 10.02], v: [D, 13.15], look: buff, along: 'u', eaves: [6.6, 5], ridge: 6.65, at: D + 0.1, ends: ['plain', 'plain'], over: [0, 0.18], skip: ['front'], sashes: { back: [one(1.5, 3.4, 4.7), one(3.9, 3.4, 4.7), one(1.5, 1, 2.6), one(3.9, 1, 2.6)] } }) // prettier-ignore
+  range(k, { u: [0.02, 4.7], v: [D, 11.4], look: buff, along: 'u', eaves: [3.6, 2.8], ridge: 3.65, at: D + 0.1, ends: ['plain', 'plain'], over: [0, 0.16], skip: ['front', 'right'], sashes: { back: [one(2.6, 1, 2.3)] } }) // prettier-ignore
   const pots = { brick: sooty, flare: 0.1, pots: 4, high: 0.5 }
   stack(k, { ...pots, u: [0.05, 0.75], v: [4.2, 6], foot: 11.6, top: 14.2 })
   stack(k, { ...pots, u: [5.5, 6.3], v: [4.2, 6], foot: 11.6, top: 14.2 })

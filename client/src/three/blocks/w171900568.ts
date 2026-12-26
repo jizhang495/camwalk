@@ -117,7 +117,8 @@ function garden(k: Kit) {
   low([7.38, 0], [7.38, z])
   low([0.12, z], [0.12, 0])
   railings(k, [[2.25, z], [7.2, z]], { foot: 0.5, high: 0.6, spears: false }) // prettier-ignore
-  railings(k, [[0.34, z], [1.84, z]], { high: 1.05, step: 0.12, spears: false }) // prettier-ignore
+  // The gate stands open against the side wall.
+  railings(k, [[0.3, z - 0.1], [0.3, z - 1.3]], { high: 1.05, step: 0.12, spears: false }) // prettier-ignore
 }
 
 function rest(k: Kit) {

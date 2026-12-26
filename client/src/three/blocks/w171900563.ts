@@ -95,7 +95,7 @@ function ground(k: Kit) {
       courses(k, w, [[way.x - 0.46, way.x + 0.46]])
       glazing(k, side)
       door(k, { x: way.x, w: 0.95, foot: 0.1, top: 2.15, paint: '#4a2f24', style: 'glazed', z: -0.02, frame: white })
-      k.box(way.x, 0.03, 0.2, 1.2, 0.16, 0.4, 'stone:#8f887b')
+      k.box(way.x, 0, 0.2, 1.2, 0.16, 0.4, 'stone:#8f887b')
     },
   }) // prettier-ignore
   // Towards Fitzroy Lane: the arched side door and a plain one.
@@ -210,9 +210,12 @@ function first(k: Kit) {
   const small = (x: number, w = 1.05): Sash => ({ x, w, low: 4.05, top: 5.55, cols: 4, rows: 2, head: 'none' })
   front(k, [-g, -g], [bay.l, -g], eaves, upper, { base: band, sashes: [] })
   front(k, [bay.r, -g], [W + g, -g], eaves, upper, { base: band })
-  front(k, [-g, D], [-g, -g], eaves, upper, { base: band, sashes: [small(1.5), small(5.2)] })
-  front(k, [W + g, -g], [W + g, D], eaves, upper, { base: band })
-  front(k, [W + g, D], [-g, D], eaves, upper, { base: band - 0.2, sashes: [small(4), small(8), small(12)] })
+  front(k, [-g, D + g], [-g, -g], eaves, upper, { base: band, sashes: [small(1.5), small(5.2)] })
+  front(k, [W + g, -g], [W + g, D + g], eaves, upper, { base: band })
+  front(k, [W + g, D + g], [-g, D + g], eaves, upper, {
+    base: band - 0.2,
+    sashes: [small(4), small(8), small(12)],
+  })
   roof(k, { u: [-g, W + g], v: [0, D], along: 'u', eaves, ridge: 9.15, ends: ['hip', 'hip'], hip: 3.9, over: 0.5, cover: tiles, board: '#e4dfd2', gutter: iron.split(':')[1] }) // prettier-ignore
   // Brackets under the eaves.
   const under = eaves - 0.3

@@ -5,7 +5,6 @@ import {
   door,
   front,
   iron,
-  overcoat,
   sectionRoof,
   slates,
   sooty,
@@ -47,20 +46,19 @@ export function cottages(k: Kit, { homes, depth, eaves, ridge, at, back, stacks 
       w = to - from,
       flip = (x: number) => (home.flip ? w - x : x)
     const brick = i % 2 ? coat('gault:#a5926c') : sooty,
-      look: Look = { ...sootyLook, brick }
+      look: Look = home.white ? { ...sootyLook, brick: whitewash, red: whitewash } : { ...sootyLook, brick },
+      head = home.white ? 'none' : 'skew'
     const [cols, rows] = home.plain ? [2, 1] : [3, 2]
     const way = archedDoor(flip(0.82), 0.88, 0.14, 2.06)
     const sashes: Sash[] = [
-      { x: flip(w - 1.45), w: 1.02, low: 0.88, top: 2.42, cols, rows },
-      { x: flip(0.95), w: 0.88, low: 3.18, top: 4.5, cols, rows },
-      { x: flip(w - 1.2), w: 0.88, low: 3.18, top: 4.5, cols, rows },
+      { x: flip(w - 1.45), w: 1.02, low: 0.88, top: 2.42, cols, rows, head },
+      { x: flip(0.95), w: 0.88, low: 3.18, top: 4.5, cols, rows, head },
+      { x: flip(w - 1.2), w: 0.88, low: 3.18, top: 4.5, cols, rows, head },
     ]
     front(k, [from, 0], [to, 0], eaves, look, {
       sashes,
       doors: [way],
       more: () => {
-        if (home.white)
-          overcoat(k, [0, w], [-0.6, eaves], [...sashes, { ...way, low: way.foot, top: way.top }], whitewash)
         door(k, { x: way.x, w: 0.88, foot: 0.14, top: 2.06, paint: home.paint, fan: 0.42, style: i % 2 ? 'six' : 'four', bars: i % 2 ? 1 : 4 }) // prettier-ignore
         k.box(way.x, 0, 0.12, 1.02, 0.24, 0.26, 'stone:#a69c88')
         k.box(w / 2, eaves - 0.1, 0.04, w, 0.12, 0.08, look.red.tint)

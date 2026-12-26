@@ -14,7 +14,7 @@ import { guards, parallel, parked, plot, type Yard } from '../../yardPlan'
 // Estimates: the length of the wall, its height, the hedges at both sides and the place of each tree and car.
 export const road: Vec2[] = [[915.4, -440.3], [977.4, -452.6], [992, -454.2]] // prettier-ignore
 const path: Vec2[] = [[966.7, -444.1], [931.8, -437.2]] // prettier-ignore
-const wall = 'stock:#a8936a'
+const wall = 'gault:#8c7c60'
 /** Piers with lanterns at both sides of the drive. */
 export const piers: Vec2[] = [[981.6, -458.45], [986.2, -458.95]] // prettier-ignore
 const front = parallel(road, 50.5, 67.2, -4.75)
@@ -28,8 +28,8 @@ export const yard: Yard = {
     { ring: [...parallel(road, 50, 76, -4.3), [989.5, -471.5], at(18.4, 0.3), at(0, 0.3), [965.6, -470.6]], finish: 'asphalt:#a9a59c' }, // prettier-ignore
   ],
   edges: [
-    { kind: 'wall', line: [...front, piers[0]], height: 1.2, tint: wall, coping: 'stock:#8f7e5b' },
-    { kind: 'wall', line: [piers[1], [991.9, -459.6], [990.4, -465]], height: 1.2, tint: wall, coping: 'stock:#8f7e5b' }, // prettier-ignore
+    { kind: 'wall', line: [...front, piers[0]], height: 1.2, tint: wall, coping: 'gault:#7d6f57' },
+    { kind: 'wall', line: [piers[1], [991.9, -459.6], [990.4, -465]], height: 1.2, tint: wall, coping: 'gault:#7d6f57' }, // prettier-ignore
     { kind: 'leaves', line: [[990.1, -466.2], [988.9, -471]], height: 2, tint: '#4f6b39' }, // prettier-ignore
     { kind: 'leaves', line: [[965.5, -457.4], [965.3, -469.5]], height: 1.8, tint: '#587542' }, // prettier-ignore
   ],
