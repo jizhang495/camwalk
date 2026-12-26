@@ -13,6 +13,7 @@ import pavilion from '../../client/src/three/blocks/w224655792'
 import { disposeGroup, Kit } from '../../client/src/three/kit'
 import { drumRing, toilets, toiletsAt } from '../../client/src/three/regional/commonToiletsPlan'
 import { cornerRing, doorOf, garden, house, terraceAt } from '../../client/src/three/regional/newSquarePlan'
+import { steps } from '../../client/src/three/regional/places/plans/newSquareNorth'
 import { nearest, occupies, streetClear } from '../../client/src/three/streetPlan'
 
 const site = (id: string) => region.buildings.find((f) => f.id === id)!
@@ -79,6 +80,12 @@ test('Garden gates stand open and the drawn walls stop a walker', () => {
     assert.equal(streetClear(...terraceAt(i * house + 3.9, garden), 0.33), false, 'rails of house ' + i)
     assert.equal(streetClear(...terraceAt(u, -0.4), 0.33), false, 'front of house ' + i)
   }
+  // The steps stop a walker, who can stand at their foot.
+  for (const [i, out] of steps) {
+    const u = i * house + doorOf(i)!
+    assert.equal(streetClear(...terraceAt(u, out - 0.05), 0), false, 'steps of house ' + i)
+    assert.ok(streetClear(...terraceAt(u, out + 0.35), 0.33), 'foot of the steps of house ' + i)
+  }
   // The gate of No 49 and the way to the side door of No 48.
   for (const [u, v] of [
     [-29.4, 2],
@@ -90,7 +97,10 @@ test('Garden gates stand open and the drawn walls stop a walker', () => {
   const middle = (ring: Vec2[], i: number, f: number): Vec2 => {
     const [a, b] = [ring[i], ring[(i + 1) % ring.length]],
       [x, z] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2],
-      c: Vec2 = [ring.reduce((s, q) => s + q[0], 0) / ring.length, ring.reduce((s, q) => s + q[1], 0) / ring.length]
+      c: Vec2 = [
+        ring.reduce((s, q) => s + q[0], 0) / ring.length,
+        ring.reduce((s, q) => s + q[1], 0) / ring.length,
+      ]
     const d = Math.hypot(x - c[0], z - c[1])
     return [x + ((x - c[0]) * f) / d, z + ((z - c[1]) * f) / d]
   }
