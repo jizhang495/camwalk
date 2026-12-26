@@ -218,8 +218,12 @@ export function sedleyCourt(k: Kit, site: Feature) {
             .map((x) => window(x - from, 0)),
           ...extra,
         ],
-        (w) => {
-          if (to <= main.from || from >= main.to) course(k, [0, w], 0.84, cap)
+        () => {
+          for (const [l, r] of [
+            [from, Math.min(to, 6.6)],
+            [Math.max(from, 24.22), to],
+          ])
+            if (r > l) course(k, [l - from, r - from], 0.84, cap)
         }
       )
     piece(0, main.from, roofB(0), rendered)
@@ -716,6 +720,31 @@ function yard(k: Kit) {
   bend([11.2, -23.1], [11.2, -26.5], [13.8, -24.5], [16, -24.1], [16, -23.1])
   bend([16, -23.1], [16, -24.1], [19.5, -24.1], [20.5, -24.6], [21.5, -25.3], [21.5, -23.1])
   bend([21.5, -23.1], [21.5, -25.3], [23.9, -27.3], [26.3, -27.3], [26.3, -23.1])
+  // Pale kerb between the paving and the drive.
+  const kerb: Vec2[] = [
+    [8.5, 28.5],
+    [11.2, 26.5],
+    [13.8, 24.5],
+    [16, 24.1],
+    [19.5, 24.1],
+    [20.5, 24.6],
+    [21.5, 25.3],
+    [23.9, 27.3],
+  ]
+  for (let i = 1; i < kerb.length; i++) {
+    const [[a, z], [b, Z]] = [kerb[i - 1], kerb[i]]
+    pave(
+      k,
+      [
+        [a, z],
+        [b, Z],
+        [b, Z + 0.42],
+        [a, z + 0.42],
+      ],
+      0.04,
+      'flags:#c6c2b8'
+    )
+  }
   for (const { u, d, tree } of beds) {
     const level = k.ground((u[0] + u[1]) / 2, -(d[0] + d[1]) / 2)
     rigid(k, level, () => {
@@ -810,6 +839,9 @@ function shelter(k: Kit, long: number, bikes: number[], seed: number) {
       const [[z, y], [Z, Y]] = [arc(i), arc(i + 1)]
       k.tri([-edge, y, z], [edge, y, z], [edge, Y, Z], '#cfd8da')
       k.tri([-edge, y, z], [edge, Y, Z], [-edge, Y, Z], '#cfd8da')
+      // Daylight through the clear sheets, seen from below.
+      k.tri([-edge, y - 0.012, z], [edge, Y - 0.012, Z], [edge, y - 0.012, z], 'light:#b4bfc3')
+      k.tri([-edge, y - 0.012, z], [-edge, Y - 0.012, Z], [edge, Y - 0.012, Z], 'light:#b4bfc3')
       const m = Math.max(4, Math.round(long / 0.75))
       for (let j = 0; j <= m; j++) {
         const x = -edge + (2 * edge * j) / m,

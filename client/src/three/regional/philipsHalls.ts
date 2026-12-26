@@ -407,10 +407,10 @@ export function scoutHut(k: Kit, site: Feature) {
       surface(
         k,
         [
-          [14.05, 1.6],
-          [18.1, 1.6],
-          [18.1, 4.2],
-          [14.05, 4.2],
+          [14.05, 3.1],
+          [18.1, 3.1],
+          [18.1, 5.7],
+          [14.05, 5.7],
         ],
         'flags:#b5afa3'
       )
@@ -601,8 +601,8 @@ export function alfredCourt(k: Kit, site: Feature) {
         [
           [wide + 0.05, -5.45],
           [20.9, -5.45],
-          [20.9, -1.2],
-          [wide + 0.05, -1.2],
+          [20.9, -0.9],
+          [wide + 0.05, -0.9],
         ],
         0.02,
         'herringbone:#a08a80'
@@ -623,7 +623,7 @@ export function kellyCourt(k: Kit, site: Feature) {
       ridge = 8.15,
       mid = 4.2,
       deep = 8.7
-    const floor = pavement(k, kelly, 1.6) + 0.05
+    const floor = pavement(k, kelly, 1.6) + 0.02
     const win = (x: number, y: number, w = 1.5, cols = 3) =>
       casement(x, y, w, 1.2, cols, { head: soldier, shape: 'flat' })
     run(k, [0, 0], [w0, 0], (w) => {
@@ -637,7 +637,6 @@ export function kellyCourt(k: Kit, site: Feature) {
       k.box(1.55, floor + 2.55, 0.38, 2.7, 0.09, 0.76, '#5c6164')
       k.box(3.05, floor + 1.35, 0.03, 0.34, 0.42, 0.05, 'metal:#b9bcbb')
       pipe(k, 3.35, f, eaves - 0.12, black)
-      if (k.scope !== 'building') k.box(1.55, floor - 0.12, 0.35, 2.6, 0.24, 0.7, 'stone:#a9a498')
     })
     const ends = (a: Vec2, b: Vec2, m: number) =>
       run(k, a, b, (w) => facade(k, gableShape(w, f, [eaves, eaves], [m, ridge - 0.03]), brick))
