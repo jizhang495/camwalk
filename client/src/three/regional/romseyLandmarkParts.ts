@@ -15,9 +15,18 @@ import { cover } from './wallFrame'
 export const inFront = (k: Kit, { origin, yaw }: Front, paint: () => void) =>
   k.at(origin[0], 0, origin[1], yaw, paint)
 
-/** Triangle of a coat, which may be brighter than its scan. */
-const tri = (k: Kit, a: P3, b: P3, c: P3, coat: Coat, uv?: [Vec2, Vec2, Vec2]) =>
-  k.tri(a, b, c, coat.tint, uv, coat.gain === 1 ? undefined : [coat.gain, coat.gain, coat.gain])
+/** Triangle of a coat, which may be brighter than its scan and have a pattern of another size. */
+function tri(k: Kit, a: P3, b: P3, c: P3, coat: Coat, uv?: [Vec2, Vec2, Vec2]) {
+  const { gain, scale, turn = 0, drop = 0 } = coat
+  if (scale !== 1 || turn || drop) {
+    const [x, y] = [scale * Math.cos(turn), scale * Math.sin(turn)]
+    const [p, q, r] = (uv ?? [a, b, c].map(([u, v]): Vec2 => [u, v])).map(
+      ([u, v]): Vec2 => [u * x - (v - drop) * y, u * y + (v - drop) * x]
+    )
+    uv = [p, q, r]
+  }
+  k.tri(a, b, c, coat.tint, uv, gain === 1 ? undefined : [gain, gain, gain])
+}
 /** Four corners in order from the lower left, with the courses along the first edge. */
 export function quad(k: Kit, a: P3, b: P3, c: P3, d: P3, coat: Coat, start = 0) {
   const w = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]),
@@ -173,7 +182,7 @@ export function openings(k: Kit, gaps: Gap[], wall: Coat) {
         ])
       }
     }
-    if (o.sill) k.box(o.x, o.y - 0.05, 0.035 - deep / 2, o.w + 0.18, 0.1, deep + 0.09, o.sill)
+    if (o.sill) k.box(o.x, o.y - 0.042, 0.035 - deep / 2, o.w + 0.18, 0.1, deep + 0.09, o.sill)
     o.fit?.(k, o)
   }
 }

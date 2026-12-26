@@ -222,7 +222,7 @@ function centre(k: Kit, floor: number) {
       }
       k.box(mid - 1.95, 3.28, 0.05, 0.16, 0.26, 0.08, '#e9e8e4')
       k.box(mid + 1.55, 3.42, 0.006, 0.26, 0.17, 0.01, 'brick:#a9503a')
-      k.box(mid, floor - 0.08, 0.16, 1.9, 0.16, 0.5, 'stone:#8d857a')
+      k.box(mid, floor - 0.072, 0.16, 1.9, 0.16, 0.5, 'stone:#8d857a')
     }
   )
 }

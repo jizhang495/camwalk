@@ -1,6 +1,8 @@
 import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
+import { rng } from '../../art/pixel'
+import { spray } from '../XuGarden'
 import { strip } from './barnabasChurch'
 import { coat } from './homeFinish'
 import {
@@ -134,7 +136,7 @@ function shops(k: Kit) {
         y + 0.24 * Math.sin(turn),
         -0.07,
         0.045,
-        ['#4f7a34', '#6f9a45', '#35592a', '#8bad58'][i % 4],
+        ['#3c5f2a', '#527838', '#2c4a24', '#678a46'][i % 4],
         5
       )
     }
@@ -328,8 +330,11 @@ function roofs(k: Kit) {
     fall = 6.42,
     [w, e, n] = [-2.35, 5.05, 12.15],
     [r, m] = [1.35, 4.4]
-  slope(k, slates, [w, n, fall], [w, -0.35, fall], [r, m, top], [r, 9.2, top])
-  slope(k, slates, [w, -0.35, fall], [step + 0.12, -0.35, fall], [step + 0.12, m, top], [r, m, top])
+  // The roof is cut off over the splayed corner, like the wall below it.
+  const [cut, away] = [1.75, 0.02]
+  slope(k, slates, [w, n, fall], [w, cut, fall], [r, m, top], [r, 9.2, top])
+  slope(k, slates, [w, cut, fall], [away, -0.35, fall], [r, m, top])
+  slope(k, slates, [away, -0.35, fall], [step + 0.12, -0.35, fall], [step + 0.12, m, top], [r, m, top])
   slope(k, slates, [step + 0.12, 9.15, fall], [e, 9.15, fall], [r, m, top], [step + 0.12, m, top])
   slope(k, slates, [e, 9.15, fall], [e, n, fall], [r, 9.2, top], [r, m, top])
   slope(k, slates, [e, n, fall], [w, n, fall], [r, 9.2, top])
@@ -345,7 +350,11 @@ function roofs(k: Kit) {
     ],
     [
       [r, m, top],
-      [w, -0.35, fall],
+      [w, cut, fall],
+    ],
+    [
+      [r, m, top],
+      [away, -0.35, fall],
     ],
     [
       [r, 9.2, top],
@@ -378,9 +387,10 @@ function roofs(k: Kit) {
   for (const u of [16.6, 25.1])
     chimney(k, [u, back / 2], [7, 9.55], [0.72, 1.75], { shaft: gault, pots: 5, pot: '#c39a68', head: 0.45 })
   chimney(k, [9.7, back / 2], [8, 10.2], [0.7, 1.4], { shaft: gault, pots: 4, pot: '#c39a68', head: 0.45 })
-  gutter(k, [-2, -0.33], [step, -0.33], fall + 0.02, iron)
+  gutter(k, [0.02, -0.33], [step, -0.33], fall + 0.02, iron)
+  gutter(k, [-2.33, 1.75], [0.02, -0.33], fall + 0.02, iron)
   gutter(k, [step, -0.3], [end, -0.3], 5.57, iron)
-  gutter(k, [-2.33, n - 0.4], [-2.33, 0], fall + 0.02, iron)
+  gutter(k, [-2.33, n - 0.4], [-2.33, 1.75], fall + 0.02, iron)
   gutter(k, [end, back + 0.3], [5.4, back + 0.3], 5.57, iron)
   hipped(k, slates, [-2, 5.2], [11.7, 17.5], {
     eaves: 5.3,
@@ -544,27 +554,20 @@ function street(k: Kit, site: Feature) {
             w,
             high / 3 - 0.012,
             0.1,
-            ['wood:#a67a4e', 'wood:#9a7048', 'wood:#ad8154'][j]
+            ['wood:#86705a', 'wood:#7a6551', 'wood:#8d775f'][j]
           )
-          k.box(s * (w / 2 - 0.05), y, 0, 0.1, high / 3 - 0.012, deep - 0.2, 'wood:#9f754b')
+          k.box(s * (w / 2 - 0.05), y, 0, 0.1, high / 3 - 0.012, deep - 0.2, 'wood:#806a55')
         }
       }
       k.box(0, 0.24, 0, w - 0.2, 0.52, deep - 0.2, '#4b3a2c')
-      for (let j = 0; j < 22; j++) {
-        const x = -w / 2 + 0.22 + ((j * 0.618) % 1) * (w - 0.44),
-          z = (((j * 0.377) % 1) - 0.5) * (deep - 0.4),
-          r = 0.11 + 0.05 * ((j * 7) % 3)
-        k.ball(x, 0.56 + r * 0.6, z, r, r * 0.9, r, ['#4f7a3a', '#6b8f4b', '#3e6532', '#7d9a63'][j % 4])
-        if (j % 3 === 0)
-          k.ball(
-            x + 0.05,
-            0.62 + r * 1.3,
-            z + 0.05,
-            0.045,
-            0.04,
-            0.045,
-            ['#d3527b', '#a13d9a', '#e6c74a', '#5a4fb0'][(j / 3) % 4]
-          )
+      const random = rng(11 + i)
+      for (let j = 0; j < 46; j++) {
+        const x = -w / 2 + 0.2 + ((j * 0.618) % 1) * (w - 0.4),
+          z = (((j * 0.377) % 1) - 0.5) * (deep - 0.35),
+          y = 0.56 + random(0.2)
+        spray(k, random, [x, y, z], 0.2 + random(0.12), ['#5a7a45', '#6f8f55', '#46683a', '#86a06a'], 5)
+        if (j % 4 === 0)
+          k.ball(x, y + 0.15, z, 0.035, 0.03, 0.035, ['#c9527a', '#8f3f8a', '#d8c05a', '#5a4fa8'][(j / 4) % 4])
       }
       if (i) return
       // Railway trades on cast plates.

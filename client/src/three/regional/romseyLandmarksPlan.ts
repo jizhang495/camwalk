@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { bayRing, frameAt, solidBox, solidPost, type Solid } from './solidSpans'
+import { bayRing, frameAt, solidBox, solidLine, solidPost, type Solid } from './solidSpans'
 
 // The church, the two clubs, the pub and the homes of Mill Road in Romsey that have a model of their
 // own: where they stand and what reaches past the mapped outline. In each frame U runs along the
@@ -139,19 +139,36 @@ export const planters: [number, number, number, number][] = [
 ]
 export const coopBins: Vec2[] = [[20.6, -1.35]]
 export const coopStands: Vec2[] = [
-  [16.4, -3.3],
-  [17.3, -3.3],
-  [18.2, -3.3],
+  [16.7, -2.95],
+  [17.6, -2.95],
+  [18.5, -2.95],
 ]
 /** Flagpole between the gables of the club. */
 export const flagpole: Vec2 = [9.62, -0.17]
 /** Steps before the hall of the Labour Club: half width, depth and height of each. */
 export const hallSteps = { u: 3.1, half: 1.5, out: 0.95, rise: 0.17 }
 
+/** Railings round the parking of Fincham House. */
+export const finchamRails: [Vec2, Vec2][] = [
+  [
+    [9.4, 0.3],
+    [15.2, 0.3],
+  ],
+  [
+    [15.2, 0.3],
+    [15.2, 10.6],
+  ],
+]
+
+const labourAt = (u: number, v: number) => place(labour, [u, -v])
 const unityAt = (u: number, v: number) => place(unity, [u, -v])
 export const romseyLandmarkSolids: Solid[] = [
   ...planters.map(([u, d, w, deep], i) => solidBox('unity-planter-' + i, unityAt, u, -d, w, deep, 0.62)),
   ...coopBins.map(([u, d], i) => solidBox('unity-bin-' + i, unityAt, u, -d, 1.15, 0.6, 1.1)),
   ...coopStands.map(([u, d], i) => solidBox('unity-stand-' + i, unityAt, u, -d, 0.07, 0.75, 0.8)),
+  solidBox('labour-steps', labourAt, hallSteps.u, 0.1, 2.7, 1.1, 0.5),
+  ...finchamRails.flatMap(([a, b], i) =>
+    solidLine('fincham-rail-' + i, [place(fincham, a), place(fincham, b)], 0.08, 1.1)
+  ),
   solidPost('salisbury-pole', place(club, flagpole), 0.14, 8, club.yaw),
 ]

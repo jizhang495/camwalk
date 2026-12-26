@@ -1,4 +1,5 @@
-import type { Vec2 } from '../../geo'
+import type { Feature, Vec2 } from '../../geo'
+import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
 import { strip } from './barnabasChurch'
 import { coat, type Coat } from './homeFinish'
@@ -10,6 +11,7 @@ import {
   hipped,
   inFront,
   panes,
+  pave,
   ridge,
   saddle,
   sashes,
@@ -18,8 +20,9 @@ import {
   type Gap,
 } from './romseyLandmarkParts'
 import type { P3 } from './placeParts'
-import { court, fincham, house } from './romseyLandmarksPlan'
-import { gutter, lid, pipe } from './romseyShopParts'
+import { railing } from './newParkHouses'
+import { court, fincham, finchamRails, house } from './romseyLandmarksPlan'
+import { gutter, lid, pipe, run } from './romseyShopParts'
 
 // Fincham House on Romsey Terrace, Romsey House behind the Salisbury Club and the flats of
 // Millcroft Court. Sources are in the files of their blocks.
@@ -31,10 +34,10 @@ type Paint = (w: number) => void
 
 // Fincham House: yellow brick with red bands under orange tiles.
 const gault = coat('gault:#a4946c'),
-  red = coat('brick:#a04b35'),
+  red = coat('brick:#955f4e'),
   soot = coat('gault:#6f6654'),
-  clay = coat('plain:#9d5239'),
-  hipTile = '#9a4a33',
+  clay = coat('plain:#875647'),
+  hipTile = '#80503f',
   potRed = '#b8402f'
 const casement = (x: number, y: number, w: number, h: number, cols = 2): Gap => ({
   x,
@@ -48,8 +51,16 @@ const casement = (x: number, y: number, w: number, h: number, cols = 2): Gap => 
   fit: panes({ cols, bars: [0.33, 0.66], frame: white, wide: 0.055 }),
 })
 
-export function paintFinchamHouse(k: Kit) {
+export function paintFinchamHouse(k: Kit, site: Feature) {
   inFront(k, fincham, () => {
+    pave(k, [7.9, 15.4], [-14.2, 0.4], 'asphalt:#a5a29d')
+    // Black railings round the parking.
+    if (k.scope !== 'building')
+      for (const [a, b] of finchamRails)
+        run(k, a, b, (w) => {
+          const low = Math.min(...[a, b].map(([u, d]) => k.ground(u, -d) - foundationLevel(site)))
+          railing(k, 0, w, 0, false, low, 1.05)
+        })
     const eaves = 5.15,
       top = 6.72,
       [s, n] = [3.86, 7.88],
@@ -141,7 +152,17 @@ export function paintFinchamHouse(k: Kit) {
       head: 0.5,
     })
     chimney(k, [mid, 6.6], [6.2, 7.3], [0.5, 1.2], { shaft: soot, pots: 4, pot: potRed, head: 0.35 })
-    face([n, long], [s, long], eaves, [casement(2, 3.3, 0.8, 1)])
+    wall(k, [n, long], [s, long], {
+      foot,
+      top: (w) => [
+        [w, eaves],
+        [w / 2, top],
+        [0, eaves],
+      ],
+      coat: gault,
+      gaps: [casement(2, 3.3, 0.8, 1)],
+    })
+    wall(k, [s, 7.27], [s, 0], { foot: 2.2, top: eaves, coat: gault })
     face([s, long], [s, 7.27], eaves, [casement(1.6, 3.4, 0.7, 0.9)])
     // Cross wing to the south with a low room before it.
     const [front, back] = [0.95, 7.27],
@@ -270,9 +291,9 @@ export function paintFinchamHouse(k: Kit) {
 }
 
 // Romsey House: red brick with timber frames in its gables under steep tiled roofs.
-const dark = coat('brick:#8f4c39'),
+const dark = coat('brick:#865c4e'),
   plaster = coat('render:#ded6c2'),
-  roofTile = coat('plain:#80483a'),
+  roofTile = coat('plain:#745348'),
   timber = '#3a2c22',
   leaded = 'glass:#4a5450'
 const mullioned = (x: number, y: number, w: number, h: number, cols: number): Gap => ({
@@ -363,7 +384,7 @@ export function paintRomseyHouse(k: Kit) {
         mullioned(4, 3.5, 1.2, 1.2, 2),
       ],
       (w) => {
-        course(k, [0, w], 2.9, 0.14, coat('brick:#7a3d2e'))
+        course(k, [0, w], 2.9, 0.14, coat('brick:#71493d'))
         pipe(k, 5.2, foot, eaves - 0.2, iron)
       }
     )
@@ -403,7 +424,7 @@ export function paintRomseyHouse(k: Kit) {
         over: a && b < south ? 0.02 : 0.18,
         ends: [0.2, 0],
       })
-      ridge(k, [-0.2, d, top], [to, d, top], '#7a4032')
+      ridge(k, [-0.2, d, top], [to, d, top], '#6a4a3f')
     }
     saddle(k, roofTile, [(left + east) / 2, 0], [(left + east) / 2, 14.8], {
       half: (east - left) / 2,
@@ -412,7 +433,7 @@ export function paintRomseyHouse(k: Kit) {
       over: 0.18,
       ends: [0.2, 0.2],
     })
-    ridge(k, [(left + east) / 2, -0.2, 8.55], [(left + east) / 2, 15, 8.55], '#7a4032')
+    ridge(k, [(left + east) / 2, -0.2, 8.55], [(left + east) / 2, 15, 8.55], '#6a4a3f')
     plain([5.25, south], [0, south], 5.7, [
       mullioned(1.4, 0.8, 1.5, 1.4, 3),
       mullioned(3.8, 0.8, 1.5, 1.4, 3),
@@ -453,7 +474,7 @@ export function paintRomseyHouse(k: Kit) {
         [west + 0.15, 9.7, 4.95],
       ],
     ] as [P3, P3][])
-      ridge(k, a, b, '#7a4032')
+      ridge(k, a, b, '#6a4a3f')
     const line: Vec2[] = [
       [11.9, 3.85],
       [9.7, 4.95],
@@ -515,7 +536,7 @@ export function paintRomseyHouse(k: Kit) {
       over: 0.2,
       ends: [0.1, 0.2],
     })
-    ridge(k, [17.24, n - 0.1, crown], [17.24, f + 0.2, crown], '#7a4032')
+    ridge(k, [17.24, n - 0.1, crown], [17.24, f + 0.2, crown], '#6a4a3f')
     gutter(k, [0, -0.2], [left, -0.2], eaves - 0.18, iron)
     gutter(k, [east, -0.24], [west, -0.24], 2.32, iron)
   })
@@ -525,7 +546,7 @@ export function paintRomseyHouse(k: Kit) {
 // Millcroft Court: plain flats of two floors round a lawn.
 const buff = coat('gault:#a98f68'),
   brown = coat('concrete:#5f4a3e'),
-  dull = coat('brick:#8c5a41')
+  dull = coat('brick:#85604f')
 const flat = (x: number, y: number, w = 1.45): Gap => ({
   x,
   y,

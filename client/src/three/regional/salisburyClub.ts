@@ -190,7 +190,7 @@ function oldFront(k: Kit, rise: number) {
     k.box(mid - 2.42, 2.55, 0.01, 0.24, 0.32, 0.02, '#e6e6e3')
     k.cyl(mid - 3.3, 3.85, 0.05, 0.14, 0.14, 0.08, '#d9a63a', 6, Math.PI / 2)
     for (const x of [-0.45, 0, 0.45]) k.box(mid + x, 3.98, 0.14, 0.12, 0.12, 0.2, '#2b2b2c', 0.5)
-    k.box(mid, rise - 0.06, 0.12, 2, 0.12, 0.42, 'stone:#8e8678')
+    k.box(mid, rise - 0.052, 0.12, 2, 0.12, 0.42, 'stone:#8e8678')
     pipe(k, w + 0.02, foot, 4.8, '#2a2b2d')
   })
 }
@@ -301,7 +301,7 @@ function newFront(k: Kit, rise: number) {
       for (const x of [mid - 1.06, mid + 1.06]) k.box(x, 3.42, 0.1, 0.13, 0.1, 0.2, '#2b2b2c', 0.4)
       k.box(mid + 2.38, 2.1, 0.01, 0.24, 0.32, 0.02, '#e6e6e3')
       k.box(7.6, 1.0, 0.05, 0.46, 0.28, 0.03, 'stone:#c9b68f')
-      k.box(mid, rise - 0.06, 0.1, 1.6, 0.12, 0.34, 'stone:#8e8678')
+      k.box(mid, rise - 0.052, 0.1, 1.6, 0.12, 0.34, 'stone:#8e8678')
     }
   )
 }
