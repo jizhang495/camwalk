@@ -1,0 +1,741 @@
+import type { HomeChange, HomeRow } from '../homeTypes'
+import type { StreetStudy } from '../streetStudies'
+
+// Coldham's Lane, 181 to 241 on the north side and 256 to 298 on the south.
+//
+// The north side is one council design in five rows: long hipped roofs of brown
+// tiles, yellow gault, a splayed bay under a flat lead top, and a chimney on
+// every second party wall, between two bays. 179 and 243 belong to other
+// districts. The rows run on into them.
+//
+// Measured on the Environment Agency 1 m height survey flown on 11 December
+// 2019: eaves, ridges, hipped ends, chimneys, wings, rear rooms, garages, and
+// the hedges between the front gardens with their heights. It reads eaves about
+// half a metre low, which is corrected here.
+//
+// Seen:
+// 203, with the edges of 199, 201 and 205, front and back (August 2024),
+// https://www.rightmove.co.uk/properties/151810823
+// 256 to 272 (21 August 2024), https://www.geograph.org.uk/photo/7928840
+// 288 to 298 (21 August 2024), https://www.geograph.org.uk/photo/7928830
+// The pavement and other rows of the same design (22 August 2017),
+// https://www.geograph.org.uk/photo/5515293
+//
+// Estimates: the doors and fronts of all other houses on the north side, after
+// those which were seen, with their doors placed by the chimneys. The ground
+// floors of 256 to 266, the fronts of 272, 274 and 296, the side door of 270,
+// most door colours, what grows in the gardens, and the places of all lamps
+// and poles but the two lamps in the photographs of the south side.
+
+type Add = NonNullable<HomeChange['add']>[number]
+type Fence = NonNullable<HomeChange['fences']>[number]
+/** Low room behind a home, flat or leaning on it. */
+const room = (
+  left: number,
+  right: number,
+  from: number,
+  to: number,
+  high: number | [number, number] = 2.8
+): Add => ({
+  at: [left, right, from, to],
+  wing: high,
+})
+/** Open front with a hedge on the left, which ends at the pavement. `deep` is the garden. */
+const beside = (deep: number, high: number, drive: HomeChange['drive'] = 'front'): HomeChange => ({
+  garden: 'open',
+  drive,
+  fences: [['hedge', [0, 0.15 - deep], [0, -1], high] satisfies Fence],
+})
+/** The same behind a hedge, wall or fence along the pavement. */
+const behind = (
+  garden: HomeChange['garden'],
+  high: number,
+  drive: HomeChange['drive'] = 'none'
+): HomeChange => ({ garden, drive, divider: 'hedge', dividerHigh: high })
+const open = { garden: 'open', drive: 'front' } satisfies HomeChange
+
+const council = {
+  type: 'councilRow',
+  edge: 3,
+  eaves: 5.6,
+  ridge: 8.2,
+  roof: 'hip',
+  wall: 'gault:#bda574',
+  cover: 'pantile:#5d4a40',
+  crest: '#54433a',
+  gutter: '#33302e',
+  pipe: '#33302e',
+  trim: '#3b3633',
+  overhang: 0.3,
+  bay: { shape: 'canted', storeys: 1, wide: 2.5, out: 0.62, top: 'flat', lights: 3, at: 0.64 },
+  hood: '#56544f',
+  door: 0.98,
+  upperWindows: [
+    [0.17, 0.95, 2],
+    [0.64, 0.95, 2],
+  ],
+  heads: [2.4, 5.2],
+  tall: [1.5, 1.35],
+  lintel: 'gault:#c4ad7c',
+  camber: true,
+  sill: '#8f8674',
+  glazing: 'top',
+  porch: 'none',
+  doorStyle: 'half',
+  stack: 'far',
+  stackWall: 'gault:#b39c6d',
+  stackHigh: 1.2,
+  pots: 2,
+  potColour: '#a8503a',
+  paving: 'tarmac',
+} satisfies Partial<HomeRow>
+/** Newer windows with one light and a small one over it. */
+const single: HomeChange = {
+  upperWindows: [
+    [0.17, 0.95, 1],
+    [0.64, 0.95, 1],
+  ],
+}
+
+/** Hipped wing at the outer end of a pair, in front of the main wall. */
+const wing = (
+  left: number,
+  right: number,
+  out: number,
+  ridge: number,
+  upper: HomeChange['upperWindows'],
+  lower: HomeChange['lower']
+): Add => ({
+  at: [left, right, -out, 0],
+  wing: { eaves: 5.5, ridge, roof: 'hip', walls: { front: { upper, lower }, left: {}, right: {} } },
+})
+const winged = {
+  type: 'councilPlain',
+  edge: 1,
+  eaves: 5.5,
+  roof: 'hip',
+  cover: 'pantile:#a4553a',
+  crest: '#8f4a34',
+  gutter: '#4a4441',
+  trim: '#5a4b43',
+  lower: [],
+  upperWindows: [[0.2, 0.7, 1]],
+  glazing: 'top',
+  sill: '#8a857b',
+  stack: 'none',
+  walls: { left: {}, right: {} },
+} satisfies Partial<HomeRow>
+const red = 'brick:#93583f'
+const garage = (
+  left: number,
+  right: number,
+  from: number,
+  to: number,
+  paint: `#${string}`,
+  high = 2.45
+): Add => ({
+  at: [left, right, from, to],
+  wing: { eaves: high, roof: 'flat', wall: red, garage: true, paint, trim: '#e4e1d8' },
+})
+
+export default {
+  footway: 3.8,
+  tarmac: true,
+  posts: [
+    [7, 1, 28, 'lamp'],
+    [7, 1, 66, 'lamp'],
+    [7, 1, 103, 'lamp'],
+    [9, 1, 14, 'lamp'],
+    [9, 1, 71, 'lamp'],
+    [7, -1, 72.8, 'pole'],
+    [8, -1, 28.4, 'pole'],
+    [9, -1, 40, 'pole'],
+  ],
+  homes: [
+    // 181 to 193.
+    {
+      ...council,
+      ridge: 8.15,
+      depth: 9,
+      homes: [
+        ['w430376319', 'R', { ...open, paint: '#5b2f2c' }],
+        ['w430376322', 'L', { ...beside(8.4, 0.8), ...single, paint: '#e6e3da' }],
+        ['w430376325', 'R', { ...behind('wall', 1.1), paint: '#27415a', doorStyle: 'fan' }],
+        ['w430376328', 'L', { ...open, glazing: 'mixed', paint: '#3a3d3f' }],
+        [
+          'w430376331',
+          'R',
+          { ...behind('wall', 1.3, 'front'), add: [room(0, 5.8, 9, 12, [2.5, 3.5])], paint: '#e6e3da' },
+        ],
+        [
+          'w430376336',
+          'L',
+          { ...behind('hedge', 1.1, 'front'), ...single, add: [room(3.9, 5.9, 9, 13, 3.1)], paint: '#7b2620' },
+        ],
+        [
+          'w430376339',
+          'R',
+          {
+            ...behind('wall', 1.6, 'front'),
+            add: [{ at: [0.2, 5.7, 9, 16], wing: [2.7, 4.1, 'gable'] }],
+            paint: '#2f4a3c',
+          },
+        ],
+      ],
+    },
+    // 195 to 213.
+    {
+      ...council,
+      depth: 8.7,
+      homes: [
+        ['w133269351', 'L', { ...open, paint: '#e6e3da', doorStyle: 'fan' }],
+        ['w430376343', 'R', { ...behind('hedge', 0.9), add: [room(0, 2.6, 8.7, 11.2)], paint: '#35506b' }],
+        ['w430376344', 'L', { ...behind('hedge', 1.6), ...single, paint: '#4a2d27' }],
+        // White, with one flat canopy across the door and the wall beside it.
+        [
+          'w430376351',
+          'R',
+          {
+            ...beside(6.6, 1.5),
+            wall: 'painted:#efeeea',
+            glazing: 'plain',
+            frame: '#e4e3de',
+            porch: 'canopy',
+            hood: '#6b6a67',
+            add: [room(0, 5.6, 8.7, 12.2, [2.4, 3.1])],
+            paint: '#55585a',
+          },
+        ],
+        // White, red door, high privet on both sides of a tarmac drive.
+        [
+          'w430376352',
+          'L',
+          {
+            ...beside(7, 1.8, 'full'),
+            wall: 'painted:#e9e6df',
+            loft: ['box', 'light'],
+            roofLights: [0.65],
+            dormerWall: 'tile:#6d5147',
+            walls: {
+              rear: {
+                lower: [[0.3, 1.4, 2]],
+                upper: [
+                  [0.32, 0.85, 2],
+                  [0.68, 0.7, 1],
+                ],
+                door: 0.7,
+              },
+            },
+            paint: '#b01c24',
+          },
+        ],
+        [
+          'w430376353',
+          'R',
+          { ...behind('hedge', 1.8), add: [room(2.9, 5.7, 8.7, 11.4, [2.3, 3.3])], paint: '#e6e3da' },
+        ],
+        [
+          'w430376354',
+          'L',
+          { ...behind('wall', 1.3, 'front'), ...single, add: [room(0, 5.5, 8.7, 10.2, 2.7)], paint: '#26402f' },
+        ],
+        ['w430376355', 'R', { ...beside(7.8, 1.6), paint: '#2c3f58', doorStyle: 'fan' }],
+        [
+          'w430376359',
+          'L',
+          { ...beside(8, 0.8), glazing: 'mixed', add: [room(0, 5.6, 8.7, 11.2)], paint: '#e6e3da' },
+        ],
+        ['w430376361', 'R', { ...beside(8.2, 0.7), add: [room(0, 2.8, 8.7, 12)], paint: '#6d2a26' }],
+      ],
+    },
+    // 215 to 223, with the pebble track to the allotments on the right.
+    {
+      ...council,
+      depth: 8.1,
+      homes: [
+        [
+          'w133269339',
+          'L',
+          { garden: 'hedge', drive: 'none', add: [room(2.9, 5.5, 8.4, 11.2)], paint: '#3a3d3f' },
+        ],
+        ['w430376364', 'R', { ...behind('hedge', 1.6), ...single, paint: '#e6e3da', doorStyle: 'fan' }],
+        [
+          'w430376366',
+          'L',
+          { ...behind('fence', 0.9, 'front'), add: [room(2.9, 5.7, 8, 11)], paint: '#33506a' },
+        ],
+        ['w430376370', 'R', { ...beside(11.7, 0.7), paint: '#4c2b26' }],
+        [
+          'w430376373',
+          'L',
+          { ...beside(11.9, 1.9), ...single, stack: 'none', add: [room(0, 2.6, 7.9, 9.9)], paint: '#e6e3da' },
+        ],
+      ],
+    },
+    // 225 to 233. The roof of 225 has newer, redder tiles.
+    {
+      ...council,
+      ridge: 8.05,
+      depth: 8.65,
+      homes: [
+        ['w133033441', 'R', { ...open, stack: 'none', cover: 'pantile:#7d4c3a', paint: '#e6e3da' }],
+        [
+          'w430376376',
+          'L',
+          { ...behind('wall', 1.4, 'front'), ...single, add: [room(0, 5.7, 8.6, 10.8, 2.7)], paint: '#2f4a3c' },
+        ],
+        ['w430376377', 'R', { ...beside(10.8, 1.5), paint: '#7b2620' }],
+        ['w430376381', 'L', { ...beside(10.7, 0.9), glazing: 'mixed', paint: '#e6e3da', doorStyle: 'fan' }],
+        ['w430376382', 'R', { ...behind('hedge', 0.8), add: [room(0, 2.9, 8.7, 10.6, 2.7)], paint: '#27415a' }],
+      ],
+    },
+    // 235 to 241. The roof runs on over 243.
+    {
+      ...council,
+      ridge: 8.05,
+      depth: 8.75,
+      homes: [
+        ['w133033445', 'L', { garden: 'hedge', drive: 'none', paint: '#3d2f2b' }],
+        [
+          'w430376383',
+          'R',
+          { ...beside(6.2, 1.1), ...single, add: [room(0, 2.6, 8.7, 12, [2.4, 3.4])], paint: '#e6e3da' },
+        ],
+        ['w430376385', 'L', { garden: 'wall', drive: 'front', divider: 'fence', paint: '#35506b' }],
+        ['w430376390', 'R', { ...behind('hedge', 1), paint: '#6d2a26', doorStyle: 'fan' }],
+      ],
+    },
+
+    // 258 and 256 at Vinery Road. The left house has grown at the back, with a
+    // flat box over its rear slope.
+    {
+      ...winged,
+      setBack: 2.3,
+      depth: 5.9,
+      ridge: 8.2,
+      homes: [
+        [
+          'w430376407',
+          'R',
+          {
+            wall: 'render:#eeece6',
+            loft: ['box'],
+            add: [
+              wing(0, 3.25, 3.2, 6.9, [[0.72, 0.6, 1]], [[0.5, 0.75, 1]]),
+              { at: [0, 3.1, 5.9, 9.3], wing: [5.6, 8.1, 'gable'] },
+              room(3.1, 5.4, 5.9, 10.2, 2.7),
+            ],
+            garden: 'fence',
+            drive: 'front',
+            paving: 'block',
+            paint: '#3b3f42',
+          },
+        ],
+        [
+          'w133269115',
+          'L',
+          {
+            wall: 'render:#d9c6a2',
+            add: [wing(2.25, 5.5, 3.2, 6.9, [[0.5, 1, 2]], [[0.5, 1.1, 2]])],
+            garden: 'wall',
+            gardenWall: red,
+            drive: 'front',
+            flank: 'fence',
+            paint: '#5b2f2c',
+          },
+        ],
+      ],
+    },
+    // 262 and 260.
+    {
+      ...winged,
+      setBack: 1.1,
+      depth: 5.9,
+      ridge: 7.7,
+      homes: [
+        [
+          'w430376410',
+          'R',
+          {
+            wall: 'render:#d3bd98',
+            stretch: [0, 0, 0, 0.3],
+            add: [wing(0, 3.2, 2.9, 6.7, [[0.55, 0.9, 2, 5.2, 1.7]], [[0.5, 1.1, 2]])],
+            garden: 'hedge',
+            drive: 'front',
+            paint: '#2f4a3c',
+          },
+        ],
+        [
+          'w133269111',
+          'L',
+          {
+            wall: 'render:#cfc2bb',
+            stretch: [0, 0, 0, 0.3],
+            add: [
+              wing(2.05, 5.2, 2.9, 6.7, [[0.5, 1.1, 2]], [[0.5, 1.1, 2]]),
+              { at: [2.4, 5.2, 5.9, 9.6], wing: [5.2, 6.4, 'hip'] },
+              room(0.3, 2.4, 5.9, 9.4, [2.5, 3.6]),
+            ],
+            garden: 'fence',
+            drive: 'front',
+            paint: '#e6e3da',
+          },
+        ],
+      ],
+    },
+    // 266 and 264. The left one has a white bay upstairs, over a brown apron.
+    {
+      ...winged,
+      setBack: 1.8,
+      depth: 6.4,
+      ridge: 7.85,
+      homes: [
+        [
+          'w430376413',
+          'R',
+          {
+            wall: 'render:#ece6da',
+            add: [
+              wing(0, 3.2, 1.85, 6.6, [], [[0.6, 1.1, 2]]),
+              {
+                at: [0.45, 2.85, -2.4, -1.85],
+                wing: {
+                  eaves: 5.42,
+                  roof: 'flat',
+                  open: 2.45,
+                  wall: 'tile:#5b392e',
+                  trim: '#eceae3',
+                  walls: { front: { upper: [[0.5, 2.2, 4, 5.3, 1.6]] }, left: {}, right: {} },
+                },
+              },
+            ],
+            garden: 'fence',
+            drive: 'front',
+            paint: '#e6e3da',
+          },
+        ],
+        [
+          'w133269106',
+          'L',
+          {
+            wall: 'render:#ebe5d6',
+            add: [wing(2, 5.2, 1.85, 6.6, [[0.5, 1.35, 3]], [[0.55, 1.2, 2]])],
+            garden: 'fence',
+            drive: 'front',
+            paint: '#33506a',
+          },
+        ],
+      ],
+    },
+    // 268, narrow and on its own, with a red ring round its door.
+    {
+      type: 'hoodedRow',
+      edge: 1,
+      homes: [
+        [
+          'w133269108',
+          'L',
+          {
+            eaves: 5.5,
+            ridge: 8.2,
+            setBack: 0.3,
+            depth: 8.1,
+            roof: 'gable',
+            wall: 'gault:#a7977a',
+            upper: 'gault:#a7977a',
+            sides: 'gault:#bea878',
+            cover: 'plain:#4f4039',
+            crest: '#4a3c36',
+            trim: '#e6e3da',
+            gutter: '#e2dfd6',
+            quoins: false,
+            band: 'brick:#935842',
+            bandAt: [3.75],
+            porch: 'arch',
+            ring: 'brick:#935842',
+            door: 1,
+            doorStyle: 'half',
+            paint: '#2c2e2f',
+            bay: { wide: 2.2, out: 0.5, at: 0.7, lights: 3 },
+            hood: 'plain:#7b4a3b',
+            upperWindows: [
+              [0.24, 0.95, 2],
+              [0.7, 1.3, 3],
+            ],
+            stack: 'far',
+            stackWall: 'gault:#a8976f',
+            potColour: '#a8503a',
+            pots: 5,
+            add: [room(0.4, 4.8, 8.1, 10.9, [2.4, 2.9])],
+            garden: 'beds',
+            drive: 'none',
+          },
+        ],
+      ],
+    },
+    // 270, a shop once. Its hipped roof runs back from the street.
+    {
+      type: 'shopRow',
+      edge: 1,
+      homes: [
+        [
+          'w133269105',
+          'L',
+          {
+            eaves: 5.3,
+            ridge: 6.85,
+            depth: 15.9,
+            ridges: 'across',
+            roof: 'hip',
+            outrigger: false,
+            wall: 'gault:#a1937a',
+            sides: 'gault:#c0aa78',
+            cover: 'plain:#98503d',
+            crest: '#8a4735',
+            trim: '#e9e6de',
+            gutter: '#3a3a39',
+            glazing: 'top',
+            arch: 'gauged',
+            lintel: 'gault:#a99a7d',
+            shop: { paint: '#eceae3', door: 'none', stall: 0.5, high: 2.95 },
+            doorStyle: 'none',
+            lower: [],
+            upperWindows: [[0.56, 1.5, 3]],
+            tall: [1.65, 1.2],
+            stack: 'none',
+            walls: {
+              left: {},
+              right: {
+                door: 0.8,
+                upper: [
+                  [0.3, 1, 2],
+                  [0.62, 1, 2],
+                ],
+                lower: [[0.35, 1, 2]],
+              },
+            },
+            garden: 'fence',
+            drive: 'none',
+          },
+        ],
+      ],
+    },
+    // 274 and 272, each with a flat garage at its outer side.
+    {
+      type: 'postWarSemi',
+      edge: 1,
+      eaves: 5.3,
+      ridge: 7.05,
+      setBack: 0.5,
+      depth: 7.5,
+      wall: 'brick:#8e5240',
+      cover: 'concrete:#4c403b',
+      crest: '#463b37',
+      stack: 'none',
+      garden: 'fence',
+      drive: 'side',
+      homes: [
+        ['w430376421', 'R', { add: [garage(-2.4, 0, 0.2, 7, '#e2dfd6')], paint: '#e6e3da' }],
+        ['w133269114', 'L', { add: [garage(6.9, 9.3, 0.2, 7, '#1c4036')], paint: '#1c4036' }],
+      ],
+    },
+    // 290 and 288. The doors are at the outer ends.
+    {
+      type: 'councilPlain',
+      edge: 1,
+      eaves: 5.4,
+      ridge: 7.05,
+      depth: 8,
+      cover: 'concrete:#45423f',
+      crest: '#413d3a',
+      sill: '#8a857b',
+      lower: [[0.7, 2, 3]],
+      upperWindows: [
+        [0.24, 0.95, 2],
+        [0.72, 1.2, 2],
+      ],
+      glazing: 'top',
+      porch: 'hood',
+      stack: 'far',
+      stackWall: 'gault:#b29d72',
+      potColour: '#a8503a',
+      pots: 5,
+      homes: [
+        [
+          'w430376429',
+          'L',
+          {
+            wall: 'dash:#cdb78c',
+            add: [garage(-2.3, 0, 0.4, 5.6, '#1f332b', 2.6), room(0.2, 5, 8, 10, [2.4, 3])],
+            garden: 'privet',
+            gardenWall: 'render:#9c9485',
+            drive: 'side',
+            paint: '#e6e3da',
+          },
+        ],
+        [
+          'w133058840',
+          'R',
+          {
+            wall: 'render:#e9e4d8',
+            add: [{ at: [4.2, 6.2, 8, 11], wing: { eaves: 5.3, roof: 'flat' } }],
+            garden: 'privet',
+            gardenWall: 'render:#9c9485',
+            drive: 'none',
+            paint: '#35506b',
+          },
+        ],
+      ],
+    },
+    // 292, with red tiles between the two floors of its bay and a garage on the left.
+    {
+      type: 'tiledSemi',
+      edge: 1,
+      homes: [
+        [
+          'w133058851',
+          'R',
+          {
+            eaves: 5.3,
+            ridge: 7.4,
+            stretch: [-1.1, 0],
+            setBack: 0.3,
+            depth: 7.6,
+            ridges: 'across',
+            roof: 'hip',
+            wall: 'brick:#92533f',
+            sides: 'brick:#92533f',
+            cover: 'plain:#744839',
+            crest: '#7d4435',
+            bay: { wide: 2.7, out: 0.7, apron: 'tile:#8c3f30', base: 'brick:#92533f', top: 'hip', lights: 3 },
+            quoins: false,
+            porch: 'hood',
+            stack: 'middle',
+            stackWall: 'brick:#92533f',
+            pots: 2,
+            add: [garage(-2.1, 0, 0.6, 6, '#20332b'), room(0.3, 5, 7.6, 10.7, [2.5, 3.4])],
+            garden: 'wall',
+            gardenWall: red,
+            drive: 'side',
+            paint: '#2f4a3c',
+          },
+        ],
+      ],
+    },
+    // 294. The front stands about a metre before its outline. A great plain
+    // chimney climbs the outside of the left wall.
+    {
+      type: 'detached',
+      edge: 1,
+      homes: [
+        [
+          'w133058844',
+          'C',
+          {
+            eaves: 5.5,
+            ridge: 8,
+            stretch: [-1.3, -0.6, 1.3, -1.6],
+            depth: 7.3,
+            wall: 'dash:#cbb796',
+            cover: 'plain:#4a4340',
+            crest: '#453f3c',
+            gutter: '#36332f',
+            sill: '#5d7d72',
+            quoins: false,
+            bay: false,
+            porch: 'gable',
+            porchSize: [1.35, 0.3],
+            porchFace: 'board:#efede6',
+            porchPaint: '#efede6',
+            hood: '#efede6',
+            doorStyle: 'half',
+            paint: '#4d8a88',
+            lower: [
+              [0.22, 1.35, 3, 2.35, 1.6],
+              [0.79, 1.35, 3, 2.35, 1.6],
+            ],
+            upperWindows: [
+              [0.22, 1.2, 2],
+              [0.5, 0.75, 1, 5.2, 1.9],
+              [0.79, 1.2, 2],
+            ],
+            walls: { left: { lower: [[0.9, 0.6, 1]], upper: [[0.9, 0.6, 1]] } },
+            stack: 'none',
+            add: [
+              garage(-2.2, 0, 1, 6, '#4d8a88', 2.5),
+              {
+                at: [-0.75, 0, 1.55, 3.25],
+                wing: {
+                  eaves: 9.3,
+                  roof: 'flat',
+                  trim: '#7d4a3a',
+                  walls: { front: {}, left: {}, right: {}, rear: {} },
+                },
+              },
+            ],
+            garden: 'wall',
+            gardenWall: red,
+            drive: 'side',
+          },
+        ],
+      ],
+    },
+    // 296, narrow, with a gable to the street and a white panel below its upper window.
+    {
+      type: 'postWarSemi',
+      edge: 1,
+      homes: [
+        [
+          'w133058860',
+          'R',
+          {
+            eaves: 4.5,
+            ridge: 6.1,
+            stretch: [0, 0, 0.6, -0.6],
+            depth: 11,
+            ridges: 'across',
+            roof: ['gable', 'hip'],
+            wall: 'brick:#935540',
+            cover: 'plain:#8b4c3a',
+            crest: '#7f4434',
+            lower: [[0.68, 1.7, 3]],
+            upperWindows: [[0.55, 1.5, 2]],
+            heads: [2.25, 4.75],
+            panels: 'board:#ecebe5',
+            panelFrom: 1.2,
+            porch: 'glazed',
+            stack: 'none',
+            garden: 'wall',
+            gardenWall: red,
+            drive: 'front',
+            paint: '#e6e3da',
+          },
+        ],
+      ],
+    },
+    // 298, the right half of a pair with 300.
+    {
+      ...winged,
+      setBack: 2.8,
+      depth: 6.5,
+      ridge: 7.6,
+      homes: [
+        [
+          'w133058843',
+          'L',
+          {
+            stretch: [0, 0, 0, 1],
+            wall: 'dash:#c6c3ba',
+            stack: 'left',
+            stackWall: 'gault:#a59777',
+            add: [wing(2.4, 5.6, 2.9, 6.6, [[0.5, 1.4, 3]], [[0.5, 1.1, 2]])],
+            garden: 'wall',
+            gardenWall: red,
+            drive: 'front',
+            paint: '#e6e3da',
+          },
+        ],
+      ],
+    },
+  ],
+} satisfies StreetStudy
