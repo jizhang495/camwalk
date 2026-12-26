@@ -383,7 +383,7 @@ export function clarendonNorthRow(k: Kit, site: Feature) {
     gutter(k, 0, w, 0, lift + 6)
     downpipe(k, 4.7, 0, grade(4.7, 0.3) + 0.05, lift + 5.8, 'metal:#d9d6cc')
     // Round tie plate in the bricks.
-    k.ball(7.6, lift + 3.75, 0.01, 0.15, 0.15, 0.03, '#a6805c')
+    k.ball(7.6, lift + 3.75, 0.01, 0.15, 0.15, 0.03, '#74695c')
     k.at(4.95, 0, 0, 0, () => stacks(k, lift + 5.6, [[0, 1.2, [0.5, 0.5], lift + 8, [buff]]]))
   })
   return true

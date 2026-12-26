@@ -21,7 +21,7 @@ const red = 'brick:#ecccba',
 type Arch = { x: number; a: number; sill: number; spring: number; apex: number }
 const lower: Arch[] = [
   { x: 0.74, a: 0.31, sill: 1.35, spring: 2.95, apex: 3.62 },
-  { x: 2.12, a: 0.56, sill: 0.2, spring: 2.85, apex: 3.68 },
+  { x: 2.12, a: 0.56, sill: 0.2, spring: 2.95, apex: 3.72 },
   { x: 3.5, a: 0.31, sill: 1.35, spring: 2.95, apex: 3.62 },
 ]
 const upper: Arch = { x: 2.12, a: 1.0, sill: 4.98, spring: 6.55, apex: 7.75 }
@@ -121,8 +121,8 @@ function lancet(k: Kit, v: Arch, middle: boolean) {
     outer = curve(v, 0.1)
   ribbon(k, inner, outer, 0.02, stone, 0.2)
   // Red arch bricks, then the stone hood that runs from one opening to the next.
-  ribbon(k, outer, curve(v, 0.27), 0.006, 'brick:#dcb3a2')
-  ribbon(k, curve(v, 0.27), curve(v, 0.34), 0.06, pale)
+  ribbon(k, outer, curve(v, 0.2), 0.006, 'brick:#dcb3a2')
+  ribbon(k, curve(v, 0.2), curve(v, 0.265), 0.06, pale)
   jambs(k, v, middle ? 0.24 : v.sill)
   if (!middle) {
     leaded(k, v, -0.13)
@@ -204,17 +204,32 @@ export function victoriaHall(k: Kit, site: Feature) {
     k.at(0, ground, 0, 0, () => {
       const low = base - ground
       // Below the springing the wall is ordinary masonry with square cuts.
-      const flank = lower.map((v) => opening(v.x, 2 * v.a + 0.2, v.sill, v.spring, 0.2))
-      brick(k, [0, 0], [w, 0], low, 2.95, red, flank, undefined, stone)
+      const piers = (from: number, to: number, list: Arch[]) => {
+        let left = 0
+        for (const { x, a, sill } of list) {
+          brick(k, [left, 0], [x - a - 0.1, 0], from, to, red)
+          brick(k, [x - a - 0.1, 0], [x + a + 0.1, 0], from, sill, red)
+          left = x + a + 0.1
+        }
+        brick(k, [left, 0], [w, 0], from, to, red)
+      }
+      piers(low, 2.95, lower)
       above(k, w, 2.95, () => 4.28, lower.map((v) => ({ ...v, spring: Math.max(2.95, v.spring) })), red)
       lower.forEach((v, i) => lancet(k, v, i === 1))
       // Bands: a moulded string below the great window and a thin one at the springing.
       k.box(mid, 4.36, 0.03, w, 0.16, 0.16, stone)
       k.box(mid, 4.5, 0.05, w + 0.04, 0.09, 0.22, pale)
       k.box(mid, 4.72, 0.012, w, 0.34, 0.03, pale)
-      k.box(mid, 1.12, 0.012, w, 0.09, 0.05, stone)
-      k.box(mid, 0.42, 0.02, w, 0.1, 0.07, 'brick:#c4a598')
-      brick(k, [0, 0], [w, 0], 4.28, upper.spring, red, [opening(upper.x, 2 * upper.a + 0.2, upper.sill, upper.spring, 0.2)], undefined, stone)
+      // The plinth courses stop at the stones of the door.
+      const [, { x: way, a: half }] = lower
+      for (const [a, b] of [
+        [0, way - half - 0.16],
+        [way + half + 0.16, w],
+      ]) {
+        k.box((a + b) / 2, 1.12, 0.012, b - a, 0.09, 0.05, stone)
+        k.box((a + b) / 2, 0.42, 0.02, b - a, 0.1, 0.07, 'brick:#c4a598')
+      }
+      piers(4.28, upper.spring, [upper])
       above(k, w, upper.spring, top, [upper], red, [mid])
       great(k)
       // Stone blocks at both corners.

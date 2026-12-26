@@ -140,6 +140,9 @@ function solids(): Solid[] {
       solidLine('area-' + i, [east(l, area.rail - 0.07), east(r, area.rail - 0.07)], 0.16, area.high)
     ),
     ...solidLine('side', [side(sideRail.l, sideRail.out), side(sideRail.r, sideRail.out)], 0.14, sideRail.high),
+    ...stoops.map(({ at, half, top }, i) =>
+      solidBox('steps-' + i, east, at, (area.rail + 0.02) / 2, 2 * half, area.rail + 0.02, top)
+    ),
     solidLine('area-end', [east(area.end, 0), east(area.end, area.rail - 0.07)], 0.14, area.high)[0],
     solidLine('area-start', [east(0.12, 0), east(0.12, area.rail - 0.07)], 0.14, area.high)[0],
     ...wings.map(({ row, l, r, from, to, eaves }, i) =>
@@ -185,3 +188,26 @@ function solids(): Solid[] {
   ]
 }
 export const clarendonSolids: Solid[] = solids().map((s) => ({ ...s, id: 'clarendon-' + s.id }))
+
+/** Both ends of the wall across the corner, on the map. */
+export function corner(p: Vec2[], size: number): [Vec2, Vec2] {
+  const step = (a: Vec2, b: Vec2): Vec2 => {
+    const d = Math.hypot(b[0] - a[0], b[1] - a[1])
+    return [a[0] + ((b[0] - a[0]) * size) / d, a[1] + ((b[1] - a[1]) * size) / d]
+  }
+  return [step(p[2], p[1]), step(p[2], p[3])]
+}
+
+/** The way through beside the vet, from its own left end in the row of Earl Street. */
+export const carriage = { l: 3.55, r: 8.15, deep: 1.6 }
+/** Outlines for walkers: the cut corner of the vet and the way through beside it. */
+export const clarendonRings: [string, Vec2[]][] = (() => {
+  const own = points(vet.id),
+    row = points(rows.earl.id),
+    earl = frame('earl'),
+    { l, r, deep } = carriage
+  return [
+    [vet.id, [...own.slice(0, 2), ...corner(own, vet.cut), ...own.slice(3)]],
+    [rows.earl.id, [...row.slice(0, 4), earl(l, 0), earl(l, -deep), earl(r, -deep), earl(r, 0), ...row.slice(4)]],
+  ]
+})()

@@ -321,16 +321,19 @@ export function clarendonEast(k: Kit, site: Feature) {
         up(y),
         finish ?? (i === 6 && !j ? 'slate:#6f7176' : slates),
       ])
-      const tint = own.sides ?? (own.house.wall === gault ? gault : mixed)
+      const tint = own.sides ?? gault
       const edge = i === 6 || i === 10
       const party = edge ? up(5.4) : up(4.6)
       if (i === 18)
         hipEnd(k, plan, 'r', [up(6.05), up(7.85), up(5.7)], 3.3, 3.5, gault, party)
       else {
-        roof(k, plan, section, tint, {
+        // The two taller houses stand a little inside their party lines, clear of the lower walls.
+        const own = i === 6 || i === 10 ? { ...plan, l: l + 0.012, L: l + 0.012, r: r - 0.012, R: r - 0.012 } : plan
+        roof(k, own, section, tint, {
           near: i && i !== 6 ? 0.16 : 0,
           from: party,
-          ends: [i ? party : base, party],
+          // No. 12 is shallower than No. 13, whose side shows down to the yard.
+          ends: [i ? party : base, i === 6 ? up(2.4) : party],
         })
         const peak = section[i === 11 ? 1 : section.length - 2]
         ridgeTiles(k, l, r, peak[0], peak[1])

@@ -444,7 +444,7 @@ export function clarendonSouth(k: Kit, site: Feature) {
   onFront(k, site, 2, (w, base, grade) => {
     const at = [...lines, w]
     lift = grade(18, 0.6)
-    const rearAt = (u: number) => (u < 5.28 ? 7.28 : u < 20.4 ? 7.6 : 6.83)
+    const rearAt = (u: number) => (u < 5.28 ? 7.28 : u < 14.4 ? 7.6 : u < 20.4 ? 8.3 : 6.83)
     list.forEach((own, i) => {
       const [l, r] = [at[i], at[i + 1]],
         plan: Plan = { l, r, L: i ? l : 0.06, R: r, dl: rearAt(l + 0.01), dr: rearAt(r - 0.01) },
@@ -562,7 +562,7 @@ function yardWall(k: Kit, site: Feature, grade: (x: number, z: number) => number
       if (kind === 'wall') {
         k.box(x, g + high / 2 - 0.1, 0, d, high + 0.2, deep, 'paintedStock:#e6e7e4')
         k.box(x, g + high + 0.02, 0, d + 0.03, 0.09, deep + 0.09, 'brick:#d5a593')
-        k.box(x, g + 0.12, 0, d, 0.5, deep + 0.03, '#2a2b2d')
+        k.box(x, g + 0.12, 0, d + 0.012, 0.5, deep + 0.03, '#2a2b2d')
       } else if (kind === 'door') {
         k.box(x, g + 0.95, 0, d, 1.9, 0.06, '#1f2022')
         for (let i = 1; i < 8; i++) k.box(l + (i * d) / 8, g + 0.95, 0.034, 0.014, 1.84, 0.01, '#0f1011')

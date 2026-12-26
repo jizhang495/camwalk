@@ -1,7 +1,7 @@
 import type { Feature, Vec2 } from '../../geo'
 import { opening, panel } from '../blocks/botolphMasonry'
 import type { Kit } from '../kit'
-import { earlDepths, earlLines } from './clarendonPlan'
+import { carriage as way, earlDepths, earlLines } from './clarendonPlan'
 import { coat, rear, stacks, wide, yellow } from './clarendonParts'
 import {
   buff,
@@ -115,9 +115,8 @@ const list: Own[] = [
 
 /** The way through beside the vet: a white door inside it and a brown pier. */
 function carriage(k: Kit, l: number, base: number, lift: number, g: number) {
-  const r = l + 4.6,
+  const { r, deep } = way,
     top = lift + 2.65,
-    deep = 1.6,
     y = (g + top) / 2,
     h = top - g
   k.box((l + r) / 2, g - 0.02, -deep / 2, r - l, 0.06, deep, 'setts:#8f8a80')
@@ -191,7 +190,7 @@ export function clarendonEarl(k: Kit, site: Feature) {
         foot = (x: number) => grade(x, 0.3) + 0.17
       if (i === 0) {
         // Whole wall above the opening, then the piece beside it.
-        const parted = l + 3.55,
+        const parted = way.l,
           g = grade(parted + 2, 0.3)
         front(k, l, 0, { ...house, w: parted - l, upper: [house.upper[0]] }, put, base, foot)
         brick(

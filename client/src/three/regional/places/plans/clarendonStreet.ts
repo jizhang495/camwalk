@@ -16,7 +16,7 @@ const wall = (s: number, out: number, kind: number, turn = 0): Thing => {
   const right = offsetAt(lines.back.west, s)
   return { at: clarendon.at(s, right - 0.12 - out), yaw: facing(clarendon, kerbs.west, s) + turn, kind }
 }
-export const bikes = [wall(77.6, 0.3, 2, 0.05), wall(79.6, 0.3, 5, Math.PI)]
+export const bikes = [wall(77.6, 0.3, 2, 0.05), wall(82.6, 0.3, 5, Math.PI)]
 export const bins = [wall(104.8, 0.42, 0), wall(43.6, 0.42, 1)]
 export const plates = [72.4, 97].map((s) => ({
   at: behind(clarendon, kerbs.west, s, 0.3),

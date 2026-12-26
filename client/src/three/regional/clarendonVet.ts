@@ -1,7 +1,7 @@
 import type { Feature, Vec2 } from '../../geo'
 import { opening, panel, type Opening, type Point } from '../blocks/botolphMasonry'
 import type { Kit } from '../kit'
-import { vet } from './clarendonPlan'
+import { corner, vet } from './clarendonPlan'
 import { coat } from './clarendonParts'
 import { chimney, gault, plainLight, red, slates } from './earlStreetParts'
 import { streetPlate } from './emmanuelRoadParts'
@@ -145,7 +145,7 @@ export function clarendonVet(k: Kit, site: Feature) {
     )
     k.box(w / 2, y + 3, z + 0.02, w + 0.05, 0.56, 0.06, coat)
     k.box(w / 2, y + 3.31, z + 0.035, w + 0.09, 0.07, 0.11, trim)
-    k.box(w / 2, y + band + 0.02, z / 2, w, 0.04, z + 0.04, trim)
+    k.box(w / 2, y + band + 0.01, z / 2, w, 0.04, z + 0.05, trim)
     // Brass plate, air brick and yellow parking plate.
     k.box(4.18, y + 1.55, 0.015, 0.34, 0.5, 0.03, 'metal:#5a4632')
     for (const v of [0.1, 0, -0.1]) k.box(4.18, y + 1.55 + v, 0.032, 0.22, 0.025, 0.006, 'metal:#c9b27a')
@@ -195,7 +195,7 @@ export function clarendonVet(k: Kit, site: Feature) {
     )
     k.box(w / 2, y + 3, z + 0.02, w + 0.05, 0.56, 0.06, coat)
     k.box(w / 2, y + 3.31, z + 0.035, w + 0.09, 0.07, 0.11, trim)
-    k.box(w / 2, y + band + 0.02, z / 2, w, 0.04, z + 0.04, trim)
+    k.box(w / 2, y + band + 0.01, z / 2, w, 0.04, z + 0.05, trim)
     k.at(0, 0, z, 0, () => {
       streetPlate(k, 3.6, y + 5.15, 1.05, 'EARL STREET', 0.02)
       ;[2.05, 5.15, 7.85].forEach((x, i) => flowers(k, x, y + 3.66, 0.95, i + 4))
@@ -299,14 +299,6 @@ export function clarendonVet(k: Kit, site: Feature) {
   return true
 }
 
-/** Both ends of the wall across the corner, on the map. */
-export function corner(p: Vec2[], size: number): [Vec2, Vec2] {
-  const step = (a: Vec2, b: Vec2): Vec2 => {
-    const d = Math.hypot(b[0] - a[0], b[1] - a[1])
-    return [a[0] + ((b[0] - a[0]) * size) / d, a[1] + ((b[1] - a[1]) * size) / d]
-  }
-  return [step(p[2], p[1]), step(p[2], p[3])]
-}
 /** Map positions in the frame of the Clarendon Street front. */
 function local(p: Vec2[], w: number) {
   const [a, b] = [p[1], p[2]],

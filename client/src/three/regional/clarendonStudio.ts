@@ -28,6 +28,17 @@ export function clarendonStudio(k: Kit, site: Feature) {
     gable(k, [w, 0], [w, -near], base, [[0, low], [near / 2, top], [near, low]], wall)
     brick(k, [w, -near], [step, -near], base, low, wall, [light((w - step) / 2, 1.8)], (o) => plainLight(k, o))
     brick(k, [step, -near], [step, -far], base, low, wall)
+    gable(
+      k,
+      [step, -near / 2],
+      [step, -far],
+      low - 0.5,
+      [
+        [0, top - 0.04],
+        [far - near / 2, low - 0.28],
+      ],
+      wall
+    )
     brick(k, [step, -far], [0, -far], base, low - 0.2, wall, [light(step / 2, 1.5)], (o) => plainLight(k, o))
     gable(k, [0, -far], [0, 0], base, [[0, low - 0.25], [far - near / 2, top], [far, low]], wall)
     const o = 0.25,

@@ -40,6 +40,7 @@ import { passageCeilings, passageRings } from './lowerParkPlan'
 import { hostel, hostelWidth, house, houseWidth, railedRing } from './parkerCollegePlan'
 import { sevenARing } from './parkerPlan'
 import { norfolkRings } from './norfolkCornersPlan'
+import { clarendonRings } from './clarendonPlan'
 import { davyRings } from './davyPlan'
 import { storeyRings } from './storeyPlan'
 import { corrieRings } from './corriePlan'
@@ -143,6 +144,8 @@ for (const [id, ring] of boatRings) openRings.set(id, ring)
 // The shops of 15 and 16 Bridge Street stand back under two jetties, with a way in to Jordan’s Yard.
 const timber = points(timberId)
 if (timber.length === 6) openRings.set(timberId, timberRing(timber))
+// 28 Clarendon Street has a cut corner below its first floor, and a way through beside it.
+for (const [id, ring] of clarendonRings) openRings.set(id, ring)
 // The boathouse of Peterhouse and The Hamiltons are narrower than their outlines.
 openRings.set('w14021911', peterRing)
 openRings.set('w166369116', hamiltonsRing)
