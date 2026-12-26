@@ -101,6 +101,8 @@ type Lot = {
   back?: [number, number] | false
   /** Where the fence on the left ends, if not there. */
   left?: number
+  /** The survey shows a hedge on the left beyond the first few metres. */
+  hedge?: boolean
 }
 type Home = [id: string, door: 'L' | 'R', lot: Lot, more?: HomeChange]
 const looks = [
@@ -145,8 +147,17 @@ function row(wide: number, deep: number, back: number, homes: Home[]): HomeRow['
     )
     ends[i] = reach((at) => at[1] > wide - 0.4)
     if (!i) {
-      if (lot.back !== false) fences.push(['fence', [-1.2, 1], [-1.2, stop], 1.7])
-    } else if (stop > start + 0.6) fences.push(['fence', [0, start + 0.1], [0, stop], 1.7])
+      // Boards beside the house, then a hedge down the garden.
+      if (lot.back !== false)
+        fences.push(
+          ['fence', [-1.2, 1], [-1.2, deep + 5], 1.7],
+          ['hedge', [-1.2, deep + 5.1], [-1.2, stop], 1.6]
+        )
+    } else if (stop > start + 0.6) {
+      const turn = lot.hedge ? Math.max(start + 2, deep + 6) : stop
+      fences.push(['fence', [0, start + 0.1], [0, turn], 1.7])
+      if (lot.hedge) fences.push(['hedge', [0, turn + 0.1], [0, stop], 1.8])
+    }
     const level = (u: number) => b0 + ((b1 - b0) * u) / wide
     const shut = lot.back !== false
     const from = i || !shut ? 0 : -1.2
@@ -186,8 +197,7 @@ function row(wide: number, deep: number, back: number, homes: Home[]): HomeRow['
 /** Length of the rooms at the right side of the homes of a row, for the fence of the next one. */
 const ends: number[] = []
 
-const natural = '#a08c68',
-  orange = '#a56a3c'
+const natural = '#a08c68'
 
 export default {
   // As on the long piece, so that the two meet in one line.
@@ -253,7 +263,7 @@ export default {
         [
           'w430755433',
           'L',
-          { gabled: 4.2, near: [2.6, 2.75], shed: [0.05, 2.9, 27.6, 37.2, 2.2, 3.2, 0] },
+          { gabled: 4.2, near: [2.6, 2.75], shed: [0.05, 2.9, 27.6, 37.2, 2.2, 3.2, 0], hedge: true },
           { garden: 'hedge', paint: '#eceae4' },
         ],
         ['w430755437', 'R', {}, { garden: 'open', divider: 'fence', paint: '#4a3527', loft: ['light'] }],
@@ -281,7 +291,7 @@ export default {
         [
           'w430755445',
           'R',
-          { shed: [0.05, 3.9, 31, 35.8, 2.2, 2.6, 3] },
+          { shed: [0.05, 3.9, 31, 35.8, 2.2, 2.6, 3], hedge: true },
           {
             ...end('right'),
             ...gable(),
@@ -292,7 +302,13 @@ export default {
             add: [
               {
                 at: [0, 1.5, 6.85, 9.9],
-                wing: { eaves: 2.6, ridge: 3.5, roof: 'shed', cover: 'zinc:#9c5d50' },
+                wing: {
+                  eaves: 2.6,
+                  ridge: 3.5,
+                  roof: 'shed',
+                  cover: 'zinc:#9c5d50',
+                  walls: { left: {}, right: {} },
+                },
               },
               {
                 at: [1.5, 3.98, 6.85, 12.4],
@@ -301,14 +317,14 @@ export default {
                   ridge: 3.5,
                   roof: 'gable',
                   cover: 'zinc:#9c5d50',
-                  walls: { rear: { lower: [[0.3, 1, 2]], door: 0.72 }, right: { lower: [[0.5, 0.9, 1]] } },
+                  walls: { rear: { lower: [[0.3, 1, 2]], door: 0.72 }, right: {} },
                 },
               },
               {
                 at: [0.35, 2.25, -4.6, -2.9],
                 wing: {
-                  eaves: 1.75,
-                  ridge: 2.05,
+                  eaves: 2.05,
+                  ridge: 2.3,
                   roof: 'gable',
                   wall: 'plank:#6d4c38',
                   cover: 'felt:#55585a',
@@ -341,7 +357,7 @@ export default {
             stepColour: '#7a4038',
             hood: 'plain:#463f38',
             add: [{ at: [2.09, 4.35, 10.2, 13.8], wing: { eaves: 2.65, ridge: 2.65, wall: white } }],
-            fences: [['fence', [-1.2, -4.7], [-1.2, 0.95], 1.7, '#a4562e']],
+            fences: [['fence', [-1.2, -4.7], [-1.2, 0.95], 1.7, '#94593a']],
           },
         ],
         // White all over in front, with a felted roof over the two doors carried by short walls.
@@ -355,15 +371,13 @@ export default {
             bay: { apron: 'render:#e9eaea', base: 'render:#e9eaea' },
             gutter: '#2f3236',
             hood: 'felt:#3a3c3e',
+            porchSize: [2.7, 0.75],
             porchFoot: 'far',
             porchBase: 'render:#e9eaea',
             porchPaint: '#e9eaea',
             garden: 'open',
             divider: 'hedge',
-            fences: [
-              ['fence', [0.08, -4.9], [3.1, -4.9], 0.95, '#565d66'],
-              ['picket', [4.33, -4.8], [4.33, -1.1], 0.95, orange],
-            ],
+            fences: [['fence', [0.08, -4.9], [3.1, -4.9], 0.95, '#565d66']],
             paint: '#64766b',
             doorStyle: 'panel',
           },
@@ -374,13 +388,14 @@ export default {
           { gabled: 3.1, shed: [0.1, 4.3, 30.4, 35, 2.2, 2.5, 2] },
           {
             hood: 'felt:#3a3c3e',
+            porchSize: [2.7, 0.75],
             porchFoot: 'far',
             porchBase: 'brick:#7b5a45',
             garden: 'open',
             divider: 'picket',
             fences: [
-              ['picket', [1.25, -4.9], [4.3, -4.9], 0.95, orange],
-              ['picket', [4.33, -4.8], [4.33, -1.1], 0.95, orange],
+              ['picket', [1.25, -4.9], [4.3, -4.9], 0.95],
+              ['picket', [4.33, -4.8], [4.33, -1.1], 0.95],
             ],
             paint: '#f0efea',
             doorStyle: 'fan',
@@ -394,7 +409,7 @@ export default {
           {
             garden: 'open',
             divider: 'picket',
-            fences: [['picket', [0.08, -4.9], [3.1, -4.9], 0.95, '#8a6c4e']],
+            fences: [['picket', [0.08, -4.9], [3.1, -4.9], 0.95]],
             paint: '#8a9ba6',
           },
         ],
@@ -402,7 +417,7 @@ export default {
         [
           'w430755468',
           'L',
-          {},
+          { hedge: true },
           {
             garden: 'open',
             divider: 'hedge',
@@ -511,7 +526,7 @@ export default {
           'L',
           { gabled: 3, shed: [0.1, 3.6, 30, 36.2, 2.3, 3.5, 4] },
           {
-            ...gable('#e4dcc8', 'render:#e6dcc4'),
+            ...gable('#f1ecdf', 'render:#dbcfb2'),
             coat: 'painted:#e9e6dc',
             garden: 'privet',
             leaves: '#9a9a3e',
@@ -526,7 +541,7 @@ export default {
           { gabled: 3, shed: [0.7, 4.1, 29.6, 35.6, 2.4, 3.8, 0] },
           {
             ...end('right'),
-            ...gable('#e4dcc8', 'render:#e6dcc4'),
+            ...gable('#f1ecdf', 'render:#dbcfb2'),
             wall: cleaned,
             sides: cleaned,
             trim: '#f0eee6',
@@ -577,11 +592,11 @@ export default {
                   ridge: 6.4,
                   roof: 'hip',
                   wall: 'gault:#c3a873',
-                  walls: { rear: { upper: [[0.5, 1.3, 2]] }, left: {} },
+                  walls: { rear: { upper: [[0.5, 1.3, 2]] }, left: {}, right: {} },
                 },
               },
-              { at: [0.05, 2.6, 10, 13.1], wing: 2.8 },
-              { at: [2.6, 4.45, 7.38, 13.1], wing: 3 },
+              { at: [0.05, 2.6, 10, 13.1], wing: { eaves: 2.8, ridge: 2.8, walls: { left: {}, right: {} } } },
+              { at: [2.6, 4.45, 7.38, 13.1], wing: { eaves: 3, ridge: 3, walls: { left: {}, right: {} } } },
             ],
           },
         ],
@@ -589,13 +604,13 @@ export default {
         [
           'w430755217',
           'L',
-          { gabled: 5.6, shed: [1.3, 3.3, 33.6, 37.4, 1.9, 2.3, 3] },
+          { gabled: 5.6, shed: [1.3, 3.3, 33.6, 37.4, 1.9, 2.3, 3], hedge: true },
           { garden: 'hedge', paint: '#4a3527', wall: dull },
         ],
         [
           'w430755222',
           'R',
-          { across: [5, 2.8], shed: [0.3, 2.4, 32.6, 37.2, 1.9, 2.3, 1] },
+          { across: [5, 2.8], shed: [0.3, 2.4, 32.6, 37.2, 1.9, 2.3, 1], hedge: true },
           { garden: 'wall', paint: '#2f4a3f' },
         ],
         [
@@ -700,7 +715,7 @@ export default {
             divider: 'fence',
             fences: [
               ['fence', [1.25, -4.9], [2.1, -4.9], 1, natural],
-              ['picket', [2.15, -4.9], [4.3, -4.9], 0.95, natural],
+              ['picket', [2.15, -4.9], [4.3, -4.9], 0.95],
             ],
             paint: '#1f7a4c',
             doorStyle: 'half',
@@ -711,7 +726,7 @@ export default {
         [
           'w430755252',
           'R',
-          { gabled: 5.6, shed: [1.9, 4.3, 23.6, 27.6, 1.9, 2.3, 3], back: false },
+          { gabled: 5.6, shed: [1.9, 4.3, 23.6, 27.6, 1.9, 2.3, 3], back: false, left: 31.1 },
           {
             ...end('right'),
             ...gable(),
@@ -724,10 +739,10 @@ export default {
             garden: 'open',
             divider: 'hedge',
             fences: [
-              ['picket', [0.08, -4.9], [3.1, -4.9], 0.95, natural],
-              ['hedge', [6.1, -4.4], [6.1, 0.6], 2.8],
-              ['fence', [6.6, 0.8], [6.6, 22.4], 1.9],
-              ['fence', [6.6, 22.4], [4.4, 27.7], 1.8],
+              ['picket', [0.08, -4.9], [3.1, -4.9], 0.95],
+              ['hedge', [6.1, -4.4], [6.1, 0.7], 2.8],
+              ['hedge', [6.25, 0.8], [6.25, 22.4], 2.1],
+              ['fence', [6.25, 22.5], [4.4, 27.7], 1.8],
               ['fence', [0, 31.2], [4.3, 28], 1.8],
             ],
             paint: '#23272b',
