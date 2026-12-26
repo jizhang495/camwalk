@@ -38,6 +38,7 @@ import {
   stoneBay,
   type Shop,
 } from '../regional/mitchamsParts'
+import { parade as plan } from '../regional/mitchamsPlan'
 import { arch, downpipe, leaves } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
 
@@ -60,7 +61,7 @@ const face = 0.5,
   eaves = 5.6,
   ridge = 8.1,
   mid = 4.55,
-  deep = 8.7
+  { deep } = plan
 const pitch = (ridge - eaves) / (mid - face)
 const buff = ['#cbb48a', '#c3a87a', '#d2bd94']
 const showroom = 3.7,
@@ -227,8 +228,9 @@ function arches(k: Kit) {
   })
   k.at(l, 0, 0, 0, () => {
     // Porch behind the middle arch.
-    k.box(2.65, 1.4, -1.3, 1.7, 2.9, 0.06, '#6b5646')
-    for (const x of [1.95, 3.35]) k.box(x, 1.4, -0.7, 0.06, 2.9, 1.2, '#6b5646')
+    const [near, far] = plan.porch.u.map((u) => u - l)
+    k.box(2.65, 1.4, -plan.porch.deep - 0.05, 1.7, 2.9, 0.06, '#6b5646')
+    for (const x of [near - 0.05, far + 0.05]) k.box(x, 1.4, -0.7, 0.06, 2.9, 1.2, '#6b5646')
     k.box(2.65, 2.83, -0.7, 1.5, 0.05, 1.3, '#cfc9ba')
     k.box(2.65, 0, -0.65, 1.4, 0.06, 1.4, '#8d867b')
     leaves(k, 2.65, 0.04, 0.95, 2.05, -1.22, 1, '#3a4148', [[0.15, 1.9, true]])
@@ -250,7 +252,7 @@ function arches(k: Kit) {
 }
 
 function parade(k: Kit) {
-  const end = 41.3
+  const { end } = plan
   // Slates over the parade. Number 52 lies a little lower than the rest.
   pitched(k, [[0, face - 0.22], [end, face - 0.22], [end, deep + 0.2], [0, deep + 0.2]], [climb([0, face], [1, face], eaves, pitch), climb([1, deep], [0, deep], eaves, (ridge - eaves) / (deep - mid))], slate)
   eavesOn(k, [0, face], [5.2, face], eaves - 0.14, 0.2, '#d9d6cc')
@@ -294,9 +296,11 @@ function rear(k: Kit) {
   on(k, [41.3, deep], [0, deep], (w) => panel(k, 0, w, -0.3, 2.45, 0, look.brick))
   const flatRoof = (ring: Vec2[], y: number, tint: Coat = felt) => slope(k, ring.map(([u, v]): Point => [u, y, -v]), tint)
   /** One wing: walls on three sides and a single slope between two heights, low side first. */
-  const wing = (u: Vec2, v: Vec2, h: Vec2, lit = true) => {
-    const [a, b] = u,
-      [near, far] = v,
+  const wing = (i: number, h: Vec2, lit = true, near = deep - 0.1) => {
+    const {
+        u: [a, b],
+        far,
+      } = plan.wings[i],
       l = far - near
     const upper = Math.min(...h) > 4.6
     const side = (x: number): Light[] => (upper ? [{ x, w: 0.85, low: 3.6, top: 4.6, panes: [1, 1], head: 'none' }] : [])
@@ -306,20 +310,20 @@ function rear(k: Kit) {
     if (h[0] === h[1]) flatRoof([[a, near], [b, near], [b, far], [a, far]], h[0] - 0.02)
     else slope(k, [[a - 0.1, h[0], -near], [b + 0.1, h[1], -near], [b + 0.1, h[1], -far - 0.12], [a - 0.1, h[0], -far - 0.12]], slate)
   }
-  wing([3.03, 5.45], [deep - 0.1, 11.55], [4.7, 5.3])
-  wing([7.15, 10.6], [deep - 0.1, 16.27], [4.8, 5.5])
-  wing([10.6, 12.92], [deep - 0.1, 16.25], [3.4, 3.4])
-  wing([12.92, 16.71], [deep - 0.1, 11.7], [5.4, 5.4], false)
-  wing([18.58, 21.3], [deep - 0.1, 13], [5.4, 4.7])
-  wing([21.3, 23], [deep - 0.1, 14.55], [2.9, 2.9], false)
-  wing([23, 25.7], [deep - 0.1, 14.56], [5.4, 4.7])
-  wing([25.7, 27.2], [deep - 0.1, 14.6], [2.9, 2.9], false)
-  wing([27.2, 30], [deep - 0.1, 13.2], [5.4, 4.7])
-  wing([28.38, 31.6], [13.2, 17.05], [2.9, 2.9])
-  wing([30, 32.4], [deep - 0.1, 13.2], [2.9, 2.9], false)
-  wing([32.4, 35], [deep - 0.1, 16.8], [5.1, 5.6])
-  wing([35, 41.3], [deep - 0.1, 16.7], [3.95, 3.95])
-  wing([37.45, 41.3], [16.7, 21.9], [3.95, 3.95])
+  wing(0, [4.7, 5.3])
+  wing(1, [4.8, 5.5])
+  wing(2, [3.4, 3.4])
+  wing(3, [5.4, 5.4], false)
+  wing(4, [5.4, 4.7])
+  wing(5, [2.9, 2.9], false)
+  wing(6, [5.4, 4.7])
+  wing(7, [2.9, 2.9], false)
+  wing(8, [5.4, 4.7])
+  wing(9, [2.9, 2.9], true, 13.2)
+  wing(10, [2.9, 2.9], false)
+  wing(11, [5.1, 5.6])
+  wing(12, [3.95, 3.95])
+  wing(13, [3.95, 3.95], true, 16.7)
   k.box(38.2, 4.1, -13, 1.2, 0.4, 0.9, '#a3a6a5')
   // House 34 and the showroom keep a two-storey back building and low stores.
   const stores: Vec2[] = [
@@ -330,18 +334,20 @@ function rear(k: Kit) {
     [41.3, 21.9],
   ]
   flatRoof(stores, 3.3)
-  wall(k, [58.62, 17.7], [58.66, 21.22], 3.3, look, { base: -0.3 })
-  wall(k, [58.66, 21.22], [47.27, 22.15], 3.3, look, { base: -0.3, lights: [2.4, 5.4, 8.6].map((x): Light => ({ x, w: 1.2, low: 1, top: 2.1, panes: [2, 1], head: 'none' })) })
+  // Between the last wing and the building behind number 34.
+  wall(k, plan.back[0], [plan.end, plan.back[0][1]], 3.3, look, { base: -0.3 })
+  wall(k, [58.62, 17.7], plan.stores[1], 3.3, look, { base: -0.3 })
+  wall(k, plan.stores[1], plan.stores[0], 3.3, look, { base: -0.3, lights: [2.4, 5.4, 8.6].map((x): Light => ({ x, w: 1.2, low: 1, top: 2.1, panes: [2, 1], head: 'none' })) })
   const back = (v: number): Vec2 => [42.65 - ((v - 21.89) * 0.38) / 4.87, v]
   const gable: Vec2[] = [
     [0, 4.9],
     [2.28, 6.1],
     [4.56, 4.9],
   ]
-  wall(k, [47.27, 17.5], [46.82, 27.15], 4.9, look, { base: 0, lights: [2.5, 6.6].map((x): Light => ({ x, w: 1, low: 3.7, top: 4.6, panes: [1, 1], head: 'none' })) })
-  wall(k, [46.82, 27.15], [42.27, 26.76], gable, look, { base: -0.3, lights: [{ x: 2.3, w: 1.1, low: 3.6, top: 4.7, panes: [1, 1], head: 'brick' }, hole(1.5, 1, 0.03, 2.1)], more: () => leaves(k, 1.5, 0.04, 0.95, 2.05, -0.05, 1, '#5b6a66', [[0.15, 1.9, false]]) })
-  wall(k, [42.27, 26.76], back(17.5), 4.9, look, { base: -0.3 })
-  wall(k, back(17.5), [47.27, 17.5], gable, look, { base: 3.2 })
+  wall(k, plan.back[3], plan.back[2], 4.9, look, { base: 0, lights: [2.5, 6.6].map((x): Light => ({ x, w: 1, low: 3.7, top: 4.6, panes: [1, 1], head: 'none' })) })
+  wall(k, plan.back[2], plan.back[1], gable, look, { base: -0.3, lights: [{ x: 2.3, w: 1.1, low: 3.6, top: 4.7, panes: [1, 1], head: 'brick' }, hole(1.5, 1, 0.03, 2.1)], more: () => leaves(k, 1.5, 0.04, 0.95, 2.05, -0.05, 1, '#5b6a66', [[0.15, 1.9, false]]) })
+  wall(k, plan.back[1], back(17.5), 4.9, look, { base: -0.3 })
+  wall(k, back(17.5), plan.back[3], gable, look, { base: 3.2 })
   for (const s of [0, 1])
     slope(k, s ? [[44.7, 6.1, -17.4], [44.55, 6.1, -27.1], [42.05, 4.8, -26.9], [42.5, 4.8, -17.4]] : [[44.7, 6.1, -17.4], [44.55, 6.1, -27.1], [47.02, 4.8, -27.3], [47.5, 4.8, -17.4]], slate)
 }
@@ -459,9 +465,7 @@ function banded(k: Kit) {
 
 /** The flat-roofed showroom under number 34, round the corner and along Victoria Avenue. */
 function corner(k: Kit) {
-  const a: Vec2 = [57.84, 0],
-    b: Vec2 = [59.1, 0.95],
-    c: Vec2 = [64.61, 16.61]
+  const [a, b, c] = plan.corner
   const shop: Omit<Shop, 'at'> = { head: 2.95, board: 0.66, paint: frame, fascia: board, cornice: '#8c8f8c', stall: 0.24, riser: '#2c2e30', pier: 0.28, transom: 2.42, room: '#8f938f' }
   // Pale blue film in the top lights.
   const film = (l: number, r: number) => k.box((l + r) / 2, 2.68, -0.075, r - l, 0.46, 0.006, '#8fb0c9')
@@ -526,7 +530,7 @@ const model: BuildingDetail = {
   roof: 'slate:#66686c',
   eaves,
   mass(k) {
-    onFront(k, [623.5, -1162.4], -2.8215, () => {
+    onFront(k, ...plan.front, () => {
       shops(k)
       arches(k)
       parade(k)

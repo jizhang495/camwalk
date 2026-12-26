@@ -2,8 +2,9 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { archedSash, coat, dim, flat, on, panel, rooflight, slope, spread, wall, white, type Light, type Look, type Point } from '../regional/defrevilleParts'
 import { overstream } from '../regional/mitchamsEdges'
-import { apron, chimney, climb, eavesOn, lead, onFront, pitched, spikes, stoneBay } from '../regional/mitchamsParts'
+import { apron, chimney, climb, eavesOn, lead, onFront, pitched, roofAt, spikes, stoneBay } from '../regional/mitchamsParts'
 import { arch, downpipe, leaves } from '../regional/tenisonMasonry'
+import { overstreamBay, overstreamDeep, overstreamFront } from '../regional/mitchamsPlan'
 import type { BuildingDetail } from './types'
 
 // Overstream House, 23 Victoria Avenue, beside Victoria Bridge. A tall gault brick
@@ -18,7 +19,7 @@ const brick = coat('gault:#a88f6e'),
 const look: Look = { brick, red: coat('gault:#97805f'), stone: '#dedacd', frame: white },
   west: Look = { ...look, brick: shade }
 const long = 11,
-  deep = 5.1,
+  deep = overstreamDeep,
   half = deep / 2
 const eaves = 6.2,
   ridge = 10.5,
@@ -73,10 +74,7 @@ function avenueGable(k: Kit) {
       arch(k, hole, 0.215, '#85705a')
       k.box(hole.x, 6.7, 0.04, 1, 0.1, 0.2, white)
       const line = stoneBay(k, {
-        x: 2.35,
-        half: 1.5,
-        front: 0.92,
-        out: 0.75,
+        ...overstreamBay,
         base: -0.5,
         storeys: [
           { sill: 0.78, head: 2.5, panes: [1, 1] },
@@ -279,9 +277,16 @@ function low(k: Kit) {
     lights: [window(1.7), door, window(7.3)],
     more: () => leaves(k, 4.6, 0.04, 0.93, 2, -0.05, 1, '#3f5147', [[0.15, 0.95, false], [1.05, 1.85, true]]),
   })
-  wall(k, [20.8, 5.35], [long, deep], eave, plain, { base: -0.4, lights: [window(2), window(6)] })
   const mid = 2.55
-  pitched(k, [[long, -0.25], [21, -0.25], [21, 5.5], [long, 5.5]], [climb([0, 0], [1, 0], eave, (peak - eave) / mid), climb([1, deep], [0, deep], eave, (peak - eave) / mid)], slate)
+  const over = [climb([0, 0], [1, 0], eave, (peak - eave) / mid), climb([1, deep], [0, deep], eave, (peak - eave) / mid)]
+  // These walls are not parallel to the ridge, so each stops just under the slates.
+  const under = (roofs: typeof over, a: Vec2, b: Vec2, lights: Light[] = []) =>
+    wall(k, a, b, [[0, roofAt(roofs, a) - 0.02], [Math.hypot(b[0] - a[0], b[1] - a[1]), roofAt(roofs, b) - 0.02]], plain, { base: -0.4, lights })
+  // No arches here: the slates come down to the heads of these two windows.
+  under(over, [20.8, 5.35], [long, deep], [2, 6].map((x) => ({ ...window(x), head: 'none' })))
+  // The end beside the last part, which is not so deep.
+  under(over, [20.7, 4.6], [20.8, 5.35])
+  pitched(k, [[long, -0.25], [21, -0.25], [21, 5.5], [long, 5.5]], over, slate)
   // Last part stands a little forward, with its own gables.
   const e: Vec2[] = [
     [20.7, -0.91],
@@ -295,8 +300,8 @@ function low(k: Kit) {
   const slant = (peak + 0.15 - eave) / (d / 2)
   const planes = [climb(e[0], e[1], eave, slant), climb([28.2, 4.1], [20.8, 4.6], eave, slant)]
   wall(k, [20.7, 4.6], e[0], [[0, eave], [d / 2, peak + 0.15], [d, eave]], plain, { base: -0.4 })
-  wall(k, e[1], e[2], [[0, eave], [2.55, peak], [3.82, eave + 0.75]], plain, { base: -0.4 })
-  wall(k, e[2], e[3], [[0, eave + 0.75], [7.44, eave]], plain, { base: -0.4 })
+  wall(k, e[1], e[2], [[0, eave], [2.55, peak], [3.82, roofAt(planes, e[2]) - 0.02]], plain, { base: -0.4 })
+  under(planes, e[2], e[3])
   pitched(k, [[20.55, -1.15], [28.35, -0.9], [28.35, 3.3], [20.6, 4.85]], planes, slate)
   k.rod(long, peak + 0.02, -mid, 21, peak + 0.02, -mid, 0.06, '#2b2d33', 6)
   k.rod(20.6, peak + 0.16, -m, 28.3, peak + 0.13, -m, 0.06, '#2b2d33', 6)

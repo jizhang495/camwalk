@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
-import { guards, merge, plot, post, type Quad, type Yard } from '../../yardPlan'
+import { guards, merge, plot, post, thicketEnds, type Quad, type Yard } from '../../yardPlan'
 
 // Mitcham's Corner and Chesterton Road: the pavements before both parades, the
 // garden of the Old Spring, the gardens behind the tall terrace, and the
@@ -263,6 +263,7 @@ export default {
       1
     ),
     ...named('turn', [post(turnLeft)], 2.6),
+    ...thicketEnds(corner),
     ...named(
       'keg',
       kegs.map((at) => post(at, 0.44)),

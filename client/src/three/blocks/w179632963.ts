@@ -23,7 +23,7 @@ import {
 } from '../regional/defrevilleParts'
 import { arch, downpipe } from '../regional/tenisonMasonry'
 import { dormer, flecks, onFront } from '../regional/trafalgarParts'
-import { springfieldBays, springfieldWall, springfieldYard } from '../regional/trafalgarPlan'
+import { springfieldBays, springfieldPlan as plan, springfieldWall, springfieldYard } from '../regional/trafalgarPlan'
 import type { BuildingDetail } from './types'
 
 // Springfield Court, flats of about 1985 at the corner of Springfield Road.
@@ -37,11 +37,10 @@ const look: Look = { brick: coat('gault:#c8b088'), red: coat('gault:#ab9a78'), s
 const stone = '#c5b391'
 const slate = coat('slate:#63676c')
 /** The house on the street, the link and the flats over the parking. */
-const wide = 10.6,
-  deep = 8.3,
-  eaves = 5.9,
+const { wide, deep } = plan
+const eaves = 5.9,
   ridge = 7.65
-const flats = { east: 7.5, from: 9.6, to: 24.6, eaves: 7.3, ridge: 9.15, floor: 2.85 }
+const flats = { ...plan, eaves: 7.3, ridge: 9.15 }
 
 const mottle = (k: Kit, w: number, low: number, high: number, holes: Light[] = [], each = 2.4) => {
   const n = Math.round(w * (high - low) * each)
@@ -172,7 +171,7 @@ function house(k: Kit) {
   k.box(wide / 2, ridge + 0.02, -deep / 2, wide, 0.08, 0.22, '#5c5e61')
   // Lower link to the flats.
   wall(k, [0, flats.from], [0, deep], 5.6, look, { base: -0.3, more: (w) => pipe(k, w - 0.1, 5.5) })
-  wall(k, [5.4, deep], [5.4, flats.from], 5.6, look, { base: -0.3 })
+  wall(k, [plan.link, deep], [plan.link, flats.from], 5.6, look, { base: -0.3 })
   slope(
     k,
     [
@@ -189,7 +188,8 @@ function house(k: Kit) {
 
 /** Three-sided stone bay on the west side, from the ground to its own slate roof. */
 function tower(k: Kit, x: number) {
-  const line = splay(x, 1.18, 0.66, 0.85)
+  const { half, front, out } = plan.towers
+  const line = splay(x, half, front, out)
   sides(k, line, (l, i) => {
     const lights = { stone, pier: i === 1 ? 0.18 : 0.13, middle: 0.1, frame: white }
     panel(k, 0, l, -0.3, 3.62, 0, coat('render:' + stone))
@@ -205,7 +205,7 @@ function tower(k: Kit, x: number) {
   turret(k, spread(line, 0.12), 8.3, [x, 9.02, -0.15], 1.5, slate, { gutter: '#e9e7df' })
   // Its sides above the eaves of the flats.
   for (const s of [-1, 1])
-    k.at(x + s * 1.18, 0, 0, (s * Math.PI) / 2, () =>
+    k.at(x + s * half, 0, 0, (s * Math.PI) / 2, () =>
       panel(k, s > 0 ? 0 : -1.4, s > 0 ? 1.4 : 0, 7.1, 8.3, 0, coat('render:' + stone))
     )
 }
@@ -214,7 +214,7 @@ function block(k: Kit) {
   const { east, from, to, eaves: high, ridge: top, floor } = flats
   const long = to - from
   const x = (v: number) => to - v
-  const towers = [14.2, 18.3, 22.4],
+  const towers = plan.towers.at,
     between = [11.7, 16.25, 20.35]
   const lights = between.map((v) => sash(x(v), 0.92, 3.75, 5.25))
   wall(k, [0, to], [0, from], high, look, {
@@ -317,9 +317,9 @@ function block(k: Kit) {
   k.tri([0, floor, -from], [0, floor, -to], [east, floor, -to], '#c9c7bf')
   k.tri([0, floor, -from], [east, floor, -to], [east, floor, -from], '#c9c7bf')
   on(k, [0.02, from], [0.02, to], (w) => panel(k, 0, w, -0.3, floor, 0, look.brick))
-  on(k, [east, to - 0.25], [0, to - 0.25], () => panel(k, 0, east, -0.3, floor, 0.02, look.brick))
+  on(k, [east, to - plan.end], [0, to - plan.end], () => panel(k, 0, east, -0.3, floor, 0.02, look.brick))
   on(k, [east, from + 0.03], [0, from + 0.03], () => panel(k, 0, east, -0.3, floor, 0, look.brick))
-  for (const v of [from + 0.25, 14.4, 19.6, to - 0.25])
+  for (const v of plan.piers)
     k.box(east - 0.3, floor / 2 - 0.1, -v, 0.6, floor + 0.2, 0.5, look.brick.tint)
 }
 
@@ -369,7 +369,8 @@ function yard(k: Kit) {
     'asphalt:#a3a19d'
   )
   // Seven boarded doors under a lean-to roof.
-  const [l, r, from, to] = [9.55, 11.15, 18.6, 24.6]
+  const [l, r] = plan.store.u,
+    [from, to] = plan.store.v
   const n = 7,
     each = (to - from) / n
   on(k, [l, to], [l, from], (w) => {

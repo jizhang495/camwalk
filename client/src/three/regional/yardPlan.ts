@@ -121,6 +121,28 @@ export const bushes = ({ shrubs = [] }: Yard) =>
     0.95 * size > 0.9 ? [['shrub-' + i, plot([x, z], 0, 0.84 * size, 0.84 * size), 0.95 * size]] : []
   )
 
+/** The round ends of loose hedges, whose leaves reach beyond their line and a little to both sides. */
+export const thicketEnds = ({ edges = [] }: Yard) =>
+  edges.flatMap(({ kind, line, height, depth = depths.leaves }, i): [string, Quad, number][] =>
+    kind !== 'leaves'
+      ? []
+      : [
+          [line[0], line[1]],
+          [line[line.length - 1], line[line.length - 2]],
+        ].map(([end, next], j) => {
+          const l = Math.hypot(end[0] - next[0], end[1] - next[1]),
+            [u, v] = [(end[0] - next[0]) / l, (end[1] - next[1]) / l]
+          // From a metre inside to a little over half the depth outside.
+          const [from, to] = [-1, 0.6 * depth],
+            m = (from + to) / 2
+          return [
+            `thicket-${i}-${j}`,
+            plot([end[0] + u * m, end[1] + v * m], Math.atan2(u, v), 1.25 * depth, to - from),
+            height,
+          ]
+        })
+  )
+
 export function merge(...yards: Yard[]): Yard {
   return {
     paving: yards.flatMap((yard) => yard.paving ?? []),

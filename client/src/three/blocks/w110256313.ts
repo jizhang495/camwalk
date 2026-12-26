@@ -29,7 +29,7 @@ import {
   wallLantern,
   wallLight,
 } from '../regional/trafalgarParts'
-import { forecourt } from '../regional/trafalgarPlan'
+import { forecourt, pub } from '../regional/trafalgarPlan'
 import type { BuildingDetail } from './types'
 
 // The Old Spring, 1 Ferry Path. The front follows photographs of October 2026
@@ -50,11 +50,10 @@ const slate = coat('slate:#584d4a'),
   clay = '#a4583f'
 const name = 'the OLD SPRING'
 /** The two-storey house, and the dining room in front of its north half. */
-const long = 12.75,
-  deep = 6.1,
-  eaves = 4.95,
+const { long, deep } = pub
+const eaves = 4.95,
   ridge = 6.65
-const room = { from: 7.85, gable: 12.5, to: 17.2, out: -3.75, eaves: 2.5, ridge: 3.9, back: 0.4 }
+const room = { ...pub.room, eaves: 2.5, ridge: 3.9 }
 
 const sash = (x: number, w: number, low: number, top: number): Light => ({
   x,
@@ -168,9 +167,9 @@ function house(k: Kit) {
 
 /** Slated hood on two brick cheeks over the bar door. */
 function porch(k: Kit) {
-  const [l, r, out, low, high] = [3.27, 4.93, 1.1, 2.1, 2.95]
+  const { l, r, out, cheek } = pub.porch
+  const [low, high] = [2.1, 2.95]
   const middle = (l + r) / 2
-  const cheek = 0.2
   for (const [a, b] of [
     [l, l + cheek],
     [r - cheek, r],
@@ -324,15 +323,16 @@ function diningRoom(k: Kit) {
 /** Kitchens, cellar and stores behind, mostly under flat roofs. */
 function rear(k: Kit) {
   const about = { brick: look.brick, base: -0.3 }
+  const { kitchens, stores, range } = pub
   lowRange(
     k,
     [
-      [-0.2, deep],
+      [kitchens.from, deep],
       [long, deep],
       [long, room.back],
-      [17.2, room.back],
-      [17.2, 10.55],
-      [-0.2, 10.55],
+      [room.to, room.back],
+      [room.to, kitchens.to],
+      [kitchens.from, kitchens.to],
     ],
     2.65,
     { ...about, walls: [3, 4, 5], from: 1 }
@@ -340,16 +340,16 @@ function rear(k: Kit) {
   lowRange(
     k,
     [
-      [-0.2, 10.55],
-      [4.1, 10.55],
-      [4.1, 23.15],
-      [-0.3, 23.15],
+      [kitchens.from, kitchens.to],
+      [stores.side, kitchens.to],
+      [stores.side, stores.far],
+      [stores.from, stores.far],
     ],
     2.62,
     { ...about, walls: [1, 2, 3] }
   )
   // A range with a pitched roof stands in the middle of the yard.
-  const [l, r, end] = [4.1, 9.1, 17.05]
+  const [l, r, end] = [stores.side, range.side, range.far]
   const plain: Look = { ...look, stone: '#8d8a80', frame: '#e6e4da' }
   const yard: Light[] = [
     { x: 2.2, w: 0.9, low: 1, top: 2.1, panes: [2, 1], head: 'none' },
@@ -439,35 +439,27 @@ function grounds(k: Kit) {
     k.cyl(u, 2.62, -v, 0.15, 0.09, 0.36, '#e9e8e0', 6)
     k.cyl(u, 2.86, -v, 0.03, 0.19, 0.16, black, 6)
     // A table with four chairs, and two pots of bamboo beside the door.
-    k.cyl(6.3, 0.7, 1.9, 0.38, 0.38, 0.03, black, 12)
-    k.cyl(6.3, 0.35, 1.9, 0.03, 0.05, 0.7, black, 6)
-    k.cyl(6.3, 0.03, 1.9, 0.24, 0.26, 0.05, black, 10)
+    const { u: seat, out: reach, turn } = pub.table
+    k.cyl(seat, 0.7, reach, 0.38, 0.38, 0.03, black, 12)
+    k.cyl(seat, 0.35, reach, 0.03, 0.05, 0.7, black, 6)
+    k.cyl(seat, 0.03, reach, 0.24, 0.26, 0.05, black, 10)
     for (let i = 0; i < 4; i++) {
-      const t = i * (Math.PI / 2) + 0.5
-      k.at(6.3 + 0.72 * Math.sin(t), 0, 1.9 + 0.72 * Math.cos(t), t, () => {
+      const t = i * (Math.PI / 2) + turn
+      k.at(seat + 0.72 * Math.sin(t), 0, reach + 0.72 * Math.cos(t), t, () => {
         k.box(0, 0.44, 0, 0.4, 0.03, 0.4, black)
         k.box(0, 0.7, 0.19, 0.4, 0.42, 0.03, black)
         for (const x of [-0.17, 0.17]) for (const z of [-0.17, 0.17]) k.box(x, 0.22, z, 0.03, 0.44, 0.03, black)
       })
     }
-    for (const x of [3.0, 5.2]) {
-      k.cyl(x, 0.2, 1.45, 0.2, 0.15, 0.42, '#6e4a37', 8)
-      k.ball(x, 0.75, 1.45, 0.24, 0.42, 0.24, 'foliage:#6d8450')
+    for (const x of pub.pots.at) {
+      k.cyl(x, 0.2, pub.pots.out, 0.2, 0.15, 0.42, '#6e4a37', 8)
+      k.ball(x, 0.75, pub.pots.out, 0.24, 0.42, 0.24, 'foliage:#6d8450')
     }
   })
   // Boarded fence round the open yard between the kitchens and the stores.
   terrain(k, () => {
-    for (const [a, b] of [
-      [
-        [17.1, 10.7],
-        [16.1, 13],
-      ],
-      [
-        [16.1, 13],
-        [9.2, 13.05],
-      ],
-    ] as [Vec2, Vec2][])
-      on(k, a, b, (w) => {
+    for (const [i, b] of pub.fence.slice(1).entries())
+      on(k, pub.fence[i], b, (w) => {
         const n = Math.round(w / 0.15)
         for (let i = 0; i < n; i++)
           k.box(

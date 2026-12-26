@@ -15,7 +15,7 @@ import {
 } from './defrevilleParts'
 import { sapling, tree, type Species } from './sidgwickPlanting'
 import { edging, glazing, lowRange, louvres, planting } from './trafalgarParts'
-import { courtBench, courtTree, nelsonGate as plan } from './trafalgarPlan'
+import { courtBed, courtBench, courtFlats, courtTree, nelsonGate as plan } from './trafalgarPlan'
 
 // The two blocks of flats in the yard of Nelson Court by Studio 24 Architects.
 // u runs along the courtyard from north to south, v into the plot. The fronts
@@ -199,14 +199,9 @@ function terrace(k: Kit, ring: Vec2[], y: number) {
 }
 
 function blocks(k: Kit) {
-  const deep = 10.4,
+  const { deep, north, south, stair, passage, wing, rooms } = courtFlats,
     deck = 5.75
   // North block, its front bent twice.
-  const north: Vec2[] = [
-    [2.2, 1.0],
-    [5.7, 1.35],
-    [10.4, 0.95],
-  ]
   front(k, north[0], north[1], [6.05, 6.05], storeys(1.72, 2.55, 'none'))
   front(k, north[1], north[2], [6.05, 6.05], storeys(2.35, 3.55, 'right', true))
   terrace(k, [...north, [10.4, deep], [2.2, deep]], deck)
@@ -234,11 +229,6 @@ function blocks(k: Kit) {
       for (let i = 0; i <= 4; i++) k.box((i * w) / 4, 6.5, -0.19, 0.04, 0.88, 0.03, 'metal:#a3a6a7')
     })
   // South block: its parapet climbs to the tall corner.
-  const south: Vec2[] = [
-    [12.2, 1.25],
-    [14.95, 1.0],
-    [17.6, 0.05],
-  ]
   front(k, south[0], south[1], [6.35, 6.5], storeys(1.45, 2.6, 'left', true))
   const last = storeys(1.45, 2.45, 'right', true)
   front(k, south[1], south[2], [6.5, 7.35], [last[0], { ...last[1], glass: 'none' }])
@@ -258,8 +248,8 @@ function blocks(k: Kit) {
   // South corner: passage to the cycles under a white wall, beside a brick pier.
   wall(
     k,
-    [17.6, 0.05],
-    [17.6, 1.72],
+    south[2],
+    passage[0],
     [
       [0, 7.35],
       [1.67, 7.2],
@@ -269,8 +259,8 @@ function blocks(k: Kit) {
   )
   wall(
     k,
-    [17.6, 1.72],
-    [21.5, 1.82],
+    passage[0],
+    passage[1],
     6.2,
     { ...buff, brick: coat('render:#e9e7e1') },
     {
@@ -289,7 +279,7 @@ function blocks(k: Kit) {
     }
   )
   // White stair between the blocks, set back in the shade.
-  on(k, [10.4, 2.6], [12.2, 2.6], (w) => {
+  on(k, [10.4, stair], [12.2, stair], (w) => {
     panel(k, 0, w, -0.3, 6.1, 0, coat('render:#eceae4'))
     k.box(0.95, 1.1, 0.02, 1.0, 2.1, 0.05, frame)
     k.box(0.95, 1.25, 0.05, 0.72, 1.6, 0.02, 'glass:#354153')
@@ -297,9 +287,8 @@ function blocks(k: Kit) {
     k.box(w / 2, 4.3, 0.02, 0.9, 1.5, 0.05, frame)
     k.box(w / 2, 4.3, 0.05, 0.76, 1.36, 0.02, 'glass:#354153')
   })
-  on(k, [10.4, deep], [10.4, 0.95], (w) => panel(k, 0, w, -0.3, 6.05, 0, coat('render:#e4e2db')))
-  wall(k, [10.4, 0.95], [10.4, 2.6], 6.05, buff, { base: -0.3 })
-  wall(k, [12.2, 2.6], [12.2, 1.25], 6.35, buff, { base: -0.3 })
+  wall(k, north[2], [10.4, stair], 6.05, buff, { base: -0.3 })
+  wall(k, [12.2, stair], south[0], 6.35, buff, { base: -0.3 })
   slope(
     k,
     [
@@ -312,8 +301,8 @@ function blocks(k: Kit) {
   )
   k.rod(10.42, 6.1, -2.6, 12.2, 6.1, -2.6, 0.05, '#403a39', 4)
   // North and south ends and the plain back.
-  wall(k, [2.2, deep], [2.2, 1.0], 6.05, buff, { base: -0.3 })
-  wall(k, [21.5, 1.82], [21.5, deep], 6.2, buff, { base: -0.3 })
+  wall(k, [2.2, deep], north[0], 6.05, buff, { base: -0.3 })
+  wall(k, passage[1], [21.5, deep], 6.2, buff, { base: -0.3 })
   const windows = (xs: number[]): Bay[] =>
     xs.flatMap((x): Bay[] => [
       { x, w: 1.5, low: 0.9, top: 2.2, glass: 'none' },
@@ -336,16 +325,11 @@ function blocks(k: Kit) {
   // The lower wing in the south-east corner.
   lowRange(
     k,
-    [
-      [17.35, deep],
-      [21.6, deep],
-      [21.95, 17.3],
-      [17.27, 17.15],
-    ],
+    wing,
     6.2,
     { brick: buff.brick, roof: '#8a8680', edge: '#403a39', walls: [1, 2, 3] }
   )
-  on(k, [21.6, deep], [21.95, 17.3], () => {
+  on(k, wing[1], wing[2], () => {
     for (const x of [1.8, 4.9])
       for (const y of [0.95, 3.6]) {
         k.box(x, y + 0.62, 0.01, 1.3, 1.34, 0.05, frame)
@@ -356,10 +340,10 @@ function blocks(k: Kit) {
   lowRange(
     k,
     [
-      [0, 0.02],
-      [2.2, 0.02],
-      [2.2, 1.0],
-      [2.2, 10.7],
+      [0, rooms.front],
+      [rooms.w, rooms.front],
+      [rooms.w, 1.0],
+      [rooms.w, 10.7],
       [0, 10.7],
     ],
     3.45,
@@ -448,7 +432,7 @@ function court(k: Kit) {
   planting(k, [6.0, 0.62], [10, 0.5], 0.42, 7)
   planting(k, [12.6, 0.75], [16.4, -0.1], 0.42, 7)
   planting(k, [6.4, -2.35], [9.4, -2.75], 0.85, 4)
-  planting(k, [20.6, -7.6], [21.6, -1.6], 1.05, 5)
+  planting(k, courtBed.from, courtBed.to, courtBed.high, courtBed.n)
   // A small tree in the gravel, between two short stakes.
   const [u, v] = courtTree
   tree(k, u, -v, young)

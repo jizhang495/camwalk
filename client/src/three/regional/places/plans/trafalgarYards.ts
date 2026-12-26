@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
-import { gardenRow, guards, merge, parked, type Edge, type Yard } from '../../yardPlan'
+import { bushes, gardenRow, guards, merge, parked, type Edge, type Yard } from '../../yardPlan'
 
 // Behind Trafalgar Road, Trafalgar Street, Ferry Path and the shops of Victoria
 // Avenue, with the lane w54511889 between two rows of sheds, and Boathouse Court.
@@ -392,5 +392,5 @@ export default {
     [620.6, -1125.8, 5.7, 3.6],
   ],
   walls,
-  solids,
+  solids: [...solids, ...bushes(yard)],
 } satisfies PlacePlan

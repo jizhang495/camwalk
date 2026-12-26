@@ -24,6 +24,7 @@ import {
 } from './defrevilleParts'
 import { casements, downpipe, leaves } from './tenisonMasonry'
 import { black, dormer, glazing, lowRange, showroom, skewRoof } from './trafalgarParts'
+import { setBackShop } from './trafalgarPlan'
 
 // The row of old shops on Chesterton Road in front of Nelson Court, and its
 // wing along Trafalgar Road. u runs from the pub garden in the east to
@@ -33,14 +34,14 @@ import { black, dormer, glazing, lowRange, showroom, skewRoof } from './trafalga
 // the shops may have changed since, so the boards are blank.
 const east = (v: number) => 0.3635 * v,
   west = (v: number) => 33.08 + 0.2943 * v
-const face = 0.95,
+const face = setBackShop.set,
   crown = 4.4,
   back = 8.3
 const eaves = 5.4,
   low = 7.55,
   high = 8.25
 /** Party walls: the white pair, the roughcast shop, then the dark range. */
-const [first, second] = [10.2, 15.4]
+const [first, second] = [setBackShop.from, setBackShop.to]
 const pale: Look = { brick: coat('painted:#e7e8e6'), red: coat('painted:#e7e8e6'), stone: '#dfe0dd' }
 const dash: Look = { brick: coat('dash:#8c8473'), red: coat('dash:#8c8473'), stone: '#bdb7a8' }
 export const dark: Look = { brick: coat('gault:#928468'), red: coat('gault:#a08a68'), stone: '#c9c2b0' }
@@ -616,6 +617,8 @@ function wing(k: Kit) {
       panel(k, 0, w, -0.3, Math.min(top, 4.7), 0, coat('gault:#a3957a'))
       if (top > 4.7) panel(k, 0, w, 4.7, top, 0, coat('zinc:#454a4d'))
     })
+  // The step between that end and the attic behind it.
+  on(k, [29.3, 8.94], [28.95, 8.94], (w) => panel(k, 0, w, eaves, high, 0, coat('zinc:#454a4d')))
   on(k, [28.95, 8.94], [28.95, crown], (w) => panel(k, 0, w, eaves - 0.4, high, 0, coat('zinc:#454a4d')))
   slope(
     k,

@@ -19,6 +19,7 @@ import {
   onMap,
   springfieldBays,
   trafalgarSolids,
+  type Front,
 } from '../../client/src/three/regional/trafalgarPlan'
 import { nearest, streetClear } from '../../client/src/three/streetPlan'
 
@@ -90,7 +91,8 @@ test('Walls and railings leave the mapped ways and the door of the pub open', ()
       for (const road of near)
         for (let i = 1; i < road.points.length; i++) {
           const gap = Math.sqrt(nearest(x, z, road.points[i - 1], road.points[i]))
-          assert.ok(gap > 1.2, `${solid.id} stands ${gap.toFixed(2)} m from ${road.id}`)
+          // The lane is mapped half a metre from the end wall, which stands farther out than its shrubs.
+          assert.ok(gap > (solid.id.startsWith('corner-bed') ? 0.7 : 1.2), `${solid.id} stands ${gap.toFixed(2)} m from ${road.id}`)
         }
   const open: Vec2[] = [
     [4.1, -5],
@@ -109,4 +111,26 @@ test('The bays of Springfield Court, the bench and the boarded screen stop a wal
     onMap('cottage')(u + long / 2, v),
   ])
     assert.ok(!streetClear(...at, 0.25), String(at))
+})
+
+test('Walkers round Trafalgar Road meet the drawn walls and not the mapped outlines', () => {
+  const open: [string, Front, number, number][] = [
+    ['door under the hood of the pub', 'spring', 4.1, -0.6],
+    ['parking under the flats of Springfield Court', 'springfield', 4, 17],
+    ['court before the north block', 'court', 9, 0.4],
+    ['recess of the white stair', 'court', 11.3, 1.8],
+    ['front of the set-back shop', 'parade', 12.8, 0.4],
+    ['yard behind 2a Trafalgar Road', 'cottage', 6, 7.6],
+  ]
+  for (const [name, front, u, v] of open) assert.ok(streetClear(...onMap(front)(u, v), 0.33), name)
+  const closed: [string, Front, number, number][] = [
+    ['cheek of the hood', 'spring', 3.37, -0.6],
+    ['table of the pub', 'spring', 6.3, -1.9],
+    ['pier of the parking', 'springfield', 7.2, 14.4],
+    ['bay of the flats', 'springfield', -0.5, 18.3],
+    ['bin store', 'springfield', 10.3, 21],
+    ['round corner of 56–58 Chesterton Road', 'corner', -0.6, 0.9],
+    ['shrubs in the court', 'court', 21, -5],
+  ]
+  for (const [name, front, u, v] of closed) assert.ok(!streetClear(...onMap(front)(u, v), 0.33), name)
 })

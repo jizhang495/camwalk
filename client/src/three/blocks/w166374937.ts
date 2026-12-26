@@ -3,6 +3,7 @@ import type { Kit } from '../kit'
 import { block, coat, crest, dim, flat, on, panel, slope, wall, white, type Light, type Look, type Point } from '../regional/defrevilleParts'
 import { apron, casement, chimney, climb, dark, eavesOn, lead, onFront, pitched, shopfront, spikes } from '../regional/mitchamsParts'
 import { downpipe, leaves } from '../regional/tenisonMasonry'
+import { avenueShops } from '../regional/mitchamsPlan'
 import type { BuildingDetail } from './types'
 
 // Shops at 9 to 15 Victoria Avenue. Number 9 is a tall yellow house with a
@@ -27,7 +28,7 @@ const stone = '#c5b79b',
   brown = '#2f2521'
 const tall: Look = { brick: gault, red: gault, stone, frame: brown }
 const end = 10.5,
-  south = 26.2,
+  { south } = avenueShops,
   eaves = 5.3,
   ridge = 7.55,
   at = 4.7
@@ -296,7 +297,7 @@ function corner(k: Kit) {
     k.box(0.95, 4, 0.058, 1.5, 1.1, 0.006, '#2b6697')
   })
   // Diagonal: the door between two slim jambs, its step and the ceiling.
-  on(k, [25.05, 0.12], [south - 0.12, 1.08], (l) => {
+  on(k, ...avenueShops.door, (l) => {
     k.box(l / 2, (head + 2.2) / 2, -0.32, l, head - 2.2, 0.02, 'glass:#4a565c')
     k.box(l / 2, 2.18, -0.3, l, 0.09, 0.08, maroon)
     leaves(k, l / 2, 0.04, l - 0.2, 2.1, -0.32, 2, maroon, [[0.35, 2, true]])
@@ -414,6 +415,9 @@ function range(k: Kit) {
   wall(k, side(16.6), other(16.6), flatTop, back)
   wall(k, other(16.6), [10.53, 8.58], flatTop, back)
   wall(k, [10.53, 8.58], [10.5, meet - 0.4], [[0, flatTop], [0.8, 6.3]], back)
+  // The strip up to the rooms behind number 9.
+  wall(k, [10.53, 8.58], [9.6, 8.36], flatTop, back)
+  slope(k, [[9.6, flatTop - 0.02, -4.4], [10.53, flatTop - 0.02, -4.4], [10.53, flatTop - 0.02, -8.58], [9.6, flatTop - 0.02, -8.36]], flat('#6b6a67'))
   slope(
     k,
     [[10.5, flatTop, -meet], [...street(meet), 0], [...b, 0], [18.77, 13.3, 0], [19.01, 11.7, 0]].map((p, i): Point => (i ? [p[0], flatTop, -p[1]] : (p as Point))),
@@ -461,8 +465,8 @@ function yard(k: Kit) {
     more: () => {
       k.box(w / 2 + 0.1, 1.27, -0.07, 2.6, 2.55, 0.05, '#2458a0')
       for (let i = 1; i < 13; i++) k.box(w / 2 - 1.2 + i * 0.2, 1.27, -0.042, 0.018, 2.5, 0.01, '#1c4681')
-      for (const x of [-1.25, 1.45]) k.box(w / 2 + x, 1.3, -0.02, 0.1, 2.6, 0.12, '#e3e4e2')
-      k.box(w / 2 + 0.1, 2.58, -0.02, 2.8, 0.1, 0.12, '#e3e4e2')
+      for (const x of [-1.25, 1.45]) k.box(w / 2 + x, 1.3, -0.02, 0.12, 2.6, 0.12, '#e3e4e2')
+      k.box(w / 2 + 0.1, 2.58, -0.02, 2.82, 0.1, 0.125, '#e3e4e2')
       // Red tiles along the edge of the gable.
       const l = Math.hypot(w / 2, peak - low)
       for (const s of [-1, 1]) k.box(w / 2 + (s * w) / 4, (peak + low) / 2 + 0.03, -0.02, l + 0.08, 0.09, 0.2, '#8b4a39', 0, 0, -s * Math.atan2(peak - low, w / 2))
@@ -485,7 +489,7 @@ const model: BuildingDetail = {
   roof: 'slate:#6a6d73',
   eaves,
   mass(k) {
-    onFront(k, [567.4, -1126.3], -1.5784, () => {
+    onFront(k, ...avenueShops.front, () => {
       nine(k)
       shops(k)
       corner(k)

@@ -16,6 +16,7 @@ import {
 } from '../regional/defrevilleParts'
 import { apron, casement, chimney, climb, dark, eavesOn, onFront, pitched, roofAt, shopfront } from '../regional/mitchamsParts'
 import { arch, downpipe, leaves } from '../regional/tenisonMasonry'
+import { waterman } from '../regional/mitchamsPlan'
 import type { BuildingDetail } from './types'
 
 // The Waterman and the shop beside it, 32 and 30 Chesterton Road, on the corner
@@ -34,21 +35,16 @@ const low: Look = { brick, red: coat('brick:#985f4b'), stone: '#7b4637', frame: 
 const high: Look = { brick: render, red: coat('brick:#8c6150'), stone: '#6f4235' }
 const navy = '#222b33',
   graphite = '#3a3d42'
-const long = 15.35,
-  pub = 11.6,
-  deep = 6.7
+const pub = 11.6,
+  { long, deep, splay } = waterman
 const eaves = 5.75,
   ridge = 8.75,
   course = 3.05
 const pitch = (ridge - eaves) / (deep / 2)
 /** Corners of the plan, seen from Chesterton Road. */
-const splay: [Vec2, Vec2] = [
-  [-4.18, 3.51],
-  [0, 0],
-]
 const avenue: [Vec2, Vec2] = [
-  [-3.39, 14.13],
-  [-4.18, 3.51],
+  waterman.yard,
+  splay[0],
 ]
 const gable = { at: 5.7, half: 3.1, top: 8.72 }
 
@@ -144,9 +140,10 @@ function front(k: Kit) {
       k.box(2.25, 1.75, 0.03, 0.42, 0.75, 0.04, '#24282a')
       panel(k, 0, w, -0.35, 0.33, 0.012, flat('#3a332f'))
       // Long benches with orange seats below the windows.
-      for (const x of [2.9, 5.95]) {
-        k.box(x, 0.5, 0.32, 1.9, 0.05, 0.26, '#a5533a')
-        for (const s of [-1, 1]) k.rod(x + s * 0.7, 0.5, 0.35, x + s * 0.7, 0.05, 0.1, 0.018, '#2c2e30', 5)
+      const { at, out, w: seat, d, high: h } = waterman.benches
+      for (const x of at) {
+        k.box(x, h, out, seat, 0.05, d, '#a5533a')
+        for (const s of [-1, 1]) k.rod(x + s * 0.7, h, 0.35, x + s * 0.7, 0.05, 0.1, 0.018, '#2c2e30', 5)
       }
       flowers(k, w)
       downpipe(k, 0.12, eaves - 0.1, 0.02, dark, 0.1)
@@ -266,7 +263,7 @@ function corner(k: Kit) {
 function side(k: Kit) {
   const [a, b] = avenue
   // The wing along the avenue ends before the yard wall.
-  const end: Vec2 = [-3.5, 12.6]
+  const { end } = waterman
   const w = Math.hypot(b[0] - end[0], b[1] - end[1])
   const near = w - 4.4
   wall(k, end, b, course, low, {
@@ -307,7 +304,7 @@ function shop(k: Kit) {
   const w = long - pub
   k.at(pub, 0, 0, 0, () => {
     shopfront(k, {
-      at: [0.1, w],
+      at: [0.1, w - 0.01],
       head: 2.45,
       board: 0.5,
       floor: 0.03,
@@ -350,17 +347,20 @@ function rear(k: Kit) {
   )
   wall(k, [long, deep], [9.95, deep], eaves, back, { lights: [hole(2.6, 1.3, 4.1, 5.3)], more: () => casement(k, 2.6, 4.1, 1.3, 5.3) })
   // The wing in the middle, with a hipped end.
-  wall(k, [9.95, deep], [9.95, 14], 6, back, {
+  const [left, right] = waterman.wing.u,
+    { far } = waterman.wing
+  wall(k, [right, deep], [right, far], 6, back, {
     lights: [hole(2, 1.2, 4.2, 5.4), hole(5.2, 1.2, 4.2, 5.4), hole(3.5, 0.95, 0.05, 2.2)],
     more: () => {
       for (const x of [2, 5.2]) casement(k, x, 4.2, 1.2, 5.4)
       leaves(k, 3.5, 0.06, 0.95, 2.1, -0.05, 1, '#2d3338', [[0.2, 1.9, false]])
     },
   })
-  wall(k, [9.95, 14], [4.65, 14], 6, back, { lights: [hole(2.6, 1.3, 4.2, 5.4)], more: () => casement(k, 2.6, 4.2, 1.3, 5.4) })
-  wall(k, [4.65, 14], [4.65, 9.5], 6, back, { lights: [hole(2, 1.1, 4.2, 5.4)], more: () => casement(k, 2, 4.2, 1.1, 5.4) })
-  wall(k, [4.65, 9.5], [1.9, 9.5], 6.2, back)
-  wall(k, [1.9, 9.5], [1.9, 12.6], 5.6, back, { lights: [hole(1.6, 1, 4.1, 5.3)], more: () => casement(k, 1.6, 4.1, 1, 5.3) })
+  wall(k, [right, far], [left, far], 6, back, { lights: [hole(2.6, 1.3, 4.2, 5.4)], more: () => casement(k, 2.6, 4.2, 1.3, 5.4) })
+  wall(k, [left, far], [left, 9.5], 6, back, { lights: [hole(2, 1.1, 4.2, 5.4)], more: () => casement(k, 2, 4.2, 1.1, 5.4) })
+  // Both reach up to the slates of the wing on the avenue.
+  wall(k, [left, 9.5], [1.9, 9.5], [[0, 6.2], [2.05, 6.2], [2.75, 6.53]], back)
+  wall(k, [1.9, 9.5], [1.9, 12.6], [[0, 6.53], [1.88, 6.53], [3.1, 5.55]], back, { lights: [hole(1.6, 1, 4.1, 5.3)], more: () => casement(k, 1.6, 4.1, 1, 5.3) })
   wall(k, [1.9, 12.6], [-3.5, 12.6], 5.55, back, { lights: [hole(2.7, 1.4, 4.1, 5.3)], more: () => casement(k, 2.7, 4.1, 1.4, 5.3) })
   // Low store in the yard.
   const yard: Vec2[] = [
@@ -407,12 +407,9 @@ function roofs(k: Kit) {
   eavesOn(k, [0.1, 0], [gable.at - gable.half - 0.1, 0], eaves - over * pitch, over)
   eavesOn(k, [gable.at + gable.half + 0.1, 0], [long, 0], eaves - over * pitch, over)
   // Wing along the avenue, with a hip toward the bridge.
-  pitched(
-    k,
-    [[-4.45, 3.6], [2.95, 3.6], [2.95, 9.7], [2.2, 12.9], [-3.8, 12.9]],
-    [climb([-3.5, 12.6], [-4.1, 4], 5.55, 0.72), climb([2.9, 4], [2.9, 12.6], 6.05, 0.5), climb([1.9, 12.6], [-3.5, 12.6], 5.55, 0.8)],
-    tile
-  )
+  const planes = [climb([-3.5, 12.6], [-4.1, 4], 5.55, 0.72), climb([2.9, 4], [2.9, 12.6], 6.05, 0.5), climb([1.9, 12.6], [-3.5, 12.6], 5.55, 0.8)]
+  pitched(k, [[-4.45, 3.6], [2.1, 3.6], [2.1, 12.9], [-3.8, 12.9]], planes, tile)
+  pitched(k, [[2.1, 3.6], [2.95, 3.6], [2.95, 9.7], [2.1, 9.7]], planes, tile)
   eavesOn(k, [-3.5, 12.6], [-4.13, 4.3], 5.4, 0.22)
   eavesOn(k, [2.1, 12.6], [-3.5, 12.6], 5.4, 0.22)
   // Wing in the middle of the plot, and the lead gutter between the two.
@@ -438,7 +435,7 @@ const model: BuildingDetail = {
   roof: 'slate:#8a6a58',
   eaves,
   mass(k) {
-    onFront(k, [547.3, -1135.9], -2.8982, () => {
+    onFront(k, ...waterman.front, () => {
       front(k)
       corner(k)
       side(k)

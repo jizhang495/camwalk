@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
-import { frameAt, solidLine, type Solid } from './solidSpans'
+import { onFrontMap, overstreamBay, overstreamDeep, overstreamFront, waterman } from './mitchamsPlan'
+import { bayRing, frameAt, solidBox, solidLine, solidQuad, type Solid } from './solidSpans'
 
 // Front railings of the tall terrace on Chesterton Road and the garden of
 // Overstream House, for walkers and routes. No drawing code here, because the
@@ -35,12 +36,26 @@ export const overstream: { rail: Edge; wall: Edge[]; fence: Edge[] } = {
     { from: [20.6, -1.95], to: [20.7, -0.95], high: 1.75 },
   ],
 }
-const house = frameAt([571.1, -1075.8], 0.0823)
+const house = frameAt(...overstreamFront)
 
 const solids = (id: string, frame: typeof house, edges: Edge[], depth: number) =>
   edges.flatMap(({ from, to, high }, i) => solidLine(`${id}-${i}`, [frame(from[0], -from[1]), frame(to[0], -to[1])], depth, high))
+/** The bay on the gable of Overstream House, whose wall runs from the back to the front. */
+const overstreamBaySolid = (() => {
+  const { x, high } = overstreamBay,
+    at = onFrontMap(overstreamFront)
+  const [a, b, c, d] = bayRing(x, overstreamBay).map(([along, out]) => at(out, overstreamDeep - along))
+  return solidQuad('overstream-bay', [a, b, c, d], high)
+})()
+/** Benches under the windows of The Waterman. */
+const benches = waterman.benches.at.map((u, i) => {
+  const { out, w, d, high } = waterman.benches
+  return solidBox('waterman-bench-' + i, frameAt(...waterman.front), u, out, w, d, high)
+})
 export const mitchamsEdges: Solid[] = [
   ...solids('mitchams-terrace', terrace, terraceEdges, 0.24),
   ...solids('overstream-front', house, [overstream.rail, ...overstream.wall], 0.2),
   ...solids('overstream-fence', house, overstream.fence, 0.12),
+  overstreamBaySolid,
+  ...benches,
 ]

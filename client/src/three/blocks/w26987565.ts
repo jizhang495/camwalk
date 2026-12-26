@@ -58,7 +58,7 @@ function dress(k: Kit, o: Opening, h: House) {
   if (trim === 'surround') {
     k.box(x, top + 0.1, 0.03, w + 0.4, 0.2, 0.12, h.stone)
     k.box(x, top + 0.23, 0.06, w + 0.5, 0.07, 0.2, h.stone)
-    for (const s of [-1, 1]) k.box(x + s * (w / 2 + 0.09), (low + top) / 2, 0.02, 0.18, top - low, 0.08, h.stone)
+    for (const s of [-1, 1]) k.box(x + s * (w / 2 + 0.1), (low + top) / 2, 0.02, 0.18, top - low, 0.08, h.stone)
   }
 }
 
@@ -138,7 +138,7 @@ function house(k: Kit, h: House) {
       }
       if (door.surround) {
         for (const s of [-1, 1]) {
-          k.box(door.x + s * (dw / 2 + 0.13), (floor + head) / 2, 0.05, 0.26, head - floor, 0.18, door.surround)
+          k.box(door.x + s * (dw / 2 + 0.14), (floor + head) / 2, 0.05, 0.26, head - floor, 0.18, door.surround)
           k.box(door.x + s * (dw / 2 + 0.13), head + 0.1, 0.14, 0.2, 0.26, 0.24, door.surround)
         }
         k.box(door.x, head + 0.17, 0.06, dw + 0.54, 0.34, 0.2, door.surround)

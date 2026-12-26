@@ -3,7 +3,7 @@ import type { Kit } from '../kit'
 import { coat, panel, stack, wall, type Light, type Look } from '../regional/defrevilleParts'
 import { downpipe, leaves } from '../regional/tenisonMasonry'
 import { glazing, onFront, planting, skewRoof, threshold } from '../regional/trafalgarParts'
-import { cottageScreen } from '../regional/trafalgarPlan'
+import { cottageBack, cottageNorth, cottageScreen, cottageSouth } from '../regional/trafalgarPlan'
 import type { BuildingDetail } from './types'
 
 // 2a Trafalgar Road, a small house beside the gate of Nelson Court. A
@@ -21,10 +21,10 @@ const slate = coat('slate:#66696c')
 const eaves = 5.95,
   ridge = 8.35,
   crown = 3.65,
-  back = 7.15
+  back = cottageBack
 /** The ends follow the outline: the north one leans, the south one is square. */
-const north = (v: number) => -0.3 * v,
-  south = (v: number) => 7.3 - 0.05 * v
+const north = cottageNorth,
+  south = cottageSouth
 const span = (a: Vec2, b: Vec2) => Math.hypot(b[0] - a[0], b[1] - a[1])
 
 function front(k: Kit, step: number) {
@@ -61,7 +61,7 @@ function front(k: Kit, step: number) {
       glazing(k, 4.75, 5.75, 0.95, 2.4, z + 0.04, { frame: '#edece6', bar: 0.07, rails: [1.67] })
       k.box(5.25, 0.27, -0.32, 1.2, 0.5, 0.42, '#3d3a37')
       k.box(5.25, 2.48, -0.3, 1.32, 0.05, 0.6, grey.brick.tint)
-      for (const x of [1.75, 5.35]) k.box(x, 3.5, 0.05, x > 3 ? 1.35 : 1.15, 0.08, 0.14, '#b9b09c')
+      for (const x of [1.75, 5.35]) k.box(x, 3.495, 0.055, x > 3 ? 1.37 : 1.17, 0.09, 0.15, '#b9b09c')
       k.box(0.3, 5.05, 0.06, 0.2, 0.28, 0.1, '#e5e5e0')
       downpipe(k, 0.12, eaves - 0.2, 0.05)
     },

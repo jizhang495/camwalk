@@ -42,6 +42,8 @@ import { timberId, timberJetty, timberRing } from './bridgeRowPlan'
 import { economicsCeilings } from './economicsPlan'
 import { peterRing } from './boathousePlan'
 import { hamiltonRings, julietCeiling } from './hamiltonPlan'
+import { avenueShopsRing, mitchamsRings } from './mitchamsPlan'
+import { springfieldCeiling, trafalgarRings } from './trafalgarPlan'
 import { flatsId, flatsRing } from './eastRoadPlan'
 import { surgeryId, surgeryRing, threeId, threeRing } from './newnhamWalkPlan'
 import { timberCeilings, timberRings } from './timberWorksPlan'
@@ -281,7 +283,8 @@ for (const [id, ring] of jesusRings) openRings.set(id, ring)
 openRings.set('w14021911', peterRing)
 // So are The Hamiltons and 94 Chesterton Road. Their neighbours have porches, recesses and yards that the
 // map leaves out, and 13 Hamilton Road stands over an open parking bay.
-for (const [id, ring] of hamiltonRings) openRings.set(id, ring)
+for (const [id, ring] of [...hamiltonRings, ...mitchamsRings, ...trafalgarRings]) openRings.set(id, ring)
+openRings.set('w166374937', avenueShopsRing(points('w166374937')))
 // The Tram Shed leaves room for the gates beside it, and Garden Court fills a notch of the map.
 openRings.set(shedId, shedRing)
 openRings.set(gardenId, gardenRing)
@@ -527,7 +530,7 @@ overhead.push(...napierCeilings)
 // The rooms over the open ways of Bailey Mews, Auckland Court and the synagogue.
 overhead.push(...aucklandCeilings)
 // The first floor of 13 Hamilton Road over its parking bay.
-overhead.push(julietCeiling)
+overhead.push(julietCeiling, springfieldCeiling)
 // The rooms over the drives of Montreal Mews and Ashtead Court.
 overhead.push(...montrealCeilings)
 // The upper floor of the Forbes Mellon Library over its arcade.

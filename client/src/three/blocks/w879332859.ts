@@ -25,6 +25,7 @@ import {
   speckle,
 } from '../regional/trafalgarCorner'
 import { dormer, glazing, onFront, showroom } from '../regional/trafalgarParts'
+import { cornerBlock, cornerCurve, cornerSteps } from '../regional/trafalgarPlan'
 import type { BuildingDetail } from './types'
 
 // 56 to 58 Chesterton Road, the front of the block which replaced a bank. A
@@ -36,12 +37,14 @@ import type { BuildingDetail } from './types'
 // (https://democracy.cambridge.gov.uk/ieListDocuments.aspx?MId=3436). The
 // ground floor was hidden in 2020, so its shopfronts are an estimate and the
 // boards over them stay blank.
-const wide = 11.93
+const { wide } = cornerBlock,
+  steps = cornerSteps,
+  curve = cornerCurve
 const parapet = 3.95,
   deck = 3.2
 /** The flats stand back from the parapet. */
 const face = 1.4,
-  back = 6.45,
+  { back } = cornerBlock,
   side = 0.45
 const eaves = 5.6,
   ridge = 8.1,
@@ -49,18 +52,6 @@ const eaves = 5.6,
   rear = 6.6
 const pitch = (ridge - eaves) / (crown - face)
 
-/** Line of the ground floor from Trafalgar Road round to Chesterton Road. */
-const bend: [Vec2, Vec2, Vec2] = [
-  [-0.93, 3.15],
-  [-1.92, 0],
-  [1, 0],
-]
-const steps = 10
-const curve = Array.from({ length: steps + 1 }, (_, i): Vec2 => {
-  const t = i / steps
-  const mix = (n: 0 | 1) => (1 - t) ** 2 * bend[0][n] + 2 * t * (1 - t) * bend[1][n] + t * t * bend[2][n]
-  return [mix(0), mix(1)]
-})
 /** Shop window: dark frame, transom and a board for the name of a tenant. */
 function shopfront(k: Kit, l: number, r: number, posts: number[], low = 0.42) {
   const top = 2.62

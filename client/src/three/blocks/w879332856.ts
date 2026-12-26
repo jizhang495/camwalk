@@ -4,6 +4,7 @@ import { roof, wall, type Light } from '../regional/defrevilleParts'
 import { downpipe } from '../regional/tenisonMasonry'
 import { grey, metalWindow, mixed, newSlate, opening, speckle } from '../regional/trafalgarCorner'
 import { onFront, planting } from '../regional/trafalgarParts'
+import { cornerBeds, cornerWing } from '../regional/trafalgarPlan'
 import type { BuildingDetail } from './types'
 
 // The two-storey end of the new block on Trafalgar Road. A photograph of July
@@ -14,8 +15,7 @@ import type { BuildingDetail } from './types'
 const eaves = 5.2,
   ridge = 6.35,
   crown = 9
-const [front, step, far] = [15.66, 21.7, 26.08]
-const [inner, outer, west] = [6.35, 5.72, 12.02]
+const { front, step, far, inner, outer, west } = cornerWing
 const first = (x: number) => opening(x, 1.0, 3.0, 4.75)
 
 function faces(k: Kit, a: Vec2, b: Vec2, lights: Light[], more?: (w: number) => void) {
@@ -117,8 +117,7 @@ const model: BuildingDetail = {
     onFront(k, 'corner', () => {
       range(k)
       if (k.scope === 'building') return
-      planting(k, [5.15, 15.9], [5.15, 19.7], 0.8, 5)
-      planting(k, [5.75, 22], [5.85, 25.8], 0.8, 5)
+      for (const { from, to, high, n } of cornerBeds) planting(k, from, to, high, n)
     })
     return true
   },

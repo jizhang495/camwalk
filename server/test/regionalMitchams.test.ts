@@ -14,6 +14,15 @@ import cloughmore from '../../client/src/three/blocks/w179645247'
 import terrace from '../../client/src/three/blocks/w26987565'
 import dormers from '../../client/src/three/blocks/w27116986'
 import { mitchamsEdges } from '../../client/src/three/regional/mitchamsEdges'
+import {
+  avenueShops,
+  cloughmore as cloughmorePlan,
+  onFrontMap,
+  overstreamFront,
+  parade as parade36,
+  waterman as watermanPlan,
+} from '../../client/src/three/regional/mitchamsPlan'
+import { streetClear } from '../../client/src/three/streetPlan'
 
 type Point = [number, number, number]
 const inside = (x: number, z: number, ring: Vec2[]) =>
@@ -126,4 +135,28 @@ test('railings of the terrace and the garden leave the mapped footways free', ()
       }
     }
   }
+})
+
+test('Walkers round Mitcham’s Corner meet the drawn walls and not the mapped outlines', () => {
+  const at = {
+    parade: onFrontMap(parade36.front),
+    shops: onFrontMap(avenueShops.front),
+    waterman: onFrontMap(watermanPlan.front),
+    cloughmore: onFrontMap(cloughmorePlan.front),
+    overstream: onFrontMap(overstreamFront),
+  }
+  const open: [string, Vec2][] = [
+    ['porch of number 36', at.parade(38.65, 0.6)],
+    ['yard between two wings', at.parade(20, 13.6)],
+    ['door on the cut corner', at.shops(25.7, 0.35)],
+    ['entry of Cloughmore House', at.cloughmore(15.02, 0.9)],
+  ]
+  for (const [name, [x, z]] of open) assert.ok(streetClear(x, z, 0.33), name)
+  const closed: [string, Vec2][] = [
+    ['bay of Overstream House', at.overstream(-0.4, 2.75)],
+    ['bench of The Waterman', at.waterman(2.9, -0.32)],
+    ['wing of The Waterman', at.waterman(7, 13.8)],
+    ['range of Cloughmore House', at.cloughmore(8, 0.6)],
+  ]
+  for (const [name, [x, z]] of closed) assert.ok(!streetClear(x, z, 0.33), name)
 })

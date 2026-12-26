@@ -3,6 +3,7 @@ import type { Kit } from '../kit'
 import { coat, dim, flat, on, panel, slope, wall, type Light, type Look, type Point } from '../regional/defrevilleParts'
 import { apron, chimney, climb, eavesOn, onFront, pitched } from '../regional/mitchamsParts'
 import { downpipe, leaves } from '../regional/tenisonMasonry'
+import { cloughmore } from '../regional/mitchamsPlan'
 import type { BuildingDetail } from './types'
 
 // Cloughmore House, flats on the corner of Trafalgar Street and Victoria Avenue.
@@ -19,16 +20,7 @@ const look: Look = { brick, red: coat('gault:#bd9d80'), stone: '#a3937a', frame:
 const eaves = 5.7,
   pitch = 0.95
 /** Corners of the plan. The wing on the avenue is slightly askew. */
-const nw: Vec2 = [21.22, 0],
-  sw: Vec2 = [22.6, 12.63],
-  se: Vec2 = [17.28, 12.7],
-  inner: Vec2 = [16.9, 6.51],
-  joint = 15.5,
-  set = 0.35
-const cut: [Vec2, Vec2] = [
-  [19.82, 0],
-  [21.36, 1.3],
-]
+const { nw, sw, se, inner, rear, joint, set, entry, cut } = cloughmore
 const sash = (x: number, low: number, w = 0.92): Light => ({ x, w, low, top: low + 1.28, panes: [2, 1], head: 'brick' })
 const door = (x: number): Light => ({ x, w: 0.95, low: 0.04, top: 2.12, panes: 'open', head: 'brick' })
 function plainDoor(k: Kit, x: number) {
@@ -49,9 +41,9 @@ const model: BuildingDetail = {
   roof: 'slate:#666d76',
   eaves,
   mass(k) {
-    onFront(k, [590.5, -1095.8], -3.033, () => {
+    onFront(k, ...cloughmore.front, () => {
       // Range along Trafalgar Street: two pairs of flats, each with its own door.
-      wall(k, [0, set], [joint - 0.95, set], eaves, look, {
+      wall(k, [0, set], [joint - entry.w, set], eaves, look, {
         base: -0.3,
         lights: [sash(0.85, 0.86, 0.8), door(2.5), sash(4.75, 0.86, 0.8), sash(7.35, 0.86, 0.8), door(9.4), sash(12.4, 0.86), sash(2.2, 3.72), sash(6.3, 3.72), sash(8.7, 3.72), sash(12.3, 3.72)],
         more: () => {
@@ -75,14 +67,14 @@ const model: BuildingDetail = {
         },
       })
       // Recessed entry beside the gable, under a white slab.
-      const l = joint - 0.95
+      const l = joint - entry.w
       wall(k, [l, set], [joint, set], eaves, look, { base: 2.35 })
-      wall(k, [l, 1.5], [joint, 1.5], 2.4, look, {
+      wall(k, [l, entry.deep], [joint, entry.deep], 2.4, look, {
         base: -0.3,
         lights: [{ ...door(0.47), w: 0.88 }],
         more: () => plainDoor(k, 0.47),
       })
-      on(k, [l, set], [l, 1.5], (w) => panel(k, 0, w, -0.3, 2.4, 0, brick))
+      on(k, [l, set], [l, entry.deep], (w) => panel(k, 0, w, -0.3, 2.4, 0, brick))
       k.box(joint - 0.475, 2.37, -0.88, 0.95, 0.05, 1.3, '#dddbd3')
       k.box(joint - 0.475, 2.41, -0.3, 0.95, 0.07, 0.24, '#dddbd3')
       k.box(joint - 0.475, -0.05, -0.9, 0.95, 0.09, 1.25, '#8f8a80')
@@ -111,7 +103,7 @@ const model: BuildingDetail = {
         },
       })
       chimney(k, { u: [joint + m - stackHalf, joint + m + stackHalf], v: [0.005, 0.62], foot: shoulder - 0.3, top: 9.15, brick, pots: 5, tint: '#9c5a45', high: 0.3 })
-      on(k, [joint, 1.5], [joint, 0], (d) => panel(k, 0, d, -0.3, 2.75, 0, brick))
+      on(k, [joint, entry.deep], [joint, 0], (d) => panel(k, 0, d, -0.3, 2.75, 0, brick))
       on(k, [joint, set + 0.05], [joint, 0], (d) => panel(k, 0, d, 2.4, eaves, 0, brick))
       // Cut corner of the ground floor, and the slab under the floor above it.
       wall(k, cut[0], cut[1], 2.75, look, { base: -0.35, more: (d) => k.box(d / 2, 0.18, 0.005, 0.26, 0.09, 0.02, '#c9c2b0') })
@@ -140,7 +132,7 @@ const model: BuildingDetail = {
       wall(k, sw, se, [[0, eaves], [south / 2, eaves + (south / 2) * pitch], [south, eaves]], look, { base: -0.4 })
       // Rear of both parts, toward the yard.
       wall(k, se, inner, eaves, look, { base: -0.3, lights: [sash(1.6, 3.72), sash(4.4, 3.72), sash(1.6, 0.86), door(4.3)], more: () => plainDoor(k, 4.3) })
-      wall(k, inner, [0.11, 6.53], eaves, look, {
+      wall(k, inner, rear, eaves, look, {
         base: -0.3,
         lights: [2, 5.4, 10.6, 14].flatMap((x) => [sash(x, 3.72), sash(x, 0.86)]).concat([door(7.6), door(8.9)]),
         more: () => {
@@ -150,7 +142,7 @@ const model: BuildingDetail = {
       })
       const half = (6.52 - set) / 2,
         peak = eaves + half * 0.87
-      wall(k, [0.11, 6.53], [0, set], [[0, eaves], [half, peak], [2 * half, eaves]], look, { base: -0.3 })
+      wall(k, rear, [0, set], [[0, eaves], [half, peak], [2 * half, eaves]], look, { base: -0.3 })
 
       // Slates. The wing along the avenue crosses the range.
       pitched(k, [[-0.1, set - 0.2], [18.2, set - 0.2], [18.2, 6.72], [-0.1, 6.72]], [climb([0, set], [1, set], eaves, 0.87), climb([1, 6.52], [0, 6.52], eaves, 0.87)], slate)
@@ -165,7 +157,7 @@ const model: BuildingDetail = {
       const gutter = '#e8e7e2'
       eavesOn(k, [0, set], [joint, set], eaves - 0.12, 0.16, gutter)
       eavesOn(k, nw, sw, eaves - 0.12, 0.16, gutter)
-      eavesOn(k, inner, [0.11, 6.53], eaves - 0.12, 0.16, gutter)
+      eavesOn(k, inner, rear, eaves - 0.12, 0.16, gutter)
       eavesOn(k, se, inner, eaves - 0.12, 0.16, gutter)
       for (const [u, v] of [
         [8, 5],

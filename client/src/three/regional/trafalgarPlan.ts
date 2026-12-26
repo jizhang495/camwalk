@@ -1,4 +1,5 @@
 import type { Vec2 } from '../../geo'
+import { terrainHeight } from '@camwalk/shared'
 import { bayRing, frameAt, solidBox, solidLine, solidPost, solidQuad, type Solid } from './solidSpans'
 
 // Plots round the north end of Trafalgar Road and Ferry Path. Each plan starts
@@ -71,6 +72,88 @@ export const forecourt = {
   lamp: [2.1, -3.3] as Vec2,
 }
 
+/** The Old Spring: its house, the dining room in front, the porch between, and the rooms behind. */
+export const pub = {
+  long: 12.75,
+  deep: 6.1,
+  room: { from: 7.85, gable: 12.5, to: 17.2, out: -3.75, back: 0.4 },
+  porch: { l: 3.27, r: 4.93, out: 1.1, cheek: 0.2 },
+  /** Kitchens across the back, stores to the south and a range in the middle of the yard. */
+  kitchens: { from: -0.2, to: 10.55 },
+  stores: { from: -0.3, side: 4.1, far: 23.15 },
+  range: { side: 9.1, far: 17.05 },
+  /** Boarded fence round the open yard. */
+  fence: [
+    [17.1, 10.7],
+    [16.1, 13],
+    [9.2, 13.05],
+  ] as Vec2[],
+  /** A table with four chairs, and two pots of bamboo. */
+  table: { u: 6.3, out: 1.9, turn: 0.5 },
+  pots: { at: [3.0, 5.2], out: 1.45 },
+}
+
+/** Set-back shop in the row of Nelson Court: its ends and how far its front stands behind the others. */
+export const setBackShop = { from: 10.2, to: 15.4, set: 0.95 }
+/** North block of the flats, its front bent twice, then the south block up to its tall corner. */
+export const courtFlats = {
+  deep: 10.4,
+  rooms: { w: 2.2, front: 0.02 },
+  north: [
+    [2.2, 1.0],
+    [5.7, 1.35],
+    [10.4, 0.95],
+  ] as Vec2[],
+  /** The white stair between the blocks. */
+  stair: 2.6,
+  south: [
+    [12.2, 1.25],
+    [14.95, 1.0],
+    [17.6, 0.05],
+  ] as Vec2[],
+  /** Wall of the passage to the cycles, beside that corner. */
+  passage: [
+    [17.6, 1.72],
+    [21.5, 1.82],
+  ] as Vec2[],
+  /** The lower wing in the south-east corner. */
+  wing: [
+    [17.35, 10.4],
+    [21.6, 10.4],
+    [21.95, 17.3],
+    [17.27, 17.15],
+  ] as Vec2[],
+}
+
+/** Ground floor of 56-58 Chesterton Road, from Trafalgar Road round to the main road. */
+const bend: [Vec2, Vec2, Vec2] = [
+  [-0.93, 3.15],
+  [-1.92, 0],
+  [1, 0],
+]
+export const cornerBlock = { wide: 11.93, back: 6.45, side: 0.12 }
+export const cornerSteps = 10
+export const cornerCurve = Array.from({ length: cornerSteps + 1 }, (_, i): Vec2 => {
+  const t = i / cornerSteps
+  const mix = (n: 0 | 1) => (1 - t) ** 2 * bend[0][n] + 2 * t * (1 - t) * bend[1][n] + t * t * bend[2][n]
+  return [mix(0), mix(1)]
+})
+/** Its two-storey end on Trafalgar Road. */
+export const cornerWing = { front: 15.66, step: 21.7, far: 26.08, inner: 6.35, outer: 5.72, west: 12.02 }
+
+type Bed = { front: Front; from: Vec2; to: Vec2; high: number; n: number }
+/** Close rows of shrubs before that wing, and in the court of Nelson Court. */
+export const cornerBeds: Bed[] = [
+  { front: 'corner', from: [5.15, 15.9], to: [5.15, 19.7], high: 0.8, n: 5 },
+  { front: 'corner', from: [5.75, 22], to: [5.85, 25.8], high: 0.8, n: 5 },
+]
+export const courtBed: Bed = { front: 'court', from: [20.6, -7.6], to: [21.6, -1.6], high: 1.05, n: 5 }
+
+/** Rear wall of 2a Trafalgar Road and its two ends, which follow the outline. */
+export const cottageBack = 7.15
+export const cottageNorth = (v: number) => -0.3 * v
+export const cottageSouth = (v: number) => 7.3 - 0.05 * v
+
 /** Gate and post boxes of Nelson Court between its wing and 2a Trafalgar Road. */
 export const nelsonGate = { u: 35.2, v: [11.68, 13.93] as Vec2 }
 
@@ -90,6 +173,22 @@ export const springfieldWall: { side: Vec2[]; front: Vec2[]; pier: Vec2 } = {
 }
 /** Stone bays on its street front: their middles, half the width at the wall and in front, and depth. */
 export const springfieldBays = { at: [2.9, 6.6], half: 1.28, front: 0.74, out: 0.95 }
+/** The house of Springfield Court, the link behind it and the flats which stand over the parking. */
+export const springfieldPlan = {
+  wide: 10.6,
+  deep: 8.3,
+  link: 5.4,
+  east: 7.5,
+  from: 9.6,
+  to: 24.6,
+  /** Ceiling of the parking, and how far its rear wall stands inside the end of the flats. */
+  floor: 2.85,
+  end: 0.25,
+  piers: [9.85, 14.4, 19.6, 24.35],
+  /** Three stone bays on the west side. */
+  towers: { at: [14.2, 18.3, 22.4], half: 1.18, front: 0.66, out: 0.85 },
+  store: { u: [9.55, 11.15] as Vec2, v: [18.6, 24.6] as Vec2, high: 2.75 },
+}
 /** Bench and young tree in the court of Nelson Court, in the frame of its flats. */
 export const courtBench = { u: 19.2, v: -6.6, turn: 0.5, w: 2.1, d: 0.5 }
 export const courtTree: Vec2 = [17.9, -3.9]
@@ -100,8 +199,200 @@ const spring = onMap('spring'),
   parade = onMap('parade'),
   springfield = onMap('springfield'),
   court = onMap('court'),
-  cottage = onMap('cottage')
+  cottage = onMap('cottage'),
+  corner = onMap('corner')
+
+/** Walls which people meet, where they leave the mapped outlines. */
+export const trafalgarRings: [id: string, ring: Vec2[]][] = [
+  [
+    'w110256313',
+    (
+      [
+        [0, 0],
+        [pub.room.from, 0],
+        [pub.room.from, pub.room.out],
+        [pub.room.to, pub.room.out],
+        [pub.room.to, pub.kitchens.to],
+        ...pub.fence,
+        [pub.range.side, pub.fence[2][1]],
+        [pub.range.side, pub.range.far],
+        [pub.stores.side, pub.range.far],
+        [pub.stores.side, pub.stores.far],
+        [pub.stores.from, pub.stores.far],
+        [pub.kitchens.from, pub.kitchens.to],
+        [pub.kitchens.from, pub.deep],
+        [0, pub.deep],
+      ] as Vec2[]
+    ).map(([u, v]) => spring(u, v)),
+  ],
+  [
+    'w166374878',
+    [
+      ...(
+        [
+          [33.08, 0],
+          [36.49, 11.6],
+          [29.45, 11.72],
+          [29.3, 8.94],
+          [27.5, 8.92],
+        ] as Vec2[]
+      ).map(([u, v]) => parade(u, v)),
+      ...(
+        [
+          [0, courtFlats.rooms.front],
+          [courtFlats.rooms.w, courtFlats.rooms.front],
+          ...courtFlats.north,
+          [courtFlats.north[2][0], courtFlats.stair],
+          [courtFlats.south[0][0], courtFlats.stair],
+          ...courtFlats.south,
+          ...courtFlats.passage,
+          ...courtFlats.wing.slice(1),
+          courtFlats.wing[0],
+          [13.4, courtFlats.deep],
+        ] as Vec2[]
+      ).map(([u, v]) => court(u, v)),
+      ...(
+        [
+          [16.6, 22.4],
+          [11.4, 22.35],
+          [11, 12.8],
+          [4.71, 12.95],
+          [0, 0],
+          [setBackShop.from, 0],
+          [setBackShop.from, setBackShop.set],
+          [setBackShop.to, setBackShop.set],
+          [setBackShop.to, 0],
+        ] as Vec2[]
+      ).map(([u, v]) => parade(u, v)),
+    ],
+  ],
+  [
+    'w879332859',
+    (
+      [
+        [cornerBlock.side, cornerBlock.back],
+        ...cornerCurve,
+        [cornerBlock.wide, 0],
+        [cornerBlock.wide, cornerBlock.back - 0.2],
+      ] as Vec2[]
+    ).map(([u, v]) => corner(u, v)),
+  ],
+  [
+    'w879332856',
+    (
+      [
+        [cornerWing.outer, cornerWing.front],
+        [cornerWing.outer, cornerWing.step],
+        [cornerWing.inner, cornerWing.step],
+        [cornerWing.inner, cornerWing.far],
+        [cornerWing.west, cornerWing.far],
+        [cornerWing.west, cornerWing.front],
+      ] as Vec2[]
+    ).map(([u, v]) => corner(u, v)),
+  ],
+  [
+    'w166374926',
+    (
+      [
+        [0, 0],
+        [cottageSouth(0), 0],
+        [cottageSouth(cottageBack), cottageBack],
+        [cottageNorth(cottageBack), cottageBack],
+      ] as Vec2[]
+    ).map(([u, v]) => cottage(u, v)),
+  ],
+  // The parking under the flats is open to the yard, between its two brick ends.
+  [
+    'w179632963',
+    (({ wide, deep, link, east, from, to, end }) =>
+      (
+        [
+          [0, 0],
+          [wide, 0],
+          [wide, deep],
+          [link, deep],
+          [link, from],
+          [east, from],
+          [east, from + 0.05],
+          [0.05, from + 0.05],
+          [0.05, to - end],
+          [east, to - end],
+          [east, to],
+          [0, to],
+        ] as Vec2[]
+      ).map(([u, v]) => springfield(u, v)))(springfieldPlan),
+  ],
+]
+/** The flats over the parking of Springfield Court, as a ceiling for the camera. */
+export const springfieldCeiling = (() => {
+  const { east, from, to, floor } = springfieldPlan
+  const roof = (
+    [
+      [0, from],
+      [east, from],
+      [east, to],
+      [0, to],
+    ] as Vec2[]
+  ).map(([u, v]) => springfield(u, v))
+  const ground = terrainHeight(...springfield(east / 2, (from + to) / 2))
+  return { roof, low: ground + floor, high: ground + 7.3 }
+})()
+
+/** A row of shrubs so close that nobody steps between them. */
+const bedSolid = (id: string, { front, from, to, high, n }: Bed) =>
+  solidLine(
+    id,
+    [from, to].map(([u, v]) => onMap(front)(u, v)),
+    0.7 * Math.min(1.3, (1.25 * Math.hypot(to[0] - from[0], to[1] - from[1])) / n),
+    high
+  )
+const onPub = (() => {
+  const { x, z, yaw } = place('spring')
+  return frameAt([x, z], yaw)
+})()
+const tableAt = frameAt(onPub(pub.table.u, pub.table.out), place('spring').yaw + pub.table.turn)
+
 export const trafalgarSolids: Solid[] = [
+  // Brick cheeks of the porch, the table with a chair on each side, and the pots.
+  ...[pub.porch.l + pub.porch.cheek / 2, pub.porch.r - pub.porch.cheek / 2].map((u, i) =>
+    solidBox('spring-porch-' + i, onPub, u, pub.porch.out / 2, pub.porch.cheek, pub.porch.out, 2.2)
+  ),
+  solidBox('spring-table-0', tableAt, 0, 0, 1.86, 0.76, 0.9),
+  solidBox('spring-table-1', tableAt, 0, 0, 0.76, 1.86, 0.9),
+  ...pub.pots.at.map((u, i) => solidPost('spring-pot-' + i, onPub(u, pub.pots.out), 0.42, 1.17, place('spring').yaw)),
+  ...cornerBeds.flatMap((bed, i) => bedSolid('corner-bed-' + i, bed)),
+  ...bedSolid('nelson-bed', courtBed),
+  // Under and beside the flats of Springfield Court.
+  ...springfieldPlan.piers.map((v, i) =>
+    solidQuad(
+      'springfield-pier-' + i,
+      (
+        [
+          [springfieldPlan.east - 0.6, v - 0.25],
+          [springfieldPlan.east, v - 0.25],
+          [springfieldPlan.east, v + 0.25],
+          [springfieldPlan.east - 0.6, v + 0.25],
+        ] as [Vec2, Vec2, Vec2, Vec2]
+      ).map(([u, w]) => springfield(u, w)) as [Vec2, Vec2, Vec2, Vec2],
+      springfieldPlan.floor
+    )
+  ),
+  ...springfieldPlan.towers.at.map((v, i) => {
+    const [a, b, c, d] = bayRing(v, springfieldPlan.towers).map(([along, out]) => springfield(out, along))
+    return solidQuad('springfield-tower-' + i, [a, b, c, d], 8)
+  }),
+  (() => {
+    const {
+      u: [l, r],
+      v: [near, far],
+      high,
+    } = springfieldPlan.store
+    return solidQuad(
+      'springfield-store',
+      [springfield(l, near), springfield(r, near), springfield(r, far), springfield(l, far)],
+      high
+    )
+  })(),
   ...solidLine(
     'spring-wall',
     forecourt.wall.map((u) => spring(u, forecourt.line)),

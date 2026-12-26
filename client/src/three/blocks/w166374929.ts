@@ -228,6 +228,8 @@ function flats(k: Kit) {
     ]),
   })
   wall(k, [5.6, b0], [5.6, back], 6.7, look, { base: -0.3 })
+  // The end of the strip between the two roofs.
+  wall(k, [wide, back], [wide, b0], 6.7, look, { base: 2.6 })
   slope(k, [[5.6, 6.68, -back + 0.35], [wide, 6.68, -back + 0.35], [wide, 6.68, -b0 - 0.1], [5.6, 6.68, -b0 - 0.1]], flat(lead))
   const lean = (top - low) / (mid - b0)
   pitched(k, [[5.45, b0 - 0.1], [wide + 0.02, b0 - 0.1], [wide + 0.02, b1 + 0.15], [5.45, b1 + 0.15]], [climb([0, b0], [1, b0], low, lean), climb([1, b1], [0, b1], low, lean)], slate)
