@@ -66,13 +66,13 @@ function leaf(k: Kit, line: Vec2[], high: number) {
 function wall(k: Kit, line: Vec2[], high: number) {
   along(k, line, 1.85, (size, _, last) => {
     for (const x of last ? [-size / 2, size / 2] : [-size / 2])
-      k.box(x, high / 2 - 0.05, 0.02, 0.15, high + 0.16, 0.18, 'aggregate:#d3cec2')
-    k.box(0, high / 2 - 0.1, 0, size, high + 0.1, 0.07, 'aggregate:#c3bbab')
-    k.box(0, high - 0.02, 0.01, size, 0.09, 0.13, 'aggregate:#d3cec2')
+      k.box(x, high / 2 - 0.05, 0.02, 0.15, high + 0.16, 0.18, 'plaster:#cbc5b8')
+    k.box(0, high / 2 - 0.1, 0, size, high + 0.1, 0.07, 'plaster:#a99f8f')
+    k.box(0, high - 0.02, 0.01, size, 0.09, 0.13, 'plaster:#cbc5b8')
     // Joints between the upright slabs.
     const n = Math.round(size / 0.3)
     for (let i = 1; i < n; i++)
-      k.box((i / n - 0.5) * size, high / 2 - 0.1, 0.037, 0.018, high - 0.06, 0.006, '#8b8375')
+      k.box((i / n - 0.5) * size, high / 2 - 0.1, 0.037, 0.018, high - 0.06, 0.006, '#7f776a')
   })
 }
 

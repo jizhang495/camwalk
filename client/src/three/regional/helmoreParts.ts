@@ -3,7 +3,7 @@ import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
 import type { Feature } from '../../geo'
 import { deck, onWall } from './matthewSchoolParts'
-import { block, box, walling, type Light } from './tramYardParts'
+import { block, box, scanOf, tinted, walling, type Light } from './tramYardParts'
 import { along } from './wallFrame'
 
 // Bays of the Helmore Building of 1983, Anglia Ruskin University: buff brick
@@ -141,11 +141,13 @@ export function banner(k: Kit, x: number, y: number) {
 
 /** A solid with one profile, given as [out, up], from X to X. The last edge is left open. */
 export function wedge(k: Kit, l: number, r: number, profile: Vec2[], side: string, top: (i: number) => string) {
-  for (const x of [l, r])
-    for (let i = 2; i < profile.length; i++) {
-      const [a, b, c] = [profile[0], profile[i - 1], profile[i]]
-      k.tri([x, a[1], a[0]], [x, b[1], b[0]], [x, c[1], c[0]], side, [a, b, c])
-    }
+  tinted(k, side, (scan) => {
+    for (const x of [l, r])
+      for (let i = 2; i < profile.length; i++) {
+        const [a, b, c] = [profile[0], profile[i - 1], profile[i]]
+        k.tri([x, a[1], a[0]], [x, b[1], b[0]], [x, c[1], c[0]], scan, [a, b, c])
+      }
+  })
   let up = 0
   profile.slice(1).forEach(([z, y], i) => {
     const [a, b] = profile[i],
@@ -156,11 +158,13 @@ export function wedge(k: Kit, l: number, r: number, profile: Vec2[], side: strin
       [r, up + run],
       [l, up + run],
     ]
-    k.tri([l, b, a], [r, b, a], [r, y, z], top(i), [uv[0], uv[1], uv[2]])
-    k.tri([l, b, a], [r, y, z], [l, y, z], top(i), [uv[0], uv[2], uv[3]])
+    tinted(k, top(i), (scan) => {
+      k.tri([l, b, a], [r, b, a], [r, y, z], scan, [uv[0], uv[1], uv[2]])
+      k.tri([l, b, a], [r, y, z], [l, y, z], scan, [uv[0], uv[2], uv[3]])
+    })
     up += run
   })
 }
 
-export { along, block, box, deck, foundationLevel, onWall, walling }
+export { along, block, box, deck, foundationLevel, onWall, scanOf, walling }
 export type { Feature }

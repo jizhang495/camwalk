@@ -18,6 +18,7 @@ import {
   plant,
   plinthBrick,
   render,
+  scanOf,
   steel,
   weathered,
   wedge,
@@ -63,7 +64,7 @@ function pier(k: Kit, foot: number) {
   const rib = 0.5,
     groove = 0.3
   // The splay behind the ribs.
-  k.box(0, (foot + pierTop) / 2, -0.32, 0.36, pierTop - foot, 0.7, 'gault:#8a7259')
+  k.box(0, (foot + pierTop) / 2, -0.32, 0.36, pierTop - foot, 0.7, scanOf('gault:#8a7259'))
   for (const s of [-1, 1])
     block(k, s * (groove / 2 + rib / 2), (foot + pierTop) / 2, -0.2, rib, pierTop - foot, 0.8, buff)
   k.box(0, pierTop + 0.06, -0.18, 1.42, 0.12, 0.92, weathered)
@@ -116,7 +117,7 @@ function lowBlock(k: Kit, l: number, r: number, out: number, foot: number) {
 function ground(k: Kit) {
   const { from, to, near, far, high, tread, risers } = terrace,
     flag = 'flags:#c9b9a6',
-    edge = 'aggregate:#cfc8ba'
+    edge = 'plaster:#c4bdaf'
   const at = (s: number, out: number, y: number): [number, number, number] => {
     const [x, z] = road.map([s, -out])
     return [x, y, z]
@@ -191,7 +192,7 @@ function ground(k: Kit) {
   rigid(k, terraceY(totem.s, totem.out), () =>
     k.at(tx, 0, tz, yawOf(road.map([0, 0]), road.map([0, -1])), () => {
       const { w, d, h } = totem
-      k.box(0, 0.09, 0, w + 0.5, 0.18, d + 0.5, buff)
+      k.box(0, 0.09, 0, w + 0.5, 0.18, d + 0.5, scanOf(buff))
       k.box(0, 0.2, 0, w + 0.56, 0.05, d + 0.56, 'metal:#3b4145')
       k.box(0, 0.36, 0, w + 0.03, 0.32, d + 0.03, 'metal:#4b5257')
       k.box(0, h / 2 + 0.15, 0, w, h - 0.3, d, 'enamel:#c9ced3')
@@ -332,7 +333,7 @@ const model: BuildingDetail = {
       along(k, a, ring[(i + 1) % ring.length], (w) => {
         if (i === 3) return
         k.box(w / 2, top + 0.02, -0.12, w + 0.08, 0.12, 0.36, 'metal:#3d3f41')
-        k.box(w / 2, top - 0.17, -0.28, w - 0.2, 0.3, 0.03, buff)
+        k.box(w / 2, top - 0.17, -0.28, w - 0.2, 0.3, 0.03, scanOf(buff))
       })
     )
     along(k, ...yard, (w) => {

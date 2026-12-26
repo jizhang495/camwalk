@@ -11,7 +11,7 @@ import { along } from './wallFrame'
 // St Matthew's Primary School. Painters work in the frame of a wall: X from
 // its left end as seen from outside, Y above the foundation, +Z outdoors.
 export const cream = 'gault:#c3aa89',
-  band = 'portland:#ddcdae',
+  band = 'matte:#d9c9a2',
   greyBrick = 'gault:#77746f',
   frameGrey = 'metal:#4c5359',
   panelGrey = 'enamel:#5d656c',
