@@ -1,3 +1,5 @@
+import { kerbside } from '../regional/castleEndGround'
+import { aprons } from '../regional/castleRowPlan'
 import { no53 } from '../regional/castleRowShops'
 import { onFront } from '../regional/gwydirParts'
 import type { BuildingDetail } from './types'
@@ -14,6 +16,7 @@ export default {
   mass: (k, b) => {
     if (b.points.length !== 7) return false
     onFront(k, b, 4, (s) => no53(k, s))
+    if (k.scope === 'district') kerbside(k, aprons.no53.line, aprons.no53.roads)
     return true
   },
 } satisfies BuildingDetail

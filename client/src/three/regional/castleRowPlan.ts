@@ -151,7 +151,20 @@ export const tubs: [x: number, w: number, d: number][] = [
   [9.35, 0.6, 0.6],
   [11.55, 0.6, 0.6],
 ]
-const shopEdges: Solid[] = tubs.map(([x, w, d], i) => solidBox('castle-45-tub-' + i, shop, x, 0.04 + d / 2, w, d, 1))
+/** Hoops for cycles on the pavement, set askew: along the front, out from it, and whether one is in use. */
+export const hoops: [x: number, z: number, used: boolean][] = [
+  [10.9, 2.75, true],
+  [12.3, 2.8, true],
+  [13.7, 2.85, false],
+  [15.1, 2.9, true],
+]
+export const hoopYaw = yawOf(...shopLine) + 0.95
+const shopEdges: Solid[] = [
+  ...tubs.map(([x, w, d], i) => solidBox('castle-45-tub-' + i, shop, x, 0.04 + d / 2, w, d, 1)),
+  ...hoops.map(([x, z, used], i) =>
+    solidBox('castle-45-hoop-' + i, frameAt(shop(x, z), hoopYaw), 0, 0, used ? 1.6 : 0.78, used ? 0.42 : 0.07, used ? 1 : 0.78) // prettier-ignore
+  ),
+]
 
 /** Wall of the garden beside 13 St Peter's Street, on the mapped line w146202985, with its gate shut. */
 export const gardenWall: Vec2[] = [
@@ -170,3 +183,16 @@ export const castleRowEdges: Solid[] = [
   ...shopEdges,
   ...solidLine('st-peters-13-wall', gardenWall, 0.24, gardenWallHigh),
 ]
+
+/** Paving from these fronts to the pavement of the named roads, which the photographs show without grass. */
+type Apron = { line: Vec2[]; roads: string[] }
+const castleStreet = ['w431083497', 'w1011198772', 'w1426200051'],
+  stPeters = ['w1113776312', 'w148815880'],
+  castleRow = ['w3994556', 'w3994558']
+export const aprons = {
+  pub: { line: [pubLine[0], pubLine[1], shopLine[1]], roads: castleStreet },
+  no53: { line: [[-312.3, -938.3], [-315.2, -947.7]], roads: castleStreet }, // prettier-ignore
+  row: { line: [[-328.4, -907], [-323.1, -914.5], flatsFront[1]], roads: castleRow },
+  garbett: { line: [[-325, -866.3], [-316.9, -859.3]], roads: stPeters }, // prettier-ignore
+  pair: { line: [[-340.2, -879.4], [-329, -869.9]], roads: stPeters }, // prettier-ignore
+} satisfies Record<string, Apron>

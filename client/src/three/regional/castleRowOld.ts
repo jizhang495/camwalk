@@ -101,12 +101,12 @@ export function no13(k: Kit, s: Site) {
     x = 1.45
   for (const t of [-1, 1]) k.box(x + t * (wide / 2 - 0.04), (base + head) / 2, f - 0.85, 0.08, head - base + 0.1, 1.7, '#3b4043') // prettier-ignore
   lights(k, { x, w: wide - 0.16, low: base + 0.06, top: head, deep: -f + 0.02 }, { frame: white, parts: 2 })
-  k.box(x, base + 0.02, f + 0.05, wide, 0.08, 0.14, white)
+  k.box(x, base + 0.02, f + 0.05, wide, 0.08, 0.14, '#2f3437')
   k.tri([x - wide / 2, head, f], [x + wide / 2, head, f], [x, tip, f], '#454a4d')
   for (const t of [-1, 1]) {
     const run = Math.hypot(wide / 2 + 0.14, tip - head + 0.08)
     k.box(x + (t * (wide / 2 + 0.12)) / 2, (head + tip) / 2 + 0.03, f - 0.8, run, 0.06, 1.95, '#5b6266', 0, 0, -t * Math.atan2(tip - head, wide / 2)) // prettier-ignore
-    k.box(x + (t * (wide / 2 + 0.1)) / 2, (head + tip) / 2 - 0.01, f + 0.17, run, 0.12, 0.05, white, 0, 0, -t * Math.atan2(tip - head, wide / 2)) // prettier-ignore
+    k.box(x + (t * (wide / 2 + 0.1)) / 2, (head + tip) / 2 - 0.01, f + 0.17, run, 0.14, 0.05, '#2b3033', 0, 0, -t * Math.atan2(tip - head, wide / 2)) // prettier-ignore
   }
   k.at(3.55, d + (o + 1.25) * slope, -1.25, 0, () => {
     const tilt = Math.atan(slope)
@@ -117,8 +117,8 @@ export function no13(k: Kit, s: Site) {
   stack(k, { x: 0.3, z: -2.9, wide: 0.58, long: 1.5, low: join, top: y + 10.3, pots: 4, brick: old, clay: '#b3714f' })
 }
 
-const red = coat('brick:#96584a'),
-  darkRed = coat('brick:#8a4a3c'),
+const red = coat('brick:#a88672'),
+  darkRed = coat('brick:#97604c'),
   bluish = '#4a4243'
 /** Pale headers among the red bricks, as sheets a little proud of the wall. */
 function speckle(k: Kit, w: number, low: number, high: number, holes: [number, number, number, number][], seed: number) {
@@ -127,11 +127,11 @@ function speckle(k: Kit, w: number, low: number, high: number, holes: [number, n
     for (let i = 0; i * 0.225 < w - 0.3; i++) {
       const n = Math.sin(i * 12.9898 + j * 78.233 + seed) * 43758.5453,
         r = n - Math.floor(n)
-      if (r > 0.13) continue
+      if (r > 0.22) continue
       const x = 0.12 + i * 0.225 + (j % 2) * 0.112,
         y = low + j * 0.075
       if (holes.some(([a, b, c, d]) => x > a - 0.16 && x < b + 0.05 && y > c - 0.2 && y < d + 0.24)) continue
-      sheet(k, x, x + 0.1, y + 0.006, y + 0.067, 0.004, ['#b99b80', '#c3ab8f', '#7a4a44'][Math.floor(r * 23)])
+      sheet(k, x, x + 0.1, y + 0.006, y + 0.067, 0.004, ['#c4ae94', '#8a5a4c', '#cdbb9f', '#7b625a', '#b98f76'][Math.floor(r * 22)])
     }
 }
 const redSash = (at: number, w: number, low: number, top: number): Item => ({

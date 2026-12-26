@@ -9,7 +9,7 @@ import { coat, dim, panel, type Coat, type Point } from './homeFinish'
 // sills, white casements, brown tiles on dark rafter feet and gables with brick copings.
 // Seen in the sale pictures of a flat there, September 2024:
 // https://www.rightmove.co.uk/properties/150797357
-export const buff = coat('gault:#b59a70'),
+export const buff = coat('gault:#b29b76'),
   brownTiles = coat('plain:#57483d'),
   edgeBrick = '#8a7658',
   coping = '#94805f',
@@ -213,3 +213,21 @@ export function eavesRing(ring: Vec2[], out: number): Vec2[] {
     return [p[0] + (out * (d - b)) / det, p[1] + (out * (a - c)) / det]
   })
 }
+
+/** Free wall of brick from P to Q in place, HIGH over the ground, with a coping of bricks on edge. */
+export function brickRun(k: Kit, p: Vec2, q: Vec2, high: number, wide: number, c: Coat, cap = edgeBrick) {
+  const n = Math.hypot(q[0] - p[0], q[1] - p[1]),
+    yaw = Math.atan2(p[1] - q[1], q[0] - p[0]),
+    m = Math.max(1, Math.round(n / 1.4))
+  k.at((p[0] + q[0]) / 2, 0, (p[1] + q[1]) / 2, yaw, () => {
+    for (const turn of [0, Math.PI])
+      k.at(0, 0, 0, turn, () => {
+        for (let i = 0; i < m; i++) panel(k, -n / 2 + (i * n) / m, -n / 2 + ((i + 1) * n) / m, -0.3, high, wide / 2, c)
+        panel2(k, n / 2, wide, high, c)
+      })
+    for (let i = 0; i < m; i++) k.box(((i + 0.5) / m - 0.5) * n, high + 0.035, 0, n / m, 0.09, wide + 0.05, i % 2 ? cap : dim(cap, 0.94)) // prettier-ignore
+  })
+}
+/** End of a free wall. */
+const panel2 = (k: Kit, x: number, wide: number, high: number, c: Coat) =>
+  k.at(x, 0, 0, Math.PI / 2, () => panel(k, -wide / 2, wide / 2, -0.3, high, 0, c))

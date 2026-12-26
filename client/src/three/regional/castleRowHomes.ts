@@ -180,7 +180,9 @@ export function terrace14(k: Kit, s: Site) {
   const low: Point = [wing - 0.05, d, rear + 0.05]
   lay([wing - 0.05, d, a[1] + 0.12], low, apex, end)
   lay(low, [2.3, d, rear - o], [2.3, top, m], apex)
-  lay([2.3, d, rear - o], [2.3, d - 0.15, p7[1] - o], [0.12, d - 0.15, p8[1] - o], [0.12, top, m], [2.3, top, m])
+  // The end house is a little deeper, so its slope runs on lower.
+  const on = d - ((top - d) * 0.42) / (m - rear + o)
+  lay([2.3, on, rear - o - 0.42], [0.12, on, rear - o - 0.42], [0.12, top, m], [2.3, top, m])
   leans([wing, eave - 0.05, a[1] - 0.22], [p4[0], eave - 0.05, p4[1] - 0.22], [p4[0], join, rear], [wing, join, rear])
   leans([p5[0] + 0.12, eave - 0.05, p5[1] - 0.22], [p6[0] - 0.12, eave - 0.05, p6[1] - 0.22], [p6[0] - 0.12, join, rear], [p5[0] + 0.12, join, rear]) // prettier-ignore
   for (const [y0, x0, x1] of [[join, p6[0], wing]]) k.box((x0 + x1) / 2, y0 + 0.03, rear - 0.03, x1 - x0, 0.12, 0.05, lead) // prettier-ignore

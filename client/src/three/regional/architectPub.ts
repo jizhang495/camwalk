@@ -15,13 +15,13 @@ import { coat, dim, panel, sheet, type Coat } from './homeFinish'
 // https://www.rightmove.co.uk/properties/89738928 (June 2026, the back from the air).
 // Measured: ridge, eaves and the low back in the Environment Agency 1 m survey of
 // 11 December 2019. Estimates: chimney tops, the yard side and the windows at the back.
-const brick = coat('brick:#8f4c3b'),
-  nog = '#8a4735',
-  tiles = coat('plain:#54443a'),
-  flatBrick = coat('brick:#86493a'),
-  board1 = '#8e9ea9',
+const brick = coat('brick:#8c5f4a'),
+  nog = '#86503c',
+  tiles = coat('plain:#483b34'),
+  flatBrick = coat('brick:#7c4f3e'),
+  board1 = '#a9b9ba',
   timber = '#4b545d',
-  frame = '#8d999f',
+  frame = '#b3c0c1',
   black = '#23262a',
   stone = '#8b8072'
 const all: [number, Coat][] = [[99, brick]]
@@ -291,8 +291,8 @@ function front(k: Kit, s: Site, y: number, { w, beam, eaves }: { w: number; beam
         k.box(x > 6 ? 8.3 : 4.02, y + 1.55, 0.135, 0.32, 0.44, 0.04, '#e6e4dc')
         k.box(x > 6 ? 8.3 : 4.02, y + 1.55, 0.157, 0.26, 0.37, 0.006, '#cfccc1')
       }
-      k.sign((way[0] + way[1]) / 2, y + 2.55, 0.17, 3.5, 0.36, 'ARCHITECT', '#efeee8', '#2f3338', 0, { font: 'Georgia', height: 0.78, border: false, weight: 700, tracking: 0.17 }) // prettier-ignore
-      k.box((way[0] + way[1]) / 2, y + 2.55, 0.08, 3.62, 0.42, 0.16, '#2f3338')
+      k.sign((way[0] + way[1]) / 2, y + 2.55, 0.17, 3.5, 0.36, 'ARCHITECT', '#24272b', '#f6f2e6', 0, { font: 'Georgia', height: 0.78, border: false, weight: 700, tracking: 0.17 }) // prettier-ignore
+      k.box((way[0] + way[1]) / 2, y + 2.55, 0.08, 3.62, 0.42, 0.16, '#24272b')
       // Middle of the first floor: herringbone between timbers, and the boxed window.
       const [a, b] = [l, r],
         m = (a + b) / 2,
@@ -333,7 +333,7 @@ function box(k: Kit, m: number, low: number, top: number) {
     k.box(m + t * 0.62, low - 0.22, 0.12, 0.09, 0.34, 0.12, black, 0.4)
   }
   const o: Opening = { x: m, w: w - 0.16, low: low + 0.02, top: top - 0.02, deep: -out + 0.05 }
-  lights(k, o, { frame: '#cfd3d1', parts: 4, glass: 'glass:#39434d' })
+  lights(k, o, { frame: '#e2e6e3', parts: 4, glass: 'glass:#39434d' })
   leads(k, o, 4, low)
 }
 /** Arm with the round board of the pub over the middle of the front. */

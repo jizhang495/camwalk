@@ -1,8 +1,9 @@
 import type { Vec2 } from '../../geo'
 import { terrain, type Kit } from '../kit'
 import { yawOf } from '../streetPlan'
-import { gardenWall, gardenWallHigh } from './castleRowPlan'
-import { roofOf } from './castleRowParts'
+import { kerbside } from './castleEndGround'
+import { aprons, gardenWall, gardenWallHigh } from './castleRowPlan'
+import { brickRun, roofOf } from './castleRowParts'
 import { archBricks, downpipe, side, type Item } from './catharineParts'
 import { sash, type Opening, type Site } from './gwydirParts'
 import { coat, dim, sheet, type Coat, type Point } from './homeFinish'
@@ -309,23 +310,22 @@ export function garage13(k: Kit, s: Site) {
 
 /** Brick wall of the garden on its mapped line, with the timber gate beside the garage. */
 export function yardWall(k: Kit) {
+  kerbside(k, aprons.garbett.line, aprons.garbett.roads)
+  const cream = coat('gault:#ad9468')
   gardenWall.slice(1).forEach((q, i) => {
     const p = gardenWall[i],
       n = Math.hypot(q[0] - p[0], q[1] - p[1])
+    if (i !== 4) return void terrain(k, () => brickRun(k, p, q, gardenWallHigh, 0.215, cream, '#7b6a50'))
+    // Boarded leaves close the last opening.
+    const steps = Math.max(1, Math.round(n / 1.2))
     terrain(k, () =>
       k.at(p[0], 0, p[1], yawOf(p, q), () => {
-        const gate = i === 4
-        const steps = Math.max(1, Math.round(n / 1.2))
         for (let j = 0; j < steps; j++) {
           const x = ((j + 0.5) / steps) * n
-          if (gate) {
-            k.box(x, gardenWallHigh / 2 + 0.05, 0, n / steps - 0.02, gardenWallHigh + 0.1, 0.09, orange)
-            for (let b = 0; b < 8; b++) k.box(x + ((b + 0.5) / 8 - 0.5) * (n / steps), gardenWallHigh / 2 + 0.05, 0.05, 0.01, gardenWallHigh, 0.012, dim(orange, 0.6)) // prettier-ignore
-            k.box(x, gardenWallHigh + 0.12, 0, n / steps, 0.06, 0.13, dim(orange, 0.8))
-          } else {
-            k.box(x, gardenWallHigh / 2 - 0.15, 0, n / steps, gardenWallHigh + 0.3, 0.215, 'gault:#a98f63')
-            k.box(x, gardenWallHigh + 0.03, 0, n / steps, 0.075, 0.25, '#7b6a50')
-          }
+          k.box(x, gardenWallHigh / 2 + 0.05, 0, n / steps - 0.02, gardenWallHigh + 0.1, 0.09, orange)
+          for (const t of [-1, 1])
+            for (let b = 0; b < 8; b++) k.box(x + ((b + 0.5) / 8 - 0.5) * (n / steps), gardenWallHigh / 2 + 0.05, t * 0.047, 0.01, gardenWallHigh, 0.012, dim(orange, 0.6)) // prettier-ignore
+          k.box(x, gardenWallHigh + 0.12, 0, n / steps, 0.06, 0.13, dim(orange, 0.8))
         }
       })
     )

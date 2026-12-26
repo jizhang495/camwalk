@@ -2,9 +2,10 @@ import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import { terrain, type Kit } from '../kit'
 import { yawOf } from '../streetPlan'
-import { bush } from './castleEndGround'
+import { bush, kerbside } from './castleEndGround'
 import {
   bands,
+  brickRun,
   brownTiles,
   buff,
   cantedBay,
@@ -17,7 +18,7 @@ import {
   rafterFeet,
   roofOf,
 } from './castleRowParts'
-import { deck, deckPosts, flatsAt, flatsBed, flatsFront, portCars, portLevel, rear, row } from './castleRowPlan'
+import { aprons, deck, deckPosts, flatsAt, flatsBed, flatsFront, portCars, portLevel, rear, row } from './castleRowPlan'
 import { downpipe, ground, side, type Item } from './catharineParts'
 import { stack, type Site } from './gwydirParts'
 import { coat, dim, type Point } from './homeFinish'
@@ -319,18 +320,12 @@ export function flatsGround(k: Kit) {
   parked(k, portCars.map(({ x, z, paint }) => ({ at: flatsAt(x, z), yaw: yaw - Math.PI / 2, paint })))
   const { l, r, out, high } = flatsBed,
     bed = flatsAt((l + r) / 2, 0)
-  terrain(k, () =>
-    k.at(bed[0], 0, bed[1], yaw, () => {
-      const w = r - l
-      k.box(0, high / 2 - 0.2, out - 0.11, w, high + 0.4, 0.22, 'gault:#b59a70')
-      k.box(0, high + 0.03, out - 0.11, w + 0.04, 0.08, 0.27, edgeBrick)
-      for (const t of [-1, 1]) {
-        k.box(t * (w / 2 - 0.11), high / 2 - 0.2, out / 2 - 0.1, 0.22, high + 0.4, out - 0.24, 'gault:#ad9269')
-        k.box(t * (w / 2 - 0.11), high + 0.03, out / 2 - 0.1, 0.27, 0.08, out - 0.24, edgeBrick)
-      }
-      k.box(0, high - 0.06, out / 2 - 0.08, w - 0.4, 0.06, out - 0.3, '#4a3d31')
-    })
-  )
+  kerbside(k, aprons.row.line, aprons.row.roads)
+  const corner = [flatsAt(l + 0.11, 0), flatsAt(l + 0.11, out - 0.11), flatsAt(r - 0.11, out - 0.11), flatsAt(r - 0.11, 0)] // prettier-ignore
+  terrain(k, () => {
+    for (let i = 1; i < 4; i++) brickRun(k, corner[i - 1], corner[i], high, 0.215, buff)
+    k.at(bed[0], 0, bed[1], yaw, () => k.box(0, high - 0.08, out / 2 - 0.08, r - l - 0.4, 0.06, out - 0.3, '#4a3d31'))
+  })
   for (let i = 0; i < 6; i++) {
     const [u, v] = flatsAt(l + 0.5 + (i * (r - l - 1)) / 5, out * 0.45)
     bush(k, u, v, 0.34 + (i % 3) * 0.05, 0.95 + ((i * 7) % 4) * 0.09, 810 + i)

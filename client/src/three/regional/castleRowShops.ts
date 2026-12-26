@@ -1,12 +1,14 @@
 import type { Vec2 } from '../../geo'
 import { terrain, type Kit } from '../kit'
 import { yawOf } from '../streetPlan'
-import { bush } from './castleEndGround'
+import { bush, kerbside } from './castleEndGround'
 import { oldSash, roofOf } from './castleRowParts'
-import { shopAt, shopLine, tubs } from './castleRowPlan'
+import { aprons, hoops, hoopYaw, shopAt, shopLine, tubs } from './castleRowPlan'
 import { downpipe, side, type Item } from './catharineParts'
 import { door, lintel, sash, sill, stack, type Opening, type Site } from './gwydirParts'
 import { coat, sheet, type Coat, type Point } from './homeFinish'
+import { stand } from './parkerFurniture'
+import { lightBicycle } from './stEdmundsCycles'
 
 // 45 to 47 Castle Street, two painted storeys under a low slate roof that turns the
 // corner into Castle Row, and the plain gault house at no. 53.
@@ -203,8 +205,17 @@ function porch(k: Kit, o: Opening) {
   k.box(o.x, o.top + 0.1, 0.24, o.w + 0.75, 0.05, 0.5, black)
   for (const t of [-1, 1]) k.rod(o.x + t * (o.w / 2 + 0.25), o.top - 0.3, 0.03, o.x + t * (o.w / 2 + 0.25), o.top + 0.08, 0.42, 0.018, black, 5) // prettier-ignore
 }
-/** Black tubs with clipped plants along the front. */
+/** Paving, cycle hoops and black tubs with clipped plants along the front. */
 export function shopTubs(k: Kit) {
+  kerbside(k, aprons.pub.line, aprons.pub.roads)
+  hoops.forEach(([x, z, used], i) =>
+    stand(k, shopAt(x, z), hoopYaw, () => {
+      for (const t of [-1, 1]) k.rod(t * 0.36, -0.1, 0, t * 0.36, 0.68, 0, 0.027, '#1d1f21', 8)
+      for (const t of [-1, 1]) k.rod(t * 0.36, 0.68, 0, t * 0.27, 0.77, 0, 0.027, '#1d1f21', 8)
+      k.rod(-0.27, 0.77, 0, 0.27, 0.77, 0, 0.027, '#1d1f21', 8)
+      if (used) k.at(0, 0, 0.17, 0, () => lightBicycle(k, i + 3))
+    })
+  )
   terrain(k, () => {
     for (const [x, w, d] of tubs) {
       const [u, v] = shopAt(x, 0.04 + d / 2)
