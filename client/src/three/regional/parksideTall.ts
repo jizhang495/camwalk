@@ -47,7 +47,7 @@ import { slope } from './wesleyCourt'
 // 2022 survey. The rear windows are estimated.
 const slates = 'slate:#8b8c90',
   glass = 'glass:#354153',
-  brown = 'stock:#a89a8c',
+  brown = 'stock:#a5a196',
   navy = 'enamel:#25315c',
   white = 'enamel:#efeee9',
   buff = '#c9a878',
@@ -69,6 +69,12 @@ export function parksideTall(k: Kit, site: Feature) {
     })
   )
   flagged(k, tallAt(-0.35, area.out(0)), tallAt(area.end, area.out(area.end)), ['w64759007'])
+  // The pavement runs on to both sides of the drive.
+  for (const [a, b] of [
+    [area.end, 24.75],
+    [28.5, 29.9],
+  ])
+    flagged(k, tallAt(a, 3.05), tallAt(b, 3.05), ['w64759007'])
   if (k.scope === 'building') return
   bikes(k, [
     { at: tallAt(3.6, 2.75), yaw: heading, kind: 1 },
@@ -173,7 +179,7 @@ function backs(k: Kit, base: number) {
   brick(k, [r, -back], [r, -deep], 7, eaves, gault)
   // Side of the lower wing along the drive.
   brick(k, [wing, -back], [wing, -11.7], base, 7.5, brown, [opening(5.4, 0.95, 4, 5.6, 0.12)], light(k))
-  brick(k, [wing, -11.7], [r - 0.8, -11.7], 4, 8.3, brown)
+  brick(k, [wing, -11.7], [r, -11.7], 3.5, 7.5, brown)
   // Rear rooms, falling in two steps towards the college.
   const mid = 19.4,
     end = -16.2
@@ -258,6 +264,11 @@ function roof(k: Kit) {
   k.tri([wing, 7.45, -11.7], [r, 7.45, -11.7], [r, 10.15, -11.7], brown)
   k.tri([r, 7.45, -11.7], [r, 7.45, -deep], [r, 10.15, -deep], brown)
   k.tri([r, 7.45, -11.7], [r, 10.15, -deep], [r, 10.15, -11.7], brown)
+  // The other side of the same ridge, over the back stairs.
+  slope(k, slates, [19.4, 9.6, -11.85], [19.4, 9.6, -deep], [r, 10.2, -deep], [r, 10.2, -11.85])
+  brick(k, [19.4, -11.7], [19.4, -deep], 6, 9.58, brown)
+  brick(k, [r, -11.7], [19.4, -11.7], 4, 9.58, brown)
+  k.tri([r, 9.55, -11.7], [19.4, 9.55, -11.7], [r, 10.15, -11.7], brown)
   // Rear rooms.
   const m = 19.4,
     end = -16.2,

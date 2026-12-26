@@ -1,8 +1,8 @@
 import type { Vec2 } from '../../geo'
 import { houses, rowAt, rowLong, rowYaw } from './melbourneRowPlan'
-import { blockRail, blockRailAt } from './parksideCollegePlan'
+import { blockRail, blockRailAt, collegeAt } from './parksideCollegePlan'
 import { tallAt } from './parksideRowPlan'
-import type { Edge, Yard } from './yardPlan'
+import { parked, type Edge, type Yard } from './yardPlan'
 
 // Front gardens, walls and rails along the footpath of Melbourne Place, and the gateway of the
 // college drive on Parkside. Figures only, no drawing. Seen in:
@@ -211,4 +211,46 @@ export const boards: { at: Vec2; w: number; h: number; y: number }[] = [
   { at: tallAt(right + 0.02, gateway.front + 0.335), w: 0.56, h: 1.05, y: 1.55 },
   { at: tallAt(23.62, 3.02), w: 0.85, h: 1.25, y: 0.95 },
 ]
-export const melbourneYard: Yard = { edges, shrubs, paving }
+// Flags between the gateway and the pavement, then the tarmac yard before the south front.
+for (const ring of [
+  [
+    [23.12, -0.7],
+    [24.75, -0.7],
+    [24.75, 3.1],
+    [23.12, 3.1],
+  ],
+  [
+    [28.5, 0.6],
+    [29.9, 0.6],
+    [29.9, 3.1],
+    [28.5, 3.1],
+  ],
+] as Vec2[][])
+  paving.push({ ring: ring.map(([u, v]) => tallAt(u, v)), finish: 'pavement:#cbc5b9', y: -0.041 })
+paving.push({
+  ring: (
+    [
+      [1.8, 4.8],
+      [50.6, 4.8],
+      [51.4, 14.4],
+      [29.2, 14.4],
+      [28.7, 35.6],
+      [15.4, 35.6],
+      [14, 29],
+      [1.8, 24],
+    ] as Vec2[]
+  ).map(([u, v]) => collegeAt(u, v)),
+  finish: 'asphalt:#a5a3a0',
+})
+/** Cars seen beside the hall in 2018. Their places are estimates. */
+const cars = [18.4, 21.1, 23.8, 29.2].map((v, i) =>
+  parked(collegeAt(26, v), collegeAt(29, v), [3, 0, 5, 1][i], [1, 0.95, 1, 0.92][i])
+)
+for (const [u, v, size, tint] of [
+  [31, 13.4, 1.1, 0],
+  [33.2, 13.5, 0.9, 2],
+  [35.6, 13.4, 1.2, 1],
+  [38.4, 13.5, 1, 4],
+] as const)
+  shrubs.push([...collegeAt(u, v), size, greens[tint]])
+export const melbourneYard: Yard = { edges, shrubs, paving, cars }

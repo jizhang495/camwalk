@@ -12,12 +12,12 @@ import { slope } from './wesleyCourt'
 // /5781321 (10 February 2018) and /6027811 (29 August 2018). South-east pavilion:
 // /3986407 (15 March 2014). Every roof follows the 2022 height survey. The west, north and
 // court sides cannot be seen from a street, and repeat the windows of the south front.
-export const red = 'brick:#b96e56',
+export const red = 'brick:#b3947e',
   tiles = 'slate:#94705f',
-  plinth = 'brick:#6b5a55',
+  plinth = 'brick:#6f6460',
   blue = 'enamel:#2b4a86',
   string = 'stone:#cfc2ad'
-const flat = 'metal:#9a9d9f',
+const flat = 'matte:#77736d',
   base = -0.18
 
 type Gable = { l: number; r: number; ridge?: number }
@@ -56,9 +56,9 @@ function classrooms(k: Kit, list: Gable[], deep: number, { lamps = false, ends =
     k.rod(c, ridge + 0.09, o, c, ridge + 0.09, -deep, 0.09, 'slate:#7d5c4e', 6)
     for (const x of [l, r]) verge(k, [x, s, 0.07], [c, ridge, 0.07])
     // Slit for air near the top, in a brick frame.
-    k.box(c, ridge - 0.72, 0.012, 0.36, 0.98, 0.024, 'brick:#a55c46')
+    k.box(c, ridge - 0.72, 0.012, 0.36, 0.98, 0.024, 'brick:#a27f6b')
     panel(k, c, ridge - 0.72, 0.03, 0.17, 0.84, '#33302f')
-    if (r - l > 5) for (const t of both) k.box(c + t * 1.36, 2.8, 0.012, 0.3, 3.3, 0.024, 'brick:#a55c46')
+    if (r - l > 5) for (const t of both) k.box(c + t * 1.36, 2.8, 0.012, 0.3, 3.3, 0.024, 'brick:#a27f6b')
     if (lamps) {
       k.box(c, ridge - 1.42, 0.08, 0.2, 0.14, 0.16, '#3a3b3c')
       k.box(c, ridge - 1.5, 0.1, 0.16, 0.04, 0.12, '#f1d9a4')
@@ -110,10 +110,7 @@ function pavilion(k: Kit, { ring, ridge }: (typeof pavilions)[number], hidden: n
 }
 
 /** Flat roof over the corridors and the links between the ranges. */
-const lid = (k: Kit, y: number, ...p: Vec2[]) => {
-  for (let i = 2; i < p.length; i++)
-    k.tri([p[0][0], y, p[0][1]], [p[i - 1][0], y, p[i - 1][1]], [p[i][0], y, p[i][1]], flat)
-}
+const lid = (k: Kit, y: number, ...p: Vec2[]) => slope(k, flat, ...p.map(([x, z]): Point => [x, y, z]))
 /** Plain wall below such a roof with a pale edge. */
 function lowWall(k: Kit, a: Vec2, b: Vec2, top: number, lights = 0) {
   brick(k, a, b, base, top, red)
@@ -319,7 +316,7 @@ function porch(k: Kit) {
   const gate = opening(half, 1.9, 0.06, 2.35, 0.1),
     side = both.map((s) => opening(half + s * 1.62, 1.02, 0.55, 2.35, 0.1))
   // Glazed screen under the gable, over a low brick wall.
-  k.at(c - half, 0, to - 0.35, 0, () => {
+  k.at(c - half, 0, to - 0.2, 0, () => {
     const beam = 2 * half
     panel(k, half, 2.55, 0, beam, 0.4, blue)
     glazedDoor(k, gate)
@@ -327,7 +324,7 @@ function porch(k: Kit) {
     for (const o of side) {
       panel(k, o.x, 1.45, -0.09, o.w, 1.8, 'glass:#3b4a55', 1, 0.75)
       k.box(o.x, 0.26, -0.06, o.w, 0.62, 0.16, red)
-      for (const t of both) k.box(o.x + (t * o.w) / 2, 1.2, -0.04, 0.12, 2.4, 0.14, joinery)
+      for (const t of both) k.box(o.x + t * (o.w / 2 + 0.05), 1.2, -0.04, 0.24, 2.4, 0.14, joinery)
       k.box(o.x, 0.6, -0.02, o.w + 0.1, 0.07, 0.2, joinery)
     }
   })
@@ -337,12 +334,12 @@ function porch(k: Kit) {
     const [a, b]: Vec2[] =
       s > 0
         ? [
-            [c + half, to - 0.35],
+            [c + half, to - 0.2],
             [c + half, from],
           ]
         : [
             [c - half, from],
-            [c - half, to - 0.35],
+            [c - half, to - 0.2],
           ]
     brick(k, a, b, base, 0.6, red)
     wall(k, a, b, (w) => {

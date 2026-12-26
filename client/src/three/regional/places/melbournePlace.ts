@@ -68,8 +68,8 @@ const place: Place = {
       rigid(k, k.ground(...at), () =>
         k.at(at[0], 0, at[1], yaw, () => {
           k.box(0, high / 2 - 0.1, 0, size, high + 0.1, size, tint)
-          k.box(0, high - 0.02, 0, size + 0.1, 0.09, size + 0.1, 'stone:#b5ad9b')
-          k.box(0, high + 0.05, 0, size - 0.04, 0.06, size - 0.04, 'stone:#b5ad9b')
+          k.box(0, high - 0.02, 0, size + 0.07, 0.08, size + 0.07, 'stone:#a8a295')
+          k.box(0, high + 0.05, 0, size - 0.06, 0.05, size - 0.06, 'stone:#a8a295')
         })
       )
     yield

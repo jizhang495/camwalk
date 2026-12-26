@@ -44,7 +44,7 @@ import { slope } from './wesleyCourt'
 const slates = 'slate:#8b8c90',
   roll = 'slate:#6d6b69',
   timber = '#5d5148',
-  stone = '#cfc3aa',
+  stone = '#b9ab90',
   glass = 'glass:#354153'
 const parkside = ['w64759007']
 
@@ -380,7 +380,7 @@ export function parksidePediment(k: Kit, site: Feature) {
 
 /** Double door of varnished wood under a wide light, in a moulded stone frame. */
 function frontDoor(k: Kit, o: Opening) {
-  const wood = 'enamel:#6d3f26',
+  const wood = 'enamel:#51301f',
     z = -o.depth,
     leaf = o.w / 2 - 0.05
   for (const s of both) {
@@ -512,7 +512,7 @@ function roofs(k: Kit, w: number, c: number) {
       i: Point = [c, apex + 0.05, back - 0.1]
     slope(k, slates, f, h, i)
   }
-  cap(k, [c, apex + 0.05, o + 0.12], [c, apex + 0.05, back])
+  cap(k, [c, apex + 0.03, o + 0.05], [c, apex + 0.03, back], 0.05)
   // Leaded range at the back, with the cupola over the stairs.
   const flat: Point[] = [
     [-0.1, 7.45, -8.4],

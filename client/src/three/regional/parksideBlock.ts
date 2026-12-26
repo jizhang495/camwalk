@@ -26,7 +26,7 @@ const tall = (k: Kit, o: Opening) => {
     rails: o.head - o.sill > 2 ? [0.6] : [],
     sill: stone,
   })
-  if (o.head < 5.7) flatArch(k, o, 0.32, 0.02, 'brick:#a14f3f')
+  if (o.head < 5.7) flatArch(k, o, 0.32, 0.02, 'brick:#a27a66')
 }
 
 export function collegeBlock(k: Kit, site: Feature) {
@@ -157,7 +157,7 @@ function roof(k: Kit, w: number, d: number, cut: { l: number; r: number }) {
   for (const [n, t] of [p, q, q, p].entries()) k.rod(...mid[n], ...t, 0.09, tiles, 6)
   const c = (cut.l + cut.r) / 2,
     wide = cut.r - cut.l
-  k.box(c, 6.5, -1.1, wide, 1.04, 2.2, 'metal:#8d9398')
+  k.box(c, 6.5, -1.3, wide, 1.04, 2.2, 'metal:#8d9398')
   k.box(c, 7.06, -0.85, wide + 0.36, 0.09, 2.6, 'metal:#8d9398')
   k.box(c, 7.03, 0.47, wide + 0.4, 0.1, 0.09, blue)
 }
@@ -170,7 +170,7 @@ function chimney(k: Kit, base: number) {
   for (const s of both) k.box(x + s * 0.72, 6.62, -0.15, 0.62, 0.62, 1.1, red, 0, 0, s * -0.75)
   const [low, top, w, d, z] = [5.9, 12.1, 1.3, 1.02, -0.1]
   k.box(x, (low + top) / 2, z, w, top - low, d, red)
-  const rib = 'brick:#a9604b'
+  const rib = 'brick:#a78670'
   for (const u of [-0.42, 0, 0.42]) {
     k.box(x + u, 9.35, z, 0.17, 4.5, d + 0.1, rib)
     k.box(x, 9.35, z + u * 0.78, w + 0.1, 4.5, 0.15, rib)
@@ -183,14 +183,14 @@ function chimney(k: Kit, base: number) {
     [12.1, 0.2],
     [12.22, 0.28],
   ])
-    k.box(x, y, z, w + o, 0.13, d + o, y > 12 ? 'brick:#a5533f' : rib)
+    k.box(x, y, z, w + o, 0.13, d + o, y > 12 ? 'brick:#a07c66' : rib)
   for (const s of both) k.cyl(x + s * 0.32, 12.5, z, 0.14, 0.17, 0.45, '#a5533f', 10)
 }
 
 /** The sports hall: dark brick with brown bands under low slates with deep eaves. */
 export function collegeGym(k: Kit, site: Feature) {
   onFront(k, site, 3, (w, base) => {
-    const wallTint = 'brick:#8d6053',
+    const wallTint = 'brick:#8f7a6e',
       stripe = 'brick:#5b463f',
       slates = 'slate:#7f848a',
       d = 13,
@@ -254,7 +254,7 @@ export function collegeGym(k: Kit, site: Feature) {
     k.box(w / 2 + 0.2, 8.28, -5.5, 11, 0.8, 1.5, '#6a6f72')
     k.box(w / 2 + 0.2, 8.74, -5.5, 11.5, 0.1, 2, slates)
     // Two lower ranges behind it with a valley between them.
-    const [l, r, far, s] = [1.5, w, -25.4, 3.25],
+    const [l, r, far, s] = [0, w, -27.2, 3.25],
       v = 11.5
     const back = [0.2, 0.5, 0.8].map((f) => opening(f * (r - l), 1.9, 1.2, 2.1, 0.12))
     side(
