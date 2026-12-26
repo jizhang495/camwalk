@@ -80,7 +80,7 @@ function face(k: Kit) {
     k.box(W - 0.12, head / 2, -back / 2 - 0.1, 0.24, head + 0.1, back - 0.2, buff.brick.tint)
     // Walk under the canopy, and the ceiling over it.
     k.box((inner + W) / 2, head + 0.03, -back / 2, W - inner - 0.02, 0.06, back, '#dddbd4')
-    k.box((inner + W) / 2, 0.0, -back / 2, W - inner - 0.3, 0.08, back, 'stone:#aca79c')
+    k.box((inner + W) / 2, 0.0, -back / 2, W - inner - 0.3, 0.03, back, 'pavement:#bdb7aa')
     // Pipes between the bays, each ending in two raking props.
     for (const x of [bays[0][1], bays[1][1]]) {
       k.box(x, 6.45, 0.09, 0.16, 6.1, 0.14, steel)

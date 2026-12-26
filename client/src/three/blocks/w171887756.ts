@@ -176,10 +176,10 @@ function porch(k: Kit) {
       line: Vec2[] = [[x - w / 2, high], [x + w / 2, high], [x, high + h]] // prettier-ignore
     k.tri([...line[0], 0.02], [...line[1], 0.02], [...line[2], 0.02], shade)
     k.tri([...line[1], -0.4], [...line[0], -0.4], [...line[2], -0.4], shade)
-    boards(k, line, 0.14, 0.52, ketton)
-    const text = { font: 'Georgia,serif', weight: 700, border: false, raised: true }
-    k.sign(x, high + 0.36, 0.05, 0.74, 0.16, 'BURLEIGH', '#c9b994', '#7d6c4c', 0, { ...text, height: 0.8 })
-    k.sign(x, high + 0.18, 0.05, 0.56, 0.16, 'HOUSE', '#c9b994', '#7d6c4c', 0, { ...text, height: 0.8 })
+    boards(k, line, 0.1, 0.2, ketton)
+    const text = { font: 'Georgia,serif', weight: 700, border: false, height: 0.9 }
+    k.sign(x, high + 0.27, 0.03, 0.68, 0.15, 'BURLEIGH', 'transparent', '#77643f', 0, text)
+    k.sign(x, high + 0.12, 0.03, 0.48, 0.15, 'HOUSE', 'transparent', '#77643f', 0, text)
     k.cyl(x, high + h + 0.12, -0.05, 0.07, 0.13, 0.24, ketton, 8)
     k.ball(x, high + h + 0.34, -0.05, 0.16, 0.13, 0.16, shade)
     for (let i = 0; i < 4; i++) k.box(x, high + h + 0.4, -0.05, 0.36, 0.1, 0.09, ketton, 0, (i * Math.PI) / 4)

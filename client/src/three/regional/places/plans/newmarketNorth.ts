@@ -52,7 +52,7 @@ export const yard: Yard = {
     { ring: at(twentyThree, [0, east], [10.7, east], [10.7, 1.9], [0, 1.9]), finish: 'grass:#8b8a5c' },
     { ring: at(terrace, [-10.1, row], [-0.9, row], [-0.9, 0.4], [-10.1, 0.4]), finish: 'grass:#8b8a5c' },
     { ring: at(terrace, [-0.9, row], [28.3, row], [28.3, 1.9], [-0.9, 1.9]), finish: 'grass:#8b8a5c' },
-    { ring: at(society, [0.3, 0.2], [0.3, -2.4], [10, -3.7], [17.7, -5.3], [17.9, -8.2], [22, -8.6], [22.2, -6.4], [25, -6.8], [27, -5.6], [26.4, 0.2], [17.6, 0.2]), finish: 'pavement:#bdb7aa' }, // prettier-ignore
+    { ring: at(society, [0.3, 0.2], [0.3, -2.4], [10, -3.7], [17.7, -5.3], [17.9, -8.2], [22, -8.6], [22.2, -6.4], [25, -6.8], [27, -5.6], [26.4, 0.2], [26.4, 2.7], [17.6, 2.7], [17.6, 0.2]), finish: 'pavement:#bdb7aa' }, // prettier-ignore
     path(trio, 1.15, line, trioFront - 1.1),
     path(trio, 10.02, line, trioFront - 1.1),
     path(trio, 11.55, line, trioFront - 1.1),
