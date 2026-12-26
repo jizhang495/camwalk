@@ -119,7 +119,7 @@ const model: BuildingDetail = {
           d <= front.run ? eaves + (front.rise * d) / front.run : eaves + front.rise - ((d - front.run) * (eaves + front.rise - rear)) / (deep - front.run)
         return [0, front.run, deep].map((d): [number, number] => [Math.abs(d - from), at(d)]).sort((a, b) => a[0] - b[0]).filter(([x]) => x <= Math.abs(to - from))
       }
-      wall(k, s, [w, 0], [w, -deep], { tops: line(0, deep), bands: brick })
+      wall(k, s, [w - 0.02, 0], [w - 0.02, -deep], { tops: line(0, deep), bands: brick })
       wall(k, s, [0.02, -deep], [0.02, 0], { tops: line(deep, 0), bands: brick })
       const back = [opening(1.6, 0.9, 3.55, 4.25, 0.1), opening(4.6, 0.9, 3.55, 4.25, 0.1)]
       wall(k, s, [w, -deep], [0, -deep], { tops: rear, bands: brick, ops: back }, () => {

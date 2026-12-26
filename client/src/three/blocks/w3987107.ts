@@ -3,6 +3,7 @@ import { foundationLevel } from '../foundations'
 import { onEdge, onFront, opening, wall, type Bands } from '../regional/gwydirParts'
 import { coat, sheet } from '../regional/homeFinish'
 import { black, datum, paintBlock, railing, storeys, white } from '../regional/robertsFlats'
+import { fazeley } from '../regional/robertsFlatsPlan'
 import type { BuildingDetail } from './types'
 
 // Fazeley House, eight pairs of council flats on the green behind East Road, with the open stair and
@@ -15,7 +16,7 @@ const bricks = coat('gault:#b0894c'),
   brick: Bands = [[99, bricks]]
 const cap = '#8f7b58',
   tread = '#a5a39b'
-const [west, gable, south, north] = [-2.02, 2.9, -3.02, -10.62]
+const [west, gable, south, north] = [-2.02, fazeley.start, -3.02, -10.62]
 
 const model: BuildingDetail = {
   id: 'w3987107',
@@ -27,12 +28,7 @@ const model: BuildingDetail = {
       const ground = (x: number, z: number) => s.grade(x, z) - lift
       k.at(0, lift, 0, 0, () => {
         paintBlock(k, s, {
-          start: gable,
-          unit: 4.62,
-          flats: 8,
-          front: 1.25,
-          recess: 8.7,
-          bay: 10.6,
+          ...fazeley,
           ground: (x, side) => ground(x, side === 'windows' ? -0.6 : -11),
           open: true,
         })
@@ -41,9 +37,9 @@ const model: BuildingDetail = {
           const x = gable + 4.62 * (i + (i % 2 ? 0.84 : 0.16))
           return opening(x, 0.92, -1.1, 1.62, 0.12)
         })
-        wall(k, s, [0.4, -0.12], [39.8, -0.12], { tops: 1.8, bands: brick, ops: gates.map((g) => ({ ...g, x: g.x - 0.4 })), base: -1.25 }, (w) => {
+        wall(k, s, [gable, -0.12], [39.8, -0.12], { tops: 1.8, bands: brick, ops: gates.map((g) => ({ ...g, x: g.x - gable })), base: -1.25 }, (w) => {
           for (const g of gates) {
-            const x = g.x - 0.4,
+            const x = g.x - gable,
               low = Math.max(-1.05, ground(g.x, 0.3) + 0.03)
             sheet(k, x - 0.46, x + 0.46, -1.1, 1.62, -0.1, '#3c2f28')
             for (let i = 0; i < 6; i++) k.box(x - 0.38 + i * 0.152, (low + 1.56) / 2, -0.075, 0.14, 1.56 - low, 0.03, i % 2 ? '#46372e' : '#4d3d33')
@@ -51,9 +47,9 @@ const model: BuildingDetail = {
           }
           k.box(w / 2, 1.83, -0.11, w, 0.07, 0.27, cap)
         })
-        k.box(20.1, 0.27, -0.35, 39.4, 3.05, 0.02, cap)
+        k.box((gable + 39.8) / 2, 0.27, -0.35, 39.8 - gable, 3.05, 0.02, cap)
         for (let i = 0; i <= 8; i++) k.box(Math.min(39.72, gable + 4.62 * i), 0.27, -0.72, 0.11, 3.05, 0.98, '#a08150')
-        wall(k, s, [0.4, -1.25], [0.4, -0.12], { tops: 1.8, bands: brick, base: -1.25 })
+        wall(k, s, [gable, -1.25], [gable, -0.12], { tops: 1.8, bands: brick, base: -1.25 })
         wall(k, s, [39.8, -0.12], [39.8, -1.25], { tops: 1.8, bands: brick, base: -1.25 })
         stair(k, s, ground)
       })
@@ -97,8 +93,8 @@ function stair(k: Parameters<typeof railing>[0], s: Parameters<typeof wall>[1], 
   const [z0, z1] = [north + 0.1, landing]
   for (const t of [west + 0.04, inner - 0.06])
     for (const h of [0.95, 0.82, 0.12]) k.rod(t, foot + h + rise, z0, t, deck + h, z1, 0.022, black, 5)
-  for (let i = 0; i <= 44; i++) {
-    const f = i / 44,
+  for (let i = 0; i <= 38; i++) {
+    const f = i / 38,
       y = foot + rise + f * (deck - foot - rise)
     for (const t of [west + 0.04, inner - 0.06]) k.box(t, y + 0.5, z0 + f * (z1 - z0), 0.014, 0.8, 0.014, black)
   }
@@ -116,6 +112,8 @@ function stair(k: Parameters<typeof railing>[0], s: Parameters<typeof wall>[1], 
       sheet(k, door.x - 0.45, door.x + 0.45, door.low, door.top, -0.13, '#2f4a3c')
       k.box(door.x + 0.3, door.low + 1, -0.1, 0.04, 0.14, 0.05, 'metal:#b9b5a8')
     })
+  // The end of the first recess, below the deck.
+  wall(k, s, [gable, -8.7], [gable, -10.2], { tops: deck - 0.24, bands: brick, base: -1.25 })
   const core: Vec2[] = [
     [gable, -8.3],
     [0.95, -8.3],

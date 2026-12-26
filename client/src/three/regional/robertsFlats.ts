@@ -2,6 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { onEdge, opening, pipe, slope, stack, wall, type Bands, type Opening, type Site } from './gwydirParts'
 import { coat, dim, sheet, type Point } from './homeFinish'
+import { half, type Range } from './robertsFlatsPlan'
 
 // The council flats of about 1960 on the green beside East Road. One front has pairs of tall windows
 // with a glazed box between them. The other has blank brick bays with recesses between them, where an
@@ -28,21 +29,12 @@ const brown = '#35281f',
 const panels = ['#b2323a', '#dfd3ab', '#dfd3ab', '#b2323a', '#dfd3ab', '#b2323a']
 const doors = ['#ddd9cc', '#5f7b4e', '#8f2a2c', '#3e5273', '#ddd9cc', '#7a5a38']
 
-export type Block = {
-  /** Left end wall seen from the side of the windows, width of one flat and how many. */
-  start: number
-  unit: number
-  flats: number
-  /** Window wall, wall of the recesses and front of the bays, as positive depths. */
-  front: number
-  recess: number
-  bay: number
+export type Block = Range & {
   /** Ground above the datum before the window wall and before the bays. */
   ground: (x: number, side: 'windows' | 'deck') => number
   /** The deck of the first recess goes on into the stair. */
   open?: boolean
 }
-const half = 1.65
 
 export function paintBlock(k: Kit, s: Site, b: Block) {
   const end = b.start + b.unit * b.flats,
@@ -368,8 +360,8 @@ export function railing(k: Kit, long: number, deck: number, high = 1.06) {
     k.box(x, deck + high / 2 - 0.18, 0.03, 0.055, high + 0.4, 0.055, black)
     if (long > 2) k.box(x, deck - 0.12, 0.07, 0.14, 0.24, 0.06, black)
   }
-  const bars = Math.max(1, Math.round(long / 0.14))
+  const bars = Math.max(1, Math.round(long / 0.17))
   for (let i = 1; i < bars; i++) k.box((long * i) / bars, deck + (high - 0.03) / 2, 0, 0.014, high - 0.23, 0.014, black)
-  const rings = Math.max(1, Math.round(long / 0.2))
-  for (let i = 0; i < rings; i++) k.cyl((long * (i + 0.5)) / rings, deck + high - 0.066, 0, 0.055, 0.055, 0.016, black, 7, Math.PI / 2)
+  const rings = Math.max(1, Math.round(long / 0.23))
+  for (let i = 0; i < rings; i++) k.cyl((long * (i + 0.5)) / rings, deck + high - 0.066, 0, 0.06, 0.06, 0.016, black, 6, Math.PI / 2)
 }

@@ -23,10 +23,13 @@ export function shopWindow(
     k.tri(a, b, c, tint)
     k.tri(a, c, d, tint)
   }
-  quad([l, low, 0], [r, low, 0], [r, low, z], [l, low, z], floor)
-  quad([l, top, z], [r, top, z], [r, top, 0], [l, top, 0], '#d8d2c2')
-  quad([l, low, 0], [l, low, z], [l, top, z], [l, top, 0], side)
-  quad([r, low, z], [r, low, 0], [r, top, 0], [r, top, z], side)
+  // The room stops 1.5 cm behind the faces of the frame.
+  const [a, b] = [l + 0.015, r - 0.015],
+    [y0, y1] = [low + 0.015, top - 0.015]
+  quad([a, y0, 0], [b, y0, 0], [b, y0, z], [a, y0, z], floor)
+  quad([a, y1, z], [b, y1, z], [b, y1, 0], [a, y1, 0], '#d8d2c2')
+  quad([a, low, 0], [a, low, z], [a, top, z], [a, top, 0], side)
+  quad([b, low, z], [b, low, 0], [b, top, 0], [b, top, z], side)
   k.box(x, top - 0.1, z + 0.2, w * 0.9, 0.03, 0.08, 'light:#ffedc6')
   if (stock)
     for (let i = 0, u = l + 0.18; u < r - 0.3; i++) {

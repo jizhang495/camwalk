@@ -30,8 +30,8 @@ const tall = (x: number): Opening => opening(x, 0.72, 3.42, 5.18, 0.16)
 
 function strip(k: Kit, o: Opening, wallTint: string) {
   sheet(k, o.x - o.w / 2, o.x + o.w / 2, o.low, o.top, -0.15, 'glass:#4b565e')
-  for (const s of [-1, 1]) k.box(o.x + s * (o.w / 2 - 0.03), (o.low + o.top) / 2, -0.12, 0.06, o.top - o.low, 0.07, '#6b7278')
-  for (const y of [o.low + 0.03, o.top - 0.42, o.top - 0.03]) k.box(o.x, y, -0.12, o.w, 0.06, 0.07, '#6b7278')
+  for (const s of [-1, 1]) k.box(o.x + s * (o.w / 2 - 0.045), (o.low + o.top) / 2, -0.12, 0.06, o.top - o.low - 0.03, 0.07, '#6b7278')
+  for (const y of [o.low + 0.045, o.top - 0.42, o.top - 0.045]) k.box(o.x, y, -0.12, o.w - 0.03, 0.06, 0.072, '#6b7278')
   // Fins of the wall stand forward beside each strip.
   for (const s of [-1, 1]) k.box(o.x + s * (o.w / 2 + 0.07), 4.35, 0.03, 0.13, 2.1, 0.1, 'paintedStock:' + wallTint)
   k.box(o.x, o.low - 0.04, 0.0, o.w, 0.07, 0.2, wallTint)
@@ -118,9 +118,9 @@ function rear(k: Kit, s: Site) {
     for (const y of [o.low + 0.025, o.top - 0.025]) k.box(o.x, y, -0.06, o.w, 0.05, 0.06, '#dddcd6')
     k.box(o.x, o.low - 0.05, 0.02, o.w + 0.16, 0.08, 0.14, 'portland:#b8ad99')
   }
-  const run = (p: Vec2, q: Vec2, at: number[], base: number | undefined = low - 0.1) => {
+  const run = (p: Vec2, q: Vec2, at: number[], base: number | null = low - 0.1) => {
     const ops = at.map((x) => opening(x, 1.3, 3.95, 5.05, 0.1))
-    wall(k, s, p, q, { tops: roof, bands: red, ops, base }, (w) => {
+    wall(k, s, p, q, { tops: roof, bands: red, ops, base: base ?? undefined }, (w) => {
       ops.forEach(glaze)
       k.box(w / 2, roof - 0.03, 0.03, w + 0.06, 0.14, 0.12, '#4c4f52')
     })
@@ -129,9 +129,9 @@ function rear(k: Kit, s: Site) {
   run([27.2, -10.6], [27.2, -7.3], [])
   run([27.2, -7.3], [16.5, -7.3], [1.8, 5.2, 8.6])
   run([16.5, -7.3], [16.52, -16.87], [2, 5.2])
-  run([16.52, -16.87], [16.7, -22.74], [2.6], undefined)
-  run([16.7, -22.74], [9.7, -22.65], [1.9, 5], undefined)
-  run([9.7, -22.65], [9.72, -15.86], [2.4], undefined)
+  run([16.52, -16.87], [16.7, -22.74], [2.6], null)
+  run([16.7, -22.74], [9.7, -22.65], [1.9, 5], null)
+  run([9.7, -22.65], [9.72, -15.86], [2.4], null)
   run([9.72, -15.86], [9.72, -7.3], [2.2, 5.6])
   run([9.72, -7.3], [0, -7.3], [2.2, 5.4, 8.2])
   wall(k, s, [0, -7.3], [0, 0], { tops: roof, bands: [[99, coat('painted:#dcdbd6')]] })

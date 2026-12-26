@@ -132,7 +132,7 @@ export const verge: Vec2[] = [
 export const apron: Vec2[] = [road(18.7, 4.7), road(20.7, 4.7), [1175.2, -164.9], [1176.8, -165.6], [1178.2, -157.5], [1174.2, -156.7]]
 
 export default {
-  bounds: [1104, -215, 1196, -117],
+  bounds: [1093, -216, 1220, -117],
   // The mapped deck of the flats and its steps. Walkers stay on the ground beside them.
   ways: ['w135053161', 'w135070409'],
   closed: ['w135053161'],
@@ -144,17 +144,6 @@ export default {
     ...walls.map((line, i): [string, Vec2[], number, number] => ['estate-wall-' + i, line, 0.26, 1.4]),
   ],
   solids: [
-    // The end of the flats at Amblecote stands a little outside the mapped line.
-    [
-      'amblecote-end',
-      [
-        [1178.21, -157.13],
-        [1178.79, -154.04],
-        [1179.82, -154.23],
-        [1179.24, -157.33],
-      ],
-      9,
-    ],
     ...bollards.map(([x, z], i): [string, [Vec2, Vec2, Vec2, Vec2], number] => [
       'bollard-' + i,
       [

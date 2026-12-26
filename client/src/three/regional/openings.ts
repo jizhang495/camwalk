@@ -76,6 +76,7 @@ import { thodayCourtRings } from './thodayCourtsPlan'
 import { bowRing, cornerId } from './johnsBow'
 import { ridleyCeilings } from './ridleyEastPlan'
 import { rossRings } from './rossPlan'
+import { flatsRings } from './robertsFlatsPlan'
 import { castlebrae, castlebraeCeilings, castlebraeRing } from './castlebraePlan'
 import { southRings } from './fitzroySouthPlan'
 import { manorRings } from './manorPlan'
@@ -349,3 +350,5 @@ export const tallWalls = new Map([[dolby, 11]])
 // The flats at York Terrace have a drive under them, 26 and 33 to 39b Abbey Walk stand back from
 // their mapped fronts, and a verandah runs along York Street Medical Practice.
 for (const [id, walls] of yorkMarksRings) openRings.set(id, walls)
+// The council flats beside East Road stand back below their access decks.
+for (const [id, walls] of flatsRings) openRings.set(id, walls)
