@@ -150,7 +150,8 @@ export default {
           'w173043301',
           'R',
           {
-            ...panel(white),
+            // Two centimetres in front of the gable next door, where white boards meet black ones.
+            bay: { ...panel(white).bay, out: 0.62 },
             rear: [2.3, 3, 'lean'],
             fences: back(20, 7.2),
             garden: 'fence',

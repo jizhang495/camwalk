@@ -71,7 +71,7 @@ export const yard: Yard = {
       kind: 'leaves',
       line: [
         [2274, 1597.4],
-        [2278.8, 1597.2],
+        [2278, 1597.3],
       ],
       height: 2.3,
       tint: '#56743a',

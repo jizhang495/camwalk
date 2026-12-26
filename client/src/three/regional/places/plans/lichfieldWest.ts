@@ -11,12 +11,13 @@ import type { Yard } from '../../yardPlan'
 // of the cars, which were there on one day, and the kinds of the shrubs are estimates.
 export const yard: Yard = {
   edges: [
-    // Low wall and evergreen hedge in front of 3 (photographs 7767425 and 8002828)
+    // Low wall and evergreen hedge in front of 3 (photographs 7767425 and 8002828). They run on without a
+    // break there, and leave the door a straight path here.
     {
       kind: 'wall',
       line: [
         [1978.1, 1627.8],
-        [1983.8, 1626.4],
+        [1981.1, 1627.1],
       ],
       height: 0.45,
       tint: 'brick:#96634f',
@@ -26,6 +27,26 @@ export const yard: Yard = {
       kind: 'hedge',
       line: [
         [1977.9, 1627.1],
+        [1980.9, 1626.4],
+      ],
+      height: 1.95,
+      tint: '#7c9058',
+      depth: 0.95,
+    },
+    {
+      kind: 'wall',
+      line: [
+        [1982.3, 1626.8],
+        [1983.8, 1626.4],
+      ],
+      height: 0.45,
+      tint: 'brick:#96634f',
+      depth: 0.24,
+    },
+    {
+      kind: 'hedge',
+      line: [
+        [1982.2, 1626.1],
         [1983.6, 1625.8],
       ],
       height: 1.95,
@@ -70,26 +91,26 @@ export const yard: Yard = {
   cars: [
     // 21, 23 and 29 (7088657 and 6864373)
     { at: [2039.6, 1592], yaw: -2.42, paint: 6, scale: 0.95 },
-    { at: [2051, 1582.3], yaw: -2.43, paint: 2, scale: 0.95 },
+    { at: [2051.1, 1582.2], yaw: -2.43, paint: 2, scale: 0.95 },
     { at: [2065.1, 1570.4], yaw: -2.37, paint: 1, scale: 0.95 },
     // 31 (6911155)
-    { at: [2071.2, 1565.3], yaw: -2.39, paint: 4, scale: 0.95 },
+    { at: [2071.2, 1565.2], yaw: -2.39, paint: 4, scale: 0.95 },
     { at: [2072.8, 1563.6], yaw: -2.39, paint: 6, scale: 0.95 },
     // 35 (7990608)
-    { at: [2085.9, 1552], yaw: 0.69, paint: 6, scale: 0.95 },
+    { at: [2086.4, 1551.6], yaw: 0.69, paint: 6, scale: 0.95 },
     // 4 (7177708)
-    { at: [1979.7, 1643.8], yaw: -0.26, paint: 3, scale: 0.95 },
+    { at: [1979, 1644], yaw: -0.26, paint: 3, scale: 0.95 },
     // 8, 10, 12, 18 and 20, where the survey has something as high as a car
     { at: [2030.3, 1621.6], yaw: 0.6, paint: 7, scale: 0.9 },
-    { at: [2032.3, 1620.2], yaw: 0.67, paint: 0, scale: 0.884 },
+    { at: [2032.3, 1620.3], yaw: 0.67, paint: 0, scale: 0.884 },
     { at: [2042.2, 1612.1], yaw: 0.66, paint: 2, scale: 0.95 },
     { at: [2056.7, 1600.8], yaw: 0.73, paint: 4, scale: 0.95 },
-    { at: [2065.3, 1592.6], yaw: 0.71, paint: 1, scale: 0.95 },
+    { at: [2064.9, 1592.9], yaw: 0.71, paint: 1, scale: 0.95 },
   ],
   bins: [
     [1985.3, 1623.8, 0.23, '#2b2d2f'],
-    [1991.3, 1622.5, 0.23, '#27498f'],
-    [2082.4, 1550.5, 0.69, '#2f6b3d'],
+    [1989.8, 1622.7, 0.23, '#27498f'],
+    [2082.5, 1550.5, 0.69, '#2f6b3d'],
   ],
   shrubs: [
     [2043, 1590.7, 1.5, '#a4683a'],

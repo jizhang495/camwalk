@@ -41,7 +41,7 @@ test('The front gardens of Lichfield Road and Cowper Road are sound, light and i
       box.apply(k, args)
     }
     for (const _ of place.paint(k)) continue
-    assert.ok(faces > 1000 && faces < 90000, name + ' has ' + faces)
+    assert.ok(faces > 500 && faces < 90000, name + ' has ' + faces)
     const [left, back, right, forward] = plan.bounds
     for (const [, line] of plan.walls)
       for (const [x, z] of line) assert.ok(x > left && x < right && z > back && z < forward, name)

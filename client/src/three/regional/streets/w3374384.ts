@@ -51,6 +51,8 @@ const pair = {
 } satisfies HomeChange
 // Splayed bay with a panel between its windows, and the face of the gable over it.
 const panel = (apron: Finish, gable: Finish = apron): HomeChange => ({ bay: { base: brick, apron, gable } })
+/** Two centimetres in front of the gable next door, where black boards meet white ones. */
+const proud = ({ bay }: HomeChange): HomeChange => ({ bay: { ...bay, out: 0.62 } })
 const flat = (apron: Finish): HomeChange => ({ bay: { base: brick, apron } })
 type Add = NonNullable<HomeChange['add']>[number]
 // Low room behind the house, leaning on it.
@@ -439,7 +441,11 @@ export default {
             side: false,
             rear: false,
             // Flat-roofed side wing in cream render, up to the garage of 41.
-            add: [{ at: [5.15, 8.4, 2.3, 8.4], wing: { eaves: 5.4, wall: cream, walls: { front: {} } } }],
+            // The survey of 2019 shows a low lean-to across the back.
+            add: [
+              { at: [5.15, 8.4, 2.3, 8.4], wing: { eaves: 5.4, wall: cream, walls: { front: {} } } },
+              behind(0.2, 5.1, 7.6, 1.8),
+            ],
             garden: 'fence',
           },
         ],
@@ -470,7 +476,7 @@ export default {
           'R',
           {
             fences: back(20, 9.5),
-            ...panel(white),
+            ...proud(panel(white)),
             trim: black,
             garden: 'fence',
             drive: 'front',
@@ -546,7 +552,7 @@ export default {
           'R',
           {
             fences: back(20, 8.3),
-            ...panel('render:#c9cac8', white),
+            ...proud(panel('render:#c9cac8', white)),
             trim: black,
             cover: 'plain:#6d5347',
             roof: ['hip', 'gable'],
