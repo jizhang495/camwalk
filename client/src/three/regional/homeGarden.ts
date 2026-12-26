@@ -124,9 +124,10 @@ export function paintItem(k: Kit, plan: HomePlan, { kind, a, b, thick, height, c
       const tone = colour ?? (kind === 'screen' ? timber[(seed + 1) % timber.length] : wood)
       const count = Math.max(2, Math.round(long / 0.17))
       const finish = 'fence:' + dim(tone, fenceLight)
-      // One side shows every other board, and the other side those between them.
+      // One side shows every other board, and the other side those between them. Bare ground lies a
+      // tenth of a metre below the paving, and the boards reach down to it.
       for (const back of [0, 1]) {
-        const [l, r, low, top, z] = [-long / 2, long / 2, 0.04, height - 0.03, back ? -0.004 : 0.012]
+        const [l, r, low, top, z] = [-long / 2, long / 2, -0.08, height - 0.03, back ? -0.004 : 0.012]
         const [s, e] = [0, count].map((i) => ((seed % 6) * 2 + back + i) / fenceBoards)
         k.tri([l, low, z], [r, low, z], [r, top, z], finish, [
           [s, 0],
