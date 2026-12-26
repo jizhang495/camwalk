@@ -38,6 +38,7 @@ import { gardenId, gardenRing, shedId, shedRing } from './tramYardPlan'
 import { johnCornerId, johnCornerRing } from './johnStreetPlan'
 import { honeyCeilings, honeyRings } from './honeyHillPlan'
 import { officeCeilings, officeRings } from './poundHillPlan'
+import { collegeRing } from './westminsterPlan'
 import { mewsCeilings, mewsRings } from './honeyMewsPlan'
 import { boatRings } from './kimberleyBoatsPlan'
 import { splayRing } from './romseyShopsPlan'
@@ -322,6 +323,8 @@ openRings.set(zimbabweId, zimbabweRing(points(zimbabweId)))
 for (const [id, outline] of honeyRings) openRings.set(id, outline)
 // The glass front of Pound Hill House stands back behind its column.
 for (const [id, outline] of officeRings) openRings.set(id, outline)
+// The side of Westminster College to Pound Hill has two recesses which the map leaves out.
+openRings.set('w147987669', collegeRing(points('w147987669')))
 // Car ports below the flats of Honey Hill Mews.
 for (const [id, outline] of mewsRings) openRings.set(id, outline)
 

@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { frameAt, frameOf, solidBox, solidLine, solidPost, type Solid } from './solidSpans'
+import { frameAt, frameOf, solidBox, solidLine, solidPost, solidShrub, type Solid } from './solidSpans'
 
 // Westminster College, Cambridge. The local frame has its origin at the foot
 // of the tower where the south front starts. U runs east along that front, V
@@ -53,6 +53,8 @@ export const northWall: Vec2[] = [
 export const poundGate: [Vec2, Vec2] = [eastWall[eastWall.length - 1], northWall[0]]
 /** Length of one leaf of that gate. Both stand open, turned into the garden. */
 export const poundLeaf = 1.6
+/** Dark hedge behind the west bay of the railings. */
+export const gateHedge: Vec2[] = [onGate(-11, -1.5), onGate(-4.6, -1.5)]
 /** Pillar box before the railings, in every view from 2008 to 2024. */
 export const pillarBox: Vec2 = onGate(9.75, 0.8)
 /** Street names on two posts before the wall, with the turn of the wall behind them. */
@@ -91,7 +93,73 @@ export const collegeCars = bays.map(([u, paint], segment) => ({
   height: paint % 2 ? 1.04 : 0.98,
 }))
 
+/** Buttresses of the north-west range and the chapel, in metres along each wall from its left end. */
+export const rearButtresses = {
+  north: [0.5, 3.9, 7.3, 10.7],
+  west: [1.2, 5.2, 9.2],
+  court: [1.2, 4.8, 8.4, 12, 15.6],
+  chapel: [4.4, 8, 11.5],
+}
+/** The same walls, from left to right as seen from outdoors, and how far their buttresses stand out. */
+const buttressed: [keyof typeof rearButtresses, a: Vec2, b: Vec2, out: number][] = [
+  ['north', [-1.3, -19.2], [-12.9, -19.6], 0.54],
+  ['west', [-17, -19.7], [-17.2, -9.3], 0.54],
+  ['court', [20.5, -32.3], [20.1, -14.8], 0.42],
+  ['chapel', [27.7, -16.9], [27.8, -32.2], 0.42],
+]
+const buttresses = buttressed.flatMap(([name, [a, b], [c, d], out]) => {
+  const w = Math.hypot(c - a, d - b),
+    [x, y] = [(c - a) / w, (d - b) / w]
+  return rearButtresses[name].flatMap((u) =>
+    solidLine(
+      'westminster-buttress-' + name + u,
+      [onCollege(a + u * x, b + u * y), onCollege(a + u * x - out * y, b + u * y + out * x)],
+      0.5,
+      4
+    )
+  )
+})
+/** Parts of the south side outside the outline: middle and size in the frame of the college, then height. */
+const onFront: [name: string, u: number, v: number, wide: number, deep: number, high: number][] = [
+  ['column-l', 13.4, 0.2, 0.46, 0.44, 3],
+  ['column-r', 15.8, 0.2, 0.46, 0.44, 3],
+  ['tower-buttress', 0.46, 1.48, 0.76, 1.16, 9],
+  ['stack', -5.9, 8.6, 0.72, 1.9, 6],
+  ['bay', -4.75, 5.95, 1, 1.8, 3.5],
+]
+
+/**
+ * Walls for walkers. The outline on the map runs straight along the side to Pound Hill,
+ * past two recesses of the east wing, and behind the north wall of the west wing.
+ */
+export function collegeRing(outline: Vec2[]): Vec2[] {
+  if (outline.length !== 61) return outline
+  const recesses: Vec2[] = [
+    [47.2, 1.8],
+    [44, 1.8],
+    [44, -2.4],
+    [47.15, -2.4],
+    [47.1, -9],
+    [44, -9],
+    [44, -12.4],
+    [47.05, -12.4],
+  ]
+  return [
+    ...outline.slice(0, 15),
+    ...recesses.map((p) => onCollege(...p)),
+    ...outline.slice(15, 57),
+    onCollege(-23.4, -0.2),
+    ...outline.slice(58),
+  ]
+}
+
 export const westminsterEdges: Solid[] = [
+  ...buttresses,
+  ...onFront.map(([name, u, v, wide, deep, high]) =>
+    solidBox('westminster-' + name, onCollege, u, v, wide, deep, high)
+  ),
+  ...solidLine('westminster-hedge', gateHedge, 0.7, 1.7),
+  ...solidShrub('westminster-shrub', onCollege(30.2, 1.2), 1.2, 1.2),
   ...solidLine('westminster-east-wall', eastWall, wallThick, wallHigh),
   ...solidLine('westminster-north-wall', northWall, wallThick, wallHigh),
   ...solidLine('westminster-west-wall', westWall, wallThick, wallHigh),

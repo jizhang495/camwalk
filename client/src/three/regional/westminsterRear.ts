@@ -16,6 +16,7 @@ import {
   wall,
   worn,
 } from './westminsterParts'
+import { rearButtresses } from './westminsterPlan'
 
 // Behind the south front of Westminster College: the north-west range with its
 // tall bay, the kitchen court and the chapel of 1921. An aerial view in the
@@ -42,13 +43,13 @@ function northWest(k: Kit, site: Feature) {
   wall(k, site, [-1.3, -19.2], [-12.9, -19.6], 6, {
     windows: [tall(2.2), tall(5.6), tall(9)],
     strings: [5.2],
-    paint: () => [0.5, 3.9, 7.3, 10.7].forEach((x) => buttress(x)),
+    paint: () => rearButtresses.north.forEach((x) => buttress(x)),
   })
   wall(k, site, [-16.3, -19.65], [-17, -19.7], 6)
   wall(k, site, [-17, -19.7], [-17.2, -9.3], 6, {
     windows: [tall(3.2), tall(7.2)],
     strings: [5.2],
-    paint: () => [1.2, 5.2, 9.2].forEach((x) => buttress(x)),
+    paint: () => rearButtresses.west.forEach((x) => buttress(x)),
   })
   wall(k, site, [-17.2, -9.3], [-15.2, -9.4], 5.6)
   wall(k, site, [-15.2, -9.4], [-15.2, -0.2], 5.6, {
@@ -186,12 +187,12 @@ function chapel(k: Kit, site: Feature) {
   wall(k, site, [20.5, -32.3], [20.1, -14.8], eave, {
     finish: 'eaves',
     windows: [3, 6.6, 10.2, 13.8].map(lancet),
-    paint: () => [1.2, 4.8, 8.4, 12, 15.6].forEach((x) => buttress(x)),
+    paint: () => rearButtresses.court.forEach((x) => buttress(x)),
   })
   wall(k, site, [27.7, -16.9], [27.8, -32.2], eave, {
     finish: 'eaves',
     windows: [2.6, 6.2, 9.8, 13.2].map(lancet),
-    paint: () => [4.4, 8, 11.5].forEach((x) => buttress(x)),
+    paint: () => rearButtresses.chapel.forEach((x) => buttress(x)),
   })
   // Lobby towards the hall range and a small vestry.
   wall(k, site, [20.1, -14.8], [20, -10.7], 3.4, { windows: [plain(2, 1.3, 2.5)] })

@@ -138,7 +138,7 @@ function front(s: Stage) {
   const out = 1.12,
     mid = (b0 + b1) / 2,
     wide = b1 - b0
-  k.box(mid, 5.24, out / 2 - 0.08, wide, 0.09, out + 0.16, 'wood:#5a4c40')
+  k.box(mid, 5.24, out / 2 - 0.1, wide, 0.09, out + 0.12, 'wood:#5a4c40')
   k.box(mid, 5.17, out - 0.03, wide + 0.04, 0.26, 0.06, timber)
   for (const t of both) k.box(mid + t * (wide / 2 - 0.01), 5.17, out / 2, 0.06, 0.26, out, timber)
   for (let i = 0; i < 9; i++) k.box(mid + (i / 8 - 0.5) * (wide - 0.3), 5.1, out / 2, 0.07, 0.18, out - 0.08, timber)
@@ -197,7 +197,7 @@ function laneSide(s: Stage, p: Plan) {
         k.box(door.x, step + h / 2 - 0.03, -0.09, 0.84, h - 0.06, 0.04, '#7b9097')
         k.box(door.x, step + h * 0.64, -0.066, 0.5, h * 0.5, 0.012, 'glass:#4b5963')
         k.box(door.x - 0.33, step + 1, -0.055, 0.03, 0.16, 0.05, '#b9bcb8')
-        k.box(door.x, step - 0.07, 0.1, 1.02, 0.14, 0.4, stone)
+        k.box(door.x, step - 0.055, 0.1, 1.02, 0.14, 0.4, stone)
         k.box(door.x + 0.2, 3.46, 0.09, 0.1, 0.22, 0.12, iron)
         for (const x of [1, 4.4, 6.9]) k.box(x, s.ground(w + 0.2, -x) + 0.32, 0.002, 0.2, 0.07, 0.01, '#3b352c')
         k.rod(l - 0.12, eaves - 0.15, 0.09, l - 0.12, step - 0.2, 0.09, 0.042, iron, 7)

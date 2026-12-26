@@ -25,6 +25,8 @@ export const pots: [at: Vec2, wide: number][] = [
   [pub(3.4, 0.34), 0.46],
   [pub(5.6, 0.34), 0.42],
 ]
+/** Canted bays of the pub, by their middle along the front. The figures are those of blocks/w146355866.ts. */
+const bays = [1.6, 7.45].map((x) => [pub(x - 1, 0), pub(x + 1, 0), pub(x + 0.63, 0.45), pub(x - 0.63, 0.45)] as const)
 /** Low box of old boards before the back gate of the pub. */
 export const crate = { at: house(0.05, 0.66), yaw: Math.atan2(0.7208, 0.693), wide: 1.95, deep: 0.7, high: 0.92 }
 export const bench = { at: pub(-4.6, 0.36), yaw: Math.atan2(-0.688, 0.7257), wide: 1.35, deep: 0.44 }
@@ -67,6 +69,7 @@ const plan: PlacePlan = {
     ['crate', plot(crate.at, crate.yaw, crate.wide, crate.deep), crate.high],
     ['bench', plot(bench.at, bench.yaw, bench.wide, bench.deep), 0.8],
     ...pots.map(([at, wide], i): NonNullable<PlacePlan['solids']>[number] => ['pot-' + i, plot(at, 0, wide, wide), 1.1]),
+    ...bays.map(([a, b, c, d], i): NonNullable<PlacePlan['solids']>[number] => ['bay-' + i, [a, b, c, d], 2.6]),
     ['pole', plot(pole, 0, 0.26, 0.26), 6],
     ['lamp', plot(lamp, 0, 0.18, 0.18), 3.6],
     ['bollard', plot(bollard, 0, 0.3, 0.3), 0.95],

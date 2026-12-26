@@ -8,6 +8,7 @@ import {
   eastWall,
   gateCentre,
   gateHalf,
+  gateHedge,
   gatePiers,
   gateYaw,
   northWall,
@@ -451,5 +452,5 @@ function forecourt(k: Kit) {
     shrub(k, ...onCollege(u, v), h, h > 1 ? '#4c6b35' : '#64853f')
   for (const car of collegeCars) parkedCar(k, car)
   // Dark hedge behind the west bay of the railings.
-  hedge(k, [onGate(-11, -1.5), onGate(-4.6, -1.5)], 1.7, 1, '#4a6636')
+  hedge(k, gateHedge, 1.7, 1, '#4a6636')
 }

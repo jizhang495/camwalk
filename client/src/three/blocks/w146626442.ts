@@ -319,7 +319,7 @@ function plain(s: Stage, a: P2, b: P2, top: number | P2[], windows: Hole[], door
         k.box(x, y + h / 2 - 0.04, -0.11, 0.82, h - 0.08, 0.04, '#2d5275')
         k.box(x, y + h * 0.68, -0.086, 0.46, h * 0.36, 0.012, 'glass:#59666c')
         k.box(x + 0.3, y + 1, -0.075, 0.03, 0.13, 0.04, '#b6b4ae')
-        k.box(x, y - 0.06, 0.1, 1.2, 0.12, 0.5, concrete)
+        k.box(x, y - 0.045, 0.1, 1.2, 0.12, 0.5, concrete)
         k.box(x, y + h + 0.16, 0.32, 1.5, 0.09, 0.66, concrete)
       }
       for (const x of pipes) rainpipe(k, x, eaves - 0.2, grade(x - w / 2) - 0.05)

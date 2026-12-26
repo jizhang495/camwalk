@@ -9,6 +9,7 @@ import {
   gatePiers,
   northWall,
   obelisk,
+  onCollege,
   onGate,
   poundGate,
   westWall,
@@ -99,4 +100,22 @@ test('The gates of the college stand open and its walls leave the mapped ways fr
           }
         }
       }
+})
+
+test('The recesses, the bays and the buttresses of the college are as solid as they are drawn', () => {
+  // Two recesses on the side to Pound Hill, which the map leaves out.
+  for (const v of [-0.3, -10.7]) assert.ok(streetClear(...onCollege(45.2, v), 0.45), 'recess at ' + v)
+  for (const [u, v] of [
+    [43.8, -0.3],
+    [46.6, 5],
+    [46.6, -6],
+    [0.7, 1.5],
+    [-5.8, 8.6],
+    [-4.5, 6],
+    [13.4, 0.2],
+    [-17.5, -18.5],
+  ])
+    assert.ok(!streetClear(...onCollege(u, v), 0.1), `open at ${u} ${v}`)
+  // The front door stays within reach between its columns.
+  assert.ok(streetClear(...onCollege(14.6, 0.8), 0.33))
 })
