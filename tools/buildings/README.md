@@ -67,6 +67,28 @@ Put search aliases and the arrival on that primary model. For example, both
 The catalogue checks direct ownership and keeps every camera available for
 visual review and streaming.
 
+## Find faults before you land
+
+```sh
+node --import tsx tools/region/faults.mts w166374878
+```
+
+The tool paints one regional building with its neighbours and its grounds, and
+reports four kinds of fault with their size, position and source lines. It takes
+about ten seconds and 500 MB for a building. Give several IDs to share the start.
+
+| Report    | Meaning                                                           | Repair                                                                               |
+| --------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `WALK`    | A walker goes through something drawn 0.35–1.6 m above the ground | Add a solid in the plan that supplies `regionalFurniture` or the pieces of the place |
+| `BLOCKED` | Solid ground lies open to the eye before the drawn walls          | Shape the solid like the drawn plan, or draw what stops people                       |
+| `HOLE`    | From where people stand one looks into a roof or a wall           | Close the wall or the ceiling. The report names a point to look from                 |
+| `FLICKER` | Two colours lie in one plane and overlap                          | Move one face 1 cm, or end the lower one where the upper begins                      |
+
+A face from `Kit.tri` shows on both sides, so a wall wound the wrong way is no
+hole. Ground that nobody can reach from a street is left out, and so are low
+plants, single posts and steps. Look at a `HOLE` in a render before you repair it:
+an open loggia under a roof without a ceiling is reported as well.
+
 ## Read the evidence
 
 - [Map](../../client/src/geo/README.md) coordinates are metres east and south.
