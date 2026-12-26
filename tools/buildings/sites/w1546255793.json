@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Service yard behind 52–53 Trumpington Street",
+      "source": "https://www.repository.cam.ac.uk/items/badd18d0-f3e1-4b2b-b6d0-067cb3e5a548",
+      "windows": "The archaeological watching brief places the October–November 2000 alterations in this yard after the 1998 bakery fire. It also locates the alley between Nos. 53 and 54."
+    },
+    {
+      "name": "Eastern gable and lower western roof",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "EA flight P_10771 on 11 December 2019. Local 1 m last returns minus terrain give about 2.6–2.9 m over most of the western wing, with two raised patches around 3.6 m. The eastern wing rises to 4.0–4.6 m along its centre."
+    }
+  ],
+  "issues": [
+    "No dated ground view of the enclosed yard was found. The rooflights interpret the raised patches. Brick and slate, service doors, high glazing, grilles and drainage are estimated. Current use is unconfirmed.",
+    "The review view is inside the enclosed yard. No public route or passage is assumed."
+  ]
+}

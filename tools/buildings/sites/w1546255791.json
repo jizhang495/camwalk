@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Gault brick house beside 51 Trumpington Street",
+      "address": "2 Pembroke Street",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1076984",
+      "windows": "Historic England's 7 October 2025 amendment identifies the stone pilasters, moulded canopy, two lower two-over-four sashes, broad upper four-over-four in a depressed arch, blind flanking panels and dentil cornice. The Fitzbillies corner photograph shows the joinery and parapet from the west."
+    },
+    {
+      "name": "Eastern window below No. 3",
+      "source": "https://www.theedkins.co.uk/jo/walks/listed/marpem3.jpg",
+      "windows": "The left edge of the 27 June 2019 photograph shows the eastern sash, sill, dark plinth and recessed brick panels at the junction with No. 3."
+    }
+  ],
+  "issues": [
+    "OSM assigns this outline to No. 1 and its neighbour to No. 2. The 2016 appraisal and the amended list identify the brick house as No. 2. The eastern ground sash continues under the projecting upper floor of No. 3 on w1546255792. The mapped outlines and existing shopfront are retained.",
+    "Door panels in shadow, sash dimensions, the roof behind the parapet and yard glazing are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}
