@@ -1,3 +1,4 @@
+import type { HomeRow } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // Young Street, the south side from the car park to 76. 78 at the corner of
@@ -21,7 +22,7 @@ const gault = 'gault:#b9ab84',
   slate = 'slate:#5b5c60'
 
 /** The front of Petworth Street. */
-const front = {
+const front: Omit<HomeRow, 'homes'> = {
   type: 'bandedRow',
   wall: gault,
   stackWall: gault,
@@ -48,10 +49,10 @@ const front = {
   garden: 'wall',
   divider: 'wall',
   rear: false,
-} as const
+}
 
 /** The older pairs: white round door heads with keystones, no courses. */
-const older = {
+const older: Omit<HomeRow, 'homes'> = {
   type: 'roundDoorRow',
   wall: sooty,
   stackWall: sooty,
@@ -73,7 +74,7 @@ const older = {
   pots: 4,
   garden: 'paved',
   rear: false,
-} as const
+}
 
 export default {
   footway: 1.2,

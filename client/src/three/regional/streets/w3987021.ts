@@ -1,3 +1,4 @@
+import type { HomeRow } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // Petworth Street, 34 houses of one build. Flat fronts of yellow-grey gault
@@ -27,7 +28,7 @@ const gault = 'gault:#b9ab84',
 const blank = { lower: [], upper: [] }
 
 /** The front which all houses share, and rooms of half the width behind it. */
-const front = {
+const front: Omit<HomeRow, 'homes'> = {
   type: 'bandedRow',
   wall: gault,
   stackWall: gault,
@@ -54,15 +55,35 @@ const front = {
   garden: 'wall',
   divider: 'wall',
   rear: false,
-} as const
+}
 
 export default {
-  footway: 1.5,
+  // About 1.5 m in the photographs. A little less leaves room for the front walls
+  // on the north side, because the mapped way runs 1.1 m north of the true middle.
+  footway: 1.3,
   posts: [
     [0, 1, 18.5, 'lamp'],
     [0, 1, 42.2, 'lamp'],
     [0, -1, 48.3, 'lamp'],
     [0, -1, 20.8, 'pole'],
+  ],
+  // Cars on both sides, one lane free. None on the double lines by Sturton Street.
+  parking: [
+    [0, 15.5, 1.95, 4],
+    [0, 21.6, 1.92, 1],
+    [0, 27.9, 1.95, 3],
+    [0, 39.4, 1.93, 5],
+    [0, 45.6, 1.95, 2],
+    [0, 57.2, 1.92, 0],
+    [0, 63.3, 1.95, 1],
+    [0, 74.8, 1.93, 4],
+    [0, 24.7, -1.94, 2],
+    [0, 30.9, -1.95, 0],
+    [0, 36.8, -1.92, 5],
+    [0, 42.9, -1.95, 3],
+    [0, 54.4, -1.93, 1],
+    [0, 60.6, -1.95, 4],
+    [0, 72.1, -1.92, 2],
   ],
   homes: [
     // 2 to 12, one roof.
