@@ -69,8 +69,12 @@ const garage = (at: [left: number, right: number, front: number, back: number]):
     },
   },
 ]
-/** Forward by this much, front and back. */
-const forward = (metres: number): HomeChange['stretch'] => [0, 0, metres, -metres]
+/**
+ * Forward by this much, front and back. The centimetre of `setBack` opens the mapped outline to
+ * walkers, which would stop them in the lawn behind the house.
+ */
+const forward = (metres: number) =>
+  ({ stretch: [0, 0, metres + 0.01, -metres], setBack: 0.01 }) satisfies HomeChange
 
 // Two canted bays side by side through both floors, under one broad gable with timbers.
 const gablePair = {
@@ -407,7 +411,7 @@ export default {
       eaves: 5.7,
       ridge: 8.2,
       depth: 8,
-      stretch: forward(3),
+      ...forward(3),
       bay: { ...gablePair.bay, wide: 2.4 },
       gables: [{ shared: true, wide: 5.1, top: 7.75, wall: white, timber: '#4a3a30' }],
       homes: [
@@ -439,7 +443,7 @@ export default {
       eaves: 5.5,
       ridge: 7.9,
       depth: 8.15,
-      stretch: forward(3),
+      ...forward(3),
       cover: 'concrete:#7d7a78',
       crest: '#73706e',
       wall: cream,
@@ -479,7 +483,7 @@ export default {
       eaves: 5.6,
       ridge: 7.8,
       depth: 7.75,
-      stretch: forward(3),
+      ...forward(3),
       homes: [
         [
           'w132620064',
@@ -523,7 +527,7 @@ export default {
       eaves: 5.6,
       ridge: 8,
       depth: 8.7,
-      stretch: forward(3),
+      ...forward(3),
       gutter: '#e6e4dd',
       gables: [{ shared: true, wide: 5.4, top: 7.6, wall: white, timber: '#d9d3c2' }],
       homes: [
@@ -595,7 +599,7 @@ export default {
       eaves: 5.6,
       ridge: 8.1,
       depth: 7.5,
-      stretch: forward(3),
+      ...forward(3),
       roof: 'hip',
       homes: [
         [
@@ -640,7 +644,7 @@ export default {
       eaves: 5.5,
       ridge: 8,
       depth: 7.9,
-      stretch: forward(3),
+      ...forward(3),
       roof: 'hip',
       homes: [
         [
