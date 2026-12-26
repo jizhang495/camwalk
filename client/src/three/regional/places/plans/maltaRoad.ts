@@ -113,7 +113,7 @@ export const yard: Yard = {
     // The drive beside 1a and the flags in front of the railed yard
     { ring: quad(22.1, 27.45, -4.35, -17), finish: 'pavers:#9d8f84', y: -0.012 },
     { ring: [at(6.2, -4.3), at(22.1, -4.3), at(22.1, -7.1), at(5.6, -7.1)], finish: 'flags:#a9a59d', y: 0.004 },
-    { ring: [at(4.5, -4.5), at(6.3, -4.3), at(6.3, -7.1), at(4.8, -7.1), at(3.6, -13.6), at(3.7, -14.8), at(2, -14.8)], finish: 'flags:#a9a59d', y: 0.004 },
+    { ring: [at(3.74, -4.5), at(3.92, -2.98), at(5, -2.98), at(5, -4.4), at(6.3, -4.3), at(6.3, -7.1), at(4.8, -7.1), at(3.6, -13.6), at(3.7, -14.8), at(1.44, -14.8)], finish: 'flags:#a9a59d', y: 0.004 },
   ],
   edges: [
     ...gardens,
