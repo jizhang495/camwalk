@@ -18,6 +18,7 @@ import { beaulandsSolids } from './beaulandsPlan'
 import { belvoirBoatSolids } from './belvoirBoatsPlan'
 import { boathouseSolids } from './boathousePlan'
 import { castleEndSolids } from './castleEndPlan'
+import { poundSolids } from './castlePoundPlan'
 import { christChurchSolids } from './christChurchPlan'
 import { clarendonSolids } from './clarendonPlan'
 import { prospectSolids } from './prospectPlan'
@@ -185,6 +186,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // 62 to 72 Jesus Lane have railed areas, steps, bays and rear wings.
 export const regionalWalls = [
   ...seymourSolids,
+  ...poundSolids,
   ...lichfieldHouseSolids,
   ...timberSolids,
   ...janesSolids,

@@ -166,7 +166,8 @@ function clip(ring: P2[], h: Plane): P2[] {
 const size = (ring: P2[]) => Math.abs(ring.reduce((s, p, i) => s + p[0] * ring[(i + 1) % ring.length][1] - ring[(i + 1) % ring.length][0] * p[1], 0)) / 2
 const less = (p: Plane, q: Plane, by = 0): Plane => [p[0] - q[0], p[1] - q[1], p[2] - q[2] - by]
 
-export function roofs(k: Kit, ranges: Range[], tint = roofTile, iron = dark) {
+/** `lay` covers one slope, for tiles that need a scale of their own. */
+export function roofs(k: Kit, ranges: Range[], tint = roofTile, iron = dark, lay = slope) {
   ranges.forEach((r, i) => {
     r.planes.forEach((plane, j) => {
       let shown = [r.planes.reduce((ring, other, m) => (m === j ? ring : clip(ring, less(other, plane))), r.ring)]
@@ -193,7 +194,7 @@ export function roofs(k: Kit, ranges: Range[], tint = roofTile, iron = dark) {
       })
       for (const ring of shown)
         if (ring.length > 2 && size(ring) > 1e-3)
-          slope(
+          lay(
             k,
             ring.map(([x, z]): V3 => [x, at(plane, x, z), z]),
             tint,

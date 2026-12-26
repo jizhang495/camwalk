@@ -44,6 +44,7 @@ import { johnCornerId, johnCornerRing } from './johnStreetPlan'
 import { cornerId as norfolkCorner, cornerRing as norfolkRing } from './norfolkWestPlan'
 import { honeyCeilings, honeyRings } from './honeyHillPlan'
 import { officeCeilings, officeRings } from './poundHillPlan'
+import { poundRings } from './castlePoundPlan'
 import { collegeRing } from './westminsterPlan'
 import { mewsCeilings, mewsRings } from './honeyMewsPlan'
 import { boatRings } from './kimberleyBoatsPlan'
@@ -354,6 +355,8 @@ openRings.set(zimbabweId, zimbabweRing(points(zimbabweId)))
 for (const [id, outline] of honeyRings) openRings.set(id, outline)
 // The glass front of Pound Hill House stands back behind its column.
 for (const [id, outline] of officeRings) openRings.set(id, outline)
+// The iron hall of Castle End Mission has a narrower porch than its outline on the map.
+for (const [id, outline] of poundRings) openRings.set(id, outline)
 // The side of Westminster College to Pound Hill has two recesses which the map leaves out.
 openRings.set('w147987669', collegeRing(points('w147987669')))
 // Car ports below the flats of Honey Hill Mews.
