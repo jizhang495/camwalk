@@ -14,7 +14,7 @@ import {
   type Light,
   type Look,
 } from './defrevilleParts'
-import { lucyBay } from './hamiltonPlan'
+import { lucyBay, tallBay, terraceBacks } from './hamiltonPlan'
 import { battlements, bayHip, doorway, facedBay, hood, ridgeCrest, steps } from './hamiltonParts'
 import { floor, wing } from './chestertonTerrace'
 import { downpipe, leaves, rake } from './tenisonMasonry'
@@ -32,7 +32,7 @@ const red = coat('brick:#a7644c'),
   slate = coat('slate:#63605d')
 const split = 7.7,
   end = 16.2,
-  back = 10.4
+  { lucyRear: back, wings } = terraceBacks
 
 function redHouse(k: Kit) {
   const eaves = 8.5,
@@ -174,8 +174,7 @@ function redHouse(k: Kit) {
   })
   ridgeCrest(k, [mid, apex + 0.03, 0.1], [mid, apex + 0.03, -back - 0.1], '#a85b41')
   wing(k, {
-    u: [0, 4.75],
-    v: [back, 14.7],
+    ...wings[88],
     eaves: [6.2, 5.4],
     ridge: 7.6,
     brick: gault,
@@ -234,7 +233,7 @@ function tallHouse(k: Kit) {
       hood(k, { x: 1.3, w: 1.02, head: 7.2 }, white)
       hood(k, { x: at(mid) - 0.62, w: 0.95, head: 10.6 }, white, [1, 0])
       hood(k, { x: at(mid) + 0.62, w: 0.95, head: 10.6 }, white, [0, 1])
-      const line = splay(5.55, 1.7, 0.95, 0.85)
+      const line = splay(at(tallBay.at[0]), tallBay.half, tallBay.front, tallBay.out)
       facedBay(k, {
         line,
         tint: white,
@@ -253,7 +252,7 @@ function tallHouse(k: Kit) {
       downpipe(k, 2.5, eaves - 0.1, 0)
     },
   })
-  const rear = 10.4
+  const rear = back
   const side: Look = { ...look, red: gault, stone: '#cfc4aa' }
   wall(k, [split, rear], [split, 0], eaves, side, { base: 6 })
   wall(k, [end, 0], [end, rear], eaves, side, { base: 6 })
@@ -315,8 +314,7 @@ function tallHouse(k: Kit) {
     { base: 9.5 }
   )
   wing(k, {
-    u: [12.4, 16.2],
-    v: [rear, 15.6],
+    ...wings[86],
     eaves: 6.7,
     ridge: 8.5,
     brick: gault,

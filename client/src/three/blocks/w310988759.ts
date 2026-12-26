@@ -18,6 +18,7 @@ import {
   type Point,
 } from '../regional/defrevilleParts'
 import { grounds, onSite, pave, railing } from '../regional/hamiltonParts'
+import { julietWalls } from '../regional/hamiltonPlan'
 import { metalWall } from '../regional/modernParts'
 import { downpipe, leaves } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
@@ -33,12 +34,9 @@ const brick = coat('gault:#c0a477'),
 const stone = '#ddd3bc'
 const look: Look = { brick, red: brick, stone }
 const eaves = 5.7,
-  under = 2.6
+  { under, bay, back: rear, inner, pier } = julietWalls
 /** Corners of the plan: the sides lean towards the west. */
-const A: Vec2 = [0, 0],
-  B: Vec2 = [6.1, 0],
-  C: Vec2 = [4.83, 9.18],
-  D: Vec2 = [-1.28, 8.57]
+const [A, B, C, D] = julietWalls.corners
 const gables: [number, number][] = [
   [0, eaves],
   [1.75, 7.35],
@@ -46,8 +44,6 @@ const gables: [number, number][] = [
   [4.8, 6.95],
   [6.1, eaves + 0.05],
 ]
-/** Depth of the parking bay. */
-const bay = 2.6
 
 function front(k: Kit) {
   const french = [1.72, 4.78]
@@ -93,13 +89,14 @@ function front(k: Kit) {
   )
   // Parking bay: soffit, back wall with the front door and a pier on each side.
   k.at(0, 0, 0, 0, () => {
-    k.tri([0, under, 0], [-0.39, under, -bay], [5.74, under, -bay], '#d9d2c0')
-    k.tri([0, under, 0], [5.74, under, -bay], [6.1, under, 0], '#d9d2c0')
+    const [a, b, c, d] = [A, rear[0], rear[1], B].map(([u, v]): Point => [u, under, -v])
+    k.tri(a, b, c, '#d9d2c0')
+    k.tri(a, c, d, '#d9d2c0')
   })
   metalWall(
     k,
-    [-0.39, bay],
-    [5.74, bay],
+    rear[0],
+    rear[1],
     under,
     look,
     [
@@ -113,34 +110,12 @@ function front(k: Kit) {
       },
     }
   )
-  // The wall towards the white house closes the bay on the east.
-  for (const [a, b] of [
-    [B, [5.74, bay]],
-    [
-      [5.62, bay],
-      [5.98, 0],
-    ],
-  ] as [Vec2, Vec2][])
-    on(k, a, b, (w) => panel(k, 0, w, -0.16, under, 0, brick))
-  // The near end of the west wall and the wall beside the white house carry the upper floor.
-  for (const [a, b] of [
-    [[-0.075, 0.5], A],
-    [A, [0.42, 0]],
-    [
-      [0.42, 0],
-      [0.345, 0.5],
-    ],
-    [[5.62, 0], B],
-    [
-      [5.55, 0.5],
-      [5.62, 0],
-    ],
-    [
-      [0.345, 0.5],
-      [-0.075, 0.5],
-    ],
-  ] as [Vec2, Vec2][])
-    on(k, a, b, (w) => panel(k, 0, w, -0.16, under, 0, brick))
+  // The wall towards the white house closes the bay on the east. Its near end and a pier at the
+  // corner of the west wall carry the upper floor.
+  const east = [...inner, B, rear[1]]
+  for (const line of [east, [...pier, pier[0]]])
+    for (const [i, b] of line.slice(1).entries())
+      on(k, line[i], b, (w) => panel(k, 0, w, -0.16, under, 0, brick))
 }
 
 function sides(k: Kit) {
@@ -177,12 +152,12 @@ function sides(k: Kit) {
       k.box(x, 2.94, 0.03, 1.5, 0.11, 0.14, stone)
     },
   })
-  const E: Vec2 = [-0.39, bay]
+  const E = rear[0]
   wall(k, D, E, under + 0.01, look, {
     lights: [{ x: 2.2, w: 0.9, low: 1.1, top: 2.1, panes: 'open', head: 'none' }],
     more: () => k.at(1.75, 0, -0.04, 0, () => mullioned(k, 0.9, 1.1, 2.1, 1, { transom: 0, frame: '#3a3e42' })),
   })
-  const F: Vec2 = [5.74, bay]
+  const F = rear[1]
   wall(k, B, C, eaves + 0.05, look, { base: under })
   wall(k, F, C, under + 0.01, look)
   const w = Math.hypot(C[0] - D[0], C[1] - D[1])
@@ -234,7 +209,7 @@ function roofs(k: Kit) {
 const model: BuildingDetail = {
   id: 'w310988759',
   name: '13 Hamilton Road',
-  view: [764.7, -1149.4, 768.4, -1156.6, 3.8],
+  view: [764.7, -1149.4, 769.3, -1158.4, 4.3],
   wall: 'stock:#cdb287',
   roof: 'slate:#a09798',
   eaves,
@@ -254,7 +229,7 @@ const model: BuildingDetail = {
         'pavers:#b8a68c'
       )
     })
-    grounds(k, 'juliet', { shrubs: [{ at: [0.55, -0.6], wide: 0.6, high: 1, tint: '#5f7a40' }] })
+    grounds(k, 'juliet')
     return true
   },
 }

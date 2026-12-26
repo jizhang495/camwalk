@@ -3,6 +3,7 @@ import type { Kit } from '../kit'
 import { black, block, coat, dim, on, panel, rooflight, sheet, type Look, type Point } from './defrevilleParts'
 import { glassRail, graphite, metalWall, seamed, zinc, type Pane } from './modernParts'
 import { mullioned } from './defrevilleParts'
+import { regisWalls } from './hamiltonPlan'
 import { downpipe, rake } from './tenisonMasonry'
 
 // 47 Hamilton Road, the block of fourteen flats behind St Regis, built for Clare
@@ -21,9 +22,7 @@ const storey = 2.95,
   eaves = 9.2,
   peak = 11.9,
   top = 12.75
-const west = -7.92,
-  east = 18.76,
-  rear = 12.44,
+const { west, east, rear } = regisWalls,
   crown = 6.9
 /** Front planes: outer halves, inner halves, middle gables and the recess with the entrance. */
 const levels = (x: number, w: number, low: number, high: number, about: Partial<Pane> = {}): Pane[] =>
@@ -99,38 +98,22 @@ function gable(k: Kit, g: Gable) {
 
 const gables: Gable[] = [
   {
-    from: west,
-    to: -2.2,
-    slab: [-5.55, -4.4],
-    left: 1.28,
-    right: 0.82,
+    ...regisWalls.gables[0],
     leftPanes: levels(-6.75, 1.05, 0.62, 2.08),
     rightPanes: levels(-3.45, 1.9, 0.02, 2.36, { balcony: true }),
   },
   {
-    from: -2.2,
-    to: 4.6,
-    slab: [0.55, 1.75],
-    left: 0.42,
-    right: 0,
+    ...regisWalls.gables[1],
     leftPanes: levels(-0.75, 1.05, 0.62, 2.08),
     rightPanes: levels(2.8, 1.85, 0.02, 2.36, { balcony: true }),
   },
   {
-    from: 7.9,
-    to: 13.3,
-    slab: [10.2, 11.35],
-    left: 0.2,
-    right: 0.2,
+    ...regisWalls.gables[2],
     leftPanes: levels(9.1, 1.35, 0.62, 2.08, { lights: 2 }),
     rightPanes: levels(12.1, 0.7, 0.62, 2.08),
   },
   {
-    from: 13.3,
-    to: east,
-    slab: [15.85, 16.95],
-    left: 0.2,
-    right: 0.95,
+    ...regisWalls.gables[3],
     leftPanes: levels(14.6, 1.8, 0.02, 2.36, { balcony: true }),
     rightPanes: [],
   },
@@ -138,7 +121,10 @@ const gables: Gable[] = [
 
 /** Recess between the gables: the entrance below two broad balconies. */
 function entrance(k: Kit) {
-  const [a, b, v] = [4.6, 7.9, 2.1]
+  const {
+    u: [a, b],
+    v,
+  } = regisWalls.recess
   const w = b - a
   on(k, [a, 0], [a, v], (l) => panel(k, 0, l, -0.16, eaves, 0, brick))
   on(k, [b, v], [b, 0.2], (l) => panel(k, 0, l, -0.16, eaves, 0, brick))

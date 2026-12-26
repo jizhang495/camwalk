@@ -197,12 +197,7 @@ const model: BuildingDetail = {
         'pavers:#b3a58f'
       )
     })
-    grounds(k, 'cottage', {
-      shrubs: [
-        { at: [4.6, -0.7], wide: 1.2, high: 1.5, tint: '#5f7a40' },
-        { at: [5.9, -0.4], wide: 1.4, high: 1.2, tint: '#6f8c4c' },
-      ],
-    })
+    grounds(k, 'cottage')
     return true
   },
 }

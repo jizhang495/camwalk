@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
-import { gardenRow, guards, merge, offset, parallel, parked, post, type Yard } from '../../yardPlan'
+import { bushes, gardenRow, guards, merge, offset, parallel, parked, post, type Yard } from '../../yardPlan'
 
 // Hamilton Road from Ferry Path to 51, with the car park of the Ashley Hotel
 // and the ground between the terrace on Chesterton Road and the houses behind.
@@ -233,5 +233,5 @@ export default {
     [792.4, -1189.4, 6, 4],
   ],
   walls,
-  solids: [...solids, ['cycle-sign', post(cycleSign), 2.6]],
+  solids: [...solids, ...bushes(yard), ['cycle-sign', post(cycleSign), 2.6]],
 } satisfies PlacePlan

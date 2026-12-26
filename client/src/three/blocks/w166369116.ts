@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { coat, dim, flat, on, panel, slope, type Look } from '../regional/defrevilleParts'
 import { grounds, onSite, pave } from '../regional/hamiltonParts'
-import { hamiltonsBlock } from '../regional/hamiltonPlan'
+import { hamiltonsBlock, hamiltonsScreen, hamiltonsStores, storePosts } from '../regional/hamiltonPlan'
 import { flatRoof, glassRail, graphite, metalWall, type Pane } from '../regional/modernParts'
 import { downpipe } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
@@ -189,8 +189,9 @@ function sides(k: Kit) {
         k.box(w / 2, parapet + 0.03, -0.06, w + 0.1, 0.09, 0.36, '#a9a69d')
         for (const x of [4.4, w - 0.4]) downpipe(k, x, parapet - 0.2, 0, '#9fa5a8', 0.1)
         // Lean-to with a grey roof along the garden.
-        k.box(w - 3.2, 2.72, 0.75, 5.6, 0.1, 1.6, '#8d979c', 0.12)
-        k.box(w - 3.2, 1.2, 1.35, 5.4, 2.4, 0.1, '#b79a76')
+        const x = right - hamiltonsScreen.u
+        k.box(x, 2.72, 0.75, 5.6, 0.1, 1.6, '#8d979c', 0.12)
+        k.box(x, 1.2, hamiltonsScreen.out, hamiltonsScreen.w, 2.4, 0.1, '#b79a76')
       },
     }
   )
@@ -269,21 +270,18 @@ const downpipe2 = (k: Kit, u: number, v: number, top: number, foot: number) =>
 
 /** Brick screens at the pavement with stores for bins and bicycles behind them. */
 function stores(k: Kit) {
-  for (const [a, b] of [
-    [5.1, 7.9],
-    [13.2, 15.5],
-  ]) {
-    const [near, far] = [-6.5, -3.9]
+  const { near, far, gate } = hamiltonsStores
+  for (const span of hamiltonsStores.spans) {
+    const [a, b] = span
     const w = b - a,
       u = (a + b) / 2
-    for (const s of [a + 0.1, b - 0.1])
-      for (const v of [near + 0.2, far]) k.box(s, 1.05, -v, 0.1, 2.2, 0.1, '#7d8285')
+    for (const [s, v] of storePosts(span)) k.box(s, 1.05, -v, 0.1, 2.2, 0.1, '#7d8285')
     for (const v of [near + 0.2, far]) k.box(u, 2.12, -v, w + 0.3, 0.16, 0.08, '#aeb3b5')
     k.box(u, 2.27, -(near + far) / 2, w + 0.7, 0.07, far - near + 0.7, '#8f7a5e', 0.05)
     k.box(u, 2.33, -(near + far) / 2, w + 0.74, 0.04, far - near + 0.74, '#5d625f', 0.05)
   }
   // Grey gates of the bin store.
-  k.box(7, 0.98, 6.55, 1.7, 1.75, 0.06, '#878d90')
+  k.box(gate.u, 0.98, -gate.v, gate.w, 1.75, 0.06, '#878d90')
   for (const x of [6.15, 7, 7.85]) k.box(x, 0.98, 6.6, 0.05, 1.8, 0.05, '#6d7376')
   for (let i = 0; i < 12; i++) k.box(6.22 + i * 0.14, 0.98, 6.585, 0.02, 1.7, 0.02, '#747a7d')
 }
@@ -339,7 +337,6 @@ const model: BuildingDetail = {
       coping: '#b89a72',
       leaves: ['#8aa65a', '#7a964c', '#98b268', '#6a8542'],
       core: ['#55702f', '#4d662b'],
-      shrubs: [{ at: [9.4, -5.6], wide: 1.3, high: 2.3, tint: '#86a052' }],
     })
     return true
   },

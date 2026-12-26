@@ -285,15 +285,6 @@ const model: BuildingDetail = {
     })
     grounds(k, 'court', {
       board: '#8e7f6b',
-      shrubs: [
-        { at: [0.5, -1.2], wide: 1.3, high: 1.1, tint: '#a9b654' },
-        { at: [2.4, -0.7], wide: 0.9, high: 0.8, tint: '#8da352' },
-        { at: [4.8, -0.5], wide: 0.9, high: 2.7, tint: '#6b8847' },
-        { at: [8.4, -0.9], wide: 1.5, high: 0.9, tint: '#7a6a45' },
-        { at: [10, -1], wide: 1.3, high: 1, tint: '#5f8440' },
-        { at: [11.4, -1], wide: 1.7, high: 1.05, tint: '#6b8f45' },
-        { at: [13, -0.9], wide: 1.6, high: 0.95, tint: '#b3bb4e' },
-      ],
     })
     return true
   },

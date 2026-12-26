@@ -13,6 +13,7 @@ import {
   type Point,
 } from '../regional/defrevilleParts'
 import { grounds, onSite, pave } from '../regional/hamiltonParts'
+import { slatedWalls } from '../regional/hamiltonPlan'
 import { metalWall, type Pane } from '../regional/modernParts'
 import { downpipe } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
@@ -31,11 +32,8 @@ const brown = coat('gault:#8d6c4c'),
   slates = coat('slate:#655a5a'),
   wood = '#2f2b28'
 const look: Look = { brick: brown, red: brown, stone: '#6d5c4c', frame: wood }
-const left = 0.8,
-  right = 13.35,
-  front = 0.8,
-  crown = 5.65,
-  foot = 15.1
+const { left, right, front, foot, stores } = slatedWalls,
+  crown = 5.65
 const eaves = 7.85,
   ridge = 11.75
 const fall = 0.775
@@ -238,10 +236,7 @@ function slates2(k: Kit) {
 
 /** Low brick stores at both ends of the garden side. */
 function wings(k: Kit) {
-  for (const [u0, u1, v1] of [
-    [1.1, 5, 18.3],
-    [9.9, 13.35, 17.8],
-  ]) {
+  for (const [u0, u1, v1] of stores) {
     metalWall(k, [u1, foot], [u1, v1], 2.7, { ...look, brick: yellow }, [], { frame: wood })
     metalWall(
       k,
@@ -297,11 +292,6 @@ const model: BuildingDetail = {
     grounds(k, 'slated', {
       brick: coat('gault:#8d6c4c'),
       coping: '#7a5f47',
-      shrubs: [
-        { at: [2.2, -0.6], wide: 1.6, high: 1.2, tint: '#5f7a3f' },
-        { at: [11.3, -0.7], wide: 1.7, high: 1.3, tint: '#6b8047' },
-        { at: [3.5, -7.6], wide: 2.2, high: 2.4, tint: '#4f6a34' },
-      ],
     })
     return true
   },

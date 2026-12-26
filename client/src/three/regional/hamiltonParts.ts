@@ -23,7 +23,7 @@ import {
   type Coat,
   type Point,
 } from './defrevilleParts'
-import { onMap, place, plots, type Site } from './hamiltonPlan'
+import { onMap, place, plots, tread, type Site } from './hamiltonPlan'
 import { arch, cut, leaves, reveal, ring, type Hole } from './tenisonMasonry'
 import { thicket } from './ruralParts'
 
@@ -339,11 +339,12 @@ export function steps(
   tint: string
 ) {
   const rise = floor / count
-  k.box(x, floor / 2 - 0.08, out / 2, wide, floor + 0.16, out, tint)
+  // The top step reaches a little way into the wall, so that its back is hidden.
+  k.box(x, floor / 2 - 0.08, out / 2 - 0.02, wide, floor + 0.16, out + 0.04, tint)
   for (let i = 1; i < count; i++) {
     const top = floor - i * rise
-    k.box(x, top / 2 - 0.08, out + (i - 0.5) * 0.29, wide, top + 0.16, 0.29, dim(tint, i % 2 ? 0.96 : 1))
-    k.box(x, top - 0.02, out + i * 0.29 - 0.01, wide + 0.02, 0.045, 0.05, dim(tint, 1.08))
+    k.box(x, top / 2 - 0.08, out + (i - 0.5) * tread, wide, top + 0.16, tread, dim(tint, i % 2 ? 0.96 : 1))
+    k.box(x, top - 0.02, out + i * tread - 0.01, wide + 0.02, 0.045, 0.05, dim(tint, 1.08))
   }
 }
 /** Wall which falls from the house to the garden gate, with a rounded coping. */
@@ -391,7 +392,6 @@ export type Grounds = {
   board?: string
   /** Paving and beds in plan points. */
   paving?: { ring: Vec2[]; finish: string; y?: number }[]
-  shrubs?: { at: Vec2; wide: number; high: number; tint?: string; seed?: number }[]
 }
 const privet = ['#93ab62', '#7f9a52', '#a3b771', '#6d8846'],
   privetCore = ['#566f35', '#4e6630', '#5f783b']
@@ -467,7 +467,7 @@ export function grounds(k: Kit, site: Site, look: Grounds = {}) {
       high,
       tint = '#5d7440',
       seed = u * 3 + v,
-    } of look.shrubs ?? [])
+    } of plots[site].shrubs ?? [])
       rigid(k, k.ground(u, -v), () => leafyShrub(k, [u, 0, -v], wide, high, foliage(tint), { seed }))
   })
 }

@@ -1654,7 +1654,7 @@
   {"id":"w304214826","name":"1a–1c Portland Place","pos":[803,-211.3],"view":[819.4,-207.9],"pitch":0.0786,"aliases":[],"connected":true},
   {"id":"w304214827","name":"1–9 Eden Street Backway","pos":[852.3,-237.6],"view":[843.4,-233.6],"pitch":0.094,"aliases":[],"connected":true},
   {"id":"w305128485","name":"St Barnabas Old School","pos":[1399.4,514.4],"view":[1387.1,510.65],"pitch":0.1023,"aliases":[],"connected":true,"partOf":"w134923858"},
-  {"id":"w310988759","name":"13 Hamilton Road","pos":[764.7,-1149.4],"view":[768.4,-1156.6],"pitch":0.2561,"aliases":[],"connected":true},
+  {"id":"w310988759","name":"13 Hamilton Road","pos":[764.7,-1149.4],"view":[769.3,-1158.4],"pitch":0.2536,"aliases":[],"connected":true},
   {"id":"w312255974","name":"17 Aylestone Road","pos":[886.2,-979],"view":[892.2,-988.4],"pitch":0.1178,"aliases":[],"connected":true},
   {"id":"w317744426","name":"ibis Cambridge Central Station","pos":[1349,1023.2],"view":[1365.1,1007.4],"pitch":0.2504,"aliases":["CyclePoint","2 Station Square"],"connected":true},
   {"id":"w31775561","name":"Faulkes Gatehouse","pos":[-993,-650],"view":[-980,-654],"pitch":0.1689,"aliases":[],"connected":true},

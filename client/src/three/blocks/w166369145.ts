@@ -38,18 +38,6 @@ function gardens(k: Kit) {
       { ring: quad(45.8, 62.6, 17.4, 26), finish: 'aggregate:#cdb48c' },
       { ring: quad(47.4, 49.2, 12.7, 17.4), finish: 'aggregate:#cdb48c' },
     ],
-    shrubs: [
-      { at: [1.7, -3.2], wide: 2.2, high: 4.3, tint: '#33462b' },
-      { at: [26.9, -2.1], wide: 0.9, high: 0.9, tint: '#a9b86a' },
-      { at: [29.4, -4.2], wide: 2.2, high: 1.3, tint: '#56703c' },
-      { at: [40.9, -4.5], wide: 1.7, high: 1.35, tint: '#a8b559' },
-      { at: [42.8, -4.7], wide: 1.8, high: 1.1, tint: '#7f9a4c' },
-      { at: [44.6, -4.4], wide: 1.8, high: 2.1, tint: '#7d8f4a' },
-      // Clipped golden cypresses in front of the hotel.
-      { at: [47.8, -3.5], wide: 1.9, high: 2.1, tint: '#9fb04a' },
-      { at: [51.1, -3.6], wide: 2, high: 2.2, tint: '#9fb04a' },
-      { at: [59.6, 16.4], wide: 1.6, high: 1.2, tint: '#6d8442' },
-    ],
   })
   onSite(k, 'terrace', () => {
     chequers(k, [22, 23.5], [garden, -1.6], ['stone:#8c4a35', 'stone:#33332f'])

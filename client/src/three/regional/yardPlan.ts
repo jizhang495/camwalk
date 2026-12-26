@@ -112,6 +112,15 @@ export function guards({ edges = [], sheds = [], cars = [], bins = [] }: Yard) {
   }
 }
 
+/**
+ * The thick part of each shrub over knee height, by the size which `shrub` in
+ * placeParts.ts draws. Leaves stand out from it, so it is narrower than the plant.
+ */
+export const bushes = ({ shrubs = [] }: Yard) =>
+  shrubs.flatMap(([x, z, size], i): [string, Quad, number][] =>
+    0.95 * size > 0.9 ? [['shrub-' + i, plot([x, z], 0, 0.84 * size, 0.84 * size), 0.95 * size]] : []
+  )
+
 export function merge(...yards: Yard[]): Yard {
   return {
     paving: yards.flatMap((yard) => yard.paving ?? []),

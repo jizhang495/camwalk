@@ -456,12 +456,6 @@ const model: BuildingDetail = {
     grounds(k, 'manea', {
       brick: coat('gault:#a09478'),
       coping: '#8f8468',
-      shrubs: [
-        { at: [4.7, -3.1], wide: 2.2, high: 2.5, tint: '#5b3a42' },
-        { at: [7.6, -3.4], wide: 1.6, high: 2, tint: '#a9a24a' },
-        { at: [10.6, -3.2], wide: 2.4, high: 2.2, tint: '#4d6636' },
-        { at: [15.4, -3.4], wide: 2.6, high: 1.7, tint: '#5f7a40' },
-      ],
     })
     return true
   },

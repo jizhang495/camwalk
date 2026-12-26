@@ -24,6 +24,7 @@ import {
   type Point,
 } from './defrevilleParts'
 import { bayHip, dormer, facedBay, railing, steps } from './hamiltonParts'
+import { hotel, hotelBays } from './hamiltonPlan'
 import { floor, party } from './chestertonTerrace'
 import { arch, cut, downpipe, leaves, reveal, ring, type Hole } from './tenisonMasonry'
 
@@ -46,14 +47,8 @@ const brick = coat('gault:#d2c5a0'),
 const look: Look = { brick, red, stone: cream, frame: '#ece8dc' }
 export const eaves = 8.4
 const ridge = 12.1
-/** Front corner, the wall behind the porch, and the end of the rear range. */
-const corner = 58.8,
-  porch = 60.4,
-  west = 61.6
-const near = 5.2,
-  join = 7.9,
-  rear = 14.2,
-  yard = 10.6
+// Front corner, the wall behind the porch, and the ends of the rear range.
+const { corner, porch, west, near, join, rear, yard } = hotel
 const top = 56.1
 const bands: Vec2[] = [
   [3.2, 0.15],
@@ -121,7 +116,7 @@ function timbers(k: Kit, x: number, low: number, half: number, apex: number, z: 
 }
 /** Painted bay of two storeys with a tiled hip. */
 function bay(k: Kit, x: number) {
-  const line = splay(x, 1.6, 0.97, 0.75)
+  const line = splay(x, hotelBays.half, hotelBays.front, hotelBays.out)
   facedBay(k, {
     line,
     tint: cream,
@@ -377,7 +372,8 @@ function side(k: Kit) {
       downpipe(k, w - 0.14, low - 0.1, 0, pipe)
     },
   })
-  wall(k, [porch, join], [west, join], eaves, look, { more: (w) => strings(k, w) })
+  // It starts behind the porch, where it closes the end of the lower roof.
+  wall(k, [corner, join], [west, join], eaves, look, { more: (w) => strings(k, w) })
   // Broad gable of the rear range around a deep chimney breast.
   const w = rear - join,
     mid = w / 2,
@@ -396,7 +392,7 @@ function side(k: Kit) {
     {
       lights: [lower],
       more: () => {
-        const x = 2.85
+        const { x, half, out } = hotel.breast
         strings(k, w, [gapOf(lower), [x - 0.85, x + 0.85, 0, 13]], 0)
         course(k, w, 7.6, 0.12, red, [[x - 0.7, x + 0.7]])
         course(k, w - 0.8, 9, 0.08, red, [
@@ -404,7 +400,7 @@ function side(k: Kit) {
           [x - 0.7, x + 0.7],
         ])
         k.box(lower.x, 3.02, 0.04, 1.1, 0.1, 0.1, cream)
-        breast(k, x, 0.92, -0.16, 3.35, 0.42, true)
+        breast(k, x, half, -0.16, 3.35, out, true)
         breast(k, x, 0.68, 3.35, 12.1, 0.38, false)
         for (const s of [-1, 1]) {
           k.box(x + s * 0.8, 3.6, 0.2, 0.26, 0.5, 0.4, red.tint, 0, 0, s * 0.35)
@@ -552,7 +548,7 @@ function garden(k: Kit) {
           [0, x(gable + half)],
           [x(gable) - 0.7, x(gable) + 0.7],
         ])
-        gardenBay(k, x(58.7))
+        gardenBay(k, x(hotel.gardenBay.at))
         downpipe(k, x(57.55), eaves - 0.1, 3.8, pipe)
         downpipe(k, x(56.75), 11, 0, pipe)
       },
@@ -560,8 +556,12 @@ function garden(k: Kit) {
   )
   // Flat-roofed brick room beside the garden bay.
   const plain: Look = { ...look, stone: cream }
-  wall(k, [57.6, rear], [57.6, 15.6], 3.62, plain)
-  wall(k, [57.6, 15.6], [55, 15.6], 3.62, plain, {
+  const {
+    u: [r0, r1],
+    v: end,
+  } = hotel.room
+  wall(k, [r1, rear], [r1, end], 3.62, plain)
+  wall(k, [r1, end], [r0, end], 3.62, plain, {
     lights: [{ x: 1.35, w: 1.12, low: 2.25, top: 3.3, panes: 'open', head: 'brick' }],
     more: (l) => {
       k.at(0.79, 0, -0.04, 0, () => mullioned(k, 1.12, 2.25, 3.3, 2, { transom: 0.62 }))
@@ -570,10 +570,14 @@ function garden(k: Kit) {
       downpipe(k, l - 0.1, 3.6, 0, pipe)
     },
   })
-  wall(k, [55, 15.6], [55, rear], 3.62, plain)
+  wall(k, [r0, end], [r0, rear], 3.62, plain)
   k.box(56.3, 3.66, -(rear + 0.7), 2.6, 0.1, 1.5, '#6d6c69')
   // East side of that range, then the small gable beside the fire escape.
-  wall(k, [52.8, rear], [52.8, yard], eaves, look, { more: (l) => strings(k, l) })
+  const {
+    u: [g0, g1],
+    v: gabled,
+  } = hotel.gable
+  wall(k, [g1, rear], [g1, yard], eaves, look, { more: (l) => strings(k, l) })
   const small: Light[] = [
     { x: 1.3, w: 0.8, low: 8.35, top: 9.35, rise: 0.08, head: 'brick' },
     { x: 1.3, w: 0.95, low: 4.95, top: 6.85, rise: 0.16, head: 'brick' },
@@ -581,8 +585,8 @@ function garden(k: Kit) {
   ]
   wall(
     k,
-    [52.8, 12.5],
-    [50.2, 12.5],
+    [g1, gabled],
+    [g0, gabled],
     [
       [0, 8.6],
       [1.3, 10.35],
@@ -599,10 +603,10 @@ function garden(k: Kit) {
       },
     }
   )
-  wall(k, [50.2, 12.5], [50.2, yard], 8.6, look, { more: (l) => strings(k, l, [], 0) })
+  wall(k, [g0, gabled], [g0, yard], 8.6, look, { more: (l) => strings(k, l, [], 0) })
   roof(k, {
-    u: [50.2, 52.8],
-    v: [7, 12.5],
+    u: [g0, g1],
+    v: [7, gabled],
     along: 'v',
     eaves: 8.6,
     ridge: 10.35,
@@ -624,11 +628,14 @@ function garden(k: Kit) {
       downpipe(k, 0.3, eaves - 0.1, 0, pipe)
     },
   })
-  const [s, t] = [45.7, 48.2]
+  const {
+    u: [s, t],
+    v: far,
+  } = hotel.scullery
   wall(
     k,
     [t, yard],
-    [t, 12.7],
+    [t, far],
     [
       [0, 6.35],
       [2.1, 5.3],
@@ -640,7 +647,7 @@ function garden(k: Kit) {
     { x: 1.15, w: 0.55, low: 3.9, top: 5.05, panes: [1, 1], head: 'none' },
     { x: 0.95, w: 1, low: 0.1, top: 2.75, panes: 'open', head: 'brick', deep: 0.14 },
   ]
-  wall(k, [t, 12.7], [s, 12.7], 5.3, look, {
+  wall(k, [t, far], [s, far], 5.3, look, {
     lights: inner,
     more: (l) => {
       strings(k, l, inner.map(gapOf), 0)
@@ -654,7 +661,7 @@ function garden(k: Kit) {
   })
   wall(
     k,
-    [s, 12.7],
+    [s, far],
     [s, yard],
     [
       [0, 5.3],
@@ -677,7 +684,8 @@ function garden(k: Kit) {
 }
 /** White timber bay of two storeys on the garden side, under a gabled dormer. */
 function gardenBay(k: Kit, x: number) {
-  const line = splay(x, 1.55, 0.95, 0.95)
+  const { half, front, out } = hotel.gardenBay
+  const line = splay(x, half, front, out)
   sides(k, line, (l, i) => {
     const lights = i === 1 ? 2 : 1
     panel(k, 0, l, -0.16, 0.95, 0, brick)
@@ -699,7 +707,7 @@ function gardenBay(k: Kit, x: number) {
 /** Two iron landings and a spiral stair. */
 function fireEscape(k: Kit) {
   const grey = '#6f7577'
-  const [cu, cv, r] = [51.3, 13.75, 0.95]
+  const { u: cu, v: cv, r } = hotel.spiral
   const landing = (u0: number, u1: number, v0: number, v1: number, y: number) => {
     k.box((u0 + u1) / 2, y, -(v0 + v1) / 2, u1 - u0, 0.06, v1 - v0, dim(grey, 0.75))
     on(k, [u1, v1], [u0, v1], (l) => railing(k, l, y, y + 1.1, { tint: grey, spikes: false, every: 0.12 }))
@@ -943,7 +951,7 @@ function ribs(k: Kit) {
 
 /** Name board on two posts behind the corner of the front wall, seen in October 2026. */
 function nameBoard(k: Kit) {
-  k.at(54.6, 0, 4.6, 0, () => {
+  k.at(hotel.board.u, 0, -hotel.board.v, 0, () => {
     for (const s of [-1, 1]) k.box(s * 1.02, 0.7, -0.03, 0.09, 1.6, 0.07, '#efede6')
     k.box(0, 1.5, 0, 2.3, 0.42, 0.06, '#f1efe6')
     for (const turn of [0, Math.PI])

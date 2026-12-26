@@ -26,7 +26,7 @@ import {
   solar,
   steps,
 } from './hamiltonParts'
-import { garden } from './hamiltonPlan'
+import { garden, stoneBay, terraceBacks, whiteBays } from './hamiltonPlan'
 import { downpipe } from './tenisonMasonry'
 
 // Nos. 78 to 84 Chesterton Road, four tall houses of soot-stained gault brick
@@ -41,7 +41,7 @@ export const floor = 0.95
 const eaves = 8.45,
   ridge = 12.5,
   middle = 5.2,
-  rear = 10.5
+  { rear, wings } = terraceBacks
 const pitch = (ridge - eaves) / middle
 const buff = '#cdb98f'
 const brick = coat('gault:#b9ac8b'),
@@ -80,7 +80,8 @@ function front(k: Kit, h: House) {
     deep: 0.12,
   })
   const door: Light = { ...sash(0.92, 0.98, floor, 3.7, 0.49), panes: 'open', deep: 0.2 }
-  const bay = at(h.tall ? 4.95 : 4.55)
+  const { half, front: face, out, at: bays } = h.tall ? stoneBay : whiteBays
+  const bay = bays.find((u) => u > h.from && u < h.to)! - h.from
   const lights: Light[] = [door, sash(0.95, 1.07, 5.25, 7.25)]
   if (!h.tall) {
     lights.push({ ...sash(2.56, 0.46, 5.6, 6.7), head: 'none', rise: 0 })
@@ -97,7 +98,7 @@ function front(k: Kit, h: House) {
       hood(k, { x: at(0.95), w: 1.07, head: 7.25 }, h.trim)
       if (h.tall) {
         // Two storeys of smooth stone, then a gabled dormer which stands on the wall.
-        const line = splay(bay, 1.62, 0.95, 0.85)
+        const line = splay(bay, half, face, out)
         facedBay(k, {
           line,
           tint: buff,
@@ -115,7 +116,7 @@ function front(k: Kit, h: House) {
       } else {
         // The red head and sill of the small window over the hall.
         k.box(at(2.56), 6.78, 0.012, 0.66, 0.14, 0.05, '#8d5a45')
-        const line = splay(bay, 1.63, 0.7, 0.85)
+        const line = splay(bay, half, face, out)
         facedBay(k, {
           line,
           tint: white,
@@ -240,8 +241,7 @@ function backs(k: Kit) {
   // The wing which 78 and 80 share, and its lower end.
   wing(k, {
     ...about,
-    u: [34.2, 42.8],
-    v: [rear, 16.3],
+    ...wings.shared,
     eaves: 5.9,
     ridge: 8,
     end: [[2.2, 0.95, 4, 5.6]],
@@ -254,8 +254,7 @@ function backs(k: Kit) {
   })
   wing(k, {
     ...about,
-    u: [34.2, 38],
-    v: [16.3, 19.7],
+    ...wings.sharedEnd,
     eaves: 4.9,
     ridge: 6.3,
     end: [[1.9, 0.95, 3.2, 4.6]],
@@ -264,8 +263,7 @@ function backs(k: Kit) {
   // 82 and 84.
   wing(k, {
     ...about,
-    u: [23.3, 27.5],
-    v: [rear, 20.7],
+    ...wings[82],
     eaves: 5.9,
     ridge: 7.3,
     end: [[2.1, 1, 3.8, 5.4]],
@@ -277,16 +275,14 @@ function backs(k: Kit) {
   })
   wing(k, {
     ...about,
-    u: [20.5, 23.3],
-    v: [rear, 13.5],
+    ...wings[84],
     eaves: 5.7,
     ridge: 6.5,
     end: [[1.4, 0.9, 3.9, 5.3]],
   })
   wing(k, {
     ...about,
-    u: [20.5, 23.3],
-    v: [13.5, 20.6],
+    ...wings['84End'],
     eaves: 2.4,
     ridge: 3.1,
     end: [[1.4, 0.8, 0.9, 2]],

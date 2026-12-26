@@ -120,3 +120,20 @@ test('Bays stop a walker, and the lawn behind The Hamiltons is open up to its wa
   assert.ok(streetClear(...onMap('hamiltons')(middle, rear + 0.5), 0.3))
   assert.ok(!streetClear(...onMap('hamiltons')(middle, rear), 0.3))
 })
+
+test('A walker meets the drawn walls and not the mapped outlines', () => {
+  const stops: [string, number, number][] = [
+    ['porch of the hotel', 728.5, -1194.5],
+    ['garden bay of the hotel', 735.1, -1182.9],
+    ['stone bay of the hotel', 739.3, -1200.4],
+    ['shrub behind the terrace', 767.6, -1176.8],
+  ]
+  for (const [name, x, z] of stops) assert.ok(!streetClear(x, z, 0.33), name)
+  const open: [string, number, number][] = [
+    ['yard behind Lucy Villas', 752.3, -1185],
+    ['recess of Regis Court', 899, -1179.5],
+    ['ground under the balcony of 13', 767.8, -1158],
+    ['forecourt of The Hamiltons', 797, -1221.6],
+  ]
+  for (const [name, x, z] of open) assert.ok(streetClear(x, z, 0.33), name)
+})

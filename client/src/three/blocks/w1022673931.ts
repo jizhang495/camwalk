@@ -59,18 +59,7 @@ const model: BuildingDetail = {
       ])
         k.box((a + b) / 2, 0.03, 1.95, b - a, 0.1, 0.1, '#b9b4aa')
     })
-    grounds(k, 'regis', {
-      shrubs: Array.from({ length: 15 }, (_, i) => {
-        const u = -6.6 + i * 1.72
-        return {
-          at: [u, -1.1 + (i % 3) * 0.18] as [number, number],
-          wide: 0.75 + (i % 4) * 0.12,
-          high: 0.75 + ((i * 7) % 5) * 0.13,
-          tint: i % 3 ? '#4c6638' : '#6b8047',
-          seed: i + 3,
-        }
-      }).filter(({ at: [u] }) => u < 4.2 || u > 8.3),
-    })
+    grounds(k, 'regis')
     if (k.scope === 'district')
       broadTree(k, {
         at: onMap('regis')(-6.9, -2.4),

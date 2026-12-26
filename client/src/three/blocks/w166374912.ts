@@ -16,6 +16,7 @@ import {
   type Point,
 } from '../regional/defrevilleParts'
 import { grounds, onSite, pave } from '../regional/hamiltonParts'
+import { dormerWall } from '../regional/hamiltonPlan'
 import { metalWall } from '../regional/modernParts'
 import { downpipe, leaves } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
@@ -33,8 +34,7 @@ const paint = '#efede6'
 const brickLook: Look = { brick: red, red, stone: '#b9a58c', frame: paint }
 const cream: Look = { brick: render, red: render, stone: paint, frame: paint }
 const split = 4.15,
-  end = 12.28,
-  rear = 9.5
+  { end, rear } = dormerWall
 const low = 3.45,
   out = 0.35,
   crown = 6,
@@ -75,6 +75,8 @@ function front(k: Kit) {
         k.box(3.62, 1.06, -0.03, 0.56, 1.74, 0.02, '#e6e4dc')
         for (let i = 0; i < 6; i++)
           k.box(w / 2, 2.34 + i * 0.19, 0.03 + (i % 2) * 0.006, w, 0.185, 0.05, i % 2 ? '#2a2a2b' : '#242526')
+        // Up to the tiles, behind the gutter.
+        panel(k, 0, w, 3.3, slopeAt(0) - 0.01, 0.02, flat('#242526'))
         k.box(3.05, 1.28, 0.06, 0.2, 0.28, 0.12, '#1f2021')
       },
     }
@@ -83,8 +85,7 @@ function front(k: Kit) {
   k.box(split + 0.12, top / 2 - 0.05, 0.12, 0.42, top + 0.1, 0.3, red.tint)
   on(k, [split - 0.18, 0], [split + 1, 0], () => downpipe(k, 0, top, 0, black, 0.1))
   // House wall, a step behind the garage.
-  const set = 0.55,
-    a = split + 0.3
+  const { set, side: a } = dormerWall
   const at = (u: number) => u - a
   metalWall(
     k,
@@ -115,7 +116,7 @@ function front(k: Kit) {
     }
   )
   // Brick returns at both ends of the recess, and the end of the wall beside the north one.
-  const [side, over] = [0.24, slopeAt(0) - 0.12]
+  const [side, over] = [dormerWall.pier, slopeAt(0) - 0.12]
   for (const [p, q] of [
     [
       [a, 0],
@@ -421,10 +422,6 @@ const model: BuildingDetail = {
       coping: '#7c4c3b',
       leaves: ['#a3bb52', '#8fae4f', '#b5c962', '#7d9c43'],
       core: ['#86a04a', '#7a9443'],
-      shrubs: [
-        { at: [8.2, -3.2], wide: 2.3, high: 2.2, tint: '#7fa045' },
-        { at: [10.8, -3], wide: 2.1, high: 1.9, tint: '#6f8c3c' },
-      ],
     })
     return true
   },
