@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import {
   along,
+  banner,
   bays,
   buff,
   deck,
@@ -45,6 +46,7 @@ const model: BuildingDetail = {
       bays(k, w, base, brickTop, { plain, wide: 0.84, rows: tallRows })
       headers(k, 0.4, w - 0.3)
       pipe(k, 0.45, 2.4, brickTop - 0.5)
+      banner(k, 6.65, 7.3)
       // Pale panels below the windows, in line with the low wall beside them.
       k.box(w / 2, (base + 2.42) / 2, 0.02, w, 2.42 - base, 0.06, render)
       k.box(w / 2, 2.45, 0.05, w, 0.08, 0.14, 'metal:#8b9296')

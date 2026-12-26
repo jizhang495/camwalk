@@ -10,9 +10,9 @@ import { along } from './wallFrame'
 // with close rows of narrow dark windows. The rest of the building stands to
 // the south-west, outside this district, and can use the same columns.
 // Heights are above the foundation of the corner part, 7.2 m in the game.
-export const buff = 'gault:#b8956c',
+export const buff = 'gault:#b59877',
   grimy = 'gault:#8d7860',
-  pale = 'portland:#dcd5c6',
+  pale = 'plaster:#ebe6da',
   plinthBrick = 'gault:#7f6a56',
   weathered = 'stone:#8b8577',
   bronze = 'enamel:#2a2320',

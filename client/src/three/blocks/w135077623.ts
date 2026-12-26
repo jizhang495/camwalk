@@ -1,6 +1,6 @@
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
-import { rigid, terrain, type Kit } from '../kit'
+import { absolute, rigid, terrain, type Kit } from '../kit'
 import { yawOf } from '../streetPlan'
 import {
   along,
@@ -8,7 +8,6 @@ import {
   banner,
   bays,
   block,
-  box,
   buff,
   deck,
   foundationLevel,
@@ -20,7 +19,6 @@ import {
   plinthBrick,
   render,
   steel,
-  walling,
   weathered,
   wedge,
 } from '../regional/helmoreParts'
@@ -29,7 +27,6 @@ import {
   away,
   bed,
   broad,
-  buttress,
   cornerRing0,
   hoops,
   plinth,
@@ -66,7 +63,7 @@ function pier(k: Kit, foot: number) {
   const rib = 0.5,
     groove = 0.3
   // The splay behind the ribs.
-  k.box(0, (foot + pierTop) / 2, -0.32, 0.36, pierTop - foot, 0.7, 'stock:#6f5d4b')
+  k.box(0, (foot + pierTop) / 2, -0.32, 0.36, pierTop - foot, 0.7, 'gault:#8a7259')
   for (const s of [-1, 1]) block(k, s * (groove / 2 + rib / 2), (foot + pierTop) / 2, -0.2, rib, pierTop - foot, 0.8, buff)
   k.box(0, pierTop + 0.06, -0.18, 1.42, 0.12, 0.92, weathered)
   const slope: Vec2[] = [
@@ -80,10 +77,10 @@ function pier(k: Kit, foot: number) {
       [2.3, foot],
       [0.1, foot],
     ],
-    skin = (i: number) => (i === 0 || i > 5 ? 'stock:#a78962' : i === 1 ? 'stone:#8a8475' : weathered)
+    skin = (i: number) => (i === 0 || i > 5 ? buff : i === 1 ? 'stone:#8a8475' : weathered)
   for (const s of [-1, 1]) {
     const [l, r] = s < 0 ? [-0.7, -groove / 2 + 0.03] : [groove / 2 - 0.03, 0.7]
-    wedge(k, l, r, slope, 'stock:#a78962', skin)
+    wedge(k, l, r, slope, buff, skin)
   }
   wedge(
     k,
@@ -128,8 +125,7 @@ function ground(k: Kit) {
     k.tri(p, q, r, tint)
     k.tri(p, r, t, tint)
   }
-  const { absolute } = k
-  absolute.call(k, () => {
+  absolute(k, () => {
     const bayS = 6
     for (let i = 0; i < bayS; i++) {
       const [a, b] = [from + ((to - from) * i) / bayS, from + ((to - from) * (i + 1)) / bayS]
@@ -153,19 +149,19 @@ function ground(k: Kit) {
       if (i) quad(s, s + tread, near, far, () => y)
       const [p, q] = [at(s, near, y), at(s, far, y)],
         low = y - (i === risers - 1 ? 0.5 : 0.13)
-      k.tri(p, [q[0], low, q[2]], [p[0], low, p[2]], edge, [
+      k.tri(p, [p[0], low, p[2]], [q[0], low, q[2]], edge, [
         [0, y],
-        [8, low],
         [0, low],
-      ])
-      k.tri(p, q, [q[0], low, q[2]], edge, [
-        [0, y],
-        [8, y],
         [8, low],
+      ])
+      k.tri(p, [q[0], low, q[2]], q, edge, [
+        [0, y],
+        [8, low],
+        [8, y],
       ])
       // Pale nosing.
       const [x, z] = road.map([s + 0.05, -(near + far) / 2])
-      k.at(x, y + 0.004, z, yawOf(at0(road.map([s, -near])), at0(road.map([s, -far]))), () =>
+      k.at(x, y + 0.004, z, yawOf(road.map([s, -near]), road.map([s, -far])), () =>
         k.box(0, 0, 0, far - near, 0.012, 0.07, '#d8d3c8')
       )
     }
@@ -187,7 +183,9 @@ function ground(k: Kit) {
   rigid(k, terraceY(totem.s, totem.out), () =>
     k.at(tx, 0, tz, yawOf(road.map([0, 0]), road.map([0, -1])), () => {
       const { w, d, h } = totem
-      k.box(0, 0.16, 0, w + 0.05, 0.32, d + 0.03, 'metal:#4b5257')
+      k.box(0, 0.09, 0, w + 0.5, 0.18, d + 0.5, buff)
+      k.box(0, 0.2, 0, w + 0.56, 0.05, d + 0.56, 'metal:#3b4145')
+      k.box(0, 0.36, 0, w + 0.03, 0.32, d + 0.03, 'metal:#4b5257')
       k.box(0, h / 2 + 0.15, 0, w, h - 0.3, d, 'enamel:#c9ced3')
       for (const s of [-1, 1]) {
         k.box(0, 1.02, s * (d / 2 + 0.006), w - 0.06, 0.22, 0.012, 'enamel:#27418c', 0, 0, 0.16 * s)
@@ -242,7 +240,6 @@ function ground(k: Kit) {
     )
   }
 }
-const at0 = (p: Vec2): Vec2 => p
 
 const model: BuildingDetail = {
   id: 'w135077623',
@@ -307,7 +304,7 @@ const model: BuildingDetail = {
       along(k, a, ring[(i + 1) % ring.length], (w) => {
         if (i === 3) return
         k.box(w / 2, top + 0.02, -0.12, w + 0.08, 0.12, 0.36, 'metal:#3d3f41')
-        k.box(w / 2, top - 0.17, -0.28, w - 0.2, 0.3, 0.03, 'stock:#a78962')
+        k.box(w / 2, top - 0.17, -0.28, w - 0.2, 0.3, 0.03, buff)
       })
     )
     along(k, ...yard, (w) => {
@@ -321,7 +318,4 @@ const model: BuildingDetail = {
     return true
   },
 }
-void walling
-void box
-void buttress
 export default model
