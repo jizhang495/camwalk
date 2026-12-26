@@ -159,7 +159,7 @@ export function castleRowFlats(k: Kit, s: Site) {
       ],
     },
     (n) => {
-      cantedBay(k, u(5.5) - split, deckAt + 0.75, deckAt + 1.95, { w: 1.5, out: 0.4 })
+      cantedBay(k, u(5.5) - split, deckAt + 0.75, deckAt + 1.95, { w: 1.5, out: 0.27 })
       oriel(k, u(2.4) - split, y + 5.72, y + 6.85, 1.35)
       rafterFeet(k, 0.3, n - 0.3, high + 0.02)
       downpipe(k, n - 0.12, y, high - 0.1)
@@ -265,6 +265,8 @@ function deckAndStair(k: Kit, s: Site, y: number) {
   }
   slab([[l, out], [l, rear(l)], [r, rear(r)], [r, out]]) // prettier-ignore
   slab([[land[0], far], [land[0], out], [land[1], out], [land[1], far]]) // prettier-ignore
+  // Joints between the boards.
+  for (let x = l + 0.14; x < r; x += 0.145) k.box(x, at + 0.002, (out + rear(x)) / 2, 0.014, 0.006, rear(x) - out - 0.02, '#5f594f') // prettier-ignore
   k.box((l + r) / 2, at - 0.11, out, r - l, 0.24, 0.07, timber)
   for (const x of [l, r]) k.box(x, at - 0.11, (out + rear(x)) / 2, 0.07, 0.24, rear(x) - out, timber)
   k.box((land[0] + land[1]) / 2, at - 0.11, far, land[1] - land[0], 0.24, 0.07, timber)
@@ -297,6 +299,13 @@ function deckAndStair(k: Kit, s: Site, y: number) {
   const g = earth(k, y, foot, out - wide / 2),
     n = 15,
     going = (foot - land[1]) / n
+  // Concrete closes the flight and its landing below.
+  const string = bands(coat('render:#9d9382')),
+    head = at - 0.12,
+    base = g - 0.3
+  side(k, s, [foot, far], [land[0], far], { tops: [[0, g + 0.05], [foot - land[1], head], [foot - land[0], head]], bands: string, base }) // prettier-ignore
+  side(k, s, [land[0], out], [foot, out], { tops: [[0, head], [land[1] - land[0], head], [foot - land[0], g + 0.05]], bands: string, base }) // prettier-ignore
+  side(k, s, [land[0], far], [land[0], out], { tops: head, bands: string, base })
   for (let i = 0; i < n; i++) {
     const top = g + ((n - i) / (n + 1)) * (at - g),
       x = land[1] + (i + 0.5) * going
@@ -308,10 +317,6 @@ function deckAndStair(k: Kit, s: Site, y: number) {
       b: Point = [foot, g - 0.05, z]
     k.rod(a[0], a[1], a[2], b[0], b[1], b[2], 0.09, dim(concrete, 0.9), 4)
     railing(k, [land[1], at, z], [foot, g + 0.12, z], 1.0)
-  }
-  for (const z of [far + 0.06, out - 0.1]) {
-    const f0 = earth(k, y, land[0] + 0.06, z)
-    k.box(land[0] + 0.06, (f0 + at) / 2 - 0.1, z, 0.12, at - f0 - 0.2, 0.12, timber)
   }
 }
 
