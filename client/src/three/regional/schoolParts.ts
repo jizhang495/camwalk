@@ -83,7 +83,7 @@ export function schoolLight(
   }
   for (let j = 1; j < rows; j++) panel(k, x, a + (h * j) / rows, z + 0.033, w - 0.1, 0.028, joinery)
   for (const f of rails) k.box(x, a + h * f, z + 0.055, w - 0.1, 0.085, 0.1, joinery)
-  k.box(x, a - 0.06, 0.05 - depth / 2, w + 0.16, 0.12, 0.16 + depth, sill)
+  k.box(x, a - 0.05, 0.05 - depth / 2, w + 0.16, 0.12, 0.16 + depth, sill)
 }
 type LightStyle = { lights: number; across: number; rows: number; rails: number[]; sill: string }
 

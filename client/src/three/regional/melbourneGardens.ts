@@ -242,6 +242,21 @@ paving.push({
   ).map(([u, v]) => collegeAt(u, v)),
   finish: 'asphalt:#a5a3a0',
 })
+// Tarmac round the front and the north end of the block, up to the slabs of the path.
+paving.push({
+  ring: (
+    [
+      [-1, -0.05],
+      [14.5, -0.05],
+      [14.5, -8.6],
+      [16.2, -9.4],
+      [17, -3.7],
+      [17.4, 2.5],
+      [-1, 2.3],
+    ] as Vec2[]
+  ).map(([u, v]) => blockRailAt(u, v)),
+  finish: 'asphalt:#a5a3a0',
+})
 /** Cars seen beside the hall in 2018. Their places are estimates. */
 const cars = [18.4, 21.1, 23.8, 29.2].map((v, i) =>
   parked(collegeAt(26, v), collegeAt(29, v), [3, 0, 5, 1][i], [1, 0.95, 1, 0.92][i])

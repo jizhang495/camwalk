@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { bayRing, frameAt, type Frame } from './solidSpans'
+import { bayRing, frameAt, solidLine, type Frame, type Solid } from './solidSpans'
 
 // Lines shared by the painters and the route planner for 1 to 16 Melbourne Place. The row is
 // drawn as one straight front from No. 16 beside the footpath to No. 1 near Parkside: metres
@@ -95,6 +95,17 @@ export const houses: RowHouse[] = [
   south(2, blue, { wall: 'white', door: { at: 1.12, tint: blue, fan: true }, wide: 1.3, cellar: 3.8 }),
   south(1, grey, { wall: 'white' }),
 ]
+
+/** Thin handrails stand on both sides of the steps where a house has a sunk area. */
+export const handrail = { half: 0.6, out: 1.08 }
+export const melbourneSolids: Solid[] = houses
+  .filter((h) => h.cellar)
+  .flatMap(({ no, l, door }) =>
+    [-1, 1].flatMap((s) => {
+      const u = l + door.at + s * handrail.half
+      return solidLine(`melbourne-${no}-${s}`, [rowAt(u, 0.05), rowAt(u, handrail.out)], 0.08, 1.15)
+    })
+  )
 
 /** Sites of the map with the part of the row that each one draws. */
 export const rowSites: Record<string, [from: number, to: number]> = {

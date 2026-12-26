@@ -28,6 +28,7 @@ import {
 import { cap } from './parksideFronts'
 import {
   area,
+  bicycles,
   bushes,
   climber,
   doors,
@@ -37,6 +38,7 @@ import {
   tall,
   tallAt,
   tallRails,
+  wheeled,
 } from './parksideRowPlan'
 import { bins, bikes } from './parkerFurniture'
 import { slope } from './wesleyCourt'
@@ -76,16 +78,9 @@ export function parksideTall(k: Kit, site: Feature) {
   ])
     flagged(k, tallAt(a, 3.05), tallAt(b, 3.05), ['w64759007'])
   if (k.scope === 'building') return
-  bikes(k, [
-    { at: tallAt(3.6, 2.75), yaw: heading, kind: 1 },
-    { at: tallAt(15.95, 2.75), yaw: heading, kind: 2 },
-    { at: tallAt(17.5, 2.7), yaw: heading + 0.1, kind: 0 },
-  ])
-  bins(k, [
-    { at: tallAt(9.6, 2.55), yaw: heading, kind: 1 },
-    { at: tallAt(11.75, 2.55), yaw: heading, kind: 0 },
-    { at: tallAt(22.3, 2.3), yaw: heading, kind: 2 },
-  ])
+  const placed = ([u, v, kind]: [number, number, number]) => ({ at: tallAt(u, v), yaw: heading, kind })
+  bikes(k, bicycles.map(placed))
+  bins(k, wheeled.map(placed))
 }
 const [from, to] = [tallAt(0, 0), tallAt(1, 0)]
 const heading = Math.atan2(from[1] - to[1], to[0] - from[0])

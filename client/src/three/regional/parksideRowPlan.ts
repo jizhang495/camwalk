@@ -83,6 +83,17 @@ export const bushes: [u: number, v: number, wide: number, high: number][] = [
 ]
 /** Climber on the wall between the door of 24 and the window of 25. */
 export const climber = { u: 14.75, w: 1.5, high: 5.6 }
+/** Bicycles and wheeled bins behind those railings, each with its finish. */
+export const bicycles: [u: number, v: number, kind: number][] = [
+  [3.6, 2.75, 1],
+  [15.95, 2.75, 2],
+  [17.5, 2.7, 0],
+]
+export const wheeled: [u: number, v: number, kind: number][] = [
+  [9.6, 2.55, 1],
+  [11.75, 2.55, 0],
+  [22.3, 2.3, 2],
+]
 /** Shut door of the passage between 22 and 23. */
 export const passage = { l: 0.02, r: 0.98, v: -0.5, high: 2.75 }
 
@@ -148,6 +159,8 @@ function solids(): Solid[] {
     ),
     ...solidLine('area-end', [tallAt(area.end, -0.6), tallAt(area.end, area.out(area.end))], 0.18, area.high),
     ...bushes.map(([u, v, wide, high], i) => solidPost(`bush-${i}`, tallAt(u, v), 0.75 * wide, high)),
+    ...bicycles.map(([u, v], i) => solidBox(`bike-${i}`, tallAt, u, v, 1.7, 0.35, 1)),
+    ...wheeled.map(([u, v], i) => solidBox(`bin-${i}`, tallAt, u, v, 0.58, 0.68, 1.05)),
     ...solidLine(
       'passage',
       [tallAt(passage.l - 0.4, passage.v), tallAt(passage.r, passage.v)],

@@ -2,7 +2,7 @@ import type { Feature, Vec2 } from '../../geo'
 import { opening, panel, stroke, type Opening, type Point } from '../blocks/botolphMasonry'
 import type { Kit } from '../kit'
 import { both, brick, downpipe, floor, hip, wall } from './parkerParts'
-import { collegeFrom, collegePorch, collegeYaw, pavilions } from './parksideCollegePlan'
+import { collegeFrom, collegePorch, collegeYaw, hallPiers, pavilions } from './parksideCollegePlan'
 import { band, gabled, joinery, schoolLight, sweptHip, turret, verge, type Line } from './schoolParts'
 import { slope } from './wesleyCourt'
 
@@ -222,7 +222,7 @@ function hall(k: Kit) {
     schoolLight(k, o, { lights: 3, rows: o.sill > 2 ? 3 : 6, rails: o.sill > 2 ? [] : [0.62] })
   )
   wall(k, [r, near], [r, far], (w) => {
-    for (const x of [0.25, 4, 12, 16, 19.75]) {
+    for (const x of hallPiers) {
       k.box(x - w / 2, 2.2, 0.16, 0.42, 4.7, 0.32, red)
       k.box(x - w / 2, 4.62, 0.12, 0.42, 0.24, 0.24, string, 0.5)
     }

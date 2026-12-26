@@ -5,6 +5,7 @@ import {
   collegeRails,
   gates,
   lamps,
+  leaves,
   melbourneYard,
   piers,
   trees,
@@ -17,7 +18,7 @@ import { guards, plot } from '../../yardPlan'
 const closed = guards(melbourneYard)
 const middle = (a: Vec2, b: Vec2): Vec2 => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
 export default {
-  bounds: [718, -102, 814, 33],
+  bounds: [718, -121, 822, 33],
   ways: ['w147495419'],
   unraised: ['w147495419'],
   trees,
@@ -26,6 +27,21 @@ export default {
     ...collegeRails.map((line, i): [string, Vec2[], number, number] => ['rail-' + i, line, 0.14, 1.65]),
   ],
   solids: [
+    ...closed.solids,
+    // Only shrubs that reach above the knee stop a walker.
+    ...melbourneYard.shrubs!.flatMap(([x, z, size], i): [string, ReturnType<typeof plot>, number][] =>
+      size > 0.94 ? [['shrub-' + i, plot([x, z], 0, 0.8 * size, 0.8 * size), 0.95 * size]] : []
+    ),
+    ...leaves.map(({ from, to }, i): [string, ReturnType<typeof plot>, number] => [
+      'leaf-' + i,
+      plot(
+        middle(from, to),
+        Math.atan2(from[1] - to[1], to[0] - from[0]),
+        Math.hypot(to[0] - from[0], to[1] - from[1]),
+        0.08
+      ),
+      1.1,
+    ]),
     ...piers.map(({ at, yaw, high, size }, i): [string, ReturnType<typeof plot>, number] => [
       'pier-' + i,
       plot(at, yaw, size, size),

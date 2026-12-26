@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { frameAt, solidLine, type Frame, type Solid } from './solidSpans'
+import { frameAt, solidBox, solidLine, type Frame, type Solid } from './solidSpans'
 
 // Lines shared by the painters and the route planner for Parkside College and the red brick
 // block east of it. Distances run east along the south front and out towards Parkside. The
@@ -103,7 +103,10 @@ export const blockRail: Vec2[] = [
   [-0.4, 1.3],
   [14.7, 1.3],
 ]
+/** Piers between the tall windows of the hall, from the south end of its east wall. */
+export const hallPiers = [0.25, 4, 12, 16, 19.75]
 export const collegeSolids: Solid[] = [
+  ...hallPiers.map((s, i) => solidBox('college-pier-' + i, collegeAt, 49.76, -20.3 - s, 0.34, 0.44, 4.5)),
   ...solidLine(
     'college-block',
     blockRail.map(([u, v]) => block(u, v)),
