@@ -13,7 +13,7 @@ import { coat, shaded, type Coat, type Point } from './homeFinish'
 // Measured: ridge and the long rear slope in the Environment Agency 1 m survey.
 // Estimates: the rear, the end wall, and the height of the front eaves, for which the survey
 // gives 6.4 m and the photographs nearer 5.5 m.
-const gault = coat('gault:#ac9870'),
+const gault = coat('gault:#9c8d6e'),
   slate = coat('slate:#666b74'),
   onEnd: Coat = { ...shaded(gault, 0.93), turn: Math.PI / 2 },
   walls: Bands = [[99, gault]],

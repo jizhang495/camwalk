@@ -377,7 +377,7 @@ function forecourt(k: Kit, s: Site, y: number) {
   for (let i = 0; i < risers; i++) {
     const top = g + ((i + 1) * (y - g)) / risers,
       z = giles.steps - i * 0.24
-    k.box(mid, (top + g - 0.3) / 2, z - 0.8, 1.7 + (z > -0.3 ? 1.4 : 0), top - g + 0.3, 1.6, '#9a978f')
+    k.box(mid, (top + g - 0.3) / 2, z - 0.8, 1.7 + (z > -0.3 ? 1.37 : -0.03), top - g + 0.3, 1.6, '#9a978f')
   }
   for (const t of [-1, 1])
     k.rod(mid + t * 0.8, g + 1.0, 0.3, mid + t * 0.8, y + 0.95, -0.9, 0.022, '#5b5f60', 6)

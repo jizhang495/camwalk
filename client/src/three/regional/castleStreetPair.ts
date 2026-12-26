@@ -169,18 +169,23 @@ export function terraceHouse(k: Kit, s: Site, left: boolean) {
     side(k, s, B, A, { tops: low, bands: wallCoat }, (n) => course(k, 0, n, y + 4.4, y + 4.62, red, 0.006))
     side(k, s, D, B, { tops: [[0, party], [Math.hypot(D[0] - B[0], D[1] - B[1]), low]], bands: wallCoat }) // prettier-ignore
     side(k, s, C, A, { tops: rearTop, bands: wallCoat, base: low - 0.3 })
+    // This wing runs on past its neighbour, so the end of the party wall shows.
+    side(k, s, [mid(-12.4), -12.4], D, { tops: party, bands: wallCoat })
     plane(k, s, slates, low, [A[0] - 0.2, low - 0.15, back], [B[0] - 0.2, low - 0.15, far - 0.15], [D[0], party, far - 0.15], [C[0], party, crown]) // prettier-ignore
   } else {
     side(k, s, A, B, { tops: low, bands: wallCoat, items: windows })
+    // Wall under the back of the hip, over the roof of the wing
+    side(k, s, A, C, { tops: [[0, e], [Math.hypot(C[0] - A[0], C[1] - A[1]), rearTop]], bands: wallCoat, base: low - 0.3 }) // prettier-ignore
     side(k, s, B, D, { tops: [[0, low], [Math.hypot(D[0] - B[0], D[1] - B[1]), party]], bands: wallCoat }) // prettier-ignore
     plane(k, s, slates, low, [A[0] + 0.2, low - 0.15, back + 0.6], [B[0] + 0.2, low - 0.15, far - 0.15], [D[0], party, far - 0.15], [C[0], party, crown]) // prettier-ignore
     // Low store at the end of the wing.
     const [p0, , , , , p5, p6] = s.ring,
       h = y + 2.9
+    side(k, s, [s.ring[4][0], far], p5, { tops: h, bands: wallCoat })
     side(k, s, p5, p6, { tops: h, bands: wallCoat })
     side(k, s, p6, p0, { tops: h, bands: wallCoat })
     side(k, s, p0, D, { tops: h, bands: wallCoat })
-    plane(k, s, slates, h, [p6[0], h, p6[1]], [p0[0], h, p0[1]], [D[0], h + 0.5, D[1]], [p5[0], h + 0.5, far])
+    plane(k, s, slates, h, [p6[0], h, p6[1]], [p0[0], h, p0[1]], [D[0], h + 0.5, D[1]], [s.ring[4][0] + 0.1, h + 0.5, far])
   }
   k.rod(C[0], party + 0.03, crown, D[0], party + 0.03, far, 0.09, '#7c5a4c', 6)
   if (left) {

@@ -1,7 +1,8 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { archBricks, side, type Item } from './catharineParts'
-import { archRing, door, lights, lintel, pitch, sash, sill, wall, type Opening, type Site } from './gwydirParts'
+import { door } from './clareDoor'
+import { archRing, lights, lintel, pitch, sash, sill, wall, type Opening, type Site } from './gwydirParts'
 import { coat, dim, type Coat } from './homeFinish'
 
 // Colours and openings shared by the older houses of lower Castle Street and

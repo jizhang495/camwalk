@@ -16,13 +16,13 @@ import { coat, dim, sheet, type Coat, type Point } from './homeFinish'
 // https://www.rightmove.co.uk/properties/89738928 (June 2026, all from the air).
 // Measured: roofs in the Environment Agency 1 m survey of 11 December 2019.
 // Estimates: the openings of the garden sides and of the wall between house and garden.
-const stock = coat('gault:#b39a6c'),
+const stock = coat('gault:#ab9672'),
   slate = coat('slate:#4b4d4f'),
-  lead = '#a3acb1',
+  lead = '#949da2',
   timber = '#241f1d',
   tan = '#6b431f',
   blue = '#4b4746',
-  orange = '#a4551f'
+  orange = '#8c4a22'
 const wall: [number, Coat][] = [[99, stock]]
 type Hole = [number, number, number, number]
 const hole = (o: Item): Hole => [o.from, o.to, o.low ?? -99, o.top]
@@ -76,7 +76,7 @@ function barrel(k: Kit, x: number, y: number, r: number, deep: number, frame: st
   const n = 14,
     ring = (R: number, i: number): Vec2 => [x - Math.cos((i / n) * Math.PI) * R, y + Math.sin((i / n) * Math.PI) * R]
   for (let i = 0; i < n; i++) {
-    const [a, b] = [ring(r + 0.14, i), ring(r + 0.14, i + 1)],
+    const [a, b] = [ring(r + 0.18, i), ring(r + 0.18, i + 1)],
       [c, d] = [ring(r - 0.02, i), ring(r - 0.02, i + 1)],
       z = 0.16
     // Barrel, its rolled front edge and the pale rim round the glass.
@@ -124,9 +124,9 @@ export function garbett(k: Kit, s: Site, a: boolean) {
     : [panes(1.12, 1.2, y + 2.08, y + 3.35, { net: true }), panes(1.18, 1.35, y + 4.2, y + 5.78, { lights: 5 })]
   face([0, 0], [w, 0], { tops: e, bands: wall, items: front }, () => {
     mixed(k, w, y - 0.3, e - 0.15, front.map(hole), a ? 11 : 5)
-    if (a) barrel(k, 1.55, e - 0.02, 0.72, 1.7, tan)
-    else barrel(k, 1.18, e - 0.02, 0.84, 1.95, timber)
-    downpipe(k, a ? 0.1 : w - 0.1, y, e - 0.1, 0.07, '#17181a', 0.045)
+    if (a) barrel(k, 1.55, e - 0.02, 0.84, 1.7, tan)
+    else barrel(k, 1.24, e - 0.02, 0.95, 1.95, timber)
+    if (a) downpipe(k, 0.1, y, e - 0.1, 0.07, '#17181a', 0.045)
     // Cable across both houses, and vents low in the wall.
     k.box(w / 2, y + 3.72, 0.02, w, 0.025, 0.025, '#2c2a28')
     k.box(w / 2, y + 0.16, 0.006, 0.45, 0.14, 0.015, '#9a6a48')

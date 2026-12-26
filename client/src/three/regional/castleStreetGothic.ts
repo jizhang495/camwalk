@@ -5,7 +5,8 @@ import { coat } from './homeFinish'
 
 // Cast faience and red brick of the Methodist church in Castle Street. The
 // windows have low pointed heads with a hood on small stops, long and short
-// blocks down each jamb and tracery of crossing bars.
+// blocks down each jamb and flowing tracery over cusped lights, as in
+// https://www.geograph.org.uk/photo/7906716 (28 July 2023).
 export const brick = coat('brick:#9b5a46').tint,
   plinth = coat('brick:#7c4334').tint,
   faience = 'portland:#e6d8b8',
@@ -104,32 +105,33 @@ export function gothic(k: Kit, o: Gothic) {
     const c = w / 2 - r
     return v < spring || Math.hypot(Math.abs(u - x) - c, v - spring) < r - 0.02
   }
-  for (let i = 1; i < lights; i++) {
-    const m = x + (i - lights / 2) * bay
-    k.box(m, (sill + spring) / 2, z + 0.05, 0.075, spring - sill, 0.1, faience)
-    // Each upright parts into two bars that follow the curve of the arch.
-    for (const s of [-1, 1]) {
-      const bar: Vec2[] = [[m, spring]]
-      for (let j = 1; j < 9; j++) {
-        const a = (j / 9) * 1.5,
-          p: Vec2 = [m + s * (r - r * Math.cos(a)), spring + r * Math.sin(a)]
-        if (!inside(p)) break
-        bar.push(p)
-      }
-      if (bar.length > 1) strip(k, bar, 0.03, z, 0.075, faience)
-    }
-  }
-  // Cusped heads of the single lights, and a small foil in the point.
+  for (let i = 1; i < lights; i++)
+    k.box(x + (i - lights / 2) * bay, (sill + spring) / 2, z + 0.05, 0.075, spring - sill, 0.1, faience)
+  // Cusped heads of the single lights, below the spring of the arch.
   for (let i = 0; i < lights; i++) {
     const m = x + (i + 0.5 - lights / 2) * bay,
-      foot = spring - bay * 0.25
-    strip(k, head(m, foot, bay / 2 - 0.03, bay * 0.62, 3), 0.028, z, 0.065, faience)
+      foot = spring - bay * 0.42
+    strip(k, head(m, foot, bay / 2 - 0.03, bay * 0.7, 4), 0.038, z, 0.07, faience)
+    for (const t of [-1, 1]) k.box(m + t * bay * 0.3, foot + bay * 0.26, z + 0.035, bay * 0.16, 0.05, 0.07, faience, 0, 0, t * 0.7)
   }
-  const foil = Array.from({ length: 9 }, (_, i): Vec2 => {
-    const a = (i / 8) * 2 * Math.PI
-    return [x + bay * 0.3 * Math.cos(a), o.apex - bay * 0.55 + bay * 0.3 * Math.sin(a)]
-  })
-  if (lights > 2) strip(k, foil, 0.026, z, 0.065, faience)
+  // Flowing tracery: pointed eyes over each upright, then a second row between them.
+  const eye = (m: number, low: number, high: number) => {
+    const n = 7
+    if (!inside([m, low + (high - low) * 0.62])) return
+    for (const t of [-1, 1]) {
+      const bar: Vec2[] = []
+      for (let j = 0; j <= n; j++) {
+        const u: Vec2 = [m + t * bay * 0.36 * Math.sin((Math.PI * j) / n) ** 0.8, low + ((high - low) * j) / n]
+        if (!inside(u)) break
+        bar.push(u)
+      }
+      if (bar.length > 1) strip(k, bar, 0.034, z, 0.075, faience)
+      const at: Vec2 = [m + t * bay * 0.2, (low + high) / 2]
+      if (inside(at)) k.box(at[0], at[1], z + 0.032, bay * 0.18, 0.05, 0.064, faience)
+    }
+  }
+  for (let i = 1; i < lights; i++) eye(x + (i - lights / 2) * bay, spring - bay * 0.12, spring + bay * 0.98)
+  for (let i = 0; i < lights; i++) eye(x + (i + 0.5 - lights / 2) * bay, spring + bay * 0.5, spring + bay * 1.5)
 }
 
 /** Buttress in brick between toothed edges of faience, set back at each height in `steps`. */

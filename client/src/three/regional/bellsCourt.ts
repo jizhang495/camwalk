@@ -103,14 +103,14 @@ export function courtGreen(k: Kit) {
     ...greenTree,
     h: 9.5,
     clear: 2.1,
-    r: 4.6,
-    lean: [0.7, 0.4],
-    tints: ['#a3b56c', '#8fa45c', '#b5c27c', '#97aa60'],
-    bark: '#6b5e4e',
-    limbs: 13,
-    sprays: 78,
-    size: 0.72,
-    weep: 0.55,
+    r: 5.2,
+    lean: [0.9, 0.5],
+    tints: ['#cfd98c', '#bcc97a', '#dce39b', '#c5cf80'],
+    bark: '#5f5243',
+    limbs: 14,
+    sprays: 190,
+    size: 0.5,
+    weep: 1.15,
   })
   for (const [i, { at, r, h }] of greenShrubs.entries()) bush(k, at[0], at[1], r, h, 510 + i)
   terrain(k, () => {

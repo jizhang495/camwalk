@@ -99,8 +99,10 @@ function flats(k: Kit, s: Site) {
   const e = eaves - 0.12
   plane(k, s, slates, e, [-0.08, e, 0.2], [split, e, 0.2], [split, ridge, crown], [-0.08, ridge, crown])
   plane(k, s, slates, e, [split, e, out + 0.2], [w + 0.05, e, out + 0.2], [w + 0.05, ridge, crown], [split, ridge, crown]) // prettier-ignore
-  k.tri([split, e, 0.2], [split, e, out + 0.2], [split, ridge, crown], '#5b5f62')
-  k.tri([split, e, out + 0.2], [split, e, 0.2], [split, ridge, crown], '#5b5f62')
+  // Cheek between the two slopes, a little inside the plane of the bay
+  const cheek = split + 0.012
+  k.tri([cheek, e, 0.2], [cheek, e, out + 0.2], [cheek, ridge, crown], '#5b5f62')
+  k.tri([cheek, e, out + 0.2], [cheek, e, 0.2], [cheek, ridge, crown], '#5b5f62')
   plane(k, s, slates, rear, [w + 0.05, rear - 0.1, -deep - 0.2], [-0.08, rear - 0.1, -deep - 0.2], [-0.08, ridge, crown], [w + 0.05, ridge, crown]) // prettier-ignore
   k.rod(-0.05, ridge + 0.03, crown, w, ridge + 0.03, crown, 0.09, '#5b5f62', 6)
   eavesBoard(k, [0, 0], [split, 0], eaves, { trim: gutter, out: 0.2, drop: 0.06 })
