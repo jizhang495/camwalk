@@ -16,8 +16,8 @@ import type { BuildingDetail } from './types'
 // and the Kite conservation area appraisal. Heights follow the 2019 survey. No
 // photograph shows the door in the east part of the front. It is drawn from the
 // words of the appraisal.
-const buff = 'gault:#b7a787',
-  light = 'gault:#cdbb93',
+const buff = 'gault:#a4957a',
+  light = 'gault:#c3b28c',
   dark = 'gault:#4c4744',
   half = 4.095,
   eave = 7.75,
@@ -112,7 +112,7 @@ function street(k: Kit, p: Plot) {
   const [a, b] = [0.96, w - 0.96]
   k.box((a + b) / 2, 5.6, 0.02, b - a, 0.62, 0.07, stone)
   for (const v of [5.27, 5.93]) k.box((a + b) / 2, v, 0.05, b - a + 0.06, 0.07, 0.12, stone)
-  k.sign((a + b) / 2, 5.6, 0.062, b - a - 0.3, 0.46, 'JUBILATE DEO · J.L.S.S. · A.D. 1827–1877', 'transparent', '#6d5f49', 0, { border: false, height: 0.68, weight: 700, font: '"UnifrakturCook","Old English Text MT","Book Antiqua",Georgia,serif', pixelsPerMetre: 300, tracking: 0.06 })
+  k.sign((a + b) / 2, 5.6, 0.062, b - a - 0.3, 0.46, 'JUBILATE DEO · J.L.S.S. · A.D. 1827–1877', 'transparent', '#584b39', 0, { border: false, height: 0.82, weight: 700, font: '"UnifrakturCook","Old English Text MT","Book Antiqua",Georgia,serif', pixelsPerMetre: 300, tracking: 0.06 })
   // String course at the height of the eaves, up to the arches.
   for (const [l, r] of [[0, up[0].x - 0.75], [up[1].x + 0.75, w]]) k.box((l + r) / 2, 7.52, 0.03, r - l, 0.13, 0.1, small(dark))
   for (const q of up) k.box(q.x, 5.99, 0.03, q.w + 0.1, 0.09, 0.16, stone)

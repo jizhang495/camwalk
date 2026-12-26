@@ -1,9 +1,11 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { foliage, leafyShrub } from '../plants'
 import { pipe, plot, rect, rooflight, side, sides, type Plot } from '../regional/fitzroyParts'
 import { cover, level, type Hole } from '../regional/fitzroySouthParts'
-import { passage } from '../regional/paradisePlan'
+import { passage, planters } from '../regional/paradisePlan'
 import { at, black, cream, door, front, main, otherWalls, painted, returns, sash, small, stack, wall } from '../regional/paradiseParts'
+import { wallIvy } from '../regional/wallIvy'
 import type { BuildingDetail } from './types'
 
 // 37 to 40 Paradise Street, about 1990: mottled brick with dark red joinery,
@@ -11,7 +13,7 @@ import type { BuildingDetail } from './types'
 // 41 is an older house, painted cream, at the west end.
 // https://www.rightmove.co.uk/properties/150381125 (18 July 2024, 37 to 39)
 // https://www.rightmove.co.uk/properties/160988012 (2025, 40 and 41)
-// https://capturingcambridge.org/the-kite/paradise-street/ (photograph of 41, May 2026)
+// https://capturingcambridge.org/projects/the-kite/paradise-street/ (photograph of 41, May 2026)
 // Ivy hides the door of 39, which is an estimate like the rear. Heights follow
 // the 2019 survey.
 const brick = 'gault:#c0a888',
@@ -77,11 +79,7 @@ function newer(k: Kit, p: Plot, top: (q: Vec2) => number) {
   for (let x = 0.4; x < joint; x += 0.8) k.box(x, eave - 0.1, 0.14, 0.07, 0.14, 0.26, 'wood:#352b26')
   // Ivy from the round window to the next door.
   if (k.scope === 'district')
-    for (let i = 0; i < 26; i++) {
-      const u = ((i * 0.618) % 1) * 1.9 + 13.35,
-        v = 0.4 + ((i * 0.377) % 1) * 3.6
-      if (v > 2.2 || u < 14.1) k.ball(u, y(u) + v, 0.05, 0.34, 0.36, 0.13, i % 3 ? 'grass:#4a6a38' : 'grass:#5d7a45')
-    }
+    wallIvy(k, 39, [[13.3, 0.1], [14.15, 0.1], [14.2, 2.2], [15.1, 2.4], [16.4, 2.5], [16.9, 3.4], [16.3, 4.7], [14.6, 4.9], [13.7, 4.1], [13.2, 2.4]], '#4f7038', { size: 0.5 })
   // Rooflights near the ridge.
   const slope = (crest - eave) / 5.2,
     tilt = Math.atan(slope)
@@ -147,10 +145,10 @@ const model: BuildingDetail = {
       ])
       otherWalls(k, p, [0, 4], top, brick)
       // Low planters of brick beside the way through.
-      for (const [x, wide] of [[8.2, 1.7], [19.4, 1]] as const) {
+      for (const [x, wide] of planters) {
         const y = p.grade(x)
         k.box(x, y + 0.1, 0.22, wide, 0.5, 0.42, small(brick))
-        if (k.scope === 'district') for (let i = 0; i < 4; i++) k.ball(x - wide / 2 + (wide * (i + 0.5)) / 4, y + 0.55, 0.22, 0.26, 0.3, 0.22, 'grass:#4d6d3b')
+if (k.scope === 'district') for (let i = 0; i < 3; i++) leafyShrub(k, [x - wide / 2 + (wide * (i + 0.5)) / 3, y + 0.3, 0.22], 0.62, 0.62, foliage('#54723f'), { seed: i })
       }
     })
     return true

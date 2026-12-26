@@ -113,7 +113,7 @@ const model: BuildingDetail = {
     if (site.points.length !== metalRow.count) return false
     plot(k, site, metalRow.edge, (p) => {
       const { ring: r, base } = p,
-        tint = 'metal:#7f8688'
+        tint = 'matte:#73797b'
       const roofs = [
           main({ s: [-7.86, -3.78], d: [-2.46, 9.75], e: eaves[0], ridge: 10.7, at: 2.2, rear: 8.5, tint, ends: [0.05, 0.02], out: 0.45 }),
           main({ s: [-3.78, -0.2], d: [-1.75, 13.6], e: eaves[1], ridge: 10.8, at: 3.4, rear: 8.8, tint, ends: [0.02, 0.02], out: 0.45 }),

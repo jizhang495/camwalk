@@ -41,6 +41,11 @@ export const metalRow = {
 /** 37 to 41 Paradise Street: the way through to the yard. */
 export const passage = { id: 'w171152274', edge: 3, count: 6, l: 9.1, r: 12.1, low: 2.42 }
 
+/** The canopy before the south front of Grafton House, on slim posts. */
+export const canopy = { id: 'w171900557', edge: 0, count: 9, l: 6.4, r: 12.6, out: 1.6, bays: 3 }
+/** Two low brick planters before 37 to 41 Paradise Street: middle and width. */
+export const planters: Vec2[] = [[8.2, 1.6], [19.4, 1]]
+
 const has = ({ id, count }: Front) => {
   const p = points(id)
   return p.length === count ? p : undefined
@@ -102,6 +107,16 @@ function solids(): Solid[] {
       { r } = passage
     result.push(solidQuad(`${passage.id}-west`, [at([r, 0]), at([24.82, 0]), at([24.83, 8.82]), at([r, 8.85])], 6))
     result.push(solidQuad(`${passage.id}-west-back`, [at([r, 8.7]), at([23.18, 8.7]), at([23.15, 10.71]), at([r, 10.76])], 4))
+  }
+  if (s) {
+    const w = Math.hypot(s[4][0] - s[3][0], s[4][1] - s[3][1])
+    planters.forEach(([x, wide], i) => result.push(solidBox(`${passage.id}-planter-${i}`, frameOf(s[3], s[4]), x - w / 2, 0.22, wide, 0.42, 0.9)))
+  }
+  const c = has(canopy)
+  if (c) {
+    const w = Math.hypot(c[1][0] - c[0][0], c[1][1] - c[0][1]),
+      { l, r, out, bays } = canopy
+    for (let i = 0; i <= bays; i++) result.push(solidBox(`${canopy.id}-post-${i}`, frameOf(c[0], c[1]), l + 0.17 + ((r - l - 0.34) * i) / bays - w / 2, out - 0.04, 0.32, 0.12, 2.9))
   }
   return result
 }

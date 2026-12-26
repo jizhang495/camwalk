@@ -8,7 +8,7 @@ import type { BuildingDetail } from './types'
 
 // 33, 34 and 34a Paradise Street: sooty gault brick with tall white sashes under
 // splayed white lintels, and three doors side by side under one wide arch.
-// https://capturingcambridge.org/the-kite/paradise-street/ (photograph of 33 and 34, May 2026)
+// https://capturingcambridge.org/projects/the-kite/paradise-street/ (photograph of 33 and 34, May 2026)
 // https://www.rightmove.co.uk/properties/172893080 (34a, 2026)
 // https://www.geograph.org.uk/photo/7783945 (28 May 2024)
 // Heights follow the 2019 survey. The rear is an estimate.

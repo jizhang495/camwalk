@@ -58,7 +58,7 @@ function street(k: Kit, p: Plot, top: (q: Vec2) => number) {
   const { base } = p
   ports.forEach((q, i) => {
     port(k, p, q, i)
-    front(k, p, q[0], q[1], (u) => top([u[0], back + 0.05]), render, [], back)
+    wall(k, [q[0], back], [q[1], back], low + 0.02, (u) => top([u[0], back + 0.05]), render)
   })
   // The render starts at the beam, so its foot is closed by the ceiling. Brick bays stand forward.
   const bricks: [Vec2, Hole[]][] = [

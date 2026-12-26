@@ -11,15 +11,15 @@ import type { BuildingDetail } from './types'
 // Cambridge Co-operative Society in pale yellow brick, with wide arched windows
 // in dark frames, a tile band lettered along nearly the whole front and a yard
 // door for hearses in the south bay.
-// https://capturingcambridge.org/barnwell/james-street/ (photograph of April 2026, square to the front)
+// https://capturingcambridge.org/projects/the-kite/james-street/ (photograph of April 2026, square to the front)
 // https://www.geograph.org.uk/photo/4829535 (16 February 2016)
 // https://www.geograph.org.uk/photo/1119497 (August 1972)
 // Widths are measured in the photograph of 2026 and roof heights in the 2019
 // survey. The south and rear walls are estimates.
 const brick = 'gault:#dccd9e',
-  stone = 'portland:#dfcfb0',
-  frame = 'enamel:#5d6765',
-  board = 'enamel:#565d5d',
+  stone = 'portland:#f1e4ca',
+  frame = 'enamel:#717c79',
+  board = 'enamel:#636b6a',
   glass = 'glass:#3c444b',
   black = 'metal:#24272a',
   plinth = 'matte:#3a3c3e'
@@ -104,14 +104,21 @@ function tiles(k: Kit) {
       for (const [t, c] of [[0, '#c9812c'], [0.44, '#b86b25'], [0.54, '#5d3420'], [1, '#33211b']] as const) colour.addColorStop(t, c)
       ctx.fillStyle = colour
       ctx.textBaseline = 'alphabetic'
-      const base = height * 0.9
-      ctx.font = `700 ${height * 1.12}px "Copperplate Gothic Bold","Rockwell","Bookman Old Style",Georgia,serif`
-      const small = width * 0.052
-      ctx.fillText(text, width * 0.012, base, width - small - width * 0.03)
-      ctx.font = `700 ${height * 0.6}px "Copperplate Gothic Bold","Rockwell","Bookman Old Style",Georgia,serif`
-      ctx.fillText('TD', width - small - width * 0.008, height * 0.55, small)
+      const base = height * 0.9,
+        face = (size: number) => `700 ${height * size}px "Copperplate Gothic Bold","Rockwell","Bookman Old Style",Georgia,serif`
+      ctx.font = face(1.12)
+      const long = ctx.measureText(text).width
+      ctx.font = face(0.62)
+      const small = ctx.measureText('TD').width,
+        gap = height * 0.12,
+        fit = (width * 0.975) / (long + gap + small)
+      ctx.scale(fit, 1)
+      const from = (width * 0.0125) / fit
+      ctx.fillText('TD', from + long + gap, height * 0.56)
+      ctx.font = face(1.12)
+      ctx.fillText(text, from, base)
       ctx.fillStyle = '#5d3420'
-      ctx.fillRect(width - small - width * 0.006, height * 0.68, small * 0.7, height * 0.06)
+      ctx.fillRect(from + long + gap, height * 0.7, small, height * 0.07)
     },
     { anisotropy: 12, metresPerTexel: pw / width }
   )

@@ -5,7 +5,7 @@ import type { BuildingDetail } from './types'
 
 // 36 Paradise Street: a grey door in brickwork below a white round arch, narrow
 // white windows and a broad stack on the west gable.
-// https://capturingcambridge.org/the-kite/paradise-street/ (photograph of 35 and 36, May 2026)
+// https://capturingcambridge.org/projects/the-kite/paradise-street/ (photograph of 35 and 36, May 2026)
 // Heights follow the 2019 survey. The rear is an estimate.
 const pane = sash({ cols: 1, rows: 2, jamb: cream, sill: 'stone:#b9b1a2', lintel: { kind: 'flared', tint: cream, h: 0.3 } })
 

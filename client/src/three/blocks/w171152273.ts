@@ -15,7 +15,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/7783945 (28 May 2024)
 // Widths and heights of the front are measured in the square view, the roof
 // heights in the 2019 survey. The walls towards the garden are partly estimates.
-const render = 'matte:#dfa08a',
+const render = 'matte:#e2a288',
   deep = 'matte:#cf8f78',
   cream = 'matte:#e9e5da',
   teal = 'enamel:#6fb3a6',
@@ -181,7 +181,7 @@ function street(k: Kit, p: Plot) {
 /** The storey behind the parapets: metal walls, bands of glass and a thin roof that stands out all round. */
 function penthouse(k: Kit) {
   const ring: Vec2[] = [[2.9, 3], [16.7, 3], [16.6, 14.6], [2.8, 14.6]],
-    lid = hips(ring, e, 0.13, 'metal:#6b7174', 0.75)
+    lid = hips(ring, e, 0.13, 'matte:#5c6265', 0.75)
   ring.forEach((a, i) =>
     side(k, a, ring[(i + 1) % 4], (w) => {
       plate(k, rect(0, bed - 0.1, w, e), [], metal)

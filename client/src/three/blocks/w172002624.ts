@@ -5,7 +5,7 @@ import type { BuildingDetail } from './types'
 
 // 35 Paradise Street: a pale blue door under a white round arch, beside large
 // white casements with splayed lintels.
-// https://capturingcambridge.org/the-kite/paradise-street/ (photograph of 35 and 36, May 2026)
+// https://capturingcambridge.org/projects/the-kite/paradise-street/ (photograph of 35 and 36, May 2026)
 // Heights follow the 2019 survey. The rear is an estimate.
 const wide = sash({ cols: 2, rows: 2, jamb: cream, sill: 'stone:#b9b1a2', lintel: { kind: 'flared', tint: cream, h: 0.3 }, bar: 0.05 })
 
