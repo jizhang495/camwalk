@@ -6,7 +6,7 @@ import { triangles } from './stEdmundsChapelStone'
 // Red brick with blue-black courses, stone bands and stone windows of the
 // Cambridge Union. Everything is in wall space: X runs from the viewer's left,
 // the face of the wall is at z = 0 and local +Z is outdoors.
-export const red = 'brick:#cba592',
+export const red = 'brick:#c2bab1',
   soot = 'brick:#a08a7e',
   black = '#4d4d55',
   /** Weathered faces of the buttresses, in the same dark brick. */
@@ -21,7 +21,7 @@ export const red = 'brick:#cba592',
   white = '#ece8dc',
   glass = 'glass:#354153',
   iron = '#25282b',
-  corbel = 'brick:#c09078'
+  corbel = 'brick:#bca193'
 export type Point = [number, number, number]
 export const both = [-1, 1]
 export const lift = ([x, z]: Vec2, y: number): Point => [x, y, z]

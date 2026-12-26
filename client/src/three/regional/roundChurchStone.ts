@@ -14,7 +14,7 @@ export type Stone = { tint: string; grain: number; light: number }
 const stone = (tint: string, grain: number, light = 1): Stone => ({ tint, grain, light })
 export const mortar = stone('portland:#e6dac2', 0.9),
   darkMortar = stone('portland:#cfc0a4', 0.9, 0.9),
-  smallRubble = stone('rubble:#e8dcc6', 2.5, 2.2),
+  smallRubble = stone('rubble:#c8cec6', 2.5, 2.2),
   buff = stone('portland:#e6cf9f', 1.6),
   ochre = stone('portland:#d0b17e', 1.6),
   jamb = stone('portland:#bda681', 1.6),

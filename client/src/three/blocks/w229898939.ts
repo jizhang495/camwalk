@@ -22,7 +22,7 @@ import type { BuildingDetail } from './types'
 const cream = 'paintedStock:#f2ead0',
   trim = 'plaster:#f3ecd6',
   coping = 'stone:#d9d2bd',
-  grey = 'stock:#c3b699',
+  grey = 'stock:#b8b9ac',
   roof = 'slate:#58606b',
   ridgeTile = '#3c424b',
   dark = 'enamel:#2c3136',

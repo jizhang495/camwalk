@@ -47,7 +47,7 @@ function lamp(k: Kit, at: Vec2, yaw: number, high = 7) {
   })
 }
 /** Tall post with a white strip down the road side. */
-function bollard(k: Kit, at: Vec2, yaw: number) {
+export function bollard(k: Kit, at: Vec2, yaw: number) {
   stand(k, at, yaw, () => {
     k.cyl(0, 0.46, 0, 0.066, 0.076, 1.02, black, 12)
     k.cyl(0, 1, 0, 0.034, 0.066, 0.07, black, 12)

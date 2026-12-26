@@ -30,11 +30,11 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/6497196 (2017)
 // Roof heights follow the lidar survey. The courts, the backs and the division
 // between the blocks behind are estimates.
-const yellow = 'stock:#fdeec4',
+const yellow = 'stock:#e6e2c8',
   sunk = 'stock:#cdb98e',
   red = 'stock:#a8573f',
   render = 'matte:#ece4d4',
-  brown = 'enamel:#4a2f25',
+  brown = 'enamel:#3d2b25',
   umber = 'stock:#957c6c',
   bronze = 'metal:#5a5350'
 const eaves = 8.8

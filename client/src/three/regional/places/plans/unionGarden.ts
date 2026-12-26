@@ -119,6 +119,7 @@ export default {
   solids: [
     ...posts.map((p, i) => box('post-' + i, p, walkYaw, 0.16, 0.16, 2.4)),
     box('table', pergola.at, walkYaw, 3.6, 2, 0.9),
+    box('board', inside(pergola.at, walkYaw, -pergola.long / 2 - 0.06, 0.2), walkYaw, 0.1, 1.34, 2.4),
     box('fountain', fountain, 0, 1.5, 1.5, 1.6),
     box('pole', pole, 0, 0.12, 0.12, 3.6),
     box('far-pole', farPole, 0, 0.12, 0.12, 3.6),

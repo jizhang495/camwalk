@@ -78,5 +78,9 @@ export default {
     ...hedges,
     ['boards', boards, 0.14, 1.9],
   ],
-  solids: [square('pier', pier, 0.35, 1.95), square('headstone', headstone, 0.25, 0.9)],
+  solids: [
+    square('pier', pier, 0.35, 1.95),
+    square('headstone', headstone, 0.25, 0.9),
+    square('yew', [91.8, -506.6], 1.1, 1.8),
+  ],
 } satisfies PlacePlan
