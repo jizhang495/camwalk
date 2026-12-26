@@ -1,6 +1,6 @@
 import { earl } from '../../parkerStreets'
 import type { PlacePlan } from '../../places'
-import { gardens, together, wallsOf, type Fence } from '../../terraceYards'
+import { bushesOf, gardens, together, wallsOf, type Fence } from '../../terraceYards'
 
 // Gardens between the north side of Earl Street and the south side of Orchard
 // Street. The party lines follow the fronts. The 2022 height survey shows a
@@ -25,4 +25,5 @@ export default {
   bounds: [633, -213, 725, -146],
   walls: wallsOf(yards.fences),
   trees: yards.trees,
+  solids: bushesOf(yards.shrubs),
 } satisfies PlacePlan

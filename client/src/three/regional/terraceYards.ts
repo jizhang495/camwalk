@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import type { Ruler } from './laidStreet'
+import { boxAt, type Ruler } from './laidStreet'
 
 // Walled gardens behind terraces, in the frame of the street before them: the
 // party lines by distance along it, then metres to its right. Figures only.
@@ -69,3 +69,12 @@ export const wallsOf = (fences: Fence[]) =>
     kind === 'brick' ? 0.24 : 0.1,
     high,
   ])
+/** The thick part of every shrub that `shrub` in placeParts.ts draws over waist height. */
+export const bushesOf = (shrubs: Shrub[]) =>
+  shrubs
+    .filter(([, , size]) => size > 1)
+    .map(([x, z, size], i): [string, ReturnType<typeof boxAt>, number] => [
+      'bush-' + i,
+      boxAt([x, z], 0, 0.84 * size, 0.84 * size),
+      0.95 * size,
+    ])
