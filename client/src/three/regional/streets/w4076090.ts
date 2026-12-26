@@ -147,7 +147,9 @@ export default {
             ridge: 7.9,
             paint: doors[1],
             garden: 'open',
-            plot: 1.9,
+            // The side drive meets the pavement farther out than the door path.
+            plot: 7.2,
+            bins: false,
             drive: 'side',
             paving: 'gravel',
             bay: {
@@ -240,7 +242,12 @@ export default {
           [
             [4.8, 0],
             [4.8, -3.2],
-            [9.1, -3.2],
+            // Estimated shared access between the long wing of w372029038
+            // and the rear return of w161764278, then out to Canterbury Street.
+            [15, -3.2],
+            [15, -6.75],
+            [23.4, -6.75],
+            [23.4, -18.2],
           ],
         ],
         walls: { 7: ['Wnw', 'WDw'], 5: ['WwWw'], 4: ['sW'], 0: ['wW'], 8: ['WwW'] },

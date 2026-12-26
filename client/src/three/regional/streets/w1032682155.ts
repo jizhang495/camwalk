@@ -30,6 +30,7 @@ export default {
     {
       type: 'detached',
       edge: 3,
+      crossing: 5.78,
       eaves: 5.5,
       ridge: 7.5,
       depth: 9.9,
@@ -69,6 +70,7 @@ export default {
       stackWall: red,
       garden: 'privet',
       plot: 9.6,
+      // The longer approach beyond the privet is in huntingdonDrive.
       drive: 'side',
       paving: 'gravel',
       piers: 'cap',
@@ -115,6 +117,7 @@ export default {
       porch: 'gable',
       garden: 'beds',
       plot: 1.82,
+      crossing: 3.66,
       drive: 'none',
       paving: 'flags',
       bay: false,
@@ -141,6 +144,8 @@ export default {
   blocks: [
     // Shared doors away from the tightest part of the junction. The two
     // wings on the east side almost touch along their party wall.
+    // Fit the short walks to Marion Close. Extend the two longer ones
+    // separately to the footways either side of its mouth.
     [
       'w158292040',
       'councilFlats',
@@ -161,7 +166,7 @@ export default {
         paths: [
           [
             [8.75, 0],
-            [8.75, -12.6],
+            [8.75, -16.21],
           ],
         ],
       },
@@ -183,7 +188,7 @@ export default {
         paths: [
           [
             [4.05, 0],
-            [4.05, -0.72],
+            [4.05, -1.83],
           ],
         ],
       },
@@ -203,7 +208,7 @@ export default {
         paths: [
           [
             [5.15, 0],
-            [5.15, -11.2],
+            [5.15, -16.86],
           ],
         ],
       },
@@ -231,7 +236,7 @@ export default {
         paths: [
           [
             [7.88, 0],
-            [7.88, -1.1],
+            [7.88, -2.16],
           ],
         ],
       },

@@ -199,7 +199,7 @@ export default {
             eaves: 6.1,
             ridge: 8,
             each: {
-              0: { paint: doors[1] },
+              0: { paint: doors[1], crossing: 6.21 },
               1: { paint: doors[3], coat: cream },
               2: { paint: doors[2], garden: 'rail' },
               3: { paint: doors[5], loft: ['light'] },
@@ -218,7 +218,14 @@ export default {
             bay: { wide: 2.4, lights: 2 },
             each: {
               0: { paint: doors[2], garden: 'privet' },
-              1: { paint: doors[3], garden: 'none', loft: ['light'], bay: false, lower: [[0.69, 1.65, 2]] },
+              1: {
+                paint: doors[3],
+                garden: 'open',
+                plot: 2.87,
+                loft: ['light'],
+                bay: false,
+                lower: [[0.69, 1.65, 2]],
+              },
             },
           },
         ],
@@ -248,8 +255,9 @@ export default {
           'RLRLRL',
           {
             each: {
-              0: { paint: doors[3], garden: 'open', plot: 2.35 },
-              1: { paint: doors[4], loft: ['light'], garden: 'open', plot: 2.35 },
+              // The two open plots have different walks to the splayed footway.
+              0: { paint: doors[3], garden: 'open', plot: 2.35, crossing: 1.08 },
+              1: { paint: doors[4], loft: ['light'], garden: 'open', plot: 2.35, crossing: 2.38 },
               2: { paint: doors[2], garden: 'privet' },
               3: { paint: doors[0] },
               4: { paint: doors[5], loft: ['box'] },

@@ -148,6 +148,7 @@ export default {
           'R',
           {
             edge: 4,
+            crossing: 5.13,
             ridge: 7.2,
             depth: 6,
             paint: doors[2],
@@ -206,7 +207,10 @@ export default {
             stack: 'none',
             road: 'w44221476',
             drive: 'none',
-            each: { 0: { paint: doors[1], garden: 'open' }, 1: { paint: doors[2], garden: 'open' } },
+            each: {
+              0: { paint: doors[1], garden: 'open', crossing: 1.72 },
+              1: { paint: doors[2], garden: 'open' },
+            },
           },
         ],
       ],

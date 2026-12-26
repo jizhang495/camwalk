@@ -236,7 +236,7 @@ export default {
       wall: red,
       footway: 6.8,
       drive: 'none',
-      homes: [['w162299501', 'R', { paint: blue, garden: 'privet' }]],
+      homes: [['w162299501', 'R', { paint: blue, garden: 'privet', crossing: 6.38 }]],
     },
 
     // Red-brick quartet, then the pair sharing the wide footprint to its east.
@@ -296,7 +296,7 @@ export default {
       wall: soot,
       rear: short,
       homes: [
-        ['w1419723451', 'R', { paint: blue }],
+        ['w1419723451', 'R', { paint: blue, crossing: 6.33 }],
         ['w161649402', 'L', { paint: green, loft: ['box'] }],
         [
           'w1419723450',
@@ -440,13 +440,16 @@ export default {
     },
 
     // South-east side, where the front wall runs the other way.
-    // Leave room for the parallel path w1549989758 alongside the hedges.
+    // The hedges stand behind the separate footway w1549989758. At the
+    // ordinary gates a further 35 cm of paving reaches its back edge.
+    // The three set-back hedges need longer paths to the same footway.
     {
       type: 'stoneBayVilla',
       edge: 2,
       eaves: 6.08,
       ridge: 8,
       depth: 8.9,
+      crossing: 6.1,
       homes: [
         ['w1419723445', 'R', { paint: green }],
         ['w161614376', 'L', { paint: blue, piers: 'cap' }],
@@ -461,8 +464,8 @@ export default {
       depth: 8.45,
       rear: short,
       homes: [
-        ['w1419723444', 'L', { paint: charcoal }],
-        ['w161614386', 'R', { paint: wine, garden: 'privet', footway: 7.16 }],
+        ['w1419723444', 'L', { paint: charcoal, crossing: 6.1 }],
+        ['w161614386', 'R', { paint: wine, garden: 'privet', footway: 7.16, crossing: 6.72 }],
       ],
     },
     {
@@ -472,6 +475,7 @@ export default {
       ridge: 9.2,
       depth: 10.1,
       wall: pale,
+      crossing: 6.1,
       homes: [
         [
           'w161614391',
@@ -493,6 +497,7 @@ export default {
       ridge: 8.3,
       depth: 6.5,
       rear: kitchen,
+      crossing: 6.1,
       homes: [
         ['w161614409', 'L', { paint: green }],
         ['w1419723475', 'R', { edge: 4, paint: wine, depth: 8.1, loft: ['box'] }],
@@ -505,6 +510,7 @@ export default {
       ridge: 7.55,
       depth: 7.45,
       drive: 'none',
+      crossing: 6.58,
       homes: [['w161614455', 'R', { paint: blue, garden: 'privet', footway: 7.1, wall: 'dash:#e4ded0' }]],
     },
     {
@@ -516,6 +522,7 @@ export default {
       depth: 6.3,
       rear: kitchen,
       wall: soot,
+      crossing: 6.1,
       homes: [
         ['w161614507', 'R', { edge: 4, paint: charcoal }],
         [
@@ -541,6 +548,7 @@ export default {
       depth: 10.6,
       rear: 2.7,
       drive: 'none',
+      crossing: 6.45,
       homes: [
         [
           'w161614545',
@@ -557,8 +565,12 @@ export default {
       depth: 8.4,
       wall: pale,
       homes: [
-        ['w161614568', 'R', { paint: blue, loft: ['light'], rear: 2.7 }],
-        ['w161614609', 'C', { edge: 4, ...double, paint: green, depth: 7.6, piers: 'cap', rear: kitchen }],
+        ['w161614568', 'R', { paint: blue, loft: ['light'], rear: 2.7, crossing: 6.1 }],
+        [
+          'w161614609',
+          'C',
+          { edge: 4, ...double, paint: green, depth: 7.6, piers: 'cap', rear: kitchen, crossing: 6.13 },
+        ],
       ],
     },
     {
@@ -569,6 +581,8 @@ export default {
       ridge: 8.33,
       depth: 7.6,
       rear: kitchen,
+      // The offset from the road narrows towards Wentworth.
+      crossing: 6.23,
       homes: [
         ['w1419723442', 'L', { paint: wine, bay: { wide: 1.85 } }],
         ['w1419723443', 'R', { edge: 2, paint: blue, loft: ['lights'] }],
@@ -583,6 +597,7 @@ export default {
       depth: 6.1,
       rear: 2.5,
       wall: pale,
+      crossing: 6.33,
       homes: [['w161614732', 'L', { paint: charcoal, drive: 'none', garden: 'beds', porch: 'hood' }]],
     },
     {
@@ -596,7 +611,7 @@ export default {
       rear: kitchen,
       homes: [
         ['w1419723477', 'L', { edge: 2, paint: blue }],
-        ['w161614770', 'R', { paint: wine, loft: ['box'] }],
+        ['w161614770', 'R', { paint: wine, loft: ['box'], crossing: 6.33 }],
       ],
     },
     // Keep both corner houses facing Oxford Road, with smaller lights on the returns.
@@ -656,7 +671,7 @@ export default {
       paving: 'flags',
       homes: [
         ['w1419723481', 'R', { paint: blue, loft: ['lights'] }],
-        ['w1419723482', 'L', { paint: green, coat: white }],
+        ['w1419723482', 'L', { paint: green, coat: white, crossing: 6.37 }],
         ['w1419723483', 'R', { paint: charcoal }],
         ['w1419723484', 'L', { paint: wine, garden: 'privet' }],
         ['w1419723485', 'R', { paint: blue, loft: ['box'] }],
@@ -701,8 +716,12 @@ export default {
       garden: 'wall',
       divider: 'wall',
       homes: [
-        ['w1419723454', 'R', { paint: green, dormers: [{ wide: 1.75, lights: 2, roof: 'flat', up: 0.44 }] }],
-        ['w1419723453', 'L', { paint: blue, loft: ['box'] }],
+        [
+          'w1419723454',
+          'R',
+          { paint: green, crossing: 6.33, dormers: [{ wide: 1.75, lights: 2, roof: 'flat', up: 0.44 }] },
+        ],
+        ['w1419723453', 'L', { paint: blue, loft: ['box'], crossing: 6.33 }],
         ['w162312063', 'R', { paint: charcoal, coat: white }],
         ['w1419723452', 'L', { edge: 2, paint: wine, loft: ['light'], garden: 'privet' }],
       ],
@@ -772,6 +791,7 @@ export default {
       garden: 'open',
       drive: 'garage',
       paving: 'concrete',
+      crossing: 6.1,
       homes: [['w213842623', 'C', { paint: '#4a5e5a' }]],
     },
   ],

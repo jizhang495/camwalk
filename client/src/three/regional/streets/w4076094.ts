@@ -77,7 +77,7 @@ export default {
       frame: '#e4e3da',
       flatBacks: true,
       homes: [
-        ['w175777710', 'R', { paint: doors[3], loft: [] }],
+        ['w175777710', 'R', { paint: doors[3], loft: [], crossing: 4 }],
         ['w175777709', 'L', { paint: doors[1] }],
       ],
     },

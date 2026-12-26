@@ -13,7 +13,8 @@ import type { StreetStudy } from '../streetStudies'
 // OSM outlines, EA 1 m regional survey (local flight date unknown). No
 // height return for Devana Terrace or the garages. Those heights, other
 // opening patterns, finishes, yard and garden edges are estimates. The
-// gardens meet the separate mapped footway, beyond the parallel cycleway.
+// paths cross a narrowing verge from the garden walls to the separate
+// footway w1292714668. Stop on the garden side of the cycleway.
 
 export default {
   homes: [
@@ -56,12 +57,13 @@ export default {
           'RLRL',
           {
             each: {
-              0: { paint: '#28364b' },
-              1: { paint: '#495240', coat: 'painted:#eae4d7' },
-              2: { paint: '#702e29', loft: ['light'] },
+              0: { paint: '#28364b', crossing: 8.84 },
+              1: { paint: '#495240', coat: 'painted:#eae4d7', crossing: 8.84 },
+              2: { paint: '#702e29', loft: ['light'], crossing: 9.02 },
               3: {
                 paint: '#2c302e',
                 garden: 'privet',
+                crossing: 9.02,
                 walls: {
                   right: {
                     upper: [
@@ -88,6 +90,7 @@ export default {
       wall: 'gault:#bdac8d',
       front: { eaves: 6.1, ridge: 8.3, roof: 'hip', wall: 'gault:#bfa886' },
       footway: 11.6,
+      crossing: 8.61,
       garden: 'hedge',
       drive: 'none',
       paving: 'gravel',
@@ -117,6 +120,7 @@ export default {
       front: { eaves: 5.95, ridge: 8.25, roof: 'hip', wall: 'dash:#e1dbc9' },
       rear: [5.3, 7.1, 'hip'],
       footway: 11.1,
+      crossing: 8.38,
       garden: 'privet',
       paving: 'tiles',
       piers: 'cap',

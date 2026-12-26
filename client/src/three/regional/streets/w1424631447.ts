@@ -313,7 +313,14 @@ export default {
               [0.71, 1.1, 1],
             ],
             each: {
-              0: { paint: doors[2], bay: false, lower: [[0.71, 1.53, 2]], garden: 'open', plot: 2.4 },
+              0: {
+                paint: doors[2],
+                bay: false,
+                lower: [[0.71, 1.53, 2]],
+                garden: 'open',
+                plot: 2.4,
+                crossing: 5.59,
+              },
               1: { paint: doors[0], coat: cream },
             },
           },
@@ -347,8 +354,9 @@ export default {
             eaves: 6.1,
             ridge: 8.3,
             each: {
-              0: { paint: doors[1], plot: 3.45, garden: 'beds' },
+              0: { paint: doors[1], plot: 3.45, garden: 'beds', crossing: 4.39 },
               1: { paint: doors[3], garden: 'privet' },
+              // The last two doors return to the bend via halifaxCourt.
               2: { paint: doors[4], loft: ['light'] },
               3: { paint: doors[2] },
             },

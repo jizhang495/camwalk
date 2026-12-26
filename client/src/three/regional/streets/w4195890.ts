@@ -34,7 +34,9 @@ const plots: HomeChange = {
   pots: 4,
   flatBacks: true,
 }
+// All Souls Lane has no raised pavement. Carry the gravel to its edge.
 const lane: HomeChange = {
+  crossing: 3.34,
   edge: 0,
   garden: 'privet',
   drive: 'side',
@@ -111,7 +113,9 @@ export default {
       door: 1.45,
       doorStyle: 'panel',
       garden: 'open',
-      plot: 1.55,
+      // Open ground to the lodge drive, with no hedge in front of the door.
+      plot: 4.17,
+      bins: false,
       drive: 'none',
       paving: 'gravel',
       lower: [[0.66, 1.7, 2]],

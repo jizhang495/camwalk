@@ -12,7 +12,10 @@ import type { StreetStudy } from '../streetStudies'
 // Estimated: the arrangement of the bays and drives, colours, unmeasured
 // heights and later additions. No business name on the large corner plot.
 
+// Cross the narrow verge to the mapped footways on the south-west side.
+// West of All Souls Lane the gate is a little farther from the path.
 const gardens: HomeChange = {
+  crossing: 5.75,
   garden: 'hedge',
   drive: 'side',
   paving: 'gravel',
@@ -223,6 +226,7 @@ export default {
       type: 'detached',
       ...gardens,
       road: 'w1032682153',
+      crossing: 5.64,
       edge: 3,
       depth: 8.65,
       eaves: 5.65,

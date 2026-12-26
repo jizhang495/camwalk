@@ -255,7 +255,7 @@ export default {
               1: { paint: blue, coat: white },
               2: { paint: black, plaque: [0.17, 3.3] },
               3: { paint: wine, loft: ['box'] },
-              4: { paint: blue, garden: 'privet', footway: 6.5 },
+              4: { paint: blue, garden: 'privet', footway: 6.5, crossing: 6.19 },
               5: { paint: green, loft: ['lights'] },
             },
           },
@@ -482,7 +482,7 @@ export default {
           'LRLRL',
           {
             each: {
-              0: { paint: wine, loft: ['light'] },
+              0: { paint: wine, loft: ['light'], crossing: 6.15 },
               1: { paint: black },
               2: { paint: blue, coat: white },
               3: { paint: green, loft: ['box'] },

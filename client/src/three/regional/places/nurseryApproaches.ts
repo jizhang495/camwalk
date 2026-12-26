@@ -2,12 +2,13 @@ import type { Place } from '../placePainters'
 import { pave } from '../placeParts'
 
 // The two houses behind the bend share a gap onto Nursery Walk. The
-// third opens onto the service spur. Meet the short paths in w136314359
+// third opens onto the service spur. Meet the paths in w136314359
 // underneath their ends. Keep the cycle approaches at the flats separate.
 // OSM outlines and mapped ways at 60b48e4c. Routes between them, colours
 // and private surfacing are estimates. No new public route through the site.
 const pavers = 'herringbone:#b9a493'
 const flags = 'flags:#bbb7ad'
+const apron = 'pavement:#cbc5b9'
 
 export default {
   *paint(k) {
@@ -46,6 +47,33 @@ export default {
       ],
       -0.026,
       pavers
+    )
+    yield
+    // Nursery Walk has a pavement only on the opposite side. Finish
+    // w161828234's forecourt at the kerb, then fit the neighbouring
+    // doorstep (w161828236) into the narrow space around the bend.
+    pave(
+      k,
+      [
+        [-544.03, -1740.82],
+        [-543.52, -1742.06],
+        [-553.98, -1746.32],
+        [-554.49, -1745.08],
+      ],
+      -0.014,
+      apron
+    )
+    yield
+    pave(
+      k,
+      [
+        [-561.67, -1749.51],
+        [-561.31, -1750.36],
+        [-562.34, -1751],
+        [-562.77, -1749.98],
+      ],
+      -0.014,
+      apron
     )
     yield
     // Approach the long timber store from the end of the short spur.

@@ -52,6 +52,14 @@ export default {
         floors: 3,
         eaves: 8.8,
         ridge: 8.8,
+        // The paved spur runs at an angle to the two recessed doors.
+        // End each run just inside its edge on the OSM plan.
+        paths: [
+          [
+            [5.544, -0.35],
+            [5.544, -2.58],
+          ],
+        ],
         walls: {
           0: ['Ww'],
           1: ['.'],
@@ -77,6 +85,12 @@ export default {
       {
         ...court,
         front: 7,
+        paths: [
+          [
+            [4.622, -0.35],
+            [4.622, -1.79],
+          ],
+        ],
         walls: {
           0: ['wF'],
           1: ['.'],

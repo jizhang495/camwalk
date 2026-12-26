@@ -229,7 +229,13 @@ export default {
           {
             paint: '#415342',
             drive: 'none',
-            garden: 'hedge',
+            // The mapped close ends opposite the middle of this plot.
+            // Carry the short door strip to its footway, leaving the
+            // turning space at the sides open. The alignment is estimated.
+            garden: 'open',
+            plot: 9.31,
+            bins: false,
+            screen: false,
             wall: 'brick:#ab8465',
             eaves: 5.7,
             ridge: 7,

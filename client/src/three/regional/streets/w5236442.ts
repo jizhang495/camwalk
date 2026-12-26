@@ -67,6 +67,13 @@ export default {
         ...twins,
         front: 6,
         ridge: 10.8,
+        // The court door is on return 19. Meet the north-south arm of w4938001.
+        paths: [
+          [
+            [10.79, 15.55],
+            [10.79, 18.79],
+          ],
+        ],
         walls: {
           6: ['wwWwwWww'],
           3: ['nWn'],

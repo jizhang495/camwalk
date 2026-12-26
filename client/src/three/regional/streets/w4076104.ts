@@ -85,7 +85,7 @@ export default {
             at: [8.25, 14.3, 20.3, 26.3],
             each: {
               0: { paint: doors[3], garden: 'beds', side: [8.5, 9.65, 'hip'] },
-              1: { paint: doors[1] },
+              1: { paint: doors[1], crossing: 4.21 },
               2: { paint: doors[4] },
               3: { paint: doors[3] },
               4: { paint: doors[0], garden: 'beds' },

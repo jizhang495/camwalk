@@ -14,6 +14,9 @@ import type { StreetStudy } from '../streetStudies'
 // timbers, sash divisions, individual colours and garden details are estimates.
 
 const east = 'w128541167'
+// Carry the paving 35 cm beyond the skirt to the separate Huntingdon Road
+// footways. The pair and the corner cottage need more at the bends.
+const footpath = 5.78
 export default {
   homes: [
     // The line of shorter fronts between Priory Street and Westfield Road.
@@ -40,9 +43,9 @@ export default {
             eaves: 5.7,
             ridge: 8.5,
             each: {
-              0: { garden: 'privet', paint: doors[1] },
-              1: { coat: white, paint: doors[0] },
-              2: { garden: 'rail', paint: doors[3], loft: ['box'] },
+              0: { garden: 'privet', paint: doors[1], crossing: footpath },
+              1: { coat: white, paint: doors[0], crossing: footpath },
+              2: { garden: 'rail', paint: doors[3], loft: ['box'], crossing: footpath },
               3: {
                 paint: doors[2],
                 loft: ['light'],
@@ -85,6 +88,7 @@ export default {
     // street elevation and the hedged plot belong on Huntingdon Road.
     {
       type: 'lintelRow',
+      crossing: footpath,
       road: east,
       edge: 5,
       depth: 8.2,
@@ -114,6 +118,7 @@ export default {
     // by the raised door, steps and low lights rather than a sunken yard.
     {
       type: 'tallTownRow',
+      crossing: footpath,
       road: east,
       edge: 3,
       eaves: 11.65,
@@ -162,7 +167,7 @@ export default {
           {
             each: {
               0: { paint: doors[1] },
-              1: { paint: doors[0], frame: '#e2dfd4' },
+              1: { paint: doors[0], frame: '#e2dfd4', crossing: 5.7 },
             },
           },
         ],
@@ -172,6 +177,7 @@ export default {
     // already locates the narrow wings, so no additional yard extensions.
     {
       type: 'gabledVilla',
+      crossing: footpath,
       road: east,
       edge: 11,
       eaves: 6.85,
@@ -210,6 +216,7 @@ export default {
       // brick's setback gives the corner its own collision outline.
       stretch: [-1.25, 0],
       setBack: 0.22,
+      crossing: 5.24,
       eaves: 5.35,
       ridge: 7.75,
       depth: 9.2,
