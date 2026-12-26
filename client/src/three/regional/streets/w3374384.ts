@@ -159,8 +159,10 @@ export default {
             fences: back(20, 5.7, -1.5),
             ...panel(pebbles),
             glazing: 'bars',
-            garden: 'privet',
-            leaves: '#7f9a52',
+            // The hedge on its wall is in places/lichfieldWest.ts, with the way in beside the party wall.
+            garden: 'open',
+            drive: 'full',
+            paving: 'gravel',
             // Side wing of the winter of 2024 to 2025, in newer tiles.
             add: [
               {

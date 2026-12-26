@@ -156,7 +156,7 @@ export const houses = {
     a: [1992.8, 1646],
     b: [1988.4, 1644.7],
     edgings: [
-      { kind: 'wall', line: [[-1.9, -9.05], [2.7, -7.15]], high: 1.2, tint: redWall, cap: redCap, piers: true },
+      { kind: 'wall', line: [[-0.2, -8.35], [2.7, -7.15]], high: 1.2, tint: redWall, cap: redCap, piers: true },
     ],
     shrubs: [
       { at: [3.3, -4.6], size: 1.5, tint: '#5a6f3a' },
