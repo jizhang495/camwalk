@@ -45,10 +45,10 @@ const drives: Vec2[][] = [
     [893.7, 1441],
   ],
   [
-    [895.7, 1451.7],
+    [895.43, 1451.74],
     [902.4, 1450.7],
     [902.9, 1454.7],
-    [896.3, 1455.7],
+    [896.02, 1455.74],
   ],
   [
     [897.5, 1468.4],
@@ -138,6 +138,20 @@ const place: Place = {
       )
       yield
     }
+    // Estimated flagged walk from the south lobby of w171050407 to the
+    // Fitzwilliam Road pavement, clear of the side passage to the east.
+    pave(
+      k,
+      [
+        [943.99, 1554.94],
+        [942.18, 1555.57],
+        [943.05, 1561.07],
+        [944.85, 1560.42],
+      ],
+      -0.025,
+      'flags:#d5cec1'
+    )
+    yield
     for (const [id, line, depth, h] of plan.walls ?? []) {
       const rails = id.startsWith('rail'),
         school = id.startsWith('school')

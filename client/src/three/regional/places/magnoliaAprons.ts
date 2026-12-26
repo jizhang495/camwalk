@@ -65,6 +65,25 @@ const place: Place = {
       'aggregate:#cdb892'
     )
     yield
+    // The narrow garage w172265175 opens behind w172265152. Estimate
+    // the gravel drive from the 16 December map. Follow the side of
+    // the bungalow and bend west of its beds to the flags of w4235903.
+    pave(
+      k,
+      [
+        [1968.25, 2003.57],
+        [1964.82, 2003.13],
+        [1964.24, 2001.55],
+        [1962.95, 1991.66],
+        [1963.66, 1986.17],
+        [1966.51, 1986.7],
+        [1965.88, 1991.62],
+        [1967.23, 2001.99],
+      ],
+      -0.027,
+      'aggregate:#cdb892'
+    )
+    yield
   },
 }
 export default place
