@@ -98,11 +98,11 @@ const model: BuildingDetail = {
         roundGates(k, 1.27, 1.78, g + 0.03, 2.92, -0.13)
         // The passage behind them.
         const deep = 3.4
-        k.box(1.27, g - 0.03, -deep / 2 - 0.05, 2.0, 0.04, deep, '#77736b')
+        k.box(1.27, g - 0.03, -deep / 2 - 0.05, 2.0, 0.04, deep, '#45423d')
         k.box(1.27, 3.02, -deep / 2 - 0.12, 2.0, 0.04, deep, '#3f3c38')
         for (const s of sides) k.box(1.27 + s * 0.94, 1.5, -deep / 2 - 0.13, 0.06, 3.1, deep, 'brick:#8a5747')
-        k.box(1.27, 1.5, -deep - 0.1, 1.9, 3.1, 0.05, '#9aa0a2')
-        k.box(1.27, 1.2, -deep - 0.06, 1.5, 2.2, 0.04, '#5d5348')
+        k.box(1.27, 1.5, -deep - 0.1, 1.9, 3.1, 0.05, '#6a6f71')
+        k.box(1.27, 1.2, -deep - 0.06, 1.5, 2.2, 0.04, '#40392f')
         k.box(0.085, 0.24 + g, 0.02, 0.17, 0.46, 0.06, '#4b4744')
       })
       along(k, a, b, () => {
