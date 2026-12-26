@@ -10,11 +10,17 @@ import {
   areaOut,
   bedHigh,
   beds,
+  behindSeven,
   bendAt,
   doors,
   flight,
   frontLong,
+  onRiver,
+  porch,
   rear,
+  rearSpot,
+  riverBay,
+  seven,
   sideWall,
   spot,
   threshold,
@@ -34,17 +40,17 @@ import { hedge, pave } from './placeParts'
 // Bays and lower windows of nos. 5 to 8 follow the flood of 1947 at
 // https://capturingcambridge.org/newnham/newnham-road/1-newnham-terrace-newnham-road/
 // Heights are from the 1 m laser survey, over the pavement of Newnham Road.
-const sooty = coat('gault:#7d7566'),
+const sooty = coat('gault:#787265'),
   brown = coat('gault:#877c66'),
   worn = coat('gault:#a89d7e'),
   clean = coat('gault:#bbac85'),
-  garden = coat('gault:#9c9074'),
+  garden = coat('gault:#8c8169'),
   cream = '#e9e4d6',
   white = '#f2f0e8',
   iron = 'enamel:#1f2424',
   lead = 'metal:#8d9497',
   slates = 'slate:#9ea3a9',
-  york = 'stone:#a39c8c',
+  york = 'stone:#aaaba6',
   mortar = 'stone:#b9b2a0',
   up: Point = [0, 1, 0]
 
@@ -58,33 +64,18 @@ type House = {
   door?: string
 }
 const houses: House[] = [
-  { from: 0, to: 6.8, eaves: 10.25, ridge: 12.05, front: sooty, door: 'enamel:#17191b' },
-  { from: 6.8, to: 13.45, eaves: 10.25, ridge: 12.05, front: sooty, door: 'enamel:#1d3f86' },
-  { from: 13.45, to: 20.3, eaves: 10.25, ridge: 12.05, front: sooty, door: 'enamel:#1c4a34' },
-  { from: 20.3, to: 27.4, eaves: 10.25, ridge: 12.05, front: sooty, door: 'enamel:#8f1f24' },
-  { from: 27.4, to: 37.8, eaves: 11.25, ridge: 13, front: brown, door: 'enamel:#8a2024' },
+  { from: 0, to: 6.8, eaves: 10.25, ridge: 12.05, front: sooty, door: 'enamel:#2b2f31' },
+  { from: 6.8, to: 13.45, eaves: 10.25, ridge: 12.05, front: sooty, door: 'enamel:#34527f' },
+  { from: 13.45, to: 20.3, eaves: 10.25, ridge: 12.05, front: sooty, door: 'enamel:#2c5a45' },
+  { from: 20.3, to: 27.4, eaves: 10.25, ridge: 12.05, front: sooty, door: 'enamel:#97353a' },
+  { from: 27.4, to: 37.8, eaves: 11.25, ridge: 13, front: brown, door: 'enamel:#93383a' },
   { from: 37.8, to: bendAt, eaves: 8.95, ridge: 10.3, front: brown },
-  { from: bendAt, to: 50.4, eaves: 10.95, ridge: 13, front: worn, door: 'enamel:#23282a' },
-  { from: 50.4, to: 57.6, eaves: 13.6, ridge: 15.6, front: worn, door: 'enamel:#23282a' },
-  { from: 57.6, to: frontLong, eaves: 11.1, ridge: 13.05, front: worn, door: 'enamel:#23282a' },
+  { from: bendAt, to: seven[0], eaves: 10.95, ridge: 13, front: worn, door: 'enamel:#343b3e' },
+  { from: seven[0], to: seven[1], eaves: 13.6, ridge: 15.6, front: worn, door: 'enamel:#343b3e' },
+  { from: seven[1], to: frontLong, eaves: 11.1, ridge: 13.05, front: worn, door: 'enamel:#343b3e' },
 ]
 const [n1, , , n4, n5, wing, n6, n7, n8] = houses
 
-/** Rear end of a party wall. The outline is followed behind the additions. */
-const back = [rear[0], rear[1], rear[2], rear[5], rear[6], rear[11], rear[12]]
-function rearSpot(s: number): Vec2 {
-  if (s <= 0) return rear[12]
-  if (s >= frontLong) return rear[0]
-  const [x, z] = spot(s),
-    [u, v] = spot(s, -1).map((c, i) => c - [x, z][i])
-  for (let i = 1; i < back.length; i++) {
-    const [a, b] = [back[i - 1], back[i]],
-      [e, f] = [b[0] - a[0], b[1] - a[1]]
-    const t = ((x - a[0]) * v - (z - a[1]) * u) / (e * v - f * u)
-    if (t >= -0.001 && t <= 1.001) return [a[0] + e * t, a[1] + f * t]
-  }
-  return rear[0]
-}
 type Party = { front: Vec2; back: Vec2; deep: number }
 const party = (s: number, h: House): Party => {
   // Both houses beside the bend use the line of their own front.
@@ -234,8 +225,8 @@ function architrave(k: Kit, o: Opening, wide: number, hood?: number) {
   k.box(o.x, o.head + wide / 2, 0.02, outer, wide, 0.1, cream)
   if (hood === undefined) return
   k.box(o.x, (o.head + wide + hood) / 2, 0.012, outer, hood - o.head - wide, 0.07, cream)
-  k.box(o.x, hood + 0.03, 0.09, outer + 0.24, 0.07, 0.24, cream)
-  k.box(o.x, hood + 0.1, 0.12, outer + 0.36, 0.08, 0.32, cream)
+  k.box(o.x, hood + 0.03, 0.075, outer + 0.24, 0.07, 0.2, cream)
+  k.box(o.x, hood + 0.1, 0.1, outer + 0.36, 0.08, 0.27, cream)
   for (const s of [-1, 1]) {
     const x = o.x + s * (outer / 2 + 0.03)
     k.box(x, hood - 0.09, 0.09, 0.13, 0.18, 0.17, cream)
@@ -334,7 +325,7 @@ function uniform(k: Kit, site: Feature, i: number) {
       // Sill course of the first floor, and the chain of discs under the second.
       k.box(0, 5.4, 0.04, w, 0.17, 0.12, cream)
       k.box(0, 8.25, 0.045, w, 0.1, 0.13, cream)
-      k.box(0, 8.09, 0.012, w, 0.22, 0.04, cream)
+      k.box(0, 8.09, 0.012, w, 0.22, 0.04, '#cdc6b4')
       const n = Math.round(w / 0.2)
       for (let j = 0; j < n; j++)
         k.cyl(((j + 0.5) / n - 0.5) * w, 8.1, 0.04, 0.085, 0.085, 0.05, cream, 8, Math.PI / 2)
@@ -727,7 +718,7 @@ function riverSide(k: Kit, site: Feature) {
       if (i) {
         const o = opening(at(a), 0.9, 0.15, 2.3, 0.02)
         k.box(o.x, 1.2, 0.02, 0.96, 2.2, 0.06, white)
-        k.box(o.x, 1.18, 0.045, 0.82, 2.06, 0.04, 'enamel:#2f3a3c')
+        k.box(o.x, 1.18, 0.045, 0.82, 2.06, 0.04, 'enamel:#5b6b68')
       }
       dormer(k, h, at(h.from + w * (i % 2 ? 0.4 : 0.6)))
       gutter(k, wide, h.eaves)
@@ -785,10 +776,7 @@ function riverSide(k: Kit, site: Feature) {
       bay(
         k,
         {
-          x: at(55.7),
-          half: 1.12,
-          front: 0.66,
-          out: 0.72,
+          ...riverBay,
           base,
           top: 10.2,
           brick: clean,
@@ -827,16 +815,11 @@ function riverSide(k: Kit, site: Feature) {
     }
   )
   // Small porch of no. 7 with the white door in its side.
-  const [e, f] = [party(n7.to, n7).back, party(n7.from, n7).back],
-    along = (t: number, out: number): Vec2 => {
-      const l = Math.hypot(f[0] - e[0], f[1] - e[1]),
-        [u, v] = [(f[0] - e[0]) / l, (f[1] - e[1]) / l]
-      return [e[0] + u * t - v * out, e[1] + v * t + u * out]
-    }
+  const [e, f] = behindSeven
   leanTo(
     k,
     site,
-    porch.map(([t, out]) => along(t, out)),
+    porch.map(([t, out]) => onRiver(t, out)),
     [4.25, 5.1],
     behind(e, f),
     clean,
@@ -857,14 +840,6 @@ function riverSide(k: Kit, site: Feature) {
     list: i === 2 ? [-1.7, 0, 1.7].map((x) => opening(x, 0.95, 1.05, 2.9, 0.1)) : [],
   }))
 }
-/** Porch behind no. 7: metres from its south party wall and out from the wall. */
-export const porch: Vec2[] = [
-  [4.55, 0],
-  [4.55, 1.25],
-  [6.55, 1.25],
-  [6.55, 0],
-]
-
 /** The low wing of no. 5: a front range, a tower behind it and a shed in the corner. */
 function wingBehind(k: Kit, site: Feature) {
   const h = wing,
@@ -909,7 +884,7 @@ function wingBehind(k: Kit, site: Feature) {
       into(r, deep, 9.24),
       into(mid, deep, 9.24),
     ],
-    lead,
+    'metal:#7b8286',
     up
   )
   leanTo(
@@ -923,7 +898,7 @@ function wingBehind(k: Kit, site: Feature) {
       list: [],
       paint: () => {
         k.box(-w / 2 + 0.9, 1.05, 0.02, 0.9, 2.1, 0.06, white)
-        k.box(-w / 2 + 0.9, 1.02, 0.045, 0.76, 1.98, 0.04, 'enamel:#2f3a3c')
+        k.box(-w / 2 + 0.9, 1.02, 0.045, 0.76, 1.98, 0.04, 'enamel:#5b6b68')
       },
     })
   )
@@ -1023,8 +998,8 @@ function kerb(k: Kit, a: Vec2, b: Vec2, thick: number, high: number) {
       [x, z] = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t],
       g = k.ground(x, z)
     k.at(x, 0, z, yaw, () => {
-      k.box(0, g + high / 2 - 0.12, 0, l / n, high + 0.16, thick, 'stock:#b3a78c')
-      k.box(0, g + high, 0, l / n, 0.08, thick + 0.07, 'stock:#94897a')
+      k.box(0, g + high / 2 - 0.12, 0, l / n, high + 0.16, thick, 'stock:#e6e0d2')
+      k.box(0, g + high, 0, l / n, 0.08, thick + 0.07, 'stock:#c4bdb0')
     })
   }
 }
@@ -1069,9 +1044,9 @@ function beside(k: Kit) {
     garden,
     [[0, -0.2], [wallThick, -0.2], [wallThick, low], [0, low]] // prettier-ignore
   )
-  flat(k, [p(-t - 0.03, 0, high + 0.05), p(t + 0.03, 0, high + 0.05), p(t + 0.03, far + 0.03, low + 0.05), p(-t - 0.03, far + 0.03, low + 0.05)], 'stock:#94897a', up) // prettier-ignore
+  flat(k, [p(-t - 0.03, 0, high + 0.05), p(t + 0.03, 0, high + 0.05), p(t + 0.03, far + 0.03, low + 0.05), p(-t - 0.03, far + 0.03, low + 0.05)], 'stock:#c4bdb0', up) // prettier-ignore
   for (const u of [-1, 1])
-    flat(k, [p(u * (t + 0.03), 0, high - 0.03), p(u * (t + 0.03), far + 0.03, low - 0.03), p(u * (t + 0.03), far + 0.03, low + 0.05), p(u * (t + 0.03), 0, high + 0.05)], 'stock:#94897a', spotSide(u)) // prettier-ignore
+    flat(k, [p(u * (t + 0.03), 0, high - 0.03), p(u * (t + 0.03), far + 0.03, low - 0.03), p(u * (t + 0.03), far + 0.03, low + 0.05), p(u * (t + 0.03), 0, high + 0.05)], 'stock:#c4bdb0', spotSide(u)) // prettier-ignore
 }
 const spotSide = (u: number): Point => {
   const [a, b] = [spot(0), spot(1)]
@@ -1157,14 +1132,14 @@ export function newnhamTerrace(k: Kit, site: Feature) {
       buff
     )
   const five = party(n5.to, n5)
-  stack(k, five, yaw(n5), [1.7, 3.6], [11, 14.7], brown, 5, [...red, buff[3]], -0.34)
+  stack(k, five, yaw(n5), [1.7, 3.6], [11, 14.7], brown, 5, [...red, buff[3]], -0.31)
   const six = party(n7.from, n7),
-    seven = party(n7.to, n7),
+    last = party(n7.to, n7),
     end = party(n8.to, n8)
-  stack(k, six, yaw(n7), [1.9, 3.8], [13.6, 17], worn, 4, buff, 0.34)
-  stack(k, six, yaw(n7), [5.6, 7.5], [13.6, 17], clean, 4, buff, 0.34)
-  stack(k, seven, yaw(n7), [1.7, 3.7], [10, 17.1], clean, 5, red, -0.31)
-  stack(k, seven, yaw(n7), [5.7, 7.7], [10, 17.1], clean, 5, buff, -0.31)
+  stack(k, six, yaw(n7), [1.9, 3.8], [13.6, 17], worn, 4, buff, 0.31)
+  stack(k, six, yaw(n7), [5.6, 7.5], [13.6, 17], clean, 4, buff, 0.31)
+  stack(k, last, yaw(n7), [1.7, 3.7], [10, 17.1], clean, 5, red, -0.31)
+  stack(k, last, yaw(n7), [5.7, 7.7], [10, 17.1], clean, 5, buff, -0.31)
   stack(k, end, yaw(n8), [1.6, 3.5], [8, 14.3], clean, 4, buff, -0.31)
   stack(k, end, yaw(n8), [6, 7.9], [8, 14.5], clean, 4, [buff[0], red[0], buff[2]], -0.31)
 

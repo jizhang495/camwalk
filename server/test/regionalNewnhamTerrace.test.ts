@@ -9,6 +9,7 @@ import {
   doors,
   flight,
   frontLong,
+  onRiver,
   rear,
   spot,
   terraceLevel,
@@ -79,6 +80,9 @@ test('All eight front doors are reached by their steps, between closed gardens',
     for (let s = l + 0.2; s < r; s += 0.9)
       for (const out of [1, 2.5, wallOut(s)])
         assert.ok(!streetClear(...spot(s, out), 0.33), `bed at ${s}, ${out}`)
+  // Porch and bay of no. 7 stand outside the outline on the river side.
+  for (const [t, out] of [[5.5, 1], [2, 0.5]]) assert.ok(!streetClear(...onRiver(t, out), 0.33)) // prettier-ignore
+  for (const t of [1, 3.7, 5.5]) assert.ok(streetClear(...onRiver(t, 2), 0.33))
   // The pavement before the garden walls stays open.
   for (let s = 0; s < 63; s += 1)
     assert.ok(streetClear(...spot(s, wallOut(s) + 0.75), 0.35), 'pavement at ' + s)
