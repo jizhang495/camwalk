@@ -2,6 +2,7 @@ import { yorkMarksRings } from './yorkMarksPlan'
 import { annsCeilings } from './annsCourtPlan'
 import { libraryCeilings } from './annsLibraryPlan'
 import { catharineRings } from './catharinePlan'
+import { leahRings } from './leahPlan'
 import { churchRing as methodistRing } from './castleStreetPlan'
 import { churchId as christId, churchRing as christRing } from './christChurchPlan'
 import {
@@ -208,6 +209,8 @@ if (hawkingRing) openRings.set('w26378100', hawkingRing)
 if (mitchellRing) openRings.set(mitchell, mitchellRing)
 // The newer houses and the corner buildings round Catharine Street leave their outlines.
 for (const [id, walls] of catharineRings) openRings.set(id, walls)
+// The town houses of Cavendish Place and the corner houses of Leah Manning Close do so too.
+for (const [id, walls] of leahRings) openRings.set(id, walls)
 // The door of Hawkes House lies at the end of an open passage inside its outline.
 const [, , , , north, south] = points('w172791751')
 if (north && south) openRings.set('w172791751', hawkesRing(north, south))

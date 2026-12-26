@@ -33,6 +33,7 @@ import { jesusSolids } from './jesusPlan'
 import { kennedySolids } from './kennedyPlan'
 import { kimberleyBoatSolids } from './kimberleyBoatsPlan'
 import { lawSolids } from './lawPlan'
+import { leahSolids } from './leahPlan'
 import { librarySolids } from './libraryPlan'
 import { littleTrinitySolids } from './littleTrinityPlan'
 import { lutyensSolids } from './lutyensPlan'
@@ -131,6 +132,8 @@ export const districtWalls: Record<string, Solid[]> = {
 // Merton House has a garden wall and a yard wall. Merton Hall has window bays and
 // the Old Library of St John's buttresses that stand outside the mapped outline.
 // 73 Sedgwick Street, Jubilee Terrace and Cavendish Place have gates, garden walls and fences.
+// The rows across the road from it have fences, a brick wall and cars, 1 and 2 Leah Manning Close
+// garden walls and boards, and the garage of 3 Wetenhall Road a gate.
 // The Austin Robinson Building has a fence and a gate, a porch and shrubs.
 // Clough Hall has railings, a hedge, seats and cycle stands. The porch of the Buttery has a pier,
 // and the Mound of Newnham College a stone seat.
@@ -190,6 +193,7 @@ export const regionalWalls = [
   ...economicsSolids,
   ...settingSolids,
   ...catharineSolids,
+  ...leahSolids,
   ...clarendonSolids,
   ...cloughSolids,
   ...kennedySolids,

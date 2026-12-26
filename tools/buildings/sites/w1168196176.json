@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "2 Leah Manning Close",
+      "address": "2 Leah Manning Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/149774348",
+      "windows": "The photograph from the junction, offered in July 2024, shows both street walls with the corner window, the door under its canopy, the ribbed lower part, the pipes and the meter boxes. The garden wall follows the plans of plot 38 in the developer's brochure of May 2021. https://www.hill.co.uk/sites/default/files/2021-05/Timber-Works-House-Brochure.pdf"
+    }
+  ],
+  "issues": [
+    "The height survey is older than the house. Eaves at 8.3 m and the ridge at 10.9 m are read off the photograph, within about half a metre, and match 73 Clara Rackham Street.",
+    "The map draws the house 4.3 m wide and 6.9 m long, the plans 5.8 by 9.8 m. The model keeps the width, because the street passes close by, and is lengthened by 2 m towards the garden.",
+    "The place of the shed and the end of the garden wall are estimates."
+  ]
+}
