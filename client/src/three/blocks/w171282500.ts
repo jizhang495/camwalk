@@ -1,8 +1,9 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { panes, pipe, plot, rect, side, sides, type Plot } from '../regional/fitzroyParts'
-import { cover, type Hole } from '../regional/fitzroySouthParts'
-import { arc, at, black, dim, door, front, hood, lean, main, masonry, otherWalls, painted, redBrick, returns, sash, small, stack, wall, welsh, wing } from '../regional/paradiseParts'
+import { type Hole } from '../regional/fitzroySouthParts'
+import { arc, at, black, cover, dim, door, front, hood, lean, main, masonry, otherWalls, painted, redBrick, returns, sash, small, stack, wall, welsh, wing } from '../regional/paradiseParts'
+import { pitch, type Point } from '../regional/magdaleneRiver'
 import { wallIvy } from '../regional/wallIvy'
 import type { BuildingDetail } from './types'
 
@@ -167,7 +168,7 @@ const model: BuildingDetail = {
           wing([5.97, 17.6], [6.5, 13.4], 5, 7.05),
           wing([21.3, 28.6], [6.5, 13.25], 5.3, 6.95),
           wing([38.1, 44.68], [6.5, 12.8], 5.2, 7),
-          wing([47.1, start + 0.1], [6.5, 12.1], 5.6, 6.8),
+          wing([47.1, start + 0.1], [6.5, 12.2], 5.6, 6.8),
           lean([start, 55.65], [5.4, 12], 5.3, 4.1),
         ],
         roofs = [...ranges, ...behind],
@@ -196,6 +197,11 @@ const model: BuildingDetail = {
       over(0, 10, first, deep - 0.02, [8.9])
       over(10, tall0, second, deep - 0.02, [9.6])
       over(start, corner, last, 5.58, [2.2])
+      // The wing next to 22 stands higher than the slope behind that house.
+      wall(k, [start + 0.09, 5.5], [start + 0.09, 12.12], 3.9, 5.58, rough)
+      // The east wall of 22 runs outwards to the back, so the roof widens with it.
+      for (const [f, d] of [[0, 2.7], [2.7, 5.76]])
+        pitch(k, ([[corner + 0.06, f], [corner + 0.1 + f * 0.095, f], [corner + 0.1 + d * 0.095, d], [corner + 0.06, d]] as Vec2[]).map(([s, z]): Point => [s, last.height([corner - 0.05, z]) ?? 5.4, -z]), welsh)
       // Rear walls of the wings: a kitchen door and a window to each house.
       const back = (w: number, tallTop = 3.5): Hole[] =>
         [0.25, 0.75].flatMap((f) => [

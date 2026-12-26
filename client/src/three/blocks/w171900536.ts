@@ -1,8 +1,9 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { panes, pipe, plot, rect, side, sides } from '../regional/fitzroyParts'
-import { cover, type Hole } from '../regional/fitzroySouthParts'
-import { at, black, door, front, hips, lean, main, masonry, otherWalls, painted, returns, sash, small, stack, wall, welsh } from '../regional/paradiseParts'
+import { type Hole } from '../regional/fitzroySouthParts'
+import { at, black, cover, door, front, hips, lean, main, masonry, otherWalls, painted, returns, sash, small, stack, wall, welsh } from '../regional/paradiseParts'
+import { area } from '../regional/paradisePlan'
 import type { BuildingDetail } from './types'
 
 // The houses next to the Co-operative works on James Street, from the north: a
@@ -19,7 +20,7 @@ const gault = 'gault:#cdb887',
   green = 'enamel:#2f4a3f',
   teal = 'enamel:#3f7f95',
   iron = 'metal:#26292b'
-const [shop0, shop1, pair0, end] = [5.6, 10.9, 13.5, 22.68]
+const [shop0, shop1, pair0, end] = [area.w, 10.9, 13.5, 22.68]
 const tall = (jamb: string) => sash({ cols: 2, rows: 2, jamb, sill: white, paint: white, lintel: { kind: 'flat', tint: white, h: 0.2 } })
 
 /** Shop window between dark pilasters, with a blind box and brackets. */
@@ -55,11 +56,11 @@ const model: BuildingDetail = {
     plot(k, site, 3, (p) => {
       const { ring: r, base, w, grade } = p,
         back = r[2][1],
-        set = 1.2
-      const low = main({ s: [0, shop0], d: [set, 8.3], e: 5.6, ridge: 7.35, at: 4.7, rear: 5.2, ends: [0.03, 0] }),
+        set = area.set
+      const low = main({ s: [-0.14, shop0], d: [set, 8.3], e: 5.6, ridge: 7.35, at: 4.7, rear: 5.2, ends: [0.03, 0] }),
         shop = hips([[shop0, 0], [shop1, 0], [shop1, 7.9], [shop0, 7.9]], 6.7, 0.42, welsh, 0.42),
         pair = main({ s: [pair0, w], d: [0, 8.4], e: 5.85, ridge: 7.1, at: 3.4, rear: 5.3, ends: [0.05, 0] }),
-        rear = [lean([0, 4.6], [8.2, 9.8], 4, 2.6), lean([shop0, 8], [7.8, 9.9], 5.7, 5.3), lean([8, shop1], [7.8, 9.9], 4.2, 2.6), lean([pair0, w], [8.3, 10.1], 4.8, 2.4)],
+        rear = [lean([-0.16, shop0], [8.2, 9.85], 4, 2.6), lean([shop0, 8], [7.8, 9.9], 5.7, 5.3), lean([8, shop1], [7.8, 9.9], 4.2, 2.6), lean([pair0, w], [8.3, 10.1], 4.8, 2.4)],
         roofs = [low, shop, pair, ...rear],
         top = cover(roofs)
       for (const q of roofs) q.paint(k, q === shop ? 'enamel:#51685c' : black, q === shop ? 'matte:#e9e6dc' : 'matte:#b7ac98', q === shop ? 0.2 : 0.1)
@@ -72,7 +73,7 @@ const model: BuildingDetail = {
         at(3, y0 + 0.95, 0.95, 1.4, sash({ cols: 2, rows: 2, jamb: painted, paint: 'enamel:#7ea7b3', sill: white })),
         ...[1.6, 4.1].map((x) => at(x, 3.6, 0.9, 1.45, sash({ cols: 2, rows: 2, jamb: painted, paint: 'enamel:#7ea7b3', sill: white }))),
       ], set)
-      for (const [a, b] of [[0.05, 0.95], [1.95, 4.05], [5.05, 5.5]]) {
+      for (const [a, b] of area.rails) {
         k.box((a + b) / 2, y0 + 1, -0.1, b - a, 0.04, 0.04, iron)
         k.box((a + b) / 2, y0 + 0.16, -0.1, b - a, 0.04, 0.04, iron)
         const n = Math.round((b - a) / 0.13)
@@ -124,6 +125,10 @@ const model: BuildingDetail = {
       const over = (a: number, b: number, d: number, high: (q: Vec2) => number, xs: number[]) => wall(k, [b, d], [a, d], 2.2, high, rough, xs.map((x) => at(x, 3.8, 0.85, 1.15, window)))
       over(0, shop0, 8.28, () => 5.2, [1.6, 4.2])
       over(shop0, shop1, 7.88, () => 6.68, [1.3])
+      // Sides of the higher lean-to behind the shop.
+      const high = (q: Vec2) => rear[1].height([6.8, q[1]]) ?? 5.4
+      wall(k, [shop0 + 0.02, 9.86], [shop0 + 0.02, 7.85], 2.5, high, rough)
+      wall(k, [7.98, 7.85], [7.98, 9.86], 2.5, high, rough)
       over(pair0, w, 8.38, () => 5.3, [2.2, 6.8])
       otherWalls(k, p, [0, 2], top, rough)
       const [, , a, b] = r

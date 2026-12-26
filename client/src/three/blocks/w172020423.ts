@@ -1,10 +1,10 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { panes, pipe, plot, rect, side, sides, type Plot } from '../regional/fitzroyParts'
-import { cover, facing, glazing, level, light, type Hole } from '../regional/fitzroySouthParts'
+import { facing, glazing, level, light, type Hole } from '../regional/fitzroySouthParts'
 import { plate, type Point } from '../regional/magdaleneRiver'
 import { metalRow } from '../regional/paradisePlan'
-import { at, front, main, otherWalls, pave, returns, sash, small, wall } from '../regional/paradiseParts'
+import { at, cover, front, main, otherWalls, pave, returns, sash, small, wall } from '../regional/paradiseParts'
 import type { BuildingDetail } from './types'
 
 // 80 to 86 Paradise Street, four town houses of the 2010s in a stepped row:
@@ -31,7 +31,8 @@ const eaves = [8.75, 8.85, 9, 9.1]
 function tower(k: Kit, x: number, z: number) {
   const [w, out] = [1.55, 0.42],
     [b, t] = [3.75, 8.45]
-  k.at(x, 0, z, 0, () => {
+  // Its back stands inside the zinc.
+  k.at(x, 0, z - 0.02, 0, () => {
     for (const s of sides) k.box(s * (w / 2 + 0.05), (b + t) / 2, out / 2, 0.12, t - b, out, box)
     k.box(0, t + 0.05, out / 2, w + 0.22, 0.12, out + 0.04, box)
     k.box(0, b - 0.06, out / 2, w + 0.22, 0.14, out + 0.04, box)

@@ -45,11 +45,13 @@ const model: BuildingDetail = {
           y = grade((a + b) / 2),
           left = i % 2 === 0,
           d = left ? a + 0.95 : b - 0.95,
-          w = left ? b - 1.6 : a + 1.6
+          // The narrow houses in the middle have narrower windows, clear of the door.
+          wide = Math.min(1.75, b - a - 2.06),
+          w = left ? b - 0.35 - wide / 2 : a + 0.35 + wide / 2
         const holes: Hole[] = [
           door(d, y + 0.05, 0.92, 2.08, { leaf: leaves[i % 5], face: i % 3 ? 'four' : 'boards', jamb: brick, frame: brown, deep: 0.12 }),
-          at(w, y + 0.85, 1.75, 1.3, casement(3)),
-          at(w, 3.4, 1.7, 1.2, casement(3)),
+          at(w, y + 0.85, wide, 1.3, casement(3)),
+          at(w, 3.4, wide - 0.05, 1.2, casement(3)),
           at(d, 3.5, 0.9, 1.1, casement(2)),
         ]
         front(k, p, a, b, top, brick, holes)
@@ -57,7 +59,7 @@ const model: BuildingDetail = {
         k.box(d, y + 2.42, 0.3, 1.4, 0.07, 0.72, tile, 0.42)
         k.box(d, y + 2.26, 0.58, 1.36, 0.12, 0.05, boards)
         for (const s of [-1, 1]) k.rod(d + s * 0.6, y + 1.9, 0.02, d + s * 0.6, y + 2.24, 0.5, 0.03, boards, 6)
-        k.box(w, y + 2.26, 0.004, 1.95, 0.22, 0.02, sill.replace('gault', 'stock'))
+        k.box(w, y + 2.26, 0.004, wide + 0.2, 0.22, 0.02, sill.replace('gault', 'stock'))
         if (i) pipe(k, a, base, 5.2, 0.08, boards)
       })
       const gable = (s: number, q: typeof row, left: boolean, d: number) => wall(k, left ? [s, d] : [s, 0], left ? [s, 0] : [s, d], 4.6, (u) => q.height([s + (left ? 0.05 : -0.05), u[1]]) ?? 5.2, brick)

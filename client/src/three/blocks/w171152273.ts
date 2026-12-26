@@ -230,8 +230,8 @@ const model: BuildingDetail = {
       street(k, p)
       penthouse(k)
       hall.paint(k, 'enamel:#e9e6dc', 'matte:#b5a999', 0.12)
-      wall(k, [9.51, 18.52], [0.07, 18.52], bed - 0.3, (q) => hall.height([q[0], 18.6]) ?? bed, sooty)
-      wall(k, [0.07, 18.48], [9.51, 18.48], bed - 0.3, (q) => hall.height([q[0], 18.6]) ?? bed, sooty)
+      wall(k, [9.51, 18.52], [0.07, 18.52], 7.3, (q) => hall.height([q[0], 18.6]) ?? bed, sooty)
+      wall(k, [0.07, 18.48], [9.51, 18.48], 7.3, (q) => hall.height([q[0], 18.6]) ?? bed, sooty)
       for (const ring of [
         [r[0], r[1], r[2], r[3], r[4], r[5], [13.85, 18.5], [0.07, 18.5], r[9]],
         [[9.51, 18.5], [13.84, 18.5], r[6], r[7]],

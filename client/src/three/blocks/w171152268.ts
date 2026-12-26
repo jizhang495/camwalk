@@ -47,7 +47,7 @@ function port(k: Kit, p: Plot, [l, r]: Vec2, i: number) {
   // Bin store between the doors and a meter box.
   if (i) k.box((l + r) / 2, y + 0.7, -deep + 0.05, 1.6, 1.4, 0.08, 'enamel:#5b2a2c')
   level(k, [[l, back], [r, back], [r, deep], [l, deep]], low, 'matte:#c9c0ae')
-  pave(k, [[l, 0], [r, 0], [r, deep], [l, deep]], 'concrete:#a8a49a')
+  pave(k, [[l, 0], [r, 0], [r, deep], [l, deep]], 'pavers:#8d8379')
   k.box((l + r) / 2, low + 0.12, -back - 0.06, r - l, 0.3, 0.3, concrete)
   for (const x of posts.filter((x) => x > l && x < r)) {
     k.cyl(x, (base + low) / 2, -0.42, 0.15, 0.15, low - base, concrete, 14)

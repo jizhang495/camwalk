@@ -1,10 +1,10 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { panes, pipe, plot, rect, side, sides } from '../regional/fitzroyParts'
-import { cover, facing, type Hole } from '../regional/fitzroySouthParts'
+import { facing, type Hole } from '../regional/fitzroySouthParts'
 import type { Point } from '../regional/magdaleneRiver'
 import { canopy } from '../regional/paradisePlan'
-import { at, door, front, hips, lean, otherWalls, returns, sash, small, stack, wall, welsh } from '../regional/paradiseParts'
+import { at, cover, door, front, hips, lean, otherWalls, returns, sash, small, stack, wall, welsh } from '../regional/paradiseParts'
 import type { BuildingDetail } from './types'
 
 // Grafton House, 64 Maids Causeway, a villa of about 1830 behind Fitzroy Lane:
@@ -81,7 +81,7 @@ const model: BuildingDetail = {
         south = hips([[0, 0], [13.6, 0], [13.6, 5.2], [0, 5.2]], e, 0.17, welsh, 0.35),
         north = hips([[0, 6.4], [13.6, 6.4], [13.6, deep], [0, deep]], e, 0.32, welsh, 0.35),
         east = hips([[12.4, 0], [main1, 0], [main1, deep], [12.4, deep]], e, 0.225, welsh, 0.35),
-        long = lean([10.2, 24.8], [deep, 17.1], 5.3, 2.7),
+        long = lean([10.08, 24.8], [deep, 17.1], 5.3, 2.7),
         block: Vec2[] = [[20.1, 12.7], [24.85, 12.7], r[3], r[4], r[5]],
         roofs = [west, south, north, east, long],
         top = cover(roofs, [{ ring: block, h: 4.05 }]),

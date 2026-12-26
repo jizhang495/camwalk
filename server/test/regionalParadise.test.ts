@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { ShapeUtils } from 'three'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import mews from '../../client/src/three/blocks/w171152268'
@@ -18,7 +19,7 @@ import thirtySix from '../../client/src/three/blocks/w172002628'
 import corner from '../../client/src/three/blocks/w172019949'
 import metal from '../../client/src/three/blocks/w172020423'
 import { Kit } from '../../client/src/three/kit'
-import { columns, metalRow, mews as ports, passage } from '../../client/src/three/regional/paradisePlan'
+import { area, columns, metalRow, mews as ports, passage } from '../../client/src/three/regional/paradisePlan'
 import { streetClear } from '../../client/src/three/streetPlan'
 
 const site = (id: string) => region.buildings.find((f) => f.id === id)!
@@ -72,6 +73,34 @@ test('The houses round Paradise Street are finite and inside their budgets', () 
     }
 })
 
+test('No wall covers one of its own doors or windows', () => {
+  // Openings that touch or overlap, or that leave the wall, break its triangles.
+  const cut = ShapeUtils.triangulateShape,
+    faults: string[] = []
+  let id = ''
+  ShapeUtils.triangulateShape = (contour, holes) => {
+    const faces = cut.call(ShapeUtils, contour, holes),
+      p = [contour, ...holes].flat(),
+      size = (ring: { x: number; y: number }[]) => Math.abs(ShapeUtils.area(ring as never)),
+      wanted = holes.reduce((sum, h) => sum - size(h), size(contour)),
+      drawn = faces.reduce((sum, f) => sum + size(f.map((i) => p[i])), 0)
+    if (Math.abs(wanted - drawn) > 0.002) {
+      const xs = contour.map((q) => q.x)
+      faults.push(`${id}: wall ${(Math.max(...xs) - Math.min(...xs)).toFixed(2)} m wide with ${holes.length} openings, ${(drawn - wanted).toFixed(3)} m2`)
+    }
+    return faces
+  }
+  try {
+    for (const model of [mews, guthrie, rowWest, doors, east, hall, west, coop, shop, villa, terrace, thirtyFive, thirtySix, corner, metal]) {
+      id = model.id
+      model.mass!(new Kit('district'), site(id))
+    }
+  } finally {
+    ShapeUtils.triangulateShape = cut
+  }
+  assert.deepEqual(faults, [])
+})
+
 test('Cars and walkers get under the first floors, and stop at the walls and posts', () => {
   const at = (p: Vec2) => place(ports.id, ports.edge, p)
   for (const [l, r] of ports.ports) {
@@ -97,4 +126,12 @@ test('The columns of Guthrie Court stand in the way, and the wall between them d
   const at = (p: Vec2) => place('w171152273', 7, p)
   for (const x of columns.at) assert.ok(!streetClear(...at([x, -0.15]), 0.1), `column ${x}`)
   assert.ok(streetClear(...at([9.55, -0.45]), 0.33), 'door')
+})
+
+test('The white house on James Street stands back behind its railings', () => {
+  const at = (s: number, d: number) => streetClear(...place(area.id, area.edge, [s, d]), 0.3)
+  for (const s of [1.45, 4.55]) assert.ok(at(s, -0.4) && at(s, 0.1) && at(s, 0.7), 'door at ' + s)
+  for (const s of [0.5, 3, 5.25]) assert.ok(!at(s, 0.1), 'railing at ' + s)
+  assert.ok(!at(3, 1.4), 'wall')
+  assert.ok(!at(7, 0.7), 'shop')
 })

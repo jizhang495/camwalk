@@ -50,11 +50,13 @@ function street(k: Kit, p: Plot) {
   const slit: Vec2[] = [[half, 8.62], [half + 0.17, 9.1], [half + 0.17, 9.3], [half, 9.82], [half - 0.17, 9.3], [half - 0.17, 9.1]]
   const [dx, dw] = [7.05, 1.05],
     foot = grade(dx),
-    doorRing = shape(dx - dw / 2, foot - 0.3, dx + dw / 2, foot + 2.3, { pointed: true, rise: 0.7 })
+    // Down to just above the foot of the wall.
+    sole = Math.max(base + 0.03, foot - 0.3),
+    doorRing = shape(dx - dw / 2, sole, dx + dw / 2, foot + 2.3, { pointed: true, rise: 0.7 })
   const doorway: Hole = {
     l: dx - dw / 2,
     r: dx + dw / 2,
-    b: foot - 0.3,
+    b: sole,
     t: foot + 3,
     ring: doorRing,
     paint(k) {

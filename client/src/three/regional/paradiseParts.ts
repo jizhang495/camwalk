@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import { terrain, type Kit } from '../kit'
 import { panes, rect, sides, type Plot } from './fitzroyParts'
-import { masonry, Roof, wall as face, type Eave, type Hole } from './fitzroySouthParts'
+import { cover as roofsOver, masonry, Roof, wall as face, type Deck, type Eave, type Hole } from './fitzroySouthParts'
 export { masonry } from './fitzroySouthParts'
 import { coat } from './homeFinish'
 import { plate, type Point } from './magdaleneRiver'
@@ -96,7 +96,7 @@ export const sash =
     const x = (l + r) / 2
     returns(k, rect(l, b, r, t), deep, jamb)
     panes(k, x, (b + t) / 2, -deep + 0.005, r - l, t - b, cols, rows, paint, { stile, bar, glass, meet })
-    if (sill !== 'none') k.box(x, b - 0.045, 0.0, r - l + 0.16, 0.09, 0.14, sill)
+    if (sill !== 'none') k.box(x, b - 0.04, 0, r - l + 0.16, 0.1, 0.14, sill)
     if (!lintel) return
     const { kind, tint, h = 0.24 } = lintel,
       flare = kind === 'flared' ? 0.11 : 0
@@ -177,7 +177,7 @@ export function door(x: number, y: number, w: number, h: number, o: Leaf): Hole 
         shade = 'enamel:#' + darker(leaf)
       returns(k, ring, deep + 0.02, jamb)
       k.box(x, y + top / 2, z, w - 0.1, top, 0.05, leaf)
-      for (const s of sides) k.box(x + s * (w / 2 - 0.035), y + h / 2, z + 0.03, 0.07, h, 0.07, frame)
+      for (const s of sides) k.box(x + s * (w / 2 - 0.03), y + h / 2, z + 0.03, 0.08, h, 0.07, frame)
       k.box(x, y + top - 0.03, z + 0.032, w - 0.14, 0.07, 0.07, frame)
       if (light) {
         k.box(x, y + h - light / 2, z, w - 0.1, light, 0.03, dim)
@@ -209,6 +209,18 @@ export function darker(finish: string, by = 0.76) {
   return [n >> 16, (n >> 8) & 255, n & 255]
     .map((c) => Math.round(c * by).toString(16).padStart(2, '0'))
     .join('')
+}
+
+/** Height of the roofs over a point. Beside them, that of the nearest edge within half a metre. */
+export const cover = (roofs: Roof[], decks: Deck[] = []) => {
+  const over = roofsOver(roofs, decks)
+  return (p: Vec2) => {
+    for (const r of [0, 0.08, 0.16, 0.25, 0.35, 0.55]) {
+      const h = Math.max(...Array.from({ length: 8 }, (_, i) => over([p[0] + r * Math.cos((i * Math.PI) / 4), p[1] + r * Math.sin((i * Math.PI) / 4)])))
+      if (Number.isFinite(h)) return h
+    }
+    return -Infinity
+  }
 }
 
 /** Openings down to the ground end just above the foot of the wall, so that they stay inside it. */

@@ -41,6 +41,9 @@ export const metalRow = {
 /** 37 to 41 Paradise Street: the way through to the yard. */
 export const passage = { id: 'w171152274', edge: 3, count: 6, l: 9.1, r: 12.1, low: 2.42 }
 
+/** 35 to 37 James Street: the white house at the left stands back behind three lengths of railing. */
+export const area = { id: 'w171900536', edge: 3, count: 4, w: 5.6, set: 1.2, rails: [[0.05, 0.95], [1.95, 4.05], [5.05, 5.5]] as Vec2[] }
+
 /** The canopy before the south front of Grafton House, on slim posts. */
 export const canopy = { id: 'w171900557', edge: 0, count: 9, l: 6.4, r: 12.6, out: 1.6, bays: 3 }
 /** Two low brick planters before 37 to 41 Paradise Street: middle and width. */
@@ -71,6 +74,11 @@ function rings(): [string, Vec2[]][] {
     const at = place(s, passage.edge)
     result.push([passage.id, [s[3], at([passage.l, 0]), at([passage.l, 10.76]), s[2]]])
   }
+  const h = has(area)
+  if (h) {
+    const at = place(h, area.edge)
+    result.push([area.id, [at([0, area.set]), at([area.w, area.set]), at([area.w, 0]), h[0], h[1], h[2]]])
+  }
   return result
 }
 export const paradiseRings = rings()
@@ -99,6 +107,7 @@ function solids(): Solid[] {
     const at = place(q, metalRow.edge)
     // The gate and the wall at the west side, and the wall at the east side.
     result.push(solidQuad(`${metalRow.id}-gate`, [at([-7.86, -1.4]), at([-7.6, -1.4]), at([-7.5, 3.3]), at([-7.76, 3.3])], metalRow.low))
+    result.push(solidQuad(`${metalRow.id}-corner`, [at([6.84, 0.8]), at([8.39, 1.86]), at([8.2, 2.05]), at([6.65, 1])], metalRow.low))
     result.push(solidQuad(`${metalRow.id}-east`, [at([8.05, 1.86]), at([8.39, 1.86]), at([8.33, 3.3]), at([8, 3.3])], metalRow.low))
   }
   const s = has(passage)
@@ -111,6 +120,11 @@ function solids(): Solid[] {
   if (s) {
     const w = Math.hypot(s[4][0] - s[3][0], s[4][1] - s[3][1])
     planters.forEach(([x, wide], i) => result.push(solidBox(`${passage.id}-planter-${i}`, frameOf(s[3], s[4]), x - w / 2, 0.22, wide, 0.42, 0.9)))
+  }
+  const h = has(area)
+  if (h) {
+    const w = Math.hypot(h[0][0] - h[3][0], h[0][1] - h[3][1])
+    area.rails.forEach(([l, r], i) => result.push(solidBox(`${area.id}-rail-${i}`, frameOf(h[3], h[0]), (l + r) / 2 - w / 2, -0.1, r - l, 0.1, 1.1)))
   }
   const c = has(canopy)
   if (c) {
