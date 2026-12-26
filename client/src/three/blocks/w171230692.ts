@@ -1,5 +1,7 @@
 import type { Vec2 } from '../../geo'
+import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
+import { endBay } from '../regional/edenEndBay'
 import { over, plot, sides, type Plot } from '../regional/fitzroyParts'
 import { level, light, wall, type Hole } from '../regional/fitzroySouthParts'
 import { pitch } from '../regional/magdaleneRiver'
@@ -14,7 +16,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/7305661 (7 October 2022, the same side)
 // https://www.geograph.org.uk/photo/8199633 (23 November 2025, bare brick on the south side)
 // Ridge, eaves and the bend of the slope follow the 1 m survey. It ends the building 9.4 m
-// from the north corner. The map runs on to 12.1 m, which is the end house of 64 to 69.
+// from the north corner. The map runs on to 12.1 m, which is the end of No. 64 (edenEndBay.ts).
 // The windows at the side and rear are estimates.
 const white = 'paintedStock:#eeebe2',
   bare = 'gault:#b7a271',
@@ -153,7 +155,10 @@ const model: BuildingDetail = {
   roof: 'slate:#8b8c90',
   eaves: 8.95,
   mass(k, site) {
-    plot(k, site, 5, (p) => paint(k, p))
+    plot(k, site, 5, (p) => {
+      paint(k, p)
+      endBay(k, right[0], 12.077, foundationLevel(site))
+    })
     return true
   },
 }
