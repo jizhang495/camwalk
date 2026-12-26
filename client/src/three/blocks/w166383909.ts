@@ -160,10 +160,10 @@ function hallFront(k: Kit, grade: (x: number) => number) {
       k.box(m, step - 0.12, 0.2, 1.7, 0.24, 0.5, faience)
       for (const x of [0.02, w - 0.02]) pier(k, x, 0.52, [[1.5, 0.5], [3.3, 0.3]], base) // prettier-ignore
       // Notice of 2024. The two lines are legible in photograph 7797440.
-      k.box(w - 0.75, 2.3, 0.07, 1.02, 1.55, 0.06, '#f1efe9')
-      k.sign(w - 0.75, 2.9, 0.104, 1.0, 0.33, 'CASTLE STREET', '#b5262d', '#ffffff', 0, { font: 'Arial,sans-serif', height: 0.36, border: false }) // prettier-ignore
+      k.box(w - 0.77, 2.3, 0.1, 0.94, 1.55, 0.2, '#f1efe9')
+      k.sign(w - 0.77, 2.9, 0.206, 0.93, 0.33, 'CASTLE STREET', '#b5262d', '#ffffff', 0, { font: 'Arial,sans-serif', height: 0.36, border: false }) // prettier-ignore
       for (const [i, text] of ['Where all', 'are welcome,', 'all the time'].entries())
-        k.sign(w - 0.75, 2.6 - i * 0.18, 0.104, 0.94, 0.17, text, '#f1efe9', '#303234', 0, { font: 'Arial,sans-serif', height: 0.8, border: false }) // prettier-ignore
+        k.sign(w - 0.77, 2.6 - i * 0.18, 0.206, 0.9, 0.17, text, '#f1efe9', '#303234', 0, { font: 'Arial,sans-serif', height: 0.8, border: false }) // prettier-ignore
     }
   )
 }

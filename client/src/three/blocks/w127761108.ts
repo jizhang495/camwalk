@@ -83,29 +83,39 @@ function bays(k: Kit, s: Site, x: number, y: number) {
   }
   // The bay corbels back to the wall over the planter.
   plane(k, s, buff, foot, ...ring.map(([u, v]): Point => [u, foot, v]))
-  // Glazing in the point: two tall lights in the middle and a slanting one on each side.
+  // Glazing up into the point: two tall lights in front and one on each cant.
   const front = d - 0.04,
+    e = w / 2 - c,
     peak = top + 2.55,
     g = 'glass:#354153'
-  const [l, r] = [x - 1.35, x + 1.35]
-  k.tri([l, top, front], [r, top, front], [r, top + 0.9, front], g)
-  k.tri([l, top, front], [r, top + 0.9, front], [l, top + 0.9, front], g)
-  k.tri([l, top + 0.9, front], [r, top + 0.9, front], [x, peak - 0.25, front], g)
-  for (const u of [-1.33, -0.62, 0, 0.62, 1.33]) {
-    const h = Math.max(0.9, 2.28 - Math.abs(u) * 1.02)
-    k.box(x + u, top + h / 2, front + 0.04, 0.09, h, 0.1, frame)
+  const under = (u: number) => top + 0.22 + (2.15 - Math.abs(u)) * 1.08
+  k.tri([x - e, top, front], [x + e, top, front], [x + e, under(e), front], g)
+  k.tri([x - e, top, front], [x + e, under(e), front], [x - e, under(e), front], g)
+  k.tri([x - e, under(e), front], [x + e, under(e), front], [x, under(0), front], g)
+  for (const u of [-e + 0.05, 0, e - 0.05]) {
+    const h = under(u) - top
+    k.box(x + u, top + h / 2, front + 0.04, 0.1, h, 0.1, frame)
   }
-  for (const v of [0.05, 0.92]) k.box(x, top + v, front + 0.04, 2.75, 0.1, 0.1, frame)
+  for (const v of [0.05, 1.02]) k.box(x, top + v, front + 0.04, 2 * e, 0.1, 0.1, frame)
   for (const t of [-1, 1]) {
-    k.box(x + t * 0.68, top + 1.66, front + 0.05, 2.0, 0.1, 0.1, frame, 0, 0, -t * 0.82)
+    k.box(x + (t * e) / 2, (under(e) + under(0)) / 2, front + 0.05, 1.6, 0.11, 0.1, frame, 0, 0, -t * 0.824)
     const edge = x + t * 2.15,
       low = top + 0.35
     plane(k, s, brownTile, low, [edge, low, d + 0.35], [edge, low, -0.1], [x, peak + 0.12, -0.1], [x, peak + 0.12, d + 0.35]) // prettier-ignore
-    // Cheek between the bay and its little roof.
-    k.tri([x + t * 1.38, top, front], [x + t * 1.38, top + 0.95, front], [x + t * 1.8, top, 0], timber)
-    k.tri([x + t * 1.38, top + 0.95, front], [x + t * 1.8, top, 0], [x + t * 1.8, top + 0.95, 0], timber)
-    k.tri([x + t * 1.38, top, front], [x + t * 1.8, top, 0], [x + t * 1.38, top + 0.95, front], timber)
-    k.tri([x + t * 1.38, top + 0.95, front], [x + t * 1.8, top + 0.95, 0], [x + t * 1.8, top, 0], timber)
+    // Light on the cant, seen from both sides through the glass.
+    const p: Point = [x + t * e, top, front],
+      q: Point = [x + (t * w) / 2, top, 0],
+      r: Point = [q[0], under(w / 2), 0],
+      v: Point = [p[0], under(e), front]
+    if (t > 0) {
+      k.tri(p, q, r, g)
+      k.tri(p, r, v, g)
+    } else {
+      k.tri(q, p, v, g)
+      k.tri(q, v, r, g)
+    }
+    k.rod(p[0], top + 0.05, front, q[0], top + 0.05, 0.02, 0.05, frame, 4)
+    k.rod(v[0], v[1], v[2], r[0], r[1], 0.02, 0.05, frame, 4)
   }
   verge(k, [[x - 2.15, top + 0.36], [x, peak + 0.14], [x + 2.15, top + 0.36]], d + 0.36, timber, 0.24, 0.07) // prettier-ignore
 }
@@ -167,8 +177,9 @@ function crossGable(
   eaves: number,
   peak: number,
   into: number,
-  out = 0.75,
-  z = 0
+  out: number,
+  z: number,
+  foot: number
 ) {
   // prettier-ignore
   const pitch = (peak - eaves) / half
@@ -177,7 +188,7 @@ function crossGable(
     s,
     [x - half, z],
     [x + half, z],
-    { tops: [[0, eaves], [half, peak], [2 * half, eaves]], bands: [[99, buff]], base: eaves - 0.05 } // prettier-ignore
+    { tops: [[0, eaves], [half, peak], [2 * half, eaves]], bands: [[99, buff]], base: foot } // prettier-ignore
   )
   const over = 0.5,
     low = eaves - over * pitch
@@ -212,16 +223,30 @@ function roofs(k: Kit, s: Site, y: number) {
     [-10.1, ridge],
     [-deep - 0.4, eaves - 0.42],
   ]
-  for (let i = 1; i < line.length; i++) {
+  const step = 1.95,
+    inner = wing.at - wing.half
+  const pitch = (ridge - line[0][1]) / (line[0][0] - line[1][0])
+  // The eaves overhang only between the gables. Behind them the slope starts at the wall.
+  for (const [from, to, out] of [
+    [-0.2, mid - inner, -0.02],
+    [mid - inner, mid - step, 0.45],
+    [mid - step, mid + step, -0.02],
+    [mid + step, mid + inner, 0.45],
+    [mid + inner, w + 0.2, -0.02],
+  ]) {
+    const h = line[0][1] + (0.45 - out) * pitch
+    plane(k, s, brownTile, h, [from, h, set + out], [to, h, set + out], [to, ridge, -4.6], [from, ridge, -4.6])
+    if (out > 0) k.box((from + to) / 2, h, set + 0.52, to - from, 0.11, 0.12, gutter)
+  }
+  for (let i = 2; i < line.length; i++) {
     const [z, h] = line[i - 1],
       [v, g] = line[i]
     plane(k, s, brownTile, Math.min(h, g), [-0.2, h, z], [w + 0.2, h, z], [w + 0.2, g, v], [-0.2, g, v])
   }
   for (const z of [-4.6, -10.1]) k.rod(-0.2, ridge + 0.04, z, w + 0.2, ridge + 0.04, z, 0.09, '#4c3a33', 6)
-  k.box(w / 2, eaves - 0.42, set + 0.52, w, 0.11, 0.12, gutter)
   for (const t of [-1, 1])
-    crossGable(k, s, mid + t * wing.at, wing.half, eaves + 0.5, y + 12.35, 4.1, 0.75, set)
-  crossGable(k, s, mid, 1.9, y + 8.6, y + 11, 3.2, 0.9, set)
+    crossGable(k, s, mid + t * wing.at, wing.half, eaves + 0.5, y + 12.35, 4.1, 0.75, set, eaves - 0.02)
+  crossGable(k, s, mid, 1.9, y + 8.6, y + 11, 3.2, 0.9, set, eaves - 0.02)
   const g = 'glass:#354153'
   k.at(0, 0, set, 0, () => gableLight(k, y, g))
   // Rooflights over the pairs of windows.
