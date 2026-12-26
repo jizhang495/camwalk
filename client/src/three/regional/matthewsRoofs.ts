@@ -68,9 +68,9 @@ function without(rings: Vec2[][], range: Plane[]) {
   })
 }
 
-/** Length of slope which one print of the slates covers. */
-const print = 2.797 / slates.scale
 function lay(k: Kit, ring: Vec2[], { dir, inside, plane, pitch }: Side, edge: number, paint: Coat) {
+  // Length of slope which one print of the slates or tiles covers.
+  const print = 2.797 / paint.scale
   const long = Math.hypot(1, pitch)
   const top = Math.max(...ring.map((p) => heightAt(inside, p) * long))
   for (let i = 0; i * print < top; i++) {
@@ -112,7 +112,7 @@ function open({ p, q }: Side, others: Solid[]) {
 export function hipped(
   k: Kit,
   bodies: Body[],
-  { deep = 0.25, gutters = true, paint = slates, ridge = 0.075 } = {}
+  { deep = 0.25, gutters = true, paint = slates, ridge = 0.075, crest = tiles, board = fascia } = {}
 ) {
   const all = bodies.map(solid)
   all.forEach((body, n) => {
@@ -146,7 +146,7 @@ export function hipped(
             -v,
           ]
           if (body.sides.some((s, j) => j > i && s.plane && level(s.plane, a, b)))
-            k.rod(...at(a, 0.005), ...at(b, 0.005), ridge, tiles, 6)
+            k.rod(...at(a, 0.005), ...at(b, 0.005), ridge, crest, 6)
           else if (
             all.some(
               (other, o) =>
@@ -162,7 +162,7 @@ export function hipped(
           const [a, b] = [from * w, to * w]
           if (b - a < 0.02) continue
           const y = body.edge - deep
-          k.box((a + b) / 2, y + deep / 2 - 0.02, -0.014, b - a + 0.02, deep - 0.02, 0.028, fascia)
+          k.box((a + b) / 2, y + deep / 2 - 0.02, -0.014, b - a + 0.02, deep - 0.02, 0.028, board)
           if (gutters)
             k.rod(a - 0.03, body.edge - 0.055, 0.05, b + 0.03, body.edge - 0.055, 0.05, 0.062, gutter, 8)
           const [l, r] = [a - (starts ? over : 0), b + (ends ? over : 0)]

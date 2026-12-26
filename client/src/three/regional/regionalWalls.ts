@@ -1,4 +1,5 @@
 import { janesSolids } from './janesCourtPlan'
+import { lichfieldHouseSolids } from './lichfieldHousesPlan'
 import { catharineSolids } from './catharinePlan'
 import { ridleyCourtSolids } from './ridleyCourtPlan'
 import { ridleySolids } from './ridleyEastPlan'
@@ -162,10 +163,12 @@ export const districtWalls: Record<string, Solid[]> = {
 // The flats at York Terrace have stair towers, steps and railings, York Street Medical Practice posts and shrubs.
 // Ridley Hall has buttresses, bays and yard rooms outside its outline, and walls, hedges and gates.
 // Its chapel has buttresses and a turret, and the court a garden wall, a hedge, a fence and trees.
+// The single houses of Lichfield Road have bays, porches and garden walls.
 // Timber Works has two ways through its flats. The blocks to the south of the second one stand here.
 // Park Street Primary School has two walled yards with gates and a barrier at the kerb, 1 Park Parade a garden wall.
 // 286 Mill Road has a shop, a store and yard walls outside its outline, 300 two rear wings.
 export const regionalWalls = [
+  ...lichfieldHouseSolids,
   ...timberSolids,
   ...janesSolids,
   ...yorkMarksSolids,

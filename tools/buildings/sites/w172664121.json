@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "2a Lichfield Road",
+      "address": "2a Lichfield Road, Cambridge CB1",
+      "source": "https://www.geograph.org.uk/photo/7955637",
+      "windows": "Front with the stone panel and the door, 10 January 2025: https://www.geograph.org.uk/photo/7955637. The same from the east, 19 April 2025: https://www.geograph.org.uk/photo/8024982. East gable, 23 January 2021: https://www.geograph.org.uk/photo/6736504."
+    }
+  ],
+  "issues": [
+    "The public height survey of 11 December 2019 shows a small yard cut into the garden side. The map leaves it out, and so does the model.",
+    "The west gable and the garden side are estimates."
+  ]
+}
