@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Henry Martyn Hall stair wing",
+      "address": "Rear of 24 Market Street",
+      "source": "https://docs.planning.org.uk/20240716/179/SGO7SMDXLNR00/i7pmhb6g6k359785.pdf#page=2",
+      "windows": "Stephanie Norris Architects, July 2024, p. 2, identifies the three-storey stair and meeting-room addition approved in May 1977. The description specifies slate-faced blockwork and a south gable below the hall roof."
+    }
+  ],
+  "issues": [
+    "Forge, 11 Market Street brochure, March 2025, p. 3, aerial beside the church spire. Pale slate cladding and short horizontal groups of lights are visible at the back of the hall. https://forge-cp.com/wp-content/uploads/2025/03/Forge-Caffe-Nero-Cambridge-Brochure.pdf#page=3",
+    "The 8.7 and 10.8 m heights follow the December 2019 Environment Agency survey. The ridge direction follows the architect's description where the coarse survey grid is ambiguous. The mapped department store abuts the south face. Exact landing lights, passage door, chamfer roof and drainage are estimates. No connection across the mapped gap to the church has been assumed."
+  ],
+  "lastVerified": "2026-12-26"
+}
