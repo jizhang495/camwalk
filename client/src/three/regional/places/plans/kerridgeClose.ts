@@ -236,7 +236,7 @@ export const lamp: Vec2 = [1613.6, 216.9]
 export const cherry: Vec2 = [1627.6, 212.8]
 
 export default {
-  bounds: [1589, 189, 1649, 246],
+  bounds: [1589, 188, 1649, 247],
   ways: ['w3987059', 'w83378264', 'w134456058', 'w863628277'],
   unraised: ['w3987059'],
   trees: [
