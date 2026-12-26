@@ -5,7 +5,19 @@ import { absolute, rigid, terrain, type Kit } from '../../kit'
 import { brick, dark, edge, quad, rail, steel, stone } from '../mathsCentreParts'
 import type { Place } from '../placePainters'
 import { along, gardenWall, hedge, pave, sheet, shrub, walls } from '../placeParts'
-import { belt, benches, lawnWalls, palisade, pitRail, sculpture, stairs } from './plans/mathsCentre'
+import { roadSection } from '../roadSection'
+import {
+  belt,
+  benches,
+  hallWalks,
+  lawnWalls,
+  lights,
+  palisade,
+  pitRail,
+  sculpture,
+  seatAngles,
+  stairs,
+} from './plans/mathsCentre'
 
 // Courts and grounds of the Centre for Mathematical Sciences. York stone, cobbles,
 // lawn walls, bollard lights and benches: CMS_Central_Core_01.jpg and
@@ -20,6 +32,28 @@ const york = 'flags:#e6dcc6',
   cobble = 'cobble:#d9cbb4',
   gravel = 'aggregate:#cdbb96'
 const plaza = region.roads.find((f) => f.id === 'w135774064')!.points.slice(0, -1)
+
+/** Keep the mapped width and mitre the flags at the turns in front of E and F. */
+function hallWalk(k: Kit, { way, bends, cobbles, foot }: (typeof hallWalks)[number]) {
+  const route = region.roads.find((f) => f.id === way)!
+  const path = { ...route, points: [route.points[0], ...bends, route.points.at(-1)!] }
+  terrain(k, () => {
+    for (let i = 0; i < path.points.length - 1; i++) {
+      const { point, half, d: length } = roadSection(path, i)
+      // Both east ends meet the crossing paving at an angle. Lap the flags
+      // over it so the outer corner does not leave a wedge of grass.
+      const start = i ? 0 : -0.24 / length
+      const a = point(start, -half, -0.016),
+        b = point(start, half, -0.016)
+      const c = point(1, half, -0.016),
+        d = point(1, -half, -0.016)
+      k.tri(a, b, c, york)
+      k.tri(c, d, a, york)
+    }
+  })
+  pave(k, cobbles, -0.03, cobble)
+  pave(k, foot, -0.024, york)
+}
 
 /** Solid brick steps, each from the ground to its tread, with a rail on the outside. */
 function stair(k: Kit, { line, edge: to }: (typeof stairs)[number]) {
@@ -78,8 +112,8 @@ function stair(k: Kit, { line, edge: to }: (typeof stairs)[number]) {
 function bench(k: Kit, x: number, z: number, turn: number) {
   rigid(k, k.ground(x, z), () =>
     k.at(x, 0, z, turn, () => {
-      for (let i = 0; i < 5; i++)
-        k.at(0, 0, 0, (i - 2) * 0.86 + Math.PI, () => {
+      for (const angle of seatAngles)
+        k.at(0, 0, 0, angle, () => {
           k.box(0, 0.41, 1.45, 1.12, 0.09, 0.42, 'matte:#b98a55')
           for (const s of [-0.42, 0.42]) k.box(s, 0.16, 1.45, 0.14, 0.42, 0.34, 'matte:#a37747')
         })
@@ -183,6 +217,10 @@ const greens = ['#5d7f45', '#6b8450', '#4f7040', '#7c8a4a']
 const place: Place = {
   homes: { w135773999: well, w135774098: kiosk, w157567650: store },
   *paint(k) {
+    for (const walk of hallWalks) {
+      hallWalk(k, walk)
+      yield
+    }
     // Terrace before the common room: York stone, with cobbles at both ends
     const wide: Vec2[] = [
       [-1036.9, -688.4],
@@ -202,7 +240,7 @@ const place: Place = {
         [-1045.7, -687.4],
         [-1046, -690],
         [-1048.4, -694.4],
-        [-1035.7, -692.4],
+        [-1035.7, -692.52],
       ],
       -0.032,
       cobble
@@ -291,20 +329,7 @@ const place: Place = {
       for (let i = 1; i < n; i++) k.box((i / n - 0.5) * size, 1.02, 0.03, 0.06, 1.95, 0.015, edge)
     })
     yield
-    for (const spot of [
-      [-1012, -666.4],
-      [-1021.5, -669.4],
-      [-1031, -672.4],
-      [-1009.4, -670],
-      [-1019, -673],
-      [-1028.6, -676],
-      [-1036, -670.8],
-      [-1033.8, -686.6],
-      [-993.6, -662.6],
-      [-990, -671.6],
-      [-985.6, -660],
-    ] as Vec2[])
-      bollard(k, spot)
+    for (const spot of lights) bollard(k, spot)
     yield
     for (const [x, z, turn] of benches) bench(k, x, z, turn)
     yield

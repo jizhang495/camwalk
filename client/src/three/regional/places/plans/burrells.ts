@@ -1,6 +1,11 @@
 import type { PlacePlan } from '../../places'
 
 type Vec2 = [number, number]
+/** Estimated seats on the paving by Butler House. Dimensions from wychfieldParts.bench. */
+export const seats: [x: number, z: number, yaw: number][] = [
+  [-711.8, -287.2, 0.7],
+  [-745, -285.5, -1.6],
+]
 /** Clipped yew cones at the crossing, each on its own lawn. */
 export const yews: Vec2[] = [
   [-676.4, -314.1],
@@ -140,6 +145,10 @@ export default {
     [-663, -278, 7.8, 3.6, 'Prunus'],
   ],
   walls: [
+    ...seats.map(([x, z, yaw], i): [string, Vec2[], number, number] => {
+      const end = (u: number): Vec2 => [x + u * Math.cos(yaw), z - u * Math.sin(yaw)]
+      return ['bench-' + i, [end(-0.8), end(0.8)], 0.48, 0.88]
+    }),
     ...lowWalls.map(([name, line, height]): [string, Vec2[], number, number] => [name, line, 0.34, height]),
     ...boxes.map((line, i): [string, Vec2[], number, number] => ['box-' + i, line, 0.65, 0.6]),
     ['pool-edge', [...pool, pool[0]], 0.3, 0.4],
