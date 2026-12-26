@@ -48,6 +48,7 @@ import { graftonCeilings, graftonId, graftonRing } from './graftonPlan'
 import { thodayRings } from './thodayCornersPlan'
 import { bowRing, cornerId } from './johnsBow'
 import { rossRings } from './rossPlan'
+import { castlebrae, castlebraeCeilings, castlebraeRing } from './castlebraePlan'
 
 // The map draws one outline for all storeys. These buildings stand open below
 // or beside an upper floor, so walkers need the outline of the lower walls.
@@ -179,6 +180,9 @@ const rounded = bowRing()
 if (rounded) openRings.set(cornerId, rounded)
 // The community centre, the courts and the corner buildings of Ross Street leave their outlines.
 for (const [id, walls] of rossRings) openRings.set(id, walls)
+// The tower of Castlebrae stands on open arches.
+const brae = points(castlebrae)
+if (brae.length === 16) openRings.set(castlebrae, castlebraeRing(brae))
 
 // The loggia of the flats on Honey Hill lies open to the green.
 for (const [id, outline] of honeyRings) openRings.set(id, outline)
@@ -221,6 +225,8 @@ overhead.push(...honeyCeilings)
 overhead.push(...libraryCeilings)
 // The first floor of the Grafton Centre over its columns.
 overhead.push(...graftonCeilings)
+// The rooms in the tower of Castlebrae.
+overhead.push(...castlebraeCeilings)
 
 // The zinc canopy over the west doors of the Maxwell Centre, and the cheek on
 // each side of it, as modelled in blocks/w390253291.ts.

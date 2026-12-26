@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Lodge",
+      "address": "1 Chesterton Lane, Cambridge",
+      "source": "https://www.cambridge.gov.uk/media/2935/chesterton-lane.pdf",
+      "windows": "Conservation appraisal, page 2: white painted brick, black plinth, two sashes to the lane, one dark window of many panes to the drive, hipped slate roof, two white chimneys."
+    }
+  ],
+  "issues": [
+    "The roof follows the Environment Agency 1 m survey of 11 December 2019.",
+    "The west side, the back wing and the yard door are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}
