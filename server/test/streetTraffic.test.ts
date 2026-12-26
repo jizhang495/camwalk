@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { terrainHeight } from '@camwalk/shared'
-import { InstancedMesh, Matrix4, Vector3 } from 'three'
+import { InstancedMesh, Matrix4, Mesh, Vector3 } from 'three'
 import { camDeckHeight } from '../../client/src/three/bridgeProfile'
 import { trafficRoutes, trafficMotion, carriageHeight } from '../../client/src/three/life/trafficRoutes'
 import { vehicleFleet } from '../../client/src/three/life/trafficVehicles'
@@ -155,6 +155,24 @@ test('a quiet street allocates no traffic meshes, the whole fleet shares six bat
   fleet.end()
   assert.ok(!fleet.group.visible)
   fleet.dispose()
+})
+
+test('the U1 and a full district fleet fit the shared wheel and signal buffers', (t) => {
+  const fleet = vehicleFleet()
+  t.after(fleet.dispose)
+  const street = { ways: new Set<string>(), inbound: true }
+  fleet.begin()
+  fleet.add('bus', 0, 0, 0, 0, 0, false, false, false)
+  for (let i = 1; i <= 12; i++) fleet.add('bus', i, 0, 0, 0, 0, false, false, false, 0, street)
+  for (let i = 1; i <= 64; i++) fleet.add('car', i, 0, 0, 0, 0, false, false, false, 0, street)
+  fleet.end()
+  const wheels = fleet.group.children.find((m) => m instanceof InstancedMesh && m.count === (64 + 13) * 4)
+  assert.ok(wheels instanceof InstancedMesh && wheels.count <= wheels.instanceMatrix.count)
+  const signals = fleet.group.children.find((m) => !(m instanceof InstancedMesh))
+  assert.ok(signals instanceof Mesh)
+  const { drawRange, index } = signals.geometry
+  assert.equal(drawRange.count, (64 * 4 + 13 * 7) * 6)
+  assert.ok(index && drawRange.count <= index.count)
 })
 
 test('the drawn U1 and cars keep all four tyres on sloping roads and the Silver Street deck', (t) => {

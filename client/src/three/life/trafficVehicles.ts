@@ -279,7 +279,8 @@ function signals(map: T.Texture | null, frame: T.Matrix4) {
 
 // The busiest junction within sight, with a queue on every arm.
 const carCount = 64,
-  busCount = 12
+  districtBuses = 12,
+  busCount = districtBuses + 1 // The U1 has its own shell but shares the wheels and signals.
 
 /** Where a vehicle of the main roads outside the centre is, and which way a bus goes. */
 type Street = { ways: ReadonlySet<string>; inbound: boolean }
@@ -308,7 +309,7 @@ function buildFleet(group: T.Group) {
   }
   const [paint, windows] = carShell()
   const bus = batch(busShell(), 1),
-    service = batch(busShell(true), busCount),
+    service = batch(busShell(true), districtBuses),
     cars = batch(paint, carCount),
     trimBatch = batch(windows, carCount),
     wheels = batch(wheel(), (carCount + busCount) * 4)
