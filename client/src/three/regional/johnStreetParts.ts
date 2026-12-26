@@ -95,7 +95,8 @@ export function pierced(k: Kit, ring: Vec2[], brick: string, openings: Opening[]
   for (const o of openings) {
     const { x, sill: foot, w, h, arch = 0, reveal, deep = 0.12, ledge } = o
     if (ledge) k.box(x, foot - 0.035, 0.03, w + 0.16, 0.09, 0.16, ledge)
-    if (reveal)
+    if (reveal && arch) lining(k, outline({ x, sill: foot + 0.008, w: w - 0.014, h: h - 0.015, arch }), 0.001, -deep, reveal)
+    else if (reveal)
       for (const s of sides)
         k.box(x + s * (w / 2 - 0.006), foot + (h - arch) / 2, -deep / 2 + 0.003, 0.012, h - arch, deep, reveal)
     if (o.stone) wedge(k, x, foot + h, w, o.stone)
@@ -148,8 +149,9 @@ export function houseDoor(
   if (arch) {
     const r = { x, sill: leaf + 0.07, w: w - 0.14, h: arch - 0.09, arch: arch - 0.1 }
     plate(k, outline(r), [], darkGlass, z + 0.012)
-    for (const t of [-0.5, 0.5])
-      k.box(x + t * arch * 0.42, leaf + 0.06 + arch * 0.38, z + 0.022, 0.022, arch * 0.7, 0.018, frame, 0, 0, -t * 0.75)
+    if (arch > 0.3)
+      for (const t of [-0.5, 0.5])
+        k.box(x + t * arch * 0.42, leaf + 0.06 + arch * 0.38, z + 0.022, 0.022, arch * 0.7, 0.018, frame, 0, 0, -t * 0.75)
   } else if (light > 0.05) k.box(x, top - light / 2, z + 0.012, w - 0.16, light - 0.06, 0.02, darkGlass)
 }
 export const door = (

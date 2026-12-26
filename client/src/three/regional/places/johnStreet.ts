@@ -2,7 +2,7 @@ import type { Vec2 } from '../../../geo'
 import { rng } from '../../../art/pixel'
 import { absolute, terrain, type Kit } from '../../kit'
 import { foliage, leafCard } from '../../plants'
-import { kerbside } from '../kerbside'
+import { kerbside, walk } from '../kerbside'
 import { wirePole } from '../parkerFurniture'
 import { parkedCar, streetParking } from '../parking'
 import type { Place } from '../placePainters'
@@ -19,10 +19,12 @@ import {
   frontShrubs,
   gardenGate,
   gardenWall,
+  gateway,
   graftonFoot,
   island,
   lamps,
   lines,
+  on,
   open,
   poles,
   shrubs,
@@ -95,6 +97,32 @@ function* ivy(k: Kit, ring: Vec2[], high: number, tint: string, seed: number) {
     }
 }
 
+/** The photographs show flags where `kerbside` lays tarmac. Their joints run along the street. */
+function flagged(k: Kit, paint: () => void) {
+  const plain = k.tri,
+    own = Object.hasOwn(k, 'tri'),
+    [x0, z0] = at(0, 0),
+    [u, v] = on(0, 0).along
+  k.tri = (a, b, c, finish, coords, shade) =>
+    finish === walk
+      ? plain.call(
+          k,
+          a,
+          b,
+          c,
+          'flags:#b9b4ab',
+          [a, b, c].map(([x, , z]): Vec2 => [(x - x0) * u + (z - z0) * v, (z - z0) * u - (x - x0) * v]),
+          shade
+        )
+      : plain.call(k, a, b, c, finish, coords, shade)
+  try {
+    paint()
+  } finally {
+    if (own) k.tri = plain
+    else delete (k as { tri?: Kit['tri'] }).tri
+  }
+}
+
 /** Low edging of granite round a bed. */
 function edging(k: Kit, ring: Vec2[], finish = 'stone:#d9d5cb') {
   along(k, [...ring, ring[0]], 1, (size) => k.box(0, 0.04, 0, size + 0.05, 0.22, 0.13, finish))
@@ -120,8 +148,10 @@ function boardedGate(k: Kit, line: Vec2[], high: number, paint: string, line2: s
 
 export default {
   ribbon(k, f, index, section) {
-    kerbside(k, f, index, section, -1, sides[-1])
-    kerbside(k, f, index, section, 1, sides[1])
+    flagged(k, () => {
+      kerbside(k, f, index, section, -1, sides[-1])
+      kerbside(k, f, index, section, 1, sides[1])
+    })
     streetParking(k, f.id, index)
     if (index === 0) kerbMarks(k, way, edges, lines, bays, sides)
   },
@@ -136,6 +166,7 @@ export default {
     pave(k, strip(112.6, 119.6, 4.72, 7.35), 0.012, 'flags:#b5afa6')
     pave(k, strip(119.6, 127.2, 4.72, 9.5), 0.012, 'flags:#b5afa6')
     pave(k, between, 0.011, 'flags:#b5afa6')
+    pave(k, gateway, 0.012, 'flags:#b5afa6')
     // The pavement of Grafton Street up to the fronts at its west end.
     pave(k, graftonFoot, 0.014, 'flags:#b5afa6')
     yield

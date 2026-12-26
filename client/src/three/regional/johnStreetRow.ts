@@ -27,6 +27,8 @@ export type Home = {
   upper: number[]
   /** Colour of the painted foot of the wall, or none. */
   foot?: string | false
+  /** Colour of the rainwater pipe on the right party line, or none. */
+  pipe?: string | false
   /** Changes to the windows and the doorway of the row. */
   look?: Partial<Look>
 }
@@ -122,7 +124,7 @@ export function row(
           ways = open.slice(h.lower.length + h.upper.length)
         pierced(k, box(l, base, r, roof.eaves), h.brick, open)
         if (h.foot !== false) tarred(k, wall, [l, r], ways, h.foot || tar)
-        if (pipes && r < w - 0.1) downpipe(k, r, wall.ground(r), roof.eaves - 0.12, gutterPaint, 0.08)
+        if (pipes && h.pipe !== false && r < w - 0.1) downpipe(k, r, wall.ground(r), roof.eaves - 0.12, h.pipe ?? gutterPaint, 0.08)
         l = r
       }
       eavesGutter(k, [0, w], roof.eaves, roof.over ?? 0.2, gutterPaint)

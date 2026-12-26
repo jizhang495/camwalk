@@ -48,9 +48,9 @@ const west = (w: number, paint: string): Pick<Home, 'door' | 'lower' | 'upper'> 
 const east = (w: number, paint: string): Pick<Home, 'door' | 'lower' | 'upper'> => ({ door: [0.62, paint], lower: [w * 0.64], upper: [w * 0.64] })
 
 const cottages: Home[] = [
-  { to: 5.8, brick: brown, door: [5.05, '#34465c'], lower: [2.1], upper: [2.1], foot: false, look: square },
-  { to: 11.6, brick: brown, ...west(5.8, '#eceae3'), foot: false },
-  { to: 17.4, brick: pale, ...east(5.8, '#eceae3'), foot: false },
+  { to: 5.8, brick: brown, door: [5.05, '#34465c'], lower: [2.1], upper: [2.1], foot: false, pipe: false, look: square },
+  { to: 11.6, brick: brown, ...west(5.8, '#eceae3'), foot: false, pipe: false },
+  { to: 17.4, brick: brown, ...east(5.8, '#eceae3'), foot: false, pipe: '#dddbd3' },
   { to: 21.8, brick: brown, door: [3.55, '#e9e6de'], lower: [1.6], upper: [1.6], foot: false, look: square },
   { to: 26.2, brick: white, door: [3.6, '#8f3a33'], lower: [1.5], upper: [1.5], look: square },
 ]
@@ -98,6 +98,11 @@ const model: BuildingDetail = {
       back: sooty,
       rear: [8.6, 22.8, 25.2],
       gutterPaint: 'metal:#2b2b2c',
+      // White imposts run on across both doors of 25 and 26.
+      over: () => {
+        for (const s of [-1, 1])
+          for (const t of [-1, 1]) k.box(11.6 + s * 0.62 + t * 0.47, 2.13, 0.025, 0.2, 0.07, 0.07, joinery)
+      },
     })
     row(k, site, f, 26.2, [0, 7.4], { eaves: 5.7, ridge: 7.25, at: 3.7, rear: 5.5, ends: 0 }, middle, {
       look: { ...look, ...square, high: [3.55, 0.92, 1.6] },

@@ -102,17 +102,24 @@ export const between: Vec2[] = [
   [1016.9, -74.2],
   [1019, -74.3],
   [1020.7, -73.2],
-  [1021.1, -71.6],
-  [1020.4, -69.9],
-  [1018.8, -68.3],
-  [1017.8, -67.2],
-  [1015.4, -66.8],
+  [1021.6, -71.6],
+  [1021.2, -69.4],
+  [1019.4, -67.4],
+  [1018, -66.4],
+  [1015.2, -66.2],
   [1014.1, -69.2],
 ]
 /** Gate in the gap between 16 and 17. */
 export const sideGate: [Vec2, Vec2] = [
   [1008.8, -72.42],
   [1007.02, -73.29],
+]
+/** The ground before it. */
+export const gateway: Vec2[] = [
+  [1007.4, -75],
+  [1009.6, -72.6],
+  [1008.7, -71.9],
+  [1006.7, -73.1],
 ]
 /** Between the fronts of Grafton Street and the back of the mapped pavement. */
 export const graftonFoot: Vec2[] = [

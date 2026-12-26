@@ -19,8 +19,8 @@ import type { BuildingDetail } from './types'
 const eaves = 8,
   ridge = 10.45,
   brick = 'gault:#ab9d7a',
-  dress = 'render:#d2bd94',
-  trim = '#d2bd94',
+  dress = 'render:#d6c5a1',
+  trim = '#d6c5a1',
   pale = 'gault:#c3b48c',
   frame = '#ecebe4'
 const segment = (x: number, foot: number, w: number, h: number, arch = 0.16): Opening => ({
