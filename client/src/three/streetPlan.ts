@@ -260,25 +260,25 @@ function stripsOf(loop: Vec2[]) {
   strips.set(loop, found)
   return found
 }
-function insideLong(x: number, z: number, loop: Vec2[], r: number) {
+function insideLong(x: number, z: number, loop: Vec2[], r: number, edgeInside: boolean) {
   const edges = (strips.get(loop) ?? stripsOf(loop)).get(Math.floor(z / 4))
   let result = false
   if (edges)
     for (const i of edges) {
       const a = loop[i],
         b = loop[i ? i - 1 : loop.length - 1]
-      if (r > 0 && beside(x, z, a, b, r + 1e-6) && nearest(x, z, a, b) < r * r) return true
+      if (r > 0 && beside(x, z, a, b, r + 1e-6) && nearest(x, z, a, b) < r * r) return edgeInside
       if (a[1] > z !== b[1] > z && x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0]) result = !result
     }
   return result
 }
-function inside(x: number, z: number, loop: Vec2[], r: number) {
-  if (loop.length > 32 && r < 0.99) return insideLong(x, z, loop, r)
+function inside(x: number, z: number, loop: Vec2[], r: number, edgeInside = true) {
+  if (loop.length > 32 && r < 0.99) return insideLong(x, z, loop, r, edgeInside)
   let result = false
   for (let i = 0, j = loop.length - 1; i < loop.length; j = i++) {
     const a = loop[i],
       b = loop[j]
-    if (r > 0 && beside(x, z, a, b, r + 1e-6) && nearest(x, z, a, b) < r * r) return true
+    if (r > 0 && beside(x, z, a, b, r + 1e-6) && nearest(x, z, a, b) < r * r) return edgeInside
     if (a[1] > z !== b[1] > z && x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0]) result = !result
   }
   return result
@@ -291,7 +291,12 @@ export function occupies(x: number, z: number, f: Feature, r = 0) {
   if (f.id === gibbsId && Math.abs(offset(x, z)) < gateRadius - 0.174 - r) return false
   if (f.id === 'w164708972' && Math.abs(z + 38.375 + 0.108 * (x + 17.705)) < 1.68 - r) return false
   if (stationPiers.get(f)?.some((ring) => inside(x, z, ring, r))) return true
-  return inside(x, z, collisionRing(f), r) && !f.holes?.some((h) => inside(x, z, h, 0))
+  if (!inside(x, z, collisionRing(f), r)) return false
+  if (!f.holes) return true
+  // Only subtract the courtyard if the whole disc fits between its walls.
+  // River islands and rail reserves keep the centre-point test.
+  const margin = f.tags.building && f.tags.building !== 'no' ? r : 0
+  return !f.holes.some((h) => inside(x, z, h, margin, false))
 }
 function cells(features: Feature[], margin = 1, width = 16) {
   return grid(features, margin, width).at

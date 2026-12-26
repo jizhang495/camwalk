@@ -4,10 +4,11 @@ import R from '@dimforge/rapier3d-compat'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import { distance, snapDestination, walkingRoute } from '../../client/src/geo/walkingRoute'
-import { safeLanding } from '../../client/src/three/navigation'
-import { streetClear } from '../../client/src/three/streetPlan'
+import { radius } from '../../client/src/three/motor'
+import { followRoute, safeLanding } from '../../client/src/three/navigation'
+import { occupies, streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
-import { openCity, player, world } from './walkWorld'
+import { capsule, land, motor, openCity, player, world } from './walkWorld'
 
 openCity()
 const way = (id: string) => region.roads.find((f) => f.id === id)!.points
@@ -58,6 +59,48 @@ test('The private IfM stairs keep their street landing', () => {
   closed(street, inside)
   const walk = walkingRoute(street, door)
   assert.ok(walk.length && distance(walk.at(-1)!, door) < 2)
+})
+
+test('A walker must fit between the walls of a mapped courtyard', () => {
+  // Each centre lies 16 cm inside a court. The last ring uses the long-outline index.
+  const courts: [string, Vec2][] = [
+    ['r2192008', [-2060.07, -626.29]], // Institute for Manufacturing
+    ['r2192010', [-2547.35, -1010.1]], // British Antarctic Survey
+    ['r2201037', [1229.11, 1730.2]], // Hills Road Sixth Form College
+    ['r5507184', [-1960.54, -1770.27]], // University Primary School
+  ]
+  for (const [id, point] of courts) {
+    const site = region.buildings.find((f) => f.id === id)!
+    assert.ok(!occupies(...point, site) && !occupies(...point, site, 0.1), id)
+    assert.ok(occupies(...point, site, radius) && !streetClear(...point, radius), id)
+    const water = { ...site, id: 'pond', tags: { natural: 'water' } }
+    assert.ok(!occupies(...point, water, radius), id)
+  }
+})
+
+test('Walks within the IfM and Rubicon courts reach the safe side of the wall', () => {
+  const [inside, stairs] = way('w164365664')
+  const approaches: [string, Vec2, Vec2][] = [
+    ['IfM steps', inside, stairs],
+    ['Rubicon foyer', [-2253.35, -1457.6], way('w1218117003')[1]],
+  ]
+  for (const [name, court, pin] of approaches) {
+    // The mapped threshold is in the wall. Follow the route requested for
+    // that pin and check the capsule against the actual stopping point.
+    const { p } = land(court)
+    const guide = followRoute(p, pin)
+    const stop = snapDestination(pin)
+    assert.ok(stop && streetClear(...stop, radius) && distance(stop, pin) < 1.5, name)
+    assert.deepEqual([...guide.waypoints()].at(-1), stop, name)
+    let move = guide.step(p, 4, world.timestep)
+    for (let i = 0; typeof move !== 'string' && i < 5 / world.timestep; i++) {
+      motor.move(player, capsule, p, move.x, move.z, false)
+      world.step()
+      move = guide.step(p, 4, world.timestep)
+    }
+    assert.equal(move, 'arrived', name)
+    assert.ok(distance([p.x, p.z], stop) < 0.15, name)
+  }
 })
 
 test('Reception and foyer pins keep both thresholds without admitting an interior walk', () => {
