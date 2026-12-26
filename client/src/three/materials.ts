@@ -441,6 +441,17 @@ function exteriorGlass() {
   }
   return mat
 }
+// Occupied rooms use the ordinary glass shader, including the sky reflection.
+// The standard emissive uniform follows the sky even for already loaded panes.
+function lamplitGlass() {
+  const mat = exteriorGlass()
+  mat.emissive.setRGB(0.34, 0.16, 0.055)
+  mat.emissiveIntensity = 0
+  mat.onBeforeRender = () => {
+    mat.emissiveIntensity = nightGlow.value
+  }
+  return mat
+}
 function leadedGlass() {
   const mat = new T.MeshStandardMaterial({ metalness: 0.54, roughness: 0.23, envMapIntensity: 1.47 })
   mat.onBeforeCompile = (shader) => {
@@ -820,18 +831,8 @@ export function surface(name: string, instanced = false): T.Material {
   }
   if (name === 'light') return new T.MeshBasicMaterial({ toneMapped: false })
   if (name === 'glass') return exteriorGlass()
+  if (name === 'lamplitGlass') return lamplitGlass()
   if (name === 'metal') return new T.MeshStandardMaterial({ metalness: 0.66, roughness: 0.46 })
-  // A pale painted face retains the relief of the stock brick. Share
-  // the scan and the same material program as other painted details.
-  if (name === 'paintedStock') {
-    return new ScanMaterial({
-      roughness: 0.94,
-      roughnessMap: texture('stock', 'rough'),
-      normalMap: texture('stock', 'normal'),
-      normalScale: new T.Vector2(0.64, 0.64),
-      envMapIntensity: 0.84,
-    })
-  }
   if (name === 'enamel') {
     // Reflected sky over red paint, with a little of the cast texture
     // showing through the finish. Reuse the fine grain of a resident scan.
@@ -937,13 +938,17 @@ export function flintProgram(placeholder: T.Texture) {
 function scanSurface(name: string, instanced: boolean, placeholder?: T.Texture) {
   const greenSetts = name === 'greenSetts'
   if (greenSetts) name = 'setts'
+  // Paint supplies the entire colour. Keep the stock scan's scale and
+  // course alignment on the two maps that still show through the paint.
+  const painted = name === 'paintedStock'
+  if (painted) name = 'stock'
   if (!spans[name]) return new T.MeshStandardMaterial({ roughness: 0.86, metalness: 0.025 })
   const mat = new ScanMaterial({
-    map: placeholder ?? texture(name),
+    map: painted ? null : (placeholder ?? texture(name)),
     normalMap: placeholder ?? texture(name, 'normal'),
     roughnessMap: placeholder ?? texture(name, 'rough'),
-    roughness: 0.96,
-    normalScale: new T.Vector2(0.72, 0.72),
+    roughness: painted ? 0.94 : 0.96,
+    normalScale: new T.Vector2().setScalar(painted ? 0.64 : 0.72),
     envMapIntensity: 0.84,
   })
   if (name === 'pavers') mat.color.setRGB(2.04, 2.44, 2.89)
@@ -955,7 +960,7 @@ function scanSurface(name: string, instanced: boolean, placeholder?: T.Texture) 
     mat.color.setRGB(2.24, 2.21, 2.26)
     mat.normalScale.setScalar(0.38)
   }
-  if (name === 'stock') mat.color.setRGB(0.92, 1.03, 1.19)
+  if (name === 'stock' && !painted) mat.color.setRGB(0.92, 1.03, 1.19)
   if (name === 'foliage') mat.normalScale.setScalar(0.6)
   // The painters shape the larger rolls of a pantiled roof.
   if (name === 'pantile') mat.normalScale.setScalar(0.45)
@@ -1074,18 +1079,24 @@ function scanSurface(name: string, instanced: boolean, placeholder?: T.Texture) 
         vec3 n=abs(normal);
         vec2 size=n.y>0.8 ? edge.xz : n.x>n.z ? edge.zy : edge.xy;
         vec2 uvMetres=(uv-0.5)*size+vec2(instanceMatrix[3].x+instanceMatrix[3].z,instanceMatrix[3].y);
-        vMapUv=(mapTransform*vec3(uvMetres,1.)).xy;
-        vNormalMapUv=vMapUv;
-        vRoughnessMapUv=vMapUv;
+        #ifdef USE_MAP
+          vMapUv=(mapTransform*vec3(uvMetres,1.)).xy;
+          vNormalMapUv=vMapUv;
+        #else
+          vNormalMapUv=(normalMapTransform*vec3(uvMetres,1.)).xy;
+        #endif
+        vRoughnessMapUv=vNormalMapUv;
       `
       )
       shader.fragmentShader = shader.fragmentShader.replace(
         '#include <map_fragment>',
         `
         #include <map_fragment>
-        diffuseColor.rgb*=mix(.48,1.,smoothstep(-.05,.95,aboveStreet+diffuseColor.r*.18));
-        // The red brick scans are more saturated than aged Cambridge stock.
-        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.23,.67,.1))),.23);
+        #ifdef USE_MAP
+          diffuseColor.rgb*=mix(.48,1.,smoothstep(-.05,.95,aboveStreet+diffuseColor.r*.18));
+          // The red brick scans are more saturated than aged Cambridge stock.
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.23,.67,.1))),.23);
+        #endif
       `
       )
     }

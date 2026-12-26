@@ -373,6 +373,8 @@ export default {
       garden: 'open',
       drive: 'none',
       paving: 'flags',
+      // Allow for the dark foliage scan on the shaded faces of the clipped yew.
+      leaves: '#8ead70',
       fences: [
         ['hedge', [-2.4, -8.3], [5.9, -8.3], 2.4],
         ['hedge', [7.3, -8.3], [22.4, -8.3], 2.4],

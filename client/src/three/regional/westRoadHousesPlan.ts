@@ -44,6 +44,13 @@ export const hostelPlan: Vec2[] = [
 export const annexe = { u0: -14.6, u1: -9.05, v0: -7.7, v1: -2.7, ridge: 4.75, eave: 2.2 }
 /** Iron stair along the north wall: landing, then the foot of the flight. */
 export const stair = { u0: -8.6, u1: -7.4, foot: -2.6, wide: 0.95, high: 3.9 }
+export const stairZ = -8.3 - stair.wide / 2 - 0.05
+export const stairPosts: Vec2[] = [
+  [stair.u0 + 0.05, stairZ - stair.wide / 2 + 0.05],
+  [stair.u1, stairZ - stair.wide / 2 + 0.05],
+]
+// Allow two metres of headroom beneath the treads and their sloping strings.
+const under = stair.foot - ((stair.foot - stair.u1) * 2.2) / stair.high
 
 /** 21 West Road, clockwise from the garden door. */
 export const brownPlan: Vec2[] = [
@@ -157,14 +164,9 @@ const west = onMap(hostel)
 const { u0, u1, v0, v1 } = annexe
 export const westRoadHouseSolids: Solid[] = [
   solidQuad('hostel-store', [west(u0, v0), west(u1, v0), west(u1, v1), west(u0, v1)], 3),
-  solidBox(
-    'hostel-stair',
-    west,
-    (stair.u0 + stair.foot) / 2,
-    -8.3 - stair.wide / 2 - 0.05,
-    stair.foot - stair.u0,
-    stair.wide,
-    stair.high
+  solidBox('hostel-stair', west, (under + stair.foot) / 2, stairZ, stair.foot - under, stair.wide, stair.high),
+  ...stairPosts.map(([u, v], i) =>
+    solidBox(`hostel-stair-post-${i}`, west, u, v, 0.07, 0.07, stair.high + 0.95)
   ),
   ...solidLine('hostel-leaf', leaf, 0.07, gateHigh),
   ...solidLine('hostel-gate', fixed, 0.07, gateHigh),

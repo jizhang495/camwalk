@@ -174,7 +174,7 @@ export function northFlats(k: Kit) {
       const back = { ...east, plane: 6.94, eaves: 7.75, peak: 9.2 },
         lower = { ...west, plane: 7.04, eaves: 7.7, peak: 9.15 }
       plainSide(k, [0, x(step)], back, [x(47), x(34.3)])
-      plainSide(k, [x(step), end1], lower, [x(19.5), x(6.7)], { skip: [x(way.to), x(way.from), way.high] })
+      plainSide(k, [x(step), end1], lower, plan.westDoors.map(x), { skip: [x(way.to), x(way.from), way.high] })
       for (const u of [50, 43, 39, 31]) lights(k, x(u), 6.94, 1.7)
       for (const u of [23, 14.5, 11]) lights(k, x(u), 7.04, 1.7)
     })

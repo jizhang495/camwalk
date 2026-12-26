@@ -161,8 +161,10 @@ export const apron: Vec2[] = [
 
 export default {
   bounds: [1093, -216, 1220, -117],
+  // The south arm of Burleigh Place lies on the brick yard. At its mouth
+  // leave the asphalt of w54624707 visible without a second ribbon of flags.
+  ways: ['w135053161', 'w135070409', 'w3986872'],
   // The mapped deck of the flats and its steps. Walkers stay on the ground beside them.
-  ways: ['w135053161', 'w135070409'],
   closed: ['w135053161', 'w135070409'],
   walls: [
     ['hoarding', hoarding, 0.12, 2.4],

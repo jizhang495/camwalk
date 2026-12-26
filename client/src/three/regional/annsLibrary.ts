@@ -73,7 +73,8 @@ export function eaves(k: Kit, l: number, r: number, gaps: Gap[] = [], ends: [num
 }
 /** Smooth stone foot of the walls, between openings. */
 export function plinth(k: Kit, l: number, r: number, base: number, high = 1.3, doors: Light[] = []) {
-  const stops = [l, ...doors.flatMap((o) => [o.x - o.w / 2, o.x + o.w / 2]), r]
+  // Leave a joint where the plinth meets a door lining.
+  const stops = [l, ...doors.flatMap((o) => [o.x - o.w / 2 - 0.01, o.x + o.w / 2 + 0.01]), r]
   for (let i = 0; i < stops.length; i += 2) {
     const w = stops[i + 1] - stops[i]
     if (w < 0.02) continue
@@ -602,7 +603,7 @@ export function mainDoor(k: Kit, o: Light, foot: number) {
   const band = 0.36,
     z = -o.depth
   for (const s of both) {
-    k.box(o.x + s * (o.w / 2 + band / 2), (o.spring + foot) / 2, 0.03, band, o.spring - foot, 0.22, dress)
+    k.box(o.x + s * (o.w / 2 + band / 2), (o.spring + foot) / 2, 0.07, band, o.spring - foot, 0.14, dress)
     k.box(
       o.x + s * (o.w / 2 + band - 0.05),
       (o.spring + foot) / 2 + 0.17,
@@ -613,7 +614,7 @@ export function mainDoor(k: Kit, o: Light, foot: number) {
       dress
     )
   }
-  k.box(o.x, o.spring + band / 2, 0.03, o.w + 2 * band, band, 0.22, dress)
+  k.box(o.x, o.spring + band / 2, 0.07, o.w + 2 * band, band, 0.14, dress)
   k.box(o.x, o.spring + band + 0.16, 0.01, o.w + 2 * band - 0.1, 0.34, 0.2, ashlar)
   k.box(o.x, o.spring + band + 0.38, 0.1, o.w + 2 * band + 0.2, 0.1, 0.4, dress)
   k.box(o.x, o.spring + band + 0.48, 0.15, o.w + 2 * band + 0.36, 0.1, 0.5, dress)

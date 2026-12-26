@@ -9,6 +9,8 @@ import { nearest, roadWidth, streetClear } from '../../client/src/three/streetPl
 
 const east = region.roads.find((f) => f.id === 'w1590428804')!
 const west = region.roads.find((f) => f.id === 'w3997769')!
+// The original 29-tree avenue starts east of the drive w138996690.
+const avenue = ([x, z]: [number, number]) => x >= -754 && x <= -390 && z >= 390 && z <= 407
 
 test('Each guarded street tree matches one rendered stem, with the avenue clear of traffic and flags', () => {
   const guarded = region.trees.filter((p) => streetTree(...p)).map(regionalTreePoint)
@@ -17,7 +19,7 @@ test('Each guarded street tree matches one rendered stem, with the avenue clear 
   let count = 0
   for (const p of guarded) {
     assert.equal(streetClear(...p, 0.01), false, p.join())
-    if (p[0] > 0) continue
+    if (!avenue(p)) continue
     count++
     if (p[0] < -602) continue // At the kerb before Newnham College, see below.
     assert.equal(pavementLift(...p), 0)
@@ -31,7 +33,7 @@ test('Each guarded street tree matches one rendered stem, with the avenue clear 
 })
 
 test('The planes before Newnham College stand behind the kerb, with room to walk between them and the walls', () => {
-  const planes = [...streetTrees.values()].filter(([x]) => x < -602)
+  const planes = [...streetTrees.values()].filter((p) => avenue(p) && p[0] < -602)
   assert.equal(planes.length, 8)
   for (const [x, z] of planes) {
     const i = west.points.findIndex((p, j) => j && x < p[0]) - 1

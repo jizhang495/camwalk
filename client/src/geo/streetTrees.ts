@@ -1,8 +1,8 @@
 import type { Vec2 } from './index'
 
-// On Sidgwick Avenue several of the imported tree points fall in
-// the traffic lane. Keep the along-street spacing and the original seed,
-// estimating stem positions on the verge beyond the 1.88 m footways.
+// Some imported points fall in traffic lanes. Estimate stem positions
+// from the local kerbs, walks and planting strips. Keep the original
+// seed and use one position for rendering, walking and route planning.
 // Each row is the source X and Z, optionally followed by the stem Z and the stem X.
 const positions: [number, number, number?, number?][] = [
   // w3997769 between the college buildings. The planes stand at the kerb here, with the pavement
@@ -64,6 +64,98 @@ const positions: [number, number, number?, number?][] = [
   [742.5, -416.3, -418.7],
   [765.5, -419.2, -420.5],
   [780.5, -420.8, -421.6],
+  // Tenison Road, w143954797. Keep the Citadel row beside the timber posts
+  // and the two western stems ahead of the terrace rail and bay windows.
+  // See mawsonPlan.ts for the 2020 and 2023 views of the posts.
+  [1310.1, 457.3, 458.23, 1312.27],
+  [1304.6, 469.8, 470.78, 1306.9],
+  [1299.1, 481.8, 482.92, 1301.72],
+  [1268.3, 547.4, 546.85, 1267.02],
+  [1220.1, 666, 664.94, 1217.46],
+  // Brookgate, w329465080. Centres of the clipped hedges on the north apron,
+  // 5.15 m from the axis. See places/plans/brookgate.ts.
+  [1214, 1284.8, 1282.16, 1215.39],
+  [1219.3, 1287.3, 1284.89, 1220.57],
+  [1225.3, 1290.3, 1288.02, 1226.5],
+  // East Road, w54621757. West side by the Civil Justice Centre w172412804.
+  [1008.2, 41.3, 40.75, 1007.34],
+  [1004.2, 46.9, 46.55, 1003.65],
+  [1000.5, 52.3, 52.06, 1000.13],
+  // Milton Road, w1327071838 and w1030384246. The segregated cycleway
+  // w126946665 overlaps the footway here. Put the stems beyond both.
+  // https://www.greatercambridge.org.uk/projects/milton-road
+  [569.7, -1319.9, -1321.41, 565.59],
+  [576.9, -1341.5, -1342.79, 573.37],
+  [584.6, -1358.3, -1359.95, 580.07],
+  [588.9, -1373.1, -1374.37, 585.43],
+  // Past w179616799 and around the bend on w1327071846 and w45460795.
+  // Clear both the entry and the separate cycle tracks.
+  [631, -1415.1, -1416.1, 631.23],
+  [615.6, -1411.5, -1414.03, 612.95],
+  [621.4, -1417.5, -1420.06, 618.72],
+  [633.2, -1428.3, -1431.25, 631.24],
+  [646.6, -1438.8, -1440.98, 645.16],
+  // The 34 cm gap between w45460795 and w126946606 contains the perimeter
+  // rail. Use the garden margins at w166075655, clear of both entrances.
+  [651.2, -1431.7, -1427.92, 653.71],
+  [653.9, -1433.3, -1431.35, 658.79],
+  // Milton Road beyond the boundary, w43341810 and w1327297866. The cycle
+  // track diverges. Keep this row by the back of the flags, with its original spacing.
+  [897.9, -1620, -1622.81, 895.7],
+  [904.9, -1625.8, -1628.41, 902.86],
+  [909.6, -1629.5, -1632.09, 907.58],
+  [916.1, -1635.1, -1637.37, 914.33],
+  [930.5, -1646.6, -1648.71, 928.85],
+  [941.1, -1654.6, -1656.83, 939.4],
+  [946.4, -1658.8, -1660.93, 944.77],
+  [952.2, -1662.9, -1665.24, 950.41],
+  // Further along w1030384245 and by the approach w128216352.
+  [1133.2, -1845.4, -1844.45, 1134.93],
+  [1134.2, -1847.5, -1846.48, 1136.05],
+  [1137, -1853, -1851.89, 1139.02],
+  [821.2, -1563.4, -1562.85, 820.54],
+  // Pheasant Drive, w501347156 along the boundary of the green w501347268,
+  // then w501347158. Keep the trees next to the drive, clear of its paving.
+  [-2167.1, -1648.2, -1647.34, -2168.95],
+  [-2169.4, -1654, -1652.99, -2171.57],
+  [-2171.6, -1658.3, -1657.36, -2173.61],
+  [-2174.5, -1663.7, -1662.91, -2176.19],
+  [-2220.9, -1637.8, -1638.56, -2220.95],
+  [-2246.9, -1636.5, -1637.02, -2246.93],
+  // Turing Way, w501347173. North verge between flags and w501347210.
+  [-2248.3, -1761.3, -1763.18, -2248.41],
+  [-2240.3, -1761.8, -1763.64, -2240.41],
+  [-2230.9, -1762.2, -1764.19, -2231.02],
+  [-2210.2, -1763.6, -1765.4, -2210.31],
+  [-2190.8, -1764.5, -1766.54, -2190.92],
+  // South side of the bend at Eddington Avenue and the square, w501347136.
+  [-2006.5, -1654.2, -1650.32, -2002.93],
+  // Gough Way, w3997858. Grass strips w432924703 and w432924705
+  // between the lane and w433457228. See the April 2026 view in goughGardens.ts.
+  [-1439.9, 462.4, 461.79, -1440.23],
+  [-1454.6, 470.3, 470.22, -1455.82],
+  // Riverside, w3875326. On the wide paved margin inside the riverside rail.
+  [1439.7, -784.8, -786.53, 1440.01],
+  [1449.8, -782.6, -784.73, 1450.18],
+  // Cromwell Road w1014648364 and Mill Road w143755556, on the kerb side
+  // of each pavement. Ross Street w143755562 has space behind its west flags.
+  [1998.4, 161, 160.39, 2000.01],
+  [1809.9, 684.6, 684, 1810.15],
+  [2014.8, 750.6, 750.51, 2012.47],
+  [2015.3, 747.8, 747.69, 2012.58],
+  // Swann’s Road w51285822, Abbey Walk w513363349 and Homerton Street
+  // w28657610. Clear the near corner of w48204812 at Abbey Walk.
+  [2294.5, -1114.9, -1112.54, 2291.31],
+  [1545.8, -238.2, -238.97, 1546.66],
+  [1176.9, 1670, 1667.1, 1176.82],
+  // By the service lanes w1507192131 and w3994638. The latter has the wall
+  // of the boathouse immediately to the east, so the stem goes on the west.
+  [579.4, -1206.5, -1208.55, 578.8],
+  [646.7, -1029.2, -1029.31, 643.76],
+  // Beside w119695183 west of the drive w138996690 on Sidgwick Avenue.
+  [-807.9, 392.6, 392.53, -810.25],
+  // Perse Way, w4072472. Between the carriageway and path w1354887906.
+  [-82.5, -2211.7, -2211.52, -81.41],
 ]
 
 const key = (x: number, z: number) => Math.round(x * 10) * 131072 + Math.round(z * 10)

@@ -1,5 +1,7 @@
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
+import { region } from '../../geo/region'
+import { foundationLevel } from '../foundations'
 import { on, yaw, type Site } from './napierPlan'
 import { solidBox, solidLine, solidPost, solidQuad, solidShrub, type Solid } from './solidSpans'
 
@@ -41,6 +43,19 @@ const box = (site: Site, [a, b]: Vec2, [c, d]: Vec2) => quad(site, [[a, c], [b, 
 // The way through the north flats, two storeys high. The solid east of it stands beside the
 // ring, so that a walker can pass.
 export const deep = 10.76
+/** Estimated rear door positions in the western half. Both treads stand
+ * clear of the falling ground here. At the two eastern doors the bottom
+ * tread is buried and the threshold stands at most 13 cm above ground. */
+export const westDoors = [19.5, 6.7]
+export const doorSteps = {
+  projection: 0.12,
+  width: 1.6,
+  // From the projecting door outwards. The drop is from the floor of the flats.
+  treads: [
+    { from: 0, to: 0.52, drop: 0 },
+    { from: 0.52, to: 0.81, drop: 0.15 },
+  ],
+}
 /** Fronts of the four bays and the walls between them: from, to and the line of the front. */
 export const bays: [from: number, to: number, front: number][] = [
   [3.69, 9.73, -3.65],
@@ -194,6 +209,19 @@ export const aucklandRings: [string, Vec2[]][] = [
   [courtSouth.id, underRing],
 ]
 const post = (site: Site) => (u: number, v: number) => on(site, u, v)
+// Site furniture in the courtyard. Register each tread on its own so
+// walkers can climb the lower stone where it is only 27 cm high.
+const northFloor = foundationLevel(region.buildings.find((b) => b.id === north.id)!)
+export const westDoorSteps = westDoors.flatMap((u, i) =>
+  doorSteps.treads.map(({ from, to, drop }, j) => {
+    const a = deep + (from ? doorSteps.projection + from : 0)
+    const b = deep + doorSteps.projection + to
+    const v = (a + b) / 2
+    const high = northFloor - drop - terrainHeight(...on(north, u, v))
+    const half = doorSteps.width / 2
+    return { id: 'step-' + i + '-' + j, points: box(north, [u - half, a], [u + half, b]), height: high }
+  })
+)
 export const aucklandSolids: Solid[] = [
   solidQuad('bailey-east', quad(north, [[way.to, 0.59], [37.09, 0.59], [37.09, deep], [way.to, deep]]), 9), // prettier-ignore
   solidQuad('bailey-end', quad(north, [[37.09, 0.22], [53.53, 0.22], [53.53, deep], [37.09, deep]]), 9), // prettier-ignore

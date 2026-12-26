@@ -47,6 +47,24 @@ export const pavilionNorth: [Vec2, Vec2] = [
   [-732.23, 227.3],
 ]
 
+/** Metres from the east end of the court front to each bay. */
+export const southFront = {
+  bays: [3.7, 8.6, 13.45, 18.3, 23.2, 28.1, 33, 37.85],
+  doors: [1, 6],
+  width: 1.3,
+  depth: 1.3,
+}
+const court = frameOf(south[1], south[2])
+const courtHalf = Math.hypot(south[1][0] - south[2][0], south[1][1] - south[2][1]) / 2
+const lobbies = southFront.doors.flatMap((i) => {
+  const x = southFront.bays[i] - courtHalf,
+    l = x - southFront.width / 2,
+    r = x + southFront.width / 2,
+    // The leaves stand just in front of the back wall.
+    door = 0.09 - southFront.depth
+  return [court(l, 0), court(l, door), court(r, door), court(r, 0)]
+})
+
 /** Garden front of the south range. */
 export const lawn = frameOf(south[3], south[0])
 export const lawnWidth = 41.67
@@ -107,7 +125,7 @@ export const annsOpen: Record<string, { solid: Vec2[][]; ceilings: Vec2[][]; wal
     ],
   },
   [southId]: {
-    solid: [[south[1], south[2], cloisterBack[0], cloisterBack[1]]],
+    solid: [[south[1], ...lobbies, south[2], cloisterBack[0], cloisterBack[1]]],
     ceilings: [],
     walks: [
       [
@@ -127,7 +145,6 @@ export const bollards: Vec2[] = [236.3, 239.4, 242.4, 246, 250.6].map((z) => [
 
 /** Guard rail over the basement lights on the court side: from and to in metres from the east end. */
 export const lightWell = { from: 16, to: 26, out: 1 }
-const court = frameOf(south[1], south[2])
 const west: Vec2 = [-753.8, 229.6]
 export const annsCourtSolids: Solid[] = [
   // Corners of the way through.

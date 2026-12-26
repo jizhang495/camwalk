@@ -449,7 +449,8 @@ export function dormer(
   k.box(0, foot + 0.02, 0.03, w + 0.08, 0.07, 0.2, white)
   k.box(0, foot - 0.1, 0.08, w + 0.2, 0.05, 0.34, lead)
   for (const s of both) {
-    const x = (s * w) / 2,
+    // Tuck the lead cheek behind the painted front of the dormer.
+    const x = s * (w / 2 - 0.01),
       p: Point = [x, foot, -0.03],
       q: Point = [x, head, -0.03],
       r: Point = [x, head, back(head)]

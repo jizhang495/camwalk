@@ -1,12 +1,12 @@
-import { laid, mark, paintFittings } from '../graftonFittingsParts'
+import { mark, paintFittings } from '../graftonFittingsParts'
 import type { Place } from '../placePainters'
 import { paintYard, stripe } from '../yardParts'
 import { fittings, joints, lane, lines, yard } from './plans/burleighPlace'
 
 // Concrete lane south of the Grafton Centre. The plan names the photographs.
 export default {
-  // One surface with the yards on both sides
-  ribbon: laid('asphalt:#cbbca6', -0.021),
+  // The concrete yard includes the full width of w147495402.
+  // A second road surface would overlap the asphalt at the turn.
   *paint(k) {
     yield* paintYard(k, yard)
     for (const line of joints) mark(k, line, { wide: 0.05, finish: 'asphalt:#8f8472', y: -0.024 })

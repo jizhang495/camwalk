@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { terrain, type Kit } from '../kit'
+import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 import { gardenWall } from './placeParts'
 import { hole, pierced, quad, type Hole } from './wychfieldParts'
@@ -20,15 +20,9 @@ export const brick = 'paintedStock:#dcd6ca',
   felt = 'matte:#83837d',
   white = 'enamel:#eceae4'
 
-/** White brick garden wall with a concrete coping. A round post closes the wedge at each bend. */
+/** White brick garden wall with a concrete coping. */
 export function brickWall(k: Kit, line: Vec2[], height: number) {
   gardenWall(k, line, height, brick, weathered, 0.24)
-  terrain(k, () => {
-    for (const [x, z] of line.slice(1, -1)) {
-      k.cyl(x, height / 2 - 0.15, z, 0.12, 0.12, height + 0.3, brick, 12)
-      k.cyl(x, height + 0.03, z, 0.15, 0.15, 0.06, weathered, 12)
-    }
-  })
 }
 
 /** Paint one wall from its first corner. */
