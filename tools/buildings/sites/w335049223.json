@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Whittle Building on the west of Gisborne Court",
+      "address": "Peterhouse, Trumpington Street, Cambridge CB2 1RD",
+      "source": "https://commons.wikimedia.org/wiki/File:Whittle_Building.jpg",
+      "windows": "The front on 12 February 2015 has a projecting stone bay with three lights on each side of the middle shaft. A taller gable stands behind it. Each flanking cloister screen has two triple openings, pierced panels, stepped battlements and two attic gables above."
+    },
+    {
+      "name": "Whittle Building from Coe Fen",
+      "source": "https://commons.wikimedia.org/wiki/File:Peterhouse,_the_new_part_of_Gisborne_Court_-_geograph.org.uk_-_4714664.jpg",
+      "windows": "The 25 October 2015 view shows a high hipped slate roof over four arches, tall windows and matching gabled dormers. Two smaller windows sit over the larger opening in the lower south end."
+    },
+    {
+      "name": "Whittle Building and rounded link from Granta Place",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Granta_Place_gate_to_Coe_Fen_-_geograph.org.uk_-_8146347.jpg",
+      "windows": "On 11 September 2025 the north-west end is blind above the boundary, with pale projecting courses. A round-headed window and dormer stand between the hip and the curve of the low link to Fen Court."
+    },
+    {
+      "name": "Whittle Building court and service wing layout",
+      "source": "https://www.pet.cam.ac.uk/sites/default/files/inline-files/newsletter%202012.pdf#page=8",
+      "windows": "The college’s 2012 proposal on pages 8–9 shows the cloister, second-floor room positions, relation to the Fen Court terrace and service approach. Later photographs determine the gable and glazing."
+    }
+  ],
+  "issues": [
+    "The roof junctions, upper courses, glazing and tracery are estimates from the survey and photographs. The north return door and joinery are inferred. Large parts of the lower outer wall are obscured in the photographs.",
+    "Recessed iron screens stand in for the service openings on the solid game footprint. The drive below the building, the cloister interior and the separate high boundary wall are outside this building study."
+  ]
+}
