@@ -22,7 +22,7 @@ import {
   wallLamp,
   type Hole,
   type Point,
-} from '../regional/forumParts'
+} from '../regional/jesusForumParts'
 import {
   bedEdge,
   cornerBed,
@@ -37,7 +37,7 @@ import {
   terraceWalls,
   wallDeep,
   wallTop,
-} from '../regional/forumPlan'
+} from '../regional/jesusForumPlan'
 import { slope } from '../regional/wesleyCourt'
 import { above, rangeEdge } from '../regional/wesleyRanges'
 import { yawOf } from '../streetPlan'

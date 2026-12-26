@@ -12,7 +12,7 @@ import { cityCollision } from '../../client/src/three/CitySurface'
 import { Kit } from '../../client/src/three/kit'
 import { halfHeight, pedestrian, radius } from '../../client/src/three/motor'
 import { followRoute, safeLanding } from '../../client/src/three/navigation'
-import { forumAt, forumFloor, northRamp, terraceWalls } from '../../client/src/three/regional/forumPlan'
+import { forumAt, forumFloor, northRamp, terraceWalls } from '../../client/src/three/regional/jesusForumPlan'
 import { streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 

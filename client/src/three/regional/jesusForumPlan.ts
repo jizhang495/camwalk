@@ -40,7 +40,7 @@ const at = (u: number, v: number, y: number): [number, number, number] => {
 }
 export const forumFloors: Floor[] = [
   {
-    way: 'forum-ramp',
+    way: 'jesus-forum-ramp',
     corners: [
       at(foot, 0.02, rampGround),
       at(foot, wide, rampGround),
@@ -50,7 +50,7 @@ export const forumFloors: Floor[] = [
     rails: 2,
   },
   {
-    way: 'forum-landing',
+    way: 'jesus-forum-landing',
     corners: [
       at(end, wide, forumFloor),
       at(end, 0.02, forumFloor),
@@ -123,13 +123,13 @@ export const links: Vec2[][] = [
 export const forumEdges: Solid[] = [
   // Rails of the ramp, in short pieces that follow its slope.
   ...solidLine(
-    'forum-ramp-rail',
+    'jesus-forum-ramp-rail',
     [forumAt(foot + 0.1, 0.06 - wide), forumAt(end - 0.06, 0.06 - wide), forumAt(end - 0.06, -0.05)],
     0.12,
     1.8,
     0.6
   ),
-  ...terraceWalls.flatMap((line, i) => solidLine('forum-wall-' + i, line, wallDeep, 1.75, 2)),
-  ...solidLine('forum-bed', bedEdge, 0.24, 0.42, 2),
-  ...solidLine('forum-corner-bed', cornerBed, 0.24, 0.42, 2),
+  ...terraceWalls.flatMap((line, i) => solidLine('jesus-forum-wall-' + i, line, wallDeep, 1.75, 2)),
+  ...solidLine('jesus-forum-bed', bedEdge, 0.24, 0.42, 2),
+  ...solidLine('jesus-forum-corner-bed', cornerBed, 0.24, 0.42, 2),
 ]

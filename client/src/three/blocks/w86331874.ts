@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { both, brickwork, panel, reveals, steel, type Hole, type Point } from '../regional/forumParts'
+import { both, brickwork, panel, reveals, steel, type Hole, type Point } from '../regional/jesusForumParts'
 import { prism, slope } from '../regional/wesleyCourt'
 import { above, rangeEdge } from '../regional/wesleyRanges'
 import type { BuildingDetail } from './types'
