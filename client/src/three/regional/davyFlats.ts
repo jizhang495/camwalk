@@ -20,6 +20,7 @@ import {
   loop,
   lowWall,
   paths,
+  porch,
   rail,
   rails,
   recess,
@@ -254,7 +255,6 @@ function stairFront(bed: Bed, unit: Unit) {
     { stair, side } = unit
   const [l, r] = [stair - recess, stair + recess],
     back = 0.55,
-    porch = 1.75,
     low = 2.3,
     glazed = 6.93
   const step =

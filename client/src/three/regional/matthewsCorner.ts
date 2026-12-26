@@ -499,7 +499,7 @@ function endWing(b: Block, r: Roofs) {
       const [p, q] = [tops[i - 1], tops[i]]
       const l = Math.hypot(q[0] - p[0], q[1] - p[1]),
         turn = Math.atan2(q[1] - p[1], q[0] - p[0])
-      k.box((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 - 0.01, 0.025, l, 0.07, 0.07, '#d6cfbd', 0, 0, turn)
+      k.box((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 - 0.02, 0.025, l, 0.07, 0.07, '#d6cfbd', 0, 0, turn)
     }
     const s = Math.sign(at(0) - at(1))
     for (let i = 0; i < 3; i++) {

@@ -5,7 +5,7 @@ import { dim, panel, sheet } from './defrevilleParts'
 import { black, both, white } from './matthewsCornerParts'
 import { box, deepBay, hipped, mirrored, type Body } from './matthewsRoofs'
 import { buff, villa, type House } from './matthewsVillaHouse'
-import { endBay, splay } from './matthewsVillaPlan'
+import { endBay, endPorch, splay } from './matthewsVillaPlan'
 import { leadHood, pipe, type Window } from './matthewsVillaParts'
 
 // 27, 85 and 155 St Matthew's Gardens, the brick houses which end three of the rows with
@@ -35,12 +35,11 @@ function paint(h: House): Body[] {
   const wide = w > 5.5
   const bay = endBay(w),
     edgeOfBay = bay.at + bay.half,
-    pier = wide ? 0.5 : 0.42
+    { from, to, pier, deep } = endPorch(w)
   const flip = (p: Vec2) => h.flip(p)
   // Porch between the bay and the pier at the corner, with the door towards the corner.
-  const gap = w - pier - edgeOfBay - 0.02,
-    middle = edgeOfBay + 0.02 + gap / 2,
-    deep = 1
+  const gap = to - from,
+    middle = (from + to) / 2
   const g = h.ground([middle, -0.3]),
     under = Math.max(2.2, g + 2.13)
   const doorAt = w - pier - 0.52,

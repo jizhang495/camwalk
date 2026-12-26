@@ -1,4 +1,5 @@
 import type { Vec2 } from '../../geo'
+import { region } from '../../geo/region'
 import { solidLine, solidQuad, type Solid } from './solidSpans'
 
 // Places of the four middle blocks and the three hipped end houses of St Matthew's
@@ -76,6 +77,8 @@ export const lawn = {
   back: 0.35,
   bay: { at: 2.2, half: 1.36, front: 1.34, out: 0.78 },
   middle: { half: 1.52, front: 1.36, out: 0.85 },
+  /** Open recess before the doors, under the oriel. */
+  porch: { half: 1.18, deep: 1 },
   /** Brick walls beside the entrance. */
   pier: { at: 1.22, out: 1.05 },
   /** Distance of the railings from the wall, and half the way in between the hedges. */
@@ -86,6 +89,8 @@ export const lawn = {
 export const street = {
   bay: { at: 2.45, half: 1.7, front: 1.4, out: 1 },
   middle: { half: 1.55, front: 1.3, out: 0.9 },
+  /** Open recess before the door, under the middle bay. */
+  porch: { half: 1.15, deep: 1.1 },
   /** Distance of the railings from the wall, and half the way in. */
   rail: { w884149375: 1.75, w884149417: 1.45 } as Record<string, number>,
   gate: 1.15,
@@ -101,6 +106,13 @@ export const gabled = { w: 5.4, back: 0.45, porch: { half: 1.42, out: 0.6 }, rea
 /** End houses: bay beside the row and the porch at the free end. */
 export const endBay = (w: number): Canted =>
   w > 5.5 ? { at: 1.95, half: 1.5, front: 1.25, out: 0.9 } : { at: 1.68, half: 1.32, front: 1.1, out: 0.75 }
+
+/** Porch of an end house: from the bay to the pier at the free end. */
+export function endPorch(w: number) {
+  const bay = endBay(w)
+  const pier = w > 5.5 ? 0.5 : 0.42
+  return { from: bay.at + bay.half + 0.02, to: w - pier, pier, deep: 1 }
+}
 
 /** Low sheds with a louvred front in the two courts: distance of their near ends from the middle, length and depth. */
 export const shed = { near: 3.95, long: 4.3, deep: 1.25, gap: 0.55 }
@@ -240,3 +252,44 @@ export const matthewsVillaEdges: Solid[] = Object.values(villas).flatMap((villa)
     ...rails(villa).flatMap((line, i) => solidLine(`${villa.id}-rail-${i}`, line.map(map), 0.06, railHigh)),
   ]
 })
+
+/** Front of a block or house at the ground, from its left end. The map closes the open porches. */
+function frontLine(villa: Villa): Vec2[] | undefined {
+  const w = wide(villa),
+    mid = w / 2,
+    { id } = villa
+  const recess = (from: number, to: number, v: number, deep: number): Vec2[] => [
+    [from, v],
+    [from, v + deep],
+    [to, v + deep],
+    [to, v],
+  ]
+  const ends = (line: Vec2[]): Vec2[] => [[0, 0], ...line, [w, 0]]
+  if (id === 'w884149355' || id === 'w884149338') {
+    const { end, back, porch } = lawn
+    return ends([
+      [end, 0],
+      [end, back],
+      ...recess(mid - porch.half, mid + porch.half, back, porch.deep),
+      [w - end, back],
+      [w - end, 0],
+    ])
+  }
+  if (street.rail[id]) return ends(recess(mid - street.porch.half, mid + street.porch.half, 0, street.porch.deep))
+  if (id === 'w884149395') return
+  const { from, to, deep } = endPorch(w)
+  return ends(villa.turned ? recess(w - to, w - from, 0, deep) : recess(from, to, 0, deep))
+}
+/** Walking outlines. A resurvey of the map falls back to its own outline. */
+export const matthewsVillaRings = new Map<string, Vec2[]>()
+for (const villa of Object.values(villas)) {
+  const line = frontLine(villa)
+  const ring = region.buildings.find((f) => f.id === villa.id)?.points ?? []
+  const start = ring.findIndex(([x, z], i) => {
+    const [u, v] = ring[(i + 1) % ring.length]
+    return x === villa.a[0] && z === villa.a[1] && u === villa.b[0] && v === villa.b[1]
+  })
+  if (!line || start < 0) continue
+  const rest = [...ring.slice(start), ...ring.slice(0, start)].slice(2)
+  matthewsVillaRings.set(villa.id, [...line.map((p) => onMap(villa, p)), ...rest])
+}

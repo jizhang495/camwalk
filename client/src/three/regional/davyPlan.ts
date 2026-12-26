@@ -51,8 +51,9 @@ export const blocks: Record<Side, Block> = {
   },
 }
 export const deep = 8
-/** Half the width of the recess over the door. */
+/** Half the width of the recess over the door, and how far the open porch below it runs in. */
 export const recess = 0.95
+export const porch = 1.75
 
 const direction = ({ a, b }: Pick<Block, 'a' | 'b'>): Vec2 => {
   const d = Math.hypot(b[0] - a[0], b[1] - a[1])
@@ -116,6 +117,10 @@ export const davyRings = new Map<string, Vec2[]>(
     (
       [
         [from, 0],
+        [stair - recess, 0],
+        [stair - recess, porch],
+        [stair + recess, porch],
+        [stair + recess, 0],
         [to, 0],
         [to, deep],
         [stair + link, deep],

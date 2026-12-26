@@ -1,4 +1,5 @@
 import type { Vec2 } from '../../geo'
+import { region } from '../../geo/region'
 import { frameAt, frameOf, solidLine, solidPost, solidShrub, type Solid } from './solidSpans'
 
 // Where the two groups of flats at the end of Brackyn Road and on Corrie Road
@@ -105,6 +106,8 @@ export const bars = {
 /** Porch in an inner corner: the piers with the slots, from the corner along the wall. */
 export const cornerPiers: Vec2 = [1.65, 3.48]
 export const cornerDepth = 1.65
+/** The double door left of those piers stands this far before the wall. */
+export const cornerDoor = 0.55
 /** Porch in the middle of a lower bar: a pier on each side of the door. */
 export const middlePiers: Vec2 = [0.49, 1.17]
 export const middleDepth = 1.25
@@ -121,19 +124,43 @@ const middles: Porch[] = [
   { id: 'w1000934612', group: east, at: [-5.83, 32.9], along: -1, out: -1 },
   { id: 'w1000934614', group: east, at: [12.5, 1.23], along: 1, out: 1 },
 ]
-function pier({ id, group, at: [u, v], along, out }: Porch, [a, b]: Vec2, depth: number): Solid[] {
+function pier(
+  { id, group, at: [u, v], along, out }: Porch,
+  [a, b]: Vec2,
+  depth: number,
+  name = a < 0 ? 'porch-left' : 'porch'
+): Solid[] {
   const line = [0.1, depth].map((d) => onMap(group, [u + out * d, v + (along * (a + b)) / 2]))
-  return solidLine(`${id}-porch${a < 0 ? '-left' : ''}`, line, b - a, 2.4)
+  return solidLine(`${id}-${name}`, line, b - a, 2.4)
 }
 // Posts of the flat porch and of the carport of 1b Brackyn Road, from the corner of
 // its bay as in blocks/w172644877.ts.
 const bend = Math.atan2(2.6, -11.9)
 const cottage = frameAt([1975.2, 1092.2], bend)
+/** Its west part stands back behind the porch. The map draws a plain rectangle. */
+export const cottageBay = { wide: 4.65, back: 1.42 }
+export const cottageRings = new Map<string, Vec2[]>()
+const plot = region.buildings.find((b) => b.id === 'w172644877')?.points ?? []
+if (plot.length === 4 && plot[1][0] === 1975.2 && plot[1][1] === 1092.2) {
+  const { wide, back } = cottageBay,
+    far = Math.hypot(plot[2][0] - plot[1][0], plot[2][1] - plot[1][1])
+  cottageRings.set('w172644877', [
+    plot[1],
+    cottage(wide, 0),
+    cottage(wide, -back),
+    cottage(far, -back),
+    plot[3],
+    plot[0],
+  ])
+}
 const posts: Vec2[] = [[4.95, 0.1], [7.8, 0.1], ...[2.25, 5, 7.6, 10.1].map((v): Vec2 => [15.2, -v])]
 
 export const brackynPorches: Solid[] = [
   ...posts.map((p, i) => solidPost(`w172644877-post-${i}`, cottage(...p), 0.14, 2.7, bend)),
-  ...corners.flatMap((p) => pier(p, cornerPiers, cornerDepth)),
+  ...corners.flatMap((p) => [
+    ...pier(p, cornerPiers, cornerDepth),
+    ...pier(p, [0, cornerPiers[0]], cornerDoor + 0.05, 'door'),
+  ]),
   ...middles.flatMap((p) => [
     ...pier(p, middlePiers, middleDepth),
     ...pier(p, [-middlePiers[1], -middlePiers[0]], middleDepth),

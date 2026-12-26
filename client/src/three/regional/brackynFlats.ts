@@ -1,6 +1,6 @@
 import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { cornerDepth, cornerPiers, middleDepth, middlePiers, onMap, type Bar } from './brackynPorches'
+import { cornerDepth, cornerDoor, cornerPiers, middleDepth, middlePiers, onMap, type Bar } from './brackynPorches'
 import { casement, type Hole } from './homeFronts'
 import { heightAt, type Plane } from './homePlan'
 import { pave, shrub } from './placeParts'
@@ -347,7 +347,7 @@ export function cornerPorch(k: Kit, x0: number, step: number, foot: number) {
     const front = cornerDepth,
       right = cornerPiers[1],
       head = 2.3,
-      back = 0.55
+      back = cornerDoor
     pier(k, [1.65, 2.15], [1.3, front], [foot, head])
     pier(k, [2.4, 2.67], [1.3, front], [foot, head])
     pier(k, [2.93, right], [1.3, front], [foot, head])

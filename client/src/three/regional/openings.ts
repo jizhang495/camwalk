@@ -92,6 +92,7 @@ import { jesusRings } from './squareRowsPlan'
 import { davyRings } from './davyPlan'
 import { storeyRings } from './storeyPlan'
 import { corrieRings } from './corriePlan'
+import { cottageRings } from './brackynPorches'
 import { philipsMillRings } from './philipsMillPlan'
 import { shopRings } from './cromwellShopsPlan'
 import { anLacRing } from './anLacPlan'
@@ -99,6 +100,7 @@ import { vineryHomesRing } from './vineryPlan'
 import { hawkesRing } from './hawkesPlan'
 import { zimbabweId, zimbabweRing } from './zimbabwePlan'
 import { linnettCeilings, sturtonRings } from './sturtonHallsPlan'
+import { matthewsVillaRings } from './matthewsVillaPlan'
 import { doors, toMap, type UV } from './rayDolbyDecks'
 import { seymourRings } from './seymourPlan'
 import { criminology, criminologyRing, teachingCeilings } from './teachingPlan'
@@ -306,10 +308,14 @@ for (const [id, walls] of storeyRings) openRings.set(id, walls)
 for (const [id, walls] of shopRings) openRings.set(id, walls)
 // The porches of the flats off Corrie Road stand outside their outlines.
 for (const [id, walls] of corrieRings) openRings.set(id, walls)
+// The front of 1b Brackyn Road stands back beside its bay.
+for (const [id, walls] of cottageRings) openRings.set(id, walls)
 
 // Linnett House stands open under its first floor, and the dance studio on
 // Sturton Street fills only the east part of its mapped outline.
 for (const [id, walls] of sturtonRings) openRings.set(id, walls)
+// The doors of the middle blocks and end houses of St Matthew's Gardens stand in open porches.
+for (const [id, walls] of matthewsVillaRings) openRings.set(id, walls)
 // The café of West Court stands on an open terrace, and the Greenhalgh Building
 // is shorter than the house that the map still shows.
 openRings.set('w1211030517', cafeRing)

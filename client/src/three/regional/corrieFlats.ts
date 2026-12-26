@@ -18,6 +18,7 @@ import {
   lamp,
   middle,
   porch,
+  rail,
   shrubs,
   squares,
   store,
@@ -341,9 +342,9 @@ function squarePorch(k: Kit, place: Place, look: Look, tiles: Roof[]) {
         barredDoor(k, centre - l, step, 1.76, -0.09, look)
         k.box(centre - l, step - 0.08, 0.28, 2.1, 0.12, 0.76, 'flags:#aaa297')
         // Handrail on the left as one comes to the door.
-        const [x, y] = [centre - l - 1.08, step + 0.98]
-        k.rod(x, y, 0.02, x, y - 0.06, 0.95, 0.022, white, 7)
-        k.rod(x, y - 0.06, 0.95, x, step - 0.2, 0.98, 0.022, white, 7)
+        const [x, y] = [rail.u - l, step + 0.98]
+        k.rod(x, y, 0.02, x, y - 0.06, rail.out - 0.03, 0.022, white, 7)
+        k.rod(x, y - 0.06, rail.out - 0.03, x, step - 0.2, rail.out, 0.022, white, 7)
         k.at(0, 0, 0.28, 0, () => pipe(k, look.porchPipe === 'left' ? 0.02 : w - 0.02, lean.low, foot))
       },
     },

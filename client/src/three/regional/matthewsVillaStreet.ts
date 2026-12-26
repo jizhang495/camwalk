@@ -64,8 +64,7 @@ function paint(h: House): Body[] {
   // Front wall with the porch under the cream bay.
   const g = h.ground([mid, -0.3])
   const under = Math.max(2.42, g + 2.2),
-    deep = 1.1,
-    half = 1.15
+    { half, deep } = street.porch
   h.side([0, 0], [w, 0], {
     top: edge,
     windows: [5.35, w - 5.35].flatMap((at): Window[] => [

@@ -21,6 +21,7 @@ import {
   type Place,
   type Roof,
 } from '../regional/vineryWork'
+import { cottageBay } from '../regional/brackynPorches'
 import type { BuildingDetail } from './types'
 
 // 1b Brackyn Road, a detached house on a back plot. No photograph was found.
@@ -38,7 +39,7 @@ const eaves = 2.66,
   pitch = 0.68
 const [W, D] = [12.2, 9.12]
 /** Front wall of the west part, the back of the porch. */
-const back = 1.42
+const { wide: bayWide, back } = cottageBay
 const top = 5.42
 const crown = back + (5.5 - eaves) / pitch
 
@@ -96,8 +97,8 @@ const house: BuildingDetail = {
       const at = (v: number) => eaves + pitch * (v - back)
       const front = groundAt(place, 6, -0.5) + 0.12
       // Gabled bay.
-      side(k, place, [0, 0], [4.65, 0], [[2.32, 2.3, 0.85, 2.25, 4]], { under: bay.planes })
-      side(k, place, [4.65, 0], [4.65, 4], [], { top: bayEaves })
+      side(k, place, [0, 0], [bayWide, 0], [[2.32, 2.3, 0.85, 2.25, 4]], { under: bay.planes })
+      side(k, place, [bayWide, 0], [bayWide, 4], [], { top: bayEaves })
       const edge = bayEaves - (0.22 * (4.9 - bayEaves)) / 2.325
       rake(k, [-0.22, edge], [2.325, 4.92], 0.17, 0.02, 0.13, white)
       rake(k, [2.325, 4.92], [4.87, edge], 0.17, 0.02, 0.13, white)
@@ -105,7 +106,7 @@ const house: BuildingDetail = {
       eavesBoard(k, [-0.22, meets], [-0.22, -0.12], edge, trim)
       eavesBoard(k, [4.87, -0.12], [4.87, meets], edge, trim)
       // West part with the door behind a flat porch.
-      side(k, place, [4.65, back], [W, back], [[5.4, 1.75, 0.95, 2.2, 3]], { top: eaves })
+      side(k, place, [bayWide, back], [W, back], [[5.4, 1.75, 0.95, 2.2, 3]], { top: eaves })
       k.at(6.55, 0, -back, 0, () => {
         k.box(0, front + 1.04, 0.0, 1.02, 2.16, 0.1, white)
         k.box(0, front + 1.0, 0.05, 0.86, 2.0, 0.05, '#36454c')

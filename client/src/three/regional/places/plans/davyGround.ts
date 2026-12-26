@@ -205,6 +205,8 @@ export default {
   walls,
   solids: [
     ...solids,
+    // The shrubs of the garden grow round its corner by the service road.
+    ['corner', plot(inGarden([-4.35, 5.25]), garden.yaw, 1.1, 1.1), 0.95],
     ...roadside.map((tree, i): [string, Quad, number] => ['tree-' + i, stem(tree), 3]),
     ...planters.map(({ at, w, d, high }, i): [string, Quad, number] => [
       'planter-' + i,

@@ -121,7 +121,7 @@ function porch(h: House, mid: number) {
     h.side([l, back], [l, -out], paint)
     k.box((l + r) / 2, g + 0.1, out / 2, 0.34, 0.24, out + 0.04, '#e4dcc6')
   }
-  k.box(mid, (beam + head) / 2, out - 0.13, 2 * half + 0.02, head - beam, 0.26, white)
+  k.box(mid, (beam + head) / 2, out - 0.12, 2 * half + 0.02, head - beam, 0.26, white)
   k.box(mid, head - 0.03, out / 2, 2 * half + 0.24, 0.1, out + 0.34, white)
   k.box(mid, beam + 0.02, (out - back) / 2, 2 * half - 0.5, 0.05, out + back, '#e9e6dc')
   // Gable of the roof, its white boards and the lead behind them.

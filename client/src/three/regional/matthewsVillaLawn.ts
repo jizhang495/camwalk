@@ -110,8 +110,7 @@ function middle(h: House) {
     [w - lawn.end, lawn.back],
   ]
   const long = q[0] - p[0],
-    half = 1.18,
-    recess = 1
+    { half, deep: recess } = lawn.porch
   const g = h.ground([mid, lawn.back - 0.3])
   const under = Math.max(2.3, g + 2.12)
   const pairs = (o: Omit<Window, 'at' | 'kind'>) =>
