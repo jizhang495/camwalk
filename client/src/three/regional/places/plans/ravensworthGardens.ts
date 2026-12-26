@@ -10,6 +10,9 @@ import type { PlacePlan } from '../../places'
 // w134668660 open. Fence lines, gates, planting and equipment are estimates.
 export default {
   bounds: [1218, 843, 1327, 922],
+  // The approaches meet the block's own asphalt. Leave the short
+  // w893732805, entirely beneath the narrow passage, with its block.
+  ways: ['w893732802', 'w893732803', 'w893732804', 'w893732806', 'w893732807'],
   walls: [
     [
       'green-east',

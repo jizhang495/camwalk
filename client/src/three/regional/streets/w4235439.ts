@@ -171,7 +171,9 @@ export default {
         sizes: { ...flats.sizes, T: [0.77, 2.33, 0] },
       },
     ],
-    // Another link at the south end of the green (w893732806).
+    // Another link at the south end of the green (w893732806). The
+    // short walls on edges 1 and 3 back onto the side of the passage.
+    // Keep the windows above it so the sills stay clear of the walk.
     [
       'w134668655',
       'courtFlats',
@@ -181,7 +183,16 @@ export default {
         eaves: 9.3,
         ridge: 12.3,
         ridges: 'along',
-        walls: { 9: ['w.WW.w', 'w.WD.w'], 0: ['wWw.'], 4: ['.'], 5: ['..', '.T'], 7: ['ww'], 8: ['w.'] },
+        walls: {
+          9: ['w.WW.w', 'w.WD.w'],
+          0: ['wWw.'],
+          1: ['w', '.'],
+          3: ['w', '.'],
+          4: ['.'],
+          5: ['..', '.T'],
+          7: ['ww'],
+          8: ['w.'],
+        },
         widths: { 5: [0.43, 1.37] },
         sizes: { ...flats.sizes, T: [1.02, 2.42, 0] },
         gablets: [[9, 0.48, 4.9, 2.37]],
