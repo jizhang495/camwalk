@@ -55,7 +55,7 @@ function doorway(k: Kit, x: number, y: number) {
     const a = (Math.PI * (i + 0.5)) / n
     k.box(x + 0.62 * Math.cos(a), y + 2.12 + 0.62 * Math.sin(a), 0.24, 0.09, (Math.PI * 0.62) / n + 0.03, 0.5, white, 0, 0, a)
   }
-  k.cyl(x, y + 2.12, 0.02, 0.58, 0.58, 0.05, 'matte:#6d6a66', 18, Math.PI / 2)
+  k.cyl(x, y + 2.12, 0, 0.58, 0.58, 0.05, 'matte:#6d6a66', 18, Math.PI / 2)
 }
 const hole = (x: number, y: number): Hole => ({ l: x - 0.5, r: x + 0.5, b: y, t: y + 2.05, paint: () => {} })
 
