@@ -55,6 +55,7 @@ import { lodgeGate } from '../three/regional/parkerPlan'
 import { guardRail as hillsRail } from '../three/regional/places/plans/botanicCorner'
 import { kitchenGate } from '../three/regional/places/plans/kitchenBridge'
 import { guardRail as stationRail } from '../three/regional/places/plans/stationRoad'
+import { pavement as warkworthPavement } from '../three/regional/places/plans/warkworthStreet'
 import { screenGate } from '../three/regional/selwynPlan'
 import { passageWalk } from '../three/regional/shortStreetPlan'
 import { stationThresholds } from '../three/stationAccess'
@@ -1327,6 +1328,8 @@ function grid() {
     false,
     'fitted'
   )
+  // The pavement before the front doors of Warkworth Street, as narrow beside its parked cars.
+  stroke(warkworthPavement, 1, false, 'fitted')
   // Gates that stand open, also at an angle: the way to the river at Magdalene,
   // its village, the Chimney at Jesus, the churchyard of All Saints, the
   // garden behind Emmanuel, the gravel of Park Lodge, the Kitchen Bridge of

@@ -66,21 +66,24 @@ const kerb: Offsets = [
     [0, 4.4],
     [174.2, 4.4],
   ]
+/** The north pavement, between the cars and the railings. */
+export const pavement = [13, 137].map((s) => behind(way, kerb, s, 0.66))
+/** Each car stands between two front doors. */
 export const cars = parkedRow(way, kerb, [
-  [15.2, 2],
-  [21.6, 5, true],
-  [28.4, 0, true],
-  [34.9, 3],
-  [47.2, 6, true],
-  [53.8, 1, true],
-  [72.6, 4],
-  [79.2, 2, true],
-  [91.8, 0, true],
-  [98.3, 6],
+  [16.2, 2],
+  [22.6, 5, true],
+  [28.9, 0, true],
+  [35.2, 3],
+  [47.9, 6, true],
+  [54.3, 1, true],
+  [73.3, 4],
+  [79.6, 2, true],
+  [92.3, 0, true],
+  [98.6, 6],
   [105, 3, true],
-  [118.2, 5],
-  [124.8, 1, true],
-  [131.6, 2, true],
+  [117.6, 5],
+  [124, 1, true],
+  [130.3, 2, true],
 ])
 const leaning = (s: number, kind: number, turn = 0): Thing => ({
   at: behind(way, rail, s, -0.26),
