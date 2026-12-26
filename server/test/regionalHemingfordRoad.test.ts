@@ -99,6 +99,8 @@ test('A walker reaches the door of 119 and the doors of the toilets, and meets w
   for (const v of [4.2, 3.4, 2, 0.8]) assert.ok(streetClear(...house.at(3.6, v), 0.33), `gate of 119 at ${v}`)
   assert.ok(!streetClear(...house.at(1, house.wall.out), 0.1), 'garden wall')
   assert.ok(!streetClear(...house.at(1.5, 0.3), 0.1), 'bay')
+  assert.ok(!streetClear(...house.at(2.8, 0.7), 0.1), 'clematis')
+  assert.ok(streetClear(...house.at(4.1, 0.6), 0.33), 'door of 119')
   for (const [u, v] of [
     [0.3, 1.6],
     [4.2, 2.5],

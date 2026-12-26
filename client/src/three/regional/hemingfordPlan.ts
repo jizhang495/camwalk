@@ -33,6 +33,8 @@ export const houseSolids: Solid[] = [
     side.high,
     1.8
   ),
+  // Thick part of the clematis between the bay and the door.
+  solidBox('hemingford-119-clematis', house.at, 2.7, 0.44, 1, 0.88, 2.4),
   solidQuad(
     'hemingford-119-bay',
     bayRing(bay.x, bay).map(([u, v]) => house.at(u, -v)) as [Vec2, Vec2, Vec2, Vec2],
