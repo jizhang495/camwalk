@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "42 Lower Park Street",
+      "address": "42 Lower Park Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7661614",
+      "windows": "The photograph of 30 November 2023 shows the home with one sash of twelve panes on each floor, flush white frames with curved heads, and a dark green panelled door to the right of the lower one."
+    }
+  ],
+  "issues": [
+    "Eaves and ridge follow the 2022 height survey at 1 m. Sizes of doors and windows are read from photographs.",
+    "The rear follows photographs of 22 March 2008 and 9 April 2015, which show the row from its west end. The places of the pipes, lamps and cowls behind the house are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -34,6 +34,7 @@ import { mertonHallSolids } from './mertonHallPlan'
 import { thirdCourtSolids } from './johnsThirdPlan'
 import { newnhamSolids } from './newnhamPlan'
 import { parkStreetSolids } from './parkStreetPlan'
+import { lowerParkSolids } from './lowerParkPlan'
 import { parkTerraceEdges } from './parkTerracePlan'
 import { hallSolids } from './quranicCentrePlan'
 import { parkerSolids } from './parkerPlan'
@@ -128,6 +129,7 @@ export const regionalWalls = [
   ...littleTrinitySolids,
   ...parkStreetSolids,
   ...parkTerraceEdges,
+  ...lowerParkSolids,
   ...parkerSolids,
   ...radegundSolids,
   ...defrevilleSolids,
