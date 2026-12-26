@@ -241,7 +241,7 @@ const model: BuildingDetail = {
           w: 1,
           h: 2.1,
           fill: (kit: Kit, o: { x: number; sill: number; w: number; h: number }) =>
-            doors(kit, o, { paint: 'matte:#43484a', glass: 0.95 }),
+            doors(kit, o, { paint: 'matte:#43484a', glass: 0.85 }),
         })
         walling(
           k,

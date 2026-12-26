@@ -101,6 +101,12 @@ export const screens: Vec2[][] = [
   [terrace(8.05, 0.35), terrace(8.05, 2)],
 ]
 
+/** Along the front of 182 East Road, then out from it. */
+const batim = (s: number, d: number): Vec2 => [
+  1088 + 0.5442 * s + 0.839 * d,
+  -82.5 - 0.839 * s + 0.5442 * d,
+]
+
 const block = (at: (s: number, d: number) => Vec2, s: number, d: number, w: number, deep: number) =>
   [
     at(s - w / 2, d - deep / 2),
@@ -119,6 +125,8 @@ export default {
     ...screens.map((line, i): [string, Vec2[], number, number] => ['screen-' + i, line, 0.08, 0.95]),
   ],
   solids: [
+    // The brick trough below the last window of 182.
+    ['trough', block(batim, 14.4, 0.17, 2.3, 0.36), 0.6],
     ...cars.map(({ s, d }, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => [
       'car-' + i,
       block(park, s, d, 1.8, 4.3),

@@ -288,7 +288,7 @@ const model: BuildingDetail = {
             sill: g + 0.03,
             w: 1.1,
             h: 2.3,
-            fill: (kit, o) => doors(kit, o, { paint: frame, glass: 0.95 }),
+            fill: (kit, o) => doors(kit, o, { paint: frame, glass: 0.85 }),
           },
         ])
       } else if (i === 2) {

@@ -136,7 +136,7 @@ const model: BuildingDetail = {
               sill: g + 0.03,
               w: 0.92,
               h: 2.05,
-              fill: (kit, o) => doors(kit, o, { paint: black, glass: 0.95 }),
+              fill: (kit, o) => doors(kit, o, { paint: black, glass: 0.85 }),
             },
           ])
           k.box((wide + w) / 2, 2.48, -0.05, w - wide, 0.07, 0.3, 'metal:#6d747a')

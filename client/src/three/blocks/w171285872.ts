@@ -52,7 +52,7 @@ function corbels(k: Kit, l: number, r: number) {
     [7.06, 0.1, 0.15],
   ])
     block(k, x, y, out / 2, w + 2 * out, h, out, red)
-  k.box(x, 7.14, 0.09, w + 0.36, 0.06, 0.2, grey)
+  k.box(x, 7.14, 0.09, w + 0.36, 0.08, 0.2, grey)
   block(k, x, 7.38, 0.035, w + 0.06, 0.44, 0.09, 'gault:#94896f')
   block(k, x, cap + 0.05, -0.12, w + 0.12, 0.12, 0.42, 'gault:#7d7564')
 }
@@ -156,7 +156,7 @@ const model: BuildingDetail = {
         block(k, w / 2, g + 3.62, 0.012, w, 0.17, 0.024, red)
         k.at(w - 0.6, 0, 0, 0, () => corbels(k, 0.05, 0.6))
         block(k, w - 0.275, (eaves + cap) / 2, -0.12, 0.55, cap - eaves, 0.24, gault)
-        gutter(k, w - 0.65, eaves - 0.04, 0.22, iron, 0)
+        k.at(0, 0, -0.012, 0, () => gutter(k, w - 0.65, eaves - 0.04, 0.22, iron, 0))
         pipe(k, w - 0.75, ground(w - 0.75), eaves - 0.1)
         pipe(k, 7, ground(7), eaves - 0.1)
       } else if (i === 0) {
@@ -202,7 +202,7 @@ const model: BuildingDetail = {
                   sill: g + 0.05,
                   w: 1,
                   h: 2.1,
-                  fill: (kit: Kit, o: Light) => doors(kit, o, { paint: 'matte:#4b4f50', glass: 0.95 }),
+                  fill: (kit: Kit, o: Light) => doors(kit, o, { paint: 'matte:#4b4f50', glass: 0.85 }),
                 },
               ]
             : [w * 0.25, w * 0.5, w * 0.75].map((x) => sash(x, g + 1.3, 1.1, 1.1, { rails: [], cols: 2 }))
@@ -244,6 +244,17 @@ const model: BuildingDetail = {
         [twin, 0.33],
       ],
       [low - 0.2, cap],
+      gault
+    )
+    // Side of 183 over the lower roofs of 182.
+    raise(
+      k,
+      f,
+      [
+        [twin - 0.01, 8.2],
+        [twin - 0.01, 16.8],
+      ],
+      [shed - 0.1, eaves],
       gault
     )
     // 182 and 181 share one slate roof, which runs into the roof of 183.

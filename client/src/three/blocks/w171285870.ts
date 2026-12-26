@@ -126,7 +126,7 @@ const model: BuildingDetail = {
       sill,
       w: 0.95,
       h: 2.15,
-      fill: (kit, o) => doors(kit, o, { paint, glass: 0.95 }),
+      fill: (kit, o) => doors(kit, o, { paint, glass: 0.85 }),
     })
     eachWall(k, site, p, (w, i, base, ground) => {
       const g = ground(w / 2)

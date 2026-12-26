@@ -227,7 +227,7 @@ const model: BuildingDetail = {
         for (const s of [0, w]) {
           const run = Math.hypot(top - s, ridge - eaves),
             tilt = Math.atan2(ridge - eaves, Math.abs(top - s))
-          k.box((s + top) / 2, (eaves + ridge) / 2 + 0.03, 0.05, run, 0.16, 0.1, iron, 0, 0, s ? -tilt : tilt)
+          k.box((s + top) / 2, (eaves + ridge) / 2 + 0.03, 0.04, run, 0.16, 0.1, iron, 0, 0, s ? -tilt : tilt)
         }
       } else if (i === 0) walling(k, box(0, base, w, eaves), gault, [pane(2.2, g + 3.9), pane(2.2, g + 6.6)])
       else {
