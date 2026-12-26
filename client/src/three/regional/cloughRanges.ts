@@ -129,7 +129,7 @@ function pavilion(
       [(x0 + x1) / 2, 12.05],
       [x1 - 0.28, 10],
     ],
-    { floor: 9.6, caps: [undefined, tile] }
+    { floor: 9.6, caps: [tile, tile] }
   )
 }
 
@@ -188,7 +188,7 @@ function middle(k: Kit, p: Vec2[], base: number) {
       [(a[0] + h[0]) / 2, 12.05],
       [h[0] - 0.25, 10],
     ],
-    { floor: 9.6, caps: [undefined, tile] }
+    { floor: 9.6, caps: [tile, tile] }
   )
   oriel(
     k,
@@ -385,7 +385,7 @@ export function ranges(k: Kit, p: Vec2[], base: number) {
   roof(
     k,
     'x',
-    west + 0.4,
+    west - 2,
     p[21][0] - 0.1,
     [
       [back - 0.35, 8.25],
@@ -637,7 +637,20 @@ export function westWing(k: Kit, p: Vec2[], base: number) {
       { floor: 7 }
     )
   gable((e + w) / 2 + 4.25, 3.1, 8.6, 11.3)
-  gable((e + w) / 2 - 3.15, 4.25, 8.6, 12.4)
+  roof(
+    k,
+    'z',
+    n + 0.3,
+    n + 6,
+    [
+      [w - 0.42, 7.5],
+      [(e + w) / 2 - 3.15, 12.4],
+      [(e + w) / 2 + 1.1, 8.6],
+    ],
+    { floor: 7, caps: [red, undefined] }
+  )
+  // Boarded soffit under the tiles on the court side.
+  k.box(p[61][0] + 0.2, 6.4, (p[62][1] + back) / 2, 0.48, 0.07, back - p[62][1], '#5d5348')
   roof(
     k,
     'x',
@@ -736,10 +749,7 @@ export function eastWing(k: Kit, p: Vec2[], base: number) {
     ],
     [centre - 39.6]
   )
-  side(k, [e, n], [w, n], () => {
-    for (const x of [42.2, 37]) k.box(centre - x, 9.2, -0.17, 5.2, 1.75, 0.34, red)
-    k.box(centre - 39.6, 10.02, -0.1, 0.5, 0.12, 0.44, dusky)
-  })
+  side(k, [e, n], [w, n], () => k.box(centre - 39.6, 10.02, -0.1, 0.5, 0.12, 0.44, dusky))
   string(k, [[e, p[52][1]], p[53], p[54]], 6.62)
   // West side to the court, the mirror of the other wing.
   wall(k, p[53], p[54], base, 8.7, red, (d) => {
@@ -776,6 +786,8 @@ export function eastWing(k: Kit, p: Vec2[], base: number) {
     { floor: 7, caps: [undefined, undefined] }
   )
   wall(k, [w + 2.6, p[54][1]], [inner, p[54][1]], 6.4, 8.7, red)
+  k.box(inner - 0.2, 6.4, (p[55][1] + back) / 2, 0.48, 0.07, back - p[55][1], '#5d5348')
+  k.box(e + 0.16, 7.72, (n + s) / 2, 0.42, 0.07, s - n - 0.6, '#5d5348')
   // Two ridges run through the wing, with a flat between them.
   roof(
     k,
@@ -789,7 +801,7 @@ export function eastWing(k: Kit, p: Vec2[], base: number) {
       [41.9, 12.1],
       [e + 0.35, 7.75],
     ],
-    { floor: 6.4, caps: [undefined, red] }
+    { floor: 6.4, caps: [red, red] }
   )
   deck(k, 38.2, 40.9, -16.6, -9, 12.42)
   for (const [z, t] of [

@@ -70,8 +70,9 @@ export const cloughSolids: Solid[] = [
   ...leaves.flatMap((line, i) => solidLine('clough-gate-' + i, line, 0.08, railTop)),
   ...hedgeRun.lines.flatMap((line, i) => solidLine('clough-hedge-' + i, line, hedgeRun.depth, hedgeRun.height)),
   ...seats.map(([u, v], i) => solidBox('clough-seat-' + i, inPlan, u, v, 1.8, 0.62, 0.8)),
-  // Only the tall holly is dense enough to stop a walker.
-  solidPost('clough-holly', inPlan(shrubs[12][0], shrubs[12][1]), 1.3, 2.6, cloughFrame.yaw),
+  ...shrubs
+    .filter(([, , , h]) => h > 1.05)
+    .map(([u, v, w, h], i) => solidPost('clough-shrub-' + i, inPlan(u, v), w * 0.66, h * 0.8, cloughFrame.yaw)),
   ...hoops.flatMap(({ from, to, count }, i) =>
     Array.from({ length: count }, (_, j) => {
       const t = (j + 0.5) / count

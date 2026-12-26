@@ -340,7 +340,7 @@ export function diningHall(k: Kit, p: Vec2[], base: number) {
       spike(k, s * (w / 2 - 0.3), 8.16, -0.05, 0.95)
     }
     wavy(k, 0.1, 8, { half: 3.75, rise: 4.35, plaque: false, broad: true })
-    k.box(0.1, 9.55, 0.015, 2.1, 3.7, 0.06, rubbed)
+    k.box(0.1, 9.55, 0, 2.1, 3.7, 0.04, rubbed)
     panes(k, 0.1, 7.05, 1.62, 2.55, 3, 5, { cill: true })
     const r = 0.81,
       rim = arc(0.1, 9.6, r, 0.72, 0, Math.PI, 10)
@@ -355,7 +355,7 @@ export function diningHall(k: Kit, p: Vec2[], base: number) {
   const west = w0[0] + 0.1
   side(k, [west, north - 0.1], [west, w0[1]], (w) => {
     k.box(0, (6 + 8.1) / 2, -0.17, w, 2.1, 0.34, red)
-    k.box(w / 2 - 1.2, (base + 6) / 2, -0.17, 2.4, 6 - base, 0.34, rubbed)
+    k.box(w / 2 - 2.1, (base + 6) / 2, -0.17, 4.2, 6 - base, 0.34, rubbed)
     wavy(k, 0.1, 8, { half: 3.75, rise: 4.35, plaque: false, broad: true })
     k.box(w / 2 - 0.3, 7.3, -0.05, 0.6, 1.5, 0.5, rubbed)
     k.box(w / 2 - 0.3, 8.1, -0.05, 0.72, 0.12, 0.62, dusky)
@@ -447,6 +447,7 @@ export function link(k: Kit, p: Vec2[], base: number, behind: number) {
     [1, 0, 0]
   )
   deck(k, b[0] - 0.05, p[31][0] + 0.2, -1.6, 0.4, 4.6)
+  wall(k, [b[0] - 0.1, -1.6], [p[31][0] + 0.2, -1.6], 4.5, terrace, red)
   for (const x of lights)
     k.at(x, 0, z + 0.1, 0, () => {
       k.box(0, 5.65, -0.32, 1.42, 2.4, 0.66, white)
