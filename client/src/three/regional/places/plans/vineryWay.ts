@@ -15,17 +15,16 @@ export const kerbs: Record<string, Record<-1 | 1, Edge>> = {
     // South-east
     [-1]: [
       [0, 2.95, 4.43],
-      [7.4, 2.95, 4.43],
-      [7.6, 2.95, 9.5],
+      [5, 2.95, 4.43],
+      [7.5, 2.95, 9.5],
       // Behind the large tree at the corner
-      [10.2, 2.95, 9.5],
-      [12.8, 7.4, 9.5],
+      [11.8, 2.95, 9.5],
+      [14.4, 7.4, 9.5],
       [74, 7.4, 9.5],
       [76, 7.4, 9.1],
       [96.6, 7.4, 9.1],
       [99.6, 2.95, 9.1],
-      [100.3, 2.95, 9.1],
-      [100.5, 2.95, 4.43],
+      [102.4, 2.95, 4.43],
       [107.7, 2.95, 4.43],
     ],
     1: [
@@ -46,6 +45,9 @@ export const mouths: Record<-1 | 1, Vec2[]> = {
     [103.1, 107.7],
   ],
 }
+
+/** Double yellow lines round the corner of number 1, https://www.geograph.org.uk/photo/7818869. */
+export const lines: [side: -1 | 1, from: number, to: number][] = [[1, 91, 103]]
 
 export default {
   ways: Object.keys(kerbs),
