@@ -54,6 +54,7 @@ import { riverDoor } from '../three/regional/magdalenePlan'
 import { lodgeGate } from '../three/regional/parkerPlan'
 import { kitchenGate } from '../three/regional/places/plans/kitchenBridge'
 import { screenGate } from '../three/regional/selwynPlan'
+import { passageWalk } from '../three/regional/shortStreetPlan'
 import { stationThresholds } from '../three/stationAccess'
 import { visibleWall, fountain, cafe, chairs, marketFurniture } from '../three/CitySurface'
 import { pembrokeRoute } from '../three/pembrokePlan'
@@ -1108,6 +1109,8 @@ function grid() {
       [1309.3, -214.8],
       [1367.5, -226.8],
     ],
+    // The arch under 6 Short Street.
+    passageWalk,
   ] satisfies Vec2[][])
     stroke(line, 1, false, 'fitted')
   // The Westcott House courts are reached behind All Saints’ Church. The gap

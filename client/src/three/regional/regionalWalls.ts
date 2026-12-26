@@ -113,6 +113,8 @@ import { romseyMillSolids } from './romseyMillPlan'
 import { houseSolids, wcSolids } from './hemingfordPlan'
 import { romseyLandmarkSolids } from './romseyLandmarksPlan'
 import { seymourSolids } from './seymourPlan'
+import { pikesWalkSolids } from './pikesWalkPlan'
+import { shortStreetSolids } from './shortStreetPlan'
 
 // What walkers and routes have to go round in the eight newer districts:
 // walls, hedges, railings, shut gates, posts and seats. None is on the map.
@@ -293,4 +295,7 @@ export const regionalWalls = [
   ...millRoadEastSolids,
   ...romseyLandmarkSolids,
   ...laneSolids,
+  // The bay and steps of 1 Short Street, and the bollards and gate of Pike's Walk.
+  ...shortStreetSolids,
+  ...pikesWalkSolids,
 ]

@@ -129,6 +129,8 @@ import { arcade as kingStreetArcade, arcadeCeiling, kingStreetNorthRings } from 
 import { eightBRing, nineARing, nineRing } from './places/plans/conistonEnd'
 import { yardRings } from './places/plans/hintonYard'
 import { combRings } from './edenBackwayPlan'
+import { cornerId as pikesCorner, cornerRing as pikesCornerRing } from './pikesWalkPlan'
+import { passageCeiling, passageId, passageRing } from './shortStreetPlan'
 
 // The map draws one outline for all storeys. These buildings stand open below
 // or beside an upper floor, so walkers need the outline of the lower walls.
@@ -524,3 +526,7 @@ for (const [id, ring] of yardRings) openRings.set(id, ring)
 for (const [id, walls] of romseyLandmarkRings) openRings.set(id, walls)
 // The villas and Burleigh House stand behind the mapped line of their fronts, and the canopy of the building society is open.
 for (const [id, ring] of northRings) openRings.set(id, ring)
+// The way under 6 Short Street, and the door across the corner of 96 King Street.
+openRings.set(passageId, passageRing)
+overhead.push(passageCeiling)
+openRings.set(pikesCorner, pikesCornerRing)
