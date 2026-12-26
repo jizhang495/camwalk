@@ -112,14 +112,18 @@ export default {
         floors: 3,
         eaves: 9.01,
         ridge: 10.888,
+        // The 2.1 m service passage w853003471 meets edge 6 at 10.05 m
+        // and runs to the survey point between courtyard edges 3 and 4.
+        widths: { 6: [2.65, 2.65, 2.65, 4.2, 2.993, 2.993, 2.993, 2.993, 2.993] },
+        sizes: { T: [3.82, 2.1, 0] },
         walls: {
           0: ['JFP', 'wFF'],
           1: ['wPPgPww', 'FFFDwLw'],
           2: ['PWgWP', 'PFDwP'],
-          3: ['wPP', 'wUP'],
-          4: ['Pww', 'wFw'],
+          3: ['wPP', 'wF.'],
+          4: ['Pww', '.Fw'],
           5: ['FP'],
-          6: ['FwBPFwBPF', 'FwFPFDFPF'],
+          6: ['FwBPFwBPF', 'FwFTFDFPF'],
           7: ['FBFwPFBF', 'FFFDwFFF'],
           9: ['wPJ', 'wFw'],
           10: ['PFBFgFBFP', 'PFFwDwFFP'],

@@ -6,7 +6,7 @@ import views from '../../client/src/geo/regionalBlockViews.json'
 import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
 import { axisHeight, radius } from '../../client/src/three/motor'
 import { headroom } from '../../client/src/three/regional/estatePlan'
-import { blockPlans } from '../../client/src/three/regional/homeBlockPlan'
+import { along, blockPlans } from '../../client/src/three/regional/homeBlockPlan'
 import { roofPieces } from '../../client/src/three/regional/homeBlockPaint'
 import { homePlans } from '../../client/src/three/regional/homePlan'
 import { placeHomes } from '../../client/src/three/regional/places'
@@ -86,11 +86,35 @@ test('Flats and workshops have complete elevations and a roof over each mapped v
   }
 })
 
+test('The courtyard exit at Scholars Walk spans the survey point between two walls', () => {
+  const { walls } = blockPlans.get('w135673335')!.volumes[0]
+  const entry = walls.find((w) => w.source.includes(6))!
+  const drive = entry.openings.find((o) => o.letter === 'T')!
+  const [left, right] = [3, 4].map((edge) => {
+    const wall = walls.find((w) => w.source.includes(edge))!
+    const exit = wall.openings.find((o) => o.letter === 'O')
+    assert.ok(exit, 'solid wall over the drive on edge ' + edge)
+    assert.equal(exit.top, drive.top)
+    assert.equal(exit.low, drive.low)
+    return [along(wall, exit.x - exit.w / 2), along(wall, exit.x + exit.w / 2)]
+  })
+  assert.ok(distance(left[1], right[0]) < 0.001)
+  assert.ok(Math.abs(distance(left[0], right[1]) - drive.w) < 0.001)
+})
+
 test('The mapped drives through the blocks stay open in both directions', () => {
   for (const id of [
     'w916405693', // Michaelmas Place
     'w1575582589', // Beagle Road
     'w1450145320', // Falmouth Avenue
+    'w1460179537', // Howes Place
+    'w1460179575',
+    'w1460179587',
+    'w1460179540',
+    'w853003471', // Scholars Walk
+    'w884938059', // Great Northern Road
+    'w1463200873', // Appleton Way
+    'w1549980787', // French’s Loft
     'w273502118', // Signet Court
     'w839847053',
     // The walls of the arch at St Bartholomew’s Court diverge. A thin wedge
