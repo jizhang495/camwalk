@@ -1,5 +1,6 @@
 import { yorkMarksRings } from './yorkMarksPlan'
 import { millId, millRing } from './romseyMillPlan'
+import { janesCeilings, janesRings } from './janesCourtPlan'
 import { annsCeilings } from './annsCourtPlan'
 import { libraryCeilings } from './annsLibraryPlan'
 import { catharineRings } from './catharinePlan'
@@ -382,3 +383,6 @@ export const tallWalls = new Map([[dolby, 11]])
 for (const [id, walls] of yorkMarksRings) openRings.set(id, walls)
 // The council flats beside East Road stand back below their access decks.
 for (const [id, walls] of flatsRings) openRings.set(id, walls)
+// Open car ports under 27 and 18 Janes Court.
+for (const [id, walls] of janesRings) openRings.set(id, walls)
+overhead.push(...janesCeilings)
