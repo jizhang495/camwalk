@@ -1000,6 +1000,7 @@
   {"id":"w155223752","name":"Girton College Chapel","pos":[-2289.4,-2652.6],"view":[-2277.25,-2667.35],"pitch":0.1998,"aliases":[],"connected":true,"partOf":"w155223719"},
   {"id":"w155223753","name":"Girton College Library","pos":[-2217,-2621],"view":[-2237,-2639],"pitch":0.1628,"aliases":[],"connected":true,"partOf":"w155223719"},
   {"id":"w155223757","name":"Girton College Dining Hall","pos":[-2292,-2733],"view":[-2278.95,-2753.75],"pitch":0.2676,"aliases":["Main Hall"],"connected":true,"partOf":"w155223719"},
+  {"id":"w1564060125","name":"Scholars’ Garden Pavilion, St John’s College","pos":[-364.6,-555.4],"view":[-370.6,-550],"pitch":-0.0223,"aliases":["Scholars’ Garden","St John’s College Scholars’ Garden"],"connected":true},
   {"id":"w1571385430","name":"Pebble Yard","pos":[1037.9,-1161.8],"view":[1034.6,-1142.8],"pitch":0.027,"aliases":[],"connected":true},
   {"id":"w157556168","name":"Peterhouse Hall","pos":[57.4,379.5],"view":[53.2,370.4],"pitch":0.3199,"aliases":["Peterhouse Old Court","Peterhouse dining hall"],"connected":true},
   {"id":"w157556170","name":"Low range by Fen Court, Peterhouse","pos":[9.3,352.1],"view":[8.5,350.4],"pitch":0.1687,"aliases":[],"connected":true,"partOf":"w157556168"},

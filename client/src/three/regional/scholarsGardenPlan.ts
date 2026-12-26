@@ -10,7 +10,7 @@ const south: Vec2 = [-371.2, -547.2],
 export const pavilion = {
   /** The mapped outline is the edge of the roof. */
   w: Math.hypot(north[0] - south[0], north[1] - south[1]),
-  d: 2.68,
+  d: 2.75,
   /** From the edge of the roof to the walls. */
   over: 0.33,
   floor: 0.2,
