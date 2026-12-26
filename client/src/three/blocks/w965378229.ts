@@ -151,7 +151,11 @@ const model: BuildingDetail = {
         const grade = (o.ridge - o.eaves) / (o.at + 0.32),
           back = o.at + (o.ridge - (valley > 0 ? nine.eaves : 0)) / grade,
           ridgeLeft = r0 ? l : left(o.at) - 0.16
-        pitch(k, [at(l, o.eaves, -0.32), at(r, o.eaves, -0.32), at(r, o.ridge, o.at), at(ridgeLeft, o.ridge, o.at)], tile)
+        pitch(
+          k,
+          [at(l, o.eaves, -0.32), at(r, o.eaves, -0.32), at(r, o.ridge, o.at), at(ridgeLeft, o.ridge, o.at)],
+          tile
+        )
         pitch(
           k,
           [
@@ -236,7 +240,12 @@ const model: BuildingDetail = {
       k.box(great, 12.75, -4.45, 1.18, 0.7, 2.12, brown)
       stack(k, great, -4.45, 1.2, 2.14, 13.0, 13.35, brown, 5)
       stack(k, s1 - 0.05, -11.6, 0.8, 0.7, 9.9, 11.05, brown, 2)
-      verge(k, at(-0.17, nine.eaves - 0.08, -0.32), at(left(nine.at) - 0.17, nine.ridge - 0.08, nine.at), gutter)
+      verge(
+        k,
+        at(-0.17, nine.eaves - 0.08, -0.32),
+        at(left(nine.at) - 0.17, nine.ridge - 0.08, nine.at),
+        gutter
+      )
     })
 
     // The side towards the Round Church, from the far end to the street corner.

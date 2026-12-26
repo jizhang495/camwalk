@@ -31,7 +31,15 @@ export function posts(k: Kit, list: Post[], foot: (s: number) => number, paint: 
 }
 
 /** Fascia over the posts, with its cornice under a strip of lead. */
-export function fascia(k: Kit, l: number, r: number, low: number, high: number, paint: string, breaks: number[] = []) {
+export function fascia(
+  k: Kit,
+  l: number,
+  r: number,
+  low: number,
+  high: number,
+  paint: string,
+  breaks: number[] = []
+) {
   const x = (l + r) / 2,
     w = r - l
   k.box(x, (low + high) / 2, -0.09, w, high - low, 0.22, paint)
@@ -49,7 +57,15 @@ export function archedLights(
   l: number,
   r: number,
   n: number,
-  { foot, sill, head, z, paint, riser, glow = 'shopWindow:#b3a37f' }: {
+  {
+    foot,
+    sill,
+    head,
+    z,
+    paint,
+    riser,
+    glow = 'shopWindow:#b3a37f',
+  }: {
     foot: number
     sill: number
     head: number
@@ -90,7 +106,15 @@ export function squareLights(
   l: number,
   r: number,
   n: number,
-  { foot, sill, head, z, paint, riser, glow }: {
+  {
+    foot,
+    sill,
+    head,
+    z,
+    paint,
+    riser,
+    glow,
+  }: {
     foot: number
     sill: number
     head: number
@@ -118,7 +142,16 @@ export function squareLights(
 }
 
 /** One glazed door in a painted frame. */
-export function shopDoor(k: Kit, l: number, r: number, foot: number, head: number, z: number, paint: string, glow: string) {
+export function shopDoor(
+  k: Kit,
+  l: number,
+  r: number,
+  foot: number,
+  head: number,
+  z: number,
+  paint: string,
+  glow: string
+) {
   const x = (l + r) / 2,
     w = r - l,
     y = foot + 2.05

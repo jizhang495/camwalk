@@ -29,7 +29,7 @@ import type { BuildingDetail } from './types'
 // https://commons.wikimedia.org/wiki/File:Forecourt_and_Porters_Lodge_-_geograph.org.uk_-_1012092.jpg (11 October 2008)
 // https://www.geograph.org.uk/photo/908689 (2008, end towards the street)
 // https://www.geograph.org.uk/photo/6671367 (24 September 2019)
-// https://www.geograph.org.uk/photo/8247188 (dormers towards Bridge Street)
+// https://www.geograph.org.uk/photo/8247188 (4 February 2026, dormers towards Bridge Street)
 // Roof heights follow the lidar survey. No photograph shows the west end beside the
 // east range or the whole wall to Bridge Street, so their windows are estimates.
 const rise = 1.16,
@@ -43,7 +43,7 @@ const main: Slope = { z: over, y: eave, rise },
 const green = 'enamel:#2f4a42',
   doors = 'enamel:#a3c9bf',
   doorEdge = 'enamel:#7faea2',
-  oak = 'matte:#76583a',
+  oak = 'matte:#584029',
   dark = '#2b2724',
   leadGrey = 'metal:#8b9093'
 
@@ -81,13 +81,13 @@ export default {
     /** How far the roof of each side has come in from its wall at a height. */
     const inset = (i: number, y: number) =>
       i === 7 ? 0 : i === 1 ? (y - swept.y) / rise - swept.z : (y - main.y) / rise - main.z
-    /** Where the roofs of side i - 1 and side i meet at a height. */
-    const corner = (i: number, y: number): Point => {
+    /** Where the roofs of side i - 1 and side i meet at a height, or one roof and the WALL of a side. */
+    const corner = (i: number, y: number, wall?: number): Point => {
       const [f, g] = [(i + n - 1) % n, i % n].map((j) => {
         const [a, b] = side(j),
           w = Math.hypot(b[0] - a[0], b[1] - a[1]),
           u = [(b[0] - a[0]) / w, (b[1] - a[1]) / w],
-          d = inset(j, y)
+          d = j === wall ? 0 : inset(j, y)
         return { x: a[0] + d * u[1], z: a[1] - d * u[0], u }
       })
       const t = ((g.x - f.x) * g.u[1] - (g.z - f.z) * g.u[0]) / (f.u[0] * g.u[1] - f.u[1] * g.u[0])
@@ -105,19 +105,36 @@ export default {
           cut = door === undefined ? [] : [light(door, 1.62, g, 2.42, 0, 0)]
         pierced(k, 0, w, g, eave + 0.04, maufeBrick, [...list.map(hole), ...cut])
         for (const o of list) stoneLights(k, o)
-        const runs = door === undefined ? [[0, w]] : [[0, door - 0.98], [door + 0.98, w]]
+        const runs =
+          door === undefined
+            ? [[0, w]]
+            : [
+                [0, door - 0.98],
+                [door + 0.98, w],
+              ]
         for (const [a, b] of runs)
           if (b > a + 0.05) k.box((a + b) / 2, (g + 0.34) / 2, 0.012, b - a, 0.34 - g, 0.05, plinthStone)
         for (const [x, size] of dormers) copperDormer(k, x, size, 4.42, 5.72, main)
         for (const x of pipes) lanternPipe(k, x, g + 0.1, 2.75)
         gutter(k, -0.1, w + 0.1, eave - 0.06, over + 0.05)
-        quad(k, [w, eave - 0.03, over], [0, eave - 0.03, over], [0, eave - 0.03, 0], [w, eave - 0.03, 0], '#4b3830')
+        quad(
+          k,
+          [w, eave - 0.03, over],
+          [0, eave - 0.03, over],
+          [0, eave - 0.03, 0],
+          [w, eave - 0.03, 0],
+          '#4b3830'
+        )
       })
     const width = (i: number) => Math.hypot(side(i)[1][0] - side(i)[0][0], side(i)[1][1] - side(i)[0][1])
 
     openShed(k)
     wall(2, [{ x: 1.75, w: 1.5, sill: 1.35, head: 2.2, n: 3 }], { pipes: [0.28] })
-    wall(3, [{ x: 4.25, w: 2.35, sill: 1.4, head: 2.22, n: 3 }], { dormers: [[1.75, 1.75]], pipes: [5.95], door: 1.25 })
+    wall(3, [{ x: 4.25, w: 2.35, sill: 1.4, head: 2.22, n: 3 }], {
+      dormers: [[1.75, 1.75]],
+      pipes: [5.95],
+      door: 1.25,
+    })
     along(k, ...side(3), () => porch(k, 1.25, foot(3)))
     wall(4, [
       { x: 2.1, w: 1.7, sill: 1.35, head: 2.2, n: 2 },
@@ -131,13 +148,23 @@ export default {
       spot = (i: number) => 2 + (i * (long - 4)) / (bays - 1)
     wall(
       6,
-      Array.from({ length: 6 }, (_, i) => ({ x: (spot(2 * i) + spot(2 * i + 1)) / 2, w: 1.5, sill: 1.6, head: 2.35, n: 2 })),
+      Array.from({ length: 6 }, (_, i) => ({
+        x: (spot(2 * i) + spot(2 * i + 1)) / 2,
+        w: 1.5,
+        sill: 1.6,
+        head: 2.35,
+        n: 2,
+      })),
       { dormers: Array.from({ length: bays }, (_, i) => [spot(i), 1.95]), pipes: [0.4, long / 2, long - 0.5] }
     )
-    wall(8, [
-      { x: 2.3, w: 1.5, sill: 1.35, head: 2.2, n: 2 },
-      { x: 6.4, w: 1.5, sill: 1.35, head: 2.2, n: 2 },
-    ], { dormers: [[4.4, 1.6]] })
+    wall(
+      8,
+      [
+        { x: 2.3, w: 1.5, sill: 1.35, head: 2.2, n: 2 },
+        { x: 6.4, w: 1.5, sill: 1.35, head: 2.2, n: 2 },
+      ],
+      { dormers: [[4.4, 1.6]] }
+    )
     wall(0, [{ x: width(0) / 2, w: 1.1, sill: 1.35, head: 2.2, n: 2 }])
 
     // Tiled slopes on every side but the west, round a flat roof of lead.
@@ -169,18 +196,34 @@ export default {
         }
       pitch(
         k,
-        [at(-turn(0), brim), at(w + turn(2), brim), at(w, 0), corner(2, eave), corner(2, top), corner(1, top), corner(1, eave), at(0, 0)],
+        [
+          at(-turn(0), brim),
+          at(w + turn(2), brim),
+          at(w, 0),
+          corner(2, eave, 2),
+          corner(2, eave),
+          corner(2, top),
+          corner(1, top),
+          corner(1, eave),
+          corner(1, eave, 0),
+          at(0, 0),
+        ],
         maufeTile
       )
     }
     const flat = p.map((_, i) => corner(i, top))
-    for (const [a, b, c] of ShapeUtils.triangulateShape(flat.map(([x, , z]) => new Vector2(x, z)), []))
+    for (const [a, b, c] of ShapeUtils.triangulateShape(
+      flat.map(([x, , z]) => new Vector2(x, z)),
+      []
+    ))
       k.tri(flat[a], flat[c], flat[b], leadGrey)
     flat.forEach((a, i) => {
       const b = flat[(i + 1) % n]
       if (i !== 7) strip(k, [a[0], top + 0.03, a[2]], [b[0], top + 0.03, b[2]], 0.13, 0.2, copperShade)
     })
-    along(k, ...side(4), (w) => brickStack(k, w / 2 + 1.5, -6.2, 0.95, 1.5, top + 0.2, 8.9, { z: 0, y: top - 7, rise: 1.16 }))
+    along(k, ...side(4), (w) =>
+      brickStack(k, w / 2 + 1.5, -6.2, 0.95, 1.5, top + 0.2, 8.9, { z: 0, y: top - 7, rise: 1.16 })
+    )
 
     /** Cart bays, then sliding doors, under a timber beam. */
     function openShed(k: Kit) {
@@ -194,9 +237,17 @@ export default {
         panel(k, l, r, g, head + 0.12, -deep, 'paintedStock:#dcd6c6')
         k.at(l, 0, 0, Math.PI / 2, () => panel(k, 0, deep, g, head + 0.12, 0, maufeBrick))
         k.at(r, 0, 0, -Math.PI / 2, () => panel(k, -deep, 0, g, head + 0.12, 0, maufeBrick))
-        quad(k, [l, head + 0.1, -deep], [r, head + 0.1, -deep], [r, head + 0.1, 0], [l, head + 0.1, 0], 'matte:#8b7a62')
-        for (let s = 1.35; s < r; s += 1.2) k.box(s, head + 0.02, -deep / 2 - 0.1, 0.1, 0.16, deep - 0.25, 'matte:#5d4c3a')
-        k.box(w / 2, head + 0.12, -half, w - 0.02, 0.26, 2 * half - 0.02, green)
+        quad(
+          k,
+          [l, head + 0.1, -deep],
+          [r, head + 0.1, -deep],
+          [r, head + 0.1, 0],
+          [l, head + 0.1, 0],
+          'matte:#8b7a62'
+        )
+        for (let s = 1.35; s < r; s += 1.2)
+          k.box(s, head + 0.02, -deep / 2 - 0.1, 0.1, 0.16, deep - 0.25, 'matte:#5d4c3a')
+        k.box(w / 2, head + 0.08, -half, w - 0.02, 0.34, 2 * half - 0.02, green)
         k.box(w / 2, (head + low) / 2 + 0.17, brim / 2 - 0.02, w, 0.05, brim, '#4b3830')
         panel(k, 0, w, head + 0.2, low + brim * rise - 0.02, 0.004, '#4b3830')
         k.box(l / 2, (g + head) / 2, -0.1, l, head - g, 0.2, maufeBrick)
@@ -204,7 +255,6 @@ export default {
           k.box(s, (g + head) / 2, -half, 2 * half - 0.04, head - g, 2 * half - 0.04, green)
           k.box(s, g + 0.2, -half, 2 * half, 0.5, 2 * half, plinthStone)
           k.box(s, head - 0.12, -half, 0.9, 0.16, 0.18, green)
-          // A shelf of tools and a lamp make the back of each bay legible.
         }
         for (const s of [l + 2.4, ...posts.map((v) => v + 2.35)]) {
           k.box(s, head - 0.09, -deep / 2, 0.16, 0.08, 1.1, 'light:#f2ead2')
@@ -236,7 +286,7 @@ export default {
       for (const s of both) {
         k.box(x + s * 0.89, (g + h) / 2, -0.08, 0.18, h - g, 0.26, maufeStone)
         k.box(x + s * 0.4, (g + 0.05 + h) / 2, -0.29, 0.79, h - g - 0.05, 0.06, oak)
-        for (const y of [0.55, 1.25, 1.95]) k.box(x + s * 0.4, y, -0.25, 0.7, 0.52, 0.03, 'matte:#836443')
+        for (const y of [0.55, 1.25, 1.95]) k.box(x + s * 0.4, y, -0.25, 0.7, 0.52, 0.03, 'matte:#654b32')
         k.box(x + s * 0.09, 1.08, -0.22, 0.035, 0.3, 0.05, 'metal:#a08a5a')
       }
       k.box(x, h + 0.07, -0.08, 1.96, 0.16, 0.26, maufeStone)

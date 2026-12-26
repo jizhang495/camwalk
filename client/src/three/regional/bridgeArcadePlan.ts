@@ -64,12 +64,7 @@ export const bridgeArcadeOpen = new Map<Feature, OpenFloor>()
   const nine = site(nineId),
     pearce = site(pearceId)
   const row = (F: ReturnType<typeof axes>, posts: Post[]) =>
-    posts.map(([l, r]) => [
-      F.map([l, 0]),
-      F.map([r, 0]),
-      F.map([r, thick]),
-      F.map([l, thick]),
-    ])
+    posts.map(([l, r]) => [F.map([l, 0]), F.map([r, 0]), F.map([r, thick]), F.map([l, thick])])
   // A resurvey of the map leaves the walk closed until this plan follows it.
   if (nine?.points.length === 6 && pearce?.points.length === 8) {
     const p = nine.points,

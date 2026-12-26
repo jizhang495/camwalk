@@ -69,7 +69,13 @@ function range(
     pipes = [],
     dormers = [],
     plinth = true,
-  }: { arches?: RoundArch[]; tall?: number[]; pipes?: number[]; dormers?: [number, number][]; plinth?: boolean } = {}
+  }: {
+    arches?: RoundArch[]
+    tall?: number[]
+    pipes?: number[]
+    dormers?: [number, number][]
+    plinth?: boolean
+  } = {}
 ) {
   const holes: Light[] = [
     ...list.map(opening),
@@ -141,7 +147,17 @@ function archDoor(k: Kit, o: RoundArch, z: number) {
   }
   k.box(x, spring, z, w, 0.09, 0.07, steel)
   for (const s of both) {
-    steelLight(k, x + (s * r) / 2 - r / 2 + 0.05, x + (s * r) / 2 + r / 2 - 0.05, 0.42, spring - 0.08, z, 2, 4, s + 3)
+    steelLight(
+      k,
+      x + (s * r) / 2 - r / 2 + 0.05,
+      x + (s * r) / 2 + r / 2 - 0.05,
+      0.42,
+      spring - 0.08,
+      z,
+      2,
+      4,
+      s + 3
+    )
     k.box(x + (s * r) / 2, foot + 0.24, z + 0.01, r - 0.12, 0.34 - foot, 0.04, '#2c2622')
     k.box(x + s * 0.07, 1.05, z + 0.05, 0.03, 0.36, 0.05, 'metal:#9c8a5e')
   }
@@ -284,6 +300,29 @@ export default {
       streetGable(k, p, foot(p[4], p[5]))
       passage(k)
     })
+    // Flags follow the ground from one court to the other.
+    if (k.scope === 'district') {
+      const a = court.map([way.court, 0]),
+        b = yard.map([arch, 0]),
+        run = Math.hypot(b[0] - a[0], b[1] - a[1])
+      k.at(a[0], 0, a[1], Math.atan2(a[1] - b[1], b[0] - a[0]), () =>
+        terrain(k, () => {
+          for (let i = 0; i < 6; i++) {
+            const [l, r] = [i, i + 1].map((j) => (run * j) / 6)
+            k.convexGround(
+              [
+                [l, -half],
+                [l, half],
+                [r, half],
+                [r, -half],
+              ],
+              -0.032,
+              'flags:#c9c0ae'
+            )
+          }
+        })
+      )
+    }
     return true
     /** Brick sides, plaster ceiling and flags of the way through. */
     function passage(k: Kit) {
@@ -295,7 +334,9 @@ export default {
         for (const s of both) {
           const z = s * half
           k.at(0, 0, z, s > 0 ? Math.PI : 0, () =>
-            s > 0 ? panel(k, -run + 0.7, -0.7, low, top, 0, maufeBrick) : panel(k, 0.7, run - 0.7, low, top, 0, maufeBrick)
+            s > 0
+              ? panel(k, -run + 0.7, -0.7, low, top, 0, maufeBrick)
+              : panel(k, 0.7, run - 0.7, low, top, 0, maufeBrick)
           )
         }
         const c: Point[] = [
@@ -316,25 +357,6 @@ export default {
               for (const y of [0.1, 0.9, 1.7]) k.box(x, y, s * (half - 0.05), 0.86, 0.04, 0.025, steel)
           }
       })
-      if (k.scope === 'district')
-        along(k, a, b, (run) =>
-          terrain(k, () => {
-            const n = 6
-            for (let i = 0; i < n; i++) {
-              const [l, r] = [i, i + 1].map((j) => -0.7 + ((run + 1.4) * j) / n)
-              k.convexGround(
-                [
-                  [l, -half],
-                  [l, half],
-                  [r, half],
-                  [r, -half],
-                ],
-                -0.036,
-                'flags:#c9c0ae'
-              )
-            }
-          })
-        )
     }
     /** Tiled slopes from both eaves up to one ridge that bends towards Bridge Street. */
     function roof(k: Kit, p: Vec2[]) {
@@ -410,7 +432,15 @@ function southGable(k: Kit, a: Vec2, b: Vec2, foot: number) {
       block(k, e - 0.24, e + 0.24, -0.42, 0.04, eave - 0.5, eave + 0.02, headerBrick)
       // Wedges of stone tie the slabs into the brick.
       for (const t of [0.36, 0.68])
-        k.box(e + (mid - e) * t + s * 0.02, eave + 0.3 + (high - eave - 0.3) * t - 0.24, 0.012, 0.3, 0.42, 0.03, maufeStone)
+        k.box(
+          e + (mid - e) * t + s * 0.02,
+          eave + 0.3 + (high - eave - 0.3) * t - 0.24,
+          0.012,
+          0.3,
+          0.42,
+          0.03,
+          maufeStone
+        )
     }
     k.box(mid, high + 0.08, -0.16, 0.44, 0.16, 0.54, plinthStone)
   })
@@ -444,7 +474,16 @@ function streetGable(k: Kit, p: Vec2[], foot: number) {
       // Brick on edge along the slopes, over corbelled kneelers.
       strip(k, [e, eave + 0.36, -0.2], [mid, high + 0.04, -0.2], 0.12, 0.6, headerBrick)
       for (const [i, y] of [-0.5, -0.32, -0.14, 0.04].entries())
-        block(k, e - 0.1 - i * 0.06, e + 0.1 + i * 0.06, -0.5, 0.03 + i * 0.012, eave + y, eave + y + 0.18, headerBrick)
+        block(
+          k,
+          e - 0.1 - i * 0.06,
+          e + 0.1 + i * 0.06,
+          -0.5,
+          0.03 + i * 0.012,
+          eave + y,
+          eave + y + 0.18,
+          headerBrick
+        )
       block(k, e - 0.3, e + 0.3, -0.5, 0.08, eave + 0.22, eave + 0.42, headerBrick)
     }
     // The breast narrows in two steps to the stack over the ridge.

@@ -42,7 +42,8 @@ function archWindow(k: Kit, o: Hole) {
     z = -0.17,
     t = 0.075
   plate(k, outline(o), [], glass, z)
-  for (const s of sides) k.box(x + s * (w / 2 - t / 2), (sill + spring) / 2, z + 0.03, t, spring - sill, 0.09, white)
+  for (const s of sides)
+    k.box(x + s * (w / 2 - t / 2), (sill + spring) / 2, z + 0.03, t, spring - sill, 0.09, white)
   for (const y of [sill + t / 2, spring]) k.box(x, y, z + 0.03, w - 0.02, t, 0.09, white)
   k.box(x, sill + (h - 0.04) / 2, z + 0.03, t, h - 0.04, 0.08, white)
   const n = 8,
@@ -63,7 +64,15 @@ function archWindow(k: Kit, o: Hole) {
     )
   }
   for (const s of sides) {
-    k.box(x + (s * w) / 4, (sill + spring) / 2 + (w / 2) * 0.35, z + 0.02, 0.028, spring - sill + w * 0.35, 0.05, white)
+    k.box(
+      x + (s * w) / 4,
+      (sill + spring) / 2 + (w / 2) * 0.35,
+      z + 0.02,
+      0.028,
+      spring - sill + w * 0.35,
+      0.05,
+      white
+    )
     k.box(x + (s * w) / 4, sill + (spring - sill) * 0.5, z + 0.02, w / 2 - t, 0.028, 0.05, white)
   }
   k.box(x, sill - 0.05, 0.03, w + 0.24, 0.1, 0.2, trim)
@@ -166,7 +175,11 @@ const model: BuildingDetail = {
       end = 43.9,
       low = eaves - 0.12,
       over = 0.26
-    pitch(k, [at(-over, low, 0.1), at(left(end) - over, low, end), at(s1, ridge, end), at(apex, ridge, 0.1)], roof)
+    pitch(
+      k,
+      [at(-over, low, 0.1), at(left(end) - over, low, end), at(s1, ridge, end), at(apex, ridge, 0.1)],
+      roof
+    )
     pitch(
       k,
       [at(w + over, low, 0.1), at(right(end) + over, low, end + 0.5), at(s1, ridge, end), at(apex, ridge, 0.1)],
@@ -209,7 +222,8 @@ const model: BuildingDetail = {
       for (let i = 0; i < 4; i++) window(27 + i * 3.8, 2.05)
       downpipe(k, 25, f, eaves - 0.2, dark, 0.1)
     })
-    const gableTop = (s: number) => ridge - ((ridge - eaves) * Math.abs(s - s1)) / (s < s1 ? s1 - left(end) : right(end) - s1)
+    const gableTop = (s: number) =>
+      ridge - ((ridge - eaves) * Math.abs(s - s1)) / (s < s1 ? s1 - left(end) : right(end) - s1)
     wall(p[1], p[2], (run, f) => {
       const cut = q[1][0] - s1
       plate(

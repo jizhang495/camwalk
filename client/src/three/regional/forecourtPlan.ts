@@ -26,7 +26,8 @@ const toward = (a: Vec2, b: Vec2, m: number): Vec2 => {
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
 }
 /** Both ends of the gable wall behind the breast. */
-export const gableEnds = (p: Vec2[]) => [toward(p[4], p[3], breast.out), toward(p[5], p[6], breast.out)] as const
+export const gableEnds = (p: Vec2[]) =>
+  [toward(p[4], p[3], breast.out), toward(p[5], p[6], breast.out)] as const
 
 /** Cart shed of the low range: open bays, then sliding doors, measured along its front. */
 export const shed = { l: 0.12, r: 14.5, end: 24.3, deep: 4.8, posts: [5, 9.75], half: 0.16, clear: 2.36 }
