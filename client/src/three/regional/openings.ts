@@ -102,6 +102,7 @@ import { anLacRing } from './anLacPlan'
 import { vineryHomesRing } from './vineryPlan'
 import { hawkesRing } from './hawkesPlan'
 import { perneCornerRing } from './perneCornerPlan'
+import { kiteRings } from './kiteOpenings'
 import { zimbabweId, zimbabweRing } from './zimbabwePlan'
 import { linnettCeilings, sturtonRings } from './sturtonHallsPlan'
 import { matthewsVillaRings } from './matthewsVillaPlan'
@@ -433,6 +434,8 @@ for (const [id, outline] of mewsRings) openRings.set(id, outline)
 
 // The walls of An Lac House stand back under wide eaves, which the map takes for its outline.
 openRings.set('w133058848', anLacRing)
+// The carport of Denmore Lodge is open, and 49 New Square stands back from one end of its outline.
+for (const [id, ring] of kiteRings) openRings.set(id, ring)
 // Car ports under the boarded links of 188 to 196 Vinery Road.
 openRings.set('w133271222', vineryHomesRing)
 

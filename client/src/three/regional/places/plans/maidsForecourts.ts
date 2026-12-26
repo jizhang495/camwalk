@@ -31,7 +31,7 @@ export const yard: Yard = {
     { kind: 'wall', line: [...front, piers[0]], height: 1.2, tint: wall, coping: 'gault:#7d6f57' },
     { kind: 'wall', line: [piers[1], [991.9, -459.6], [990.4, -465]], height: 1.2, tint: wall, coping: 'gault:#7d6f57' }, // prettier-ignore
     { kind: 'leaves', line: [[990.1, -466.2], [988.9, -471]], height: 2, tint: '#4f6b39' }, // prettier-ignore
-    { kind: 'leaves', line: [[965.5, -457.4], [965.3, -469.5]], height: 1.8, tint: '#587542' }, // prettier-ignore
+    { kind: 'leaves', line: [[965.5, -457.4], [965.3, -468.9]], height: 1.8, tint: '#587542' }, // prettier-ignore
   ],
   cars: [
     parked(at(0.6, -5.4), at(0.6, 0), 3),

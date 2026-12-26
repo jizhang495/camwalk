@@ -951,6 +951,8 @@ const gardenWalks = new Set([
   'w1007077607',
   // The lane between 50 and 52 Maids' Causeway, at an angle to the grid.
   'w3986813',
+  // Brunswick Walk, 2.2 m wide between its garden walls and the rails of the common.
+  'w3986922',
   // Mud Lane, where its south end slants between two corners 2 m apart.
   'w147495422',
   // The alley beside the old warehouse of Ship Lane and the lanes behind Richmond Terrace.

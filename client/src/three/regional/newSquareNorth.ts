@@ -380,6 +380,8 @@ export function newSquareCorner(k: Kit, site: Feature) {
     // Towards Willow Walk: one broad sash on each floor and a small one, as in 2021.
     side(n, q, [upper(3.1, 1.5), lower(3.1, 1.5), upper(6.4, 0.7), lower(6.4, 0.7)], (o) => sash(o, o.w > 1.2 ? 4 : 2))
     side(q, party)
+    // A slit beside the terrace shows the side wall.
+    side(party, a)
     // Slates: hips to the round corner, a level ridge towards the terrace.
     const o = 0.24
     const out = (v: Vec2, c: Vec2): Point => {
