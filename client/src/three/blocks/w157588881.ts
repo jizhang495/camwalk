@@ -7,7 +7,7 @@ import type { BuildingDetail } from './types'
 // https://historicengland.org.uk/listing/the-list/list-entry/1402090
 // https://www.cambridge2000.com/cambridge2000/html/0006/P6171366.html
 const lime = 'plaster:#eee6d5',
-  wood = 'wood:#302820',
+  wood = '#302820',
   paint = '#f2f1df',
   clay = 'slate:#ad7555',
   lead = 'metal:#858783',

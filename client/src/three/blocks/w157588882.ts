@@ -14,8 +14,8 @@ import type { BuildingDetail } from './types'
 const id = 'w157588882'
 const milk = '#f6f0df',
   umber = 'paintedStock:#54473e',
-  mint = 'wood:#b4ccbc',
-  spruce = 'wood:#212824',
+  mint = '#b4ccbc',
+  spruce = '#212824',
   gilt = 'metal:#d6ad69',
   whiteBrick = 'stock:#cebe9f',
   greenGlass = 'glass:#49524f',
@@ -62,7 +62,7 @@ function garment(k: Kit, x: number, y: number, colour: string, suit = false) {
   const top = y + (suit ? 0.962 : 0.605)
   if (suit) k.cyl(x, y - 0.255, 0.115, 0.023, 0.028, 0.71, gilt, 6)
   k.box(x, (top + y) / 2, 0.109, 0.421, top - y, 0.086, colour)
-  k.cyl(x, top + 0.039, 0.116, 0.079, 0.071, 0.102, 'wood:#d4b996', 7)
+  k.cyl(x, top + 0.039, 0.116, 0.079, 0.071, 0.102, '#d4b996', 7)
   for (const s of sides) {
     k.box(x + s * 0.244, top - 0.273, 0.104, 0.123, suit ? 0.697 : 0.389, 0.091, colour, 0, 0, s * 0.16)
     if (suit) k.tri([x + s * 0.139, top, 0.166], [x, top - 0.422, 0.166], [x, top, 0.166], milk)
@@ -284,7 +284,7 @@ function collegeSide(k: Kit, w: number, stair: boolean) {
     // The college plan places H and G on the west wall facing Johns’.
     if (stair && (i === 1 || i === 3)) {
       k.box(u, 1.543, 0.06, 1.675, 3.142, 0.138, ashlar)
-      k.box(u, 1.466, 0.139, 1.363, 2.966, 0.071, 'wood:#51372c')
+      k.box(u, 1.466, 0.139, 1.363, 2.966, 0.071, '#51372c')
       k.box(u, 1.778, 0.183, 1.055, 1.847, 0.051, 'leaded:#5b6165')
       k.box(u + 0.477, 1.13, 0.211, 0.103, 0.198, 0.051, gilt)
     } else lights(k, u, 1.957, 1.292, 1.947, 2, ashlar)

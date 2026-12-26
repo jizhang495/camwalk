@@ -29,7 +29,7 @@ function bellcote(k: Kit) {
     k.box(s * 0.463, 4.806, 0, 1.081, 0.084, 2.027, lead, 0, 0, -s * 0.419)
   }
   k.box(0, 4.518, 0, 1.871, 0.153, 1.924, cream)
-  k.box(0, 4.378, 0, 1.219, 0.139, 0.209, 'wood:#55422e')
+  k.box(0, 4.378, 0, 1.219, 0.139, 0.209, '#55422e')
   k.cyl(0, 4.243, 0, 0.046, 0.051, 0.199, bronze, 8)
   k.cyl(0, 4.063, 0, 0.112, 0.159, 0.238, bronze)
   k.cyl(0, 3.901, 0, 0.151, 0.251, 0.129, bronze)
@@ -74,7 +74,7 @@ function climber(k: Kit, x: number, side: number) {
   for (let i = 0; i < 6; i++) {
     const y = i * 0.401
     const next = x + 0.164 * Math.sin(1.307 * i + side)
-    k.rod(last, y, 0.079, next, y + 0.413, 0.079, 0.016, 'wood:#624431', 5)
+    k.rod(last, y, 0.079, next, y + 0.413, 0.079, 0.016, '#624431', 5)
     leafCard(
       k,
       (u, v) => [next + u * 0.158 + (i % 2 ? 1 : -1) * v * 0.225, y + 0.259 + 0.383 * v, 0.114 + v * 0.047],
@@ -109,7 +109,7 @@ export default {
         // Side doors at the short crossing of the two mapped passages.
         k.at(side * 0.674, 0, -0.092, (-side * Math.PI) / 2, () => {
           k.box(0, 1.084, 0.015, 1.161, 2.177, 0.054, stone)
-          k.box(0, 1.018, 0.046, 0.994, 2.047, 0.048, 'wood:#563827')
+          k.box(0, 1.018, 0.046, 0.994, 2.047, 0.048, '#563827')
           k.box(0, 1.546, 0.082, 0.786, 0.808, 0.031, 'leaded:#59656b')
           k.box(0.372, 0.964, 0.109, 0.117, 0.041, 0.073, 'metal:#c89b53')
         })

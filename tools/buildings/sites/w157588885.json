@@ -10,6 +10,11 @@
       "name": "Service yard roof profile",
       "source": "https://environment.data.gov.uk/spatialdata/lidar-composite-digital-surface-model-last-return-dsm-1m/wcs?service=WCS&version=2.0.1&request=GetCapabilities",
       "windows": "Environment Agency 1 m surface less terrain, TL4055, flight 11 December 2019. A narrow level strip against Johns’ stands about 2.7 m above the yard. Much of the wider western part returns ground level."
+    },
+    {
+      "name": "Two-part outline beside Johns’ Building",
+      "source": "https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-822-1/dissemination/pdf/cambridg3-297749_1.pdf#page=13",
+      "windows": "Richard Newman, Cambridge Archaeological Unit report 1375, September 2017, figure 1. Between the Ramsden Building label and the Master’s Lodge the plan separates the long projection against Johns’ from a shorter strip on the west. It does not establish the height of that enclosure."
     }
   ],
   "issues": [

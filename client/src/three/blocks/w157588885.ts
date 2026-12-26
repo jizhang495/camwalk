@@ -6,7 +6,7 @@ import { drain } from './garretWindows'
 // Johns’. Keep the stepped west perimeter as the enclosing yard wall.
 const brick = 'brick:#bf886f',
   coping = 'stone:#c2af90',
-  timber = 'wood:#514939',
+  timber = '#514939',
   grey = 'metal:#756d60'
 export default {
   id: 'w157588885',
@@ -42,7 +42,7 @@ export default {
       for (const s of [-1, 1]) {
         k.box(s * 0.677, 1.114, 0.12, 1.33, 2.245, 0.097, timber)
         for (let i = -3; i <= 3; i++)
-          k.box(s * 0.677 + i * 0.171, 1.124, 0.171, 0.154, 2.151, 0.032, 'wood:#62604f')
+          k.box(s * 0.677 + i * 0.171, 1.124, 0.171, 0.154, 2.151, 0.032, '#62604f')
         for (const y of [0.352, 1.927]) k.box(s * 1.002, y, 0.185, 0.656, 0.069, 0.034, 'metal:#2a2c28')
         k.box(s * 0.104, 1.072, 0.202, 0.057, 0.197, 0.069, 'metal:#36352e')
       }

@@ -90,7 +90,7 @@ export default {
       // The entrance is at the survey break on the inside of the L.
       cornice(k, w, h, ashlar)
       k.box(-1.436, 1.611, 0.063, 1.813, 3.241, 0.156, ashlar)
-      k.box(-1.436, 1.522, 0.146, 1.428, 3.09, 0.07, 'wood:#4e2d23')
+      k.box(-1.436, 1.522, 0.146, 1.428, 3.09, 0.07, '#4e2d23')
       k.box(-1.436, 2.017, 0.191, 1.132, 1.593, 0.067, 'leaded:#605653')
       k.box(-0.897, 1.077, 0.203, 0.064, 0.318, 0.073, 'metal:#e0bc79')
       hobsonBay(k, 0.92, true)
