@@ -31,6 +31,7 @@ import { millRoadEastSolids } from './millRoadEastPlan'
 import { napierSolids } from './napierPlan'
 import { timberSolids } from './timberWorksPlan'
 import { aucklandSolids } from './aucklandPlan'
+import { montrealSolids } from './montrealMewsPlan'
 import { newParkSolids } from './newParkPlan'
 import { cloughSolids } from './cloughPlan'
 import { courtSolids } from './chapelCourtLevels'
@@ -268,6 +269,7 @@ export const regionalWalls = [
   ...newmarketNorthSolids,
   ...napierSolids,
   ...aucklandSolids,
+  ...montrealSolids,
   ...newParkSolids,
   ...romseyShopSolids,
   ...romseyMillSolids,

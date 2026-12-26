@@ -23,6 +23,7 @@ import {
 } from './napierPlan'
 import { lichfieldHouseRings } from './lichfieldHousesPlan'
 import { aucklandCeilings, aucklandRings } from './aucklandPlan'
+import { montrealCeilings, montrealRings } from './montrealMewsPlan'
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
@@ -315,6 +316,8 @@ openRings.set(napierRow.id, napierRing)
 openRings.set(cobbleNorth.id, northRing)
 // The flats of Bailey Mews and Auckland Court have ways through them, and three neighbours open ground floors.
 for (const [id, ring] of aucklandRings) openRings.set(id, ring)
+// Two ways lead under Montreal Mews and one under Ashtead Court.
+for (const [id, ring] of montrealRings) openRings.set(id, ring)
 // The rounded house at 35 New Square stands outside the mapped line, and the
 // dome of the toilets on Midsummer Common covers a walk round their walls.
 openRings.set(newSquareCorner.id, cornerRing)
@@ -450,6 +453,8 @@ overhead.push(...flatsCeilings)
 overhead.push(...napierCeilings)
 // The rooms over the open ways of Bailey Mews, Auckland Court and the synagogue.
 overhead.push(...aucklandCeilings)
+// The rooms over the drives of Montreal Mews and Ashtead Court.
+overhead.push(...montrealCeilings)
 
 // The zinc canopy over the west doors of the Maxwell Centre, and the cheek on
 // each side of it, as modelled in blocks/w390253291.ts.
