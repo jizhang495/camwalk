@@ -123,8 +123,8 @@ export function brunswickTerrace(k: Kit, site: Feature) {
         [mid + jetty, h - 0.05],
         [mid + jetty + deep - mid, n],
       ]
-      gable(k, [r, jetty], [r, -deep], j < 3 ? g + 5 : base, line(e - 0.05, g + rear - 0.05), ends)
-      gable(k, [l, -deep], [l, jetty], j ? heights[j - 1] + 5 : base, [[0, g + rear - 0.05], [deep - mid, h - 0.05], [deep + jetty, e - 0.05]], ends) // prettier-ignore
+      gable(k, [r, jetty], [r, -deep], j < 3 ? Math.min(g, heights[j + 1]) + 2.3 : base, line(e - 0.05, g + rear - 0.05), ends)
+      gable(k, [l, -deep], [l, jetty], j ? Math.min(g, heights[j - 1]) + 2.3 : base, [[0, g + rear - 0.05], [deep - mid, h - 0.05], [deep + jetty, e - 0.05]], ends) // prettier-ignore
       // Pale edge of the tiles where the roof steps.
       for (const x of [l, r]) for (const [p, q] of [[P(x, e - 0.22 * fall, O), P(x, h, -mid)], [P(x, g + rear - 0.2 * back, -deep - 0.2), P(x, h, -mid)]]) k.rod(p[0], p[1] - 0.03, p[2], q[0], q[1] - 0.03, q[2], 0.04, '#b3b1a8', 4) // prettier-ignore
       k.box((l + r) / 2, e - 0.1, O - 0.02, r - l, 0.1, 0.12, '#8b8d8c')
