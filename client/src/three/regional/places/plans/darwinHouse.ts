@@ -29,6 +29,6 @@ export default {
     [...on(darwin, 0.6, -11.8), 6.4, 3.6, 'Betula'],
     [...on(darwin, 3.2, -11.8), 5.6, 3.2, 'Betula'],
   ],
-  walls: [...walls, ['planters', [planters[0], planters[4]], 0.7, 1.35]],
+  walls: [...walls, ['planters', [on(darwin, 5.4, -2.9), on(darwin, 12, -2.9)], 0.7, 1.35]],
   solids,
 } satisfies PlacePlan

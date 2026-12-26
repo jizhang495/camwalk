@@ -14,8 +14,18 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/797176 (2007).
 // Measured: parapets, slates, stacks and rear parts in the Environment Agency survey of 11 December 2019.
 // Estimates: the rear, and the emblem on the hanging signs, which is left out.
-const cream: Look = { brick: coat('render:#e8dfc6'), red: coat('render:#e8dfc6'), stone: '#8b8986', frame: '#9a9893' },
-  grey: Look = { brick: coat('painted:#8d918c'), red: coat('painted:#858a85'), stone: '#7d817d', frame: '#d9d7cf' },
+const cream: Look = {
+    brick: coat('render:#e8dfc6'),
+    red: coat('render:#e8dfc6'),
+    stone: '#8b8986',
+    frame: '#9a9893',
+  },
+  grey: Look = {
+    brick: coat('painted:#8d918c'),
+    red: coat('painted:#858a85'),
+    stone: '#7d817d',
+    frame: '#d9d7cf',
+  },
   rough: Look = { brick: coat('gault:#857a65'), red: coat('gault:#92866d'), stone: '#8d8471', frame: '#e9e6dc' }
 const joinery = '#8b8986',
   plinth = '#33363a',
@@ -26,7 +36,8 @@ const split = 13.1,
 /** Window with a grey surround. */
 const light = (x: number, w: number, low: number, top: number): Sash => ({ x, w, low, top, head: 'none', deep: 0.09, frame: joinery }) // prettier-ignore
 const trim = (k: Kit, { x, w, low, top }: Sash) => {
-  for (const s of [-1, 1]) k.box(x + s * (w / 2 + 0.035), (low + top) / 2, 0.01, 0.07, top - low + 0.1, 0.05, joinery)
+  for (const s of [-1, 1])
+    k.box(x + s * (w / 2 + 0.035), (low + top) / 2, 0.01, 0.07, top - low + 0.1, 0.05, joinery)
   k.box(x, top + 0.035, 0.012, w + 0.14, 0.07, 0.054, joinery)
 }
 
@@ -80,6 +91,7 @@ function west(k: Kit, ground: (u: number) => number) {
   stack(k, { u: [2.2, 4.1], v: [3.1, 4.3], foot: 7, top: 9.9, brick: rough.brick, flare: 0.13, pots: 6, high: 0.62, tint: '#6f6a62' }) // prettier-ignore
   stack(k, { u: [7.5, 8.15], v: [3.5, 4.4], foot: 7.4, top: 9.7, brick: rough.brick, flare: 0.09, pots: 1, high: 0.45, tint: '#8f8375' }) // prettier-ignore
   // Kitchen and store round the small yard.
+  front(k, [-1.1, 7.5], [0, 7.5], 3.75, rough)
   range(k, { u: [-1.1, 6.5], v: [7.5, 11.25], look: rough, eaves: 3.75, skip: ['front'], sashes: { back: [{ x: 2, w: 1.2, low: 1.2, top: 2.4 }, { x: 5.4, w: 1.2, low: 1.2, top: 2.4 }], right: [{ x: 2, w: 0.9, low: 1.2, top: 2.4 }] } }) // prettier-ignore
   range(k, { u: [9.9, split + 0.02], v: [7.5, 12.2], look: rough, eaves: 4.05, skip: ['front', 'right'], doors: { back: [{ x: 1.6, w: 1, foot: 0, top: 2.15, deep: 0.12 }] }, more: { back: () => k.box(1.6, 1.07, -0.1, 1, 2.14, 0.05, '#4d5654') }, sashes: { left: [{ x: 2.3, w: 1, low: 1.2, top: 2.4 }] } }) // prettier-ignore
 }
@@ -115,7 +127,11 @@ function board(k: Kit, x: number, y: number, w: number, h: number) {
     })
     const style = { font: '"Gill Sans","Gill Sans MT","Trebuchet MS",sans-serif', weight: 700, border: false }
     k.sign(-0.05, 0.6, 0.062, 0.95, 0.4, 'THE', '#151617', gold, 0, { ...style, height: 0.85 })
-    k.sign(0, 0.05, 0.062, 3.05, 0.62, 'BURLEIGH', '#151617', gold, 0, { ...style, height: 0.9, tracking: 0.02 })
+    k.sign(0, 0.05, 0.062, 3.05, 0.62, 'BURLEIGH', '#151617', gold, 0, {
+      ...style,
+      height: 0.9,
+      tracking: 0.02,
+    })
     k.sign(0, -0.56, 0.062, 1.7, 0.52, 'ARMS', '#151617', gold, 0, { ...style, height: 0.88 })
     k.rod(-1.3, b + 0.2, 0.26, 1.3, b + 0.2, 0.26, 0.045, '#1d1e1f', 6)
     for (const s of [-1, 0, 1]) k.rod(s, b + 0.22, 0, s, b + 0.2, 0.26, 0.016, '#1d1e1f', 4)
@@ -173,7 +189,11 @@ export default {
     const g = grade(k, b, pub)
     placed(k, pub, () => {
       west(k, (u) => g(u, -0.25))
-      east(k, (u) => g(u, -0.25), (x) => g(W + 0.3 - 0.067 * x, x))
+      east(
+        k,
+        (u) => g(u, -0.25),
+        (x) => g(W + 0.3 - 0.067 * x, x)
+      )
     })
     return true
   },

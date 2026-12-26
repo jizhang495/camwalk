@@ -1,6 +1,16 @@
 import type { Kit } from '../kit'
 import { coat, door, endWall, front, gutter, iron, panel, placed, railings, roof, stack, type Look, type Sash, type Vec2 } from '../regional/causewayParts' // prettier-ignore
-import { archedSash, flat, lid, rim, sides, skirt, splay, spread, stoneLights } from '../regional/defrevilleParts'
+import {
+  archedSash,
+  flat,
+  lid,
+  rim,
+  sides,
+  skirt,
+  splay,
+  spread,
+  stoneLights,
+} from '../regional/defrevilleParts'
 import { boards, soot } from '../regional/newmarketNorthParts'
 import { gableBay, gableFrom, gableFront, gableTo, houseArea, houseBay, houseFront, housePorch, mansion } from '../regional/newmarketNorthPlan' // prettier-ignore
 import { downpipe, ring } from '../regional/tenisonMasonry'
@@ -15,7 +25,12 @@ import type { BuildingDetail } from './types'
 // Measured: the lines of both fronts, the bays, parapet, ridge and stacks in the Environment Agency
 // survey of 11 December 2019.
 // Estimates: the west half beyond the porch, both flanks and the rear.
-const buff: Look = { brick: coat('gault:#b5a47c'), red: coat('gault:#bfae86'), stone: '#c9b78f', frame: '#f3f1ea' }
+const buff: Look = {
+  brick: coat('gault:#b5a47c'),
+  red: coat('gault:#bfae86'),
+  stone: '#c9b78f',
+  frame: '#f3f1ea',
+}
 const ketton = '#d3c5a6',
   shade = '#bfae8b',
   stone = flat(ketton),
@@ -33,8 +48,8 @@ const rear = (x: number, low: number, head: number, w = 1): Sash => ({ x, w, low
 function pedimented(k: Kit, x: number, low: number, head: number, round: boolean) {
   const w = 1.12
   for (const s of [-1, 1]) {
-    k.box(x + s * (w / 2 + 0.12), (low + head) / 2, 0.02, 0.24, head - low + 0.1, 0.12, ketton)
-    k.box(x + s * (w / 2 + 0.04), (low + head) / 2, 0.05, 0.05, head - low, 0.1, shade)
+    k.box(x + s * (w / 2 + 0.126), (low + head) / 2, 0.02, 0.24, head - low + 0.1, 0.12, ketton)
+    k.box(x + s * (w / 2 + 0.035), (low + head) / 2, 0.055, 0.05, head - low, 0.1, shade)
     k.box(x + s * (w / 2 + 0.1), low - 0.36, 0.07, 0.2, 0.34, 0.2, ketton)
   }
   k.box(x, low - 0.1, 0.1, w + 0.66, 0.16, 0.32, ketton)
@@ -90,7 +105,13 @@ function storey(k: Kit, l: number, low: number, head: number, end: number, light
   panel(k, 0, l, from, low - 0.16, 0, stone)
   rim(k, l, low - 0.16, low, 0.12, ketton)
   for (const t of [0.28, 0.72]) k.box(l * t, low - 0.28, 0.06, 0.12, 0.22, 0.14, shade)
-  stoneLights(k, l, low, head, lights, { stone: ketton, pier: 0.24, middle: 0.24, frame: '#f3f1ea', deep: 0.16 })
+  stoneLights(k, l, low, head, lights, {
+    stone: ketton,
+    pier: 0.24,
+    middle: 0.24,
+    frame: '#f3f1ea',
+    deep: 0.16,
+  })
   for (const x of [0.12, l - 0.12]) k.box(x, (low + head) / 2, 0.004, 0.1, head - low - 0.1, 0.04, shade)
   panel(k, 0, l, head, end, 0, stone)
   rim(k, l, head + 0.12, head + 0.2, 0.05, ketton)
@@ -213,7 +234,8 @@ function gable(k: Kit) {
           turn = Math.atan2(dy, dx),
           n = Math.round(size / 0.21)
         const at = (t: number, drop: number): Vec2 => [x0 + dx * t + Math.abs(Math.sin(turn)) * drop * Math.sign(dx), y0 + dy * t - Math.abs(Math.cos(turn)) * drop] // prettier-ignore
-        for (let i = 2; i < n - 1; i++) k.box(...at((i + 0.5) / n, 0.44), 0.03, 0.1, 0.13, 0.1, buff.red.tint, 0, 0, turn)
+        for (let i = 2; i < n - 1; i++)
+          k.box(...at((i + 0.5) / n, 0.44), 0.03, 0.1, 0.13, 0.1, buff.red.tint, 0, 0, turn)
         for (const drop of [0.34, 0.54]) k.box(...at(0.5, drop), 0.02, size * 0.86, 0.06, 0.09, buff.red.tint, 0, 0, turn) // prettier-ignore
       }
       quoinStones(k, 0, 1)
@@ -248,16 +270,45 @@ function shell(k: Kit) {
   // West half: a low roof of slates behind the parapet.
   roof(k, { u: [0.2, gableFrom + 1.4], v: [houseFront + 0.3, back], along: 'u', eaves: [9.75, 9.7], ridge: 11.45, at: 10.4, ends: ['plain', 'plain'], over: [0, 0.2], cover: dark, gutter }) // prettier-ignore
   const side: Vec2[] = [[houseFront, top], [4.2, top], [10.4, 11.5], [back, 9.7]] // prettier-ignore
-  endWall(k, 0, -1, side, buff, -0.6, [3, 7.6].flatMap((x) => [rear(x, 5.6, 7.4), rear(x, 1.4, 3.4)]))
+  endWall(
+    k,
+    0,
+    -1,
+    side,
+    buff,
+    -0.6,
+    [3, 7.6].flatMap((x) => [rear(x, 5.6, 7.4), rear(x, 1.4, 3.4)])
+  )
   endWall(k, gableTo, 1, [[gableFront, eaves], [back, eaves]], buff, -0.6, [2, 6.4, 10.6].flatMap((x) => [rear(x, 5.6, 7.4), rear(x, 1.4, 3.4)])) // prettier-ignore
-  endWall(k, gableFrom, -1, [[gableFront, eaves], [houseFront + 0.02, eaves], [back, eaves]], buff)
+  endWall(
+    k,
+    gableFrom,
+    -1,
+    [
+      [gableFront, eaves],
+      [houseFront + 0.02, eaves],
+      [back, eaves],
+    ],
+    buff
+  )
   front(k, [gableTo, back], [gableFrom, back], [[0, eaves], [gableTo - gableFrom - 3.35, ridge], [gableTo - gableFrom, eaves]], buff, { sashes: [1.9, 4.9].flatMap((x) => [rear(x, 9, 10.4, 0.9), rear(x, 5.6, 7.4), rear(x, 1.4, 3.4)]) }) // prettier-ignore
   front(k, [gableFrom, back], [0, back], 9.7, buff, { sashes: [1, 9].flatMap((x) => [rear(x, 5.6, 7.4), rear(x, 1.4, 3.4)]) }) // prettier-ignore
   // Extension of 1981 to 1982 at the rear.
   const plainBuff: Look = { ...buff, brick: coat('gault:#b8aa88') }
   const lights = (n: number, w: number) => Array.from({ length: n }, (_, i) => [[1, 2.4], [4.2, 5.6], [7.4, 8.8]].map(([a, b]): Sash => ({ x: ((i + 0.5) * w) / n, w: 1.2, low: a, top: b, head: 'red' }))).flat() // prettier-ignore
   const [l, r, end] = [2.9, 8.15, 19.75]
-  front(k, [r, end], [l, end], [[0, 10], [2.62, 11.4], [5.25, 10]], plainBuff, { sashes: lights(2, 5.25) })
+  front(
+    k,
+    [r, end],
+    [l, end],
+    [
+      [0, 10],
+      [2.62, 11.4],
+      [5.25, 10],
+    ],
+    plainBuff,
+    { sashes: lights(2, 5.25) }
+  )
   front(k, [r, back], [r, end], 10, plainBuff, { sashes: lights(1, 5.2) })
   front(k, [l, end], [l, back], 10, plainBuff, { sashes: lights(1, 5.2) })
   roof(k, { u: [l, r], v: [back - 2.4, end], along: 'v', eaves: 10, ridge: 11.4, ends: ['plain', 'gable'], over: 0.16, cover: dark, gutter }) // prettier-ignore
@@ -265,7 +316,16 @@ function shell(k: Kit) {
   for (const v of [5.6, 11.4]) {
     stack(k, { u: [gableTo - 1.15, gableTo - 0.25], v: [v - 0.5, v + 0.5], foot: 10.2, top: 15.6, brick: buff.brick, flare: 0.24, pots: 1, high: 0.3, tint: '#b79a6c' }) // prettier-ignore
   }
-  stack(k, { u: [0.1, 0.8], v: [7.2, 9], foot: 9.9, top: 12.6, brick: buff.brick, flare: 0.14, pots: 4, high: 0.45 })
+  stack(k, {
+    u: [0.1, 0.8],
+    v: [7.2, 9],
+    foot: 9.9,
+    top: 12.6,
+    brick: buff.brick,
+    flare: 0.14,
+    pots: 4,
+    high: 0.45,
+  })
 }
 
 export default {

@@ -1,7 +1,7 @@
 import type { Kit } from '../kit'
 import { coat, deck, front, iron, placed, type Look, type Vec2 } from '../regional/causewayParts'
 import { casement, convexSlab, fascia } from '../regional/newmarketNorthModern'
-import { annexe } from '../regional/newmarketNorthPlan'
+import { annexe, piers, walk } from '../regional/newmarketNorthPlan'
 import { downpipe } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
 
@@ -13,12 +13,17 @@ import type { BuildingDetail } from './types'
 // side: the glazed stair with white mullions, the oriel at the corner and the weathervane.
 // Measured: both flat roofs and the cupola in the Environment Agency survey of 11 December 2019.
 // Estimates: the north side, the west end and the south end.
-const brown: Look = { brick: coat('gault:#947150'), red: coat('gault:#947150'), stone: '#eeede8', frame: '#f1f0eb' },
+const brown: Look = {
+    brick: coat('gault:#947150'),
+    red: coat('gault:#947150'),
+    stone: '#eeede8',
+    frame: '#f1f0eb',
+  },
   paint: Look = { ...brown, brick: coat('painted:#eceae3') }
 const W = 20.62,
   D = 9.31,
-  wing = 8.3,
-  end = 30.15,
+  wing = walk.front,
+  end = walk.to,
   high = 9.2,
   low = 6.4,
   base = 3
@@ -44,9 +49,13 @@ function oriel(k: Kit, x: number, w = 1.42) {
   const [l, h] = [3.15, 8.55]
   k.box(x, (l + h) / 2, 0.24, w, h - l, 0.48, '#efeee9')
   k.box(x, h + 0.06, 0.28, w + 0.2, 0.14, 0.66, '#55524d')
-  for (const [a, b] of [[3.95, 5.75], [6.75, 8.45]]) {
+  for (const [a, b] of [
+    [3.95, 5.75],
+    [6.75, 8.45],
+  ]) {
     casement(k, x, w - 0.06, a, b, { z: 0.5, transom: 0.8 })
-    for (const s of [-1, 1]) k.box(x + s * (w / 2 + 0.004), (a + b) / 2, 0.24, 0.02, b - a - 0.14, 0.32, 'glass:#3b4751')
+    for (const s of [-1, 1])
+      k.box(x + s * (w / 2 + 0.004), (a + b) / 2, 0.24, 0.02, b - a - 0.14, 0.32, 'glass:#3b4751')
   }
   for (const y of [3.3, 3.45, 3.6, 3.75, 6, 6.15, 6.3, 6.45, 6.6]) k.box(x, y, 0.485, w, 0.02, 0.02, '#c9c8c2')
 }
@@ -67,7 +76,10 @@ function north(k: Kit) {
   // Upper floor of the same side above the low roof.
   front(k, [wing, D], [0, D], high - 0.45, brown, { base: low - 0.2, doors: [[1.6, 6.9, 8.3], [5.4, 6.9, 8.3]].map(([x, l, t]) => ({ x, w: 1.1, foot: l, top: t, deep: 0.09 })), more: (w) => { casement(k, 1.6, 1.1, 6.9, 8.3); casement(k, 5.4, 1.1, 6.9, 8.3); fascia(k, w, high - 0.5, high + 0.02) } }) // prettier-ignore
   side(k, [0, 0], [W, 0], high, [2.2, 11.4, 14.6, 17.8].flatMap((x): Light[] => [...pair(x), [x, 1.3, 0.95, 2.6, 2]])) // prettier-ignore
-  side(k, [W, 0], [W, D], high, [[4.6, 0.9, 6.9, 8.3], [4.6, 0.9, 4, 5.6]])
+  side(k, [W, 0], [W, D], high, [
+    [4.6, 0.9, 6.9, 8.3],
+    [4.6, 0.9, 4, 5.6],
+  ])
   deck(k, [[0, 0], [W, 0], [W, D], [0, D]], high - 0.06, '#74767a') // prettier-ignore
   // Stair tower on the north side.
   for (const [a, b] of [[[5, 0], [5, -1.9]], [[5, -1.9], [8.8, -1.9]], [[8.8, -1.9], [8.8, 0]]] as [Vec2, Vec2][]) // prettier-ignore
@@ -110,28 +122,59 @@ function south(k: Kit) {
   // Orchard side: brick, the glazed stair, brick with narrow lights, and the oriel at the far corner.
   const stair: Vec2 = [9.9, 13.6],
     out = 1.35
-  side(k, [0, end], [0, D], low, [[3.2, 1.5, 3.75, 5.5, 2], [7, 1.5, 3.75, 5.5, 2], [3.2, 1.5, 0.95, 2.6, 2], [7, 1.5, 0.95, 2.6, 2], [15.4, 0.5, 3.9, 5.4], [17, 0.62, 3.6, 5.5], [15.2, 1.2, 0.5, 2.6], [17.6, 1.9, 0.5, 2.6, 2]], (w) => { // prettier-ignore
-    downpipe(k, w - 1.9, low - 0.5, -0.4, iron, 0.09)
-    // Canted stair: tall panes between white mullions under a dark cap.
-    const line: Vec2[] = [[stair[0], 0], [stair[0] + 0.75, out], [stair[1] - 0.75, out], [stair[1], 0]] // prettier-ignore
-    for (let i = 1; i < line.length; i++) {
-      const [a, b] = [line[i - 1], line[i]],
-        l = Math.hypot(b[0] - a[0], b[1] - a[1])
-      k.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, Math.atan2(a[1] - b[1], b[0] - a[0]), () => {
-        const top = low + 0.35
-        k.box(0, (top + 0.5) / 2, -0.03, l, top - 0.5, 0.04, 'glass:#4b5a63')
-        k.box(0, 0, 0, l + 0.04, 1.1, 0.14, '#ecebe5')
-        const n = i === 2 ? 4 : 2
-        for (let j = 0; j <= n; j++) k.box((j / n - 0.5) * l, (top + 0.5) / 2, 0.03, 0.11, top - 0.5, 0.16, '#efeee9')
-        for (const y of [2.2, 3.9, 5.5]) k.box(0, y, 0.01, l, 0.07, 0.1, '#efeee9')
-        k.box(0, top + 0.12, 0.06, l + 0.2, 0.34, 0.2, '#524f4b')
-      })
+  side(
+    k,
+    [0, end],
+    [0, D],
+    low,
+    [
+      [3.2, 1.5, 3.75, 5.5, 2],
+      [7, 1.5, 3.75, 5.5, 2],
+      [3.2, 1.5, 0.95, 2.6, 2],
+      [7, 1.5, 0.95, 2.6, 2],
+      [15.4, 0.5, 3.9, 5.4],
+      [17, 0.62, 3.6, 5.5],
+      [15.2, 1.2, 0.5, 2.6],
+      [17.6, 1.9, 0.5, 2.6, 2],
+    ],
+    (w) => {
+      // prettier-ignore
+      downpipe(k, w - 1.9, low - 0.5, -0.4, iron, 0.09)
+      // Canted stair: tall panes between white mullions under a dark cap.
+      const line: Vec2[] = [[stair[0], 0], [stair[0] + 0.75, out], [stair[1] - 0.75, out], [stair[1], 0]] // prettier-ignore
+      for (let i = 1; i < line.length; i++) {
+        const [a, b] = [line[i - 1], line[i]],
+          l = Math.hypot(b[0] - a[0], b[1] - a[1])
+        k.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, Math.atan2(a[1] - b[1], b[0] - a[0]), () => {
+          const top = low + 0.35
+          k.box(0, (top + 0.5) / 2, -0.03, l, top - 0.5, 0.04, 'glass:#4b5a63')
+          k.box(0, 0, 0, l + 0.04, 1.1, 0.14, '#ecebe5')
+          const n = i === 2 ? 4 : 2
+          for (let j = 0; j <= n; j++)
+            k.box((j / n - 0.5) * l, (top + 0.5) / 2, 0.03, 0.11, top - 0.5, 0.16, '#efeee9')
+          for (const y of [2.2, 3.9, 5.5]) k.box(0, y, 0.01, l, 0.07, 0.1, '#efeee9')
+          k.box(0, top + 0.12, 0.06, l + 0.2, 0.34, 0.2, '#524f4b')
+        })
+      }
+      k.at(0, 0, 0, 0, () => convexSlab(k, line.map(([x, z]): Vec2 => [x, -z]), low + 0.3, low + 0.62, '#524f4b')) // prettier-ignore
     }
-    k.at(0, 0, 0, 0, () => convexSlab(k, line.map(([x, z]): Vec2 => [x, -z]), low + 0.3, low + 0.62, '#524f4b')) // prettier-ignore
-  })
-  side(k, [0, D], [0, 0], high, [[2.6, 0.6, 3.6, 5.5], [2.6, 0.6, 6.7, 8.3], [2, 1.3, 0.6, 2.6, 2], [4.2, 1.3, 0.6, 2.6, 2]], () => { // prettier-ignore
-    oriel(k, D - 1.15, 1.6)
-  })
+  )
+  side(
+    k,
+    [0, D],
+    [0, 0],
+    high,
+    [
+      [2.6, 0.6, 3.6, 5.5],
+      [2.6, 0.6, 6.7, 8.3],
+      [2, 1.3, 0.6, 2.6, 2],
+      [4.2, 1.3, 0.6, 2.6, 2],
+    ],
+    () => {
+      // prettier-ignore
+      oriel(k, D - 1.15, 1.6)
+    }
+  )
   // Court side: brick over an open walk behind white piers.
   front(k, [wing, D], [wing, end], low - 0.45, brown, {
     base: 2.75,
@@ -140,10 +183,10 @@ function south(k: Kit) {
       for (let i = 0; i < 7; i++) casement(k, 1.6 + i * 2.95, i % 3 ? 0.95 : 0.6, 3.8, 5.45)
       k.box(w / 2, 2.8, 0.03, w, 0.26, 0.1, '#e9e7e0')
       fascia(k, w, low - 0.5, low + 0.02)
-      k.box(w / 2, 1.1, -0.9, w, 3.6, 0.1, '#e4e2da')
-      k.box(w / 2, 2.68, -0.45, w, 0.08, 0.9, '#d9d7cf')
-      k.box(w / 2, -0.06, -0.45, w, 0.14, 0.9, 'stone:#aaa59b')
-      for (let i = 0; i <= 7; i++) k.box(Math.min(w - 0.14, 0.14 + i * 2.95), 1.1, -0.16, 0.26, 3.4, 0.3, '#eeede7')
+      k.box(w / 2, 1.1, -0.95, w - 0.05, 3.6, 0.1, '#e4e2da')
+      k.box(w / 2, 2.68, -0.45, w - 0.05, 0.08, 0.9, '#d9d7cf')
+      k.box(w / 2, -0.06, -0.45, w - 0.05, 0.14, 0.9, 'stone:#aaa59b')
+      for (const x of piers) k.box(x, 1.1, -0.16, 0.26, 3.4, 0.3, '#eeede7')
       for (const x of [2.6, 8.5, 14.4]) {
         k.box(x, 1.05, -0.84, 0.95, 2.1, 0.05, '#3a3f3b')
         k.box(x + 1.5, 1.55, -0.84, 1.3, 1.1, 0.05, 'glass:#3b4751')
@@ -151,6 +194,7 @@ function south(k: Kit) {
       }
     },
   })
+  front(k, [wing, D], [walk.back - 0.05, D], 2.75, paint)
   side(k, [wing, end], [0, end], low, [[2.1, 1.5, 3.75, 5.5, 2], [6, 1.5, 3.75, 5.5, 2], [2.1, 1.5, 0.95, 2.6, 2], [6, 1.5, 0.95, 2.6, 2]]) // prettier-ignore
   deck(k, [[0, D], [wing, D], [wing, end], [0, end]], low - 0.06, '#74767a') // prettier-ignore
 }

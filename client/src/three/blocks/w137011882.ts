@@ -24,13 +24,20 @@ const W = 26.4,
   glass = 'glass:#26313a',
   white = '#f0efeb'
 const slate = coat('slate:#55555a')
-const square = (x: number, low: number, top: number): Sash => ({ x, w: 1.16, low, top, head: 'none', deep: 0.13 })
+const square = (x: number, low: number, top: number): Sash => ({
+  x,
+  w: 1.16,
+  low,
+  top,
+  head: 'none',
+  deep: 0.13,
+})
 const bays: Vec2[] = [[0, 8.75], [8.75, 17.6], [17.6, W]] // prettier-ignore
 const fours = ([a, b]: Vec2, low: number, top: number) => [0.14, 0.38, 0.62, 0.86].map((t) => square(a + (b - a) * (0.03 + t * 0.94), low, top)) // prettier-ignore
 
 /** Strip of windows under the eaves: glass, thin white posts and a sill. */
 function clerestory(k: Kit, w: number, panes: number, low = strip, high = eaves + 0.02) {
-  k.box(w / 2, (low + high) / 2, -0.12, w, high - low, 0.1, glass)
+  k.box(w / 2, (low + high) / 2, -0.12, w - 0.05, high - low, 0.1, glass)
   k.box(w / 2, low + 0.02, 0.03, w + 0.06, 0.1, 0.3, white)
   k.box(w / 2, high - 0.05, -0.03, w, 0.1, 0.12, steel)
   for (let i = 0; i <= panes; i++) k.box((i / panes) * w, (low + high) / 2, -0.04, i % 4 ? 0.06 : 0.11, high - low, 0.1, white) // prettier-ignore
@@ -62,7 +69,8 @@ function face(k: Kit) {
       const w = W - inner
       front(k, [0, 0], [w, 0], head, buff, { doors: [{ x: 4.1, w: 4.2, foot: 0.05, top: 2.7, deep: 0.12 }] })
       k.box(4.1, 1.4, -0.1, 4.2, 2.7, 0.05, glass)
-      for (const x of [2.03, 3.1, 4.1, 5.1, 6.17]) k.box(x, 1.4, -0.05, x === 4.1 ? 0.14 : 0.1, 2.7, 0.08, white)
+      for (const x of [2.03, 3.1, 4.1, 5.1, 6.17])
+        k.box(x, 1.4, -0.05, x === 4.1 ? 0.14 : 0.1, 2.7, 0.08, white)
       for (const y of [0.12, 2.2, 2.72]) k.box(4.1, y, -0.05, 4.2, 0.09, 0.08, white)
       for (const s of [-1, 1]) k.box(4.1 + s * 0.17, 1.15, 0.03, 0.035, 0.9, 0.05, 'metal:#b9bcbd')
       k.box(7.55, 1.75, 0.03, 1.1, 0.5, 0.05, '#eceae4')
@@ -70,7 +78,8 @@ function face(k: Kit) {
       for (const y of [1.84, 1.7]) k.box(7.7, y, 0.06, 0.55, 0.06, 0.01, '#4a4d50')
     })
     k.box(W - 0.12, head / 2, -back / 2 - 0.1, 0.24, head + 0.1, back - 0.2, buff.brick.tint)
-    // Walk under the canopy.
+    // Walk under the canopy, and the ceiling over it.
+    k.box((inner + W) / 2, head + 0.03, -back / 2, W - inner - 0.02, 0.06, back, '#dddbd4')
     k.box((inner + W) / 2, 0.0, -back / 2, W - inner - 0.3, 0.08, back, 'stone:#aca79c')
     // Pipes between the bays, each ending in two raking props.
     for (const x of [bays[0][1], bays[1][1]]) {
@@ -106,7 +115,10 @@ function emblem(k: Kit) {
   const style = { font: 'Arial,Helvetica,sans-serif', weight: 700, border: false, pixelsPerMetre: 420 }
   k.sign(21.12, 8.36, 0.06, 1.15, 0.5, 'THE', 'transparent', '#f5f4f0', 0, { ...style, height: 0.86 })
   k.sign(22.35, 7.93, 0.06, 3.65, 0.5, 'CAMBRIDGE', 'transparent', '#f5f4f0', 0, { ...style, height: 0.86 })
-  k.sign(21.75, 7.52, 0.06, 2.35, 0.3, 'Building Society', 'transparent', '#f5f4f0', 0, { ...style, height: 0.76 })
+  k.sign(21.75, 7.52, 0.06, 2.35, 0.3, 'Building Society', 'transparent', '#f5f4f0', 0, {
+    ...style,
+    height: 0.76,
+  })
   k.rod(18.9, 8.95, 0.42, 24.2, 8.95, 0.42, 0.03, '#33383b', 6)
   for (let i = 0; i < 6; i++) k.rod(19.1 + i, 9.02, 0, 19.1 + i, 8.95, 0.42, 0.015, '#33383b', 4)
 }
@@ -115,12 +127,18 @@ function body(k: Kit) {
   const line: Vec2[] = [[0, eaves], [mid, ridge], [D, eaves]] // prettier-ignore
   // Long roof of slates with wide eaves, dark boards and a flat soffit.
   sectionRoof(k, [-0.9, W + 0.7], [[-1.05, eaves + 0.06], [mid, ridge + 0.12], [D + 0.8, eaves + 0.06]], slate) // prettier-ignore
-  for (const [v, out] of [[-1.05, 1], [D + 0.8, -1]] as const) {
+  for (const [v, out] of [
+    [-1.05, 1],
+    [D + 0.8, -1],
+  ] as const) {
     k.box(W / 2 - 0.1, eaves - 0.03, -v, W + 1.6, 0.2, 0.09, steel)
     k.box(W / 2 - 0.1, eaves - 0.1, -v - out * 0.52, W + 1.6, 0.05, 1.05, '#6e7376')
   }
   for (const u of [-0.9, W + 0.7])
-    for (const [a, b] of [[line[0], line[1]], [line[1], line[2]]]) {
+    for (const [a, b] of [
+      [line[0], line[1]],
+      [line[1], line[2]],
+    ]) {
       const far = a[0] === 0 ? -1.05 : a[0],
         end = b[0] === D ? D + 0.8 : b[0],
         [dy, dv] = [b[1] - a[1], end - far]
@@ -136,7 +154,10 @@ function body(k: Kit) {
   front(k, [W, D], [0, D], strip, buff, { sashes: [...bays].reverse().flatMap(([a, b]) => [...fours([W - b, W - a], 1.05, 2.8), ...fours([W - b, W - a], 5.05, 6.9)]) }) // prettier-ignore
   k.at(W, 0, -D, Math.PI, () => clerestory(k, W, 34))
   // Lower stair blocks at both ends, with a strip of windows round the corner.
-  for (const [l, r, v0, v1] of [[-1.55, 0, 6.9, 14.5], [W, 27.75, 5, 14]] as const) {
+  for (const [l, r, v0, v1] of [
+    [-1.55, 0, 6.9, 14.5],
+    [W, 27.75, 5, 14],
+  ] as const) {
     const side = l < 0 ? -1 : 1,
       top = 8.9
     front(k, [l, v0], [r, v0], top, buff)
@@ -146,7 +167,9 @@ function body(k: Kit) {
     else front(k, [l, v1], [l, v0], top, buff)
     k.at(l, 0, -v0, 0, () => clerestory(k, r - l, 2, top, 10.4))
     k.at(r, 0, -v1, Math.PI, () => clerestory(k, r - l, 2, top, 10.4))
-    k.at(side > 0 ? r : l, 0, side > 0 ? -v0 : -v1, side * (Math.PI / 2), () => clerestory(k, run, 6, top, 10.4))
+    k.at(side > 0 ? r : l, 0, side > 0 ? -v0 : -v1, side * (Math.PI / 2), () =>
+      clerestory(k, run, 6, top, 10.4)
+    )
     roof(k, { u: [Math.min(l, r) - 0.02, Math.max(l, r) + 0.02], v: [v0, v1], along: 'u', eaves: 10.4, ridge: 12.2, ends: side > 0 ? ['plain', 'gable'] : ['gable', 'plain'], over: 0.6, verge: 0.5, cover: slate, board: steel, gutter: steel }) // prettier-ignore
     endWall(k, side > 0 ? r - 0.05 : l + 0.05, side, [[v0, 10.38], [(v0 + v1) / 2, 12.2], [v1, 10.38]], buff, 10.36) // prettier-ignore
   }

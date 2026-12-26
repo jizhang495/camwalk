@@ -2,7 +2,7 @@ import type { Kit } from '../kit'
 import { coat, deck, front, onWall, placed, type Coat, type Look, type Vec2 } from '../regional/causewayParts'
 import { flat } from '../regional/defrevilleParts'
 import { convexSlab } from '../regional/newmarketNorthModern'
-import { darwin } from '../regional/newmarketNorthPlan'
+import { columns, darwin, recess } from '../regional/newmarketNorthPlan'
 import type { BuildingDetail } from './types'
 
 // Darwin House, flats of about 2007 between Kingsley Walk and Midsummer Common.
@@ -45,7 +45,17 @@ function light(k: Kit, [x, w, low, top, rail]: Opening) {
   const n = Math.round(w / 0.12)
   for (let i = 0; i <= n; i++) k.box(x + (i / n - 0.5) * w, low + 0.57, 0.08, 0.016, 0.95, 0.016, steel)
 }
-function wallOf(k: Kit, a: Vec2, b: Vec2, from: number, top: number, look: Look, lights: Opening[] = [], more?: (w: number) => void) { // prettier-ignore
+function wallOf(
+  k: Kit,
+  a: Vec2,
+  b: Vec2,
+  from: number,
+  top: number,
+  look: Look,
+  lights: Opening[] = [],
+  more?: (w: number) => void
+) {
+  // prettier-ignore
   front(k, a, b, top, look, {
     base: from,
     doors: lights.map(([x, w, low, t]) => ({ x, w, foot: low, top: t, deep: 0.13 })),
@@ -87,7 +97,7 @@ function guard(k: Kit, line: Vec2[], y: number) {
     })
 }
 const balcony = (k: Kit, ring: Vec2[], y: number, open: Vec2[]) => {
-  convexSlab(k, ring, y - 0.32, y, steel, '#8b7d6c')
+  convexSlab(k, ring, y - 0.29, y, steel, '#8b7d6c')
   guard(k, open, y)
 }
 
@@ -96,12 +106,10 @@ function corner(k: Kit) {
   const G = 4.35,
     end = 8.7
   // Ground floor stands back under the corner: a white curved wall and a column.
-  const bend: Vec2[] = [0, 0.2, 0.4, 0.6, 0.8, 1].map((t) => [1.3 + 5 * t, 7.5 * (1 - t) ** 2 + 2.6 * (1 - (1 - t) ** 2)]) // prettier-ignore
-  const curve: Vec2[] = [[0.1, 7.6], ...bend]
-  for (let i = 1; i < curve.length; i++) wallOf(k, curve[i - 1], curve[i], base, G, white)
+  for (let i = 1; i < recess.length; i++) wallOf(k, recess[i - 1], recess[i], base, G, white)
+  wallOf(k, [end, 2.6], [end, 0], base, G, dark)
   wallOf(k, [6.3, 2.6], [end, 2.6], base, G, dark, [[1.2, 1.9, F[0], 4]])
-  k.box(0.6, (base + G) / 2, -0.6, 0.38, G - base, 0.38, '#ecebe6')
-  k.box(5.6, (base + G) / 2, -0.35, 0.35, G - base, 0.35, '#ecebe6')
+  for (const [u, v, wide] of columns) k.box(u, (base + G) / 2, -v, wide, G - base, wide, '#ecebe6')
   convexSlab(k, [[0, 0], [end, 0], [end, 7.6], [0, 7.6]], G - 0.02, G + 0.06, '#d8d5cc') // prettier-ignore
   const low = G + 0.02
   // Brick above, with timber and glass behind the balconies at the corner.
@@ -111,16 +119,35 @@ function corner(k: Kit) {
       for (let i = 0; i < 16; i++) for (const x of [0.45, 3.75]) if (x < w) k.box(x, y + 0.1 + i * 0.15, 0.015, 0.66, 0.14, 0.03, i % 3 ? timber : '#9c7e5c') // prettier-ignore
   }
   wallOf(k, [0, 0], [end, 0], low, roofS, buff, uppers, boarded)
-  wallOf(k, [0.1, 7.6], [0, 0], low, roofS, buff, [[5.6, 2.4, F[1], F[1] + 2.35], [5.6, 2.4, F[2], F[2] + 2.35], [2, 1.5, F[1], F[1] + 2.3], [2, 1.5, F[2], F[2] + 2.3]], () => { // prettier-ignore
-    for (const y of [F[1], F[2]]) for (let i = 0; i < 16; i++) k.box(7.15, y + 0.1 + i * 0.15, 0.015, 0.7, 0.14, 0.03, i % 3 ? timber : '#9c7e5c') // prettier-ignore
-  })
+  wallOf(
+    k,
+    [0.1, 7.6],
+    [0, 0],
+    low,
+    roofS,
+    buff,
+    [
+      [5.6, 2.4, F[1], F[1] + 2.35],
+      [5.6, 2.4, F[2], F[2] + 2.35],
+      [2, 1.5, F[1], F[1] + 2.3],
+      [2, 1.5, F[2], F[2] + 2.3],
+    ],
+    () => {
+      // prettier-ignore
+      for (const y of [F[1], F[2]]) for (let i = 0; i < 16; i++) k.box(7.15, y + 0.1 + i * 0.15, 0.015, 0.7, 0.14, 0.03, i % 3 ? timber : '#9c7e5c') // prettier-ignore
+    }
+  )
   // South side to the low link: brick with windows and small balconies.
   wallOf(k, [0.1, 16], [0.1, 7.6], base, roofS, buff, [F[0], F[1], F[2]].flatMap((y): Opening[] => [[2, 1.5, y, y + 2.3, y > 2], [6, 1.5, y, y + 2.3, y > 2]])) // prettier-ignore
   for (const y of [F[1], F[2]]) {
     const o = 1.9
     balcony(k, [[-o, -o], [4.35, -o], [4.35, 0], [0, 0]], y, [[-o, -o], [4.35, -o], [4.35, -0.05]]) // prettier-ignore
     balcony(k, [[-o, 5], [-o, -o], [0, 0], [0.05, 5]], y, [[0, 5], [-o, 5], [-o, -o]]) // prettier-ignore
-    for (const [u, v] of [[1.4, -0.95], [3, -0.95]] as Vec2[]) k.box(u, y - 0.2, -v, 0.12, 0.2, 1.9, frame)
+    for (const [u, v] of [
+      [1.4, -0.95],
+      [3, -0.95],
+    ] as Vec2[])
+      k.box(u, y - 0.2, -v, 0.12, 0.2, 1.9, frame)
   }
   plate(k, [[-1, -1.1], [17.2, -1.1], [17.2, 16.4], [-1, 16.4]], roofS, 0.42, 0.35) // prettier-ignore
 }
@@ -145,7 +172,13 @@ function range(k: Kit) {
   const lights = gap.flatMap((x): Opening[] => [F[1], F[2]].map((y): Opening => [x, 1.9, y, y + 2.35, true]))
   const ground = gap.map((x): Opening => [x, 1.9, F[0], F[0] + 2.35, true])
   const paint = (w: number) => {
-    panels(k, w, F[0] + 0.15, F[3] - 0.1, gap.map((x): Vec2 => [x - 1, x + 1]))
+    panels(
+      k,
+      w,
+      F[0] + 0.15,
+      F[3] - 0.1,
+      gap.map((x): Vec2 => [x - 1, x + 1])
+    )
     for (const y of [F[1], F[2]]) k.box(w / 2, y - 0.16, 0.03, w, 0.2, 0.07, frame)
     for (const x of gap) for (const y of [F[1], F[2]]) k.box(x, y - 0.5, 0.004, 1.98, 0.62, 0.02, panelGrey)
   }
@@ -162,17 +195,50 @@ function range(k: Kit) {
   wallOf(k, [l, 0], [r, 0], F[0], F[3], grey, [...ground, ...lights], paint)
   wallOf(k, [r, 15.9], [17.2, 16.2], base, F[0], dark, [], plinth)
   const back = [2, 5.6]
-  wallOf(k, [r, 15.9], [17.2, 16.2], F[0], F[3], grey, back.flatMap((x) => [F[0], F[1], F[2]].map((y): Opening => [x, 1.9, y, y + 2.35, true])), (w) => { // prettier-ignore
-    panels(k, w, F[0] + 0.15, F[3] - 0.1, back.map((x): Vec2 => [x - 1, x + 1]))
-    for (const y of [F[1], F[2]]) k.box(w / 2, y - 0.16, 0.03, w, 0.2, 0.07, frame)
-  })
+  wallOf(
+    k,
+    [r, 15.9],
+    [17.2, 16.2],
+    F[0],
+    F[3],
+    grey,
+    back.flatMap((x) => [F[0], F[1], F[2]].map((y): Opening => [x, 1.9, y, y + 2.35, true])),
+    (w) => {
+      // prettier-ignore
+      panels(k, w, F[0] + 0.15, F[3] - 0.1, back.map((x): Vec2 => [x - 1, x + 1]))
+      for (const y of [F[1], F[2]]) k.box(w / 2, y - 0.16, 0.03, w, 0.2, 0.07, frame)
+    }
+  )
   // The brick block ends above the roof of the panels at the south, and the top floor stands back.
-  wallOf(k, [8.7, 0.9], [17.2, 0.9], F[3], roofS, grey, [2, 5.6].map((x): Opening => [x, 1.9, F[3], F[3] + 1.9]))
-  wallOf(k, [17.2, 1.3], [r, 1.3], F[3], roofN, grey, [2, 5.6].map((x): Opening => [x, 2.2, F[3], F[3] + 2.4]))
+  wallOf(
+    k,
+    [8.7, 0.9],
+    [17.2, 0.9],
+    F[3],
+    roofS,
+    grey,
+    [2, 5.6].map((x): Opening => [x, 1.9, F[3], F[3] + 1.9])
+  )
+  wallOf(
+    k,
+    [17.2, 1.3],
+    [r, 1.3],
+    F[3],
+    roofN,
+    grey,
+    [2, 5.6].map((x): Opening => [x, 2.2, F[3], F[3] + 2.4])
+  )
   wallOf(k, [17.2, 16.2], [17.2, 1.3], F[3], roofN, grey)
   wallOf(k, [r, 14.6], [17.2, 14.9], F[3], roofN, grey, [2, 5.6].map((x): Opening => [x, 2.2, F[3], F[3] + 2.4])) // prettier-ignore
   convexSlab(k, [[8.7, 0], [r, 0], [r, 15.9], [8.7, 16.2]], F[3] - 0.05, F[3] + 0.06, '#80878b') // prettier-ignore
-  guard(k, [[8.75, 0.12], [r, 0.12]], F[3])
+  guard(
+    k,
+    [
+      [8.75, 0.12],
+      [r, 0.12],
+    ],
+    F[3]
+  )
   // Balconies on the east side.
   for (const u of [14.3, 21.8]) for (const y of [F[1], F[2]]) balcony(k, [[u - 1.6, -1.7], [u + 1.6, -1.7], [u + 1.6, 0], [u - 1.6, 0]], y, [[u - 1.6, 0], [u - 1.6, -1.7], [u + 1.6, -1.7], [u + 1.6, 0]]) // prettier-ignore
 }
@@ -200,7 +266,15 @@ function prow(k: Kit) {
       wallOf(k, ring[i - 1], ring[i], low, top, grey, [[l / 2, l - 0.16, low + 0.08, low + 2.45]])
     }
   }
-  for (let i = 1; i < walls.length; i++) wallOf(k, walls[i - 1], walls[i], base, F[0], dark)
+  // A dark plinth carries the lowest terrace.
+  const plinth = inset(0.985)
+  for (let i = 1; i < plinth.length; i++) wallOf(k, plinth[i - 1], plinth[i], base, F[0], dark)
+  // Ends of the range beside the terraces.
+  for (const [a, b] of [
+    [line[0], walls[0]],
+    [walls.at(-1)!, line.at(-1)!],
+  ])
+    wallOf(k, a, b, F[0], F[3], grey)
   for (const y of [F[0], F[1], F[2]]) {
     glazed(walls, y, y + 3.15, (i) => i % 5 === 2)
     convexSlab(k, line, y - 0.3, y, steel, '#7e858a')
@@ -208,6 +282,11 @@ function prow(k: Kit) {
   }
   convexSlab(k, line, F[3] - 0.3, F[3], steel, '#7e858a')
   guard(k, line, F[3])
+  for (const [a, b] of [
+    [[25, 1.3], high[0]],
+    [high.at(-1)!, [25, 14.6]],
+  ] as [Vec2, Vec2][])
+    wallOf(k, a, b, F[3], roofN, grey)
   glazed(high, F[3], roofN, (i) => i % 6 === 3)
   // Slender columns carry the terraces.
   for (const i of [5, 9, 13]) if (line[i]) k.cyl(inset(0.96)[i][0], (F[0] + F[3]) / 2, -inset(0.96)[i][1], 0.07, 0.07, F[3] - F[0], '#d8dadb', 10) // prettier-ignore
@@ -227,7 +306,10 @@ function west(k: Kit) {
   wallOf(k, [0.05, v0], [w, v0], 9.5, roofS, buff)
   plate(k, [[-0.7, v0 - 0.5], [w + 0.7, v0 - 0.5], [w + 0.7, v1 + 0.9], [-0.7, v1 + 0.7]], roofS, 0.4, 0.3) // prettier-ignore
   wallOf(k, [0.05, v0], [0.05, 16], base, 10.4, grey, [[1.7, 2.6, F[0], F[0] + 2.4], [1.7, 2.6, F[1], F[1] + 2.4], [1.7, 2.6, F[2], F[2] + 2.2]]) // prettier-ignore
-  wallOf(k, [w, 16], [w, v0], base, 10.4, grey, [[1.7, 2.6, F[1], F[1] + 2.4], [1.7, 2.6, F[2], F[2] + 2.2]])
+  wallOf(k, [w, 16], [w, v0], base, 10.4, grey, [
+    [1.7, 2.6, F[1], F[1] + 2.4],
+    [1.7, 2.6, F[2], F[2] + 2.2],
+  ])
   deck(k, [[0.05, 16], [w, 16], [w, v0 + 0.05], [0.05, v0 + 0.05]], 10.3, '#80868a') // prettier-ignore
   wallOf(k, [17.2, 16.05], [0.1, 16.05], 9.8, roofS, buff)
 }

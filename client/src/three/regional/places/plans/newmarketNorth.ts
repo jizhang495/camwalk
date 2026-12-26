@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../../../geo'
 import type { Lot } from '../../causewayPlan'
 import { on } from '../../napierPlan'
-import { gableFront, houseFront, lastFront, mansion, pub, rowFront, society, terrace, trio, trioFront, twentyThree, farFront, cottages, shop } from '../../newmarketNorthPlan' // prettier-ignore
+import { gableFront, houseFront, lastFront, mansion, pub, rowFront, society, terrace, trio, tips, trioFront, twentyThree, farFront, cottages, shop } from '../../newmarketNorthPlan' // prettier-ignore
 import type { PlacePlan } from '../../places'
 import { guards, parallel, parked, type Edge, type Yard } from '../../yardPlan'
 
@@ -125,6 +125,6 @@ const { walls, solids } = guards(yard)
 
 export default {
   bounds: [1002, -541, 1218, -458],
-  walls: [...walls, ['orchard-fence', fence, 0.12, 1.1]],
+  walls: [...walls, ...tips(yard.edges), ['orchard-fence', fence, 0.12, 1.1]],
   solids,
 } satisfies PlacePlan

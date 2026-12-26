@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../../../geo'
 import { on } from '../../napierPlan'
-import { eveningCourt } from '../../newmarketNorthPlan'
+import { eveningCourt, tips } from '../../newmarketNorthPlan'
 import type { PlacePlan } from '../../places'
 import { guards, type Edge, type Yard } from '../../yardPlan'
 
@@ -27,4 +27,8 @@ export const yard: Yard = {
 }
 const { walls, solids } = guards(yard)
 
-export default { bounds: [1169, -563, 1215, -531], walls, solids } satisfies PlacePlan
+export default {
+  bounds: [1169, -563, 1215, -531],
+  walls: [...walls, ...tips(yard.edges)],
+  solids,
+} satisfies PlacePlan
