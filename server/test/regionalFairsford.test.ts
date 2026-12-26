@@ -57,10 +57,14 @@ test('A walker reaches every front door from Abbey Walk', () => {
     assert.ok(streetClear(...door, 0.33), id + ' has a blocked door')
     const route = walkingRoute(start, door)
     const long = route.slice(1).reduce((sum, p, i) => sum + distance(route[i], p), 0)
-    assert.ok(
-      route.length && distance(route.at(-1)!, door) < 1.3,
-      `${id}: the way to ${door} ends at ${route.at(-1)}`
-    )
+    // Routes follow the lane. The last steps cross open paving.
+    const last = route.at(-1)
+    assert.ok(last && distance(last, door) < 2.2, `${id}: the way to ${door} ends at ${last}`)
+    for (let t = 0; t <= 1; t += 0.1)
+      assert.ok(
+        streetClear(last[0] + (door[0] - last[0]) * t, last[1] + (door[1] - last[1]) * t, 0.33),
+        id + ' has something in front of its door'
+      )
     assert.ok(long < 1.35 * distance(start, door) + 8, `${id} is ${long.toFixed(0)} m away`)
   }
 })
