@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Gables to the junction and the mill pit",
+      "address": "31 Newnham Road, Cambridge",
+      "source": "https://cambridge2000.com/cambridge2000/html/2023/P5263196o.html",
+      "windows": "The view of 26 May 2023 names MCW Architects and shows the red-brown and the grey tile-hung gable, the corner windows in metal boxes, the glazed ground floor, the café door, the recessed stair door and the tables. John Sutton's view of 27 February 2023 at https://www.geograph.org.uk/photo/7418712 shows the side to the mill, the links, the chimneys and the frosted panels."
+    },
+    {
+      "name": "Side to Newnham Road",
+      "source": "https://www.geograph.org.uk/photo/7272814",
+      "windows": "John Sutton's view of 4 September 2022 shows the long tiled slope with the window in the eaves, the small window and the dark brick tower with its metal chimney. His view of 7 December 2022 at https://www.geograph.org.uk/photo/7357623 gives all three gables from across the pond."
+    }
+  ],
+  "issues": [
+    "The map has the outline of India House, taken down in May 2020 (https://www.geograph.org.uk/photo/6473954). The new house stands on that outline, so its gables stand closer together and its rear is shorter than it was built.",
+    "Heights are scaled from photographs, with ridges of 7.8 to 10.6 m in the council report of June 2019.",
+    "The windows to the yard, the south gable and the rear half of the mill side are estimates, and so are the rooms behind the glass.",
+    "The trader on the ground floor is left unnamed."
+  ],
+  "lastVerified": "2026-12-26"
+}

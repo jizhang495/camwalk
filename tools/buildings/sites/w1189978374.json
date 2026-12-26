@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Garage on Elm Street",
+      "source": "https://www.geograph.org.uk/photo/6867599",
+      "windows": "A photograph of 14 June 2021 looks west along the row: two blue doors in front, then three white ones between concrete posts under one flat roof, then a small brick store. The 2022 height survey shows two roofs side by side. This is the western one, so it has the white doors."
+    }
+  ],
+  "issues": [
+    "The two mapped lock-ups are shorter than the row in the photograph. Which doors belong to which outline follows from their order.",
+    "The 2022 height survey gives a flat roof about 2.4 m high. The brick of the side and rear walls and the size of the store are estimates."
+  ],
+  "lastVerified": "2026-12-25"
+}

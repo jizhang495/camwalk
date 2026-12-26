@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Go Outdoors",
+      "address": "4 Beehive Centre, Coldhams Lane, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/8211471",
+      "windows": "Hugh Venables’ view of 1 June 2024 shows the blue board with its oval, the band over the doors and the blue strip with small names in the windows beside them. His view of 14 June 2019 agrees. https://www.geograph.org.uk/photo/6221477"
+    },
+    {
+      "name": "B&M Home Store",
+      "address": "5 Beehive Centre, Coldhams Lane, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6221477",
+      "windows": "The same two views show the board with orange red rays, the glazed entrance bay and pale film with posters over the lower glass of the two bays to its right. The bays to its left are clear and only partly seen."
+    }
+  ],
+  "issues": [
+    "B&M is missing from the building layer of this map. Its walls follow way 48425605 of OpenStreetMap, and the hipped roof follows the height survey. The number 5 is an estimate from the order of the units.",
+    "The east end of B&M, the rear walls, the goods behind the glass and all colours are estimates.",
+    "The last bay before Next Home carried a separate small name in June 2024. It is left clear."
+  ]
+}

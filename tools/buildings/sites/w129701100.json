@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Ross Street Community Centre",
+      "address": "75 Ross Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/5643816",
+      "windows": "John Sutton’s view of 5 January 2018 shows the north and the street side: gault brick with a string course, the gable of the hall with white barge boards over the low rooms, a hipped slate roof, two tall and two small white windows, the coloured board, the glazed entrance under a deep white board, the white gable at the back and a dormer. The Romsey Town appraisal of the city council (draft, February 2010) names it as St Philip’s Infants’ School by W. M. Fawcett, 1894 and 1898."
+    }
+  ],
+  "issues": [
+    "The map leaves out the flat rooms at the entrance. Their size follows the survey of 2019 and the photograph.",
+    "The south and the west side are not on any photograph. The tall windows, buttresses and pipes there are estimates.",
+    "The white board on Ross Street is not legible in the photograph and is shown without text."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "St Matthew’s Primary School, north building",
+      "address": "19 Norfolk Street, Cambridge CB1 2LD",
+      "source": "https://www.openstreetmap.org/way/111772864",
+      "windows": "No photograph shows this building. The roof and the lower parts follow the Environment Agency survey of 2019."
+    }
+  ],
+  "issues": [
+    "Brick, windows and doors are estimates in the style of the hall on Broad Street, except for the places of the doors that OpenStreetMap marks."
+  ]
+}

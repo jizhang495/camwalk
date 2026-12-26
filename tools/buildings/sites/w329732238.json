@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Webb Building",
+      "address": "West Court, Jesus Lane, Cambridge",
+      "source": "https://produzione.divisare.com/projects/379119-niall-mclaughlin-nick-kane-jesus-college",
+      "windows": "The architects’ plans and sections of 2017 give the bays, storeys and roofs of the west and north ranges on the court. Nick Kane’s 2017 views show the library gables and the brick up close. The garden front follows views of 7 April 2000 https://cambridge2000.com/cambridge2000/html/0004/P4070648.html and June 2018 https://cambridge2000.com/cambridge2000/html/2018/P60314529m.html. Historic England list the 1925 to 1930 ranges with their string, slates and stacks. https://historicengland.org.uk/listing/the-list/list-entry/1416617"
+    }
+  ],
+  "issues": [
+    "The mapped outline is up to a metre deeper than the plans, so bays are placed along its edges in proportion. Ridge heights follow the public laser survey. The heights of the stacks are estimates from photographs.",
+    "The windows beside the Rank Building and on the west side of the hall come from the plans only. The oak passage between the west gables stands outside the mapped outline.",
+    "The stair passages from the court to the garden stay shut until shared routes open through the range."
+  ]
+}

@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { coat, dim, panel, sheet } from './homeFinish'
+import { coat, dim, face, panel, sheet, type Coat, type Point } from './homeFinish'
 import type { Hole } from './homeFronts'
 import { doorWidth, type Edge, type HomePlan } from './homePlan'
 import { cellarTop, stepsOf } from './homeTerracePlan'
@@ -39,7 +39,7 @@ export function splayOpenings(
   ground: number,
   heads: (floor: number) => number
 ): Hole[] {
-  const { shop, splay, floors = 2, tall: [, high] = [1.35, 1.2], doorStyle } = plan.options
+  const { shop, splay, floors = 2, tall: [low, high] = [1.35, 1.2], doorStyle } = plan.options
   const holes: Hole[] = []
   const add = (o: Partial<Hole> & Pick<Hole, 'w' | 'low' | 'top'>) =>
     holes.push({ kind: 'window', x: w / 2, deep: 0.09, lights: 1, ...o })
@@ -53,6 +53,7 @@ export function splayOpenings(
     })
   else if (splay && splay.door && doorStyle !== 'none')
     add({ kind: 'door', w: Math.min(1.05, w - 0.4), low: step, top: Math.max(ground, step + 2.1) })
+  else if (splay && splay.ground) add({ w: Math.min(0.95, w - 0.4), low: ground - low, top: ground })
   if (splay && splay.window)
     for (let i = 1; i < floors; i++) add({ w: Math.min(0.9, w - 0.5), low: heads(i) - high, top: heads(i) })
   return holes
@@ -134,6 +135,65 @@ export function paintShop(k: Kit, plan: HomePlan, { x, w, low, top, deep }: Hole
     // Rolled up under the fascia.
     k.box(x, head - 0.05, 0.1, w - 0.36, 0.1, 0.12, awning)
   }
+}
+
+/** Brick front of a splayed corner over the eaves: two shoulders and a low gable between them, under a coping. */
+export function paintSplayTop(
+  k: Kit,
+  w: number,
+  eaves: number,
+  high: number,
+  brick: Coat,
+  trim = '#8f8a7e',
+  far = false
+) {
+  const [low, top, thick, z] = [eaves - 0.2, eaves + high, 0.3, 0.012]
+  // Front, back and both ends. It stands a little proud, so that it covers the ends of the gutters.
+  const sides: [x: number, z: number, turn: number, long: number][] = [
+    [0, z, 0, w],
+    [w, z - thick, Math.PI, w],
+    [0, z - thick, -Math.PI / 2, thick],
+    [w, z, Math.PI / 2, thick],
+  ]
+  for (const [x, out, turn, long] of sides) k.at(x, 0, out, turn, () => panel(k, 0, long, low, top, 0, brick))
+  const middle = z - thick / 2
+  if (far) return k.box(w / 2, top + 0.04, middle, w + 0.1, 0.08, thick + 0.1, trim)
+  const [l, r, rise] = [w * 0.17, w * 0.83, w * 0.1]
+  for (const [x, turn] of [
+    [0, 0],
+    [w, Math.PI],
+  ])
+    k.at(x, 0, middle, turn, () => {
+      k.box(l / 2, top + 0.035, 0, l + 0.1, 0.07, thick + 0.1, trim)
+      const ring: Point[] = [
+        [l, top, thick / 2],
+        [r, top, thick / 2],
+        [r, top + 0.12, thick / 2],
+        [w / 2, top + 0.12 + rise, thick / 2],
+        [l, top + 0.12, thick / 2],
+      ]
+      face(
+        k,
+        ring,
+        brick,
+        ring.map(([u, y]) => [u, y])
+      )
+      const run = w / 2 - l + 0.05,
+        lean = Math.atan2(rise, w / 2 - l)
+      k.box(
+        l - 0.05 + run / 2,
+        top + 0.15 + rise / 2,
+        0,
+        run / Math.cos(lean),
+        0.07,
+        thick + 0.1,
+        trim,
+        0,
+        0,
+        lean
+      )
+      k.box(l, top + 0.08, 0, 0.05, 0.14, thick + 0.02, trim)
+    })
 }
 
 /** Steps up to a raised front door with an iron handrail at each side. */

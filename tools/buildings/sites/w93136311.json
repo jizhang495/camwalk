@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Flats 29 to 37 Beaulands Close",
+      "address": "29–37 Beaulands Close, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/5999889",
+      "windows": "N Chadwick, 28 August 2018: a sister block behind the boathouses with yellow brown brick, a red course over every floor, brown tiled roofs in single slopes, dark brown windows and a grey lead box window at the eaves."
+    }
+  ],
+  "issues": [
+    "The road picture of https://www.rightmove.co.uk/properties/170761790 (listed 2 January 2026) shows the north arm from the west. No near picture of the rest was found. Its outline repeats the west block w191209734 without the lower wing, so windows, stairs, white boarding and the lead window follow the same walls of the sister blocks and are an estimate.",
+    "Storeys, slopes and steps of the roofs come from the Environment Agency survey of 2019, which lies about a metre west of the outline.",
+    "The mapped path ends in the north recess, so the open stairs stand there."
+  ]
+}

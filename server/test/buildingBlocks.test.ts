@@ -6,8 +6,9 @@ import { views } from '../../tools/blocks/views'
 import { blockFile, buildingFootprints } from '../../client/src/geo/buildingFootprints'
 import { region } from '../../client/src/geo/region'
 import { arrivalViews, distance, inCity, resolveWaypoint, viewpoints } from '../../client/src/geo/walkingRoute'
+import { openGround } from '../../client/src/three/regional/estatePlan'
 import { homePlans, toWorld } from '../../client/src/three/regional/homePlan'
-import { occupies, streetClear } from '../../client/src/three/streetPlan'
+import { collisionRing, occupies, streetClear } from '../../client/src/three/streetPlan'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
 
 test('Road and path ownership follows the full feature ID even when a street spans both layers', () => {
@@ -23,15 +24,37 @@ test('Road and path ownership follows the full feature ID even when a street spa
 
 test('Regional buildings are distinct from the detailed core and block movement along their walls', () => {
   const ids = new Set(city.buildings.map((b) => b.id))
-  for (const { id, points } of region.buildings) {
+  for (const building of region.buildings) {
+    const { id, points } = building
     assert.ok(!ids.has(id), id)
     ids.add(id)
     assert.ok(points.length >= 3 && points.every(([x, z]) => Number.isFinite(x + z)), id)
-    // The front of a home which stands back behind its outline is open ground.
-    // Try the middle of its front wall instead of a corner.
-    const back = homePlans.get(id)?.find((home) => home.options.setBack || home.options.splay)
-    const wall = back ? toWorld(back.frame, [back.wide / 2, 0.2]) : points[0]
-    if (inCity(points[0])) assert.ok(!streetClear(...wall), id)
+    // The front of a home which stands back behind its outline is open ground. Try the
+    // middle of its front wall instead of a corner.
+    const back = homePlans.get(id)?.filter(({ options }) => options.setBack || options.splay) ?? []
+    // The corners of a building over a cloister are open as well.
+    const floor = openGround.get(building)
+    // Walls measured in place of a deeper map outline are solid at each corner of their own.
+    const ring = collisionRing(building)
+    if (inCity(points[0]))
+      if (floor?.solid.length)
+        // A building on piers can be open at every corner, but not at its piers and halls.
+        assert.ok(
+          floor.solid.every((part) => part.some((p) => !streetClear(...p))),
+          id
+        )
+      else if (ring !== points)
+        assert.ok(
+          ring.every((p) => !streetClear(...p)),
+          id
+        )
+      else
+        assert.ok(
+          back.length
+            ? back.every(({ frame, wide }) => !streetClear(...toWorld(frame, [wide / 2, 0.2])))
+            : (floor ? points : [points[0]]).some((p) => !streetClear(...p)),
+          id
+        )
   }
 })
 

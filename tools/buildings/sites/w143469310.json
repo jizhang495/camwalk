@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Four listed homes on Malting Lane",
+      "address": "Little Newnham, Frostlake Cottage, The Loft and Malting Cottage, Malting Lane, Cambridge",
+      "source": "https://britishlistedbuildings.co.uk/101126168-little-newnham-frostlake-cottage-the-loft-malting-cottage-cambridge",
+      "windows": "John Sutton's view of 9 June 2026 at https://www.geograph.org.uk/photo/8337677 shows the white gables with a Gothic sash between shutters and tall sashes above. His view of 12 November 2013 at https://www.geograph.org.uk/photo/3739966 shows the oak doors, the porch, the lead dormers and the gables from the east. The west front with its Gothic sashes and the gateway are in his view of 20 December 2010 at https://www.geograph.org.uk/photo/2203452, and the lane gable of Malting Cottage in that of 3 January 2021 at https://www.geograph.org.uk/photo/6721782."
+    }
+  ],
+  "issues": [
+    "Openings and dormers are placed by eye from steep perspectives, good to about 0.5 m.",
+    "The listing counts five dormers on The Loft. The views of 2008 and 2013 together show six, and the model follows them.",
+    "The garden side is not photographed. Its rooms follow the laser survey, its windows and doors are estimates.",
+    "Only two of the four Gothic sashes on the west front are photographed. The windows below them are estimates.",
+    "The brick wall along the lane west of the house is photographed at its two ends only."
+  ],
+  "lastVerified": "2026-12-26"
+}

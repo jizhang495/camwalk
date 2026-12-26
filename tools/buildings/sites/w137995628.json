@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "Hillside",
+      "address": "13 Chesterton Lane, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/1488/historic-core-appraisal-2016-chesterton-lane.pdf",
+      "windows": "Historic Core Appraisal 2016, table of buildings: 19th century, two storeys, grey brick with brown brick banding, slate. No photograph."
+    }
+  ],
+  "issues": [
+    "Ridges and eaves follow the Environment Agency 1 m survey of 11 December 2019.",
+    "Trees spoil the survey over the north-west wing, so its height is an estimate.",
+    "Windows, doors and chimneys are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

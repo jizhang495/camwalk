@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Garden wall and rear building, Park Street",
+      "address": "Behind the garden wall, east side of Park Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7927091",
+      "windows": "Views of 21 November 2024, 3 July 2023 and 20 March 2024 show the gault garden wall and the railed gate beside the street. None shows the walls of the building. https://www.geograph.org.uk/photo/7530141 https://www.geograph.org.uk/photo/7731071"
+    }
+  ],
+  "issues": [
+    "The door, windows and brick of the building are estimates. Its roof heights and the low store beside it follow the 2019 surface survey. The map does not show the store.",
+    "The wall and gate are placed by eye, because the mapped street runs about 3 m too far east here. The name of the building is not known."
+  ]
+}

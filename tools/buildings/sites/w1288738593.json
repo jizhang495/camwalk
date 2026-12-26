@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "14 and 15 St John’s Street",
+      "address": "14–15 St John’s Street, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331918",
+      "windows": "Magnus Manske’s undated view shows off-white render, four sashes a floor with hoods on the first, a dentil cornice, four lead dormers and a full-width dark shopfront. https://commons.wikimedia.org/wiki/File:14_And_15,_St_John%27s_Street.jpg"
+    }
+  ],
+  "issues": [
+    "Cornice at 9.2 m and roof at 11.8 m follow the lidar survey. The shopfront is read from an oblique view.",
+    "The trading name on the photograph is older than 2023 and is left out.",
+    "The yard side, its flat roofs and the heights of the stacks are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

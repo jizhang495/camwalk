@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "Warkworth House",
+      "address": "Warkworth Terrace, Cambridge",
+      "source": "http://www.warkworthhouse.co.uk/",
+      "windows": "Guest house of the 1880s. Two undated pictures by its owner show one symmetrical front with stone bays, red courses, a round-headed door and flower baskets. A near twin stands across the road. https://www.geograph.org.uk/photo/7360488 (2018)"
+    }
+  ],
+  "issues": [
+    "That the pictured front is the one to Warkworth Terrace is an inference from the address.",
+    "The south part, the side to Warkworth Street, the rear and their windows are estimates.",
+    "Eaves, ridges and how far the walls stand behind the map follow the 2022 height survey."
+  ],
+  "lastVerified": "2026-12-26"
+}

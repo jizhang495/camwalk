@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Gate, piers and north pavilion",
+      "address": "Memorial Court, Queen's Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Gates_to_Memorial_Court_from_UL.jpg",
+      "windows": "The square view of 16 October 2021 shows both brick piers with their stone bands, caps and urns, the wrought-iron gates with openwork posts, the college board on the wicket side and the door and lamp in the side of the north pavilion."
+    },
+    {
+      "name": "Listing",
+      "source": "https://gilbertscott.org/buildings/memorial-court-clare-college-cambridge",
+      "windows": "List entry 1320358, Grade II: gate, gate piers and railings of about 1930, probably by Sir Giles Gilbert Scott."
+    }
+  ],
+  "issues": [
+    "The gates were shut in 2021. They stand open here, because the mapped path runs through them.",
+    "The second line of the college board cannot be read and is left out.",
+    "The view of 2021 shows a bronze plate on the wall, but its letters cannot be read. It stays blank.",
+    "No photograph shows the north and east walls or the railings beyond the pavilion. Their details are estimates."
+  ],
+  "lastVerified": "2026-12-25"
+}

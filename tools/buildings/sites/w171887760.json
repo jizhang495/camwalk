@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Barnwell Hostel, east side",
+      "source": "https://www.geograph.org.uk/photo/732592",
+      "windows": "2008, at the edge of the picture: brown gault in three storeys, white sashes with small panes under flat arches, brick courses, black pipes and tall stacks."
+    },
+    {
+      "name": "Barnwell Hostel, east side",
+      "source": "https://www.geograph.org.uk/photo/5600194",
+      "windows": "2017, at the edge of the picture: the same side behind its yard wall."
+    }
+  ],
+  "issues": [
+    "Trees hide the street front in every picture found. Its shaped parapet, the west gablets and the stepped rear wing are estimates from a written description.",
+    "The position of the main door and the Venetian window over it is an estimate.",
+    "Outlines follow the map. Eaves, ridges, stacks and the line of each front follow the Environment Agency 1 m survey of 11 December 2019."
+  ],
+  "lastVerified": "2026-12-26"
+}

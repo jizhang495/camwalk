@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Alfred Court",
+      "address": "Alfred Court, St Philip's Road, Cambridge CB1 3XB",
+      "source": "https://www.openstreetmap.org/way/134019863",
+      "windows": "No photograph was found. Windows and doors are estimates."
+    }
+  ],
+  "issues": [
+    "The map gives two storeys and a roof storey. The steep corner block, the lower wing and the low link in its middle follow the 2019 height survey.",
+    "Cream brick with red courses continues the terrace of Hemingford Road beside it. Windows, roof lights, doors and the paved yard are estimates."
+  ]
+}

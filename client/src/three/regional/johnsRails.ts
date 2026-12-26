@@ -25,10 +25,9 @@ const south: Vec2[] = [
   [43.15, -480.04],
   [44.85, -480.28],
   left,
-  at(-2.3),
 ]
 const north: Vec2[] = [
-  at(2.3),
+  at(3.5),
   right,
   [48.81, -487.46],
   [48.96, -488.98],
@@ -40,20 +39,25 @@ const north: Vec2[] = [
 
 type Part = 'screen' | 'rail' | 'gate' | 'pier'
 
-// Height, depth and the width of the leaves are estimates. Give the piers
-// their own footprints so the public apron stays clear on either side.
+// The mapped rails end against the piers, which stand 5.5 m apart. Heights are read
+// from people beside the gate in https://www.geograph.org.uk/photo/6939631
+// (21 August 2021). Give the piers their own footprints so the public apron
+// stays clear on either side.
+export const pierWide = 1.04
 function span(id: string, part: Part, a: Vec2, b: Vec2, height: number, depth: number) {
   return { ...boundarySpan(a, b, depth), id, height, part }
 }
 
 function rails(name: string, line: Vec2[]) {
-  return line.slice(1).map((p, i) => span('w158914191-' + name + i, 'rail', line[i], p, 2.08, 0.18))
+  return line.slice(1).map((p, i) => span('w158914191-' + name + i, 'rail', line[i], p, 2.55, 0.18))
 }
 
 export const johnsRails = [
   span('w158914195', 'screen', first, buttress, 3.33, 0.3),
   ...rails('s', south),
   ...rails('n', north),
-  span('n1710340817', 'gate', at(-1.9), at(1.9), 2.97, 0.16),
-  ...[-2.3, 2.3].map((x, i) => span('w158914191-p' + i, 'pier', at(x - 0.4), at(x + 0.4), 3.44, 0.8)),
+  span('n1710340817', 'gate', at(-2.75), at(2.75), 3.15, 0.16),
+  ...[-3.27, 3.27].map((x, i) =>
+    span('w158914191-p' + i, 'pier', at(x - pierWide / 2), at(x + pierWide / 2), 3.9, pierWide)
+  ),
 ]

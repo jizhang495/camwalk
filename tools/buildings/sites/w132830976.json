@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "Front on Brookfields",
+      "source": "https://www.geograph.org.uk/photo/5538536",
+      "windows": "Dark windows in steps under red brick heads, a wide way under a red beam and a lower east part with a dormer, 16 September 2017."
+    },
+    {
+      "name": "West end of the front",
+      "source": "https://www.geograph.org.uk/photo/5538531",
+      "windows": "Two slim windows over each other beside the corner, 16 September 2017."
+    },
+    {
+      "name": "Front from the east",
+      "source": "https://www.geograph.org.uk/photo/1866635",
+      "windows": "Slated hoods over the doors, the dormer in lead and plain brick gables, 1 May 2010."
+    }
+  ],
+  "issues": [
+    "Eaves, ridges and stacks follow the Environment Agency 1 m height survey of 11 December 2019.",
+    "The north side and the doors under the hoods are estimates.",
+    "The way under the flats follows the mapped service road to the car park."
+  ],
+  "lastVerified": "2026-12-26"
+}

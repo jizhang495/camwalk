@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "49 Belvoir Road",
+      "address": "49 Belvoir Road, Cambridge",
+      "source": "https://www.openstreetmap.org/way/166374879",
+      "windows": "No photograph was found. The windows, the garage and the door are a quiet guess."
+    }
+  ],
+  "issues": [
+    "No photograph, architect or year was found for 49 Belvoir Road. The map gives the outline and the address, and the Environment Agency survey of 2019 gives the low eaves and the slopes of the roofs.",
+    "Buff brick, brown tiles and the stack are a guess too. The front door stands where the mapped lane arrives, and the forecourt between them is an estimate."
+  ]
+}

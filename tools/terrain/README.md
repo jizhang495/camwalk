@@ -232,7 +232,7 @@ the saved output.
 ## Western tree crowns
 
 The [western survey](west_canopy.py) covers Burrell’s Walk, Queen’s Road
-and West Road. Use Node 22 and the pinned Python environment above. The
+and West Road. Use Node.js 22.15 or later and the pinned Python environment above. The
 [map mask](west-mask.mts) uses both layers’ buildings, roads, water,
 existing tree markers and obstacles. Rebuild after changing these features
 or regenerating the [central canopy](../../client/src/three/vegetation/README.md).

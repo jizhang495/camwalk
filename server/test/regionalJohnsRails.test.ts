@@ -79,7 +79,11 @@ test('The service gate closes the private drive while St John’s Street remains
     const last = walkingRoute(from, to).at(-1)
     assert.ok(last && length(last, to) < 1.2)
   }
-  assert.equal(walkingRoute([59.79, -477], [29, -485]).length, 0)
+  // The arch in the east range of Chapel Court leads in from Bridge Street, so a walker can reach
+  // the drive that way round, but never past the gate.
+  const round = walkingRoute([59.79, -477], [29, -485])
+  const walked = round.slice(1).reduce((sum, p, i) => sum + length(round[i], p), 0)
+  assert.ok(walked > 150 && round.every((p) => length(p, gate) > 10))
 })
 
 test('Pins blocked by the screens and coping stay on the public approach', () => {

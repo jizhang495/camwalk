@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import { region } from '../../client/src/geo/region'
 import { eachRegionalFootway, raisedFootway, roadSection } from '../../client/src/three/regional/footways'
 import { streetClear } from '../../client/src/three/streetPlan'
+import { poles } from '../../client/src/three/regional/places/plans/gwydirStreet'
 import { footWidth, profiles } from '../../client/src/three/regional/roadSection'
 
 test('Slab courses follow the kerb continuously through bends and dropped crossings', () => {
@@ -77,7 +78,10 @@ test('Both Gwydir pavements continue through the Cottages pinch to the cycle lin
         assert.ok(Math.hypot(x - u, z - v) > 4.35, id)
         for (const side of [-1, 1]) {
           const [px, , pz] = point(t, side * (half + width / 2), 0)
-          assert.ok(streetClear(px, pz, 0.51), [id, i, j / 4, px, pz].join())
+          // Three telegraph poles stand behind the kerb. People pass between them and the fronts.
+          const pole = poles.some(({ at }) => Math.hypot(at[0] - px, at[1] - pz) < 1)
+          const [qx, , qz] = point(t, side * (half + width * 0.67), 0)
+          assert.ok(pole ? streetClear(qx, qz, 0.46) : streetClear(px, pz, 0.51), [id, i, j / 4, px, pz].join())
         }
       }
     }

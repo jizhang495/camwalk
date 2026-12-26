@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "9a Coniston Road",
+      "address": "9a Coniston Road, Cambridge",
+      "source": "https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc",
+      "windows": "The Environment Agency survey of 11 December 2019 gives a hipped roof with eaves at 5.2 m and its ridge at 7.6 m, a shallow hipped wing in the middle of the south side, and before it a low end with three facets, 2.3 m high at its edge and 3.2 m in the middle."
+    }
+  ],
+  "issues": [
+    "No photograph was found. The brick, tiles, door and all windows are estimates, and so is the reading of the low south end as a conservatory."
+  ]
+}

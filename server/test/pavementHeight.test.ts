@@ -143,7 +143,7 @@ test('Through-way pavement joins share a mitre and a ramp, including reversed wa
   for (const [a, b, reversed] of [
     ['w3752110', 'w513357608', false], // Burnside and Brookfields
     ['w43407810', 'w947874751', false], // St Andrew's Street and Emmanuel Street
-    ['w3993113', 'w53142666', true], // Manor Street and King Street
+    ['w3997927', 'w3997929', true], // Wilberforce Road and Clarkson Road
   ] as const)
     for (const side of [-1, 1]) {
       const [x, y, z] = edge(a, true, side)

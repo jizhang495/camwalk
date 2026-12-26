@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "8a Coniston Road",
+      "address": "8a Coniston Road, Cambridge",
+      "source": "https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc",
+      "windows": "The Environment Agency survey of 11 December 2019 gives a ridge at 6.3 m along the house, a rear slope which comes down to 3.2 m in the east part, a gabled wing to the south and a lower gabled end to the west with its ridge at 5.4 m."
+    }
+  ],
+  "issues": [
+    "No photograph was found. The brick, tiles, doors and all windows are estimates, and so is the use of the west end as a garage."
+  ]
+}

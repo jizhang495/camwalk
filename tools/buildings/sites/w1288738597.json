@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "66 Bridge Street",
+      "address": "66 Bridge Street, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126226",
+      "windows": "The view of 14 August 2022 shows one six-over-six sash a floor in the pink stucco front it shares with Nos 63 to 65, over a dark grey-blue café front. https://commons.wikimedia.org/wiki/File:63-65_Bridge_Street,_Cambridge.jpg"
+    }
+  ],
+  "issues": [
+    "The map ends this building 3.1 m along the shared front. The real party wall behind the stucco is not known.",
+    "The name of the café of 2022 is left out because no later photograph confirms it.",
+    "The roof behind the front and the back wall follow the lidar survey roughly."
+  ],
+  "lastVerified": "2026-12-26"
+}

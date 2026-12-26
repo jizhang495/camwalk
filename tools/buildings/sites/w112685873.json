@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "17 West Road",
+      "address": "17 West Road, Cambridge",
+      "source": "https://www.sel.cam.ac.uk/node/5626",
+      "windows": "Two views from the air on the Selwyn College site, one of 2017 by its file name, show the west gable with one attic window, two white dormers on the north slope, three tall brick stacks and the canted north-west porch with a white cornice, one sash and an arched opening."
+    }
+  ],
+  "issues": [
+    "Ridges and eaves follow the 2022 surface, moved about 0.75 metres to the mapped outline.",
+    "The windows of the north, east and south fronts, the front door and the exact places of the stacks are estimates. No photograph from the ground was found.",
+    "No source for the architect, the date or the present tenant was found. The address follows the map name."
+  ]
+}

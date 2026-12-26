@@ -125,15 +125,6 @@ export default {
         ['w430376313', 'L', { paint: '#31465a', garden: 'hedge', glazing: 'plain' }],
       ],
     },
-    {
-      type: 'councilRow',
-      road: lane,
-      edge: 3,
-      depth: 9.1,
-      eaves: 6.15,
-      ridge: 8.05,
-      homes: [['w133269349', 'R', { garden: 'wall', drive: 'front', paint: '#4b625c' }]],
-    },
 
     // SW, a shallower terrace and then widely spaced pairs. The two
     // splayed corner plots on Ross Street keep the same front as the Lane.
@@ -189,30 +180,6 @@ export default {
       homes: [
         ['w430376380', 'R', { paint: '#782e2b', drive: 'none' }],
         ['w133269109', 'L', { paint: '#485953', garden: 'picket' }],
-      ],
-    },
-    {
-      type: 'councilPlain',
-      ...pair,
-      depth: 7.8,
-      eaves: 5.9,
-      ridge: 7.7,
-      wall: 'gault:#c6ad7b',
-      homes: [
-        ['w430376392', 'R', { paint: '#324452', drive: 'none', garden: 'privet' }],
-        ['w133269103', 'L', { paint: '#f2eddc', garden: 'open' }],
-      ],
-    },
-    {
-      type: 'quoinedSemi',
-      ...pair,
-      depth: 8.1,
-      eaves: 6.1,
-      ridge: 7.8,
-      screen: false,
-      homes: [
-        ['w430376397', 'R', { paint: '#3b5c54', garden: 'wall' }],
-        ['w133269107', 'L', { paint: '#772f2b', garden: 'hedge', paving: 'gravel' }],
       ],
     },
 
@@ -276,49 +243,6 @@ export default {
             porch: 'none',
             bay: false,
             lower: [[0.69, 1.69, 3]],
-          },
-        ],
-      ],
-    },
-    // Vinery Road return, a considerably larger, roughly 13 x 10 m plan.
-    {
-      type: 'detached',
-      road: lane,
-      edge: 1,
-      depth: 10.1,
-      eaves: 5.95,
-      ridge: 8.25,
-      garden: 'open',
-      screen: false,
-      homes: [
-        [
-          'w133269113',
-          'C',
-          {
-            paint: '#2a4947',
-            wall: 'gault:#bdab84',
-            bay: false,
-            lower: [
-              [0.21, 2.05, 3],
-              [0.79, 2.05, 3],
-            ],
-            upperWindows: [
-              [0.21, 1.9, 3],
-              [0.5, 1.18, 2],
-              [0.79, 1.9, 3],
-            ],
-            walls: {
-              left: {
-                lower: [
-                  [0.22, 1.7, 2],
-                  [0.72, 1.32, 2],
-                ],
-                upper: [
-                  [0.24, 1.36, 2],
-                  [0.72, 1.36, 2],
-                ],
-              },
-            },
           },
         ],
       ],

@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Air view",
+      "address": "18 Castle Row, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/89738928",
+      "windows": "Listing of June 2026: the roofs of Castle Row, with no. 18 at the edge."
+    }
+  ],
+  "issues": [
+    "Heights follow the Environment Agency 1 m survey of 11 December 2019.",
+    "No picture of the walls was found. Every opening is an estimate in the manner of the houses beside it."
+  ],
+  "lastVerified": "2026-12-26"
+}

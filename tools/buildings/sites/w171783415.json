@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "8b Coniston Road",
+      "address": "8b Coniston Road, Cambridge",
+      "source": "https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc",
+      "windows": "The Environment Agency survey of 11 December 2019 gives one and a half storeys with eaves at about 4.2 m and ridges at 6.6 m: a range with a gable to the west, a wing with a gable to the south, and one long slope over both which comes down to 2.6 m at a low part in the east."
+    }
+  ],
+  "issues": [
+    "No photograph was found. The brick, tiles, front door, rooflights and all windows are estimates.",
+    "In the survey the wing is 1.4 m narrower than on the map, and the low part to the east stands outside the mapped outline. The model and the walking outline follow the survey."
+  ]
+}

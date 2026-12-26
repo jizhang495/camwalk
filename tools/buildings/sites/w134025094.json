@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "119 Hemingford Road",
+      "address": "119 Hemingford Road, Cambridge",
+      "source": "https://capturingcambridge.org/wp-content/uploads/2026/02/Hemingford-Road-House-Histories.1.-Odd-numbers.-1-129.pdf#page=26",
+      "windows": "The photograph of 2012 shows the front: a cream oriel of four lights with small panes in its upper row, a slate hood with three rows of pointed slates, the bay below it, the cream door with a half-round fan over nine panes, the white slab above, the climbers, the green gutter and the brick wall with waves in its top. The view of 4 September 2022 shows the same house in the street. https://www.geograph.org.uk/photo/7273462"
+    }
+  ],
+  "issues": [
+    "Ridge, eaves, the dormer across the back slope and the single slope of the back wing follow the Environment Agency survey of December 2019. Windows and doors on the sides and at the back are estimates.",
+    "The survey has a single-storey room behind the back wing which the map leaves out. It is not modelled."
+  ]
+}

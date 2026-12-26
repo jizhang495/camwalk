@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "35 Gisborne Road",
+      "address": "35 Gisborne Road, Cambridge",
+      "source": "https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc",
+      "windows": "No photograph was found. The Environment Agency height survey of 11 December 2019 gives a single storey under four hips."
+    }
+  ],
+  "issues": [
+    "Brick, tiles, porch, door and all windows are estimates.",
+    "An agent’s text that seems to describe this bungalow mentions solar panels. Their place is unknown, so none are drawn."
+  ]
+}

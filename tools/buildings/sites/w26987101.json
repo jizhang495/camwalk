@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "The Precincts",
+      "address": "Ridley Hall, Newnham Walk, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/787386",
+      "windows": "The view of 14 April 2008 shows brick and a tiled roof with small rooflights behind the wall and its shrubs. The edge of a view of about 1995 shows part of a brick gable with a dark window. The other windows and the doors are estimates. https://alliesandmorrison.com/projects/rosalind-franklin-building"
+    }
+  ],
+  "issues": [
+    "The date of about 1984 comes from a search extract of a college page that no longer opens. The architect was not found.",
+    "The ridge at 9 m and the lower east part follow the Environment Agency 1 m surface model. The roof there is about 2.5 m narrower than the mapped outline, so the slope is a little flatter here."
+  ]
+}

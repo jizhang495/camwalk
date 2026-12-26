@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "13–22 St John’s Road",
+      "address": "13 to 22 St John’s Road, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/vnhkihlj/st-john-s-road.pdf",
+      "windows": "Red brick bays with cambered heads, paired doors and white gabled dormers at 16 to 22, timber bays with slate skirts at 13 to 15. https://www.geograph.org.uk/photo/6251498 https://www.geograph.org.uk/photo/8206954 https://www.geograph.org.uk/photo/4620849 https://www.geograph.org.uk/photo/5916870 https://www.geograph.org.uk/photo/5333134"
+    }
+  ],
+  "issues": [
+    "The mapped south-west end is about 2.5 metres short of the surveyed one. The model keeps the mapped wall and gives each house 5.4 metres.",
+    "Door colours other than the red one of No. 22, the back windows and the plants of the gardens are estimates."
+  ]
+}

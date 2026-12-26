@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "West Court, terrace wing",
+      "address": "West Court, Jesus Lane, Cambridge",
+      "source": "https://www.jesus.cam.ac.uk/articles/giving-old-building-new-lease-life",
+      "windows": "The photograph of 16 September 2020 in the college’s article shows the whole front to the terrace: four-light windows on two floors, the oak double door under a brick arch, a two-light window over it, the rainwater pipe, both parapets and the stack. The plans of 2018 show a gallery and a stair inside. https://www.archdaily.com/888128/jesus-college-niall-mclaughlin-architects"
+    }
+  ],
+  "issues": [
+    "The mapped front has a step of 1.1 m beside the door, which that photograph hides. Heights follow the photograph and the public laser survey of 2022.",
+    "The return beside the oak passage, the upper floor behind the parapet and the wall over the roof of the Forum are only partly visible and partly estimates. The door is about 0.2 m narrower than on the photograph, so that it fits the mapped wall."
+  ],
+  "lastVerified": "2026-12-26"
+}

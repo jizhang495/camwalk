@@ -1,0 +1,893 @@
+import type { HomeChange } from '../homeTypes'
+import type { StreetStudy } from '../streetStudies'
+
+// De Freville Avenue, west side, 5 to 83 and the white house at the south end.
+// Pavements, posts and cars of both sides are here as well.
+//
+// Measured: eaves, ridges, depths, rear rooms, box lofts, front gables and the
+// peaks over the bays, from the Environment Agency 1 m height survey flown on
+// 11 December 2019. Ends with a rear wing of two storeys also tell the side of
+// the front door, as they do at every house that has a photograph.
+// Seen in photographs: 65 to 75 on 13 December 2015
+// (https://www.geograph.org.uk/photo/6026772), 11 and 13 in an estate agent's
+// pictures listed on 31 March 2026 (https://www.rightmove.co.uk/properties/173937854)
+// and 19 to 23 in others listed on 19 August 2026
+// (https://www.rightmove.co.uk/properties/172781135). The De Freville
+// Conservation Area Appraisal of May 2020 describes the rest in words.
+// Estimates: the fronts of 5 to 9a, 25 to 63 and 77 to 83, the white house and
+// the small building beside it follow the houses seen and the shape of the roof.
+// Door colours there, hedges, all posts but two and every parked car are examples.
+// The map draws 65 and 67 in the right line, although the survey seems to put
+// them 2 m back. Its tiles are shifted against each other there.
+type Extra = NonNullable<HomeChange['add']>[number]
+type Roof = 'shed' | 'gable' | 'lean' | 'flat'
+/** Rooms behind the main roof: left, right, front and back, then eaves, ridge and shape. */
+const room = (
+  left: number,
+  right: number,
+  front: number,
+  back: number,
+  eaves: number,
+  ridge = eaves,
+  roof: Roof = 'shed'
+): Extra => ({
+  at: [left, right, front, back],
+  wing: ridge > eaves ? [eaves, ridge, roof] : eaves,
+})
+
+const red = 'brick:#8f4a38'
+const buff = 'gault:#c4b896'
+const gault = 'gault:#b5a67e'
+const cream = 'render:#eceae2'
+const white = '#f0eee6'
+
+// Westcott Terrace. One slate lean-to covers each pair of doors.
+const half = (left: number, right: number): Extra => ({
+  at: [left, right, -0.78, 0],
+  wing: { eaves: 2.86, ridge: 3.36, roof: 'lean', open: 2.8, wall: buff, trim: '#4a4a48' },
+})
+const leftDoor = [half(0, 1.75)]
+const rightDoor = (wide: number) => [half(wide - 1.75, wide)]
+/** Low white bay with a slate roof, one sash over it and a gabled dormer. */
+const dormered: HomeChange = {
+  bay: { storeys: 1, wide: 2.5, out: 0.75, at: 0.63 },
+  upperWindows: [
+    [0.165, 0.72, 1],
+    [0.63, 0.95, 1],
+  ],
+  dormers: [{ at: 0.63, wide: 1.4, lights: 1, high: 1.3, up: 0.1 }],
+}
+/** Broad gable over a white bay through both floors. */
+const gabled: HomeChange = {
+  bay: { storeys: 2, wide: 2.75, out: 0.8, at: 0.565, apron: cream, skirt: true },
+  gables: [{ at: 0.565, wide: 4.95, wall: buff, window: [1, 1, 1.25, 0.1] }],
+}
+
+export default {
+  tarmac: true,
+  footway: 3.75,
+  homes: [
+    // The white house at the south end and the small building beside it.
+    {
+      type: 'stoneBayVilla',
+      edge: 0,
+      eaves: 6.5,
+      ridge: 8.4,
+      wall: cream,
+      band: cream,
+      dentil: cream,
+      lintel: cream,
+      porch: 'hood',
+      homes: [
+        [
+          'w161580444',
+          'L',
+          {
+            doorStyle: 'panel',
+            setBack: 1.8,
+            depth: 4.8,
+            bay: { at: 0.4, paint: white, moulded: false, base: cream, apron: cream },
+            gables: [{ at: 0.4, wide: 4.6, wall: cream, window: [0.9, 1, 1.1] }],
+            upperWindows: [
+              [0.12, 0.75, 1],
+              [0.82, 1, 1],
+            ],
+            lower: [[0.82, 1, 1]],
+            add: [room(0, 6.1, 4.8, 11.2, 6.5, 8.4, 'gable')],
+            garden: 'privet',
+            paint: '#33413d',
+          },
+        ],
+      ],
+    },
+    {
+      type: 'cottage',
+      floors: 1,
+      ridges: 'each',
+      edge: 0,
+      eaves: 3.1,
+      ridge: 5.4,
+      depth: 9.4,
+      cover: 'slate:#5f6265',
+      wall: gault,
+      sides: gault,
+      lintel: red,
+      stack: 'none',
+      lower: [[0.64, 1.7, 3, 2.25, 1.3]],
+      upperWindows: [],
+      gableWindows: [[0.5, 1, 2, 4.35, 1]],
+      garden: 'privet',
+      homes: [['w161580446', 'L', { main: [0, 4.5], side: false, paint: '#4b5a52' }]],
+    },
+    // Nos 83 to 75.
+    {
+      type: 'stoneBayVilla',
+      edge: 0,
+      wall: gault,
+      stackWall: gault,
+      screen: true,
+      homes: [
+        [
+          'w161580422',
+          'R',
+          {
+            doorStyle: 'half',
+            eaves: 6.5,
+            ridge: 9.1,
+            loft: ['box'],
+            paint: '#26352f',
+            walls: { rear: { lower: [], upper: [[0.76, 1, 1]] } },
+            add: [
+              room(0, 3.04, 7.34, 16, 3.1),
+              {
+                at: [3.04, 6.34, 7.34, 12.8],
+                wing: { eaves: 5.4, ridge: 6.3, roof: 'gable', walls: { front: { lower: [], upper: [] } } },
+              },
+              room(3.04, 6.34, 12.8, 16, 2.7),
+            ],
+          },
+        ],
+        [
+          'w430319562',
+          'R',
+          {
+            doorStyle: 'panel',
+            edge: 1,
+            eaves: 6.2,
+            ridge: 8.5,
+            depth: 9.5,
+            rear: false,
+            loft: ['box'],
+            paint: '#5a2622',
+            add: [room(1.5, 6.4, 9.5, 12.2, 5.7, 6.5), room(0, 6.4, 12.2, 22.4, 5.5, 6.5)],
+          },
+        ],
+        [
+          'w161580429',
+          'L',
+          {
+            eaves: 6.2,
+            ridge: 8.5,
+            depth: 9.5,
+            rear: false,
+            paint: '#2c3b4c',
+            bay: { paint: white, base: 'render:#efece3', apron: 'render:#efece3' },
+            add: [
+              room(0, 3.1, 9.5, 22.2, 5.6, 6.5),
+              room(3.1, 6.3, 9.5, 12.8, 2.7, 3.7, 'lean'),
+              room(3.1, 6.3, 12.8, 15.2, 5.2),
+            ],
+          },
+        ],
+        [
+          'w161580449',
+          'R',
+          {
+            doorStyle: 'panel',
+            edge: 2,
+            eaves: 5.9,
+            ridge: 7.9,
+            depth: 7.5,
+            roof: 'hip',
+            rear: [5.6, 6.8, 'gable'],
+            add: [room(0, 2.6, 7.7, 11.6, 2.5, 3.2)],
+            bay: { wide: 2.5, top: 'hip' },
+            garden: 'privet',
+            paint: '#3b4636',
+          },
+        ],
+        // Painted white, with its roof hipped to the gap (2015).
+        [
+          'w161580419',
+          'R',
+          {
+            doorStyle: 'half',
+            eaves: 6.2,
+            ridge: 8.6,
+            roof: 'hip',
+            coat: 'painted:#ebe8df',
+            sides: 'painted:#ebe8df',
+            bay: { top: 'turret', rise: 1.6, paint: white, base: cream, apron: cream },
+            outrigger: { two: 6.5, side: 'right', wide: 3.2, eaves: 5.3, ridge: 6.7 },
+            screen: false,
+            paint: '#2f3a45',
+          },
+        ],
+      ],
+    },
+    // Nos 73 and 71 (2015): toothed red corners, slated bays and round doors.
+    {
+      type: 'turretVilla',
+      edge: 0,
+      eaves: 6.3,
+      ridge: 8.8,
+      depth: 8.5,
+      wall: gault,
+      stackWall: 'gault:#a89a70',
+      quoins: red,
+      band: red,
+      bandAt: [2.1, 3.62],
+      dentil: red,
+      lintel: 'render:#d8bf8c',
+      sill: '#d8bf8c',
+      bay: { rise: 1.15, paint: '#d8bf8c', base: gault, apron: gault, moulded: false },
+      crested: false,
+      crest: '#5a5d63',
+      doorStyle: 'half',
+      loft: ['lights'],
+      roofLights: [0.22, 0.66],
+      garden: 'privet',
+      gardenWall: gault,
+      homes: [
+        [
+          'w430319541',
+          'R',
+          {
+            paint: '#333b4d',
+            outrigger: { two: 5, side: 'right', wide: 3.4, eaves: 5.3, ridge: 7.2 },
+            // Boarded gate to the passage beside No. 75.
+            add: [
+              {
+                at: [-0.98, 0, 0.12, 1.5],
+                wing: { eaves: 2.65, wall: 'board:#5b646b', paint: '#525b63', walls: { front: { door: 0.5 } } },
+              },
+            ],
+          },
+        ],
+        [
+          'w161580423',
+          'L',
+          {
+            lintel: 'render:#efece3',
+            paint: '#30353a',
+            bay: { paint: white, base: gault },
+            outrigger: { two: 5, one: 4.5, side: 'left', wide: 3.4, eaves: 5.3, ridge: 7.2 },
+          },
+        ],
+      ],
+    },
+    // Nos 69 and 67 (2015): stone bays under a pediment and a brick gable, one white porch between them.
+    {
+      type: 'balconyVilla',
+      edge: 0,
+      eaves: 6.5,
+      ridge: 8.9,
+      depth: 7.8,
+      wall: gault,
+      stackWall: 'gault:#a89a70',
+      band: red,
+      bandAt: [3.62],
+      glazing: 'sash',
+      lintel: 'render:#d8bf8c',
+      sill: '#d8bf8c',
+      porch: 'lean',
+      pots: 6,
+      homes: [
+        [
+          'w430319526',
+          'R',
+          {
+            doorStyle: 'half',
+            quoins: red,
+            panes: [3, 2],
+            bay: {
+              shape: 'square',
+              out: 0.85,
+              lights: 2,
+              pier: 0.2,
+              skirt: false,
+              moulded: true,
+              paint: '#d8bf8c',
+              base: 'render:#d8bf8c',
+              apron: 'render:#d8bf8c',
+            },
+            gables: [{ wide: 3.1, out: 0.85, low: 6.3, top: 7.75, wall: 'render:#d8bf8c' }],
+            crested: false,
+            crest: '#5a5d63',
+            trim: '#d8bf8c',
+            garden: 'wall',
+            paint: '#2d2b36',
+            outrigger: { two: 6.5, one: 1, side: 'right', wide: 3.3, eaves: 5.3, ridge: 7.8 },
+          },
+        ],
+        [
+          'w161580451',
+          'L',
+          {
+            doorStyle: 'panel',
+            bay: {
+              shape: 'canted',
+              out: 0.75,
+              lights: 2,
+              pier: 0.2,
+              skirt: false,
+              moulded: true,
+              paint: '#cdb588',
+              base: 'render:#cdb588',
+              apron: 'render:#cdb588',
+            },
+            gables: [{ wide: 2.9, low: 6.5, top: 8.75, wall: 'gault:#a89a70', window: [0.6, 1, 0.75, 0.42] }],
+            garden: 'privet',
+            paint: '#3d2f2a',
+            outrigger: { two: 6.5, one: 1.5, side: 'left', wide: 3.3, eaves: 5.3, ridge: 7.8 },
+          },
+        ],
+      ],
+    },
+    // No. 65 (2015): white, with one plain gable to the street and small panes.
+    {
+      type: 'gabledDetached',
+      edge: 0,
+      eaves: 6.2,
+      ridge: 9.8,
+      depth: 12.4,
+      ridges: 'each',
+      roof: 'gable',
+      wall: cream,
+      upper: cream,
+      cover: 'slate:#6f696c',
+      crest: '#6d6669',
+      trim: '#f3f1ea',
+      finial: '#e9e7df',
+      gables: [],
+      glazing: 'top',
+      panes: [2, 2],
+      tall: [1.5, 1.6],
+      bay: {
+        shape: 'square',
+        storeys: 1,
+        wide: 2.4,
+        out: 0.8,
+        top: 'hip',
+        base: cream,
+        apron: cream,
+        at: 0.68,
+      },
+      upperWindows: [
+        [0.31, 1.35, 3],
+        [0.69, 1.35, 3],
+      ],
+      porch: 'gable',
+      stack: 'none',
+      loft: ['lights'],
+      garden: 'privet',
+      gardenWall: gault,
+      drive: 'none',
+      paving: 'tiles',
+      homes: [['w161580437', 'R', { paint: '#5b6a6d', add: [room(3.9, 7.4, 12.4, 15.6, 3.3)] }]],
+    },
+    // Nos 63 to 51. Gables over tall bays in three pairs.
+    {
+      type: 'gabledVilla',
+      edge: 0,
+      wall: gault,
+      stackWall: gault,
+      screen: true,
+      band: red,
+      bandAt: [3.05, 3.65],
+      homes: [
+        [
+          'w430319599',
+          'R',
+          {
+            doorStyle: 'half',
+            eaves: 6.8,
+            ridge: 9,
+            depth: 10,
+            bay: { at: 0.58, top: 'flat' },
+            gables: [{ at: 0.58, wide: 4.2, wall: gault, window: [1, 1, 1] }],
+            paint: '#24382f',
+            outrigger: { two: 6.5, side: 'right', wide: 3.6, eaves: 5.6, ridge: 7.6 },
+          },
+        ],
+        [
+          'w161580436',
+          'L',
+          {
+            doorStyle: 'panel',
+            eaves: 6.8,
+            ridge: 9,
+            depth: 10,
+            bay: { at: 0.62, top: 'flat', paint: white },
+            gables: [{ at: 0.62, wide: 4.2, wall: gault, window: [1, 1, 1] }],
+            paint: '#6a2b25',
+            outrigger: { two: 6.5, one: 1, side: 'left', wide: 3.6, eaves: 5.6, ridge: 7.6 },
+          },
+        ],
+        [
+          'w430319507',
+          'R',
+          {
+            doorStyle: 'panel',
+            eaves: 6.5,
+            ridge: 8.3,
+            depth: 9.3,
+            bay: { at: 0.63 },
+            gables: [{ at: 0.63, wide: 3.6, wall: 'render:#e8e3d4', timber: '#3a322c' }],
+            garden: 'privet',
+            paint: '#2b2f36',
+            outrigger: { two: 5.5, side: 'right', wide: 3.2, eaves: 6, ridge: 7.8 },
+          },
+        ],
+        [
+          'w161580418',
+          'L',
+          {
+            eaves: 6.5,
+            ridge: 8.3,
+            depth: 9.3,
+            bay: { at: 0.68 },
+            gables: [{ at: 0.68, wide: 3.6, wall: 'render:#e8e3d4', timber: '#3a322c' }],
+            paint: '#7b8a86',
+            add: [room(0, 3.5, 9.3, 14.8, 6, 7.8), room(3.5, 7.3, 9.3, 14.3, 3.4)],
+          },
+        ],
+        [
+          'w430319498',
+          'R',
+          {
+            doorStyle: 'half',
+            eaves: 6.6,
+            ridge: 8.7,
+            depth: 8.95,
+            bay: { at: 0.64, top: 'flat' },
+            gables: [{ at: 0.64, wide: 4, wall: gault, window: [0.85, 1, 0.9] }],
+            loft: ['box'],
+            paint: '#394b5c',
+            add: [room(3.5, 6.62, 8.95, 14.6, 5.9, 7.6), room(0.2, 3.5, 8.95, 13.3, 3)],
+            walls: { rear: { lower: [], upper: [[0.75, 0.8, 1]] } },
+          },
+        ],
+        [
+          'w161580434',
+          'L',
+          {
+            eaves: 6.6,
+            ridge: 8.7,
+            depth: 8.95,
+            bay: { at: 0.68, top: 'flat', paint: '#e9e3d2' },
+            gables: [{ at: 0.68, wide: 4, wall: gault, window: [0.85, 1, 0.9] }],
+            loft: ['box'],
+            garden: 'privet',
+            paint: '#1f2426',
+            outrigger: { two: 7.5, side: 'left', wide: 3.8, eaves: 6, ridge: 7.6 },
+          },
+        ],
+      ],
+    },
+    // Nos 49 and 47, narrower, with a peak over each bay.
+    {
+      type: 'turretVilla',
+      edge: 0,
+      eaves: 6.7,
+      ridge: 8.8,
+      depth: 8.8,
+      wall: gault,
+      stackWall: gault,
+      screen: true,
+      bay: { wide: 2.5, rise: 1.6 },
+      homes: [
+        [
+          'w430319479',
+          'R',
+          {
+            doorStyle: 'panel',
+            bay: { at: 0.62 },
+            paint: '#2f4a3b',
+            outrigger: { two: 6.5, one: 3, side: 'right', wide: 3.1, eaves: 5.3, ridge: 7.2 },
+          },
+        ],
+        [
+          'w161580443',
+          'L',
+          {
+            bay: { at: 0.68 },
+            loft: ['box'],
+            paint: '#532a2a',
+            outrigger: { two: 6.5, one: 3, side: 'left', wide: 3.1, eaves: 5.3, ridge: 7.2 },
+          },
+        ],
+      ],
+    },
+    // Nos 45 to 39. One terrace with a gable at each end.
+    {
+      type: 'stoneBayVilla',
+      edge: 0,
+      eaves: 6.7,
+      ridge: 9.2,
+      depth: 8.8,
+      wall: 'gault:#b7a77f',
+      stackWall: 'gault:#b7a77f',
+      crested: true,
+      homes: [
+        [
+          'w430319464',
+          'R',
+          {
+            bay: { at: 0.6 },
+            gables: [{ at: 0.6, wide: 4.4, wall: 'gault:#b7a77f', window: [1, 1, 1.15, 0.55] }],
+            finial: '#8f4c3a',
+            paint: '#26333f',
+            outrigger: { two: 6.5, one: 2, side: 'right', wide: 3.2, eaves: 5.6, ridge: 7.8 },
+          },
+        ],
+        [
+          'w430319456',
+          'L',
+          {
+            doorStyle: 'panel',
+            bay: { at: 0.62 },
+            paint: '#44342b',
+            outrigger: { two: 6.5, one: 1, side: 'left', wide: 3.2, eaves: 5.3, ridge: 7.5 },
+          },
+        ],
+        [
+          'w430319445',
+          'R',
+          {
+            doorStyle: 'half',
+            bay: { at: 0.62, paint: white, base: 'render:#efece3', apron: 'render:#efece3' },
+            loft: ['box'],
+            garden: 'privet',
+            paint: '#20251f',
+            outrigger: { two: 6.5, one: 2.5, side: 'right', wide: 3.4, eaves: 5.4, ridge: 7.8 },
+          },
+        ],
+        [
+          'w161580431',
+          'L',
+          {
+            bay: { at: 0.64 },
+            gables: [{ at: 0.64, wide: 4.2, wall: 'gault:#b7a77f', window: [1, 1, 1.15, 0.55] }],
+            finial: '#8f4c3a',
+            paint: '#5c2521',
+            outrigger: { two: 6.5, one: 3.5, side: 'left', wide: 3.4, eaves: 5.7, ridge: 7.8 },
+          },
+        ],
+      ],
+    },
+    // Nos 33 to 27. The two outer houses stand alone under a gable each.
+    {
+      type: 'gabledVilla',
+      edge: 0,
+      wall: gault,
+      stackWall: gault,
+      screen: true,
+      band: red,
+      bandAt: [3.05, 3.65],
+      homes: [
+        [
+          'w161580448',
+          'R',
+          {
+            doorStyle: 'half',
+            eaves: 6,
+            ridge: 8.4,
+            depth: 9.4,
+            ridgeAt: 5,
+            loft: ['box'],
+            bay: { at: 0.55, top: 'flat' },
+            gables: [{ at: 0.55, wide: 4.8, wall: gault, window: [1.1, 2, 1.1] }],
+            paint: '#31424a',
+            outrigger: { one: 4.5, side: 'right', wide: 3.4, low: 2.5 },
+          },
+        ],
+        [
+          'w161580430',
+          'R',
+          {
+            doorStyle: 'panel',
+            eaves: 6.4,
+            ridge: 8.7,
+            depth: 8.5,
+            bay: { at: 0.6, paint: white },
+            gables: [{ at: 0.6, wide: 4.2, wall: 'render:#e8e3d4', timber: '#3a322c', window: [1, 2, 0.95] }],
+            garden: 'privet',
+            paint: '#263a30',
+            outrigger: { two: 5.5, side: 'right', wide: 3.2, eaves: 5, ridge: 6.3 },
+          },
+        ],
+      ],
+    },
+    {
+      type: 'stoneBayVilla',
+      edge: 0,
+      eaves: 6,
+      ridge: 7.9,
+      depth: 8.6,
+      wall: 'gault:#baa981',
+      stackWall: 'gault:#baa981',
+      screen: true,
+      homes: [
+        [
+          'w430319421',
+          'R',
+          {
+            doorStyle: 'half',
+            bay: { at: 0.7 },
+            paint: '#7a2f27',
+            outrigger: { two: 6.5, side: 'right', wide: 3.3, eaves: 5.4, ridge: 7.2 },
+          },
+        ],
+        [
+          'w161580442',
+          'L',
+          {
+            bay: { at: 0.66 },
+            paint: '#22303c',
+            outrigger: { two: 6.5, side: 'left', wide: 3.3, eaves: 5.4, ridge: 7.2 },
+          },
+        ],
+      ],
+    },
+    // Westcott Terrace, Nos 25 to 11 (2026). No. 11 carries a third storey over its bay, drawn by the place.
+    {
+      type: 'stoneBayVilla',
+      edge: 0,
+      eaves: 6.4,
+      ridge: 8.8,
+      ridgeAt: 3.9,
+      depth: 9.4,
+      wall: buff,
+      stackWall: buff,
+      stackBand: red,
+      crested: true,
+      crest: '#8f4a38',
+      band: red,
+      bandAt: [2.05, 3.42, 5.02],
+      dentil: buff,
+      lintel: red,
+      camber: true,
+      doorLintel: true,
+      porch: 'none',
+      sill: '#eae6da',
+      trim: '#efece3',
+      heads: [2.68, 5.48],
+      tall: [1.75, 1.6],
+      bay: { paint: white, lights: 3, pier: 0, moulded: false, top: 'hip', base: buff },
+      upperWindows: [[0.165, 0.72, 1]],
+      garden: 'privet',
+      gardenWall: buff,
+      homes: [
+        [
+          'w430319403',
+          'R',
+          {
+            piers: 'cap',
+            doorStyle: 'panel',
+            ...gabled,
+            paint: '#2c3a33',
+            add: rightDoor(5.71),
+            outrigger: { two: 4, one: 3, side: 'right', wide: 3.3, eaves: 5, ridge: 7.7 },
+          },
+        ],
+        [
+          'w430319396',
+          'L',
+          {
+            piers: 'cap',
+            cover: 'slate:#7d766d',
+            doorStyle: 'half',
+            ...gabled,
+            paint: '#3a2f2b',
+            add: leftDoor,
+            outrigger: { two: 4, one: 4, side: 'left', wide: 3.3, eaves: 5, ridge: 7.7 },
+          },
+        ],
+        [
+          'w430319389',
+          'R',
+          {
+            piers: 'cap',
+            cover: 'slate:#707277',
+            doorStyle: 'half',
+            ...dormered,
+            paint: '#2a2f33',
+            add: rightDoor(5.76),
+            outrigger: { two: 4.2, one: 2.5, side: 'right', wide: 3.3, eaves: 5, ridge: 7.6 },
+          },
+        ],
+        [
+          'w430319372',
+          'L',
+          {
+            cover: 'slate:#80786e',
+            doorStyle: 'half',
+            ...dormered,
+            garden: 'wall',
+            piers: 'cap',
+            paint: '#454b48',
+            add: leftDoor,
+            outrigger: { two: 4.2, one: 4, side: 'left', wide: 3.3, eaves: 5, ridge: 7.6 },
+          },
+        ],
+        [
+          'w430319360',
+          'R',
+          {
+            piers: 'cap',
+            doorStyle: 'panel',
+            ...dormered,
+            paint: '#4d2826',
+            add: rightDoor(5.77),
+            outrigger: { two: 3.8, one: 4.5, side: 'right', wide: 3.3, eaves: 5, ridge: 7.4 },
+          },
+        ],
+        [
+          'w430319354',
+          'L',
+          {
+            cover: 'slate:#6a6b6e',
+            doorStyle: 'half',
+            ...dormered,
+            garden: 'wall',
+            piers: 'cap',
+            paint: '#24384a',
+            add: leftDoor,
+            outrigger: { two: 3.8, one: 4.5, side: 'left', wide: 3.3, eaves: 5, ridge: 7.4 },
+          },
+        ],
+        [
+          'w430319350',
+          'R',
+          {
+            cover: 'slate:#5f626a',
+            ...gabled,
+            trim: '#2b2a29',
+            piers: 'ball',
+            paint: '#5d6b77',
+            add: rightDoor(5.73),
+            outrigger: { two: 4.5, one: 3, side: 'right', wide: 3.3, eaves: 5, ridge: 7.6 },
+          },
+        ],
+        [
+          'w161580420',
+          'L',
+          {
+            piers: 'cap',
+            cover: 'slate:#5f626a',
+            trim: '#2b2a29',
+            stack: 'middle',
+            paint: '#a02c1f',
+            bay: {
+              storeys: 2,
+              wide: 2.8,
+              out: 0.9,
+              at: 0.75,
+              apron: cream,
+              skirt: true,
+              top: 'turret',
+              rise: 1.9,
+            },
+            add: leftDoor,
+            outrigger: { two: 4.5, one: 3, side: 'left', wide: 3.3, eaves: 5, ridge: 7.6 },
+          },
+        ],
+      ],
+    },
+    // Nos 9 and 9a, 5 and 7. Two square blocks with a flat top behind the slopes.
+    {
+      type: 'stoneBayVilla',
+      eaves: 6.6,
+      ridge: 9.4,
+      roof: 'hip',
+      crown: 4.6,
+      wall: 'gault:#bba97e',
+      stackWall: 'gault:#bba97e',
+      bay: { wide: 3.4, out: 0.9, at: 0.58, lights: 2, pier: 0.2, top: 'hip' },
+      upperWindows: [
+        [0.17, 0.8, 1],
+        [0.93, 0.6, 1],
+      ],
+      stack: 'both',
+      screen: true,
+      homes: [
+        [
+          'w161580427',
+          'RL',
+          {
+            edge: [0, 1],
+            depth: 13.4,
+            piers: 'cap',
+            each: { 0: { paint: '#33443a' }, 1: { paint: '#5a2a26', stack: 'far' } },
+          },
+        ],
+        [
+          'w161580432',
+          'RL',
+          {
+            edge: 1,
+            depth: 13.6,
+            garden: 'privet',
+            piers: 'cap',
+            each: { 0: { paint: '#22303d' }, 1: { paint: '#3c3430' } },
+          },
+        ],
+      ],
+    },
+  ],
+  // The lamp before 21 and the wires near 56 are in photographs. The post by 77
+  // stands out of the survey. The rest follow at about the same distances.
+  posts: [
+    [0, -1, 18, 'lamp'],
+    [1, 1, 24.5, 'pole'],
+    [2, 1, 44.4, 'lamp'],
+    [2, -1, 60.5, 'pole'],
+    [2, -1, 95.5, 'lamp'],
+    [3, 1, 26.2, 'lamp'],
+    [3, 1, 60, 'pole'],
+    [3, -1, 66, 'lamp'],
+    [4, -1, 9.5, 'pole'],
+    [4, -1, 27, 'lamp'],
+    [4, 1, 58.2, 'lamp'],
+    [4, 1, 72, 'pole'],
+    [4, -1, 100, 'lamp'],
+  ],
+  // Cars at both kerbs as in every view. These are examples, clear of the corners.
+  parking: [
+    [0, 9.5, -2.45, 2],
+    [0, 21.8, 2.46, 5],
+    [1, 8.6, 2.45, 1],
+    [1, 14.4, 2.44, 4],
+    [1, 21.5, -2.45, 6],
+    [2, 17.8, 2.46, 3],
+    [2, 23.5, 2.44, 0],
+    [2, 36.2, 2.45, 6],
+    [2, 52.4, 2.46, 2],
+    [2, 58, 2.43, 5],
+    [2, 74.5, 2.45, 1],
+    [2, 80.3, 2.46, 4],
+    [2, 15.2, -2.45, 5],
+    [2, 27.9, -2.44, 1],
+    [2, 33.6, -2.46, 3],
+    [2, 49, -2.45, 0],
+    [2, 68.4, -2.44, 6],
+    [2, 74.1, -2.46, 2],
+    [3, 13.4, 2.45, 0],
+    [3, 19.2, 2.44, 3],
+    [3, 35.6, 2.46, 5],
+    [3, 47.2, 2.45, 2],
+    [3, 53, 2.44, 6],
+    [3, 71.5, 2.45, 1],
+    [3, 88.4, 2.46, 4],
+    [3, 16.5, -2.45, 4],
+    [3, 33.8, -2.44, 2],
+    [3, 39.6, -2.46, 5],
+    [3, 58.2, -2.45, 1],
+    [3, 75, -2.45, 3],
+    [3, 80.8, -2.44, 0],
+    [4, 17.6, 2.45, 3],
+    [4, 31, 2.44, 1],
+    [4, 36.7, 2.46, 6],
+    [4, 50.3, 2.45, 4],
+    [4, 65.4, 2.45, 0],
+    [4, 79.6, 2.44, 2],
+    [4, 92, 2.46, 5],
+    [4, 19.8, -2.45, 6],
+    [4, 36.4, -2.44, 5],
+    [4, 42.1, -2.46, 0],
+    [4, 57.5, -2.45, 2],
+    [4, 71.3, -2.44, 4],
+    [4, 101.6, -2.45, 1],
+  ],
+} satisfies StreetStudy

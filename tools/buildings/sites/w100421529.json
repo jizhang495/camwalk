@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "1 Park Parade",
+      "address": "1 Park Parade, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7978075",
+      "windows": "Front with the shaped gable, the ball, the square stone bay, the timber dormer and both stacks on 18 February 2025 and 26 May 2023. White back with three rooflights, the garage, its upright posts and the wall on Lower Park Street on 18 February 2025. The side of the bay on 30 November 2023. https://www.geograph.org.uk/photo/7978075 https://www.geograph.org.uk/photo/7978078 https://www.geograph.org.uk/photo/7493582 https://www.geograph.org.uk/photo/7661614"
+    }
+  ],
+  "issues": [
+    "The number is inferred from the place of the house at the end of the terrace.",
+    "The front is drawn 1.3 metres behind the mapped line, like Nos 16 to 27, to leave the front garden that photographs show. The back moves with it. The garage is not on the map: its corners were fitted to one photograph and the 1 metre height survey, and may be 0.7 metres out.",
+    "A bush and a tree hide the ground floor right of the bay, so the door, its colour and the window beside it are estimates. The windows of the side wall and of the wing are partly estimates.",
+    "The house next door was demolished by February 2025 and rebuilt. The party wall is drawn plain."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -282,40 +282,110 @@ function bakeFittings(batches: Batch[], root: T.Group) {
   return baked
 }
 
-function faceColours(rgb: Float32Array, compact: boolean) {
-  if (!compact) return new T.Float32BufferAttribute(rgb, 3)
-  const packed = new Uint16Array(rgb.length)
-  for (let i = 0; i < rgb.length; i++) {
-    const c = rgb[i]
-    if (c < 0 || c > 1) return new T.Float32BufferAttribute(rgb, 3)
-    packed[i] = Math.round(c * 65535)
-  }
-  return new T.BufferAttribute(packed, 3, true)
+// Kit faces arrive as single triangles. Three normalizes each of the three
+// copies separately. Round the cross product to float first, just as its
+// buffer does, and normalize each triangle only once.
+const facing = new T.Vector3()
+function faceNormal(p: ArrayLike<number>, i: number) {
+  const { fround } = Math
+  const x = fround(p[i + 3]),
+    y = fround(p[i + 4]),
+    z = fround(p[i + 5])
+  const ax = fround(p[i]) - x,
+    ay = fround(p[i + 1]) - y,
+    az = fround(p[i + 2]) - z
+  const cx = fround(p[i + 6]) - x,
+    cy = fround(p[i + 7]) - y,
+    cz = fround(p[i + 8]) - z
+  return facing.set(fround(cy * az - cz * ay), fround(cz * ax - cx * az), fround(cx * ay - cy * ax)).normalize()
 }
 
-// Kit faces are non-indexed. Three normalizes each of the three copies
-// separately. Round the cross product to float first, just as its buffer
-// does, and normalize each triangle only once.
-function faceNormals(positions: ArrayLike<number>, compact: boolean) {
-  const normals = compact ? new Int16Array(positions.length) : new Float32Array(positions.length)
-  const a = new T.Vector3(),
-    b = new T.Vector3(),
-    c = new T.Vector3()
-  for (let i = 0; i < positions.length; i += 9) {
-    b.fromArray(positions, i + 3)
-    a.fromArray(positions, i).sub(b)
-    c.fromArray(positions, i + 6)
-      .sub(b)
-      .cross(a)
-    c.set(Math.fround(c.x), Math.fround(c.y), Math.fround(c.z)).normalize()
-    if (compact) c.multiplyScalar(32767).round()
-    normals[i] = normals[i + 3] = normals[i + 6] = c.x
-    normals[i + 1] = normals[i + 4] = normals[i + 7] = c.y
-    normals[i + 2] = normals[i + 5] = normals[i + 8] = c.z
+function fullFaces({ count, positions, colors, uv }: Faces) {
+  const normals = new Float32Array(count * 9)
+  for (let i = 0; i < count * 9; i += 9) {
+    const { x, y, z } = faceNormal(positions, i)
+    normals[i] = normals[i + 3] = normals[i + 6] = x
+    normals[i + 1] = normals[i + 4] = normals[i + 7] = y
+    normals[i + 2] = normals[i + 5] = normals[i + 8] = z
   }
-  const attribute = new T.BufferAttribute(normals, 3, compact)
-  attribute.needsUpdate = true
-  return attribute
+  const geometry = new T.BufferGeometry()
+  geometry.setAttribute('position', new T.Float32BufferAttribute(positions.subarray(0, count * 9), 3))
+  geometry.setAttribute('color', new T.Float32BufferAttribute(colors.subarray(0, count * 9), 3))
+  geometry.setAttribute('normal', new T.BufferAttribute(normals, 3))
+  geometry.setAttribute('uv', new T.Float32BufferAttribute(uv.subarray(0, count * 6), 2))
+  return geometry
+}
+
+// The walk needs only the precision that reaches the screen, sixteen bits
+// for tints and normals. Walls, slates and frames are rectangles of two
+// triangles with a common edge. Store its two corners once if place, tint,
+// normal and texture agree. The triangles keep their order. A street can
+// hold 60,000 of them in one finish, so pause between every few thousand.
+const slice = 4096
+function* walkFaces({ count, positions, colors, uv }: Faces, textured: boolean) {
+  const total = count * 3
+  const normals = new Int16Array(total)
+  const kept = new Uint32Array(total)
+  const index = total > 65535 ? new Uint32Array(total) : new Uint16Array(total)
+  const same = (a: number, b: number) => {
+    const p = a * 3,
+      q = b * 3
+    for (let n = 0; n < 3; n++)
+      if (Math.fround(positions[p + n]) !== Math.fround(positions[q + n]) || colors[p + n] !== colors[q + n])
+        return false
+    return !textured || (uv[a * 2] === uv[b * 2] && uv[a * 2 + 1] === uv[b * 2 + 1])
+  }
+  let corners = 0,
+    bright = false
+  for (let t = 0; t < count; t++) {
+    if (t && t % slice === 0) yield
+    const i = t * 3
+    const { x, y, z } = faceNormal(positions, i * 3)
+    normals[i] = Math.round(x * 32767)
+    normals[i + 1] = Math.round(y * 32767)
+    normals[i + 2] = Math.round(z * 32767)
+    const level =
+      t &&
+      normals[i] === normals[i - 3] &&
+      normals[i + 1] === normals[i - 2] &&
+      normals[i + 2] === normals[i - 1]
+    for (let v = i; v < i + 3; v++) {
+      const from = !level ? -1 : same(v, i - 3) ? i - 3 : same(v, i - 2) ? i - 2 : same(v, i - 1) ? i - 1 : -1
+      if (from >= 0) index[v] = index[from]
+      else {
+        kept[corners] = v
+        index[v] = corners++
+      }
+      for (let n = v * 3; n < v * 3 + 3; n++) if (colors[n] < 0 || colors[n] > 1) bright = true
+    }
+  }
+  yield
+  const place = new Float32Array(corners * 3)
+  const tint = bright ? new Float32Array(corners * 3) : new Uint16Array(corners * 3)
+  const normal = new Int16Array(corners * 3)
+  const texture = textured ? new Float32Array(corners * 2) : undefined
+  for (let c = 0; c < corners; c++) {
+    if (c && c % (4 * slice) === 0) yield
+    const v = kept[c],
+      side = v - (v % 3)
+    for (let n = 0; n < 3; n++) {
+      const light = colors[v * 3 + n]
+      place[c * 3 + n] = positions[v * 3 + n]
+      tint[c * 3 + n] = bright ? light : Math.round(light * 65535)
+      normal[c * 3 + n] = normals[side + n]
+    }
+    if (texture) {
+      texture[c * 2] = uv[v * 2]
+      texture[c * 2 + 1] = uv[v * 2 + 1]
+    }
+  }
+  const geometry = new T.BufferGeometry()
+  geometry.setAttribute('position', new T.BufferAttribute(place, 3))
+  geometry.setAttribute('color', new T.BufferAttribute(tint, 3, !bright))
+  geometry.setAttribute('normal', new T.BufferAttribute(normal, 3, true))
+  if (texture) geometry.setAttribute('uv', new T.BufferAttribute(texture, 2))
+  geometry.setIndex(new T.BufferAttribute(index, 1))
+  return geometry
 }
 
 // A world painter can mix sloping paving, rigid buildings and absolute
@@ -379,13 +449,18 @@ export class Kit {
     if (rx === 0 && ry === 0 && rz === 0) return
     return this.rotation.setFromEuler(this.angles.set(rx, ry, rz))
   }
+  // A wall or roof asks for one tint many times in a row.
+  private lastTint = ''
+  private lastPaint: [string, T.Color] = ['', new T.Color()]
   private tint(value: string) {
+    if (value === this.lastTint) return this.lastPaint
     let entry = this.palette.get(value)
     if (!entry) {
       entry = paint(value)
       this.palette.set(value, entry)
     }
-    return entry
+    this.lastTint = value
+    return (this.lastPaint = entry)
   }
   // Transform a planting point or doorpost into the survey coordinates of
   // its parent. The return value is a world datum for rigid placement.
@@ -557,15 +632,12 @@ export class Kit {
     const flat = !coords && projectsOnGround(a, b, c)
     if (this.level === true) {
       if (shade) throw new Error('Terrain clipping requires a uniform triangle tint')
-      const project = (p: Vec, i: number) => {
-        const v = this.point.fromArray(p).applyMatrix4(this.base)
+      const [p, q, r] = [a, b, c].map((corner, i) => {
+        const v = this.point.fromArray(corner).applyMatrix4(this.base)
         const q: GroundPoint = [v.x, v.y, v.z]
-        if (!flat) q.uv = coords ? coords[i] : [p[0], p[1]]
+        if (!flat) q.uv = coords ? coords[i] : [corner[0], corner[1]]
         return q
-      }
-      const p = project(a, 0),
-        q = project(b, 1),
-        r = project(c, 2)
+      })
       // The shelter atlas needs the original kerb line. Clipping would
       // break it into many short lines at unrelated survey boundaries.
       if ((finish === 'grate' || finish === 'stone' || finish === 'metal') && p[1] >= -0.1 && p[1] <= 0.13) {
@@ -587,19 +659,26 @@ export class Kit {
     if (i === face.positions.length) face.grow()
     face.count++
     const { positions, colors, uv } = face
+    // The base only turns and moves. Written out, this is what a vector
+    // does with it, without a detour for each of the many thousand corners.
+    const m = this.base.elements
     for (let n = 0; n < 3; n++) {
       const p = n === 0 ? a : n === 1 ? b : c
-      const v = this.point.fromArray(p).applyMatrix4(this.base)
-      positions[i] = v.x
-      positions[i + 1] = v.y + this.level
-      positions[i + 2] = v.z
-      const light = shade?.[n] ?? 1
+      const px = p[0],
+        py = p[1],
+        pz = p[2]
+      const x = m[0] * px + m[4] * py + m[8] * pz + m[12],
+        z = m[2] * px + m[6] * py + m[10] * pz + m[14]
+      positions[i] = x
+      positions[i + 1] = m[1] * px + m[5] * py + m[9] * pz + m[13] + this.level
+      positions[i + 2] = z
+      const light = shade ? shade[n] : 1
       colors[i] = rgb.r * light
       colors[i + 1] = rgb.g * light
       colors[i + 2] = rgb.b * light
       i += 3
-      uv[j++] = coords ? coords[n][0] : flat ? v.x : p[0]
-      uv[j++] = coords ? coords[n][1] : flat ? -v.z : p[1]
+      uv[j++] = coords ? coords[n][0] : flat ? x : p[0]
+      uv[j++] = coords ? coords[n][1] : flat ? -z : p[1]
     }
   }
   sign(
@@ -719,6 +798,14 @@ export class Kit {
     }
   }
   finish() {
+    const work = this.finishing()
+    for (;;) {
+      const step = work.next()
+      if (step.done) return step.value
+    }
+  }
+  // The same in pieces of a millisecond or two, between frames.
+  *finishing() {
     const materials = new Map<string, T.Material>()
     const batches = Array.from(this.batches.values())
     const baked = bakeFittings(batches, this.root)
@@ -754,6 +841,7 @@ export class Kit {
         }
         this.root.add(batch)
       }
+      yield
     }
     const add = (
       geometry: T.BufferGeometry,
@@ -770,27 +858,22 @@ export class Kit {
       parent.add(mesh)
     }
     const tiles = this.tileGround ? new StaticTiles() : null
-    this.groundFaces.forEach((pieces, finish) => {
+    for (const [finish, pieces] of this.groundFaces) {
+      yield
       const mat = surface(finish)
       mat.userData.draped = true
       const parent = tiles && receiverOnly.has(finish) ? tiles : this.root
       for (const g of pieces.geometries()) add(g, finish, mat, parent)
-    })
+    }
     if (tiles?.children.length) this.root.add(tiles)
-    this.faces.forEach(({ count, positions, colors, uv }, finish) => {
-      // These finishes use only vertex tint in the walk. Keep full attributes
-      // for exports, atlas work, textured masonry and surveyed road surfaces.
-      const plain =
-        progressiveTextures &&
-        this.scope === 'district' &&
-        (finish === 'matte' || finish === 'metal' || finish === 'light')
-      const geometry = new T.BufferGeometry()
-      geometry.setAttribute('position', new T.Float32BufferAttribute(positions.subarray(0, count * 9), 3))
-      geometry.setAttribute('color', faceColours(colors.subarray(0, count * 9), plain))
-      geometry.setAttribute('normal', faceNormals(geometry.attributes.position.array, plain))
-      if (!plain) geometry.setAttribute('uv', new T.Float32BufferAttribute(uv.subarray(0, count * 6), 2))
-      add(geometry, finish)
-    })
+    // Keep full attributes for exports and atlas work.
+    const live = progressiveTextures && this.scope === 'district'
+    for (const [finish, faces] of this.faces) {
+      yield
+      // These finishes use only vertex tint in the walk.
+      const plain = finish === 'matte' || finish === 'metal' || finish === 'light'
+      add(live ? yield* walkFaces(faces, !plain) : fullFaces(faces), finish)
+    }
     this.dry.finish(this.root, this.tileGround)
     return this.root
   }
@@ -827,13 +910,17 @@ export function build(paint: (k: Kit) => void) {
 // drop this closure, including its partial CPU batches.
 export function beginBuild(sections: (k: Kit) => Iterator<void>) {
   const kit = new Kit()
-  const work = sections(kit)
+  const work = (function* () {
+    for (const painting = sections(kit); !painting.next().done; ) yield
+    return yield* kit.finishing()
+  })()
   return (until: number) =>
     measured(() => {
-      while (!work.next().done) {
+      for (;;) {
+        const step = work.next()
+        if (step.done) return step.value
         if (performance.now() >= until) return
       }
-      return kit.finish()
     })
 }
 export function disposeGroup(root: T.Object3D, source: 'kit' | 'imported' = 'kit') {

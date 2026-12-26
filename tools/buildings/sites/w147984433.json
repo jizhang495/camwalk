@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "1 Albion Row",
+      "address": "1 Albion Row, Cambridge",
+      "source": "https://www.guildproperty.co.uk/properties/3595062",
+      "windows": "Undated listing: street front with its windows, door, passage and stack, seen at an angle; part of the first-floor way behind."
+    }
+  ],
+  "issues": [
+    "Heights follow the Environment Agency 1 m survey of 11 December 2019.",
+    "The plan of the 2026 listing for 6 Shelly Row numbers this house 1. OpenStreetMap calls it 2.",
+    "Widths on the front are read from a steep view. The ground floor on the yard is an estimate."
+  ],
+  "lastVerified": "2026-12-26"
+}

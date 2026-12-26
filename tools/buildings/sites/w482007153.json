@@ -1,0 +1,12 @@
+{
+  "frontages": [
+    {
+      "name": "Wyng Gardens, Trinity Hall",
+      "source": "https://www.geograph.org.uk/photo/5333092",
+      "windows": "The view of 2 April 2017 shows the round corner with its glazed ground floor, finned band and pale slab, two storeys of three-light casements, the third storey under a lead dome, and the bronze drums on the strip beside them. The views of May 2022 and September 2020 show the front to Thompson’s Lane with paired casements, zinc dormers and the planted bed. https://www.geograph.org.uk/photo/7188602 https://www.geograph.org.uk/photo/6615540"
+    }
+  ],
+  "issues": [
+    "The map draws the west front along the wall of the bed. The model sets the front 2 m back, where the 2022 lidar surface and the photographs have it. The number of blocks along the lane and the east, north and south windows are estimates."
+  ]
+}

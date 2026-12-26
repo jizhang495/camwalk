@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "37 Castle Street",
+      "address": "37 Castle Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7068365",
+      "windows": "June 2021: gable with an attic sash, canted stone bay through two floors, arched door and a long blank flank with one red band."
+    },
+    {
+      "name": "Walls on the street",
+      "source": "https://www.geograph.org.uk/photo/6884111",
+      "windows": "Brick walls with piers, railings and red steps, 30 June 2021."
+    }
+  ],
+  "issues": [
+    "Heights follow the Environment Agency 1 m survey of 11 December 2019.",
+    "The windows at the back and the height of the front walls are estimates."
+  ],
+  "lastVerified": "2026-12-25"
+}

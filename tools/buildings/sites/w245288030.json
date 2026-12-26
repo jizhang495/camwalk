@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "27 Janes Court",
+      "address": "27 Janes Court, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/4803294",
+      "windows": "The view of 24 January 2016 shows the north gable with one window, the west side with three open car ports and the windows over them. The view of 22 February 2019 shows the balcony in a grey case with cedar inside at the south gable. https://www.geograph.org.uk/photo/6066877"
+    }
+  ],
+  "issues": [
+    "The architect was not found. Heights are from the Environment Agency survey flown on 11 December 2019.",
+    "The survey shows a building about 1.1 m narrower than the outline. The model fills the outline.",
+    "The east side and the back of the car ports are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

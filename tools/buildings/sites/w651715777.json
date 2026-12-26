@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "Gable on Montreal Road",
+      "source": "https://www.geograph.org.uk/photo/5641074",
+      "windows": "Panelled door with a fan light under a white sash, a second sash, stone heads, and a shop window with a flat lead top at the cut corner, 2 January 2018."
+    },
+    {
+      "name": "Front on Mill Road",
+      "source": "https://www.geograph.org.uk/photo/6923008",
+      "windows": "Six sashes between hanging strips of red brick, two doors, three windows below, a red band and two black pipes, 3 October 2020."
+    },
+    {
+      "name": "West end of the front",
+      "source": "https://www.geograph.org.uk/photo/5624482",
+      "windows": "Door with a lantern, one window beside it and the red strips under the eaves, 10 December 2017."
+    }
+  ],
+  "issues": [
+    "Eaves, ridges and stacks follow the Environment Agency 1 m height survey of 11 December 2019.",
+    "The side to the yard and the roof lights in the rear slope are estimates.",
+    "The boards which advertised the flats in 2018 and 2020 are left out."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "Winstanley Court",
+      "source": "https://www.rightmove.co.uk/properties/160221818",
+      "windows": "Estate agents' photographs of 2025 and 2026 show yellow brick with red bands, red flat arches and a dark red foot, white two-light casements over pale sills, slate-grey tiles and white boards. The court face has a stair tower and a gabled porch with a white door.",
+      "address": "Winstanley Court, Cambridge"
+    }
+  ],
+  "issues": [
+    "The face to the south and its broad gable repeat the photographed west face of the court and are an estimate. The survey shows the gable.",
+    "Eaves, ridges, gables and towers come from the Environment Agency survey of 11 December 2019, which lies about 3 m east of the mapped outline. The model keeps the outline.",
+    "The year of building was not found. About 2000 is a guess."
+  ],
+  "lastVerified": "2026-12-26"
+}

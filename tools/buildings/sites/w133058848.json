@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "An Lac House",
+      "address": "280 Coldham’s Lane, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/759624",
+      "windows": "Gate over the drive on 1 April 2008: brown tiled roof on dark red posts, a lower roof on each side and two grey leaves with half a red roundel each."
+    }
+  ],
+  "issues": [
+    "The gate has no outline on the map. Its place and ridge are measured in the survey of 11 December 2019, its posts and eaves are worked out from the photograph. Only the side roof towards Vinery Way is certain today, in a view of January 2026.",
+    "Court, north-east front and main door follow undated photographs of the manager at housingcare.org, facility 86163. The outer sides and the ends are not seen, so their windows and doors are an estimate.",
+    "The outline on the map includes the eaves. The model keeps the measured roofs and sets the walls 0.6 m inside them.",
+    "Gardens, fences, cars and the size of the parking place are an estimate."
+  ],
+  "lastVerified": "2026-12-26"
+}

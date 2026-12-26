@@ -21,6 +21,8 @@ import {
   porchBox,
   quoin,
   roofHeight,
+  stackAt,
+  stackEnds,
   toLocal,
   toWorld,
   type Edge,
@@ -441,14 +443,11 @@ export function roofThings(p: HomePlan, faces = (home: HomePlan) => paint([bare(
   const { stack = 'none', loft = [] } = p.options
   const row = [p, ...p.joined.filter((n) => typeof n !== 'boolean')]
   if (stack !== 'none') {
-    const far = p.side > 0 ? 0 : 1
-    const ends = { none: [], middle: [0.5], far: [far], door: [1 - far], both: [0, 1] }[stack]
+    const places = stack === 'middle' ? [p.wide / 2] : stackEnds(p).map((end) => stackAt(p, end))
     const k = row.map(faces)
-    for (const end of ends) {
+    for (const u of places) {
       stacks++
-      const own = p.options.stackIn ?? 0.32
-      const inset = end === 0.5 || p.joined[end] ? 0 : end ? -own : own
-      const [x, z] = toWorld(p.frame, [p.wide * end + inset, ridgeLine(p)])
+      const [x, z] = toWorld(p.frame, [u, ridgeLine(p)])
       const hit = look(k, new T.Vector3(x, 60, z), new T.Vector3(0, -1, 0))
       assert.ok(60 - hit.distance > p.datum + p.ridge + 0.6, p.id + ' ' + p.type + ' lacks its chimney')
     }

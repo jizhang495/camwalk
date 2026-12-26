@@ -6,7 +6,7 @@ Help make Cambridge recognisable from the pavement. Pick a place you know or cho
 
 ## Find a place
 
-Start a branch from the latest `main`. With Node.js 22 installed, run these commands from the repository root.
+Start a branch from the latest `main`. With Node.js 22.15 or later installed, run these commands from the repository root.
 
 ```sh
 npm ci

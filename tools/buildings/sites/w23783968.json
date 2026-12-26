@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Castle End",
+      "address": "Castle Court, Chesterton Lane, Cambridge",
+      "source": "https://stories.clare.cam.ac.uk/ClareNews2025-hidden-gem-clare/",
+      "windows": "Summer 2025, garden side: saw teeth with a column of glass, a white panel and grey bands through yellow brick on four storeys, copper edges."
+    },
+    {
+      "name": "South end",
+      "source": "http://www.cambridge2000.com/cambridge2000/html/0003/P3310420.html",
+      "windows": "31 March 2000: low wing with a gable, white doors and a balcony with a black rail. The frames were white then."
+    }
+  ],
+  "issues": [
+    "Heights follow the Environment Agency 1 m survey of 11 December 2019. The fall of the roof is read from the photographs.",
+    "The side to Magrath Avenue, its stair towers and the east wall of the south wing are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

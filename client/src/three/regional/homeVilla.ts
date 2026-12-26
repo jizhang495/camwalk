@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { coat, colourOf, dim, face, flat, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
 import { casement, leanRoof, onFacet, paintWall, paintWindow, room, type Hole } from './homeFronts'
-import { clip, frontBays, roofHeight, type HomePlan, type PlacedBay, type Plane } from './homePlan'
+import { clip, courseHigh, frontBays, roofHeight, type HomePlan, type PlacedBay, type Plane } from './homePlan'
 import { alongEdge, creases, tiles, type Slope } from './homeRoof'
 import type { Finish } from './homeTypes'
 import { homeGables, openPorch, placeDormer, porchPosts, postThick, type CrossRoof } from './homeVillaPlan'
@@ -25,7 +25,7 @@ function hung(finish: string, foot: number): Coat {
 /** Roof across the main slope, with its ridge, valleys, barge boards and side walls. */
 function crossRoof(k: Kit, plan: HomePlan, about: CrossRoof, sides: Coat) {
   const { options, far } = plan
-  const { u0, u1, front, base, low, apex, within, hip } = about
+  const { u0, u1, front, base, low, apex, within, hip, cut } = about
   const main = plan.main.planes.find((p) => p[1] > 0.05)!
   const mid = (u0 + u1) / 2,
     half = (u1 - u0) / 2,
@@ -35,6 +35,7 @@ function crossRoof(k: Kit, plan: HomePlan, about: CrossRoof, sides: Coat) {
   const meets = (u: number, y: number) => (y - main[2] - main[0] * u) / main[1]
   // Side walls, mostly hidden below the main slope.
   for (const s of [0, 1]) {
+    if (s === cut) continue
     const u = s ? u1 : u0
     const back = meets(u, low)
     if (back - front < 0.04 || low - base < 0.02) continue
@@ -100,9 +101,23 @@ function crossRoof(k: Kit, plan: HomePlan, about: CrossRoof, sides: Coat) {
     k.rod(p[0], p[1] + 0.02, p[2], q[0], q[1] + 0.02, q[2], 0.085, crest, far ? 4 : 6)
     if (options.crested && !far && Math.abs(p[1] - q[1]) < 0.02) paintCrest(k, p, q, crest)
   }
+  // The left home draws the ridge over the party wall.
+  if (cut === 1)
+    k.rod(
+      mid,
+      apex + 0.02,
+      -near,
+      mid,
+      apex + 0.02,
+      -meets(mid, apex),
+      0.085,
+      options.crest ?? '#7d4c3b',
+      far ? 4 : 6
+    )
   if (far) return
   // Lead in the valleys.
   for (const s of [0, 1]) {
+    if (s === cut) continue
     const u = s ? r : l
     const y = low - slope * (s ? u - u1 : u0 - u)
     const v = Math.max(near, meets(u, y))
@@ -122,6 +137,7 @@ function crossRoof(k: Kit, plan: HomePlan, about: CrossRoof, sides: Coat) {
     const turn = Math.atan(slope)
     for (const s of [-1, 1]) {
       const reach = s < 0 ? mid - l : r - mid
+      if (reach < 0.05) continue
       const long = reach * Math.hypot(1, slope)
       const [x, y] = [mid + (s * reach) / 2, apex - (slope * reach) / 2]
       // Board and moulding in front, soffit behind.
@@ -131,15 +147,16 @@ function crossRoof(k: Kit, plan: HomePlan, about: CrossRoof, sides: Coat) {
   })
 }
 /** Face of a gable between its slopes, open for a window. */
-function gableFace(k: Kit, { u0, u1, base, low, apex }: CrossRoof, paint: Coat, hole?: Hole) {
+function gableFace(k: Kit, { u0, u1, base, low, apex, cut }: CrossRoof, paint: Coat, hole?: Hole) {
   const mid = (u0 + u1) / 2
-  const ring: Vec2[] = [
+  let ring: Vec2[] = [
     [u0, base],
     [u1, base],
     [u1, low],
     [mid, apex],
     [u0, low],
   ]
+  if (cut !== undefined) ring = clip(ring, cut ? [-1, 0, mid] : [1, 0, -mid])
   const parts: Vec2[][] = []
   if (!hole) parts.push(ring)
   else {
@@ -162,18 +179,23 @@ function gableFace(k: Kit, { u0, u1, base, low, apex }: CrossRoof, paint: Coat, 
       )
 }
 /** Timbers over a gable: a sill, a collar, posts between them and one up to the top. */
-function gableTimber(k: Kit, { u0, u1, base, low, apex }: CrossRoof, tint: string, hole?: Hole) {
+function gableTimber(k: Kit, { u0, u1, base, low, apex, cut }: CrossRoof, tint: string, hole?: Hole) {
   const mid = (u0 + u1) / 2,
     half = (u1 - u0) / 2
   const reach = (y: number) => half * Math.min(1, (apex - y) / (apex - low))
-  const beam = (y: number, h: number) => k.box(mid, y, 0.02, 2 * reach(y + h / 2) - 0.05, h, 0.05, tint)
+  const sides = [-1, 1].filter((s) => cut === undefined || (cut ? -1 : 1) === s)
+  const beam = (y: number, h: number) => {
+    const long = reach(y + h / 2) - 0.025
+    if (cut === undefined) k.box(mid, y, 0.02, 2 * long, h, 0.05, tint)
+    else k.box(mid + (sides[0] * long) / 2, y, 0.02, long, h, 0.05, tint)
+  }
   const collar = hole ? hole.top + 0.08 : low + (apex - low) * 0.48
   beam(base + 0.08, 0.15)
   beam(collar, 0.13)
   const top = (x: number) => Math.min(collar, apex - (Math.abs(x) / half) * (apex - low) - 0.05)
   const count = Math.max(2, Math.round(half / 0.5))
   for (let i = 1; i < count; i++)
-    for (const s of [-1, 1]) {
+    for (const s of sides) {
       const x = (s * i * half) / count
       if (hole && Math.abs(x + mid - hole.x) < hole.w / 2 + 0.06) continue
       const high = top(x) - base - 0.15
@@ -182,7 +204,10 @@ function gableTimber(k: Kit, { u0, u1, base, low, apex }: CrossRoof, tint: strin
   if (hole)
     for (const s of [-1, 1])
       k.box(hole.x + s * (hole.w / 2 + 0.06), (base + collar) / 2, 0.022, 0.12, collar - base, 0.05, tint)
+  // The left home has the post over the party wall.
+  if (cut === 0) return
   if (apex - collar > 0.5) k.box(mid, (collar + apex) / 2 - 0.06, 0.02, 0.12, apex - collar - 0.2, 0.045, tint)
+  if (cut === 1) k.box(mid, (base + 0.15 + collar) / 2, 0.022, 0.12, collar - base - 0.15, 0.045, tint)
 }
 /** Spike on a gable or a turret. */
 function spike(k: Kit, x: number, y: number, z: number, tint: string) {
@@ -249,7 +274,8 @@ export function paintGables(k: Kit, plan: HomePlan) {
     const wall = gable.wall ?? options.upper ?? options.wall ?? 'brick'
     const paint = hung(wall, base)
     let hole: Hole | undefined
-    if (gable.window && !far) {
+    const { cut } = about
+    if (gable.window && !far && cut === undefined) {
       const [wide, lights, high = 1.05, sill = 0.42] = gable.window
       const from = base + sill
       const w = Math.min(wide, 2 * half - 0.5)
@@ -267,21 +293,24 @@ export function paintGables(k: Kit, plan: HomePlan) {
         const glazing = options.glazing === 'sash' ? 'plain' : (options.glazing ?? 'mixed')
         casement(k, x, a, w, b - a, -0.045, lights, glazing, frame, seed)
         k.box(x, a - 0.03, 0.03, w + 0.12, 0.055, 0.1, frame)
-      } else if (gable.window) {
+      } else if (gable.window && cut === undefined) {
         const [wide, , high = 1.05, sill = 0.42] = gable.window
         const top = Math.min(base + sill + high, apex - ((wide / 2 + 0.2) / half) * (apex - low))
         if (top > base + sill + 0.3)
           k.box(mid, (base + sill + top) / 2, 0.01, wide, top - base - sill, 0.03, room(seed))
       }
       if (gable.timber && !far) gableTimber(k, about, gable.timber, hole)
-      if (options.finial && !far) spike(k, mid, apex, ahead - 0.06, options.finial)
+      if (options.finial && !far && cut !== 0) spike(k, mid, apex, ahead - 0.06, options.finial)
     })
     if (front > -0.05) continue
+    const [l, r] = [cut === 0 ? mid : u0, cut === 1 ? mid : u1]
     // Boarded underside back to the wall.
-    k.tri([u0, base, 0], [u1, base, 0], [u1, base, -front], dim(trim, 0.8))
-    k.tri([u0, base, 0], [u1, base, -front], [u0, base, -front], dim(trim, 0.8))
-    if (far || frontBays(plan).some((bay) => bay.storeys === 2 && Math.abs(bay.centre - mid) < 0.8)) continue
-    for (const u of [u0 + 0.12, u1 - 0.12]) {
+    k.tri([l, base, 0], [r, base, 0], [r, base, -front], dim(trim, 0.8))
+    k.tri([l, base, 0], [r, base, -front], [l, base, -front], dim(trim, 0.8))
+    if (far || frontBays(plan).some((bay) => bay.storeys === 2 && Math.abs(bay.centre - (l + r) / 2) < 0.8))
+      continue
+    for (const [end, u] of [u0 + 0.12, u1 - 0.12].entries()) {
+      if (end === cut) continue
       k.box(u, base - 0.05, -front / 2, 0.1, 0.1, -front, trim)
       k.box(u, base - 0.32, 0.06, 0.1, 0.56, 0.1, trim)
     }
@@ -378,7 +407,7 @@ export function brickSide(
   { l, from, top, lights, phase }: { l: number; from: number; top: number; lights: number; phase: number },
   bands: Vec2[]
 ) {
-  const { band, bandAt = [], bandHigh = 0.15, plinth } = plan.options
+  const { band, bandAt = [], plinth } = plan.options
   const paint = coat(walls)
   const holes: Hole[] = []
   const n = l > 1.5 ? Math.max(1, Math.min(2, lights)) : 1
@@ -402,9 +431,11 @@ export function brickSide(
   for (const o of holes) paintWindow(k, plan, o, l)
   if (plinth) panel(k, 0, l, from, 0.38, 0.014, coat(plinth), phase)
   if (band)
-    for (const y of bandAt)
-      if (y + bandHigh < top && holes.every((o) => o.low > y + bandHigh + 0.05 || o.top + 0.22 < y))
-        panel(k, 0, l, y, y + bandHigh, 0.012, coat(band), phase)
+    for (const [i, y] of bandAt.entries()) {
+      const up = y + courseHigh(plan.options, i)
+      if (up < top && holes.every((o) => o.low > up + 0.05 || o.top + 0.22 < y))
+        panel(k, 0, l, y, up, 0.012, coat(band), phase)
+    }
 }
 
 /** Cornice and sunk panel between the two floors of a stone bay. */

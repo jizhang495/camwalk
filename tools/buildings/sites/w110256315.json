@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "The Waterman",
+      "address": "32 Chesterton Road, Cambridge CB4",
+      "source": "https://www.geograph.org.uk/photo/6666985",
+      "windows": "N Chadwick's view of 24 September 2019 gives the long front with its five upper windows, the bar windows, door, arched porch, gable, stack and flower boxes. Martin Tester's views of 28 July 2022 give the stepped corner gable, its name board and the sign board toward Victoria Avenue (https://www.geograph.org.uk/photo/7240126, https://www.geograph.org.uk/photo/7240008). The avenue side also follows N Chadwick's view of 20 February 2016, taken before the repaint (https://www.geograph.org.uk/photo/4973741)."
+    },
+    {
+      "name": "30 Chesterton Road",
+      "address": "30 Chesterton Road, Cambridge CB4",
+      "source": "https://www.geograph.org.uk/photo/6666985",
+      "windows": "The same 2019 view shows the dark painted front, a grey blind over the shop window and one window above. The view of 2022 shows the same colours. The tenant is left unnamed."
+    }
+  ],
+  "issues": [
+    "Ridges at 8.7 m and 8.1 m and the plan of the two rear wings come from the Environment Agency survey. Rear windows, the yard wall and the low store are estimates.",
+    "The lettering of the tall board on the avenue side is not legible in the photographs and is drawn as plain lines."
+  ]
+}

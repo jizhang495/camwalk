@@ -2,9 +2,36 @@ import { terrainHeight } from '@camwalk/shared'
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import { length } from '../streetPlan'
+import { buckinghamFloors } from './buckinghamDecks'
+import { courtFloors } from './chapelCourtLevels'
+import { chapelWalkFloors } from './chapelCourtPlan'
+import { crippsFloors } from './crippsPlan'
+import { economicsFloors } from './economicsPlan'
 import type { Floor } from './placeFloors'
+import { arcadeFloors } from './johnsThirdPlan'
 import { rayDolbyFloors } from './rayDolbyDecks'
+import { libraryFloors } from './libraryPlan'
+import { memorialFloors } from './memorialPlan'
+import { deckFloors } from './manorDeckPlan'
+import { magdaleneCrippsFloors } from './magdaleneCrippsPlan'
+import { porchFloors } from './kingStreetNorthPlan'
+import { mertonFloors } from './mertonPlan'
+import { newParkFloors } from './newParkPlan'
+import { flatsFloors } from './castleRowPlan'
+import { forumFloors } from './jesusForumPlan'
+import { moundFloors } from './moundPlan'
+import { ridleyFloors } from './ridleyEastPlan'
+import { cloisterFloors } from './newCourtPlan'
+import { terraceFloors } from './newnhamTerracePlan'
+import { grantaFloors } from './grantaPlan'
+import { helmoreFloors } from './helmorePlan'
+import { riverCourtFloors } from './riverCourtPlan'
+import { cafeFloors } from './wesleyRangesPlan'
 import { footWidth, roadSection } from './roadSection'
+import { raisedFloors } from './sidgwickRaisedPlan'
+import { rampFloors } from './sidgwickHallsPlan'
+import { studioFloors } from './sturtonHallsPlan'
+import { wayFloors } from './teachingPlan'
 
 type Point = [number, number, number]
 type Lane = {
@@ -590,8 +617,37 @@ function millSteps(roads: Map<string, Feature>, left: Point, right: Point) {
   connection(stairs, p, right, base(-0.96), base(0.96), 3)
 }
 
-/** Raised squares, ramps and flights in the western places. */
-export const placedFloors = rayDolbyFloors
+/** Raised squares, passages, ramps, flights and open walks in the western places and the courts. */
+export const placedFloors = [
+  ...rayDolbyFloors,
+  ...libraryFloors,
+  ...cloisterFloors,
+  ...arcadeFloors,
+  ...crippsFloors,
+  ...magdaleneCrippsFloors,
+  ...buckinghamFloors,
+  ...chapelWalkFloors,
+  ...courtFloors,
+  ...memorialFloors,
+  ...riverCourtFloors,
+  ...studioFloors,
+  ...mertonFloors,
+  ...deckFloors,
+  ...porchFloors,
+  ...cafeFloors,
+  ...raisedFloors,
+  ...economicsFloors,
+  ...rampFloors,
+  ...ridleyFloors,
+  ...wayFloors,
+  ...moundFloors,
+  ...terraceFloors,
+  ...grantaFloors,
+  ...helmoreFloors,
+  ...newParkFloors,
+  ...flatsFloors,
+  ...forumFloors,
+]
 export const placedWays: ReadonlySet<string> = new Set(placedFloors.map((floor) => floor.way))
 
 function build() {

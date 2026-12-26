@@ -34,6 +34,7 @@ import {
 import { museumYard } from '../../client/src/three/regional/museumWing'
 import { churchyard } from '../../client/src/three/regional/stGilesYard'
 import { nearest, roadWidth } from '../../client/src/three/streetPlan'
+import { box, boxIndex } from './boxes'
 
 type P = [number, number, number]
 type Piece = { key: string; face: boolean; points: P[]; r: number; low: number; top: number; tint: string }
@@ -106,8 +107,11 @@ const site = (m: BuildingDetail) => region.buildings.find((f) => f.id === m.id)!
 const rise = ([a, b, c]: P[]) => (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2])
 
 test('Walls, fences, stands and shrubs around Castle End leave every mapped way open', () => {
-  const legs = region.roads.flatMap((f) =>
-    f.points.slice(1).map((q, i) => ({ id: f.id, p: f.points[i], q, half: roadWidth(f) / 2 }))
+  const legs = boxIndex(
+    region.roads.flatMap((f) =>
+      f.points.slice(1).map((q, i) => ({ id: f.id, p: f.points[i], q, half: roadWidth(f) / 2 }))
+    ),
+    ({ p, q, half }) => box([p, q], half)
   )
   let checked = 0
   for (const { m, pieces } of grounds)
@@ -116,7 +120,7 @@ test('Walls, fences, stands and shrubs around Castle End leave every mapped way 
       if (face || top < 0.2 || low > 2.1) continue
       checked++
       for (const [x, , z] of points)
-        for (const { id, p, q, half } of legs)
+        for (const { id, p, q, half } of legs(box([[x, z]], r)))
           assert.ok(
             nearest(x, z, p, q) > (half + r - 0.03) ** 2,
             `${m.name} ${tint} stands on ${id} at ${x.toFixed(2)}, ${z.toFixed(2)}`

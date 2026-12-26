@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "East front to Newnham Road",
+      "address": "Mogford Lodge, formerly Ashton House, Newnham Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/5560743",
+      "windows": "David Howard's square view of 5 October 2017 and Mr Addlepated's of 14 April 2008 at https://www.geograph.org.uk/photo/783129 show pale green render, three bays of three-light casements, three lead dormers, the white coping and pipe of the party wall, the porch with its low arch, the grey door, the clipped hedge and the doors at both ends."
+    },
+    {
+      "name": "Listing",
+      "source": "https://britishlistedbuildings.co.uk/101346213-ashton-house-cambridge-newnham-ward",
+      "windows": "Grade II, entry 1346213: probably 18th century, refronted in the early 19th century in the Gothic style, two storeys and attic, three-light casements, three attic dormers, central door with projecting porch, parapet and tiled roof."
+    }
+  ],
+  "issues": [
+    "The back and the rear wing were not found in any photograph. Their windows and door are estimates on the mapped outline.",
+    "The ground-floor windows show only their heads over the hedge. Their sills are estimates.",
+    "The white plate on the south door and the small dark plate over the porch door have letters that cannot be read, so both are left blank.",
+    "The survey puts the hedge about 9.5 m from the middle of the mapped road. The wide strip before it is paved like the kerbside pavement.",
+    "The garden wall north of the lodge follows a line 1.2 to 1.9 m high in the survey. No near view shows it."
+  ],
+  "lastVerified": "2026-12-26"
+}

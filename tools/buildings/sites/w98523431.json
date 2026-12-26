@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "West front to Ashby Court",
+      "address": "Memorial Court, Queen's Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Memorial_Court,_Clare_College,_Cambridge_-_geograph.org.uk_-_5915686.jpg",
+      "windows": "The view of 27 August 2018 shows the precast arcade with its sunk block panels, the open corner bays, a strip of small panes below the beam and the glazed upper rooms under a hipped pantile roof. The square view of 29 August 2000 at https://cambridge2000.com/cambridge2000/html/0008/P8292269.html gives the seven bays and the middle arch."
+    },
+    {
+      "name": "East front to Memorial Court",
+      "source": "https://commons.wikimedia.org/wiki/File:Gates_to_Memorial_Court_from_UL.jpg",
+      "windows": "The Arup Journal of autumn 1987, pages 8 to 12, has plans and photographs. The two diagonal faces of the half octagon each have one tall arched window. The face between them is a sunk brick panel over a stone seat. The lantern above the roof also shows in the view of 16 October 2021 from the gate."
+    }
+  ],
+  "issues": [
+    "Plan sizes scale from the drawings of 1987 against the mapped depth of 27 m. The arcade is 23.4 m long there, 0.8 m short of the mapped outline at each end.",
+    "Heights come from the 1 m laser survey and the photographs, good to about 0.2 m.",
+    "No photograph shows the walls of the open stair, the backs of the stair rooms or the south link. Their doors, bricks and one round window follow the plans.",
+    "The mapped footprint stays solid, so nobody can walk under the arcade."
+  ],
+  "lastVerified": "2026-12-25"
+}

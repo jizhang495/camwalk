@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "297 Mill Road",
+      "address": "297 Mill Road, Cambridge",
+      "source": "https://capturingcambridge.org/mill-road-area/mill-road/297-mill-road/",
+      "windows": "Corner of Mill Road and Vinery Road, 31 August 2021: white roughcast gable, dark brick with red bands to Vinery Road, a grey shopfront round the corner, a stack with four red pots and three hanging boards."
+    },
+    {
+      "name": "297 Mill Road",
+      "address": "297 Mill Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/4805802",
+      "windows": "Hugh Venables, 29 November 2015: the front to Mill Road without leaves, the canted oriel on the shopfront, the parapet west of the gable and the low tiled shop beside it."
+    },
+    {
+      "name": "297 Mill Road",
+      "address": "297 Mill Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6944679",
+      "windows": "26 August 2021: the corner door and the side to Vinery Road."
+    }
+  ],
+  "issues": [
+    "Positions on both fronts were measured in the photographs. Heights follow the height survey of 11 December 2019. The flat roof behind the parapet is an estimate.",
+    "The north side is not visible from the street. Its windows are estimates.",
+    "Cambridge Kitchens & Bathrooms was on the boards on 31 August 2021. OpenStreetMap marks the shop as closed in December 2026, so they are blank in their grey of 2021."
+  ],
+  "lastVerified": "2026-12-26"
+}

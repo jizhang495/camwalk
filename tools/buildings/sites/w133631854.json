@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "St Philip’s Church and church centre",
+      "address": "Mill Road and Thoday Street, Cambridge",
+      "source": "https://capturingcambridge.org/mill-road-area/mill-road/st-philip/",
+      "windows": "The view of 31 August 2021 shows the south gable with three lancets in a chequered arch, two hanging boards, the pointed window of the café gable, the glazed lobby with its sign, the red notice board, two brown windows of the aisle and the porch with its filled arch. The view of 3 October 2020 shows the rooflights, the small dormer and the lancets of the aisle. https://www.geograph.org.uk/photo/6927579 The transepts with their paired lancets are seen on 17 October 2011. https://www.geograph.org.uk/photo/2655459"
+    }
+  ],
+  "issues": [
+    "The spire is not in the height survey. Its 16.4 m come from the ridge on the photograph of 5 January 2018. https://www.geograph.org.uk/photo/5644223",
+    "The west side, the north gable and the upper rooms beside Unity Court are not seen on any photograph. Their windows are estimates.",
+    "The café, the porch and the fronts of the transepts reach past the mapped outline. Their places come from the height survey of December 2019."
+  ]
+}

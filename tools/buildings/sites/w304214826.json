@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "1a–1c Portland Place",
+      "address": "1a–1c Portland Place, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/8098541",
+      "windows": "Tall bronze corner windows on the first floor and low windows beside them, photographed on 18 July 2025."
+    }
+  ],
+  "issues": [
+    "The map draws one box over the houses and their gardens. The model follows the 1 m survey, which shows three narrow ranges and a cross range on the street side only.",
+    "Front doors in the courts and the garden side are estimates."
+  ]
+}

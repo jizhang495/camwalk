@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Beaulands Close flats beside 88 De Freville Avenue",
+      "address": "Beaulands Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/164982050",
+      "windows": "De Freville Avenue, east side, south of 88. Background of a garden picture of 89 in the sale particulars of 26 July 2025, looking only: a brown roof over a white eaves board and a second, lower eaves board in front of it."
+    },
+    {
+      "name": "Beaulands Close flats beside 88 De Freville Avenue",
+      "address": "Beaulands Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/170761790",
+      "windows": "Style of the five other blocks, letting particulars of 2 January 2026, looking only: yellow brick, red courses, dark brown windows, shallow brown roofs, open timber stairs."
+    }
+  ],
+  "issues": [
+    "No picture shows the walls. That this is the sixth block of Beaulands Close is inferred from the 2019 survey, whose storeys, slopes and roof steps repeat the other five. All windows and doors are an estimate.",
+    "The stairs stand where the mapped path from Beaulands Close ends. The south-west corner of the south wing measures lower than it is drawn."
+  ],
+  "lastVerified": "2026-12-25"
+}

@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "Honey Hill Mews, range above the lane",
+      "address": "Honey Hill Mews, Pound Hill, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/159609680",
+      "windows": "Agents' photographs, looked at only: mews side with door and car port (listing reduced 16 January 2026), terrace front from the air (August 2025). Geograph photograph 4949668 of 14 May 2016 shows one window, an oriel and the wisteria."
+    }
+  ],
+  "issues": [
+    "The second car port and the third upper window of the mews side were read from a distant view.",
+    "The sides to the two courts and their door were not seen and are estimates.",
+    "The terrace garden stands about 0.8 m above the lane in reality. The ground of the map rises less, so the steps are nearly level."
+  ],
+  "lastVerified": "2026-12-26"
+}

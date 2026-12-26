@@ -2,7 +2,7 @@ import { Group, PerspectiveCamera, type Camera } from 'three'
 import { beginBuild, build, disposeGroup, type Kit } from './kit'
 import { SignBudget, signVisibility } from './signFaces'
 import type { regionalDistricts } from './Region'
-import { districtBytes, DistrictReserve } from './districtReserve'
+import { districtBytes, DistrictReserve, spareBytes } from './districtReserve'
 
 export type District = {
   paint: (kit: Kit) => void
@@ -73,7 +73,7 @@ export class DistrictStream {
       if (!model) break
       entry.advance = undefined
       const bytes = districtBytes(model)
-      if (this.landing.bytes + bytes > 12 * 1024 ** 2) {
+      if (this.landing.bytes + bytes > spareBytes) {
         this.landing.jobs.delete(entry.district)
         disposeGroup(model)
         break

@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "12 St John’s Street",
+      "address": "12 St John’s Street, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126083",
+      "windows": "Magnus Manske’s undated views show grey gault with orange terracotta, tiled pilasters, round tympana with heads, two top windows under a bracketed eaves and a white shopfront between big scrolls. The file calls it No. 13. https://commons.wikimedia.org/wiki/File:13,_St_John%27s_Street.jpg"
+    }
+  ],
+  "issues": [
+    "There is no stored survey height. The eaves at 14.2 m and the ridge at 16.4 m are read from the lidar surface. Storey heights and the stacks are scaled from oblique views.",
+    "The shop names on the photograph are left out because its date is not known.",
+    "The tiles, heads and fans are simplified. The yard side and the shape of the lower back wing are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

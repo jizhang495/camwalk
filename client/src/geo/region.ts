@@ -11,20 +11,21 @@ export function decode(encoded: string): Vec2[] {
   let i = 0,
     x = 0,
     z = 0
-  function delta() {
-    let n = 0,
-      count = 0,
-      c
-    do {
-      c = codes[encoded.charCodeAt(i++)]
-      n |= (c & 31) << count
-      count += 5
-    } while (c >= 32)
-    return (n >>> 1) ^ -(n & 1)
-  }
   while (i < encoded.length) {
-    x += delta()
-    z += delta()
+    // The deltas along X and Z take turns.
+    for (let axis = 0; axis < 2; axis++) {
+      let n = 0,
+        count = 0,
+        c
+      do {
+        c = codes[encoded.charCodeAt(i++)]
+        n |= (c & 31) << count
+        count += 5
+      } while (c >= 32)
+      const delta = (n >>> 1) ^ -(n & 1)
+      if (axis) z += delta
+      else x += delta
+    }
     points.push([x / 10, z / 10])
   }
   return points

@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Low building at the end of Gisborne Road",
+      "address": "Gisborne Road, Cambridge",
+      "source": "https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc",
+      "windows": "No photograph was found. The Environment Agency height survey of 11 December 2019 gives one storey, a ridge from east to west, a gable at the west end and a hip at the east."
+    }
+  ],
+  "issues": [
+    "The use of the building is unknown. It is drawn as a garage with a side door because it faces the end of the road.",
+    "Brick, tiles, doors and windows are estimates."
+  ]
+}

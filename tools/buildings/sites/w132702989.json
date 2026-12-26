@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "1A Coleridge Road",
+      "address": "1A Coleridge Road, Cambridge",
+      "source": "https://www.openstreetmap.org/way/132702989",
+      "windows": "No photograph found. All openings are estimates."
+    }
+  ],
+  "issues": [
+    "No photograph found shows this building. The height survey of 11 December 2019 gives a roof that falls from east to west.",
+    "Brick, doors and windows are estimates. The survey places the roof about two metres east of the outline, and the model keeps the outline."
+  ]
+}

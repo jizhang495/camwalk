@@ -1,0 +1,40 @@
+{
+  "frontages": [
+    {
+      "name": "Entrance front and tower",
+      "address": "West Road, Cambridge, CB3 9DR",
+      "source": "https://www.geograph.org.uk/photo/4196944",
+      "windows": "Michael Behrend's square view of 14 March 2014 shows the rusticated arch with its bronze screen, four windows and nine vents under the gable, three windows on two floors in each recess, and five glazed slits, five leaded openings and seven vents on the tower. The image of 8 May 2015 shows ten wide window strips and two narrow slits in each long block."
+    },
+    {
+      "name": "East ends of the lower wings",
+      "source": "https://www.geograph.org.uk/photo/5382301",
+      "windows": "N Chadwick's views of 14 January 2017 show a blank wall with one round-headed window behind a stone balcony on two brackets, and four windows on the side that faces the forecourt."
+    },
+    {
+      "name": "South wing and its arched entrance",
+      "source": "https://www.geograph.org.uk/photo/712521",
+      "windows": "The view of 22 February 2008 shows the glazed arch in the projecting middle bay, nine upper windows to the east of it and barred windows below."
+    },
+    {
+      "name": "West extension",
+      "source": "https://www.geograph.org.uk/photo/6437835",
+      "windows": "The view of 26 October 2018 shows three windows on each floor of the end pavilion, two narrow windows over brown doors in the notch, and a long middle with five columns of slits."
+    },
+    {
+      "name": "Listing",
+      "source": "https://britishlistedbuildings.co.uk/101126281-university-library-cambridge-newnham-ward",
+      "windows": "List entry 1126281, Grade II. Giles Gilbert Scott, 1931 to 1934, brown brick with stone dressings and pantiled roofs."
+    }
+  ],
+  "issues": [
+    "Heights scale from the photograph of 14 March 2014 against the 2019 surface survey, good to about 0.2 m on the entrance front and 0.4 m elsewhere.",
+    "The podium is 0.95 m high with seven steps. The steps are drawn 1.65 m deep from the photograph and the mapped step lines.",
+    "The mapped outline follows the eaves. The lower wings are about a metre deeper than surveyed, and the north link to the front range is missing from the outline.",
+    "The mapped north courtyard lies about nine metres too far south. The model places it from the survey.",
+    "No photograph of the west ends of the lower wings, the courtyard walls or the fronts of the flat links was found. Their windows and doors are estimates. The door on the courtyard side of the north wing is mapped, but stands about a metre west of its node.",
+    "The roofs of the book stacks, reading room and courtyards come from the survey. Their walls and rooflights are simplified.",
+    "Lamp positions are placed by eye, good to about two metres. The kiosk on the forecourt is mapped as a book drop. The gravel stops just outside the book stacks, because the mapped drive runs about two metres too far west to show its whole width."
+  ],
+  "lastVerified": "2026-12-25"
+}

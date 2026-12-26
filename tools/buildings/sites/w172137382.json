@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Napier Street front with the bridge over Tredgold Lane",
+      "source": "https://www.geograph.org.uk/photo/4363321",
+      "windows": "The photograph of 11 February 2015 shows a brick bridge with a half-round opening, then boarded up, cream-painted cottages with small sashes, and a brick house with white lintels at the south end."
+    },
+    {
+      "name": "Arch to Cobble Yard",
+      "source": "https://www.geograph.org.uk/photo/2126506",
+      "windows": "A low brick arch in the cream wall, with a window box over it and doors to both sides, 6 February 2010."
+    },
+    {
+      "name": "Passage seen from the yard",
+      "source": "https://www.geograph.org.uk/photo/744038"
+    },
+    {
+      "name": "South gable",
+      "source": "https://www.geograph.org.uk/photo/8142784",
+      "windows": "White-painted gable and its stack, 22 July 2025."
+    }
+  ],
+  "issues": [
+    "The half-round window over the lane was boarded in 2015. The glass and frame in the model are an estimate, and its state today is unknown.",
+    "The two cottages next to the lane, the rooms beside it and all rear walls are estimates.",
+    "Roof lines and eaves follow the height survey of 11 December 2019.",
+    "The kerbs of Napier Street are estimates between the measured fronts."
+  ],
+  "lastVerified": "2026-12-26"
+}

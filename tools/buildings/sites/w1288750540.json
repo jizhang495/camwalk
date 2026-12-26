@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "13 and 14 Bridge Street",
+      "address": "13–14 Bridge Street, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1121992",
+      "windows": "The view of 28 December 2022 shows cream render with sunk panels, two sashes with small iron rails, a tile mansard with two white dormers and a pale blue shopfront with its door on the left. https://commons.wikimedia.org/wiki/File:Goodbye_Valerie,_Hello_GastronoME.jpg"
+    }
+  ],
+  "issues": [
+    "Heights follow the lidar survey: eaves about 5.6 m and ridge about 9.8 m. The height of the stack is scaled from photographs.",
+    "The back is an estimate. The shop name of December 2022 is left out because no later photograph confirms it."
+  ],
+  "lastVerified": "2026-12-26"
+}

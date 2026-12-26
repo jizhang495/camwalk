@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Anglia Ruskin University, lecture theatre",
+      "address": "Young Street, Cambridge",
+      "source": "https://e-architect.com/cambridge/anglia-ruskin-university-building-cambridge",
+      "windows": "N Chadwick’s view of 16 July 2023 shows the copper bow from the roundabout. John Sutton’s view of 17 June 2018 shows Young Street with the columns and the brick box. Hugh Venables’ view of 22 July 2015 shows the fins and the roof under construction. https://www.geograph.org.uk/photo/7826244 https://www.geograph.org.uk/photo/5810766 https://www.geograph.org.uk/photo/4583203"
+    }
+  ],
+  "issues": [
+    "The brick box at the east end is missing from the map outline. Its place and height come from the Environment Agency height survey of 2019.",
+    "The north wall in the lane and the plant behind the roof are estimates."
+  ]
+}

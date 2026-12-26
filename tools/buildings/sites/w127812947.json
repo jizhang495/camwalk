@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "14 to 17 Castle Row, garden side",
+      "address": "14-17 Castle Row, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/150797357",
+      "windows": "Listing reduced on 25 September 2024: gabled wing, small high windows and tiled lean-tos."
+    },
+    {
+      "name": "Air view",
+      "source": "https://www.rightmove.co.uk/properties/89738928",
+      "windows": "Listing of June 2026: ridges, copings and stacks."
+    }
+  ],
+  "issues": [
+    "Heights follow the Environment Agency 1 m survey of 11 December 2019.",
+    "No picture shows the south-west front. Its doors, garages and windows are estimates in the manner of the flats."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "2a Trafalgar Road",
+      "address": "2a Trafalgar Road, Cambridge CB4",
+      "source": "https://www.geograph.org.uk/photo/4577962",
+      "windows": "A photograph of 15 July 2015 (geograph 4577962) shows the front with a blue door and a sash in deep recesses, two sashes above and the blank south gable. An undated picture in the RIBA listing of Nelson Court (https://find-an-architect.architecture.com/studio-24-architects-llp/cambridge/nelson-court) shows part of the side toward the courtyard."
+    }
+  ],
+  "issues": [
+    "The windows on the courtyard side and the slatted screen are partly an estimate. The leaning north end follows the outline of OpenStreetMap."
+  ]
+}

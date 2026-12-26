@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Darwin House, south-east corner",
+      "source": "https://search.savills.com/property-detail/gbcarecal130088l",
+      "windows": "Undated summer photographs: pale brick, two steel balconies round the corner over an open ground floor with a white column and wall, slot windows, glazed doors with rails and a metal roof with a panelled underside."
+    },
+    {
+      "name": "Darwin House, north end",
+      "source": "https://www.rightmove.co.uk/properties/86931648",
+      "windows": "Undated summer photographs: grey and pinkish panels with dark frames over a base of dark brick with louvres, and a curved end with a terrace on every floor."
+    }
+  ],
+  "issues": [
+    "The west range, the rear and the number of windows on each face are estimates.",
+    "The shape of the roof is simplified from the survey.",
+    "Outlines follow the map. Eaves, ridges, stacks and the line of each front follow the Environment Agency 1 m survey of 11 December 2019."
+  ],
+  "lastVerified": "2026-12-26"
+}

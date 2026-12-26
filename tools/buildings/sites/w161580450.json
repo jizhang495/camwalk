@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "89 De Freville Avenue",
+      "address": "89 De Freville Avenue, Cambridge CB4",
+      "source": "https://www.rightmove.co.uk/properties/164982050",
+      "windows": "The selling agent’s photographs of July 2025 show the front from the road and the back from the garden: a square stone bay of two storeys with three sashes, a half-round attic light in the gable, round-headed windows to its right, small sashes over a flat-roofed garden room and a glazed room at the south corner. They also show the former motor house No. 91 with white boards on its gable."
+    }
+  ],
+  "issues": [
+    "OpenStreetMap numbers this outline 91. The agent calls it 89 and the motor house south of the drive 91. The motor house has no outline on the map, so this model includes it.",
+    "The front door on the north side, the windows of both side walls and the depth of the rooms at the back are estimates. The ridges stand 0.3 m above the 2022 surface to fit the photographs."
+  ]
+}

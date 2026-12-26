@@ -9,6 +9,7 @@ import type { Place } from '../../client/src/three/regional/placePainters'
 import { places, unraised } from '../../client/src/three/regional/places'
 import { profiles, roadSection } from '../../client/src/three/regional/roadSection'
 import { nearest } from '../../client/src/three/streetPlan'
+import { box, boxIndex } from './boxes'
 
 type P3 = [number, number, number]
 type Face = { points: P3[]; finish: string }
@@ -64,6 +65,10 @@ test('Feet stay on the drawn ground beside the streets without raised pavements'
   assert.ok(unraised.size > 30)
   const wrong: string[] = []
   let checked = 0
+  const pavements = boxIndex(
+    [...profiles.keys()].flatMap((g) => g.points.slice(1).map((b, i) => [g.points[i], b])),
+    (line) => box(line, 10)
+  )
   for (const [name, plan] of places) {
     if (!plan.unraised?.length) continue
     const { default: place }: { default: Place } = await import(
@@ -82,7 +87,7 @@ test('Feet stay on the drawn ground beside the streets without raised pavements'
       assert.ok(!profiles.has(f), id)
       // Another street brings its own pavement to the corner.
       const corner = (x: number, z: number) =>
-        [...profiles.keys()].some((g) => g.points.some((b, i) => i && nearest(x, z, g.points[i - 1], b) < 100))
+        [...pavements([x, z, x, z])].some(([a, b]) => nearest(x, z, a, b) < 100)
       f.points.slice(1).forEach((_, i) => {
         const { point, d, half } = roadSection(f, i)
         for (let s = 0.4; s < d; s += 1.3)

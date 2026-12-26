@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "School of Pythagoras",
+      "address": "School of Pythagoras, St John’s College, Cambridge CB2 1TP",
+      "source": "https://www.geograph.org.uk/photo/742893",
+      "windows": "Ben Harris’ views of 29 March 2008 show the two colours of rubble, string course, staged buttresses, paired trefoiled lancets, black screen under the segmental arch, boarded ventilators and the white porch at the west end. David Purchase’s view of 28 April 2007 is nearly square to the lawn front and gives its spacing. Stephen Craven’s view of 27 April 2024 shows the canted bay from the drive. The RCHM text describes the remaining walls. https://www.geograph.org.uk/photo/742924 https://www.geograph.org.uk/photo/2557450 https://www.geograph.org.uk/photo/7796803 https://www.british-history.ac.uk/rchme/cambs/pp358-391"
+    }
+  ],
+  "issues": [
+    "The mapped outline is about 1 m wider than the RCHM plan. The model keeps the outline, so the roof is a little flatter than the photographs show.",
+    "Colours of stone, brick and tile are sampled from the 2008, 2020 and 2024 photographs by eye. The size and place of single stones, blocks and weathered tiles are illustrative.",
+    "The yard side and the north-east end have no dated modern photograph. Openings there follow the RCHM text of 1959 and their exact positions are estimates. The yard door stands at the head of the mapped steps.",
+    "The canted bay is not on the RCHM plan and its date is not established. The third face of its window and the flint panels are estimates.",
+    "The diagonal and western buttresses stand on the line of the mapped garden path beside the wall."
+  ],
+  "lastVerified": "2026-12-25"
+}

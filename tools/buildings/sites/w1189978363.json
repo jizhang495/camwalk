@@ -1,0 +1,17 @@
+{
+ "frontages": [
+  {
+   "name": "18 Elm Street",
+   "address": "18 Elm Street, Cambridge",
+   "source": "https://www.geograph.org.uk/photo/7520983",
+   "windows": "Photographs of June and August 2023 and of August 2024 show pale buff brick, seamed zinc roofs with unequal gables, brick breasts with round flues, dark louvred gates, stone panels and round lamps. https://www.geograph.org.uk/photo/7573431 https://www.geograph.org.uk/photo/7859184"
+  }
+ ],
+ "issues": [
+  "Heights are estimates from the photographs. The height survey of 2022 is older than the homes.",
+  "Only the number 13 can be read in the photographs. This number comes from OpenStreetMap.",
+  "Windows and doors away from the lane are estimates.",
+  "The architect was not found."
+ ],
+ "lastVerified": "2026-12-26"
+}

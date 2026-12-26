@@ -130,6 +130,25 @@ export const sapling: Species = {
   girth: girths.sapling,
 }
 
+/** A length of stem from a to b that narrows without a step. */
+function taper(k: Kit, a: V, b: V, low: number, high: number, bark: string, sides: number) {
+  const [x, y, z] = [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
+    long = Math.hypot(x, y, z)
+  k.cyl(
+    (a[0] + b[0]) / 2,
+    (a[1] + b[1]) / 2,
+    (a[2] + b[2]) / 2,
+    high,
+    low,
+    long,
+    bark,
+    sides,
+    Math.atan2(z, y),
+    0,
+    -Math.asin(x / long)
+  )
+}
+
 export function tree(k: Kit, x: number, z: number, kind: Species, scale = 1, staked = false) {
   const r = rng(Math.round(Math.abs(x * 97 + z * 53)))
   const h = kind.height * scale,
@@ -143,7 +162,15 @@ export function tree(k: Kit, x: number, z: number, kind: Species, scale = 1, sta
     const stops = [0, 0.3, 0.62, 0.93],
       thick = (t: number) => kind.girth * scale * (1.12 - t)
     for (let i = 1; i < stops.length; i++)
-      k.rod(...stem(stops[i - 1]), ...stem(stops[i]), thick(stops[i - 1]), kind.bark, i === 1 ? 9 : 6)
+      taper(
+        k,
+        stem(stops[i - 1]),
+        stem(stops[i]),
+        thick(stops[i - 1]),
+        thick(stops[i]),
+        kind.bark,
+        i === 1 ? 9 : 6
+      )
     k.cyl(x, 0.02, z, kind.girth * scale * 1.1, kind.girth * scale * 1.6, 0.24, kind.bark, 9)
     if (kind.core) {
       k.ball(x, foot + crown * 0.4, z, radius * 0.62, crown * 0.36, radius * 0.62, kind.core)

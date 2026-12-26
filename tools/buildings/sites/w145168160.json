@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Unitarian Hall",
+      "address": "Victoria Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1131364",
+      "windows": "Mr Addlepated, 23 December 2008, shows the west gable with its row of high white windows, the flat-roofed entrance range and the round-headed entrance that faces the church."
+    },
+    {
+      "name": "Victoria Street side",
+      "source": "https://www.geograph.org.uk/photo/6922958",
+      "windows": "N Chadwick, 3 October 2020, shows brick piers and tall arched windows beyond the entrance range."
+    }
+  ],
+  "issues": [
+    "The church history dates the hall to 1923, the council appraisal to 1922. The photographs show the north half of the entrance range and the first arched windows. The south half, the number and spacing of the side bays, the south side and the back gable are estimates.",
+    "The board over the entrance cannot be read in the photograph and stays blank."
+  ],
+  "lastVerified": "2026-12-25"
+}

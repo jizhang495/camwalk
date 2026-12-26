@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Davy Road Flats, south end of the west block",
+      "address": "Davy Road, Cambridge CB1",
+      "source": "https://www.geograph.org.uk/photo/6448334",
+      "windows": "A photograph of 20 April 2020 (geograph 6448334) shows the south end of the front with its windows, boxes and pipes, and the timber rail by the pavement."
+    }
+  ],
+  "issues": [
+    "No photograph shows the rear. Its windows and pipes and the doors of the stores are an estimate. The flat roofs of the stores follow the Environment Agency survey of 11 December 2019.",
+    "The south gable is not seen and repeats the one of the east block. A banner and a satellite dish of 2020 are left out.",
+    "The outline on the map is 1.8 m longer than the block in the survey of 2019. The model follows the survey."
+  ]
+}

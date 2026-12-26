@@ -1,0 +1,11 @@
+{
+  "frontages": [
+    {
+      "name": "Millcroft Court",
+      "address": "Millcroft Court, Cambridge",
+      "source": "https://www.openstreetmap.org/way/129695483",
+      "windows": "The outline comes from the map and the three hipped roofs from the 2019 height survey. No view shows the windows."
+    }
+  ],
+  "issues": ["No photograph of the flats was found. Bricks, windows, doors and porches are estimates."]
+}

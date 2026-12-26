@@ -228,6 +228,7 @@ export default {
       type: 'rowOfFour',
       ...terrace,
       road: 'w307506876',
+      footway: 5.7,
       edge: 0,
       depth: 7.34,
       wall: buff,

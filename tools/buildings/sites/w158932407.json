@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Cripps Building",
+      "address": "St John’s College, St John’s Street, Cambridge CB2 1TP",
+      "source": "https://britishlistedbuildings.co.uk/101393223-cripps-building-at-st-johns-college-cambridge-castle-ward",
+      "windows": "Powell and Moya, designed 1962 to 1963 and built 1964 to 1967. Grade II*, list entry 1393223. Bays, piers, mullions, stairs and penthouses follow the ground, standard and roof plans in DASH 10 of 2014, laid over the mapped outline. Ben Harris’ view of 29 March 2008 and James O. Davies’ level view for the Twentieth Century Society set the storeys and the window bars. https://journals.open.tudelft.nl/dash/article/view/4905 https://www.geograph.org.uk/photo/742965 https://c20society.org.uk/botm/cripps-building-st-johns-college-cambridge/"
+    },
+    {
+      "name": "River end and punt pool side",
+      "source": "https://www.rhpartnership.co.uk/projects/cripps-building",
+      "windows": "Matthew Smith’s photographs for R H Partnership, after the works of 2009 to 2015, show the cleaned stone, dark lead, beams between the piers at the river, clipped hedges and the wall in the pool. Peter Jeffery’s slide on Geograph shows the river end and its long glazed penthouse. https://www.geograph.org.uk/photo/3898152"
+    }
+  ],
+  "issues": [
+    "The building is one zigzag in two map outlines. This half holds the arm to the Cam, the link, the range by the punt pool and the range behind Fisher Building. The other half is w158932420.",
+    "The cloister paving is level in reality. The ground of the walk is not, so the paving here falls by up to one in fifty and its steps are placed to suit. On the plan of 2014 the passage west of the common room is level with the yard. The surveyed yard lies a metre lower, so the steps there are an estimate. Storeys keep one level throughout, from the 2022 surface.",
+    "The pattern of the paving, the doors behind the cloister, the common room glass, curtains and the exact place of pots are estimates. The open stairs end at the ceiling, with the start of their upper flight drawn from the photographs.",
+    "The stair letters and the plates beside them are not drawn."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Cottage by the gates of Merton Hall",
+      "address": "Northampton Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7796803",
+      "windows": "Buff brick mansard gable with scattered dark headers, a broad stack with three pots and white boarding on the south-west side, seen through the gates on 27 April 2024. https://www.geograph.org.uk/photo/6524169 shows the edge of the gable on 1 July 2020."
+    }
+  ],
+  "issues": [
+    "No name, date or listing was found. The model name describes the place only.",
+    "The height of the break, the eaves and the stack were scaled from the 2024 view, with the ridge checked against the 1 m survey. The doors and window of the south-west side and both plain sides to the north-east and south-east are estimates."
+  ],
+  "lastVerified": "2026-12-25"
+}

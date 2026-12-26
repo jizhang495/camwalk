@@ -270,6 +270,13 @@ function streetProfiles() {
   const seymour = profiles.get(region.roads.find((f) => f.id === 'w3959621')!)!
   seymour.kerbs = [[2.4, 2.2]]
   seymour.fade = 40
+  // The mapped loop of St Matthew's Gardens cuts its south-west corner so short that the
+  // turret of 160 to 166 (w884149342) stands at the usual kerb. A pavement leads round the
+  // railings of the same turret at 82 to 88 on https://www.geograph.org.uk/photo/3551735
+  // (5 July 2013), and the street is about 5 m wide. Bring in the kerb at the turret alone.
+  const loop = profiles.get(region.roads.find((f) => f.id === 'w884149320')!)!
+  loop.kerbs = [undefined, undefined, [1, 0], [1, 0]]
+  loop.fade = 6
   return profiles
 }
 export const profiles = streetProfiles()

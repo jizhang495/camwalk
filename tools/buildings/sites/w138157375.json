@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Ridley Hall Chapel, court front",
+      "address": "Ridley Hall Road, Cambridge",
+      "source": "https://cambridge2000.com/cambridge2000/html/2011/P40949469e.html",
+      "windows": "The view of 9 April 2011 shows the bell turret with its clock, timber lantern and copper dome, the stone door bay, four windows of two lights and one of a single light between stepped buttresses. The listing names William Wallace and 1891 to 1892. https://britishlistedbuildings.co.uk/101331888"
+    },
+    {
+      "name": "Ridley Hall Chapel, avenue side and gables",
+      "source": "https://www.geograph.org.uk/photo/5525559",
+      "windows": "N Chadwick's views of 20 May 2017 show the great east window of five lights, the cross, the corner pinnacles, six windows on the avenue and part of the west gable. https://www.geograph.org.uk/photo/5525550"
+    },
+    {
+      "name": "Garden wall, Sidgwick Avenue",
+      "source": "https://www.geograph.org.uk/photo/5525398",
+      "windows": "The view of 20 May 2017 shows the brown brick wall with its dark round coping. The oak doors of the yard follow a view of 26 October 2018. https://www.geograph.org.uk/photo/6433886"
+    }
+  ],
+  "issues": [
+    "Half of the west gable is hidden in the photographs. Its third window is an estimate.",
+    "The flowing tracery of the east window is drawn from plain arcs and the leaded glass has no pictures.",
+    "The survey has no walls, paths, shrubs or trees in the court. The wall keeps a constant distance from the street axis, the trees follow the 1 m surface model, the paths are scaled from photographs.",
+    "The west end of the garden wall, the hedge and the fence there are estimates to about two metres."
+  ]
+}

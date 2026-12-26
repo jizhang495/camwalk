@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "21–27 Portugal Street",
+      "address": "21 to 27 Portugal Street, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/p5zd5zfi/portugal-street.pdf",
+      "windows": "The view of 22 March 2008 shows the front from the south, that of 15 June 2020 the plain north gable, a pier with its slate slope, balcony and stairs. https://www.geograph.org.uk/photo/748141 https://www.geograph.org.uk/photo/6509056"
+    }
+  ],
+  "issues": [
+    "The mapped outline stands about 2.8 metres too near to the street. The model and its walking outline follow the 1 metre survey and the mapped fence behind the houses.",
+    "The back and the front doors in the recesses are estimates."
+  ]
+}

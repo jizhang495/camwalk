@@ -1,7 +1,8 @@
 import type { StreetLife } from '../districtRoster'
 
 // Burleigh Street. Leave the fork to the Grafton, both tree pits,
-// the fronts of the shops and a strip for Sheffield stands clear.
+// the fronts of the shops, a strip for Sheffield stands and the pillar box
+// at East Road clear.
 export default {
   walks: [
     [0, 0.49, 6.1, 53.7, 0.56, 1.08, 2],
@@ -12,7 +13,7 @@ export default {
     [0, 1.16, 59.9, 112.8, 0.37, 1.04, 1],
     [0, -2.41, 69.3, 103.81, 0.44, 0.95, 1, 'browseLeft'],
     [0, 2.39, 93.4, 151.8, 0.83, 1.2, 1],
-    [0, 0.67, 130.4, 174.3, 1.11, 1.41, 1],
+    [0, 0.67, 130.4, 166, 1.11, 1.41, 1],
     [0, -1.17, 147.9, 171.6, 1.48, 1.17, 1],
   ],
   stops: [

@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Beaufort Place, river front",
+      "address": "Thompson's Lane, Cambridge",
+      "source": "https://cambridge2000.com/cambridge2000/html/0004/P4060545.html",
+      "windows": "The view of 6 April 2000 shows the whole river front: deep balconies with timber handrails over clear panels, two-light windows with a low transom, square timber oriels with lead roofs stacked floor over floor, a concrete band at every floor, tiled hips, and a planted brick wall with a stone coping under the overhanging flats. The view of 6 June 2006 shows the sloping dark brick course and the pale soffit from the boardwalk. https://www.geograph.org.uk/photo/3641933"
+    },
+    {
+      "name": "Beaufort Place, lane front",
+      "address": "Richmond Terrace, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/767906",
+      "windows": "The views of 14 April 2008 show the stair bays with corner landing windows between brick shafts, the entrance under a lead canopy, the pergola, stacked oriels with lead caps, and the rendered top floor with strips of brown windows under wide eaves. https://www.geograph.org.uk/photo/767908 The picture in the Historic Core Appraisal of 2016 shows the landings with their yellow doors beside a stair bay. https://www.greatercambridgeplanning.org/media/ytng1op0/thompson-s-lane.pdf The view of 20 March 2024 shows the brick garden wall with timbers over it and the pollarded limes. https://www.geograph.org.uk/photo/7731067"
+    }
+  ],
+  "issues": [
+    "The Historic Core Appraisal gives Dixon Del Pozzo, 1986. An agent's page gives 1984 and Johnson and Bailey. Neither was checked against drawings.",
+    "Eaves, ridges, valleys and flat tops follow the 2022 height survey, which lies about 1.4 m east of the mapped outline. The mapped outline is kept.",
+    "Along the river the order of balconies, windows and oriels is read from one oblique view. Widths are scaled from it and may be off by half a metre, more towards the north end.",
+    "Heights of the two low walled ranges in the garden follow the survey. What stands inside them was not photographed. The pergola, limes, shrubs, rails and trellis are placed by eye."
+  ]
+}

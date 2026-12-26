@@ -1,0 +1,12 @@
+{
+  "frontages": [
+    {
+      "name": "31 Magdalene Street",
+      "source": "https://www.geograph.org.uk/photo/7906682",
+      "windows": "N Chadwick’s view of 28 July 2023 shows pink render under a tall parapet, a red canted oriel towards the bridge, three sashes in dark red frames to the street and two white shop windows with a door between them."
+    }
+  ],
+  "issues": [
+    "The number is inferred from the place beyond No. 30. What stands below the oriel is in shade in the photograph, so the window and door there are estimates. The two rear walls are blank. The parapet follows the 2022 lidar surface."
+  ]
+}

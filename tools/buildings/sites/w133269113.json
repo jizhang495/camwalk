@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Corner of Vinery Road and Coldham’s Lane",
+      "address": "Vinery Road at Coldham’s Lane, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7928845",
+      "windows": "Hugh Venables’ view of 21 August 2024 shows the pale brick, the wide dark windows, the panels of projecting bricks, the dark ground floor with its doors and piers, the roof lights and the low walls in front."
+    }
+  ],
+  "issues": [
+    "House numbers were not found, so none is given.",
+    "The height survey of 11 December 2019 shows the low house that stood here before. The plan follows the map outline. Heights and openings were scaled from the photograph and are good to about 0.3 m. That the row has three homes follows the three windows and three roof lights in view.",
+    "A tree hides part of the south-east home. It repeats the other two. The back and the end on Vinery Road are estimates."
+  ]
+}

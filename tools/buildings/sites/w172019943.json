@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "68 Paradise Street",
+      "address": "68 Paradise Street, Cambridge",
+      "source": "https://www.openstreetmap.org/way/172019943",
+      "windows": "No photograph was found. Outline and roof heights follow the map and the 2019 survey."
+    }
+  ],
+  "issues": [
+    "Brick, windows and doors are estimates."
+  ]
+}

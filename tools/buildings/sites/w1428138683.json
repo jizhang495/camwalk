@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "34a and 34b Castle Street",
+      "address": "34a–34b Castle Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/3969303",
+      "windows": "15 March 2014: brick bay with a dark timber corner window over the entrance and a slate-hung attic."
+    },
+    {
+      "name": "From above",
+      "source": "https://www.geograph.org.uk/photo/2838483",
+      "windows": "March 2012."
+    }
+  ],
+  "issues": [
+    "Heights follow the Environment Agency 1 m survey of 11 December 2019.",
+    "The width of the bay and of the attic and the back are estimates."
+  ],
+  "lastVerified": "2026-12-25"
+}

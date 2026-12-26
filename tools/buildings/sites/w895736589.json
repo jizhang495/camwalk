@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "22 Janes Court",
+      "address": "22 Janes Court, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6066877",
+      "windows": "No close photograph was found. The height survey shows the same tower and low part as at 20 and 24 Janes Court, which are seen in the views of 24 January 2016 and 22 February 2019. https://www.geograph.org.uk/photo/4803294"
+    }
+  ],
+  "issues": [
+    "The architect was not found. Heights are from the Environment Agency survey flown on 11 December 2019.",
+    "All openings follow 20 and 24 Janes Court and are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "2 Janes Court",
+      "address": "2 Janes Court, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/3835551",
+      "windows": "The view of 3 February 2014 shows the north gable with its tall grey frame, two upper windows on the west side and the long window below them. The view of 24 January 2016 shows the east front with a grey frame over two floors behind scaffolding. https://www.geograph.org.uk/photo/4803294"
+    }
+  ],
+  "issues": [
+    "The architect was not found. Heights are from the Environment Agency survey flown on 11 December 2019.",
+    "The cedar strip, solar panels and terrace follow 14 Janes Court, its mirror image.",
+    "The storey count is from OpenStreetMap and the height survey."
+  ],
+  "lastVerified": "2026-12-26"
+}

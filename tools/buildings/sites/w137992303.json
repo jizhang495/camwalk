@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "Buckingham Court north-east range",
+      "address": "Buckingham Court, Magdalene College, Cambridge CB3 0AG",
+      "source": "https://commons.wikimedia.org/wiki/File:Magdalene_Cambridge_Buckingham_Court.jpg",
+      "windows": "Deryck Chan’s view of May 2010 shows the first balconies of the lawn front, the gap with the flight and its handrail, and the slate roof one step above its neighbour. The view of August 2000 shows the spacing of the bays beyond. https://www.cambridge2000.com/cambridge2000/html/0008/P8092011.html"
+    }
+  ],
+  "issues": [
+    "The last six metres of the front, the north-west end and the side towards the passage were not photographed. They are estimates in the style of the court.",
+    "Six dark steps rise beside the front in the photograph. The terrain climbs evenly instead, so the mapped steps lie on a slope and the path beyond is not raised.",
+    "The level of the passage follows the surface. The flight has the pitch that fits its mapped length.",
+    "A brick kerb hides the foot of the Buckingham Room (w137992302), whose modelled door is below the passage."
+  ]
+}
