@@ -59,9 +59,9 @@ export const millCornerEdges: Solid[] = tables.map(({ at, yaw }, i) =>
 /** Paved ground round the front of the flats. Its edges lie under the pavement and the lane. */
 export const forecourt: Vec2[] = [
   [-261.1, 534.6],
-  [-256.9, 522.4],
-  [-248.3, 525.2],
-  [-244.3, 528.4],
-  [-243.9, 531],
+  [-256.7, 521.8],
+  [-248.1, 524.5],
+  [-244.5, 527.3],
+  [-245, 531],
   [-255.4, 534.9],
 ]
