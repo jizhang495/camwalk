@@ -26,6 +26,7 @@ import { parkedCar } from '../parking'
 import type { Place } from '../placePainters'
 import { boardFence, cycleStand, gardenWall, lampColumn, pave, sheet, shrub, type P3 } from '../placeParts'
 import { cutFace } from '../stEdmundsChapelStone'
+import { swanPaint } from '../whiteSwanPlan'
 import {
   at,
   cabinets,
@@ -1168,13 +1169,13 @@ function* paint(k: Kit) {
     rigid(k, k.ground(...at(198.3, 11.4)), () => {
       const side = (p: Vec2, q: Vec2, paint: (w: number) => void) =>
         k.at(p[0], 0, p[1], yawOf(p, q), () => paint(length(p, q)))
-      const [teal, wash] = ['paintedStock:#34525e', 'paintedStock:#f0e4c9']
+      const { teal, cream: wash, board, trim } = swanPaint
       side(a, b, (w) => {
         facade(k, box4([0, w], [-0.35, 3.3]), teal, [
-          { x: w * 0.55, y: 1.5, w: 0.75, h: 0.85, kind: 'lights', cols: 1, sill: '#26404a' },
+          { x: w * 0.55, y: 1.5, w: 0.75, h: 0.85, kind: 'lights', cols: 1, sill: trim },
         ])
         facade(k, box4([0, w], [3.3, 6.1]), wash)
-        bar(k, [0, w], [3.27, 3.35], [0, 0.04], '#2d4a55', 'tb')
+        bar(k, [0, w], [3.27, 3.35], [0, 0.04], board, 'tb')
         bar(k, [0, w], [6.08, 6.18], [-0.3, 0.05], 'stone:#dedad2', 'lrtb')
       })
       side(b, c, (w) =>
@@ -1255,7 +1256,8 @@ function* paint(k: Kit) {
     )
   })
   yield
-  for (const [i, s] of [201.45, 202.2, 202.95].entries()) {
+  for (let i = 0; i < 3; i++) {
+    const s = planter.s[0] + ((i + 0.5) * (planter.s[1] - planter.s[0])) / 3
     const [x, z] = at(s, 5.08)
     rigid(k, k.ground(x, z) + 0.66, () =>
       leafyShrub(k, [x, 0, z], 1.15, 1.15 - 0.12 * i, foliage(['#6f8a4a', '#7d9550', '#62803f'][i]), {
