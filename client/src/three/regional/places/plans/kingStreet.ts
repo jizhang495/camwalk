@@ -48,7 +48,7 @@ export const cars = [
     [89, 0],
     [107.8, 2],
     [119.4, 5],
-    [125.2, 3, true],
+    // Room for the pillar box and the view of the almshouses.
     [136.8, 6],
     [142.4, 1],
     [154.4, 4],
@@ -72,12 +72,12 @@ export const plates = [188.6, 211.2].map((s) => ({
 /** Direction sign for lorries on the corner opposite the shops. */
 export const routeSign = { at: [407.9, -379.4] as Vec2, yaw: 0.35 }
 /** Black finger post on the forecourt of the church: https://www.geograph.org.uk/photo/8137470 (22 August 2025). */
-export const fingerPost = { at: [645.7, -396.9] as Vec2, yaw: 0.3 }
+export const fingerPost = { at: [649.2, -396] as Vec2, yaw: 0.3 }
 
 export default {
   // The gate of the garden of No. 89 is shut, and the mapped steps behind it are not drawn.
   closed: ['w147456576'],
-  bounds: [404, -418, 648, -361],
+  bounds: [403, -418, 651, -361],
   ways: ['w53142666', 'w3993113'],
   unraised: ['w53142666', 'w3993113'],
   mouths: { w3993115: 4 },
