@@ -939,6 +939,9 @@ const gardenWalks = new Set([
   'w220401881',
   // The lane between the gardens on both sides of Suez Road.
   'w653215684',
+  // The paths between the porches and the railings of Winstanley Court.
+  'w1007077604',
+  'w1007077607',
 ])
 function grid() {
   const graph = navigationGrid()

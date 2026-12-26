@@ -12,10 +12,10 @@ import { coat, frameOn, onPlan, slope, wall, type Bed, type Plane } from './plan
 // The Environment Agency survey flown on 11 December 2019 gives the depth of 8 m, the eaves, the
 // ridge and the flat rooms behind the shops. It lies about 3.5 m east of the map. No photograph of
 // the back was found, so its windows are an estimate. The age of the range is unknown.
-export const brick = { ...coat('brick:#7f5546'), scale: coat('brick').scale * 1.25 },
-  cover = 'plain:#4f443b',
+export const brick = { ...coat('brick:#7a594b'), scale: coat('brick').scale * 1.4 },
+  cover = 'plain:#443b35',
   /** The same brick on boxes, which take no gain. */
-  boxes = 'brick:#b58a78',
+  boxes = 'brick:#a08276',
   white = '#e9e8e2',
   gutter = 'metal:#26292b'
 export const size = { deep: 8, eaves: 5.9, ridge: 8.5, over: 0.4 }

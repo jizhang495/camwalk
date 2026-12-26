@@ -18,10 +18,10 @@ import { courtFrame, porchHalf, type Bay } from './winstanleyPlan'
 // https://www.rightmove.co.uk/properties/88292148 (September 2026: gables, path and railing)
 // No photograph was found of the faces towards Cromwell Road and of the low south-east end.
 // They repeat the west face and are an estimate.
-// The scan has old, uneven bricks. At a finer size it reads as the smooth ones of the court.
-const fine = (finish: string, by: number) => ({ ...coat(finish), scale: coat(finish).scale * by })
-export const brick = fine('gault:#d0b483', 1.5),
-  red = fine('brick:#864a3f', 1.3)
+// The bricks of the court are smooth and even, so they take the scan without the stains of old ones.
+const even = (tint: string) => ({ ...coat('painted:' + tint), scale: 1.4 })
+export const brick = even('#cba974'),
+  red = even('#9a5644')
 export const slates = 'slate:#6f7276',
   white = '#eeede8',
   black = 'metal:#1f2224'
@@ -163,14 +163,16 @@ export function brickFace(bed: Bed, p: Vec2, q: Vec2, face: Face) {
       if (plinth) {
         run(k.scope === 'building' ? -0.12 : -0.35, 0.72, 0.014)
       }
-      for (const x of pipes) pipe(k, x, top(x) - 0.12)
+      for (const x of pipes) pipe(k, x, top(x) - 0.72)
       detail?.(w)
     },
   })
 }
 export function pipe(k: Kit, x: number, top: number, foot = -0.1) {
   k.cyl(x, (top + foot) / 2, 0.075, 0.042, 0.042, top - foot, black, 8)
-  k.rod(x, top, 0.075, x, top + 0.16, over + 0.03, 0.042, black, 6)
+  // The neck runs out under the white eaves to the gutter.
+  k.rod(x, top, 0.075, x, top + 0.25, over + 0.055, 0.042, black, 6)
+  k.rod(x, top + 0.25, over + 0.055, x, top + 0.45, over + 0.055, 0.042, black, 6)
 }
 /** Boxed eaves: white fascia and underside, black gutter. `y` is the height of the roof over the wall. */
 export function eaves(bed: Bed, p: Vec2, q: Vec2, y: number, fall: number, ends: Vec2 = [0, 0], out = over) {
@@ -304,7 +306,8 @@ export function stairTower(bed: Bed, bay: Bay & { porch: number }, e: number, ma
     from: bay.out,
     roof: 'slate:#55575a',
     windows: [{ x: porchHalf + 0.72, kind: 'N', low: 0.95, top: 2.02 }],
-    bands: [],
+    bands: [0.7],
+    plinth: false,
     cross: false,
     doors: [{ x: porchHalf - 0.3, w: 1, top: 2.1 }],
     detail: () => {
