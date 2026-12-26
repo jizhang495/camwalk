@@ -1,0 +1,80 @@
+import type { Vec2 } from '../../../../geo'
+import type { PlacePlan } from '../../places'
+import type { Edge } from '../../sturtonEdges'
+
+// The west end of Norfolk Street: the kerbs before 5 to 17, the timber planter and its trees beside
+// the café, the wooden posts at the street end and the corner of Caroline Place.
+
+/** Metres along the way from its east end, to the kerb and to the back of the pavement. The shops are on the left. */
+export const kerbs = {
+  w947886708: {
+    [-1]: [
+      [0, 2.95, 4.43],
+      [10, 2.95, 4.43],
+      [16.8, 2.75, 4.3],
+      [29.4, 2.35, 3.84],
+      [31.7, 2.35, 3.84],
+    ],
+    1: [
+      [0, 2.95, 4.43],
+      [31.7, 2.95, 4.43],
+    ],
+  },
+} satisfies Record<string, Record<-1 | 1, Edge>>
+
+/** Metres west of the corner of the café along its front, then in from the street. */
+export const from = (along: number, back: number): Vec2 => [
+  1147.9 - 0.94 * along - 0.334 * back,
+  -116 - 0.342 * along + 0.943 * back,
+]
+/** Bed behind four courses of sleepers, round from the corner by the tables. */
+export const bed: [Vec2, Vec2, Vec2, Vec2] = [from(3.4, 0.9), from(11.6, 0.9), from(11.6, 8.8), from(3.4, 8.8)]
+export const planter = 0.95
+/** Fence behind the tables, from the back of the café to the bed. */
+export const fence: Vec2[] = [from(0.15, 9.6), from(3.4, 9.6)]
+/** Wooden posts at the edges of the pavements. */
+export const posts: Vec2[] = [from(1.4, -1.35), from(4.6, -1.3), from(7.8, -1.25), from(11, -1.2)]
+/** Surround of the serving hatch on the west wall: metres from the front, then out. */
+export const hatch: [Vec2, Vec2, Vec2, Vec2] = [from(0, 3.02), from(0, 5.82), from(0.29, 5.82), from(0.29, 3.02)]
+
+/** Metres from the front of 15-17 along Caroline Place, then out from its gable. */
+export const beside = (along: number, out: number): Vec2 => [
+  1179 - 0.342 * along + 0.94 * out,
+  -105 + 0.94 * along + 0.342 * out,
+]
+/** Tubular rails on the corner and the ticket machine. */
+export const rails: Vec2[][] = [
+  [beside(0.95, 1.0), beside(2.65, 1.0)],
+  [beside(3.15, 1.1), beside(5.4, 1.1)],
+]
+export const machine = beside(0.3, 0.72)
+export const plate: Vec2[] = [beside(3.5, 0.45), beside(4.5, 0.45)]
+
+const square = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
+  [x - r, z - r],
+  [x + r, z - r],
+  [x + r, z + r],
+  [x - r, z + r],
+]
+
+export default {
+  bounds: [1132, -126, 1185, -98],
+  ways: Object.keys(kerbs),
+  kerbs,
+  // The great tree in the bed is 15 m high in the 2019 height survey.
+  trees: [
+    [...from(6.6, 7.2), 14.5, 6.5],
+    [...beside(8.4, 2.6), 9, 4.6],
+  ],
+  walls: [
+    ['fence', fence, 0.12, 1.9],
+    ...rails.map((line, i): [string, Vec2[], number, number] => ['rail-' + i, line, 0.08, 1.05]),
+    ['plate', plate, 0.08, 0.85],
+  ],
+  solids: [
+    ['planter', bed, planter],
+    ['hatch', hatch, 2.8],
+    ['machine', square(machine, 0.2), 1.75],
+    ...posts.map((p, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => ['post-' + i, square(p, 0.08), 1.05]),
+  ],
+} satisfies PlacePlan
