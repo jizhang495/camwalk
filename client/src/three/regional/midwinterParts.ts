@@ -2,6 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { block, coat, dim, flat, on, panel, roof, sheet, slope, type Look, type Point } from './defrevilleParts'
 import { beam, boxed, lining, rafterEnds, slab } from './kimberleyCornerParts'
+import { endLane, endPier, gapLane, midwinterAnnexe } from './kimberleyCorners'
 import { metalWall, type Pane } from './modernParts'
 import { downpipe } from './tenisonMasonry'
 
@@ -230,7 +231,7 @@ const slopeRail = (k: Kit, u: number, [v0, v1]: Vec2, [low, top]: Vec2) => {
 
 /** Stair in the gap between two blocks. It starts at `front` and is open to both sides. */
 export function gapStair(k: Kit, [u0, u1]: Vec2, front: number, back: number) {
-  const lane: Vec2 = [Math.max(u0 + 0.32, u1 - 1.75), u1 - 0.03]
+  const lane = gapLane([u0, u1])
   const top = front + 3.4
   flight(k, lane, [front, top], [0.05, first], true)
   slopeRail(k, lane[0] - 0.02, [front - 0.1, top], [0.05, first])
@@ -267,7 +268,7 @@ type EndStair = {
 /** Stair at an end of the row, between the last block and two brick piers under a lower roof. */
 export function endStair(k: Kit, { wall, pier, v: [v0, v1], eave, screen = blue }: EndStair) {
   const out = Math.sign(pier - wall),
-    wide = 0.52,
+    wide = endPier,
     low = 6.9
   const inner = pier - out * wide
   const span = (a: number, b: number): Vec2 => (a < b ? [a, b] : [b, a])
@@ -296,7 +297,7 @@ export function endStair(k: Kit, { wall, pier, v: [v0, v1], eave, screen = blue 
     const rear = span(wall, inner)
     rail(k, [rear[1], v1 - 0.06], [rear[0], v1 - 0.06], floor)
   }
-  const lane = span(pier - out * 0.1, pier - out * 1.2),
+  const lane = endLane({ wall, pier }),
     other = span(wall + out * 0.05, wall + out * 1.15)
   const [a, b] = [v0 + 1.2, v1 - 1.75]
   flight(k, lane, [v0 + 0.75, b], [0.05, first], true)
@@ -355,8 +356,7 @@ export function endStair(k: Kit, { wall, pier, v: [v0, v1], eave, screen = blue 
 
 /** Living room of the first flat, in front of the brick block above it. */
 export function annexe(k: Kit, { u, v }: Flats) {
-  const end = 7.2,
-    depth = 2.6,
+  const { end, depth, window } = midwinterAnnexe,
     low = 2.5,
     over = 0.6
   const rise = 0.42,
@@ -379,18 +379,18 @@ export function annexe(k: Kit, { u, v }: Flats) {
   on(k, [u, depth], [0, depth], (l) => panel(k, 0, l, -0.16, top, 0, brick))
   boxed(k, {
     line: [
-      [0, 1.5],
-      [-0.45, 1.5],
-      [-0.45, -0.45],
-      [2.25, -0.45],
-      [2.25, 0],
+      [0, window.v],
+      [-window.out, window.v],
+      [-window.out, -window.out],
+      [window.u, -window.out],
+      [window.u, 0],
     ],
     low: 0.78,
     top: 2.42,
     lights: [0, 2, 3, 0],
     transom: 0.66,
     frame: blue,
-    brackets: 0.45,
+    brackets: window.out,
   })
   // Slates on both sides of a hip, with a strip of lead half way up.
   const [a, b, back] = [-over, end + 0.35, depth + 0.35]

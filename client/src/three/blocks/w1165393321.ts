@@ -1,8 +1,8 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { coat, dim, flat, on, panel, rooflight, sheet, slope, type Point } from '../regional/defrevilleParts'
+import { coat, dim, flat, on, panel, rooflight, slope, type Point } from '../regional/defrevilleParts'
 import { beam, glazing, grounds, lining, onSite, planks } from '../regional/kimberleyCornerParts'
-import { hartPosts } from '../regional/kimberleyCorners'
+import { hartPosts, hartStands, hartWalls } from '../regional/kimberleyCorners'
 import { cut, reveal, ring, type Hole } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
 
@@ -31,8 +31,10 @@ const timber = '#b0713a',
   red = '#a8322b',
   blue = '#2a3a78',
   glass = 'glass:#35424a'
+/** Walls run down into the ground, which falls towards the street. */
+const foot = -0.3
 /** Corners of the south face: west and east. */
-const west = at(6.92, 3.61),
+const west = hartWalls.west,
   east = at(0, 0)
 const long = Math.hypot(6.92, 3.61)
 /** Distance from the east wall at a point along the south face, from its west corner. */
@@ -65,8 +67,8 @@ function southFace(k: Kit) {
     masonry(
       k,
       [
-        [edge, -0.16],
-        [long, -0.16],
+        [edge, foot],
+        [long, foot],
         [long, under(long)],
         [Math.max(edge, top), under(top)],
         [edge, under(edge)],
@@ -74,10 +76,10 @@ function southFace(k: Kit) {
       [{ x: 7.02, w: 0.78, sill: 1.72, head: 2.66 }]
     )
     // Its west return beside the tall window.
-    k.at(edge, 0, 0, -Math.PI / 2, () => panel(k, -0.4, 0, -0.16, under(edge), 0, brick))
+    k.at(edge, 0, 0, -Math.PI / 2, () => panel(k, -0.4, 0, foot, under(edge), 0, brick))
     k.at(0, 0, -0.36, 0, () => {
       const [a, b] = [3.3, edge]
-      panel(k, a, b, -0.16, 1.17, 0, brick)
+      panel(k, a, b, foot, 1.17, 0, brick)
       k.box((a + b) / 2, 1.18, 0.06, b - a, 0.07, 0.24, engineering)
       glazing(
         k,
@@ -94,13 +96,13 @@ function southFace(k: Kit) {
     // Brick panel with a strip of glass under the rafters.
     const [c, d] = [1.86, 3.3]
     masonry(k, [
-      [c, -0.16],
-      [d, -0.16],
+      [c, foot],
+      [d, foot],
       [d, 3.05],
       [c, 3.05],
     ])
-    k.at(d, 0, 0, Math.PI / 2, () => panel(k, 0, 0.4, -0.16, 3.05, 0, brick))
-    k.at(c, 0, 0, -Math.PI / 2, () => panel(k, -0.5, 0, -0.16, 3.05, 0, brick))
+    k.at(d, 0, 0, Math.PI / 2, () => panel(k, 0, 0.4, foot, 3.05, 0, brick))
+    k.at(c, 0, 0, -Math.PI / 2, () => panel(k, -0.5, 0, foot, 3.05, 0, brick))
     k.box((c + d) / 2, 3.07, -0.1, d - c + 0.03, 0.05, 0.26, engineering)
     glazing(
       k,
@@ -133,14 +135,14 @@ function southFace(k: Kit) {
 
 /** Brick box beside the door, with glass on top of it up to the roof. */
 function entrance(k: Kit) {
-  const box = { q: 5.58, south: 3.18, north: 4.3, top: 2.43 }
+  const box = { ...hartWalls.box, top: 2.43 }
   const faces: [Vec2, Vec2][] = [
     [at(box.q, box.north), at(box.q, box.south)],
     [at(box.q, box.south), at(4.7, box.south)],
   ]
   for (const [a, b] of faces)
     on(k, a, b, (l) => {
-      panel(k, 0, l, -0.16, box.top, 0, brick)
+      panel(k, 0, l, foot, box.top, 0, brick)
       k.box(l / 2, box.top + 0.03, -0.1, l + 0.04, 0.07, 0.26, engineering)
     })
   slope(
@@ -167,12 +169,12 @@ function entrance(k: Kit) {
     )
   )
   // Door wall, from the court to the box.
-  const q = 5.3
+  const q = hartWalls.door
   on(k, at(q, 7.6), at(q, box.south + 0.12), (l) => {
     const top = roofAt(q) - 0.26,
       brickEnd = 1.34
-    panel(k, 0, brickEnd, -0.16, 2.92, 0, brick)
-    k.at(brickEnd, 0, 0, Math.PI / 2, () => panel(k, 0, 0.2, -0.16, 2.92, 0, brick))
+    panel(k, 0, brickEnd, foot, 2.92, 0, brick)
+    k.at(brickEnd, 0, 0, Math.PI / 2, () => panel(k, 0, 0.2, foot, 2.92, 0, brick))
     // Clerestory along the whole wall.
     glazing(
       k,
@@ -203,7 +205,7 @@ function entrance(k: Kit) {
     k.box(2.44, 0.02, 0.24, 1.2, 0.1, 0.6, '#8f8a80')
   })
   on(k, at(4.5, 7.6), at(q, 7.6), (l) => {
-    panel(k, 0, l, -0.16, 2.92, 0, brick)
+    panel(k, 0, l, foot, 2.92, 0, brick)
     glazing(
       k,
       [
@@ -220,16 +222,16 @@ function entrance(k: Kit) {
 
 function court(k: Kit) {
   // The living room opens to a timber deck between two brick piers.
-  const q = 4.5,
+  const { q, from, to } = hartWalls.room,
     top = roofAt(q) - 0.26
-  on(k, at(q, 12.7), at(q, 7.6), (l) => {
+  on(k, at(q, to), at(q, from), (l) => {
     const [a, b] = [1.35, 4.25],
       head = 2.12
     for (const [x0, x1] of [
       [0, a],
       [b, l],
     ])
-      panel(k, x0, x1, -0.16, 2.78, 0, brick)
+      panel(k, x0, x1, foot, 2.78, 0, brick)
     planks(k, [a, b], [head, 2.78], -0.04, '#34363a', { up: false, pitch: 0.16, dark: 0.7 })
     for (const [x0, x1, z] of [
       [a, a + 0.78, -0.04],
@@ -271,13 +273,13 @@ function court(k: Kit) {
     }
   })
   // South side of the north range, from its garage door to the living room.
-  const p = 12.7,
-    end = 11.75
-  on(k, at(end, p), at(4.5, p), (l) => {
+  const p = to,
+    end = hartWalls.garage
+  on(k, at(end, p), at(q, p), (l) => {
     const under = (x: number) => roofAt(end - x) - 0.18
     const doorEnd = 2.95,
       door = 2.02
-    panel(k, 0, 0.3, -0.16, under(0), 0, brick)
+    panel(k, 0, 0.3, foot, under(0), 0, brick)
     planks(k, [0.3, doorEnd], [0.02, door], -0.12, '#9c3a30', {
       up: false,
       pitch: 0.2,
@@ -302,8 +304,8 @@ function court(k: Kit) {
     masonry(
       k,
       [
-        [doorEnd, -0.16],
-        [l, -0.16],
+        [doorEnd, foot],
+        [l, foot],
         [l, under(l)],
         [doorEnd, under(doorEnd)],
       ],
@@ -318,16 +320,16 @@ function court(k: Kit) {
 }
 
 function outerWalls(k: Kit) {
-  const [n, w] = [17.95, 11.6]
-  on(k, at(w, n + 0.3), at(w + 0.15, 12.75), (l) => panel(k, 0, l, -0.16, roofAt(w) - 0.14, 0, brick))
+  const { north: n, far: w } = hartWalls
+  on(k, at(w, n + 0.3), at(w + 0.15, 12.75), (l) => panel(k, 0, l, foot, roofAt(w) - 0.14, 0, brick))
   on(k, at(0, n), at(w, n + 0.3), (l) => {
     const t = (q: number) => (q / w) * l
     const under = (q: number) => roofAt(q) - 0.16
     masonry(
       k,
       [
-        [0, -0.16],
-        [l, -0.16],
+        [0, foot],
+        [l, foot],
         [l, under(w)],
         [t(crown), under(crown)],
         [0, under(0)],
@@ -344,8 +346,8 @@ function outerWalls(k: Kit) {
     masonry(
       k,
       [
-        [0, -0.16],
-        [l, -0.16],
+        [0, foot],
+        [l, foot],
         [l, top],
         [0, top],
       ],
@@ -442,10 +444,11 @@ function roofs(k: Kit) {
   // Two long beams under them, on timber posts and a bent blue strut.
   beam(k, over(5.95, 2.9, roofAt(5.95) - 0.36), over(5.95, 12.5, roofAt(5.95) - 0.36), 0.18, 0.09, timber)
   beam(k, over(4.7, 7.7, roofAt(4.7) - 0.34), over(4.7, 12.6, roofAt(4.7) - 0.34), 0.16, 0.08, timber)
-  for (const p of [4.35, 6.9])
+  for (const p of hartStands.posts.p)
     k.box(-5.95, (roofAt(5.95) - 0.44) / 2, -p, 0.13, roofAt(5.95) - 0.44, 0.13, timber)
-  k.rod(-6.12, 0, -7.95, -6.12, 2.3, -7.95, 0.052, blue, 10)
-  k.rod(-6.12, 2.3, -7.95, -5.98, roofAt(5.95) - 0.45, -9.15, 0.05, blue, 10)
+  const [sq, sp] = hartStands.strut
+  k.rod(-sq, 0, -sp, -sq, 2.3, -sp, 0.052, blue, 10)
+  k.rod(-sq, 2.3, -sp, -5.98, roofAt(5.95) - 0.45, -9.15, 0.05, blue, 10)
   const pitch = Math.atan(0.31)
   for (const p of [8.9, 11.2]) rooflight(k, -4.35, roofAt(4.35), p, -Math.PI / 2, pitch, 0.78, 1.15)
   rooflight(k, -7.6, roofAt(7.6), 15.4, -Math.PI / 2, pitch, 0.78, 1.15)

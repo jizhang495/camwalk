@@ -1,7 +1,8 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { coat, dim, on, panel, sheet, slope, type Point } from '../regional/defrevilleParts'
+import { coat, dim, on, panel, slope, type Point } from '../regional/defrevilleParts'
 import { grounds, laths, lining, onSite, planks } from '../regional/kimberleyCornerParts'
+import { verandaRoof, verandaStore, verandaWalls } from '../regional/kimberleyCorners'
 import { graphite, metalWall, type Pane } from '../regional/modernParts'
 import type { BuildingDetail } from './types'
 
@@ -18,15 +19,9 @@ const brick = coat('gault:#c2a87c'),
   cedar = '#a5794f'
 const look = { brick, red: brick, stone: graphite }
 /** Corners of the outline, in the frame of the plot. */
-const plan: Vec2[] = [
-  [0, 0],
-  [0, 21.22],
-  [-15.83, 19.35],
-  [-14.57, 11.86],
-  [-7.01, 12.3],
-  [-6.8, 0.13],
-]
-const about = { head: false }
+const plan = verandaWalls
+/** The brick runs down into the ground, which falls towards the drive. */
+const about = { head: false, base: -0.45 }
 const high = (x: number, w: number): Pane => ({ x, w, low: 2.2, top: 2.8, lights: Math.round(w / 0.8) })
 const tall = (x: number, w: number, lights: number): Pane => ({ x, w, low: cill, top: 2.55, lights })
 
@@ -95,7 +90,7 @@ function roofs(k: Kit) {
 /** Slim roof on posts along the living room. */
 function veranda(k: Kit) {
   on(k, plan[3], plan[4], (l) => {
-    const out = 1.55,
+    const { out, line, posts } = verandaRoof,
       y = 2.72
     k.box(l / 2, y + 0.08, out / 2, l + 0.1, 0.12, out, '#6e7275')
     lining(
@@ -109,20 +104,24 @@ function veranda(k: Kit) {
       cedar
     )
     k.box(l / 2, y + 0.06, out, l + 0.14, 0.2, 0.06, graphite)
-    for (let i = 0; i < 4; i++)
-      k.box(0.1 + ((l - 0.4) * i) / 3, y / 2, out - 0.1, 0.09, y, 0.09, dim(cedar, 0.85))
+    for (const x of posts) k.box(x, y / 2, line, 0.09, y, 0.09, dim(cedar, 0.85))
     k.box(l / 2, 0.04, out / 2, l, 0.1, out, '#9a8a75')
-    for (let i = 1; i < 10; i++) sheet(k, 0, l, 0, 0.001, 0.05 + i * 0.15, '#6b5d4c')
+    for (let i = 1; i < 10; i++) k.box(l / 2, 0.091, 0.05 + i * 0.15, l, 0.004, 0.012, '#6b5d4c')
   })
 }
 
-/** Store for bins and bicycles by the drive, of upright laths. */
+/** Store for bins and bicycles by the drive, of upright laths. The garden wall meets it at both ends. */
 function store(k: Kit) {
-  k.at(-5.2, 0, 1.9 - 0.95, 0, () => {
-    k.at(0, 0, 0.45, 0, () => laths(k, 3, 1.35, cedar))
-    for (const s of [-1, 1]) k.at(s * 1.5, 0, 0, Math.PI / 2, () => laths(k, 0.9, 1.35, cedar))
-    k.box(0, 1.4, 0, 3.2, 0.07, 1.06, graphite)
-    panel(k, -1.5, 1.5, -0.1, 1.35, -0.44, brick)
+  const { u, wide, front, back } = verandaStore
+  const deep = back - front,
+    half = wide / 2
+  k.at(u, 0, -(front + back) / 2, 0, () => {
+    k.at(0, 0, deep / 2, 0, () => laths(k, wide, 1.35, cedar))
+    for (const s of [-1, 1]) k.at(s * half, 0, 0, Math.PI / 2, () => laths(k, deep, 1.35, cedar))
+    k.box(0, 1.4, 0, wide + 0.2, 0.07, deep + 0.16, graphite)
+    // Brick at the back, seen through the laths and from the house.
+    for (const turn of [0, Math.PI])
+      k.at(0, 0, 0.02 - deep / 2, turn, () => panel(k, -half, half, -0.45, 1.35, 0.01, brick))
   })
 }
 

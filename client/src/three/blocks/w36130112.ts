@@ -22,7 +22,7 @@ import {
 } from '../regional/defrevilleParts'
 import { doorway, facedBay } from '../regional/hamiltonParts'
 import { grounds, onSite } from '../regional/kimberleyCornerParts'
-import { shopSouth as south } from '../regional/kimberleyCorners'
+import { shopBay, shopSouth as south } from '../regional/kimberleyCorners'
 import { cut, downpipe, leaves } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
 
@@ -91,12 +91,12 @@ function streetFront(k: Kit) {
   })
   k.at(south, 0, 0, 0, () => {
     downpipe(k, 3.52, shop.top + 0.12, 0, '#26282a')
-    bay(k, 6.9)
+    bay(k, shopBay.u - south)
   })
 }
 
 function bay(k: Kit, x: number) {
-  const line = splay(x, 1.58, 0.94, 0.78)
+  const line = splay(x, shopBay.half, shopBay.front, shopBay.out)
   const tint = '#efede5'
   facedBay(k, {
     line,

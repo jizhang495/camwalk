@@ -1,8 +1,8 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { coat, dim, on, panel, roof, sheet, type Point } from '../regional/defrevilleParts'
+import { dim, on, panel, roof, sheet, type Point } from '../regional/defrevilleParts'
 import { boxed, grounds, lining, onSite } from '../regional/kimberleyCornerParts'
-import { gateway } from '../regional/kimberleyCorners'
+import { endStairs, gapStairs, gateway, midwinterBlocks, midwinterGate } from '../regional/kimberleyCorners'
 import {
   annexe,
   blue,
@@ -33,14 +33,9 @@ import type { BuildingDetail } from './types'
 // https://www.onthemarket.com/details/13179331
 // The backs, the east side and the steps of the stairs behind their first flight are
 // estimates. The notices in the photographs cannot be read and are left blank.
-const blocks: Flats[] = [
-  { u: 1.9, v: 1.9, back: 13.35, long: 8, span: 8.1, annexe: true },
-  { u: 18.13, v: -3.2, back: 9.88, long: 8.5, span: 10.4 },
-  { u: 29.7, v: -4.3, back: 8.72, long: 8.5, span: 10.4 },
-  { u: 41.43, v: -5.63, back: 6.98, long: 8.5, span: 10.4 },
-]
+const blocks: Flats[] = midwinterBlocks
 /** The second block, which stands over the drive. */
-const over = { west: 11.5, east: 16.25, front: gateway.front, back: gateway.back, ridge: 15.1, top: 9.1 }
+const over = { ...midwinterGate, front: gateway.front, back: gateway.back, ridge: 15.1, top: 9.1 }
 /** Underside of the first floor above the drive. */
 const clear = 2.5
 const about = { frame: blue, head: false }
@@ -194,12 +189,9 @@ const model: BuildingDetail = {
       for (const b of blocks) flats(k, b)
       annexe(k, blocks[0])
       gate(k)
-      gapStair(k, [9.9, 11.5], 3, 12.4)
-      gapStair(k, [16.25, 18.13], -1.9, 9.4)
-      gapStair(k, [26.63, 29.7], -2.7, 8.9)
-      gapStair(k, [38.2, 41.43], -3.8, 7.9)
-      endStair(k, { wall: 1.9, pier: -0.95, v: [3, 8.05], eave: [1.3, 7.6], screen: '#c99a5c' })
-      endStair(k, { wall: 49.93, pier: 54.3, v: [-2.9, 2.35], eave: [52.4, 7.6] })
+      for (const { gap, front, back } of gapStairs) gapStair(k, gap, front, back)
+      endStair(k, { ...endStairs[0], eave: [1.3, 7.6], screen: '#c99a5c' })
+      endStair(k, { ...endStairs[1], eave: [52.4, 7.6] })
       trellis(k)
       if (k.scope === 'building') return
       for (const u of [11.72, 16.12]) {
@@ -227,12 +219,14 @@ const model: BuildingDetail = {
       boards: '#a9855b',
       leaves: ['#a9b36a', '#8a9a55', '#c3c489', '#6f8547'],
       paving: [
+        // The slabs run on below the stairs.
         strip(-2, 1.2, -3.4, 3.1, -3.9),
-        strip(9.9, 11.5, -4.7, 3.2),
-        strip(16.3, 18.1, -5.6, -1.4),
-        strip(26.7, 29.6, -7, -2.6, -7.4),
-        strip(38.3, 41.4, -8.7, -3.7, -9.1),
-        strip(50, 54.3, -11, -2.8, -11.7),
+        strip(-0.95, 1.9, 3.1, 8.05),
+        strip(9.9, 11.5, -4.7, 12.4),
+        strip(16.3, 18.1, -5.6, 9.4),
+        strip(26.7, 29.6, -7, 8.9, -7.4),
+        strip(38.3, 41.4, -8.7, 7.9, -9.1),
+        strip(50, 54.3, -11, 2.35, -11.7),
         // The drive fills the whole width between the side walls.
         {
           ring: [

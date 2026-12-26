@@ -12,6 +12,7 @@ import {
   type Point,
 } from '../regional/defrevilleParts'
 import { beam, grounds, onSite, planks } from '../regional/kimberleyCornerParts'
+import { workshopWalls } from '../regional/kimberleyCorners'
 import { graphite, metalWall, type Pane } from '../regional/modernParts'
 import { downpipe } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
@@ -28,8 +29,7 @@ const brick = coat('gault:#b9a47c'),
   board = '#4b5458'
 const look: Look = { brick, red: brick, stone: graphite }
 const about = { head: true }
-const [west, step, east] = [1.5, 5.5, 10.6]
-const [front, main, back] = [1.5, 3.5, 9]
+const { west, step, east, front, main, back } = workshopWalls
 const eaves = 5.35,
   ridge = 6.95
 /** Height of the lower roof, which climbs towards the two-storey part. */
@@ -172,7 +172,7 @@ function upper(k: Kit) {
 const model: BuildingDetail = {
   id: 'w166374888',
   name: '21 Aylestone Road',
-  view: [818.6, -985, 817, -994.2, 2.8],
+  view: [818.6, -985, 816.8, -995.5, 2.8],
   wall: 'stock:#c2ad84',
   roof: 'slate:#6a6c70',
   eaves: 3,

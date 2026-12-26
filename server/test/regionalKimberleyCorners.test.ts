@@ -16,6 +16,7 @@ import {
   kimberleyCornerSolids,
   onMap,
   plots,
+  workshopWalls,
   type Site,
 } from '../../client/src/three/regional/kimberleyCorners'
 import { nearest, streetClear } from '../../client/src/three/streetPlan'
@@ -107,4 +108,17 @@ test('The corner shop leaves its paved forecourt free', () => {
   const at = onMap('shop')
   for (const v of [-1, 2, 5]) assert.ok(streetClear(...at(1.8, v), 0.4), `forecourt at ${v}`)
   assert.ok(!streetClear(...at(4.2, 2), 0.3))
+})
+
+test('Open ground inside the mapped outlines is free up to the drawn walls', () => {
+  const free: [string, number, number][] = [
+    ['before the red door of 92 Kimberley Road', 862.8, -870.3],
+    ['before the east stair of Midwinter Place', 876.3, -1174.9],
+    ['west of Midwinter Place', 824.1, -1173.8],
+  ]
+  for (const [where, x, z] of free) assert.ok(streetClear(x, z, 0.33), where)
+  const at = onMap('workshop')
+  const { step, west, front } = workshopWalls
+  assert.ok(streetClear(...at((west + step) / 2, front - 0.4), 0.33), 'court of 21 Aylestone Road')
+  assert.ok(!streetClear(...at((west + step) / 2, front + 0.2), 0.1), 'studio of 21 Aylestone Road')
 })
