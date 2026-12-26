@@ -33,7 +33,7 @@ import {
   type Wall,
 } from './lowerParkPlan'
 import { along, hedge as clipped, pave, sheet } from './placeParts'
-import { cut, downpipe, face, leaves } from './tenisonMasonry'
+import { cut, downpipe, face } from './tenisonMasonry'
 
 // 19 to 43 Lower Park Street. Sources and dates are in lowerParkPlan.ts.
 type P = [number, number, number]
@@ -46,7 +46,7 @@ const brick = 'stock:#d8dbce',
   lead = 'metal:#9aa1a8',
   black = 'metal:#282a28',
   white = '#efeadd',
-  green = 'enamel:#2c6a4f',
+  green = 'enamel:#285843',
   clay = 'matte:#b5613f',
   flags = 'pavement:#c9c2b4',
   stone = 'stone:#b8ad99',
@@ -169,6 +169,26 @@ function boxSash(k: Kit, o: Arched, seed: number, paint = white) {
   k.box(x, (low + o.crown) / 2, -0.13, w, o.crown - low, 0.02, '#23262b')
 }
 
+/** Leaf with two long panels over two short ones, or with a pane over one panel. Z is its back. */
+function leaf(k: Kit, x: number, low: number, w: number, h: number, z: number, paint: string, glazed: boolean) {
+  const shade = paint === white ? '#bdb6a6' : 'enamel:#173a2b'
+  // The dark box behind closes the joints beside the leaf.
+  k.box(x, low + h / 2, z - 0.045, w + 0.12, h + 0.06, 0.03, '#1b1d1c')
+  k.box(x, low + h / 2, z, w - 0.008, h, 0.045, paint)
+  const wide = w - 0.2
+  for (const [a, b, glass] of [
+    [0.2, 0.76, false],
+    [0.94, h - 0.12, glazed],
+  ] as const)
+    for (const s of glazed ? [0] : [-1, 1]) {
+      const pw = glazed ? wide : wide / 2 - 0.035,
+        px = x + (s * (wide / 2 + 0.035)) / 2,
+        y = low + (a + b) / 2
+      k.box(px, y, z + 0.022, pw, b - a, 0.008, glass ? white : shade)
+      k.box(px, y, z + 0.027, pw - 0.022, b - a - 0.022, 0.008, glass ? 'glass:#39444f' : paint)
+    }
+}
+
 /** Panelled door in its own frame under a curved head board. Glazed ones open to the garden. */
 function door(k: Kit, o: Arched, paint: string, glazed = false) {
   const { x, w, low, spring } = o
@@ -202,14 +222,11 @@ function door(k: Kit, o: Arched, paint: string, glazed = false) {
   face(k, [[head[head.length - 1][0], t], [head[0][0], t], ...head], -0.02, paint)
   const deep = glazed ? 0.07 : 0.12
   for (const s of [-1, 1])
-    k.box(x + s * (w / 2 - post - 0.004), (low + t) / 2, -0.024 - deep / 2, 0.012, t - low, deep, paint)
+    k.box(x + s * (w / 2 - post - 0.004), (low + t) / 2, -0.024 - deep / 2, 0.02, t - low, deep, paint)
   k.box(x, t + 0.004, -0.024 - deep / 2, r - l, 0.012, deep, paint)
   const z = -deep - 0.02,
     high = t - low
-  leaves(k, x, low, r - l, high, z, 1, paint, [
-    [0.2, 0.76, false],
-    [0.96, high - 0.14, glazed],
-  ])
+  leaf(k, x, low, r - l, high, z, paint, glazed)
   if (glazed) k.ball(l + 0.06, low + 0.98, z + 0.05, 0.028, 0.028, 0.028, black)
   else {
     k.ball(x + 0.02, low + 0.98, z + 0.055, 0.035, 0.035, 0.035, black)
@@ -400,19 +417,19 @@ function tunnel(k: Kit, f: Frame, h: Home) {
   // White paint behind both ends. Daylight does not reach the middle.
   const paint = 'paintedStock:#c4c0b3'
   for (const [from, to, near, far] of [
-    [0, 0.17, 0.8, 0.5],
-    [0.17, 0.5, 0.4, 0.2],
-    [0.5, 0.83, 0.2, 0.4],
-    [0.83, 1, 0.5, 0.8],
+    [0, 0.17, 0.9, 0.7],
+    [0.17, 0.5, 0.62, 0.45],
+    [0.5, 0.83, 0.45, 0.62],
+    [0.83, 1, 0.7, 0.9],
   ]) {
     side(middle(a, d, from), middle(a, d, to), from > 0.1 && to < 0.9 ? brick : paint, near, far)
     side(middle(b, c, to), middle(b, c, from), from > 0.1 && to < 0.9 ? brick : paint, far, near)
   }
   const at = ([x, z]: Vec2): P => [x, high, z]
-  k.tri(at(a), at(b), at(c), 'matte:#3d382f')
-  k.tri(at(a), at(c), at(d), 'matte:#3d382f')
-  k.tri(at(c), at(b), at(a), 'matte:#3d382f')
-  k.tri(at(d), at(c), at(a), 'matte:#3d382f')
+  k.tri(at(a), at(b), at(c), 'matte:#a39884')
+  k.tri(at(a), at(c), at(d), 'matte:#a39884')
+  k.tri(at(c), at(b), at(a), 'matte:#a39884')
+  k.tri(at(d), at(c), at(a), 'matte:#a39884')
   if (k.scope === 'district') pave(k, [a, b, c, d], 0.034, flags)
 }
 
@@ -718,14 +735,11 @@ export function tallCottage(k: Kit, site: Feature) {
         )
       }
       for (const s of [-1, 1]) {
-        k.box(s * (r - 0.05), (low + spring) / 2, -0.02, 0.13, spring - low, 0.1, white)
+        k.box(s * (r - 0.05), (low + spring) / 2, -0.045, 0.13, spring - low, 0.15, white)
         k.box(s * (r - 0.02), spring - 0.02, 0.015, 0.22, 0.1, 0.13, white)
       }
       k.box(0, spring - 0.01, -0.06, 2 * r, 0.075, 0.07, white)
-      leaves(k, 0, low, 2 * r - 0.23, spring - low - 0.045, -0.11, 1, white, [
-        [0.2, 0.76, false],
-        [0.96, 1.84, false],
-      ])
+      leaf(k, 0, low, 2 * r - 0.23, spring - low - 0.045, -0.11, white, false)
       k.ball(0.02, low + 1.3, -0.05, 0.045, 0.045, 0.03, black)
       k.box(0, low + 0.88, -0.08, 0.24, 0.045, 0.02, black)
       k.box(0, low - 0.1, 0.05, 1.3, 0.2, 0.42, stone)
