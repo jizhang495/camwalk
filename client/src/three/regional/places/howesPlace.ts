@@ -481,6 +481,59 @@ const place: Place = {
     pave(k, [court(21.3, 0), court(25.8, 0), court(25, -12.65), court(22, -12.65)], -0.024, gravel)
     // The rear door on Howes Place has a break in the hedge.
     pave(k, [lane(70.96, -5.6), lane(72.86, -5.6), lane(72.86, -13.66), lane(70.96, -13.66)], -0.019, gravel)
+    // The lane w4076072 is 0.69 m and 0.93 m from the fronts at
+    // w166961537. Bring its gravel margin to the two stone steps
+    // and leave the strip beneath the windows green.
+    pave(
+      k,
+      [
+        [-1358.92, -2025.011],
+        [-1359.306, -2025.335],
+        [-1360.365, -2024.108],
+        [-1359.96, -2023.769],
+      ],
+      -0.024,
+      gravel
+    )
+    pave(
+      k,
+      [
+        [-1369.523, -2012.352],
+        [-1370.097, -2012.832],
+        [-1371.155, -2011.606],
+        [-1370.564, -2011.11],
+      ],
+      -0.024,
+      gravel
+    )
+    // The former laundry at 6A and 6B shows only windows towards the
+    // green (2024 appraisal, p. 5). Estimate two gravel paths from the
+    // drive to the end doors of w166961557. Follow the walls of
+    // w166961555 and w166961537 as far as their respective corners.
+    pave(
+      k,
+      [
+        [-1348.38, -2031.942],
+        [-1344.46, -2028.746],
+        [-1343.6, -2029.8],
+        [-1347.453, -2033.078],
+      ],
+      -0.024,
+      gravel
+    )
+    pave(
+      k,
+      [
+        [-1354.55, -2024.578],
+        [-1350.713, -2021.263],
+        [-1351.604, -2020.233],
+        [-1353.3, -2021.7],
+        [-1355.495, -2023.484],
+      ],
+      -0.024,
+      gravel
+    )
+    yield
     // Walks around the enclosed lawn follow the hole in the map.
     pave(
       k,
