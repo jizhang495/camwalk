@@ -464,7 +464,7 @@ export function garden(k: Kit, g: Garden, h: Pick<House, 'no' | 'hand' | 'kind'>
       shrub(k, px, pz, size, tint)
       continue
     }
-    const tall = 1.4 * size
+    const tall = Math.min(1.08, 1.4 * size)
     rigid(k, k.ground(px, pz), () => {
       leafyShrub(k, [px, -0.03, pz], 1.2 * size, tall, foliage(tint), { seed: (px * 7 + pz * 3) % 6 })
       if ((h.no + i) % 3) return
