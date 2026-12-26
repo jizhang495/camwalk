@@ -164,18 +164,20 @@ export default {
   // Wide red-brown tarmac behind pale kerbs on both sides.
   footway: 2.6,
   tarmac: true,
+  // The way runs north, so side 1 is east.
   posts: [
-    [0, 1, 34, 'lamp'],
-    [1, -1, 37, 'pole'],
-    [1, 1, 63.5, 'lamp'],
-    [2, -1, 60.5, 'pole'],
-    [2, -1, 97, 'lamp'],
+    [1, 1, 63, 'lamp'],
+    [1, 1, 99.5, 'pole'],
+    [2, -1, 16.5, 'lamp'],
+    [2, 1, 44, 'pole'],
+    [3, -1, 27, 'lamp'],
   ],
   parking: [
-    [1, 8, 1.9, 2],
-    [1, 45, 1.9, 0],
-    [2, 48, -1.9, 1],
-    [2, 78, -1.9, 4],
+    [1, 82, 1.9, 4],
+    [1, 131, 1.9, 1],
+    [2, 23, -1.9, 0],
+    [2, 38, 1.9, 5],
+    [2, 60.5, -1.9, 2],
   ],
   homes: [
     // East side, from the crossroads to the south.
@@ -379,7 +381,13 @@ export default {
           {
             flatBacks: true,
             each: {
-              0: { roofLights: [0.35, 0.75], loft: ['lights'], garden: 'hedge', drive: 'front', paint: '#e6e4dc' },
+              0: {
+                roofLights: [0.35, 0.75],
+                loft: ['lights'],
+                garden: 'hedge',
+                drive: 'front',
+                paint: '#e6e4dc',
+              },
               1: { roofLights: [0.35], loft: ['light'], garden: 'privet', drive: 'none', paint: '#6d2f2a' },
             },
           },
@@ -527,11 +535,7 @@ export default {
       },
       upperWindows: [[0.17, 0.95, 1]],
       homes: [
-        [
-          'w170450271',
-          'L',
-          { ...coat('render:#e6dfca'), garden: 'fence', drive: 'none', paint: '#3a4d63' },
-        ],
+        ['w170450271', 'L', { ...coat('render:#e6dfca'), garden: 'fence', drive: 'none', paint: '#3a4d63' }],
         [
           'w430040658',
           'R',
@@ -890,11 +894,7 @@ export default {
       ridge: 7.55,
       depth: 7.2,
       homes: [
-        [
-          'w170441317',
-          'L',
-          { cover: 'concrete:#7b403a', crest: '#7b403a', drive: 'front', paint: '#b08a4a' },
-        ],
+        ['w170441317', 'L', { cover: 'concrete:#7b403a', crest: '#7b403a', drive: 'front', paint: '#b08a4a' }],
         [
           'w430040705',
           'R',
@@ -1100,9 +1100,7 @@ export default {
       bay: false,
       lower: [],
       yard: boards,
-      homes: [
-        ['w170441313', 'R', { garden: 'hedge', drive: 'side', paint: '#3c4148', piers: 'cap' }],
-      ],
+      homes: [['w170441313', 'R', { garden: 'hedge', drive: 'side', paint: '#3c4148', piers: 'cap' }]],
     },
     // 195 and 197.
     {
@@ -1130,7 +1128,7 @@ export default {
           'R',
           {
             garden: 'hedge',
-            drive: 'garage',
+            drive: 'none',
             paint: '#33363b',
             add: [
               room(0.3, 4.5, -9, -4.4, {
@@ -1282,10 +1280,7 @@ export default {
             flank: 'hedge',
             drive: 'none',
             paint: '#7a3d24',
-            add: [
-              room(-2.4, 0, 1.4, 6.6, [2.5, 3.7, 'shed']),
-              room(0, 5.2, 8.6, 13, [5.3, 6.8, 'hip']),
-            ],
+            add: [room(-2.4, 0, 1.4, 6.6, [2.5, 3.7, 'shed']), room(0, 5.2, 8.6, 13, [5.3, 6.8, 'hip'])],
           },
         ],
         [
@@ -1422,9 +1417,7 @@ export default {
         [0.46, 0.95, 2],
         [0.8, 1.2, 2],
       ],
-      homes: [
-        ['w170443936', 'R', { stack: 'far', garden: 'hedge', drive: 'none', paint: '#6d2f2a' }],
-      ],
+      homes: [['w170443936', 'R', { stack: 'far', garden: 'hedge', drive: 'none', paint: '#6d2f2a' }]],
     },
     // 116 and 118.
     {
@@ -1504,11 +1497,7 @@ export default {
             add: [room(-3, 0, 2.8, 8, 2.5)],
           },
         ],
-        [
-          'w170443934',
-          'R',
-          { ...coat('render:#e8e7e6'), garden: 'ranch', drive: 'front', paint: '#a3242a' },
-        ],
+        ['w170443934', 'R', { ...coat('render:#e8e7e6'), garden: 'ranch', drive: 'front', paint: '#a3242a' }],
       ],
     },
     // 128 and 130, with tall bays and hung tiles between their windows.
