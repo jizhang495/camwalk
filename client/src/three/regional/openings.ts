@@ -9,6 +9,7 @@ import { arcadeRoofs } from './johnsThirdPlan'
 import { raisedCeilings } from './sidgwickRaisedPlan'
 import { fisherCeilings } from './fisherPlan'
 import { crippsCeilings } from './crippsPlan'
+import { timberId, timberJetty, timberRing } from './bridgeRowPlan'
 import { economicsCeilings } from './economicsPlan'
 import { boatRings } from './kimberleyBoatsPlan'
 import { kimberleyRings } from './kimberleyCorners'
@@ -67,6 +68,9 @@ openRings.set('w161131061', railedRing(points('w161131061'), house, houseWidth))
 for (const [id, ring] of kimberleyRings) openRings.set(id, ring)
 // The boathouses and houses below Banhams Close stand square to their own fronts.
 for (const [id, ring] of boatRings) openRings.set(id, ring)
+// The shops of 15 and 16 Bridge Street stand back under two jetties, with a way in to Jordan’s Yard.
+const timber = points(timberId)
+if (timber.length === 6) openRings.set(timberId, timberRing(timber))
 // The flats on Davy Road are shallower than their outlines and stand apart from their stores.
 for (const [id, walls] of davyRings) openRings.set(id, walls)
 // The corner door of 25 Northampton Street cuts its outline, and the shop windows of 21 to 24 bow out.
@@ -108,6 +112,11 @@ export const overhead: { roof: Vec2[]; low: number; high: number }[] =
   lab.length === 10 ? [{ roof: lab.slice(2, 6), low: 12.9, high: 16.8 }] : []
 // The storeys over the open arcade of Third Court at St John's.
 overhead.push(...arcadeRoofs)
+// The upper floors of 15 and 16 Bridge Street over the pavement and that way in.
+if (timber.length === 6) {
+  const floor = terrainHeight(...timber[0])
+  overhead.push({ roof: timberJetty(timber), low: floor + 2.3, high: floor + 7 })
+}
 // The Raised Faculty Building over the podium of the Sidgwick Site.
 overhead.push(...raisedCeilings)
 // The cloister and the link of the Fisher Building beside it.

@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "15 and 16 Bridge Street",
+      "address": "15–16 Bridge Street, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331841",
+      "windows": "The frontal view of 28 December 2022 shows two jetties, close studding, three canted oriels, four small sashes under the eaves and the dark way to Jordan’s Yard in the middle of the shopfront. https://commons.wikimedia.org/wiki/File:Goodbye_Valerie,_Hello_GastronoME.jpg"
+    }
+  ],
+  "issues": [
+    "Heights follow the lidar survey: eaves about 7 m and ridge about 10.2 m. Jetty depths of 0.3 m are estimates.",
+    "The yard side, the lower back parts and the small stack at the north end are estimates.",
+    "Shop names of December 2022 are left out because no later photograph confirms them.",
+    "The way to Jordan’s Yard is shown as a recess with doors. Walkers cannot pass through the mapped outline."
+  ],
+  "lastVerified": "2026-12-25"
+}

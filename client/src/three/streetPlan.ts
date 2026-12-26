@@ -37,6 +37,7 @@ import { hawkingEdges } from './regional/hawkingSetting'
 import { chapelEdges } from './regional/johnsChapelPlan'
 import { westminsterEdges } from './regional/westminsterPlan'
 import { maltingEdges } from './regional/maltingPlan'
+import { bridgeRowEdges } from './regional/bridgeRowPlan'
 import { homertonRails } from './regional/homerton'
 import { emmanuelRails } from './regional/emmanuelBoundary'
 import { johnsRails } from './regional/johnsRails'
@@ -336,6 +337,7 @@ export const regionalFurniture = [
   ...pythagorasYardEdges,
   ...sturtonEdges,
   ...brackynPorches,
+  ...bridgeRowEdges,
   ...corrieEdges,
   ...matthewsVillaEdges,
   ...wesleyEdges,
@@ -369,6 +371,7 @@ const solid = cells([...buildings, nevileGate, ...region.buildings, ...region.ra
     ...pythagorasYardEdges,
     ...sturtonEdges,
     ...brackynPorches,
+    ...bridgeRowEdges,
     ...corrieEdges,
     ...matthewsVillaEdges,
     ...wesleyEdges,

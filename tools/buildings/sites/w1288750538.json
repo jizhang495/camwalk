@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "15 Round Church Street",
+      "address": "15 Round Church Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/5402987",
+      "windows": "Plum brick with stone bands, one tall round-headed window over the doorway and two on the right part, with square-headed windows below. Photographed in 2017 and on 14 August 2022. https://commons.wikimedia.org/wiki/File:10_Bridge_Street,_Cambridge.jpg https://www.geograph.org.uk/photo/7906597"
+    }
+  ],
+  "issues": [
+    "The parapet height of about 11 m follows the lidar survey. Window sizes are scaled from oblique photographs.",
+    "The detail of the round panel over the door and the side walls are estimates.",
+    "The sign seen in August 2022 is left out because no later photograph confirms it."
+  ],
+  "lastVerified": "2026-12-26"
+}
