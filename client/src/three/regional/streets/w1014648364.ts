@@ -179,6 +179,11 @@ const town = {
   stack: 'none',
   glazing: 'sash',
   panes: [2, 1],
+  lower: [[0.68, 0.9, 1]],
+  upperWindows: [
+    [0.24, 0.9, 1],
+    [0.7, 0.9, 1],
+  ],
   loft: [],
   paint: '#efede7',
   doorStyle: 'half',
@@ -765,13 +770,13 @@ export default {
           'C',
           {
             lower: [
-              [0.2, 1.15, 2],
-              [0.8, 1.15, 2],
+              [0.2, 0.95, 1],
+              [0.8, 0.95, 1],
             ],
             upperWindows: [
-              [0.2, 0.95, 2],
+              [0.2, 0.9, 1],
               [0.5, 0.6, 1],
-              [0.8, 0.95, 2],
+              [0.8, 0.9, 1],
             ],
           },
         ],
@@ -799,7 +804,7 @@ export default {
             porch: 'lean',
             porchSize: [1.5, 0.9],
             doorStyle: 'half',
-            lower: [[0.7, 0.95, 2]],
+            lower: [[0.7, 0.9, 1]],
             plot: 6.5,
             outrigger: { side: 'left', two: 4, eaves: 5.4, ridge: 7 },
             flank: 'hedge',
@@ -827,8 +832,8 @@ export default {
           'R',
           {
             lower: [
-              [0.24, 0.95, 2],
-              [0.72, 1.3, 3],
+              [0.24, 0.9, 1],
+              [0.7, 1.5, 2],
             ],
             plot: 4.5,
             // The slate slope over the side door.
