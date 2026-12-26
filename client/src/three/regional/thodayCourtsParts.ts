@@ -52,8 +52,11 @@ export function rafterFeet(k: Kit, from: number, to: number, y: number, deep = 0
   const n = Math.round((to - from) / 0.6)
   for (let i = 0; i <= n; i++) k.box(from + ((to - from) * i) / n, y, deep / 2, 0.06, 0.09, deep, '#2a2826')
 }
-export const doorOf = (mid: number, top = 2.12, paint = doorBlue, deep = 0.12): Item =>
-  archedDoor(mid, 0.96, top, paint, { brick: arches, deep })
+export const doorOf = (mid: number, top = 2.12, paint = doorBlue, deep = 0.12): Item => {
+  const item = archedDoor(mid, 0.96, top, paint, { brick: arches, deep })
+  // The step lies a centimetre above the brick in the opening.
+  return { ...item, paint: (k, o, head) => item.paint(k, { ...o, low: o.low + 0.01 }, head) }
+}
 
 /** Plain white window for walls away from the street. */
 export const casement = (from: number, to: number, low: number, top: number): Item => ({

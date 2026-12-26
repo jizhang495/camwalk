@@ -586,8 +586,12 @@ function garden(k: Kit, s: Site) {
   }
   // Low dense planting in the garden.
   for (let i = 0; i < 6; i++)
-    for (let j = 0; j < 4; j++)
-      shrub(1.1 + i * 1.5 + (j % 2) * 0.5, 0.45 - j * 1.45, 1.55, 0.78 + ((i + j) % 3) * 0.05, i + j * 3, 32)
+    for (let j = 0; j < 4; j++) {
+      const n = i * 7 + j * 13,
+        x = Math.min(8.9, 1.1 + i * 1.5 + (j % 2) * 0.6 + 0.3 * Math.sin(n * 2.1)),
+        z = 0.42 - j * 1.4 - 0.25 * (1 + Math.sin(n * 3.7))
+      shrub(x, z, 1.6 + ((n * 5) % 4) * 0.13, 0.7 + (n % 5) * 0.06, n, 32)
+    }
   terrain(k, () => {
     for (const [a, b] of [[0.2, stops[1]], ...[2, 4, 6, 8, 10].map((i) => [stops[i], stops[i + 1]])])
       k.box((a + b) / 2, 0.05, deep + 0.03, b - a, 0.1, 0.06, '#a8a295')
