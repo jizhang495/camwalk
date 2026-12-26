@@ -34,13 +34,13 @@ import { lip, lowRoof, over, plate, shedRoof } from './beehiveRoof'
 // Eaves, ridges, hips and the low annex are measured in the height survey, the rest is scaled from
 // the photographs. The rear walls on Rope Walk and the annex are in no photograph and are estimates.
 type Point = [number, number, number]
-const brick = 'stock:#575a66',
-  orange = 'brick:#c4683c',
-  panel = 'enamel:#9196a3',
+const brick = 'stock:#7d818e',
+  orange = 'stock:#d0764a',
+  panel = 'enamel:#b0b4c0',
   shadow = '#474b54',
   white = 'enamel:#e9e9e3',
-  soffit = '#dedcd3',
-  gutter = 'enamel:#5b6470',
+  soffit = '#f3f1ea',
+  gutter = 'enamel:#717c8a',
   alloy = 'metal:#cdd0d1',
   pane = 'plateGlass:#a1b7be',
   steel = 'metal:#b9bcbc'
@@ -53,7 +53,7 @@ const sill = 0.36,
 /** The soffit ends here, and a dark strip under the roof sheets runs on to the gutter. */
 const rim: Vec2 = [0.95, 6.62]
 const back = -0.2
-const room = 5.4
+const room = 4.4
 
 function quad(k: Kit, a: Point, b: Point, c: Point, d: Point, tint: string) {
   k.tri(a, b, c, tint)
@@ -192,8 +192,8 @@ function pylon(k: Kit, [a, b]: number[], wide: number, look: Look) {
   }
   for (const x of [a, b])
     for (const s of [-1, 1]) k.box(x + s * 0.74, roof - 0.02, z, 0.08, 0.17, deep - 0.09, white)
-  for (let i = 1; i < 11; i++)
-    k.box(mid, roof, z - deep / 2 + (deep * i) / 11, long - 0.18, 0.15, 0.025, white, 0.5)
+  // The slats lie flat and leave the sky open between them.
+  for (let i = 1; i < 11; i++) k.box(mid, roof, z - deep / 2 + (deep * i) / 11, long - 0.18, 0.05, 0.05, white)
 }
 
 /** Closed end of a shed: piers with their struts, brick between them and panels above. */
@@ -333,15 +333,17 @@ export function paintShop(k: Kit, site: Feature, name: keyof typeof shops, look:
         mine.map((x) => inner(x, 0))
       )
       // The room behind the glass, a few steps deep.
-      const [f, c, d] = [0.012, head + 0.03, -room]
+      // The lawn of the map runs on below the shops and rises to the lane behind them.
+      const rise = [a, (a + b) / 2, b].flatMap((s) => [0.3, 1.5, 3, room].map((d) => ground(s, d)))
+      const [f, c, d] = [Math.max(0.012, ...rise) + 0.02, head + 0.03, -room]
       const [l, r] = [a + 0.02, b - 0.02]
       quad(k, [l, f, back], [r, f, back], [r, f, d], [l, f, d], look.floor)
-      quad(k, [l, c, back], [r, c, back], [r, c, d], [l, c, d], '#d5d6d2')
+      quad(k, [l, c, back], [r, c, back], [r, c, d], [l, c, d], '#a3a5a3')
       quad(k, [l, f, d], [r, f, d], [r, c, d], [l, c, d], look.wall)
       for (const x of [l, r]) quad(k, [x, f, back], [x, f, d], [x, c, d], [x, c, back], look.wall)
       for (let x = l + 1.4; x < r - 0.7; x += 2.9)
         for (const z of [-1.5, -3.7]) k.box(x, c - 0.03, z, 1.5, 0.04, 0.24, '!#fff3dc')
-      stock(k, l, r, -room, look)
+      k.at(0, f, 0, 0, () => stock(k, l, r, -room, look))
       pylon(k, columns(shop), shop.board!.wide, look)
       for (const x of bollards(shop)) {
         k.cyl(x, 0.46, bollardOut, 0.057, 0.057, 1.06, steel, 12)
@@ -389,8 +391,9 @@ export function paintShop(k: Kit, site: Feature, name: keyof typeof shops, look:
       if (name === 'gym') return
       const strip = (z0: number, z1: number, y: number, tint: string) =>
         k.convexGround([[a, z0], [a, z1], [to, z1], [to, z0]], y, tint) // prettier-ignore
-      strip(-0.1, kerb, 0.026, 'herringbone:#b09a86')
-      strip(kerb, kerb + 0.13, 0.03, 'stone:#a9a49b')
+      strip(-0.1, kerb, 0.026, 'herringbone:#d6c6b4')
+      strip(kerb, kerb + 0.13, 0.03, 'stone:#b9b4ab')
+      strip(kerb + 0.13, 3.8, 0.012, 'asphalt:#c6c1b7')
     })
   )
   return true

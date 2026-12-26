@@ -11,11 +11,11 @@ const model: BuildingDetail = {
   mass: (k, site) =>
     paintShop(k, site, 'craft', {
       sign: 'craft',
-      edge: '#4c1b31',
-      blade: '#4c1b31',
-      name: '#4c1b31',
+      edge: '#5b2340',
+      blade: '#5b2340',
+      name: '#5b2340',
       floor: '#a7a6a1',
-      wall: '#e2dfd8',
+      wall: '#8c8a84',
       goods: 'racks',
     }),
 }

@@ -88,9 +88,12 @@ export const shops = {
 } satisfies Record<string, Shop>
 
 export const pierWide = 0.62
-/** Middle of a pier. The one at the end of a row stands inside the corner. */
+/** Middle of a pier. At an open end it stands inside the corner. Dreams and Tapi share the one between them. */
 export const pierAt = ({ row, bay }: Shop, i: number) =>
-  Math.min(row.long - pierWide / 2, Math.max(pierWide / 2, i * bay))
+  Math.min(
+    row === south ? Infinity : row.long - pierWide / 2,
+    Math.max(row === middle ? 0 : pierWide / 2, i * bay)
+  )
 /** White columns stand in front of their piers, close to the kerb. */
 export const columnOut = 2.35,
   columnWide = 0.38

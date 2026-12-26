@@ -12,10 +12,10 @@ const model: BuildingDetail = {
     paintShop(k, site, 'carpets', {
       sign: 'carpets',
       edge: '#c9cbd0',
-      blade: '#2b2a90',
+      blade: '#3634a6',
       name: '#3b3f49',
       floor: '#a49a8a',
-      wall: '#dcdad3',
+      wall: '#8b8881',
       goods: 'rolls',
     }),
 }

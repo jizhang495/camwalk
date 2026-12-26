@@ -21,7 +21,7 @@ const sans = 'Arial,Helvetica,sans-serif',
   heavy = '"Arial Black","Archivo Black",Impact,sans-serif'
 
 type Style = { font?: string; weight?: number; height?: number; tracking?: number }
-/** Letters on their own ground, w metres wide at most. */
+/** Letters without a ground of their own, w metres wide at most. */
 function word(
   k: Kit,
   x: number,
@@ -29,15 +29,15 @@ function word(
   w: number,
   h: number,
   text: string,
-  ground: string,
   ink: string,
   style: Style = {}
 ) {
-  k.sign(x, y, 0.012, w, h, text, ground, ink, 0, {
+  k.sign(x, y, 0.03, w, h, text, 'transparent', ink, 0, {
     font: sans,
     weight: 700,
     height: 0.8,
     border: false,
+    pixelsPerMetre: w > 1.6 ? 200 : 300,
     ...style,
   })
 }
@@ -71,7 +71,7 @@ function swoosh(k: Kit, x: number, y: number, long: number, dip: number, w: numb
 }
 
 const scallops = ['#2fa79b', '#8f9a35', '#d8602f', '#c42f35', '#6b3a96', '#5a2f8e', '#2f9ad0', '#4fa85a', '#d29a35', '#c0303a'] // prettier-ignore
-const blue = '#2b2a90'
+const blue = '#3634a6'
 
 function carpets(k: Kit, w: number, h: number, small: boolean) {
   const foot = -h / 2,
@@ -90,14 +90,14 @@ function carpets(k: Kit, w: number, h: number, small: boolean) {
     )
   const yellow = '#f1e92f'
   if (small) {
-    word(k, -w * 0.08, h * 0.31, w * 0.74, h * 0.22, 'CARPETS', blue, yellow, { font: heavy, weight: 900 })
-    word(k, -w * 0.24, h * 0.03, w * 0.2, h * 0.3, '4', blue, '#ea3038', { font: heavy, weight: 900 })
-    word(k, w * 0.08, h * 0.03, w * 0.42, h * 0.22, 'LESS', blue, yellow, { font: heavy, weight: 900 })
+    word(k, -w * 0.08, h * 0.31, w * 0.74, h * 0.22, 'CARPETS', yellow, { font: heavy, weight: 900 })
+    word(k, -w * 0.24, h * 0.03, w * 0.2, h * 0.3, '4', '#ea3038', { font: heavy, weight: 900 })
+    word(k, w * 0.08, h * 0.03, w * 0.42, h * 0.22, 'LESS', yellow, { font: heavy, weight: 900 })
     return
   }
-  word(k, 0.35, h * 0.27, 4.5, 0.98, 'CARPETS', blue, yellow, { font: heavy, weight: 900 })
-  word(k, -0.72, -h * 0.07, 1.05, 1.3, '4', blue, '#ea3038', { font: heavy, weight: 900, height: 0.92 })
-  word(k, 1.18, -h * 0.05, 2.55, 0.94, 'LESS', blue, yellow, { font: heavy, weight: 900 })
+  word(k, 0.35, h * 0.27, 4.5, 0.98, 'CARPETS', yellow, { font: heavy, weight: 900 })
+  word(k, -0.72, -h * 0.07, 1.05, 1.3, '4', '#ea3038', { font: heavy, weight: 900, height: 0.92 })
+  word(k, 1.18, -h * 0.05, 2.55, 0.94, 'LESS', yellow, { font: heavy, weight: 900 })
   // The figure beside the name: a rolled carpet, drawn as two ovals.
   const x = w * 0.355
   for (const [dx, r, tint, z] of [
@@ -118,7 +118,7 @@ function dreams(k: Kit, w: number, h: number, small: boolean) {
     navy = '#2b3270'
   field(k, 0, 0, w, h, paper)
   field(k, 0, -h * 0.43, w, h * 0.14, small ? '#2a2358' : '#34488f', 0.004)
-  word(k, 0, h * 0.13, w * 0.84, h * (small ? 0.36 : 0.56), 'Dreams', paper, navy, {
+  word(k, 0, h * 0.13, w * 0.84, h * (small ? 0.36 : 0.56), 'Dreams', navy, {
     font: 'Georgia,"Times New Roman",serif',
     height: 0.92,
   })
@@ -129,34 +129,26 @@ function tapi(k: Kit, w: number, h: number, small: boolean) {
   const ground = '#2a4350'
   field(k, 0, 0, w, h, ground)
   const y = small ? h * 0.05 : h * 0.2
-  word(
-    k,
-    0,
-    y,
-    small ? w * 0.72 : 3.3,
-    small ? h * 0.42 : 1.35,
-    'Tapi',
-    ground,
-    small ? '#e4e6e4' : '#e9d9bd',
-    { weight: 500, height: 0.86 }
-  )
-  if (small)
-    return word(k, 0, -h * 0.32, w * 0.7, h * 0.09, 'CARPETS & FLOORS', ground, '#cfd6d6', { weight: 400 })
-  word(k, 0, -h * 0.24, 3.9, 1.25, 'carpets', ground, '#dfa14d', { weight: 400, height: 0.8 })
+  word(k, 0, y, small ? w * 0.72 : 3.3, small ? h * 0.42 : 1.35, 'Tapi', small ? '#e4e6e4' : '#e9d9bd', {
+    weight: 500,
+    height: 0.86,
+  })
+  if (small) return word(k, 0, -h * 0.32, w * 0.7, h * 0.09, 'CARPETS & FLOORS', '#cfd6d6', { weight: 400 })
+  word(k, 0, -h * 0.24, 3.9, 1.25, 'carpets', '#dfa14d', { weight: 400, height: 0.8 })
 }
 
 function craft(k: Kit, w: number, h: number, small: boolean) {
-  const ground = '#4c1b31',
+  const ground = '#5b2340',
     pale = '#dccbd0',
     pink = '#ee4b5f'
   field(k, 0, 0, w, h, ground)
   if (small) {
-    word(k, 0, h * 0.16, w * 0.8, h * 0.3, 'hobby', ground, pale, { height: 0.72 })
-    word(k, 0, -h * 0.14, w * 0.8, h * 0.3, 'craft', ground, pink, { height: 0.72 })
+    word(k, 0, h * 0.16, w * 0.8, h * 0.3, 'hobby', pale, { height: 0.72 })
+    word(k, 0, -h * 0.14, w * 0.8, h * 0.3, 'craft', pink, { height: 0.72 })
     return
   }
-  word(k, -w * 0.205, 0.02, w * 0.42, 1.5, 'hobby', ground, pale, { height: 0.8 })
-  word(k, w * 0.205, 0.02, w * 0.38, 1.5, 'craft', ground, pink, { height: 0.8 })
+  word(k, -w * 0.172, 0.02, 4.55, 1.8, 'hobby', pale)
+  word(k, w * 0.238, 0.02, 3.35, 1.8, 'craft', pink)
   // A stitched line runs round the edge.
   const n = Math.round(w / 0.42),
     m = Math.round(h / 0.42)
@@ -169,18 +161,18 @@ function craft(k: Kit, w: number, h: number, small: boolean) {
 }
 
 function pets(k: Kit, w: number, h: number, small: boolean) {
-  const green = '#1d9b57',
-    deep = '#113f37'
+  const green = '#25b267',
+    deep = '#14493f'
   field(k, 0, 0, w, h, green)
   if (small) {
-    word(k, 0, h * 0.17, w * 0.8, h * 0.36, 'pets', green, '#f0f2ee', { height: 0.72 })
-    word(k, 0, -h * 0.12, w * 0.8, h * 0.24, 'at home', green, deep, { height: 0.72 })
+    word(k, 0, h * 0.17, w * 0.8, h * 0.36, 'pets', '#f0f2ee', { height: 0.72 })
+    word(k, 0, -h * 0.12, w * 0.8, h * 0.24, 'at home', deep, { height: 0.72 })
     return
   }
   field(k, 0, -h * 0.355, w, h * 0.29, deep, 0.004)
-  word(k, -w * 0.27, h * 0.15, w * 0.35, 1.5, 'pets', green, '#f0f2ee', { height: 0.82 })
-  word(k, w * 0.19, h * 0.15, w * 0.54, 1.5, 'at home', green, deep, { height: 0.82 })
-  word(k, 0, -h * 0.355, w * 0.92, 0.52, 'pet shop | vet surgery | pet grooming', deep, '#e8ece8', {
+  word(k, -w * 0.287, h * 0.15, 2.8, 1.55, 'pets', '#f0f2ee')
+  word(k, w * 0.163, h * 0.15, 5.05, 1.55, 'at home', deep)
+  word(k, 0, -h * 0.355, w * 0.92, 0.52, 'pet shop | vet surgery | pet grooming', '#e8ece8', {
     height: 0.72,
   })
 }
@@ -190,7 +182,7 @@ function plain(k: Kit, w: number, h: number, small: boolean) {
   field(k, 0, 0, w, h, '#3d434d')
   if (small) return
   field(k, -w * 0.29, 0, w * 0.2, h * 0.86, '#e6e8e6', 0.006)
-  field(k, w * 0.205, 0, w * 0.55, h * 0.9, '#7f2fb4', 0.006)
+  field(k, w * 0.205, 0, w * 0.55, h * 0.9, '#9a45cf', 0.006)
 }
 
 const arts = { carpets, dreams, tapi, craft, pets, plain }
@@ -201,21 +193,18 @@ export const bladeArt = (k: Kit, w: number, h: number, look: Look) => arts[look.
 export function doorArt(k: Kit, x: number, z: number, w: number, look: Look) {
   k.at(x, 3.35, z, 0, () => {
     if (look.sign === 'carpets' || look.sign === 'pets')
-      word(k, 0, 0, w * 0.36, 0.56, 'welcome', look.name, '#e9ebe9', { weight: 500 })
-    if (look.sign === 'dreams')
-      word(k, 0, 0, w * 0.86, 0.62, 'The Bed Specialist', look.name, '#33364f', { height: 0.62 })
-    if (look.sign === 'craft') word(k, w * 0.02, 0, w * 0.3, 0.5, 'hobbycraft', look.name, '#dccbd0')
+      word(k, 0, 0, w * 0.36, 0.56, 'welcome', '#e9ebe9', { weight: 500 })
+    if (look.sign === 'dreams') word(k, 0, 0, w * 0.86, 0.62, 'The Bed Specialist', '#33364f', { height: 0.62 })
+    if (look.sign === 'craft') word(k, w * 0.02, 0, w * 0.3, 0.5, 'hobbycraft', '#dccbd0')
     if (look.sign === 'tapi') {
-      word(k, 0, 0.02, w * 0.84, 0.5, 'CARPETS & FLOORS', look.name, '#eef0ee', { weight: 500 })
-      k.at(0, 0, -0.1, 0, () =>
-        word(k, 0, 1.38, w * 0.5, 1.1, 'Tapi', look.dark!.split(':').pop()!, '#a9b2b6', { weight: 500 })
-      )
+      word(k, 0, 0.02, w * 0.84, 0.5, 'CARPETS & FLOORS', '#eef0ee', { weight: 500 })
+      k.at(0, 0, -0.1, 0, () => word(k, 0, 1.38, w * 0.5, 1.1, 'Tapi', '#b4bdc1', { weight: 500 }))
     }
   })
 }
 
 const rugs = ['#9b8f7f', '#6f7780', '#b6a68c', '#84705e', '#a7a9a8', '#5f6a63', '#c1b39c', '#7b6f78']
-const packs = ['#c9573f', '#3f7fa8', '#e2b84a', '#5d9a5b', '#d9d6cc', '#8a5a94', '#d98a3c', '#4a5a78']
+const packs = ['#8f5a4c', '#5b7486', '#a8925c', '#647a5f', '#a9a69c', '#75607c', '#9c7a56', '#505a6a']
 
 /** Goods seen through the windows, in one or two rows. */
 export function stock(k: Kit, a: number, b: number, back: number, look: Look) {

@@ -9,8 +9,8 @@ export const over = 1.3,
   lip = 0.3
 /** Height of the slopes over the line of the walls. */
 export const plate = 7.2
-const sheet = 'metal:#a9a8a2',
-  seam = 'metal:#9b9b96'
+const sheet = 'metal:#a8a59c',
+  seam = 'metal:#a09d94'
 
 /** Keep the part of a convex outline with s between two lines. */
 function clip(ring: Vec2[], [from, to]: Vec2): Vec2[] {
@@ -43,7 +43,7 @@ function chord(ring: Vec2[], axis: 0 | 1, at: number): Vec2 | undefined {
 }
 
 function paint(k: Kit, planes: Plane[], range: Vec2) {
-  const pitch = 0.75
+  const pitch = 1
   for (const { ring: whole, high, along } of planes) {
     const ring = clip(whole, range)
     if (ring.length < 3) continue
