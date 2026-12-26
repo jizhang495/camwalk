@@ -322,8 +322,8 @@ function northWall(k: Kit, w: number, base: number) {
   standPipe(k, 0.42, base, 2.1)
   for (const x of [6.55, 23.2, 26.3]) blackPipe(k, x, base, 3.76, x < 7 ? 0.15 : 0.08)
   // White louvre, estimated from the edge of one photograph.
-  k.box(28.3, 2.3, 0.02, 1.1, 1.1, 0.05, '#c9ccc9')
-  for (let i = 0; i < 9; i++) k.box(28.3, 1.86 + i * 0.11, 0.055, 1, 0.075, 0.03, '#dcdedb', 0.5)
+  k.box(30, 2.3, 0.02, 1.1, 1.1, 0.05, '#c9ccc9')
+  for (let i = 0; i < 9; i++) k.box(30, 1.86 + i * 0.11, 0.055, 1, 0.075, 0.03, '#dcdedb', 0.5)
   wallLamp(k, 18.45, 2.75)
   k.box(19.7, 2.85, 0.05, 0.2, 0.28, 0.1, 'enamel:#1d4a9c')
   // Glazed double door with a side light.
@@ -342,7 +342,7 @@ function ramp(k: Kit) {
   if (k.scope === 'building') return
   const { foot, head, end, wide } = northRamp,
     low = rampGround - forumFloor,
-    concrete = '#a79e8d',
+    concrete = '#938b7b',
     side = '#4c5052'
   const deep = low - 0.3
   sheet(k, [foot, low, wide], [head, 0, wide], [head, 0, 0.01], [foot, low, 0.01], concrete)
