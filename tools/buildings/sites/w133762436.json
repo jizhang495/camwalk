@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "North outbuilding at the end of the path from Grange Road",
+      "source": "https://oc2.greatercambridgeplanning.org/download/attachmentform/3423#page=76",
+      "windows": "Historic England’s map of 17 September 2019 shows a small skew rectangle beyond the south-east corner of the Real Tennis Club. It stands apart from the listed buildings. The end of footway w448291155 faces the west gable."
+    },
+    {
+      "name": "East–west ridge behind the courts",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The Environment Agency’s 2022 one-metre composite, relative to its bare-earth terrain, shows a crest at about 3.8 m near grid reference TL 44062 58414. The shorter runs on each side suggest eaves around 2.6 m. Both heights and the gable ends are estimates."
+    }
+  ],
+  "issues": [
+    "The west view from 27 January 2011 (https://commons.wikimedia.org/wiki/File:CamUniLBack.JPG) does not resolve the walls. The boarded west door, two windows, east vent and rainwater goods are inferred. Yellow brick and slate follow the adjacent court described in Historic England entry 1422000.",
+    "No separate address or use is confirmed. The review groups this building with the tennis courts by the footpath approach alone."
+  ]
+}

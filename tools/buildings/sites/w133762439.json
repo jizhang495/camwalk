@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Small enclosure on the west side of the University Library service drive",
+      "source": "https://oc2.greatercambridgeplanning.org/download/attachmentform/3423#page=76",
+      "windows": "Historic England’s location map for the Real Tennis Club dated 17 September 2019 marks an electricity substation beside the easternmost small footprint. The label and position support a utility enclosure here. The current use and exact extent are uncertain."
+    },
+    {
+      "name": "Drive behind the west book stacks",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_University_Library_-_geograph.org.uk_-_6437835.jpg",
+      "windows": "The 26 October 2018 photograph shows the private car park and the brick and stone finishes of the west book stacks. It does not give a clear view of this enclosure."
+    }
+  ],
+  "issues": [
+    "Near TL 44068 58405 the Environment Agency’s 2022 metre grid has no continuous raised surface across the footprint. It may be open above. The model retains the mapped solid and estimates a low 2.34 m flat top, stone cap, brick, vents and metal doors facing the drive.",
+    "There is no verified individual address. Only the main library has a public arrival."
+  ]
+}
