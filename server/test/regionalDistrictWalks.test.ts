@@ -108,6 +108,9 @@ test('Regional streets and landmark approaches are walkable in both directions',
           const original = resolveWaypoint("Marvin's Sandwiches")
           assert.ok(original && distance(place.pos, original.pos) > 1000)
           assert.deepEqual(resolveWaypoint("Marvin's Sandwiches, Mill Road"), place)
+        } else if (id === 'w134995426') {
+          // The map still names the former tenant. Keep the address as the public approach.
+          assert.equal(resolveWaypoint('H Gee'), undefined)
         } else if (building.tags.name) assert.deepEqual(resolveWaypoint(building.tags.name), place, query)
         const ring = building.points
         assert.ok(

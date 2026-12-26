@@ -153,7 +153,8 @@ test('search resolves units and source IDs without merging adjacent sites or inf
     units.map((s) => s.name),
     ['Yippee Noodle Bar', 'King Street Post Office', 'King’s Dough', 'Tindalls']
   )
-  assert.equal(new Set(units.map((s) => s.image)).size, 4)
+  assert.equal(new Set(units.map((s) => JSON.stringify([s.pos, s.view]))).size, 4)
+  assert.ok(units.every((s) => !s.image))
   assert.deepEqual(ids('w12222'), [])
 })
 
