@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "51 Newmarket Road",
+      "source": "https://www.geograph.org.uk/photo/5630939",
+      "windows": "2017: three bays with white windows in fours, dark pipes with raking props, a strip of windows under wide eaves, dark glazing and a recessed entrance under a flat white canopy, and the coloured sign."
+    },
+    {
+      "name": "51 Newmarket Road, east end",
+      "source": "https://www.geograph.org.uk/photo/732592",
+      "windows": "2008, under an earlier sign: main gable, the lower block behind it with a corner strip of windows and a white door."
+    },
+    {
+      "name": "51 Newmarket Road",
+      "source": "https://www.geograph.org.uk/photo/5941892",
+      "windows": "2018: the whole front with the four ground-floor windows at the west."
+    }
+  ],
+  "issues": [
+    "No picture later than 2018 was found, so later changes are not shown.",
+    "The rear and the west end are estimates.",
+    "Outlines follow the map. Eaves, ridges, stacks and the line of each front follow the Environment Agency 1 m survey of 11 December 2019."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -19,11 +19,11 @@ const eaves = 9.75,
   l = -10.2
 const looks: Look[] = [
   greyLook,
-  { ...greyLook, brick: coat('gault:#a3926f') },
-  { ...yellowLook, brick: coat('gault:#b09d75') },
+  { ...greyLook, brick: coat('gault:#978a6f') },
+  { ...yellowLook, brick: coat('gault:#a59876') },
   greyLook,
-  { ...greyLook, brick: coat('gault:#9a8a6b') },
-  { ...yellowLook, brick: coat('gault:#ab9972') },
+  { ...greyLook, brick: coat('gault:#8f836b') },
+  { ...yellowLook, brick: coat('gault:#a09373') },
 ]
 const paints = ['#27392f', '#5b2a2b', '#2b3350', '#22282b', '#6b2f2a', '#31463c']
 const rear = (x: number, low: number, top: number, w = 0.92): Sash => ({ x, w, low, top, rise: 0.09 })

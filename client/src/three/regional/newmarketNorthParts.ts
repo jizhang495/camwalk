@@ -9,12 +9,13 @@ import { downpipe } from './tenisonMasonry'
 // to a flat curve, slates and long stacks. Read from two undated photographs of No. 21 and its
 // neighbours, taken in summer (https://www.rightmove.co.uk/properties/163895519, for looking only).
 export const soot = '#26292b',
-  tiles = 'brick:#8c4a39',
+  tiles = '#a8604b',
+  brickRed = '#93503f',
   welsh = coat('slate:#63676c'),
   oldSlate = coat('slate:#5b5a5c')
-export const greyBrick = coat('gault:#93836a'),
-  yellowBrick = coat('gault:#c0ae83'),
-  buffArch = coat('gault:#ab9a74')
+export const greyBrick = coat('gault:#887e6a'),
+  yellowBrick = coat('gault:#b5a98a'),
+  buffArch = coat('gault:#a39678')
 export const greyLook: Look = { brick: greyBrick, red: buffArch, stone: '#e9dfca', frame: '#f1efe8' },
   yellowLook: Look = { brick: yellowBrick, red: coat('gault:#c9b88e'), stone: '#efede6', frame: '#f1efe8' }
 
@@ -166,7 +167,7 @@ export function house(k: Kit, h: House) {
           y = foot(f)
         door(k, { x, w: 1.02, foot: y, top: 2.72, light: 0.5, paint: h.paint ?? '#28315a', style: 'glazed', z: -recess + 0.05, frame: h.paint ?? '#28315a' }) // prettier-ignore
         k.box(x, y - 0.03, -recess / 2, 1.0, 0.07, recess, tiles)
-        flightOf(k, f, tiles, tiles)
+        flightOf(k, { ...f, x }, tiles, brickRed)
       }
       // Gutter on short brackets, and the pipes.
       const n = Math.round(w / 0.48)

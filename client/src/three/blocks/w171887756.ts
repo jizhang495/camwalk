@@ -15,9 +15,9 @@ import type { BuildingDetail } from './types'
 // Measured: the lines of both fronts, the bays, parapet, ridge and stacks in the Environment Agency
 // survey of 11 December 2019.
 // Estimates: the west half beyond the porch, both flanks and the rear.
-const buff: Look = { brick: coat('gault:#bfa979'), red: coat('gault:#cbb78a'), stone: '#c9b78f', frame: '#f3f1ea' }
-const ketton = 'stone:#cdbb94',
-  shade = 'stone:#b9a67f',
+const buff: Look = { brick: coat('gault:#b3a582'), red: coat('gault:#bdaf8c'), stone: '#c9b78f', frame: '#f3f1ea' }
+const ketton = '#d3c5a6',
+  shade = '#bfae8b',
   stone = flat(ketton),
   red = coat('plain:#8f5140'),
   dark = coat('slate:#54565a')
@@ -157,8 +157,8 @@ function porch(k: Kit) {
     k.tri([...line[1], -0.4], [...line[0], -0.4], [...line[2], -0.4], shade)
     boards(k, line, 0.14, 0.52, ketton)
     const text = { font: 'Georgia,serif', weight: 700, border: false, raised: true }
-    k.sign(x, high + 0.36, 0.05, 0.74, 0.16, 'BURLEIGH', '#bfab80', '#8a7853', 0, { ...text, height: 0.8 })
-    k.sign(x, high + 0.18, 0.05, 0.56, 0.16, 'HOUSE', '#bfab80', '#8a7853', 0, { ...text, height: 0.8 })
+    k.sign(x, high + 0.36, 0.05, 0.74, 0.16, 'BURLEIGH', '#c9b994', '#7d6c4c', 0, { ...text, height: 0.8 })
+    k.sign(x, high + 0.18, 0.05, 0.56, 0.16, 'HOUSE', '#c9b994', '#7d6c4c', 0, { ...text, height: 0.8 })
     k.cyl(x, high + h + 0.12, -0.05, 0.07, 0.13, 0.24, ketton, 8)
     k.ball(x, high + h + 0.34, -0.05, 0.16, 0.13, 0.16, shade)
     for (let i = 0; i < 4; i++) k.box(x, high + h + 0.4, -0.05, 0.36, 0.1, 0.09, ketton, 0, (i * Math.PI) / 4)
@@ -254,7 +254,7 @@ function shell(k: Kit) {
   front(k, [gableTo, back], [gableFrom, back], [[0, eaves], [gableTo - gableFrom - 3.35, ridge], [gableTo - gableFrom, eaves]], buff, { sashes: [1.9, 4.9].flatMap((x) => [rear(x, 9, 10.4, 0.9), rear(x, 5.6, 7.4), rear(x, 1.4, 3.4)]) }) // prettier-ignore
   front(k, [gableFrom, back], [0, back], 9.7, buff, { sashes: [1, 9].flatMap((x) => [rear(x, 5.6, 7.4), rear(x, 1.4, 3.4)]) }) // prettier-ignore
   // Extension of 1981 to 1982 at the rear.
-  const plainBuff: Look = { ...buff, brick: coat('gault:#c4b083') }
+  const plainBuff: Look = { ...buff, brick: coat('gault:#b8aa88') }
   const lights = (n: number, w: number) => Array.from({ length: n }, (_, i) => [[1, 2.4], [4.2, 5.6], [7.4, 8.8]].map(([a, b]): Sash => ({ x: ((i + 0.5) * w) / n, w: 1.2, low: a, top: b, head: 'red' }))).flat() // prettier-ignore
   const [l, r, end] = [2.9, 8.15, 19.75]
   front(k, [r, end], [l, end], [[0, 10], [2.62, 11.4], [5.25, 10]], plainBuff, { sashes: lights(2, 5.25) })

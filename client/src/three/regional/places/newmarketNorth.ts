@@ -1,8 +1,7 @@
 import type { Kit } from '../../kit'
-import { walkHeight } from '../../walkHeight'
 import type { Place } from '../placePainters'
 import { along } from '../placeParts'
-import { paintYard } from '../yardParts'
+import { paintYard, stand } from '../yardParts'
 import { fence, gatePosts, yard } from './plans/newmarketNorth'
 
 const oak = 'wood:#85725a',
@@ -17,8 +16,8 @@ function railFence(k: Kit) {
 }
 /** Black iron gate of the orchard, standing open against the fence. */
 function orchardGate(k: Kit) {
-  for (const [i, [x, z]] of gatePosts.entries())
-    k.at(x, walkHeight(x, z), z, 0.3, () => {
+  for (const [i, post] of gatePosts.entries())
+    stand(k, post, 0.3, () => {
       k.box(0, 0.62, 0, 0.15, 1.25, 0.15, black)
       k.ball(0, 1.32, 0, 0.09, 0.09, 0.09, black)
       if (i) return
@@ -32,8 +31,8 @@ function orchardGate(k: Kit) {
 }
 
 export default {
-  paint: (k: Kit) => {
-    paintYard(k, yard)
+  *paint(k: Kit) {
+    yield* paintYard(k, yard)
     railFence(k)
     orchardGate(k)
   },

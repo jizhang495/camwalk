@@ -13,7 +13,7 @@ import type { BuildingDetail } from './types'
 // Measured: the line of the front, the canopy, eaves and ridge in the Environment Agency survey of
 // 11 December 2019. The canopy runs obliquely and is deeper at the east end.
 // Estimates: the rear and the west end, and whatever changed after 2018.
-const buff: Look = { brick: coat('gault:#cdb487'), red: coat('gault:#c5ab7e'), stone: '#e9e7e0', frame: '#efeeea' } // prettier-ignore
+const buff: Look = { brick: coat('gault:#bd9e72'), red: coat('gault:#b5966b'), stone: '#e9e7e0', frame: '#f1f0ec' } // prettier-ignore
 const W = 26.4,
   D = 18.9,
   strip = 9.35,
@@ -79,13 +79,12 @@ function face(k: Kit) {
       k.rod(x, 9.35, 0.12, x, 10.8, 0.8, 0.05, steel, 8)
     }
     k.box(bays[0][1], 1.7, 0.09, 0.14, 3.4, 0.14, steel)
-    for (const x of [0.12, W - 0.12]) k.rod(x, 8.6, 0.05, x, 10.85, 0.8, 0.05, steel, 8)
     emblem(k)
     k.rod(W - 0.55, 4.2, 0.07, W - 0.55, 9.2, 0.07, 0.035, '#dfe0dd', 6)
   })
   // Canopy: a white slab with a rounded edge on thin posts.
   convexSlab(k, canopy, 3.28, 3.56, white)
-  for (const [u, v] of canopyPosts) k.cyl(u, 1.65, -v, 0.07, 0.07, 3.35, '#d9dad7', 12)
+  for (const [u, v] of canopyPosts) k.cyl(u, 1.65, -v, 0.09, 0.09, 3.35, '#d9dad7', 14)
 }
 
 /** Square of four colours with a white pinwheel, and the name beside it. */

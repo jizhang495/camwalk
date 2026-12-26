@@ -14,9 +14,9 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/797176 (2007).
 // Measured: parapets, slates, stacks and rear parts in the Environment Agency survey of 11 December 2019.
 // Estimates: the rear, and the emblem on the hanging signs, which is left out.
-const cream: Look = { brick: coat('render:#ebe5d3'), red: coat('render:#ebe5d3'), stone: '#8b8986', frame: '#9a9893' },
+const cream: Look = { brick: coat('render:#e8dfc6'), red: coat('render:#e8dfc6'), stone: '#8b8986', frame: '#9a9893' },
   grey: Look = { brick: coat('painted:#8d918c'), red: coat('painted:#858a85'), stone: '#7d817d', frame: '#d9d7cf' },
-  rough: Look = { brick: coat('gault:#93815f'), red: coat('gault:#a18e69'), stone: '#8d8471', frame: '#e9e6dc' }
+  rough: Look = { brick: coat('gault:#857a65'), red: coat('gault:#92866d'), stone: '#8d8471', frame: '#e9e6dc' }
 const joinery = '#8b8986',
   plinth = '#33363a',
   navy = '#1f2b57',
@@ -165,7 +165,7 @@ function east(k: Kit, ground: (u: number) => number, side: (v: number) => number
 export default {
   id: pub.id,
   name: 'The Burleigh Arms',
-  view: [1043.5, -451.5, 1044.6, -465.1, 4],
+  view: [1040.2, -456.9, 1044.4, -465, 4],
   eaves: 6.8,
   roofRise: 1.6,
   aliases: ['9 to 11 Newmarket Road'],

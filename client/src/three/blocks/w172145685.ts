@@ -36,7 +36,7 @@ export default {
   mass: (k) => {
     placed(k, trio, () => {
       const same = { v: trioFront, eaves }
-      house(k, { ...same, l: a, r: b, look: { ...yellowLook, brick: coat('gault:#b4a27a') }, bays: [trioBays[0]], doors: [trioFlights[0]], single: [1.15], second: [1.15, 3.75], pipes: [0.12] }) // prettier-ignore
+      house(k, { ...same, l: a, r: b, look: { ...yellowLook, brick: coat('gault:#aa9d7c') }, bays: [trioBays[0]], doors: [trioFlights[0]], single: [1.15], second: [1.15, 3.75], pipes: [0.12] }) // prettier-ignore
       house(k, { ...same, l: b, r: c, look: yellowLook, bays: [trioBays[1]], doors: [trioFlights[1]], single: [9.95], second: [7.45, 9.95], pipes: [b + 0.15] }) // prettier-ignore
       house(k, { ...same, l: c, r: d, look: greyLook, bays: [trioBays[2]], doors: [trioFlights[2]], single: [11.62], second: [11.62, 14.05], pipes: [d - 0.35] }) // prettier-ignore
       k.at(0, 0, -trioFront, 0, () => {

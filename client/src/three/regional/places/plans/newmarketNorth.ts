@@ -31,7 +31,7 @@ const grey = 'gault:#8f8169',
 const lengths = (lot: Lot, v: number, spans: Vec2[], height: number, tint: string) =>
   spans.map(([a, b]) => wall(lot, [[a, v], [b, v]], height, tint)) // prettier-ignore
 /** Paths from the gates to the doors, on each lot. */
-const path = (lot: Lot, x: number, from: number, to: number, w = 0.55, finish = 'brick:#8f5a48') => ({ ring: at(lot, [x - w, from], [x + w, from], [x + w, to], [x - w, to]), finish, y: 0.012 }) // prettier-ignore
+const path = (lot: Lot, x: number, from: number, to: number, w = 0.55, finish = 'brick:#8f5a48') => ({ ring: at(lot, [x - w, from], [x + w, from], [x + w, to], [x - w, to]), finish, y: -0.02 }) // prettier-ignore
 
 /** Rail fence of the orchard, from its gate past the hostel, and the wall of the hostel's yard. */
 export const fence: Vec2[] = [[1175.6, -495.2], [1172.2, -506], [1168.4, -516.5], [1163.6, -530], [1160.4, -540]] // prettier-ignore
@@ -47,18 +47,19 @@ export const yard: Yard = {
     { ring: [...back(65, 83.5), ...out(at(mansion, [-0.5, -9.3], [17.6, -9.3]))], finish: 'pavement:#c4beb2' },
     { ring: [...back(83.5, 112), ...out(at(trio, [0, line]).concat(at(twentyThree, [0, east], [10.8, east])))], finish: 'flags:#b9b2a6' }, // prettier-ignore
     { ring: [...back(122.5, 164), ...out(at(terrace, [-10, row], [-0.5, row], [28.6, row]))], finish: 'flags:#b9b2a6' }, // prettier-ignore
-    { ring: at(mansion, [-0.3, -9.2], [17.4, -9.2], [17.1, 2.3], [10.2, 2.3], [10.2, 3.6], [-0.3, 3.6]), finish: 'grass:#8b9a5c', y: -0.004 }, // prettier-ignore
+    { ring: at(mansion, [-0.3, -9.2], [17.4, -9.2], [17.1, 2.3], [10.2, 2.3], [10.2, 3.6], [-0.3, 3.6]), finish: 'grass:#8b9a5c' }, // prettier-ignore
     { ring: at(trio, [0.1, line], [16.3, line], [16.3, 2.2], [0.1, 2.2]), finish: 'grass:#8b8a5c' },
     { ring: at(twentyThree, [0, east], [10.7, east], [10.7, 1.9], [0, 1.9]), finish: 'grass:#8b8a5c' },
     { ring: at(terrace, [-10.1, row], [-0.9, row], [-0.9, 0.4], [-10.1, 0.4]), finish: 'grass:#8b8a5c' },
     { ring: at(terrace, [-0.9, row], [28.3, row], [28.3, 1.9], [-0.9, 1.9]), finish: 'grass:#8b8a5c' },
+    { ring: at(society, [0.3, 0.2], [0.3, -2.4], [10, -3.7], [17.7, -5.3], [17.9, -8.2], [22, -8.6], [22.2, -6.4], [25, -6.8], [27, -5.6], [26.4, 0.2], [17.6, 0.2]), finish: 'pavement:#bdb7aa' }, // prettier-ignore
     path(trio, 1.15, line, trioFront - 1.1),
     path(trio, 10.02, line, trioFront - 1.1),
     path(trio, 11.55, line, trioFront - 1.1),
     path(twentyThree, 5.6, east, lastFront - 1),
     path(terrace, -8.95, row, farFront - 1, 0.5),
     ...[0, 8.05, 9.65, 17.8, 19.4, 27.45].map((x) => path(terrace, x, row, rowFront - 1, 0.5)),
-    { ring: at(mansion, [8.35, -9.3], [9.75, -9.3], [9.95, 1.6], [8.75, 1.6]), finish: 'gravel:#b8a88a', y: 0.012 }, // prettier-ignore
+    { ring: at(mansion, [8.35, -9.3], [9.75, -9.3], [9.95, 1.6], [8.75, 1.6]), finish: 'aggregate:#b8a88a', y: -0.02 }, // prettier-ignore
   ],
   edges: [
     // Burleigh House: tall wall to the road with a gateway, and its shrubs.
@@ -91,8 +92,9 @@ export const yard: Yard = {
     green(terrace, 'hedge', [[10.7, row + 0.4], [13.3, row + 0.4]], 1.25, 0.6, '#74894a'), // prettier-ignore
     green(terrace, 'leaves', [[24, row + 0.6], [26.3, row + 0.6]], 2.5, 0.95, '#567239'), // prettier-ignore
     green(terrace, 'hedge', [[-8, row + 0.35], [-4.6, row + 0.35]], 1.2, 0.5, '#7b8d4c'), // prettier-ignore
-    // Building society: a long low hedge before the front.
-    green(society, 'hedge', [[0.6, -2.5], [8.4, -2.9]], 1, 1, '#6c8140'), // prettier-ignore
+    // Building society: low hedges along the pavement, with a gap before the entrance.
+    green(society, 'hedge', [[0.6, -2.5], [5, -3], [10, -3.9], [14, -4.6], [17.6, -5.4]], 1.05, 1.1, '#6c8140'), // prettier-ignore
+    green(society, 'hedge', [[22.3, -6.4], [24.9, -6.9], [26.9, -5.7], [27, -2.6]], 1.05, 1.1, '#728643'), // prettier-ignore
     // Yard of the hostel.
     { kind: 'wall', line: yardWall, height: 2.1, tint: 'gault:#8d7a5f', coping: 'stone:#7d7768' },
   ],
@@ -120,7 +122,7 @@ export const yard: Yard = {
 const { walls, solids } = guards(yard)
 
 export default {
-  bounds: [1001, -543, 1201, -459],
+  bounds: [1002, -541, 1218, -458],
   walls: [...walls, ['orchard-fence', fence, 0.12, 1.1]],
   solids,
 } satisfies PlacePlan

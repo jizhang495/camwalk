@@ -55,12 +55,29 @@ export const houseFront = 3.5,
   gableBay = bay(14.05, 1.6, 0.86, 1.05),
   houseArea = { from: 10.6, to: 16.9, out: 1.75 }
 
-/** Square bays of the building society's canopy, on its own plan. */
+/** Outline of the building society's canopy, on its own plan. */
 export const canopy: Vec2[] = [[9.35, 0], [9.35, -2.25], [26.4, -4.95], [26.4, 0]] // prettier-ignore
 /** Posts under the front edge of the canopy. */
-export const canopyPosts = [0, 0.25, 0.5, 0.75, 1].map((t): Vec2 => [9.55 + 16.6 * t, -2.1 - 2.6 * t])
+export const canopyPosts: Vec2[] = [[17.9, -3.2], [25.7, -4.45]] // prettier-ignore
 
 // Walls of the plans which stand behind the mapped outlines.
+/** Evening Court, Nos 1 to 9. `door` is the middle of the recessed door, and `flip` puts the garage or window right of it. */
+export type Court = Lot & { n: number; deep: number; wide: number; garage?: boolean; flip?: boolean; ends: [boolean, boolean] }
+const court = (n: number, id: string, left: Vec2, right: Vec2, deep: number, lift: number, ends: Court['ends'], more: Partial<Court> = {}): Court => ({ n, id, left, right, deep, lift, ends, wide: Math.hypot(right[0] - left[0], right[1] - left[1]), ...more }) // prettier-ignore
+export const eveningCourt: Court[] = [
+  court(1, 'w172135428', [1191, -533.8], [1188.9, -539.9], 10.88, 0.08, [true, false], { garage: true }),
+  court(2, 'w137028812', [1188.9, -539.9], [1186.8, -545.9], 10.91, 0.08, [false, true], { garage: true, flip: true }),
+  court(3, 'w172135433', [1170.1, -547.8], [1175.8, -549.9], 10.4, 0.08, [true, false]),
+  court(4, 'w172135432', [1175.8, -549.9], [1181.1, -551.7], 10.38, 0.08, [false, false], { flip: true }),
+  court(5, 'w172135430', [1181.1, -551.7], [1186.1, -553.6], 10.35, 0.08, [false, true]),
+  court(6, 'w137028810', [1187.2, -554.1], [1192.4, -555.9], 10.94, 0.08, [true, false], { garage: true }),
+  court(7, 'w172135435', [1192.4, -555.9], [1197.6, -557.8], 10.92, 0.08, [false, false], { garage: true, flip: true }),
+  court(8, 'w172135427', [1197.6, -557.8], [1202.8, -559.7], 10.91, 0.08, [false, false], { garage: true }),
+  court(9, 'w172135431', [1202.8, -559.7], [1208.5, -561.7], 10.95, 0.08, [false, true], { garage: true, flip: true }),
+]
+/** Canted bay at the rear, under the balcony, on the rear wall from its own left end. */
+export const courtBay = ({ wide, flip }: Court) => ({ x: flip ? 1.95 : wide - 1.95, half: 1.6, front: 0.95, out: 0.8 }) // prettier-ignore
+
 const ring = (lot: Lot, points: Vec2[]) => points.map(([u, v]) => on(lot, u, v))
 export const northRings: [id: string, ring: Vec2[]][] = [
   [trio.id, ring(trio, [[0, trioFront], [16.24, trioFront], [16.29, 10.1], [14.55, 10.05], [14.58, 14.64], [0.23, 14.86]])], // prettier-ignore
@@ -73,7 +90,7 @@ export const northRings: [id: string, ring: Vec2[]][] = [
     mansion.id,
     ring(mansion, [[0, houseFront], [gableFrom, houseFront], [gableFrom, gableFront], [gableTo, gableFront], [17.13, 14.53], [8.22, 14.5], [8.14, 19.84], [2.9, 19.73], [2.93, 14.61], [-0.03, 14.63]]), // prettier-ignore
   ],
-  [society.id, ring(society, [[0, 0], [26.4, 0], [27.86, 18.53], [0.8, 19.28]])], // prettier-ignore
+  [society.id, ring(society, [[0, 0], [17.65, 0], [17.65, 2.7], [26.1, 2.7], [26.1, 0], [26.4, 0], [27.86, 18.53], [0.8, 19.28]])], // prettier-ignore
 ]
 
 const box = (lot: Lot, id: string, u: Vec2, v: Vec2, high: number) =>
@@ -99,6 +116,11 @@ export const newmarketNorthSolids: Solid[] = [
   ...canopyPosts.map((p, i) => solidPost('society-post' + i, on(society, ...p), 0.16, 3.2)),
   box(annexe, 'annexe-tower', [5, 8.8], [-1.9, 0], 9),
   box(annexe, 'annexe-stair', [-1.35, 0], [16.6, 20.2], 6),
+  ...eveningCourt.map((c) => {
+    const { x, half, front, out } = courtBay(c),
+      u = c.wide - x
+    return solidQuad('evening-court-' + c.n, [on(c, u - front, c.deep + out), on(c, u - half, c.deep), on(c, u + half, c.deep), on(c, u + front, c.deep + out)], 2.9) // prettier-ignore
+  }),
   box(society, 'society-west', [-1.55, 0], [6.9, 14.5], 10),
   box(society, 'society-east', [26.4, 27.6], [5, 13.5], 9),
 ]

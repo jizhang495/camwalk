@@ -14,12 +14,12 @@ import type { BuildingDetail } from './types'
 // Measured: party lines, eaves, ridges and stacks in the Environment Agency survey of 11 December 2019.
 // Estimates: the flank, the rear and the exact place of each opening.
 const look = (brick: string): Look => ({ brick: coat(brick), red: coat('gault:#a8926a'), stone: '#8d8471', frame: '#f1efe8' }) // prettier-ignore
-const one = look('gault:#98855f'),
-  three = look('gault:#bba671'),
-  five = look('gault:#9c8a66'),
-  seven = look('gault:#8f8066')
+const one = look('gault:#8a7d65'),
+  three = look('gault:#ada07c'),
+  five = look('gault:#8b7f69'),
+  seven = look('gault:#7e7464')
 const timber = '#3a3f43',
-  bay: Look = { ...one, stone: '#cbb98f' }
+  bay: Look = { ...one, stone: '#c6b795' }
 const pane = (x: number, low: number, top: number, w = 0.92): Sash => ({ x, w, low, top, cols: 3, rows: 2 })
 /** Line of the walls of No 1 from its yard round the corner to No 3. */
 const yard: Vec2 = [-2.8, 7.75],
@@ -34,7 +34,7 @@ function cottageDoor(k: Kit, x: number, foot: number, paint: string, wide = 0.95
   const spring = foot + 2.15,
     rise = wide / 2 - 0.02
   door(k, { x, w: wide, foot, top: spring, paint, fan: rise - 0.02, bars: 3, style: 'four', frame: '#efeee8' })
-  arch(k, { x, w: wide + 0.46, sill: foot, head: spring + rise + 0.23, rise: rise + 0.23 }, 0.13, '#8f7d58')
+  arch(k, { x, w: wide + 0.46, sill: foot, head: spring + rise + 0.23, rise: rise + 0.23 }, 0.13, '#81745a')
   for (const s of [-1, 1]) k.box(x + s * (wide / 2 + 0.06), spring - 0.02, 0.03, 0.2, 0.12, 0.1, '#e9e6dc')
 }
 
@@ -123,7 +123,7 @@ function fronts(k: Kit, ground: (u: number) => number, high: (u: number) => numb
     more: (w) => {
       cottageDoor(k, 5.5, ground(10.2) + 0.1, '#33393a')
       downpipe(k, 3.5, 6.7, 0, iron)
-      skirting(k, 0, w, (x) => ground(x + 4.7), 0.28, '#7b6d52', [[5, 6]], 0.012)
+      skirting(k, 0, w, (x) => ground(x + 4.7), 0.28, '#756b57', [[5, 6]], 0.012)
       k.box(w / 2, 6.72, 0.03, w, 0.1, 0.09, three.red.tint)
     },
   })
@@ -134,7 +134,7 @@ function fronts(k: Kit, ground: (u: number) => number, high: (u: number) => numb
       more: (w) => {
         cottageDoor(k, 6.3, high(6.3) + 0.1, '#a9c0a4')
         downpipe(k, 0.12, 6.4, 0, iron)
-        skirting(k, 0, w, high, 0.25, '#6f6650', [[5.8, 6.8]], 0.012)
+        skirting(k, 0, w, high, 0.25, '#665e4e', [[5.8, 6.8]], 0.012)
       },
     })
     front(k, [8.4, 0], [16.62, 0], 6.6, seven, {
