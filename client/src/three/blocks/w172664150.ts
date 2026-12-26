@@ -114,12 +114,12 @@ function passage(h: House) {
       [side + 0.12, slopeAt(side + 0.12), -d],
       [w, top, -d],
     ],
-    coat('felt:#5a5c5b')
+    coat('felt:#3d3e3e')
   )
   const n = 12
   for (let i = 0; i <= n; i++) {
     const v = north - 0.1 + ((d - north) * i) / n
-    k.rod(w, top + 0.02, -v, side + 0.12, slopeAt(side + 0.12) + 0.02, -v, 0.022, '#4a4c4c', 5)
+    k.rod(w, top + 0.02, -v, side + 0.12, slopeAt(side + 0.12) + 0.02, -v, 0.022, '#323333', 5)
   }
   k.box(side + 0.11, slopeAt(side + 0.12) - 0.03, -(north + d) / 2 + 0.06, 0.05, 0.1, d - north, board)
 }
@@ -295,7 +295,7 @@ function aerial({ k }: House, [u, v]: Vec2, y: number) {
 const model = lichfieldHouse(
   houses.thirtySix,
   '36 Lichfield Road',
-  [2137.6, 1563.6, 2149.6, 1574.6, 3.4],
+  [2140.1, 1562.7, 2149.2, 1575.2, 3.4],
   { wall: brick, frame, sill: '#7c5546', trim: board, eaves: edge, rise: 2.3, roof: 'plain:#564a3e' },
   (h) => {
     const bodies = paint(h)

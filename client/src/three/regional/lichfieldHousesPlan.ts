@@ -50,7 +50,7 @@ const rect = (u0: number, u1: number, v0: number, v1: number): [Vec2, Vec2, Vec2
 const redWall = 'brick:#8d5a48',
   redCap = 'brick:#9a6550',
   buffWall = 'gault:#c2a077',
-  paleWall = 'gault:#cdbb95'
+  paleWall = 'gault:#dfd0ae'
 
 /** Splayed bays: middle, half the width at the wall and in front, and depth. */
 export const bays = {
@@ -61,6 +61,8 @@ export const bays = {
 export const cornerPorch = { from: 0.2, to: 3.55, out: 1.25 }
 /** No 36: the house itself, the glazed passage beside it and the rooms behind. */
 export const corner36 = { w: 6.95, d: 10.5, side: 8.29, back: 15.34, north: 0.32 }
+/** No 30a: the recessed porch in its front. */
+export const porch30a = { at: 8.2, w: 1.75, deep: 1.15 }
 /** No 1a: rooms added in 2016 to the left of the gabled wing. */
 export const wing1a = { left: -3.45, front: 1.5, porch: 0.62, low: 2.86 }
 /** No 1: the roof runs out over the door on this post. */
@@ -140,9 +142,13 @@ export const houses = {
     id: 'w172664121',
     a: [1960.5, 1641.6],
     b: [1945.3, 1638.4],
+    parts: [['pot', rect(5.35, 5.75, -0.54, -0.14), 1.1]],
     edgings: [
       { kind: 'wall', line: [[0.4, -1.12], [4, -0.86], [5.95, -0.88]], high: 0.66, tint: paleWall, cap: 'stone:#cfcac0', piers: true },
       { kind: 'wall', line: [[7.25, -0.92], [11, -1.14], [15.2, -1.48]], high: 0.66, tint: paleWall, cap: 'stone:#cfcac0', piers: true },
+      // Hedge and tall fence of the garden to the west, up to the corner house.
+      { kind: 'hedge', line: [[16, -1.35], [18.7, -1.5]], high: 1.9, thick: 0.7, tint: '#56703a' },
+      { kind: 'fence', line: [[18.8, -1.62], [25.2, -1.98]], high: 1.8, tint: '#80725f' },
     ],
   },
   fourA: {
@@ -214,3 +220,28 @@ export const lichfieldHouseSolids: Solid[] = all.flatMap((house) => {
     ...(house.id === houses.thirtySix.id ? solidLine(id + '-ramp', ramp.map(on), 0.22, 1.5, 0.8) : []),
   ]
 })
+
+/** The mapped outline of No 30a with its porch left open. */
+export const lichfieldHouseRings: [string, Vec2[]][] = [
+  [
+    houses.thirtyA.id,
+    [
+      ...[
+        [2107.3, 1565.2],
+        [2111.5, 1563.2],
+        [2119.4, 1566.9],
+        [2121.5, 1561.2],
+      ],
+      ...[
+        [porch30a.at - porch30a.w / 2, 0],
+        [porch30a.at - porch30a.w / 2, porch30a.deep],
+        [porch30a.at + porch30a.w / 2, porch30a.deep],
+        [porch30a.at + porch30a.w / 2, 0],
+      ].map((p) => toMap(houses.thirtyA as Plot, p as Vec2)),
+      ...[
+        [2110.8, 1557.3],
+        [2105.1, 1559.9],
+      ],
+    ] as Vec2[],
+  ],
+]

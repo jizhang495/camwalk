@@ -133,7 +133,9 @@ export function hipped(
           ...other.sides.map((s) => s.inside),
         ])
       })
+      // No crease where one slope runs on into the next part.
       const level = (other: Plane, a: Vec2, b: Vec2) =>
+        Math.hypot(other[0] - plane[0], other[1] - plane[1]) > 1e-6 &&
         [a, b].every((m) => Math.abs(heightAt(other, m) - heightAt(plane, m)) < 2e-3)
       for (const piece of pieces) {
         lay(k, piece, side, body.edge, paint)

@@ -21,7 +21,7 @@ import { slope } from '../regional/defrevilleParts'
 // The map draws the plan before the work, so the left part follows the Environment
 // Agency survey of 11 December 2019, which also gives the roofs. Estimates: the west
 // and garden sides, the low part in the west, and the depth of the balcony.
-const brick = coat('gault:#a5825e'),
+const brick = coat('gault:#94755b'),
   tiles = coat('concrete:#5b4d44'),
   board = '#6b5444',
   steel = 'metal:#c9cccd'
@@ -70,7 +70,7 @@ function entrance(h: House) {
   for (const [a, b, c, e] of panes) {
     const long = Math.hypot(c - a, e - b),
       flat = b === e
-    k.box((a + c) / 2, low + 0.6, -(b + e) / 2, flat ? long : 0.014, 0.92, flat ? 0.014 : long, 'plateGlass:#cfdcdc')
+    k.box((a + c) / 2, low + 0.6, -(b + e) / 2, flat ? long : 0.014, 0.92, flat ? 0.014 : long, 'plateGlass:#eef4f3')
     // Frosted face, which shows as a paler sheet.
     for (const [x, v] of [
       [a, b],

@@ -9,7 +9,7 @@ import {
   type Body,
   type House,
 } from '../regional/lichfieldHouses'
-import { houses } from '../regional/lichfieldHousesPlan'
+import { houses, porch30a } from '../regional/lichfieldHousesPlan'
 import { on } from '../regional/defrevilleParts'
 
 // 30a Lichfield Road, a large bungalow in the bend of the road with rooms in its steep
@@ -67,7 +67,7 @@ function rooflight({ k }: House, [u, v]: Vec2, [x, y]: Vec2, w: number, long: nu
 
 function paint(h: House): Body[] {
   const { k } = h
-  const porch = { at: 8.2, w: 1.75, deep: 1.15 }
+  const porch = porch30a
   const g = h.ground([porch.at, -0.3]) + 0.05
   h.side([0, 0], front, {
     top: soffit + 0.02,
@@ -94,7 +94,7 @@ function paint(h: House): Body[] {
           [0.54, 0.88, 0.55, 0.92],
         ],
       })
-      k.box(porch.at, g - 0.06, z / 2 + 0.05, porch.w - 0.02, 0.1, porch.deep + 0.12, '#96664f')
+      k.box(porch.at, g - 0.045, z / 2 + 0.05, porch.w - 0.02, 0.1, porch.deep + 0.12, '#96664f')
       // Two black lamps beside the porch.
       for (const x of [l - 0.32, r + 0.3]) {
         k.box(x, 1.78, 0.05, 0.05, 0.12, 0.1, '#1f1f20')

@@ -194,7 +194,7 @@ function paint(h: House): Body[] {
   ]
   hipped(k, bodies, { deep: 0.2, paint: tiles, crest: '#665548', ridge: 0.09, board: '#eceae3' })
   // Low stack behind the bay with one black flue.
-  h.stack([0.75, 4.6], [0.6, 0.6], 5.4, 7.3, brick, { n: 1, tint: '#3a3634', high: 0.3 }, '#84705f')
+  h.stack([0.8, 4.4], [0.42, 0.42], 5.4, 6.85, brick, { n: 1, tint: '#3a3634', high: 0.3 }, '#6a5a50')
   h.pave([[-0.3, 0], [-0.3, -3.35], [3.2, -3.5], [3.2, 0]], 'aggregate:#cbb592')
   h.pave([[3.2, 0], [3.2, -3.5], [10.3, -3.15], [10.3, gate], [w, gate], [w, 0]], 'aggregate:#dcd5c6')
   return bodies

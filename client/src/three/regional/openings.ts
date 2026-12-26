@@ -16,6 +16,7 @@ import {
   row as napierRow,
   rowRing as napierRing,
 } from './napierPlan'
+import { lichfieldHouseRings } from './lichfieldHousesPlan'
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
@@ -140,6 +141,8 @@ if (lab.length === 10)
   )
 // Two college boathouses stand behind their outlines on the river.
 for (const [id, ring] of belvoirRings) openRings.set(id, ring)
+// The porch of 30a Lichfield Road stands back in its front.
+for (const [id, ring] of lichfieldHouseRings) openRings.set(id, ring)
 // The buildings between New Street and Young Street.
 for (const [id, ring] of youngCampusRings) openRings.set(id, ring)
 // St Matthew's Vicarage stands back from its mapped front, with a yard before the west wing.

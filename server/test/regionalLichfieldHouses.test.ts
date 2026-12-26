@@ -78,6 +78,7 @@ test('garden walls, bays and porches stop a walker, and the ways to the doors st
     [houses.thirty.id, 4.9, -0.5],
     [houses.thirtyA.id, 1, -3],
     [houses.thirtyA.id, 8.2, -0.6],
+    [houses.thirtyA.id, 8.2, 0.6],
   ]
   for (const [id, u, v] of ways) assert.ok(clear(id, u, v), `${id} is closed at ${u}, ${v}`)
 })

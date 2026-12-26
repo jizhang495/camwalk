@@ -10,7 +10,7 @@ import { houses } from '../regional/lichfieldHousesPlan'
 // Eaves and ridge follow the Environment Agency survey of 11 December 2019. It shows a
 // small yard cut into the garden side, which the map and this model leave out.
 // Estimates: the west gable, the garden side, brick and tile tints.
-const brick = coat('brick:#8f5d4b'),
+const brick = coat('brick:#865a4b'),
   tiles = coat('concrete:#45403d'),
   slips = coat('gault:#97928a')
 const w = 15.5,
@@ -82,7 +82,7 @@ function paint(h: House): Body[] {
           [0.6, 0.84, 0.12, 0.92],
         ],
       })
-      k.box(at, g - 0.07, 0.14, 1.25, 0.13, 0.5, '#77736e')
+      k.box(at, g - 0.06, 0.14, 1.25, 0.13, 0.5, '#77736e')
       panel(k, l, r, h.foot, 0.02, 0.012, slips)
       stone(h, l, r, 0.02, edge - 0.16, [7.8, 8.9, 1.06, 2.12])
       // Number plate and lamp beside the door.
