@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "St John’s College Maintenance Department",
+      "address": "St John’s College, south of Northampton Street, Cambridge",
+      "source": "https://johnscam.lon1.cdn.digitaloceanspaces.com/OTHER/SJC%20MAP%20102026.pdf",
+      "windows": "The college visitor plan, version 2026.04, labels Maintenance next to the squash courts. It shows a door near the middle of the north-east wall, four paired openings on that side and two on the south-east end. Two unequal straight runs of roof glazing flank five diagonal groups."
+    },
+    {
+      "name": "Junction with the squash courts",
+      "source": "https://www.geograph.org.uk/photo/742893",
+      "windows": "The view from Merton Court on 29 March 2008 shows the adjacent court's dark louvres ending at a pale wall with dark coping. The attribution of that small visible return to Maintenance is uncertain. The view from the Cripps roof on 28 April 2007 shows the adjoining courts and yard only. https://www.geograph.org.uk/photo/2557450"
+    }
+  ],
+  "issues": [
+    "The map is schematic. The model uses the two levels tagged on https://www.openstreetmap.org/way/171946078 and the regional 6.2 m flat roof estimate from the Environment Agency 1 m composite.",
+    "No clear frontal photograph was found. Both rows repeat the plan's pairs. Their sizes, masonry and window finishes, canopy, doorway details, rooflight angles, north-west and south-west openings are estimates. The wall beside the squash courts stays blank at their join.",
+    "The college drive is private. The review view faces the entrance and shares the existing squash court approach."
+  ]
+}
