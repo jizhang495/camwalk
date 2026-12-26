@@ -3,7 +3,7 @@ import type { Place } from '../placePainters'
 import { along, pave } from '../placeParts'
 import { doubleYellows } from '../residentialLines'
 import { thicket } from '../ruralParts'
-import plan from './plans/stAndrewsBend'
+import plan, { hallBay } from './plans/stAndrewsBend'
 
 // April 2026, looking towards the brick flats beyond St Andrew's Hall.
 // The gate, double yellows and low red shrubs follow the view. Estimate
@@ -26,6 +26,12 @@ function gate(k: Kit, width: number, h: number) {
 }
 
 export default {
+  // The mapped turn ends at the annexe door. Keep the full approach
+  // outside the wall and take the slabs across the covered landing.
+  ribbon(k, _way, i) {
+    const slabs = i ? hallBay(9.36, 14.8, 9.08, 11.47) : hallBay(14.8, 20.89, 9.32, 10.96)
+    pave(k, slabs, -0.021, 'flags:#cbc8bd')
+  },
   *paint(k) {
     // Stop short of the cycleway and the path to the rear cottages.
     doubleYellows(k, 'w42287830', [0, 2.6], [3, 10.8])

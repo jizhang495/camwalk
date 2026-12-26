@@ -5,6 +5,8 @@ import { hotelOverhead } from './eddingtonHotelPlan'
 import { marketLane } from './eddingtonMarketLane'
 import { fennersRoofs } from './fennersPassage'
 import { glassHalls } from './places/plans/mathsCentre'
+import { hallBay } from './places/plans/stAndrewsBend'
+import { foundationLevel } from '../foundations'
 import { lodgeCeilings, lodgeOpening } from './stEdmundsAccess'
 import { schoolOutline, schoolWing } from './unionSchoolFront'
 import { whiteSwanRing } from './whiteSwanPlan'
@@ -58,6 +60,12 @@ export const overhead: { roof: Vec2[]; low: number; high: number }[] =
   lab.length === 10 ? [{ roof: lab.slice(2, 6), low: 12.9, high: 16.8 }] : []
 
 overhead.push(...fennersRoofs, ...hotelOverhead, ...lodgeCeilings)
+// The low canopy spans the path from St Andrew’s Hall to its annexe.
+const hall = region.buildings.find((b) => b.id === 'w114457677')
+if (hall?.points.length === 16) {
+  const floor = foundationLevel(hall)
+  overhead.push({ roof: hallBay(9.28, 15.36, 9.01, 11.65), low: floor + 3.15, high: floor + 3.38 })
+}
 if (marketLane) {
   openRings.set(marketLane.id, marketLane.solid)
   overhead.push(marketLane.ceiling)
