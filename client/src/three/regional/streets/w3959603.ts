@@ -185,7 +185,7 @@ export default {
         ['w430813488', 'L', { paint: '#9a6a34', outrigger: { two: 4.5, one: 2 } }],
         ['w430813491', 'R', { paint: black, outrigger: { two: 6.5, one: 1 } }],
         ['w430813493', 'L', { paint: door, outrigger: { two: 5, one: 1 } }],
-        ['w430813496', 'R', { paint: navy, outrigger: { two: 4.5 } }],
+        ['w430813496', 'R', { paint: navy, bins: true, outrigger: { two: 4.5 } }],
         [
           'w430813500',
           'L',

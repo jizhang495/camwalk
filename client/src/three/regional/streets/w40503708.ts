@@ -1,4 +1,4 @@
-import type { HomeChange } from '../homeTypes'
+import type { HomeChange, HomeOptions } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // Hemingford Road south of St Philip's Road, both sides. Narrow, one way, and
@@ -34,6 +34,8 @@ const red = 'brick:#9c5340',
   green = '#2f4a3a',
   crimson = '#8c2b2e',
   oak = '#6b4a33'
+/** Fences between the back gardens. */
+const plot = (deep: number): HomeOptions['yard'] => ({ deep, kind: 'fence', gate: 'none' })
 // The houses with a stone bay in the outline of Fern Cottages.
 const bayed: HomeChange = {
   lower: [],
@@ -48,10 +50,11 @@ export default {
   // The mapped fronts leave about a metre of pavement on the east side.
   footway: 0.9,
   tarmac: true,
-  // Two poles in the photographs, beside the pavement of the east side.
+  // Two poles in the photographs. The pavement of the west side has room for the second only
+  // where the low walls end.
   posts: [
     [0, 1, 32.3, 'pole'],
-    [0, 1, 91.3, 'pole'],
+    [0, 1, 111.4, 'pole'],
   ],
   // One side only, between the front doors. The lane beside them is as wide as a car.
   parking: [
@@ -80,6 +83,7 @@ export default {
       footway: 4,
       garden: 'wall',
       gardenWall: pale,
+      yard: plot(14),
       homes: [
         [
           'w134023661',
@@ -178,6 +182,7 @@ export default {
       bay: { top: 'hip', lights: 2, paint: '#e9e6dc' },
       footway: 4,
       gardenWall: 'brick:#8a5846',
+      yard: plot(14),
       homes: [
         [
           'w134023655',
@@ -226,6 +231,7 @@ export default {
       footway: 4,
       garden: 'wall',
       gardenWall: pale,
+      yard: plot(14),
       homes: [
         [
           'w430040731',
@@ -278,6 +284,7 @@ export default {
       wall: dark,
       lintel: stone,
       garden: 'paved',
+      yard: plot(14),
       homes: [
         [
           'w134023666',
@@ -384,6 +391,7 @@ export default {
       wall: 'gault:#8f7f64',
       garden: 'paved',
       stackWall: dark,
+      yard: plot(14),
       homes: [
         [
           'w134023659',
@@ -434,6 +442,7 @@ export default {
       lower: [[0.68, 1.35, 2]],
       garden: 'paved',
       loft: ['box'],
+      yard: plot(14),
       homes: [
         [
           'w134023662',
@@ -554,7 +563,9 @@ export default {
       dentil: red,
       cogged: 'eaves',
       bay: { top: 'battlement', out: 0.48, lights: 1, paint: '#eceae3' },
+      // The low walls in front are in places/hemingfordRoad.ts, nearer to the road than the kit allows.
       garden: 'paved',
+      yard: plot(13),
       homes: [
         [
           'w134025092',
@@ -607,8 +618,8 @@ export default {
       ],
     },
     // Two pairs of 1902 to 1904, with a passage through the middle.
-    // The map puts the west side closer to the road than it
-    // stands, so none of its houses has room for the low wall or hedge in front.
+    // The map puts them closer to the road than they stand, so they have no room for
+    // the low walls and hedges in front. The same goes for 1 to 5.
     {
       type: 'lintelRow',
       edge: 0,
@@ -622,6 +633,7 @@ export default {
       cogged: 'none',
       lower: [[0.6, 1.5, 2]],
       garden: 'paved',
+      yard: plot(13),
       homes: [
         [
           'w134025110',
@@ -736,6 +748,7 @@ export default {
       cogged: 'none',
       lower: [[0.66, 1.5, 2]],
       garden: 'paved',
+      yard: plot(13),
       homes: [
         [
           'w134025099',
@@ -744,7 +757,6 @@ export default {
             each: {
               0: {
                 paint: '#5b6a58',
-
                 loft: ['box'],
                 outrigger: { two: 2.6, one: 1.5, side: 'right' },
               },
@@ -755,7 +767,6 @@ export default {
                 door: 1.5,
                 lower: [[0.72, 1.4, 2]],
                 passage: [0.095, 0.85, 'arch'],
-
                 outrigger: { one: 2.5, side: 'left' },
               },
               3: { wall: dark, paint: '#a8293f', outrigger: { two: 2.4, side: 'left' } },
@@ -785,7 +796,10 @@ export default {
             each: {
               0: { paint: green },
               1: { paint: black },
-              2: { paint: '#5a2a2c', outrigger: { two: 6.7, side: 'right', roof: 'flat', eaves: 5.5 } },
+              2: {
+                paint: '#5a2a2c',
+                outrigger: { two: 6.7, side: 'right', roof: 'flat', eaves: 5.5 },
+              },
               3: {
                 paint: blue,
                 loft: ['box'],
