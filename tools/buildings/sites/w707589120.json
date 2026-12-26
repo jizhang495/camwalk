@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Edmundson Electrical, Coldhams Road",
+      "address": "Unit 8, Coldhams Road Industrial Estate, Cambridge CB1 3EW",
+      "source": "https://democracy.cambridge.gov.uk/documents/g702/Public%20reports%20pack%2021st-Jun-2012%2019.00%20East%20Area%20Committee.pdf?T=10#page=106",
+      "windows": "McDonald Architects, January and February 2012. Drawings 1130-008 A, 009 A and 011 A on printed pages 90–92 in the 21 June 2012 committee papers show a ridge running back from the lane, a stepped north wall, two four-light office windows on separate planes and two rear escape doors. Both side elevations are largely sheeted."
+    },
+    {
+      "name": "Unit 8 trade counter",
+      "source": "https://www.eda.org.uk/members-and-affiliates/members/5362/",
+      "windows": "The Electrical Distributors’ Association lists Edmundson Electrical at Unit 8, CB1 3EW, under the estate’s Coldhams Lane spelling. JLL and Bidwells show one Unit 8 here, https://www.clifton-road-cambridge.co.uk/wp-content/uploads/2024/03/coldhams-road-brochure.pdf#page=5."
+    }
+  ],
+  "issues": [
+    "The planning elevations show two proposed trade units with paired central shutters. The estate schedule describes a single loading door per unit. The model uses one shutter with counter glazing at the sides, keeping the stepped rear from the drawings.",
+    "Only indexed descriptions were available for the later estate imagery including https://www.clifton-road-cambridge.co.uk/wp-content/uploads/2021/05/Coldhams-image-2.png. The grey finish, sales counter sign, lettering, remaining window spans, service lights and display stock are estimates. The 2012 elevations are proposals, with no checked current photograph to confirm construction details.",
+    "The 7.6 m eaves and 8.6 m ridge follow the regional survey. Rooflight and vent positions are approximate."
+  ]
+}
