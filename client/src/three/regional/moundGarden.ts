@@ -93,7 +93,15 @@ export function kennedyBorder(k: Kit) {
         plant(k, ring, mix, 31 + i, 0.88)
       })
       const r = rng(77)
-      shrubs.forEach(([u, v, w, h], i) => bush(k, r, u, v, w, h, i % 3 === 1 ? evergreen : laurel))
+      shrubs.forEach(([u, v, w, h], i) => {
+        const tints = i % 3 === 1 ? evergreen : laurel
+        bush(k, r, u, v, w * 0.8, h, tints)
+        // Lower growth round the foot, so that none stands as a ball.
+        for (let j = 0; j < 4; j++) {
+          const a = j * 1.57 + i
+          bush(k, r, u + w * 0.3 * Math.cos(a), v + w * 0.3 * Math.sin(a), w * 0.5, h * (0.4 + r(0.2)), tints)
+        }
+      })
     })
   )
 }

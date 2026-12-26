@@ -92,7 +92,7 @@ function spiral(
   tint: string,
   z: number
 ) {
-  const n = Math.round(turns * 18)
+  const n = Math.round(turns * 26)
   const line = Array.from({ length: n + 1 }, (_, i): Vec2 => {
     const t = i / n,
       a = from + dir * t * turns * 2 * Math.PI,
