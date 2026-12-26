@@ -1,6 +1,7 @@
 import { yorkMarksRings } from './yorkMarksPlan'
 import { millId, millRing } from './romseyMillPlan'
 import { janesCeilings, janesRings } from './janesCourtPlan'
+import { wc, wcRing } from './hemingfordPlan'
 import { annsCeilings } from './annsCourtPlan'
 import { libraryCeilings } from './annsLibraryPlan'
 import { catharineRings } from './catharinePlan'
@@ -281,6 +282,8 @@ if (rounded) openRings.set(cornerId, rounded)
 for (const [id, walls] of rossRings) openRings.set(id, walls)
 // Romsey Mill Centre has a porch and a lobby before the walls on the map.
 openRings.set(millId, millRing)
+// The middle of the toilets of Vinery Park lies behind the corner that the map draws there.
+openRings.set(wc.id, wcRing)
 // The tower of Castlebrae stands on open arches.
 const brae = points(castlebrae)
 if (brae.length === 16) openRings.set(castlebrae, castlebraeRing(brae))

@@ -2,8 +2,12 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { region } from '../../client/src/geo/region'
 import { Kit } from '../../client/src/three/kit'
+import toilets from '../../client/src/three/blocks/w100164965'
 import mill from '../../client/src/three/blocks/w132852503'
+import house119 from '../../client/src/three/blocks/w134025094'
+import laundry from '../../client/src/three/blocks/w256225582'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
+import { house, wc } from '../../client/src/three/regional/hemingfordPlan'
 import { fence, millAt } from '../../client/src/three/regional/romseyMillPlan'
 import { streetClear } from '../../client/src/three/streetPlan'
 
@@ -60,7 +64,12 @@ function measure(model: BuildingDetail) {
 }
 
 test('Romsey Mill and its neighbours have their surveyed heights and keep to their budgets', (t) => {
-  for (const [model, most, low, high] of [[mill, 25000, 12, 13.6]] as const) {
+  for (const [model, most, low, high] of [
+    [mill, 25000, 12, 13.6],
+    [house119, 25000, 9.4, 10.2],
+    [laundry, 25000, 5.7, 6.2],
+    [toilets, 25000, 3.3, 3.8],
+  ] as const) {
     const { count, top, foot } = measure(model)
     t.diagnostic(`${model.name}: ${count} triangles, ${foot.toFixed(1)} to ${top.toFixed(1)} m`)
     assert.ok(count > 1200 && count < most, `${model.name}: ${count} triangles`)
@@ -84,4 +93,20 @@ test('A walker reaches both entrances of Romsey Mill and meets its walls and rai
     [-0.1, 28.3],
   ])
     assert.ok(!streetClear(...millAt(u, n), 0.1), `wall at ${u}, ${n}`)
+})
+
+test('A walker reaches the door of 119 and the doors of the toilets, and meets what stands before them', () => {
+  for (const v of [4.2, 3.4, 2, 0.8]) assert.ok(streetClear(...house.at(3.6, v), 0.33), `gate of 119 at ${v}`)
+  assert.ok(!streetClear(...house.at(1, house.wall.out), 0.1), 'garden wall')
+  assert.ok(!streetClear(...house.at(1.5, 0.3), 0.1), 'bay')
+  for (const [u, v] of [
+    [0.3, 1.6],
+    [4.2, 2.5],
+    [9.2, 1.4],
+  ])
+    assert.ok(streetClear(...wc.at(u, v), 0.33), `toilets at ${u}`)
+  // The hollow front lies behind the corner of the map.
+  assert.ok(streetClear(...wc.at(4.25, 2.2), 0.2), 'middle door')
+  assert.ok(!streetClear(...wc.at(4.25, 1.5), 0.1), 'timber front')
+  for (const [u, v] of wc.hoops) assert.ok(!streetClear(...wc.at(u, v), 0.1), 'hoop')
 })
