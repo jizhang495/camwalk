@@ -30,7 +30,7 @@ Google may open a different camera or date. Only the external links need a conne
 For a regional model, run `node tools/atlas/render.mjs --blocks w5639400`
 with the desired ID before `npm run buildings:review`. The report links to the
 local image in `test-results/blocks` when available. Re-render after edits to
-avoid comparing a stale image. Regional previews stay out of the game atlas.
+avoid comparing a stale image. These local captures are independent of the map’s curated landmarks.
 Run `node tools/buildings/check.mjs` with Chrome installed to test the report.
 In TypeScript, call `await loadCatalogue()` from [records.ts](records.ts) and
 `searchBuildings(catalogue.buildings, query)` from [search.ts](search.ts).

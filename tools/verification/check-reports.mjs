@@ -61,9 +61,11 @@ try {
   await page.click('button[type=reset]')
   await page.fill('#query', 'Parker Library')
   assert.match(await rows.innerText(), /Via Corpus Christi College/)
+  assert.equal(await rows.locator('a[href$=".webp"]').count(), 0)
+  await page.fill('#query', 'King’s College Chapel')
   assert.match(
-    await rows.getByText('Entrance', { exact: true }).getAttribute('href'),
-    /corpus-christi-college\.webp$/
+    await rows.getByText('Preview', { exact: true }).getAttribute('href'),
+    /king-s-college-chapel\.webp$/
   )
   await page.click('button[type=reset]')
   await page.fill('#query', 'Trinity Great Gate')
@@ -83,7 +85,7 @@ try {
   const links = await page
     .locator('#rows a')
     .evaluateAll((as) => as.filter((a) => a.protocol === 'file:').map((a) => a.href))
-  assert.equal(links.length, audit.previews + audit.entrancePreviews)
+  assert.equal(links.length, audit.previews)
   for (const url of links) assert(existsSync(new URL(url)), url)
   for (const [name, ids] of [
     ['green-street', ['h-e01', 'h-e02', 'h-e03', 'h-e04']],

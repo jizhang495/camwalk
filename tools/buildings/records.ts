@@ -8,7 +8,7 @@ import { regionalHeight } from '../../client/src/geo/regionalHeights'
 import heights from '../../client/src/geo/heights.json'
 import { views } from '../blocks/views'
 import { landmarks } from '../../client/src/geo/walkingRoute'
-import { streetImage } from '../../client/src/geo/previews'
+import { streetPreview } from '../../client/src/geo/previews'
 import { nearest } from '../../client/src/three/streetPlan'
 import { normalize } from './search'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
@@ -68,7 +68,7 @@ export type BuildingRecord = Feature & {
     facade: 'documented' | 'model only' | 'unknown'
   }
   frontages: Frontage[]
-  approaches: { name: string; address?: string; image: string; pos: Vec2; view: Vec2; pitch: number }[]
+  approaches: { name: string; address?: string; image?: string; pos: Vec2; view: Vec2; pitch: number }[]
   issues: string[]
   lastVerified: string | null
 }
@@ -231,7 +231,7 @@ export async function loadCatalogue({ includeRegion = false } = {}) {
       )
       if (!shot) return []
       const { pos, view, pitch } = shot
-      return [{ name, address, image: streetImage(shot.name), pos, view, pitch }]
+      return [{ name, address, image: streetPreview(shot.name)?.src, pos, view, pitch }]
     })
     const references = [...new Set([...(block?.references ?? []), ...frontages.map((f) => f.source)])]
     const address =

@@ -1,6 +1,6 @@
 # College approaches around Trumpington Street and Silver Street
 
-Checked 18 December 2026 against the [core geography](../../client/src/geo/README.md) at `cb1cdd4`. The [stop list](../../client/src/geo/southCollegeStops.ts) extends the [campus arrivals](campus-approaches.md). **Exterior only** keeps the pin on the building or room and sends walks and teleports to the entrance shown in the preview. The gate is a meeting point. Admission and opening hours vary.
+Checked 18 December 2026 against the [core geography](../../client/src/geo/README.md) at `cb1cdd4`. The [stop list](../../client/src/geo/southCollegeStops.ts) extends the [campus arrivals](campus-approaches.md). **Exterior only** keeps the pin on the building or room and sends walks and teleports to the named entrance. The gate is a meeting point. Admission and opening hours vary.
 
 ## Pembroke
 
@@ -45,4 +45,4 @@ Darwin asks [all visitors to sign in at the Porters’ Lodge](https://www.darwin
 
 The [main entrance](https://www.darwin.cam.ac.uk/guides/access-to-the-college-through-the-main-entrance/) is at the Rayne Building `w138164880`, beyond the core point extract. The 16 December 2026 Cambridgeshire extract places the lodge door `n1569838409` (`DAR010-A`) at `[-266.27, 357.79]`. The camera at `[-272.4, 348]` is an estimated position on the opposite pavement of Silver Street `w4604369`. The game uses the regional frontage here. The four pins stay on their core buildings.
 
-The extract also tags `n1514568981` (`DAR-A`) near the Granary as a main gate. Darwin’s [accessibility guide](https://www.darwin.cam.ac.uk/members/accessibility/) describes a side entrance there for the Study Centre and gardens. The [2026 works notices](https://www.darwin.cam.ac.uk/construction-and-degasification-plans/) distinguish temporary access at Bradfield from the lodge on 31 August, describe barriers below the scaffolding on 28 September and report continuing Rayne works on 14 December. The preview omits temporary works. The walk ends across the street and makes no claim about access beyond check-in.
+The extract also tags `n1514568981` (`DAR-A`) near the Granary as a main gate. Darwin’s [accessibility guide](https://www.darwin.cam.ac.uk/members/accessibility/) describes a side entrance there for the Study Centre and gardens. The [2026 works notices](https://www.darwin.cam.ac.uk/construction-and-degasification-plans/) distinguish temporary access at Bradfield from the lodge on 31 August, describe barriers below the scaffolding on 28 September and report continuing Rayne works on 14 December. The model omits temporary works. The walk ends across the street and makes no claim about access beyond check-in.

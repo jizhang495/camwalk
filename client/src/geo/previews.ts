@@ -1,9 +1,9 @@
 import { destinations, exteriorEntrances, viewpoints } from './walkingRoute'
-import { regionalCourtViews, regionalStreetViews } from './regionalApproaches'
+import { regionalApproaches, regionalCourtViews, regionalStreetViews } from './regionalApproaches'
 import type { Vec2 } from './index'
 
-// Fixed eye-level views, rendered during asset preparation only. The map
-// displays the same scene that the player can reach on foot.
+// These cameras also set map pins, arrival headings and survey exclusions.
+// New cameras work without an image. Only the landmarks below get a preview.
 type Shot = { name: string; pos: Vec2; view: Vec2; pitch: number }
 export const streetViews: Shot[] = [
   ...viewpoints,
@@ -21,21 +21,52 @@ export const streetViews: Shot[] = [
   ...regionalCourtViews,
   ...regionalStreetViews,
 ]
-export const streetImage = (name: string) =>
-  '/atlas/views/' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.webp'
 
-// A room can show the actual entrance the walk uses. Keep the gate's name
-// and the exterior label so this never looks like a photograph of the room.
-const shots = new Set(streetViews.map((s) => s.name))
+// The order here is also the order for tools/atlas/render.mjs --street.
+// Select a specific stop rather than inferring an image from a shared entrance.
+export const landmarkNames = [
+  'King’s Parade',
+  'King’s College Chapel',
+  'Market Square',
+  'Cambridge Guildhall',
+  'Great St Mary’s',
+  'Senate House',
+  'Corpus Clock',
+  'St Bene’t’s Church',
+  'The Eagle',
+  'Old Cavendish Laboratory',
+  'Museum of Zoology',
+  'Museum of Archaeology and Anthropology',
+  'Sedgwick Museum of Earth Sciences',
+  'Pembroke College Old Court',
+  'Peterhouse',
+  'Queens’ College Old Gate',
+  'King’s College Bridge',
+  'Scudamore’s Mill Lane Punting Station',
+  'Clare College · Old Court',
+  'Trinity Great Gate',
+  'Wren Library',
+  'St John’s College Great Gate',
+  'Bridge of Sighs',
+  'Round Church',
+  'Kettle’s Yard',
+  'Cambridge University Library',
+  'Fitzwilliam Museum',
+  'Cambridge University Botanic Garden',
+  'Cambridge Railway Station',
+  'Cambridge Central Mosque',
+  'Norfolk Building, St Edmund’s College',
+]
+export const landmarkViews = landmarkNames.flatMap((name) => {
+  const shot = streetViews.find((s) => s.name === name) ?? regionalApproaches.find((s) => s.name === name)
+  if (!shot) return []
+  const src = '/atlas/views/' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.webp'
+  return [{ ...shot, src }]
+})
+
 export function streetPreview(name: string) {
+  const shot = landmarkViews.find((s) => s.name === name)
+  if (!shot) return
   const gate = exteriorEntrances.get(name)
-  // Court views have their own street-side cameras, even when several
-  // look towards the same gate. Indoor rooms share the gate's camera.
-  if (shots.has(name))
-    return {
-      src: streetImage(name),
-      subject: gate ?? name,
-      label: gate ? 'Exterior preview' : 'Street preview',
-    }
-  if (gate && shots.has(gate)) return { src: streetImage(gate), subject: gate, label: 'Entrance preview' }
+  return { src: shot.src, subject: gate ?? name, label: gate ? 'Exterior preview' : 'Street preview' }
 }

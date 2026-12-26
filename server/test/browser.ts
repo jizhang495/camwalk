@@ -368,6 +368,9 @@ async function cityMap(page: Page) {
   await search.fill('Sydney Street')
   await search.press('Enter')
   await dialog.getByText('Sidney Street', { exact: true }).first().waitFor()
+  assert.equal(await dialog.locator('.city-image').count(), 0)
+  await search.fill('Market Square')
+  await search.press('Enter')
   const preview = dialog.getByRole('button', { name: 'Toggle street preview' })
   await preview.click()
   const street = dialog.getByRole('button', { name: 'Close street preview' })
@@ -1552,47 +1555,46 @@ try {
   await field.press('Enter')
   await city.getByRole('button', { name: 'Clear waypoint' }).waitFor()
   await city.getByText('Old Cavendish Laboratory', { exact: true }).first().waitFor()
-  for (const [address, preview] of [
-    ['11 King Street', 'king-street-post-office'],
-    ['20 King Street', 'morresi'],
-    ['Tindalls', 'tindalls-art'],
-    ['Xu Zhimo', 'xu-zhimo-memorial'],
-    ['徐志摩', 'xu-zhimo-memorial'],
-    ['Xu Zhimo garden', 'xu-zhimo-memorial-garden'],
-    ['Alan Turing', 'scott-s-building-alan-turing-plaque'],
-    ['DNA', 'dna-double-helix-1953'],
-    ['Hitcham Cloister', 'pembroke-college-s-war-memorial'],
-    ['William Pitt', 'william-pitt-the-younger'],
-    ['Marlowe', 'christopher-marlowe-john-fletcher'],
-    ['Green Street', 'green-street'],
-    ['10 Green Street', 'cambridge-gin-laboratory'],
-    ['TK Maxx Green Street', 'tk-maxx-green-street-entrance'],
-    ['Bill’s', 'bill-s'],
-    ['White Stuff', 'white-stuff'],
-    ['Saint Andrews Street', 'st-andrew-s-street'],
-    ['60 St Andrew’s Street', 'santander'],
-    ['Grand Arcade', 'grand-arcade'],
-    ['Uniqlo', 'uniqlo'],
-    ['Department of Social Anthropology', 'social-anthropology'],
-    ['St Catharines College', 'st-catharine-s-college'],
-    ['13 Sidney Street', 'next'],
-    ['5A Rose Crescent', 'la-raza'],
-    ['31 Trinity Street', 'sagebrown'],
-    ['Anchor Pub', 'the-anchor'],
-    ['Caius Porters’ Lodge', 'gonville-caius-trinity-street-lodge'],
-    ['21 Hobson Street', 'central-cinema'],
-    ['71 Bridge Street', 'lilac-rose'],
-    ['Premier Inn', 'premier-inn-cambridge-city-centre'],
-    ['75 Trumpington Street', 'pembroke-college-mill-lane-gatehouse'],
-    ['Herschel Court', 'hershel-court'],
-    ['Halfmoon Steps', 'half-moon-steps'],
-    ['Fen Causeway', 'the-fen-causeway'],
+  for (const [address, destination] of [
+    ['11 King Street', 'King Street Post Office'],
+    ['20 King Street', 'Morresi'],
+    ['Tindalls', 'Tindalls Art'],
+    ['Xu Zhimo', 'Xu Zhimo memorial'],
+    ['徐志摩', 'Xu Zhimo memorial'],
+    ['Xu Zhimo garden', 'Xu Zhimo memorial garden'],
+    ['Alan Turing', 'Scott’s Building · Alan Turing plaque'],
+    ['DNA', 'DNA Double Helix 1953'],
+    ['Hitcham Cloister', 'Pembroke College’s War Memorial'],
+    ['William Pitt', 'William Pitt the Younger'],
+    ['Marlowe', 'Christopher Marlowe & John Fletcher'],
+    ['Green Street', 'Green Street'],
+    ['10 Green Street', 'Cambridge Gin Laboratory'],
+    ['TK Maxx Green Street', 'TK Maxx Green Street entrance'],
+    ['Bill’s', 'Bill’s'],
+    ['White Stuff', 'White Stuff'],
+    ['Saint Andrews Street', 'St Andrew’s Street'],
+    ['60 St Andrew’s Street', 'Santander'],
+    ['Grand Arcade', 'Grand Arcade'],
+    ['Uniqlo', 'UNIQLO'],
+    ['Department of Social Anthropology', 'Social Anthropology'],
+    ['St Catharines College', 'St Catharine’s College'],
+    ['13 Sidney Street', 'Next'],
+    ['5A Rose Crescent', 'La Raza'],
+    ['31 Trinity Street', 'SageBrown'],
+    ['Anchor Pub', 'The Anchor'],
+    ['Caius Porters’ Lodge', 'Gonville & Caius · Trinity Street Lodge'],
+    ['21 Hobson Street', 'Central Cinema'],
+    ['71 Bridge Street', 'Lilac Rose'],
+    ['Premier Inn', 'Premier Inn - Cambridge City Centre'],
+    ['75 Trumpington Street', 'Pembroke College · Mill Lane Gatehouse'],
+    ['Herschel Court', 'Hershel Court'],
+    ['Halfmoon Steps', 'Half-Moon Steps'],
+    ['Fen Causeway', 'The Fen Causeway'],
   ]) {
     await field.fill(address)
     await field.press('Enter')
-    const shot = city.locator('img[src="/atlas/views/' + preview + '.webp"]').first()
-    await shot.waitFor()
-    await shot.evaluate((img: HTMLImageElement) => img.decode())
+    await city.locator('.city-selection').getByText(destination, { exact: true }).waitFor()
+    assert.equal(await city.locator('.city-image, img[src^="/atlas/views/"]').count(), 0, address)
   }
   for (const [name, entrance] of [
     ['Fen Causeway', 'Lammas Land footway'],
@@ -1611,9 +1613,12 @@ try {
     await field.press('Enter')
     await city.locator('.city-selection').getByText(entrance, { exact: true }).waitFor()
   }
+  assert.equal(await city.locator('.city-image').count(), 0)
+  await field.fill('King’s College Chapel')
+  await field.press('Enter')
   await city.getByRole('button', { name: 'Toggle street preview' }).click()
   const entranceView = city.getByRole('button', { name: 'Close street preview' })
-  await entranceView.getByText('Whewell’s Court, Trinity College · Entrance preview').waitFor()
+  await entranceView.getByText('King’s College Chapel · Street preview').waitFor()
   await entranceView.locator('img').evaluate((img: HTMLImageElement) => img.decode())
   await entranceView.click()
   await a.keyboard.press('Escape')

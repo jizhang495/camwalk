@@ -402,7 +402,7 @@ test('Photographed landmarks have clear landing points and walking routes from K
     assert.ok(path.length && distance(path.at(-1)!, pos) < 1.5, name)
   }
 })
-test('Every registered street preview has a directory approach facing its subject', () => {
+test('Every registered street camera has a directory approach facing its subject', () => {
   for (const shot of streetViews) {
     const stop = resolveWaypoint(shot.name)
     assert.ok(stop, shot.name)
@@ -1170,7 +1170,7 @@ test('Free School Lane has a separate Social Anthropology door south of Old Cave
   assert.deepEqual(publicApproach(entrance.point), department.pos)
   assert.deepEqual(publicApproach([110, 89]), department.pos)
   assert.notDeepEqual(department.pos, resolveWaypoint('Old Cavendish Laboratory')?.pos)
-  assert.equal(streetPreview(department.name)?.label, 'Street preview')
+  assert.equal(streetPreview(department.name), undefined)
   assertGuidedWalk(destinations.parade, department.pos, 5.5, department.name)
 })
 
@@ -1613,7 +1613,7 @@ test('Auto-walk stops at an unexpected wall without adjusting the view', () => {
   }
 })
 
-test('Fixed survey and street preview cameras sit above the same floor as the player', () => {
+test('Fixed survey and street cameras sit above the same floor as the player', () => {
   for (const { name, pos } of [...sample, ...streetViews]) {
     const [x, z] = pos
     const floor = probeFloor(world, R, x, z)

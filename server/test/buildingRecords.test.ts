@@ -7,7 +7,7 @@ import heights from '../../client/src/geo/heights.json'
 import { views } from '../../tools/blocks/views'
 import { andrewFronts } from '../../client/src/geo/stAndrews'
 import { frontageAddresses } from '../../client/src/geo/frontageNodes'
-import { streetImage, streetViews } from '../../client/src/geo/previews'
+import { streetViews } from '../../client/src/geo/previews'
 import { loadCatalogue, parseSiteNotes, searchBuildings } from '../../tools/buildings/records'
 
 const catalogue = loadCatalogue()
@@ -34,7 +34,7 @@ test('Shared storefronts remain discoverable by address and use the individual g
     const camera =
       building.name === name && building.model
         ? building.model
-        : building.approaches.find((a) => a.image === streetImage(name))
+        : building.approaches.find((a) => a.name === name)
     assert.deepEqual(camera?.pos, site.pos, name)
     assert.deepEqual(camera?.view, site.view, name)
   }

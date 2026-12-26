@@ -5,7 +5,7 @@ import { city } from '../../client/src/geo'
 import { entranceViews, sharedEntrances } from '../../client/src/geo/indoorStops'
 import { crippsApproach, landmarkSites } from '../../client/src/geo/landmarkSites'
 import { addressLabels, physicalPosition, sites } from '../../client/src/geo/mapLabels'
-import { streetImage, streetPreview, streetViews } from '../../client/src/geo/previews'
+import { streetPreview, streetViews } from '../../client/src/geo/previews'
 import {
   arrivalViews,
   destinations,
@@ -21,7 +21,7 @@ import { assertGuidedWalk, openCity, player, world } from './walkWorld'
 
 openCity()
 
-test('Indoor destinations keep their pins and preview the shared exterior entrance', () => {
+test('Indoor destinations keep their pins and face the shared gate without inheriting its image', () => {
   // A missing OSM feature or renamed camera must not silently drop a room.
   assert.ok(exteriorStops.length >= 164)
   for (const { entrance, rooms } of sharedEntrances) {
@@ -30,7 +30,7 @@ test('Indoor destinations keep their pins and preview the shared exterior entran
   for (const { name, pos, aliases } of entranceViews) {
     const gate = resolveWaypoint(name)!
     assert.deepEqual(gate.pos, pos, name)
-    assert.ok(streetPreview(name), name)
+    assert.deepEqual(streetViews.find((v) => v.name === name)?.pos, pos, name)
     for (const alias of aliases) assert.deepEqual(resolveWaypoint(alias), gate, alias)
     assertGuidedWalk(destinations.parade, pos, 5.5, name)
   }
@@ -46,11 +46,7 @@ test('Indoor destinations keep their pins and preview the shared exterior entran
       sites.some((s) => s.name === name),
       name
     )
-    assert.deepEqual(streetPreview(name), {
-      subject: gate.name,
-      src: streetImage(gate.name),
-      label: 'Entrance preview',
-    })
+    assert.equal(streetPreview(name), undefined, name)
     for (const alias of aliases) assert.deepEqual(resolveWaypoint(alias), place, alias)
     const to = safeLanding(world, R, player, pin)!
     assert.deepEqual([to.x, to.z], gate.pos, name)

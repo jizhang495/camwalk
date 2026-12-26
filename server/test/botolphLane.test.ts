@@ -25,7 +25,7 @@ test('Botolph Lane and Pembroke Street use opposite entrances to one outline', (
     const views = streetViews.filter((v) => v.name === name)
     assert.equal(views.length, 1)
     assert.deepEqual(views[0].pos, pos)
-    assert.equal(streetPreview(name)?.subject, name)
+    assert.equal(streetPreview(name), undefined, name)
     for (const alias of aliases) {
       const place = resolveWaypoint(alias)!
       assert.deepEqual(place, { name, pos })

@@ -1,7 +1,7 @@
 // Exercise the game's real directory and collision surfaces without starting
 // a multiplayer session. A route plan only tests connectivity, not appearance.
 import { existsSync } from 'node:fs'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import R from '@dimforge/rapier3d-compat'
 import { city, type Vec2 } from '../../client/src/geo/index'
 import {
@@ -15,7 +15,8 @@ import {
   walkingOptions,
 } from '../../client/src/geo/walkingRoute'
 import { sites, physicalPosition, mapLink } from '../../client/src/geo/mapLabels'
-import { streetImage, streetPreview, streetViews } from '../../client/src/geo/previews'
+import { checkLandmarks } from './landmarks'
+import { landmarkNames, landmarkViews, streetViews } from '../../client/src/geo/previews'
 import { crippsApproach } from '../../client/src/geo/landmarkSites'
 import { attachWalkSurfaces } from './walkSurfaces.mjs'
 import { safeLanding } from '../../client/src/three/navigation'
@@ -38,9 +39,9 @@ function inspect() {
     const { name, pos } = place
     const site = sites.find((s) => s.name === name)
     const shot = streetViews.find((v) => v.name === name)
-    const photo = shot ? streetImage(name) : null
+    const landmark = landmarkViews.find((v) => v.name === name)
+    const photo = landmark?.src ?? null
     const entrance = exteriorStops.find((s) => s.name === name)?.gate
-    const entrancePhoto = entrance && streetPreview(name)?.src
     const pin = physicalPosition(place)
     const landing = safeLanding(world, R, actor, pos)
     const { path: route, gate } = walkingOptions(destinations.parade, place)
@@ -54,13 +55,10 @@ function inspect() {
     if (shift !== null && shift > 2) flags.push('Landing over 2 m away')
     if (!walk) flags.push('No route from Parade')
     if (gap !== null && gap > 2) flags.push('Walk ends over 2 m away')
-    const preview = entrance ? entrancePhoto : photo
-    if ((entrance || shot) && (!preview || !existsSync('client/public' + preview)))
-      flags.push('Missing preview')
+    if (photo && !existsSync('client/public' + photo)) flags.push('Missing preview')
     if (name === crippsApproach.name || name === 'Museum of Zoology' || exteriorEntrances.has(name))
       flags.push('Exterior only')
-    else if (!shot && site) flags.push('No dedicated preview')
-    const camera = entrance ?? shot
+    const camera = entrance ?? shot ?? landmark
     if (camera && landing) {
       const expected = Math.atan2(landing.x - camera.view[0], landing.z - camera.view[1])
       if (landing.yaw === undefined || Math.cos(landing.yaw - expected) < Math.cos(Math.PI / 12))
@@ -76,7 +74,6 @@ function inspect() {
       photo,
       entrance: exteriorEntrances.get(name),
       walkAlternative: gate?.name,
-      entrancePhoto,
       landing: landing ? [landing.x, landing.z] : null,
       shift,
       gap,
@@ -93,11 +90,17 @@ const rows = (() => {
 })()
 const counts: Record<string, number> = {}
 for (const row of rows) for (const flag of row.flags) counts[flag] = (counts[flag] ?? 0) + 1
+const previewErrors = checkLandmarks(
+  landmarkNames,
+  landmarkViews,
+  rows.map((r) => r.name),
+  await readdir('client/public/atlas/views')
+)
 const report = {
   total: rows.length,
   memorials: rows.filter((x) => x.memorial).length,
   previews: rows.filter((x) => x.photo).length,
-  entrancePreviews: rows.filter((x) => x.entrancePhoto).length,
+  previewErrors,
   counts,
   rows,
 }
@@ -114,15 +117,15 @@ console.log(
   report.memorials,
   'memorials,',
   report.previews,
-  'preview targets,',
-  report.entrancePreviews,
-  'shared entrance previews',
+  'landmark previews',
   counts
 )
 console.log(
   'Open test-results/destinations.html to review checks offline. Raw data in test-results/destinations.json'
 )
+for (const error of previewErrors) console.error(error)
 if (
+  previewErrors.length ||
   counts['Missing preview'] ||
   counts['Name conflict'] ||
   counts['No safe landing'] ||
