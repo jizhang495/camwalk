@@ -66,6 +66,8 @@ function pitch(k: Kit) {
 // the collision line but retain the detached-looking pier and vent row.
 function end(k: Kit, side: number) {
   k.at(side * 11.975, 0, 0, (side * Math.PI) / 2, () => {
+    // Lay courses along the short end in metres, independent of the long shell.
+    panel(k, 0, 1.17, 0.014, 9.64, 3.24, shade)
     k.box(-side * 4.65, 1.17, 0.127, 0.81, 3.24, 0.298, cream)
     k.box(side * 3.57, 1.17, 0.114, 2.97, 3.24, 0.28, cream)
     for (let i = 0; i < 4; i++) panel(k, side * (2.91 + 0.49 * i), 2.153, 0.269, 0.078, 0.08, '#4b453a')

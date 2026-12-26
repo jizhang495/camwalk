@@ -41,10 +41,10 @@ function edges(k: Kit, ring: Vec2[], paint: (i: number, w: number) => void) {
   })
 }
 
-function tower(k: Kit, ring: Vec2[], front: number) {
+function tower(k: Kit, ring: Vec2[], front: number, gardenSide?: number) {
   cap(k, ring, top)
   edges(k, ring, (i, w) => {
-    panel(k, 0, (top + deck) / 2, 0, w, top - deck, i === front - 1 ? chalk : buff)
+    panel(k, 0, (top + deck) / 2, 0, w, top - deck, i === gardenSide ? chalk : buff)
     if (i !== front) return
     const n = Math.round(w / 3.7)
     for (let j = 0; j < n; j++) {
@@ -216,7 +216,7 @@ export default {
     edges(k, west, (i, w) => panel(k, 0, (top + deck) / 2, 0, w, top - deck, i >= 10 ? chalk : buff))
     tower(k, [p[6], p[7], p[8], p[9], q[7], q[8], q[9]], 2)
     const along = (a: Vec2, b: Vec2, t: number): Vec2 => [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]
-    tower(k, [p[13], p[14], q[4], along(q[4], q[5], 3 / 21), along(p[12], p[13], 19 / 24)], 4)
+    tower(k, [p[13], p[14], q[4], along(q[4], q[5], 3 / 21), along(p[12], p[13], 19 / 24)], 4, 3)
     bridges(k, q)
     southBridges(k, p)
     edges(k, p, (i, w) => {
