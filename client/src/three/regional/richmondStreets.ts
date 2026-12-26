@@ -264,6 +264,31 @@ export const corners = {
   parkEast: turn([parade, wide(1.85), 51.2, -1], [johns, kerbs.johnsEast, 6.4, -1], 2.6),
 }
 
+/**
+ * Richmond Terrace turns into Park Parade round No. 28, before the old pub and the green:
+ * https://www.geograph.org.uk/photo/7841013 (20 March 2024) and /photo/767914 (14 April 2008).
+ */
+const northEnd: Record<'inner' | 'outer' | 'green', Vec2[]> = {
+  inner: [
+    [86.6, -820.3],
+    [85.2, -820.5],
+    [83.4, -820.1],
+    [81.8, -818.9],
+  ],
+  outer: [
+    [76, -822.4],
+    [77.4, -824.4],
+    [79.5, -825.9],
+    [82, -826.8],
+  ],
+  green: [
+    [85.2, -826.8],
+    [87.4, -825.8],
+    [89, -824.3],
+    [89.7, -822.6],
+  ],
+}
+
 /** Pavement from its kerb to the walls behind it, both from left to right as seen from the road. */
 export type Paved = {
   kerb: Vec2[]
@@ -278,11 +303,15 @@ export const pavements: Record<string, Paved[]> = {
   richmondTerrace: [
     {
       kerb: [
+        ...northEnd.inner,
         ...run(terrace, kerbs.terraceEast, 105, 7),
         ...corners.west,
         ...run(lane, kerbs.laneNorth, 22, 5.5),
       ],
       back: [
+        [85.3, -819.4],
+        [84.2, -819],
+        [82.9, -818],
         ...run(terrace, backs.terraceEast, 105, 5),
         [32.9, -727.6],
         ...run(lane, backs.laneNorth, 24, 5.5),
@@ -297,6 +326,7 @@ export const pavements: Record<string, Paved[]> = {
         ...run(lane, kerbs.laneSouth, 8.6, 23.5),
         ...corners.alley,
         ...run(terrace, kerbs.terraceWest, 7, 105),
+        ...northEnd.outer,
       ],
       back: [
         ...run(lane, backs.laneSouth, 9.2, 27),
@@ -306,10 +336,21 @@ export const pavements: Record<string, Paved[]> = {
         [23, -728],
         [26, -729.7],
         ...run(terrace, backs.terraceWest, 3.6, 105),
+        // Along the front of the old pub to the cycle path of Jesus Green.
+        [74.2, -822.2],
+        [79.1, -832.4],
+        [82.1, -832.4],
       ],
       yaw: terrace.yaw(50),
       finish: 'blocks',
       drops: [[26, -725.4], on(terrace, kerbs.terraceWest, 12.7), on(terrace, kerbs.terraceWest, 29)],
+    },
+    // Narrow strip against the green, east of the cycle path.
+    {
+      kerb: northEnd.green,
+      back: northEnd.green.map(([x, z]): Vec2 => [x + 0.35, z - 0.4]),
+      yaw: 0,
+      finish: 'blocks',
     },
   ],
   johnsRoad: [
@@ -402,7 +443,12 @@ export const pavements: Record<string, Paved[]> = {
 
 /** Tar from kerb to kerb. The corners belong to New Park Street. */
 export const roads: Record<string, Vec2[]> = {
-  richmondTerrace: [...pavements.richmondTerrace[0].kerb, ...pavements.richmondTerrace[1].kerb],
+  richmondTerrace: [
+    ...pavements.richmondTerrace[0].kerb,
+    ...pavements.richmondTerrace[1].kerb,
+    [83.6, -827],
+    ...northEnd.green,
+  ],
   johnsRoad: [...pavements.johnsRoad[0].kerb, ...pavements.johnsRoad[1].kerb],
   newParkStreet: [
     ...pavements.newParkStreet[3].kerb.slice(0, -1),
@@ -429,7 +475,7 @@ export const yellow: Record<string, Vec2[][]> = {
   richmondTerrace: [
     pavements.richmondTerrace[0].kerb,
     marks(terrace, kerbs.terraceWest, 8, 31.6),
-    marks(terrace, kerbs.terraceWest, 80, 105),
+    [...marks(terrace, kerbs.terraceWest, 80, 105), ...northEnd.outer],
   ],
   johnsRoad: [
     pavements.johnsRoad[0].kerb,

@@ -58,7 +58,10 @@ export const flank: Vec2[] = [
   terrace.at(96.4, 3.9),
   [79.75, -811],
   [86.4, -816.1],
-  [85.6, -817.2],
+  [87, -817],
+  [85.3, -819.4],
+  [84.2, -819],
+  [82.9, -818],
   terrace.at(105, 4.5),
 ]
 export const alleyHedge: Vec2[] = [
@@ -67,9 +70,9 @@ export const alleyHedge: Vec2[] = [
 ]
 
 export default {
-  bounds: [20, -823, 85, -711],
-  ways: ['w362280437', 'w51558675'],
-  unraised: ['w362280437', 'w51558675'],
+  bounds: [20, -833, 91, -711],
+  ways: ['w362280437', 'w51558675', 'w1502443935'],
+  unraised: ['w362280437', 'w51558675', 'w1502443935'],
   // A small tree leans over the wall in 2008. Its kind is not known.
   trees: [[73.7, -800.6, 5.6, 3.8]],
   walls: [
