@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { cover, oriel, pipe, rect, side, stairs, type Side, type Stair } from '../regional/beaulandsFlats'
+import { at, cover, oriel, pipe, rect, side, stairs, type Side, type Stair } from '../regional/beaulandsFlats'
 import type { Plane } from '../regional/homePlan'
 import { frameOn, onPlan } from '../regional/planBlocks'
 import type { BuildingDetail } from './types'
@@ -24,7 +24,6 @@ const north: Plane = [0, -0.39, 7.8],
 const up: Plane = [0.345, 0, 9.441],
   down: Plane = [-0.36, 0, 9.157]
 const tower: Plane = [0.36, 0, 10.82]
-const at = ([a, b, c]: Plane, u: number, v: number) => a * u + b * v + c
 // Lines of the outline.
 const [w0, w1, w2, w3, w4] = [-12.16, -8.22, -7.78, -4.12, -3.67],
   [e1, e2, e3] = [3.6, 6.94, 8.45],

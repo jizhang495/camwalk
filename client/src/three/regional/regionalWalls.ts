@@ -2,6 +2,7 @@ import { catharineSolids } from './catharinePlan'
 import { annsCourtSolids } from './annsCourtPlan'
 import { annsLibrarySolids } from './annsLibraryPlan'
 import { ashbySolids } from './ashbyPlan'
+import { beaulandsSolids } from './beaulandsPlan'
 import { belvoirBoatSolids } from './belvoirBoatsPlan'
 import { boathouseSolids } from './boathousePlan'
 import { castleEndSolids } from './castleEndPlan'
@@ -90,7 +91,8 @@ export const districtWalls: Record<string, Solid[]> = {
 // The cloister of Jesus College stands on piers, and a low wall bounds Outer Court.
 // The corner houses of Kimberley Road and Aylestone Road have walls, gates and posts.
 // The college boathouses by Victoria Bridge have outside stairs, a rack and low walls.
-// St Catharine’s has an iron stair, a flagpole and a fence beside the lane.
+// St Catharine’s has an iron stair, a flagpole and a fence beside the lane, and
+// First and Third Trinity two outside stairs. The flats behind them have open stairs.
 // The houses at the end of Banhams Close reach past their outline and have hedges.
 // A yard, a gate and a notice board stand beside the Unitarian Church.
 // Victoria Street has yard wings which the map leaves out and the railings of Christ's Court.
@@ -125,6 +127,7 @@ export const regionalWalls = [
   ...boathouseSolids,
   ...jesusSolids,
   ...belvoirBoatSolids,
+  ...beaulandsSolids,
   ...kimberleyBoatSolids,
   ...unitarianSolids,
   ...victoriaSolids,

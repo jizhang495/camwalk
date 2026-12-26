@@ -25,7 +25,6 @@ import {
   type Look,
   type Point,
 } from '../regional/defrevilleParts'
-import { sheet } from '../regional/homeFinish'
 import { pantiles } from '../regional/memorialCourt'
 import { downpipe } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'

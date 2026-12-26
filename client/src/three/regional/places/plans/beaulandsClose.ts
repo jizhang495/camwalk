@@ -48,14 +48,10 @@ export function beside(right: number, from = 0, to = axis.length - 1): Vec2[] {
 }
 /** Point on the kerb at one longitude, for the level stretch east of De Freville Avenue. */
 export function kerbAt(x: number, right = half): Vec2 {
-  const line = beside(right, 7)
-  const i = Math.max(
-    1,
-    Math.min(
-      line.length - 1,
-      line.findIndex((p) => p[0] >= x)
-    )
-  )
+  const line = beside(right, 7),
+    next = line.findIndex((p) => p[0] >= x)
+  // Past either end the line runs straight on.
+  const i = next < 0 ? line.length - 1 : Math.max(1, next)
   const [a, b] = [line[i - 1], line[i]]
   return [x, a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0])]
 }

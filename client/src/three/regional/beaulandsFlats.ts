@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { walkHeight } from '../walkHeight'
+import { landingDeep } from './beaulandsPlan'
 import { coat, flat, panel, shaded, sheet, type Coat } from './homeFinish'
 import { casement } from './homeFronts'
 import { heightAt, toWorld, type Plane } from './homePlan'
@@ -175,6 +176,8 @@ export function cover(
     crest(k, [p[0], y(p), p[1]], [q[0], y(q), q[1]], '#584840', 0.09)
   }
 }
+/** Height of a roof over a place. */
+export const at = (plane: Plane, u: number, v: number) => heightAt(plane, [u, v])
 export const rect = (u0: number, u1: number, v0: number, v1: number): Vec2[] => [
   [u0, v0],
   [u1, v0],
@@ -240,7 +243,7 @@ export function stairs(bed: Bed, s: Stair) {
   const { k, frame, level } = bed
   const { from, to, depth, flight, hand, floors, hood } = s
   const wide = Math.hypot(to[0] - from[0], to[1] - from[1])
-  const back = 1.15,
+  const back = landingDeep,
     half = 1.1,
     run = depth - back - half
   const inner = hand === 'left' ? flight : wide - flight,

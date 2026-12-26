@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { bulkhead, concrete, joints, shield, steelWindow, trim, tube } from '../regional/belvoirBoats'
-import { trinity } from '../regional/belvoirBoatsPlan'
+import { trinity, trinityStairs } from '../regional/belvoirBoatsPlan'
 import {
   boatDoor,
   flagpole,
@@ -423,8 +423,7 @@ function wing(k: Kit, foot: number, grade: (u: number, v: number) => number) {
   k.box(r + 0.15, lip - 0.03, -(stop + back) / 2, 0.1, 0.1, back - stop, '#7d8386')
 
   // White rails round the terrace, the landing at its side and the stair down to the grass.
-  const land = { u: 24.15, v: [2.85, 5.05] as Vec2 },
-    walk = 23.6
+  const { landing: land, u: walk, foot: end } = trinityStairs.right
   slab(k, [r, land.u], land.v, terrace + 0.02, 0.1, '#b4b8b6')
   for (const v of land.v) slab(k, [r, land.u], [v - 0.05, v + 0.05], terrace + 0.03, 0.2, white)
   slab(k, [land.u - 0.06, land.u + 0.04], land.v, terrace + 0.03, 0.2, white)
@@ -440,19 +439,17 @@ function wing(k: Kit, foot: number, grade: (u: number, v: number) => number) {
   railing(k, [r - 0.1, terrace, land.v[1]], [walk - 0.55, terrace, land.v[1]], rails)
   railing(k, [r - 0.1, terrace, land.v[1]], [r - 0.1, terrace, stop - 0.1], rails)
   railing(k, [r - 0.1, terrace, stop - 0.1], [m + 0.1, terrace, stop - 0.1], rails)
-  const down: Point = [walk, grade(walk, 9.4), 9.4]
-  flight(k, down, [walk, terrace, land.v[1]], 1, '#9ba1a3', '#8b9092')
+  const down: Point = [walk, grade(walk, end), end]
+  flight(k, down, [walk, terrace, land.v[1]], trinityStairs.right.wide, '#9ba1a3', '#8b9092')
   for (const s of [-0.5, 0.5])
     railing(k, [walk + s, down[1], down[2]], [walk + s, terrace, land.v[1]], { ...rails, bay: 1.6 })
 }
 
 function leftStair(k: Kit, grade: (u: number, v: number) => number) {
-  const u = 0.55,
-    head = 8.55,
-    end = 10.6,
+  const { u, wide, foot: start, head, end } = trinityStairs.left,
     y = 3.25
-  const foot: Point = [u, grade(u, 3.1), 3.1]
-  flight(k, foot, [u, y, head], 0.96, steel, '#7b8287')
+  const foot: Point = [u, grade(u, start), start]
+  flight(k, foot, [u, y, head], wide, steel, '#7b8287')
   slab(k, [0.05, l], [head, end], y + 0.02, 0.12, steel)
   for (const v of [head + 0.1, end - 0.1])
     k.box(0.1, (grade(0.1, v) + y) / 2, -v, 0.09, y - grade(0.1, v), 0.09, steel)
@@ -540,7 +537,7 @@ const model: BuildingDetail = {
   id: 'w13988443',
   name: 'First and Third Trinity Boathouse',
   aliases: ['1st & 3rd Trinity Boat Club', 'Trinity College Boathouse'],
-  view: [846, -794, 864, -823.5, 4],
+  view: [846, -794, 864.7, -824.6, 4],
   wall: cream.tint,
   roof: slate.tint,
   eaves,

@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
-import { cover, doorOn, flight, pipe, rect, side, type Flight, type Side } from '../regional/beaulandsFlats'
+import { at, cover, doorOn, flight, pipe, rect, side, type Side } from '../regional/beaulandsFlats'
+import { eastFlights, origins } from '../regional/beaulandsPlan'
 import type { Plane } from '../regional/homePlan'
 import { frameOn, onPlan } from '../regional/planBlocks'
 import type { BuildingDetail } from './types'
@@ -25,7 +26,6 @@ const north: Plane = [0, -0.385, 5.22],
   /** The arm at the very end rises to the east, and a low hip closes the roofs before it. */
   end: Plane = [0.41, 0, 4.11],
   hip: Plane = [-0.5, 0, 10.035]
-const at = ([a, b, c]: Plane, u: number, v: number) => a * u + b * v + c
 const [w0, w1, w2, w3, w4, w5, w6] = [0, 1.7, 4.48, 3.68, 1.31, -1.21, 3.17],
   [e1, e2, e3, e4] = [9.47, 11.6, 8.95, 7.87],
   crown = 7.87
@@ -170,57 +170,13 @@ const above: Side[] = [
   { from: [e4, n3], to: [3.4, n3], under: [end], floors: 0, foot: 5.35 },
 ]
 export const walls = [...outside, ...above]
-/** The stairs rise in the open, one at each entrance. */
-export const flights: Flight[] = [
-  {
-    foot: [10.98, 0.2],
-    head: [10.98, -3.6],
-    wide: 1.1,
-    landing: [e1 + 0.02, e2, n1 + 0.02, -3.6],
-    guards: [
-      [
-        [e1 + 0.06, -3.62],
-        [10.4, -3.62],
-      ],
-      [
-        [e2 - 0.05, -3.62],
-        [e2 - 0.05, n1 + 0.08],
-      ],
-    ],
-    posts: [
-      [e2 - 0.08, -3.68],
-      [e1 + 0.1, -3.68],
-    ],
-  },
-  {
-    foot: [9.75, -24.9],
-    head: [9.75, -21.1],
-    wide: 1.1,
-    landing: [e3 + 0.02, 10.4, -21.1, n2 - 0.02],
-    guards: [
-      [
-        [10.35, -21.08],
-        [10.35, n2 - 0.06],
-      ],
-    ],
-    posts: [
-      [10.32, -21.02],
-      [10.32, n2 - 0.1],
-    ],
-  },
-]
-export const origin: [Vec2, Vec2] = [
-  [1020.1, -810.5],
-  [1029.5, -809.5],
-]
-
 const lip = 0.06
 const block: BuildingDetail = {
   id: 'w93136313',
   name: 'Beaulands Close flats, east block',
   view: [1007.4, -795.6, 1022.4, -803.4, 3],
   mass(k, b) {
-    onPlan(k, b, frameOn(...origin), 5, (bed) => {
+    onPlan(k, b, frameOn(...origins.w93136313), 5, (bed) => {
       for (const s of walls) side(bed, s)
       const verge = (p: Vec2, q: Vec2): [Vec2, Vec2] => [p, q]
       cover(
@@ -261,7 +217,8 @@ const block: BuildingDetail = {
       )
       cover(bed, rect(e4, e3 + lip, n3 - lip, v5 + lip), [river, hip])
       cover(bed, rect(w6 - lip, e4 + lip, v7 - lip, n3 + lip), [end], [verge([w6, v7], [e4, v7])])
-      for (const f of flights) flight(bed, f)
+      // The stairs rise in the open, one at each entrance.
+      for (const f of eastFlights) flight(bed, f)
       for (const floor of [0, 1]) {
         doorOn(bed, [e2, n1], [e1, n1], 1.5, floor)
         doorOn(bed, [e1, n1], [e1, 0], floor ? 0.85 : 3.4, floor)

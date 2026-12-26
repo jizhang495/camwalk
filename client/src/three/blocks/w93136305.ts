@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
-import { cover, oriel, pipe, rect, side, stairs, type Side, type Stair } from '../regional/beaulandsFlats'
+import { at, cover, oriel, pipe, rect, side, stairs, type Side } from '../regional/beaulandsFlats'
+import { origins, recesses } from '../regional/beaulandsPlan'
 import type { Plane } from '../regional/homePlan'
 import { frameOn, onPlan } from '../regional/planBlocks'
 import type { BuildingDetail } from './types'
@@ -28,7 +29,6 @@ const [u1, u2, u3, u4, u5, u6, end] = [4.05, 7.47, 8.31, 11.33, 15.61, 18.8, 20.
 const [v0, v1, v2, v3, v4, v5, v6, top] = [0, -1.23, -4.1, -5.56, -0.24, 3.61, 4.1, 8.62],
   back = 5,
   ridge = 4.79
-const at = ([a, b, c]: Plane, u: number, v: number) => a * u + b * v + c
 
 const outside: Side[] = [
   // Two storeys at the west end.
@@ -159,27 +159,13 @@ const above: Side[] = [
   { from: [u4, v2], to: [u4, back], under: at(high, u4, 0), floors: 0, foot: 9.2, boarded: 9.44 },
 ]
 export const walls = [...outside, ...above]
-export const recess: Stair = {
-  from: [mouth, 8.5],
-  to: [u3, 8.5],
-  depth: 8.5 - back,
-  flight: 1.5,
-  hand: 'left',
-  floors: 3,
-  hood: [8.4, 7.55],
-}
-export const origin: [Vec2, Vec2] = [
-  [945.1, -806.5],
-  [949.1, -807],
-]
-
 const lip = 0.06
 const block: BuildingDetail = {
   id: 'w93136305',
   name: 'Beaulands Close flats, block by the boathouses',
   view: [945.8, -826.6, 954.6, -812.4, 4.4],
   mass(k, b) {
-    onPlan(k, b, frameOn(...origin), 5, (bed) => {
+    onPlan(k, b, frameOn(...origins.w93136305), 5, (bed) => {
       for (const s of walls) side(bed, s)
       cover(
         bed,
@@ -270,7 +256,7 @@ const block: BuildingDetail = {
           ],
         ]
       )
-      stairs(bed, recess)
+      stairs(bed, recesses.w93136305)
       oriel(bed, [u5, v3], [u5, v4], 3.6, 2, at(down, u5, 0))
       pipe(bed, [u5, v3], [u5, v4], 5.1, 7.5)
       pipe(bed, [end, top], [mouth, top], 8.3, 7.9)

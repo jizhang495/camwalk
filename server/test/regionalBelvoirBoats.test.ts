@@ -14,8 +14,16 @@ import flats, { walls } from '../../client/src/three/blocks/w93136311'
 import low, { walls as lowWalls } from '../../client/src/three/blocks/w93136313'
 import { Kit } from '../../client/src/three/kit'
 import { windowsOn } from '../../client/src/three/regional/beaulandsFlats'
-import { belvoirBoatSolids, boatFrame, catharineFence } from '../../client/src/three/regional/belvoirBoatsPlan'
+import { beaulandsSolids } from '../../client/src/three/regional/beaulandsPlan'
+import {
+  belvoirBoatSolids,
+  boatFrame,
+  catharine as catharineWalls,
+  catharineFence,
+  trinity as trinityWalls,
+} from '../../client/src/three/regional/belvoirBoatsPlan'
 import { roofHeight } from '../../client/src/three/regional/homePlan'
+import { kerbAt } from '../../client/src/three/regional/places/plans/beaulandsClose'
 import { streetClear } from '../../client/src/three/streetPlan'
 
 type Point = [number, number, number]
@@ -169,8 +177,26 @@ test('The river path passes both boathouses, and the fence and the stairs stop a
       assert.ok(streetClear(x, z, 0.5), `river path at ${x.toFixed(1)}, ${z.toFixed(1)}`)
     }
   }
-  for (const s of belvoirBoatSolids) assert.ok(!streetClear(...s.centre, 0.1), s.id)
+  for (const s of [...belvoirBoatSolids, ...beaulandsSolids]) assert.ok(!streetClear(...s.centre, 0.1), s.id)
   assert.ok(streetClear(...boatFrame('catharine')(catharineFence.u + 1, 6), 0.4))
+})
+
+test('The hard is open up to the doors of the boathouses', () => {
+  // The spiral stair of the second house stands further along its front.
+  for (const [id, { l, m, face }] of [
+    ['trinity', trinityWalls],
+    ['catharine', catharineWalls],
+  ] as const)
+    for (const part of [0.2, 0.4, 0.6]) {
+      const u = l + (m - l) * part
+      assert.ok(streetClear(...boatFrame(id)(u, face - 0.4), 0.33), `${id} at ${u.toFixed(1)}`)
+      assert.ok(!streetClear(...boatFrame(id)(u, face + 0.2), 0.1), `${id} is open at ${u.toFixed(1)}`)
+    }
+})
+
+test('The kerb of Beaulands Close runs straight on past its last point', () => {
+  const rise = (x: number) => kerbAt(x + 0.1)[1] - kerbAt(x)[1]
+  assert.ok(Math.abs(rise(1040) - rise(1030)) < 1e-6)
 })
 
 for (const way of ['w882173868', 'w882173867', 'w882173866', 'w882173857'])

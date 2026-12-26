@@ -17,6 +17,8 @@ import { boatRings } from './kimberleyBoatsPlan'
 import { richmondCeilings, richmondRings } from './richmondYards'
 import { kimberleyRings } from './kimberleyCorners'
 import { oneAndTwoRing } from './emmanuelRoadPlan'
+import { beaulandsRings } from './beaulandsPlan'
+import { belvoirRings } from './belvoirBoatsPlan'
 import { hostel, hostelWidth, house, houseWidth, railedRing } from './parkerCollegePlan'
 import { sevenARing } from './parkerPlan'
 import { davyRings } from './davyPlan'
@@ -68,13 +70,18 @@ if (lab.length === 10)
     mott,
     lab.filter((_, i) => i !== 3 && i !== 4)
   )
+// Two college boathouses stand behind their outlines on the river.
+for (const [id, ring] of belvoirRings) openRings.set(id, ring)
+// The stairs of three of the flats in Beaulands Close stand in deeper recesses.
+for (const [id, ring] of beaulandsRings) openRings.set(id, ring)
 // The street fronts of two Emmanuel College buildings stand behind railings.
 openRings.set('w161131065', railedRing(points('w161131065'), hostel, hostelWidth))
 openRings.set('w161131061', railedRing(points('w161131061'), house, houseWidth))
 // 1 and 2 Emmanuel Road and 7A Parker Street stand behind a paved strip inside their outlines.
 openRings.set('w171463863', oneAndTwoRing(points('w171463863')))
 openRings.set('w171463868', sevenARing(points('w171463868')))
-// The corner shop and 17 Aylestone Road stand beside the place where the map has them.
+// The corner shop, 17 and 21 Aylestone Road stand beside the place where the map has them,
+// and the court of 92 Kimberley Road is open.
 for (const [id, ring] of kimberleyRings) openRings.set(id, ring)
 // The corners below the turrets of Richmond Terrace and St John's Road are cut off.
 for (const [id, ring] of richmondRings(points)) openRings.set(id, ring)
