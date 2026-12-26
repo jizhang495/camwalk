@@ -3,15 +3,21 @@ import { rng } from '../../art/pixel'
 import { sheet as shaded } from '../blocks/botolphMasonry'
 import type { Pitch } from '../blocks/roofPitches'
 import { foundationLevel, roofProfiles } from '../foundations'
-import type { Kit } from '../kit'
+import { rigid, type Kit } from '../kit'
 import { yawOf } from '../streetPlan'
 import { wallFaces } from './laneMasonry'
 import {
   barrier,
   barrierLine,
+  cabinet,
+  cabinetFrame,
   eastGate,
   eastWall,
   eastWalls,
+  playGate,
+  playPaving,
+  playWall,
+  playWalls,
   shed,
   yardGate,
   yardWall,
@@ -24,12 +30,15 @@ import { rooflight } from './tenisonTerraces'
 
 // The painters of Park Street Primary School. Sources and dates are in parkSchoolPlan.ts.
 // Heights are metres above the floor. Every wall is drawn from its left end as seen from outside.
-export const brick = 'stock:#dfd8b8',
+// The gables have been cleaned. The long wall on New Park Street is still black with soot.
+export const brick = 'stock:#cfd2d8',
+  dark = 'stock:#b2b3b6',
   sooty = 'stock:#8f8a7c'
-const pale = 'stock:#e6dcb6',
-  red = 'brick:#c4694e',
-  stone = 'stone:#d6c49c',
-  slates = 'slate:#a3a3a8',
+const pale = 'stock:#e0dcd0',
+  red = 'brick:#b6907c',
+  stone = 'stone:#fff5ea',
+  slates = 'slate:#bcbfc5',
+  yardBrick = 'stock:#d3d0d2',
   white = '#efece2',
   black = 'enamel:#24272a',
   lead = 'metal:#aab1b8',
@@ -283,7 +292,15 @@ function roofs(k: Kit, site: Feature, p: Vec2[]) {
 }
 
 /** Burnt headers and mended places in the brick, clear of the openings. */
-function speckle(k: Kit, seed: number, w: number, low: number, top: (x: number) => number, holes: Hole[], n: number) {
+function speckle(
+  k: Kit,
+  seed: number,
+  w: number,
+  low: number,
+  top: (x: number) => number,
+  holes: Hole[],
+  n: number
+) {
   const random = rng(seed * 97 + 5)
   for (let i = 0; i < n; i++) {
     const wide = i % 3 ? 0.108 : 0.222,
@@ -329,7 +346,15 @@ function gableEdge(k: Kit, [x, y]: Vec2, [u, v]: Vec2, foot = true) {
   const low = y < v ? [x, y] : [u, v],
     side = y < v === u > x ? 1 : -1
   for (const [i, wide] of [0.34, 0.26, 0.17].entries())
-    k.box(low[0] + (side * wide) / 2, low[1] - 0.12 - i * 0.075, 0.035 - i * 0.01, wide, 0.07, 0.09 - i * 0.02, pale)
+    k.box(
+      low[0] + (side * wide) / 2,
+      low[1] - 0.12 - i * 0.075,
+      0.035 - i * 0.01,
+      wide,
+      0.07,
+      0.09 - i * 0.02,
+      pale
+    )
 }
 
 const deep = 0.11
@@ -390,7 +415,13 @@ function venetian(k: Kit, x: number, sill: number, head: number): Hole[] {
   k.box(x, sill - 0.07, 0.035, middle + 2 * (pier + light) + 0.3, 0.14, 0.2, stone)
   return [...sides, centre]
 }
-const cutOut = (k: Kit, line: Vec2[], holes: Hole[], tint = brick) => cut(k, line, holes.map((o) => ring(o)), tint)
+const cutOut = (k: Kit, line: Vec2[], holes: Hole[], tint = brick) =>
+  cut(
+    k,
+    line,
+    holes.map((o) => ring(o)),
+    tint
+  )
 
 const gutter = (k: Kit, l: number, r: number, y: number) => {
   k.box((l + r) / 2, y - 0.1, 0.05, r - l, 0.12, 0.1, '#35332f')
@@ -417,8 +448,8 @@ function schoolBoard(k: Kit, x: number, y: number) {
   k.box(x - 0.13, y + 0.33, 0.053, 0.032, 0.15, 0.006, pale, 0, 0, 0.15)
   s(-0.115, 0.41, 0.045, 0.028)
   const style = { border: false, weight: 700, height: 0.74, font: 'Georgia,serif', pixelsPerMetre: 700 }
-  k.sign(x, y + 0.09, 0.054, 0.8, 0.14, 'PARK STREET', navy, pale, 0, style)
-  k.sign(x, y - 0.2, 0.054, 0.8, 0.13, 'PRIMARY SCHOOL', navy, pale, 0, style)
+  k.sign(x, y + 0.09, 0.054, 0.8, 0.14, 'PARK STREET', 'transparent', pale, 0, style)
+  k.sign(x, y - 0.2, 0.054, 0.8, 0.13, 'PRIMARY SCHOOL', 'transparent', pale, 0, style)
   k.box(x, y - 0.33, 0.053, 0.62, 0.012, 0.004, pale)
 }
 
@@ -439,7 +470,17 @@ function elevations(k: Kit, site: Feature, p: Vec2[]) {
     const c = w / 2,
       top = west.ridge - 0.03
     const holes = venetian(k, c, 1.27, 3.08)
-    cutOut(k, [[0, base], [w, base], [w, west.eaves], [c, top], [0, west.eaves]], holes)
+    cutOut(
+      k,
+      [
+        [0, base],
+        [w, base],
+        [w, west.eaves],
+        [c, top],
+        [0, west.eaves],
+      ],
+      holes
+    )
     speckle(k, 1, w, 0.3, (x) => west.eaves + (x < c ? x : w - x) * 0.6, holes, 90)
     gableEdge(k, [0, west.eaves + 0.05], [c, west.ridge + 0.05])
     gableEdge(k, [c, west.ridge + 0.05], [w, west.eaves + 0.05])
@@ -466,7 +507,8 @@ function elevations(k: Kit, site: Feature, p: Vec2[]) {
         [c, main.ridge - 0.03],
         [0, main.eaves],
       ],
-      holes
+      holes,
+      dark
     )
     speckle(k, 2, w, 0.25, (x) => (x < wide ? main.eaves : west.eaves), holes, 200)
     rake(k, [-0.06, main.eaves], [c, main.ridge + 0.04], 0.05, 0.06, 0.12, '#3f3d3b')
@@ -545,7 +587,17 @@ function elevations(k: Kit, site: Feature, p: Vec2[]) {
   // The plain gable at the east end.
   wall(5, (w, base, grade) => {
     const c = w / 2
-    cutOut(k, [[0, base], [w, base], [w, east.eaves], [c, east.ridge - 0.03], [0, east.eaves]], [])
+    cutOut(
+      k,
+      [
+        [0, base],
+        [w, base],
+        [w, east.eaves],
+        [c, east.ridge - 0.03],
+        [0, east.eaves],
+      ],
+      []
+    )
     speckle(k, 4, w, 0.3, (x) => east.eaves + (x < c ? x : w - x) * 0.55, [], 90)
     gableEdge(k, [0, east.eaves + 0.05], [c, east.ridge + 0.05])
     gableEdge(k, [c, east.ridge + 0.05], [w, east.eaves + 0.05])
@@ -569,13 +621,25 @@ function elevations(k: Kit, site: Feature, p: Vec2[]) {
     gutter(k, 0, w, east.eaves)
   })
   wall(7, (w, base, grade) => {
-    const holes = [2.1, 5, 9.6].map((x) => sash(k, { x, w: 1.3, sill: 1.1, head: 2.75 }, { cols: 3, lintel: 0.22 }))
+    const holes = [2.1, 5, 9.6].map((x) =>
+      sash(k, { x, w: 1.3, sill: 1.1, head: 2.75 }, { cols: 3, lintel: 0.22 })
+    )
     const o: Hole = { x: 7.3, w: 1, sill: grade(7.3), head: 2.2 }
     reveal(k, ring(o), 0, -0.14, brick)
     k.box(o.x, (o.sill + o.head) / 2, -0.12, 1, o.head - o.sill, 0.05, '#2b4a63')
     k.box(o.x, o.head - 0.5, -0.09, 0.62, 0.62, 0.02, 'glass:#414c5a')
     k.box(o.x, o.head + 0.11, 0.004, 1.36, 0.22, 0.05, stone)
-    cutOut(k, [[0, base], [w, base], [w, main.eaves], [w - 0.5, main.rear], [0, main.rear]], [...holes, o])
+    cutOut(
+      k,
+      [
+        [0, base],
+        [w, base],
+        [w, main.eaves],
+        [w - 0.5, main.rear],
+        [0, main.rear],
+      ],
+      [...holes, o]
+    )
     gutter(k, 0, w - 0.5, main.rear)
   })
   wall(8, (w, base, grade) => {
@@ -628,8 +692,28 @@ function leanTo(k: Kit, w: number) {
   const top = low + ((high - low) * out) / (out + 0.5)
   k.at(r, 0, out / 2, Math.PI / 2, () => {
     const h = out / 2
-    cut(k, [[-h, -0.12], [h, -0.12], [h, low - 0.12], [-h, low - 0.12]], [], brick)
-    cut(k, [[-h, low - 0.12], [h, low - 0.12], [h, top], [-h, low]], [], 'glass:#3a444c')
+    cut(
+      k,
+      [
+        [-h, -0.12],
+        [h, -0.12],
+        [h, low - 0.12],
+        [-h, low - 0.12],
+      ],
+      [],
+      brick
+    )
+    cut(
+      k,
+      [
+        [-h, low - 0.12],
+        [h, low - 0.12],
+        [h, top],
+        [-h, low],
+      ],
+      [],
+      'glass:#3a444c'
+    )
     k.box(0, low - 0.1, 0.02, out, 0.08, 0.07, black)
     rake(k, [-h - 0.1, low - 0.05], [h, top], 0.09, 0.17, 0.05, '#4b4d52')
     k.box(0.2, 1.05, 0.02, 0.95, 2.06, 0.05, '#27323b')
@@ -653,10 +737,11 @@ function barGate(k: Kit, line: [Vec2, Vec2], h: number, boarded = false) {
 function grounds(k: Kit, p: Vec2[]) {
   pave(k, [p[1], p[4], p[3], p[2]], 0.012, 'pavement:#8c8b88')
   pave(k, [p[5], eastWalls[1][1], eastWalls[1][2], p[6]], 0.012, 'pavement:#8c8b88')
+  pave(k, playPaving, -0.03, 'pavement:#cbc5b9')
   const build = (line: Vec2[], h: number, d: number, start = 0) => {
     let run = start
     along(k, line, 2.4, (size) => {
-      wallFaces(k, size, -0.2, h - 0.1, d, 'stock:#d9cda6', run)
+      wallFaces(k, size, -0.2, h - 0.1, d, yardBrick, run)
       k.box(0, h - 0.13, 0, size, 0.05, d + 0.07, '#8d8370')
       k.box(0, h - 0.055, 0, size, 0.11, d - 0.02, sooty)
       const random = rng(Math.round(run * 13) + 7)
@@ -671,33 +756,66 @@ function grounds(k: Kit, p: Vec2[]) {
   }
   for (const line of yardWalls) build(line, yardWall.h, yardWall.d)
   for (const line of eastWalls) build(line, eastWall.h, eastWall.d)
+  for (const line of playWalls) build(line, playWall.h, playWall.d)
   // The ends of the walls beside the gates and at the lane.
   const end = ([x, z]: Vec2, h: number, d: number, yaw: number) =>
-    along(k, [[x - 0.01, z], [x + 0.01, z]], Infinity, () =>
-      k.at(0, 0, 0, yaw, () => k.box(0, h / 2 - 0.12, 0, 0.02, h + 0.02, d, 'stock:#d9cda6'))
+    along(
+      k,
+      [
+        [x - 0.01, z],
+        [x + 0.01, z],
+      ],
+      Infinity,
+      () => k.at(0, 0, 0, yaw, () => k.box(0, h / 2 - 0.12, 0, 0.02, h + 0.02, d, yardBrick))
     )
   for (const [gate, h, d] of [
     [yardGate, yardWall.h, yardWall.d],
     [eastGate, eastWall.h, eastWall.d],
+    [playGate, playWall.h, playWall.d],
   ] as const)
     for (const q of gate) end(q, h, d, yawOf(...gate))
   barGate(k, yardGate, yardWall.h + 0.04)
   barGate(k, eastGate, eastWall.h, true)
+  along(k, playGate, Infinity, (size) => {
+    k.box(0, 0.98, 0, size - 0.06, 1.86, 0.05, '#24476f')
+    for (let i = 1; i < 9; i++)
+      for (const z of [0.027, -0.027]) k.box((i / 9 - 0.5) * size, 0.98, z, 0.012, 1.84, 0.006, '#17304d')
+    k.box(size / 2 - 0.16, 1.02, 0.04, 0.05, 0.16, 0.05, galvanised)
+  })
+  along(k, [cabinetFrame(-cabinet.w / 2, 0.42), cabinetFrame(cabinet.w / 2, 0.42)], Infinity, (size) => {
+    const { d, h } = cabinet
+    k.box(0, h / 2, 0, size, h, d, '#7f8784')
+    k.box(0, h + 0.02, 0, size + 0.05, 0.05, d + 0.05, '#6b7370')
+    k.box(0, 0.6, d / 2 + 0.004, 0.012, 0.95, 0.008, '#4d5452')
+    for (let i = 0; i < 5; i++) k.box(0, 0.88 + i * 0.045, d / 2 + 0.006, size - 0.2, 0.014, 0.01, '#4d5452')
+  })
   along(k, barrierLine, Infinity, (size) => {
     const h = barrier.h
     for (const s of [-1, 0, 1]) k.cyl((s * (size - 0.05)) / 2, h / 2, 0, 0.025, 0.025, h, galvanised, 6)
     for (const y of [0.14, h - 0.02]) k.box(0, y, 0, size, 0.04, 0.03, galvanised)
-    for (let i = 1; i < 18; i++) k.box((i / 18 - 0.5) * size, h / 2 + 0.06, 0, 0.012, h - 0.18, 0.012, galvanised)
+    for (let i = 1; i < 18; i++)
+      k.box((i / 18 - 0.5) * size, h / 2 + 0.06, 0, 0.012, h - 0.18, 0.012, galvanised)
   })
   const yaw = yawOf(p[4], p[5])
-  k.at(shed.at[0], k.ground(...shed.at), shed.at[1], yaw, () => {
-    const { w, d, eaves, ridge } = shed
-    k.box(0, eaves / 2, 0, w - 0.3, eaves, d - 0.3, '#4f6a58')
-    for (const s of both) {
-      const run = Math.hypot(d / 2 + 0.1, ridge - eaves)
-      k.box(0, (eaves + ridge) / 2, (s * d) / 4, w, 0.04, run, '#3f8f6a', s * Math.atan2(ridge - eaves, d / 2))
-    }
-  })
+  rigid(k, k.ground(...shed.at), () =>
+    k.at(shed.at[0], 0, shed.at[1], yaw, () => {
+      const { w, d, eaves, ridge } = shed
+      k.box(0, eaves / 2, 0, w - 0.3, eaves, d - 0.3, '#4f6a58')
+      for (const s of both) {
+        const run = Math.hypot(d / 2 + 0.1, ridge - eaves)
+        k.box(
+          0,
+          (eaves + ridge) / 2,
+          (s * d) / 4,
+          w,
+          0.04,
+          run,
+          '#3f8f6a',
+          s * Math.atan2(ridge - eaves, d / 2)
+        )
+      }
+    })
+  )
 }
 
 export function paintSchool(k: Kit, site: Feature) {

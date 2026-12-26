@@ -9,7 +9,7 @@ const model: BuildingDetail = {
   id: 'w172410439',
   name: 'Park Street Primary School',
   aliases: ['Park Street Church of England Primary School', 'Park Street School'],
-  view: [148.2, -634.9, 149, -645.2, 2.6],
+  view: [153.2, -639.7, 147.9, -644.6, 2.6],
   mass: paintSchool,
 }
 export default model

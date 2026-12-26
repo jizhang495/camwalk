@@ -83,12 +83,19 @@ export const houseRing: Vec2[] = [
 export const garden = { h: 0.6, d: 0.23, door: 6.85, gate: 1.05 }
 const w = span(left, right)
 export const gardenWalls: Vec2[][] = [
-  [
-    front(-0.95, -0.1),
-    front(-0.95, setback - 0.12),
-    front(garden.door - garden.gate / 2, setback - 0.12),
-  ],
+  [front(-0.95, -0.1), front(-0.95, setback - 0.12), front(garden.door - garden.gate / 2, setback - 0.12)],
   [front(garden.door + garden.gate / 2, setback - 0.12), front(w - 0.02, setback - 0.12)],
+]
+/** Paving from the walls to both pavements, round the corner. The map leaves it as grass. */
+export const apron: Vec2[] = [
+  house.side,
+  left,
+  front(-1.07, 0),
+  front(-1.07, setback - 0.12),
+  front(w, setback - 0.12),
+  front(w, setback + 2.1),
+  front(0, setback + 2.3),
+  [212.5, -672.9],
 ]
 /** Dense evergreen at the corner, over 3 m high. */
 export const bush = { at: front(-0.05, 0.62), w: 1.55, h: 3.2 }

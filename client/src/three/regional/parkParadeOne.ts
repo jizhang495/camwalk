@@ -6,19 +6,9 @@ import { foundationLevel, roofProfiles } from '../foundations'
 import { rigid, type Kit } from '../kit'
 import { foliage, leafyShrub } from '../plants'
 import { yawOf } from '../streetPlan'
+import { brickwork, dormer, iron, lead, red, slates, white } from './parkParade'
 import {
-  brickwork,
-  crest,
-  dormer,
-  gault,
-  iron,
-  lead,
-  red,
-  slates,
-  stone,
-  white,
-} from './parkParade'
-import {
+  apron,
   bay,
   bush,
   depth,
@@ -48,17 +38,31 @@ const pitch = (ridge - eaves) / (crestAt + over),
   rearPitch = (ridge - rearEaves) / (depth - crestAt + over)
 const wingEaves = 4.9,
   wingRidge = 7
+// Greyer than the rest of the row, as in the photographs of 2025.
+const gault = 'stock:#eff6fb',
+  stone = 'stone:#e4e9f6',
+  brown = 'slate:#cdbfb5'
 const paint = 'paintedStock:#f3f1ea',
-  copper = 'stock:#cdbb90',
+  yellow = 'stock:#dbe3ea',
   timber = 'matte:#6b5a4f',
   recess = 0.12
-const block = 1.55
+const block = 2
 /** Stone with the brightness of the flat ashlar beside it. */
 const ashlar = (k: Kit, line: Vec2[], holes: Vec2[][] = [], z = 0) => cut(k, line, holes, stone, z, block)
 function moulding(k: Kit, x: number, y: number, z: number, w: number, h: number, d: number) {
   k.box(x, y, z, w, h, d, stone)
   const [l, r] = [x - w / 2, x + w / 2]
-  ashlar(k, [[l, y - h / 2], [r, y - h / 2], [r, y + h / 2], [l, y + h / 2]], [], z + d / 2 + 0.004)
+  ashlar(
+    k,
+    [
+      [l, y - h / 2],
+      [r, y - h / 2],
+      [r, y + h / 2],
+      [l, y + h / 2],
+    ],
+    [],
+    z + d / 2 + 0.004
+  )
 }
 const box = (l: number, r: number, low: number, high: number): Vec2[] => [
   [l, low],
@@ -191,7 +195,7 @@ function front(k: Kit, w: number, base: number, grade: (x: number) => number) {
   }
   const tip = round.y + round.r
   k.cyl(mid, tip + 0.1, -0.12, 0.05, 0.09, 0.18, stone, 8)
-  k.ball(mid, tip + 0.29, -0.12, 0.13, 0.14, 0.13, '#a59c86')
+  k.ball(mid, tip + 0.32, -0.12, 0.16, 0.17, 0.16, '#a59c86')
 }
 
 /** Square bay of stone through two storeys, three sashes to the street and one in each side. */
@@ -333,7 +337,10 @@ function mainRoof(k: Kit, site: Feature, level: number) {
       cross = { half: 1.75, top: 8.62, foot: 7 }
     const reach = (h: number) => (h - eaves) / pitch - over
     const g = 0.33
-    face([at(end, g, y(g)), at(2 * mid, g, y(g)), at(2 * mid, crestAt, ridge), at(end, crestAt, ridge)], [0, 1, 1])
+    face(
+      [at(end, g, y(g)), at(2 * mid, g, y(g)), at(2 * mid, crestAt, ridge), at(end, crestAt, ridge)],
+      [0, 1, 1]
+    )
     face(
       [at(2 * mid, -over, eaves), at(w, -over, eaves), at(w, crestAt, ridge), at(2 * mid, crestAt, ridge)],
       [0, 1, 1]
@@ -345,7 +352,8 @@ function mainRoof(k: Kit, site: Feature, level: number) {
         at(w, crestAt, ridge),
         at(end, crestAt, ridge),
       ],
-      [0, 1, -1]
+      [0, 1, -1],
+      brown
     )
     k.box(2 * mid + 0.01, 6.35, -0.06, 0.03, 0.5, 0.6, lead)
     // Roof of the attic room behind the gable.
@@ -359,7 +367,10 @@ function mainRoof(k: Kit, site: Feature, level: number) {
         ],
         [s, 1, 0]
       )
-    crest(k, at(end, crestAt, ridge), at(w, crestAt, ridge))
+    // Dark tiles with a low comb along the ridge.
+    k.box((w + end) / 2, ridge + 0.03, -crestAt, w - end, 0.11, 0.22, '#5d534d')
+    for (let i = 0; i < 24; i++)
+      k.box(end + ((i + 0.5) * (w - end)) / 24, ridge + 0.12, -crestAt, 0.16, 0.09, 0.05, '#5d534d')
     dormer(k, 6.05, { eaves, ridge, crest: crestAt }, 'stone')
     // Rooflights to the back.
     for (const x of [2.2, 4.75, 6.85]) {
@@ -388,7 +399,17 @@ function wing(k: Kit, site: Feature, level: number) {
     k.box(w / 2, wingEaves - 0.02, 0.12, w, 0.1, 0.12, iron)
   })
   onFace(k, site, level, house.party, house.wing, (w, base) => {
-    cut(k, [[0, base], [w, base], [w, wingEaves], [0, wingRidge]], [], paint)
+    cut(
+      k,
+      [
+        [0, base],
+        [w, base],
+        [w, wingEaves],
+        [0, wingRidge],
+      ],
+      [],
+      paint
+    )
     const run = Math.hypot(w, wingRidge - wingEaves)
     k.box(
       w / 2,
@@ -428,7 +449,7 @@ function wing(k: Kit, site: Feature, level: number) {
       [0, 1, 1],
       slates
     )
-    })
+  })
 }
 
 /** Garage of 1 Park Parade with a roof terrace behind upright posts, and the wall of the yard. */
@@ -445,8 +466,20 @@ function garage(k: Kit, site: Feature, level: number) {
   onFace(k, site, level, end, street, (w, base, grade) => {
     const o: Hole = { x: 2.5, w: 3, sill: grade(2.5) + 0.01, head: 2.17 }
     const ground = Math.min(base, o.sill - 0.02)
-    reveal(k, ring(o), 0, -0.2, copper)
-    cut(k, [[0, ground], [w, ground], [w, wall], [1.35, wall], [1.35, wall - 0.12], [0, wall - 0.12]], [ring(o)], copper)
+    reveal(k, ring(o), 0, -0.2, yellow)
+    cut(
+      k,
+      [
+        [0, ground],
+        [w, ground],
+        [w, wall],
+        [1.35, wall],
+        [1.35, wall - 0.12],
+        [0, wall - 0.12],
+      ],
+      [ring(o)],
+      yellow
+    )
     k.box(o.x, (o.sill + o.head) / 2, -0.17, o.w, o.head - o.sill, 0.05, '#5b3a2b')
     for (let i = 1; i < 20; i++) k.box(o.x + (i / 20 - 0.5) * o.w, 1.1, -0.142, 0.012, 2.1, 0.012, '#3b251b')
     k.box(o.x + 0.05, 2.32, 0.02, 3.5, 0.26, 0.08, '#8d8f8e')
@@ -454,7 +487,7 @@ function garage(k: Kit, site: Feature, level: number) {
     k.box(w - 0.17, 2.62, 0.12, 0.27, 0.18, 0.2, '#d9d8d2')
     downpipe(k, w - 0.17, 2.6, grade(w - 0.17) + 0.02, '#d9d8d2', 0.1)
     k.box(w - 0.25, 2.92, 0.06, 0.16, 0.12, 0.12, iron)
-    k.box(w / 2, (floor + wall) / 2, -0.23, w - 0.4, wall - floor, 0.02, copper)
+    k.box(w / 2, (floor + wall) / 2, -0.23, w - 0.4, wall - floor, 0.02, yellow)
   })
   onFace(k, site, level, street, side, (w, base, grade) => {
     const panes: Hole[] = [
@@ -471,24 +504,31 @@ function garage(k: Kit, site: Feature, level: number) {
     }
     const foot = Math.min(base, g.sill - 0.05)
     for (const o of panes) {
-      reveal(k, ring(o), 0, -0.14, copper)
+      reveal(k, ring(o), 0, -0.14, yellow)
       k.box(o.x, (o.sill + o.head) / 2, -0.13, o.w, o.head - o.sill, 0.03, 'glass:#1d242b')
       k.box(o.x, o.head - 0.02, -0.1, o.w, 0.04, 0.05, iron)
     }
     cut(
       k,
-      [[0, foot], [w, foot], [w, low], [long, low], [long, wall], [0, wall]],
+      [
+        [0, foot],
+        [w, foot],
+        [w, low],
+        [long, low],
+        [long, wall],
+        [0, wall],
+      ],
       [...panes, g].map((o) => ring(o)),
-      copper
+      yellow
     )
-    reveal(k, ring(g), 0, -0.24, copper)
+    reveal(k, ring(g), 0, -0.24, yellow)
     k.box(g.x, (g.sill + g.head) / 2, -0.12, g.w, g.head - g.sill, 0.05, '#2c2f33')
     for (let i = 1; i < 6; i++)
       k.box(g.x + (i / 6 - 0.5) * g.w, (g.sill + g.head) / 2, -0.09, 0.012, g.head - g.sill, 0.012, '#15171a')
     // Inner faces and copings.
-    k.box((long + w) / 2, low / 2, -0.24, w - long, low, 0.01, copper)
-    k.box(long / 2, (floor + wall) / 2, -0.24, long, wall - floor, 0.01, copper)
-    k.box(long, (low + wall) / 2, -0.12, 0.02, wall - low, 0.24, copper)
+    k.box((long + w) / 2, low / 2, -0.24, w - long, low, 0.01, yellow)
+    k.box(long / 2, (floor + wall) / 2, -0.24, long, wall - floor, 0.01, yellow)
+    k.box(long, (low + wall) / 2, -0.12, 0.02, wall - low, 0.24, yellow)
     k.box(long / 2, wall + 0.02, -0.12, long, 0.06, 0.34, '#6f6a60')
     k.box((long + w) / 2, low + 0.02, -0.12, w - long, 0.06, 0.34, '#6f6a60')
     for (let i = 0; i < 13; i++) {
@@ -498,10 +538,17 @@ function garage(k: Kit, site: Feature, level: number) {
     // Pots along the terrace.
     for (const [i, x] of [0.5, 1.15, 1.9, 2.5, 3.25, 3.9, 4.6].entries()) {
       k.cyl(x, floor + 0.2, -0.6, 0.19, 0.14, 0.4, i % 2 ? '#8f8b84' : '#a5654a', 8)
-      leafyShrub(k, [x, floor + 0.35, -0.6], 0.55, 0.75 + (i % 3) * 0.18, foliage(['#66803f', '#7b8a4a', '#5a7347'][i % 3]), {
-        seed: i,
-        cards: 26,
-      })
+      leafyShrub(
+        k,
+        [x, floor + 0.35, -0.6],
+        0.55,
+        0.75 + (i % 3) * 0.18,
+        foliage(['#66803f', '#7b8a4a', '#5a7347'][i % 3]),
+        {
+          seed: i,
+          cards: 26,
+        }
+      )
     }
   })
   // Terrace, the wall at its end, and the paved yard between it and the house.
@@ -520,14 +567,24 @@ function garage(k: Kit, site: Feature, level: number) {
   })()
   flat(floor, 'pavement:#9b968c', end, street, near, q, outer, house.party)
   onFace(k, site, level, near, q, (w, base) => {
-    cut(k, [[0, base], [w, base], [w, floor + 0.25], [0, floor + 0.25]], [], copper)
+    cut(
+      k,
+      [
+        [0, base],
+        [w, base],
+        [w, floor + 0.25],
+        [0, floor + 0.25],
+      ],
+      [],
+      yellow
+    )
     k.box(w / 2, floor + 0.28, -0.1, w, 0.06, 0.24, '#6f6a60')
     for (let i = 0; i <= 10; i++) k.box(0.05 + (i * (w - 0.1)) / 10, floor + 0.7, -0.1, 0.02, 0.85, 0.02, iron)
     k.box(w / 2, floor + 1.12, -0.1, w, 0.04, 0.04, iron)
   })
   onFace(k, site, level, house.party, end, (w, base) => {
-    cut(k, box(0, w, base, wall - 0.12), [], copper)
-    k.box(w / 2, (floor + wall) / 2 - 0.06, -0.24, w, wall - floor - 0.12, 0.01, copper)
+    cut(k, box(0, w, base, wall - 0.12), [], yellow)
+    k.box(w / 2, (floor + wall) / 2 - 0.06, -0.24, w, wall - floor - 0.12, 0.01, yellow)
     k.box(w / 2, wall - 0.1, -0.12, w, 0.06, 0.34, '#6f6a60')
   })
   if (k.scope === 'district') pave(k, [near, side, house.jog, q], 0.015, 'pavement:#aaa294')
@@ -536,7 +593,9 @@ function garage(k: Kit, site: Feature, level: number) {
 /** Gravel, tiled path, low wall and the evergreen at the corner. */
 function frontGarden(k: Kit) {
   const w = Math.hypot(house.right[0] - house.left[0], house.right[1] - house.left[1])
-  for (const line of gardenWalls) gardenWall(k, line, garden.h - 0.08, 'stock:#fbfff0', 'brick:#c98f7c', garden.d)
+  for (const line of gardenWalls)
+    gardenWall(k, line, garden.h - 0.08, 'stock:#fbfff0', 'brick:#c98f7c', garden.d)
+  pave(k, apron, -0.03, 'pavement:#cbc5b9')
   const quad = (l: number, r: number, a: number, b: number, y: number, tint: string) =>
     pave(k, [frontAt(l, a), frontAt(r, a), frontAt(r, b), frontAt(l, b)], y, tint)
   const [l, r] = [garden.door - 0.5, garden.door + 0.5]
