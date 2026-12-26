@@ -67,7 +67,7 @@ export const pavement: Vec2[] = [
   [1168, -199.8],
   [1158.9, -208.2],
   [1146, -207.5],
-  [1146.3, -212.6],
+  [1146.3, -213.45],
   [1163.6, -215.2],
   [1177, -202.8],
   [1176.8, -193.2],
@@ -97,8 +97,8 @@ export const yard: Vec2[] = [
   [1126.6, -183],
   [1127.6, -183.4],
   [1146, -207.5],
-  [1146.3, -212.6],
-  [1111, -211.2],
+  [1146.3, -213.45],
+  [1111, -211.45],
   [1097, -211.2],
   [1096.5, -209.9],
   [1093.5, -207],
@@ -111,8 +111,27 @@ export const yard: Vec2[] = [
   [1103.6, -174.4],
   [1102.8, -173.4],
   [1112.6, -164.6],
-  [1115, -164.7],
+  // Round the foot of the pub to its corner on Burleigh Street
+  [1113.8, -164.2],
+  [1115.8, -162],
+  [1116.3, -162.2],
+  [1117.2, -163.1],
+  [1115, -164.9],
   [1116.4, -166.2],
+]
+/** Stones between the bricks and the asphalt of Burleigh Place. */
+export const lane: Vec2[] = [
+  [1111, -211.4],
+  [1146.3, -213.4],
+]
+/** The corner of East Road and Crispin Place, paved round the mapped paths up to the garden. */
+export const corner: Vec2[] = [
+  [1187.6, -208.8],
+  [1180.6, -200.6],
+  [1176, -196.4],
+  [1176, -204],
+  [1180.4, -211.6],
+  [1186.4, -210.4],
 ]
 /** Paving between the raised pavement of East Road and the walls of the green. */
 export const verge: Vec2[] = [

@@ -1,10 +1,11 @@
 import type { Vec2 } from '../../../geo'
 import { terrain, type Kit } from '../../kit'
+import { kerb } from '../graftonFittingsParts'
 import { coat } from '../homeFinish'
 import { underDecks } from '../robertsFlatsPlan'
 import type { Place } from '../placePainters'
 import { along, gardenWall, pave } from '../placeParts'
-import { apron, bollards, gate, hoarding, pavement, rails, rear, site, verge, walls, yard } from './plans/eastRoadSnug'
+import { apron, bollards, corner, gate, hoarding, lane, pavement, rails, rear, site, verge, walls, yard } from './plans/eastRoadSnug'
 
 // The black hoarding round the site of Abbeygate House, its bollards and the paving are in
 // https://www.geograph.org.uk/photo/8298265 (9 April 2026). Where the boards run behind the
@@ -51,6 +52,8 @@ export default {
     yield
     pave(k, pavement, -0.012, 'herringbone:#d2c5ba')
     pave(k, yard, -0.012, 'herringbone:#d2c5ba')
+    pave(k, corner, -0.032, 'flags:#c4bfb4')
+    kerb(k, lane, 0.015)
     pave(k, verge, -0.012, 'pavement:#b3aea4')
     for (const ring of underDecks) pave(k, ring, -0.016, 'pavement:#aaa69c')
     pave(k, apron, -0.012, 'pavement:#b3aea4')

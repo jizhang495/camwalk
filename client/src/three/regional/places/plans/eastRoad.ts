@@ -65,7 +65,8 @@ export const signals = [junction(2.5, -4.55), junction(2.5, 4.55)].map(({ at, al
 export const phones: { at: Vec2; yaw: number }[] = [
   { at: [1158.8, -144.1], yaw: Math.atan2(-0.76, -0.65) },
   { at: [1159.7, -145.15], yaw: Math.atan2(-0.76, -0.65) },
-  { at: [1161.2, -176], yaw: Math.atan2(-0.76, -0.65) },
+  // OpenStreetMap has it on the kerb. It stands a little behind the stone.
+  { at: [1160.35, -176.75], yaw: Math.atan2(-0.76, -0.65) },
 ]
 /** Steel hoops: middle of the row, its direction, number, and which of them hold a bicycle. */
 export const stands: { at: Vec2; along: Vec2; count: number; bikes: number[] }[] = [
