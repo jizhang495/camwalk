@@ -40,4 +40,4 @@ The [Gatehouse model](../../client/src/three/blocks/w1210815325.ts) follows [Haw
 
 ## Checks
 
-The eleven approaches accepted the exact landing and faced the intended wall or gate. In 33 simulated Rapier walks, the largest final gap was 0.83 m. Each approach was tested from King’s Parade at 5.5 m/s, from the Mill Lane punting station at 4 m/s and back to the Parade at 8 m/s. Use the [navigation tests](../../server/test/navigation.test.ts) and [destination audit](../../tools/verification/README.md#destination-checks) for regressions. These checks cover travel. The exact shop doors and current signs still need visual surveys.
+The eleven approaches accepted the exact landing and faced the intended wall or gate. In 33 simulated Rapier walks, the largest final gap was 0.83 m. Each approach was tested from King’s Parade at 5.5 m/s, from the Mill Lane punting station at 4 m/s and back to the Parade at 8 m/s. Use the [navigation tests](../../server/test/navigationShops.test.ts) and [destination audit](../../tools/verification/README.md#destination-checks) for regressions. These checks cover travel. The exact shop doors and current signs still need visual surveys.

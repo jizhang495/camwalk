@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Court front of the south range, staircases Q and R",
+      "address": "Ann’s Court, Selwyn College, Grange Road, Cambridge",
+      "source": "https://cambridge2000.com/cambridge2000/html/2009/P72035128e.html",
+      "windows": "The view of 20 July 2009 shows eight bays with brown casements, stone frames and cornices on the first floor, doors in the second and seventh bay, alternating dormers over balusters, five large chimney slabs and the blank west gable with its arch."
+    },
+    {
+      "name": "West gable towards Grange Road",
+      "source": "https://www.geograph.org.uk/photo/5011040",
+      "windows": "N Chadwick’s view of 30 April 2016 shows the blank gable, the arch into the cloister and the hipped tiles below the first slab."
+    },
+    {
+      "name": "Garden cloister",
+      "source": "https://commons.wikimedia.org/wiki/File:Ann%27s_Court,_Selwyn_College.jpg",
+      "windows": "IsaacIvanov’s view of 9 April 2022 shows the six eastern arches on round white columns, the windows behind every second arch, the oak doors at the east end and the upper floors through a tree."
+    }
+  ],
+  "issues": [
+    "Porphyrios Associates with CMC Architects, 2007 to 2009 (Cambridge 2000). The map gives no name, so the walk calls it Ann’s Court South Range.",
+    "The cloister west of the sixth arch was seen only from above, in an aerial of 2025 on https://www.sel.cam.ac.uk/alumni/anns-court-north. Its back wall repeats the part in the photograph.",
+    "Heights and the places of the chimney slabs follow the 2022 surface. Window levels were scaled from the photographs and are good to about 0.2 m.",
+    "The depth of the cloister is an estimate from the photograph. It is open to walkers through the arch in the west gable."
+  ]
+}

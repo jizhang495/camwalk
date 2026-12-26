@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "The Shrubbery",
+      "address": "3 Montague Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/3353970",
+      "windows": "Montague Road, north side, seen from the west. Geograph 3353970 (Hugh Venables, 2 March 2013): weathered gault brick under dark slate with red ridges and pots. A canted stone bay of two storeys with white one-over-one sashes and a brick panel between the floors stands at the west end and another at the front, each below a slated turret. A tall narrow sash lights the stair between the floors. Boarded fence in two lengths, clipped hedge on a low wall with one opening, a pine and dark evergreens."
+    }
+  ],
+  "issues": [
+    "The map draws the west range 3.1 m wide with square corners. The picture and the 2019 survey show the wall 2.2 m out with the bay in its middle, and the front bay inside the mapped line. The model follows them.",
+    "An evergreen hides the inner corner and the west wall of the front range. The front door, the windows there, the whole east side and the back are an estimate.",
+    "The low extension at the north-east corner is on the map but not in the 2019 survey. Its flat roof and openings are an estimate."
+  ],
+  "lastVerified": "2026-12-25"
+}

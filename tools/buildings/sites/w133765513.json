@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Faculty of Music garden store",
+      "address": "West-Bye Lane, West Road, Cambridge",
+      "source": "https://www.openstreetmap.org/way/133765513",
+      "windows": "No photograph shows this store. It has plain walls in the brick of the larger store beside it."
+    }
+  ],
+  "issues": [
+    "The map tags it as plant. The 2022 surface gives a height of 2.2 metres. Its brick is an estimate, its door and use are unknown."
+  ]
+}

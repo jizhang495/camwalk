@@ -10,7 +10,7 @@ See [Releasing CamWalk](deploy/README.md) for pull request checks, one-time prod
 
 ## Run locally
 
-Use Node.js 22 LTS and npm. Run these commands from the repository root.
+Use Node.js 22.15 or later and npm. Run these commands from the repository root.
 
 ```sh
 npm ci
@@ -248,7 +248,7 @@ Browsers allow [microphone access on localhost or HTTPS](https://developer.mozil
 ## Checks
 
 - `npm run typecheck` runs `tsc --noEmit`.
-- `npm test` runs SQLite, Socket.IO, walking routes, Rapier collision and Pip tests, including mocked AI replies and transcription.
+- `npm test` runs SQLite, Socket.IO, walking routes, Rapier collision and Pip tests, including mocked AI replies and transcription. Use `npm test -- server/test/<name>.test.ts` for one or more files.
 - `npm run test:browser` builds the client and exercises two browser tabs against an isolated in-memory server. It checks motion and look angles in both directions, jumping, camera controls, map navigation, dropped items, Pip, HUD visibility, real landmark search and voice. It uses installed Chrome and simulated microphones. Set `BROWSER_CHANNEL=msedge` to use installed Edge.
 - `npm run test:team` builds and exercises registration, exclusive solo and team walks, account visibility, one-click team entry, inviting friends on the street, separate lobbies, direct invitations, retired links, leader transfer, chat, immediate host starts, friends, direct messages, offline delivery, map selection, both follow modes and voice switching in two browser tabs with simulated microphones.
 

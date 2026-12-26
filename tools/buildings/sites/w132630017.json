@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "Winstanley Court east range",
+      "source": "https://www.rightmove.co.uk/properties/164542589",
+      "windows": "Estate agents' photographs of 2025 and 2026 show yellow brick with red bands, red flat arches and a dark red foot, white two-light casements over pale sills, slate-grey tiles and white boards.",
+      "address": "Winstanley Court, Cambridge"
+    }
+  ],
+  "issues": [
+    "No photograph identified shows this range. Tower, porch and windows repeat the south range. The place of the door is mapped.",
+    "The windows of the north end and the face to Cromwell Road are an estimate.",
+    "Eaves, ridges, gables and towers come from the Environment Agency survey of 11 December 2019, which lies about 3 m east of the mapped outline. The model keeps the outline."
+  ],
+  "lastVerified": "2026-12-26"
+}

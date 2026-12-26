@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "1a Clarendon Street, The Studio",
+      "address": "1A Clarendon Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1182410",
+      "windows": "Low house behind the street with a tiled roof. Two flat garages stand before it at the pavement. Seen on 17 February 2009."
+    }
+  ],
+  "issues": [
+    "The house itself is hardly visible from the street. All its openings are estimates.",
+    "Eaves and ridges follow the 2022 height survey."
+  ],
+  "lastVerified": "2026-12-26"
+}

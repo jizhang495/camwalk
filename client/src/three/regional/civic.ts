@@ -71,11 +71,9 @@ function profile(b: Feature): keyof typeof masonry {
       return 'polar'
     case 'w39640956':
       return 'judge'
-    // Round-headed openings in the 12th-century chapels.
+    // Round-headed openings in the 12th-century chapel.
     // https://cambridgeppf.org/leper-chapel/
-    // https://historicengland.org.uk/listing/the-list/list-entry/1126260
     case 'w44020544':
-    case 'w92878394':
       return 'romanesque'
     case 'w138142299':
       return 'drum'
@@ -155,9 +153,6 @@ export function civicPlan(b: Feature, h: number, floors: number, front?: Vec2) {
   const rise = flat ? 0 : kind === 'abbey' ? 3.2 : kind === 'polar' ? 2.24 : undefined
   return {
     kind,
-    // The surveyed Round Church frontage is on Round Church Street, away
-    // from its west portal.
-    northReturn: b.id === 'w92878394',
     floors: kind === 'polar' ? 2 : floors,
     wall: b.tags['building:material'] === 'brick' ? brown : masonry[kind],
     roofRise: b.tags['roof:shape'] ? undefined : rise,
@@ -505,7 +500,7 @@ export function paintCivic(k: Kit, plan: Plan, face: StreetElevation, facade: bo
     if (kind === 'polar' && w >= 21.9 && h > 8) return polar(k, w, h)
     if (kind === 'judge' && w > 55) return sainsbury(k, w, h)
   }
-  const street = facade && h >= 2.46 && !plan.northReturn
+  const street = facade && h >= 2.46
   switch (kind) {
     case 'abbey':
     case 'romanesque':

@@ -34,6 +34,8 @@ const blocked = 64,
   checked = 32,
   mask = 31
 const edges = directions.map(([dx, dz]) => dx + dz * width)
+const east = directions.map(([dx]) => dx),
+  south = directions.map(([, dz]) => dz)
 // Each diagonal needs two of the preceding cardinal steps to be open.
 const diagonalMasks = [0b0101, 0b0110, 0b1001, 0b1010]
 // Racks stand below the raised squares and seats on top of them, so the two
@@ -66,6 +68,22 @@ function railBetween([x, z]: Vec2, [u, v]: Vec2, level: number) {
       left(ax, az, bx, bz, x, z) !== left(ax, az, bx, bz, u, v)
   )
 }
+// Benches, posts and planters by square of 4 m, each with the room a walker needs round it.
+const furniture = new Map<number, typeof streetObstacles>()
+const furnished = (x: number, z: number) => Math.floor(x / 4) * 65536 + Math.floor(z / 4)
+function placeFurniture() {
+  for (const f of streetObstacles) {
+    const [x, z] = f.pos,
+      reach = f.r + 0.46
+    for (let i = Math.floor((x - reach) / 4); i <= Math.floor((x + reach) / 4); i++)
+      for (let j = Math.floor((z - reach) / 4); j <= Math.floor((z + reach) / 4); j++) {
+        const list = furniture.get(i * 65536 + j)
+        if (list) list.push(f)
+        else furniture.set(i * 65536 + j, [f])
+      }
+  }
+}
+type Clear = (x: number, z: number) => boolean
 type Scratch = {
   prev: Int8Array
   score: Int32Array
@@ -73,6 +91,9 @@ type Scratch = {
   levels?: Uint16Array
   /** Holds cells moved onto the line of a gate beside a garden wall. */
   gate?: boolean
+  /** Has two floors, where a cell can be too tight for a straight step. */
+  stacked?: boolean
+  diagonals: Uint8Array
 }
 const maxScore = 2147483647
 // Cells in a corner cut off by a parked car, and in the largest walled yard.
@@ -80,6 +101,7 @@ const corner = 40,
   yard = 400
 
 export function navigationGrid() {
+  if (!furniture.size) placeFurniture()
   const tiles: Uint8Array[] = new Array(cols * rows)
   const lowerTiles = new Map<number, Uint8Array>()
   const centres = new Map<number, Vec2>()
@@ -296,14 +318,42 @@ export function navigationGrid() {
         }
     return best < 0 ? beyond : best
   }
+  // Searches come past the same corners again and again. Keep what was found there by tile:
+  // two bits for each diagonal, for one that was looked at and one that is open.
+  const diagonals: Uint8Array[] = new Array(cols * rows)
+  const diagonalsAt = (n: number) => (diagonals[n] ??= new Uint8Array(area))
   function openDiagonal(a: number, b: number) {
-    return narrow.has(a) && narrow.has(b) && openStep(a, b, (x, z) => streetClear(x, z, 0.47))
+    // Nothing narrow is known in a tile which was not painted yet.
+    if (a >= count || b >= count || !tiles[tile(b)]) return false
+    const known = diagonalsAt(tile(a)),
+      j = index(a),
+      bit = 1 << (2 * edges.indexOf(b - a) - 8)
+    if (!(known[j] & bit)) {
+      const open = narrow.has(a) && narrow.has(b) && openStep(a, b, (x, z) => streetClear(x, z, 0.47))
+      known[j] |= open ? bit * 3 : bit
+    }
+    return (known[j] & (bit * 2)) !== 0
+  }
+  // The same for the few cells beside racks and gates, with all directions and both levels.
+  const steps = new Map<number, number>(),
+    gates = new Map<number, number>()
+  function once(found: Map<number, number>, a: number, b: number, free: () => boolean) {
+    const known = found.get(a) ?? 0,
+      dir = edges.indexOf((b % count) - (a % count))
+    if (dir < 0) return free()
+    const bit = 1 << (2 * dir + (b >= count ? 16 : 0))
+    if (known & bit) return (known & (bit << 1)) !== 0
+    const open = free()
+    found.set(a, known | bit | (open ? bit << 1 : 0))
+    return open
   }
   const clearStep = (a: number, b: number) =>
-    openStep(a, b, (x, z) => clearAt(x, z, 0.47, a >= count && b >= count))
+    once(steps, a, b, () => openStep(a, b, (x, z) => clearAt(x, z, 0.47, a >= count && b >= count)))
+  // A cell moved onto the line of a gate can face its neighbour across the post or the wall beside it.
+  const passesGate = (a: number, b: number) => once(gates, a, b, () => !crossesWall(point(a), point(b)))
   // Between the corners of two benches, neither cardinal neighbour is free.
   const openCorner = (a: number, b: number) => stacked.has(tile(a % count)) && clearStep(a, b)
-  function openStep(a: number, b: number, clear: (x: number, z: number) => boolean) {
+  function openStep(a: number, b: number, clear: Clear) {
     const [x, z] = point(a),
       [u, v] = point(b)
     for (let i = 1; i < 9; i++) {
@@ -311,9 +361,11 @@ export function navigationGrid() {
         Z = z + ((v - z) * i) / 9
       if (
         !clear(X, Z) ||
-        streetObstacles.some(
-          (f) => Math.abs(X - f.pos[0]) < f.r + 0.46 && Math.hypot(X - f.pos[0], Z - f.pos[1]) < f.r + 0.46
-        )
+        furniture
+          .get(furnished(X, Z))
+          ?.some(
+            (f) => Math.abs(X - f.pos[0]) < f.r + 0.46 && Math.hypot(X - f.pos[0], Z - f.pos[1]) < f.r + 0.46
+          )
       )
         return false
     }
@@ -338,7 +390,7 @@ export function navigationGrid() {
         const to = id + edge
         if (seen.has(to) || (dir > 3 && !openDiagonal(id, to))) return
         if (!cellCost(to, cells(tile(to)), index(to))) return
-        if ((centres.has(id) || centres.has(to)) && crossesWall(point(id), point(to))) return
+        if ((centres.has(id) || centres.has(to)) && !passesGate(id, to)) return
         seen.add(to)
       })
     }
@@ -379,16 +431,24 @@ export function navigationGrid() {
     if (dest === lastDestination && remaining.has(src)) return tail(start, src)
     const pages: Scratch[] = new Array(cols * rows)
     let used = 0
-    function page(id: number) {
-      const n = tile(id)
-      if (pages[n]) return pages[n]
+    const page = (id: number) => pages[tile(id)] ?? open(tile(id))
+    function open(n: number) {
       // A pooled score page can belong to a different tile on the next walk.
       // Lower nodes have independent scores and predecessors but share
       // the map and obstacle masks of the same 76.8 m square.
-      const physical = id >= count ? n - cols * rows : n
-      const costs = costsAt(physical, id >= count)
-      const buffer = scratch[used] ?? { prev: new Int8Array(area), score: new Int32Array(area), costs }
+      const lower = n >= cols * rows,
+        physical = lower ? n - cols * rows : n
+      const costs = costsAt(physical, lower),
+        diagonals = diagonalsAt(physical)
+      const buffer = scratch[used] ?? {
+        prev: new Int8Array(area),
+        score: new Int32Array(area),
+        costs,
+        diagonals,
+      }
       buffer.costs = costs
+      buffer.diagonals = diagonals
+      buffer.stacked = stacked.has(physical)
       buffer.levels = levels(physical)
       buffer.gate = gateTiles.has(physical)
       // Keep a bounded pool between requests. Large one-off detours can release their memory.
@@ -448,40 +508,69 @@ export function navigationGrid() {
     function frontier(origin: number, goal: number, reverse: boolean) {
       const x = goal % width,
         z = rowAt(goal)
-      const queue = new Map<number, number[]>()
-      let next = maxScore
-      function offer(id: number, g: number, dir: number, { prev, score }: Scratch, j: number) {
+      const diagonal = Math.round(weight * 0.4)
+      // Cells by their cost, counted from that of the origin. A search to a distant goal gets
+      // cheaper on the way, so there is a second list for the costs below.
+      const dearer: number[][] = [],
+        cheaper: number[][] = []
+      let first = 0,
+        next = maxScore,
+        waiting = 0
+      /** The cell lies DX and DZ cells from the goal. */
+      function offer(
+        id: number,
+        g: number,
+        dir: number,
+        { prev, score }: Scratch,
+        j: number,
+        dx: number,
+        dz: number
+      ) {
         if (g >= score[j]) return
         score[j] = g
         prev[j] = reverse ? dir + 8 : dir
-        const dx = Math.abs((id % width) - x),
-          dz = Math.abs(rowAt(id) - z)
-        const f = g + weight * Math.max(dx, dz) + Math.round(weight * 0.4) * Math.min(dx, dz)
-        const bucket = queue.get(f)
-        if (bucket) bucket.push(id)
-        else queue.set(f, [id])
-        next = Math.min(next, f)
+        const f = g + weight * Math.max(dx, dz) + diagonal * Math.min(dx, dz)
+        if (next === maxScore) first = f
+        const queue = f < first ? cheaper : dearer,
+          n = f < first ? first - f - 1 : f - first
+        // Without gaps the lists stay quick to read.
+        while (queue.length <= n) queue.push([])
+        queue[n].push(id)
+        waiting++
+        if (f < next) next = f
       }
-      offer(origin, 0, 0, page(origin), index(origin))
+      const away = (id: number) => [Math.abs((id % width) - x), Math.abs(rowAt(id) - z)] as const
+      offer(origin, 0, 0, page(origin), index(origin), ...away(origin))
       return (): Vec2[] | undefined => {
-        while (queue.size) {
-          let at = queue.get(next)
-          while (!at) at = queue.get(++next)
-          const id = at.pop()!
-          if (!at.length) queue.delete(next)
-          const { score, prev, levels: from, gate } = page(id),
+        while (waiting) {
+          while (next < first && !cheaper[first - next - 1]?.length) next++
+          while (next >= first && !dearer[next - first]?.length) next++
+          const id = (next < first ? cheaper[first - next - 1] : dearer[next - first]).pop()!
+          waiting--
+          const own = page(id),
             j = index(id)
+          const { score, prev, gate } = own
           const g = score[j]
           if (g < 0) continue
           score[j] = -1
-          const here = from?.[j] ?? 0
+          const here = own.levels?.[j] ?? 0
           const lower = id >= count
           const base = lower ? id - count : id
+          // Most neighbours lie in the same tile.
+          const beside = lower ? page(base) : own
+          const u = j % side,
+            v = (j - u) / side
+          const column = base % width,
+            row = (base - column) / width
+          const before = id === origin ? -1 : prev[j] % 8
           let open = 0
           for (let dir = 0; dir < edges.length; dir++) {
             let to = base + edges[dir]
-            let neighbour = page(to)
-            const k = index(to)
+            const i = u + east[dir],
+              l = v + south[dir]
+            const near = i >= 0 && i < side && l >= 0 && l < side
+            let neighbour = near ? beside : page(to)
+            const k = near ? l * side + i : index(to)
             const there = neighbour.levels?.[k] ?? 0
             if (here || there) {
               // Enter the lower lane from its side, never by stepping
@@ -500,33 +589,40 @@ export function navigationGrid() {
                 }
               }
             }
-            const cost = cellCost(to, neighbour.costs, k)
+            const known = neighbour.costs[k]
+            const cost = known >= checked ? known & mask : cellCost(to, neighbour.costs, k)
             if (!cost) continue
-            // A cell moved onto the line of a gate can face its neighbour
-            // across the post or the wall beside it.
-            if (
-              (gate || neighbour.gate) &&
-              (centres.has(base) || centres.has(to)) &&
-              crossesWall(point(base), point(to))
-            )
+            if ((gate || neighbour.gate) && (centres.has(base) || centres.has(to)) && !passesGate(base, to))
               continue
-            if (tight.size && (tight.has(id) || tight.has(to)) && !clearStep(id, to)) continue
+            if (((own.stacked && tight.has(id)) || (neighbour.stacked && tight.has(to))) && !clearStep(id, to))
+              continue
             // A settled cardinal still counts as open for the diagonals.
             if (dir < 4) open |= 1 << dir
-            const other = neighbour.score[k] !== maxScore && Boolean(neighbour.prev[k] & 8) !== reverse
-            if (!other && neighbour.score[k] < 0) continue
-            const diagonal = dir >= 4
-            if (diagonal) {
+            const score = neighbour.score[k]
+            const other = score !== maxScore && Boolean(neighbour.prev[k] & 8) !== reverse
+            if (!other && score < 0) continue
+            if (dir >= 4) {
               const needed = diagonalMasks[dir - 4]
-              const passage =
-                !lower && to < count && Boolean(here & there & deck) && Boolean((here | there) & slender)
-              if ((open & needed) !== needed && !passage && !openDiagonal(id, to) && !openCorner(id, to))
-                continue
+              if ((open & needed) !== needed) {
+                const passage =
+                  !lower && to < count && Boolean(here & there & deck) && Boolean((here | there) & slender)
+                const seen = own.diagonals[j] >> (2 * dir - 8)
+                const free = lower || to >= count ? 0 : seen & 1 ? seen & 2 : openDiagonal(id, to)
+                if (!passage && !free && !(own.stacked && openCorner(id, to))) continue
+              }
             }
             if (other) return reverse ? join(to, id) : join(id, to)
-            const bend = id !== origin && prev[j] % 8 !== dir ? 2 : 0
+            const bend = before >= 0 && before !== dir ? 2 : 0
             const change = lower !== to >= count
-            offer(to, g + Math.round(cost * (diagonal ? 1.4 : 1)) + bend, change ? dir + 16 : dir, neighbour, k)
+            offer(
+              to,
+              g + Math.round(cost * (dir >= 4 ? 1.4 : 1)) + bend,
+              change ? dir + 16 : dir,
+              neighbour,
+              k,
+              Math.abs(column + east[dir] - x),
+              Math.abs(row + south[dir] - z)
+            )
           }
           return
         }

@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Bishop Bateman Court",
+      "address": "Thompson's Lane and New Park Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/748132",
+      "windows": "The 2008 views show the bay rhythm of New Park Street: black oriels through two floors, slots in pairs, deep wide slots, round windows, office windows, two entrance recesses, the gateway and the slate slope of the low east end. https://www.geograph.org.uk/photo/748146 The 2020 view shows the open floor on square brick piers along Thompson's Lane. https://www.geograph.org.uk/photo/6615540 The 2015 view shows the south gable with its stack, arched window and covered stair. https://www.geograph.org.uk/photo/4368661"
+    },
+    {
+      "name": "Round timber corner",
+      "address": "Corner of Thompson's Lane and New Park Street",
+      "source": "https://cambridge2000.com/cambridge2000/html/0009/P9262624.html",
+      "windows": "The view of 26 September 2000 shows the braced black drum on raking struts, the bow of shop windows under a slate skirt and the brick stair. The view of 15 October 2019 shows the same corner. https://www.geograph.org.uk/photo/6297012"
+    }
+  ],
+  "issues": [
+    "Cambridge 2000 reports that the round timber corner was taken down in March 2026 for a lift. The model keeps it as last photographed on 15 October 2019, in one function that can be removed, because no picture of the new corner was found.",
+    "The mapped east end includes a yard. The 2022 survey puts the end wall 4.3 m inside it. The yard, the low store behind it, the gate and the canopy are placed by estimate.",
+    "No photograph of the court side was found. Its windows, doors and dormers are estimates.",
+    "Solar panels of the current refurbishment are not shown. The offices on the ground floor changed hands, so no name is lettered."
+  ]
+}

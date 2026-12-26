@@ -65,6 +65,11 @@ const forms: Record<string, Form> = {
   // The narrow upright form planted along streets.
   Carpinus: { ...column, base: 0.15, span: 0.8 },
   'Cupressus nootkatensis': { ...conical, lean: [1.9, 0.8] },
+  // A blue cedar spreads in level layers, and a dawn redwood tapers with soft green leaves.
+  Cedrus: { ...conical, width: (t) => 1.1 * (1 - 0.8 * t * t), lean: [1.1, 0.5], leaf: '#8ba7a6' },
+  Metasequoia: { ...conical, base: 0.14, span: 0.82, lean: [0.8, 0.7], hidden: undefined, leaf: '#bdd29a' },
+  // The holm oak is a grey-green dome on a short stem.
+  'Quercus ilex': { ...dome, base: 0.24, span: 0.68, leaf: '#8f9d84' },
   Salix: { branches: 9, base: 0.36, span: 0.6, weeping: true, leaf: '#f1e4b5' },
   // The grafted 'Nana', clipped to a ball on a clear stem.
   Catalpa: {

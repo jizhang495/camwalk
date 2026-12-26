@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "13 Castle Row",
+      "address": "13 Castle Row, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/89738928",
+      "windows": "Listing of June 2026: old gault brick below, new pale brick above, sashes with a flower box, glazed door, dormer and tall stack."
+    }
+  ],
+  "issues": [
+    "The top storey is newer than the survey of 11 December 2019. Its height is an estimate from the pictures.",
+    "The rear wing of the pictures lies outside the mapped outline and is left out.",
+    "The rear windows are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

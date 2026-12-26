@@ -158,44 +158,6 @@ export default {
         ['w430376514', 'L', { paint: '#e2ded6' }],
       ],
     },
-    // South side. The two deep pairs stand on either side of the
-    // residential spur into Coldhams Place.
-    {
-      type: 'councilPlain',
-      ...lane,
-      edge: 1,
-      eaves: 5.8,
-      ridge: 7.6,
-      cover: 'plain:#695147',
-      glazing: 'top',
-      homes: [
-        [
-          'w856816086',
-          'R',
-          { paint: '#5d3930', depth: 10.7, rear: [3.6, 5.3, 'lean'], wall: 'render:#e1d4c1', porch: 'hood' },
-        ],
-        [
-          'w133058838',
-          'C',
-          {
-            depth: 10.25,
-            paint: '#433328',
-            ridge: 7.9,
-            porch: 'gable',
-            glazing: 'plain',
-            lower: [
-              [0.2, 1.75, 3],
-              [0.8, 1.75, 3],
-            ],
-            upperWindows: [
-              [0.2, 1.56, 3],
-              [0.5, 0.89, 1],
-              [0.8, 1.56, 3],
-            ],
-          },
-        ],
-      ],
-    },
     {
       type: 'postWarSemi',
       ...lane,
@@ -279,38 +241,5 @@ export default {
       ],
     },
   ],
-  blocks: [
-    [
-      'w133058847',
-      'store',
-      {
-        ...stepped,
-        front: 3,
-        door: '#55534c',
-        walls: { 2: ['s'], 3: ['nw', 'dw'], 4: ['.s.w'], 5: ['ww'] },
-        paths: [
-          [
-            [1, 0],
-            [1, -10.12],
-          ],
-        ],
-      },
-    ],
-    [
-      'w430376438',
-      'store',
-      {
-        ...stepped,
-        front: 1,
-        door: '#344b59',
-        walls: { 0: ['.s.w'], 1: ['wn', 'wd'], 2: ['s'], 5: ['Ww'] },
-        paths: [
-          [
-            [3.08, 0],
-            [3.08, -10.16],
-          ],
-        ],
-      },
-    ],
-  ],
+  blocks: [],
 } satisfies StreetStudy

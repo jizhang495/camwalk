@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Winstanley Court south-east end",
+      "source": "https://www.openstreetmap.org/way/132630020",
+      "windows": "No photograph was found. Two storeys under a hipped roof are measured. The two doors stand where the mapped paths end.",
+      "address": "Winstanley Court, Cambridge"
+    }
+  ],
+  "issues": [
+    "Windows, door hoods and the use of the low corner are an estimate.",
+    "Eaves, ridges, gables and towers come from the Environment Agency survey of 11 December 2019, which lies about 3 m east of the mapped outline. The model keeps the outline."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "Pearce Hostel, 6 and 7 Bridge Street",
+      "address": "6–7 Bridge Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/4360815",
+      "windows": "The view of 10 January 2015 shows the wide coped gable with its finial, four round-headed windows on both upper floors, one under the point and raised bands between them. A view of 16 March 2026 shows posts and fascias repainted off-white with grey feet and the numbers 6 and 7. https://www.geograph.org.uk/photo/8272115 A view of 2025 from the garden of the Cambridge Union shows the grey brick range, its white casements and the glazed stair at the end. https://commons.wikimedia.org/wiki/File:The_Orator_garden_-_geograph.org.uk_-_8164116.jpg"
+    }
+  ],
+  "issues": [
+    "Roof heights follow the lidar survey: eaves about 10.5 m, ridge about 14.8 m and 12.6 m over the end wing.",
+    "The shops carry no names. The two seen in July 2023 had gone from the fascias by March 2026.",
+    "The window rhythm along the garden beyond the last bay, the side to the yard and the shop windows behind the posts are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

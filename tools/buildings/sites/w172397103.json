@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "2 to 30 Earl Street",
+      "address": "2–30 Earl Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1182418",
+      "windows": "Six-over-six sashes under flat gauged arches and round-headed doors. Photographs of 17 February 2009 show No. 2 with its blind middle window, the parapet over 2A to 12, the dormers of No. 4 and the yellow brick of No. 8. https://www.geograph.org.uk/photo/1182395 https://www.geograph.org.uk/photo/1182394 https://www.geograph.org.uk/photo/1182410 A photograph of 20 July 2017 shows the painted fronts of 20 to 24, the oval light of No. 26 and the stone lintels of No. 30. https://www.geograph.org.uk/photo/5469291 The view from Emmanuel Road is dated 27 October 2018. https://www.geograph.org.uk/photo/6445567 The lean-to with its blue door is in a photograph of 10 February 2018. https://www.geograph.org.uk/photo/5777147 Numbers follow the council appraisal. https://democracy.cambridge.gov.uk/documents/s22224/Kite%20Appendix%202_CAA.pdf"
+    }
+  ],
+  "issues": [
+    "No photograph shows 14 to 18 square on. Their doors, their second ground-floor window at No. 14 and their pipes are estimates.",
+    "The yard side is hardly photographed. Its windows, doors and rear rooms are estimates on outlines from the 2022 height survey.",
+    "The lines between 14 and 30 divide the front into nine equal widths, to match the numbers and the stacks in the height survey.",
+    "Door colours change often. They follow the photographs of 2009 and 2017 where a door can be seen.",
+    "The front stands inside the mapped carriageway at the bend, so the real footway of about 1.2 m is not modelled."
+  ],
+  "lastVerified": "2026-12-25"
+}

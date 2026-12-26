@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "St Giles and St Andrew's",
+      "address": "9 and 11 Chesterton Lane, Cambridge",
+      "source": "http://www.cambridge2000.com/cambridge2000/html/0003/P3310389.html",
+      "windows": "31 March 2000, from the lane: red brick, a wide roughcast gable over two canted bays, arched porch in the corner, white sashes in dark casings, tall stack."
+    },
+    {
+      "name": "The same view later",
+      "source": "https://www.greatercambridgeplanning.org/media/1488/historic-core-appraisal-2016-chesterton-lane.pdf",
+      "windows": "Historic Core Appraisal 2016, page 2: the same colours, with a dark west gable."
+    }
+  ],
+  "issues": [
+    "Ridges follow the Environment Agency 1 m survey of 11 December 2019.",
+    "The north-east half is drawn as the mirror image of the other one. The back is an estimate.",
+    "The porch steps are drawn closed. The door cannot be entered."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "89 King Street",
+      "address": "89 King Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/3957391",
+      "windows": "The view of 19 February 2014 shows a single-storey brick building with a dark flat roof edge, a recessed entrance with a red door, two lamps, and a brick garden wall with an iron gate towards Cromwell Court. https://www.geograph.org.uk/photo/3957391. The council's appraisal of King Street lists it as one storey of the 1970s with a flat roof. https://www.greatercambridgeplanning.org/media/teyn0xkk/king-street.pdf"
+    }
+  ],
+  "issues": [
+    "The map names Peabody as the occupant. No photograph shows a sign, so the model has none.",
+    "A tree hides part of the front in the photograph. The width of the entrance is an estimate.",
+    "Windows of the other sides are an estimate. Roof heights of 2.9 and 4.4 m are from the public laser survey."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "Brook House",
+      "address": "45 Seymour Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/8248790",
+      "windows": "The view of 8 February 2026 shows the south gable with three windows, the flat day rooms with a white edge and a glazed veranda, the garden side of the east wing and its canted bay on both floors."
+    }
+  ],
+  "issues": [
+    "Ridges, eaves and flat roofs follow the height survey of 11 December 2019.",
+    "The west and north sides, all doors and the east end are estimates.",
+    "The mapped outline is up to 2 m wider than the wings in the survey. The walls and the collision follow the survey and the photograph."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -129,8 +129,9 @@ test('Regional streets and landmark approaches are walkable in both directions',
       })
     )
     for (const stops of [...streets, ...links]) {
-      // Castle Mound to the museum covers 181 m each way.
-      const limit = links.includes(stops) ? 3600 : 2400
+      // Castle Mound to the museum covers 260 m each way, past Shire Hall. A mapped wall at the
+      // foot of the mound closes the shorter line through Castle Court.
+      const limit = links.includes(stops) ? 4800 : 2400
       // Start once per district, then carry the same player through all the
       // intervening joins, turn around at the far stop and retrace the walk.
       const [x, z] = stops[0].pos

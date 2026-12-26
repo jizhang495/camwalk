@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge '99 Rowing Club boathouse",
+      "address": "Cambridge '99 Rowing Club, Kimberley Road, Cambridge CB4",
+      "source": "https://www.geograph.org.uk/photo/5626576",
+      "windows": "Two folded steel doors, ten timber lights behind the balcony, a hanging bay of four lights and slanted lights beside it, as photographed on 17 October 2015, 30 June 2017 and 28 August 2018."
+    }
+  ],
+  "issues": [
+    "The mapped front is skewed by up to 1.4 metres. The model has a straight front, read from the photographs.",
+    "The two aisles beside the lane follow the photograph of 28 August 2018 and the height survey of December 2019.",
+    "The back wall, the windows of the second aisle and the store behind it are estimates."
+  ]
+}

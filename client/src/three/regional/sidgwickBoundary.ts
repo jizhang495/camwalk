@@ -26,7 +26,9 @@ export function sidgwickBoundary(k: Kit, index: number) {
         k.box(u, y - 0.084, 0, s + 0.048, 0.102, s + 0.052, 'brick:#855d4d')
         k.box(u, y + 0.049, 0, s + 0.092, 0.102, s + 0.088, 'stone:#cfbda4')
       }
-      pier(-w / 2 + (first ? 0.212 : 0), first)
+      // East of the south gate the railings come first, with the tall pier in sidgwickRailings.ts.
+      const gate = first && segment === 1
+      pier(-w / 2 + (gate ? 0.212 : 0), gate)
       if (last) pier(w / 2 - 0.212, true)
       if (segment === 1 && last) {
         const a = w / 2 - 1.697

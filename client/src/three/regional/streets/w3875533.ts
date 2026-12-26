@@ -104,28 +104,5 @@ export default {
         ['w48468279', 'R', { ...underRoof, paint: holly, walls: { right: narrow, rear: blank } }],
       ],
     },
-    // The next return angles further south, with a narrower gap by the bend.
-    {
-      type: 'postWarSemi',
-      ...lower,
-      edge: 1,
-      homes: [
-        ['w48468268', 'R', { ...underRoof, paint: holly, walls: { right: flank, rear: blank } }],
-        ['w48468269', 'L', { paint: slate, porch: 'hood', loft: ['light'] }],
-        ['w48468270', 'L', { ...underRoof, paint: wine }],
-        ['w48468272', 'R', { ...underRoof, paint: white, walls: { left: narrow, rear: blank } }],
-      ],
-    },
-    {
-      type: 'postWarSemi',
-      ...lower,
-      road: 'w3128391',
-      edge: 3,
-      homes: [
-        ['w48468267', 'L', { ...underRoof, paint: slate, walls: { left: flank, rear: blank } }],
-        ['w48468274', 'R', { paint: white, loft: ['light'], porch: 'hood' }],
-        ['w48468273', 'R', { ...underRoof, paint: holly, paving: 'block' }],
-      ],
-    },
   ],
 } satisfies StreetStudy

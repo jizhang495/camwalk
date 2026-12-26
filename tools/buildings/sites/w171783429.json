@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "9 Coniston Road",
+      "address": "9 Coniston Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1519368",
+      "windows": "A photograph of October 2009 from about 70 m up the street (John Sutton, CC BY-SA 2.0) shows a high roof coming down low at the front, and a lower range with two small tile-hung dormers over a wide blue garage door. Pale red brick, brown tiles and brown boards. The Environment Agency survey of 11 December 2019 gives the ridges at 8.3 m and 6.6 m, front eaves at 2.85 m and a flat-roofed room of 3.4 m at the south-west corner."
+    }
+  ],
+  "issues": [
+    "The flat-roofed room is not on the map. The model and the walking outline include it.",
+    "The house was identified by its position at the end of the street, not by a number plate. The ground-floor windows, front door, sides, back and drive are estimates."
+  ]
+}

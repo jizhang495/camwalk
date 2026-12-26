@@ -166,10 +166,12 @@ export function yardItems({ options, wide, main, wings }: HomePlan, back: number
   if (!yard) return []
   const { kind = 'wall', high = 1.75, gate = 'right' } = yard
   const half = kind === 'wall' ? 0.115 : 0.05
-  // They begin behind whatever stands at that side of the yard.
+  // They begin behind whatever stands at that side of the yard. Where the main block is narrower than
+  // its plot nothing does, and they begin in line with its rear wall.
+  const corners = (u: number) => main.ring.filter((p) => Math.abs(p[0] - u) < 0.9)
   const start = (u: number) =>
     Math.max(
-      ...main.ring.filter((p) => Math.abs(p[0] - u) < 0.9).map((p) => p[1]),
+      ...(corners(u).length ? corners(u) : main.ring).map((p) => p[1]),
       ...wings
         .filter((w) => w.place === 'rear' && w.ring.some((p) => Math.abs(p[0] - u) < 0.4))
         .map((w) => Math.max(...w.ring.map((p) => p[1])))

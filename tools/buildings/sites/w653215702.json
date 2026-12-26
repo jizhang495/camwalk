@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Beechwood House",
+      "address": "Beechwood House, Malta Road, Cambridge",
+      "source": "https://www.openstreetmap.org/way/653215702",
+      "windows": "No photograph was found. Windows and doors are estimates."
+    }
+  ],
+  "issues": [
+    "Buff brick, dormers and entrance are estimates after 1A to 3B Malta Road. Ridge, eaves and the two dormers follow the 2019 height survey.",
+    "The survey shows no building on the southern 4.3 m of the outline. It is drawn as a paved yard with a low store."
+  ]
+}

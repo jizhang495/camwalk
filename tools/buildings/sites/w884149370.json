@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "213 to 221 St Matthew’s Gardens",
+      "address": "213 to 221 St Matthew's Gardens, Cambridge CB1",
+      "source": "https://www.geograph.org.uk/photo/3551735",
+      "windows": "No photograph of this building was found. Brick, arched heads, triple windows and eaves are those of the corner blocks of the same estate: https://www.geograph.org.uk/photo/3551735 https://www.geograph.org.uk/photo/8287743"
+    }
+  ],
+  "issues": [
+    "The flat numbers come from the gaps between the numbered houses and an Ordnance Survey extract. No sign shows them, so none is lettered.",
+    "Only the outline, the storeys and the roofs are measured, in the public height survey of 11 December 2019. All places of windows and doors are estimates.",
+    "In the survey the south-west corner of the square seems to stand back by about 1.3 m from the mapped outline. The model follows the outline.",
+    "The use of the low building on the west side is unknown. It is drawn as a store."
+  ]
+}

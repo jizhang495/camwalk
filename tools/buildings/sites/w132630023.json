@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "Winstanley Court south range, east half",
+      "source": "https://www.rightmove.co.uk/properties/160221818",
+      "windows": "Estate agents' photographs of 2025 and 2026 show yellow brick with red bands, red flat arches and a dark red foot, white two-light casements over pale sills, slate-grey tiles and white boards.",
+      "address": "Winstanley Court, Cambridge"
+    }
+  ],
+  "issues": [
+    "No photograph identified shows this half alone. Its windows mirror the west half.",
+    "The face to the south is an estimate after the west face of the court.",
+    "Eaves, ridges, gables and towers come from the Environment Agency survey of 11 December 2019, which lies about 3 m east of the mapped outline. The model keeps the outline."
+  ],
+  "lastVerified": "2026-12-26"
+}

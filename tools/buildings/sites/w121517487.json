@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "The Pightle",
+      "address": "The Pightle, 2 Newnham Walk, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/4055316",
+      "windows": "N Chadwick's view of 28 May 2014 shows three sashes on each floor with stone surrounds, a blank part with a boarded hatch and a low barred window to the east of them, and the wall under creeper on the drive. All other windows and the door on the drive are estimates."
+    }
+  ],
+  "issues": [
+    "St John's College let the ground to Professor George Liveing in 1864, and the house has belonged to Newnham College since 1945. https://capturingcambridge.org/newnham/church-rate-walk/newnham-walk-church-rate-walk/",
+    "The roofs, three stacks and the west gable follow the Environment Agency 1 m surface model. The panels, caps and pots of the stacks are estimates.",
+    "The trees and shrubs in the garden are only placed by the surface model, so their kinds are estimates."
+  ]
+}

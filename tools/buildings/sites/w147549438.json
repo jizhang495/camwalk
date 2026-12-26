@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "9 Haymarket Road",
+      "address": "9 Haymarket Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7798210",
+      "windows": "15 June 2024, oblique view of the fronts, and 18 April 2015 (https://www.geograph.org.uk/photo/4434740)."
+    }
+  ],
+  "issues": [
+    "Doors and windows were placed from oblique views against the mapped party walls, to about 0.3 m.",
+    "The colour of the door, the passage gate and the back of the house are estimates.",
+    "The house number follows the order of the terrace from Pound Hill.",
+    "The neighbour, No. 10, has no model yet, so the door has an arch of its own in place of half of a shared one."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "25b City Road",
+      "address": "25b City Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/710689",
+      "windows": "White house with a wide window under a cornice, of which only the edge is seen on 22 February 2008."
+    }
+  ],
+  "issues": [
+    "The door, the upper windows and the rear are estimates.",
+    "Eaves and ridges follow the 2022 height survey."
+  ],
+  "lastVerified": "2026-12-26"
+}

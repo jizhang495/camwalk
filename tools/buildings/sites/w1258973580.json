@@ -1,0 +1,12 @@
+{
+  "frontages": [
+    {
+      "name": "Gardens Department, Emmanuel College",
+      "address": "Emmanuel College, Parker Street, Cambridge",
+      "source": "https://www.openstreetmap.org/way/1258973580"
+    }
+  ],
+  "issues": [
+    "The outline, name and single storey come from OpenStreetMap. The building is newer than the 2022 surface and no photograph was found. Its height, materials, doors and windows are estimates. Most of it stands hidden behind the grey garden wall."
+  ]
+}

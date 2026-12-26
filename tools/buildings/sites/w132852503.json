@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Romsey Mill Centre, hall of 1906",
+      "address": "Hemingford Road and Mill Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Cmglee_Cambridge_Romsey_Mill_from_Mill_Road.jpg",
+      "windows": "Photographs of 23 February 2021 show the cross gable on Mill Road with its white doors, two orange boards, blank small window and three-light window, the three tall windows of the long wall, the red and brown courses and the two outlets on the ridge. The view from the crossing shows the west gable: three boarded openings under one stepped red band and three white windows above. https://commons.wikimedia.org/wiki/File:Cmglee_Cambridge_Romsey_Mill_from_ped_xing.jpg https://commons.wikimedia.org/wiki/File:Cmglee_Cambridge_Romsey_Mill_from_Coleridge_Road.jpg The gable is unchanged on 10 October 2025. https://commons.wikimedia.org/wiki/File:Former_Methodist_Mission_Church_(now_Romsey_Mill_Centre),_Mill_Road–Hemingford_Road,_Cambridge_(October_2025)_(1).jpg"
+    },
+    {
+      "name": "Romsey Mill Centre, chapel of 1891 and entrance",
+      "address": "Hemingford Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:2017_09_18_romsey_mill_cambridge_2.jpg",
+      "windows": "The view of 18 September 2017 shows the timber gable of the lobby with its bay, the recessed doors, the boarded upper floor with three windows under rooflights and the railings with the banner of the pre-school. The chapel front of 10 October 2025 has two tall white windows and a porch walled up in pale brick below a red half-round panel. The view along Hemingford Road of 23 February 2021 shows the north side of the chapel. https://commons.wikimedia.org/wiki/File:Cmglee_Cambridge_Romsey_Mill_from_Hemingford_Road.jpg"
+    }
+  ],
+  "issues": [
+    "Roof heights, ridges and depths follow the Environment Agency survey of December 2019. Openings are read from oblique views, so they are good to about 0.2 m.",
+    "No photograph shows the side to the yard on the east, the back of the chapel or the plant on the flat roof. Those walls and their windows are estimates.",
+    "The map leaves no pavement on Mill Road before the east half of the hall, so the tube barrier stops at 2.7 m and the shrubs of that half are left out. The tree by the doors comes from the map."
+  ]
+}

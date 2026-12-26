@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Front to Parsonage Street",
+      "source": "https://www.geograph.org.uk/photo/6455907",
+      "windows": "Five stepped pairs with one wide sash and a door to each house, sashes over both, heads of red and buff bricks by turns and banded courses, 27 April 2020."
+    },
+    {
+      "name": "Glazed room of No 42 to Midsummer Common",
+      "source": "https://cambridge2000.com/cambridge2000/html/2013/P70660986e.html",
+      "windows": "Long window in timber boards over a brick ground floor, built in 2012, 6 July 2013. The weathered boards follow https://www.geograph.org.uk/photo/7168247 of 9 May 2022."
+    }
+  ],
+  "issues": [
+    "Roof lines, eaves and stacks follow the Environment Agency 1 m height survey of 11 December 2019.",
+    "Door colours are only known for two houses. The others are estimates.",
+    "The rear wings and the dark roof rooms follow the height survey and an undated aerial view in a sale of a house in North Terrace. Their windows are estimates.",
+    "The wall of the yard of No 42 and the room stand before the outline of the map, so the walk uses an outline of its own."
+  ],
+  "lastVerified": "2026-12-26"
+}

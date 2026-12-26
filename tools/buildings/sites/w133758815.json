@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "School Court",
+      "address": "School Court, Thoday Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6499520",
+      "windows": "John Sutton’s view of 5 June 2020 shows the front from the middle to the porch at the north end: pale yellow brick, white casements over stone sills, red courses, a red and buff course under the gutter, black pipes, the slate roof on a post over the entrance, flowers and a steel rail. The undated picture of the HousingCare directory shows the whole front from the south end with the canted bay, red tiles on its hips and navy doors. https://housingcare.org/housing-care/facility-info-11504-school-court-cambridge-england The picture of the city council, camera date 8 April 2008, shows doors and low slate roofs in the court. https://www.cambridge.gov.uk/school-court-sheltered-housing-scheme"
+    }
+  ],
+  "issues": [
+    "The map outline and the height survey of December 2019 have a three-storey block across the south end. The undated picture from the directory shows open garden there and is probably older. The model follows map and survey. The windows, doors and eaves of that block are estimates.",
+    "Windows and doors on the street are placed from the perspective of the directory’s picture, to about half a metre. The planting in the bed is illustrative.",
+    "The walls to the court, the cross wing and the low rooms in the corner have no photograph from this side. Their sizes follow the survey, their windows and doors are estimates.",
+    "The first 10 m of the outline beside the south corner are garden.",
+    "No sign with the name was seen on the street front, so none is shown."
+  ]
+}

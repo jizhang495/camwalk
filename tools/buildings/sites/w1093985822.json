@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "Dutch’s Corner",
+      "address": "213 Mill Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7359847",
+      "windows": "John Sutton’s view of 9 December 2022 shows the four stepped bays, the cream frames, the flush brick dormers and the two empty shops. His views of 4 May and 2 June 2022 show the east gable, the dark metal storey behind it and the east side of the third bay. https://www.geograph.org.uk/photo/7164214 https://www.geograph.org.uk/photo/7189905 The page of the architect, CDC Studio, has the elevations to Mill Road and Ross Street and a view from above. https://cdcstudio.co.uk/projects/dutchs-corner"
+    }
+  ],
+  "issues": [
+    "The survey of 2019 shows the shop that stood here before. The ridge (9.45 m) and the eaves (6.5 to 7.3 m) are scaled from the figure in the elevation to Ross Street.",
+    "The outline on the map cuts across the steps between the bays. The model follows the widths of the elevation, with fronts 12.0, 15.2, 14.0 and 11.9 m from the back wall.",
+    "The side to the car park is only on the architect’s view from above. Its windows and doors are estimates.",
+    "The gate between the east gable and No. 215 is an estimate. The brick screen on Ross Street follows the elevation, and one end of it shows in https://www.geograph.org.uk/photo/7453175.",
+    "No shop had a name on the photographs, so the boards are blank."
+  ]
+}

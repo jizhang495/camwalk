@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "11 Christchurch Street",
+      "address": "11 Christchurch Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1022277",
+      "windows": "The street from the south on 26 October 2008. The daylight report for the Grafton Centre of July 2023 shows grey gault, blue door on the left, two sashes above."
+    }
+  ],
+  "issues": [
+    "The number follows the order of the doors.",
+    "Panes, the side walls and the rear are estimates.",
+    "Eaves, ridges and the depths of the rooms behind follow the height survey of 2019."
+  ],
+  "lastVerified": "2026-12-26"
+}

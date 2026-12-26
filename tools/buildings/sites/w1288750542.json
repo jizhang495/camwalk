@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "10 Bridge Street and 16 Round Church Street",
+      "address": "10 Bridge Street, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1121992",
+      "windows": "The view of 14 August 2022 shows the gable with the date 1976 and the street name, the canted oriel, two dark sashes, the grey house with window boxes, three gabled dormers and both shopfronts. A view of 2017 agrees. https://commons.wikimedia.org/wiki/File:10_Bridge_Street,_Cambridge.jpg https://www.geograph.org.uk/photo/6497198"
+    }
+  ],
+  "issues": [
+    "Heights follow the lidar survey: eaves about 4.9 m, ridge about 8.2 m and gable about 8.6 m.",
+    "The front to Bridge Street is seen only at a sharp angle, so its window positions and shop bays are within about half a metre.",
+    "The names of the salon and the café seen in August 2022 are left out because no later photograph confirms them.",
+    "The walls towards Bridge House are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Victoria House",
+      "address": "1 Victoria Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1131378",
+      "windows": "Mr Addlepated’s view of 23 December 2008 and Keith Edkins’s of 23 June 2008 show the surrounds, strings and door case, https://www.geograph.org.uk/photo/856799. An estate agent’s views of 2025 give the mauve grey paint, red door, window guards, yard passage and the range behind."
+    }
+  ],
+  "issues": [
+    "The range behind the house is missing from the map. Its plan and heights are read from the views of 2025 and the 2022 height survey.",
+    "The oval plate between the first-floor windows has no lettering, because it could not be read."
+  ]
+}

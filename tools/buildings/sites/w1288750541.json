@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "Bridge House, 13 and 14 Round Church Street",
+      "address": "13–14 Round Church Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7906597",
+      "windows": "Cream render over yellow brick, a square oriel with glazed corners over the entrance, a round relief, and yellow brick with red arches in two storeys. The lane side has bronze floors that step out one over another. https://www.geograph.org.uk/photo/5402987 https://www.geograph.org.uk/photo/5402985 https://www.geograph.org.uk/photo/5385848 https://www.geograph.org.uk/photo/6497196"
+    }
+  ],
+  "issues": [
+    "Roof heights follow the lidar survey. The outline of the blocks behind, the inner court, the walls towards Jordan’s Yard and the backs are estimates.",
+    "Signs changed after 2023, so the panel below the oriel is blank and the tenant is not named.",
+    "The pattern of the round relief is only suggested."
+  ],
+  "lastVerified": "2026-12-26"
+}

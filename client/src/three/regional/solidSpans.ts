@@ -4,7 +4,12 @@ import { boundarySpan } from './boundarySpan'
 // Walls, railings and posts that a walker has to go round. Each district
 // lists its own in a plan file, from the same figures that its painters use.
 // Plans hold no drawing code, because the route planner loads them first.
-export type Solid = ReturnType<typeof boundarySpan> & { id: string; height: number }
+export type Solid = ReturnType<typeof boundarySpan> & {
+  id: string
+  height: number
+  /** Stands on the ground below a raised floor, and not on that floor. */
+  level?: 'ground'
+}
 export type Frame = (u: number, v: number) => Vec2
 
 /** Map positions inside `kit.at(x, 0, z, yaw)`. */
@@ -47,6 +52,33 @@ export function solidBox(
 /** A post, lamp or stem, taken as a square of the given width. */
 export const solidPost = (id: string, place: Vec2, size: number, height: number, yaw = 0): Solid =>
   solidBox(id, frameAt(place, yaw), 0, 0, size, size, height)
+
+/** Plants up to this height give way to a walker. */
+const knee = 0.9
+/**
+ * A loose shrub by its drawn width and height, or nothing where it is low. Leaves stand
+ * out from its thick part all round, so the solid is narrower.
+ */
+export const solidShrub = (id: string, place: Vec2, width: number, height: number): Solid[] =>
+  height > knee ? [solidPost(id, place, 0.7 * width, height)] : []
+
+/**
+ * A border with tall flowers between two corners. Its edge gives way to a foot, because
+ * the outer plants lean over it.
+ */
+export const solidBed = (id: string, at: Frame, [u0, v0]: Vec2, [u1, v1]: Vec2): Solid =>
+  solidBox(id, at, (u0 + u1) / 2, (v0 + v1) / 2, Math.abs(u1 - u0) - 0.5, Math.abs(v1 - v0) - 0.5, 0.8)
+
+/** Canted bay on a wall along u, with its middle at x: half its width at the wall and in front, and its depth. */
+export const bayRing = (
+  x: number,
+  { half, front, out }: { half: number; front: number; out: number }
+): [Vec2, Vec2, Vec2, Vec2] => [
+  [x - half, 0],
+  [x - front, -out],
+  [x + front, -out],
+  [x + half, 0],
+]
 
 /** Any four corners in order, for a range that is not square. */
 export function solidQuad(id: string, ring: [Vec2, Vec2, Vec2, Vec2], height: number): Solid {

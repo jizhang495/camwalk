@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Front of Nos 27, 29 and 31",
+      "source": "https://www.rightmove.co.uk/properties/164838773",
+      "windows": "Round-headed doors, wide sashes under flat red arches, a gated passage and red bands, in the sale brochure of No 29 without a date."
+    },
+    {
+      "name": "North gable",
+      "source": "https://www.geograph.org.uk/photo/6455907",
+      "windows": "Grey render with a tall stack, 27 April 2020."
+    }
+  ],
+  "issues": [
+    "Roof lines, eaves and stacks follow the Environment Agency 1 m height survey of 11 December 2019.",
+    "The back is an estimate. The numbers by the doors cannot be read."
+  ],
+  "lastVerified": "2026-12-26"
+}

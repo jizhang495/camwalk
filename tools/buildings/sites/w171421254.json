@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Eden Centre",
+      "address": "47 City Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7773541",
+      "windows": "14 May 2024: the blank wall of brown gault with a stack at each end rises over 44 to 46."
+    },
+    {
+      "name": "Eden Centre",
+      "address": "47 City Road, Cambridge",
+      "source": "https://www.cambridge.gov.uk/media/5791/the-kite-conservation-area-appraisal_lw_final-with-maps.pdf",
+      "windows": "The draft appraisal of 26 November 2013 names the house of the builder Emily Hicks (1891), a printer, the Friendly Societies Institute (1970) and a dance centre."
+    }
+  ],
+  "issues": [
+    "The ground floor, all doors and windows and the low rooms are estimates: only the top of the east wall is seen in photographs.",
+    "Wall, ridge and room heights follow the height survey of 2019."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -24,6 +24,11 @@ export type FrontGable = {
   timber?: Hex
   /** Width, lights and height of the attic window, then its sill above the foot of the gable. */
   window?: [wide: number, lights: number, high?: number, sill?: number]
+  /**
+   * One gable over the party wall at the far end, or at the door with `at: 0`. `wide` is its whole width.
+   * Name it for both homes: each draws its half with its own `wall` and `timber`, without a window.
+   */
+  shared?: boolean
 }
 /** Small house front standing on the roof. */
 export type Dormer = {
@@ -66,7 +71,7 @@ export type VillaOptions = {
   stackHead?: 'corbel'
   /** Windows at the back and sides drawn flat, which saves a third of the triangles of a house. */
   flatBacks?: boolean
-  /** Narrow window beside the front door, where the wall has room for it. */
+  /** Narrow window beside the front door, where the wall has room for it. `false` leaves it out on a broad house. */
   sideLight?: boolean
   /** Brick piers at the gate, with a stone cap or a ball on it. */
   piers?: 'cap' | 'ball'

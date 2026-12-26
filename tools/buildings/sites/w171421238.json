@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "The Old Maltings",
+      "address": "Warkworth Street and Prospect Row, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7129537",
+      "windows": "Corner house of buff brick with two bronze boxes over a brick base and an open porch, seen on 27 March 2022, 21 October 2013 and 19 February 2014. https://www.geograph.org.uk/photo/3820956 https://www.geograph.org.uk/photo/3951697"
+    }
+  ],
+  "issues": [
+    "The map still has the outline of the maltings pulled down before 2013. Both houses follow the 2022 height survey, and the corner house lies outside that outline.",
+    "No photograph of the inner house was found. Its walls and windows are estimates, and so are the walls of the corner house towards its yard.",
+    "House numbers and the architect were not established."
+  ],
+  "lastVerified": "2026-12-26"
+}

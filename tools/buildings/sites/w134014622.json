@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Brookfields Hospital, low building",
+      "address": "Brookfields Hospital, 351 Mill Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/44555",
+      "windows": "David Gruar, 28 August 2005: the low range of orange buff brick behind the pines, with brown double doors, lamps and a wide tiled roof."
+    },
+    {
+      "name": "Brookfields Hospital, low building",
+      "address": "Brookfields Hospital, 351 Mill Road, Cambridge",
+      "source": "https://capturingcambridge.org/mill-road-area/mill-road/isolation-hospital/",
+      "windows": "2013, from the west: the gable with its double door, the steel flue and the front under the trees."
+    }
+  ],
+  "issues": [
+    "The north and the east side were not found in any photograph. Their doors and windows are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "3 and 4 John Street",
+      "address": "3 and 4 John Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/3165633",
+      "windows": "The view of 6 October 2012 shows the boarded gate, the white house with a window and a narrow door under one window, and the taller brick house with windows on three levels. The view of 22 February 2008 shows the rendered gable beside the garden. https://www.geograph.org.uk/photo/710688"
+    },
+    {
+      "name": "5 to 11 John Street",
+      "address": "5–11 John Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6455910",
+      "windows": "The views of 27 April 2020, 10 August 2022 and August 1972 show seven houses of two bays with white wedges, tarred feet, tall stacks, and one house painted white with an arched navy door. https://www.geograph.org.uk/photo/7251767 https://www.geograph.org.uk/photo/1119492"
+    }
+  ],
+  "issues": [
+    "The colours of single doors, the part behind the garden, the garden wall and all of the rear are estimates. The numbers of the houses follow from their count. The wings follow the outline and the height survey of 2019."
+  ]
+}

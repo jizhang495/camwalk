@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "31 to 43 City Road",
+      "address": "31–43 City Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7910403",
+      "windows": "28 October 2024, from Grafton Street: a white house with its round door at the north end, a brown one with two sashes above, a cream one and a white one, stacks with buff and red pots."
+    },
+    {
+      "name": "31 to 43 City Road",
+      "address": "31–43 City Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/3165696",
+      "windows": "2012: the white fronts farther north, seen from far off."
+    }
+  ],
+  "issues": [
+    "Thirteen equal widths, the order of colours south of Grafton Street, door colours and passages are estimates.",
+    "Rear windows are estimates.",
+    "Eaves, ridges and the depths of the rooms behind follow the height survey of 2019."
+  ],
+  "lastVerified": "2026-12-26"
+}

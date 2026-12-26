@@ -1,6 +1,6 @@
 # Standalone buildings
 
-Run from the repository root with Node 22, Chrome and the installed workspace dependencies. The exporter uses its own local page. No running game, account, API key or Blender install is needed to make a GLB.
+Run from the repository root with Node.js 22.15 or later, Chrome and the installed workspace dependencies. The exporter uses its own local page. No running game, account, API key or Blender install is needed to make a GLB.
 
 ```sh
 npm run export:buildings

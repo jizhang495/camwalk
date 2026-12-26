@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "The Varsity Hotel",
+      "address": "Thompson's Lane, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6297012",
+      "windows": "John Sutton’s view of 15 October 2019 shows the whole group: three bays of French windows with cedar panels and glass balconies through four floors, the return and the wall set back above the pavilion, two storeys of zinc with wide corner windows, and flowers round the door. The view of 30 October 2010 gives the proportions of the front and the lettering on the door glass. https://cambridge2000.com/cambridge2000/html/2010/PA3046839e.html The council report of 2025 confirms seven storeys and about 21 m with a balustrade above. https://democracy.cambridge.gov.uk/documents/s69516/25.00516.FUL%20Varsity%20Hotel%20Extension%2025.00516.FUL%20final.pdf"
+    },
+    {
+      "name": "Helix",
+      "address": "Front of the hotel beside Maltings Yard",
+      "source": "https://www.geograph.org.uk/photo/4620860",
+      "windows": "The view of 19 August 2015 shows the square slab with its gilded bowl. Christophe Gordon-Brown dates the work to April 2011. https://www.cgb-sculpture.co.uk/sculptures/page_1/helix_1.htm"
+    },
+    {
+      "name": "The Glassworks",
+      "address": "Corner of Thompson's Lane and New Park Street",
+      "source": "https://www.greatercambridgeplanning.org/media/ytng1op0/thompson-s-lane.pdf",
+      "windows": "The appraisal of 2016 shows the dark gault warehouse with its raised pale brick top, small iron windows, slate pavilion and glazed front lettered The Glassworks. The view of 19 August 2015 from Richmond Terrace shows the hoist door over two wide shop windows. https://www.geograph.org.uk/photo/4620785"
+    },
+    {
+      "name": "The River Bar",
+      "address": "Alley between Thompson's Lane and the boardwalk",
+      "source": "https://www.geograph.org.uk/photo/7507382",
+      "windows": "Hugh Venables’s view of 8 June 2023 shows the black awnings, lantern, flowers and grey planter of the alley door."
+    }
+  ],
+  "issues": [
+    "The map draws hotel, warehouse and pavilion as one outline. The 2022 lidar surface and the views divide them. The straight front stands up to 0.5 m inside the outline beside the pavilion.",
+    "No photograph of the yard side, the west end or the west half of the front to Maltings Yard was found. Their windows and doors are estimates, as are the places of most small windows of the warehouse.",
+    "The lidar surface shows a low flat-roofed range in the yard which the map leaves out. It is drawn plain, with estimated windows.",
+    "Canopies over the roof terrace were proposed in 2023 and 2025. None is known to be built, so none is shown. The banner of 2016 and the third pane with a changing tenant are left out."
+  ]
+}

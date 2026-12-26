@@ -28,15 +28,27 @@ export type CrossRoof = {
   /** Party walls and corners which the roof may not pass. */
   within: Vec2
   hip?: boolean
+  /** End where the other half belongs to the next home. */
+  cut?: 0 | 1
+}
+/** Party wall under a gable which two homes share. */
+function sharedEnd(plan: HomePlan, { at = 1 }: FrontGable): 0 | 1 | undefined {
+  const end = along(plan, at) > plan.wide / 2 ? 1 : 0
+  const next = plan.joined[end]
+  if (typeof next !== 'object' || next.roof !== plan.roof) return
+  const theirs = next.options.gables?.find((g) => g.shared)
+  if (!theirs) return
+  return (along(next, theirs.at ?? 1) > next.wide / 2 ? 1 : 0) === 1 - end ? end : undefined
 }
 /** A gable never crosses a party wall and stays under the ridge. */
 export function placeGable(plan: HomePlan, gable: FrontGable, other = false): CrossRoof | undefined {
   const { wide, bay, eaves, ridge } = plan
   if (!frontSlope(plan)) return
-  const half = Math.min(gable.wide, wide) / 2
+  const pair = gable.shared ? sharedEnd(plan, gable) : undefined
+  const half = pair === undefined ? Math.min(gable.wide, wide) / 2 : Math.min(gable.wide / 2, wide - 0.1)
   const over = bay ? (other ? wide - bay.centre : bay.centre) : wide / 2
   const wish = gable.at === undefined ? over : along(plan, gable.at)
-  const centre = Math.max(half, Math.min(wide - half, wish))
+  const centre = pair === undefined ? Math.max(half, Math.min(wide - half, wish)) : pair ? wide : 0
   const out = gable.out ?? 0
   const low = gable.low ?? eaves
   const apex = Math.min(gable.top ?? Math.min(low + half * 1.7, ridge - 0.12), ridge - 0.04)
@@ -49,13 +61,14 @@ export function placeGable(plan: HomePlan, gable: FrontGable, other = false): Cr
     low,
     apex,
     within: free(plan, 0.2),
+    cut: pair,
   }
 }
 /** Every gable of a home. One without a place of its own stands over each of two bays. */
 export const homeGables = (plan: HomePlan): { gable: FrontGable; about: CrossRoof }[] =>
   (plan.options.gables ?? []).flatMap((gable) =>
     (gable.at === undefined && plan.bay?.twin ? [false, true] : [false]).flatMap((other) => {
-      const about = placeGable(plan, gable, other)
+      const about = other && gable.shared ? undefined : placeGable(plan, gable, other)
       return about ? [{ gable, about }] : []
     })
   )

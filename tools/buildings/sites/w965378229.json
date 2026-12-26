@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "9 Bridge Street",
+      "address": "9 Bridge Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:8-9_Bridge_Street,_Cambridge.jpg",
+      "windows": "The view of 14 August 2022 shows combed plaster panels, two sashes on each floor, the sea-green posts and fascia and the name Catherine Jones of Cambridge, which views of 2019 and 2023 repeat. https://www.geograph.org.uk/photo/6671364 https://www.geograph.org.uk/photo/4360815 A view of 10 January 2015 shows the gable, the great stack and the white rear wing with three large sashes over the path."
+    },
+    {
+      "name": "8 Bridge Street",
+      "address": "8 Bridge Street, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1338498",
+      "windows": "The view of 14 August 2022 shows cream painted brick, two recessed sashes on each floor, the dark moulded eaves, one attic dormer and black posts and joinery."
+    }
+  ],
+  "issues": [
+    "Roof heights follow the lidar survey: ridges about 11.2 m and 11.7 m over the street and 10.5 m and 11.3 m behind.",
+    "The covered walk is taken as 2.2 m deep. The shop doors behind the posts are placed from one oblique view.",
+    "The shop at No. 8 is left unnamed because the only photograph of its name dates from August 2022.",
+    "The last three metres of the wing in grey brick, its upper windows behind the trees and the walls towards the yard are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

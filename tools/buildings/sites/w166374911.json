@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Middle row of river houses, Banhams Close",
+      "address": "Banhams Close, Cambridge CB4",
+      "source": "https://www.geograph.org.uk/photo/7521342",
+      "windows": "Bronze sliding windows on two floors, a recess with climbing roses and three flat slate dormers behind roof terraces, as photographed on 23 June 2023."
+    }
+  ],
+  "issues": [
+    "No house numbers are legible in the photograph, so the model names only the street.",
+    "The side towards Banhams Close has not been photographed: its doors, porch and garage are estimates. The height survey shows a second low porch behind the right house, left out because the mapped street runs through it.",
+    "The mapped outline is turned and lies up to 3 metres behind the river front. The model stands where the height survey of December 2019 shows the row, moved with its neighbours to clear the mapped river path."
+  ]
+}

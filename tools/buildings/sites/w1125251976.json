@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "30A Davy Road",
+      "address": "30A Davy Road, Cambridge CB1",
+      "source": "https://democracy.cambridge.gov.uk/documents/s36067/Report%20161067FUL%20-%2030%20Davy%20Road.pdf",
+      "windows": "The committee report of 5 October 2016 on 16/1067/FUL gives two flats, brick walls, eaves at 4.8 m, the ridge at 7 m and no windows to the west. The city council's aerial (undated, published on 16 December 2025, https://cambridge.gov.uk/news/2025/12/16/share-your-views-on-the-redevelopment-of-davy-road) shows the south gable, the east wall, the roof and the store for bins and bicycles."
+    }
+  ],
+  "issues": [
+    "Openings are a few pixels wide in the aerial. Their sizes, the door, the panels of projecting headers and the colours of frames are an estimate.",
+    "The north wall is not seen and stays blank. The survey of 2019 shows only a hedge here, so the heights are those of the report.",
+    "No photograph from the lane was found."
+  ]
+}

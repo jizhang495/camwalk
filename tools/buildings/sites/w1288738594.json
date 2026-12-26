@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "63 to 65 Bridge Street",
+      "address": "63–65 Bridge Street, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1068752",
+      "windows": "Smb1001’s view of 14 August 2022 shows pink stucco lined as ashlar, hoods on consoles, a white band and a dentil cornice, and pairs of casements from No. 64 onwards. https://commons.wikimedia.org/wiki/File:63-65_Bridge_Street,_Cambridge.jpg"
+    },
+    {
+      "name": "Pocket Watch & Petticoats",
+      "address": "16 St John’s Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/8273979",
+      "windows": "John Sutton’s view of March 2026 shows the curved shopfront in mint green with gold letters, of which MBRIDGE and DISTINCTIVE CAMBR can be read, and a blue roundel between them. The hanging sign is that of 4 July 2023. https://commons.wikimedia.org/wiki/File:Cambridge,_Shop_sign_for_Pocket_Watch_%5E_Petticoats_-_geograph.org.uk_-_7533992.jpg"
+    }
+  ],
+  "issues": [
+    "The front bends on a circle of 5.5 m through the six mapped corners. Eaves about 9 m and ridge about 11 m follow the lidar survey. Heights between them are scaled from photographs.",
+    "The places of the windows and shop posts on the curve and in St John’s Street are read from an oblique view of 31 August 2000 and are good to about half a metre. The second door in St John’s Street and the displays are estimates.",
+    "The middle of the letters on the board is hidden on the photograph of 2026. They are completed as CAMBRIDGE and DISTINCTIVE CAMBRIDGE. Hardys Original Sweetshop of August 2022 was on the same corner before the green paint.",
+    "The back walls and the flat roof in the middle are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

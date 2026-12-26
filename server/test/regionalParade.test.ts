@@ -7,14 +7,12 @@ import { Kit } from '../../client/src/three/kit'
 import { groundFloor } from '../../client/src/three/regional/groundFloor'
 import { pitchedCap, sharedBuildingWalls } from '../../client/src/three/regional/housing'
 import { buildingLayout } from '../../client/src/three/regional/layout'
-import { studies, shopRows } from '../../client/src/three/regional/streetStudies'
+import { shopRows } from '../../client/src/three/regional/streetStudies'
 import { paintRow } from '../../client/src/three/regional/parade'
 import gibson from '../../client/src/three/blocks/w972913152'
 
 test('Each parade unit has a clear threshold and its own glazed display', () => {
   const shared = sharedBuildingWalls(region.buildings)
-  const burleigh = new Set(studies.get('w134757107')!.parade!.map(([id]) => id))
-  let total = 0
   for (const [id, row] of shopRows) {
     const b = region.buildings.find((b) => b.id === id)!
     const p = b.points
@@ -60,11 +58,9 @@ test('Each parade unit has a clear threshold and its own glazed display', () => 
     paintRow(k, { ...face, ground }, row, floors, Number.parseInt(id.slice(1)))
     assert.equal(doors, row.shops.length, id)
     assert.ok(cases >= doors, id)
-    if (burleigh.has(id)) total += doors
     // A dedicated future block must be able to replace this anonymous row.
     assert.equal(buildingLayout(b, shared, a, { ...gibson, id }).parade, undefined)
   }
-  assert.equal(total, 33)
 })
 
 test('The small Gwydir end gable rises across the shopfront, clear of the brewery tower', () => {

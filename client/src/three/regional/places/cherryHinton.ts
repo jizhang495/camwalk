@@ -1,0 +1,220 @@
+import type { Vec2 } from '../../../geo'
+import { foundationLevel } from '../../foundations'
+import { rigid, terrain, type Kit } from '../../kit'
+import { homePlans, toWorld } from '../homePlan'
+import { closeBoards } from '../closeBoards'
+import { parkedCar } from '../parking'
+import { boardFence, glazed, hedge, pave, shrub } from '../placeParts'
+import type { Place } from '../placePainters'
+import { cars, fences, heading, hedges, panels, paths, potted, rails, stub } from './plans/cherryHinton'
+
+// What stands between the homes of Cherry Hinton Road around Neville Road and Lichfield
+// Road. The street file w436110096.ts has the homes with their front gardens.
+//
+// - 287 from the front, from the rear and from the end of its garden: tarmac up to the
+//   front boundary, a red car beside the lean-to of 285, a red shrub in an orange pot, the
+//   round window, dark doors onto a deck, new board panels on both sides, a slab path with
+//   a birch beside it, and a grey garden room (letting particulars, no date, seen in December 2026)
+//   https://www.rightmove.co.uk/properties/166527875
+// - The council's plan of 2023 has the garden lines of 285 to 293, the plot of the house on
+//   Lichfield Road, and no verge between the kerb and the front gardens of either side.
+//   https://democracy.cambridge.gov.uk/documents/s63539/Rooftop%20Development%20with%20associated%20retrofit%20to%20high%20efficiency%20standards%20report.pdf#page=13
+// - Trees, tall hedges, and the shrubs along the end of the northern gardens are in the
+//   Environment Agency survey of 11 December 2019. Heights are up to a metre more here,
+//   because bare branches read low. No source names the species except the birch.
+//
+// Estimates: which boundaries are boards, all of them west of 285 and on the south side,
+// where the southern gardens end, and every car but the red one.
+const tarmac = 'asphalt:#aaa6a0'
+const weathered = ['#8b775f', '#84725c', '#7e6e5a', '#917d64']
+const besideFootway = new Set(['265', '267', 'lichfield', 'way-in'])
+
+/**
+ * Back edge of the footway and the front boundary, from the east. The tarmac comes down from
+ * the raised footway to the forecourts within half a metre.
+ */
+const strips: { back: Vec2[]; foot: Vec2[]; front: Vec2[] }[] = [
+  // 295 to 317
+  {
+    back: [
+      [2380.39, 1901.38],
+      [2369.69, 1898.74],
+      [2341.75, 1891.66],
+      [2308.7, 1882.85],
+      [2301.68, 1881.17],
+    ],
+    foot: [
+      [2380.49, 1900.93],
+      [2369.8, 1898.3],
+      [2341.86, 1891.21],
+      [2308.82, 1882.4],
+      [2301.79, 1880.73],
+    ],
+    front: [
+      [2380.72, 1899.86],
+      [2370.07, 1897.23],
+      [2342.14, 1890.15],
+      [2309.08, 1881.33],
+      [2302.04, 1879.66],
+    ],
+  },
+  // 267 to 293
+  {
+    back: [
+      [2290.4, 1878.49],
+      [2234.8, 1865.24],
+      [2177.51, 1850.12],
+    ],
+    foot: [
+      [2290.5, 1878.04],
+      [2234.91, 1864.8],
+      [2177.62, 1849.67],
+    ],
+    front: [
+      [2291.05, 1875.73],
+      [2235.48, 1862.5],
+      [2178.17, 1847.36],
+    ],
+  },
+  // 265
+  {
+    back: [
+      [2167.72, 1847.53],
+      [2159.14, 1845.76],
+    ],
+    foot: [
+      [2167.83, 1847.08],
+      [2159.26, 1845.32],
+    ],
+    front: [
+      [2168.38, 1844.78],
+      [2159.88, 1843.03],
+    ],
+  },
+  // 260 to 276, from the west
+  {
+    back: [
+      [2162.92, 1859.21],
+      [2169.74, 1860.76],
+      [2213.53, 1872.33],
+    ],
+    foot: [
+      [2162.82, 1859.66],
+      [2169.63, 1861.21],
+      [2213.43, 1872.78],
+    ],
+    front: [
+      [2162.6, 1860.69],
+      [2169.37, 1862.23],
+      [2213.19, 1873.8],
+    ],
+  },
+]
+
+/** One strip in lengths of about 5 m, between two lines with a height each. */
+function lay(k: Kit, a: Vec2[], up: number, b: Vec2[], down: number) {
+  terrain(k, () => {
+    for (let i = 1; i < a.length; i++) {
+      const n = Math.max(1, Math.round(Math.hypot(a[i][0] - a[i - 1][0], a[i][1] - a[i - 1][1]) / 5))
+      const at = (line: Vec2[], j: number, y: number): [number, number, number] => [
+        line[i - 1][0] + ((line[i][0] - line[i - 1][0]) * j) / n,
+        y,
+        line[i - 1][1] + ((line[i][1] - line[i - 1][1]) * j) / n,
+      ]
+      for (let j = 0; j < n; j++) {
+        const [p, q, r, s] = [at(a, j, up), at(a, j + 1, up), at(b, j + 1, down), at(b, j, down)]
+        k.tri(p, r, q, tarmac)
+        k.tri(p, s, r, tarmac)
+      }
+    }
+  })
+}
+
+const dark = '#3b3f43',
+  zinc = 'zinc:#8d8378',
+  deck = '#a08a6c'
+
+/**
+ * What the kit cannot give 287: the round window beside the front, dark doors at the rear
+ * and in the garden room, the white window above them, the deck and the ribbed metal edge.
+ * The depth of the deck is an estimate.
+ */
+function details287(k: Kit) {
+  const { frame, site } = homePlans.get('w171775681')![0]
+  const street = Math.atan2(-frame.dz, frame.dx)
+  /** A wall of the house. X runs to the right for somebody who looks at it, Z towards them. */
+  const wall = (u: number, v: number, rear: boolean, paint: () => void) => {
+    const [x, z] = toWorld(frame, [u, v])
+    k.at(x, 0, z, street + (rear ? Math.PI : 0), paint)
+  }
+  rigid(k, foundationLevel(site), () => {
+    wall(-0.45, 0.9, false, () => {
+      const disk = (radius: number, out: number, finish: string) =>
+        k.cyl(0, 1.55, out, radius, radius, 0.03, finish, 24, Math.PI / 2)
+      disk(0.36, 0.012, 'brick:#8f5a48')
+      disk(0.3, 0.02, '#eceae3')
+      disk(0.24, 0.026, 'glass:#46505a')
+    })
+    wall(3.2, 12.6, true, () => {
+      for (const x of [-1.45, 1.35]) glazed(k, x, 0.1, 2.1, 2.15, { frame: dark, lights: 3, sill: '' })
+      // Deck with a rail on both sides of the brick step
+      k.box(0, -0.1, 1.65, 6.4, 0.4, 3.3, deck)
+      for (let z = 0.3; z < 3.2; z += 0.3) k.box(0, 0.102, z, 6.4, 0.006, 0.02, '#6f5f4a')
+      for (const [from, to] of rails) {
+        for (const x of [from, to]) k.box(x, 0.45, 3.24, 0.1, 0.9, 0.1, deck)
+        k.box((from + to) / 2, 0.86, 3.24, to - from, 0.12, 0.05, deck)
+      }
+      k.box(0.2, -0.13, 3.55, 1.7, 0.3, 0.5, 'brick:#b98a72')
+    })
+    wall(2.3, 11.8, true, () => glazed(k, 0, 3.75, 1.6, 1.15, { lights: 3, frame: '#eceae3', sill: '#eceae3' }))
+    wall(2.75, 30.2, false, () => {
+      glazed(k, -1.5, 0.05, 2.2, 2.25, { frame: dark, lights: 2, sill: '' })
+      glazed(k, 1.7, 0.05, 2.6, 2.25, { frame: dark, lights: 3, sill: '' })
+      for (let x = -3.6; x < 3.61; x += 0.45)
+        if (Math.abs(x + 1.5) > 1.15 && Math.abs(x - 1.7) > 1.35) k.box(x, 1.2, 0.015, 0.03, 2.4, 0.03, zinc)
+      // The edge of the roof stands out over the doors, between two cheeks.
+      k.box(0, 2.66, 0.35, 7.3, 0.5, 0.7, zinc)
+      for (let x = -3.6; x < 3.61; x += 0.6) k.box(x, 2.66, 0.715, 0.03, 0.5, 0.03, zinc)
+      k.box(0, 2.93, 0.36, 7.4, 0.05, 0.8, '#8f9294')
+      for (const x of [-3.62, 3.62]) k.box(x, 1.2, 0.12, 0.06, 2.5, 0.24, zinc)
+    })
+  })
+  for (const slabs of paths) pave(k, slabs, 0.035, 'stone:#b9ada0')
+}
+
+export default {
+  *paint(k) {
+    for (const { back, foot, front } of strips) {
+      lay(k, back, 0.066, foot, 0.006)
+      lay(k, foot, 0.006, front, 0.001)
+      yield
+    }
+    for (const [i, [name, line]] of fences.entries()) {
+      if (besideFootway.has(name)) closeBoards(k, line, 1.8, weathered)
+      else boardFence(k, line, 1.8, weathered[i % 4])
+      yield
+    }
+    for (const [, line] of panels) {
+      boardFence(k, line, 1.8, '#b5895a')
+      yield
+    }
+    boardFence(k, stub, 1.25, '#b79c7c')
+    for (const [, line, height] of hedges) hedge(k, line, height, 0.8, '#56763f')
+    yield
+    for (const [centre, turn, paint] of cars) {
+      parkedCar(k, {
+        centre,
+        yaw: heading(turn),
+        paint,
+        scale: 1 - (paint % 3) * 0.058,
+        height: paint % 2 ? 1.05 : 0.982,
+      })
+      yield
+    }
+    const [x, z] = potted
+    rigid(k, k.ground(x, z), () => k.cyl(x, 0.26, z, 0.34, 0.24, 0.54, '#c4622f', 14))
+    shrub(k, x, z, 1.75, '#b0563a')
+    yield
+    details287(k)
+  },
+} satisfies Place

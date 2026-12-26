@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Manor Place, King Street, Block 4",
+      "address": "Manor Place, King Street, Cambridge",
+      "source": "https://www.jesus.cam.ac.uk/articles/archive-month-manor-place-development",
+      "windows": "Geograph views of 2016, 26 October 2013 and 2022 show the front: canted ground-floor bays in blue-grey metal under a concrete edge, tall windows in pairs, narrow slots, a slate mansard with metal dormers, and a white pipe with a tall box at every flat. https://www.geograph.org.uk/photo/5141952 https://www.geograph.org.uk/photo/3821155 https://www.geograph.org.uk/photo/7284261. The view of 19 February 2014 shows the east gable. https://www.geograph.org.uk/photo/3957391. The college article names Ivor Smith and Cailey Hutton and gives the building years 1976 to 1977."
+    }
+  ],
+  "issues": [
+    "The side towards the court has no photograph. Its doors, stairs and windows are an estimate; only its heights and setbacks follow the public laser survey and the map.",
+    "Window positions are scaled from oblique photographs, to about 0.3 m. Curtains and blinds are not a record of single flats.",
+    "The gated way beside the party wall follows the mapped path w855161087. No photograph shows the gate. It is drawn shut, because a way under an upper floor needs an entry in coveredWalks.ts."
+  ]
+}

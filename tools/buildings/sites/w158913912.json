@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "New Court, St John’s College",
+      "address": "St John’s College, Cambridge CB2 1TP",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1332178",
+      "windows": "Thomas Rickman and Henry Hutchinson, 1826 to 1831. Grade I. The Royal Commission’s account of 1959 gives the plan, bays, storeys, oriels and heraldry. Florin Huluba’s square-on view of 19 August 2017 sets the heights and the rhythm of the front. FrDr’s views of 8 August 2025 show the lantern, turrets and parapets close by, and the open door of the tower. https://www.british-history.ac.uk/rchme/cambs/pp187-202 https://commons.wikimedia.org/wiki/File:St_John%27s_College_(View_from_North_Paddock).jpg https://commons.wikimedia.org/wiki/File:Cambridge_6000_187.jpg https://commons.wikimedia.org/wiki/File:Cambridge_6000_198.jpg"
+    },
+    {
+      "name": "Garden and river sides",
+      "source": "https://commons.wikimedia.org/wiki/File:1332178_I_ST_JOHN%27S_COLLEGE,_NEW_COURT,_seen_from_N_Cambridge_20260523_0001.jpg",
+      "windows": "Tilman2007’s view of 23 May 2026 shows the blind brick end by the river, the creeper and the arched sashes. Edward Betts’s view of 15 February 2013 and Ardfern’s of 11 July 2010 show the whole north side. https://commons.wikimedia.org/wiki/File:Rear_of_New_Court,_St_Johns_College,_Cambridge_in_winter_2013.jpg https://commons.wikimedia.org/wiki/File:Cambridge,_July_2010_(10).JPG"
+    },
+    {
+      "name": "West front",
+      "source": "https://www.geograph.org.uk/photo/5970125",
+      "windows": "David Smith’s view of 15 September 2018 shows the buttressed bay of the pavilion with its wide windows, the lower middle part, the taller north-west block and the rose bed."
+    }
+  ],
+  "issues": [
+    "Heights were scaled from the 2017 photograph and checked against the 2022 surface, which rounds off the pinnacles, stacks and turrets. Those tops are good to about half a metre.",
+    "No square-on photograph of the river front or the west front was found. Their bays follow the Royal Commission’s description and the oblique views. Window positions there are estimates.",
+    "The river wall is straightened a little from the outline, which follows the plinth in the water.",
+    "The shields on the oriel of the tower and the crowned badges on the turrets are simplified. The dials of the clock stage never had hands and are drawn blank.",
+    "Windows on the lowest floor of the tower and on its sides are partly hidden in every photograph. They repeat the floors above.",
+    "The creeper on the north side is drawn in full leaf all year."
+  ]
+}

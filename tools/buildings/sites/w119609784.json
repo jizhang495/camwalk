@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Newnham Walk Surgery",
+      "address": "26 Wordsworth Grove, Cambridge",
+      "source": "https://cambridge2000.com/cambridge2000/html/2011/P40949486e.html",
+      "windows": "The view of 9 April 2011 shows the ribbon window of the south block, the dark glazed door beside it and the lights on a dwarf wall in the north block. The entrance in the recess and the windows to the north, west and south are estimates."
+    }
+  ],
+  "issues": [
+    "The mapped outline follows the edges of the roof and leaves out the recess before the entrance. The walls here follow the Environment Agency 1 m surface model and the view of 2011.",
+    "The corner wall, its plaque, the screen for the bins and the plane tree follow Geograph views of 14 April 2008 and 28 May 2014. https://www.geograph.org.uk/photo/783148 https://www.geograph.org.uk/photo/4055282",
+    "The two cars and the ground of the car park are estimates."
+  ]
+}

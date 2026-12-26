@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Kennedy covered walk",
+      "address": "Newnham College, Sidgwick Avenue, Cambridge CB3 9DF",
+      "source": "https://www.geograph.org.uk/photo/4055402",
+      "windows": "The avenue side is blank brick with a black gutter and a mossy tiled roof, from views of 28 May 2014 and 26 October 2018. The garden side has white arched lights between flat pilasters and brick beside the Kennedy Building, from the right edge of a picture on the college’s garden page. https://newn.cam.ac.uk/about/gardens/tour-gardens https://www.geograph.org.uk/photo/6433917"
+    }
+  ],
+  "issues": [
+    "The picture of the garden side shows three arched lights and part of a door in the fourth bay. Six bays are an estimate from that spacing and the outline. The door agrees with the end of the mapped path w160958945. Date and architect are not known.",
+    "The height of 3.3 m follows the 1 m surface model."
+  ]
+}

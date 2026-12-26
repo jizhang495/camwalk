@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Beaulands Close flats, middle block",
+      "address": "Beaulands Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/159139523",
+      "windows": "Agent's picture listed in April 2025, for looking only: the side towards the lawn with a high raked end in the middle, a pane and a slot which change places on the middle floor, a grey lead box window at the eaves, windows round the corners and a red course over every floor."
+    }
+  ],
+  "issues": [
+    "The west side with the stairs and the north end follow the pictures of https://www.rightmove.co.uk/properties/170761790, listed on 2 January 2026. No picture shows the south end, whose windows are an estimate.",
+    "Storeys, slopes and steps of the roofs come from the Environment Agency survey of 2019, which lies about a metre west of the outline.",
+    "The mapped path ends in the west recess, so the open stairs stand there. The survey shows a lean-to roof over them which reaches farther in than the mapped edge."
+  ]
+}

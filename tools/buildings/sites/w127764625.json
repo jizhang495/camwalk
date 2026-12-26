@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "The Architect",
+      "address": "43 Castle Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7796879",
+      "windows": "27 April 2024: lettering on the parapet board, herringbone brick, boxed window, hanging signs, cross gable, tiles and stacks."
+    },
+    {
+      "name": "Castle Street",
+      "source": "https://www.geograph.org.uk/photo/5342403",
+      "windows": "10 December 2016: the same front in winter, with the end wall to the lane."
+    },
+    {
+      "name": "Castle Street",
+      "source": "https://www.geograph.org.uk/photo/4385109",
+      "windows": "16 February 2015: front before the present signs."
+    }
+  ],
+  "issues": [
+    "Heights follow the Environment Agency 1 m survey of 11 December 2019.",
+    "The Architect was the County Arms before.",
+    "The yard behind, the rear stair gable and the low flat ranges are estimates from the survey and air pictures.",
+    "Four tables stand where the picture of April 2024 shows them. Their number on other days varies."
+  ],
+  "lastVerified": "2026-12-26"
+}

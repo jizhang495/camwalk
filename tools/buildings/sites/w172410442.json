@@ -1,0 +1,12 @@
+{
+  "frontages": [
+    {
+      "name": "15 Portugal Place",
+      "source": "https://www.geograph.org.uk/photo/6224647",
+      "windows": "Only the roof and the blank gable are seen in the photograph of 30 July 2019."
+    }
+  ],
+  "issues": [
+    "Every door and window is an estimate. Heights and the ridge follow the 2022 lidar surface."
+  ]
+}

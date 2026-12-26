@@ -123,7 +123,7 @@ export default {
                 ...end,
                 paint: '#303e51',
                 paving: 'block',
-                drive: 'front',
+                // No drive: a maple of the height survey stands before it, in the verge of Greville Road.
                 add: [{ at: [2.15, 5.76, -0.52, 0], wing: room }],
               },
             },

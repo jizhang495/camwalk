@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "Office block, Brookfields Hospital",
+      "address": "Brookfields Hospital, 351 Mill Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1866674",
+      "windows": "The view of 1 May 2010 shows the old wards beside it, not this block."
+    }
+  ],
+  "issues": [
+    "Ridges, eaves and flat roofs follow the height survey of 11 December 2019.",
+    "Brick, slates, doors and windows are estimates after the wards beside it.",
+    "No name or tenant is known."
+  ],
+  "lastVerified": "2026-12-26"
+}

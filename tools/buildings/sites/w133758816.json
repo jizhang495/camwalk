@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "School Court",
+      "address": "School Court, Catharine Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/8058106",
+      "windows": "John Sutton’s view of 27 May 2025 shows the canted corner on Catharine Street with its corner windows, red brick courses, white board, black gutter and red hip tiles. The page of Capturing Cambridge on 8 Catharine Street, added by September 2021, shows the front from there to the south end with the brick archway and the stack. https://capturingcambridge.org/romsey/catharine-street/8-catharine-street/ The picture of the city council, camera date 8 April 2008, shows an entrance to the court with blue doors and steep low roofs. https://www.cambridge.gov.uk/school-court-sheltered-housing-scheme"
+    }
+  ],
+  "issues": [
+    "The outline on the map leaves out the canted corner and runs 7 m past the end of the low wing. The model follows the survey of 2019.",
+    "The walls to the court, the link beside no. 16 and the low wing are not on a photograph of this side. Their windows and doors repeat the council’s picture and are estimates.",
+    "No sign with the name was seen on the street front, so none is shown."
+  ]
+}

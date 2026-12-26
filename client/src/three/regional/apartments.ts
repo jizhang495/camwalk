@@ -111,7 +111,7 @@ export function apartmentPlan(b: Feature, h: number, floors: number, front?: Vec
         return
     }
     if (t['building:material'] && t['building:material'] !== 'brick') return
-    if (t['building:material'] === 'brick' || id === 'w3987110' || id === 'w3987107') kind = 'brick'
+    if (t['building:material'] === 'brick' || id === 'w3987110') kind = 'brick'
     else if (t['roof:shape'] === 'flat' || floors >= 5) kind = 'flats'
     else kind = floors >= 3 ? 'brick' : 'buff'
   }

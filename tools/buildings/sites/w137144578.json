@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "South end from Cobble Yard",
+      "source": "https://www.geograph.org.uk/photo/744036",
+      "windows": "A maroon window with two panes under a glazed gable on the eaves, and a slate mansard with a flat top behind it, 30 March 2008."
+    },
+    {
+      "name": "Glazed gables and arched doorway",
+      "source": "https://www.geograph.org.uk/photo/4363319",
+      "windows": "Glazed gables over the eaves, red pilasters and a round-headed doorway, partly boarded during building work on 11 February 2015."
+    }
+  ],
+  "issues": [
+    "The number and places of the windows on all sides are estimates.",
+    "The side on which the arched doorway stands is not certain. The model shows it on Tredgold Lane.",
+    "The state after the building work of 2015 is not verified.",
+    "Footprint, eaves and ridges follow the height survey of 11 December 2019."
+  ],
+  "lastVerified": "2026-12-26"
+}

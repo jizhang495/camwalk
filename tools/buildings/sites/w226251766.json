@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "St Philip’s School classrooms",
+      "address": "2 Vinery Way, Cambridge",
+      "source": "https://www.openstreetmap.org/way/226251766"
+    }
+  ],
+  "issues": [
+    "No photograph was found. The flat roof, the three small pyramids and the raised middle are measured in the survey of 11 December 2019. Everything else is an estimate."
+  ],
+  "lastVerified": "2026-12-26"
+}

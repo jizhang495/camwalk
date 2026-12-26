@@ -87,9 +87,22 @@ export function pedestrian(world: World) {
     const reach = radius + clearance + (grounded ? 0 : 0.01)
     return Math.hypot(foot.x - hit.point.x, foot.y - hit.point.y, foot.z - hit.point.z) <= reach
   }
+  /** Notes a walker between two steps. Calling the result carries on from there. */
+  function mark(p: Pose) {
+    const pose = { ...p },
+      state = { velocity, grounded, descending, jumpHoldTime },
+      feet = { latest: latest && { ...latest }, footing: { ...footing } }
+    return (body: RigidBody, p: Pose) => {
+      place(body, Object.assign(p, pose))
+      ;({ velocity, grounded, descending, jumpHoldTime } = state)
+      latest = feet.latest && { ...feet.latest }
+      Object.assign(footing, feet.footing)
+    }
+  }
   return {
     reset,
     place,
+    mark,
     dispose() {
       world.removeCharacterController(k)
     },
@@ -103,7 +116,7 @@ export function pedestrian(world: World) {
       held = true
     ) {
       const dt = world.timestep
-      nearGround(world, p.x, p.z)
+      nearGround(world, p.x, p.z, true)
       if (
         jump &&
         (grounded || descending) &&

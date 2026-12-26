@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Wellington Court from the courtyard",
+      "source": "https://www.openstreetmap.org/way/137144557"
+    }
+  ],
+  "issues": [
+    "The style follows a private 2011 photograph of the courtyard, which was used for looking only: red brick, blue bays with square panes, blue bargeboards, slate roofs with rooflights and orange posts.",
+    "The side on which each bay stands, and all windows to Wellington Street and at the back, are estimates.",
+    "The open parking space under the south range w137144564 is drawn as closed blue doors.",
+    "Footprint, eaves and ridges follow the height survey of 11 December 2019."
+  ],
+  "lastVerified": "2026-12-26"
+}

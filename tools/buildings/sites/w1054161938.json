@@ -1,0 +1,16 @@
+{
+ "frontages": [
+  {
+   "name": "22 Parkside",
+   "address": "22 Parkside, Cambridge",
+   "source": "https://www.geograph.org.uk/photo/4319852",
+   "windows": "A photograph of 30 October 2014 shows five bays of single-pane sashes in stone frames, with cornices over those on the ground floor, deep dark eaves on blocks, an open pediment over the middle bay, and a double wooden door under a carved scroll with a shield. The rails curve in to the broad steps."
+  }
+ ],
+ "issues": [
+  "The mapped outline is a plain rectangle. The rear range, the taller wing and the cupola follow the 2022 height survey.",
+  "The carving over the door is simplified. The sides and the back are estimates.",
+  "No name is shown, because none can be read in the photograph."
+ ],
+ "lastVerified": "2026-12-26"
+}

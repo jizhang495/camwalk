@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Hall",
+      "address": "Christchurch Street, Cambridge",
+      "source": "https://www.openstreetmap.org/way/137145300",
+      "windows": "The map gives the outline and the name Hall. No photograph was found."
+    }
+  ],
+  "issues": [
+    "Brick, windows and doors are estimates. Outline, eaves and ridge are measured in the height survey of 2019."
+  ],
+  "lastVerified": "2026-12-26"
+}

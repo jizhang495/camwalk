@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Workshop at 245 Mill Road",
+      "address": "245 Mill Road, Cambridge",
+      "source": "https://environment.data.gov.uk/survey",
+      "windows": "No photograph was found. The height survey of the Environment Agency of 11 December 2019 gives one roof from north to south, with eaves at 3.3 m and the ridge at 6.1 m."
+    }
+  ],
+  "issues": [
+    "Painted brick, sheeted roof, shutter, door and windows are estimates.",
+    "The survey also shows a small lean-to on the west side, which is not on the map and is left out.",
+    "The use and the tenant are not known."
+  ]
+}

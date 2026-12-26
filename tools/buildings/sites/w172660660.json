@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "1a Lichfield Road",
+      "address": "1a Lichfield Road, Cambridge CB1",
+      "source": "https://www.geograph.org.uk/photo/8002828",
+      "windows": "Street front with the number, 23 March 2025: https://www.geograph.org.uk/photo/8002828. During the extension, 25 September 2016: https://www.geograph.org.uk/photo/5130460. Balcony from the east, 19 September 2021: https://www.geograph.org.uk/photo/6974610."
+    }
+  ],
+  "issues": [
+    "The map shows the plan before the rooms of 2016. The left part follows the public height survey of 11 December 2019, and stands up to 3.7 m before the mapped wall.",
+    "The west side, the garden side and the depth of the balcony are estimates."
+  ]
+}

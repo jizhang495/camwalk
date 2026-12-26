@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "18 Emmanuel Road",
+      "address": "18 Emmanuel Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6556771",
+      "windows": "A view of 2 August 2020 shows the Orchard Street side with the arched door, the white soil pipe and the garage. Views of 17 February 2015 and 24 September 2019 show the canted bay in beige. https://www.geograph.org.uk/photo/4390186 https://www.geograph.org.uk/photo/6671310"
+    }
+  ],
+  "issues": [
+    "The mapped outline ends inside the garage opening. The black door and the garage stand closer together than in the photograph.",
+    "The back walls are estimates."
+  ]
+}

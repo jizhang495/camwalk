@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Austin Robinson Building",
+      "address": "Austin Robinson Building, Sidgwick Avenue, Cambridge CB3 9DD",
+      "source": "https://www.econ.cam.ac.uk/node/37",
+      "windows": "Casson, Conder and Partners, 1960 to 1961, Grade II, list entry 1227655. The south end and the court side follow Cambridge 2000’s view of 17 June 2000 and AccessAble’s of 13 August 2024, measured from their vanishing points. Cmglee’s view of 15 September 2018 shows the upper floors above the Lady Mitchell Hall. https://cambridge2000.com/cambridge2000/html/0006/P6171352.html https://www.accessable.co.uk/university-of-cambridge/sidgwick-site/access-guides/faculty-of-economics-austin-robinson-building https://commons.wikimedia.org/wiki/File:Cmglee_Cambridge_University_Lady_Mitchell_Hall.jpg"
+    },
+    {
+      "name": "The Buttery",
+      "source": "https://www.catering.admin.cam.ac.uk/cafes/buttery",
+      "windows": "The black porch with white frames and its lettering stand in the views of June 2000 and August 2024."
+    }
+  ],
+  "issues": [
+    "The faculty is one range in three map outlines. The others are w132558227 and w26378137. The outline is about five per cent longer than the 2022 surface, so the bays are spread along it.",
+    "No photograph of the west side was found. Its windows repeat the pattern of the court side. The place of its oriel comes from a step in the 2022 surface, its door from a mapped flight of steps.",
+    "Storeys, reveals and tints are estimates. A tree hid the foot of the stair tower. The yard wall, gate and carport at the south-west corner are left out, because they stand on the mapped car park and path. The 2022 surface also has a sloping sheet over the south end which none of the photographs shows.",
+    "The name plate at the main door is cut off in the photograph after its first three letters. Its wording follows the name on the map and in the access guide."
+  ]
+}
