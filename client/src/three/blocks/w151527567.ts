@@ -5,6 +5,7 @@ import { downpipe, pitch, plate, rect, type Point } from '../regional/magdaleneR
 import { outline, pierced, type Hole } from '../regional/quaysideParts'
 import {
   black,
+  brickwork,
   buff,
   cedar,
   clear,
@@ -27,6 +28,7 @@ import {
 import {
   front,
   north,
+  pots,
   raised,
   rear,
   setBack,
@@ -83,7 +85,7 @@ function lanefront(k: Kit, base: number) {
   ]
   const deck = lane + 3.25
   const holes = floors.flatMap((sill) => bays.map((b) => ({ ...b, sill, h: tall })))
-  pierced(k, rect(0, deck, front, brick), holes, buff, 0.3)
+  brickwork(k, rect(0, deck, front, brick), holes, buff, 0.3)
   for (const o of holes) frenchBay(k, o, o.from, o.to, o.lights)
   k.box(front / 2, brick + 0.03, 0, front + 0.06, 0.08, 0.34, graphite)
 
@@ -91,10 +93,10 @@ function lanefront(k: Kit, base: number) {
   const h = 2.88,
     sill = lane + 0.03,
     [slab, gate, door] = bays
-  pierced(k, rect(0, base, 4.9, deck), [{ x: slab.x, sill, w: slab.w, h }], buff, 0.12, 'enamel:#2c2d2e')
+  brickwork(k, rect(0, base, 4.9, deck), [{ x: slab.x, sill, w: slab.w, h }], buff, 0.12, 'enamel:#2c2d2e')
   helix(k, slab.x, sill + h / 2, slab.w - 0.06, h - 0.06)
   const deep = 0.55
-  pierced(
+  brickwork(
     k,
     rect(4.9, base, front, deck),
     [gate, door].map(({ x, w }) => ({ x, sill, w, h })),
@@ -114,20 +116,19 @@ function lanefront(k: Kit, base: number) {
     k.box(x, sill + (h - 0.38) / 2, -deep + 0.03, 0.06, h - 0.38, 0.08, graphite)
   k.box(door.x, sill + 0.05, -deep + 0.03, door.w, 0.1, 0.08, graphite)
   for (const x of [l + 2.13, l + 2.43]) k.rod(x, sill + 0.35, -deep + 0.12, x, sill + 1.95, -deep + 0.12, 0.02, steel, 7)
-  k.sign(l + 0.65, sill + 1.5, -deep + 0.03, 1, 0.3, 'The Varsity Hotel', 'transparent', '#dfe5e2', 0, {
+  k.sign(l + 0.65, sill + 1.5, -deep + 0.03, 1.1, 0.2, 'The Varsity Hotel', 'transparent', '#e6ebe8', 0, {
     border: false,
     font: 'Georgia,serif',
-    weight: 400,
-    height: 0.42,
-    pixelsPerMetre: 420,
+    weight: 700,
+    height: 0.62,
+    pixelsPerMetre: 460,
   })
   for (const x of [0.42, 4.9, 9.38, front - 0.35]) {
     k.box(x, sill + h - 0.1, 0.09, 0.2, 0.2, 0.18, 'enamel:#7d858a')
     k.box(x, sill + h - 0.21, 0.09, 0.15, 0.02, 0.13, '#efe6cc')
   }
   garland(k, l - 0.22, l + door.w + 0.18, lane + 0.7, sill + h + 0.05, blooms)
-  planter(k, l - 0.32, 0.38, lane)
-  planter(k, l + door.w + 0.3, 0.38, lane)
+  for (const [x, out] of pots.hotel) planter(k, x, out, lane)
   k.box(front - 0.28, lane + 1.45, 0.02, 0.1, 0.24, 0.04, graphite)
   unionFlag(k, 4.92, floors[0] + 1.55)
 }
@@ -136,7 +137,7 @@ function lanefront(k: Kit, base: number) {
 function plain(k: Kit, a: Vec2, b: Vec2, foot: number, panes: (w: number) => Pane[]) {
   along(k, a, b, (w) => {
     const open = panes(w)
-    pierced(k, rect(0, foot, w, brick), open, buff, 0.14)
+    brickwork(k, rect(0, foot, w, brick), open, buff, 0.14)
     for (const o of open) metalWindow(k, o, { lights: o.lights, panel: o.panel })
     k.box(w / 2, brick - 0.02, 0.01, w, 0.07, 0.06, graphite)
   })
@@ -172,7 +173,7 @@ function tower(k: Kit, { p, at, foot }: Shape) {
       { x: w - 20.6, sill: 0.02, w: 1.1, h: 2.45 },
     ]
     const open = floors.flatMap((sill) => xs.map((x) => ({ x, sill, w: 1.05, h: tall })))
-    pierced(k, rect(0, base, w, brick), [...open, ...doors], buff, 0.14)
+    brickwork(k, rect(0, base, w, brick), [...open, ...doors], buff, 0.14)
     for (const o of open) metalWindow(k, o, { transom: 0.36 })
     for (const o of doors) {
       k.box(o.x, o.sill + o.h / 2, -0.12, o.w, o.h, 0.04, black)
@@ -398,7 +399,7 @@ function pavilion(k: Kit, { p, at, foot }: Shape) {
       { x: 2.25, sill: lane + 1.3, w: 0.45, h: 1.15 },
       { x: 4.3, sill: lane + 1.3, w: 2.05, h: 1.15 },
     ]
-    pierced(k, rect(0, base, w, eaves), open, pale, 0.14)
+    brickwork(k, rect(0, base, w, eaves), open, pale, 0.14)
     for (const o of open) {
       const n = o.w > 1 ? 4 : 1
       metalWindow(k, o, { lights: n, transom: 0.68 })
@@ -415,7 +416,7 @@ function pavilion(k: Kit, { p, at, foot }: Shape) {
       [l, r] = [0.32, w - 0.5],
       sill = lane + 0.02,
       h = 2.62
-    pierced(k, rect(0, base, w, eaves), [{ x: (l + r) / 2, sill, w: r - l, h }], 'stock:#9d9384', 0.3)
+    brickwork(k, rect(0, base, w, eaves), [{ x: (l + r) / 2, sill, w: r - l, h }], 'stock:#9d9384', 0.3)
     const z = -0.26,
       a = l + 1.75,
       b = r - 1.75,
@@ -449,8 +450,7 @@ function pavilion(k: Kit, { p, at, foot }: Shape) {
       tracking: 0.08,
     })
     garland(k, l - 0.05, r + 0.05, lane + 1, sill + h + 0.02, ['#e8b93f', '#f0d9a0', '#d98a2f'])
-    planter(k, 0.12, 0.34, lane)
-    planter(k, w - 0.42, 0.34, lane)
+    for (const [x, out] of pots.gym) planter(k, x, out, lane)
   })
   const over = 0.28,
     rise = 0.55
@@ -547,7 +547,7 @@ function warehouse(k: Kit, { p, at, by, foot }: Shape) {
       k.box(0, 0.98, 0.01, 0.95, 1.9, 0.05, '#2b2e31')
     })
     // At the mouth of the alley: a tall grey planter with a clipped bush, under chest height.
-    k.at(23.6, -0.27, 0.34, 0, () => {
+    k.at(pots.bar[0][0], -0.22, pots.bar[0][1], 0, () => {
       k.cyl(0, 0.38, 0, 0.29, 0.2, 0.76, 'metal:#8d9496', 4, 0, Math.PI / 4)
       k.ball(0, 0.92, 0, 0.23, 0.26, 0.23, 'foliage:#4b7a2f')
     })
@@ -678,7 +678,7 @@ function yardRange(k: Kit, { by, foot }: Shape) {
   const [a, b, c, d] = [by(from, near), by(to, near), by(to, far), by(from, far)]
   along(k, c, d, (w) => {
     const open: Pane[] = [2.4, 6.4, 10.4, 14.4, 18.4].map((x) => ({ x, sill: 0.25, w: 2.4, h: 2.1, lights: 3 }))
-    pierced(k, rect(0, foot(c, d), w, h), open, buff, 0.14)
+    brickwork(k, rect(0, foot(c, d), w, h), open, buff, 0.14)
     for (const o of open) metalWindow(k, o, { lights: 3 })
     k.box(w / 2, h, 0, w + 0.1, 0.12, 0.2, graphite)
   })
@@ -686,14 +686,14 @@ function yardRange(k: Kit, { by, foot }: Shape) {
     plate(k, rect(0, foot(b, c), w, h), [], buff)
     k.box(w / 2, h, 0, w + 0.1, 0.12, 0.2, graphite)
   })
-  top(k, [a, b, c, d], h - 0.03, 'matte:#77797a')
+  top(k, [a, b, c, d], h - 0.03, 'flags:#a9a59c')
 }
 
 const model: BuildingDetail = {
   id: varsityId,
   name: 'The Varsity Hotel',
   aliases: ['The Glassworks', 'The River Bar'],
-  view: [60.2, -708.6, 43.2, -702, 8],
+  view: [60.6, -709.6, 43.4, -702.4, 8],
   wall: buff,
   roof: 'matte:#8b8479',
   mass(k, site) {

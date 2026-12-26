@@ -11,17 +11,48 @@ import { along } from './wallFrame'
 // https://cambridge2000.com/cambridge2000/html/2010/PA3046839e.html (30 October 2010)
 // https://www.geograph.org.uk/photo/6297012 (15 October 2019)
 export const buff = 'stock:#faf1e4',
-  gault = 'stock:#c2bbae',
-  newer = 'stock:#f1ead8',
-  zinc = 'metal:#6a737c',
-  seam = 'metal:#7d8790',
+  gault = 'stock:#9d9587',
+  newer = 'stock:#fffaf0',
+  zinc = 'metal:#7a7974',
+  seam = 'metal:#8c8a85',
   graphite = 'enamel:#34393e',
   steel = 'metal:#b9bfc2',
   black = 'enamel:#1f2123',
   clear = 'glass:#3d4d58',
   sheet = 'plateGlass:#a9c4c8'
-const boards = ['matte:#8d4a2c', 'matte:#96512f', 'matte:#84442a', 'matte:#91502f']
+const boards = ['matte:#7b4a35', 'matte:#83503a', 'matte:#734431', 'matte:#7f4d36']
 const sides = [-1, 1]
+
+/** Brick wall with square openings, whose sides keep the scale of the courses. */
+export function brickwork(k: Kit, ring: Vec2[], holes: Hole[], tint: string, depth: number, lining = tint) {
+  plate(
+    k,
+    ring,
+    holes.map(({ x, sill, w, h }) => rect(x - w / 2, sill, x + w / 2, sill + h)),
+    tint
+  )
+  for (const { x, sill, w, h } of holes) {
+    const top = sill + h
+    for (const s of sides)
+      k.at(x + (s * w) / 2, 0, 0, (-s * Math.PI) / 2, () =>
+        plate(k, s < 0 ? rect(0, sill, depth, top) : rect(-depth, sill, 0, top), [], lining)
+      )
+    for (const [y, s] of [
+      [top, 1],
+      [sill, -1],
+    ]) {
+      const [a, b] = [x - (s * w) / 2, x + (s * w) / 2]
+      const c: [number, number][] = [
+        [0, 0],
+        [w, 0],
+        [w, depth],
+        [0, depth],
+      ]
+      k.tri([a, y, 0], [b, y, -depth], [b, y, 0], lining, [c[0], c[2], c[1]])
+      k.tri([a, y, 0], [a, y, -depth], [b, y, -depth], lining, [c[0], c[3], c[2]])
+    }
+  }
+}
 
 /** Metal window with a glass pane, and a solid panel below it on request. */
 export function metalWindow(
@@ -54,7 +85,7 @@ export function metalWindow(
 export function cedar(k: Kit, l: number, r: number, low: number, top: number, z: number) {
   const n = Math.max(1, Math.round((top - low) / 0.15)),
     each = (top - low) / n
-  k.box((l + r) / 2, (low + top) / 2, z - 0.03, r - l, top - low, 0.03, 'matte:#3f2417')
+  k.box((l + r) / 2, (low + top) / 2, z - 0.03, r - l, top - low, 0.03, 'matte:#33201a')
   for (let i = 0; i < n; i++)
     k.box((l + r) / 2, low + (i + 0.5) * each, z, r - l, each - 0.012, 0.032, boards[(i * 7) % 4])
 }
@@ -75,7 +106,7 @@ export function frenchBay(k: Kit, o: Hole, from: number, to: number, lights: num
     [a, -1],
     [b, 1],
   ])
-    if (e > l + 0.01 && e < r - 0.01) k.box(e + s * 0.012, sill + h / 2, -0.14, 0.024, h, 0.16, 'matte:#a5633c')
+    if (e > l + 0.01 && e < r - 0.01) k.box(e + s * 0.012, sill + h / 2, -0.14, 0.024, h, 0.16, 'matte:#96603f')
   k.box(x, sill + 0.02, -0.12, w, 0.04, 0.24, graphite)
   // Balcony glass on studs.
   const [u, v] = [a - 0.12, b + 0.28]
@@ -164,7 +195,7 @@ export function ironWindow(k: Kit, o: Hole, { cols = 3, rows = 4 } = {}) {
  */
 export function helix(k: Kit, x: number, y: number, w: number, h: number) {
   const n = 48,
-    grey = 'plaster:#b9b3a8',
+    grey = 'plaster:#d6d1c7',
     gold = 'metal:#e0a92c'
   const reach = Math.min(w, h) * 0.45,
     bowl = 0.6
@@ -224,7 +255,7 @@ export function helix(k: Kit, x: number, y: number, w: number, h: number) {
     k.tri(at(p[0], -0.5, deep[i]), at(q[0], -0.5, deep[i + 1] + q[1]), at(p[0], -0.5, deep[i] + p[1]), gold)
   }
   k.cyl(x, y, -0.34, 0.17, 0.17, 0.02, 'matte:#2b2114', 16, Math.PI / 2)
-  k.box(x - w / 2 + 0.3, y - h / 2 + 0.28, -0.035, 0.2, 0.22, 0.012, 'plaster:#a39d92')
+  k.box(x - w / 2 + 0.3, y - h / 2 + 0.28, -0.035, 0.2, 0.22, 0.012, 'plaster:#bdb7ab')
 }
 
 /** Garland of silk flowers up both jambs and over the head of a door. */

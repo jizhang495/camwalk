@@ -22,6 +22,19 @@ export const raised = 4.6
 /** Low range in the yard, from the warehouse wall outward, which the map leaves out. */
 export const yard = { from: 12.75, to: 34.2, near: 7.7, far: 12.2, high: 5.4 }
 
+/** Planters beside the three doors: metres along the wall and out from it. */
+export const pots = {
+  hotel: [
+    [9.55, 0.38],
+    [13.62, 0.38],
+  ],
+  gym: [
+    [0.12, 0.34],
+    [6.15, 0.34],
+  ],
+  bar: [[22.95, 0.31]],
+} as const
+
 export function varsityPlan(site: Feature) {
   const p = site.points
   // A new survey of the outline needs a new plan.
@@ -54,4 +67,22 @@ if (site && plan) {
     tags: {},
     height: high,
   })
+  const pot = (id: string, x: number, z: number) => {
+    const r = 0.22
+    varsityEdges.push({
+      id: 'varsity-pot-' + id,
+      points: [
+        [x - r, z - r],
+        [x + r, z - r],
+        [x + r, z + r],
+        [x - r, z + r],
+      ],
+      tags: {},
+      height: 1.1,
+    })
+  }
+  const gym = axes(p[6], p[7])
+  for (const [i, [s, out]] of pots.hotel.entries()) pot('hotel-' + i, ...at(s, -out))
+  for (const [i, [s, out]] of pots.gym.entries()) pot('gym-' + i, ...gym.map([s, -out]))
+  for (const [i, [t, out]] of pots.bar.entries()) pot('bar-' + i, ...by(t, -out))
 }

@@ -32,8 +32,8 @@ import type { BuildingDetail } from './types'
 // The sides towards Maltings Yard, Ship Lane and the flats have no photograph apart from a glimpse
 // of arched windows and a dormer in https://www.geograph.org.uk/photo/4620860, so they are estimates.
 const id = 'w698217901'
-const sand = 'stone:#f0cf8e',
-  bed = 'stone:#d3b577',
+const sand = 'portland:#efd394',
+  bed = 'portland:#d8ba7e',
   darkTile = 'slate:#a48b78'
 // The east side of the plaza stands on a foundation 0.12 m lower. The eaves and the top are one line.
 const eaves = 10.88,
@@ -80,7 +80,8 @@ function plaza(k: Kit, w: number, base: number) {
   const door: Hole = { x: 2.75, sill: -0.36, w: 3.5, h: 3.5 },
     arch: Hole = { x: 2.95, sill: 3.93, w: 3, h: 3.05, arch: 0.45 },
     square: Hole = { x: 2.95, sill: 7.33, w: 1.75, h }
-  pierced(k, rect(0, base, stone, 10.4), [door, arch, square], sand, 0.14, red)
+  pierced(k, rect(0, base, stone, 3.55), [door], sand, 0.36, red)
+  pierced(k, rect(0, 3.55, stone, 10.4), [arch, square], sand, 0.14, red)
   margin(k, arch)
   margin(k, square)
   glassFront(k, { l: 1, r: 4.5, top: 3.14, foot: -0.36, bays: 4, door: 1, fascia: 'matte:#7a5632' })
