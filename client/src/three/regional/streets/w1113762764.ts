@@ -12,25 +12,115 @@ import type { StreetStudy } from '../streetStudies'
 // of the adjacent LiDAR estimates plus each foundation. Leave the taller
 // plots and the mapped three-storey house w860363180 independent.
 export default {
-  // Untouched openings on the approaches to Mill Road and Hooper
-  // Street, including the short views along the cross streets.
-  joinery: [
-    'w860363268',
-    'w860363269',
-    'w860363270',
-    'w860363271',
-    'w860363272',
-    'w860363273',
-    'w860363212',
-    'w860363213',
-    'w134412947',
-    'w134412950',
-    'w134412957',
-    'w134412979',
-    'w134412983',
-    'w134255446',
-    'w134255447',
+  // Towards the bollards at Hooper. Continue the pale brick and slate past
+  // both junctions, but bring the west doors straight onto the footway.
+  // Mill Road Conservation Area Appraisal (2011), pp. 39–40. Adjust the
+  // lowest LiDAR eaves up to the neighbours' line on continuous ridges.
+  // The exact repainting and positions of doors and roof lights are estimates.
+  homes: [
+    {
+      type: 'plainRow',
+      edge: 0,
+      depth: 10.5,
+      eaves: 5.25,
+      ridge: 7.45,
+      wall: 'gault:#b8a47d',
+      garden: 'none',
+      panes: [2, 1],
+      scraper: true,
+      outrigger: false,
+      flatBacks: true,
+      homes: [
+        ['w860363268', 'L', { depth: 11, ridge: 8.2, paint: '#34423e' }],
+        ['w860363269', 'R', { depth: 11, eaves: 5.75, ridge: 7.8, coat: 'painted:#e7e0d6' }],
+        ['w860363270', 'L', { paint: '#416270' }],
+        ['w860363271', 'R', { loft: ['light'], paint: '#804338' }],
+        ['w860363272', 'L', { coat: 'painted:#eae4d8' }],
+        ['w860363273', 'R', { eaves: 5.1, ridge: 7.2, paint: '#363944' }],
+      ],
+    },
+    {
+      type: 'lintelRow',
+      edge: 2,
+      depth: 9.55,
+      eaves: 5.4,
+      ridge: 7.65,
+      wall: 'gault:#c3af88',
+      motif: true,
+      garden: 'open',
+      paving: 'flags',
+      flatBacks: true,
+      outrigger: false,
+      panes: [2, 1],
+      homes: [
+        ['w860363212', 'L', { paint: '#516354' }],
+        ['w860363213', 'R', { paint: '#3d4651' }],
+        ['w134412983', 'L', { coat: 'render:#e6e0d5' }],
+        ['w134255446', 'R', { edge: 3, paint: '#6a3837', garden: 'none' }],
+        [
+          'w134255447',
+          'L',
+          {
+            edge: 3,
+            road: 'w3987056',
+            depth: 4.35,
+            paint: '#455259',
+            garden: 'none',
+            lower: [
+              [0.42, 1.2, 1],
+              [0.8, 1.15, 1],
+            ],
+            upperWindows: [
+              [0.16, 0.9, 1],
+              [0.44, 1.12, 1],
+              [0.8, 1.12, 1],
+            ],
+          },
+        ],
+      ],
+    },
+    {
+      type: 'stoneBayRow',
+      edge: 2,
+      depth: 7.9,
+      eaves: 5.25,
+      ridge: 7.2,
+      wall: 'gault:#c6b48f',
+      garden: 'wall',
+      gardenWall: 'gault:#bda984',
+      paving: 'tiles',
+      flatBacks: true,
+      outrigger: false,
+      panes: [2, 1],
+      rear: [4.9, 6.1],
+      homes: [
+        [
+          'w134412950',
+          'R',
+          { garden: 'none', bins: false, bay: false, lower: [[0.65, 1.21, 2]], paint: '#3a4142' },
+        ],
+        ['w134412957', 'L', { paint: '#405147' }],
+        ['w134412947', 'R', { eaves: 6.1, ridge: 8.5, depth: 8.1, coat: 'painted:#e9e6dc' }],
+      ],
+    },
+    {
+      type: 'lintelRow',
+      edge: 2,
+      depth: 8.2,
+      eaves: 8.1,
+      ridge: 9.9,
+      floors: 3,
+      wall: 'gault:#ae9c78',
+      band: 'brick:#955c48',
+      bandAt: [2.7, 5.4],
+      garden: 'open',
+      paving: 'flags',
+      flatBacks: true,
+      outrigger: false,
+      homes: [['w134412979', 'RL', { each: { 1: { paint: '#7f443c' } } }]],
+    },
   ],
+
   // The two narrow shops south of Dale’s Brewery. Keith Edkins,
   // 2008, shows a stock-brick pair of windows and a broad transomed
   // casement under a red gable. The 11.1 m survey return includes
