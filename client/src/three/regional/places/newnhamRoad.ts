@@ -185,7 +185,8 @@ function* paint(k: Kit) {
   yield
   tiled(k, wallFoot, 0.04, 'pavement:#c9c2b3')
   const r = rng(5466)
-  for (const [x, z, w, h] of overWall) bush(k, r, x, z, w, h, evergreen)
+  // Sunk a little, so that their branches reach the ground.
+  for (const [x, z, w, h] of overWall) k.at(0, -0.2 * h, 0, 0, () => bush(k, r, x, z, w, 1.2 * h, evergreen))
   yield
   yield* pond(k)
 }
