@@ -17,17 +17,26 @@ import plan from './plans/accordia'
 // Widths fit the mapped thresholds. Unmeasured tree positions, garden limits,
 // side fences and the placement of individual paving bands are estimates.
 
+// Keep the overlapping paving courses at walking level, with the drives
+// under the paths and the mews above both. At the east turn of Henslow
+// Mews the two short ends meet the north-south course from below.
+const drive = -0.02,
+  path = -0.016,
+  crossing = -0.012,
+  court = -0.003,
+  turn = 0.004
+
 // Left and right limits measured from the stored centre line. The east
 // branch of Henslow Mews runs very close to the building line on the right.
 const courts: Record<string, [number, number, number]> = {
-  w4040826: [-4.8, 3.7, -0.014], // Gilmour Road
-  w134683697: [-3.84, 4.13, -0.014], // Henslow Mews, north
-  w134683701: [-6.63, 3.48, -0.014], // south
-  w161848545: [-3.38, 2.19, -0.006],
-  w1113730534: [-3.38, 2.19, -0.006],
-  w134683698: [-7.97, 2.23, -0.014], // Copse Way
-  w4040825: [-6.93, 4.75, -0.014], // Richard Foster Road
-  w4040823: [-4.76, 4.55, -0.014], // Wilkinson Place
+  w4040826: [-4.8, 3.7, court], // Gilmour Road
+  w134683697: [-3.84, 4.13, court], // Henslow Mews, north
+  w134683701: [-6.63, 3.48, court], // south
+  w161848545: [-3.38, 2.19, turn],
+  w1113730534: [-3.38, 2.19, turn],
+  w134683698: [-7.97, 2.23, court], // Copse Way
+  w4040825: [-6.93, 4.75, court], // Richard Foster Road
+  w4040823: [-4.76, 4.55, court], // Wilkinson Place
 }
 const buff = 'flags:#ddcdb7',
   edge = 'flags:#b9ad9c'
@@ -39,34 +48,54 @@ const ribbon: NonNullable<Place['ribbon']> = (k, f, i, { point, d, half }) => {
   // Lift the cross-path at the T junction north of Henslow Mews above
   // the two north-south runs that meet it.
   const crossPath = f.id === 'w161795068' || f.id === 'w161785527'
-  const [l, r, y] = limits ?? [-run, run, avenue || morland || crossPath ? -0.019 : -0.025]
-  const course = (a: number, b: number, finish: string, diagonal = false) => {
-    const p = point(0, a, y),
-      q = point(0, b, y),
-      u = point(1, b, y),
-      v = point(1, a, y)
-    const uv = (s: number, t: number): Vec2 =>
-      diagonal ? [(s + t) * 1.78, (t - s) * 1.78] : [s * 2.5, t * 2.5]
-    k.tri(p, q, u, finish, [uv(0, a), uv(0, b), uv(d, b)])
-    k.tri(p, u, v, finish, [uv(0, a), uv(d, b), uv(d, a)])
+  const [l, r, y] = limits ?? [-run, run, avenue || morland || crossPath ? crossing : path]
+  // A fixed-width drain between diagonal panels, with straight margins
+  // against the buildings. At a bend share the same mitred vertices.
+  const section = (s: number, left = l, right = r) => {
+    const centre = (left + right) / 2,
+      verge = Math.min(0.98, (right - left) * 0.12)
+    const offsets = limits
+      ? [
+          left,
+          left + verge,
+          left + verge + 0.18,
+          centre - 0.155,
+          centre + 0.155,
+          right - verge - 0.18,
+          right - verge,
+          right,
+        ]
+      : [left, left + 0.15, right - 0.15, right]
+    return { s, offsets }
   }
-  if (!limits) {
-    course(l, l + 0.15, edge)
-    course(l + 0.15, r - 0.15, avenue || morland ? buff : 'aggregate:#d5c3ab')
-    course(r - 0.15, r, edge)
-    return
+  // Beyond the last garages the north court squeezes between the flank
+  // walls of the villas facing the copse, 4.32 m apart at the turn.
+  const sections =
+    f.id === 'w134683697'
+      ? [section(0), section(72.5), section(78.7, -2.18, 2.24), section(d, -2.08, 2.24)]
+      : [section(0), section(d)]
+  const courses = limits
+    ? [buff, edge, buff, 'flags:#ab9e8d', buff, edge, buff]
+    : [edge, avenue || morland ? buff : 'aggregate:#d5c3ab', edge]
+  for (let j = 1; j < sections.length; j++) {
+    const { s, offsets: near } = sections[j - 1],
+      { s: end, offsets: far } = sections[j]
+    for (const [band, finish] of courses.entries()) {
+      const a = near[band],
+        b = near[band + 1],
+        c = far[band + 1],
+        e = far[band]
+      const p = point(s / d, a, y),
+        q = point(s / d, b, y),
+        u = point(end / d, c, y),
+        v = point(end / d, e, y)
+      const diagonal = limits && (band === 2 || band === 4)
+      const uv = (x: number, z: number): Vec2 =>
+        diagonal ? [(x + z) * 1.78, (z - x) * 1.78] : [x * 2.5, z * 2.5]
+      k.tri(p, q, u, finish, [uv(s, a), uv(s, b), uv(end, c)])
+      k.tri(p, u, v, finish, [uv(s, a), uv(end, c), uv(end, e)])
+    }
   }
-  // Two rectilinear borders and a central drain course divide the
-  // diagonal infill. Both sides of a corner use the same mitred vertices.
-  const centre = (l + r) / 2,
-    verge = Math.min(0.98, (r - l) * 0.12)
-  course(l, l + verge, buff)
-  course(l + verge, l + verge + 0.18, edge)
-  course(l + verge + 0.18, centre - 0.155, buff, true)
-  course(centre - 0.155, centre + 0.155, 'flags:#ab9e8d')
-  course(centre + 0.155, r - verge - 0.18, buff, true)
-  course(r - verge - 0.18, r - verge, edge)
-  course(r - verge, r, buff)
 }
 
 // Fill the bays behind the straight mews. Retain the public paths through
@@ -194,7 +223,7 @@ const place: Place = {
   ribbon,
   *paint(k) {
     for (const [j, ring] of aprons.entries()) {
-      pave(k, ring, j === 8 ? -0.023 : -0.032, j === 8 ? 'aggregate:#d5c3ab' : buff)
+      pave(k, ring, j === 8 ? path : drive, j === 8 ? 'aggregate:#d5c3ab' : buff)
       yield
     }
     for (const [name, line, depth, height] of plan.walls ?? []) {
