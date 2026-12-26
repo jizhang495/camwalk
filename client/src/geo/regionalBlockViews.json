@@ -957,6 +957,7 @@
   {"id":"w39640956","name":"Cambridge Judge Business School","pos":[256.5,462.9],"view":[282.3,449.8],"pitch":0.215,"aliases":[],"connected":true},
   {"id":"w3986793","name":"Kelsey Kerridge Sports Centre","pos":[856,290],"view":[870.5,305.6],"pitch":0.2885,"aliases":["Queen Anne Terrace Car Park","Kelsey Kerridge Sports Centre, Queen Anne Terrace"],"connected":true},
   {"id":"w3986794","name":"Parkside Pools","pos":[905,236],"view":[925,259],"pitch":0.1085,"aliases":["Cambridge Parkside Pools","Parkside Pools and Gym"],"connected":true},
+  {"id":"w3986814","name":"Grafton West car park","pos":[873,-343.4],"view":[886,-353],"pitch":0.0569,"aliases":["Grafton West"],"connected":true},
   {"id":"w408942229","name":"Gutteridge Building","pos":[304.5,-508.3],"view":[303.4,-519.55],"pitch":0.2528,"aliases":["Wesley House Jesus Lane"],"connected":true},
   {"id":"w408942231","name":"Principal’s Lodge, Wesley House","pos":[318,-586.4],"view":[309,-567.4],"pitch":0.1566,"aliases":["Wesley House"],"connected":true,"partOf":"w408942229"},
   {"id":"w408943016","name":"Greenhalgh Building","pos":[322,-586.3],"view":[329.4,-567.9],"pitch":0.1659,"aliases":[],"connected":true,"partOf":"w408942229"},

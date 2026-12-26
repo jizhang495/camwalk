@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
+import parking from '../../client/src/three/blocks/w3986814'
 import fair from '../../client/src/three/blocks/w171900574'
 import chapel from '../../client/src/three/blocks/w93900094'
 import frame from '../../client/src/three/blocks/w972910235'
@@ -22,6 +23,7 @@ test('The north side of Fitzroy Street is finite and inside its budgets', () => 
     [east, 40_000],
     [lattice, 25_000],
     [fair, 12_000],
+    [parking, 12_000],
   ] as const)
     for (const scope of ['building', 'district'] as const) {
       const k = new Kit(scope),
