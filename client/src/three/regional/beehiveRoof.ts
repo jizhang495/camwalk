@@ -79,7 +79,9 @@ export function shedRoof(
   ends: Vec2,
   fronts: [Vec2, number, inner?: 'left' | 'right'][],
   /** The far end is open only behind this depth. */
-  nook?: number
+  nook?: number,
+  /** The roof goes on by this much there. */
+  wing = 0
 ) {
   const mid = deep / 2,
     m = (10.65 - plate) / mid
@@ -117,8 +119,8 @@ export function shedRoof(
   if (nook && range[1] === long)
     paint(
       k,
-      [{ ring: [[long, nook], [long + lip, nook], [long + lip, deep + lip], [long, deep + lip]], high: (s) => plate + m * (long - s), along: 's' }], // prettier-ignore
-      [long, long + lip]
+      [{ ring: [[long, nook], [long + wing + lip, nook], [long + wing + lip, deep + lip], [long, deep + lip]], high: (s) => plate + m * (long - s), along: 's' }], // prettier-ignore
+      [long, long + wing + lip]
     )
   if (b && range[1] === long)
     paint(

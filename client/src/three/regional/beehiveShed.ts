@@ -13,6 +13,7 @@ import {
   frame,
   kerb,
   nook,
+  wing,
   pierAt,
   pierWide,
   screen,
@@ -372,18 +373,28 @@ export function paintShop(k: Kit, site: Feature, name: keyof typeof shops, look:
     const deep = row.deep
     if (name === 'gym' || name === 'craft' || name === 'bm')
       k.at(0, 0, -deep, -Math.PI / 2, () => sideWall(k, deep, [-lip, name === 'gym' ? 0 : 1]))
-    if (name === 'home')
-      // Behind the end of the first shop the west side shows a plain wall.
-      k.at(row.long, 0, 0, Math.PI / 2, () => {
-        const mid = (nook + deep) / 2 - 0.05,
-          long = deep - nook + 0.1
-        k.box(mid, 1.35, -0.12, long, 3.3, 0.24, brick)
-        k.box(mid, (3 + plate) / 2, -0.14, long, plate - 3, 0.22, panel)
-        k.box(mid, 3, -0.02, long, 0.07, 0.07, gutter)
-        for (let y = 3.95; y < plate - 0.4; y += 0.95) k.box(mid, y, -0.026, long, 0.018, 0.014, shadow)
-        k.box(mid, plate - 0.06, lip, long, 0.2, 0.13, gutter)
-        k.box(mid, plate - 0.1, lip / 2 - 0.02, long, 0.05, lip + 0.02, soffit)
+    if (name === 'home') {
+      // Behind the end of the first shop the west side shows a plain wall. The roof falls on to it.
+      const top = plate - ((10.65 - plate) / (deep / 2)) * wing
+      const plain = (mid: number, long: number, z: number) => {
+        k.box(mid, 1.35, z - 0.12, long, 3.3, 0.24, brick)
+        k.box(mid, (3 + top) / 2, z - 0.14, long, top - 3, 0.22, panel)
+        k.box(mid, 3, z - 0.02, long, 0.07, 0.07, gutter)
+        for (let y = 3.95; y < top - 0.4; y += 0.95) k.box(mid, y, z - 0.026, long, 0.018, 0.014, shadow)
+      }
+      k.at(row.long + wing, 0, 0, Math.PI / 2, () => {
+        const mid = (nook + deep) / 2,
+          long = deep - nook
+        plain(mid, long - 0.02, 0)
+        k.box(mid, top - 0.06, lip, long, 0.2, 0.13, gutter)
+        k.box(mid, top - 0.1, lip / 2 - 0.02, long, 0.05, lip + 0.02, soffit)
       })
+      plain(row.long + wing / 2 - 0.02, wing - 0.04, -nook)
+      k.at(row.long, 0, -deep, Math.PI, () => {
+        plain(-wing / 2 + 0.02, wing - 0.04, 0)
+        k.tri([0, top, -0.03], [0, plate, -0.03], [-wing, top, -0.03], panel)
+      })
+    }
     if (name === 'pets' || name === 'tapi')
       k.at(row.long, 0, 0, Math.PI / 2, () => sideWall(k, deep, [1, -lip]))
     if (name === 'dreams') {
@@ -415,7 +426,8 @@ export function paintShop(k: Kit, site: Feature, name: keyof typeof shops, look:
         name === 'gym'
           ? []
           : [[[name === 'kids' ? corner : from, to], over, name === 'kids' ? 'left' : name === 'home' ? 'right' : undefined]],
-        name === 'home' ? nook : undefined
+        name === 'home' ? nook : undefined,
+        name === 'home' ? wing : 0
       )
   })
   terrain(k, () =>

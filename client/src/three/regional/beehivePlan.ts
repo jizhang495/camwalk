@@ -40,6 +40,8 @@ const bayA = south.long / 15,
 export const corner = 24.75
 /** Next Home is free on its west side behind this depth, where the end of the first unit stops. */
 export const nook = 24.8
+/** Behind that depth its roof runs on by this much, to the wall which the survey and the map show. */
+export const wing = 2.6
 export const shops = {
   gym: { id: 'w48470738', row: south, walls: [0, 26.25], bay: bayA, piers: [0, 0] },
   kids: {
