@@ -1,9 +1,10 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { backs, golden, joinery, pale, reds, sooty, terrace, whitewash, type Front } from '../regional/cityRoadTerraces'
-import { iron, plate, raised, sash, scanOf, stack, tinted, type Opening } from '../regional/johnStreetParts'
+import { iron, plate, raised, sash, scanOf, stack, type Opening } from '../regional/johnStreetParts'
 import { axes } from '../regional/quaysidePlan'
 import { outline } from '../regional/quaysideParts'
+import { tinted } from '../regional/tramYardParts'
 import type { BuildingDetail } from './types'
 
 // 4 to 10 Christchurch Street, west side opposite the hedges of Christ Church. From the south: the

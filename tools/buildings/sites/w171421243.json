@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "44 City Road",
+      "address": "44 City Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7773541",
+      "windows": "14 May 2024: brown gault, blue door under a white round arch on two blocks, one sash on each floor under white wedges. The door was red on 29 June 2008 (Geograph 864715)."
+    },
+    {
+      "name": "Former Coopers’ Arms",
+      "address": "45 City Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7773541",
+      "windows": "14 May 2024: mint paint, a segmental carriage arch closed by a green door and a painted wall, a green timber pub front with a half-glazed door, a wide window and a cornice, two sashes above. White on 29 June 2008 (Geograph 864715)."
+    },
+    {
+      "name": "46 City Road",
+      "address": "46 City Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7773541",
+      "windows": "14 May 2024: taller, paler brick, round slate-blue door on the left, sashes under white wedges, stacks at both ends."
+    }
+  ],
+  "issues": [
+    "The hanging sign under the arch cannot be read on the photograph and is blank.",
+    "Rear rooms and windows are estimates.",
+    "Eaves, ridges and the depths of the rooms behind follow the height survey of 2019."
+  ],
+  "lastVerified": "2026-12-26"
+}
