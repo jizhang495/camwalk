@@ -73,6 +73,7 @@ export default {
     },
     {
       type: 'flatFront',
+      flatBacks: true,
       edge: 3,
       depth: 6.4,
       eaves: 5.1,
@@ -124,7 +125,7 @@ export default {
             depth: 9,
             eaves: 7.5,
             ridge: 10,
-            door: 0.13,
+            door: 1.08,
             wall: 'gault:#ac9d80',
             paint: '#384a47',
             rear: [
@@ -140,7 +141,7 @@ export default {
             depth: 9.8,
             eaves: 7.4,
             ridge: 9.9,
-            door: 0.14,
+            door: 1.3,
             wall: 'gault:#c3b38f',
             paint: '#70423e',
             rear: [5.5, 7.1, 'hip'],

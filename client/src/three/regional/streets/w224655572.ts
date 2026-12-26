@@ -79,18 +79,21 @@ export default {
       roof: 'hip',
       side: [5.1, 8.56, 'hip'],
       rear: [5.09, 8.86, 'hip'],
+      // The short return looks into the back wing. Keep one landing
+      // light there and reserve the wider casements for the street.
+      walls: { right: { lower: [], upper: [[0.5, 0.74, 1]] } },
       drive: 'none',
       garden: 'open',
       porch: 'none',
       door: 3.73,
       lower: [
-        [0.18, 1.85, 3],
-        [0.78, 2.01, 3],
+        [0.18, 1.85, 2],
+        [0.78, 2.01, 2],
       ],
       upperWindows: [
-        [0.16, 1.61, 3],
-        [0.44, 0.94, 2],
-        [0.78, 1.81, 3],
+        [0.16, 1.61, 2],
+        [0.44, 0.94, 1],
+        [0.78, 1.81, 2],
       ],
       homes: [['w135695822', 'L', { frame: '#ebe4d9', paint: '#543a31' }]],
     },

@@ -29,7 +29,7 @@ export default {
       bay: { top: 'hip', wide: 2.82, at: 0.68, out: 0.74, base: 'gault:#bba887' },
       porch: 'round',
       doorStyle: 'panel',
-      door: 0.19,
+      door: 1.15,
       paint: '#273a42',
       cover: 'slate:#575961',
       dormers: [{ at: 0.68, wide: 1.55, lights: 2, roof: 'flat', high: 1.29 }],

@@ -19,9 +19,10 @@ export const first = 6.5,
 // Leave an aisle between each pair of parked rows. All physical cars have
 // a guard and all four tyres use the road material level.
 export const cars = [
-  [0, 1, -1, 3],
-  [0, 2, -1, 7],
+  // Leave the approach from w1217506774 clear where cycles join the first aisle.
+  [0, 5, -1, 7],
   [0, 6, 1, 0],
+  [0, 8, -1, 3],
   [1, 1, 1, 6],
   [1, 5, -1, 4],
   [1, 7, 1, 3],

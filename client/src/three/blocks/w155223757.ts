@@ -8,7 +8,7 @@ export default {
   id: 'w155223757',
   name: 'Girton College Dining Hall',
   partOf: 'w155223719',
-  view: [-2300, -2735, -2278, -2753, 7.8],
+  view: [-2292, -2733, -2278.95, -2753.75, 8.4],
   eaves: 9.9,
   roofRise: 5.9,
   mass(k, site) {

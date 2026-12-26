@@ -27,7 +27,7 @@ export default {
       tall: [2.18, 2.18],
       split: 4.05,
       bay: { at: 0.68, wide: 2.94, out: 0.77, lights: 1, apron: 'gault:#c1ab83', moulded: true },
-      door: 0.19,
+      door: 1.16,
       porch: 'round',
       doorStyle: 'fan',
       stackHigh: 1.63,

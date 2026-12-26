@@ -8,7 +8,7 @@ export default {
   id: 'w155223752',
   name: 'Girton College Chapel',
   partOf: 'w155223719',
-  view: [-2286, -2711, -2277, -2671, 5.55],
+  view: [-2289.4, -2652.6, -2277.25, -2667.35, 5.55],
   eaves: 8.9,
   roofRise: 3.5,
   mass(k, site) {

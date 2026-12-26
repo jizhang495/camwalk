@@ -8,7 +8,7 @@ const model: BuildingDetail = {
   id: 'w77049143',
   name: 'Kavli Institute for Cosmology',
   partOf: 'w23439161',
-  view: [-1600.9, -1080.4, -1589.4, -1089.7, 4.31],
+  view: [-1571.5, -1087.1, -1587, -1096, 4.31],
   extra(k, site) {
     walls(k, site, 7.7, ({ w }, _, i) => {
       if (![1, 3, 4, 5, 6, 7].includes(i)) return

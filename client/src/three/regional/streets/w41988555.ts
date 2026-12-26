@@ -221,6 +221,10 @@ export default {
       bay: { shape: 'square', wide: 3.2, out: 0.68, at: 0.78, lights: 4, top: 'hip' },
       lower: [[0.19, 2.12, 3]],
       rear: [2.45, 3.15, 'lean'],
+      // The hedge cuts the inside of the slight bend. Keep its face
+      // behind the pavement and continue just the drive to the flags.
+      footway: 4.85,
+      crossing: 4.43,
       homes: [['w162025499', 'C']],
     },
     {
