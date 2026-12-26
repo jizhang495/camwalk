@@ -1,4 +1,5 @@
 import type { Vec2 } from '../../geo'
+import { terrain } from '../kit'
 import { along as at, chapel, lane, laneShop, point, shifted, square, squareShop } from './graftonPlan'
 import {
   arched,
@@ -18,7 +19,6 @@ import {
   pink,
   red,
   section,
-
   sloped,
   stone,
   tiles,
@@ -76,7 +76,17 @@ function block1983(s: Site) {
     k.box(w, 6.35, 0.06, 0.4, 3.6, 0.14, pink.tint)
   }
   const lights = (w: number, cols: number): Pane[] => [
-    { x: 0.35, w: w - 0.7, low: 4.95, top: 7.9, cols, rows: 3, frame: red, glass: 'glass:#5b6f7c', sill: false },
+    {
+      x: 0.35,
+      w: w - 0.7,
+      low: 4.95,
+      top: 7.9,
+      cols,
+      rows: 3,
+      frame: red,
+      glass: 'glass:#5b6f7c',
+      sill: false,
+    },
   ]
   const wide = (i: number) => Math.hypot(upper[i + 1][0] - upper[i][0], upper[i + 1][1] - upper[i][1])
   wall(0, [], panels(3))
@@ -102,6 +112,16 @@ function block1983(s: Site) {
   // Shop windows behind round columns below the two corners.
   const shop = (ring: Vec2[], corner: Vec2, columns: Vec2[]) => {
     fill(k, [...ring, corner], 3.62, concrete, true)
+    // Paving runs in below the first floor, over the lawn that the map leaves there.
+    terrain(k, () => {
+      const [a, , c, , e] = ring
+      const apron = shifted([a, corner, e], 2.2)
+      for (const strip of [
+        [apron[0], apron[1], c, ring[1]],
+        [apron[1], apron[2], ring[3], c],
+      ])
+        k.convexGround(strip, -0.014, 'flags:#cfc8bd')
+    })
     for (let i = 0; i < ring.length - 1; i++) {
       const [p, q] = [ring[i], ring[i + 1]]
       const g = paving(s, p, q, 0.5)
@@ -112,13 +132,22 @@ function block1983(s: Site) {
       front(s, p, q, { brick: brown, top: 3.62, panes: [] }, (w) => {
         const n = Math.max(1, Math.round(w / 1.9))
         k.box(w / 2, g + 0.12, 0.02, w, 0.36, 0.1, '#54504b')
-        glazing(k, { x: 0.05, w: w - 0.1, low: g + 0.3, top: 2.9, cols: n, frame: dark, glass: 'glass:#53626a', deep: -0.03 })
+        glazing(k, {
+          x: 0.05,
+          w: w - 0.1,
+          low: g + 0.3,
+          top: 2.9,
+          cols: n,
+          frame: dark,
+          glass: 'glass:#53626a',
+          deep: -0.03,
+        })
         k.box(w / 2, 3.26, 0.06, w, 0.7, 0.12, '#3a3e41')
       })
     }
     for (const [x, z] of columns) {
-      k.cyl(x, 1.55, z, 0.31, 0.31, 4.3, 'stone:#cdb995', 14)
-      k.cyl(x, 3.68, z, 0.52, 0.31, 0.42, 'stone:#cdb995', 14)
+      k.cyl(x, 1.55, z, 0.31, 0.31, 4.3, 'portland:#e0d0b0', 14)
+      k.cyl(x, 3.68, z, 0.52, 0.31, 0.42, 'portland:#e0d0b0', 14)
     }
   }
   shop(squareShop, point(0), square.columns)
@@ -208,7 +237,18 @@ function arcade(s: Site) {
       k.box(x, (3.3 + roof(x)) / 2, 0.02, 0.07, roof(x) - 3.3, 0.09, bars)
     }
     for (const y of [5.2, 7.1, 9]) k.box(w / 2, y, 0.02, w, 0.05, 0.06, bars)
-    k.box(w / 2, (low + high) / 2, 0.02, Math.hypot(w, high - low), 0.14, 0.16, '#6f787b', 0, 0, Math.atan2(high - low, w))
+    k.box(
+      w / 2,
+      (low + high) / 2,
+      0.02,
+      Math.hypot(w, high - low),
+      0.14,
+      0.16,
+      '#6f787b',
+      0,
+      0,
+      Math.atan2(high - low, w)
+    )
     // Dark canopy on brackets over the sliding doors.
     k.box(w / 2, 3.2, 0.4, w, 0.26, 0.95, '#50585c')
     for (const x of [w * 0.25, w * 0.5, w * 0.75]) k.box(x, 3.62, 0.36, 0.07, 0.1, 0.95, '#3f4649', 0.6)
@@ -219,13 +259,13 @@ function arcade(s: Site) {
       k.box(x, (g + 2.6) / 2, 0.03, 0.09, 2.6 - g, 0.1, '#50585c')
     for (const x of [3.4, 5.2]) k.box(x, g + 1.15, 0.1, 0.03, 0.5, 0.05, '#cfd3d3')
     // Lettering of the centre itself, photographed in July 2023.
-    k.sign(4.5, 7, 0.14, 5.4, 1.7, 'grafton', 'transparent', '#7fe3d4', 0, {
+    k.sign(4.55, 6.9, 0.14, 6.6, 2, 'grafton', 'transparent', '#b9fff3', 0, {
       font: 'Trebuchet MS,Verdana,sans-serif',
       weight: 800,
       border: false,
       height: 0.72,
     })
-    k.sign(2.55, 8.02, 0.14, 1.2, 0.6, 'the', 'transparent', '#7fe3d4', 0, {
+    k.sign(2.2, 8.05, 0.14, 1.4, 0.72, 'the', 'transparent', '#b9fff3', 0, {
       font: 'Trebuchet MS,Verdana,sans-serif',
       weight: 800,
       border: false,
@@ -331,7 +371,18 @@ function cafe(s: Site) {
       ])
         for (let i = 0; i < 18; i++) {
           const t = (Math.PI * (i + 0.5)) / 18
-          k.box(m + r * Math.cos(t), spring + r * Math.sin(t), z, (r * Math.PI) / 18 + 0.03, thick, 0.16, stone, 0, 0, t + Math.PI / 2)
+          k.box(
+            m + r * Math.cos(t),
+            spring + r * Math.sin(t),
+            z,
+            (r * Math.PI) / 18 + 0.03,
+            thick,
+            0.16,
+            stone,
+            0,
+            0,
+            t + Math.PI / 2
+          )
         }
       for (const e of [-1, 1]) {
         k.box(m + e * 2.3, (g + spring) / 2, 0.03, 0.5, spring - g, 0.12, stone)
@@ -381,13 +432,31 @@ function cafe(s: Site) {
     () => {
       for (let i = 0; i < 16; i++) {
         const t = (Math.PI * (i + 0.5)) / 16
-        k.box(mid + 1.72 * Math.cos(t), 9.45 + 1.72 * Math.sin(t), 0.04, (1.72 * Math.PI) / 16 + 0.03, 0.2, 0.14, stone, 0, 0, t + Math.PI / 2)
+        k.box(
+          mid + 1.72 * Math.cos(t),
+          9.45 + 1.72 * Math.sin(t),
+          0.04,
+          (1.72 * Math.PI) / 16 + 0.03,
+          0.2,
+          0.14,
+          stone,
+          0,
+          0,
+          t + Math.PI / 2
+        )
       }
       for (const e of [-1, 1]) k.box(mid + e * 1.72, 8.65, 0.03, 0.2, 1.6, 0.12, stone)
       k.box(mid, 7.78, 0.05, 3.7, 0.16, 0.2, stone)
       k.box(mid, 12.2, 0.01, 0.16, 0.85, 0.06, dark)
       for (let i = 1; i < line.length; i++)
-        strip(k, [line[i - 1][0], line[i - 1][1] + 0.05, -0.12], [line[i][0], line[i][1] + 0.05, -0.12], 0.14, 0.48, stone)
+        strip(
+          k,
+          [line[i - 1][0], line[i - 1][1] + 0.05, -0.12],
+          [line[i][0], line[i][1] + 0.05, -0.12],
+          0.14,
+          0.48,
+          stone
+        )
     }
   )
   // Back of the gable and the roof behind it.
@@ -502,5 +571,3 @@ export function graftonWest(s: Site) {
   burleigh(s)
   links(s)
 }
-
-

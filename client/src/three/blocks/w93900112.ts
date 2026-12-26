@@ -25,7 +25,7 @@ export default {
       })
       front(s, c, a, { brick: brown, base: deck, top: 12.85 })
     })
-    fill(k, p, deck, flat('#77767a'))
+    fill(k, p, deck, flat('#5a5954'))
     k.at(1129, deck + 0.012, -272, 0.06, () => {
       for (const x of [-19, -8.2, 2.6, 15.6])
         for (let i = 0; i < 15; i++) k.box(x, 0.004, -34 + i * 2.5, 4.7, 0.012, 0.1, '#dcdcd6')

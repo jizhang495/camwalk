@@ -39,7 +39,11 @@ export function shifted(path: Vec2[], out: number, closed = false): Vec2[] {
 
 /** Shop windows set back behind the columns at Fitzroy Street, and at the corner of Fitzroy Lane. */
 const deep = 2
-export const square = { from: 26, to: 10.2, columns: [along(102, 30.4, -0.6), along(0, 3, -0.6), along(0, 7.4, -0.6)] }
+export const square = {
+  from: 26,
+  to: 10.2,
+  columns: [along(102, 30.4, -0.6), along(0, 3, -0.6), along(0, 7.4, -0.6)],
+}
 export const lane = { from: 0.7, to: 4.1, columns: [along(100, 2.6, -0.55), along(101, 0.4, -0.55)] }
 const inner = (edges: [number, number], from: number, to: number): Vec2[] => [
   along(edges[0], from),

@@ -13,20 +13,20 @@ import { along } from './wallFrame'
 // Repeated parts of the Grafton Centre and its car parks. Walls stand on a line
 // that runs from left to right seen from outside, with X along it and +Z out.
 export const pink = coat('gault:#b99570'),
-  yellow = coat('gault:#c9aa68'),
+  yellow = coat('gault:#cbb076'),
   buff = coat('gault:#c8a878'),
   brown = coat('gault:#9f7a58'),
-  tiles = coat('plain:#6d665f'),
+  tiles = coat('plain:#625b54'),
   render = coat('render:#e9e1cf'),
-  metalRoof = flat('#a4acb0'),
-  felt = flat('#8a8984'),
+  metalRoof = flat('#8a9296'),
+  felt = flat('#66655f'),
   deck = flat('#8f8c86'),
   concrete = flat('#c4baa4'),
   shade = flat('#26282a')
 export const white = '#e8e9e6',
   red = '#7c3331',
   dark = '#2b2e31',
-  stone = 'stone:#dccfb2',
+  stone = '#dccfb0',
   timber = '#4b3a30',
   maroon = '#5d302b',
   glass = 'glass:#3b4953'
@@ -150,7 +150,8 @@ export function door(k: Kit, x: number, w: number, low: number, h = 2.2, tint = 
 export function louvre(k: Kit, x: number, w: number, low: number, h: number, tint = '#7f8c96') {
   k.box(x, low + h / 2, 0.01, w, h, 0.07, '#5d6870')
   const n = Math.round(h / 0.19)
-  for (let i = 0; i < n; i++) k.box(x, low + ((i + 0.5) * h) / n, 0.045, w - 0.12, h / n - 0.05, 0.05, tint, 0.4)
+  for (let i = 0; i < n; i++)
+    k.box(x, low + ((i + 0.5) * h) / n, 0.045, w - 0.12, h / n - 0.05, 0.05, tint, 0.4)
   for (const s of [-1, 1]) k.box(x + s * (w / 2 - 0.04), low + h / 2, 0.05, 0.08, h, 0.09, tint)
 }
 
@@ -193,7 +194,8 @@ export function arched(
         inside.map((p) => new Vector2(...p)),
         []
       )
-      for (const [i, j, l] of fan) k.tri([...inside[i], -0.2], [...inside[j], -0.2], [...inside[l], -0.2], glass)
+      for (const [i, j, l] of fan)
+        k.tri([...inside[i], -0.2], [...inside[j], -0.2], [...inside[l], -0.2], glass)
       arch(k, h, h.band ?? 0.24, stone, 0.03)
       const spring = h.head - h.w / 2
       for (const e of [-1, 1])
@@ -230,7 +232,12 @@ export function section(k: Kit, path: Vec2[], profile: Cut[], closed = false) {
     for (let j = 1; j < profile.length; j++) {
       const paint = profile[j][2]
       if (!paint) continue
-      const quad = [rows[j - 1][i], rows[j - 1][(i + 1) % path.length], rows[j][(i + 1) % path.length], rows[j][i]]
+      const quad = [
+        rows[j - 1][i],
+        rows[j - 1][(i + 1) % path.length],
+        rows[j][(i + 1) % path.length],
+        rows[j][i],
+      ]
       const corners = quad.filter((p, m) => {
         const q = quad[(m + 1) % 4]
         return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) > 0.01
@@ -258,17 +265,13 @@ export function gable(k: Kit, path: Vec2[], profile: Cut[], end: 'first' | 'last
     return [x, y, z]
   }
   const line = profile.filter((_, j) => j)
-  const points = [
-    at([line[0][0], base]),
-    ...line.map(at),
-    at([line.at(-1)![0], base]),
-  ]
+  const points = [at([line[0][0], base]), ...line.map(at), at([line.at(-1)![0], base])]
   const flatRing = [base, ...line.map((p) => p[1]), base].map((y, j) => {
     const out = [line[0][0], ...line.map((p) => p[0]), line.at(-1)![0]][j]
     return new Vector2(out, y)
   })
   // Seen from the far end of the line, the outside of the wall lies to the left.
-  const flip = (ShapeUtils.area(flatRing) > 0) === (end === 'last')
+  const flip = ShapeUtils.area(flatRing) > 0 === (end === 'last')
   for (const tri of ShapeUtils.triangulateShape(flatRing, [])) {
     const [a, b, c] = flip ? [tri[0], tri[2], tri[1]] : tri
     face(
@@ -301,7 +304,17 @@ export function sloped(k: Kit, corners: Point[], paint: Coat) {
   slope(k, corners, paint)
 }
 /** Box of brick or metal on the roof, square to the centre. */
-export function block(k: Kit, x: number, z: number, w: number, d: number, low: number, top: number, side: string, cap = '#8a8984') {
+export function block(
+  k: Kit,
+  x: number,
+  z: number,
+  w: number,
+  d: number,
+  low: number,
+  top: number,
+  side: string,
+  cap = '#6d6c67'
+) {
   k.at(x, 0, z, 0.058, () => {
     k.box(0, (low + top) / 2, 0, w, top - low, d, side)
     k.box(0, top + 0.03, 0, w + 0.1, 0.08, d + 0.1, cap)
@@ -314,13 +327,22 @@ export function rail(k: Kit, w: number, y: number, z: number, high = 1, tint = '
   for (const t of [0.52, 1]) k.box(w / 2, y + high * t, z, w, 0.045, 0.045, tint)
 }
 /** Upright box with metal ribs, as the grey cladding of 2017. */
-export function cladding(k: Kit, x0: number, x1: number, low: number, top: number, z: number, tint = '#5b656c') {
+export function cladding(
+  k: Kit,
+  x0: number,
+  x1: number,
+  low: number,
+  top: number,
+  z: number,
+  tint = '#5b656c'
+) {
   sheet(k, x0, x1, low, top, z, 'matte:' + tint)
   const n = Math.round((x1 - x0) / 1.05)
-  for (let i = 0; i <= n; i++) k.box(x0 + ((x1 - x0) * i) / n, (low + top) / 2, z + 0.02, 0.06, top - low, 0.05, '#4a5359')
+  for (let i = 0; i <= n; i++)
+    k.box(x0 + ((x1 - x0) * i) / n, (low + top) / 2, z + 0.02, 0.06, top - low, 0.05, '#4a5359')
 }
 /** Darker brick courses which band the foot of the eastern buildings. */
 export function bands(k: Kit, x0: number, x1: number, low: number, n = 4, step = 0.55) {
   for (let i = 0; i < n; i++)
-    k.box((x0 + x1) / 2, low + 0.35 + i * step, 0.004, x1 - x0, 0.15, 0.03, 'brick:#a5785f')
+    k.box((x0 + x1) / 2, low + 0.35 + i * step, 0.004, x1 - x0, 0.15, 0.03, 'stock:#c4a58c')
 }

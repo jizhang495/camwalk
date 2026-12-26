@@ -45,7 +45,17 @@ function deckFlats(s: Site) {
       const g = paving(s, from, to, x + 2)
       door(k, x + 1.5, i % 3 === 1 ? 1.8 : 0.95, g, 2.1)
       if (i % 2) louvre(k, x + 3.7, 1, g + 0.6, 1.3, '#4c3a33')
-      else glazing(k, { x: x + 3.2, w: 1, low: g + 1.1, top: g + 2.2, cols: 1, rows: 1, frame: '#54443a', deep: -0.03 })
+      else
+        glazing(k, {
+          x: x + 3.2,
+          w: 1,
+          low: g + 1.1,
+          top: g + 2.2,
+          cols: 1,
+          rows: 1,
+          frame: '#54443a',
+          deep: -0.03,
+        })
     }
   })
   // The back wall of both decks.
@@ -58,7 +68,16 @@ function deckFlats(s: Site) {
       for (const y of [3.36, 6.56]) {
         const x = i * bay
         k.box(x + 1.2, y + 1.04, 0.02, 0.95, 2.08, 0.07, i % 2 ? maroon : '#3b4650')
-        glazing(k, { x: x + 2.1, w: 1.5, low: y + 1, top: y + 2.1, cols: 2, rows: 1, frame: '#dfddd6', deep: -0.03 })
+        glazing(k, {
+          x: x + 2.1,
+          w: 1.5,
+          low: y + 1,
+          top: y + 2.1,
+          cols: 2,
+          rows: 1,
+          frame: '#dfddd6',
+          deep: -0.03,
+        })
         k.box(x + 4.5, y + 1.9, 0.02, 0.6, 0.5, 0.06, '#3b4147')
       }
   })
@@ -67,14 +86,25 @@ function deckFlats(s: Site) {
       k.box(w / 2, y, -inset / 2, w + 0.1, 0.3, inset + 0.1, '#b9ad96')
       k.box(w / 2, y + 0.66, -0.02, w, 0.92, 0.07, guard)
       k.box(w / 2, y + 1.16, 0, w + 0.06, 0.07, 0.13, '#2f2724')
-      for (let i = 0; i <= bays * 2; i++) k.box(Math.min(w - 0.03, Math.max(0.03, (i * bay) / 2)), y + 0.66, 0.04, 0.06, 1, 0.06, '#2f2724')
+      for (let i = 0; i <= bays * 2; i++)
+        k.box(Math.min(w - 0.03, Math.max(0.03, (i * bay) / 2)), y + 0.66, 0.04, 0.06, 1, 0.06, '#2f2724')
     }
-    for (let i = 0; i <= bays; i++) k.cyl(Math.min(w - 0.2, Math.max(0.2, i * bay)), 6.55, -0.28, 0.17, 0.17, 6.7, '#c9bda5', 10)
+    for (let i = 0; i <= bays; i++)
+      k.cyl(Math.min(w - 0.2, Math.max(0.2, i * bay)), 6.55, -0.28, 0.17, 0.17, 6.7, '#c9bda5', 10)
     // Slate roofs over the doors, with pale cheeks, on black posts.
     for (const x of hoods) {
       const [l, r] = [x, x + flats.hood]
       const [low, high] = [2.5, 4.55]
-      sloped(k, [[l - 0.1, low, reach + 0.25], [r + 0.1, low, reach + 0.25], [r + 0.1, high, 0.05], [l - 0.1, high, 0.05]], tiles)
+      sloped(
+        k,
+        [
+          [l - 0.1, low, reach + 0.25],
+          [r + 0.1, low, reach + 0.25],
+          [r + 0.1, high, 0.05],
+          [l - 0.1, high, 0.05],
+        ],
+        tiles
+      )
       for (const [e, o] of [
         [l, -1],
         [r, 1],
@@ -90,7 +120,8 @@ function deckFlats(s: Site) {
         else k.tri(b, a, c, '#8b7d68')
       }
       k.box((l + r) / 2, low - 0.03, reach + 0.14, r - l + 0.2, 0.14, 0.1, dark)
-      for (const e of [l + 0.12, r - 0.12]) k.box(e, (low + ground - 0.2) / 2, reach - 0.12, 0.13, low - ground + 0.2, 0.13, '#1d1e1f')
+      for (const e of [l + 0.12, r - 0.12])
+        k.box(e, (low + ground - 0.2) / 2, reach - 0.12, 0.13, low - ground + 0.2, 0.13, '#1d1e1f')
     }
   })
   // Hipped roof over the whole range.
@@ -115,7 +146,11 @@ function deckFlats(s: Site) {
   // Ends and back.
   front(s, ring[1], ring[2], { brick: brown, top: 9.9 }, (w) => {
     // Stair in a frame of red metal at the corner.
-    glazing(k, { x: 0.15, w: 3, low: 3, top: 9.6, cols: 2, rows: 6, frame: red, glass: 'glass:#8ea0a4', deep: -0.12 }, 0.11)
+    glazing(
+      k,
+      { x: 0.15, w: 3, low: 3, top: 9.6, cols: 2, rows: 6, frame: red, glass: 'glass:#8ea0a4', deep: -0.12 },
+      0.11
+    )
     k.box(1.65, 1.5, 0.12, 0.16, 3, 0.16, '#c9bda5')
     for (let i = 0; i < 7; i++) k.box(2.9 - i * 0.36, ground + 0.25 + i * 0.36, 0.3, 0.38, 0.08, 0.5, '#6a4038')
     door(k, 5.6, 1, paving(s, ring[1], ring[2], 5.6))
@@ -123,7 +158,8 @@ function deckFlats(s: Site) {
     void w
   })
   front(s, ring[2], ring[3], { brick: brown, base: 7, top: 9.9 }, () => {
-    for (let i = 0; i < 12; i++) glazing(k, { x: 2.5 + i * 5.3, w: 1.6, low: 8, top: 9.2, cols: 2, deep: -0.03 })
+    for (let i = 0; i < 12; i++)
+      glazing(k, { x: 2.5 + i * 5.3, w: 1.6, low: 8, top: 9.2, cols: 2, deep: -0.03 })
   })
   front(s, ring[3], ring[0], { brick: brown, top: 9.9 })
 
@@ -131,7 +167,21 @@ function deckFlats(s: Site) {
   const stair: Vec2[] = [point(78), point(79), point(80), [1086.95, -344.05]]
   front(s, stair[0], stair[1], { brick: brown, top: 9.9 })
   front(s, stair[1], stair[2], { brick: brown, top: 9.9 }, (w) => {
-    glazing(k, { x: 0.5, w: w - 1, low: 2.9, top: 9.5, cols: 3, rows: 6, frame: red, glass: 'glass:#8ea0a4', deep: -0.12 }, 0.11)
+    glazing(
+      k,
+      {
+        x: 0.5,
+        w: w - 1,
+        low: 2.9,
+        top: 9.5,
+        cols: 3,
+        rows: 6,
+        frame: red,
+        glass: 'glass:#8ea0a4',
+        deep: -0.12,
+      },
+      0.11
+    )
     door(k, w / 2, 1.8, paving(s, stair[1], stair[2], w / 2))
   })
   front(s, stair[2], stair[3], { brick: brown, top: 9.9 })
@@ -140,9 +190,35 @@ function deckFlats(s: Site) {
   const mid = (x0 + x1) / 2
   const [z0, z1] = [-348.6, -340]
   k.box(mid, 9.75, -346.1, x1 - x0, 0.24, 5, timber)
-  sloped(k, [[x1, eaves, z1], [x1, eaves, z0], [mid, 11.6, z0 + 2.4], [mid, 11.6, z1]], tiles)
-  sloped(k, [[x0, eaves, z0], [x0, eaves, z1], [mid, 11.6, z1], [mid, 11.6, z0 + 2.4]], tiles)
-  sloped(k, [[x1, eaves, z0], [x0, eaves, z0], [mid, 11.6, z0 + 2.4]], tiles)
+  sloped(
+    k,
+    [
+      [x1, eaves, z1],
+      [x1, eaves, z0],
+      [mid, 11.6, z0 + 2.4],
+      [mid, 11.6, z1],
+    ],
+    tiles
+  )
+  sloped(
+    k,
+    [
+      [x0, eaves, z0],
+      [x0, eaves, z1],
+      [mid, 11.6, z1],
+      [mid, 11.6, z0 + 2.4],
+    ],
+    tiles
+  )
+  sloped(
+    k,
+    [
+      [x1, eaves, z0],
+      [x0, eaves, z0],
+      [mid, 11.6, z0 + 2.4],
+    ],
+    tiles
+  )
 }
 
 /** Low brick enclosure for bins and cycles beside the flats, under slates that fall both ways. */
@@ -162,9 +238,25 @@ function enclosure(s: Site) {
     [-1.35, 0, brown],
   ]
   section(k, path, profile)
-  gable(k, path, [[0, 0], [0, 2.15], [-1.3, 3.15]], 'first', brown, 0)
+  gable(
+    k,
+    path,
+    [
+      [0, 0],
+      [0, 2.15],
+      [-1.3, 3.15],
+    ],
+    'first',
+    brown,
+    0
+  )
   for (let i = 88; i < 93; i++) front(s, point(i), point(i + 1), { brick: brown, top: 3.1 })
-  fill(k, [point(88), point(89), point(90), point(91), point(92), point(93), point(94), [1086.8, -344], point(80)], 3.05, felt)
+  fill(
+    k,
+    [point(88), point(89), point(90), point(91), point(92), point(93), point(94), [1086.8, -344], point(80)],
+    3.05,
+    felt
+  )
   fill(k, path, 0.12, flat('#77736b'))
 }
 
@@ -189,11 +281,43 @@ function sideDoor(s: Site) {
     for (const x of [0.2, w - 0.2]) k.box(x, 1.3, 0.3, 0.16, 2.9, 0.16, '#1d1e1f')
   })
   section(k, [a, m], low)
-  gable(k, [a, m], [[0, 2], [0.4, 2.8], [-2.5, 7.45]], 'last', concrete, 2.6)
-  gable(k, [a, m], [[0, 2], [0.4, 2.8], [-2.5, 7.45]], 'first', brown, 2.6)
+  gable(
+    k,
+    [a, m],
+    [
+      [0, 2],
+      [0.4, 2.8],
+      [-2.5, 7.45],
+    ],
+    'last',
+    concrete,
+    2.6
+  )
+  gable(
+    k,
+    [a, m],
+    [
+      [0, 2],
+      [0.4, 2.8],
+      [-2.5, 7.45],
+    ],
+    'first',
+    brown,
+    2.6
+  )
   front(s, m, b, { brick: brown, top: 4.75 }, () => {
     const g = paving(s, m, b, 3)
-    glazing(k, { x: 1, w: 4.6, low: g, top: 2.7, cols: 5, rows: 2, frame: '#51606a', glass: 'glass:#5e6f78', deep: -0.05 })
+    glazing(k, {
+      x: 1,
+      w: 4.6,
+      low: g,
+      top: 2.7,
+      cols: 5,
+      rows: 2,
+      frame: '#51606a',
+      glass: 'glass:#5e6f78',
+      deep: -0.05,
+    })
     // Blank board over the side entrance.
     k.box(3.3, 3.35, 0.08, 3.4, 0.95, 0.14, '#33434e')
     door(k, 7.6, 1.6, g, 2.3)
@@ -234,16 +358,10 @@ function ranges(s: Site) {
     void w
   })
   section(k, [a, m], lower)
-  front(
-    s,
-    m,
-    b,
-    { brick: brown, top: 6.9, panes: [{ x: 2, w: 1, low: 4.6, top: 5.8 }] },
-    () => {
-      door(k, 2.2, 1.9, paving(s, m, b, 2.2))
-      louvre(k, 4.6, 1.3, paving(s, m, b, 4.6) + 0.4, 1.8, '#4c3a33')
-    }
-  )
+  front(s, m, b, { brick: brown, top: 6.9, panes: [{ x: 2, w: 1, low: 4.6, top: 5.8 }] }, () => {
+    door(k, 2.2, 1.9, paving(s, m, b, 2.2))
+    louvre(k, 4.6, 1.3, paving(s, m, b, 4.6) + 0.4, 1.8, '#4c3a33')
+  })
   const upper: Cut[] = [
     [0.12, 6.9],
     [0.12, 7.05, flat(dark)],
@@ -252,9 +370,35 @@ function ranges(s: Site) {
   ]
   section(k, [m, b], upper)
   front(s, at(75, 10.2, -7), m, { brick: brown, base: 3, top: 6.9 })
-  gable(k, [m, b], [[0, 6], [0, 6.9], [-2.6, 8.7], [-6, 8.7]], 'first', brown, 5)
-  gable(k, [m, b], [[0, 6], [0, 6.9], [-2.6, 8.7], [-6, 8.7]], 'last', brown, 5)
-  front(s, point(76), point(77), { brick: brown, top: 6.9 }, () => door(k, 3.4, 1, paving(s, point(76), point(77), 3.4)))
+  gable(
+    k,
+    [m, b],
+    [
+      [0, 6],
+      [0, 6.9],
+      [-2.6, 8.7],
+      [-6, 8.7],
+    ],
+    'first',
+    brown,
+    5
+  )
+  gable(
+    k,
+    [m, b],
+    [
+      [0, 6],
+      [0, 6.9],
+      [-2.6, 8.7],
+      [-6, 8.7],
+    ],
+    'last',
+    brown,
+    5
+  )
+  front(s, point(76), point(77), { brick: brown, top: 6.9 }, () =>
+    door(k, 3.4, 1, paving(s, point(76), point(77), 3.4))
+  )
 
   // Tall brick end with one corner cut to the slope of its roof.
   const w74 = Math.hypot(point(75)[0] - point(74)[0], point(75)[1] - point(74)[1])
@@ -283,20 +427,30 @@ function ranges(s: Site) {
     door(k, 3, 2.4, g, 2.5)
     door(k, 7.2, 1, g)
   })
-  section(k, [point(73), point(74)], [
-    [0.2, 6.62],
-    [0.2, 6.8, flat(dark)],
-    [-3.9, 10.45, tiles],
-  ])
+  section(
+    k,
+    [point(73), point(74)],
+    [
+      [0.2, 6.62],
+      [0.2, 6.8, flat(dark)],
+      [-3.9, 10.45, tiles],
+    ]
+  )
   front(s, point(72), point(73), { brick: brown, top: 10.4 })
 
   // Lift tower, and a slated porch at its foot.
   const tower: Vec2[] = [[1146.1, -370.9], point(72), [1134.75, -365.6], [1146.4, -366.4]]
   tower.forEach((p, i) =>
-    front(s, p, tower[(i + 1) % 4], { brick: brown, top: 15.3, base: i ? 6 : undefined, coping: '#4a4643' }, () => {
-      if (i) return
-      k.box(3, 13.9, 0.03, 2.4, 1.2, 0.06, '#3a3230')
-    })
+    front(
+      s,
+      p,
+      tower[(i + 1) % 4],
+      { brick: brown, top: 15.3, base: i ? 6 : undefined, coping: '#4a4643' },
+      () => {
+        if (i) return
+        k.box(3, 13.9, 0.03, 2.4, 1.2, 0.06, '#3a3230')
+      }
+    )
   )
   fill(k, tower, 15.25, felt)
   front(s, hood[0], hood[1], { brick: brown, top: 3.1 }, () => {
@@ -327,13 +481,19 @@ function ranges(s: Site) {
     door(k, x, 1.9, g, 2.35)
     k.box(x, g + 2.65, 0.05, 2.2, 0.1, 0.1, '#6f5a48')
   }
-  front(s, point(69), point(70), { brick: brown, top: 8.3, panes: [3, 6].map(window), coping: '#8b7763' }, (w) => {
-    const g = paving(s, point(69), point(70), 8)
-    pair(3.4, g)
-    pair(7, g)
-    door(k, 13, 2.6, g, 2.6, '#5d5b58')
-    k.at(0, 0, -0.35, 0, () => rail(k, w, 8.35, 0, 0.9))
-  })
+  front(
+    s,
+    point(69),
+    point(70),
+    { brick: brown, top: 8.3, panes: [3, 6].map(window), coping: '#8b7763' },
+    (w) => {
+      const g = paving(s, point(69), point(70), 8)
+      pair(3.4, g)
+      pair(7, g)
+      door(k, 13, 2.6, g, 2.6, '#5d5b58')
+      k.at(0, 0, -0.35, 0, () => rail(k, w, 8.35, 0, 0.9))
+    }
+  )
   front(s, point(70), [1146.1, -370.9], { brick: brown, top: 8.3, coping: '#8b7763' })
   const { east, west } = north
   const long = Math.hypot(west[0] - east[0], west[1] - east[1])
@@ -373,13 +533,36 @@ function ranges(s: Site) {
   front(s, on(21.6), west, { brick: brown, top: 4.1 }, () => {
     const g = paving(s, on(21.6), west, 10)
     door(k, 3, 2.6, g, 2.6)
-    glazing(k, { x: 9, w: 3.4, low: g, top: 2.75, cols: 4, rows: 2, frame: '#51606a', glass: 'glass:#5e6f78', deep: -0.05 })
+    glazing(k, {
+      x: 9,
+      w: 3.4,
+      low: g,
+      top: 2.75,
+      cols: 4,
+      rows: 2,
+      frame: '#51606a',
+      glass: 'glass:#5e6f78',
+      deep: -0.05,
+    })
     k.box(10.7, 3.35, 0.12, 3.6, 1, 0.16, '#33434e')
     door(k, 16, 1.9, g, 2.3)
   })
   section(k, [on(21.6), west], lean)
-  gable(k, [on(21.6), west], [[0, 3], [0, 4.1], [-3.5, 8.1]], 'last', brown, 3)
-  fill(k, [...[on(3.6, 0.2), on(21.6, 0.2), on(21.6, 3.3)], on(41.2, 3.4), point(69), point(70), [1146.1, -370.9], [1146.3, -366.6], point(66)], 8.22, felt)
+  front(s, on(41.3, 3.6), west, { brick: brown, base: 3, top: 8.3 })
+  fill(
+    k,
+    [
+      ...[on(3.6, 0.2), on(21.6, 0.2), on(21.6, 3.3)],
+      on(41.2, 3.4),
+      point(69),
+      point(70),
+      [1146.1, -370.9],
+      [1146.3, -366.6],
+      point(66),
+    ],
+    8.22,
+    felt
+  )
   block(k, 1178.5, -371.6, 3.2, 2.2, 8.2, 9.4, brown.tint)
 }
 

@@ -31,7 +31,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/8142791 (July 2025)
 // https://www.geograph.org.uk/photo/8142785 (drum, July 2025)
 const deckTop = 11.75
-const asphalt = flat('#77767a')
+const asphalt = flat('#5a5954')
 const steel = '#b9bab5'
 
 const tiled = (out: number, y: number, inset: number, top: number): Cut[] => [
@@ -42,24 +42,28 @@ const tiled = (out: number, y: number, inset: number, top: number): Cut[] => [
 function east(s: Site, a: Vec2, b: Vec2) {
   const { k } = s
   const g = paving(s, a, b, 16)
-  section(k, [a, b], [
-    [-2.6, -0.3],
-    [-2.6, 3.35, shade],
-    [0.1, 3.3, flat('#8c8578')],
-    [0.15, 4.35, concrete],
-    [-1.4, 4.4, asphalt],
-    [-1.4, 5.85, shade],
-    [0.25, 5.8, flat('#8c8578')],
-    [0.3, 6.75, concrete],
-    [-1.4, 6.8, asphalt],
-    [-1.4, 8.75, shade],
-    ...tiled(1.15, 8.7, 0, 10.1),
-    [-1.4, 10.15, asphalt],
-    [-1.4, 11.45, shade],
-    ...tiled(0.95, 11.35, -0.15, 12.75),
-    [-0.45, 12.8, flat('#5d5853')],
-    [-0.45, deckTop, concrete],
-  ])
+  section(
+    k,
+    [a, b],
+    [
+      [-2.6, -0.3],
+      [-2.6, 3.35, shade],
+      [0.1, 3.3, flat('#8c8578')],
+      [0.15, 4.35, concrete],
+      [-1.4, 4.4, asphalt],
+      [-1.4, 5.85, shade],
+      [0.25, 5.8, flat('#8c8578')],
+      [0.3, 6.75, concrete],
+      [-1.4, 6.8, asphalt],
+      [-1.4, 8.75, shade],
+      ...tiled(1.15, 8.7, 0, 10.1),
+      [-1.4, 10.15, asphalt],
+      [-1.4, 11.45, shade],
+      ...tiled(0.95, 11.35, -0.15, 12.75),
+      [-0.45, 12.8, flat('#5d5853')],
+      [-0.45, deckTop, concrete],
+    ]
+  )
   along(k, a, b, (w) => {
     const n = 8
     for (let i = 0; i <= n; i++) {
@@ -82,7 +86,8 @@ function east(s: Site, a: Vec2, b: Vec2) {
       [21.5, 8],
     ]) {
       k.box(x, 3.05, 0.22, long, 0.22, 0.16, '#d5a829')
-      for (let i = 0; i < 8; i++) k.box(x + (i - 3.5) * (long / 8), 2.72, 0.2, long / 16, 0.12, 0.06, i % 2 ? '#a63a32' : '#e8e6df')
+      for (let i = 0; i < 8; i++)
+        k.box(x + (i - 3.5) * (long / 8), 2.72, 0.2, long / 16, 0.12, 0.06, i % 2 ? '#a63a32' : '#e8e6df')
     }
     for (const x of [1.2, w - 1.2]) k.box(x, g + 1.4, -0.5, 2.3, 3.4, 1.4, brown.tint)
   })
@@ -90,17 +95,21 @@ function east(s: Site, a: Vec2, b: Vec2) {
 /** Upper decks over the brown ranges, behind slanting steel posts. */
 function north(s: Site, a: Vec2, b: Vec2, foot: number) {
   const { k } = s
-  section(k, [a, b], [
-    [0, foot],
-    [0, 8.9, brown],
-    [0.7, 8.8, flat('#8c8578')],
-    [0.75, 9.7, concrete],
-    [-1, 9.75, asphalt],
-    [-1, 11.4, shade],
-    ...tiled(1.5, 11.25, 0, 12.75),
-    [-0.4, 12.8, flat('#5d5853')],
-    [-0.4, deckTop, concrete],
-  ])
+  section(
+    k,
+    [a, b],
+    [
+      [0, foot],
+      [0, 8.9, brown],
+      [0.7, 8.8, flat('#8c8578')],
+      [0.75, 9.7, concrete],
+      [-1, 9.75, asphalt],
+      [-1, 11.4, shade],
+      ...tiled(1.5, 11.25, 0, 12.75),
+      [-0.4, 12.8, flat('#5d5853')],
+      [-0.4, deckTop, concrete],
+    ]
+  )
   along(k, a, b, (w) => {
     const n = Math.round(w / 4.2)
     for (let i = 0; i <= n; i++) {

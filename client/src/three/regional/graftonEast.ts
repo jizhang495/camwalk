@@ -134,7 +134,16 @@ function roundTower(s: Site) {
     const g = paving(s, a, b, 1)
     along(k, a, b, (w) => {
       sheet(k, 0, w, -0.3, 2.95, -0.02, '#1f2326')
-      glazing(k, { x: 0.05, w: w - 0.1, low: g, top: 2.85, cols: 2, rows: 2, glass: 'glass:#5b6b73', deep: -0.03 })
+      glazing(k, {
+        x: 0.05,
+        w: w - 0.1,
+        low: g,
+        top: 2.85,
+        cols: 2,
+        rows: 2,
+        glass: 'glass:#5b6b73',
+        deep: -0.03,
+      })
       sheet(k, 0, w, 2.95, 4.95, 0.05, '#e9eae7')
       k.box(w / 2, 2.95, 0.05, w + 0.06, 0.12, 0.16, '#8f9698')
       k.box(w / 2, 4.95, 0.02, w + 0.06, 0.12, 0.2, '#8f9698')
@@ -186,8 +195,26 @@ function wing(s: Site) {
     return [v[0] + (b[0] - a[0]) * d, v[1] + (b[1] - a[1]) * d]
   }
   const [l, r] = [side(p, -0.35), side(q, 0.35)]
-  sloped(k, [lift(back(l, -long), 8.75), lift(back(l, 0.3), 8.75), lift(back(m, 0.3), 10.55), lift(back(m, -long), 10.55)], metalRoof)
-  sloped(k, [lift(back(r, 0.3), 8.75), lift(back(r, -long), 8.75), lift(back(m, -long), 10.55), lift(back(m, 0.3), 10.55)], metalRoof)
+  sloped(
+    k,
+    [
+      lift(back(l, -long), 8.75),
+      lift(back(l, 0.3), 8.75),
+      lift(back(m, 0.3), 10.55),
+      lift(back(m, -long), 10.55),
+    ],
+    metalRoof
+  )
+  sloped(
+    k,
+    [
+      lift(back(r, 0.3), 8.75),
+      lift(back(r, -long), 8.75),
+      lift(back(m, -long), 10.55),
+      lift(back(m, 0.3), 10.55),
+    ],
+    metalRoof
+  )
 
   const h = paving(s, point(47), point(48), 4)
   front(
@@ -266,13 +293,46 @@ function squareTower(s: Site) {
     const w = Math.hypot(b[0] - a[0], b[1] - a[1])
     const panes: Pane[] =
       i === 0
-        ? [{ x: strip0, w: w - strip0 - 0.02, low: 4, top: high - 0.05, cols: 5, rows: 11, glass: 'glass:#8497a1', deep: 0.06, sill: false }]
+        ? [
+            {
+              x: strip0,
+              w: w - strip0 - 0.02,
+              low: 4,
+              top: high - 0.05,
+              cols: 5,
+              rows: 11,
+              glass: 'glass:#8497a1',
+              deep: 0.06,
+              sill: false,
+            },
+          ]
         : i === 1
-          ? [{ x: 0.02, w: 1.1, low: 4, top: high - 0.05, cols: 1, rows: 11, glass: 'glass:#8497a1', deep: 0.06, sill: false }]
+          ? [
+              {
+                x: 0.02,
+                w: 1.1,
+                low: 4,
+                top: high - 0.05,
+                cols: 1,
+                rows: 11,
+                glass: 'glass:#8497a1',
+                deep: 0.06,
+                sill: false,
+              },
+            ]
           : []
     front(s, a, b, { brick: buff, top: high, base: i > 1 ? 0 : undefined, panes }, () => {
       k.box(w / 2, high + 0.17, 0.05, w + 0.1, 0.36, 0.14, '#5d86a8')
-      glazing(k, { x: 0.02, w: w - 0.04, low: high + 0.35, top: 15.75, cols: Math.round(w / 1.6), rows: 2, glass: 'glass:#93a3aa', deep: 0.05 })
+      glazing(k, {
+        x: 0.02,
+        w: w - 0.04,
+        low: high + 0.35,
+        top: 15.75,
+        cols: Math.round(w / 1.6),
+        rows: 2,
+        glass: 'glass:#93a3aa',
+        deep: 0.05,
+      })
       for (const x of [0.15, w * 0.5, w - 0.15]) k.box(x, 14.55, 0.03, 0.26, 2.4, 0.12, '#cfd3d1')
       if (i > 1) return
       const g = paving(s, a, b, w / 2)

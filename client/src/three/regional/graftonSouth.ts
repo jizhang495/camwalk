@@ -53,12 +53,23 @@ function service(s: Site) {
   const pale = (x0: number, x1: number, low: number, high: number) => {
     k.box((x0 + x1) / 2, (low + high) / 2, 0.02, x1 - x0, high - low, 0.08, panel)
     const n = Math.max(1, Math.round((x1 - x0) / 1.6))
-    for (let i = 1; i < n; i++) k.box(x0 + ((x1 - x0) * i) / n, (low + high) / 2, 0.063, 0.03, high - low, 0.01, '#a9aaa6')
+    for (let i = 1; i < n; i++)
+      k.box(x0 + ((x1 - x0) * i) / n, (low + high) / 2, 0.063, 0.03, high - low, 0.01, '#a9aaa6')
   }
   const ribbon = (x0: number, x1: number) => {
     pale(x0, x1, 4.7, 8.2)
     k.at(0, 0, 0.09, 0, () =>
-      glazing(k, { x: x0 + 0.7, w: x1 - x0 - 1.4, low: 5.4, top: 7.3, cols: 6, rows: 1, frame: '#b9bcb9', glass: 'glass:#7b8b90', deep: 0 })
+      glazing(k, {
+        x: x0 + 0.7,
+        w: x1 - x0 - 1.4,
+        low: 5.4,
+        top: 7.3,
+        cols: 6,
+        rows: 1,
+        frame: '#b9bcb9',
+        glass: 'glass:#7b8b90',
+        deep: 0,
+      })
     )
   }
   wall(16, {}, (w, g) => {
@@ -247,14 +258,27 @@ function cinema(s: Site) {
   front(s, box[2], box[3], { brick: base, top: 6.6 }, (w) => bands(k, 0, w, 0, 5))
   for (let i = 0; i < 3; i++)
     along(k, box[i], box[i + 1], (w) => {
-      glazing(k, { x: 0, w, low: 6.6, top: 8.05, cols: Math.max(1, Math.round(w / 1.4)), rows: 2, glass: 'glass:#66767d', deep: 0 })
+      glazing(k, {
+        x: 0,
+        w,
+        low: 6.6,
+        top: 8.05,
+        cols: Math.max(1, Math.round(w / 1.4)),
+        rows: 2,
+        glass: 'glass:#66767d',
+        deep: 0,
+      })
     })
-  section(k, [[1160.4, -230.2], ...box.slice(1), [1174.4, -233]], [
-    [0, 8.05],
-    [0.45, 8.02, flat(dark)],
-    [0.45, 8.3, flat(dark)],
-    [-1.5, 8.42, felt],
-  ])
+  section(
+    k,
+    [[1160.4, -230.2], ...box.slice(1), [1174.4, -233]],
+    [
+      [0, 8.05],
+      [0.45, 8.02, flat(dark)],
+      [0.45, 8.3, flat(dark)],
+      [-1.5, 8.42, felt],
+    ]
+  )
   fill(k, [...box, [1174.4, -232.6], [1159.8, -232]], 8.4, felt)
   front(s, sw, [1174.45, -232.5], { brick: render, base: 6.6, top: eave })
   front(s, [1174.45, -232.45], se, { brick: base, top: 6.6 }, (w) => {
@@ -272,8 +296,16 @@ function cinema(s: Site) {
   const [e, w] = [mid(se, ne), mid(sw, nw)]
   const drop = eave - 0.24
   const lead = flat('#98a1a5')
-  sloped(k, [over(sw, -0.5, 0.85, drop), over(se, 1, 0.85, drop), over(e, 1, 0, ridge), over(w, -0.5, 0, ridge)], lead)
-  sloped(k, [over(ne, 1, -0.85, drop), over(nw, -0.5, -0.85, drop), over(w, -0.5, 0, ridge), over(e, 1, 0, ridge)], lead)
+  sloped(
+    k,
+    [over(sw, -0.5, 0.85, drop), over(se, 1, 0.85, drop), over(e, 1, 0, ridge), over(w, -0.5, 0, ridge)],
+    lead
+  )
+  sloped(
+    k,
+    [over(ne, 1, -0.85, drop), over(nw, -0.5, -0.85, drop), over(w, -0.5, 0, ridge), over(e, 1, 0, ridge)],
+    lead
+  )
   // White undersides and edges of the roof.
   const under = (a: Point, b: Point, c: Point, d: Point) => {
     const low = (p: Point): Point => [p[0], p[1] - 0.22, p[2]]
@@ -309,10 +341,12 @@ function cinema(s: Site) {
   for (let i = 0; i < n; i++) {
     const glazed = i >= n - slot && i < n - 1
     front(s, arc[i], arc[i + 1], { brick: base, top: glazed ? g + 0.35 : 11.3 }, (w) => {
-      if (glazed) glazing(k, { x: 0, w, low: g + 0.35, top: 12.5, cols: 1, rows: 13, glass: 'glass:#475862', deep: 0 })
+      if (glazed)
+        glazing(k, { x: 0, w, low: g + 0.35, top: 12.5, cols: 1, rows: 13, glass: 'glass:#475862', deep: 0 })
       else {
         bands(k, 0, w + 0.02, g, 5)
-        if (i >= 2) glazing(k, { x: 0, w, low: 11.3, top: 12.5, cols: 1, rows: 2, glass: 'glass:#8296a0', deep: 0.03 })
+        if (i >= 2)
+          glazing(k, { x: 0, w, low: 11.3, top: 12.5, cols: 1, rows: 2, glass: 'glass:#8296a0', deep: 0.03 })
         else k.box(w / 2, 11.9, -0.05, w + 0.02, 1.2, 0.1, buff.tint)
       }
       k.box(w / 2, 6.6, 0.02, glazed ? 0.01 : w + 0.02, 0.1, 0.06, '#d9cfb9')
