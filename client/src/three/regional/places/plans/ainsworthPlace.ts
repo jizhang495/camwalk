@@ -84,6 +84,16 @@ export const hedge: Vec2[] = [
   [1756.2, 159.6],
   [1763.4, 161.1],
 ]
+/** Boards round the gardens behind both long rows, then between every second pair of houses. */
+const [westBack, eastBack] = [beside([1734.3, 158.1], [1729.2, 200.2]), beside([1758.5, 204], [1761.3, 183.3])]
+const plots = (at: typeof west, long: number, deep: number, count: number): Vec2[][] => [
+  [at(0, 0.1), at(0, deep), at(long, deep), at(long, 0.1)],
+  ...Array.from({ length: count - 1 }, (_, i): Vec2[] => {
+    const s = ((i + 1) * long) / count
+    return [at(s, 0.1), at(s, deep - 0.08)]
+  }),
+]
+export const gardens: Vec2[][] = [...plots(westBack, 42.2, 5.2, 8), ...plots(eastBack, 20.7, 6.2, 4)]
 /** Cars on the drives: middle, front of the house and paint. */
 const west1 = (i: number): Vec2 => west(i * 5.26 + (i % 2 ? 3.63 : 1.63), 2.75)
 const parked: [at: Vec2, east: boolean, paint: number][] = [
@@ -109,10 +119,13 @@ const carSolid = ({ centre: [x, z], yaw, scale }: (typeof cars)[number]): Quad =
 }
 
 export default {
-  bounds: [1723, 157, 1765, 227],
+  bounds: [1723, 157, 1768, 226],
   ways: ['w3987062'],
   unraised: ['w3987062'],
-  walls: [['hedge', hedge, 0.8, 2]],
+  walls: [
+    ['hedge', hedge, 0.8, 2],
+    ...gardens.map((line, i): [string, Vec2[], number, number] => ['garden-' + i, line, 0.12, 1.8]),
+  ],
   solids: [
     ...cars.map((car, i): [string, Quad, number] => ['car-' + i, carSolid(car), 1.4]),
     ['shrubs-west', [[1725, 212.5], [1735.2, 213.7], [1734.7, 215.2], [1724.7, 214.1]], 1.6], // prettier-ignore

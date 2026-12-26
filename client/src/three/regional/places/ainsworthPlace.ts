@@ -4,8 +4,8 @@ import { foliage, leafyShrub } from '../../plants'
 import { homePlans, type HomePlan } from '../homePlan'
 import { parkedCar, streetParking } from '../parking'
 import type { Place } from '../placePainters'
-import { along, hedge as clipped, pave } from '../placeParts'
-import { beds, cars, hedge, paving, shrubs, strips } from './plans/ainsworthPlace'
+import { along, boardFence, hedge as clipped, pave } from '../placeParts'
+import { beds, cars, gardens, hedge, paving, shrubs, strips } from './plans/ainsworthPlace'
 
 // The balconies of the town houses, the lane and what grows beside it.
 // Seen in an undated photograph of Chancellors Court next door,
@@ -14,7 +14,7 @@ import { beds, cars, hedge, paving, shrubs, strips } from './plans/ainsworthPlac
 // the east row a balcony in a frame of blue-green steel before four white glazed doors.
 // The Environment Agency 1 m height survey of 11 December 2019 has the tall hedge across
 // the north end, both groups of evergreens and four cars on the drives.
-// Estimated: that every house has such a balcony, the narrow strips between the doors,
+// Estimated: that every house has such a balcony, the fences behind the houses, the narrow strips between the doors,
 // each plant and the cars.
 const blocks = 'herringbone:#cfc3b8',
   edge = 'pavers:#85766c',
@@ -113,6 +113,8 @@ export default {
       plant(k, at, wide, high, i)
       yield
     }
+    for (const line of gardens) boardFence(k, line, 1.75, '#8b7760')
+    yield
     clipped(k, hedge, 2.1, 0.8, '#4f6b3c')
     yield
     for (const car of cars) {

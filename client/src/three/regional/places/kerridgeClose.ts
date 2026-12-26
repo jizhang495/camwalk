@@ -30,9 +30,9 @@ import {
 // small trees before the terrace and the fence at the north end.
 // Estimated: which side of a door has the gate, the yards of 21 to 40, the gardens
 // behind 33 to 40, the shape of the beds, all plants but the cherry, and the lamp.
-const timber = ['#4c362b', '#432f26', '#553d31', '#3d2b23'],
+const timber = ['#5f4536', '#543b2f', '#694d3d', '#4b352a'],
   rail = '#3b2a22',
-  felt = '#8d8a84'
+  felt = '#7d7a74'
 const blocks = 'herringbone:#e6d6c4',
   course = 'pavers:#9c8375',
   slab = 'flags:#c3bcae',

@@ -21,7 +21,22 @@ const row = {
   ridge: 9.95,
   depth: 5.3,
   mono: 'rear',
-  rear: 8.2,
+  rear: {
+    eaves: 8.2,
+    ridge: 8.2,
+    walls: {
+      rear: {
+        lower: [
+          [0.27, 1.8, 2, 2.15, 2.05],
+          [0.74, 1.1, 2],
+        ],
+        upper: [
+          [0.27, 1.4, 2, 5.2],
+          [0.74, 1.1, 2, 5.2],
+        ],
+      },
+    },
+  },
   wall: 'gault:#c9b083',
   cover: 'slate:#50535a',
   crest: '#3f4247',
