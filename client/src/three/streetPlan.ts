@@ -243,7 +243,37 @@ export function facadeRing(points: Vec2[], tolerance = 0.06, lower?: Vec2[]) {
 const beside = (x: number, z: number, a: Vec2, b: Vec2, r: number) =>
   (a[0] < b[0] ? x > a[0] - r && x < b[0] + r : x > b[0] - r && x < a[0] + r) &&
   (a[1] < b[1] ? z > a[1] - r && z < b[1] + r : z > b[1] - r && z < a[1] + r)
+// The outline of the river has hundreds of edges, and few of them come near a place. List the
+// edges of a long outline by strips of 4 m from north to south, each with 1 m to spare.
+const strips = new WeakMap<Vec2[], Map<number, number[]>>()
+function stripsOf(loop: Vec2[]) {
+  const found = new Map<number, number[]>()
+  loop.forEach(([, north], i) => {
+    const [, south] = loop[i ? i - 1 : loop.length - 1]
+    const last = Math.floor((Math.max(north, south) + 1) / 4)
+    for (let n = Math.floor((Math.min(north, south) - 1) / 4); n <= last; n++) {
+      const edges = found.get(n)
+      if (edges) edges.push(i)
+      else found.set(n, [i])
+    }
+  })
+  strips.set(loop, found)
+  return found
+}
+function insideLong(x: number, z: number, loop: Vec2[], r: number) {
+  const edges = (strips.get(loop) ?? stripsOf(loop)).get(Math.floor(z / 4))
+  let result = false
+  if (edges)
+    for (const i of edges) {
+      const a = loop[i],
+        b = loop[i ? i - 1 : loop.length - 1]
+      if (r > 0 && beside(x, z, a, b, r + 1e-6) && nearest(x, z, a, b) < r * r) return true
+      if (a[1] > z !== b[1] > z && x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0]) result = !result
+    }
+  return result
+}
 function inside(x: number, z: number, loop: Vec2[], r: number) {
+  if (loop.length > 32 && r < 0.99) return insideLong(x, z, loop, r)
   let result = false
   for (let i = 0, j = loop.length - 1; i < loop.length; j = i++) {
     const a = loop[i],
