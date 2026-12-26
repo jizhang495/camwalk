@@ -53,14 +53,22 @@ export const flatsFloors: Floor[] = (() => {
     under = { soffit: y - 0.3 },
     far = out - wide,
     ground = terrainHeight(...at(foot, out - wide / 2))
-  // Outer edge first, then the right end, the wall and the left end.
+  const middle = (x: number) => (rear(x) + out) / 2
+  // Outer edge first, then the right end, the middle and the left end.
   const piece = (a: number, b: number, rails: number): Floor => ({
     way: 'w1125751253',
-    corners: [lift(a, out, y), lift(b, out, y), lift(b, rear(b), y), lift(a, rear(a), y)],
+    corners: [lift(a, out, y), lift(b, out, y), lift(b, middle(b), y), lift(a, middle(a), y)],
     rails,
     ...under,
   })
   return [
+    // Strip along the house, closed by its wall and at both ends.
+    {
+      way: 'w1125751253',
+      corners: [lift(r, rear(r), y), lift(l, rear(l), y), lift(l, middle(l), y), lift(r, middle(r), y)],
+      rails: 7,
+      ...under,
+    },
     piece(l, land[0], 5),
     piece(land[0], land[1], 0),
     piece(land[1], r, 6),

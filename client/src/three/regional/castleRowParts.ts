@@ -56,7 +56,8 @@ export const flatDoor = (at: number, w: number, top: number, paint: string, low?
   low,
   top,
   deep: 0.12,
-  paint: (k, o) => door(k, o, { paint, frame: '#e6e3da', kind: 'glazed', step: '#a7a196' }),
+  // The step stands a little over the reveal below it.
+  paint: (k, o) => door(k, { ...o, low: o.low + 0.012 }, { paint, frame: '#e6e3da', kind: 'glazed', step: '#a7a196' }), // prettier-ignore
 })
 /** Dark garage doors under a segmental arch. */
 export const garage = (at: number, w: number, top: number, paint = '#35322f'): Item => ({
@@ -88,7 +89,7 @@ export function rafterFeet(k: Kit, from: number, to: number, y: number, out = 0.
 export function coped(k: Kit, line: Vec2[], z = -0.1) {
   const up = line.map(([x, y]): Vec2 => [x, y + 0.3])
   verge(k, up, z, coping, 0.34, 0.32)
-  verge(k, line.map(([x, y]): Vec2 => [x, y + 0.34]), z, dim(coping, 1.14), 0.07, 0.37)
+  verge(k, line.map(([x, y]): Vec2 => [x, y + 0.39]), z, dim(coping, 1.14), 0.07, 0.37)
   for (const [x, y] of [line[0], line[line.length - 1]]) {
     const t = x === Math.min(...line.map((p) => p[0])) ? 1 : -1
     for (let i = 0; i < 4; i++) k.box(x - t * (0.03 + i * 0.045) + t * 0.14, y - 0.42 + i * 0.15, z, 0.34, 0.14, 0.32, i % 2 ? coping : dim(coping, 0.92)) // prettier-ignore

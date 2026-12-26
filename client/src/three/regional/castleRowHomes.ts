@@ -176,6 +176,11 @@ export function terrace14(k: Kit, s: Site) {
     corner: Point = [p2[0] + o, d, o]
   lay([0.12, d, o], corner, apex, [0.12, top, m])
   lay(corner, [p2[0] + o, d, p3[1] + 0.12], end, apex)
+  // Boards below the eaves where they run past the set-back corner.
+  const soffit: Point[] = [[w - 0.1, d - 0.03, o - 0.04], [corner[0] - 0.04, d - 0.03, o - 0.04], [corner[0] - 0.04, d - 0.03, p2[1] - 0.1], [w - 0.1, d - 0.03, p2[1] - 0.1]] // prettier-ignore
+  k.tri(soffit[0], soffit[2], soffit[1], '#4b4038')
+  k.tri(soffit[0], soffit[3], soffit[2], '#4b4038')
+  k.box(corner[0], d - 0.03, (o + p3[1]) / 2, 0.1, 0.12, o - p3[1], '#26282a')
   // Valley between the terrace and the wing.
   const low: Point = [wing - 0.05, d, rear + 0.05]
   lay([wing - 0.05, d, a[1] + 0.12], low, apex, end)

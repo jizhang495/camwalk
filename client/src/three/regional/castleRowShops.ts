@@ -130,7 +130,7 @@ export function namaste(k: Kit, s: Site) {
         to: 2.1,
         top: s.grade(...lane(-9.8)) + 2.12,
         deep: 0.12,
-        paint: (kit, o) => door(kit, o, { paint: '#17181a', frame: '#17181a', kind: 'boards', step: '#8d887d' }),
+        paint: (kit, o) => door(kit, { ...o, low: o.low + 0.012 }, { paint: '#17181a', frame: '#17181a', kind: 'boards', step: '#8d887d' }),
       },
     ],
   }, (n) => {
@@ -268,7 +268,7 @@ export function no53(k: Kit, s: Site) {
           top: y + 2.42,
           deep: 0.12,
           paint: (kit, o) => {
-            door(kit, o, { paint: '#e6e3d8', frame: '#efece2', over: 0.3, kind: 'panels', step: '#b3ab9a' })
+            door(kit, { ...o, low: o.low + 0.012 }, { paint: '#e6e3d8', frame: '#efece2', over: 0.3, kind: 'panels', step: '#b3ab9a' })
             lintel(kit, o, '#c5b48f', 0.22, 0.04, 0.06)
           },
         },

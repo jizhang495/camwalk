@@ -502,7 +502,7 @@ function low(k: Kit, s: Site, y: number) {
   const run = (a: Vec2, b: Vec2, top: number, items: Item[] = []) => side(k, s, a, b, { tops: top, bands, items })
   run(p4, [0, -deep], A, [
     pane(1.3, 1.05, y + 0.85, y + 2.3, 2, y + 1.75),
-    { from: 2.65, to: 3.6, top: y + 2.1, deep: 0.12, paint: (kit, o) => door(kit, o, { paint: '#2b2f33', frame: '#8b979d', over: 0.35, kind: 'boards' }) }, // prettier-ignore
+    { from: 2.65, to: 3.6, top: y + 2.1, deep: 0.12, paint: (kit, o) => door(kit, { ...o, low: o.low + 0.012 }, { paint: '#2b2f33', frame: '#8b979d', over: 0.35, kind: 'boards' }) }, // prettier-ignore
     pane(5.0, 1.05, y + 0.85, y + 2.3, 2, y + 1.75),
   ])
   const back: Vec2 = [p8[0], -deep]
@@ -515,7 +515,7 @@ function low(k: Kit, s: Site, y: number) {
   run(p10, p11, B, [pane(2.2, 0.9, y + 1.1, y + 2.1, 2)])
   run(p0, p1, B)
   run(p11, p0, B, [
-    { from: 1.1, to: 2.1, top: y + 2.0, deep: 0.12, paint: (kit, o) => door(kit, o, { paint: '#4d5a55', frame: '#8b979d', kind: 'boards' }) }, // prettier-ignore
+    { from: 1.1, to: 2.1, top: y + 2.0, deep: 0.12, paint: (kit, o) => door(kit, { ...o, low: o.low + 0.012 }, { paint: '#4d5a55', frame: '#8b979d', kind: 'boards' }) }, // prettier-ignore
   ])
   flatRoof(k, [p2, p3, p10, [p10[0], p1[1]]], B, '#6f675e')
   flatRoof(k, [p0, p1, [p10[0], p1[1]], p11], B, '#6f675e')

@@ -61,7 +61,7 @@ export function no13(k: Kit, s: Site) {
         deep: 0.12,
         arch: 0.09,
         paint: (kit, o, own) => {
-          door(kit, o, { paint: '#a9b5a4', frame: white, over: 0.28, kind: 'glazed', step: '#b7b1a3' })
+          door(kit, { ...o, low: o.low + 0.012 }, { paint: '#a9b5a4', frame: white, over: 0.28, kind: 'glazed', step: '#b7b1a3' })
           archBricks(kit, o, 0.09, own, 0.215)
         },
       },
@@ -114,7 +114,7 @@ export function no13(k: Kit, s: Site) {
     k.box(0, 0.11, 0.01, 0.64, 0.03, 0.92, 'glass:#5c6b78', tilt)
   })
   // Tall stack of the old house on its south-east wall.
-  stack(k, { x: 0.3, z: -2.9, wide: 0.58, long: 1.5, low: join, top: y + 10.3, pots: 4, brick: old, clay: '#b3714f' })
+  stack(k, { x: 0.25, z: -2.9, wide: 0.58, long: 1.5, low: join, top: y + 10.3, pots: 4, brick: old, clay: '#b3714f' })
 }
 
 const red = coat('brick:#a88672'),
@@ -197,7 +197,7 @@ export function redHouse(k: Kit, s: Site, nine: boolean) {
       deep: 0.14,
       arch: 0.07,
       paint: (kit, q) => {
-        door(kit, q, { paint: '#34463f', frame: white, over: 0.26, kind: 'panels', step: '#a9a397' })
+        door(kit, { ...q, low: q.low + 0.012 }, { paint: '#34463f', frame: white, over: 0.26, kind: 'panels', step: '#a9a397' })
         archBricks(kit, q, 0.07, darkRed, 0.22, '#c0aa98')
       },
     }
