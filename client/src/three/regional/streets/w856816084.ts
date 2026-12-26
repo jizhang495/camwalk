@@ -10,6 +10,8 @@ import type { StreetStudy } from '../streetStudies'
 // Measured on the Environment Agency 1 m height survey flown on 11 December 2019: eaves 5.9 m, the
 // flat top at 8.6 m, main walls about 10.2 m deep and flat rear rooms at 3.1 m.
 //
+// The kit has no buff blocks, so gravel of their colour lies before the houses.
+//
 // Estimates: the back of the houses, the shade of the brick, and which places are taken by cars.
 
 const near = [0.2, 1.05, 2, 5.3, 2.1] as [number, number, number, number, number],
@@ -26,7 +28,7 @@ export default {
       crown: 3.3,
       depth: 10.2,
       rear: 3.1,
-      wall: 'brick:#8f5340',
+      wall: 'brick:#aa6b56',
       cover: 'slate:#5d636b',
       upstand: '#d0bd96',
       gutter: '#2b2d2f',
@@ -44,8 +46,8 @@ export default {
       upperWindows: [near, far],
       patches: [[0.375, 0.62, 3.2, 5.3, 'plank:#cdbcaa']],
       garden: 'open',
-      drive: 'front',
-      paving: 'block',
+      drive: 'full',
+      paving: 'gravel',
       homes: [
         ['w856816094', 'L'],
         ['w856816095', 'R'],

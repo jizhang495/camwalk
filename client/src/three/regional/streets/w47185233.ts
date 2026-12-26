@@ -23,8 +23,8 @@ import type { StreetStudy } from '../streetStudies'
 const boards = 'board:#ebe9e2'
 type Fence = NonNullable<HomeChange['fences']>[number]
 /** White boards across the back between two brick piers, long windows above and garden doors below. */
-const back = (wide: number, deep: number): NonNullable<HomeChange['add']>[number] => ({
-  at: [0.14, wide - 0.14, deep - 0.05, deep + 0.12],
+const back = (wide: number, deep: number, shift = 0): NonNullable<HomeChange['add']>[number] => ({
+  at: [0.14 + shift, wide - 0.14 + shift, deep - 0.1, deep + 0.35],
   wing: {
     eaves: 5.05,
     roof: 'flat',
@@ -44,6 +44,14 @@ const back = (wide: number, deep: number): NonNullable<HomeChange['add']>[number
     },
   },
 })
+/**
+ * Pink brick walls with pale copings: along the pavement up to the path, and beside the next garden.
+ * `front` is the distance from the mapped line to the house.
+ */
+const walls = (front: number, wide = 4): Fence[] => [
+  ['wall', [1.5, 9.75 - front], [wide, 9.75 - front], 0.75, '#d8d0bf'],
+  ['wall', [0, 9.75 - front], [0, -0.5], 0.7, '#d8d0bf'],
+]
 /** Board fence between two back gardens, on the left as seen from the street. */
 const behind = (deep: number, long: number): Fence => ['fence', [0, deep + 0.3], [0, long], 1.6]
 const flat = {
@@ -52,7 +60,7 @@ const flat = {
   eaves: 5.45,
   ridge: 5.45,
   depth: 11.4,
-  wall: 'brick:#8d6350',
+  wall: 'brick:#a3785c',
   cover: 'felt',
   overhang: 0.12,
   trim: '#efeee8',
@@ -65,20 +73,24 @@ const flat = {
   tall: [1.08, 1.08],
   lower: [[0.69, 2.3, 2]],
   upperWindows: [[0.69, 2.3, 2]],
-  patches: [[0.69, 2.4, 1, 5.05, boards]],
+  patches: [
+    [0.69, 2.4, 1, 5.05, boards],
+    [0.5, 4, 5.07, 5.43, 'board:#f4f3ee'],
+  ],
   stack: 'none',
   footway: 9.5,
-  garden: 'wall',
-  gardenWall: 'brick:#b98d7c',
-  divider: 'wall',
+  garden: 'open',
+  gardenWall: 'brick:#c79c8b',
   drive: 'none',
   paving: 'flags',
 } satisfies HomeChange & { type: 'steppedRow' }
 const long = 25.4
-const home = (change: HomeChange = {}): HomeChange => ({
+/** `front` is left out where a hedge or fence stands in place of the walls. `shift` follows a slanting house. */
+const home = (change: HomeChange = {}, front?: number, shift = 0): HomeChange => ({
   ...change,
-  add: [back(4, 11.4), ...(change.add ?? [])],
-  fences: [behind(11.4, long), ...(change.fences ?? [])],
+  walls: { ...change.walls, rear: {} },
+  add: [back(4, 11.4, shift), ...(change.add ?? [])],
+  fences: [behind(11.4, long), ...(front ? walls(front) : []), ...(change.fences ?? [])],
 })
 
 export default {
@@ -88,7 +100,7 @@ export default {
     [0, 26.4, -6.35, 4],
     [0, 36.8, -6.35, 0],
     [0, 49, -6.35, 2],
-    [0, 55.2, -6.35, 5],
+    [0, 62.4, -6.35, 5],
     [0, 21, 1.9, 3],
     [0, 26.6, 1.9, 0],
     [0, 40.5, 1.9, 6],
@@ -108,46 +120,60 @@ export default {
         [
           'w133033450',
           'L',
-          home({
-            paint: '#a24a1f',
-            doorStyle: 'fan',
-            walls: { left: {} },
-            // Garden house and shed at the side, behind a fence with a slatted gate.
-            add: [
-              { at: [-4.3, -1.5, 2.2, 5.2], wing: { eaves: 2.1, ridge: 2.6, roof: 'gable', wall: 'plank:#7b5c43' } },
-              { at: [-3, -0.6, 8.2, 12], wing: { eaves: 1.8, ridge: 2.3, roof: 'gable', wall: 'plank:#8f8371' } },
-            ],
-            fences: [
-              ['fence', [-4.5, 1.2], [-1.6, 1.2], 1.5, '#968269'],
-              ['fence', [-1.5, 1.2], [-0.05, 1.2], 1.7, '#6f7a86'],
-              // Low rails towards Coldham's Lane, and a wall of pierced blocks beside the back garden.
-              ['fence', [-4.6, -4.4], [-4.6, 6.2], 1.1],
-              ['wall', [-4.6, 6.2], [-4.6, long], 1.8, '#d9d4c7'],
-              ['wall', [-4.6, long], [4, long], 1.6, '#cfc8b8'],
-            ],
-          }),
+          home(
+            {
+              paint: '#a24a1f',
+              doorStyle: 'fan',
+              walls: { left: {} },
+              // Garden house and shed at the side, behind a fence with a slatted gate.
+              add: [
+                {
+                  at: [-4.3, -1.5, 2.2, 5.2],
+                  wing: { eaves: 2.1, ridge: 2.6, roof: 'gable', wall: 'plank:#7b5c43' },
+                },
+                {
+                  at: [-3, -0.6, 8.2, 12],
+                  wing: { eaves: 1.8, ridge: 2.3, roof: 'gable', wall: 'plank:#8f8371' },
+                },
+              ],
+              fences: [
+                ['fence', [-4.5, 1.2], [-1.6, 1.2], 1.5, '#968269'],
+                ['fence', [-1.5, 1.2], [-0.05, 1.2], 1.7, '#6f7a86'],
+                // Low rails towards Coldham's Lane, and a wall of pierced blocks beside the back garden.
+                ['fence', [-4.4, -4.4], [-4.4, 6.2], 1.1],
+                ['wall', [-4.4, 6.2], [-4.4, long], 1.8, '#d9d4c7'],
+                ['wall', [-4.4, long], [4, long], 1.6, '#cfc8b8'],
+              ],
+            },
+            14.72
+          ),
         ],
         [
           'w1127995837',
           'L',
-          home({
-            paint: '#e4e1d9',
-            doorStyle: 'half',
-            glazing: 'mixed',
-            garden: 'wall',
-            bins: true,
-            add: [{ at: [1.2, 3.8, 11.6, 13.3], wing: { eaves: 2.2, wall: 'plank:#7d6b57' } }],
-          }),
+          home(
+            {
+              paint: '#e4e1d9',
+              doorStyle: 'half',
+              glazing: 'mixed',
+              bins: true,
+              add: [{ at: [1.2, 3.8, 11.6, 13.3], wing: { eaves: 2.2, wall: 'plank:#7d6b57' } }],
+            },
+            14.6
+          ),
         ],
         ['w1127995836', 'L', home({ paint: '#4a3128', divider: 'fence', garden: 'fence' })],
-        ['w1127995835', 'L', home({ paint: '#e4e1d9' })],
+        ['w1127995835', 'L', home({ paint: '#e4e1d9' }, 14.44)],
         ['w133033439', 'L', home({ paint: '#31506b', garden: 'hedge', divider: 'hedge', dividerHigh: 1.4 })],
-        ['w1127995834', 'L', home({ paint: '#e4e1d9', glazing: 'mixed' })],
-        ['w1127995833', 'L', home({ paint: '#7a2a24' })],
+        ['w1127995834', 'L', home({ paint: '#e4e1d9', glazing: 'mixed' }, 14.3)],
+        ['w1127995833', 'L', home({ paint: '#7a2a24' }, 14.26)],
         [
           'w1127995832',
           'L',
-          home({ paint: '#e4e1d9', walls: { right: {} }, fences: [['fence', [3.98, 14.9], [3.98, long], 1.6]] }),
+          home(
+            { paint: '#e4e1d9', walls: { right: {} }, fences: [['fence', [3.98, 14.9], [3.98, long], 1.6]] },
+            14.22
+          ),
         ],
       ],
     },
@@ -155,11 +181,11 @@ export default {
     {
       ...flat,
       homes: [
-        ['w133033451', 'L', home({ paint: '#2f4a3c', walls: { left: {} }, fences: [], garden: 'hedge' })],
-        ['w1127995840', 'L', home({ paint: '#e4e1d9' })],
-        ['w133033438', 'L', home({ paint: '#3a3d3f', glazing: 'mixed' })],
-        ['w1127995839', 'L', home({ paint: '#e4e1d9' })],
-        ['w1127995838', 'L', home({ paint: '#5b2f2c', walls: { right: {} } })],
+        ['w133033451', 'L', home({ paint: '#2f4a3c', walls: { left: {} }, garden: 'hedge' })],
+        ['w1127995840', 'L', home({ paint: '#e4e1d9' }, 17.48)],
+        ['w133033438', 'L', home({ paint: '#3a3d3f', glazing: 'mixed' }, 17.4, -0.22)],
+        ['w1127995839', 'L', home({ paint: '#e4e1d9' }, 17.31)],
+        ['w1127995838', 'L', home({ paint: '#5b2f2c', walls: { right: {} } }, 17.26)],
       ],
     },
     // 1. The house runs on past the mapped end. No photograph.

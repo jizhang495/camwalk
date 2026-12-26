@@ -923,7 +923,15 @@ export default {
       gutter: '#242628',
       sill: '#a39b88',
       door: 0.72,
-      bay: { wide: 2.3, out: 0.7, lights: 2, at: 0.68, paint: '#ebe9e3', base: 'render:#ebe9e3', fascia: '#33302d' },
+      bay: {
+        wide: 2.3,
+        out: 0.7,
+        lights: 2,
+        at: 0.68,
+        paint: '#ebe9e3',
+        base: 'render:#ebe9e3',
+        fascia: '#33302d',
+      },
       upperWindows: [
         [0.17, 0.72, 1],
         [0.68, 0.92, 1],
@@ -943,7 +951,10 @@ export default {
             add: [
               ...pairWing('R', true),
               // Carport behind the gate
-              { at: [-2.9, -0.1, 0.9, 6.2], wing: { eaves: 2.45, open: 2.2, posts: true, wall: 'plank:#8a7a64' } },
+              {
+                at: [-2.9, -0.1, 0.9, 6.2],
+                wing: { eaves: 2.45, open: 2.2, posts: true, wall: 'plank:#8a7a64' },
+              },
             ],
             fences: [
               ['hedge', [4.9, -4.9], [4.9, -0.3], 1.05],
@@ -957,12 +968,28 @@ export default {
           lowTerrace('L', undefined, { garden: 'hedge', paint: '#24508f', doorStyle: 'half' }),
         ],
         ['w430553245', 'R', lowTerrace('R', 17.3, { garden: 'hedge', paint: '#3a3d3f' })],
-        ['w430553244', 'L', lowTerrace('L', 17.3, { garden: 'open', drive: 'front', paving: 'block', paint: '#7a2a24' })],
+        [
+          'w430553244',
+          'L',
+          lowTerrace('L', 17.3, { garden: 'open', drive: 'front', paving: 'block', paint: '#7a2a24' }),
+        ],
         ['w430553242', 'R', lowTerrace('R', undefined, { garden: 'wall', paint: '#e4e1d8' })],
-        ['w430553241', 'L', lowTerrace('L', undefined, { garden: 'open', drive: 'front', paving: 'concrete', paint: '#2f4a3c' })],
-        ['w430553239', 'R', lowTerrace('R', undefined, { garden: 'fence', divider: 'hedge', paint: '#35506b' })],
+        [
+          'w430553241',
+          'L',
+          lowTerrace('L', undefined, { garden: 'open', drive: 'front', paving: 'concrete', paint: '#2f4a3c' }),
+        ],
+        [
+          'w430553239',
+          'R',
+          lowTerrace('R', undefined, { garden: 'fence', divider: 'hedge', paint: '#35506b' }),
+        ],
         ['w430553231', 'L', lowTerrace('L', undefined, { garden: 'hedge', paint: '#4a2d27' })],
-        ['w430553230', 'R', lowTerrace('R', undefined, { garden: 'open', drive: 'front', paving: 'gravel', paint: '#2b2d30' })],
+        [
+          'w430553230',
+          'R',
+          lowTerrace('R', undefined, { garden: 'open', drive: 'front', paving: 'gravel', paint: '#2b2d30' }),
+        ],
         ['w133618249', 'L', lowTerrace('L', undefined, { garden: 'hedge', stack: 'none', paint: '#8a8f86' })],
       ],
     },
