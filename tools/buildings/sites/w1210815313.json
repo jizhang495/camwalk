@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "East House and west cart gate",
+      "address": "10–12 Mill Lane, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/1522/historic-core-appraisal-2016-mill-lane.pdf#page=2",
+      "windows": "The 2016 appraisal shows the blue door between white pilasters and the neighbouring jettied frontage. The 2008 Historic Environment Analysis, pages 41–42, gives the four bays, fanlight, six-over-six and short upper sashes. Haworth Tompkins’ ground plan places the gates at the western end of Miller’s Yard. The jettied house west of this polygon is part of the existing Mill model."
+    }
+  ],
+  "issues": [
+    "The old construction tag covers both the west end of Miller’s Yard and the Georgian house. Their internal boundary, rear door and window positions, roof pitch and stack are estimates. Current occupation is unverified.",
+    "The two gates stay closed in the solid mapped block. The position and present finish of the western pedestrian door are inferred from the earlier photos."
+  ]
+}
