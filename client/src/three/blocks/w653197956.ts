@@ -130,7 +130,7 @@ const model: BuildingDetail = {
     on(p5, p0, (f) => {
       const wide = 4.42,
         pane = hole(wide / 2, 1, 3.2, 4.6, 0.1)
-      wall(k, 0, wide, f.base, high.eave, brick, [pane], true)
+      wall(k, 0, wide, f.base, high.eave, brick, [pane], true, frame)
       flat(
         k,
         [
