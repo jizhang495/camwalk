@@ -36,7 +36,7 @@ export function glassWorks(k: Kit, site: Feature) {
       base,
       eaves,
       coat,
-      [opening(1.55, 1.08, foot, foot + 2.62, 0.14), opening(light.x, light.w, light.sill, light.head, 0.14)],
+      [opening(1.72, 1.08, foot, foot + 2.62, 0.14), opening(light.x, light.w, light.sill, light.head, 0.14)],
       (o) => {
         if (o.x < 0) {
           door(k, o, teal, { light: 0.42, bars: 2, frame: teal })
@@ -49,12 +49,12 @@ export function glassWorks(k: Kit, site: Feature) {
       coat
     )
     wall(k, [0, 0], [w, 0], () => {
-      const x = 1.5 - w / 2,
+      const x = 2.3 - w / 2,
         hole = opening(x, 0.92, y + 3.5, y + 4.75, 0.12)
       // The upper sash is glazed from the face of the gable.
       k.box(x, hole.sill + 0.62, 0.012, 1.08, 1.4, 0.04, '#e6e5df')
       k.at(0, 0, 0.17, 0, () => houseSash(k, hole, { columns: 1, rows: 1, trim: '#e6e5df', sill: '#dcdad2' }))
-      k.box(x + 1.15, y + 3.35, 0.09, 0.2, 0.26, 0.18, '#dfe3e6')
+      k.box(x + 1.1, y + 3.35, 0.09, 0.2, 0.26, 0.18, '#dfe3e6')
     })
     gable(k, [0, 0], [w, 0], eaves - 0.01, top, coat)
     plinth(k, [0, 0], [w, 0], base, y + 0.62, deep)

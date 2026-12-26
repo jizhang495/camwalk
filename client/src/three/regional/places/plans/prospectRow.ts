@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../../../geo'
 import { region } from '../../../../geo/region'
-import { cricketFrame, elm, elmFrame, pressFrame, rowFrame, shop, shopFrame } from '../../prospectPlan'
+import { cricketFrame, elm, elmFrame, points, pressFrame, rowFrame, shop, shopFrame } from '../../prospectPlan'
+import { frontFrame } from '../../parkerPlan'
 import type { PlacePlan } from '../../places'
 import type { Edge } from '../../sturtonEdges'
 import { plot } from '../../yardPlan'
@@ -195,8 +196,40 @@ export const bollards: Vec2[] = [
   [872.7, -85.55],
   [885.3, -104.4],
 ]
-/** Raised bed at the closed end of City Road, seen on 22 February 2008. Its outline is an estimate. */
 const path = 'w3986843'
+/** Path from the alley beside The Free Press past the planters of 25a to 25c, on the map. */
+const cityA = frontFrame(points('w172019954'), 0),
+  cityRow = frontFrame(points('w171421250'), 3)
+/** Paving along the path: up to both walls of the alley, then up to the fronts of City Road. */
+export const paths: Vec2[][] = [
+  [
+    pressFrame(-0.12, -1.4),
+    pressFrame(0.04, -17.2),
+    beside(path, 22, 1.6),
+    beside(path, 28, 2.4),
+    beside(path, 28, -2.4),
+    beside(path, 21, -2.4),
+    rowFrame(45.44, -13.9),
+    rowFrame(45.5, -1.65),
+  ],
+  [
+    beside(path, 28, 2.4),
+    beside(path, 36, 1.75),
+    beside(path, 52, 1.5),
+    cityRow(9.5, 0.02),
+    cityRow(0, 0.02),
+    cityRow(-1.83, -0.86),
+    frontFrame(points('w172019953'), 0)(3.7, -0.7),
+    cityA(0, -0.7),
+    cityA(-1.2, 0.3),
+    beside(path, 28, -2.4),
+  ],
+]
+/** Yard wall behind No. 6 with the name of 25 City Road, seen on 28 May 2024, and the fence of the public house. */
+export const nameWall: Vec2[] = [rowFrame(45.35, -13.8), rowFrame(45.3, -17.3), rowFrame(35.75, -17.3)]
+export const fence: Vec2[] = [pressFrame(0.1, -17.3), beside(path, 23.6, 1.55), beside(path, 27.4, 2.6)]
+export const lamp = beside(path, 24.6, 1.45)
+/** Raised bed at the closed end of City Road, seen on 22 February 2008. Its outline is an estimate. */
 export const bed: Vec2[] = [
   beside(path, 37.6, 2.2),
   beside(path, 38.6, 1.8),
@@ -209,12 +242,17 @@ export const bed: Vec2[] = [
 const tree = beside(path, 42.6, 3.3)
 
 export default {
-  bounds: [806, -139, 902, -66],
+  bounds: [808, -137, 902, -74],
   ways: Object.keys(kerbs),
   kerbs,
   trees: [[...tree, 8.5, 6.5, 'Acer']],
-  walls: [['bed', [...bed, bed[0]], 0.22, 0.45]],
+  walls: [
+    ['bed', [...bed, bed[0]], 0.22, 0.45],
+    ['name-wall', nameWall, 0.24, 2.2],
+    ['fence', fence, 0.1, 1.85],
+  ],
   solids: [
+    ['lamp', plot(lamp, 0, 0.2, 0.2), 5],
     ...bollards.map((at, i): [string, ReturnType<typeof plot>, number] => ['bollard-' + i, plot(at, 0, 0.18, 0.18), 1]),
     ...shrubs.map(([u, v, high, wide], i): [string, ReturnType<typeof plot>, number] => [
       'shrub-' + i,

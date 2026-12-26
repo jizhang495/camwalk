@@ -1,13 +1,15 @@
 import type { Vec2 } from '../../../geo'
 import { rigid } from '../../kit'
+import { leafyShrub } from '../../plants'
+import { yawOf } from '../../streetPlan'
 import { kerbside } from '../kerbside'
 import { bush } from '../orchardPlants'
 import { bollard } from '../parkerFurniture'
 import type { Place } from '../placePainters'
-import { along, gardenWall, pave } from '../placeParts'
+import { along, gardenWall, lampColumn, pave } from '../placeParts'
 import { pressFence, pressFrame, rowFrame, yardParts } from '../prospectPlan'
 import { kerbMarks, kerbOf } from '../sturtonKerb'
-import { aprons, bed, bollards, corners, kerbs, lines, mouths, shrubs } from './plans/prospectRow'
+import { aprons, bed, bollards, corners, fence, kerbs, lamp, lines, mouths, nameWall, paths, shrubs } from './plans/prospectRow'
 
 // The road and pavements of Prospect Row and the south end of Eden Street, the yard wall of The
 // Cricketers, the garden fences of The Free Press and the bed at the end of City Road.
@@ -45,6 +47,7 @@ export default {
   },
   *paint(k) {
     for (const ring of aprons) pave(k, ring, -0.02, 'asphalt:#c0bbb1')
+    for (const [i, ring] of paths.entries()) pave(k, ring, -0.02, i ? 'asphalt:#aeaaa2' : 'pavement:#a59d8d')
     for (const [i, { kerb, back }] of corners.entries()) {
       const inner = beyond(kerb, i ? -0.13 : 0.13)
       pave(k, [...kerb, ...inner.reverse()], 0.02, 'stone:#b2ada3')
@@ -62,12 +65,40 @@ export default {
     yield
     // Dark boards beside the gable of The Free Press, then pointed pales along the pavement.
     const place = (line: Vec2[]) => line.map(([u, v]) => pressFrame(u, v))
-    along(k, place(pressFence.boards), 1.8, (size) => {
-      const n = Math.round(size / 0.15)
-      for (let i = 0; i < n; i++) k.box(((i + 0.5) / n - 0.5) * size, 0.9, 0, 0.14, 1.78, 0.025, wood)
-      for (const y of [0.4, 1.45]) k.box(0, y, -0.035, size, 0.09, 0.045, wood)
-      k.box(-size / 2, 0.93, -0.05, 0.1, 1.9, 0.1, wood)
-    })
+    for (const [line, tint] of [
+      [place(pressFence.boards), wood],
+      [fence, 'matte:#6a4632'],
+    ] as [Vec2[], string][])
+      along(k, line, 1.8, (size) => {
+        const n = Math.round(size / 0.15)
+        for (let i = 0; i < n; i++) k.box(((i + 0.5) / n - 0.5) * size, 0.9, 0, 0.14, 1.78, 0.025, tint)
+        for (const y of [0.4, 1.45]) k.box(0, y, -0.035, size, 0.09, 0.045, tint)
+        k.box(-size / 2, 0.93, -0.05, 0.1, 1.9, 0.1, tint)
+      })
+    lampColumn(k, lamp[0], lamp[1], Math.PI, 5.2, 'metal:#979c9d')
+    // Yard wall behind No. 6. Its painted name faces the path from the north, below the ivy.
+    gardenWall(k, nameWall, 2.1, 'stock:#c4b592', 'stock:#a59b83', 0.23)
+    const [, a, b] = nameWall
+    rigid(k, k.ground(...a), () =>
+      k.at(a[0], 0, a[1], yawOf(b, a), () => {
+        k.at(0, 0, 0, 0, () => {
+          k.sign(-1.75, 1.62, -0.12, 1.5, 0.24, '25 CITY ROAD', 'transparent', '#26282a', Math.PI, {
+            font: 'Georgia,serif',
+            border: false,
+            height: 0.8,
+            weight: 600,
+            pixelsPerMetre: 260,
+          })
+        })
+      })
+    )
+    for (let i = 0; i < 6; i++) {
+      const t = 0.08 + i * 0.13,
+        at: Vec2 = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+      rigid(k, k.ground(...at), () =>
+        leafyShrub(k, [at[0], 1.95, at[1]], 1.25, 0.75, { core: 'foliage:#46602f', tints: ['#4e6c35', '#5f7f42', '#3d5729'] }, { size: 0.3, seed: i })
+      )
+    }
     along(k, place(pressFence.pales), 1.8, (size) => {
       const n = Math.round(size / 0.15)
       for (let i = 0; i < n; i++) {
@@ -116,12 +147,13 @@ export default {
     })
     const spike: Vec2 = [mid[0] - 0.6, mid[1] + 1.4]
     rigid(k, k.ground(...spike), () => {
-      for (let i = 0; i < 26; i++) {
+      for (let i = 0; i < 44; i++) {
         const a = i * 2.4,
-          r = 0.35 + (i % 5) * 0.12,
-          [c, s] = [Math.cos(a), Math.sin(a)]
-        k.rod(spike[0], 0.3, spike[1], spike[0] + r * 0.6 * c, 1.15, spike[1] + r * 0.6 * s, 0.02, '#8fa05e', 4)
-        k.rod(spike[0] + r * 0.6 * c, 1.15, spike[1] + r * 0.6 * s, spike[0] + r * 1.5 * c, 1.1 - r * 0.3, spike[1] + r * 1.5 * s, 0.014, '#a3b26d', 4)
+          r = 0.22 + (i % 6) * 0.07,
+          [c, s] = [Math.cos(a), Math.sin(a)],
+          tint = ['#7d8d50', '#8fa05e', '#6d7d45'][i % 3]
+        k.rod(spike[0], 0.3, spike[1], spike[0] + r * 0.6 * c, 0.95, spike[1] + r * 0.6 * s, 0.011, tint, 3)
+        k.rod(spike[0] + r * 0.6 * c, 0.95, spike[1] + r * 0.6 * s, spike[0] + r * 1.6 * c, 0.98 - r * 0.4, spike[1] + r * 1.6 * s, 0.008, tint, 3)
       }
     })
   },

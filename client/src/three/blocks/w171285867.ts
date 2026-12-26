@@ -4,7 +4,7 @@ import type { BuildingDetail } from './types'
 const model: BuildingDetail = {
   id: 'w171285867',
   name: 'The Free Press',
-  view: [866, -85.5, 872.5, -91.5, 3],
+  view: [867, -83.5, 874.6, -86.6, 2.8],
   mass: (k, site) => freePress(k, site),
 }
 export default model
