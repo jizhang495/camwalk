@@ -31,6 +31,7 @@ import { officeCeilings, officeRings } from './poundHillPlan'
 import { boatRings } from './kimberleyBoatsPlan'
 import { splayRing } from './romseyShopsPlan'
 import { richmondCeilings, richmondRings } from './richmondYards'
+import { youngCampusCeilings, youngCampusRings } from './youngCampusPlan'
 import { buttery, butteryRing } from './kennedyPlan'
 import { parkParadeRings } from './parkParadePlan'
 import { newParkRings } from './newParkPlan'
@@ -113,6 +114,8 @@ if (lab.length === 10)
   )
 // Two college boathouses stand behind their outlines on the river.
 for (const [id, ring] of belvoirRings) openRings.set(id, ring)
+// The buildings between New Street and Young Street.
+for (const [id, ring] of youngCampusRings) openRings.set(id, ring)
 // The stairs of three of the flats in Beaulands Close stand in deeper recesses.
 for (const [id, ring] of beaulandsRings) openRings.set(id, ring)
 // The doors of some villas on De Freville Avenue stand back between their bays.
@@ -273,6 +276,8 @@ overhead.push(...ridleyCeilings)
 overhead.push(...memorialCeilings)
 // The Raised Faculty Building over the podium of the Sidgwick Site.
 overhead.push(...raisedCeilings)
+// The bridge, the brick box and the gate passage of the buildings on New Street.
+overhead.push(...youngCampusCeilings)
 // The cloister and the link of the Fisher Building beside it.
 overhead.push(...fisherCeilings)
 // The storeys of the Cripps Building over its open cloister.

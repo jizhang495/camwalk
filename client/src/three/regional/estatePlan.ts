@@ -26,6 +26,7 @@ import { quaysideOpen } from './quaysidePlan'
 import { raisedOpen } from './sidgwickRaisedPlan'
 import { gwydirOpen } from './gwydirPlan'
 import { courtFloor, courtId } from './victoriaPlan'
+import { youngCampusOpen } from './youngCampusPlan'
 
 // Plan of one block of flats on the Lichfield Road estate. Every outline has
 // a long bar with an open stair in the middle, a square end unit behind it and
@@ -301,6 +302,7 @@ for (const site of region.buildings)
   else if (bridgeArcadeOpen.has(site)) flats.set(site, bridgeArcadeOpen.get(site)!)
   else if (site.id === ridleyId) flats.set(site, ridleyGround)
   else if (forecourtOpen.has(site)) flats.set(site, forecourtOpen.get(site)!)
+  else if (youngCampusOpen.has(site)) flats.set(site, youngCampusOpen.get(site)!)
 /**
  * What navigation needs of each block, and of the homes over a passage: the solid parts of the
  * ground floor, the ceilings of the open rest and the ways through it. The cloister below the

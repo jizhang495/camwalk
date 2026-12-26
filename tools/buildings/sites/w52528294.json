@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Albert House",
+      "address": "Young Street, Cambridge",
+      "source": "https://www.openstreetmap.org/way/52528294",
+      "windows": "unknown"
+    }
+  ],
+  "issues": [
+    "No dated picture that shows the walls was found. Brick, windows and doors are estimates. The house, its wing, the yard walls and the building behind were measured in the Environment Agency height survey of 2019."
+  ]
+}

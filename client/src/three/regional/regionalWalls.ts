@@ -24,6 +24,7 @@ import { earlStreetSolids } from './earlStreetPlan'
 import { economicsSolids } from './economicsPlan'
 import { goldingSolids } from './goldingPlan'
 import { emmanuelRoadSolids } from './emmanuelRoadPlan'
+import { youngCampusSolids } from './youngCampusPlan'
 import { hamiltonSolids } from './hamiltonPlan'
 import { kimberleyCornerSolids } from './kimberleyCorners'
 import { jesusCourtSolids } from './jesusCourtsPlan'
@@ -135,6 +136,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // and the Mound of Newnham College a stone seat.
 // Willow Walk has two side gates, and garden walls along the lane behind it.
 // The buildings of Ross Street have low walls, bays, rails and a brick store.
+// The buildings between New Street and Young Street have posts, stores and yard walls.
 // Christ Church on Newmarket Road has flint walls, railings and tombs round it.
 // The 1996 houses on New Park Street and Portugal Street have railed light wells, stairs and a forecourt.
 // School Court and Bill Briggs Court have bays, a porch and stores outside their outlines.
@@ -172,6 +174,7 @@ export const regionalWalls = [
   ...unitarianSolids,
   ...ramanujanSolids,
   ...victoriaSolids,
+  ...youngCampusSolids,
   ...davySolids,
   ...earlStreetSolids,
   ...sturtonYardSolids,
