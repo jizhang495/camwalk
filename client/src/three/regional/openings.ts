@@ -91,6 +91,7 @@ import { corrieRings } from './corriePlan'
 import { philipsMillRings } from './philipsMillPlan'
 import { shopRings } from './cromwellShopsPlan'
 import { anLacRing } from './anLacPlan'
+import { vineryHomesRing } from './vineryPlan'
 import { hawkesRing } from './hawkesPlan'
 import { zimbabweId, zimbabweRing } from './zimbabwePlan'
 import { linnettCeilings, sturtonRings } from './sturtonHallsPlan'
@@ -384,6 +385,8 @@ for (const [id, outline] of mewsRings) openRings.set(id, outline)
 
 // The walls of An Lac House stand back under wide eaves, which the map takes for its outline.
 openRings.set('w133058848', anLacRing)
+// Car ports under the boarded links of 188 to 196 Vinery Road.
+openRings.set('w133271222', vineryHomesRing)
 
 // The flats of Timber Works step back beside their joints, and two ways lead through them.
 for (const [id, walls] of timberRings) openRings.set(id, walls)
