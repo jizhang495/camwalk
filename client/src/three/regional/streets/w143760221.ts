@@ -12,8 +12,8 @@ import type { StreetStudy } from '../streetStudies'
 // mossy tiles with buff heads, white doors and low walls of red brick. No photograph of the
 // east side was found, so its bricks, heads, doors and gardens are estimates. So are the other
 // doors, the side of the doors of Nos 11 to 25, and all backs.
-// Cars stand in one row against the west kerb, seen from above in the same particulars. Their
-// places and colours are estimates.
+// Cars stand in one row against the west kerb, seen from above in the same particulars. Here
+// only as many stand there as leave the way to each door open. Places and colours are estimates.
 const cottage: HomeChange = {
   eaves: 4.9,
   ridge: 7,
@@ -41,14 +41,10 @@ export default {
   // The kerbs of places/narrowBrunswick.ts take the place of the standard ones, which would reach the garden walls.
   footway: 0.15,
   parking: [
-    [1, 8.6, -1.05, 1],
-    [1, 14, -1.05, 4],
-    [1, 19.6, -1.05, 0],
-    [1, 25.2, -1.05, 2],
-    [1, 36.2, -1.05, 1],
-    [1, 41.8, -1.05, 3],
-    [1, 47.4, -1.05, 5],
-    [1, 53, -1.05, 0],
+    [1, 27.6, -1.05, 1],
+    [1, 37.6, -1.05, 4],
+    [1, 47.6, -1.05, 0],
+    [1, 57.6, -1.05, 2],
   ],
   homes: [
     {
