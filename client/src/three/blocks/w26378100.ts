@@ -164,8 +164,8 @@ function window(k: Kit, x: number, y: number, w: number, h: number, z: number) {
 
 const model: BuildingDetail = {
   id: 'w26378100',
-  name: 'Stephen Hawking Building · West Road',
-  aliases: ['Stephen Hawking Building', 'Gonville & Caius · Stephen Hawking Building'],
+  name: 'Stephen Hawking Building',
+  aliases: ['Gonville & Caius · Stephen Hawking Building'],
   view: [-511, 122.6, -518, 146.6, 5.6],
   wall: stones[0],
   roof: 'metal:#98a3a8',
