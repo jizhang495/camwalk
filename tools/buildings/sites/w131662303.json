@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Rayleigh Wing garden elevation",
+      "address": "M023, Free School Lane, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:End_of_Free_School_Lane_-_geograph.org.uk_-_7725429.jpg",
+      "windows": "18 November 2023. Projecting bow with leaded lights, pale horizontal stone bands, deep sill and bracketed entrance hood. The facing wall and parapet appear behind no. 3 on 17 September 2022 at https://commons.wikimedia.org/wiki/File:3_Free_School_Lane,_Cambridge.jpg. The garden view from July 2008 at https://www.geograph.org.uk/photo/919603 and the Cambridge Historic Core Appraisal at https://www.greatercambridgeplanning.org/media/gisb0qtp/free-school-lane.pdf#page=3 show the transoms, stone mullions, pipes and planting behind the railings."
+    },
+    {
+      "name": "Rayleigh Wing rear hall",
+      "source": "https://www.riba.org/explore/awards/uk-awards/regional-awards/2021/east/cambridge-student-services-centre/",
+      "windows": "The photograph looking through the 2021 RIBA East award courtyard shows buff brick, projecting eaves, stone surrounds and dark rainwater goods at right. The ground floor plan shows three main bays on both long sides of the hall, and three window groups around the curved end."
+    }
+  ],
+  "issues": [
+    "The chamfered window divisions follow the surveyed bow. Upper panes, parapet spacing, flue height and the partly hidden entrance leaves are estimates.",
+    "The stepped rear service elevations and upper gables are inferred from the OSM returns and the oblique courtyard view. The door on the short north-east return follows the mapped entrance.",
+    "The two covered passages towards the Mond Building are in the adjoining East Wing, M024, outside this footprint. Its existing lane frontage is untouched."
+  ]
+}

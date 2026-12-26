@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "3 Free School Lane",
+      "address": "3 Free School Lane, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:1126217_II_3,_FREE_SCHOOL_LANE_Cambridge_20260523_0001.jpg",
+      "windows": "23 May 2026. Pale plaster, two projecting floors with dark jetty edges, one multi-pane sash to each floor, a smaller sliding attic light, panelled gable and large side dormer. The view on 17 September 2022 at https://commons.wikimedia.org/wiki/File:3_Free_School_Lane,_Cambridge.jpg also shows the central ground-floor window, dark doorway on the right and downpipe."
+    },
+    {
+      "name": "Door of number 3",
+      "source": "https://www.geograph.org.uk/photo/5543690",
+      "windows": "8 September 2017. Six black panels with frosted upper lights, brass number and handle, letter plate and a caged lamp. Historic England lists the plastered timber frame, tiles and projecting floors at https://historicengland.org.uk/listing/the-list/list-entry/1126217."
+    }
+  ],
+  "issues": [
+    "The jetty depths, plaster strips, eaves, side dormer depth and sash sizes are estimated against the photographed front and the surveyed ridge. The rear windows are inferred. Side walls adjoining no. 2 and the Rayleigh Wing have no added openings."
+  ]
+}

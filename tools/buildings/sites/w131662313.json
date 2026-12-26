@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Phoenix Building Hopkinson gable",
+      "address": "M026, Free School Lane, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Hopkinson_engineering_laboratory,_Cambridge.jpg",
+      "windows": "10 April 2011. Stepped gable, small twin vent, central three-light stone window in three tiers, paired side openings and the tablet above the central ground-floor light. Detail of the 1899 memorial at https://www.geograph.org.uk/photo/699093. The oblique view of 18 November 2023 at https://www.geograph.org.uk/photo/7725427 places it between the lower red range and the five-bay laboratory."
+    },
+    {
+      "name": "Phoenix courtyard and teaching rooms",
+      "source": "https://thecambridgeplacebook.com/a-tale-of-two-sites-part-i-new-museums-site/",
+      "windows": "Published 26 October 2022. The view past the Mond Laboratory shows tall white grid windows under two tiers of four-pane windows in red brick. The reverse view from the east shows the blue doors, low workshop wing, fire stair and the former high link to Balfour. The undated AccessAble photographs at https://www.accessable.co.uk/university-of-cambridge/new-museums-site/access-guides/phoenix-building show the blue glazed main door and narrow vision panel on the teaching-room door. The guide puts both entrances on the court side."
+    },
+    {
+      "name": "Phoenix fire escape",
+      "source": "https://docs.planning.org.uk/20260306/179/TBBJBADXLI600/dn5y5tcutce1ng9p.pdf#page=4",
+      "windows": "The March 2026 application describes replacing the spiral stair with a stair continuing to the third floor. The 23 July 2026 notice at https://www.admin.cam.ac.uk/reporter/2025-26/weekly/6835/section1.shtml describes the same work and removal of the bridge. R G Carter subsequently reported dismantling the link."
+    }
+  ],
+  "issues": [
+    "The model omits the former bridge. The new third landing, stair diameter, guarding and location of the stair well are estimates. The low block and stair fit within the east footprint to keep the narrow court clear.",
+    "The roof transition follows the change in the Environment Agency height grid. Rear bay spacing, partly obscured windows, gable details and the abbreviated tablet are estimates. The lane photo shows windows at the mapped street entrance point."
+  ]
+}

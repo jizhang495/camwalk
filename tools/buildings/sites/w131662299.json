@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Balfour Building courtyard return",
+      "address": "M040, New Museums Site, Pembroke Street, Cambridge",
+      "source": "https://thecambridgeplacebook.com/a-tale-of-two-sites-part-i-new-museums-site/",
+      "windows": "Published 26 October 2022. The views along the service court towards Phoenix and towards the annex show the tall buff-brick corner, contrasting long and short stone quoins, broad intermediate band and projecting cornice. The 2018 framework plan at https://www.greatercambridgeplanning.org/media/rb1h1ovc/new-museums-site-development-framework-spd.pdf#page=7 locates the small return between Cockcroft and Mond."
+    },
+    {
+      "name": "Balfour south-west corner",
+      "source": "https://docs.planning.org.uk/20260306/179/TBBJBADXLI600/dn5y5tcutce1ng9p.pdf#page=4",
+      "windows": "The March 2026 application specifies reinstatement of Balfour stonework at the former bridge. The University announced the removal in its 23 July 2026 notice at https://www.admin.cam.ac.uk/reporter/2025-26/weekly/6835/section1.shtml. R G Carter later reported dismantling the link."
+    }
+  ],
+  "issues": [
+    "The 2022 views give the corner profile. The other openings are largely hidden by adjoining buildings, the old link and fire stairs. The glazing, ventilation, course heights and restored corner are estimates.",
+    "No public ground-floor entrance is confirmed here. The narrow west wall behind the Mond annex and the Cockcroft party walls have no added openings."
+  ]
+}
