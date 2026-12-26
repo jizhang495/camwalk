@@ -91,7 +91,7 @@ function walls(k: Kit, s: Site) {
           [mid, top + 0.03],
           [mid + (top - 6.4) / rise, 6.43],
         ],
-        0.05,
+        0.06,
         '#4c4038',
         0.09,
         0.1
@@ -121,7 +121,7 @@ function walls(k: Kit, s: Site) {
           [0, 6.44],
           [w, 5.04],
         ],
-        0.05,
+        0.06,
         '#4c4038',
         0.12,
         0.1
@@ -133,6 +133,8 @@ function walls(k: Kit, s: Site) {
     bands: sides,
     items: [casement(1.1, 1.1, 0.95, 2.2), casement(3.2, 1, 3.4, 4.5)],
   })
+  // Above the slope of the wing.
+  side(k, s, [W, -deep], [wing, -deep], { tops: eaves, bands: sides, base: 4.9 })
   side(k, s, [wing, -deep], [0, -deep], {
     tops: eaves,
     bands: sides,
@@ -170,7 +172,7 @@ function walls(k: Kit, s: Site) {
           [mid, top + 0.03],
           [deep + 0.16, eaves - 0.16 * rise + 0.03],
         ],
-        0.05,
+        0.06,
         '#4c4038',
         0.09,
         0.1
@@ -301,7 +303,7 @@ function roofs(k: Kit, s: Site) {
   const lean = Math.atan(rise),
     n = 2.75
   k.at(3.72, r(n), -n, 0, () => {
-    k.box(0, 0.05, 0, 0.98, 0.09, 0.8, '#3c4044', lean)
+    k.box(0, 0.03, 0, 0.98, 0.13, 0.8, '#3c4044', lean)
     k.box(0, 0.085, 0, 0.84, 0.05, 0.66, 'glass:#5f6f80', lean)
   })
   // Box dormer across the back slope, measured in the survey.
@@ -350,7 +352,8 @@ function roofs(k: Kit, s: Site) {
     5,
     at([wing - e, far + 0.12], 5 - fall * e),
     at([wing - e, deep], 5 - fall * e),
-    at([W + 0.05, deep], 6.4),
+    at([wing + (W - wing) * 0.79, deep], 5 + 1.4 * 0.79),
+    at([W + 0.05, deep - 0.66], 6.4),
     at([W + 0.05, far + 0.12], 6.4)
   )
   eavesBoard(k, [wing, -far], [wing, -deep], 5, { trim: '#3b3d3c', out: e, drop: fall * e })

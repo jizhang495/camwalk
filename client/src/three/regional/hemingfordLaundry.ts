@@ -151,7 +151,7 @@ export function paintLaundry(k: Kit, site: Feature) {
       verge(
         k,
         line.map(([x, y]): Vec2 => [x, y + 0.03]),
-        0.04,
+        0.05,
         '#3a3a3b',
         0.08,
         0.08
