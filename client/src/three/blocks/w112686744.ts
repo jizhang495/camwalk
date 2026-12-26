@@ -71,7 +71,15 @@ const threefold = (x: number): Pane[] => [
 ]
 
 /** A square bay under its own small gable, in front of a broader one. */
-function bay(k: Kit, u0: number, u1: number, v0: number, v1: number, roofs: typeof south, sides: [number, number]) {
+function bay(
+  k: Kit,
+  u0: number,
+  u1: number,
+  v0: number,
+  v1: number,
+  roofs: typeof south,
+  sides: [number, number]
+) {
   const foot = roofs.top - 0.03 - (roofs.tan * (u1 - u0)) / 2
   face(k, [u0, v1], [u1, v1], (w) => {
     const top = gable(w, roofs.at - (u0 + u1) / 2, roofs.top - 0.03, roofs.tan),
@@ -84,7 +92,15 @@ function bay(k: Kit, u0: number, u1: number, v0: number, v1: number, roofs: type
     verge(k, top)
     // A blind arch of cut brick over the attic window, and panels below it.
     const arch = small ? 0.42 : 0.7
-    hood(k, { x: 0, w: 2 * arch, spring: attic.head + 0.06, rise: small ? 0.42 : 0.6 }, 0.02, 0.13, 0.06, reveal, 6)
+    hood(
+      k,
+      { x: 0, w: 2 * arch, spring: attic.head + 0.06, rise: small ? 0.42 : 0.6 },
+      0.02,
+      0.13,
+      0.06,
+      reveal,
+      6
+    )
     if (small) {
       fill(k, { x: 0, w: 0.4, sill: 8.12, spring: 8.12, rise: 0.22 }, 0.03, white)
       fill(k, { x: 0, w: 0.28, sill: 8.12, spring: 8.12, rise: 0.15 }, 0.036, pane)
@@ -153,14 +169,45 @@ function roofs(k: Kit) {
   ] as [typeof south, number, number][])
     roof(k, { axis: 'v', at: r.at, from: 0.8, to: end, ridge: r.top, tan: r.tan, low: wide, high: wide })
   const [a, b, c] = north
-  roof(k, { axis: 'v', at: a.at, from: -8.6, to: -1.6, ridge: a.top, tan: a.tan, low: 2.94, high: 2.6, gutters: [false, false] })
+  roof(k, {
+    axis: 'v',
+    at: a.at,
+    from: -8.6,
+    to: -1.6,
+    ridge: a.top,
+    tan: a.tan,
+    low: 2.94,
+    high: 2.6,
+    gutters: [false, false],
+  })
   // Its western eave stops at the broad west gable.
   eave(k, 'v', -8.6, -3.92, -9.04, a.top - a.tan * 2.94, a.tan, -1)
-  roof(k, { axis: 'v', at: b.at, from: -8.6, to: -0.8, ridge: b.top, tan: b.tan, low: 3.7, high: 3.8, gutters: [false, false] })
-  roof(k, { axis: 'v', at: c.at, from: -8.6, to: -1.6, ridge: c.top, tan: c.tan, low: 2.8, high: 3.95, gutters: [false, false] })
+  roof(k, {
+    axis: 'v',
+    at: b.at,
+    from: -8.6,
+    to: -0.8,
+    ridge: b.top,
+    tan: b.tan,
+    low: 3.7,
+    high: 3.8,
+    gutters: [false, false],
+  })
+  roof(k, {
+    axis: 'v',
+    at: c.at,
+    from: -8.6,
+    to: -1.6,
+    ridge: c.top,
+    tan: c.tan,
+    low: 2.8,
+    high: 3.95,
+    gutters: [false, false],
+  })
   // Dormers with hipped roofs look over the garden, two with lead flats stand in the valleys.
   for (const u of [0, 2.4]) k.at(u, 0, (ridge - 7.35) / tan, 0, () => dormer(k, 1.25, 7.35, 8.85, tan, 'tile'))
-  for (const u of [-3.65, 3.5]) k.at(u, 0, (7.6 - ridge) / tan, Math.PI, () => dormer(k, 1.2, 7.6, 9, tan, 'lead'))
+  for (const u of [-3.65, 3.5])
+    k.at(u, 0, (7.6 - ridge) / tan, Math.PI, () => dormer(k, 1.2, 7.6, 9, tan, 'lead'))
 }
 
 function gardenFront(k: Kit) {
@@ -218,8 +265,7 @@ function gardenFront(k: Kit) {
       ]),
       { plinth: 0.72 }
     )
-    for (const u of [0, 2.4])
-      for (const y of [3.24, 6.38]) k.box(at(u), y, 0.008, 1.5, 0.16, 0.02, reveal)
+    for (const u of [0, 2.4]) for (const y of [3.24, 6.38]) k.box(at(u), y, 0.008, 1.5, 0.16, 0.02, reveal)
     eavesBand(k, w, level)
     pipe(k, at(-1.35), 6.8)
     pipe(k, at(4.3), 6.8)
@@ -328,12 +374,12 @@ function westFront(k: Kit) {
       [-9.05, -2.1],
       [-9.05, 2.75],
     ]
-  apron(k, out.slice(1, 3), wallLine, 3.67, 0.55, 'matte:#5b625f')
+  apron(k, out.slice(1, 3), wallLine, 3.67, 0.55, 'matte:#454b48')
   for (const v of [-2.1, 2.75])
     k.tri(...triangle([-11.1, 3.67, v], [-9.05, 3.67, v], [-9.05, 4.22, v], v > 0), white)
   for (let i = 1; i < 6; i++) {
     const v = -2.1 + (i * 4.85) / 6
-    k.rod(-11.1, 3.69, v, -9.05, 4.24, v, 0.022, 'matte:#4d5452', 4)
+    k.rod(-11.1, 3.69, v, -9.05, 4.24, v, 0.022, 'matte:#3a403d', 4)
   }
 }
 const triangle = (a: Point, b: Point, c: Point, front: boolean): [Point, Point, Point] =>
@@ -549,7 +595,16 @@ function store(k: Kit) {
   const { u0, u1, v0, v1, ridge: top, eave } = annexe,
     at = (u0 + u1) / 2,
     pitch = (top - eave) / (at - u0)
-  roof(k, { axis: 'v', at, from: v0 - 0.2, to: v1 + 0.2, ridge: top, tan: pitch, low: at - u0 + 0.2, high: u1 - at })
+  roof(k, {
+    axis: 'v',
+    at,
+    from: v0 - 0.2,
+    to: v1 + 0.2,
+    ridge: top,
+    tan: pitch,
+    low: at - u0 + 0.2,
+    high: u1 - at,
+  })
   face(k, [u0, v1], [u1, v1], (w) => {
     const line = gable(w, 0, top - 0.03, pitch)
     wall(k, w, low, line, [], { plinth: 0.4 })

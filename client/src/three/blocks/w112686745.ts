@@ -98,7 +98,17 @@ const reachS = front - garden.at,
   reachN = street.at - back
 function roofs(k: Kit) {
   const { at, ridge, tan } = garden
-  roof(k, { axis: 'u', at, from: -6.05, to: 10.05, ridge, tan, low: 2.6, high: reachS, gutters: [false, false] })
+  roof(k, {
+    axis: 'u',
+    at,
+    from: -6.05,
+    to: 10.05,
+    ridge,
+    tan,
+    low: 2.6,
+    high: reachS,
+    gutters: [false, false],
+  })
   roof(k, {
     axis: 'u',
     at: street.at,
@@ -110,7 +120,17 @@ function roofs(k: Kit) {
     high: 3.25,
     gutters: [false, false],
   })
-  roof(k, { axis: 'v', at: 4, from: -1.2, to: 3, ridge: 7.7, tan: 0.9, low: 1.9, high: 1.9, gutters: [false, false] })
+  roof(k, {
+    axis: 'v',
+    at: 4,
+    from: -1.2,
+    to: 3,
+    ridge: 7.7,
+    tan: 0.9,
+    low: 1.9,
+    high: 1.9,
+    gutters: [false, false],
+  })
   for (const u of gables)
     roof(k, {
       axis: 'v',
@@ -216,12 +236,19 @@ function westWing(k: Kit) {
     y = (d: number) => ridge - tan * d
   // Hipped below and gabled above at the west end.
   const slopes: Point[][] = [
-    ...[-1, 1].map((d) => [
-      p(-10.7, y(3.35), at + d * 3.35),
-      p(-11.7, foot, at + d * 4.35),
-      p(-5.6, foot, at + d * 4.35),
-      p(-5.6, ridge, at),
-      p(-10.7, ridge, at),
+    ...[-1, 1].flatMap((d) => [
+      [
+        p(-10.7, y(3.35), at + d * 3.35),
+        p(-5.6, y(3.35), at + d * 3.35),
+        p(-5.6, ridge, at),
+        p(-10.7, ridge, at),
+      ],
+      [
+        p(-11.7, foot, at + d * 4.35),
+        p(-5.6, foot, at + d * 4.35),
+        p(-5.6, y(3.35), at + d * 3.35),
+        p(-10.7, y(3.35), at + d * 3.35),
+      ],
     ]),
     [p(-11.7, foot, n), p(-11.7, foot, s), p(-10.35, y(3), at + 3), p(-10.35, y(3), at - 3)],
   ]
@@ -330,9 +357,12 @@ function northSide(k: Kit) {
     door(k, at(4.05), 0.05, 1.05, 2.35, '#2f4a3f', { fan: 0.35 })
     // A plain tiled hood on brackets shelters the front door.
     k.box(at(4.05), 2.62, 0.42, 1.7, 0.07, 0.95, tile, 0.32)
-    for (const s of [-1, 1]) k.rod(at(4.05) + s * 0.7, 1.9, 0.08, at(4.05) + s * 0.7, 2.5, 0.75, 0.035, white, 5)
+    for (const s of [-1, 1])
+      k.rod(at(4.05) + s * 0.7, 1.9, 0.08, at(4.05) + s * 0.7, 2.5, 0.75, 0.035, white, 5)
     for (const u of dormers)
-      k.at(at(u), 0, 0.28, 0, () => verge(k, gable(2 * small.half + 0.4, 0, small.top - 0.02, small.tan), 0, black))
+      k.at(at(u), 0, 0.28, 0, () =>
+        verge(k, gable(2 * small.half + 0.4, 0, small.top - 0.02, small.tan), 0, black)
+      )
     for (const u of [-4.3, 10.9]) pipe(k, at(u), 4.4)
   })
   face(k, [-4.66, back], [-4.66, 0.8], (w) => {
@@ -367,7 +397,9 @@ function northSide(k: Kit) {
     eavesBand(k, w, top - 0.14, false)
   })
   face(k, [u0, v1], [u1, v1], (w) => wall(k, w, 3, top))
-  face(k, [u1, back], [u1, v0], (w) => wall(k, w, low, top, [{ x: 0.3, w: 0.7, sill: 1.1, head: 2.3, look: 'casement', nx: 2, ny: 2 }]))
+  face(k, [u1, back], [u1, v0], (w) =>
+    wall(k, w, low, top, [{ x: 0.3, w: 0.7, sill: 1.1, head: 2.3, look: 'casement', nx: 2, ny: 2 }])
+  )
   face(k, [u1, v1], [u1, back], (w) => wall(k, w, 3, top))
   face(k, [u0, v1], [u0, -2.92], (w) => {
     wall(k, w, low, 3.2, [], {}, [light(0, 0.9, 0.05, 2.2, 0, 0.1, reveal)])
@@ -383,7 +415,9 @@ function northSide(k: Kit) {
     wall(k, w, 3.1, 4.72, [], { tint: hung })
     k.at(-w / 2 + 1.1, 0, 0.09, 0, () => casement(k, 0, 3.55, 4.45, 0.85, 2, 3, -0.06))
   })
-  face(k, [link.at + link.half, 0.5], [link.at + link.half, v1], (w) => wall(k, w, 3.1, 4.72, [], { tint: hung }))
+  face(k, [link.at + link.half, 0.5], [link.at + link.half, v1], (w) =>
+    wall(k, w, 3.1, 4.72, [], { tint: hung })
+  )
   face(k, [link.at + link.half, v1], [link.at - link.half, v1], (w) =>
     wall(k, w, 3.1, gable(w, 0, link.top - 0.03, 1), [], { tint: hung })
   )
@@ -393,7 +427,14 @@ function eastSide(k: Kit) {
   face(k, [9.75, front], [9.75, 0.8], (w) => {
     const top = gable(w, 3.55 - garden.at, garden.ridge - 0.03, garden.tan),
       panes = [light2(0.45, 1.3, 4.2, 5.5, 3, 4)]
-    wall(k, w, low, top, [...panes, { x: 0.1, w: 1.5, sill: 0.95, head: 2.5, look: 'casement', nx: 3, ny: 3 }], tiled())
+    wall(
+      k,
+      w,
+      low,
+      top,
+      [...panes, { x: 0.1, w: 1.5, sill: 0.95, head: 2.5, look: 'casement', nx: 3, ny: 3 }],
+      tiled()
+    )
     k.at(0, 0, 0.27, 0, () => verge(k, top, 0, black))
     scallops(k, w, 5.15, top, panes, 0.075)
   })

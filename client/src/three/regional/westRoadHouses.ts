@@ -22,7 +22,7 @@ export const red = 'brick:#cfab9b',
   timber = 'matte:#2f2a27',
   white = 'enamel:#efece2',
   black = 'enamel:#20262a',
-  lead = 'matte:#69727a',
+  lead = 'matte:#50585e',
   iron = 'metal:#252725',
   rail = 'enamel:#1f2322',
   pane = 'glass:#39444c'
@@ -124,11 +124,21 @@ const heightAt = (top: Line, x: number) => {
 }
 
 /** A moulded brick course which stops at the tiles on both sides of a gable. */
-export function course(k: Kit, w: number, y: number, top: Line, high = 0.12, out = 0.05, tint = moulded, z = 0) {
+export function course(
+  k: Kit,
+  w: number,
+  y: number,
+  top: Line,
+  high = 0.12,
+  out = 0.05,
+  tint = moulded,
+  z = 0
+) {
   const n = 40
   let from: number | undefined
   const end = (to: number) => {
-    if (from !== undefined && to - from > 0.2) k.box((from + to) / 2, y, z + out / 2, to - from, high, out, tint)
+    if (from !== undefined && to - from > 0.2)
+      k.box((from + to) / 2, y, z + out / 2, to - from, high, out, tint)
     from = undefined
   }
   for (let i = 0; i <= n; i++) {
@@ -147,7 +157,15 @@ export type Skin = {
   plinth?: number
 }
 /** One wall with real openings and its windows. Everything is measured from the middle of the wall. */
-export function wall(k: Kit, w: number, low: number, top: Line, panes: Pane[] = [], skin: Skin = {}, holes: Light[] = []) {
+export function wall(
+  k: Kit,
+  w: number,
+  low: number,
+  top: Line,
+  panes: Pane[] = [],
+  skin: Skin = {},
+  holes: Light[] = []
+) {
   const { tint = red, upper, strings = [], plinth } = skin
   const cut = (o: Pane) => light(o.x, o.w, o.sill, o.head, o.rise ?? 0, 0.1, reveal)
   const shown = (o: Pane) => o.look !== 'blank'
@@ -196,8 +214,15 @@ export function eavesBand(k: Kit, w: number, y: number, blocks = true) {
 export function verge(k: Kit, line: Vec2[], out = 0, board?: string) {
   const [[l, p], [x, top], [r, q]] = line
   const run = (drop: number, thick: number, deep: number, tint: string) => {
-    rake(k, l, p - drop, x, top - drop, thick, out + deep / 2, deep, tint)
-    rake(k, r, q - drop, x, top - drop, thick, out + deep / 2, deep, tint)
+    // The lower courses stop level with the foot of the gable.
+    const cut = board ? 0 : drop
+    for (const [end, foot] of [
+      [l, p],
+      [r, q],
+    ]) {
+      const slope = (top - foot) / (x - end)
+      rake(k, end + cut / slope, foot + cut - drop, x, top - drop, thick, out + deep / 2, deep, tint)
+    }
   }
   if (board) {
     run(0.13, 0.24, 0.05, board)
@@ -249,8 +274,7 @@ export function roof(k: Kit, r: Run) {
     [0, from, f],
     [1, to, e],
   ])
-    if (hip[n])
-      for (const t of [a, b]) k.rod(...p(s, t, slope(r, t)), ...p(m, at, ridge), 0.075, ridgeTile, 6)
+    if (hip[n]) for (const t of [a, b]) k.rod(...p(s, t, slope(r, t)), ...p(m, at, ridge), 0.075, ridgeTile, 6)
   ;[a, b].forEach((t, i) => {
     if (!gutters[i]) return
     const y = slope(r, t) - 0.07,
@@ -264,7 +288,7 @@ export function roof(k: Kit, r: Run) {
 export function under(k: Kit, ring: Point[], tint = 'matte:#4b3f39') {
   const [a, b, c] = ring
   const up = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]) > 0
-  const line = (up ? ring.slice().reverse() : ring).map(([x, y, z]): Point => [x, y - 0.1, z])
+  const line = (up ? [ring[0], ...ring.slice(1).reverse()] : ring).map(([x, y, z]): Point => [x, y - 0.1, z])
   for (let i = 2; i < line.length; i++) k.tri(line[0], line[i - 1], line[i], tint)
 }
 
@@ -307,10 +331,8 @@ export function stack(
             m = Math.max(2, Math.round(d / 0.5)),
             h = top - low - 1.6,
             y = (low + top) / 2 + 0.25
-          for (let i = 0; i <= n; i++)
-            k.box((i / n - 0.5) * (w - 0.12), y, (s * d) / 2, 0.15, h, 0.12, red)
-          for (let i = 0; i <= m; i++)
-            k.box((s * w) / 2, y, (i / m - 0.5) * (d - 0.12), 0.12, h, 0.15, red)
+          for (let i = 0; i <= n; i++) k.box((i / n - 0.5) * (w - 0.12), y, (s * d) / 2, 0.15, h, 0.12, red)
+          for (let i = 0; i <= m; i++) k.box((s * w) / 2, y, (i / m - 0.5) * (d - 0.12), 0.12, h, 0.15, red)
           k.box(0, low + 0.85, (s * d) / 2, w + 0.14, 0.1, 0.16, moulded)
           k.box((s * w) / 2, low + 0.85, 0, 0.16, 0.1, d, moulded)
         }
@@ -331,7 +353,16 @@ export function stack(
             : pots[1] < 2
               ? 0
               : ((j + 0.5) / pots[1] - 0.5) * (d - 0.05)
-        k.cyl(((i + 0.5) / pots[0] - 0.5) * (w - (look === 'shafts' ? 0 : 0.05)), top + 0.2, z, 0.1, 0.13, 0.44, '#a86044', 8)
+        k.cyl(
+          ((i + 0.5) / pots[0] - 0.5) * (w - (look === 'shafts' ? 0 : 0.05)),
+          top + 0.2,
+          z,
+          0.1,
+          0.13,
+          0.44,
+          '#a86044',
+          8
+        )
       }
     k.box(0, low + 0.28, 0, w + 0.07, 0.12, d + 0.07, 'matte:#a3a7a7')
   })
@@ -362,7 +393,16 @@ export function pipe(k: Kit, x: number, top: number, foot = -0.05, z = 0.1) {
 
 /** An upright closing face in the plan, from a to b seen from outside, with any top line in metres along it. */
 export function cheek(k: Kit, a: Vec2, b: Vec2, low: number, top: Vec2[], tint: string) {
-  face(k, a, b, (w) => pierced(k, -w / 2, w / 2, low, top.map(([x, y]): Vec2 => [x - w / 2, y]), tint))
+  face(k, a, b, (w) =>
+    pierced(
+      k,
+      -w / 2,
+      w / 2,
+      low,
+      top.map(([x, y]): Vec2 => [x - w / 2, y]),
+      tint
+    )
+  )
 }
 
 /** A white dormer with a hipped tile roof or a lead flat, facing +Z. `back` is where its roof meets the slope. */
@@ -397,7 +437,8 @@ export function dormer(
   if (cover === 'lead') {
     const end = back(y)
     k.box(0, y + 0.02, (front + end) / 2, 2 * e, 0.07, front - end, 'matte:#8a959c')
-    for (const x of [-e / 3, e / 3]) k.box(x, y + 0.07, (front + end) / 2, 0.04, 0.04, front - end, 'matte:#7c878e')
+    for (const x of [-e / 3, e / 3])
+      k.box(x, y + 0.07, (front + end) / 2, 0.04, 0.04, front - end, 'matte:#7c878e')
     return
   }
   const peak = y + 0.62,
@@ -430,7 +471,10 @@ export function apron(k: Kit, front: Vec2[], back: Vec2[], y: number, rise: numb
     }
   } else {
     const ring = [...f, ...b.slice().reverse()]
-    const up = (ring[1][2] - ring[0][2]) * (ring[2][0] - ring[0][0]) - (ring[1][0] - ring[0][0]) * (ring[2][2] - ring[0][2]) > 0
+    const up =
+      (ring[1][2] - ring[0][2]) * (ring[2][0] - ring[0][0]) -
+        (ring[1][0] - ring[0][0]) * (ring[2][2] - ring[0][2]) >
+      0
     const line = up ? ring : ring.slice().reverse()
     for (let i = 2; i < line.length; i++) k.tri(line[0], line[i - 1], line[i], tint)
   }
@@ -470,7 +514,9 @@ export function scallops(k: Kit, w: number, y: number, top: Line, panes: Pane[] 
     for (let i = 0; i < n; i++) {
       const x = (i + 0.5 - n / 2) * step
       if (heightAt(top, x) < y + dy + 0.3) continue
-      if (panes.some((o) => Math.abs(x - o.x) < o.w / 2 + 0.14 && y + dy > o.sill - 0.2 && y + dy < o.head + 0.15))
+      if (
+        panes.some((o) => Math.abs(x - o.x) < o.w / 2 + 0.14 && y + dy > o.sill - 0.2 && y + dy < o.head + 0.15)
+      )
         continue
       k.box(x, y + dy, z + j * 0.006, 0.16, 0.16, 0.022, scale, 0, 0, Math.PI / 4)
     }
@@ -492,7 +538,8 @@ export function door(
     h = top - floor,
     z = -0.09
   k.box(x, (floor + head) / 2, z, w, head - floor, 0.03, edge)
-  for (const s of both) k.box(x + s * (w / 2 - 0.045), (floor + head) / 2, z + 0.06, 0.09, head - floor, 0.12, edge)
+  for (const s of both)
+    k.box(x + s * (w / 2 - 0.045), (floor + head) / 2, z + 0.06, 0.09, head - floor, 0.12, edge)
   k.box(x, head - 0.04, z + 0.06, w, 0.08, 0.12, edge)
   if (fan) {
     k.box(x, top + 0.03, z + 0.06, w, 0.07, 0.12, edge)
@@ -521,7 +568,15 @@ export function door(
         panel(floor + h * 0.7, h * 0.36, one * 0.32, u + s * one * 0.22)
       }
   }
-  k.ball(x + (leaves > 1 ? 0.07 : inner / 2 - 0.08), floor + 1.02, z + 0.09, 0.032, 0.032, 0.032, 'metal:#b9a46a')
+  k.ball(
+    x + (leaves > 1 ? 0.07 : inner / 2 - 0.08),
+    floor + 1.02,
+    z + 0.09,
+    0.032,
+    0.032,
+    0.032,
+    'metal:#b9a46a'
+  )
   k.box(x, floor - 0.03, 0.1, w + 0.2, 0.09, 0.42, 'stone:#b9b2a4')
 }
 

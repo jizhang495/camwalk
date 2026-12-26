@@ -49,7 +49,15 @@ const main = { at: -2.2, ridge: 9.9, tan: 1.18 },
   ],
   west = { at: -1.05, ridge: 8.5, tan: 1.35 }
 const skin: Skin = { upper: { from: up, tint: cast, out: 0.04 }, plinth: 0.55 }
-const above = (x: number, w = 1.1, nx = 2): Pane => ({ x, w, sill: 3.78, head: 5.05, look: 'casement', nx, ny: 3 }),
+const above = (x: number, w = 1.1, nx = 2): Pane => ({
+    x,
+    w,
+    sill: 3.78,
+    head: 5.05,
+    look: 'casement',
+    nx,
+    ny: 3,
+  }),
   below = (x: number, w = 1.1, nx = 2): Pane => ({ x, w, sill: 1, head: 2.45, look: 'casement', nx, ny: 3 })
 
 /** Black studs and boards over the head of a wall. */
@@ -83,12 +91,56 @@ export default model
 
 function roofs(k: Kit) {
   const { at, ridge, tan } = main
-  roof(k, { axis: 'v', at, from: -6.07, to: 7.08, ridge, tan, low: 4.37, high: 3.35, tint: tile, gutters: [true, false] })
+  roof(k, {
+    axis: 'v',
+    at,
+    from: -6.07,
+    to: 7.08,
+    ridge,
+    tan,
+    low: 4.37,
+    high: 3.35,
+    tint: tile,
+    gutters: [true, false],
+  })
   // The south gable reaches farther east than the rest.
-  roof(k, { axis: 'v', at, from: 5.3, to: 7.08, ridge: ridge - 0.004, tan, low: 0.01, high: 4.3, tint: tile, gutters: [false, true] })
+  roof(k, {
+    axis: 'v',
+    at,
+    from: 5.3,
+    to: 7.08,
+    ridge: ridge - 0.004,
+    tan,
+    low: 0.01,
+    high: 4.3,
+    tint: tile,
+    gutters: [false, true],
+  })
   const [n, s] = rear
-  roof(k, { axis: 'u', at: n.at, from: at, to: 7.52, ridge: n.ridge, tan: n.tan, low: 3.13, high: 1.3, tint: tile, gutters: [false, false] })
-  roof(k, { axis: 'u', at: s.at, from: at, to: 7.52, ridge: s.ridge, tan: s.tan, low: 1.3, high: 4.05, tint: tile, gutters: [false, true] })
+  roof(k, {
+    axis: 'u',
+    at: n.at,
+    from: at,
+    to: 7.52,
+    ridge: n.ridge,
+    tan: n.tan,
+    low: 3.13,
+    high: 1.3,
+    tint: tile,
+    gutters: [false, false],
+  })
+  roof(k, {
+    axis: 'u',
+    at: s.at,
+    from: at,
+    to: 7.52,
+    ridge: s.ridge,
+    tan: s.tan,
+    low: 1.3,
+    high: 4.05,
+    tint: tile,
+    gutters: [false, true],
+  })
   k.box(4.45, n.ridge - n.tan * 3.13 - 0.07, n.at - 3.13, 6.1, 0.12, 0.13, 'metal:#252725')
   // Green copper flat between the two rear ridges.
   flat(k, -0.8, 7.3, -1.85, 0.85, 8.5, 'matte:#64897c')
@@ -144,12 +196,12 @@ function north(k: Kit) {
       k.box(x + s * 0.8, 1.55, -0.075, 0.36, 1.35, 0.02, 'glass:#39444c')
       for (const y of [1.2, 1.65]) k.box(x + s * 0.8, y, -0.06, 0.36, 0.025, 0.02, white)
       k.box(x + s * 1.02, 1.23, -0.04, 0.07, 2.34, 0.1, white)
-      k.box(x + s * 1.1, 2.42, 0.3, 0.09, 0.26, 0.55, white)
+      k.rod(x + s * 1.12, 2.12, 0.04, x + s * 1.12, 2.5, 0.6, 0.035, white, 5)
     }
     k.box(x, 2.58, 0.42, 2.7, 0.1, 0.92, white)
     k.box(x, 2.64, 0.42, 2.78, 0.03, 1, lead)
     k.at(at(main.at), 0, 0, 0, () => {
-      timbered(k, gable(8.14, 0, main.ridge - 0.03, main.tan), 6.72)
+      timbered(k, between(0, main.ridge - 0.03, main.tan, main.at - join, 4.3), 6.72)
       k.box(0, up + 1.68, 0.06, 7.9, 0.13, 0.08, timber)
     })
     pipe(k, at(1.75), 5.7)
@@ -289,7 +341,12 @@ function kitchen(k: Kit) {
     ]
   outer.forEach(([a, b], i) => {
     const j = (i + 1) % 4,
-      ring = [p(a, eave, b), p(outer[j][0], eave, outer[j][1]), p(inner[j][0], top, inner[j][1]), p(inner[i][0], top, inner[i][1])]
+      ring = [
+        p(a, eave, b),
+        p(outer[j][0], eave, outer[j][1]),
+        p(inner[j][0], top, inner[j][1]),
+        p(inner[i][0], top, inner[i][1]),
+      ]
     tiles(k, ring, tile)
     under(k, ring)
     k.rod(a, eave, b, inner[i][0], top, inner[i][1], 0.07, ridgeTile, 6)

@@ -44,7 +44,15 @@ const main = { at: -1.9, ridge: 9.8, tan: 1.16 },
     { at: 2.8, ridge: 9.78, tan: 1.4 },
   ]
 const skin: Skin = { upper: { from: up, tint: cast, out: 0.04 }, plinth: 0.55 }
-const above = (x: number, w = 1.1, nx = 2): Pane => ({ x, w, sill: 3.72, head: 5, look: 'casement', nx, ny: 3 }),
+const above = (x: number, w = 1.1, nx = 2): Pane => ({
+    x,
+    w,
+    sill: 3.72,
+    head: 5,
+    look: 'casement',
+    nx,
+    ny: 3,
+  }),
   below = (x: number, w = 1.1, nx = 2): Pane => ({ x, w, sill: 0.95, head: 2.45, look: 'casement', nx, ny: 3 })
 function timbered(k: Kit, line: Vec2[], foot: number) {
   studs(k, line, foot, 0.04)
@@ -73,10 +81,43 @@ export default model
 
 function roofs(k: Kit) {
   const { at, ridge, tan } = main
-  roof(k, { axis: 'v', at, from: -6.6, to: 6.92, ridge, tan, low: 4.1, high: 3.27, tint: tile, gutters: [true, true] })
+  roof(k, {
+    axis: 'v',
+    at,
+    from: -6.6,
+    to: 6.92,
+    ridge,
+    tan,
+    low: 4.1,
+    high: 3.27,
+    tint: tile,
+    gutters: [true, true],
+  })
   const [n, s] = rear
-  roof(k, { axis: 'u', at: n.at, from: at, to: 5.88, ridge: n.ridge, tan: n.tan, low: 3.83, high: 1.3, tint: tile, gutters: [false, false] })
-  roof(k, { axis: 'u', at: s.at, from: at, to: 5.88, ridge: s.ridge, tan: s.tan, low: 1.3, high: 3.2, tint: tile, gutters: [false, true] })
+  roof(k, {
+    axis: 'u',
+    at: n.at,
+    from: at,
+    to: 5.88,
+    ridge: n.ridge,
+    tan: n.tan,
+    low: 3.83,
+    high: 1.3,
+    tint: tile,
+    gutters: [false, false],
+  })
+  roof(k, {
+    axis: 'u',
+    at: s.at,
+    from: at,
+    to: 5.88,
+    ridge: s.ridge,
+    tan: s.tan,
+    low: 1.3,
+    high: 3.2,
+    tint: tile,
+    gutters: [false, true],
+  })
   k.box(3.9, n.ridge - n.tan * 3.83 - 0.07, n.at - 3.83, 4, 0.12, 0.13, 'metal:#252725')
   flat(k, -0.5, 5.66, -1.75, 1.9, 8.55, 'matte:#7c8283')
 }
@@ -114,13 +155,23 @@ function walls(k: Kit) {
     )
     door(k, at(-1.6), 0.06, 1.1, 2.4, black, { fan: 0.3, glazed: 0.35 })
     k.box(at(-1.6), 2.58, 0.36, 1.8, 0.1, 0.8, white)
-    for (const s of [-1, 1]) k.box(at(-1.6) + s * 0.72, 2.42, 0.24, 0.09, 0.24, 0.45, white)
-    k.at(at(main.at), 0, 0, 0, () => timbered(k, gable(7.6, 0, main.ridge - 0.03, main.tan), 6.7))
+    for (const s of [-1, 1])
+      k.rod(at(-1.6) + s * 0.75, 2.1, 0.04, at(-1.6) + s * 0.75, 2.5, 0.55, 0.035, white, 5)
+    k.at(at(main.at), 0, 0, 0, () =>
+      timbered(k, between(0, main.ridge - 0.03, main.tan, main.at - join, 4.05), 6.7)
+    )
     pipe(k, at(1.75), 5.4)
   })
   face(k, [-5.7, -6.28], [-5.7, 6.6], (w) => {
     const at = (v: number) => v - 0.16
-    wall(k, w, low, west, [above(at(-3.4), 1.3, 3), above(at(2.25), 1.7, 3), above(at(5.4), 0.8), below(at(-3.4), 1.6, 3)], skin)
+    wall(
+      k,
+      w,
+      low,
+      west,
+      [above(at(-3.4), 1.3, 3), above(at(2.25), 1.7, 3), above(at(5.4), 0.8), below(at(-3.4), 1.6, 3)],
+      skin
+    )
     pipe(k, at(-0.3), 5.1)
   })
   face(k, [-5.7, 6.6], [1.07, 6.6], (w) => {
@@ -216,7 +267,18 @@ function lowWing(k: Kit) {
   const lean = [q(5.6, 4.25, -6.5), q(8, 2.9, -6.5), q(8, 2.9, -0.32), q(5.6, 4.25, -0.32)]
   tiles(k, lean, tile)
   under(k, lean)
-  roof(k, { axis: 'u', at: -1.78, from: 6.4, to: 11.35, ridge: 3.95, tan: 0.72, low: 1.49, high: 1.49, tint: tile, hip: [0, 1.5] })
+  roof(k, {
+    axis: 'u',
+    at: -1.78,
+    from: 6.4,
+    to: 11.35,
+    ridge: 3.95,
+    tan: 0.72,
+    low: 1.49,
+    high: 1.49,
+    tint: tile,
+    hip: [0, 1.5],
+  })
   k.box(8.02, 2.83, -4.9, 0.13, 0.12, 3.2, 'metal:#252725')
   face(k, [7.78, -6.28], [5.58, -6.28], (w) =>
     wall(
