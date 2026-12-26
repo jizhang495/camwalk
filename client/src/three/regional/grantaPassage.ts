@@ -106,7 +106,7 @@ export function passageHouse(k: Kit, site: Feature) {
     for (const o of sashes) {
       arched(k, o, { cols: 3, rows: 2 })
       ledge(k, o, white, 0.06)
-      k.box(o.x, o.head + 0.11, -0.01, o.w + 0.2, 0.22, 0.035, 'stock:#b9ad90')
+      k.box(o.x, o.head + 0.11, -0.01, o.w + 0.2, 0.22, 0.035, '#978a6d')
     }
     shopfront(k, w, base)
     // Dark beam over the way.

@@ -370,7 +370,7 @@ function northWall(k: Kit, site: Feature) {
     for (const o of holes) {
       arched(k, o, { cols: 2 })
       ledge(k, o)
-      k.box(o.x, o.head + 0.11, 0, o.w + 0.24, 0.22, 0.03, 'stock:#b9ad90')
+      k.box(o.x, o.head + 0.11, 0, o.w + 0.24, 0.22, 0.03, '#978a6d')
     }
     k.rod(-w / 2, rearTop - 0.12, 0.2, w / 2, rearTop - 0.12, 0.2, 0.06, iron, 6)
     pipe(k, x(8.1), base, rearTop - 0.1)

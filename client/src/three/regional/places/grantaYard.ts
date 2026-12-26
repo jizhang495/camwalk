@@ -43,14 +43,14 @@ import { along, lampColumn, pave, sheet, type P3 } from '../placeParts'
 const flags = 'pavement:#a39c90',
   tarmac = 'asphalt:#a19c94',
   boards = '#94866f',
-  grey = 'paintedStock:#cfcfc9',
+  grey = 'paintedStock:#b4b5b0',
   plinth = 'enamel:#22292a',
   timber = '#8a7355',
   dark = '#39434a',
   brick = 'stock:#dccfae',
   cap = 'stock:#b8ab8d',
   pond = coat('gault:#a39679'),
-  concrete = '#b9b19e'
+  concrete = '#9c9583'
 
 /** Steel and timber table with two benches, and a square shade over it. */
 function table(k: Kit, x: number, y: number, z: number, yaw: number, shade?: string) {
@@ -121,7 +121,7 @@ function* yard(k: Kit) {
         right - left,
         0.05,
         0.155,
-        ['#94866f', '#8b7d67', '#9c8f79'][(i * 5) % 3]
+        ['#857862', '#7b6e59', '#8c7f69'][(i * 5) % 3]
       )
     }
   })
@@ -302,7 +302,7 @@ function* terraces(k: Kit) {
             tread,
             y + 0.5,
             1,
-            i % 2 ? concrete : '#aca492'
+            i % 2 ? concrete : '#8f8877'
           )
         }
         const end = from + dir * n * tread
