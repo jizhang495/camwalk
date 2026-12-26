@@ -58,19 +58,20 @@ export const flatsFloors: Floor[] = (() => {
     wall = (x: number) => lift(x, rear(x), y),
     edge = (x: number) => lift(x, out, y)
   // Each arm has its end first and is closed on both sides, so that a route can keep to its middle.
+  // The corners run so that every floor faces up.
   return [
-    { way, corners: [wall(l), edge(l), edge(land[0]), wall(land[0])], rails: 7, ...under },
-    { way, corners: [edge(r), wall(r), wall(land[1]), edge(land[1])], rails: 7, ...under },
-    { way, corners: [wall(land[1]), wall(land[0]), edge(land[0]), edge(land[1])], rails: 4, ...under },
+    { way, corners: [edge(l), wall(l), wall(land[0]), edge(land[0])], rails: 7, ...under },
+    { way, corners: [wall(r), edge(r), edge(land[1]), wall(land[1])], rails: 7, ...under },
+    { way, corners: [wall(land[0]), wall(land[1]), edge(land[1]), edge(land[0])], rails: 4, ...under },
     {
       way: 'w1125751252',
-      corners: [lift(land[0], far, y), lift(land[1], far, y), lift(land[1], out, y), lift(land[0], out, y)],
+      corners: [lift(land[1], far, y), lift(land[0], far, y), lift(land[0], out, y), lift(land[1], out, y)],
       // Closed below like the flight, so that nobody walks in under the treads.
-      rails: 5,
+      rails: 6,
     },
     {
       way: 'w1125751252',
-      corners: [lift(foot, far, ground), lift(foot, out, ground), lift(land[1], out, y), lift(land[1], far, y)],
+      corners: [lift(foot, out, ground), lift(foot, far, ground), lift(land[1], far, y), lift(land[1], out, y)],
       rails: 3,
     },
   ]
@@ -113,10 +114,22 @@ const flatsEdges: Solid[] = [
   ...row.arches.flatMap(([l, r], i) =>
     i === row.way
       ? []
-      : [solidBox('castle-row-sill-' + i, at, (l + r) / 2, rear((l + r) / 2) + row.wall / 2, r - l, 0.24, row.sill)]
+      : [
+          solidBox(
+            'castle-row-sill-' + i,
+            at,
+            (l + r) / 2,
+            rear((l + r) / 2) + row.wall / 2,
+            r - l,
+            0.24,
+            row.sill
+          ),
+        ]
   ),
   ...portCars.map(({ x, z }, i) => solidBox('castle-row-car-' + i, at, x, z, 1.72, 4.1, 1.4)),
-  ...deckPosts.map((x, i) => solidPost('castle-row-post-' + i, at(x, deck.out + 0.06), 0.14, 2.2, yawOf(...flatsFront))),
+  ...deckPosts.map((x, i) =>
+    solidPost('castle-row-post-' + i, at(x, deck.out + 0.06), 0.14, 2.2, yawOf(...flatsFront))
+  ),
   solidBox('castle-row-bay', at, 13.98, 0.2, 1.4, 0.4, 2.2),
   solidBox('castle-row-bed', at, (flatsBed.l + flatsBed.r) / 2, flatsBed.out / 2, flatsBed.r - flatsBed.l, flatsBed.out, 1.1), // prettier-ignore
 ]
@@ -166,7 +179,8 @@ export const hoops: [x: number, z: number, used: boolean][] = [
 export const hoopYaw = yawOf(...shopLine) + 0.95
 const shopEdges: Solid[] = [
   ...tubs.map(([x, w, d], i) => solidBox('castle-45-tub-' + i, shop, x, 0.04 + d / 2, w, d, 1)),
-  ...hoops.map(([x, z, used], i) =>
+  ...hoops.map(
+    ([x, z, used], i) =>
     solidBox('castle-45-hoop-' + i, frameAt(shop(x, z), hoopYaw), 0, 0, used ? 1.6 : 0.78, used ? 0.42 : 0.07, used ? 1 : 0.78) // prettier-ignore
   ),
 ]
