@@ -217,7 +217,8 @@ export function roofs(k: Kit, ranges: Range[], tint = roofTile, iron = dark) {
       for (let c = 0; c <= count; c++) {
         const s = (w * c) / count,
           [x, z] = place(s, -0.03)
-        const free = c < count && !ranges.some((o, m) => m !== i && holds(o, x, z, 0) && Math.min(...o.planes.map((t) => at(t, x, z))) > level(s) + 0.01)
+        // Two ranges can share one slope. The first of them carries its edges.
+        const free = c < count && !ranges.some((o, m) => m !== i && holds(o, x, z, 0) && Math.min(...o.planes.map((t) => at(t, x, z))) > level(s) + (m < i ? -0.01 : 0.01))
         if (free && from < 0) from = s
         if (!free && from >= 0) {
           trim(from, s)

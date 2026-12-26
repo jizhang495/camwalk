@@ -156,7 +156,7 @@ function terrace(k: Kit) {
   ])
     pave(k, [lane(l, -14.4), lane(r, -14.4), lane(r, -16.35), lane(l, -16.35)], 0.02, bark)
   pave(k, [lane(-16, -16.3), lane(17.3, -16.3), lane(17.8, -17.9), lane(-16, -17.9)], -0.005, flags)
-  pave(k, [lane(-16, -17.85), lane(17.7, -17.85), lane(14.2, -20.3), lane(6.9, -20.05), lane(-13.9, -19.5), lane(-13.8, -21.5), lane(-16, -21.4)], -0.012, gravel)
+  pave(k, [lane(-16, -17.85), lane(17.7, -17.85), lane(14.2, -20.75), lane(6.9, -20.5), lane(-13.9, -19.95), lane(-13.8, -21.5), lane(-16, -21.4)], -0.012, gravel)
   // Steps, with a handrail on either side
   for (const u of flights) {
     const w = flightWide
