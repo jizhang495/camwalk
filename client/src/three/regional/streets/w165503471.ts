@@ -63,6 +63,8 @@ const north = row(24, 92, 3.89, '2222112222222222120'.replace(/20$/, '02'), 'bbb
   '#2c5fb0', '#1f3a72', '#9cc3d8', '#3a3d3e', '#b9c4b4', '#4a8fd6', '#1f7a3f', '#e9e5da',
   '#5b2430', '#e9e6dc', '#2b3b4a',
 ])
+// The yards of 40 to 42 end at a lean-to on the lane. See places/plans/edenNorth.ts.
+for (const i of [16, 17, 18]) north[i] = { ...north[i], yard: { deep: 10.7, gate: 'none' } }
 // The narrow lean-to with a door and a window across the front of 3.
 south[2] = {
   ...south[2],

@@ -65,7 +65,7 @@ const model: BuildingDetail = {
             k.box(x, (s + t) / 2, -0.46, r - l, t - s, 0.04, dark)
             for (const u of [l, r]) k.box(u, (s + t) / 2, -0.22, 0.08, t - s, 0.44, brick)
             k.box(x, s - 0.03, -0.18, r - l, 0.08, 0.5, cap)
-            k.box(x, t + 0.04, -0.22, r - l, 0.09, 0.44, cap)
+            k.box(x, t + 0.04, -0.205, r - l, 0.09, 0.44, cap)
             for (const y of [0.3, 0.6]) if (s + y < t - 0.1) k.box(x, s + y, -0.1, r - l, 0.05, 0.05, steel)
           }
           const tint = plain ? brick : white

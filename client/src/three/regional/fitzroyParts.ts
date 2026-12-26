@@ -143,7 +143,15 @@ export function shop(k: Kit, u: Unit, grade: (x: number) => number, head: number
     if (x - w / 2 - u.l > 0.5) parts.push([u.l, x - w / 2, false])
     parts.push([x - w / 2, x + w / 2, true])
     if (u.r - x - w / 2 > 0.5) parts.push([x + w / 2, u.r, false])
+    // A strip too narrow for a window is closed with a panel.
+    for (const [a, b] of [
+      [u.l, x - w / 2],
+      [x + w / 2, u.r],
+    ])
+      if (b - a > 0.02 && b - a <= 0.5) k.box((a + b) / 2, (grade((a + b) / 2) + head) / 2 - 0.1, z - 0.06, b - a, head - grade((a + b) / 2) + 0.2, 0.2, u.trim)
   } else parts.push([u.l, u.r, false])
+  // Ceiling of the recess behind the board.
+  k.box((u.l + u.r) / 2, head + 0.02, z - 0.02, u.r - u.l, 0.05, 0.6, u.trim)
   parts.forEach(([l, r, door], j) => {
     const x = (l + r) / 2,
       foot = door ? grade(x) : Math.min(grade(l), grade(r))
@@ -346,10 +354,10 @@ export function backFront(
     const x = (w * (i + 0.5)) / n
     if (doors && !from) {
       if (i % 3 === 1) {
-        k.box(x, foot + 1.35, 0.03, 2.3, 2.7, 0.06, 'grate:#7d8182')
+        k.box(x, foot + 1.35, 0.045, 2.3, 2.7, 0.06, 'grate:#7d8182')
         k.box(x, foot + 2.76, 0.05, 2.5, 0.14, 0.12, 'stone:#b7ac98')
       } else {
-        k.box(x, foot + 1.05, 0.03, 1, 2.1, 0.06, paint)
+        k.box(x, foot + 1.05, 0.045, 1, 2.1, 0.06, paint)
         k.box(x, foot + 2.2, 0.05, 1.2, 0.14, 0.12, 'stone:#b7ac98')
       }
     }

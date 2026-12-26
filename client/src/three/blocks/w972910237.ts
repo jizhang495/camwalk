@@ -126,9 +126,11 @@ const model: BuildingDetail = {
         k.box((6.2 + l) / 2, low + 0.02, 0.08, l - 6.2, 0.14, 0.3, black)
         for (const x of [9.4, 13]) panes(k, x, grade(w) + 1.9, 0.08, 1.7, 1.7, 2, 1, black)
       })
-      pitch(k, [over([0, 0.1], high - 0.05), over([w, 0.1], high - 0.05), over([w, strip], high - 0.05), over([0, strip], high - 0.05)], 'metal:#85878a')
-      pitch(k, ring.map((q, i) => over(i < 2 ? [q[0], strip - 0.1] : q, low - 0.05)), 'metal:#7d8083')
-      side(k, [w, strip], [0, strip], (l) => {
+      // The outline is not square, so the ends of the tall part lean with it.
+      const [xl, xr] = [(ring[7][0] * strip) / ring[7][1], w + ((ring[2][0] - w) * strip) / ring[2][1]]
+      pitch(k, [over([0, 0.1], high - 0.05), over([w, 0.1], high - 0.05), over([xr, strip], high - 0.05), over([xl, strip], high - 0.05)], 'metal:#85878a')
+      pitch(k, ring.map((q, i) => over(i < 2 ? [i ? xr : xl, strip - 0.1] : q, low - 0.05)), 'metal:#7d8083')
+      side(k, [xr, strip], [xl, strip], (l) => {
         plate(k, rect(0, low - 0.1, l, high), [], brick)
         for (let i = 0; i < 6; i++) panes(k, (l * (i + 0.5)) / 6, 6, 0.02, 1.8, 1.3, 2, 1, white)
       })

@@ -52,7 +52,7 @@ const model: BuildingDetail = {
       ridged(k, 0, w, [0, eaves], ridge, valley, tile, { run: 1.5, at: 11.6 }, { run: 4.4 })
       ridged(k, 0, w - 1, back, top, [rear, low], tile, { run: 1.5, at: 11 }, { run: 4 })
       pitch(k, [over([0, valley[0]], 7.3), over([w, valley[0]], 7.3), over([w - 0.2, back[0]], 7.3), over([0, back[0]], 7.3)], deck)
-      k.box(6, 7.8, -12.9, 1.8, 1, 1.4, 'metal:#a3a7a7')
+      k.box(6, 7.76, -12.9, 1.8, 1, 1.4, 'metal:#a3a7a7')
       // West wall over the chapel, drawn from the back to the front.
       const len = (a: Vec2, b: Vec2) => Math.hypot(b[0] - a[0], b[1] - a[1])
       const long = len(ring[7], ring[0]),
@@ -93,6 +93,8 @@ const model: BuildingDetail = {
       const c = ring[5],
         o: Vec2 = [ring[7][0], c[1]]
       pitch(k, [over(ring[7], 4.2), over(ring[6], 4.2), over(c, 5.6), over(o, 5.6)], tile)
+      // The wall of the flats above it.
+      profile(k, c, o, 5.5, [[0, low], [len(c, o), low]], buff)
       k.tri(over(ring[7], 4.1), over(o, 5.6), over(ring[7], 5.6), buff)
     })
     return true

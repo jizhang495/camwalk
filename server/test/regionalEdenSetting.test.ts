@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import * as city from '../../client/src/three/regional/places/plans/cityRoad'
+import * as ends from '../../client/src/three/regional/places/plans/edenNorth'
 import * as paradise from '../../client/src/three/regional/places/plans/paradiseStreet'
 import { streetClear } from '../../client/src/three/streetPlan'
 
@@ -26,4 +27,21 @@ test('City Road stays open to walkers between the bollards and through the gate 
 test('Walkers reach the car ports, the service road and the garden walls stop them on Paradise Street', () => {
   for (const id of ['w634172732', paradise.street]) for (const p of steps(region.roads.find((f) => f.id === id)!.points)) open(p, id)
   for (const e of paradise.yard.edges!.filter((e) => e.kind === 'wall')) for (const p of steps(e.line)) shut(p, 'wall')
+})
+
+test('The closed ends of Eden Street and its Backway let walkers through past the bins, the lean-to and the bollards', () => {
+  for (const id of [ends.mouth, ...ends.lane]) for (const p of steps(region.roads.find((f) => f.id === id)!.points)) open(p, id)
+  for (const { at } of ends.containers) shut(at, 'bin')
+  const { from, along: u, long, recess, piers } = ends.shelter
+  const under = (s: number, d: number): Vec2 => [from[0] + u[0] * s + u[1] * d, from[1] + u[1] * s - u[0] * d]
+  for (let s = 0.4; s < long; s += 0.5) {
+    shut(under(s, recess + 0.1), 'rear wall of the lean-to')
+    open(under(s, -0.7), 'lane before the lean-to')
+  }
+  for (const s of piers.slice(1)) shut(under(s, 0.2), 'pier')
+})
+
+test('One stands before the doors of Eden Chapel', () => {
+  open([819.5, -307.55], 'step on the south-west side')
+  open([821.6, -306.75], 'step on the south side')
 })

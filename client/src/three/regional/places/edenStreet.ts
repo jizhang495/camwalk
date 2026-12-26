@@ -6,8 +6,10 @@ import { kerbside } from '../kerbside'
 import { streetParking } from '../parking'
 import type { Place } from '../placePainters'
 import { boardFence, gardenWall, pave, shrub } from '../placeParts'
+import { yards } from '../edenYards'
 import { kerbMarks, kerbOf } from '../sturtonKerb'
 import { openings } from '../suburbanHome'
+import { paintYard } from '../yardParts'
 import { bays, boards, frontage, kerbs, lane, laneWall, lines, mouths, pipe, street } from './plans/edenStreet'
 
 // The road, kerbs and pavements of Eden Street, its green stinkpipe, and the walls and
@@ -101,6 +103,7 @@ const place: Place = {
     for (const b of boards) boardFence(k, b, 1.8)
     yield
     for (const { at, size, tint } of planting) shrub(k, ...at, size, tint)
+    yield* paintYard(k, yards)
   },
 }
 export default place

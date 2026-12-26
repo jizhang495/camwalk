@@ -47,5 +47,12 @@ export function southRings(points: (id: string) => Vec2[]): [string, Vec2[]][] {
     const { from, to } = bankCorner(p)
     rings.push([bank, p.flatMap((q, i): Vec2[] => (i === 4 ? [from] : i === 5 ? [to] : [q]))])
   }
+  // The doors of Eden Chapel stand 0.6 m back across two sides of the corner.
+  const c = points('w93900094')
+  if (c.length === 8)
+    rings.push([
+      'w93900094',
+      [...c.slice(0, 3), [818.59, -308.45], [820.58, -307.4], [822.75, -307.22], ...c.slice(4)],
+    ])
   return rings.filter(([, ring]) => ring.length > 3)
 }

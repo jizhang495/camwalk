@@ -290,6 +290,7 @@ for (const [id, walls] of norfolkRings) openRings.set(id, walls)
 for (const [id, walls] of [...stMatthewsRings, ...stMatthewsBlockRings, ...vicarageRings])
   openRings.set(id, walls)
 // The shop corners of 22 to 30 Fitzroy Street and of 75 Burleigh Street stand back under their first floors.
+// So do the doors of Eden Chapel.
 for (const [id, walls] of southRings(points)) openRings.set(id, walls)
 // Car ports under 20 to 27 and 80 to 86 Paradise Street, and a way through 37 to 41.
 for (const [id, walls] of paradiseRings) openRings.set(id, walls)

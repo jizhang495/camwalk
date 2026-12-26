@@ -78,7 +78,7 @@ const model: BuildingDetail = {
         [15, 12, 2.2, 1.6, 0.9],
         [23, 8, 2.6, 2.6, 1.1],
       ])
-        k.box(x, top - 0.18 + h / 2, -d, a, h, b, 'metal:#a7abab')
+        k.box(x, top - 0.22 + h / 2, -d, a, h, b, 'metal:#a7abab')
       const len = (a: Vec2, b: Vec2) => Math.hypot(b[0] - a[0], b[1] - a[1])
       const brick = 'stock:#dccfb8'
       for (const i of [1, 2, 3, 4, 5]) {

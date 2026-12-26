@@ -3,7 +3,6 @@ import type { Kit } from '../kit'
 import { pipe, plot, shop, side, type Plot } from '../regional/fitzroyParts'
 import { cornerShops, toward } from '../regional/fitzroySouthPlan'
 import {
-  apron,
   band,
   brick,
   bronze,
@@ -114,15 +113,6 @@ const model: BuildingDetail = {
   roofRise: 3.2,
   mass(k, site) {
     if (site.points.length !== 11) return false
-    // Slabs from wall to wall at the mouth of Eden Street, tarmac in the Backway.
-    apron(k, 'flags:#cdc8bd', [[903.8, -297.2], [910.2, -299.2], [909.4, -292.6], [905.4, -276.5], [896.7, -278.1]])
-    apron(
-      k,
-      'asphalt:#a9a6a0',
-      [[868.2, -295.1], [868.5, -287.3], [871.9, -283.4], [876.7, -298.4]],
-      [[868.5, -287.3], [861.3, -270], [865.6, -268.6], [871.9, -283.4]],
-      [[861.3, -270], [859.7, -270.6], [853, -253.1], [858, -251.2], [865.6, -268.6]]
-    )
     plot(k, site, 8, (p) => {
       const { w, ring: r, base, grade } = p
       const tiles = roofs(r),

@@ -154,6 +154,11 @@ const model: BuildingDetail = {
         pipe(k, l - 0.5, base + 0.1, flat, 0.09)
       })
       profile(k, ring[6], ring[7], 5.5, [[0, eaves], [20, eaves], [20, flat + 0.3], [32, flat + 0.3]], brick)
+      // The last piece runs on past the shops next door, down to Fitzroy Lane.
+      const [q6, q7] = [ring[6], ring[7]],
+        free = 3.6,
+        t7 = 1 - free / Math.hypot(q7[0] - q6[0], q7[1] - q6[1])
+      profile(k, [q6[0] + (q7[0] - q6[0]) * t7, q6[1] + (q7[1] - q6[1]) * t7], q7, base, [[0, 5.5], [free, 5.5]], brick)
 
       // Ribbed lead fascia round the corner, its soffit and the band above.
       const [from, to] = [-0.4, 2.09],
