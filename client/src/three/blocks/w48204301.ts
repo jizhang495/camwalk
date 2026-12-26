@@ -62,23 +62,18 @@ function doors(k: Kit, x: number, base: number, glazed = false) {
 // A small silver outline in relief. The quartered shield, crown and two
 // supporters are simplified to strokes at the scale seen from the road.
 function arms(k: Kit) {
-  const silver = 'metal:#e4e6e5'
-  function line(points: Vec2[], width = 0.052) {
+  const silver = 'metal:#f2f5f6'
+  function line(points: Vec2[], width = 0.065) {
     for (let i = 1; i < points.length; i++) {
       const [a, b] = points[i - 1],
         [x, y] = points[i]
-      k.box(
-        (a + x) / 2,
-        (b + y) / 2,
-        0.09,
-        Math.hypot(x - a, y - b) + 0.022,
-        width,
-        0.073,
-        silver,
-        0,
-        0,
-        Math.atan2(y - b, x - a)
-      )
+      const u = (a + x) / 2,
+        v = (b + y) / 2,
+        length = Math.hypot(x - a, y - b),
+        angle = Math.atan2(y - b, x - a)
+      // Dark cut edges under the polished face, following each stroke.
+      k.box(u, v - 0.022, 0.04, length + 0.063, width + 0.067, 0.08, steel, 0, 0, angle)
+      k.box(u, v, 0.099, length + 0.022, width, 0.045, silver, 0, 0, angle)
     }
   }
   k.at(0, 5.3, 0, 0, () => {
@@ -145,8 +140,9 @@ function arms(k: Kit) {
       [0.28, 1.84],
     ])
   })
-  k.sign(0, 4.79, 0.092, 2.72, 0.46, 'Crown Court', 'transparent', '#edece4', 0, {
+  k.sign(0, 4.73, 0.092, 2.95, 0.59, 'Crown Court', 'transparent', '#34404c', 0, {
     font: 'Arial,sans-serif',
+    height: 0.84,
     raised: true,
   })
 }
