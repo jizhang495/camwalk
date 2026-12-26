@@ -15,6 +15,7 @@ import {
   type Face,
   type Point,
 } from '../life/vehiclePanels'
+import { paintBramptonSouth } from './bramptonSouth'
 import { paintBramptonTrees } from './bramptonTrees'
 import { paintCromwellTrees } from './cromwellTrees'
 import { paintHobartTrees } from './hobartTrees'
@@ -126,6 +127,7 @@ export function streetParking(k: Kit, id: string, index: number) {
   if (index === 0) paintMaltaTrees(k, id)
   if (index === 0) paintCyprusTrees(k, id)
   paintBramptonTrees(k, id, index)
+  paintBramptonSouth(k, id, index)
   if (id === parkRoad.id && index === parkRoad.segment) {
     paintPark(k)
     parkedCar(k, forecourt)

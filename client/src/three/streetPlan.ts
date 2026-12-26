@@ -24,6 +24,7 @@ import { openGround } from './regional/estatePlan'
 import { fitzBoundary } from './regional/fitzBoundary'
 import { gardenHostelEdges } from './regional/gardenHostelPlan'
 import { bramptonEdges } from './regional/bramptonEdges'
+import { bramptonSouthEdges } from './regional/bramptonSouthEdges'
 import { cromwellEdges } from './regional/cromwellEdges'
 import { cyprusEdges } from './regional/cyprusEdges'
 import { hobartEdges } from './regional/hobartEdges'
@@ -327,6 +328,7 @@ const newerWalls = [
   ...cyprusEdges,
   ...maltaEdges,
   ...bramptonEdges,
+  ...bramptonSouthEdges,
   ...yardEdges,
   ...vineryEdges,
   ...gwydirEdges,

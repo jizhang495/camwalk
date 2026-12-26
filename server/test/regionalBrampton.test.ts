@@ -1,7 +1,13 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { region } from '../../client/src/geo/region'
-import { bramptonAxis, bramptonBeds, bramptonEdges, bramptonWay } from '../../client/src/three/regional/bramptonEdges'
+import {
+  bramptonAxis,
+  bramptonBeds,
+  bramptonEdges,
+  bramptonWay,
+} from '../../client/src/three/regional/bramptonEdges'
+import { bramptonSouthWay, southPosts, southTrees } from '../../client/src/three/regional/bramptonSouthEdges'
 import { homePaths } from '../../client/src/three/regional/homePlan'
 import { parkedCars } from '../../client/src/three/regional/parkingPlan'
 import { nearest, streetClear } from '../../client/src/three/streetPlan'
@@ -56,5 +62,25 @@ test('Both footways and the lane between the parked cars stay open', () => {
           'footway at ' + [i, s, side]
         )
     }
+  }
+})
+
+test('The posts and trees by Fairfax Road stand on the grass and leave the footway open', () => {
+  const south = region.roads.find((f) => f.id === bramptonSouthWay)!
+  const [a, b] = south.points.slice(-2)
+  const d = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    dx = (b[0] - a[0]) / d,
+    dz = (b[1] - a[1]) / d
+  for (const [x, z] of [...southPosts, ...southTrees.map((tree) => tree.at)]) {
+    assert.equal(streetClear(x, z, 0.33), false, 'open at ' + [x, z])
+    const out = (x - a[0]) * -dz + (z - a[1]) * dx,
+      along = (x - a[0]) * dx + (z - a[1]) * dz
+    assert.ok(Math.abs(out) > 3.1 && Math.abs(out) < 3.9, 'off the grass at ' + [x, z])
+    assert.ok(along > 3.2 && along < d - 4, 'at a junction ' + [x, z])
+    const side = Math.sign(out) * 4.8
+    assert.ok(
+      streetClear(a[0] + dx * along - dz * side, a[1] + dz * along + dx * side, 0.46),
+      'narrow at ' + [x, z]
+    )
   }
 })
