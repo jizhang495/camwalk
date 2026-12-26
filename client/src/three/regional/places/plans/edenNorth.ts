@@ -123,6 +123,7 @@ export default {
     ...guards(yard).solids,
     ['shelter', box(0, shelter.long, shelter.recess, shelter.deep), 3.2],
     ['shelter-store', box(0, shelter.piers[0], 0, shelter.recess), 3],
+    ['shelter-end', box(shelter.long - 0.2, shelter.long, 0, shelter.recess), 3],
     ...shelter.piers.slice(1).map((s, i): [string, ReturnType<typeof post>, number] => ['shelter-pier-' + i, box(s - 0.2, s + 0.2, 0, 0.4), 3]),
     ...containers.map(({ at, yaw }, i): [string, ReturnType<typeof post>, number] => ['container-' + i, plot(at, yaw, 1.26, 0.98), 1.3]),
     ...[...bollards.steel, ...bollards.black].map((p, i): [string, ReturnType<typeof post>, number] => ['bollard-' + i, post(p, 0.16), 1]),

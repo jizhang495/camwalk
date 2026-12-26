@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
-import { guards, parked, type Yard } from '../../yardPlan'
+import { bushes, guards, parked, plot, type Yard } from '../../yardPlan'
 
 // The ground round the Grafton West car park: the court at the west end of Fitzroy Lane, Salmon Lane
 // behind the gardens of Maids' Causeway, and the fronts of 7 to 12 Fair Street.
@@ -58,5 +58,11 @@ export default {
     [828.6, -353.2, 5.6, 3.4],
   ],
   walls: guards(yard).walls,
-  solids: guards(yard).solids,
+  solids: [
+    ...guards(yard).solids,
+    ...bushes(yard),
+    // Corner and end of the hedge along the car park, where its leaves reach past the line
+    ['hedge-corner', plot([849.4, -363.3], 0, 1.4, 1.4), 1.3],
+    ['hedge-end', plot([850.5, -352.9], 0, 1.3, 0.9), 1.3],
+  ],
 } satisfies PlacePlan

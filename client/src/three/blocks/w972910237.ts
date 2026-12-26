@@ -135,7 +135,8 @@ const model: BuildingDetail = {
         for (let i = 0; i < 6; i++) panes(k, (l * (i + 0.5)) / 6, 6, 0.02, 1.8, 1.3, 2, 1, white)
       })
       for (let i = 2; i < 8; i++) {
-        const [a, b] = [ring[i], ring[(i + 1) % 8]],
+        // The party wall stands 2 cm inside that of 19 to 29.
+        const [a, b] = [ring[i], ring[(i + 1) % 8]].map(([x, d]): Vec2 => [i === 7 ? x + 0.02 : x, d]),
           l = len(a, b)
         if (i === 7) profile(k, a, b, base, [[0, low], [l - strip, low], [l - strip, high], [l, high]], brick)
         else {

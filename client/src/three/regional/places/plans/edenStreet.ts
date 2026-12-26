@@ -1,7 +1,9 @@
 import type { Vec2 } from '../../../../geo'
 import { boards, laneWall } from '../../edenBackwayPlan'
+import { yards } from '../../edenYards'
 import type { PlacePlan } from '../../places'
 import { wayFrame, type Edge } from '../../sturtonEdges'
+import { bushes, guards } from '../../yardPlan'
 
 // Eden Street between Elm Street and the paved end at Fitzroy Street, with the garden walls
 // and forecourts of the saw-tooth houses on the Backway.
@@ -116,6 +118,8 @@ export default {
     ...boards.map((b, i): [string, Vec2[], number, number] => ['garden-boards-' + i, b, 0.12, 1.8]),
   ],
   solids: [
+    ...guards(yards).solids,
+    ...bushes(yards),
     [
       'stinkpipe',
       [
