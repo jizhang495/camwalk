@@ -57,6 +57,7 @@ import { davyRings } from './davyPlan'
 import { storeyRings } from './storeyPlan'
 import { corrieRings } from './corriePlan'
 import { shopRings } from './cromwellShopsPlan'
+import { anLacRing } from './anLacPlan'
 import { hawkesRing } from './hawkesPlan'
 import { linnettCeilings, sturtonRings } from './sturtonHallsPlan'
 import { doors, toMap, type UV } from './rayDolbyDecks'
@@ -269,6 +270,9 @@ for (const [id, outline] of honeyRings) openRings.set(id, outline)
 for (const [id, outline] of officeRings) openRings.set(id, outline)
 // Car ports below the flats of Honey Hill Mews.
 for (const [id, outline] of mewsRings) openRings.set(id, outline)
+
+// The walls of An Lac House stand back under wide eaves, which the map takes for its outline.
+openRings.set('w133058848', anLacRing)
 
 /** Upper storeys and door canopies above open ground, as ceilings for the camera. */
 export const overhead: { roof: Vec2[]; low: number; high: number }[] =

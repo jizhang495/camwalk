@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Vinery Store",
+      "address": "4 Vinery Way, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7818869",
+      "windows": "Costcutter on white, Vinery Store on green and a Post Office oval on white over a dark glazed front, a brick pier with a cash machine and panels at the right, on 20 December 2017."
+    }
+  ],
+  "issues": [
+    "The map names KP Convenience Store. No photograph shows that sign, so the model keeps the signs of December 2017. On 29 March 2008 they read Vinery Stores and Post Office.",
+    "The backs of the shop and of the flat rooms behind it are not seen. Their windows and doors are an estimate."
+  ],
+  "lastVerified": "2026-12-26"
+}
