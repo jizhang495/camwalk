@@ -11,7 +11,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/6671284, mostly behind trees. The bays of the deck are in
 // https://www.geograph.org.uk/photo/1624126. The low store at the south end is known only from
 // the 1 m survey, so its door is an estimate.
-const brick: Bands = [[99, coat('gault:#b0894c')]]
+const brick: Bands = [[99, coat('gault:#a98f5b')]]
 
 const model: BuildingDetail = {
   id: 'w106102734',

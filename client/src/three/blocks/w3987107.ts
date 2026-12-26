@@ -12,7 +12,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/7826237 (N Chadwick, 16 July 2023).
 // The yard gates are in https://www.geograph.org.uk/photo/1624126 (18 December 2009).
 // What stands below the landing is not visible in them. The brick store there is an estimate.
-const bricks = coat('gault:#b0894c'),
+const bricks = coat('gault:#a98f5b'),
   brick: Bands = [[99, bricks]]
 const cap = '#8f7b58',
   tread = '#a5a39b'
@@ -48,7 +48,7 @@ const model: BuildingDetail = {
           k.box(w / 2, 1.83, -0.11, w, 0.07, 0.27, cap)
         })
         k.box((gable + 39.8) / 2, 0.27, -0.35, 39.8 - gable, 3.05, 0.02, cap)
-        for (let i = 0; i <= 8; i++) k.box(Math.min(39.72, gable + 4.62 * i), 0.27, -0.72, 0.11, 3.05, 0.98, '#a08150')
+        for (let i = 0; i <= 8; i++) k.box(Math.min(39.72, gable + 4.62 * i), 0.27, -0.72, 0.11, 3.05, 0.98, '#9a8354')
         wall(k, s, [gable, -1.25], [gable, -0.12], { tops: 1.8, bands: brick, base: -1.25 })
         wall(k, s, [39.8, -0.12], [39.8, -1.25], { tops: 1.8, bands: brick, base: -1.25 })
         stair(k, s, ground)

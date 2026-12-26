@@ -129,7 +129,7 @@ export const verge: Vec2[] = [
   [1154.3, -124.4],
 ]
 /** Foot of the steps to the deck, from the gap in the wall. */
-export const apron: Vec2[] = [road(18.7, 4.7), road(20.7, 4.7), [1175.2, -164.9], [1176.8, -165.6], [1178.2, -157.5], [1174.2, -156.7]]
+export const apron: Vec2[] = [road(18.7, 4.7), road(20.7, 4.7), [1175.2, -164.9], [1176.8, -165.6], [1178.2, -157.5], [1178.4, -156.4], [1172.2, -155.6]]
 
 export default {
   bounds: [1093, -216, 1220, -117],

@@ -29,18 +29,18 @@ import type { BuildingDetail } from './types'
 // Openings were placed along both fronts by perspective from the 2026 picture. The heights come from
 // the same picture against the 1 m survey. The yard inside its walls and the flat roofs are estimates.
 const black = coat('painted:#292a2e'),
-  red = coat('brick:#76473a'),
+  red = coat('brick:#684533'),
   gault = coat('gault:#94805c'),
-  crimson = coat('painted:#6d1a30'),
+  crimson = coat('painted:#551729'),
   slates = coat('slate:#6a6c70'),
   felt = coat('felt:#4a4b4d')
 const paint = '#26272b',
   dark = '#17181a',
   blackBrick = 'paintedStock:#292a2e',
-  wine = '#651628'
+  wine = '#481424'
 const level = { plinth: 0.68, string: 3.75, sill: 4.05, head: 5.98, band: 6.95, top: 7.55 }
 const front: Bands = [
-  [level.plinth, coat('painted:#651628')],
+  [level.plinth, coat('painted:#481424')],
   [level.string, black],
   [level.band, red],
   [99, crimson],
@@ -82,7 +82,7 @@ function pier(k: Kit, x: number) {
 function dress(k: Kit, w: number, l = 0, r = 0) {
   const x = w / 2 + (r - l) / 2,
     wide = w + l + r
-  const course = coat('brick:#673c31').tint
+  const course = coat('brick:#5a3a2e').tint
   k.box(x, 3.8, 0.02, wide, 0.09, 0.09, course)
   k.box(x, 3.88, 0.03, wide, 0.07, 0.12, course)
   k.box(x, 6.3, 0.012, wide, 0.075, 0.06, course)
@@ -249,7 +249,7 @@ function mainRoof(k: Kit, s: Site) {
   ])
     k.rod(m[0], m[1] + 0.01, m[2], n[0], n[1] + 0.03, n[2], 0.06, '#6d6b69', 6)
   // One stack at the end of the ridge, the other on the wall beside No. 169.
-  const brick = coat('brick:#76473a')
+  const brick = coat('brick:#684533')
   stack(k, { x: 2.3, z: -3, wide: 0.95, long: 1.15, low: 7.2, top: 10.35, pots: 3, brick, clay: '#9e4a35' })
   for (const z of [-3.35, -3, -2.65]) k.cyl(2.62, 10.55, z, 0.09, 0.11, 0.4, '#9e4a35', 8)
   stack(k, { x: 15.9, z: -5.45, wide: 0.75, long: 1, low: 6.2, top: 9.7, pots: 2, brick, clay: '#9e4a35' })

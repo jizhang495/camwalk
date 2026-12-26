@@ -81,5 +81,5 @@ export const flatsRings: [id: string, ring: Vec2[]][] = [
 export const underDecks: Vec2[][] = [
   [atFazeley(-1.95, -8.6), atFazeley(end(fazeley), -8.6), atFazeley(end(fazeley), -12), atFazeley(-1.95, -12)],
   [atAmblecote(0.2, -6.7), atAmblecote(31.4, -6.7), atAmblecote(31.4, -9.8), atAmblecote(0.2, -9.8)],
-  [atFazeley(-1.95, 0), atFazeley(3, 0), atFazeley(3, -4.4), atFazeley(-1.95, -4.4)],
+  [atFazeley(-1.95, 0), atFazeley(3, 0), atFazeley(3, -8.6), atFazeley(-1.95, -8.6)],
 ]

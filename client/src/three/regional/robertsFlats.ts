@@ -17,7 +17,7 @@ import { half, type Range } from './robertsFlatsPlan'
 export const datum = 6.75
 export const storeys = { first: 2.5, deck: 5.02, third: 7.4 }
 const slopeOf = 0.42
-const bricks = coat('gault:#b0894c'),
+const bricks = coat('gault:#a98f5b'),
   brick: Bands = [[99, bricks]]
 const slates = coat('slate:#54565b')
 export const white = '#e7e5dc',
@@ -129,7 +129,7 @@ function windows(k: Kit, s: Site, b: Block, eaves: number, base: number) {
       ops.push(opening(c + t, 0.94, first + 0.2, deck - 0.14, 0.08))
     }
   }
-  const boxes = middles.map((c) => opening(c, 1.86, deck + 0.05, third - 0.32, 0.12, dim('#b0894c', 0.6)))
+  const boxes = middles.map((c) => opening(c, 1.86, deck + 0.05, third - 0.32, 0.12, dim('#a98f5b', 0.6)))
   const french = middles.map((c) => {
     const low = Math.max(0.05, b.ground(b.start + c, 'windows') + 0.05)
     return opening(c, 1.86, low, first - 0.26, 0.08)
