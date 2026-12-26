@@ -9,7 +9,7 @@ const model: BuildingDetail = {
   id: 'w172029695',
   name: 'Stephen Perse sports and learning building, south-west part',
   partOf: 'w172029694',
-  view: [547.5, 757, 554, 754.5, 9],
+  view: [551.2, 762.65, 555.9, 758.5, 7],
   wall: court,
   roof: 'matte:#4d5052',
   eaves: 13.6,

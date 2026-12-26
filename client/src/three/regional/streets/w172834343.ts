@@ -11,8 +11,8 @@ import type { StreetStudy } from '../streetStudies'
 // Seen: geograph 1581851, 1581853 and 1614633 of 19 February 2009, 3982426 of
 // 14 May 2014, 6715153 of 11 August 2017, 6382899 of 3 February 2020, 6606649 of
 // 17 September 2020, 6930758 of 12 August 2021 and 7939438 of 30 November 2024.
-// Estimates: the backs, the heights of the low utility rooms by the service road
-// and the front of the block south of Pemberton Terrace.
+// Estimates: the backs and the front of the block south of Pemberton Terrace.
+// The 2017 school wing on Union Road has its own model in w172029686.
 const grey = 'gault:#9b8d74'
 const brown = 'gault:#93866f'
 const slate = 'slate:#5d5f64'
@@ -459,22 +459,6 @@ export default {
           { at: [13.6, 33.4, 0, 10.7], eaves: 6.6, ridge: 8.6 },
         ],
         walls: { 8: ['.ww.w.wwwwwww', '.d...dwwwwwww'], 9: ['...'] },
-      },
-    ],
-    [
-      'w172029686',
-      'studentRooms',
-      {
-        ...school,
-        front: 2,
-        floors: 1,
-        eaves: 3.2,
-        ridge: 3.2,
-        roof: 'flat',
-        parapet: 0.35,
-        walls: { 2: ['.d.s..s...'] },
-        usual: ['.'],
-        door: '#2f93a0',
       },
     ],
     ['w172029676', 'studentRooms', { ...school, front: 0, floors: 2, eaves: 6.2, ridge: 7.7 }],

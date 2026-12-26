@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Stephen Perse sports and learning building, west wing",
+      "address": "Union Road, Cambridge CB2 1HF",
+      "source": "https://cdcstudio.co.uk/projects/stephen-perse-foundation/",
+      "windows": "CDC Studio’s street elevation shows buff brick, deep window reveals and stepped upper storeys. The lower link faces Union Road beside the older school."
+    },
+    {
+      "name": "Replacement of the administration and corridor block, 2015",
+      "source": "https://democracy.cambridge.gov.uk/ieDecisionDetails.aspx?AIId=15194"
+    },
+    {
+      "name": "Environment Agency 1 m surface survey, TL4555, 11 December 2019",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178"
+    }
+  ],
+  "issues": [
+    "The old map strip ends just behind the rebuilt street wall. The model and walking outline follow the measured ranges behind it.",
+    "The individual window and door positions, rear elevations and joins to the older school are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

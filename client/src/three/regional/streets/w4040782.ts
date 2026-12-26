@@ -206,6 +206,9 @@ export default {
           {
             edge: 9,
             at: [5.9, 11.7, 17.5, 23.4],
+            // The flights project well into the old line of flags. Follow
+            // the narrower carriageway here and carry the paving to it.
+            footway: 3.81,
             eaves: 5.7,
             ridge: 7.7,
             each: {
@@ -238,7 +241,10 @@ export default {
                 heads: [3.5, 7],
                 tall: [2, 1.8],
                 stack: 'far',
-                garden: 'rail',
+                // No room for a rail between the steps and the walk.
+                // The approach starts on the flags outside the bottom tread.
+                garden: 'open',
+                paving: 'flags',
               },
             },
           },
