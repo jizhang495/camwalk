@@ -146,6 +146,7 @@ const southPair: HomeChange = {
   pots: 6,
   gutter: '#e4e2da',
   porch: 'recess',
+  stepColour: '#8e4a38',
   bay: {
     shape: 'canted',
     storeys: 2,
@@ -525,10 +526,11 @@ export default {
       pots: 6,
       gutter: '#e4e2da',
       porch: 'recess',
+      stepColour: '#8e4a38',
       bay: {
         top: 'roof',
-        wide: 3,
-        out: 0.7,
+        wide: 2.8,
+        out: 0.6,
         lights: 4,
         apron: 'render:#e4ddc8',
         base: 'render:#e4ddc8',
@@ -736,6 +738,7 @@ export default {
       pots: 2,
       gutter: '#e9e7e0',
       porch: 'recess',
+      stepColour: '#8e4a38',
       bay: {
         shape: 'square',
         storeys: 2,
@@ -787,8 +790,8 @@ export default {
         shape: 'canted',
         storeys: 2,
         top: 'roof',
-        wide: 2.9,
-        out: 0.65,
+        wide: 2.8,
+        out: 0.6,
         lights: 3,
         apron: 'render:#e9e7df',
         base: 'brick:#7b4f40',
@@ -894,7 +897,7 @@ export default {
       ridge: 7.55,
       depth: 7.2,
       homes: [
-        ['w170441317', 'L', { cover: 'concrete:#7b403a', crest: '#7b403a', drive: 'front', paint: '#b08a4a' }],
+        ['w170441317', 'L', { cover: 'concrete:#713f38', crest: '#713f38', drive: 'front', paint: '#b08a4a' }],
         [
           'w430040705',
           'R',
