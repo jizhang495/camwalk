@@ -76,9 +76,12 @@ function run(id: string, line: Vec2[], depth: number, height: number): Guard[] {
   return line.slice(1).flatMap((b, i) => {
     const a = line[i],
       n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 4))
-    const at = (t: number): Vec2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
-    return Array.from({ length: n }, (_, j) => ({
-      ...boundarySpan(at(j / n), at((j + 1) / n), depth),
+    const cuts = Array.from({ length: n + 1 }, (_, j): Vec2 => {
+      const t = j / n
+      return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+    })
+    return cuts.slice(1).map((to, j) => ({
+      ...boundarySpan(cuts[j], to, depth),
       id: id + '-' + i + '-' + j,
       height,
     }))

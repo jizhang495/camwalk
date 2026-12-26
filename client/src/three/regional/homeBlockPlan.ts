@@ -852,9 +852,37 @@ function extent(f: Feature) {
   }
   return e
 }
+// Each block looks for the streets and houses round it. Sort the lists of the whole map
+// into squares of 128 m once, by their numbers.
+const squares = new Map<Feature[], Map<number, number[]>>()
+function* squaresOf([x0, x1, z0, z1]: [number, number, number, number], r = 0) {
+  for (let i = Math.floor((x0 - r) / 128); i <= Math.floor((x1 + r) / 128); i++)
+    for (let j = Math.floor((z0 - r) / 128); j <= Math.floor((z1 + r) / 128); j++) yield i * 65536 + j
+}
+function sorted(list: Feature[]) {
+  let index = squares.get(list)
+  if (!index) {
+    squares.set(list, (index = new Map()))
+    for (let n = 0; n < list.length; n++)
+      for (const key of squaresOf(extent(list[n]))) {
+        const square = index.get(key)
+        if (square) square.push(n)
+        else index.set(key, [n])
+      }
+  }
+  return index
+}
 function near(site: Feature, list: Feature[], r: number) {
-  const [x0, x1, z0, z1] = extent(site)
-  return list.filter((f) => {
+  const own = extent(site)
+  const [x0, x1, z0, z1] = own
+  let candidates = list
+  if (list === region.buildings || list === region.roads) {
+    const index = sorted(list)
+    const found = new Set<number>()
+    for (const key of squaresOf(own, r)) for (const n of index.get(key) ?? []) found.add(n)
+    candidates = [...found].sort((a, b) => a - b).map((n) => list[n])
+  }
+  return candidates.filter((f) => {
     const e = extent(f)
     return f !== site && e[0] < x1 + r && e[1] > x0 - r && e[2] < z1 + r && e[3] > z0 - r
   })

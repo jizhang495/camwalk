@@ -66,6 +66,22 @@ function railBetween([x, z]: Vec2, [u, v]: Vec2, level: number) {
       left(ax, az, bx, bz, x, z) !== left(ax, az, bx, bz, u, v)
   )
 }
+// Benches, posts and planters by square of 4 m, each with the room a walker needs round it.
+const furniture = new Map<number, typeof streetObstacles>()
+const furnished = (x: number, z: number) => Math.floor(x / 4) * 65536 + Math.floor(z / 4)
+function placeFurniture() {
+  for (const f of streetObstacles) {
+    const [x, z] = f.pos,
+      reach = f.r + 0.46
+    for (let i = Math.floor((x - reach) / 4); i <= Math.floor((x + reach) / 4); i++)
+      for (let j = Math.floor((z - reach) / 4); j <= Math.floor((z + reach) / 4); j++) {
+        const list = furniture.get(i * 65536 + j)
+        if (list) list.push(f)
+        else furniture.set(i * 65536 + j, [f])
+      }
+  }
+}
+type Clear = (x: number, z: number) => boolean
 type Scratch = {
   prev: Int8Array
   score: Int32Array
@@ -80,6 +96,7 @@ const corner = 40,
   yard = 400
 
 export function navigationGrid() {
+  if (!furniture.size) placeFurniture()
   const tiles: Uint8Array[] = new Array(cols * rows)
   const lowerTiles = new Map<number, Uint8Array>()
   const centres = new Map<number, Vec2>()
@@ -297,13 +314,27 @@ export function navigationGrid() {
     return best < 0 ? beyond : best
   }
   function openDiagonal(a: number, b: number) {
-    return narrow.has(a) && narrow.has(b) && openStep(a, b, (x, z) => streetClear(x, z, 0.47))
+    return narrow.has(a) && narrow.has(b) && traced(diagonals, a, b, (x, z) => streetClear(x, z, 0.47))
   }
   const clearStep = (a: number, b: number) =>
-    openStep(a, b, (x, z) => clearAt(x, z, 0.47, a >= count && b >= count))
+    traced(steps, a, b, (x, z) => clearAt(x, z, 0.47, a >= count && b >= count))
+  // Searches come past the same narrow places again and again. Keep what was found there:
+  // two bits for each direction and level, for a step that was traced and one that is open.
+  const diagonals = new Map<number, number>(),
+    steps = new Map<number, number>()
+  function traced(found: Map<number, number>, a: number, b: number, clear: Clear) {
+    const known = found.get(a) ?? 0,
+      dir = edges.indexOf((b % count) - (a % count))
+    if (dir < 0) return openStep(a, b, clear)
+    const bit = 1 << (2 * dir + (b >= count ? 16 : 0))
+    if (known & bit) return (known & (bit << 1)) !== 0
+    const open = openStep(a, b, clear)
+    found.set(a, known | bit | (open ? bit << 1 : 0))
+    return open
+  }
   // Between the corners of two benches, neither cardinal neighbour is free.
   const openCorner = (a: number, b: number) => stacked.has(tile(a % count)) && clearStep(a, b)
-  function openStep(a: number, b: number, clear: (x: number, z: number) => boolean) {
+  function openStep(a: number, b: number, clear: Clear) {
     const [x, z] = point(a),
       [u, v] = point(b)
     for (let i = 1; i < 9; i++) {
@@ -311,9 +342,11 @@ export function navigationGrid() {
         Z = z + ((v - z) * i) / 9
       if (
         !clear(X, Z) ||
-        streetObstacles.some(
-          (f) => Math.abs(X - f.pos[0]) < f.r + 0.46 && Math.hypot(X - f.pos[0], Z - f.pos[1]) < f.r + 0.46
-        )
+        furniture
+          .get(furnished(X, Z))
+          ?.some(
+            (f) => Math.abs(X - f.pos[0]) < f.r + 0.46 && Math.hypot(X - f.pos[0], Z - f.pos[1]) < f.r + 0.46
+          )
       )
         return false
     }

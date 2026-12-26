@@ -2076,9 +2076,15 @@ let mapped: (Surroundings & { sites: Map<string, Feature>; taken: Set<string> })
 function surroundings() {
   if (mapped) return mapped
   const ways = [...region.roads, ...city.roads]
+  let wallGrid: Grid | undefined, wayGrid: Grid | undefined
   return (mapped = {
-    walls: gridOf(region.buildings, wallSegments, 1),
-    ways: gridOf(ways, waySegments, 9),
+    // Only a home that is planned looks at these.
+    get walls() {
+      return (wallGrid ??= gridOf(region.buildings, wallSegments, 1))
+    },
+    get ways() {
+      return (wayGrid ??= gridOf(ways, waySegments, 9))
+    },
     roads: roadIndex(),
     paths: new Set(
       ways
@@ -2090,30 +2096,31 @@ function surroundings() {
     taken: new Set(models.map((m) => m.id)),
   })
 }
-const layers = ({ row, change }: Pick<Entry, 'row' | 'change'>): HomeChange[] => [
-  homeTypes[row.type],
-  row,
-  ...Object.values(row.each ?? {}),
-  ...(change ? [change, ...Object.values(change.each ?? {})] : []),
-]
+const rowLayers = (row: HomeRow): HomeChange[] => [homeTypes[row.type], row, ...Object.values(row.each ?? {})]
+const ownLayers = (change?: HomeChange): HomeChange[] =>
+  change ? [change, ...Object.values(change.each ?? {})] : []
 /** How far the pieces of a home can stand from its outline. The garden ends at the street in front. */
-function reachOf(entry: Pick<Entry, 'row' | 'change'>) {
+function reachOf(layers: HomeChange[]) {
   let reach = 32
-  const include = (...points: Vec2[]) => {
-    for (const [u, v] of points) reach = Math.max(reach, Math.hypot(u, v) + 5)
-  }
-  for (const { drive, plot, add, fences, yard } of layers(entry)) {
+  for (const { drive, plot, add, fences, yard } of layers) {
     if (drive === 'garage') reach = Math.max(reach, 50)
-    if (plot) include([5, plot])
-    if (yard) include([5, yard.deep])
-    for (const { at } of add ?? []) include([at[0], at[2]], [at[1], at[2]], [at[0], at[3]], [at[1], at[3]])
-    for (const [, a, b] of fences ?? []) include(a, b)
+    if (plot) reach = Math.max(reach, Math.hypot(5, plot) + 5)
+    if (yard) reach = Math.max(reach, Math.hypot(5, yard.deep) + 5)
+    for (const { at } of add ?? [])
+      for (const u of [at[0], at[1]])
+        for (const v of [at[2], at[3]]) reach = Math.max(reach, Math.hypot(u, v) + 5)
+    for (const [, a, b] of fences ?? [])
+      reach = Math.max(reach, Math.hypot(a[0], a[1]) + 5, Math.hypot(b[0], b[1]) + 5)
   }
   return reach
 }
 function boxOf(points: Vec2[], reach: number): Box {
   const { u0, u1, v0, v1 } = bounds(points)
   return { west: u0 - reach, east: u1 + reach, north: v0 - reach, south: v1 + reach }
+}
+function* squaresOf({ west, east, north, south }: Box) {
+  for (let i = Math.floor(west / 128); i <= Math.floor(east / 128); i++)
+    for (let j = Math.floor(north / 128); j <= Math.floor(south / 128); j++) yield i * 65536 + j
 }
 
 /**
@@ -2124,6 +2131,8 @@ function boxOf(points: Vec2[], reach: number): Box {
  */
 export class Homes {
   private list: Entry[] = []
+  /** Numbers of the homes which can have a piece in a square of 128 m, in the order of the list. */
+  private squares = new Map<number, number[]>()
   private byId = new Map<string, Entry[]>()
   private known = new Map<string, HomePlan[]>()
   private attached = new Set<Draft>()
@@ -2141,16 +2150,26 @@ export class Homes {
   constructor(rows: { way: Feature; row: HomeRow }[]) {
     if (!rows.length) return
     const { sites, taken } = surroundings()
-    for (const { way, row } of rows)
+    for (const { way, row } of rows) {
+      const reach = reachOf(rowLayers(row))
       for (const [id, doors = 'L', change] of row.homes) {
         const site = sites.get(id)
         if (!site) throw new Error('Home ' + id + ': the map has no such building in the region')
         if (taken.has(id))
           throw new Error('Home ' + id + ' has a model of its own. Take it off the list of ' + way.id)
-        const entry = { site, way, row, doors, change, box: boxOf(site.points, reachOf({ row, change })) }
+        const box = boxOf(site.points, change ? Math.max(reach, reachOf(ownLayers(change))) : reach)
+        const entry = { site, way, row, doors, change, box }
+        for (const key of squaresOf(box)) {
+          const square = this.squares.get(key)
+          if (square) square.push(this.list.length)
+          else this.squares.set(key, [this.list.length])
+        }
         this.list.push(entry)
-        this.byId.set(id, [...(this.byId.get(id) ?? []), entry])
+        const known = this.byId.get(id)
+        if (known) known.push(entry)
+        else this.byId.set(id, [entry])
       }
+    }
   }
 
   private draft(entry: Entry) {
@@ -2242,10 +2261,18 @@ export class Homes {
     }
     return result
   }
-  private within({ west, east, north, south }: Box) {
-    return this.list.filter(
-      ({ box }) => box.west <= east && box.east >= west && box.north <= south && box.south >= north
-    )
+  private within(place: Box) {
+    const { west, east, north, south } = place
+    const meets = ({ box }: Entry) =>
+      box.west <= east && box.east >= west && box.north <= south && box.south >= north
+    // A search of the whole map goes through the list.
+    if (!(east - west < 2048 && south - north < 2048)) return this.list.filter(meets)
+    const near = new Set<number>()
+    for (const key of squaresOf(place)) for (const n of this.squares.get(key) ?? []) near.add(n)
+    return [...near]
+      .sort((a, b) => a - b)
+      .map((n) => this.list[n])
+      .filter(meets)
   }
   /**
    * The work of near() for a place, or of get() for some buildings, in small steps. A street takes
@@ -2295,7 +2322,10 @@ export class Homes {
   }
   /** Buildings which may have an open ground floor. */
   gaps() {
-    return this.list.filter((e) => layers(e).some((o) => o.passage || o.setBack || o.splay)).map((e) => e.site)
+    const open = (layers: HomeChange[]) => layers.some((o) => o.passage || o.setBack || o.splay)
+    const rows = new Map<HomeRow, boolean>()
+    for (const { row } of this.list) if (!rows.has(row)) rows.set(row, open(rowLayers(row)))
+    return this.list.filter((e) => rows.get(e.row) || open(ownLayers(e.change))).map((e) => e.site)
   }
 
   has(id: string) {

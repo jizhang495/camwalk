@@ -246,46 +246,93 @@ export function occupies(x: number, z: number, f: Feature, r = 0) {
   return inside(x, z, collisionRing(f), r) && !f.holes?.some((h) => inside(x, z, h, 0))
 }
 function cells(features: Feature[], margin = 1, width = 16) {
-  const { add, at } = grid(margin, width)
-  features.forEach(add)
-  return at
+  return grid(features, margin, width).at
 }
-function grid(margin: number, width: number) {
-  const grid = new Map<number, readonly Feature[]>()
+// Most walks see a small part of the map. Note once which blocks of 16 by 16 cells
+// a footprint reaches and list it in the cells of a block on the first question there.
+const across = 16
+function grid(features: Feature[], margin: number, width: number) {
+  type Cells = (readonly Feature[] | undefined)[]
+  const blocks: (Cells | undefined)[] = new Array(128 * 128)
+  const reaching = new Map<number, number[]>()
   const cell = (x: number) => Math.floor(x / width)
-  function add(f: Feature) {
+  const block = (i: number, j: number) => ((i >> 4) + 64) * 128 + (j >> 4) + 64
+  // First and last cell along X, then along Z.
+  const spans = new Int16Array(features.length * 4)
+  function span(f: Feature, to: Int16Array, at: number) {
     // Scan the ring once. Long river polygons can cover thousands of cells.
     let west = Infinity,
       north = Infinity,
       east = -Infinity,
       south = -Infinity
     for (const [x, z] of collisionRing(f)) {
-      west = Math.min(west, x)
-      north = Math.min(north, z)
-      east = Math.max(east, x)
-      south = Math.max(south, z)
+      if (x < west) west = x
+      if (x > east) east = x
+      if (z < north) north = z
+      if (z > south) south = z
     }
+    to[at] = cell(west - margin)
+    to[at + 1] = cell(east + margin)
+    to[at + 2] = cell(north - margin)
+    to[at + 3] = cell(south + margin)
+  }
+  for (let n = 0; n < features.length; n++) {
+    span(features[n], spans, n * 4)
+    const lastX = spans[n * 4 + 1] >> 4,
+      lastZ = spans[n * 4 + 3] >> 4
+    for (let i = spans[n * 4] >> 4; i <= lastX; i++)
+      for (let j = spans[n * 4 + 2] >> 4; j <= lastZ; j++) {
+        const key = block(i * across, j * across)
+        const list = reaching.get(key)
+        if (list) list.push(n)
+        else reaching.set(key, [n])
+      }
+  }
+  /** Adds a feature to its cells in the block that begins at this cell. */
+  function list(f: Feature, spans: Int16Array, at: number, cells: Cells, west: number, north: number) {
     // Most cells contain just one feature. Share that list along the
     // whole road or river and only copy where footprints overlap.
     const single = [f]
-    const lastX = cell(east + margin),
-      firstZ = cell(north - margin),
-      lastZ = cell(south + margin)
-    for (let x = cell(west - margin); x <= lastX; x++)
-      for (let z = firstZ; z <= lastZ; z++) {
-        const key = x * 2048 + z
-        const bucket = grid.get(key)
-        grid.set(key, bucket ? bucket.concat(single) : single)
+    const lastX = Math.min(spans[at + 1], west + across - 1),
+      firstZ = Math.max(spans[at + 2], north),
+      lastZ = Math.min(spans[at + 3], north + across - 1)
+    for (let i = Math.max(spans[at], west); i <= lastX; i++)
+      for (let j = firstZ; j <= lastZ; j++) {
+        const n = (i - west) * across + j - north
+        const bucket = cells[n]
+        cells[n] = bucket ? bucket.concat(single) : single
       }
   }
-  return { add, at: (x: number, z: number) => grid.get(cell(x) * 2048 + cell(z)) }
+  function open(i: number, j: number) {
+    const key = block(i, j)
+    const known = blocks[key]
+    if (known) return known
+    const cells: Cells = (blocks[key] = new Array(across * across).fill(undefined))
+    for (const n of reaching.get(key) ?? [])
+      list(features[n], spans, n * 4, cells, (i >> 4) * across, (j >> 4) * across)
+    return cells
+  }
+  const own = new Int16Array(4)
+  return {
+    add(f: Feature) {
+      span(f, own, 0)
+      for (let i = own[0] >> 4; i <= own[1] >> 4; i++)
+        for (let j = own[2] >> 4; j <= own[3] >> 4; j++)
+          list(f, own, 0, open(i * across, j * across), i * across, j * across)
+    },
+    at(x: number, z: number) {
+      const i = cell(x),
+        j = cell(z)
+      if (!(i >= -1024 && i < 1024 && j >= -1024 && j < 1024)) return
+      return (blocks[block(i, j)] ?? open(i, j))[(i & 15) * across + (j & 15)]
+    },
+  }
 }
 // The gardens of thousands of homes are planned as somebody comes near them.
 // Add those of a square of 32 m on the first question about a place in it.
 const homeSquare = 32
 function withHomes(features: Feature[]) {
-  const { add, at } = grid(1, 16)
-  features.forEach(add)
+  const { add, at } = grid(features, 1, 16)
   const added = new Set<Feature>()
   const ready = new Uint8Array(512 * 512)
   return (x: number, z: number) => {

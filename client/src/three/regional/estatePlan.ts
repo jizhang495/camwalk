@@ -146,7 +146,11 @@ export function planFlats(site: Feature): Flats {
   const [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11] = ring
   const bridge = [p10, p3, p4, p9]
   const near = region.buildings.filter(
-    ({ id, points: [p] }) => id !== site.id && Math.hypot(p[0] - a[0], p[1] - a[1]) < 80
+    ({ id, points: [p] }) =>
+      Math.abs(p[0] - a[0]) < 80 &&
+      Math.abs(p[1] - a[1]) < 80 &&
+      id !== site.id &&
+      Math.hypot(p[0] - a[0], p[1] - a[1]) < 80
   )
   const taken = (p: Vec2, q: Vec2) => {
     // Just outside the wall, at a quarter, a half and three quarters.
