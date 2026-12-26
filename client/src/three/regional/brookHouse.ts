@@ -25,9 +25,9 @@ import { bay, brook, low, wings } from './seymourPlan'
 
 // Brook House: three wings of two storeys under pantiles, with flat day rooms before the south
 // gable and a glazed veranda beside it. Sources and estimates are in blocks/w133619933.ts.
-const brick = coat('gault:#b98f63'),
-  tiles: Coat = { tint: 'pantile:#8c8378', gain: 1, scale: 1 },
-  ridgeTile = '#6b6258',
+const brick = coat('gault:#a17c59'),
+  tiles: Coat = { tint: 'pantile:#7e837e', gain: 1, scale: 1 },
+  ridgeTile = '#6a655c',
   felt = '#77777a',
   board = '#44464a',
   grey = '#c9cbc9',

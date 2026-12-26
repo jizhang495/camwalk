@@ -1,6 +1,6 @@
 import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { coat } from './homeFinish'
+import { coat, type Coat } from './homeFinish'
 import { inFront, ridge, type Gap } from './romseyLandmarkParts'
 import { letters } from './romseyShopParts'
 import {
@@ -26,10 +26,10 @@ import { health, inset } from './seymourPlan'
 
 // Brookfields Health Centre: one storey of red brick under broad tiled slopes that hide a flat
 // middle. Sources and estimates are in blocks/w132833291.ts.
-const brick = coat('brick:#9b5240'),
-  tiles = coat('concrete:#6f665b'),
-  mossy = coat('concrete:#6a6842'),
-  hipTile = '#625a50',
+const brick: Coat = { ...coat('brick:#9a6650'), scale: 1.2 },
+  tiles = coat('concrete:#5f574e'),
+  mossy = coat('concrete:#504a2b'),
+  hipTile = '#7a7063',
   foot = -0.75
 const line: Eaves = { board: white, gutter: '', soffit: '#d8d6cd', over: inset, high: 0.2 }
 const eave = 2.55,
@@ -257,7 +257,13 @@ export function paintBrookfieldsCentre(k: Kit, site: Feature) {
       tiles
     )
     const hip = (u: number, d: number, su: number, sd: number, deep: number) =>
-      ridge(k, [u, d, eave], [u + su * deep, d + sd * deep, rise(deep)], hipTile, 0.08)
+      ridge(
+        k,
+        [u + su * 0.1, d + sd * 0.1, eave + 0.03],
+        [u + su * deep, d + sd * deep, rise(deep)],
+        hipTile,
+        0.08
+      )
     hip(0, 0, 1, 1, 3)
     hip(W, 0, -1, 1, 2.85)
     hip(E, S, -1, 1, 5.75)
@@ -267,15 +273,15 @@ export function paintBrookfieldsCentre(k: Kit, site: Feature) {
     hip(P.w, P.s, 1, 1, 2.2)
     const crest = (a: Vec2, b: Vec2, deep: number) =>
       ridge(k, [...a, rise(deep)], [...b, rise(deep)], hipTile, 0.08)
-    crest([3, 4.6], [3, 40.4], 3)
+    crest([3, 6.6], [3, N - 3], 3)
     crest([4.95, 4.95], [W - 4.95, 4.95], 4.95)
-    crest([W - 2.85, 5.2], [W - 2.85, 24.9], 2.85)
-    crest([4.6, N - 3], [16.6, N - 3], 3)
+    crest([W - 2.85, 6.7], [W - 2.85, 24.9], 2.85)
+    crest([3, N - 3], [17.1, N - 3], 3)
     crest([E - 5.75, S + 5.75], [E - 5.75, N - 5.75], 5.75)
     crest([P.w + 2.2, P.s + 2.2], [P.w + 2.2, P.n - 2.2], 2.2)
     crest([P.w + 2.2, P.n - 2.2], [P.e - 2.2, P.n - 2.2], 2.2)
-    crest([P.e - 2.2, P.n - 2.2], [P.e - 2.2, 43], 2.2)
-    crest([P.w + 2.2, P.s + 2.2], [1.6, P.s + 2.2], 2.2)
+    crest([P.e - 2.2, P.n - 2.2], [P.e - 2.2, 39.8], 2.2)
+    crest([P.w + 2.2, P.s + 2.2], [2.1, P.s + 2.2], 2.2)
 
     for (const [face, at, span] of [
       ['s', 0, [0, W]],
@@ -301,8 +307,8 @@ export function paintBrookfieldsCentre(k: Kit, site: Feature) {
     k.cyl(21.7, 4.75, -37.4, 0.13, 0.13, 1.5, 'metal:#a3a6a4', 10)
     k.cyl(21.7, 5.53, -37.4, 0.2, 0.17, 0.12, 'metal:#a3a6a4', 10)
     for (const d of [42.6, 44.2, 45.6]) {
-      k.cyl(1.2, level + 0.6, -d, 0.17, 0.17, 1.2, '#9a9482', 8)
-      k.cyl(1.2, level + 1.2, -d, 0.24, 0.24, 0.12, '#8c8675', 8)
+      k.cyl(1.2, level + 0.85, -d, 0.17, 0.17, 1.7, '#9a9482', 8)
+      k.cyl(1.2, level + 1.7, -d, 0.24, 0.24, 0.12, '#8c8675', 8)
     }
     // Air unit in its cage and two tubs by the dental door.
     const y = groundAt(k, site, [6.3, 46.6])

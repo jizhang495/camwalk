@@ -169,7 +169,13 @@ export function side(
       coat,
       gaps: gaps.map(({ at, ...g }) => ({ ...g, x: x(at) })),
       top:
-        typeof top === 'number' ? top : () => top.map(([p, y]): Vec2 => [x(p), y]).sort((p, q) => q[0] - p[0]),
+        typeof top === 'number'
+          ? top
+          : () => {
+              // Read from its right end, so that two heights at one place keep their order.
+              const line = top.map(([p, y]): Vec2 => [x(p), y])
+              return face === 's' || face === 'e' ? line.reverse() : line
+            },
     },
     (w) => more?.(x, w)
   )

@@ -25,9 +25,9 @@ import { hospice, inset, link, office, officeSize, reiss } from './seymourPlan'
 // The former hospice round its garden court, the two ranges of its extension and the office block
 // behind the hospital. Roofs follow the height survey of 11 December 2019. No photograph shows the
 // walls, so bricks, doors and windows are estimates. See blocks/w134014619.ts.
-const brick = coat('gault:#b08a62'),
-  tiles = coat('concrete:#6b5a4c'),
-  cap = '#5b4d42',
+const brick = coat('gault:#a08464'),
+  tiles = coat('concrete:#574a3f'),
+  cap = '#6b5d50',
   foot = -0.7,
   eave = 2.75,
   p = 0.5
@@ -150,7 +150,7 @@ export function paintArthurRank(k: Kit, site: Feature) {
       high = eave + (p * (E - 19.33)) / 2
     crown([mid, 0.7, high], [mid, 33.5, high])
     crown([crest, -5.6, 7.01], [crest, 0.68, 7.01])
-    crown([29, 30.72, 4.86], [35.42, 30.72, 4.86])
+    crown([24.95, 30.72, 4.86], [35.42, 30.72, 4.86])
     for (const [u, d, a, b] of [
       [0, 0, 1, 1],
       [0, N, 1, -1],
