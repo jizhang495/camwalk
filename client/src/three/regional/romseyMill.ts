@@ -1,16 +1,8 @@
 import type { Feature, Vec2 } from '../../geo'
-import { terrain, type Kit } from '../kit'
-import {
-  archBricks,
-  course,
-  downpipe,
-  ground,
-  onLine,
-  side,
-  soldiers,
-  type Item,
-} from './catharineParts'
-import { board, door, eavesBoard, lights, onEdge, verge, type Opening, type Site } from './gwydirParts'
+import type { Kit } from '../kit'
+import { foliage, leafyShrub } from '../plants'
+import { archBricks, course, downpipe, ground, onLine, side, soldiers, type Item } from './catharineParts'
+import { board, eavesBoard, lights, onEdge, verge, type Site } from './gwydirParts'
 import { coat, dim, face, flat, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
 import {
   along,
@@ -40,20 +32,20 @@ import { at, P, slates, soffit } from './rossParts'
 // the sources are in blocks/w132852503.ts.
 
 const mid = (p: Vec2) => (p[0] + p[1]) / 2
-const wallBrick = coat('gault:#a19070'),
-  paleBrick = coat('gault:#b5a988'),
+const wallBrick = coat('gault:#97896f'),
+  paleBrick = coat('gault:#aea485'),
   newBrick = coat('gault:#bf9560'),
   filled = coat('gault:#dccfa6'),
-  red = coat('brick:#b94b2e'),
-  darkRed = coat('brick:#8c4431'),
+  red = coat('brick:#a84e35'),
+  darkRed = coat('brick:#7e4637'),
   brown = coat('brick:#6d3a2f'),
-  slate = coat('slate:#4d5056'),
+  slate = coat('slate:#4b4a4c'),
   brownSlate = coat('slate:#5f5b60')
 const white = '#eceeed',
   black = '#24272c',
   oak = '#332a28',
   boards = '#cfccc1',
-  purple = '#9486b6',
+  purple = '#a094bb',
   clay = '#ab4a33',
   lead = '#9aa1a6'
 const hallBands: [number, Coat][] = [[99, wallBrick]],
@@ -105,23 +97,45 @@ function arched(
       const [l, r, z] = [middle - w / 2, middle + w / 2, -o.deep],
         f = 0.065
       sheet(k, l + 0.02, r - 0.02, low + 0.02, top - 0.02, z + 0.006, 'glass:' + glass)
-      for (const t of [-1, 1]) k.box(middle + t * (w / 2 - f / 2), (low + top - rise) / 2, z + 0.04, f, top - rise - low, 0.08, white)
+      for (const t of [-1, 1])
+        k.box(middle + t * (w / 2 - f / 2), (low + top - rise) / 2, z + 0.04, f, top - rise - low, 0.08, white)
       k.box(middle, low + f / 2, z + 0.04, w, f, 0.081, white)
       for (let i = 1; i < parts; i++)
         k.box(l + (w * i) / parts, (low + top) / 2 - 0.02, z + 0.035, f, top - low - 0.04, 0.07, white)
-      for (let i = 1; i < rows; i++) k.box(middle, low + ((top - low) * i) / rows, z + 0.034, w - 0.1, f, 0.066, white)
+      for (let i = 1; i < rows; i++)
+        k.box(middle, low + ((top - low) * i) / rows, z + 0.034, w - 0.1, f, 0.066, white)
       // The head of the frame follows the arch.
       const R = (w * w) / (8 * rise) + rise / 2,
         n = 4,
         up = (x: number) => top - R + Math.sqrt(R * R - (x - middle) ** 2)
       for (let i = 0; i < n; i++) {
         const [a, b] = [l + (w * i) / n, l + (w * (i + 1)) / n]
-        k.box((a + b) / 2, (up(a) + up(b)) / 2 - f / 2, z + 0.042, (b - a) * 1.03, f, 0.08, white, 0, 0, Math.atan2(up(b) - up(a), b - a))
+        k.box(
+          (a + b) / 2,
+          (up(a) + up(b)) / 2 - f / 2,
+          z + 0.042,
+          (b - a) * 1.03,
+          f,
+          0.08,
+          white,
+          0,
+          0,
+          Math.atan2(up(b) - up(a), b - a)
+        )
       }
       if (panels) {
         sheet(k, l + f, r - f, low + f, low + panels, z + 0.05, '#dfe2e4')
         k.box(middle, low + panels, z + 0.036, w - 0.1, f, 0.07, white)
-        for (let i = 1; i < parts; i++) sheet(k, l + (w * i) / parts - 0.008, l + (w * i) / parts + 0.008, low + f, low + panels, z + 0.077, '#b9bec2')
+        for (let i = 1; i < parts; i++)
+          sheet(
+            k,
+            l + (w * i) / parts - 0.008,
+            l + (w * i) / parts + 0.008,
+            low + f,
+            low + panels,
+            z + 0.077,
+            '#b9bec2'
+          )
       }
       archBricks(k, o, rise, brick, high)
       if (stoneSill) k.box(middle, low - 0.06, 0, w + 0.26, 0.12, 0.26, stoneSill)
@@ -129,7 +143,15 @@ function arched(
   }
 }
 /** Opening closed with a painted board. The outer two on Hemingford Road have a grille at the foot. */
-const boarded = (middle: number, w: number, low: number, top: number, tint: string, grille = 0, rise = 0.14): Item => ({
+const boarded = (
+  middle: number,
+  w: number,
+  low: number,
+  top: number,
+  tint: string,
+  grille = 0,
+  rise = 0.14
+): Item => ({
   from: middle - w / 2,
   to: middle + w / 2,
   low,
@@ -142,14 +164,23 @@ const boarded = (middle: number, w: number, low: number, top: number, tint: stri
     if (grille) {
       sheet(k, middle - w / 2, middle + w / 2, low, low + grille, -0.085, '#33363c')
       const n = Math.round(grille / 0.075)
-      for (let i = 0; i < n; i++) k.box(middle, low + 0.04 + (i * grille) / n, -0.06, w - 0.06, 0.035, 0.05, '#5a5c66', 0.5)
+      for (let i = 0; i < n; i++)
+        k.box(middle, low + 0.04 + (i * grille) / n, -0.06, w - 0.06, 0.035, 0.05, '#5a5c66', 0.5)
     }
     archBricks(k, o, rise, red, 0.33)
     // Lead-covered sill.
     k.box(middle, low - 0.03, 0.02, w + 0.1, 0.07, 0.24, dim(tint, 0.95), 0.25)
   },
 })
-const louvre = (middle: number, w: number, low: number, top: number, brick: Coat, slats: string, rise = 0.05): Item => ({
+const louvre = (
+  middle: number,
+  w: number,
+  low: number,
+  top: number,
+  brick: Coat,
+  slats: string,
+  rise = 0.05
+): Item => ({
   from: middle - w / 2,
   to: middle + w / 2,
   low,
@@ -159,7 +190,8 @@ const louvre = (middle: number, w: number, low: number, top: number, brick: Coat
   paint: (k, o) => {
     sheet(k, middle - w / 2, middle + w / 2, low, top, -0.115, '#1f2124')
     const n = Math.round((top - low) / 0.09)
-    for (let i = 0; i < n; i++) k.box(middle, low + 0.05 + (i * (top - low - 0.06)) / n, -0.06, w, 0.02, 0.1, slats, 0.6)
+    for (let i = 0; i < n; i++)
+      k.box(middle, low + 0.05 + (i * (top - low - 0.06)) / n, -0.06, w, 0.02, 0.1, slats, 0.6)
     archBricks(k, o, rise, brick, 0.23)
     panel(k, middle - w / 2 - 0.05, middle + w / 2 + 0.05, low - 0.08, low, 0.012, brick)
   },
@@ -237,20 +269,55 @@ function skylight(k: Kit, u: number, n: number, y: number, slope: number, w: num
 
 /** Roof edge over a gable of the hall: boarded soffit, purlin ends and a black board. */
 function bargeboards(k: Kit, line: Vec2[], out: number) {
-  verge(k, line.map(([x, y]): Vec2 => [x, y + 0.03]), out, black, 0.3, 0.05)
-  verge(k, line.map(([x, y]): Vec2 => [x, y + 0.05]), out + 0.02, '#3c4046', 0.08, 0.05)
+  verge(
+    k,
+    line.map(([x, y]): Vec2 => [x, y + 0.03]),
+    out,
+    black,
+    0.3,
+    0.05
+  )
+  verge(
+    k,
+    line.map(([x, y]): Vec2 => [x, y + 0.05]),
+    out + 0.02,
+    '#3c4046',
+    0.08,
+    0.05
+  )
   for (let i = 1; i < line.length; i++) {
     const [a, b] = [line[i - 1], line[i]],
       n = Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 1.9),
       turn = Math.atan2(b[1] - a[1], b[0] - a[0])
     for (let j = 0; j < n; j++) {
       const t = (j + 0.5) / n
-      k.box(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - 0.2, out / 2, 0.12, 0.17, out - 0.04, boards, 0, 0, turn)
+      k.box(
+        a[0] + (b[0] - a[0]) * t,
+        a[1] + (b[1] - a[1]) * t - 0.2,
+        out / 2,
+        0.12,
+        0.17,
+        out - 0.04,
+        boards,
+        0,
+        0,
+        turn
+      )
     }
   }
 }
 /** Slope of a roof with its boarded underside at the eaves and at the gables. */
-function roofSide(k: Kit, s: Site, paint: Coat, eaves: number, a: Point, b: Point, c: Point, d: Point, lining = boards) {
+function roofSide(
+  k: Kit,
+  s: Site,
+  paint: Coat,
+  eaves: number,
+  a: Point,
+  b: Point,
+  c: Point,
+  d: Point,
+  lining = boards
+) {
   slates(k, s, paint, eaves, a, b, c, d)
   const under = (p: Point): Point => [p[0], p[1] - 0.05, p[2]]
   soffit(k, lining, under(a), under(b), under(c), under(d))
@@ -294,7 +361,13 @@ function hallWalls(k: Kit, s: Site) {
     },
     (w) => {
       courses(k, w)
-      band(k, w, 3.82, 4.15, low.map(([x, wide, top]) => ({ x, w: wide, top })))
+      band(
+        k,
+        w,
+        3.82,
+        4.15,
+        low.map(([x, wide, top]) => ({ x, w: wide, top }))
+      )
       for (const [x, wide] of low) apron(k, x, wide, sillLine - 0.07, 0.36)
       // The three upper lights share a sill and a deep apron.
       course(k, 4.8, 9.5, 5.6, 5.72, brown, 0.1)
@@ -392,7 +465,13 @@ function hallWalls(k: Kit, s: Site) {
     },
     (w) => {
       courses(k, w)
-      band(k, w, 4.62, 4.95, row.map((x) => ({ x, w: 1.27, top: 4.98 })))
+      band(
+        k,
+        w,
+        4.62,
+        4.95,
+        row.map((x) => ({ x, w: 1.27, top: 4.98 }))
+      )
       for (const x of row) apron(k, x, 1.27, sillLine - 0.07, 0.46)
       stones(k, [0.75, 2.6, 5.3, 8.2], 0.9, 0.42)
       rafters(k, w, eaves, 0.34)
@@ -434,7 +513,8 @@ const hallDoor = (x: number, w: number, low: number, top: number): Item => ({
         half = w / 4 - 0.03
       k.box(c, (low + top) / 2 - 0.07, z, 2 * half, top - low - 0.14, 0.05, white)
       for (const e of [-1, 1]) {
-        for (const y of [low + 1.62, low + 2.0]) sheet(k, c + e * 0.18 - 0.1, c + e * 0.18 + 0.1, y - 0.12, y + 0.12, z + 0.028, '#23282d')
+        for (const y of [low + 1.62, low + 2.0])
+          sheet(k, c + e * 0.18 - 0.1, c + e * 0.18 + 0.1, y - 0.12, y + 0.12, z + 0.028, '#23282d')
         // Two sunk panels below the lights.
         for (const [a, b] of [
           [0.16, 0.68],
@@ -488,7 +568,10 @@ function mark(c: CanvasRenderingContext2D, x: number, y: number, size: number) {
     c.stroke()
   }
 }
-function lines(c: CanvasRenderingContext2D, rows: [text: string, x: number, y: number, size: number, weight?: number][]) {
+function lines(
+  c: CanvasRenderingContext2D,
+  rows: [text: string, x: number, y: number, size: number, weight?: number][]
+) {
   c.textAlign = 'left'
   c.fillStyle = '#ffffff'
   for (const [text, x, y, size, weight = 700] of rows) {
@@ -623,7 +706,16 @@ function hallRoof(k: Kit, s: Site) {
 }
 
 /** Stepped courses of red brick under a gable of the chapel, a thin board and the two kneelers. */
-function redVerge(k: Kit, line: Vec2[], { deep = 0.36, brick = darkRed, bright = red, wide = 0.42 }: { deep?: number; brick?: Coat; bright?: Coat; wide?: number } = {}) {
+function redVerge(
+  k: Kit,
+  line: Vec2[],
+  {
+    deep = 0.36,
+    brick = darkRed,
+    bright = red,
+    wide = 0.42,
+  }: { deep?: number; brick?: Coat; bright?: Coat; wide?: number } = {}
+) {
   for (let i = 1; i < line.length; i++) {
     const [a, b] = [line[i - 1], line[i]],
       long = Math.hypot(b[0] - a[0], b[1] - a[1]),
@@ -652,7 +744,14 @@ function redVerge(k: Kit, line: Vec2[], { deep = 0.36, brick = darkRed, bright =
     strip(deep * 0.36, deep * 0.68, 0.07, bright)
     strip(deep * 0.68, deep, 0.04, brick)
   }
-  verge(k, line.map(([x, y]): Vec2 => [x, y + 0.05]), 0.09, '#8d7a5c', 0.07, 0.18)
+  verge(
+    k,
+    line.map(([x, y]): Vec2 => [x, y + 0.05]),
+    0.09,
+    '#8d7a5c',
+    0.07,
+    0.18
+  )
   for (const [x, t] of [
     [line[0], 1],
     [line[line.length - 1], -1],
@@ -714,7 +813,8 @@ function chapelWalls(k: Kit, s: Site) {
       redVerge(k, small, { deep: 0.3, bright: darkRed, wide: 0.32 })
       const [low, w] = [2.62, 1.34]
       panel(k, half - w / 2, half + w / 2, -0.1, low, 0.004, filled)
-      for (const t of [-1, 1]) sheet(k, half + t * (w / 2) - 0.006, half + t * (w / 2) + 0.006, 0, low, 0.006, '#8f8468')
+      for (const t of [-1, 1])
+        sheet(k, half + t * (w / 2) - 0.006, half + t * (w / 2) + 0.006, 0, low, 0.006, '#8f8468')
       // Rather more than half a circle, with the bricks of its rim on end.
       const R = 0.79,
         y = low + 0.36,
@@ -727,15 +827,25 @@ function chapelWalls(k: Kit, s: Site) {
       for (let i = 0; i < N; i++) {
         const [p, q, g, h] = [arc(i, R), arc(i + 1, R), arc(i + 1, R - 0.2), arc(i, R - 0.2)]
         const ring = [h, g, q, p]
-        face(k, ring.map(([a, b]): Point => [a, b, 0.012]), red, [
-          [0, i * 0.18],
-          [0, i * 0.18 + 0.18],
-          [0.2, i * 0.18 + 0.18],
-          [0.2, i * 0.18],
-        ])
-        const turned = (([a, b]: Vec2): Vec2 => [(a - b) * 0.707, (a + b) * 0.707])
+        face(
+          k,
+          ring.map(([a, b]): Point => [a, b, 0.012]),
+          red,
+          [
+            [0, i * 0.18],
+            [0, i * 0.18 + 0.18],
+            [0.2, i * 0.18 + 0.18],
+            [0.2, i * 0.18],
+          ]
+        )
+        const turned = ([a, b]: Vec2): Vec2 => [(a - b) * 0.707, (a + b) * 0.707]
         const core: Vec2[] = [[half, low], g, h]
-        face(k, core.map(([a, b]): Point => [a, b, 0.01]), shaded(red, 0.92), core.map(turned))
+        face(
+          k,
+          core.map(([a, b]): Point => [a, b, 0.01]),
+          shaded(red, 0.92),
+          core.map(turned)
+        )
       }
       const [e, f] = [arc(0, R - 0.2), arc(0, R)]
       sheet(k, f[0], 2 * half - f[0], low - 0.012, low, 0.013, '#7c3a28')
@@ -743,7 +853,10 @@ function chapelWalls(k: Kit, s: Site) {
     }
   )
   for (const t of [-1, 1]) {
-    const [p, q] = t > 0 ? [P([u[0], c + half]), P([porch.front, c + half])] : [P([porch.front, c - half]), P([u[0], c - half])]
+    const [p, q] =
+      t > 0
+        ? [P([u[0], c + half]), P([porch.front, c + half])]
+        : [P([porch.front, c - half]), P([u[0], c - half])]
     side(
       k,
       s,
@@ -790,7 +903,13 @@ function chapelWalls(k: Kit, s: Site) {
       ],
       bands: chapelBands,
       items: [0, 1, 2, 3].map((i) =>
-        arched(back - u[1] + bay * (i + 0.5), 0.95, 1.05, 2.95, { brick: darkRed, stoneSill, rise: 0.09, high: 0.23, rows: 2 })
+        arched(back - u[1] + bay * (i + 0.5), 0.95, 1.05, 2.95, {
+          brick: darkRed,
+          stoneSill,
+          rise: 0.09,
+          high: 0.23,
+          rows: 2,
+        })
       ),
     },
     (w) => {
@@ -801,7 +920,8 @@ function chapelWalls(k: Kit, s: Site) {
         const x = Math.min(w - 0.27, Math.max(start + 0.27, start + i * bay))
         course(k, x - 0.27, x + 0.27, -0.1, eaves - 0.32, paleBrick, 0.09)
         for (const t of [-1, 1])
-          if (x + t * 0.4 > start && x + t * 0.4 < w) course(k, x + t * 0.36 - 0.09, x + t * 0.36 + 0.09, eaves - 0.5, eaves - 0.32, darkRed, 0.07)
+          if (x + t * 0.4 > start && x + t * 0.4 < w)
+            course(k, x + t * 0.36 - 0.09, x + t * 0.36 + 0.09, eaves - 0.5, eaves - 0.32, darkRed, 0.07)
       }
     }
   )
@@ -814,7 +934,9 @@ function chapelWalls(k: Kit, s: Site) {
     {
       tops: eaves,
       bands: chapelBands,
-      items: [arched(1.55, 1.15, 0.35, 2.5, { brick: darkRed, rows: 2, rise: 0.09, high: 0.23, glass: '#4c565c' })],
+      items: [
+        arched(1.55, 1.15, 0.35, 2.5, { brick: darkRed, rows: 2, rise: 0.09, high: 0.23, glass: '#4c565c' }),
+      ],
     },
     (w) => {
       course(k, 0, w, eaves - 0.32, eaves - 0.16, darkRed, 0.12)
@@ -846,8 +968,8 @@ function chapelRoof(k: Kit, s: Site) {
     eavesBoard(k, p, q, eaves, { trim: '#6b5d49', gutter: black, out, drop: rise * out, ends })
   }
   crest(k, top(L), top(R))
-  // Upright tile at the west end of the ridge.
-  k.box(L + 0.05, ridge + 0.22, -m, 0.09, 0.34, 0.12, clay)
+  // Tile that closes the west end of the ridge.
+  k.box(L + 0.05, ridge + 0.1, -m, 0.09, 0.16, 0.16, clay)
   // Porch roof with lead against the wall.
   const steep = (porch.ridge - porch.eaves) / porch.half,
     f = porch.front - 0.14
@@ -855,8 +977,23 @@ function chapelRoof(k: Kit, s: Site) {
     const e = m + t * porch.half,
       o = 0.16,
       foot = porch.eaves - steep * o
-    slates(k, s, slate, porch.eaves, at([f, e + t * o], foot), at([u[0], e + t * o], foot), at([u[0], m], porch.ridge), at([f, m], porch.ridge))
-    k.rod(...at([u[0] - 0.02, e + t * o], foot + 0.03), ...at([u[0] - 0.02, m], porch.ridge + 0.03), 0.055, lead, 5)
+    slates(
+      k,
+      s,
+      slate,
+      porch.eaves,
+      at([f, e + t * o], foot),
+      at([u[0], e + t * o], foot),
+      at([u[0], m], porch.ridge),
+      at([f, m], porch.ridge)
+    )
+    k.rod(
+      ...at([u[0] - 0.02, e + t * o], foot + 0.03),
+      ...at([u[0] - 0.02, m], porch.ridge + 0.03),
+      0.055,
+      lead,
+      5
+    )
     k.rod(...at([f, e + t * (o + 0.04)], foot), ...at([u[0], e + t * (o + 0.04)], foot), 0.05, black, 6)
   }
   crest(k, at([f, m], porch.ridge), at([u[0], m], porch.ridge))
@@ -865,16 +1002,31 @@ function chapelRoof(k: Kit, s: Site) {
   skylight(k, 2.55, n[0] + 2.7, y(2.7), rise, 0.8, 0.95, 1)
   // Lean-to slates behind the old east gable, up to the flat roof.
   const edge = n[1] - 4.1
-  slates(k, s, slate, 3.2, at([u[1], n[1] + 0.2], 3.05), at([back + 0.1, n[1] + 0.2], 3.05), at([back + 0.1, edge], link.roof), at([u[1], edge], link.roof))
-  eavesBoard(k, P([back, n[1]]), P([u[1], n[1]]), 3.2, { trim: '#6b5d49', gutter: black, out: 0.2, drop: 0.15, ends: [0.1, 0] })
+  slates(
+    k,
+    s,
+    slate,
+    3.2,
+    at([u[1], n[1] + 0.2], 3.05),
+    at([back + 0.1, n[1] + 0.2], 3.05),
+    at([back + 0.1, edge], link.roof),
+    at([u[1], edge], link.roof)
+  )
+  eavesBoard(k, P([back, n[1]]), P([u[1], n[1]]), 3.2, {
+    trim: '#6b5d49',
+    gutter: black,
+    out: 0.2,
+    drop: 0.15,
+    ends: [0.1, 0],
+  })
 }
 
 function middle(k: Kit, s: Site) {
   const [from, to] = [hall.n[1], chapel.n[0]],
     face0 = link.u - 0.22,
     eaves = 4.5
-  const slopeAt = (n: number) => chapel.eaves + ((n - chapel.n[0]) * (chapel.ridge - chapel.eaves)) / (mid(chapel.n) - chapel.n[0])
-  const meets = (y: number) => chapel.n[0] + ((y - chapel.eaves) * (mid(chapel.n) - chapel.n[0])) / (chapel.ridge - chapel.eaves)
+  const meets = (y: number) =>
+    chapel.n[0] + ((y - chapel.eaves) * (mid(chapel.n) - chapel.n[0])) / (chapel.ridge - chapel.eaves)
   const east = chapel.back
   // Entrance under the upper floor.
   side(
@@ -934,12 +1086,25 @@ function middle(k: Kit, s: Site) {
       strip(x, h - half, link.soffit, eaves)
       strip(h - half, h + half, link.soffit, 3.3)
       x = h + half
-      k.at(h, 0, 0.03, 0, () => lights(k, { x: 0, w: 2 * half, low: 3.3, top: eaves + 0.05, deep: 0.02 }, { frame: '#3a3f45', parts: 1, glass: 'glass:#5d6c76' }))
+      k.at(h, 0, 0.03, 0, () =>
+        lights(
+          k,
+          { x: 0, w: 2 * half, low: 3.3, top: eaves + 0.05, deep: 0.02 },
+          { frame: '#3a3f45', parts: 1, glass: 'glass:#5d6c76' }
+        )
+      )
     }
     strip(x, w, link.soffit, eaves)
     downpipe(k, holes[2] - 0.7, 2.75, eaves - 0.15, 0.07)
   })
-  soffit(k, '#3a3531', at([face0, from], link.soffit), at([face0, to], link.soffit), at([link.u, to], link.soffit), at([link.u, from], link.soffit))
+  soffit(
+    k,
+    '#3a3531',
+    at([face0, from], link.soffit),
+    at([face0, to], link.soffit),
+    at([link.u, to], link.soffit),
+    at([link.u, from], link.soffit)
+  )
   // Slates from the boards up to the lead.
   const lean = (link.roof - eaves) / (link.edge - face0),
     o = 0.26
@@ -954,11 +1119,24 @@ function middle(k: Kit, s: Site) {
     at([link.edge, meets(link.roof)], link.roof),
     at([link.edge, from + 0.02], link.roof)
   )
-  soffit(k, '#3a3531', at([face0 - o, from + 0.02], foot - 0.04), at([face0 - o, meets(foot)], foot - 0.04), at([face0, meets(eaves)], eaves - 0.04), at([face0, from + 0.02], eaves - 0.04))
+  soffit(
+    k,
+    '#3a3531',
+    at([face0 - o, from + 0.02], foot - 0.04),
+    at([face0 - o, meets(foot)], foot - 0.04),
+    at([face0, meets(eaves)], eaves - 0.04),
+    at([face0, from + 0.02], eaves - 0.04)
+  )
   // The gutter stops at each window.
   const stops = [from, ...bays.flatMap((n) => [n - 0.42, n + 0.42]), meets(foot)]
   for (let i = 0; i < stops.length; i += 2)
-    k.rod(...at([face0 - o - 0.05, stops[i]], foot), ...at([face0 - o - 0.05, stops[i + 1]], foot), 0.055, black, 6)
+    k.rod(
+      ...at([face0 - o - 0.05, stops[i]], foot),
+      ...at([face0 - o - 0.05, stops[i + 1]], foot),
+      0.055,
+      black,
+      6
+    )
   for (const n of bays) {
     const long = 1.35,
       a = Math.atan(lean),
@@ -971,15 +1149,26 @@ function middle(k: Kit, s: Site) {
   // Flat roof behind, with a lead edge. It reaches into both slopes.
   const grey = flat('#7f8488'),
     deck = (l: number, r: number, a: number, b: number) =>
-      face(k, [at([l, a], link.roof), at([r, a], link.roof), at([r, b], link.roof), at([l, b], link.roof)], grey, [
-        [l, a],
-        [r, a],
-        [r, b],
-        [l, b],
-      ])
+      face(
+        k,
+        [at([l, a], link.roof), at([r, a], link.roof), at([r, b], link.roof), at([l, b], link.roof)],
+        grey,
+        [
+          [l, a],
+          [r, a],
+          [r, b],
+          [l, b],
+        ]
+      )
   deck(link.edge, chapel.u[1], from - 0.35, meets(link.roof) + 0.1)
   deck(chapel.u[1], east, from - 0.35, chapel.n[1] - 4.1)
-  k.rod(...at([link.edge, from], link.roof + 0.02), ...at([link.edge, meets(link.roof)], link.roof + 0.02), 0.09, lead, 6)
+  k.rod(
+    ...at([link.edge, from], link.roof + 0.02),
+    ...at([link.edge, meets(link.roof)], link.roof + 0.02),
+    0.09,
+    lead,
+    6
+  )
   // Rounded rooflight and two boxes of plant, placed after the height survey.
   k.box(9, link.roof + 0.14, -20, 1.5, 0.26, 1.2, 'glass:#b9c4c9')
   k.box(13.2, link.roof + 0.4, -18.4, 1.6, 0.8, 1, '#a5aaab')
@@ -1016,11 +1205,26 @@ function middle(k: Kit, s: Site) {
     }
   )
   // Slate shelter over the window of the chapel.
-  slates(k, s, slate, 2.6, at([0.75, to - 1.75], 2.6), at([face0, to - 1.75], 2.6), at([face0, to], 3.05), at([0.75, to], 3.05))
-  soffit(k, '#2d2b2a', at([0.75, to - 1.75], 2.54), at([face0, to - 1.75], 2.54), at([face0, to], 2.99), at([0.75, to], 2.99))
+  slates(
+    k,
+    s,
+    slate,
+    2.6,
+    at([0.75, to - 1.75], 2.6),
+    at([face0, to - 1.75], 2.6),
+    at([face0, to], 3.05),
+    at([0.75, to], 3.05)
+  )
+  soffit(
+    k,
+    '#2d2b2a',
+    at([0.75, to - 1.75], 2.54),
+    at([face0, to - 1.75], 2.54),
+    at([face0, to], 2.99),
+    at([0.75, to], 2.99)
+  )
   k.box((0.75 + face0) / 2, 2.55, -(to - 1.78), face0 - 0.75, 0.14, 0.05, black)
   k.box(0.75, 2.78, -(to - 0.87), 0.05, 0.14, 1.82, black, Math.atan(0.45 / 1.75))
-  void slopeAt
 }
 
 function entranceLobby(k: Kit, s: Site) {
@@ -1040,28 +1244,40 @@ function entranceLobby(k: Kit, s: Site) {
       tops: eaves - 0.1,
       bands: newBands,
       items: [
-        ...[m + 1.62, m - 1.62].map((v): Item => ({
-          from: n[1] - v - 0.29,
-          to: n[1] - v + 0.29,
-          low: 0.88,
-          top: 2.05,
-          deep: 0.08,
-          paint: (g, o) => {
-            lights(g, o, { frame: oak, parts: 1, glass: 'glass:#aab6b4' })
-            g.box(o.x, o.low - 0.03, 0.02, o.w + 0.1, 0.07, 0.16, oak)
-          },
-        })),
+        ...[m + 1.62, m - 1.62].map(
+          (v): Item => ({
+            from: n[1] - v - 0.29,
+            to: n[1] - v + 0.29,
+            low: 0.88,
+            top: 2.05,
+            deep: 0.08,
+            paint: (g, o) => {
+              lights(g, o, { frame: oak, parts: 1, glass: 'glass:#aab6b4' })
+              g.box(o.x, o.low - 0.03, 0.02, o.w + 0.1, 0.07, 0.16, oak)
+            },
+          })
+        ),
       ],
     },
     (wide) => {
       const c = wide / 2
       // Bay window on a dark box.
       k.box(c, 0.9, bay / 2, 2 * half + 0.12, 0.2, bay + 0.06, oak)
-      for (const x of [-half + 0.05, 0, half - 0.05]) k.box(c + x, 1.68, bay - 0.05, x ? 0.12 : 0.17, 1.4, 0.1, oak)
+      for (const x of [-half + 0.05, 0, half - 0.05])
+        k.box(c + x, 1.68, bay - 0.05, x ? 0.12 : 0.17, 1.4, 0.1, oak)
       k.box(c, 2.33, bay - 0.05, 2 * half, 0.1, 0.1, oak)
       for (const t of [-1, 1]) {
-        sheet(k, c + t * half * 0.5 - half * 0.4, c + t * half * 0.5 + half * 0.4, 1, 2.3, bay - 0.07, 'glass:#a7b5b6')
-        for (const e of [-1, 1]) k.box(c + t * half * 0.5 + e * half * 0.41, 1.66, bay - 0.045, 0.05, 1.3, 0.07, oak)
+        sheet(
+          k,
+          c + t * half * 0.5 - half * 0.4,
+          c + t * half * 0.5 + half * 0.4,
+          1,
+          2.3,
+          bay - 0.07,
+          'glass:#a7b5b6'
+        )
+        for (const e of [-1, 1])
+          k.box(c + t * half * 0.5 + e * half * 0.41, 1.66, bay - 0.045, 0.05, 1.3, 0.07, oak)
         // Cheeks of the bay.
         k.at(c + t * half, 0, t > 0 ? bay : 0, (t * Math.PI) / 2, () => {
           sheet(k, 0, bay, 0.95, 2.36, 0, 'glass:#8f9da0')
@@ -1074,7 +1290,8 @@ function entranceLobby(k: Kit, s: Site) {
         z = 0.2,
         peak = ridge - 0.16
       sheet(k, 0.2, wide - 0.2, y, y + 0.02, z - 0.06, oak)
-      const field = (points: Vec2[], tint: string) => k.tri(...(points.map(([a, b]): Point => [a, b, z - 0.05]) as [Point, Point, Point]), tint)
+      const field = (points: Vec2[], tint: string) =>
+        k.tri(...(points.map(([a, b]): Point => [a, b, z - 0.05]) as [Point, Point, Point]), tint)
       const knee = 0.52
       for (const t of [-1, 1]) {
         const eave: Vec2 = [c + t * (c - 0.05), y],
@@ -1084,7 +1301,18 @@ function entranceLobby(k: Kit, s: Site) {
         field(t > 0 ? [foot, eave, joint] : [eave, foot, joint], '#8d2028')
         field(t > 0 ? [foot, joint, top] : [joint, foot, top], 'glass:#8e9ba1')
         const beam = (p: Vec2, q: Vec2, high: number, zz: number) =>
-          k.box((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, zz, Math.hypot(q[0] - p[0], q[1] - p[1]), high, 0.12, oak, 0, 0, Math.atan2(q[1] - p[1], q[0] - p[0]))
+          k.box(
+            (p[0] + q[0]) / 2,
+            (p[1] + q[1]) / 2,
+            zz,
+            Math.hypot(q[0] - p[0], q[1] - p[1]),
+            high,
+            0.12,
+            oak,
+            0,
+            0,
+            Math.atan2(q[1] - p[1], q[0] - p[0])
+          )
         beam([c + t * 0.05, y + 0.06], joint, 0.15, z)
       }
       k.box(c, (y + peak) / 2, z + 0.01, 0.17, peak - y, 0.12, oak)
@@ -1097,15 +1325,14 @@ function entranceLobby(k: Kit, s: Site) {
       ]
       verge(k, line, 0.48, oak, 0.24, 0.06)
       // Buttressed corners under sloping tiles.
-      for (const [x, t] of [
-        [0.2, -1],
-        [wide - 0.2, 1],
-      ]) {
+      for (const x of [0.2, wide - 0.2]) {
         const foot2 = -0.12
         for (const [a, b, Z] of [[x - 0.24, x + 0.24, 0.2]] as const) {
           panel(k, a, b, foot2, 2.1, Z, newBrick)
           for (const e of [-1, 1])
-            k.at(x + e * 0.24, 0, e > 0 ? Z : 0, (e * Math.PI) / 2, () => panel(k, 0, Z, foot2, 2.1, 0, shaded(newBrick, 0.88)))
+            k.at(x + e * 0.24, 0, e > 0 ? Z : 0, (e * Math.PI) / 2, () =>
+              panel(k, 0, Z, foot2, 2.1, 0, shaded(newBrick, 0.88))
+            )
           face(
             k,
             [
@@ -1122,9 +1349,9 @@ function entranceLobby(k: Kit, s: Site) {
               [a, 0.36],
             ]
           )
-          for (const e of [-1, 1]) k.tri([x + e * 0.24, 2.06, 0], [x + e * 0.24, 2.06, Z], [x + e * 0.24, 2.36, 0], newBrick.tint)
+          for (const e of [-1, 1])
+            k.tri([x + e * 0.24, 2.06, 0], [x + e * 0.24, 2.06, Z], [x + e * 0.24, 2.36, 0], newBrick.tint)
         }
-        void t
       }
     }
   )
@@ -1170,13 +1397,28 @@ function entranceLobby(k: Kit, s: Site) {
   // The south slope passes before the hall at its foot and ends at its wall above.
   roofSide(k, s, slate, eaves, at([f, lo], low), at([-0.02, lo], low), top(-0.02), top(f), dark)
   const wallY = eaves + rise * (hall.n[1] - n[0])
-  slates(k, s, slate, eaves, at([-0.02, hall.n[1]], wallY), at([link.u, hall.n[1]], wallY), top(link.u), top(-0.02))
+  slates(
+    k,
+    s,
+    slate,
+    eaves,
+    at([-0.02, hall.n[1]], wallY),
+    at([link.u, hall.n[1]], wallY),
+    top(link.u),
+    top(-0.02)
+  )
   roofSide(k, s, slate, eaves, at([f, hi], low), at([link.u, hi], low), top(link.u), top(f), dark)
   const lineOf = (a: Point, b: Point) => k.rod(a[0], a[1], a[2], b[0], b[1], b[2], 0.055, black, 6)
   lineOf(at([f, hi + 0.04], low - 0.01), at([link.u, hi + 0.04], low - 0.01))
   lineOf(at([f, lo - 0.04], low - 0.01), at([0, lo - 0.04], low - 0.01))
   k.rod(...at([-0.03, lo + 0.1], low + 0.12), ...at([-0.03, hall.n[1]], wallY + 0.05), 0.045, lead, 5)
-  k.rod(...at([0, hall.n[1] + 0.03], wallY + 0.04), ...at([link.u - 0.2, hall.n[1] + 0.03], wallY + 0.04), 0.05, lead, 5)
+  k.rod(
+    ...at([0, hall.n[1] + 0.03], wallY + 0.04),
+    ...at([link.u - 0.2, hall.n[1] + 0.03], wallY + 0.04),
+    0.05,
+    lead,
+    5
+  )
   k.rod(...at([f, m], ridge + 0.02), ...at([link.u - 0.2, m], ridge + 0.02), 0.09, clay, 6)
   skylight(k, 1.6, n[1] - 1.3, eaves + rise * 1.3, rise, 1.0, 0.8, -1)
 }
@@ -1184,14 +1426,30 @@ function entranceLobby(k: Kit, s: Site) {
 /** What stands on the ground before the walls. */
 function forecourt(k: Kit, s: Site) {
   // Blocks and tarmac between the walls and the pavements, just below them.
-  const paving = 'pavement:#a39a8d',
+  const paving = 'asphalt:#8f8d8a',
     slabs = 'flags:#b9b2a4'
   const west = -4.9
   ground(k, -0.042, paving, [0, 0], [west, 0], [west, -chapel.n[1]], [chapel.u[0], -chapel.n[1]])
   ground(k, -0.042, paving, [0, 0], [cross.u[0], 0], [cross.u[0], 6.5], [west, 6.5], [west, 0])
-  ground(k, -0.042, paving, [cross.u[0], cross.front], [cross.u[1], cross.front], [cross.u[1], 6.5], [cross.u[0], 6.5])
+  ground(
+    k,
+    -0.042,
+    paving,
+    [cross.u[0], cross.front],
+    [cross.u[1], cross.front],
+    [cross.u[1], 6.5],
+    [cross.u[0], 6.5]
+  )
   ground(k, -0.042, slabs, [cross.u[1], 0], [hall.u[1], 0], [hall.u[1], 3.4], [cross.u[1], 3.4])
-  ground(k, -0.03, slabs, [fence, -lobby.n[1]], [fence, -chapel.n[0]], [link.u, -chapel.n[0]], [link.u, -lobby.n[1]])
+  ground(
+    k,
+    -0.03,
+    slabs,
+    [fence, -lobby.n[1]],
+    [fence, -chapel.n[0]],
+    [link.u, -chapel.n[0]],
+    [link.u, -lobby.n[1]]
+  )
   const y = (u: number, n: number) => s.grade(u, -n)
   // Low walls with a red coping. Flints and burnt bricks fill the longer one.
   for (const [i, w] of lowWalls.entries()) {
@@ -1207,7 +1465,15 @@ function forecourt(k: Kit, s: Site) {
         })
       const n = Math.round(long / 0.115)
       for (let j = 0; j < n; j++)
-        k.box(0, w.high - 0.04, -long / 2 + (long * (j + 0.5)) / n, 0.29, 0.1, long / n - 0.012, ['#a94a33', '#b5553a', '#9c4530'][j % 3])
+        k.box(
+          0,
+          w.high - 0.04,
+          -long / 2 + (long * (j + 0.5)) / n,
+          0.29,
+          0.1,
+          long / n - 0.012,
+          ['#a94a33', '#b5553a', '#9c4530'][j % 3]
+        )
       if (!i)
         for (let j = 0; j < 22; j++) {
           const z = -long / 2 + 0.25 + ((j * 0.618) % 1) * (long - 0.5),
@@ -1230,18 +1496,27 @@ function forecourt(k: Kit, s: Site) {
     }
   // Banner of the pre-school on the south part, as on the photographs of 2017, 2021 and 2025.
   k.at(fence - 0.05, y(fence, 19.9) + 0.82, -19.9, -Math.PI / 2, () =>
-    board(k, 0, 0, 0, 0.86, 0.58, (c, w, h) => {
-      c.fillStyle = '#bfe0ec'
-      c.fillRect(0, 0, w, h)
-      c.fillStyle = '#86b9dd'
-      for (const x of [0.2, 0.42, 0.64, 0.84]) c.fillRect(w * (x - 0.07), h * 0.34, w * 0.14, h * 0.3)
-      c.fillStyle = '#4b4e9c'
-      c.font = `600 ${h * 0.16}px "Trebuchet MS", sans-serif`
-      c.fillText('Places available', w * 0.42, h * 0.16)
-      c.fillStyle = '#16181c'
-      c.font = `700 ${h * 0.24}px "Comic Sans MS", "Trebuchet MS", sans-serif`
-      c.fillText('Pre-School', w * 0.56, h * 0.56)
-    }, { scale: 420 })
+    board(
+      k,
+      0,
+      0,
+      0,
+      0.86,
+      0.58,
+      (c, w, h) => {
+        c.fillStyle = '#bfe0ec'
+        c.fillRect(0, 0, w, h)
+        c.fillStyle = '#86b9dd'
+        for (const x of [0.2, 0.42, 0.64, 0.84]) c.fillRect(w * (x - 0.07), h * 0.34, w * 0.14, h * 0.3)
+        c.fillStyle = '#4b4e9c'
+        c.font = `600 ${h * 0.16}px "Trebuchet MS", sans-serif`
+        c.fillText('Places available', w * 0.42, h * 0.16)
+        c.fillStyle = '#16181c'
+        c.font = `700 ${h * 0.24}px "Comic Sans MS", "Trebuchet MS", sans-serif`
+        c.fillText('Pre-School', w * 0.56, h * 0.56)
+      },
+      { scale: 420 }
+    )
   )
   // Hedge, planter and bench on the corner.
   const leaf = ['foliage:#4a6134', 'foliage:#567040', 'foliage:#40562e']
@@ -1251,7 +1526,17 @@ function forecourt(k: Kit, s: Site) {
     for (let i = 0; i < n; i++) {
       const t = (i + 0.5) / n,
         [u, v] = [u0 + (u1 - u0) * t, n0 + (n1 - n0) * t]
-      k.box(u, y(u, v) + hedge.high / 2 - 0.05, -v, Math.abs(u1 - u0) / n + (u1 === u0 ? hedge.wide : 0.05), hedge.high + (i % 3) * 0.03, Math.abs(n1 - n0) / n + (n1 === n0 ? hedge.wide : 0.05), leaf[i % 3], 0, ((i * 7) % 5) * 0.03 - 0.06)
+      k.box(
+        u,
+        y(u, v) + hedge.high / 2 - 0.05,
+        -v,
+        Math.abs(u1 - u0) / n + (u1 === u0 ? hedge.wide : 0.05),
+        hedge.high + (i % 3) * 0.03,
+        Math.abs(n1 - n0) / n + (n1 === n0 ? hedge.wide : 0.05),
+        leaf[i % 3],
+        0,
+        ((i * 7) % 5) * 0.03 - 0.06
+      )
     }
   }
   green(-hedge.out, hedge.west[0], -hedge.out, hedge.west[1])
@@ -1260,11 +1545,30 @@ function forecourt(k: Kit, s: Site) {
     const { u, n, long, deep, high } = planter,
       base = y(u, n)
     k.at(u, base, -n, 0, () => {
-      for (let i = 0; i < 4; i++) k.box(0, 0.12 + i * 0.16, 0, long, 0.145, deep, ['#b98d67', '#a87d5a', '#c0966f', '#b08560'][i])
+      for (let i = 0; i < 4; i++)
+        k.box(0, 0.12 + i * 0.16, 0, long, 0.145, deep, ['#b98d67', '#a87d5a', '#c0966f', '#b08560'][i])
       k.box(0, high - 0.02, 0, long + 0.08, 0.04, deep + 0.08, '#c39c76')
       k.box(0, high - 0.005, 0, long - 0.12, 0.03, deep - 0.12, '#3f3428')
-      for (let i = 0; i < 9; i++) k.ball(-0.6 + i * 0.15, high + 0.08 + (i % 3) * 0.05, ((i % 2) - 0.5) * 0.22, 0.13, 0.13, 0.13, ['foliage:#6b8a3a', 'foliage:#8ba04a', 'foliage:#547036'][i % 3])
-      for (let i = 0; i < 8; i++) k.box(-0.55 + i * 0.16, high + 0.2, 0.12 - (i % 2) * 0.24, 0.06, 0.05, 0.06, ['#b5475c', '#d9c04a', '#c7687f'][i % 3])
+      for (let i = 0; i < 9; i++)
+        k.ball(
+          -0.6 + i * 0.15,
+          high + 0.08 + (i % 3) * 0.05,
+          ((i % 2) - 0.5) * 0.22,
+          0.13,
+          0.13,
+          0.13,
+          ['foliage:#6b8a3a', 'foliage:#8ba04a', 'foliage:#547036'][i % 3]
+        )
+      for (let i = 0; i < 8; i++)
+        k.box(
+          -0.55 + i * 0.16,
+          high + 0.2,
+          0.12 - (i % 2) * 0.24,
+          0.06,
+          0.05,
+          0.06,
+          ['#b5475c', '#d9c04a', '#c7687f'][i % 3]
+        )
     })
   }
   for (const b of benches) {
@@ -1283,8 +1587,10 @@ function forecourt(k: Kit, s: Site) {
   for (const [u, n] of hoops) {
     const base = y(u, n),
       z = -n
-    for (const t of [-1, 1]) k.rod(u + t * 0.33, base - 0.05, z, u + t * 0.33, base + 0.62, z, 0.024, '#5f6568', 6)
-    for (const t of [-1, 1]) k.rod(u + t * 0.33, base + 0.62, z, u + t * 0.2, base + 0.76, z, 0.024, '#5f6568', 6)
+    for (const t of [-1, 1])
+      k.rod(u + t * 0.33, base - 0.05, z, u + t * 0.33, base + 0.62, z, 0.024, '#5f6568', 6)
+    for (const t of [-1, 1])
+      k.rod(u + t * 0.33, base + 0.62, z, u + t * 0.2, base + 0.76, z, 0.024, '#5f6568', 6)
     k.rod(u - 0.2, base + 0.76, z, u + 0.2, base + 0.76, z, 0.024, '#5f6568', 6)
   }
   // Tube on timber posts, and the shrubs behind it.
@@ -1298,15 +1604,10 @@ function forecourt(k: Kit, s: Site) {
     }
     k.rod(a, y(a, n) + 0.5, -n, b, y(b, n) + 0.5, -n, 0.035, '#a3a9ab', 7)
   }
-  for (const [i, b] of shrubs.entries()) {
-    const base = y(b.u, b.n)
-    for (let j = 0; j < 13; j++) {
-      const t = (j * 0.618) % 1,
-        a = j * 2.4,
-        r = (b.wide / 2 - 0.18) * Math.sin(Math.PI * (0.25 + 0.6 * t))
-      k.ball(b.u + r * Math.cos(a), base + 0.18 + t * (b.high - 0.38), -b.n + r * 0.75 * Math.sin(a), 0.26, 0.23, 0.24, leaf[(j + i) % 3])
-    }
-  }
+  for (const [i, b] of shrubs.entries())
+    leafyShrub(k, [b.u, y(b.u, b.n) - 0.05, -b.n], b.wide, b.high, foliage(['#4c5c2c', '#5d6a34'][i % 2]), {
+      seed: i * 1.7,
+    })
   for (const b of bins) {
     const base = y(binLine, b.n)
     k.at(binLine, base, -b.n, -Math.PI / 2, () => {
@@ -1329,6 +1630,3 @@ export function paintRomseyMill(k: Kit, site: Feature) {
     forecourt(k, s)
   })
 }
-void terrain
-void door
-export type { Opening }

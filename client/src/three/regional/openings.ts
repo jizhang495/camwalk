@@ -1,4 +1,5 @@
 import { yorkMarksRings } from './yorkMarksPlan'
+import { millId, millRing } from './romseyMillPlan'
 import { annsCeilings } from './annsCourtPlan'
 import { libraryCeilings } from './annsLibraryPlan'
 import { catharineRings } from './catharinePlan'
@@ -256,6 +257,8 @@ const rounded = bowRing()
 if (rounded) openRings.set(cornerId, rounded)
 // The community centre, the courts and the corner buildings of Ross Street leave their outlines.
 for (const [id, walls] of rossRings) openRings.set(id, walls)
+// Romsey Mill Centre has a porch and a lobby before the walls on the map.
+openRings.set(millId, millRing)
 // The tower of Castlebrae stands on open arches.
 const brae = points(castlebrae)
 if (brae.length === 16) openRings.set(castlebrae, castlebraeRing(brae))

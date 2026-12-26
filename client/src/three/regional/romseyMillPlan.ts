@@ -10,10 +10,7 @@ export const origin: Vec2 = [2109.6, 750],
   along: Vec2 = [2126.9, 756.4]
 const size = Math.hypot(along[0] - origin[0], along[1] - origin[1]),
   [c, s] = [(along[0] - origin[0]) / size, (along[1] - origin[1]) / size]
-export const millAt = (u: number, n: number): Vec2 => [
-  origin[0] + c * u + s * n,
-  origin[1] + s * u - c * n,
-]
+export const millAt = (u: number, n: number): Vec2 => [origin[0] + c * u + s * n, origin[1] + s * u - c * n]
 
 /** Hall of 1906. Heights are those of the wall line and of the ridge. */
 export const hall = { u: [0, 18.3] as Vec2, n: [0, 14.3] as Vec2, eaves: 6.05, ridge: 11.1 }

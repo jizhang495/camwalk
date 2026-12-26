@@ -312,6 +312,7 @@
   {"id":"w132630020","name":"Winstanley Court south-east end","pos":[2023.6,46.6],"view":[2018.4,41.4],"pitch":0.2038,"aliases":[],"connected":true,"partOf":"w132630019"},
   {"id":"w132630023","name":"Winstanley Court south range, east half","pos":[2007.9,13.4],"view":[2003.8,14.4],"pitch":0.6666,"aliases":[],"connected":true,"partOf":"w132630019"},
   {"id":"w132630026","name":"Winstanley Court south-west corner","pos":[1986.7,-12.8],"view":[1977.6,5.2],"pitch":0.1728,"aliases":[],"connected":true,"partOf":"w132630019"},
+  {"id":"w132852503","name":"Romsey Mill Centre, Mill Road","pos":[2098.6,763.4],"view":[2110.4,751.4],"pitch":0.1602,"aliases":["Romsey Mill Centre"],"connected":true},
   {"id":"w132854414","name":"Vinery House","pos":[2304.3,790.6],"view":[2311.6,783.1],"pitch":0.2363,"aliases":["299 Mill Road"],"connected":true},
   {"id":"w133144745","name":"230 Mill Road","pos":[1911.2,724.6],"view":[1906.1,732.8],"pitch":0.095,"aliases":[],"connected":true,"partOf":"w133144748"},
   {"id":"w133144748","name":"226 to 236 Mill Road","pos":[1901.2,720.3],"view":[1896.1,728.5],"pitch":0.095,"aliases":[],"connected":true},

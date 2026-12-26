@@ -77,6 +77,7 @@ import { deckSolids } from './manorDeckPlan'
 import { manorSolids } from './manorPlan'
 import { yorkMarksSolids } from './yorkMarksPlan'
 import { romseyShopSolids } from './romseyShopsPlan'
+import { romseyMillSolids } from './romseyMillPlan'
 
 // What walkers and routes have to go round in the eight newer districts:
 // walls, hedges, railings, shut gates, posts and seats. None is on the map.
@@ -211,4 +212,5 @@ export const regionalWalls = [
   ...napierSolids,
   ...newParkSolids,
   ...romseyShopSolids,
+  ...romseyMillSolids,
 ]
