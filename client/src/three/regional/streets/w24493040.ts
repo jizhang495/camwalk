@@ -64,6 +64,13 @@ export default {
           5: ['wFnwwF', 'wFswwF'],
         },
         widths: { 0: [6.04, 1.45, 2.29] },
+        // Keep the foot of the flags on the drive beside the passage.
+        paths: [
+          [
+            [8.63, -0.35],
+            [8.63, -8.02],
+          ],
+        ],
         fences: [
           ['hedge', [5.62, 26.5], [11.65, 26.2], 1.21],
           ['beds', [6.26, 24.65], [10.55, 24.63], 0.68],
@@ -134,6 +141,12 @@ export default {
         slab: '#dad6c9',
         rail: '#eeeeea',
         walls: { 2: ['WBWWBW', 'WFWWFW'], 0: ['wsWgWsw', 'wsWDWsw'], 1: ['sn'], 3: ['.'] },
+        paths: [
+          [
+            [8.68, 10.1],
+            [8.64, 14.06],
+          ],
+        ], // to the bend of footway w135996168
         fences: [['hedge', [0.8, -5.34], [16.52, -4.95], 0.91]],
       },
     ],

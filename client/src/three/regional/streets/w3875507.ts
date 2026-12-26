@@ -74,6 +74,7 @@ export default {
           {
             paint: '#40505d',
             garden: 'privet',
+            crossing: 4.62,
             walls: { right: { upper: [[0.36, 0.79, 1]], lower: [[0.72, 0.75, 1]] } },
           },
         ],

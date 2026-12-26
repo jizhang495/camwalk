@@ -67,6 +67,9 @@ export default {
       edge: 3,
       road: 'w120447066',
       footway: 1.26,
+      // The planted edge is set back from the asphalt. Take just the
+      // paths out another 24 cm to meet the walk along the south side.
+      crossing: 1.02,
       eaves: 8.9,
       ridge: 11.6,
       homes: [

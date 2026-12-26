@@ -78,7 +78,10 @@ export default {
       ridge: 6.91,
       depth: 10.54,
       roof: 'gable',
-      homes: [['w118943796', 'RL', { each: [{ paint: '#704438' }, { paint: '#304a50', garden: 'open' }] }]],
+      // The first doorway lies opposite the end of the mapped segment.
+      // Continue the paving as far as the footway beside the paired door.
+      garden: 'open',
+      homes: [['w118943796', 'RL', { each: [{ paint: '#704438', plot: 8.31 }, { paint: '#304a50' }] }]],
     },
     {
       type: 'leanPorch',
@@ -94,7 +97,9 @@ export default {
           {
             each: [
               { paint: '#334151' },
-              { paint: '#614234', garden: 'open', plot: 4.2 },
+              // The middle walk reaches the side pavement at the turn.
+              // The end walk joins it sideways in prioryApproaches.
+              { paint: '#614234', garden: 'open', plot: 7.23 },
               {
                 paint: '#36534a',
                 plot: 2.7,

@@ -43,7 +43,16 @@ export default {
         [
           'w136002381',
           'LR',
-          { eaves: 7.6, ridge: 10.3, heads: [2.17, 4.66], paint: '#334949', roof: 'hip', garden: 'open' },
+          {
+            eaves: 7.6,
+            ridge: 10.3,
+            heads: [2.17, 4.66],
+            paint: '#334949',
+            roof: 'hip',
+            garden: 'open',
+            // The asphalt walk turns between these two paths.
+            each: { 0: { crossing: 0.29 }, 1: { crossing: 0.4 } },
+          },
         ],
       ],
     },

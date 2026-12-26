@@ -13,6 +13,7 @@ import type { StreetStudy } from '../streetStudies'
 // EA 2022 composite heights. Treat some of the upper returns as dormers,
 // above three full floors at the sides. Stair fronts, gardens, divisions,
 // exact slopes and the flat rather than bowed balcony fronts are estimates.
+// Carry the three short paths on edge 2 up to the mapped asphalt drive.
 const river = {
   front: 6,
   wall: 'gault:#cbb484',
@@ -58,6 +59,12 @@ export default {
           { edge: 2, deep: 9.6, eaves: 9.87, ridge: 11.72 },
         ],
         walls: { ...courtSide, 6: ['wBwwBw', 'wFwwFw'], 7: ['WwwW', 'WwwF'] },
+        paths: [
+          [
+            [8.14, 18.52],
+            [8.2, 24.45],
+          ],
+        ],
         fences: [
           ['rail', [-0.39, -8.78], [16.02, -7.77], 1.22],
           ['beds', [2, -3.1], [6, -3.1], 0.65],
@@ -74,6 +81,12 @@ export default {
           { edge: 2, deep: 9.8, eaves: 9.89, ridge: 11.57 },
         ],
         walls: { ...courtSide, 6: ['wBwwBw', 'wFwwFw'] },
+        paths: [
+          [
+            [7.61, 18.38],
+            [7.64, 21.09],
+          ],
+        ],
         fences: [
           ['rail', [-0.27, -13.28], [15.27, -12.22], 1.22],
           ['hedge', [0.4, -12.7], [8, -11.2], 0.95],
@@ -149,6 +162,12 @@ export default {
           { edge: 2, deep: 9.4, eaves: 10.15, ridge: 11.98 },
         ],
         walls: { ...courtSide, 5: ['WwwW', 'FwwW'], 6: ['wBwwBw', 'wFwwFw'] },
+        paths: [
+          [
+            [8.25, 18.21],
+            [8.24, 23.63],
+          ],
+        ],
         fences: [
           ['rail', [0.19, -11.99], [16.19, -12.49], 1.22],
           ['hedge', [2, -10.95], [9, -11.05], 0.97],

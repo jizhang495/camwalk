@@ -52,6 +52,9 @@ export default {
       porch: 'hood',
       drive: 'none',
       garden: 'paved',
+      // The forecourt meets the private carriageway directly. Allow the
+      // paved strip's 35 cm skirt to overlap its 3.15 m half width.
+      footway: 3.43,
       paving: 'block',
       homes: [['w136009687', 'C', { paint: '#25473f' }]],
     },

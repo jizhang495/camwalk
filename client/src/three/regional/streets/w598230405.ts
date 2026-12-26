@@ -87,6 +87,8 @@ export default {
     {
       type: 'infill',
       road: 'w939073433',
+      // Run the last flags over the 28 cm garden margin to the asphalt.
+      crossing: 0.77,
       edge: [5, 1],
       eaves: 5.1,
       ridge: 6.9,

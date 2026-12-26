@@ -34,11 +34,17 @@ export default {
             each: { 0: { paint: '#4b342e', drive: 'none' }, 1: { paint: '#465051' } },
           },
         ],
-        ['w137334525', 'RL', { each: { 0: { paint: '#39473c' }, 1: { paint: '#4a312f', garden: 'wall' } } }],
+        // Let the last 10 cm of each gravel strip run into the spur.
+        [
+          'w137334525',
+          'RL',
+          { crossing: 2, each: { 0: { paint: '#39473c' }, 1: { paint: '#4a312f', garden: 'wall' } } },
+        ],
         [
           'w137334527',
           'RL',
           {
+            crossing: 2,
             garden: 'open',
             eaves: 6.1,
             ridge: 7.8,

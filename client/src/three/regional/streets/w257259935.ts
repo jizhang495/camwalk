@@ -20,6 +20,9 @@ export default {
       garden: 'open',
       paving: 'block',
       plot: 2.35,
+      // The separate footpath runs diagonally across this gate. Allow
+      // for the longer reach at its north-eastern corner.
+      crossing: 0.14,
       porch: 'hood',
       wall: 'gault:#c6ae84',
       cover: 'concrete:#615349',
@@ -38,6 +41,7 @@ export default {
       wall: 'gault:#bea782',
       cover: 'concrete:#605349',
       garden: 'open',
+      // The paving turns west to the end of the path in prioryApproaches.
       plot: 2.26,
       paving: 'block',
       porch: 'hood',

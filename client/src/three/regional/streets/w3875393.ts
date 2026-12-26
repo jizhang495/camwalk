@@ -28,9 +28,10 @@ export default {
           'RLLR',
           {
             each: {
-              0: { paint: '#493a31', garden: 'hedge', plot: 10.7 },
-              1: { paint: '#654038' },
-              2: { paint: '#42534d' },
+              // The first two gates meet the pavement obliquely at the bend.
+              0: { paint: '#493a31', garden: 'hedge', plot: 10.7, crossing: 4.16 },
+              1: { paint: '#654038', crossing: 4.36 },
+              2: { paint: '#42534d', crossing: 4.6 },
               3: { paint: '#343e48' },
             },
           },
@@ -48,7 +49,7 @@ export default {
               1: { paint: '#395252', garden: 'beds' },
               2: { paint: '#46443b' },
               3: { paint: '#415e6b' },
-              4: { paint: '#664534', porch: 'none' },
+              4: { paint: '#664534', porch: 'none', crossing: 3.92 },
             },
           },
         ],

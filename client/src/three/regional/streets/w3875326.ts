@@ -10,6 +10,9 @@ import type { StreetStudy } from '../streetStudies'
 // The December 2022 listing also shows the low walls, roof lights and pots.
 // Local eaves and ridges averaged per run from the EA 1 m regional survey
 // (2022 composite). Openings, render, rear returns, gates and posts estimated.
+// The gate lines follow the houses while the pavement follows several
+// bends. Extend individual tiled walks from the 4.28 m garden line by
+// 10–17 cm, and by 32 cm at the pair straddling the bend near Priory.
 
 const stone = {
   wall: 'gault:#b2a384',
@@ -70,6 +73,8 @@ export default {
     // The hydraulic structures register of 26 July 2010 (929–931)
     // records a door to 12 Riverside on this side of the house.
     // https://democracy.cambridge.gov.uk/documents/s6758/Appendix%20C%20-%20C1.11%20-%20Hydraulic%20Structures%20and%20Defences.pdf#page=10
+    // Here the separate path leaves 28 cm of grass in front of the first
+    // gate. At the second only one corner of the paving falls short.
     {
       type: 'stoneBayRow',
       ...stone,
@@ -84,6 +89,7 @@ export default {
           'L',
           {
             edge: 3,
+            crossing: 0.77,
             paint: '#223741',
             bay: false,
             lower: [[0.68, 1.24, 1]],
@@ -95,6 +101,7 @@ export default {
           'L',
           {
             edge: 5,
+            crossing: 1.02,
             main: [0, 5.15],
             side: [4.95, 6.3, 'shed'],
             paint: '#547471',
@@ -122,7 +129,7 @@ export default {
         [9, [2.4, 3.1, 'lean']],
       ],
       homes: [
-        ['w67559235', 'L', { paint: '#234942', scraper: true }],
+        ['w67559235', 'L', { paint: '#234942', scraper: true, crossing: 4.11 }],
         ['w67559227', 'R', { paint: '#702e2c', loft: ['light'] }],
       ],
     },
@@ -136,7 +143,7 @@ export default {
       rear: rearRooms,
       homes: [
         ['w67559236', 'L', { garden: 'privet', paint: '#3e5f6a' }],
-        ['w67559229', 'R', { paint: '#25373d', loft: ['box'] }],
+        ['w67559229', 'R', { paint: '#25373d', loft: ['box'], crossing: 4.18 }],
       ],
     },
     {
@@ -161,7 +168,7 @@ export default {
       depth: 8.05,
       rear: [2.5, 3.22, 'lean'],
       homes: [
-        ['w67559234', 'R', { paint: '#f0ece5', garden: 'privet', roofLights: [0.25] }],
+        ['w67559234', 'R', { paint: '#f0ece5', garden: 'privet', roofLights: [0.25], crossing: 4.18 }],
         ['w67559226', 'L', { paint: '#432e30', scraper: true }],
         ['w67559225', 'R', { paint: '#517372', loft: ['box', 'light'] }],
       ],
@@ -232,8 +239,8 @@ export default {
           },
         ],
         ['w61492831', 'R', { paint: '#812b27', loft: ['box'] }],
-        ['w61492842', 'L', { paint: '#334f45', garden: 'privet' }],
-        ['w61492836', 'R', { paint: '#29343c', scraper: true, roofLights: [0.68] }],
+        ['w61492842', 'L', { paint: '#334f45', garden: 'privet', crossing: 4.11 }],
+        ['w61492836', 'R', { paint: '#29343c', scraper: true, roofLights: [0.68], crossing: 4.11 }],
       ],
     },
     {
@@ -245,9 +252,9 @@ export default {
       depth: 8.4,
       rear: [5, 6.12, 'shed'],
       homes: [
-        ['w61492816', 'L', { paint: '#3c4d5f', garden: 'rail' }],
-        ['w61492837', 'R', { paint: '#416458', loft: ['box', 'lights'] }],
-        ['w61492821', 'L', { paint: '#892d2c', scraper: true }],
+        ['w61492816', 'L', { paint: '#3c4d5f', garden: 'rail', crossing: 3.96 }],
+        ['w61492837', 'R', { paint: '#416458', loft: ['box', 'lights'], crossing: 3.96 }],
+        ['w61492821', 'L', { paint: '#892d2c', scraper: true, crossing: 4.14 }],
         ['w61492826', 'R', { paint: '#34393e', garden: 'open' }],
       ],
     },
@@ -320,9 +327,9 @@ export default {
         ],
         ['w61492839', 'R', { paint: '#32383d', roofLights: [0.38] }],
         ['w61492823', 'L', { paint: '#712d33', garden: 'privet', piers: 'cap' }],
-        ['w61492829', 'R', { paint: '#d5d6c9', loft: ['box', 'light'] }],
-        ['w61492840', 'L', { paint: '#365565', scraper: true, garden: 'rail' }],
-        ['w61492833', 'R', { paint: '#294538', garden: 'privet' }],
+        ['w61492829', 'R', { paint: '#d5d6c9', loft: ['box', 'light'], crossing: 4.18 }],
+        ['w61492840', 'L', { paint: '#365565', scraper: true, garden: 'rail', crossing: 4.11 }],
+        ['w61492833', 'R', { paint: '#294538', garden: 'privet', crossing: 4.11 }],
       ],
     },
     {
@@ -341,7 +348,7 @@ export default {
         ['w61492827', 'R', { paint: '#903c2f', loft: ['lights'] }],
         ['w61492838', 'L', { paint: '#262f3c', garden: 'rail' }],
         ['w61492818', 'R', { paint: '#63857f', loft: ['box'] }],
-        ['w61492828', 'L', { paint: '#deded2', scraper: true }],
+        ['w61492828', 'L', { paint: '#deded2', scraper: true, crossing: 4.18 }],
         [
           'w61492824',
           'R',

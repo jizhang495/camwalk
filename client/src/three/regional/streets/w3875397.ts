@@ -47,6 +47,30 @@ export default {
           2: ['s'],
           3: ['WwgWwWwgWw', 'WwDWwWwDWw'],
         },
+        // Short returns to w137334536, with the two inner doors opening
+        // on w137334540. Fit the ends to the concrete on each side.
+        paths: [
+          [
+            [36.56, 10.73],
+            [37.87, 10.73],
+          ],
+          [
+            [21.97, 15.15],
+            [21.97, 16.46],
+          ],
+          [
+            [7.39, 15.19],
+            [7.39, 16.12],
+          ],
+          [
+            [7.53, -0.35],
+            [7.53, -1.56],
+          ],
+          [
+            [25.62, -0.35],
+            [25.62, -1.07],
+          ],
+        ],
       },
     ],
     // The long wing turns back from Regatta Court to the shared green.
@@ -68,6 +92,33 @@ export default {
           3: ['WwwWwwWwwWwwWwwW'],
           5: ['WwgWwwWwgWw', 'WwDWwwWwDWw'],
         },
+        // The footway w137334532 follows three sides at different offsets.
+        paths: [
+          [
+            [15.28, 16.04],
+            [15.96, 16.04],
+          ],
+          [
+            [15.32, 27.96],
+            [15.81, 27.96],
+          ],
+          [
+            [-0.29, 28],
+            [-1.14, 28],
+          ],
+          [
+            [-0.33, 7.37],
+            [-1.09, 7.37],
+          ],
+          [
+            [41.26, 8.97],
+            [41.26, 10.52],
+          ],
+          [
+            [22.66, 8.95],
+            [22.66, 10.75],
+          ],
+        ],
         fences: [
           ['beds', [4.6, -2.06], [11.4, -2.09], 0.68],
           ['hedge', [18.1, -2.4], [32.64, -2.38], 0.9],

@@ -40,14 +40,16 @@ export default {
           2: ['.WWWW..WWWW..WW', '..s.s..ss.s...d'],
           3: ['WwW', 'WwL'],
         },
+        // Carry the flags just into the ends of the two mapped service
+        // drives. Their axes turn slightly east of the wall normal.
         paths: [
           [
             [30.21, 0],
-            [29.97, -1.12],
+            [30.43, -2.74],
           ],
           [
             [47.96, 0],
-            [47.94, -1.64],
+            [48.24, -3.21],
           ],
         ],
         fences: [

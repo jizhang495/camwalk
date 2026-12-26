@@ -90,7 +90,7 @@ export default {
           {
             each: {
               0: { paint: '#3e484c', garden: 'beds' },
-              1: { paint: '#703d35' },
+              1: { paint: '#703d35', crossing: 4.58 },
               2: { paint: '#51423e' },
               3: { paint: '#455740', garden: 'hedge' },
             },
@@ -111,9 +111,16 @@ export default {
       drive: 'none',
       paving: 'block',
       homes: [
-        ['w137335964', 'R', { paint: '#583b32', plot: 6.6 }],
-        ['w137335967', 'L', { paint: '#3c4b47', plot: 7.3, eaves: 5.7 }],
-        ['w137335971', 'L', { paint: '#5c4939', plot: 8.1, eaves: 6, ridge: 7.1 }],
+        ['w137335964', 'R', { paint: '#583b32', plot: 6.6, crossing: 4.58 }],
+        // The verge fans out around the bend. Estimate the offset at the
+        // near end of each plot. Keep the beds on the same line and run
+        // the paths 3.56 m and 5.65 m farther to the mapped pavement.
+        ['w137335967', 'L', { paint: '#3c4b47', plot: 7.3, footway: 7.2, crossing: 3.64, eaves: 5.7 }],
+        [
+          'w137335971',
+          'L',
+          { paint: '#5c4939', plot: 8.1, footway: 8.75, crossing: 3.1, eaves: 6, ridge: 7.1 },
+        ],
       ],
     },
     {
@@ -127,7 +134,11 @@ export default {
       drive: 'none',
       paving: 'block',
       homes: [
-        ['w137334535', 'RL', { each: { 0: { paint: '#4f382b', garden: 'beds' }, 1: { paint: '#383c35' } } }],
+        [
+          'w137334535',
+          'RL',
+          { crossing: 4.08, each: { 0: { paint: '#4f382b', garden: 'beds' }, 1: { paint: '#383c35' } } },
+        ],
         [
           'w137334534',
           'LR',
@@ -136,7 +147,9 @@ export default {
             ridge: 7.6,
             road: 'w1315459856',
 
-            each: { 0: { paint: '#465543', plot: 10.1 }, 1: { paint: '#583834', garden: 'hedge' } },
+            // The second path meets the spur at an angle. Its far corner
+            // is 7.56 m from the wall. Leave this corner plot open.
+            each: { 0: { paint: '#465543', plot: 10.1 }, 1: { paint: '#583834', plot: 7.37, bins: false } },
           },
         ],
       ],

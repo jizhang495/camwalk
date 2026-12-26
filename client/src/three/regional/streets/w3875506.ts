@@ -10,6 +10,8 @@ import type { StreetStudy } from '../streetStudies'
 // EA 1 m regional height survey (2022 composite). Of Saxon Terrace only
 // the southernmost plot has a recorded profile. Extend it over the row.
 // Handing, brick shades, gates, rear wings and kerbside positions estimated.
+// Carry the tiles over the thin grass slivers where the road changes
+// direction, retaining the line of the front walls and the shared drive.
 
 const garden = {
   garden: 'wall',
@@ -77,6 +79,7 @@ export default {
           {
             paint: '#2b3340',
             door: 1.61,
+            crossing: 4.61,
             flank: 'wall',
             porch: 'round',
             keystone: true,
@@ -153,8 +156,8 @@ export default {
         ],
         ['w67562858', 'L', { paint: '#2a3240', roofLights: [0.65] }],
         ['w67562896', 'R', { paint: '#882b2b', garden: 'privet' }],
-        ['w67562934', 'L', { paint: '#2c4640' }],
-        ['w67562872', 'R', { paint: '#343d4b' }],
+        ['w67562934', 'L', { paint: '#2c4640', crossing: 4.55 }],
+        ['w67562872', 'R', { paint: '#343d4b', crossing: 4.55 }],
         ['w67562912', 'L', { paint: '#5a7585', loft: ['box', 'light'] }],
         ['w67562852', 'R', { paint: '#33353a', doorStyle: 'panel' }],
         [
@@ -194,7 +197,7 @@ export default {
       homes: [
         ['w67562850', 'R', { paint: '#5e786d', garden: 'privet', flank: 'hedge' }],
         ['w67562886', 'L', { paint: '#314253', coat: 'painted:#e5e0d2' }],
-        ['w67562924', 'R', { paint: '#733530', loft: ['lights'] }],
+        ['w67562924', 'R', { paint: '#733530', loft: ['lights'], crossing: 4.43 }],
       ],
     },
     {

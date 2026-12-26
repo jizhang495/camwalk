@@ -60,7 +60,7 @@ export default {
           {
             eaves: 6.1,
             ridge: 7.7,
-            each: { 0: { paint: '#3d4e59' }, 1: { paint: '#33483b' }, 2: { paint: '#6c392c' } },
+            each: { 0: { paint: '#3d4e59' }, 1: { paint: '#33483b' }, 2: { paint: '#6c392c', crossing: 4.58 } },
           },
         ],
         [
