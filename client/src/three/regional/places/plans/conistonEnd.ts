@@ -123,7 +123,7 @@ export const hedges: [name: string, line: Vec2[], thick: number, high: number][]
   [
     'back',
     [
-      [1995, 1641.8],
+      [2000.4, 1640.4],
       [2006.6, 1641.4],
       [2013, 1643.6],
       [2020, 1645],
@@ -136,6 +136,6 @@ export const hedges: [name: string, line: Vec2[], thick: number, high: number][]
 ]
 
 export default {
-  bounds: [1994, 1640, 2050, 1681],
+  bounds: [1997, 1639, 2050, 1681],
   walls: hedges.map(([name, line, thick, high]) => [name, line, thick, high]),
 } satisfies PlacePlan

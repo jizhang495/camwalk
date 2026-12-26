@@ -11,7 +11,7 @@ import type { PlacePlan } from '../../places'
 // Those of Lichfield Road come from the same survey. The birch before 48 stands in
 // https://www.geograph.org.uk/photo/8215463 (December 2025). The other two are moved
 // off the footway and their kind is unknown. The trees round the corner block of
-// flats are in nevilleGrounds.ts.
+// flats are in nevilleRoad.ts.
 export default {
   trees: [
     // East side, from the south
@@ -23,7 +23,9 @@ export default {
     [2009.1, 1722.9, 4.4, 3.2],
     [2018.6, 1687.1, 4.9, 3.4],
     // Lichfield Road east of Cowper Road
-    [2194.5, 1585.6, 8.6, 5, 'Betula'],
+    // The birch before 48 was 8.6 m high in the survey. Photographs of December 2025 show it well
+    // above the ridges, as in Geograph 8215463. Its present height and crown are estimates.
+    [2195, 1584.6, 13.5, 7.5, 'Betula'],
     [2212.4, 1591.3, 5.6, 2.8],
     [2255, 1593.3, 6, 3],
   ],
