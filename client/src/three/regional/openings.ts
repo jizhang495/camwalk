@@ -78,6 +78,7 @@ import { rossRings } from './rossPlan'
 import { castlebrae, castlebraeCeilings, castlebraeRing } from './castlebraePlan'
 import { southRings } from './fitzroySouthPlan'
 import { manorRings } from './manorPlan'
+import { burleighRings } from './burleighPlan'
 
 // The map draws one outline for all storeys. These buildings stand open below
 // or beside an upper floor, so walkers need the outline of the lower walls.
@@ -181,6 +182,8 @@ for (const [id, walls] of [...stMatthewsRings, ...stMatthewsBlockRings]) openRin
 for (const [id, walls] of southRings(points)) openRings.set(id, walls)
 // The stairs and gates of Manor Place stand back behind its outlines.
 for (const [id, walls] of manorRings(points)) openRings.set(id, walls)
+// The corner door of 46–47 Burleigh Street stands under a balcony.
+for (const [id, walls] of burleighRings(points)) openRings.set(id, walls)
 // The flats on Davy Road are shallower than their outlines and stand apart from their stores.
 for (const [id, walls] of davyRings) openRings.set(id, walls)
 // The corner door of 25 Northampton Street cuts its outline, and the shop windows of 21 to 24 bow out.

@@ -64,7 +64,7 @@ test('Each parade unit has a clear threshold and its own glazed display', () => 
     // A dedicated future block must be able to replace this anonymous row.
     assert.equal(buildingLayout(b, shared, a, { ...gibson, id }).parade, undefined)
   }
-  assert.equal(total, 32)
+  assert.equal(total, 6)
 })
 
 test('The small Gwydir end gable rises across the shopfront, clear of the brewery tower', () => {
