@@ -119,8 +119,11 @@ function cantedCorner(k: Kit, s: Site) {
   ])
     k.box(b[0] - 0.02, (low + top) / 2, -b[1] - 0.035, 0.13, top - low, 0.13, white, 0, 0.44)
   // Low timber planter with pink flowers.
-  const [x, z] = [(b[0] + c[0]) / 2 + 0.42, -(b[1] + c[1]) / 2 + 0.35]
-  k.at(x, s.grade(x, z), z, -Math.atan2(1.45, -1.2) + Math.PI, () => {
+  const {
+    at: [x, v],
+    turn,
+  } = plan.planter
+  k.at(x, s.grade(x, -v), -v, turn, () => {
     for (const t of [-1, 1]) {
       for (const h of [0.09, 0.24]) k.box(0, h, t * 0.24, 1.5, 0.07, 0.03, '#c49a63')
       for (const h of [0.09, 0.24]) k.box(t * 0.75, h, 0, 0.03, 0.07, 0.5, '#b98f59')
@@ -574,19 +577,21 @@ function pavement(k: Kit, s: Site) {
       )
     )
   // Brick pier with a red coping, and an iron gate to the way beside no. 12.
-  const z = 2.35,
-    foot = s.grade(18.72, z)
-  k.at(18.72, foot, z, 0, () => {
+  const [post, v] = plan.pier.at,
+    half = plan.pier.wide / 2,
+    z = -v,
+    foot = s.grade(post, z)
+  k.at(post, foot, z, 0, () => {
     for (let i = 0; i < 4; i++)
       k.at(0, 0, 0, (i * Math.PI) / 2, () => {
-        side(k, { ...s, foot: () => -0.1 }, [-0.17, 0.17], [0.17, 0.17], {
+        side(k, { ...s, foot: () => -0.1 }, [-half, half], [half, half], {
           tops: 1.35,
           bands: [[99, coat('brick:#b3835f')]],
         })
       })
     k.box(0, 1.39, 0, 0.4, 0.09, 0.4, dim('#a4563f', 0.95))
   })
-  const [l, r] = [18.92, 19.5]
+  const [l, r] = plan.gate.map(([u]) => u)
   for (const h of [0.15, 1.02]) k.box((l + r) / 2, foot + h, z, r - l, 0.04, 0.03, black)
   for (let i = 0; i <= 5; i++) k.cyl(l + ((r - l) * i) / 5, foot + 0.6, z, 0.011, 0.011, 1.02, black, 5)
 }

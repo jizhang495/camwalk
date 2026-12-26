@@ -12,8 +12,7 @@ import type { BuildingDetail } from './types'
 // 73 Sedgwick Street, the house that replaced a timber merchant's store about
 // 2018. The upper floor is clad in timber louvres under a clipped gable and
 // hangs over a ground floor of whitish brick.
-// Seen on: the photograph of the finished front in Mark Brinkley's article of
-// 23 October 2020 at
+// Seen on: the photograph of the finished front in an article of 23 October 2020 at
 // https://www.homebuilding.co.uk/features/why-i-chose-sips-for-my-project
 // The planning report 16/0211/FUL of 1 June 2016 gives the eaves, the ridge,
 // the dark grey metal roof, the brick sides with a strip of louvres and a

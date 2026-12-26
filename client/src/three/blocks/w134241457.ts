@@ -94,7 +94,8 @@ function gable(k: Kit, s: Site, z: number, low: number, out: number, ops: Openin
           [x, rear],
           [x, z],
         ]
-    wall(k, s, ends[0], ends[1], { tops: shoulder, bands: bricks(), base: eaves - 0.1 })
+    // They stand on the side walls, which end at the eaves.
+    wall(k, s, ends[0], ends[1], { tops: shoulder, bands: bricks(), base: eaves })
   }
   const deep = thick + out + 0.16,
     mid = z + (out - thick) / 2

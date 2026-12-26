@@ -11,7 +11,7 @@ import { board, brambles, cars, fences, flax, tarmac, wall, walls } from './plan
 // Yard of the Gwydir Enterprise Centre and the wall of Mill Road Cemetery behind
 // it. The tarmac runs from wall to wall and the notice board stands at the gates
 // on https://www.geograph.org.uk/photo/6353800 and
-// https://www.geograph.org.uk/photo/6353796 (both 5 January 2020). The wall is on
+// https://www.geograph.org.uk/photo/6353796 (both 26 December 2019). The wall is on
 // https://www.geograph.org.uk/photo/6746860.
 // Estimated: the edges of the tarmac away from the lane, the cars, the height of
 // the wall within about 0.3 m, and the rows of small print on the board.

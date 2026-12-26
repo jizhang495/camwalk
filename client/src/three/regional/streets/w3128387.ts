@@ -1,7 +1,7 @@
 import type { HomeOptions, WallPlan, Wing } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
-// Gwydir Street north of Hooper Street: the east side from 26 to 128 without the
+// Gwydir Street north of Hooper Street: the east side from 26 to 130 without the
 // former bakery at 74, the pair in Gwydir Mews and the four houses in the yard
 // behind. The west side is in w4678100.
 //
@@ -19,7 +19,7 @@ import type { StreetStudy } from '../streetStudies'
 //   116 to 126 https://www.geograph.org.uk/photo/2489554 (2 July 2011)
 // Estimated: which house of 78 to 110 has one or two upper windows and which one
 // is painted, the door sides of 32, 34, 54 to 64, 80, 102 and 128, most door
-// colours, and all openings of 62 to 62c, of which no photograph was found.
+// colours, and all openings of 62 to 62c and of 130, of which no photograph was found.
 const white = 'render:#eceae2',
   red = 'brick:#94503f',
   sooty = 'gault:#93866a',
@@ -783,6 +783,28 @@ export default {
         ],
         ['w860363209', 'L', { paint: '#8d957f', outrigger: { side: 'left', two: 3.4, one: 1 } }],
         ['w860363210', 'R', { paint: '#e8e6de', outrigger: { side: 'right', two: 3, eaves: 4.2, ridge: 5.1 } }],
+      ],
+    },
+    // 130 steps down to its neighbours in the south. Behind the ridge its roof runs on low over
+    // the back rooms. No photograph of its front was found.
+    {
+      ...common,
+      type: 'lintelRow',
+      edge: 2,
+      eaves: 5.6,
+      ridge: 7.2,
+      depth: 6.4,
+      wall: sooty,
+      homes: [
+        [
+          'w860363211',
+          'L',
+          {
+            paint: '#40433f',
+            outrigger: false,
+            add: [{ at: [0, 4.5, 6.4, 9.4], wing: [4.3, 5.5, 'lean'] }],
+          },
+        ],
       ],
     },
 

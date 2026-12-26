@@ -6,10 +6,11 @@ import type { Vec2 } from '../../geo'
 
 /** Distance along the way, then the kerb and the back of the pavement from the mapped line. */
 export type Edge = [s: number, kerb: number, back: number][]
+/** Between two entries, and in line with the last two beyond the end of the table. */
 const offset = (part: 1 | 2) => (edge: Edge, s: number) => {
   const i = Math.max(
       1,
-      edge.findIndex((p) => p[0] >= s)
+      edge.findIndex((p, j) => p[0] >= s || j === edge.length - 1)
     ),
     [a, b] = [edge[i - 1], edge[i]]
   return a[part] + ((b[part] - a[part]) * (s - a[0])) / (b[0] - a[0])

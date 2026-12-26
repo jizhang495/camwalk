@@ -1,9 +1,14 @@
 import type { Feature, Vec2 } from '../../geo'
+import { region } from '../../geo/region'
+import { yawOf } from '../roadPlan'
 import { boundarySpan } from './boundarySpan'
+import type { OpenFloor } from './homePlan'
+import { frameAt } from './solidSpans'
 
 // Everything solid outside the mapped outlines: the covered stair on the east
 // side of the flat block and the open gates beside it and beside the old
-// workshop. Map metres, so that the walk can use them without the models.
+// workshop, and the open passages under the fronts of 45 and 74. Map metres, so
+// that the walk can use them without the models.
 const block = [
   [1445.4, 33.2],
   [1450, 32.4],
@@ -62,3 +67,62 @@ export const gwydirEdges: (Feature & { height: number })[] = [
     )
   }),
 ]
+
+/**
+ * Open passages from the street to the yard. X runs along the front from its left end, the depth is
+ * that of the front range.
+ */
+export const passages = {
+  // 45, the former Gwydir Arms. Its small yard has a wall on the outline and a shut gate.
+  arms: { id: 'w860363290', edge: 1, x: 0.8, w: 0.82, top: 2.42, deep: 7, split: 4.9, wall: 0.2 },
+  // 74, the former bakery. The range along the yard starts a little inside the passage.
+  bakery: { id: 'w134412942', edge: 6, x: 1.38, w: 2.08, top: 2.78, deep: 7 },
+}
+/** One passage: the frame of its front with the depth into the plot, the wall on its left and its ceiling. */
+function through({ id, edge, x, w, deep }: { id: string; edge: number; x: number; w: number; deep: number }) {
+  const ring = region.buildings.find((b) => b.id === id)?.points
+  if (!ring) return
+  const [a, b] = [ring[edge], ring[(edge + 1) % ring.length]],
+    front = frameAt(a, yawOf(a, b)),
+    at = (u: number, v: number) => front(u, -v)
+  const [l, r] = [x - w / 2, x + w / 2]
+  return {
+    ring,
+    at,
+    r,
+    left: [a, at(l, 0), at(l, deep), at(0, deep)],
+    ceilings: [[at(l, 0), at(r, 0), at(r, deep), at(l, deep)]],
+  }
+}
+/** Ground floors of the two houses, for walkers. The storeys above stay closed to the camera. */
+export const gwydirOpen = new Map<string, OpenFloor>()
+const arms = through(passages.arms),
+  bakery = through(passages.bakery)
+if (arms) {
+  const { ring, at, r, left, ceilings } = arms,
+    { id, deep, split, wall } = passages.arms
+  const [end, , b, side] = ring,
+    back = Math.hypot(end[0] - ring[1][0], end[1] - ring[1][1])
+  gwydirOpen.set(id, {
+    solid: [
+      left,
+      [at(r, 0), b, side, at(split, back), at(split, deep), at(r, deep)],
+      [at(0, deep), at(wall, deep), at(wall, back), end],
+      [at(0, back - wall), at(split, back - wall), at(split, back), end],
+    ],
+    ceilings,
+    // Too narrow for a planned route, and the yard has no other way out.
+    walks: [],
+  })
+}
+if (bakery) {
+  const { ring, at, r, left, ceilings } = bakery,
+    { id, deep } = passages.bakery
+  const [b, kink, se, ne, corner] = ring
+  gwydirOpen.set(id, {
+    solid: [left, [at(r, 0), b, kink, se, ne, corner, at(r, deep)]],
+    ceilings,
+    // Clear of the corner of the range.
+    walks: [[at(1.17, -1.2), at(1.17, deep + 2)]],
+  })
+}

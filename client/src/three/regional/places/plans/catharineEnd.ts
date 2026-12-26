@@ -1,68 +1,20 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
+import { east, kerbAt, on, onto, west } from './catharineStreet'
 
 // What stands in Catharine Street north of 126: parked cars, the telegraph pole and
 // the sign at the corner of 148, a lamp, the planted corners where the terraces stop,
 // the fence beside 153 and the trees of the front gardens. ../catharineEnd.ts draws
 // them. The surface of the whole way w23794291 is in catharineStreet.ts.
-const points: Vec2[] = [
-  [1956, 533.9],
-  [1959.5, 523.6],
-  [2038.4, 320.5],
-  [2041.5, 310],
-  [2043.9, 295.5],
-  [2044, 289.3],
-  [2043.5, 279.5],
-  [2041.7, 267.7],
-  [2037.5, 255.8],
-]
-const reaches = points.slice(1).map((b, i) => Math.hypot(b[0] - points[i][0], b[1] - points[i][1]))
-/** Metres from St Philip's Road and to the right of the mapped line, which is the east side. */
-export function on(s: number, r: number): { at: Vec2; along: Vec2 } {
-  let i = 0
-  while (i < reaches.length - 1 && s > reaches[i]) s -= reaches[i++]
-  const [x, z] = points[i],
-    d = reaches[i],
-    dx = (points[i + 1][0] - x) / d,
-    dz = (points[i + 1][1] - z) / d
-  return { at: [x + dx * s - dz * r, z + dz * s + dx * r], along: [dx, dz] }
-}
+// The mapped line and its kerbs are the ones of that file.
+export { east, kerbAt, on, onto, west }
 
-/** Distance of both kerbs from the mapped line between 126 and the end of the terraces. */
-type Kerb = [s: number, kerb: number][]
-export const west: Kerb = [
-  [151.2, 2.05],
-  [158, 2.5],
-  [181.3, 2.65],
-  [183.9, 2.85],
-  [190, 3.3],
-  [210.8, 3.2],
-  [212, 3.2],
-  [219, 2.95],
-]
-export const east: Kerb = [
-  [152.7, 3.9],
-  [166.2, 3.75],
-  [184.2, 3.5],
-  [200.2, 3.3],
-  [216.3, 3.1],
-]
-export function kerbAt(edge: Kerb, s: number) {
-  const i = Math.max(
-      1,
-      edge.findIndex((p) => p[0] >= s)
-    ),
-    [a, b] = [edge[i - 1], edge[i]]
-  return a[1] + ((b[1] - a[1]) * (s - a[0])) / (b[0] - a[0])
-}
-
-/** Marked bays, half on the pavement, and how far the cars stand over the kerb. */
+/** Marked bays, half on the pavement. */
 export const bays: [side: -1 | 1, from: number, to: number][] = [
   [1, 153, 185.5],
   [1, 193, 214.5],
   [-1, 155.5, 211.5],
 ]
-export const onto = { west: 0.45, east: 0.32 }
 /** Double yellow line at the corner of 148. */
 export const line: [from: number, to: number] = [215, 221]
 // A car in nearly every space on the photographs. Here none stands before a front

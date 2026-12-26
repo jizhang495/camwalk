@@ -18,6 +18,7 @@ import { memorialPassages } from './memorialPlan'
 import { newCourtOpen } from './newCourtPlan'
 import { quaysideOpen } from './quaysidePlan'
 import { raisedOpen } from './sidgwickRaisedPlan'
+import { gwydirOpen } from './gwydirPlan'
 import { courtFloor, courtId } from './victoriaPlan'
 
 // Plan of one block of flats on the Lichfield Road estate. Every outline has
@@ -271,6 +272,7 @@ for (const site of region.buildings)
   else if (jesusOpen.has(site.id)) flats.set(site, jesusFloor(site))
   else if (site.id === midwinterId) flats.set(site, midwinterGround)
   else if (site.id === courtId) flats.set(site, courtFloor)
+  else if (gwydirOpen.has(site.id)) flats.set(site, gwydirOpen.get(site.id)!)
   else if (site.id === schoolCourt.id && schoolCourtGround) flats.set(site, schoolCourtGround)
   else if (economicsOpen.has(site)) flats.set(site, economicsOpen.get(site)!)
   else if (quaysideOpen.has(site)) flats.set(site, quaysideOpen.get(site)!)

@@ -128,8 +128,7 @@ const straight = (turn: number): Vec2 => [Math.sin(turn), Math.cos(turn)]
 
 export default {
   bounds: [1463, -54, 1511, 276],
-  // A shut gate closes the way through No. 103. The one through the former bakery
-  // is drawn open, but nobody can walk inside the outline of that building.
+  // A shut gate closes the way through No. 103.
   closed: ['w860363164', 'w860363227'],
   solids: [
     ...cars.map(({ at, towards }, i): [string, Corners, number] => [

@@ -1,7 +1,7 @@
 import type { HomeChange, HomeOptions, WingRoof } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
-// Sturton Street, the even side from 14 to 150 and the west side from 111 to
+// Sturton Street, the even side from 4 to 150 and the west side from 111 to
 // 117. Plain cottage fronts of the 1870s and 1880s straight off a narrow tarmac
 // pavement, each with its own paint, soot and door under long slate roofs.
 //

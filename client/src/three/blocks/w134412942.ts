@@ -22,6 +22,7 @@ import {
   type Bands,
   type Site,
 } from '../regional/gwydirParts'
+import { passages } from '../regional/gwydirPlan'
 import type { BuildingDetail } from './types'
 
 // 74 Gwydir Street, once a bakery. Cream render over the whole front, the cart
@@ -31,6 +32,7 @@ import type { BuildingDetail } from './types'
 // https://theedkins.co.uk/jo/gwydir/house74.htm (undated, before the sashes),
 // which gives the passage and the two upper windows. The long range over the
 // yard follows the 2019 survey. Its brick and its openings are estimates.
+const { bakery } = passages
 const cream = coat('render:#e6dfce'),
   brick = coat('gault:#a08f69'),
   slates = coat('slate:#6a6867')
@@ -40,7 +42,7 @@ const white = '#f0eee8',
 const eaves = 5.8,
   top = 7.8,
   run = 3.5,
-  depth = 7
+  depth = bakery.deep
 const plain: Bands = [[99, brick]]
 
 function front(k: Kit, s: Site, w: number) {
@@ -49,7 +51,7 @@ function front(k: Kit, s: Site, w: number) {
     opening(4.76, 0.98, 3.68, 5.3, 0.12, '#e9e4d6'),
   ]
   const pair = [opening(3.72, 0.98, 0.62, 2.78, 0.12, white), opening(4.92, 0.98, 0.62, 2.78, 0.12, white)]
-  const way = opening(1.38, 2.08, s.grade(1.38, 0.3), 2.78, 0.02)
+  const way = opening(bakery.x, bakery.w, s.grade(bakery.x, 0.3), bakery.top, 0.02)
   wall(k, s, [0, 0], [w, 0], {
     tops: eaves,
     bands: [
@@ -71,7 +73,7 @@ function front(k: Kit, s: Site, w: number) {
     shaded(coat('painted:#dcd6c8'), 0.92),
     flat('#8b8780')
   )
-  // Door from the passage into the house, and an iron gate folded back.
+  // Door from the passage into the house.
   k.at(way.x + way.w / 2, 0, -2.6, -Math.PI / 2, () =>
     door(k, opening(0, 0.9, s.grade(1.4, 0.3), 2.1, -0.02), { paint: '#4f5a55', frame: white, step: false })
   )
@@ -114,7 +116,7 @@ function back(k: Kit, s: Site, w: number) {
   wall(k, s, [0, -depth], [0, 0], { base: 2.2, tops: gable, bands: plain })
   // Yard side of the front range over the passage.
   const upper = opening(w - 1.15, 0.95, 3.7, 5.2),
-    way = opening(w - 1.38, 2.08, s.grade(1.38, -depth - 0.3), 2.78, 0.01)
+    way = opening(w - bakery.x, bakery.w, s.grade(bakery.x, -depth - 0.3), bakery.top, 0.01)
   wall(k, s, [w, -depth], inner, { tops: eaves, bands: plain, ops: [upper, way] }, () => {
     sash(k, upper, { frame: white })
     sill(k, upper, trim)

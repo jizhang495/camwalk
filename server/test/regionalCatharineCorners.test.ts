@@ -101,6 +101,9 @@ test('The archway of School Court is open and its walls are closed', () => {
     [5, 18],
   ])
     assert.ok(!streetClear(...at(u, v), 0.3), `${u}, ${v}`)
+  // The planter, the brick pier and the gate stand before the front.
+  const { planter, pier, gate } = schoolCourt
+  for (const p of [planter.at, pier.at, ...gate]) assert.ok(!streetClear(...at(...p), 0.05), p.join())
 })
 
 test('A walker reaches each front and meets walls where the buildings leave their outlines', () => {

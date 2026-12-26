@@ -63,6 +63,13 @@ export const schoolCourt = {
   /** One-storey wing at the back, and its wider end. */
   wing: { left: 0.4, right: 5.8, step: 14.6, wide: 8, end: 21.7 },
   arch: { from: 8.8, to: 11.2 },
+  /** On the forecourt: the timber planter with its turn, the brick pier and the iron gate beside No. 12. */
+  planter: { at: [7.22, -1.625] as Vec2, turn: Math.PI - Math.atan2(1.45, -1.2), long: 1.5, deep: 0.5 },
+  pier: { at: [18.72, -2.35] as Vec2, wide: 0.34 },
+  gate: [
+    [18.92, -2.35],
+    [19.5, -2.35],
+  ] as [Vec2, Vec2],
 }
 
 /**
@@ -338,6 +345,37 @@ function quad(
   high: number
 ): Solid {
   return solidQuad(id, [at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1)], high)
+}
+{
+  const { id, edge, planter, pier, gate } = schoolCourt,
+    at = frontOf(id, edge)
+  if (at) {
+    const {
+        at: [u, v],
+        turn,
+        long,
+        deep,
+      } = planter,
+      [c, s] = [Math.cos(turn), Math.sin(turn)]
+    const corner = (x: number, z: number) => at(u + x * c + z * s, v + x * s - z * c)
+    const [x, z] = [long / 2, deep / 2]
+    solids.push(
+      solidQuad('school-court-planter', [corner(-x, -z), corner(x, -z), corner(x, z), corner(-x, z)], 0.65),
+      quad(
+        'school-court-pier',
+        at,
+        [pier.at[0] - pier.wide / 2, pier.at[0] + pier.wide / 2],
+        [pier.at[1] - pier.wide / 2, pier.at[1] + pier.wide / 2],
+        1.4
+      ),
+      ...solidLine(
+        'school-court-gate',
+        gate.map((p) => at(...p)),
+        0.08,
+        1.1
+      )
+    )
+  }
 }
 export const catharineRings: Ring[] = rings
 export const catharineSolids: Solid[] = solids

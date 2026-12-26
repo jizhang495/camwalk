@@ -22,15 +22,17 @@ import {
   type Bands,
   type Site,
 } from '../regional/gwydirParts'
+import { passages } from '../regional/gwydirPlan'
 import type { BuildingDetail } from './types'
 
 // 45 Gwydir Street, once the Gwydir Arms. One long house under two colours of
 // paint: pink over the open passage on the left, very pale grey on the right.
 // Seen on: https://theedkins.co.uk/jo/gwydir/house45.htm (undated, the newest
 // colours) and https://www.geograph.org.uk/photo/854144 (22 June 2008, when all
-// of it was pale blue). Openings are scaled from the first. The roof keeps the
+// of it was pale blue). The passage leads to a small yard. Openings are scaled from the first. The roof keeps the
 // ridge of the row, and the back follows the 2019 survey. Its windows are not
 // on a photograph.
+const { arms } = passages
 const pink = coat('painted:#e5b9b7'),
   pale = coat('painted:#dde1df'),
   black = coat('painted:#2b2c2e'),
@@ -41,7 +43,7 @@ const white = '#eeece6',
 const eaves = 5.4,
   top = 7.6,
   run = 3.5,
-  depth = 7,
+  depth = arms.deep,
   change = 2.45
 const plain: Bands = [[99, brick]]
 
@@ -52,7 +54,7 @@ function front(k: Kit, s: Site, w: number) {
     opening(7.02, 0.76, 3.62, 5.14, 0.12, white),
   ]
   const wide = [opening(3.76, 1.52, 0.86, 2.54, 0.1, white), opening(7.36, 1.46, 0.86, 2.54, 0.1, white)]
-  const way = opening(0.8, 0.9, s.grade(0.8, 0.3), 2.5, 0.12, white)
+  const way = opening(arms.x, 0.9, s.grade(arms.x, 0.3), 2.5, 0.12, white)
   const step = s.grade(5.56, 0.3)
   const entry = opening(5.56, 0.86, step + 0.05, 2.78, 0.14, white)
   const pinks = uppers.slice(0, 1).concat(way)
@@ -105,7 +107,12 @@ function front(k: Kit, s: Site, w: number) {
   for (const t of [-1, 1]) k.box(way.x + t * 0.41, 1.26, 0.01, 0.09, 2.52, 0.12, white)
   k.box(way.x, 2.4, 0.01, 0.74, 0.2, 0.1, white)
   k.box(way.x + 0.02, 2.65, 0.015, 1.36, 0.26, 0.07, white)
-  passage(k, s, { x: way.x, w: 0.82, low: way.low, top: 2.42, deep: depth }, shaded(flat('#cfcfc9'), 0.95))
+  passage(
+    k,
+    s,
+    { x: way.x, w: arms.w, low: way.low, top: arms.top, deep: depth },
+    shaded(flat('#cfcfc9'), 0.95)
+  )
   pipe(k, w - 0.05, 0.08, eaves - 0.2, 0.07, gutter)
   // Aerial brackets on the change of colour.
   k.box(change + 0.25, 5.1, 0.04, 0.05, 0.22, 0.06, '#8c7550')
@@ -115,7 +122,7 @@ function back(k: Kit, s: Site, w: number) {
   const [a, , , d] = s.ring
   pitch(k, s, [0, 0], [w, 0], { eaves, run, rise: top - eaves, out: 0.2, paint: slates, trim: gutter, gutter })
   // The back room on the right has an almost level roof at the height of the rear eaves.
-  const split = 4.9,
+  const { split } = arms,
     rear = 5.55
   pitch(k, s, [w, -depth], [0, -depth], {
     eaves: rear,
@@ -145,7 +152,7 @@ function back(k: Kit, s: Site, w: number) {
   }
   const upper = opening(split / 2 + 0.3, 0.86, 3.6, 5.05),
     lower = opening(1.2, 1.1, 0.95, 2.2)
-  const way = opening(split - 0.8, 0.82, s.grade(0.8, -depth - 0.3), 2.42, 0.01)
+  const way = opening(split - arms.x, arms.w, s.grade(arms.x, -depth - 0.3), arms.top, 0.01)
   wall(k, s, [split, -depth], [0, -depth], { tops: rear, bands: plain, ops: [upper, lower, way] }, () => {
     sash(k, upper, { frame: white })
     sill(k, upper, '#d9d5ca')

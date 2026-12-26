@@ -95,7 +95,7 @@ export const east: Edge = [
 export function kerbAt(edge: Edge, s: number) {
   const i = Math.max(
       1,
-      edge.findIndex((p) => p[0] >= s)
+      edge.findIndex((p, j) => p[0] >= s || j === edge.length - 1)
     ),
     [a, b] = [edge[i - 1], edge[i]]
   return a[1] + ((b[1] - a[1]) * (s - a[0])) / (b[0] - a[0])
