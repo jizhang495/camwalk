@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "King’s College School Sports and Cultural Centre",
+      "address": "Grange Road entrance, King’s College School, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2019/P62019928.html",
+      "windows": "The Cambridge 2000 photograph of 20 June 2019 shows two overlapping gables, warm timber-coloured panels over red brick, pale edging, three groups of high lights and a sloping window on the lower gable facing Grange Road. The school dates the opening to 2019. https://www.kcs.cambs.sch.uk/the-school/facilities/"
+    },
+    {
+      "name": "Sports centre courtyard",
+      "address": "King’s College School, West Road, Cambridge CB3 9DN",
+      "source": "https://www.kcs.cambs.sch.uk/wp-content/uploads/2021/03/Kings-College-Cambridge-grounds-map.pdf",
+      "windows": "The school grounds drawing in the March 2021 PDF shows a pale projecting lobby, two pairs of glazed doors, eight narrow paired lights descending from a strip below the eaves and a lower roof to the right. The drawing bears a 2014 credit and includes the later hall."
+    }
+  ],
+  "issues": [
+    "The local 1 m Environment Agency surface and 2022 regional composite support a main ridge near 13.3 m and lower roofs near 8 m. The eaves, lower roof runs, ridge vents and cladding joints are estimates. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+    "The photograph does not show the base behind the fence. Lower doors on the west and north and the east glazing divisions are estimates. The lobby inscription is simplified from the plan. The Grange Road viewpoint is outside the school."
+  ]
+}

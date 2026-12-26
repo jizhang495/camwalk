@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "St Martin’s at King’s College School",
+      "address": "50 Grange Road, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/qr1e3jq4/west-cambridge-conservation-area-appraisal.pdf#page=36",
+      "windows": "The 2011 West Cambridge Conservation Area Appraisal, printed p. 31, describes two brick storeys and an attic, varied gables, turrets and a modern Gothic porch facing the road. The Townscape Analysis map on PDF p. 62 marks this L-shaped footprint as a building of local interest. The council list names No. 50 St Martin’s. https://www.greatercambridgeplanning.org/media/wpgn4fdp/buildings-of-local-interest.pdf#page=3"
+    },
+    {
+      "name": "St Martin’s garden elevation",
+      "address": "King’s College School, West Road, Cambridge CB3 9DN",
+      "source": "https://www.kcs.cambs.sch.uk/wp-content/uploads/2021/03/Kings-College-Cambridge-grounds-map.pdf",
+      "windows": "The school’s March 2021 illustrated plan shows the south side with two shaped gables, paired small dormers, pale sash frames, shallow bays, a green door and clustered chimney pots. The school records its acquisition in 1952. https://www.kcs.cambs.sch.uk/about-us/our-foundation/"
+    }
+  ],
+  "issues": [
+    "The one-level map tag conflicts with the appraisal and plan. The 2022 regional surface range of 10–12.4 m lies on steep roofs. The 1 m surface supports a lower wall plate near 7.4 m, high cross roofs and stacks. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+    "No clear dated close photograph of this house was found. The porch geometry, turret position, rear openings, colour, heights and chimney spacing are estimates. Bays are kept shallow within the mapped solid. The adjoining range south of the drive is labelled Briggs and Wiles on the school plan."
+  ]
+}

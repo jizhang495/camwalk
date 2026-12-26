@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "King’s College School History, Art and RS Block",
+      "address": "King’s College School, West Road, Cambridge CB3 9DN",
+      "source": "https://www.kcs.cambs.sch.uk/wp-content/uploads/2021/03/Kings-College-Cambridge-grounds-map.pdf",
+      "windows": "The school’s March 2021 plan shows a low, pale classroom range beside the sports pitch. Groups of tall divided lights alternate with single openings on the school side, under a long pitched roof. The end wall is blank."
+    },
+    {
+      "name": "King’s College School workshops",
+      "address": "King’s College School, West Road, Cambridge CB3 9DN",
+      "source": "https://www.kcs.cambs.sch.uk/wp-content/uploads/2021/03/Kings-College-Cambridge-grounds-map.pdf",
+      "windows": "The drawing separates the short eastern workshops from the classroom roof. The workshop cross gable has a pale verge. The taller eastern roof and lower western ridge are also clear in the Environment Agency 1 m surface. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178"
+    }
+  ],
+  "issues": [
+    "The 2022 regional height range of 3.1–6.2 m combines two masses. The model estimates a classroom ridge at 4.42 m and workshop ridges near 6.7 m. No clear dated photograph of the north face was found. Workshop openings, access doors, north-side glazing and some obscured south windows are estimates.",
+    "The mapped collision polygon is continuous. Both the drawing and local surface suggest a break near (−695, −3). A short recessed screen marks that solid in the model. Splitting the workshop footprint and verifying any passage requires a map and collision review."
+  ]
+}
