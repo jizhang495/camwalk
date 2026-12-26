@@ -287,19 +287,21 @@ test('A single jump press works while sprinting down Mill Lane', () => {
 test('Repeated jumps at the Darwin Green fence joint keep the capsule inside', () => {
   const joint: Vec2 = [-785.5, -2354]
   const start = insetCityPoint(...joint, 2.8)
-  const { p } = land(start)
   const speed = 7.3 / distance(joint, start)
   const dx = (joint[0] - start[0]) * speed
   const dz = (joint[1] - start[1]) * speed
-  let high = 0
-  for (let i = 0; i < 150; i++) {
-    motor.move(player, capsule, p, dx, dz, true)
-    world.step()
-    high = Math.max(high, p.y - walkHeight(p.x, p.z))
-    assert.ok(withinCity(p.x, p.z, radius))
+  for (const held of [false, true]) {
+    const { p } = land(start)
+    let high = 0
+    for (let i = 0; i < 150; i++) {
+      motor.move(player, capsule, p, dx, dz, 'variable', held)
+      world.step()
+      high = Math.max(high, p.y - walkHeight(p.x, p.z))
+      assert.ok(withinCity(p.x, p.z, radius))
+    }
+    assert.ok(Math.abs(high - (held ? 1.29 : 0.8)) < 0.15, 'Unexpected jump height ' + high)
+    assert.ok(distance([p.x, p.z], joint) < 0.5)
   }
-  assert.ok(high > 0.7 && high < 1, 'Unexpected jump height ' + high)
-  assert.ok(distance([p.x, p.z], joint) < 0.5)
 })
 test('Pins along the private Bridge of Sighs lead to its public viewpoint', () => {
   const view = resolveWaypoint('Bridge of Sighs')!.pos
@@ -964,18 +966,28 @@ test('Sprinting down the Mill Lane steps keeps contact with the flight', () => {
   assertStairRun(millStairPoint(millStair.top), millStairPoint(millStair.bottom))
 })
 test('A running jump from Mill Lane lands on the quay inside the hire rail', () => {
-  const { p } = land(millStairPoint(millStair.top - 0.4))
-  const rail = millPoint(0.85, 0)
-  const angle = Math.atan2(rail[1] - p.z, rail[0] - p.x)
-  // Reach the rail above its top bar, then release the movement key.
-  for (let i = 0; i < 60; i++) {
-    const speed = i < 28 ? 12.8 : 0
-    motor.move(player, capsule, p, speed * Math.cos(angle), speed * Math.sin(angle), i === 1)
-    world.step()
-    if (i === 27) assert.ok(p.y > 1.8 && distance([p.x, p.z], rail) < 0.6)
+  for (const held of [false, true]) {
+    const { p } = land(millStairPoint(millStair.top - 0.4))
+    const rail = millPoint(0.85, 0)
+    const angle = Math.atan2(rail[1] - p.z, rail[0] - p.x)
+    // Reach the rail above its top bar, then release the movement key.
+    for (let i = 0; i < 75; i++) {
+      const speed = i < 28 ? 12.8 : 0
+      motor.move(
+        player,
+        capsule,
+        p,
+        speed * Math.cos(angle),
+        speed * Math.sin(angle),
+        i === 1 && 'variable',
+        held
+      )
+      world.step()
+      if (i === 27) assert.ok(p.y > (held ? 2.65 : 1.8) && distance([p.x, p.z], rail) < 0.6)
+    }
+    assert.equal(millQuayAt(p.x, p.z), 'quay')
+    assert.ok(Math.abs(p.y - millGate.height) < 0.03)
   }
-  assert.equal(millQuayAt(p.x, p.z), 'quay')
-  assert.ok(Math.abs(p.y - millGate.height) < 0.03)
 })
 test('Walk from the Mill Lane kiosk to the self-hire punt, up the ramp and back onto the path', () => {
   const berth = resolveWaypoint('hire a punt')!

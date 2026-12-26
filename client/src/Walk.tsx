@@ -98,7 +98,6 @@ export function Walk({
   const pad = useRef<Pad>({
     x: 0,
     z: 0,
-    jump: false,
     use: false,
     paused: !!room.lobby,
     onBlink: (readyAt) => {

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test, before, after } from 'node:test'
 import R from '@dimforge/rapier3d-compat'
-import { spawn, terrainHeight, type Pose } from '@camwalk/shared'
+import { dock, dockPoint, southPier, southPoint, spawn, terrainHeight, type Pose } from '@camwalk/shared'
 import { bridges, streetClear } from '../../client/src/three/streetPlan'
 import {
   anchorSteps,
@@ -35,7 +35,7 @@ function walker(x: number, z: number, y = walkHeight(x, z)) {
   const kcc = pedestrian(world)
   world.step()
   const ticks = { steps: 0, deckPeak: 0, lift: 0 }
-  function step(x: number, z: number, jump = false, maxRise = 1) {
+  function step(x: number, z: number, jump: boolean | 'variable' = false, maxRise = 1) {
     kcc.move(body, capsule, p, x, z, jump)
     world.step()
     ticks.steps++
@@ -186,6 +186,41 @@ test('The Silver Street footway connects to the landing below The Anchor', () =>
     a.finish()
   }
 })
+test('Held jumps stay inside the bridge, riverbank, Anchor steps and landing edges', () => {
+  const king = bridgeSection({ id: 'w12727892' })
+  // Approach each edge square on, reaching it near the peak of the jump.
+  const runs: [Vec2, Vec2, number][] = [
+    [king.point(0.5, 0), king.point(0.5, king.w), 6.4],
+    [[-217.95, 112.831], [-215.365, 112.05], 6.4], // west bank of w148187173
+    [[-106.923, 283.827], [-108.25, 281.475], 6.4], // bank rising past the Mill Lane kiosk
+    [[-116.1, 376], [-117.648, 375.931], 4], // river side of cycle bridge w32277763
+    [anchorSteps.side(0, 0.4), anchorSteps.side(1, 0.4), 4],
+    [dockPoint(6, -0.1), dockPoint(6, dock.edge), 4],
+    [southPoint(22.5, -1), southPoint(22.5, southPier.edge), 4],
+  ]
+  for (const [[x, z], [u, v], speed] of runs) {
+    const d = Math.hypot(u - x, v - z)
+    const dx = (u - x) / d,
+      dz = (v - z) / d
+    const a = walker(x, z, walkHeight(x, z) + 0.08)
+    try {
+      for (let i = 0; i < 20; i++) a.step(0, 0)
+      const start = a.p.y
+      let peak = start
+      for (let i = 0; i < 75; i++) {
+        const pace = i < 40 ? speed : 0
+        a.step(dx * pace, dz * pace, i === 0 && 'variable', 1.6)
+        peak = Math.max(peak, a.p.y)
+        // Check every tick so recovery from below the water cannot mask a fall.
+        assert.ok((u - a.p.x) * dx + (v - a.p.z) * dz > radius - 0.03, 'Crossed edge at ' + [u, v])
+      }
+      assert.ok(peak > start + 1.15, 'Held jump from ' + [x, z])
+      assert.ok(Math.abs(a.p.y - walkHeight(a.p.x, a.p.z)) < 0.1, 'Landing near ' + [u, v])
+    } finally {
+      a.finish()
+    }
+  }
+})
 test('The Cam bank meets the parapets even where bridge ends cross the bank at a skew', () => {
   // Run at the water just behind each exposed bridge end. These routes
   // used to pass through gaps between the parapet and the bank cutout.
@@ -197,17 +232,19 @@ test('The Cam bank meets the parapets even where bridge ends cross the bank at a
     [-241.93, 26.46, -242.87, 30, 3], // jump downhill into the King's parapet
     [-147.29, 240.19, -144, 241.81, 3], // jump from the raised Silver Street flags
   ]) {
-    const a = walker(x, z)
-    try {
-      for (let i = 0; i < 65; i++) {
-        const dx = u - a.p.x,
-          dz = v - a.p.z
-        const speed = 6.4 / Math.hypot(dx, dz)
-        a.step(dx * speed, dz * speed, i === jumpAt)
+    for (const jump of jumpAt === undefined ? [false] : ([true, 'variable'] as const)) {
+      const a = walker(x, z)
+      try {
+        for (let i = 0; i < 65; i++) {
+          const dx = u - a.p.x,
+            dz = v - a.p.z
+          const speed = 6.4 / Math.hypot(dx, dz)
+          a.step(dx * speed, dz * speed, i === jumpAt && jump, jump === 'variable' ? 1.6 : 1)
+        }
+        assert.ok(a.p.y > 2 && Math.hypot(a.p.x - u, a.p.z - v) > 1, JSON.stringify(a.p))
+      } finally {
+        a.finish()
       }
-      assert.ok(a.p.y > 2 && Math.hypot(a.p.x - u, a.p.z - v) > 1, JSON.stringify(a.p))
-    } finally {
-      a.finish()
     }
   }
 })

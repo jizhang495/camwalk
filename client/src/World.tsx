@@ -427,8 +427,11 @@ export function World({
             <button
               className="tool jump"
               title={shoreJump ? 'Jump ashore' : 'Jump'}
-              onPointerDown={() => {
-                pad.current.jump = true
+              aria-description={shoreJump ? undefined : 'Tap to hop or hold to jump higher'}
+              onPointerDown={(e) => {
+                if (e.button !== 0) return
+                e.currentTarget.setPointerCapture(e.pointerId)
+                pad.current.onTouchJump?.(e.pointerId)
               }}
             >
               <Footprints />
