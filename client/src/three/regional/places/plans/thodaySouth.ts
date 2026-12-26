@@ -142,9 +142,30 @@ export const trees = [
   // Between the end wall of 39 and St Philip's Road, on the pavement.
   { at: [2011.2, 548.5] as Vec2, h: 8, r: 2.6, girth: 0.16 },
 ]
+/**
+ * Tarmac where the map leaves grass: along the end walls of 39 and 70 to the pavement of
+ * St Philip's Road, and the open yard between 24 and 22. The height survey shows level ground
+ * there. The surface is an estimate.
+ */
+export const aprons: Vec2[][] = [
+  [
+    [2008, 550.5],
+    [2006.95, 548.55],
+    [2016.2, 551],
+    [2015.1, 553.3],
+  ],
+  [
+    [2023.7, 554.7],
+    [2023.9, 553.1],
+    [2032.4, 556.2],
+    [2031.1, 557.6],
+  ],
+  [on(112.6, -4.4).at, on(117.3, -4.4).at, on(117.3, -10.6).at, on(112.6, -10.6).at],
+]
 /** Boards across the gaps between the homes, from and to a place along the street and beside it. */
 export const gates: [name: string, from: Vec2, to: Vec2, high: number][] = [
   ['30', [93.42, -5.5], [94.45, -5.5], 1.8],
+  ['24', [112.55, -10.6], [117.35, -10.6], 1.8],
   ['20', [122.75, -5.3], [124.4, -5.3], 1.85],
   ['8', [151.95, -4.7], [152.45, -4.7], 1.7],
 ]

@@ -4,12 +4,13 @@ import { rigid, terrain, type Kit } from '../../kit'
 import { foliage, leafyShrub } from '../../plants'
 import { length, yawOf } from '../../streetPlan'
 import { broadTree } from '../castleEndTrees'
-import { kerbside, type Kerbside } from '../kerbside'
+import { kerbside, walk, type Kerbside } from '../kerbside'
 import { parkedCar, streetParking } from '../parking'
 import type { Place } from '../placePainters'
 import { roadSection } from '../roadSection'
 import { strip } from '../ruralParts'
 import {
+  aprons,
   bays,
   bed,
   cabinet,
@@ -239,6 +240,7 @@ const place: Place = {
           along(k, which, s + 0.2, s + 0.75, -over - 0.12, 0.06, pale, pavement(r) + 0.004)
         }
       }
+      for (const corners of aprons) k.convexGround(corners, 0.025, walk)
     })
     yield
     for (const car of cars) {

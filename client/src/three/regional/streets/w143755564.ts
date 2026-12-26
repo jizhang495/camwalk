@@ -273,7 +273,7 @@ export default {
       ridge: 8.1,
       depth: 7.6,
       outrigger: { two: 3, one: 1 },
-      stackHigh: 1.2,
+      stackHigh: 1.15,
       homes: [
         [
           'w133631857',
@@ -302,7 +302,7 @@ export default {
       outrigger: wing,
       // The path to Ross Street runs behind the gardens.
       yard: { deep: 19, gate: 'left', kind: 'fence' },
-      stackHigh: 1.1,
+      stackHigh: 1.15,
       homes: [
         [
           'w133631871',
