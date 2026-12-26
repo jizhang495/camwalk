@@ -64,6 +64,23 @@ export const cars: Vehicle[] = [
   [17.1, 2],
   [19.8, 1],
 ].map(([u, paint]) => parked(range(u, 3), range(u, 0), paint, 0.96))
+/** Metres down Pound Hill along the college wall from its gate, then out to the road. */
+const collegeWall = frame([-345.2, -755.55], [0.773, 0.634])
+const beside = (u: number, out: number, paint: number, scale = 0.96) =>
+  parked(outward(u, out), outward(u + 9, out), paint, scale)
+const outward = (u: number, out: number) => collegeWall(u, -out)
+// Views from the air of 14 August 2025 show cars along the whole wall of the college and
+// one beside the garden of School House. Most stand nose-on there. South of the gate they
+// stand parallel here, since the map leaves less room before the pavement.
+cars.push(
+  parked(range(-1.5, 2.65), range(-1.5, 0), 3, 0.96),
+  parked(range(-4.3, 2.65), range(-4.3, 0), 0, 0.94),
+  parked(range(-8.4, 2.65), range(-8.4, 0), 5, 0.96),
+  beside(4.6, 1.3, 1),
+  beside(10.4, 1.3, 4, 0.94),
+  beside(16, 1.3, 2),
+  parked([-344.72, -769.9], [-350.2, -775.38], 1, 0.98)
+)
 /** Bays marked in white, by the lines between them. */
 export const bays = [0.9, 3.4, 5.9, 8.4, 10.9, 13.5]
 export const carSign: Vec2 = range(15.7, 0.65)

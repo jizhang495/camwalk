@@ -1,7 +1,10 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { along, hedge, pave, shrub } from './placeParts'
+import { kerbside } from './castleEndGround'
+import { entry, mark } from './laidPavement'
+import { along, hedge, lampColumn, pave, shrub } from './placeParts'
 import {
+  bollards,
   collegeCars,
   collegeOrigin,
   collegeYaw,
@@ -12,6 +15,7 @@ import {
   gatePiers,
   gateYaw,
   northWall,
+  lamps,
   obelisk,
   onCollege,
   onGate,
@@ -19,6 +23,9 @@ import {
   pillarBox,
   poundGate,
   poundLeaf,
+  refuge,
+  refugeYaw,
+  roundabout,
   streetNames,
   terrace,
   terraceLine,
@@ -26,6 +33,7 @@ import {
   wallThick,
   westWall,
 } from './westminsterPlan'
+import { frameAt } from './solidSpans'
 import { ashlar, black, taper, worn } from './westminsterParts'
 import { letterBox } from './millFixtures'
 import { parkedCar } from './parking'
@@ -38,7 +46,7 @@ import { both } from './wesleyRanges'
 // https://www.geograph.org.uk/photo/2369331 (19 March 2011, gates and sign)
 // https://www.geograph.org.uk/photo/784835 (14 April 2008, piers and wall)
 // https://www.geograph.org.uk/photo/783938 (14 April 2008, corner of Pound Hill)
-const red = 'brick:#a1978a',
+const red = 'brick:#9d9d9b',
   coping = 'stone:#bdb7ab',
   gravel = 'aggregate:#cdbd9c',
   apron = 'asphalt:#a7a29a',
@@ -52,6 +60,7 @@ export function westminsterSetting(k: Kit) {
   poundHillGate(k)
   forecourt(k)
   streetFurniture(k)
+  junction(k)
 }
 
 function gardenWall(k: Kit, line: Vec2[]) {
@@ -346,6 +355,20 @@ function ground(k: Kit) {
     0.008,
     apron
   )
+  // The pavement widens at the corner of Pound Hill, up to the wall.
+  kerbside(
+    k,
+    [
+      [-324, -702.3],
+      [-309.3, -709.2],
+      [-305.45, -711.95],
+      [-303.8, -715.6],
+      [-304.5, -719.4],
+    ],
+    ['w3792618', 'w3994561'],
+    apron,
+    9
+  )
   // Loose gravel before the railings, as in every view from the road.
   for (const s of both)
     pave(
@@ -377,6 +400,72 @@ function ground(k: Kit) {
     0.014,
     'flags:#b9b2a4'
   )
+}
+
+/**
+ * Painted roundabout before the gates, as in the views of 2008 and 2018, and the
+ * refuge in Northampton Street. Its bollards were white and gold in 2008 and
+ * yellow by 2023. Sizes were read against the gate piers, to about 0.5 m.
+ * https://www.geograph.org.uk/photo/5711614 (roundabout and refuge)
+ * https://www.geograph.org.uk/photo/7513258 (yellow bollards)
+ */
+function junction(k: Kit) {
+  const white = 'marking:#dddbd1',
+    yellow = 'enamel:#e8b321'
+  const at = (turn: number, r: number): Vec2 => [
+    roundabout[0] + r * Math.cos(turn),
+    roundabout[1] + r * Math.sin(turn),
+  ]
+  pave(
+    k,
+    Array.from({ length: 28 }, (_, i) => at((i / 28) * 2 * Math.PI, 2)),
+    0.005,
+    white
+  )
+  for (let i = 0; i < 3; i++) {
+    const from = 0.5 + (i * 2 * Math.PI) / 3
+    mark(
+      k,
+      Array.from({ length: 8 }, (_, j) => at(from + j * 0.13, 3.4)),
+      0.2
+    )
+    pave(k, [at(from + 0.9, 3), at(from + 0.9, 3.8), at(from + 1.2, 3.4)], 0.005, white)
+  }
+  // Traffic gives way where the two arms before the college come in.
+  entry(k, [-377, -676.9], [-375.7, -672.9])
+  entry(k, [-396.9, -680.6], [-394.5, -683.7])
+
+  const [a, b] = refuge.line,
+    long = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    half = refuge.wide / 2
+  // Feet stay on the road, so the stone edge only shows a low rim.
+  const place = frameAt([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], refugeYaw),
+    nose = half * 0.6
+  const ring = both.flatMap((s) =>
+    Array.from({ length: 7 }, (_, i) => {
+      const t = (i / 6) * Math.PI
+      return place(s * half * Math.cos(t), s * (long / 2 - nose + nose * Math.sin(t)))
+    })
+  )
+  pave(k, ring, 0.018, 'asphalt:#8f8b84')
+  along(k, [...ring, ring[0]], 1, (size) =>
+    k.box(0, -0.02, 0, size + 0.02, 0.12, 0.14, 'stone:#b8babb')
+  )
+  for (const [x, z] of bollards)
+    k.at(x, 0, z, refugeYaw, () => {
+      k.box(0, 0.06, 0, 0.42, 0.14, 0.34, '#3a3c3d')
+      k.box(0, 0.56, 0, 0.34, 0.94, 0.2, yellow)
+      k.cyl(0, 1.03, 0, 0.17, 0.17, 0.2, yellow, 16, Math.PI / 2)
+      for (const s of both)
+        k.at(0, 0.84, s * 0.104, s > 0 ? 0 : Math.PI, () => {
+          k.cyl(0, 0, 0, 0.13, 0.13, 0.012, '#eceae4', 18, Math.PI / 2)
+          k.cyl(0, 0, 0.004, 0.116, 0.116, 0.012, 'enamel:#1f58a6', 18, Math.PI / 2)
+          k.box(0.005, 0.005, 0.012, 0.022, 0.14, 0.006, '#f1efe9', 0, 0, -Math.PI / 4)
+          k.box(-0.022, -0.042, 0.012, 0.08, 0.02, 0.006, '#f1efe9')
+          k.box(-0.042, -0.022, 0.012, 0.02, 0.08, 0.006, '#f1efe9')
+        })
+    })
+  for (const [[x, z], yaw, high] of lamps) lampColumn(k, x, z, yaw, high, black)
 }
 
 function streetFurniture(k: Kit) {

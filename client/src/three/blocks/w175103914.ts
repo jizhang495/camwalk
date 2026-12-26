@@ -48,8 +48,8 @@ const deep = 5.55,
   joint25 = 14.3,
   gable = -18.42,
   porch = -20.27
-const brick = 'brick:#b9ab99',
-  gauge = 'brick:#a08c79',
+const brick = 'brick:#c8cdc6',
+  gauge = 'brick:#aca79e',
   rear = 'brick:#cdc49c',
   stock = 'stock:#d9cdb2',
   tile = 'slate:#cbb696',
@@ -184,7 +184,7 @@ function side(k: Kit, f: Front) {
   for (const s of both) {
     const a: P2 = [reach - mid + s * mid, eaves],
       b: P2 = [reach - mid, ridge]
-    rake(k, [a[0], a[1] - 0.12], [b[0], b[1] - 0.12], 0.012, 0.16, 0.03, 'brick:#aa9b89')
+    rake(k, [a[0], a[1] - 0.12], [b[0], b[1] - 0.12], 0.012, 0.16, 0.03, 'brick:#b6b3ac')
   }
   dormer(k, 4.6)
   dormer(k, 9.75)
@@ -212,7 +212,7 @@ function southEast(k: Kit, f: Front) {
         const t = (i + 0.5) / 6,
           x = w / 2 + s * (w / 2) * (1 - t) - s * 0.3,
           y = eaves + (ridge - eaves) * t - 0.26
-        k.box(x, y, 0.004, 0.36, 0.42, 0.014, 'brick:#bdb38c', 0, 0, -s * Math.atan(slope))
+        k.box(x, y, 0.004, 0.36, 0.42, 0.014, 'brick:#ccccb8', 0, 0, -s * Math.atan(slope))
       }
     paned(k, 0.62, 3.78, 0.52, 0.72, { cols: 2, rows: 2 })
     paned(k, 4.1, 3.72, 0.58, 0.84, { cols: 2, rows: 2 })

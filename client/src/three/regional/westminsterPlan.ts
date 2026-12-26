@@ -53,6 +53,27 @@ export const northWall: Vec2[] = [
 export const poundGate: [Vec2, Vec2] = [eastWall[eastWall.length - 1], northWall[0]]
 /** Length of one leaf of that gate. Both stand open, turned into the garden. */
 export const poundLeaf = 1.6
+/** Middle of the painted roundabout before the gates, where the three roads meet on the map. */
+export const roundabout: Vec2 = [-391, -676]
+/** Refuge in Northampton Street with two lit bollards: ends of its middle line, and its width. */
+export const refuge: { line: [Vec2, Vec2]; wide: number } = {
+  line: [
+    [-376.3, -677.2],
+    [-371.7, -678.7],
+  ],
+  wide: 1.25,
+}
+const onRefuge = (t: number): Vec2 => {
+  const [[a, b], [c, d]] = refuge.line
+  return [a + (c - a) * t, b + (d - b) * t]
+}
+export const refugeYaw = Math.atan2(refuge.line[1][0] - refuge.line[0][0], refuge.line[1][1] - refuge.line[0][1])
+export const bollards = [onRefuge(0.14), onRefuge(0.86)]
+/** Black street lamps: one before the east bay of the railings, one before the south end of the east wing. */
+export const lamps: [at: Vec2, yaw: number, high: number][] = [
+  [onGate(7.2, 4.3), gateYaw, 9],
+  [[-350.85, -691.7], -0.35, 7],
+]
 /** Dark hedge behind the west bay of the railings. */
 export const gateHedge: Vec2[] = [onGate(-11, -1.5), onGate(-4.6, -1.5)]
 /** Pillar box before the railings, in every view from 2008 to 2024. */
@@ -180,6 +201,8 @@ export const westminsterEdges: Solid[] = [
       1.9
     )
   }),
+  ...bollards.map((at, i) => solidPost('westminster-bollard-' + i, at, 0.4, 1.1, refugeYaw)),
+  ...lamps.map(([at], i) => solidPost('westminster-lamp-' + i, at, 0.2, 6)),
   solidPost('westminster-pillar-box', pillarBox, 0.5, 1.4, gateYaw),
   ...streetNames.map(([name, at, yaw, wide]) =>
     solidBox('westminster-' + name.toLowerCase().replace(' ', '-'), frameAt(at, yaw), 0, 0, wide, 0.1, 1)
