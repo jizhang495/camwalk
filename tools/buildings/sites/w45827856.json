@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "The Maypole",
+      "source": "https://www.geograph.org.uk/photo/6082347",
+      "windows": "Photographs of 8 March 2019, 5 October 2020 and 13 August 2024 show the brown roof, the white casements, the light green boards and the red-brick bar with its high windows. https://www.geograph.org.uk/photo/6964082"
+    }
+  ],
+  "issues": [
+    "The map leaves out the bar beside the east gable. Its size follows the 2022 lidar surface, drawn back in the south for the mapped path to the door.",
+    "The sizes of the windows on the lane and of the west wing are estimates."
+  ]
+}

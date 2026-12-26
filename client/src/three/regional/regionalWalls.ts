@@ -49,6 +49,7 @@ import { parkStreetSolids } from './parkStreetPlan'
 import { lowerParkSolids } from './lowerParkPlan'
 import { clementSolids } from './clementPlan'
 import { portugalSolids } from './mitrePlan'
+import { portugalPlaceSolids } from './portugalPlan'
 import { parkTerraceEdges } from './parkTerracePlan'
 import { hallSolids } from './quranicCentrePlan'
 import { parkerSolids } from './parkerPlan'
@@ -190,6 +191,7 @@ export const regionalWalls = [
   ...jesusCourtSolids,
   ...clementSolids,
   ...portugalSolids,
+  ...portugalPlaceSolids,
   ...lodgeSolids,
   ...mertonSolids,
   ...mertonHallSolids,
