@@ -12,7 +12,7 @@ import type { BuildingDetail } from './types'
 export default {
   id: 'w256225582',
   name: 'Former laundry, 121A Hemingford Road',
-  view: [2213.4, 441.1, 2195.6, 430.2, 2.8],
+  view: [2212.7, 440.4, 2195.6, 430.2, 2.8],
   mass: (k, b) => {
     paintLaundry(k, b)
     return true
