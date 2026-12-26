@@ -24,6 +24,7 @@ import type { StreetStudy } from '../streetStudies'
 // each parked car.
 
 type Add = NonNullable<HomeChange['add']>[number]
+type Fence = NonNullable<HomeChange['fences']>[number]
 const room = (
   left: number,
   right: number,
@@ -36,12 +37,34 @@ const room = (
 })
 const hedged = (high: number, garden: HomeChange['garden'] = 'hedge', drive: HomeChange['drive'] = 'none') =>
   ({ garden, drive, divider: 'hedge', dividerHigh: high }) satisfies HomeChange
+/**
+ * Board fences between the gardens behind a row, `long` metres back from the front. Each starts at the
+ * wall or behind the rooms on that line.
+ */
+const fenced = (row: HomeRow, long: number, end?: number): HomeRow => ({
+  ...row,
+  homes: row.homes.map(([id, doors, change], i) => {
+    const depth = change?.depth ?? row.depth ?? 8
+    const rooms = change?.add ?? []
+    const back = Math.max(
+      depth,
+      ...rooms.filter(({ at }) => at[0] < 0.6).map(({ at }) => at[3]),
+      ...(row.homes[i - 1]?.[2]?.add ?? []).filter(({ at }) => at[1] > 5).map(({ at }) => at[3])
+    )
+    const fences: Fence[] = [...(change?.fences ?? []), ['fence', [0, back + 0.15], [0, long], 1.7]]
+    if (end && i === row.homes.length - 1) {
+      const last = Math.max(depth, ...rooms.filter(({ at }) => at[1] > end - 0.6).map(({ at }) => at[3]))
+      fences.push(['fence', [end, last + 0.15], [end, long], 1.7])
+    }
+    return [id, doors, { ...change, fences }]
+  }),
+})
 const council = {
   type: 'councilRow',
   edge: 1,
   eaves: 5.6,
   roof: 'hip',
-  wall: 'gault:#b7a47b',
+  wall: 'gault:#aa9b7c',
   cover: 'pantile:#5a4a42',
   crest: '#51433c',
   gutter: '#c9c5bb',
@@ -57,14 +80,14 @@ const council = {
   ],
   heads: [2.4, 5.2],
   tall: [1.5, 1.4],
-  lintel: 'gault:#bda878',
+  lintel: 'gault:#b3a482',
   camber: true,
   sill: '#8f8674',
   glazing: 'top',
   porch: 'none',
   doorStyle: 'fan',
   stack: 'far',
-  stackWall: 'gault:#a59674',
+  stackWall: 'gault:#9c8f72',
   stackHigh: 1.2,
   pots: 2,
   potColour: '#a8503a',
@@ -108,130 +131,143 @@ export default {
   ],
   homes: [
     // 44 to 38.
-    {
-      ...council,
-      ridge: 8,
-      depth: 8.5,
-      homes: [
-        [
-          'w430553386',
-          'L',
-          { garden: 'hedge', drive: 'none', add: [room(0, 5.6, 8.5, 11.1, [2.4, 3.3])], paint: '#e6e3da' },
+    fenced(
+      {
+        ...council,
+        ridge: 8,
+        depth: 8.5,
+        homes: [
+          [
+            'w430553386',
+            'L',
+            { garden: 'hedge', drive: 'none', add: [room(0, 5.6, 8.5, 11.1, [2.4, 3.3])], paint: '#e6e3da' },
+          ],
+          ['w430553379', 'R', { ...hedged(1.6, 'hedge', 'front'), paint: '#33506a' }],
+          ['w430553374', 'L', { ...hedged(1.2), ...sashes, paint: '#6d2a26', doorStyle: 'half' }],
+          ['w133369692', 'R', { garden: 'open', drive: 'front', paint: '#e6e3da' }],
         ],
-        ['w430553379', 'R', { ...hedged(1.6, 'hedge', 'front'), paint: '#33506a' }],
-        ['w430553374', 'L', { ...hedged(1.2), ...sashes, paint: '#6d2a26', doorStyle: 'half' }],
-        ['w133369692', 'R', { garden: 'open', drive: 'front', paint: '#e6e3da' }],
-      ],
-    },
+      },
+      20,
+      5.64
+    ),
     // 56 to 46.
-    {
-      ...council,
-      ridge: 8.1,
-      depth: 8.2,
-      roof: ['gable', 'hip'],
-      homes: [
-        // The first 2.6 m are the extension in newer, paler brick, under the same roof.
-        [
-          'w430553412',
-          'L',
-          {
-            stretch: [2.6, 0],
-            sides: 'gault:#cdb088',
-            patches: [[0.153, 2.6, -0.1, 5.58, 'gault:#cdb088']],
-            door: 3.55,
-            doorStyle: 'half',
-            paint: '#2b4a7c',
-            porch: 'cheeks',
-            bay: { at: 0.76, wide: 2.6, lights: 2 },
-            glazing: 'mixed',
-            lower: [[0.17, 1.65, 2, 2.35, 1.3]],
-            upperWindows: [
-              [0.174, 0.85, 1],
-              [0.43, 0.9, 1],
-              [0.765, 0.95, 1],
-            ],
-            loft: ['light'],
-            roofLights: [0.6],
-            add: [room(2.6, 8.5, 8.2, 10.1)],
-            garden: 'rail',
-            railFoot: 0.08,
-            flank: 'fence',
-            drive: 'none',
-            paving: 'concrete',
-          },
-        ],
-        [
-          'w430553409',
-          'R',
-          {
-            garden: 'fence',
-            divider: 'wall',
-            gardenWall: 'gault:#b7a47b',
-            drive: 'front',
-            add: [room(0, 2.8, 8.2, 10.1)],
-            paint: '#e6e3da',
-          },
-        ],
-        ['w430553406', 'L', { garden: 'picket', drive: 'none', paint: '#2f4a3c', doorStyle: 'half' }],
-        ['w430553401', 'R', { ...hedged(1.4), paint: '#7b2620' }],
-        // Pale blue door, white bay with small upper lights, a picket fence between high hedges.
-        [
-          'w430553392',
-          'L',
-          {
-            ...hedged(1.8, 'picket'),
-            ...sashes,
-            paint: '#8cc0cc',
-            paving: 'block',
-            loft: ['box', 'light'],
-            roofLights: [0.26, 0.43, 0.64],
-            dormerWall: 'tile:#7a5146',
-            add: [
-              {
-                at: [0, 5.9, 8.2, 11.5],
-                wing: {
-                  eaves: 2.9,
-                  roof: 'flat',
-                  walls: { rear: { lower: [[0.5, 3.4, 4, 2.3, 2.25]] }, left: {}, right: {} },
+    fenced(
+      {
+        ...council,
+        ridge: 8.1,
+        depth: 8.2,
+        roof: ['gable', 'hip'],
+        homes: [
+          // The first 2.6 m are the extension in newer, paler brick, under the same roof.
+          [
+            'w430553412',
+            'L',
+            {
+              stretch: [2.6, 0],
+              sides: 'gault:#cdb088',
+              patches: [[0.153, 2.6, -0.1, 5.58, 'gault:#cdb088']],
+              door: 3.55,
+              doorStyle: 'half',
+              paint: '#2b4a7c',
+              porch: 'cheeks',
+              bay: { at: 0.76, wide: 2.6, lights: 2 },
+              glazing: 'mixed',
+              lower: [[0.17, 1.65, 2, 2.35, 1.3]],
+              upperWindows: [
+                [0.174, 0.85, 1],
+                [0.43, 0.9, 1],
+                [0.765, 0.95, 1],
+              ],
+              loft: ['light'],
+              roofLights: [0.6],
+              add: [room(2.6, 8.5, 8.2, 10.1)],
+              garden: 'rail',
+              railFoot: 0.08,
+              flank: 'fence',
+              drive: 'none',
+              paving: 'concrete',
+            },
+          ],
+          [
+            'w430553409',
+            'R',
+            {
+              garden: 'fence',
+              divider: 'wall',
+              gardenWall: 'gault:#aa9b7c',
+              drive: 'front',
+              add: [room(0, 2.8, 8.2, 10.1)],
+              paint: '#e6e3da',
+            },
+          ],
+          ['w430553406', 'L', { garden: 'picket', drive: 'none', paint: '#2f4a3c', doorStyle: 'half' }],
+          ['w430553401', 'R', { ...hedged(1.4), paint: '#7b2620' }],
+          // Pale blue door, white bay with small upper lights, a picket fence between high hedges.
+          [
+            'w430553392',
+            'L',
+            {
+              ...hedged(1.8, 'picket'),
+              ...sashes,
+              paint: '#8cc0cc',
+              paving: 'block',
+              loft: ['box', 'light'],
+              roofLights: [0.26, 0.43, 0.64],
+              dormerWall: 'tile:#7a5146',
+              add: [
+                {
+                  at: [0, 5.9, 8.2, 11.5],
+                  wing: {
+                    eaves: 2.9,
+                    roof: 'flat',
+                    walls: { rear: { lower: [[0.5, 3.4, 4, 2.3, 2.25]] }, left: {}, right: {} },
+                  },
                 },
-              },
-            ],
-          },
+              ],
+            },
+          ],
+          [
+            'w133369689',
+            'R',
+            { ...hedged(1.8, 'hedge', 'front'), add: [room(3, 5.9, 8.2, 11.2)], paint: '#e6e3da' },
+          ],
         ],
-        [
-          'w133369689',
-          'R',
-          { ...hedged(1.8, 'hedge', 'front'), add: [room(3, 5.9, 8.2, 11.2)], paint: '#e6e3da' },
-        ],
-      ],
-    },
+      },
+      18,
+      5.94
+    ),
     // 79 to 83, without chimneys.
-    {
-      ...council,
-      edge: 3,
-      ridge: 8,
-      depth: 8.1,
-      stack: 'none',
-      homes: [
-        ['w133369694', 'L', { garden: 'hedge', drive: 'none', paint: '#35506b' }],
-        [
-          'w430553443',
-          'R',
-          { ...hedged(1.6, 'hedge', 'front'), add: [room(0, 5.7, 8.1, 12.1, [2.4, 3.4])], paint: '#e6e3da' },
+    fenced(
+      {
+        ...council,
+        edge: 3,
+        ridge: 8,
+        depth: 8.1,
+        stack: 'none',
+        homes: [
+          ['w133369694', 'L', { garden: 'hedge', drive: 'none', paint: '#35506b' }],
+          [
+            'w430553443',
+            'R',
+            { ...hedged(1.6, 'hedge', 'front'), add: [room(0, 5.7, 8.1, 12.1, [2.4, 3.4])], paint: '#e6e3da' },
+          ],
+          [
+            'w430553445',
+            'L',
+            {
+              ...sashes,
+              garden: 'open',
+              drive: 'front',
+              bins: false,
+              fences: [['hedge', [0, -4.4], [0, -1], 1.8]],
+              paint: '#4a2d27',
+              doorStyle: 'half',
+            },
+          ],
         ],
-        [
-          'w430553445',
-          'L',
-          {
-            ...sashes,
-            garden: 'open',
-            drive: 'front',
-            fences: [['hedge', [0, -4.4], [0, -1], 1.8]],
-            paint: '#4a2d27',
-            doorStyle: 'half',
-          },
-        ],
-      ],
-    },
+      },
+      16,
+      5.66
+    ),
   ],
 } satisfies StreetStudy

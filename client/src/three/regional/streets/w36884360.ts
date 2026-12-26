@@ -52,6 +52,28 @@ const behind = (
   high: number,
   drive: HomeChange['drive'] = 'none'
 ): HomeChange => ({ garden, drive, divider: 'hedge', dividerHigh: high })
+/**
+ * Board fences between the gardens behind a row, `long` metres back from the front. Each starts at the
+ * wall or behind the rooms on that line.
+ */
+const fenced = (row: HomeRow, long: number, end?: number): HomeRow => ({
+  ...row,
+  homes: row.homes.map(([id, doors, change], i) => {
+    const depth = change?.depth ?? row.depth ?? 8
+    const rooms = change?.add ?? []
+    const back = Math.max(
+      depth,
+      ...rooms.filter(({ at }) => at[0] < 0.6).map(({ at }) => at[3]),
+      ...(row.homes[i - 1]?.[2]?.add ?? []).filter(({ at }) => at[1] > 5).map(({ at }) => at[3])
+    )
+    const fences: Fence[] = [...(change?.fences ?? []), ['fence', [0, back + 0.15], [0, long], 1.7]]
+    if (end && i === row.homes.length - 1) {
+      const last = Math.max(depth, ...rooms.filter(({ at }) => at[1] > end - 0.6).map(({ at }) => at[3]))
+      fences.push(['fence', [end, last + 0.15], [end, long], 1.7])
+    }
+    return [id, doors, { ...change, fences }]
+  }),
+})
 const open = { garden: 'open', drive: 'front' } satisfies HomeChange
 
 const council = {
@@ -60,7 +82,7 @@ const council = {
   eaves: 5.6,
   ridge: 8.2,
   roof: 'hip',
-  wall: 'gault:#bda574',
+  wall: 'gault:#b3a17b',
   cover: 'pantile:#5d4a40',
   crest: '#54433a',
   gutter: '#33302e',
@@ -76,14 +98,14 @@ const council = {
   ],
   heads: [2.4, 5.2],
   tall: [1.5, 1.35],
-  lintel: 'gault:#c4ad7c',
+  lintel: 'gault:#bba982',
   camber: true,
   sill: '#8f8674',
   glazing: 'top',
   porch: 'none',
   doorStyle: 'half',
   stack: 'far',
-  stackWall: 'gault:#b39c6d',
+  stackWall: 'gault:#a7966f',
   stackHigh: 1.2,
   pots: 2,
   potColour: '#a8503a',
@@ -114,8 +136,8 @@ const winged = {
   edge: 1,
   eaves: 5.5,
   roof: 'hip',
-  cover: 'pantile:#a4553a',
-  crest: '#8f4a34',
+  cover: 'pantile:#8f5241',
+  crest: '#834b3c',
   gutter: '#4a4441',
   trim: '#5a4b43',
   lower: [],
@@ -125,7 +147,7 @@ const winged = {
   stack: 'none',
   walls: { left: {}, right: {} },
 } satisfies Partial<HomeRow>
-const red = 'brick:#93583f'
+const red = 'brick:#8c604f'
 const garage = (
   left: number,
   right: number,
@@ -153,280 +175,343 @@ export default {
   ],
   homes: [
     // 181 to 193.
-    {
-      ...council,
-      ridge: 8.15,
-      depth: 9,
-      homes: [
-        ['w430376319', 'R', { ...open, paint: '#5b2f2c' }],
-        ['w430376322', 'L', { ...beside(8.4, 0.8), ...single, paint: '#e6e3da' }],
-        ['w430376325', 'R', { ...behind('wall', 1.1), paint: '#27415a', doorStyle: 'fan' }],
-        ['w430376328', 'L', { ...open, glazing: 'mixed', paint: '#3a3d3f' }],
-        [
-          'w430376331',
-          'R',
-          { ...behind('wall', 1.3, 'front'), add: [room(0, 5.8, 9, 12, [2.5, 3.5])], paint: '#e6e3da' },
-        ],
-        [
-          'w430376336',
-          'L',
-          { ...behind('hedge', 1.1, 'front'), ...single, add: [room(3.9, 5.9, 9, 13, 3.1)], paint: '#7b2620' },
-        ],
-        [
-          'w430376339',
-          'R',
-          {
-            ...behind('wall', 1.6, 'front'),
-            add: [{ at: [0.2, 5.7, 9, 16], wing: [2.7, 4.1, 'gable'] }],
-            paint: '#2f4a3c',
-          },
-        ],
-      ],
-    },
-    // 195 to 213.
-    {
-      ...council,
-      depth: 8.7,
-      homes: [
-        ['w133269351', 'L', { ...open, paint: '#e6e3da', doorStyle: 'fan' }],
-        ['w430376343', 'R', { ...behind('hedge', 0.9), add: [room(0, 2.6, 8.7, 11.2)], paint: '#35506b' }],
-        ['w430376344', 'L', { ...behind('hedge', 1.6), ...single, paint: '#4a2d27' }],
-        // White, with one flat canopy across the door and the wall beside it.
-        [
-          'w430376351',
-          'R',
-          {
-            ...beside(6.6, 1.5),
-            wall: 'painted:#efeeea',
-            glazing: 'plain',
-            frame: '#e4e3de',
-            porch: 'canopy',
-            hood: '#6b6a67',
-            add: [room(0, 5.6, 8.7, 12.2, [2.4, 3.1])],
-            paint: '#55585a',
-          },
-        ],
-        // White, red door, high privet on both sides of a tarmac drive.
-        [
-          'w430376352',
-          'L',
-          {
-            ...beside(7, 1.8, 'full'),
-            wall: 'painted:#e9e6df',
-            loft: ['box', 'light'],
-            roofLights: [0.65],
-            dormerWall: 'tile:#6d5147',
-            walls: {
-              rear: {
-                lower: [[0.3, 1.4, 2]],
-                upper: [
-                  [0.32, 0.85, 2],
-                  [0.68, 0.7, 1],
-                ],
-                door: 0.7,
-              },
+    fenced(
+      {
+        ...council,
+        ridge: 8.15,
+        depth: 9,
+        homes: [
+          ['w430376319', 'R', { ...open, paint: '#5b2f2c' }],
+          ['w430376322', 'L', { ...beside(8.4, 0.8), ...single, paint: '#e6e3da' }],
+          ['w430376325', 'R', { ...behind('wall', 1.1), paint: '#27415a', doorStyle: 'fan' }],
+          ['w430376328', 'L', { ...open, glazing: 'mixed', paint: '#3a3d3f' }],
+          [
+            'w430376331',
+            'R',
+            { ...behind('wall', 1.3, 'front'), add: [room(0, 5.8, 9, 12, [2.5, 3.5])], paint: '#e6e3da' },
+          ],
+          [
+            'w430376336',
+            'L',
+            {
+              ...behind('hedge', 1.1, 'front'),
+              ...single,
+              add: [room(3.9, 5.9, 9, 13, 3.1)],
+              paint: '#7b2620',
             },
-            paint: '#b01c24',
-          },
+          ],
+          [
+            'w430376339',
+            'R',
+            {
+              ...behind('wall', 1.6, 'front'),
+              add: [{ at: [0.2, 5.7, 9, 16], wing: [2.7, 4.1, 'gable'] }],
+              paint: '#2f4a3c',
+            },
+          ],
         ],
-        [
-          'w430376353',
-          'R',
-          { ...behind('hedge', 1.8), add: [room(2.9, 5.7, 8.7, 11.4, [2.3, 3.3])], paint: '#e6e3da' },
+      },
+      26,
+      5.87
+    ),
+    // 195 to 213.
+    fenced(
+      {
+        ...council,
+        depth: 8.7,
+        homes: [
+          ['w133269351', 'L', { ...open, paint: '#e6e3da', doorStyle: 'fan' }],
+          ['w430376343', 'R', { ...behind('hedge', 0.9), add: [room(0, 2.6, 8.7, 11.2)], paint: '#35506b' }],
+          ['w430376344', 'L', { ...behind('hedge', 1.6), ...single, paint: '#4a2d27' }],
+          // White, with one flat canopy across the door and the wall beside it.
+          [
+            'w430376351',
+            'R',
+            {
+              ...beside(6, 1.5),
+              wall: 'painted:#efeeea',
+              glazing: 'plain',
+              frame: '#e4e3de',
+              porch: 'canopy',
+              hood: '#6b6a67',
+              add: [room(0, 5.6, 8.7, 12.2, [2.4, 3.1])],
+              paint: '#55585a',
+            },
+          ],
+          // White, red door, high privet on both sides of a tarmac drive.
+          [
+            'w430376352',
+            'L',
+            {
+              ...beside(6.4, 1.8, 'full'),
+              wall: 'painted:#e9e6df',
+              loft: ['box', 'light'],
+              roofLights: [0.65],
+              dormerWall: 'tile:#6d5147',
+              walls: {
+                rear: {
+                  lower: [[0.3, 1.4, 2]],
+                  upper: [
+                    [0.32, 0.85, 2],
+                    [0.68, 0.7, 1],
+                  ],
+                  door: 0.7,
+                },
+              },
+              paint: '#b01c24',
+            },
+          ],
+          [
+            'w430376353',
+            'R',
+            { ...behind('hedge', 1.8), add: [room(2.9, 5.7, 8.7, 11.4, [2.3, 3.3])], paint: '#e6e3da' },
+          ],
+          [
+            'w430376354',
+            'L',
+            {
+              ...behind('wall', 1.3, 'front'),
+              ...single,
+              add: [room(0, 5.5, 8.7, 10.2, 2.7)],
+              paint: '#26402f',
+            },
+          ],
+          ['w430376355', 'R', { ...beside(7.3, 1.6), paint: '#2c3f58', doorStyle: 'fan' }],
+          [
+            'w430376359',
+            'L',
+            { ...beside(7.5, 0.8), glazing: 'mixed', add: [room(0, 5.6, 8.7, 11.2)], paint: '#e6e3da' },
+          ],
+          ['w430376361', 'R', { ...beside(7.7, 0.7), add: [room(0, 2.8, 8.7, 12)], paint: '#6d2a26' }],
         ],
-        [
-          'w430376354',
-          'L',
-          { ...behind('wall', 1.3, 'front'), ...single, add: [room(0, 5.5, 8.7, 10.2, 2.7)], paint: '#26402f' },
-        ],
-        ['w430376355', 'R', { ...beside(7.8, 1.6), paint: '#2c3f58', doorStyle: 'fan' }],
-        [
-          'w430376359',
-          'L',
-          { ...beside(8, 0.8), glazing: 'mixed', add: [room(0, 5.6, 8.7, 11.2)], paint: '#e6e3da' },
-        ],
-        ['w430376361', 'R', { ...beside(8.2, 0.7), add: [room(0, 2.8, 8.7, 12)], paint: '#6d2a26' }],
-      ],
-    },
+      },
+      26,
+      5.66
+    ),
     // 215 to 223, with the pebble track to the allotments on the right.
-    {
-      ...council,
-      depth: 8.1,
-      homes: [
-        [
-          'w133269339',
-          'L',
-          { garden: 'hedge', drive: 'none', add: [room(2.9, 5.5, 8.4, 11.2)], paint: '#3a3d3f' },
+    fenced(
+      {
+        ...council,
+        depth: 8.1,
+        homes: [
+          [
+            'w133269339',
+            'L',
+            { garden: 'hedge', drive: 'none', add: [room(2.9, 5.5, 8.4, 11.2)], paint: '#3a3d3f' },
+          ],
+          ['w430376364', 'R', { ...behind('hedge', 1.6), ...single, paint: '#e6e3da', doorStyle: 'fan' }],
+          [
+            'w430376366',
+            'L',
+            {
+              ...behind('fence', 0.9, 'front'),
+              add: [room(2.9, 5.7, 8, 11)],
+              walls: {
+                rear: {
+                  lower: [[0.76, 1.1, 2]],
+                  upper: [
+                    [0.25, 0.95, 2],
+                    [0.74, 0.95, 2],
+                  ],
+                },
+              },
+              paint: '#33506a',
+            },
+          ],
+          ['w430376370', 'R', { ...beside(11.7, 0.7), paint: '#4c2b26' }],
+          [
+            'w430376373',
+            'L',
+            { ...beside(11.9, 1.9), ...single, stack: 'none', add: [room(0, 2.6, 7.9, 9.9)], paint: '#e6e3da' },
+          ],
         ],
-        ['w430376364', 'R', { ...behind('hedge', 1.6), ...single, paint: '#e6e3da', doorStyle: 'fan' }],
-        [
-          'w430376366',
-          'L',
-          { ...behind('fence', 0.9, 'front'), add: [room(2.9, 5.7, 8, 11)], paint: '#33506a' },
-        ],
-        ['w430376370', 'R', { ...beside(11.7, 0.7), paint: '#4c2b26' }],
-        [
-          'w430376373',
-          'L',
-          { ...beside(11.9, 1.9), ...single, stack: 'none', add: [room(0, 2.6, 7.9, 9.9)], paint: '#e6e3da' },
-        ],
-      ],
-    },
+      },
+      26,
+      5.52
+    ),
     // 225 to 233. The roof of 225 has newer, redder tiles.
-    {
-      ...council,
-      ridge: 8.05,
-      depth: 8.65,
-      homes: [
-        ['w133033441', 'R', { ...open, stack: 'none', cover: 'pantile:#7d4c3a', paint: '#e6e3da' }],
-        [
-          'w430376376',
-          'L',
-          { ...behind('wall', 1.4, 'front'), ...single, add: [room(0, 5.7, 8.6, 10.8, 2.7)], paint: '#2f4a3c' },
+    fenced(
+      {
+        ...council,
+        ridge: 8.05,
+        depth: 8.65,
+        homes: [
+          ['w133033441', 'R', { ...open, stack: 'none', cover: 'pantile:#7d4c3a', paint: '#e6e3da' }],
+          [
+            'w430376376',
+            'L',
+            {
+              ...behind('wall', 1.4, 'front'),
+              ...single,
+              add: [room(0, 5.7, 8.6, 10.8, 2.7)],
+              paint: '#2f4a3c',
+            },
+          ],
+          ['w430376377', 'R', { ...beside(10.8, 1.5), paint: '#7b2620' }],
+          ['w430376381', 'L', { ...beside(10.7, 0.9), glazing: 'mixed', paint: '#e6e3da', doorStyle: 'fan' }],
+          [
+            'w430376382',
+            'R',
+            { ...behind('hedge', 0.8), add: [room(0, 2.9, 8.7, 10.6, 2.7)], paint: '#27415a' },
+          ],
         ],
-        ['w430376377', 'R', { ...beside(10.8, 1.5), paint: '#7b2620' }],
-        ['w430376381', 'L', { ...beside(10.7, 0.9), glazing: 'mixed', paint: '#e6e3da', doorStyle: 'fan' }],
-        ['w430376382', 'R', { ...behind('hedge', 0.8), add: [room(0, 2.9, 8.7, 10.6, 2.7)], paint: '#27415a' }],
-      ],
-    },
+      },
+      24,
+      5.66
+    ),
     // 235 to 241. The roof runs on over 243.
-    {
-      ...council,
-      ridge: 8.05,
-      depth: 8.75,
-      homes: [
-        ['w133033445', 'L', { garden: 'hedge', drive: 'none', paint: '#3d2f2b' }],
-        [
-          'w430376383',
-          'R',
-          { ...beside(6.2, 1.1), ...single, add: [room(0, 2.6, 8.7, 12, [2.4, 3.4])], paint: '#e6e3da' },
+    fenced(
+      {
+        ...council,
+        ridge: 8.05,
+        depth: 8.75,
+        homes: [
+          ['w133033445', 'L', { garden: 'hedge', drive: 'none', paint: '#3d2f2b' }],
+          [
+            'w430376383',
+            'R',
+            { ...beside(6.2, 1.1), ...single, add: [room(0, 2.6, 8.7, 12, [2.4, 3.4])], paint: '#e6e3da' },
+          ],
+          ['w430376385', 'L', { garden: 'wall', drive: 'front', divider: 'fence', paint: '#35506b' }],
+          ['w430376390', 'R', { ...behind('hedge', 1), paint: '#6d2a26', doorStyle: 'fan' }],
         ],
-        ['w430376385', 'L', { garden: 'wall', drive: 'front', divider: 'fence', paint: '#35506b' }],
-        ['w430376390', 'R', { ...behind('hedge', 1), paint: '#6d2a26', doorStyle: 'fan' }],
-      ],
-    },
+      },
+      24
+    ),
 
     // 258 and 256 at Vinery Road. The left house has grown at the back, with a
     // flat box over its rear slope.
-    {
-      ...winged,
-      setBack: 2.3,
-      depth: 5.9,
-      ridge: 8.2,
-      homes: [
-        [
-          'w430376407',
-          'R',
-          {
-            wall: 'render:#eeece6',
-            loft: ['box'],
-            add: [
-              wing(0, 3.25, 3.2, 6.9, [[0.72, 0.6, 1]], [[0.5, 0.75, 1]]),
-              { at: [0, 3.1, 5.9, 9.3], wing: [5.6, 8.1, 'gable'] },
-              room(3.1, 5.4, 5.9, 10.2, 2.7),
-            ],
-            garden: 'fence',
-            drive: 'front',
-            paving: 'block',
-            paint: '#3b3f42',
-          },
+    fenced(
+      {
+        ...winged,
+        setBack: 2.3,
+        depth: 5.9,
+        ridge: 8.2,
+        homes: [
+          [
+            'w430376407',
+            'R',
+            {
+              wall: 'render:#eeece6',
+              loft: ['box'],
+              add: [
+                wing(0, 3.25, 3.2, 6.9, [[0.72, 0.6, 1]], [[0.5, 0.75, 1]]),
+                { at: [0, 3.1, 5.9, 9.3], wing: [5.6, 8.1, 'gable'] },
+                room(3.1, 5.4, 5.9, 10.2, 2.7),
+              ],
+              garden: 'fence',
+              drive: 'front',
+              paving: 'block',
+              paint: '#3b3f42',
+            },
+          ],
+          [
+            'w133269115',
+            'L',
+            {
+              wall: 'render:#d9c6a2',
+              add: [wing(2.25, 5.5, 3.2, 6.9, [[0.5, 1, 2]], [[0.5, 1.1, 2]])],
+              garden: 'wall',
+              gardenWall: red,
+              drive: 'front',
+              flank: 'fence',
+              paint: '#5b2f2c',
+            },
+          ],
         ],
-        [
-          'w133269115',
-          'L',
-          {
-            wall: 'render:#d9c6a2',
-            add: [wing(2.25, 5.5, 3.2, 6.9, [[0.5, 1, 2]], [[0.5, 1.1, 2]])],
-            garden: 'wall',
-            gardenWall: red,
-            drive: 'front',
-            flank: 'fence',
-            paint: '#5b2f2c',
-          },
-        ],
-      ],
-    },
+      },
+      15,
+      5.52
+    ),
     // 262 and 260.
-    {
-      ...winged,
-      setBack: 1.1,
-      depth: 5.9,
-      ridge: 7.7,
-      homes: [
-        [
-          'w430376410',
-          'R',
-          {
-            wall: 'render:#d3bd98',
-            stretch: [0, 0, 0, 0.3],
-            add: [wing(0, 3.2, 2.9, 6.7, [[0.55, 0.9, 2, 5.2, 1.7]], [[0.5, 1.1, 2]])],
-            garden: 'hedge',
-            drive: 'front',
-            paint: '#2f4a3c',
-          },
+    fenced(
+      {
+        ...winged,
+        setBack: 1.1,
+        depth: 5.9,
+        ridge: 7.7,
+        homes: [
+          [
+            'w430376410',
+            'R',
+            {
+              wall: 'render:#d3bd98',
+              stretch: [0, 0, 0, 0.3],
+              add: [wing(0, 3.2, 2.9, 6.7, [[0.55, 0.9, 2, 5.2, 1.7]], [[0.5, 1.1, 2]])],
+              garden: 'hedge',
+              drive: 'front',
+              paint: '#2f4a3c',
+            },
+          ],
+          [
+            'w133269111',
+            'L',
+            {
+              wall: 'render:#cfc2bb',
+              stretch: [0, 0, 0, 0.3],
+              add: [
+                wing(2.05, 5.2, 2.9, 6.7, [[0.5, 1.1, 2]], [[0.5, 1.1, 2]]),
+                { at: [2.4, 5.2, 5.9, 9.6], wing: [5.2, 6.4, 'hip'] },
+                room(0.3, 2.4, 5.9, 9.4, [2.5, 3.6]),
+              ],
+              garden: 'fence',
+              drive: 'front',
+              paint: '#e6e3da',
+            },
+          ],
         ],
-        [
-          'w133269111',
-          'L',
-          {
-            wall: 'render:#cfc2bb',
-            stretch: [0, 0, 0, 0.3],
-            add: [
-              wing(2.05, 5.2, 2.9, 6.7, [[0.5, 1.1, 2]], [[0.5, 1.1, 2]]),
-              { at: [2.4, 5.2, 5.9, 9.6], wing: [5.2, 6.4, 'hip'] },
-              room(0.3, 2.4, 5.9, 9.4, [2.5, 3.6]),
-            ],
-            garden: 'fence',
-            drive: 'front',
-            paint: '#e6e3da',
-          },
-        ],
-      ],
-    },
+      },
+      15,
+      5.2
+    ),
     // 266 and 264. The left one has a white bay upstairs, over a brown apron.
-    {
-      ...winged,
-      setBack: 1.8,
-      depth: 6.4,
-      ridge: 7.85,
-      homes: [
-        [
-          'w430376413',
-          'R',
-          {
-            wall: 'render:#ece6da',
-            add: [
-              wing(0, 3.2, 1.85, 6.6, [], [[0.6, 1.1, 2]]),
-              {
-                at: [0.45, 2.85, -2.4, -1.85],
-                wing: {
-                  eaves: 5.42,
-                  roof: 'flat',
-                  open: 2.45,
-                  wall: 'tile:#5b392e',
-                  trim: '#eceae3',
-                  walls: { front: { upper: [[0.5, 2.2, 4, 5.3, 1.6]] }, left: {}, right: {} },
+    fenced(
+      {
+        ...winged,
+        setBack: 1.8,
+        depth: 6.4,
+        ridge: 7.85,
+        homes: [
+          [
+            'w430376413',
+            'R',
+            {
+              wall: 'render:#ece6da',
+              add: [
+                wing(0, 3.2, 1.85, 6.6, [], [[0.6, 1.1, 2]]),
+                {
+                  at: [0.45, 2.85, -2.4, -1.85],
+                  wing: {
+                    eaves: 5.42,
+                    roof: 'flat',
+                    open: 2.45,
+                    wall: 'tile:#5b392e',
+                    trim: '#eceae3',
+                    walls: { front: { upper: [[0.5, 2.2, 4, 5.3, 1.6]] }, left: {}, right: {} },
+                  },
                 },
-              },
-            ],
-            garden: 'fence',
-            drive: 'front',
-            paint: '#e6e3da',
-          },
+              ],
+              garden: 'fence',
+              drive: 'front',
+              paint: '#e6e3da',
+            },
+          ],
+          [
+            'w133269106',
+            'L',
+            {
+              wall: 'render:#ebe5d6',
+              add: [wing(2, 5.2, 1.85, 6.6, [[0.5, 1.35, 3]], [[0.55, 1.2, 2]])],
+              garden: 'fence',
+              drive: 'front',
+              paint: '#33506a',
+            },
+          ],
         ],
-        [
-          'w133269106',
-          'L',
-          {
-            wall: 'render:#ebe5d6',
-            add: [wing(2, 5.2, 1.85, 6.6, [[0.5, 1.35, 3]], [[0.55, 1.2, 2]])],
-            garden: 'fence',
-            drive: 'front',
-            paint: '#33506a',
-          },
-        ],
-      ],
-    },
+      },
+      15,
+      5.22
+    ),
     // 268, narrow and on its own, with a red ring round its door.
     {
       type: 'hoodedRow',
@@ -490,7 +575,7 @@ export default {
             outrigger: false,
             wall: 'gault:#a1937a',
             sides: 'gault:#c0aa78',
-            cover: 'plain:#98503d',
+            cover: 'plain:#8b5141',
             crest: '#8a4735',
             trim: '#e9e6de',
             gutter: '#3a3a39',
@@ -528,7 +613,7 @@ export default {
       ridge: 7.05,
       setBack: 0.5,
       depth: 7.5,
-      wall: 'brick:#8e5240',
+      wall: 'brick:#875a4b',
       cover: 'concrete:#4c403b',
       crest: '#463b37',
       stack: 'none',
@@ -565,8 +650,8 @@ export default {
           'w430376429',
           'L',
           {
-            wall: 'dash:#cdb78c',
-            add: [garage(-2.3, 0, 0.4, 5.6, '#1f332b', 2.6), room(0.2, 5, 8, 10, [2.4, 3])],
+            wall: 'render:#bfab84',
+            add: [garage(-2.05, 0, 0.4, 5.6, '#1f332b', 2.6), room(0.2, 5, 8, 10, [2.4, 3])],
             garden: 'privet',
             gardenWall: 'render:#9c9485',
             drive: 'side',
@@ -598,22 +683,22 @@ export default {
           {
             eaves: 5.3,
             ridge: 7.4,
-            stretch: [-1.1, 0],
+            stretch: [-0.4, -0.7],
             setBack: 0.3,
             depth: 7.6,
             ridges: 'across',
             roof: 'hip',
-            wall: 'brick:#92533f',
-            sides: 'brick:#92533f',
+            wall: 'brick:#8b5b4a',
+            sides: 'brick:#8b5b4a',
             cover: 'plain:#744839',
             crest: '#7d4435',
-            bay: { wide: 2.7, out: 0.7, apron: 'tile:#8c3f30', base: 'brick:#92533f', top: 'hip', lights: 3 },
+            bay: { wide: 2.7, out: 0.7, apron: 'tile:#8c3f30', base: 'brick:#8b5b4a', top: 'hip', lights: 3 },
             quoins: false,
             porch: 'hood',
             stack: 'middle',
-            stackWall: 'brick:#92533f',
+            stackWall: 'brick:#8b5b4a',
             pots: 2,
-            add: [garage(-2.1, 0, 0.6, 6, '#20332b'), room(0.3, 5, 7.6, 10.7, [2.5, 3.4])],
+            add: [garage(-2, 0, 0.6, 6, '#20332b'), room(0.3, 5, 7.6, 10.7, [2.5, 3.4])],
             garden: 'wall',
             gardenWall: red,
             drive: 'side',
@@ -636,7 +721,7 @@ export default {
             ridge: 8,
             stretch: [-1.3, -0.6, 1.3, -1.6],
             depth: 7.3,
-            wall: 'dash:#cbb796',
+            wall: 'render:#baa888',
             cover: 'plain:#4a4340',
             crest: '#453f3c',
             gutter: '#36332f',
@@ -695,8 +780,8 @@ export default {
             depth: 11,
             ridges: 'across',
             roof: ['gable', 'hip'],
-            wall: 'brick:#935540',
-            cover: 'plain:#8b4c3a',
+            wall: 'brick:#8b5c4b',
+            cover: 'plain:#814f40',
             crest: '#7f4434',
             lower: [[0.68, 1.7, 3]],
             upperWindows: [[0.55, 1.5, 2]],
@@ -714,28 +799,32 @@ export default {
       ],
     },
     // 298, the right half of a pair with 300.
-    {
-      ...winged,
-      setBack: 2.8,
-      depth: 6.5,
-      ridge: 7.6,
-      homes: [
-        [
-          'w133058843',
-          'L',
-          {
-            stretch: [0, 0, 0, 1],
-            wall: 'dash:#c6c3ba',
-            stack: 'left',
-            stackWall: 'gault:#a59777',
-            add: [wing(2.4, 5.6, 2.9, 6.6, [[0.5, 1.4, 3]], [[0.5, 1.1, 2]])],
-            garden: 'wall',
-            gardenWall: red,
-            drive: 'front',
-            paint: '#e6e3da',
-          },
+    fenced(
+      {
+        ...winged,
+        setBack: 2.8,
+        depth: 6.5,
+        ridge: 7.6,
+        homes: [
+          [
+            'w133058843',
+            'L',
+            {
+              stretch: [0, 0, 0, 1],
+              wall: 'render:#c0bdb4',
+              stack: 'left',
+              stackWall: 'gault:#a59777',
+              add: [wing(2.4, 5.6, 2.9, 6.6, [[0.5, 1.4, 3]], [[0.5, 1.1, 2]])],
+              garden: 'wall',
+              gardenWall: red,
+              drive: 'front',
+              paint: '#e6e3da',
+            },
+          ],
         ],
-      ],
-    },
+      },
+      14,
+      5.61
+    ),
   ],
 } satisfies StreetStudy
