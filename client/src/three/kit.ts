@@ -517,6 +517,23 @@ export class Kit {
     } else m[13] += this.level
     batch.instances.push({ matrix, color })
   }
+  // A copy of a shape with tints of its own, such as the panels of a parked
+  // car. All streets share its buffers, so a copy costs one transform. The
+  // matrix can stretch or lean it, and the tint colours it once more.
+  stamp(shape: T.BufferGeometry, place: T.Matrix4, tint = '#ffffff') {
+    const [finish, color] = this.tint(tint)
+    const id = finish + shape.uuid
+    let batch = this.batches.get(id)
+    if (!batch) {
+      shape.userData.shared = true
+      batch = { geometry: shape, finish, instances: [] }
+      this.batches.set(id, batch)
+    }
+    const matrix = this.base.clone().multiply(place)
+    const m = matrix.elements
+    m[13] += this.level === true ? terrainHeight(m[12], m[14]) : this.level
+    batch.instances.push({ matrix, color })
+  }
   box(x: number, y: number, z: number, w: number, h: number, d: number, color: string, rx = 0, ry = 0, rz = 0) {
     // Project painted dashes and stencils onto the same facets as the
     // carriageway. A chord through a fold can bury half the stripe. Keep
@@ -812,11 +829,17 @@ export class Kit {
     for (const item of batches) {
       if (baked.has(item)) continue
       const { geometry, finish, instances } = item
-      let material = materials.get(finish)
+      const stamped = geometry.userData.shared === true
+      const kind = finish + (stamped ? ' stamped' : '')
+      let material = materials.get(kind)
       if (!material) {
         material = surface(finish, true)
         if (this.scope === 'building') material.name = finish
-        materials.set(finish, material)
+        if (stamped) {
+          material.vertexColors = true
+          material.side = T.DoubleSide
+        }
+        materials.set(kind, material)
       }
       // Keep the existing draw order for transparent panes. Opaque parts
       // share the same geometry and each instance still has one transform.
@@ -940,7 +963,7 @@ export function disposeGroup(root: T.Object3D, source: 'kit' | 'imported' = 'kit
       for (const m of Array.isArray(obj.material) ? obj.material : [obj.material]) mats.add(m)
     }
   })
-  for (const geometry of geometries) geometry.dispose()
+  for (const geometry of geometries) if (!geometry.userData.shared) geometry.dispose()
   // Kit materials borrow their normal and roughness maps. Imported
   // materials can own those maps and share one texture across slots.
   const maps = source === 'imported' ? new Set<T.Texture>() : undefined

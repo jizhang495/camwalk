@@ -42,7 +42,7 @@ export function districtBytes(model: Group) {
   model.traverse((object) => {
     if (!(object instanceof Mesh)) return
     const { geometry, material } = object
-    if (!seen.has(geometry)) {
+    if (!seen.has(geometry) && !geometry.userData.shared) {
       seen.add(geometry)
       count(geometry.index)
       for (const key in geometry.attributes) count(geometry.attributes[key])

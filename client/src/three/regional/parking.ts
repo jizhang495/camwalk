@@ -1,4 +1,6 @@
 import { terrainHeight } from '@camwalk/shared'
+import { BufferGeometry, Color, Float32BufferAttribute, Matrix4 } from 'three'
+import type { FarShape } from '../fittingDetail'
 import { absolute, type Kit } from '../kit'
 import { bicycle } from '../furniture'
 import { paintVerges } from './birchVerges'
@@ -11,6 +13,7 @@ import {
   paints,
   panelTools,
   rear,
+  tyre as rubber,
   wheelPanels,
   type Face,
   type Point,
@@ -30,9 +33,47 @@ import { parkRoad } from './vineryParkPlan'
 type Car = (typeof parkedCars)[number]
 const hex = (paint: number) => '#' + paint.toString(16).padStart(6, '0')
 
-// Store the panel outlines once, without a running fleet, moving wheels,
-// driver artwork or lamps. Bake into the same triangles as the road tile.
+// Store the panels once, without a running fleet, moving wheels, driver
+// artwork or lamps. Every parked car stands on these three shapes.
 type Panel = [Point, Point, Point, Point, string]
+function shape(panels: Panel[]) {
+  const at: number[] = [],
+    tint: number[] = [],
+    color = new Color()
+  for (const [a, b, c, d, paint] of panels) {
+    color.set(paint || '#ffffff')
+    for (const p of c === d ? [a, b, c] : [a, b, c, a, c, d]) {
+      at.push(...p)
+      tint.push(color.r, color.g, color.b)
+    }
+  }
+  const geometry = new BufferGeometry()
+  geometry.setAttribute('position', new Float32BufferAttribute(at, 3))
+  geometry.setAttribute('color', new Float32BufferAttribute(tint, 3))
+  geometry.setAttribute('uv', new Float32BufferAttribute(new Float32Array((at.length / 3) * 2), 2))
+  geometry.computeVertexNormals()
+  return geometry
+}
+// Eight sides and no spokes, for a wheel some eighty metres away. The corners
+// stand out as far as the sides stand in, 12 mm.
+function plainWheel(): Panel[] {
+  const at = (i: number, x: number, r: number): Point => [
+    x,
+    r * Math.cos((i * Math.PI) / 4),
+    r * Math.sin((i * Math.PI) / 4),
+  ]
+  const cap: Point = [0.29, 0, 0]
+  return Array.from({ length: 8 }, (_, i): Panel[] => {
+    const rim = (r: number) => [at(i, 0.29, r), at(i + 1, 0.29, r)]
+    const [a, b] = rim(1.04),
+      [c, d] = rim(0.64)
+    return [
+      [at(i, -0.29, 1.04), at(i + 1, -0.29, 1.04), b, a, hex(rubber)],
+      [a, b, d, c, hex(rubber)],
+      [c, d, cap, cap, '#98a0a5'],
+    ]
+  }).flat()
+}
 function templates() {
   const body: Panel[] = [],
     tyre: Panel[] = []
@@ -57,7 +98,13 @@ function templates() {
     trim.end(-2.198, s * 0.6, 0.278, 0.47, 0.127, 0x8d2926)
   }
   wheelPanels((a, b, c, d, color) => tyre.push([a, b, c, d, hex(color)]))
-  return { body, tyre }
+  const wheel = shape(tyre)
+  wheel.userData.far = { geometry: shape(plainWheel()), error: 0.012 } satisfies FarShape
+  return {
+    shell: shape(body.filter((panel) => !panel[4])),
+    trim: shape(body.filter((panel) => panel[4])),
+    wheel,
+  }
 }
 let panels: ReturnType<typeof templates> | undefined
 
@@ -85,28 +132,24 @@ export function parkedCar(
   const slope = (p + q - a - b) / (2 * (nose - rear)),
     cross = (b + q - a - p) / (4 * track)
   const y = (a + b) / 2 - rear * slope
-  const { body, tyre } = (panels ??= templates())
-  function draw(faces: Panel[], transform: (p: Point) => Point) {
-    for (const [a, b, c, d, tint] of faces) {
-      const A = transform(a),
-        C = transform(c)
-      k.tri(A, transform(b), C, tint || base)
-      if (c !== d) k.tri(A, C, transform(d), tint || base)
-    }
-  }
+  const { shell, trim, wheel } = (panels ??= templates())
   absolute(k, () =>
     k.at(x, 0, z, yaw, () => {
-      draw(body, ([u, h, v]) => [u, y + h * height + u * cross + v * scale * slope, v * scale])
+      // The body leans with the road, across it and along it.
+      const body = new Matrix4().set(1, 0, 0, 0, cross, height, scale * slope, y, 0, 0, scale, 0, 0, 0, 0, 1)
+      k.stamp(shell, body, base)
+      k.stamp(trim, body)
       // Set every tyre on the asphalt, including across changes in grade.
       const radius = 0.303
       for (const side of [-1, 1])
         for (const axle of [rear, nose]) {
           const foot = ground(side * track, axle)
-          draw(tyre, ([u, h, v]) => [
-            side * (track + u * radius),
-            foot + (1 + h) * radius,
-            axle + side * v * radius,
-          ])
+          k.stamp(
+            wheel,
+            new Matrix4()
+              .makeScale(side * radius, radius, side * radius)
+              .setPosition(side * track, foot + radius, axle)
+          )
         }
     })
   )

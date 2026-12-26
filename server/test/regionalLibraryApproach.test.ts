@@ -43,6 +43,10 @@ test('The drive of the library and the garden of Clare stay within the budget of
       this.count(args.slice(0, 3).flat() as number[], 1)
       return super.tri(...args)
     }
+    override stamp(...args: Parameters<Kit['stamp']>) {
+      this.count(args[1].elements, args[0].attributes.position.count / 3)
+      return super.stamp(...args)
+    }
     override box(...args: Parameters<Kit['box']>) {
       this.count(args.slice(0, 6) as number[], 12)
       assert.ok(Math.min(...(args.slice(3, 6) as number[])) > 0)
