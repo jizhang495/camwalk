@@ -3,7 +3,7 @@ import type { StreetStudy } from '../streetStudies'
 
 // St Philip's Road east of Hemingford Road, both sides, with No. 43 at the corner of Sedgwick
 // Street and the sheds behind. Kerbs beside No. 43 are in places/plans/narrowStreets.ts, cars and
-// lamps in w4678146.ts and w53195539.ts.
+// lamps in w4678146.ts and w53195539.ts, its railings in places/plans/philipCorner.ts.
 //
 // Measured: outlines, eaves, ridges, stacks and the rooms behind come from the Environment Agency
 // 1 m height survey flown on 11 December 2019. It has the north side up to 2.5 m further east
@@ -78,9 +78,7 @@ export default {
       cogged: 'eaves',
       bay: { top: 'hip', paint: '#f0efea', base: 'gault:#857558', wide: 2.3 },
       panes: [2, 1],
-      garden: 'rail',
-      railFoot: 0.12,
-      footway: 1.62,
+      garden: 'paved',
       homes: [
         [
           'w430813480',

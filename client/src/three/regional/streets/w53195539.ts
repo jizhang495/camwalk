@@ -5,7 +5,7 @@ import type { StreetStudy } from '../streetStudies'
 // https://capturingcambridge.org/romsey/st-philips-road/. The cars are illustrative.
 export default {
   tarmac: true,
-  posts: [[1, 1, 3.6, 'lamp']],
+  posts: [[1, 1, 6.4, 'lamp']],
   parking: [
     [0, 16.4, -1.92, 2],
     [0, 22.2, -1.92, 0],
