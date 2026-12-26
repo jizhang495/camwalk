@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "The Triangle Building",
+      "address": "Shaftesbury Road, Cambridge",
+      "source": "https://architecturetoday.co.uk/grade-boundaries/",
+      "windows": "Rolfe Kentish, 15 May 2019, with Eric Parry Architects’ plans and elevations. The west entrance court faces Shaftesbury Road. A double-height glazed screen with glazed brick piers marks reception. Buff brick, pale spandrels, shading and a nine-metre column grid wrap the office wings. The podium courts have closer vertical screens."
+    },
+    {
+      "name": "Railway elevation",
+      "source": "https://www.bouygues-uk.com/casestudies/the-triangle-cambridge-assessment-headquarters/",
+      "windows": "The contractor gives 39 m to the meeting-room tower with a belvedere and plant above. The architect’s press file shows the curved point of the southern block and tower above the railway side. https://www.ericparryarchitects.co.uk/wp-content/uploads/2025/02/13.CAC-Website-Press-Clippings-1.pdf#page=12"
+    }
+  ],
+  "issues": [
+    "OSM w614291404 gives the perimeter and four levels. No EA height fit. The 4–5 storey split, exact tower and raised garden footprints, bay spacing and shades are estimates. The courtyard planting and interior art are omitted. The western viewpoint follows pedestrian way w779949000. It is not an entrance to the private offices."
+  ]
+}

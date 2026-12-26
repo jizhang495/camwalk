@@ -1,0 +1,67 @@
+import type { StreetStudy } from '../streetStudies'
+
+// Either side of Hills Road by Homerton. OSM 16 Dec 2026, EA composite
+// roof ranges and the March 2012 Hills Road appraisal, pp. 19–21.
+// https://greatercambridgeplanning.org/media/3q2l5vvm/suburbs-and-approaches-hills-road.pdf
+// The appraisal describes tiled roofs, brick, render and tall front hedges.
+// Pairing, colour, bays, rear wings, openings and garden edges are estimates.
+// Keep drives back from both cycle strips and the turn into Blinco Grove.
+export default {
+  homes: [
+    {
+      type: 'tiledSemi',
+      edge: 5,
+      footway: 8.45,
+      crossing: 6.19,
+      depth: 9.25,
+      eaves: 6.3,
+      ridge: 8.9,
+      roof: 'hip',
+      wall: 'brick:#a9654a',
+      rear: [4.91, 6.68, 'lean'],
+      garden: 'privet',
+      drive: 'front',
+      paving: 'gravel',
+      homes: [['w172152122', 'RL', { paint: '#35494a', each: { 1: { paint: '#583b33' } } }]],
+    },
+    {
+      type: 'tallBaySemi',
+      edge: 7,
+      footway: 8.45,
+      crossing: 6.19,
+      depth: 8.68,
+      eaves: 6.9,
+      ridge: 9.7,
+      roof: 'hip',
+      wall: 'render:#e3ddce',
+      cover: 'plain:#885f49',
+      rear: [4.8, 6.74, 'hip'],
+      garden: 'open',
+      drive: 'front',
+      paving: 'block',
+      homes: [['w172152134', 'LR', { paint: '#313b40', each: { 1: { paint: '#344939' } } }]],
+    },
+    {
+      // Match the eaves of the shared two-storey front to the mean
+      // of the EA ranges. The deeper west ends narrow on both sides.
+      type: 'gaultBay',
+      footway: 8.5,
+      crossing: 6.16,
+      depth: 8.97,
+      eaves: 6.65,
+      ridge: 9.85,
+      cover: 'slate:#575964',
+      wall: 'gault:#c1a881',
+      glazing: 'sash',
+      roof: 'gable',
+      garden: 'open',
+      drive: 'front',
+      paving: 'gravel',
+      rear: [5.26, 7.4, 'gable'],
+      homes: [
+        ['w178352221', 'L', { edge: 1, paint: '#703e34' }],
+        ['w178352222', 'R', { edge: 3, paint: '#27443e' }],
+      ],
+    },
+  ],
+} satisfies StreetStudy
