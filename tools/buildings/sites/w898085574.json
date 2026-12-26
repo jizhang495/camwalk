@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Old bandstand base on Jesus Green",
+      "address": "Jesus Green, between the tennis courts and Jesus Lock, Cambridge",
+      "source": "https://www.cambridge.gov.uk/media/1750/jesus-green-site-map.pdf",
+      "windows": "The city plan of 8 June 2016 shows a single unfilled octagon northeast of the tennis courts. The 2016 Historic Core Appraisal shows the same outline on page 2. https://www.greatercambridgeplanning.org/media/1508/historic-core-appraisal-2016-jesus-green.pdf"
+    },
+    {
+      "name": "Stone platform near the human sundial",
+      "source": "https://theedkins.co.uk/jo/walks/sculpture.htm",
+      "windows": "The Human Sundial section describes the stone base beside the 2014 sundial. The Jesus Green walk distinguishes both from the barbecue area beyond the courts. https://www.theedkins.co.uk/jo/walks/u3ac-jesus.htm"
+    }
+  ],
+  "issues": [
+    "Identification is inferred from the plans and walk descriptions. No close dated photograph of the platform was verified. There is no regional roof measurement. The stone colour, paving pattern, edge profile and 0.26 m height are estimates.",
+    "The mapped building footprint still blocks crossing the base. A shared collision and ground change would be needed to make the platform walkable."
+  ]
+}
