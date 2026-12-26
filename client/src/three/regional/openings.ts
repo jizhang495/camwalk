@@ -1,4 +1,5 @@
 import { yorkMarksRings } from './yorkMarksPlan'
+import { shellyRings } from './shellyPlan'
 import { laneRings } from './quaysideLanePlan'
 import { pubId, pubRing } from './ainsworthModelsPlan'
 import { cornerId as laneCornerId, cornerRing as laneCornerRing } from './jesusLaneEastPlan'
@@ -157,6 +158,9 @@ if (lab.length === 10)
     mott,
     lab.filter((_, i) => i !== 3 && i !== 4)
   )
+// The carriage way of 18 to 24 St Peter's Street is open to its gate, between two bows,
+// and the corner of 7 Shelly Row stands clear of the footway.
+for (const [id, ring] of shellyRings) openRings.set(id, ring)
 // Two college boathouses stand behind their outlines on the river.
 for (const [id, ring] of belvoirRings) openRings.set(id, ring)
 // The porch of 30a Lichfield Road stands back in its front.
