@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "Lyon Court sports range",
+      "address": "Lyon Court, Queens’ College, Cambridge",
+      "source": "https://history.queens.cam.ac.uk/college/buildings/lyon-court",
+      "windows": "The College Record for 1990 describes three courts with two glass backs, changing rooms, a gym and the upper Bowett Room. The architects repeated the precast concrete of Cripps Court with lead roofs recalling Fisher."
+    },
+    {
+      "name": "Gallery towards Lyon Court",
+      "source": "https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Concrete%20Quarterly%20Archive/1989/CQ_163_Winter1989.PDF#page=6",
+      "windows": "Concrete Quarterly 163, Winter 1989, photographs on pages 4 and 5 show round piers, a recessed gallery with two glazed bays, canted glazing above the dark brown panels, pale paired beams and four pitched roofs."
+    },
+    {
+      "name": "West end towards Queens’ Green",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0004/P4060556.html",
+      "windows": "6 April 2000. The range at left has broad upper glazing behind a light rail, a low coursed end wall with rooflights and a seamed lead slope. The higher range opposite belongs to Fitzpatrick Hall."
+    },
+    {
+      "name": "Grove and court elevations",
+      "source": "https://history.queens.cam.ac.uk/sites/default/files/downloads/cripps_court_phase_iii_-_case_study.pdf#page=13",
+      "windows": "Bland Brown & Cole’s sections and elevations on sheets 173/056, 173/058 and 173/060 show the gallery setback, horizontal courses on the north wall and the low ramp cover. The ground plan is a design drawing revised in July 1986. The entrance follows the mapped door on the court."
+    },
+    {
+      "name": "Western end of the ramp towards the Grove",
+      "source": "https://www.accessable.co.uk/queens-college/queen-s-college-8aa7cca7-3892-494c-bdfc-8c239d137526/access-guides/fisher-accommodation",
+      "windows": "AccessAble, Site/Campus Car Park photos 1 and 4, files dated 11 April 2025. The low white ramp portal has a deep lintel and round amber lights. Its flank adjoins the dressed wall below the western rooflights."
+    }
+  ],
+  "issues": [
+    "The 7.6 m eaves and 10.2 m ridge guide the silhouette. Fascia divisions, entrance leaves and threshold, gallery depth, court markings seen through glass, west rooflights and the depth shown inside the ramp are estimates. The court paving rises about 1 m above the west end in the game.",
+    "The lower gallery is drawn as a shallow reveal so its door and glazing coincide with the mapped collision boundary. The hinged ramp barrier shown folded back in the photograph is closed here. The high terrace and cross-court colonnade connecting Fitzpatrick Hall, the outside steps and the underground drive are outside this footprint. Existing passage widths and arrivals are unchanged."
+  ]
+}

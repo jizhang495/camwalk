@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Cycle stores between Cripps Court and Fisher",
+      "address": "Fisher Court, Queens’ College, Cambridge",
+      "source": "https://history.queens.cam.ac.uk/college/buildings/lyon-court",
+      "windows": "The College Record for 1990 describes the extended cycle sheds following the turn of Fisher opposite the straight Cripps range. The site is mapped as covered bicycle parking, QUEENS012."
+    },
+    {
+      "name": "Approach from the Round",
+      "source": "https://www.accessable.co.uk/queens-college/queen-s-college-8aa7cca7-3892-494c-bdfc-8c239d137526/access-guides/fisher-accommodation",
+      "windows": "AccessAble, Getting To and Around Queens’ College, photograph 12. The file dated 11 April 2025 shows the outer return on the route to the bike sheds. A pale panel interrupts a rougher concrete base and upper band below folded metalwork, a shallow gable and climbing foliage."
+    },
+    {
+      "name": "Folded roof of the cycle sheds",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The 2022 Environment Agency 1 m surface composite relative to the terrain shows five low ridges at about 6.3 m intervals. Returns at their crowns approach 3.9 m and drop towards 2.7 m between pitches. The roof is broken up near the centre facing Fisher."
+    }
+  ],
+  "issues": [
+    "Only the outside turn is clearly visible in the approach photo. The form of the central access bays and rails, opaque and glazed roof sections, colours, racks and bicycles are inferred. The splayed returns follow the mapped outline.",
+    "The party wall facing the Cripps kitchens remains blank. Doors and parked cycles stay behind the mapped collision line."
+  ]
+}
