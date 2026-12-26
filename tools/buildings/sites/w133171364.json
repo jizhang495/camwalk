@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Stepped row at the head of Swann’s Terrace",
+      "address": "Swann’s Terrace, Romsey Town",
+      "source": "https://consultations.greatercambridgeplanning.org/sites/gcp/files/2025-10/Appendix%20A%20-%20Greater%20Cambridge%20Local%20Plan%20-%20Part%202%20-%20Site%20allocations-compressed.pdf#page=47",
+      "windows": "The 2025 draft Greater Cambridge Local Plan, figure 34, shows five divisions on the bend west of Argyle Street. The two shorter northern fronts and three taller southern fronts face the path from Fletcher’s Terrace."
+    },
+    {
+      "name": "Railway side of the replacement row",
+      "source": "https://capturingcambridge.org/romsey/argyle-street/swanns-terrace-argyle-street/",
+      "windows": "Capturing Cambridge reports late twentieth-century replacement of the earlier terrace. Its 2003 recollection describes the former houses."
+    }
+  ],
+  "issues": [
+    "The 2022 Environment Agency composite at 546427 E, 257640 N shows about 25 m above sea level at the higher ridge and about 23 m over the splayed part. The separate ridges, upper setback and number of floors are estimates from that profile and the plan. The local survey flight date is unknown.",
+    "The July 2021 Devonshire Gardens Design and Access Statement, section 4.02, shows the neighbourhood across the railway at a distance. No clear frontage photograph located. Brick and tile colours, windows, canopies and rear joinery are estimates."
+  ]
+}

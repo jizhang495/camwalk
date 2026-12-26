@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Small structure between the sidings",
+      "source": "https://www.openstreetmap.org/way/1337816009",
+      "windows": "OpenStreetMap version 1 dated 25 November 2024 records an unnamed square of about 1.65 m per side between the tracks."
+    },
+    {
+      "name": "Sidings south of Mill Road Bridge",
+      "source": "https://www.geograph.org.uk/photo/6246732",
+      "windows": "Geograph 6246732, taken 25 August 2019 from Mill Road Bridge, shows the works, narrow spaces between the lines and small light-coloured trackside cabinets."
+    }
+  ],
+  "issues": [
+    "The photograph establishes the context only. The exact structure could not be identified in it. Its use, 2.4 m overall height, metal casing, paired doors and grilles are estimates. The footprint is too small for the regional roof survey.",
+    "View from outside the rail reserve. The approach is shared with the larger building on the opposite side of the tracks."
+  ]
+}
