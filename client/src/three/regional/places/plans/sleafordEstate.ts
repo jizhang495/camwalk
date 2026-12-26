@@ -107,8 +107,9 @@ export const slabs: Vec2[][] = [
 export const court: Vec2[] = [
   [1794.1, 57.6],
   [1794.1, 61.7],
-  [1772.7, 61.7],
-  [1768.35, 63.6],
+  [1772.75, 61.7],
+  [1772.75, 63.75],
+  [1768.35, 63.75],
   [1768.2, 78.6],
   [1759.9, 78.6],
   [1760, 57.6],
@@ -250,6 +251,12 @@ export const lamps: [at: Vec2, yaw: number][] = [
 ]
 /** Middle of the cycle shelters, then the direction in which they open. */
 export const shelters: [at: Vec2, yaw: number][] = [[[1799.6, 81.6], -turned]]
+/** Those below it stand across the path. */
+export const cycles: Thing[] = [80.8, 81.5, 82.2].map((z, i) => ({
+  at: [1799.85, z],
+  yaw: i % 2 ? Math.PI : 0,
+  kind: 2 * i + 1,
+}))
 /** Shrubs at the walls between the porches: place and size. */
 export const shrubs: [x: number, z: number, size: number][] = [
   [1799.4, 73.5, 0.75],

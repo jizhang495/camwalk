@@ -12,6 +12,7 @@ import {
   bins,
   cars,
   court,
+  cycles,
   eastKerb,
   hedges,
   lamps,
@@ -34,10 +35,10 @@ const black = '#2f3032',
   boards = coat('board:#36383a').tint,
   steel = 'metal:#8d9292',
   sheeting = 'metal:#7d7a72',
-  concrete = 'portland:#c4bcac',
+  concrete = 'portland:#a59e90',
   paving = 'flags:#cfc5b2',
   tarmac = 'asphalt:#b3aea5',
-  blocks = 'herringbone:#cfc4bb'
+  blocks = 'herringbone:#bcb4ac'
 
 /** Work on one home: X from the left end of its front, Z out of it. */
 function front(k: Kit, id: string, paint: (plan: HomePlan) => void) {
@@ -177,7 +178,6 @@ function shelter(k: Kit) {
     k.box(x, 1.0, 0.62, 0.08, 2.1, 0.08, steel)
     k.rod(x, 2.02, 0.6, x, 2.1, -1, 0.04, steel, 6)
   }
-  bikes(k, [])
 }
 
 export default {
@@ -207,7 +207,7 @@ export default {
     })
     yield
     for (const [name, line, depth, height] of hedges) {
-      hedge(k, line, height, depth, name.startsWith('railway') ? '#5f7f39' : '#4d6f38')
+      hedge(k, line, height, depth, name.startsWith('railway') ? '#86a34e' : '#5d7f42')
       yield
     }
     for (const [x, z, size] of shrubs) shrub(k, x, z, size, size > 1 ? '#5a7a40' : '#688a48')
@@ -219,6 +219,7 @@ export default {
     for (const [at, yaw] of lamps) column(k, at, yaw, 6)
     for (const [[x, z], yaw] of shelters)
       terrain(k, () => k.at(x, 0, z, yaw, () => rigid(k, k.ground(0, 0), () => shelter(k))))
+    bikes(k, cycles)
     yield
     for (const [id, ...at] of ends) front(k, id, (plan) => at.forEach((end) => corner(k, plan, end)))
     yield
