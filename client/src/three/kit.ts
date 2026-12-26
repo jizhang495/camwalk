@@ -408,6 +408,19 @@ export function rigid(k: Kit, level: number, paint: () => void) {
   else paint()
 }
 
+/** A copy of a shape which all streets share. A collector of plain triangles gets those instead. */
+export function stamp(k: Kit, shape: T.BufferGeometry, place: T.Matrix4, tint?: string) {
+  if (k.stamp) return k.stamp(shape, place, tint)
+  const { position, color } = shape.attributes
+  for (let i = 0; i < position.count; i += 3) {
+    const [a, b, c] = [i, i + 1, i + 2].map((n) =>
+      new T.Vector3().fromBufferAttribute(position, n).applyMatrix4(place).toArray()
+    )
+    // The shapes of a parked car bring their own tints, or none for its paint.
+    const own = color && '#' + new T.Color().fromBufferAttribute(color, i).getHexString()
+    k.tri(a, b, c, own && own !== '#ffffff' ? own : (tint ?? '#ffffff'))
+  }
+}
 /** Leave a tree or other heavy piece of a street to a step of its own. The painter may pause as well. */
 export function later(k: Kit, paint: () => Iterator<void> | void) {
   if (k.later) k.later(paint)
@@ -876,15 +889,14 @@ export class Kit {
       if (baked.has(item)) continue
       const { geometry, finish, instances } = item
       const stamped = geometry.userData.shared === true
-      const kind = finish + (stamped ? ' stamped' : '')
+      const tinted = 'color' in geometry.attributes
+      const kind = finish + (stamped ? ' stamped' : '') + (tinted ? ' tinted' : '')
       let material = materials.get(kind)
       if (!material) {
         material = surface(finish, true)
         if (this.scope === 'building') material.name = finish
-        if (stamped) {
-          material.vertexColors = true
-          material.side = T.DoubleSide
-        }
+        material.vertexColors = tinted
+        if (stamped) material.side = T.DoubleSide
         materials.set(kind, material)
       }
       // Keep the existing draw order for transparent panes. Opaque parts

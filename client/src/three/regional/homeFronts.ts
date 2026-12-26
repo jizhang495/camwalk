@@ -1,5 +1,6 @@
+import { BufferGeometry, Float32BufferAttribute, Matrix4 } from 'three'
 import type { Vec2 } from '../../geo'
-import type { Kit } from '../kit'
+import { stamp, type Kit } from '../kit'
 import { coat, dim, face, flat, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
 import {
   bayRing,
@@ -236,22 +237,54 @@ export function paintWall(
 }
 
 type Glazing = NonNullable<HomePlan['options']['glazing']>
-/** Glazing bar about its centre. Its front and its two long sides are all that shows. */
+// The front and the two long sides of an upright glazing bar are all that
+// shows. A street has forty thousand of them, so they share one shape.
+let upright: BufferGeometry | undefined
+function barShape() {
+  const [l, r, b, t] = [-0.5, 0.5, -0.5, 0.5]
+  const sides: [corners: Point[], out: Point][] = [
+    [
+      [
+        [l, b, r],
+        [r, b, r],
+        [r, t, r],
+        [l, t, r],
+      ],
+      [0, 0, 1],
+    ],
+    [
+      [
+        [l, b, l],
+        [l, b, r],
+        [l, t, r],
+        [l, t, l],
+      ],
+      [-1, 0, 0],
+    ],
+    [
+      [
+        [r, b, r],
+        [r, b, l],
+        [r, t, l],
+        [r, t, r],
+      ],
+      [1, 0, 0],
+    ],
+  ]
+  const shape = new BufferGeometry()
+  const all = (list: Point[]) => new Float32BufferAttribute(list.flat(), 3)
+  shape.setAttribute('position', all(sides.flatMap(([[a, c, d, e]]) => [a, c, d, a, d, e])))
+  shape.setAttribute('normal', all(sides.flatMap(([, out]) => Array<Point>(6).fill(out))))
+  shape.setAttribute('uv', new Float32BufferAttribute(new Float32Array(36), 2))
+  return shape
+}
+/** Glazing bar about its centre. */
 function bar(k: Kit, x: number, y: number, z: number, w: number, h: number, deep: number, tint: string) {
-  const [l, r, b, t] = [x - w / 2, x + w / 2, y - h / 2, y + h / 2],
-    [near, back] = [z + deep / 2, z - deep / 2]
-  const quad = (a: Point, c: Point, d: Point, e: Point) => {
-    k.tri(a, c, d, tint)
-    k.tri(a, d, e, tint)
-  }
-  sheet(k, l, r, b, t, near, tint)
-  if (h > w) {
-    quad([l, b, back], [l, b, near], [l, t, near], [l, t, back])
-    quad([r, b, near], [r, b, back], [r, t, back], [r, t, near])
-  } else {
-    quad([l, t, near], [r, t, near], [r, t, back], [l, t, back])
-    quad([l, b, back], [r, b, back], [r, b, near], [l, b, near])
-  }
+  const place = new Matrix4()
+  // A level one lies on its side.
+  if (h > w) place.makeScale(w, h, deep)
+  else place.set(0, w, 0, 0, -h, 0, 0, 0, 0, 0, deep, 0, 0, 0, 0, 1)
+  stamp(k, (upright ??= barShape()), place.setPosition(x, y, z), tint)
 }
 // White plastic or painted timber casement. The panes lie behind the frame.
 export function casement(

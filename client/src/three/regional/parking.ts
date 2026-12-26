@@ -1,7 +1,7 @@
 import { terrainHeight } from '@camwalk/shared'
 import { BufferGeometry, Color, Float32BufferAttribute, Matrix4 } from 'three'
 import type { FarShape } from '../fittingDetail'
-import { absolute, type Kit } from '../kit'
+import { absolute, stamp, type Kit } from '../kit'
 import { bicycle } from '../furniture'
 import { paintVerges } from './birchVerges'
 import { paintPosts } from './kerbPosts'
@@ -137,14 +137,15 @@ export function parkedCar(
     k.at(x, 0, z, yaw, () => {
       // The body leans with the road, across it and along it.
       const body = new Matrix4().set(1, 0, 0, 0, cross, height, scale * slope, y, 0, 0, scale, 0, 0, 0, 0, 1)
-      k.stamp(shell, body, base)
-      k.stamp(trim, body)
+      stamp(k, shell, body, base)
+      stamp(k, trim, body)
       // Set every tyre on the asphalt, including across changes in grade.
       const radius = 0.303
       for (const side of [-1, 1])
         for (const axle of [rear, nose]) {
           const foot = ground(side * track, axle)
-          k.stamp(
+          stamp(
+            k,
             wheel,
             new Matrix4()
               .makeScale(side * radius, radius, side * radius)
