@@ -395,7 +395,7 @@ export default {
   id: 'w130068004',
   name: 'Oldham Hall and Porters’ Lodge, Lucy Cavendish College',
   aliases: ['Oldham Hall, Lucy Cavendish College', 'College House, Lucy Cavendish College'],
-  view: [-455.16, -791.9, -473.28, -788.12, 4.23],
+  view: [-455.16, -791.9, -473.28, -785.12, 3.1],
   wall: brick,
   roof,
   eaves,
