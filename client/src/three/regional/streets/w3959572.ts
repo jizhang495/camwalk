@@ -9,7 +9,7 @@ import type { StreetStudy } from '../streetStudies'
 // gables, the longer end houses at 3 and 17, the rooms behind, the chimneys at the outer ends of
 // the council pairs, the hedges at 15 to 21, 22, 24 and 30 to 46, and the sheds. Seen in photographs:
 // - 9 and 11: https://www.rightmove.co.uk/properties/88993878
-// - 27, 29 and the railing of the allotments: https://www.rightmove.co.uk/properties/147875567
+// - 27 and 29: https://www.rightmove.co.uk/properties/147875567
 // Sizes of bays, arches and porches are scaled from these pictures. No picture was found of the
 // other fronts. 1 to 7 and 15 to 25 follow 9 and 27. Brick, windows and hoods of the council homes
 // follow Ross Street round the corner. Their doors stand together because the chimneys are at the
@@ -85,7 +85,7 @@ const garden = (deep: number, gate: 'left' | 'right' | 'none' = 'none'): HomeOpt
 })
 /** Half of the brick wing which two homes share. */
 const gabled = { eaves: 2.5, ridge: 3.8, roof: 'shed' } as const
-const store = { eaves: 2.1, ridge: 2.7, roof: 'gable', wall: 'plank:#7a6a58', cover: 'felt:#5a5856' } as const
+const store = { eaves: 2.35, ridge: 2.95, roof: 'gable', wall: 'plank:#7a6a58', cover: 'felt:#5a5856' } as const
 
 /** The council pairs, with their doors side by side and a chimney at each end. */
 const council = {
@@ -117,7 +117,7 @@ const council = {
   hood: '#d9d6cb',
   stack: 'far',
   stackIn: 0.7,
-  stackHigh: 0.55,
+  stackHigh: 0.75,
   stackWall: 'brick:#85503f',
   pots: 2,
   screen: false,
@@ -142,29 +142,22 @@ const ivy: Fences = [
   ['hedge', [-5.9, 1.5], [-6.1, 7.9], 2.9],
   ['hedge', [-6.1, 8.1], [-6.4, 14], 2.9],
   ['hedge', [-6.4, 14.2], [-6.6, 20.6], 2.9],
+  ['fence', [-6.2, 20.9], [-0.1, 20.9], 1.75],
 ]
 /** Clipped hedge of 17, from its front path round the corner into Brampton Road. */
 const corner: Fences = [
-  ['hedge', [5.9, -5.9], [7.3, -4.5], 2],
-  ['hedge', [7.4, -4.4], [10.3, 0.8], 2.1],
-  ['hedge', [10.4, 1], [10.3, 5.6], 2.5],
-  ['hedge', [10.3, 5.8], [8.4, 14.4], 2.5],
-  ['hedge', [8.4, 14.6], [6.6, 22], 2.5],
+  ['hedge', [7.1, -4.1], [10, 0.9], 2.1],
+  ['hedge', [10.1, 1.1], [10, 5.6], 2.5],
+  ['hedge', [10, 5.8], [8.1, 14.4], 2.5],
+  ['hedge', [8.1, 14.6], [6.3, 22], 2.5],
 ]
 /** The same round the corner of Thoday Street at 22. */
 const thoday: Fences = [
-  ['hedge', [1.7, -5.3], [8.7, -5.9], 2.6],
-  ['hedge', [8.9, -5.9], [13.9, -4.6], 2.6],
-  ['hedge', [14.1, -4.5], [19.2, -2.3], 2.4],
-  ['hedge', [19.3, -2.1], [20.3, 0.6], 2],
-  ['hedge', [20.4, 0.8], [22.2, 9.6], 1.9],
-]
-/** Iron railing of the allotments, with a gap for the track. */
-const railing: Fences = [
-  ['rail', [7.5, -4.9], [20.6, -5], 1.35, '#2b2c2e'],
-  ['rail', [26.6, -5], [34.1, -5.1], 1.35, '#2b2c2e'],
-  ['rail', [34.1, -5.1], [50.9, -7.5], 1.35, '#2b2c2e'],
-  ['rail', [50.9, -7.5], [67.4, -13.1], 1.35, '#2b2c2e'],
+  ['hedge', [1.7, -5.2], [8.6, -5.5], 2.6],
+  ['hedge', [8.8, -5.5], [13.7, -4.1], 2.6],
+  ['hedge', [13.9, -4], [18.7, -1.8], 2.4],
+  ['hedge', [18.8, -1.6], [19.8, 0.8], 2],
+  ['hedge', [19.9, 1], [21.7, 9.6], 1.9],
 ]
 type Home = [id: string, doors: string, change?: HomeChange]
 /** Low flat block behind the party wall of a council pair: width and length behind each half. */
@@ -197,7 +190,7 @@ export default {
     [4, -1, 14, 'lamp'],
     [5, 1, 5, 'lamp'],
     [1, -1, 12, 'pole'],
-    [4, 1, 42, 'pole'],
+    [4, 1, 31, 'pole'],
     [4, -1, 45, 'pole'],
   ],
   parking: [
@@ -222,7 +215,7 @@ export default {
           'L',
           {
             ...gable(5.6),
-            ...garden(20),
+            ...garden(12),
             garden: 'hedge',
             paint: '#2f4a3f',
             add: [
@@ -236,7 +229,7 @@ export default {
           'R',
           {
             ...gable(5.6),
-            ...garden(19),
+            ...garden(12),
             stretch: [0, 2.4],
             door: 3.15,
             bay: { at: 0.785 },
@@ -262,7 +255,7 @@ export default {
           'L',
           {
             ...gable(5.7, '#4a3a30'),
-            ...garden(24),
+            ...garden(17),
             garden: 'wall',
             divider: 'hedge',
             dividerHigh: 2.4,
@@ -274,7 +267,7 @@ export default {
           'R',
           {
             ...gable(5.7, '#4a3a30'),
-            ...garden(24),
+            ...garden(15),
             garden: 'hedge',
             divider: 'hedge',
             dividerHigh: 2.4,
@@ -482,8 +475,10 @@ export default {
             garden: 'wall',
             gardenWall: 'brick:#a5714f',
             piers: 'cap',
-            drive: 'none',
-            fences: railing,
+            divider: 'hedge',
+            dividerHigh: 0.9,
+            drive: 'side',
+            paving: 'flags',
             add: [
               {
                 at: [4.47, 7.4, 0, 7.55],
@@ -494,6 +489,7 @@ export default {
                   trim: '#4d332b',
                   paint: '#8a4028',
                   walls: {
+                    front: { upper: [[0.47, 1.6, 2]] },
                     right: {
                       lower: [
                         [0.5, 0.75, 1, 2.1, 0.35],
@@ -504,7 +500,10 @@ export default {
                 },
               },
               { at: [4.47, 7.5, -1.5, 0], wing: { eaves: 2.62, open: 2.45, posts: true, trim: '#3d3734' } },
-              { at: [0, 7.3, 7.55, 11.4], wing: { eaves: 3.4, wall: 'gault:#b8955f', trim: '#4d332b' } },
+              {
+                at: [0, 7.3, 7.55, 11.4],
+                wing: { eaves: 3.4, wall: 'gault:#b8955f', trim: '#4d332b', walls: { front: {} } },
+              },
               { at: [0, 2.2, 11.4, 14.2], wing: { eaves: 3.2, wall: 'gault:#b8955f', trim: '#4d332b' } },
             ],
           },
@@ -565,6 +564,7 @@ export default {
       ...council,
       edge: 1,
       depth: 7.9,
+      footway: 6.4,
       homes: pair(
         5.85,
         7.9,
@@ -597,7 +597,7 @@ export default {
             each: {
               0: {
                 stackIn: 0.35,
-                stackHigh: 0.7,
+                stackHigh: 0.8,
                 garden: 'fence',
                 paint: '#2b4537',
                 add: [
