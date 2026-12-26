@@ -107,8 +107,26 @@ function gable(k: Kit, x: number, pitch: number) {
   for (const s of sides) {
     const corner: [number, number, number] = [x + s * half, eaves, -0.16]
     const back: [number, number, number] = [x + s * half - 0.58, eaves, -9.4]
-    if (s > 0) quad(k, ridge, corner, back, rear, slate)
-    else quad(k, corner, ridge, rear, back, slate)
+    // Measure along the skew eave and up the rake, allowing for the
+    // fall of the ridge. Both triangles share the same diagonal UVs.
+    const dx = back[0] - corner[0],
+      dz = back[2] - corner[2]
+    const length = Math.hypot(dx, dz)
+    const ridgeUV = (p: [number, number, number]): [number, number] => {
+      const u = p[0] - corner[0],
+        v = p[2] - corner[2]
+      return [(s * (u * dx + v * dz)) / length, Math.hypot((u * dz - v * dx) / length, p[1] - eaves)]
+    }
+    const frontUV = ridgeUV(ridge),
+      rearUV = ridgeUV(rear)
+    const backUV: [number, number] = [s * length, 0]
+    if (s > 0) {
+      k.tri(ridge, corner, back, slate, [frontUV, [0, 0], backUV])
+      k.tri(ridge, back, rear, slate, [frontUV, backUV, rearUV])
+    } else {
+      k.tri(corner, ridge, rear, slate, [[0, 0], frontUV, rearUV])
+      k.tri(corner, rear, back, slate, [[0, 0], rearUV, backUV])
+    }
     k.box(
       x + (s * half) / 2,
       (eaves + peak) / 2,

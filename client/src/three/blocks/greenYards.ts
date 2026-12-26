@@ -62,19 +62,25 @@ export function slateHip(k: Kit, edges: Vec2[], left: Vec2, right: Vec2, rise: n
   const [a, b, c, d] = edges.map(([x, z]): Point => [x, 0, z])
   const p: Point = [left[0], rise, left[1]]
   const q: Point = [right[0], rise, right[1]]
-  for (const [u, v, t] of [
-    [a, b, q],
-    [a, q, p],
-    [b, c, q],
-    [c, d, p],
-    [c, p, q],
-    [d, a, p],
-  ]) {
-    k.tri(u, v, t, slate, [
-      [u[0], u[2]],
-      [v[0], v[2]],
-      [t[0], t[2]],
-    ])
+  // Keep slate courses parallel to each eave. Both triangles of a long
+  // pitch share the same origin and measure their rise along the slope.
+  function pitch(start: Point, end: Point, peak: Point, other?: Point) {
+    const dx = end[0] - start[0]
+    const dz = end[2] - start[2]
+    const width = Math.hypot(dx, dz)
+    function uv([x, y, z]: Point): Vec2 {
+      const u = x - start[0]
+      const v = z - start[2]
+      const run = (u * dz - v * dx) / width
+      return [(u * dx + v * dz) / width, Math.hypot(run, y)]
+    }
+    const tip = uv(peak)
+    k.tri(start, end, peak, slate, [[0, 0], [width, 0], tip])
+    if (other) k.tri(start, peak, other, slate, [[0, 0], tip, uv(other)])
   }
+  pitch(a, b, q, p)
+  pitch(b, c, q)
+  pitch(c, d, p, q)
+  pitch(d, a, p)
   k.rod(...p, ...q, 0.077, 'metal:#88857c', 8)
 }

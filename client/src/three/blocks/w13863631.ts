@@ -110,12 +110,28 @@ function dutchGable(k: Kit, x: number, w: number, window = false) {
   ]
   k.at(x, 0, 0, 0, () => {
     for (const s of both) {
+      let run = 0
       for (let i = 1; i < profile.length; i++) {
         const p = ([a, b]: number[]): Point => [(s * a * w) / 2, eave + b, 0.065]
         const a = p(profile[s < 0 ? i : i - 1]),
           b = p(profile[s < 0 ? i - 1 : i])
         if (b[0] > a[0]) sheet(k, [a[0], eave - 0.074, 0.065], [b[0], eave - 0.074, 0.065], b, a, red)
-        sheet(k, a, b, [b[0], b[1], -0.381], [a[0], a[1], -0.381], weldon)
+        // Wrap the coping over each scroll from the crest outwards.
+        const next = run + s * Math.hypot(b[0] - a[0], b[1] - a[1])
+        const u = s < 0 ? next : run,
+          v = s < 0 ? run : next
+        const back: Point = [b[0], b[1], -0.381]
+        k.tri(a, b, back, weldon, [
+          [u, 0],
+          [v, 0],
+          [v, 0.446],
+        ])
+        k.tri(a, back, [a[0], a[1], -0.381], weldon, [
+          [u, 0],
+          [v, 0.446],
+          [u, 0.446],
+        ])
+        run = next
         stroke(k, a[0], a[1], b[0], b[1], 0.087, 0.141, light)
       }
     }

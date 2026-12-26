@@ -24,6 +24,10 @@ export function arch(
     const t = (Math.PI * i) / steps
     return [x + (radius + width) * Math.cos(t), spring + (rise + width) * Math.sin(t), z + depth]
   }
+  // Unroll the two returns separately. The outer curve is longer, and
+  // its depth axis runs the opposite way to the inside of the arch.
+  let outerLength = spring
+  let innerLength = spring
   for (let i = 0; i < steps; i++) {
     const a = edge(i, 0, 0),
       b = edge(i + 1, 0, 0)
@@ -32,13 +36,34 @@ export function arch(
     k.tri(a, c, d, trim)
     k.tri(a, d, b, trim)
     if (band < 0.05) continue
-    const outer = edge(i, band, -0.127)
-    k.tri(c, outer, edge(i + 1, band, -0.127), trim)
-    k.tri(c, edge(i + 1, band, -0.127), d, trim)
+    const outer = edge(i, band, -0.127),
+      next = edge(i + 1, band, -0.127)
+    const outerEnd = outerLength + Math.hypot(d[0] - c[0], d[1] - c[1])
+    k.tri(c, outer, next, trim, [
+      [0, outerLength],
+      [0.127, outerLength],
+      [0.127, outerEnd],
+    ])
+    k.tri(c, next, d, trim, [
+      [0, outerLength],
+      [0.127, outerEnd],
+      [0, outerEnd],
+    ])
+    outerLength = outerEnd
     const p = edge(i, 0, -0.045),
       q = edge(i + 1, 0, -0.045)
-    k.tri(p, a, b, trim)
-    k.tri(p, b, q, trim)
+    const innerEnd = innerLength + Math.hypot(b[0] - a[0], b[1] - a[1])
+    k.tri(p, a, b, trim, [
+      [-0.045, innerLength],
+      [0, innerLength],
+      [0, innerEnd],
+    ])
+    k.tri(p, b, q, trim, [
+      [-0.045, innerLength],
+      [0, innerEnd],
+      [-0.045, innerEnd],
+    ])
+    innerLength = innerEnd
     if (infill) k.tri([x, spring, z - 0.045], p, q, infill)
   }
 }

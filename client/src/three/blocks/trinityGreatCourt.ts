@@ -69,6 +69,8 @@ export function oakArch(k: Kit, x: number, radius: number, spring: number, rise:
     spring + (rise + r) * (1 - Math.abs(t)),
     z,
   ]
+  const length = (p: Point, q: Point) => Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2])
+  let arc = 0
   for (let i = -6; i < 6; i++) {
     const a = i / 6,
       b = (i + 1) / 6
@@ -78,6 +80,16 @@ export function oakArch(k: Kit, x: number, radius: number, spring: number, rise:
         q = curve(b, lo, z),
         r = curve(b, hi, depth),
         s = curve(a, hi, depth)
+      if (lo === 0) {
+        // Unroll the deep reveal along the arch, sharing UVs at each joint.
+        const next = arc + (length(p, q) + length(s, r)) / 2
+        const back: Vec2 = [0, arc],
+          front: Vec2 = [length(q, r), next]
+        k.tri(p, q, r, colour, [back, [0, next], front])
+        k.tri(p, r, s, colour, [back, front, [length(p, s), arc]])
+        arc = next
+        return
+      }
       k.tri(p, q, r, colour)
       k.tri(p, r, s, colour)
     }

@@ -24,6 +24,8 @@ export function lid(k: Kit, points: Vec2[], y: number, finish: string) {
     return [points[i][0], y, points[i][1]]
   }
   for (const [a, b, c] of ShapeUtils.triangulateShape(outline, [])) {
+    // Three surveyed points along the west edge of the podium are collinear.
+    if (Math.abs(ShapeUtils.area([outline[a], outline[b], outline[c]])) < 1e-8) continue
     k.tri(vertex(a), vertex(c), vertex(b), finish)
   }
 }

@@ -68,6 +68,7 @@ export function fan(
     const t = (Math.PI * i) / n
     return [x + (r + delta) * Math.cos(t), y + (rise + delta) * Math.sin(t), z]
   }
+  let arc = 0
   for (let i = 0; i < n; i++) {
     const a = p(i, 0, 0.112),
       b = p(i + 1, 0, 0.112),
@@ -80,8 +81,19 @@ export function fan(
     k.tri(a, p(i + 1, -0.045, 0.112), p(i, -0.045, 0.112), paint)
     k.tri(p(i, 0, 0.049), a, b, '#625043')
     k.tri(p(i, 0, 0.049), b, p(i + 1, 0, 0.049), '#625043')
-    k.tri(c, p(i, 0.146, 0), p(i + 1, 0.146, 0), trim)
-    k.tri(c, p(i + 1, 0.146, 0), d, trim)
+    // Unwrap the outer return by distance along the arch and depth from the wall.
+    const next = arc + Math.hypot(d[0] - c[0], d[1] - c[1])
+    k.tri(c, p(i, 0.146, 0), p(i + 1, 0.146, 0), trim, [
+      [arc, c[2]],
+      [arc, 0],
+      [next, 0],
+    ])
+    k.tri(c, p(i + 1, 0.146, 0), d, trim, [
+      [arc, c[2]],
+      [next, 0],
+      [next, d[2]],
+    ])
+    arc = next
   }
   for (let i = 1; i < spokes; i++) {
     const t = (Math.PI * i) / spokes

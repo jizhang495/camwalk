@@ -68,13 +68,24 @@ function upper(k: Kit, w: number, h: number) {
     const a = (i / 14 - 0.5) * Math.PI
     return [1.048 * Math.sin(a), 5.262 + 0.609 * Math.cos(a), 0.132]
   }
+  let run = 0
   for (let i = 0; i < 14; i++) {
     const a = point(i),
       b = point(i + 1)
     k.tri(a, b, [b[0], 6.089, b[2]], gault)
     k.tri(a, [b[0], 6.089, b[2]], [a[0], 6.089, a[2]], gault)
-    k.tri(a, [a[0], a[1], 0], [b[0], b[1], 0], plinth)
-    k.tri(a, [b[0], b[1], 0], b, plinth)
+    const next = run + Math.hypot(b[0] - a[0], b[1] - a[1])
+    k.tri(a, [a[0], a[1], 0], [b[0], b[1], 0], plinth, [
+      [run, 0],
+      [run, a[2]],
+      [next, b[2]],
+    ])
+    k.tri(a, [b[0], b[1], 0], b, plinth, [
+      [run, 0],
+      [next, b[2]],
+      [next, 0],
+    ])
+    run = next
   }
   k.box(0, 6.139, 0.046, w, 0.127, 0.171, gault)
   k.at(0, 0, 0.086, 0, () => brickCornice(k, w, top, gault))

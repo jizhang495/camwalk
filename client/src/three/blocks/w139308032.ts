@@ -79,6 +79,15 @@ function climber(k: Kit, x: number, w: number) {
       [x + right, y, 0.062],
     ]
   })
+  // Keep the centre on the wall's texture grid and measure around each
+  // curved row in plan so the narrow returns get their full width.
+  const uv = rows.map((row) => {
+    const span = (j: number) => Math.hypot(row[j][0] - row[j - 1][0], row[j][2] - row[j - 1][2])
+    const centre = row[2][0]
+    const left = centre - span(2)
+    const right = centre + span(3)
+    return [left - span(1), left, centre, right, right + span(4)].map((u, j): Vec2 => [u, row[j][1]])
+  })
   const tint = Math.cos(x) > 0 ? 'foliage:#648138' : 'foliage:#7c8946'
   for (let i = 1; i < rows.length; i++)
     for (let j = 1; j < 5; j++) {
@@ -86,8 +95,10 @@ function climber(k: Kit, x: number, w: number) {
         b = rows[i - 1][j],
         c = rows[i][j],
         d = rows[i][j - 1]
-      k.tri(a, b, c, tint)
-      k.tri(a, c, d, tint)
+      const lower = uv[i - 1],
+        upper = uv[i]
+      k.tri(a, b, c, tint, [lower[j - 1], lower[j], upper[j]])
+      k.tri(a, c, d, tint, [lower[j - 1], upper[j], upper[j - 1]])
     }
 }
 

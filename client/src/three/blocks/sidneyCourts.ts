@@ -33,11 +33,27 @@ export function pitch(
   const w = Math.hypot(b[0] - a[0], b[1] - a[1])
   const dx = (b[0] - a[0]) / w,
     dz = (b[1] - a[1]) / w
-  function uv([x, z]: Vec2): Vec2 {
-    return [(x - a[0]) * dx + (z - a[1]) * dz, Math.hypot(peak - y, (z - a[1]) * dx - (x - a[0]) * dz)]
-  }
-  k.tri(at(a, y), at(b, y), at(right, peak), tint, [[0, 0], [w, 0], uv(right)])
-  if (left !== right) k.tri(at(a, y), at(right, peak), at(left, peak), tint, [[0, 0], uv(right), uv(left)])
+  const rx = right[0] - a[0],
+    rz = right[1] - a[1],
+    rise = peak - y
+  const u = rx * dx + rz * dz,
+    v = Math.hypot(rise, rz * dx - rx * dz)
+  k.tri(at(a, y), at(b, y), at(right, peak), tint, [
+    [0, 0],
+    [w, 0],
+    [u, v],
+  ])
+  if (left === right) return
+
+  // The two facets can have different slopes at a hip. Unfold the ridge
+  // about the shared diagonal (u,v), keeping its length in metres.
+  const sx = left[0] - right[0],
+    sz = left[1] - right[1]
+  const diagonal2 = u * u + v * v
+  const along = (rx * sx + rz * sz) / diagonal2
+  const across = Math.hypot(rise * sx, rise * sz, rx * sz - rz * sx) / diagonal2
+  const end: Vec2 = [u + along * u - across * v, v + along * v + across * u]
+  k.tri(at(a, y), at(right, peak), at(left, peak), tint, [[0, 0], [u, v], end])
 }
 
 // Thin white glazing bars and separate recessed lights. The darkened underside

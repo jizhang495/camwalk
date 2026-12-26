@@ -47,6 +47,8 @@ function pointed(k: Kit, x: number, spring: number, half: number, rise: number, 
         0.035 + trim * 0.8,
       ]
     }
+    // Unroll each half of the intrados from its spring to the crown.
+    let u = x
     for (let i = 0; i < 6; i++) {
       const a = at(i, 0),
         b = at(i + 1, 0),
@@ -56,8 +58,18 @@ function pointed(k: Kit, x: number, spring: number, half: number, rise: number, 
       else {
         const e: Point = [a[0], a[1], -0.52]
         const f: Point = [b[0], b[1], -0.52]
-        k.tri(a, b, e, reveal)
-        k.tri(e, b, f, reveal)
+        const next = u + Math.hypot(b[0] - a[0], b[1] - a[1])
+        k.tri(a, b, e, reveal, [
+          [u, a[2]],
+          [next, b[2]],
+          [u, e[2]],
+        ])
+        k.tri(e, b, f, reveal, [
+          [u, e[2]],
+          [next, b[2]],
+          [next, f[2]],
+        ])
+        u = next
         const g: Point = [c[0], 4.014, 0]
         const h: Point = [d[0], 4.014, 0]
         k.tri(c, g, d, cement)
@@ -132,6 +144,7 @@ function flank(k: Kit, w: number, west: boolean) {
 // well past the two bracketed jambs, with dark recesses between pendants.
 function niche(k: Kit) {
   const stone = 'portland:#f5ebcc'
+  let u = 0
   for (let i = 0; i < 6; i++) {
     const edge = (j: number, y: number): Point => {
       const a = (j * Math.PI) / 6
@@ -141,8 +154,12 @@ function niche(k: Kit) {
       b = edge(i + 1, 5.922)
     const c = edge(i, 9.487),
       d = edge(i + 1, 9.487)
-    k.tri(a, c, b, dress, undefined, [0.91, 0.34, 0.91])
-    k.tri(b, c, d, dress, undefined, [0.91, 0.34, 0.34])
+    const next = u + Math.hypot(b[0] - a[0], b[2] - a[2])
+    const lower: [number, number] = [next, b[1]]
+    const upper: [number, number] = [u, c[1]]
+    k.tri(a, c, b, dress, [[u, a[1]], upper, lower], [0.91, 0.34, 0.91])
+    k.tri(b, c, d, dress, [lower, upper, [next, d[1]]], [0.91, 0.34, 0.34])
+    u = next
   }
   k.box(0, 5.909, 0.227, 0.865, 0.107, 0.477, dress)
   for (const s of [-1, 1]) {

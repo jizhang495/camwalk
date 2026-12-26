@@ -58,6 +58,9 @@ function arcade(k: Kit) {
       return [u, datum(u) + y, z]
     }
     const top = (p: Point): Point => [p[0], datum(p[0]) + eave, p[2]]
+    // Unroll each reveal up the jamb and over the arch. U measures the
+    // depth of the return, V follows its own course from the sill.
+    const courses = orders.map(([offset]) => datum(x - r - offset) + 0.573)
     for (let j = -1; j <= divisions; j++) {
       let a = point(j, 0, -0.405),
         b = point(j + 1, 0, -0.405)
@@ -66,7 +69,21 @@ function arcade(k: Kit) {
         const [delta, z] = orders[m]
         const c = point(j + 1, delta, z),
           d = point(j, delta, z)
-        quad(a, b, c, d, m % 2 ? dark : archBrick)
+        if (m % 2) {
+          const v = courses[m]
+          const next = v + Math.hypot(b[0] - a[0], b[1] - a[1])
+          k.tri(a, b, c, dark, [
+            [a[2], v],
+            [b[2], next],
+            [z, next],
+          ])
+          k.tri(a, c, d, dark, [
+            [a[2], v],
+            [z, next],
+            [z, v],
+          ])
+          courses[m] = next
+        } else quad(a, b, c, d, archBrick)
         a = d
         b = c
       }
@@ -116,6 +133,7 @@ function pump(k: Kit, w: number, base: number, h: number, angle: number) {
     return [x - (radius + ring) * Math.cos(t), spring + (0.381 + ring) * Math.sin(t), z]
   }
   const top = (u: number, z: number): Point => [u, h + u * Math.tan(angle) - 0.089, z]
+  let course = spring
   for (let i = 0; i < 10; i++) {
     const a = point(i, 0),
       b = point(i + 1, 0),
@@ -125,8 +143,18 @@ function pump(k: Kit, w: number, base: number, h: number, angle: number) {
     k.tri(a, top(b[0], 0), top(a[0], 0), brick)
     k.tri(d, top(d[0], -0.273), top(c[0], -0.273), plaster)
     k.tri(d, top(c[0], -0.273), c, plaster)
-    k.tri(a, d, c, cap)
-    k.tri(a, c, b, cap)
+    const next = course + Math.hypot(b[0] - a[0], b[1] - a[1])
+    k.tri(a, d, c, cap, [
+      [0, course],
+      [d[2], course],
+      [c[2], next],
+    ])
+    k.tri(a, c, b, cap, [
+      [0, course],
+      [c[2], next],
+      [0, next],
+    ])
+    course = next
     const l = point(i, 0.049, 0.173),
       r = point(i + 1, 0.049, 0.173)
     k.tri(a, b, r, archBrick)

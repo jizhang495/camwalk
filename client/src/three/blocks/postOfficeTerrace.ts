@@ -35,10 +35,32 @@ export function brickHead(
     k.tri(v, t, u, brick)
     const m = point(a, radius, 0.008),
       n = point(b, radius, 0.008)
-    k.tri(l, r, n, 'stock:#987761')
-    k.tri(l, n, m, 'stock:#987761')
-    k.tri(p, point(a, radius + band, 0), point(b, radius + band, 0), brick)
-    k.tri(p, point(b, radius + band, 0), q, brick)
+    // Unroll each return at its own radius. Depth runs in opposite
+    // directions on the inner and outer faces of the ring.
+    const innerA = radius * a,
+      innerB = radius * b,
+      outerA = (radius + band) * a,
+      outerB = (radius + band) * b
+    k.tri(l, r, n, 'stock:#987761', [
+      [depth, innerA],
+      [depth, innerB],
+      [n[2], innerB],
+    ])
+    k.tri(l, n, m, 'stock:#987761', [
+      [depth, innerA],
+      [n[2], innerB],
+      [m[2], innerA],
+    ])
+    k.tri(p, point(a, radius + band, 0), point(b, radius + band, 0), brick, [
+      [0, outerA],
+      [depth, outerA],
+      [depth, outerB],
+    ])
+    k.tri(p, point(b, radius + band, 0), q, brick, [
+      [0, outerA],
+      [depth, outerB],
+      [0, outerB],
+    ])
     if (glass) k.tri([x, spring, 0.044], point(a, radius, 0.044), point(b, radius, 0.044), glass)
   }
 }

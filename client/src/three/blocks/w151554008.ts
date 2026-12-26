@@ -13,7 +13,8 @@ const returnStone = 'stone:#d2c9b4'
 
 function entrance(k: Kit, w: number, x: number, foot: number) {
   const o = opening(x, 1.54, foot, 2.66, 0.205)
-  wall(k, [0, w], [base, coping - 0.16], brick, [o], returnStone)
+  // The lining behind the projecting stone case is painted like the frame.
+  wall(k, [0, w], [base, coping - 0.16], brick, [o], '#d2c9b4')
   for (const [a, b] of [
     [0, x - 0.75],
     [x + 0.75, w],

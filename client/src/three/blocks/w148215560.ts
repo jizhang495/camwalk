@@ -58,13 +58,17 @@ function roof(k: Kit) {
       [x, 2.52, back],
     ]
   })
+  // The knee vanishes on the low folds, and the roof tapers to a
+  // point at each end. Allow for rounding in the front and back lines.
+  const hasEdge = (section: Point[], j: number) =>
+    section[j][1] !== section[j + 1][1] || Math.abs(section[j][2] - section[j + 1][2]) > 1e-9
   for (let n = 1; n < sections.length; n++) {
     const previous = sections[n - 1],
       current = sections[n]
     for (let j = 0; j < 4; j++) {
       const finish = j === 1 ? 'metal:#718091' : j === 2 && n > 7 && n <= 11 ? 'glass:#7c8d90' : lead
-      if (j !== 1 || current[2][1] > 3.04) k.tri(previous[j], current[j], current[j + 1], finish)
-      if (j !== 1 || previous[2][1] > 3.04) k.tri(previous[j], current[j + 1], previous[j + 1], finish)
+      if (hasEdge(current, j)) k.tri(previous[j], current[j], current[j + 1], finish)
+      if (hasEdge(previous, j)) k.tri(previous[j], current[j + 1], previous[j + 1], finish)
     }
     if (current[2][1] > 3.7) k.rod(...current[2], ...current[3], 0.051, trim, 6)
     k.rod(...previous[2], ...current[2], 0.052, trim, 6)

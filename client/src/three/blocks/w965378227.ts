@@ -210,7 +210,13 @@ export default {
       pitch(k, [l, m, b, a], 'slate:#757b83')
       pitch(k, [a, b, v, u], slate)
       pitch(k, [m, r, t, v], slate)
-      k.tri(m, b, v, 'stock:#ac9a7c')
+      k.tri(
+        m,
+        b,
+        v,
+        'stock:#ac9a7c',
+        [m, b, v].map(([, y, z]): Vec2 => [split + z, y])
+      )
       pitch(k, [u, t, [w + 0.395, eaves, -9.851], [21.691, eaves, -9.658], [0.007, eaves, -8.981]], slate)
       strip(k, u, t, 0.117, 0.183, slate)
       for (const x of [2.281, 6.768, 11.247, 15.485]) {

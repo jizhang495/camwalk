@@ -14,7 +14,7 @@ import {
   wall,
   white,
 } from '../regional/trumpingtonRowParts'
-import { at, mix, opening, panel, sheet, type Opening } from './botolphMasonry'
+import { at, mix, opening, panel, type Opening } from './botolphMasonry'
 import { band, gable, sash, hostelBrick as brick, hostelStone as stone } from './cosinGables'
 import type { BuildingDetail } from './types'
 
@@ -55,9 +55,37 @@ function entry(k: Kit, x: number, foot: number) {
   const low = curve.map(([u]): Vec2 => [u, spring])
   panel(k, x, (spring + foot) / 2, -0.37, half * 2, spring - foot, '#1e2021')
   strip(k, low, curve, -0.37, '#181b20')
+  const lining = 'stone:#b4ac99'
+  const local = k.scope === 'district'
+  let run = 0
   for (let i = 1; i < curve.length; i++) {
     const [a, b] = [curve[i - 1], curve[i]]
-    sheet(k, [...a, 0.135], [...b, 0.135], [...b, -0.38], [...a, -0.38], 'stone:#b4ac99', 1, 0.39)
+    const next = run + Math.hypot(b[0] - a[0], b[1] - a[1])
+    k.tri(
+      [...a, 0.135],
+      [...b, 0.135],
+      [...b, -0.38],
+      lining,
+      [
+        [run, 0],
+        [next, 0],
+        [next, 0.515],
+      ],
+      local ? [1, 1, 0.39] : undefined
+    )
+    k.tri(
+      [...a, 0.135],
+      [...b, -0.38],
+      [...a, -0.38],
+      lining,
+      [
+        [run, 0],
+        [next, 0.515],
+        [run, 0.515],
+      ],
+      local ? [1, 0.39, 0.39] : undefined
+    )
+    run = next
   }
   strip(
     k,

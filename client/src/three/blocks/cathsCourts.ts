@@ -89,8 +89,18 @@ export function apron(k: Kit, w: number, h: number, rise: number, leftHip = fals
   const d: [number, number, number] = [w / 2 - right, h + rise, -run]
   k.tri(a, b, c, colour)
   k.tri(b, d, c, colour)
-  k.tri(a, c, [c[0], h, -run], colour)
-  k.tri(b, d, [d[0], h, -run], colour)
+  const leftSpan = Math.hypot(run, left),
+    rightSpan = Math.hypot(run, right)
+  k.tri(a, c, [c[0], h, -run], colour, [
+    [0, a[1]],
+    [-leftSpan, c[1]],
+    [-leftSpan, h],
+  ])
+  k.tri(b, d, [d[0], h, -run], colour, [
+    [0, b[1]],
+    [rightSpan, d[1]],
+    [rightSpan, h],
+  ])
   k.box((left - right) / 2, h + rise / 2, -run - 0.044, w - left - right, rise, 0.108, colour)
 }
 
