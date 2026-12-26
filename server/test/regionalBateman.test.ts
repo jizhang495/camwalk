@@ -48,7 +48,8 @@ test('Bishop Bateman Court and Zimbabwe House are sound and within their budgets
 test('people can walk behind the piers on Thompson’s Lane and up to the round shop, but not through them', () => {
   const { lane, round } = courtPlan(site(batemanId))!
   const { from, deep } = undercroft
-  for (let q = from + 0.6; q < lane.end + 0.3; q += 0.3) assert.ok(streetClear(...lane.at(q, 1.2), 0.33), 'at ' + q)
+  for (let q = from + 0.6; q < lane.end + 0.3; q += 0.3)
+    assert.ok(streetClear(...lane.at(q, 1.2), 0.33), 'at ' + q)
   for (const [l, r] of piers) assert.ok(!streetClear(...lane.at((l + r) / 2, 0.3), 0.2))
   assert.ok(!streetClear(...lane.at(from + 3, deep + 0.1), 0.2))
   // The shop front stands back under the drum. In front of it the pavement is open.
