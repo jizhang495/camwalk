@@ -105,6 +105,27 @@ export function puntMode(p: Pose, fleet?: HireFleetState) {
 
 export type PuntMode = ReturnType<typeof puntMode>
 
+export function puntReadyForShore(b: PuntPose, fleet?: HireFleetState) {
+  const hull = fleet?.hulls[b.id]
+  // Releasing the pole stops the hull in place. Passengers jump from a
+  // stopped punt, but the driver can tie up while still drifting alongside.
+  const speedLimit = b.control ? 0.75 : 0.15
+  return Math.abs(b.speed) <= speedLimit && (!hull?.driver || hull.driver === fleet?.me)
+}
+
+export function canMoorByBank(
+  p: Pose,
+  b: PuntPose,
+  reachesShore: (from: Pick<Pose, 'x' | 'y' | 'z'>) => boolean
+) {
+  const from = { ...p }
+  for (const z of [till.z, -3.35, 0, 3.35]) {
+    stand(from, b, 0, z)
+    if (reachesShore(from)) return true
+  }
+  return false
+}
+
 function releasePole(p: Pose, b: PuntPose) {
   b.control = false
   b.speed = b.drive = b.steer = b.phase = b.stroke = 0
@@ -189,7 +210,15 @@ function clear(id: number, x: number, z: number, yaw: number, fleet?: HireFleetS
   return canFloat(x, z, yaw, id, fleet?.hulls, from) && !overlapsGuide(x, z, yaw)
 }
 
-function stroke(p: Pose, b: PuntPose, push: number, turn: number, dt: number, fleet?: HireFleetState) {
+function stroke(
+  p: Pose,
+  b: PuntPose,
+  push: number,
+  turn: number,
+  dt: number,
+  fleet: HireFleetState | undefined,
+  sprinting: boolean
+) {
   // Holding walk-forward while taking the pole must not nudge the bow
   // into the landing and close boarding for the next passenger.
   if (moored(b) && (bowFirst(b) ? push > 0 : push < 0)) push = 0
@@ -207,7 +236,9 @@ function stroke(p: Pose, b: PuntPose, push: number, turn: number, dt: number, fl
       b.drive = 0
     } else if (b.phase < 0.53) {
       const effort = Math.sin((Math.PI * b.phase) / 0.53)
-      b.speed += (b.drive > 0 ? 2.55 : -1.97) * effort * dt
+      const thrust = b.drive > 0 ? 2.55 : -1.97
+      const boost = sprinting && drive ? 1.8 : 1
+      b.speed += thrust * boost * effort * dt
     }
   }
   b.steer += (clamp(turn, -1, 1) - b.steer) * (1 - Math.exp(-10 * dt))
@@ -288,7 +319,8 @@ export function updatePunt(
   push: number,
   turn: number,
   dt: number,
-  fleet?: HireFleetState
+  fleet?: HireFleetState,
+  sprinting = false
 ) {
   const boarding = !p.punt
   const b = p.punt ?? board(p, dx, dz, fleet)
@@ -300,7 +332,7 @@ export function updatePunt(
     s = Math.sin(b.yaw)
   let x = starboard(p, b),
     z = aft(p, b)
-  if (b.control) stroke(p, b, push, turn, dt, fleet)
+  if (b.control) stroke(p, b, push, turn, dt, fleet, sprinting)
   else {
     const step = dt * Math.min(1, 1.95 / Math.hypot(dx, dz))
     const end = moored(b) ? (bowFirst(b) ? -1 : 1) : 0
