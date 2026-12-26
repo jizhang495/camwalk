@@ -208,7 +208,7 @@ const model: BuildingDetail = {
           [to, w],
         ])
           k.at(l, 0, 0, 0, () => gutter(k, r - l, eaves - 0.03, 0.22, iron, 0))
-        for (const x of [0.25, from - 0.25, to + 0.25]) pipe(k, x, ground(x), eaves - 0.1)
+        for (const x of [0.25, w - 0.22]) pipe(k, x, ground(x), eaves - 0.1)
       } else if (i === 1 || i === 3) {
         // End walls, seen above the lower shops on both sides.
         const top = i === 1 ? w - peak : peak
