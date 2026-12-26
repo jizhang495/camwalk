@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import type { Kit } from '../kit'
+import { later, type Kit } from '../kit'
 import { foot, screen } from '../regional/botanicWestParts'
 import { hipped, on } from '../regional/groveParts'
 import { arched, deck, flat, onSite, wall, type Opening } from '../regional/hillsVillas'
@@ -105,7 +105,7 @@ const model: BuildingDetail = {
     const p = site.points
     if (p.length !== 4) return false
     const base = foot(k)
-    onSite(k, p[2], p[3], () => {
+    function* villas() {
       const w = 31.9,
         back = -15.05
       const side = (a: Vec2, b: Vec2, n: number) =>
@@ -120,12 +120,16 @@ const model: BuildingDetail = {
         })
       for (const x of [0, w - villa]) {
         k.at(x, 0, 0, 0, () => front(k, villa, base))
+        yield
         side([x + villa, back], [x, back], 4)
         const roof = { over: 0.4, trim: white, gutter: 'metal:#2b2e30' }
         hipped(k, [x, back, x + villa, 0], [eaves, 14.95], slate, { ...roof, ends: [5.9, 5.9] })
+        yield
       }
       side([w, 0], [w, back], 4)
+      yield
       side([0, back], [0, 0], 4)
+      yield
       // Glazed stair, set back between the villas
       const [l, r] = [villa, w - villa]
       on(k, [l, -1.6], [r, -1.6], (long) => {
@@ -163,7 +167,8 @@ const model: BuildingDetail = {
         ],
       ] as [Vec2, Vec2][])
         on(k, a, b, (long) => flat(k, 0, long, base, eaves, 0, brick))
-    })
+    }
+    onSite(k, p[2], p[3], () => later(k, villas))
     return true
   },
 }

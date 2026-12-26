@@ -852,6 +852,11 @@ function outside(ring: Vec2[], hole: Plane[]) {
 }
 /** Visible slopes of every part. The last list is the flat deck where no part reaches. */
 export function roofPieces(volume: Volume): Slope[][] {
+  return [...roofSections(volume)]
+}
+// A staggered terrace can have a separate hip over every house. Clip one
+// section at a time so the builder can pause between them.
+function* roofSections(volume: Volume): Generator<Slope[]> {
   const { walls, parts, options, deck } = volume
   const outer = walls.filter((w) => w.kind !== 'step')
   const pieces = convexParts(
@@ -860,10 +865,13 @@ export function roofPieces(volume: Volume): Slope[][] {
       outer.map((w) => outOf(w, options))
     )
   )
-  const result = parts.map((part, i): Slope[] =>
-    pieces.flatMap((piece) => {
+  const bounds = parts.map(sides)
+  let bare = parts.some((p) => !p.ring) ? [] : pieces
+  for (const [i, part] of parts.entries()) {
+    bare = bare.flatMap((r) => outside(r, bounds[i]))
+    yield pieces.flatMap((piece) => {
       let own = [piece]
-      for (const side of sides(part)) own = own.map((r) => clip(r, side)).filter((r) => r.length)
+      for (const side of bounds[i]) own = own.map((r) => clip(r, side)).filter((r) => r.length)
       return own.flatMap((ring) =>
         part.planes.flatMap((plane, n): Slope[] => {
           let rest = ring
@@ -879,7 +887,7 @@ export function roofPieces(volume: Volume): Slope[][] {
           parts.forEach((other, j) => {
             if (j === i || !left.length) return
             const higher = [
-              ...sides(other),
+              ...bounds[j],
               ...other.planes.map(
                 ([a, b, c]): Plane => [a - plane[0], b - plane[1], c - plane[2] + (j < i ? 1e-5 : -1e-5)]
               ),
@@ -890,33 +898,34 @@ export function roofPieces(volume: Volume): Slope[][] {
         })
       )
     })
-  )
-  let bare = parts.some((p) => !p.ring) ? [] : pieces
-  for (const part of parts) bare = bare.flatMap((r) => outside(r, sides(part)))
-  return [...result, bare.map((ring) => ({ ring, plane: [0, 0, deck] as Plane }))]
+  }
+  yield bare.map((ring) => ({ ring, plane: [0, 0, deck] as Plane }))
 }
 
-function paintTop(k: Kit, plan: BlockPlan, volume: Volume) {
+function* paintTop(k: Kit, plan: BlockPlan, volume: Volume) {
   const { options, parts, walls, ring } = volume
   const { far, seed } = plan
   const folded = plan.options.openProfiles
   const { trim = '#e9e8e1', gutter = '#2b2d2f', overhang = 0.3 } = options
   // The tiles only ask for the frame and the start of their courses.
   const about = { frame: plan.frame, eaves: options.eaves!, far } as HomePlan
-  roofPieces(volume).forEach((own, i) => {
-    const part = parts[i]
+  let index = 0
+  for (const own of roofSections(volume)) {
+    const part = parts[index++]
     const cover =
       part && !part.flat
         ? (part.cover ?? options.cover ?? 'slate')
         : (options.cover?.startsWith('felt') && options.cover) || 'felt:#6d6f6d'
     for (const slope of own) tiles(k, about, slope, cover)
-    if (!part || part.flat) return
-    const crest = options.crest ?? (cover.startsWith('slate') ? '#53575b' : dim(colourOf(cover), 0.9))
-    for (const { p, q } of creases(own)) {
-      if (folded) ridgeCap(k, p, q, crest)
-      else k.rod(p[0], p[1] + 0.02, p[2], q[0], q[1] + 0.02, q[2], 0.09, crest, far ? 4 : 5)
+    if (part && !part.flat) {
+      const crest = options.crest ?? (cover.startsWith('slate') ? '#53575b' : dim(colourOf(cover), 0.9))
+      for (const { p, q } of creases(own)) {
+        if (folded) ridgeCap(k, p, q, crest)
+        else k.rod(p[0], p[1] + 0.02, p[2], q[0], q[1] + 0.02, q[2], 0.09, crest, far ? 4 : 5)
+      }
     }
-  })
+    if (parts.length > 1 && part) yield
+  }
   const outer = walls.filter((w) => w.kind !== 'step')
   outer.forEach((wall, i) => {
     if (wall.kind === 'party') return
