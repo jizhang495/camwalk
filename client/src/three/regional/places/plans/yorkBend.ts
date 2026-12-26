@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
-import { guards, parked, type Yard } from '../../yardPlan'
+import { guards, offset, parked, type Yard } from '../../yardPlan'
 
 // York Street at the bend: the paved standing beside the first pair of houses, with its fence and bins.
 // Photograph and estimates are in ../yorkBend.ts.
@@ -20,6 +20,15 @@ export const axis: Vec2[] = [
   [1548.1, -335.7],
   [1539.1, -349.3],
 ]
+/** Cars at the kerb before the houses. How many stand there and their colours are made up. */
+const kerbside = (
+  [
+    [44.6, 4],
+    [50.2, 0],
+    [55.8, 5],
+  ] as Vec2[]
+).map(([s, paint]) => parked(offset(axis, s, 1.9), offset(axis, s + 1, 1.9), paint, 1 - (paint % 3) * 0.058))
+
 export const yard: Yard = {
   paving: [
     {
@@ -36,7 +45,7 @@ export const yard: Yard = {
     },
   ],
   edges: [{ kind: 'board', line: [at(0.1, 8.45), [1557, -347.9]], height: 1.8, tint: '#6f6351' }],
-  cars: [parked(at(1.75, 3.3), at(1.75, 0), 0, 0.98), parked(at(4.35, 3.7), at(4.35, 0), 5, 0.94)],
+  cars: [...kerbside, parked(at(1.75, 3.3), at(1.75, 0), 0, 0.98), parked(at(4.35, 3.7), at(4.35, 0), 5, 0.94)],
   bins: [
     [...at(0.55, 6.6), Math.atan2(-0.7466, -0.6652), '#24272b'],
     [...at(0.55, 7.35), Math.atan2(-0.7466, -0.6652), '#2f6b3c'],
