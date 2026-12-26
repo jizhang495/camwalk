@@ -17,6 +17,7 @@ import {
 } from './gwydirParts'
 import { coat, dim, sheet, type Coat } from './homeFinish'
 import { carlowSteps } from './stMatthewsBlocksPlan'
+import { garageDoor } from './placeParts'
 import { lid } from './sturtonParts'
 
 // The council housing west of St Matthew's Street: long two-storey blocks under level
@@ -183,6 +184,40 @@ function bay(k: Kit, s: Site, p: Vec2, q: Vec2, high: number) {
   })
 }
 
+const garageBrick: Bands = [[99, coat('gault:#b79c69')]],
+  garagePaints = ['#4f6a78', '#6f7d6a', '#e2dfd6', '#7a4a3f', '#4a5560', '#8d9298', '#d9d5c8']
+/** Row of twenty garages under a felt roof. `edge` of the map carries the doors. */
+export function garageRow(k: Kit, site: Feature, edge: number, high: number, first = 0) {
+  const bays = 20
+  onFront(k, site, edge, (s) => {
+    const [p, q, r, t] = [0, 1, 2, 3].map((i) => s.ring[(edge + i) % 4])
+    const w = s.width,
+      step = w / bays,
+      plain = { tops: high, bands: garageBrick }
+    wall(k, s, p, q, plain, () => {
+      for (let i = 0; i < bays; i++) {
+        const x = (i + 0.5) * step
+        const paint = garagePaints[((i + first) * 5 + (i >> 2)) % garagePaints.length]
+        garageDoor(k, x, s.grade(x, 0.3) + 0.02, 2.2, paint, '#5b5148')
+      }
+    })
+    wall(k, s, q, r, plain)
+    wall(k, s, r, t, plain)
+    wall(k, s, t, p, plain)
+    // Felt roof over a dark board, a little forward over the doors.
+    const roof: Vec2[] = [
+      [p[0] - 0.08, 0.22],
+      [q[0] + 0.08, 0.22],
+      [r[0] + 0.08, r[1] - 0.08],
+      [t[0] - 0.08, t[1] - 0.08],
+    ]
+    lid(k, roof, high + 0.12, coat('felt:#6c6b66'))
+    k.box(w / 2, high + 0.03, 0.16, w + 0.16, 0.2, 0.14, '#3d3a36')
+    k.box(w / 2, high + 0.03, r[1] - 0.02, w + 0.16, 0.2, 0.1, '#3d3a36')
+    for (const x of [-0.03, w + 0.03]) k.box(x, high + 0.03, r[1] / 2 + 0.05, 0.1, 0.2, -r[1] + 0.25, '#3d3a36')
+  })
+}
+
 const pale: Bands = [
     [0.3, coat('gault:#a6937a')],
     [99, coat('gault:#c6b08a')],
@@ -232,17 +267,11 @@ export function steppedHome(k: Kit, site: Feature, n: number, last = false) {
       })
       pipe(k, at(0.15), 0.05, eaves - 0.15, 0.07, black)
     })
-    // The strip beside it stands farther back.
-    const strip = Math.hypot(f[0] - e[0], f[1] - e[1])
-    const slot = [3.4, 5.95].map((v) => opening(strip / 2, 0.55, v, v + 1.1, 0.11))
+    // The strip beside it stands farther back. At the west end it belongs to the low part alone.
+    const strip = Math.hypot(f[0] - e[0], f[1] - e[1]),
+      free = e[1] < 0.05 - main
+    const slot = (free ? [3.4] : [3.4, 5.95]).map((v) => opening(strip / 2, 0.55, v, v + 1.1, 0.11))
     wall(k, s, e, f, { tops: y(e[1]) - 0.05, bands: pale, ops: slot }, () => slot.forEach(dress))
-    wall(k, s, f, a, {
-      tops: [
-        [0, y(f[1]) - 0.04],
-        [-f[1], eaves - 0.02],
-      ],
-      bands: pale,
-    })
     // Long sides follow both roofs.
     const profile = (from: number, to: number): Vec2[] => {
       const zs = [from, -main / 2, -main + 0.001, -main - 0.001, to].filter(
@@ -251,6 +280,15 @@ export function steppedHome(k: Kit, site: Feature, n: number, last = false) {
       zs.sort((p, q) => (from > to ? q - p : p - q))
       return zs.map((z) => [Math.abs(z - from), y(z) - 0.04])
     }
+    wall(k, s, f, a, {
+      tops: free
+        ? profile(f[1], 0)
+        : [
+            [0, y(f[1]) - 0.04],
+            [-f[1], eaves - 0.02],
+          ],
+      bands: pale,
+    })
     const lights2 = last ? [opening(2.3, 0.9, 3.4, 4.5), opening(9.6, 1.6, 1, 2.2)] : []
     wall(k, s, b, c, { tops: profile(b[1], c[1]), bands: pale, ops: lights2 }, () => lights2.forEach(dress))
     wall(k, s, d, e, { tops: profile(d[1], e[1]), bands: pale })
@@ -271,7 +309,8 @@ export function steppedHome(k: Kit, site: Feature, n: number, last = false) {
     const high = [opening(wn * 0.3, 1.3, 6.55, 7.35, 0.1), opening(wn * 0.68, 0.8, 6.55, 7.35, 0.1)]
     const left = d[0] + (0.001 + (e[0] - d[0]) * ((deep - main) / (deep + e[1]))),
       right = b[0] + ((c[0] - b[0]) * main) / deep
-    wall(k, s, [right, -main], [left, -main], { base: low - 0.2, tops: eaves, bands: pale, ops: high }, () =>
+    const end = free ? 0 : left
+    wall(k, s, [right, -main], [end, -main], { base: low - 0.2, tops: eaves, bands: pale, ops: high }, () =>
       high.forEach(dress)
     )
     const roof = (l: number, r: number, from: number, paint: Coat) => {
@@ -304,8 +343,8 @@ export function steppedHome(k: Kit, site: Feature, n: number, last = false) {
       )
     }
     roof(-0.02, w + 0.02, 0, tile)
-    roof(e[0] - 0.02, -0.02, e[1], tile)
-    ridge(k, [e[0], top, -main / 2], [w, top, -main / 2], '#51443d', 0.1)
+    if (!free) roof(e[0] - 0.02, -0.02, e[1], tile)
+    ridge(k, [free ? -0.02 : e[0], top, -main / 2], [w, top, -main / 2], '#51443d', 0.1)
     slope(
       k,
       s,
@@ -320,7 +359,7 @@ export function steppedHome(k: Kit, site: Feature, n: number, last = false) {
     )
     const trim = { trim: brown, gutter: black }
     eavesBoard(k, a, b, eaves, { ...trim, out: 0.28, drop: 0.28 * fall })
-    eavesBoard(k, [right, -main], [left, -main], eaves, { ...trim, out: 0.28, drop: 0.28 * fall })
+    eavesBoard(k, [right, -main], [end, -main], eaves, { ...trim, out: 0.28, drop: 0.28 * fall })
     eavesBoard(k, c, d, foot, { ...trim, out: 0.25, drop: 0.25 * back })
   })
 }
