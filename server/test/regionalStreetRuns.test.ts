@@ -10,7 +10,7 @@ import { axisHeight, radius } from '../../client/src/three/motor'
 import { headroom } from '../../client/src/three/regional/estatePlan'
 import { along, blockPlans } from '../../client/src/three/regional/homeBlockPlan'
 import { paintBlockPlan, roofPieces } from '../../client/src/three/regional/homeBlockPaint'
-import { homePlans } from '../../client/src/three/regional/homePlan'
+import { homePlans, toLocal, toWorld } from '../../client/src/three/regional/homePlan'
 import { placeHomes } from '../../client/src/three/regional/places'
 import { footWidth, roadSection } from '../../client/src/three/regional/roadSection'
 import { studies } from '../../client/src/three/regional/streetStudies'
@@ -151,6 +151,54 @@ test('Jenyns Drive fits between the parallel path and the doors on the last bend
         assert.ok(streetClear(x, z, radius, false, walkHeight(x, z)), 'blocked at ' + [x, z])
         if (i === last && s > 2 && side < 0)
           assert.ok(nearest(x, z, a, b) < (width / 2) ** 2, 'off the path at ' + [x, z])
+      }
+  }
+})
+
+test('Garden paths reach the separately mapped walks at the gate', () => {
+  // Walking on grass is allowed. Check the ends of the paving itself,
+  // since the line used to guide a walker goes further than the flags.
+  for (const [id, way] of [
+    ['w1211137558', 'w665264595'], // Histon Road
+    ['w175583596', 'w128363766'], // Stretten Avenue
+    ['w1127507066', 'w906215673'], // Huxley Row
+    ['w172152129', 'w4196835'], // Rathmore Road cycleway
+  ]) {
+    const walk = region.roads.find((r) => r.id === way)!
+    const home = homePlans.get(id)![0]
+    const strip = home.garden?.paving[0]
+    assert.ok(strip, id)
+    for (const end of strip.slice(0, 2)) {
+      const [x, z] = toWorld(home.frame, end)
+      const reached = walk.points.some((b, i) => {
+        if (!i) return false
+        const { half } = roadSection(walk, i - 1)
+        return nearest(x, z, walk.points[i - 1], b) <= half * half
+      })
+      assert.ok(reached, id + ' stops short of ' + way + ' at ' + [x, z])
+    }
+  }
+})
+
+test('The covered bays on Wallace Way open all the way to the garages behind them', () => {
+  for (const [id, rear] of [
+    ['w1564410216', 'w1564410225'],
+    ['w1564410220', 'w1564410226'],
+  ]) {
+    const house = homePlans.get(id)![0]
+    const garage = homePlans.get(rear)![0]
+    const roof = house.wings.find((w) => w.wing?.open)
+    assert.ok(roof?.wing?.open, id)
+    const ends = roof.ring.map((p) => -toLocal(garage.frame, toWorld(house.frame, p))[1])
+    // Test the drive between the posts as well as the opening through
+    // the planting. Both garages stand about 13 m behind the footway.
+    for (const across of [-0.85, 0, 0.85])
+      for (let d = 0.6; d <= 14; d += 0.1) {
+        const [x, z] = toWorld(garage.frame, [garage.door + across, -d])
+        const y = walkHeight(x, z)
+        assert.ok(streetClear(x, z, radius, false, y), id + ' at ' + [x, z])
+        if (d >= Math.min(...ends) && d <= Math.max(...ends))
+          assert.ok(house.datum + roof.wing.open - y > 2 * axisHeight, id + ' low roof at ' + [x, z])
       }
   }
 })
