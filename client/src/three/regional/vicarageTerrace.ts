@@ -359,9 +359,10 @@ function lowHome(k: Kit, site: Feature, home: Terrace) {
             const reach = 0.055 * (i + 1)
             k.box(-reach / 2 + 0.01, 4.4 + (i + 0.5) * 0.075, -0.1, reach + 0.02, 0.075, 0.206, gable.tint)
           }
+          k.box(-0.155, 4.868, -0.1, 0.35, 0.036, 0.206, gable.tint)
           verge(
             k,
-            line(long + 0.1, (b) => y(b) + 0.045, crest),
+            [-out, crest, long + 0.2].map((b): Vec2 => [b + proud, y(b) + 0.045]),
             0.03,
             dark,
             0.09,
@@ -403,7 +404,7 @@ function lowHome(k: Kit, site: Feature, home: Terrace) {
     roof(w - strip, r, main, over)
     ridge(k, point(at(l, crest), top), point(at(r, crest), top), '#4a403a', 0.1)
     const trim = { trim: '#2c2725', gutter: black }
-    eavesBoard(k, [0, 0], [w, 0], eaves, { ...trim, out, drop: up * out, ends: [ends[0], ends[1]] })
+    eavesBoard(k, [0, 0], [w, 0], eaves, { ...trim, out, drop: up * out, ends: [ends[0], n ? 0 : -0.206] })
     eavesBoard(k, at(w - strip, main), at(strip, main), y(main), { ...trim, out: 0.2, drop: down * 0.2 })
     for (const [p, q] of [
       [at(w, over - 0.2), at(w - strip, over - 0.2)],
@@ -505,11 +506,11 @@ function tallHome(k: Kit, site: Feature, home: Terrace) {
         3.2
       )
       // A flat hood runs over both doors of a pair. The one of 5 and 7 has a red top.
-      const [h0, h1] = [from(0), from(2)].sort((p, q) => p - q),
+      const [h0, h1] = [from(-0.03), from(2)].sort((p, q) => p - q),
         red = home.no > 3
       k.box((h0 + h1) / 2, shelf + 0.06, 0.36, h1 - h0, 0.14, 0.72, '#6f6a63')
       if (red) {
-        const [r0, r1] = [from(0), from(1.75)].sort((p, q) => p - q),
+        const [r0, r1] = [from(-0.03), from(1.75)].sort((p, q) => p - q),
           [y0, y1] = [shelf + 0.135, shelf + 0.42]
         const clay = '#a9453b'
         k.tri([r0, y0, 0.68], [r1, y0, 0.68], [r1, y1, 0.02], clay)
@@ -544,7 +545,9 @@ function tallHome(k: Kit, site: Feature, home: Terrace) {
         mottle(k, seed, [0.4, 2 * crest - 0.4, 0.4, 5.1], () => false, 3.6)
         verge(
           k,
-          line(2 * crest, (b) => y(b) + 0.045, crest),
+          (n === 0 ? [-out, crest, 2 * crest + 0.3] : [-0.3, crest, 2 * crest + out]).map(
+            (b): Vec2 => [b, y(b) + 0.045]
+          ),
           0.03,
           dark,
           0.09,
