@@ -3,6 +3,8 @@ import type { Kit } from '../kit'
 import { archBricks, plane, type Item } from './catharineParts'
 import { door, lights, sash, sill, verge, type Opening, type Site } from './gwydirParts'
 import { coat, dim, panel, type Coat, type Point } from './homeFinish'
+import { yawOf } from '../streetPlan'
+import { stand } from './parkerFurniture'
 
 // Parts shared by the brick flats and houses of about 1980 round Castle Row and at
 // 14 and 15 St Peter's Street: buff brick with cambered heads and bricks on edge for
@@ -218,17 +220,16 @@ export function eavesRing(ring: Vec2[], out: number): Vec2[] {
 /** Free wall of brick from P to Q in place, HIGH over the ground, with a coping of bricks on edge. */
 export function brickRun(k: Kit, p: Vec2, q: Vec2, high: number, wide: number, c: Coat, cap = edgeBrick) {
   const n = Math.hypot(q[0] - p[0], q[1] - p[1]),
-    yaw = Math.atan2(p[1] - q[1], q[0] - p[0]),
-    m = Math.max(1, Math.round(n / 1.4))
-  k.at((p[0] + q[0]) / 2, 0, (p[1] + q[1]) / 2, yaw, () => {
-    for (const turn of [0, Math.PI])
-      k.at(0, 0, 0, turn, () => {
-        for (let i = 0; i < m; i++) panel(k, -n / 2 + (i * n) / m, -n / 2 + ((i + 1) * n) / m, -0.3, high, wide / 2, c)
-        panel2(k, n / 2, wide, high, c)
-      })
-    for (let i = 0; i < m; i++) k.box(((i + 0.5) / m - 0.5) * n, high + 0.035, 0, n / m, 0.09, wide + 0.05, i % 2 ? cap : dim(cap, 0.94)) // prettier-ignore
-  })
+    m = Math.max(1, Math.round(n / 1.4)),
+    long = n / m
+  // Each length stands level at the height of the ground under its middle.
+  for (let i = 0; i < m; i++) {
+    const t = (i + 0.5) / m
+    stand(k, [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t], yawOf(p, q), () => {
+      for (const turn of [0, Math.PI]) k.at(0, 0, 0, turn, () => panel(k, -long / 2, long / 2, -0.35, high, wide / 2, c))
+      for (const turn of [Math.PI / 2, -Math.PI / 2])
+        k.at(0, 0, 0, turn, () => panel(k, -wide / 2, wide / 2, -0.35, high, long / 2, c))
+      k.box(0, high + 0.035, 0, long, 0.09, wide + 0.05, i % 2 ? cap : dim(cap, 0.94))
+    })
+  }
 }
-/** End of a free wall. */
-const panel2 = (k: Kit, x: number, wide: number, high: number, c: Coat) =>
-  k.at(x, 0, 0, Math.PI / 2, () => panel(k, -wide / 2, wide / 2, -0.3, high, 0, c))

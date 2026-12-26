@@ -322,10 +322,10 @@ export function flatsGround(k: Kit) {
     bed = flatsAt((l + r) / 2, 0)
   kerbside(k, aprons.row.line, aprons.row.roads)
   const corner = [flatsAt(l + 0.11, 0), flatsAt(l + 0.11, out - 0.11), flatsAt(r - 0.11, out - 0.11), flatsAt(r - 0.11, 0)] // prettier-ignore
-  terrain(k, () => {
-    for (let i = 1; i < 4; i++) brickRun(k, corner[i - 1], corner[i], high, 0.215, buff)
+  for (let i = 1; i < 4; i++) brickRun(k, corner[i - 1], corner[i], high, 0.215, buff)
+  terrain(k, () =>
     k.at(bed[0], 0, bed[1], yaw, () => k.box(0, high - 0.08, out / 2 - 0.08, r - l - 0.4, 0.06, out - 0.3, '#4a3d31'))
-  })
+  )
   for (let i = 0; i < 6; i++) {
     const [u, v] = flatsAt(l + 0.5 + (i * (r - l - 1)) / 5, out * 0.45)
     bush(k, u, v, 0.34 + (i % 3) * 0.05, 0.95 + ((i * 7) % 4) * 0.09, 810 + i)

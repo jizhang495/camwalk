@@ -315,7 +315,7 @@ export function yardWall(k: Kit) {
   gardenWall.slice(1).forEach((q, i) => {
     const p = gardenWall[i],
       n = Math.hypot(q[0] - p[0], q[1] - p[1])
-    if (i !== 4) return void terrain(k, () => brickRun(k, p, q, gardenWallHigh, 0.215, cream, '#7b6a50'))
+    if (i !== 4) return brickRun(k, p, q, gardenWallHigh, 0.215, cream, '#7b6a50')
     // Boarded leaves close the last opening.
     const steps = Math.max(1, Math.round(n / 1.2))
     terrain(k, () =>

@@ -48,6 +48,10 @@ test('Castle Row stays finite and within its budget', () => {
     }
 })
 
+test('every part can be laid on the ground of the street', () => {
+  for (const model of models) assert.doesNotThrow(() => model.mass!(new Kit('district'), site(model.id)), model.id)
+})
+
 test('a walker passes through the open bay of the car ports, and the rest is closed', () => {
   const x = (row.arches[row.way][0] + row.arches[row.way][1]) / 2,
     way: Vec2[] = [1.6, 0.4, -0.6, -3, -6, -7.6, -8.6, -10.8].map((z) => flatsAt(x, z))
