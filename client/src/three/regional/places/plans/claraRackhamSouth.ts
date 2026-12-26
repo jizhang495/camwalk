@@ -40,6 +40,7 @@ export const parked: Parked[] = [
 
 export default {
   bounds: [1831, 216, 1971, 258],
+  ways: ['w1104934246', 'w1188674320'],
   unraised: ['w1104934246', 'w1188674320'],
   solids: solids(fronts, [], lamps, gardens, parked),
 } satisfies PlacePlan

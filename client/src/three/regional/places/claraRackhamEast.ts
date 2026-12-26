@@ -5,6 +5,7 @@ import {
   charger,
   columns,
   forecourts,
+  levelStreet,
   meters,
   mullion,
   pavement,
@@ -35,6 +36,7 @@ const street: Vec2[] = [
 ]
 
 export default {
+  ribbon: levelStreet,
   *paint(k) {
     yield* pavement(k, street, 1, (i) => (i < 4 ? 4.9 : i === 4 ? 4.4 : 4.15))
     for (const [finish, outline] of verges) pave(k, outline, -0.013, finish === 'tarmac' ? tar : blocks)

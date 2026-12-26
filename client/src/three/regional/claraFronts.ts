@@ -15,8 +15,12 @@ import {
   type Garden,
   type Parked,
 } from './claraFrontsPlan'
-import { parkedCar } from './parking'
+import { road } from './kerbside'
+import { parkedCar, streetParking } from './parking'
+import type { Place } from './placePainters'
 import { lampColumn, pave } from './placeParts'
+import { localFootway } from './roadSection'
+import { strip } from './ruralParts'
 
 // The pavement and the planting before the houses of Clara Rackham Street.
 const black = '#23262a',
@@ -25,6 +29,17 @@ const black = '#23262a',
   leaves = ['#6b7f4e', '#7f8b58', '#5f7a4a', '#8a8a5c', '#72845a', '#7c8a52', '#86705a', '#66804f']
 
 export const tar = 'asphalt:#c4c0b8'
+
+/** The road, with a pavement level with it on both sides. That before the houses lies on top. */
+export const levelStreet: Place['ribbon'] = (k, f, index, section) => {
+  const { half } = section
+  strip(k, section, -half, half, road, -0.009)
+  for (const side of [-1, 1]) {
+    strip(k, section, side * half, side * (half + localFootway), 'pavement:#cbc5b9', -0.019)
+    strip(k, section, side * half, side * (half + 0.2), 'pavement:#a49b8e', -0.014)
+  }
+  streetParking(k, f.id, index)
+}
 
 /** Tarmac between two distances to the right of a street, behind a pale kerb level with the road. */
 export function* pavement(k: Kit, line: Vec2[], side: 1 | -1, back: (i: number) => number) {

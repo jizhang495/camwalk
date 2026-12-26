@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../../geo'
-import { cars, columns, forecourts, meters, pavement, planting, sheds } from '../claraFronts'
+import { cars, columns, forecourts, meters, pavement, planting, sheds, levelStreet } from '../claraFronts'
 import type { Place } from '../placePainters'
 import { fronts, gardens, lamps, parked } from './plans/claraRackhamSouth'
 
@@ -17,6 +17,7 @@ const east: Vec2[] = [
   ]
 
 export default {
+  ribbon: levelStreet,
   *paint(k) {
     yield* pavement(k, east, -1, () => 4.9)
     yield* pavement(k, west, -1, () => 4.9)
