@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
+import { post } from '../../yardPlan'
 import { backs, steps } from '../../kiteBacks'
 import { together, wallsOf, type Yards } from '../../terraceYards'
 
@@ -48,6 +49,9 @@ yards.shrubs = yards.shrubs.filter(([x, z]) => Math.abs(x - 957.8) > 6.4 || Math
 export default {
   bounds: [933, -146, 1028, -51],
   walls: wallsOf(yards.fences),
+  solids: yards.shrubs
+    .filter(([, , size]) => size >= 1.2)
+    .map(([x, z, size], i): [string, ReturnType<typeof post>, number] => [`shrub-${i}`, post([x, z], size * 0.75), size * 0.9]),
   trees: [
     [995.6, -112.4, 9.2, 4.8],
     [992.2, -113.8, 5, 4],

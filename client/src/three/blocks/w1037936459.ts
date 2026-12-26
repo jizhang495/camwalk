@@ -178,6 +178,14 @@ function shopfront(k: Kit) {
     c.fillStyle = '#c4202c'
     c.fillRect(W * 0.03, H * 0.47, W * 0.94, H * 0.05)
   }, { scale: 420 })
+  // The first words of the line on the upper board. The rest is out of the picture.
+  k.sign(2.68, 4.05, 0.085, 3.9, 0.4, 'THE SCI-FI & CULT', 'transparent', '#22262b', 0, {
+    border: false,
+    font: 'Arial,sans-serif',
+    weight: 700,
+    height: 0.95,
+    pixelsPerMetre: 200,
+  })
   // White side of the shop where the next shops stand back.
   onEdge(k, [w, 0.16], [w + 0.3, -1.6], (d) => {
     k.box(d / 2, (4.4 + foot) / 2, -0.1, d, 4.4 - foot, 0.2, white)

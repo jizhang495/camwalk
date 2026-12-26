@@ -29,6 +29,21 @@ const south = wayFrame([
     [1191.8, -190.6],
   ])
 
+/**
+ * Paint beside both kerbs in the view of 28 May 2024: double yellow lines, and the cycle lanes with their
+ * bicycles. The lengths of the dashes and the places of the bicycles are estimates.
+ */
+export const lines: { way: string; from: number; to: number }[] = [
+  { way: 'w54624716', from: 5, to: 24 },
+  { way: 'w54621757', from: 0, to: 76 },
+]
+export const riders = [
+  { ...south(14, 3.1), heading: -1 },
+  { ...south(58, 3.1), heading: -1 },
+  { ...south(6, -3.1), heading: 1 },
+  { ...south(50, -3.1), heading: 1 },
+].map(({ at, along: [u, v], heading }) => ({ at, yaw: Math.atan2(-v * heading, u * heading) }))
+
 /** Columns with the arm over the road, on the side of the school. */
 export const lamps = [south(10, -5.62), south(42, -5.62), north(9, -5.62), lane(12, 2.62), lane(44, 2.62)].map(({ at, along: [u, v] }, i) => ({
   at,
@@ -56,6 +71,7 @@ export const phones: { at: Vec2; yaw: number }[] = [
 export const stands: { at: Vec2; along: Vec2; count: number; bikes: number[] }[] = [
   { at: [1149.7, -128.9], along: [-0.8, -0.6], count: 8, bikes: [1, 2, 5, 6] },
   { at: [1078.9, -47.5], along: [0.92, 0.39], count: 2, bikes: [0] },
+  { at: [1137.1, -153.8], along: [0.727, 0.686], count: 2, bikes: [1] },
   { at: [1115.9, -166.2], along: [0.75, -0.66], count: 4, bikes: [1, 3] },
 ]
 export const pitch = 1
@@ -74,6 +90,29 @@ export const apron: Vec2[] = (
     [-4.4, 0.9],
   ] as Vec2[]
 ).map(([a, b]) => [1149.7 - 0.8 * a + 0.6 * b, -128.9 - 0.6 * a - 0.8 * b])
+
+/** Metres along the front of The Six Six on East Road from the corner with its door, then out from it. */
+const six = (s: number, d: number): Vec2 => [1131.1 + 0.686 * s + 0.727 * d, -149.8 - 0.727 * s + 0.686 * d]
+const outwards = Math.atan2(0.727, 0.686)
+/**
+ * Before The Six Six in 2026: oak bollards with a red band, two road signs, the board with the menu
+ * and two black bins (https://capturingcambridge.org/the-kite/east-road/170-east-road/). Places are scaled from the door.
+ */
+export const oaks: Vec2[] = [
+  [1129.3, -148.65],
+  [1131.35, -148.5],
+]
+export const noMotors = { at: [1131.75, -148.6] as Vec2, yaw: 0.1 }
+export const noEntry = { at: six(1.55, 0.95), yaw: 0.5 }
+export const menu = { at: six(1.25, 1.75), yaw: 0.35 }
+export const bins = [2.7, 3.86].map((s) => ({ at: six(s, 0.8), yaw: outwards }))
+/** Paving from the shops of w1037950900 to the back of the mapped pavement. */
+export const fronts: Vec2[] = [
+  [1115.5, -150.25],
+  [1097.6, -167.05],
+  [1098.15, -167.65],
+  [1116.05, -150.85],
+]
 
 /** Pillar box on Burleigh Street before 31 to 39, mapped in OpenStreetMap. */
 export const pillarBox: { at: Vec2; yaw: number } = { at: [1081.1, -187.4], yaw: Math.atan2(-0.69, 0.73) }
@@ -95,7 +134,7 @@ export const shrubs: [x: number, z: number, size: number, tint: string][] = [
 ].map(([s, r, size], i) => [...north(s, -r).at, size, ['#4b6d38', '#5d7f45', '#3f6636', '#6a8748'][(i * 3) % 4]])
 
 export default {
-  bounds: [1077, -190, 1187, -46],
+  bounds: [1066, -189, 1187, -44],
   trees: [
     // The belt behind the timber rail and inside the fence of the school.
     [...north(8.4, -9.9).at, 8.5, 4.8],
@@ -115,6 +154,11 @@ export default {
     ...lamps.map((p, i): [string, ReturnType<typeof post>, number] => ['lamp-' + i, post(p.at, 0.18), 9]),
     ...signals.map((p, i): [string, ReturnType<typeof post>, number] => ['signal-' + i, post(p.at, 0.16), 3.4]),
     ...phones.map((p, i): [string, ReturnType<typeof post>, number] => ['phone-' + i, plot(p.at, p.yaw, 0.9, 0.9), 2.4]),
+    ...oaks.map((p, i): [string, ReturnType<typeof post>, number] => ['oak-' + i, post(p, 0.2), 1.05]),
+    ['no-motors', post(noMotors.at, 0.1), 2.7],
+    ['no-entry', post(noEntry.at, 0.1), 3.2],
+    ['menu', plot(menu.at, menu.yaw, 0.72, 0.6), 1.2],
+    ...bins.map((p, i): [string, ReturnType<typeof post>, number] => ['bin-' + i, plot(p.at, p.yaw, 1.08, 0.94), 1.45]),
     ['pillar-box', post(pillarBox.at, 0.5), 1.45],
     ...hoops.map((p, i): [string, ReturnType<typeof post>, number] => ['hoop-' + i, plot(p.at, p.yaw, p.bike ? 0.5 : 0.1, p.bike ? 1.7 : 0.8), p.bike ? 1.05 : 0.8]),
     ...shrubs.map(([x, z, size], i): [string, ReturnType<typeof post>, number] => ['shrub-' + i, post([x, z], size * 0.75), size * 0.9]),
