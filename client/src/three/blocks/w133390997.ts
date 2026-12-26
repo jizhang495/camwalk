@@ -58,6 +58,15 @@ export default {
         7: { gutter: false, openings: [light(0.86, 1.49, 1.72, 0.57, 2)] },
       },
       (edge, { w }) => {
+        // Turn the gutter and fascia around both exposed corners of the
+        // wing. The sleeves stand proud of the two straight runs.
+        if (edge === 2) {
+          for (const side of [-1, 1]) {
+            k.box(side * (w / 2 + 0.09), h - 0.034, 0.09, 0.24, 0.14, 0.24, 'metal:#4c4745')
+            k.box(side * (w / 2 + 0.05), h - 0.14, 0.05, 0.13, 0.1, 0.13, 'enamel:#e7e2d5')
+          }
+        }
+        if (edge === 1) k.box(1.64, h - 0.106, 0.12, 0.163, 0.13, 0.184, 'metal:#4c4745')
         if (edge === 6) {
           k.box(0.09, 2.49, 0.13, 1.57, 0.11, 0.48, 'stone:#d4cdbf')
           k.box(0.09, 2.557, 0.13, 1.62, 0.04, 0.5, 'metal:#555553')
