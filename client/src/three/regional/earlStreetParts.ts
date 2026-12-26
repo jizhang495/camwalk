@@ -196,7 +196,7 @@ export function front(
     wall.startsWith('stock') || wall.startsWith('painted') ? paint : wall
   )
   for (const x of house.cellar ?? [])
-    k.at(l + x, foot(l + x) - look.step, z, 0, () => cellarLight(k, 0, -0.14, arch))
+    k.at(l + x, foot(l + x) - look.step, z, 0, () => cellarLight(k, 0, -0.14, arch === 'none' ? wall : arch))
 }
 
 /** Heights of a roof from the street to the yard, as [metres back, height]. */

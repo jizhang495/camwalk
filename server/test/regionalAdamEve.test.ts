@@ -51,6 +51,10 @@ test('The three places are finite and within their budget', (t) => {
       size += 12
       box.apply(k, args)
     }
+    // Glazing bars and other shapes which all streets share.
+    k.stamp = (shape) => {
+      size += (shape.index ?? shape.attributes.position).count / 3
+    }
     for (const _ of place.paint(k)) void _
     t.diagnostic(`${name}: ${size} triangles`)
     assert.ok(size > 2000 && size < 90000, name + ' has ' + size)
