@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "The Glass Building",
+      "address": "Kingfisher Way, Accordia, Cambridge CB2 8EN",
+      "source": "https://www.greatercambridgeplanning.org/media/30wjtk0q/accordia-design-guide.pdf#page=21",
+      "windows": "The March 2020 Accordia guide, FCB02, gives the Kingfisher Way address and a photograph of the unequal oak bays over granite gabions. The end facing Brooklands Lawn has four tiers of rooms, a high open terrace and glass parapets. The guide specifies cedar soffits, dark aluminium frames and a copper entrance surround."
+    },
+    {
+      "name": "Glass Building, brook elevation",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2006/P60317491.html",
+      "windows": "The Cambridge 2000 description dated 3 June 2006 identifies sheet copper and the predominantly glazed back. The west face looks towards the brook. Bidwells describes a duplex and two levels of covered terraces at https://www.bidwells.co.uk/properties/kingfisher-way-cambridge4/rps_bid-CAM260306/."
+    }
+  ],
+  "issues": [
+    "The EA 2022 composite gives a level roof at 14.8 m. The position of the open upper deck, widths of the terraces, return windows, timber weathering and east entry and parking locations are estimates. The two blocks share a view from the public path at Brooklands Lawn."
+  ]
+}

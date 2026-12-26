@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Empty Common Community Garden meeting hut",
+      "address": "Empty Common allotments, west of the Hobson’s Brook footbridge, Cambridge",
+      "source": "https://emptycommongarden.blogspot.com/",
+      "windows": "Garden directions mention a hut with an aquamarine door. The 3 November 2024 annual review records the wood burner and rainwater collection. The 2021 reports describe a reclaimed base and painted windows, and the October 2022 update mentions solar panels. https://emptycommongarden.blogspot.com/2021/ https://emptycommongarden.blogspot.com/2022/10/?m=0"
+    },
+    {
+      "name": "Proposed meeting hut",
+      "source": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/712073/COM_3197456_Empty_Common_29_May_2018.pdf",
+      "windows": "The Planning Inspectorate decision of 29 May 2018 locates the community garden in the southeast corner of Empty Common. Consent was for a 3 m high timber and bio-composite structure measuring 6 m by 6 m."
+    }
+  ],
+  "issues": [
+    "Identification is inferred from the site by the footbridge and construction dates. The OSM outline measures about 4.5 m by 9.2 m, unlike the original proposal. The model keeps this outline and uses the proposed height. The EA 2022 estimate of 9 m with no ridge may include trees.",
+    "No clear exterior photograph was available to check. The roof pitch, board pattern, glazing, flue and panel positions are estimates. The entrance faces the footbridge in the model. The aquamarine door mentioned in garden directions may belong to another shed."
+  ]
+}
