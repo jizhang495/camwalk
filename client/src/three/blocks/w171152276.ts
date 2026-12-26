@@ -22,7 +22,7 @@ const brick = 'gault:#9b8464',
 const model: BuildingDetail = {
   id: 'w171152276',
   name: '172 East Road, unit 1',
-  view: [1127.4, -113.8, 1113.6, -121.9, 4],
+  view: [1125, -115.2, 1113.6, -121.9, 4],
   wall: 'stock:#c5b294',
   roof: 'matte:#5b5d5f',
   roofRise: 0,
