@@ -2,12 +2,14 @@
   "frontages": [
     {
       "name": "Department of Materials Science and Metallurgy",
-      "address": "27 Charles Babbage Road, Cambridge",
+      "address": "27 Charles Babbage Road, Cambridge CB3 0FS",
       "source": "https://www.msm.cam.ac.uk/wp-content/uploads/sites/11/2026/11/Material_Eyes_Issue25_Autumn2013.pdf#page=2",
-      "windows": "The autumn 2013 departmental newsletter documents the grain relief brickwork and roof solar array. The camera looks southwest from the footway junction on Philippa Fawcett Drive towards the east wall."
+      "windows": "The autumn 2013 departmental newsletter documents the grain relief brickwork and roof solar array. The camera looks southwest from the footway junction on Philippa Fawcett Drive towards the east wall. The department gives the address at https://www.msm.cam.ac.uk/about-us/department/. The main entrance W107-A faces Charles Babbage Road at OpenStreetMap n2747726357. AccessAble describes an unsigned, sheltered pair of sliding doors with 1.02 m clearance beside a revolving door with 0.98 m clearance. https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/department-of-materials-science-and-metallurgy"
     }
   ],
   "issues": [
-    "Window groups, grain locations and the 16.0–21.4 m roof profile use estimates based on the regional height survey. The lower planted roof, plant details and loading doors are unresolved."
-  ]
+    "Window groups, grain locations, canopy span, door order and the 16.0–21.4 m roof profile are estimates. The lower planted roof, plant details and loading doors are unresolved.",
+    "OpenStreetMap n2747726332 marks a private service entrance W107-B on the rear return. Its appearance is estimated. The separate upper and lower rear entrances in the survey have yet to be matched to specific bays."
+  ],
+  "lastVerified": "2026-12-26"
 }

@@ -4,11 +4,11 @@
       "name": "Electrical Engineering Division Building",
       "address": "9 J J Thomson Avenue, Cambridge CB3 0FA",
       "source": "https://cleanroomtechnology.com/university-challenge-51401",
-      "windows": "The 2006 cleanroom contractor report records the two office levels, curved facade, atrium and taller northern laboratory wing. The department gives the address at https://elec.eng.cam.ac.uk/contact-us/location-and-map/. AccessAble describes an automatic door beside the main revolving door."
+      "windows": "The 2006 cleanroom contractor report records the two office levels, curved facade, atrium and taller northern laboratory wing. The department gives the address at https://elec.eng.cam.ac.uk/contact-us/location-and-map/. OpenStreetMap n1738329977 places W048-A on the short west return beside the forecourt. AccessAble describes a revolving door and a separate 1 m automatic door without a canopy. https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/electrical-engineering-cape"
     }
   ],
   "issues": [
-    "The 11 December 2019 EA sample reaches 12.4 m and 16.1 m. The office eaves, exact limits of the northern roof plant, glazing modules, lobby bay and surface finishes are estimated within the 16 December 2026 mapped footprint. The interior atrium bridges are omitted."
+    "The 11 December 2019 EA sample reaches 12.4 m and 16.1 m. The office eaves, limits of the northern roof plant, glazing modules and surface finishes are estimated within the 16 December 2026 mapped footprint. The door order, drum size, signage and extent of the aggregate are approximate. The two other entrances and interior bridges remain unresolved."
   ],
   "lastVerified": "2026-12-26"
 }

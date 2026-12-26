@@ -2,12 +2,14 @@
   "frontages": [
     {
       "name": "Alan Reece Building",
-      "address": "17 Charles Babbage Road, Cambridge",
+      "address": "17 Charles Babbage Road, Cambridge CB3 0FS",
       "source": "https://www.cambridge2000.com/cambridge2000/html/2009/P40718095.html",
-      "windows": "The 2009 Cambridge 2000 record and University opening photographs show dark-framed glazing with coloured panels. Sika illustrates timber cladding, pale lower walls and projecting window hoods around the courtyard. Two storeys are mapped on the south side of Charles Babbage Road."
+      "windows": "The 2009 Cambridge 2000 record and University opening photographs show dark-framed glazing with coloured panels. Sika’s January 2012 photographs show the dark upper facade with orange glazing, courtyard timber cladding, pale lower walls and projecting window hoods. The Institute confirms its address south of Charles Babbage Road at https://www.ifm.eng.cam.ac.uk/aboutifm/visiting-the-ifm/directions/."
     }
   ],
   "issues": [
-    "The north lobby position, window counts and rooflight placement are estimated within the 7.7–10.0 m Environment Agency roof range."
-  ]
+    "The private step heads w164365666 and w164365664 and footway w164365675 indicate the reception bays. The door leaves, canopy, upper lights and rooflights are estimates within the 7.7–10.0 m Environment Agency roof range. OpenStreetMap n1762160378 places W074-B on the west side. Its finish is unknown.",
+    "Reception controls access. The courtyard and street elevations are closed where w164365675 crosses the walls. https://www.building-estate-services.eng.cam.ac.uk/department-access-and-opening-hours"
+  ],
+  "lastVerified": "2026-12-26"
 }
