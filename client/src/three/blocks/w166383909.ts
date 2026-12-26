@@ -85,17 +85,31 @@ function foot(k: Kit, w: number, doors: Vec2[] = []) {
 const coped = (k: Kit, points: Vec2[]) => gable(k, points, { finish: worn, depth: 0.42, thick: 0.24 })
 
 /** Slopes each side of a ridge that runs back from the street. */
-function roof(k: Kit, [l, r]: Vec2, mid: number, [a, b]: Vec2, [left, right]: Vec2, ridge: number) {
+function roof(
+  k: Kit,
+  [l, r]: Vec2,
+  mid: number,
+  [front, b]: Vec2,
+  [left, right]: Vec2,
+  ridge: number,
+  beside = front
+) {
   const over = 0.28
   for (const [x, eaves, s] of [
     [l, left, -1],
     [r, right, 1],
   ]) {
+    // The tower takes the front of the right slope.
+    const a = s < 0 ? front : beside
     const drop = ((ridge - eaves) / Math.abs(x - mid)) * over
     slope(k, [at(x + s * over, a, eaves - drop), at(x + s * over, b, eaves - drop), at(mid, b, ridge), at(mid, a, ridge)], slate) // prettier-ignore
+    if (a > front) {
+      const y = ridge - ((ridge - eaves) * (tower.l - mid)) / (x - mid)
+      slope(k, [at(tower.l, front, y), at(tower.l, a, y), at(mid, a, ridge), at(mid, front, ridge)], slate) // prettier-ignore
+    }
     k.rod(...at(x + s * (over + 0.05), a, eaves - drop - 0.02), ...at(x + s * (over + 0.05), b, eaves - drop - 0.02), 0.055, iron, 6) // prettier-ignore
   }
-  k.rod(...at(mid, a, ridge + 0.03), ...at(mid, b, ridge + 0.03), 0.09, 'brick:#8d5648', 6)
+  k.rod(...at(mid, front, ridge + 0.03), ...at(mid, b, ridge + 0.03), 0.09, 'brick:#8d5648', 6)
 }
 /** Small blocks under the eaves. */
 const dentils = (k: Kit, w: number, y: number) => {
@@ -342,7 +356,7 @@ function towerWalls(k: Kit) {
 function naveSides(k: Kit) {
   const { l, r, mid, back, left, right, ridge } = nave
   // The ridge starts behind the front gable. The tower stands in the corner.
-  roof(k, [l, r], mid, [0.2, back], [left, right], ridge)
+  roof(k, [l, r], mid, [0.2, back], [left, right], ridge, tower.d)
   // Car park side: a glazed door below a small window, then five bays.
   const run = back - tower.d,
     bay = (i: number) => 3.5 + i * 2.72

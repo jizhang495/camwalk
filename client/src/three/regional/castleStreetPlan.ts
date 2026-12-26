@@ -24,7 +24,26 @@ export const railHeight = 1.32
 export const churchKerb: Vec2[] = line([27.3, 1.3], [29.15, 1.43], [39.6, 1.85], [39.75, 0.35])
 export const kerbHeight = 0.5
 
+/** Walls before no. 37 and its neighbour. The gaps between them hold the steps. */
+const start: Vec2 = [-271.9, -860.55],
+  stop: Vec2 = [-277.35, -867.95],
+  run = Math.hypot(stop[0] - start[0], stop[1] - start[1]),
+  spot = (d: number): Vec2 => [
+    start[0] + ((stop[0] - start[0]) * d) / run,
+    start[1] + ((stop[1] - start[1]) * d) / run,
+  ]
+export const frontWalls: [Vec2, Vec2][] = [
+  [spot(0), spot(0.75)],
+  [spot(1.95), spot(7.05)],
+  [spot(8.25), spot(run)],
+]
+
+/** Railings round the garden of no. 42, with its gate opposite the door. */
+export const lodgeRails: Vec2[][] = []
+
 export const castleStreetEdges: Solid[] = [
+  ...frontWalls.flatMap((points, i) => solidLine('castle-37-wall-' + i, points, 0.3, 1.45)),
+  ...lodgeRails.flatMap((points, i) => solidLine('castle-42-rail-' + i, points, 0.1, 1.1)),
   ...churchRails.flatMap((points, i) => solidLine('castle-church-rail-' + i, points, 0.1, railHeight)),
   ...solidLine('castle-church-kerb', churchKerb, 0.34, 1.35),
 ]

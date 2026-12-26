@@ -1,14 +1,15 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { slope, strip } from './barnabasChurch'
+import { coat } from './homeFinish'
 
 // Cast faience and red brick of the Methodist church in Castle Street. The
 // windows have low pointed heads with a hood on small stops, long and short
 // blocks down each jamb and tracery of crossing bars.
-export const brick = 'brick:#c98a74',
-  plinth = 'brick:#9c6354',
-  faience = 'stone:#e8dcc0',
-  worn = 'stone:#c4b69a',
+export const brick = coat('brick:#a35b43').tint,
+  plinth = coat('brick:#7c4334').tint,
+  faience = 'portland:#e6d8b8',
+  worn = 'portland:#c6b899',
   leads = 'leaded:#434a55'
 
 export type Gothic = {
