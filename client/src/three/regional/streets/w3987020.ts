@@ -58,6 +58,8 @@ const older = {
   arch: 'flat',
   lintel: white,
   keystone: true,
+  // The rings of a pair touch.
+  door: 0.75,
   imposts: '#eeece4',
   sill: '#e8e5da',
   frame: '#f0efea',
@@ -99,6 +101,7 @@ export default {
       edge: 2,
       setBack: 0.6,
       depth: 8,
+      yard: { deep: 12, kind: 'fence' },
       levels: [11.05, 13.02],
       outrigger: { two: 3.3, one: 0, wide: 2.2, eaves: 4.9, ridge: 6, roof: 'shed' },
       homes: [
@@ -107,7 +110,11 @@ export default {
         ['w48519464', 'L', { paint: '#eceae2' }],
         ['w48519463', 'R', { paint: '#c9cbc8', bins: true }],
         // The front of a shop that has become part of the home.
-        ['w48519462', 'L', { shop: { paint: '#eceae2', door: 'none', high: 2.95 }, lower: [], paint: '#eceae2' }],
+        [
+          'w48519462',
+          'L',
+          { shop: { paint: '#eceae2', door: 'none', high: 2.95 }, lower: [], paint: '#eceae2' },
+        ],
         ['w48519447', 'R', { lintel: bare, paint: '#33413c' }],
         ['w48519461', 'L', { lintel: bare, paint: '#26282a', bins: true }],
         ['w48519460', 'R', { lintel: 'render:#5f8a6c', paint: '#2f5a43' }],
@@ -124,6 +131,7 @@ export default {
       edge: 2,
       setBack: 0.8,
       depth: 7.9,
+      yard: { deep: 11, kind: 'fence' },
       levels: [10.85, 13.15],
       outrigger: { two: 2.7, one: 0, wide: 2.3, eaves: 5, ridge: 5.4, roof: 'shed' },
       homes: [
@@ -137,6 +145,7 @@ export default {
       edge: 2,
       setBack: 0.8,
       depth: 7.9,
+      yard: { deep: 11, kind: 'fence' },
       levels: [11.1, 13.48],
       panes: [3, 2],
       outrigger: { two: 2.7, one: 0, wide: 2.3, eaves: 5, ridge: 5.4, roof: 'shed' },
@@ -151,6 +160,7 @@ export default {
       edge: 2,
       setBack: 0.8,
       depth: 7.9,
+      yard: { deep: 11, kind: 'fence' },
       levels: [11.35, 13.69],
       outrigger: { two: 2.7, one: 0, wide: 2.3, eaves: 5, ridge: 5.4, roof: 'shed' },
       homes: [

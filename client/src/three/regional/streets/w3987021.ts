@@ -23,6 +23,9 @@ const gault = 'gault:#b9ab84',
   slate = 'slate:#5b5c60',
   newSlate = 'slate:#4a4e57'
 
+// End walls towards a passage of 1 m, and those which no picture shows.
+const blank = { lower: [], upper: [] }
+
 /** The front which all houses share, and rooms of half the width behind it. */
 const front = {
   type: 'bandedRow',
@@ -54,32 +57,12 @@ const front = {
 } as const
 
 export default {
-  // About 1.5 m in the photographs. A little less leaves room for the front walls
-  // on the north side, because the mapped way runs 1.1 m north of the true middle.
-  footway: 1.3,
+  footway: 1.5,
   posts: [
     [0, 1, 18.5, 'lamp'],
     [0, 1, 42.2, 'lamp'],
     [0, -1, 48.3, 'lamp'],
     [0, -1, 20.8, 'pole'],
-  ],
-  // Cars on both sides, one lane free. None on the double lines by Sturton Street.
-  parking: [
-    [0, 15.5, 1.95, 4],
-    [0, 21.6, 1.92, 1],
-    [0, 27.9, 1.95, 3],
-    [0, 39.4, 1.93, 5],
-    [0, 45.6, 1.95, 2],
-    [0, 57.2, 1.92, 0],
-    [0, 63.3, 1.95, 1],
-    [0, 74.8, 1.93, 4],
-    [0, 24.7, -1.94, 2],
-    [0, 30.9, -1.95, 0],
-    [0, 36.8, -1.92, 5],
-    [0, 42.9, -1.95, 3],
-    [0, 54.4, -1.93, 1],
-    [0, 60.6, -1.95, 4],
-    [0, 72.1, -1.92, 2],
   ],
   homes: [
     // 2 to 12, one roof.
@@ -88,6 +71,7 @@ export default {
       edge: 0,
       setBack: 1.35,
       depth: 8.6,
+      yard: { deep: 12.5, kind: 'fence', gate: 'none' },
       levels: [11.2, 13.15],
       outrigger: { two: 3.6, one: 0, wide: 2.3, eaves: 4.9, ridge: 6, roof: 'shed' },
       homes: [
@@ -96,7 +80,7 @@ export default {
         ['w52116794', 'R', { paint: '#26282a' }],
         ['w52116793', 'L', { paint: '#2b3d57' }],
         ['w52116792', 'R', { paint: '#e6e4dc', bins: true }],
-        ['w52116791', 'L', { wall: 'gault:#cbbb8e', lintel: bare, paint: '#26384d' }],
+        ['w52116791', 'L', { walls: { right: blank }, wall: 'gault:#cbbb8e', lintel: bare, paint: '#26384d' }],
       ],
     },
     // 14 to 30. The roof steps up at 18/20 and 26/28.
@@ -105,10 +89,15 @@ export default {
       edge: 0,
       setBack: 1,
       depth: 8.3,
+      yard: { deep: 12.5, kind: 'fence', gate: 'none' },
       levels: [11.2, 13.16],
       outrigger: { two: 3.9, one: 0, wide: 2.2, eaves: 4.9, ridge: 6, roof: 'shed' },
       homes: [
-        ['w52116790', 'L', { quoins: red, lintel: bare, upperLintel: ochre, paint: '#4d6b73' }],
+        [
+          'w52116790',
+          'L',
+          { walls: { left: blank }, quoins: red, lintel: bare, upperLintel: ochre, paint: '#4d6b73' },
+        ],
         ['w52116776', 'R', { lintel: bare, upperLintel: ochre, paint: '#33413c' }],
         ['w52116775', 'L', { paint: '#26282a' }],
       ],
@@ -118,6 +107,7 @@ export default {
       edge: 0,
       setBack: 1,
       depth: 8.3,
+      yard: { deep: 12.5, kind: 'fence', gate: 'none' },
       levels: [11.45, 13.41],
       outrigger: { two: 3.9, one: 0, wide: 2.2, eaves: 4.9, ridge: 6, roof: 'shed' },
       homes: [
@@ -132,6 +122,7 @@ export default {
       edge: 0,
       setBack: 1,
       depth: 8.3,
+      yard: { deep: 12.5, kind: 'fence', gate: 'none' },
       levels: [11.65, 13.61],
       outrigger: { two: 3.9, one: 0, wide: 2.2, eaves: 4.9, ridge: 6, roof: 'shed' },
       homes: [
@@ -142,6 +133,7 @@ export default {
           'L',
           {
             quoins: red,
+            walls: { right: blank },
             upper: 'painted:#e9e7df',
             split: 3.2,
             paint: '#a3322a',
@@ -160,26 +152,63 @@ export default {
       ...front,
       edge: 0,
       depth: 7.4,
+      yard: { deep: 12, kind: 'fence', gate: 'none' },
       levels: [11.9, 13.87],
       outrigger: { two: 3.6, one: 0, wide: 2.3, eaves: 4.9, ridge: 6, roof: 'shed' },
       homes: [
         // Flat box across the whole rear slope.
-        ['w52116768', 'R', { quoins: red, cover: newSlate, rearDormers: [[0.5, 2.8, 3]], paint: '#26384d' }],
+        [
+          'w52116768',
+          'R',
+          {
+            walls: { left: blank },
+            quoins: red,
+            cover: newSlate,
+            rearDormers: [[0.5, 2.8, 3]],
+            paint: '#26384d',
+          },
+        ],
         ['w52116767', 'L', { paint: '#33413c' }],
         ['w52116766', 'R', { lintel: bare, upperLintel: white, cover: newSlate, paint: '#2e2622' }],
-        // Corner of Sturton Street: the courses and white heads run on round it.
+        // Corner of Sturton Street. The courses and white heads run on round it. Two
+        // stacks stand outside the end wall, with a small metal bay between them.
+        // Behind is a low kitchen under a slate slope towards the street.
         [
           'w52116765',
           'L',
           {
-            quoins: red,
-            cover: newSlate,
             allHeads: true,
             paint: '#c4482a',
             gardenWall: gault,
-            flank: 'wall',
-            walls: { right: { lower: [[0.2, 0.95, 1]], upper: [[0.2, 0.9, 1]] } },
-            outrigger: { two: 3.6, one: 4, wide: 2.3, eaves: 4.9, ridge: 6, roof: 'shed', lowRoof: 'flat' },
+            stackIn: 0.05,
+            stackHigh: 1.75,
+            walls: {
+              right: {
+                lower: [[0.19, 0.95, 1]],
+                upper: [[0.19, 0.9, 1]],
+                bay: {
+                  shape: 'square',
+                  storeys: 1,
+                  wide: 1.2,
+                  out: 0.3,
+                  top: 'flat',
+                  at: 0.69,
+                  walls: 'zinc:#54575b',
+                },
+              },
+            },
+            add: [
+              { at: [0, 2.2, 7.4, 11], wing: [4.9, 6, 'shed'] },
+              { at: [2.2, 4, 7.4, 14], wing: [2.6, 3.4, 'shed'] },
+              {
+                at: [4, 4.3, 3.1, 4.3],
+                wing: { eaves: 7.7, trim: '#a8573c', walls: { front: blank, right: blank, rear: blank } },
+              },
+              {
+                at: [4, 4.3, 5.95, 6.95],
+                wing: { eaves: 8.7, trim: '#a8573c', walls: { front: blank, right: blank, rear: blank } },
+              },
+            ],
           },
         ],
       ],
@@ -190,10 +219,11 @@ export default {
       edge: 2,
       setBack: 1,
       depth: 8.3,
+      yard: { deep: 9, kind: 'fence', gate: 'none' },
       levels: [11.25, 13.2],
       outrigger: { two: 3, one: 0, wide: 2.2, eaves: 4.9, ridge: 6, roof: 'shed' },
       homes: [
-        ['w52116789', 'R', { bins: true, paint: '#26282a' }],
+        ['w52116789', 'R', { walls: { left: blank }, bins: true, paint: '#26282a' }],
         ['w52116788', 'L', { paint: '#e6e4dc' }],
         ['w52116787', 'R', { lintel: bare, paint: '#2b3d57' }],
         ['w52116786', 'L', { paint: '#7a2f2b' }],
@@ -207,10 +237,11 @@ export default {
       edge: 2,
       setBack: 1.15,
       depth: 8.4,
+      yard: { deep: 9, kind: 'fence', gate: 'none' },
       levels: [11.6, 13.57],
       outrigger: { two: 3, one: 0, wide: 2.2, eaves: 4.9, ridge: 6, roof: 'shed' },
       homes: [
-        ['w52116809', 'R', { lintel: bare, upperLintel: white, paint: '#33413c' }],
+        ['w52116809', 'R', { walls: { left: blank }, lintel: bare, upperLintel: white, paint: '#33413c' }],
         ['w52116808', 'L', { paint: '#2b3d57' }],
       ],
     },
@@ -219,6 +250,7 @@ export default {
       edge: 2,
       setBack: 1.15,
       depth: 8.4,
+      yard: { deep: 9, kind: 'fence', gate: 'none' },
       levels: [11.45, 13.41],
       outrigger: { two: 3, one: 0, wide: 2.2, eaves: 4.9, ridge: 6, roof: 'shed' },
       homes: [
@@ -233,12 +265,13 @@ export default {
       edge: 2,
       setBack: 1.15,
       depth: 8.4,
+      yard: { deep: 9, kind: 'fence', gate: 'none' },
       levels: [11.15, 13.11],
       outrigger: { two: 3, one: 0, wide: 2.2, eaves: 4.9, ridge: 6, roof: 'shed' },
       homes: [
         ['w52116803', 'R', { lintel: bare, upperLintel: ochre, paint: '#33413c' }],
         ['w52116764', 'L', { paint: '#cfe0da' }],
-        ['w52116763', 'R', { quoins: red, paint: '#eceae2' }],
+        ['w52116763', 'R', { walls: { right: blank }, quoins: red, paint: '#eceae2' }],
       ],
     },
   ],
