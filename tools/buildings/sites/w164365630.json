@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Transport House",
+      "address": "101 Madingley Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Transport_House,_Madingley_Road_-_geograph.org.uk_-_703838.jpg",
+      "windows": "Geograph 703838, 25 February 2008, looking south-west. Dark gabled roof with exposed rafter ends, a tall light in the east gable and a pale band below the broad upper windows. Three rows of panes face the road. Smaller windows flank the glazed entry below. Cambridge City Council tree schedule 2489, 18 December 2025, locates the office east of the service drive. https://www.cambridge.gov.uk/media/bhqnamhg/tree-work-schedule-2489-cambridge-city-council.pdf#page=11"
+    }
+  ],
+  "issues": [
+    "The regional EA surface gives 6.5 m eaves and an 8.9 m ridge. A tree and hedges obscure part of the front, so the bay count, lettering scale and door width are estimates. The west end and rear openings are inferred. A possible low projection at the back beyond the mapped rectangle is omitted. No current occupier confirmed."
+  ]
+}
