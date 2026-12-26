@@ -436,6 +436,8 @@ function westWing(k: Kit, s: Site, y: number) {
   const roof = { paint: redTile, trim: board, gutter: wine, ridge: y + 10.5 }
   ridged(k, s, { ...roof, turn: true, from: end, to: -1.95, near: 6.9, far: left, at: 3.3, eaves: [y + 7.05, y + 6.31], boards: 'far', over: [0.12, 0] }) // prettier-ignore
   ridged(k, s, { ...roof, turn: true, from: -1.95, to: -0.3, near: 6.9, far: 0, at: 3.3, eaves: [y + 7.05, y + 7.25], trim: undefined, out: 0.12, over: [0, 0] }) // prettier-ignore
+  // The wider roof behind the coped gable ends in a small wall.
+  side(k, s, [left, -1.96], [0.02, -1.96], { tops: [[0, y + 6.31], [0.02 - left, y + 6.31 + ((0.02 - left) * 4.19) / (3.3 - left)]], bands, base: y + 6.1 }) // prettier-ignore
   ridged(k, s, { ...roof, from: 5, to: 13, near: 0, far: end, eaves: top, over: [0, 0] })
   stack(k, { x: 7.9, z: -4.45, wide: 0.72, long: 1.05, low: y + 8.6, top: y + 13, pots: 0, brick: redBrick })
 }

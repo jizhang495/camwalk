@@ -109,7 +109,7 @@ export const yard: Yard = {
     // Red brick between Castlebrae and Braeside.
     wall([[-152.3, -888.1], [-155.3, -893.9]], 1.15, redBrick), // prettier-ignore
     // Area wall of the south wing of Castle End.
-    wall([[-116.4, -894.4], [-116.2, -880.5], [-113.9, -880.4]], 0.95, 'gault:#bfa070', 0.24), // prettier-ignore
+    wall([[-114.1, -894.6], [-116.4, -894.5], [-116.2, -880.5], [-113.9, -880.4]], 0.95, 'gault:#bfa070', 0.24), // prettier-ignore
     { kind: 'board', line: [[-138.7, -819.7], [-131.6, -813.6]], height: 1.6, tint: '#7d6f5b' }, // prettier-ignore
     { kind: 'board', line: [[-147.3, -820.2], [-150.2, -817.1]], height: 1.6, tint: '#7d6f5b' }, // prettier-ignore
     { kind: 'hedge', line: [[-155.4, -814.1], [-167.6, -829.6]], height: 2.2, tint: '#4c6338', depth: 0.8 }, // prettier-ignore

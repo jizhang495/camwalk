@@ -3,7 +3,7 @@ import type { Kit } from '../kit'
 import { onLine, plane, side, type Item } from '../regional/catharineParts'
 import { door } from '../regional/clareDoor'
 import { lights, onFront, wall, type Bands, type Site } from '../regional/gwydirParts'
-import { coat, dim, type Point } from '../regional/homeFinish'
+import { coat, dim, face, type Point } from '../regional/homeFinish'
 import type { BuildingDetail } from './types'
 
 // Castle House, 22 Castle Street, two long ranges of rooms of Clare College by Furness
@@ -254,7 +254,27 @@ function roofs(k: Kit, s: Site, y: number) {
   // Hip at the north-west end.
   const z0 = p[42][1] - 0.3
   skin(y + gutter[1], [west, backOne(y, z0), z0], [west, y + gutter[1], gutter[0]], [tip, top, ridge[0]])
-  side(k, s, p[43], [p[44][0], gutter[0] - 0.2], { tops: [[0, backOne(y, p[43][1])], [gutter[0] - 0.2 - p[43][1], y + gutter[1]]], bands, items: [ribbon(3.6, 1.6, y + 3.1, y + 4.6)] }) // prettier-ignore
+  // This wall runs askew, so its top follows the hip above it.
+  const far: Vec2 = [p[44][0], gutter[0] - 0.2],
+    run = far[1] - p[43][1],
+    base = (z: number) => gutter[1] + ((z - gutter[0]) * (backOne(0, z0) - gutter[1])) / (z0 - gutter[0]),
+    steep = (ridge[1] - base(ridge[0])) / (tip - west)
+  const crown = [0, 0.25, 0.5, 0.75, 1].map((u): Vec2 => {
+    const [x, z] = [p[43][0] + (far[0] - p[43][0]) * u, p[43][1] + run * u]
+    return [
+      Math.hypot(far[0] - p[43][0], run) * u,
+      Math.min(y + base(z) + (x - west) * steep, backOne(y, z)) - 0.02,
+    ]
+  })
+  // Brick under the eaves closes the wedge between this wall and the edge of the slates.
+  for (let i = 0; i < 4; i++) {
+    const at = (u: number): [number, number] => [p[43][0] + (far[0] - p[43][0]) * u, p[43][1] + run * u]
+    const [x, z] = at(i / 4),
+      [q, w] = at((i + 1) / 4)
+    const under = (v: number): Point => [west, y + base(v) - 0.03, v]
+    face(k, [[x, crown[i][1], z], [q, crown[i + 1][1], w], under(w), under(z)], brick, [[0, 0], [1, 0], [1, 1], [0, 1]]) // prettier-ignore
+  }
+  side(k, s, p[43], far, { tops: crown, bands, items: [ribbon(3.6, 1.6, y + 3.1, y + 4.6)] })
   side(k, s, [p[44][0], gutter[0] - 0.2], p[44], { tops: y + low, bands })
   // Inner slope and gable of the second range.
   const x2 = 4.12 - 0.3,
