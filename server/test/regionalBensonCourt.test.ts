@@ -10,7 +10,14 @@ import southWest from '../../client/src/three/blocks/w26216870'
 import northEast from '../../client/src/three/blocks/w137992303'
 import southEast from '../../client/src/three/blocks/w137992304'
 import { disposeGroup, Kit } from '../../client/src/three/kit'
-import { buckinghamFloors, lower, upper } from '../../client/src/three/regional/buckinghamDecks'
+import {
+  buckinghamFloors,
+  doorWall,
+  lower,
+  parapet,
+  upper,
+} from '../../client/src/three/regional/buckinghamDecks'
+import { lutyensSolids, willow } from '../../client/src/three/regional/lutyensPlan'
 import { streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 
@@ -68,7 +75,8 @@ test('The roofs of Benson Court and Buckingham Court cover their plans and face 
         const [hit] = new Raycaster(new Vector3(x, 40, z), down).intersectObject(model)
         const where = `${m.id} at ${x.toFixed(1)}, ${z.toFixed(1)}`
         assert.ok(hit && hit.point.y > low, `${where} is open: ${hit?.point.y}`)
-        if (!(hit.object instanceof InstancedMesh)) assert.ok(hit.face!.normal.y > -0.01, `${where} is inside out`)
+        if (!(hit.object instanceof InstancedMesh))
+          assert.ok(hit.face!.normal.y > -0.01, `${where} is inside out`)
       }
   }
 })
@@ -115,6 +123,27 @@ test('The raised passage at Buckingham Court is reached by steps from the lawn',
       }
     })
   }
+})
+
+test('The passage is open to the wall over the car park door, and its parapets and the high door steps are solid', () => {
+  const mid = ([a, b]: Vec2, [c, d]: Vec2): Vec2 => [(a + c) / 2, (b + d) / 2]
+  const wall = mid(...doorWall),
+    away: Vec2 = [(wall[0] + 205) / 20, (wall[1] + 651) / 20]
+  for (const d of [0.7, 1.5, 2.5]) {
+    const n = Math.hypot(...away),
+      p: Vec2 = [wall[0] - (away[0] / n) * d, wall[1] - (away[1] / n) * d]
+    assert.ok(
+      Math.abs(walkHeight(...p) - lower) < 0.01,
+      `${d} m from the wall the floor is ${walkHeight(...p)}`
+    )
+    assert.ok(streetClear(...p, 0.33, false, lower), `${d} m from the wall something is in the way`)
+  }
+  assert.ok(!streetClear(...wall, 0.2))
+  for (const [i, p] of parapet.slice(1).entries()) assert.ok(!streetClear(...mid(parapet[i], p), 0))
+  const steps = lutyensSolids.filter((s) => s.id.startsWith('lutyens-step'))
+  assert.ok(steps.length && steps.length < 5)
+  // People walk through the curtains of the willow and stand below its crown.
+  assert.ok(!streetClear(...willow.at, 0) && streetClear(willow.at[0] - 2, willow.at[1], 0.4))
 })
 
 test('Each review camera stands on clear ground', () => {

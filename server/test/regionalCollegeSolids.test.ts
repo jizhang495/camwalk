@@ -4,7 +4,7 @@ import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import { chapelAt, plan } from '../../client/src/three/regional/johnsChapelPlan'
 import { flowerBed } from '../../client/src/three/regional/chapelCourtLevels'
-import { westAt } from '../../client/src/three/regional/chapelCourtPlan'
+import { axis, gardenTurret, porch, westAt } from '../../client/src/three/regional/chapelCourtPlan'
 import {
   arms,
   beam,
@@ -18,7 +18,20 @@ import {
   type Arm,
 } from '../../client/src/three/regional/crippsPlan'
 import { toMap as fisherAt, bench, benchOn, rough } from '../../client/src/three/regional/fisherPlan'
-import { libraryButtress, libraryGarden, on } from '../../client/src/three/regional/johnsThirdPlan'
+import {
+  cornerButtress,
+  cornerLine,
+  libraryButtress,
+  libraryGarden,
+  on,
+  raking,
+  rampWall,
+  westRiver,
+  wharf,
+} from '../../client/src/three/regional/johnsThirdPlan'
+import { flights as steps, onHouse, reach } from '../../client/src/three/regional/mertonPlan'
+import { bed, roses } from '../../client/src/three/regional/places/plans/mertonGarden'
+import { pythagorasSolids } from '../../client/src/three/regional/pythagorasPlan'
 import {
   bayOut,
   bays as hallBays,
@@ -284,4 +297,47 @@ test('Buttresses, turrets and benches of St John’s beyond the river stop walke
     assert.ok(benchOn(i)! >= bench.long / 3)
     stops('a seat of the Fisher Building', [fisherAt([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2])], 0.2)
   }
+})
+
+test('The walls of Third Court, the library, Merton House and the School of Pythagoras stop walkers', () => {
+  const mix = ([a, b]: Vec2, [c, d]: Vec2, t = 0.5): Vec2 => [a + (c - a) * t, b + (d - b) * t]
+  stops('the range on the wharf', [on(westRiver, wharf.from + 1, wharf.out - 0.1), on(westRiver, wharf.to - 1, wharf.out - 0.1)], 0) // prettier-ignore
+  stops('the raking buttress', [on(westRiver, 0, raking.out - 0.8)], 0)
+  for (const s of [-1, 1]) {
+    stops('a corner of the Old Library', [mix(...cornerLine(s), 1 - 0.1 / cornerButtress.out)], 0)
+    stops('a wall of the ramp', [mix(...rampWall(s))], 0)
+    // Low walls of the porch, with the glass door between them.
+    stops('a wall of the porch', [westAt(axis + s * (porch.cheek[0] + 0.1), porch.back - 0.1)], 0)
+  }
+  leaves('the ramp', [mix(mix(...rampWall(-1)), mix(...rampWall(1)))])
+  leaves('the porch', [westAt(axis, porch.back), westAt(axis + 2, porch.back), westAt(axis - 2, porch.back)])
+  stops('the garden turret', [westAt(gardenTurret.u, gardenTurret.v), westAt(-0.3, gardenTurret.v)], 0)
+
+  for (const f of Object.values(steps)) {
+    const ends = [f.landing + 0.4, reach(f) - 0.2]
+    for (const s of [-1, 1])
+      stops(
+        'a rail of Merton House',
+        ends.map((out) => onHouse(f.u + s * (f.half - 0.03), f.v - out)),
+        0
+      )
+    leaves(
+      'a stair of Merton House',
+      ends.map((out) => onHouse(f.u, f.v - out))
+    )
+  }
+  const [a, , c, d] = bed
+  stops('the bed of Merton House', [onHouse((a[0] + d[0]) / 2, (c[1] + d[1]) / 2)])
+  leaves('the paved edge', [onHouse(1.5, -0.45), onHouse(4.5, -0.45)])
+  stops(
+    'a rose',
+    roses.map(([at]) => at),
+    0
+  )
+  assert.equal(pythagorasSolids.length, 15)
+  stops(
+    'a buttress of the School of Pythagoras',
+    pythagorasSolids.map((s) => s.centre),
+    0
+  )
 })

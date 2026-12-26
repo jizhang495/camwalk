@@ -51,7 +51,13 @@ export const porch = {
   slot: [1.78, 2.23] as const,
   deep: 1.3,
   screen: 1.1,
+  /** Walls between the old range and the porch: both faces, measured from the middle. */
+  cheek: [2.93, 3.13] as const,
 }
+/** The lower link to Second Court has a round turret in the garden. */
+export const gardenTurret = { u: -2.9, v: -11.2, r: 2.2 }
+/** Garden walls of the link and of the low rooms beside the wing, and the back of the old range. */
+export const garden = { wall: -11.6, back: -8.85, wing: 5.35 }
 /** Base of a pier outside its shaft. */
 export const footing = 0.11
 export const turret = { u: -2.5, v: -4.2, base: 2.45, shaft: 2.14 }
@@ -157,7 +163,19 @@ export const chapelCourtOpen = new Map<Feature, OpenFloor>([
   [
     library,
     {
-      solid: [libraryBody, octagon(turret.u, turret.v, turret.base), ...porchPiers()],
+      solid: [
+        libraryBody,
+        octagon(turret.u, turret.v, turret.base),
+        ...porchPiers(),
+        ...sides.map((s) => {
+          const [a, b] = porch.cheek.map((d) => axis + s * d)
+          return box(westAt, Math.min(a, b), Math.max(a, b), 0, porch.back)
+        }),
+        octagon(gardenTurret.u, gardenTurret.v, gardenTurret.r),
+        // The map leaves a corner beside that turret and a slot next to the wing open.
+        box(westAt, gardenTurret.u, 0, garden.wall, garden.back),
+        box(westAt, axis + 2, axis + garden.wing - 0.02, garden.wall, garden.back),
+      ],
       ceilings: [
         box(westAt, axis - porch.half, axis + porch.half, porch.back, porch.front),
         box(westAt, 9.98, 15.84, porch.screen, porch.back),

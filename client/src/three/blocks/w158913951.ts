@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { paintCourt } from '../regional/chapelCourtGround'
-import { axis, porch, turret, west } from '../regional/chapelCourtPlan'
+import { axis, garden, gardenTurret, porch, turret, west } from '../regional/chapelCourtPlan'
 import {
   aged,
   block,
@@ -62,7 +62,7 @@ const pale = 'plaster:#d9d3c6',
 // Ridge line and slope of the long roof.
 const ridge = { v: -5, y: 15.8 },
   eave = { v: -1.75, y: 12.62 },
-  back = { v: -8.85, y: 11.85 }
+  back = { v: garden.back, y: 11.85 }
 // The four storeys of the Cullinan bay.
 const band = { low: 4.41, cill: 5.45, floor: 5.73, mid: 8.7, next: 8.95, top: 10.95, deck: 11.17, rail: 11.66 }
 const gable = { half: 2.72, shoulder: 13.38, apex: 16 }
@@ -298,18 +298,17 @@ function courtTurret(k: Kit, foot: number) {
 function southLink(k: Kit, foot: number) {
   const top = 8.2
   k.at(0, 0, -3.4, 0, () => panel(k, -5.76, -0.5, foot, top, 0, libraryBrick))
-  westward(k, -11.6, () => {
+  westward(k, garden.wall, () => {
     panel(k, 0, 5.76, foot, top, 0, libraryBrick)
     course(k, 0, 5.76, 5.5, ketton)
     block(k, 0, 5.76, -0.3, 0.06, top - 0.12, top, ketton)
   })
-  k.box(-2.88, top - 0.14, -7.5, 5.76, 0.08, 8.2, lead)
+  k.box(-2.88, top - 0.14, -7.5, 5.72, 0.08, 8.16, lead)
   k.box(-2.88, top - 0.06, -3.5, 5.76, 0.14, 0.3, ketton)
-  northward(k, 0, () => panel(k, -back.v, 11.6, foot, top, 0, libraryBrick))
-  const u = -2.9,
-    v = -11.2
-  prism(k, 8, u, v, foot, 5.36, 2.2, 2.2, libraryBrick)
-  prism(k, 8, u, v, 5.36, 5.6, 2.27, 1.95, ketton, true)
+  northward(k, 0, () => panel(k, -back.v, -garden.wall, foot, top, 0, libraryBrick))
+  const { u, v, r } = gardenTurret
+  prism(k, 8, u, v, foot, 5.36, r, r, libraryBrick)
+  prism(k, 8, u, v, 5.36, 5.6, r + 0.07, 1.95, ketton, true)
   drum(k, u, v, 1.95, 5.5, top - 0.1, libraryBrick)
   hoop(k, u, v, 1.95, top - 0.2, 0.22, 0.08, ketton)
   prism(k, 28, u, v, top - 0.06, top - 0.05, 1.96, 0.01, lead)
@@ -403,9 +402,9 @@ function openPorch(k: Kit, foot: number) {
     beam(corner - 0.02, notch + 0.02, inner - 0.02, front + 0.03, lintel.middle)
     beam(notch, half + 0.03, inner - 0.02, front - 0.47, lintel.middle)
     beam(pair[1], corner, inner - 0.02, front + 0.028, lintel.outer)
-    beam(0, pair[1], inner - 0.02, front + 0.03, lintel.middle)
+    beam(0, pair[1] + 0.02, inner - 0.02, front + 0.03, lintel.middle)
     beam(corner, half + 0.028, 4.83, inner, lintel.outer)
-    beam(4.13, half + 0.03, 1.95, 4.85, lintel.middle)
+    beam(4.13, half + 0.03, 1.93, 4.85, lintel.middle)
     // Brickwork above them. The middle stands a brick's depth behind the sides.
     const bricks = (a: number, b: number, v: number, V: number) =>
       block(k, ...spread(a, b, s), v, V, band.low, band.cill, libraryBrick)
@@ -432,10 +431,14 @@ function openPorch(k: Kit, foot: number) {
     k.box(axis + s * 0.92, 2.9, 2.4, 0.13, 0.02, 0.13, 'light:#dff3ea')
   }
   k.box(axis, 2.27, screen + 0.07, 2.0, 0.1, 0.12, steel)
-  for (const s of both)
-    k.at(axis + s * 2.93, 0, 0, (s * Math.PI) / 2, () =>
+  const [inside, outside] = porch.cheek
+  for (const s of both) {
+    k.at(axis + s * inside, 0, 0, (s * Math.PI) / 2, () =>
       panel(k, s > 0 ? -porch.back : 0, s > 0 ? 0 : porch.back, foot, 12.55, 0, libraryBrick)
     )
+    // Below the ceiling both faces show.
+    block(k, ...spread(inside + 0.01, outside, s), 0, porch.back, foot, 4.2, libraryBrick)
+  }
 }
 
 function glazedStoreys(k: Kit) {
@@ -583,7 +586,7 @@ function crossRoof(k: Kit) {
     const u = axis + s * wide
     const [a, b] = s < 0 ? [apse.v, front] : [front, apse.v]
     pitch(k, [u, y, a], [u, y, b], [axis, top, b], [axis, top, a], penroseTile)
-    k.box(u - s * 0.03, y - 0.03, (front + apse.v) / 2, 0.08, 0.1, front - apse.v, steel)
+    k.box(u - s * 0.02, y - 0.03, (front + apse.v) / 2, 0.08, 0.1, front - apse.v, steel)
   }
   k.box(axis, top + 0.03, (front + apse.v) / 2, 0.2, 0.1, front - apse.v, 'slate:#bfa796')
   cone(k, [axis, apse.v], wide, y, [axis, top, apse.v], Math.PI / 2, 1.5 * Math.PI, 14, penroseTile)
@@ -707,7 +710,7 @@ function gardenSide(k: Kit, foot: number) {
       pierced(k, -r, -l, 5, 11.75, penroseBrick, bays.map(gap))
       for (const bay of bays) stoneWindow(k, bay)
       course(k, -r, -l, 8.75)
-      block(k, -r, -l, 0, 0.12, 11.62, 11.78, steel)
+      block(k, -r + 0.01, -l - 0.01, 0, 0.12, 11.62, 11.78, steel)
     }
   })
   // Reading rooms built out along the garden.
@@ -729,12 +732,12 @@ function gardenSide(k: Kit, foot: number) {
       course(k, -r, -l, 2.72, ketton)
       block(k, -r, -l, -0.3, 0.07, top - 0.12, top, ketton)
     })
-    k.box((l + r) / 2, top - 0.16, (v + back.v) / 2, r - l, 0.08, back.v - v, lead)
+    k.box((l + r) / 2, top - 0.16, (v + back.v) / 2, r - l - 0.04, 0.08, back.v - v - 0.04, lead)
   }
   northward(k, 26.5, () => panel(k, -back.v, 10.2, foot, 5.4, 0, libraryBrick))
   // The wing ends in two flat roofed corners beside the round end of the nave.
   const rear = -17,
-    half = 5.35,
+    half = garden.wing,
     neck = 2.6,
     top = 11.9
   for (const s of both) {
@@ -784,9 +787,10 @@ function gardenSide(k: Kit, foot: number) {
         libraryBrick
       )
     })
-    northward(k, axis + s * half - 0.02, () => {
-      if (s > 0) panel(k, -back.v, 11.6, foot, 5.35, 0, libraryBrick)
-    })
+    // Beside the wing low walls close the way to the back of the old range.
+    if (s > 0)
+      northward(k, axis + half - 0.02, () => panel(k, -back.v, -garden.wall, foot, 5.35, 0, libraryBrick))
+    else south(k, axis - half + 0.02, () => panel(k, garden.wall, back.v, foot, 5.35, 0, libraryBrick))
   }
   // Half octagon below, half circle above, as on the stair turret.
   const half8 = (r: number, y: number, Y: number, tint: string, R = r) => {

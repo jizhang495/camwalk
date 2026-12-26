@@ -11,6 +11,9 @@ import {
   lineOf,
   middle,
   on,
+  raking,
+  rampThick,
+  rampWall,
   terrace,
   terraceHeight,
   throughWest,
@@ -19,6 +22,7 @@ import {
   westEnd,
   westFront,
   westRiver,
+  wharf,
   type Line,
 } from '../regional/johnsThirdPlan'
 import {
@@ -354,12 +358,13 @@ const valerian = foliage('#63814a'),
   blossom = foliage('#eceade')
 
 /** A raking buttress of brick with stone up its edge, built in the eighteenth century. */
-function raking(k: Kit, p: Vec2, yaw: number, base: number) {
-  const half = 0.5
+function rakingButtress(k: Kit, base: number) {
+  const { half, out, yaw } = raking,
+    p = westRiver.a
   // Distance out from the corner and height, from the foot to the head.
   const line: Vec2[] = [
-    [2.7, base],
-    [2.7, 1.2],
+    [out, base],
+    [out, 1.2],
     [2.25, 1.75],
     [2.05, 5.1],
     [1.55, 5.75],
@@ -418,10 +423,7 @@ function raking(k: Kit, p: Vec2, yaw: number, base: number) {
 
 /** The low grey range on the old foot-wharf, from the library to the bridge. */
 function annexe(k: Kit, base: number) {
-  const from = -3.7,
-    to = 14.05,
-    out = 2.25,
-    high = 2.0
+  const { from, to, out, high } = wharf
   const w = to - from
   const lights = [1.2, 3.5, 6.4, 9.0, 11.7, 15.4]
   // The wharf goes on below the bridge as a low stone ledge.
@@ -589,14 +591,13 @@ function floors(k: Kit) {
     sheet(k, at(a, near), at(a, far), at(b, far), at(b, near), flagstones)
   // Low stone walls stand on both sides of the ramp up to the bridge.
   const side = (s: number) => {
-    const p = on(westFront, middle.x + s * 0.99, -0.42),
-      q = throughWest[s < 0 ? 0 : 1]
+    const [p, q] = rampWall(s)
     const l = lineOf(p, q)
     const rise = (t: number) => 0.32 + t * 0.86
     k.at(p[0], 0, p[1], Math.atan2(l.n[0], l.n[1]), () => {
       const y = [rise(0) + 0.78, rise(1) + 0.78]
       for (const z of both) {
-        const v = z * 0.07
+        const v = (z * rampThick) / 2
         if (z > 0) sheet(k, [0, -0.7, v], [l.w, -0.7, v], [l.w, y[1], v], [0, y[0], v], ketton)
         else sheet(k, [l.w, -0.7, v], [0, -0.7, v], [0, y[0], v], [l.w, y[1], v], ketton)
       }
@@ -649,8 +650,7 @@ const model: BuildingDetail = {
         ])
         cornerStones(k, w, -1, 0.1, 10.2)
       })
-      const [n, r] = [north.n, westRiver.n]
-      raking(k, westRiver.a, Math.atan2(n[0] + r[0], n[1] + r[1]), -1.9)
+      rakingButtress(k, -1.9)
       roofs(k)
       approach(k, -0.9)
       floors(k)

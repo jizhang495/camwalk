@@ -201,7 +201,7 @@ export function arcade(k: Kit, base: number) {
     for (const [x, stairs] of doors) {
       const y = floorAt(x)
       for (const u of both) {
-        k.box(x + u * 0.54, (y + 2.18) / 2, 0.01, 0.1, 2.18 - y, 0.09, stairs ? cream : dado)
+        k.box(x + u * 0.55, (y + 2.18) / 2, 0.01, 0.1, 2.18 - y, 0.09, stairs ? cream : dado)
         const deep = stairs ? 1.4 : 0.2
         k.at(x + u * 0.49, 0, u < 0 ? 0 : -deep, u * (-Math.PI / 2), () =>
           pierced(k, 0, deep, base, 2.12, 0, cream, [])

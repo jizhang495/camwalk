@@ -67,6 +67,8 @@ import { leahSolids } from './leahPlan'
 import { librarySolids } from './libraryPlan'
 import { littleTrinitySolids } from './littleTrinityPlan'
 import { lutyensSolids } from './lutyensPlan'
+import { buckinghamSolids } from './buckinghamDecks'
+import { pythagorasSolids } from './pythagorasPlan'
 import { magdaleneSolids } from './magdalenePlan'
 import { mawsonSolids } from './mawsonPlan'
 import { mertonSolids } from './mertonPlan'
@@ -269,7 +271,9 @@ export const regionalWalls = [
   ...mertonHallSolids,
   ...scholarsGardenSolids,
   ...sidgwickRailingSolids,
+  ...pythagorasSolids,
   ...thirdCourtSolids,
+  ...buckinghamSolids,
   ...newCourtSolids,
   ...stMartinSolids,
   ...suezHomesSolids,

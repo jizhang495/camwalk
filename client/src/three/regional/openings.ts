@@ -32,6 +32,7 @@ import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import { arcadeRoofs } from './johnsThirdPlan'
+import { buckinghamRing } from './buckinghamDecks'
 import { raisedCeilings } from './sidgwickRaisedPlan'
 import { memorialCeilings } from './memorialPlan'
 import { newCourtCeilings } from './newCourtPlan'
@@ -188,6 +189,8 @@ if (lab.length === 10)
 // The carriage way of 18 to 24 St Peter's Street is open to its gate, between two bows,
 // and the corner of 7 Shelly Row stands clear of the footway.
 for (const [id, ring] of shellyRings) openRings.set(id, ring)
+// The raised passage of Buckingham Court runs on to the wall above the car park door.
+openRings.set('w137992304', buckinghamRing(points('w137992304')))
 // Two college boathouses stand behind their outlines on the river.
 for (const [id, ring] of belvoirRings) openRings.set(id, ring)
 // The porch of 30a Lichfield Road stands back in its front.

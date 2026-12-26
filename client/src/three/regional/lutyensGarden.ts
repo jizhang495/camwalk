@@ -68,8 +68,9 @@ export function weepingWillow(k: Kit) {
         k.rod(0, 2.6, 0, ...mid, 0.17, bark, 6)
         k.rod(...mid, d * Math.cos(a), y, d * Math.sin(a), 0.1, bark, 6)
       }
-      // A dark heart hides the sky and the wall behind the curtains.
-      k.ball(0, h * 0.5, 0, reach * 0.74, h * 0.46, reach * 0.74, '#6f7f3d')
+      // A dark heart hides the sky and the wall behind the curtains. People walk under it.
+      const [low, high] = [2.1, h * 0.96]
+      k.ball(0, (low + high) / 2, 0, reach * 0.74, (high - low) / 2, reach * 0.74, '#6f7f3d')
       const strands = 400
       for (let i = 0; i < strands; i++) {
         const f = Math.sqrt((i + 0.5) / strands),

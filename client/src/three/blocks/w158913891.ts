@@ -14,7 +14,15 @@ import {
   traceried,
 } from '../regional/johnsLibraryWork'
 import { courtGround } from '../regional/johnsThirdGround'
-import { libraryButtress, libraryFront, libraryGarden, lineOf, on } from '../regional/johnsThirdPlan'
+import {
+  cornerButtress,
+  libraryButtress,
+  libraryFront,
+  libraryGarden,
+  libraryWest,
+  lineOf,
+  on,
+} from '../regional/johnsThirdPlan'
 import {
   boarded,
   cornerStones,
@@ -83,7 +91,7 @@ const bays = 10,
 const centre = (i: number) => pitch * (i + 0.5)
 const garden = libraryGarden,
   party = lineOf([-72.2, -491.2], [-67.8, -500.3]),
-  west = lineOf([-97.8, -515.1], [-102.3, -506.7])
+  west = libraryWest
 
 /** The entablature over each storey, from its architrave to the leaded top. */
 const entablature = (y: number, h: number): [number, number, number, string][] => [
@@ -446,12 +454,12 @@ function riverEnd(k: Kit, base: number) {
     k.at(s < 0 ? 0 : w, 0, 0, (s * Math.PI) / 4, () => {
       buttress(
         k,
-        0.46,
+        cornerButtress.half,
         [
           [1.85, base],
           [1.85, -0.7],
-          [1.72, -0.56],
-          [1.72, 1.12],
+          [cornerButtress.out, -0.56],
+          [cornerButtress.out, 1.12],
           [1.6, 1.26],
           [1.6, 1.75],
           [1.5, 1.9],

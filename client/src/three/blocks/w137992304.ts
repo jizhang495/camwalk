@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { foundationLevel } from '../foundations'
 import { brick, concrete, hood, slate } from '../regional/buckinghamCourt'
-import { lower, toward } from '../regional/buckinghamDecks'
+import { doorDepth, doorWall, lower, toward } from '../regional/buckinghamDecks'
 import {
   carParkFront,
   flat,
@@ -58,8 +58,7 @@ const model: BuildingDetail = {
   mass(k, site) {
     const [south, east, north, link, back, bar, joint, west] = site.points
     // The two bars and the link meet the end of the outline at these points.
-    const start = toward(east, south, 8.1),
-      gate = toward(south, east, 8.4),
+    const [gate, start] = doorWall,
       end = toward(west, south, 20.9)
     const deck = lower - foundationLevel(site)
 
@@ -137,7 +136,17 @@ const model: BuildingDetail = {
       k.box(0, garden.sill + 0.02, -0.11, w, 0.075, 0.3, concrete)
       soldier(k, -w / 2, w / 2, garden.drip - 0.27)
     })
-    wall(k, site, toward(start, back, 0.25), toward(gate, bar, 0.25), garden.sill, brick, [], undefined, deck)
+    wall(
+      k,
+      site,
+      toward(start, back, doorDepth),
+      toward(gate, bar, doorDepth),
+      garden.sill,
+      brick,
+      [],
+      undefined,
+      deck
+    )
     flat(k, [gate, start, back, bar], deck, 'pavement:#c4bfb3')
 
     if (k.scope !== 'building') shrubs(k, south, end, bar, gate)

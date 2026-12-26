@@ -3,7 +3,7 @@ import type { Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
 import { brick, concrete, hood, slate } from '../regional/buckinghamCourt'
-import { feet, flights, lower, parapet, toward, upper } from '../regional/buckinghamDecks'
+import { feet, flights, lower, parapet, parapetWall, toward, upper } from '../regional/buckinghamDecks'
 import { lawnFront, passageFront, rooflight, soldier, type Level } from '../regional/buckinghamRanges'
 import { pave } from '../regional/castleEndGround'
 import { iron, wall } from '../regional/magdaleneVillage'
@@ -76,11 +76,11 @@ function passageEnd(k: Kit, level: number, east: Vec2, south: Vec2) {
     const a = parapet[i],
       [x, z] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2],
       foot = terrainHeight(x, z) - level - 0.2,
-      top = upper - level + 1.12
+      top = upper - level + parapetWall.rise
     k.at(x, 0, z, yawOf(a, b), () => {
       const w = Math.hypot(b[0] - a[0], b[1] - a[1]) + 0.05
-      k.box(0, (foot + top) / 2, 0, w, top - foot, 0.36, brick)
-      k.box(0, top + 0.03, 0, w, 0.07, 0.42, concrete)
+      k.box(0, (foot + top) / 2, 0, w, top - foot, parapetWall.thick, brick)
+      k.box(0, top + 0.03, 0, w, 0.07, parapetWall.thick + 0.06, concrete)
     })
   })
   // A brick kerb covers the foot of the Buckingham Room, whose mapped door is

@@ -2,6 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { pave } from '../regional/castleEndGround'
 import { clippedYew, weepingWillow } from '../regional/lutyensGarden'
+import { bay, bays, doorSteps, numbers, place, sillAt, stair } from '../regional/lutyensPlan'
 import {
   boatDoor,
   bonnet,
@@ -41,9 +42,8 @@ import type { BuildingDetail } from './types'
 // https://commons.wikimedia.org/wiki/File:Benson_Court_Magdalene.jpg (17 May 2010)
 // https://www.geograph.org.uk/photo/743993 (east corner, 22 March 2008)
 // https://www.geograph.org.uk/photo/5342307 (square on, 10 December 2016)
-export const bay = 2.78,
-  bays = 25,
-  ridge = eaves + slope * 3.5,
+export { bay, bays }
+export const ridge = eaves + slope * 3.5,
   stackTop = 15,
   gable = { centre: 3.48, half: 2.6, shoulder: 9.6, top: 12.75, end: 6.45 }
 const sooty = 'portland:#d6d2c6',
@@ -54,10 +54,6 @@ const sooty = 'portland:#d6d2c6',
   low = 2.47,
   set = 0.09,
   plinth = 0.78
-/** Third of each five bays from the river end. */
-const stair = (i: number) => i % 5 === 3
-const place = (i: number, w: number) => (i - (bays + 1) / 2) * bay + w / 2
-const numbers = Array.from({ length: bays }, (_, i) => i + 1)
 
 const window = (x: number) => opening(x, 1.3, 2.95, 4.21, 0.15)
 const upper = (x: number) => opening(x, 1.3, 5.63, 6.93, 0.15)
@@ -194,7 +190,7 @@ const model: BuildingDetail = {
       for (const i of numbers) {
         const x = place(i, w)
         if (stair(i)) {
-          const step = Math.max(0.36, grade(x - w / 2) + 0.05)
+          const step = sillAt(grade(x - w / 2))
           // The doorcase lines its own lobby, so both holes in the brick are shallow.
           lower.push(opening(x, 1.15, step, low, 0.002))
           higher.push(opening(x, 1.15, 1.75, 2.68, 0.002), opening(x, 1.3, 4.38, 5.7, 0.15))
@@ -213,9 +209,9 @@ const model: BuildingDetail = {
         swag(k, x, 6.55, o === lower[0])
         // Two worn steps down to the flags
         const ground = grade(x)
-        k.box(x, (o.sill + base) / 2, 0.24, 1.9, o.sill - base, 0.62, weathered)
-        if (o.sill - ground > 0.2)
-          k.box(x, (o.sill - 0.16 + base) / 2, 0.52, 2.2, o.sill - 0.16 - base, 0.7, weathered)
+        for (const { out, deep, w: wide, drop } of doorSteps)
+          if (!drop || o.sill - ground > 0.2)
+            k.box(x, (o.sill - drop + base) / 2, out, wide, o.sill - drop - base, deep, weathered)
       }
       skirt(k, left, w / 2 + 0.05, base, 0.05, weathered)
       for (const o of lower.filter((o) => o.head < low)) {

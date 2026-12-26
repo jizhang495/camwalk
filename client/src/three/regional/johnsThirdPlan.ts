@@ -2,7 +2,7 @@ import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import type { OpenFloor } from './homePlan'
 import type { Floor } from './placeFloors'
-import { solidLine, type Solid } from './solidSpans'
+import { frameAt, solidBox, solidLine, type Solid } from './solidSpans'
 
 // Plan of Third Court at St John's College: the open arcade of the west range,
 // the passage through the south range and the level walk in front of both. The
@@ -38,14 +38,15 @@ export const libraryFront = lineOf([-102.3, -506.7], [-72.2, -491.2])
 /** Its garden side in five double bays, with a buttress between each two. */
 export const libraryGarden = lineOf([-67.8, -500.3], [-97.8, -515.1])
 export const libraryButtress = { half: 0.36, out: 1.12, at: [1, 2, 3, 4].map((i) => (libraryGarden.w * i) / 5) }
-export const thirdCourtSolids: Solid[] = libraryButtress.at.flatMap((x, i) =>
-  solidLine(
-    'johns-library-buttress-' + i,
-    [on(libraryGarden, x), on(libraryGarden, x, libraryButtress.out)],
-    2 * libraryButtress.half,
-    3
-  )
-)
+/** Its river end, with a diagonal buttress across each corner. */
+export const libraryWest = lineOf([-97.8, -515.1], [-102.3, -506.7])
+export const cornerButtress = { half: 0.46, out: 1.72 }
+/** Middle line of such a buttress, from the corner outwards. S is -1 at the garden and 1 at the other end. */
+export const cornerLine = (s: number): [Vec2, Vec2] => {
+  const x = s < 0 ? 0 : libraryWest.w,
+    d = cornerButtress.out * Math.SQRT1_2
+  return [on(libraryWest, x), on(libraryWest, x + s * d, d)]
+}
 
 // The court front of the west range, from the south range to the library. The
 // last bay is a screen across the gap that lets light into the library.
@@ -180,6 +181,42 @@ export const thirdCourtOpen: Record<string, OpenFloor> = {
     walks: [[on(inside, inside.w + 1.4), on(inside, -1.4)]],
   },
 }
+// Along the river stands a low range on the old foot-wharf, from the library to the bridge, with
+// a raking buttress across the corner above it. On the other side low stone walls stand beside
+// the ramp from the arcade up to the bridge.
+/** Both ends of the low range along the river front, its depth and its height above the court. */
+export const wharf = { from: -3.7, to: 14.05, out: 2.25, high: 2 }
+const northEnd = lineOf(on(westFront, westEnd), westRiver.a).n
+export const raking = {
+  half: 0.5,
+  out: 2.7,
+  yaw: Math.atan2(northEnd[0] + westRiver.n[0], northEnd[1] + westRiver.n[1]),
+}
+/** A wall of the ramp, from the arcade to the way through the range, and its thickness. */
+export const rampWall = (s: number): [Vec2, Vec2] => [
+  on(westFront, middle.x + s * 0.99, arch.back),
+  throughWest[s < 0 ? 0 : 1],
+]
+export const rampThick = 0.14
+const buttressEnds = libraryButtress.at.map((x): [Vec2, Vec2] => [
+  on(libraryGarden, x),
+  on(libraryGarden, x, libraryButtress.out),
+])
+export const thirdCourtSolids: Solid[] = [
+  ...buttressEnds.flatMap((line, i) =>
+    solidLine('johns-library-buttress-' + i, line, 2 * libraryButtress.half, 3)
+  ),
+  ...[-1, 1].flatMap((s) => solidLine('johns-library-corner' + s, cornerLine(s), 2 * cornerButtress.half, 3)),
+  ...solidLine(
+    'johns-wharf',
+    [on(westRiver, wharf.from, wharf.out / 2), on(westRiver, wharf.to, wharf.out / 2)],
+    wharf.out,
+    3
+  ),
+  solidBox('johns-raking', frameAt(westRiver.a, raking.yaw), 0, raking.out / 2, 2 * raking.half, raking.out, 3),
+  ...[-1, 1].flatMap((s) => solidLine('johns-ramp' + s, rampWall(s), rampThick, 0.95, 0.6)),
+]
+
 /** Clear height of the arcade, above the court. The storeys overhead are solid. */
 export const arcadeHead = 3.62
 export const arcadeRoofs: { roof: Vec2[]; low: number; high: number }[] = [
