@@ -145,7 +145,7 @@ function oriel(k: Kit, x: number, half: number, out: number) {
 export default {
   id: 'w158913946',
   name: "Master's Lodge, St John's College",
-  view: [-24.2, -567.2, -40.4, -567.8, 5.2],
+  view: [-17, -569.4, -44, -571.2, 5.2],
   wall: lodgeRed,
   roof: lodgeTile,
   eaves: top,

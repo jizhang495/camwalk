@@ -260,27 +260,34 @@ export default {
       ],
       pipes: [0.4],
     })
-    // Party walls, seen above lower neighbours.
-    for (const [a, b] of [
-      [p[1], p[2]],
-      [p[12], p[0]],
-    ])
-      along(k, a, b, (w) =>
-        pierced(
-          k,
-          0,
-          w,
-          foot,
-          a === p[1]
-            ? eave
-            : [
-                [0, eave],
-                [w / 2, crown - 0.1],
-                [w, eave],
-              ],
-          maufeBrick
-        )
+    // The north range of Chapel Court covers the first 9.3 m of this wall.
+    along(k, p[1], p[2], (w) => {
+      const free = w - 9.4,
+        list = rows.map(([sill, head]): Casement => ({ x: w - 1.6, w: 1.7, sill, head, lights: [1, 1] }))
+      pierced(k, 0, w, foot, eave - 0.1, maufeBrick, list.map(opening))
+      for (const o of list) casement(k, o)
+      k.at(9.4, 0, 0, 0, () => {
+        k.box(free / 2, 0.52, 0.02, free, 0.29, 0.07, plinthStone)
+        brickCornice(k, 0, free, eave - 0.6)
+        gutter(k, 0, free, eave + 0.02, 0.34)
+        k.box(free / 2, eave - 0.06, 0.1, free, 0.02, 0.22, dark)
+      })
+    })
+    // Party wall, seen above lower neighbours.
+    along(k, p[12], p[0], (w) =>
+      pierced(
+        k,
+        0,
+        w,
+        foot,
+        [
+          [0, eave],
+          [w / 2, crown - 0.1],
+          [w, eave],
+        ],
+        maufeBrick
       )
+    )
 
     // One ridge along the middle, with a slope on each side of every bend.
     const reach = 0.26,

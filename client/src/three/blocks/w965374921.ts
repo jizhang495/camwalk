@@ -14,7 +14,7 @@ export default {
   id: 'w965374921',
   name: "Master's Lodge Stables, second range",
   partOf: 'w158913946',
-  view: [-68.6, -582.4, -80.2, -590.4, 3.4],
+  view: [-70.3, -587, -81, -589.2, 3.4],
   wall: lodgeRed,
   roof: lodgeTile,
   eaves: eave,

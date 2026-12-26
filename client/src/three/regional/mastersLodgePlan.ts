@@ -42,6 +42,8 @@ export const lodgeSolids = [
   ...leaves.flatMap((run, i) => solidLine(`lodge-gate-${i}`, run, 0.1, leaf.height)),
   solidPost('lodge-holly', holly[0], holly[1] * 0.7, holly[2]),
   solidPost('lodge-bollard', bollard, 0.16, 1.05),
+  // The column below the balcony of 33A Bridge Street, as in blocks/w165370806.ts.
+  solidPost('bridge-street-balcony-column', [-79.3, -627.8], 0.32, 5),
 ]
 
 /** Edges of the gravel drive from the pavement to the gate, beside the two lawns. */

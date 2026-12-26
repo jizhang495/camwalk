@@ -6,6 +6,7 @@ import { yawOf } from '../streetPlan'
 import { dressing } from './chapelCourtStone'
 import { bollard, court, drive, holly, lawn, leaves, pier, piers, runs, wall } from './mastersLodgePlan'
 import { maufeBrick } from './maufe'
+import { paveWay } from './quaysideParts'
 import { both } from './selwynStone'
 import { along } from './wallFrame'
 
@@ -17,7 +18,7 @@ import { along } from './wallFrame'
 // pattern repeats what stands beside the gate. Only the part of the court that
 // shows through the gate is known: the rest follows the map.
 const iron = 'enamel:#23282a',
-  gravel = 'gravel:#c9b292',
+  gravel = 'gravel:#8a7358',
   kerb = 'stone:#a8a498',
   notice = '#b7352f',
   grass = 'grass:#78a556'
@@ -102,6 +103,9 @@ export function lodgeGrounds(k: Kit) {
     for (let i = 1; i < north.length; i++)
       ground(k, [north[i - 1], north[i], south[i], south[i - 1]], 0.02, gravel)
   })
+  // Flags from the pavement of Bridge Street up to the wall.
+  const [first, last] = [runs[1][3], runs[2][1]]
+  along(k, last, first, (w) => paveWay(k, 0, w, 0, 'flags:#c4bdb0', 4.2))
   // Stone kerbs along the lawns.
   for (const line of [...Object.values(drive), [...lawn, lawn[0]]])
     for (let i = 1; i < line.length; i++) {
