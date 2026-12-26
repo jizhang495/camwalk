@@ -36,10 +36,10 @@ const black = '#2f3032',
   boards = coat('board:#36383a').tint,
   steel = 'metal:#8d9292',
   sheeting = 'metal:#7d7a72',
-  concrete = 'portland:#a59e90',
+  concrete = 'portland:#9a958b',
   paving = 'flags:#cfc5b2',
   tarmac = 'asphalt:#b3aea5',
-  blocks = 'herringbone:#bcb4ac'
+  blocks = 'herringbone:#b9a493'
 
 /** Work on one home: X from the left end of its front, Z out of it. */
 function front(k: Kit, id: string, paint: (plan: HomePlan) => void) {
@@ -136,8 +136,22 @@ function doors(k: Kit, plan: HomePlan) {
       k.box(x, low + 1.5, z + 0.009, 0.25, 0.25, 0.01, '#3b3632', 0, 0, Math.PI / 4)
       k.box(x, low + 1.5, z + 0.012, 0.19, 0.19, 0.012, 'glass:#6d7a80', 0, 0, Math.PI / 4)
       k.box(x, low + 0.92, z + 0.012, 0.27, 0.07, 0.014, '#8d8a82')
-      k.box(x + (plan.side > 0 ? 0.34 : -0.34), low + 1.02, z + 0.02, 0.035, 0.13, 0.03, '#a8a49a')
     }
+  }
+}
+/** Joints of the black boards in the gables of the dormers. */
+function gables(k: Kit, plan: HomePlan) {
+  const { options, main, side, wide } = plan
+  const slope = main.planes.find((p) => p[1] > 0.05)
+  if (!slope) return
+  for (const dormer of options.dormers ?? []) {
+    if (!Array.isArray(dormer)) continue
+    const [at, w, , head = 0, high = 0] = dormer
+    const half = w / 2 + 0.09,
+      x = side > 0 ? wide * (1 - at) : wide * at,
+      z = (slope[2] - (head - high - 0.1)) / slope[1]
+    for (let up = 0.12; up < half * 0.95 - 0.35; up += 0.15)
+      k.box(x, head + 0.09 + up, z + 0.004, 2 * (half - up / 0.95) - 0.1, 0.014, 0.008, '#1d1e1f')
   }
 }
 /** Homes at the ends of the rows, with the ends of their fronts that carry red corners. */
@@ -217,7 +231,7 @@ export default {
       [northBay, concrete],
       [court, blocks],
     ] as const) {
-      tiled(k, outline, -0.004, finish)
+      tiled(k, outline, outline === court ? -0.013 : -0.004, finish)
       yield
     }
     for (const outline of slabs) pave(k, outline, 0.006, paving)
@@ -251,6 +265,7 @@ export default {
         front(k, id, (plan) => {
           porches(k, plan)
           doors(k, plan)
+          gables(k, plan)
           const { wide, depth, ridge } = plan
           if (i < rows.length)
             k.rod(-0.05, ridge + 0.02, -depth, wide + 0.05, ridge + 0.02, -depth, 0.1, '#a59a7c', 6)
