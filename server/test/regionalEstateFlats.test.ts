@@ -17,6 +17,13 @@ import {
   storey,
 } from '../../client/src/three/regional/estatePlan'
 import { toWorld } from '../../client/src/three/regional/homePlan'
+import {
+  westCars,
+  westGarages,
+  westPaths,
+  westShrubs,
+  westTrees,
+} from '../../client/src/three/regional/lichfieldWestPlan'
 import { streetClear } from '../../client/src/three/streetPlan'
 
 const main = 'w173044319',
@@ -43,6 +50,14 @@ const blocks: Record<string, [joined: string, more?: FlatOptions]> = {
   w173045554: ['outer'],
   w173045555: ['left'],
   w173047010: ['left outer'],
+  w173043293: ['outer', { numbersRight: true, pipe: 'right', board: true, tall: 0.6 }],
+  w173043298: ['right outer', { short: true, end: lopsided }],
+  w173044329: ['left outer', { numbersRight: true, pipe: 'left', board: true, bar: lopsided }],
+  w173044325: ['right outer', { short: true }],
+  w173047004: ['right outer'],
+  w173047006: ['right'],
+  w173047003: ['right outer'],
+  w173047005: ['right'],
   // Neville Road. The map leaves out the ground beside these bridges.
   [neville]: ['right outer'],
   w171774816: ['left right'],
@@ -239,5 +254,29 @@ test('The open ground floor leaves the mapped paths free', () => {
         assert.ok(!solid.some((ring) => inside(p, ring)), `${way} ${p}`)
       }
     assert.ok(covered > 3, way)
+  }
+})
+
+test('The ground at the west end is open along its paths and solid where something stands', () => {
+  for (const { block, line, wide } of westPaths)
+    for (const [i, b] of line.entries()) {
+      const a = line[i - 1]
+      if (!a) continue
+      const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.4)
+      for (let j = 0; j <= n; j++) {
+        const p: Vec2 = [a[0] + ((b[0] - a[0]) * j) / n, a[1] + ((b[1] - a[1]) * j) / n]
+        assert.ok(streetClear(...p, 0.33), `${block} ${wide} ${p}`)
+      }
+    }
+  for (const { at } of [...westTrees, ...westShrubs]) assert.ok(!streetClear(...at, 0.1), String(at))
+  for (const { centre } of westCars) assert.ok(!streetClear(...centre, 0.1), String(centre))
+  // Just outside and just inside each wall of the garages.
+  const { ring } = westGarages
+  const middle = [0, 1].map((i) => ring.reduce((s, p) => s + p[i] / 4, 0)) as Vec2
+  for (const [i, a] of ring.entries()) {
+    const b = ring[(i + 1) % 4]
+    const at = (t: number): Vec2 => [0, 1].map((n) => middle[n] + t * ((a[n] + b[n]) / 2 - middle[n])) as Vec2
+    assert.ok(!streetClear(...at(0.97), 0.05), 'garage wall ' + i)
+    assert.ok(streetClear(...at(1.4), 0.33), 'beside garage wall ' + i)
   }
 })

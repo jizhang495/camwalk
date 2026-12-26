@@ -57,9 +57,10 @@ export const upperHead = 4.98
 /**
  * Every block: the edge of its original outline on the stair side, and the side of the flight as
  * seen from there. The store has the opposite back corner. Where the map leaves out the open
- * ground on both sides of the bridge, its depth follows.
+ * ground on both sides of the bridge, its depth follows, and then the widest the stair may be
+ * between its middle and its walls.
  */
-export const estate: Record<string, [edge: number, flight: -1 | 1, gap?: number]> = {
+export const estate: Record<string, [edge: number, flight: -1 | 1, gap?: number, half?: number]> = {
   w172664131: [9, -1],
   w172664145: [9, -1],
   w172664168: [4, 1],
@@ -87,6 +88,18 @@ export const estate: Record<string, [edge: number, flight: -1 | 1, gap?: number]
   w171774847: [2, -1, 1.8],
   w171774816: [2, -1, 2],
   w171774840: [5, -1, 2],
+  // The west end of Lichfield Road. The stair of 93–103 is 3.4 m wide in the photograph of March
+  // 2024, with its flight on the right. The council's site plan of September 2023 has the stores
+  // of 110–132 and 158–180, always on the south. The flights of 69–91 and 105–115 are estimates.
+  // https://www.geograph.org.uk/photo/7729871
+  w173047004: [10, -1, 0, 1.72],
+  w173047006: [4, 1, 0, 1.72],
+  w173047003: [10, -1, 0, 1.72],
+  w173047005: [4, 1, 0, 1.72],
+  w173043293: [11, 1, 0, 1.72],
+  w173043298: [10, -1, 0, 1.72],
+  w173044329: [11, 1, 0, 1.72],
+  w173044325: [10, -1, 0, 1.72],
 }
 
 export type Flats = {
@@ -132,7 +145,7 @@ function opened([p0, p1, p2, right, p6, p7, left, p11]: Vec2[], gap: number): Ve
 
 export function planFlats(site: Feature): Flats {
   const { points } = site
-  const [edge, flight, gap] = estate[site.id]
+  const [edge, flight, gap, most = 1.5] = estate[site.id]
   const a = points[edge],
     b = points[(edge + 1) % points.length]
   const d = Math.hypot(b[0] - a[0], b[1] - a[1])
@@ -177,7 +190,7 @@ export function planFlats(site: Feature): Flats {
     end: [p8, p5, p6, p7],
     bridge,
     stair: (p10[0] + p3[0]) / 2,
-    half: Math.max(1.4, Math.min(1.5, (p3[0] - p10[0]) / 2)),
+    half: Math.max(1.4, Math.min(most, (p3[0] - p10[0]) / 2)),
     flight,
     joined: { left: taken(p11, p0), right: taken(p1, p2), outer: taken(p6, p7) },
   }

@@ -57,6 +57,7 @@ import { emmanuelRails } from './regional/emmanuelBoundary'
 import { johnsRails } from './regional/johnsRails'
 import { regionalWalls } from './regional/regionalWalls'
 import { lichfieldFurniture } from './regional/lichfieldPlan'
+import { lichfieldWestEdges } from './regional/lichfieldWestPlan'
 import { nevilleTrunks } from './regional/nevilleGrounds'
 import { pythagorasYardEdges } from './regional/pythagorasYardEdges'
 import { wesleyEdges } from './regional/wesleyRangesPlan'
@@ -388,6 +389,7 @@ const trunks = Array.from(streetTrees, ([key, [x, z]]) => ({
 const newerWalls = [
   ...regionalWalls,
   ...lichfieldFurniture,
+  ...lichfieldWestEdges,
   ...nevilleTrunks,
   ...millVineryEdges,
   ...hobartEdges,
