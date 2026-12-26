@@ -12,9 +12,26 @@ import terrace from '../../client/src/three/blocks/w1037950900'
 import flats from '../../client/src/three/blocks/w1037950899'
 import { Kit } from '../../client/src/three/kit'
 import { splayEnds } from '../../client/src/three/regional/eastRoadPlan'
-import { occupies, streetClear } from '../../client/src/three/streetPlan'
+import { cars, pavement, park, space, rows } from '../../client/src/three/regional/places/plans/eastRoadShops'
+import { crossesWall, occupies, streetClear } from '../../client/src/three/streetPlan'
 
 const site = (id: string) => region.buildings.find((b) => b.id === id)!
+const models = [twin, batim, duke, takeaway, unit, corner, terrace, flats]
+
+test('the cameras, the drive of the car park and the pavement stay clear, and the cars and the trough do not', () => {
+  for (const { id, view } of models) assert.ok(streetClear(view[0], view[1], 0.45), id)
+  for (let s = 1; s < 85; s += 0.5) assert.ok(streetClear(...park(s, 7), 0.33), 'drive at ' + s)
+  for (const { s, d } of cars) {
+    assert.ok(!streetClear(...park(s, d), 0.33), 'car at ' + s)
+    assert.ok(!crossesWall(park(s, d - 2.2), park(s, d + 2.2)), 'car at ' + s)
+    const row = rows.find((r) => s > r.from && s < r.from + r.count * space && d > r.d[0] && d < r.d[1])
+    assert.ok(row, 'no space for the car at ' + s)
+  }
+  assert.ok(!streetClear(1096, -94.5, 0.33))
+  // Halfway between the shops and the road, from the public house to the corner.
+  const at = pavement.findIndex(([x]) => x === 1105.8)
+  assert.ok(streetClear(...pavement[at], 0.33) && streetClear(...pavement[at + 2], 0.33))
+})
 
 test('the doorway of 44–45 Burleigh Street is open to its splay, and the wall behind it is solid', () => {
   const p = site(flats.id).points,
@@ -26,7 +43,7 @@ test('the doorway of 44–45 Burleigh Street is open to its splay, and the wall 
 })
 
 test('the eight buildings are finite, closed above and within their budget', () => {
-  for (const model of [twin, batim, duke, takeaway, unit, corner, terrace, flats]) {
+  for (const model of models) {
     const { id } = model,
       k = new Kit('building'),
       roofs: T.Vector3[][] = []
