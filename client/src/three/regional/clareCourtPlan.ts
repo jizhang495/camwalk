@@ -17,7 +17,7 @@ export const saintsPorch = [
   { l: -2.45, r: 0, back: -2.15, front: -0.12 },
   { l: 11.2, r: 13.65, back: -2.75, front: -0.72 },
 ]
-export const saintsSteps = { w: 1.6, out: 2.4 }
+export const saintsSteps = { w: 1.6, out: 2 }
 
 const front = frameAt(saints[0], yawOf(...saints))
 const bays = saintsBay.at.map((x, i) => {

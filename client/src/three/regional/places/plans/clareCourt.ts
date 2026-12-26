@@ -208,6 +208,8 @@ export default {
     [-161.7, -906, 5.8, 3],
     [...house(-13.8, 4.9), 5.5, 3, 'Betula'],
   ],
+  // The steps up to both doors of 9 and 11 Chesterton Lane.
+  closed: ['w139269856', 'w139269859'],
   walls,
   solids: [
     ...solids,
