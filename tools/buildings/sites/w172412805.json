@@ -1,0 +1,12 @@
+{
+  "frontages": [
+    {
+      "name": "Wortley Lodge",
+      "source": "https://commons.wikimedia.org/wiki/File:29_Thompson%27s_Lane,_Cambridge.jpg",
+      "windows": "Smb1001’s view of 27 October 2021 shows three bays with louvred shutters, the door in a broad white moulded surround with a metal fanlight, and flat dormers."
+    }
+  ],
+  "issues": [
+    "Eaves and ridge follow the 2022 lidar surface. The third dormer and the back are estimates."
+  ]
+}
