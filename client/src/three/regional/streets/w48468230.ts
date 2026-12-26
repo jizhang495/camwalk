@@ -13,7 +13,7 @@ const row = {
   ridge: 8.2,
   ridgeAt: 5,
   depth: 9.3,
-  wall: 'gault:#cfae72',
+  wall: 'gault:#cda971',
   lintel: 'brick:#a8573f',
   sill: '#9d5540',
   cover: 'slate:#64635f',

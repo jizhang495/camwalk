@@ -17,7 +17,7 @@ import type { StreetStudy } from '../streetStudies'
 // north than the outlines, which stay where the map has them.
 // Estimated: the doors of every home not named above, the windows in the end walls and
 // number 63, whose neighbours are not built yet.
-const buff = 'gault:#cfae72',
+const buff = 'gault:#cda971',
   red = 'brick:#a8573f',
   black = '#2f3032',
   steps = '#8f5a49'

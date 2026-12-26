@@ -7,6 +7,7 @@ import { bikes, bins as wheeledBins, column, parked } from '../parkerFurniture'
 import type { Place } from '../placePainters'
 import { hedge, pave, shrub } from '../placeParts'
 import { tiled } from '../stationRoadParts'
+import { openings } from '../suburbanHome'
 import {
   bays,
   bins,
@@ -114,6 +115,28 @@ function porches(k: Kit, plan: HomePlan) {
           bar
         )
       }
+    }
+  }
+}
+/** Black door of boards that meet in a V, with one small light set on its corner. */
+function doors(k: Kit, plan: HomePlan) {
+  for (const block of plan.wings) {
+    if (block.place !== 'front') continue
+    for (const edge of block.edges) {
+      if (edge.face !== 'front') continue
+      const door = openings(plan, block, edge).find((o) => o.kind === 'door')
+      if (!door) continue
+      const x = edge.p[0] + door.x,
+        z = -edge.p[1] - 0.024,
+        low = door.low + 0.03
+      k.box(x, low + 0.99, z, 0.84, 1.98, 0.012, '#262321')
+      for (let i = 0; i < 6; i++)
+        for (const s of [-1, 1])
+          k.box(x + s * 0.2, low + 0.32 + i * 0.27, z + 0.007, 0.5, 0.012, 0.004, '#141211', 0, 0, s * 0.62)
+      k.box(x, low + 1.5, z + 0.009, 0.25, 0.25, 0.01, '#3b3632', 0, 0, Math.PI / 4)
+      k.box(x, low + 1.5, z + 0.012, 0.19, 0.19, 0.012, 'glass:#6d7a80', 0, 0, Math.PI / 4)
+      k.box(x, low + 0.92, z + 0.012, 0.27, 0.07, 0.014, '#8d8a82')
+      k.box(x + (plan.side > 0 ? 0.34 : -0.34), low + 1.02, z + 0.02, 0.035, 0.13, 0.03, '#a8a49a')
     }
   }
 }
@@ -227,6 +250,7 @@ export default {
       for (const id of row)
         front(k, id, (plan) => {
           porches(k, plan)
+          doors(k, plan)
           const { wide, depth, ridge } = plan
           if (i < rows.length)
             k.rod(-0.05, ridge + 0.02, -depth, wide + 0.05, ridge + 0.02, -depth, 0.1, '#a59a7c', 6)
