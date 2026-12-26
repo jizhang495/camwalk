@@ -38,7 +38,8 @@ export default {
       flatBacks: true,
       homes: [
         ['w162797844', 'L', { crossing: 3.92, depth: 8.3, paint: '#464039', plot: 7.15, garden: 'open' }],
-        ['w190440693', 'L', { crossing: 2.39, paint: '#425652', plot: 7.75 }],
+        // Line up the apron with the entrance to leave walking room at the city edge.
+        ['w190440693', 'L', { crossing: 2.82, paint: '#425652', plot: 7.75, drive: 'front' }],
         ['w162797845', 'R', { crossing: 2.58, paint: '#2f4048', paving: 'block', plot: 7.25, garden: 'open' }],
         ['w190440673', 'R', { crossing: 3.24, depth: 8, paint: '#72514a', plot: 8.25, garden: 'open' }],
         ['w162797858', 'R', { crossing: 3.3, depth: 8, paint: '#464945', plot: 7.85, garden: 'open' }],
