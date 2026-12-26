@@ -4,6 +4,7 @@ import { stack } from './parkerParts'
 import { plate } from './magdaleneRiver'
 import { outline } from './quaysideParts'
 import { archRing } from './jesusLaneHouses'
+import { leafyShrub } from '../plants'
 import { along } from './wallFrame'
 import { yawOf } from '../streetPlan'
 import {
@@ -32,15 +33,14 @@ import { guest, guestWalls } from './warkworthPlan'
 // https://www.geograph.org.uk/photo/7360488 (22 August 2018).
 export const guestBrick = 'gault:#cdbd92'
 export const guestEaves = 7.6
-const stone = 'stone:#cdbcaa',
-  red = 'clay:#a4553e',
+const stone = 'render:#d3c3b0',
+  red = 'clay:#9a5a45',
   slate = 'slates:#73767b',
   white = '#f0eee7',
   dark = 'matte:#2d2927',
   pitch = 0.511,
   over = 0.42,
   low = guestEaves - over * pitch
-const flowers = ['foliage:#4f7037', 'enamel:#c23a63', 'enamel:#c9352f', 'foliage:#5e8042', 'enamel:#a23c86']
 
 const sash = (x: number, sill: number, h: number, w = 1): Light => ({
   x,
@@ -51,7 +51,7 @@ const sash = (x: number, sill: number, h: number, w = 1): Light => ({
   paint: white,
   deep: 0.13,
   rim: 0.07,
-  ledge: 'stone:#cbbba8',
+  ledge: 'render:#cfc0ad',
   head: guestBrick,
 })
 const cellar = (x: number, w = 0.9): Light => ({ x, sill: 0.16, w, h: 0.62, leaves: 2, paint: white, deep: 0.1, ledge: false })
@@ -69,21 +69,16 @@ function entrance(k: Kit, o: Light) {
   k.cyl(x, spring + 1.28, 0.3, 0.02, 0.17, 0.12, dark, 6)
 }
 
-/** Hanging basket or trough of flowers in a few loose balls. */
+/** Hanging basket or trough: green leaves with small red and pink flowers among them. */
 function posy(k: Kit, x: number, y: number, z: number, wide: number, high: number) {
-  for (let i = 0; i < 9; i++) {
-    const a = i * 2.4,
-      r = Math.sqrt((i + 0.5) / 9)
-    k.ball(
-      x + (Math.cos(a) * r * wide) / 2,
-      y + (Math.sin(a) * r * high) / 2,
-      z + 0.05 * (i % 3),
-      0.16 + 0.03 * (i % 2),
-      0.15,
-      0.16,
-      flowers[(i * 3) % flowers.length]
-    )
-  }
+  leafyShrub(
+    k,
+    [x, y - high / 2, z],
+    wide,
+    high,
+    { core: '#3f5a2f', tints: ['#5a7b3c', '#b8446a', '#4c6d35', '#b23a35', '#6a8a48', '#8f3f78'] },
+    { seed: Math.round(x * 13 + y * 7), sides: 5, size: 0.17, cards: 26 }
+  )
 }
 
 export function warkworthHouse(k: Kit, site: Feature) {
@@ -116,7 +111,7 @@ export function warkworthHouse(k: Kit, site: Feature) {
     if (i === 1) return
     gutter(k, w, low - 0.01, over, dark)
     for (let x = 0.3; x < w; x += 0.62) k.box(x, low - 0.17, 0.17, 0.11, 0.24, 0.32, dark)
-    k.box(w / 2, low - 0.31, 0.03, w, 0.07, 0.07, 'stone:#bfae98')
+    k.box(w / 2, low - 0.31, 0.03, w, 0.07, 0.07, 'render:#c9baa5')
     if (i === 0 || i === 3 || i === 6) downpipe(k, w - 0.3, 0, low - 0.1, dark)
     if (i === 2) {
       for (const s of [-1, 1]) {
@@ -152,7 +147,7 @@ export function warkworthHouse(k: Kit, site: Feature) {
           [5.02, 0.14, 0.12],
           [7.06, 0.09, 0.08],
         ])
-          k.box(w / 2, y, d / 2 - 0.01, w + d * 0.8, h, d, 'stone:#d5c6b4')
+          k.box(w / 2, y, d / 2 - 0.01, w + d * 0.8, h, d, 'render:#ddd0be')
         gutter(k, w, low - 0.01, 0.3, dark, 0.14)
         for (const x of i === 1 ? [0.2, 0.8, 1.4] : [0.45]) k.box(x, low - 0.16, 0.13, 0.1, 0.22, 0.24, dark)
         if (i === 1) posy(k, w / 2, 1.7, 0.2, 1.15, n ? 0.62 : 0.42)
@@ -233,17 +228,17 @@ export function warkworthHouse(k: Kit, site: Feature) {
   // Stone steps between low walls, up from the pavement.
   const [x, z] = f.map([middle, front])
   k.at(x, 0, z, yaw, () => {
-    k.box(0, floor / 2 - 0.1, 0.3, 2, floor + 0.2 - 0.02, 0.62, 'stone:#bdb1a0')
+    k.box(0, floor / 2 - 0.1, 0.3, 2, floor + 0.2 - 0.02, 0.62, 'render:#c4b9a8')
     for (let i = 1; i < 6; i++) {
       const y = floor - i * 0.185
-      k.box(0, y / 2 - 0.15, 0.6 + i * 0.26 - 0.13, 1.72, y + 0.3, 0.27, 'stone:#c6baa8')
-      k.box(0, y - 0.02, 0.6 + i * 0.26 - 0.11, 1.74, 0.05, 0.29, 'stone:#d0c5b4')
+      k.box(0, y / 2 - 0.15, 0.6 + i * 0.26 - 0.13, 1.72, y + 0.3, 0.27, 'render:#c9beae')
+      k.box(0, y - 0.02, 0.6 + i * 0.26 - 0.11, 1.74, 0.05, 0.29, 'render:#d6ccbc')
     }
     for (const s of [-1, 1]) {
       for (let i = 0; i < 4; i++)
-        k.box(s * 0.98, 0.52 - i * 0.12 + 0.1, 0.25 + i * 0.36, 0.22, 1.5 - i * 0.24, 0.37, 'stone:#b8aa97')
-      k.box(s * 1.05, 0.5, 1.7, 0.36, 1.5, 0.36, 'stone:#bcae9b')
-      k.box(s * 1.05, 1.28, 1.7, 0.44, 0.1, 0.44, 'stone:#c9bcaa')
+        k.box(s * 0.98, 0.52 - i * 0.12 + 0.1, 0.25 + i * 0.36, 0.22, 1.5 - i * 0.24, 0.37, 'render:#c6baa8')
+      k.box(s * 1.05, 0.5, 1.7, 0.36, 1.5, 0.36, 'render:#c8bcaa')
+      k.box(s * 1.05, 1.28, 1.7, 0.44, 0.1, 0.44, 'render:#d6caba')
       posy(k, s * 0.72, 1.38, 0.55, 0.55, 0.4)
     }
   })

@@ -40,7 +40,7 @@ import { bays, kerbs, laburnum, lines, mouths, street } from './plans/warkworthS
 // https://www.geograph.org.uk/photo/710694 (22 February 2008), No. 42 and the other name
 const edges = kerbs[street]
 const open = { [-1]: kerbOf(edges[-1], mouths[-1], []), 1: kerbOf(edges[1], mouths[1], []) }
-const red = 'clay:#a5563f',
+const red = 'clay:#96553f',
   white = 'enamel:#ece9df',
   green = 'enamel:#1d5c4b',
   oldBrick = 'gault:#a99c80'
@@ -61,10 +61,14 @@ function* fronts(k: Kit) {
         for (const s of [-1, 1]) {
           const x = door + s * stairs.side
           for (let j = 0; j < 4; j++) {
-            const top = stairs.floor + 0.3 - j * 0.27
+            const top = stairs.floor + 0.12 - j * 0.27
             k.box(x, top / 2 - 0.15, 0.22 + j * 0.44, stairs.thick, top + 0.3, 0.45, tint)
-            k.box(x, top + 0.02, 0.22 + j * 0.44, stairs.thick + 0.06, 0.05, 0.46, tint)
           }
+          // Its top slopes with the steps.
+          const slope = Math.atan2(0.27, 0.44),
+            long = 1.8 / Math.cos(slope)
+          k.box(x, stairs.floor - 0.27, 0.9, stairs.thick + 0.02, 0.42, long, tint, slope)
+          k.box(x, stairs.floor - 0.02, 0.9, stairs.thick + 0.08, 0.06, long, tint, slope)
           k.box(x, 0.42, stairs.out - 0.13, 0.27, 1.35, 0.27, tint)
           k.box(x, 1.12, stairs.out - 0.13, 0.35, 0.09, 0.35, tint)
         }
@@ -83,7 +87,7 @@ function* fronts(k: Kit) {
 function centrepiece(k: Kit) {
   const { l, w, row, door, bay } = terraceHomes[11],
     eaves = row.high,
-    top = 14.02
+    top = 13.8
   const course = (x: number, y: number, wide: number, high = 0.13) => block(k, x, y, 0.006, wide, high, 0.035, red)
   rigid(k, levelOf(row.id), () =>
     wall(k, row.f.map([l, row.wall]), row.f.map([l + w, row.wall]), () => {
@@ -107,14 +111,16 @@ function centrepiece(k: Kit) {
         })
       })
       // Gable: a course at its foot, one at the window and two along the verges.
-      course(w / 2, eaves + 0.32, w - 0.5)
+      course(w / 2, eaves - 0.1, w - 0.3)
+      k.box(w / 2, eaves + 0.05, 0.05, w - 0.5, 0.07, 0.1, 'stone:#c2b596')
+      course(w / 2, 10.27, hoods[1].x - hoods[0].x - 1.36)
       const rise = top - eaves - 0.1,
         slant = Math.atan2(rise, w / 2),
-        light = { x: w / 2, sill: 11.85, w: 0.78, h: 1.2, arch: 0.39 }
+        light = { x: w / 2, sill: 11.35, w: 0.66, h: 0.94, arch: 0.33 }
       const half = (y: number) => ((top - y) / rise) * (w / 2) - 0.5
       for (const s of [-1, 1]) {
-        const reach = half(12.55)
-        course(w / 2 + (s * (reach + 0.5)) / 2, 12.55, reach - 0.5)
+        const reach = half(light.sill + 0.61)
+        course(w / 2 + (s * (reach + 0.42)) / 2, light.sill + 0.61, reach - 0.42)
         for (const [drop, high] of [
           [0.42, 0.14],
           [0.72, 0.07],
@@ -126,11 +132,12 @@ function centrepiece(k: Kit) {
           )
         }
       }
-      tinted(k, red, (tint) => k.at(0, 0, 0.03, 0, () => gauged(k, light, tint, 0.2)))
+      // Red bricks at the crown and the feet of its pale arch
+      block(k, w / 2, light.sill + 1.12, 0.006, 0.17, 0.3, 0.05, red)
+      for (const s of [-1, 1]) block(k, w / 2 + s * 0.44, light.sill + 0.69, 0.006, 0.22, 0.15, 0.045, red)
       plate(k, outline(light), [], white, 0.03)
-      plate(k, outline({ ...light, sill: light.sill + 0.07, w: 0.64, h: 1.06, arch: 0.32 }), [], darkGlass, 0.036)
-      k.box(w / 2, light.sill + 0.68, 0.045, 0.66, 0.05, 0.03, white)
-      k.box(w / 2, light.sill - 0.04, 0.06, 0.98, 0.09, 0.14, 'stone:#cfc4ad')
+      plate(k, outline({ ...light, sill: light.sill + 0.06, w: 0.54, h: 0.82, arch: 0.27 }), [], darkGlass, 0.036)
+            k.box(w / 2, light.sill - 0.04, 0.06, 0.82, 0.09, 0.14, 'stone:#cfc4ad')
     })
   )
 }
@@ -167,6 +174,21 @@ function gasLamp(k: Kit, [x, z]: Vec2) {
 const quad = (f: typeof north, l: number, near: number, r: number, far: number): Vec2[] =>
   ([[l, near], [r, near], [r, far], [l, far]] as Vec2[]).map((p) => f.map(p))
 
+/** Ground between the kerbs at the mouth of Mud Lane */
+const apron: Vec2[] = [
+  [831.6, -54.4],
+  [839.4, -61.4],
+  [843.4, -60.6],
+  [846, -66],
+  [842.2, -72.6],
+  [838.9, -66.8],
+  [833.4, -69.4],
+  [831.4, -71.9],
+  [829.2, -72.6],
+  [831.2, -67.6],
+  [826.9, -59.2],
+]
+
 export default {
   ribbon(k, f, index, section) {
     if (!index) kerbMarks(k, f.id, edges, lines, bays, open)
@@ -192,6 +214,7 @@ export default {
       tarmac
     )
     pave(k, quad(yard, 22.35, 13.5, 24.4, 17.8), 0.008, tarmac)
+    pave(k, apron, -0.015, tarmac)
     pave(k, quad(yard, 19.95, 6.2, 23.1, 13.4), 0.014, '#5b4d3c')
     yield
     yield* fronts(k)
