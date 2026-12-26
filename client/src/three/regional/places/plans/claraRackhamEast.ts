@@ -68,7 +68,7 @@ export const bricks: Vec2[][] = [
 /** Boards between that wall and the ends of the two gardens. */
 export const boards: Vec2[][] = [
   [before(one, 5.85, -26.8), before(one, 6.2, -26.8)],
-  [before(three, 0.6, -18), before(three, 0.16, -18)],
+  [before(three, 0.6, -18), before(three, 0.44, -18)],
 ]
 
 export default {
