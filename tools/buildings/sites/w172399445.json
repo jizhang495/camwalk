@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "St Clement’s Church",
+      "source": "https://commons.wikimedia.org/wiki/File:St_Clement%27s_Church,_Cambridge_2024-03-14_(1).jpg",
+      "windows": "The photograph of 14 March 2024 shows the cement-faced west tower with its red door, a pointed west window, belfry lights and pinnacles between two aisles. Photographs of 27 and 28 April 2024 show the thirteenth-century south door and the north side, and one of 5 October 2020 the brick chancel. https://www.geograph.org.uk/photo/7795879 https://www.geograph.org.uk/photo/7797464 https://www.geograph.org.uk/photo/6964085"
+    }
+  ],
+  "issues": [
+    "Tower, parapets and roofs follow the 2022 lidar surface, which gives a tower about 4 m wide. The heights of the pinnacles, the chancel windows and the blocked east windows of the aisles are estimates.",
+    "The north vestry of 1866 is not on the map and is left out."
+  ]
+}
