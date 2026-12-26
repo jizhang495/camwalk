@@ -25,7 +25,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/709765
 // No photograph shows the long front to the park. Its four bays are an estimate, and heights
 // follow the 2022 surface.
-const brick = 'stock:#dcd9c8',
+const brick = 'stock:#d6d6cc',
   roof = coat('slate:#75787a'),
   eaves = 6.3,
   ridge = 8.05,

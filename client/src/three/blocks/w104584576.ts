@@ -16,7 +16,7 @@ import type { BuildingDetail } from './types'
 const sides = [-1, 1],
   tar = 'matte:#29292c',
   tones = ['matte:#2c2c30', 'matte:#252528', 'matte:#303033'],
-  felt = coat('felt:#7b7e77'),
+  felt = coat('felt:#5d605a'),
   eaves = 2.3,
   ridge = 4.02,
   course = 0.155
@@ -127,7 +127,7 @@ export default {
   name: 'Christ’s Pieces Park Store',
   view: [457.6, -302.2, 462.6, -311.3, 2],
   wall: tar,
-  roof: 'matte:#7b7e77',
+  roof: 'matte:#5d605a',
   mass(k, site) {
     elevation(k, site, a, b, (w, base, grade) => doors(k, { w, base, grade }))
     elevation(k, site, b, c, (w, base, grade) => boards(k, { w, base, grade }, true))
@@ -162,7 +162,7 @@ export default {
       for (const u of [-o, long + o])
         strip(k, spot(u, v, low - 0.03), spot(u, deep / 2, ridge - 0.03), 0.12, 0.03, tar)
     }
-    strip(k, spot(-o, deep / 2, ridge + 0.02), spot(long + o, deep / 2, ridge + 0.02), 0.05, 0.3, '#6d7069')
+    strip(k, spot(-o, deep / 2, ridge + 0.02), spot(long + o, deep / 2, ridge + 0.02), 0.05, 0.3, '#555850')
     if (k.scope === 'district') lamp(k)
     return true
   },

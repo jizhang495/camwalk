@@ -29,8 +29,8 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/6768061
 // The wings behind follow the 2022 surface, their windows are estimates.
 const sides = [-1, 1],
-  stucco = 'plaster:#e9dcc0',
-  trim = '#e6dabd',
+  stucco = '#dccfb0',
+  trim = '#e6dbc0',
   jet = 'enamel:#1d1b1c',
   sashBlack = '#23252a',
   gold = '#c39a54',
@@ -179,7 +179,15 @@ function ground(k: Kit, { w, base, grade }: Face) {
     )
   }
   k.box(0, base0 + 0.03, 0.19, w - 0.02, 0.06, 0.06, jet)
-  bowedName(k, 'THE KING STREET RUN', [0, base0 + 0.12, 0.186], 7.7, 1.08, (x) => crest(x) - base0 - 0.3)
+  bowedName(
+    k,
+    'THE KING STREET RUN',
+    [0, base0 + 0.12, 0.186],
+    7.7,
+    1.08,
+    (x) => crest(x) - base0 - 0.3,
+    '#1d1b1c'
+  )
   for (const s of sides) {
     k.cyl(s * 5.5, 2.87, 0.185, 0.2, 0.2, 0.012, gold, 20, Math.PI / 2)
     k.cyl(s * 5.5, 2.87, 0.187, 0.17, 0.17, 0.014, jet, 20, Math.PI / 2)

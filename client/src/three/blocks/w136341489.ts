@@ -36,9 +36,10 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/7954702
 // The back of the range is an estimate from the 2022 surface.
 const sides = [-1, 1],
-  rubbed = ['brick:#e08a5c', 'brick:#d67a4e', 'brick:#e6986a', 'brick:#cc7049'],
-  dark = ['brick:#b0634c', 'brick:#9c5443', 'brick:#bd7257'],
-  sill = '#2c2b29'
+  rubbed = ['brick:#ffd9c0', 'brick:#f0c4aa', 'brick:#ffe4d2', 'brick:#e6b498'],
+  dark = ['brick:#d0a393', 'brick:#b98d7f', 'brick:#dbb3a4'],
+  sill = '#2c2b29',
+  stone = '#bd9f7a'
 
 const windows = [-7.65, -1.75, 3.2, 8.3],
   doors = [-4.7, 6.2],
@@ -78,12 +79,12 @@ function gothic(k: Kit, { x, sill: y, w, h }: Hole) {
   for (let i = 0; i < 3; i++) {
     const c = x + (i - 1) * each,
       half = each / 2 - 0.045,
-      spring = y + h - 0.3
+      spring = y + h - 0.21
     // Frame of one light, cut to a blunt point.
     const head: Vec2[] = []
     for (let j = 0; j <= 8; j++) {
       const t = 1 - j / 4
-      head.push([c + t * half, spring + 0.22 * (1 - Math.abs(t) ** 2.2)])
+      head.push([c + t * half, spring + 0.13 * (1 - Math.abs(t) ** 1.9)])
     }
     plate(
       k,
@@ -145,8 +146,8 @@ function tablet(k: Kit, x: number, lines: Line[], tones: string[]) {
     h = 0.98,
     arch = 0.13,
     ring = outline({ x, sill: y, w, h, arch })
-  plate(k, ring, [], 'sandstone:#cfae86', -0.07)
-  inscription(k, x, y + h / 2 - 0.02, -0.066, w - 0.04, h - 0.13, '#2e2a26', lines)
+  plate(k, ring, [], stone, -0.07)
+  inscription(k, x, y + h / 2 - 0.02, -0.066, w - 0.04, h - 0.13, '#3a332b', stone, lines)
   for (const s of sides)
     for (let i = 0; i < 11; i++) {
       const wide = i % 2 ? 0.13 : 0.24
@@ -263,7 +264,7 @@ function gable(k: Kit, { w, base }: Face, ring: Vec2[]) {
       [from, high],
     ],
     [],
-    'stock:#d8b290'
+    'stock:#dcc8b4'
   )
   plate(k, [[from, high], [to, high], ...top], [], gault)
   // Traces of the painted words, as far as the 2017 and 2024 photographs show them.

@@ -46,16 +46,17 @@ import type { BuildingDetail } from './types'
 // The party lines are estimates from the photographs, the roofs follow the 2022 surface.
 const sides = [-1, 1],
   yellow = 'stock:#f4f1d4',
-  pink = 'stock:#f3cdb4',
-  redTile = 'plain:#7a4b3b',
-  brownTile = 'plain:#6b4c3d',
-  wingTile = 'plain:#8b4d3b',
+  pink = 'stock:#f2dccb',
+  redTile = 'plain:#7c5944',
+  brownTile = 'plain:#6e5644',
+  wingTile = 'plain:#8a5d47',
   slate = 'slate:#6f747b',
   felt = 'felt:#66686a',
   bronze = '#43322a',
-  doorBlue = '#2b4a8c',
+  doorBlue = '#27427f',
   oxblood = 'enamel:#7c1f28',
-  navy = 'enamel:#1f2d50'
+  navy = 'enamel:#1f2d50',
+  shopWhite = '#d9d3c4'
 
 // A place is given by its distance along the street front from the pub, and by its depth.
 const east: Vec2 = [523.1, -364.1],
@@ -154,10 +155,10 @@ const fronts: Front[] = [
     eaves: 5.3,
     tile: redTile,
     windows: [sash(-1.3), sash(1.3)],
-    board: 'enamel:#33507f',
+    board: 'enamel:#475a7c',
     shop: (l, r) => ({
       l: l + 0.08,
-      paint: 'enamel:#33507f',
+      paint: 'enamel:#475a7c',
       parts: [
         { to: l + 0.32, kind: 'pier' },
         { to: l + 1.24, kind: 'door' },
@@ -177,10 +178,10 @@ const fronts: Front[] = [
     eaves: 5.3,
     tile: redTile,
     windows: [sash(-1.25), sash(1.25)],
-    board: joinery,
+    board: shopWhite,
     shop: (l, r) => ({
       l: l + 0.1,
-      paint: joinery,
+      paint: shopWhite,
       parts: [
         { to: l + 0.34, kind: 'pier', paint: oxblood },
         { to: l + 2.1, kind: 'glass', sill: 0.52 },
@@ -203,10 +204,10 @@ const fronts: Front[] = [
     eaves: 5.55,
     tile: oldTile,
     windows: [sash(-1.15, 1.08, 1.5, 3.45), sash(1.15, 1.08, 1.5, 3.45)],
-    board: joinery,
+    board: shopWhite,
     shop: (l, r) => ({
       l: l + 0.1,
-      paint: joinery,
+      paint: shopWhite,
       parts: [
         { to: l + 0.36, kind: 'pier', paint: oxblood },
         { to: r - 1.75, kind: 'glass', sill: 0.48, lights: 2 },
@@ -253,10 +254,10 @@ const fronts: Front[] = [
     eaves: 5.35,
     tile: redTile,
     windows: [sash(-1.05, 0.98, 1.4), sash(1.12, 0.98, 1.4)],
-    board: joinery,
+    board: shopWhite,
     shop: (l, r) => ({
       l: l + 0.12,
-      paint: joinery,
+      paint: shopWhite,
       parts: [
         { to: l + 0.32, kind: 'pier' },
         { to: l + 1.2, kind: 'door' },
@@ -312,7 +313,7 @@ const fronts: Front[] = [
     board: navy,
     shop: (l, r) => ({
       l: l + 0.12,
-      paint: joinery,
+      paint: shopWhite,
       parts: [
         { to: l + 0.36, kind: 'pier' },
         { to: l + 1.26, kind: 'door' },
@@ -337,7 +338,7 @@ const fronts: Front[] = [
             0.66,
             0.15,
             text,
-            'transparent',
+            '#efede6',
             '#2b2f3a',
             (s * Math.PI) / 2,
             {

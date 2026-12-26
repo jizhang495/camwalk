@@ -30,7 +30,7 @@ export function sheetSign(
   }
 }
 
-/** Centred lines on a transparent ground, each with its own share of the height. */
+/** Centred lines on a slab of one colour, each with its own share of the height. */
 export function inscription(
   k: Kit,
   x: number,
@@ -39,29 +39,24 @@ export function inscription(
   w: number,
   h: number,
   ink: string,
+  slab: string,
   lines: [text: string, size?: number, italic?: boolean][]
 ) {
-  sheetSign(
-    k,
-    [x, y, z],
-    w,
-    h,
-    900,
-    (ctx, width, height) => {
-      ctx.fillStyle = ink
-      ctx.textAlign = 'center'
-      ctx.textBaseline = 'middle'
-      const total = lines.reduce((s, [, size = 1]) => s + size, 0)
-      let from = 0
-      for (const [text, size = 1, italic] of lines) {
-        const step = (height * size) / total
-        ctx.font = (italic ? 'italic ' : '') + '700 ' + step * 0.74 + 'px "Bodoni MT",Didot,Georgia,serif'
-        ctx.fillText(text, width / 2, from + step / 2, width * 0.97)
-        from += step
-      }
-    },
-    { clear: true }
-  )
+  sheetSign(k, [x, y, z], w, h, 1100, (ctx, width, height) => {
+    ctx.fillStyle = slab
+    ctx.fillRect(0, 0, width, height)
+    ctx.fillStyle = ink
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    const total = lines.reduce((s, [, size = 1]) => s + size, 0)
+    let from = 0
+    for (const [text, size = 1, italic] of lines) {
+      const step = (height * size) / total
+      ctx.font = (italic ? 'italic ' : '') + '700 ' + step * 0.74 + 'px "Bodoni MT",Didot,Georgia,serif'
+      ctx.fillText(text, width / 2, from + step / 2, width * 0.97)
+      from += step
+    }
+  })
 }
 
 /** The bowed name over the door of the King Street Run: red letters with a white edge. */
@@ -72,7 +67,8 @@ export function bowedName(
   w: number,
   h: number,
   /** Height of a letter at a distance from the middle, in metres. */
-  tall: (x: number) => number
+  tall: (x: number) => number,
+  board: string
 ) {
   sheetSign(
     k,
@@ -90,6 +86,14 @@ export function bowedName(
         // Letters grow wider as well as taller towards the middle.
         spread = (width - 16) / run.reduce((s, n) => s + n, 0),
         cap = Math.abs(ctx.measureText('E').actualBoundingBoxAscent) || size * 0.7
+      // The board behind the letters, up to its bowed edge.
+      ctx.fillStyle = board
+      ctx.beginPath()
+      ctx.moveTo(0, height)
+      for (let i = 0; i <= 60; i++)
+        ctx.lineTo((width * i) / 60, height - (tall(w * (i / 60 - 0.5)) + 0.13) * px)
+      ctx.lineTo(width, height)
+      ctx.fill()
       let from = 8
       ;[...words].forEach((c, i) => {
         const wide = run[i] * spread,
