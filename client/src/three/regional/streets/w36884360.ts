@@ -513,6 +513,88 @@ export default {
       15,
       5.2
     ),
+    // Four homes between number 256 and the corner of Vinery Road, in two pairs with a hipped wing each.
+    // Roofs, wings and rooms behind follow the height survey. The red tiles and the pink render of the
+    // left one are at the edge of https://www.geograph.org.uk/photo/7928845 (21 August 2024). Windows,
+    // doors, gardens and the other colours are estimates. Their numbers were not found.
+    fenced(
+      {
+        ...winged,
+        setBack: 2.7,
+        depth: 5.6,
+        ridge: 7.8,
+        homes: [
+          [
+            'w430376397',
+            'R',
+            {
+              wall: 'render:#dcc3ae',
+              door: 0.5,
+              add: [
+                wing(1.5, 5.1, 2.75, 6.8, [[0.5, 1.5, 3]], [[0.5, 1.5, 3]]),
+                { at: [0, 2.2, 5.6, 8.2], wing: { eaves: 5.3, ridge: 6.4, roof: 'hip', walls: { rear: { upper: [[0.5, 0.9, 2]] }, left: {}, right: {} } } },
+                room(2.4, 5.6, 5.6, 7.6, [2.9, 3.7]),
+              ],
+              garden: 'fence',
+              drive: 'front',
+              paint: '#4c2b26',
+            },
+          ],
+          [
+            'w133269107',
+            'L',
+            {
+              wall: 'render:#e6dfd0',
+              door: 0.5,
+              add: [wing(1.7, 5.3, 2.75, 6.7, [[0.5, 1.5, 3]], [[0.5, 1.3, 2]]), room(0.4, 5.4, 5.6, 6.8, [2.9, 3.6])],
+              garden: 'wall',
+              gardenWall: red,
+              drive: 'front',
+              paint: '#e6e3da',
+            },
+          ],
+        ],
+      },
+      14,
+      6.2
+    ),
+    fenced(
+      {
+        ...winged,
+        setBack: 2.7,
+        depth: 5.6,
+        ridge: 7.8,
+        homes: [
+          [
+            'w430376392',
+            'R',
+            {
+              wall: 'render:#e9e4d8',
+              add: [
+                wing(0, 3.4, 2.75, 6.7, [[0.5, 1.4, 3]], [[0.5, 1.4, 3]]),
+                { at: [0.2, 4.4, 5.6, 9.4], wing: { eaves: 4.9, ridge: 5.5, roof: 'hip', walls: { rear: { upper: [[0.5, 1.1, 2]], door: 0.4 }, left: {}, right: {} } } },
+              ],
+              garden: 'fence',
+              drive: 'front',
+              paint: '#35506b',
+            },
+          ],
+          [
+            'w133269103',
+            'L',
+            {
+              wall: 'render:#e4d8c3',
+              add: [wing(1.8, 5.2, 2.75, 6.8, [[0.5, 1.5, 3]], [[0.5, 1.3, 2]]), room(0.4, 4.6, 5.6, 6.7, [2.9, 3.5])],
+              garden: 'hedge',
+              drive: 'front',
+              paint: '#7b2620',
+            },
+          ],
+        ],
+      },
+      14,
+      5.2
+    ),
     // 266 and 264. The left one has a white bay upstairs, over a brown apron.
     fenced(
       {
