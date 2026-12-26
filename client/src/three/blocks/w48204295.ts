@@ -310,7 +310,7 @@ const row: BuildingDetail = {
   id: 'w48204295',
   name: 'York Street Medical Practice',
   aliases: ['York Street Surgery'],
-  view: [1580.9, -317.6, 1589.5, -317.2, 2.4],
+  view: [1575.4, -314.2, 1585.8, -328.2, 2.8],
   wall: 'brick:#8e6d58',
   roof: 'slate:#563b2f',
   mass(k: Kit, b: Feature) {
