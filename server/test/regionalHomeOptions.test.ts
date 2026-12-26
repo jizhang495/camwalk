@@ -172,6 +172,16 @@ test('Two homes share a hood, a bay front and a gable over their party wall', ()
   assert.deepEqual([left.r, right.l, left.shared, right.shared], [a.wide, 0, 1, 0])
   near(left.r - left.l, 1.4)
   near(right.r - right.l, 1.4)
+  // At the end of a row a home has its own half, and no less than one door needs.
+  const alone = (wide: number) => {
+    const [{ l, r, shared }] = [
+      smallPorch(pair('LR', 'councilPlain', { porch: 'lean', porchShared: true, porchSize: [wide, 0.7] })[0]),
+    ]
+    assert.equal(shared, undefined)
+    return r - l
+  }
+  near(alone(2.8), 1.4)
+  near(alone(1.3), 1.3)
 
   const bay = { shape: 'canted', storeys: 2, wide: 2.8, out: 0.6, top: 'flat', splay: 'door' } as const
   const gables = [{ shared: true, wide: 5, out: 0.6 }]

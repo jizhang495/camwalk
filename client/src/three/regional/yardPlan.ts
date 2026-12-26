@@ -143,6 +143,7 @@ type Row = {
   parties: number[]
   /** Map X behind each house and at the foot of each garden. */
   rears: number[]
+  /** With one figure more than there are gardens, each is the end of a party line. */
   foot: number | number[]
   /** Party lines that this row leaves to a neighbour or to its own wall. */
   skip?: number[]
@@ -159,6 +160,7 @@ type Row = {
 export function gardenRow({ parties, rears, foot, skip = [], seed, deep = 3, turned }: Row): Yard {
   const yard = { paving: [], edges: [], shrubs: [] } as Required<Pick<Yard, 'paving' | 'edges' | 'shrubs'>>
   const end = (i: number) => (typeof foot === 'number' ? foot : foot[i])
+  const lined = typeof foot !== 'number' && foot.length === parties.length
   const quad = (a: number, b: number, z0: number, z1: number): Vec2[] => [
     [a, z0],
     [b, z0],
@@ -169,9 +171,11 @@ export function gardenRow({ parties, rears, foot, skip = [], seed, deep = 3, tur
     if (skip.includes(i)) return
     // The longer of the two houses hides the start of the fence.
     const near = [rears[i - 1], rears[i]].filter((x) => x !== undefined)
-    const to = end(Math.min(i, rears.length - 1)),
-      way = Math.sign(to - near[0])
-    const from = way > 0 ? Math.min(...near) : Math.max(...near)
+    // It runs on to the end of the longer garden.
+    const ends = lined ? [end(i)] : [i - 1, i].filter((j) => j in rears).map(end),
+      way = Math.sign(ends[0] - near[0])
+    const from = way > 0 ? Math.min(...near) : Math.max(...near),
+      to = way > 0 ? Math.max(...ends) : Math.min(...ends)
     const n = seed + i * 3
     const old = n % 7 === 2
     yard.edges.push({

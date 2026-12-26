@@ -15,6 +15,7 @@ import type { BuildingDetail } from '../../client/src/three/blocks/types'
 import { Kit } from '../../client/src/three/kit'
 import { cycleStore, davySolids, paths, toMap, units } from '../../client/src/three/regional/davyPlan'
 import { frameOf } from '../../client/src/three/regional/solidSpans'
+import { gardenRow } from '../../client/src/three/regional/yardPlan'
 import { crossesWall, streetClear } from '../../client/src/three/streetPlan'
 
 // Two models also draw the service road, the flowers and the trees of the green.
@@ -91,6 +92,33 @@ test('The cycle store of 30A Davy Road holds a walker at its walls and nowhere e
       assert.ok(!streetClear(...at(s * (half - 0.2), v), 0.05), `Open wall at ${s}, ${v}`)
       assert.ok(streetClear(...at(s * (half + 0.45), v), 0.33), `Unseen wall at ${s}, ${v}`)
     }
+})
+
+test('The fence between two gardens runs on to the end of the longer one', () => {
+  const row = (foot: number[], rears: number[]) =>
+    gardenRow({ parties: [0, 6, 12, 18], rears, foot, seed: 1 }).edges!.map(({ line }) => [
+      line[0][0],
+      line[1][0],
+    ])
+  assert.deepEqual(row([-20, -27, -21], [-6, -9, -7]), [
+    [-6, -20],
+    [-6, -27],
+    [-7, -27],
+    [-7, -21],
+  ])
+  assert.deepEqual(row([20, 27, 21], [6, 9, 7]), [
+    [6, 20],
+    [6, 27],
+    [7, 27],
+    [7, 21],
+  ])
+  // With a figure for each party line the fence ends there.
+  assert.deepEqual(
+    row([20, 27, 21, 23], [6, 9, 7]).map(([, to]) => to),
+    [20, 27, 21, 23]
+  )
+  // Between the last long garden of Davy Road and the short one beside the house 30A.
+  assert.ok(!streetClear(1779.35, 1140.6))
 })
 
 test('Rails, bins, trees and walls leave the mapped ways open', () => {

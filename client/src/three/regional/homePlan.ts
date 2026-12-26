@@ -1463,12 +1463,15 @@ export function smallPorch(plan: Pick<HomePlan, 'options' | 'door' | 'wide' | 's
   const { options, door, wide, side, joined } = plan
   const { porch, porchSize, porchAt, porchShared, porchFoot } = options
   const usual = { hood: [1.42, 0.74], gable: [1.64, 0.85], lean: [1.56, 0.9], canopy: [1.4, 0.61] }
-  const [w, out] = porchSize ?? usual[porch as keyof typeof usual] ?? [1.4, 0.8]
+  const [full, out] = porchSize ?? usual[porch as keyof typeof usual] ?? [1.4, 0.8]
+  const end = door < wide / 2 ? 0 : 1
+  const pairs = porchShared && (porch === 'lean' || porch === 'hood')
+  // The size covers two doors. Without a neighbour beside its door a home has one half, or what one door needs.
+  const w = pairs && !joined[end] ? Math.max(full / 2, Math.min(full, 1.3)) : full
   const at = porchAt === undefined ? door : side > 0 ? wide * (1 - porchAt) : wide * porchAt
   // Posts and walls leave the door free.
   const half = porchFoot ? Math.max(0.74, w / 2) : w / 2
-  const end = door < wide / 2 ? 0 : 1
-  if (porchShared && joined[end] && (porch === 'lean' || porch === 'hood')) {
+  if (pairs && joined[end]) {
     const off = end ? wide - door : door
     const reach = porchFoot ? Math.max(half, off + 0.62) : porchSize ? half : off + half
     return { l: end ? wide - reach : 0, r: end ? wide : reach, out, shared: end as 0 | 1 }

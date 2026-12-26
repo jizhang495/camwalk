@@ -284,7 +284,8 @@ export type HomeOptions = Extra & {
   porchAt?: number
   /**
    * A `lean` or `hood` porch which runs on to the party wall beside the door, so that two doors side by
-   * side have one roof. `porchSize` is then the width of both halves. Name it for both homes.
+   * side have one roof. `porchSize` is then the width of both halves. Name it for both homes. A home
+   * without a neighbour on that side gets one half.
    */
   porchShared?: boolean
   /** What carries it in place of brackets: two posts, or a wall on the side of the door end, on the far side or on both. */
