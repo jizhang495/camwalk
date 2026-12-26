@@ -91,7 +91,7 @@ export const front: Shrub[] = [
   [2064.8, 232.7, 1, '#6d8f4a'],
   [2056.7, 238.3, 1.03, '#7f9061'],
 ]
-/** Behind the houses, over the fences from the lanes. Nobody can walk up to them. */
+/** Behind the houses, seen over the fences from the lanes. */
 export const back: Shrub[] = [
   [2085.6, 93, 1.6, '#6d8f4a'],
   [2083.7, 78.2, 1.92, '#5d7f45'],
@@ -238,8 +238,10 @@ export const gates: [Vec2, Vec2][] = [
 /** Marker of the hydrant before the wall, and paving beside that of the kit, up to the garage. */
 export const hydrant: Vec2 = [2160.39, 203.77]
 export const apron: Vec2[] = [[2163.91, 203.28], [2165.25, 203.09], [2164.28, 197.78], [2162.95, 198.02]]
+/** Window over the garage of 29, which the kit leaves out: its middle on the front wall. */
+export const window: Vec2 = [2162.806, 198.049]
 export const yaw = 0.1799
-const plan = planted(front, pales)
+const plan = planted([...front, ...back], pales)
 export default {
   bounds: [2040, 66, 2248, 258],
   walls: [

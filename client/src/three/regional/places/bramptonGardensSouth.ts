@@ -1,8 +1,8 @@
 import { rigid, type Kit } from '../../kit'
 import { pickets, shrubs } from '../bramptonGarden'
 import type { Place } from '../placePainters'
-import { along, pave } from '../placeParts'
-import { apron, back, front, gates, hydrant, lattice, pales, piers, yaw } from './plans/bramptonGardensSouth'
+import { along, glazed, pave } from '../placeParts'
+import { apron, back, front, gates, hydrant, lattice, pales, piers, window, yaw } from './plans/bramptonGardensSouth'
 
 const red = 'matte:#6b2f28',
   green = 'matte:#2f6b52',
@@ -49,6 +49,9 @@ const place: Place = {
         })
       )
     for (let i = 0; i < gates.length; i++) leaf(k, i)
+    rigid(k, k.ground(...window), () =>
+      k.at(window[0], 0, window[1], yaw, () => glazed(k, 0, 4, 1.6, 1.15, { frame: '#f0eee6' }))
+    )
     // Cream post with a white plate and a black H.
     rigid(k, k.ground(...hydrant), () =>
       k.at(hydrant[0], 0, hydrant[1], yaw, () => {

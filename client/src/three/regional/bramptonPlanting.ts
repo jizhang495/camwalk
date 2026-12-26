@@ -8,11 +8,16 @@ export type Shrub = [x: number, z: number, size: number, tint: string]
 export type Pale = { line: Vec2[]; tint: string }
 export const paleHigh = 0.95
 
-/** What stops a walker: the pickets, and the middle of every shrub over 1.1 m. */
-export function planted(front: Shrub[], pales: Pale[]) {
-  const walls = pales.map(({ line }, i): NonNullable<PlacePlan['walls']>[number] => ['pales-' + i, line, 0.08, paleHigh])
-  const solids = front
-    .filter(([, , size]) => size > 1.1)
+/** What stops a walker: the pickets, and the middle of every shrub of a metre and more. */
+export function planted(shrubs: Shrub[], pales: Pale[]) {
+  const walls = pales.map(({ line }, i): NonNullable<PlacePlan['walls']>[number] => [
+    'pales-' + i,
+    line,
+    0.08,
+    paleHigh,
+  ])
+  const solids = shrubs
+    .filter(([, , size]) => size > 1)
     .map(([x, z, size], i): NonNullable<PlacePlan['solids']>[number] => [
       'shrub-' + i,
       plot([x, z], 0.4, size * 0.78, size * 0.78),

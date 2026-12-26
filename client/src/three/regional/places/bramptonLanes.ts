@@ -2,8 +2,8 @@ import type { Place } from '../placePainters'
 import { strip } from '../ruralParts'
 
 // Two pale wheel tracks on trodden earth, with grass down the middle and along both sides.
-const earth = 'aggregate:#a79678',
-  worn = 'aggregate:#b9aa8c',
+const earth = 'aggregate:#a3937a',
+  worn = 'aggregate:#b0a083',
   grass = 'grass:#8f9a66'
 
 const place: Place = {

@@ -3,6 +3,7 @@ import type { Vec2 } from '../../../geo'
 import { absolute, type Kit } from '../../kit'
 import type { Place } from '../placePainters'
 import { along, pave } from '../placeParts'
+import { strip } from '../ruralParts'
 import { paintYard } from '../yardParts'
 import { long, onTrack, poles, reach, yard } from './plans/bramptonAllotments'
 
@@ -24,7 +25,8 @@ function crops(k: Kit, a: Vec2, b: Vec2, high: number, wide: number, tint: strin
     const x = a[0] + ((b[0] - a[0]) * i) / n,
       z = a[1] + ((b[1] - a[1]) * i) / n,
       y = k.ground(x, z),
-      by = 0.62 + r(0.6)
+      // The last plant at either end is low.
+      by = i && i < n ? 0.62 + r(0.6) : 0.12
     return [
       [x - u * by, y - 0.03, z - v * by],
       [x + (r() - 0.5) * 0.1, y + high * by, z + (r() - 0.5) * 0.1],
@@ -46,6 +48,13 @@ function crops(k: Kit, a: Vec2, b: Vec2, high: number, wide: number, tint: strin
 }
 
 const place: Place = {
+  // Mown grass, a little worn where barrows pass.
+  ribbon(k, _, i, s) {
+    strip(k, s, -1.5, 1.5, 'grass:#b4c283', -0.016)
+    for (const side of [-1, 1]) strip(k, s, side * 0.36, side * 0.8, 'grass:#b5a877', -0.011)
+    // Bare earth at the gap in the railing.
+    if (!i) strip(k, s, -1.3, 1.3, 'aggregate:#a79678', -0.007, 5 / s.d, 9.5 / s.d)
+  },
   *paint(k) {
     const deep = 6.1,
       pitch = 7
@@ -67,7 +76,15 @@ const place: Place = {
               gap = tall ? 0.95 : 0.62
             absolute(k, () => {
               for (let v = 0.4; v < size - 0.3; v += gap)
-                crops(k, at(0.35, v), at(deep - 0.35 - (r() < 0.3 ? r(2.6) : 0), v), tall ? 0.62 : 0.24, tall ? 0.36 : 0.17, tint, r)
+                crops(
+                  k,
+                  at(0.35, v),
+                  at(deep - 0.35 - (r() < 0.3 ? r(2.6) : 0), v),
+                  tall ? 0.62 : 0.24,
+                  tall ? 0.36 : 0.17,
+                  tint,
+                  r
+                )
             })
           }
           out += size + (r() < 0.25 ? 1.1 : 0.35)

@@ -46,7 +46,7 @@ export const front: Shrub[] = [
   [2139.2, 78.3, 1.53, '#4f7038'],
   [2140.5, 79.1, 1.03, '#8c9a55'],
 ]
-/** Behind the houses, over the fences from the lanes. Nobody can walk up to them. */
+/** Behind the houses, seen over the fences from the lanes. */
 export const back: Shrub[] = [
   [2113.1, 22.5, 1.77, '#5d7f45'],
   [2117.1, 16.9, 2.17, '#6f8a45'],
@@ -108,4 +108,4 @@ export const pales: Pale[] = [
   { line: [[2149.82, 49.43], [2148.55, 52.24], [2151.93, 53.76]], tint: '#96623a' },
   { line: [[2148.44, 52.5], [2147.29, 55.29]], tint: '#96623a' },
 ]
-export default { bounds: [2100, -8, 2210, 94], ...planted(front, pales) } satisfies PlacePlan
+export default { bounds: [2100, -8, 2210, 94], ...planted([...front, ...back], pales) } satisfies PlacePlan
