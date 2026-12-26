@@ -37,7 +37,7 @@ export default {
           kerb: [number, number] = [plan.front + 0.62, plan.front + 0.4],
           [west, east] = [-0.5, plan.end + 0.6]
         for (const [from, to, up] of [
-          [0, 0.45, 0.072],
+          [0, 0.48, 0.072],
           [0.45, 1, 0.06],
         ]) {
           const at = (i: 0 | 1, t: number) => kerb[i] + t * (plan.front - plan.kerb[i] - kerb[i])

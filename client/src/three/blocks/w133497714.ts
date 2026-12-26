@@ -250,7 +250,9 @@ function garage(k: Kit, s: Site) {
   onEdge(k, [end, -apron - 0.2], [wide, -apron - 0.2], (w) => sheet(k, 0, w, fore - 0.1, top, 0, '#cfc9bb'))
   ground(k, 0.02, 'setts:#b3a79a', [wide, -apron], [end, -apron], [end, 0.02], [wide, 0.02])
   // Tarmac from the wall to the mapped pavement.
-  ground(k, 0.05, 'asphalt:#a8a49d', [-0.2, 0], [end + 0.35, 0], [end + 0.35, 1.3], [-0.2, 1.3])
+  const tarmac = 'asphalt:#a8a49d'
+  ground(k, 0.05, tarmac, [-0.2, 0], [end, 0], [end, 1.3], [-0.2, 1.3])
+  ground(k, 0.05, tarmac, [end, -1.45], [end + 0.95, -1.45], [end + 0.95, 1.3], [end, 1.3])
 }
 
 export default {
