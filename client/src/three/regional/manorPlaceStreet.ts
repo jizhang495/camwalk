@@ -29,7 +29,7 @@ const reveal = 'stock:#cdb692',
   pane = 'glass:#3a464d',
   curtain = 'glass:#a9b3ae',
   white = '#e6e6e0',
-  line = '#d6d0c0',
+  line = '#c6beab',
   zinc = '#c3c7c7',
   cap = '#5d5a53',
   felt = 'matte:#84857f',
@@ -235,7 +235,7 @@ function glazing(
   const w = r - l,
     h = high - low
   sheet(k, [l, low, z], [r, low, z], [r, high, z], [l, high, z], pane)
-  if (veil >= 0) {
+  if (veil >= 0 && veil < n) {
     const a = l + (w * veil) / n,
       b = a + (w / n) * 0.9
     sheet(k, [a, low, z + 0.008], [b, low, z + 0.008], [b, high, z + 0.008], [a, high, z + 0.008], curtain)
@@ -332,7 +332,7 @@ export function groundFloor(k: Kit, w: number, base: number, steps: Step[], gate
   // Concrete edge under the upper wall, and the ceiling of the recesses.
   k.box(w / 2, (head + edge) / 2, -0.07, w, edge - head, 0.26, concrete)
   sheet(k, [0, head + 0.01, -0.19], [w, head + 0.01, -0.19], [w, head + 0.01, deep], [0, head + 0.01, deep], concrete)
-  k.box(w / 2, 2.96, 0.012, w, 0.035, 0.05, line)
+  k.box(w / 2, 2.96, 0.012, w, 0.03, 0.045, line)
 }
 
 /** Half the clear width of a gated passage. */

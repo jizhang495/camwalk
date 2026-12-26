@@ -22,7 +22,6 @@ import {
   passage,
   rise,
   tower,
-  whitePipe,
   type Light,
 } from '../regional/manorPlaceStreet'
 import type { BuildingDetail } from './types'
@@ -133,8 +132,8 @@ export default {
       k.box(w - 1.5, 5.88, 0.05, 3.1, 0.07, 0.09, '#dcd6c6')
       k.box(w / 2 + 1.5, 6.0, 0.012, w - 3, 0.12, 0.05, 'stock:#dcc7a2')
       k.cyl(w - 3.05, (5.9 + foot) / 2, 0.08, 0.05, 0.05, 5.9 - foot, '#dcd6c6', 8)
-      k.box(w - 1.5, 2.96, 0.012, 3, 0.035, 0.05, '#d6d0c0')
-      k.sign(w - 0.85, 2.82, 0.03, 1.15, 0.17, 'MANOR STREET', '#e9e7df', '#26282a')
+      k.box(w - 1.5, 2.96, 0.012, 3, 0.03, 0.045, '#c6beab')
+      k.sign(w - 0.85, 2.82, 0.03, 1.15, 0.17, 'MANOR STREET', '#e9e7df', '#26282a', 0, { font: 'Arial' })
       // Two service cabinets stand against the wall.
       k.box(w - 4.6, foot + 0.72, 0.26, 1.25, 1.2, 0.46, '#2f3a33')
       k.box(w - 3, foot + 0.66, 0.24, 0.55, 1.05, 0.42, '#23272a')
@@ -205,7 +204,6 @@ export default {
       ])
       gutter(k, 0, g.w)
       dormer(k, 0.15, 5.2, 4, undefined, 1)
-      whitePipe(k, g.w - 0.12, foot)
     })
     return true
   },
