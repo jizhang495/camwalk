@@ -301,7 +301,7 @@ function shield(k: Kit, u: number, y: number, [a, b, edge]: [string, string, str
 function balcony(k: Kit, grade: (u: number, v: number) => number) {
   const [a, b] = [18.35, 24.2],
     out = 1.35
-  slab(k, [a, b], [-out, 0.25], terrace, 0.1, '#5a5c5e')
+  slab(k, [a + 0.02, b - 0.02], [0.02 - out, 0.25], terrace, 0.1, '#5a5c5e')
   slab(k, [a, b], [-out, -out + 0.1], terrace + 0.02, 0.34, black)
   for (const u of [a + 0.05, (a + b) / 2, b - 0.05])
     slab(k, [u - 0.05, u + 0.05], [-out, 0], terrace - 0.08, 0.26, black)
@@ -361,9 +361,17 @@ function backs(k: Kit, foot: number) {
   })
   // Recessed corner of the east wing with its post.
   const g = wings[2]
-  on(k, at(34.95, 0), at(34.95, 1.7), (w) => panel(k, 0, w, parapet - 0.2, 5.8, 0, flat(cream)))
+  // Boards close it under the slates, at the level of those under the verge.
+  const [inner, outer] = [under(g, 34.95) - 0.13, under(g, g.r) - 0.13]
+  underside(
+    k,
+    [P(34.95, 0, inner), P(g.r, 0, outer), P(g.r, 1.75, outer), P(34.95, 1.75, inner)],
+    dim(aged, 0.8)
+  )
+  on(k, at(34.95, 0), at(34.95, 1.7), (w) => panel(k, 0, w, parapet - 0.2, inner, 0, flat(cream)))
   on(k, at(34.95, 1.7), at(g.r, 1.7), (w) => {
-    panel(k, 0, w, terrace, 5.7, 0, flat(black))
+    panel(k, 0, w, terrace, outer, 0, flat(black))
+    k.tri([0, outer, 0], [w, outer, 0], [0, inner, 0], black)
     lights(k, w / 2, terrace + 0.1, 5.6, w - 0.1, [1, 1], black, { z: 0.01 })
   })
   k.box(g.r - 0.1, (parapet + 5.7) / 2, -0.1, 0.12, 5.75 - parapet, 0.12, black)

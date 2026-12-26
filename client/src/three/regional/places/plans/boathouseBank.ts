@@ -149,6 +149,11 @@ export const court: Vec2[][] = [
     [680.4, -1003.6],
   ],
 ]
+/** Iron rails with a round end which go on from the gate pier of the court. */
+export const rails: [Vec2, Vec2] = [
+  [678.9, -1000.6],
+  [681, -999.6],
+]
 export const gate: [Vec2, Vec2] = [
   [667.6, -1007],
   [668.5, -1006.5],
@@ -234,7 +239,7 @@ export default {
     [716.6, -976.3, 11.3, 7],
     [581.1, -1044.6, 14.6, 9],
   ],
-  walls: [...walls, ['court-gate', gate, 0.1, 1.5]],
+  walls: [...walls, ['court-gate', gate, 0.1, 1.5], ['court-rails', rails, 0.06, 1.4]],
   solids: [
     ...solids,
     ...stands.map((at, i): [string, Quad, number] => ['stand-' + i, stand(at), 0.8]),

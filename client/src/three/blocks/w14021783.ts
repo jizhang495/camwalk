@@ -71,7 +71,7 @@ function windowDoor(k: Kit, x: number) {
   // French window in turquoise with a light over it, under its own hipped hood.
   const [low, transom, top, w] = [deck + 0.06, 5.72, 6.5, 1.42]
   k.at(0, 0, 0.03, 0, () => {
-    k.box(x, (low + top) / 2 + 0.03, -0.05, w + 0.34, top - low + 0.1, 0.1, black)
+    k.box(x, (low + top) / 2 + 0.03, -0.01, w + 0.34, top - low + 0.1, 0.02, black)
     sheet(k, x - w / 2, x + w / 2, low, top, 0.004, teal)
     lights(k, x, transom + 0.06, top - 0.04, w - 0.12, [1, 1], teal, {
       z: 0.01,
@@ -93,8 +93,8 @@ function windowDoor(k: Kit, x: number) {
   for (const s of [-1, 1]) {
     const u = x + s * half
     const [a, b, c]: Point[] = [
-      [u, main.eaves - 0.15, 0.02],
-      [u, eave, 0.02],
+      [u, main.eaves - 0.15, 0.01],
+      [u, eave, 0.01],
       [u, eave, -slopeV(eave)],
     ]
     if (s < 0) k.tri(a, b, c, dim(teal, 0.45))
@@ -331,10 +331,10 @@ function rear(k: Kit, foot: number, grade: (u: number, v: number) => number) {
   slope(
     k,
     [
-      [r, low, -9.4],
+      [r, low, -f],
       [r, low, -b],
       [ir, high, -ib],
-      [ir, high, -9.4],
+      [ir, high, -f],
     ],
     tile
   )
@@ -514,18 +514,50 @@ function wing(k: Kit, foot: number, grade: (u: number, v: number) => number) {
       panel(k, 0, 0.5, deck, 5.25, 0, look.brick)
       lights(k, (w + 0.5) / 2, deck + 0.05, 5.2, w - 0.5, [2, 1], teal, { z: 0, edge: 0.08 })
     })
-    on(k, [broad, loggia], [broad, 15], (w) => {
-      panel(k, 0, w, foot, 4.55, 0, look.brick)
-      k.tri([0, 4.5, 0], [w, 4.5, 0], [0, 5.25, 0], look.brick.tint)
-      for (const x of [3, 6.5, 10]) lights(k, x, 3.45, 4.3, 1.2, [2, 1], teal, { z: 0.01 })
-    })
+    // Its top follows the tiles, which fall to the back and bend over the ridge.
+    wall(
+      k,
+      [broad, loggia],
+      [broad, 15],
+      [
+        [0, 5.38],
+        [11.53, 4.91],
+        [12.93, 4.79],
+        [15 - loggia, 4.75],
+      ],
+      look,
+      {
+        base: foot,
+        more: () => {
+          for (const x of [3, 6.5, 10]) lights(k, x, 3.45, 4.3, 1.2, [2, 1], teal, { z: 0.01 })
+        },
+      }
+    )
+    const eave = (v: number, y: number, u = broad + 0.5): Point => [u, y - 0.02, -v]
+    underside(
+      k,
+      [eave(loggia, 5.015), eave(loggia, 5.38, broad), eave(15.5, 4.7, broad), eave(15.5, 4.45)],
+      '#35373a'
+    )
     on(k, [broad, 0], [broad, loggia], (w) => panel(k, 0, w, foot, deck, 0, look.brick))
     on(k, [broad, 15], [-4.09, 15.2], (w) => {
       panel(k, 0, w, foot, 4.35, 0, look.brick)
+      // Beside the gable the wall rises to the tiles.
+      panel(k, 7.1, w, 4.35, 4.61, 0, look.brick)
       lights(k, 8.6, 1.3, 2.5, 1.2, [2, 1], teal, { z: 0.01 })
       pargetting(k, broad - mid)
     })
-    on(k, [-4.09, 15.2], [-6.69, 13.5], (w) => panel(k, 0, w, foot, 4.5, 0, look.brick))
+    wall(
+      k,
+      [-4.09, 15.2],
+      [-6.69, 13.5],
+      [
+        [0, 4.6],
+        [3.106, 5.31],
+      ],
+      look,
+      { base: foot }
+    )
     // White posts and the trussed white soffit of the gable.
     for (const x of [0.12, broad - 0.12]) k.box(x, (deck + 5.2) / 2, -0.12, 0.13, 5.3 - deck, 0.13, white)
     const [e0, e1] = [5.15, 4.45]
@@ -549,7 +581,8 @@ function wing(k: Kit, foot: number, grade: (u: number, v: number) => number) {
       [R0, R1, L1],
       [R0, L1, L0],
       [R1, R2, valley],
-      [R1, valley, [-4.6, e1, -15.6], [-5.5, back, -9.2]],
+      // This side runs on under the rear range, which it meets in a valley.
+      [R1, valley, [-4.6, e1, -15.6], [-7, 5.14, -13.95], [-6.5, back, -9.2]],
     ] as Point[][])
       slope(k, face, tile)
     k.rod(...R0, ...R1, 0.075, ridge, 5)
@@ -611,13 +644,14 @@ function link(k: Kit, foot: number, grade: (u: number, v: number) => number) {
     tile
   )
   k.box(16.9, 5.33, 0.56, 2.4, 0.1, 0.1, black)
+  // The flat ends at the slope of the rear range and at the ridge of the wing behind it.
   slope(
     k,
     [
-      [14.6, 7.06, -2.3],
+      [14.1, 7.06, -2.3],
       [19.9, 7.06, -2.3],
-      [19.9, 7.06, -7.6],
-      [14.6, 7.06, -7.6],
+      [19.9, 7.06, -4.65],
+      [14.1, 7.06, -7.63],
     ],
     flat('#8b9092')
   )

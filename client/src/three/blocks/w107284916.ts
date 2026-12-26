@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { rigid, terrain } from '../kit'
 import { boarding, lights, onPlan, slab, stud, yard } from '../regional/boathouseParts'
-import { hostelRails, hostelWall } from '../regional/boathousePlan'
+import { hostelPorch, hostelRails, hostelWall } from '../regional/boathousePlan'
 import {
   block,
   coat,
@@ -106,7 +106,7 @@ function bay(k: Kit, foot: number) {
 
 function porch(k: Kit, foot: number) {
   // White timber gable on low brick walls. X runs from the left end of its front.
-  const [l, r, f] = [-2.75, -0.32, 0.42]
+  const { l, r, f, back } = hostelPorch
   const w = r - l,
     mid = w / 2
   const [top, ridge] = [2.42, 3.72]
@@ -168,7 +168,7 @@ function porch(k: Kit, foot: number) {
     k.box(mid, 2.86, 0.12, 0.1, 0.03, 0.1, black)
     k.box(mid, 3.12, 0.04, 0.03, 0.03, 0.16, black)
   })
-  on(k, [l, 2.3], [l, f], (d) => {
+  on(k, [l, back], [l, f], (d) => {
     panel(k, 0, d, foot, 0.9, 0, brick)
     panel(k, 0, d, 0.9, top, 0, flat(white))
     for (const x of [0.05, d / 2, d - 0.05]) k.box(x, 1.68, 0.02, 0.09, 1.5, 0.06, white)

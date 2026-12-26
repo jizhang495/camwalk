@@ -12,7 +12,13 @@ import queens from '../../client/src/three/blocks/w14020435'
 import court from '../../client/src/three/blocks/w166260641'
 import ferry from '../../client/src/three/blocks/w179837568'
 import tower from '../../client/src/three/blocks/w204395814'
-import { boathouseSolids, ferryFence, planFrame } from '../../client/src/three/regional/boathousePlan'
+import {
+  boathouseSolids,
+  ferryFence,
+  hostelPorch,
+  peterWalls,
+  planFrame,
+} from '../../client/src/three/regional/boathousePlan'
 import { nearest, streetClear } from '../../client/src/three/streetPlan'
 
 const models = [christs, margaret, queens, caius, peterhouse, court, ferry, tower, hostel]
@@ -101,4 +107,13 @@ test('The fence of Ferry House stops a walker', () => {
   const at = planFrame('ferry')
   assert.ok(!streetClear(...at(1.5, ferryFence.v + 0.42), 0.3))
   assert.ok(streetClear(...at(1.5, ferryFence.v - 1.2), 0.3))
+})
+
+test('Walkers keep to the drawn walls of 28 Ferry Path and Peterhouse', () => {
+  const { l, r, f } = hostelPorch
+  assert.ok(!streetClear(...planFrame('hostel')((l + r) / 2, f + 0.3), 0.25))
+  const { deep, low } = peterWalls,
+    at = planFrame('peterhouse')
+  assert.ok(streetClear(...at(low.r + 0.5, deep + 6), 0.3))
+  assert.ok(!streetClear(...at(low.r, deep + 6), 0.3))
 })

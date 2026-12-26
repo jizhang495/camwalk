@@ -9,6 +9,7 @@ import {
   slab,
   stud,
   taper,
+  underside,
   yard,
   type RailLook,
 } from '../regional/boathouseParts'
@@ -125,7 +126,7 @@ function timberFront(k: Kit) {
   ]
   k.at(split, 0, -face, 0, () => {
     const pale = coat('render:' + white)
-    panel(k, 0, w, deck - 0.3, east.eaves[1], 0, pale)
+    panel(k, 0, w, deck, east.eaves[1], 0, pale)
     k.tri([0, east.eaves[1], 0], [w, east.eaves[1], 0], [mid, east.ridge, 0], pale.tint)
     k.tri([0, east.eaves[1], 0], [mid, east.ridge, 0], [0, east.eaves[0], 0], pale.tint)
     const posts = [0.09, 1.15, 2.58, 3.62, 6.38, 7.42, 8.85, w - 0.09]
@@ -238,13 +239,28 @@ function glassFront(k: Kit) {
   ]) {
     k.at(0, 0, -face, 0, () => {
       const [l, r] = [under(a), under(b)]
-      panel(k, a, b, deck - 0.3, Math.min(l, r), 0, brick, 0, 0.95, 1)
+      panel(k, a, b, deck, Math.min(l, r), 0, brick, 0, 0.95, 1)
       const m = Math.min(l, r)
       k.tri([a, m, 0], [b, m, 0], l > r ? [a, l, 0] : [b, r, 0], brick.tint)
     })
   }
   on(k, [pier[0], face], [pier[0], back], (w) => panel(k, 0, w, deck, under(pier[0]), 0, brick))
   on(k, [pier[1], back], [pier[1], face], (w) => panel(k, 0, w, deck, under(pier[1]), 0, brick))
+  // Boards close the recess under the roof.
+  for (const [a, b] of [
+    [pier[0], west.at],
+    [west.at, pier[1]],
+  ])
+    underside(
+      k,
+      [
+        [a, under(a), 0.05 - face],
+        [b, under(b), 0.05 - face],
+        [b, under(b), -back],
+        [a, under(a), -back],
+      ],
+      '#bfb29b'
+    )
   k.at(0, 0, -back, 0, () => {
     const pane = 'glass:#38444b'
     const [l, r] = pier
@@ -474,7 +490,7 @@ function roofs(k: Kit) {
     const run = Math.hypot(b - a, west.ridge - low),
       turn = Math.atan2(west.ridge - low, b - a)
     k.box(
-      (a + b) / 2 + Math.sin(turn) * 0.13 * Math.sign(b - a) * Math.sign(b - a),
+      (a + b) / 2 + Math.sin(turn) * 0.13 * Math.sign(b - a),
       (low + west.ridge) / 2 - Math.abs(Math.cos(turn)) * 0.15,
       -face + 0.46,
       run,

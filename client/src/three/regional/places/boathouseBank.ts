@@ -6,7 +6,7 @@ import type { Place } from '../placePainters'
 import { tuft } from '../ruralParts'
 import { hoops as cycleHoops } from '../sidgwickFurniture'
 import { paintYard } from '../yardParts'
-import { bed, boat, court, edge, gate, hard, hoops, shelter, yard } from './plans/boathouseBank'
+import { bed, boat, court, edge, gate, hard, hoops, rails, shelter, yard } from './plans/boathouseBank'
 
 // The hard of the boathouses. Seen in:
 //   https://www.geograph.org.uk/photo/5626520 and
@@ -109,8 +109,7 @@ function* paint(k: Kit) {
     k.box(0, 0.78, 0, size - 0.06, 1.44, 0.05, 'matte:#6e4a35')
     for (let i = -2; i < 3; i++) k.box((i * size) / 5.6, 0.78, 0, 0.012, 1.46, 0.056, 'matte:#4a3226')
   })
-  const [from, to] = [court[1][2], [681, -999.6] as Vec2]
-  along(k, [from, to], 3, (size) => {
+  along(k, rails, 3, (size) => {
     for (const y of [0.12, 1.36]) k.box(0, y, 0, size, 0.04, 0.04, 'enamel:#1f2325')
     for (let i = 0; i < 12; i++) k.box((i / 11 - 0.5) * size, 0.74, 0, 0.018, 1.24, 0.018, 'enamel:#1f2325')
   })

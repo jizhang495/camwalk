@@ -14,7 +14,7 @@ import {
   yard,
   type RailLook,
 } from '../regional/boathouseParts'
-import { peterStair, peterStep } from '../regional/boathousePlan'
+import { peterStair, peterStep, peterWalls } from '../regional/boathousePlan'
 import {
   coat,
   dim,
@@ -54,9 +54,8 @@ const black = '#23262a',
 const slates = coat('plain:#5a5450'),
   brown = coat('plain:#6d5044')
 const slip = -0.5
-const wide = 12.2,
-  deep = 10.34,
-  floor = 2.86,
+const { wide, deep } = peterWalls
+const floor = 2.86,
   plinth = 0.8
 /** The gabled part of the front, its middle and the depth of the balcony beside it. */
 const part = 7.4,
@@ -435,9 +434,8 @@ function rest(k: Kit, foot: number, grade: (u: number, v: number) => number) {
     for (const v of [2.4, 6.2, 9.8]) lights(k, v, 3.9, 4.98, 1.3, [4, 3], black, { z: 0.03, bar: 0.026 })
   })
   // The two low ranges of 1992 behind and beside it.
-  const front = 6.85,
-    back = 23
-  const [l, m, r] = [-5.65, 0.4, 6.5]
+  const { l, r, front, back } = peterWalls.low,
+    m = 0.4
   const top = 4.72,
     low = 2.95
   roof(k, {

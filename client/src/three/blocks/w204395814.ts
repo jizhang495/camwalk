@@ -119,7 +119,8 @@ function others(k: Kit, foot: number) {
     boards(k, lift, rr, () => [0, w], z)
     k.tri([0, rr, z(rr)], [w, rr, z(rr)], [0, r, z(r)], planks[1])
     k.at(0, 0, z(11.4), 0, () => stud(k, [-0.06, r - 0.02], [w + 0.05, rr - 0.02], 0.18, '#eceae4', 0.06, 0.12))
-    k.at(0, 0, z(5), 0, () => pane(k, 5.4, 6.4, 4.3, 5.3, 1))
+    // The boards lean out towards the foot, so the window stands clear of them at its sill.
+    k.at(0, 0, z(4.3), 0, () => pane(k, 5.4, 6.4, 4.3, 5.3, 1))
   })
   on(k, [8.95, front + 3.1], [8.95, back - 0.2], (w) => panel(k, 0, w, foot, lift, 0, coat('render:' + render)))
   // West side over the low box, then the box itself.

@@ -7,6 +7,7 @@ import { homePlans, planHomes } from '../homePlan'
 import type { HomeRow } from '../homeTypes'
 import type { Place } from '../placePainters'
 import { thicket, tuft } from '../ruralParts'
+import { palings } from '../yardParts'
 import {
   beside,
   board,
@@ -87,43 +88,6 @@ function bollard(k: Kit, [x, z]: Vec2, wide: boolean) {
       k.ball(0, 0.97, 0, 0.066, 0.055, 0.066, iron)
     })
   )
-}
-
-const shade = (tint: string, by: number) =>
-  '#' +
-  [1, 3, 5]
-    .map((i) =>
-      Math.min(255, Math.round(parseInt(tint.slice(i, i + 2), 16) * by))
-        .toString(16)
-        .padStart(2, '0')
-    )
-    .join('')
-
-/** Upright boards between posts, on both sides of their rails. */
-function palings(k: Kit, a: Vec2, b: Vec2, height: number, tint: string) {
-  const tones = [1, 0.92, 1.06, 0.97].map((by) => 'matte:' + shade(tint, by)),
-    dark = 'matte:' + shade(tint, 0.62)
-  let bay = 0
-  along(k, [a, b], 1.83, (size, _, last) => {
-    const n = Math.max(2, Math.round(size / 0.155)),
-      step = size / n
-    k.box(0, height / 2 + 0.02, 0, size, height - 0.12, 0.012, dark)
-    k.box(0, 0.09, 0, size, 0.18, 0.05, 'stone:#a8a297')
-    for (let i = 0; i < n; i++) {
-      const l = i * step - size / 2,
-        r = l + step - 0.008,
-        finish = tones[(i * 3 + (i >> 2) + bay * 5) % 4]
-      for (const side of [-1, 1]) {
-        const z = side * (i % 2 ? 0.026 : 0.014),
-          [from, to] = side > 0 ? [l, r] : [r, l]
-        k.tri([from, 0.17, z], [to, 0.17, z], [to, height, z], finish)
-        k.tri([from, 0.17, z], [to, height, z], [from, height, z], finish)
-      }
-    }
-    for (const x of last ? [-size / 2, size / 2] : [-size / 2])
-      k.box(x, height / 2, 0, 0.1, height + 0.12, 0.1, dark)
-    bay++
-  })
 }
 
 /** Boarded door in a fence, with its posts and latch, seen from the path. */
@@ -320,7 +284,7 @@ function* paint(k: Kit) {
     // Doors stand in gaps between runs of boards.
     const stops = [f.from, ...(f.doors ?? []).flatMap((z) => [z - 0.52, z + 0.52]), f.to]
     for (let i = 0; i < stops.length; i += 2)
-      palings(k, beside(stops[i + 1], line), beside(stops[i], line), f.height, f.tint)
+      palings(k, [beside(stops[i + 1], line), beside(stops[i], line)], f.height, f.tint)
     for (const z of f.doors ?? []) gardenDoor(k, z, f)
     if (f.lattice)
       along(k, [beside(f.to, line), beside(f.from, line)], 1.8, (size) => {
@@ -330,7 +294,7 @@ function* paint(k: Kit) {
       })
     yield
   }
-  palings(k, corner[0], corner[1], 1.65, '#9b7d58')
+  palings(k, corner, 1.65, '#9b7d58')
   for (const [from, to, height] of overgrown) {
     thicket(k, [beside(to, line + 0.75), beside(from, line + 0.75)], 1.1, height, { sprays: 4 })
     yield

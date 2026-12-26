@@ -10,6 +10,7 @@ import {
   slab,
   stud,
   taper,
+  underside,
   yard,
 } from '../regional/boathouseParts'
 import { margaretRack } from '../regional/boathousePlan'
@@ -120,7 +121,7 @@ function wing(
     for (const x of [0.07, w - 0.07]) k.box(x, (sill + low) / 2, 0.02, 0.14, low - sill, 0.05, white)
     for (const [x, y0, y1, pw, across, down] of panes)
       lights(k, x, y0, y1, pw, [across, down], white, {
-        z: 0.012,
+        z: 0.022,
         bar: 0.05,
         edge: 0.07,
         glass: 'glass:#5b6b73',
@@ -204,7 +205,7 @@ function mainRoof(k: Kit) {
   const [low, mid, over] = [
     ring(half, eaves),
     ring(inner, kink),
-    ring([inner[0] + 0.24, inner[1] + 0.24], kink - 0.1),
+    ring([inner[0] + 0.24, inner[1] + 0.24], kink - 0.19),
   ]
   for (let i = 0; i < 4; i++) {
     const j = (i + 1) % 4
@@ -322,23 +323,34 @@ function sides(k: Kit, foot: number, ring: Vec2[], floor: number) {
     right = ring[4]
   on(k, wingBack, [0, 0], (w) => {
     panel(k, 0, w, foot, sill, 0, look.brick, 0, 0.8, 1)
-    boarding(k, 0, w, sill, 5.62, 0.03, white)
+    boarding(k, 0, w, sill, 5.49, 0.03, white)
     for (const x of [2, 4.6, 7.4, 10.2]) lights(k, x, 3.75, 4.95, 1.15, [2, 2], white, { z: 0.045, bar: 0.05 })
   })
   on(k, [wide, 0], right, (w) => {
     panel(k, 0, w, foot, sill, 0, look.brick, 0, 0.8, 1)
-    boarding(k, 0, w, sill, 4.4, 0.03, white)
+    boarding(k, 0, w, sill, 4.62, 0.03, white)
     for (const x of [1.6, 5, 9])
       lights(k, x, 3.2, 4.2, 1.5, [2, 2], white, { z: 0.045, bar: 0.05, glass: 'glass:#5b6b73' })
   })
   // Brick wall of the main block where it stands above the ranges behind.
   on(k, [bay[1] - 0.2, 12.2], [bay[0] - 0.2, 12.2], (w) => panel(k, 0, w, 2, 5.6, 0, look.brick))
+  // Its flat top reaches under the eaves of the main roof.
+  slope(
+    k,
+    [
+      [bay[0] - 0.2, 5.6, -11.8],
+      [bay[1] - 0.2, 5.6, -11.8],
+      [bay[1] - 0.2, 5.6, -12.2],
+      [bay[0] - 0.2, 5.6, -12.2],
+    ],
+    felt
+  )
   on(k, [bay[0], 12.2], [bay[0], 2], (w) => panel(k, 0, w, 5.2, 5.62, 0, look.brick))
   on(k, [bay[1], 2], [bay[1], 12.2], (w) => panel(k, 0, w, 4.4, 5.62, 0, look.brick))
   on(k, right, [bay[1], ring[5][1]], (w) => {
     panel(k, 0, w, foot, sill, 0, look.brick)
-    boarding(k, 0, w, sill, 4.42, 0.02, white)
-    k.tri([0.1, 4.4, 0.02], [w, 4.4, 0.02], [w, 5.1, 0.02], white)
+    boarding(k, 0, w, sill, 4.62, 0.02, white)
+    k.tri([0, 4.6, 0.02], [w, 4.6, 0.02], [w, 5.2, 0.02], white)
   })
   on(k, [bay[0] - 0.2, ring[1][1]], wingBack, (w) => boarding(k, 0, w, 3, 5.42, 0, white))
   on(k, [ring[0][0] + 0.1, ring[0][1]], wingBack, (w) => {
@@ -381,6 +393,18 @@ function sides(k: Kit, foot: number, ring: Vec2[], floor: number) {
   )
   const [a, b, c, e, f] = [6.2, 16.7, 19.7, 3.25, 5.75]
   const mid = (a + b) / 2
+  lid(
+    k,
+    [
+      [a, -12],
+      [b, -12],
+      [b, -c],
+      [a, -c],
+    ],
+    e - 0.02,
+    '#35312d',
+    true
+  )
   slope(
     k,
     [
@@ -426,38 +450,52 @@ function sides(k: Kit, foot: number, ring: Vec2[], floor: number) {
   ])
     k.rod(p[0], e - 0.03, -p[1], q[0], e - 0.03, -q[1], 0.06, '#2f2d2c', 6)
 }
-/** Felt roofs of the two wings with their grey edges. */
+/** Felt roofs of the two wings with their grey edges. Their outer sides follow the walls, which are not square. */
 function wingRoofs(k: Kit, ring: Vec2[]) {
-  const over = 0.35
-  const tops: [Vec2, Vec2][] = [
-    [
-      [-over, 5.52],
-      [bay[0] + 0.1, 5.72],
-    ],
-    [
-      [bay[1] - 0.1, 5.3],
-      [wide + over, 4.62],
-    ],
+  const over = 0.35,
+    deep = 0.2,
+    under = dim(white, 0.7)
+  const [backLeft, backRight] = [ring[1], ring[4]]
+  type Roof = {
+    /** Inner end and outer wall at the front, then the outer wall and the inner end at the back. */
+    corners: [Vec2, Vec2, Vec2, Vec2]
+    height: (u: number) => number
+    side: 1 | -1
+  }
+  const roofs: Roof[] = [
+    {
+      corners: [[bay[0] + 0.1, 0], [0, 0], backLeft, [bay[0] + 0.1, backLeft[1]]],
+      height: (u) => 5.53 + 0.031 * u,
+      side: -1,
+    },
+    {
+      corners: [[bay[1] - 0.1, 0], [wide, 0], backRight, [bay[1] - 0.1, ring[5][1]]],
+      height: (u) => 5.3 - 0.1175 * (u - bay[1] + 0.1),
+      side: 1,
+    },
   ]
-  for (const [[u0, y0], [u1, y1]] of tops) {
-    const back = u0 < 1 ? ring[1][1] : ring[4][1] + 0.1
-    slope(
-      k,
-      [
-        [u0, y0, over],
-        [u1, y1, over],
-        [u1, y1, -back],
-        [u0, y0, -back],
-      ],
-      felt
-    )
-    stud(k, [u0, y0 - 0.1], [u1, y1 - 0.1], 0.2, '#6b7074', over, 0.05)
-    k.at(0, 0, -back - 0.03, 0, () => stud(k, [u0, y0 - 0.1], [u1, y1 - 0.1], 0.2, '#6b7074', 0, 0.05))
-    k.tri([u0, y0 - 0.2, over], [u1, y1 - 0.2, -0.02], [u1, y1 - 0.2, over], dim(white, 0.7))
-    k.tri([u0, y0 - 0.2, over], [u0, y0 - 0.2, -0.02], [u1, y1 - 0.2, -0.02], dim(white, 0.7))
-    const u = u0 < 1 ? u0 : u1,
-      y = u0 < 1 ? y0 : y1
-    k.box(u, y - 0.1, -(back - over) / 2, 0.05, 0.2, back + over, '#6b7074')
+  for (const { corners, height, side } of roofs) {
+    const [a, b, c, d] = corners
+    // Edges of the roof, outside the walls.
+    const [p, q, r, s]: Vec2[] = [
+      [a[0], -over],
+      [b[0] + side * over, -over],
+      [c[0] + side * over, c[1] + 0.1],
+      [d[0], d[1] + 0.1],
+    ]
+    const at = ([u, v]: Vec2, drop = 0): Point => [u, height(u) - drop, -v]
+    slope(k, [at(p), at(q), at(r), at(s)], felt)
+    for (const [m, n, inner, outer] of [
+      [p, q, b, a],
+      [q, r, c, b],
+      [r, s, d, c],
+    ]) {
+      const [from, to] = side > 0 ? [m, n] : [n, m]
+      on(k, from, to, (w) =>
+        stud(k, [0, height(from[0]) - 0.112], [w, height(to[0]) - 0.112], deep, '#6b7074', 0, 0.05)
+      )
+      underside(k, [at(m, deep), at(n, deep), at(inner, deep), at(outer, deep)], under)
+    }
   }
 }
 

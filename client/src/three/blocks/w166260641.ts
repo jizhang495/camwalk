@@ -159,12 +159,14 @@ const houses: House[] = [
 ]
 const rise = ({ l, r, tops }: House) => (tops[1] - tops[0]) / (r - l)
 const above = (h: House, u: number) => h.tops[0] + rise(h) * (u - h.l)
+/** Boards under the verge lie this far below the slates. Glass and piers end just inside them. */
+const lining = 0.17
 
 /** Glass between timber posts from the terrace to the slope of the roof. */
 function glazing(k: Kit, h: House) {
   const { l, r, frame, glass, bays } = h
   const [a, b] = [l + 0.2, r - 0.2]
-  const top = (u: number) => above(h, u) - 0.3
+  const top = (u: number) => above(h, u) - lining + 0.01
   k.at(0, 0, -h.front, 0, () => {
     const m = Math.min(top(a), top(b))
     sheet(k, a, b, 0, m, 0, glass)
@@ -196,7 +198,7 @@ function glazing(k: Kit, h: House) {
       [terrace + 0.05, 5.15],
       [5.68, 7.5],
     ]) {
-      if (head > top(x - wide / 2) || head > top(x + wide / 2)) continue
+      if (head + 0.14 > top(x - wide / 2) || head + 0.14 > top(x + wide / 2)) continue
       for (const s of [-1, 1])
         lights(k, x + (s * wide) / 4, foot, head, wide / 2 - 0.02, [1, 1], frame, {
           z: 0.05,
@@ -217,7 +219,7 @@ function shell(k: Kit, h: House, foot: number, i: number) {
   const d = rise(h) > 0 ? 1 : -1
   // The brick fin at the high side and the narrow pier at the low one.
   const [fin, pier] = d > 0 ? [r, l] : [l, r]
-  const head = (u: number) => above(h, u) - 0.24
+  const head = (u: number) => above(h, u) - lining + 0.01
   const post = (u: number, w: number, out: number) => {
     const [p, q] = [u - w / 2, u + w / 2]
     const tops = Math.min(head(Math.max(l, p)), head(Math.min(r, q)))
@@ -260,10 +262,10 @@ function shell(k: Kit, h: House, foot: number, i: number) {
   underside(
     k,
     [
-      [a, y(a) - 0.17, verge - front],
-      [b, y(b) - 0.17, verge - front],
-      [b, y(b) - 0.17, -front - 0.05],
-      [a, y(a) - 0.17, -front - 0.05],
+      [a, y(a) - lining, verge - front],
+      [b, y(b) - lining, verge - front],
+      [b, y(b) - lining, -front - 0.05],
+      [a, y(a) - lining, -front - 0.05],
     ],
     dim(h.barge, 0.75)
   )

@@ -67,6 +67,8 @@ export const caiusWall: Vec2[] = [
 /** Landing and stair at the end of the Peterhouse balcony, and the step along the west wall. */
 export const peterStair = { from: 12.2, head: 13.95, foot: 16.75, v: 0.87, wide: 1.55 }
 export const peterStep: Box = { u: -0.42, v: 3.15, w: 0.84, d: 7.3 }
+/** Outer walls of the Peterhouse boathouse: the old part, then the two ranges of 1992 behind and beside it. */
+export const peterWalls = { wide: 12.2, deep: 10.34, low: { l: -5.65, r: 6.5, front: 6.85, back: 23 } }
 /** Picket fence before Ferry House with a hedge behind it, from l to r, and the place of its gate. */
 export const ferryFence = { l: -0.3, r: 9.1, v: -1.25, gate: [3.5, 4.7] as Vec2 }
 /** Old brick garden wall which goes on from the fence. */
@@ -91,6 +93,29 @@ export const hostelWall: [Vec2, Vec2] = [
   [-0.4, -5.1],
   [4.75, -5.1],
 ]
+
+/** White porch of 28 Ferry Path in the corner beside its front block: ends and front, up to the wall behind. */
+export const hostelPorch = { l: -2.75, r: -0.32, f: 0.42, back: 2.3 }
+
+/** The map has the Peterhouse boathouse 1.5 m wider than the survey of 2022, so walkers keep to its walls. */
+export const peterRing = (() => {
+  const {
+      wide,
+      deep,
+      low: { l, r, front, back },
+    } = peterWalls,
+    at = planFrame('peterhouse')
+  return [
+    at(0, 0),
+    at(wide, 0),
+    at(wide, deep),
+    at(r, deep),
+    at(r, back),
+    at(l, back),
+    at(l, front),
+    at(0, front),
+  ]
+})()
 
 const box = (id: string, front: Front, { u, v, w, d }: Box, height: number) =>
   solidBox(id, planFrame(front), u, v, w, d, height)
@@ -149,5 +174,16 @@ export const boathouseSolids: Solid[] = [
     1.2
   ),
   ...hostelRails.flatMap((r, i) => line('hostel-rail-' + i, 'hostel', r, 0.22, 1.3)),
+  box(
+    'hostel-porch',
+    'hostel',
+    {
+      u: (hostelPorch.l + hostelPorch.r) / 2,
+      v: (hostelPorch.f + hostelPorch.back) / 2,
+      w: hostelPorch.r - hostelPorch.l,
+      d: hostelPorch.back - hostelPorch.f,
+    },
+    2.4
+  ),
   ...line('hostel-wall', 'hostel', hostelWall, 0.24, 1.2),
 ]

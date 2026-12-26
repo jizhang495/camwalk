@@ -11,6 +11,7 @@ import { fisherCeilings } from './fisherPlan'
 import { crippsCeilings } from './crippsPlan'
 import { timberId, timberJetty, timberRing } from './bridgeRowPlan'
 import { economicsCeilings } from './economicsPlan'
+import { peterRing } from './boathousePlan'
 import { hamiltonsRing } from './hamiltonPlan'
 import { boatRings } from './kimberleyBoatsPlan'
 import { kimberleyRings } from './kimberleyCorners'
@@ -77,7 +78,8 @@ for (const [id, ring] of boatRings) openRings.set(id, ring)
 // The shops of 15 and 16 Bridge Street stand back under two jetties, with a way in to Jordan’s Yard.
 const timber = points(timberId)
 if (timber.length === 6) openRings.set(timberId, timberRing(timber))
-// The Hamiltons are narrower than their outline.
+// The boathouse of Peterhouse and The Hamiltons are narrower than their outlines.
+openRings.set('w14021911', peterRing)
 openRings.set('w166369116', hamiltonsRing)
 // The flats on Davy Road are shallower than their outlines and stand apart from their stores.
 for (const [id, walls] of davyRings) openRings.set(id, walls)
