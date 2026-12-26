@@ -19,6 +19,7 @@ import {
   type Section,
 } from '../regional/castleEndTimber'
 import { rake } from '../regional/northamptonRange'
+import { bays, bulge } from '../regional/storeyPlan'
 import { boardBlack, bowWindow, gauged, hippedDormer, lead } from '../regional/storeyParts'
 import type { BuildingDetail } from './types'
 
@@ -43,6 +44,8 @@ const deep = 5.55,
   eaves = 5,
   ridge = 8.2,
   end = 14.42,
+  /** The street front stops at the corner of number 25. */
+  joint25 = 14.3,
   gable = -18.42,
   porch = -20.27
 const brick = 'brick:#b9ab99',
@@ -84,13 +87,7 @@ function shopfront(k: Kit, f: Front) {
   const foot = f.base,
     head = 2.78,
     sill = 1.32
-  for (const [x0, x1] of [
-    [1.02, 3.38],
-    [4.62, 6.78],
-    [7.9, 10.26],
-    [11.3, 13.44],
-  ])
-    bowWindow(k, { x0, x1, sill, head, foot, bulge: 0.17, panes: 6 }, brick, paint)
+  for (const [x0, x1] of bays) bowWindow(k, { x0, x1, sill, head, foot, bulge, panes: 6 }, brick, paint)
   for (const x of [3.99, 10.78]) {
     const y = f.grade(x) + 0.03,
       h = head - y,
@@ -119,15 +116,15 @@ function shopfront(k: Kit, f: Front) {
 }
 
 function street(k: Kit, f: Front) {
-  plain(k, 0, end, f.base, eaves, 0, brick)
+  plain(k, 0, joint25, f.base, eaves, 0, brick)
   for (const x of [4.05, 10.65]) light(k, x, 3.5, 1.24, 1.22)
   // Closet lights
   for (const x of [6.88, 7.92]) {
     paned(k, x, 4.02, 0.32, 0.5, { cols: 1, rows: 1, frame: paint, f: 0.05 })
   }
   shopfront(k, f)
-  k.box(end / 2, eaves - 0.1, 0.06, end, 0.2, 0.12, boardBlack)
-  gutter(k, -0.05, end, eaves - 0.2, 0.22)
+  k.box(joint25 / 2, eaves - 0.1, 0.06, joint25, 0.2, 0.12, boardBlack)
+  gutter(k, -0.05, joint25, eaves - 0.2, 0.22)
   dormer(k, 4)
   dormer(k, 10.55)
 }

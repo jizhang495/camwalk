@@ -140,7 +140,7 @@ function street(k: Kit, f: Front) {
     if (i) k.box(d.x + 0.62, d.y + 0.12, 0.05, 0.05, 0.24, 0.05, iron)
   })
   // Straight joint between number 26 and the cottages, and an iron tie at the lane
-  k.box(12.25, (foot + eaves) / 2, 0.001, 0.014, eaves - foot, 0.006, '#6f664f')
+  k.box(12.25, (foot + eaves) / 2, 0.004, 0.014, eaves - foot, 0.016, 'stock:#8f8672')
   k.box(0.5, 3.36, 0.03, 0.9, 0.075, 0.05, iron)
   k.box(0.96, 3.34, 0.045, 0.07, 0.44, 0.05, iron)
   // Dentilled brick eaves under a black gutter

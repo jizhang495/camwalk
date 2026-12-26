@@ -13,6 +13,7 @@ import { boatRings } from './kimberleyBoatsPlan'
 import { kimberleyRings } from './kimberleyCorners'
 import { hostel, hostelWidth, house, houseWidth, railedRing } from './parkerCollegePlan'
 import { davyRings } from './davyPlan'
+import { storeyRings } from './storeyPlan'
 import { corrieRings } from './corriePlan'
 import { hawkesRing } from './hawkesPlan'
 import { linnettCeilings, sturtonRings } from './sturtonHallsPlan'
@@ -65,6 +66,8 @@ for (const [id, ring] of kimberleyRings) openRings.set(id, ring)
 for (const [id, ring] of boatRings) openRings.set(id, ring)
 // The flats on Davy Road are shallower than their outlines and stand apart from their stores.
 for (const [id, walls] of davyRings) openRings.set(id, walls)
+// The corner door of 25 Northampton Street cuts its outline, and the shop windows of 21 to 24 bow out.
+for (const [id, walls] of storeyRings) openRings.set(id, walls)
 // The porches of the flats off Corrie Road stand outside their outlines.
 for (const [id, walls] of corrieRings) openRings.set(id, walls)
 

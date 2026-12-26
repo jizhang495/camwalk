@@ -23,10 +23,16 @@ export const planters: [from: number, to: number, out: number][] = [
   [14.55, 19.2, 1.05],
 ]
 export const planterHigh = 0.36
-/** Clipped evergreen left of the door and the golden shrub on the other side. */
-export const clipped: Vec2[] = [side(10.2, 0.6), side(12.8, 0.6)]
-export const golden: Vec2[] = [side(14.95, 0.58), side(17.7, 0.58)]
-export const lowGreen: Vec2[] = [side(17.7, 0.6), side(18.95, 0.6)]
+/** Clipped evergreen left of the door. */
+export const clipped: Vec2[] = [side(10.2, 0.5), side(12.8, 0.5)]
+/** Golden shrub on the other side of the door and lower green beside it: along the wall, width, height. */
+export const golden: [along: number, wide: number, high: number][] = [
+  [15.2, 0.52, 1.35],
+  [16.1, 0.56, 1.45],
+  [17, 0.54, 1.38],
+  [17.85, 0.48, 1.2],
+]
+export const lowGreen: typeof golden = [[18.65, 0.44, 0.95]]
 
 /** Pier on the east side of the drive and the wall that joins it to number 30. */
 export const drivePier = { at: terrace(29.48, 0.17), wide: 0.75, height: 2.9 }
@@ -54,8 +60,8 @@ const plan: PlacePlan = {
       out,
       planterHigh,
     ]),
-    ['clipped', clipped, 1, 2],
-    ['golden', golden, 1, 1.4],
+    ['clipped', clipped, 0.8, 2],
+    ['golden', [side(14.8, 0.55), side(18.9, 0.55)], 0.95, 1.3],
     ['garden-hedge', gardenHedge, 0.8, 1.5],
   ],
   solids: [

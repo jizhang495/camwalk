@@ -169,7 +169,7 @@ export function bowWindow(k: Kit, o: Bow, brick: string, paint: string) {
       k.box(m, (foot + sill) / 2 - 0.03, -0.09, v + 0.015, sill - foot - 0.06, 0.18, brick)
       k.box(m, sill - 0.03, -0.02, v + 0.02, 0.06, 0.14, paint)
       k.box(m, head - 0.04, -0.04, v + 0.01, 0.08, 0.08, paint)
-      k.box(m, sill + tall / 2, -0.07, v, tall, 0.014, 'plateGlass:#8fa2a6')
+      k.box(m, sill + tall / 2, -0.07, v, tall, 0.014, pane)
       // Frosted lower row, as in the views of 2016 and 2018.
       k.box(m, sill + tall / 6, -0.058, v - 0.02, tall / 3, 0.006, '#aeb8b6')
       for (const j of [1, 2]) k.box(m, sill + (tall * j) / 3, -0.045, v, 0.026, 0.04, paint)

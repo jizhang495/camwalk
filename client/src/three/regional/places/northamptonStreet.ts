@@ -4,7 +4,6 @@ import { bush, kerbside, pave } from '../castleEndGround'
 import { pieredWall } from '../gardenIron'
 import type { Place } from '../placePainters'
 import { hedge } from '../placeParts'
-import { thicket } from '../ruralParts'
 import { masonry, stand } from '../yardParts'
 import {
   clipped,
@@ -95,17 +94,19 @@ function* paint(k: Kit) {
     for (const s of [a + 0.11, b - 0.11])
       stand(k, side(s, out / 2), yaw, () => k.box(0, planterHigh / 2 - 0.1, 0, 0.22, planterHigh + 0.2, out, white))
   }
-  hedge(k, clipped, 2, 0.95, '#3f5a36')
+  hedge(k, clipped, 2, 0.72, '#5f8148')
   yield
-  thicket(k, golden, 0.95, 1.4, { core: ['#8f9a45', '#7f8c3e'], tints: ['#c9c65a', '#b9bd52', '#d6d06c'] })
-  thicket(k, lowGreen, 0.8, 0.85, { core: ['#4f6b3c', '#45603a'], tints: ['#6f8d52', '#5f7f48'] })
+  golden.forEach(([s, wide, high], i) =>
+    bush(k, ...side(s, 0.52), wide, high, 41 + i, ['#d9d35c', '#c8c64e', '#e4dd78', '#b5b84a'])
+  )
+  for (const [s, wide, high] of lowGreen) bush(k, ...side(s, 0.52), wide, high, 57)
   yield
 
   // Low wall with piers and a hedge behind it
   pieredWall(k, gardenHedge, { height: 0.55, depth: 0.25, brick: 'brick:#c9bba6', cap: 'brick:#a89c8a', bay: 2.4, proud: 0 })
   const [a, b] = gardenHedge
   const inward = (p: Vec2): Vec2 => [p[0] - 0.24, p[1] - 0.3]
-  hedge(k, [inward(a), inward(b)], 1.45, 0.62, '#4a6638')
+  hedge(k, [inward(a), inward(b)], 1.45, 0.62, '#5f8148')
   for (const t of [0.02, 0.98])
     stand(k, [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], 0.7, () => {
       k.box(0, 0.5, 0, 0.36, 1.3, 0.36, 'brick:#c9bba6')

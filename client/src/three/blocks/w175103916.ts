@@ -20,6 +20,7 @@ import {
 } from '../regional/castleEndTimber'
 import { iron, opening, sash, type SashPlan } from '../regional/northamptonRange'
 import { boardBlack, lead, metalWindow, tar } from '../regional/storeyParts'
+import { bend, mertonRadius as r } from '../regional/storeyPlan'
 import type { BuildingDetail } from './types'
 
 // 25 Northampton Street, the former Merton Arms. A timber-framed house of the 18th
@@ -39,8 +40,6 @@ import type { BuildingDetail } from './types'
 // lane is on the right at x = 9.57.
 const wide = 9.57,
   deep = 12.1,
-  /** Radius of the rounded corner. */
-  r = 1.5,
   back = 0.72,
   upper = wide - back,
   front0 = -0.12,
@@ -132,10 +131,6 @@ function publicDoor(k: Kit, x: number, w: number, foot: number, head: number, ri
 }
 
 /** Path of the ground-floor band round the corner, from left to right. */
-const bend = Array.from({ length: 9 }, (_, i): P2 => {
-  const a = (i / 8) * (Math.PI / 2)
-  return [wide - r + r * Math.sin(a), -r + r * Math.cos(a)]
-})
 const line: P2[] = [[0, 0], ...bend, [wide, -deep]]
 
 function ground(k: Kit, f: Front) {
@@ -164,8 +159,8 @@ function ground(k: Kit, f: Front) {
   for (let i = 1; i < bend.length; i++)
     along(k, bend[i - 1], bend[i], (v) => {
       plain(k, 0, v, head, crown, 0, 'stone:' + golds[i % 3])
-      k.box(v / 2, crown - course, 0.001, v, 0.01, 0.004, joint)
-      k.box(0, crown - course * (i % 2 ? 0.5 : 1.5), 0.001, 0.01, course, 0.004, joint)
+      k.box(v / 2, crown - course, 0.002, v, 0.01, 0.016, joint)
+      k.box(0, crown - course * (i % 2 ? 0.5 : 1.5), 0.002, 0.01, course, 0.016, joint)
     })
   const [a, b] = [bend[0], bend[8]]
   along(k, a, b, (v) => {
@@ -222,7 +217,7 @@ function ground(k: Kit, f: Front) {
         k.box(v / 2, y, d / 2 - 0.02, v + 0.03, h, d, tar)
     })
   // Lead over the ledge on the lane side and along the front
-  const y = second + 0.1
+  const y = second + 0.08
   const ledge = (p: P2, q: P2, s: P2) => k.tri([p[0], y, p[1]], [q[0], y, q[1]], [s[0], y, s[1]], lead)
   for (let i = 1; i < bend.length; i++) ledge([upper - 0.4, front0 - 0.4], bend[i], bend[i - 1])
   ledge([0, front0 - 0.05], bend[0], [0, 0])
@@ -269,7 +264,7 @@ function upperFloor(k: Kit, foot: number) {
     plain(k, 0, w, foot, eaves, 0, render)
     const at = (z: number) => w - front0 + z
     const { y, dip, front: a, valley, back: b } = ridges
-    const boards = 'matte:#4a433c'
+    const boards = 'matte:#675a4e'
     sheet(
       k,
       [
@@ -292,7 +287,7 @@ function upperFloor(k: Kit, foot: number) {
         return i ? [at(side), at(inner)] : [at(inner), at(side)]
       })
     for (let v = eaves + 0.18; v < y - 0.1; v += 0.18)
-      for (const [l, u] of span(v)) if (u - l > 0.1) k.box((l + u) / 2, v, 0.028, u - l - 0.02, 0.016, 0.02, 'matte:#2d2824')
+      for (const [l, u] of span(v)) if (u - l > 0.1) k.box((l + u) / 2, v, 0.028, u - l - 0.02, 0.016, 0.02, 'matte:#40372f')
   })
 }
 
