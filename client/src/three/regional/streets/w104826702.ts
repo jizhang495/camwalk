@@ -39,6 +39,7 @@ export default {
       stack: 'none',
       outrigger: false,
       garden: 'paved',
+      pipes: 'corner',
       homes: [
         [
           'w172138734',
@@ -110,8 +111,8 @@ export default {
     {
       type: 'plainRow',
       edge: 0,
-      wall: 'gault:#c5b48e',
-      sides: 'gault:#bba982',
+      wall: 'gault:#bba982',
+      sides: 'gault:#b1a07b',
       cover: 'slate:#61666c',
       eaves: 5.2,
       ridge: 7.1,

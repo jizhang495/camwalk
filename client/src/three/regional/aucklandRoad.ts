@@ -251,7 +251,7 @@ export function armstrongCottages(k: Kit) {
     }
     const doorways = doorAt.map((x): Light => ({ x, w: 0.84, low: 0.02, top: 2.4, rise: 0.36, panes: 'open', deep: 0.2 })) // prettier-ignore
     // Half of the gable: distance from its middle and height.
-    const curve: Vec2[] = [[3.8, 5.95], [3.35, 6], [3.3, 6.2], [2.9, 6.5], [2.5, 7], [2.15, 7.65], [1.9, 8.3], [1.45, 8.35], [1.4, 8.62], [1.15, 9.05], [0.8, 9.38], [0.4, 9.57], [0, 9.62]] // prettier-ignore
+    const curve: Vec2[] = [[3.8, 6.32], [3.42, 6.36], [3.3, 6.4], [2.65, 6.92], [2.1, 7.5], [1.68, 8.08], [1.64, 8.46], [1.34, 8.5], [1.08, 8.72], [0.86, 9.08], [0.6, 9.38], [0.3, 9.56], [0, 9.62]] // prettier-ignore
     const [g0, mid] = [2 * each, 3 * each]
     const tops: Vec2[] = [...curve.map(([t, y]): Vec2 => [each - t, y]), ...curve.slice(0, -1).reverse().map(([t, y]): Vec2 => [each + t, y])] // prettier-ignore
     const hood = (o: Light) => {
@@ -268,6 +268,10 @@ export function armstrongCottages(k: Kit) {
         more: () => {
           for (const o of [...inside, ...extra]) hood(o)
           for (const o of inside) if (o.panes === 'open') door(o, Math.round((o.x + a) / 1.9))
+          // White paint in the depth of the wall beside each sash.
+          for (const o of [...inside, ...extra])
+            if (o.panes !== 'open')
+              for (const s of both) k.box(o.x + s * (o.w / 2 - 0.02), (o.low + o.top - 0.36) / 2, -0.06, 0.05, o.top - 0.36 - o.low, 0.1, white) // prettier-ignore
         },
       })
     }
@@ -294,7 +298,8 @@ export function armstrongCottages(k: Kit) {
       k.box(each, 8.55, 0.02, 0.62, 0.34, 0.05, trim)
       k.box(each, 6.05, 0.02, 7.3, 0.1, 0.05, dim(trim, 0.92))
       k.ball(each, 9.78, -0.14, 0.12, 0.12, 0.12, trim)
-      for (const s of both) k.ball(each + s * 1.66, 8.5, -0.14, 0.11, 0.13, 0.11, trim)
+      for (const s of both) k.box(each + s * 3.6, 6.1, 0.02, 0.36, 0.5, 0.1, trim)
+      for (const s of both) k.ball(each + s * 1.5, 8.66, -0.14, 0.11, 0.13, 0.11, trim)
     })
     // The back of the gable and the short roof behind it.
     wall(k, [4 * each, 0.3], [g0, 0.3], tops.map(([x, y]): Vec2 => [x, y - 0.02]), { ...cottage, brick: dull }, { base: 5.4 }) // prettier-ignore

@@ -27,7 +27,7 @@ import {
   type Levels,
   type Pane,
 } from './baileyMewsParts'
-import { block, coat, dim, on, panel, roof, rooflight, sheet, slope, wall, white, type Light } from './defrevilleParts'
+import { block, coat, dim, ground, on, panel, roof, rooflight, sheet, slope, wall, white, type Light } from './defrevilleParts'
 
 import type { Plane } from './homePlan'
 import { eavesOn, pitched } from './mitchamsParts'
@@ -221,8 +221,9 @@ export function commonFlats(k: Kit) {
 export function townHouse(k: Kit, index: number, level: number) {
   const site = plan.houses[index]
   const abs = (y: number) => y - level
+  // Neighbours share a party wall, so each house is as wide as its outline.
   const garageLeft = index % 2 === 0,
-    w = 5.2,
+    w = Math.hypot(site.right[0] - site.left[0], site.right[1] - site.left[1]),
     d = 9.78,
     eaves = abs(11),
     wide = 2.05
@@ -335,6 +336,7 @@ export function parkingShelter(k: Kit) {
       block(k, [a, b], [0.02, 0.02 + pier], [-0.4, 2.6], warm)
     }
     k.box(w / 2, 2.55, -0.24, w, 0.26, 0.16, boards)
+    ground(k, [[t, 0], [w - t, 0], [w - t, d - t], [t, d - t]], 'asphalt:#a3a19c', 0.012) // prettier-ignore
     k.box(w / 2, 2.7, -d / 2, w + 0.5, 0.05, d + 0.5, '#8f8371')
     for (const v of [-0.3, d + 0.3]) k.box(w / 2, 2.74, -v, w + 0.6, 0.16, 0.05, grey)
     for (const u of [-0.3, w + 0.3]) k.box(u, 2.74, -d / 2, 0.05, 0.16, d + 0.6, grey)

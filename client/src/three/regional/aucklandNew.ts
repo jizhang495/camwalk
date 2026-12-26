@@ -100,7 +100,7 @@ function framed(k: Kit, x: number, w: number, [low, top]: Vec2, floors: Vec2[], 
   const stops = [low, ...floors.flat(), top]
   for (let i = 0; i < stops.length; i += 2) k.box(mid, (stops[i] + stops[i + 1]) / 2, z, w, stops[i + 1] - stops[i], 0.12, metal) // prettier-ignore
   for (const s of [-1, 1]) k.box(mid + s * (w / 2 - 0.07), (low + top) / 2, z + 0.002, 0.14, top - low, 0.12, metal)
-  for (const [a, b] of floors) light(k, { x: mid, w: w - 0.28, low: a, top: b, vent: 'right' }, z - 0.02)
+  for (const [a, b] of floors) light(k, { x: mid, w: w - 0.28, low: a, top: b, vent: 'right' }, z + 0.012)
   k.box(mid, top + 0.03, out / 2, w + 0.08, 0.05, out + 0.1, dim(metal, 1.2))
 }
 /** Metal roof with one slope over a rectangle, a deep edge and seams. */
