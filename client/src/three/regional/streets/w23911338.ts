@@ -536,7 +536,6 @@ export default {
             bay: { at: 0.6 },
             upperWindows: [[0.6, 1.5, 3]],
             garden: 'fence',
-            flank: 'fence',
             drive: 'none',
             add: [
               {
@@ -581,7 +580,8 @@ export default {
       ],
     },
     // 70 and 72, south of Brackyn Road. Each has a gable towards the road. 70 has grown by 4.6 m
-    // to the north and to the back.
+    // to the north and to the back. The white panels along Brackyn Road are in
+    // places/plans/brackynGreen.ts, like the pales beside 68.
     {
       type: 'paleSemi',
       ...early,
@@ -628,7 +628,6 @@ export default {
             ],
             garden: 'wall',
             gardenWall: 'render:#ecebe6',
-            flank: 'wall',
             drive: 'none',
             paint: '#2f3134',
             walls: {
