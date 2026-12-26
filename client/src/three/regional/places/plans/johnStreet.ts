@@ -135,13 +135,6 @@ export const gateway: Vec2[] = [
   [1008.7, -71.9],
   [1006.7, -73.1],
 ]
-/** Between the fronts of Grafton Street and the back of the mapped pavement. */
-export const graftonFoot: Vec2[] = [
-  [986.5, -135.55],
-  [920.2, -163.75],
-  [919.9, -164.6],
-  [986.1, -136.6],
-]
 /** Wall and gates of the yard of 16. */
 export const yardWall: Vec2[] = [
   [1006.6, -61.15],
@@ -181,7 +174,7 @@ const small = ([x, z]: Vec2, r: number): Corners => [
 ]
 const half = (ring: Vec2[], i: number, j: number, k: number, l: number): Corners => [ring[i], ring[j], ring[k], ring[l]]
 export default {
-  bounds: [919, -166, 1033, -56],
+  bounds: [930, -117, 1033, -56],
   ways: [way],
   kerbs: { [way]: edges },
   trees: [

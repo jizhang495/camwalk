@@ -20,7 +20,6 @@ import {
   gardenGate,
   gardenWall,
   gateway,
-  graftonFoot,
   island,
   lamps,
   lines,
@@ -168,8 +167,6 @@ export default {
     pave(k, between, 0.011, blocks)
     pave(k, mouth, 0.008, blocks)
     pave(k, gateway, 0.012, 'flags:#b5afa6')
-    // The pavement of Grafton Street up to the fronts at its west end.
-    pave(k, graftonFoot, 0.014, 'flags:#b5afa6')
     yield
     // Flags before the doors of 15, up to a granite edge.
     pave(k, strip(125.75, 130.9, -1.34, -0.28), 0.024, 'flags:#b5afa6')

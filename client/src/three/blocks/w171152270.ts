@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { panes, pipe, plot, side, type Plot } from '../regional/fitzroyParts'
-import { apron, cover, light, oriel, otherWalls, pier, reveal, Roof, row, wall, type Eave, type Hole } from '../regional/fitzroySouthParts'
+import { cover, light, oriel, otherWalls, pier, reveal, Roof, row, wall, type Eave, type Hole } from '../regional/fitzroySouthParts'
 import type { BuildingDetail } from './types'
 
 // Paradise Court, 45 to 47 Paradise Street and 3 to 6 City Road, late 20th
@@ -132,13 +132,6 @@ const model: BuildingDetail = {
   roofRise: 2.5,
   mass(k, site) {
     if (site.points.length !== 6) return false
-    // The footways of both streets reach the walls.
-    apron(
-      k,
-      'flags:#c3bdb0',
-      [[954.7, -246.1], [941.9, -215.3], [939.7, -216.2], [952.5, -247]],
-      [[941.9, -215.3], [969.8, -203.6], [968.9, -201.4], [939.7, -213.6], [939.7, -216.2]]
-    )
     plot(k, site, 4, (p) => {
       const { ring: r, base } = p,
         all = roofs(r),

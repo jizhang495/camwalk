@@ -13,6 +13,17 @@ import type { StreetStudy } from '../streetStudies'
 const gault = 'gault:#c2aa77',
   white = '#f1efe9'
 export default {
+  // Tarmac, as in the report of July 2023. Which bays are taken is an estimate. The kerbs and the old lamp are in
+  // places/plans/christchurchStreet.ts.
+  tarmac: true,
+  parking: [
+    [0, 26, 3.81, 1],
+    [0, 37, 3.34, 0],
+    [0, 42.6, 3.10, 4],
+    [0, 61.4, 2.28, 3],
+    [0, 78.8, 1.00, 5],
+    [0, 84.6, 0.67, 2],
+  ],
   homes: [
     {
       type: 'plainRow',
