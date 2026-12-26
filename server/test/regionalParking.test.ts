@@ -15,6 +15,7 @@ import { nearest, regionalFurniture, streetClear } from '../../client/src/three/
 // and so do corners of w579045606 and w580266526 on Manhattan Drive, and the older
 // terrace w170463190 at the Coleridge Road end of Hobart Road. On Ross Street the
 // corner building of Mill Road, w1093985822, is drawn up to the kerb.
+// Albert House, w52528294, stands in the north footway of Young Street.
 const onPavement = (way: string, side: number, x: number, z: number) =>
   (way === 'w4196885' && side > 0 && x > 2467 && x < 2480.5) ||
   (way === 'w4196884' && side > 0 && ((x > 2165.5 && x < 2172.5) || (x > 2252 && x < 2261))) ||
@@ -23,7 +24,8 @@ const onPavement = (way: string, side: number, x: number, z: number) =>
   (way === 'w143954794' && z > 448 && z < 536) ||
   (way === 'w3994652' && side < 0 && ((x > 1063 && x < 1064) || (x > 1140 && x < 1141.2))) ||
   (way === 'w4196804' && side < 0 && x > 2040 && x < 2049) ||
-  (way === 'w143755562' && side > 0 && z > 732.5 && z < 745.5)
+  (way === 'w143755562' && side > 0 && z > 732.5 && z < 745.5) ||
+  (way === 'w3987020' && side < 0 && x > 1456 && x < 1469)
 // Old houses, gardens and street trees reach into the drawn footways of Hobart,
 // Mawson and Glisson Roads and Norwich Street. On Sturton Street north of Sleaford Street the fronts of
 // w134271460 and w50926432 do, and the garden walls of Oswald Terrace. The flats
@@ -31,6 +33,8 @@ const onPavement = (way: string, side: number, x: number, z: number) =>
 // the fronts of 31 to 45 Suez Road up to 1 m too near the kerb. The same two homes on
 // Manhattan Drive and three rows of St Matthew's Gardens stand in the footway.
 // The poles of York Street stand on a footway which is 1.2 m wide on the map.
+// So do the poles and lamps of Young Street, where the lecture theatre and the old
+// school on the north side narrow the other footway.
 // Somewhere across each of them there has to be room for a walker.
 const narrowed = new Set([
   'w1014648362',
@@ -43,6 +47,7 @@ const narrowed = new Set([
   'w143954794',
   'w3241020',
   'w4040799',
+  'w3987020',
 ])
 // The same holds for a few short lengths, each a circle on the map. On Hobart Road:
 // w170463197, which faces that terrace, and the hedge at the closed junction with Suez Road.
@@ -55,6 +60,8 @@ const narrows: [x: number, z: number, reach: number][] = [
   [2174.5, 1473.4, 1.5],
   [2241, 1398.2, 2],
   [2251.2, 1384.8, 2.5],
+  // Petworth Street begins in the middle of Sturton Street, beside a parked car.
+  [1493.7, -267.2, 0.6],
 ]
 const narrowedAt = (x: number, z: number) => narrows.some(([u, v, r]) => Math.hypot(x - u, z - v) < r)
 

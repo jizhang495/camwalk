@@ -53,14 +53,14 @@ const front: Omit<HomeRow, 'homes'> = {
   stackRows: 1,
   potColour: '#a4532f',
   garden: 'wall',
+  // The front walls stand at the back of the footway, 4.45 m from the axis.
+  footway: 4.55,
   divider: 'wall',
   rear: false,
 }
 
 export default {
-  // About 1.5 m in the photographs. A little less leaves room for the front walls
-  // on the north side, because the mapped way runs 1.1 m north of the true middle.
-  footway: 1.3,
+  footway: 1.5,
   posts: [
     [0, 1, 18.5, 'lamp'],
     [0, 1, 42.2, 'lamp'],
