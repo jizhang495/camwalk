@@ -7,16 +7,7 @@ import type { StreetStudy } from '../streetStudies'
 export default {
   // Plain, estimated glazing opposite Classics and along the returns.
   // Bespoke elevations and entrances remain separate site work.
-  joinery: [
-    'w138157371',
-    'w26987098',
-    'w137040689',
-    'w26987102',
-    'w26987100',
-    'w160959057',
-    'w26987090',
-    'w137040688',
-  ],
+  joinery: ['w137040689', 'w137040688'],
   parking: [
     [1, 25.7, -1.86, 4],
     [1, 31.55, -1.907, 3],

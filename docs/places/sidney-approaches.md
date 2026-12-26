@@ -27,4 +27,4 @@ The original centre pin sent visitors into Hobson’s Passage, 11 m from the req
 
 ## Review
 
-Run `npm run verify:destinations` to check landing and walking offsets. The [navigation test](../../server/test/navigation.test.ts) checks names, aliases, original nodes, door pins, facing direction and the walk from King’s Parade. To inspect both sides of the Sussex Street junction and the club entrance, run `node tools/atlas/render.mjs --blocks approach-n2382441512 approach-n302362884 approach-n2382441505`. Existing signs reflect different years. These arrival checks do not establish a street-fidelity grade.
+Run `npm run verify:destinations` to check landing and walking offsets. The [navigation test](../../server/test/navigationShops.test.ts) checks names, aliases, original nodes, door pins, facing direction and the walk from King’s Parade. To inspect both sides of the Sussex Street junction and the club entrance, run `node tools/atlas/render.mjs --blocks approach-n2382441512 approach-n302362884 approach-n2382441505`. Existing signs reflect different years. These arrival checks do not establish a street-fidelity grade.

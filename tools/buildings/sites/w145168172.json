@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge Unitarian Church",
+      "address": "Emmanuel Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7818047",
+      "windows": "N Chadwick, 16 July 2023, shows the front: stone quoins and plinth, two Ionic half-columns, the oak doors under a carved panel, the oval window, the pediment and the open belfry. The two leaded windows stand over framed boards."
+    },
+    {
+      "name": "Victoria Street side",
+      "source": "https://www.geograph.org.uk/photo/7818044",
+      "windows": "N Chadwick, 16 July 2023. From the street end: quoin, arched window, stone pier, three leaded lights, pier, arched window, quoin. The same side on 23 December 2008: https://www.geograph.org.uk/photo/1131364"
+    },
+    {
+      "name": "Forecourt side",
+      "source": "https://www.geograph.org.uk/photo/711183",
+      "windows": "Mr Addlepated, 22 February 2008, shows an arched window and three blind recesses. The forecourt with its gravel, planting and oak notice board: https://www.geograph.org.uk/photo/7646298 (3 March 2023) and https://www.geograph.org.uk/photo/4390189 (17 February 2015)."
+    }
+  ],
+  "issues": [
+    "The church was built in 1927 to a design by Ronald Potter Jones: https://www.cambridgeunitarian.org/history-philosophy/. The walls stand 0.2 m inside the map outline, which seems to follow the roof edge. The survey puts the eaves near 7.8 m and the ridge near 10 m. The belfry height is read from the photographs.",
+    "The five-sided east end is only partly seen in the photographs. Its stone corners and blind walls are estimates. The boards by the door and in the forecourt change and stay blank. The words over the door are faint in the photograph of 2023. The first line reads Memorial, and the second follows the title Memorial Church of https://www.geograph.org.uk/photo/4857936. Timber posts seen in the forecourt in 2008 are gone in 2023 and are left out."
+  ],
+  "lastVerified": "2026-12-25"
+}

@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "3 Newnham Walk",
+      "address": "3 Newnham Walk, Cambridge",
+      "source": "https://cambridge2000.com/cambridge2000/html/0007/P7251852.html",
+      "windows": "The view of 25 July 2000 shows the front west of the north wing with its stair window, two upper windows, one lower window, the porch and the dormer. The window west of the porch and those of all other walls are estimates."
+    }
+  ],
+  "issues": [
+    "The mapped outline leaves out the north wing, the long east end and the low range on the west side. They follow the Environment Agency 1 m surface model, and their walls are estimates.",
+    "The date in the head of the dormer cannot be read in the view and is left out.",
+    "The gateway stands where the view of 28 May 2014 shows a gap in the tall wall. Its exact place is an estimate. https://www.geograph.org.uk/photo/4055276"
+  ]
+}

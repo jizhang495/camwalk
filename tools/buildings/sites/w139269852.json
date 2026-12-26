@@ -1,0 +1,12 @@
+{
+  "frontages": [
+    {
+      "name": "Outbuilding of Castle Court",
+      "address": "Behind 1 Chesterton Lane, Cambridge",
+      "source": "https://www.openstreetmap.org/way/139269852",
+      "windows": "No photograph shows it."
+    }
+  ],
+  "issues": ["Everything above the mapped outline is an estimate. Trees spoil the height survey here."],
+  "lastVerified": "2026-12-26"
+}

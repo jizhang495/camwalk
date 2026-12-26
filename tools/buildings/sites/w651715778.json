@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "East front on Montreal Road",
+      "source": "https://www.geograph.org.uk/photo/5538531",
+      "windows": "Grey-green metal windows of several widths, a carriage way under a stone beam, pipes and roof lights, 16 September 2017."
+    },
+    {
+      "name": "South end",
+      "source": "https://www.geograph.org.uk/photo/5538536",
+      "windows": "Gable with a stone-capped stack and, before it, a lower gable with an open ground floor over the drive, 16 September 2017."
+    },
+    {
+      "name": "North end",
+      "source": "https://www.geograph.org.uk/photo/5641074",
+      "windows": "Broad window in metal at the corner above the brick pier, 2 January 2018."
+    }
+  ],
+  "issues": [
+    "Eaves, ridges and stacks follow the Environment Agency 1 m height survey of 11 December 2019.",
+    "The survey shows the range 1.7 m longer in the north and 2.3 m in the south than the map. The model follows the survey, so the drive to 8 to 11 Montreal Road leads under the south room.",
+    "The west side, the windows of the south room and the paving are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

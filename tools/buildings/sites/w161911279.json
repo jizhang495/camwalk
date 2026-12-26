@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "East front to Church Rate Walk",
+      "address": "2 Church Rate Walk and neighbours, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6527671",
+      "windows": "John Sutton's view of 5 July 2020 shows the yellow cottages: a pair of large sashes of 16 panes, a small arched passage door, the green door of no. 2 with painted brick arches, and four upper windows. His views of 16 November 2010 at https://www.geograph.org.uk/photo/2162925 and 20 December 2010 at https://www.geograph.org.uk/photo/2203457 show the railings and the white wall to the north."
+    }
+  ],
+  "issues": [
+    "The map draws one straight front. The laser survey and the views show the yellow cottages behind the line of the white part, by an estimated 0.9 m.",
+    "The entrance of the cottage with the large sashes is not visible.",
+    "The windows of the white part and all windows at the back are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

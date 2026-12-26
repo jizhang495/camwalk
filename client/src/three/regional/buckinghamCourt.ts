@@ -18,7 +18,7 @@ import {
 // soffit. These parts serve the ranges on both sides of the court.
 // https://cambridge2000.com/cambridge2000/html/0008/P8092011.html
 // https://commons.wikimedia.org/wiki/File:Magdalene_Cambridge_Buckingham_Court.jpg
-export const brick = 'brick:#c6a69c',
+export const brick = 'brick:#bcbfcd',
   engineering = 'brick:#8b8384',
   soffit = '#cdc6b6',
   slate = 'slate:#7f8486',
@@ -147,7 +147,7 @@ export function dress(
   course: number,
   vents: number[]
 ) {
-  k.box(0, course, 0.008, w, 0.075, 0.016, 'brick:#b18e85')
+  k.box(0, course, 0.008, w, 0.075, 0.016, 'brick:#a9a5b2')
   for (const u of vents) {
     const x = u - w / 2,
       y = grade(x) + 0.55

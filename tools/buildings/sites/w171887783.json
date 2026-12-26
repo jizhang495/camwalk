@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Front to Auckland Road with the name plate",
+      "source": "https://www.geograph.org.uk/photo/5643591",
+      "windows": "Dark framed bay with two wide windows, brick beside it and the plate AUCKLAND COURT, 5 January 2018."
+    },
+    {
+      "name": "North side over the cars",
+      "source": "https://www.geograph.org.uk/photo/4469273",
+      "windows": "Pale boards with wide and upright windows over an open ground floor on posts, 3 May 2015."
+    }
+  ],
+  "issues": [
+    "Roof lines, eaves, bays and stacks follow the Environment Agency 1 m height survey of 11 December 2019.",
+    "The windows on the far half of both long sides and the rear wall are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

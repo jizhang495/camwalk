@@ -1,4 +1,4 @@
-import { test, before, after } from 'node:test'
+import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import R from '@dimforge/rapier3d-compat'
 import { Ray, Vector3 } from 'three'
@@ -26,21 +26,17 @@ import { city, type Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import { westernTrees } from '../../client/src/geo/trees'
 import { regionalApproaches } from '../../client/src/geo/regionalApproaches'
-import { crippsApproach, landmarkSites } from '../../client/src/geo/landmarkSites'
+import { landmarkSites } from '../../client/src/geo/landmarkSites'
 import { greenFronts } from '../../client/src/geo/greenStreet'
-import { shopApproaches } from '../../client/src/geo/shopApproaches'
 import { frontageAddresses, frontageNodes } from '../../client/src/geo/frontageNodes'
-import { entranceViews, sharedEntrances } from '../../client/src/geo/indoorStops'
 import { andrewFronts } from '../../client/src/geo/stAndrews'
 import { arcadePoint, lobbyDepth } from '../../client/src/three/arcadePlan'
 import { hiltonPoint } from '../../client/src/three/hiltonPlan'
 import { xuBench, xuFence, xuZhimo } from '../../client/src/geo/xuZhimo'
 import { addressLabels, physicalPosition, sites } from '../../client/src/geo/mapLabels'
-import { streetImage, streetPreview, streetViews } from '../../client/src/geo/previews'
+import { streetPreview, streetViews } from '../../client/src/geo/previews'
 import {
-  arrivalViews,
   christsGate,
-  exteriorStops,
   destinations,
   distance,
   hireApproaches,
@@ -56,8 +52,7 @@ import {
 } from '../../client/src/geo/walkingRoute'
 import { onSidneyStreet } from '../../client/src/three/SidneyPaving'
 import { fountain } from '../../client/src/three/CitySurface'
-import { attachWalkSurfaces } from '../../tools/verification/walkSurfaces.mjs'
-import { axisHeight, pedestrian, radius, halfHeight, standingEyeHeight } from '../../client/src/three/motor'
+import { axisHeight, radius, standingEyeHeight } from '../../client/src/three/motor'
 import { safeLanding, followRoute, probeFloor } from '../../client/src/three/navigation'
 import { groundWalk } from '../../client/src/three/groundWalk'
 import { besideLeader, companionLanding, invitationTrip } from '../../client/src/three/companions'
@@ -69,21 +64,9 @@ import { saxCorner } from '../../client/src/three/life/saxCorner'
 import { nearbyStreet, occupies, streetClear } from '../../client/src/three/streetPlan'
 import { walks } from '../../client/src/three/coveredWalks'
 import sample from '../../tools/streets/sample.json'
+import { assertGuidedWalk, capsule, land, motor, openCity, player, world } from './walkWorld'
 
-let world: R.World, player: R.RigidBody, capsule: R.Collider, motor: ReturnType<typeof pedestrian>
-before(async () => {
-  await R.init()
-  world = new R.World({ x: 0, y: -20, z: 0 })
-  attachWalkSurfaces(world)
-  player = world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased())
-  capsule = world.createCollider(R.ColliderDesc.capsule(halfHeight, radius), player)
-  motor = pedestrian(world)
-  world.step()
-})
-after(() => {
-  motor?.dispose()
-  world?.free()
-})
+openCity()
 
 test('Every arrival slot fits the standing capsule and can receive a map pin in place', () => {
   for (let slot = 0; slot < teamSize; slot++) {
@@ -111,23 +94,6 @@ test('Every arrival slot fits the standing capsule and can receive a map pin in 
   }
 })
 
-function land(point: Vec2, referenceY?: number) {
-  const to = safeLanding(world, R, player, point, referenceY)
-  assert.ok(to, 'No landing near ' + point)
-  const p = { ...spawn('parade', 0), x: to.x, y: to.y, z: to.z }
-  motor.place(player, p)
-  world.step()
-  for (let i = 0; i < 30; i++) {
-    motor.move(player, capsule, p, 0, 0, false)
-    world.step()
-    assert.ok(
-      p.y >= walkHeight(p.x, p.z, referenceY) - 0.03 && Math.abs(p.y - to.y) < 0.1,
-      'Missed ground at ' + JSON.stringify(p)
-    )
-  }
-  assert.ok(streetClear(p.x, p.z))
-  return { p, snapped: to.snapped }
-}
 test('Open pins on heightfield rows stay in place at Golding Road and King’s', () => {
   const pins: Vec2[] = [
     [2153.35, 1312],
@@ -445,65 +411,6 @@ test('Every registered street preview has a directory approach facing its subjec
     assert.ok(landing && landing.yaw !== undefined, shot.name)
     const yaw = Math.atan2(landing.x - shot.view[0], landing.z - shot.view[1])
     assert.ok(Math.cos(landing.yaw - yaw) >= Math.cos(Math.PI / 12), shot.name)
-  }
-})
-test('Every named memorial leads to its own safe approach and points the camera at its subject', () => {
-  const memorials = city.pois.filter(
-    ({ tags }) => tags.name && ['memorial', 'monument'].includes(tags.historic)
-  )
-  assert.equal(memorials.length, 10)
-  const approaches = new Set<string>()
-  for (const { id, tags, point } of memorials) {
-    const destination = resolveWaypoint(tags.name)
-    assert.ok(destination, id)
-    const { name, pos } = destination
-    const shot = arrivalViews.find((s) => s.name === name)!
-    approaches.add(JSON.stringify(pos))
-    assert.equal(sites.find((s) => s.name === name)?.category, 'Sights', name)
-    assert.ok(addressLabels[name], name)
-    const exteriorOnly = id === crippsApproach.id
-    assert.equal(
-      streetViews.some((s) => s.name === name),
-      !exteriorOnly,
-      name
-    )
-    assert.deepEqual(physicalPosition(destination), exteriorOnly ? pos : shot.view)
-    if (exteriorOnly) assert.match(name, /exterior/i)
-    for (const pin of [point, pos, shot.view]) {
-      const to = safeLanding(world, R, player, pin)!
-      assert.deepEqual([to.x, to.z], pos, name)
-      assert.equal(to.pitch, shot.pitch, name)
-      assert.equal(to.yaw, Math.atan2(to.x - shot.view[0], to.z - shot.view[1]), name)
-    }
-    const route = walkingRoute(destinations.parade, point)
-    if (landmarkSites.find((s) => s.id === id)?.connected === false) {
-      assert.match(addressLabels[name], /teleport/i, name)
-      assert.equal(route.length, 0, name)
-    } else {
-      assert.ok(route.length && distance(route.at(-1)!, pos) < 1.5, name)
-      assertGuidedWalk(destinations.parade, pos, 4, name)
-    }
-  }
-  assert.equal(approaches.size, memorials.length)
-})
-test('Public museums and theatres have reachable exterior approaches and face their own frontage', () => {
-  for (const [query, name, id] of [
-    ['Whipple Museum', 'Whipple Museum of the History of Science', 'n1448802317'],
-    ['Pembroke Arch', 'Museum of Zoology', 'n8687402376'],
-    ['Sedgwick Museum', 'Sedgwick Museum of Earth Sciences', 'n497841920'],
-    ['MAA', 'Museum of Archaeology and Anthropology', 'n497841913'],
-    ['10 St Edward’s Passage', 'Corpus Playroom'],
-    ['Town & Gown', 'Town and Gown'],
-  ]) {
-    const shot = viewpoints.find((s) => s.name === name)!
-    assert.equal(resolveWaypoint(query)?.name, name)
-    assert.equal(sites.find((s) => s.name === name)?.category, 'Sights', name)
-    const point = id ? city.pois.find((poi) => poi.id === id)!.point : shot.pos
-    const to = safeLanding(world, R, player, point)!
-    assert.deepEqual([to.x, to.z], shot.pos, name)
-    assert.equal(to.yaw, Math.atan2(to.x - shot.view[0], to.z - shot.view[1]), name)
-    assert.equal(to.pitch, shot.pitch, name)
-    assertGuidedWalk(destinations.parade, shot.pos, 4, name)
   }
 })
 test('A displaced landmark arrival still faces the same subject', () => {
@@ -836,40 +743,6 @@ test('Automatic walking in Rapier reaches Sidney Street, the college, courtyard,
     assertGuidedWalk(destinationsWithShops[from], destinationsWithShops[to], speed, to)
   }
 })
-function assertGuidedWalk(
-  start: Vec2,
-  end: Vec2,
-  speed: number,
-  label: string,
-  fromY?: number,
-  toY?: number,
-  path?: Vec2[]
-) {
-  const { p } = land(start, fromY)
-  const guide = followRoute(p, end, toY, path)
-  const upcoming = [...guide.waypoints()]
-  const last = upcoming.at(-1)!
-  assert.ok(distance([last[0], last[1]], end) < 1.5)
-  assert.deepEqual([...guide.waypoints()], upcoming)
-  const { yaw, pitch } = p
-  const maxSteps = Math.max(12500, Math.ceil((distance(start, end) * 2.2) / (speed * world.timestep)))
-  for (let i = 0; ; i++) {
-    assert.ok(i < maxSteps, label)
-    const move = guide.step(p, speed, world.timestep)
-    assert.equal(p.yaw, yaw)
-    assert.equal(p.pitch, pitch)
-    if (typeof move === 'string') {
-      assert.equal(move, 'arrived', label + ' at ' + JSON.stringify(p))
-      assert.ok(distance([p.x, p.z], end) < 1.5, label)
-      return p
-    }
-    assert.ok(Math.hypot(move.x, move.z) <= speed + 0.001)
-    motor.move(player, capsule, p, move.x, move.z, false)
-    world.step()
-    const dy = p.y - walkHeight(p.x, p.z, p.y)
-    assert.ok(dy >= -0.032 && dy < 0.2, label + ' off ground by ' + dy + ' at ' + JSON.stringify(p))
-  }
-}
 test('Western trees keep their collisions and leave the paths open across the layer boundary', () => {
   for (const { id, point } of westernTrees) {
     const [x, z] = point
@@ -1108,35 +981,6 @@ test('Walk onto every hire punt and back via the three landing stages', () => {
     for (const point of route.reverse()) assert.ok(walk(point), 'ashore from boat ' + i)
   }
 })
-test('Central shop addresses, mapped POIs and frontage pins share a walkable stop facing the right building', () => {
-  for (const { id, node, name, address, pos, view, aliases } of shopApproaches) {
-    const building = city.buildings.find((b) => b.id === id)!
-    const place = sites.find((site) => site.name === name)!
-    assert.deepEqual(place.pos, pos, name)
-    assert.deepEqual(physicalPosition(place), view, name)
-    assert.equal(addressLabels[name], address, name)
-    assert.ok(occupies(...view, building, 1.2), name)
-    for (const query of [name, ...aliases]) {
-      assert.deepEqual(resolveWaypoint(query), { name, pos }, query)
-      assert.equal(searchWaypoints(query)[0]?.name, name, query)
-    }
-    // A named building without a POI used to be pinned at its vertex mean.
-    const pin = node
-      ? city.pois.find((p) => p.id === node)!.point
-      : building.points.reduce<Vec2>(
-          ([x, z], [u, v]) => [x + u / building.points.length, z + v / building.points.length],
-          [0, 0]
-        )
-    for (const target of [pin, view, pos]) {
-      assert.deepEqual(publicApproach(target), pos, name)
-      const to = safeLanding(world, R, player, target)!
-      assert.deepEqual([to.x, to.z], pos, name)
-      assert.equal(to.yaw, Math.atan2(to.x - view[0], to.z - view[1]), name)
-    }
-    assertGuidedWalk(destinations.parade, pos, 5.5, name)
-  }
-})
-
 test('Address labels, unit numbers and neighbouring doors lead to the right storefront', () => {
   for (const [name, address] of Object.entries(frontageAddresses)) {
     const place = resolveWaypoint(name)
@@ -1268,76 +1112,6 @@ test('College and museum rooms keep their own pins but send visitors to the publ
     assert.equal(to.yaw, Math.atan2(to.x - entrance.view[0], to.z - entrance.view[1]))
     assertGuidedWalk(destinations.parade, place.pos, 5.5, name)
   }
-})
-
-test('Indoor destinations keep their pins and preview the shared exterior entrance', () => {
-  // A missing OSM feature or renamed camera must not silently drop a room.
-  assert.ok(exteriorStops.length >= 164)
-  for (const { entrance, rooms } of sharedEntrances) {
-    for (const [id] of rooms) assert.equal(exteriorStops.find((s) => s.id === id)?.gate.name, entrance, id)
-  }
-  for (const { name, pos, aliases } of entranceViews) {
-    const gate = resolveWaypoint(name)!
-    assert.deepEqual(gate.pos, pos, name)
-    assert.ok(streetPreview(name), name)
-    for (const alias of aliases) assert.deepEqual(resolveWaypoint(alias), gate, alias)
-    assertGuidedWalk(destinations.parade, pos, 5.5, name)
-  }
-  for (const { name, aliases, pin, gate } of exteriorStops) {
-    const place = resolveWaypoint(name)!
-    assert.equal(place.name, name)
-    assert.deepEqual(place.pos, gate.pos, name)
-    assert.deepEqual(physicalPosition(place), pin, name)
-    assert.notDeepEqual(pin, gate.view, name)
-    assert.deepEqual(publicApproach(pin), gate.pos, name)
-    assert.match(addressLabels[name], /Exterior only$/, name)
-    assert.ok(
-      sites.some((s) => s.name === name),
-      name
-    )
-    assert.deepEqual(streetPreview(name), {
-      subject: gate.name,
-      src: streetImage(gate.name),
-      label: 'Entrance preview',
-    })
-    for (const alias of aliases) assert.deepEqual(resolveWaypoint(alias), place, alias)
-    const to = safeLanding(world, R, player, pin)!
-    assert.deepEqual([to.x, to.z], gate.pos, name)
-    assert.equal(to.yaw, Math.atan2(to.x - gate.view[0], to.z - gate.view[1]), name)
-  }
-  for (const [room, entrance] of [
-    ['Winstanley Lecture Theatre', 'Whewell’s Court'],
-    ['Blue Boar R, S and T', 'Blue Boar Court'],
-    ['King’s Hostel', 'Trinity Great Gate'],
-    ['The Screens', 'Trinity Great Gate'],
-    ['Windy Passage', 'Trinity Great Gate'],
-    ['Trinity College Laundry', 'Trinity Great Gate'],
-    ['Caius Chapel', 'Caius Porters’ Lodge'],
-    ['Westcott House Chapel', 'Westcott House'],
-    ['The Old Granary', 'Darwin College'],
-    ['Harvey Court', 'Caius West Road'],
-    ['New Court Cloisters', 'Emmanuel College'],
-    ['William Mong Hall', 'Sidney Sussex College'],
-    ['Parker Library', 'Corpus Christi College'],
-    ['Shakeshaft Library', 'St Catharine’s College'],
-    ['Yusuf Hamied Centre', 'Christ’s College'],
-    ['Department of Plant Sciences', 'Downing Site'],
-    ['Cockcroft Building', 'Pembroke Arch'],
-    ['Rayleigh Wing', 'Old Cavendish Laboratory'],
-    ['Tapi Carpets', '10 Downing Street'],
-  ]) {
-    const place = resolveWaypoint(room)!
-    const gate = resolveWaypoint(entrance)!
-    assert.deepEqual(place.pos, gate.pos, room)
-    assert.deepEqual(publicApproach(physicalPosition(gate)), gate.pos, entrance)
-    assertGuidedWalk(destinations.parade, gate.pos, 5.5, room)
-  }
-  assert.notDeepEqual(resolveWaypoint('Blue Boar Court')?.pos, resolveWaypoint('Trinity Great Gate')?.pos)
-  assert.notDeepEqual(
-    resolveWaypoint('Corpus Christi College Chapel')?.pos,
-    resolveWaypoint('Parker Library')?.pos
-  )
-  assert.deepEqual(resolveWaypoint('Corpus Christi'), resolveWaypoint('Corpus Christi College'))
 })
 
 test('Nearby and historic shop aliases resolve to the right side of the street', () => {

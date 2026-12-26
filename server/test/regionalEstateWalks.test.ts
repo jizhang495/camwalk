@@ -9,10 +9,13 @@ import { cityCollision } from '../../client/src/three/CitySurface'
 import { foundationLevel } from '../../client/src/three/foundations'
 import { halfHeight, pedestrian, radius } from '../../client/src/three/motor'
 import { estate, headroom, openGround } from '../../client/src/three/regional/estatePlan'
+import { homePlans } from '../../client/src/three/regional/homePlan'
+import { openRings } from '../../client/src/three/regional/openings'
+import { nevilleTrees } from '../../client/src/three/regional/nevilleGrounds'
 import { nearest, streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 
-// The stairs of the flats on Lichfield Road are open to both sides. A person
+// The stairs of the flats on Lichfield Road and Neville Road are open to both sides. A person
 // walks in beside the flight, past the store and out below the bridge.
 let world: R.World, body: R.RigidBody, capsule: R.Collider, motor: ReturnType<typeof pedestrian>
 before(async () => {
@@ -52,9 +55,21 @@ function stroll(line: Vec2[], about: string) {
   }
   return p
 }
+/** Is there a wall at this place? The ground below it and the storey above it do not count. */
+function walled(x: number, y: number, z: number) {
+  const near = world.projectPoint(
+    { x, y, z },
+    false,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    (c) => c.shapeType() !== R.ShapeType.HeightField
+  )
+  return !!near && Math.hypot(near.point.x - x, near.point.y - y, near.point.z - z) < 0.02
+}
 
 test('People walk through every stair passage of the estate in both directions', () => {
-  assert.equal(blocks.length, 19)
   assert.deepEqual(blocks.map((b) => b.id).sort(), Object.keys(estate).sort())
   for (const { id, walks } of blocks) {
     const [line] = walks
@@ -105,6 +120,30 @@ test('The mapped paths run below the bridges', () => {
   }
 })
 
+test('The paths among the flats on Neville Road stay open from end to end', () => {
+  for (const way of ['w171774820', 'w171774826', 'w171774827']) {
+    const { points } = region.roads.find((f) => f.id === way)!
+    // The last one is drawn along the very wall of 39–49, so only its route is tested.
+    if (way !== 'w171774827') for (const line of [points, points.slice().reverse()]) stroll(line, way)
+    for (const [i, to] of points.entries()) {
+      if (!i) continue
+      for (const [a, b] of [
+        [points[i - 1], to],
+        [to, points[i - 1]],
+      ]) {
+        const route = walkingRoute(a, b)
+        assert.ok(route.length > 1 && lengths(route) < 1.15 * distance(a, b) + 2, `${way} ${i}`)
+      }
+    }
+  }
+  for (const { at, block } of nevilleTrees) {
+    assert.ok(!streetClear(...at), block + ' has a tree without a trunk')
+    for (const f of region.roads)
+      for (const [i, p] of f.points.entries())
+        if (i) assert.ok(nearest(...at, f.points[i - 1], p) > 1.2 ** 2, `${block} ${at} stands on ${f.id}`)
+  }
+})
+
 test('The storey above stops a jump, and the walls beside a passage stay solid', () => {
   for (const { id, site, walks, solid } of blocks) {
     const p = stroll(walks[0].slice(0, 3), id)
@@ -126,8 +165,7 @@ test('The storey above stops a jump, and the walls beside a passage stay solid',
       for (const [i, a] of ring.entries()) {
         const b = ring[(i + 1) % ring.length]
         const [u, v] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
-        const hit = world.projectPoint({ x: u, y: walkHeight(u, v) + 1, z: v }, false)
-        assert.ok(hit && Math.hypot(hit.point.x - u, hit.point.z - v) < 0.02, id + ' has a gap in its walls')
+        assert.ok(walled(u, walkHeight(u, v) + 1, v), id + ' has a gap in its walls')
       }
     }
   }
@@ -137,15 +175,17 @@ test('Every other building near the estate is as solid as its outline', () => {
   let count = 0
   for (const b of region.buildings) {
     if (b.id in estate || !blocks.some(({ site }) => distance(b.points[0], site.points[0]) < 90)) continue
+    // The front of a home which stands back is open ground. See regionalHomeWalks.
+    if (homePlans.get(b.id)?.some((home) => home.options.setBack)) continue
+    // Some models have a smaller ground floor than the map, with tests of their own.
+    if (openRings.has(b.id)) continue
     count++
     for (const [i, p] of b.points.entries()) {
       const q = b.points[(i + 1) % b.points.length]
       const [x, z] = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]
       assert.ok(!streetClear(x, z, 0.05), b.id)
-      for (const y of [0.4, 1.2, 3]) {
-        const hit = world.projectPoint({ x, y: walkHeight(x, z) + y, z }, false)
-        assert.ok(hit && Math.hypot(hit.point.x - x, hit.point.z - z) < 0.02, b.id + ' has a gap in its walls')
-      }
+      for (const y of [0.4, 1.2, 3])
+        assert.ok(walled(x, walkHeight(x, z) + y, z), b.id + ' has a gap in its walls')
     }
   }
   assert.ok(count > 100, String(count))

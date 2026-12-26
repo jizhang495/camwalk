@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "40 Grange Road",
+      "address": "40 Grange Road, Cambridge",
+      "source": "https://www.sel.cam.ac.uk/node/5626",
+      "windows": "A view from the air, 2017 by its file name, shows the entrance side with a half-timbered gable over a five-light attic window, two white casements, the dark front door between side lights under a flat hood and a three-light window with an arched head, and the west front with a smaller gable and a white bay window."
+    },
+    {
+      "name": "40 Grange Road, west roof",
+      "address": "40 Grange Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/5011040",
+      "windows": "Photograph of 30 April 2016: black studs in the west gable, roughcast below it, dark red tiles and clustered stacks with clay pots."
+    }
+  ],
+  "issues": [
+    "Ridges follow the 2022 surface, moved by 3.75 metres to the mapped outline, so roof details may be about one metre out.",
+    "The south and east sides, the garden door and the east windows of the kitchen wing are estimates.",
+    "No source for the architect or the date was found."
+  ]
+}

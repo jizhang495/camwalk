@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Flats, front and court",
+      "address": "Castle Row, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/150797357",
+      "windows": "Listing reduced on 25 September 2024: car ports, casements, boxed windows, canted windows, deck, railings, stair and red doors."
+    },
+    {
+      "name": "Castle Street end",
+      "source": "https://www.geograph.org.uk/photo/6949935",
+      "windows": "October 2020: blank brick with one window under a lead hood."
+    },
+    {
+      "name": "Castle Row",
+      "source": "https://www.geograph.org.uk/photo/7068368",
+      "windows": "June 2021: brick arches at the car ports."
+    }
+  ],
+  "issues": [
+    "Heights follow the Environment Agency 1 m survey of 11 December 2019.",
+    "The map draws the steps w1125751252 straight out from the deck and the path past them. The flight here runs beside the deck, so that both ways stay open.",
+    "The rooms beside the car ports, the cars and the back of the north-east end are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

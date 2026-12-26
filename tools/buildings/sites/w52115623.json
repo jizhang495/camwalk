@@ -1,0 +1,11 @@
+{
+  "frontages": [
+    {
+      "name": "15 Fairsford Place",
+      "address": "15 Fairsford Place, Cambridge",
+      "source": "https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc",
+      "windows": "The survey of 11 December 2019 shows a mansard with its ridge from west to east."
+    }
+  ],
+  "issues": ["No photograph was found. The side of the front and all openings are estimates."]
+}

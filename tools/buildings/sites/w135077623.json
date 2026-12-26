@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Helmore Building",
+      "address": "Anglia Ruskin University, East Road, Cambridge CB1 1PT",
+      "source": "https://www.geograph.org.uk/photo/4982749",
+      "windows": "N Chadwick’s photograph of 12 March 2016 shows both street fronts with their columns of narrow dark windows, pale bands beside the corner, the ribbed pier with its battered foot, the low pale wall and the cycle hoops. His views of 20 April 2014 and 16 February 2015 show the steps, the sign and Broad Street. https://www.geograph.org.uk/photo/3998306 https://www.geograph.org.uk/photo/4372802"
+    },
+    {
+      "name": "Helmore Building, date",
+      "address": "Anglia Ruskin University, East Road, Cambridge CB1 1PT",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0012/PC192948.html",
+      "windows": "Cambridge 2000 dates the building to 1983."
+    }
+  ],
+  "issues": [
+    "The two sides to the yard are on no photograph and repeat the columns of the street fronts.",
+    "The banner and the sign are as in 2014 and 2016. Later changes are not checked.",
+    "The ground of the map is up to 0.9 m lower at the corner than in the survey of 2019, so the terrace slopes down to the pavement in front of the south part."
+  ]
+}

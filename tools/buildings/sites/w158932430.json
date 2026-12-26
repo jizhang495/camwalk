@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "32 to 36 Northampton Street",
+      "address": "32 to 36 Northampton Street, Cambridge",
+      "source": "https://britishlistedbuildings.co.uk/101331894-32-38-northampton-street-cambridge-castle-ward",
+      "windows": "Listed Grade II, late 18th or early 19th century. Pink plastered timber range of 21 m, two storeys and attic. Dark plain tiles below the mansard break, red pantiles above, five lead-cheeked box dormers, white sashes and five dark green doors under flat lead hoods. Photographs of 9 July 2016, 19 March 2018 and 16 October 2021. https://www.geograph.org.uk/photo/6822872 https://www.geograph.org.uk/photo/5711614 https://commons.wikimedia.org/wiki/File:32-38_Northampton_Street,_Cambridge.jpg"
+    },
+    {
+      "name": "37 and 38 Northampton Street",
+      "address": "37 and 38 Northampton Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:32-38_Northampton_Street,_Cambridge.jpg",
+      "windows": "Painted brick pair with a higher eaves line and a lower slate roof, seen on 16 October 2021. Flush dark green doors with white numerals, two meter boxes, four large sashes and a black plinth. The brick gable of number 36 and a broad stack stand above the slates."
+    }
+  ],
+  "issues": [
+    "The ground in front of 32 to 36 lies about 0.6 m below that of 37 and 38 in the 1 m survey. The ground of the map is level here, so the pink eaves are drawn 0.25 m lower and the floor of the white pair 0.15 m higher than measured.",
+    "The garden side, the west gable, the east gable and the last 3 m of the front of 38 were not photographed. Their doors, windows and finishes are estimates. The long rear slope and the low lean-to behind the joint come from the survey, and the pantiles on that slope are an estimate.",
+    "The numerals of 32 and 33 cannot be read in the photographs, so those doors stay blank."
+  ],
+  "lastVerified": "2026-12-25"
+}

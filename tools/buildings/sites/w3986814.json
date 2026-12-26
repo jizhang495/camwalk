@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Grafton West car park",
+      "address": "Grafton West car park, Fitzroy Lane, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/5997106",
+      "windows": "Open decks at half levels with white parapets, lamps on posts and brick along Salmon Lane, photographed from the upper deck in 2018."
+    }
+  ],
+  "issues": [
+    "Only the upper decks are on a photograph. The openings below them, the lamps and the bay lines are estimates.",
+    "Deck heights are fitted to the 2022 survey. The vehicle entrance and its ramp are not modelled."
+  ]
+}

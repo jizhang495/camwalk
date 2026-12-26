@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "House in the yard off Cherry Hinton Road",
+      "address": "Yard behind 181 to 193 Cherry Hinton Road, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s8383/11-0664-EXP%20187%20Cherry%20Hinton%20Rd.pdf",
+      "windows": "An aerial view of 2010 in the committee report of Cambridge City Council shows cream brick, brown tiles, four small rooflights in a row, and a dark door and a small window in the west wall. The Environment Agency survey of 11 December 2019 gives gabled ridges at 6.7 m and 6.0 m and eaves at 3.8 m."
+    }
+  ],
+  "issues": [
+    "The papers call it the existing dwelling on the site. Its house number is not certain, so none is given.",
+    "The map leaves out the south-east corner. The survey and the aerial view show the range at its full width there, and the model and the walking outline follow them.",
+    "The other doors and windows, the tint of the brick and the paving are estimates."
+  ]
+}

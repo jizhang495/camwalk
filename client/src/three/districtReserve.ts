@@ -58,6 +58,10 @@ export function districtBytes(model: Group) {
 
 type Saved = { model: Group; bytes: number; expires: number; revision?: number; arrival: boolean }
 
+// A square with a hundred homes takes 15 MB on both sides together. Leave
+// room for one of them and an ordinary neighbour.
+export const spareBytes = 24 * 1024 ** 2
+
 // Bound both local ownership and the number of scene graphs. A quick
 // station return can cross the entire map, unlike a turn at a tile edge.
 export class DistrictReserve {
@@ -66,7 +70,7 @@ export class DistrictReserve {
 
   constructor(
     private retire: (model: Group) => void,
-    private limit = 12 * 1024 ** 2
+    private limit = spareBytes
   ) {}
 
   private remove(district: District, entry: Saved) {

@@ -13,6 +13,7 @@ import { placeGuards, places, placeTrees, placeWays } from '../../client/src/thr
 import { roadSection, streets } from '../../client/src/three/regional/roadSection'
 import { nearest, occupies, roadWidth, streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
+import { box, boxIndex, meets } from './boxes'
 
 const folder = path.join(import.meta.dirname, '../../client/src/three/regional/places')
 const ways = new Map(region.roads.map((f) => [f.id, f]))
@@ -28,18 +29,19 @@ class Meter extends Kit {
     super()
   }
   private check(values: number[], detail: string, count: number) {
-    assert.ok(values.every(Number.isFinite), this.label + ' ' + detail + ' ' + values.join())
+    // Millions of faces come past here, so only a broken one gets a message.
+    if (!values.every(Number.isFinite)) assert.fail(this.label + ' ' + detail + ' ' + values.join())
     this.triangles += count
   }
   override tri(...args: Parameters<Kit['tri']>) {
     const [a, b, c, finish, uv] = args
-    this.check([a, b, c, uv ?? []].flat(2), finish, 1)
+    this.check(uv ? [...a, ...b, ...c, ...uv.flat()] : [...a, ...b, ...c], finish, 1)
     return super.tri(...args)
   }
   override box(...args: Parameters<Kit['box']>) {
     const [x, y, z, w, h, d, finish] = args
     this.check([x, y, z, w, h, d], finish, 12)
-    assert.ok(w > 0 && h > 0 && d > 0, this.label + ' has an empty box ' + [w, h, d, finish].join())
+    if (!(w > 0 && h > 0 && d > 0)) assert.fail(this.label + ' has an empty box ' + [w, h, d, finish].join())
     return super.box(...args)
   }
   override cyl(...args: Parameters<Kit['cyl']>) {
@@ -114,28 +116,22 @@ test('Places use finite faces and ordinary homes stay light', () => {
   }
 })
 
-const box = (points: Vec2[], margin: number) => {
-  const xs = points.map(([x]) => x),
-    zs = points.map(([, z]) => z)
-  return [
-    Math.min(...xs) - margin,
-    Math.min(...zs) - margin,
-    Math.max(...xs) + margin,
-    Math.max(...zs) + margin,
-  ]
-}
-const meets = (a: number[], b: number[]) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]
-
 test('Placed trees stand clear of buildings and carriageways', () => {
+  const buildings = boxIndex(region.buildings, (b) => box(b.points, 1))
+  const roads = boxIndex(
+    region.roads.filter((f) => streets.has(f.tags.highway)),
+    (f) => box(f.points, 6)
+  )
+  const beds = placeGuards.filter((guard) => /-bed\b/.test(guard.id))
   for (const { point } of placeTrees) {
     const [x, z] = point,
       here = [x, z, x, z]
-    for (const b of region.buildings)
-      if (meets(here, box(b.points, 1))) assert.ok(!occupies(x, z, b), 'Tree in ' + b.id + ' at ' + point)
-    for (const f of region.roads) {
-      if (!streets.has(f.tags.highway) || !meets(here, box(f.points, 6))) continue
+    for (const b of buildings(here)) assert.ok(!occupies(x, z, b), 'Tree in ' + b.id + ' at ' + point)
+    for (const f of roads(here)) {
       const gap = Math.min(...f.points.slice(1).map((b, i) => Math.sqrt(nearest(x, z, f.points[i], b))))
-      assert.ok(gap > roadWidth(f) / 2 + 0.3, 'Tree on ' + f.id + ' at ' + point)
+      // A bed with a raised edge narrows the street on purpose. A tree in one keeps off the middle.
+      const bed = beds.some((guard) => occupies(x, z, guard))
+      assert.ok(gap > (bed ? 1.5 : roadWidth(f) / 2 + 0.3), 'Tree on ' + f.id + ' at ' + point)
     }
   }
 })
@@ -143,9 +139,10 @@ test('Placed trees stand clear of buildings and carriageways', () => {
 test('Hedges, walls and trees leave every mapped path open', () => {
   const closed = new Set([...places.values()].flatMap((plan) => plan.closed ?? []))
   const blocked: string[] = []
-  const guards = placeGuards.map((g) => box(g.points, 2))
+  const guards = boxIndex(placeGuards, (g) => box(g.points, 2))
+  const buildings = boxIndex(region.buildings, (b) => box(b.points, 1))
   for (const f of region.roads) {
-    if (f.tags.tunnel === 'yes' || closed.has(f.id) || !guards.some((g) => meets(g, box(f.points, 2)))) continue
+    if (f.tags.tunnel === 'yes' || closed.has(f.id) || !guards(box(f.points, 2)).size) continue
     const half = roadWidth(f) / 2
     for (let i = 0; i < f.points.length - 1; i++) {
       const section = roadSection(f, i)
@@ -153,11 +150,10 @@ test('Hedges, walls and trees leave every mapped path open', () => {
         const across = [0, 0.3, -0.3, 0.6, -0.6, 1, -1, half, -half].filter((r) => Math.abs(r) <= half)
         const spots = across.map((r) => section.point(s / section.d, r, 0))
         const [[x, , z]] = spots
-        if (!guards.some((g) => meets(g, [x, z, x, z]))) continue
+        if (!guards([x, z, x, z]).size) continue
         if (spots.some(([u, , v]) => streetClear(u, v, 0.3, false, walkHeight(u, v)))) continue
         // Some mapped lines run through a building, with or without a place.
-        if (region.buildings.some((b) => meets([x, z, x, z], box(b.points, 1)) && occupies(x, z, b, 0.3)))
-          continue
+        if ([...buildings([x, z, x, z])].some((b) => occupies(x, z, b, 0.3))) continue
         blocked.push(f.id + ' at ' + x.toFixed(1) + ', ' + z.toFixed(1))
       }
     }
@@ -181,21 +177,31 @@ const indoors = (f: Feature) =>
 // itself stays open. The route then goes round, or finds no way at all.
 test('Routes follow every open way of a place from end to end', () => {
   const closed = new Set([...places.values()].flatMap((plan) => plan.closed ?? []))
-  const guards = placeGuards.map((g) => box(g.points, 8))
+  const guards = boxIndex(placeGuards, (g) => box(g.points, 8))
   const length = (line: Vec2[]) => line.slice(1).reduce((sum, b, i) => sum + distance(line[i], b), 0)
+  // Perne Avenue and others run on past the edge of the map, where nobody walks. Begin inside it.
+  const inside = (line: Vec2[]) => {
+    const rest = line.slice()
+    while (rest.length > 1 && !withinCity(...rest[0], 1)) {
+      const [[x, z], [u, v]] = rest,
+        long = distance(...(rest as [Vec2, Vec2]))
+      if (long > 1) rest[0] = [x + (u - x) / long, z + (v - z) / long]
+      else rest.shift()
+    }
+    return rest
+  }
   const broken: string[] = []
   let checked = 0
   for (const f of region.roads) {
     const { highway, access, foot, tunnel } = f.tags
     if (!highway || tunnel === 'yes' || closed.has(f.id)) continue
     if (foot === 'no' || access === 'private' || access === 'no') continue
-    // No route leads past the edge of the walk.
-    if (!f.points.every(([x, z]) => withinCity(x, z))) continue
-    if (!placeWays.has(f.id) && !f.points.some(([x, z]) => guards.some((g) => meets(g, [x, z, x, z])))) continue
-    const along = length(f.points)
+    if (!placeWays.has(f.id) && !f.points.some(([x, z]) => guards([x, z, x, z]).size)) continue
+    const line = inside(inside(f.points).reverse()).reverse()
+    const along = length(line)
     if (along < 4) continue
     checked++
-    const route = walkingRoute(f.points[0], f.points.at(-1)!)
+    const route = walkingRoute(line[0], line.at(-1)!)
     if ((!route.length || length(route) > along * 1.35 + 12) && indoors(f) < 3)
       broken.push(
         `${f.id} is ${along.toFixed()} m, the route ${route.length ? length(route).toFixed() : 'missing'}`

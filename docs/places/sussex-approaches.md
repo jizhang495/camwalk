@@ -32,4 +32,4 @@ The salon's [2025 opening hours](https://riccirizzo.com/opening/) give one addre
 
 ## Checks
 
-The [central shop navigation test](../../server/test/navigation.test.ts) checks names, addresses, pins, viewing direction and a simulated walk from King’s Parade. A local Rapier check also covered the second salon pin and walked the list in both directions. Across these 16 stops, the largest planned endpoint gap from King’s Parade was 0.76 m. The largest simulated walking gap was 0.83 m. These figures measure arrival accuracy in the game. The unsigned units and the outdated sign still need visual work.
+The [central shop navigation test](../../server/test/navigationShops.test.ts) checks names, addresses, pins, viewing direction and a simulated walk from King’s Parade. A local Rapier check also covered the second salon pin and walked the list in both directions. Across these 16 stops, the largest planned endpoint gap from King’s Parade was 0.76 m. The largest simulated walking gap was 0.83 m. These figures measure arrival accuracy in the game. The unsigned units and the outdated sign still need visual work.

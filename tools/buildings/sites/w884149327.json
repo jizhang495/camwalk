@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "North-west car park pavilion, St Matthew’s Gardens",
+      "address": "St Matthew's Gardens, Cambridge CB1",
+      "source": "https://www.geograph.org.uk/photo/5708613",
+      "windows": "West wall with a low opening and a blue disc, 9 April 2007: https://www.geograph.org.uk/photo/394222. South side with three black panels, 16 March 2018 and 2 December 2022: https://www.geograph.org.uk/photo/5708613 https://www.geograph.org.uk/photo/7354502. Close up, April 2026: https://www.rightmove.co.uk/properties/174888791"
+    }
+  ],
+  "issues": [
+    "A mapped service road ends at the opening in the west wall, so the pavilion is taken for the cover of a ramp to the car park. The ramp is not modelled, and a grille closes the opening.",
+    "The east and north sides are not known. The entry board and the roller grille are in a letting agent’s picture of May 2025: https://www.rightmove.co.uk/properties/162219509. A blue disc of 2007 has gone.",
+    "The shrubs round it stand where the height survey of 11 December 2019 shows low growth. Their number, kinds and most colours are estimates."
+  ]
+}

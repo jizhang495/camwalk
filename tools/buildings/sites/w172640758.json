@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "128 Suez Road",
+      "address": "128 Suez Road, Cambridge CB1 3QD",
+      "source": "https://www.openstreetmap.org/way/172640758",
+      "windows": "The map gives the outline. The Environment Agency survey of 11 December 2019 (https://environment.data.gov.uk/survey) gives two storeys, gables to the north and south, a lower wing behind the north end and a flat garage which the map leaves out."
+    }
+  ],
+  "issues": [
+    "No photograph was found. Brick, tiles, doors, windows, hood, garage doors, tarmac and the path are estimates for housing of the 1980s."
+  ]
+}

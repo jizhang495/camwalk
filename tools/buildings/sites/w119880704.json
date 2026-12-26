@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Court front of the east range, staircases O and P",
+      "address": "Ann’s Court, Selwyn College, Grange Road, Cambridge",
+      "source": "https://cambridge2000.com/cambridge2000/html/2005/P92617401.html",
+      "windows": "The view of 26 September 2005 shows six bays of three-light windows in stone frames, two stone doorcases, pedimented dormers over balustered panels, the paired stacks and the stair tower. An undated aerial on the college page about the Bartlam Library shows the same front with the south range beside it."
+    },
+    {
+      "name": "Garden front of the pavilion, with the way through to the court",
+      "source": "https://commons.wikimedia.org/wiki/File:Ann%27s_Court,_Selwyn_College.jpg",
+      "windows": "IsaacIvanov’s view of 9 April 2022 shows the first three arches, the open passage with its hanging lantern, both upper floors, the cornice and the lantern posts beside the path. The other four arches stand behind a cedar and repeat the first."
+    }
+  ],
+  "issues": [
+    "Porphyrios Associates with CMC Architects, 2003 to 2005 (Cambridge 2000). The college calls it the Christopher Dobson Building. The map names it Ann’s Court.",
+    "The east side towards West-Bye Lane and the two arches at the end of the pavilion were seen only from above, in an aerial of 2025 on https://www.sel.cam.ac.uk/alumni/anns-court-north. Its windows repeat the west side and are estimates.",
+    "The north annex shows two rows of windows on an aerial of 2017. Those on its north side are estimates.",
+    "Heights and roof lines follow the 2022 surface. Window levels were scaled from the photographs and are good to about 0.2 m.",
+    "The first arch is drawn 0.3 m further west than in the photograph, so that the mapped garden path passes through it.",
+    "The passage and the arcade are open to walkers. The inside of the passage was not seen, so its brick sides and plain vault are estimates."
+  ]
+}

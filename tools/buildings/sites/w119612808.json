@@ -1,0 +1,35 @@
+{
+  "frontages": [
+    {
+      "name": "East front to the garden",
+      "address": "Newnham House, Corpus Christi College, Newnham Road, Cambridge",
+      "source": "https://cambridge2000.com/cambridge2000/html/0006/P6171318.html",
+      "windows": "The square view of 17 June 2000 shows the pedimented bay with a sash in three parts on each floor, the stone bands and the quatrefoil, three bays between flat brick strips, the sash in the blind arch, two lower floors south of the bay, the creeper, the deep eaves and the stacks."
+    },
+    {
+      "name": "Ends to Malting Lane",
+      "source": "https://www.geograph.org.uk/photo/787379",
+      "windows": "Mr Addlepated's view of 14 April 2008 and John Sutton's of 12 November 2013 (https://www.geograph.org.uk/photo/3739966) and 9 June 2026 (https://www.geograph.org.uk/photo/8337677) show gault over a red brick base, hipped slate roofs with a pale soffit, and the brick piers with their white beam on the lane wall."
+    },
+    {
+      "name": "Gate, walls and hedge",
+      "source": "https://www.geograph.org.uk/photo/787441",
+      "windows": "Views of 14 April 2008 show the piers with the name plate and the setts, the wall with its mossy coping (https://www.geograph.org.uk/photo/787443) and the trees (https://www.geograph.org.uk/photo/783153). N Chadwick's view of 20 May 2017 at https://www.geograph.org.uk/photo/5525588 shows the timber gates beside the lane."
+    },
+    {
+      "name": "North-east corner",
+      "source": "https://www.geograph.org.uk/photo/6450377",
+      "windows": "Tiger's view of 21 April 2020 from the drive shows twelve-pane sashes, the redder brick of the north side, ivy and a tall stack."
+    }
+  ],
+  "issues": [
+    "The north, west and court sides were not found in any photograph. Their windows, the north door and the low rooms at the north-west corner are estimates on the mapped outline. The survey has only trees at that corner.",
+    "The West Cambridge appraisal names a bow window facing the garden. No view shows it, so it is left out.",
+    "The bay is 4.4 m wide in the photograph and in the 1 m laser survey, against 5.5 m on the map. The model and its outline follow the photograph.",
+    "The west wing ends up to 1.3 m behind its mapped line, as on the survey, so that the pergola wall stands on that line and leaves the lane as wide as the map has it.",
+    "The view of 2000 ends 3.4 m south of the bay. The rest of that front is an estimate.",
+    "The opening in the lane wall where the mapped garden path ends is an estimate.",
+    "Roof levels follow the 1 m laser survey, which lies about 2 m south of the outlines. Window sizes are scaled by eye, good to about 0.2 m."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "Corner shop from the forecourt",
+      "source": "https://www.geograph.org.uk/photo/744036",
+      "windows": "Mottled brick, a pantiled roof with deep eaves, a glazed shopfront with small panes and ivy at the corner, 30 March 2008."
+    },
+    {
+      "name": "Corner entrance",
+      "source": "https://www.geograph.org.uk/photo/2126453",
+      "windows": "Recessed cream entrance beside the ivy."
+    },
+    {
+      "name": "East wall, south gable and the tower",
+      "source": "https://www.geograph.org.uk/photo/8401511",
+      "windows": "A tall plain brick wall with two cooling units, a sloping gable with a white door, and a square tower with a red pyramid roof and a dark window under the eaves, September 2025."
+    }
+  ],
+  "issues": [
+    "The Post Office of the photographs of 2007 and 2008 has left the corner shop. Present tenants are not verified, so no names are drawn.",
+    "The shopfronts inside the court are estimates in the style of the corner shop.",
+    "The ivy is drawn as it was in 2008. Its state today is unknown.",
+    "The survey shows the south range w137144585 4.5 m deep, less than on the map. The walls follow the survey.",
+    "Roof planes follow the height survey of 11 December 2019."
+  ],
+  "lastVerified": "2026-12-26"
+}

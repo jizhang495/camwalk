@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "19A and 19B Victoria Street",
+      "address": "19A–19B Victoria Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/8438695",
+      "windows": "Stephen Craven’s view of 19 October 2026 shows the door, wide sashes, brick ring, blue brick foot and dogtooth course of No 19A. Richard Sutcliffe’s view of 21 April 2017 adds the blind window, side door and downpipe, https://www.geograph.org.uk/photo/5365210."
+    },
+    {
+      "name": "20–22 Victoria Street",
+      "address": "20–22 Victoria Street, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s22224/Kite%20Appendix%202_CAA.pdf",
+      "windows": "The appraisal of 2014 gives the storeys, number of windows, raised doors with round fanlights, railings, shutters of No 21 and the floral eaves and flower boxes of No 22."
+    },
+    {
+      "name": "Marlborough House, 23 Victoria Street",
+      "address": "23 Victoria Street, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s22224/Kite%20Appendix%202_CAA.pdf",
+      "windows": "An estate agent’s straight view of the fronts shows six-pane sashes, the wide white door case with the name and number, and the painted flank."
+    },
+    {
+      "name": "24 and 25 Victoria Street",
+      "address": "24–25 Victoria Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1131399",
+      "windows": "No 24 is the twin of No 8. The balcony, steps, railings and basement lights, and the bay, arched door and front railings of No 25, were measured from the same agent’s view."
+    }
+  ],
+  "issues": [
+    "No clear photograph of the fronts of Nos 20 to 22 was found. The positions of their openings and all their colours are estimates.",
+    "The appraisal calls No 25 Chesterfield House. The lettering over its door in the later view looks like another name and could not be read, so the model leaves it out.",
+    "Nos 20, 21, 24 and 25 stand back from the mapped line by an estimated 0.6 to 1 m. Rear windows and wings are estimates from the height survey.",
+    "The map tags the row as a veterinary building. It is a terrace of houses."
+  ]
+}

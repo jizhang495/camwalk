@@ -1,5 +1,6 @@
 import type { Feature, Marker, Vec2 } from '../../geo'
 import { boundarySpan } from './boundarySpan'
+import { dataFiles } from './dataFiles'
 
 /**
  * The solid and planted parts of one group of streets or grounds. Keep each
@@ -14,6 +15,14 @@ export type PlacePlan = {
   homes?: string[]
   /** Mapped ways drawn by the painter in place of the standard ribbon. */
   ways?: string[]
+  /**
+   * Streets of `ways` whose road runs beside the mapped line: metres from the start of the way, then
+   * from the line to the kerb and to the back of the pavement, on the left (-1) and on the right.
+   * The tests of parked cars and pavements measure from these kerbs.
+   */
+  kerbs?: Record<string, Record<-1 | 1, [s: number, kerb: number, back: number][]>>
+  /** Metres which cars stand over those kerbs, in bays marked half on the pavement. */
+  onto?: number
   /**
    * Streets without the raised pavement that the map would put against each
    * kerb. Feet stay on the ground there, so draw verges and paths within 2 cm of it.
@@ -36,19 +45,10 @@ export type PlacePlan = {
 type Level = 'deck' | 'ground'
 type Guard = Feature & { height: number; centre: Vec2; level?: Level }
 
-// The Node tools run synchronously under tsx and do not transform the glob.
-function fromDisk() {
-  const folder = process.getBuiltinModule('node:path').join(import.meta.dirname, 'places/plans')
-  const load = process.getBuiltinModule('node:module').createRequire(import.meta.url)
-  const files: Record<string, PlacePlan> = {}
-  for (const name of process.getBuiltinModule('node:fs').readdirSync(folder).sort())
-    if (name.endsWith('.ts')) files[name] = load('./places/plans/' + name).default
-  return files
-}
 const files =
   import.meta.env?.MODE !== undefined
     ? import.meta.glob<PlacePlan>('./places/plans/*.ts', { eager: true, import: 'default' })
-    : fromDisk()
+    : dataFiles<PlacePlan>('places/plans', /\.ts$/)
 
 export const places = new Map<string, PlacePlan>()
 for (const [path, plan] of Object.entries(files)) places.set(path.split('/').at(-1)!.slice(0, -3), plan)
@@ -76,9 +76,12 @@ function run(id: string, line: Vec2[], depth: number, height: number): Guard[] {
   return line.slice(1).flatMap((b, i) => {
     const a = line[i],
       n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 4))
-    const at = (t: number): Vec2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
-    return Array.from({ length: n }, (_, j) => ({
-      ...boundarySpan(at(j / n), at((j + 1) / n), depth),
+    const cuts = Array.from({ length: n + 1 }, (_, j): Vec2 => {
+      const t = j / n
+      return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+    })
+    return cuts.slice(1).map((to, j) => ({
+      ...boundarySpan(cuts[j], to, depth),
       id: id + '-' + i + '-' + j,
       height,
     }))
@@ -102,3 +105,7 @@ export const placeGuards: Guard[] = [
     height: 3,
   })),
 ]
+// The planner goes round the thin walls of these places. Without them it can lead through
+// a fence into a small front garden, or through the planted bed on Hemingford Road.
+const fenced = ['ferryPath', 'clareCourt', 'magdaleneCripps', 'hemingfordRoad', 'kerridgeClose']
+export const placeFences = placeGuards.filter(({ id }) => fenced.some((name) => id.startsWith(name + '-')))

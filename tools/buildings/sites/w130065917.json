@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "8 to 10 Shelly Row",
+      "address": "8 to 10 Shelly Row, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1569186",
+      "windows": "November 2009: sashes, doors, date stone RL 1849, stacks, slate roof, railing."
+    }
+  ],
+  "issues": [
+    "Heights follow the Environment Agency 1 m survey of 11 December 2019.",
+    "Colours of the doors follow photographs of 2024 at https://www.rightmove.co.uk/properties/151042724.",
+    "The survey gives front eaves of about 6.4 m and the photographs about 5.5 m. The model has 5.55 m.",
+    "The bank of setts and the raised footway are left out: the mapped road and footway leave no room for them.",
+    "The rear and the end wall are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

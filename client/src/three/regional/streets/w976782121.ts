@@ -58,20 +58,6 @@ const paddocks: HomeChange = {
 export default {
   homes: [
     {
-      type: 'councilPlain',
-      ...lane,
-      thrift: true,
-      eaves: 6.3,
-      ridge: 8.15,
-      depth: 8.8,
-      homes: [
-        ['w430376393', 'R', { paint: '#2c5255', drive: 'front', paving: 'block' }],
-        ['w430376395', 'L', { paint: '#82473c', garden: 'wall', drive: 'none' }],
-        ['w430376398', 'R', { paint: '#ebe5d6', garden: 'privet', drive: 'none' }],
-        ['w430376399', 'L', { paint: '#364658', garden: 'open', drive: 'front', paving: 'gravel' }],
-      ],
-    },
-    {
       type: 'councilRow',
       ...lane,
       thrift: true,

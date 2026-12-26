@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Newnham summer house",
+      "address": "Newnham College, Sidgwick Avenue, Cambridge CB3 9DF",
+      "source": "https://www.openstreetmap.org/way/160959029",
+      "windows": "No photograph was found. The model is an estimate: a boarded timber shelter with eight sides, open above a rail towards the path w160958976."
+    }
+  ],
+  "issues": [
+    "The outline comes from the map. Eaves of 2.3 m and a point of 4.7 m follow the Environment Agency 1 m surface model, with trees near by. Materials, openings, date and designer are not known."
+  ]
+}

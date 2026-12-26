@@ -59,20 +59,6 @@ const elbow = {
 export default {
   homes: [
     {
-      type: 'lowSemi',
-      ...brick,
-      edge: 3,
-      road: 'w859866479',
-      footway: 1.41,
-      crossing: 1.04,
-      eaves: 5.5,
-      ridge: 6.74,
-      door: 2.23,
-      paint: '#42474b',
-      garden: 'beds',
-      homes: [['w132572871', 'R']],
-    },
-    {
       type: 'steppedRow',
       ...brick,
       edge: 1,
@@ -83,23 +69,6 @@ export default {
         ['w859866489', 'R', { paint: '#3a5154', paving: 'concrete' }],
         ['w132572870', 'L', { paint: '#733f33', porch: 'lean', garden: 'beds' }],
       ],
-    },
-    // A short path links the isolated house to the turn of the walk.
-    {
-      type: 'lowSemi',
-      ...brick,
-      edge: 1,
-      road: 'w153011914',
-      footway: 1.44,
-      crossing: 1.05,
-      depth: 8.22,
-      eaves: 5.7,
-      ridge: 6.9,
-      door: 2.19,
-      wall: 'brick:#ac795a',
-      paint: '#4f473c',
-      porch: 'none',
-      homes: [['w132572873', 'L']],
     },
   ],
   blocks: [

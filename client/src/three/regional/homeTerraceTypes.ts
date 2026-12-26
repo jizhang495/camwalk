@@ -60,6 +60,10 @@ export type Splay = {
   door?: boolean
   /** Window over it on the upper floor. */
   window?: boolean
+  /** A window below as well, in place of a door. */
+  ground?: boolean
+  /** Metres which its brick front runs up over the eaves, with a stepped coping. */
+  parapet?: number
 }
 /** Yard behind the house with a wall or a fence on both sides and across the back. */
 export type Yard = {
@@ -72,6 +76,7 @@ export type Yard = {
   /** Low brick or boarded store in the corner away from the gate. */
   shed?: boolean
 }
+type Arch = 'flat' | 'segment' | 'gauged' | 'flared' | 'scalloped'
 export type TerraceOptions = {
   /** Fewer pieces per window, door and chimney. It also switches on the options below. */
   thrift?: boolean
@@ -82,13 +87,20 @@ export type TerraceOptions = {
   coat?: Finish
   /**
    * Heads of doors and windows in the finish of `lintel`: `segment` is a gentle brick arch, `gauged` a
-   * flat one of bricks on end and `flat` a stone or rendered beam.
+   * flat one of bricks on end and `flat` a stone or rendered beam. `flared` stone is wider at the top
+   * and `scalloped` stone has a lower edge in two curves as well. Those two work without `thrift` too.
    */
-  arch?: 'flat' | 'segment' | 'gauged'
+  arch?: Arch
+  /** Heads of the upper windows where they have another shape. */
+  upperArch?: Arch
+  /** Heads over the openings named in `walls` as well, not just in front. */
+  allHeads?: boolean
   /** Small sunk ornament in the middle of each stone lintel. */
   motif?: boolean
-  /** Keystones over the front windows. */
+  /** Keystones over the front windows, and over the door below a flared head. */
   keys?: boolean
+  /** A window with three lights has a wide one between two narrow ones. */
+  wideMiddle?: boolean
   /** Panes across and down one sash. The ID picks one or two across where it is not named. */
   panes?: [across: number, down: number]
   /** Row of bricks set at an angle under the eaves (with `dentil`), in the lowest `band` or in both. */

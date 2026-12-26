@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Cherry Trees Day Centre",
+      "address": "Cherry Trees Day Centre, St Matthew’s Street, Cambridge CB1 2LT",
+      "source": "https://www.openstreetmap.org/way/52115111",
+      "windows": "No photograph was found. The outline is mapped and the level roofs and the hall follow the 2019 height survey."
+    }
+  ],
+  "issues": [
+    "The address comes from the survey of this district, which read it on a page of Age UK. The page itself was not kept. The brick, the boards, all windows and the entrance are estimates."
+  ]
+}

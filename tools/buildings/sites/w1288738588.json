@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "13 St John’s Street",
+      "address": "13 St John’s Street, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1356125",
+      "windows": "Magnus Manske’s undated view shows grey gault brick, four storeys, two two-over-two sashes a floor and a white Victorian shopfront with slim columns and consoles. The file calls it No. 12. https://commons.wikimedia.org/wiki/File:12,_St_John%27s_Street.jpg"
+    }
+  ],
+  "issues": [
+    "The stored survey height mixes in the taller No. 12. The eaves at 11.7 m and the ridge at 13.1 m are read from the lidar surface of this plot.",
+    "The shop names on the photograph are left out because its date is not known.",
+    "The yard side and its flat roof are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "Ashley Hotel",
+      "address": "74–76 Chesterton Road, Cambridge CB4 1ER",
+      "source": "https://www.geograph.org.uk/photo/8438872",
+      "windows": "Photograph of 19 October 2026 from the cycle shop corner, with the name board on two posts, both painted bays, the half-timbered gables, the porch and three corbelled stacks. The hotel gallery at https://it.trip.com/hotels/cambridge-hotel-detail-2510719/ashley-hotel/photo.html shows the side and the garden front with its timber bay, iron landings and spiral stair."
+    },
+    {
+      "name": "78 and 80 Chesterton Road",
+      "address": "78–80 Chesterton Road, Cambridge CB4",
+      "source": "https://www.rightmove.co.uk/properties/110437595",
+      "windows": "Agent’s photograph of about 2022: green and blue doors under round painted hoods with their numbers in the fanlights, one canted bay with battlements and two sashes over it at each house, dormers with pierced boards and buff pots."
+    },
+    {
+      "name": "82 and 84 Chesterton Road",
+      "address": "82–84 Chesterton Road, Cambridge CB4",
+      "source": "https://www.rightmove.co.uk/properties/97893932",
+      "windows": "Agent’s photograph: plum and blue doors, steps beside a falling brick wall, iron railings, and the unpainted stone of 84 with the right edge of its two-storey bay."
+    },
+    {
+      "name": "86 and 88 Chesterton Road",
+      "address": "86–88 Chesterton Road, Cambridge CB4",
+      "source": "https://www.geograph.org.uk/photo/4020871",
+      "windows": "Photograph of 10 June 2014 with most of the front of 88 beside The Hamiltons. Lucy Cavendish College lists both houses at https://lucy.cam.ac.uk/node/1896."
+    }
+  ],
+  "issues": [
+    "One outline on the map covers eight houses. Party walls follow the stacks, ridges and rear wings in the height survey of 2022, good to about 0.3 m.",
+    "No photograph shows the front of 86 or the bay of 84 in full. Their windows, the door of 86, its colours and its front wall are estimates. The door of 88 stands behind a hedge in the photograph and is an estimate.",
+    "The garden side is photographed only at 74 to 78. Windows in the other rear wings are estimates."
+  ]
+}

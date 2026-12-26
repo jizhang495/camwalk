@@ -276,11 +276,21 @@ test('Garden walls, hedges and islands stay beyond the walk, so none needs a col
 })
 
 test('The scenery stands beyond the walk and has no pin on the map', () => {
-  // Adkins Corner has a test of its own.
-  const rest = [...scenery.keys()].filter((id) => id !== 'r10326739')
+  // Adkins Corner has a test of its own. So does the scenery inside the walk:
+  // the marquee and the shrubs behind Jesus Lane, the private buildings on the library drive
+  // the two garden buildings beside the Sidgwick Site, the railings at its south gate and
+  // a glasshouse of St John's College and the small outbuildings in yards and lanes. A new one belongs
+  // in this list only with its test.
+  const inner = [
+    ...['w1410122090', 'w1410122091', 'w135449871', 'w158932429', 'w119695177', 'w771358344'],
+    ...['w133762413', 'w133762405', 'w133762414', 'w133762445', 'w1270874293', 'w133762450', 'w133762465'],
+    ...['w137878715', 'w137878717', 'w171230693', 'w171282507', 'w171421247', 'w171421258'],
+    ...['w171900530', 'w171900535', 'w171900555', 'w171900567', 'w921518309', 'w1300739719'],
+  ]
+  const rest = [...scenery.keys()].filter((id) => id !== 'r10326739' && !inner.includes(id))
   assert.deepEqual(rest.sort(), models.map(([model]) => model.id).sort())
   for (const id of scenery.keys()) {
-    for (const p of site(id).points) assert.ok(!withinCity(...p), id)
+    if (!inner.includes(id)) for (const p of site(id).points) assert.ok(!withinCity(...p), id)
     assert.ok(!regionalBlockViews.some((view) => view.id === id), id)
   }
 })

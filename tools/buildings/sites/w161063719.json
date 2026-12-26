@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "Hall, Jesus College",
+      "address": "Jesus College, Jesus Lane, Cambridge CB5 8BL",
+      "source": "https://www.british-history.ac.uk/rchme/cambs/pp81-98",
+      "windows": "The Royal Commission lists the tall windows of about 1500 with pierced spandrels, the oriel to Pump Court restored in 1871 and the timber cupola with its bell of 1709. The view of 28 August 2009 shows the cloister: brick piers under creeper, moulded arches, chains and the blue-grey gutter. The view of 2003 shows the lawn and the corner of two walks. The Commission counts four arches on the short sides and five on the long ones, open to the ground since 1762–5. https://www.geograph.org.uk/photo/4261737 https://commons.wikimedia.org/wiki/File:Jesus_College_Cloister.jpg https://commons.wikimedia.org/wiki/File:Cambridge._Jesus_College,_Bird's_Eye_View_(3611517396).jpg"
+    }
+  ],
+  "issues": [
+    "No photograph of either long side of the Hall was found. Sills, widths, the small lights over the buttery and the steps of the gables are estimates.",
+    "The cupola appears in the bird’s-eye view of the 19th century and in the text of 1959, but not in the laser survey. Its height is an estimate and it needs a check on the spot.",
+    "The four cloister walks are drawn with the Hall, because they stand outside every outline. Their piers are listed in jesusPlan.ts for people on foot. People can walk in through the passages and step over the chains onto the lawn.",
+    "The entrance to the chapter house in the east walk is a shallow relief after a view at Cambridge 2000."
+  ]
+}

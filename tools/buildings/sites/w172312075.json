@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "1 Pike’s Walk",
+      "address": "1 Pike’s Walk, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/5716576",
+      "windows": "Views of 2014 and 2017 show a white door in a round stone arch and a bricked-up window on each floor beside it. The bollards, the low gate and its plate are read from views of 2008 to 2018. https://www.geograph.org.uk/photo/4161836 https://www.geograph.org.uk/photo/5945330"
+    }
+  ],
+  "issues": [
+    "No photograph shows the wall towards Christ’s Pieces or the wing behind. Their windows are an estimate and their roofs follow the 2022 surface.",
+    "The gate is about 1 m narrower than in the photographs, so that the mapped path passes beside it."
+  ],
+  "lastVerified": "2026-12-26"
+}

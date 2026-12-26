@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Garage beside The Pightle",
+      "address": "The Pightle, 2 Newnham Walk, Cambridge",
+      "source": "https://www.openstreetmap.org/way/160958920",
+      "windows": "The map gives the outline and the use. No photograph was found, so the pair of doors is an estimate."
+    }
+  ],
+  "issues": [
+    "The ridge and the lower west side follow the Environment Agency 1 m surface model. The brick and the tiles are estimates."
+  ]
+}

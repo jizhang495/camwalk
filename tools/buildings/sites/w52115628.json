@@ -1,0 +1,11 @@
+{
+  "frontages": [
+    {
+      "name": "Fairsford Place, 2 to 5",
+      "address": "2 to 5 Fairsford Place, Cambridge",
+      "source": "https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc",
+      "windows": "No photograph of the front was found. The survey of 11 December 2019 gives the same mansard as in 16 to 21."
+    }
+  ],
+  "issues": ["Doors, garages, windows and backs are estimates."]
+}

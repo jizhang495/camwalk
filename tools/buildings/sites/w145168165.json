@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "Victoria Hall",
+      "address": "Victoria Hall, Victoria Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/8438695",
+      "windows": "Red brick and cream stone with two lancets and a door under pointed hoods, a window of three lights above and a cross on the gable. Foundation stone of 25 February 1884, architect Henry George Bishop. Seen in 2026 and on 21 April 2017. https://www.geograph.org.uk/photo/8438701 https://www.geograph.org.uk/photo/5365210"
+    }
+  ],
+  "issues": [
+    "The words on the memorial stone are shown as lines.",
+    "The rear and the side towards the terrace are estimates.",
+    "Eaves and ridges follow the 2022 height survey."
+  ],
+  "lastVerified": "2026-12-26"
+}

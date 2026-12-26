@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Denham Place",
+      "address": "Denham Place, Coleridge Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6318883",
+      "windows": "The view of 12 November 2019 shows only the south end in the distance: red-brown brick, a narrow white window under the eaves, a dark gutter on a white board, orange ridge tiles and two rows of solar panels."
+    }
+  ],
+  "issues": [
+    "Eaves and ridge follow the Environment Agency height survey of 11 December 2019.",
+    "All other windows, the course between the floors and the entrances are estimates. The mapped footpath ends at the middle of the north wall, so the shared door stands there."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Jesus Lane Friends Meeting House",
+      "address": "Jesus Lane Friends Meeting House, 12 Jesus Lane, Cambridge CB5 8BA",
+      "source": "https://www.geograph.org.uk/photo/8357149",
+      "windows": "The view of 7 July 2026 shows every opening on the Park Street side, the stair tower and the meeting room of 1777. The view of 22 April 2018 shows the Jesus Lane side and its lettered board. The view of 5 October 2014 shows both sides of the corner. The view of 12 April 2010 is frontal. The Quaker heritage report gives the dates and the architect of the 1969 block. https://www.geograph.org.uk/photo/5903018 https://www.geograph.org.uk/photo/4237477 https://www.geograph.org.uk/photo/1811166 https://heritage.quaker.org.uk/files/Cambridge%20Jesus%20Lane%20LM.pdf"
+    },
+    {
+      "name": "11 Jesus Lane",
+      "address": "11 Jesus Lane, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6706925",
+      "windows": "The view of 17 December 2020 shows the pink front, the grey shopfront set back below it and the barber’s pole. The view of 18 June 2016 shows the same front from the west. A photograph of 2026 shows the pink pier, the black house door and the pole at the west end. The view of 24 February 2015 shows the pink gable and its broad stack from the east. https://www.geograph.org.uk/photo/5226678 https://capturingcambridge.org/centre/jesus-lane/10-jesus-lane/ https://www.geograph.org.uk/photo/4360423"
+    }
+  ],
+  "issues": [
+    "Roof heights follow the 2019 surface survey. No photograph shows the yard behind, so its doors and most of its windows are estimates. The heritage report describes the three arched lights at the back of the meeting room.",
+    "The shop in number 11 is left unnamed. The widths of its door and window are estimates, since every view of them is oblique. The notices, the wording of the blue plaque and the flowers are not verified."
+  ]
+}

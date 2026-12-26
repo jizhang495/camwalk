@@ -51,7 +51,12 @@ import { villageGate } from '../three/regional/castleEndPlan'
 import { gardenGate } from '../three/regional/emmanuelWalls'
 import { chimneyGate, churchGate } from '../three/regional/jesusLaneWalls'
 import { riverDoor } from '../three/regional/magdalenePlan'
+import { lodgeGate } from '../three/regional/parkerPlan'
+import { guardRail as hillsRail } from '../three/regional/places/plans/botanicCorner'
+import { kitchenGate } from '../three/regional/places/plans/kitchenBridge'
+import { guardRail as stationRail } from '../three/regional/places/plans/stationRoad'
 import { screenGate } from '../three/regional/selwynPlan'
+import { passageWalk } from '../three/regional/shortStreetPlan'
 import { stationThresholds } from '../three/stationAccess'
 import { visibleWall, fountain, cafe, chairs, marketFurniture } from '../three/CitySurface'
 import { pembrokeRoute } from '../three/pembrokePlan'
@@ -814,18 +819,28 @@ function makeDirectory() {
     'punting station'
   )
   add('King’s College Bridge', destinations.bridge, 'bridge', 'kings bridge', 'backs')
+  // Nearby public street nodes for the district labels on the overview. A building
+  // called after its district, like the pub The Petersfield, leaves it the bare name.
+  const districts: [string, Vec2][] = [
+    ['Petersfield', [1245.5, 447.6]], // Mill Street / Mawson Road, w3241037
+    ['The Kite', [880.1, -224.7]], // Eden Street, w165503471
+    ['Castle Hill', [-554.2, -1101.9]], // Buckingham Road, w4195886
+    ['Newnham', [-838.4, 395.8]], // Grange Road / Sidgwick Avenue, w3997769
+  ]
   // Two surveyed elevations can share a building name (for instance
   // Scott’s Building and its Turing plaque). A specific pin takes priority
   // over another site's shorthand, regardless of the order of OSM IDs.
-  const names = new Set([...arrivalViews, ...exteriorStops].map((site) => normal(site.name)))
+  const names = new Set(
+    [
+      ...arrivalViews.map(({ name }) => name),
+      ...exteriorStops.map(({ name }) => name),
+      ...districts.map(([name]) => name),
+    ].map(normal)
+  )
   for (const site of arrivalViews)
     add(site.name, site.pos, ...site.aliases.filter((alias) => !names.has(normal(alias))))
   for (const site of exteriorStops) add(site.name, site.pos, ...site.aliases)
-  // Nearby public street nodes for the district labels on the overview.
-  add('Petersfield', [1245.5, 447.6]) // Mill Street / Mawson Road, w3241037
-  add('The Kite', [880.1, -224.7]) // Eden Street, w165503471
-  add('Castle Hill', [-554.2, -1101.9]) // Buckingham Road, w4195886
-  add('Newnham', [-838.4, 395.8]) // Grange Road / Sidgwick Avenue, w3997769
+  for (const [name, pos] of districts) add(name, pos)
   // Streets span multiple OSM ways. Take the midpoint of their longest
   // in-bounds segment, never the centroid of a curve across a city block.
   const roads = new Map<string, { length: number; pos: Vec2 }>()
@@ -903,7 +918,8 @@ export function resolveWaypoint(query: string): Waypoint | undefined {
 export const distance = (a: Vec2, b: Vec2) => Math.hypot(a[0] - b[0], a[1] - b[1])
 
 // Footways between the garden walls, wings and beds of Hobart Road, Marmora
-// Road and Mill Road. They are open for a walker, but some stretches have less
+// Road and Mill Road, and the steps between two ranges of Buckingham Court.
+// They are open for a walker, but some stretches have less
 // room than the grid asks for.
 const gardenWalks = new Set([
   'w653141156',
@@ -913,6 +929,34 @@ const gardenWalks = new Set([
   'w653216348',
   'w944575892',
   'w4196812',
+  'w137992341',
+  // The passage beside No. 59 Gwydir Street.
+  'w860363288',
+  // The lane beside the Fitzwilliam boathouse, 1.4 m wide between two buildings.
+  'w289757389',
+  // The path from Bridge Street past the Round Church to the garden of the Cambridge Union.
+  'w1087907234',
+  // The paths between the terraces of Thoday Street and Ross Street.
+  'w151748339',
+  'w152277741',
+  'w220401881',
+  // The path beside the last house of Ross Street, from there to the church hall.
+  'w1382771083',
+  // Holland Place, between the court houses and the gardens of Ross Street.
+  'w1119266140',
+  // The lane between the gardens on both sides of Suez Road.
+  'w653215684',
+  // The paths between the porches and the railings of Winstanley Court.
+  'w1007077604',
+  'w1007077607',
+  // The lane between 50 and 52 Maids' Causeway, at an angle to the grid.
+  'w3986813',
+  // Mud Lane, where its south end slants between two corners 2 m apart.
+  'w147495422',
+  // The alley beside the old warehouse of Ship Lane and the lanes behind Richmond Terrace.
+  'w3992997',
+  'w25751103',
+  'w25751115',
 ])
 function grid() {
   const graph = navigationGrid()
@@ -952,6 +996,20 @@ function grid() {
     true
   )
   for (const gate of laundressGates) stroke(gate, 1, false, 'centreline')
+  // w25751091 enters the passage under 4 and 5 Richmond Terrace beside its middle.
+  stroke(
+    [
+      [40.2, -748.7],
+      [42.3, -747],
+      [49.85, -742.95],
+      [52.4, -741.6],
+      [55, -740.1],
+      [67.7, -728.8],
+    ],
+    1,
+    false,
+    'fitted'
+  )
   // w1364617546 passes through a 1.39 m gap between the river wall
   // and the corner of the Granta Place boathouse (w169783538).
   stroke(
@@ -974,7 +1032,7 @@ function grid() {
     false,
     'fitted'
   )
-  // These lines keep to the middle of gaps of about 1.3 m between mapped
+  // These lines keep to the middle of gaps of 1.3 to 1.5 m between mapped
   // buildings: w1263787527 beside Young's Court, and w147495445 from
   // St Andrew's Street to Downing Place.
   for (const line of [
@@ -995,6 +1053,129 @@ function grid() {
       [413.3, 143.5],
       [410.4, 145.6],
     ],
+    // The end of w152277741 at Ross Street, where the mapped line runs close to the south wall.
+    [
+      [2115.5, 450.3],
+      [2117.4, 450.97],
+      [2120.2, 452.05],
+      [2123.5, 453.3],
+      [2125.8, 454.7],
+    ],
+    // Parker's Terrace between the new walls of the Tram Depot and its beds.
+    [
+      [1365.07, -389.85],
+      [1368.27, -384.78],
+      [1371.64, -379.8],
+      [1373.7, -377.59],
+      [1377.54, -371.7],
+      [1378.6, -369.2],
+    ],
+    // The passage w884149312 through a block of St Matthew's Gardens, north of the mapped line.
+    [
+      [1698.4, -318.2],
+      [1700.18, -319.17],
+      [1703.6, -320.32],
+      [1705.98, -320.75],
+      [1709.1, -321.8],
+    ],
+    // The footpath beside Orchard Court, between its beds and the buff wall.
+    [
+      [747.38, -161.81],
+      [751.52, -159.01],
+      [753.07, -157.75],
+      [764.86, -149.76],
+      [810.25, -124.36],
+    ],
+    // The gap in the estate wall of the East Road flats, and on to the corner of the stair.
+    [
+      [1167.5, -164],
+      [1172.63, -159.54],
+      [1174.2, -158.6],
+    ],
+    [
+      [1176, -160.5],
+      [1177.45, -157.62],
+    ],
+    // Portugal Place, its path to the river past a garden wall and its short arm to the east.
+    [
+      [91.6, -637.3],
+      [63.84, -587.75],
+    ],
+    [
+      [90.6, -635.4],
+      [82.61, -639.96],
+      [68.62, -652.88],
+    ],
+    [
+      [97.7, -608.3],
+      [81.46, -618.55],
+    ],
+    // The path w147495439 between two houses at Mud Lane.
+    [
+      [836, -64.3],
+      [829.44, -69.73],
+      [808.01, -79.61],
+      [805.91, -80.79],
+    ],
+    // The recess between two blocks of Winstanley Court with a door at its end.
+    [
+      [1980.6, 0.2],
+      [1977.92, 6.3],
+    ],
+    // The path w134644741 between the council blocks west of St Matthew's Street.
+    [
+      [1283.8, -209.5],
+      [1293.6, -211.5],
+      [1297.65, -211.65],
+      [1305.95, -213.4],
+      [1309.3, -214.8],
+      [1367.5, -226.8],
+    ],
+    // The arch under 6 Short Street.
+    passageWalk,
+    // The way w3986819 between the Grafton Centre and its western car park.
+    [
+      [957.1, -353.2],
+      [956, -346.5],
+      [955.6, -343.5],
+      [955.9, -336],
+      [956.9, -331.4],
+      [957.1, -326],
+      [957.5, -320],
+      [957.9, -315.4],
+      [957.6, -312.4],
+    ],
+    // Burleigh Place, w147495401, behind the shops of Burleigh Street.
+    [
+      [1023.2, -275.1],
+      [1014, -274.95],
+      [1007, -274.65],
+      [999, -274.3],
+      [992.9, -272.6],
+    ],
+    // The alley w172138430 and the passage w272542823 of Bailey Mews.
+    [
+      [1068.1, -554.9],
+      [1069.1, -552.2],
+      [1069.6, -550.2],
+      [1071.1, -545.7],
+      [1072.8, -540.4],
+    ],
+    [
+      [1047.2, -530.6],
+      [1045.9, -534.9],
+      [1043.1, -544.5],
+      [1042.2, -547.2],
+    ],
+    // Wellington Passage, w237684845, beside Byron House.
+    [
+      [1230.8, -420.1],
+      [1231.9, -416],
+      [1233, -411],
+      [1234.1, -404.5],
+      [1234.3, -402.5],
+      [1234.1, -397.4],
+    ],
   ] satisfies Vec2[][])
     stroke(line, 1, false, 'fitted')
   // The Westcott House courts are reached behind All Saints’ Church. The gap
@@ -1014,6 +1195,18 @@ function grid() {
       [-58.8, -755.6],
       [-58.1, -757.6],
       [-56.8, -759.4],
+    ],
+    1,
+    false,
+    'fitted'
+  )
+  // The footpath w462823138 in Ashbury Close, 1.2 m wide between the corners of
+  // houses 7 and 8.
+  stroke(
+    [
+      [2009.5, 1533.3],
+      [2013.5, 1530.2],
+      [2014.6, 1531],
     ],
     1,
     false,
@@ -1072,10 +1265,80 @@ function grid() {
     false,
     'fitted'
   )
+  // The yard end of the passage beside 59 Gwydir Street, as narrow as the passage.
+  stroke(
+    [
+      [1482, 112.97],
+      [1477.5, 113.05],
+    ],
+    1,
+    false,
+    'fitted'
+  )
+  // The middle of the path behind the flats of Castle Row, a metre wide between two corners.
+  stroke(
+    [
+      [-310, -938.4],
+      [-312.865, -937.537],
+      [-315.173, -936.894],
+      [-316.18, -936.55],
+      [-316.95, -936.15],
+      [-319.7, -935.7],
+    ],
+    1,
+    false,
+    'fitted'
+  )
+  // Two gaps on King Street: Milton's Walk beside the Champion of the Thames, 1.3 m wide,
+  // and the path between Manor Place and the garden wall of No. 89, 1.5 m wide.
+  stroke(
+    [
+      [477.6, -362.2],
+      [479, -364.2],
+      [479.5, -366.4],
+      [480, -368.5],
+      [480.3, -370.8],
+    ],
+    1,
+    false,
+    'fitted'
+  )
+  stroke(
+    [
+      [507.4, -377.6],
+      [507.8, -380.5],
+      [508.4, -383.5],
+      [508.7, -385.4],
+    ],
+    1,
+    false,
+    'fitted'
+  )
+  // The pavement between the fronts of Trafalgar Street and the parked cars, about
+  // a metre wide. Seven front doors open on to it.
+  stroke(
+    [
+      [617.7, -1104.4],
+      [595.1, -1101.85],
+    ],
+    1,
+    false,
+    'fitted'
+  )
   // Gates that stand open, also at an angle: the way to the river at Magdalene,
   // its village, the Chimney at Jesus, the churchyard of All Saints, the
-  // garden behind Emmanuel and the screen at Selwyn, just 1.24 m wide.
-  const gates = [riverDoor, villageGate, chimneyGate, churchGate, gardenGate, screenGate]
+  // garden behind Emmanuel, the gravel of Park Lodge, the Kitchen Bridge of
+  // St John's and the screen at Selwyn, just 1.24 m wide.
+  const gates = [
+    riverDoor,
+    villageGate,
+    chimneyGate,
+    churchGate,
+    gardenGate,
+    lodgeGate,
+    kitchenGate,
+    screenGate,
+  ]
   for (const [[x, z], [u, v]] of gates) {
     const t = 1.6 / Math.hypot(u - x, v - z)
     stroke(
@@ -1119,6 +1382,9 @@ function grid() {
   for (const f of city.walls.filter(visibleWall)) stroke(f.points, 0.85, true)
   for (const line of rails) stroke(line, 0.66, true)
   for (const line of hostelSlip.rails) stroke(line, 0.66, true)
+  // The railings at the kerb where Station Road meets Hills Road. The paved walk behind them is
+  // narrow, and there a step from cell to cell could pass over the rail.
+  for (const line of [hillsRail, stationRail]) stroke(line, 0.66, true)
   stroke(xuFence, 0.75, true)
   for (const line of channels) stroke(line, 1.38, true)
   for (const b of bridges) {

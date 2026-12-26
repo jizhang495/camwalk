@@ -366,24 +366,6 @@ export default {
       },
     ],
     [
-      'w326366991',
-      'councilFlats',
-      {
-        front: 2,
-        floors: 2,
-        eaves: 5.62,
-        ridge: 7.76,
-        roof: 'hip',
-        wall: 'gault:#b9a882',
-        cover: grey,
-        walls: { 2: ['wnW', 'Wdw'], 0: ['w.w'] },
-        usual: ['.'],
-        glazing: 'top',
-        paths: false,
-        door: '#344849',
-      },
-    ],
-    [
       'w172294698',
       'courtFlats',
       {

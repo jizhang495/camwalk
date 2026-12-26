@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "1 to 7 Newmarket Road",
+      "source": "https://www.geograph.org.uk/photo/8420152",
+      "windows": "Taken on 21 August 2026: grey, yellow and brown gault, small-paned sashes, two storeys, arched doors with brick rings and white imposts, a dark curved shopfront at Parsonage Street and heavy stacks."
+    },
+    {
+      "name": "7 Newmarket Road beside the pub",
+      "source": "https://www.geograph.org.uk/photo/5365025",
+      "windows": "2017: sashes, the arched door under a long stone panel and the dark foot of the wall."
+    }
+  ],
+  "issues": [
+    "The flank on Parsonage Street, the rear and the exact place of each opening are estimates.",
+    "The name on the fascia of No. 1 has no dated source, so the fascia is blank.",
+    "Outlines follow the map. Eaves, ridges, stacks and the line of each front follow the Environment Agency 1 m survey of 11 December 2019."
+  ],
+  "lastVerified": "2026-12-26"
+}

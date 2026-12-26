@@ -43,6 +43,30 @@ export function toMap(front: Front, x: number, z: number): Vec2 {
   return [a[0] + u * x - v * z, a[1] + v * x + u * z]
 }
 
+/** 188 to 196 Vinery Road at the ground. The car ports under the boarded links are open. */
+export const vineryHomesRing: Vec2[] = (
+  [
+    [0, 0],
+    [5.6, 0],
+    [5.6, -2.85],
+    [7.5, -2.85],
+    [7.5, -1.85],
+    [10.6, -1.85],
+    [10.6, 0],
+    [16.4, 0],
+    [16.4, -2.95],
+    [18.5, -2.95],
+    [18.5, 0],
+    [24.3, 0],
+    [24.3, -2.95],
+    [26.5, -2.95],
+    [26.5, 0],
+    [40.41, 0],
+    [40.41, -7.34],
+    [0, -7.34],
+  ] as Vec2[]
+).map(([x, z]) => toMap('homes', x, z))
+
 /** From the face of the wall to the centre of a stair, and its radius. */
 export const pillarOut = 1.08
 export const reach = 0.86
@@ -97,6 +121,15 @@ const edge = (id: string, a: Vec2, b: Vec2, depth: number, height: number) => ({
   id,
   height,
 })
+/** Rear wall, ends and partitions of the old garages. */
+const [garageA, garageB, garageC, garageD] = oldGarages.map((p) => toMap('homes', ...p))
+const between = (p: Vec2, q: Vec2, t: number): Vec2 => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]
+const oldGarageWalls = [
+  edge('vinery-old-garages-rear', garageA, garageD, 0.2, 2.1),
+  ...[0.01, 0.2, 0.4, 0.6, 0.8, 0.99].map((t, i) =>
+    edge('vinery-old-garages-' + i, between(garageA, garageD, t), between(garageB, garageC, t), 0.14, 2.1)
+  ),
+]
 /** Everything solid outside the outlines, for the shared list of street furniture. */
 export const vineryEdges: (Feature & { height: number })[] = [
   ...parkEdges,
@@ -162,7 +195,8 @@ export const vineryEdges: (Feature & { height: number })[] = [
     .map((q, i) =>
       edge('vinery-north-fence-' + i, toMap('homes', ...northFence[i]), toMap('homes', ...q), 0.12, 1.75)
     ),
-  { id: 'vinery-old-garages', tags: {}, height: 2.1, points: oldGarages.map((p) => toMap('homes', ...p)) },
+  // The five bays are open in front, so people can step in.
+  ...oldGarageWalls,
   edge(
     'vinery-hall-wall',
     toMap('hall', hallWall.piers[0] - 0.31, hallWall.z),

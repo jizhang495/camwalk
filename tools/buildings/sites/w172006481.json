@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "43 Warkworth Street",
+      "address": "43 Warkworth Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6248570",
+      "windows": "White painted cottage with green joinery and a blank brick gable with two tie plates, seen on 27 August 2019 and 14 June 2021. https://www.geograph.org.uk/photo/6867734"
+    }
+  ],
+  "issues": [
+    "The rear wall and its windows are estimates.",
+    "The walls stand 0.9 m behind the mapped outline, as in the 2022 height survey."
+  ],
+  "lastVerified": "2026-12-26"
+}

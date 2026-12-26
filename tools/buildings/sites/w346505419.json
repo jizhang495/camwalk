@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Garage in the yard off Cherry Hinton Road",
+      "address": "Yard behind 181 to 193 Cherry Hinton Road, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s40009/170963S73%20-%20Report.pdf",
+      "windows": "The Environment Agency survey of 11 December 2019 shows one flat roof of 5.2 by 4.5 m, 2.9 m high, near the south edge of the mapped outline and open ground in the rest of it. It fits the amendment 16/0809/NMA, partial demolition of an existing building to provide a garage for the dwelling on the site."
+    }
+  ],
+  "issues": [
+    "The outline of the map is out of date. The report of 2011 describes eighteen disused lock-up garages on both sides of the yard. Two pairs of houses took their place and were being built in October 2017. They are not on the map and are drawn with the yard in client/src/three/regional/places/hintonYard.ts.",
+    "No photograph of the garage was found. Its brick and doors are estimates."
+  ]
+}

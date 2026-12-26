@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "York Terrace flats",
+      "address": "68–88 York Terrace, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/166905551",
+      "windows": "Listing pictures, looked at only: two storeys and an attic strip of windows, two gabled stair towers and a drive through the ground floor."
+    }
+  ],
+  "issues": [
+    "Floor and window heights are scaled from the pictures against the roof heights of the survey of 11 December 2019.",
+    "The back, the west end past the first windows and the date of about 1990 are estimates."
+  ]
+}

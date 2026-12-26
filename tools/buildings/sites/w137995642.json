@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Braeside",
+      "address": "7 Chesterton Lane, Cambridge",
+      "source": "https://stories.clare.cam.ac.uk/ClareNews2025-hidden-gem-clare/",
+      "windows": "Summer 2025, garden front: white render on a grey plinth, seven bays behind a parapet, dark casings, hooded door, lead dormer, two rooflights and lower hipped wings."
+    },
+    {
+      "name": "Braeside in 2005",
+      "source": "http://www.cambridge2000.com/cambridge2000/html/2005/P42217330.html",
+      "windows": "22 April 2005: the same front in painted brick, before the dormer."
+    }
+  ],
+  "issues": [
+    "Roofs follow the Environment Agency 1 m survey of 11 December 2019.",
+    "The sides and the back are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

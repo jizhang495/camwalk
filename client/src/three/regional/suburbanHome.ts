@@ -2,13 +2,15 @@ import type { Feature, Vec2 } from '../../geo'
 import { terrain, type Kit } from '../kit'
 import { foundationLevel, wallProfile } from '../foundations'
 import { walkHeight } from '../walkHeight'
-import { coat, colourOf, dim, face, flat, panel, sheet, type Coat, type Point } from './homeFinish'
+import { coat, colourOf, dim, face, flat, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
 import {
   casement,
   paintBay,
   paintDoor,
   paintHead,
+  paintImposts,
   paintPorch,
+  paintReveals,
   paintWall,
   paintWindow,
   plinthHigh,
@@ -18,8 +20,8 @@ import { paintGarden } from './homeGarden'
 import { paintModern, raised } from './homeModern'
 import {
   beside,
-  bounds,
   carportPosts,
+  courseHigh,
   covered,
   doorWidth,
   endBays,
@@ -31,6 +33,8 @@ import {
   passageOf,
   quoin,
   roofHeight,
+  stackAt,
+  stackEnds,
   toLocal,
   toWorld,
   type Block,
@@ -49,8 +53,9 @@ import {
   paintRoof,
   paintStack,
   ridgeLine,
+  splayTop,
 } from './homeRoof'
-import { paintCellar, paintShop, paintSteps, shopOpening, splayOpenings } from './homeShop'
+import { paintCellar, paintShop, paintSplayTop, paintSteps, shopOpening, splayOpenings } from './homeShop'
 import { cogs, terraceBay, terraceEaves, terraceOpening, terraceTrifles } from './homeTerrace'
 import type { Bay, WallPlan, Window } from './homeTypes'
 import { paintDormers, paintGables } from './homeVilla'
@@ -149,7 +154,7 @@ export function openings(plan: HomePlan, block: Block, edge: Edge, inStreet = tr
     add({
       kind: 'door',
       style: garage ? 'garage' : 'plank',
-      colour: garage ? undefined : '#66706c',
+      colour: garage ? undefined : (options.storePaint ?? '#66706c'),
       x,
       w: wd,
       low,
@@ -226,7 +231,8 @@ export function openings(plan: HomePlan, block: Block, edge: Edge, inStreet = tr
       const door = { x: u(plan.door), w: doorWidth(plan), low: step, top }
       // The home keeps its front door beside a store and below a low roof.
       const fit = covered(edge, door) ? beside(edge, door) : door
-      add({ kind, ...fit, deep: deep[kind] }, 0.06, fit === door ? undefined : 0)
+      const inset = kind === 'door' ? undefined : options.porchSize?.[1]
+      add({ kind, ...fit, deep: inset ?? deep[kind] }, 0.06, fit === door ? undefined : 0)
     }
     const way = passageOf(plan)
     if (way)
@@ -421,7 +427,7 @@ function paintBlock(k: Kit, plan: HomePlan, block: Block) {
   const { options, far, datum } = plan
   const inStreet = k.scope === 'district'
   const { wing } = block
-  const { split = 2.72, quoins, band, bandHigh = 0.15, dentil, panels, panelFrom = 1.5, plinth } = options
+  const { split = 2.72, quoins, band, dentil, panels, panelFrom = 1.5, plinth } = options
   for (const edge of block.edges) {
     const w = lengthOf(edge)
     if (w < 0.03) continue
@@ -430,7 +436,7 @@ function paintBlock(k: Kit, plan: HomePlan, block: Block) {
       block === plan.main
         ? []
         : edge.covers
-            .filter((c) => !c.joined && !c.low && c.top > wing!.eaves - 0.3)
+            .filter((c) => !c.joined && !c.low && !c.behind && c.top > wing!.eaves - 0.3)
             .sort((s, t) => s.from - t.from)
     if (shut.some((c) => c.to - c.from > w * 0.8)) {
       // A gable or the high side of a lean-to shows over a lower roof against it.
@@ -497,12 +503,26 @@ function paintBlock(k: Kit, plan: HomePlan, block: Block) {
       }
       // An open passage leaves the wall above it hanging.
       const base = wing?.open ?? foot
-      paintWall(k, { w, base, tops, holes: far ? [] : holes, paint, phase })
+      const street = block === plan.main && edge.face === 'front'
+      const reveals = street && !far && !edge.splay ? options.reveals : undefined
+      const reveal = reveals ? flat(reveals) : undefined
+      paintWall(k, { w, base, tops, holes: far ? [] : holes, paint, phase, reveal })
+      if (options.ribs && !far && !block.place && !joinedEdge(edge))
+        paintRibs(k, w, options.ribs, holes, paint, phase)
+      if (reveals) for (const o of holes) if (!/shop|passage/.test(o.kind)) paintReveals(k, o, w, reveals)
+      if (options.imposts && street && !far)
+        for (const o of holes) if (/round|arch/.test(o.kind)) paintImposts(k, o, w, options.imposts)
       for (const o of holes) {
         if (
           options.thrift &&
           !far &&
-          terraceOpening(k, plan, o, paint, block === plan.main && edge.face === 'front')
+          terraceOpening(
+            k,
+            plan,
+            o,
+            paint,
+            block === plan.main && (edge.face === 'front' || !!options.allHeads)
+          )
         )
           continue
         if (o.kind === 'shop') paintShop(k, plan, o, edge)
@@ -519,18 +539,20 @@ function paintBlock(k: Kit, plan: HomePlan, block: Block) {
       const courses = options.bandOn === 'front' ? edge.face === 'front' : edge.face !== 'rear'
       if (block === plan.main && band && courses && !joinedEdge(edge))
         // The courses stop at the openings.
-        for (const y of (options.bandAt ?? [split - 0.1, split + 0.85]).slice(0, far ? 1 : 6)) {
-          const up = y + bandHigh
+        for (const [i, y] of (options.bandAt ?? [split - 0.1, split + 0.85]).slice(0, far ? 1 : 6).entries()) {
+          const up = y + courseHigh(options, i)
           const [l, r] = under(tops, up)
           for (const [a, b] of gaps(w, y, up, blocked, 0.1))
             if (Math.min(b, r) - Math.max(a, l) > 0.05)
               if (options.thrift && !far && edge.face === 'front' && /band|both/.test(options.cogged ?? ''))
-                cogs(k, Math.max(a, l), Math.min(b, r), y, bandHigh, coat(band), phase)
+                cogs(k, Math.max(a, l), Math.min(b, r), y, up - y, coat(band), phase)
               else panel(k, Math.max(a, l), Math.min(b, r), y, up, 0.012, coat(band), phase)
         }
       if (block === plan.main && plinth && !joinedEdge(edge))
         for (const [a, b] of gaps(w, foot, foot + plinthHigh, blocked, 0))
           panel(k, a, b, foot, plinthHigh + (options.raise ?? 0), 0.014, coat(plinth), phase)
+      if (edge.splay && splayTop(plan))
+        paintSplayTop(k, w, plan.eaves, splayTop(plan), paint(plan.eaves), options.trim, far)
       if (!far) paintJoints(k, plan, block, edge, w, base, tops, holes)
       if (block === plan.main && edge.face === 'front' && !far) {
         if (options.cellar && !edge.splay) paintCellar(k, plan, edge.p[0], w, threshold(plan, inStreet))
@@ -655,6 +677,20 @@ export function under(tops: Vec2[], y: number): Vec2 {
     }
   })
   return [l, r]
+}
+/** Every other course of the bricks in shadow, between two heights. */
+function paintRibs(
+  k: Kit,
+  w: number,
+  [low, high]: Vec2,
+  holes: Hole[],
+  paint: (y: number) => Coat,
+  phase: number
+) {
+  const course = 0.075
+  for (let y = low; y + course < high; y += 2 * course)
+    for (const [a, b] of gaps(w, y, y + course, holes, 0))
+      panel(k, a, b, y, y + course, 0.004, shaded(paint(y), 0.72), phase)
 }
 /** Joints between the upright boards of a shed or a store. */
 function paintJoints(
@@ -833,35 +869,22 @@ function paintQuoins(
 }
 
 function paintStacks(k: Kit, plan: HomePlan) {
-  const { options, side, wide, joined, ridge, frame } = plan
+  const { options, wide, joined, ridge, frame } = plan
   const { stack = 'none', pots = 4 } = options
   if (stack === 'none') return
-  const ends = new Set<0 | 1>()
-  const far = side > 0 ? 0 : 1,
-    near = side > 0 ? 1 : 0
-  if (stack === 'far' || stack === 'both') ends.add(far)
-  if (stack === 'door' || stack === 'both') ends.add(near)
   const v = ridgeLine(plan)
   const top = ridge + (options.stackHigh ?? (options.floors === 1 ? 0.75 : 1.15))
   if (stack === 'middle') return paintStack(k, plan, wide / 2, v, top, pots)
-  for (const end of ends) {
+  for (const end of stackEnds(plan)) {
     const next = joined[end]
     // A stack on a party wall belongs to both homes. The left one builds it,
     // unless its ridge stands lower or further back.
     if (k.scope === 'district' && typeof next !== 'boolean' && end === 0) {
-      const o = next.options.stack ?? 'none'
-      const their = next.side > 0 ? 0 : 1
       const [, there] = toLocal(frame, toWorld(next.frame, [next.wide, ridgeLine(next)]))
       const near = Math.abs(there - v) < 1 && next.datum + next.ridge > plan.datum + ridge - 0.5
-      if (near && (o === 'both' || (o === 'far' && their === 1) || (o === 'door' && their === 0))) continue
+      if (near && stackEnds(next).includes(1)) continue
     }
-    // At a free end it stands inside the wall of the house, which can be narrower than its outline.
-    const { u0, u1 } = bounds(plan.main.ring)
-    const off = Math.max(0, end ? wide - u1 : u0)
-    const { stackIn } = options
-    const own = stackIn === undefined ? off + 0.32 : Math.max(stackIn, off + Math.min(stackIn, 0.28))
-    const inset = next ? 0 : own
-    paintStack(k, plan, end ? wide - inset : inset, v, top, pots)
+    paintStack(k, plan, stackAt(plan, end), v, top, pots)
   }
 }
 
@@ -872,14 +895,10 @@ function paintPipes(k: Kit, plan: HomePlan) {
   if (eaves < 2.2) return
   // A chimney stands on the party wall at the bays. The doors have no pipe between them.
   const next = joined[1]
-  const stackAt = ({ options: { stack }, side }: HomePlan, end: 0 | 1) =>
-    stack === 'both' ||
-    (stack === 'far' && (side > 0 ? 0 : 1) === end) ||
-    (stack === 'door' && (side > 0 ? 1 : 0) === end)
   if (
     options.pipes === 'stack' &&
-    !(stackAt(plan, 1) && next) &&
-    !(typeof next === 'object' && stackAt(next, 0))
+    !(stackEnds(plan).includes(1) && next) &&
+    !(typeof next === 'object' && stackEnds(next).includes(0))
   )
     return
   // One pipe serves each pair, on the party line or at a free corner.
@@ -926,18 +945,22 @@ export function paintHome(k: Kit, plan: HomePlan) {
     }
     if (inStreet) paintSeam(k, plan)
     const step = threshold(plan, inStreet)
-    if (options.doorStyle !== 'garage') paintPorch(k, plan, step)
+    if (options.doorStyle !== 'garage') paintPorch(k, plan, step, plan.bay && bayHeads(plan, plan.bay).lower)
     paintSteps(k, plan, step)
     const ground = inStreet ? Math.min(0, step - 0.1) : 0
     for (const bay of frontBays(plan))
       if (!terraceBay(k, plan, bay, ground, bayHeads(plan, bay)))
         paintBay(k, plan, bay, ground, bayHeads(plan, bay))
     for (const { edge, bay } of endBays(plan))
-      alongEdge(k, edge.p, edge.q, () => paintBay(k, plan, bay, ground, bayHeads(plan, bay)))
+      alongEdge(k, edge.p, edge.q, () => {
+        const heads = bayHeads(plan, bay)
+        if (edge.face !== 'rear' || !terraceBay(k, plan, bay, ground, heads))
+          paintBay(k, plan, bay, ground, heads)
+      })
     paintStacks(k, plan)
     if (!far) paintPipes(k, plan)
     paintLoft(k, plan)
-    if (options.dormers || options.upstand || options.juliet || options.patches)
+    if (options.dormers || options.rearDormers || options.upstand || options.juliet || options.patches)
       paintModern(
         k,
         plan,

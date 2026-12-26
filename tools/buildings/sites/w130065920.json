@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "7 Shelly Row",
+      "address": "7 Shelly Row, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/165352316",
+      "windows": "Listing reduced on 19 May 2026: bay, door with handrail, windows, coped gable and stack from the side."
+    }
+  ],
+  "issues": [
+    "Heights follow the Environment Agency 1 m survey of 11 December 2019.",
+    "The 1849 terrace is Nos. 8 to 15, not this row, which the agent dates to the early 1990s.",
+    "The tiled room behind the kitchen is on the plan of the listing and outside the mapped outline.",
+    "The map puts the south corner of the front within 0.2 m of the middle of the footway. The model has it 0.45 m further back, and a bay of 0.25 m instead of about 0.5 m."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -9,10 +9,12 @@ import { walks } from './coveredWalks'
 import { streetTrees } from '../geo/streetTrees'
 import { boundarySpan } from './regional/boundarySpan'
 import { parkingGuards } from './regional/parkingPlan'
+import { placeFences } from './regional/places'
 import { openRings } from './regional/openings'
 import { sidgwickWall } from './regional/sidgwickWall'
 import { coleridgeFurniture } from './regional/coleridgePlan'
 import { vergeTrunks } from './regional/vergePlan'
+import { yardEdges } from './regional/defrevilleYardsPlan'
 import { gardenEdges } from './regional/terracePlan'
 import { blockPieces } from './regional/homeBlockPlan'
 import { homePieces } from './regional/homePlan'
@@ -20,13 +22,61 @@ import { millVineryEdges } from './regional/millVineryEdges'
 import { stationEntrances, stationFurniture, stationPiers } from './stationAccess'
 import { openGround } from './regional/estatePlan'
 import { fitzBoundary } from './regional/fitzBoundary'
+import { gardenHostelEdges } from './regional/gardenHostelPlan'
+import { bramptonEdges } from './regional/bramptonEdges'
+import { bramptonSouthEdges } from './regional/bramptonSouthEdges'
+import { cromwellEdges } from './regional/cromwellEdges'
+import { cyprusEdges } from './regional/cyprusEdges'
 import { hobartEdges } from './regional/hobartEdges'
+import { maltaEdges } from './regional/maltaEdges'
+import { matthewsCornerEdges } from './regional/matthewsCornerPlan'
+import { matthewsVillaEdges } from './regional/matthewsVillaPlan'
+import { matthewsPairEdges } from './regional/matthewsPairsPlan'
+import { matthewsLodgeEdges } from './regional/matthewsLodgesPlan'
+import { mitchamsEdges } from './regional/mitchamsEdges'
+import { brackynPorches } from './regional/brackynPorches'
+import { corrieEdges } from './regional/corriePlan'
+import { hawkingEdges } from './regional/hawkingSetting'
+import { chapelEdges } from './regional/johnsChapelPlan'
+import { westminsterEdges } from './regional/westminsterPlan'
+import { maltingEdges } from './regional/maltingPlan'
+import { maltingLaneEdges } from './regional/maltingLanePlan'
+import { millCornerEdges } from './regional/millCornerPlan'
+import { newnhamTerraceEdges } from './regional/newnhamTerracePlan'
+import { newnhamHouseEdges } from './regional/newnhamHousePlan'
+import { grantaEdges } from './regional/grantaPlan'
+import { bridgeArcadeEdges } from './regional/bridgeArcadePlan'
+import { bridgeRowEdges } from './regional/bridgeRowPlan'
+import { graftonEdges } from './regional/graftonPlan'
+import { kingStreetEastEdges } from './regional/kingStreetEastPlan'
+import { kingStreetNorthEdges } from './regional/kingStreetNorthPlan'
+import { clareCourtEdges } from './regional/clareCourtPlan'
+import { magdaleneCrippsEdges } from './regional/magdaleneCrippsPlan'
+import { chestertonHouseEdges } from './regional/wentworthPlan'
 import { homertonRails } from './regional/homerton'
 import { emmanuelRails } from './regional/emmanuelBoundary'
 import { johnsRails } from './regional/johnsRails'
 import { regionalWalls } from './regional/regionalWalls'
 import { lichfieldFurniture } from './regional/lichfieldPlan'
+import { lichfieldWestEdges } from './regional/lichfieldWestPlan'
+import { nevilleTrunks } from './regional/nevilleGrounds'
+import { pythagorasYardEdges } from './regional/pythagorasYardEdges'
+import { wesleyEdges } from './regional/wesleyRangesPlan'
+import { forumEdges } from './regional/jesusForumPlan'
 import { vineryEdges } from './regional/vineryPlan'
+import { castleStreetEdges } from './regional/castleStreetPlan'
+import { castleRowEdges } from './regional/castleRowPlan'
+import { shellyEdges } from './regional/shellyPlan'
+import { gwydirEdges } from './regional/gwydirPlan'
+import { richmondEdges } from './regional/richmondYards'
+import { varsityEdges } from './regional/varsityPlan'
+import { parkParadeEdges } from './regional/parkParadePlan'
+import { cornerEdges } from './regional/sturtonCornersPlan'
+import { ainsworthEdges } from './regional/ainsworthModelsPlan'
+import { norfolkCornerEdges } from './regional/norfolkCornersPlan'
+import { stMatthewsEdges } from './regional/stMatthewsPlan'
+import { thodayCornerEdges } from './regional/thodayCornersPlan'
+import { sturtonEdges } from './regional/sturtonHallsPlan'
 import { city, type Feature, type Vec2 } from '../geo'
 import { region } from '../geo/region'
 import { xuZhimo } from '../geo/xuZhimo'
@@ -189,12 +239,46 @@ export function facadeRing(points: Vec2[], tolerance = 0.06, lower?: Vec2[]) {
   return line.length < 3 ? points : line
 }
 
+/** Whether the box round an edge comes this close, which is quicker to tell than the distance. */
+const beside = (x: number, z: number, a: Vec2, b: Vec2, r: number) =>
+  (a[0] < b[0] ? x > a[0] - r && x < b[0] + r : x > b[0] - r && x < a[0] + r) &&
+  (a[1] < b[1] ? z > a[1] - r && z < b[1] + r : z > b[1] - r && z < a[1] + r)
+// The outline of the river has hundreds of edges, and few of them come near a place. List the
+// edges of a long outline by strips of 4 m from north to south, each with 1 m to spare.
+const strips = new WeakMap<Vec2[], Map<number, number[]>>()
+function stripsOf(loop: Vec2[]) {
+  const found = new Map<number, number[]>()
+  loop.forEach(([, north], i) => {
+    const [, south] = loop[i ? i - 1 : loop.length - 1]
+    const last = Math.floor((Math.max(north, south) + 1) / 4)
+    for (let n = Math.floor((Math.min(north, south) - 1) / 4); n <= last; n++) {
+      const edges = found.get(n)
+      if (edges) edges.push(i)
+      else found.set(n, [i])
+    }
+  })
+  strips.set(loop, found)
+  return found
+}
+function insideLong(x: number, z: number, loop: Vec2[], r: number) {
+  const edges = (strips.get(loop) ?? stripsOf(loop)).get(Math.floor(z / 4))
+  let result = false
+  if (edges)
+    for (const i of edges) {
+      const a = loop[i],
+        b = loop[i ? i - 1 : loop.length - 1]
+      if (r > 0 && beside(x, z, a, b, r + 1e-6) && nearest(x, z, a, b) < r * r) return true
+      if (a[1] > z !== b[1] > z && x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0]) result = !result
+    }
+  return result
+}
 function inside(x: number, z: number, loop: Vec2[], r: number) {
+  if (loop.length > 32 && r < 0.99) return insideLong(x, z, loop, r)
   let result = false
   for (let i = 0, j = loop.length - 1; i < loop.length; j = i++) {
     const a = loop[i],
       b = loop[j]
-    if (r > 0 && nearest(x, z, a, b) < r * r) return true
+    if (r > 0 && beside(x, z, a, b, r + 1e-6) && nearest(x, z, a, b) < r * r) return true
     if (a[1] > z !== b[1] > z && x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0]) result = !result
   }
   return result
@@ -210,46 +294,98 @@ export function occupies(x: number, z: number, f: Feature, r = 0) {
   return inside(x, z, collisionRing(f), r) && !f.holes?.some((h) => inside(x, z, h, 0))
 }
 function cells(features: Feature[], margin = 1, width = 16) {
-  const { add, at } = grid(margin, width)
-  features.forEach(add)
-  return at
+  return grid(features, margin, width).at
 }
-function grid(margin: number, width: number) {
-  const grid = new Map<number, readonly Feature[]>()
+// Most walks see a small part of the map. Note once which blocks of 16 by 16 cells
+// a footprint reaches and list it in the cells of a block on the first question there.
+const across = 16
+function grid(features: Feature[], margin: number, width: number) {
+  type Cells = (readonly Feature[] | undefined)[]
+  const blocks: (Cells | undefined)[] = new Array(128 * 128)
+  const reaching = new Map<number, number[]>()
   const cell = (x: number) => Math.floor(x / width)
-  function add(f: Feature) {
+  const block = (i: number, j: number) => ((i >> 4) + 64) * 128 + (j >> 4) + 64
+  // First and last cell along X, then along Z.
+  let spans: Int16Array | undefined
+  function span(f: Feature, to: Int16Array, at: number) {
     // Scan the ring once. Long river polygons can cover thousands of cells.
     let west = Infinity,
       north = Infinity,
       east = -Infinity,
       south = -Infinity
     for (const [x, z] of collisionRing(f)) {
-      west = Math.min(west, x)
-      north = Math.min(north, z)
-      east = Math.max(east, x)
-      south = Math.max(south, z)
+      if (x < west) west = x
+      if (x > east) east = x
+      if (z < north) north = z
+      if (z > south) south = z
     }
+    to[at] = cell(west - margin)
+    to[at + 1] = cell(east + margin)
+    to[at + 2] = cell(north - margin)
+    to[at + 3] = cell(south + margin)
+  }
+  function measure() {
+    const spans = new Int16Array(features.length * 4)
+    for (let n = 0; n < features.length; n++) {
+      span(features[n], spans, n * 4)
+      const lastX = spans[n * 4 + 1] >> 4,
+        lastZ = spans[n * 4 + 3] >> 4
+      for (let i = spans[n * 4] >> 4; i <= lastX; i++)
+        for (let j = spans[n * 4 + 2] >> 4; j <= lastZ; j++) {
+          const key = block(i * across, j * across)
+          const list = reaching.get(key)
+          if (list) list.push(n)
+          else reaching.set(key, [n])
+        }
+    }
+    return spans
+  }
+  /** Adds a feature to its cells in the block that begins at this cell. */
+  function list(f: Feature, spans: Int16Array, at: number, cells: Cells, west: number, north: number) {
     // Most cells contain just one feature. Share that list along the
     // whole road or river and only copy where footprints overlap.
     const single = [f]
-    const lastX = cell(east + margin),
-      firstZ = cell(north - margin),
-      lastZ = cell(south + margin)
-    for (let x = cell(west - margin); x <= lastX; x++)
-      for (let z = firstZ; z <= lastZ; z++) {
-        const key = x * 2048 + z
-        const bucket = grid.get(key)
-        grid.set(key, bucket ? bucket.concat(single) : single)
+    const lastX = Math.min(spans[at + 1], west + across - 1),
+      firstZ = Math.max(spans[at + 2], north),
+      lastZ = Math.min(spans[at + 3], north + across - 1)
+    for (let i = Math.max(spans[at], west); i <= lastX; i++)
+      for (let j = firstZ; j <= lastZ; j++) {
+        const n = (i - west) * across + j - north
+        const bucket = cells[n]
+        cells[n] = bucket ? bucket.concat(single) : single
       }
   }
-  return { add, at: (x: number, z: number) => grid.get(cell(x) * 2048 + cell(z)) }
+  function open(i: number, j: number) {
+    const key = block(i, j)
+    const known = blocks[key]
+    if (known) return known
+    const cells: Cells = (blocks[key] = new Array(across * across).fill(undefined))
+    spans ??= measure()
+    for (const n of reaching.get(key) ?? [])
+      list(features[n], spans, n * 4, cells, (i >> 4) * across, (j >> 4) * across)
+    return cells
+  }
+  const own = new Int16Array(4)
+  return {
+    add(f: Feature) {
+      span(f, own, 0)
+      for (let i = own[0] >> 4; i <= own[1] >> 4; i++)
+        for (let j = own[2] >> 4; j <= own[3] >> 4; j++)
+          list(f, own, 0, open(i * across, j * across), i * across, j * across)
+    },
+    at(x: number, z: number) {
+      const i = cell(x),
+        j = cell(z)
+      if (!(i >= -1024 && i < 1024 && j >= -1024 && j < 1024)) return
+      return (blocks[block(i, j)] ?? open(i, j))[(i & 15) * across + (j & 15)]
+    },
+  }
 }
 // The gardens of thousands of homes are planned as somebody comes near them.
 // Add those of a square of 32 m on the first question about a place in it.
 const homeSquare = 32
 function withHomes(features: Feature[]) {
-  const { add, at } = grid(1, 16)
-  features.forEach(add)
+  const { add, at } = grid(features, 1, 16)
   const added = new Set<Feature>()
   const ready = new Uint8Array(512 * 512)
   return (x: number, z: number) => {
@@ -281,6 +417,64 @@ const trunks = Array.from(streetTrees, ([key, [x, z]]) => ({
   height: 3,
   id: 'tree-' + key,
 }))
+// Walls, railings, gates and posts of the newer districts. They stop walkers, and the
+// planner does not step through them either. A new list belongs in here.
+const newerWalls = [
+  ...regionalWalls,
+  ...lichfieldFurniture,
+  ...lichfieldWestEdges,
+  ...nevilleTrunks,
+  ...millVineryEdges,
+  ...hobartEdges,
+  ...cromwellEdges,
+  ...cyprusEdges,
+  ...maltaEdges,
+  ...bramptonEdges,
+  ...bramptonSouthEdges,
+  ...yardEdges,
+  ...vineryEdges,
+  ...gwydirEdges,
+  ...castleStreetEdges,
+  ...castleRowEdges,
+  ...shellyEdges,
+  ...cornerEdges,
+  ...ainsworthEdges,
+  ...norfolkCornerEdges,
+  ...stMatthewsEdges,
+  ...thodayCornerEdges,
+  ...gardenHostelEdges,
+  ...mitchamsEdges,
+  ...pythagorasYardEdges,
+  ...sturtonEdges,
+  ...brackynPorches,
+  ...bridgeArcadeEdges,
+  ...bridgeRowEdges,
+  ...corrieEdges,
+  ...matthewsVillaEdges,
+  ...wesleyEdges,
+  ...forumEdges,
+  ...hawkingEdges,
+  ...matthewsCornerEdges,
+  ...matthewsPairEdges,
+  ...chapelEdges,
+  ...matthewsLodgeEdges,
+  ...westminsterEdges,
+  ...richmondEdges,
+  ...varsityEdges,
+  ...parkParadeEdges(region.buildings),
+  ...maltingEdges,
+  ...maltingLaneEdges,
+  ...millCornerEdges,
+  ...newnhamTerraceEdges,
+  ...newnhamHouseEdges,
+  ...grantaEdges,
+  ...graftonEdges,
+  ...kingStreetEastEdges,
+  ...kingStreetNorthEdges,
+  ...clareCourtEdges,
+  ...magdaleneCrippsEdges,
+  ...chestertonHouseEdges,
+]
 // The gardens of the homes are not in this list. See withHomes above.
 export const regionalFurniture = [
   ...trunks,
@@ -294,21 +488,11 @@ export const regionalFurniture = [
   ...emmanuelRails,
   ...johnsRails,
   ...fitzBoundary,
-  ...regionalWalls,
-  ...lichfieldFurniture,
-  ...millVineryEdges,
-  ...hobartEdges,
-  ...vineryEdges,
+  ...newerWalls,
 ]
 const solid = cells([...buildings, nevileGate, ...region.buildings, ...region.railReserves]),
   furniture = withHomes([...regionalFurniture, ...closedSteps]),
-  thinWalls = withHomes([
-    ...regionalWalls,
-    ...lichfieldFurniture,
-    ...millVineryEdges,
-    ...hobartEdges,
-    ...vineryEdges,
-  ]),
+  thinWalls = withHomes([...newerWalls, ...placeFences]),
   water = cells(waterAreas),
   regionalDecks = cells(
     region.roads.filter((f) => f.tags.bridge),
@@ -332,9 +516,12 @@ export function crossesWall(from: Vec2, to: Vec2) {
   const a = thinWalls(...from),
     b = thinWalls((from[0] + to[0]) / 2, (from[1] + to[1]) / 2),
     c = thinWalls(...to)
-  const cut = (f: Feature) => cutsRing(from, to, f.points) && !inside(...from, f.points, 0)
-  return !!(a?.some(cut) || (b !== a && b?.some(cut)) || (c !== a && c !== b && c?.some(cut)))
+  return (
+    cutsAny(from, to, a) || (b !== a && cutsAny(from, to, b)) || (c !== a && c !== b && cutsAny(from, to, c))
+  )
 }
+const cutsAny = (from: Vec2, to: Vec2, walls: readonly Feature[] = []) =>
+  walls.some((f) => cutsRing(from, to, f.points) && !inside(...from, f.points, 0))
 function cutsRing([x, z]: Vec2, [u, v]: Vec2, ring: Vec2[]) {
   const dx = u - x,
     dz = v - z
@@ -376,7 +563,9 @@ export function regionalCrossing(x: number, z: number, margin: number, accept?: 
       f.points.some((v, i) => i > 0 && nearest(x, z, v, f.points[i - 1]) < (roadWidth(f) * 0.5 + margin) ** 2)
   )
 }
-const lowWalls = city.walls.filter((w) => ['w95406723', 'w95406726', 'w147488083', 'w158932507'].includes(w.id))
+const lowWalls = city.walls
+  .filter((w) => ['w95406723', 'w95406726', 'w147488083', 'w158932507'].includes(w.id))
+  .map(({ points }) => ({ points, box: boxOf([points]) }))
 // The enclosed Bridge of Sighs joins two private college buildings.
 // Its centre must not become an isolated public route or landing.
 export const privateGallery = 'w172186487'
@@ -388,13 +577,39 @@ const crossing = (x: number, z: number) =>
   bridges.some((b) =>
     b.points.some((v, i) => i > 0 && nearest(x, z, v, b.points[i - 1]) < (roadWidth(b) * 0.5 + 0.35) ** 2)
   )
+type Box = [west: number, east: number, north: number, south: number]
+function boxOf(rings: Vec2[][]): Box {
+  const box: Box = [Infinity, -Infinity, Infinity, -Infinity]
+  for (const ring of rings)
+    for (const [x, z] of ring) {
+      if (x < box[0]) box[0] = x
+      if (x > box[1]) box[1] = x
+      if (z < box[2]) box[2] = z
+      if (z > box[3]) box[3] = z
+    }
+  return box
+}
+const reaches = ([west, east, north, south]: Box, x: number, z: number, r: number) =>
+  x > west - r - 1e-6 && x < east + r + 1e-6 && z > north - r - 1e-6 && z < south + r + 1e-6
+// Most footprints in the cell of a place lie further away from it. A box round everything that
+// `occupies` looks at in one of them tells so at once.
+const boxes = new Map<Feature, Box>()
+function covers(f: Feature, x: number, z: number, r: number) {
+  let box = boxes.get(f)
+  if (!box) {
+    const walk = walks[f.id]
+    const open = walk ? { solid: [walk.lower] } : openGround.get(f)
+    boxes.set(f, (box = boxOf(open?.solid ?? [collisionRing(f), ...(stationPiers.get(f) ?? [])])))
+  }
+  return reaches(box, x, z, r) && occupies(x, z, f, r)
+}
 export function onWater(x: number, z: number, r: number) {
-  return water(x, z)?.some((b) => occupies(x, z, b, r)) ?? false
+  return water(x, z)?.some((b) => covers(b, x, z, r)) ?? false
 }
 export function streetClear(x: number, z: number, r = 0.33, camera = false, feet?: number) {
   if (!withinCity(x, z, r)) return false
   if (!pembrokeClear(x, z, r)) return false
-  if (solid(x, z)?.some((b) => occupies(x, z, b, r))) return false
+  if (solid(x, z)?.some((b) => covers(b, x, z, r))) return false
   if (camera) return true
   if (furniture(x, z)?.some((f) => inside(x, z, f.points, r) && onLevel(f, x, z, feet))) return false
   if (x > -233 && x < -209 && z > -230 && z < -208)
@@ -406,7 +621,11 @@ export function streetClear(x: number, z: number, r = 0.33, camera = false, feet
         if (nearest(x, z, line[i - 1], line[i]) < (r + 0.85) ** 2) return false
   }
   if (
-    lowWalls.some((w) => w.points.some((a, i) => i > 0 && nearest(x, z, a, w.points[i - 1]) < (r + 0.14) ** 2))
+    lowWalls.some(
+      ({ points, box }) =>
+        reaches(box, x, z, r + 0.14) &&
+        points.some((a, i) => i > 0 && nearest(x, z, a, points[i - 1]) < (r + 0.14) ** 2)
+    )
   )
     return false
   if (

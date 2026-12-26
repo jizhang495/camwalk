@@ -329,7 +329,6 @@ test('Mistakes in a street file name the building', () => {
     [{ walls: { left: { board: ['A', 0.5, 3, 1, 'blue' as never] } } }, 'L', /board ink cannot be blue/],
     [{ road: 'w1' }, 'L', /no road w1/],
     [{ bay: { at: 0.3 } }, 'L', /covers the door/],
-    [{ walls: { rear: { bay: { at: 0.5 } } } }, 'L', /not to the rear/],
     [{ garden: 'none', fences: [['fence', [0, -2], [3, -2]]] }, 'L', /fences need a garden/],
   ]
   for (const [change, doors, text] of wrong)

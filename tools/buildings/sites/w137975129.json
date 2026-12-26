@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "Cripps Court entrance",
+      "address": "1-3 Chesterton Road, Cambridge",
+      "source": "https://find-an-architect.architecture.com/freeland-rees-roberts-architects/cambridge/cripps-court-magdalene-college-cambridge",
+      "windows": "Architects' photographs of 2005: pale brick block between two villas, stone surround with CRIPPS COURT over dark glazed doors, three storeys of oak windows and a stone pediment."
+    },
+    {
+      "name": "Cripps Court entrance, later",
+      "address": "1-3 Chesterton Road, Cambridge",
+      "source": "https://www.magd.cam.ac.uk/visitors-and-conferencing/conferences",
+      "windows": "College page of June 2025: the same entrance, seen from the gate."
+    },
+    {
+      "name": "Kingsley House",
+      "address": "3 Chesterton Road, Cambridge",
+      "source": "http://www.cambridge2000.com/cambridge2000/html/0003/P3310387.html",
+      "windows": "31 March 2000: gault brick of 1878, two canted bays, flight of steps with iron rails, balcony window, bracketed eaves."
+    }
+  ],
+  "issues": [
+    "Ridges and eaves follow the Environment Agency 1 m survey of 11 December 2019.",
+    "The backs and sides of both villas are an estimate.",
+    "The doors cannot be entered."
+  ],
+  "lastVerified": "2026-12-26"
+}

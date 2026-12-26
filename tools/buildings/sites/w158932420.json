@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Cripps Building, Merton Court",
+      "address": "St John’s College, St John’s Street, Cambridge CB2 1TP",
+      "source": "https://www.rhpartnership.co.uk/projects/cripps-building",
+      "windows": "Matthew Smith’s view of about 2015 from the roof shows the front to Merton Court with its projecting windows, ribbed lead, sloped roof stubs, hedges and flower pot. His ground view shows the arm beside the Scholars’ Garden. Ben Harris’ view of 29 March 2008 shows the lead panels on the end wall. The plans are in DASH 10 of 2014. https://www.geograph.org.uk/photo/742924 https://journals.open.tudelft.nl/dash/article/view/4905"
+    },
+    {
+      "name": "Garden wall and terrace of Merton Court",
+      "source": "https://www.rhpartnership.co.uk/projects/cripps-building",
+      "windows": "The same view from the roof shows a buff wall with grey buttresses and a stone coping, shrubs at its foot and a flagged terrace with a stone edge. DASH 10 gives the line and the spacing of the buttresses. https://journals.open.tudelft.nl/dash/article/view/4905"
+    }
+  ],
+  "issues": [
+    "The south-west side towards the Scholars’ Garden follows the standard plan and one view of 2017 of its south corner. The rooms at the ground there are taken from the plan.",
+    "The garden wall is about 3 metres high in the photograph. It ends before the unidentified outline w158913935. The terrace is about 0.4 metres above the lawn in reality. The survey of the walk shows no such step, so only a stone edge marks it.",
+    "Species, sizes and places of the shrubs are estimates."
+  ]
+}

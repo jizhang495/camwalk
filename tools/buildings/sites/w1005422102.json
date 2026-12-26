@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "South block",
+      "source": "https://www.rightmove.co.uk/properties/160092956",
+      "windows": "Five storeys in dark brown and pale mixed brick, dark solid balconies to the park and to the railway a column of winter gardens, in photographs with an offer listed on 1 April 2025."
+    },
+    {
+      "name": "Cherry Blossom Building",
+      "source": "https://www.rightmove.co.uk/properties/147389684",
+      "windows": "Seven storeys. The south half of the park front is dark with solid balconies, the north half pale with barred ones, in photographs with an offer listed on 29 April 2024."
+    },
+    {
+      "name": "Walnut Tree Building",
+      "source": "https://www.rightmove.co.uk/properties/152079857",
+      "windows": "Seven storeys, and beside it a pale link of four with two columns of loggias over an open way, in photographs with an offer listed on 5 September 2024."
+    },
+    {
+      "name": "Fourth and fifth block",
+      "source": "https://www.rightmove.co.uk/properties/152079857",
+      "windows": "Pale brick with barred balconies to the park and dark brick with solid balconies at the north end, seen from a flat in the Walnut Tree Building in September 2024."
+    }
+  ],
+  "issues": [
+    "All heights are estimates of 3 m to a storey, because the survey of 2019 shows the building site.",
+    "The fifth block has five storeys in the photograph from the air of April 2025. The count is an estimate.",
+    "The railway fronts of the fourth and fifth block and of the low links have no photograph. They follow the towers and the floor plans in the brochure of April 2021.",
+    "The mapped outline is about 5 m shorter at the second link than the site plan in the brochure. The model keeps the outline.",
+    "The names of the first, fourth and fifth block are unknown."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "38 Newmarket Road",
+      "source": "https://www.geograph.org.uk/photo/5364958",
+      "windows": "Three bays: two six-over-six sashes and a blue door, three French windows with iron balconies, and three three-over-three sashes under corbelled eaves, 21 April 2017."
+    },
+    {
+      "name": "Entrance to the former theatre",
+      "source": "https://www.geograph.org.uk/photo/6442456",
+      "windows": "White rendered front with a small-paned window, the raised letters of the Cambridge Buddhist Centre and two pairs of blue doors with rays of glass, 27 October 2018."
+    },
+    {
+      "name": "Stage block from the rear",
+      "source": "https://www.geograph.org.uk/photo/8401511",
+      "windows": "Plain brick walls under a steep slate mansard with a flat top, 21 August 2026."
+    }
+  ],
+  "issues": [
+    "The walls between the parts and their few windows are estimates.",
+    "The text in the notice case is not shown.",
+    "The inside of the theatre is not modelled.",
+    "Outlines follow the map. Eaves, ridges and flat roofs follow the height survey of 11 December 2019."
+  ],
+  "lastVerified": "2026-12-26"
+}

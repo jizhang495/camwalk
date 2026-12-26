@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "1 and 2 Emmanuel Road",
+      "address": "1–2 Emmanuel Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7648703",
+      "windows": "Chris Heaton, 22 October 2023, shows the three-storey hipped corner, the red brick extension with its curved corner and the doors. The front on 26 June 2021: https://www.geograph.org.uk/photo/7176442"
+    },
+    {
+      "name": "Parker Street side",
+      "source": "https://www.geograph.org.uk/photo/711208",
+      "windows": "Mr Addlepated, 22 February 2008, shows the return and the red extension on Parker Street."
+    }
+  ],
+  "issues": [
+    "The front is one flat wall in the photographs. The map outline bends by up to 0.7 m in front of it. The model keeps the wall flat and paves the wedge.",
+    "Heights follow the survey of 2022. The rear part, its door and its windows are estimates. The door in the red wall was black in 2008 and is dark red in the view of 11 November 2017: https://www.geograph.org.uk/photo/5704654"
+  ],
+  "lastVerified": "2026-12-25"
+}

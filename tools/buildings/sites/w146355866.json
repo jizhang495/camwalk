@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "The Punter",
+      "address": "3 Pound Hill, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7796817",
+      "windows": "Pound Hill, 27 April 2024: painted brick, three blue sashes, two canted bays with troughs and the oak door. G. Mitchell photographs 6886320 of 6 June 2021 and 6444823 of 17 April 2020 show the same front."
+    },
+    {
+      "name": "The Punter",
+      "address": "Northampton Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6444828",
+      "windows": "Side and lean-to, 17 April 2020: painted brick, blue door and gate, picture board on the stack."
+    }
+  ],
+  "issues": [
+    "The main gable stands about 9.95 m from the yard gate. Openings were placed from fits to the photographs, to about 0.2 m.",
+    "The walls of the yard, the kitchen and the wing are estimates. No photograph shows them in full.",
+    "The picture on the hanging sign and the board is simplified.",
+    "Roof heights follow the Environment Agency 1 m survey of 11 December 2019."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "4A to 4C Thoday Street",
+      "address": "2A and 4A to 4C Thoday Street, Cambridge",
+      "source": "https://www.openstreetmap.org/way/133631864",
+      "windows": "No photograph was found. The 2019 height survey shows a block 8.5 m high with a flat roof and 7 to 8 m deep, which runs 16 m along the street as far as the back of 191 Mill Road, and a part 5.4 m high behind it."
+    }
+  ],
+  "issues": [
+    "Three storeys follow from the height. The brick, the windows, the doors and the shop at the south end are estimates. The shop has no name.",
+    "The map draws only the north end of the block. The model and the walls for walkers follow the survey."
+  ]
+}

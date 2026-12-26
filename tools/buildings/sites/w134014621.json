@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "The Mill House, Brookfields Hospital",
+      "address": "Brookfields Hospital, 351 Mill Road, Cambridge",
+      "source": "https://capturingcambridge.org/mill-road-area/mill-road/isolation-hospital/",
+      "windows": "Mill Road front and west side, 2013: gault brick with red bands and arches, white windows with small panes, a Venetian window in the west gable, a round-headed door under a curved lead hood and small gables along the rear range."
+    },
+    {
+      "name": "The Mill House, Brookfields Hospital",
+      "address": "Brookfields Hospital, 351 Mill Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1018047",
+      "windows": "Keith Edkins, 22 October 2008: the terracotta panel with the arms of the town on the stack."
+    },
+    {
+      "name": "The Mill House, Brookfields Hospital",
+      "address": "Brookfields Hospital, 351 Mill Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/5624482",
+      "windows": "John Sutton, 10 December 2017: the front from the east with the shaped gable, the tall stack with its bands and the lead dormer."
+    },
+    {
+      "name": "The Mill House, Brookfields Hospital",
+      "address": "Brookfields Hospital, 351 Mill Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/4952427",
+      "windows": "N Chadwick, 19 February 2016: the garden wall, the pines and the board of the hospital."
+    }
+  ],
+  "issues": [
+    "Positions along the walls were measured in perspective and are good to about 0.2 m. Ridges, stacks and parapets follow the height survey of 11 December 2019.",
+    "The north end, the ground-floor windows of the rear range and the smaller stacks are estimates.",
+    "The conservation area appraisal gives 1892 and suggests E. Wareham Harry as the architect. That is not confirmed."
+  ],
+  "lastVerified": "2026-12-26"
+}

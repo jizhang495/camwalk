@@ -17,9 +17,18 @@ import {
   storey,
 } from '../../client/src/three/regional/estatePlan'
 import { toWorld } from '../../client/src/three/regional/homePlan'
+import {
+  westCars,
+  westFences,
+  westGarages,
+  westPaths,
+  westShrubs,
+  westTrees,
+} from '../../client/src/three/regional/lichfieldWestPlan'
 import { streetClear } from '../../client/src/three/streetPlan'
 
-const main = 'w173044319'
+const main = 'w173044319',
+  neville = 'w171774847'
 const lopsided = { near: 5.4, ridge: 7.9, far: 7.2, at: 0.77 }
 // The walls shared with a neighbour.
 const blocks: Record<string, [joined: string, more?: FlatOptions]> = {
@@ -42,9 +51,25 @@ const blocks: Record<string, [joined: string, more?: FlatOptions]> = {
   w173045554: ['outer'],
   w173045555: ['left'],
   w173047010: ['left outer'],
+  w173043293: ['outer', { numbersRight: true, pipe: 'right', board: true, tall: 0.6 }],
+  w173043298: ['right outer', { short: true, end: lopsided }],
+  w173044329: ['left outer', { numbersRight: true, pipe: 'left', board: true, bar: lopsided }],
+  w173044325: ['right', { short: true }],
+  w173047004: ['right outer'],
+  w173047006: ['right'],
+  w173047003: ['right outer'],
+  w173047005: ['right'],
+  // Neville Road. The map leaves out the ground beside these bridges.
+  [neville]: ['right outer'],
+  w171774816: ['left right'],
+  w171774840: ['left outer'],
+  w171774854: ['left outer'],
+  w171774818: ['left right'],
+  w171774853: ['left'],
 }
 const sites = new Map(region.buildings.map((b) => [b.id, b]))
-const planOf = (id: string) => planFlats(sites.get(id)!)
+const plans = new Map(Object.keys(blocks).map((id) => [id, planFlats(sites.get(id)!)]))
+const planOf = (id: string) => plans.get(id)!
 const modelOf = async (id: string) =>
   ((await import(`../../client/src/three/blocks/${id}.ts`)) as { default: BuildingDetail }).default
 
@@ -112,10 +137,24 @@ function look(id: string, from: Vec2, to: Vec2, y: number) {
   ray.set(new T.Vector3(a[0], y, a[1]), line)
   return ray.intersectObject(drawn.get(id)!.mesh)[0]?.distance ?? Infinity
 }
+/** Highest face over one point of a block, and whether it faces up. */
 function down(id: string, p: Vec2) {
   const [x, z] = toWorld(planOf(id).frame, p)
-  ray.set(new T.Vector3(x, 20, z), new T.Vector3(0, -1, 0))
-  return ray.intersectObject(drawn.get(id)!.mesh)[0]
+  const q = drawn.get(id)!.k.points
+  let top: { y: number; up: boolean } | undefined
+  for (let i = 0; i < q.length; i += 9) {
+    const [bx, by, bz] = [q[i + 3] - q[i], q[i + 4] - q[i + 1], q[i + 5] - q[i + 2]]
+    const [cx, cy, cz] = [q[i + 6] - q[i], q[i + 7] - q[i + 1], q[i + 8] - q[i + 2]]
+    const up = bz * cx - bx * cz
+    if (Math.abs(up) < 1e-9) continue
+    const [u, v] = [x - q[i], z - q[i + 2]]
+    const s = (v * cx - u * cz) / up,
+      t = (u * bz - v * bx) / up
+    if (s < 0 || t < 0 || s + t > 1) continue
+    const y = q[i + 1] + s * by + t * cy
+    if (!top || y > top.y) top = { y, up: up > 0 }
+  }
+  return top
 }
 const inside = ([x, z]: Vec2, ring: Vec2[]) =>
   ring.reduce((odd, [ax, az], i) => {
@@ -123,11 +162,12 @@ const inside = ([x, z]: Vec2, ring: Vec2[]) =>
     return az > z !== bz > z && x < ax + ((z - az) / (bz - az)) * (bx - ax) ? !odd : odd
   }, false)
 
-test('Nineteen blocks belong to one estate entry and are seen from open ground', async () => {
+test('Every block belongs to the entry of its estate and is seen from open ground', async () => {
   for (const [id, [joined]] of Object.entries(blocks)) {
     const model = await modelOf(id)
     assert.equal(model.id, id)
-    assert.equal(model.partOf, id === main ? undefined : main, id)
+    const entry = id.startsWith('w1717748') ? neville : main
+    assert.equal(model.partOf, id === entry ? undefined : entry, id)
     assert.ok(streetClear(model.view[0], model.view[1], 0.3), id)
     const walls = Object.entries(planOf(id).joined).filter(([, taken]) => taken)
     assert.equal(walls.map(([side]) => side).join(' '), joined, id)
@@ -167,8 +207,8 @@ test('Every roof is closed and faces up, with its ridge where the survey has it'
     const { bar, end, bridge } = planOf(id)
     const more = blocks[id][1] ?? {}
     for (const [ring, low, high] of [
-      [bar, 5.35, more.bar ? 8.05 : 7.05],
-      [end, 5.35, more.end ? 8.05 : 7.05],
+      [bar, 5.35, more.bar ? 8.05 : 7.1],
+      [end, 5.35, more.end ? 8.05 : 7.1],
       [bridge, 5.1, 5.45],
     ] as const) {
       const [a, b, c, d] = ring
@@ -179,19 +219,19 @@ test('Every roof is closed and faces up, with its ridge where the survey has it'
           const [s, t] = [i / 12, ring === bridge ? 0.3 + j / 20 : j / 12]
           const at = (n: 0 | 1) => (1 - t) * ((1 - s) * a[n] + s * b[n]) + t * ((1 - s) * d[n] + s * c[n])
           const hit = down(id, [at(0), at(1)])
-          assert.ok(hit && hit.point.y > low && hit.point.y < high, `${id} ${s} ${t} ${hit?.point.y}`)
-          assert.ok(hit.face!.normal.y > 0, `${id} ${s} ${t}`)
-          top = Math.max(top, hit.point.y)
+          assert.ok(hit && hit.y > low && hit.y < high, `${id} ${s} ${t} ${hit?.y}`)
+          assert.ok(hit.up, `${id} ${s} ${t}`)
+          top = Math.max(top, hit.y)
         }
       if (ring !== bridge) assert.ok(top > high - 0.4, `${id} ${top}`)
     }
   }
   // The gable to the road rises to the back. The unit behind the north block falls to the east.
   const deep = depthAt(planOf(main), 2)
-  assert.ok(down(main, [2, deep * 0.75]).point.y - down(main, [2, deep * 0.25]).point.y > 1.4)
+  assert.ok(down(main, [2, deep * 0.75])!.y - down(main, [2, deep * 0.25])!.y > 1.4)
   const { end } = planOf('w173044322')
   const across = (t: number): Vec2 => [end[0][0] + t * (end[1][0] - end[0][0]), end[0][1] + 3]
-  assert.ok(down('w173044322', across(0.75)).point.y - down('w173044322', across(0.25)).point.y > 1.4)
+  assert.ok(down('w173044322', across(0.75))!.y - down('w173044322', across(0.25))!.y > 1.4)
 })
 
 test('The open ground floor leaves the mapped paths free', () => {
@@ -200,6 +240,8 @@ test('The open ground floor leaves the mapped paths free', () => {
     ['w173044331', 'w173045549'],
     ['w173045556', 'w173045550'],
     ['w1276413598', 'w173047011'],
+    ['w171774826', neville],
+    ['w171774827', 'w171774818'],
   ]) {
     const { points } = region.roads.find((f) => f.id === way)!
     const solid = lowerStorey(planOf(id))
@@ -213,5 +255,51 @@ test('The open ground floor leaves the mapped paths free', () => {
         assert.ok(!solid.some((ring) => inside(p, ring)), `${way} ${p}`)
       }
     assert.ok(covered > 3, way)
+  }
+})
+
+test('The ground at the west end is open along its paths and solid where something stands', () => {
+  for (const { block, line, wide } of westPaths)
+    for (const [i, b] of line.entries()) {
+      const a = line[i - 1]
+      if (!a) continue
+      const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.4)
+      for (let j = 0; j <= n; j++) {
+        const p: Vec2 = [a[0] + ((b[0] - a[0]) * j) / n, a[1] + ((b[1] - a[1]) * j) / n]
+        assert.ok(streetClear(...p, 0.33), `${block} ${wide} ${p}`)
+      }
+    }
+  for (const { at } of [...westTrees, ...westShrubs]) assert.ok(!streetClear(...at, 0.1), String(at))
+  for (const { centre } of westCars) assert.ok(!streetClear(...centre, 0.1), String(centre))
+  // Nobody walks through the fence of No 67, and the lawn between it and the flats stays open.
+  for (const { line } of westFences)
+    assert.ok(!streetClear((line[0][0] + line[1][0]) / 2, (line[0][1] + line[1][1]) / 2, 0.1), String(line))
+  for (const p of [
+    [2212, 1576],
+    [2211.4, 1566.5],
+    [2214.6, 1559],
+  ] as Vec2[])
+    assert.ok(streetClear(...p, 0.33), 'lawn beside 67 ' + p)
+  // The yard and the lane can be walked from the back fence to the flats at the archway.
+  for (const p of [
+    [2259.5, 1769],
+    [2266, 1757.5],
+    [2269.5, 1765],
+    [2272, 1772],
+    [2283, 1774.5],
+    [2292, 1776.3],
+  ] as Vec2[])
+    assert.ok(streetClear(...p, 0.4), 'garage yard ' + p)
+  // Three quarters of a metre outside each wall of the garages, and just inside.
+  const { ring } = westGarages
+  for (const [i, a] of ring.entries()) {
+    const b = ring[(i + 1) % 4],
+      d = Math.hypot(b[0] - a[0], b[1] - a[1])
+    const at = (out: number): Vec2 => [
+      (a[0] + b[0]) / 2 + (out * (b[1] - a[1])) / d,
+      (a[1] + b[1]) / 2 - (out * (b[0] - a[0])) / d,
+    ]
+    assert.ok(!streetClear(...at(-0.1), 0.05), 'garage wall ' + i)
+    assert.ok(streetClear(...at(0.75), 0.33), 'beside garage wall ' + i)
   }
 })

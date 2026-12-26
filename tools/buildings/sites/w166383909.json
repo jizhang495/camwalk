@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Castle Street Methodist Church",
+      "address": "Castle Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7906716",
+      "windows": "Photographs of 28 July 2023, 27 April 2024 (7796883) and 24 August 2018 (5905579) show a five-light traceried window over an arched porch, lancets on both sides, pinnacled buttresses and a corner tower with two-light openings and a pierced parapet."
+    },
+    {
+      "name": "Sunday School and yard",
+      "source": "https://www.geograph.org.uk/photo/7797440",
+      "windows": "The hall gable of 28 April 2024 has a three-light window over a blue arched door, a two-light window on each side and a notice, with the glazed link of 2010 at the back of the yard."
+    },
+    {
+      "name": "Car park side",
+      "source": "https://www.geograph.org.uk/photo/5342396",
+      "windows": "Five three-light windows between buttresses and a glazed door beside the tower, 10 December 2016."
+    }
+  ],
+  "issues": [
+    "The top of the tower, about 13 m, is an estimate from photographs. The 2019 survey misses it.",
+    "The windows of the yard sides and everything towards St Peter's Street are estimates. Tracery is simplified.",
+    "The blue board of the congregation that shares the building is shown without its text."
+  ],
+  "lastVerified": "2026-12-25"
+}

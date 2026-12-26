@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "4 Castle Row",
+      "address": "4 Castle Row, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/150797357",
+      "windows": "Listing reduced on 25 September 2024: coped gable, garage doors under a segmental arch and the link above."
+    },
+    {
+      "name": "Air view",
+      "source": "https://www.rightmove.co.uk/properties/89738928",
+      "windows": "Listing of June 2026: roofs and the stack on the rear gable."
+    }
+  ],
+  "issues": [
+    "Heights follow the Environment Agency 1 m survey of 11 December 2019.",
+    "The front door, the upper window of the gable and the rear wall are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

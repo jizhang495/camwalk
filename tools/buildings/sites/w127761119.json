@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "10 Castle Street",
+      "address": "10 Castle Street, Cambridge",
+      "source": "https://www.openstreetmap.org/way/127761119",
+      "windows": "No photograph of this house was found."
+    }
+  ],
+  "issues": [
+    "Ridges and eaves follow the Environment Agency 1 m survey of 11 December 2019.",
+    "Brick, slate, windows and doors are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

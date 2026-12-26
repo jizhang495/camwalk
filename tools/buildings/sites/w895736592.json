@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "16 Janes Court",
+      "address": "16 Janes Court, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/4803294",
+      "windows": "No close photograph was found. The outline and the height survey of 2019 give two storeys under one ridge with 18 Janes Court and a wing to the north."
+    }
+  ],
+  "issues": [
+    "The architect was not found. Heights are from the Environment Agency survey flown on 11 December 2019.",
+    "All doors and windows are estimates after 4 to 12 Janes Court."
+  ],
+  "lastVerified": "2026-12-26"
+}

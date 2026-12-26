@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "32 to 41 Orchard Street",
+      "address": "32–41 Orchard Street, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/174488921",
+      "windows": "A sale notice of 15 April 2026 shows three houses of this row square on, each with one sash above another, a round-headed door to the left with a boarded arch, and a boot scraper. Their doors are pale blue, grey-green and pale green. Seen from a distance on 11 October 2012. https://www.geograph.org.uk/photo/3350837 Numbers follow the council appraisal. https://democracy.cambridge.gov.uk/documents/s22224/Kite%20Appendix%202_CAA.pdf"
+    }
+  ],
+  "issues": [
+    "The sale notice does not say which three houses it shows. They are placed as 35 to 37. All other door colours are estimates.",
+    "The yard side is not photographed. Its rooms follow the 2022 height survey and their openings are estimates.",
+    "The mapped carriageway runs within 0.3 m of the front, so the narrow real footway is not modelled."
+  ],
+  "lastVerified": "2026-12-25"
+}

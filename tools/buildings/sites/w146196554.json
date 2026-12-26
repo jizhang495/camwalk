@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "First garage",
+      "address": "Honey Hill Mews, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/159609680",
+      "windows": "Agent's photograph along the row (listing reduced 16 January 2026), looked at only: cream door between brick piers, seen at a flat angle."
+    }
+  ],
+  "issues": [
+    "Widths of the piers and the back are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

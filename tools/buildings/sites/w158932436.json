@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Merton House",
+      "address": "Merton House, Queen’s Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Merton_House,_Queen's_Road,_Cambridge.jpg",
+      "windows": "Smb1001’s view from the lawn of 16 October 2021 shows the front to Queen’s Road: round-headed door and hall window, sashes with louvred shutters, basement windows, two pipes, nine risers with iron rails, the number 3 and the white porch by the west corner. https://capturingcambridge.org/newnham/queens-road/merton-house/ (2026) shows the south-west gable, its attic sashes and the flush stack over the garden wall. The Royal Commission describes symmetrical long sides, a timber cornice and shuttered windows to the garden. https://www.british-history.ac.uk/rchme/cambs/pp358-391"
+    },
+    {
+      "name": "Garden wall of Merton House",
+      "address": "Queen’s Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Wall_to_Merton_House_on_Queen's_Road.jpg",
+      "windows": "Photographed on 16 October 2021: pale gault with pink and black bricks, a course of dentils, stone coping and one ramp down towards the south. Listed at Grade II. https://britishlistedbuildings.co.uk/101068625-garden-wall-at-merton-house-cambridge-castle-ward"
+    }
+  ],
+  "issues": [
+    "The heights of walls, ridge, low wing and lean-to come from the Environment Agency survey of 2022. The horizontal places on the front are read from one photograph.",
+    "No photograph of the garden side, the north-east gable or the sides of the low wing was found. Their windows, the three bays to the garden, the second gable stack below its top and the inner end of the porch are estimates.",
+    "The line of the garden wall between its two ends and the place of its ramp are estimates, good to about a metre. Its height is counted in courses. Its side to the garden is an estimate.",
+    "The yard wall is seen in both photographs of the house. How it joins the store is an estimate. All colours are matched by eye."
+  ]
+}

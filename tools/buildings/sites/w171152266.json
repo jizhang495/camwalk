@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "8 City Road, Kingsway Cycles",
+      "address": "8 City Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/4363314",
+      "windows": "9 February 2015: white corner house with a hipped roof, a pale blue door under a round head, a shop front of two windows with the door between them and the name on a blue-grey board, a blind window and red letters on Paradise Street. The blue boards still hang there on 28 October 2024 (Geograph 7910403)."
+    },
+    {
+      "name": "9 and 10 City Road",
+      "address": "9–10 City Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/4363314",
+      "windows": "9 February 2015: white brick with a dark foot, a round door on the left, two sashes above and one below."
+    },
+    {
+      "name": "11 to 15 City Road",
+      "address": "11–15 City Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7910403",
+      "windows": "28 October 2024: brown gault, white round door heads on blocks, the wide window of small panes at 13 between two doors, white wedges at 14, the taller 15 with an iron balconet, stacks with rows of pots."
+    }
+  ],
+  "issues": [
+    "The numbers are counted from the corner, the door of 11 is numbered on Geograph 3165696 (2012).",
+    "Party lines, the south half of 15 and the rear are estimates. The end wall of 15 follows a view of about 1972 (Geograph 1119486).",
+    "The survey ends about 1.5 m short of the mapped south wall. The mapped wall is kept.",
+    "Eaves, ridges and the depths of the rooms behind follow the height survey of 2019."
+  ],
+  "lastVerified": "2026-12-26"
+}

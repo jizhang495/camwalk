@@ -16,7 +16,7 @@ No. 38 was rechecked on 21 December 2026. The shop’s listing supplies its name
 
 [Trinity photo credits](../../client/public/trinity/credits.html) identify the existing photographs. No external image is shipped by this change. The old Buckles and children's clothing signs in the 1983 image are excluded. The upper windows use that image as an estimate of the repeated upper bays. The Arthur Shepherd shopfront in the no. 32 photograph is replaced with a model of Monsoon. Display figures, door widths and glazing divisions are estimates.
 
-Review with `node tools/atlas/render.mjs --blocks approach-n302359385 approach-n2379150443 approach-n2379150454 approach-n2379150455 approach-n2379150435 approach-n2379150440 approach-n2379150446`. The [navigation test](../../server/test/navigation.test.ts) checks the physical pin, original POI, aliases, arrival yaw and a capsule walk to every shop.
+Review with `node tools/atlas/render.mjs --blocks approach-n302359385 approach-n2379150443 approach-n2379150454 approach-n2379150455 approach-n2379150435 approach-n2379150440 approach-n2379150446`. The [navigation test](../../server/test/navigationShops.test.ts) checks the physical pin, original POI, aliases, arrival yaw and a capsule walk to every shop.
 
 ## Separate entrances at 6 and 35–37
 

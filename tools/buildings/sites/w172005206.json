@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "17 to 23 City Road",
+      "address": "17–23 City Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1119486",
+      "windows": "About 1972: brown gault, a sash on the left and a round door on the right of each house, some with a white ring, one sash above, a shop window in the northern house."
+    },
+    {
+      "name": "17 to 23 City Road",
+      "address": "17–23 City Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/3165696",
+      "windows": "2012: brown and painted fronts, seen from far off."
+    }
+  ],
+  "issues": [
+    "Seven equal widths, painted fronts, door colours and the hipped end on John Street are estimates.",
+    "Whether the shop window of 1972 is still there is not known.",
+    "Rear windows are estimates.",
+    "Eaves, ridges and the depths of the rooms behind follow the height survey of 2019."
+  ],
+  "lastVerified": "2026-12-26"
+}

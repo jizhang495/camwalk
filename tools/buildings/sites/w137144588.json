@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "8 Wellington Street",
+      "address": "8 Wellington Street, Cambridge",
+      "source": "https://www.openstreetmap.org/way/137144588"
+    }
+  ],
+  "issues": [
+    "No usable photograph was found. Brick, blue bays, windows and doors are estimates in the style of Wellington Court across the street.",
+    "Footprint, eaves and ridges follow the height survey of 11 December 2019. The survey also shows the cross gable in the middle of both long sides."
+  ],
+  "lastVerified": "2026-12-26"
+}

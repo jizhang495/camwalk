@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "1 Flower Street",
+      "address": "1 Flower Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/5914024",
+      "windows": "White wall, white board, low dark roof and one chimney over the tall hedge at the end of the park path on 27 August 2018."
+    }
+  ],
+  "issues": [
+    "Position and direction of the photograph were worked out from the map, so the match is probable and not certain.",
+    "The side to Flower Street, the door and all windows are estimates. The roof at 5.2 m comes from the 2019 height survey."
+  ]
+}

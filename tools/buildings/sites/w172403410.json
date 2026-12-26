@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "15–19 Portugal Street",
+      "address": "15 to 19 Portugal Street, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/p5zd5zfi/portugal-street.pdf",
+      "windows": "The corner views show the round brick ends, the three zinc vaults, French windows, white balconies on thin posts and the raised forecourt with five curved steps. https://www.geograph.org.uk/photo/1085013 https://www.geograph.org.uk/photo/748151 https://www.geograph.org.uk/photo/748141 Shrubs follow the view of 15 October 2019. https://www.geograph.org.uk/photo/6297016"
+    }
+  ],
+  "issues": [
+    "The long side is 5.4 metres to its downpipe as photographed, not 6.5 metres as mapped. The gate at the head of the steps is drawn open.",
+    "Sizes were read from photographs against the roof heights of the 1 metre survey."
+  ]
+}

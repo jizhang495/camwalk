@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "53 Castle Street",
+      "address": "53 Castle Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6949935",
+      "windows": "October 2020: three storeys of gault brick, two columns of sashes and a pale door."
+    },
+    {
+      "name": "From Castle Hill",
+      "source": "https://www.geograph.org.uk/photo/5942726",
+      "windows": "16 October 2018: hipped slates, eaves and stacks."
+    }
+  ],
+  "issues": [
+    "Heights follow the Environment Agency 1 m survey of 11 December 2019.",
+    "The glazing bars, the back and the side to the court are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -12,6 +12,7 @@ import {
   heightAt,
   roofHeight,
   frontBays,
+  lengthOf,
   toLocal,
   toWorld,
   type Block,
@@ -73,6 +74,8 @@ function runsOver(plan: HomePlan, block: Block, { p, q, face }: Edge) {
     )
   })
 }
+/** How far the wall of a splayed corner runs up over the eaves. */
+export const splayTop = ({ options: { splay } }: HomePlan) => (splay && splay.parapet) || 0
 /** Projection of the roof over each wall, at the start and the end of the wall. */
 export function overhangs(plan: HomePlan, block: Block): Vec2[] {
   const { overhang = 0.24 } = plan.options
@@ -85,6 +88,8 @@ export function overhangs(plan: HomePlan, block: Block): Vec2[] {
       return runsOver(plan, block, edge) ? [s / 2 + 0.002, e / 2 + 0.002] : even(0.02)
     }
     if (!wing && plan.options.parapet) return even(-0.01)
+    // The tiles end behind the raised wall of this corner.
+    if (edge.splay && splayTop(plan)) return even(-0.02)
     // Only a part as high as this one takes the place of its eaves.
     const eaves = block.wing?.eaves ?? plan.eaves
     if (wing && edge.covers.some((c) => !c.joined && c.to - c.from > 0.4 && c.top > eaves - 0.3)) return even(0)
@@ -472,6 +477,8 @@ export function paintRoof(k: Kit, plan: HomePlan, block: Block) {
         alongEdge(k, p, q, (w) => parapetTop(k, w, plan.eaves, options.parapet!, plan, edge))
       continue
     }
+    // The wall of this corner runs up over the gutter.
+    if (edge.splay && splayTop(plan)) continue
     if (joinedEdge(edge)) {
       if (edge.bare && !far) bareVerge(k, block, edge, edge.bare, trim)
       continue
@@ -493,6 +500,13 @@ export function paintRoof(k: Kit, plan: HomePlan, block: Block) {
             i < all.length - 1 || b < length - 2 * Math.abs(shift) - 0.13 ? b + shift : length,
           ]
         )
+        // Up to the raised wall of a splayed corner.
+        const turn = block.edges.indexOf(edge),
+          round = block.edges.length
+        if (runs.length && splayTop(plan)) {
+          if (block.edges[(turn + round - 1) % round].splay) runs[0][0] = shift
+          if (block.edges[(turn + 1) % round].splay) runs.at(-1)![1] = shift + lengthOf(edge)
+        }
         // A small gable or the roof over a bay breaks the gutter.
         if (block === plan.main && edge.face === 'front')
           for (const bay of frontBays(plan)) {
@@ -733,7 +747,7 @@ export function paintStack(k: Kit, plan: HomePlan, u: number, v: number, top: nu
       collar(top - 0.15, 0.15, 0.045, band)
       k.box(0, top + 0.02, 0, wide - 0.02, 0.06, long - 0.02, '#a39c90')
     }
-    const colour = seed % 5 === 0 ? '#c0a27c' : '#a5553c'
+    const colour = options.potColour ?? (seed % 5 === 0 ? '#c0a27c' : '#a5553c')
     if (far) k.box(0, top + 0.17, 0, 0.2, 0.34, long - 0.3, colour)
     else
       for (let i = 0; i < pots; i++) {

@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "3 Holland Place",
+      "address": "3 Holland Place, Cambridge",
+      "source": "https://cdcstudio.co.uk/projects/dutchs-corner",
+      "windows": "Two pictures of the shell taken in spring 2022, on the architect’s page, show the white brick, the pale copings, the yellow frames, the narrow window in the low block, the door beside it, the glass wall of the court and the roof of stonecrop. The elevation of the row gives the sizes."
+    }
+  ],
+  "issues": [
+    "The black ribbed boards, the gate and the rail of the light well follow the architect’s drawings. No picture of the finished row was found.",
+    "The floor below the ground is not modelled. The light well is closed by a dark floor.",
+    "The back wall to the gardens is an estimate."
+  ]
+}

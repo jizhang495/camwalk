@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "12 Christchurch Street",
+      "address": "12 Christchurch Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1022277",
+      "windows": "The street from the south on 26 October 2008. The daylight report for the Grafton Centre of July 2023 shows white painted brick, blue door on the left, a long black box on the roof."
+    }
+  ],
+  "issues": [
+    "The number follows the order of the doors.",
+    "Panes, the side walls and the rear are estimates.",
+    "Eaves, ridges and the depths of the rooms behind follow the height survey of 2019.",
+    "The height survey of 2019 places the black box over this house, not over 11."
+  ],
+  "lastVerified": "2026-12-26"
+}

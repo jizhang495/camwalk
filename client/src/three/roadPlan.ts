@@ -15,6 +15,16 @@ export function roadWidth({ id, tags }: Feature) {
   // of the Environment Agency lidar flown in December 2019 and February 2023.
   if (id === 'w4076056') return 6.5
   if (id === 'w4076061') return 5.4
+  // Petworth Street, tagged 4.5 m. The height survey of December 2019 has 12.9 m from
+  // wall to wall, and cars stand on both sides with a lane between them. A walker
+  // needs all of that lane to cross between them:
+  // https://www.geograph.org.uk/photo/8140155 (2 September 2025) and
+  // https://www.geograph.org.uk/photo/6559158 (17 February 2019).
+  if (id === 'w3987021') return 5.9
+  // Brampton Road from Fairfax Road to Coldham's Lane. An estate agent's view from straight
+  // above has 8 to 8.5 m from kerb to kerb, with cars on both sides and a lane between them:
+  // https://www.rightmove.co.uk/properties/87712341 (seen in 2026). The tag for its class is 5.9 m.
+  if (id === 'w307506876') return 8
   if (tags.bridge) {
     const widths: Record<string, number> = {
       "King's College Bridge": 5.24,

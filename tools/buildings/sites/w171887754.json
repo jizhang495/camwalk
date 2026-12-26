@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "The Burleigh Arms, Newmarket Road",
+      "source": "https://www.geograph.org.uk/photo/8420152",
+      "windows": "Taken on 21 August 2026: cream front, grey joinery and dark blue hanging signs."
+    },
+    {
+      "name": "Corner block and east flank",
+      "source": "https://www.geograph.org.uk/photo/5941936",
+      "windows": "2018: black board with hollow corners and gold letters, two windows below it, a grey painted flank with two pairs of sashes above and three windows below, baskets and boards."
+    },
+    {
+      "name": "West part",
+      "source": "https://www.geograph.org.uk/photo/5365025",
+      "windows": "2017: five sashes above, three doors and four windows below, a low slate roof behind the parapet and tall stacks."
+    }
+  ],
+  "issues": [
+    "The rear and the ranges round its yard are estimates.",
+    "The emblem on the hanging signs could not be read, so they carry the name alone.",
+    "Outlines follow the map. Eaves, ridges, stacks and the line of each front follow the Environment Agency 1 m survey of 11 December 2019."
+  ],
+  "lastVerified": "2026-12-26"
+}

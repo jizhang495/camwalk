@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Eastings",
+      "address": "Eastings, 191 East Road, Cambridge",
+      "source": "https://www.openstreetmap.org/way/171285881",
+      "windows": "No photograph was found. The outline and name come from OpenStreetMap, the eaves of 12 m, the ridge of 16 m along the road and the lower rear wing from the Environment Agency height survey of 2019."
+    }
+  ],
+  "issues": [
+    "Everything but the outline, the heights and the shape of the roof is an estimate: yellow brick, white windows, bays and doors. The map counts three storeys, the eaves suggest four, and four are drawn."
+  ]
+}

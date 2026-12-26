@@ -1,9 +1,10 @@
 import { boards, gardenEnd } from '../gardenEnd'
+import type { HomeRow } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
-// Perne Avenue between Perne Road and the bend towards Radegund Road.
-// Two house types of the 1930s line this end: pairs with two tall canted bays
-// side by side, and two pairs with a hipped wing at each outer end.
+// Perne Avenue between Perne Road and Gisborne Road.
+// Two house types of the 1930s line it: pairs with two tall canted bays side by
+// side, and two pairs with a hipped wing at each outer end.
 //
 // Measured: eaves, ridges, hips, gables and rear wings, from the Environment
 // Agency 1 m height survey flown on 11 December 2019. Pieces under `add` stand
@@ -23,9 +24,15 @@ import type { StreetStudy } from '../streetStudies'
 // Window heights and the gap between the bays follow a straight-on view of the
 // type further west: https://www.carterjonas.co.uk/house/for-sale/cambridge/cah250249
 //
-// Estimates: the fronts of the thirteen houses west of those, the front doors,
-// the open front of the brick porch, the recess of the wing-fronted pairs, and
-// garden edges which name no year.
+// The west end from w172926428 and from w172922042 onwards was seen in October 2025,
+// and the backs at the corner with Gisborne Road in February 2019.
+// https://www.geograph.org.uk/photo/8168686 (October 2025)
+// https://www.geograph.org.uk/photo/6042107 (February 2019, backs)
+// https://www.geograph.org.uk/photo/6042086 (February 2019, corner)
+//
+// Estimates: the fronts and doors of the houses between these two ends, the open
+// front of the brick porch, the recess of the wing-fronted pairs, most rear windows,
+// and garden edges which name no year.
 //
 // Grass islands with silver birches lie at the kerb between the drives in every
 // view, with tarmac behind them. The survey gives seven of the birches with
@@ -43,6 +50,25 @@ import type { StreetStudy } from '../streetStudies'
 // clear of the drives.
 const mossy = boards('#79755c'),
   tawny = boards('#9c623e', 2)
+// The west end uses the same house. White rendered fronts and a tile-hung bay are
+// the common changes.
+const west = {
+  type: 'baySemi',
+  depth: 7.2,
+  rear: false,
+  cover: 'plain:#5a4b3d',
+  crest: '#745c48',
+  upper: 'dash:#9d8863',
+  gutter: '#3a3836',
+  tall: [1.5, 1.25],
+  heads: [2.32, 4.88],
+  bay: { at: 0.73, lights: 2 },
+} satisfies Omit<HomeRow, 'homes'>
+const white = 'render:#ecebe6',
+  cream = 'render:#e8e3c8',
+  tiles = 'tile:#8a5a4c'
+/** Two-storey room behind the house under a hipped roof of its own. */
+const upstairs = [5.1, 6.1, 'hip'] as [number, number, 'hip']
 export default {
   tarmac: true,
   footway: 2.5,
@@ -75,12 +101,47 @@ export default {
     [3, -1, 43.7, 52],
     [3, -1, 59.3, 66.9, 7, 62.5], // E
     [3, -1, 76.1, 83.5],
+    // West end. Birches from the survey at 110, 124, 139 and 182 m on the north side
+    // and at 129, 157 and 190 m on the south side. The one at 166 m stands in the
+    // view of 2019. The young tree at 153 m stands in places/gisborneFronts.ts.
+    [3, 1, 84.8, 86.9],
+    [3, 1, 90.8, 94.8],
+    [3, 1, 106.7, 114.4, 5.5, 110],
+    [3, 1, 115.9, 117.8],
+    [3, 1, 121, 129, 5.4, 124],
+    [3, 1, 130.5, 132.6],
+    [3, 1, 134.1, 142.1, 6.2, 139],
+    [3, 1, 148.3, 156.4],
+    [3, 1, 162.3, 171.8, 8.4, 166.3],
+    [3, 1, 178.3, 185.9, 7.6, 182],
+    [3, 1, 190, 195.5],
+    [3, 1, 198.2, 204.5],
+    [3, -1, 85.1, 88.7],
+    [3, -1, 92.2, 98.8],
+    [3, -1, 102.9, 104.7],
+    [3, -1, 108.2, 114.8],
+    [3, -1, 116.3, 120.2],
+    [3, -1, 123.7, 130.9, 6, 128.8],
+    [3, -1, 132.4, 134.9],
+    [3, -1, 138.8, 147],
+    [3, -1, 148.5, 150.3],
+    [3, -1, 153.7, 161.6, 9.1, 157],
+    [3, -1, 165.1, 168],
+    [3, -1, 171.5, 177.6],
+    [3, -1, 181.1, 183.1],
+    [3, -1, 186.6, 194.6, 7.8, 190],
+    [3, -1, 196.1, 199.6],
+    [3, -1, 203.1, 207.2],
   ],
   // The lamp in the view of 2014 and the pole in the one of 2009, read off
   // against the houses to a few metres.
   posts: [
     [0, 1, 73.2, 'lamp'],
     [2, -1, 1.2, 'pole'],
+    // Fitted to the outlines in the view of 2025, to two or three metres.
+    [3, 1, 155.4, 'pole'],
+    [3, -1, 172.6, 'pole'],
+    [3, -1, 197.4, 'lamp'],
   ],
   parking: [
     [0, 58, 1.9, 2],
@@ -89,6 +150,11 @@ export default {
     [3, 47.8, -1.91, 4],
     [3, 64.2, 1.92, 0],
     [3, 80.6, -1.9, 3],
+    [3, 110.6, 1.9, 2],
+    [3, 127.2, -1.9, 5],
+    [3, 138.2, 1.9, 0],
+    [3, 157.4, -1.9, 1],
+    [3, 174.8, -1.9, 4],
   ],
   homes: [
     // North side, from the west. Doors stand at the outer ends of each pair.
@@ -312,6 +378,148 @@ export default {
       ],
     },
 
+    // West end, north side, from the east. The fronts of the first eleven are the
+    // type of the street. Of those only roofs, rooms behind and hedges are measured.
+    {
+      ...west,
+      edge: 3,
+      homes: [
+        ['w172926424', 'R', { garden: 'open', drive: 'side', paving: 'concrete' }],
+        ['w172791843', 'L', { garden: 'open', drive: 'full', paving: 'tarmac' }],
+        [
+          'w172926454',
+          'R',
+          {
+            garden: 'hedge',
+            drive: 'side',
+            add: [
+              { at: [3.6, 5.9, 7.2, 9.9], wing: upstairs },
+              { at: [0.6, 3.6, 7.2, 9], wing: [2.2, 3, 'lean'] },
+            ],
+          },
+        ],
+        ['w172791811', 'L', { garden: 'hedge', drive: 'none' }],
+        ['w172926451', 'R', { garden: 'wall', drive: 'side' }],
+        [
+          'w172791850',
+          'L',
+          {
+            garden: 'wall',
+            drive: 'side',
+            paving: 'gravel',
+            add: [
+              { at: [0.1, 3.1, 7.2, 10], wing: upstairs },
+              { at: [3.1, 5.6, 7.2, 10], wing: 2.8 },
+            ],
+          },
+        ],
+        // Rooms on both floors right across the left-hand house, with a flat roof.
+        [
+          'w172926431',
+          'R',
+          {
+            edge: 5,
+            garden: 'hedge',
+            drive: 'none',
+            // The outline leans over the neighbour by 0.25 m.
+            main: [0, 6.43],
+            side: false,
+            add: [
+              { at: [0.05, 3.3, 7.2, 11.1], wing: [5.1, 6.2, 'hip'] },
+              { at: [3.3, 5.6, 7.2, 11.1], wing: 3 },
+            ],
+            fill: true,
+          },
+        ],
+        [
+          'w172791692',
+          'L',
+          {
+            garden: 'hedge',
+            drive: 'none',
+            fill: true,
+            add: [
+              { at: [0.1, 5.2, 7.1, 9], wing: 5.2 },
+              { at: [0.1, 5.2, 9, 11], wing: 2.8 },
+            ],
+          },
+        ],
+        [
+          'w172926434',
+          'R',
+          {
+            garden: 'wall',
+            drive: 'side',
+            add: [
+              { at: [3, 5.8, 7.2, 9.7], wing: upstairs },
+              { at: [0.05, 3, 7.2, 13], wing: 2.8 },
+              { at: [3, 5.8, 9.7, 12], wing: 2.8 },
+            ],
+          },
+        ],
+        [
+          'w172791747',
+          'L',
+          {
+            garden: 'wall',
+            drive: 'side',
+            paving: 'block',
+            add: [
+              { at: [0.1, 3.2, 7.2, 10], wing: upstairs },
+              { at: [0.1, 3.2, 10, 12], wing: 2.8 },
+              { at: [3.2, 5.7, 7.2, 13], wing: 2.8 },
+            ],
+          },
+        ],
+        // Seen from close by in 2019: white fronts over red brick, dark red tiles on
+        // the bay of the first, open fronts of concrete and of slabs.
+        [
+          'w172926428',
+          'R',
+          {
+            upper: white,
+            bay: { apron: tiles },
+            garden: 'open',
+            drive: 'full',
+            paving: 'concrete',
+            bins: true,
+            add: [{ at: [3.8, 5.7, 7.2, 8.6], wing: [2, 2.7, 'lean'] }],
+          },
+        ],
+        ['w172791733', 'L', { upper: white, bay: { at: 0.7 }, garden: 'open', drive: 'full', paving: 'flags' }],
+        // Pale cream. The loft of the first is built up to a gable.
+        [
+          'w172926440',
+          'R',
+          {
+            upper: cream,
+            roof: 'gable',
+            loft: ['box'],
+            garden: 'beds',
+            drive: 'side',
+            paving: 'tarmac',
+            screen: true,
+            add: [
+              { at: [3, 6, 7.2, 10.5], wing: [5.1, 6.2, 'hip'] },
+              { at: [0.4, 3, 7.2, 12], wing: 3 },
+              { at: [3, 6, 10.5, 12.2], wing: 3 },
+            ],
+          },
+        ],
+        [
+          'w172791741',
+          'L',
+          {
+            upper: cream,
+            bay: { at: 0.69 },
+            garden: 'beds',
+            drive: 'side',
+            add: [{ at: [0.2, 2.3, 7.2, 8.7], wing: [2, 2.7, 'lean'] }],
+          },
+        ],
+      ],
+    },
+
     // South side, from the west. Seen from the road the right-hand house of a
     // pair comes first. w172791760 completes the first pair.
     {
@@ -489,6 +697,296 @@ export default {
             drive: 'side',
             rear: { eaves: 2.3, ridge: 3.2, walls: { left: {}, rear: { lower: [[0.28, 1.9, 3]] } } },
             add: [{ at: [-0.05, 3, 7.2, 10.06], wing: [5.1, 6, 'hip'] }],
+          },
+        ],
+      ],
+    },
+
+    // West end, south side, from the east. The first ten fronts are the type of
+    // the street.
+    {
+      ...west,
+      edge: 1,
+      homes: [
+        [
+          'w172922024',
+          'L',
+          { garden: 'wall', drive: 'front', add: [{ at: [0.1, 6.1, 7.2, 9.4], wing: [2.3, 3.2, 'lean'] }] },
+        ],
+        [
+          'w172791792',
+          'R',
+          { garden: 'hedge', drive: 'side', add: [{ at: [0, 4.9, 7.2, 9.4], wing: [2.3, 3.2, 'lean'] }] },
+        ],
+        ['w172922029', 'L', { garden: 'open', drive: 'front', paving: 'tarmac' }],
+        [
+          'w172791713',
+          'R',
+          {
+            garden: 'hedge',
+            drive: 'none',
+            add: [
+              { at: [2.3, 5.5, 7.2, 9.8], wing: upstairs },
+              { at: [0, 2.3, 7.2, 9.6], wing: 3 },
+            ],
+          },
+        ],
+        // Two lofts built up to a gable, each with a box behind.
+        [
+          'w172922032',
+          'L',
+          {
+            bay: { at: 0.75 },
+            roof: 'gable',
+            loft: ['box'],
+            garden: 'open',
+            drive: 'front',
+            paving: 'block',
+            add: [
+              { at: [0.2, 6.4, 7.2, 8.4], wing: 2.8 },
+              { at: [3.2, 6.4, 8.4, 11.6], wing: [2.1, 2.8, 'lean'] },
+            ],
+          },
+        ],
+        [
+          'w172791808',
+          'R',
+          {
+            garden: 'hedge',
+            drive: 'none',
+            add: [
+              { at: [0, 4.8, 7.2, 8.4], wing: 2.8 },
+              { at: [0, 2.6, 8.4, 11.6], wing: [2.1, 2.8, 'lean'] },
+            ],
+          },
+        ],
+        [
+          'w172922034',
+          'L',
+          {
+            bay: { at: 0.75 },
+            roof: 'gable',
+            loft: ['box'],
+            garden: 'hedge',
+            drive: 'side',
+            depth: 6.67,
+            add: [{ at: [0.2, 6.4, 6.67, 9.4], wing: [2.6, 3.5, 'lean'] }],
+          },
+        ],
+        [
+          'w172791757',
+          'R',
+          {
+            depth: 6.67,
+            bay: { at: 0.7 },
+            garden: 'hedge',
+            drive: 'none',
+            add: [
+              { at: [0.05, 2.6, 6.67, 9.4], wing: [2.6, 3.5, 'lean'] },
+              { at: [2.6, 5.4, 6.67, 9.8], wing: upstairs },
+              { at: [2.6, 5.4, 9.8, 12], wing: 3.2 },
+            ],
+          },
+        ],
+        [
+          'w172922040',
+          'L',
+          {
+            bay: { at: 0.77 },
+            garden: 'hedge',
+            drive: 'side',
+            paving: 'gravel',
+            add: [
+              { at: [0.05, 2.9, 7.2, 10.2], wing: upstairs },
+              { at: [2.9, 6.8, 7.2, 9.9], wing: 2.8 },
+            ],
+          },
+        ],
+        [
+          'w172791810',
+          'R',
+          {
+            bay: { at: 0.71 },
+            garden: 'open',
+            drive: 'front',
+            paving: 'tarmac',
+            add: [{ at: [1.7, 5.4, 7.2, 9.1], wing: upstairs }],
+          },
+        ],
+        // From here on as in October 2025. White, with a pale glazed door and its side
+        // light in a flat opening, two roof lights and a box behind the hip.
+        [
+          'w172922042',
+          'L',
+          {
+            upper: white,
+            loft: ['box', 'lights'],
+            porch: 'none',
+            doorStyle: 'half',
+            sideLight: true,
+            paint: '#b9b0a0',
+            garden: 'hedge',
+            drive: 'front',
+            paving: 'tarmac',
+            add: [
+              { at: [0.8, 6.1, 7.2, 8.6], wing: 2.8 },
+              { at: [2.4, 5.6, 8.6, 11.2], wing: 2.8 },
+            ],
+          },
+        ],
+        // Newer tiles, a tile-hung bay and an end wall painted white.
+        [
+          'w172791849',
+          'R',
+          {
+            cover: 'plain:#877461',
+            crest: '#877461',
+            upper: 'render:#e6e1d3',
+            sides: 'painted:#e6e1d3',
+            bay: { at: 0.71, apron: tiles },
+            loft: ['light'],
+            paint: '#8d9092',
+            garden: 'open',
+            drive: 'front',
+            paving: 'tarmac',
+            bins: false,
+            add: [{ at: [3.2, 5.3, 7.2, 8.5], wing: [2, 2.6, 'lean'] }],
+          },
+        ],
+        // A dark red boarded store fills most of the gap beside the first. The second
+        // ends short of its outline.
+        [
+          'w172921999',
+          'L',
+          {
+            upper: 'render:#e9e6dc',
+            bay: { at: 0.78, apron: 'tile:#7b5548' },
+            garden: 'open',
+            drive: 'front',
+            paving: 'concrete',
+            add: [
+              { at: [0, 7.3, 7.2, 10.7], wing: [5.1, 6.8, 'hip'] },
+              {
+                at: [-1.7, 0, 0.15, 3.6],
+                wing: {
+                  eaves: 2.1,
+                  ridge: 2.6,
+                  roof: 'lean',
+                  wall: 'board:#7a3a30',
+                  cover: 'felt',
+                  garage: true,
+                  paint: '#7a3a30',
+                },
+              },
+            ],
+          },
+        ],
+        [
+          'w172791695',
+          'R',
+          {
+            stretch: [0, -1.3],
+            upper: 'render:#e3dcb8',
+            bay: { at: 0.71 },
+            garden: 'hedge',
+            drive: 'none',
+            add: [{ at: [0, 5.5, 7.2, 10.5], wing: [5.1, 6.5, 'hip'] }],
+          },
+        ],
+        // The broad corner pair. In the survey and in the rear view of 2019 the chimney
+        // and the last brown window frames stand 2.7 m east of the mapped party wall, so
+        // that strip of the first outline belongs to the second house, with its bay.
+        // The first is cream, with a tiled lean-to over the side door. The second keeps
+        // its dash and dark brown frames.
+        [
+          'w172922001',
+          'LR',
+          {
+            at: [6],
+            garden: 'picket',
+            paving: 'tarmac',
+            each: {
+              0: {
+                upper: 'render:#e9e4d0',
+                drive: 'front',
+                walls: { left: { door: 0.75, upper: [[0.4, 0.6, 1]] } },
+                add: [
+                  { at: [0.6, 5.9, 7.2, 9.2], wing: [2.3, 3.2, 'lean'] },
+                  {
+                    at: [-1.2, 0, 0.5, 3.2],
+                    wing: { eaves: 2.2, ridge: 2.9, roof: 'lean', open: 2.1, trim: '#eceae4' },
+                  },
+                ],
+              },
+              1: {
+                upper: 'dash:#8f8069',
+                frame: '#45362d',
+                porch: 'none',
+                doorStyle: 'none',
+                stack: 'none',
+                quoins: false,
+                garden: 'hedge',
+                lower: [],
+                upperWindows: [],
+                bay: false,
+                drive: 'none',
+                walls: { rear: { lower: [], upper: [[0.4, 1.35, 2]] } },
+                // The kit draws no canted bay on a strip as narrow as this.
+                add: [
+                  {
+                    at: [0.2, 2.5, -0.6, 0],
+                    wing: {
+                      eaves: 5.02,
+                      wall: 'dash:#8f8069',
+                      walls: {
+                        front: { lower: [[0.5, 1.9, 2, 2.32, 1.5]], upper: [[0.5, 1.9, 2, 4.85, 1.25]] },
+                        left: {},
+                        right: {},
+                      },
+                    },
+                  },
+                  {
+                    at: [0.05, 2.7, 7.2, 8.8],
+                    wing: { eaves: 2.7, paint: '#8c3b30', walls: { rear: { door: 0.5 } } },
+                  },
+                ],
+              },
+            },
+          },
+        ],
+        [
+          'w172791766',
+          'R',
+          {
+            upper: 'dash:#8f8069',
+            frame: '#45362d',
+            bay: false,
+            stack: 'none',
+            lower: [[0.6, 1.5, 2]],
+            upperWindows: [
+              [0.14, 0.95, 1],
+              [0.6, 1.4, 2],
+            ],
+            garden: 'hedge',
+            drive: 'none',
+            walls: {
+              rear: {
+                lower: [],
+                upper: [
+                  [0.27, 1.25, 2],
+                  [0.47, 0.6, 1],
+                  [0.75, 1.05, 2],
+                ],
+              },
+            },
+            add: [
+              { at: [0, 7.3, 7.2, 8.8], wing: { eaves: 2.7, walls: { rear: { lower: [[0.8, 0.7, 1]] } } } },
+              {
+                at: [3.4, 6, 10, 12.8],
+                wing: { eaves: 2, ridge: 2.5, wall: 'board:#7d7263', cover: 'felt' },
+              },
+            ],
+            // The fence towards Gisborne Road stands in places/gisborneFronts.ts.
           },
         ],
       ],

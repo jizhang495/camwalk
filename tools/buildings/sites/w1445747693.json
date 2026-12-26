@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Yard offices behind 247 Mill Road",
+      "address": "Yard behind 247 Mill Road, Cambridge",
+      "source": "https://environment.data.gov.uk/survey",
+      "windows": "No photograph was found. The height survey of the Environment Agency of 11 December 2019 shows a flat roof at 4 m over the square block and at 3 m over the splayed part."
+    }
+  ],
+  "issues": [
+    "Brick, windows, door and hood are estimates.",
+    "The use and the tenant are not known."
+  ]
+}

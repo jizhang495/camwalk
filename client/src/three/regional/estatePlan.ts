@@ -1,7 +1,36 @@
+import { annsOpen } from './annsCourtPlan'
+import { libraryId, libraryOpen } from './annsLibraryPlan'
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
+import { chapelCourtOpen } from './chapelCourtPlan'
+import { batemanOpen } from './batemanPlan'
+import { bridgeArcadeOpen } from './bridgeArcadePlan'
+import { bridgeLaneOpen } from './bridgeLanePlan'
+import { crippsOpen } from './crippsPlan'
+import { economicsOpen } from './economicsPlan'
+import { fisherGround, fisherId } from './fisherPlan'
+import { forecourtOpen } from './forecourtPlan'
+import { stairGround } from './goldingPlan'
 import { openBlocks } from './homeBlockPlan'
 import { area, openHomes, toLocal, toWorld, type Frame, type OpenFloor, type Plane } from './homePlan'
+import { thirdCourtOpen } from './johnsThirdPlan'
+import { jesusFloor, jesusOpen } from './jesusPassagePlan'
+import { schoolCourt, schoolCourtGround } from './catharinePlan'
+import { cromarty, cromartyGround } from './rossPlan'
+import { briggsStreet, briggsStreetGround, briggsWest, briggsWestGround } from './thodayCourtsPlan'
+import { midwinterGround, midwinterId } from './kimberleyCorners'
+import { memorialPassages } from './memorialPlan'
+import { mitreOpen } from './mitrePlan'
+import { newCourtOpen } from './newCourtPlan'
+import { ridleyGround, ridleyId } from './ridleyEastPlan'
+import { franklinGround, franklinId } from './franklinPlan'
+import { quaysideOpen } from './quaysidePlan'
+import { varsityOpen } from './varsityPlan'
+import { laneOpen } from './quaysideLanePlan'
+import { raisedOpen } from './sidgwickRaisedPlan'
+import { gwydirOpen } from './gwydirPlan'
+import { courtFloor, courtId } from './victoriaPlan'
+import { youngCampusOpen } from './youngCampusPlan'
 
 // Plan of one block of flats on the Lichfield Road estate. Every outline has
 // a long bar with an open stair in the middle, a square end unit behind it and
@@ -28,9 +57,11 @@ export const upperHead = 4.98
 
 /**
  * Every block: the edge of its original outline on the stair side, and the side of the flight as
- * seen from there. The store has the opposite back corner.
+ * seen from there. The store has the opposite back corner. Where the map leaves out the open
+ * ground on both sides of the bridge, its depth follows, and then the widest the stair may be
+ * between its middle and its walls.
  */
-export const estate: Record<string, [edge: number, flight: -1 | 1]> = {
+export const estate: Record<string, [edge: number, flight: -1 | 1, gap?: number, half?: number]> = {
   w172664131: [9, -1],
   w172664145: [9, -1],
   w172664168: [4, 1],
@@ -50,6 +81,26 @@ export const estate: Record<string, [edge: number, flight: -1 | 1]> = {
   w173045558: [11, 1],
   w173047010: [11, -1],
   w173047011: [11, -1],
+  // Neville Road. The depths come from the height survey of December 2019, good to about 0.3 m. The
+  // survey has the stair box of 63–73, 27–37 and 39–49 on this side. The rest follows the blocks above.
+  w171774853: [6, -1, 2.2],
+  w171774818: [6, -1, 2],
+  w171774854: [5, -1, 2],
+  w171774847: [2, -1, 1.8],
+  w171774816: [2, -1, 2],
+  w171774840: [5, -1, 2],
+  // The west end of Lichfield Road. The stair of 93–103 is 3.4 m wide in the photograph of March
+  // 2024, with its flight on the right. The council's site plan of September 2023 has the stores
+  // of 110–132 and 158–180, always on the south. The flights of 69–91 and 105–115 are estimates.
+  // https://www.geograph.org.uk/photo/7729871
+  w173047004: [10, -1, 0, 1.72],
+  w173047006: [4, 1, 0, 1.72],
+  w173047003: [10, -1, 0, 1.72],
+  w173047005: [4, 1, 0, 1.72],
+  w173043293: [11, 1, 0, 1.72],
+  w173043298: [10, -1, 0, 1.72],
+  w173044329: [11, 1, 0, 1.72],
+  w173044325: [10, -1, 0, 1.72],
 }
 
 export type Flats = {
@@ -80,17 +131,29 @@ function inside([x, z]: Vec2, ring: Vec2[]) {
   return result
 }
 const between = ([a, b]: Vec2, [c, d]: Vec2, t: number): Vec2 => [a + t * (c - a), b + t * (d - b)]
+const span = 3.4
+/** Cuts the open ground into an outline which shows bar and end unit as one T. */
+function opened([p0, p1, p2, right, p6, p7, left, p11]: Vec2[], gap: number): Vec2[] {
+  const down = (p: Vec2, q: Vec2) => between(p, q, gap / Math.hypot(q[0] - p[0], q[1] - p[1]))
+  const p5 = down(right, p6),
+    p8 = down(left, p7)
+  // As on Lichfield Road the bridge leads to the middle of the unit.
+  const middle = (p5[0] + p8[0]) / 2
+  const at = (p: Vec2, q: Vec2, side: -1 | 1) =>
+    between(p, q, (middle + (side * span) / 2 - p[0]) / (q[0] - p[0]))
+  return [p0, p1, p2, at(p11, p2, 1), at(p8, p5, 1), p5, p6, p7, p8, at(p8, p5, -1), at(p11, p2, -1), p11]
+}
 
 export function planFlats(site: Feature): Flats {
   const { points } = site
-  const [edge, flight] = estate[site.id]
+  const [edge, flight, gap, most = 1.5] = estate[site.id]
   const a = points[edge],
     b = points[(edge + 1) % points.length]
   const d = Math.hypot(b[0] - a[0], b[1] - a[1])
   const frame = { x: a[0], z: a[1], dx: (b[0] - a[0]) / d, dz: (b[1] - a[1]) / d }
   const order = points.map((_, i) => points[(edge + i) % points.length])
   // One outline has a survey point in the middle of a party wall.
-  const ring = order
+  const mapped = order
     .filter((p, i) => {
       const q = order[(i + order.length - 1) % order.length],
         r = order[(i + 1) % order.length]
@@ -98,11 +161,16 @@ export function planFlats(site: Feature): Flats {
       return Math.abs((r[0] - q[0]) * (p[1] - q[1]) - (r[1] - q[1]) * (p[0] - q[0])) / long > 0.15
     })
     .map((p) => toLocal(frame, p))
+  const ring = gap && mapped.length === 8 ? opened(mapped, gap) : mapped
   if (ring.length !== 12 || area(ring) < 0) throw new Error('Not an estate block: ' + site.id)
   const [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11] = ring
   const bridge = [p10, p3, p4, p9]
   const near = region.buildings.filter(
-    ({ id, points: [p] }) => id !== site.id && Math.hypot(p[0] - a[0], p[1] - a[1]) < 80
+    ({ id, points: [p] }) =>
+      Math.abs(p[0] - a[0]) < 80 &&
+      Math.abs(p[1] - a[1]) < 80 &&
+      id !== site.id &&
+      Math.hypot(p[0] - a[0], p[1] - a[1]) < 80
   )
   const taken = (p: Vec2, q: Vec2) => {
     // Just outside the wall, at a quarter, a half and three quarters.
@@ -123,7 +191,7 @@ export function planFlats(site: Feature): Flats {
     end: [p8, p5, p6, p7],
     bridge,
     stair: (p10[0] + p3[0]) / 2,
-    half: Math.max(1.4, Math.min(1.5, (p3[0] - p10[0]) / 2)),
+    half: Math.max(1.4, Math.min(most, (p3[0] - p10[0]) / 2)),
     flight,
     joined: { left: taken(p11, p0), right: taken(p1, p2), outer: taken(p6, p7) },
   }
@@ -214,22 +282,59 @@ function walks(plan: Flats): [stair: Vec2[], bridge: Vec2[]] {
   const world = (line: Vec2[]) => line.map((p) => toWorld(plan.frame, p))
   return [world(stair), world([out(-1), out(1)])]
 }
-const flats = new Map<Feature, OpenFloor>()
+const flats = new Map<Feature, OpenFloor | undefined>()
+/** Many questions never come near the estate. Plan a block on the first one about it. */
+function floorOf(site: Feature) {
+  const known = flats.get(site)
+  if (known || !flats.has(site)) return known
+  const plan = planFlats(site)
+  const floor = { solid: lowerStorey(plan), ceilings: ceilings(plan), walks: walks(plan) }
+  flats.set(site, floor)
+  return floor
+}
 for (const site of region.buildings)
-  if (site.id in estate) {
-    const plan = planFlats(site)
-    flats.set(site, { solid: lowerStorey(plan), ceilings: ceilings(plan), walks: walks(plan) })
-  }
+  if (site.id in estate) flats.set(site, undefined)
+  else if (newCourtOpen[site.id]) flats.set(site, newCourtOpen[site.id])
+  else if (crippsOpen.has(site)) flats.set(site, crippsOpen.get(site)!)
+  else if (chapelCourtOpen.has(site)) flats.set(site, chapelCourtOpen.get(site)!)
+  else if (site.id in thirdCourtOpen) flats.set(site, thirdCourtOpen[site.id])
+  else if (site.id in annsOpen) flats.set(site, annsOpen[site.id])
+  else if (site.id === libraryId) flats.set(site, libraryOpen)
+  else if (site.id in raisedOpen) flats.set(site, raisedOpen[site.id])
+  else if (site.id === fisherId) flats.set(site, fisherGround)
+  else if (memorialPassages.has(site)) flats.set(site, memorialPassages.get(site)!)
+  else if (stairGround.has(site)) flats.set(site, stairGround.get(site)!)
+  else if (jesusOpen.has(site.id)) flats.set(site, jesusFloor(site))
+  else if (site.id === midwinterId) flats.set(site, midwinterGround)
+  else if (site.id === courtId) flats.set(site, courtFloor)
+  else if (gwydirOpen.has(site.id)) flats.set(site, gwydirOpen.get(site.id)!)
+  else if (site.id === schoolCourt.id && schoolCourtGround) flats.set(site, schoolCourtGround)
+  else if (site.id === cromarty.id && cromartyGround) flats.set(site, cromartyGround)
+  else if (site.id === briggsWest.id && briggsWestGround) flats.set(site, briggsWestGround)
+  else if (site.id === briggsStreet.id && briggsStreetGround) flats.set(site, briggsStreetGround)
+  else if (economicsOpen.has(site)) flats.set(site, economicsOpen.get(site)!)
+  else if (quaysideOpen.has(site)) flats.set(site, quaysideOpen.get(site)!)
+  else if (laneOpen.has(site)) flats.set(site, laneOpen.get(site)!)
+  else if (bridgeLaneOpen.has(site)) flats.set(site, bridgeLaneOpen.get(site)!)
+  else if (mitreOpen.has(site)) flats.set(site, mitreOpen.get(site)!)
+  else if (bridgeArcadeOpen.has(site)) flats.set(site, bridgeArcadeOpen.get(site)!)
+  else if (site.id === ridleyId) flats.set(site, ridleyGround)
+  else if (site.id === franklinId) flats.set(site, franklinGround)
+  else if (forecourtOpen.has(site)) flats.set(site, forecourtOpen.get(site)!)
+  else if (youngCampusOpen.has(site)) flats.set(site, youngCampusOpen.get(site)!)
+  else if (batemanOpen.has(site)) flats.set(site, batemanOpen.get(site)!)
+  else if (varsityOpen.has(site)) flats.set(site, varsityOpen.get(site)!)
 /**
  * What navigation needs of each block, and of the homes over a passage: the solid parts of the
- * ground floor, the ceilings of the open rest and the ways through it.
+ * ground floor, the ceilings of the open rest and the ways through it. The cloister below the
+ * Cripps Building has its own plan.
  */
 export const openGround = {
-  get: (site: Feature) => flats.get(site) ?? openHomes.get(site) ?? openBlocks.get(site),
+  get: (site: Feature) => floorOf(site) ?? openHomes.get(site) ?? openBlocks.get(site),
   *[Symbol.iterator](): Generator<[Feature, OpenFloor]> {
     yield* openHomes
     yield* openBlocks
-    yield* flats
+    for (const site of flats.keys()) yield [site, floorOf(site)!]
   },
 }
 

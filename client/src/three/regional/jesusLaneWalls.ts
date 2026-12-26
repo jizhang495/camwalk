@@ -25,10 +25,15 @@ export type WallKind =
   | 'driveLeaf'
   | 'fence'
   | 'store'
+  | 'plain'
+  | 'patched'
+  | 'courtPier'
+  | 'courtRail'
+  | 'courtLeaf'
   /** Drawn with a building, from the figures given here. */
   | 'drawn'
 /** The model that draws a span. */
-type Host = 'college' | 'malcolm' | 'westcott' | 'other'
+type Host = 'college' | 'court' | 'malcolm' | 'westcott' | 'other'
 export type LaneWall = ReturnType<typeof boundarySpan> & {
   id: string
   host: Host
@@ -153,6 +158,47 @@ export const collegeLine: Vec2[] = [
   drive,
   masters,
 ]
+
+// The wall goes on below Library Court up to the low building beside the drive.
+// It is red at first, then of plain stock brick, then older with a pale top.
+// The survey has its middle about a metre further from the kerb. It stands at
+// the back of the drawn pavement here, in line with the wall to the west.
+// https://www.geograph.org.uk/photo/7807568 (16 July 2023)
+// https://www.geograph.org.uk/photo/5503398 (17 August 2017)
+// https://www.geograph.org.uk/photo/7807571 (16 July 2023, the east end)
+host = 'court'
+export const courtLine: Vec2[] = [masters, [481.8, -466.87], [527.3, -456.16]]
+/** Foot of everything along the lane, as far as the house beside the drive. */
+export const courtFeet: Vec2[] = [
+  ...courtLine,
+  [537.4, -453.9],
+  [538.95, -454.95],
+  [543.1, -454.05],
+  [549.4, -452.6],
+  [554.3, -451.1],
+]
+const [courtWest, courtEast] = [axis(courtLine[0], courtLine[1]), axis(courtLine[1], courtLine[2])]
+// The mapped path beside the library ends at this wall. An iron gate stands
+// open there. No view of it was found.
+const gap: Vec2 = [1.2, 3.7]
+bays('red', courtWest, 0, gap[0], 2.6)
+add('courtLeaf', courtWest.at(gap[0] + 0.02, -0.2), courtWest.at(gap[0] - 0.58, -1.9), 2.1, 0.08)
+bays('red', courtWest, gap[1], courtWest.length, 2.6)
+bays('red', courtEast, 0, 4.4, 2.6)
+bays('plain', courtEast, 4.4, 34, 2.7)
+// It runs on to the corner of the garages.
+bays('patched', courtEast, 34, courtEast.length + 0.45, 2.95)
+// Gate of the drive w161180038. The view of 2014 shows it shut. The leaves
+// stand open here, because the map leads people through.
+// https://www.geograph.org.uk/photo/4154815 (21 June 2014)
+export const courtGate = axis([546.26, -453.3], [547.2334, -453.0709])
+for (const s of [-1, 1]) {
+  const [l, r] = [s * 2.15, s * 3.25].sort((a, b) => a - b)
+  add('courtPier', courtGate.at(l), courtGate.at(r), 3.35, 'square')
+  add('courtLeaf', courtGate.at(s * 2.13, -0.5), courtGate.at(s * 2.13 - 0.05, -2.45), 2.6, 0.08)
+}
+add('courtRail', [538.95, -455.1], courtGate.at(-3.25), 2.55)
+add('courtRail', courtGate.at(3.25), [554.3, -451.15], 2.55)
 
 // Gault garden wall between Nos. 34 Jesus Lane and 1 Malcolm Street.
 // https://www.geograph.org.uk/photo/8222019 (26 December 2025)

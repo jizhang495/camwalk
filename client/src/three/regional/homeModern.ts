@@ -2,8 +2,9 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { coat, colourOf, dim, panel, shaded, sheet } from './homeFinish'
 import { casement, glass, type Hole } from './homeFronts'
-import { heightAt, roofHeight, type Block, type Edge, type HomePlan, type Plane } from './homePlan'
+import { bounds, heightAt, roofHeight, type Block, type Edge, type HomePlan, type Plane } from './homePlan'
 import { alongEdge, gablet, wallTop } from './homeRoof'
+import type { HomeOptions, Window } from './homeTypes'
 
 // Parts of houses and flats built since about 1980: dormers in a mansard,
 // parapets, party walls raised above the tiles, railings in front of tall
@@ -139,28 +140,52 @@ export function dormer(k: Kit, { u, w, low, high, lights, v, back, foot, frame, 
   k.box(u, level + 0.05, -(v - 0.14 + back) / 2, 2 * half + 0.2, 0.1, back - v + 0.14, '#5f6365')
   if (!o.far) k.box(u, level + 0.045, -(v - 0.15), 2 * half + 0.22, 0.12, 0.03, frame)
 }
-/** Dormers in the front slope, each with a window like those below. */
+/** Dormers in the front slope and in the rear one, each with a window like those below. */
 function paintDormers(k: Kit, plan: HomePlan) {
-  const { options, eaves, ridge, side, wide, far, seed, depth } = plan
-  const { dormers = [], knee, dormerRoof = 'flat', frame = '#f0efea' } = options
-  const front = plan.main.planes.find((p) => p[1] > 0.05)
-  if (!front) return
-  const wall = options.dormerWall ?? 'board:#6b6e70'
+  const { options, side, wide, main } = plan
+  const { planes } = main
   // Those with a roof of their own come from homeVilla.ts.
-  const boxes = dormers.filter((d) => Array.isArray(d))
+  const boxes = (options.dormers ?? []).filter((d) => Array.isArray(d))
+  boxRow(k, plan, planes, boxes, (at) => (side > 0 ? wide * (1 - at) : wide * at), options.dormerRoof)
+  if (!options.rearDormers) return
+  // The same seen from the garden: U runs from the left there and V in from the rear wall.
+  const { v1 } = bounds(main.ring)
+  const turned = planes.map(([a, b, c]): Plane => [-a, -b, c + a * wide + b * v1]).sort((s, t) => t[1] - s[1])
+  k.at(wide, 0, -v1, Math.PI, () => boxRow(k, plan, turned, options.rearDormers!, (at) => wide * at))
+}
+function boxRow(
+  k: Kit,
+  plan: HomePlan,
+  planes: Plane[],
+  boxes: Window[],
+  place: (at: number) => number,
+  roof: HomeOptions['dormerRoof'] = 'flat'
+) {
+  const { options, eaves, ridge, far, seed, depth } = plan
+  const { knee, frame = '#f0efea' } = options
+  const front = planes.find((p) => p[1] > 0.05)
+  if (!front) return
+  const steep = Math.hypot(front[0], front[1]) > 1.5
+  const wall = options.dormerWall ?? 'board:#6b6e70'
   boxes.forEach(
     (
-      [at, w, lights = 2, head = knee ? eaves + knee[0] - 0.16 : Math.min(ridge - 0.5, eaves + 2), high = 1.2],
+      [
+        at,
+        w,
+        lights = 2,
+        head = knee && steep ? eaves + knee[0] - 0.16 : Math.min(ridge - 0.5, eaves + 2),
+        high = 1.2,
+      ],
       i
     ) => {
-      const u = side > 0 ? wide * (1 - at) : wide * at
+      const u = place(at)
       const low = head - high,
         level = head + 0.09
       // The front stands where the slope comes up to the sill, and the roof runs back into the slope.
       const v = Math.max(0.04, (low - 0.1 - front[2]) / front[1])
       let back = v + 0.3
-      while (back < depth * 0.6 && roofHeight(plan.main.planes, [u, back]) < level + 0.02) back += 0.1
-      const open = dormerRoof === 'gable' && !knee && !far
+      while (back < depth * 0.6 && roofHeight(planes, [u, back]) < level + 0.02) back += 0.1
+      const open = roof === 'gable' && !knee && !far
       dormer(k, {
         u,
         w,
@@ -242,7 +267,7 @@ function paintUpstands(k: Kit, plan: HomePlan) {
 export function paintModern(k: Kit, plan: HomePlan, fronts: { edge: Edge; holes: Hole[] }[]) {
   const { options, far, side, wide } = plan
   const { dormers, upstand, juliet, patches } = options
-  if (dormers) paintDormers(k, plan)
+  if (dormers || options.rearDormers) paintDormers(k, plan)
   if (upstand) paintUpstands(k, plan)
   if (!juliet && !patches) return
   for (const { edge, holes } of fronts)

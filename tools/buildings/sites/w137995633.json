@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Castlebrae",
+      "address": "Castle Court, Chesterton Lane, Cambridge",
+      "source": "http://www.cambridge2000.com/cambridge2000/html/0003/P3310388.html",
+      "windows": "31 March 2000, front to the drive: tower on arches with a stepped parapet, middle gable with a stone band of dark rosettes, mullioned windows, red brick with blue patterns."
+    },
+    {
+      "name": "Castlebrae in 2025",
+      "source": "https://stories.clare.cam.ac.uk/ClareNews2025-hidden-gem-clare/",
+      "windows": "May and June 2025: the garden side with its wide gable, chimney and lower wing, and the front, where the former lodge door is a window with a glazed door."
+    }
+  ],
+  "issues": [
+    "Ranges and ridges follow the Environment Agency 1 m survey of 11 December 2019. Heights of windows and bands are read from the front views.",
+    "The west wing is not seen in any photograph. Its gable repeats the one in the middle.",
+    "Windows at the back and two chimneys are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

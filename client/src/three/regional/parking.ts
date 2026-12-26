@@ -15,9 +15,15 @@ import {
   type Face,
   type Point,
 } from '../life/vehiclePanels'
+import { paintBramptonSouth } from './bramptonSouth'
+import { paintBramptonTrees } from './bramptonTrees'
+import { paintCromwellTrees } from './cromwellTrees'
 import { paintHobartTrees } from './hobartTrees'
 import { paintLimes } from './limes'
+import { paintCyprusTrees } from './cyprusTrees'
+import { paintMaltaTrees } from './maltaTrees'
 import { burleighStands, parkedCars } from './parkingPlan'
+import { paintParkTerrace } from './parkTerrace'
 import { forecourt, paintPark } from './vineryPark'
 import { parkRoad } from './vineryParkPlan'
 
@@ -116,6 +122,12 @@ export function streetParking(k: Kit, id: string, index: number) {
   // Trees and verges are anchored to the same stretch of the road as the cars.
   paintLimes(k, id, index)
   paintHobartTrees(k, id, index)
+  paintCromwellTrees(k, id, index)
+  paintParkTerrace(k, id, index)
+  if (index === 0) paintMaltaTrees(k, id)
+  if (index === 0) paintCyprusTrees(k, id)
+  paintBramptonTrees(k, id, index)
+  paintBramptonSouth(k, id, index)
   if (id === parkRoad.id && index === parkRoad.segment) {
     paintPark(k)
     parkedCar(k, forecourt)

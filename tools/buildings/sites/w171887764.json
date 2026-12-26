@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "No 6",
+      "source": "https://capturingcambridge.org/barnwell/parsonage-street/6-parsonage-street/",
+      "windows": "Small-paned sashes over a basement light, a navy door on steps under a tent-shaped metal hood. The photograph has no date."
+    },
+    {
+      "name": "No 8, the Toll House",
+      "source": "https://capturingcambridge.org/barnwell/parsonage-street/8-parsonage-street-the-toll-house/",
+      "windows": "Black door at the level of the street, small-paned sashes, spear railings and a white dormer. The photograph has no date."
+    },
+    {
+      "name": "Nos 10 to 16",
+      "source": "https://www.geograph.org.uk/photo/6448293",
+      "windows": "Only the north gable and the roof show, 20 April 2020."
+    }
+  ],
+  "issues": [
+    "Roof lines, eaves and stacks follow the Environment Agency 1 m height survey of 11 December 2019.",
+    "The fronts of Nos 10 to 16 and of the house south of No 6 are estimates, because no photograph shows them.",
+    "The photographs of Nos 6 and 8 have no date, so the name on No 8 is left out."
+  ],
+  "lastVerified": "2026-12-26"
+}

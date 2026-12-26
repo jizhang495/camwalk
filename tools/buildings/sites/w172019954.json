@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "25a City Road",
+      "address": "25a City Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/710689",
+      "windows": "White house with a dark red door. A brick part in front has a window below and a roofed balcony with dark rails above. Seen on 22 February 2008."
+    }
+  ],
+  "issues": [
+    "The brick part is drawn up to the mapped front and the white wall 0.7 m behind it.",
+    "Rear windows are estimates.",
+    "Eaves and ridges follow the 2022 height survey."
+  ],
+  "lastVerified": "2026-12-26"
+}
