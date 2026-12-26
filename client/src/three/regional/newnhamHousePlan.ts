@@ -138,16 +138,19 @@ export const northWall: Vec2[] = [
 ]
 /** Trees behind the walls: foot and radius of each stem. */
 export const trunks = {
-  gate: { at: [-288.7, 454] as Vec2, girth: 0.5 },
-  middle: { at: [-285.3, 462.3] as Vec2, girth: 0.46 },
-  south: { at: [-281.3, 472.5] as Vec2, girth: 0.42 },
-  corner: { at: [-280.6, 482.6] as Vec2, girth: 0.4 },
+  gate: { at: [-288.7, 454] as Vec2, girth: 0.4 },
+  middle: { at: [-285.3, 462.3] as Vec2, girth: 0.36 },
+  south: { at: [-281.3, 472.5] as Vec2, girth: 0.34 },
+  corner: { at: [-280.6, 482.6] as Vec2, girth: 0.3 },
   lane: { at: [-297.6, 502.6] as Vec2, girth: 0.24 },
-  beech: { at: [-338.8, 477.6] as Vec2, girth: 0.6 },
+  beech: { at: [-338.8, 477.6] as Vec2, girth: 0.5 },
   chestnut: { at: [-344.6, 503.6] as Vec2, girth: 0.32 },
 }
 export const yews: [x: number, z: number, high: number, wide: number][] = [
-  [...lodge(15.6, 1), 10.5, 2.3],
+  // Three stems have grown into one crown beside the lodge.
+  [...lodge(15.4, -0.9), 10.4, 2.1],
+  [...lodge(17.7, -1.3), 9, 2],
+  [...lodge(16.4, -3.3), 7.8, 1.8],
   [-302.6, 503.2, 6.2, 1.7],
 ]
 

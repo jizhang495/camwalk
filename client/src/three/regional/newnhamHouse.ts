@@ -21,16 +21,16 @@ import { climber } from './newnhamPlanting'
 // and 8337677 (9 June 2026), the north-east corner 6450377 (21 April 2020), CC BY-SA 2.0.
 // Eaves and ridges are from the 1 m laser survey. The north, west and court sides were not
 // found in any photograph, and their openings are estimates.
-const buff = coat('gault:#bcb096'),
-  dark = coat('gault:#a89a7e'),
-  shaded = coat('gault:#b09676'),
-  pale = coat('gault:#c4b592'),
-  red = coat('brick:#935a45'),
-  head = coat('gault:#c8bb9d'),
-  slates = coat('slate:#5f636b'),
-  stone = 'portland:#d6cdb8',
+const buff = coat('gault:#cbc1a8'),
+  dark = coat('gault:#b9ae94'),
+  shaded = coat('gault:#c0a785'),
+  pale = coat('gault:#d0c5a7'),
+  red = coat('gault:#ac715a'),
+  head = coat('gault:#c6bb9f'),
+  slates = coat('slate:#54544f'),
+  stone = 'portland:#f3eee1',
   soffit = '#e4e0d2',
-  clay = 'matte:#b7583c',
+  clay = 'matte:#a8644a',
   yellow = 'matte:#c9b083'
 
 const eaves = 6.45,
@@ -305,8 +305,8 @@ function pediment(k: Kit, w: number) {
   const long = Math.hypot(half, peak - foot),
     turn = Math.atan2(peak - foot, half)
   for (const s of [-1, 1])
-    k.box((s * half) / 2, (foot + peak) / 2 + 0.07, 0, long + 0.22, 0.15, 0.34, 'portland:#bdb5a2', 0, 0, -s * turn)
-  k.box(0, foot + 0.02, 0.03, w + 0.3, 0.05, 0.3, 'portland:#bdb5a2')
+    k.box((s * half) / 2, (foot + peak) / 2 + 0.07, 0, long + 0.22, 0.15, 0.34, 'portland:#d9d2c0', 0, 0, -s * turn)
+  k.box(0, foot + 0.02, 0.03, w + 0.3, 0.05, 0.3, 'portland:#d9d2c0')
   // Quatrefoil in a stone block with cut corners.
   const y = 7.02,
     ring = Array.from({ length: 8 }, (_, i): Point => {
@@ -483,7 +483,7 @@ function westSide(k: Kit, site: Feature) {
   )
   raked(k, site, [annex.out, annex.to], [rooms, annex.to], outer, lean(rooms), brick)
   const inner = lean(rooms)
-  wall(k, site, [rooms, annex.to], [rooms, wing], [[0.9, red], [inner, pale]], row(inner, 2, wing - annex.to), (holes) => // prettier-ignore
+  wall(k, site, [rooms, annex.to], [rooms, wing], [[0.9, red], [inner, pale]], [[1.5, 1.4, 1.15, 2.5]], (holes) => // prettier-ignore
     holes.forEach((o) => modern(k, o))
   )
   raked(k, site, [rooms, wing], [west, wing], inner, lean(west), [[3.9, red], [6, pale]]) // prettier-ignore

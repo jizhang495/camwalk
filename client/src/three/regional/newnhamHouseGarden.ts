@@ -33,8 +33,8 @@ import {
   yardGate,
   yews,
 } from './newnhamHousePlan'
-import { bush, evergreen, laurel, yewClump } from './newnhamPlanting'
-import { boardFence, hedge, pave } from './placeParts'
+import { bush, evergreen, hedge as clipped, laurel, yewClump } from './newnhamPlanting'
+import { along, boardFence, hedge, pave } from './placeParts'
 
 // Garden of Newnham House: the wall with its hedge and the gate on Newnham Road, the walls and
 // the brick pergola on Malting Lane, and the trees behind them.
@@ -46,11 +46,11 @@ import { boardFence, hedge, pave } from './placeParts'
 const grey = coat('gault:#a59b86'),
   bright = coat('gault:#c0ae8b'),
   old = coat('gault:#9b8a6c'),
-  brown = coat('brick:#87604b'),
-  worn = coat('brick:#74584a'),
-  red = coat('brick:#9a5f49'),
+  brown = coat('gault:#97705a'),
+  worn = coat('gault:#86654f'),
+  red = coat('gault:#b0735b'),
   silver = '#aaa69b',
-  setts = 'setts:#a39a8b'
+  setts = 'setts:#dccfc3'
 
 /** Offset of a line by `d` metres out from its outer face. */
 export function beside(line: Vec2[], d: number): Vec2[] {
@@ -60,6 +60,7 @@ export function beside(line: Vec2[], d: number): Vec2[] {
     return [p[0] - ((b[1] - a[1]) * d) / l, p[1] + ((b[0] - a[0]) * d) / l]
   })
 }
+export const privet = ['#b9c878', '#a5b768', '#c9d58c', '#94a85c']
 /** Strip of paving along the foot of a wall. */
 export function footway(k: Kit, line: Vec2[], from: number[], to: number, finish: string) {
   const outer = line.map((p, i) => {
@@ -97,9 +98,9 @@ function roadSide(k: Kit, site: Feature) {
       k.box(0, pierHigh + 0.05, 0, pierSize + 0.14, 0.1, pierSize + 0.14, 'portland:#c4bfae')
       k.box(0, pierHigh + 0.13, 0, pierSize + 0.02, 0.07, pierSize + 0.02, 'portland:#b9b5a3')
       if (!i) return
-      k.box(0, 1.72, pierSize / 2 + 0.012, 0.46, 0.33, 0.024, 'enamel:#1b1c1d')
+      k.box(0, 1.72, pierSize / 2 + 0.012, 0.5, 0.36, 0.024, 'enamel:#1b1c1d')
       ;['NEWNHAM', 'HOUSE'].forEach((text, j) =>
-        k.sign(0, 1.79 - j * 0.13, pierSize / 2 + 0.026, 0.42, 0.11, text, 'transparent', '#eceae2', 0, {
+        k.sign(0, 1.795 - j * 0.15, pierSize / 2 + 0.026, 0.47, 0.135, text, 'transparent', '#eceae2', 0, {
           border: false,
           font: 'Georgia, serif',
           weight: 700,
@@ -113,18 +114,21 @@ function roadSide(k: Kit, site: Feature) {
   const [s, n] = gatePiers,
     out: Vec2 = [0.932, -0.362]
   const front = ([x, z]: Vec2, d: number): Vec2 => [x + out[0] * d, z + out[1] * d]
-  pave(k, [front(s, -0.2), front(n, -0.2), front(n, 2.75), front(s, 2.75)], 0.035, setts)
+  const [from, to]: Vec2[] = [
+    [s[0] + 0.24, s[1] + 0.62],
+    [n[0] - 0.2, n[1] - 0.52],
+  ]
+  pave(k, [front(from, 0.1), front(to, 0.1), front(to, 2.75), front(from, 2.75)], 0.035, setts)
   // Pebbles between the flags beside the kerb and the wall.
-  footway(k, roadWall, [0.5, 0.5, 0.9, 1.35, 1.35], 0.1, 'setts:#9b958a')
+  footway(k, roadWall, [0.5, 0.5, 0.9, 1.35, 1.35], 0.1, 'cobble:#b5ab9c')
 }
 
-const greens = { hedge: '#48692f', yew: '#3f5a35' }
 function hedges(k: Kit) {
   // Clipped hedge behind the whole length of the wall, highest near the lane.
   const line = beside(roadWall, -0.95)
-  hedge(k, [line[0], line[1]], 2.35, 0.95, '#6d7f35')
-  hedge(k, line.slice(1, 4), 2, 0.9, greens.hedge)
-  hedge(k, [line[3], [-286.9, 452.4]], 1.95, 0.9, greens.hedge)
+  clipped(k, line[0], line[1], 2.35, 0.95, privet, 'grass:#8fa355')
+  hedge(k, line.slice(1, 4), 2, 0.9, '#a9c46f')
+  hedge(k, [line[3], [-286.9, 452.4]], 1.95, 0.9, '#a9c46f')
   const r = rng(4127)
   // Loose shrubs beside the gates, along the drive and over the lane wall.
   for (const [x, z, w, h, dark] of [
@@ -193,7 +197,9 @@ function laneSide(k: Kit, site: Feature) {
     elevation(k, site, spot(from), spot(to), (w) =>
       k.box(0, pergolaHigh - 0.15, -0.09, w, 0.29, 0.13, white)
     )
-  boardFence(k, fence, fenceHigh, '#a89678')
+  boardFence(k, fence, fenceHigh, '#b3a184')
+  // Joints of the upright boards on the side of the lane.
+  along(k, fence, 0.24, () => k.box(0, 1, 0.017, 0.014, 1.6, 0.012, 'matte:#85765d'))
 }
 /** From the lane wall back to the south wall of the west wing. */
 function southGap([x, z]: Vec2) {
@@ -254,7 +260,7 @@ function eastBorder(k: Kit) {
   const silverLeaf = ['#b6c4b4', '#a3b3a4', '#c6d0c0']
   border.forEach(([u, v, w, h], i) => {
     const [x, z] = plan(u, v)
-    bush(k, r, x, z, w, h, h < 0.62 ? silverLeaf : i % 3 ? laurel : evergreen, h < 0.62 ? 'grass:#8b9a88' : undefined)
+    bush(k, r, x, z, 1.32 * w, 1.06 * h, h < 0.62 ? silverLeaf : i % 3 ? laurel : evergreen, h < 0.62 ? 'grass:#8b9a88' : undefined)
   })
 }
 
@@ -264,5 +270,5 @@ export function grounds(k: Kit, site: Feature) {
   laneSide(k, site)
   eastBorder(k)
   for (const t of trees) broadTree(k, t)
-  yewClump(k, [yews[1]])
+  yewClump(k, yews.slice(3))
 }

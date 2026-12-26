@@ -7,7 +7,7 @@ const model: BuildingDetail = {
   id: 'w119612808',
   name: 'Newnham House',
   aliases: ['Newnham House, Corpus Christi College'],
-  view: [-299, 483, -312.4, 494.7, 4.1],
+  view: [-296, 488.5, -312.4, 494.7, 4.1],
   eaves: 6.45,
   roofRise: 2.15,
   mass(k, b) {

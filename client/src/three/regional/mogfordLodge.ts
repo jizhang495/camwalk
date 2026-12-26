@@ -6,7 +6,7 @@ import { strip } from './barnabasChurch'
 import { coat } from './homeFinish'
 import { joinery } from './maltingHouse'
 import { archLine, stack } from './maltingLaneParts'
-import { footway } from './newnhamHouseGarden'
+import { footway, privet } from './newnhamHouseGarden'
 import { brickwork, curtained, downpipe, iron, slab, wallAlong, white } from './newnhamHouseParts'
 import {
   gateHigh,
@@ -26,8 +26,8 @@ import {
   wallThick,
   yews,
 } from './newnhamHousePlan'
-import { bush, evergreen, laurel, yewClump } from './newnhamPlanting'
-import { hedge, pave } from './placeParts'
+import { bush, evergreen, hedge as clipped, laurel, yewClump } from './newnhamPlanting'
+import { pave } from './placeParts'
 
 // Mogford Lodge, Newnham Road, called Ashton House until 2023. Grade II, entry 1346213:
 // "Probably C18, refronted early C19 in the Gothic style."
@@ -35,16 +35,16 @@ import { hedge, pave } from './placeParts'
 // Views, both CC BY-SA 2.0 on Geograph: 783129 (14 April 2008) and 5560743 (5 October 2017).
 // Roof levels follow the 1 m laser survey. The back and the rear wing were not found in any
 // photograph, so their openings are estimates.
-const render = coat('render:#cfdac6'),
-  returns = coat('render:#c6d0bc'),
-  tiles = coat('plain:#75624e'),
-  back = coat('plain:#7a6552'),
+const render = coat('render:#dbe4cf'),
+  returns = coat('render:#d2dbc6'),
+  tiles = coat('plain:#615745'),
+  back = coat('plain:#695c4a'),
   brick = 'stock:#c3beac',
-  green = '#cdd6c3',
-  york = 'portland:#b9b5a6',
+  green = '#d6dfca',
+  york = 'portland:#dcd8ca',
   grey = 'enamel:#7c8178',
   dark = 'enamel:#39403c',
-  clay = 'matte:#bf6a49'
+  clay = 'matte:#ad6a4e'
 
 const deep = 5.62,
   front = 5.84,
@@ -225,7 +225,7 @@ function roofs(k: Kit) {
     foot = rear - 0.28 * fall
   slab(k, [at(s0, out, foot), at(s1, out, foot), at(s1, ridge.t, peak), at(s0, ridge.t, peak)], back, [-0.9, 1, 0.4]) // prettier-ignore
   for (let s = s0; s < s1 - 0.1; s += 0.36)
-    k.rod(...at(s, ridge.t, peak + 0.02), ...at(Math.min(s1, s + 0.34), ridge.t, peak + 0.02), 0.085, 'matte:#6f5b49', 7) // prettier-ignore
+    k.rod(...at(s, ridge.t, peak + 0.02), ...at(Math.min(s1, s + 0.34), ridge.t, peak + 0.02), 0.085, 'matte:#5d5142', 7) // prettier-ignore
   // Coping of the party wall, down the front slope.
   k.rod(...at(8.4, 0.12, front + 0.06), ...at(8.4, ridge.t, peak + 0.12), 0.075, white, 6)
   k.rod(...at(s0, out + 0.05, foot + 0.02), ...at(wing.from - 0.3, out + 0.05, foot + 0.02), 0.06, iron, 6)
@@ -251,7 +251,7 @@ function roofs(k: Kit) {
     const [p, q] = [at(eave, end, low + 0.02), at(axis, end, wing.ridge + 0.02)]
     k.rod(...p, ...q, 0.05, white, 4)
   }
-  k.rod(...at(axis, meet(wing.ridge), wing.ridge + 0.02), ...at(axis, end, wing.ridge + 0.02), 0.08, 'matte:#6f5b49', 7)
+  k.rod(...at(axis, meet(wing.ridge), wing.ridge + 0.02), ...at(axis, end, wing.ridge + 0.02), 0.08, 'matte:#5d5142', 7)
 }
 
 function chimneys(k: Kit) {
@@ -305,7 +305,7 @@ function porch(k: Kit, site: Feature) {
 function frontGarden(k: Kit, site: Feature) {
   const r = rng(733)
   for (const [i, [a, b]] of lodgeHedges.entries()) {
-    hedge(k, [lodge(a, hedgeOut), lodge(b, hedgeOut)], hedgeHigh, hedgeDeep, '#6b8438')
+    clipped(k, lodge(b, hedgeOut), lodge(a, hedgeOut), hedgeHigh, hedgeDeep, privet, 'grass:#8fa355')
     // Older growth rises over the hedge at both ends of the house.
     bush(k, r, ...lodge(i ? 12.1 : 1.35, 0.95), i ? 1.5 : 2, i ? 3.2 : 3.5, laurel)
     // Stone kerb at the foot of the hedge.
@@ -343,7 +343,7 @@ function frontGarden(k: Kit, site: Feature) {
     near = (v: Vec2, d: number): Vec2 => [v[0] + 0.932 * d, v[1] - 0.362 * d]
   pave(k, [near(p, -0.1), near(q, -0.1), near(q, 5), near(p, 4)], 0.02, flags)
   footway(k, northWall, [3.9, 3.85, 3.8, 3.8], 0.1, flags)
-  yewClump(k, [yews[0]])
+  yewClump(k, yews.slice(0, 3))
   bush(k, r, ...lodge(-2.2, -4.6), 2, 2.6, evergreen)
 }
 const flags = 'flags:#c3bba9'

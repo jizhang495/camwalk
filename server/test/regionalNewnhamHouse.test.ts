@@ -26,7 +26,7 @@ function* before(line: Vec2[], out: number): Generator<Vec2> {
   for (let i = 1; i < line.length; i++) {
     const [a, b] = [line[i - 1], line[i]],
       l = Math.hypot(b[0] - a[0], b[1] - a[1])
-    for (let d = 0.2; d < l; d += 0.5)
+    for (let d = 0.5; d < l - 0.4; d += 0.5)
       yield [
         a[0] + ((b[0] - a[0]) * d) / l - ((b[1] - a[1]) * out) / l,
         a[1] + ((b[1] - a[1]) * d) / l + ((b[0] - a[0]) * out) / l,
