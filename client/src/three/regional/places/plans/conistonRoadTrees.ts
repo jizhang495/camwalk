@@ -6,8 +6,10 @@ import type { PlacePlan } from '../../places'
 // straight stems. The kind is not verified:
 // https://www.geograph.org.uk/photo/6745102
 // https://www.geograph.org.uk/photo/6745106
-// The two in front of 50 and 119 Lichfield Road come from the same survey. The
-// birches and pollards round the flats are in nevilleGrounds.ts.
+// Those of Lichfield Road come from the same survey. The birch before 48 stands in
+// https://www.geograph.org.uk/photo/8215463 (December 2025). The other two are moved
+// off the footway and their kind is unknown. The trees round the corner block of
+// flats are in nevilleGrounds.ts.
 export default {
   trees: [
     // East side, from the south
@@ -18,5 +20,9 @@ export default {
     [2003, 1748.1, 6.4, 3.6],
     [2009.7, 1723, 4.2, 3.2],
     [2019, 1687.2, 4.9, 3.4],
+    // Lichfield Road east of Cowper Road
+    [2194.5, 1585.6, 8.6, 5, 'Betula'],
+    [2212.4, 1591.3, 5.6, 2.8],
+    [2255, 1593.3, 6, 3],
   ],
 } satisfies PlacePlan
