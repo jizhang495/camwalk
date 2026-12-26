@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Blundell Court, low garden link",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0008/P8292274.html",
+      "windows": "Cambridge 2000, 29 August 2000. At the right of the frame the low garden wing has reddish brick piers, a dark horizontal panel, light mullions and a railing over glazing partly hidden by a hedge. The complete garden wall and entrance are outside the photograph."
+    },
+    {
+      "name": "Garden terrace by the JCR",
+      "source": "https://democracy.cambridge.gov.uk/Data/Planning/20030903/Agenda/C030675FP%20Sidney%20Sussex%20College.pdf#page=1",
+      "windows": "Cambridge planning report C/03/0675/FP, 3 September 2003. The existing JCR is described on the north elevation of Blundell Court beside the Master’s Garden as a single storey with roof terrace. The additional room in the proposal does not establish what was built."
+    },
+    {
+      "name": "Student bar",
+      "source": "https://www.sid.cam.ac.uk/sites/default/files/2025-07/guest_handbook.pdf#page=7",
+      "windows": "The 2008 college plan in the July 2025 guest handbook shows a low rectangular room behind a hedge between the library and Blundell Court. The students’ union confirms that the bar occupies the ground floor and a first-floor terrace overlooks the gardens. https://www.sscsu.org.uk/accommodation"
+    }
+  ],
+  "issues": [
+    "The December 2019 EA grid is approximately 3.2 m across most of the footprint. The isolated high patch by the library, up to 8.2 m, is represented by a narrow service enclosure. Its form, the number of glazed bays, the timber doors at the mapped entrance, screens and rail details are estimates. The other mapped doorway is on a party wall. The existing route to the college gate is retained."
+  ]
+}

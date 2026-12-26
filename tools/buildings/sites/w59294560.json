@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "Sidney Sussex, Garden Court library wing",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0008/P8292275.html",
+      "windows": "Cambridge 2000, 29 August 2000. Three sash windows either side of a four-window projection. Two stone urns, a light string course and projecting cornice below shorter attic lights, then a continuous dark glazed storey and steel canopy."
+    },
+    {
+      "name": "View from the Master’s Garden",
+      "source": "https://www.geograph.org.uk/photo/2533060",
+      "windows": "David Purchase, 2 June 2011. The centre pair of attic sashes sit between blank brick panels. Three regular rows of small-pane glazing below the cornice and tall rainwater pipes on either flank."
+    },
+    {
+      "name": "King Street return",
+      "source": "https://www.theedkins.co.uk/jo/walks/mural/mural.htm",
+      "windows": "Jo Edkins, King Street mural installation, February 2026, photograph 17. Tall round-headed stair window between projecting brick piers with stone roundels. The glazed upper strip turns the corner behind the mural."
+    },
+    {
+      "name": "Garden Court foyer",
+      "source": "https://www.sid.cam.ac.uk/sites/default/files/2025-07/guest_handbook.pdf#page=7",
+      "windows": "The 2008 college drawing printed in July 2025 shows the tall stone-headed doorway on the chamfer between the two wings. The college describes this as the main route to Richard Powell Library. https://www.sid.cam.ac.uk/life-sidney/library/access"
+    }
+  ],
+  "issues": [
+    "Woodcock’s 2023 survey, page 12, records brown Luton brick and Portland Whitbed dressings on Garden Court. https://www.esc.cam.ac.uk/files/woodcock2023buildingstones.pdf#page=12",
+    "The 16.2 m eaves and 17.4 m roof enclosure follow the EA estimates. The projection across the garden front is shallow to retain the current walkway. The foyer joinery, short returns, access equipment, corner roof enclosure and the exact spacing behind the mural are estimates. The library destination still uses the existing college approach."
+  ]
+}

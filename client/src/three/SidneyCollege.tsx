@@ -41,11 +41,13 @@ const shops: Face = [
 ]
 const corner: Face = [shops[1], [212.37, -285.62]]
 const cafe: Face = [corner[1], [218.39, -293.81]]
+// Centre the bellcote over the Old Library portal on w147456520.
 const clock: Face = [
-  [193.46, -355.1],
-  [201.73, -342.71],
+  [200.16, -353.91],
+  [209.25, -341.26],
 ]
 const base = frontageLevels({
+  w147456520: [clock],
   w147456522: [gate, returns[1], returns[2]],
   w147456527: [ends[0], returns[0]],
   w147456529: [ends[1], returns[3]],

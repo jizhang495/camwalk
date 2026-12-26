@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Hobson Court, Sussex Street corner",
+      "address": "12 Sussex Street, Cambridge CB1 1PW",
+      "source": "https://www.geograph.org.uk/photo/7662582",
+      "windows": "Mr Ignavy, 1 June 2023. Red brick, dark horizontal courses, two rows of white casements and a curved parapet. The upper pair on Sussex Street has only one corresponding first-floor light. White five-light bays project above the corner and the second Hobson Street display. A brick pier separates the two side windows."
+    },
+    {
+      "name": "Roundhouse",
+      "source": "https://www.geograph.org.uk/photo/8212145",
+      "windows": "Mr Ignavy, 30 October 2025. The ivory fascias carry dark lettering and the number 12 over the recessed corner door. Visible glazed transom grids, a narrow hanging board, lit island and loop pendant. YUK YAK occupies the separate frontage to the left in this photograph."
+    },
+    {
+      "name": "Kitchen showroom displays",
+      "source": "https://roundhousedesign.com/about-us/showrooms/roundhouse-cambridge/",
+      "windows": "The showroom page lists 12 Sussex Street. The 2026 image set shows pale slab tops, dark cabinetry, bronze tap, suspended shelving, open pendant loops and a timber floor."
+    }
+  ],
+  "issues": [
+    "The 2016 King Street appraisal, page 4, describes four storeys and an attic at 12 Sussex Street. Both dated views of this specific corner show a ground-floor shop, two upper floors and a low parapet, matching OSM’s three levels. The model uses the EA 9.7 m wall sample. The EA roof grid places the high 14.8 m readings only along the South Court party wall, modelled as a short raised roof set back behind the shops. https://www.greatercambridgeplanning.org/media/teyn0xkk/king-street.pdf#page=4",
+    "The parapet conceals the roof. The service door, rear elevations, projecting bay depths, shop joinery and positions of the display kitchens are estimates. The separate South Court shopfront on w147456534 retains its existing model and older Millers sign. The Roundhouse destination remains on its existing Sussex Street approach."
+  ]
+}
