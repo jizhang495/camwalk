@@ -31,6 +31,7 @@ import { championId, championRing } from './kingStreetPlan'
 import { churchRing } from './stMartinPlan'
 import { drumRing, toilets } from './commonToiletsPlan'
 import { corner as newSquareCorner, cornerRing } from './newSquarePlan'
+import { graftonCeilings, graftonId, graftonRing } from './graftonPlan'
 
 // The map draws one outline for all storeys. These buildings stand open below
 // or beside an upper floor, so walkers need the outline of the lower walls.
@@ -116,6 +117,8 @@ openRings.set(toilets.id, drumRing)
 // The yard of the Methodist church in Castle Street lies open between hall and church.
 const methodist = points('w166383909')
 if (methodist.length === 10) openRings.set('w166383909', methodistRing(methodist))
+// Shop windows of the Grafton Centre stand behind columns, and its café and north ranges beside their outline.
+if (graftonRing.length) openRings.set(graftonId, graftonRing)
 
 /** Upper storeys and door canopies above open ground, as ceilings for the camera. */
 export const overhead: { roof: Vec2[]; low: number; high: number }[] =
@@ -143,6 +146,8 @@ overhead.push(...teachingCeilings)
 overhead.push(...annsCeilings)
 // The terrace over the loggia of the Bartlam Library beside it.
 overhead.push(...libraryCeilings)
+// The first floor of the Grafton Centre over its columns.
+overhead.push(...graftonCeilings)
 
 // The zinc canopy over the west doors of the Maxwell Centre, and the cheek on
 // each side of it, as modelled in blocks/w390253291.ts.
