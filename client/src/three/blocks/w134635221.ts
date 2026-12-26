@@ -86,7 +86,7 @@ const darkDoor = (mid: number, w: number, to: number, leaves = 1): Item => ({
       )
     for (const y of [o.low + 0.1, to - 0.05]) k.box(o.x, y, z + 0.04, o.w, y < 1 ? 0.2 : 0.1, 0.08, dark)
     k.box(o.x + (leaves > 1 ? 0.12 : o.w * 0.32), o.low + 1.05, z + 0.09, 0.035, 0.4, 0.05, '#b4b8ba')
-    k.box(o.x, o.low - 0.05, -0.06, o.w + 0.1, 0.1, 0.4, '#a7a297')
+    k.box(o.x, o.low - 0.038, -0.06, o.w + 0.1, 0.1, 0.4, '#a7a297')
   },
 })
 const slit = (k: Kit, x: number, y: number) => sheet(k, x - 0.07, x + 0.07, y, y + 0.62, 0.004, '#2c2d2e')

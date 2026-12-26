@@ -202,7 +202,7 @@ function youngStreet(k: Kit, s: Site, { p }: Theatre, under: (q: Vec2) => number
     s,
     inWall(a, b, start),
     inWall(a, b, 14.6),
-    { top: sill, base: floor, ops: ops.filter((o) => o.x < 13.4), seed: 71 },
+    { top: 9.95, base: floor, ops: ops.filter((o) => o.x < 13.4), seed: 71 },
     () =>
       ops
         .filter((o) => o.x < 13.4)
@@ -279,7 +279,7 @@ function lane(k: Kit, s: Site, { p, bow }: Theatre, under: (q: Vec2) => number) 
     inWall(a, b, step),
     b,
     {
-      top: sill,
+      top: 9.95,
       base: floor,
       ops: ops.filter((o) => o.x > step).map((o) => ({ ...o, x: o.x - step })),
       seed: 83,
@@ -337,6 +337,7 @@ function annex(k: Kit, s: Site, { p, back, joint }: Theatre) {
     const [x, z] = inWall(a, b, 0.75, -0.5 - i * 0.46)
     k.ball(x, top + 0.2, z, 0.34, 0.3 + (i % 3) * 0.12, 0.34, ['#5f7a45', '#74884d', '#4f6c42'][i % 3])
   }
+  brickWall(k, s, joint, b, { top: top, base: floor, seed: 99 })
   // End wall of the theatre above the terrace.
   onEdge(k, a, b, (w) => {
     plate(k, 0, w, top - 0.1, 7.1, 0, zinc)
@@ -363,7 +364,7 @@ function ground(k: Kit, s: Site, { p, bow, under, columns }: Theatre) {
     plate(k, 0, w, foot, floor - 0.02, 0, '#35383d')
     for (let y = 0.1; y < floor - 0.1; y += 0.14) k.box(w / 2, y, 0.015, w, 0.05, 0.05, '#454a50', 0.5)
     const n = Math.round(w / 1.3)
-    for (let i = 0; i <= n; i++) k.box((w * i) / n, (foot + floor) / 2, 0.03, 0.09, floor - foot, 0.09, frame)
+    for (let i = 0; i <= n; i++) k.box((w * i) / n, (foot + floor) / 2, 0.02, 0.09, floor - foot, 0.09, frame)
     for (const x of [2.2, 5.4]) {
       const step = s.grade(...inWall(b, c, x, -0.4))
       k.box(x, step + 1.08, 0.05, 1.8, 2.1, 0.05, '#3a3e43')

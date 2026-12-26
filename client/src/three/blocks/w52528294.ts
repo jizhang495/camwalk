@@ -38,7 +38,7 @@ const entrance = (mid: number, w: number, top: number, paint: string, over = 0.3
   deep: 0.14,
   arch: 0.08,
   paint: (k, o) => {
-    door(k, o, { paint, frame: white, over, kind: over ? 'panels' : 'boards' })
+    door(k, { ...o, low: o.low + 0.012 }, { paint, frame: white, over, kind: over ? 'panels' : 'boards' })
     archBricks(k, o, 0.08, coat('gault:#cdbb8c'))
   },
 })
@@ -155,6 +155,7 @@ function house(k: Kit, s: Site) {
     k.box(L + wide / 2, y - 0.12, -e - t * 0.24, wide, 0.09, 0.1, gutter)
   }
   crestTiles(k, at([l - 0.1, h.ridge], top), at([r + 0.1, h.ridge], top))
+  onEdge(k, P([r, b]), P([w.u[0], b]), (x) => panel(k, 0, x, wingEaves - 0.1, northEaves, 0, gault))
   // Roof of the wing, from the back wall of the house.
   const mid = (w.u[0] + r) / 2
   for (const u of [w.u[0], r]) {
@@ -237,6 +238,7 @@ function yard(k: Kit, s: Site) {
         out: Vec2 = [((q[1] - p[1]) / long) * (wall / 2), (-(q[0] - p[0]) / long) * (wall / 2)]
       const [A, B] = [p, q].map(([u, v]): Vec2 => [u + out[0], v + out[1]])
       const foot = Math.min(s.foot(P(A), P(B)), -0.1)
+      onEdge(k, P(B), P([q[0] - out[0], q[1] - out[1]]), (x) => panel(k, 0, x, foot, high - 0.08, 0, gault))
       onEdge(k, P(A), P(B), (x) => {
         panel(k, 0, x, foot, high - 0.08, 0, gault)
         k.box(x / 2, high - 0.04, -wall / 2, x + 0.04, 0.085, wall + 0.07, '#a4936a')

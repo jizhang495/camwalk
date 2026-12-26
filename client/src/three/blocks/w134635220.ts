@@ -30,7 +30,7 @@ const window = (mid: number, w: number, low: number, top: number, parts = 3, arc
   arch,
   paint: (k, o) => {
     lights(k, o, { frame: white, parts, transom: top - low > 1.6 ? low + (top - low) * 0.66 : undefined })
-    sill(k, o, stone)
+    sill(k, { ...o, low: low + 0.012 }, stone)
   },
 })
 const entry = (mid: number, w: number, top: number, tint: string): Item => ({
@@ -39,7 +39,7 @@ const entry = (mid: number, w: number, top: number, tint: string): Item => ({
   top,
   deep: 0.14,
   paint: (k, o) => {
-    door(k, o, { paint: tint, frame: white, kind: 'glazed', over: 0.3 })
+    door(k, { ...o, low: o.low + 0.012 }, { paint: tint, frame: white, kind: 'glazed', over: 0.3 })
     k.box(o.x, top + 0.1, 0.012, w + 0.3, 0.2, 0.04, stone)
   },
 })
@@ -235,6 +235,12 @@ function roofs(k: Kit, s: Site) {
     crest: true,
     ends: [0, 0.1],
     out: 0.18,
+  })
+  // End of the arm above the lean-to.
+  onEdge(k, P([r - 0.29, arm.v[1]]), P([r - 0.29, hall.v[1]]), (w) => {
+    const y = armTop - ((hall.v[1] - arm.ridge) * (armTop - armLow)) / (arm.v[1] - arm.ridge)
+    k.tri([0, annexe - 0.1, 0], [w, 2.85, 0], [w, y, 0], 'gault:#b7a57b')
+    k.tri([0, annexe - 0.1, 0], [w, y, 0], [0, armLow, 0], 'gault:#b7a57b')
   })
   // Lean-to behind the hall.
   slates(

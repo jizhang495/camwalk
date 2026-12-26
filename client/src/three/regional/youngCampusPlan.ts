@@ -192,6 +192,15 @@ if (range) {
   })
   // The camera needs a ceiling, the walker only the walls.
   cover([a, d, c, b], passage.high, passage.high + 4)
+  // The drum of the revolving door to the court.
+  const [e, f] = [p[1], p[2]]
+  solids.push(
+    solidQuad(
+      'young-drum',
+      [inWall(e, f, 4.3, -1.05), inWall(e, f, 6.1, -1.05), inWall(e, f, 6.3), inWall(e, f, 4.1)],
+      2.5
+    )
+  )
   for (const [i, [edge, s]] of chimneys.entries()) {
     const [from, to] = [p[edge], p[edge + 1]]
     solids.push(

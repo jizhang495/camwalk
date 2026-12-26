@@ -128,7 +128,12 @@ export const darkWindow = (
   o: Opening,
   { parts = 1, transom, blind }: { parts?: number; transom?: number; blind?: number } = {}
 ) => {
-  lights(k, o, { frame, parts, transom, glass: room(o.x * 1.7 + o.low) })
+  const { x, w, low, top } = o
+  lights(
+    k,
+    { ...o, x, w: w - 0.008, low: low + 0.004, top: top - 0.004 },
+    { frame, parts, transom, glass: room(x * 1.7 + low) }
+  )
   if (blind)
     sheet(
       k,

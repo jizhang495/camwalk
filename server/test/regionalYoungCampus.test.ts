@@ -74,8 +74,8 @@ function measure(model: BuildingDetail) {
 
 test('The university buildings and their neighbours have their surveyed heights and keep to their budgets', (t) => {
   for (const [model, most, low, high] of [
-    [newStreet, 60000, 9, 13],
-    [theatre, 40000, 7.5, 12],
+    [newStreet, 60000, 13.8, 15.2],
+    [theatre, 40000, 15.1, 16.2],
     [schoolModel, 25000, 7, 7.8],
     [nurseryModel, 25000, 6, 7],
     [albertModel, 25000, 8.8, 9.8],
