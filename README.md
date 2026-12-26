@@ -10,7 +10,7 @@ See [Releasing CamWalk](deploy/README.md) for pull request checks, one-time prod
 
 ## Run locally
 
-Use Node.js 22 LTS and npm. Run these commands from the repository root.
+Use Node.js 22.15 or later and npm. Run these commands from the repository root.
 
 ```sh
 npm ci

@@ -4,7 +4,7 @@ Use this guide with the [regional brief](../../docs/tasks/region.md), [street gr
 
 ## Choose one batch
 
-On the published base, use Node 22 and `npm ci`. From the repository root run
+On the published base, use Node.js 22.15 or later and `npm ci`. From the repository root run
 
 ```sh
 npm run districts
