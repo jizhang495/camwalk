@@ -9,6 +9,8 @@ import type { StreetStudy } from '../streetStudies'
 // https://www.greatercambridgeplanning.org/media/3q2l5vvm/suburbs-and-approaches-hills-road.pdf (2012)
 // December 2026 OSM plans and EA regional heights. The other house types,
 // gardens, materials, stacks and divisions by rear wings are estimates.
+// Follow the modelled outer edge of the cycle strip or footway. The verge
+// narrows briefly at the Hartington Grove crossing.
 const road = 'w566807933'
 const red = 'brick:#9d5644'
 const tile = 'plain:#854939'
@@ -18,7 +20,7 @@ export default {
       type: 'stoneBayVilla',
       road,
       footway: 8.4,
-      crossing: 8.13,
+      crossing: 6.13,
       edge: 7,
       eaves: 7.7,
       ridge: 9.8,
@@ -52,7 +54,7 @@ export default {
       type: 'battlementVilla',
       road,
       footway: 8.35,
-      crossing: 8.15,
+      crossing: 6.1,
       edge: 7,
       eaves: 7.7,
       ridge: 9.9,
@@ -98,7 +100,7 @@ export default {
       type: 'stoneBayRow',
       road,
       footway: 8.31,
-      crossing: 8.08,
+      crossing: 6.13,
       edge: 21,
       eaves: 6.4,
       ridge: 9,
@@ -128,8 +130,8 @@ export default {
           {
             at: [6.11, 11.98, 17.88, 23.48, 29.32, 34.82, 40.18, 46.34],
             each: {
-              0: { garden: 'privet', paint: '#394549' },
-              1: { drive: 'none', paving: 'tiles', paint: '#84392e' },
+              0: { garden: 'privet', paint: '#394549', crossing: 6.23 },
+              1: { drive: 'none', paving: 'tiles', paint: '#84392e', crossing: 6.2 },
               2: { garden: 'hedge', loft: ['light'], paint: '#3c4b39' },
               3: { paint: '#394d63', bay: { top: 'parapet' } },
               4: { garden: 'rail', paint: '#444946', drive: 'none', paving: 'tiles' },
@@ -156,7 +158,7 @@ export default {
       type: 'stoneBayVilla',
       road,
       footway: 8.31,
-      crossing: 8.08,
+      crossing: 6.13,
       edge: 7,
       eaves: 7.1,
       ridge: 9.2,

@@ -393,6 +393,7 @@ export default {
     yield
     gardenWall(k, southWall, 0.85, red, stone)
     hedge(k, southHedge, 1.36, 0.55, '#4e6437')
-    pave(k, [b(0.674, -12.64), b(2.34, -12.64), b(2.34, 0.02), b(0.674, 0.02)], 0.032, 'stone:#b6a78f')
+    // Continue across the estimated verge to the edge of the cycle strip.
+    pave(k, [b(0.674, -14.64), b(2.34, -14.64), b(2.34, 0.02), b(0.674, 0.02)], 0.032, 'stone:#b6a78f')
   },
 } satisfies Place

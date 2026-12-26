@@ -8,7 +8,8 @@ import type { StreetStudy } from '../streetStudies'
 // https://cam-pgmc.ac.uk/storage/files/pages/05437da5e900b3a0c2eaab45cde0796451336091.pdf
 // 16 December 2026 OSM footprints, surveyed EA range for East House.
 // Lodge heights and assignment of the two roof shapes are estimates.
-// Keep the mapped path in front of both lodges completely open.
+// Keep the mapped approach clear. The first path crosses the estimated
+// verge to the cycle strip. The second meets the approach directly.
 export default {
   homes: [
     {
@@ -37,6 +38,7 @@ export default {
           'L',
           {
             edge: 1,
+            crossing: 7.06,
             ridges: 'across',
             roof: 'gable',
             paint: '#334847',

@@ -32,7 +32,10 @@ export default {
       'w172294669',
       'store',
       {
-        front: 3,
+        // Only 0.8 m between the long walls. Keep the service entrance
+        // and louvred doors on the open south yard. The path is estimated
+        // around the gault range to the private drive. No known car access.
+        front: 0,
         eaves: 2.87,
         ridge: 4.71,
         roof: 'gable',
@@ -41,8 +44,17 @@ export default {
         glazing: 'top',
         frame: '#e4e1d1',
         door: '#51473e',
-        garageDoor: '#556453',
-        walls: { 1: ['G'], 3: ['GdWw'], 4: ['ww'], 5: ['wsw'], 7: ['sw'] },
+        walls: { 0: ['LdW'], 1: ['ws'], 3: ['ssnw'], 4: ['ww'], 5: ['wsw'], 7: ['sw'] },
+        paths: [
+          [
+            [3.25, 0],
+            [3.25, -3.45],
+            [3.79, -5.46],
+            [5.26, -6.93],
+            [7.27, -7.47],
+            [22.42, -7.47],
+          ],
+        ],
         bars: [
           { edge: 3, deep: 6.28 },
           { edge: 1, deep: 6.84, more: [0, 4.34], ridge: 4.29 },

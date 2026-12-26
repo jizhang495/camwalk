@@ -51,12 +51,13 @@ export default {
       ridge: 9,
       depth: 9.45,
       footway: 4.68,
-      crossing: 4.43,
+      crossing: 4.19,
       rear: [5.33, 6.76, 'shed'],
       garden: 'privet',
       homes: [
         ['w172167190', 'R', { paint: blue, piers: 'cap' }],
-        ['w176957761', 'L', { paint: '#76342e', loft: ['light'] }],
+        // On the bend the back of the footway runs obliquely to the gate.
+        ['w176957761', 'L', { paint: '#76342e', loft: ['light'], crossing: 3.87 }],
       ],
     },
     {

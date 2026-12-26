@@ -9,6 +9,8 @@ import type { StreetStudy } from '../streetStudies'
 // the northern half of the last pair has no roof fit. Colours, sashes,
 // bays, garden openings and rear roof shapes are estimates. No. 175 on
 // the corner has its own model in places/hillsRoadCorners.
+// Extend paths to the nearer of the modelled pavement and cycle strip.
+// Crossings vary with the estimated verge width south of the junction.
 const road = 'w566807933'
 const red = 'brick:#984f3c'
 export default {
@@ -17,7 +19,7 @@ export default {
       type: 'battlementVilla',
       road,
       footway: 8.48,
-      crossing: 8.17,
+      crossing: 6.13,
       edge: 7,
       eaves: 8.5,
       ridge: 10.5,
@@ -49,7 +51,7 @@ export default {
       type: 'gabledVilla',
       road,
       footway: 8.48,
-      crossing: 8.17,
+      crossing: 6.13,
       edge: 5,
       eaves: 6.5,
       ridge: 10.1,
@@ -93,7 +95,7 @@ export default {
       type: 'tiledSemi',
       road,
       footway: 8.38,
-      crossing: 8.14,
+      crossing: 6.27,
       edge: 5,
       eaves: 5.6,
       ridge: 7.4,
@@ -116,7 +118,7 @@ export default {
       type: 'battlementVilla',
       road,
       footway: 8.38,
-      crossing: 8.14,
+      crossing: 6.15,
       edge: 3,
       eaves: 6.7,
       ridge: 8.8,

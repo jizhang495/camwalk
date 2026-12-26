@@ -7,7 +7,8 @@ import type { StreetStudy } from '../streetStudies'
 // December 2026 OSM plans and EA regional height survey. Continue the
 // southern half's roof over the pair. The large house to the south has
 // no height fit. Its hip, the smaller front lodge and all doors, colours,
-// gardens and side returns are estimates. Keep the lane itself unaltered.
+// gardens and side returns are estimates. Carry the paths to the edge of
+// the mapped cycle strip. Keep the lane itself unaltered.
 const road = 'w566807933'
 const red = 'brick:#965641'
 export default {
@@ -16,7 +17,7 @@ export default {
       type: 'stoneBayVilla',
       road,
       footway: 8.58,
-      crossing: 8.29,
+      crossing: 6.7,
       floors: 3,
       eaves: 8,
       ridge: 10.6,
@@ -49,11 +50,12 @@ export default {
       piers: 'cap',
       homes: [
         ['w178352224', 'C', { edge: 1, paint: '#5d3b35' }],
-        ['w178352225', 'C', { edge: 3, paint: '#2b484b', garden: 'rail' }],
+        ['w178352225', 'C', { edge: 3, paint: '#2b484b', garden: 'rail', crossing: 6.64 }],
       ],
     },
     // The eastern building stands 12 m in front of the larger one.
-    // Stop the latter's garden in the forecourt behind it.
+    // Retain the beds in the forecourt, with a narrow gravel walk through
+    // the gap north of the lodge. Estimate the alignment from both plots.
     {
       type: 'flatFront',
       road,
@@ -88,6 +90,8 @@ export default {
       band: 'gault:#d1bc8e',
       garden: 'beds',
       plot: 8.2,
+      footway: 18.78,
+      crossing: 6.1,
       drive: 'none',
       paving: 'gravel',
       homes: [['w172139018', 'C', { paint: '#3f4441' }]],
@@ -96,7 +100,7 @@ export default {
       type: 'flatFront',
       road,
       edge: 1,
-      footway: 8.47,
+      footway: 6.57,
       eaves: 5.7,
       ridge: 7.1,
       roof: 'hip',

@@ -141,13 +141,14 @@ export default {
     // alignment follows the party walls and the EA profiles. OSM gives two
     // full floors plus roof rooms north of the entrance. Sash proportions,
     // dormers and garden walls follow the nearby buildings in the city's
-    // 2012 appraisal. No tenant is assumed.
+    // 2012 appraisal. Carry the paths over the estimated verge to the
+    // modelled Hills Road pavement. No tenant is assumed.
     // https://www.greatercambridgeplanning.org/media/3q2l5vvm/suburbs-and-approaches-hills-road.pdf
     {
       type: 'battlementVilla',
       road: 'w566807933',
       footway: 8.36,
-      crossing: 8.12,
+      crossing: 6.13,
       edge: 5,
       eaves: 6.06,
       ridge: 8.46,
@@ -172,7 +173,7 @@ export default {
       type: 'tallTownRow',
       road: 'w566807933',
       footway: 8.35,
-      crossing: 8.1,
+      crossing: 6.13,
       edge: 3,
       eaves: 9.85,
       ridge: 12.1,
