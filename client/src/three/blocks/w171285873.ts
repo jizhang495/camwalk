@@ -1,6 +1,7 @@
-import { brandon, brandonBrick, brandonEaves } from '../regional/brandonCourt'
+import { brandon, brandonBrick, brandonEaves, riser } from '../regional/brandonCourt'
 import { axes } from '../regional/quaysidePlan'
-import { scanOf } from '../regional/tramYardParts'
+import { scanOf, walling } from '../regional/tramYardParts'
+import { along } from '../regional/wallFrame'
 import type { BuildingDetail } from './types'
 
 // 38 to 49 Brandon Court, between Prospect Row and Adam and Eve Street. Two
@@ -18,10 +19,27 @@ const model: BuildingDetail = {
   mass(k, site) {
     const p = site.points
     if (p.length !== 14) return false
+    const f = axes(p[13], p[0]),
+      head = brandonEaves - 0.05,
+      under = brandonEaves + 0.53
+    // The long roof runs on over the recess at the east corner, whose walls reach up to it.
+    riser(k, f, [23.25, 1.8], [26.15, 1.8], head, under)
+    along(k, p[0], p[1], (w) =>
+      walling(
+        k,
+        [
+          [0, head],
+          [w, head],
+          [w, under],
+          [0, brandonEaves],
+        ],
+        brandonBrick
+      )
+    )
     brandon(
       k,
       site,
-      axes(p[13], p[0]),
+      f,
       [
         [[0, 0, 28.03, 9.14], 's'],
         [[26.17, -1.92, 34.15, 11.6], 'd'],
