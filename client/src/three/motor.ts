@@ -125,8 +125,8 @@ export function pedestrian(world: World) {
         velocity = jumpSpeed
         jumpHoldTime = jump === 'variable' ? 0 : undefined
       }
-      // The first part of the jump uses the normal arc. Holding the controller
-      // button past a tap reduces gravity for a short part of the ascent.
+      // The first part of the jump uses the normal arc. Holding jump
+      // past a tap reduces gravity for a short part of the ascent.
       let boostTime = 0
       if (jumpHoldTime !== undefined) {
         if (held && velocity > 0 && jumpHoldTime < jumpBoostEnd) {

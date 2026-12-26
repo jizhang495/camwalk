@@ -242,17 +242,19 @@ test('the left face button charges the three Rizz ranges and casts only when rel
   assert.equal(read(4800).castRizz, undefined)
 })
 
-test('a controller tap matches the normal jump and a longer hold raises the apex', async () => {
+test('tap and hold heights stay consistent at rest, walking and sprinting', async () => {
   await R.init()
   const world = new R.World({ x: 0, y: -20, z: 0 })
   const pose = spawn('centre', 0)
   const floor = terrainHeight(pose.x, pose.z)
-  world.createCollider(R.ColliderDesc.cuboid(4, 0.1, 4).setTranslation(pose.x, floor - 0.1, pose.z))
+  const x = pose.x
+  world.createCollider(R.ColliderDesc.cuboid(24, 0.1, 4).setTranslation(x, floor - 0.1, pose.z))
   const player = world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased())
   const capsule = world.createCollider(R.ColliderDesc.capsule(halfHeight, radius), player)
   const motor = pedestrian(world)
   try {
-    function peak(jump: true | 'variable', heldSteps: number) {
+    function peak(jump: true | 'variable', heldSteps: number, speed = 0) {
+      pose.x = x
       pose.y = floor
       motor.place(player, pose)
       for (let i = 0; i < 5; i++) {
@@ -262,20 +264,27 @@ test('a controller tap matches the normal jump and a longer hold raises the apex
       const start = pose.y
       let highest = start
       for (let i = 0; i < 90; i++) {
-        motor.move(player, capsule, pose, 0, 0, i === 0 && jump, i < heldSteps)
+        motor.move(player, capsule, pose, speed, 0, i === 0 && jump, i < heldSteps)
         world.step()
         highest = Math.max(highest, pose.y)
         if (i > 60) assert(Math.abs(pose.y - start) < 0.03, 'Holding jump must not bounce on landing')
       }
+      // The landing contact can shorten a stride by one tick.
+      assert(Math.abs(pose.x - x - 90 * world.timestep * speed) < speed * world.timestep + 0.01)
       return highest - start
     }
     const hop = peak('variable', 1)
     const medium = peak('variable', 10)
     const full = peak('variable', 90)
-    assert.equal(hop, peak(true, 1), 'A controller tap matches the previous full jump')
+    assert.equal(hop, peak(true, 1), 'A tap matches the previous full jump')
     assert.equal(hop, peak('variable', 5), 'A short press still counts as a tap')
     assert(hop < medium && medium < full)
     assert(full >= hop + 0.4)
+    for (const speed of [4, 6.4, 12.8]) {
+      assert(Math.abs(peak('variable', 0, speed) - hop) < 0.01, 'Tap released before the first tick')
+      assert(Math.abs(peak('variable', 10, speed) - medium) < 0.01)
+      assert(Math.abs(peak('variable', 90, speed) - full) < 0.01)
+    }
   } finally {
     motor.dispose()
     world.free()

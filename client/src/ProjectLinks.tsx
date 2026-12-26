@@ -102,8 +102,8 @@ export function HelpDialog({ close, exclusive }: { close: () => void; exclusive?
               there.
             </p>
             <p>
-              Use <strong>WASD</strong> to walk, arrows to look, <strong>Shift</strong> to speed up and{' '}
-              <strong>Space</strong> to jump.
+              Use <strong>WASD</strong> to walk, arrows to look and <strong>Shift</strong> to speed up. Tap{' '}
+              <strong>Space</strong> or the touchscreen jump button to hop. Hold either to jump higher.
             </p>
             <p>
               Scroll the mouse wheel to zoom. Middle-click or press <strong>0</strong> to reset. Use the gear

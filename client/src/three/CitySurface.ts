@@ -35,11 +35,13 @@ import {
   millPavingLevel,
   millStair,
   millStairPoint,
+  southPier,
   terrainHeight,
 } from '@camwalk/shared'
 import { terrainMesh, fieldDescriptor, type TerrainField } from './terrainMesh'
 import { eachPavementTriangle } from './pavementHeight'
 import { walkHeight } from './walkHeight'
+import { radius } from './motor'
 import { waterBoundary } from './waterBoundary'
 import { forEachRegionalDeck, placedWays, regionalDeck, regionalDeckHeight } from './regional/bridgeDecks'
 import { overhead, tallWalls } from './regional/openings'
@@ -165,6 +167,14 @@ export function collisionTrimesh(fields?: TerrainField[]) {
   const bankFaces = meshBuffer(Uint32Array, new Uint32Array(0))
   const cityMesh = { points: p, indices: faces }
   const bankMesh = fields ? { points: bankVertices, indices: bankFaces } : cityMesh
+  // A held jump lifts the soles 1.29 m. Keep the lower sphere (32 cm)
+  // and autostep (29 cm) clear of the top, with room for kerbs and grade.
+  // Only the walker needs these extensions. Camera and shore sweeps ignore sensors.
+  const jumpGuard = 2.2
+  const guards = {
+    points: meshBuffer(Float32Array, new Float32Array(0)),
+    indices: meshBuffer(Uint32Array, new Uint32Array(0)),
+  }
   function quadFaces(a: number, b: number, c: number, d: number, indices = faces) {
     indices.push(a, b, c)
     indices.push(a, c, d)
@@ -177,24 +187,33 @@ export function collisionTrimesh(fields?: TerrainField[]) {
     p.push(d[0], hi, d[1])
     quadFaces(n, n + 1, n + 2, n + 3)
   }
-  function absoluteWall(a: Vec2, b: Vec2, h: number, base = -0.25, endHeight = h, endBase = base) {
+  function absoluteWall(
+    a: Vec2,
+    b: Vec2,
+    h: number,
+    base = -0.25,
+    endHeight = h,
+    endBase = base,
+    { points, indices } = cityMesh
+  ) {
     if (length(a, b) <= 0.004) return
-    const n = p.length / 3
-    p.push(a[0], base, a[1])
-    p.push(b[0], endBase, b[1])
-    p.push(b[0], endHeight, b[1])
-    p.push(a[0], h, a[1])
-    quadFaces(n, n + 1, n + 2, n + 3)
-  }
-  function landingGuard(a: Vec2, b: Vec2, height: number) {
-    if (length(a, b) <= 0.004) return
-    const { points, indices } = bankMesh
     const n = points.length / 3
-    points.push(a[0], -0.25, a[1])
-    points.push(b[0], -0.25, b[1])
-    points.push(b[0], height, b[1])
-    points.push(a[0], height, a[1])
+    points.push(a[0], base, a[1])
+    points.push(b[0], endBase, b[1])
+    points.push(b[0], endHeight, b[1])
+    points.push(a[0], h, a[1])
     quadFaces(n, n + 1, n + 2, n + 3, indices)
+  }
+  function guardWall(a: Vec2, b: Vec2, top: number, base: number, end = base) {
+    absoluteWall(a, b, top, base, top, end, guards)
+  }
+  // From the upper pavement a sprint can reach the bottom of a stair
+  // or the far edge of the landing. Guard both from the same elevation.
+  function landingRail(top: number, mesh = cityMesh) {
+    return (a: Vec2, b: Vec2, h = 1.6, end = h) => {
+      absoluteWall(a, b, h, -0.25, end, -0.25, mesh)
+      guardWall(a, b, top, h, end)
+    }
   }
   // Keep the bottom buried along rising streets. Split long fences so
   // they follow a change of grade between their mapped endpoints.
@@ -204,6 +223,7 @@ export function collisionTrimesh(fields?: TerrainField[]) {
     h: number,
     base = -0.25,
     spacing: number | 'terrain' = 8,
+    guard = false,
     { points, indices } = cityMesh
   ) {
     const len = length(a, b)
@@ -216,6 +236,16 @@ export function collisionTrimesh(fields?: TerrainField[]) {
       points.push(x, y + base, z)
       points.push(x, y + h, z)
       if (t > 0) quadFaces(n - 2, n, n + 1, n - 1, indices)
+      if (guard && h < jumpGuard) {
+        // A bank or railway fence can pass beneath another walkable deck.
+        const deck = regionalDeckHeight(x, z)
+        const top =
+          deck !== undefined && deck > y + h + 0.1 ? Math.min(y + jumpGuard, deck - 0.1) : y + jumpGuard
+        const i = guards.points.length / 3
+        guards.points.push(x, y + h, z)
+        guards.points.push(x, top, z)
+        if (t > 0) quadFaces(i - 2, i, i + 1, i - 1, guards.indices)
+      }
     }
     post(0)
     if (spacing === 'terrain') {
@@ -226,14 +256,15 @@ export function collisionTrimesh(fields?: TerrainField[]) {
     }
     post(1)
   }
-  function loop(points: Vec2[], height: number, base?: number) {
-    for (const [i, a] of points.entries()) wall(a, points[(i + 1) % points.length], height, base)
+  function fence(a: Vec2, b: Vec2, height: number, spacing: number | 'terrain' = 8) {
+    wall(a, b, height, -0.25, spacing, true)
   }
-  // Clear the maximum jump (0.84 m) plus the controller's autostep
-  // allowance (0.29 m) while leaving sight lines over the rails clear.
+  function loop(points: Vec2[], height: number, guard = false) {
+    for (const [i, a] of points.entries()) wall(a, points[(i + 1) % points.length], height, -0.25, 8, guard)
+  }
   // Slender triangles can lose a capsule contact immediately above
   // their internal diagonal. Keep the aspect ratio close to one.
-  for (const [a, b] of perimeter) wall(a, b, 1.25, -1.25, 3)
+  for (const [a, b] of perimeter) wall(a, b, 1.25, -1.25, 3, true)
   // Reuse each vertex for adjacent faces, including detached arcade piers.
   // Sweeps can miss a thin triangle across a long facade. Split only long
   // walls, interpolating their original top and bottom without changing grade.
@@ -281,18 +312,12 @@ export function collisionTrimesh(fields?: TerrainField[]) {
     f.holes?.forEach((ring) => regionalRing(ring))
     stationPiers.get(f)?.forEach((ring) => regionalRing(ring))
   }
-  const stairGuards: number[] = []
-  // These faces constrain the controller. Camera queries ignore sensors.
-  function guardWall([x, z]: Vec2, [u, v]: Vec2, top: number, base: number, end = base) {
-    stairGuards.push(x, base, z, u, end, v, u, top, v)
-    stairGuards.push(x, base, z, u, top, v, x, top, z)
-  }
   // The steps on these closed facades are too shallow for the capsule
   // to settle on. Keep its centre clear while the camera looks over them.
   for (const { points } of closedSteps) {
     const [a, , c] = points
     const y = walkHeight((a[0] + c[0]) / 2, (a[1] + c[1]) / 2)
-    points.forEach((p, i) => guardWall(p, points[(i + 1) % 4], y + 1.25, y - 0.25))
+    points.forEach((p, i) => guardWall(p, points[(i + 1) % 4], y + jumpGuard, y - 0.25))
   }
   for (const f of regionalFurniture) {
     const { points, height } = f
@@ -305,9 +330,9 @@ export function collisionTrimesh(fields?: TerrainField[]) {
     quad(d, c, b, a, y + height, y + height)
   }
   for (const reserve of region.railReserves) {
-    for (const ring of [reserve.points, ...(reserve.holes ?? [])]) loop(ring, 1.35)
+    for (const ring of [reserve.points, ...(reserve.holes ?? [])]) loop(ring, 1.35, true)
   }
-  for (const [a, b] of railFenceJoins) wall(a, b, 1.35)
+  for (const [a, b] of railFenceJoins) fence(a, b, 1.35)
   function shelter(roof: Vec2[], low: number, high: number) {
     if (roof.length === 4) {
       const [a, b, c, d] = roof
@@ -374,6 +399,14 @@ export function collisionTrimesh(fields?: TerrainField[]) {
       if (walk) {
         loop(walk.lower, walk.clearance)
         for (const [i, p] of ring.entries()) wall(p, ring[(i + 1) % ring.length], h, walk.clearance)
+        // The upper storey spans the passage. A held jump can reach its
+        // underside even in the middle, well clear of the portal walls.
+        const ceiling = foundationLevel(f) + walk.clearance
+        const corners = ring.map(([x, z]) => new THREE.Vector2(x, z))
+        const triangles = THREE.ShapeUtils.triangulateShape(corners, [])
+        const first = p.length / 3
+        for (const { x, y: z } of corners) p.push(x, ceiling, z)
+        for (const [a, b, c] of triangles) faces.push(first + a, first + b, first + c)
         continue
       }
       if (f.id === gibbsId) {
@@ -432,8 +465,9 @@ export function collisionTrimesh(fields?: TerrainField[]) {
   // These island crossings and the riverside walkway follow the ground, so they have no deck walls.
   // Carry each handrail along both stair flights. At the bend allow another
   // 18 cm for a capsule turning the corner in the narrow path.
+  const crossings = ['w143469267', 'w143469277', 'w143469285', 'w143469289', 'w32277763']
   for (const f of region.roads) {
-    if (!riversideWalk(f) && !['w143469267', 'w143469277', 'w143469285', 'w143469289'].includes(f.id)) continue
+    if (!riversideWalk(f) && !crossings.includes(f.id)) continue
     for (let i = 0; i + 1 < f.points.length; i++) {
       if (regionalDeck(f, i)) continue
       const { point, half, d } = roadSection(f, i)
@@ -443,17 +477,17 @@ export function collisionTrimesh(fields?: TerrainField[]) {
         if (!limits) continue
         const [x, , z] = point(limits[0], side * offset, 0)
         const [u, , v] = point(limits[1], side * offset, 0)
-        wall([x, z], [u, v], 1.5, -0.25, riversideWalk(f) ? 'terrain' : 8)
+        fence([x, z], [u, v], 1.5, riversideWalk(f) ? 'terrain' : 8)
       }
     }
   }
   // The causeway rail crosses a series of shallow dips. Its collision
   // edge follows every change of grade, including near the end posts.
-  for (const [a, b] of rails) wall(a, b, railTop, -0.25, 'terrain')
-  for (const [a, b] of hostelSlip.rails) wall(a, b, 0.93, -0.25, 'terrain')
-  wall(...xuFence, 1.23)
-  wall(...parsonsGate, parsonsGateHeight)
-  for (const line of channels) for (let i = 1; i < line.length; i++) wall(line[i - 1], line[i], 0.97)
+  for (const [a, b] of rails) fence(a, b, railTop, 'terrain')
+  for (const [a, b] of hostelSlip.rails) fence(a, b, 0.93, 'terrain')
+  fence(...xuFence, 1.23)
+  fence(...parsonsGate, parsonsGateHeight)
+  for (const line of channels) for (let i = 1; i < line.length; i++) fence(line[i - 1], line[i], 0.97)
   for (const f of city.walls.filter(visibleWall)) {
     if (f === nevileGate) {
       loop(collisionRing(f), 3.94)
@@ -473,15 +507,20 @@ export function collisionTrimesh(fields?: TerrainField[]) {
         const next: Vec2 = [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]
         const end = h + t * rise
         absoluteWall(prev, next, top, top - 1, end, end - 1)
-        guardWall(prev, next, Math.max(top, end) + 0.76, top, end)
+        guardWall(prev, next, Math.max(top, end) - johnsCoping.top + jumpGuard, top, end)
         prev = next
         top = end
       }
       continue
     }
     const low = f.id === 'w95406723' || f.id === 'w95406726'
-    const height = f.id === 'w166139327' ? 4.2 : low ? 0.62 : 1.48
-    for (let i = 1; i < f.points.length; i++) wall(f.points[i - 1], f.points[i], height)
+    // The bike racks provide an elevated takeoff beside the high brick
+    // enclosures on Hobson Street. Match the coping modelled in EastPaving.
+    const hobson = ['w147488061', 'w147488079', 'w147488083'].includes(f.id)
+    const height = f.id === 'w166139327' ? 4.2 : hobson ? 3.05 : low ? 0.62 : 1.48
+    // The two low King's Parade walls can still be hopped in both directions.
+    const segment = low ? wall : fence
+    for (let i = 1; i < f.points.length; i++) segment(f.points[i - 1], f.points[i], height)
     // The centreline stops the player at the Granta Place rail, but a
     // low camera reaches the coping first. Follow both plinth faces.
     if (f.id === grantaPlinth.id) {
@@ -496,19 +535,21 @@ export function collisionTrimesh(fields?: TerrainField[]) {
       }
     }
   }
-  // A downhill jump puts even the centre of the capsule's lower
-  // sphere above a 1.15 m rail. Continue the bank guard at its full
-  // height across each span, below standing eye level.
+  // A downhill sprint can reach the abutment from the crown of the arch.
+  // Extend the guard from the crown across the span and its bank aprons.
   const bridgeRail = 1.5
   for (const f of bridges) {
     if (!raised(f)) continue
-    const { soffit } = bridgeSection(f)
+    const { soffit, top } = bridgeSection(f)
+    const guard = Math.max(...top) + jumpGuard
     const apron = bankApron(f)
     if (apron) {
       const { a, b, c, d, y, end } = apron
       quad(a, b, c, d, y, end)
       absoluteWall(a, d, y + bridgeRail, -0.25, end + bridgeRail)
       absoluteWall(b, c, y + bridgeRail, -0.25, end + bridgeRail)
+      guardWall(a, d, guard, y + bridgeRail, end + bridgeRail)
+      guardWall(b, c, guard, y + bridgeRail, end + bridgeRail)
     }
     deck(f, (a, b, c, d, l, h, t, u) => {
       quad(a, b, c, d, l, h)
@@ -531,6 +572,7 @@ export function collisionTrimesh(fields?: TerrainField[]) {
           h + rail,
           approach ? terrainHeight(...end) - 0.25 : soffit(u)
         )
+        if (!approach) guardWall(start, end, guard, l + rail, h + rail)
       }
     })
   }
@@ -556,27 +598,14 @@ export function collisionTrimesh(fields?: TerrainField[]) {
       const start = corners[i],
         end = corners[j]
       absoluteWall([start[0], start[2]], [end[0], end[2]], start[1] + rail, under[i], end[1] + rail, under[j])
-      // A raised square has flights on several sides. A jump from the top of one
-      // passes well above the rails of its landing and of the ramp beside it.
-      if (placedWays.has(way.id) && !cover)
-        guardWall(
-          [start[0], start[2]],
-          [end[0], end[2]],
-          Math.max(start[1], end[1]) + rail + 3,
-          start[1] + rail,
-          end[1] + rail
-        )
-      // A downhill jump can clear a descending handrail. Guard flights
-      // at the water and beside the retaining wall on Hills Road.
-      if (way.tags.highway === 'steps') {
-        const [low, high] = start[1] < end[1] ? [start, end] : [end, start]
-        const wet = onWater(low[0], low[2], 0)
-        if (high[1] > low[1] + 0.01 && (wet || way.id === 'w108856416')) {
-          const top = high[1] + rail
-          stairGuards.push(high[0], top, high[2], low[0], low[1] + rail, low[2], low[0], top, low[2])
-          if (wet) wetSteps.push({ foot: [low[0], low[2]], top })
-        }
-      }
+      if (cover) return
+      // Keep the high end of each flight guarded all the way down. A
+      // raised square also has higher flights beside its lower landings.
+      const [low, high] = start[1] < end[1] ? [start, end] : [end, start]
+      const top = high[1] + jumpGuard + (placedWays.has(way.id) ? 3 : 0)
+      guardWall([start[0], start[2]], [end[0], end[2]], top, start[1] + rail, end[1] + rail)
+      if (way.tags.highway === 'steps' && high[1] > low[1] + 0.01 && onWater(low[0], low[2], 0))
+        wetSteps.push({ foot: [low[0], low[2]], top })
     }
     if (rails & 1) edge(0, 3)
     if (rails & 2) edge(1, 2)
@@ -586,7 +615,8 @@ export function collisionTrimesh(fields?: TerrainField[]) {
   // on every riser when descending to the Anchor landing.
   const { side, rise, foot } = anchorSteps
   quad(side(-1, 0), side(1, 0), side(1, 1), side(-1, 1), rise, foot)
-  for (const s of [-1, 1]) absoluteWall(side(s, 0), side(s, 1), rise + 0.95, -0.25, foot + 0.95)
+  const anchorRail = landingRail(rise + jumpGuard)
+  for (const s of [-1, 1]) anchorRail(side(s, 0), side(s, 1), rise + 0.95, foot + 0.95)
   // A circular cut around the centreline endpoint also removes the
   // bank behind the parapet at King's. Cut only across the real deck
   // width. Allow 25 cm along the span for survey skew and sample error
@@ -639,13 +669,16 @@ export function collisionTrimesh(fields?: TerrainField[]) {
   }
   function bank(a: Vec2, b: Vec2) {
     if (length(a, b) <= 0.004) return
-    wall(a, b, 1.5, -0.25, 8, bankMesh)
+    // At steep banks (notably r1943297 by the Mill), a single chord
+    // can lie below the crest of the bank between its surveyed ends.
+    const steep = Math.abs(terrainHeight(...a) - terrainHeight(...b)) > 0.5
+    wall(a, b, 1.5, -0.25, steep ? 'terrain' : 8, true, bankMesh)
     // A running jump can carry beyond the last tread before landing.
     // Continue the same controller-only guard over the adjoining bank.
     for (const { foot, top } of wetSteps) {
       if (nearest(...foot, a, b) > 1) continue
-      const h = terrainHeight(...a) + 1.5,
-        k = terrainHeight(...b) + 1.5
+      const h = terrainHeight(...a) + jumpGuard,
+        k = terrainHeight(...b) + jumpGuard
       guardWall(a, b, top, h, k)
     }
   }
@@ -668,7 +701,7 @@ export function collisionTrimesh(fields?: TerrainField[]) {
   const south = millStairPoint(top, -half)
   const north = millStairPoint(top, half)
   quad(south, north, b, a, apron, height)
-  const guard = apron + 1.5
+  const guard = apron + jumpGuard
   // Fill the retained upper pavement back to the carriageway.
   const paved = ([x, z]: Vec2) => p.vertex([x, millPavingLevel(z), z])
   for (const [a, b, c] of millPavement) faces.push(paved(a), paved(b), paved(c))
@@ -680,10 +713,7 @@ export function collisionTrimesh(fields?: TerrainField[]) {
   quad(corner, outside, inside, hatch, height, height)
   // A sprint jump from the top of the stair can clear both rails of
   // the hire walk. Leave the camera free to look out over the water.
-  function millRail(a: Vec2, b: Vec2, h = 1.6, end = h) {
-    absoluteWall(a, b, h, -0.25, end)
-    guardWall(a, b, guard, h, end)
-  }
+  const millRail = landingRail(guard)
   // Let the arm see over the coping on the stairs and street.
   for (const line of [...millCheeks, millOfficeWall]) {
     for (let i = 1; i < line.length; i++) {
@@ -730,8 +760,7 @@ export function collisionTrimesh(fields?: TerrainField[]) {
   millRail(millPoint(0, 0), left(0))
   millRail(right(0), millPoint(end, 0))
   for (const a of [0, end]) millRail(millPoint(a, 0), millPoint(a, edge))
-  landingGuard(millPoint(0, edge), millPoint(end, edge), 1.6)
-  guardWall(millPoint(0, edge), millPoint(end, edge), guard, 1.6)
+  landingRail(guard, bankMesh)(millPoint(0, edge), millPoint(end, edge))
 
   // The pub doorway stays at street level. The lower paved terrace
   // bridges the turn from the foot of the stairs onto the timber.
@@ -742,8 +771,8 @@ export function collisionTrimesh(fields?: TerrainField[]) {
       d = dockPoint(p.right, p.back(p.right))
     quad(a, b, c, d, p.height, p.height)
     if (p === anchorPorch) {
-      absoluteWall(b, c, p.height + 1)
-      absoluteWall(c, d, p.height + 1)
+      anchorRail(b, c, p.height + 1)
+      anchorRail(c, d, p.height + 1)
     }
   }
   // The Anchor has a square head at the steps and a narrower east arm.
@@ -760,11 +789,11 @@ export function collisionTrimesh(fields?: TerrainField[]) {
       dock.height
     )
   }
-  absoluteWall(dockPoint(dock.left, -dock.edge), dockPoint(dock.left, dock.edge), 1.6)
-  absoluteWall(dockPoint(dock.left, dock.edge), dockPoint(dock.corner, dock.edge), 1.6)
-  landingGuard(dockPoint(dock.corner, dock.edge), dockPoint(dock.right, dock.edge), 1.6)
-  absoluteWall(dockPoint(dock.right, dock.edge), dockPoint(dock.right, dock.apron), 1.6)
-  southLanding(quad, landingGuard)
+  anchorRail(dockPoint(dock.left, -dock.edge), dockPoint(dock.left, dock.edge))
+  anchorRail(dockPoint(dock.left, dock.edge), dockPoint(dock.corner, dock.edge))
+  landingRail(rise + jumpGuard, bankMesh)(dockPoint(dock.corner, dock.edge), dockPoint(dock.right, dock.edge))
+  anchorRail(dockPoint(dock.right, dock.edge), dockPoint(dock.right, dock.apron))
+  southLanding(quad, landingRail(southPier.height + jumpGuard, bankMesh))
   // A level foundation for each rigid object. Reuse the vertices down
   // both sides of each segment for the many posts and tree trunks.
   const unit = Array.from({ length: 10 }, (_, i) => [Math.sin(0.2 * Math.PI * i), Math.cos(0.2 * Math.PI * i)])
@@ -778,6 +807,9 @@ export function collisionTrimesh(fields?: TerrainField[]) {
     }
     const last = p.length / 3 - 2
     quadFaces(last, first, first + 1, last + 1)
+    // A capsule can land inside the wider outlines, including the
+    // market fountain and café tables. Give them a solid top.
+    if (r >= radius) for (let i = first + 3; i < last + 1; i += 2) faces.push(first + 1, i, i + 2)
   }
   for (const [x, z] of cafe) barrier(x, z, 0.5, 0.76)
   for (const { x, z } of chairs) barrier(x, z, 0.245, 0.81)
@@ -802,7 +834,8 @@ export function collisionTrimesh(fields?: TerrainField[]) {
   return {
     vertices: p.finish(),
     indices: faces.finish(),
-    stairGuards,
+    guardVertices: guards.points.finish(),
+    guardIndices: guards.indices.finish(),
     bankVertices: bankVertices.finish(),
     bankIndices: bankFaces.finish(),
   }
@@ -846,7 +879,7 @@ export function isRiverGuard(world: Rapier.World, collider: Rapier.Collider) {
 // Keep mesh preparation separate from Rapier installation for startup timings.
 export function cityCollision() {
   const fields: TerrainField[] = []
-  const { vertices, indices, stairGuards, bankVertices, bankIndices } = collisionTrimesh(fields)
+  const { vertices, indices, guardVertices, guardIndices, bankVertices, bankIndices } = collisionTrimesh(fields)
   return {
     attach(world: Rapier.World, rapier: typeof Rapier, body?: Rapier.RigidBody) {
       // Static scenery needs no mass or inertia integration.
@@ -861,13 +894,10 @@ export function cityCollision() {
       riverGuards.set(world, bank.handle)
       // The character controller queries sensors. The camera arm
       // ignores them, keeping the view over the handrail clear.
-      if (stairGuards.length) {
-        const ids = new Uint32Array(stairGuards.length / 3).map((_, i) => i)
-        world.createCollider(
-          rapier.ColliderDesc.trimesh(new Float32Array(stairGuards), ids).setSensor(true),
-          body
-        )
-      }
+      world.createCollider(
+        rapier.ColliderDesc.trimesh(guardVertices, guardIndices).setDensity(0).setSensor(true),
+        body
+      )
     },
   }
 }
