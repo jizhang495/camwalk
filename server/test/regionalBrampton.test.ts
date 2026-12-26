@@ -39,3 +39,22 @@ test('The cars of Brampton Road stand clear of its beds and of every front path'
   }
   assert.ok(bramptonEdges.every((edge) => edge.id.startsWith(bramptonWay)))
 })
+
+test('Both footways and the lane between the parked cars stay open', () => {
+  for (let i = 0; i < road.points.length - 1; i++) {
+    const [[x, z], [u, v]] = [road.points[i], road.points[i + 1]]
+    const d = Math.hypot(u - x, v - z),
+      dx = (u - x) / d,
+      dz = (v - z) / d
+    const open = (along: number, out: number, room: number) =>
+      streetClear(x + dx * along - dz * out, z + dz * along + dx * out, room)
+    for (let s = 0; s < d; s += 0.5) {
+      assert.ok(open(s, 0, 0.77), 'carriageway at ' + [i, s])
+      for (const side of [-1, 1])
+        assert.ok(
+          [1.25, 1.05, 1.68].some((off) => open(s, side * (2.95 + off), 0.46)),
+          'footway at ' + [i, s, side]
+        )
+    }
+  }
+})
