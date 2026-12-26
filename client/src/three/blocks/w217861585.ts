@@ -28,7 +28,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/744003 (22 March 2008, from the north, then white)
 // Eaves and ridge follow the 2022 lidar surface. The east end, and where the
 // openings of the churchyard side stand behind the trees, are estimates.
-const ochre = 'matte:#d9b96c',
+const ochre = 'matte:#dcb476',
   shade = 'matte:#d3b266',
   grey = '#b9bbb6',
   brick = 'stock:#cba392',

@@ -29,7 +29,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/7906678 (28 July 2023)
 // https://www.geograph.org.uk/photo/7061831 (5 June 2021)
 // Parapets and roofs follow the 2022 lidar surface. The yard side is an estimate.
-const gault = 'stock:#cfcfc6',
+const gault = 'stock:#c3d0d4',
   navy = 'enamel:#2a333d',
   navyDark = 'enamel:#222a33',
   tall = 10.6,

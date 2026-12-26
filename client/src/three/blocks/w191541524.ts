@@ -295,7 +295,19 @@ const model: BuildingDetail = {
     })
 
     // The pale flank and front corner of No. 30, which the map counts here. Its parapet runs on from there.
-    along(k, p[0], p[1], (w) => plate(k, rect(0, base, w, 9.3), [], grey))
+    along(k, p[0], p[1], (w) =>
+      plate(
+        k,
+        [
+          [0, base],
+          [w, base],
+          [w, 9.3],
+          [0, 10.39],
+        ],
+        [],
+        grey
+      )
+    )
     along(k, p[1], p[2], (w) => {
       plate(k, rect(0, base, w, 9.3), [], grey)
       k.box(w / 2, 9.26, 0.09, w, 0.2, 0.2, '#e4e6e0')

@@ -14,7 +14,12 @@ const cottage = ring('w217861585')
 export const quaysideSettingSolids: Solid[] = [
   // The long range behind 27–28 Bridge Street bends less than the map says.
   ...(ring('w191541529').length === 5
-    ? solidLine('bridge-street-27-range', [9.6, 14.3, 19].map((d) => office().map([officeSide(d) - 0.15, d])), 0.36, 6)
+    ? [
+        [9.6, 19],
+        [19.01, 24.39],
+      ].flatMap((run, i) =>
+        solidLine('bridge-street-27-range-' + i, run.map((d) => office().map([officeSide(d) - 0.1, d])), 0.4, 6)
+      )
     : []),
   // Chimney breast of the old cottage at the mouth of Thompson's Lane.
   ...(cottage.length === 4

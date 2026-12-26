@@ -163,6 +163,18 @@ const model: BuildingDetail = {
       ],
       'herringbone:#e3dccf'
     )
+    // The same blocks close the wedge before the round corner of Wyng Gardens, just below its flags.
+    pave(
+      k,
+      [
+        [28.5, -634.5],
+        [29.4, -637],
+        [34.6, -636.4],
+        [37.9, -631.9],
+      ],
+      'herringbone:#e3dccf',
+      -0.039
+    )
     // Lantern over the lower roof.
     const [x, z] = at(6.4, 7)
     k.at(x, 0, z, Math.atan2(p[6][1] - p[7][1], p[7][0] - p[6][0]), () => {
