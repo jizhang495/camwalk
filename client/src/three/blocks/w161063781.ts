@@ -24,6 +24,7 @@ import {
   tudorRed,
   type CourtLight,
 } from '../regional/jesusWork'
+import { lodgePath } from '../regional/jesusRingsPlan'
 import { creeper } from '../regional/selwynIvy'
 import { walkHeight } from '../walkHeight'
 import type { BuildingDetail } from './types'
@@ -96,7 +97,7 @@ function garden(k: Kit, site: Feature, a: Vec2, b: Vec2) {
 /** Border over the mapped projection, with its stone edging. */
 function border(k: Kit, site: Feature, [a, b, c, d]: Vec2[]) {
   // The path to the garden door cuts through it.
-  const gate: Vec2 = [426.6, 428],
+  const gate = lodgePath,
     parts: [number, number][] = [
       [b[0] + 0.05, gate[0]],
       [gate[1], c[0] - 0.05],

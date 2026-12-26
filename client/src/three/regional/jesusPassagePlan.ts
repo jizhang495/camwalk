@@ -1,5 +1,7 @@
 import type { Feature, Vec2 } from '../../geo'
 import type { OpenFloor } from './homePlan'
+import { libraryPorch, porchCorner } from './jesusRingsPlan'
+import { frameAt } from './solidSpans'
 
 // The ways through the ranges of Jesus College, for their painters and for
 // the people who walk there. Nothing here draws. Mapped paths end at both
@@ -43,6 +45,12 @@ export const cutCorner = { site: 'w161063746', at: 34, cut: 2.7 }
 export function cutEnds(ring: Vec2[]): [Vec2, Vec2] {
   const { at, cut } = cutCorner
   return [out(ring[at], ring[at - 1], -cut), out(ring[at], ring[at + 1], -cut)]
+}
+
+/** Both ends of the wall with the door of the lodge beside the gate tower. */
+export function porchEnds(ring: Vec2[]): [Vec2, Vec2] {
+  const { at, left, cut } = porchCorner
+  return [out(ring[at - 1], ring[at], -left), out(ring[at], ring[at + 1], -cut)]
 }
 
 /** The gate towards the avenue has one leaf shut, as on 26 December 2025. The
@@ -99,7 +107,9 @@ function floorOf(site: Feature): OpenFloor {
   let solid: Ring[] = [
     site.id === cutCorner.site
       ? [...ring.slice(0, cutCorner.at), ...cutEnds(ring), ...ring.slice(cutCorner.at + 1)]
-      : ring,
+      : site.id === passages.gate.site
+        ? [...ring.slice(0, porchCorner.at), ...porchEnds(ring), ...ring.slice(porchCorner.at + 1)]
+        : ring,
   ]
   // Each way divides the piece that it runs through.
   for (const { from, to, half } of ways)
@@ -130,9 +140,14 @@ function libraryFloor({ points: p }: Feature): OpenFloor {
   const x = (z: number) => p[10][0] + ((p[11][0] - p[10][0]) * (z - p[10][1])) / (p[11][1] - p[10][1])
   const middle = (south + north) / 2,
     turn: Vec2 = [(west + east) / 2, middle]
+  // The glazed screen of the porch stands back in the court front.
+  const front = frameAt(p[10], Math.atan2(p[10][1] - p[11][1], p[11][0] - p[10][0])),
+    { x: door, w, deep } = libraryPorch,
+    [l, r] = [door - w / 2, door + w / 2]
+  const porch = [front(l, 0), front(l, -deep), front(r, -deep), front(r, 0)]
   return {
     solid: [
-      [...p.slice(0, 9), libraryGap[1], outer, [x(south), south], [456.05, south], ...p.slice(13)],
+      [...p.slice(0, 9), libraryGap[1], outer, ...porch, [x(south), south], [456.05, south], ...p.slice(13)],
       [[west, south], [west, -521.12], p[12], [456.05, south]],
       [[x(north), north], p[11], [east, -521.08], [east, north]],
     ],

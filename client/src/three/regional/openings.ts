@@ -105,6 +105,7 @@ import { criminology, criminologyRing, teachingCeilings } from './teachingPlan'
 import { hawkingRing, recess } from './hawkingPlan'
 import { mitchell, mitchellRing } from './sidgwickHallsPlan'
 import { cafeRing, greenhalghRing } from './wesleyRangesPlan'
+import { courtRing, lodgeRing, officeRing } from './jesusRingsPlan'
 import { unionId, unionRing } from './unionPlan'
 import { ramanujanCeilings, ramanujanId, ramanujanRing } from './ramanujanPlan'
 import { championId, championRing } from './kingStreetPlan'
@@ -309,6 +310,11 @@ for (const [id, walls] of sturtonRings) openRings.set(id, walls)
 // is shorter than the house that the map still shows.
 openRings.set('w1211030517', cafeRing)
 openRings.set('w408943016', greenhalghRing)
+// At Jesus College a path leads through the border to the Master’s Lodge, the offices have a
+// carriage arch, and the stair doors of Library Court stand back in notches.
+openRings.set('w161063781', lodgeRing(points('w161063781')))
+openRings.set('w161063751', officeRing(points('w161063751')))
+openRings.set('w13208181', courtRing(points('w13208181')))
 // The white box of the Institute of Criminology stands on columns over a porch.
 openRings.set(criminology, criminologyRing)
 // A door of the Stephen Hawking Building stands in a recess under a bay, and the

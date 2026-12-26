@@ -56,6 +56,7 @@ import { youngCampusSolids } from './youngCampusPlan'
 import { newStreetWorksSolids } from './newStreetWorksPlan'
 import { hamiltonSolids } from './hamiltonPlan'
 import { kimberleyCornerSolids } from './kimberleyCorners'
+import { chapelSolids } from './jesusChapelPlan'
 import { jesusCourtSolids } from './jesusCourtsPlan'
 import { jesusLaneSolids } from './jesusLanePlan'
 import { jesusSolids } from './jesusPlan'
@@ -256,6 +257,7 @@ export const regionalWalls = [
   ...earlStreetSolids,
   ...sturtonYardSolids,
   ...jesusCourtSolids,
+  ...chapelSolids,
   ...clementSolids,
   ...quaysideSettingSolids,
   ...portugalSolids,

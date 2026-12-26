@@ -37,6 +37,7 @@ import {
   wall,
   type CourtLight,
 } from '../regional/jesusWork'
+import { porchCorner } from '../regional/jesusRingsPlan'
 import type { BuildingDetail } from './types'
 
 // Gatehouse and south range of Outer Court, Jesus College. The gate tower
@@ -247,8 +248,8 @@ function lodgeWing(k: Kit, site: Feature, a: Vec2, b: Vec2, c: Vec2, d: Vec2, po
 
 /** Three-storey porch in the angle of the lodge, with a door on its cut corner. */
 function entrance(k: Kit, site: Feature, [p, q, r]: Vec2[]) {
-  const cut = 1.55,
-    ring: Vec2[] = [p, along(p, q, 0.68), along(q, r, cut), r],
+  const { left, cut } = porchCorner,
+    ring: Vec2[] = [p, along(p, q, left), along(q, r, cut), r],
     crown = 10.95
   for (let i = 1; i < ring.length; i++)
     courtEdge(k, site, ring[i - 1], ring[i], (w, base, step) => {

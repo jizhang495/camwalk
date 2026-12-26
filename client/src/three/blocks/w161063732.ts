@@ -97,7 +97,7 @@ function front(k: Kit, b: Feature) {
       to = bays[7] + 0.9,
       wide = to - from,
       m = (from + to) / 2
-    k.at(m, 0, 0, 0, () =>
+    k.at(m, 0, 0.012, 0, () =>
       creeper(
         k,
         wide,

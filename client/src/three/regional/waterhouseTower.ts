@@ -185,7 +185,7 @@ export function waterTurret(k: Kit, site: Feature, x: number, z: number, turn: n
   const slits: LateLight[] = [one(0.77, 3.35, 1.2, slit), one(0.77, 9.78, 1.3, slit)]
   for (let i = 0; i < 8; i++) {
     const j = (i + 1) % 8,
-      behind = i > 3
+      behind = i > 3 && i < 7
     // Eight faces up to the string, then the slightly narrower belfry stage.
     rangeEdge(k, site, waterDatum, foot[j], foot[i], (w, base, step) => {
       const set = i === 2 ? slits : [],

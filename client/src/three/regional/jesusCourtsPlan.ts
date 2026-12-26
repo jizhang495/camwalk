@@ -1,5 +1,7 @@
 import type { Vec2 } from '../../geo'
-import { frameOf, solidBox, solidLine, solidPost, type Solid } from './solidSpans'
+import { libraryGap } from './jesusPassagePlan'
+import { libraryGate } from './jesusRingsPlan'
+import { frameAt, frameOf, solidBox, solidLine, solidPost, solidShrub, type Solid } from './solidSpans'
 
 // Obstacles in the younger courts of Jesus College that the map leaves out:
 // the iron screen on the north side of Chapel Court, the clipped yews, conifers
@@ -42,10 +44,45 @@ export const bedShrubs = [
 ].map(([x, w, h]) => ({ at: courtBed(x, 1.25), w, h }))
 /** Bay on the gable from a to b: its ends along the wall, reach and height. */
 export const westBay = { from: 0.5, to: 3.5, out: 1.05, high: 6.25 }
+/** Chimney breast in the middle of both gables: its width and reach. */
+export const breast = { w: 2.7, out: 0.37 }
+/** Evergreens along the foot of the wall in Chapel Court: map Z, width and height. */
+export const wallShrubs: [z: number, w: number, h: number][] = [
+  [-577.8, 1.9, 1.3],
+  [-579.4, 2.3, 1.15],
+  [-581.1, 2.5, 1.6],
+  [-582.9, 2.2, 1.1],
+  [-584.6, 2.4, 1.2],
+  [-586.4, 2, 1],
+  [-588.6, 2, 1.4],
+  [-590.4, 2.3, 2.6],
+  [-592.1, 2.4, 2.8],
+  [-593.8, 2.3, 2.7],
+  [-595.6, 2, 1.4],
+  [-597.3, 2.1, 1.1],
+  [-599.3, 2.4, 1.9],
+  [-601.2, 2, 1.1],
+  [-603, 2.6, 1.7],
+  [-605.1, 2.5, 1.9],
+  [-607.2, 2.2, 1.3],
+]
+/** Middle of such a shrub: its leaves begin 0.3 m from the wall. */
+export const shrubAt = ([z, w]: [number, number, number]): Vec2 => [457.7 + 0.3 + w / 2, z]
 const gable: [Vec2, Vec2] = [
   [398.38, -675.98],
   [396.19, -667.78],
 ]
+
+/** The leaf of the library gate that stands out into Library Court. The other lies against the wall there. */
+function openLeaf(): Solid {
+  const [, , b, a] = libraryGap,
+    yaw = Math.atan2(a[1] - b[1], b[0] - a[0]),
+    w = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    { from, in: back, lean } = libraryGate,
+    half = w / 2 - from
+  const leaf = frameAt(frameAt(a, yaw)(w - from, -back), yaw + Math.PI / 2 - lean)
+  return solidBox('jesus-library-gate', leaf, -half / 2, 0, half, 0.06, 2)
+}
 
 const { from, to, z, gate, pier } = screen
 const wallEnd = pier / 2
@@ -80,7 +117,12 @@ export const jesusCourtSolids: Solid[] = [
     2.9
   ),
   ...yews.map((y, i) => solidPost(`jesus-second-yew-${i}`, y.at, y.w * 0.72, y.h)),
-  ...[...spruces, goldConifer].map((s, i) => solidPost(`jesus-spruce-${i}`, s.at, s.reach * 1.2, 2)),
+  // The branches of the spruces reach the grass, those of the slim conifer do not.
+  ...spruces.map((s, i) => solidPost(`jesus-spruce-${i}`, s.at, s.reach * 1.2 + 0.7, 2)),
+  solidPost('jesus-gold-conifer', goldConifer.at, goldConifer.reach * 1.2, 2),
+  ...wallShrubs.flatMap((s, i) => solidShrub(`jesus-wall-shrub-${i}`, shrubAt(s), s[1], s[2])),
+  openLeaf(),
+  solidBox('jesus-west-breast', frameOf(...gable), 0, breast.out / 2, breast.w, breast.out, 11),
   ...bedShrubs.map((s, i) => solidPost(`jesus-bed-shrub-${i}`, s.at, s.w * 0.7, s.h, -0.262)),
   // The round evergreens before the Master’s Lodge, see blocks/w161063781.ts.
   solidPost('jesus-master-bush-0', [423.5, -547.6], 2.6, 2.6),

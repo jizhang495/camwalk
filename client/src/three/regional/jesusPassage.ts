@@ -82,10 +82,11 @@ export function passageRoom(
       const count = Math.max(2, Math.round((n - f) / every))
       for (let i = 0; i <= count; i++)
         k.box(0, high - 0.06, n + ((f - n) * i) / count, 2 * half, 0.12, 0.11, beam)
-      for (const s of both) k.box(s * (half - 0.05), high - 0.09, (n + f) / 2, 0.1, 0.16, n - f, beam)
+      for (const s of both) k.box(s * (half - 0.046), high - 0.09, (n + f) / 2, 0.1, 0.16, n - f, beam)
     }
+    // The skirting reaches a little into the plaster, so that no two faces share a plane.
     for (const s of both)
-      k.box(s * (half - 0.015), (levels[0] + levels[1]) / 2 + 0.1, (n + f) / 2, 0.03, 0.2, n - f, '#6d6456')
+      k.box(s * (half - 0.011), (levels[0] + levels[1]) / 2 + 0.1, (n + f) / 2, 0.03, 0.2, n - f, '#6d6456')
     if (k.scope === 'building')
       sheet(k, [-half, levels[0], n], [half, levels[0], n], [half, levels[1], f], [-half, levels[1], f], stone)
   })

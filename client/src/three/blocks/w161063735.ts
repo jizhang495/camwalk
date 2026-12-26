@@ -5,6 +5,7 @@ import { foliage, leafyShrub } from '../plants'
 import { length, yawOf } from '../streetPlan'
 import { passageLamp, passagePlaster, passageRoom, type Room } from '../regional/jesusPassage'
 import { passages } from '../regional/jesusPassagePlan'
+import { shrubAt, wallShrubs } from '../regional/jesusCourtsPlan'
 import {
   brickPlinth,
   passage,
@@ -191,29 +192,11 @@ function squinch(k: Kit, x: number, z: number) {
 }
 
 /** Evergreens along the foot of the wall in Chapel Court. */
-function shrubs(k: Kit, site: Feature, x: number) {
+function shrubs(k: Kit, site: Feature) {
   const tints = ['#4d6433', '#5d7440', '#3f562f', '#75813f', '#6a6f3c', '#56703b']
-  const plants: [z: number, w: number, h: number][] = [
-    [-577.8, 1.9, 1.3],
-    [-579.4, 2.3, 1.15],
-    [-581.1, 2.5, 1.6],
-    [-582.9, 2.2, 1.1],
-    [-584.6, 2.4, 1.2],
-    [-586.4, 2, 1],
-    [-588.6, 2, 1.4],
-    [-590.4, 2.3, 2.6],
-    [-592.1, 2.4, 2.8],
-    [-593.8, 2.3, 2.7],
-    [-595.6, 2, 1.4],
-    [-597.3, 2.1, 1.1],
-    [-599.3, 2.4, 1.9],
-    [-601.2, 2, 1.1],
-    [-603, 2.6, 1.7],
-    [-605.1, 2.5, 1.9],
-    [-607.2, 2.2, 1.3],
-  ]
-  plants.forEach(([z, w, h], i) => {
-    const u = x + 0.3 + w / 2,
+  wallShrubs.forEach((plant, i) => {
+    const [u, z] = shrubAt(plant),
+      [, w, h] = plant,
       floor = k.scope === 'building' ? 0 : walkHeight(u, z) - foundationLevel(site)
     leafyShrub(k, [u, floor - 0.02, z], w, h, foliage(tints[(i * 5) % 6]), {
       seed: i * 3 + 1,
@@ -338,7 +321,7 @@ export default {
       }
       squinch(k, 448.45, -587.95)
     })
-    shrubs(k, site, 457.7)
+    shrubs(k, site)
     return true
   },
 } satisfies BuildingDetail

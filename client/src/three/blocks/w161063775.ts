@@ -42,6 +42,7 @@ import {
   type Point,
   type Traceried,
 } from '../regional/jesusChapelWork'
+import { alongWall, feet, southWall, transeptEast } from '../regional/jesusChapelPlan'
 import type { BuildingDetail } from './types'
 
 // Jesus College Chapel, the church of the priory of St Radegund of about 1140
@@ -163,9 +164,9 @@ function eastFront(k: Kit, site: Feature, a: Vec2, b: Vec2) {
       k.box(x - s * 0.27, (base + 9.9) / 2, -0.03, 0.54, 9.9 - base, 0.12, dressed)
     }
     // Angle buttresses at both ends, two stages each.
-    for (const x of [0.5, w - 0.5])
-      buttress(k, x, 0.92, base, [
-        [0.72, 1.24, 0.12],
+    for (const f of feet.east)
+      buttress(k, alongWall(w, f), f.wide, base, [
+        [0.72, f.out, 0.12],
         [2.95, 1.12, 0.75],
         [8.15, 0.66, 0.95],
       ])
@@ -185,15 +186,16 @@ function lancets(k: Kit, site: Feature, a: Vec2, b: Vec2, xs: number[], h: numbe
     corbelTable(k, from, to, 9.46)
     parapet(k, 9.92, flat(w, 10.72), dressed)
     string(k, 0, w, 9.98, 0.26)
-    const x = east === 'left' ? 0.5 : w - 0.5,
-      end = east === 'left' ? w - 0.36 : 0.36
-    buttress(k, x, 0.92, base, [
-      [0.72, 1.24, 0.12],
+    const [outer, inner] = east === 'left' ? feet.chancelNorth : feet.chancelSouth,
+      x = alongWall(w, outer),
+      end = alongWall(w, inner)
+    buttress(k, x, outer.wide, base, [
+      [0.72, outer.out, 0.12],
       [2.95, 1.12, 0.75],
       [8.15, 0.66, 0.95],
     ])
-    buttress(k, end, 0.72, base, [
-      [2.95, 0.72, 0.5],
+    buttress(k, end, inner.wide, base, [
+      [2.95, inner.out, 0.5],
       [8.6, 0.42, 0.7],
     ])
     k.box(east === 'left' ? 0.27 : w - 0.27, (base + 9.9) / 2, -0.03, 0.54, 9.9 - base, 0.12, dressed)
@@ -230,16 +232,18 @@ function vestry(k: Kit, site: Feature, p: Vec2[]) {
       0,
       turn
     )
-    buttress(k, w - 0.42, 0.7, base, [
-      [1.95, 0.85, 0.5],
+    const [f] = feet.organEast
+    buttress(k, alongWall(w, f), f.wide, base, [
+      [1.95, f.out, 0.5],
       [3.7, 0.5, 0.7],
     ])
   })
   side(k, site, ne, inner, (w, base) => {
     lancetWall(k, w, base, flat(w, eave), rag, pointed([3.75], { sill: 2.1, h: 2, w: 0.32, jamb: 0.18 }))
     string(k, 0, w, 2, 0.09)
-    buttress(k, 0.42, 0.7, base, [
-      [1.95, 0.85, 0.5],
+    const [f] = feet.organNorth
+    buttress(k, alongWall(w, f), f.wide, base, [
+      [1.95, f.out, 0.5],
       [3.7, 0.5, 0.7],
     ])
     k.box(w / 2 - 0.05, eave - 0.02, 0.14, w + 0.2, 0.12, 0.13, pipeTint)
@@ -248,8 +252,9 @@ function vestry(k: Kit, site: Feature, p: Vec2[]) {
   side(k, site, inner, e, (w, base) => {
     lancetWall(k, w, base, flat(w, eave), rag, pointed([1.75], { sill: 2.1, h: 2.05, w: 0.5, jamb: 0.2 }))
     string(k, 0, w, 2, 0.09)
-    buttress(k, w - 0.4, 0.75, base, [
-      [1.95, 0.8, 0.45],
+    const [f] = feet.vestryEast
+    buttress(k, alongWall(w, f), f.wide, base, [
+      [1.95, f.out, 0.45],
       [3.6, 0.45, 0.6],
     ])
     k.box(w / 2 + 0.05, eave - 0.02, 0.14, w + 0.05, 0.12, 0.13, pipeTint)
@@ -275,8 +280,9 @@ function vestry(k: Kit, site: Feature, p: Vec2[]) {
       0,
       Math.atan2(3.7, w)
     )
-    buttress(k, 0.42, 0.75, base, [
-      [1.95, 0.8, 0.45],
+    const [f] = feet.vestryNorth
+    buttress(k, alongWall(w, f), f.wide, base, [
+      [1.95, f.out, 0.45],
       [3.6, 0.45, 0.6],
     ])
   })
@@ -487,13 +493,14 @@ function nave(k: Kit, site: Feature, north: [Vec2, Vec2], south: [Vec2, Vec2]) {
     string(k, door + 0.9, w - 0.9, sill + 0.5, 0.08, ashlar)
     pipe(k, 5.3, base, 9.75)
     // Tall buttress against the corner of the transept.
+    const [f] = feet.nave
     buttress(
       k,
-      w - 0.5,
-      0.9,
+      alongWall(w, f),
+      f.wide,
       base,
       [
-        [0.7, 1.5, 0.1],
+        [0.7, f.out, 0.1],
         [4.4, 1.3, 1],
         [8.6, 0.8, 1.2],
       ],
@@ -509,7 +516,7 @@ function nave(k: Kit, site: Feature, north: [Vec2, Vec2], south: [Vec2, Vec2]) {
 }
 
 function southTransept(k: Kit, site: Feature, p: Vec2[]) {
-  const east = 456.95,
+  const east = transeptEast,
     [a, b] = [p[0], p[1]],
     c: Vec2 = [east, b[1] + 0.13],
     d: Vec2 = [east + 0.05, -551.3]
@@ -543,14 +550,14 @@ function southTransept(k: Kit, site: Feature, p: Vec2[]) {
     string(k, 0, w, 10.35, 0.11, ashlar)
     parapet(k, 10.1, line, ashlar, 10)
     // Angle buttresses that stop below the string.
-    for (const x of [0.45, w - 0.45])
+    for (const f of feet.transept)
       buttress(
         k,
-        x,
-        0.85,
+        alongWall(w, f),
+        f.wide,
         base,
         [
-          [1, 0.75, 0.15],
+          [1, f.out, 0.15],
           [5.2, 0.62, 0.8],
           [8.8, 0.32, 0.6],
         ],
@@ -861,8 +868,7 @@ export default {
   mass: (k, site) => {
     const p = site.points
     // The south wall of the chancel runs on behind the bed to the transept.
-    const west: Vec2 = [457, -551.25],
-      middle: Vec2 = [466.85, -551.1]
+    const { west, middle } = southWall
     eastFront(k, site, p[4], p[5])
     lancets(k, site, p[5], p[6], [2.05, 3.8, 5.55, 7.3, 9.05], 5.7, 'left')
     lancets(k, site, middle, p[4], [1.95, 4.15, 6.3, 8.5], 5.4, 'right')

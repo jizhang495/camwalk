@@ -20,6 +20,7 @@ import {
   type Slot,
   type Window,
 } from '../regional/evansShalev'
+import { notch as recess, notches } from '../regional/jesusRingsPlan'
 import type { BuildingDetail } from './types'
 
 // Library Court, Jesus College, by Eldred Evans and David Shalev, 2000. Three
@@ -75,8 +76,8 @@ function plinth(k: Kit, from: number, to: number, base: number) {
 }
 
 export const southSlots: Slot[] = [0.975, 10.5, 20, 29.5, 39, 48.55].map((x) => ({ x, w: slot }))
-export const notches = [8.3, 18.2, 28, 37.7]
-const notch = 2,
+const notch = recess.w,
+  back = recess.deep,
   low = 7.2,
   deep = 4.5
 
@@ -86,11 +87,11 @@ function notchParts(k: Kit, x: number, base: number, step: number) {
     [l, 1],
     [r, -1],
   ] as [number, 1 | -1][]) {
-    cheek(k, u, 0, -0.9, base, top - 0.1, s)
-    cheek(k, u, -0.9, -deep, low, 11.1, s)
+    cheek(k, u, 0, -back, base, top - 0.1, s)
+    cheek(k, u, -back, -deep, low, 11.1, s)
     k.box(u - s * 0.1, top - 0.07, -deep / 2, 0.3, 0.14, deep, worn)
   }
-  k.at(0, 0, -0.9, 0, () => {
+  k.at(0, 0, -back, 0, () => {
     const parts: Window[] = [
       { x, sill: step + 0.12, h: 2.35, rows: 7 },
       { x, sill: 4.16, h: 1.55, rows: 4 },
@@ -99,8 +100,8 @@ function notchParts(k: Kit, x: number, base: number, step: number) {
     for (const o of parts) windowStone(k, o)
     string(k, l, r, low - 0.1, [], 0.05)
   })
-  k.box(x, (base + step) / 2 + 0.02, -0.45, notch, step - base + 0.04, 0.9, 'flags:#cfc6b5')
-  flat(k, l, r, -0.9, -deep, low)
+  k.box(x, (base + step) / 2 + 0.02, -back / 2, notch, step - base + 0.04, back, 'flags:#cfc6b5')
+  flat(k, l, r, -back, -deep, low)
   // The corridor behind looks out over the low roof.
   k.at(0, 0, -deep, 0, () => {
     const o: Window = { x, sill: 7.8, h: 1.17, rows: 3 }
@@ -184,10 +185,11 @@ export default {
       let x = 0
       for (const n of [...notches, w + notch / 2]) {
         parapet(k, x, n - notch / 2, top, gutter)
+        // The slates stop 2 cm short of the brick cheeks of the notches.
         extrude(
           k,
-          Math.max(x, 3.4),
-          n - notch / 2 - (n > w ? 0.3 : 0),
+          Math.max(x + 0.02, 3.4),
+          n - notch / 2 - (n > w ? 0.3 : 0.02),
           [
             [-0.34, gutter],
             [-4.2, 11.12],

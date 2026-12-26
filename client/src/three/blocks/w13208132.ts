@@ -30,6 +30,7 @@ import {
   type Point,
   type Window,
 } from '../regional/evansShalev'
+import { libraryGate, libraryPorch } from '../regional/jesusRingsPlan'
 import { length, yawOf } from '../streetPlan'
 import type { BuildingDetail } from './types'
 
@@ -127,7 +128,7 @@ function loggia(k: Kit, x: number, w: number, base: number, step: number) {
   k.box(x, floor - 0.02, -1.4, w, 0.05, 1.2, 'flags:#cfc6b5')
   k.box(x, floor - 0.18, -0.92, w, 0.3, 0.3, '#7a7e7d')
   // The library door stands in a glazed screen under the balcony.
-  const z = -1.2,
+  const z = -libraryPorch.deep,
     head = floor - 0.33,
     n = 3,
     bay = (w - 0.12) / n
@@ -143,7 +144,7 @@ function courtFront(k: Kit, w: number, base: number, step: (x: number) => number
   const [s, n] = front
   const arches = [7.6, 20.75, 24.4, 28.1].map(arch)
   const lights = [...arches.map(({ x }) => pair(x)), pair(15.55, 7.85, 1, 3, { small: true })]
-  const porch = { x: 15.45, w: 4.35 }
+  const porch = libraryPorch
   face(k, s, n, base, top - 0.1, [
     ...arches.flatMap(archHoles),
     ...lights.flatMap(windowHoles),
@@ -246,9 +247,10 @@ function gap(k: Kit, site: Feature, inner: Vec2, outer: Vec2) {
   // the court end stands open against both walls.
   line(k, p[10], outer, (w) => {
     const iron = 'enamel:#24282a',
-      half = w / 2 - 0.05
+      { from: hinge, in: back, lean } = libraryGate,
+      half = w / 2 - hinge
     for (const s of [-1, 1])
-      k.at(s < 0 ? 0.05 : w - 0.05, 0, -0.4, (s * Math.PI) / 2 - s * 0.06, () => {
+      k.at(s < 0 ? hinge : w - hinge, 0, -back, (s * Math.PI) / 2 - s * lean, () => {
         const at = (u: number) => -s * u
         for (const u of [0.02, half]) k.box(at(u), 0.98, 0, 0.05, 2.1, 0.05, iron)
         for (const y of [0.12, 1.15, 1.95]) k.box(at(half / 2), y, 0, half, 0.035, 0.035, iron)

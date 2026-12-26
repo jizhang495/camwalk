@@ -2,7 +2,16 @@ import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import { terrain, type Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
-import { northShrubs, openLeaves, orchardGate, orchardHeight, orchardWall, yews } from './jesusPlan'
+import {
+  bedLine,
+  flowerBed,
+  northShrubs,
+  openLeaves,
+  orchardGate,
+  orchardHeight,
+  orchardWall,
+  yews,
+} from './jesusPlan'
 import { along, both, courtIron, courtStone, courtWorn, tudorPatch } from './jesusWork'
 import { border, groundOver, shrub, spread, type Ground } from './magdaleneGrounds'
 import { hedge } from './selwynIvy'
@@ -284,8 +293,7 @@ export function outerCourt(k: Kit, site: Feature) {
       hedge(k, 5 + w + h, [w, h, w], { square: 2.5, loose: 0.012, sprig: 0.15, density: 110, tints: yew })
     )
   }
-  const off = (p: Vec2): Vec2 => [p[0] + 0.24, p[1] - 0.02],
-    [s, t] = [off(along(a, b, 3.4)), off(along(a, b, 32))]
+  const [s, t] = bedLine(flowerBed.tall[0])
   verge(k, s, t, -0.06, 0.86, -0.016, 'asphalt:#5c4936')
   bedding(k, s, t, ground)
   boundary(k, ground)

@@ -1,7 +1,7 @@
 import type { Feature, Vec2 } from '../../geo'
 import { rigid, terrain, type Kit } from '../kit'
 import { clump } from '../plants'
-import { bedShrubs, courtBed, goldConifer, spruces, westBay, yews } from '../regional/jesusCourtsPlan'
+import { bedShrubs, breast, courtBed, goldConifer, spruces, westBay, yews } from '../regional/jesusCourtsPlan'
 import { bedShrub, conifer, eggYew } from '../regional/jesusGarden'
 import {
   aloft,
@@ -156,8 +156,8 @@ function gable(k: Kit, site: Feature, a: Vec2, b: Vec2, west: boolean) {
     for (const y of range.strings) courtString(k, w, y, [], { h: 0.11, out: 0.07, tint: lateStone })
     courtParapet(k, w, { from: range.top, top: line, brick: waterRed, low: range.top })
     // The breast draws in under stone weatherings.
-    const wide = 2.7
-    k.box(m, (base + 6.4) / 2, 0.16, wide, 6.4 - base, 0.42, waterRed)
+    const wide = breast.w
+    k.box(m, (base + 6.4) / 2, breast.out - 0.21, wide, 6.4 - base, 0.42, waterRed)
     k.box(m, 8.8, 0.08, wide, 5, 0.26, waterRed)
     for (const s of both) k.box(m + s * (wide / 2 - 0.1), 6.95, 0.17, 0.3, 1.2, 0.36, lateStone, -0.12)
     k.box(m, 6.5, 0.26, wide - 0.4, 0.16, 0.24, lateStone, 0.6)

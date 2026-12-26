@@ -3,7 +3,7 @@ import { foundationLevel } from '../foundations'
 import { terrain, type Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 import { walkHeight } from '../walkHeight'
-import { arcade, archAt, behind, chapterHouse as house, cloister, walks } from './jesusPlan'
+import { arcade, archAt, archChain, behind, chapterHouse as house, cloister, walks } from './jesusPlan'
 import {
   archLine,
   both,
@@ -68,16 +68,17 @@ function face(k: Kit, w: number, centres: number[], base: number, tint: string, 
 function chain(k: Kit, x: number, foot: number) {
   // Links alternate, so the line reads as a chain from the lawn.
   const n = 15,
+    z = -archChain.in,
     at = (i: number): Vec2 => {
       const u = (2 * i) / n - 1
-      return [x + u * half, foot + 0.72 + 0.2 * u * u]
+      return [x + u * half, foot + archChain.low + archChain.sag * u * u]
     }
   for (let i = 0; i < n; i++) {
     const [a, b] = [at(i), at(i + 1)],
       s = i % 2 ? 0.02 : 0.004,
       d = i % 2 ? 0.002 : 0.018
     for (const e of both)
-      k.rod(a[0], a[1] + e * s, -0.24 + e * d, b[0], b[1] + e * s, -0.24 + e * d, 0.006, courtIron, 4)
+      k.rod(a[0], a[1] + e * s, z + e * d, b[0], b[1] + e * s, z + e * d, 0.006, courtIron, 4)
   }
 }
 

@@ -10,6 +10,7 @@ import {
   type Range,
   type Side,
 } from '../regional/jesusRanges'
+import { carriage as way } from '../regional/jesusRingsPlan'
 import { chapelScreen } from '../regional/jesusScreen'
 import {
   archLine,
@@ -52,9 +53,10 @@ const low = (xs: number[], lights = 2): FlatLight[] =>
   high = (xs: number[], lights = 2): FlatLight[] => xs.map((x) => ({ x, sill: 4.27, h: 0.78, lights, ...more }))
 
 /** Carriage arch with a deep dark passage behind it. */
+const { x: middle, deep } = way
 const carriage: { x: number; arch: Arch; frame: number } = {
-  x: 2.3,
-  arch: { half: 1.3, spring: 1.75, rise: 0.62 },
+  x: middle,
+  arch: { half: way.half, spring: 1.75, rise: 0.62 },
   frame: 0.27,
 }
 function passage(k: Kit, base: number, step: number) {
@@ -64,8 +66,8 @@ function passage(k: Kit, base: number, step: number) {
   haunches(k, x, outer, arch.spring + arch.rise + frame, brick)
   k.at(x, 0, 0, 0, () => {
     moulding(k, [outer, at(0.1), at(0)], [0.02, 0.01, -0.28], lateStone)
-    moulding(k, [at(0), at(0)], [-0.28, -3.4], 'stock:#6f6563')
-    k.box(0, 1.3, -3.42, 2 * arch.half + 0.3, 3, 0.05, '#211e1c')
+    moulding(k, [at(0), at(0)], [-0.28, -deep], 'stock:#6f6563')
+    k.box(0, 1.3, -deep - 0.02, 2 * arch.half + 0.3, 3, 0.05, '#211e1c')
     k.box(0, step - 0.07, -1.7, 2 * arch.half, 0.12, 3.5, 'asphalt:#6d6c69')
     // A thin hood follows the arch and irregular stones bond the jambs.
     const over = (g: number) => archLine(arch, arch.spring - 0.05, g, 8)

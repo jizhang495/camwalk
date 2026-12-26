@@ -23,6 +23,9 @@ export const arcade = {
   /** Top of the brickwork under the lead gutter. */
   top: 3.24,
 }
+/** A chain hangs across every arch: its lowest point above the walk, how much
+ * higher its ends are, and how far it hangs behind the face towards the lawn. */
+export const archChain = { low: 0.72, sag: 0.2, in: 0.24 }
 /** Corners where the back walls of the walks meet, in the order of the inner ones. */
 export const behind: [Vec2, Vec2, Vec2, Vec2] = [
   [424.52, -561.4],
@@ -42,11 +45,22 @@ export const walks = {
 export const chapterHouse = { a: [448.4, -583.4] as Vec2, b: [448.3, -577.1] as Vec2, out: 0.62 }
 export const archAt = (w: number, arches: number, i: number) => (w * (i + 0.5)) / arches
 
-/** Solid parts of one arcade: a pier at each end and between two arches. */
+/** Solid parts of one arcade: a pier at each end and between two arches, and the chains between them. */
 function piers(name: string, { a, b, arches }: { a: Vec2; b: Vec2; arches: number }): Solid[] {
   const at = frameOf(a, b),
     w = Math.hypot(b[0] - a[0], b[1] - a[1])
-  return Array.from({ length: arches + 1 }, (_, i) => {
+  const chains = Array.from({ length: arches }, (_, i) =>
+    solidBox(
+      `cloister-${name}-chain-${i}`,
+      at,
+      archAt(w, arches, i) - w / 2,
+      -archChain.in,
+      2 * arcade.half,
+      0.05,
+      archChain.low + archChain.sag
+    )
+  )
+  const solid = Array.from({ length: arches + 1 }, (_, i) => {
     // The end piers turn the corner behind the next wall.
     const l = i ? archAt(w, arches, i - 1) + arcade.half : -arcade.thick,
       r = i < arches ? archAt(w, arches, i) - arcade.half : w + arcade.thick
@@ -60,6 +74,7 @@ function piers(name: string, { a, b, arches }: { a: Vec2; b: Vec2; arches: numbe
       3.9
     )
   })
+  return [...solid, ...chains]
 }
 
 /** The low wall between Outer Court and the Orchard. It starts at the gate over
@@ -90,6 +105,17 @@ export const yews: [Vec2, number, number][] = [
   [[378.95, -608.6], 1.15, 3.2],
 ]
 
+/** Flowers in front of that wall, in metres along it. The tall rows stand between two distances from its middle. */
+export const flowerBed = { from: 3.4, to: 32, tall: [0.24, 0.62] as Vec2 }
+/** Both ends of a line beside the wall at this distance from it, on the side of the court. */
+export function bedLine(out: number): [Vec2, Vec2] {
+  const [a, b] = orchardWall,
+    w = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    [u, v] = [(b[0] - a[0]) / w, (b[1] - a[1]) / w]
+  const at = (t: number): Vec2 => [a[0] + u * t - v * out, a[1] + v * t + u * out]
+  return [at(flowerBed.from), at(flowerBed.to)]
+}
+
 /** Canted bay of the Master’s Lodge, in metres along its front from the tower. */
 export const lodgeBay = { left: 1.4, right: 6.3, out: 0.95 }
 const lodgeFront: [Vec2, Vec2] = [
@@ -108,6 +134,12 @@ export const northShrubs = [
 export const jesusSolids: Solid[] = [
   ...Object.entries(walks).flatMap(([name, w]) => piers(name, w)),
   ...solidLine('orchard-wall', orchardWall, orchardHeight.depth, orchardHeight.rail),
+  ...solidLine(
+    'orchard-flowers',
+    bedLine((flowerBed.tall[0] + flowerBed.tall[1]) / 2),
+    flowerBed.tall[1] - flowerBed.tall[0],
+    1.1
+  ),
   ...orchardGate.piers.map((p, i) => solidPost('orchard-pier-' + i, p, orchardGate.size, 2.4)),
   ...openLeaves.map((l, i) => ({ ...boundarySpan(...l, 0.08), id: 'orchard-leaf-' + i, height: 1.9 })),
   ...yews.map(([p, w, h], i) => solidPost('yew-' + i, p, w * 0.8, h)),
