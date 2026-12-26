@@ -10,6 +10,7 @@ import {
   bollards,
   columnOut,
   columns,
+  east,
   frame,
   middle,
   screen,
@@ -24,8 +25,11 @@ const site = (id: string) => region.buildings.find((b) => b.id === id)!
 const open = (p: Vec2, r = 0.33) => streetClear(...p, r)
 
 test('the shops of the Beehive Centre draw finite shapes within their budget', async () => {
-  // Letters on the boards, as dated photographs show them. The first two shops have none.
+  // Letters on the boards, as dated photographs show them. The first shop has none of its own.
   const names: Record<string, RegExp | undefined> = {
+    w48425607: /Gymfinity/,
+    w48425606: /home store/,
+    w48425610: /HOME/,
     w48425609: /CARPETS/,
     w48425608: /Dreams/,
     w615942514: /Tapi/,
@@ -55,7 +59,7 @@ test('the shops of the Beehive Centre draw finite shapes within their budget', a
     k.sign = (...p) => (words.push(p[5]), (n += 2))
     assert.equal(model.mass!(k, site(id)), true, id)
     if (process.env.COUNT) console.log(id, n, words.length)
-    assert.ok(n > 1000 && n < 16000, `${id}: ${n} triangles`)
+    assert.ok(n > 1000 && n < (id === 'w48425606' ? 28000 : 16000), `${id}: ${n} triangles`)
     const name = names[id]
     if (name)
       assert.ok(
@@ -74,7 +78,13 @@ test('people walk along the shops, between the columns to every door and through
     const [a, b] = shop.piers.map((i) => i * shop.bay)
     // The pavement between the wall and the columns, and the mapped path outside the kerb.
     for (let s = a + 1; s < b - 1; s += 0.5)
-      for (const out of [1.2, 4.3]) assert.ok(open(at(Math.max(s, 26), out)), `${shop.id} ${s}, ${out}`)
+      for (const out of [1.2, 4.3])
+        // Both rows stop short of the corner between Next Home and Gymfinity Kids. The café beside
+        // B&M stands 2 m from its corner.
+        assert.ok(
+          open(at(shop.row === east ? Math.min(Math.max(s, 8), east.long - 4.5) : Math.max(s, 29.5), out)),
+          `${shop.id} ${s}, ${out}`
+        )
     if (!shop.board) continue
     const door = (shop.board.piers[0] + 0.5) * shop.bay
     for (let out = 0.5; out < 6; out += 0.25) assert.ok(open(at(door, out)), `${shop.id} door, ${out}`)
@@ -86,12 +96,21 @@ test('people walk along the shops, between the columns to every door and through
   assert.ok(!open(yard(screen.ends[1] - 2, -screen.back)), 'screen beside Hobbycraft')
 })
 
+test('B&M is solid, although the map has no outline for it', () => {
+  const at = frame(east)
+  for (const [s, d] of [[2, 2], [20, 20], [40, 40], [0, 15], [1, 44]] as Vec2[]) // prettier-ignore
+    assert.ok(!open(at(s, -d)), `${s}, ${d}`)
+  assert.ok(open(at(-1.2, -20)), 'footway along the east end')
+})
+
 test('the two long sheds keep one line through all their shops', () => {
   for (const shop of list) {
     const ring = site(shop.id).points
     const at = frame(shop.row)
     // Both ends of the drawn front lie on corners of the mapped outline.
     for (const s of shop.walls) {
+      // This end belongs to B&M.
+      if (shop.row === east && s === 0) continue
       const [x, z] = at(s, 0)
       assert.ok(Math.min(...ring.map(([u, v]) => Math.hypot(u - x, v - z))) < 0.12, `${shop.id} at ${s}`)
     }

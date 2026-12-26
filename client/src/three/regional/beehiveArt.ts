@@ -4,13 +4,17 @@ import type { Kit } from '../kit'
 // Name boards, small signs and goods of the shops at the Beehive Centre, drawn as plain shapes and
 // letters. A name stands on a board only where a dated photograph shows it.
 export type Look = {
-  sign: 'plain' | 'carpets' | 'dreams' | 'tapi' | 'craft' | 'pets'
+  sign: 'plain' | 'clubs' | 'carpets' | 'dreams' | 'tapi' | 'craft' | 'pets' | 'bm' | 'outdoors' | 'home'
   /** Frame of the big board, ground of the small ones and of the band over the doors. */
   edge: string
   blade: string
   name: string
   /** Colour behind the top row of the shop windows. */
   band?: string
+  /** Colour behind the row of glass at the height of a hand, with small names on it. */
+  strip?: string
+  /** Pale film over the lower glass, with a poster. */
+  film?: string
   /** Boards instead of glass over the entrance. */
   dark?: string
   floor: string
@@ -182,8 +186,103 @@ function plain(k: Kit, w: number, h: number, small: boolean) {
   field(k, w * 0.205, 0, w * 0.55, h * 0.9, '#9a45cf', 0.006)
 }
 
-const arts = { carpets, dreams, tapi, craft, pets, plain }
-export const boardArt = (k: Kit, w: number, h: number, look: Look) => arts[look.sign](k, w, h, false)
+/** The board over the shared entrance: Everlast on a white panel, Gymfinity Kids on a purple one. */
+function clubs(k: Kit, w: number, h: number, small: boolean) {
+  field(k, 0, 0, w, h, '#33373e')
+  if (small) return
+  field(k, -w * 0.283, 0, w * 0.18, h * 0.86, '#e6e8e6', 0.006)
+  word(k, -w * 0.283, 0, w * 0.15, 0.62, 'EVERLAST', '#26282c', { font: 'Impact,"Arial Narrow",sans-serif' })
+  field(k, w * 0.232, 0, w * 0.532, h, '#5f2458', 0.006)
+  word(k, w * 0.232, 0.45, w * 0.46, 1.25, 'Gymfinity', '#f1edf0', { height: 0.86 })
+  word(k, w * 0.232, -0.72, w * 0.46, 0.72, 'CLUBS & NURSERY', '#efe9ee', { weight: 500, tracking: 0.04 })
+}
+
+/** Rays of orange red on dark blue behind the name, slightly tilted. */
+function bm(k: Kit, w: number, h: number, small: boolean) {
+  const blue = small ? '#2c2b63' : '#2b3166',
+    red = small ? '#c22f4d' : '#d24a35'
+  field(k, 0, 0, w, h, blue)
+  const n = small ? 15 : 26
+  // Where a ray at this angle leaves the board.
+  const rim = (a: number): [number, number, number] => {
+    const c = Math.cos(a),
+      s = Math.sin(a),
+      t = Math.min(w / 2 / Math.max(1e-6, Math.abs(c)), h / 2 / Math.max(1e-6, Math.abs(s)))
+    return [c * t, s * t, 0.011]
+  }
+  // Even steps along the edge of an ellipse keep the rays apart at the short ends.
+  const angle = (i: number) => {
+    const t = (i / n) * 2 * Math.PI
+    return Math.atan2(h * Math.sin(t), w * Math.cos(t))
+  }
+  for (let i = 0; i < n; i++) k.tri([0, 0, 0.011], rim(angle(i)), rim(angle(i + 0.5)), red)
+  const size = small ? w / 9.1 : 1
+  k.at(0, 0, 0.004, 0, () => {
+    const italic = { font: heavy, weight: 900 }
+    word(k, -0.05 * size, 0.52 * size, 3.5 * size, 1.5 * size, 'b&m', '#f5f3f1', { ...italic, height: 0.88 })
+    word(k, 0, -0.62 * size, 5.1 * size, 0.98 * size, 'home store', '#f5f3f1', { ...italic, height: 0.8 })
+  })
+}
+
+/** Blue board with an oval, the name in white and green hills below it. */
+function outdoors(k: Kit, w: number, h: number, small: boolean) {
+  const blue = '#1f4a93',
+    white = '#eef1f0'
+  field(k, 0, 0, w, h, blue)
+  const r = small ? w * 0.44 : 2.92,
+    v = small ? r * 0.72 : 1.52
+  const oval = (u: number, f: number, z: number, tint: string, foot = -Infinity) => {
+    const ring = Array.from({ length: 32 }, (_, i): [number, number, number] => {
+      const a = (i * Math.PI) / 16
+      return [u * Math.cos(a), Math.max(foot, f * Math.sin(a)), z]
+    })
+    for (let i = 2; i < ring.length; i++) k.tri(ring[0], ring[i - 1], ring[i], tint)
+  }
+  oval(r, v, 0.01, white)
+  oval(r * 0.975, v * 0.955, 0.014, blue)
+  const q = r / 2.92
+  // Hills, kept within the oval.
+  const edge = (x: number) => -Math.sqrt(Math.max(0, 1 - (x / (r * 0.975)) ** 2)) * v * 0.955
+  const hills = (tops: Vec2[], z: number, tint: string) => {
+    for (let i = 1; i < tops.length; i++) {
+      const [[a, p], [b, s]] = [tops[i - 1], tops[i]].map(([x, y]) => [x * q, y * q * (v / q / 1.52)])
+      const [f, g] = [edge(a), edge(b)]
+      if (p > f && s > g) {
+        k.tri([a, f, z], [b, g, z], [b, s, z], tint)
+        k.tri([a, f, z], [b, s, z], [a, p, z], tint)
+      }
+    }
+  }
+  hills([[-2.6, -0.42], [-2.25, 0.05], [-1.7, -0.62], [-1.35, -0.3], [-0.8, -0.86], [0, -0.7], [0.9, -0.95], [1.5, -0.62], [2.3, 0.02], [2.6, -0.42]], 0.018, '#4d9b46') // prettier-ignore
+  hills([[-1.9, -0.98], [-1.1, -0.72], [-0.3, -1.02], [0.5, -0.86], [1.3, -1.06], [1.9, -0.9]], 0.022, '#a9cfb0') // prettier-ignore
+  if (small) {
+    word(k, 0, v * 0.3, w * 0.5, v * 0.8, 'GO', white, { font: heavy, weight: 900, height: 0.86 })
+    return
+  }
+  word(k, 0, 0.62, 2.9, 1.35, 'GO', white, { font: heavy, weight: 900, height: 0.94 })
+  word(k, 0, -0.3, 2.7, 0.62, 'Outdoors', white, { height: 0.86 })
+}
+
+/** Dark board with the name in two lines, as on the photograph taken at night. */
+function home(k: Kit, w: number, h: number, small: boolean) {
+  field(k, 0, 0, w, h, '#33363d')
+  const f = small ? w / 4.6 : 1
+  word(k, 0, 0.42 * f, 3.4 * f, 1.15 * f, 'next', '#e9eaea', { weight: 400, height: 0.95 })
+  word(k, 0, -0.62 * f, 4 * f, 0.95 * f, 'HOME', '#e9eaea', { weight: 400, height: 0.86 })
+}
+
+const lines = ['GO Camping', 'GO Caravanning', 'GO Walking', 'GO Cycling', 'GO Climbing', 'GO Running']
+/** Small names on the blue strip of the shop windows, one in each light. */
+export function stripArt(k: Kit, w: number, h: number, look: Look, seed: number) {
+  if (look.sign !== 'outdoors') return
+  ;[-0.355, -0.01, 0.345].forEach((t, i) =>
+    word(k, w * t, 0, w * (i === 1 ? 0.36 : 0.26), h * 0.62, lines[(i + (seed > 60 ? 3 : 0)) % 6], '#eef0f2', { height: 0.5 })
+  )
+}
+
+const arts = { carpets, dreams, tapi, craft, pets, plain, clubs, bm, outdoors, home }
+export const boardArt = (k: Kit, w: number, h: number, look: Look, small = false) =>
+  arts[look.sign](k, w, h, small)
 export const bladeArt = (k: Kit, w: number, h: number, look: Look) => arts[look.sign](k, w, h, true)
 
 /** What stands on the band over the doors and, at Tapi, on the boards above it. */
@@ -192,6 +291,10 @@ export function doorArt(k: Kit, x: number, z: number, w: number, look: Look) {
     if (look.sign === 'carpets' || look.sign === 'pets')
       word(k, 0, 0, w * 0.36, 0.56, 'welcome', '#e9ebe9', { weight: 500 })
     if (look.sign === 'dreams') word(k, 0, 0, w * 0.86, 0.62, 'The Bed Specialist', '#33364f', { height: 0.62 })
+    if (look.sign === 'bm') word(k, 0, 0, w * 0.9, 0.5, 'Everything for your home... & More.', '#4d6e74', { weight: 500, height: 0.62 })
+    if (look.sign === 'outdoors')
+      word(k, 0, 0, w * 0.92, 0.5, "THE UK'S BIGGEST OUTDOOR STORES", '#eef0f2', { height: 0.6 })
+    if (look.sign === 'home') word(k, 0, 0, w * 0.6, 0.66, 'nextHOME', '#eceded', { weight: 400 })
     if (look.sign === 'craft') word(k, w * 0.02, 0, w * 0.3, 0.5, 'hobbycraft', '#dccbd0')
     if (look.sign === 'tapi') {
       word(k, 0, 0.02, w * 0.84, 0.5, 'CARPETS & FLOORS', '#eef0ee', { weight: 500 })

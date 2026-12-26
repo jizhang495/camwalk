@@ -2,15 +2,17 @@ import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import { terrain, type Kit } from '../kit'
 import { walkHeight } from '../walkHeight'
-import { boardArt, bladeArt, doorArt, stock, type Look } from './beehiveArt'
+import { boardArt, bladeArt, doorArt, stock, stripArt, type Look } from './beehiveArt'
 import {
   bollardOut,
   bollards,
   columnOut,
   columns,
   corner,
+  east,
   frame,
   kerb,
+  nook,
   pierAt,
   pierWide,
   screen,
@@ -20,7 +22,7 @@ import {
 } from './beehivePlan'
 import { lip, lowRoof, over, plate, shedRoof } from './beehiveRoof'
 
-// The western shops of the Beehive Centre. Every bay has a dark brick pier with orange bands and a
+// The western and southern shops of the Beehive Centre. Every bay has a dark brick pier with orange bands and a
 // pair of white struts under the eaves, a tall shop window and grey panels above it. A white soffit
 // climbs from the panels to the gutter. The entrance bay is glazed to the top, with a large board on
 // two white columns before it and a slatted canopy on masts over the board.
@@ -31,6 +33,8 @@ import { lip, lowRoof, over, plate, shedRoof } from './beehiveRoof'
 // https://www.geograph.org.uk/photo/8211466 (1 June 2024, Hobbycraft)
 // https://www.geograph.org.uk/photo/3158881 (8 June 2012, the northern block)
 // https://www.geograph.org.uk/photo/6717163 (29 March 2018, the southern block and the screen)
+// https://www.geograph.org.uk/photo/8211471 (1 June 2024, B&M, Go Outdoors, Next Home and Gymfinity Kids)
+// https://www.geograph.org.uk/photo/6221477 (14 June 2019, B&M and Go Outdoors)
 // Eaves, ridges, hips and the low annex are measured in the height survey, the rest is scaled from
 // the photographs. The rear walls on Rope Walk and the annex are in no photograph and are estimates.
 type Point = [number, number, number]
@@ -60,11 +64,16 @@ function quad(k: Kit, a: Point, b: Point, c: Point, d: Point, tint: string) {
   k.tri(a, c, d, tint)
 }
 
-/** Soffit, gutter and struts along a wall. A mitred end meets the eaves of the next wall. */
+/**
+ * Soffit, gutter and struts along a wall. A mitred end (1) meets the eaves of the next wall round an outer
+ * corner, 2 stands for an inner corner, a negative end runs on by its length.
+ */
 function eaves(k: Kit, from: number, to: number, mitre: [number, number], piers: number[]) {
   const [l, r] = mitre
   const x = (side: number, out: number) =>
-    side < 0 ? from - (l < 0 ? -l : l ? out : 0) : to + (r < 0 ? -r : r ? out : 0)
+    side < 0
+      ? from - (l < 0 ? -l : l === 2 ? -out : l ? out : 0)
+      : to + (r < 0 ? -r : r === 2 ? -out : r ? out : 0)
   quad(
     k,
     [x(-1, 0), top, back + 0.06],
@@ -126,6 +135,14 @@ function shopWindow(k: Kit, a: number, b: number, look: Look) {
   for (const t of w > 4.6 ? [0, 0.29, 0.69, 1] : [0, 0.36, 1])
     k.box(a + 0.03 + (w - 0.06) * t, (sill + head) / 2, back, 0.065, head - sill, 0.11, alloy)
   if (look.band) k.box(x, (bar + head) / 2, back - 0.035, w, head - bar - 0.065, 0.03, look.band)
+  if (look.strip) {
+    k.box(x, (low + bar) / 2, back - 0.035, w, bar - low - 0.065, 0.03, look.strip)
+    k.at(x, (low + bar) / 2, back - 0.018, 0, () => stripArt(k, w, bar - low - 0.07, look, Math.round(a)))
+  }
+  if (look.film) {
+    k.box(x, (sill + bar) / 2, back - 0.035, w, bar - sill - 0.065, 0.03, look.film)
+    k.at(x + 0.35, 1.55, back + 0.03, 0, () => boardArt(k, 2.1, 1.5, look, true))
+  }
   panels(k, x, w)
 }
 
@@ -290,7 +307,8 @@ function yardScreen(k: Kit) {
   for (const x of gate) k.at(x, 0, -z - 1.5, Math.PI / 2, () => leaf(2.9))
 }
 
-export function paintShop(k: Kit, site: Feature, name: keyof typeof shops, look: Look) {
+/** `plainAt` lists bays of the front whose glass is clear. */
+export function paintShop(k: Kit, site: Feature, name: keyof typeof shops, look: Look, plainAt?: number[]) {
   const shop: Shop = shops[name]
   const { row, walls, piers } = shop
   const whole = k.scope === 'building'
@@ -321,10 +339,10 @@ export function paintShop(k: Kit, site: Feature, name: keyof typeof shops, look:
           r = inner(x, -1)
         const open = lines[n] > i - 0.01 && x < j + 0.01
         if (open) entrance(k, l, r, look, lines[n] < i + 0.01)
-        else shopWindow(k, l, r, look)
+        else shopWindow(k, l, r, plainAt?.includes(piers[0] + n) ? { ...look, film: undefined, strip: undefined } : look)
       })
-      const end = last && name !== 'dreams' ? 1 : 0,
-        start = row !== south && from === 0 && name !== 'tapi' ? 1 : 0
+      const end = name === 'home' ? 2 : last && name !== 'dreams' ? 1 : 0,
+        start = name === 'kids' ? 2 : row !== south && from === 0 && name !== 'tapi' ? 1 : 0
       eaves(
         k,
         a,
@@ -352,8 +370,20 @@ export function paintShop(k: Kit, site: Feature, name: keyof typeof shops, look:
     }
     // Ends and rear.
     const deep = row.deep
-    if (name === 'gym' || name === 'craft')
-      k.at(0, 0, -deep, -Math.PI / 2, () => sideWall(k, deep, [-lip, name === 'craft' ? 1 : 0]))
+    if (name === 'gym' || name === 'craft' || name === 'bm')
+      k.at(0, 0, -deep, -Math.PI / 2, () => sideWall(k, deep, [-lip, name === 'gym' ? 0 : 1]))
+    if (name === 'home')
+      // Behind the end of the first shop the west side shows a plain wall.
+      k.at(row.long, 0, 0, Math.PI / 2, () => {
+        const mid = (nook + deep) / 2 - 0.05,
+          long = deep - nook + 0.1
+        k.box(mid, 1.35, -0.12, long, 3.3, 0.24, brick)
+        k.box(mid, (3 + plate) / 2, -0.14, long, plate - 3, 0.22, panel)
+        k.box(mid, 3, -0.02, long, 0.07, 0.07, gutter)
+        for (let y = 3.95; y < plate - 0.4; y += 0.95) k.box(mid, y, -0.026, long, 0.018, 0.014, shadow)
+        k.box(mid, plate - 0.06, lip, long, 0.2, 0.13, gutter)
+        k.box(mid, plate - 0.1, lip / 2 - 0.02, long, 0.05, lip + 0.02, soffit)
+      })
     if (name === 'pets' || name === 'tapi')
       k.at(row.long, 0, 0, Math.PI / 2, () => sideWall(k, deep, [1, -lip]))
     if (name === 'dreams') {
@@ -381,8 +411,11 @@ export function paintShop(k: Kit, site: Feature, name: keyof typeof shops, look:
         row.long,
         deep,
         walls,
-        [over, row === south ? 0 : over],
-        name === 'gym' ? [] : [[[name === 'kids' ? corner : from, to], over]]
+        [over, row === south || row === east ? 0 : over],
+        name === 'gym'
+          ? []
+          : [[[name === 'kids' ? corner : from, to], over, name === 'kids' ? 'left' : name === 'home' ? 'right' : undefined]],
+        name === 'home' ? nook : undefined
       )
   })
   terrain(k, () =>
@@ -391,7 +424,7 @@ export function paintShop(k: Kit, site: Feature, name: keyof typeof shops, look:
       if (name === 'gym') return
       const strip = (z0: number, z1: number, y: number, tint: string) =>
         k.convexGround([[a, z0], [a, z1], [to, z1], [to, z0]], y, tint) // prettier-ignore
-      strip(-0.1, kerb, 0.026, 'herringbone:#d6c6b4')
+      strip(-0.1, kerb, 0.026, row === east ? 'flags:#c9c4ba' : 'herringbone:#d6c6b4')
       strip(kerb, kerb + 0.13, 0.03, 'stone:#b9b4ab')
       strip(kerb + 0.13, 3.8, 0.012, 'asphalt:#c6c1b7')
     })

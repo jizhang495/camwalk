@@ -77,7 +77,9 @@ export function shedRoof(
   deep: number,
   range: Vec2,
   ends: Vec2,
-  fronts: [Vec2, number][]
+  fronts: [Vec2, number, inner?: 'left' | 'right'][],
+  /** The far end is open only behind this depth. */
+  nook?: number
 ) {
   const mid = deep / 2,
     m = (10.65 - plate) / mid
@@ -98,18 +100,25 @@ export function shedRoof(
   ]
   paint(k, planes, range)
   // The parts outside the walls: over the fronts, and round an open end with its two corners.
-  for (const [[from, to], out] of fronts) {
+  for (const [[from, to], out, inner] of fronts) {
     if (!out) continue
-    const l = from === 0 ? -a : from,
-      r = to === long ? long + b : to
+    // In an inner corner the two eaves meet on the diagonal.
+    const l = inner === 'left' ? from + out : from === 0 ? -a : from,
+      r = inner === 'right' ? to - out : to === long ? long + b : to
     const ring: Vec2[] = [[from, 0], [l, -out], [r, -out], [to, 0]] // prettier-ignore
-    paint(k, [{ ring, high: front, along: 'd' }], [l, r])
+    paint(k, [{ ring, high: front, along: 'd' }], [Math.min(from, l), Math.max(to, r)])
   }
   if (a && range[0] === 0)
     paint(
       k,
       [{ ring: [[0, 0], [0, deep + lip], [-a, deep + lip], [-a, -over]], high: (s) => plate + m * s, along: 's' }], // prettier-ignore
       [-a, 0]
+    )
+  if (nook && range[1] === long)
+    paint(
+      k,
+      [{ ring: [[long, nook], [long + lip, nook], [long + lip, deep + lip], [long, deep + lip]], high: (s) => plate + m * (long - s), along: 's' }], // prettier-ignore
+      [long, long + lip]
     )
   if (b && range[1] === long)
     paint(
