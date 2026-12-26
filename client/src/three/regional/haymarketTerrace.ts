@@ -26,6 +26,10 @@ export type HaymarketHouse = {
   door: string
   /** Metres to raise the roof so that it meets the next house. */
   lift?: number
+  /** Another front, drawn in the frame of the terrace. */
+  face?: (s: Stage, w: number) => void
+  /** No chimney on the right party wall. */
+  bare?: true
 }
 
 export const wall = coat('gault:#a08f6e').tint,
@@ -307,7 +311,8 @@ export function haymarketHouse(k: Kit, site: Feature, o: HaymarketHouse) {
       // The wing starts at the inner corner, at the depth of the main house.
       const inner = plan.filter(([x, z]) => z < -deep + 0.6 && z > -deep - 0.6 && x > 0.5 && x < w - 0.5)[0]
       const outer = plan.reduce((p, q) => (q[1] < p[1] - 0.2 || (Math.abs(q[1] - p[1]) <= 0.2 && (right ? q[0] < p[0] : q[0] > p[0])) ? q : p))
-      facade(s, o, w)
+      if (o.face) o.face(s, w)
+      else facade(s, o, w)
       if (o.end) endWall(s, deep)
       else {
         const l: P2[] = [
@@ -345,7 +350,7 @@ export function haymarketHouse(k: Kit, site: Feature, o: HaymarketHouse) {
         k.rod(0, ridge + 0.02, axis, far, ridge + 0.02, axis, 0.075, crest, 6)
       }
       // Each house draws the stack on its right party wall.
-      stack(k, w - 0.02, 0.72, 1.75, 7.9, 10.3, wall)
+      if (!o.bare) stack(k, w - 0.02, 0.72, 1.75, 7.9, 10.3, wall)
     })
   })
 }

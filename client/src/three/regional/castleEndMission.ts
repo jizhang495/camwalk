@@ -15,14 +15,14 @@ import { yawOf } from '../streetPlan'
 //
 // The frame runs along the long side to Pound Hill from the corner over the foundation stone,
 // with z towards the street. Heights are above one level of the sea.
-export const brick = coat('brick:#9c5540').tint,
+export const brick = coat('brick:#a2684f').tint,
   tiles = 'pantile:#756b63',
   crest = 'matte:#5b524b',
-  gault = coat('gault:#a4937a').tint
-const stone = 'stone:#dccaa2',
-  pale = 'stone:#e6dcc4',
+  gault = coat('gault:#ab9668').tint
+const stone = 'portland:#ead9ae',
+  pale = 'portland:#f1ead8',
   sunk = '#9c8860',
-  blue = '#4a74a3',
+  blue = '#577a9e',
   black = '#26282c',
   glass = 'glass:#39444c',
   white = '#e9e9e4'
@@ -148,8 +148,8 @@ function entrance(k: Kit, w: number, foot: number, ground: (u: number, v: number
   reveal(k, archRing(a, splay, 0), archRing(a, 0, 0), 0.012, 0.3, stone, 0.7)
   // Hood mould with its stops, and an inner roll
   const hood = archLine(a, 0.26, 9)
-  ribbon(k, hood, 0.075, 0, 0.09, 'stone:#a3946f')
-  for (const s of both) k.ball(x + s * (0.75 + 0.26), a.spring - 0.05, 0.06, 0.075, 0.075, 0.07, 'stone:#a3946f')
+  ribbon(k, hood, 0.075, 0, 0.09, 'portland:#a8987a')
+  for (const s of both) k.ball(x + s * (0.75 + 0.26), a.spring - 0.05, 0.06, 0.075, 0.075, 0.07, 'portland:#a8987a')
   ribbon(k, archLine(a, 0.07, 9), 0.05, -0.2, -0.08, stone)
   // Words in relief on a sunk ground
   const r = 0.75,
@@ -198,7 +198,7 @@ function entrance(k: Kit, w: number, foot: number, ground: (u: number, v: number
       deep = out - near,
       [cx, cz, wide] = [x + (pier.from - l) / 2, (near + out) / 2, l + pier.from]
     k.box(cx, (lo + hi - 0.07) / 2, cz, wide, hi - 0.07 - lo, deep, brick)
-    k.box(cx, hi - 0.035, cz + 0.015, wide + 0.03, 0.07, deep + 0.03, 'stone:#a69c86')
+    k.box(cx, hi - 0.035, cz + 0.015, wide + 0.03, 0.07, deep + 0.03, 'portland:#b3aa98')
     near = out
   })
   const [l, m] = [x + pier.from, x + pier.to],
@@ -223,8 +223,8 @@ function entrance(k: Kit, w: number, foot: number, ground: (u: number, v: number
 }
 /** The facet with the foundation stone. */
 function cornerStone(k: Kit, x: number) {
-  plate(k, [[x - 0.56, 1.06], [x + 0.56, 1.06], [x + 0.56, 1.69], [x - 0.56, 1.69]], [], 0.014, 'stone:#e2d5b4')
-  const line = (text: string, w: number, y: number, h = 0.062) => cut(k, text, w, h, '#7f6f4c', (u, v) => [x + u, y + v, 0.02], 0.16)
+  plate(k, [[x - 0.56, 1.06], [x + 0.56, 1.06], [x + 0.56, 1.69], [x - 0.56, 1.69]], [], 0.014, 'portland:#f0e4c4')
+  const line = (text: string, w: number, y: number, h = 0.062) => cut(k, text, w, h, '#6a5836', (u, v) => [x + u, y + v, 0.02], 0.16)
   line('THIS MEMORIAL STONE', 1.02, 1.595)
   line('WAS LAID ON', 0.56, 1.5)
   line('MARCH 6TH 1884', 0.84, 1.405)
@@ -236,7 +236,7 @@ function cornerStone(k: Kit, x: number) {
 }
 /** Board of the church, as it hung in July 2024. */
 function board(k: Kit, x: number) {
-  const purple = '#33266f',
+  const purple = '#4a3b93',
     yellow = '#f0e11e',
     y = 2.98
   k.box(x, y, 0.045, 1.2, 0.98, 0.03, purple)
@@ -277,13 +277,13 @@ function longSide(k: Kit, w: number, grade: (x: number) => number, big: Hole[], 
   const edges = [9.98, ...upper.flatMap(({ x, w }) => [x - w / 2 - 0.32, x + w / 2 + 0.32]), w]
   for (let i = 0; i < edges.length; i += 2) if (edges[i + 1] - edges[i] > 0.3) cogs(k, edges[i], edges[i + 1])
   // Side door in a pointed stone frame
-  const a: Arch = { x: 11, w: 0.78, sill: grade(11) + 0.06, spring: 1.75, apex: 2.66 },
+  const a: Arch = { x: 11, w: 0.78, sill: grade(11) + 0.06, spring: 1.75, apex: 2.62 },
     side: P2[] = teeth({ half: 0.39, from: a.sill, to: 1.72, out: [0.16, 0.26] })
-  plate(k, [[11.39, a.sill], ...right(11, side), [11.39 + 0.26, 1.72], ...archLine(a, 0.26, 7), [11 - 0.65, 1.72], ...mirror(11, side), [11 - 0.39, a.sill], ...archLine(a, 0, 7).reverse()], [], 0.013, stone)
+  plate(k, [[11.39, a.sill], ...right(11, side), [11.39 + 0.26, 1.72], ...archLine(a, 0.32, 7), [11 - 0.65, 1.72], ...mirror(11, side), [11 - 0.39, a.sill], ...archLine(a, 0, 7).reverse()], [], 0.013, stone)
   reveal(k, archRing(a, 0, 0), archRing(a, 0, 0), 0.012, 0.24, stone, 0.62)
   plate(k, archRing(a, 0.01, 0), [], -0.22, '#241f1c')
   for (let i = 1; i < 6; i++) k.box(11 - 0.39 + i * 0.13, (a.sill + 2.2) / 2, -0.218, 0.01, 2.2 - a.sill, 0.01, '#14110f')
-  k.box(11, a.sill - 0.05, 0.02, 1.2, 0.1, 0.3, 'stone:#a69c86')
+  k.box(11, a.sill - 0.05, 0.02, 1.2, 0.1, 0.3, 'portland:#b3aa98')
   k.box(11, 2.98, 0.09, 0.2, 0.12, 0.18, '#d9dadb')
   bands(k, 9.98, w, [2.88, 3.1], ring(lower), 0.016)
   bands(k, 0, 9.8, sillBand)
@@ -321,7 +321,7 @@ export function mission(k: Kit, site: Feature) {
         { x: 13.55, y: 3.7, w: 1.66, h: 0.92 },
         { x: 16.55, y: 3.7, w: 1.66, h: 0.92 },
       ]
-    s.wall({ a: p[4], b: p[5], top: eaves, tint: brick, holes: [...tall, ...lower, ...upper], lining: stone }, (w, grade) => {
+    s.wall({ a: p[4], b: p[5], top: eaves, tint: brick, holes: [...tall, ...lower, ...upper, { x: 11, y: foot + 0.05, w: 0.78, h: 2.62 - foot - 0.05, deep: 0 }], lining: stone }, (w, grade) => {
       longSide(k, w, grade, tall, lower, upper)
       k.at(w / 2, 0, 0, 0, () => plinth(k, w, foot, (x) => grade(x + w / 2), 0.32, brick, 0.05))
     })

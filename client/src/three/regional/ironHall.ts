@@ -1,6 +1,6 @@
 import type { Feature } from '../../geo'
 import type { Kit } from '../kit'
-import { archRing, plate, reveal, ribbon, type Arch } from './bodleyMasonry'
+import { plate, reveal, ribbon } from './bodleyMasonry'
 import { ironHall } from './castlePoundPlan'
 import { both, crestOf, mews, range, roofs, type Hole, type P2, type V3 } from './honeyMews'
 
@@ -11,7 +11,7 @@ import { both, crestOf, mews, range, roofs, type Hole, type P2, type V3 } from '
 export const black = '#2b2d33',
   sheetRoof = '#30333a'
 const rib = '#1f2126',
-  blue = '#4a78a8',
+  blue = '#577fa8',
   white = '#ecece8',
   rail = 'metal:#1f2022',
   glass = 'glass:#55616a'
@@ -96,21 +96,25 @@ export function ironMission(k: Kit, site: Feature) {
     // Porch
     const wide = r - l,
       floor = 0.3,
-      door: Arch = { x: wide / 2, w: 0.94, sill: floor, spring: 1.86, apex: 2.13 }
+      door = wide / 2
     s.wall({ a: [l, front], b: [l, out], top: 2.12, tint: black }, (w) => folds(k, w, foot, () => 2.12, []))
     s.wall({ a: [r, out], b: [r, front], top: 2.12, tint: black }, (w) => folds(k, w, foot, () => 2.12, []))
     k.at(l, 0, out, 0, () => {
-      const top = 2.12 + (wide / 2) * 1.02,
-        hole = [[door.x - 0.47, floor], [door.x + 0.47, floor], ...archRing(door, 0, 0, 5).slice(2)] as P2[]
+      const top = 2.12 + (wide / 2) * 1.02
+      // Low point over rounded shoulders
+      const shape = (grow: number): P2[] => {
+        const side = [[0.47, 1.8], [0.455, 1.9], [0.4, 1.99], [0.29, 2.06]].map(([u, v]): P2 => [u + grow, v + grow * 0.6])
+        return [...side.map(([u, v]): P2 => [door + u, v]), [door, 2.17 + grow], ...side.reverse().map(([u, v]): P2 => [door - u, v])]
+      }
+      const hole: P2[] = [[door - 0.47, floor], [door + 0.47, floor], ...shape(0)]
       plate(k, [[0, foot], [wide, foot], [wide, 2.12], [wide / 2, top], [0, 2.12]], [hole], 0, black)
-      folds(k, wide, foot, (x) => 2.12 + (wide / 2 - Math.abs(x - wide / 2)) * 1.02, [{ x: door.x, y: foot, w: 0.98, h: 2.2 - foot }])
+      folds(k, wide, foot, (x) => 2.12 + (wide / 2 - Math.abs(x - wide / 2)) * 1.02, [{ x: door, y: foot, w: 1, h: 2.24 - foot }])
       reveal(k, hole, hole, 0.01, 0.07, blue)
-      const arc = archRing(door, 0.045, 0, 5).slice(2)
-      ribbon(k, [[door.x + 0.515, floor], ...arc, [door.x - 0.515, floor]], 0.09, -0.02, 0.045, blue)
+      ribbon(k, [[door + 0.515, floor], ...shape(0.045), [door - 0.515, floor]], 0.09, -0.02, 0.045, blue)
       plate(k, hole, [], -0.05, white)
-      k.box(door.x + 0.36, 1.32, -0.03, 0.04, 0.09, 0.05, '#4b4c4e')
-      k.box(door.x + 0.02, 1.76, -0.044, 0.05, 0.2, 0.01, '#b59b5b')
-      k.box(door.x - 0.16, 1.78, -0.045, 0.13, 0.26, 0.008, '#d8d8d4')
+      k.box(door + 0.36, 1.32, -0.03, 0.04, 0.09, 0.05, '#4b4c4e')
+      k.box(door + 0.02, 1.76, -0.044, 0.05, 0.2, 0.01, '#b59b5b')
+      k.box(door - 0.16, 1.78, -0.045, 0.13, 0.26, 0.008, '#d8d8d4')
       // Boards of the gable, with a lamp under their point
       for (const t of both) {
         const a: P2 = [wide / 2, top + 0.13],
@@ -132,7 +136,7 @@ export function ironMission(k: Kit, site: Feature) {
       // Two stone steps and black rails
       const g = s.ground(l + wide / 2, out + 0.7)
       for (const [to, y] of [[0.3, floor - 0.02], [ironHall.steps, (floor + g) / 2 - 0.01]])
-        k.box(wide / 2, (y + g - 0.3) / 2, to / 2, 1.24 + (to > 0.4 ? 0.1 : 0), y - g + 0.3, to, 'stone:#8f8878')
+        k.box(wide / 2, (y + g - 0.3) / 2, to / 2, 1.24 + (to > 0.4 ? 0.1 : 0), y - g + 0.3, to, 'portland:#a39c8c')
       for (const t of both) {
         const x = wide / 2 + t * 0.62
         k.rod(x, 1.18, 0.02, x, 1.12, 0.12, 0.018, rail, 6)

@@ -9,9 +9,26 @@ import type { BuildingDetail } from '../../client/src/three/blocks/types'
 import { wallOf } from '../../client/src/three/regional/castlePoundPlan'
 
 type P = [number, number, number]
-const ids = ['w146205315', 'w192248560']
+const ids = [
+  'w146205315',
+  'w192248560',
+  'w147549440',
+  'w147549442',
+  'w147549445',
+  'w147549438',
+  'w146196551',
+  'w146196548',
+  'w147984440',
+  'w192248561',
+  'w147984446',
+  'w147984445',
+  'w147984448',
+  'w147984444',
+  'w146196556',
+]
 const signs: Record<string, string[]> = {
   w146205315: [...'劍橋華人基督教會', 'Cambridge Chinese Christian Church', '剑桥华人基督教会', 'Est. 1997 成立'],
+  w146196551: ['EVE WALDRON DESIGN', 'INTERIORS', 'EVE WALDRON DESIGN', 'POUND HILL'],
 }
 const load = async (id: string) => (await import(`../../client/src/three/blocks/${id}.ts`)).default as BuildingDetail
 

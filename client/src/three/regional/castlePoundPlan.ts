@@ -59,5 +59,17 @@ const ironSteps = (at: Frame): Solid[] => {
   return [solidBox('iron-hall-steps', at, (from + to) / 2, out + ironHall.steps / 2, to - from - 0.1, ironHall.steps, 1)]
 }
 
+/** Low walls before Nos. 6 to 9 Haymarket Road, in line with those of the first five houses. */
+export const frontGarden: { id: string; edge: number; out: number; walls: Vec2[]; step: Vec2 }[] = [
+  { id: 'w147549440', edge: 1, out: 1.32, walls: [[2.35, 5.93]], step: [1.33, 2.37] },
+  { id: 'w147549442', edge: 3, out: 1.32, walls: [[0.02, 3.75]], step: [3.89, 4.83] },
+  { id: 'w147549445', edge: 1, out: 1.32, walls: [[1.1, 5.45]], step: [0, 0.94] },
+  { id: 'w147549438', edge: 3, out: 1.32, walls: [[0.02, 3.35]], step: [3.5, 4.5] },
+]
+const gardenSolids = frontGarden.flatMap(({ id, edge, out, walls }): Solid[] => {
+  const at = wallOf(id, edge, 6)
+  return at ? walls.map(([l, r], i) => solidBox(`${id}-front-${i}`, at, (l + r) / 2, out, r - l, 0.26, 0.6)) : []
+})
+
 export const poundRings: [string, Vec2[]][] = ironAt ? [[ironHall.id, ironRing]] : []
-export const poundSolids: Solid[] = [...(corner ? missionSteps(corner) : []), ...(ironAt ? ironSteps(ironAt) : [])]
+export const poundSolids: Solid[] = [...(corner ? missionSteps(corner) : []), ...(ironAt ? ironSteps(ironAt) : []), ...gardenSolids]
