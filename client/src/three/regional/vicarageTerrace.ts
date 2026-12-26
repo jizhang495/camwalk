@@ -16,8 +16,8 @@ import { across, low, tall, walls, type Plot, type Terrace } from './vicarageTer
 // 2019 height survey. Estimates: the colours of the doors, 1 and 3 in the manner of 5, and
 // everything behind.
 
-const brick = coat('brick:#8b5b47'),
-  gable = coat('brick:#955f47'),
+const brick = coat('brick:#9a725a'),
+  gable = coat('brick:#a57557'),
   dark = '#3f332d',
   black = '#1f2021',
   white = '#e9e8e4',
@@ -29,7 +29,7 @@ const brick = coat('brick:#8b5b47'),
 const front: Bands = [[99, brick]],
   side: Bands = [[99, gable]]
 /** Pale and burnt bricks among the others. */
-const odd = ['#c9b79c', '#b9a083', '#d2c6b0', '#a98a6c', '#54382f', '#c2a47c']
+const odd = ['#c9b79c', '#7c5440', '#b9a083', '#a8784f', '#d2c6b0', '#5a3d32', '#b08a62', '#8f5a40']
 
 /** Pavement before 9 to 19, which all heights are measured from. */
 const datum = 7.06
@@ -71,7 +71,7 @@ function mottle(
   seed: number,
   [l, r, y0, y1]: Rect,
   holes: (x: number, y: number) => boolean,
-  many = 2.4
+  many = 4.2
 ) {
   const n = Math.round((r - l) * (y1 - y0) * many)
   for (let i = 0; i < n; i++) {
@@ -205,7 +205,7 @@ function porch(k: Kit, s: Frame, home: Terrace, o: Opening) {
     lights(k, l, { frame: white, parts: 1 })
     k.box(l.x, o.low + 0.44, -o.deep + 0.035, l.w, 0.86, 0.07, look.panel ?? white)
   }
-  k.box(o.x, o.low - 0.09, -o.deep / 2 + 0.05, o.w + 0.1, 0.18, o.deep + 0.14, concrete)
+  k.box(o.x, o.low - 0.078, -o.deep / 2 + 0.05, o.w + 0.1, 0.18, o.deep + 0.14, concrete)
   for (const e of [-1, 1])
     k.box(o.x + e * (o.w / 2 + 0.055), (o.low + o.top) / 2, 0.006, 0.11, o.top - o.low, 0.03, jamb)
   k.box(o.x, o.top + 0.06, 0.012, o.w + 0.22, 0.12, 0.04, dim(jamb, 0.7))
@@ -238,7 +238,7 @@ function lowHome(k: Kit, site: Feature, home: Terrace) {
     // Blank brick beside the recessed door.
     wall(k, s, [0, 0], [w, 0], { tops: floor + 0.02, bands: front, ops: [recess] }, () => {
       porch(k, s, home, recess)
-      mottle(k, home.no + 50, [0.1, w - 0.1, 0.25, floor - 0.1], (u) => Math.abs(u - recess.x) < 1.2, 1.7)
+      mottle(k, home.no + 50, [0.1, w - 0.1, 0.25, floor - 0.1], (u) => Math.abs(u - recess.x) < 1.2, 3)
       pipe(k, from(2.68), base - 0.05, floor, 0.03, dark, 0.02)
       if (home.no === 19) {
         // A blue bin stood in the porch.
@@ -268,8 +268,8 @@ function lowHome(k: Kit, site: Feature, home: Terrace) {
     const wide = Math.hypot(d[0] - c[0], d[1] - c[1]),
       last = y(deep(w / 2))
     const yard = s.grade(w / 2, -s.deep[0] - 0.5) + 0.1
-    const glass = opening(wide / 2 + (n % 2 ? 0.75 : -0.75), 1.7, yard, yard + 2.1, 0.1),
-      small = opening(wide / 2 + (n % 2 ? -1.05 : 1.05), 1.1, yard + 1, yard + 2.1, 0.1)
+    const glass = opening(wide / 2 + (n % 2 ? 0.8 : -0.8), 1.7, yard, yard + 2.1, 0.1),
+      small = opening(wide / 2 + (n % 2 ? -1.0 : 1.0), 1.1, yard + 1, yard + 2.1, 0.1)
     wall(
       k,
       s,
@@ -353,7 +353,7 @@ function lowHome(k: Kit, site: Feature, home: Terrace) {
         c,
         { tops: line(long + proud, (b) => y(b - proud), crest + proud), bands: side },
         () => {
-          mottle(k, 7, [0.3, 6.4, 0.3, 4.6], () => false, 3)
+          mottle(k, 7, [0.3, 6.4, 0.3, 4.6], () => false, 4.5)
           // Brickwork steps out under the eaves to meet the gutter.
           for (let i = 0; i < 6; i++) {
             const reach = 0.055 * (i + 1)
@@ -451,8 +451,8 @@ function boxWindow(k: Kit, x: number, w: number, top: number) {
     k.tri(a, b, c, navy)
     k.tri(a, c, d, navy)
   }
-  k.tri([l, foot, 0], [r, foot, 0], [r, low, out], white)
-  k.tri([l, foot, 0], [r, low, out], [l, low, out], white)
+  k.tri([l, foot, 0], [r, foot, 0], [r, low, out], '#4d3d34')
+  k.tri([l, foot, 0], [r, low, out], [l, low, out], '#4d3d34')
   k.at(0, 0, out + 0.05, 0, () => {
     lights(k, { ...opening(x, w + 0.02, low, top, 0.05) }, { frame: white, parts: 4 })
     k.box(x, low - 0.02, -0.005, w + 0.08, 0.06, 0.12, white)
@@ -473,7 +473,7 @@ function tallHome(k: Kit, site: Feature, home: Terrace) {
     const put = (x: number, back: number) => at(x, walls.front + back)
     const [a, b, c, d] = [put(0, 0), put(w, 0), put(w, 2 * crest), put(0, 2 * crest)]
     const pave = (t: number) => s.grade(from(t), -walls.front + 0.4)
-    const base = pave(0.95) + 0.17,
+    const base = pave(0) + 0.17,
       shelf = Math.max(2.42, base + 2.16)
     const recess = opening(from(0.98), 1.24, base, shelf - 0.12, 0.45),
       // Two small lights high in the wall of 7. No view shows those of the others as well.
@@ -502,7 +502,7 @@ function tallHome(k: Kit, site: Feature, home: Terrace) {
             (home.no !== 7 && t > 1.5 && t < 5.7 && v > 2.95)
           )
         },
-        2
+        3.2
       )
       // A flat hood runs over both doors of a pair. The one of 5 and 7 has a red top.
       const [h0, h1] = [from(0), from(2)].sort((p, q) => p - q),
@@ -514,7 +514,8 @@ function tallHome(k: Kit, site: Feature, home: Terrace) {
         const clay = '#a9453b'
         k.tri([r0, y0, 0.68], [r1, y0, 0.68], [r1, y1, 0.02], clay)
         k.tri([r0, y0, 0.68], [r1, y1, 0.02], [r0, y1, 0.02], clay)
-        for (const x of [r0, r1]) k.tri([x, y0, 0.02], [x, y0, 0.68], [x, y1, 0.02], dim(clay, 0.75))
+        const free = from(1.75)
+        k.tri([free, y0, 0.02], [free, y0, 0.68], [free, y1, 0.02], dim(clay, 0.75))
       }
       const drain = home.no === 1 ? from(w - 0.75) : home.no === 5 ? from(w - 0.1) : undefined
       if (drain !== undefined) {
@@ -540,7 +541,7 @@ function tallHome(k: Kit, site: Feature, home: Terrace) {
     })
     const end = (p: Vec2, q: Vec2, seed: number, base?: number) =>
       wall(k, s, p, q, { tops: line(2 * crest, y, crest), bands: side, base }, () => {
-        mottle(k, seed, [0.4, 2 * crest - 0.4, 0.4, 5.1], () => false, 2.4)
+        mottle(k, seed, [0.4, 2 * crest - 0.4, 0.4, 5.1], () => false, 3.6)
         verge(
           k,
           line(2 * crest, (b) => y(b) + 0.045, crest),

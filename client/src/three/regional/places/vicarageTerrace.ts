@@ -5,10 +5,10 @@ import { coat } from '../homeFinish'
 import { kerbside } from '../kerbside'
 import { parkedCar, streetParking } from '../parking'
 import type { Place } from '../placePainters'
-import { along, boardFence, pave } from '../placeParts'
+import { along, pave } from '../placeParts'
 import { thicket } from '../ruralParts'
 import { kerbMarks, kerbOf } from '../sturtonKerb'
-import { stripe } from '../yardParts'
+import { palings, stripe } from '../yardParts'
 import {
   axis,
   bays,
@@ -40,8 +40,8 @@ const mouth: Vec2[] = [
 const edges = { [-1]: north, 1: south },
   left = kerbOf(north, mouth, []),
   right = kerbOf(south, mouth, [])
-const buff = coat('gault:#b7a26c').tint,
-  cap = coat('gault:#a8935f').tint
+const buff = coat('gault:#a8955f').tint,
+  cap = coat('gault:#988658').tint
 const soil = 'aggregate:#5f5040'
 
 export default {
@@ -77,14 +77,18 @@ export default {
     yield
     thicket(k, hedge.line, hedge.deep, hedge.high, { sprays: 6 })
     yield
-    boardFence(k, fence.line, fence.high, '#7d7361')
-    boardFence(k, boards.line, boards.high, '#86765c')
+    palings(k, fence.line, fence.high, '#857a66')
+    palings(k, boards.line, boards.high, '#8d7c61')
     yield
     // Ivy up the stem, weeds at its foot and along the wall.
     const [x, z] = ivy.at
     rigid(k, k.ground(x, z), () => {
-      leafyShrub(k, [x, -0.05, z], ivy.wide, ivy.high, foliage('#3f5836'), { seed: 3, size: 0.36, cards: 170 })
-      leafyShrub(k, [x + 0.45, 3.2, z - 0.1], 1, 3.2, foliage('#48613a'), { seed: 6, size: 0.34, cards: 80 })
+      for (const [u, y, v, wide, high, seed] of [
+        [0, -0.05, 0, ivy.wide, 3.1, 3],
+        [0.12, 2.2, -0.1, 1.55, 2.7, 6],
+        [-0.15, 4, 0.05, 1.3, 2.4, 1],
+      ])
+        leafyShrub(k, [x + u, y, z + v], wide, high, foliage('#59733f'), { seed, size: 0.32, cards: 130 })
     })
     for (const [u, v, size] of [
       [1442.1, -144.95, 0.6],
@@ -92,12 +96,17 @@ export default {
       [1437.4, -145, 0.55],
       [1435, -145.2, 0.4],
       [1444.6, -145.1, 0.5],
+      // Weeds between the wall and the kerb.
+      ...[14, 19.5, 23, 28.5, 31, 36.5, 41, 43.5, 47, 50.5, 54].map((s, i) => [
+        ...on(s, -1.99).at,
+        0.24 + (i % 3) * 0.07,
+      ]),
     ])
       rigid(k, k.ground(u, v), () =>
         leafyShrub(k, [u, -0.05, v], 0.9 * size + 0.2, size, foliage('#6f8f4a'), {
           seed: u % 6,
           size: 0.22,
-          cards: 26,
+          cards: size < 0.4 ? 12 : 26,
         })
       )
     yield

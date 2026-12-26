@@ -8,6 +8,6 @@ export default {
   id: 'w52115620',
   name: '5 Vicarage Terrace',
   view: [1487.6, -151.9, 1490.2, -146.3, 3],
-  wall: 'brick:#8b5b47',
+  wall: 'brick:#9a725a',
   mass: vicarageHome,
 } satisfies BuildingDetail

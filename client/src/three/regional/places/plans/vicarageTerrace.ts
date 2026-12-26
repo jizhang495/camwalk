@@ -78,7 +78,7 @@ export const boards = {
   high: 1.85,
 }
 /** Tree full of ivy before the fence, with the things that stand beside it. */
-export const ivy = { at: [1443.4, -145.45] as Vec2, high: 5.2, wide: 1.25 }
+export const ivy = { at: [1443.4, -145.45] as Vec2, wide: 1.15 }
 export const sign: Vec2 = [1441.9, -146.85]
 export const stone: Vec2 = [1442.6, -146.75]
 export const stub: Vec2 = [1441.6, -145.3]
