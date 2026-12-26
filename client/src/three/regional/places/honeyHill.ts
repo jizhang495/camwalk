@@ -207,7 +207,7 @@ function furniture(k: Kit) {
   for (const [line, high] of steps)
     along(k, line, 1.1, (size, i) => {
       const n = Math.round(high / 0.12)
-      k.box(0, high / 2 - 0.15, 0, size + 0.01, high + 0.3, 0.24, 'stone:#6b6253')
+      k.box(0, n * 0.06 - 0.17, 0, size + 0.01, n * 0.12 + 0.26, 0.24, 'stone:#6b6253')
       for (let j = 0; j < n; j++) {
         const tints = ['stone:#a39a86', 'stone:#8d8574', 'stone:#b3a88f', 'stone:#96897a']
         const cuts = [-0.5, -0.28, -0.02, 0.24, 0.5].map((t, m) => (m % 4 ? t + (((i * 3 + j * 5 + m * 2) % 7) / 7 - 0.5) * 0.16 : t) * size)

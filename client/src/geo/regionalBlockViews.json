@@ -530,7 +530,7 @@
   {"id":"w146626438","name":"Kettle’s Yard House","pos":[-243.4,-755.2],"view":[-237.6,-765.4],"pitch":0.1622,"aliases":["Kettle's Yard Gallery"],"connected":true,"partOf":"w146626435"},
   {"id":"w146626439","name":"Honey Hill bungalows, green side","pos":[-254.5,-747.5],"view":[-256.3,-761],"pitch":0.0674,"aliases":[],"connected":true,"partOf":"w146626436"},
   {"id":"w146626441","name":"Museum of Cambridge, Northampton Street wing","pos":[-201.5,-729.5],"view":[-204.8,-742.7],"pitch":0.1831,"aliases":[],"connected":true,"partOf":"w146626437"},
-  {"id":"w146626442","name":"Honey Hill flats","pos":[-262,-741],"view":[-271.6,-759.2],"pitch":0.093,"aliases":[],"connected":true},
+  {"id":"w146626442","name":"Honey Hill flats","pos":[-260.8,-745.2],"view":[-268.6,-760.4],"pitch":0.0887,"aliases":[],"connected":true},
   {"id":"w146626443","name":"Kettle’s Yard galleries","pos":[-216.2,-776.3],"view":[-218.6,-771.4],"pitch":0.0403,"aliases":[],"connected":true,"partOf":"w146626435"},
   {"id":"w147318776","name":"The Maisonettes, St Edmund’s College","pos":[-600.5,-1021.5],"view":[-589.5,-1024.6],"pitch":0.115,"aliases":["The Maisonettes","Maisonettes","St Edmund’s College Maisonettes"],"connected":true},
   {"id":"w147318782","name":"The Flats, St Edmund’s College","pos":[-605.5,-1033],"view":[-597.5,-1043.2],"pitch":0.1015,"aliases":["The Flats","Studio Flats","St Edmund’s College Flats","College laundry"],"connected":true},

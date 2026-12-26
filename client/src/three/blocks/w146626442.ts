@@ -412,7 +412,7 @@ function roofs(s: Stage, p: P2[]) {
 const model: BuildingDetail = {
   id: 'w146626442',
   name: 'Honey Hill flats',
-  view: [-262, -741, -271.6, -759.2, 3.6],
+  view: [-260.8, -745.2, -268.6, -760.4, 3.2],
   wall: brick,
   roof: tile,
   eaves,

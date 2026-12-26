@@ -50,7 +50,7 @@ export const kerb: Vec2[] = [
 ]
 /** Wall side of the cobbles, and the far side of the footway. */
 export const walls: Vec2[] = [lane(37, -1.78), [-297, -752.1], [-294.2, -749.5], [-284.6, -740.7], [-275.9, -733.2]]
-export const verge: Vec2[] = [lane(37, 1.66), [-294.4, -754.2], [-282.2, -744.5], lane(17, 3.1), lane(12, 3.45), lane(7, 3.95), lane(4, 4.3), lane(1.9, 4.9)]
+export const verge: Vec2[] = [lane(37, 1.66), [-294.4, -754.2], [-282.2, -744.5], lane(17, 3.1), lane(12, 3.45), lane(8.6, 3.88), lane(6.6, 4.48), lane(4.6, 5.18), [-269.2, -736.35], [-268.6, -735.9]]
 export const parasol: Vec2 = pub(-1.35, -4.1)
 
 const plan: PlacePlan = {
