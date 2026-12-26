@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Lidl Cambridge Retail Park",
+      "address": "Unit 10A, Cambridge Retail Park, Newmarket Road, Cambridge CB5 8WR",
+      "source": "https://docs.planning.org.uk/20240913/179/SI9KCRDXFL800/f0ojkjbodutcooh7.pdf#page=2",
+      "windows": "The September 2024 planning notification names Lidl at 10A. The 6 August 2020 view towards Dunelm shows a glass wall with a strip of high lights below the deep canopy. Railpen’s May 2025 consultation, page 4, shows the square sign above the doors beside the recessed Dunelm bays."
+    }
+  ],
+  "issues": [
+    "The long roof valley divides the mapped footprints. Railpen’s May 2025 aerial places the division between tenants farther north. The first part of the terracotta fascia therefore continues into this footprint from 10B.",
+    "The survey gives 8.6 m eaves and a 10.3 m ridge. Both spans share an eaves level above the river, adjusted for the 10 cm difference in their foundations. Roof curvature, hip lengths, pane sizes, sign and grocery displays are estimates.",
+    "The 18/0858/FUL report describes an extra loading door off Henley Road. Its position and the other fittings in the service yard are estimates. The separate trolley shelter and forecourt bollards are outside the model."
+  ]
+}
