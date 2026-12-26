@@ -227,8 +227,16 @@ function walk(k: Kit, l: number, r: number, base: number, piers: number[], doors
   // door furniture and concrete upstand inside the physical range.
   const middle = (l + r) / 2
   k.box(middle, (base + 2.72) / 2, -0.4, r - l + (court ? 0.54 : 0.04), 2.72 - base, 0.32, reveal)
-  k.box(middle, (base + 0.21) / 2, court ? -0.25 : -0.08, r - l - 0.04, 0.21 - base, court ? 0.32 : 0.44, shaded)
-  for (const x of piers) k.box(x, 1.465, court ? -0.30 : -0.025, 0.41, 2.51, 0.42, brick)
+  k.box(
+    middle,
+    (base + 0.21) / 2,
+    court ? -0.25 : -0.08,
+    r - l - 0.04,
+    0.21 - base,
+    court ? 0.32 : 0.44,
+    shaded
+  )
+  for (const x of piers) k.box(x, 1.465, court ? -0.3 : -0.025, 0.41, 2.51, 0.42, brick)
   for (const x of doors) {
     entrance(k, x, 0.21, -0.235)
     k.box(x - 1.29, 1.42, -0.2, 1.05, 2.42, 0.16, oak)
@@ -250,7 +258,7 @@ function elevation(k: Kit, { side, w }: Wall, base: number) {
   if (court) {
     if (side === 's') {
       quad(k, -0.27, 10.95, base, 2.72, -0.24, brick)
-      k.at(0,0,-0.24,0,()=>inside.s[0].forEach(opening=>bay(k,opening,0,0.11)))
+      k.at(0, 0, -0.24, 0, () => inside.s[0].forEach((opening) => bay(k, opening, 0, 0.11)))
       walk(k, 10.9, w, base, [11.08], [14.45, 20.65])
     } else if (side === 'n') walk(k, 0, w, base, [5.15, 10.4, 15.8], [13.35, 20.6])
     else if (side === 'e') walk(k, 0, w, base, [6.3, 11.9, w - 0.2], [4, 9.9, 18.65])
