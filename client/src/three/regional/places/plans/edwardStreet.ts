@@ -154,7 +154,20 @@ export const laneFloor: Vec2[] = [
   [1471.8, -106.4],
   [1471.65, -108.75],
 ]
-const boards = '#4d463e'
+const boards = '#4d463e',
+  fence = '#7f6c54'
+/** Back corners of 1 to 10 Upper Gwydir Street, where the gardens of two homes meet. */
+const parties: Vec2[] = [
+  [1481.2, -102.6],
+  [1480.8, -97.2],
+  [1480.2, -90.6],
+  [1479.9, -86.5],
+  [1479.7, -81.5],
+  [1479.2, -76.6],
+  [1478.9, -72.3],
+  [1478.6, -67.4],
+  [1478.3, -64.4],
+]
 export const yard: Yard = {
   edges: [
     // Between 7 and 9, and between 19 and 21, a little behind the fronts.
@@ -206,6 +219,44 @@ export const yard: Yard = {
       tint: '#7b6a55',
     },
     { kind: 'palings', line: lane, height: 1.75, tint: '#403c38' },
+    // Gardens of Upper Gwydir Street behind the wings, and of 1 to 19 Vicarage Terrace. Their ends and the
+    // trees there are in the height survey. The boards are estimates.
+    ...parties.map(([x, z]) => ({
+      kind: 'board' as const,
+      line: [
+        [x + 6.2, z + 0.37],
+        [1491.6, z + (1491.6 - x) * 0.06],
+      ] as Vec2[],
+      height: 1.7,
+      tint: fence,
+    })),
+    {
+      kind: 'board',
+      line: [
+        [1491.7, -108.6],
+        [1491.7, -57.8],
+      ],
+      height: 1.75,
+      tint: fence,
+    },
+    {
+      kind: 'board',
+      line: [
+        [1434.4, -131.6],
+        [1484, -131.1],
+      ],
+      height: 1.8,
+      tint: '#86745c',
+    },
+    {
+      kind: 'board',
+      line: [
+        [1488, -131.1],
+        [1511.6, -130.9],
+      ],
+      height: 1.8,
+      tint: '#86745c',
+    },
   ],
   bins: [
     [1455.7, -112.35, 0, '#2b3f6b'],
@@ -214,8 +265,15 @@ export const yard: Yard = {
     [1473.75, -110.8, 0, '#2b3f6b'],
   ],
   shrubs: [
-    [1413.6, -114.7, 0.9, '#5d7f45'],
-    [1413.4, -116.9, 1.3, '#6f8a45'],
+    [1413.6, -114.7, 0.7, '#5d7f45'],
+    [1413.2, -117.2, 0.8, '#6f8a45'],
+    [1449.5, -132.4, 1.2, '#6f8a45'],
+    [1462, -130.2, 1.1, '#587a40'],
+    [1468.5, -130, 1.4, '#4f7040'],
+    [1505.2, -130, 1.1, '#5d7f45'],
+    [1490.4, -106.4, 1.5, '#587a40'],
+    [1490.2, -74.8, 1.1, '#6f8a45'],
+    [1490.3, -69.6, 1.3, '#4f7040'],
   ],
 }
 const { walls, solids } = guards(yard)
@@ -226,11 +284,19 @@ const post = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
   [x - r, z + r],
 ]
 export default {
-  bounds: [1386, -118, 1476, -52],
+  bounds: [1386, -134, 1512, -52],
   ways: ['w3987029', 'w3987028'],
   kerbs,
-  // Middle of the gardens between Norfolk Street and Edward Street, in the 2019 height survey.
-  trees: [[1440.5, -82.6, 12.5, 8.5]],
+  // In the gardens, in the 2019 height survey.
+  trees: [
+    [1440.5, -82.6, 12.5, 8.5],
+    [1443, -130.2, 6, 3.6],
+    [1453.2, -129.9, 5.2, 3.2],
+    [1473.4, -129.9, 4.2, 3],
+    [1492.8, -92, 5.6, 3.4],
+    [1493.4, -79.7, 6, 3.6],
+    [1506, -90.7, 5, 3.4],
+  ],
   walls,
   solids: [...solids, ...carSolids(cars), ['lamp', post(lamp.at, 0.07), 5], ['sign', post(sign, 0.05), 2.3]],
 } satisfies PlacePlan

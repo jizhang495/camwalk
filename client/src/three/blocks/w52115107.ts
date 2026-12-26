@@ -2,7 +2,6 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { coat, dim, type Point } from '../regional/homeFinish'
 import {
-  door,
   eavesBoard,
   lights,
   onFront,
@@ -17,6 +16,7 @@ import {
   type Opening,
   type Site,
 } from '../regional/gwydirParts'
+import { door } from '../regional/stMatthewsBlocks'
 import { dressed, forecourt, gap, iron, slates, white } from '../regional/norfolkCorners'
 import { matthew } from '../regional/norfolkCornersPlan'
 import type { BuildingDetail } from './types'

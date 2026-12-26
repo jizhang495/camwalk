@@ -2,7 +2,6 @@ import type { Vec2 } from '../../geo'
 import { terrain, type Kit } from '../kit'
 import { coat, dim, sheet, type Point } from '../regional/homeFinish'
 import {
-  door,
   eavesBoard,
   onEdge,
   onFront,
@@ -10,7 +9,6 @@ import {
   pipe,
   ridge,
   sash,
-  sill,
   slope,
   stack,
   verge,
@@ -18,6 +16,7 @@ import {
   type Bands,
   type Site,
 } from '../regional/gwydirParts'
+import { door, sill } from '../regional/stMatthewsBlocks'
 import { lid } from '../regional/sturtonParts'
 import { hedge } from '../regional/placeParts'
 import {
@@ -191,7 +190,7 @@ function porch(k: Kit, s: Site) {
     pointedArch(k, o, 1.72, brick, red, 6)
     boarded(k, o, '#3b3a3c', 1, 2)
     k.box(o.x + 0.32, y + 1, -0.13, 0.05, 0.14, 0.05, '#b9b7b0')
-    k.box(o.x, y - 0.07, 0.08, 1.3, 0.14, 0.4, '#a59b88')
+    k.box(o.x, y - 0.058, 0.08, 1.3, 0.14, 0.4, '#a59b88')
     k.box(w / 2, 2.77, 0.014, 0.98, 0.28, 0.028, '#b0947a')
     k.sign(w / 2, 2.77, 0.03, 0.94, 0.25, 'BOYS', '#b0947a', '#4d382b', 0, {
       font: 'Arial,sans-serif',

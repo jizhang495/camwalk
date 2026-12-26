@@ -12,6 +12,7 @@ import { kerbMarks, kerbOf } from '../sturtonKerb'
 import {
   bays,
   cars,
+  churchHedge,
   forecourt,
   ivy,
   kerbs,
@@ -117,7 +118,7 @@ export default {
     }
     terrain(k, () => {
       const [from, to] = table
-      across(k, table, [-4.3, -4.3], [2.95, 2.95], 'asphalt:#ab9287', -0.0045)
+      across(k, table, [-4.3, -4.3], [2.95, 2.95], 'asphalt:#a5806f', -0.0045)
       for (const r of [-3.1, -1.75, 0.9, 2])
         for (const [base, tip] of [
           [from + 0.12, from + 1.05],
@@ -207,6 +208,7 @@ export default {
       0.8,
       '#5b7c42'
     )
+    hedge(k, churchHedge, 1.75, 0.8, '#48703a')
     yield
     for (const [side, s, r] of lamps) {
       const { at, along } = on(s, side * r)

@@ -80,6 +80,7 @@ const matthew: HomeChange = {
   edge: 2,
   road: 'w1577199161',
   yard: { deep: 7.5, kind: 'fence', gate: 'none' },
+  paving: 'tarmac',
   wall: worn,
   heads: [2.4, 5.1],
   tall: [1.55, 1.45],

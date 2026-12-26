@@ -2,20 +2,19 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { coat } from '../regional/homeFinish'
 import {
-  door,
   onFront,
   opening,
   pipe,
   pitch,
   ridge,
   sash,
-  sill,
   stack,
   verge,
   wall,
   type Bands,
   type Site,
 } from '../regional/gwydirParts'
+import { door, sill } from '../regional/stMatthewsBlocks'
 import { boxAlong, lid } from '../regional/sturtonParts'
 import { dressed, gable, iron, jambs, panes, slates, splayed, white } from '../regional/norfolkCorners'
 import type { BuildingDetail } from './types'

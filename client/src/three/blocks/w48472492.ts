@@ -2,13 +2,11 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { coat, dim, sheet, type Point } from '../regional/homeFinish'
 import {
-  door,
   eavesBoard,
   onFront,
   opening,
   pipe,
   ridge,
-  sill,
   slope,
   verge,
   wall,
@@ -16,6 +14,7 @@ import {
   type Opening,
   type Site,
 } from '../regional/gwydirParts'
+import { door, sill } from '../regional/stMatthewsBlocks'
 import { forecourt, gable, iron, panes } from '../regional/norfolkCorners'
 import { flats } from '../regional/norfolkCornersPlan'
 import type { BuildingDetail } from './types'

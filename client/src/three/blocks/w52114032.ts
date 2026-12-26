@@ -2,7 +2,6 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { coat, dim, type Point } from '../regional/homeFinish'
 import {
-  door,
   eavesBoard,
   onEdge,
   onFront,
@@ -10,7 +9,6 @@ import {
   pipe,
   ridge,
   sash,
-  sill,
   slope,
   stack,
   verge,
@@ -18,6 +16,7 @@ import {
   type Bands,
   type Site,
 } from '../regional/gwydirParts'
+import { door, sill } from '../regional/stMatthewsBlocks'
 import { boxAlong, lid } from '../regional/sturtonParts'
 import { block, dressed, forecourt, iron, jambs, slates, splayed, white } from '../regional/norfolkCorners'
 import { wales } from '../regional/norfolkCornersPlan'

@@ -2,7 +2,6 @@ import type { Vec2 } from '../../geo'
 import { terrain, type Kit } from '../kit'
 import { coat, dim, face, flat, sheet, type Point } from '../regional/homeFinish'
 import {
-  door,
   eavesBoard,
   onEdge,
   onFront,
@@ -10,7 +9,6 @@ import {
   pipe,
   ridge,
   sash,
-  sill,
   slope,
   stack,
   wall,
@@ -18,6 +16,7 @@ import {
   type Opening,
   type Site,
 } from '../regional/gwydirParts'
+import { door, sill } from '../regional/stMatthewsBlocks'
 import { flatArch } from '../regional/sturtonCorners'
 import { lid } from '../regional/sturtonParts'
 import { block, gap, slates } from '../regional/norfolkCorners'
@@ -196,11 +195,12 @@ function fronts(k: Kit, s: Site) {
   const base = s.foot(P, Q)
   k.box(P[0] - 0.04, (base + head) / 2, 0.03, 0.12, head - base, 0.14, grey)
   k.box(W + 0.03, (base + head) / 2, Q[1] + 0.04, 0.14, head - base, 0.12, grey)
-  // Ceiling over the door.
+  // Ceiling over the door, 6 mm under the frieze.
+  const under = head - 0.006
   const tri: Point[] = [
-    [P[0] - 0.05, head, 0.02],
-    [Q[0] + 0.02, head, Q[1] - 0.05],
-    [W + 0.02, head, 0.02],
+    [P[0] - 0.05, under, 0.02],
+    [Q[0] + 0.02, under, Q[1] - 0.05],
+    [W + 0.02, under, 0.02],
   ]
   face(
     k,

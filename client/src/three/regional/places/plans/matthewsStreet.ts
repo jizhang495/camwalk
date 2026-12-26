@@ -159,6 +159,13 @@ export const forecourt: Vec2[] = [
 ]
 export const ivy = { at: [1393.6, -145.9] as Vec2, height: 6.4, crown: 6.6 }
 
+/** From the corner of the church to the gap before the hedge of the hall, as in 2020. */
+export const churchHedge: Vec2[] = [
+  [1384.35, -187],
+  [1384.35, -191.5],
+  [1384.7, -195.2],
+]
+
 const post = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
   [x - r, z - r],
   [x + r, z - r],
@@ -172,7 +179,7 @@ export default {
   // Places and heights are from the 2019 height survey. Those north of the church are in
   // https://www.geograph.org.uk/photo/6540839.
   trees: [
-    [1385.7, -194.6, 12, 8.5],
+    [1386, -193.6, 12, 8.5],
     [1387.6, -198.4, 11, 7],
     [1372.6, -205.3, 8, 4],
     [1379.7, -106.4, 7.5, 4.5],
@@ -180,6 +187,7 @@ export default {
     [1377.1, -86, 6, 3.4],
     [...ivy.at, ivy.height, ivy.crown],
   ],
+  walls: [['church-hedge', churchHedge, 0.75, 1.75]],
   solids: [
     ...carSolids(cars),
     ...lamps.map(([side, s, r], i): [string, [Vec2, Vec2, Vec2, Vec2], number] => [
