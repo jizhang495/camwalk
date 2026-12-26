@@ -15,16 +15,17 @@ import { cream, doors, gault, pale, red, stone, victoria, white } from '../victo
 // own page read in December 2026 (https://winegod.co.uk/pages/our-shops).
 // Photographs from inside show red window frames with small panes and a red door
 // across the corner (https://indiecambridge.com/indies/bacchanalia/, uploaded in
-// March 2021). The board over the window is an estimate.
+// March 2021). The Indie, issue 16 (spring/summer 2025), shows the red joinery.
+// https://indiecambridge.com/wp-content/uploads/2025/07/The-Indie-16-Digital.pdf#page=22
+// The fascia, sash spacing and width of the diagonal doorway are estimates.
 //
 // Measured: eaves, ridges, dormers, rear wings and the places of the tall gabled
 // bays and party walls of Beaconsfield Terrace, from the Environment Agency 1 m
 // height survey flown on 11 December 2019. The wings give the party walls
 // of St Luke's Terrace.
 //
-// No photograph of these fronts was found. Shopfronts follow the use on the map and
-// have no names. Windows, doors, colours, front gardens and the garage doors are
-// estimates.
+// The other shopfronts follow the use on the map and have no names.
+// Windows, doors, colours, front gardens and garage doors are estimates.
 const hilda = 'w3994570'
 
 /** Finishes of the older houses drawn as blocks, those of the terraces beside them. */
@@ -151,17 +152,21 @@ export default {
       panes: [2, 1],
       heads: [2.5, 5.1],
       outrigger: false,
+      // Two sashes over the shorter Victoria Road display. The glazed
+      // door occupies the cut between that display and Holland Street.
+      upperWindows: [
+        [0.41, 0.78, 1],
+        [0.78, 0.98, 1],
+      ],
+      splay: { end: 'left', size: 1.25, door: true },
       shop: {
         paint: '#b02a30',
-        door: 'left',
+        door: 'none',
         round: 3,
         stall: 0.6,
         text: 'BACCHANALIA',
         ink: '#efd48a',
       },
-      // The real door stands across the corner. A splay gives the solid outline a fifth
-      // corner, which the colliders of homeGround.ts cannot hold yet.
-      splay: false,
       homes: [['w136615543', 'L', { paint: '#b02a30' }]],
     },
     {
