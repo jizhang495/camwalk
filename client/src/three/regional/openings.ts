@@ -39,6 +39,7 @@ import { drumRing, toilets } from './commonToiletsPlan'
 import { corner as newSquareCorner, cornerRing } from './newSquarePlan'
 import { graftonCeilings, graftonId, graftonRing } from './graftonPlan'
 import { thodayRings } from './thodayCornersPlan'
+import { bowRing, cornerId } from './johnsBow'
 
 // The map draws one outline for all storeys. These buildings stand open below
 // or beside an upper floor, so walkers need the outline of the lower walls.
@@ -137,6 +138,9 @@ if (methodist.length === 10) openRings.set('w166383909', methodistRing(methodist
 if (graftonRing.length) openRings.set(graftonId, graftonRing)
 // The Empress, 191 Mill Road and the flats behind it stand partly beside their outlines on Thoday Street.
 for (const [id, ring] of thodayRings) openRings.set(id, ring)
+// The rounded corner of Bridge Street and St John's Street, with its stall risers.
+const rounded = bowRing()
+if (rounded) openRings.set(cornerId, rounded)
 
 /** Upper storeys and door canopies above open ground, as ceilings for the camera. */
 export const overhead: { roof: Vec2[]; low: number; high: number }[] =

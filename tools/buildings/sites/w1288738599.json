@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "67 Bridge Street",
+      "address": "67 Bridge Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:67_Bridge_Street,_Cambridge.jpg",
+      "windows": "Smb1001’s view of 14 August 2022 shows a blue ground floor lettered THE HOCKNEY GALLERY and 67, two sashes with star-cut shutters, one wide sash with narrow side panes above and two hipped dormers."
+    },
+    {
+      "name": "68 Bridge Street, entrance",
+      "address": "68 Bridge Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:68_Bridge_Street,_Cambridge.jpg",
+      "windows": "The view of the same day shows the red brick bays with the blue door between side lights, the carriage arch with round iron gates, and stone-framed sashes with black rails."
+    }
+  ],
+  "issues": [
+    "The map gives this footprint 12.2 m of street front. It holds No. 67 and the last two bays of No. 68. The arch stands on the short edge by the core building w263621281.",
+    "The gutter at 6.6 m is scaled from the photograph against the band of No. 66. The ridge at 9.8 m follows the lidar survey.",
+    "No photograph later than August 2022 confirms the gallery. The back and the passage behind the gates are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}
