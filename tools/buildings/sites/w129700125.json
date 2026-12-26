@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "197 and 199 Mill Road",
+      "address": "197 and 199 Mill Road, Cambridge",
+      "source": "https://capturingcambridge.org/mill-road-area/mill-road/195-mill-road/",
+      "windows": "The picture of 31 August 2021 shows only the left end: pale gault brick, a white board at the eaves, a white window, and grey doors under a yellow board on red. The rest of the front is an estimate."
+    }
+  ],
+  "issues": [
+    "No picture of the whole front was found. Four sashes above and a second shop at the right are guesses. No shop is named.",
+    "Eaves at 7.1 m, the ridge at 9.0 m and the flat roofs at 7.0 m and 4.6 m follow the 2019 height survey, which has an ordinary ridge where OpenStreetMap says gambrel. Windows and doors behind are estimates.",
+    "The house with the blue door is No. 201 in the picture of 31 August 2021 on https://capturingcambridge.org/mill-road-area/mill-road/203-mill-road/ and belongs to the next outline."
+  ]
+}

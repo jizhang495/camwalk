@@ -52,6 +52,7 @@ import { castleStreetEdges } from './regional/castleStreetPlan'
 import { gwydirEdges } from './regional/gwydirPlan'
 import { richmondEdges } from './regional/richmondYards'
 import { cornerEdges } from './regional/sturtonCornersPlan'
+import { thodayCornerEdges } from './regional/thodayCornersPlan'
 import { sturtonEdges } from './regional/sturtonHallsPlan'
 import { city, type Feature, type Vec2 } from '../geo'
 import { region } from '../geo/region'
@@ -333,6 +334,7 @@ export const regionalFurniture = [
   ...gwydirEdges,
   ...castleStreetEdges,
   ...cornerEdges,
+  ...thodayCornerEdges,
   ...gardenHostelEdges,
   ...mitchamsEdges,
   ...pythagorasYardEdges,
@@ -368,6 +370,7 @@ const solid = cells([...buildings, nevileGate, ...region.buildings, ...region.ra
     ...gwydirEdges,
     ...castleStreetEdges,
     ...cornerEdges,
+    ...thodayCornerEdges,
     ...gardenHostelEdges,
     ...mitchamsEdges,
     ...pythagorasYardEdges,
