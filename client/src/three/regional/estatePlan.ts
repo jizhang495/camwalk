@@ -8,6 +8,7 @@ import { bridgeLaneOpen } from './bridgeLanePlan'
 import { crippsOpen } from './crippsPlan'
 import { economicsOpen } from './economicsPlan'
 import { fisherGround, fisherId } from './fisherPlan'
+import { forecourtOpen } from './forecourtPlan'
 import { stairGround } from './goldingPlan'
 import { openBlocks } from './homeBlockPlan'
 import { area, openHomes, toLocal, toWorld, type Frame, type OpenFloor, type Plane } from './homePlan'
@@ -284,6 +285,7 @@ for (const site of region.buildings)
   else if (quaysideOpen.has(site)) flats.set(site, quaysideOpen.get(site)!)
   else if (bridgeLaneOpen.has(site)) flats.set(site, bridgeLaneOpen.get(site)!)
   else if (bridgeArcadeOpen.has(site)) flats.set(site, bridgeArcadeOpen.get(site)!)
+  else if (forecourtOpen.has(site)) flats.set(site, forecourtOpen.get(site)!)
 /**
  * What navigation needs of each block, and of the homes over a passage: the solid parts of the
  * ground floor, the ceilings of the open rest and the ways through it. The cloister below the

@@ -19,11 +19,11 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/6671364 (24 September 2019)
 // Roof heights follow the lidar survey. The backs, the doors behind the posts and the
 // depth of the covered walk are estimates.
-const white = 'plaster:#f3eeea',
-  combed = 'plaster:#dfd8d3',
-  line = 'plaster:#e2dbd5',
+const white = '#eeeae6',
+  combed = '#e0dbd6',
+  line = '#e4dfda',
   mauve = 'enamel:#c4b0a8',
-  cream = 'paintedStock:#f0e0b4',
+  cream = 'paintedStock:#f3dfb2',
   sea = 'enamel:#7f9fa0',
   slate = 'enamel:#4d585d',
   black = 'enamel:#292d34',
