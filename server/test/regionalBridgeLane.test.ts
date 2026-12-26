@@ -14,6 +14,7 @@ import lodge from '../../client/src/three/blocks/w172412805'
 import vicarage from '../../client/src/three/blocks/w217861585'
 import { Kit } from '../../client/src/three/kit'
 import { bridgeLaneOpen, canteen, canteenId, joints } from '../../client/src/three/regional/bridgeLanePlan'
+import { laneMouth } from '../../client/src/three/regional/bridgeLaneStreet'
 import { axes } from '../../client/src/three/regional/quaysidePlan'
 import { occupies } from '../../client/src/three/streetPlan'
 
@@ -114,4 +115,21 @@ test('the row and the lane are finite, closed above and within their budget', ()
         if (!over) assert.fail(id + ' is open above ' + u.toFixed(1) + ', ' + v.toFixed(1))
       }
   }
+})
+
+test('the setts, kerb and lines of the lane stay clear of the walls', () => {
+  const k = new Kit(),
+    seen = new Set<string>()
+  k.tri = (...corners) => {
+    const kind = String(corners[3]).split(':')[0]
+    seen.add(kind)
+    for (const [x, y, z] of corners.slice(0, 3) as [number, number, number][]) {
+      assert.ok([x, y, z].every(Number.isFinite), 'finite')
+      // The flags of the west footway end at the walls.
+      const wall = kind !== 'flags' && region.buildings.find((f) => occupies(x, z, f))
+      if (wall) assert.fail(`paint at ${x.toFixed(1)}, ${z.toFixed(1)} is inside ${wall.id}`)
+    }
+  }
+  laneMouth(k)
+  assert.deepEqual([...seen].sort(), ['flags', 'marking', 'setts', 'stone'])
 })

@@ -14,6 +14,7 @@ import {
   wall,
   type Light,
 } from '../regional/bridgeLaneParts'
+import { laneMouth } from '../regional/bridgeLaneStreet'
 import { plate, type Point } from '../regional/magdaleneRiver'
 import { stack } from '../regional/magdaleneStreet'
 import { axes } from '../regional/quaysidePlan'
@@ -85,14 +86,16 @@ const model: BuildingDetail = {
     })
     const t2 = arc[n]
     // Flags round the corner to the kerb.
-    if (k.scope !== 'building')
+    if (k.scope !== 'building') {
       terrain(k, () =>
         k.convexGround(
-          [c, ...arc.map(([x, z]): Vec2 => [c[0] + (x - c[0]) * 2.5, c[1] + (z - c[1]) * 2.5])],
+          [c, ...arc.map(([x, z]): Vec2 => [c[0] + (x - c[0]) * 3.5, c[1] + (z - c[1]) * 3.5])],
           -0.036,
           'flags:#c4bdb0'
         )
       )
+      laneMouth(k)
+    }
 
     // Nos 23 and 24, one brick step lower.
     along(k, p[11], p[0], (w) => {
