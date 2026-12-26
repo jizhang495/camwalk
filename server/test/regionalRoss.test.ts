@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import { Kit } from '../../client/src/three/kit'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
@@ -76,7 +77,7 @@ test('The buildings of Ross Street with a model of their own have their measured
     [cromartyPlace, 7.4],
     [rearRange, 7.1],
     [town, 9.5],
-    [corner, 10.05],
+    [corner, 9.9],
     [pairFront, 9.2],
     [pairWing, 6.3],
   ] as const) {
@@ -87,6 +88,10 @@ test('The buildings of Ross Street with a model of their own have their measured
     assert.ok(foot < 0.1 && foot > -1.6, `${model.name}: foot at ${foot.toFixed(2)} m`)
   }
 })
+
+/** Middle of a ring of points. */
+const middle = (ring: Vec2[]): Vec2 =>
+  [0, 1].map((i) => ring.reduce((sum, p) => sum + p[i], 0) / ring.length) as Vec2
 
 test('Walkers meet the drawn walls of Ross Street and pass where they are open', () => {
   const at = ({ id, edge }: { id: string; edge: number }) => frontOf(id, edge)!
@@ -108,5 +113,18 @@ test('Walkers meet the drawn walls of Ross Street and pass where they are open',
   open('low wall of the centre', at(hall)(hall.low.long + 2, 0.15), false)
   open('stores of Tom Amey Court', at(flats)(17, 8.6), false)
   for (const u of ameyRange.bays) open('canted bay', at(ameyRange)(u, -0.5), false)
-  open('low room on Ross Street', at(millCorner)(19.6, 1.4), false)
+  open('low room on Ross Street', at(millCorner)(21.6, 10), false)
+  for (const ring of plan.millBays()) open('bay on Mill Road', at(millCorner)(...middle(ring)), false)
+  // Ways through the gardens to the front doors, and the arched door on Ross Street.
+  for (const [u, v] of [
+    [0.9, -1.9],
+    [0.9, -0.2],
+    [9.5, -1.9],
+    [9.5, -0.2],
+    [-9.1, -1.3],
+    [-9.1, 1.6],
+    [21.1, 3.4],
+  ])
+    open('way to a door of the terrace', at(millCorner)(u, v), true)
+  open('hedge on Mill Road', at(millCorner)(5, -1.4), false)
 })
