@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Brooks Road interwar semis by the roundabout",
+      "address": "West side of Brooks Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Ring_road_traffic_-_geograph.org.uk_-_8226514.jpg",
+      "windows": "Geograph 8226514, 4 January 2026, shows the northern half just left of the church. The white casements, roofed bay and dark horizontal brick band can also be seen in the 23 February 2015 view during church construction. https://commons.wikimedia.org/wiki/File:Brooks_Road_in_February_-_geograph.org.uk_-_4358660.jpg"
+    }
+  ],
+  "issues": [
+    "Cambridge City Council report 11/1200/FUL, December 2011, sections 1.4, 8.13, 8.55 and 8.59, describes the interwar group, an 8 m ridge and obscured secondary windows on the church side. https://democracy.cambridge.gov.uk/documents/s8350/11-1200-FUL%20St%20Stephens%20Church.pdf",
+    "The 2022 EA composite gives 9 m eaves here without a ridge. This exceeds the documented ridge, so the eaves follow w430755342 with a 55 mm correction for ground level. The shared hip, stack, side window spacing, rear openings and partly hidden door are estimates. The bay projects less than in the street view to keep the walk clear."
+  ]
+}
