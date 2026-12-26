@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Schlumberger east yard service pad",
+      "address": "High Cross, Madingley Road, Cambridge CB3 0EL",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1438644",
+      "windows": "Historic England records removal of redundant structures in the service yard north of the laboratory. Figure 41 of the September 2017 West Cambridge Design and Access Statement leaves the space between the east laboratory wing and the detached north-east building clear. The photograph on page 43 shows the low eastern skyline. No windowed elevation can be established here."
+    }
+  ],
+  "issues": [
+    "OpenStreetMap retains a 9.5 by 12.8 m outline from 20 May 2012. The Environment Agency 2022 composite uses flight P_10771 of 11 December 2019 at this location. Most interior returns are around 19.5 m OD, close to yard grade, with scattered higher returns in the north-east and no continuous roof. Historic England does not identify the former structure on this exact outline.",
+    "The walk still treats the footprint as solid. The shallow concrete pad, guard rails, closed gate and two low cabinets are estimates to mark that limit. No close view confirms the fittings. Review the retained footprint and collision together at the next map update. The address and public approach belong to the main research centre."
+  ]
+}
