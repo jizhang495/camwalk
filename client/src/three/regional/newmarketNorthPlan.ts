@@ -146,9 +146,9 @@ const stairs = (lot: Lot, id: string, all: Flight[], face: number) =>
 export const tips = (edges: Edge[] = []) =>
   edges.flatMap(({ kind, line: [a, b], height, depth = 1 }, i): [string, Vec2[], number, number][] => {
     if (kind !== 'leaves') return []
-    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.38,
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) / (0.42 * depth),
       [x, z] = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]
-    return [['tips-' + i, [[a[0] - x, a[1] - z], [b[0] + x, b[1] + z]], 0.62 * depth, height]] // prettier-ignore
+    return [['tips-' + i, [[a[0] - x, a[1] - z], [b[0] + x, b[1] + z]], 0.76 * depth, height]] // prettier-ignore
   })
 export const newmarketNorthSolids: Solid[] = [
   ...stairs(trio, 'newmarket-17', trioFlights, trioFront),
@@ -174,5 +174,5 @@ export const newmarketNorthSolids: Solid[] = [
     return solidQuad('evening-court-' + c.n, [on(c, u - front, c.deep + out), on(c, u - half, c.deep), on(c, u + half, c.deep), on(c, u + front, c.deep + out)], 2.9) // prettier-ignore
   }),
   box(society, 'society-west', [-1.55, 0], [6.9, 14.5], 10),
-  box(society, 'society-east', [26.4, 27.6], [5, 13.5], 9),
+  box(society, 'society-east', [26.4, 27.75], [5, 14], 9),
 ]

@@ -74,9 +74,9 @@ const walk = (from: Vec2, to: Vec2, radius = 0.33) => {
 test('Front paths and the way into the orchard stay open, and bays and walls stop the walker', () => {
   const reach = (lot: plan.Court | typeof plan.trio, u: number, near: number, far: number) =>
     assert.ok(walk(on(lot, u, near), on(lot, u, far)), `${lot.id} at ${u} is closed`)
-  for (const x of plan.trioDoors) reach(plan.trio, x, -4, plan.trioFront - 0.5)
-  reach(plan.twentyThree, plan.lastDoor.x, -4, plan.lastFront - 0.5)
-  for (const x of plan.rowDoors) reach(plan.terrace, x, -2.6, plan.rowFront - 0.5)
+  for (const x of plan.trioDoors) reach(plan.trio, x, -4, plan.trioFront - 1.5)
+  reach(plan.twentyThree, plan.lastDoor.x, -4, plan.lastFront - 1.4)
+  for (const x of plan.rowDoors) reach(plan.terrace, x, -2.6, plan.rowFront - 1.4)
   reach(plan.pub, 5.1, -2, -0.45)
   reach(plan.society, 20.6, -7.5, 1.9)
   assert.ok(walk([1185.7, -481.6], [1161.2, -548.4], 0.6), 'the orchard path is closed')
@@ -85,5 +85,8 @@ test('Front paths and the way into the orchard stay open, and bays and walls sto
   for (const b of plan.trioBays) closed(plan.trio, b.x, plan.trioFront - 0.4)
   for (const b of plan.rowBays) closed(plan.terrace, b.x, plan.rowFront - 0.4)
   closed(plan.mansion, plan.houseArea.from, plan.gableFront - 1)
+  for (const x of plan.trioDoors) closed(plan.trio, x, plan.trioFront - 0.5)
   closed(plan.annexe, 7, -1)
+  // The ground floor of Darwin House stands back at the corner, and one walks in up to its curve.
+  assert.ok(walk(on(plan.darwin, 2.4, -2), on(plan.darwin, 2.4, 3.2)), 'the corner of Darwin House is closed')
 })

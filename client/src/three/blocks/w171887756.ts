@@ -88,7 +88,7 @@ function west(k: Kit) {
     more: (w) => {
       strings(k, w)
       xs.forEach((x, i) => pedimented(k, x, low, head, i === 1))
-      for (const s of [-1, 1]) k.box(5.05 + s * 0.67, 2.38, 0.02, 0.24, 2.2, 0.1, ketton)
+      for (const s of [-1, 1]) k.box(5.05 + s * 0.677, 2.38, 0.02, 0.24, 2.2, 0.1, ketton)
       k.box(5.05, 3.52, 0.02, 1.7, 0.26, 0.12, ketton)
       k.box(5.05, 1.27, 0.06, 1.6, 0.14, 0.24, ketton)
       downpipe(k, w - 0.2, 9.4, 0, iron)

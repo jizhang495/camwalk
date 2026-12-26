@@ -317,7 +317,7 @@ function west(k: Kit) {
 export default {
   id: darwin.id,
   name: 'Darwin House',
-  view: [1232.5, -606.5, 1224.6, -617.8, 6],
+  view: [1232.5, -606.5, 1221, -618.1, 6],
   eaves: roofS,
   roofRise: 0.8,
   mass: (k) => {

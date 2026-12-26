@@ -167,6 +167,7 @@ export default {
       roof(k, { u: [4.7, 13.5], v: [0, 9.4], along: 'u', eaves: [6.9, 7.1], ridge: 8.9, at: 5.2, ends: ['plain', 'gable'], verge: 0.06, over: 0.18, cover: oldSlate, board: '#3a3c3d', gutter }) // prettier-ignore
       const line: Vec2[] = [[0, 6.9], [5.2, 8.9], [9.4, 7.1]] // prettier-ignore
       endWall(k, 4.7, -1, line, one, 6)
+      front(k, [4.7, 9.4], [4.7, 8.6], 7, one)
       endWall(k, 13.5, 1, line, three)
       front(k, [13.5, 9.4], [4.7, 9.4], 7.1, three, { sashes: [2, 6.5].flatMap((x) => [pane(x, 4.2, 5.7), pane(x, 1.1, 2.7)]) }) // prettier-ignore
       stack(k, { u: [4.15, 4.95], v: [2.6, 5.4], foot: 6.4, top: 10.1, brick: one.brick, flare: 0.12, pots: 8, rows: 2, high: 0.55, tint: '#9c8f7a' }) // prettier-ignore
