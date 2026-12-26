@@ -58,6 +58,12 @@ export function kerbAt(edge: Edge, s: number) {
 /** Kerbs which drop to the road: the way to School Court and the one beside 6A. */
 export const dropped = { west: [[118.2, 122.4]] as Vec2[], east: [[157.6, 161.6]] as Vec2[] }
 
+/** St Philip's Road and Mill Road leave no kerb. */
+export const mouths: Vec2[] = [
+  [0, 1.6],
+  [200, 205.8],
+]
+
 /** Marked bays. */
 export const bays: [side: -1 | 1, from: number, to: number][] = [
   [1, 9.5, 104],
@@ -68,7 +74,7 @@ export const bays: [side: -1 | 1, from: number, to: number][] = [
 /** Double yellow lines. Those beside the old pipe are in the photograph. */
 export const lines: [side: -1 | 1, from: number, to: number][] = [
   [1, 1.7, 9],
-  [-1, 1.7, 8],
+  [-1, 4.8, 8],
   [1, 104.6, 118],
   [1, 158, 199],
   [-1, 162, 199],
@@ -154,12 +160,7 @@ export const aprons: Vec2[][] = [
     [2016.2, 551],
     [2015.1, 553.3],
   ],
-  [
-    [2023.7, 554.7],
-    [2023.9, 553.1],
-    [2032.4, 556.2],
-    [2031.1, 557.6],
-  ],
+  [[2023.7, 554.7], on(1.6, -4.4).at, on(-0.1, -4.4).at, [2032.4, 556.2], [2031.1, 557.6]],
   [on(112.6, -4.4).at, on(117.3, -4.4).at, on(117.3, -10.6).at, on(112.6, -10.6).at],
 ]
 /** Boards across the gaps between the homes, from and to a place along the street and beside it. */
@@ -184,7 +185,7 @@ const patch = ([s0, s1]: Vec2, [r0, r1]: Vec2): Square => [
   on(s0, r1).at,
 ]
 export default {
-  bounds: [1941, 545, 2025, 745],
+  bounds: [1941, 545, 2034, 745],
   ways: ['w143755564'],
   // Crowns behind the houses in the height survey. The kinds are not known.
   trees: [[1945, 630, 18, 11]],

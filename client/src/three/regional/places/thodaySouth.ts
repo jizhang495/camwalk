@@ -21,6 +21,7 @@ import {
   kerbAt,
   lamps,
   lines,
+  mouths,
   on,
   onto,
   pipe,
@@ -49,11 +50,7 @@ const yellow = 'marking:#cbb057',
 
 const side = (edge: Edge, drives: Vec2[]): Kerbside => ({
   line: edge.map(([s, kerb, back]) => [s, kerb, kerb, back]),
-  // St Philip's Road and Mill Road leave no kerb.
-  open: [
-    [0, 1.6],
-    [200, 206],
-  ],
+  open: mouths,
   drives,
 })
 
@@ -240,6 +237,9 @@ const place: Place = {
           along(k, which, s + 0.2, s + 0.75, -over - 0.12, 0.06, pale, pavement(r) + 0.004)
         }
       }
+      // Where the kerb ends, the pavement meets the road without it.
+      for (const [from, to] of mouths)
+        for (const which of [-1, 1] as const) along(k, which, from, to, -0.065, 0.16, walk, -0.02)
       for (const corners of aprons) k.convexGround(corners, 0.025, walk)
     })
     yield
