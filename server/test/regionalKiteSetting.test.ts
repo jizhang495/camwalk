@@ -9,6 +9,9 @@ import * as grounds from '../../client/src/three/regional/kiteNorthBacks'
 import { groundPlace } from '../../client/src/three/regional/kiteGroundPainter'
 import green from '../../client/src/three/regional/places/newSquareGreen'
 import greenPlan from '../../client/src/three/regional/places/plans/newSquareGreen'
+import narrow from '../../client/src/three/regional/places/narrowKiteNorth'
+import narrowPlan from '../../client/src/three/regional/places/plans/narrowKiteNorth'
+import { roadSection } from '../../client/src/three/regional/roadSection'
 import { streetClear } from '../../client/src/three/streetPlan'
 
 const names = [
@@ -84,4 +87,14 @@ test('Walls, gates and sheds stop a walker and every mapped way past them stays 
   // Under the carport of Denmore Lodge, with its back wall and its posts.
   if (!streetClear(847, -477.5, 0.33)) wrong.push('the carport is shut')
   assert.deepEqual(wrong, [])
+})
+
+test('Every piece of the narrow streets can be drawn', (t) => {
+  quiet(t)
+  const k = new Kit('district')
+  for (const id of narrowPlan.ways) {
+    const way = region.roads.find((f) => f.id === id)!
+    for (let i = 0; i < way.points.length - 1; i++) narrow.ribbon(k, way, i, roadSection(way, i))
+  }
+  disposeGroup(k.finish())
 })

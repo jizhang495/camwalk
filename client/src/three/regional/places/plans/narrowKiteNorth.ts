@@ -2,9 +2,8 @@ import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
 import type { Edge } from '../../sturtonEdges'
 
-// Kerbs of four streets north of the Kite whose fronts and walls stand near to the mapped line, as
-// in narrowKite.ts: Fair Street, Belmont Place, the lane
-// before 62 to 72 Jesus Lane and the south end of Brunswick Gardens.
+// Kerbs of three streets north of the Kite whose fronts and walls stand near to the mapped line, as
+// in narrowKite.ts: Fair Street, Belmont Place and the south end of Brunswick Gardens.
 // Seen: Fair Street with a pavement on both sides and a narrow road between them on 23 April 2021,
 // https://www.geograph.org.uk/photo/6815448; Belmont Place, one lane between two walls with a
 // narrow pavement on its east side, https://britishlistedbuildings.co.uk/101068782.
@@ -70,21 +69,6 @@ export const kerbs = {
       [69.4, 2.95, 4.43],
     ],
   },
-  // The lane before 62 to 72 Jesus Lane, from Four Lamps, with the terrace and its cars on the left
-  w137027197: {
-    [-1]: [
-      [0, 1.8, 2.6],
-      [5, 1.8, 3.6],
-      [9, 2.7, 4.8],
-      [46, 2.7, 4.6],
-      [51, 1.8, 2.8],
-      [56, 1.8, 2.05],
-    ],
-    1: [
-      [0, 1.8, 2.05],
-      [56, 1.8, 2.05],
-    ],
-  },
   // Brunswick Gardens from Maids' Causeway, east side on the right
   w143760220: {
     [-1]: [
@@ -135,16 +119,6 @@ export const mouths: Record<keyof typeof kerbs, Record<-1 | 1, Vec2[]>> = {
     1: [
       [0, 4.6],
       [64.8, 69.4],
-    ],
-  },
-  w137027197: {
-    [-1]: [
-      [0, 4],
-      [51, 56],
-    ],
-    1: [
-      [0, 4],
-      [51, 56],
     ],
   },
   w143760220: {
