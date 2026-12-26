@@ -139,10 +139,10 @@ export default {
   // Telegraph poles and slim grey lamps stand on the west side, as in 2012.
   posts: [
     [8, 1, 52, 'lamp'],
-    [9, 1, 6, 'pole'],
+    [9, 1, 7, 'pole'],
     [9, 1, 24, 'lamp'],
     [9, 1, 38, 'pole'],
-    [9, 1, 50, 'lamp'],
+    [9, 1, 60, 'lamp'],
   ],
   // East side, between the drives.
   parking: [
