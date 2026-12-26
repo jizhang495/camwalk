@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import type { Kit } from '../kit'
+import { later, type Kit } from '../kit'
 import type { P3 } from '../regional/placeParts'
 import { at, facing, mainRoof, wcmcRoof, wingRoof } from '../regional/wcmcRoof'
 import { yawOf } from '../streetPlan'
@@ -295,11 +295,7 @@ const model: BuildingDetail = {
     if (site.points.length !== 26) return false
     // The frame starts at the north corner of the west wall.
     k.at(-1753.6, 0, -1781.6, 0.979, () => {
-      wcmcRoof(k)
-      court(k)
-      lowRange(k)
-      westAndSouth(k)
-      eastWing(k)
+      for (const paint of [wcmcRoof, court, lowRange, westAndSouth, eastWing]) later(k, () => paint(k))
     })
     return true
   },

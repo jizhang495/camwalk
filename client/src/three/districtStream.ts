@@ -1,14 +1,16 @@
-import { Group, PerspectiveCamera, type Camera } from 'three'
+import { ArrayCamera, Group, PerspectiveCamera, type Camera } from 'three'
 import { beginBuild, build, disposeGroup, type Kit } from './kit'
 import { SignBudget, signVisibility } from './signFaces'
 import type { regionalDistricts } from './Region'
 import { districtBytes, DistrictReserve, spareBytes } from './districtReserve'
 import { progressiveTextures } from './textureDetail'
 import { releaseUploads } from './uploadedArrays'
+import { detailScale } from './zoom'
 
 export type District = {
   paint: (kit: Kit) => void
   sections?: (kit: Kit) => Iterator<void>
+  distantSections?: (kit: Kit) => Iterator<void>
   distance: (x: number, z: number) => number
   detail?: (typeof regionalDistricts)[number]['detail']
 }
@@ -21,6 +23,8 @@ type Entry = {
   inFocus?: boolean
   model?: Group
   advance?: ReturnType<typeof beginBuild>
+  distant?: boolean
+  detailChanged?: boolean
   signs?: ReturnType<typeof signVisibility>
   unsubscribe?: () => void
 }
@@ -37,6 +41,7 @@ export class DistrictStream {
   private recent = new DistrictReserve((model) => this.detach(model))
   private lastX?: number
   private lastZ = 0
+  private streetZoom?: number
   private ahead?: Set<District>
   private landing?: { target: Landing; jobs: Map<District, Entry>; bytes: number }
   private signBudget = new SignBudget()
@@ -126,12 +131,12 @@ export class DistrictStream {
     for (const [district, entry] of this.active) {
       if (wanted.has(district) || ahead?.has(district)) continue
       this.active.delete(district)
-      const pending = this.pending.delete(entry)
+      this.pending.delete(entry)
       entry.unsubscribe?.()
       if (!entry.model) continue
-      // Keep only complete geometry for a short reversal. Detached models
-      // have no draw, sign traversal, shader update or pack subscription.
-      const complete = !pending && entry.model.userData.fittedAt === undefined
+      // A pending distance change still leaves a complete street on screen.
+      // A pending pack change would make that model stale on return.
+      const complete = !entry.detailChanged && entry.model.userData.fittedAt === undefined
       const arrival = this.lastX !== undefined && district.distance(this.lastX, this.lastZ) <= 25
       if (retained && complete && (arrival || retained.has(district))) {
         this.root.remove(entry.model)
@@ -145,6 +150,7 @@ export class DistrictStream {
     const entry: Entry = this.landing?.jobs.get(district) ?? { district, priority: 0 }
     this.landing?.jobs.delete(district)
     this.active.set(district, entry)
+    if (district.distantSections) this.streetZoom = undefined
     const model = entry.model ?? this.recent.take(district)
     if (model) {
       this.show(entry, model)
@@ -154,11 +160,39 @@ export class DistrictStream {
     entry.unsubscribe = district.detail?.subscribe(() => {
       // A second pack can change a building that we passed on an earlier frame.
       entry.advance = undefined
+      entry.detailChanged = true
       this.pending.add(entry)
     })
   }
 
+  private streetDetail(x: number, z: number, zoom: number) {
+    if (zoom === this.streetZoom && (zoom === Infinity || (x === this.lastX && z === this.lastZ))) return
+    this.streetZoom = zoom
+    for (const entry of this.active.values()) {
+      const { district, model } = entry
+      if (!district.distantSections) continue
+      // Measure from the nearest edge, including every plot on the tile.
+      // Start upgrading before the last 150 m. Leave room for a reversal
+      // before spending another frame budget on a retreating terrace.
+      const limit = entry.distant ? 165 : model || entry.advance ? 215 : 175
+      const distant = district.distance(x, z) > limit * zoom
+      if (distant === !!entry.distant) continue
+      entry.distant = distant
+      entry.advance = undefined
+      // A reversal may only need the object already on screen. A new
+      // building pack still needs a repaint, regardless of viewing distance.
+      if (model && !!model.userData.distantStreet === distant && !entry.detailChanged)
+        this.pending.delete(entry)
+      else this.pending.add(entry)
+    }
+  }
+
   buildPending(budgetMs: number, x = 0, z = 0, camera?: Camera) {
+    const zoom =
+      Number.isFinite(budgetMs) && camera instanceof PerspectiveCamera && !(camera instanceof ArrayCamera)
+        ? Math.max(1, camera.zoom, camera.zoom * detailScale(camera))
+        : Infinity
+    this.streetDetail(x, z, zoom)
     this.lastX = Number.isFinite(budgetMs) ? x : undefined
     this.lastZ = z
     this.recent.expire()
@@ -183,6 +217,8 @@ export class DistrictStream {
           priority = Math.min(priority, 10 + focus)
         } else job.inFocus = false
         if (priority && this.ahead?.has(job.district)) priority += 1000
+        // Reducing an already drawn street comes after all first coverage.
+        if (job.distant && job.model && !job.detailChanged) priority += 2000
         job.priority = priority
       }
       jobs.sort((a, b) => a.priority - b.priority || Number(!!a.model) - Number(!!b.model))
@@ -193,7 +229,8 @@ export class DistrictStream {
       const urgent = !entry.model && entry.priority === 0
       const budget = this.ahead?.has(entry.district) ? Math.min(budgetMs, 2) : budgetMs
       if (!urgent && performance.now() - start >= budget) break
-      const { paint, detail, sections } = entry.district
+      const { paint, detail } = entry.district
+      const sections = entry.distant ? entry.district.distantSections : entry.district.sections
       // Start work within the normal frame budget. An upgrade beside
       // the player can use a little longer before the next yield.
       const until = urgent ? Infinity : start + (entry.priority > 0 ? budget : Math.max(budget, 11))
@@ -202,6 +239,7 @@ export class DistrictStream {
       const model = entry.advance ? entry.advance(until) : build(paint)
       if (!model) break
       entry.advance = undefined
+      if (entry.distant) model.userData.distantStreet = true
       if (detail && detail.revision() < detail.packs.length) model.userData.fittedAt = performance.now()
       this.pending.delete(entry)
       if (entry.model) this.detach(entry.model)
@@ -213,6 +251,8 @@ export class DistrictStream {
     if (progressiveTextures) releaseUploads(model)
     this.root.add(model)
     entry.model = model
+    entry.distant = !!model.userData.distantStreet
+    entry.detailChanged = false
     entry.signs = signVisibility(model)
   }
 

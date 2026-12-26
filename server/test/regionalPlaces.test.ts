@@ -7,13 +7,14 @@ import type { Feature, Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
 import { foundationLevel } from '../../client/src/three/foundations'
-import { Kit, rigid, terrain } from '../../client/src/three/kit'
+import { rigid, terrain } from '../../client/src/three/kit'
 import type { Place } from '../../client/src/three/regional/placePainters'
 import { placeGuards, places, placeTrees, placeWays } from '../../client/src/three/regional/places'
 import { roadSection, streets } from '../../client/src/three/regional/roadSection'
 import { nearest, occupies, roadWidth, streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 import { box, boxIndex, meets } from './boxes'
+import { Meter } from './placeMeter'
 
 const folder = path.join(import.meta.dirname, '../../client/src/three/regional/places')
 const ways = new Map(region.roads.map((f) => [f.id, f]))
@@ -21,42 +22,6 @@ const homes = new Map(region.buildings.map((f) => [f.id, f]))
 const painters = new Map<string, Place>()
 for (const file of readdirSync(folder).filter((name) => name.endsWith('.ts')))
   painters.set(file.slice(0, -3), (await import(`../../client/src/three/regional/places/${file}`)).default)
-
-/** Counts the faces of a painter and rejects any that are not finite. */
-class Meter extends Kit {
-  triangles = 0
-  constructor(readonly label: string) {
-    super()
-  }
-  private check(values: number[], detail: string, count: number) {
-    // Millions of faces come past here, so only a broken one gets a message.
-    if (!values.every(Number.isFinite)) assert.fail(this.label + ' ' + detail + ' ' + values.join())
-    this.triangles += count
-  }
-  override tri(...args: Parameters<Kit['tri']>) {
-    const [a, b, c, finish, uv] = args
-    this.check(uv ? [...a, ...b, ...c, ...uv.flat()] : [...a, ...b, ...c], finish, 1)
-    return super.tri(...args)
-  }
-  override box(...args: Parameters<Kit['box']>) {
-    const [x, y, z, w, h, d, finish] = args
-    this.check([x, y, z, w, h, d], finish, 12)
-    if (!(w > 0 && h > 0 && d > 0)) assert.fail(this.label + ' has an empty box ' + [w, h, d, finish].join())
-    return super.box(...args)
-  }
-  override cyl(...args: Parameters<Kit['cyl']>) {
-    this.check(args.slice(0, 6) as number[], 'cylinder', 48)
-    return super.cyl(...args)
-  }
-  override rod(...args: Parameters<Kit['rod']>) {
-    this.check(args.slice(0, 7) as number[], 'rod', 24)
-    return super.rod(...args)
-  }
-  override ball(...args: Parameters<Kit['ball']>) {
-    this.check(args.slice(0, 6) as number[], 'ball', 80)
-    return super.ball(...args)
-  }
-}
 
 test('Every place plan names mapped ways once and has a painter', () => {
   const listed = [...places.values()].flatMap((plan) => plan.ways ?? [])

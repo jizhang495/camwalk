@@ -194,13 +194,17 @@ export function usePrepareShader<Node extends T.Mesh | T.Group = T.Mesh>() {
 // Some variants only reach the water reflection. Compile matching vertex
 // colours, instance attributes and texture slots without loading photos or
 // punt textures. Keep the opening's flint program across district changes.
-function travelPrograms() {
+export function travelPrograms() {
   const map = new T.Texture()
   const geometry = new T.BufferGeometry()
   const group = new T.Group()
   group.visible = false
   for (const material of [
     new T.MeshStandardMaterial({ map, vertexColors: true }), // trafficVehicles
+    // Kit stamps both faces of a shared shape with an instance tint.
+    // Only the car panels and wheels also carry vertex colours.
+    new T.MeshStandardMaterial({ side: T.DoubleSide, vertexColors: true }),
+    new T.MeshStandardMaterial({ side: T.DoubleSide }), // glazing bars
     new T.MeshLambertMaterial(), // Punting
     new T.MeshLambertMaterial({ vertexColors: true }), // HirePunt accents
     flintProgram(map),
