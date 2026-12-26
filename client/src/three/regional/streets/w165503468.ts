@@ -6,6 +6,9 @@ import type { BlockOptions } from '../homeBlocks'
 // Mapped corners constrain the order of doors. Estimated rear wings,
 // sash spacing and stack positions. The side entry to York House faces
 // Melbourne Place, leaving just two doors on the Parkside elevation.
+// Estimated flag walks start under each doorstep and finish just under
+// the back of the raised footway, 4.43 m off the Parkside centreline.
+// Keep them independent of the entrances on the rear elevations.
 const house: BlockOptions = {
   floors: 3,
   wall: 'gault:#c2b393',
@@ -39,6 +42,12 @@ export default {
         knee: [1.62, 0.67],
         dormers: [4.5, 0.87, 1.03],
         wall: 'gault:#b4a27f',
+        paths: [
+          [
+            [-1.35, -2.44],
+            [-1.37, -3.43],
+          ],
+        ],
         walls: { 1: ['w', 'd'], 3: ['ww'], 4: ['.'], 7: ['wn'], 10: ['w.'], 11: ['w'] },
         stacks: [[1.24, 3.24, 2]],
       },
@@ -53,6 +62,16 @@ export default {
         ridge: 10.5,
         roof: 'hip',
         wall: 'gault:#c7b796',
+        paths: [
+          [
+            [3.82, -0.35],
+            [3.82, -1.55],
+          ],
+          [
+            [-1.3, 1.12],
+            [-1.29, -1.38],
+          ],
+        ],
         walls: {
           1: ['www', 'wdw'],
           2: ['w'],
@@ -77,6 +96,16 @@ export default {
         front: 4,
         eaves: 10.1,
         ridge: 12.6,
+        paths: [
+          [
+            [7.37, -0.35],
+            [7.37, -3.13],
+          ],
+          [
+            [16.22, -0.35],
+            [16.22, -3.38],
+          ],
+        ],
         walls: { 4: ['wwwwww', 'wwdwwd'], 3: ['nw.w', 'nd.w'], 1: ['.'], 2: ['wwwnww', 'wdwnwd'] },
         stacks: [
           [0.82, 5.26, 3],
@@ -96,6 +125,12 @@ export default {
         ridge: 11.4,
         roof: 'hip',
         door: '#522f2d',
+        paths: [
+          [
+            [4.07, -0.35],
+            [4.07, -4.8],
+          ],
+        ],
         walls: { 5: ['wwww', 'wDww'], 0: ['n.'], 2: ['wn'], 3: ['wWw'], 4: ['.'] },
         stacks: [
           [1.32, 5.2, 4],
@@ -114,6 +149,12 @@ export default {
         floors: 2,
         eaves: 7.8,
         ridge: 9.7,
+        paths: [
+          [
+            [1.75, -0.35],
+            [1.75, -5.34],
+          ],
+        ],
         walls: { 1: ['ww', 'dw'], 3: ['ww'], 4: ['.'], 5: ['n'], 7: ['ww'], 10: ['w.w'], 11: ['n'] },
         stacks: [[5.34, 4.94, 3]],
       },
@@ -142,6 +183,16 @@ export default {
         ridge: 11.8,
         roof: 'hip',
         wall: 'gault:#bdad8e',
+        paths: [
+          [
+            [1.14, -0.35],
+            [1.14, -8.21],
+          ],
+          [
+            [12.54, -0.35],
+            [12.54, -8.5],
+          ],
+        ],
         walls: { 3: ['wwwwww', 'dwwwwd'], 0: ['wnw'], 1: ['wwnww', 'wdndw'], 2: ['.'] },
         stacks: [
           [1.57, 4.7, 3],
@@ -166,6 +217,22 @@ export default {
         balcony: [0.77],
         rail: 'bars',
         slab: '#d4c9b5',
+        // At the corner the right-hand path meets the next Parkside
+        // segment. The third walk serves the Warkworth Terrace door.
+        paths: [
+          [
+            [3.87, -0.35],
+            [3.87, -3.21],
+          ],
+          [
+            [16.77, -0.35],
+            [16.77, -2.94],
+          ],
+          [
+            [21, 6.65],
+            [22.17, 6.65],
+          ],
+        ],
         walls: {
           3: ['wwwwwwww', 'wwBBBBww', 'wdwwwwdw'],
           0: ['wnnw', 'wnDw'],

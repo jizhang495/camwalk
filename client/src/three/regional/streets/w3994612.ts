@@ -45,8 +45,8 @@ const square = {
 
 export default {
   homes: [
-    // A green between the front gates and the broader Chestnut Grove
-    // pavement, clear of the path north of the end house.
+    // On the Chestnut Grove green, the end gate and the paired gates
+    // reach the pavement on either side of the 7.4–12.3 m verge.
     {
       type: 'councilPlain',
       road: 'w3994608',
@@ -75,9 +75,9 @@ export default {
       footway: 8.55,
       crossing: 5.35,
       homes: [
-        ['w26986856', 'R', { paint: '#3f5551', garden: 'hedge', upper: wash }],
-        ['w430319379', 'L', { paint: '#ebe9df', porch: 'glazed', porchBase: stock }],
-        ['w430319417', 'R', { paint: '#783a35', garden: 'fence', upper: 'dash:#c6bca4' }],
+        ['w26986856', 'L', { paint: '#3f5551', garden: 'hedge', upper: wash }],
+        ['w430319379', 'R', { paint: '#ebe9df', porch: 'glazed', porchBase: stock }],
+        ['w430319417', 'L', { paint: '#783a35', garden: 'fence', upper: 'dash:#c6bca4' }],
       ],
     },
     // The footpath is the west side of the square. Its dog-leg passes

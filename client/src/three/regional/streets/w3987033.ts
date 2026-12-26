@@ -6,6 +6,10 @@ import type { StreetStudy } from '../streetStudies'
 // https://www.cambridgepropertylettings.co.uk/property-to-rent/house-to-rent-in-staffordshire-street-cambridge-cb1-2nb/1940
 // No attempt to match a paint colour or a conversion to a house number.
 // The two-storey return at the south end converges on the footway.
+// The glazed doors seen across the lawn from w905421781 open into rear
+// courtyards. The garages and front doors face east. Rear pedestrian
+// access is described here. Yard depths, gates and bike stores estimated.
+// https://street.co.uk/platform/properties/7b45fa64-b282-481a-86a5-2f0d703d9df0
 export default {
   homes: [
     {
@@ -20,15 +24,36 @@ export default {
       paving: 'concrete',
       porch: 'hood',
       hood: '#d9d8d0',
+      yard: { deep: 5.4, kind: 'fence', high: 1.44, gate: 'right' },
       homes: [
         ['w886346786', 'R', { paint: '#235284' }],
-        ['w886346787', 'L', { paint: '#6d4939' }],
+        [
+          'w886346787',
+          'L',
+          { paint: '#6d4939', yard: { deep: 5.4, kind: 'fence', high: 1.44, gate: 'left', shed: true } },
+        ],
         ['w886346788', 'R', { paint: '#eff0e6' }],
-        ['w886346789', 'L', { paint: '#385349', doorStyle: 'tall' }],
-        ['w886346790', 'R', { paint: '#673932', paving: 'block' }],
-        ['w886346791', 'L', { paint: '#324f74' }],
+        [
+          'w886346789',
+          'L',
+          { paint: '#385349', doorStyle: 'tall', yard: { deep: 5.4, kind: 'fence', high: 1.35, gate: 'left' } },
+        ],
+        [
+          'w886346790',
+          'R',
+          {
+            paint: '#673932',
+            paving: 'block',
+            yard: { deep: 5.4, kind: 'fence', high: 1.35, gate: 'right', shed: true },
+          },
+        ],
+        ['w886346791', 'L', { paint: '#324f74', yard: { deep: 5.4, kind: 'fence', high: 1.54, gate: 'left' } }],
         ['w886346792', 'R', { paint: '#6f5241' }],
-        ['w3987111', 'L', { paint: '#363b3f', paving: 'flags' }],
+        [
+          'w3987111',
+          'L',
+          { paint: '#363b3f', paving: 'flags', yard: { deep: 5.4, kind: 'fence', high: 1.54, gate: 'left' } },
+        ],
       ],
     },
     {

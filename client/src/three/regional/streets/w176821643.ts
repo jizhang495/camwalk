@@ -261,9 +261,11 @@ export default {
             [11.34, 0],
             [11.34, -8.01],
           ],
+          // Splay the shop approach west towards the Cherry Hinton
+          // Road arrival on the centre line of the mapped footway.
           [
             [6.13, 0],
-            [6.13, -8.03],
+            [5.2, -8.72],
           ],
         ],
       },

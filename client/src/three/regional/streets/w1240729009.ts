@@ -63,6 +63,9 @@ export default {
       },
     ],
     [
+      // Three adjacent 1.35 m strips centre a 4.05 m apron on each
+      // shutter. The uphill ends follow the bend on w42287830, tucking
+      // under the raised flags at the 4.43 m back line. Width estimated.
       'w179632998',
       'store',
       {
@@ -76,6 +79,20 @@ export default {
         garageDoor: '#8b9696',
         sizes: { G: [3.6, 3.1, 0] },
         walls: { 0: ['G'], 2: ['G'], 3: ['.ss.'] },
+        paths: [
+          [
+            [1.35, -0.02],
+            [1.35, -10.8],
+          ],
+          [
+            [2.7, -0.02],
+            [2.7, -10.4],
+          ],
+          [
+            [4.05, -0.02],
+            [4.05, -10],
+          ],
+        ],
       },
     ],
     [
@@ -92,6 +109,20 @@ export default {
         garageDoor: '#8b9696',
         sizes: { G: [3.6, 3.1, 0] },
         walls: { 0: ['G'], 1: ['.ss.'], 2: ['G'] },
+        paths: [
+          [
+            [1.35, -0.02],
+            [1.35, -9.12],
+          ],
+          [
+            [2.7, -0.02],
+            [2.7, -8.63],
+          ],
+          [
+            [4.05, -0.02],
+            [4.05, -8.14],
+          ],
+        ],
       },
     ],
   ],

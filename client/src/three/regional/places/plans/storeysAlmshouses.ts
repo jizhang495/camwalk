@@ -50,4 +50,4 @@ for (const {
       ])
     }
 }
-export default { homes: ranges.map((r) => r.id), solids } satisfies PlacePlan
+export default { homes: [...ranges.map((r) => r.id), 'w192259387'], solids } satisfies PlacePlan

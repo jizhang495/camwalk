@@ -19,7 +19,14 @@ export default {
         wall: 'brick:#ad6b4d',
         cover: 'plain:#744837',
         glazing: 'bars',
+        frame: '#eee8da',
+        head: 2.53,
+        sizes: { w: [1.25, 1.64, 2], W: [1.91, 1.64, 3] },
         lintel: 'brick:#954931',
+        bands: [
+          [0.54, 0.15, 'brick:#884b38'],
+          [3.41, 0.12, 'brick:#bc7650'],
+        ],
         door: '#2f4546',
         usual: ['.'],
         walls: {
@@ -53,7 +60,19 @@ export default {
           [11, 6.94, 4],
           [25, 6.9, 3],
         ],
-        paths: false,
+        // Two estimated flag walks across the lawn. Start under the
+        // steps on 23 and 25 and meet the south footway of w3997890,
+        // 4.43 m from its centreline. The east wing stands further out.
+        paths: [
+          [
+            [-10.935, -2.86],
+            [-10.945, -7.59],
+          ],
+          [
+            [13.464, -0.35],
+            [13.447, -7.65],
+          ],
+        ],
       },
     ],
     [
