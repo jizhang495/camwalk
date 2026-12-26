@@ -1,4 +1,4 @@
-import type { HomeOptions } from '../homeTypes'
+import type { HomeOptions, HomeRow } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // Ross Street from St Philip's Road to the bend: 64 to 100 and 114 to 134 on the
@@ -54,7 +54,7 @@ const east = {
   stackRows: 1,
   gardenWall: 'gault:#94845f',
   potColour: '#b0573c',
-} as const
+} satisfies Partial<HomeRow>
 const bays = {
   type: 'stoneBayRow',
   ...east,
@@ -77,7 +77,7 @@ const bays = {
   upperWindows: two,
   pots: 4,
   garden: 'wall',
-} as const
+} satisfies Partial<HomeRow>
 const arches = {
   type: 'redArchRow',
   edge: 0,
@@ -88,7 +88,6 @@ const arches = {
   stackWall: 'gault:#94845f',
   heads: [2.45, 5],
   tall: [1.65, 1.6],
-  band: 'gault:#a59471',
   bandAt: [],
   lower: narrow,
   upperWindows: narrow,
@@ -98,7 +97,7 @@ const arches = {
   pots: 4,
   potColour: '#b0573c',
   garden: 'none',
-} as const
+} satisfies Partial<HomeRow>
 
 export default {
   tarmac: true,
@@ -288,7 +287,7 @@ export default {
                 wall: 'gault:#a08a66',
                 porch: 'canopy',
                 lintel: 'gault:#a08a66',
-                glazing: 'casement',
+                glazing: 'top',
                 lower: [[0.66, 1.9, 3]],
                 upperWindows: [
                   [0.24, 0.9, 1],
@@ -303,7 +302,7 @@ export default {
                 wall: 'gault:#a48f6c',
                 porch: 'canopy',
                 lintel: 'gault:#a48f6c',
-                glazing: 'casement',
+                glazing: 'top',
                 lower: [[0.66, 1.9, 3]],
                 upperWindows: [
                   [0.24, 0.9, 1],
