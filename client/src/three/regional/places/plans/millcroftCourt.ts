@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
-import { guards, offset, parked, type Yard } from '../../yardPlan'
+import { guards, offset, parked, plot, type Quad, type Yard } from '../../yardPlan'
 
 // The ground of Millcroft Court and what grows on it. The hedges along the drive, the
 // trees and the parked cars before the west arm are read from the Environment Agency
@@ -32,10 +32,10 @@ const tarmac = 'asphalt:#a5a29d',
 export const yard: Yard = {
   paving: [
     // Cars stand between the drive and a path along the front.
-    { ring: [front(1.3, 3.1), front(27.4, 3.1), front(27.4, 9), front(1.3, 9)], finish: tarmac },
+    { ring: [front(1.3, 2.5), front(27.4, 2.5), front(27.4, 9), front(1.3, 9)], finish: tarmac },
     { ring: [front(0.1, 0), front(28.8, 0), front(28.8, 1.5), front(0.1, 1.5)], finish: slabs },
-    { ring: [front(7.3, 1.5), front(8.7, 1.5), front(8.7, 3.1), front(7.3, 3.1)], finish: slabs },
-    { ring: [front(20.1, 1.5), front(21.5, 1.5), front(21.5, 3.1), front(20.1, 3.1)], finish: slabs },
+    { ring: [front(7.3, 1.5), front(8.7, 1.5), front(8.7, 2.5), front(7.3, 2.5)], finish: slabs },
+    { ring: [front(20.1, 1.5), front(21.5, 1.5), front(21.5, 2.5), front(20.1, 2.5)], finish: slabs },
     // Path along the north arm to its two doors.
     { ring: [front(-0.1, 1.5), front(1.3, 1.5), front(1.3, 22.2), front(-0.1, 22.2)], finish: slabs },
     // Before the garage.
@@ -88,23 +88,23 @@ export const yard: Yard = {
     [1948.6, 770.4, 1.5, '#6f8a45'],
     [1966.7, 795.6, 1.7, '#5d7f45'],
     [1969.6, 797.4, 1.5, '#7f9061'],
-    [...front(3.6, 2.2), 0.7, '#6f8a45'],
-    [...front(5.6, 2.3), 0.6, '#b5788c'],
-    [...front(11.2, 2.3), 0.65, '#5d7f45'],
-    [...front(14.2, 2.3), 0.75, '#4f7038'],
-    [...front(17.4, 2.2), 0.6, '#8c9a55'],
-    [...front(24.4, 2.3), 0.7, '#5d7f45'],
+    [...front(3.6, 2), 0.7, '#6f8a45'],
+    [...front(5.6, 2), 0.6, '#b5788c'],
+    [...front(11.2, 2), 0.65, '#5d7f45'],
+    [...front(14.2, 2), 0.75, '#4f7038'],
+    [...front(17.4, 2), 0.6, '#8c9a55'],
+    [...front(24.4, 2), 0.7, '#5d7f45'],
     [1941.5, 830.5, 0.9, '#5d7f45'],
     [1935.6, 834.6, 0.8, '#8c9a55'],
     [1929.5, 827.3, 0.8, '#6f8a45'],
     [1920.4, 823.4, 0.9, '#4f7038'],
   ],
   cars: [
-    parked(front(5.1, 5.5), front(5.1, 0), 3, 0.96),
-    parked(front(10.6, 5.5), front(10.6, 0), 0, 1),
-    parked(front(13.3, 5.6), front(13.3, 12), 5, 0.94),
-    parked(front(18.7, 5.5), front(18.7, 0), 2, 0.96),
-    parked(front(24.3, 5.5), front(24.3, 12), 4, 1),
+    parked(front(5.1, 4.85), front(5.1, 0), 3, 0.96),
+    parked(front(10.6, 4.85), front(10.6, 0), 0, 1),
+    parked(front(13.3, 4.85), front(13.3, 12), 5, 0.94),
+    parked(front(18.7, 4.85), front(18.7, 0), 2, 0.96),
+    parked(front(24.3, 4.85), front(24.3, 12), 4, 1),
   ],
 }
 /** Timber benches on the south lawn, facing south. */
@@ -113,6 +113,25 @@ export const benches: [at: Vec2, yaw: number][] = [
   [[1935.4, 845.9], -0.42],
 ]
 const plan = guards(yard)
+/** Solid cores of the larger shrubs, and of the leaves that hang over both ends of a hedge. */
+export function thick({ shrubs = [], edges = [] }: Yard): [string, Quad, number][] {
+  const ends = edges.flatMap(({ kind, line, height, depth = 1 }) => {
+    if (kind !== 'leaves') return []
+    const n = line.length - 1
+    return [
+      [line[0], line[1]],
+      [line[n], line[n - 1]],
+    ].map(([[x, z], [u, v]]): [string, Quad, number] => {
+      const d = Math.hypot(x - u, z - v),
+        [i, j] = [(x - u) / d, (z - v) / d]
+      return ['leaves', plot([x + 0.3 * i, z + 0.3 * j], Math.atan2(i, j), depth * 0.7, 0.8), height]
+    })
+  })
+  const cores = shrubs
+    .filter(([, , size]) => size >= 0.9)
+    .map(([x, z, size]): [string, Quad, number] => ['shrub', plot([x, z], 0, size * 0.8, size * 0.8), size])
+  return [...ends, ...cores].map(([name, ring, high], i) => [name + '-core-' + i, ring, high])
+}
 
 export default {
   bounds: [1904, 755, 1978, 847],
@@ -127,5 +146,9 @@ export default {
     [1909.4, 828.7, 13.6, 4.6],
   ],
   walls: plan.walls,
-  solids: plan.solids,
+  solids: [
+    ...plan.solids,
+    ...thick(yard),
+    ...benches.map(([at, yaw], i): [string, Quad, number] => ['bench-' + i, plot(at, yaw, 1.7, 0.5), 0.8]),
+  ],
 } satisfies PlacePlan

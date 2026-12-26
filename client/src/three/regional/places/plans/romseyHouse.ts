@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
 import { guards, offset, type Yard } from '../../yardPlan'
+import { thick } from './millcroftCourt'
 
 // The garden of Romsey House, 274 Mill Road, between the Salisbury Club and Coleridge Road, and
 // the hedge beside the Labour Club across that road.
@@ -168,5 +169,5 @@ export default {
     [2082.6, 808.9, 9.4, 5.4],
   ],
   walls: plan.walls,
-  solids: plan.solids,
+  solids: [...plan.solids, ...thick(yard)],
 } satisfies PlacePlan

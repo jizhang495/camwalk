@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
 import { guards, offset, plot, type Quad, type Yard } from '../../yardPlan'
+import { thick } from './millcroftCourt'
 
 // Before Dutch's Corner and along the path of Holland Place. Seen on
 //   https://www.geograph.org.uk/photo/7359847 (9 December 2022) and
@@ -101,6 +102,7 @@ export default {
   walls: guard.walls,
   solids: [
     ...guard.solids,
+    ...thick(yard),
     ['stop', plot([stop.at[0], stop.at[1] - 0.3], yaw, 4, 0.8), 2.4],
     ['display', plot(display.at, display.yaw, 1.1, 0.3), 2.6],
     ['seat', plot(seat.at, yaw, 1.8, 0.5), 0.8],

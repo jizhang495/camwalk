@@ -85,6 +85,8 @@ const modern = {
   trim: '#ecebe5',
   gutter: '#26282a',
   porch: 'recess',
+  // Runs in to the door over the brick floor.
+  stepColour: '#8e4a38',
   doorStyle: 'half',
   lower: [
     [0.42, 0.6, 1],
@@ -343,6 +345,7 @@ export default {
     // Three hipped bungalows on an L plan, the short wing forward.
     {
       type: 'lowBungalow',
+      stepColour: '#8e4a38',
       road: mews,
       edge: 5,
       eaves: 2.6,
@@ -395,6 +398,7 @@ export default {
       wall: 'brick:#a9805a',
       cover: 'concrete:#5d4a3d',
       porch: 'recess',
+      stepColour: '#8e4a38',
       loft: ['light'],
       lower: [
         [0.33, 1.4, 2],
@@ -408,6 +412,7 @@ export default {
     // Red houses between the wars, their bays under small tiled roofs.
     {
       type: 'tallBaySemi',
+      stepColour: '#8e4a38',
       road: argyle,
       edge: 3,
       eaves: 5.4,
@@ -429,6 +434,7 @@ export default {
     // A pair of about 1990 with a steep roof, facing the end of the street.
     {
       type: 'newGabled',
+      stepColour: '#8e4a38',
       road: argyle,
       edge: 0,
       eaves: 5.6,

@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
 import { gardenRow, guards, merge, offset, parked, type Edge, type Yard } from '../../yardPlan'
+import { thick } from './millcroftCourt'
 
 // Romsey Terrace beside its kerbs, the parking strip and court at its south end, and the
 // gardens of the houses round Romsey Mews. The homes are in streets/w4196794.ts.
@@ -313,6 +314,24 @@ const ground: Yard = {
       height: 2.4,
       tint: '#5a7040',
     },
+    // Gates to the yards of 9 and 21, whose rooms at the back are narrower than on the map.
+    board(
+      [
+        [2018.78, 821.8],
+        [2019.24, 820.38],
+      ],
+      1,
+      1.8
+    ),
+    board(
+      [
+        [2010.9, 841.56],
+        [2012.06, 841.95],
+        [2012.74, 839.9],
+      ],
+      2,
+      1.8
+    ),
     // Behind 105 and 107 Argyle Street.
     {
       ...board(
@@ -403,12 +422,12 @@ export const signs: [at: Vec2, yaw: number][] = [
 const plan = guards(yard)
 
 export default {
-  bounds: [1890, 762, 2018, 909],
+  bounds: [1890, 762, 2020, 909],
   trees: [
     [2019.4, 854.8, 8.6, 4.6],
     [1950.6, 866.6, 4.5, 3.6],
     [2013.8, 895.6, 4, 3.4],
   ],
   walls: plan.walls,
-  solids: plan.solids,
+  solids: [...plan.solids, ...thick(yard)],
 } satisfies PlacePlan
