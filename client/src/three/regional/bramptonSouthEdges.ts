@@ -4,8 +4,8 @@ import { boundarySpan } from './boundarySpan'
 // Trees and timber posts on the grass of the short piece of Brampton Road between the back lanes
 // and Fairfax Road, which the map lacks: https://www.geograph.org.uk/photo/5280977 (13 February
 // 2017, bare). Three trees show in the Environment Agency 1 m height survey flown on 11 December
-// 2019, at 11 and 18 m on the west side and 6 m on the east side. The other two, the posts and
-// all sizes are estimated from the photograph. No source names the species.
+// 2019, at 11 and 18 m on the west side and 6 m on the east side. The other two, the
+// posts and all sizes are estimated from the photograph. No source names the species.
 export const bramptonSouthWay = 'w3959573'
 /** Its longer segment, northwards from the bend. */
 const from: Vec2 = [2112, 201.8],
@@ -24,7 +24,7 @@ export const southTrees = (
   [
     [6.2, -3.6, 7.6, 2.1],
     [11.3, -3.6, 8.2, 2.3],
-    [17.6, -3.6, 7.2, 2],
+    [17.4, -3.6, 7.2, 2],
     [6.1, 3.6, 7.8, 2.1],
     [12.6, 3.6, 7.4, 2],
   ] as const
@@ -32,7 +32,7 @@ export const southTrees = (
 export const southPosts = [
   [4.6, -3.3],
   [9.2, -3.3],
-  [14.2, -3.3],
+  [13.8, -3.3],
   [8, 3.3],
   [14.6, 3.3],
 ].map(([along, out]) => at(along, out))

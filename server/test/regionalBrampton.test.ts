@@ -10,6 +10,7 @@ import {
 import { bramptonSouthWay, southPosts, southTrees } from '../../client/src/three/regional/bramptonSouthEdges'
 import { homePaths } from '../../client/src/three/regional/homePlan'
 import { parkedCars } from '../../client/src/three/regional/parkingPlan'
+import { pavementLift } from '../../client/src/three/pavementHeight'
 import { nearest, streetClear } from '../../client/src/three/streetPlan'
 
 const road = region.roads.find((f) => f.id === bramptonWay)!
@@ -76,7 +77,7 @@ test('The posts and trees by Fairfax Road stand on the grass and leave the footw
     const out = (x - a[0]) * -dz + (z - a[1]) * dx,
       along = (x - a[0]) * dx + (z - a[1]) * dz
     assert.ok(Math.abs(out) > 3.1 && Math.abs(out) < 3.9, 'off the grass at ' + [x, z])
-    assert.ok(along > 3.2 && along < d - 4, 'at a junction ' + [x, z])
+    assert.ok(pavementLift(x, z) > 0.03, 'on a dropped kerb ' + [x, z])
     const side = Math.sign(out) * 4.8
     assert.ok(
       streetClear(a[0] + dx * along - dz * side, a[1] + dz * along + dx * side, 0.46),
