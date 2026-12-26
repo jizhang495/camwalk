@@ -205,7 +205,7 @@ const model: BuildingDetail = {
   id: 'r5507354',
   name: 'Mayfield Primary School',
   // Public footway w126289968 at the Carisbrooke Road bend.
-  view: [-516.64, -2026.9, -550.9, -2022.85, 2.41],
+  view: [-512.36, -2011.55, -550.9, -2022.85, 2.41],
   wall: brick,
   roof: top,
   eaves,

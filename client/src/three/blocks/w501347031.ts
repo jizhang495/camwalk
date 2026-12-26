@@ -11,7 +11,7 @@ import type { BuildingDetail } from './types'
 // and notes on the inferred divisions in tools/buildings/sites/w501347031.json.
 // https://marksbarfield.com/projects/cambridge-primary-school/
 // https://www.geograph.org.uk/photo/5537870
-const brick = 'stock:#dfcdb1'
+const brick = 'stock:#f8e6cb'
 const coping = 'metal:#a39e93'
 const bronze = 'metal:#494440'
 const height = 7.9
@@ -42,11 +42,13 @@ function entrance(k: Kit, threshold: number) {
   k.at(0, threshold, 0, 0, () => glazedEntrance(k, 2.46, 2.95 - threshold, bronze, true))
   for (const sign of [-1, 1]) {
     k.at(1.848 * sign, 0, 0, 0, () => glazing(k, 1.04, threshold + 0.2, 2.95, 1))
-    k.box(2.43 * sign, 1.56, 0.37, 0.12, 3.25, 0.14, coping)
+    k.box(2.43 * sign, 1.56, 0.52, 0.12, 3.25, 0.14, coping)
+    k.box(2.43 * sign, 3.02, 0.42, 0.164, 0.15, 0.92, bronze)
+    k.box(2.43 * sign, threshold + 0.065, 0.52, 0.194, 0.17, 0.196, bronze)
   }
   k.box(0, 3.128, 0.182, w + 0.38, 0.155, 1.41, bronze)
   k.box(0, 3.357, 0.81, w + 0.38, 0.352, 0.126, 'metal:#d2c7b3')
-  k.sign(0, 3.37, 0.891, 5.28, 0.246, 'UNIVERSITY OF CAMBRIDGE PRIMARY SCHOOL', 'transparent', '#332f2d', 0, {
+  k.sign(0, 3.37, 0.891, 5.28, 0.284, 'UNIVERSITY OF CAMBRIDGE PRIMARY SCHOOL', 'transparent', '#332f2d', 0, {
     font: 'Arial,sans-serif',
     height: 0.84,
     weight: 600,

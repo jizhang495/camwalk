@@ -9,7 +9,7 @@ import type { BuildingDetail } from './types'
 // https://marksbarfield.com/projects/cambridge-primary-school/ (opened 2015)
 // https://commercial.velux.co.uk/case-studies/university-cambridge-school
 // EA 2022 composite, 4.1–6.7 m. Rooflight stations and colour are estimates.
-const brick = 'stock:#dfcdb1'
+const brick = 'stock:#f8e6cb'
 const frame = 'metal:#514e49'
 const zinc = 'metal:#a09e97'
 const height = 4.1
@@ -62,7 +62,14 @@ function roof(k: Kit, outside: Vec2[], court: Vec2[]) {
       end = spoke(i + 1, 34, 6.7)
     skin(k, left, right, end, peak, lit ? 'glass:#637785' : zinc)
     skin(k, peak, end, spoke(i + 1, 34, 6.13), spoke(i, 34, 6.13), lit ? frame : zinc)
-    skin(k, spoke(i, 34, 6.13), spoke(i + 1, 34, 6.13), spoke(i + 1, 38.04, 4.74), spoke(i, 38.04, 4.74), zinc)
+    // The broad outer sheet is duller than the upstand. Give the fold a
+    // continuous rolled edge and run the standing seams down to the eaves.
+    const lip = spoke(i, 34, 6.13),
+      next = spoke(i + 1, 34, 6.13)
+    const foot = spoke(i, 38.04, 4.74)
+    skin(k, lip, next, spoke(i + 1, 38.04, 4.74), foot, 'matte:#817e75')
+    k.rod(...lip, ...next, 0.048, frame, 5)
+    if (i < 3 || i > 30) k.rod(...lip, ...foot, 0.036, frame, 4)
     if (lit) {
       k.rod(...left, ...peak, 0.061, frame, 4)
       k.rod(...peak, ...end, 0.062, zinc, 4)
@@ -86,6 +93,31 @@ function roof(k: Kit, outside: Vec2[], court: Vec2[]) {
       }
     }
   }
+}
+
+// Pave beneath the covered outdoor teaching spaces, continuously round
+// the projecting rooms. A narrow edge course meets the planted beds.
+// Two tight re-entrant corners need shorter mitres to avoid a folded face.
+function apron(k: Kit, outside: Vec2[]) {
+  const path = [outside[66], ...outside.slice(0, 59)]
+  function normal(a: Vec2, b: Vec2): Vec2 {
+    const d = length(a, b)
+    return [(a[1] - b[1]) / d, (b[0] - a[0]) / d]
+  }
+  const edge = path.map((p, i): Vec2 => {
+    const a = i ? normal(path[i - 1], p) : normal(p, path[1])
+    const b = i + 1 < path.length ? normal(p, path[i + 1]) : a
+    const width = i === 5 || i === 6 ? 1.84 : i === 45 || i === 46 ? 1.53 : 2.46
+    const m = width / (1 + a[0] * b[0] + a[1] * b[1])
+    return [p[0] + (a[0] + b[0]) * m, p[1] + (a[1] + b[1]) * m]
+  })
+  const inset = edge.map(([x, z], i): Vec2 => [x + 0.063 * (path[i][0] - x), z + 0.063 * (path[i][1] - z)])
+  terrain(k, () => {
+    for (let i = 1; i < path.length; i++) {
+      k.convexGround([path[i - 1], inset[i - 1], inset[i], path[i]], -0.026, 'flags:#d9cdb6')
+      k.convexGround([inset[i - 1], edge[i - 1], edge[i], inset[i]], -0.026, 'pavers:#917d6c')
+    }
+  })
 }
 
 function classroom(k: Kit, w: number, sill: number, door: boolean, inside: boolean) {
@@ -153,18 +185,23 @@ const model: BuildingDetail = {
           const door = inside ? i % 3 === 0 : doors.has(i)
           classroom(k, w, door ? 0.15 : 0.59, door, inside)
           if (inside) return
-          const depth = door ? 1.56 : 0.39
+          const depth = door ? 1.97 : 0.44
           k.box(0, 3.31, depth / 2 - 0.055, w + 0.084, 0.145, depth, 'metal:#b5ada1')
-          if (door)
+          if (door) {
+            k.box(0, 3.302, depth - 0.055, w + 0.09, 0.207, 0.093, 'metal:#d7d1c6')
             for (const side of [-1, 1]) {
               const x = side * (w / 2 - 0.33)
-              k.rod(x, 3.92, 0.02, x, 3.36, 1.22, 0.037, frame, 4)
+              k.box(x, 3.95, 0.127, 0.17, 0.186, 0.132, frame)
+              k.rod(x, 3.95, 0.155, x, 3.33, depth - 0.2, 0.036, frame, 5)
+              k.box(x, 3.237, depth / 2 - 0.026, 0.081, 0.114, depth - 0.098, frame)
             }
+          }
         })
       }
     }
     roof(k, site.points, court)
     cloister(k, court)
+    if (k.scope === 'district') apron(k, site.points)
     return true
   },
 }

@@ -6,7 +6,7 @@ import type { StreetStudy } from '../streetStudies'
 // https://www.knightspark-eddington.co.uk/wp-content/uploads/2024/03/32341_HLL_KP_Athena_houses_brochure_Lot4_v28_LR.pdf
 // https://alisonbrooksarchitects.com/project/lot-4/ (7 July 2022)
 // Three floors on the map. Heights, dormer profiles, brick colour and
-// the slatted finish of the bicycle store on w1463200873 are estimates.
+// the slatted finish of the bicycle store w1463200874 are estimates.
 const rear: WallPlan = {
   lower: [[0.5, 4.16, 3, 2.55, 2.39]],
   upper: [[0.5, 3.63, 3, 5.72, 2.26]],
@@ -72,7 +72,8 @@ export default {
     },
   ],
   blocks: [
-    // Covered cycle parking with access on both long sides.
+    // The private covered path w1463200873 crosses the bicycle store
+    // 3.08 m along its east wall, between w1463200876 and w1463200875.
     [
       'w1463200874',
       'store',
@@ -83,7 +84,9 @@ export default {
         wall: 'plank:#807260',
         trim: '#62564b',
         door: '#54504c',
-        walls: { 0: ['s.s'], 1: ['.L...'], 2: ['s.s'], 3: ['...L.'] },
+        walls: { 0: ['s.s'], 1: ['.T.L.'], 2: ['s.s'], 3: ['.L...'] },
+        widths: { 1: [1.46, 3.24, 3.25, 3.25, 3.25] },
+        sizes: { T: [2.84, 2.32, 0] },
         paths: false,
       },
     ],
