@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "Cockcroft Building, cycle court",
+      "address": "New Museums Site, Pembroke Street",
+      "source": "https://www.phase-trans.msm.cam.ac.uk/2021/Dept/images/img_20200912_082520009.jpg",
+      "windows": "The 12 September 2020 view over the racks shows narrow paired lights with two transoms, a dark string course and the paler frames at the Austin return."
+    },
+    {
+      "name": "Cockcroft Building, east end",
+      "source": "https://thecambridgeplacebook.com/a-tale-of-two-sites-part-i-new-museums-site/",
+      "windows": "October 2022 photographs show dormers on a green seamed attic, patched brickwork, residual pale render, vents and flues where the high link used to meet the block."
+    },
+    {
+      "name": "Cockcroft Building, south stair",
+      "source": "https://cdn.nicholashare.co.uk/uploads/downloads/The-David-Attenborough-Building_University-of-Cambridge.pdf?v=1506608487#page=10",
+      "windows": "The 2017 view along the approach to the David Attenborough Building shows the tall divided stair light over a projecting hood."
+    }
+  ],
+  "issues": [
+    "Compare the former glazed bridge and dormers in the 2002 view https://commons.wikimedia.org/wiki/File:New_Museums_Site,_Cambridge.jpg. The bridge is absent in the later views.",
+    "Window and dormer counts, partially hidden lower openings, south return and roof hips are estimates fitted to the survey. Door centres follow the map. The shared edges at Balfour and Austin stay closed.",
+    "The entrance treatment follows the pre-refurbishment views. The University announced work for 2026–27 in Reporter 6835 at https://www.admin.cam.ac.uk/reporter/2025-26/weekly/6835/section1.shtml. Final entrance details are unconfirmed."
+  ]
+}

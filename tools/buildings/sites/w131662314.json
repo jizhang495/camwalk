@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Shell Building, New Museums Site",
+      "address": "Pembroke Street",
+      "source": "https://www.ackroydandharvey.com/slate-works-david-attenborough-building-2016-new-museum-entrance/",
+      "windows": "Toby Smith's 2016 view of the museum entrance shows the Shell court elevation behind it. Brick uprights separate large white-framed casements. Low basement lights sit below dark panels in the raised ground floor."
+    },
+    {
+      "name": "1907 extension to the Chemical Laboratories",
+      "source": "https://www.geograph.org.uk/photo/6922912",
+      "windows": "N Chadwick's 2020 view looking west shows the more weathered stone range at Pembroke Arch. The tall windows have dressed stone mullions and paired transoms. The lower openings include both arches and rectangles."
+    },
+    {
+      "name": "Roofline near Pembroke Arch",
+      "source": "https://www.geograph.org.uk/photo/4806998",
+      "windows": "The reverse view in 2015 shows two curved pediments on the eastern range. The site framework, section 4.3, identifies the 1907 frontage as part of the Shell Building."
+    }
+  ],
+  "issues": [
+    "The council's plan numbers and aerial are at https://www.greatercambridgeplanning.org/media/rb1h1ovc/new-museums-site-development-framework-spd.pdf#page=7. Roof breaks are fitted to the December 2019 profile. The side facing the narrow service lane, stair returns, roof fittings and exact window counts are estimates.",
+    "The street group is divided across the slight bend in the surveyed frontage. The existing western jamb, street tablet and gate on the neighbouring Museum of Zoology model are retained. No current tenant or department name is inferred from the dated window sign."
+  ]
+}
