@@ -8,7 +8,7 @@ import { guards, plot } from '../../yardPlan'
 // named in newSquareWalls.ts. The trees stand where the 2022 survey has them.
 const closed = guards(yard)
 const step = 5 * house + (doorOf(5) ?? 0),
-  stair = [terraceAt(step - 0.58, 0), terraceAt(step + 0.58, 0), terraceAt(step + 0.58, 1.1), terraceAt(step - 0.58, 1.1)] as ReturnType<typeof plot>
+  stair = [terraceAt(step - 0.58, 0), terraceAt(step + 0.58, 0), terraceAt(step + 0.58, 1), terraceAt(step - 0.58, 1)] as ReturnType<typeof plot>
 export default {
   bounds: [670, -357, 808, -300],
   trees: [

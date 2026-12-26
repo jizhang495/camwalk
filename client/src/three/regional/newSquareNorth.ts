@@ -215,7 +215,10 @@ function gardens(k: Kit, base: number, grade: Grade) {
       ground = grade(u, 1),
       top = threshold(grade(u, 0.3))
     floor(k, [u - 0.5, u + 0.5, 0, garden + 0.3], ground + 0.035, 'pavement:#b9b2a3')
-    if (top - ground > 0.2) flight(k, u, 1.16, 0.14, top, Math.max(base, ground), 0.27)
+    // Four steps are laid closer, so that the flight ends a metre before the front and the gate stays open.
+    const treads = Math.round((top - Math.max(base, ground)) / 0.18) - 1
+    if (top - ground > 0.2)
+      flight(k, u, 1.16, 0.14, top, Math.max(base, ground), treads > 2 ? 0.64 / treads : 0.27)
   }
 }
 
