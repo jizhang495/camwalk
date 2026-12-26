@@ -722,7 +722,7 @@ function onGround(k: Kit) {
     (14.98 + W) / 2,
     dwarf - 0.36,
     -(railLine + S) / 2,
-    W - 14.98,
+    W - 14.98 - 0.04,
     0.72,
     S - railLine + 0.05,
     'portland:#8f8577'

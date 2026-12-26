@@ -1,7 +1,8 @@
 import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
+import { yawOf } from '../roadPlan'
 import type { OpenFloor } from './homePlan'
-import { frameOf, solidLine, solidQuad, type Frame, type Solid } from './solidSpans'
+import { frameOf, solidLine, solidPost, solidQuad, solidShrub, type Frame, type Solid } from './solidSpans'
 
 // Victoria Street in figures: party lines, yard wings, the way through
 // Christ's Court and what a walker has to go round. No drawing code, because
@@ -31,6 +32,23 @@ export function frontAt(id: string, edge: number): { at: Frame; w: number; a: Ve
 export const northLines = {
   west: [0, 6.3, 11.15, 16, 20.9, 25.75, 30.6],
   east: [0, 6, 11.3, 16.1, 20.9, 25.7, 30.4, 34.2, 38.05, 41.9, 45.9, 54.1],
+}
+/** No 9 stands back behind its canted bay, which reaches the mapped front: middle, width at the wall and in front, and depth. */
+export const nine = { set: 0.66, u: 1.95, wide: 2.85, front: 1.62, out: 0.62 }
+/** Outline of Nos 2 to 18 for walkers, with the open ground before the door of No 9. */
+export const northRing = (): Vec2[] => {
+  const [from, to] = northLines.east.slice(1, 3),
+    { at } = frontAt(rows.north, 0),
+    [first, ...rest] = corners(rows.north),
+    x = from + nine.u
+  return [
+    first,
+    at(x + nine.front / 2, 0),
+    at(x + nine.wide / 2, -nine.set),
+    at(to, -nine.set),
+    at(to, 0),
+    ...rest,
+  ]
 }
 /** Nos 19A and 19B, then 20 to 25. East is on the left. */
 export const southLines = [0, 12.6, 19.3, 24.5, 30.7, 39, 46.1, 51.4]
@@ -117,6 +135,21 @@ export const rear = {
   studio: { from: 2.2, to: 7.6, front: 16.2, back: 20.2 },
 }
 const house = frontAt(houseId, 3)
+/** Yard passage at the left end of Victoria House, then its door and the clipped trees in tubs beside it. */
+export const houseFront = {
+  passage: 1.28,
+  door: 1.49 / 7.1,
+  tubs: { apart: 1.22, out: 0.3, wide: 0.66, high: 1.35 },
+}
+const tubSolids = [-1, 1].flatMap((s, i) => {
+  const { passage, door, tubs } = houseFront
+  return solidShrub(
+    'victoria-tub-' + i,
+    house.at(passage + door * (house.w - passage) + s * tubs.apart, tubs.out),
+    tubs.wide,
+    tubs.high
+  )
+})
 const rearSolids = Object.entries(rear).map(([name, { from, to, front, back }]) =>
   solidQuad(
     'victoria-house-' + name,
@@ -210,6 +243,14 @@ export const courtFloor: OpenFloor = {
     ],
   ],
 }
+/** Columns beside both openings of the court. */
+export const courtColumns = [-1, 1].flatMap((side): Vec2[] => [
+  [court.void.s + side * (court.void.straight - 0.02), court.front - 0.24],
+  [court.void.s + side * (court.void.straight + 0.02), court.back + 0.24],
+])
+const columnSolids = courtColumns.map(([s, d], i) =>
+  solidPost('victoria-column-' + i, inCourt(s, d), 0.5, 2.8, yawOf(outer.a, outer.b))
+)
 /** Railings of the two front areas, from the end wall round to the arch. */
 export const courtRails: Vec2[][] = [
   [
@@ -233,4 +274,11 @@ const railSolids = courtRails.flatMap((line, i) =>
     1.15
   )
 )
-export const victoriaSolids: Solid[] = [...deepSolids, ...wingSolids, ...rearSolids, ...railSolids]
+export const victoriaSolids: Solid[] = [
+  ...deepSolids,
+  ...wingSolids,
+  ...rearSolids,
+  ...tubSolids,
+  ...columnSolids,
+  ...railSolids,
+]

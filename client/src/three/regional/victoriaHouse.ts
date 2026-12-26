@@ -2,7 +2,7 @@ import type { Feature } from '../../geo'
 import type { Kit } from '../kit'
 import { elevation, opening, panel, sheet } from '../blocks/botolphMasonry'
 import { archRing, guard, outline, pitch, roundHead } from './jesusLaneHouses'
-import { rear } from './victoriaPlan'
+import { houseFront, rear } from './victoriaPlan'
 import { footing } from './victoriaRow'
 import {
   architrave,
@@ -40,7 +40,7 @@ export function victoriaHouse(k: Kit, site: Feature) {
   elevation(k, site, p[3], p[0], (W, base, grade) => {
     if (k.scope === 'district') footing(k, W)
     // A narrow yard passage stands on the left of the front.
-    const left = 1.28,
+    const { passage: left, door: middle, tubs } = houseFront,
       w = W - left,
       eaves = 9.5
     const roof: Section = [
@@ -71,6 +71,18 @@ export function victoriaHouse(k: Kit, site: Feature) {
       k.box(0, high + 0.63, 0.03, 1.42, 0.09, 0.09, 'metal:#5b6064', 0, 0, 0.47)
       k.box(0, high + 0.02, 0, left, 0.07, 0.12, white)
       rearWall(k, -left / 2, left / 2, 6.1, 6.1, base, high, gault)
+      // Its side wall behind the end of No 1A.
+      flank(
+        k,
+        'l',
+        -left / 2,
+        base,
+        [
+          [4.7, high],
+          [6.1, high],
+        ],
+        gault
+      )
     })
     k.at(left / 2, 0, 0, 0, () => {
       const l = -w / 2,
@@ -115,7 +127,7 @@ export function victoriaHouse(k: Kit, site: Feature) {
       k.ball(at(3.47), 4.85, 0.01, 0.29, 0.19, 0.04, '#23211f')
       k.ball(at(3.47), 4.85, 0.02, 0.24, 0.145, 0.045, '#4b4743')
       // Door in a boarded screen between two slit lights, all in a painted case.
-      const x = at(1.49),
+      const x = l + middle * w,
         foot = grade(x) + 0.1
       const o = opening(x, 2.2, foot, 2.92, 0.1)
       k.box(x, (foot + 2.92) / 2, 0.03, 2.2, 2.92 - foot, 0.06, slateBlue)
@@ -127,10 +139,11 @@ export function victoriaHouse(k: Kit, site: Feature) {
         k.box(x + s * 0.78, 1.56, 0.07, 0.3, 1.66, 0.04, '#20252d')
         panel(k, x + s * 0.78, 1.56, 0.095, 0.2, 1.54, 'glass:#b9bdb8')
         // Clipped trees in tubs either side of the door.
-        const u = x + s * 1.22
-        k.box(u, grade(u) + 0.2, 0.3, 0.32, 0.4, 0.32, '#4a4d50')
-        k.rod(u, 0.35, 0.3, u, 0.8, 0.3, 0.03, '#5c4634', 5)
-        k.ball(u, 1.02, 0.3, 0.33, 0.34, 0.33, '#56703a')
+        const u = x + s * tubs.apart,
+          z = tubs.out
+        k.box(u, grade(u) + 0.2, z, 0.32, 0.4, 0.32, '#4a4d50')
+        k.rod(u, 0.35, z, u, 0.8, z, 0.03, '#5c4634', 5)
+        k.ball(u, 1.02, z, tubs.wide / 2, 0.34, tubs.wide / 2, '#56703a')
       }
       k.box(x, foot + 1.02, 0.13, 0.24, 0.05, 0.03, 'metal:#cbab66')
       k.box(x, grade(x) + 0.02, 0.16, 2.3, 0.14, 0.3, 'stone:#a59c8b')

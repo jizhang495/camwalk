@@ -27,6 +27,35 @@ export const railedRing = (points: Vec2[], { at }: typeof hostel, width: number)
   })
 export const hostelWidth = 42.9,
   houseWidth = 17.76
+/** Ends of the two wings of the Hostel, with the taller block between them. */
+export const hostelWings = { east: 14.4, west: 31.5 }
+/** Its garden walls, and those of the door bay in the middle, behind the mapped front. */
+export const hostelBack = { east: 10.29, middle: 10.45, bay: 10.95, west: 10.6 }
+export const doorBay = { u: 22.95, half: 1.75 }
+/** The bay near its west end, with the walls of the area below it. */
+export const endBay = { east: 38.94, west: 41.08, out: 11.72, area: 13.17 }
+/** Outline for walkers: the garden walls as they are drawn, then the railings to the street. */
+export const hostelRing = (): Vec2[] =>
+  (
+    [
+      [endBay.west, hostelBack.west],
+      [endBay.west, endBay.area],
+      [endBay.east, endBay.area],
+      [endBay.east, hostelBack.west],
+      [hostelWings.west, hostelBack.west],
+      [hostelWings.west, hostelBack.middle],
+      [doorBay.u + doorBay.half, hostelBack.middle],
+      [doorBay.u + doorBay.half, hostelBack.bay],
+      [doorBay.u - doorBay.half, hostelBack.bay],
+      [doorBay.u - doorBay.half, hostelBack.middle],
+      [hostelWings.east, hostelBack.middle],
+      [hostelWings.east, hostelBack.east],
+      [0, hostelBack.east],
+      [0, kerbSide],
+      [hostelWidth, kerbSide],
+      [hostelWidth, hostelBack.west],
+    ] as Vec2[]
+  ).map(([u, v]) => hostel.at(u, v))
 
 /** Gateway between the Hostel and the low building east of it. */
 export const gatePiers = [

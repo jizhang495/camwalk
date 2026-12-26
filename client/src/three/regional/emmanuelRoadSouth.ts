@@ -140,5 +140,5 @@ export function archedDoor(
     [0.38, 0.72],
     [0.77, 0.94],
   ])
-  k.box(o.x, step / 2 - 0.06, 0.02, o.w + 0.34, step + 0.12, 0.36, 'stone:#a39a8b')
+  k.box(o.x, step / 2 - 0.05, 0.02, o.w + 0.34, step + 0.14, 0.36, 'stone:#a39a8b')
 }

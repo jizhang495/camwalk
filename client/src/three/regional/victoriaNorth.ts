@@ -1,6 +1,6 @@
 import type { Feature } from '../../geo'
 import type { Kit } from '../kit'
-import { northLines } from './victoriaPlan'
+import { nine, northLines } from './victoriaPlan'
 import { bayRoof, both, cantedBay, flowers, iron, shutters, stack, white, type Light } from './victoriaParts'
 import {
   grandHouse,
@@ -306,7 +306,7 @@ function windowGuard(k: Kit, x: number, sill: number) {
 
 function bayHouse(k: Kit, row: Parameters<typeof paintHouse>[1]) {
   const tint = 'portland:#cfb688',
-    set = 0.66
+    { set } = nine
   const roof: House['roof'] = [
     [set, 5.45],
     [3.95, 7.4],
@@ -328,13 +328,13 @@ function bayHouse(k: Kit, row: Parameters<typeof paintHouse>[1]) {
       pipes: [5.2],
     },
     ({ w, base, foot }) => {
-      const x = 1.95 - w / 2
+      const x = nine.u - w / 2
       const line = cantedBay(
         k,
         x,
-        2.85,
-        1.62,
-        0.62,
+        nine.wide,
+        nine.front,
+        nine.out,
         base,
         5.42,
         tint,

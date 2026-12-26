@@ -91,7 +91,7 @@ function entrance(k: Kit, w: number, base: number, grade: (x: number) => number)
     [0.5, 0.94],
   ])
   panel(k, x, spring + 0.26, -0.6, 1.04, 0.52, 'glass:#22282b')
-  k.box(x, step / 2 - 0.06, -0.05, 1.2, step + 0.12, 0.5, stone)
+  k.box(x, step / 2 - 0.05, -0.05, 1.2, step + 0.14, 0.5, stone)
   for (const [l, r] of [
     [-w / 2, x - 0.82],
     [x + 0.82, w / 2],

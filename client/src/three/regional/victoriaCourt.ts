@@ -3,7 +3,7 @@ import { terrain, type Kit } from '../kit'
 import { elevation, masonry, opening, panel, sheet, type Opening } from '../blocks/botolphMasonry'
 import { yawOf } from '../streetPlan'
 import { archRing, flatArch, roundHead } from './jesusLaneHouses'
-import { bow, court, courtRails } from './victoriaPlan'
+import { bow, court, courtColumns, courtRails } from './victoriaPlan'
 import { both, downpipe, leaf, pane, saddle, stack, type Light } from './victoriaParts'
 import { slope } from './wesleyCourt'
 
@@ -278,14 +278,21 @@ function innerCourt(k: Kit, W: number, foot: number) {
     )
     k.box(0, beam + 0.17, -0.12, w, 0.34, 0.44, dressed)
   })
-  for (const s of both) {
-    column(k, x(hole.s + s * (hole.straight - 0.02)), -front + 0.24, foot, beam)
-    column(k, x(hole.s + s * (hole.straight + 0.02)), -back - 0.24, foot, beam)
-  }
+  for (const [s, d] of courtColumns) column(k, x(s), -d, foot, beam)
+  // Short walls between the openings and the rounded ends, up to the beams.
+  const [l, r] = straight.map(([s]) => s)
+  for (const [from, to, d] of [
+    [l, entry[0], front],
+    [r, entry[1], front],
+    [l, gate.from, back],
+    [r, gate.to, back],
+  ])
+    wall(k, W, [from, d], [to, d], (w) => masonry(k, w, base, beam, buff))
   // Rear passage with its iron gates folded back against the walls.
   wall(k, W, [gate.from, back], [gate.from, gate.d], (w) => masonry(k, w, base, beam, buff))
   wall(k, W, [gate.to, gate.d], [gate.to, back], (w) => masonry(k, w, base, beam, buff))
-  lid(gate.from - 0.55, gate.to + 0.1, back + 0.05, gate.d, beam)
+  // The ceiling starts behind the stone beam.
+  lid(gate.from - 0.55, gate.to + 0.1, back + 0.34, gate.d, beam)
   for (const s of both) {
     const u = s < 0 ? gate.from + 0.1 : gate.to - 0.1
     wall(k, W, [u, gate.d - 1.75], [u, gate.d - 0.05], (w) => {

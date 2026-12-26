@@ -28,6 +28,7 @@ import {
   wall,
   white,
 } from './parkerParts'
+import { passage as way, terrace } from './parkerPlan'
 import { slope } from './wesleyCourt'
 
 // 1 to 6 Parker Street, dated 1838. Six houses of three bays and three arched
@@ -43,7 +44,7 @@ const top = 6.3,
   frieze = 5.62,
   ridge = 6.45,
   gutter = 4.72,
-  back = 5.87
+  { back } = terrace
 type House = {
   from: number
   bays: number
@@ -61,7 +62,7 @@ const houses: House[] = [
   { from: 14, bays: 4, tint: sooty, door: 'enamel:#29463c', arch: true, raised: 0.28 },
   { from: 18, bays: 3, tint: white, door: 'enamel:#434a86' },
 ]
-const arch = { half: 0.55, spring: 2.5 }
+const arch = { half: way.half, spring: 2.5 }
 const painted = (tint: string) => tint.startsWith('painted')
 
 /** Small gable on brackets, with a stepped moulding climbing its slopes. */
@@ -118,10 +119,10 @@ function passage(k: Kit, x: number, ground: number, tint: string) {
     for (let i = 0; i <= 8; i++) {
       const u = (i / 8 - 0.5) * (2 * half - 0.06),
         h = spring - 0.1 - ground - 0.06
-      k.box(u, ground + 0.06 + h / 2, -0.17, i % 8 ? 0.02 : 0.045, h, i % 8 ? 0.02 : 0.045, iron)
+      k.box(u, ground + 0.06 + h / 2, -way.gate, i % 8 ? 0.02 : 0.045, h, i % 8 ? 0.02 : 0.045, iron)
     }
     for (const y of [0.16, 1.15, spring - ground - 0.24])
-      k.box(0, ground + y, -0.17, 2 * half, 0.045, 0.03, iron)
+      k.box(0, ground + y, -way.gate, 2 * half, 0.045, 0.03, iron)
   })
 }
 
@@ -229,7 +230,7 @@ function rear(k: Kit, l: number, r: number, base: number, ground: (x: number) =>
 
 export function parkerTerrace(k: Kit, site: Feature) {
   onFront(k, site, 5, (w, base, grade) => {
-    const bay = w / 21,
+    const bay = w / terrace.bays,
       // The yard of No 1 Emmanuel Road cuts into the north-west corner.
       notch = 2.8,
       crest = 2.6

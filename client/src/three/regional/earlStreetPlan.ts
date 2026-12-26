@@ -73,6 +73,27 @@ export const wings: Wing[] = [
   { row: 'orchard', l: 36.6, r: 38.9, to: 8.9, eaves: 5, ridge: 5.8 },
 ]
 
+/** Walls of 7 to 11 Earl Street on the ground. The map has one deep range for the front and its lower rear room. */
+export function shortRing(): Vec2[] {
+  const { id, edge } = rows.short,
+    p = points(id),
+    at = frontFrame(p, edge),
+    w = Math.hypot(p[2][0] - p[1][0], p[2][1] - p[1][1]),
+    { l, r, from, to } = wings.find((wing) => wing.row === 'short')!
+  return (
+    [
+      [0, 0],
+      [w, 0],
+      [w, -from!],
+      [r, -from!],
+      [r, -to],
+      [l, -to],
+      [l, -from!],
+      [0, -from!],
+    ] as Vec2[]
+  ).map(([u, v]) => at(u, v))
+}
+
 /** Railed areas and steps before 13 to 23 Earl Street, out from the front. */
 export const area = { rail: 1.2, steps: 1.42, high: 1.15 }
 /** 1 to 4 New Square stand back from the mapped line, which follows their gardens. */

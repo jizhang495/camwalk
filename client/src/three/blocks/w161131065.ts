@@ -45,7 +45,18 @@ import {
   tiles,
   type UV,
 } from '../regional/parkerBrick'
-import { gateLeaf, gatePiers, hostel, pier, railLine } from '../regional/parkerCollegePlan'
+import {
+  doorBay,
+  endBay,
+  gateLeaf,
+  gatePiers,
+  hostel,
+  hostelBack as back,
+  hostelWidth as R,
+  hostelWings,
+  pier,
+  railLine,
+} from '../regional/parkerCollegePlan'
 import { ballPier, streetRailings } from '../regional/parkerRailings'
 import { cover } from '../regional/wallFrame'
 import type { BuildingDetail } from './types'
@@ -61,12 +72,11 @@ import type { BuildingDetail } from './types'
 // Sizes are solved from those views against the mapped length and the 2022
 // surface. The street wall stands about 2 m behind the mapped line, which is
 // the line of the railings.
-const [L, M, R] = [14.4, 31.5, 42.9]
+const { east: L, west: M } = hostelWings
 const front = 2.05,
   middle = 1.95,
   bay = 1.45,
   pavilion = 1.3
-const back = { east: 10.29, middle: 10.45, bay: 10.95, west: 10.6 }
 const both = [-1, 1]
 
 // Slopes of the tall roof, as depth behind the wall below for a given height.
@@ -279,7 +289,7 @@ function gardenFront(k: Kit, base: number) {
     downpipe(k, w - 0.25, base, string2 - 0.3)
   })
   // The end bay of the garden front projects up to the frieze, under a lead flat.
-  const [east, west, out] = [38.94, 41.08, 11.72]
+  const { east, west, out, area } = endBay
   run(k, [west, out], [east, out], (w) => {
     const low = hole(w / 2, 1.6, 1.85, 3.65),
       up = hole(w / 2, 1.6, ...first)
@@ -305,27 +315,32 @@ function gardenFront(k: Kit, base: number) {
   }
   k.box((east + west) / 2, eaves, -(back.west + out) / 2, west - east + 0.1, 0.06, out - back.west + 0.1, lead)
   // Low walls of the area below it, as mapped. Their look is an estimate.
-  for (const u of [east + 0.12, west - 0.12]) k.box(u, 0.62, -(out + 13.17) / 2, 0.24, 1.6, 13.17 - out, brick)
-  k.box((east + west) / 2, 0.62, -13.05, west - east, 1.6, 0.24, brick)
-  k.box((east + west) / 2, 1.45, -13.05, west - east + 0.1, 0.08, 0.34, moulded)
-  for (const u of [east + 0.12, west - 0.12])
-    k.box(u, 1.45, -(out + 13.17) / 2, 0.34, 0.08, 13.17 - out, moulded)
+  for (const u of [east + 0.12, west - 0.12]) k.box(u, 0.62, -(out + area) / 2, 0.24, 1.6, area - out, brick)
+  k.box((east + west) / 2, 0.62, 0.12 - area, west - east, 1.6, 0.24, brick)
+  k.box((east + west) / 2, 1.45, 0.12 - area, west - east + 0.1, 0.08, 0.34, moulded)
+  for (const u of [east + 0.12, west - 0.12]) k.box(u, 1.45, -(out + area) / 2, 0.34, 0.08, area - out, moulded)
   k.box((east + west) / 2, 0.02, -(out + 13) / 2, west - east - 0.3, 0.1, 13 - out, 'portland:#9a9184')
 
+  // Each of the three walls stands a little behind the one before it.
+  for (const [u, from, to] of [
+    [M, back.west, back.middle],
+    [L, back.middle, back.east],
+  ])
+    run(k, [u, from], [u, to], (w) => brickFace(k, 0, w, base, eaves, brick))
   const half = (M - L) / 2
   run(k, [M, back.middle], [L, back.middle], (w) => {
-    tallFront(k, 0, half - 1.75, base, [
+    tallFront(k, 0, half - doorBay.half, base, [
       { x: 1.9, w: 1.2, lights: 2 },
       { x: 5, w: 1.7, lights: 3 },
     ])
-    tallFront(k, half + 1.75, w, base, [
+    tallFront(k, half + doorBay.half, w, base, [
       { x: w - 5.4, w: 1.7, lights: 3 },
       { x: w - 2.4, w: 1.15, lights: 2 },
     ])
     for (const x of [3.45, half - 1.95, half + 1.95, w - 3.9]) downpipe(k, x, base, high - 0.6)
     for (const x of [2, 5, w - 5.3, w - 2.4]) whiteDormer(k, x, 1.3, slope)
   })
-  run(k, [L + half + 1.75, back.bay], [L + half - 1.75, back.bay], (w) => {
+  run(k, [doorBay.u + doorBay.half, back.bay], [doorBay.u - doorBay.half, back.bay], (w) => {
     tallFront(k, 0, w, base, [{ x: w / 2, w: 1.26, lights: 2, door: true }])
     // Door to the garden, behind the mapped steps. Its leaves are not on record.
     roundHead(k, w / 2, 2.67, 0.63, 0.63, 0.2, brick, lining)
@@ -344,7 +359,7 @@ function gardenFront(k: Kit, base: number) {
     )
   })
   for (const s of both) {
-    const u = L + half + s * 1.75,
+    const u = doorBay.u + s * doorBay.half,
       ends: [UV, UV] = [
         [u, back.middle],
         [u, back.bay],
@@ -537,7 +552,7 @@ function hostelMass(k: Kit, site: Feature) {
     base = Math.min(
       ...[
         [hostel.at(0, front), hostel.at(R, front)],
-        [hostel.at(R, 10.6), hostel.at(0, 10.3)],
+        [hostel.at(R, back.west), hostel.at(0, back.east)],
       ].map(([a, b]) => wallProfile(a, b, level, -0.12).base)
     )
   k.at(x, 0, z, hostel.yaw, () => {
@@ -547,7 +562,7 @@ function hostelMass(k: Kit, site: Feature) {
     roofs(k)
     // Stone steps at the two garden doors.
     for (const [u, v] of [
-      [22.95, back.bay],
+      [doorBay.u, back.bay],
       [11.19, back.east],
     ])
       for (let i = 0; i < 3; i++)

@@ -147,7 +147,7 @@ function stoop(k: Kit, fit: Fitting, x: number, wide: number, floor: number, n: 
 function area(k: Kit, fit: Fitting, l: number, r: number) {
   const top = forecourt(k, fit)
   k.at(0, 0, fit.line, 0, () => {
-    k.box((l + r) / 2, top + 0.02, -0.09, r - l, 0.16, 0.18, 'stone:#a59c8b')
+    k.box((l + r) / 2, top + 0.02, -0.08, r - l, 0.16, 0.18, 'stone:#a59c8b')
     spears(k, l + 0.05, r - 0.05, -0.09, top + 0.1, 0.95)
   })
 }

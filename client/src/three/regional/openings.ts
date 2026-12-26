@@ -78,8 +78,10 @@ import { defrevilleRings } from './defrevillePlan'
 import { shrubberyRing } from './defrevilleYardsPlan'
 import { passageCeilings, passageRings } from './lowerParkPlan'
 import { paradiseCeilings, paradiseRings } from './paradisePlan'
-import { hostel, hostelWidth, house, houseWidth, railedRing } from './parkerCollegePlan'
-import { sevenARing } from './parkerPlan'
+import { hostelRing as emmanuelHostelRing, house, houseWidth, railedRing } from './parkerCollegePlan'
+import { passageFloors, sevenARing, shelter, shelterRing, terrace, terraceRing } from './parkerPlan'
+import { rows as earlRows, shortRing } from './earlStreetPlan'
+import { northRing as victoriaNorthRing, rows as victoriaRows } from './victoriaPlan'
 import { norfolkRings } from './norfolkCornersPlan'
 import { clarendonRings } from './clarendonPlan'
 import { prospectRings } from './prospectPlan'
@@ -218,13 +220,19 @@ for (const [id, a, b] of [
   )
 }
 // The street fronts of two Emmanuel College buildings stand behind railings.
-openRings.set('w161131065', railedRing(points('w161131065'), hostel, hostelWidth))
+openRings.set('w161131065', emmanuelHostelRing())
 openRings.set('w161131061', railedRing(points('w161131061'), house, houseWidth))
 // The map has the edge of the roof for the pavilion in the Scholars' Garden of St John's College.
 openRings.set(pavilionId, pavilionRing)
 // 1 and 2 Emmanuel Road and 7A Parker Street stand behind a paved strip inside their outlines.
 openRings.set('w171463863', oneAndTwoRing(points('w171463863')))
 openRings.set('w171463868', sevenARing(points('w171463868')))
+// Three passages lead into 1 to 6 Parker Street from the yard, and the cycle shelter of Emmanuel College is open in front.
+openRings.set(terrace.id, terraceRing())
+openRings.set(shelter.id, shelterRing())
+// The range of 7 to 11 Earl Street is less deep than its outline, and the door of 9 Victoria Street stands back.
+openRings.set(earlRows.short.id, shortRing())
+openRings.set(victoriaRows.north, victoriaNorthRing())
 // The corner shop, 17 and 21 Aylestone Road stand beside the place where the map has them,
 // and the court of 92 Kimberley Road is open.
 for (const [id, ring] of kimberleyRings) openRings.set(id, ring)
@@ -458,6 +466,16 @@ export const overhead: { roof: Vec2[]; low: number; high: number }[] =
   lab.length === 10 ? [{ roof: lab.slice(2, 6), low: 12.9, high: 16.8 }] : []
 // The storeys over the open arcade of Third Court at St John's.
 overhead.push(...arcadeRoofs)
+// The vaults over the passages of 1 to 6 Parker Street, and the roof of the shelter.
+for (const roof of passageFloors()) {
+  const floor = terrainHeight(...roof[0])
+  overhead.push({ roof, low: floor + 2.5, high: floor + 6 })
+}
+{
+  const roof = points(shelter.id),
+    floor = terrainHeight(...roof[0])
+  overhead.push({ roof, low: floor + 2.3, high: floor + 2.6 })
+}
 // The upper floors of 15 and 16 Bridge Street over the pavement and that way in.
 if (timber.length === 6) {
   const floor = terrainHeight(...timber[0])

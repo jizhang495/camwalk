@@ -220,7 +220,9 @@ export function shade(tint: string, by = 0.55) {
 }
 
 export function threshold(k: Kit, x: number, w: number, floor: number, base: number, out = 0.12) {
-  k.box(x, (floor + base) / 2, out / 2 - 0.1, w + 0.06, floor - base, out + 0.2, 'stone:#a89f8d')
+  // A little higher than the top step in front of it.
+  const top = floor + 0.012
+  k.box(x, (top + base) / 2, out / 2 - 0.1, w + 0.06, top - base, out + 0.2, 'stone:#a89f8d')
 }
 
 /** A square-headed door with a glazed light over it. */

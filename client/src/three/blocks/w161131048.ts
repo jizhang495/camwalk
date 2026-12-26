@@ -1,6 +1,7 @@
 import type { Feature } from '../../geo'
 import type { Kit } from '../kit'
 import { onFront } from '../regional/parkerParts'
+import { hoops, shelter } from '../regional/parkerPlan'
 import { lightBicycle } from '../regional/stEdmundsCycles'
 import type { BuildingDetail } from './types'
 
@@ -8,13 +9,13 @@ import type { BuildingDetail } from './types'
 // the drive. The map gives its use. No photograph was found. The 2022 height survey
 // shows one nearly flat roof 2.6 m above the ground. The boards, the posts and the
 // open side towards the college are plain estimates.
-const deep = 2.3,
+const { deep, hoop } = shelter,
   oak = 'matte:#75634c',
   boards = 'matte:#6a5a46',
   felt = 'matte:#5b5e60'
 
 function mass(k: Kit, site: Feature) {
-  onFront(k, site, 3, (w, base, grade) => {
+  onFront(k, site, shelter.edge, (w, base, grade) => {
     const bays = 4,
       floor = Math.max(grade(0.5, 0.2), grade(w - 0.5, 0.2)) + 0.02,
       [low, high] = [floor + 2.3, floor + 2.55],
@@ -48,13 +49,11 @@ function mass(k: Kit, site: Feature) {
     k.box(w / 2, low + 0.1, 0.16, w + 0.32, 0.12, 0.04, oak)
     k.box(w / 2, (base + floor) / 2, -deep / 2, w - 0.1, floor - base, deep - 0.1, 'matte:#77736a')
     // Steel hoops with a few bicycles.
-    const steel = 'metal:#9aa0a3',
-      n = 9
-    for (let i = 0; i < n; i++) {
-      const x = 0.75 + (i * (w - 1.5)) / (n - 1)
-      for (const z of [-0.6, -1.5]) k.cyl(x, floor + 0.38, z, 0.024, 0.024, 0.78, steel, 8)
-      k.rod(x, floor + 0.77, -0.6, x, floor + 0.77, -1.5, 0.024, steel, 8)
-      if (i % 4 === 3) continue
+    const steel = 'metal:#9aa0a3'
+    for (const [i, { x, bicycle }] of hoops(w).entries()) {
+      for (const z of hoop) k.cyl(x, floor + 0.38, z, 0.024, 0.024, 0.78, steel, 8)
+      k.rod(x, floor + 0.77, hoop[0], x, floor + 0.77, hoop[1], 0.024, steel, 8)
+      if (!bicycle) continue
       k.at(x + 0.2, floor, -1.12, Math.PI / 2 + (i % 2) * Math.PI, () => lightBicycle(k, i * 4 + 1))
     }
   })
@@ -65,6 +64,6 @@ export default {
   id: 'w161131048',
   name: 'Cycle shelter, Emmanuel College',
   partOf: 'w161131065',
-  view: [612.5, -9.5, 617.8, -17.2, 1.4],
+  view: [612.5, -9.5, 619.2, -19.8, 1.4],
   mass,
 } satisfies BuildingDetail

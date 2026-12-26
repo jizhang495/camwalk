@@ -1079,7 +1079,7 @@
   {"id":"w161131043","name":"Westmorland Building, Emmanuel College","pos":[421.3,65.5],"view":[434.2,64.05],"pitch":0.3031,"aliases":["Westmorland Building"],"connected":true},
   {"id":"w161131046","name":"New Court North Range, Emmanuel College","pos":[400.5,-31.5],"view":[411,-19.7],"pitch":0.2072,"aliases":[],"connected":true},
   {"id":"w161131047","name":"East Court, Emmanuel College","pos":[630,-42],"view":[626.3,-36.9],"pitch":0.3528,"aliases":["East Court"],"connected":true},
-  {"id":"w161131048","name":"Cycle shelter, Emmanuel College","pos":[612.5,-9.5],"view":[617.8,-17.2],"pitch":-0.0299,"aliases":[],"connected":true,"partOf":"w161131065"},
+  {"id":"w161131048","name":"Cycle shelter, Emmanuel College","pos":[612.5,-9.5],"view":[619.2,-19.8],"pitch":-0.0228,"aliases":[],"connected":true,"partOf":"w161131065"},
   {"id":"w161131049","name":"Blind gable beside East Court","pos":[641,-36],"view":[636,-32.5],"pitch":0.3048,"aliases":[],"connected":true,"partOf":"w161131047"},
   {"id":"w161131059","name":"New Court Passage, Emmanuel College","pos":[430.5,-50.5],"view":[435.2,-34.5],"pitch":0.0431,"aliases":[],"connected":true},
   {"id":"w161131060","name":"Emmanuel College Chapel","pos":[331,82.1],"view":[468.24,19.47],"pitch":0.0874,"aliases":[],"connected":true},

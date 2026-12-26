@@ -670,6 +670,19 @@ export function parkerNine(k: Kit, site: Feature) {
         [rear - deep, far],
       ]
       if (!end) gable(k, [r, -deep], [r, -rear], 5.6, sky, gault)
+      // The rear wall steps forward beside the fourth house.
+      if (i === 2)
+        gable(
+          k,
+          [r, -7.5],
+          [r, -rear],
+          base,
+          [
+            [0, 5.6],
+            [rear - 7.5, 5.6],
+          ],
+          gault
+        )
       gable(
         k,
         [l, -rear],

@@ -288,7 +288,7 @@ export function earlStreetRaised(k: Kit, site: Feature) {
       [3 * bay, 4.4, [0.6, 1.6], 10.6, [red, buff, red]],
       [4 * bay, 3.9, [0.6, 1.4], 9.9, [red, red, red]],
       [5 * bay, 4.4, [0.62, 1.7], 10.3, [red, red, red, red]],
-      [w - 0.3, 4.6, [0.6, 1.4], 10.1, [smoke, red]],
+      [w - 0.32, 4.6, [0.6, 1.4], 10.1, [smoke, red]],
     ]
     for (const [x, back, size, top, row] of stacks) chimney(k, x, back, size, 6.4, top, row)
     for (const i of [1, 3, 4, 5]) downpipe(k, i * bay, 0, 0.05, 7.1, pipe, true)

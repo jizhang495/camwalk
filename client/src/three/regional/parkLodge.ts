@@ -509,24 +509,10 @@ function planting(k: Kit, site: Feature, grade: (x: number, z: number) => number
   const rose = foliage('#66843f'),
     dull = foliage('#5a7340'),
     beech = foliage('#6f9145')
-  const beds: [number, number, number, number, Foliage][] = [
-    // Roses and shrubs stand half a metre above the wall, thickest at the south end.
-    [-1.5, 3.2, 2.1, 1.95, dull],
-    [0.3, 3.35, 1.7, 1.45, rose],
-    [1.7, 3.3, 1.6, 1.3, rose],
-    [3.0, 3.4, 1.7, 1.4, dull],
-    [4.4, 3.3, 1.6, 1.3, rose],
-    [5.7, 3.4, 1.6, 1.2, rose],
-    [7.2, 3.3, 1.7, 1.45, rose],
-    [8.7, 3.4, 1.7, 1.3, dull],
-    [1, 2.1, 1.3, 1, dull],
-    [3.8, 2.2, 1.4, 0.95, rose],
-    [0.6, 0.9, 1.0, 1.3, dull],
-    [5.2, 0.75, 0.9, 0.8, rose],
-    [-1.5, 1.4, 1.6, 1.9, dull],
-  ]
-  beds.forEach(([x, z, w, h, look], i) =>
-    leafyShrub(k, [x, grade(x, z) - 0.02, z], w, h, look, { seed: i * 1.7, cards: Math.round(24 * w * h) })
+  const { beds } = lodge
+  const looks: Foliage[] = [dull, rose, rose, dull, rose, rose, rose, dull, dull, rose, dull, rose, dull]
+  beds.forEach(([x, z, w, h], i) =>
+    leafyShrub(k, [x, grade(x, z) - 0.02, z], w, h, looks[i], { seed: i * 1.7, cards: Math.round(24 * w * h) })
   )
   // Cream and pink roses over the low wall.
   for (let i = 0; i < 44; i++) {
