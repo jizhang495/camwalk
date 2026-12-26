@@ -333,6 +333,8 @@ openRings.set('w165213144', churchRing)
 openRings.set(christId, christRing)
 // A lane and an arched passage lead under the row on Napier Street.
 openRings.set(napierRow.id, napierRing)
+// Parsonage Street: the room at the north end and its yard stand before the mapped outline, and four houses stand back.
+for (const [id, ring] of parsonageRings) openRings.set(id, ring)
 openRings.set(cobbleNorth.id, northRing)
 // The flats of Bailey Mews and Auckland Court have ways through them, and three neighbours open ground floors.
 for (const [id, ring] of aucklandRings) openRings.set(id, ring)
@@ -531,5 +533,3 @@ for (const [id, ring] of northRings) openRings.set(id, ring)
 openRings.set(passageId, passageRing)
 overhead.push(passageCeiling)
 openRings.set(pikesCorner, pikesCornerRing)
-// The room at the north end of Parsonage Street and its yard stand before the mapped outline.
-for (const [id, ring] of parsonageRings) openRings.set(id, ring)

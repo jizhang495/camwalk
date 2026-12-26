@@ -86,24 +86,30 @@ const box = (site: Site, id: string, u: Vec2, v: Vec2, high: number) =>
 const line = (site: Site, id: string, points: Vec2[], depth: number, high: number) =>
   solidLine(id, points.map(([u, v]) => on(site, u, v)), depth, high) // prettier-ignore
 const shrub = (id: string, site: Site, [u, v]: Vec2, size: number) => solidPost(id, on(site, u, v), 0.75 * size, size)
-const wing = ([u0, u1, v]: [number, number, number]): Vec2[] => [[u1, deep], [u1, v], [u0, v], [u0, deep]] // prettier-ignore
+const wing = ([u0, u1, v]: [number, number, number], from = deep): Vec2[] => [[u1, from], [u1, v], [u0, v], [u0, from]] // prettier-ignore
 
-export const parsonageRings: [id: string, ring: Vec2[]][] = [
+const walls: [Site, Vec2[]][] = [
   [
-    terrace.id,
+    terrace,
     [
       [glazed.out, 0],
       [pairs[5], 0],
       [pairs[5], deep],
-      ...wings.slice(1).reverse().flatMap(wing),
+      ...wings.slice(1).reverse().flatMap((w) => wing(w)),
       [wings[0][1], deep],
       [wings[0][1], wings[0][2]],
       yard[2],
       yard[1],
       yard[0],
-    ].map(([u, v]) => on(terrace, u, v)),
+    ],
   ],
+  [south, [[0, 0], [45.5, 0], [45.5, 8], [38, 8], [38, 9.95], [30.75, 9.95], [30.75, 9], [0, 9]]], // prettier-ignore
+  [row, [[0, 0], [13.95, 0], [13.95, 8], ...wing([7.2, 12.2, 15.2], 8), ...wing([0, 3.6, 14.5], 8)]], // prettier-ignore
+  [four, [[2.4, 0], [7.82, 0], [7.82, 8], [0, 8], [0, 0.6], [2.4, 0.6]]], // prettier-ignore
+  [three, [[0, 0], [5.27, 0], [5.27, 0.6], [7.67, 0.6], [7.67, 8], [0, 8]]], // prettier-ignore
 ]
+/** Outlines of the walls as they are drawn. */
+export const parsonageRings = walls.map(([site, ring]): [id: string, ring: Vec2[]] => [site.id, ring.map(([u, v]) => on(site, u, v))]) // prettier-ignore
 export const parsonageSolids: Solid[] = [
   ...line(south, 'parsonage-area', [[area.from, 0], [area.from, -area.out], [area.to, -area.out], [area.to, 0]], 0.1, 1.05), // prettier-ignore
   ...line(south, 'parsonage-basement', [[basement.from, 0], [basement.from, -basement.out], [basement.to, -basement.out]], 0.1, 1.05), // prettier-ignore

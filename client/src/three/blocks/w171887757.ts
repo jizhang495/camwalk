@@ -73,6 +73,8 @@ function frontWall(k: Kit, i: number, ground: (u: number) => number) {
 }
 
 const back = { brick: coat('gault:#a8a28a'), red, stone: white, frame: white }
+/** Dark roof rooms, with the height where their walls start. */
+type Loft = { u: Vec2; v: Vec2; top: number; base: number }
 type Upper = { u: Vec2; to: number; eaves: number; ridge?: number }
 const uppers: Upper[] = [
   { u: [2.8, 8.4], to: 11.5, eaves: 4.6, ridge: 5.75 },
@@ -81,12 +83,12 @@ const uppers: Upper[] = [
   { u: [31.4, 34.4], to: 11.5, eaves: 5.1 },
   { u: [40.39, 46.85], to: 12.55, eaves: 5.2, ridge: 6.2 },
 ]
-const lofts: ({ u: Vec2; v: Vec2; top: number } | undefined)[] = [
+const lofts: (Loft | undefined)[] = [
   undefined,
   undefined,
-  { u: [23.3, 27.4], v: [4.2, 10.2], top: 7.75 },
-  { u: [34.4, 37], v: [4.4, 11.3], top: 7.8 },
-  { u: [41, 45.8], v: [4.2, 11.8], top: 7.6 },
+  { u: [23.3, 27.4], v: [4.2, 10.2], top: 7.75, base: 5 },
+  { u: [34.43, 37], v: [4.4, 11.3], top: 7.8, base: 2.6 },
+  { u: [41, 45.8], v: [4.2, 11.8], top: 7.6, base: 5 },
 ]
 const loftLook: Look = { brick: coat('zinc:#3a3f44'), red: coat('zinc:#3a3f44'), stone: white, frame: white }
 
@@ -144,7 +146,7 @@ function rear(k: Kit, i: number) {
     v: loft.v,
     look: loftLook,
     eaves: loft.top,
-    base: 5,
+    base: loft.base,
     board: '#2b2f33',
     panes: {
       back: [{ x: (b - a) / 2, w: Math.min(2.4, b - a - 0.7), low: 5.9, top: 7.2, lights: [1, 1] }],

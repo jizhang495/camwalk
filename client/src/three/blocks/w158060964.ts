@@ -74,7 +74,7 @@ function front(k: Kit) {
     base: -1,
     skip: ['back'],
     doors: { front: [{ x: 1.55, w: 0.92, foot: 0.06, top: 2.1, deep: 0.16 }] },
-    more: { front: () => plainDoor(k, 1.55, 0.92, 0.06, 2.1, '#2e4f7d', { boards: 5 }) },
+    more: { front: () => plainDoor(k, 1.55, 0.92, 0.06, 2.1, '#304a66', { boards: 5 }) },
     panes: { right: [{ x: 0.85, w: 0.7, low: 0.95, top: 2, lights: [1, 1] }] },
   })
   leanTo(k, [7, 10], 1.6, [2.25, 3.05], [{ x: 1.7, w: 0.9, foot: 0.06, top: 2.05, paint: '#6f8c74' }], [])

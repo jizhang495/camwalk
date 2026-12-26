@@ -71,9 +71,8 @@ function oldPair(k: Kit, b: Feature, g: (u: number, v: number) => number) {
         k.tri(wall[0], front[0], top, dim(metal, 0.85))
         k.tri(front[1], wall[1], top, dim(metal, 0.85))
         // The same sheets from below.
-        k.tri(front[1], front[0], top, dim(metal, 0.6))
-        k.tri(front[0], wall[0], top, dim(metal, 0.6))
-        k.tri(wall[1], front[1], top, dim(metal, 0.6))
+        const under = ([a, b, c]: [number, number, number]): [number, number, number] => [a, b - 0.012, c - 0.006]
+        for (const [p, q] of [[front[1], front[0]], [front[0], wall[0]], [wall[1], front[1]]]) k.tri(under(p), under(q), under(top), dim(metal, 0.6)) // prettier-ignore
         for (const p of [...front, ...wall, [x, edge, out], [x - 0.4, edge, out], [x + 0.4, edge, out]]) k.rod(p[0], p[1], p[2], ...top, 0.014, '#3f4549', 5) // prettier-ignore
         k.box(x, edge - 0.03, out, 1.62, 0.07, 0.02, dim(metal, 0.8))
         for (let i = 0; i < 10; i++) k.box(x - 0.72 + i * 0.16, edge - 0.07, out, 0.085, 0.085, 0.016, dim(metal, 0.8), 0, 0, Math.PI / 4) // prettier-ignore
@@ -109,6 +108,10 @@ function oldPair(k: Kit, b: Feature, g: (u: number, v: number) => number) {
       ]),
     })
     const at = 4.4
+    // Ends of the pair, which show a little beside the roofs of the neighbours.
+    const line: Vec2[] = [[0, 5.7], [at, 8.2], [deep, 5.6]] // prettier-ignore
+    elevation(k, [c, 0], [c, deep], line, old, { base: -1 })
+    elevation(k, [a, deep], [a, 0], line.map(([v, y]): Vec2 => [deep - v, y]).reverse(), old, { base: -1 }) // prettier-ignore
     roof(k, { u: [a, c], v: [0, deep], along: 'u', eaves: [5.7, 5.6], ridge: 8.2, at, ends: ['plain', 'plain'], over: [0.2, 0.16], cover: welsh, board: '#4a453b', gutter: black }) // prettier-ignore
     for (let u = a + 0.16; u < c; u += 0.32) k.box(u, 8.22, -at, 0.3, 0.08, 0.22, '#62676b')
     // White dormer of No. 8.
@@ -128,7 +131,7 @@ function oldPair(k: Kit, b: Feature, g: (u: number, v: number) => number) {
   if (k.scope !== 'building') {
     // Dense evergreen between the two houses, taller than the doors.
     const [u, v] = evergreen
-    stand(k, south, 0, () => yew(k, u, -v, 1.35, 4.2, '#435c37'))
+    stand(k, south, 0, () => yew(k, u, -v, 1.9, 4.4, '#435c37'))
   }
 }
 

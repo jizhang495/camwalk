@@ -53,8 +53,8 @@ export function glaze(k: Kit, p: Pane, z = -(p.deep ?? 0.1)) {
   const [h, y] = [top - low, (low + top) / 2]
   k.box(x, y, z, w - 0.02, h - 0.02, 0.03, p.glass ?? glass)
   for (const s of [-1, 1]) {
-    k.box(x + s * (w / 2 - t / 2), y, z + 0.035, t, h, 0.08, frame)
-    k.box(x, y + s * (h / 2 - t / 2), z + 0.034, w - 2 * t, t, 0.078, frame)
+    k.box(x + s * (w / 2 - t / 2 - 0.004), y, z + 0.035, t, h - 0.008, 0.08, frame)
+    k.box(x, y + s * (h / 2 - t / 2 - 0.004), z + 0.034, w - 2 * t, t, 0.078, frame)
   }
   const all = lights.reduce((s, n) => s + n, 0)
   let run = 0
@@ -195,13 +195,13 @@ export function boarding(k: Kit, x0: number, x1: number, y0: number, y1: number,
 /** Plain boarded or flush door with its frame, handle and sill. */
 export function plainDoor(k: Kit, x: number, w: number, foot: number, top: number, paint: string, { z = -0.13, frame = white, boards = 0, pane }: { z?: number; frame?: string; boards?: number; pane?: Vec2 } = {}) { // prettier-ignore
   const [h, y] = [top - foot, (top + foot) / 2]
-  for (const s of [-1, 1]) k.box(x + s * (w / 2 - 0.03), y, z + 0.035, 0.06, h, 0.09, frame)
-  k.box(x, top - 0.03, z + 0.034, w - 0.12, 0.06, 0.088, frame)
+  for (const s of [-1, 1]) k.box(x + s * (w / 2 - 0.034), y - 0.004, z + 0.035, 0.06, h - 0.008, 0.09, frame)
+  k.box(x, top - 0.035, z + 0.034, w - 0.12, 0.06, 0.088, frame)
   k.box(x, y - 0.03, z, w - 0.12, h - 0.06, 0.05, paint)
   for (let i = 1; i < boards; i++) k.box(x + (i / boards - 0.5) * (w - 0.12), y - 0.03, z + 0.022, 0.012, h - 0.08, 0.012, dim(paint, 0.62)) // prettier-ignore
   if (pane) k.box(x, foot + (h * (pane[0] + pane[1])) / 2, z + 0.022, (w - 0.12) * 0.6, h * (pane[1] - pane[0]), 0.02, glass) // prettier-ignore
   k.box(x + w * 0.33, foot + h * 0.47, z + 0.05, 0.03, 0.14, 0.05, 'metal:#b9b7b0')
-  k.box(x, foot - 0.02, z + 0.1, w, 0.06, 0.26, 'stone:#b3aca0')
+  k.box(x, foot - 0.02, z + 0.1, w - 0.01, 0.06, 0.26, 'stone:#b3aca0')
 }
 
 /** Clipped or loose garden wall on the ground: brick to a level top with a coping, in the plan of a site. */

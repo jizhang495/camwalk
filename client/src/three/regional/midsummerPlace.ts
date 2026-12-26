@@ -80,10 +80,12 @@ export function pairHouse(k: Kit, w: number, turned: boolean) {
     },
   })
   const side: [Vec2, Vec2] = turned ? [[w - low, 0], [w - low, deep]] : [[low, deep], [low, 0]] // prettier-ignore
-  elevation(k, ...side, 4.15, look, { base: 2.4 })
+  elevation(k, ...side, 4.15, look, { base: -1 })
   const party: [Vec2, Vec2] = turned ? [[0, deep], [0, 0]] : [[w, 0], [w, deep]] // prettier-ignore
   elevation(k, ...party, 5.45, look, { base: -1 })
   bent(k, line, [0, deep])
+  // Gutter of lead between the two roofs.
+  k.box(m(w), 5.5, -deep / 2, 0.34, 0.1, deep + 0.7, '#596167')
   for (const v of [2.4, 5.4]) {
     // Rooflights follow the bend, close to the crown.
     const u = m(crown - 1.1)
@@ -138,7 +140,7 @@ export function steppedHouse(k: Kit) {
     cover: coat('slate:#5b6168'),
     board: '#d9d5ca',
     gutter: grey,
-    base: 5.2,
+    base: 5.42,
     panes: {
       front: [doors(1.85, 2.2, 5.5, 7.05, 4)],
       back: [doors(1.95, 1.6, 6, 7.1, 2)],
@@ -149,20 +151,20 @@ export function steppedHouse(k: Kit) {
       },
     },
   })
-  elevation(k, [3.9, top], [5.6, top], [[0, 6.7], [1.7, 5.95]], pale, { base: 5.2 }) // prettier-ignore
-  elevation(k, [5.6, 10], [3.9, 10], [[0, 5.95], [1.7, 6.7]], pale, { base: 5.2 }) // prettier-ignore
-  elevation(k, [5.6, top], [5.6, 10], 5.95, pale, { base: 5.2 })
+  elevation(k, [3.9, top], [5.6, top], [[0, 6.7], [1.7, 5.95]], pale, { base: 5.42 }) // prettier-ignore
+  elevation(k, [5.6, 10], [3.9, 10], [[0, 5.95], [1.7, 6.7]], pale, { base: 5.42 }) // prettier-ignore
+  elevation(k, [5.6, top], [5.6, 10], 5.95, pale, { base: 5.42 })
   slope(k, [[3.9, 6.76, -top + 0.12], [5.75, 5.95, -top + 0.12], [5.75, 5.95, -10.1], [3.9, 6.76, -10.1]], zinc) // prettier-ignore
   deck(k, [[5.6, top], [w, top], [w, deep], [0, deep], [0, 10], [5.6, 10]], 5.42, '#8d8f8e') // prettier-ignore
-  elevation(k, [w, 0], [w, deep], [[0, 3.05], [top, 3.05], [top + 0.01, 5.5], [deep, 5.5]], look, { // prettier-ignore
+  elevation(k, [w, 0], [w, deep], [[0, 3.05], [top, 3.05], [top + 0.01, 5.42], [deep, 5.42]], look, { // prettier-ignore
     base: -1,
     panes: [doors(8.5, 0.9, 3.5, 4.8, 1), doors(6, 1.1, 0.9, 2.2, 1)],
   })
-  elevation(k, [0, deep], [0, 0], [[0, 5.5], [deep - one, 5.5], [deep - one + 0.01, 3.05], [deep, 3.05]], look, { // prettier-ignore
+  elevation(k, [0, deep], [0, 0], [[0, 5.42], [deep - one, 5.42], [deep - one + 0.01, 3.05], [deep, 3.05]], look, { // prettier-ignore
     base: -1,
     panes: [doors(3, 1, 3.5, 4.8, 1), doors(6.6, 1.4, 0.9, 2.2, 2)],
   })
-  elevation(k, [w, deep], [0, deep], 5.5, look, {
+  elevation(k, [w, deep], [0, deep], 5.42, look, {
     base: -1,
     panes: [doors(1.8, 1.5, 3.5, 4.8, 2), doors(5.7, 1.5, 3.5, 4.8, 2), doors(6, 1.6, 0.9, 2.2, 2)],
     doors: [{ x: 2.2, w: 1.05, foot: 0.06, top: 2.25, deep: 0.3 }],
