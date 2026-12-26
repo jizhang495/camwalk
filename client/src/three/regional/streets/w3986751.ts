@@ -34,6 +34,12 @@ export default {
         eaves: 7.56,
         ridge: 9.68,
         wall: 'gault:#c1b597',
+        paths: [
+          [
+            [8.41, -0.35],
+            [8.41, -6.5],
+          ],
+        ],
         walls: {
           5: ['wwwww', 'wwDww'],
           6: ['n.n'],
@@ -62,6 +68,18 @@ export default {
         front: 2,
         eaves: 7.1,
         ridge: 9.1,
+        // Camden House. The second strip continues w161131127 from its
+        // mapped end at (588, 122.9). The last 2.18 m are inferred.
+        paths: [
+          [
+            [7.87, -0.35],
+            [7.87, -8.07],
+          ],
+          [
+            [-1.526, -5.814],
+            [-1.495, -8],
+          ],
+        ],
         walls: {
           2: ['wwwww', 'wwDww'],
           3: ['nwnw', 'nwdw'],
@@ -89,6 +107,16 @@ export default {
         eaves: 10,
         ridge: 11.4,
         door: '#53393b',
+        paths: [
+          [
+            [1.36, -0.35],
+            [1.36, -6.34],
+          ],
+          [
+            [12.27, -0.35],
+            [12.27, -6.02],
+          ],
+        ],
         walls: { 0: ['wwwww', 'dwwwd'], 2: ['wn'], 3: ['.nn'], 4: ['wwwwwnw', 'wwdwwnw'], 6: ['.'] },
         stacks: [
           [1, 4.22, 4],

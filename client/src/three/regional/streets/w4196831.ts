@@ -334,6 +334,8 @@ export default {
       },
     ],
     // A short splayed doorway in the original outline faces the corner.
+    // Estimate pale frames with a continuous row of transoms above the
+    // display lights. Leave the fascia blank.
     [
       'w172917602',
       'store',
@@ -344,15 +346,37 @@ export default {
         ridge: 7.4,
         wall: 'painted:#e5dbc8',
         ground: 3.04,
-        frame: '#55514c',
+        frame: '#dad6c8',
+        glazing: 'top',
+        head: 2.48,
+        sizes: { w: [1.14, 1.46, 2], F: [2.42, 2.22, 2] },
         cover: 'concrete:#62595b',
         bands: [
-          [2.89, 0.56, 'board:#3b3a37'],
+          [2.95, 0.48, 'board:#38474a'],
+          [3.23, 0.08, 'render:#efe8d4'],
           [5.6, 0.12, 'render:#eee2cd'],
         ],
         bars: [{ at: [-5.29, 6.05, 0, 15.58], ridges: 'across' }],
-        walls: { 1: ['wwW', 'XXX'], 2: ['n', 'D'], 3: ['ww', 'XX'] },
-        door: '#454b4a',
+        walls: { 1: ['wwW', 'FFF'], 2: ['n', 'D'], 3: ['ww', 'FF'] },
+        door: '#38474a',
+        // One strip of flags from Rock Road turns round both displays.
+        // The centre line follows walls 1, 2 and 3 at half a path width.
+        // Start the Cherry Hinton Road spur at the outer edge of that
+        // strip opposite the door, behind the existing raised pavement.
+        mitrePaths: true,
+        paths: [
+          [
+            [-11.108, 5.509],
+            [-5.372, 7.867],
+            [-2.627, 1.19],
+            [-0.232, -0.675],
+            [5.348, -0.675],
+          ],
+          [
+            [-1.865, -0.259],
+            [-3.088, -1.829],
+          ],
+        ],
       },
     ],
     [

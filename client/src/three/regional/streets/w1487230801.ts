@@ -34,7 +34,13 @@ export default {
         ground: 3.75,
         wall: 'render:#c2bbaa',
         base: 'brick:#724a3f',
-        paths: false,
+        // From the central entrance across the forecourt to Parkside.
+        paths: [
+          [
+            [20.97, -0.35],
+            [20.97, -10.97],
+          ],
+        ],
         parapet: 0.18,
         frame: '#413d39',
         trim: '#dcd6c8',

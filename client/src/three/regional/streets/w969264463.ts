@@ -126,6 +126,9 @@ export default {
       garden: 'beds',
       drive: 'front',
       paving: 'block',
+      // Set the entrance and its drive in from the corner so the walk
+      // between the Crescent and Chestnut Grove clears the end wall.
+      door: 2,
       homes: [['w166372202', 'R', { paint: '#39555e', loft: ['light'] }]],
     },
     {

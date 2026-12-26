@@ -23,7 +23,9 @@ function tree(x: number, z: number, h: number, w: number): [number, number, numb
   return [...point(x, z), h, w]
 }
 export default {
-  bounds: [1495, -568, 1547, -530],
+  // The painter streams the front wall, gate piers and path. The
+  // trees and the church itself stream independently.
+  bounds: [1501, -556, 1541, -533],
   trees: [
     tree(-5.75, 1.5, 12.1, 4.6),
     tree(18.8, 5.9, 13.6, 7.8),

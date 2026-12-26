@@ -238,17 +238,20 @@ export default {
         ],
       ],
     },
-    // Perne Avenue. The corner pair faces south behind the grass.
+    // Perne Avenue. Mapped fronts sit 5.05–5.18 m from the axis. Trim
+    // them to the back of the 2.5 m footway at 5.45 m. Recess both
+    // entries and leave the grass and birch clear of private paving.
     {
       type: 'postWarSemi',
       road: 'w4196883',
       edge: 3,
-      garden: 'paved',
+      garden: 'none',
       drive: 'none',
       screen: false,
       porch: 'recess',
       wall: 'brick:#98674b',
-      depth: 8.63,
+      setBack: 0.44,
+      depth: 8.19,
       eaves: 5.57,
       ridge: 7.63,
       roof: 'hip',

@@ -20,8 +20,9 @@ const luard: HomeChange = {
   gutter: '#34312d',
   roof: 'hip',
   garden: 'hedge',
-  paving: 'gravel',
-  drive: 'side',
+  // The continuous rail along the kerb leaves pedestrian access from the footway.
+  paving: 'flags',
+  drive: 'none',
   stackWall: 'brick:#94563f',
   stackHead: 'corbel',
   stackHigh: 1.23,
@@ -34,6 +35,9 @@ const luard: HomeChange = {
   piers: 'cap',
   gardenWall: 'brick:#995d44',
 }
+// A metre of verge lets people pass between the garden piers and the rail.
+// Take the flags across it to the back of the footway.
+const railed = { ...luard, footway: 5.68, crossing: 4.68 }
 export default {
   homes: [
     // The two end houses face the continuation of Luard Road, now a
@@ -59,7 +63,7 @@ export default {
         [0.72, 2.38, 4],
       ],
       gables: [{ at: 0.72, wide: 4.15, wall: 'tile:#864834', window: [1.33, 2, 0.87] }],
-      homes: [['w172138979', 'L', { paint: '#28483b', drive: 'none' }]],
+      homes: [['w172138979', 'L', { paint: '#28483b' }]],
     },
     {
       type: 'detached',
@@ -71,6 +75,8 @@ export default {
       ridge: 8.34,
       plot: 19.25,
       garden: 'open',
+      drive: 'side',
+      paving: 'gravel',
       porch: 'recess',
       paint: '#4d3830',
       wall: 'dash:#e2d9c6',
@@ -88,7 +94,7 @@ export default {
       gables: [{ wide: 4.43, at: 0.72, wall: 'dash:#e7e0cc', timber: '#584033' }],
       homes: [['w172138960', 'L']],
     },
-    // Broad front above the junction. End the near hedge before the bend.
+    // Broad front above the junction. Keep the bend open.
     {
       type: 'detached',
       ...luard,
@@ -102,7 +108,6 @@ export default {
       plot: 14.6,
       porch: 'round',
       paint: '#414e46',
-      drive: 'front',
       bay: { shape: 'square', at: 0.8, wide: 3.4, twin: true, top: 'hip', lights: 4, base: 'brick:#a25b41' },
       upperWindows: [
         [0.2, 2.33, 4],
@@ -114,7 +119,7 @@ export default {
     },
     {
       type: 'detached',
-      ...luard,
+      ...railed,
       edge: 0,
       eaves: 5.7,
       ridge: 8.7,
@@ -137,7 +142,7 @@ export default {
     },
     {
       type: 'detached',
-      ...luard,
+      ...railed,
       edge: 0,
       eaves: 5.6,
       ridge: 8.3,
@@ -158,7 +163,7 @@ export default {
     },
     {
       type: 'detached',
-      ...luard,
+      ...railed,
       edge: 0,
       depth: 8.73,
       eaves: 5.6,
@@ -187,7 +192,7 @@ export default {
     },
     {
       type: 'detached',
-      ...luard,
+      ...railed,
       edge: 0,
       depth: 6.61,
       eaves: 6.3,
@@ -218,7 +223,7 @@ export default {
     },
     {
       type: 'detached',
-      ...luard,
+      ...railed,
       edge: 2,
       depth: 8.8,
       eaves: 5.84,
@@ -247,7 +252,7 @@ export default {
     },
     {
       type: 'detached',
-      ...luard,
+      ...railed,
       edge: 0,
       depth: 8.72,
       eaves: 5.67,

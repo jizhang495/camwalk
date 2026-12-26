@@ -20,7 +20,10 @@ export default {
       lintel: 'brick:#98583e',
       cover: 'slate:#5f5c5d',
       paint: '#3c5248',
-      garden: 'none',
+      // Estimated straight walks to the separate asphalt footway
+      // w270695246. Its angle to the pair gives the west walk an extra 12 cm.
+      garden: 'open',
+      bins: false,
       screen: false,
       drive: 'none',
       glazing: 'bars',
@@ -31,8 +34,8 @@ export default {
       ],
       door: 1.1,
       homes: [
-        ['w164365621', 'R'],
-        ['w740973795', 'L', { paint: '#6d4037' }],
+        ['w164365621', 'R', { plot: 14.6 }],
+        ['w740973795', 'L', { paint: '#6d4037', plot: 14.72 }],
       ],
     },
   ],
@@ -50,7 +53,26 @@ export default {
         cover: 'slate:#605b5d',
         walls: { 1: ['GG'], 0: ['wsw'], 3: ['wd'] },
         garageDoor: '#43514a',
-        paths: false,
+        // Four adjoining 1.35 m strips form a single estimated apron
+        // from both door sills to the same footway, clear of the road.
+        paths: [
+          [
+            [0.74, -0.02],
+            [0.74, -12.92],
+          ],
+          [
+            [2.09, -0.02],
+            [2.09, -12.92],
+          ],
+          [
+            [3.44, -0.02],
+            [3.44, -12.92],
+          ],
+          [
+            [4.79, -0.02],
+            [4.79, -12.92],
+          ],
+        ],
       },
     ],
     [

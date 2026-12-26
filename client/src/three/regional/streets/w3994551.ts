@@ -9,13 +9,12 @@ import type { BlockOptions } from '../homeBlocks'
 // taller EA 1 m roof pair at the Albion Yard steps. The little building
 // beside them has a single floor. Mapped OSM corners at 774e0cc2a.
 // https://www.greatercambridgeplanning.org/media/4eqbltno/castle-and-victoria-road-conservation-area-appraisal-2012_with-addendum-2013.pdf#page=19
-const red = 'brick:#a56450'
 const chalk = '#f0ebe4'
 const slate = 'slate:#66696d'
 const court = {
   floors: 2,
   roof: 'hip',
-  wall: red,
+  wall: 'brick:#a86c55',
   cover: 'plain:#685551',
   glazing: 'top',
   frame: chalk,
@@ -51,64 +50,29 @@ const yard = {
 export default {
   blocks: [
     [
-      'w192259387',
-      'councilFlats',
-      {
-        ...court,
-        front: 28,
-        eaves: 5.5,
-        ridge: 8.1,
-        // The narrow centre faces the court with long returns in both
-        // directions. The small drum stands out towards Mount Pleasant.
-        bars: [
-          { at: [-52.01, -32.85, -6.52, 6.21] },
-          { at: [-33.61, -18.65, -8.34, 1.89], ridge: 7.73 },
-          { at: [-19.32, 0.23, -5.53, 7.12], ridge: 8.03 },
-          { at: [-0.67, 30.78, -0.21, 12.38], ridge: 8.1 },
-          { at: [17.31, 30.08, 5.74, 31.13], ridge: 8.1 },
-          { at: [23.97, 30.83, -11.05, 8.24], ridge: 7.87 },
-          { at: [29.27, 31.94, -5.35, 0.04], ridge: 6.59 },
-          { at: [29.45, 33.74, 3.76, 8.14], ridge: 6.8 },
-          { turret: [29.54, 1.87, 4.61], sides: 10, ridge: 8.3 },
-        ],
-        bands: [[2.72, 0.126, 'brick:#854939']],
-        door: '#374e42',
-        walls: {
-          28: ['wwgWWgww', 'wwDWWDww'],
-          29: ['wWs'],
-          31: ['w'],
-          11: ['WwWgWwW', 'WwWDWwW'],
-          12: ['wWw'],
-          13: ['wwnww'],
-          14: ['WwwWw'],
-          16: ['wWWwW'],
-          18: ['wnnw'],
-          20: ['WwwWw'],
-          21: ['wnw'],
-          22: ['wWwnw'],
-          24: ['WgsW', 'WDsW'],
-          26: ['WwWwW'],
-          3: ['n'],
-          4: ['n'],
-          5: ['n'],
-          6: ['n'],
-          7: ['n'],
-        },
-      },
-    ],
-    [
       'w1362880010',
       'councilFlats',
       {
         ...court,
         front: 11,
-        eaves: 5.7,
+        // The ground rises 1.22 m above the median along the rear. Raise
+        // the first-floor line and use high lights along the uphill return.
+        eaves: 5.91,
         ridge: 7.1,
-        wall: 'brick:#a86c55',
+        ground: 3.19,
+        head: 2.72,
+        sizes: { W: [1.83, 1.27, 3], s: [1.56, 0.94, 2] },
         bars: [{ at: [-0.12, 20.41, -0.06, 13.03] }, { at: [18.54, 39.71, 4.77, 17.68], ridge: 7.1 }],
-        bands: [[2.83, 0.176, 'gault:#c4ab83']],
+        bands: [[3.19, 0.176, 'gault:#c4ab83']],
         door: '#414e5a',
-        walls: { 11: ['WwsgwW', 'WwsDwW'], 1: ['WwWwW'], 4: ['Ww'], 7: ['wwgww', 'wwDww'], 9: ['wWwWw'] },
+        walls: {
+          11: ['WwsgwW', 'WwsDwW'],
+          1: ['WwWwW'],
+          4: ['Ww'],
+          7: ['wwgww', 'wwDww'],
+          9: ['wWwWw', 'wwsss'],
+          10: ['WwW', 'ssw'],
+        },
       },
     ],
     [

@@ -56,6 +56,7 @@ export default {
         eaves: 11.5,
         ridge: 11.5,
         floors: 4,
+        head: 2.49,
         wall: 'brick:#926857',
         base: 'brick:#806150',
         panel: 'zinc:#735e57',
@@ -63,7 +64,7 @@ export default {
           0: ['PPPFggFPPP', 'PPPFgDFPPP'],
           1: ['PPwP'],
           2: ['PFPPPPPPFP'],
-          3: ['PggP', 'XgDX'],
+          3: ['PggP', 'FgDF'],
         },
         plant: [[10.2, 8.31, 4.36, 2.73, 0.74]],
       },
@@ -78,7 +79,7 @@ export default {
         ridge: 5.9,
         floors: 2,
         wall: 'gault:#c1a887',
-        walls: { 3: ['FggF', 'XgDX'], 0: ['PPF'], 1: ['PPFP'], 2: ['wwg'] },
+        walls: { 3: ['FggF', 'FgDF'], 0: ['PPF'], 1: ['PPFP'], 2: ['wwg'] },
       },
     ],
     [
@@ -91,7 +92,9 @@ export default {
         ridge: 14.3,
         floors: 4,
         ground: 3.84,
-        head: 2.79,
+        // The upper end of the frontage stands 89 cm above the median.
+        // Keep a brick sill under the ground-floor panels on this side.
+        head: 3.05,
         wall: copper,
         base: 'brick:#946652',
         bands: [
@@ -101,8 +104,8 @@ export default {
         top: { back: 1.54, high: 2.96, wall: 'zinc:#625e59', usual: ['Fw'], overhang: 0.18 },
         // Set the repeated bays between the stair lights on both arms.
         walls: {
-          4: ['PPFPgPPPPgPFPP', 'PFPPgPPPPgPPFP', 'PPFXDPPPPDXFPP'],
-          5: ['PPPPgPFPPFPgPPPP'],
+          4: ['PPFPgPPPPgPFPP', 'PFPPgPPPPgPPFP', 'PPFPDPPPPDPFPP'],
+          5: ['PPPPgPFPPFPgPPPP', 'PPPPwPFPPFPwPPPP'],
           6: ['PPPPPPggPPPPPP'],
           7: ['FPPgF', 'FPPDF'],
           0: ['PPFFgPPPP', 'PPFXDPPPP'],
