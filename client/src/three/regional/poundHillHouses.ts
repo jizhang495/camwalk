@@ -112,7 +112,7 @@ export function numberOne(k: Kit, site: Feature) {
     k.rod(l, edge - 0.05, z + 0.03, r, edge - 0.05, z + 0.03, 0.05, iron, 6)
 
     roofs(k, all, slates, iron)
-    ridges(k, all, [[[left - 0.1, -3.55], [p[3][0], -3.55]]], crest)
+    ridges(k, all, [[[left + 0.05, -3.55], [p[3][0], -3.55]]], crest)
     stack(k, 4.55, -3.5, 0.62, 1.0, 8, 10.05, pale, { pots: 3, pot: '#b4552f' })
     k.rod(5, 10, -3.4, 5, 12, -3.4, 0.015, '#4a4c4e', 5)
   })

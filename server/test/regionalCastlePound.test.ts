@@ -33,7 +33,7 @@ const signs: Record<string, string[]> = {
 const load = async (id: string) => (await import(`../../client/src/three/blocks/${id}.ts`)).default as BuildingDetail
 
 /** Record a model in map coordinates. Every frame here turns about Y only. */
-function survey(model: BuildingDetail) {
+function survey(model: BuildingDetail, faults: string[]) {
   const site = region.buildings.find((f) => f.id === model.id)!
   const k = new Kit('building'),
     roofs: P[][] = [],
@@ -46,7 +46,7 @@ function survey(model: BuildingDetail) {
     return [frame.x + x * c + z * s, frame.y + y, frame.z - x * s + z * c]
   }
   const sound = (what: string, ...n: number[]) => {
-    if (!n.every(Number.isFinite)) assert.fail(`${model.id} ${what} ${n}`)
+    if (!n.every(Number.isFinite)) faults.push(`${model.id} ${what} ${n}`)
   }
   k.at = (x, y, z, yaw, paint) => {
     const parent = frame,
@@ -64,13 +64,13 @@ function survey(model: BuildingDetail) {
   k.box = (x, y, z, w, h, d, finish) => {
     triangles += 12
     sound(finish, x, y, z, w, h, d)
-    if (!(Math.min(w, h, d) > 0)) assert.fail(`${model.id} ${finish} ${[x, y, z, w, h, d]}`)
+    if (!(Math.min(w, h, d) > 0)) faults.push(`${model.id} ${finish} ${[x, y, z, w, h, d]}`)
   }
   k.cyl = (x, y, z, _t, _b, h, c, sides = 12) => (sound(c, x, y, z, h), void (triangles += sides * 4))
   k.rod = (x, y, z, X, Y, Z, _r, c, sides = 8) => (sound(c, x, y, z, X, Y, Z), void (triangles += sides * 4))
   k.ball = () => void (triangles += 80)
   k.sign = (_x, _y, _z, _w, _h, text) => void texts.push(text)
-  assert.equal(model.mass!(k, site), true)
+  if (model.mass!(k, site) !== true) faults.push(`${model.id} has no mass`)
   return { site, roofs, texts, triangles }
 }
 const onPlot = (x: number, z: number, ring: Vec2[]) =>
@@ -88,7 +88,7 @@ test('The buildings round Pound Hill are roofed from wall to wall', async () => 
   const faults: string[] = []
   for (const id of ids) {
     const model = await load(id),
-      { site, roofs, texts, triangles } = survey(model)
+      { site, roofs, texts, triangles } = survey(model, faults)
     if (!existsSync(new URL(`../../tools/buildings/sites/${id}.json`, import.meta.url))) faults.push(id + ' has no record')
     const xs = site.points.map((p) => p[0]),
       zs = site.points.map((p) => p[1])
@@ -103,7 +103,7 @@ test('The buildings round Pound Hill are roofed from wall to wall', async () => 
     // The mapped porch of the iron hall is wider than the real one.
     if (bare.length / plot > (id === 'w192248560' ? 0.12 : 0.015)) faults.push(`${id} bare ${(bare.length / plot).toFixed(3)}: ${bare.slice(0, 12).join(' ')}`)
     if (triangles > 25000) faults.push(`${id} has ${triangles} triangles`)
-    assert.deepEqual(texts, signs[id] ?? [], id)
+    if (texts.join('|') !== (signs[id] ?? []).join('|')) faults.push(`${id} signs ${texts}`)
     const [x, z] = model.view
     if (!streetClear(x, z, 0.45)) faults.push(`${id} view`)
   }

@@ -216,10 +216,11 @@ function endWall(s: Stage, deep: number) {
 }
 
 /** Two-storey half of a wing with its ridge on the party wall, then a lean-to behind it. */
-function rear(s: Stage, o: HaymarketHouse, w: number, deep: number, out: P2, corner: P2) {
+function rear(s: Stage, o: HaymarketHouse, w: number, deep: number, out: P2, corner: P2, line: (z: number) => number, far: (z: number) => number) {
   const { k } = s
   const right = o.wing === 'R',
     party = right ? w : 0,
+    at = (z: number): P2 => [line(z), z],
     [side] = corner,
     end = -11.5,
     last = out[1]
@@ -232,7 +233,7 @@ function rear(s: Stage, o: HaymarketHouse, w: number, deep: number, out: P2, cor
   ]
   // Back of the main house beside the wing, with the door to the yard
   const free = w - wide
-  s.wall({ ...(right ? { a: [side, -deep] as P2, b: [0, -deep] as P2 } : { a: [w, -deep] as P2, b: [side, -deep] as P2 }), top: eaves, tint: wall, holes: [{ x: free / 2, y: 3.7, w: 0.6, h: 1.35 }] }, (l) =>
+  s.wall({ ...(right ? { a: [side, -deep] as P2, b: [far(-deep), -deep] as P2 } : { a: [far(-deep), -deep] as P2, b: [side, -deep] as P2 }), top: eaves, tint: wall, holes: [{ x: free / 2, y: 3.7, w: 0.6, h: 1.35 }] }, (l) =>
     paintedSash(k, { x: free / 2 - l / 2, y: 3.7, w: 0.6, h: 1.35 }, trim, { cols: 1 })
   )
   // Long side of the wing
@@ -246,12 +247,12 @@ function rear(s: Stage, o: HaymarketHouse, w: number, deep: number, out: P2, cor
     k.box(x, entry.y + 1.5, -0.052, entry.w - 0.3, 0.8, 0.012, 'glass:#4b5963')
   })
   // End of the wing, under a hip
-  s.wall({ ...face([party, end], [side, end]), top: wingEaves, tint: wall, holes: [back[0]] }, (l) => paintedSash(k, { ...back[0], x: back[0].x - l / 2 }, trim, { cols: 1 }))
+  s.wall({ ...face(at(end), [side, end]), top: wingEaves, tint: wall, holes: [back[0]] }, (l) => paintedSash(k, { ...back[0], x: back[0].x - l / 2 }, trim, { cols: 1 }))
   // The party side closes the half roof where the neighbour is lower
   const tip = end + 1.5,
     into = axis - (ridge - wingRidge) / pitch
   s.wall({
-    ...face([party, 0], [party, end]),
+    ...face(at(0), at(end)),
     from: 3,
     top: right
       ? [
@@ -274,9 +275,9 @@ function rear(s: Stage, o: HaymarketHouse, w: number, deep: number, out: P2, cor
     sign = right ? -1 : 1,
     lip = side + sign * over,
     low = wingEaves - over * rise
-  slope(k, [[lip, low, end - over], [party, wingRidge, tip], [party, wingRidge, into], [lip, low, into]], slates)
-  slope(k, [[lip, low, end - over], [party, low, end - over], [party, wingRidge, tip]], slates)
-  k.rod(party, wingRidge, tip, party, wingRidge, -deep, 0.07, crest, 6)
+  slope(k, [[lip, low, end - over], [line(tip), wingRidge, tip], [line(into), wingRidge, into], [lip, low, into]], slates)
+  slope(k, [[lip, low, end - over], [line(end), low, end - over], [line(tip), wingRidge, tip]], slates)
+  k.rod(line(tip), wingRidge, tip, line(-deep), wingRidge, -deep, 0.07, crest, 6)
   k.rod(lip, low, end - over, lip, low, -deep, 0.05, black, 6)
   // Lean-to
   const high = 3.15,
@@ -285,12 +286,12 @@ function rear(s: Stage, o: HaymarketHouse, w: number, deep: number, out: P2, cor
   if (last < end - 0.4) {
     const l = end - last
     s.wall({ ...face([outer, last], [outer, end]), top: right ? [[0, sill], [l, high]] : [[0, high], [l, sill]], tint: wall })
-    s.wall({ ...face([party, last], [outer, last]), top: sill, tint: wall, holes: [{ x: wide / 2, y: 1.05, w: 0.95, h: 1.1 }] }, (m) =>
+    s.wall({ ...face(at(last), [outer, last]), top: sill, tint: wall, holes: [{ x: wide / 2, y: 1.05, w: 0.95, h: 1.1 }] }, (m) =>
       paintedSash(k, { x: wide / 2 - m / 2, y: 1.05, w: 0.95, h: 1.1 }, trim, { cols: 2 })
     )
-    s.wall({ ...face([party, end], [party, last]), top: right ? [[0, high], [l, sill]] : [[0, sill], [l, high]], tint: wall })
+    s.wall({ ...face(at(end), at(last)), top: right ? [[0, high], [l, sill]] : [[0, sill], [l, high]], tint: wall })
     const fall = (high - sill) / l
-    slope(k, [[outer + sign * 0.1, sill - 0.12 * fall, last - 0.12], [party, sill - 0.12 * fall, last - 0.12], [party, high, end], [outer + sign * 0.1, high, end]], slates)
+    slope(k, [[outer + sign * 0.1, sill - 0.12 * fall, last - 0.12], [line(last), sill - 0.12 * fall, last - 0.12], [line(end), high, end], [outer + sign * 0.1, high, end]], slates)
   }
 }
 
@@ -311,6 +312,11 @@ export function haymarketHouse(k: Kit, site: Feature, o: HaymarketHouse) {
       // The wing starts at the inner corner, at the depth of the main house.
       const inner = plan.filter(([x, z]) => z < -deep + 0.6 && z > -deep - 0.6 && x > 0.5 && x < w - 0.5)[0]
       const outer = plan.reduce((p, q) => (q[1] < p[1] - 0.2 || (Math.abs(q[1] - p[1]) <= 0.2 && (right ? q[0] < p[0] : q[0] > p[0])) ? q : p))
+      // Party lines are not quite square to the front. Fronts of their own follow them, so that no gap opens behind.
+      const before = plan[(o.front + n - 1) % n],
+        after = plan[(o.front + 2) % n]
+      const left = (z: number) => (o.face ? (before[0] / before[1]) * z : 0),
+        rightOf = (z: number) => w + (o.face ? ((after[0] - w) / after[1]) * z : 0)
       if (o.face) o.face(s, w)
       else facade(s, o, w)
       if (o.end) endWall(s, deep)
@@ -321,10 +327,10 @@ export function haymarketHouse(k: Kit, site: Feature, o: HaymarketHouse) {
           [deep, eaves],
         ]
         // Left party wall. The right one belongs to the wing or to the next house.
-        s.wall({ a: [0, -deep], b: [0, 0], from: 3, top: l, tint: wall })
+        s.wall({ a: [left(-deep), -deep], b: [0, 0], from: 3, top: l, tint: wall })
       }
-      if (!right) s.wall({ a: [w, 0], b: [w, -deep], from: 3, top: [[0, eaves], [-axis, ridge], [deep, eaves]], tint: wall })
-      rear(s, o, w, deep, outer, inner)
+      if (!right) s.wall({ a: [w, 0], b: [rightOf(-deep), -deep], from: 3, top: [[0, eaves], [-axis, ridge], [deep, eaves]], tint: wall })
+      rear(s, o, w, deep, outer, inner, right ? rightOf : left, right ? left : rightOf)
       // Main slates, hipped at the free end
       const drop = eaves - over * pitch,
         back = -deep - over,
@@ -345,9 +351,10 @@ export function haymarketHouse(k: Kit, site: Feature, o: HaymarketHouse) {
         }
         k.rod(hip, ridge + 0.02, axis, far, ridge + 0.02, axis, 0.075, crest, 6)
       } else {
-        slope(k, [[0, drop, over], [far, drop, over], [far, ridge, axis], [0, ridge, axis]], slates)
-        slope(k, [[far, drop, back], [0, drop, back], [0, ridge, axis], [far, ridge, axis]], slates)
-        k.rod(0, ridge + 0.02, axis, far, ridge + 0.02, axis, 0.075, crest, 6)
+        const [l, r] = [left, rightOf]
+        slope(k, [[l(over), drop, over], [r(over), drop, over], [r(axis), ridge, axis], [l(axis), ridge, axis]], slates)
+        slope(k, [[r(back), drop, back], [l(back), drop, back], [l(axis), ridge, axis], [r(axis), ridge, axis]], slates)
+        k.rod(l(axis), ridge + 0.02, axis, r(axis), ridge + 0.02, axis, 0.075, crest, 6)
       }
       // Each house draws the stack on its right party wall.
       if (!o.bare) stack(k, w - 0.02, 0.72, 1.75, 7.9, 10.3, wall)

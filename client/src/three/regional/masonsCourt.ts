@@ -114,7 +114,7 @@ export function masonsGarden(k: Kit, site: Feature) {
     for (const [from, to] of [[q, near], [r, near], [t, far], [u, far]]) hips.push([[from[0] + (to[0] - from[0]) * 0.005, from[1] + (to[1] - from[1]) * 0.005], to])
     ridges(k, all, [...hips, [near, far]], hip)
     const mid = (z0: number, z1: number) => (z0 + z1) / 2
-    ridges(k, all, [[[h[0] - 0.1, mid(a[1], h[1])], [1.6, mid(b[1], g[1] + 0.2)]]], hip)
+    ridges(k, all, [[[h[0] + 0.06, mid(a[1], h[1])], [1.6, mid(b[1], g[1] + 0.2)]]], hip)
   })
 }
 
@@ -186,6 +186,6 @@ export function numberNine(k: Kit, site: Feature) {
     face(8, wide(0.75, 1.35, [2.2, 5.4]))
     face(9)
     roofs(k, all, slates, iron)
-    ridges(k, all, [[[peak, 0.05], [peak, p[3][1] - 0.4]], [[peak, p[3][1] - 0.5], [peak, p[4][1] - 0.7]]], hip)
+    ridges(k, all, [[[peak, 0.05], [peak, p[3][1] - 0.4]], [[peak, p[3][1] - 0.5], [peak, p[4][1] - 0.5]]], hip)
   })
 }
