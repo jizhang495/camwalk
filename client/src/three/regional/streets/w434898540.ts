@@ -1,0 +1,225 @@
+import type { StreetStudy } from '../streetStudies'
+
+// South-west of the Huntingdon Road service loop. The separate, continuous
+// footway w141699667 passes between the drives and the loop. Keep it clear.
+// OpenStreetMap, 16 Dec 2026, gives 215A at the west end and two levels.
+// The Council describes the detached 1930s houses here, including a former
+// annexe. The timbered house beside 215A is drawn in places/clareVilla.
+// https://democracy.cambridge.gov.uk/documents/s30264/EN33714%20-%20Appendix.pdf
+// Eaves/ridges in metres from the EA 2022 regional composite, flight unknown,
+// except w161653774 where both heights are inferred. Roof divisions, doors,
+// colours, window rhythms and boundaries are estimates throughout.
+export default {
+  homes: [
+    {
+      type: 'detached',
+      road: 'w141699667',
+      footway: 1.75,
+      crossing: 1,
+      edge: 1,
+      bay: false,
+      flatBacks: true,
+      drive: 'front',
+      screen: false,
+      homes: [
+        [
+          'w161653586',
+          'C',
+          {
+            depth: 10.15,
+            eaves: 5.7,
+            ridge: 6.9,
+            roof: 'hip',
+            wall: 'brick:#b7896b',
+            upper: 'tile:#91604b',
+            cover: 'concrete:#695449',
+            stack: 'none',
+            tall: [1.42, 1.37],
+            lower: [
+              [0.095, 2.48, 3],
+              [0.282, 2.16, 3],
+              [0.693, 2.26, 3],
+              [0.9, 2.76, 4],
+            ],
+            upperWindows: [
+              [0.095, 1.95, 3],
+              [0.282, 2.1, 3],
+              [0.5, 1.19, 2],
+              [0.693, 2.26, 3],
+              [0.9, 2.2, 3],
+            ],
+            porch: 'hood',
+            doorStyle: 'tall',
+            paint: '#344c53',
+            sideLight: true,
+            garden: 'beds',
+            paving: 'block',
+          },
+        ],
+        [
+          'w161653673',
+          'C',
+          {
+            eaves: 5.9,
+            ridge: 8.5,
+            depth: 8.45,
+            wall: 'brick:#a06a52',
+            cover: 'plain:#744934',
+            stack: 'both',
+            stackIn: 2.88,
+            pots: 3,
+            stackHead: 'corbel',
+            porch: 'arch',
+            doorStyle: 'stained',
+            paint: '#354b40',
+            glazing: 'top',
+            panes: [2, 2],
+            lower: [
+              [0.19, 2.7, 4],
+              [0.81, 2.7, 4],
+            ],
+            upperWindows: [
+              [0.19, 2.2, 3],
+              [0.5, 1.4, 2],
+              [0.81, 2.2, 3],
+            ],
+            garden: 'hedge',
+            paving: 'gravel',
+          },
+        ],
+        [
+          'w161653774',
+          'C',
+          {
+            depth: 11.77,
+            eaves: 5.65,
+            ridge: 8.05,
+            roof: 'half',
+            cover: 'plain:#7b4e3b',
+            wall: 'brick:#aa7658',
+            upper: 'dash:#ddcfb4',
+            stack: 'middle',
+            pots: 4,
+            porch: 'gable',
+            paint: '#592f2b',
+            doorStyle: 'panel',
+            lower: [
+              [0.095, 1.56, 2],
+              [0.29, 2.3, 3],
+              [0.72, 2.1, 3],
+              [0.9, 1.6, 2],
+            ],
+            upperWindows: [
+              [0.095, 1.2, 2],
+              [0.29, 1.9, 3],
+              [0.5, 1.21, 2],
+              [0.72, 1.9, 3],
+              [0.9, 1.2, 2],
+            ],
+            garden: 'open',
+            paving: 'gravel',
+          },
+        ],
+      ],
+    },
+  ],
+  blocks: [
+    // The two long returns have separate ridges. The entrance faces the
+    // service loop from the forward end, clear of the recessed court.
+    [
+      'w161653727',
+      'store',
+      {
+        front: 5,
+        floors: 2,
+        eaves: 5,
+        ridge: 7.4,
+        roof: 'hip',
+        overhang: 0.28,
+        cover: 'plain:#794e39',
+        wall: 'brick:#b07e62',
+        upper: 'render:#e2dbc9',
+        trim: '#ded8ca',
+        glazing: 'top',
+        door: '#42504c',
+        bars: [
+          { edge: 4, deep: 7.65 },
+          { edge: 8, deep: 5.85, ridge: 7.1 },
+          { edge: 7, deep: 8.88, ridge: 7.2 },
+        ],
+        stacks: [
+          [3.6, 7.4, 3],
+          [13.6, 14, 2],
+        ],
+        walls: {
+          0: ['.w'],
+          1: ['Ww'],
+          2: ['s'],
+          3: ['w'],
+          4: ['w.Wwsw.'],
+          5: ['wnw', 'wdw'],
+          6: ['sw'],
+          7: ['wWw'],
+          8: ['w.w.w'],
+          9: ['Ww'],
+        },
+        paths: [
+          [
+            [3.7, 0],
+            [3.7, -14.97],
+          ],
+        ],
+      },
+    ],
+    // Broader, deeper house to the east, with a narrower recessed end.
+    [
+      'w161653815',
+      'store',
+      {
+        front: 5,
+        floors: 2,
+        eaves: 7.5,
+        ridge: 9.7,
+        ground: 3.78,
+        roof: 'hip',
+        crown: 5,
+        overhang: 0.37,
+        cover: 'slate:#5d5b5c',
+        wall: 'gault:#c4aa84',
+        bands: [[3.65, 0.19, 'render:#d8ceb8']],
+        glazing: 'bars',
+        lintel: 'brick:#9b624c',
+        sill: '#e6dac7',
+        sizes: { w: [1.41, 1.91, 2], W: [2.1, 1.92, 3] },
+        head: 2.8,
+        bars: [
+          { edge: 5, deep: 17.65 },
+          { edge: 1, deep: 16.99, ridge: 9.55 },
+        ],
+        stacks: [
+          [16.9, 7, 4],
+          [-2.5, 10, 3],
+        ],
+        stackWall: 'brick:#ac775c',
+        canopy: 'hood',
+        door: '#343f41',
+        walls: {
+          0: ['n'],
+          1: ['WWwwWW'],
+          2: ['w.wsw'],
+          3: ['ww'],
+          4: ['s'],
+          5: ['wwwWwww', 'wwwDwww'],
+          6: ['ws.ww'],
+          7: ['wWw'],
+        },
+        paths: [
+          [
+            [10.62, 0],
+            [10.62, -21],
+          ],
+        ],
+      },
+    ],
+  ],
+} satisfies StreetStudy
