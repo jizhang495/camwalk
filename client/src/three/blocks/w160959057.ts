@@ -10,7 +10,7 @@ const model: BuildingDetail = {
   id: 'w160959057',
   name: 'Newnham covered cycle store',
   partOf: 'w628604790',
-  view: [-519.4, 447.5, -515.2, 453.5, 1.5],
+  view: [-519.4, 447.5, -513.8, 453.5, 1.4],
   wall: 'matte:#6b6357',
   roof: 'enamel:#5d6366',
   eaves: 2.8,
