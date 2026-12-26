@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { plot, type Quad } from './yardPlan'
+import { plot, type Quad, type Yard } from './yardPlan'
 
 // Garages and long stores on the lanes behind Cromwell Road. The map has only three of them.
 // Plain walls, a flat felt roof or a low pitched one, and up-and-over doors in the front.
@@ -16,3 +16,7 @@ export type Store = {
 }
 export const storeSolids = (stores: Store[]): [string, Quad, number][] =>
   stores.map(({ at, yaw, size: [wide, deep, eaves] }, i) => ['store-' + i, plot(at, yaw, wide, deep), eaves])
+
+/** The dense middle of each bush stops a walker. */
+export const bushSolids = ({ shrubs = [] }: Yard): [string, Quad, number][] =>
+  shrubs.map(([x, z, size], i) => ['bush-' + i, plot([x, z], 0, size * 0.9, size * 0.9), size])

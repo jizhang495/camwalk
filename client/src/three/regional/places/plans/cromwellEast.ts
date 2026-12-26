@@ -1,4 +1,4 @@
-import { storeSolids, type Store } from '../../cromwellStoresPlan'
+import { bushSolids, storeSolids, type Store } from '../../cromwellStoresPlan'
 import type { PlacePlan } from '../../places'
 import { guards, type Yard } from '../../yardPlan'
 
@@ -141,5 +141,5 @@ export default {
     [2033.5, 109.5, 3.2, 2.4],
   ],
   walls: guards(yard).walls,
-  solids: [...guards(yard).solids, ...storeSolids(stores)],
+  solids: [...guards(yard).solids, ...storeSolids(stores), ...bushSolids(yard)],
 } satisfies PlacePlan
