@@ -21,6 +21,7 @@ import {
   type Opening,
 } from './hillsVillas'
 import { sheet, walls, type P3 } from './placeParts'
+import { walkFronts } from './places/plans/cambridgePlace'
 
 // Homes of Cambridge Place and St Paul's Walk. In each frame +X runs left to
 // right along the street front and +Z faces outdoors. Sizes are metres.
@@ -525,8 +526,9 @@ export function stPaulsWalk(k: Kit, site: Feature) {
     })
     // Towards the walk and the wood: front doors over the lightwells.
     const doors = ['#26364f', '#2e4a39', '#5b2328', '#30343a', '#2f4a5e', '#6d6a61']
-    const outside = (length: number, count: number) => {
-      const unit = length / count,
+    const outside = ({ size: length, doors: entries, stairs }: (typeof walkFronts)[number]) => {
+      const count = entries.length,
+        unit = length / count,
         at = Array.from({ length: count }, (_, i) => i * unit)
       const windows = at.flatMap((s) => [
         two(s + unit * 0.55, 1.3, 1, 1.4),
@@ -536,19 +538,17 @@ export function stPaulsWalk(k: Kit, site: Feature) {
       wall(k, [0, length, base, eaves], gault, windows)
       heads(k, windows)
       plinth(0, length)
-      at.forEach((s, i) => {
-        const x = s + unit * 0.2
+      entries.forEach((x, i) => {
         frontDoor(k, x, 0.55, doors[(i + count) % doors.length])
         k.box(x, 2.78, 0.22, 1.4, 0.08, 0.44, lead)
-        for (const j of [0, 1, 2])
-          k.box(x, 0.1 + j * 0.18 - 0.15, 0.4 - j * 0.12, 1.25, 0.5, 0.75 - j * 0.24, 'stone:#cdc5b4')
+        for (const { from, to, top } of stairs[i])
+          k.box(x, (top + base) / 2, (from + to) / 2, 1.25, top - base, to - from, 'stone:#cdc5b4')
       })
       for (let i = 1; i < count; i++) spout(k, i * unit, 0, foot - 0.1)
     }
-    k.at(w, 0, out, Math.PI / 2, () => outside(d + out, 3))
-    k.at(w, 0, -d, Math.PI, () => {
-      k.at(0, 0, 0, 0, () => outside(w, 6))
-    })
+    const [west, north] = walkFronts
+    k.at(w, 0, out, Math.PI / 2, () => outside(north))
+    k.at(w, 0, -d, Math.PI, () => outside(west))
     // Corner pavilion.
     const [front, wide] = [1.2, 8.5]
     k.at(0, 0, front, 0, () => {
