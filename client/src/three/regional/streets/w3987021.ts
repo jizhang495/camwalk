@@ -33,7 +33,7 @@ const front: Omit<HomeRow, 'homes'> = {
   wall: gault,
   stackWall: gault,
   band: red,
-  bandAt: [2.35, 3.2, 5],
+  bandAt: [2.24, 3.2, 5],
   bandHigh: [0.15, 0.22, 0.15],
   dentil: red,
   cogged: 'eaves',
@@ -53,25 +53,27 @@ const front: Omit<HomeRow, 'homes'> = {
   stackRows: 1,
   potColour: '#a4532f',
   garden: 'wall',
-  // The front walls stand at the back of the footway, 4.45 m from the axis.
-  footway: 4.55,
+  // The front walls stand right behind the footway.
+  footway: 4.6,
   divider: 'wall',
   rear: false,
 }
 
 export default {
-  footway: 1.5,
+  // About 1.5 m in the photographs. The mapped way runs 1.1 m north of the true
+  // middle, so a little less leaves room for the front walls on the north side.
+  footway: 1.4,
   posts: [
-    [0, 1, 18.5, 'lamp'],
-    [0, 1, 42.2, 'lamp'],
+    [0, 1, 16, 'lamp'],
+    [0, 1, 44.9, 'lamp'],
     [0, -1, 48.3, 'lamp'],
     [0, -1, 20.8, 'pole'],
   ],
   // Cars on both sides, one lane free. None on the double lines by Sturton Street.
   parking: [
-    [0, 15.5, 1.95, 4],
-    [0, 21.6, 1.92, 1],
-    [0, 27.9, 1.95, 3],
+    [0, 15, 1.9, 4],
+    [0, 22.1, 1.9, 1],
+    [0, 28.3, 1.92, 3],
     [0, 39.4, 1.93, 5],
     [0, 45.6, 1.95, 2],
     [0, 57.2, 1.92, 0],

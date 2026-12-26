@@ -27,7 +27,7 @@ const front: Omit<HomeRow, 'homes'> = {
   wall: gault,
   stackWall: gault,
   band: red,
-  bandAt: [2.35, 3.2, 5],
+  bandAt: [2.24, 3.2, 5],
   bandHigh: [0.15, 0.22, 0.15],
   dentil: red,
   cogged: 'eaves',
@@ -80,7 +80,7 @@ export default {
   footway: 1.2,
   tarmac: true,
   posts: [
-    [0, 1, 86.2, 'lamp'],
+    [0, 1, 83.8, 'lamp'],
     [0, 1, 22.6, 'lamp'],
     [0, 1, 102, 'pole'],
     [0, -1, 37, 'pole'],
