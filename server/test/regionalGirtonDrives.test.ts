@@ -35,7 +35,7 @@ test('Both Girton drive mouths meet the existing paving without crossing a plant
       assert.ok((b[2] - a[2]) * (c[0] - a[0]) > (b[0] - a[0]) * (c[2] - a[2]), id)
       for (const [x, y, z] of [a, b, c]) {
         if (nearest(x, z, mouth[0], mouth[1]) < 1e-6) {
-          assert.equal(y, painter === girton ? -0.021 : -0.037)
+          assert.equal(y, painter === girton ? -0.021 : -0.015)
           road.add([x, z].join())
         }
         if (drive.some((p, i) => nearest(x, z, p, drive[(i + 1) % drive.length]) < 1e-6)) {

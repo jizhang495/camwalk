@@ -10,9 +10,9 @@ import { sheet, walls, type P3 } from './placeParts'
 // two floors high towards the courts, and parking below, in the letting
 // brochure of January 2018 with its plan of the blocks:
 // https://assets.savills.com/properties/GB254CPA2041/Westbrook%20-%20Mother%20-%20Jan%2018.pdf
-// The committee report of 24 July 2024 calls them three storeys of the 1980s
-// over an undercroft. It approves their demolition, and no source of 2025 or
-// 2026 shows that this has begun:
+// The 24 July 2024 committee report describes three office floors over an
+// undercroft. The replacement scheme reuses part of that parking structure.
+// See w26987569 for the later approval and construction sequence.
 // https://democracy.cambridge.gov.uk/documents/s66459/24-00622-ful-Westbrook+final.pdf
 // Outlines are mapped and eaves and ridges measured in December 2019. Heights
 // of the bands and the spacing of the frames are read from the photographs.

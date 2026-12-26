@@ -12,9 +12,9 @@ import { vine } from './storeysWayParts'
 // and the day nursery of 2004.
 // Layout, storeys and state: site plan and photographs in the plans pack of
 // Cambridge City Council for 25/04832/FUL, 29 July 2026, and the Planning and
-// Heritage Statement of December 2025. The council approved five new blocks in
-// their place that day. No source gives a date for the demolition, so the walk
-// keeps the buildings as they were photographed in January 2026
+// Heritage Statement of December 2025. The proposed redevelopment leaves
+// the nursery unchanged. Demolition of the college buildings is unconfirmed,
+// so the walk keeps the buildings as photographed in January 2026
 // (Geograph 8243085 and 8243087). Older photographs: cambridge2000.com P7261879
 // and P7271895, July 2000.
 // Heights and roofs: Environment Agency 1 m LiDAR of 11 December 2019, moved

@@ -108,19 +108,21 @@ function broadway(
   }
 }
 
-// A wider flat-roofed commercial plot beyond the Sedgwick corner. Broad
-// glazed doors and a single deep fascia for the 18 m span. Upper room
-// layout and service doors estimated. Roof plane from EA 2022.
+// 163–167 Mill Road. The recessed, 18 m frontage faces south on edge 4.
+// Acuitus, 18 October 2018, shows red-brown piers, pale panels and a long
+// fascia. The shop and upstairs offices have separate street entrances.
+// Bay rhythm, door positions and colours estimated. Roof plane from EA 2022.
+// https://www.acuitus.co.uk/uploads/70-3266/51.pdf#page=1
 function store(k: Kit, site: Feature) {
   deck(k, site, 5.82, '#6a6e70')
   walls(k, site, 6, (face, base, i) => {
     const { w } = face
-    k.box(0, (6 + base) / 2, -0.115, w + 0.012, 6 - base, 0.23, 'stock:#c4ae83')
+    k.box(0, (6 + base) / 2, -0.115, w + 0.012, 6 - base, 0.23, 'brick:#80503f')
     k.box(0, 5.94, -0.09, w + 0.035, 0.134, 0.29, 'metal:#52585a')
     const level = (x: number) => threshold(k, site, face, x)
-    if (i === 3) {
+    if (i === 4) {
       const trim = '#495356'
-      k.box(0, 3.02, 0.15, w, 0.82, 0.32, '#344849')
+      k.box(0, 3.02, 0.15, w, 0.82, 0.32, 'enamel:#e7e6db')
       k.box(0, 3.425, 0.18, w, 0.088, 0.395, steel)
       k.box(0, 2.66, 0.2, w, 0.085, 0.433, '#c6c3b0')
       const pitch = w / 7
@@ -128,10 +130,16 @@ function store(k: Kit, site: Feature) {
         const x = (j - 3) * pitch
         const y = level(x)
         k.at(x, y, 0, 0, () => {
-          if (j === 2) glazedEntrance(k, pitch - 0.18, 2.65 - y, trim, true)
-          else displayCase(k, pitch - 0.18, 2.65 - y, trim, 'shelves', j)
+          const clear = pitch - 0.18
+          if (j === 2) glazedEntrance(k, clear, 2.65 - y, trim, true)
+          else if (j === 6) {
+            const door = 1.18
+            k.at((clear - door) / 2, 0, 0, 0, () => glazedEntrance(k, door, 2.65 - y, trim, false))
+            glazed(k, -door / 2, 0.48, clear - door - 0.1, 2.11 - y, { frame: trim, lights: 1, transom: 0.79 })
+          } else displayCase(k, clear, 2.65 - y, trim, 'shelves', j)
         })
-        for (const s of [-1, 1]) k.box(x + s * (pitch / 2 - 0.045), 1.25, 0.127, 0.091, 2.82, 0.28, trim)
+        for (const s of [-1, 1]) k.box(x + s * (pitch / 2 - 0.045), 1.25, 0.127, 0.09, 2.82, 0.28, trim)
+        for (const lintel of [3.7, 5.55]) k.box(x, lintel, 0.004, pitch * 0.79, 0.5, 0.032, 'render:#d8d6c9')
         glazed(k, x, 4.02, pitch * 0.79, 1.27, { lights: 3, transom: 0.69, frame: '#e0ddcf' })
       }
     } else if (i === 2) {

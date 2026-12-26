@@ -31,7 +31,8 @@ import {
 // WilkinsonEyre (about 2010) and Cambridge Enterprise (undated). Beam and
 // column spacing follows from the panels of the Centre in those pictures. Bar
 // sizes, their exact order of colours, the bench positions and the planting are
-// estimates. The ground here falls 1.6 m to the ramp, more than the real slabs.
+// estimates. The south end follows the surveyed approach to the 10.65 m
+// head of the ramp in shared/hauserTerrain.ts.
 const slabs = 'flags:#dad6cb',
   beamSteel = 'metal:#76818a',
   columnSteel = 'metal:#808b93',

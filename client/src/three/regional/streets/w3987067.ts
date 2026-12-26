@@ -435,7 +435,8 @@ export default {
       drive: 'none',
       homes: [
         ['w134662690', 'LR'],
-        ['w134662674', 'LR'],
+        // At the turn the hedges sit back from the tarmac. Carry both paths to its edge.
+        ['w134662674', 'LR', { crossing: 4.43 }],
         ['w134662681', 'LR'],
       ],
     },

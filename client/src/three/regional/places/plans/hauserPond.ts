@@ -77,6 +77,16 @@ export const boardwalkEdges = {
 }
 export const timber = { width: 0.15, height: 0.4 }
 
+// Solid rail tops are level over each span. Use short spans beside the
+// metre rise at the steps, especially where the low timber meets steel.
+function besideSteps([a, b, ...rest]: Vec2[]): Vec2[] {
+  const dx = b[0] - a[0],
+    dz = b[1] - a[1],
+    step = Math.min(0.25, 0.3 / Math.hypot(dx, dz))
+  const at = (i: number): Vec2 => [a[0] + i * step * dx, a[1] + i * step * dz]
+  return [a, at(1), at(2), at(3), b, ...rest]
+}
+
 /** East side of the paved spur, from the timber return on Coton Path to the boardwalk. */
 export const spurRail: Vec2[] = [
   [-1891.2, -485.95],
@@ -122,12 +132,24 @@ export default {
   bounds: [-1915, -538, -1842, -482],
   ways: ['w164021957', 'w355465878', 'w164021964', 'w164021977', 'w164021978', 'w353001014'],
   walls: [
-    ...Object.entries(rampRails).map(([name, line]): Wall => ['ramp-' + name, line, 0.12, 1.1]),
+    ...Object.entries(rampRails).map(
+      ([name, line]): Wall => [
+        'ramp-' + name,
+        name === 'upper' ? besideSteps([...line].reverse()).reverse() : line,
+        0.12,
+        1.1,
+      ]
+    ),
     // North of the ramp the rail turns towards the planted bed.
     ['ramp-head', [rampRails.east[0], [-1865.45, -524.7]], 0.12, 1.1],
-    ...treadRails.map((line, i): Wall => ['treads-' + i, line, 0.1, 1.1]),
+    ...treadRails.map((line, i): Wall => ['treads-' + i, besideSteps(line), 0.1, 1.1]),
     ...Object.entries(boardwalkEdges).map(
-      ([name, line]): Wall => ['boardwalk-' + name, line, timber.width, timber.height]
+      ([name, line]): Wall => [
+        'boardwalk-' + name,
+        name === 'north' ? besideSteps(line) : line,
+        timber.width,
+        timber.height,
+      ]
     ),
     ['spur', spurRail, 0.14, 1.15],
     ...returns.map((line, i): Wall => ['return-' + i, line, 0.12, 1.1]),

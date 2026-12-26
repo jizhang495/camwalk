@@ -92,7 +92,17 @@ export default {
         [
           'w158220612',
           'R',
-          { setBack: 1.5, edge: 3, eaves: 5.7, ridge: 8, depth: 7.2, paint: green, rear: [5, 6.2, 'gable'] },
+          // Carry the flags to the beginning of the narrower row towards Fisher Street.
+          {
+            setBack: 1.5,
+            footway: 4.05,
+            edge: 3,
+            eaves: 5.7,
+            ridge: 8,
+            depth: 7.2,
+            paint: green,
+            rear: [5, 6.2, 'gable'],
+          },
         ],
       ],
     },

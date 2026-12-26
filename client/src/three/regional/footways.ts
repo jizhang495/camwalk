@@ -79,13 +79,21 @@ const aprons: Record<string, [side: number, first: number, last: number] | undef
   w147495430: [1, 1, 2], // Hobson House, both branches of St Andrew's Street
   w3986748: [-1, 0, 3],
   w3987006: [-1, 6, 7], // New Street
+  // The shops continue across the split in Gwydir Street. Follow the
+  // same forecourt on both sides of the join in places/gwydirShops.ts.
+  w1426189118: [-1, 1, 2],
   w1113762764: [-1, 0, 1], // Gwydir Street, up to the shops by Dale's Brewery
 }
 
-// The regional roads lie 9 mm below the ground. A footway passes that height
-// at this share of the rise from a dropped kerb.
+// Feet stand on the terrain at a crossing. Keep the dropped strip 6 mm
+// below the carriageway so the road runs through the junction.
 const road = -0.009
-const level = (road + 0.037) / 0.067
+export const droppedKerb = -0.015
+const kerbTop = 0.03
+export const raisedBack = 0.066
+/** Share of the ramp climbed, for street finishes following the same slope. */
+export const kerbRise = (y: number, top = kerbTop) => (y - droppedKerb) / (top - droppedKerb)
+const level = kerbRise(road)
 
 // Corners of a flagged side street on a street with tarmac pavements. The
 // tarmac runs through, so the flags begin behind the pavement of that street.
@@ -130,9 +138,9 @@ export function raisedFootway(
       (corners.has(end.join()) ? (clearance + ramp) * (i ? -1 : 1) : 0)
   )
   const apron = aprons[f.id]
-  const fall = (i: number) => (apron && apron[0] === side && i >= apron[1] && i <= apron[2] ? -0.067 : 0.036)
-  const crossA = fall(index),
-    crossB = fall(index + 1)
+  const atApron = (i: number) => (apron && apron[0] === side && i >= apron[1] && i <= apron[2] ? 1 : 0)
+  const apronA = atApron(index),
+    apronB = atApron(index + 1)
   const rise = (s: number) => {
     for (let i = 0; i < knots.length; i += 4)
       if (s > knots[i] && s < knots[i + 3]) return Math.max(0, knots[i + 1] - s, s - knots[i + 2]) / ramp
@@ -162,7 +170,12 @@ export function raisedFootway(
         if (q === 0) return point(0, side * (rim - 0.065), h ? 0.046 : -0.037)
         return point(0, side * (rim + 0.135), 0.043)
       }
-      return point(t, side * (half + q), -0.037 + h * (0.067 + (crossA + t * (crossB - crossA)) * (q / width)))
+      const lip = droppedKerb + h * (kerbTop - droppedKerb)
+      let back = droppedKerb + h * (raisedBack - droppedKerb)
+      // Keep the rear edge 4 mm above the surveyed -41 mm infill, even
+      // through a drop. Taper to the normal crossfall on the adjoining span.
+      if (apron) back += (apronA + t * (apronB - apronA)) * (-0.037 - back)
+      return point(t, side * (half + q), lip + (back - lip) * (q / width))
     }
     const frontA = pos(u, 0, l),
       frontB = pos(v, 0, r)

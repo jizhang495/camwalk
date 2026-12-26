@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../../geo'
 import { terrain, type Kit } from '../../kit'
 import { yawOf } from '../../streetPlan'
+import { droppedKerb as low, raisedBack as high } from '../footways'
 import { parkedCar } from '../parking'
 import type { Place } from '../placePainters'
 import { along, gardenWall, pave, shrub } from '../placeParts'
@@ -50,8 +51,6 @@ const row = (from: number, to: number, v: number): Vec2[] =>
   [from, ...[48.03, 87.26].filter((s) => s > from && s < to), to].map((s) => hills(s, v))
 
 type Spot = [x: number, z: number, y: number]
-const high = 0.066, // Back of a raised footway
-  low = -0.037 // The same where it drops at a side street
 const kerbside: { foot: Spot[]; side: 1 | -1 }[] = [
   {
     side: 1,

@@ -44,6 +44,9 @@ const old: BlockOptions = {
 }
 
 export default {
+  // Continue the estimated pavement width north from w3994569 past
+  // the rear of the Institute and the corner flats on Victoria Road.
+  footway: 1.1,
   homes: [
     // St Luke's Terrace from Fisher Street, from the left as seen from the road.
     {
