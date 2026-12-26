@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "First-floor Hall, New Court",
+      "address": "North side of New Court, Corpus Christi College, Trumpington Street, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0009/P9062400.html",
+      "windows": "The 6 September 2000 view shows three faces of the projecting dais window, four tall bays with twin lights and two transoms each, three stepped buttresses, narrow square-headed undercroft openings and the octagonal corner shaft. The 12 January 2011 view at https://commons.wikimedia.org/wiki/File:NewDiningH.JPG also shows the stair door, paired pointed windows and white dormers behind the western parapet."
+    },
+    {
+      "name": "Hall seen from Old Court",
+      "address": "South-west corner of Old Court",
+      "source": "https://commons.wikimedia.org/wiki/File:Dining_Hall_from_Old_Court,_Corpus_Christi_College_Cambridge.jpg",
+      "windows": "The photograph of 9 February 2011 shows a much darker gault wall, a chequered turret against the stairhall, four tall leaded windows, tall flues on corbels and ivy around a barred door under the third window from the east. The arrangement survives in the college's view after the 2017–19 works, https://www.corpus.cam.ac.uk/sites/default/files/downloads/the_courts_of_corpus_christi.pdf#page=40."
+    }
+  ],
+  "issues": [
+    "The five small faces of the bay follow the mapped outline. The 12.5 m wall and 16.2 m high point are the EA survey values. Bay widths, dormers, stack profiles and changing areas of stone and brick are estimated. The back of the stair range is partly hidden by the west range of Old Court.",
+    "The barred door follows the photograph. The private Hall node n1619379291 lies about 3.4 m farther west near the corner. No access or collision change. The closed D stair door is inferred where the photograph shows a dark opening. The main stairhall is in adjoining w148880387."
+  ]
+}

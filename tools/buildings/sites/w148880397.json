@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Limestone wing beside the Taylor Library",
+      "address": "East side of Kwee Court, Corpus Christi College, Cambridge",
+      "source": "https://www.corpus.cam.ac.uk/sites/default/files/files/Development%20Files/Pelicans%203/Pelican-Easter-08-v15.pdf#page=3",
+      "windows": "The Easter 2008 cover and pages 4–5 show the projecting ribbon window and sheltered opening with round column. The architect describes the L-shaped court addition and the Lyons Building on pages 8–9. The corner, louvred tower and junction with the older range are visible on 15 August 2010 at https://commons.wikimedia.org/wiki/File:Library_Court,_Corpus_Christi_College,_2010.jpg and 21 July 2012 at https://commons.wikimedia.org/wiki/File:Library_Court,_Corpus_Christi_College,_2012.jpg."
+    },
+    {
+      "name": "St Bene’t’s churchyard side",
+      "source": "https://www.geograph.org.uk/photo/5556073",
+      "windows": "Bob Harvey’s 18 September 2017 view shows the bank to the north and a glimpse of pitched roof, brick and window groups beyond a tree to its left. The college aerial at https://www.corpus.cam.ac.uk/sites/default/files/downloads/the_courts_of_corpus_christi.pdf#page=6 also shows the tiled roofs on this side."
+    }
+  ],
+  "issues": [
+    "The EA 10.8 m eaves and 13.1 m ridge fit the high range behind the lower 6.7 m limestone front. Its precise depth, court roof, ventilation shaft height and opening widths are estimates. Tree cover and the churchyard wall hide most of the east elevation. The window pattern there is inferred.",
+    "The model shows closed entrance glazing in shallow relief. The stone end wall with the tall etched window belongs to w148880401, as do the bank front and Corpus Clock. The outside steps, pelican seat and handrails are in the court or against the neighbouring stair and are outside this footprint."
+  ]
+}

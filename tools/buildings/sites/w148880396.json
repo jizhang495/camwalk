@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "West range of Old Court",
+      "address": "Corpus Christi College, Trumpington Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Corpus_Christi_Cold_court_west.JPG",
+      "windows": "The left edge of the 16 August 2010 photograph shows the west flank meeting the north range, with dark weathered walls, stepped buttresses, painted frames and dormers. The 1959 plan reproduced at https://www.corpus.cam.ac.uk/sites/default/files/downloads/the_courts_of_corpus_christi.pdf#page=38 places the four buttresses and through passage. See https://commons.wikimedia.org/wiki/File:Dining_Hall_from_Old_Court,_Corpus_Christi_College_Cambridge.jpg for the taller brick return by the Hall on 9 February 2011."
+    },
+    {
+      "name": "Kwee Court and Stable Yard returns",
+      "source": "https://commons.wikimedia.org/wiki/File:Library_Court,_Corpus_Christi_College,_2012.jpg",
+      "windows": "The right side of the 21 July 2012 view shows the irregular rubble, narrow arched lights, patched brick and stepped buttresses between Kwee and Old Courts. The aerial view at https://www.corpus.cam.ac.uk/sites/default/files/downloads/the_courts_of_corpus_christi.pdf#page=6 shows roof tiles, dormers, chimney positions and the junctions of the three courts. The plan at https://www.corpus.cam.ac.uk/sites/default/files/downloads/corpus_map_0.pdf distinguishes Stable Yard from Kwee Court."
+    }
+  ],
+  "issues": [
+    "Modern pictures show only portions of the main elevation. The clunch window groups and painted frames are estimated from these oblique views and the surviving plan. The plaque and sundial belong to w148880402 and have not been repeated. Modern vine extent on the western face is uncertain.",
+    "The 6.7 m eaves and 11.9 m high point come from the EA survey. Most of the tiled ridge is closer to 9.4 m. The upper brick return, dormer offsets and openings by service entrance n1620674963 are estimates. The passage has a closed grille, with no change to access."
+  ]
+}

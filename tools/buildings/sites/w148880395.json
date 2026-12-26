@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "New Combination Room wing",
+      "address": "South side of Kwee Court, Corpus Christi College, Cambridge",
+      "source": "https://www.corpus.cam.ac.uk/sites/default/files/files/Development%20Files/Pelicans%203/Pelican-Easter-08-v15.pdf#page=3",
+      "windows": "The upper right photograph on printed page 5, Easter 2008, looks back past the students’ bench at grouped tall windows, a pale lower wall, rectangular passage and shallow barred openings. The 2021 view through the library glass at https://www.corpus.cam.ac.uk/sites/default/files/The_Record_No100.pdf#page=33 shows the opposite wing across the court. The college plan https://www.corpus.cam.ac.uk/sites/default/files/downloads/corpus_map_0.pdf places the NCR above the link to Stable Yard."
+    },
+    {
+      "name": "Stable Yard return",
+      "source": "https://www.corpus.cam.ac.uk/sites/default/files/downloads/the_courts_of_corpus_christi.pdf#page=6",
+      "windows": "The college aerial view shows the junction with New Buildings, the west range of Old Court and a shallow roof with bright rooflights behind the street gable."
+    }
+  ],
+  "issues": [
+    "First-floor window groups and glazing bars are scaled from partial views. The 2021 view is obscured by lettering in the foreground. Colours, the small panel above the entrance and present doorway treatment are estimates.",
+    "The private yard elevation and rooflights are inferred from the adjacent buildings, EA roof profile of 8.5–9.8 m and mapped service entrance n1620674977. The passage is shown with closed leaves to match the existing collision boundary."
+  ]
+}
