@@ -76,9 +76,12 @@ export default {
         }
       }
     } else if (x < -138 && w > 10) {
-      // The flat-roofed yard range covers the first seven metres here.
+      // The white rear wall above the yard roof is clear in Clare's
+      // 2020–21 north-range photograph, looking east over the Lodge.
       parapet(k, w, h)
-      for (const u of [-4.774, -1.717, 1.468, 4.579]) plainSash(k, u, 8.656, 0.041, 1.121, 1.482)
+      const yardRoof = 7.1
+      k.box(0, (h + yardRoof) / 2, 0.011, w, h - yardRoof - 0.108, 0.084, 'plaster:#f4f1e9')
+      k.box(0, yardRoof + 0.063, 0.053, w - 0.076, 0.192, 0.139, lead)
     } else if (x < -138 && w < 4) {
       parapet(k, w, h)
       downpipe(k, w / 2 - 0.262, h)
