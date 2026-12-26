@@ -19,8 +19,8 @@ import type { StreetStudy } from '../streetStudies'
 // at the edge of the picture of 2025 is set at 8 Edward Street, which is a guess.
 const white = 'render:#e9e6dc',
   clean = 'gault:#c2ac78',
-  worn = 'gault:#a8976f',
-  dark = 'gault:#8f7d5d',
+  worn = 'gault:#a08d68',
+  dark = 'gault:#7f6e52',
   grey = 'gault:#a89f8b'
 
 const one = (at: number, lower = 0.92, upper = 0.85): HomeChange => ({
@@ -81,6 +81,9 @@ const matthew: HomeChange = {
 export default {
   footway: 1.2,
   tarmac: true,
+  // The one lamp of the street, on the south side in 2025. The map leaves too little room between
+  // the fronts for the cars which park beside it.
+  posts: [[1, 1, 24.2, 'lamp']],
   homes: [
     // Edward Street, north side from St Matthew's Street.
     {
@@ -124,6 +127,7 @@ export default {
             wall: dark,
             stretch: [0, 0, 0, 2.1],
             arch: 'scalloped',
+            upperArch: 'flared',
             paint: '#eceae3',
             plaque: [0.49, 4.45, 0.42, 0.42],
             stack: 'none',
@@ -138,6 +142,7 @@ export default {
             wall: worn,
             stretch: [0, 0, 0, 2.2],
             arch: 'scalloped',
+            upperArch: 'flared',
             paint: '#e4e1d8',
             plaque: [0.49, 4.45, 0.42, 0.42],
             outrigger: false,
@@ -156,16 +161,32 @@ export default {
       tall: [1.48, 1.4],
       ...two(0.7, 0.24, 0.74, 0.76),
       homes: [
-        ['w52114149', 'R', { stretch: [0, 0, 0, 2.4], paint: '#3a4b44', stack: 'left', outrigger: false }],
-        ['w52114150', 'L', { stretch: [0, 0, 0, 2.3], paint: '#7a2f2c', stack: 'none', outrigger: left(2.5) }],
-        ['w52114151', 'R', { stretch: [0, 0, 0.2, 2.1], paint: '#e4e1d8', stack: 'left', outrigger: right(2.5) }],
-        ['w52114152', 'L', { stretch: [0, 0, 0.5, 1.9], paint: '#4d6a83', stack: 'none', outrigger: left(2.2) }],
-        ['w52114153', 'R', { stretch: [0, 0, 0.5, 2], paint: '#26334a', stack: 'left', outrigger: right(2.8) }],
+        ['w52114149', 'R', { stretch: [0, 0, 0.1, 2.3], paint: '#3a4b44', stack: 'left', outrigger: false }],
+        [
+          'w52114150',
+          'L',
+          { stretch: [0, 0, 0.1, 2.2], paint: '#7a2f2c', stack: 'none', outrigger: left(2.5) },
+        ],
+        [
+          'w52114151',
+          'R',
+          { stretch: [0, 0, 0.1, 2.2], paint: '#e4e1d8', stack: 'left', outrigger: right(2.5) },
+        ],
+        [
+          'w52114152',
+          'L',
+          { stretch: [0, 0, 0.1, 2.3], paint: '#4d6a83', stack: 'none', outrigger: left(2.2) },
+        ],
+        [
+          'w52114153',
+          'R',
+          { stretch: [0, 0, 0.1, 2.4], paint: '#26334a', stack: 'left', outrigger: right(2.8) },
+        ],
         [
           'w52114154',
           'L',
           {
-            stretch: [0, 0, 0.5, 2],
+            stretch: [0, 0, 0.1, 2.4],
             paint: '#26334a',
             stepColour: '#c2a583',
             plaque: [0.49, 4.35, 0.32, 0.26],
@@ -194,7 +215,7 @@ export default {
             sides: 'painted:#ebe9e3',
             lintel: 'painted:#ebe9e3',
             reveals: '#ebe9e3',
-            stretch: [0, 0, 0.9, 0],
+            stretch: [0, 0, 1.05, 0],
             frame: '#5f8f88',
             paint: '#5f8f88',
             pipe: '#5f8f88',
@@ -211,7 +232,7 @@ export default {
           'R',
           {
             wall: clean,
-            stretch: [0, 0, 1.1, 0],
+            stretch: [0, 0, 1.05, 0],
             door: 1.95,
             doorStyle: 'half',
             paint: '#3f7f7a',
@@ -231,8 +252,11 @@ export default {
           {
             ...one(0.56, 1, 0.98),
             wall: clean,
-            stretch: [0, 0, 1.1, 0],
+            stretch: [0, 0, 1.05, 0],
             paint: '#6a78b8',
+            doorStyle: 'long',
+            // Dark boards close the lane between this gable and the next street.
+            fences: [['fence', [5.3, 1.2], [8.05, 1.2], 1.9, '#3a3d3c']],
             roofLights: [0.16, 0.74],
             stack: 'right',
             stackWall: clean,
@@ -259,7 +283,7 @@ export default {
           'R',
           {
             wall: grey,
-            stretch: [0, 0, 0.5, 0],
+            stretch: [0, 0, 0.4, 0],
             lintel: 'render:#d2c4a6',
             sill: '#cfc3a8',
             reveals: '#c9b895',
@@ -283,7 +307,7 @@ export default {
           {
             ...two(0.66, 0.24, 0.7),
             wall: dark,
-            stretch: [0, 0, 0.5, 0],
+            stretch: [0, 0, 0.4, 0],
             plinth: 'render:#55524b',
             paint: '#b9cfd6',
             pipe: '#e6e3da',
@@ -307,9 +331,9 @@ export default {
           'L',
           {
             wall: dark,
-            stretch: [0, 0, 0.2, 0],
+            stretch: [0, 0, 0.4, 0],
             paint: '#e3c22e',
-            doorStyle: 'fan',
+            doorStyle: 'panel',
             lower: [[0.68, 1.6, 3]],
             upperWindows: [
               [0.24, 0.85, 1],
@@ -326,7 +350,7 @@ export default {
           {
             ...one(0.68),
             wall: worn,
-            stretch: [0, 0, 0.5, 0],
+            stretch: [0, 0, 0.4, 0],
             paint: '#3d5245',
             loft: ['box'],
             outrigger: left(0, 1.2),
@@ -338,7 +362,7 @@ export default {
           {
             ...one(0.68),
             wall: worn,
-            stretch: [0, 0, 0.5, 0],
+            stretch: [0, 0, 0.4, 0],
             paint: '#e4e1d8',
             loft: ['box'],
             stack: 'none',
@@ -378,6 +402,7 @@ export default {
       eaves: 5.3,
       ridge: 7.45,
       wall: worn,
+      stretch: [0, 0, 0.2, 0],
       heads: [2.4, 4.92],
       ...two(0.68, 0.24, 0.72),
       homes: [
@@ -387,7 +412,6 @@ export default {
           'L',
           {
             paint: '#e4e1d8',
-            stretch: [0, 0, 0.2, 0],
             stack: 'none',
             outrigger: [left(2.8), right(0, 0.8)],
           },
@@ -412,9 +436,8 @@ export default {
           {
             ...two(0.62, 0.3, 0.74, 0.9),
             wall: dark,
-            stretch: [0, 0, 0.5, 0],
+            stretch: [0, 0, 0.25, 0],
             paint: '#7fa3c4',
-            doorStyle: 'half',
             roofLights: [0.3, 0.66],
             stack: 'left',
             outrigger: left(2.8),
@@ -426,7 +449,7 @@ export default {
           {
             ...two(0.64, 0.24, 0.72, 0.9),
             wall: worn,
-            stretch: [0, 0, 0.2, 0],
+            stretch: [0, 0, 0.25, 0],
             paint: '#26282a',
             stack: 'left',
             outrigger: left(2.5),
@@ -450,6 +473,7 @@ export default {
           {
             ...two(0.6, 0.22, 0.74, 0.88),
             wall: clean,
+            stretch: [0, 0, 0.25, 0],
             upperArch: 'gauged',
             upperLintel: 'gault:#b89a66',
             reveals: undefined,
@@ -475,14 +499,24 @@ export default {
           'L',
           {
             ...two(0.68, 0.24, 0.72, 0.8),
-            stretch: [0, 0, 0.5, 0],
+            stretch: [0, 0, 0.25, 0],
             ridge: 8.1,
             paint: '#e4e1d8',
             stack: 'none',
             outrigger: right(2.8),
           },
         ],
-        ['w52114059', 'R', { ...two(0.68, 0.24, 0.72), paint: '#3a4f63', stack: 'left', outrigger: left(3.5) }],
+        [
+          'w52114059',
+          'R',
+          {
+            ...two(0.68, 0.24, 0.72),
+            stretch: [0, 0, 0.25, 0],
+            paint: '#3a4f63',
+            stack: 'left',
+            outrigger: left(3.5),
+          },
+        ],
       ],
     },
     {
@@ -506,11 +540,25 @@ export default {
           'L',
           { ...two(0.68, 0.24, 0.72), paint: '#3d5245', stack: 'none', outrigger: { side: 'both', two: 5.2 } },
         ],
-        ['w52114055', 'R', { ...one(0.7, 0.86, 0.8), paint: '#2f4356', stack: 'left', outrigger: false }],
-        ['w52114057', 'L', { ...one(0.7, 0.8, 0.78), paint: '#5b3a2f', stack: 'right', outrigger: { side: 'both', two: 5.8 } }],
+        [
+          'w52114055',
+          'R',
+          { setBack: 0.45, ...one(0.7, 0.86, 0.8), paint: '#2f4356', stack: 'left', outrigger: false },
+        ],
+        [
+          'w52114057',
+          'L',
+          {
+            setBack: 0.9,
+            ...one(0.7, 0.8, 0.78),
+            paint: '#5b3a2f',
+            stack: 'right',
+            outrigger: { side: 'both', two: 5.8 },
+          },
+        ],
       ],
     },
-    // 1a stands alone: a group of sashes in a cream surround below, one window above.
+    // 1a ends the row: a group of sashes in a cream surround below, one window above.
     {
       type: 'lintelRow',
       ...gwydir,
@@ -544,6 +592,7 @@ export default {
       eaves: 5.3,
       ridge: 6.9,
       wall: 'render:#e8e6de',
+      cover: 'slate:#6d7178',
       frame: '#3b3f42',
       garden: 'paved',
       stack: 'none',
@@ -563,17 +612,45 @@ export default {
           'R',
           {
             ...two(0.68, 0.24, 0.72, 0.8),
-            stretch: [0, 0, 1, 0],
+            stretch: [0, 0, 0.5, 0],
             paint: '#2f4a3f',
             stack: 'left',
             walls: { left: { lower: [], upper: [] } },
             outrigger: right(0, 1.2),
           },
         ],
-        ['w52115105', 'L', { ...one(0.68), stretch: [0, 0, 0.8, 0], paint: '#6c2a2a', stack: 'none', outrigger: left(0, 1.2) }],
-        ['w52115104', 'R', { ...two(0.68, 0.24, 0.72, 0.8), stretch: [0, 0, 0.5, 0], paint: '#33475c', stack: 'left', outrigger: right(0, 1.2) }],
-        ['w52115103', 'L', { ...one(0.68), stretch: [0, 0, 0.5, 0], paint: '#e4e1d8', stack: 'none', outrigger: false }],
-        ['w52115102', 'R', { ...two(0.68, 0.24, 0.72, 0.78), paint: '#46604f', stack: 'both', outrigger: false }],
+        [
+          'w52115105',
+          'L',
+          { ...one(0.68), stretch: [0, 0, 0.5, 0], paint: '#6c2a2a', stack: 'none', outrigger: left(0, 1.2) },
+        ],
+        [
+          'w52115104',
+          'R',
+          {
+            ...two(0.68, 0.24, 0.72, 0.8),
+            stretch: [0, 0, 0.5, 0],
+            paint: '#33475c',
+            stack: 'left',
+            outrigger: right(0, 1.2),
+          },
+        ],
+        [
+          'w52115103',
+          'L',
+          { ...one(0.68), stretch: [0, 0, 0.5, 0], paint: '#e4e1d8', stack: 'none', outrigger: false },
+        ],
+        [
+          'w52115102',
+          'R',
+          {
+            ...two(0.68, 0.24, 0.72, 0.78),
+            stretch: [0, 0, 0.5, 0],
+            paint: '#46604f',
+            stack: 'both',
+            outrigger: false,
+          },
+        ],
       ],
     },
     // A narrow passage parts this taller build from the row.
