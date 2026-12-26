@@ -8,6 +8,7 @@ import { at, yaw } from '../timberWorksPlan'
 import { masonry, noWaiting, palings, rails } from '../yardParts'
 import { offset } from '../yardPlan'
 import {
+  bank,
   beds,
   benches,
   bin,
@@ -271,6 +272,7 @@ export default {
     kerb(k, [street(4), street(187.4)], 0.015)
     yield
     pave(k, onMap(green), -0.004, 'grass:#86ab5e')
+    pave(k, bank.map(([s, r]) => offset(eastStreet, s, r)), -0.012, 'grass:#78a556') // prettier-ignore
     // The way from one play area to the other.
     pave(k, onMap([[14.5, 54.6], [21.4, 54.6], [20.6, 56.4], [14, 56.4]]), -0.038, 'asphalt:#aaa69d') // prettier-ignore
     // Bands of the play areas, each a little over the one below.

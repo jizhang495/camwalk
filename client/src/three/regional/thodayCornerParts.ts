@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import type { Kit } from '../kit'
+import { terrain, type Kit } from '../kit'
 import { archBricks, ground, type Item } from './catharineParts'
 import { board, lights, room, sash, sill } from './gwydirParts'
 import { dim, sheet, type Coat } from './homeFinish'
@@ -303,5 +303,13 @@ export function shopLeaf(k: Kit, x: number, low: number, w: number, h: number, z
 
 /** Slab paving from the walls to under the public pavement. The fronts turn a little from house to house. */
 export function slabs(k: Kit, width: number, out: number, from = -0.3) {
-  ground(k, 0.012, 'pavement:#bfbab0', [from, 0], [width + 0.3, 0], [width + 0.3, out], [from, out])
+  const [to, finish] = [width + 0.3, 'pavement:#bfbab0']
+  ground(k, 0.012, finish, [from, 0], [to, 0], [to, out], [from, out])
+  if (k.scope === 'building') return
+  // The edge falls to the pavement where that comes down to the road.
+  terrain(k, () => {
+    const [low, end] = [-0.04, out + 0.4]
+    k.tri([from, 0.012, out], [to, low, end], [to, 0.012, out], finish)
+    k.tri([from, 0.012, out], [from, low, end], [to, low, end], finish)
+  })
 }

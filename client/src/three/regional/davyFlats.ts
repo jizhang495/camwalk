@@ -779,8 +779,8 @@ const yards: Record<Side, [from: number, to: number, near: number, far: number]>
 /** Service road, its parking strip, kerbs, rails, lamps and trees. */
 function green(k: Kit) {
   const inner = besideLine(loop, -lane),
-    // The bays overlap the lane, so that no grass shows between them.
-    seam = besideLine(loop, 0.15 - lane),
+    // The bay is level with the road and laps over its edge.
+    joint = besideLine(loop, 0.05 - lane),
     out = besideLine(loop, -lane - bay)
   const cut = (line: Vec2[], i: number, t: number): Vec2 => [
     line[i][0] + (line[i + 1][0] - line[i][0]) * t,
@@ -791,7 +791,7 @@ function green(k: Kit) {
     to = 5
   for (let i = from; i <= to; i++) {
     const [s, e] = [0, i === to ? 0.9 : 1]
-    pave(k, [cut(seam, i, s), cut(seam, i, e), cut(out, i, e), cut(out, i, s)], 0.014, tar)
+    pave(k, [cut(joint, i, s), cut(joint, i, e), cut(out, i, e), cut(out, i, s)], -0.014, tar)
   }
   const strip = [...out.slice(from, to + 1), cut(out, to, 0.9)]
   kerb(k, [cut(inner, from, 0), ...strip, cut(inner, to, 0.9)])
