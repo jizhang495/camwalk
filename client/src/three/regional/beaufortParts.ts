@@ -9,7 +9,7 @@ import { pitch, plate, rect, wall, type Point } from './magdaleneRiver'
 // caps and brown tiled roofs. Work in wall space, with +Z outdoors and Y above the shared datum.
 // Storeys are scaled from the river view of 6 April 2000, ±0.15 m:
 // https://cambridge2000.com/cambridge2000/html/0004/P4060545.html
-export const buff = 'stock:#ffece2',
+export const buff = 'stock:#ffefe2',
   band = 'portland:#f1e4c8',
   lead = 'matte:#7f8689',
   brown = 'matte:#664a3a',
@@ -316,7 +316,8 @@ export function riverBase(
 export function eave(k: Kit, l: number, r: number, z: number, edge: number, y: number) {
   const m = (l + r) / 2,
     w = r - l
-  k.box(m, y - 0.03, (z + edge) / 2, w, 0.05, Math.abs(edge - z), dark)
+  // The boards start inside the wall.
+  k.box(m, y - 0.03, (z + edge) / 2 - 0.02, w, 0.05, edge - z + 0.04, dark)
   k.box(m, y - 0.01, edge, w, 0.13, 0.12, gutter)
 }
 

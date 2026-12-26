@@ -13,6 +13,7 @@ import {
   glazing,
   gutter,
   landings,
+  lead,
   laneSlope,
   pipe,
   riverBase,
@@ -272,9 +273,14 @@ export function middle(k: Kit, site: Feature) {
 
     // South wall over the roof of the lower block, under a hip.
     side(9, (w) => {
-      plate(k, rect(-w / 2, 7.4, w / 2, y0 - 0.05), [], buff)
-      k.box(0, y0 - 0.2, 0.01, w, 0.3, 0.1, band)
-      eave(k, -w / 2, w / 2, 0, 0.36, y0 - 0.02)
+      // It ends at the open gallery, whose own side stands further out.
+      const end = w / 2 - 1.62
+      plate(k, rect(-w / 2, 7.4, end, y0 - 0.05), [], buff)
+      k.box((end - w / 2) / 2, y0 - 0.2, 0.01, end + w / 2, 0.3, 0.1, band)
+      eave(k, -w / 2, end + 1.1, 0, 0.36, y0 - 0.02)
+      k.box(end + 0.76, (y0 + 7.2) / 2, gap + 0.02, 1.56, y0 - 7.4, 0.06, buff)
+      k.box(end + 0.76, y0 - 0.12, gap / 2 + 0.02, 1.56, 0.05, gap, lead)
+      k.box(end + 0.01, (y0 + 7.2) / 2, gap / 2, 0.06, y0 - 7.4, gap, buff)
     })
 
     const e = [p[0], p[2], p[4], p[6]].map((q) => q[1])
