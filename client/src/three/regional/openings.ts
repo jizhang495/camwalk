@@ -38,6 +38,7 @@ import { criminology, criminologyRing, teachingCeilings } from './teachingPlan'
 import { cafeRing, greenhalghRing } from './wesleyRangesPlan'
 import { unionId, unionRing } from './unionPlan'
 import { championId, championRing } from './kingStreetPlan'
+import { almsId, almsRing, runId, runRing } from './kingStreetEastPlan'
 import { churchRing } from './stMartinPlan'
 import { drumRing, toilets } from './commonToiletsPlan'
 import { westRoadRings } from './westRoadHousesPlan'
@@ -153,6 +154,9 @@ openRings.set(unionId, unionRing)
 for (const [id, walls] of passageRings) openRings.set(id, walls)
 // The corner door of the Champion of the Thames stands back under the first floor.
 openRings.set(championId, championRing(points(championId)))
+// The doors of the King Street Run stand in a porch. The gable of Jakenett's Almshouses is straight.
+openRings.set(runId, runRing(points(runId)))
+openRings.set(almsId, almsRing)
 // St Martin's Church is narrower than its outline, and its main doors stand in a recess.
 openRings.set('w165213144', churchRing)
 // The rounded house at 35 New Square stands outside the mapped line, and the
