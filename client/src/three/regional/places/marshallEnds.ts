@@ -2,6 +2,7 @@ import type { Vec2 } from '../../../geo'
 import { absolute, terrain, type Kit } from '../../kit'
 import type { Place } from '../placePainters'
 import { alongParts, gardenWall, hedge, lampColumn, pave, shrub } from '../placeParts'
+import { doubleYellows } from '../residentialLines'
 import {
   column,
   high,
@@ -111,6 +112,9 @@ function* fence(k: Kit, line: Vec2[], height: number, step = false) {
 
 export default {
   *paint(k) {
+    // At Hills Road, estimate a pair of thin lines on each side
+    // from beyond the crossing to the end of the gable.
+    doubleYellows(k, 'w4235902', [0, 10.6], [0, 42.06])
     flutedLamp(k)
     lampColumn(k, ...southLamp, yaw - Math.atan2(2.89, 12) + Math.PI, 5.63)
     // The 10–20 cm strip between the asphalt and the north return is

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { terrainHeight } from '@camwalk/shared'
+import RAPIER from '@dimforge/rapier3d-compat'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import {
@@ -10,8 +11,18 @@ import {
   resolveWaypoint,
   walkingOptions,
 } from '../../client/src/geo/walkingRoute'
+import { cityCollision } from '../../client/src/three/CitySurface'
 import { foundationLevel } from '../../client/src/three/foundations'
 import { Kit } from '../../client/src/three/kit'
+import { halfHeight, pedestrian, radius } from '../../client/src/three/motor'
+import {
+  atChapel,
+  atLodge,
+  chapelRamp,
+  lodgeColumns,
+  lodgeOpening,
+  stEdmundsFloors,
+} from '../../client/src/three/regional/stEdmundsAccess'
 import {
   axis,
   floor,
@@ -33,6 +44,7 @@ import {
   yew,
 } from '../../client/src/three/regional/stEdmundsPlan'
 import { nearest, regionalFurniture, streetClear } from '../../client/src/three/streetPlan'
+import { regionalFloor, walkHeight } from '../../client/src/three/walkHeight'
 
 const way = (id: string) => region.roads.find((f) => f.id === id)!
 const walkable = ([x, z]: Vec2) => streetClear(x, z, 0.32)
@@ -80,9 +92,10 @@ test('The college paths stay open past the furniture, planting and chapel steps'
   }
 })
 
-test('Visitors can stand at the foot of the chapel steps and at both college signs', () => {
+test('Visitors can stand at the foot and head of the chapel steps and at both college signs', () => {
   assert.ok(walkable([-607.64, -984.4]))
-  assert.equal(walkable([-606.3, -987]), false)
+  assert.ok(walkable([-606.3, -987]))
+  assert.equal(walkable(atChapel([axis, porchFace])), false)
   for (const p of [welcomeSign.centre, ...fingerposts.map(([p]) => p)]) {
     const ring = Array.from({ length: 12 }, (_, i): Vec2 => {
       const t = (i * Math.PI) / 6
@@ -104,19 +117,32 @@ test('The outside stair, stair block and low court wall stop a walker without cl
   assert.ok(walkable([-547.9, -1010.3]))
 })
 
-test('The chapel step and ramp guards follow the terrace that is drawn', () => {
+test('The chapel floor and ramp walls follow the terrace that is drawn', () => {
   // The terrace is modelled along the college grid from this corner.
   const world = ([x, z]: Vec2): Vec2 => [-605.3 + 0.946 * x - 0.324 * z, -1010 + 0.324 * x + 0.946 * z]
   const guards = collegeGuards.filter((g) => g.id.startsWith('st-edmunds-chapel-'))
   const base = foundationLevel(region.buildings.find((b) => b.id === 'w147318813')!)
-  const steps = guards.filter((g) => g.id.includes('-step-'))
-  for (const g of steps) assert.ok(Math.abs(terrainHeight(...g.centre) + g.height - base - floor) < 0.01, g.id)
+  const steps = stEdmundsFloors.filter((f) => f.way === 'w147318854')
+  for (const x of [-2, -1, 0, 1, 2]) {
+    const landing = world([axis + x, porchFace + 1])
+    assert.ok(Math.abs(regionalFloor(...landing)! - base - floor) < 0.01, landing.join())
+  }
   const [a, b] = treads.at(-1)!
-  // The outermost strip has almost no depth, so compare the other corners.
-  const corners = steps.flatMap((g) => g.points)
-  for (const t of [0, 1, 2, 3, 5, 6, 7, 8].map((i) => (i * Math.PI) / 8)) {
+  const corners = steps.flatMap((g) => g.corners)
+  for (const t of [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (i * Math.PI) / 8)) {
     const p = world([axis + a * Math.cos(t), porchFace + b * Math.sin(t)])
-    assert.ok(Math.min(...corners.map((c) => Math.hypot(c[0] - p[0], c[1] - p[1]))) < 0.05, p.join())
+    assert.ok(Math.min(...corners.map((c) => Math.hypot(c[0] - p[0], c[2] - p[1]))) < 0.05, p.join())
+  }
+  for (const x of [-1.62, -0.93, 1.62]) assert.equal(walkable(world([axis + x, porchFace + 0.2])), false)
+  // Match the cap heights at the centre of each tread and meet the drive at the ramp foot.
+  for (const [i, [, depth]] of treads.entries()) {
+    const p = atChapel([axis, porchFace + depth - 0.165])
+    assert.ok(Math.abs(regionalFloor(...p)! - (base + floor - 0.145 * i)) < 0.01, p.join())
+  }
+  for (const [x, y, z] of chapelRamp.slice(3, 5)) {
+    const p = atChapel([x, z])
+    assert.ok(Math.abs(regionalFloor(...p)! - (base + y)) < 0.005, p.join())
+    assert.ok(Math.abs(terrainHeight(...p) - (base + y)) < 0.005, p.join())
   }
   // Both ramp walls need a guard along their whole length.
   for (const line of [rampFront, rampBack])
@@ -130,6 +156,100 @@ test('The chapel step and ramp guards follow the terrace that is drawn', () => {
         )
       }
     })
+})
+
+test('The tower porch has an open apron between the six columns and a solid door behind it', () => {
+  const building = region.buildings.find((b) => b.id === 'w60375445')!
+  const base = foundationLevel(building)
+  const resurvey = [...building.points]
+  resurvey[4] = [resurvey[4][0] + 1, resurvey[4][1]]
+  assert.equal(lodgeOpening(resurvey), undefined)
+  assert.equal(lodgeColumns.length, 6)
+  for (const p of lodgeColumns) assert.equal(walkable(atLodge(p)), false)
+  for (const z of [35.7, 37.9, 40.35]) {
+    assert.equal(walkable(atLodge([57.6, z])), false)
+    for (const x of [58.25, 59.6]) {
+      const p = atLodge([x, z])
+      assert.ok(walkable(p), p.join())
+      assert.ok(Math.abs(regionalFloor(...p)! - base) < 0.005, p.join())
+    }
+  }
+})
+
+test('People walk under the tower, up the chapel flight and along its ramp in both directions', async () => {
+  await RAPIER.init()
+  const world = new RAPIER.World({ x: 0, y: -20, z: 0 })
+  const motor = pedestrian(world)
+  try {
+    cityCollision().attach(world, RAPIER)
+    const body = world.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased())
+    const capsule = world.createCollider(RAPIER.ColliderDesc.capsule(halfHeight, radius), body)
+    world.step()
+    // The ceiling and its two lanterns stop a jumping walker and the camera.
+    for (const side of [-1.75, 0, 1.75]) {
+      const [x, z] = atLodge([59.8, 37.9 + side])
+      const ray = new RAPIER.Ray({ x, y: walkHeight(x, z) + 1, z }, { x: 0, y: 1, z: 0 })
+      const hit = world.castRay(ray, 3, true)
+      assert.ok(hit && Math.abs(hit.timeOfImpact + 1 - (side ? 2.26 : 2.8)) < 0.01, 'Porch roof at ' + [x, z])
+    }
+    const lodge = atLodge([58.25, 37.9])
+    const chapel = atChapel([axis, porchFace + 0.55])
+    const ramp = [
+      atChapel([17.4, 15.87]),
+      atChapel([16.1, 16.01]),
+      atChapel([11.2, 18.71]),
+      atChapel([9.35, 19.36]),
+      atChapel([8.67, 20.1]),
+      atChapel([8.62, 21.15]),
+      atChapel([axis, porchFace + 1.02]),
+      chapel,
+    ]
+    const approaches = [
+      [atLodge([65.2, 37.9]), lodge],
+      [atLodge([63.1, 33.9]), lodge],
+      [atLodge([63.1, 41.9]), lodge],
+      ...[-3.6, 0, 3.6].map((x) => [atChapel([axis + x, porchFace + 3.9]), chapel]),
+      ramp,
+    ]
+    for (const approach of approaches)
+      for (const [start, ...stops] of [approach, [...approach].reverse()]) {
+        const p = { x: start[0], z: start[1], y: walkHeight(...start), yaw: 0, pitch: 0 }
+        motor.place(body, p)
+        world.step()
+        for (const [x, z] of stops) {
+          for (let i = 0; ; i++) {
+            const dx = x - p.x,
+              dz = z - p.z,
+              d = Math.hypot(dx, dz)
+            if (d < 0.06) break
+            assert.ok(i < 180, 'Stuck from ' + start + ' at ' + [p.x, p.z])
+            motor.move(body, capsule, p, (4 * dx) / d, (4 * dz) / d, false)
+            world.step()
+            const gap = p.y - walkHeight(p.x, p.z)
+            // A capsule lifts before its centre reaches a riser. The ramp has no risers.
+            const maxGap = approach === ramp ? 0.04 : 0.27
+            assert.ok(gap > -0.04 && gap < maxGap, 'Off the flight or ramp at ' + [p.x, p.z, gap])
+            assert.ok(streetClear(p.x, p.z, radius), 'Walk crossed a guard at ' + [p.x, p.z])
+          }
+        }
+        const end = stops.at(-1)!
+        assert.ok(Math.abs(p.y - walkHeight(...end)) < 0.04, 'Wrong level at ' + end)
+        // Keep pressing towards the closed doors. Neither building admits a walker.
+        if (end === chapel || end === lodge) {
+          const door = end === chapel ? atChapel([axis, porchFace]) : atLodge([57.6, 37.9])
+          const ux = (door[0] - end[0]) / distance(door, end),
+            uz = (door[1] - end[1]) / distance(door, end)
+          for (let i = 0; i < 60; i++) {
+            motor.move(body, capsule, p, 8 * ux, 8 * uz, i === 5 && 'variable')
+            world.step()
+            assert.ok((door[0] - p.x) * ux + (door[1] - p.z) * uz > 0.26, 'Passed the door at ' + door)
+          }
+        }
+      }
+  } finally {
+    motor.dispose()
+    world.free()
+  }
 })
 
 const square = ([x, z]: Vec2, r: number): Vec2[] => [

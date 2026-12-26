@@ -10,11 +10,21 @@
       "name": "Whole front",
       "source": "https://www.geograph.org.uk/photo/6535877",
       "windows": "Two tall dark windows under a grey awning on each side of the colonnade, and an oval window in the gable."
+    },
+    {
+      "name": "Former outpatients’ block",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126031",
+      "windows": "The 2018 history of the hospital places the outpatients’ block at the south side of the forecourt facing Trumpington Street. It dates the block to about 1920 and the extension to 1931."
+    },
+    {
+      "name": "Browns Cambridge",
+      "address": "23 Trumpington Street, Cambridge",
+      "source": "https://www.browns-restaurants.co.uk/restaurants/eastofengland/cambridge"
     }
   ],
   "issues": [
     "The sides, the rear range, the back wall of the court and the clerestory windows are estimates.",
     "The court is closed to walkers, like every mapped outline."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

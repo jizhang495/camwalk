@@ -7,7 +7,17 @@ import { black, facade, joinery, leanTo, patch, tile, type Door, type Light } fr
 import { parkedCar } from '../parking'
 import type { Place } from '../placePainters'
 import { along, hedge, pave, pitched, sheet, shrub, threshold, walls, type P3 } from '../placeParts'
-import { cars, evergreens, fence, front, hedges, van } from './plans/argyleCooperative'
+import {
+  bayEnds,
+  cars,
+  carScale,
+  evergreens,
+  fence,
+  front,
+  gardenDoors,
+  hedges,
+  van,
+} from './plans/argyleCooperative'
 import { beyond } from './plans/geldartTerrace'
 
 // Argyle Street Housing Co-operative, north of Fletcher's Terrace, and the bank of
@@ -80,7 +90,7 @@ function longRange(k: Kit, site: Feature) {
         (x) => threshold(k, site, face, x)
       )
     const bay = (w - step) / 4
-    const at = [3, 9].map((u, j) => ({ window: u + (j ? -1.9 : 1.6), door: u + (j ? 1.1 : -0.35) })),
+    const at = gardenDoors.map((door, j) => ({ window: j ? 7.1 : 4.6, door })),
       tall = [0, 1, 2, 3].map((j) => ({ window: step + (j + 0.32) * bay, door: step + (j + 0.76) * bay }))
     const door = (u: number, j: number): Door => ({
       x: from(u),
@@ -331,7 +341,7 @@ const place: Place = {
         Array.from({ length: Math.round((to - from) / step) + 1 }, (_, i) => spot(loop, from + i * step, -4.4))
     pave(
       k,
-      [front(12.6, 0), front(12.6, 4.15), front(27.2, 4.15), front(29.62, 1.4), front(29.62, 0)],
+      [front(12.6, 0), front(12.6, 4.15), front(28.5, 4.22), front(29.62, 1.4), front(29.62, 0)],
       -0.006,
       apron
     )
@@ -352,7 +362,7 @@ const place: Place = {
     )
     yield
     // Paths through the front gardens
-    for (const s of [2.65, 8.75])
+    for (const s of gardenDoors)
       pave(
         k,
         [front(s - 0.55, 0), front(s - 0.55, 4.15), front(s + 0.55, 4.15), front(s + 0.55, 0)],
@@ -378,8 +388,8 @@ const place: Place = {
     yield
     // Bays of the forecourt and the give-way line on Argyle Street
     terrain(k, () => {
-      for (const s of [13, 18.25, 23.55, 28.8]) {
-        const [a, b] = [front(s, 1.1), front(s, 3.2)]
+      for (const s of bayEnds) {
+        const [a, b] = [front(s, 1.9), front(s, 4)]
         k.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, yawOf(a, b), () =>
           k.box(0, -0.003, 0, 2.1, 0.004, 0.08, 'marking:#dedcd2')
         )
@@ -399,7 +409,7 @@ const place: Place = {
       hedge(k, line, 1.1, 0.6)
       yield
     }
-    for (const [i, s] of [4.4, 6.6, 10.6].entries())
+    for (const [i, s] of [4.4, 6.6, 8.35].entries())
       shrub(k, ...front(s, 1.1), 1 + i * 0.15, ['#5f7f45', '#7b8a4c', '#4f6f43'][i])
     yield
     for (const [centre, [u, v], paint] of cars) {
@@ -409,7 +419,7 @@ const place: Place = {
         centre,
         yaw: Math.atan2(u, v),
         paint,
-        scale: paint % 3 ? 0.96 : 1,
+        scale: carScale(paint),
         height: paint % 2 ? 1.05 : 0.98,
       })
       yield

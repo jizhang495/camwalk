@@ -3,8 +3,22 @@
     {
       "name": "Downing College Chapel",
       "address": "Downing College, Regent Street, Cambridge",
-      "source": "https://www.dow.cam.ac.uk/about/downing-college-history/downing-college-timeline",
-      "windows": "Six unfluted Ionic columns on three steps, a plain pediment, double door with an arched leaded window above it, and two storeys of small white sashes on both sides. Photographs of 27 June 2000, 14 March 2024 and 29 July 2026."
+      "source": "https://dow.cam.ac.uk/about/downing-college-history/downing-college-timeline",
+      "windows": "The college dates work on the chapel by Alex Scott and V Helbing to 1950 and its dedication to 29 June 1953."
+    },
+    {
+      "name": "Chapel from the main court, 27 June 2000",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6271560.html"
+    },
+    {
+      "name": "Quadrangle and chapel, 14 March 2024",
+      "source": "https://commons.wikimedia.org/wiki/File:Downing_College_-_quadrangle_and_chapel.jpg",
+      "windows": "Small white sashes flank the portico on two levels."
+    },
+    {
+      "name": "Chapel portico, 29 July 2026",
+      "source": "https://commons.wikimedia.org/wiki/File:Downing_College_Chapel,_Cambridge_(front_view).jpg",
+      "windows": "Six unfluted Ionic columns stand on three steps. An arched leaded window sits above the double doors."
     }
   ],
   "issues": [
@@ -12,5 +26,5 @@
     "The mapped outlines lie 6 to 8 m north of the surveyed roofs here. The model keeps the outline.",
     "The sides of the nave and the apse are estimated. No photograph of them was found."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

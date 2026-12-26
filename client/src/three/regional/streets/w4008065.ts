@@ -63,14 +63,19 @@ const wingHouses = {
 export default {
   tarmac: true,
   footway: 1.85,
-  // The pair of cycle links arrive on the outer side of the bend.
+  // Mariner's Way towards Capstan Close, October 2015. Estimate the lamp
+  // by the entrance on the short kerb beyond the drive of w131419448.
+  // https://www.google.com/maps/@?api=1&map_action=pano&pano=5YNJYK7uYdCBFtyaXCmvMw&heading=64.18&pitch=-6.30&fov=90
   posts: [
-    [1, 1, 10.7, 'lamp'],
+    [1, -1, 8.7, 'lamp'],
     [3, 1, 26.8, 'lamp'],
     [7, -1, 20.6, 'lamp'],
   ],
+  // The pair of cycle links arrive on the outer side of the bend.
   verges: [
-    [1, 1, 13.5, 18.6, 6.4],
+    // The verge and garden share a 9–10 m canopy. See marinerBend
+    // for the December 2019 EA survey. The species is estimated.
+    [1, 1, 13.5, 18.6, 9],
     [7, -1, 6.5, 13.6, 7.4],
     [7, 1, 14.5, 24.5, 8.2],
   ],

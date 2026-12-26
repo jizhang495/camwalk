@@ -7,7 +7,17 @@ import type { StreetStudy } from '../streetStudies'
 // are inferred. The college block opposite is in the Histon Linden place.
 // https://docs.planning.org.uk/20260106/179/T7GSUNDXHUQ00/2t740z5qgo0h201a.pdf#page=4
 // https://democracy.cambridge.gov.uk/documents/s18073/121576FUL%20-%20Report.pdf#page=21
+//
+// Looking east in October 2024. Narrow walks along the asphalt lane,
+// red and pale timber fronts and tall planting beside the rendered pairs.
+// The walk finish and which homes have each stain are estimates. Follow
+// the existing gate lines and leave the three-metre drives open.
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=Zaa4Ek_-8_9egpTB6OC6fw&heading=102.28&pitch=-6.30&fov=90
+const red = '#994f3d'
+const pale = '#c7ac85'
+
 export default {
+  tarmac: true,
   homes: [
     // Both runs keep the hedge line back from the surfaced edge (4.7 m
     // from the centre of the close). The westernmost drive is on a bend.
@@ -66,9 +76,36 @@ export default {
       ],
       homes: [
         ['w169224327', 'L', { edge: 5, paint: '#34434b', garden: 'wall' }],
-        ['w175257292', 'R', { wall: 'render:#e6dbca', paint: '#813931', drive: 'front', paving: 'block' }],
+        [
+          'w175257292',
+          'R',
+          {
+            wall: 'render:#e6dbca',
+            paint: '#813931',
+            drive: 'front',
+            paving: 'block',
+            garden: 'open',
+            fences: [
+              ['fence', [0.05, -5.46], [3.11, -5.51], 1.04, pale],
+              ['hedge', [0.26, -5.21], [0.26, -0.9], 1.27],
+            ],
+          },
+        ],
         ['w169224331', 'L', { edge: 5, paint: '#494535', garden: 'beds' }],
-        ['w175257298', 'R', { wall: 'painted:#ded6c4', paint: '#34534f' }],
+        [
+          'w175257298',
+          'R',
+          {
+            wall: 'painted:#ded6c4',
+            paint: '#34534f',
+            garden: 'open',
+            fences: [
+              ['fence', [0.05, -7.29], [3.81, -7.35], 1.07, red],
+              ['fence', [4.88, -7.37], [6.56, -7.4], 1.07, red],
+              ['hedge', [0.26, -7.04], [0.26, -0.9], 1.49],
+            ],
+          },
+        ],
         ['w169224343', 'L', { depth: 9.8, garden: 'picket', paint: '#723127' }],
         ['w175257303', 'R', { depth: 9.8, drive: 'front', garden: 'open', paving: 'flags' }],
       ],
@@ -119,7 +156,21 @@ export default {
         ['w587220136', 'L', { wall: 'render:#e5ded2', porch: 'glazed', paint: '#414452' }],
         ['w169224332', 'R', { garden: 'beds', drive: 'front', paving: 'block', paint: '#2c4340' }],
         ['w169224340', 'R', { depth: 10.6, eaves: 5.75, paint: '#843f30' }],
-        ['w175257297', 'L', { depth: 10.6, eaves: 5.75, garden: 'hedge', paint: '#4b504b' }],
+        [
+          'w175257297',
+          'L',
+          {
+            depth: 10.6,
+            eaves: 5.75,
+            paint: '#4b504b',
+            garden: 'open',
+            fences: [
+              ['fence', [-0.95, -6.68], [0.42, -6.67], 0.94, pale],
+              ['fence', [1.48, -6.67], [5.23, -6.66], 0.94, pale],
+              ['hedge', [-0.74, -6.42], [-0.74, -0.9], 1.38],
+            ],
+          },
+        ],
       ],
     },
     {
@@ -136,7 +187,20 @@ export default {
       garden: 'hedge',
       footway: 5.25,
       homes: [
-        ['w169224313', 'R', { garden: 'wall', paint: '#354444' }],
+        [
+          'w169224313',
+          'R',
+          {
+            wall: 'render:#d6c6af',
+            paint: '#354444',
+            garden: 'open',
+            fences: [
+              ['fence', [0.05, -7.48], [4.01, -7.57], 1.14, red],
+              ['fence', [5.08, -7.59], [6.36, -7.62], 1.14, red],
+              ['fence', [0.08, -7.4], [0.08, -0.9], 0.95, red],
+            ],
+          },
+        ],
         ['w175257296', 'L', { wall: 'painted:#e4decd', drive: 'front', paint: '#634539' }],
       ],
     },

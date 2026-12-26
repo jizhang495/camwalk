@@ -13,6 +13,9 @@ import type { BuildingDetail } from './types'
 //
 // Estimates: the spacing of struts, bars and glass blocks, all colours, and the walls towards the
 // sports centre. The flumes and the pools inside are left out.
+// The December 2026 map takes footway w4235422 under the rear wing. The passage towards Hughes
+// Hall is documented in April 2017. Its splay, soffit and the recessed screen at w1014426429 are estimates.
+// https://docs.planning.org.uk/20250924/179/T2OKTWDXKHT00/rrpgbvwnobqj52op.pdf#page=4
 export default {
   id: 'w3986794',
   name: 'Parkside Pools',

@@ -155,9 +155,12 @@ export default {
         ],
       },
     ],
-    // 1957 wing. The private archway at the join is not in the imported
-    // path network. Keep the boundary intact pending measured clearance.
+    // The private tunnel w148114078 is under Cavendish alongside edge 5.
+    // EA P_10771 (11 Dec 2019) shows a lower north link, a broad roof
+    // crown and a low strip on the lawn side of the 2017 conversion.
+    // Keep the glass on the mapped line to leave w148114020 clear.
     // https://www.homerton.cam.ac.uk/history-homerton-college
+    // https://www.cambridge2000.com/cambridge2000/html/2018/P41819705.html
     [
       'w148113996',
       'studentRooms',
@@ -165,10 +168,16 @@ export default {
         front: 6,
         eaves: 10.3,
         ridge: 12.2,
-        roof: 'gable',
+        roof: 'hip',
+        bars: [
+          { at: [3.8, 39.43, -0.05, 10.45], crown: 2.2 },
+          { at: [-0.1, 3.8, -0.05, 6.6], roof: 'flat', eaves: 7.15 },
+          { at: [-0.1, 3.8, 6.6, 10.45], roof: 'flat', eaves: 4.2 },
+        ],
         cover: 'plain:#72594b',
         parapet: 0,
         floors: 3,
+        canopy: 'none',
         wall: 'brick:#b27153',
         frame: '#e9e4d8',
         glazing: 'top',
@@ -177,11 +186,17 @@ export default {
           [3.58, 0.16, 'render:#dfd3bf'],
           [6.98, 0.13, 'render:#dfd3bf'],
         ],
+        // The ends of the private spurs w148114044 and w148114020
+        // project to 3.94 and 10.30 m along the east and west walls.
+        widths: {
+          1: [2.59, 2.7, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.23],
+          6: [3.8, 2.5, 2.45, 3.1, 3.4, 3.4, 3.4, 3.4, 3.4, 3.4, 3.4, 3.34],
+        },
         walls: {
           0: ['.ww.'],
-          1: ['wwWwwWwwWwww', 'wwWwwdwwWwww'],
+          1: ['wwWwwWwwWwww', 'wdWwwwwwWwww'],
           5: ['.'],
-          6: ['wwwwwgwwwwwW', 'wwwDwDwwwwwW'],
+          6: ['wwwwwgwwwwwW', 'wwXDXXXXXXXW'],
         },
         paths: false,
       },

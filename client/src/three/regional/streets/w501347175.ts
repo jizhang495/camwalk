@@ -36,7 +36,9 @@ const grid = {
   ],
 } satisfies BlockOptions
 
-const square = {
+// Block 2A shares this upper grid. Its recessed ground floor is in
+// places/eddingtonMarketLane.ts.
+export const square = {
   ...grid,
   floors: 5,
   ground: 4.4,
@@ -53,22 +55,6 @@ const square = {
 
 export default {
   blocks: [
-    // 2A at the north-east corner, with a tall shop base facing south.
-    [
-      'w501347103',
-      'cityFlats',
-      {
-        ...square,
-        eaves: 17.7,
-        front: 0,
-        walls: {
-          0: ['FPFFPFFPF', 'XXXXDXXXX'],
-          1: ['FPPFF', 'XXXLL'],
-          3: ['PFFPF', 'XXXXX'],
-        },
-        solar: 10,
-      },
-    ],
     // 2D. The short mapped walk w1153597166 passes through the south
     // range roughly 31.6 m from its west end. Keep an open bay right
     // through to paving w1153597163 and a higher range on Market Square.

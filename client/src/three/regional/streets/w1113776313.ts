@@ -37,23 +37,22 @@ export default {
   footway: 2.1,
   // Verge parking was discussed by the council on 13 December 2007.
   // https://democracy.cambridge.gov.uk/Data/West%20Central%20Area%20Committee/20071213/Agenda/2007-minutes-1213AREAW.pdf#page=6
-  // OSM records lighting. Grass lengths, birches and lamp positions
-  // are estimated between drives, clear of the junctions.
-  verges: [
-    [0, -1, 48, 52],
-    [0, -1, 87.25, 92, 6.1],
-    [0, -1, 107, 112],
-    [0, -1, 125.5, 130.5, 5.2],
-    [0, 1, 32, 36.5, 5.8],
-    [0, 1, 51, 55],
-    [0, 1, 82.5, 87],
-    [0, 1, 103, 108, 6.3],
-    [0, 1, 124, 128],
+  // April 2026, looking towards Oxford Road. Bays on the left, gables on the right.
+  // https://www.google.com/maps/@?api=1&map_action=pano&pano=oCRr1X4p8E9bnvgu4nCAUg&heading=131.94&pitch=-6.30&fov=90
+  // The lights are mapped only by tag. Their positions and the parked
+  // cars are estimates. See places/windsorVerges for the marked bays.
+  parking: [
+    [0, 10.7, -1.98, 6],
+    [0, 25, -1.95, 2],
+    [0, 31.25, -1.97, 1],
+    [0, 67, -1.98, 4],
+    [0, 109.4, -1.94, 3],
+    [0, 128.2, -1.94, 7],
   ],
   posts: [
     [0, -1, 13, 'lamp'],
     [0, -1, 50, 'lamp'],
-    [0, 1, 85, 'lamp'],
+    [0, 1, 83, 'lamp'],
     [0, -1, 109, 'lamp'],
     [0, 1, 126, 'lamp'],
   ],
@@ -189,7 +188,8 @@ export default {
       ridge: 8.35,
       depth: 9,
       quoins: false,
-      bay: { wide: 2.8, apron: red },
+      // The allocation of the gablets to these pairs is estimated.
+      bay: { wide: 2.8, apron: red, top: 'gable', gable: red },
       homes: [
         ['w161887786', 'R', { paint: '#294843', garden: 'privet', paving: 'concrete' }],
         ['w886042257', 'L', { edge: 3, paint: '#27334a', paving: 'block', rear: [2.5, 3.25, 'lean'] }],

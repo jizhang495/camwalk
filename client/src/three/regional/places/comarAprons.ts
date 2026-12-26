@@ -1,12 +1,28 @@
 import type { Place } from '../placePainters'
 import { pave } from '../placeParts'
 
-// Three entrances on the north wall of w486177984. The flags on
-// Comar Mews w486177983 stop just short of the eastern one. Paving
-// widths and finishes estimated from the 16 December map.
+// Comar Mews w486177983. Paving widths and finishes estimated from
+// the 16 December 2026 map and the steps in the two block plans.
 // https://www.deananddean.org.uk/projects/comar-mews/
 export default {
   *paint(k) {
+    // The south step of w172265147 faces the inside of the bend. Fit
+    // an estimated 1.68 m strip to the splayed back edge of the flags.
+    pave(
+      k,
+      [
+        [1730.12, 1893.79],
+        [1731.78, 1893.51],
+        [1732.02, 1894.94],
+        [1730.42, 1895.56],
+      ],
+      -0.027,
+      'flags:#cfc8ba'
+    )
+    yield
+
+    // The flags stop just short of the easternmost of the three
+    // entrances on the north wall of w486177984.
     pave(
       k,
       [

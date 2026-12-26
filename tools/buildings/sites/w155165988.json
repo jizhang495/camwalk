@@ -10,13 +10,23 @@
       "name": "Entrance drum and wing in daylight",
       "source": "https://www.cambridge2000.com/cambridge2000/html/0004/P4080652.html",
       "windows": "The 8 April 2000 view agrees and shows pale green panels in the feet of the stacked windows."
+    },
+    {
+      "name": "Former Kaetsu Building",
+      "source": "https://www.murrayedwards.cam.ac.uk/about-us/our-buildings",
+      "windows": "The college dates the opening to 1996, a year after Pearl House, and the change of name to May 2021."
+    },
+    {
+      "name": "Paula Browne House",
+      "source": "https://www.murrayedwards.cam.ac.uk/sites/default/files/2024-06/Murray%20Edwards%20College%20Annual%20Report%20Year%20Ended%2030%20June%202021%20signed.pdf#page=13",
+      "windows": "The annual report records completion of the purchase on 19 May 2021."
     }
   ],
   "issues": [
-    "The college bought the building in 2021 and renamed it. Lettering on the drum in older photographs is out of date and is left out. No later photograph of the wall was found.",
+    "The 2000 and 2004 views predate the change of name. The model omits the old lettering on the drum. No dated view confirms its replacement.",
     "Lidar of December 2019 puts the drum wall 12 to 13 m high under a raised round roof at 15 m. It also shows the closed first-floor bridge to Orchard Court, which the map omits.",
     "The map draws the fin as part of the outline, so the drum stands up to 1.4 m behind the outline on the south side.",
     "The north slot, the link, the west and south fronts of the wing, and the sides and piers of the bridge are estimates."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

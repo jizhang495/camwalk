@@ -15,9 +15,16 @@
       "name": "Cavendish Door",
       "source": "https://www.homerton.cam.ac.uk/sites/default/files/2025-02/homerton_site_plan_2025.pdf#page=1",
       "windows": "The college plan identifies the door on the lawn side. The south projection faces the steps on w148114015."
+    },
+    {
+      "name": "Queen’s Wing Archway",
+      "source": "https://www.openstreetmap.org/way/148114078",
+      "windows": "The college plan names the archway after the adjoining wing. In the 16 December 2026 OSM extract the passage lies under the south end of Cavendish, from the lawn path w148114004 to the service court w148114031. Its south side follows the shared wall with w148113996."
     }
   ],
   "issues": [
-    "The main range uses the regional 12.9–16.3 m survey. The tower position in the square east projection, parapet height, doorway details and elevations are estimates."
-  ]
+    "The main range uses the regional 12.9–16.3 m survey. The tower position in the square east projection, parapet height, doorway details and elevations are estimates.",
+    "The mapped private passage w148114078 measures about 8.6 m by 3.6 m in plan. Clear width, headroom and arch profile are unknown. The walk retains the solid boundary. The College directs visitors to the Porters’ Lodge in the Mary Allan Building, https://www.homerton.cam.ac.uk/contact/how-find-us."
+  ],
+  "lastVerified": "2026-12-26"
 }

@@ -24,6 +24,9 @@ export const low: [at: number, half: number, eaves: number, ridge: number][] = [
   [88, 2.7, 1.8, 3],
 ]
 export const front = 27.7
+// The projecting porch and round-headed doorway share the middle bay.
+export const tropicalCentre = 58.5
+export const porchHalfWidth = 2.9
 
 export default {
   bounds: [557, 1045, 645, 1083],
@@ -44,7 +47,7 @@ export default {
     ['corridor', block(10, 9, 91, 13), 4.4],
     ['teak', block(9.8, 12.8, 18.8, 26.6), 6.6],
     ['tropical', block(50, 13, 67, 25), 8],
-    ['tropical-porch', block(54.6, 25, 60.4, 28.3), 5],
+    ['tropical-porch', block(tropicalCentre - porchHalfWidth, 25, tropicalCentre + porchHalfWidth, 28.3), 5],
     ['sheds', block(58, 5, 76, 9), 2.4],
     ...low.map(([at, half, , ridge], i): [string, Quad, number] => [
       'low-' + i,

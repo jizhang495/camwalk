@@ -6,11 +6,18 @@ type Quad = [Vec2, Vec2, Vec2, Vec2]
 /** Metres along the long front from its south end, and out towards Argyle Street. */
 export const front = beyond([1649.2, 676.7], [1659.7, 649])
 
-/** Middle of each parked car, the way it points along its bay, and its paint. The last is a van. */
+// The porch posts at w133172076 reach 1 m into the forecourt. Estimate
+// three parallel bays farther out on the apron, leaving a continuous
+// 1.04 m footpath and gaps between the cars to reach it from Argyle Street.
+export const bayEnds = [13, 18.1, 23.3, 28.4]
+const bayCentre = (i: number) => front((bayEnds[i] + bayEnds[i + 1]) / 2, 2.95)
+export const carScale = (paint: number) => (paint % 3 ? 0.96 : 1)
+
+/** Middle of each parked car, the way it points along its bay, and its paint. */
 export const cars: [at: Vec2, along: Vec2, paint: number][] = [
-  [front(15.6, 2.15), [0.354, -0.935], 5],
-  [front(20.9, 2.15), [0.354, -0.935], 4],
-  [front(26.2, 2.15), [-0.354, 0.935], 0],
+  [bayCentre(0), [0.354, -0.935], 5],
+  [bayCentre(1), [0.354, -0.935], 4],
+  [bayCentre(2), [-0.354, 0.935], 0],
   [[1654.7, 642.3], [-0.29, -0.957], 6],
 ]
 export const van: [at: Vec2, along: Vec2] = [
@@ -28,10 +35,12 @@ export const bay = ([x, z]: Vec2, [u, v]: Vec2, long: number, wide: number): Qua
   ) as Quad
 
 /** Clipped hedges before the two lower houses, with a gap at each door. */
+export const gardenDoors = [2.65, 10.1]
+const [south, north] = gardenDoors
 export const hedges: Vec2[][] = [
-  [front(0.3, 0.5), front(0.3, 3.85), front(1.92, 3.85)],
-  [front(3.38, 3.85), front(8.02, 3.85)],
-  [front(9.48, 3.85), front(12.2, 3.85), front(12.2, 0.6)],
+  [front(0.3, 0.5), front(0.3, 3.85), front(south - 0.73, 3.85)],
+  [front(south + 0.73, 3.85), front(north - 0.73, 3.85)],
+  [front(north + 0.73, 3.85), front(12.2, 3.85), front(12.2, 0.6)],
 ]
 export const fence: Vec2[] = [
   [1670.2, 632.8],
@@ -65,7 +74,11 @@ export default {
     ['fence', fence, 0.1, 1.1],
   ],
   solids: [
-    ...cars.map(([at, along], i): [string, Quad, number] => ['car-' + i, bay(at, along, 4.2, 1.75), 1.45]),
+    ...cars.map(([at, along, paint], i): [string, Quad, number] => [
+      'car-' + i,
+      bay(at, along, 4.4 * carScale(paint), 1.81),
+      1.45,
+    ]),
     ['van', bay(...van, 4.9, 1.95), 2.1],
     ...evergreens.map(([x, z, size], i): [string, Quad, number] => [
       'shrub-' + i,

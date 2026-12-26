@@ -3,6 +3,7 @@ import { block, face, onSide } from '../judgeParts'
 import { bays, chimney, elevation, volume, white, wing, type Light, type Side, type Skin } from '../leysParts'
 import type { Place } from '../placePainters'
 import { garageDoor, houseDoor } from '../placeParts'
+import { porchPosts } from './plans/leysHomes'
 
 // Headmaster's House of the Leys School, with the garages and the long store near
 // the sports ground. The house is a villa of about 1815 to 1820, listed Grade II.
@@ -44,7 +45,7 @@ export default {
           {
             paint(w) {
               houseDoor(k, w / 2, 0.1, '#23352f', white)
-              for (const x of [0.35, w - 0.35]) k.cyl(x, 1.45, 1.5, 0.13, 0.15, 2.9, white, 12)
+              for (const x of porchPosts(w)) k.cyl(x, 1.45, 1.5, 0.13, 0.15, 2.9, white, 12)
               block(k, [0.05, w - 0.05], [2.9, 3.3], [0, 1.75], white, 'flrtu')
             },
           },

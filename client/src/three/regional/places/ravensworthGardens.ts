@@ -1,10 +1,41 @@
-import type { Kit } from '../../kit'
+import { rigid, type Kit } from '../../kit'
+import { blockPlans } from '../homeBlockPlan'
+import { coat, face, shaded, type Point } from '../homeFinish'
 import type { Place } from '../placePainters'
 import { along, alongParts, pave, shrub } from '../placeParts'
 import plan from './plans/ravensworthGardens'
 
 const iron = 'enamel:#315749',
   wood = 'matte:#997250'
+
+// The square end of the passage from edge 5 stops 38 mm short of the
+// skew street wall on edge 0. Join that reveal to the jamb and fill the
+// small triangle above. Continue the brick courses of the last 80 cm.
+function streetJamb(k: Kit) {
+  const block = blockPlans.get('w134668655')!
+  const brick = shaded(coat(block.options.wall!), 0.7)
+  const h = 2.42,
+    low = -0.4
+  const end: Point = [1269.12887, h, 887.79408]
+  const jamb: Point = [1269.16341, h, 887.8109]
+  const meet: Point = [1269.24307, h, 887.47051]
+  rigid(k, block.datum, () => {
+    const a: Point = [end[0], low, end[2]],
+      b: Point = [jamb[0], low, jamb[2]]
+    face(k, [a, end, jamb, b], shaded(brick, 0.78), [
+      [0.8, low],
+      [0.8, h],
+      [0.8384, h],
+      [0.8384, low],
+    ])
+    face(k, [jamb, end, meet], shaded(brick, 0.52), [
+      [1.6311, 0.8382],
+      [1.6267, 0.8],
+      [1.2836, 0.8],
+    ])
+  })
+}
+
 function slide(k: Kit) {
   const blue = 'enamel:#42638b',
     yellow = 'enamel:#eac456'
@@ -71,6 +102,70 @@ export default {
       -0.04,
       flags
     )
+    yield
+    // At the east end of the green the OSM line w893732805 passes about
+    // 24 cm from a jamb. The blocks in streets/w4235439 draw the asphalt
+    // under the flats. Fit the paving to their actual openings, keeping
+    // the mapped paths for navigation. The widths and finishes of the
+    // approaches are estimates from the December 2026 outlines.
+    const path = 'pavement:#dbd6cb'
+    // w893732804 from the wide passage under w893732795 to the north
+    // mouth of w134668654. Meet the walk north along w893732801.
+    pave(
+      k,
+      [
+        [1266.66, 871.62],
+        [1267.12, 869.7],
+        [1267.99, 869.91],
+        [1267.76, 871.19],
+        [1269.04, 871.41],
+        [1268.86, 872.15],
+      ],
+      -0.03,
+      path
+    )
+    // w893732803 and w893732802. Flare from the 75 cm passage into
+    // the forecourt. Turn before the corner of w134668655 and meet
+    // the pavement beside w4235439 beyond the short return.
+    pave(
+      k,
+      [
+        [1266.22, 879.28],
+        [1267.1, 879.48],
+        [1267.47, 880.18],
+        [1267.79, 884.53],
+        [1269.9, 885.64],
+        [1272.68, 888.14],
+        [1271.92, 889.26],
+        [1269.4, 886.82],
+        [1266.88, 886.22],
+        [1266.98, 885.83],
+        [1266.36, 885.52],
+        [1266, 882.66],
+        [1266.02, 880.05],
+      ],
+      -0.03,
+      path
+    )
+    // w893732807 turns off w505382056 just before the projecting wall.
+    // The passage w893732806 continues under w134668655 all the way to
+    // the pavement on w4235439, beyond the corner in the mapped line.
+    pave(
+      k,
+      [
+        [1254.13, 884.06],
+        [1255.35, 882.45],
+        [1255.95, 882.13],
+        [1256.56, 882.2],
+        [1257.42, 882.51],
+        [1257.025, 883.715],
+        [1256.315, 883.64],
+        [1255.26, 884.93],
+      ],
+      -0.03,
+      path
+    )
+    streetJamb(k)
     yield
     // Separate dark pads leave the surrounding grass visible.
     const mat = 'asphalt:#72534b'

@@ -64,14 +64,43 @@ const box = (at: Front, name: string, [u, U]: Vec2, [o, O]: Vec2, height: number
   [at(u, o), at(U, o), at(U, O), at(u, O)],
   height,
 ]
+
+// St Paul's Walk, w134799582. Heights from the ground at each bottom
+// tread to the upper one, 0.56 m above the house datum. Rounded to the cm
+// from the terrain grid. The garden drops 30 cm along the western row.
+// Keep the thresholds level and fit an extra riser where the ground falls.
+function walkFront(name: string, at: Front, size: number, heights: number[]) {
+  const count = heights.length
+  const doors = Array.from({ length: count }, (_, i) => ((i + 0.2) * size) / count)
+  const stairs = heights.map((height) => {
+    const n = Math.ceil(height / 0.22)
+    return Array.from({ length: n }, (_, j) => ({
+      from: j ? 0.4 + (j - 1) * 0.24 : 0.025,
+      to: 0.4 + j * 0.24,
+      top: 0.56 - (j * height) / n,
+      height: height - (j * height) / n,
+    }))
+  })
+  const rails = Array.from(
+    { length: count + 1 },
+    (_, i): Vec2 => [i ? doors[i - 1] + 0.72 : 0.05, i < count ? doors[i] - 0.72 : size]
+  )
+  return { name, at, size, doors, stairs, rails }
+}
+export const walkFronts = [
+  walkFront('west', (u, o) => terrace(43.5 - u, -9.7 - o), 43.5, [0.53, 0.53, 0.62, 0.86, 0.86, 0.7]),
+  walkFront('north', (u, o) => terrace(43.5 + o, 14.8 - u), 24.5, [0.59, 0.55, 0.51]),
+]
+
 /** Each name starts with what ../cambridgePlace.ts draws there. */
 const walls = [
   // The private walk, between a brick wall and the houses.
   ['brick-walk', line(845.2, 710.9, 859.3, 699.6, 883.4, 680.3), 0.24, 2],
   ['hedge-walk', [walk(2.6, -1.75), walk(22, -1.75)], 0.8, 1.6],
   ['board-wood', line(883.4, 680.3, 885.4, 680.6, 898.5, 696.9, 902.6, 702), 0.1, 1.8],
-  ['iron-west', [terrace(0, -10.08), terrace(43.5, -10.08)], 0.72, 1],
-  ['iron-north', [terrace(43.88, -9.7), terrace(43.88, 14.8)], 0.72, 1],
+  ...walkFronts.flatMap(({ name, at, rails }) =>
+    rails.map(([a, b], i): Wall => ['iron-' + name + '-' + i, [at(a, 0.38), at(b, 0.38)], 0.72, 1])
+  ),
   // The court.
   [
     'rail-garden',
@@ -136,6 +165,13 @@ export default {
   ],
   walls,
   solids: [
+    ...walkFronts.flatMap(({ name, at, doors, stairs }) =>
+      doors.flatMap((u, i) =>
+        stairs[i].map(({ from, to, height }, j) =>
+          box(at, 'step-' + name + '-' + i + '-' + j, [u - 0.625, u + 0.625], [from, to], height)
+        )
+      )
+    ),
     // Parts of the buildings outside the mapped outlines.
     box(terrace, 'pavilion', [0, 8.5], [-0.1, 1.8], 8),
     box(arena, 'flats', [-7.9, 0.1], [-10.4, 0.2], 9),

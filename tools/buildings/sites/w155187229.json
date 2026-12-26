@@ -10,6 +10,11 @@
       "name": "East end of the drive side",
       "source": "https://www.geograph.org.uk/photo/6663649",
       "windows": "View of 24 September 2019: the upper band runs on level from the taller east range."
+    },
+    {
+      "name": "Lasdun’s perimeter ranges",
+      "source": "https://www.fitz.cam.ac.uk/sites/default/files/2019-04/BuildingFitzwilliamCollege1963-2013-AnArchitecturalJourney.pdf#page=5",
+      "windows": "The architectural history records two phases in 1961–66 with dark brick, exposed concrete floor bands and irregular narrow openings."
     }
   ],
   "issues": [
@@ -17,5 +22,5 @@
     "A service passage runs through the west end of the block, way w1532421682. The footprint has no opening in the game, so both ends show closed gates.",
     "Slot widths and band heights are estimates."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

@@ -2,6 +2,7 @@ import type { Feature, Vec2 } from '../../../geo'
 import { region } from '../../../geo/region'
 import { bicycle } from '../../furniture'
 import { terrain, type Kit } from '../../kit'
+import { pavementEdge } from '../../pavementEdge'
 import { length, yawOf } from '../../streetPlan'
 import { face } from '../eddingtonGround'
 import { raisedFootway } from '../footways'
@@ -91,6 +92,7 @@ function rail(f: Feature) {
 const onSpur = rail(spur),
   onWest = rail(west),
   onAisle = rail(aisle)
+const apronWidth = 0.6
 
 /** Pave or plant part of a raised footway at its walking height. A lift lays it over the standard flags. */
 function refinish(k: Kit, f: Feature, side: number, from: number, to: number, finish: string, lift = 0) {
@@ -113,13 +115,23 @@ function refinish(k: Kit, f: Feature, side: number, from: number, to: number, fi
       face(k, i, j, l, tint)
       face(k, i, l, m, tint)
     }
-    quad(at(u, 0.17, lift), at(u, localFootway, lift), at(v, localFootway, lift), at(v, 0.17, lift), finish)
-    // A short bank runs down to the ground behind.
-    const toe = (t: number): P3 => {
-      const [x, , z] = at(t, localFootway + 0.6, 0)
-      return [x, -0.05, z]
+    const backA = at(u, localFootway, lift),
+      backB = at(v, localFootway, lift)
+    quad(at(u, 0.17, lift), backA, backB, at(v, 0.17, lift), finish)
+    // Along the south side of Charles Babbage Road the walking surface
+    // steps down at the back of the footway. The apron beyond is at grade.
+    const apron = f === spur && side < 0
+    const ground = (t: number, width: number): P3 => {
+      const [x, , z] = at(t, localFootway + width, 0)
+      return [x, apron ? -0.015 : -0.05, z]
     }
-    quad(at(u, localFootway, lift), toe(u), toe(v), at(v, localFootway, lift), finish)
+    const toeA = ground(u, apronWidth),
+      toeB = ground(v, apronWidth)
+    if (apron) {
+      pavementEdge(k, backA, backB, finish)
+      quad(ground(u, 0), toeA, toeB, ground(v, 0), finish)
+      pavementEdge(k, toeA, toeB, finish)
+    } else quad(backA, toeA, toeB, backB, finish)
     if (lift) return
     quad(at(u, 0, 0), at(u, 0.17, 0), at(v, 0.17, 0), at(v, 0, 0), edging)
     const foot = (t: number): P3 => {
@@ -257,8 +269,9 @@ function pavements(k: Kit) {
     -0.034,
     forecourt
   )
-  // Asphalt crosses the dropped kerbs at the service road.
-  band(k, [onSpur(33, 0), onSpur(45, 0)], -4.6, -2.95, -0.016, path)
+  // The skew service road meets the full apron at the dropped kerbs.
+  const { half } = roadSection(spur, 0)
+  band(k, [onSpur(33, 0), onSpur(45, 0)], -(half + localFootway + apronWidth), -half, -0.016, path)
   band(k, [onSpur(0, 0), onSpur(7, 0)], -4.4, -2.95, -0.028, path)
   band(k, [onSpur(0, 0), onSpur(7, 0)], 2.95, 4.4, -0.04, turf)
 }

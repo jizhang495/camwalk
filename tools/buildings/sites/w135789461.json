@@ -10,6 +10,12 @@
       "name": "Entopia Building, Park Terrace",
       "source": "https://www.architype.co.uk/projects/the-entopia-building",
       "windows": "The entrance stands in the angle of the lower wing under a stone canopy that carries the name. White round-headed dormers light its roof."
+    },
+    {
+      "name": "Cambridge Institute for Sustainability Leadership",
+      "address": "1 Regent Street, Cambridge",
+      "source": "https://www.cisl.cam.ac.uk/files/building_entopia_case_study_280922.pdf#page=15",
+      "windows": "The 2022 case study records the October 2020 refurbishment decision and work starting early in 2021."
     }
   ],
   "issues": [
@@ -17,5 +23,5 @@
     "The north and rear windows, the service door, the forecourt and the exact place of the solar canopy are estimates.",
     "The photograph of 2017 (geograph 5708977) shows the older glazing bars, which the refit removed."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

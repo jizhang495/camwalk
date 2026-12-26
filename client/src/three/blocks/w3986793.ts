@@ -10,7 +10,9 @@ import type { BuildingDetail } from './types'
 // Open: https://kelseykerridge.co.uk/get-in-touch/ (read in December 2026).
 //
 // Estimates: the depth of the decks, the numbers of fins and panes, all colours, the plain walls beside
-// the pools and the entrance doors.
+// the pools and the entrance doors. The covered path towards Hughes Hall is described on p. 4
+// of the April 2017 site account. Its width, lighting and level soffit are estimates.
+// https://docs.planning.org.uk/20250924/179/T2OKTWDXKHT00/rrpgbvwnobqj52op.pdf#page=4
 export default {
   id: 'w3986793',
   name: 'Kelsey Kerridge Sports Centre',

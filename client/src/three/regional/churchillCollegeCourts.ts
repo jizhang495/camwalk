@@ -1,18 +1,12 @@
 import type { Feature } from '../../geo'
 import { terrain, type Kit } from '../kit'
-import { blank, passage, rooms, shell, type Block, type Grid, type Wall } from './churchillCollegeParts'
+import type { CourtPlan } from './churchillCourtPlan'
+import { blank, passage, rooms, shell, type Block, type Wall } from './churchillCollegeParts'
 
-// Residential courts of Churchill College. Three storeys of studies stand round two
-// larger courts and a small paved one, with a link of two storeys over an open walk.
-type Way = [at: Block['at'], along: 'u' | 'v']
-type Plan = {
-  grid: Grid
-  /** Ranges, then the brick stair towers that stand out from them. */
-  ranges: [at: Block['at'], top: number][]
-  towers: Block['at'][]
+// Three storeys of studies around two lawns and a small paved court.
+type Plan = CourtPlan & {
   /** Stair heads and tanks on the roofs. */
   heads: Block['at'][]
-  ways: Way[]
   seed: number
 }
 

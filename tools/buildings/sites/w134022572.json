@@ -4,12 +4,21 @@
       "name": "MRC Toxicology Unit",
       "address": "Gleeson Building, Tennis Court Road, Cambridge CB2 1QR",
       "source": "https://www.geograph.org.uk/photo/3860551",
-      "windows": "The photograph of 27 October 2013 shows a white panelled front with two bands of windows over a dark recessed ground floor, and slate slopes above. Geograph photo 6535877 shows the upper storeys over Browns. The unit has used the refitted building since March 2018."
+      "windows": "The photograph of 27 October 2013 shows a white panelled front with two bands of windows over a dark recessed ground floor, and slate slopes above."
+    },
+    {
+      "name": "Upper storeys above Browns",
+      "source": "https://www.geograph.org.uk/photo/6535877"
+    },
+    {
+      "name": "Gleeson Building",
+      "source": "https://www.mrc-tox.cam.ac.uk/about-us/our-history",
+      "windows": "The MRC records the transfer to the University in 2018 and the move from Leicester into the refurbished building in 2020."
     }
   ],
   "issues": [
     "The brick front to the yard, the roller door, the back, the rooftop plant and the entrance sign are estimates. Wall and roof heights come from the Environment Agency 1 m survey.",
-    "The forecourt photograph predates the refit of 2018. Later changes to the front are not recorded."
+    "The 2013 forecourt photograph predates the refurbishment. Changes to the cladding, windows and entrance since then are unknown."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

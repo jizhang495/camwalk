@@ -5,6 +5,11 @@
       "address": "Fitzwilliam College, Storey's Way, Cambridge",
       "source": "https://vhh.co.uk/project/wilson-court-fitzwilliam-college/",
       "windows": "Architects' photographs of the new building and a perspective drawing: black four-light windows under brick ledges that step sideways at each storey, with corner lights, glazed stairs under steel canopies marked X and Y, and dark niches beside them."
+    },
+    {
+      "name": "Wilson Court, Fitzwilliam College",
+      "source": "https://www.fitz.cam.ac.uk/sites/default/files/2019-04/BuildingFitzwilliamCollege1963-2013-AnArchitecturalJourney.pdf#page=9",
+      "windows": "The college dates the court to 1994. The south-east corner takes up New Court’s dark brickwork and stepped bays."
     }
   ],
   "issues": [
@@ -12,5 +17,5 @@
     "Lidar gives the flat roof and the metal ridge. The brick parapet is set about 0.3 m higher, as its thin top falls between the survey points.",
     "The photographs date from about 1994. Planting on the ledges may have changed."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

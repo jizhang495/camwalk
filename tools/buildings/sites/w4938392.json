@@ -5,6 +5,16 @@
       "address": "Wychfield, Storey's Way, Cambridge",
       "source": "https://www.cambridge2000.com/cambridge2000/html/2005/P4214895e.html",
       "windows": "The 21 April 2005 view shows red brick below and tile-hanging above, small-paned white casements, two dormers that break the eaves, a white oriel, a long veranda on white posts over garden doors and a bay window, two wide casements over garden doors in the east block with a flat dormer above, and a corner veranda of two floors under creeper."
+    },
+    {
+      "name": "Wychfield House",
+      "source": "https://www.trinhall.cam.ac.uk/publication/the-foundations-of-trinity-hall/",
+      "windows": "Trinity Hall traces the house to Francis Darwin and records buying it in 1948. Subsequent alterations are undated here."
+    },
+    {
+      "name": "Wychfield House, Trinity Hall",
+      "source": "https://www.trinhall.cam.ac.uk/wp-content/uploads/2025/07/WychfieldVisitor2025-v1_Optimized.pdf#page=1",
+      "windows": "The 2025 visitor map identifies the house as item 6."
     }
   ],
   "issues": [
@@ -12,5 +22,5 @@
     "The north side was not seen. Its windows, second door and small porch are estimates.",
     "The corner veranda has two tiled canopies in the lidar with a lower gap between them. The gap is drawn as a flat lead gutter."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

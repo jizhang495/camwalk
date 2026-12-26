@@ -7,13 +7,14 @@
       "windows": "The College dates the opening to 1957 and records its coat of arms at the entrance. The long wing extends south from the eastern part of the Cavendish Building (w148113981)."
     },
     {
-      "name": "Queen’s Wing Archway",
-      "source": "https://www.homerton.cam.ac.uk/sites/default/files/2025-02/homerton_site_plan_2025.pdf#page=1",
-      "windows": "The 2024.1 site plan identifies the archway as the approach to the guest rooms and archive. Private passage w148114078 lies at the north end where the two buildings meet."
+      "name": "Lawn elevation",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2018/P41819705.html",
+      "windows": "The 18 April 2018 record describes the new glazed walkway. The College records the August 2017 reopening with offices, archive, meeting rooms and fitness facilities in its annual report, https://www.homerton.cam.ac.uk/sites/default/files/homerton_college_annual_report_and_financial_statements_30_june_2017_wecompress.com__0.pdf#page=10."
     }
   ],
   "issues": [
-    "The mapped buildings share a continuous edge at the passage. The span and clearance of the arch need checking on site."
+    "The 2024.1 college plan shows the Queen’s Wing Archway approach to the guest rooms and archive, https://www.homerton.cam.ac.uk/sites/default/files/2025-02/homerton_site_plan_2025.pdf#page=1. OSM private passage w148114078 runs beneath w148113981 beside the north wall of this wing. See the Cavendish Building record for the measured outline and unresolved clearance.",
+    "EA flight P_10771 on 11 December 2019 shows a stepped north link at about 7 and 4 m, a broad roof crown at 12 m and a strip about 4 m high on the west side. The model keeps the glazing on the mapped lawn wall to preserve the private spur w148114020. The two door positions follow that spur and w148114044 on the east side. Door widths, glazing extent, colours, service windows and roof junctions remain estimates."
   ],
-  "lastVerified": "2026-12-18"
+  "lastVerified": "2026-12-26"
 }

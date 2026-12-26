@@ -149,6 +149,40 @@ function shelter(inner: number[], outer: number[]) {
 }
 
 export default {
+  // w502868517 towards Eddington. Its mapped axis grazes the corner of
+  // w322745751. Fit the flags through the existing gap to w322745725,
+  // estimating the widths from the two pairs of shelter posts.
+  ribbon(k, _f, index, { point, d, half }) {
+    const y = -0.021
+    const flags = (...ring: P3[]) => {
+      for (let i = 2; i < ring.length; i++) k.tri(ring[0], ring[i - 1], ring[i], 'flags:#e3dacc')
+    }
+    // The short outer leg ends on the inside mitre of the loop w32943254.
+    if (index)
+      return flags(
+        point(0, -half, y),
+        point(0, half, y),
+        [-2264.624, y, -1225.475],
+        [-2264.647, y, -1225.498],
+        [-2266.243, y, -1226.532]
+      )
+    const course = (s: number, centre: number, width: number) => [
+      point(s / d, centre - width / 2, y),
+      point(s / d, centre + width / 2, y),
+    ]
+    const [innerLeft, innerRight] = course(14.7, -0.79, 1.56)
+    const [outerLeft, outerRight] = course(17.95, -0.36, 1.5)
+    // Cut back to the edges of w502868512 and w502868518 at the waiting room.
+    flags(
+      [-2280.908, y, -1207.604],
+      [-2280.483, y, -1207.271],
+      [-2279.033, y, -1207.528],
+      innerRight,
+      innerLeft
+    )
+    flags(innerLeft, innerRight, outerRight, outerLeft)
+    flags(outerLeft, outerRight, point(1, half, y), point(1, -half, y))
+  },
   homes: {
     w32943257: office,
     w32943258: service,

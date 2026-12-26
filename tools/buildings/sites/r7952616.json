@@ -3,13 +3,28 @@
     {
       "name": "Butterfield Café and Bar",
       "address": "Downing College, Regent Street, Cambridge",
+      "source": "https://www.dow.cam.ac.uk/current-students/college-spaces-and-facilities/lord-butterfield-cafe-and-bar",
+      "windows": "Downing identifies the café and student bar here."
+    },
+    {
+      "name": "Butterfield Building",
+      "source": "https://dow.cam.ac.uk/about/downing-college-history/downing-college-timeline",
+      "windows": "The college dates the start of work on Quinlan Terry’s Junior Combination Room to October 1987."
+    },
+    {
+      "name": "Entrance opposite the library",
+      "source": "https://www.accessable.co.uk/downing-college/access-guides/the-butterfield-cafe-bar-inc-jcr",
+      "windows": "The access survey records two steps of 15 cm and a pair of doors with a clear opening of 1.28 m."
+    },
+    {
+      "name": "Proposed student centre",
       "source": "https://carusostjohn.com/projects/downing-college-student-centre/",
-      "windows": "The replacement project describes the single storey of 1987 by Quinlan Terry. Tall stone-framed windows between plain pilasters are an estimate to match the college."
+      "windows": "Caruso St John describes the replacement approved in 2021 as unbuilt."
     }
   ],
   "issues": [
-    "No photograph was found. Finishes and openings are estimates. The parapet and roof levels come from the survey.",
-    "A replacement was approved in 2021. Check whether it has been built."
+    "The five bays, pale stone and pilasters are estimates. The survey of roof heights sets the parapet.",
+    "The model uses a level threshold and a 1.9 m door recess. The clear opening, inner doors and steps are simplified. The sign in the undated survey is omitted."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

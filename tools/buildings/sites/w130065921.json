@@ -4,13 +4,14 @@
       "name": "Blackfriars",
       "address": "Buckingham Road, Cambridge",
       "source": "https://www.blackfriarscambridge.org.uk/present-priory/",
-      "windows": "The priory gives the dates and architects. Its photograph published in 2014 shows the curved brick bay with a sunk cross and a brown boarded gate. A second one of 2017 adds the white sash above and the white hood beside it."
+      "windows": "The friars record the purchase of Howfield in 1955 and a new wing by David Roberts linking the two houses in 1961–62."
     }
   ],
   "issues": [
     "No photograph of the whole building was found. Roof forms and levels are from 1 m lidar. The windows, doors, shutters and chimneys are estimated.",
     "The bay stands on a wall beside the drive. Which wall is estimated from the gate at its right and the surface in front of it.",
-    "Lidar puts the walls of the south house about 1.5 m inside the mapped outline on two sides."
+    "Lidar puts the walls of the south house about 1.5 m inside the mapped outline on two sides.",
+    "Earlier site notes describe a curved brick bay with a recessed cross, a white sash, a hood and a boarded gate in views published in 2014 and 2017. The image dates and camera positions remain unverified."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

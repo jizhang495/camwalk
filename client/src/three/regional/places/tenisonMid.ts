@@ -2,7 +2,8 @@ import type { Vec2 } from '../../../geo'
 import { terrain, type Kit } from '../../kit'
 import { coat } from '../homeFinish'
 import type { Place } from '../placePainters'
-import { alongParts, gardenWall, pave } from '../placeParts'
+import { alongParts, pave } from '../placeParts'
+import { tenisonGardenWall } from '../tenisonGardenWall'
 import { bench, bin, boards, bollards, gore, path, rail, wall } from './plans/tenisonMid'
 
 // Cannon's Green, the triangle between Tenison Road and its one-way arm, and the garden wall at the
@@ -77,6 +78,6 @@ export default {
       k.box(0, 0.72, 0, 1.18, 0.27, 0.05, iron)
     })
     yield
-    gardenWall(k, wall, 1.5, coat('gault:#b3a27c').tint)
+    tenisonGardenWall(k, wall, 1.5, coat('gault:#b3a27c').tint)
   },
 } satisfies Place

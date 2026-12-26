@@ -12,6 +12,9 @@ import { fisherGround, fisherId } from './fisherPlan'
 import { forecourtOpen } from './forecourtPlan'
 import { stairGround } from './goldingPlan'
 import { openBlocks } from './homeBlockPlan'
+import { churchillFloors } from './churchillCourtPlan'
+import { hotelGround } from './eddingtonHotelPlan'
+import { fennersFloors } from './fennersPassage'
 import { area, openHomes, toLocal, toWorld, type Frame, type OpenFloor, type Plane } from './homePlan'
 import { thirdCourtOpen } from './johnsThirdPlan'
 import { jesusFloor, jesusOpen } from './jesusPassagePlan'
@@ -337,6 +340,11 @@ export const openGround = {
     for (const site of flats.keys()) yield [site, floorOf(site)!]
   },
 }
+
+// These passages run under non-residential buildings. Their plans share the
+// ground-floor outlines with the painters, including the piers between bays.
+for (const floors of [churchillFloors, hotelGround, fennersFloors])
+  for (const [site, floor] of floors) flats.set(site, floor)
 
 /** Two slopes over a bar, rising from its long walls. */
 export function barPlanes({ bar }: Flats, { near, ridge, far, at }: Profile): [Plane, Plane] {

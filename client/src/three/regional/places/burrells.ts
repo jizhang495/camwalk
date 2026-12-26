@@ -5,7 +5,7 @@ import { brick, stone } from '../burrellsParts'
 import type { Place } from '../placePainters'
 import { gardenWall, hedge, pave, shrub } from '../placeParts'
 import { bench } from '../wychfieldParts'
-import { boxes, lowWalls, yews } from './plans/burrells'
+import { boxes, lowWalls, seats, yews } from './plans/burrells'
 
 // Courts of Burrell's Field, Trinity College, laid out by MacCormac Jamieson Prichard in 1995.
 //   Crossing with four clipped yews, 10 November 2011: https://www.geograph.org.uk/photo/3024665
@@ -110,11 +110,7 @@ const place: Place = {
       stripe(k, ...edge(i / 5), 0.07, -0.004, 'stone:#8f8674')
     }
     yield
-    for (const [x, z, yaw] of [
-      [-711.8, -287.2, 0.7],
-      [-745, -285.5, -1.6],
-    ])
-      terrain(k, () => k.at(x, 0, z, yaw, () => bench(k)))
+    for (const [x, z, yaw] of seats) terrain(k, () => k.at(x, 0, z, yaw, () => bench(k)))
     yield
     for (const [x, z, size] of [
       [-673.4, -321.4, 1.3],

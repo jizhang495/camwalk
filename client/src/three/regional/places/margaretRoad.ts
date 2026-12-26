@@ -9,6 +9,7 @@ import { crossing, kerb, kerbside, mown, road, walk, type Kerbside } from '../ke
 import { bushes } from '../margaretPlants'
 import type { Place } from '../placePainters'
 import { along, lampColumn, pave } from '../placeParts'
+import { clearance, profiles, ramp } from '../roadSection'
 import { beside, strip, thicket, tuft } from '../ruralParts'
 import plan, { poles, street } from './plans/margaretRoad'
 
@@ -30,6 +31,8 @@ import plan, { poles, street } from './plans/margaretRoad'
 // all of Bandon Road, and the finish of the footways in Wilderspin Close.
 // There is no photograph of either street.
 const last = 154.1 // Distance to the straight that the plan measures along
+const opening: Vec2 = [183.02, 196.53] // Stations at the ends of the curved stones
+const mouth = 7.3 // End of the kerb returns on Bandon Road
 const on = (...pairs: number[]) =>
   Array.from({ length: pairs.length / 2 }, (_, i): Vec2 => [last + pairs[2 * i], last + pairs[2 * i + 1]])
 // Both sides of St Margaret's Road alike, about the mapped line
@@ -75,7 +78,7 @@ const sides: Record<string, { left?: Kerbside; right?: Kerbside } | undefined> =
         [145.4, 148.4],
         ...on(8.4, 11.6, 13.3, 15.8, 47.7, 51.3, 66.4, 69.5, 77.6, 82.2, 90.5, 94.7),
       ],
-      open: [[0, 4.4], on(29, 43)[0]],
+      open: [[0, 4.4], opening],
     },
   },
   w4076063: {
@@ -97,7 +100,7 @@ const sides: Record<string, { left?: Kerbside; right?: Kerbside } | undefined> =
         [165, 168],
         [186.6, 189.6],
       ],
-      open: [[0, 7.3]],
+      open: [[0, mouth]],
     },
     right: {
       line: [
@@ -117,7 +120,7 @@ const sides: Record<string, { left?: Kerbside; right?: Kerbside } | undefined> =
         [160.4, 163.4],
         [174.6, 177.4],
       ],
-      open: [[0, 7.3]],
+      open: [[0, mouth]],
     },
   },
   // The far side of the turning head. Its drives lead to Nos 42 to 46.
@@ -166,6 +169,37 @@ const ribbon: Ribbon = (k, f, i, s) => {
   for (const side of [-1, 1] as const) {
     const own = side < 0 ? plan.left : plan.right
     if (own) kerbside(k, f, i, s, side, own)
+  }
+  // At Bandon Road the curved openings are wider than the dropped
+  // sections. Follow the walking slope inside each opening, estimating
+  // the edges beside the curved stones from the arcs.
+  type Ends = number | Vec2
+  function bank(a: number, b: number, l: Ends, r: Ends, finish: string, yl: Ends, yr: Ends) {
+    strip(k, s, l, r, finish, [yl, yr], a, b)
+  }
+  if (f.id === 'w4076061' && i === 5) {
+    // The right pavement drops at stations 185.3 to 195 in footwayGaps.
+    const from = profiles.get(f)!.stations[i]
+    const [start, down, low, up, end] = [opening[0], 185.3 - ramp, 185.3, 195, opening[1]].map(
+      (station) => (station - from) / s.d
+    )
+    bank(start, down, [2.83, 2.85], 4.5, mown, [0.017, 0.016], 0.0485)
+    bank(down, low, [2.85, 3.3], 4.5, walk, [0.016, -0.028], [0.0485, -0.028])
+    bank(up, end, [2.98, 2.83], 4.5, mown, [-0.028, 0.017], [-0.028, 0.0485])
+  }
+  if (f.id === 'w4076063' && !i) {
+    const low = clearance / s.d,
+      high = (clearance + ramp) / s.d,
+      end = mouth / s.d
+    // The west crossing rises to the back of the raised strip at 4.43 m,
+    // then falls to the footway behind the verge at 4.8 m.
+    bank(low, high, [3.55, 3.2], 4.43, walk, [-0.028, 0.014], [-0.028, 0.037])
+    bank(low, high, 4.43, 4.8, walk, [-0.028, 0.037], [-0.028, 0.009])
+    bank(high, end, [3.2, 3.08], 4.43, mown, [0.014, 0.018], [0.037, 0.066])
+    bank(high, end, 4.43, 4.8, mown, [0.037, 0.066], 0.009)
+    // The east walk starts closer to the kerb.
+    bank(low, high, -3.7, -2.95, walk, [-0.028, 0.048], [-0.028, 0.016])
+    bank(high, end, -3.7, [-2.95, -2.73], mown, 0.048, [0.016, 0.018])
   }
 }
 
@@ -317,8 +351,11 @@ const bare: Place = {
     // Wide mouth of Bandon Road, with grass between its kerbs and the footways
     pave(k, place([[29, 2.7], ...west, [32.8, 6.7], [31.4, 4.6], [29, 4.5]]), -0.033, mown)
     pave(k, place([...east, [43, 2.7], [43, 4.5], [40, 4.6], [38.7, 6.7]]), -0.033, mown)
-    pave(k, place([[29, 2.6], ...west, [33.1, 9.2], [38.4, 9.2], ...east, [42.5, 2.6]]), -0.009, road)
-    for (const corner of [west, east]) stones(k, [...corner].reverse(), 0.02)
+    pave(k, place([[29, 2.6], ...west, [33.1, 9.2], [38.4, 9.2], ...east, [42.5, 2.6]]), -0.004, road)
+    // The branch is skew to the street. Return the last stone of each arc
+    // to its own straight kerb at 7.3 m along Bandon Road.
+    stones(k, [[33.13, 7.37], ...west.slice().reverse()], 0.02)
+    stones(k, [...east.slice().reverse(), [38.68, 7.37]], 0.02)
     // Both footways of Bandon Road lead to the shared path at its end.
     pave(
       k,

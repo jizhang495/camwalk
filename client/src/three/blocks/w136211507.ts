@@ -21,11 +21,10 @@ import type { BuildingDetail } from './types'
 
 // Inglis A Building of the Department of Engineering. The outline is mapped and
 // the 1 m survey gives the parapet, the saw-tooth roof and the higher east part.
-// The city's Fen Causeway appraisal (2016) describes the engineering school as
-// three to five storeys of dark red or purple brick, partly by Murray Easton. No
-// photograph of this wing was found, so its windows, bands and door follow the
-// Baker Building and are estimates.
-// https://www.greatercambridgeplanning.org/
+// The 2016 Fen Causeway appraisal groups Inglis with the Old Boiler House.
+// The brick colour follows that entry. This wing's windows, bands and door
+// are estimates based on the Baker Building.
+// https://www.greatercambridgeplanning.org/media/1498/historic-core-appraisal-2016-fen-causeway.pdf#page=5
 const parapet = 14.8,
   high = 18.5,
   third = [1 / 3, 2 / 3]

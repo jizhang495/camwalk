@@ -22,7 +22,10 @@ export const rails: Vec2[][] = [
   ],
   // Playing field side, from Huntingdon Road to the gravel path.
   [
-    [-1696, -2109],
+    // Estimate the return behind the sign and the shared path, outside
+    // the south-west kerb surveyed in TL4060 (11 December 2019).
+    [-1696.44, -2099.97],
+    [-1703.3, -2104.83],
     [-1705.8, -2108.2],
     [-1719, -2111.2],
     [-1724.6, -2111.2],

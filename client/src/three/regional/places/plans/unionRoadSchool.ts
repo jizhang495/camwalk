@@ -46,7 +46,7 @@ export const hall: [Vec2, Vec2, Vec2, Vec2] = [
 ]
 
 export default {
-  bounds: [541, 657, 689, 826],
+  bounds: [530, 657, 689, 826],
   homes: ['w134388657'],
   walls: [
     ...wall.map((line, i): [string, Vec2[], number, number] => ['school-wall-' + i, line, 0.3, 2.4]),

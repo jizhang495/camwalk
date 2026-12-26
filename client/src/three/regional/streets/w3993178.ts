@@ -10,6 +10,11 @@ import type { StreetStudy } from '../streetStudies'
 // December 2026 OSM fixes fronts and rear wings. EA 1 m regional roof ranges
 // are reconciled across pairs. Party lines within long outlines, individual
 // colours, conversions, stacks, lamps and planting are estimates.
+// October 2024, facing west on the bend. The north pair has projecting
+// stone bays through two floors, red arches and low palings beside a
+// hedge above a wall. Bay projections, dressings and garden details are
+// estimates. See hartingtonBend for asphalt walks and parking lines.
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=OlVH1stxDlATFL6Plqmt-A&heading=259.63&pitch=-6.30&fov=90
 const south = {
   wall: 'gault:#b5a277',
   band: 'brick:#95523f',
@@ -33,6 +38,14 @@ const green = '#294b42'
 
 export default {
   footway: 1.48,
+  // Illustrative occupancy within the painted strips. The central
+  // passage stays open and no two cars stand opposite each other.
+  parking: [
+    [0, 47.92, -1.884, 0],
+    [0, 61.35, 1.895, 2],
+    [0, 72.68, -1.875, 4],
+    [1, 13.77, -1.891, 3],
+  ],
   posts: [
     [0, 1, 44, 'lamp'],
     [0, -1, 62, 'pole'],
@@ -53,11 +66,31 @@ export default {
       footway: 4.68,
       crossing: 4.19,
       rear: [5.33, 6.76, 'shed'],
+      heads: [2.71, 5.56],
+      tall: [1.83, 1.7],
+      lintel: 'brick:#9e4938',
+      camber: true,
+      keystone: true,
+      bay: {
+        wide: 3.21,
+        out: 1.06,
+        at: 0.686,
+        lights: 2,
+        pier: 0.19,
+        paint: '#ecdfc8',
+        base: 'render:#cfbea3',
+        apron: 'render:#e3d5bc',
+      },
       garden: 'privet',
+      gardenWall: 'gault:#b49d79',
       homes: [
         ['w172167190', 'R', { paint: blue, piers: 'cap' }],
         // On the bend the back of the footway runs obliquely to the gate.
-        ['w176957761', 'L', { paint: '#76342e', loft: ['light'], crossing: 3.87 }],
+        [
+          'w176957761',
+          'L',
+          { paint: '#76342e', loft: ['light'], crossing: 3.87, garden: 'picket', divider: 'fence' },
+        ],
       ],
     },
     {

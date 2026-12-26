@@ -1,11 +1,9 @@
 import type { Vec2 } from '../../../geo'
 import { absolute, type Kit } from '../../kit'
-import { foundationLevel } from '../../foundations'
-import { region } from '../../../geo/region'
 import type { Place } from '../placePainters'
 import { pave, shrub } from '../placeParts'
-import { half, ramp } from './plans/robinson'
-import { at, brick, deck, paver, shade } from '../robinsonParts'
+import { clear, half, high, length, low, onRamp, ramp } from '../robinsonDecks'
+import { at, brick, paver, shade } from '../robinsonParts'
 import { gardenWall, range } from '../robinsonRanges'
 import { quad } from '../wychfieldParts'
 
@@ -13,30 +11,11 @@ import { quad } from '../wychfieldParts'
 // The Architects' Journal of 5 August 1981 shows the ramp with its brick
 // parapets. Its slope follows from the surveyed levels of the pavement and the
 // court. The college's aerial view shows dense shrubs, whose kinds are estimated.
-const site = region.buildings.find((b) => b.id === 'w12390499')!
 
 function paintRamp(k: Kit) {
-  const [[x, z], [X, Z]] = ramp,
-    length = Math.hypot(X - x, Z - z),
-    low = k.ground(x, z) + 0.015,
-    high = foundationLevel(site) + deck
-  // Brick paving leads up from the pavement.
-  const [u, v] = [(X - x) / length, (Z - z) / length],
-    clear = half - 0.34
-  const apron = ([s, t]: Vec2): Vec2 => [x + u * s - v * t, z + v * s + u * t]
-  pave(
-    k,
-    (
-      [
-        [-3.4, -clear],
-        [0.02, -clear],
-        [0.02, clear],
-        [-1.5, clear],
-      ] as Vec2[]
-    ).map(apron),
-    -0.012,
-    paver
-  )
+  const [[x, z], [X, Z]] = ramp
+  // The pavement of w143413260 meets the foot of the slope obliquely.
+  pave(k, [onRamp(-3.4, -clear), onRamp(0.02, -clear), onRamp(0.02, clear), onRamp(-0.6, clear)], -0.012, paver)
   absolute(k, () =>
     k.at(x, 0, z, Math.atan2(z - Z, X - x), () => {
       k.tri([0, low, -clear], [0, low, clear], [length, high, clear], paver)

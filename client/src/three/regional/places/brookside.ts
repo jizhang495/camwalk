@@ -1,9 +1,12 @@
 import type { Vec2 } from '../../../geo'
-import type { Kit } from '../../kit'
+import { region } from '../../../geo/region'
+import { rigid, type Kit } from '../../kit'
 import { dress, gault, red, white } from '../brooksideParts'
 import { archRing, gabled, handrails, rubbed, street, town, type Town } from '../brooksideFronts'
 import { fringe, stream } from '../brooksideGrounds'
+import * as plans from '../brooksideWalls'
 import type { Place } from '../placePainters'
+import { footWidth, roadSection } from '../roadSection'
 import { pave, sheet, shrub, type P3 } from '../placeParts'
 import {
   band,
@@ -27,7 +30,7 @@ import {
   wall,
   type Hole,
 } from '../trumpingtonFronts'
-import { beside, brook, east, gate, west } from './plans/brookside'
+import { beside, brook, east, gate, outlet, west } from './plans/brookside'
 
 // Brookside from Bateman Street to Pemberton Terrace: Nos 2 to 19, the strip
 // with the brook, and the front areas.
@@ -47,26 +50,17 @@ const paving = 'flags:#cfc6b5',
   wine = '#6b2a2c',
   turquoise = '#2f8f98'
 
-/** Both ends of a front moved back from the street. */
-const behind = ([a, b]: [Vec2, Vec2], by: number): [Vec2, Vec2] => {
-  const d = Math.hypot(b[0] - a[0], b[1] - a[1]),
-    n: Vec2 = [((b[1] - a[1]) / d) * by, (-(b[0] - a[0]) / d) * by]
-  return [
-    [a[0] + n[0], a[1] + n[1]],
-    [b[0] + n[0], b[1] + n[1]],
-  ]
-}
+type Row = (typeof plans.higher)[number]
 
 // Nos 8 to 12: door on the left and a stone bay from the basement to the first floor.
-const tall = (from: number, i: number): Town => ({
+const tall = ({ from, floor, door: entry, bays }: Row, i: number): Town => ({
   line: [from, from + 6.85],
   size: [9.6, 13, 15.4],
-  floor: 1.25,
-  door: { x: from + 1.2, paint: [green, black, wine, black, blue][i], reach: 2.1, head: 'canopy' },
+  floor,
+  door: { ...entry, paint: [green, black, wine, black, blue][i], head: 'canopy' },
   bays: [
     {
-      x: from + 4.6,
-      size: [1.7, 1, 0.85],
+      ...bays[0],
       top: 8.95,
       floors: [
         [0.2, 0.85],
@@ -86,15 +80,14 @@ const tall = (from: number, i: number): Town => ({
   rear: [2.4, 6, 9.6],
 })
 // Nos 13 and 14: a little lower, with a bay for the two lower floors.
-const low = (from: number, i: number): Town => ({
+const low = ({ from, floor, door: entry, bays }: Row, i: number): Town => ({
   line: [from, from + 6.25],
   size: [9.6, 11.9, 14],
-  floor: 1.2,
-  door: { x: from + 1.15, paint: [black, wine][i], reach: 2, head: 'canopy' },
+  floor,
+  door: { ...entry, paint: [black, wine][i], head: 'canopy' },
   bays: [
     {
-      x: from + 4.25,
-      size: [1.6, 0.95, 0.8],
+      ...bays[0],
       top: 5.2,
       floors: [
         [0.2, 0.85],
@@ -112,17 +105,16 @@ const low = (from: number, i: number): Town => ({
   rear: [2.4, 5.8, 8.9],
 })
 // Nos 15 and 16: broad houses with their doors side by side.
-const wide = (from: number, left: boolean): Town => {
+const wide = ({ from, floor, door: entry, bays }: Row, left: boolean): Town => {
   const at = (u: number) => (left ? from + u : from + 10 - u)
   return {
     line: [from, from + 10],
     size: [9.4, 13, 15.6],
-    floor: 1.1,
-    door: { x: at(1.35), paint: left ? green : black, reach: 1.8, head: 'pediment' },
+    floor,
+    door: { ...entry, paint: left ? green : black, head: 'pediment' },
     bays: [
       {
-        x: at(7.2),
-        size: [1.85, 1.1, 0.8],
+        ...bays[0],
         top: 8.9,
         floors: [
           [0.2, 0.8],
@@ -147,8 +139,8 @@ const georgian: Town = {
   line: [0, 12.3],
   size: [9.2, 12.6, 14.8],
   brick: 'stock:#a98f7c',
-  floor: 0.6,
-  door: { x: 6.15, wide: 1.5, high: 2.9, paint: black, reach: 1.1, head: 'canopy' },
+  floor: plans.seventeen.floor,
+  door: { ...plans.seventeen.door, high: 2.9, paint: black, head: 'canopy' },
   open: [
     { at: [1.6, 3.9, 8.4, 10.7], y: 1.75, w: 1.2, h: 2.2 },
     { at: [1.6, 3.9, 6.15, 8.4, 10.7], y: 5.6, w: 1.2, h: 2.2 },
@@ -161,15 +153,14 @@ const georgian: Town = {
   rear: [2, 5.6, 9],
 }
 function terrace(k: Kit) {
-  facing(k, [360.8, 808.7], [368.9, 887.5], () => {
+  facing(k, ...plans.fronts.terrace.line, () => {
     town(k, georgian)
-    town(k, wide(12.3, false))
-    town(k, wide(22.3, true))
-    for (const [i, x] of [32.3, 38.55].entries()) town(k, low(x, i))
-    for (let i = 0; i < 5; i++) town(k, tall(44.8 + i * 6.85, i))
+    for (const [i, h] of plans.paired.entries()) town(k, wide(h, i === 1))
+    for (const [i, h] of plans.lower.entries()) town(k, low(h, i))
+    for (const [i, h] of plans.higher.entries()) town(k, tall(h, i))
     // Free end to the south, and lower rooms of each house up to the mapped back wall
-    range(k, [0, 79.05], [0, -9.6], [deep, 13], gault, 'r', '')
-    for (const x of [32.3, 38.55, ...[0, 1, 2, 3, 4].map((i) => 44.8 + i * 6.85)]) {
+    range(k, [0, plans.fronts.terrace.w], [0, -9.6], [deep, 13], gault, 'r', '')
+    for (const { from: x } of [...plans.lower, ...plans.higher]) {
       const back = -9.55 - (x - 0.2) * 0.034
       range(k, [x, x + 3.3], [-9.6, back], [deep, 7.9], gault, 'rbl')
       facing(k, [x + 3.3, back], [x, back], () => [2.4, 5.6].forEach((y) => plain(k, 1.65, y, 1, 1.6)))
@@ -217,12 +208,11 @@ const seven: Town = {
 const six: Town = {
   line: [0, 12.7],
   size: [10.2, 14.2, 17.9],
-  floor: 1.5,
-  door: { x: 2, wide: 1.3, high: 3.1, paint: black, arch: true, reach: 1.7, head: 'ring' },
+  floor: plans.six.floor,
+  door: { ...plans.six.door, high: 3.1, paint: black, arch: true, head: 'ring' },
   bays: [
     {
-      x: 10.2,
-      size: [1.95, 1.15, 0.9],
+      ...plans.six.bays[0],
       top: 9.7,
       floors: [
         [0.2, 1],
@@ -250,45 +240,35 @@ const six: Town = {
   rear: [2.6, 6.6, 10.5],
 }
 function sixth(k: Kit) {
-  facing(
-    k,
-    ...behind(
-      [
-        [366.6, 908.2],
-        [367.9, 920.9],
-      ],
-      1.9
-    ),
-    (w) => {
-      town(k, six)
-      range(k, [0, w], [0, -10.2], [deep, 14.2], rubbed, 'lr', '')
-      k.at(0, 0, -0.9, 0, () => {
-        const holes = row([w + 1, w + 2.45], 2.4, 1, 1.7)
-        wall(k, [w, w + 3.4], [deep, 5.4], gault, holes)
-        for (const o of holes) sash(k, o, { cols: 1, rows: 1, sill: dress })
-        band(k, [w, w + 3.4], [5.3, 5.46], 0.06, dress)
-        range(k, [w, w + 3.4], [0, -9], [deep, 5.4], gault, 'b')
-      })
-      // Black spiral stair from the roof of the link
-      const [x, z, foot, top] = [w + 1.3, -5, 5.4, 13]
-      k.rod(x, foot, z, x, top + 1, z, 0.07, iron, 6)
-      for (let i = 0; i < 30; i++) {
-        const t = i * 0.42,
-          y = foot + 0.25 * (i + 1)
-        k.at(x, y, z, t, () => k.box(0.45, 0, 0, 0.9, 0.04, 0.26, iron))
-        k.box(x + 0.88 * Math.cos(t), y + 0.5, z - 0.88 * Math.sin(t), 0.025, 1, 0.025, iron)
-      }
-      k.box(w + 0.7, top, z, 1.5, 0.06, 1.2, iron)
+  facing(k, ...plans.fronts.six.line, (w) => {
+    town(k, six)
+    range(k, [0, w], [0, -10.2], [deep, 14.2], rubbed, 'lr', '')
+    k.at(0, 0, -0.9, 0, () => {
+      const holes = row([w + 1, w + 2.45], 2.4, 1, 1.7)
+      wall(k, [w, w + 3.4], [deep, 5.4], gault, holes)
+      for (const o of holes) sash(k, o, { cols: 1, rows: 1, sill: dress })
+      band(k, [w, w + 3.4], [5.3, 5.46], 0.06, dress)
+      range(k, [w, w + 3.4], [0, -9], [deep, 5.4], gault, 'b')
+    })
+    // Black spiral stair from the roof of the link
+    const [x, z, foot, top] = [w + 1.3, -5, 5.4, 13]
+    k.rod(x, foot, z, x, top + 1, z, 0.07, iron, 6)
+    for (let i = 0; i < 30; i++) {
+      const t = i * 0.42,
+        y = foot + 0.25 * (i + 1)
+      k.at(x, y, z, t, () => k.box(0.45, 0, 0, 0.9, 0.04, 0.26, iron))
+      k.box(x + 0.88 * Math.cos(t), y + 0.5, z - 0.88 * Math.sin(t), 0.025, 1, 0.025, iron)
     }
-  )
+    k.box(w + 0.7, top, z, 1.5, 0.06, 1.2, iron)
+  })
 }
 
 // No. 5: three bays under a slated mansard.
 const five: Town = {
   line: [0, 10.9],
   size: [8.2, 11.6, 14.3],
-  floor: 0.8,
-  door: { x: 1.8, wide: 1.25, high: 2.9, paint: turquoise, arch: true, reach: 1.3, head: 'ring' },
+  floor: plans.five.floor,
+  door: { ...plans.five.door, high: 2.9, paint: turquoise, arch: true, head: 'ring' },
   open: [
     { at: [5.45, 8.9], y: 1.9, w: 1.35, h: 1.9 },
     { at: [1.8, 5.45, 8.9], y: 4.95, w: 1.35, h: 2.35, hood: true },
@@ -303,11 +283,7 @@ const five: Town = {
   roof: 'none',
 }
 function fifth(k: Kit) {
-  const front: [Vec2, Vec2] = [
-    [369.2, 924.1],
-    [370.2, 935],
-  ]
-  facing(k, ...behind(front, 1.5), (w) => {
+  facing(k, ...plans.fronts.five.line, (w) => {
     town(k, five)
     const back = -8.2
     band(k, [0, w], [11.35, 11.65], 0.32, dress)
@@ -322,7 +298,7 @@ function fifth(k: Kit) {
       facing(k, [w, back], [0, back], () => [2.4, 5.4, 8.7].forEach((y) => plain(k, x, y, 1, 1.6)))
   })
   // Lower rooms along the north side
-  facing(k, ...front, () => {
+  facing(k, ...plans.fifthLine, () => {
     range(k, [0, 4.9], [-9.7, -16.3], [deep, 6.6], gault, 'rbl')
     range(k, [0, 3], [-16.3, -23.5], [deep, 6.6], gault, 'rbl')
   })
@@ -485,11 +461,10 @@ function second(k: Kit) {
 const corner: Town = {
   line: [0, 13.7],
   size: [9.4, 10.4, 12.2],
-  floor: 0.95,
-  door: { x: 6.85, wide: 1.4, high: 2.7, paint: blue, reach: 1.7, head: 'canopy' },
-  bays: [2.9, 10.8].map((x) => ({
-    x,
-    size: [1.9, 1.15, 0.85],
+  floor: plans.corner.floor,
+  door: { ...plans.corner.door, high: 2.7, paint: blue, head: 'canopy' },
+  bays: plans.corner.bays.map((bay) => ({
+    ...bay,
     top: 7.6,
     floors: [
       [0.2, 0.7],
@@ -506,11 +481,7 @@ const corner: Town = {
   roof: 'none',
 }
 function heritage(k: Kit) {
-  const [a, b]: [Vec2, Vec2] = [
-    [358.8, 795.2],
-    [360.7, 808.8],
-  ]
-  facing(k, a, b, (w) => {
+  facing(k, ...plans.fronts.corner.line, (w) => {
     town(k, corner)
     const [back, low, top] = [-9.4, 10.4, 12.3]
     range(k, [0, w], [0, back], [deep, low], gault, 'rb', '')
@@ -554,23 +525,50 @@ function heritage(k: Kit) {
   })
 }
 
+// Follow the back of the raised pavement, including its two tapers under
+// the steps. Carry the gravel 6 cm under the flags at the join.
+function pavementEdge() {
+  const way = region.roads.find((r) => r.id === 'w148699120')!
+  const edge: Vec2[] = []
+  for (let i = 0; i + 1 < way.points.length; i++) {
+    const { point, half, bends } = roadSection(way, i)
+    for (const t of [0, ...(bends ?? []), ...(i === way.points.length - 2 ? [1] : [])]) {
+      const [x, , z] = point(t, half + footWidth(way) - 0.06, 0)
+      edge.push([x, z])
+    }
+  }
+  return edge.reverse()
+}
+
 function* grounds(k: Kit) {
+  const edge = pavementEdge()
   // Front areas from the back of the pavement to the walls, in short pieces
   const areas: [from: number, to: number, wall: Vec2][] = [
     [795.2, 808.7, [358.9, 360.8]],
-    [808.7, 887.6, [361, 369]],
-    [886.6, 902, [371.9, 373]],
-    [908.2, 935, [369.3, 371.8]],
+    [808.7, 887.35, [361, 369]],
+    [887.35, 902, [371.9, 373]],
+    [908, 920.7, [368.6, 369.9]],
+    [920.7, 923.96, [370.8, 371.2]],
+    [923.96, 934.87, [370.8, 371.8]],
     [935.4, 957.5, [374.3, 376.4]],
     [961.3, 977.9, [374.7, 376.3]],
   ]
   for (const [from, to, [x, X]] of areas) {
-    const n = Math.ceil((to - from) / 4)
-    for (let i = 0; i < n; i++) {
-      const [a, b] = [i / n, (i + 1) / n],
-        [z, Z] = [from + a * (to - from), from + b * (to - from)]
-      pave(k, [beside(z, 4.55), beside(Z, 4.55), [x + b * (X - x), Z], [x + a * (X - x), z]], -0.02, i % 3 ? gravel : paving) // prettier-ignore
-      yield
+    const wallAt = (z: number): Vec2 => [x + ((X - x) * (z - from)) / (to - from), z]
+    for (let j = 1; j < edge.length; j++) {
+      const [a, b] = edge[j - 1],
+        [c, d] = edge[j]
+      const low = Math.max(from, b),
+        high = Math.min(to, d)
+      if (high <= low) continue
+      const walkAt = (z: number): Vec2 => [a + ((c - a) * (z - b)) / (d - b), z]
+      const n = Math.ceil((high - low) / 4)
+      for (let i = 0; i < n; i++) {
+        const z = low + (i * (high - low)) / n,
+          Z = low + ((i + 1) * (high - low)) / n
+        pave(k, [walkAt(z), walkAt(Z), wallAt(Z), wallAt(z)], -0.02, i % 3 ? gravel : paving)
+        yield
+      }
     }
   }
   for (const [a, b] of east) {
@@ -585,6 +583,17 @@ function* grounds(k: Kit) {
   // Dense planting to the north of the footpath, and lawn with a few bushes to the south
   for (const [i, [a, b]] of west.entries()) yield* fringe(k, a, b, i === 1)
   yield* stream(k, brook)
+  // Hobson's Conduit runs under Bateman Street. Estimate the low brick
+  // headwall on this side of the road, its cap and the shaded opening.
+  // https://duncan.mackay.co.uk/hobsonsconduit/home-page/how-to-get-to-hobsons-conduit-2/
+  rigid(k, k.ground(...outlet), () =>
+    k.at(outlet[0], 0, outlet[1], 0, () => {
+      for (const s of [-1, 1]) k.box(s * 1.035, 0.21, 0, 0.59, 0.68, 0.36, 'brick:#8b654c')
+      k.box(0, 0.17, -0.13, 1.48, 0.54, 0.1, 'matte:#222b24')
+      k.box(0, 0.49, 0, 1.48, 0.12, 0.36, 'brick:#795943')
+      k.box(0, 0.595, 0, 2.74, 0.09, 0.44, 'stone:#aaa38b')
+    })
+  )
 }
 
 export default {
