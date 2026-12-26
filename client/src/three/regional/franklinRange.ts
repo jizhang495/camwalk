@@ -505,6 +505,8 @@ function leaf(k: Kit, [a, b]: [Vec2, Vec2], h: number, tint: string) {
 export function franklinGrounds(k: Kit) {
   if (k.scope !== 'district') return
   backPavement(k, 'w3997937', 1, 1, [-535, -441], 0.45)
+  // On the south side to the tarmac before the wall of the surgery.
+  backPavement(k, 'w3997937', 1, -1, [-482.6, -451.6], 0.3)
   // On the south side up to the garden wall of Old Hall, which stands at a slight angle.
   backPavement(k, 'w3997937', 1, -1, [-572.5, -568.5], 2.3)
   backPavement(k, 'w3997937', 1, -1, [-579.2, -572.5], 2.05)
