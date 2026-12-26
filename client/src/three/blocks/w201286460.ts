@@ -52,24 +52,41 @@ function roofLight(k: Kit, left: number, ridge: number, right: number, y: number
   k.tri([right, eave, rear + 0.091], [left, eave, rear + 0.091], [ridge, y, rear + 0.091], stock)
 }
 
-function yard(k: Kit) {
-  // Only the southern 13.6 m open to the service court. The rest abuts
-  // the rear wing of the 1820s range.
-  const end = 2.333,
-    start = -11.291
-  const pitch = (end - start) / 4
-  k.box((end + start) / 2, 0.616, 0.032, end - start, 1.018, 0.118, 'stock:#94836d')
-  k.box((end + start) / 2, 3.587, 0.039, end - start, 0.209, 0.217, aged)
-  for (let i = 0; i < 4; i++) {
-    const x = start + (i + 0.5) * pitch
-    panes(k, x, 2.448, 2.475, 1.295, 6, 3, '#d7d4c4', i % 2 ? 'glass:#53616c' : 'glass:#495b64')
-    k.box(x, 2.442, 0.077, 0.099, 1.374, 0.132, aged)
-    k.box(x, 1.707, 0.074, 2.694, 0.157, 0.207, aged)
-    k.box(x, 3.254, 0.021, 2.747, 0.205, 0.144, 'stock:#9f896e')
-    for (const s of sides) k.box(x + s * 1.269, 2.456, 0.053, 0.091, 1.422, 0.117, aged)
-    k.box(x - pitch / 2 + 0.167, 2.048, 0.032, 0.335, 3.14, 0.213, 'stock:#aa9578')
+// The dotted canopy on the ground plan spans the last part of the
+// recess. Its steel beams are visible through the Mill Lane gateway.
+// https://www.greatercambridgeplanning.org/media/cc4dc5wr/mill-lane-site-analysis.pdf#page=22
+// https://rhollick.wordpress.com/2025/12/15/hinc-lucem-et-pocula-sacra/
+function canopy(k: Kit) {
+  const steel = 'metal:#383d42'
+  k.box(0.144, 3.592, 2.318, 4.364, 0.092, 4.716, 'metal:#727271')
+  for (const x of [-1.979, -0.064, 2.056]) {
+    k.box(x, 3.342, 2.341, 0.076, 0.334, 4.809, steel)
+    for (const y of [3.172, 3.514]) k.box(x, y, 2.341, 0.184, 0.051, 4.812, iron)
   }
-  for (const x of [-10.814, -3.986, 1.925]) pipe(k, x, 3.706, 0.472)
+  for (const z of [0.183, 1.572, 3.061, 4.497]) k.box(0.024, 3.438, z, 4.127, 0.149, 0.097, steel)
+  // Plant against the rear wall, above the clear walk.
+  k.box(1.611, 2.518, 3.597, 0.607, 0.908, 1.118, 'metal:#a5a39b')
+  for (const s of sides) k.box(1.633, 2.004, 3.597 + s * 0.431, 0.856, 0.102, 0.099, steel)
+  k.cyl(1.282, 2.524, 3.68, 0.378, 0.378, 0.076, steel, 12, 0, 0, Math.PI / 2)
+  for (let j = -3; j <= 3; j++)
+    k.box(1.227, 2.524 + j * 0.093, 3.68, 0.044, 0.025, 0.758 - j * j * 0.025, sheet)
+}
+
+function yard(k: Kit) {
+  // The 2008 plan shows a mostly blind service wall. The large glazed
+  // bays alongside the stair belong to the taller range across the yard.
+  k.box(-4.479, 0.616, 0.032, 13.624, 1.018, 0.118, 'stock:#94836d')
+  k.box(-4.479, 3.596, 0.039, 13.624, 0.146, 0.217, aged)
+  panes(k, -9.423, 2.164, 0.832, 1.516, 2, 4, '#d7d4c4', 'glass:#495b64')
+  k.box(-9.423, 1.302, 0.074, 1.054, 0.148, 0.207, aged)
+  k.box(-9.423, 3.087, 0.021, 1.102, 0.218, 0.144, 'stock:#9f896e')
+  for (const x of [-5.91, -3.02]) {
+    k.box(x, 2.927, 0.015, 0.692, 0.694, 0.107, 'stock:#a28c6b')
+    panel(k, x, 2.927, 0.083, 0.582, 0.581, '#343433')
+    for (let i = -2; i <= 2; i++) k.box(x, 2.927 + i * 0.101, 0.112, 0.591, 0.047, 0.084, iron, 0.282)
+  }
+  for (const x of [-10.814, -3.986]) pipe(k, x, 3.706, 0.472)
+  canopy(k)
   k.box(-7.173, 4.57, -1.28, 0.774, 1.801, 0.653, sheet)
   k.box(-7.173, 5.522, -1.28, 0.947, 0.153, 0.864, iron)
   for (let i = 0; i < 5; i++) panel(k, -7.173, 5.33 - i * 0.129, -0.936, 0.63, 0.067, '#3b3f40')
