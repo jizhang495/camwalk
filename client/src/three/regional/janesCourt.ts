@@ -1,9 +1,9 @@
 import type { Feature, Vec2 } from '../../geo'
-import { masonry, panel, type Point } from '../blocks/botolphMasonry'
+import { panel, sheet, type Point } from '../blocks/botolphMasonry'
 import { terrain, type Kit } from '../kit'
+import { coat, face, panel as brickPanel } from './homeFinish'
 import { portHead, ports } from './janesCourtPlan'
-import { both, gable, onFront, wall } from './parkerParts'
-import { slope } from './wesleyCourt'
+import { both, onFront, wall } from './parkerParts'
 
 // Janes Court, flats and houses finished in 2013 between Seymour Street and Brookfields.
 // https://www.geograph.org.uk/photo/3383002 (26 March 2013), rear and side of the first tower finished
@@ -14,21 +14,21 @@ import { slope } from './wesleyCourt'
 // https://www.geograph.org.uk/photo/6066877 (22 February 2019), south entrance, No. 14 and the arm to 27
 // Openings were measured in these photographs with the eaves and ridges of the 1 m height survey
 // flown on 11 December 2019. Walls that face the inner lawn and the back gardens are estimates.
-const buff = 'gault:#c5a373',
-  soldier = 'gault:#bd9a69',
+const buff = coat('gault:#c5a373'),
+  soldier = coat('gault:#b8945f'),
   reveal = '#96794e',
   sheetZinc = 'zinc:#6f757a',
-  slates = 'slate:#62676c',
+  slates = 'slate:#74797e',
   edge = 'metal:#3e4245',
-  box = 'zinc:#5c6266',
-  boxDark = 'zinc:#474c50',
+  box = '#62686c',
+  boxDark = '#4b5054',
   joint = 'metal:#3f4447',
   frame = 'enamel:#33383c',
   plank = 'enamel:#475158',
   groove = 'enamel:#2f373c',
   steel = 'metal:#a9adae',
-  cedar = 'board:#a5623c',
-  red = 'board:#7e4030',
+  cedar = '#a96f4b',
+  red = '#6f4234',
   rail = 'metal:#24272a'
 /** First-floor level, where a thin shadow line runs round every building over one soldier course. */
 const line = 2.72
@@ -82,7 +82,80 @@ type Block = {
   roof?: false
 }
 
-const glasses = ['glass:#39444c', 'glass:#4b575e', 'glass:#6d7a80']
+/** Brickwork of one wall from its left end, with openings cut out so that the courses run through. */
+function masonry(k: Kit, w: number, base: number, top: number, holes: Hole[]) {
+  // The splashed foot of the wall is darker and fades out below the sills.
+  const light = (y: number) => 0.72 + 0.28 * Math.min(1, (y - base) / 0.6)
+  const levels = [...new Set([base, base + 0.6, top, ...holes.flatMap((o) => [o.sill, o.head])])]
+    .filter((y) => y >= base && y <= top)
+    .sort((a, b) => a - b)
+  const sorted = [...holes].sort((a, b) => a.x - b.x)
+  for (let i = 1; i < levels.length; i++) {
+    const [lo, hi] = [levels[i - 1], levels[i]]
+    let left = -w / 2
+    const pier = (right: number) => {
+      if (right > left + 0.001) brickPanel(k, left, right, lo, hi, 0, buff, 0, light(lo), light(hi))
+    }
+    for (const o of sorted) {
+      if (o.sill >= hi || o.head <= lo) continue
+      pier(o.x - o.w / 2)
+      left = o.x + o.w / 2
+    }
+    pier(w / 2)
+  }
+  for (const { x, w, sill: a, head: b, depth } of holes) {
+    const [l, r, z] = [x - w / 2, x + w / 2, -depth]
+    sheet(k, [l, b, 0], [l, a, 0], [l, a, z], [l, b, z], reveal, 1, 0.54)
+    sheet(k, [r, a, 0], [r, b, 0], [r, b, z], [r, a, z], reveal, 1, 0.54)
+    sheet(k, [l, a, 0], [r, a, 0], [r, a, z], [l, a, z], reveal, 1, 0.65)
+    sheet(k, [r, b, 0], [l, b, 0], [l, b, z], [r, b, z], reveal, 0.78, 0.4)
+  }
+}
+
+/** Brick gable whose top follows [distance from its left end, height]. */
+function gable(k: Kit, a: Vec2, b: Vec2, base: number, top: [number, number][]) {
+  wall(k, a, b, (w) => {
+    for (let i = 1; i < top.length; i++) {
+      const [x, h] = top[i - 1],
+        [u, v] = top[i],
+        [l, r] = [x - w / 2, u - w / 2]
+      const ring: Point[] = [
+        [l, base, 0],
+        [r, base, 0],
+        [r, v, 0],
+        [l, h, 0],
+      ]
+      if (u - x > 0.001)
+        face(
+          k,
+          ring,
+          buff,
+          ring.map(([x, y]) => [x, y])
+        )
+    }
+  })
+}
+
+/** One plane of a roof or a floor from its eaves, with the courses along them. */
+function slope(k: Kit, finish: string, ...points: Point[]) {
+  const [[x, y, z], [u, , v]] = points,
+    w = Math.hypot(u - x, v - z),
+    [dx, dz] = [(u - x) / w, (v - z) / w]
+  const coords = points.map(([a, b, c]): [number, number] => {
+    const s = (a - x) * dx + (c - z) * dz
+    return [s, Math.hypot(a - x - s * dx, b - y, c - z - s * dz)]
+  })
+  const known = /^(slate|zinc):/.test(finish)
+  const paint = known ? coat(finish) : { tint: finish, gain: 1, scale: 1 }
+  const [p, , q] = points,
+    [m] = points.slice(1)
+  // Wind the plane so that it faces up.
+  if ((m[2] - p[2]) * (q[0] - p[0]) - (m[0] - p[0]) * (q[2] - p[2]) < 0)
+    return face(k, [...points].reverse(), paint, [...coords].reverse())
+  face(k, points, paint, coords)
+}
+
+const glasses = ['glass:#39444c', 'glass:#55626a', 'glass:#808d92']
 /** Window or door in an opening of the brickwork, or on the face behind a grey frame. */
 function fill(k: Kit, o: Hole) {
   const { x, w, sill, head, depth, kind } = o,
@@ -141,12 +214,12 @@ function greyBox(k: Kit, w: number, b: Box) {
     k.box(0, top + 0.012, out / 2 - 0.01, b.w + 0.05, 0.024, out + 0.05, joint)
     const lo = low + rim,
       hi = top - rim
-    panel(k, 0, (lo + hi) / 2, 0.03, inner, hi - lo, boxDark, 1, 0.72)
+    panel(k, 0, (lo + hi) / 2, 0.075, inner, hi - lo, boxDark, 1, 0.72)
     if (h > 3)
       for (const t of [1 / 3, 2 / 3])
         for (const s of both) k.box((s * b.w) / 2, low + h * t, out / 2, 0.008, 0.012, out - 0.02, joint)
     const pane = (kind: Kind, x: number, wide: number, sill: number, head: number) =>
-      k.at(0, 0, 0.05, 0, () => fill(k, hole(kind, x, wide, sill, head, 0)))
+      k.at(0, 0, 0.085, 0, () => fill(k, hole(kind, x, wide, sill, head, 0)))
     if (style === 'one') return pane('pair', 0, inner - 0.06, lo + 0.03, hi - 0.03)
     if (style === 'slot') {
       // One high pane from floor to floor in the deep frame.
@@ -156,7 +229,7 @@ function greyBox(k: Kit, w: number, b: Box) {
     }
     if (style === 'stair') {
       pane('tall', -inner * 0.24, inner * 0.46, lo + 0.28, hi - 0.34)
-      k.box(inner * 0.27, (lo + hi) / 2, 0.045, 0.014, hi - lo, 0.02, joint)
+      k.box(inner * 0.27, (lo + hi) / 2, 0.075, 0.014, hi - lo, 0.02, joint)
       return
     }
     if (style === 'rails') {
@@ -174,14 +247,22 @@ function greyBox(k: Kit, w: number, b: Box) {
       strip = inner * 0.32,
       wide = inner - strip - 0.03,
       x = (-s * (inner - wide)) / 2
-    k.box((s * (inner - strip)) / 2, (lo + hi) / 2, 0.06, strip, hi - lo, 0.05, cedar)
+    k.box((s * (inner - strip)) / 2, (lo + hi) / 2, 0.1, strip, hi - lo, 0.05, cedar)
+    for (const t of [-0.17, 0.17])
+      k.box((s * (inner - strip)) / 2 + t * strip * 2 * 0.98, (lo + hi) / 2, 0.126, 0.01, hi - lo, 0.006, '#6d4630')
     pane('tall', x, wide, lo + 0.03, lo + 2.12)
     pane('tall', x, wide, hi - 2.12, hi - 0.03)
   })
 }
 
 /** Standing seams or slates on one slope, with the eaves first, a gutter and dark verges. */
-function cover(k: Kit, tint: string, a: Point, b: Point, c: Point, d: Point, ends = [true, true]) {
+function cover(
+  k: Kit,
+  tint: string,
+  [a, b, c, d]: Point[],
+  ends = [true, true],
+  frames: [number, number][] = []
+) {
   slope(k, tint, a, b, c, d)
   const mix = (p: Point, q: Point, t: number): Point => [
     p[0] + (q[0] - p[0]) * t,
@@ -193,7 +274,7 @@ function cover(k: Kit, tint: string, a: Point, b: Point, c: Point, d: Point, end
     for (let i = 1; i < n; i++) {
       const p = mix(a, b, i / n),
         q = mix(d, c, i / n)
-      k.rod(p[0], p[1] + 0.012, p[2], q[0], q[1] + 0.012, q[2], 0.017, 'zinc:#5f6569', 4)
+      k.rod(p[0], p[1] + 0.012, p[2], q[0], q[1] + 0.012, q[2], 0.017, '#5f6569', 4)
     }
   }
   for (const [p, q, on] of [
@@ -201,7 +282,14 @@ function cover(k: Kit, tint: string, a: Point, b: Point, c: Point, d: Point, end
     [b, c, ends[1]],
   ] as const)
     if (on) k.rod(p[0], p[1] - 0.02, p[2], q[0], q[1] - 0.02, q[2], 0.075, edge, 4)
-  k.rod(a[0], a[1] - 0.05, a[2], b[0], b[1] - 0.05, b[2], 0.08, edge, 6)
+  // Grey frames that rise above the eaves cut the gutter.
+  const w = Math.hypot(b[0] - a[0], b[2] - a[2])
+  let from = 0
+  for (const [l, r] of [...frames, [w, w]]) {
+    const [p, q] = [mix(a, b, from / w), mix(a, b, l / w)]
+    k.rod(p[0], p[1] - 0.05, p[2], q[0], q[1] - 0.05, q[2], 0.08, edge, 6)
+    from = r
+  }
 }
 
 /** Blue panels on part of a slope, given as fractions along the eaves and up the slope. */
@@ -248,9 +336,12 @@ function course(k: Kit, w: number, free: [number, number][]) {
         [r, hi, z],
         [l, hi, z],
       ]
-      const uv = p.map(([x, y]): [number, number] => [y, x])
-      k.tri(p[0], p[1], p[2], soldier, [uv[0], uv[1], uv[2]])
-      k.tri(p[0], p[2], p[3], soldier, [uv[0], uv[2], uv[3]])
+      face(
+        k,
+        p,
+        soldier,
+        p.map(([x, y]) => [y, x])
+      )
       panel(k, (l + r) / 2, line - 0.006, 0.006, r - l, 0.02, '#6d5636')
     }
   }
@@ -304,7 +395,7 @@ function block(k: Kit, base: number, b: Block) {
       own = boxes.filter((g) => g.side === side)
     wall(k, p, q, (w) => {
       const moved = (holes[side] ?? []).map((o) => ({ ...o, x: o.x - w / 2 }))
-      masonry(k, w, base, tops[side], buff, moved, reveal)
+      masonry(k, w, base, tops[side], moved)
       for (const o of moved) fill(k, o)
       for (const g of own) greyBox(k, w, g)
       if (tops[side] > line + 0.3)
@@ -329,8 +420,8 @@ function block(k: Kit, base: number, b: Block) {
   ]
   const back = profile.map(([x, y]): [number, number] => [span - x, y]).reverse()
   const [first, last] = along ? (['right', 'left'] as const) : (['front', 'rear'] as const)
-  if (!skip.includes(first)) gable(k, ...ends[first], low, profile, buff)
-  if (!skip.includes(last)) gable(k, ...ends[last], low, back, buff)
+  if (!skip.includes(first)) gable(k, ...ends[first], low, profile)
+  if (!skip.includes(last)) gable(k, ...ends[last], low, back)
   if (b.roof === false) return
   const o = 0.05,
     y = 0.03
@@ -364,7 +455,10 @@ function block(k: Kit, base: number, b: Block) {
         ],
       ]
   const open = along ? [!skip.includes('left'), !skip.includes('right')] : [true, true]
-  for (const [p, q, s, t] of slopes) cover(k, tint, p, q, s, t, open)
+  const high = boxes.filter((g) => g.side === 'front' && along && g.top > e - 0.1)
+  slopes.forEach((plane, i) =>
+    cover(k, tint, plane, open, i ? [] : high.map((g) => [g.x - g.w / 2 + o, g.x + g.w / 2 + o]))
+  )
   const [, , c, d] = slopes[0]
   k.rod(c[0], c[1] + 0.01, c[2], d[0], d[1] + 0.01, d[2], 0.06, edge, 6)
   return slopes
@@ -400,7 +494,7 @@ function terrace(
   for (const [side, holes] of Object.entries(walls) as [Side, Hole[]][])
     wall(k, ...ends[side], (w) => {
       const moved = holes.map((o) => ({ ...o, x: o.x - w / 2 }))
-      masonry(k, w, base, top, buff, moved, reveal)
+      masonry(k, w, base, top, moved)
       for (const o of moved) fill(k, o)
       course(
         k,
@@ -408,7 +502,7 @@ function terrace(
         holes.filter((o) => o.head > line - 0.24).map((o) => [o.x - o.w / 2, o.x + o.w / 2])
       )
       k.box(0, top + 0.02, -0.12, w, 0.05, 0.3, edge)
-      panel(k, 0, (deck + top) / 2, -0.24, w, top - deck, buff, 0.8)
+      brickPanel(k, -w / 2, w / 2, deck, top, -0.24, buff, 0, 0.8)
     })
   slope(k, 'pavers:#a39e93', [l, deck, near], [r, deck, near], [r, deck, far], [l, deck, far])
 }
@@ -431,13 +525,12 @@ function carPorts(k: Kit, site: Feature, base: number) {
   const { deep, spans } = ports[site.id]
   const from = 0.13
   for (const [l, r] of spans) {
-    const w = r - l,
-      x = (l + r) / 2,
-      y = (base + portHead) / 2,
-      h = portHead - base
-    k.at(x, 0, -deep, 0, () => panel(k, 0, y, 0, w, h, buff, 0.42, 0.36))
-    wall(k, [l, -from], [l, -deep], (d) => panel(k, 0, y, 0, d, h, buff, 0.6, 0.5))
-    wall(k, [r, -deep], [r, -from], (d) => panel(k, 0, y, 0, d, h, buff, 0.6, 0.5))
+    const x = (l + r) / 2
+    const inside = (a: Vec2, b: Vec2, light: number) =>
+      wall(k, a, b, (w) => brickPanel(k, -w / 2, w / 2, base, portHead, 0, buff, 0, light, light * 0.85))
+    inside([l, -deep], [r, -deep], 0.45)
+    inside([l, -from], [l, -deep], 0.62)
+    inside([r, -deep], [r, -from], 0.62)
     slope(
       k,
       '#3a3935',
@@ -814,6 +907,8 @@ export function janesFlat(k: Kit, site: Feature) {
       k.box(0, hi - 0.17, out / 2 - 0.05, w - 0.28, 0.02, out - 0.12, cedar)
       for (const s of both) k.box(s * 1.5, (lo + hi) / 2, 0.02, 0.36, hi - lo - 0.36, 0.03, cedar)
       k.box(0, 5.42, 0.02, 2.66, 0.9, 0.03, cedar)
+      for (let y = lo + 0.42; y < hi - 0.2; y += 0.2)
+        for (const s of both) k.box(s * (w / 2 - 0.137), y, out / 2 - 0.05, 0.004, 0.008, out - 0.12, '#7a4f36')
       rails(k, 0, w - 0.26, lo + 0.2, out - 0.08, 1.1)
     })
   })
@@ -870,7 +965,7 @@ export function janesLink(k: Kit, site: Feature) {
   onFront(k, site, e, (_, base, grade) => {
     const [[l, r]] = spans
     block(k, base, {
-      box: [0, 7.66, 0, -7],
+      box: [-0.08, 7.74, 0, -7],
       eaves: [5.5, 5.4],
       ridge: 6.65,
       at: 0.54,
@@ -890,7 +985,7 @@ export function janesLink(k: Kit, site: Feature) {
     })
     // Lower slope over the rooms behind.
     block(k, base, {
-      box: [0, 7.66, -6.95, -11.75],
+      box: [-0.08, 7.66, -6.95, -11.75],
       eaves: [4.28, 3.2],
       ridge: 4.3,
       at: 0.02,
