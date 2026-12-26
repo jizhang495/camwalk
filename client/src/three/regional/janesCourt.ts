@@ -37,7 +37,7 @@ const upper = 2.75
 type Kind = 'tall' | 'pair' | 'small' | 'glazed' | 'plank' | 'gate' | 'port'
 type Hole = { x: number; w: number; sill: number; head: number; depth: number; kind: Kind }
 type Side = 'front' | 'rear' | 'left' | 'right'
-const hole = (kind: Kind, x: number, w: number, sill: number, head: number, depth = 0.13): Hole => ({
+export const hole = (kind: Kind, x: number, w: number, sill: number, head: number, depth = 0.13): Hole => ({
   x,
   w,
   sill,
@@ -46,7 +46,7 @@ const hole = (kind: Kind, x: number, w: number, sill: number, head: number, dept
   kind,
 })
 /** One bay of windows, a tall one on each upper floor over a shorter one at the ground. */
-const bay = (x: number, floors: number, w = 1.05, kind: Kind = 'tall', ground = true) => [
+export const bay = (x: number, floors: number, w = 1.05, kind: Kind = 'tall', ground = true) => [
   ...(ground ? [hole(kind === 'pair' ? 'pair' : 'small', x, w, 1.06, 2.42)] : []),
   ...Array.from({ length: floors - 1 }, (_, i) => hole(kind, x, w, 3.16 + i * upper, 5.18 + i * upper)),
 ]
@@ -77,6 +77,8 @@ type Block = {
   pipes?: [Side, number][]
   /** Extends the ridge into the roof of a neighbour at the left end. */
   valley?: number
+  /** Metres which the sides move to the right for each metre towards the front, on a skewed plan. */
+  lean?: number
   roof?: false
 }
 
@@ -299,7 +301,7 @@ function cover(
 }
 
 /** Blue panels on part of a slope, given as fractions along the eaves and up the slope. */
-function solar(
+export function solar(
   k: Kit,
   [a, b, c, d]: Point[],
   [u, U, v, V]: [number, number, number, number],
@@ -323,7 +325,7 @@ function solar(
   }
 }
 /** Dark flue through a slope. */
-const flue = (k: Kit, x: number, y: number, z: number) => {
+export const flue = (k: Kit, x: number, y: number, z: number) => {
   k.cyl(x, y + 0.1, z, 0.06, 0.06, 0.8, edge, 8)
   k.cyl(x, y + 0.53, z, 0.095, 0.095, 0.1, edge, 8)
 }
@@ -358,7 +360,7 @@ function course(k: Kit, w: number, free: [number, number][]) {
   put(w / 2)
 }
 
-function block(k: Kit, base: number, b: Block) {
+export function block(k: Kit, base: number, b: Block) {
   const {
     box: [l, r, near, far],
     run = 'along',
@@ -371,26 +373,16 @@ function block(k: Kit, base: number, b: Block) {
     boxes = [],
     pipes = [],
     valley = 0,
+    lean = 0,
   } = b
+  const corner = (x: number, z: number): Vec2 => [x + lean * z, z]
   const low = Math.min(e, f),
     along = run === 'along'
   const ends: Record<Side, [Vec2, Vec2]> = {
-    front: [
-      [l, near],
-      [r, near],
-    ],
-    rear: [
-      [r, far],
-      [l, far],
-    ],
-    left: [
-      [l, far],
-      [l, near],
-    ],
-    right: [
-      [r, near],
-      [r, far],
-    ],
+    front: [corner(l, near), corner(r, near)],
+    rear: [corner(r, far), corner(l, far)],
+    left: [corner(l, far), corner(l, near)],
+    right: [corner(r, near), corner(r, far)],
   }
   const tops: Record<Side, number> = along
     ? { front: e, rear: f, left: low, right: low }
@@ -460,18 +452,25 @@ function block(k: Kit, base: number, b: Block) {
           [l + m, ridge + y, near + o],
         ],
       ]
+  if (lean) for (const plane of slopes) for (const p of plane) p[0] += lean * p[2]
   const open = along ? [!skip.includes('left'), !skip.includes('right')] : [true, true]
   const high = boxes.filter((g) => g.side === 'front' && along && g.top > e - 0.1)
   slopes.forEach((plane, i) =>
     cover(k, tint, plane, open, i ? [] : high.map((g) => [g.x - g.w / 2 + o, g.x + g.w / 2 + o]))
   )
+  // The frames run back into the slope behind them.
+  if (along)
+    for (const { x, w, top } of high.filter((g) => g.top > e + 0.15)) {
+      const back = ((top - e) * m) / (ridge - e)
+      k.box(l + x, (e + top) / 2 - 0.1, near - back / 2 + 0.02, w - 0.02, top - e + 0.17, back + 0.1, box)
+    }
   const [, , c, d] = slopes[0]
   k.rod(c[0], c[1] + 0.01, c[2], d[0], d[1] + 0.01, d[2], 0.06, edge, 6)
   return slopes
 }
 
 /** Flat storey with a roof terrace behind its parapet. Its walls are named as those of a block. */
-function terrace(
+export function terrace(
   k: Kit,
   base: number,
   [l, r, near, far]: [number, number, number, number],
@@ -514,7 +513,7 @@ function terrace(
 }
 
 /** Red-brown rafters on slim posts over a roof terrace. They run from the first depth to the second. */
-function pergola(k: Kit, l: number, r: number, near: number, far: number, deck: number, y = 4.98) {
+export function pergola(k: Kit, l: number, r: number, near: number, far: number, deck: number, y = 4.98) {
   for (const z of [near - 0.35, far + 0.35]) {
     k.box((l + r) / 2, y - 0.17, z, r - l, 0.14, 0.09, red)
     for (const x of [l + 0.12, r - 0.12]) k.box(x, (deck + y - 0.24) / 2, z, 0.1, y - 0.24 - deck, 0.1, red)
