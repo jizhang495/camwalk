@@ -873,6 +873,13 @@ export class Kit {
       // These finishes use only vertex tint in the walk.
       const plain = finish === 'matte' || finish === 'metal' || finish === 'light'
       add(live ? yield* walkFaces(faces, !plain) : fullFaces(faces), finish)
+      // A sign painter can keep this Kit for as long as its street stands. The
+      // scratch buffers are larger than the finished street, so let them go.
+      if (live) this.faces.delete(finish)
+    }
+    if (live) {
+      this.batches.clear()
+      this.groundFaces.clear()
     }
     this.dry.finish(this.root, this.tileGround)
     return this.root
