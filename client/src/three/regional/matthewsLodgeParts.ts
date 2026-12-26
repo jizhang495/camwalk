@@ -12,7 +12,7 @@ import { black, both, deep, lead, sash, white, type Opening } from './matthewsCo
 // corner and the garden pavilions of St Matthew's Gardens have in common. The
 // photographs are listed in matthewsLodges.ts.
 
-export const buff = coat('gault:#cbb483'),
+export const buff = coat('painted:#cfb38c'),
   rendered = coat('render:#e6e0cf'),
   slates = coat('slate:#6b6a68')
 export const trim = '#e2d8b8',
@@ -284,7 +284,8 @@ export function verandah(
       [p, q] = [curve[i - 1], curve[i]]
     const f = p[0] + ((q[0] - p[0]) * (y - p[1])) / (q[1] - p[1])
     const side = (1 - f) * run
-    for (const u of [from + side - 0.03, to - side + 0.03]) k.box(u, head + 0.07 + h + 0.0375, 0.008, 0.16, 0.075, 0.014, '#7b868b')
+    for (const u of [from + side - 0.03, to - side + 0.03])
+      k.box(u, head + 0.07 + h + 0.0375, 0.008, 0.16, 0.075, 0.014, '#7b868b')
   }
   const wide = to - from,
     x = (from + to) / 2
@@ -306,7 +307,18 @@ export function verandah(
   k.box(x, head - 0.17, post, wide - 0.1, 0.02, 0.02, black)
   const n = Math.round((wide - 0.2) / 0.19)
   for (let i = 0; i < n; i++)
-    k.box(from + 0.1 + ((i + 0.5) * (wide - 0.2)) / n, head - 0.09, post, 0.21, 0.013, 0.013, black, 0, 0, i % 2 ? 0.72 : -0.72)
+    k.box(
+      from + 0.1 + ((i + 0.5) * (wide - 0.2)) / n,
+      head - 0.09,
+      post,
+      0.21,
+      0.013,
+      0.013,
+      black,
+      0,
+      0,
+      i % 2 ? 0.72 : -0.72
+    )
   for (const s of both) {
     const u = s < 0 ? from + 0.06 : to - 0.06
     k.box(u, head, post / 2, 0.045, 0.045, post, black)
@@ -324,7 +336,8 @@ export function globe(k: Kit, x: number, y: number) {
 /** Black louvres in a frame. Y runs from the foot to the head of the opening. */
 export function louvres(k: Kit, x: number, w: number, low: number, top: number, z = -0.05) {
   sheet(k, x - w / 2, x + w / 2, low, top, z - 0.035, '#15171a')
-  for (const s of both) k.box(x + s * (w / 2 - 0.025), (low + top) / 2, z + 0.02, 0.05, top - low, 0.08, '#24272b')
+  for (const s of both)
+    k.box(x + s * (w / 2 - 0.025), (low + top) / 2, z + 0.02, 0.05, top - low, 0.08, '#24272b')
   for (const y of [low + 0.025, top - 0.025]) k.box(x, y, z + 0.02, w - 0.1, 0.05, 0.08, '#24272b')
   const n = Math.round((top - low - 0.1) / 0.105)
   for (let i = 0; i < n; i++)

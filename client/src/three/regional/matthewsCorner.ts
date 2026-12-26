@@ -41,7 +41,7 @@ import {
 // 11 December 2019. Courts: Geograph 3154632 (2012) and 8287746 (3 April 2026). Turret:
 // Geograph 3551735 (5 July 2013) and 8287946 (3 April 2026).
 
-const buff = coat('gault:#cbb483'),
+const buff = coat('painted:#cfb38c'),
   cream = coat('render:#e8d9ac'),
   hung = coat('slate:#4b5157'),
   slates = coat('slate:#6b6a68'),
@@ -826,7 +826,7 @@ export const cornerBlock = (id: string, name: string, view: BuildingDetail['view
   id,
   name,
   view,
-  wall: 'gault:#cbb483',
+  wall: 'painted:#cfb38c',
   roof: 'slate:#6b6a68',
   eaves: soffitAt,
   roofRise: 3,

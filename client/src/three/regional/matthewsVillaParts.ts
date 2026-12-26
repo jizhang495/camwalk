@@ -327,7 +327,7 @@ export function leadHood(k: Kit, x0: number, x1: number, y: number, out: number,
 export function louvredShed(k: Kit, w: number, d: number) {
   const h = 1.08,
     ridge = 1.5
-  k.box(0, h / 2 - 0.1, 0, w, h + 0.2, d, coat('gault:#c3aa78').tint)
+  k.box(0, h / 2 - 0.1, 0, w, h + 0.2, d, coat('painted:#c6ab84').tint)
   for (const s of both) {
     const [a, b] = [s * 0.06, s * (w / 2 - 0.24)]
     const x = (a + b) / 2,

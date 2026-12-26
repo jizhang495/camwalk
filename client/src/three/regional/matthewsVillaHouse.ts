@@ -13,7 +13,7 @@ import { roofOver, type Body } from './matthewsRoofs'
 // Frame, walls and grounds shared by the four middle blocks and the three hipped end
 // houses of St Matthew's Gardens, built about 2000.
 
-export const buff = coat('gault:#cbb483'),
+export const buff = coat('painted:#cfb38c'),
   cream = coat('render:#e8d9ac'),
   /** Lower part of the rendered walls, lined out like stone. */
   pale = coat('render:#ece2c6')

@@ -7,7 +7,8 @@ import type { Home, HomeChange, HomeOptions, WallPlan } from './homeTypes'
 // the Environment Agency survey flown on 11 December 2019.
 const white = '#ebe8df'
 const lead = '#8b9498'
-const brick = 'gault:#cbb483'
+// Even buff brick of about 2000. The stock scan is far too mottled, so take its relief alone.
+const brick = 'painted:#cfb38c'
 
 /** Heights over the pavement. Most backs are one long slope, those of the north block a second mansard. */
 export const longBack = { ridgeAt: 2.9, rearEaves: 5.5, depth: 7.3 } satisfies HomeOptions
@@ -34,12 +35,12 @@ export const townRow = {
   thrift: true,
   wall: brick,
   // Segmental heads, courses and the cogged cornice are of the same brick, seen in a slightly warmer light.
-  lintel: 'gault:#d0b780',
+  lintel: 'painted:#d5bb92',
   arch: 'segment',
   allHeads: true,
-  dentil: 'gault:#c9b17f',
+  dentil: 'painted:#cbae88',
   cogged: 'eaves',
-  band: 'gault:#c9b17f',
+  band: 'painted:#cbae88',
   bandAt: [5.62],
   bandHigh: 0.15,
   cover: 'slate:#55595e',
@@ -73,7 +74,7 @@ export const townRow = {
   garden: 'open',
   paving: 'flags',
   // Railings stand on one course of dark blue bricks.
-  gardenWall: 'gault:#43464a',
+  gardenWall: 'painted:#43464a',
   railFoot: 0.12,
   drive: 'none',
   bins: false,
@@ -89,8 +90,8 @@ type Patch = NonNullable<HomeOptions['patches']>[number]
 /** Boarded store door flush with the wall, and the blind panel between the bedroom windows. */
 const trimmings = (store: Hex, head: number): Patch[] => [
   [0.86, 0.85, -0.3, head - 0.03, `plank:${store}`],
-  [0.86, 0.97, head - 0.03, head + 0.19, 'gault:#d0b780'],
-  [0.47, 0.45, 3.35, 5.05, 'gault:#bda878'],
+  [0.86, 0.97, head - 0.03, head + 0.19, 'painted:#d5bb92'],
+  [0.47, 0.45, 3.35, 5.05, 'painted:#c1a680'],
   [0.47, 0.6, 3.21, 3.34, `board:${white}`],
   alarm(0.355),
 ]

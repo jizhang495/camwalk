@@ -16,7 +16,7 @@ export const white = '#ebe8df',
   lead = '#8b9498'
 export const both = [-1, 1]
 const frame = '#f0efea',
-  heads = coat('gault:#d5bd88'),
+  heads = coat('painted:#d8be98'),
   stackCream = coat('render:#dccfae')
 
 // Openings. X runs along the wall and the face of the wall is at z = 0.

@@ -32,7 +32,7 @@ import {
 // The height survey of 11 December 2019 shows the same bent roof on all four pairs. The
 // backs are not on any photograph.
 
-const buff = coat('gault:#cbb483'),
+const buff = coat('painted:#cfb38c'),
   slates = coat('slate:#7d7167'),
   leads = coat('zinc:#7f878b')
 const frame = '#f0efea',
@@ -895,7 +895,7 @@ export const cornerPair = (
   name,
   ...(partOf ? { partOf } : {}),
   view,
-  wall: 'gault:#cbb483',
+  wall: 'painted:#cfb38c',
   roof: 'slate:#7d7167',
   eaves: soffitAt,
   roofRise: 3.4,

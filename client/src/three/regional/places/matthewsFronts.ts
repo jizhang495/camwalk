@@ -3,7 +3,7 @@ import type { Kit } from '../../kit'
 import { pave } from '../placeParts'
 import type { Place } from '../placePainters'
 
-// Paving between the town houses in streets/w4678126.ts and the footway. Slabs
+// Paving between the town houses and the footway or walk before them. Slabs
 // run up to the wall of the houses, with the railings on them, as in
 // https://www.geograph.org.uk/photo/8287697 (April 2026). In the photographs the
 // ground behind the railings is a sunk yard, which the game has at street level.
@@ -22,6 +22,17 @@ const rows: [left: Vec2, right: Vec2, out: number][] = [
   [[1696.4, -219.3], [1677.3, -212.6], 3.25],
   // 223 to 233
   [[1661.6, -221.8], [1647.8, -261.9], 1.75],
+  // 17 to 25 behind the mapped line, 10 and 12, 68 to 72
+  [[1624.24, -331.17], [1616.04, -354.87], 1.2],
+  [[1627, -358], [1630.1, -348.7], 1.1],
+  [[1686.7, -368], [1681.7, -382.3], 1.4],
+  // 22 to 26 and 54 to 58, out to the walk north of the lawn
+  [[1641.9, -340.3], [1654.8, -344.7], 2.1],
+  [[1670, -349.9], [1682.9, -354.4], 1.8],
+  // 41 to 47, 63 to 67 and 87 to 111
+  [[1620.2, -378.2], [1638.3, -386.9], 2],
+  [[1654.7, -394.8], [1668.4, -401.5], 2.1],
+  [[1691, -391.5], [1712.3, -330.1], 1.3],
 ]
 
 function* paint(k: Kit) {

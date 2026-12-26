@@ -48,10 +48,20 @@ export default {
     [9, 1, 14, 'lamp'],
     [9, 1, 44, 'lamp'],
   ],
-  // Double yellow lines keep the side of the houses free. A few cars stand along the lawn.
+  // Double yellow lines keep the outer side free. Cars stand along the lawn and the two courts, where
+  // the survey of 2019 has them and https://www.geograph.org.uk/photo/7354497 (December 2022) shows two.
   parking: [
+    [3, 6.6, -1.9, 2],
+    [3, 12.6, -1.9, 5],
+    [3, 41.2, -1.9, 0],
+    [3, 47, -1.9, 4],
     [6, 64, -1.9, 3],
     [6, 71, -1.9, 1],
+    [6, 108, -1.9, 6],
+    [9, 9.8, -1.9, 0],
+    [9, 15.6, -1.9, 3],
+    [9, 40, -1.9, 5],
+    [9, 46, -1.9, 2],
   ],
   homes: [
     // 17 to 25, facing the lawn from the west. The survey has these fronts behind the mapped line.

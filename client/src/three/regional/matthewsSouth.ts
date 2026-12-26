@@ -11,7 +11,7 @@ type Patch = NonNullable<HomeOptions['patches']>[number]
 type Fence = NonNullable<HomeOptions['fences']>[number]
 type Run = [from: number, to: number]
 const white = '#ebe8df'
-const head = 'gault:#d0b780'
+const head = 'painted:#d5bb92'
 
 /**
  * Railings `deep` metres before the wall with an end returned to it beside each door. The runs are in
@@ -111,7 +111,7 @@ export function broadHouse(id: string, wide: number, { level = false } = {}): Ho
   const patches: Patch[] = [
     [at(store), 0.85, -0.3, 2.27, `plank:${white}`],
     [at(store), 0.97, 2.27, 2.49, head],
-    [at(door), 0.45, 3.35, 5.05, 'gault:#bda878'],
+    [at(door), 0.45, 3.35, 5.05, 'painted:#c1a680'],
     [at(door), 0.6, 3.21, 3.34, `board:${white}`],
     [at(1.88), 0.17, 4.3, 4.6, 'board:#e3e2dc'],
   ]

@@ -687,7 +687,7 @@ export const lodge = (id: string, name: string, view: BuildingDetail['view']): B
   id,
   name,
   view,
-  wall: 'gault:#cbb483',
+  wall: 'painted:#cfb38c',
   roof: 'slate:#6b6a68',
   eaves: soffit,
   roofRise: top - soffit,
