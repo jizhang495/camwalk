@@ -25,6 +25,8 @@ export const thodaySchool = {
   tall: { from: 0.35, to: 11.4, start: 5.7, end: 26, recess: { wall: 4.3, v: [14.6, 20.3] as Vec2 } },
   /** Low rooms in the corner of the court. */
   low: { to: 17.5, end: 15 },
+  /** Dense low planting before the south end. */
+  shrubs: { u: [0.5, 9.4] as Vec2, v: [-0.75, 4.3] as Vec2 },
   /** Canted bay beside the south end. */
   bay: { mid: 11.15, half: 1.15, face: 0.62, out: 0.75 },
   /** Bay with a window at the main entrance, the roof over both and its post. */
@@ -127,6 +129,7 @@ const bay = (at: Frame, id: string, u: number, b: { half: number; face: number; 
     ])
     solids.push(
       bay(at, 'thoday-school-bay', s.bay.mid, s.bay),
+      box(at, 'thoday-school-shrubs', s.shrubs.u, s.shrubs.v, 0.8),
       box(at, 'thoday-school-porch', s.porch.bay, [-s.porch.out, 0], 2.6),
       solidPost('thoday-school-post', at(...s.post), 0.12, 2.4),
       ...solidLine('thoday-school-rail', map(at, s.rail), 0.08, 1)

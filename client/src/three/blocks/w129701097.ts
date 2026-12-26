@@ -5,7 +5,17 @@ import { onFront, passage, type Site } from '../regional/gwydirParts'
 import { flat, type Point } from '../regional/homeFinish'
 import { at, dormer, P, saddle, slates, stack, vergeLine } from '../regional/rossParts'
 import { crestTiles, black } from '../regional/schoolCourtParts'
-import { arches, blueSlate, buffBrick, doorOf, fitting, sashBay, sashOf } from '../regional/thodayCourtsParts'
+import {
+  arches,
+  blueSlate,
+  buffBrick,
+  doorOf,
+  fitting,
+  rafterFeet,
+  redLights,
+  sashBay,
+  sashOf,
+} from '../regional/thodayCourtsParts'
 import { briggsWest as plan } from '../regional/thodayCourtsPlan'
 import type { BuildingDetail } from './types'
 
@@ -52,6 +62,8 @@ function walls(k: Kit, s: Site) {
     },
     (w) => {
       for (const x of [3.4, 10.6, 14.2, w - 0.15]) downpipe(k, x, s.grade(x, 0.15), eaves - 0.25, 0.07, black)
+      redLights(k, 4.12, -0.066)
+      rafterFeet(k, 0.1, w - 0.1, eaves - 0.24 * rise - 0.15, 0.18)
       fitting(k, 3.17, 1.92, 0.13, 0.26, '#e9e9e4')
       fitting(k, 7.55, 1.88, 0.13, 0.24, '#b5a273')
     }

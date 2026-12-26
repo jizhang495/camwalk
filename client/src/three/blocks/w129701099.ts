@@ -5,12 +5,12 @@ import { eavesBoard, onEdge, onFront, passage, type Site } from '../regional/gwy
 import { flat } from '../regional/homeFinish'
 import { at, P, saddle, slates, stack, vergeLine } from '../regional/rossParts'
 import {
-  arches,
   blueBrick,
   blueSlate,
   buffBrick,
   doorOf,
   fitting,
+  rafterFeet,
   sashBay,
   sashOf,
   storeDoor,
@@ -47,7 +47,7 @@ const gate = (s: Site, from: number, to: number, z: number): Item => ({
   top: crown,
   deep: 0.02,
   arch: curve,
-  paint: (k, o) => archBricks(k, o, curve, arches, 0.3),
+  paint: (k, o) => archBricks(k, o, curve, buffBrick, 0.3),
 })
 
 function walls(k: Kit, s: Site) {
@@ -70,6 +70,7 @@ function walls(k: Kit, s: Site) {
     },
     () => {
       for (const x of [5, 17.05]) downpipe(k, x, s.grade(x, 0.15), eaves - 0.25, 0.08, '#3b3d40', 0.045)
+      rafterFeet(k, 0.1, end - 0.3, eaves - 0.28 * rise - 0.15)
       k.cyl(10.95, 1.9, 0.05, 0.022, 0.022, 3.6, '#3b3d40', 6)
       k.cyl(end - 0.05, 1.6, 0.04, 0.02, 0.02, 3, '#c9b48c', 6)
       for (const [x, y] of [

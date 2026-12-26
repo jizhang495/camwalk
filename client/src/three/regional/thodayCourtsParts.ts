@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { side, soldiers, type Item } from './catharineParts'
 import { door, onEdge, opening, room, type Site } from './gwydirParts'
-import { coat, dim, sheet, type Coat, type Point } from './homeFinish'
+import { coat, dim, panel, sheet, type Coat, type Point } from './homeFinish'
 import { archedDoor, at, brickSash, P, slates, soffit } from './rossParts'
 import { crestTiles, navy, plastic, red, sillStone, white } from './schoolCourtParts'
 
@@ -10,15 +10,48 @@ import { crestTiles, navy, plastic, red, sillStone, white } from './schoolCourtP
 // and Ross Street: canted bays under slate hoods, sashes, doors and plain windows.
 
 /** Bill Briggs Court: buff brick, blue-black slates, white sashes and navy doors. */
-export const buffBrick = coat('gault:#b09a72'),
-  arches = coat('gault:#97815d'),
+export const buffBrick = coat('gault:#bdac91'),
+  arches = coat('gault:#96836a'),
   blueBrick = coat('brick:#4a4648'),
   blueSlate = coat('slate:#484e5a'),
   doorBlue = '#1f3566'
 const lead = '#8d9399'
 
-export const sashOf = (mid: number, w: number, low: number, top: number, rise = 0.09): Item =>
-  brickSash(mid, w, low, top, { brick: arches, rise })
+const quad = (k: Kit, tint: string, a: Point, b: Point, c: Point, d: Point) => {
+  k.tri(a, b, c, tint)
+  k.tri(a, c, d, tint)
+}
+/** Sash over a stout sill of shaped bricks. */
+export const sashOf = (mid: number, w: number, low: number, top: number, rise = 0.09): Item => {
+  const item = brickSash(mid, w, low, top, { brick: arches, rise })
+  return {
+    ...item,
+    paint: (k, o, head) => {
+      item.paint(k, o, head)
+      const [l, r] = [o.x - o.w / 2 - 0.08, o.x + o.w / 2 + 0.08]
+      panel(k, l, r, low - 0.17, low - 0.045, 0.085, arches)
+      quad(k, '#a08e74', [l, low - 0.045, 0.085], [r, low - 0.045, 0.085], [r, low, 0.002], [l, low, 0.002])
+      quad(
+        k,
+        '#5f5342',
+        [l, low - 0.17, 0.002],
+        [r, low - 0.17, 0.002],
+        [r, low - 0.17, 0.085],
+        [l, low - 0.17, 0.085]
+      )
+      for (const [x, t] of [
+        [l, 1],
+        [r, -1],
+      ])
+        k.box(x + t * 0.004, low - 0.105, 0.042, 0.008, 0.125, 0.082, '#85745b')
+    },
+  }
+}
+/** Dark feet of the rafters under the gutter, along x in the frame of a front. */
+export function rafterFeet(k: Kit, from: number, to: number, y: number, deep = 0.2) {
+  const n = Math.round((to - from) / 0.6)
+  for (let i = 0; i <= n; i++) k.box(from + ((to - from) * i) / n, y, deep / 2, 0.06, 0.09, deep, '#2a2826')
+}
 export const doorOf = (mid: number, top = 2.12, paint = doorBlue, deep = 0.12): Item =>
   archedDoor(mid, 0.96, top, paint, { brick: arches, deep })
 
@@ -83,6 +116,14 @@ export const storeDoor = (mid: number, top = 1.98): Item => ({
   },
 })
 
+/** Two tall dark red lights of the white door beside the passage. */
+export function redLights(k: Kit, x: number, z: number) {
+  for (const t of [-1, 1]) {
+    sheet(k, x + t * 0.2 - 0.165, x + t * 0.2 + 0.165, 1.1, 1.94, z, '#c9cccc')
+    sheet(k, x + t * 0.2 - 0.145, x + t * 0.2 + 0.145, 1.12, 1.92, z + 0.003, 'glass:#4a3036')
+  }
+}
+
 type Bay = { half: number; face: number; out: number }
 type Hood = {
   low: number
@@ -91,6 +132,8 @@ type Hood = {
   /** Clay tiles on the hips in place of lead. */
   tiles?: boolean
   gutter?: string
+  /** Colour of the lead. */
+  metal?: string
 }
 /** Canted bay against a wall along u. `fit` gives the window of each side, whose width it gets. */
 export function cantedBay(
@@ -100,7 +143,7 @@ export function cantedBay(
   { half, face, out }: Bay,
   brick: Coat,
   fit: (w: number, part: 'left' | 'front' | 'right') => Item[],
-  { low, top, paint, tiles, gutter = '#26282b' }: Hood
+  { low, top, paint, tiles, gutter = '#26282b', metal = lead }: Hood
 ) {
   const ring: Vec2[] = [
     [mid - half, 0],
@@ -138,16 +181,36 @@ export function cantedBay(
     [e[2], r],
   ])
     if (tiles) crestTiles(k, a, b)
-    else k.rod(a[0], a[1] + 0.015, a[2], b[0], b[1] + 0.015, b[2], 0.05, lead, 6)
-  // Lead over the top and in steps down both sides.
-  k.box(mid, top + 0.02, 0.018, 1.5 * face, 0.1, 0.035, lead)
+  if (!tiles)
+    for (const [i, j, top] of [
+      [1, 0, l],
+      [1, 2, l],
+      [2, 1, r],
+      [2, 3, r],
+    ] as const) {
+      // Wide strips of lead on both sides of a hip.
+      const [a, b] = [e[i], e[j]],
+        d = Math.hypot(b[0] - a[0], b[2] - a[2]),
+        [x, z] = [((b[0] - a[0]) / d) * 0.1, ((b[2] - a[2]) / d) * 0.1],
+        up = 0.022
+      const strip: [Point, Point, Point, Point] = [
+        [a[0], a[1] + up, a[2]],
+        [a[0] + x, a[1] + up, a[2] + z],
+        [top[0] + x, top[1] + up, top[2] + z],
+        [top[0], top[1] + up, top[2]],
+      ]
+      if (j < i) strip.reverse()
+      quad(k, metal, ...strip)
+    }
+  // Lead over the top and in small steps down both sides.
+  k.box(mid, top + 0.02, 0.016, 1.5 * face, 0.1, 0.03, metal)
   for (const [a, b] of [
     [e[0], l],
     [e[3], r],
   ])
-    for (let i = 0; i < 6; i++) {
-      const t = (i + 0.5) / 6
-      k.box(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + 0.07, 0.012, 0.13, 0.12, 0.024, lead)
+    for (let i = 0; i < 9; i++) {
+      const t = (i + 0.5) / 9
+      k.box(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + 0.05, 0.01, 0.1, 0.085, 0.02, metal)
     }
 }
 /** Bay with a sash in each side between brick piers. */
@@ -198,10 +261,21 @@ export function whiteBay(k: Kit, s: Site, mid: number, bay: Bay, brick: Coat, pa
         },
       },
     ],
-    { low: 2.42, top: 3.3, paint, tiles: true }
+    { low: 2.42, top: 3.3, paint, tiles: true, metal: '#565b62' }
   )
   for (const t of [-1, 1])
     k.box(mid + t * (bay.face - 0.02), 1.43, bay.out - 0.035, 0.13, 1.62, 0.13, white, 0, t * 0.44)
+}
+/** Brown ridge tiles of School Court with their joints. */
+export function brownRidge(k: Kit, a: Point, b: Point) {
+  const long = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]),
+    n = Math.max(1, Math.round(long / 0.9)),
+    on = (t: number) => a.map((v, j) => v + (b[j] - v) * t) as Point
+  k.rod(a[0], a[1] + 0.015, a[2], b[0], b[1] + 0.015, b[2], 0.1, '#8c6a59', 6)
+  for (let i = 1; i < n; i++) {
+    const [p, q] = [on(i / n), on(i / n + 0.03 / long)]
+    k.rod(p[0], p[1] + 0.015, p[2], q[0], q[1] + 0.015, q[2], 0.107, '#6d5145', 6)
+  }
 }
 /** Small lamp or box on a wall. */
 export const fitting = (k: Kit, x: number, y: number, w: number, h: number, tint: string) =>

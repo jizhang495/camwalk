@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { terrain } from '../kit'
 import { clump, foliage, leafyShrub } from '../plants'
-import { downpipe, ground, plane, side, type Item } from '../regional/catharineParts'
+import { downpipe, ground, plane, side, soldiers, type Item } from '../regional/catharineParts'
 import { door, onEdge, onFront, type Site } from '../regional/gwydirParts'
 import { coat, type Point } from '../regional/homeFinish'
 import { at, P, soffit, vergeLine } from '../regional/rossParts'
@@ -16,6 +16,7 @@ import {
   eavesLine,
   gutterLine,
   plastic,
+  red,
   redCourses,
   redStack,
   sillStone,
@@ -24,7 +25,7 @@ import {
   white,
   window,
 } from '../regional/schoolCourtParts'
-import { casement, streetDoor, whiteBay } from '../regional/thodayCourtsParts'
+import { brownRidge, casement, streetDoor, whiteBay } from '../regional/thodayCourtsParts'
 import { thodaySchool as plan } from '../regional/thodayCourtsPlan'
 import type { BuildingDetail } from './types'
 
@@ -92,6 +93,10 @@ function street(k: Kit, s: Site) {
     ])
     cornice(k, w)
     for (const x of [4.6, 13.2, 23.95, 33.2]) downpipe(k, x, s.grade(from + x, 0.1), gutterLine, 0.07, black)
+    // Pipe from the gutter of the bay, and the small red alarm box.
+    const pipe = bay.mid - from - bay.half - 0.12
+    downpipe(k, pipe, s.grade(from + pipe, 0.1), 2.34, 0.07, black)
+    k.box(0.72, 4.02, 0.03, 0.12, 0.12, 0.06, '#a8503d')
     // Dark lamp and a number board beside the recess at the north end.
     k.box(32.75, 1.6, 0.03, 0.2, 0.28, 0.05, '#d9dbd6')
     k.ball(32.75, 2.05, 0.09, 0.09, 0.09, 0.07, '#2a2b2d')
@@ -179,6 +184,7 @@ function range(k: Kit, s: Site) {
         [tall.start - mid, ridge + 0.04],
         [w + 0.24, gutterLine + 0.06],
       ])
+      soldiers(k, 1.01, 1.69, 4.75, red)
       // Dishes of the scheme on brackets, and the large one on a mast.
       for (const y of [2.55, 3.5]) {
         k.cyl(w - 1.7, y, 0.22, 0.4, 0.4, 0.03, '#e4e5e2', 16, Math.PI / 2 - 0.35)
@@ -350,7 +356,7 @@ function crossWing(k: Kit, s: Site) {
   )
   slope(top(v1), at([l - o, v1], y), at([l - o, end + 0.12], y), top(end + 0.12))
   slope(top(start[1]), at([r + o, foot], y), at([r + o, end + 0.12], y), top(end + 0.12))
-  crestTiles(k, top(start[1]), top(end + 0.12))
+  brownRidge(k, top(start[1]), top(end + 0.12))
   const line = (a: Vec2, b: Vec2) => eavesLine(k, P(a), P(b), wingEaves - 0.13, 0.22)
   line([l, v0], [l, back])
   line([l, end], [l, v1])
@@ -510,7 +516,7 @@ function southBlock(k: Kit, s: Site) {
       at([r + 0.1, stair + t * (half + 0.12)], tallEaves - 0.26),
       at([inner, stair], peak)
     )
-  crestTiles(k, top(ends[0]), top(ends[1]))
+  brownRidge(k, top(ends[0]), top(ends[1]))
   const line = (a: Vec2, b: Vec2) => eavesLine(k, P(a), P(b), tallEaves - 0.17, o)
   line([l, v0], [l, start])
   line([l, end], [l, v1])
@@ -533,7 +539,7 @@ function roofs(k: Kit, s: Site) {
     foot = mid + (ridge - wingEaves) / fall
   for (const u of [wing.from, wing.to])
     slope(top(u), top(wingMid), at([wingMid, v], wingTop), at([u, foot], wingEaves))
-  crestTiles(k, top(n), top(m))
+  brownRidge(k, top(n), top(m))
   for (const [u, pots] of [
     [18.4, 3],
     [29.6, 2],
@@ -559,7 +565,7 @@ function garden(k: Kit, s: Site) {
   ground(k, 0.03, soil, [0.2, -tall.start], [from, -tall.start], [from, 0], [0.2, 0])
   ground(k, 0.03, soil, [0.2, 0], [from + 0.02, 0], [from + 0.02, deep], [0.2, deep])
   const greens = ['#5f7a48', '#6d8450', '#50693f', '#7f8c60'].map(foliage)
-  const shrub = (u: number, z: number, w: number, h: number, i: number, cards = 26) =>
+  const shrub = (u: number, z: number, w: number, h: number, i: number, cards = 20) =>
     leafyShrub(k, [u, s.grade(u, z) + 0.02, z], w, h, greens[i % 4], { seed: i * 1.7, cards, sides: 5 })
   const free = (u: number) =>
     ways.slice(0, 5).every((w) => Math.abs(u - w) > 0.95) && Math.abs(u - bay.mid) > 1.7 && u < ways[5] - 0.5
@@ -585,7 +591,7 @@ function garden(k: Kit, s: Site) {
   // Low dense planting in the garden.
   for (let i = 0; i < 6; i++)
     for (let j = 0; j < 4; j++)
-      shrub(1.1 + i * 1.5 + (j % 2) * 0.5, 0.45 - j * 1.45, 1.55, 0.78 + ((i + j) % 3) * 0.05, i + j * 3, 40)
+      shrub(1.1 + i * 1.5 + (j % 2) * 0.5, 0.45 - j * 1.45, 1.55, 0.78 + ((i + j) % 3) * 0.05, i + j * 3, 32)
   terrain(k, () => {
     for (const [a, b] of [[0.2, stops[1]], ...[2, 4, 6, 8, 10].map((i) => [stops[i], stops[i + 1]])])
       k.box((a + b) / 2, 0.05, deep + 0.03, b - a, 0.1, 0.06, '#a8a295')

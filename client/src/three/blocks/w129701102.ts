@@ -5,7 +5,15 @@ import { eavesBoard, onFront, type Site } from '../regional/gwydirParts'
 import type { Point } from '../regional/homeFinish'
 import { at, P, saddle, slates, vergeLine } from '../regional/rossParts'
 import { crestTiles } from '../regional/schoolCourtParts'
-import { blueSlate, buffBrick, doorOf, fitting, sashBay, sashOf } from '../regional/thodayCourtsParts'
+import {
+  blueSlate,
+  buffBrick,
+  doorOf,
+  fitting,
+  rafterFeet,
+  sashBay,
+  sashOf,
+} from '../regional/thodayCourtsParts'
 import { briggsNorth as plan } from '../regional/thodayCourtsPlan'
 import type { BuildingDetail } from './types'
 
@@ -44,6 +52,7 @@ function walls(k: Kit, s: Site) {
     },
     (w) => {
       for (const x of [6.4, w - 0.12]) downpipe(k, x, s.grade(x, 0.15), eaves - 0.25, 0.08, '#2c2e31', 0.045)
+      rafterFeet(k, 0.3, w - 0.1, eaves - 0.28 * rise - 0.15)
       fitting(k, 5.6, 2, 0.12, 0.2, '#2f2d2b')
       fitting(k, 1.7, 4.9, 0.12, 0.2, '#e6e2d4')
     }
