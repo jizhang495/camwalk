@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { roofs } from '../regional/ainsworthParts'
+import { floor, roofs } from '../regional/ainsworthParts'
 import {
   door,
   eavesBoard,
@@ -150,6 +150,14 @@ const model: BuildingDetail = {
       walls(k, s)
       roof(k, s)
     })
+    // The yard to the west and south, as far as the garages. Its edges are estimates.
+    if (k.scope === 'district')
+      floor(
+        k,
+        [[1700.6, 221.4], [1700, 234.8], [1700.1, 235.9], [1700.4, 239.6], [1703, 264.6]], // prettier-ignore
+        [[1707.9, 221.6], [1706.5, 234.7], [1716.3, 235.8], [1715.9, 239.6], [1713.5, 263.6]], // prettier-ignore
+        'asphalt:#9d9a96'
+      )
     return true
   },
 }

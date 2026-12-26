@@ -27,7 +27,7 @@ import type { BuildingDetail } from './types'
 // a date, online in December 2026). Openings are scaled from these, roofs from the 2019 survey.
 // The east and south walls are estimates apart from the pieces in the garden photograph.
 const pale = coat('gault:#c9b083'),
-  warm = coat('gault:#b4935f'),
+  warm = coat('gault:#bf9f6d'),
   slates = coat('slate:#54575d'),
   felt = flat('#686b6d')
 const teal = '#3c9c96',
@@ -55,7 +55,7 @@ function quoins(k: Kit, x: number, wide: number, from: number, to: number) {
   const n = Math.round((to - from) / 0.45),
     step = (to - from) / n
   for (let i = 0; i < n; i++)
-    k.box(x + wide / 2, from + (i + 0.5) * step, 0.012, Math.abs(wide), step - 0.045, 0.03, pale.tint)
+    k.box(x + wide / 2, from + (i + 0.5) * step, 0.012, Math.abs(wide), step - 0.06, 0.05, pale.tint)
 }
 
 /** Glass wall of the stair hall with the flight behind it. */
@@ -410,14 +410,14 @@ const model: BuildingDetail = {
     if (k.scope === 'district')
       for (const { from, to, deep } of courtBeds) {
         const long = Math.hypot(to[0] - from[0], to[1] - from[1]),
-          n = Math.round(long / 1.1)
+          n = Math.round(long / 0.72)
         for (let i = 0; i < n; i++) {
           const t = (i + 0.5) / n
           const [x, z] = before(courtFront, [
             from[0] + t * (to[0] - from[0]),
             from[1] + t * (to[1] - from[1]) + (i % 2 ? 0.12 : -0.12) * deep,
           ])
-          shrub(k, x, z, 0.72 + ((i * 7) % 4) * 0.12, ['#5d7f45', '#6f8a4c', '#4f7440', '#7a8f55'][i % 4])
+          shrub(k, x, z, 0.8 + ((i * 7) % 4) * 0.12, ['#5d7f45', '#6f8a4c', '#4f7440', '#7a8f55'][i % 4])
         }
       }
     return true

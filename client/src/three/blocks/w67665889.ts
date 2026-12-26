@@ -37,7 +37,7 @@ const cream = coat('painted:#ece5d4'),
   blush = coat('painted:#e6d9cb'),
   dark = coat('painted:#31353c'),
   grey = coat('painted:#b6ac9c'),
-  render = coat('render:#e9dccd'),
+  render = coat('board:#ece0d2'),
   slates = coat('slate:#5b5d62'),
   yellow = coat('gault:#8d7c5c')
 const white = '#eeede8',
@@ -123,7 +123,7 @@ function name(k: Kit, x: number, tint: string) {
     3.69,
     0.045,
     3.75,
-    0.56,
+    0.68,
     (c, W, H) => {
       c.font = `700 ${H * 0.86}px ${sans}`
       for (let i = 9; i >= 0; i--) {
@@ -234,7 +234,7 @@ function sunflowers(k: Kit) {
 function hanging(k: Kit, x: number) {
   const [y, w, h] = [5.12, 0.9, 1.24]
   const z = 0.24 + w / 2
-  k.box(x, y, z, 0.07, h, w, '#17191d')
+  k.box(x, y, z, 0.05, h, w, '#17191d')
   for (const [d, t] of [
     [0.76, 0.1],
     [0.88, 0],
@@ -290,13 +290,13 @@ function hanging(k: Kit, x: number) {
 /** Green blind let down over the pavement. */
 function blind(k: Kit, l: number, r: number) {
   const [high, low, out] = [3.5, 2.72, 1.3]
-  const green = 'matte:#2d6857'
+  const green = 'matte:#2a5547'
   const at = (x: number, y: number, z: number): Point => [x, y, z]
   k.tri(at(l, low, out), at(r, low, out), at(r, high, 0.05), green)
   k.tri(at(l, low, out), at(r, high, 0.05), at(l, high, 0.05), green)
-  k.tri(at(r, low, out), at(l, low, out), at(l, high, 0.05), 'matte:#1f4a3e')
-  k.tri(at(r, low, out), at(l, high, 0.05), at(r, high, 0.05), 'matte:#1f4a3e')
-  k.box((l + r) / 2, low - 0.08, out + 0.005, r - l, 0.2, 0.02, '#2a6152')
+  k.tri(at(r, low, out), at(l, low, out), at(l, high, 0.05), 'matte:#1c3b32')
+  k.tri(at(r, low, out), at(l, high, 0.05), at(r, high, 0.05), 'matte:#1c3b32')
+  k.box((l + r) / 2, low - 0.08, out + 0.005, r - l, 0.2, 0.02, '#284f43')
   k.box((l + r) / 2, low + 0.02, out - 0.01, r - l, 0.05, 0.06, '#d8d9d3')
   k.box((l + r) / 2, high + 0.02, 0.07, r - l, 0.14, 0.14, '#c9cac4')
   for (const x of [l + 0.15, r - 0.15]) k.rod(x, 2.6, 0.03, x, low, out - 0.05, 0.016, '#c9cac4', 5)
@@ -460,7 +460,7 @@ function corner(k: Kit, s: Site, [a, b]: [Vec2, Vec2], [c, d]: [Vec2, Vec2]) {
   for (let i = 0; i < n; i++) {
     const [p, q] = [i / n, (i + 1) / n]
     const [l, r, R, L] = [along(a, c, p), along(b, d, p), along(b, d, q), along(a, c, q)]
-    const shade = [0.62 + 0.38 * p, 0.62 + 0.38 * p, 0.62 + 0.38 * q, 0.62 + 0.38 * q]
+    const shade = [0.8 + 0.2 * p, 0.8 + 0.2 * p, 0.8 + 0.2 * q, 0.8 + 0.2 * q]
     face(k, [l, r, R, L], soft, [[0, l[1]], [wide, l[1]], [wide, L[1]], [0, L[1]]], shade) // prettier-ignore
     // The two street fronts reach out over it.
     face(k, [[a[0], l[1], a[1]], l, L, [a[0], L[1], a[1]]], blush, [[a[0], l[1]], [l[0], l[1]], [L[0], L[1]], [a[0], L[1]]]) // prettier-ignore
@@ -626,7 +626,7 @@ const model: BuildingDetail = {
       yard(k, s)
     })
     if (k.scope === 'district')
-      pave(k, [[1684, 43.5], [1693.9, 41.4], [1693.7, 44], [1691, 54.2], [1682, 53.2], [1683, 47]], 0.012, 'concrete:#a9a397') // prettier-ignore
+      pave(k, [[1684, 43.5], [1693.9, 41.4], [1693.7, 44], [1691, 54.2], [1682, 53.2], [1683, 47]], 0.012, 'asphalt:#a9a5a1') // prettier-ignore
     return true
   },
 }

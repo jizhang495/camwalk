@@ -24,7 +24,7 @@ import type { BuildingDetail } from './types'
 // wall under its dark roof shows on
 // https://capturingcambridge.org/sturton-town/ainsworth-street/78-ainsworth-street/ (online since
 // March 2021). Windows, shutters and doors are estimates.
-const brick = coat('brick:#94573f'),
+const brick = coat('brick:#875644'),
   roofing = coat('zinc:#6d7072'),
   dark = coat('slate:#58595c')
 const bands: Bands = [[99, brick]]

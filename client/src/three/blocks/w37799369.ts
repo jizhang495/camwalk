@@ -23,8 +23,8 @@ import type { BuildingDetail } from './types'
 // Seen on: https://capturingcambridge.org/sturton-town/ainsworth-street/79-ainsworth-street/
 // (old photographs of the front) and https://capturingcambridge.org/sturton-town/ainsworth-street/81-ainsworth-street/
 // (the south gable, online since 2021). Colours of the shopfront follow the old photographs.
-const white = coat('render:#eceae3'),
-  grey = coat('render:#d9d6cd'),
+const white = coat('board:#e6e4dc'),
+  grey = coat('board:#d5d2c9'),
   slates = coat('slate:#66686d')
 const green = '#2b4a3b',
   brown = '#5b4030',
@@ -34,11 +34,12 @@ const eaves = 6.2,
   top = 8.3,
   head = 2.62
 const front: Bands = [
-    [0.12, coat('concrete:#8f8b82')],
+    [0.12, coat('board:#5d5c58')],
+    [2.9, coat('board:#2b4a3b')],
     [99, white],
   ],
   plain: Bands = [
-    [0.3, coat('render:#a9a59b')],
+    [0.3, coat('board:#a19d94')],
     [99, grey],
   ]
 

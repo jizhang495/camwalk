@@ -8,8 +8,8 @@ import type { BuildingDetail } from './types'
 // 79B Ainsworth Street, a home on two floors under a flat roof behind the shop.
 // Outline and height are measured. No photograph was found, so its look is an estimate.
 const bands: Bands = [
-  [0.3, coat('render:#a5a197')],
-  [99, coat('render:#ddd9cf')],
+  [0.3, coat('board:#9f9b92')],
+  [99, coat('board:#d8d4ca')],
 ]
 const top = 6.4,
   frame = '#eff0ee'

@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { dim, sheet, type Coat, type Point } from './homeFinish'
+import { pave } from './placeParts'
 import {
   lights,
   onEdge,
@@ -141,4 +142,18 @@ export function cheek(k: Kit, x: number, thick: number, points: Vec2[], tint: st
     k.tri(at(l, p), at(r, p), at(r, q), tint)
     k.tri(at(l, p), at(r, q), at(l, q), tint)
   })
+}
+/** Paving between two lines of points on the map, in small pieces which follow the ground. */
+export function floor(k: Kit, left: Vec2[], right: Vec2[], finish: string, wide = 4) {
+  const mix = (a: Vec2, b: Vec2, t: number): Vec2 => [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]
+  for (let i = 1; i < left.length; i++) {
+    const [a, b, c, d] = [left[i - 1], right[i - 1], right[i], left[i]]
+    const span = Math.max(Math.hypot(a[0] - b[0], a[1] - b[1]), Math.hypot(c[0] - d[0], c[1] - d[1])),
+      long = Math.max(Math.hypot(a[0] - d[0], a[1] - d[1]), Math.hypot(b[0] - c[0], b[1] - c[1]))
+    const [n, m] = [Math.ceil(span / wide), Math.ceil(long / wide)]
+    const at = (u: number, v: number) => mix(mix(a, b, u), mix(d, c, u), v)
+    for (let p = 0; p < n; p++)
+      for (let q = 0; q < m; q++)
+        pave(k, [at(p / n, q / m), at((p + 1) / n, q / m), at((p + 1) / n, (q + 1) / m), at(p / n, (q + 1) / m)], 0.012, finish) // prettier-ignore
+  }
 }

@@ -21,7 +21,7 @@ import {
   type Site,
 } from '../regional/gwydirParts'
 import { coat, dim, sheet } from '../regional/homeFinish'
-import { boards, boundary, brickWall, paved } from '../regional/sturtonCorners'
+import { blossom, boards, boundary, brickWall, paved } from '../regional/sturtonCorners'
 import { boxAlong, lid } from '../regional/sturtonParts'
 import type { BuildingDetail } from './types'
 
@@ -31,10 +31,10 @@ import type { BuildingDetail } from './types'
 // Seen on: https://capturingcambridge.org/sturton-town/sleaford-street/22-sleaford-street-2-10-cambridge/
 // (online since June 2022). Openings are scaled from its two photographs, the roof follows
 // the 2019 survey. The two walls behind are estimates.
-const soot = coat('gault:#4b443b'),
+const soot = coat('gault:#61584b'),
   pale = coat('painted:#e4e0d8'),
   paint = coat('render:#eeece6'),
-  bare = coat('gault:#5d5346'),
+  bare = coat('gault:#6b6050'),
   slates = coat('slate:#55585f')
 const white = '#eeece7',
   black = '#17181b',
@@ -84,7 +84,6 @@ function front(k: Kit, s: Site) {
       // Rows of small panels, as on the photographed leaf, and its brass.
       const z = 0.0495 - way.deep
       for (const e of [-1, 1]) sheet(k, at + e * 0.21 - 0.13, at + e * 0.21 + 0.13, way.low + 0.86, way.low + 1.02, z, '#26282c') // prettier-ignore
-      k.ball(at - 0.33, way.low + 1.06, z + 0.03, 0.035, 0.035, 0.035, '#c9ccce')
       k.box(at, way.low + 1.07, z + 0.01, 0.24, 0.055, 0.014, '#b9bcbe')
       head(k, way, 0.32)
       for (const o of [...first, attic]) {
@@ -169,13 +168,8 @@ function bay(k: Kit, s: Site) {
       sash(k, ops[1], { frame: white, lights: 2 })
       k.box(wide / 2, 0.7, 0.012, 1.24, 0.2, 0.03, white)
       // Flowers in a box on the sill.
-      for (const [x, tint] of [
-        [0.3, '#4f7040'],
-        [0.46, '#b33a4e'],
-        [1.12, '#58783f'],
-        [1.3, '#c2596b'],
-      ] as const)
-        k.ball(x, 1.86, 0.1, 0.11, 0.1, 0.09, 'matte:' + tint)
+      for (const x of [0.38, 1.2])
+        blossom(k, [x, 1.9, 0], [0.5, 0.26, 0.2], ['#7d9c5c', '#67874b'], ['#c2415a', '#d77d8c'], x * 5, 0.6)
       for (const x of [0.38, 1.2]) k.box(x, 1.77, 0.09, 0.4, 0.09, 0.13, '#3c3e41')
     })
   }
