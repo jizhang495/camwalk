@@ -385,6 +385,9 @@ function* walkFaces({ count, positions, colors, uv }: Faces, textured: boolean) 
   geometry.setAttribute('normal', new T.BufferAttribute(normal, 3, true))
   if (texture) geometry.setAttribute('uv', new T.BufferAttribute(texture, 2))
   geometry.setIndex(new T.BufferAttribute(index, 1))
+  // Before the first draw, which would do it for the whole street at once.
+  yield
+  geometry.computeBoundingSphere()
   return geometry
 }
 
