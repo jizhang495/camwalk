@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Old Lodge, Front Court",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0007/P7071615.html",
+      "windows": "7 July 2000. Tall octagonal turrets frame the two canted bays, with smaller turrets at the entrance. The ribs, pierced bands and parapets also show in the Back Lawn panorama of 12 September 2010 at https://commons.wikimedia.org/wiki/File:Cambridge_-_King%27s_College,_founded_in_1441_-_Back_Lawn_-_View_South_along_Gibbs%27_Building_towards_Library,_Old_Lodge_%26_Bodley%27s_Court.jpg."
+    },
+    {
+      "name": "Library, Front Court to Webb’s Court",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1139452",
+      "windows": "Wilkins’ Old Lodge with a four-centred entrance and the library range of seven bays to the north and six to the south. The existing hall to the east is a separate model."
+    },
+    {
+      "name": "Library, Webb’s Court",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0009/P9112484.html",
+      "windows": "11 September 2000. Three-light upper windows and pinnacles above the columned walk. The newer lodge occupies the western end of this wall."
+    }
+  ],
+  "issues": [
+    "The real opening beneath the library linking the courts at w164848715 is blocked in the current ground plan. The model shows closed iron grilles at the solid faces. A navigable passage would need a separate collision and route change.",
+    "Turret heights, grille and tracery patterns, flues, rear window spacing and colours are estimates. The garden side is partly visible in the aerial photograph at https://www.collywestonstoneslatemine.co.uk/projects/."
+  ]
+}
