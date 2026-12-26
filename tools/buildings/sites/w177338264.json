@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Cavendish Avenue twin gables (west wing)",
+      "address": "North side of Cavendish Avenue, towards Hinton Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s4585/11-0262%20report.pdf#page=8",
+      "windows": "Cambridge City Council, 18 May 2011, site plan. This is the western half of the cross-shaped pair immediately east of the terrace. The short transverse wing sits behind a narrow street gable. The 1 m Environment Agency surface shows two parallel ridges facing the street, a higher point above the western return and a single ridge towards the rear. The continuous profile and eastern partner suggest about 8 m for the front ridge. Capturing Cambridge records this older pair by 1911. https://capturingcambridge.org/projects/queen-ediths/cavendish-avenue/"
+    }
+  ],
+  "issues": [
+    "The regional record gives 9 m with no ridge fit. The model treats this high point as a chimney. The 4 November 2025 view from Baldock Way does not resolve individual houses. https://www.geograph.org.uk/photo/8186343",
+    "The brick base, lighter upper render, roof finish and glazing pattern are estimates. The entrance is inferred in the recessed wing. The gable shapes, chimney pots and exact heights are uncertain."
+  ]
+}
