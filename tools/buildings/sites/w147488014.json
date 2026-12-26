@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Yusuf Hamied Centre",
+      "address": "New Court, Christ's College",
+      "source": "https://www.christs.cam.ac.uk/facilities/yusuf-hamied",
+      "windows": "Entrance photograph dated 19 August 2019 by EXIF. Paired silver pull doors to the right of two wide fixed lights, a pale fascia with a metal nameplate, and white plant louvres above. The college overview shows a plain rendered wing to the left beside the artwork."
+    },
+    {
+      "name": "New Court approach",
+      "source": "https://www.christs.cam.ac.uk/grounds/new-court",
+      "windows": "The 8 October 2019 entrance photo confirms a level threshold and climbing foliage at the right return."
+    }
+  ],
+  "issues": [
+    "There is no EA roof height for this footprint. The 3.12 m lobby, 4.3 m screen and approximately 6 m western block are estimates from the entrance, the squash court and the map. Western service finishes, concealed roof forms and the wall behind the ivy are unverified. The adjoining New Court, sculpture and garden walls are separate features."
+  ],
+  "lastVerified": "2026-12-26"
+}

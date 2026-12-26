@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Y Building",
+      "address": "West side of Third Court, Christ's College",
+      "source": "https://commons.wikimedia.org/wiki/File:Third_Court,_Christ%27s_College,_Cambridge.jpg",
+      "windows": "29 December 2019 photograph looking north-west. The eastern elevation has eight central white sashes per floor, projecting stair bays with lanterns over the dark doorways, single end bays, a heavy moulding under the top floor and a green copper roof. Checked both doorways against the college's view at https://www.christs.cam.ac.uk/accommodation-1/y ."
+    },
+    {
+      "name": "Hobson Street car park side",
+      "source": "https://www.christs.cam.ac.uk/sites/default/files/inline-files/Christ%27s%20College%20map%20%28updated%202025%29_1.pdf",
+      "windows": "The 2025 college map shows four windows across the south end of Y. The front faces the Third Court garden and the back overlooks the Hobson Street car park."
+    }
+  ],
+  "issues": [
+    "The library opened downstairs in October 2025. Its fit-out and any recent changes to glazing are unverified. Rear and north windows, pane divisions and roof fittings are inferred from the mapped projections, south end and the sister range across the lawn."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Tutor’s House",
+      "address": "18 Hobson Street, Christ's College",
+      "source": "https://commons.wikimedia.org/wiki/File:Tutor%27s_House,_18_Hobson_Street,_Cambridge.jpg",
+      "windows": "9 October 2022. The recessed southern front has barred ground windows, a panelled black door under a white projecting hood, four unequal upper sashes on a painted string, three dormers and area railings. Historic England 1115720 and the 2016 Hobson Street appraisal confirm Gault brick, slate mansard and the setback."
+    },
+    {
+      "name": "Adjoining north house",
+      "address": "East side of Hobson Street, beside the cycle court",
+      "source": "https://commons.wikimedia.org/wiki/File:House_on_Hobson_Street,_Cambridge.jpg",
+      "windows": "9 October 2022. Four dormers, dentil eaves, four upper sashes, two wide barred lower windows and three small lights. Off-centre doorway, S irons and branching downpipe."
+    },
+    {
+      "name": "North gable",
+      "source": "https://commons.wikimedia.org/wiki/File:Tutor%27s_House,_Christ%27s_College_-_geograph.org.uk_-_5351069.jpg",
+      "windows": "11 December 2016. Exposed timber roof framing over the red brick return above the cycle court wall. Geograph 5945382, 28 May 2018, shows how the two street elevations join."
+    },
+    {
+      "name": "Hobson Street car park side",
+      "source": "https://www.christs.cam.ac.uk/sites/default/files/inline-files/Christ%27s%20College%20map%20%28updated%202025%29_1.pdf",
+      "windows": "The 2025 college map indicates P at the south end near the Darwin Portico and Q on the north side facing the Hobson Street car park."
+    }
+  ],
+  "issues": [
+    "The northern house's number and the exact position of the rear doors are uncertain. Heights fitted to photographs and 2022 EA survey. Rear windows, courtyard access, concealed roof junctions and the low southern return are estimates. The railing is brought closer to the wall so its front stays within the existing collision tolerance."
+  ],
+  "lastVerified": "2026-12-26"
+}

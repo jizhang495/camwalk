@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Stevenson Building",
+      "address": "North side of Third Court, Christ's College",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6171355.html",
+      "windows": "The 17 June 2000 view shows paired lights with transoms, blocked surrounds at ground level, three stepped stair axes and alternate triangular and round pediments over nine dormers. Historic England list entry 1125547 and the college album at https://www.christs.cam.ac.uk/grounds/third-court confirm the rhythm."
+    },
+    {
+      "name": "Western lantern and staircase link",
+      "source": "https://commons.wikimedia.org/wiki/File:Third_Court,_Christ%27s_College,_Cambridge.jpg",
+      "windows": "29 December 2019. Broad mullioned openings, a segmental attic light and a square copper lantern with a weather vane above a balustraded deck. Smaller oculus in the recessed link."
+    },
+    {
+      "name": "New Court elevation",
+      "source": "https://www.christs.cam.ac.uk/grounds/new-court",
+      "windows": "The terrace photographs show a red brick back with grouped narrow and wide windows, pale rounded heads and plain slate dormers."
+    },
+    {
+      "name": "West end of the lantern tower",
+      "source": "https://greatercambridgeplanning.org/media/a2njyths/hobson-street.pdf#page=2",
+      "windows": "The 2016 Cambridge Historic Core Appraisal view through the gate shows a blind pale gable with a brick return at the northern edge."
+    }
+  ],
+  "issues": [
+    "Parapet at 12.04 m and roof ridge at 16.46 m fitted to the 2022 EA roof profile and the photographs. The height of the lantern, rear roof junctions and stack dimensions are estimates. Carved panels and balusters are simplified. Parts of the north and end elevations are obscured in the references."
+  ],
+  "lastVerified": "2026-12-26"
+}
