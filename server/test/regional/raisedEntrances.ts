@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { Vec2 } from '../../client/src/geo'
-import { region } from '../../client/src/geo/region'
-import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
-import { homePlans, homeSolids, toWorld } from '../../client/src/three/regional/homePlan'
-import { stepsOf } from '../../client/src/three/regional/homeTerracePlan'
-import { footWidth, roadSection } from '../../client/src/three/regional/roadSection'
-import { schoolWing } from '../../client/src/three/regional/unionSchoolFront'
-import { occupies, streetClear } from '../../client/src/three/streetPlan'
+import type { Vec2 } from '../../../client/src/geo'
+import { region } from '../../../client/src/geo/region'
+import { distance, walkingRoute } from '../../../client/src/geo/walkingRoute'
+import { homePlans, homeSolids, toWorld } from '../../../client/src/three/regional/homePlan'
+import { stepsOf } from '../../../client/src/three/regional/homeTerracePlan'
+import { footWidth, roadSection } from '../../../client/src/three/regional/roadSection'
+import { schoolWing } from '../../../client/src/three/regional/unionSchoolFront'
+import { occupies, streetClear } from '../../../client/src/three/streetPlan'
 
 function clearWalk(line: Vec2[], radius: number, id: string) {
   for (let i = 1; i < line.length; i++) {
@@ -71,20 +71,27 @@ test('Union Road keeps a clear approach in front of the taller school wing and a
   assert.ok(!streetClear(542.4, 754.7, 0.4))
 })
 
-test('Both footways pass the projecting steps on Panton Street and the school on Union Road', () => {
-  for (const [id, count] of [
-    ['w4040782', 1],
-    ['w4040778', 3],
-  ] as const) {
+test('Both pavements pass the raised doors and the narrow school frontages', () => {
+  // Include the garden wall opposite 93 and 95 Tenison Road, the
+  // change of width at Pemberton Terrace and both ends of Union Road.
+  for (const id of ['w43666139', 'w4040782', 'w148699122', 'w172834343', 'w51824373', 'w4040778']) {
     const way = region.roads.find((f) => f.id === id)!
-    for (let i = 0; i < count; i++) {
-      const { d, point, half } = roadSection(way, i)
+    for (let i = 0; i + 1 < way.points.length; i++) {
+      const { d, point, half, bends } = roadSection(way, i)
       const samples = Math.ceil(d / 0.2)
-      for (const side of [-1, 1])
-        for (let j = 0; j <= samples; j++) {
-          const [x, , z] = point(j / samples, side * (half + footWidth(way) / 2), 0)
+      const stations = Array.from({ length: samples + 1 }, (_, j) => j / samples)
+      for (const t of [...stations, ...(bends ?? [])]) {
+        const [x0, , z0] = point(t, -half, 0)
+        const [x1, , z1] = point(t, half, 0)
+        const [a, b] = way.points[i]
+        const [u, v] = way.points[i + 1]
+        const lane = ((z1 - z0) * (u - a) - (x1 - x0) * (v - b)) / d
+        assert.ok(lane >= 3 - 1e-6, `${id} carriageway at ${x0.toFixed(2)}, ${z0.toFixed(2)}`)
+        for (const side of [-1, 1]) {
+          const [x, , z] = point(t, side * (half + footWidth(way) / 2), 0)
           assert.ok(streetClear(x, z, 0.45), `${id} at ${x.toFixed(2)}, ${z.toFixed(2)}`)
         }
+      }
     }
   }
 })

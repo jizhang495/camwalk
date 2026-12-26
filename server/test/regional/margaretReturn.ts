@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { Feature, Vec2 } from '../../client/src/geo'
-import { Kit } from '../../client/src/three/kit'
-import { radius } from '../../client/src/three/motor'
-import { homePlans, toWorld } from '../../client/src/three/regional/homePlan'
-import gardens from '../../client/src/three/regional/places/margaretNorth'
-import street from '../../client/src/three/regional/places/margaretRoad'
-import { at36, at40, drive } from '../../client/src/three/regional/places/plans/margaretNorth'
-import { length, occupies, streetClear } from '../../client/src/three/streetPlan'
-import { walkHeight } from '../../client/src/three/walkHeight'
+import type { Feature, Vec2 } from '../../../client/src/geo'
+import { Kit } from '../../../client/src/three/kit'
+import { radius } from '../../../client/src/three/motor'
+import { homePlans, toWorld } from '../../../client/src/three/regional/homePlan'
+import gardens from '../../../client/src/three/regional/places/margaretNorth'
+import street from '../../../client/src/three/regional/places/margaretRoad'
+import { at36, at40, drive } from '../../../client/src/three/regional/places/plans/margaretNorth'
+import { length, occupies, streetClear } from '../../../client/src/three/streetPlan'
+import { walkHeight } from '../../../client/src/three/walkHeight'
 
 test("St Margaret's Road has a clear walk from the shared garage to the door beside the lawn", () => {
   const home = homePlans.get('w172912828')![0]

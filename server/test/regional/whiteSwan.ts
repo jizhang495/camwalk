@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Matrix4, Vector3 } from 'three'
-import type { Vec2 } from '../../client/src/geo'
-import { region } from '../../client/src/geo/region'
-import { regionalApproaches } from '../../client/src/geo/regionalApproaches'
-import pub from '../../client/src/three/blocks/w134949669'
-import { Kit } from '../../client/src/three/kit'
-import { whiteSwanCorner } from '../../client/src/three/regional/whiteSwanPlan'
-import { collisionRing, length, occupies, streetClear, yawOf } from '../../client/src/three/streetPlan'
+import type { Vec2 } from '../../../client/src/geo'
+import { region } from '../../../client/src/geo/region'
+import { regionalApproaches } from '../../../client/src/geo/regionalApproaches'
+import pub from '../../../client/src/three/blocks/w134949669'
+import { Kit } from '../../../client/src/three/kit'
+import { whiteSwanCorner } from '../../../client/src/three/regional/whiteSwanPlan'
+import { collisionRing, length, occupies, streetClear, yawOf } from '../../../client/src/three/streetPlan'
 
 const site = region.buildings.find((b) => b.id === pub.id)!
 const { mill, kingston } = whiteSwanCorner(site.points)

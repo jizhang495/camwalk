@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { range } from '../../client/src/three/regional/places/plans/botanicWest'
-import { streetClear } from '../../client/src/three/streetPlan'
+import { range } from '../../../client/src/three/regional/places/plans/botanicWest'
+import { streetClear } from '../../../client/src/three/streetPlan'
 
 test('Both sides of the tropical glasshouse porch stop at the glazed wall', () => {
   // The south entrance is centred on the tall middle house. A one-metre

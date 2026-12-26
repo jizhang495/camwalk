@@ -1,9 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { region } from '../../client/src/geo/region'
-import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
-import { hall } from '../../client/src/three/regional/places/plans/stAndrewsBend'
-import { streetClear } from '../../client/src/three/streetPlan'
+import { region } from '../../../client/src/geo/region'
+import { distance, walkingRoute } from '../../../client/src/geo/walkingRoute'
+import { hall } from '../../../client/src/three/regional/places/plans/stAndrewsBend'
+import { streetClear } from '../../../client/src/three/streetPlan'
 
 test('The walk to St Andrew’s Hall reaches the turn under the canopy from both directions', () => {
   const [a, b, door] = region.roads.find((r) => r.id === 'w114457684')!.points

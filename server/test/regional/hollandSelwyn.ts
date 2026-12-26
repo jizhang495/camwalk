@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { Vec2 } from '../../client/src/geo'
-import { blockPlans, shown } from '../../client/src/three/regional/homeBlockPlan'
-import { homePlans, roofHeight, toLocal, toWorld } from '../../client/src/three/regional/homePlan'
-import { openings } from '../../client/src/three/regional/suburbanHome'
-import { streetClear } from '../../client/src/three/streetPlan'
+import type { Vec2 } from '../../../client/src/geo'
+import { blockPlans, shown } from '../../../client/src/three/regional/homeBlockPlan'
+import { homePlans, roofHeight, toLocal, toWorld } from '../../../client/src/three/regional/homePlan'
+import { openings } from '../../../client/src/three/regional/suburbanHome'
+import { streetClear } from '../../../client/src/three/streetPlan'
 
 test('Bacchanalia has a walkable corner and a glazed door between the two displays', () => {
   const [shop] = homePlans.get('w136615543')!

@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { Vec2 } from '../../client/src/geo'
-import { region } from '../../client/src/geo/region'
-import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
-import { within } from '../../client/src/three/regional/homeBlockPlan'
-import { overhead } from '../../client/src/three/regional/openings'
-import { occupies, streetClear } from '../../client/src/three/streetPlan'
-import { walkHeight } from '../../client/src/three/walkHeight'
+import type { Vec2 } from '../../../client/src/geo'
+import { region } from '../../../client/src/geo/region'
+import { distance, walkingRoute } from '../../../client/src/geo/walkingRoute'
+import { within } from '../../../client/src/three/regional/homeBlockPlan'
+import { overhead } from '../../../client/src/three/regional/openings'
+import { occupies, streetClear } from '../../../client/src/three/streetPlan'
+import { walkHeight } from '../../../client/src/three/walkHeight'
 
 const road = (id: string) => region.roads.find((f) => f.id === id)!.points
 const hotel = region.buildings.find((f) => f.id === 'w914709258')!

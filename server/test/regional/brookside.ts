@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { Vec2 } from '../../client/src/geo'
-import { region } from '../../client/src/geo/region'
-import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
-import { footWidth, roadSection } from '../../client/src/three/regional/roadSection'
-import { streetClear } from '../../client/src/three/streetPlan'
+import type { Vec2 } from '../../../client/src/geo'
+import { region } from '../../../client/src/geo/region'
+import { distance, walkingRoute } from '../../../client/src/geo/walkingRoute'
+import { footWidth, roadSection } from '../../../client/src/three/regional/roadSection'
+import { streetClear } from '../../../client/src/three/streetPlan'
 
 // West-facing walls, sampled independently of the walking outline. The
 // front of each canted bay projects about 0.8 m beyond the brickwork.

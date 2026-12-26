@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { Vec2 } from '../../client/src/geo'
-import { region } from '../../client/src/geo/region'
-import { homePlans, toWorld } from '../../client/src/three/regional/homePlan'
-import { places } from '../../client/src/three/regional/places'
-import { streetClear } from '../../client/src/three/streetPlan'
-import { walkHeight } from '../../client/src/three/walkHeight'
+import type { Vec2 } from '../../../client/src/geo'
+import { region } from '../../../client/src/geo/region'
+import { homePlans, toWorld } from '../../../client/src/three/regional/homePlan'
+import { places } from '../../../client/src/three/regional/places'
+import { streetClear } from '../../../client/src/three/streetPlan'
+import { walkHeight } from '../../../client/src/three/walkHeight'
 
 const clear = ([x, z]: Vec2) => streetClear(x, z, 0.33, false, walkHeight(x, z))
 function section([x, z]: Vec2, [u, v]: Vec2) {

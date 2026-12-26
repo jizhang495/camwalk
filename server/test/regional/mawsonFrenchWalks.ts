@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { region } from '../../client/src/geo/region'
-import { homePlans, toWorld } from '../../client/src/three/regional/homePlan'
-import { footWidth, roadSection } from '../../client/src/three/regional/roadSection'
-import { streetClear } from '../../client/src/three/streetPlan'
+import { region } from '../../../client/src/geo/region'
+import { homePlans, toWorld } from '../../../client/src/three/regional/homePlan'
+import { footWidth, roadSection } from '../../../client/src/three/regional/roadSection'
+import { streetClear } from '../../../client/src/three/streetPlan'
 
 // Measure from the fitted kerb, including every bend and both ends of each section.
 function checkWalk(id: string, segments: number[], side: -1 | 1, fraction = 0.5) {

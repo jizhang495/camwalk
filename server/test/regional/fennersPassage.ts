@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Vector3 } from 'three'
-import { region } from '../../client/src/geo/region'
-import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
-import { foundationLevel } from '../../client/src/three/foundations'
-import type { Kit } from '../../client/src/three/kit'
-import { kelseyKerridge, parksidePools } from '../../client/src/three/regional/fennersSports'
-import { nearest, streetClear } from '../../client/src/three/streetPlan'
-import { walkHeight } from '../../client/src/three/walkHeight'
-import { Faces, look } from './homeChecks'
+import { region } from '../../../client/src/geo/region'
+import { distance, walkingRoute } from '../../../client/src/geo/walkingRoute'
+import { foundationLevel } from '../../../client/src/three/foundations'
+import type { Kit } from '../../../client/src/three/kit'
+import { kelseyKerridge, parksidePools } from '../../../client/src/three/regional/fennersSports'
+import { nearest, streetClear } from '../../../client/src/three/streetPlan'
+import { walkHeight } from '../../../client/src/three/walkHeight'
+import { Faces, look } from '../homeChecks'
 
 const line = (id: string) => region.roads.find((f) => f.id === id)!.points
 const path = line('w4235422')

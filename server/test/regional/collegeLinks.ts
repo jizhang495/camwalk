@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { region } from '../../client/src/geo/region'
-import { foundationLevel } from '../../client/src/three/foundations'
-import { placedFloors, placedWays } from '../../client/src/three/regional/bridgeDecks'
-import { headroom, openGround } from '../../client/src/three/regional/estatePlan'
-import { high, length, low, onRamp, robinsonFloors } from '../../client/src/three/regional/robinsonDecks'
-import { stEdmundsFloors } from '../../client/src/three/regional/stEdmundsAccess'
-import { occupies, streetClear } from '../../client/src/three/streetPlan'
-import { walkHeight } from '../../client/src/three/walkHeight'
+import { region } from '../../../client/src/geo/region'
+import { foundationLevel } from '../../../client/src/three/foundations'
+import { placedFloors, placedWays } from '../../../client/src/three/regional/bridgeDecks'
+import { headroom, openGround } from '../../../client/src/three/regional/estatePlan'
+import { high, length, low, onRamp, robinsonFloors } from '../../../client/src/three/regional/robinsonDecks'
+import { stEdmundsFloors } from '../../../client/src/three/regional/stEdmundsAccess'
+import { occupies, streetClear } from '../../../client/src/three/streetPlan'
+import { walkHeight } from '../../../client/src/three/walkHeight'
 
 test('Churchill College passages open between solid jambs in all three groups of courts', () => {
   for (const id of ['r3185', 'r1999562', 'r3183']) {

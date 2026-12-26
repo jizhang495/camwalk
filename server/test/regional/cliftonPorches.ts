@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { Vec2 } from '../../client/src/geo'
-import { region } from '../../client/src/geo/region'
-import { foundationLevel } from '../../client/src/three/foundations'
-import { radius } from '../../client/src/three/motor'
-import { front, cars } from '../../client/src/three/regional/places/plans/argyleCooperative'
-import walk, { walkFronts } from '../../client/src/three/regional/places/plans/cambridgePlace'
-import { footWidth, roadSection } from '../../client/src/three/regional/roadSection'
-import { length, nearest, streetClear } from '../../client/src/three/streetPlan'
-import { walkHeight } from '../../client/src/three/walkHeight'
+import type { Vec2 } from '../../../client/src/geo'
+import { region } from '../../../client/src/geo/region'
+import { foundationLevel } from '../../../client/src/three/foundations'
+import { radius } from '../../../client/src/three/motor'
+import { front, cars } from '../../../client/src/three/regional/places/plans/argyleCooperative'
+import walk, { walkFronts } from '../../../client/src/three/regional/places/plans/cambridgePlace'
+import { footWidth, roadSection } from '../../../client/src/three/regional/roadSection'
+import { length, nearest, streetClear } from '../../../client/src/three/streetPlan'
+import { walkHeight } from '../../../client/src/three/walkHeight'
 
 const clear = ([x, z]: Vec2) => streetClear(x, z, radius, false, walkHeight(x, z))
 

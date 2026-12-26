@@ -115,32 +115,127 @@ export const residentialKerbs: Record<string, KerbFit | undefined> = {
     },
   },
 
-  // One-way Union Road. The older school walls and the front of
-  // w172029697 sit as close as 2.86 m from the axis. Carry the south
-  // walk past them and the setback of w172029686, easing the north
-  // kerb opposite Panton Hall and the molecular informatics centre.
-  w4040778: {
+  // The garden wall at 124 Tenison Road (w134700793) crosses the west
+  // walk opposite the steps at 93 and 95. Follow the visible return
+  // below the gables and meet w1426085810 on the original mitre.
+  w43666139: {
     kerbs: [
       [0, 0],
-      [0, -1.54],
-      [0.35, -0.17],
       [0, 0],
     ],
     bends: {
       0: [
-        [2.45, 0, -1.06],
-        [17.15, 0, -1.14],
-        [30.1, 0.47, -1.31],
-        [38.1, 0.63, -1.41],
+        [6.5, 0, -1.05],
+        [7.05, 0, -1.05],
+        [12.6, 0, 0],
+      ],
+    },
+  },
+
+  // Panton Street runs north here. Fit the east side at Coronation Street,
+  // then pass the west gable of the Stephen Perse school (w172029694).
+  // At Pemberton Terrace the mapped width changes by 0.4 m. Allow 0.2 m
+  // on each side to carry the same kerb line across the dropped junction.
+  // See Geograph 6606649 (17 September 2020) and 1581851 (19 February 2009).
+  w148699122: {
+    kerbs: [
+      [0, 0],
+      [0, -0.91],
+    ],
+    bends: {
+      0: [
+        [32, 0, 0],
+        [40.1, 0, -1.43],
+        [49.15, 0, -1.49],
+      ],
+    },
+  },
+  w172834343: {
+    kerbs: [
+      [0, -0.91],
+      [-0.07, -2.47],
+    ],
+    bends: {
+      0: [
+        [5.2, 0, -0.08],
+        [10.3, 0, -0.08],
+        [18.1, 0, -0.18],
+        [34.75, 0, -0.18],
+        [40.5, 0, -0.1],
+        [44.3, 0, -0.75],
+        [51.4, -0.07, -1.92],
+      ],
+    },
+  },
+  w51824373: {
+    kerbs: [
+      [-0.27, -2.27],
+      [0, 0],
+    ],
+    bends: {
+      0: [
+        [1.32, -0.21, -2.34],
+        [2.79, 0, -2.18],
+        [5, 0, -1.84],
+        [14.83, 0, -1.72],
+      ],
+    },
+  },
+
+  // One-way Union Road. Fit the south walk to the old school walls and
+  // the setback of w172029686. Swing south past the Crystallographic
+  // Data Centre (w127718948), then follow the narrow fronts between
+  // Wanstead House and w169704334. See the street study for widths.
+  w4040778: {
+    kerbs: [
+      [-0.29, 0.29],
+      [-0.29, -1.25],
+      [0.09, 0.09],
+      [0, 0],
+      [2.13, 0.58],
+      [2.4, 0.34],
+      [0.14, 0.25],
+      [0.56, -0.89],
+      [0, 0],
+    ],
+    bends: {
+      0: [
+        [2.45, -0.29, -0.77],
+        [17.15, -0.29, -0.85],
+        [30.1, 0.18, -1.02],
+        [38.1, 0.34, -1.12],
       ],
       1: [
-        [19.6, 0.08, -1.54],
-        [29.75, 0.22, -1.44],
-        [36.5, 0.31, -0.27],
+        [19.6, -0.21, -1.25],
+        [29.75, -0.07, -1.15],
+        [36.5, 0.05, -0.03],
       ],
       2: [
-        [16.25, 1.02, -0.26],
-        [23.25, 0, -0.25],
+        [16.25, 0.76, 0],
+        [23.25, 0, 0],
+      ],
+      4: [
+        [2.1, 2.1, 0.72],
+        [33.3, 2.39, 0.65],
+        [35.3, 2.39, 0.56],
+      ],
+      5: [
+        [11, 0.05, 0.32],
+        [20, 0.1, 0.32],
+        [39, 0, 0.28],
+        [46, 0, 0.12],
+        [51, 0.1, -0.35],
+      ],
+      6: [[2.68, 0.37, -0.86]],
+      7: [
+        [10, 0.65, -0.76],
+        [14.3, 0.73, -0.87],
+        [27.6, 0.88, -0.82],
+        [32.4, 1.99, -0.72],
+        [36.25, 2, -0.9],
+        [45.95, 2.16, -0.62],
+        [49.45, 1.67, -0.59],
+        [50.7, 1.43, -0.54],
       ],
     },
   },

@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { region } from '../../client/src/geo/region'
-import { regionalDeck } from '../../client/src/three/regional/bridgeDecks'
-import { footWidth, roadSection } from '../../client/src/three/regional/roadSection'
-import { nearest } from '../../client/src/three/streetPlan'
-import { walkHeight } from '../../client/src/three/walkHeight'
+import { region } from '../../../client/src/geo/region'
+import { regionalDeck } from '../../../client/src/three/regional/bridgeDecks'
+import { footWidth, roadSection } from '../../../client/src/three/regional/roadSection'
+import { nearest } from '../../../client/src/three/streetPlan'
+import { walkHeight } from '../../../client/src/three/walkHeight'
 
 const way = (id: string) => region.roads.find((f) => f.id === id)!
 

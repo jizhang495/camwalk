@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { terrainHeight } from '@camwalk/shared'
-import type { Vec2 } from '../../client/src/geo'
-import { region } from '../../client/src/geo/region'
-import { Kit } from '../../client/src/three/kit'
-import margaret from '../../client/src/three/regional/places/margaretRoad'
-import { footWidth, roadSection } from '../../client/src/three/regional/roadSection'
-import { nearest, streetClear } from '../../client/src/three/streetPlan'
-import { surfaceBuilder, surfaceHeight } from '../../client/src/three/surfaceIndex'
-import { walkHeight } from '../../client/src/three/walkHeight'
+import type { Vec2 } from '../../../client/src/geo'
+import { region } from '../../../client/src/geo/region'
+import { Kit } from '../../../client/src/three/kit'
+import margaret from '../../../client/src/three/regional/places/margaretRoad'
+import { footWidth, roadSection } from '../../../client/src/three/regional/roadSection'
+import { nearest, streetClear } from '../../../client/src/three/streetPlan'
+import { surfaceBuilder, surfaceHeight } from '../../../client/src/three/surfaceIndex'
+import { walkHeight } from '../../../client/src/three/walkHeight'
 
 const way = (id: string) => region.roads.find((f) => f.id === id)!
 
