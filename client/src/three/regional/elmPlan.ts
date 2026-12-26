@@ -117,7 +117,7 @@ export const pathWall = {
   ] as Vec2[][],
   gate: [path.at(12.2, 1.2), path.at(13.4, 1.2)] as [Vec2, Vec2],
 }
-export const bollards: Vec2[] = [-1, 0.15, 1.3].map((d) => path.at(5, d))
+export const bollards: Vec2[] = [-1.15, 0.15, 1.3].map((d) => path.at(5, d))
 export const pathLamps: Vec2[] = [path.at(4.05, 0.75), path.at(49, 0.98)]
 /** Cast-iron vent pipe of the sewer, beside Orchard Court. */
 export const stinkpipe: Vec2 = path.at(31.5, -1.35)

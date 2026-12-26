@@ -1029,6 +1029,31 @@ function grid() {
       [2123.5, 453.3],
       [2125.8, 454.7],
     ],
+    // Parker's Terrace between the new walls of the Tram Depot and its beds.
+    [
+      [1365.07, -389.85],
+      [1368.27, -384.78],
+      [1371.64, -379.8],
+      [1373.7, -377.59],
+      [1377.54, -371.7],
+      [1378.6, -369.2],
+    ],
+    // The passage w884149312 through a block of St Matthew's Gardens, north of the mapped line.
+    [
+      [1698.4, -318.2],
+      [1700.18, -319.17],
+      [1703.6, -320.32],
+      [1705.98, -320.75],
+      [1709.1, -321.8],
+    ],
+    // The footpath beside Orchard Court, between its beds and the buff wall.
+    [
+      [747.38, -161.81],
+      [751.52, -159.01],
+      [753.07, -157.75],
+      [764.86, -149.76],
+      [810.25, -124.36],
+    ],
   ] satisfies Vec2[][])
     stroke(line, 1, false, 'fitted')
   // The Westcott House courts are reached behind All Saints’ Church. The gap
