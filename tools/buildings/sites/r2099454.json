@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Ridgefield Primary School",
+      "address": "Radegund Road, Cambridge CB1 3RL",
+      "source": "https://www.ridgefieldprimary.org/contact-details/",
+      "windows": "The school places itself at the back of the car park on the right. The south entrance faces the end of the service drive w782641756. Classroom windows, sill levels and canopy are estimates. Purple trim draws on the colour named at https://www.ridgefieldprimary.org/uniform-information/."
+    },
+    {
+      "name": "Perne Road side and courtyard",
+      "address": "Radegund Road, Cambridge CB1 3RL",
+      "source": "https://democracy.cambridge.gov.uk/documents/s63253/23-00199-FUL%20-%20145%20Perne%20Road%20-%20Final.pdf#page=3",
+      "windows": "The 2023 planning report locates the school behind the Perne Road properties. Higher east lights and doors to the enclosed courtyard are inferred. The school register confirms the postcode at https://www.get-information-schools.service.gov.uk/Establishments/Establishment/Details/133311."
+    }
+  ],
+  "issues": [
+    "The outer ring and recessed courtyard follow https://www.openstreetmap.org/relation/2099454. EA 1 m regional survey bounds are 3.5 m at the eaves and 6.9 m at the ridge. Low hips, grouping of ranges and colours are estimates.",
+    "The exact entrance location is unconfirmed. The camera looks across the forecourt and does not imply public access to the buildings or the courtyard."
+  ],
+  "lastVerified": "2026-12-26"
+}
