@@ -57,7 +57,7 @@ export default {
   bounds: [2139, 1387, 2279, 1517],
   trees: [
     [...saplings.perne, 3.4, 1.9],
-    [...saplings.langham, 3.6, 1.8],
+    [...saplings.langham, 3.8, 1.7],
     // Broad old tree and a smaller one behind the fence of 69.
     [2166.6, 1500.8, 4.5, 4.8, 'Malus'],
     [2162.4, 1493.4, 3.4, 3, 'Malus'],
