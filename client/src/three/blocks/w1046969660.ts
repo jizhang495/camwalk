@@ -251,6 +251,16 @@ const model: BuildingDetail = {
       k.at(middle, 0, 16, Math.PI / 2, () => wing(k, foundationLevel(site)))
       entrance(k)
       link(k)
+      // The gable of the wing stands clear of the link and the lodge. Short returns close both ends.
+      for (const [x, yaw] of [
+        [-5.9, -Math.PI / 2],
+        [0, Math.PI / 2],
+      ])
+        k.at(x, 0, 0.52, yaw, () => {
+          quad(k, -0.5, 0.5, base, 2.98, 0, brick)
+          boards(k, -0.5, 0.5, 2.98, 6.1, 0)
+        })
+      k.box(-2.95, 6.1, 0.58, 5.9, 0.1, 0.86, terne)
       // Low roof between them, then the red upper floors
       k.box(-6.6, 6.1, -3.75, 13.3, 0.1, 7.8, terne)
       k.box(-6.6, 6.16, -3.75, 12.9, 0.02, 7.4, felt)

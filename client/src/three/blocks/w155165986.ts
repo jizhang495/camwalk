@@ -166,7 +166,7 @@ const model: BuildingDetail = {
         pierced(k, [0, 6.85], [14.4, shoulder - 0.55], [door, upper], brick)
         face(k, 6.85, w, 18.4, shoulder - 0.55, 0, brick)
         opening(k, door, 0.4, bronze, { posts: [1.3, 1.4], rails: [0.72, 2.2], bar: 0.09 })
-        k.box(3.35, 14.85, 0.05, 2.9, 0.26, 0.9, concrete)
+        k.box(3.35, 14.854, 0.05, 2.9, 0.268, 0.9, concrete)
         opening(k, upper, 0.3, bronze, { posts: [1.17, 2.34] })
         k.box(3.4, 18.55, 0, 6.8, 0.42, 0.12, concrete)
         parapet(k, 0, w, shoulder - 0.55, shoulder)

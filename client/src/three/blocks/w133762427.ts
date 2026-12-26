@@ -1,3 +1,4 @@
+import type { Vec2 } from '../../geo'
 import {
   along,
   brick,
@@ -51,7 +52,12 @@ export default {
         if (edge === 23) stairDoor(k, w / 2, 0.035, 1.53)
         else for (const x of [0.29, 0.71]) k.box(x * w, 1.02, 0.04, 1.49, 0.78, 0.1, 'glass:#454f59')
       })
-    leadRoof(k, [p[8], p[9], p[23], p[24]], 7.42)
+    // Short returns from the corners of the link to the stair and the wall of I
+    const north: Vec2 = [-737.73, -243.43],
+      south: Vec2 = [-743.33, -247.34]
+    along(k, north, p[8], (w) => quad(k, 0, w, low, 7.41, 0, brick))
+    along(k, p[24], south, (w) => quad(k, 0, w, low, 7.41, 0, brick))
+    leadRoof(k, [north, p[8], p[9], p[23], p[24], south], 7.42)
     return true
   },
 } satisfies BuildingDetail

@@ -78,6 +78,8 @@ export function coursed(k: Kit, l: number, r: number, open: Vec2[], low: number,
   const last = 6.225 - (storeys - 1) * storey
   if (last > low) k.box((l + r) / 2, last, -0.02, r - l, 0.19, 0.2, stone)
   for (const [a, b] of open) quad(k, a, b, low - 0.3, last, -deep, panel)
+  // Closes the joint under the ribbon of the first floor
+  quad(k, l, r, brickTop - 0.1, 9.8, -0.06, panel)
 }
 
 /** Band of glass in grey frames with a wide metal post at each of the given places. */
@@ -85,7 +87,7 @@ export function ribbon(k: Kit, l: number, r: number, y: number, Y: number, posts
   quad(k, l, r, y, Y, -0.06, glass)
   const n = Math.max(1, Math.round((r - l) / pitch))
   for (let i = 0; i <= n; i++) k.box(l + ((r - l) * i) / n, (y + Y) / 2, -0.02, 0.08, Y - y, 0.1, steel)
-  for (const x of posts) k.box(x, (y + Y) / 2, -0.01, 0.46, Y - y, 0.12, panel)
+  for (const x of posts) k.box(x, (y + Y) / 2, 0, 0.46, Y - y, 0.1, panel)
   for (const v of [y, Y]) k.box((l + r) / 2, v, -0.01, r - l, 0.09, 0.14, steel)
 }
 

@@ -211,7 +211,7 @@ function basementLight(k: Kit, x: number, door: boolean, z: number) {
   const trim = footStone
   const { w, sill, head } = o
   k.at(0, 0, z, 0, () => {
-    for (const s of both) k.box(x + s * (w / 2 + 0.11), (sill + head) / 2, 0.01, 0.22, head - sill, 0.1, trim)
+    for (const s of both) k.box(x + s * (w / 2 + 0.106), (sill + head) / 2, 0.01, 0.228, head - sill, 0.1, trim)
     k.box(x, head + 0.09, 0.01, w + 0.44, 0.2, 0.1, trim)
     k.box(x, head + 0.21, 0.04, w + 0.6, 0.07, 0.16, trim)
     k.box(x, 1.98, -0.19, w, head - 1.32, 0.02, pane)
@@ -1304,12 +1304,12 @@ function oriel(k: Kit, x: number) {
   )
   // Corbel bowl in three tiers.
   const tier = (a: number, d: number): Vec2[] => [
-    [x - a, 0],
+    [x - a, -0.02],
     [x - a * 0.86, d * 0.55],
     [x - a * 0.52, d],
     [x + a * 0.52, d],
     [x + a * 0.86, d * 0.55],
-    [x + a, 0],
+    [x + a, -0.02],
   ]
   for (const [a, d, lo, b, e, hi] of [
     [0.72, 0.2, 2.2, 0.98, 0.38, 2.42],
@@ -1347,7 +1347,7 @@ function pillaredDoor(k: Kit, x: number) {
   k.at(x, 0, 0, 0, () => {
     archHead(k, 0, 1.3, 1.9, 0.55, 2.86, 0.05, 'stone:#cbbd9f', 0.34)
     for (const s of both) {
-      k.box(s * 0.77, 1.4, 0.01, 0.24, 2.9, 0.09, 'stone:#cbbd9f')
+      k.box(s * 0.766, 1.4, 0.01, 0.248, 2.9, 0.09, 'stone:#cbbd9f')
       k.box(s * 1.02, 0.42, 0.14, 0.34, 0.8, 0.32, dress)
       k.box(s * 1.02, 0.85, 0.14, 0.4, 0.08, 0.38, dress)
       k.cyl(s * 1.02, 1.8, 0.16, 0.095, 0.115, 1.74, dress, 10)
@@ -1600,7 +1600,7 @@ function avenueBoundary(k: Kit) {
         first = -w / 2 + end / 2
       const low = 0.42,
         high = head - 0.42
-      k.box(0, (head + foot) / 2, -0.24, w, head - foot, 0.18, sunk)
+      k.box(0, (head + foot) / 2, -0.234, w - 0.02, head - foot, 0.168, sunk)
       // Plinth and head course run through in front of the sunk panels.
       k.box(0, (low + foot) / 2, back, w, low - foot, 0.36, tint)
       k.box(0, (head + high) / 2, back, w, head - high, 0.36, tint)

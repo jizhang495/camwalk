@@ -141,7 +141,8 @@ export function shell(
     for (const { at, top, base, ghost, roof = felt } of blocks) {
       if (ghost) continue
       if (roof) lid(k, at, top - 0.12, roof)
-      if (base) lid(k, at, base, shaded, true)
+      // A soffit lies just above the lower edge of its walls.
+      if (base) lid(k, at, base + 0.01, shaded, true)
     }
   })
 }
@@ -177,17 +178,19 @@ export function lights(
     for (let i = 0; i < n; i++)
       if ((i * 7 + Math.round(l * 3) + drawn) % 5 < 2)
         quad(k, l + i * w, l + (i + 1) * w, y + (i % 2 ? 0.25 * (Y - y) : 0), Y, z + 0.008, curtain)
+  // The frame stands clear of the glass behind it and of the walls at both ends.
   for (let i = 0; i <= n; i++)
     k.box(
-      Math.min(r - 0.04, Math.max(l + 0.04, l + i * w)),
+      Math.min(r - 0.048, Math.max(l + 0.048, l + i * w)),
       (y + Y) / 2,
-      z + deep / 2,
+      z + deep / 2 + 0.006,
       0.08,
       Y - y,
       deep,
       frame
     )
-  for (const v of [y + 0.04, Y - 0.04]) k.box((l + r) / 2, v, z + deep / 2, r - l, 0.09, deep + 0.02, frame)
+  for (const v of [y + 0.04, Y - 0.04])
+    k.box((l + r) / 2, v, z + deep / 2 + 0.014, r - l, 0.09, deep + 0.02, frame)
 }
 
 /** Board-marked concrete band, which stands a little proud. */

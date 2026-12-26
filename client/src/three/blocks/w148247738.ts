@@ -57,7 +57,7 @@ function porch(k: Kit, { w }: Wall, base: number) {
     })
   k.at(0, 0, 0, 0, () => {
     lid(k, [l, -deep, r, 0], landing, 'pavers:#9a8f7f')
-    lid(k, [l, -deep, r, 0], head, 'matte:#c4bba8', true)
+    lid(k, [l, -deep, r, 0], head + 0.01, 'matte:#c4bba8', true)
     for (const z of [-1.4, -3.4, -5.4]) k.box(w / 2, head - 0.02, z, 1.6, 0.03, 0.14, '!#f4e8cc')
   })
   quad(k, l, r, landing, head, -deep, 'matte:#574436')

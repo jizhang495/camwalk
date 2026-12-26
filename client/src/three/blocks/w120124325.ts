@@ -70,7 +70,7 @@ function veranda(k: Kit, wall: Wall, a: Plan, b: Plan, deep: number, high: numbe
     n: Plan = [(b[1] - a[1]) / w, -(b[0] - a[0]) / w],
     out = (p: Plan, t: number): Plan => [p[0] + n[0] * t, p[1] + n[1] * t]
   wall(out(a, deep), out(b, deep), (long, base) => {
-    quad(k, -long / 2, long / 2, base, -0.02, 0, brick)
+    quad(k, -long / 2, long / 2, base, -0.02, -0.01, brick)
     k.box(0, -0.02, -deep / 2, long, 0.1, deep, 'matte:#8d7f6d')
     const bays = Math.max(1, Math.round(long / 2.6))
     for (let i = 0; i <= bays; i++)
@@ -191,6 +191,11 @@ const model: BuildingDetail = {
       wall([long, deep], [2.4, deep], (w, base) => gallery(k, w, base, 0.05, 3.2))
       veranda(k, wall, [long - 0.2, deep], [2.4, deep], 2.55, 3.85)
       wall([long, deep], [2.4, deep], (w) => quad(k, -w / 2, w / 2, 3.2, eaves + 0.5, 0, timber), 3.2)
+      // The end bay, behind the porch and above its roof
+      wall([2.4, deep], [0, deep], (w, base) => {
+        quad(k, -w / 2, w / 2, base, 3.2, 0, brick)
+        quad(k, -w / 2, w / 2, 3.2, eaves + 0.5, 0, timber)
+      })
       const o = 0.75,
         west = eaves - 0.42,
         east = eaves + 0.28
@@ -260,7 +265,7 @@ const model: BuildingDetail = {
       wall([long, deep], [0, deep], (w, base) => {
         gallery(k, w, base, 0.05, 3.2)
         quad(k, -w / 2, w / 2, 3.2, 4.3, 0, timber)
-        gallery(k, w, 4.25, 4.3, eaves, 2.6)
+        gallery(k, w, 4.3, 4.3, eaves, 2.6)
         eavesBoard(k, w + 1.6, eaves - 0.3, 0.85)
       })
       veranda(k, wall, [17.4, deep], [1.6, deep], 2.8, 3.9)

@@ -460,7 +460,7 @@ const pier = (k: Kit, x: number, low: number) =>
 
 /** Deep seamed fascia over a low brick wall. */
 function edge(k: Kit, x: number, w: number) {
-  k.box(x, (fascia + eave) / 2 + 0.01, 0.01, w + 0.16, eave - fascia + 0.06, 0.24, cladding)
+  k.box(x, (fascia + eave) / 2 + 0.005, 0.01, w + 0.16, eave - fascia + 0.07, 0.24, cladding)
   const n = Math.max(1, Math.round(w / 0.6))
   for (let i = 0; i <= n; i++)
     k.box(x + (i / n - 0.5) * w, (fascia + eave) / 2, 0.138, 0.024, eave - fascia, 0.03, seam)

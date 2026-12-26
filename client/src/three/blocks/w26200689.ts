@@ -120,7 +120,11 @@ const model: BuildingDetail = {
           quad(k, x, end, sill, head, -0.06, 'glass:#2a3135')
           x = d + 1.02
         }
-        for (const d of doors) glassDoors(k, d, 0.02, 1.95, 2.4, 'glass:#333d41')
+        for (const d of doors) {
+          glassDoors(k, d, 0.02, 1.95, 2.4, 'glass:#333d41')
+          // Jambs between the doors and the recessed windows
+          for (const s of [-1, 1]) k.box(d + s * 1.005, head / 2 - 0.05, -0.005, 0.07, head + 0.1, 0.15, timber)
+        }
         for (let i = 0; i <= 50; i++) {
           const u = Math.min(w - 0.04, 0.04 + i * pitch)
           if (doors.every((d) => Math.abs(d - u) > 1))

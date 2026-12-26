@@ -318,7 +318,7 @@ const model: BuildingDetail = {
   wall: 'stone:#766e68',
   roof: 'pavers:#c4bdb3',
   facade(k, { a, w }) {
-    k.box(0, 0.075 + lift, -0.093, w, 0.08, 0.183, 'stone:#938f86')
+    k.box(0, 0.075 + lift, -0.083, w, 0.08, 0.183, 'stone:#938f86')
     if (!near(a, -1787.5, -790.8)) return true
     k.at(0, lift, 0, 0, () => canopies(k, w))
     return true

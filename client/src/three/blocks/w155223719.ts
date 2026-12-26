@@ -88,7 +88,17 @@ function portal(k: Kit, base: number, w: number, rear: boolean) {
   if (rear) return
   for (const s of [-1, 1]) {
     k.at(s * half, 0, -depth / 2, (-s * Math.PI) / 2, () => {
-      quad(k, -depth / 2 - 0.035, depth / 2 + 0.035, Math.min(-0.6, base), spring + 0.04, 0, 'brick:#874834')
+      // It ends behind the brick jambs of the front.
+      const [back, front] = [depth / 2 + 0.035, depth / 2 - 0.044]
+      quad(
+        k,
+        s > 0 ? -back : -front,
+        s > 0 ? front : back,
+        Math.min(-0.6, base),
+        spring + 0.04,
+        0,
+        'brick:#874834'
+      )
       for (const z of [-4.67, 0, 4.67]) k.box(z, 1.44, 0.032, 0.21, 3.29, 0.12, burnt)
       k.box(0, 0.24, 0.032, depth, 0.47, 0.08, burnt)
       k.box(0, 2.93, 0.033, depth, 0.11, 0.094, clay)

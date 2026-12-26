@@ -28,7 +28,7 @@ export function sash(
   }: { paint?: string; bars?: number; rows?: number; trim?: string } = {}
 ) {
   if (trim) k.box(x, y + h / 2, 0.012, w + 0.5, h + 0.44, 0.03, trim)
-  quad(k, x - w / 2, x + w / 2, y, y + h, 0.035, pane)
+  quad(k, x - w / 2, x + w / 2, y, y + h, 0.042, pane)
   for (const s of [-1, 1]) k.box(x + s * (w / 2 - 0.04), y + h / 2, 0.05, 0.1, h, 0.07, paint)
   k.box(x, y + h - 0.05, 0.05, w, 0.1, 0.07, paint)
   k.box(x, y - 0.02, 0.08, w + 0.14, 0.09, 0.14, paint)

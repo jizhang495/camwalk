@@ -71,7 +71,7 @@ function arcade(k: Kit, w: number, count: number, entrance = false, service = fa
   for (let i = 0; i < count; i++) {
     const x = (i + 0.5) * pitch - w / 2
     const door = entrance && i === Math.floor(count / 2)
-    panel(k, x, 1.94, 0.018, pitch, 4.05, bronze)
+    panel(k, x, 1.94, 0.028, pitch, 4.05, bronze)
     if (service || door) {
       for (const s of [-1, 1]) {
         const u = x + (s * pitch) / 4

@@ -114,7 +114,7 @@ function groundFloor(k: Kit) {
   run(lower, 0, Math.PI / 2, 2 * lower, lower - e, [lower - s + 0.55, lower - n + 0.55], () =>
     row([-11.3, -8.4, -5.5, -2.6, 0.3, 3.2, 6.1, 9, 11.6])
   )
-  run(-lower, -0.6, -Math.PI / 2, 25.8, lower - q, [lower - n + 0.55, 0.9], () =>
+  run(-lower, -0.55, -Math.PI / 2, 25.9, lower - q, [lower - n + 0.55, 0.9], () =>
     row([-11, -8, -5, -2, 4, 7, 10])
   )
   // South: the projecting east part, then the set-back half with the main entrance
@@ -286,6 +286,19 @@ function bay(k: Kit) {
       })
       const o = (p: [number, number]): P3 => [p[0] * 1.2, eaves - 0.05, p[1] * 1.2]
       sheet(k, [o(a), o(b), [0, 15, -0.6]], slate)
+    })
+    // Its back stands out past the corner of the upper floors
+    k.at(0, 0, -0.6, Math.PI, () => {
+      quad(k, -2.1, 2.1, 9.6, eaves, 0, brick)
+      sheet(
+        k,
+        [
+          [-2.52, eaves - 0.05, 0],
+          [2.52, eaves - 0.05, 0],
+          [0, 15, 0],
+        ],
+        slate
+      )
     })
   })
 }

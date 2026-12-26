@@ -192,7 +192,7 @@ const model: BuildingDetail = {
         column(u, 1.02, 0.26)
         column(u, depth - 0.16, 0.3)
       }
-      k.box(-width / 2, soffit + 0.045, depth / 2 + 0.1, width - 0.1, 0.09, depth, cream)
+      k.box(-width / 2, soffit + 0.055, depth / 2 + 0.1, width - 0.1, 0.09, depth, cream)
       // Entablature with a shallow moulding and a lead weathering. The
       // incised Latin lettering is not legible enough to repeat.
       const beam = (v0: number, v1: number, u0: number, u1: number) => {

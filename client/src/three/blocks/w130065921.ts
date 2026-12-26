@@ -42,7 +42,7 @@ function wall(
     pierced(k, [0, w], [from, top], finish, [...holes, ...more])
     for (const [x, y, wide, h] of list) {
       sash(k, x, y, wide, h, -0.1, { cols: 2, rows: 4, ...look })
-      k.box(x, y - 0.05, 0.03, wide + 0.16, 0.1, 0.16, concrete)
+      k.box(x, y - 0.046, 0.03, wide + 0.16, 0.108, 0.16, concrete)
       if (!look.shutters) continue
       for (const s of [-1, 1]) {
         k.box(x + s * (wide * 0.75 + 0.04), y + h / 2, 0.025, wide * 0.5, h, 0.05, shade)
@@ -245,7 +245,7 @@ function howfield(k: Kit) {
   wall(k, [28.42, -11.15], [28.4, -8.2], low, pink, [])
   hipped(k, [28.4, -11.25, 37.3, 0], [low, 8.1], slate, { ...roof, over: 0.4, ends: [0, 0], along: true })
   // Close the open end of that roof above the range beyond.
-  on(k, [36.8, 0], [36.8, -11.2], (w) => k.tri([0, low, 0], [w, low, 0], [w / 2, 8.1, 0], pink))
+  on(k, [36.82, 0], [36.82, -11.2], (w) => k.tri([0, low, 0], [w, low, 0], [w / 2, 8.1, 0], pink))
 
   // Range beside the drive, with the chapel bay near its right end.
   const eaves = 5.95

@@ -54,7 +54,7 @@ function study(k: Kit, x: number) {
 function doors(k: Kit, hole: Hole) {
   const [x, y, w, h] = hole
   opening(k, hole, 0.4, timber, { posts: [w / 2 - 0.06, w / 2 + 0.06], rails: [0.75, h - 0.62], bar: 0.12 })
-  k.box(x + w / 2, y - 0.12, -0.12, w, 0.24, 0.66, concrete)
+  k.box(x + w / 2, y - 0.116, -0.12, w, 0.248, 0.66, concrete)
   for (const s of [-0.18, 0.18]) k.box(x + w / 2 + s, y + 1.1, -0.29, 0.03, 0.24, 0.05, frame)
 }
 
@@ -87,7 +87,7 @@ const model: BuildingDetail = {
         opening(k, long, 0.3, frame, { posts: [3], rails: [2.62] })
         k.box(long[0] + 3, 15.72, -0.26, 5.9, 0.22, 0.05, '#dcdcd4')
         for (const x of [1.5, 4.5]) k.box(long[0] + x, band - 0.3, -0.27, 0.06, 0.5, 0.06, frame)
-        k.box(long[0] + 3, 14.88, 0.04, 6.1, 0.14, 0.2, concrete)
+        k.box(long[0] + 3, 14.884, 0.04, 6.1, 0.148, 0.2, concrete)
         parapet(k, 0, w, band, top)
       })
       // West end, up to the library

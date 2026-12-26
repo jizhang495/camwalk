@@ -231,7 +231,7 @@ export function paintHall(k: Kit, p: Hall, out: Vec2, start: Vec2) {
     [p.ne, p.link],
   ])
     side(k, a, b, (w) => {
-      k.box(0, (floor + under) / 2 - 0.4, -0.04, w, floor - under + 0.8, 0.12, concrete)
+      k.box(0, (floor + under) / 2 - 0.41, -0.04, w, floor - under + 0.78, 0.12, concrete)
       // A sill closes the narrow gap to the raised walk.
       k.box(0, floor - 0.04, 0.07, w, 0.06, 0.16, concrete)
     })

@@ -113,7 +113,7 @@ function courtBay(k: Kit, low: number) {
         }
       // Weathered concrete parapet. The arms are not legible in the source.
       k.box(0, (head + parapet) / 2, -0.09, w + 0.05, parapet - head, 0.2, stained)
-      k.box(0, head + 0.06, -0.05, w + 0.08, 0.12, 0.26, concrete)
+      k.box(0, head + 0.056, -0.05, w + 0.08, 0.128, 0.26, concrete)
       k.box(0, parapet + 0.02, -0.08, w + 0.12, 0.08, 0.32, 'metal:#4d565c')
       const panel = front ? 2.5 : w * 0.5
       for (const s of both) {
@@ -144,7 +144,7 @@ function courtBay(k: Kit, low: number) {
       k.box(x, y, -0.065, 0.3, 0.42, 0.012, '#c9cbc4')
   })
   face(k, [6.3, 0.0], [6.3, -2.6], (w) => wall(k, flat(low, parapet, w), brick))
-  face(k, [6.3, -2.6], [6.3, -0.4], (w) => wall(k, flat(low, soffit, w), 'brick:#96756a'))
+  face(k, [6.29, -2.6], [6.29, -0.4], (w) => wall(k, flat(low, soffit, w), 'brick:#96756a'))
 }
 
 function link(k: Kit, low: number) {
@@ -181,7 +181,7 @@ function link(k: Kit, low: number) {
   })
   roofPlane(k, [...rect(l, 0.8, -12.85, z, linkTop - 0.12)], roofing)
   // The panel under the slab closes the soffit against the Hall.
-  roofPlane(k, rect(l, r, -2.6, z, soffit), 'stone:#8c877c')
+  roofPlane(k, rect(l, r, -2.6, z, soffit - 0.008), 'stone:#8c877c')
   stack(k, -1.5, -6.2, [0.72, 0.72], linkTop - 0.2, 7.2, 9.1, [0.66, 0.66], [], brick)
 }
 
@@ -248,7 +248,7 @@ function body(k: Kit, low: number) {
         k.box(o.x, y, -0.12, o.w, h, 0.02, glass)
         for (const u of [-0.5, 0, 0.5]) k.box(o.x + u * (o.w - 0.05), y, -0.08, 0.05, h, 0.05, '#c7cbc8')
         for (const s of both) k.box(o.x, y + (s * (h - 0.05)) / 2, -0.08, o.w, 0.05, 0.05, '#c7cbc8')
-        k.box(o.x, o.sill - 0.04, 0.02, o.w + 0.08, 0.08, 0.14, concrete)
+        k.box(o.x, o.sill - 0.036, 0.02, o.w + 0.08, 0.088, 0.14, concrete)
       }
       k.box(0, 2.95, 0.01, w, 0.3, 0.06, concrete)
       if (top > 8) k.box(0, 6.6, 0.01, w, 0.26, 0.06, concrete)

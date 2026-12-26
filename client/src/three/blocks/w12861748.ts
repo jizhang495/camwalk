@@ -180,7 +180,9 @@ function entrance(k: Kit) {
 
 /** Two floors of glass between concrete posts, along the sunk gardens. */
 function sides(k: Kit) {
-  const line: [number, number][] = []
+  // From the end of the glass wall under the wave
+  const start = lip(0.94) + 2.75
+  const line: [number, number][] = [[0.94 * half(start), -start]]
   for (let u = 8.5; u < long; u += 3) line.push([half(u) - 1, -u])
   for (let i = 0; i <= 8; i++) {
     const a = Math.PI / 2 - (i * Math.PI) / 8
