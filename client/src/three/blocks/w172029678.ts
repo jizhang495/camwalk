@@ -48,7 +48,6 @@ const model: BuildingDetail = {
         }),
         back: false,
         left: false,
-        right: false,
       })
       // The corner towards the service yard is cut off, and the slope runs down to it.
       const over = 0.45,

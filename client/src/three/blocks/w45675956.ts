@@ -107,6 +107,8 @@ const model: BuildingDetail = {
         const open = holes.slice(0, 7)
         pierced(k, [l, p], [base, 4.4], ground, [left, ...open], 0.4, stone)
         for (const gap of open) window(k, gap, ground, 2, -0.4)
+        // The last window ends at the pier of the portal.
+        jamb(k, p, (ground[0] + ground[1]) / 2, -0.2, 0.4, ground[1] - ground[0], stone)
         corner(k, w, -1, 1.75, ground, true)
 
         const gap: Vec2 = [holes[7][0], holes[8][1]],
@@ -122,6 +124,8 @@ const model: BuildingDetail = {
         // Brick turns over the tall corner window. The stone pier has a return.
         pierced(k, [q, r], [base, 7.95], [base, 7.45], [[q, r]], deep, brick)
         jamb(k, q, (base + 7.45) / 2, -deep / 2, deep, 7.45 - base, stone)
+        // The portal stands 3 cm before the wall.
+        for (const x of [p, q]) jamb(k, x, (base + 7.95) / 2, 0.015, 0.03, 7.95 - base, stone)
         corner(k, w, 1, r - q, [base, 7.45], true)
         k.box((q + r - deep) / 2, 4.1, -deep + 0.03, r - q - deep, 0.09, 0.05, dark)
         for (const x of [holes[1], holes[3], holes[5]].map(([a]) => a - pier / 2)) {

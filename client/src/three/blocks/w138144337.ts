@@ -245,6 +245,13 @@ export default {
     ])
       onSide(k, a, b, (w) => rect(k, 0, w, -0.4, 13.2, 0, red))
 
+    // Corners between the main range and the end bays
+    for (const [a, b] of [
+      [back1, [237, 741.2]],
+      [[271.9, 738.2], p[21]],
+    ] as [Vec2, Vec2][])
+      onSide(k, a, b, (w) => elevation(k, [0, w], [-0.4, eaves], [], skin))
+
     // End bays
     const west: [Vec2, Vec2, Vec2, Vec2] = [p[2], p[3], [237, 741.2], [230.5, 741.8]]
     wing(k, site, {
@@ -311,7 +318,7 @@ export default {
       sides: [
         { rows: [first([1.2], 0.9, 1), second([1.2], 0.9, 1), third([1.2], 0.9, 1)] },
         { rows: [first([1.7, 5]), second([1.7, 5]), third([1.7, 5])] },
-        { from: 5 },
+        {},
         null,
       ],
       roof: { finish: slate, ridge: crest, hips: [1.4, 1.4], cope: false, over: 0.25 },

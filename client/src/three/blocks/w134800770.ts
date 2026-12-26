@@ -124,10 +124,12 @@ function portico(k: Kit, width: number) {
   const centre: Hole = { x: mid, w: 2, sill: floor, head: 4.9, depth: 0.25 },
     doors = [mid - 4.4, mid + 4.4].map((x): Hole => ({ x, w: 1.2, sill: floor, head: 3.3, depth: 0.2 })),
     lights = doors.map(({ x }): Hole => ({ x, w: 1.05, sill: 4.95, head: 6.6 })),
-    holes = [centre, ...doors, ...lights]
+    holes = [centre, ...doors, ...lights],
+    // The wall begins behind the left anta.
+    inset = holes.map((o) => ({ ...o, x: o.x - 0.35 }))
   k.at(0, 0, porch, 0, () =>
-    wall(k, [0.3, 0], [width - 0.3, 0], [floor, 7.7], sheltered, holes, (w) => {
-      k.at(-0.3, 0, 0, 0, () => {
+    wall(k, [0.35, 0], [width - 0.35, 0], [floor, 7.7], sheltered, inset, (w) => {
+      k.at(-0.35, 0, 0, 0, () => {
         lightSash(k, { ...centre, sill: 2.95 }, { across: 5, up: 4, rail: false })
         k.box(mid, 2.9, -0.2, 2, 0.12, 0.14, '#efece4')
         for (const s of [-1, 1]) {
@@ -144,18 +146,17 @@ function portico(k: Kit, width: number) {
           ledge(k, o)
         }
       })
-      patches(
-        k,
-        w,
-        [0.9, 7.4],
-        holes.map((o) => ({ ...o, x: o.x - 0.3 })),
-        14,
-        61
-      )
+      patches(k, w, [0.9, 7.4], inset, 14, 61)
     })
   )
   // The same wall above the ceiling, between the beams
-  wall(k, [0.35, porch], [width - 0.35, porch], [7.65, 8.75], ketton)
+  wall(k, [0.35, porch], [width - 0.35, porch], [7.7, 8.75], ketton)
+  // Behind the outer edge of each anta
+  for (const [l, r] of [
+    [0, 0.35],
+    [width - 0.35, width],
+  ])
+    wall(k, [l, porch], [r, porch], [floor, 8.75], ketton)
 }
 
 /** Ashlar with tall windows of the hall, a plinth and the cornice of the portico carried on. */

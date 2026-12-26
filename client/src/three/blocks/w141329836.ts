@@ -51,7 +51,7 @@ function curtain(k: Kit, w: number, first: number) {
       if (((first + i) % 5) % 2 === 0) panel(k, l + 0.05, y, l + 0.4, Y, -0.066, lime)
     }
   }
-  for (let i = 0; i < n; i++) k.box(i * pitch - w / 2, (deck + top) / 2, -0.04, 0.05, top - deck, 0.1, edge)
+  for (let i = 0; i < n; i++) k.box(i * pitch - w / 2, (deck + top) / 2, -0.045, 0.05, top - deck, 0.11, edge)
   for (let floor = 1; floor < 6; floor++) k.box(0, deck + floor * storey, 0.02, w + 0.02, 0.32, 0.2, silver)
   // Ribbed bands along the soffit and the parapet
   for (const [y, h] of [
@@ -76,8 +76,8 @@ function grid(k: Kit, w: number, base: number, bays: Bay[], [from, to]: Vec2, en
     if (split < r) {
       panel(k, split, deck - 0.4, r, top - 0.4, deep + 0.004, 'glass:#4c626b')
       for (const u of [split + 0.04, r - 0.04])
-        k.box(u, (deck + top) / 2 - 0.4, deep + 0.05, 0.08, top - deck, 0.09, dark)
-      if (bay === 'glass') k.box((l + r) / 2, (deck + top) / 2 - 0.4, deep + 0.05, 0.06, top - deck, 0.09, dark)
+        k.box(u, (deck + top) / 2 - 0.4, deep + 0.045, 0.08, top - deck, 0.1, dark)
+      if (bay === 'glass') k.box((l + r) / 2, (deck + top) / 2 - 0.4, deep + 0.045, 0.06, top - deck, 0.1, dark)
     }
     // Tall glazing below, with brick in the bay beside the blade
     const door = ends[1] < 0 && i === bays.length - 1
@@ -96,6 +96,8 @@ function grid(k: Kit, w: number, base: number, bays: Bay[], [from, to]: Vec2, en
   for (let floor = 0; floor < 6; floor++)
     k.box((w0 + w1) / 2, deck + floor * storey - 0.1, -0.14, w1 - w0, 0.8, 0.26, stone)
   k.box((w0 + w1) / 2, top + 0.2, -0.14, w1 - w0, 1.2, 0.26, stone)
+  // The pier beside the blade is half as wide.
+  if (ends[1] < 0) k.box(to - 0.13, (top + 0.8 + base) / 2, -0.13, 0.26, top + 0.8 - base, 0.268, stone)
   for (let i = 1; i < bays.length; i++)
     k.box(from + i * pitch, (top + 0.8 + base) / 2, -0.13, 0.5, top + 0.8 - base, 0.27, stone)
 }
@@ -197,7 +199,7 @@ function lobby(k: Kit, site: Feature) {
       }
       if (i === 2) {
         k.cyl(0, 2.72, 0, 1.5, 1.5, 0.36, '#343a3d', 20)
-        k.cyl(0, 0.05, 0, 1.5, 1.5, 0.12, '#53585a', 20)
+        k.cyl(0, 0.058, 0, 1.5, 1.5, 0.12, '#53585a', 20)
         for (let j = 0; j < 8; j++) {
           const t = (j / 8) * Math.PI * 2 + 0.2
           k.box(Math.cos(t) * 1.46, 1.35, Math.sin(t) * 1.46, 0.08, 2.5, 0.08, '#343a3d')
@@ -288,6 +290,7 @@ const model: BuildingDetail = {
           panel(k, -r, deck + floor * storey, from, deck + (floor + 1) * storey, -0.1, panes[floor % 4])
         for (let floor = 0; floor <= 6; floor++)
           k.box((from - r) / 2, deck + floor * storey, -0.02, from + r, 0.32, 0.18, silver)
+        k.box((from - r) / 2, (soffit + deck) / 2, -0.02, from + r, deck - soffit, 0.17, silver)
         k.box(0.06 - r, (soffit + top) / 2, 0, 0.12, top - soffit, 0.14, silver)
         k.box(from + 0.1, (top + 0.8 + base) / 2, -0.13, 0.5, top + 0.8 - base, 0.27, stone)
       }

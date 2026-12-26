@@ -177,7 +177,8 @@ export default {
         eaves,
         ridge,
         skin: garden,
-        sides: [null, null, null, null],
+        // The library stands higher and leaves the last gable in sight.
+        sides: [null, S > 60 ? 6.5 : null, null, null],
         roof: { finish: roof, over: 0, cope: false, gutter: false },
       })
       const at = bays(0.4, long - 0.4, n)
@@ -195,7 +196,7 @@ export default {
         for (const x of [w * 0.3, w * 0.78]) chimney(k, x, -4.75, [ridge - 0.6, 13.6], brick, 3, 0.8)
         const x = w * 0.55
         k.box(x, 3.4, 0.35, 1.7, 7.8, 0.7, rubble)
-        k.box(x, 9.6, 0.35, 1.2, 4.8, 0.7, brick)
+        k.box(x, 9.65, 0.35, 1.2, 4.7, 0.7, brick)
       })
       onSide(k, north(S), north(s), (w) => {
         // The covered way from the Chapel meets this side.
@@ -234,6 +235,8 @@ export default {
         }
       })
     }
+    // The south wall reaches the corner of the library.
+    onSide(k, south(60.2), south(60.75), (w) => elevation(k, [0, w], [-0.4, 6.95], [], garden))
     // Brick stair turret beside the Hall
     const [x, z] = [(p[3][0] + p[7][0]) / 2, (p[3][1] + p[7][1]) / 2],
       turret = polygon(x, z, 1.5)

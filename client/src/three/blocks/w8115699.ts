@@ -274,6 +274,11 @@ const model: BuildingDetail = {
           ]),
         }),
       })
+      // Its front stands over the roof of the older building.
+      face(k, [1.4, -deep], [13.2, -deep], (n) => {
+        wall(k, [0, n], [rail - 0.02, 10.5], 'metal:#d6d2bf')
+        k.box(n / 2, 10.53, -0.12, n + 0.12, 0.16, 0.36, 'metal:#d8d5c6')
+      })
       face(k, [17.1, -deep], [17.1, -link], (n) => {
         wall(k, [0, n], [-0.7, 3.5], '#ddd6bd')
         // Doors at the head of the steps, in clear glass

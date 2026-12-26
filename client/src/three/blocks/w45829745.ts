@@ -56,11 +56,11 @@ function ribbon(k: Kit, from: number, to: number, y: number, h: number, ends: [b
     ],
     render
   )
-  for (const v of [0.04, h - 0.04]) k.box(mid, y + v, z + 0.05, w, 0.08, 0.1, dark)
+  for (const v of [0.04, h - 0.04]) k.box(mid, y + v, z + 0.045, w, 0.08, 0.11, dark)
   const n = Math.max(1, Math.round(w / 1.35))
   for (let i = 0; i <= n; i++) {
     const x = Math.max(from + 0.03, Math.min(to - 0.03, from + (i / n) * w))
-    k.box(x, y + h / 2, z + 0.05, 0.06, h, 0.1, dark)
+    k.box(x, y + h / 2, z + 0.045, 0.06, h, 0.11, dark)
     // Vertical blinds are drawn behind some of the panes.
     if (i < n && (i * 7 + Math.round(y)) % 5 < 2)
       panel(k, x + w / n / 2, y + h / 2, z + 0.008, w / n - 0.14, h - 0.16, curtain)
@@ -134,10 +134,10 @@ function blades(k: Kit, w: number, base: number) {
   sheet(
     k,
     [
-      [l + drive - 2.1, 2.74, 0],
-      [l + drive - 2.1, 2.74, -1.5],
-      [l + drive + 2.1, 2.74, -1.5],
-      [l + drive + 2.1, 2.74, 0],
+      [l + drive - 2.1, 2.73, 0],
+      [l + drive - 2.1, 2.73, -1.5],
+      [l + drive + 2.1, 2.73, -1.5],
+      [l + drive + 2.1, 2.73, 0],
     ],
     '#4a4e4e'
   )

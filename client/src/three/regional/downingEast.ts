@@ -178,6 +178,7 @@ export function patches(k: Kit, w: number, [low, high]: Vec2, holes: Hole[], cou
     rows = Math.floor((high - low) / course)
   let n = Math.abs(seed) * 7919 + 1
   const rand = () => (n = (n * 16807) % 2147483647) / 2147483647
+  const laid: [x: number, y: number, size: number][] = []
   for (let i = 0; i < count; i++) {
     const size = 0.7 + rand() * 0.6,
       x = size / 2 + 0.1 + rand() * (w - size - 0.2),
@@ -185,7 +186,11 @@ export function patches(k: Kit, w: number, [low, high]: Vec2, holes: Hole[], cou
       tint = [warm, greyed, greyed, warm, 'portland:#d8cbb4'][Math.floor(rand() * 5)]
     const clear = (o: Hole) =>
       Math.abs(o.x - x) > (o.w + size) / 2 + 0.34 || y > o.head + 0.5 || y < o.sill - 0.45
-    if (holes.every(clear)) panel(k, x, y, 0.012, size, course - 0.01, tint)
+    // Two stones in one place would flicker.
+    const free = laid.every(([u, v, s]) => Math.abs(u - x) > (s + size) / 2 || Math.abs(v - y) > 0.1)
+    if (!holes.every(clear) || !free) continue
+    laid.push([x, y, size])
+    panel(k, x, y, 0.012, size, course - 0.01, tint)
   }
 }
 

@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { band, downpipe, fronted } from '../regional/trumpingtonRowParts'
+import { band, downpipe, face, fronted, wall as plainWall } from '../regional/trumpingtonRowParts'
 import { even, like, part, ranks } from '../regional/unionRoadParts'
 import { pitched } from '../regional/placeParts'
 import { panel } from './botolphMasonry'
@@ -92,6 +92,23 @@ const model: BuildingDetail = {
         left: (n) => ({ holes: ranks(even(1, n - 1, 3), 1.8, [[1.1, 2.6]]), look: steel }),
         back: false,
       })
+      // Its short return beside the school, and its back as far as the next room
+      for (const [p, q] of [
+        [
+          [-0.3, -10.7],
+          [0, -10.7],
+        ],
+        [
+          [5.9, -16.2],
+          [-0.3, -16.2],
+        ],
+      ] as [Vec2, Vec2][])
+        face(k, p, q, (n) => {
+          plainWall(k, [0, n], [-0.7, 4], brick)
+          if (n > 1) k.box(n / 2, 4.03, -0.12, n + 0.12, 0.16, 0.36, stone)
+        })
+      // The lower block beside the stair runs back a little farther.
+      face(k, [32.1, -11.9], [32.1, -10.7], (n) => plainWall(k, [0, n], [-0.7, 4.3], brick))
       part(k, {
         ...wall,
         at: [5.9, 12, 16.2, 21.4],

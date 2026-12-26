@@ -51,7 +51,7 @@ const model: BuildingDetail = {
         // Red-framed doors to the shop
         const x = 8.5 - w / 2
         k.box(x, 1.35, -0.5, 1.9, 2.4, 0.08, 'enamel:#a8322e')
-        for (const s of [-0.45, 0.45]) panel(k, x + s, 1.4, -0.45, 0.72, 2.1, dark)
+        for (const s of [-0.45, 0.45]) panel(k, x + s, 1.4, -0.442, 0.72, 2.1, dark)
       } else if (i === 3) plainSide(k, w, base, 12.35, w, 3)
       else plainSide(k, w, base, 0, w, 3)
     })

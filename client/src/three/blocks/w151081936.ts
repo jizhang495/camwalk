@@ -179,8 +179,13 @@ const model: BuildingDetail = {
       // Rear of the front range beside the wing
       k.at((wing.x - half) / 2, 0, -deep, Math.PI, () => {
         const w = (wing.x + half) / 2
-        pierced(k, [-w, w], [low, range.eaves], [[0.2, 3.6, 0.9, 1.4]], brick)
+        pierced(k, [-w, w], [low, range.eaves + 0.07], [[0.2, 3.6, 0.9, 1.4]], brick)
         sash(k, [0.2, 3.6, 0.9, 1.4], 1, '#dedacd')
+        // Its corners show above the eaves of the wing.
+        const top = range.eaves + 0.07,
+          far = -w - (half - wing.x)
+        k.tri([-w, 5.25, 0], [-w, top, 0], [-w - 1.41, top, 0], brick)
+        k.tri([far, 5.25, 0], [far + 1.41, top, 0], [far, top, 0], brick)
       })
       const { eaves, ridge } = wing,
         w = half - wing.x,

@@ -221,7 +221,8 @@ export function opening(k: Kit, o: Opening, finish: string) {
       half = Math.abs(c - 0.5) < 0.01 ? 0.026 : bar / 2
     flat(k, left, right, y - half, y + half, z + 0.022, frame)
   }
-  if (sill) k.box((l + r) / 2, b - 0.04, 0.02, r - l + 0.16, 0.08, 0.16, sill)
+  // The top of the sill lies just over the foot of the reveal.
+  if (sill) k.box((l + r) / 2, b - 0.036, 0.02, r - l + 0.16, 0.088, 0.16, sill)
 }
 
 /** Open louvred shutters either side of a window. */

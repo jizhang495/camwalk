@@ -484,11 +484,12 @@ function pediment(k: Kit) {
   // Main roof: 9.53 high at 0.62 m outside the wall and 11.5 at the ridge.
   const meet = (y: number) => 0.62 - (y - 9.53) / 0.3167
   for (const s of [-1, 1]) {
-    const eaves: Vec2 = [s * (w + 0.05), base + 0.1],
+    // The slates lie just over the stone lip.
+    const eaves: Vec2 = [s * (w + 0.05), base + 0.108],
       p: P3[] = [
         [eaves[0], eaves[1], break_ + 0.7],
-        [0, apex + 0.11, break_ + 0.7],
-        [0, apex + 0.11, meet(apex + 0.11)],
+        [0, apex + 0.118, break_ + 0.7],
+        [0, apex + 0.118, meet(apex + 0.118)],
         [eaves[0], eaves[1], meet(eaves[1])],
       ]
     sheet(k, s > 0 ? p : p.reverse(), slate)

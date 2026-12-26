@@ -65,7 +65,7 @@ export default {
         {},
         { rows: [wide(1.2, 3), wide(3.7, 3)] },
         {},
-        null,
+        2.5,
       ],
       skin
     )

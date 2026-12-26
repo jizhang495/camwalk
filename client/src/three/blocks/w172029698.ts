@@ -32,9 +32,7 @@ const model: BuildingDetail = {
           ]),
           look: { across: 3, frame: dark, glass: 'glass:#4a5962' },
         }),
-        right: false,
-        back: false,
-        left: false,
+        // The other sides are plain. The light well beside the hall shows them.
       })
       face(k, [w * 0.2, -deep * 0.5], [w * 0.8, -deep * 0.5], (n) =>
         k.box(n / 2, 14.2, 0, n, 1.2, 2.2, 'metal:#5b5f61')

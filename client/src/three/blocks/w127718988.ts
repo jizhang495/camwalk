@@ -304,6 +304,11 @@ const model: BuildingDetail = {
       face(k, q, [q[0], -55], (n) => wall(k, [0, n], [-0.8, 22.6], brick))
       face(k, inner[0], inner[1], (n) => wall(k, [0, n], [5.7, 22.6], brick))
       deck(k, [p, q, ...inner], 22.5, 'matte:#6b6d6c')
+      // Its ends beyond and above the wings beside it
+      face(k, [west, -53.4], p, (n) => wall(k, [0, n], [-0.8, 22.6], brick))
+      face(k, inner[1], [west, -53.4], (n) => wall(k, [0, n], [21.1, 22.6], brick))
+      face(k, [q[0], -43.6], inner[0], (n) => wall(k, [0, n], [14.2, 22.6], brick))
+      face(k, [q[0], -43.6], [q[0], -56], (n) => wall(k, [0, n], [22.4, 25.4], brick))
 
       // The wing which goes on to the east, lower on the side of the polar institute
       part(k, {
@@ -375,7 +380,6 @@ const model: BuildingDetail = {
         foot: -1,
         top: 17,
         front: false,
-        left: false,
         right: storeys(1, rows.slice(0, 4), 1.6),
       })
       part(k, {
@@ -388,6 +392,7 @@ const model: BuildingDetail = {
         right: false,
         back: storeys(6, [[1.4, 3.4]], 2),
       })
+      face(k, [-38.8, -56], [-35, -56], (n) => wall(k, [0, n], [-1.2, 6.8], brick))
 
       // Closed side of the court towards the polar institute, and the lecture theatre inside
       part(k, {

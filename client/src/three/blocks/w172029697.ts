@@ -28,8 +28,8 @@ const model: BuildingDetail = {
           [6.2, w, 12],
         ])
       )
-      part(k, { at: [0, w, 0, deep], top: 9.4, wall: court, front: false, left: false, back: false })
-      bronzeStorey(k, [0, w, 1.8, deep], 13.6, { back: false, left: false })
+      part(k, { at: [0, w, 0, deep], top: 9.4, wall: court, front: false })
+      bronzeStorey(k, [0, w, 1.8, deep], 13.6, { foot: 9.4 })
     })
     return true
   },

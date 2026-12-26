@@ -399,6 +399,11 @@ function nave(k: Kit, grade: Along) {
         entry = boarded(k, x, y, 1.05, 2.25),
         light = leadedLight(rect(x, 4.1, 1.2, 1.5), 2)
       wall(k, outline, brick, [entry, light])
+      // On the north it goes on to the side of the tower.
+      if (s < 0) {
+        flat(k, 2.23, 3.9, foot, 8.7, 0, brick)
+        k.box(3.06, 8.73, -0.12, 1.68, 0.12, 0.44, stone)
+      }
       surround(k, entry.ring, 0.16)
       surround(k, light.ring, 0.15)
       tracery(k, x, 5.2, 1, 2, 0.28, -0.2, 0.05)

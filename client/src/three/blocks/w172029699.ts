@@ -25,8 +25,8 @@ const model: BuildingDetail = {
           [9.6, w - 0.3, 10.6],
         ])
       )
-      part(k, { at: [0, w, 0, deep], top: 9.4, wall: court, front: false, right: false, back: false })
-      bronzeStorey(k, [0, w, 1.8, deep], 13.6, { back: false, right: false })
+      part(k, { at: [0, w, 0, deep], top: 9.4, wall: court, front: false })
+      bronzeStorey(k, [0, w, 1.8, deep], 13.6, { foot: 9.4 })
       k.box(w * 0.5, 14.3, -5.6, 6, 1.3, 2.4, 'metal:#5b5f61')
     })
     return true

@@ -1,5 +1,5 @@
 import type { Kit } from '../kit'
-import { fronted } from '../regional/trumpingtonRowParts'
+import { face, fronted, wall as masonryWall } from '../regional/trumpingtonRowParts'
 import { even, like, part, ranks, type Side } from '../regional/unionRoadParts'
 import { panel } from './botolphMasonry'
 import type { BuildingDetail } from './types'
@@ -60,8 +60,9 @@ const model: BuildingDetail = {
         }),
         right: () => ({}),
         left: (n) => ({ holes: ranks([n - 2.5], 1.6, [...rows, [11, 13.6]], 0.25), look }),
-        back: false,
       })
+      // Lower part between the front and the block behind it, below the plant room
+      part(k, { ...wall, at: [0, 13, 8.6, 13.3], top: 11.3, front: false, right: false, back: false })
       part(k, {
         ...wall,
         at: [13, 20.4, 0, 14],
@@ -107,11 +108,12 @@ const model: BuildingDetail = {
         ...wall,
         at: [-3.8, 13, 13.3, 20.6],
         top: 18,
-        front: false,
         right: false,
         back: pairs(5),
         left: pairs(2, 1.6),
       })
+      // The plant room closes this block on the right, but for its last 0.4 m.
+      face(k, [13, -20.2], [13, -20.7], (n) => masonryWall(k, [0, n], [-0.5, 18], brick))
       part(k, { at: [0.6, 13, 8.6, 20.2], foot: 10, top: 20, wall: louvres, coping: louvres })
     })
     return true
