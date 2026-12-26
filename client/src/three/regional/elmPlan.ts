@@ -96,17 +96,15 @@ export const pathWall = {
   high: 2.05,
   deep: 0.24,
   lines: [
-    [path.at(6.6, 1.15), path.at(12.2, 1.2)],
+    [path.at(4.45, 1.15), path.at(12.2, 1.2)],
     [path.at(13.4, 1.2), path.at(21, 1.2), path.at(40, 1.2), path.at(72, 1.25)],
-    [
-      [751.75, -156.75],
-      [744.75, -150.3],
-    ],
+    // The return along Clarendon Street to the corner of the next house.
+    [path.at(4.45, 1.15), [745.6, -149.5]],
   ] as Vec2[][],
   gate: [path.at(12.2, 1.2), path.at(13.4, 1.2)] as [Vec2, Vec2],
 }
-export const bollards: Vec2[] = [-0.95, 0, 0.95].map((d) => path.at(5.2, d))
-export const pathLamps: Vec2[] = [path.at(4.05, 1.3), path.at(49, 0.98)]
+export const bollards: Vec2[] = [-1, 0.15, 1.3].map((d) => path.at(5, d))
+export const pathLamps: Vec2[] = [path.at(4.05, 0.75), path.at(49, 0.98)]
 /** Cast-iron vent pipe of the sewer, beside Orchard Court. */
 export const stinkpipe: Vec2 = path.at(31.5, -1.35)
 
@@ -155,4 +153,5 @@ export const westRail: Vec2[] = [
   [751.5, -159.95],
   addition.frame(0.2, 0.62),
   addition.frame(3.4, 0.62),
+  addition.frame(3.4, 0.04),
 ]

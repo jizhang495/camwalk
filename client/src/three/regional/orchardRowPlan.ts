@@ -10,7 +10,7 @@ import type { Corners } from './laidStreet'
 export type Side = 4 | 5
 export const party = {
   4: [0, 7.3, 11.7, 16.1, 20.3, 24.5, 28.6, 33.2, 38, 42.62],
-  5: [0, 4.6, 8.9, 13, 16.6, 22, 27.5],
+  5: [0, 4.6, 8.9, 13, 16.6, 22, 27.6],
 } as const
 /** Bays: their middle, half their width, how far they reach out and how far the sides are cut. */
 export type Bay = { side: Side; at: number; half: number; out: number; cut: number }

@@ -157,12 +157,13 @@ const place: Place = {
     yield
     for (const [i, s] of gablets.entries()) {
       const [p, q] = [elm.at(s + 1.35, yardWall.out - 0.13), elm.at(s - 1.35, yardWall.out - 0.13)]
-      terrain(k, () =>
+      const mid = elm.at(s, yardWall.out)
+      rigid(k, k.ground(...mid), () =>
         gable(
           k,
           p,
           q,
-          -0.1,
+          -0.3,
           [
             [0, 2.12],
             [1.35, 2.95],

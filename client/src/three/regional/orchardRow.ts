@@ -546,7 +546,7 @@ export function orchardRow(k: Kit, site: Feature) {
         const plan: Plan = {
           l,
           r,
-          L: start ? -0.78 : l,
+          L: start ? -0.86 : l,
           R: bend ? 40.8 : !far && r > 27.4 ? 26.97 : r,
           dl: depth(start ? 0 : l),
           dr: bend ? 7.27 : depth(r),
