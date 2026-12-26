@@ -429,7 +429,7 @@ export default {
                     at: [-2.2, -0.04, 5, 9.5],
                     wing: {
                       eaves: 5.3,
-                      wall: 'board:#4a4540',
+                      wall: 'board:#5a544d',
                       trim: '#2f2c2a',
                       walls: { front: {}, left: {} },
                     },
@@ -575,7 +575,7 @@ export default {
       wall: 'gault:#7a6b52',
       dentil: 'gault:#7a6b52',
       cogged: 'eaves',
-      cover: 'concrete:#51484a',
+      cover: 'concrete:#4c4846',
       crest: '#4d4546',
       doorLintel: true,
       bay: { paint: '#f0efea', base: 'gault:#7a6b52', wide: 2.3, moulded: true },

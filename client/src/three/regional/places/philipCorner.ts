@@ -25,7 +25,7 @@ function railing(k: Kit, line: Vec2[]) {
 
 export default {
   paint(k) {
-    pave(k, strip, 0.012, 'gravel:#a89d8a')
+    pave(k, strip, 0.012, 'asphalt:#a3998a')
     for (const [, line] of rails) railing(k, line)
   },
 } satisfies Place
