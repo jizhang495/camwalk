@@ -1074,6 +1074,50 @@ export function bayFacets(bay: PlacedBay): Vec2[] {
   })
 }
 /** X runs along the wall and +Z out of it. */
+/** Points on a segmental arch from its left to its right springing. */
+export function segment(x: number, w: number, top: number, up: number, out: number): Vec2[] {
+  const c = w / 2,
+    r = (c * c + up * up) / (2 * up)
+  const a = Math.asin(Math.min(1, c / r))
+  return [-1, -0.5, 0, 0.5, 1].map(
+    (t): Vec2 => [x + (r + out) * Math.sin(a * t), top - r + (r + out) * Math.cos(a * t)]
+  )
+}
+/** Stone in the upper corners of a square opening, so that its head is a gentle curve. */
+export function curvedHead(k: Kit, x: number, w: number, top: number, deep: number, stone: Coat) {
+  const line = segment(x, w, top, 0.03 + w * 0.07, 0)
+  const z = 0.006
+  for (let i = 0; i < 4; i++) {
+    const [a, b] = [line[i], line[i + 1]]
+    const corner: Vec2 = [x + (i < 2 ? -w : w) / 2, top]
+    face(
+      k,
+      [
+        [...corner, z],
+        [...a, z],
+        [...b, z],
+      ],
+      stone,
+      [corner, a, b]
+    )
+    face(
+      k,
+      [
+        [...b, z],
+        [...a, z],
+        [...a, -deep],
+        [...b, -deep],
+      ],
+      shaded(stone, 0.6),
+      [
+        [0, b[0]],
+        [0, a[0]],
+        [deep, a[0]],
+        [deep, b[0]],
+      ]
+    )
+  }
+}
 export function paintBay(
   k: Kit,
   plan: HomePlan,
@@ -1147,6 +1191,7 @@ export function paintBay(
               if (bay.moulded) bayPier(k, a, b, sill, topOf, l, stone)
               else k.box((a + b) / 2, mid, -0.04, b - a, topOf - sill, 0.09, stone)
               if (b < l) sashes(k, x + each / 2, mid, -0.07, each - pier, topOf - sill, 1, frame)
+              if (b < l && bay.camber) curvedHead(k, x + each / 2, each - pier, topOf, 0.07, flat(stone))
               if (b < l && options.panes)
                 smallPanes(
                   k,
@@ -1171,7 +1216,7 @@ export function paintBay(
           }
           k.box(l / 2, sill - 0.02, 0.025, l + 0.05, 0.05, 0.13, options.sill && sash ? options.sill : frame)
         }
-        panel(k, 0, l, topOf, topOf + 0.06, 0, flat(frame))
+        panel(k, 0, l, topOf, topOf + 0.06, 0, flat(bay.camber ? stone : frame))
         if (bay.moulded && !bay.skirt && !far && !n && bands[1]) mouldBay(k, l, [topOf, bands[1][0]], stone)
         y = topOf + 0.06
       })

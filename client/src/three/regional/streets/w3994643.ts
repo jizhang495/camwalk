@@ -54,7 +54,7 @@ const brick = 'gault:#ac9d7e'
 const stone = { paint: '#d9c597', base: brick, apron: 'render:#d9c597' } as const
 /** Low bay with battlements and the pair of sashes above it, centred at `at`. */
 const low = (at: number): HomeChange => ({
-  bay: { at, lights: 1, pier: 0.26, ...stone },
+  bay: { at, lights: 1, pier: 0.26, camber: true, ...stone },
   upperWindows: [
     [0.2, 0.72, 1],
     [at, 1.75, 2],
@@ -66,21 +66,22 @@ const heads: HomeChange = { lintel: 'render:#f0eee6', sill: '#f0eee6' }
 const white = (at: number): HomeChange => ({
   ...low(at),
   ...heads,
-  bay: { at, lights: 1, pier: 0.26, ...painted },
+  bay: { at, lights: 1, pier: 0.26, camber: true, ...painted },
 })
 /** Tall bay under a slated turret without a spike. */
 const tower = (at: number): HomeChange => ({
-  bay: { at, storeys: 2, top: 'turret', rise: 1.6, lights: 1, pier: 0.22, ...stone },
+  bay: { at, storeys: 2, top: 'turret', rise: 1.6, lights: 1, pier: 0.22, camber: true, ...stone },
   upperWindows: [[0.2, 0.75, 1]],
 })
 const whiteTower = (at: number): HomeChange => ({
   ...tower(at),
   ...heads,
-  bay: { at, storeys: 2, top: 'turret', rise: 1.6, lights: 1, pier: 0.22, ...painted },
+  bay: { at, storeys: 2, top: 'turret', rise: 1.6, lights: 1, pier: 0.22, camber: true, ...painted },
 })
 /** Low bay below one broad sash, as south of Aylestone Road. */
 const single = (at: number): HomeChange => ({
   ...low(at),
+  bay: { at, lights: 1, pier: 0.26, ...stone },
   upperWindows: [
     [0.2, 0.72, 1],
     [at, 1.15, 1],

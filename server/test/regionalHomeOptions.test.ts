@@ -446,3 +446,18 @@ test('The walls of a yard begin at the rear wall where the house is narrower tha
     assert.ok(Math.min(a[1], b[1]) > depth - 0.01)
   }
 })
+
+test('Sashes of a stone bay can have curved heads, in a low bay and a tall one', () => {
+  const stone = '#123456'
+  for (const change of [
+    { bay: { lights: 1, pier: 0.26, paint: stone } },
+    { bay: { lights: 1, pier: 0.26, paint: stone, storeys: 2, top: 'turret' } },
+  ] satisfies HomeChange[]) {
+    const count = (camber: boolean) =>
+      drawn(pair('LR', 'battlementVilla', { ...change, bay: { ...change.bay, camber } })[0], stone).length
+    const storeys = 'storeys' in change.bay ? 2 : 1
+    // Four pieces of stone and their undersides at each of the three sashes of a floor, and a strip of
+    // stone in place of the frame over each side.
+    assert.equal(count(true) - count(false), storeys * 3 * (4 + 8 + 2))
+  }
+})

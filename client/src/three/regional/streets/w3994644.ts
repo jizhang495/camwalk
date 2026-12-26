@@ -13,9 +13,10 @@ import type { StreetStudy } from '../streetStudies'
 // them painted white, roof lights and tall stacks at the ends of each pair.
 // Agents' pictures without a date, online on 25 December 2026, show 40 to 44 in
 // https://www.rightmove.co.uk/properties/171101261, 48 and 50 in .../148171121, 70 to 78 in
-// .../171002717 and .../174155708, and 86 to 90 in .../88299462. South of Aylestone Road
-// each bay has one broad sash over it, and red bricks run up both sides of the pipe between
-// two pairs. regional/kimberleyDoors.ts draws the red rings and stone hoods of those doors.
+// .../171002717 and .../174155708, and 86 to 90 in .../88299462. The windows of the bays have
+// gently curved heads north of Aylestone Road and square ones south of it. There each bay has
+// one broad sash over it, and red bricks run up both sides of the pipe between two pairs.
+// regional/kimberleyDoors.ts draws the red rings and stone hoods of those doors.
 // The De Freville Conservation Area Appraisal of May 2020 describes the rest
 // (https://www.greatercambridgeplanning.org/media/etxlayzq/de-freville-2020.pdf).
 // Estimates: the low bays of the homes which no picture shows, above all 52, 58 and 66,
@@ -41,7 +42,7 @@ const pale = { paint: '#e6dcc4' } as const
 const heads: HomeChange = { lintel: 'render:#f0eee6', sill: '#f0eee6' }
 /** Low bay with battlements and the pair of sashes above it, centred at `at`. */
 const low = (at: number): HomeChange => ({
-  bay: { at, lights: 1, pier: 0.26, ...stone },
+  bay: { at, lights: 1, pier: 0.26, camber: true, ...stone },
   upperWindows: [
     [0.2, 0.72, 1],
     [at, 1.75, 2],
@@ -51,17 +52,17 @@ const low = (at: number): HomeChange => ({
 const painted = (at: number): HomeChange => ({
   ...low(at),
   ...heads,
-  bay: { at, lights: 1, pier: 0.26, ...white },
+  bay: { at, lights: 1, pier: 0.26, camber: true, ...white },
 })
 /** Tall bay under a slated turret without a spike. */
 const tower = (at: number): HomeChange => ({
-  bay: { at, storeys: 2, top: 'turret', rise: 1.6, lights: 1, pier: 0.22, ...stone },
+  bay: { at, storeys: 2, top: 'turret', rise: 1.6, lights: 1, pier: 0.22, camber: true, ...stone },
   upperWindows: [[0.2, 0.75, 1]],
 })
 const paintedTower = (at: number): HomeChange => ({
   ...tower(at),
   ...heads,
-  bay: { at, storeys: 2, top: 'turret', rise: 1.6, lights: 1, pier: 0.22, ...white },
+  bay: { at, storeys: 2, top: 'turret', rise: 1.6, lights: 1, pier: 0.22, camber: true, ...white },
 })
 /**
  * South of Aylestone Road: one broad sash over the low bay. The bricks at the pipe stand on the side
@@ -375,7 +376,7 @@ export default {
           {
             // Bay and door in dark blue. The window heads above are bare stone.
             ...low(0.71),
-            bay: { at: 0.71, lights: 1, pier: 0.26, paint: '#33487c', base: brick },
+            bay: { at: 0.71, lights: 1, pier: 0.26, camber: true, paint: '#33487c', base: brick },
             paint: '#27345a',
             loft: ['box'],
             add: [wing([2.6, 5, 7.8, 14.4], 5.3, 8.3), wing([2.6, 5, 14.4, 15.4], 2.6, 3.2)],

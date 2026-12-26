@@ -4,8 +4,10 @@ import { coat, dim, face, flat, panel, shaded, sheet, type Coat, type Point } fr
 import {
   capOver,
   flaredHead,
+  curvedHead,
   headOf,
   hipOver,
+  segment,
   onFacet,
   paintDoor,
   parapetOver,
@@ -115,15 +117,6 @@ function flush(
   }
 }
 
-/** Points on a segmental arch from its left to its right springing. */
-function segment(x: number, w: number, top: number, up: number, out: number): Vec2[] {
-  const c = w / 2,
-    r = (c * c + up * up) / (2 * up)
-  const a = Math.asin(Math.min(1, c / r))
-  return [-1, -0.5, 0, 0.5, 1].map(
-    (t): Vec2 => [x + (r + out) * Math.sin(a * t), top - r + (r + out) * Math.cos(a * t)]
-  )
-}
 /** Curved brick head which closes the corners of a square opening and stands a little proud. */
 function segmentHead(k: Kit, x: number, w: number, top: number, deep: number, brick: Coat, wall: Coat) {
   const inner = segment(x, w, top, rise(w), 0),
@@ -459,6 +452,7 @@ export function terraceBay(
           quad([a, sill, 0], [a, sill, -deep], [a, topOf, -deep], [a, topOf, 0])
           quad([b, sill, -deep], [b, sill, 0], [b, topOf, 0], [b, topOf, -deep])
           quad([b, topOf, 0], [a, topOf, 0], [a, topOf, -deep], [b, topOf, -deep])
+          if (bay.camber) curvedHead(k, x, w, topOf, deep, shaded(work, light))
           sash(
             k,
             x,

@@ -97,6 +97,8 @@ export type Bay = {
   lights?: number
   /** Width of the stone piers at the corners and between two narrow sashes in front. For `sash` glazing. */
   pier?: number
+  /** Gently curved heads over its sashes. For a bay with a `pier`, or one with `thrift`. */
+  camber?: boolean
   /** Centre, from 0 at the door end to 1 at the far end. Default: against the far wall. */
   at?: number
   /** Face of a gable over the bay. */
