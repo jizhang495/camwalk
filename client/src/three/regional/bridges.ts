@@ -6,6 +6,7 @@ import { inCam } from '../terrainMesh'
 import { terrainBreaks } from '../terrainDrape'
 import { classicsLink } from './classicsLink'
 import { regionalDeck, sighsLevel } from './bridgeDecks'
+import { abutments, ironParapet, ironRails, ironSpan } from './magdaleneBridge'
 import {
   boardwalkLevel,
   boardwalkOpening,
@@ -279,10 +280,20 @@ export function bridgeRibbon(
   // adjacent edges form one median between the opposing directions.
   const median = f.id === 'w23207128' ? 2 : f.id === 'w397798560' ? 1 : 0
   const road = dashed || median !== 0
-  const surface = road && !deck[0]?.centre ? (median === 1 ? 'asphalt:#8d8b87' : 'asphalt:#93918d') : finish
+  // Magdalene Bridge has the dark asphalt of Bridge Street.
+  const surface =
+    road && !deck[0]?.centre
+      ? median === 1
+        ? 'asphalt:#8d8b87'
+        : 'asphalt:#93918d'
+      : f.id === 'w3992971'
+        ? 'asphalt:#9c9e9f'
+        : finish
   if (gallery && index === 1)
     rigid(k, sighsLevel - 0.031, () => sighs(k, f.points[index], f.points[index + 1], section.half))
   absolute(k, () => {
+    if (ironRails.has(f.id)) ironSpan(k, deck, deck[0].rails === 1)
+    if (f.id === 'w3992971') abutments(k, deck)
     for (const strip of deck) {
       const { a, b, c, d, rails, walks, start, end, under, cover, tie = 0, centre } = strip
       if (cover && !gallery) canopy(k, a, b, c, d, cover)
@@ -306,8 +317,9 @@ export function bridgeRibbon(
         // return shares this way and occupies the next source segment.
         const cap =
           strip === deck.at(-1) && (f.tags.highway === 'steps' ? index === 0 : !regionalDeck(f, index + 1))
-        if (rails & 1) parapet(k, a, d, cap)
-        if (rails & 2) parapet(k, b, c, cap)
+        const rail = ironRails.has(f.id) ? ironParapet : parapet
+        if (rails & 1) rail(k, a, d, cap)
+        if (rails & 2) rail(k, b, c, cap)
         if (rails & 4) parapet(k, b, a, false)
       }
       // A residential carriageway between separately mapped paths can
