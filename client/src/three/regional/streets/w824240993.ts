@@ -108,7 +108,7 @@ const garden = (
         wing: {
           eaves: high,
           wall,
-          walls: { front: { door: 0.75 }, left: {}, right: {}, rear: { lower: [[0.5, 2.3]] } },
+          walls: { front: { door: 0.75 }, left: {}, right: {}, rear: { lower: [[0.5, 2.3, 0]] } },
         },
       },
     ],

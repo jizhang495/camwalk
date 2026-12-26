@@ -6,8 +6,8 @@ import { guards, type Yard } from '../../yardPlan'
 //
 // Behind 47 to 53 the stores, sheds and the tree over the garden of 49 are read from a photograph
 // taken from straight above (https://www.rightmove.co.uk/properties/166484015, September 2025), to
-// about half a metre. The stores behind 43 to 47, their heights and the other trees are measured in
-// the Environment Agency 1 m height survey flown on 11 December 2019. The tall tree behind 69 is also
+// about half a metre. The stores behind 43 to 47, their heights, the bushes and the other trees are
+// measured in the Environment Agency 1 m height survey flown on 11 December 2019. The tall tree behind 69 is also
 // in https://www.rightmove.co.uk/properties/169347572 (November 2025), and trees still line the lane
 // in a view from the air of April 2025 (https://www.rightmove.co.uk/properties/160092956). The
 // bare tree and the shrubs beside 77 are in https://www.geograph.org.uk/photo/7122638 (19 March 2022).
@@ -15,7 +15,7 @@ import { guards, type Yard } from '../../yardPlan'
 const lane = -1.88,
   street = 1.21
 export const stores: Store[] = [
-  // 49, across the foot of the garden, and the two at the lane beside it
+  // 49, across the foot of the garden, and the one at the lane beside it
   {
     at: [1960.8, 147.1],
     yaw: -0.363,
@@ -24,7 +24,6 @@ export const stores: Store[] = [
     doors: 0,
     paint: '#e4e1d8',
   },
-  { at: [1956.9, 141.5], yaw: lane, size: [2.6, 3.6, 2.5], wall: 'matte:#4d4a45', doors: 0, paint: '#e4e1d8' },
   { at: [1959.7, 138.6], yaw: lane, size: [3.3, 6, 3], wall: 'render:#dcd8cd', doors: 1, paint: '#e4e1d8' },
   // 47 and 45, both open to the lane
   {
@@ -55,6 +54,14 @@ export const yard: Yard = {
       walls: 'matte:#6f6354',
       roof: 'matte:#4c4d4e',
     },
+    // Boarded, with a flat roof, at the lane beside the stores of 49
+    {
+      at: [1956.9, 141.5],
+      yaw: lane,
+      size: [2.6, 3.6, 2.3, 2.5],
+      walls: 'matte:#75695a',
+      roof: 'matte:#4c4d4e',
+    },
     {
       at: [1957.9, 130.7],
       yaw: street,
@@ -76,6 +83,19 @@ export const yard: Yard = {
   shrubs: [
     [2013.2, 62.5, 1, '#aab39a'],
     [2011.2, 61.7, 0.8, '#8a9470'],
+    // Bushes in the back gardens
+    [1986.3, 75.2, 1.8, '#5d7f45'],
+    [1978.5, 83, 1.8, '#6f8a45'],
+    [1973.7, 81, 1.7, '#4f7038'],
+    [1982.2, 90.2, 1.6, '#7f9061'],
+    [1979, 100, 1.4, '#5d7f45'],
+    [1968.5, 150, 2, '#6f8a45'],
+    [1967, 157, 1.9, '#5d7f45'],
+    [1967.5, 170.2, 1.7, '#7f9061'],
+    [1979, 184, 1.3, '#6f8a45'],
+    [1971, 189, 1.8, '#4f7038'],
+    [1976, 190.2, 1.5, '#8c9a55'],
+    [1967.5, 192.3, 1.4, '#5d7f45'],
   ],
 }
 

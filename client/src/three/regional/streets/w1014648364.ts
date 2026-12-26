@@ -65,7 +65,7 @@ const garage = (at: [left: number, right: number, front: number, back: number]):
     wing: {
       eaves: 2.6,
       wall: 'render:#cfc8b8',
-      walls: { front: { door: 0.7 }, left: {}, right: {}, rear: { lower: [[0.5, 2.3]] } },
+      walls: { front: { door: 0.7 }, left: {}, right: {}, rear: { lower: [[0.5, 2.3, 0]] } },
     },
   },
 ]

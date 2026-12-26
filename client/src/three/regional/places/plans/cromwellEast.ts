@@ -3,10 +3,12 @@ import type { PlacePlan } from '../../places'
 import { guards, type Yard } from '../../yardPlan'
 
 // Back gardens of 48 to 70 Cromwell Road, up to the lane w27047642, and trees behind 72 to 114.
-// Garages, sheds and trees are measured in the Environment Agency 1 m height survey flown on
-// 11 December 2019. That behind 70 stands 1.5 m south of its place there, or it would reach
-// into the mapped lane. The survey shows no fences, so the boards run halfway between two pairs
-// from the rooms behind the houses to the lane. They and the garage doors are estimates.
+// Garages, sheds, trees and bushes are measured in the Environment Agency 1 m height survey flown on
+// 11 December 2019. The store behind 70 stands 1.5 m south of its place there, or it would reach
+// into the mapped lane. The three bushes before 62 are in a view from above the street
+// (https://www.rightmove.co.uk/properties/90063207, listing of November 2026). The survey shows no
+// fences, so the boards run halfway between two pairs from the rooms behind the houses to the lane.
+// They and the garage doors are estimates.
 const lane = 1.17
 export const stores: Store[] = [
   { at: [2040.4, 136.9], yaw: 2.7, size: [8, 3.6, 2.8], wall: 'gault:#b7a076', doors: 2, paint: '#7f8f86' },
@@ -102,10 +104,28 @@ export const yard: Yard = {
       roof: 'matte:#5c5a56',
     },
   ],
+  shrubs: [
+    // Three clipped bushes before the windows of 62
+    [2005.5, 157.6, 0.95, '#6b8a3e'],
+    [2005.3, 158.9, 1, '#6b8a3e'],
+    [2003.9, 159.4, 1.05, '#6b8a3e'],
+    // Back gardens
+    [2024.5, 134.4, 0.9, '#7f9061'],
+    [2032.5, 136.6, 1.3, '#5d7f45'],
+    [2023.5, 140.3, 1.4, '#6f8a45'],
+    [2026, 149.2, 1.5, '#4f7038'],
+    [2047.6, 150.4, 1.6, '#5d7f45'],
+    [2043.5, 159.2, 1, '#8c9a55'],
+    [2033.2, 162.5, 1.6, '#6f8a45'],
+    [2035.8, 162.3, 1.5, '#5d7f45'],
+    [2037.5, 182.3, 1.2, '#7f9061'],
+    [2047.5, 176.2, 1.2, '#5d7f45'],
+    [2043, 185.1, 1.2, '#6f8a45'],
+  ],
 }
 
 export default {
-  bounds: [2009, 126, 2063, 193],
+  bounds: [2001, 126, 2063, 193],
   trees: [
     [2077.1, 55, 10.7, 3],
     [2045, 118, 4.8, 2.8],
@@ -114,6 +134,11 @@ export default {
     [2028, 157.5, 4.6, 3],
     [2022.2, 156, 4.2, 2.6],
     [2039.6, 171.2, 5.2, 3.2],
+    [2036, 190, 3.2, 2.6],
+    [2044.5, 81.5, 3.3, 2.6],
+    [2060, 43.5, 3.2, 2.4],
+    [2067.5, 41.5, 3.1, 2.4],
+    [2033.5, 109.5, 3.2, 2.4],
   ],
   walls: guards(yard).walls,
   solids: [...guards(yard).solids, ...storeSolids(stores)],
