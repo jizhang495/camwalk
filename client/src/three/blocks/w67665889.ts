@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { pubCorner, pubGate, pubId, pubWall, pubWing } from '../regional/ainsworthModelsPlan'
-import { roofs } from '../regional/ainsworthParts'
+import { ledge, roofs } from '../regional/ainsworthParts'
 import {
   basket,
   board,
@@ -13,7 +13,6 @@ import {
   pipe,
   ridge,
   sash,
-  sill,
   stack,
   wall,
   type Bands,
@@ -50,7 +49,7 @@ const eaves = 6.45,
   over = 0.34,
   /** Head of the piers beside the door, and the ledge under the board. */
   head = 3.27,
-  ledge = 4
+  shelf = 4
 const east: Bands = [
     [0.58, dark],
     [4.03, blush],
@@ -74,7 +73,7 @@ const lower = (x: number, w = 1.24) => opening(x, w, 1.4, 3.25, 0.2),
 /** Two sashes of two panes with net curtains behind them. */
 function window(k: Kit, o: Opening, stone: string, nets = true) {
   sash(k, o, { frame: white, lights: 2, glass: 'glass:#46505a' })
-  sill(k, o, stone, 0.09, 0.12, 0.1)
+  ledge(k, o, stone, 0.09, 0.12, 0.1)
   if (!nets) return
   const l = o.x - o.w / 2 + 0.06,
     half = (o.w - 0.12) / 2,
@@ -294,8 +293,8 @@ function blind(k: Kit, l: number, r: number) {
   const at = (x: number, y: number, z: number): Point => [x, y, z]
   k.tri(at(l, low, out), at(r, low, out), at(r, high, 0.05), green)
   k.tri(at(l, low, out), at(r, high, 0.05), at(l, high, 0.05), green)
-  k.tri(at(r, low, out), at(l, low, out), at(l, high, 0.05), 'matte:#1c3b32')
-  k.tri(at(r, low, out), at(l, high, 0.05), at(r, high, 0.05), 'matte:#1c3b32')
+  k.tri(at(r, low - 0.02, out), at(l, low - 0.02, out), at(l, high - 0.02, 0.05), 'matte:#1c3b32')
+  k.tri(at(r, low - 0.02, out), at(l, high - 0.02, 0.05), at(r, high - 0.02, 0.05), 'matte:#1c3b32')
   k.box((l + r) / 2, low - 0.08, out + 0.005, r - l, 0.2, 0.02, '#284f43')
   k.box((l + r) / 2, low + 0.02, out - 0.01, r - l, 0.05, 0.06, '#d8d9d3')
   k.box((l + r) / 2, high + 0.02, 0.07, r - l, 0.14, 0.14, '#c9cac4')
@@ -305,7 +304,7 @@ function blind(k: Kit, l: number, r: number) {
 function eastFront(k: Kit, s: Site, door: Vec2, sign: Vec2) {
   const ground = [lower(1.65), lower(5.98)],
     first = [upper(2), upper(6.05)]
-  wall(k, s, [0, 0], door, { tops: ledge, bands: east, ops: ground }, (w) => {
+  wall(k, s, [0, 0], door, { tops: shelf, bands: east, ops: ground }, (w) => {
     for (const o of ground) window(k, o, '#33363b')
     listing(k, 3.42, 1.92, 0.88, 1.6, ['CASK ALES', '.', 'INNOVATIVE', 'FOOD', '.', 'BEER', 'GARDEN', '.', 'LIVE MUSIC'], 0.115) // prettier-ignore
     name(k, 4.86, '#3b4552')
@@ -327,7 +326,7 @@ function eastFront(k: Kit, s: Site, door: Vec2, sign: Vec2) {
     // Cable for the lamps under the name.
     k.box(w / 2, 3.31, 0.012, w - 0.3, 0.016, 0.016, '#cfc3b4')
   })
-  wall(k, s, [0, 0], sign, { base: ledge, tops: eaves, bands: east, ops: first }, () => {
+  wall(k, s, [0, 0], sign, { base: shelf, tops: eaves, bands: east, ops: first }, () => {
     for (const o of first) window(k, o, '#3a3c40')
   })
 }
@@ -336,7 +335,7 @@ function northFront(k: Kit, s: Site, door: Vec2, sign: Vec2, end: Vec2) {
     back = s.grade(...door) + 0.1,
     entry = opening(8.45, 1.02, back, 2.62, 0.16),
     first = [3.75, 8.3, 11.65].map((x) => upper(x))
-  wall(k, s, door, end, { tops: ledge, bands: north, ops: [...ground, entry], phase: 8 }, (w) => {
+  wall(k, s, door, end, { tops: shelf, bands: north, ops: [...ground, entry], phase: 8 }, (w) => {
     for (const o of ground) window(k, o, '#33363b')
     listing(k, 1.62, 1.92, 0.88, 1.6, ['CASK ALES', '.', 'INNOVATIVE', 'FOOD', '.', 'BEER', 'GARDEN', '.', 'LIVE MUSIC'], 0.115) // prettier-ignore
     name(k, 2.35, '#77828d')
@@ -359,7 +358,7 @@ function northFront(k: Kit, s: Site, door: Vec2, sign: Vec2, end: Vec2) {
     blind(k, 10.75, w - 0.05)
     shed(k, w)
   })
-  wall(k, s, sign, end, { base: ledge, tops: eaves, bands: north, ops: first, phase: 8 }, () => {
+  wall(k, s, sign, end, { base: shelf, tops: eaves, bands: north, ops: first, phase: 8 }, () => {
     for (const o of first) window(k, o, '#c4beb2')
   })
 }
@@ -452,7 +451,7 @@ function corner(k: Kit, s: Site, [a, b]: [Vec2, Vec2], [c, d]: [Vec2, Vec2]) {
     const v = Math.sin((t * Math.PI) / 2)
     return [
       p[0] + v * (q[0] - p[0]),
-      head + (ledge - head) * (1 - Math.cos((t * Math.PI) / 2)),
+      head + (shelf - head) * (1 - Math.cos((t * Math.PI) / 2)),
       p[1] + v * (q[1] - p[1]),
     ]
   }
@@ -467,8 +466,8 @@ function corner(k: Kit, s: Site, [a, b]: [Vec2, Vec2], [c, d]: [Vec2, Vec2]) {
     const out = (v: Point) => Math.hypot(v[0] - b[0], v[2] - b[1])
     face(k, [r, [b[0], r[1], b[1]], [b[0], R[1], b[1]], R], blush, [[8 - out(r), r[1]], [8, r[1]], [8, R[1]], [8 - out(R), R[1]]]) // prettier-ignore
   }
-  wall(k, s, c, d, { base: ledge, tops: eaves, bands: [[99, cream]] }, (w) => {
-    k.box(w / 2, ledge + 0.02, 0.05, w + 0.04, 0.09, 0.13, '#d9d4c8')
+  wall(k, s, c, d, { base: shelf, tops: eaves, bands: [[99, cream]] }, (w) => {
+    k.box(w / 2, shelf + 0.02, 0.05, w + 0.04, 0.09, 0.13, '#d9d4c8')
     listing(
       k,
       w / 2,
@@ -523,7 +522,7 @@ function behind(k: Kit, s: Site, end: Vec2, far: Vec2) {
   wall(k, s, far, [0, 0], { tops: eaves, bands: plain, ops: [landing, room, bar, way], phase: 20 }, () => {
     for (const o of [landing, room]) window(k, o, '#c4beb2', false)
     lights(k, bar, { frame: white, parts: 2 })
-    sill(k, bar, '#c4beb2')
+    ledge(k, bar, '#c4beb2')
     door2(k, way)
   })
   wall(k, s, end, far, { tops: eaves, bands: plain, phase: 40 })

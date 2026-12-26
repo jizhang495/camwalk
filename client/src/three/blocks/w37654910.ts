@@ -1,15 +1,13 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { floor, roofs } from '../regional/ainsworthParts'
+import { floor, leaf, ledge, roofs } from '../regional/ainsworthParts'
 import {
-  door,
   eavesBoard,
   lights,
   onFront,
   opening,
   pipe,
   ridge,
-  sill,
   wall,
   type Bands,
   type Opening,
@@ -44,7 +42,7 @@ const high = (x: number, w = 1.15) => opening(x, w, 4.75, 5.8, 0.1),
 function windows(k: Kit, ops: Opening[]) {
   for (const o of ops) {
     lights(k, o, { frame, parts: 2, glass: 'glass:#30383e' })
-    sill(k, o, '#d5d8d7', 0.05, 0.07, 0.05)
+    ledge(k, o, '#d5d8d7', 0.05, 0.07, 0.05)
   }
 }
 /** Up and over door of ribbed steel. */
@@ -68,7 +66,7 @@ function walls(k: Kit, s: Site) {
     front = [...at.map((x) => high(x)), ...at.filter((x) => x !== 9.9).map((x) => ground(x))]
   wall(k, s, [0, 0], right, { tops: eaves, bands, ops: [...front, way] }, (w) => {
     windows(k, front)
-    door(k, way, { paint: blue, frame: '#d9dcdc', over: 0.34, kind: 'glazed' })
+    leaf(k, way, { paint: blue, frame: '#d9dcdc', over: 0.34, kind: 'glazed' })
     k.box(way.x, 2.74, 0.34, 1.7, 0.09, 0.68, '#5a676f')
     for (const x of [0.15, 8.5, w - 0.15]) pipe(k, x, 0.1, eaves - 0.2, 0.07, '#9aa3a8')
   })
@@ -80,7 +78,7 @@ function walls(k: Kit, s: Site) {
   wall(k, s, right, back, { tops: eaves, bands, ops: [...yard, gate, exit], phase: 19 }, (w) => {
     windows(k, yard)
     shutter(k, gate)
-    door(k, exit, { paint: blue, frame: '#d9dcdc', kind: 'plain' })
+    leaf(k, exit, { paint: blue, frame: '#d9dcdc', kind: 'plain' })
     pipe(k, w - 0.14, 0.1, eaves - 0.2, 0.07, '#9aa3a8')
   })
   const south = [2, 4.9, 7.8].map((x) => high(x)),
@@ -90,9 +88,10 @@ function walls(k: Kit, s: Site) {
     shutter(k, store)
   })
   wall(k, s, inner, west, { tops: eaves, bands, phase: 43 })
-  // Gable over the brick wing.
+  // Gable over the brick wing, which covers its foot.
   const wide = west[0] - east[0]
-  wall(k, s, west, east, { tops: [[0, eaves], [wide / 2, low], [wide, eaves]], bands, phase: 47 }) // prettier-ignore
+  const foot = k.scope === 'building' ? undefined : 4.4
+  wall(k, s, west, east, { tops: [[0, eaves], [wide / 2, low], [wide, eaves]], bands, phase: 47, base: foot }) // prettier-ignore
   const rear = [2.6, 6.4, 10.2, 14].map((x) => high(x))
   wall(k, s, east, [0, 0], { tops: eaves, bands, ops: rear, phase: 56 }, () => windows(k, rear))
 }

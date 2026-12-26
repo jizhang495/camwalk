@@ -1,15 +1,12 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { roofs } from '../regional/ainsworthParts'
+import { leaf, ledge, roofs } from '../regional/ainsworthParts'
 import {
-  door,
-  eavesBoard,
   lights,
   onEdge,
   onFront,
   opening,
   pipe,
-  sill,
   verge,
   wall,
   type Bands,
@@ -17,6 +14,7 @@ import {
   type Site,
 } from '../regional/gwydirParts'
 import { coat, dim, type Point } from '../regional/homeFinish'
+import { boxAlong } from '../regional/sturtonParts'
 import type { BuildingDetail } from './types'
 
 // Workshops behind 72A Ainsworth Street. A strip of red brick stands along the yard under one
@@ -44,7 +42,7 @@ const sheds: Vec2[] = [
 
 function shutter(k: Kit, o: Opening) {
   const { x, w, low, top, deep } = o
-  k.box(x, (low + top) / 2, 0.02 - deep, w, top - low, 0.04, blue)
+  k.box(x, (low + top) / 2, 0.02 - deep, w - 0.01, top - low, 0.04, blue)
   const n = Math.round((top - low) / 0.15)
   for (let i = 1; i < n; i++)
     k.box(x, low + (i * (top - low)) / n, 0.045 - deep, w, 0.02, 0.014, dim(blue, 0.8))
@@ -61,12 +59,12 @@ function works(k: Kit, ops: Opening[]) {
       glass: 'glass:#3c464c',
     })
     k.box(o.x, o.top + 0.11, 0.01, o.w + 0.3, 0.2, 0.03, stone)
-    sill(k, o, stone)
+    ledge(k, o, stone)
   }
 }
 
 function strip(k: Kit, s: Site) {
-  const [far, , , north, , south] = s.ring
+  const [far, , meet, north, , south] = s.ring
   const deep = -north[1],
     end: Vec2 = [south[0] + (far[0] - south[0]) * (deep / -far[1]), -deep]
   const at = [3, 7.5, 12, 16.5, 21]
@@ -78,13 +76,16 @@ function strip(k: Kit, s: Site) {
   wall(k, s, [0, 0], south, { tops: front, bands, ops: [...upper, ...lower, ...gates, way] }, (w) => {
     works(k, [...upper, ...lower])
     for (const o of gates) shutter(k, o)
-    door(k, way, { paint: blue, frame: grey, kind: 'plain' })
+    leaf(k, way, { paint: blue, frame: grey, kind: 'plain' })
     k.box(way.x, 2.31, 0.01, 1.3, 0.2, 0.03, stone)
     for (const x of [5.2, 14.2, w - 0.2]) pipe(k, x, 0.1, front - 0.2, 0.07, iron)
   })
   wall(k, s, south, end, { tops: [[0, front], [deep, rear]], bands, phase: 25 }) // prettier-ignore
-  wall(k, s, end, north, { tops: rear, bands, phase: 34, base: 3 })
-  wall(k, s, north, [0, 0], { tops: [[0, rear], [deep, front]], bands, phase: 60 }) // prettier-ignore
+  wall(k, s, end, meet, { tops: rear, bands, phase: 34, base: 3 })
+  wall(k, s, meet, north, { tops: rear, bands, phase: 53 })
+  // The white building closes the north end.
+  if (k.scope === 'building')
+    wall(k, s, north, [0, 0], { tops: [[0, rear], [deep, front]], bands, phase: 60 }) // prettier-ignore
   const t = (front - rear) / deep,
     y = (z: number) => front + z * t
   const at3 = (x: number, z: number): Point => [x, y(z), z]
@@ -95,8 +96,9 @@ function strip(k: Kit, s: Site) {
     dark,
     front
   )
-  eavesBoard(k, [0, 0], south, front, { trim: iron, out: 0.25, drop: -0.04, ends: [0, 0.12] })
-  onEdge(k, south, end, () => verge(k, [[-0.25, y(0.25)], [deep + 0.12, y(-deep - 0.12)]], 0.06, iron, 0.16, 0.12)) // prettier-ignore
+  boxAlong(k, [0, 0], south, front - 0.1, 0.13, 0.22, 0.125, iron, 0.06)
+  boxAlong(k, [0, 0], south, front - 0.06, 0.1, 0.1, 0.29, iron, 0.06)
+  onEdge(k, south, end, () => verge(k, [[-0.25, y(0.25)], [deep + 0.12, y(-deep - 0.12)]], 0.075, iron, 0.16, 0.12)) // prettier-ignore
 }
 function hall(k: Kit, s: Site) {
   const [far, back, meet, , , south] = s.ring
@@ -162,7 +164,7 @@ function hall(k: Kit, s: Site) {
       k.box((x + u) / 2, (y + v) / 2 + 0.025, z - 1.2, 2.2, 0.05, 0.9, '#b9c2c4', 0, 0, lean)
     }
   onEdge(k, near, far, (w) => k.box(w / 2, line(24.3) - 0.02, 0.06, w, 0.16, 0.13, iron))
-  onEdge(k, far, back, () => verge(k, [[-0.12, line(24.3)], [share(18.3), line(18.3)], [share(11.5), line(11.5)], [span + 0.1, line(6.2)]], 0.06, iron, 0.14, 0.12)) // prettier-ignore
+  onEdge(k, far, back, () => verge(k, [[-0.12, line(24.3)], [share(18.3), line(18.3)], [share(11.5), line(11.5)], [span + 0.1, line(6.2)]], 0.075, iron, 0.14, 0.12)) // prettier-ignore
 }
 
 const model: BuildingDetail = {

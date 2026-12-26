@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
-import { plastic } from '../regional/ainsworthParts'
-import { door, onFront, opening, pipe, wall, type Bands } from '../regional/gwydirParts'
+import { leaf, plastic } from '../regional/ainsworthParts'
+import { onFront, opening, pipe, wall, type Bands } from '../regional/gwydirParts'
 import { coat, flat } from '../regional/homeFinish'
 import { boxAlong, lid } from '../regional/sturtonParts'
 import type { BuildingDetail } from './types'
@@ -35,7 +35,7 @@ const model: BuildingDetail = {
         south = [opening(1.9, 1.5, 1, 2.12), opening(1.9, 1.5, 3.7, 4.95), opening(side - 1.1, 0.8, 3.7, 4.95)]
       wall(k, s, back, near, { tops: top, bands, ops: [way, ...south], phase: 18 }, () => {
         south.forEach((o) => plastic(k, o, o.w > 1 ? 2 : 1, frame))
-        door(k, way, { paint: '#3d4a50', frame, kind: 'plain' })
+        leaf(k, way, { paint: '#3d4a50', frame, kind: 'plain' })
         k.box(way.x, 2.3, 0.3, 1.4, 0.07, 0.6, '#8b8f90')
         pipe(k, 0.12, s.foot(back, near) + 0.1, top - 0.1, 0.06, '#d8d6cf')
       })

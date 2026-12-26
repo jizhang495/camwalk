@@ -1,10 +1,9 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { rivar } from '../regional/ainsworthModelsPlan'
-import { cheek, spears } from '../regional/ainsworthParts'
+import { cheek, leaf, ledge, spears } from '../regional/ainsworthParts'
 import {
   board,
-  door,
   eavesBoard,
   onEdge,
   onFront,
@@ -13,7 +12,6 @@ import {
   pitch,
   ridge,
   sash,
-  sill,
   verge,
   wall,
   type Bands,
@@ -80,7 +78,7 @@ function front(k: Kit, s: Site) {
       ops: [way, ...first, attic],
     },
     () => {
-      door(k, way, { paint: black, frame: white, kind: 'panels', step: '#c9c5bb' })
+      leaf(k, way, { paint: black, frame: white, kind: 'panels', step: '#c9c5bb' })
       // Rows of small panels, as on the photographed leaf, and its brass.
       const z = 0.0495 - way.deep
       for (const e of [-1, 1]) sheet(k, at + e * 0.21 - 0.13, at + e * 0.21 + 0.13, way.low + 0.86, way.low + 1.02, z, '#26282c') // prettier-ignore
@@ -89,7 +87,7 @@ function front(k: Kit, s: Site) {
       for (const o of [...first, attic]) {
         sash(k, o, { frame: white, lights: 1 })
         head(k, o)
-        sill(k, o, white, 0.08, 0.11, 0.1)
+        ledge(k, o, white, 0.08, 0.11, 0.1)
       }
       // Alarm box beside the door and the letter box with the number.
       k.box(7.72, 3.72, 0.05, 0.24, 0.3, 0.1, '#d8b63a')
@@ -246,7 +244,7 @@ function sides(k: Kit, s: Site) {
   wall(k, s, far, [0, 0], { tops: eaves, bands: sooty, ops: [bath, stair], phase: 20 }, () => {
     for (const o of [bath, stair]) {
       sash(k, o, { frame: white, lights: 1 })
-      sill(k, o, white)
+      ledge(k, o, white)
     }
   })
   const wide = Math.hypot(far[0] - back[0], far[1] - back[1])
@@ -276,9 +274,9 @@ function sides(k: Kit, s: Site) {
       for (const o of rear) {
         sash(k, o, { frame: white, lights: 2 })
         head(k, o, 0.22)
-        sill(k, o, white)
+        ledge(k, o, white)
       }
-      door(k, exit, { paint: black, frame: white, kind: 'glazed' })
+      leaf(k, exit, { paint: black, frame: white, kind: 'glazed' })
     }
   )
 }

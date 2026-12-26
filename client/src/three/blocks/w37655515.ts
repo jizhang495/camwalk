@@ -1,8 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { roofs, sashes } from '../regional/ainsworthParts'
+import { leaf, roofs, sashes } from '../regional/ainsworthParts'
 import {
-  door,
   eavesBoard,
   lintel,
   onFront,
@@ -42,7 +41,7 @@ function walls(k: Kit, s: Site) {
   const lights = [low(2), low(8.4), low(11.5), ...[2, 5.2, 8.4, 11.5].map((x) => high(x))]
   wall(k, s, [0, 0], north, { tops: eaves, bands, ops: [side, ...lights] }, () => {
     sashes(k, lights, look)
-    door(k, side, { paint: '#4b5a45', frame: white, over: 0.36 })
+    leaf(k, side, { paint: '#4b5a45', frame: white, over: 0.36 })
     lintel(k, side, stone)
     pipe(k, 6.8, s.foot([0, 0], north) + 0.1, eaves - 0.2, 0.07, iron)
   })
@@ -53,7 +52,7 @@ function walls(k: Kit, s: Site) {
   wall(k, s, north, west, { tops: eaves, bands, ops: [way, bar, ...beds], phase: 14 }, (w) => {
     sashes(k, beds, look)
     sashes(k, [bar], { ...look, lights: 3 })
-    door(k, way, { paint: '#4b5a45', frame: white, over: 0.36 })
+    leaf(k, way, { paint: '#4b5a45', frame: white, over: 0.36 })
     lintel(k, way, stone)
     pipe(k, w - 0.12, s.foot(north, west) + 0.1, eaves - 0.2, 0.07, iron)
   })

@@ -3,6 +3,7 @@ import type { Kit } from '../kit'
 import { dim, sheet, type Coat, type Point } from './homeFinish'
 import { pave } from './placeParts'
 import {
+  door,
   lights,
   onEdge,
   room,
@@ -11,6 +12,7 @@ import {
   slope,
   wall,
   type Bands,
+  type Leaf,
   type Opening,
   type Sash,
   type Site,
@@ -34,6 +36,18 @@ export function roofs(k: Kit, s: Site, pieces: Point[][], paint: Coat, eaves: nu
     else for (let i = 2; i < p.length; i++) slope(k, s, [a, p[i - 1], p[i]], paint, eaves)
   }
 }
+/** Sill a few millimetres above the floor of its opening, so that the two never share a plane. */
+export const ledge = (k: Kit, o: Opening, tint: string, out = 0.07, high = 0.09, over = 0.09) =>
+  sill(k, { ...o, low: o.low + 0.007 }, tint, out, high, over)
+/** Door whose step lies just above the floor of its opening. */
+export function leaf(
+  k: Kit,
+  o: Opening,
+  { step = '#a9a397', ...look }: Omit<Leaf, 'step'> & { step?: string }
+) {
+  door(k, o, { ...look, step: false })
+  k.box(o.x, o.low - 0.073, 0.02 - o.deep / 2, o.w + 0.12, 0.16, o.deep + 0.22, step)
+}
 /** Sashes with a painted block over each and a sill, as on the terraces of Stone Street. */
 export function sashes(
   k: Kit,
@@ -43,7 +57,7 @@ export function sashes(
   for (const o of ops) {
     sash(k, o, look)
     if (head) k.box(o.x, o.top + head / 2, 0.012, o.w + 0.3, head, 0.03, stone)
-    sill(k, o, stone, 0.06, 0.1, 0.08)
+    ledge(k, o, stone, 0.06, 0.1, 0.08)
   }
 }
 /** Plastic window: narrow white frames with a dark gap round the lights that open. */

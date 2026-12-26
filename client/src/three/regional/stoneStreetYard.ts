@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
+import { leaf, ledge } from './ainsworthParts'
 import type { Kit } from '../kit'
-import { lights, lintel, door, opening, sill, wall, type Bands, type Site } from './gwydirParts'
+import { lights, lintel, opening, wall, type Bands, type Site } from './gwydirParts'
 import { boxAlong, lid } from './sturtonParts'
 import { coat, flat } from './homeFinish'
 
@@ -26,12 +27,12 @@ export function yardHome(
   const open = opening(way, 0.95, s.grade(way, 0.3) + 0.06, 2.16, 0.12)
   const ops = windows.map((x) => opening(x, 1.15, 1.05, 2.16, 0.12))
   wall(k, s, [0, 0], right, { tops: top, bands, ops: [open, ...ops] }, () => {
-    door(k, open, { paint, frame: white, kind: 'boards' })
+    leaf(k, open, { paint, frame: white, kind: 'boards' })
     lintel(k, open, stone, 0.2)
     for (const o of ops) {
       lights(k, o, { frame: white, parts: 2 })
       lintel(k, o, stone, 0.2)
-      sill(k, o, stone)
+      ledge(k, o, stone)
     }
   })
   const ring: Vec2[] = [right, back, left, [0, 0]]

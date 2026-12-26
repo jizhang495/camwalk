@@ -1,8 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { roofs, sashes } from '../regional/ainsworthParts'
+import { leaf, roofs, sashes } from '../regional/ainsworthParts'
 import {
-  door,
   eavesBoard,
   lintel,
   onEdge,
@@ -46,7 +45,7 @@ const ground = (x: number, w = 1.12) => opening(x, w, 0.98, 2.72, 0.12),
 const look = { frame: white, lights: 2, stone }
 
 function doorway(k: Kit, o: Opening) {
-  door(k, o, { paint: green, frame: white, over: 0.42 })
+  leaf(k, o, { paint: green, frame: white, over: 0.42 })
   lintel(k, o, stone, 0.24)
 }
 
