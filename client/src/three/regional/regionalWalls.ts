@@ -14,6 +14,7 @@ import { castleEndSolids } from './castleEndPlan'
 import { christChurchSolids } from './christChurchPlan'
 import { clarendonSolids } from './clarendonPlan'
 import { napierSolids } from './napierPlan'
+import { timberSolids } from './timberWorksPlan'
 import { newParkSolids } from './newParkPlan'
 import { cloughSolids } from './cloughPlan'
 import { courtSolids } from './chapelCourtLevels'
@@ -148,7 +149,9 @@ export const districtWalls: Record<string, Solid[]> = {
 // The flats at York Terrace have stair towers, steps and railings, York Street Medical Practice posts and shrubs.
 // Ridley Hall has buttresses, bays and yard rooms outside its outline, and walls, hedges and gates.
 // Its chapel has buttresses and a turret, and the court a garden wall, a hedge, a fence and trees.
+// Timber Works has two ways through its flats. The blocks to the south of the second one stand here.
 export const regionalWalls = [
+  ...timberSolids,
   ...yorkMarksSolids,
   ...Object.values(districtWalls).flat(),
   ...annsCourtSolids,

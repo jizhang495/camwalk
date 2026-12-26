@@ -27,6 +27,7 @@ import { economicsCeilings } from './economicsPlan'
 import { peterRing } from './boathousePlan'
 import { hamiltonsRing } from './hamiltonPlan'
 import { flatsId, flatsRing } from './eastRoadPlan'
+import { timberCeilings, timberRings } from './timberWorksPlan'
 import { gardenId, gardenRing, shedId, shedRing } from './tramYardPlan'
 import { honeyCeilings, honeyRings } from './honeyHillPlan'
 import { officeCeilings, officeRings } from './poundHillPlan'
@@ -274,6 +275,9 @@ for (const [id, outline] of mewsRings) openRings.set(id, outline)
 // The walls of An Lac House stand back under wide eaves, which the map takes for its outline.
 openRings.set('w133058848', anLacRing)
 
+// The flats of Timber Works step back beside their joints, and two ways lead through them.
+for (const [id, walls] of timberRings) openRings.set(id, walls)
+
 /** Upper storeys and door canopies above open ground, as ceilings for the camera. */
 export const overhead: { roof: Vec2[]; low: number; high: number }[] =
   lab.length === 10 ? [{ roof: lab.slice(2, 6), low: 12.9, high: 16.8 }] : []
@@ -331,6 +335,8 @@ overhead.push(...dollsCloseCeilings)
 overhead.push(...graftonCeilings)
 // The rooms in the tower of Castlebrae.
 overhead.push(...castlebraeCeilings)
+// The flats of Timber Works over the two ways through them.
+overhead.push(...timberCeilings)
 // The rooms over the lane and the passage of Napier Street.
 overhead.push(...napierCeilings)
 
