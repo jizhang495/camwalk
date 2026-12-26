@@ -192,7 +192,7 @@ const square = ([x, z]: Vec2, half: number): Outline => [
 ]
 
 export default {
-  bounds: [2166, 1598, 2270, 1817],
+  bounds: [2166, 1625, 2270, 1817],
   trees: [
     // Behind 14 and 10, and beside 14
     [2250.8, 1748.9, 17.4, 10],
