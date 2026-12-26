@@ -55,7 +55,9 @@ export const brook: Reach[] = [
     [341.5, 901.27, 1.7, 0],
   ],
   [
-    [341.5, 902.58, 1.7, 0],
+    // Meet the outer stone sill of the 1.64 m footbridge. The water
+    // under the deck used to close the crossing to the routing grid.
+    [341.7, 902.9, 1.7, 0],
     [341.4, 905.5, 1.9, 0.17],
     [342, 915, 2.15, 0.2],
     [342, 918.9, 3.25, 0.21],

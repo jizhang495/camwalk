@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
+import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
 import { footWidth, roadSection } from '../../client/src/three/regional/roadSection'
 import { streetClear } from '../../client/src/three/streetPlan'
 
@@ -60,5 +61,31 @@ test('Brookside keeps the pavement past the steps and both bridge decks clear', 
     [341.4, 905.5],
   ]) {
     assert.ok(!streetClear(x, z, 0.1), 'Open water at ' + [x, z])
+  }
+})
+
+// A clear deck centre can still leave the automatic route going round
+// the brook. Check each span alone and with both approaches.
+test('Routes over Hobson’s Brook stay on the local crossing in both directions', () => {
+  const line = (id: string) => region.roads.find((r) => r.id === id)!.points
+  for (const [before, bridge, after] of [
+    ['w4040787', 'w23799054', 'w23799055'],
+    ['w5236358', 'w23799056', 'w23799057'],
+  ]) {
+    for (const span of [line(bridge), [line(before)[0], line(after).at(-1)!]]) {
+      const a = span[0],
+        b = span.at(-1)!
+      for (const [from, to] of [
+        [a, b],
+        [b, a],
+      ]) {
+        const route = walkingRoute(from, to)
+        const length = route.slice(1).reduce((d, p, i) => d + distance(route[i], p), 0)
+        assert.ok(
+          route.length > 1 && length <= distance(from, to) + 3,
+          bridge + ' from ' + from + ' routed ' + length + ' m'
+        )
+      }
+    }
   }
 })
