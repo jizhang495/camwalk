@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type * as T from 'three'
+import * as T from 'three'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import { foundationLevel } from '../../client/src/three/foundations'
@@ -28,7 +28,7 @@ import { yardItems } from '../../client/src/three/regional/homeTerracePlan'
 import { homeGables } from '../../client/src/three/regional/homeVillaPlan'
 import { studies } from '../../client/src/three/regional/streetStudies'
 import { bayHeads, paintHome, threshold } from '../../client/src/three/regional/suburbanHome'
-import { Faces, bare } from './homeChecks'
+import { Faces, bare, look, paint } from './homeChecks'
 
 // Options which several streets asked for. A pair has its two homes side by side: `doors` names their doors.
 
@@ -199,6 +199,88 @@ test('Two homes share a hood, a bay front and a gable over their party wall', ()
   const [e] = pair('LR', 'baySemi', { bay, gables }, { gables: [], bay: { splay: 'both' } })
   assert.ok(homeGables(e)[0].about.cut === undefined && homeGables(e)[0].about.u1 <= e.wide)
   assert.ok(!e.bay!.flush && e.bay!.square === 1)
+})
+
+test('A tall bay keeps its side over a low one at the same party wall', () => {
+  const bay = { shape: 'canted', storeys: 2, wide: 2.8, out: 0.6, top: 'flat', splay: 'door' } as const
+  const [tall, low] = pair('LR', 'baySemi', { bay }, { bay: { ...bay, storeys: 1 } })
+  assert.deepEqual([low.bay!.storeys, tall.bay!.storeys], [1, 2])
+  assert.ok(!low.bay!.flush && !tall.bay!.flush)
+  // From above the low bay the outside of the tall one shows.
+  const k = paint([low, tall].map(bare))
+  const [from, to] = [0.8, -0.8].map((u) => {
+    const [x, z] = toWorld(low.frame, [u, -0.3])
+    return new T.Vector3(x, low.datum + 4.2, z)
+  })
+  const { distance, front } = look(k, from, to.sub(from).normalize())
+  assert.ok(front && Math.abs(distance - 0.8) < 0.1, `${distance}`)
+  // So does one whose home has higher eaves.
+  const [c, d] = pair('LR', 'baySemi', { bay }, { eaves: 6.1, ridge: 8.9 })
+  assert.ok(!c.bay!.flush && !d.bay!.flush)
+})
+
+test('A porch over two doors stands on a post or a wall between them', () => {
+  for (const [porchFoot, count] of [
+    ['posts', [2, 1]],
+    ['near', [1, 0]],
+    ['far', [1, 1]],
+    ['both', [2, 1]],
+  ] as const) {
+    const plans = pair('RL', 'councilPlain', {
+      porch: 'lean',
+      porchShared: true,
+      porchFoot,
+      porchSize: [3.8, 0.9],
+    })
+    const feet = plans.map(porchFeet)
+    assert.deepEqual(
+      feet.map((f) => f.length),
+      count,
+      porchFoot
+    )
+    for (const [i, plan] of plans.entries())
+      for (const [l, r] of feet[i]) assert.ok(r < plan.door - 0.48 || l > plan.door + 0.48, porchFoot)
+    // The middle one belongs to the left home and ends at the party wall.
+    if (porchFoot !== 'far') near(Math.max(...feet[0].map((f) => f[1])), plans[0].wide, 0.06)
+  }
+})
+
+test('A flared or scalloped head is drawn over the front door as well', () => {
+  for (const arch of ['flat', 'flared', 'scalloped'] as const) {
+    const over = (doorLintel: boolean) => {
+      const lintel = 'render:#123456'
+      const [plan] = pair('LR', 'councilPlain', { arch, lintel, doorLintel, porch: 'none' })
+      const beside = (u: number) => Math.abs(u - plan.door) < 0.8
+      return drawn(plan, coat(lintel).tint).filter((f) =>
+        f.at.every((p) => p[2] > 0 && p[1] < 3 && beside(p[0]))
+      )
+    }
+    assert.equal(over(false).length, 0, arch)
+    assert.ok(over(true).length, arch)
+  }
+})
+
+test('Options which cannot work stop with the ID of the home', () => {
+  // The outline of w172294645 has a long wing behind the house.
+  const winged = (change: HomeChange) =>
+    planHomes([{ way: road('w4196885'), row: { type: 'councilPlain', homes: [['w172294645', 'L', change]] } }])
+  assert.throws(() => winged({ stretch: [0, 0, 2] }), /w172294645: name `depth`/)
+  const [plain, moved] = [{}, { stretch: [0, 0, 2] as [number, number, number] }].map(
+    (c) => winged({ ...c, depth: 8 })[0]
+  )
+  near(moved.depth, plain.depth)
+  assert.ok(winged({ stretch: [0.5, 0] }).length)
+  // A splay needs a free corner where its end is named.
+  const middle = new Homes([
+    {
+      way: road('w23794291'),
+      row: {
+        type: 'lintelRow',
+        homes: [['w133636159', 'RLRLRLRLRLRLRLR', { each: { 3: { splay: { end: 'right', door: true } } } }]],
+      },
+    },
+  ])
+  assert.throws(() => middle.get('w133636159'), /no open corner at the right/)
 })
 
 test('What carries a porch is drawn where a walker meets it', () => {

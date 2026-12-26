@@ -235,7 +235,7 @@ export type HomeOptions = Extra & {
   fill?: boolean
   /**
    * Metres which the house runs on past the left and right end of an old outline, then those by which
-   * it stands forward of it and runs on behind it.
+   * it stands forward of it and runs on behind it. An outline with a wing needs `depth` with the last two.
    */
   stretch?: [left: number, right: number, front?: number, back?: number]
   /**

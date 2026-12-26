@@ -7,6 +7,7 @@ import {
   casement,
   paintBay,
   paintDoor,
+  flaredHead,
   paintHead,
   paintImposts,
   paintPorch,
@@ -556,7 +557,8 @@ function paintBlock(k: Kit, plan: HomePlan, block: Block) {
       if (!far) paintJoints(k, plan, block, edge, w, base, tops, holes)
       if (block === plan.main && edge.face === 'front' && !far) {
         if (options.cellar && !edge.splay) paintCellar(k, plan, edge.p[0], w, threshold(plan, inStreet))
-        if (!options.arch || options.arch === 'flat') paintDoorLintel(k, plan, edge, holes)
+        if (!options.arch || options.arch === 'flat' || (!options.thrift && splayed(options.arch)))
+          paintDoorLintel(k, plan, edge, holes)
         if (options.thrift && !edge.splay)
           terraceTrifles(k, plan, edge.p[0], holes, threshold(plan, inStreet) - 0.07)
         const eaves = Math.min(...tops.map((t) => t[1]))
@@ -633,6 +635,8 @@ function paintRest(k: Kit, plan: HomePlan, block: Block, edge: Edge, shut: Cover
     from = Math.max(from, ...shut.filter((c) => c.from <= to).map((c) => c.to))
   }
 }
+/** Heads which are drawn without `thrift` as well. */
+const splayed = (arch = '') => arch === 'flared' || arch === 'scalloped'
 /** Head over the front door. Two doors beside the same party wall share one, and each home draws its half. */
 function paintDoorLintel(k: Kit, plan: HomePlan, { p: [u] }: Edge, holes: Hole[]) {
   const { options, side, wide, door, joined } = plan
@@ -641,6 +645,8 @@ function paintDoorLintel(k: Kit, plan: HomePlan, { p: [u] }: Edge, holes: Hole[]
     (o) => (o.kind === 'door' || (options.thrift && o.kind === 'recess')) && Math.abs(o.x + u - door) < 0.01
   )
   if (!doorLintel || !lintel || !hole) return
+  // Without the curves, which belong to the sashes.
+  if (splayed(options.arch)) return flaredHead(k, hole, coat(lintel), false, options.keys)
   const next = side && joined[side > 0 ? 1 : 0]
   const shared =
     !camber &&

@@ -677,8 +677,14 @@ function drafts(
     const middle = west + mapped.wide / 2
     outline = outline.map(([u, v]) => [u < middle ? u - west : u + east, v])
   }
+  let winged = false
   if (ahead || behind) {
     const { v0, v1 } = bounds(outline)
+    // Corners between the front and the back go with the nearer of the two. The back of the main roof can be one of them.
+    winged =
+      !fill &&
+      Math.max(Math.abs(ahead), Math.abs(behind)) > 0.2 &&
+      outline.some(([, v]) => v > v0 + 0.6 && v < v1 - 0.6)
     outline = outline.map(([u, v]) => [u, v < (v0 + v1) / 2 ? v - ahead : v + behind])
   }
   if (area(outline) < 0) outline.reverse()
@@ -707,6 +713,10 @@ function drafts(
     const { v1: end } = bounds(ring)
     // The main roof ends where the outline steps in to a rear wing.
     let depth = options.depth
+    if (depth === undefined && winged)
+      throw new Error(
+        'Home ' + b.id + ': name `depth` with this `stretch`, since the outline has a step or a wing'
+      )
     if (depth === undefined) {
       const most = Math.max(acrossAt(ring, 0.6), acrossAt(ring, 2.2))
       depth = end
@@ -1496,13 +1506,14 @@ export function porchFeet(plan: HomePlan): [l: number, r: number, from: number, 
     const posts: [number, number, number, number][] = []
     // The left home has the post between two doors.
     if (shared !== 0) posts.push([l + 0.05, l + 0.14, out - 0.17, out - 0.08])
-    if (shared !== 1) posts.push([r - 0.14, r - 0.05, out - 0.17, out - 0.08])
+    posts.push([r - 0.14, r - 0.05, out - 0.17, out - 0.08])
     return posts
   }
+  // So it is with a wall between them.
   const walls: [number, number, number, number][] = []
   const left = plan.door < plan.wide / 2 === (porchFoot === 'near')
   if ((left || porchFoot === 'both') && shared !== 0) walls.push([l + 0.04, l + 0.26, 0, out - 0.08])
-  if ((!left || porchFoot === 'both') && shared !== 1) walls.push([r - 0.26, r - 0.04, 0, out - 0.08])
+  if (!left || porchFoot === 'both') walls.push([r - 0.26, r - 0.04, 0, out - 0.08])
   return walls
 }
 export function porchCheeks({ door, wide }: Pick<HomePlan, 'door' | 'wide'>): Vec2[] {
@@ -2194,14 +2205,20 @@ export class Homes {
     join([p], surroundings().walls, this.drafts)
     pair([p])
     splays([p])
-    // Two bays which stand square against one party wall have one front.
+    // Two bays which stand square against one party wall have one front if they are equally high. `cover`
+    // compares the levels of the homes, which are only known there.
     if (p.bay?.square !== undefined) {
       const end = p.bay.square,
         next = p.joined[end]
       const other = typeof next === 'object' ? next.bay : undefined
       const room = (q: HomePlan, b: PlacedBay, right: boolean) =>
         (right ? q.wide - b.centre : b.centre) - b.wide / 2
-      if (other?.square === 1 - end && Math.abs(other.out - p.bay.out) < 0.02)
+      if (
+        other?.square === 1 - end &&
+        Math.abs(other.out - p.bay.out) < 0.02 &&
+        other.top === p.bay.top &&
+        (other.storeys ?? 1) === (p.bay.storeys ?? 1)
+      )
         p.bay.flush = room(p, p.bay, !!end) < 0.05 && room(next as HomePlan, other, !end) < 0.05
     }
     if (/garage|none/.test(p.options.doorStyle ?? '')) return
@@ -2227,6 +2244,16 @@ export class Homes {
     if (this.roofed.has(p)) return
     roofs([...row])
     for (const q of row) this.roofed.add(q)
+    // Where the row steps up a hill the higher of two bays needs its side.
+    for (const { bay, joined, datum, eaves } of row) {
+      const next = bay?.flush && (joined[bay.square!] as Draft)
+      if (
+        !next ||
+        Math.max(Math.abs(next.datum - datum), Math.abs(next.datum + next.eaves - datum - eaves)) < 0.05
+      )
+        continue
+      bay.flush = next.bay!.flush = false
+    }
   }
   private roof(p: Draft) {
     const steps = this.cover(p)
