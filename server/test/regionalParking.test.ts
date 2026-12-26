@@ -75,6 +75,10 @@ const narrows: [x: number, z: number, reach: number][] = [
   [2147.7, 893.3, 5],
   // Petworth Street begins in the middle of Sturton Street, beside a parked car.
   [1493.7, -267.2, 0.6],
+  // The three canted bays of Bill Briggs Court leave about a metre of the pavement on Ross Street.
+  [2108.7, 491.3, 2.2],
+  [2114.8, 476.1, 2.4],
+  [2122.2, 457.5, 2.2],
 ]
 const narrowedAt = (x: number, z: number) => narrows.some(([u, v, r]) => Math.hypot(x - u, z - v) < r)
 

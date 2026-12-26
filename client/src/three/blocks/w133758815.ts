@@ -553,7 +553,7 @@ function garden(k: Kit, s: Site) {
   if (k.scope === 'building') return
   const deep = 1.22,
     soil = 'soil:#5d4c3c'
-  const ways = [...doors.slice(0, 5), 32.6].map((x) => from + x)
+  const ways = [...doors.slice(0, 5), 31.3].map((x) => from + x)
   const stops = [from + 0.02, ...ways.flatMap((u, i) => [u - 0.6, i < 5 ? u + 0.6 : u])]
   for (let i = 0; i + 1 < stops.length; i += 2) {
     const [a, b] = [stops[i], stops[i + 1]]
@@ -585,6 +585,7 @@ function garden(k: Kit, s: Site) {
     })
   }
   // Low dense planting in the garden.
+  shrub(1.6, -2.1, 1.7, 0.76, 3, 32)
   for (let i = 0; i < 6; i++)
     for (let j = 0; j < 4; j++) {
       const n = i * 7 + j * 13,

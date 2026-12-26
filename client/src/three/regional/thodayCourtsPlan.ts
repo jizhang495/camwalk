@@ -32,9 +32,10 @@ export const thodaySchool = {
   /** Bay with a window at the main entrance, the roof over both and its post. */
   porch: { bay: [44.95, 46.95] as Vec2, out: 1, roof: [43.15, 47.3] as Vec2, over: 1.35 },
   post: [43.35, -1.22] as Vec2,
+  /** Rail beside the way in, at the end of the flower bed. */
   rail: [
-    [45, -1.85],
-    [47, -1.85],
+    [42.25, -1.3],
+    [43.3, -1.3],
   ] as Vec2[],
   /** Doors on the street, in metres from the south end of the range. */
   doors: [3.15, 10.5, 15.8, 21.65, 25.9, 31.9],
