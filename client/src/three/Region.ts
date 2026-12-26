@@ -43,6 +43,8 @@ type Span = { f: Feature; index: number; start: number; rail: boolean }
 // Quayside follows the Cam bank for 51 m. A road-width outline would
 // project half the paving over the water.
 const quayside = 'w128363757'
+// Staff walkway along the railway from Mill Road to Coldham's Lane, on the stones beside the tracks.
+const lineside = 'w1183464763'
 const hard = new Set(['asphalt', 'concrete', 'paved', 'tarmac'])
 const soft = new Set(['fine_gravel', 'gravel', 'dirt', 'earth', 'unpaved', 'compacted', 'grass'])
 function ribbon(k: Kit, { f, index, rail, start }: Span) {
@@ -98,15 +100,17 @@ function ribbon(k: Kit, { f, index, rail, start }: Span) {
   }
   const surface = tags.surface
   const finish =
-    soft.has(surface) || tags.highway === 'track'
-      ? 'aggregate:#baa382'
-      : surface === 'paving_stones' || tags.highway === 'pedestrian'
-        ? 'flags:#e3dacc'
-        : surface === 'cobblestone' || surface === 'sett'
-          ? 'setts:#beb5a8'
-          : road || cycle || hard.has(surface) || tags.highway === 'service'
-            ? 'asphalt:#c6c1b7'
-            : 'pavement:#dbd6cb'
+    f.id === lineside
+      ? 'aggregate:#a89f92'
+      : soft.has(surface) || tags.highway === 'track'
+        ? 'aggregate:#baa382'
+        : surface === 'paving_stones' || tags.highway === 'pedestrian'
+          ? 'flags:#e3dacc'
+          : surface === 'cobblestone' || surface === 'sett'
+            ? 'setts:#beb5a8'
+            : road || cycle || hard.has(surface) || tags.highway === 'service'
+              ? 'asphalt:#c6c1b7'
+              : 'pavement:#dbd6cb'
   if (isEddingtonSquare(f)) return
   if (f.id === 'w1590428804') sidgwickBoundary(k, index)
   if (f.id === burleighWay) {
@@ -187,7 +191,7 @@ function ribbon(k: Kit, { f, index, rail, start }: Span) {
           tags.sidewalk !== (side < 0 ? 'right' : 'left')
         )
           band(r, r + side * (arterial ? 1.88 : localFootway), -0.037, 'pavement:#cbc5b9')
-        band(r, r + side * 0.198, -0.031, 'pavement:#a49b8e')
+        band(r, r + side * 0.198, -0.031, 'stone:#a49b8e')
         band(r, r + side * 0.039, -0.026, 'asphalt:#655f58')
       }
       if (exit)

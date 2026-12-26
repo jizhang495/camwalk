@@ -56,6 +56,17 @@ const aprons: Record<string, [side: number, first: number, last: number] | undef
   w1113762764: [-1, 0, 1], // Gwydir Street, up to the shops by Dale's Brewery
 }
 
+// The regional roads lie 9 mm below the ground. A footway passes that height
+// at this share of the rise from a dropped kerb.
+const road = -0.009
+const level = (road + 0.037) / 0.067
+
+// Corners of a flagged side street on a street with tarmac pavements. The
+// tarmac runs through, so the flags begin behind the pavement of that street.
+const corners = new Set<string>()
+for (const [f] of profiles)
+  if (studies.get(f.id)?.tarmac) for (const point of f.points) corners.add(point.join())
+
 // EastPaving owns the Emmanuel fork, the college turn and the shop side
 // up to the Downing Street ramp. Resume the flags and paint together.
 export const collegeReturn = 8
@@ -86,6 +97,12 @@ export function raisedFootway(
   const width = footWidth(f)
   // The street file says that this road has no footway.
   if (!width) return true
+  const { tarmac } = studies.get(f.id) ?? {}
+  const flags = [f.points[0], f.points[f.points.length - 1]].map(
+    (end, i) =>
+      (i ? stations[stations.length - 1] : 0) +
+      (corners.has(end.join()) ? (clearance + ramp) * (i ? -1 : 1) : 0)
+  )
   const apron = aprons[f.id]
   const fall = (i: number) => (apron && apron[0] === side && i >= apron[1] && i <= apron[2] ? -0.067 : 0.036)
   const crossA = fall(index),
@@ -152,7 +169,8 @@ export function raisedFootway(
     const v1 = v0 + (width < 1.7 ? 1.16 : 1.74)
     const phase = side < 0 ? 0.86 : 0
     const finish = 'pavement:#cbc5b9'
-    if (studies.get(f.id)?.tarmac) quad(capA, backA, backB, capB, 'asphalt:#aaa6a0')
+    if (tarmac || b <= flags[0] + 0.01 || a >= flags[1] - 0.01)
+      quad(capA, backA, backB, capB, 'asphalt:#aaa6a0')
     else {
       k.tri(capA, backA, backB, finish, [
         [a + phase, v0],
@@ -170,6 +188,20 @@ export function raisedFootway(
       else quad(p, q, r, s, material)
     }
     if (l || r) edge(pos(u, 0, 0), frontA, frontB, pos(v, 0, 0), 'stone:#807a6f')
+    // A dropped kerb lies just below the road. Close the edge of the carriageway
+    // there, or the ground would show between the two.
+    if (!turn && !gate && (l < level || r < level)) {
+      const cross = u + ((v - u) * (level - l)) / (r - l || 1)
+      const p = l < level ? u : cross,
+        q = r < level ? v : cross
+      edge(
+        point(p, side * half, road),
+        pos(p, 0, Math.min(l, level)),
+        pos(q, 0, Math.min(r, level)),
+        point(q, side * half, road),
+        'asphalt:#c6c1b7'
+      )
+    }
     pavementEdge(k, backA, backB)
   }
   if (turn) {

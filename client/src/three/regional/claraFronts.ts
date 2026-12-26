@@ -44,7 +44,7 @@ export const levelStreet: Place['ribbon'] = (k, f, index, section) => {
   for (const side of [-1, 1]) {
     if (open[f.id] !== side)
       strip(k, section, side * half, side * (half + localFootway), 'pavement:#cbc5b9', -0.019)
-    strip(k, section, side * half, side * (half + 0.2), 'pavement:#a49b8e', -0.014)
+    strip(k, section, side * half, side * (half + 0.2), 'stone:#a49b8e', -0.014)
   }
   streetParking(k, f.id, index)
 }

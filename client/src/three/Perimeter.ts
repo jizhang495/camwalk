@@ -130,7 +130,7 @@ export function paintPerimeter(k: Kit, edges: Edge[], cells: Map<string, Context
         const paint = field ? '#81715b' : iron
         const bays = Math.ceil(d / (field ? 2.82 : 2.19)),
           step = d / bays
-        if (verge) k.box(start + d / 2, 0.037, 0, d, 0.173, 0.226, 'pavement:#beb7a9')
+        if (verge) k.box(start + d / 2, 0.037, 0, d, 0.173, 0.226, 'stone:#beb7a9')
         // Along a road like Cherry Hinton Road the rail can be right on
         // the kerb. Lay a walking strip on the inside, below all mapped
         // footways and intersecting roads so their surfacing takes priority.

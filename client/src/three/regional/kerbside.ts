@@ -27,6 +27,10 @@ export type Kerbside = {
 type Ribbon = NonNullable<Place['ribbon']>
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
+/** Length of the sloping kerb beside a dropped one. */
+const slope = 0.9
+/** Metres over which the paving rises from a dropped kerb to its usual height. */
+const rampDepth = 0.45
 /** Offsets at a distance along the way. */
 function edges(line: Line, s: number) {
   const i = Math.max(
@@ -54,11 +58,12 @@ export function kerbside(
   // or footway there the same profile.
   const width = footWidth(f),
     crown = half + width,
-    toe = crown + 0.43
+    toe = crown + 0.43,
+    foot = half - 0.15
   // On a kerb which stands further out it falls to 18 mm.
   const lift = (r: number) =>
     r < half
-      ? 0.018 + 0.012 * Math.max(0, 1 - (half - r) / 0.15)
+      ? 0.018 + 0.012 * Math.max(0, (r - foot) / (half - foot))
       : r <= crown
         ? 0.03 + (0.036 * (r - half)) / width
         : r < toe
@@ -78,12 +83,20 @@ export function kerbside(
     return r ? mix(r[2], r[3], (t - r[0]) / (r[1] - r[0])) : 0
   }
   const inside = (list: Vec2[] | undefined, s: number) => list?.some(([p, q]) => s > p && s < q)
+  // The corners of a side road behind a verge have their own kerbs and grass.
+  const flush = (s: number) => edges(plan.line, s)[1] - edges(plan.line, s)[0] < 0.2
+  const dips = [...plan.drives, ...(plan.open ?? []).filter((mouth) => mouth.every(flush))].sort(
+    (p, q) => p[0] - q[0]
+  )
+  /** From 0 at the full height of the kerb to 1 where it is dropped. The kerb slopes between the two. */
+  const lowered = (s: number) => Math.max(0, ...dips.map(([p, q]) => 1 - Math.max(0, p - s, s - q) / slope))
   const cuts = [
     0,
     1,
     ...rises.flatMap(([p, q]) => [p, q]),
-    ...[...plan.drives, ...(plan.open ?? [])]
-      .flat()
+    ...dips
+      .flatMap(([p, q], i) => [p - slope, q + slope, (q + (dips[i + 1]?.[0] ?? q)) / 2])
+      .concat(...plan.drives, ...(plan.open ?? []))
       .concat(plan.line.map((p) => p[0]))
       .filter((s) => s > from && s < end)
       .map((s) => (s - from) / d),
@@ -94,35 +107,43 @@ export function kerbside(
     if (u - t < 1e-4) return
     const s = from + mid * d
     const [A, B] = [t, u].map((v) => edges(plan.line, from + v * d)),
-      up = [rise(t, mid), rise(u, mid)]
+      up = [rise(t, mid), rise(u, mid)],
+      drop = [t, u].map((v) => lowered(from + v * d))
     const drive = inside(plan.drives, s),
       open = inside(plan.open, s)
     strip(k, section, 0, [side * A[0], side * B[0]], road, -0.009, t, u)
     const heightAt = (r: number, e: number, low: number) => mix(low, lift(r) || -0.008, up[e])
-    /** A surface between two offsets. `low` is its height across a junction. A ramp starts at the kerb. */
+    /**
+     * A surface between two offsets. `low` is its height across a junction. One that begins at the kerb meets its
+     * top, or the road where there is none.
+     */
     const surface = (from: Vec2, to: Vec2, finish: string, low: number, ramp = false) => {
-      const wide = [to[0] - from[0], to[1] - from[1]]
+      const wide = [to[0] - from[0], to[1] - from[1]],
+        depth = wide.map((w) => Math.max(0.01, Math.min(0.9 * w, rampDepth)))
       /** Lines along the surface, as offsets at both ends. Neighbours bend at the same offsets, so they meet. */
       const lines: Vec2[] = [from, to]
       const within = (r: number) =>
         wide.map((w, e) => Math.max(from[e] + 0.01 * w, Math.min(to[e] - 0.01 * w, r))) as Vec2
-      if (ramp) lines.push(wide.map((w, e) => from[e] + Math.min(0.9 * w, 0.45)) as Vec2)
-      for (const r of [half, crown, toe])
+      if (ramp && [0, 1].some((e) => drop[e] || up[e] < 1)) lines.push(depth.map((w, e) => from[e] + w) as Vec2)
+      for (const r of [foot, half, crown, toe])
         if (r > Math.min(...from) + 0.02 && r < Math.max(...to) - 0.02) lines.push(within(r))
       lines.sort((p, q) => p[0] + p[1] - q[0] - q[1])
-      const height = (line: Vec2) =>
-        line.map((r, e) => (ramp && line === from ? -0.001 : heightAt(r, e, low))) as Vec2
+      const height = (r: number, e: number) => {
+        const edge = open ? -0.008 : mix(heightAt(from[e], e, 0.004), -0.001, drop[e]),
+          near = ramp ? Math.max(0, 1 - (r - from[e]) / depth[e]) : 0
+        return heightAt(r, e, low) + near * (edge - heightAt(from[e], e, low))
+      }
+      const signed = (line: Vec2) => line.map((r) => side * r) as Vec2
       lines.slice(1).forEach((q, j) => {
         const p = lines[j]
-        const [l, r] = [p, q].map((v) => v.map((w) => side * w) as Vec2)
-        strip(k, section, l, r, finish, [height(p), height(q)], t, u)
+        strip(k, section, signed(p), signed(q), finish, [p.map(height) as Vec2, q.map(height) as Vec2], t, u)
       })
     }
     const lip: Vec2 = [A[0], B[0]],
       back: Vec2 = [A[0] + 0.13, B[0] + 0.13]
     if (!open) {
       // Dropped at each drive, and close to level with the road at a junction
-      const top = up.map((v) => (drive ? 0 : 0.004 + v * Math.max(0.014, lift(A[0]) - 0.004))) as Vec2
+      const top = up.map((v, e) => (1 - drop[e]) * mix(0.004, Math.max(0.018, lift(lip[e])), v)) as Vec2
       strip(
         k,
         section,
@@ -138,12 +159,12 @@ export function kerbside(
       if (side > 0) k.groundWall(...ring, face)
       else k.groundWall(ring[3], ring[2], ring[1], ring[0], face)
     }
-    const inner: Vec2 = [Math.max(back[0], A[1]), Math.max(back[1], B[1])],
+    const verge = Math.max(0, A[1] - back[0]) + Math.max(0, B[1] - back[1]) > 0.1,
+      start = open && !verge ? lip : back
+    const inner: Vec2 = [Math.max(start[0], A[1]), Math.max(start[1], B[1])],
       outer: Vec2 = [A[2], B[2]]
-    const verge = inner[0] - back[0] + inner[1] - back[1] > 0.1
-    // The corners of a side road have their own kerbs and grass
-    if (verge && !open) surface(back, inner, drive ? crossing : mown, drive ? -0.024 : -0.036, drive)
-    surface(inner, outer, walk, -0.028, drive && !verge)
+    if (verge && !open) surface(back, inner, drive ? crossing : mown, drive ? -0.024 : -0.036, true)
+    surface(inner, outer, walk, -0.028, !verge)
     // A footway that is raised to its back edge falls to each drive, and
     // stands above the gardens between them.
     if (open || Math.min(...outer) > crown + 0.02) return
