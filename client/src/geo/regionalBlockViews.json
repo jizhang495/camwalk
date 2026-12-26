@@ -974,6 +974,7 @@
   {"id":"w965378223","name":"8–10 Jesus Lane","pos":[177.6,-457.6],"view":[171.8,-464.2],"pitch":0.4101,"aliases":["8 Jesus Lane","9 Jesus Lane","10 Jesus Lane"],"connected":true},
   {"id":"w965378224","name":"7a Jesus Lane","pos":[168.2,-449.5],"view":[162.5,-455.65],"pitch":0.1561,"aliases":["Pitt Club","University Pitt Club"],"connected":true},
   {"id":"w970372393","name":"University Arms","pos":[504.5,231.5],"view":[516.3,221.3],"pitch":0.2097,"aliases":["University Arms Hotel"],"connected":true},
+  {"id":"w970679163","name":"Bartlam Library and Quarry Whitehouse Auditorium","pos":[-776,196.5],"view":[-794.7,189],"pitch":0.3916,"aliases":["Bartlam Library","Quarry Whitehouse Auditorium","Bartlam Library / Quarry Whitehouse Auditorium"],"connected":true},
   {"id":"w972898533","name":"School House and Dining Hall, The Leys School","pos":[205.5,851],"view":[205.9,841],"pitch":0.4075,"aliases":["School House & Dining Hall"],"connected":true,"partOf":"w138144307"},
   {"id":"w972913152","name":"Gibson House","pos":[1041.91,-231.28],"view":[1036.09,-225.13],"pitch":0.2207,"aliases":["57–61 Burleigh Street"],"connected":true},
   {"id":"w98523431","name":"Forbes Mellon Library, Clare College","pos":[-568.9,-121.4],"view":[-546.9,-121.65],"pitch":0.123,"aliases":["Forbes Mellon Library","Ashby Court"],"connected":true},

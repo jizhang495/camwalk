@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "Grange Road front with the shaped gable",
+      "address": "Ann’s Court, Selwyn College, Grange Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/8347356",
+      "windows": "Alan Hughes’s view of 14 June 2026 shows four bays over a stone front, the shield, the scrolls, both blank side walls with their dormers and balusters, the railings, the hedge and the north pier of the gate."
+    },
+    {
+      "name": "South gable with the main door",
+      "source": "https://www.geograph.org.uk/photo/6728152",
+      "windows": "John Sutton’s view of 12 January 2021 shows three bays under the curved coping, both rows of windows, the string and the top of the stone doorcase. The lower part stood behind a site fence."
+    },
+    {
+      "name": "Loggia and clock tower towards Ann’s Court",
+      "source": "https://www.sel.cam.ac.uk/alumni/supportselwyn/donation-impact/buildings/bartlamlibrary",
+      "windows": "College photograph of June 2021, read 25 December 2026. It shows four arches on three columns, the terrace windows, the row of dormers, the clock, the slit windows, the bronze plate, the lantern and the north gable from the side."
+    },
+    {
+      "name": "North gable, roof and lantern from the air",
+      "source": "https://www.sel.cam.ac.uk/node/5626",
+      "windows": "Undated aerial, read 25 December 2026. It shows the stone chimney with its row of pots, the seamed roof with the glazed strip, the west dial of the clock and the scale pattern of the lantern."
+    }
+  ],
+  "issues": [
+    "Porphyrios Associates. On site from late 2019, opened in October 2021 (Selwyn College).",
+    "The building is newer than the height survey. Its levels were solved from two photographs and are good to about 0.7 m for the tower, the loggia and the cornice, and to about 1 m for the gable on Grange Road.",
+    "The doors at the main entrance, at the north-west corner and beside the stone front were not seen clearly. Their joinery is an estimate, and so is the back wall of the loggia.",
+    "The shield on the gable is shown in relief without its exact charges.",
+    "The lettering BARTLAM LIBRARY is on a wall inside, so the fronts carry no name.",
+    "The gate on Grange Road follows views of 2017 and 2026. Its leaves are drawn open, because the mapped path runs through it.",
+    "Plants in the beds stand for the summer planting of June 2021. The kinds and places are estimates."
+  ]
+}

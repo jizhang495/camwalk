@@ -1,4 +1,5 @@
 import { annsCeilings } from './annsCourtPlan'
+import { libraryCeilings } from './annsLibraryPlan'
 import { catharineRings } from './catharinePlan'
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
@@ -101,6 +102,8 @@ overhead.push(...economicsCeilings)
 overhead.push(...teachingCeilings)
 // The storeys of Ann's Court over its arches.
 overhead.push(...annsCeilings)
+// The terrace over the loggia of the Bartlam Library beside it.
+overhead.push(...libraryCeilings)
 
 // The zinc canopy over the west doors of the Maxwell Centre, and the cheek on
 // each side of it, as modelled in blocks/w390253291.ts.

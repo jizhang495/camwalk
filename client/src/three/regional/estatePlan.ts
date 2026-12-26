@@ -1,4 +1,5 @@
 import { annsOpen } from './annsCourtPlan'
+import { libraryId, libraryOpen } from './annsLibraryPlan'
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import { chapelCourtOpen } from './chapelCourtPlan'
@@ -261,6 +262,7 @@ for (const site of region.buildings)
   else if (chapelCourtOpen.has(site)) flats.set(site, chapelCourtOpen.get(site)!)
   else if (site.id in thirdCourtOpen) flats.set(site, thirdCourtOpen[site.id])
   else if (site.id in annsOpen) flats.set(site, annsOpen[site.id])
+  else if (site.id === libraryId) flats.set(site, libraryOpen)
   else if (site.id in raisedOpen) flats.set(site, raisedOpen[site.id])
   else if (site.id === fisherId) flats.set(site, fisherGround)
   else if (memorialPassages.has(site)) flats.set(site, memorialPassages.get(site)!)
