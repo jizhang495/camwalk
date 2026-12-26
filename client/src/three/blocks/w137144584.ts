@@ -23,9 +23,9 @@ import {
   type Look,
   type Sash,
   type Vec2,
+  stack,
 } from '../regional/causewayParts'
 import { turret, villaAreas, villaFlights, villas, villaSide } from '../regional/causewayPlan'
-import { stack } from '../regional/defrevilleParts'
 import { downpipe } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
 
@@ -87,7 +87,8 @@ function cornerHouse(k: Kit) {
     more: () => bands(k, edge),
   })
   // Napier Street side with the front door and its dormer over it.
-  const way = archedDoor(villaSide.x, 1.05, floor, 3.25)
+  const step = villaSide.steps * villaSide.rise
+  const way = archedDoor(villaSide.x, 1.05, step, 2.6)
   const bays = [3.85, 5.6, villaSide.x, 8.95]
   front(k, [W, 0], [W, D], eaves, red, {
     sashes: bays.flatMap((x) => [
@@ -98,9 +99,9 @@ function cornerHouse(k: Kit) {
     doors: [way],
     more: (w) => {
       k.at(2.7, 0, 0, 0, () => bands(k, w - 2.7))
-      door(k, { x: way.x, w: 1.05, foot: floor, top: 3.25, paint: '#2a3b55', fan: 0.5, style: 'four', bars: 1 })
-      for (const s of [-1, 1]) k.box(way.x + s * 0.68, 2.2, 0.05, 0.22, 2.25, 0.14, red.stone)
-      k.box(way.x, 4.02, 0.12, 1.85, 0.16, 0.34, red.stone)
+      door(k, { x: way.x, w: 1.05, foot: step, top: 2.6, paint: '#2a3b55', fan: 0.5, style: 'four', bars: 1 })
+      for (const s of [-1, 1]) k.box(way.x + s * 0.68, 1.5, 0.05, 0.22, 2.3, 0.14, red.stone)
+      k.box(way.x, 3.4, 0.12, 1.85, 0.16, 0.34, red.stone)
       flightOf(k, villaSide)
       downpipe(k, w - 0.2, eaves - 0.3, 0, iron)
     },

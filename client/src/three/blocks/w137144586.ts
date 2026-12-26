@@ -14,8 +14,8 @@ import type { BuildingDetail } from './types'
 // from before the works. The map outline is kept.
 // Estimates: the number of piers on each side, the entrance and the rear. No tenant or sign is shown.
 const outline: Vec2[] = [[0, 0], [20.5, 0], [21.6, 10.8], [21.2, 13.1], [18.6, 13.1], [18.4, 10.1], [12.8, 10.1], [18.4, 31.2], [24.4, 29.9], [25.3, 32.7], [21.6, 33.9], [22.5, 37.9], [10.6, 40.8], [2.4, 9.1], [-0.1, 9]] // prettier-ignore
-const brick = coat('brick:#a96c47'),
-  look: Look = { brick, red: coat('brick:#b87a52'), stone: 'stone:#cfc5b2', frame: '#33393e' },
+const brick = coat('gault:#b97d52'),
+  look: Look = { brick, red: coat('gault:#c58a5c'), stone: 'stone:#cfc5b2', frame: '#33393e' },
   zinc = coat('zinc:#6d7276'),
   dark = '#33393e',
   parapetTop = 9.35,

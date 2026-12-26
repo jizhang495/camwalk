@@ -21,9 +21,9 @@ import {
   type Look,
   type Sash,
   type Vec2,
+  stack,
 } from '../regional/causewayParts'
 import { pair, pairArea, pairFlights, reach, type Flight } from '../regional/causewayPlan'
-import { stack } from '../regional/defrevilleParts'
 import { downpipe } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
 

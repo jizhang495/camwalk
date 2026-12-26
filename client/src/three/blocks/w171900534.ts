@@ -18,9 +18,10 @@ import {
   type Look,
   type Sash,
   type Vec2,
+  stack,
 } from '../regional/causewayParts'
 import { mansion, porch } from '../regional/causewayPlan'
-import { climber, stack } from '../regional/defrevilleParts'
+import { climber } from '../regional/defrevilleParts'
 import { downpipe } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
 
@@ -38,7 +39,7 @@ const xs = [2.35, 6.35, 10.35, 13.55, 15.35]
 const lights: Vec2 = [3, 2]
 const six = (x: number, low: number, high: number, w = 1.18): Sash => ({ x, w, low, top: high, cols: lights[0], rows: lights[1] }) // prettier-ignore
 const lunettes = [2.95, 6.75, 11.35, 15.1]
-const look: Look = { ...sootyLook, brick: coat('gault:#93815f') }
+const look: Look = { ...sootyLook, brick: coat('gault:#7f6f53') }
 
 function facade(k: Kit) {
   const { x, half, out } = porch
@@ -150,7 +151,7 @@ function wisteria(k: Kit) {
 function rest(k: Kit) {
   const D = 11.4,
     line: Vec2[] = [[0.28, 7.6], [5.75, 11.45], [D, 7.6]] // prettier-ignore
-  const plain: Look = { ...look, brick: coat('gault:#a8956f') }
+  const plain: Look = { ...look, brick: coat('gault:#94835f') }
   sectionRoof(k, [0, W], line, slates)
   const side: Vec2[] = [[0, 7.75], ...line.map(([v, y]): Vec2 => [v, y + 0.05])] // prettier-ignore
   endWall(k, 0, -1, side, plain, -0.6, [

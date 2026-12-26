@@ -16,9 +16,10 @@ import {
   type Look,
   type Sash,
   type Vec2,
+  stack,
 } from '../regional/causewayParts'
 import { yardWalls, zebra } from '../regional/causewayPlan'
-import { climber, stack } from '../regional/defrevilleParts'
+import { climber } from '../regional/defrevilleParts'
 import { downpipe } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
 
@@ -32,8 +33,8 @@ import type { BuildingDetail } from './types'
 // Measured: eaves and ridge in the Environment Agency survey of 11 December 2019.
 // Estimates: the rear, the doors on Fitzroy Lane beyond the arched one, and the gate to the yard.
 // The signs are gone, so the fascia is blank.
-const brick = coat('brick:#7f4a38'),
-  render = coat('render:#e2cfa4'),
+const brick = coat('brick:#71483b'),
+  render = coat('render:#ead3b4'),
   tiles = coat('plain:#4d3d34'),
   orange = 'brick:#a65a3e'
 const green = '#24403a',

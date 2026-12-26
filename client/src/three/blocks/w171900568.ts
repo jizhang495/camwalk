@@ -15,9 +15,10 @@ import {
   type Look,
   type Sash,
   type Vec2,
+  stack,
 } from '../regional/causewayParts'
 import { bay, sixtySix, sixtySixWall } from '../regional/causewayPlan'
-import { lid, rim, sides, splay, spread, stack, stoneLights } from '../regional/defrevilleParts'
+import { lid, rim, sides, splay, spread, stoneLights } from '../regional/defrevilleParts'
 import { panel } from '../regional/homeFinish'
 import { downpipe } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
@@ -29,7 +30,7 @@ import type { BuildingDetail } from './types'
 // bay with roundels, a pair of sashes over it, the stack and the low wall with its piers and rails.
 // Measured: ridge and rear wing in the Environment Agency survey of 11 December 2019.
 // Estimates: the sides and the rear.
-const yellow = coat('gault:#c0a368'),
+const yellow = coat('gault:#b8a27a'),
   white = '#dedbd2',
   look: Look = { brick: yellow, red: coat('gault:#c9ad74'), stone: white, frame: '#e6e3da' }
 const W = 7.5,
@@ -57,13 +58,13 @@ function facade(k: Kit) {
       for (const x of [0.92, 1.98, 3.67, 5.87]) k.box(x, 4.92, 0.02, 0.09, 1.6, 0.06, white)
       k.box(w / 2, eaves - 0.1, 0.1, w, 0.2, 0.2, white)
       // Stone arch with a key, on imposts.
-      arch(k, { x: 1.05, w: 1.2, sill: 0.3, head: 3.0, rise: 0.6 }, 0.34, 'stone:#d9d4c8', 0.09)
+      arch(k, { x: 1.05, w: 1.2, sill: 0.3, head: 3.0, rise: 0.6 }, 0.34, '#dcd8ce', 0.09)
       arch(k, { x: 1.05, w: 0.98, sill: 0.3, head: 2.9, rise: 0.48 }, 0.13, white, 0.05)
       for (const s of [-1, 1]) {
         k.box(1.05 + s * 0.57, 1.3, 0.02, 0.17, 2.2, 0.1, white)
-        k.box(1.05 + s * 0.77, 2.38, 0.06, 0.42, 0.16, 0.16, 'stone:#d9d4c8')
+        k.box(1.05 + s * 0.77, 2.38, 0.06, 0.42, 0.16, 0.16, '#dcd8ce')
       }
-      k.box(1.05, 3.2, 0.09, 0.24, 0.42, 0.18, 'stone:#dedacf')
+      k.box(1.05, 3.2, 0.09, 0.24, 0.42, 0.18, '#e2dfd6')
       door(k, { x: 1.05, w: 0.98, foot: 0.3, top: 2.4, paint: '#8a5f45', style: 'four', fan: 0.46, bars: 1 })
       for (const i of [0, 1])
         k.box(1.05, 0.12 - i * 0.16, 0.18 + i * 0.26, 1.4 + i * 0.25, 0.2, 0.4, 'stone:#7f7a70')

@@ -21,9 +21,9 @@ import {
   type Look,
   type Sash,
   type Vec2,
+  stack,
 } from '../regional/causewayParts'
 import { buddhist, houseArea, planters, ramp } from '../regional/causewayPlan'
-import { stack } from '../regional/defrevilleParts'
 import { clump } from '../plants'
 import { downpipe } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
@@ -175,6 +175,7 @@ function theatreFront(k: Kit) {
       // Raised letters, as in all pictures from 2013 to 2018.
       k.sign(1.86, 3.63, 0.06, 1.72, 0.32, 'CAMBRIDGE', 'transparent', '#c98b3c', 0, { font: 'Arial,Helvetica,sans-serif', weight: 400, height: 0.92, border: false }) // prettier-ignore
       k.sign(2.62, 3.13, 0.07, 3.95, 0.62, 'buddhist centre', 'transparent', letters, 0, { font: 'Arial,Helvetica,sans-serif', weight: 700, height: 0.86, border: false, raised: true }) // prettier-ignore
+      k.sign(2.66, 2.74, 0.045, 3.3, 0.13, 'BUDDHISM   MEDITATION   YOGA   TAI CHI   MINDFULNESS', 'transparent', letters, 0, { font: 'Arial,Helvetica,sans-serif', weight: 600, height: 0.8, border: false }) // prettier-ignore
       // Notice case beside the doors.
       k.box(wide - 0.42, 1.72, 0.05, 0.58, 0.86, 0.09, blue)
       k.box(wide - 0.42, 1.72, 0.1, 0.46, 0.72, 0.01, '#c9d3da')
@@ -303,8 +304,8 @@ function stage(k: Kit) {
 function forecourt(k: Kit) {
   for (const [i, [u, v]] of planters.entries())
     k.at(u, 0, -v, 0.1 * i, () => {
-      k.box(0, 0.27, 0, 0.5, 0.56, 0.5, '#24346f')
-      k.box(0, 0.55, 0, 0.56, 0.07, 0.56, '#2c3f84')
+      k.box(0, 0.27, 0, 0.5, 0.56, 0.5, '#1c2a58')
+      k.box(0, 0.55, 0, 0.56, 0.07, 0.56, '#24356c')
       k.box(0, 0.575, 0, 0.44, 0.04, 0.44, '#4a3a2c')
       clump(k, [0, 0.56, 0], 0.62, 0.55 + (i % 3) * 0.12, ['#5f7f49', '#6e8b4f', '#57763f'][i % 3], { seed: i + 2 }) // prettier-ignore
     })
@@ -313,7 +314,7 @@ function forecourt(k: Kit) {
     const n = 4
     for (let j = 0; j < n; j++) {
       const v = -0.15 - ((j + 0.5) / n) * (out - 0.15)
-      k.box(u, high / 2 - 0.15, -v, 0.23, high + 0.3, (out - 0.15) / n + 0.01, 'stock:#c4a36f')
+      k.box(u, high / 2 - 0.15, -v, 0.23, high + 0.3, (out - 0.15) / n + 0.01, 'gault:#d0b68a')
       k.box(u, high + 0.03, -v, 0.3, 0.07, (out - 0.15) / n + 0.01, 'stone:#b9b4a9')
     }
     if (i) railings(k, [[u, 0.2], [u, out - 0.2]], { foot: high, high: 0.72, spears: false }) // prettier-ignore

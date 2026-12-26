@@ -4,7 +4,7 @@ import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
 import { walkHeight } from '../walkHeight'
 import type { Flight, Lot } from './causewayPlan'
-import { coat, dim, flat, on as onWall, roof, slope, wall, type Coat, type Light, type Look, type Roof } from './defrevilleParts' // prettier-ignore
+import { coat, dim, flat, on as onWall, roof, slope, wall, type Coat, type Light, type Look, type Roof , stack as pile } from './defrevilleParts' // prettier-ignore
 import { face, panel } from './homeFinish'
 import { on, yaw } from './napierPlan'
 import { arch, ring, smallSash } from './tenisonMasonry'
@@ -25,6 +25,9 @@ export const cream = '#efece3',
   gutter = '#24282a'
 export const sootyLook: Look = { brick: sooty, red: coat('gault:#a99770'), stone: cream, frame: cream },
   gaultLook: Look = { brick: gault, red: coat('gault:#c2b086'), stone: cream, frame: cream }
+
+/** Chimney with the buff pots of these streets. */
+export const stack: typeof pile = (k, s) => pile(k, { tint: '#b48c6a', ...s })
 
 /** Draw on the plan of a lot, with y = 0 at the pavement before its front. */
 export const placed = (k: Kit, lot: Lot, paint: () => void) =>

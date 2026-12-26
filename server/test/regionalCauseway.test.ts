@@ -80,7 +80,7 @@ test('Doors of Newmarket Road can be reached between the area rails', () => {
   for (const f of plan.rowFlights) reach(plan.terrace, f.x, plan.reach(f))
   for (const f of plan.villaFlights) reach(plan.villas, f.x, plan.reach(f))
   reach(plan.buddhist, 7.2, 0.05)
-  reach(plan.buddhist, 11.2, 0.5)
+  reach(plan.buddhist, 11.6, 0.1)
   reach(plan.sixtySix, 1.05, plan.sixtySixWall - 0.6)
   reach(plan.mansion, plan.porch.x, plan.porch.out + 0.4)
 })

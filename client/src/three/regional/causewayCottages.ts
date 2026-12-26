@@ -14,8 +14,8 @@ import {
   type Look,
   type Sash,
   type Vec2,
+  stack,
 } from './causewayParts'
-import { stack } from './defrevilleParts'
 import { downpipe } from './tenisonMasonry'
 
 export type Cottage = {

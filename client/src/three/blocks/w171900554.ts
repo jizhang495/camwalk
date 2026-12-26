@@ -8,9 +8,9 @@ import {
   slates,
   type Look,
   type Sash,
+  stack,
 } from '../regional/causewayParts'
 import { sixtyEight } from '../regional/causewayPlan'
-import { stack } from '../regional/defrevilleParts'
 import { downpipe } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
 

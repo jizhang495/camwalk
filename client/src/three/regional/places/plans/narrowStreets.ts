@@ -2,9 +2,9 @@ import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
 import type { Edge } from '../../sturtonEdges'
 
-// Kerbs of ten streets whose fronts stand too near to the mapped line for a road and two
+// Kerbs of eleven streets whose fronts stand too near to the mapped line for a road and two
 // pavements of the usual width: Hemingford Road south of St Philip's Road, Ainsworth Street,
-// Romsey Terrace, Norfolk Street, Napier Street, Cyprus Road, Willow Walk, Sleaford Street,
+// Romsey Terrace, Norfolk Street, Napier Street, Cyprus Road, Willow Walk, James Street, Sleaford Street,
 // Stone Street and Stone Terrace. On Sleaford Street there are front gardens under the bays. Elsewhere the pavements run
 // up to the fronts, which are measured, and leave about 0.95 m at the narrowest. The kerbs are
 // estimates. Cars, poles and lamps are in streets/ with the homes.
@@ -346,6 +346,29 @@ export const kerbs = {
       [36.3, 1.5, 4.43],
     ],
   },
+  // James Street, whose east side on the left stands 3 m nearer to the mapped line than its west side.
+  w3986825: {
+    [-1]: [
+      [0, 2.05, 3.2],
+      [8, 2, 3.05],
+      [20.5, 1.8, 2.82],
+      [22, 2.4, 3.6],
+      [32, 2.55, 3.64],
+      [46, 2.35, 3.38],
+      [67.5, 1.8, 2.8],
+      [70, 2.3, 3.6],
+      [91.2, 2.95, 4.43],
+    ],
+    1: [
+      [0, 4.1, 6.2],
+      [20, 4.1, 6],
+      [21, 4.3, 6.4],
+      [46, 4.45, 6.28],
+      [68, 4.6, 6.35],
+      [70, 4.4, 6.1],
+      [91.2, 2.95, 4.43],
+    ],
+  },
 } satisfies Record<string, Sides>
 
 /** Where a side street leaves no kerb, from one distance to another. */
@@ -440,6 +463,16 @@ export const mouths: Record<keyof typeof kerbs, Record<-1 | 1, Vec2[]>> = {
   w3987064: {
     [-1]: [],
     1: [[0, 4.1]],
+  },
+  w3986825: {
+    [-1]: [
+      [0, 4.6],
+      [86.6, 91.2],
+    ],
+    1: [
+      [0, 4.6],
+      [86.6, 91.2],
+    ],
   },
 }
 

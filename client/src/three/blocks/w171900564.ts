@@ -3,7 +3,6 @@ import {
   coat,
   door,
   endWall,
-  flightOf,
   front,
   iron,
   parapet,
@@ -16,7 +15,7 @@ import {
   type Look,
   type Vec2,
 } from '../regional/causewayParts'
-import { corner, cornerArea, cornerSteps } from '../regional/causewayPlan'
+import { corner, cornerArea, cornerDoor } from '../regional/causewayPlan'
 import { backSlopes, glassGable } from '../regional/napierParts'
 import { downpipe } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
@@ -29,7 +28,7 @@ import type { BuildingDetail } from './types'
 // half basement behind rails, and glazed gables with red bargeboards behind the parapet.
 // Measured: parapet, three gables, main ridge and rear wing in the Environment Agency survey of 11 December 2019.
 // Estimates: the number of windows on James Street, its door and steps, and the walls to the yard.
-const brick = coat('brick:#94664e'),
+const brick = coat('gault:#a47c64'),
   redTint = 'brick:#a94f3c',
   look: Look = { brick, red: coat(redTint), stone: 'stone:#b8aa95', frame: '#efece2' },
   board = '#93372c'
@@ -57,10 +56,7 @@ function bays(
     ...xs.map((x) => hole(x, 1.5, 4.5, 6.2, 0.24)),
     ...(low ? ground.map((x) => hole(x, 1.5, 0.08, 0.62)) : []),
   ]
-  const way =
-    skipped < 0
-      ? []
-      : [{ x: xs[skipped], w: 1.5, foot: cornerSteps.steps * cornerSteps.rise, top: 3.75, deep: 0.3 }]
+  const way = skipped < 0 ? [] : [{ x: xs[skipped], w: 1.5, foot: 0.12, top: 3.45, deep: 0.3 }]
   front(k, a, b, tops, look, {
     doors: [...holes.map((h) => ({ ...h, foot: h.low, deep: 0.12 })), ...way],
     more: (w) => {
@@ -104,14 +100,10 @@ function gable(k: Kit, x: number) {
 function side(k: Kit) {
   // Gable on James Street.
   const line: Vec2[] = [[0, top], [1.2, top], [1.21, 7.55], [5.7, 11.3], [10.6, 7.6], [D, 7.4]] // prettier-ignore
-  bays(k, [W, 0], [W, D], line, [1.9, 4.2, cornerSteps.x, 9.4, 11.8], (w) => {
-    const f = cornerSteps,
-      foot = f.steps * f.rise
-    door(k, { x: f.x, w: 1.5, foot, top: 3.4, paint: '#efece2', style: 'glazed', light: 0.32, z: -0.24 })
-    k.box(f.x, 3.98, 0.32, 2.1, 0.12, 0.7, board)
-    flightOf(k, f, 'stone:#a79c8b', redTint)
-    railings(k, [[f.x - f.half - 0.05, 0.1], [f.x - f.half - 0.05, 1.7]], { foot: 0.5, spears: false }) // prettier-ignore
-    railings(k, [[f.x + f.half + 0.05, 0.1], [f.x + f.half + 0.05, 1.7]], { foot: 0.5, spears: false }) // prettier-ignore
+  bays(k, [W, 0], [W, D], line, [1.9, 4.2, cornerDoor, 9.4, 11.8], (w) => {
+    door(k, { x: cornerDoor, w: 1.5, foot: 0.12, top: 2.35, paint: '#efece2', style: 'glazed', light: 1.08, z: -0.24 })
+    k.box(cornerDoor, 3.62, 0.3, 2.1, 0.12, 0.66, board)
+    k.box(cornerDoor, 0.02, 0.1, 1.7, 0.2, 0.3, 'stone:#a79c8b')
     // Glazing in the gable with its red boards.
     k.at(5.7, 0, 0, 0, () => glassGable(k, 0, 2.2, 8.5, 10.35, 0.2, slates, board))
     for (const x of [-1.1, 0, 1.1]) k.box(5.7 + x, 8.5 + (1.85 * (1 - Math.abs(x) / 2.2)) / 2, 0.08, 0.06, 1.85 * (1 - Math.abs(x) / 2.2), 0.05, '#efece2') // prettier-ignore

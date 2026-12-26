@@ -34,12 +34,12 @@ export const pairFlights = [flight(0.82, 7), flight(9.44, 7)],
 export const parties = [0, 6.8, 11.9, 17, 22, 27.1],
   rowFlights = [flight(7.7, 6), flight(12.8, 6), flight(17.9, 6), flight(24.25, 6)],
   rowAreas: Vec2[] = [[8.3, 11.75], [13.4, 16.85], [18.5, 21.85], [22.15, 23.65]] // prettier-ignore
-/** 1980s corner: railings before the half basement, and the steps on James Street (measured along that side). */
+/** 1980s corner: railings before the half basement, and the door on James Street (measured along that side). */
 export const cornerArea = { from: 0.35, to: 17.2, out: 0.95 },
-  cornerSteps = flight(6.8, 7, 0.18, 0.26, 0.85)
+  cornerDoor = 6.8
 /** 20 to 24 Newmarket Road: doors of the pair, the area rails, and the door on Napier Street from its corner. */
 export const villaFlights = [flight(5.05, 6, 0.18, 0.25, 0.6), flight(6.75, 6, 0.18, 0.25, 0.6)],
-  villaSide = flight(7.2, 6, 0.18, 0.25, 0.6),
+  villaSide = flight(7.2, 2, 0.17, 0.28, 0.6),
   villaAreas: Vec2[] = [[0.1, 4.4], [7.4, 14.2]], // prettier-ignore
   turret = { u: 16.35, v: 1.35, r: 1.72 }
 /** Stone porch of 73 Maids' Causeway and its forecourt. */
@@ -55,7 +55,7 @@ export const yardWalls: Vec2[][] = [
 /** Area rails of 38 Newmarket Road, and the ramp to the theatre with its walls and rails. */
 export const houseArea = { from: 0.1, to: 5.95, out: 1.15 },
   ramp = { from: 13.35, to: 15.3, out: 7.6, high: 0.62 },
-  planters: Vec2[] = [[8.95, -0.75], [9.75, -0.8], [10.6, -0.78], [12.6, -0.8]] // prettier-ignore
+  planters: Vec2[] = [[8.9, -0.62], [9.55, -0.64], [10.2, -0.62], [12.98, -0.64]] // prettier-ignore
 
 const box = (site: Site, id: string, u: Vec2, v: Vec2, high: number) =>
   solidQuad(id, [on(site, u[0], v[0]), on(site, u[1], v[0]), on(site, u[1], v[1]), on(site, u[0], v[1])], high)
@@ -79,7 +79,6 @@ export const causewaySolids: Solid[] = [
   ...stairs(terrace, 'newmarket-row', rowFlights),
   ...railed(terrace, 'newmarket-row', rowAreas, 1.1),
   ...line(corner, 'james-corner-rail', [[cornerArea.from, 0], [cornerArea.from, -cornerArea.out], [cornerArea.to, -cornerArea.out], [cornerArea.to, 0]], 0.1, 1.1), // prettier-ignore
-  box(corner, 'james-corner-steps', [17.6, 17.6 + reach(cornerSteps)], [cornerSteps.x - 0.95, cornerSteps.x + 0.95], 1.3), // prettier-ignore
   ...stairs(villas, 'christ-villas', villaFlights),
   ...railed(villas, 'christ-villas', villaAreas, 1.05),
   box(
@@ -87,7 +86,7 @@ export const causewaySolids: Solid[] = [
     'christ-villas-side',
     [17.65, 17.65 + reach(villaSide)],
     [villaSide.x - 0.7, villaSide.x + 0.7],
-    1.1
+    0.34
   ),
   solidPost('christ-villas-turret', on(villas, turret.u, turret.v), 2 * turret.r, 9, Math.PI / 4),
   ...[-1, 1].map((s) => solidPost('mansion-column' + s, on(mansion, porch.x + s * (porch.half - 0.28), -porch.out + 0.28), 0.5, 3)), // prettier-ignore
