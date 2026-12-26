@@ -88,6 +88,9 @@ const millRow = {
   potColour: '#a8583f',
 } satisfies Omit<HomeRow, 'homes'>
 
+/** Low rooms across the back of a house of this width. */
+const garden = (wide: number): NonNullable<HomeRow['add']>[number] => ({ at: [0, wide, 9.6, 13.4], wing: 3.1 })
+
 /** Houses 4, 3 and 2 of the scheme behind Montreal Road. Two timber-clad dormers face the gardens. */
 const newBuff = {
   type: 'infill',
@@ -115,10 +118,8 @@ const newBuff = {
     [0.72, 1.1, 2],
   ],
   dormerWall: 'plank:#a78360',
-  rear: [
-    [3.8, 3.1],
-    [8, false],
-  ],
+  // The set-back opens the mapped outline for walkers, since the houses end 4.4 m before its back.
+  setBack: 0.01,
   drive: 'full',
   paving: 'block',
   garden: 'open',
@@ -665,11 +666,11 @@ export default {
     {
       ...newBuff,
       homes: [
-        ['w596205130', 'R', { plot: 7 }],
-        ['w596205134', 'L', { plot: 7, paint: '#34495a' }],
+        ['w596205130', 'R', { plot: 7, add: [garden(6)] }],
+        ['w596205134', 'L', { plot: 7, paint: '#34495a', add: [garden(6)] }],
       ],
     },
-    { ...newBuff, homes: [['w596204380', 'L', { paint: '#3f5a4a' }]] },
+    { ...newBuff, homes: [['w596204380', 'L', { plot: 7, paint: '#3f5a4a', add: [garden(5.9)] }]] },
     {
       ...newBuff,
       type: 'lowBungalow',
@@ -681,10 +682,7 @@ export default {
       heads: [2.15, 2.15],
       rearDormers: [],
       loft: ['light'],
-      rear: [
-        [3.9, 2.9],
-        [8, false],
-      ],
+      add: [{ at: [0, 5.6, 7.8, 11.7], wing: 2.9 }],
       homes: [['w596204384', 'R', { paint: '#5c3a30' }]],
     },
 
