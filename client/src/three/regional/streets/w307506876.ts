@@ -66,6 +66,7 @@ const house = {
   gutter: '#e6e4dc',
   drive: 'none',
   screen: false,
+  flatBacks: true,
 } satisfies Omit<HomeRow, 'homes'>
 /** One gable over both bays of a pair, level with their fronts. */
 const gable = (timber: `#${string}` = black, wall: `render:#${string}` = white): HomeOptions => ({
@@ -94,6 +95,8 @@ type Lot = {
   across?: Room
   /** Garage or shed at the lane: left, right, front, back, eaves, ridge, and its walls and roof. */
   shed?: [number, number, number, number, number, number, look?: 0 | 1 | 2 | 3]
+  /** The lane runs past the free end, so the fence begins at the rear wall. */
+  lane?: boolean
   /** Where the fence at the back meets the left and right side, when the lane is not square to them. */
   back?: [number, number]
 }
@@ -132,7 +135,8 @@ function row(wide: number, deep: number, back: number, homes: Home[]): HomeRow['
       beside && beside[1] > wide - 0.4 ? beside[2] : b0
     )
     const start = Math.max(left, homes[i - 1] ? reach(homes[i - 1], deep) : 0)
-    fences.push(['fence', [i ? 0 : -1.2, i ? start + 0.1 : 1], [i ? 0 : -1.2, stop], 1.7])
+    const beyond = !i && !lot.lane
+    fences.push(['fence', [beyond ? -1.2 : 0, beyond ? 1 : start + 0.1], [beyond ? -1.2 : 0, stop], 1.7])
     const level = (u: number) => b0 + ((b1 - b0) * u) / wide
     if (!shed) fences.push(['fence', [0, b0], [wide - 1.1, level(wide - 1.1)], 1.75])
     else {
@@ -156,7 +160,7 @@ function row(wide: number, deep: number, back: number, homes: Home[]): HomeRow['
         },
       })
     }
-    return [id, door, { ...more, add, fences: [...fences, ...(more.fences ?? [])] }]
+    return [id, door, { ...more, add: [...add, ...(more.add ?? [])], fences: [...fences, ...(more.fences ?? [])] }]
   })
 }
 /** Length of the rooms behind a home at its right side. */
@@ -178,7 +182,7 @@ export default {
     [0, -1, 13.8, 'pole'],
     [5, -1, 11.6, 'pole'],
     [5, 1, 52, 'pole'],
-    [5, -1, 87.8, 'pole'],
+    [5, -1, 103.2, 'pole'],
     [5, 1, 125.4, 'pole'],
   ],
   // On both sides between the beds, clear of the paths to the doors and of the drives.
@@ -263,11 +267,26 @@ export default {
             wall: cleaned,
             porch: 'none',
             doorStyle: 'none',
+            add: [
+              {
+                at: [0, 1.58, -1.3, 0],
+                wing: {
+                  eaves: 2.45,
+                  ridge: 3.1,
+                  roof: 'hip',
+                  wall: 'brick:#8f7158',
+                  trim: '#2b2c2e',
+                  paint: '#2a78c0',
+                  walls: { front: { door: 0.52 }, left: {}, right: {} },
+                },
+              },
+            ],
             garden: 'wall',
             gardenWall: 'gault:#b9a582',
             piers: 'cap',
             divider: 'picket',
             paving: 'block',
+            pots: 2,
             gutter: '#2b2c2e',
           },
         ],
@@ -367,7 +386,7 @@ export default {
             plinth: 'render:#dedbd0',
             gutter: '#2b2c2e',
             garden: 'wall',
-            paint: '#8c9c5c',
+            paint: '#7f8d62',
           },
         ],
       ]),
@@ -437,7 +456,7 @@ export default {
             garden: 'open',
             divider: 'fence',
             fences: [
-              ['fence', [1.3, -5.05], [4.4, -5.05], 0.95, '#6d3029'],
+              ['fence', [1.3, -5.05], [4.4, -5.05], 0.95, '#532a25'],
               ['fence', [4.45, -5], [4.45, -2.2], 1.05, '#35614a'],
             ],
             paint: '#f0efea',
@@ -459,7 +478,7 @@ export default {
         [
           'w430755266',
           'L',
-          { gabled: 7, near: [2.1, 2.6], back: [19.4, 26.6] },
+          { gabled: 7, near: [2.1, 2.6], lane: true, back: [15.8, 23.4] },
           { ...end('left'), ...gable(), screen: false, garden: 'hedge', paint: '#eceae4' },
         ],
         [
