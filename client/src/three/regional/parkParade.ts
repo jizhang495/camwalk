@@ -335,7 +335,7 @@ function timberBay(k: Kit, c: number, base: number, paint: string, peak: number,
 }
 
 /** White attic window with fretted boards and slate cheeks, in front of the main roof. */
-function dormer(k: Kit, x: number, s: Section, kind: Kind, set?: number) {
+export function dormer(k: Kit, x: number, s: Section, kind: Kind, set?: number) {
   const m = pitchOf(s),
     back = set ?? (kind === 'timber' ? 1 : 1.12),
     w = kind === 'red' ? 1.16 : 1.04

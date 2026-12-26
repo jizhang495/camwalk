@@ -47,6 +47,8 @@ import { mertonHallSolids } from './mertonHallPlan'
 import { thirdCourtSolids } from './johnsThirdPlan'
 import { newnhamSolids } from './newnhamPlan'
 import { parkStreetSolids } from './parkStreetPlan'
+import { schoolSolids } from './parkSchoolPlan'
+import { houseSolids as paradeOneSolids } from './parkParadeOnePlan'
 import { lowerParkSolids } from './lowerParkPlan'
 import { clementSolids } from './clementPlan'
 import { portugalSolids } from './mitrePlan'
@@ -152,6 +154,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // Ridley Hall has buttresses, bays and yard rooms outside its outline, and walls, hedges and gates.
 // Its chapel has buttresses and a turret, and the court a garden wall, a hedge, a fence and trees.
 // Timber Works has two ways through its flats. The blocks to the south of the second one stand here.
+// Park Street Primary School has two walled yards with gates and a barrier at the kerb, 1 Park Parade a garden wall.
 export const regionalWalls = [
   ...timberSolids,
   ...janesSolids,
@@ -170,6 +173,8 @@ export const regionalWalls = [
   ...parkStreetSolids,
   ...parkTerraceEdges,
   ...lowerParkSolids,
+  ...schoolSolids,
+  ...paradeOneSolids,
   ...parkerSolids,
   ...radegundSolids,
   ...defrevilleSolids,

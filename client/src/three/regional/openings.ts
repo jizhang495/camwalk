@@ -39,6 +39,7 @@ import { richmondCeilings, richmondRings } from './richmondYards'
 import { youngCampusCeilings, youngCampusRings } from './youngCampusPlan'
 import { buttery, butteryRing } from './kennedyPlan'
 import { parkParadeRings } from './parkParadePlan'
+import { houseId as paradeOneId, houseRing as paradeOneRing } from './parkParadeOnePlan'
 import { newParkRings } from './newParkPlan'
 import { maypoleRings } from './portugalPlan'
 import { kimberleyRings } from './kimberleyCorners'
@@ -160,6 +161,8 @@ for (const [id, ring] of maltingLaneRings) openRings.set(id, ring)
 for (const [id, ring] of richmondRings(points)) openRings.set(id, ring)
 // The houses on Park Parade stand behind front gardens that the map leaves out.
 for (const [id, ring] of parkParadeRings(points)) openRings.set(id, ring)
+// So does No. 1, which has a garage behind it that the map leaves out as well.
+openRings.set(paradeOneId, paradeOneRing)
 // 21 to 27 Portugal Street stand 2.8 m behind their outline, and the corner beside them has a splay.
 for (const [id, ring] of newParkRings) openRings.set(id, ring)
 // The bar of the Maypole wraps its east gable, outside the mapped outline.
