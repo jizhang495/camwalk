@@ -335,7 +335,7 @@ function leanTo(k: Kit) {
   k.tri([b, low - 0.2, front], [b, low - 0.2, wall], [b, top, wall], '#c9c8c1')
   k.tri([b, low - 0.2, front], [b, top, wall], [b, low, front], '#c9c8c1')
   k.box((a + b) / 2, low - 0.11, front - 0.02, b - a, 0.2, 0.04, '#5c4837')
-  k.box((a + b) / 2, low - 0.2, (wall + front) / 2, b - a, 0.02, front - wall, '#a9a59b')
+  k.box((a + b) / 2, low - 0.19, (wall + front) / 2 - 0.03, b - a - 0.02, 0.02, front - wall, '#a9a59b')
   k.box((a + b) / 2, low - 0.02, front + 0.05, b - a, 0.075, 0.09, '#2c2c2b')
   k.box((a + b) / 2, top + 0.02, wall + 0.03, b - a, 0.09, 0.06, 'metal:#6d6f71')
   k.rod(a + 0.1, 0.05, front - 0.09, a + 0.1, low - 0.06, front - 0.09, 0.033, '#2c2c2b', 7)
@@ -406,7 +406,7 @@ function garages(k: Kit, s: Site) {
       }
       k.box(long / 2, low - 0.09, -0.02, long, 0.17, 0.08, moss)
       // One door is left, half open.
-      k.box(1.5 * (long / bays), 1.62, 0.02, long / bays - 0.3, 0.04, 1.35, '#4f6b66', 0.42)
+      k.box(1.5 * (long / bays), 1.88, 0.02, long / bays - 0.3, 0.04, 1.35, '#4f6b66', 0.26)
     })
     // Sheet roof with moss, a little over the edges.
     const over = 0.1
