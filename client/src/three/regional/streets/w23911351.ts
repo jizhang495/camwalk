@@ -56,6 +56,13 @@ const behind = (left: number, right: number, from: number, deep: number): Add =>
   at: [left, right, from, from + deep],
   wing: [2.3, 3, 'lean'],
 })
+// Side room under the hip, which runs on down over it.
+const lower = (eaves: number): HomeChange['side'] => ({
+  eaves,
+  ridge: 5.25,
+  roof: 'lean',
+  walls: { front: { lower: [[0.52, 0.6, 1]] } },
+})
 // Two storeys behind the house.
 const tall = (left: number, right: number, from: number, to: number, ridge: number): Add => ({
   at: [left, right, from, to],
@@ -210,7 +217,9 @@ export default {
           {
             ...flat(pebbles),
             main: [1.7, 7.9],
-            side: [3.9, 5.25, 'lean'],
+            door: 2.65,
+            upperWindows: [[0.34, 0.75, 1]],
+            side: lower(3.9),
             add: [behind(4.2, 7.6, 7.5, 0.9)],
             fences: back(20, 7.8, -1.4),
             garden: 'fence',
@@ -256,7 +265,9 @@ export default {
           {
             ...flat(white),
             main: [1.5, 7.9],
-            side: [4, 5.25, 'lean'],
+            door: 2.5,
+            upperWindows: [[0.32, 0.75, 1]],
+            side: lower(4),
             add: [{ at: [0.3, 7.6, 7.9, 10.8], wing: [2.4, 3.2, 'lean'] }],
             fences: back(20, 7.8, -1.4, 10.8),
             garden: 'privet',

@@ -1,4 +1,4 @@
-import type { HomeChange } from '../homeTypes'
+import type { Finish, HomeChange } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // Coniston Road: a short close of pale rendered pairs under plain gabled roofs, one
@@ -34,7 +34,7 @@ const pale = {
   gardenWall: 'brick:#8c5a49',
   bins: false,
 } satisfies HomeChange
-const walls = (finish: 'render' | `render:#${string}` | `dash:#${string}`): HomeChange => ({
+const walls = (finish: Finish): HomeChange => ({
   wall: finish,
   upper: finish,
   sides: finish,
@@ -219,7 +219,7 @@ export default {
       type: 'paleSemi',
       eaves: 6,
       ridge: 8.5,
-      depth: 8.2,
+      depth: 8.1,
       homes: [
         [
           'w171783432',
@@ -231,7 +231,7 @@ export default {
               [0.66, 2, 3],
             ],
             rear: [6, 7.1, 'hip'],
-            add: [behind(3.7, 7.2, 8.2, 11.6)],
+            add: [behind(4.2, 7.2, 8.1, 11.6)],
             fences: back(18, 7.3, -1.8, 11.6),
             garden: 'hedge',
             drive: 'side',
@@ -243,6 +243,9 @@ export default {
           'R',
           {
             edge: 2,
+            // The two together pave the ground before the garage.
+            footway: 6,
+            crossing: 5.8,
             stack: 'both',
             upperWindows: [[0.6, 2, 3]],
             add: [
@@ -256,7 +259,7 @@ export default {
                   walls: { front: { lower: [[0.5, 1.7, 2]], upper: [[0.5, 1.15, 2]] }, right: {} },
                 },
               },
-              behind(0.2, 6, 8.2, 11.6),
+              behind(0.2, 6, 8.1, 11.6),
               // Gault garage with a mossy roof and dark red doors
               {
                 at: [12.6, 16.3, -0.4, 8.2],
