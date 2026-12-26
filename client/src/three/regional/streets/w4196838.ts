@@ -4,7 +4,11 @@ import type { StreetStudy } from '../streetStudies'
 // have stepped fronts and very flat EA roof returns of 5.3 and 5.5 m.
 // Follow the OSM steps of 16 December 2026 around the turning head.
 // Upper boarding, small unpaired canopies, gardens and colours estimated.
+// The October 2024 view shows asphalt by Boundary Court. Assume it
+// continues on both sides up to the shared flags in places/rathmoreWalk.
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=UHjHzd8R6Oz-Rs9sEut1jQ&heading=342.11&pitch=-6.30&fov=90
 export default {
+  tarmac: true,
   homes: [
     {
       type: 'steppedRow',

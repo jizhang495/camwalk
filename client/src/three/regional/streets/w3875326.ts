@@ -58,9 +58,10 @@ const rearRooms = [
 ] satisfies HomeChange['rear']
 
 export default {
-  // The bank is kept clear. The columns are on the house side.
+  // The paired lanterns at the western end stand on the opposite
+  // kerb, in places/riversideBank. Resume single lights east of them.
   posts: [
-    [2, 1, 9, 'lamp'],
+    [2, 1, 18.7, 'lamp'],
     [3, 1, 21.1, 'lamp'],
     [6, 1, 8, 'lamp'],
     [8, 1, 10, 'lamp'],

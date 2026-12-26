@@ -1,7 +1,7 @@
 import type { StreetStudy } from '../streetStudies'
 
 // Church Street at Chapel Street, both sides. Cambridge City Council, Chesterton
-// and Water Lane appraisal, June 2009, §§6.1.25–28 and appendix 2.
+// and Water Lane appraisal, June 2009, §§6.1.25–28 and appendices 2–3.
 // https://democracy.cambridge.gov.uk/Data/Environment%20Scrutiny%20Committee/20090623/Agenda/Item%2017%20-%20CHESTERTON%20CONSERVATION%20AREA%20APPRAISAL_2.pdf
 // Pye Terrace is dated 1901. All fourteen addresses match the map row. Joinery
 // follows the appraisal, heights use the EA 2022 composite with shared ridges
@@ -14,6 +14,20 @@ export default {
   posts: [
     [2, -1, 18, 'lamp'],
     [2, 1, 51.1, 'lamp'],
+  ],
+  // April 2026, looking towards Chapel Street. Low walls on the Pye side,
+  // parked cars on both sides and a green edge in front of the gables.
+  // https://www.google.com/maps/@?api=1&map_action=pano&pano=VyrL14i1xjtHrhtNuHt4-Q&heading=226.88&pitch=-6.30&fov=90
+  // The parked groups are illustrative. Leave the narrow carriageway clear
+  // opposite each group, and the opening into Mansfield Court at 36.8 m.
+  parking: [
+    [2, 12.68, -1.87, 5],
+    [2, 20.87, -1.89, 6],
+    [2, 27.83, -1.865, 2],
+    [2, 43.28, -1.88, 1],
+    [2, 49.1, -1.86, 0],
+    [2, 58.1, 1.87, 3],
+    [3, 3.13, 1.885, 4],
   ],
   homes: [
     {
@@ -44,8 +58,9 @@ export default {
       paving: 'flags',
       // East end first. The short gardens grow deeper towards the turn.
       homes: [
-        ['w878027606', 'R', { paint: '#263d4a', garden: 'paved' }],
-        ['w878027607', 'L', { paint: '#742e30', garden: 'paved' }],
+        ['w878027606', 'R', { paint: '#263d4a', gardenWall: 'gault:#b9a687' }],
+        // The gate meets the flags obliquely at the kink in the street.
+        ['w878027607', 'L', { paint: '#742e30', crossing: 4.64 }],
         ['w878027608', 'R', { paint: '#4b5646' }],
         ['w878027609', 'L', { paint: '#445869', garden: 'rail' }],
         ['w878027610', 'R', { paint: '#30433c', loft: ['light'] }],
@@ -97,7 +112,10 @@ export default {
         ['w878027595', 'C', { paint: '#294446' }],
       ],
     },
-    // The three lofted houses opposite the middle of Pye Terrace.
+    // Nos 15–17. The EA 1 m first returns (TL4555, 2022) show three
+    // peaks of 9.3–9.7 m just over the front wall, then a higher common
+    // ridge. Estimate the widths of the cross gables and loft lights.
+    // https://environment.data.gov.uk/dataset/df4e3ec3-315e-48aa-aaaf-b5ae74d7b2bb
     {
       type: 'bandedRow',
       edge: 0,
@@ -110,9 +128,8 @@ export default {
       wall: 'gault:#ae9c7d',
       heads: [3.05, 6.19],
       tall: [1.85, 1.735],
-      dormers: [[0.52, 1.1, 2]],
-      dormerRoof: 'gable',
-      dormerWall: 'board:#e0dbcf',
+      gables: [{ wide: 4.04, top: 9.76, window: [1.11, 2, 1, 0.21] }],
+      trim: '#e9e5d9',
       lower: [[0.675, 1.756, 2]],
       upperWindows: [
         [0.241, 0.88, 1],
@@ -120,6 +137,7 @@ export default {
       ],
       garden: 'rail',
       gardenWall: gault,
+      divider: 'wall',
       paint: '#34443d',
       paving: 'tiles',
       homes: [
@@ -128,14 +146,16 @@ export default {
         ['w878027604', 'L', { paint: '#343c49' }],
       ],
     },
-    // One end of the four almshouses falls inside this batch. The high roof
-    // samples include the swept pitch and loft, above a single-storey bay.
+    // Only this end of Mansfield Almshouses is in scope. The EA last
+    // returns over the four roofs put the clay ridge just above 6 m,
+    // below the party-wall stack. Keep the low plinth and painted rails.
+    // https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178
     {
       type: 'lowBungalow',
       edge: 0,
       depth: 7.19,
       eaves: 3.22,
-      ridge: 7.55,
+      ridge: 6.23,
       wall: gault,
       cover: 'plain:#966046',
       roof: 'gable',
@@ -143,10 +163,13 @@ export default {
       porch: 'none',
       doorStyle: 'panel',
       stack: 'far',
+      stackWall: gault,
+      stackHigh: 1.15,
       pots: 1,
       lower: [],
       bay: { shape: 'square', wide: 1.691, out: 0.44, storeys: 1, top: 'flat', lights: 3, at: 0.696 },
       garden: 'rail',
+      divider: 'rail',
       paving: 'flags',
       gardenWall: gault,
       homes: [['w135695848', 'L', { paint: '#39534f' }]],
