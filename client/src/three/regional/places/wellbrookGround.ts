@@ -5,7 +5,7 @@ import { region } from '../../../geo/region'
 import { rigid, terrain, type Kit } from '../../kit'
 import { nearest, roadWidth } from '../../streetPlan'
 import { walkHeight } from '../../walkHeight'
-import { raisedFootway } from '../footways'
+import { localFootway, raisedFootway } from '../footways'
 import { parkedCar, streetParking } from '../parking'
 import type { Place } from '../placePainters'
 import { along, boardFence, garageDoor, lampColumn, type P3 } from '../placeParts'
@@ -155,8 +155,8 @@ const upper = new Set([
 const ribbon: Place['ribbon'] = (k, f, index, section) => {
   const { point, d, half } = section,
     { highway, surface } = f.tags
-  function band(t: number, u: number, l: number, r: number, y: number, finish: string) {
-    const p = [point(t, l, y), point(t, r, y), point(u, r, y), point(u, l, y)],
+  function band(t: number, u: number, l: number, r: number, y: number, finish: string, lip?: Vec2) {
+    const p = [point(t, l, y), point(t, r, lip?.[0] ?? y), point(u, r, lip?.[1] ?? y), point(u, l, y)],
       uv = p.map(grid)
     k.tri(p[0], p[1], p[2], finish, uv.slice(0, 3))
     k.tri(p[0], p[2], p[3], finish, [uv[0], uv[2], uv[3]])
@@ -169,27 +169,56 @@ const ribbon: Place['ribbon'] = (k, f, index, section) => {
     return
   }
   const paved = surface === 'paving_stones'
+  // Grey blocks around the last bend and a continuous apron on the planted side.
+  // Google Street View, November 2022. See wellbrookBend for the estimated bays.
+  // https://www.google.com/maps/@?api=1&map_action=pano&pano=JXhgq6tRL6SOK1IbkviuNQ&heading=313.01&pitch=-6.30&fov=90
+  const bend = f.id === 'w679235532'
+  const paving = bend ? 'herringbone:#a5bdbf' : blocks
+  function apron(_: P3, a: P3, b: P3) {
+    // X increases along all three mitred edges. Leave the gable path open.
+    // Split the half-metre fall at the exact heights of the dropped footway.
+    const back = -half - localFootway
+    const x = point(0, back, 0)[0],
+      dx = point(1, back, 0)[0] - x
+    const start = (a[0] - x) / dx,
+      end = (b[0] - x) / dx
+    const t = Math.max(start, index ? 0 : 0.52),
+      u = Math.min(end, 1)
+    if (u - t < 1e-8) return
+    const lip = (s: number) => a[1] + ((b[1] - a[1]) * (s - start)) / (end - start)
+    const bays = 'herringbone:#93a7a8'
+    band(t, u, back - 5.4, back - 5.2, -0.014, channel)
+    band(t, u, back - 5.2, back - 0.5, -0.014, bays)
+    band(t, u, back - 0.5, back, -0.014, bays, [lip(t), lip(u)])
+  }
   // Blocks run over the end of the asphalt.
   const y = paved ? -0.006 : -0.012
-  band(0, 1, -half, half, y, paved ? blocks : tarmac)
+  band(0, 1, -half, half, y, paved ? paving : tarmac)
   if (paved)
     for (const l of [-half, half - 0.22])
       for (const [t, u] of clear(f, (v) => point(v, l + 0.11, 0), d))
         band(t, u, l, l + 0.22, y + 0.003, channel)
   // The standard footway keeps its height for walkers. Change only its finish.
-  const finish = paved ? blocks : walk,
+  const finish = paved ? paving : walk,
     lift = upper.has(f.id) ? 0.003 : 0
   for (const side of [1, -1])
-    raisedFootway(f, index, side, section, {
-      tri(a, b, c, stone, uv) {
-        // The helper winds the left side the other way round.
-        const up = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]) > 0
-        const p = (up ? [a, b, c] : [a, c, b]).map(([x, y, z]): P3 => [x, y + lift, z])
-        if (stone.startsWith('pavement')) k.tri(p[0], p[1], p[2], finish, p.map(grid))
-        else k.tri(p[0], p[1], p[2], stone, uv && (up ? uv : [uv[0], uv[2], uv[1]]))
+    raisedFootway(
+      f,
+      index,
+      side,
+      section,
+      {
+        tri(a, b, c, stone, uv) {
+          // The helper winds the left side the other way round.
+          const up = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]) > 0
+          const p = (up ? [a, b, c] : [a, c, b]).map(([x, y, z]): P3 => [x, y + lift, z])
+          if (stone.startsWith('pavement')) k.tri(p[0], p[1], p[2], finish, p.map(grid))
+          else k.tri(p[0], p[1], p[2], stone, uv && (up ? uv : [uv[0], uv[2], uv[1]]))
+        },
+        groundWall: (...wall) => k.groundWall(...wall),
       },
-      groundWall: (...wall) => k.groundWall(...wall),
-    })
+      bend && side < 0 ? apron : undefined
+    )
   // The south-west end of this street stops at grass. Edge it like the paths.
   if (f.id === 'w1369947969' && !index) band(-0.12 / d, 0, -half - 1.48, half + 1.48, -0.016, concrete)
   /** Setts across the road beside the blocks, then a repaired joint in the asphalt. */

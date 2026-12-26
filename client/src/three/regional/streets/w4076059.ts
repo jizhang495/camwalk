@@ -122,11 +122,18 @@ export default {
     [6, 1, 58.9, 61.7],
     [6, 1, 69, 72.4],
     [6, 1, 87.1, 95, 6.9],
-    [7, -1, 32.4, 36.6, 6.3],
+    // Segment 7 starts at the T with w4076060. Looking back to the T in
+    // April 2026, grass borders the asphalt walks on both sides.
+    // https://www.google.com/maps/@?api=1&map_action=pano&pano=jHL9U4osEDL4hEjFTbzpfw&heading=119.41&pitch=-6.30&fov=90
+    // Keep the sloping junction returns clear. Estimate the cuts from the
+    // drives at w171772096 and w171772080, then w171772073 opposite.
+    [7, -1, 7.55, 11.66],
+    [7, -1, 15.84, 22.44],
+    [7, -1, 26.72, 37.14, 6.3, 34.5],
     [7, -1, 48.25, 52.1],
     [7, -1, 57.6, 64],
     [7, -1, 87.3, 94.2, 8],
-    [7, 1, 12.1, 19.4],
+    [7, 1, 11.05, 30.7],
     [7, 1, 35, 37.05],
     [7, 1, 44.6, 49.2, 6.8],
     [7, 1, 57, 60.7],
