@@ -4,11 +4,11 @@
       "name": "1 City Road",
       "address": "1 City Road, Cambridge",
       "source": "https://www.geograph.org.uk/photo/921355",
-      "windows": "Pale brick with a plain north gable and tall round-headed windows with white frames, at the right edge of a view of 14 August 2008."
+      "windows": "Pale brick with a plain north gable, three round-headed windows with white frames over an arched door and two more, and a dark board between the storeys, at the right edge of a view of 14 August 2008."
     }
   ],
   "issues": [
-    "The door, the lower windows and the rear are estimates. The mapped tenant is not confirmed.",
+    "The glazing bars, the door panels and the rear are estimates. The mapped tenant is not confirmed and the board is blank.",
     "The outside stair rail beside the north gable in 2008 is left out."
   ]
 }

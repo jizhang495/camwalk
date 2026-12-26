@@ -4,12 +4,13 @@ import { panes, pipe, plot, side } from '../regional/fitzroyParts'
 import { apron, cover, light, otherWalls, reveal, Roof, wall, type Hole } from '../regional/fitzroySouthParts'
 import type { BuildingDetail } from './types'
 
-// 1 City Road, a small office of pale brick with a slate roof. Three tall
-// round-headed windows with white frames stand over an arched ground floor.
+// 1 City Road, a small office of pale brick with a slate roof. Three wide
+// round-headed windows with white frames stand over an arched door and two more.
 // https://www.geograph.org.uk/photo/921355 (14 August 2008, right edge)
-// That view shows the plain north gable and the upper windows, and the heads of
-// the lower ones. The door and everything behind are estimates. Heights follow
-// the 2019 survey. The map names a tenant, whom no photograph confirms.
+// That view shows the plain north gable and the whole front from far off. The
+// bay widths are scaled from it. Glazing bars, door panels and everything behind
+// are estimates. Heights follow the 2019 survey. The map names a tenant, whom no
+// photograph confirms, so the board between the storeys stays blank.
 const brick = 'gault:#cdc09c',
   slate = 'slate:#8b8c90',
   white = 'enamel:#f0ede4',
@@ -43,7 +44,7 @@ function arched(x: number, w: number, b: number, spring: number, door = false): 
         for (const y of [0.55, 1.45]) k.box(x, b + y, -0.05, w - 0.4, 0.68, 0.03, 'enamel:#3d4f5b')
         k.box(x, spring, -0.05, w, 0.09, 0.1, white)
         k.box(x + w / 2 - 0.2, b + 1, -0.02, 0.05, 0.12, 0.05, 'metal:#c9b27a')
-      } else panes(k, x, (b + spring) / 2, -0.105, w - 0.03, spring - b - 0.01, 2, 4, white, { stile: 0.08, bar: 0.035, meet: [2], glass: 'glass:#5d6d78' })
+      } else panes(k, x, (b + spring) / 2, -0.105, w - 0.03, spring - b - 0.01, 2, 2, white, { stile: 0.08, bar: 0.035, meet: [1], glass: 'glass:#5d6d78' })
       k.box(x, spring + half * 0.45, -0.09, 0.035, half * 0.9, 0.04, white)
     },
   }
@@ -75,16 +76,18 @@ const model: BuildingDetail = {
       )
       const top = cover([roof])
       roof.paint(k, white, white, 0.12)
-      const y = grade(w / 2)
+      const y = grade(w / 2),
+        bays = [2.2, 4.75, 7.3]
       wall(k, r[0], r[1], base, top, brick, [
-        ...[2, 3.75, 5.5].map((x) => arched(x, 1.05, 3.75, 5.2)),
-        arched(8.1, 1.05, 3.75, 5.2),
-        ...[2, 3.75, 5.5].map((x) => arched(x, 1.05, y + 0.75, 2.15)),
-        arched(8.1, 1.1, y + 0.02, 2.15, true),
+        ...bays.map((x) => arched(x, 1.35, 3.75, 4.72)),
+        arched(bays[0], 1.1, y + 0.02, 2.35, true),
+        ...bays.slice(1).map((x) => arched(x, 1.35, y + 1.1, 2.25)),
       ])
       side(k, r[0], r[1], (q) => {
         k.box(q / 2, (base + y + 0.3) / 2, 0.02, q, y + 0.3 - base, 0.06, 'portland:#c4b99f')
-        for (const x of [0.3, q - 0.3]) pipe(k, x, base, 6.05, 0.1)
+        // The dark sign board between the storeys, left blank.
+        k.box((bays[1] + bays[2]) / 2 - 0.3, 3.3, 0.04, 2.5, 0.42, 0.06, 'matte:#3a3f4a')
+        for (const x of [0.12, q - 0.12]) pipe(k, x, base, 6.05, 0.1)
       })
       otherWalls(k, p, [0], top, brick, undefined, {
         2: [
