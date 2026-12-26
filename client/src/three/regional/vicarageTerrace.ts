@@ -512,6 +512,8 @@ function tallHome(k: Kit, site: Feature, home: Terrace) {
         const free = from(1.75)
         k.tri([free, y0, 0.02], [free, y0, 0.68], [free, y1, 0.02], dim(clay, 0.75))
       }
+      // The map leaves a crack of 0.1 m beside 9.
+      if (n === 0) k.box(wide + 0.055, 2.55, -0.062, 0.13, 5.4, 0.1, brick.tint)
       const drain = home.no === 1 ? from(w - 0.75) : home.no === 5 ? from(w - 0.1) : undefined
       if (drain !== undefined) {
         k.rod(drain, eaves - 0.42, out, drain, eaves - 0.75, 0.07, 0.045, black, 7)
@@ -550,7 +552,7 @@ function tallHome(k: Kit, site: Feature, home: Terrace) {
       })
     if (n === 0) end(b, c, 3)
     if (n === tall.length - 1) end(d, a, 5)
-    const [l, r] = [n === tall.length - 1 ? -0.06 : 0, w + (n === 0 ? 0.06 : 0)]
+    const [l, r] = [n === tall.length - 1 ? -0.06 : 0, w + (n === 0 ? 0.13 : 0)]
     for (const [b0, b1] of [
       [-out, crest],
       [crest, 2 * crest + 0.3],
