@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Thorrowgood Telescope",
+      "address": "Institute of Astronomy, Madingley Road, Cambridge CB3 0HA",
+      "source": "https://www.ast.cam.ac.uk/thorrowgood-telescope",
+      "windows": "The Institute dates this installation to 1929. See the small eastern dome at https://commons.wikimedia.org/wiki/File:Cambridge_University_Institute_of_Astronomy_observatories.jpg and the Institute site plan in https://www.ast.cam.ac.uk/sites/default/files/phd_handbook_2025-26.pdf#page=35."
+    }
+  ],
+  "issues": [
+    "The octagonal base follows the regional map at b4224293. No regional height fit exists. The drum, dome profile, shutter colour and position, vents and west-facing door near w23428884 are estimates. Shared public approach with Cambridge Observatory."
+  ]
+}

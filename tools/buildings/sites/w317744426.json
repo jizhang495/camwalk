@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "ibis Cambridge Central Station",
+      "address": "2 Station Square, Cambridge CB1 2GA",
+      "source": "https://all.accor.com/hotel/8548/index.en.shtml",
+      "windows": "The hotel reception and café face the square at the south-west end. The Accor listing confirms six floors. John Sutton’s view of 8 March 2018 shows the green panels and pale piers, https://www.geograph.org.uk/photo/5701181."
+    },
+    {
+      "name": "CyclePoint",
+      "source": "https://formationarchitects.co.uk/projects/ibis-hotel",
+      "windows": "Pedestrian entrance towards the station at the east end of the square frontage, cycle access on the west return. Section 8.16 of the July 2013 committee report gives the layout, https://democracy.cambridge.gov.uk/documents/s20058/121622FUL%20-%20Committee%20Report.pdf. Two decks under the hotel also appear in the 30 March 2017 Cambridge 2000 record, https://www.cambridge2000.com/cambridge2000/html/2017/P33019465.html."
+    }
+  ],
+  "issues": [
+    "The OSM tag has five storeys. Six including the ground floor follow the operator and the December 2021 North East Cambridge typology study, p. 127. The EA composite gives the 18.3 to 19.4 m height range.",
+    "Upper room pitches, shades, vent screens, back wall, display furniture and roof plant are estimates. The entrances are shallow exterior details. The mapped indoor ramps and stairs remain outside the walk."
+  ],
+  "lastVerified": "2026-12-26"
+}

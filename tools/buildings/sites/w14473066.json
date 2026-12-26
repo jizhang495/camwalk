@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Nanoscience Centre",
+      "address": "The Green, West Cambridge",
+      "source": "https://www.noguidedbus.com/pdf/CAMBS_ARC_2005_52.pdf#page=4",
+      "windows": "Cambridge Architecture 52 (2005) describes a low curved roof, a separate office range and a high glazed link. The northern end of the link meets the approach from The Green. Office glazing looks north and east. The south side has a second entrance and a projecting meeting pod facing the court."
+    },
+    {
+      "name": "Nanoscience Centre, laboratory range",
+      "address": "South side of The Green",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2003/P41111163.html",
+      "windows": "The April 2003 record identifies the laboratory and the adjacent offices. The darker external finish follows the description in Geograph 6069452. The screened service face is an estimate."
+    }
+  ],
+  "issues": [
+    "The December 2026 OSM outline and regional Environment Agency height range give the main mass. The northern eave, curve, glazing pattern, small roof levels, entrance dimensions and panel finishes are estimates.",
+    "Cambridge University Reporter 6815, 18 February 2026, distinguishes this site from the planned clearance of six former physics buildings to its south and west. Recheck courtyard access after those works."
+  ],
+  "lastVerified": "2026-12-26"
+}

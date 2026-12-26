@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Hoyle Building",
+      "address": "Institute of Astronomy, Madingley Road, Cambridge CB3 0HA",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0007/P7271896.html",
+      "windows": "The 2000 record shows the broad glass windows. The Institute dates its lecture theatre to 1999 and Corfield wing to 2002. https://www.ast.cam.ac.uk/current-students/postgraduate/postgraduate-life-ioa/your-first-few-weeks The university site plan places reception here. https://www.ast.cam.ac.uk/sites/default/files/phd_handbook_2025-26.pdf#page=35"
+    }
+  ],
+  "issues": [
+    "The 3.8–8.7 m regional EA 2022 composite range supports the different roof heights. Their breaks, glazing divisions, west entrance position at footway w104385724, trim and shading depth are estimates. The model uses regional/streets/w104385724.ts for the elevations."
+  ]
+}

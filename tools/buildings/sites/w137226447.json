@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Northumberland Telescope",
+      "address": "Institute of Astronomy, Madingley Road, Cambridge CB3 0HA",
+      "source": "https://cuastronomy.co.uk/obsguide2025.pdf",
+      "windows": "CUAS April 2025 observing guide, p. 2, shows the divided windows, projecting door surround and dark roof after the 2024 rebuild. Compare the earlier pale finish in https://www.geograph.org.uk/photo/2358402 and the rebuild note at https://cuastronomy.co.uk/obs/telescopes/."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 2022 composite 5.8–8.3 m range includes the dome. Its diameter, track, shutter bearing, window proportions, side and rear openings and apron to w23428884 are estimates fitted to the regional footprint at b4224293. Shared public approach with Cambridge Observatory."
+  ]
+}

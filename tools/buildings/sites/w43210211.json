@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Donald McIntyre Building",
+      "address": "Faculty of Education, Hills Road, Cambridge",
+      "source": "https://www.cam.ac.uk/news/royal-opening-for-the-faculty-of-education",
+      "windows": "University account of the 2005 opening places brick teaching rooms facing the college to the south, with a central circulation street and timber to the north."
+    },
+    {
+      "name": "Library and entrance",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2005/P31317282.html",
+      "windows": "2005 view records curved glulam and the undulating north library glazing. On the imported map the east entrance lies at the end of w1214790637."
+    },
+    {
+      "name": "Access",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/access-guides/faculty-of-education-donald-mcintyre-building",
+      "windows": "Two automatic entrances."
+    }
+  ],
+  "issues": [
+    "No regional EA range. Height, roof steps, head detail, fin spacing, rear door and internal floor levels are estimates."
+  ]
+}
