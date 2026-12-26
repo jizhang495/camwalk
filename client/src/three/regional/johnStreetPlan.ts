@@ -16,3 +16,12 @@ export function cornerRing(p: Vec2[]): Vec2[] {
   }
   return [cut(p[1]), ...p.slice(1), cut(p[9])]
 }
+
+/** Two-storey bay on the John Street wall of No. 16, in metres along that wall and out of it. */
+export const villaId = 'w171282503'
+export const villaBay: Vec2[] = [
+  [0.35, 0],
+  [0.95, 0.85],
+  [2.75, 0.85],
+  [3.35, 0],
+]

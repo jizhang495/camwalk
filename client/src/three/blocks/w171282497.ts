@@ -61,7 +61,6 @@ function front(k: Kit, { w, base, ground }: Wall) {
     [l, eaves],
   ]
   const foot = (x: number) => ground(x) + 0.09
-  const white: Opening = { x: 0, sill: 0, w: 0, h: 0 }
   // 13 and 14
   const arches = [arched(second - 0.56, foot(second - 0.56), '#d9d6ca'), arched(second + 0.56, foot(second + 0.56), '#c9c8bd')]
   pierced(k, brick(0, second), yellow, [...cottage(2.95, 0.95), arches[0]])
@@ -70,7 +69,6 @@ function front(k: Kit, { w, base, ground }: Wall) {
   // 15
   const s = (e: number) => w - e
   const way: Opening = door(s(7), foot(s(7)), 0.92, 2.5, '#d4cfc0', { arch: 0.44, deep: 0.42, reveal: '#eae7dd' })
-  void white
   pierced(
     k,
     [

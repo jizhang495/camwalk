@@ -31,6 +31,7 @@ import { hamiltonsRing } from './hamiltonPlan'
 import { flatsId, flatsRing } from './eastRoadPlan'
 import { timberCeilings, timberRings } from './timberWorksPlan'
 import { gardenId, gardenRing, shedId, shedRing } from './tramYardPlan'
+import { cornerId, cornerRing } from './johnStreetPlan'
 import { honeyCeilings, honeyRings } from './honeyHillPlan'
 import { officeCeilings, officeRings } from './poundHillPlan'
 import { mewsCeilings, mewsRings } from './honeyMewsPlan'
@@ -210,6 +211,8 @@ openRings.set(shedId, shedRing)
 openRings.set(gardenId, gardenRing)
 // The doorway of 44–45 Burleigh Street cuts the corner off below its tower.
 openRings.set(flatsId, flatsRing(points(flatsId)))
+// The old public house at 15 John Street has its doors across the corner, below a square first floor.
+openRings.set(cornerId, cornerRing(points(cornerId)))
 // The corners of Norfolk Street stand behind their mapped fronts, and Beaconsfield House before its own.
 for (const [id, walls] of norfolkRings) openRings.set(id, walls)
 for (const [id, walls] of [...stMatthewsRings, ...stMatthewsBlockRings, ...vicarageRings]) openRings.set(id, walls)

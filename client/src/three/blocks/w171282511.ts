@@ -42,7 +42,7 @@ const model: BuildingDetail = {
     const f = axes(p[5], p[0]),
       w = f.w
     house(k, site, f, [0, 0, w, deep], { eaves, ridge }, (side, wall) => {
-      const { base, ground, ring } = wall
+      const { ground, ring } = wall
       if (side === 'front') {
         const low = [1.75, 6.65],
           high = [1.9, 4.2, 6.75],
@@ -58,7 +58,6 @@ const model: BuildingDetail = {
         k.box(w / 2, 3.14, 0.016, w, 0.2, 0.032, grey)
         k.box(w / 2, eaves - 0.17, 0.02, w, 0.34, 0.04, '#e8e5dc')
         downpipe(k, 4.98, ground(4.98), eaves - 0.12, 'metal:#26292c', 0.09)
-        k.box(4.98, 0.35, 0.03, 0.02, 0.02, 0.02, 'metal:#26292c')
         wallIvy(
           k,
           1207,
@@ -74,7 +73,6 @@ const model: BuildingDetail = {
           { close: false, size: 0.3, each: 3 }
         )
         eavesGutter(k, [-0.03, w + 0.03], eaves)
-        void base
       } else if (side === 'rear') {
         pierced(k, ring, brick, [rearSash(1.9, 3.75), rearSash(6.4, 3.75), rearSash(2.6, 0.95, 1.5, 1.4)])
         eavesGutter(k, [0, wall.w], eaves)
