@@ -123,6 +123,7 @@
   {"id":"w108047594","name":"Fenner's Pavilion","pos":[1006,387],"view":[1019.5,370.4],"pitch":0.0849,"aliases":["Fenner's Pavilion and Clubhouse"],"connected":true},
   {"id":"w108047600","name":"Anglia Ruskin Drama Studio","pos":[1117.2,470.6],"view":[1110.3,481.6],"pitch":0.0554,"aliases":["Covent Garden Drama Studio","Covent Garden Hall","Cambridge Drama Centre","Drama Studio"],"connected":true},
   {"id":"w108166186","name":"The Cambridge Blue","pos":[1495.6,184.6],"view":[1487.4,180.2],"pitch":0.1514,"aliases":["The Blue"],"connected":true},
+  {"id":"w1087907233","name":"Ramanujan House","pos":[165.5,-545.5],"view":[153.4,-546.6],"pitch":0.3416,"aliases":["20 Park Street"],"connected":true},
   {"id":"w1093985828","name":"Town houses, Holland Place","pos":[2024.6,724.4],"view":[2033.4,719.3],"pitch":0.1291,"aliases":[],"connected":true},
   {"id":"w109694359","name":"Hobbs Pavilion","pos":[612.6,162.4],"view":[597.2,157.2],"pitch":0.081,"aliases":[],"connected":true},
   {"id":"w110256311","name":"The Tivoli","pos":[418.1,-1107.4],"view":[428.8,-1090.45],"pitch":0.169,"aliases":["Tivoli Cinema","16 Chesterton Road"],"connected":true},

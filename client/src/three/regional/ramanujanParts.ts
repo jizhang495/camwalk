@@ -6,10 +6,10 @@ import { cutFace, triangles } from './stEdmundsChapelStone'
 // pointed dormers, rooflights, box windows, stacks of open brickwork and copings. All in wall
 // space: X runs to the right for somebody who looks at the wall, its face is at z = 0.
 export type Point = [number, number, number]
-export const brick = 'brick:#f1c0a2',
+export const brick = 'brick:#dcbda7',
   stone = 'portland:#ece3d2',
-  metal = 'metal:#565b5d',
-  surround = 'metal:#747a7b',
+  metal = 'matte:#4c5153',
+  surround = 'matte:#606668',
   dark = '#34383c',
   frame = '#2c3034',
   steel = 'metal:#4d565f',
@@ -204,7 +204,7 @@ function paintDormer(k: Kit, x: number, seed: number, out: number) {
         [1, 0],
       ])
     })
-  skirt(hole, front, back, 'metal:#5f6465')
+  skirt(hole, front, back, 'matte:#54595b')
   // Both cheeks below the eaves, then the two slopes of the little roof.
   for (const s of [-1, 1]) {
     const e = x + s * outer
@@ -299,7 +299,7 @@ export function oriel(k: Kit, l: number, r: number, low: number, high: number, s
     w = r - l,
     foot = low + 0.57
   k.box(m, (low + high) / 2 + 0.04, 0.02, w + 0.14, high - low + 0.22, 0.05, steel)
-  k.box(m, low + 0.03, out / 2, w, 0.06, out, dark)
+  k.box(m, low + 0.02, out / 2 - 0.01, w - 0.02, 0.06, out - 0.02, dark)
   k.box(m, high - 0.05, out / 2, w, 0.1, out, steel)
   flat(k, l, r, low, foot, out, steel)
   flat(k, l + 0.04, r - 0.04, foot, high - 0.1, out - 0.01, 'glass:#7d94a3')

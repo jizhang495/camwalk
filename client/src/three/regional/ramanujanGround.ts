@@ -29,12 +29,12 @@ const line: Vec2[] = [
   [142.03, -554.61],
   [145.71, -556.19],
   [149.2, -556.43],
-  [155.3, -555.2],
+  [155.6, -555.14],
 ]
-/** Outer edge of the pavement which the map gives to Park Street. */
+/** A hand's breadth under the pavement which the map gives to Park Street. */
 const back: Vec2[] = [
-  [159.21, -546.76],
-  [161.3, -542.79],
+  [159.48, -546.9],
+  [161.57, -542.93],
 ]
 
 export function paintGround(k: Kit, site: Feature) {
@@ -105,7 +105,7 @@ function paintFence(k: Kit, ground: (p: Vec2) => number) {
             [d, base],
             [0, base],
           ])
-        k.box((l + r) / 2, base + 0.03, 0, r - l, 0.07, d + 0.02, 'brick:#d6a88e')
+        k.box((l + r) / 2, base + 0.03, 0, r - l, 0.07, d + 0.02, 'brick:#c6a48f')
       }
       if (shut) {
         wall(l, shut[0])

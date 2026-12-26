@@ -37,7 +37,7 @@ import { on } from './unionWork'
 // Walls and roofs of Ramanujan House. The front is painted in one space: X runs from the yard to
 // Round Church Street and -Z into the building, which also serves the roofs.
 type Foot = (a: Vec2, b: Vec2) => number
-const seams = 'metal:#74797a'
+const seams = 'matte:#5c6264'
 /** Middles of the seven pairs of windows to the yard, and of the nine to Round Church Street. */
 const yardPairs = Array.from({ length: 7 }, (_, i) => 2.43 + 3.54 * i),
   streetPairs = Array.from({ length: 9 }, (_, i) => 2.07 + 3.57 * i)
@@ -60,7 +60,7 @@ export function paintWalls(k: Kit, foot: Foot) {
 
 /** A window of one storey in the brick of a gable. */
 function gableWindow(k: Kit, l: number, r: number, low: number, high: number, seed: number) {
-  sides(k, l, r, low, high, 0, -0.13, 'brick:#d6a88e')
+  sides(k, l, r, low, high, 0, -0.13, 'brick:#c6a48f')
   light(k, l, r, low, high, -0.12, seed, 0.75)
   k.box((l + r) / 2, low - 0.02, 0.01, r - l + 0.06, 0.05, 0.12, dark)
 }
@@ -89,7 +89,7 @@ function front(k: Kit, base: number) {
     small,
     brick
   )
-  sides(k, 0.53, 2, base, 2.45, 0, -0.16, 'brick:#d6a88e')
+  sides(k, 0.53, 2, base, 2.45, 0, -0.16, 'brick:#c6a48f')
   flat(k, door[0][0], door[1][0], base, 2.45, -0.15, 'metal:#474d52')
   louvre(k, 0.62, 1.91, 2.16, 2.38, -0.144, 0.045)
   for (const x of [0.56, 1.97]) k.box(x, 1.2, -0.12, 0.06, 2.5, 0.07, frame)
@@ -102,7 +102,7 @@ function front(k: Kit, base: number) {
   })
   for (const l of [2.45, 4.4]) {
     openBrick(k, l, l + 1.07, 0.5, 2.42)
-    k.box(l + 0.535, 0.46, 0.01, 1.12, 0.05, 0.06, 'brick:#d6a88e')
+    k.box(l + 0.535, 0.46, 0.01, 1.12, 0.05, 0.06, 'brick:#c6a48f')
   }
   // Lamp over the door, wider below than above.
   const lamp: Vec2[] = [
@@ -199,7 +199,7 @@ function slot(k: Kit, base: number) {
     brick,
     z
   )
-  sides(k, l + 0.22, r - 0.22, base, 2.45, z, z - 0.12, 'brick:#d6a88e')
+  sides(k, l + 0.22, r - 0.22, base, 2.45, z, z - 0.12, 'brick:#c6a48f')
   flat(k, l + 0.22, r - 0.22, base, 2.45, z - 0.11, '#3b4146')
   flat(k, m - 0.3, m + 0.3, 0.95, 2.1, z - 0.1, glass)
   k.box(m, 1.2, z - 0.09, 0.03, 2.5, 0.05, frame)
@@ -225,7 +225,7 @@ function slot(k: Kit, base: number) {
 /** Roofs, stacks and plant, in the space of the front. */
 function roofs(k: Kit) {
   const step = 1.3,
-    lead = 'metal:#7d8385'
+    lead = 'matte:#80878a'
   // The inner slopes show only before the flat roof starts.
   for (const [low, top] of [
     [south.to, south.ridge],
@@ -379,7 +379,7 @@ function shop(k: Kit, bay: number, l: number, r: number, base: number) {
   for (const x of [l + 0.03, l + one, r - one, r - 0.03])
     k.box(x, (foot + 3) / 2, z + 0.03, 0.06, 3 - foot, 0.09, frame)
   for (const y of [foot + 0.04, 2.42, 2.96]) k.box((l + r) / 2, y, z + 0.03, r - l, 0.08, 0.085, frame)
-  quad(k, [l, 3, 0], [r, 3, 0], [r, 3, z], [l, 3, z], '#c6c2b8')
+  quad(k, [l, 2.985, 0.02], [r, 2.985, 0.02], [r, 2.985, z], [l, 2.985, z], '#c6c2b8')
   if (bay) return
   k.box(l + one * 1.5, 1.05, z + 0.05, 0.03, 0.5, 0.04, '#c4c7c6')
   k.box(l + one * 1.5, 0.22, z + 0.035, one, 0.18, 0.08, frame)
@@ -395,7 +395,7 @@ function recess(k: Kit, bay: number, l: number, r: number, deep: number, base: n
       [deep, 3],
       [0, 3],
     ])
-  quad(k, [l, 3, 0], [r, 3, 0], [r, 3, z], [l, 3, z], '#c6c2b8')
+  quad(k, [l, 2.985, 0.02], [r, 2.985, 0.02], [r, 2.985, z], [l, 2.985, z], '#c6c2b8')
   flat(k, l, r, base, 3, z, bay === 1 ? brick : stone)
   const door = (a: number, b: number, tint: string) => {
     flat(k, a, b, base, 2.6, z + 0.03, tint)
@@ -408,7 +408,7 @@ function recess(k: Kit, bay: number, l: number, r: number, deep: number, base: n
     door(m - 0.95, m + 0.95, '#363c41')
     for (const s of [-1, 1]) flat(k, m + s * 0.47 - 0.36, m + s * 0.47 + 0.36, 0.3, 2.45, z + 0.04, glass)
     k.box(m, 1.25, z + 0.06, 0.05, 2.6, 0.06, frame)
-    k.cyl(m, 2.985, z / 2, 0.09, 0.09, 0.03, '#f0ead6', 10)
+    k.cyl(m, 2.97, z / 2, 0.09, 0.09, 0.03, '#f0ead6', 10)
   } else {
     door(l + 0.12, l + 1.12, bay === 7 ? '#363c41' : '#7a5a3f')
     if (bay === 8) k.box(r - 0.55, 1.35, z + 0.03, 0.5, 0.7, 0.06, '#33383b')
