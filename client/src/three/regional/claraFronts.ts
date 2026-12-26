@@ -30,12 +30,20 @@ const black = '#23262a',
 
 export const tar = 'asphalt:#c4c0b8'
 
+/**
+ * Side of the ways along the park and along the shrubs beside 77 to 83B, as the way runs. The ground there comes up
+ * to the kerb: https://www.rightmove.co.uk/properties/147389684 (April 2024) and
+ * https://www.geograph.org.uk/photo/7122638 (19 March 2022).
+ */
+const open: Record<string, number | undefined> = { w860620813: -1, w1188674320: 1 }
+
 /** The road, with a pavement level with it on both sides. That before the houses lies on top. */
 export const levelStreet: Place['ribbon'] = (k, f, index, section) => {
   const { half } = section
   strip(k, section, -half, half, road, -0.009)
   for (const side of [-1, 1]) {
-    strip(k, section, side * half, side * (half + localFootway), 'pavement:#cbc5b9', -0.019)
+    if (open[f.id] !== side)
+      strip(k, section, side * half, side * (half + localFootway), 'pavement:#cbc5b9', -0.019)
     strip(k, section, side * half, side * (half + 0.2), 'pavement:#a49b8e', -0.014)
   }
   streetParking(k, f.id, index)

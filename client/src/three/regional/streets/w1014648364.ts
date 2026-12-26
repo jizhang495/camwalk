@@ -138,6 +138,8 @@ const row = {
   pots: 4,
   stack: 'far',
   gutter: '#2b2c2e',
+  trim: '#3f3a36',
+  porchPaint: '#ecebe5',
   bay: false,
   lower: [[0.66, 1.75, 3]],
   upperWindows: [
@@ -166,7 +168,7 @@ const bay = {
   apron: white,
 } satisfies HomeChange['bay']
 const tileHung: HomeChange = {
-  gables: [{ shared: true, wide: 6.3, top: 7.7, wall: 'tile:#a2876d' }],
+  gables: [{ shared: true, wide: 6.3, top: 7.7, wall: 'tile:#94785b' }],
   lower: [],
   upperWindows: [[0.19, 0.5, 1]],
 }
@@ -490,10 +492,7 @@ export default {
           'L',
           {
             plot: 9,
-            fences: [
-              ['fence', [-0.8, 7.8], [-9.3, 21.4], 1.8],
-              ['fence', [-9.3, 21.4], [-2.4, 23.7], 1.8],
-            ],
+            fences: [['fence', [-0.8, 7.8], [-7.9, 19], 1.8]],
             drive: 'full',
             outrigger: shed('right', 3),
             sides: cream,
@@ -514,8 +513,7 @@ export default {
             paving: 'block',
             fences: [
               ['fence', [5.15, 3.2], [7.2, 3.2], 1.8, '#2c3a4c'],
-              ['fence', [0, 11.4], [-0.9, 23.9], 1.7],
-              ['fence', [-0.9, 23.9], [-7.4, 21.9], 1.8],
+              ['fence', [0, 11.4], [0, 19.6], 1.7],
             ],
           },
         ],
@@ -536,8 +534,8 @@ export default {
           'L',
           {
             fences: [
-              ['wall', [-2.6, 8.7], [-10.6, 20.6], 1.8],
-              ['fence', [-10.6, 20.6], [-2.4, 23.9], 1.8],
+              ['wall', [-2.4, 8.3], [-1.8, 16.8], 1.8],
+              ['fence', [-1.8, 16.8], [5.35, 16.8], 1.3, '#7a5238'],
             ],
             bins: false,
             drive: 'full',
@@ -559,9 +557,10 @@ export default {
           'R',
           {
             fences: [
-              ['fence', [0, 12], [-1, 24.3], 1.7],
-              ['fence', [-1, 24.3], [3.4, 27.8], 1.8],
-              ['fence', [5.2, 8.7], [4.7, 28.4], 1.8],
+              ['fence', [0, 12], [0, 24], 1.7],
+              ['fence', [0, 24], [6.2, 24], 1.8],
+              ['fence', [5.25, 8.7], [6.1, 12.2], 1.8],
+              ['hedge', [6.2, 12.4], [6.2, 24], 1.9],
             ],
             drive: 'full',
             wall: 'render:#e6dcc6',
@@ -690,13 +689,18 @@ export default {
           'w430755424',
           'R',
           {
-            ...plot(8, 23, 4.48),
+            // Tall hedges down both sides of the drive and of the lawn behind.
+            fences: [
+              ['hedge', [0.05, -1.3], [0.05, -5.4], 2.2],
+              ['hedge', [4.45, -1.3], [4.45, -5.4], 1.9],
+              ['hedge', [0, 8.3], [0, 22.7], 2.2],
+              ['hedge', [4.48, 8.3], [4.48, 22.7], 2.2],
+              ['fence', [0, 23], [3.38, 23], 1.8],
+            ],
             ...tileHung,
             bay,
             doorStyle: 'fan',
             garden: 'open',
-            divider: 'hedge',
-            dividerHigh: 1.7,
             paint: '#f1efe9',
             drive: 'front',
             paving: 'block',
@@ -786,9 +790,9 @@ export default {
         ],
       ],
     },
-    // 83, 83A and 83B, each a step behind the last. The door of 83A is in the strip of end wall
-    // beside the step, under a slate lean-to. That of 83 is too, but the kit treats its whole
-    // end as a party wall, so it stands in the front beside the corner.
+    // 83, 83A and 83B, each a step behind the last. The doors of 83 and 83A are in the strip of end
+    // wall beside the step, under a slate lean-to. The kit treats the whole end of 83 as a party
+    // wall, so places/cromwellWest.ts draws its door and porch.
     {
       ...town,
       edge: 0,
@@ -805,10 +809,10 @@ export default {
           'w132630028',
           'R',
           {
-            porch: 'lean',
-            porchSize: [1.5, 0.9],
-            doorStyle: 'half',
-            lower: [[0.7, 0.9, 1]],
+            lower: [
+              [0.24, 0.9, 1],
+              [0.7, 0.9, 1],
+            ],
             plot: 6.5,
             outrigger: { side: 'left', two: 4, eaves: 5.4, ridge: 7 },
             flank: 'hedge',

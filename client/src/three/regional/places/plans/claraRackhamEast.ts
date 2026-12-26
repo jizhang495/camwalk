@@ -73,9 +73,10 @@ export const boards: Vec2[][] = [
 
 export default {
   bounds: [1915, 46, 2017, 236],
-  // The kerb lies level with the road and the pavement, on the side of the houses only.
-  ways: ['w860620813'],
-  unraised: ['w860620813'],
+  // The kerb lies level with the road and the pavement, on the side of the houses only. The short way
+  // to the railway is level too, or its pavement would run out over the road at the corner.
+  ways: ['w860620813', 'w1188674321'],
+  unraised: ['w860620813', 'w1188674321'],
   walls: [
     ...bricks.map((line, i): NonNullable<PlacePlan['walls']>[number] => ['bricks-' + i, line, 0.24, 1.85]),
     ...boards.map((line, i): NonNullable<PlacePlan['walls']>[number] => ['boards-' + i, line, 0.12, 1.8]),

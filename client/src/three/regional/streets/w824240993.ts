@@ -24,7 +24,8 @@ import type { StreetStudy } from '../streetStudies'
 //
 // Estimates: the fronts of 36 to 50, 56, 58 and 100 to 126, all doors and window
 // colours not named above, which bays stand on brick, most front gardens, and the boards
-// round the rear ones, which run to the mapped lane.
+// round the rear ones, which run to the mapped lane. The boards and garages behind 48 to 70 are
+// in places/plans/cromwellEast.ts.
 const buff = 'gault:#b7a076',
   terrace = 'gault:#c2a478',
   northern = 'gault:#bd9c70',
@@ -68,6 +69,51 @@ const plot = (from: number, back: number, wide: number, right?: number): HomeCha
       : []),
   ],
 })
+
+/**
+ * The same with a garage across the foot of the garden, its door to the lane: its height and length, and
+ * its left and right side where it is narrower than the garden. Those of 72 to 126 are measured in the survey.
+ */
+const garden = (
+  from: number,
+  back: number,
+  wide: number,
+  high: number,
+  {
+    deep = 5.4,
+    left = 0.1,
+    to = wide - 0.1,
+    right,
+    wall = 'render:#cfc8b8',
+  }: {
+    deep?: number
+    left?: number
+    to?: number
+    right?: number
+    wall?: `render:#${string}` | `gault:#${string}`
+  } = {}
+): HomeChange => {
+  const { fences } = plot(from, back, wide, right)
+  const [party, , ...side] = fences!
+  return {
+    fences: [
+      party,
+      ...(left > 1 ? [['fence', [0, back], [left, back], 1.8] as (typeof fences & object)[number]] : []),
+      ...(to < wide - 1 ? [['fence', [to, back], [wide, back], 1.8] as (typeof fences & object)[number]] : []),
+      ...side,
+    ],
+    add: [
+      {
+        at: [left, to, back - deep, back],
+        wing: {
+          eaves: high,
+          wall,
+          walls: { front: { door: 0.75 }, left: {}, right: {}, rear: { lower: [[0.5, 2.3]] } },
+        },
+      },
+    ],
+  }
+}
 
 // Two canted bays side by side through both floors, under one broad gable with timbers.
 const gablePair = {
@@ -445,7 +491,7 @@ export default {
           'L',
           {
             stretch: [0, 0.05],
-            ...plot(11.4, 34.7, 4.57),
+            ...garden(11.4, 34.7, 4.57, 2.5, { wall: terrace }),
             outrigger: [flat('left', 2), flat('right', 5, 3)],
             garden: 'hedge',
             drive: 'front',
@@ -471,7 +517,7 @@ export default {
           'w430755436',
           'L',
           {
-            ...plot(9.6, 34.6, 4.57),
+            ...garden(9.6, 34.6, 4.57, 2.5),
             ...gable,
             outrigger: shed('right', 5),
             garden: 'wall',
@@ -483,7 +529,7 @@ export default {
           'w132630637',
           'R',
           {
-            ...plot(12, 34.4, 4.48, 6.8),
+            ...garden(12, 34.4, 4.48, 3, { right: 6.8 }),
             ...gable,
             outrigger: { side: 'left', wide: 3.3, two: 4.3, one: 1, eaves: 5.05, ridge: 5.5 },
             garden: 'hedge',
@@ -524,7 +570,7 @@ export default {
           'w430755481',
           'L',
           {
-            ...plot(12.2, 36.6, 4.39),
+            ...garden(12.2, 36.6, 4.39, 2.5, { wall: terrace }),
             bay: { base: terrace },
             loft: ['box'],
             outrigger: flat('both', 5),
@@ -536,7 +582,7 @@ export default {
           'w430755477',
           'R',
           {
-            ...plot(12.2, 36.5, 4.35),
+            ...garden(12.2, 36.5, 4.35, 2.2),
             outrigger: flat('both', 4.8),
             garden: 'wall',
             paint: '#3c5144',
@@ -549,7 +595,7 @@ export default {
           'w430755472',
           'L',
           {
-            ...plot(12.1, 36.4, 4.3),
+            ...garden(12.1, 36.4, 4.3, 2.6),
             outrigger: flat('both', 5, 3),
             garden: 'open',
             drive: 'front',
@@ -562,7 +608,7 @@ export default {
           'w430755467',
           'R',
           {
-            ...plot(12.1, 36.4, 4.35),
+            ...garden(12.1, 36.4, 4.35, 2.7, { to: 3.2, wall: terrace }),
             wall: white,
             outrigger: flat('both', 2.6),
             garden: 'picket',
@@ -573,7 +619,7 @@ export default {
           'w430755462',
           'L',
           {
-            ...plot(11.1, 36.3, 4.39),
+            ...garden(11.1, 36.3, 4.39, 2.3, { to: 3.2 }),
             ...toGround('render:#ebe2ba'),
             outrigger: flat('both', 4),
             garden: 'hedge',
@@ -585,7 +631,7 @@ export default {
           'w132630636',
           'R',
           {
-            ...plot(11.1, 36.2, 4.25, 9.6),
+            ...garden(11.1, 36.2, 4.25, 2.2, { left: 1.3, deep: 4.4, right: 9.6 }),
             pipe: '#2b3f63',
             outrigger: flat('both', 2.5),
             garden: 'fence',
@@ -610,7 +656,7 @@ export default {
           'w430755212',
           'L',
           {
-            ...plot(12.7, 36.6, 4.16),
+            ...garden(12.7, 36.6, 4.16, 2.7, { deep: 6.4, wall: northern }),
             ...gable,
             outrigger: [{ side: 'left', two: 3.4, one: 2, eaves: 5, ridge: 5.5 }, shed('right', 3)],
             garden: 'hedge',
@@ -622,7 +668,7 @@ export default {
           'w430755210',
           'R',
           {
-            ...plot(10.2, 36.5, 4.25),
+            ...garden(10.2, 36.5, 4.25, 2.7, { wall: northern }),
             ...gable,
             outrigger: flat('both', 2.7),
             garden: 'fence',
@@ -635,7 +681,7 @@ export default {
           'w430755205',
           'L',
           {
-            ...plot(10.2, 36.5, 4.2),
+            ...garden(10.2, 36.5, 4.2, 2.5),
             bay: { base: northern },
             outrigger: [flat('left', 3), flat('right', 4.6)],
             garden: 'open',
@@ -648,7 +694,7 @@ export default {
           'w430755199',
           'R',
           {
-            ...plot(11.8, 36.5, 4.16),
+            ...garden(11.8, 36.5, 4.16, 2.6, { wall: northern }),
             outrigger: flat('both', 4.2),
             garden: 'hedge',
             paint: '#26282a',
@@ -685,7 +731,7 @@ export default {
           'w430755184',
           'L',
           {
-            ...plot(9.5, 36.5, 4.2),
+            ...garden(9.5, 36.5, 4.2, 2.4),
             ...gable,
             outrigger: [flat('left', 1.8, 3.2), flat('right', 3.4, 3.3)],
             garden: 'fence',
@@ -698,7 +744,7 @@ export default {
           'w132630633',
           'R',
           {
-            ...plot(10.7, 36.5, 4.25, 9.8),
+            ...garden(10.7, 36.5, 4.25, 2.6, { wall: northern, right: 9.8 }),
             ...gable,
             outrigger: flat('both', 2.6),
             garden: 'privet',
@@ -724,7 +770,7 @@ export default {
           'w430755237',
           'L',
           {
-            ...plot(11.5, 36.1, 4.35),
+            ...garden(11.5, 36.1, 4.35, 3),
             loft: ['box'],
             outrigger: [flat('left', 4.3), shed('right', 5)],
             garden: 'hedge',
@@ -737,7 +783,7 @@ export default {
           'w430755235',
           'R',
           {
-            ...plot(12.6, 36, 4.35),
+            ...garden(12.6, 36, 4.35, 2.6, { wall: terrace }),
             bay: { base: orange },
             outrigger: { side: 'both', two: 3.4, one: 2, eaves: 5.2, ridge: 5.7 },
             garden: 'open',
@@ -749,7 +795,7 @@ export default {
           'w430755231',
           'L',
           {
-            ...plot(12.7, 35.9, 4.39),
+            ...garden(12.7, 35.9, 4.39, 2.2),
             ...toGround('render:#e7dfe2'),
             loft: ['box'],
             outrigger: { side: 'both', two: 3.4, one: 2, eaves: 5.4, ridge: 5.9 },
@@ -774,7 +820,7 @@ export default {
           'w430755221',
           'L',
           {
-            ...plot(12.6, 35.7, 4.35),
+            ...garden(12.6, 35.7, 4.35, 3.2, { deep: 7.6, wall: terrace }),
             ...gable,
             loft: ['box'],
             outrigger: { side: 'both', one: 5.3, low: 3.9, lowRoof: 'flat' },
