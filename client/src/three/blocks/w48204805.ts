@@ -5,7 +5,7 @@ import type { BuildingDetail } from './types'
 const row: BuildingDetail = {
   id: 'w48204805',
   name: '33 to 39 Abbey Walk, Rosa Terrace',
-  view: [1552.6,-204.5,1558,-203,3],
+  view: [1552.6, -204.5, 1558, -203, 3],
   wall: 'gault:#a59a70',
   roof: 'slate:#53565b',
   mass(k, b) {

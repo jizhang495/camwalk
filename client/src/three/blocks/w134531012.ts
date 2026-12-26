@@ -6,7 +6,7 @@ const row: BuildingDetail = {
   id: 'w134531012',
   name: '39b Abbey Walk',
   partOf: 'w48204805',
-  view: [1557.6,-180.6,1565,-182.4,3],
+  view: [1557.6, -180.6, 1565, -182.4, 3],
   wall: 'gault:#a59a70',
   roof: 'slate:#53565b',
   mass(k, b) {

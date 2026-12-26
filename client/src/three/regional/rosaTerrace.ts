@@ -17,9 +17,9 @@ import { rosa, rosaFront } from './yorkMarksPlan'
 // Measured: nine equal homes, the three stacks, eaves, ridge and the backs, from the survey of
 // 11 December 2019. Estimated: every window at the back, the depth of each room there, and the
 // doors that parked cars hide in the photo.
-const old = coat('gault:#a59a70'),
-  pale = coat('gault:#c0ae7c'),
-  fresh = coat('gault:#c9b57b'),
+const old = coat('gault:#c2b588'),
+  pale = coat('gault:#d8c794'),
+  fresh = coat('gault:#dfcb92'),
   red = coat('brick:#b4583c'),
   slates = coat('slate:#53565b'),
   white = '#eeece5',
@@ -102,7 +102,11 @@ const entry = (at: number, own: Coat, paint: string): Item => ({
   arch: 0.07,
   lining: own === fresh ? undefined : white,
   paint: (k, o) => {
-    door(k, { ...o, top: o.top - 0.04 }, { paint, frame: white, over: own === fresh ? 0 : 0.28, step: '#a49d90' })
+    door(
+      k,
+      { ...o, top: o.top - 0.04 },
+      { paint, frame: white, over: own === fresh ? 0 : 0.28, step: '#a49d90' }
+    )
     if (own === fresh) {
       // Two small lights in the upper part of the newer doors, over a letter plate
       for (const s of [-1, 1]) k.box(at + s * 0.13, o.top - 0.42, -0.046, 0.17, 0.36, 0.02, 'glass:#4a555b')
@@ -178,13 +182,20 @@ function fronts(k: Kit, s: Site, i: number) {
     wide: Kind = i > 6 ? 3 : late ? 2 : 1
   const items: Item[] = [
     entry(at(0.72), own, paint),
-    light(at(late ? 2.85 : 2.8), wide === 3 ? 1.75 : wide === 2 ? 1.25 : 0.98, wide === 3 ? 0.72 : 0.75, lower, wide, own),
-    light(at(0.72), 0.8, 3.22, upper, 1, own),
-    light(at(2.8), late ? 0.98 : 0.86, 3.22, upper, late && i > 6 ? 2 : 1, own),
+    light(
+      at(late ? 2.85 : 2.8),
+      wide === 3 ? 1.75 : wide === 2 ? 1.6 : 1.3,
+      wide === 3 ? 0.72 : 0.75,
+      lower,
+      wide,
+      own
+    ),
+    light(at(0.72), 0.86, 3.22, upper, 1, own),
+    light(at(2.8), late ? 0.98 : 0.92, 3.22, upper, late && i > 6 ? 2 : 1, own),
   ]
   side(k, s, [l, 0], [r, 0], { tops: eaves, bands: [[99, own]], items }, () => {
     courses(k, 0, home, items, lower, true)
-    courses(k, 0, home, items, upper, false)
+    courses(k, 0, home, items, upper, true)
     if (!late) return
     // Lamp in a wire guard beside each newer door
     const u = at(1.42)
@@ -210,9 +221,27 @@ const rear = (x: number, y: number, w: number, h: number): Item => ({
 function range(k: Kit, s: Site, l: number, r: number, back: number, low: number, own: Coat) {
   const [a, b] = [l - (l < 0.1 ? 0.12 : 0), r + (r > 39 ? 0.12 : 0)]
   const fall = (ridge - eaves) / mid
-  plane(k, s, slates, eaves, [a, eaves - 0.18 * fall, 0.18], [b, eaves - 0.18 * fall, 0.18], [b, ridge, -mid], [a, ridge, -mid])
+  plane(
+    k,
+    s,
+    slates,
+    eaves,
+    [a, eaves - 0.18 * fall, 0.18],
+    [b, eaves - 0.18 * fall, 0.18],
+    [b, ridge, -mid],
+    [a, ridge, -mid]
+  )
   const run = (ridge - low) / (back - mid)
-  plane(k, s, slates, low, [b, low - 0.15 * run, -back - 0.15], [a, low - 0.15 * run, -back - 0.15], [a, ridge, -mid], [b, ridge, -mid])
+  plane(
+    k,
+    s,
+    slates,
+    low,
+    [b, low - 0.15 * run, -back - 0.15],
+    [a, low - 0.15 * run, -back - 0.15],
+    [a, ridge, -mid],
+    [b, ridge, -mid]
+  )
   k.rod(a, ridge + 0.03, -mid, b, ridge + 0.03, -mid, 0.085, '#8c4a38', 6)
   eavesBoard(k, [a, 0], [b, 0], eaves, { trim: '#2b2c2f', gutter: black, out: 0.17, drop: 0.12 })
   eavesBoard(k, [b, -back], [a, -back], low, { trim: '#2b2c2f', gutter: black, out: 0.12, drop: 0.09 })
@@ -222,7 +251,12 @@ function range(k: Kit, s: Site, l: number, r: number, back: number, low: number,
     n = Math.round(w / home)
   for (let i = 0; i < n; i++) {
     const c = ((i + 0.5) * w) / n
-    windows.push(rear(c - 0.95, 3.25, 0.95, 1.35), rear(c + 0.95, 3.25, 0.85, 1.35), rear(c - 0.6, 0.12, 1.5, 2), rear(c + 1.25, 1, 0.9, 1.1))
+    windows.push(
+      rear(c - 0.95, 3.25, 0.95, 1.35),
+      rear(c + 0.95, 3.25, 0.85, 1.35),
+      rear(c - 0.6, 0.12, 1.5, 2),
+      rear(c + 1.25, 1, 0.9, 1.1)
+    )
   }
   side(k, s, [r, -back], [l, -back], { tops: low, bands, items: windows })
 }
@@ -236,12 +270,43 @@ function wing(k: Kit, s: Site, [l, r, back]: [number, number, number], own: Coat
   side(k, s, [r, -back], [l, -back], {
     tops: end,
     bands,
-    items: r - l > 3 ? [rear(1.1, 3.1, 0.8, 1.15), rear(r - l - 1.1, 3.1, 0.8, 1.15), rear(1.1, 0.95, 0.9, 1.15), rear(r - l - 1.1, 0.95, 0.9, 1.15)] : [rear((r - l) / 2, 3.1, 0.8, 1.15), rear((r - l) / 2, 0.95, 0.9, 1.15)],
+    items:
+      r - l > 3
+        ? [
+            rear(1.1, 3.1, 0.8, 1.15),
+            rear(r - l - 1.1, 3.1, 0.8, 1.15),
+            rear(1.1, 0.95, 0.9, 1.15),
+            rear(r - l - 1.1, 0.95, 0.9, 1.15),
+          ]
+        : [rear((r - l) / 2, 3.1, 0.8, 1.15), rear((r - l) / 2, 0.95, 0.9, 1.15)],
   })
   const small = [rear(d * 0.5, 0.95, 0.85, 1.15), rear(d * 0.5, 3.05, 0.6, 0.95)]
-  side(k, s, [l, -back], [l, -deep], { tops: [[0, end], [d, tall]], bands, items: l > 0.1 ? small : [] })
-  side(k, s, [r, -deep], [r, -back], { tops: [[0, tall], [d, end]], bands, items: small })
-  plane(k, s, slates, end, [r + 0.1, end - 0.02, -back - 0.12], [l - 0.1, end - 0.02, -back - 0.12], [l - 0.1, tall + 0.05, -deep + 0.6], [r + 0.1, tall + 0.05, -deep + 0.6])
+  side(k, s, [l, -back], [l, -deep], {
+    tops: [
+      [0, end],
+      [d, tall],
+    ],
+    bands,
+    items: l > 0.1 ? small : [],
+  })
+  side(k, s, [r, -deep], [r, -back], {
+    tops: [
+      [0, tall],
+      [d, end],
+    ],
+    bands,
+    items: small,
+  })
+  plane(
+    k,
+    s,
+    slates,
+    end,
+    [r + 0.1, end - 0.02, -back - 0.12],
+    [l - 0.1, end - 0.02, -back - 0.12],
+    [l - 0.1, tall + 0.05, -deep + 0.6],
+    [r + 0.1, tall + 0.05, -deep + 0.6]
+  )
   eavesBoard(k, [r, -back], [l, -back], end, { trim: '#2b2c2f', gutter: black, out: 0.1, drop: 0.06 })
 }
 
@@ -253,15 +318,27 @@ export function paintRosa(k: Kit, site: Feature) {
     k.at(0, dy, 0, 0, () => {
       for (let i = from; i < to; i++) fronts(k, s, i)
       const base = s.foot([from * home, 0], [to * home, 0])
-      for (let i = Math.max(1, from); i <= to; i++) if (i < 9 && (i > from || i === from && from === 0)) teeth(k, i * home, base)
+      for (let i = Math.max(1, from); i <= to; i++)
+        if (i < 9 && (i > from || (i === from && from === 0))) teeth(k, i * home, base)
       const [l, r] = [from * home, to * home]
       if (!from) {
         const cut = 6 * home
         range(k, s, l, cut, deep, 5.5, old)
         range(k, s, cut, r, south, 5.3, fresh)
         // The end of the deeper homes above the slope of the others
-        side(k, s, [cut, -south], [cut, -deep], { tops: [[0, 5.3], [south - deep, 5.3 + ((ridge - 5.3) * (south - deep)) / (south - mid)]], bands: [[99, fresh]] })
-        k.tri([cut, 5.5, -deep], [cut, 5.3 + ((ridge - 5.3) * (south - deep)) / (south - mid), -deep], [cut, ridge, -mid], fresh.tint)
+        side(k, s, [cut, -south], [cut, -deep], {
+          tops: [
+            [0, 5.3],
+            [south - deep, 5.3 + ((ridge - 5.3) * (south - deep)) / (south - mid)],
+          ],
+          bands: [[99, fresh]],
+        })
+        k.tri(
+          [cut, 5.5, -deep],
+          [cut, 5.3 + ((ridge - 5.3) * (south - deep)) / (south - mid), -deep],
+          [cut, ridge, -mid],
+          fresh.tint
+        )
         for (const w of rosa.wings.w48204805) wing(k, s, w, w[0] > 20 ? pale : old)
         // Boxed dormer behind the fourth and fifth homes
         const [a, b] = [4 * home + 0.1, 4 * home + 3.2]
@@ -273,14 +350,14 @@ export function paintRosa(k: Kit, site: Feature) {
         }
         gable(k, s, l, false, deep, 5.5, old)
         for (const x of [home, 3 * home, 5 * home]) {
-          stack(k, { x, z: -mid + 0.05, wide: 0.86, long: 1.35, low: 7.1, top: 9.35, pots: 0, brick: pale })
+          stack(k, { x, z: -mid + 0.68, wide: 0.9, long: 1.85, low: 6.5, top: 9.35, pots: 0, brick: pale })
           for (const t of [-1, 1])
-            for (let j = 0; j < 3; j++) {
-              const z = -mid + 0.05 + (j - 1) * 0.42
+            for (let j = 0; j < 4; j++) {
+              const z = -mid + 0.68 + (j - 1.5) * 0.44
               k.cyl(x + t * 0.21, 9.6, z, 0.105, 0.13, 0.42 + ((j + (t > 0 ? 1 : 0)) % 2) * 0.07, '#a8523a', 8)
             }
           // Red course under the oversailing bricks
-          k.box(x, 8.85, -mid + 0.05, 0.875, 0.07, 1.365, red.tint)
+          k.box(x, 8.8, -mid + 0.68, 0.915, 0.07, 1.865, red.tint)
         }
         for (const i of [3, 4]) finial(k, i * home)
       } else {
@@ -302,9 +379,21 @@ function gable(k: Kit, s: Site, x: number, right: boolean, back: number, low: nu
   const bands: [number, Coat][] = [[99, own]]
   if (right)
     side(k, s, [x, 0], [x, -back], {
-      tops: [[0, eaves], [mid, ridge], [back, low]],
+      tops: [
+        [0, eaves],
+        [mid, ridge],
+        [back, low],
+      ],
       bands,
       items: [rear(2, 3.3, 0.8, 1.3), rear(6.6, 1, 0.9, 1.15)],
     })
-  else side(k, s, [x, -back], [x, 0], { tops: [[0, low], [back - mid, ridge], [back, eaves]], bands })
+  else
+    side(k, s, [x, -back], [x, 0], {
+      tops: [
+        [0, low],
+        [back - mid, ridge],
+        [back, eaves],
+      ],
+      bands,
+    })
 }

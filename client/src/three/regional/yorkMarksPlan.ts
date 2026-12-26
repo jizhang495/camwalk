@@ -67,14 +67,15 @@ export const flats = {
   wide: 17.9,
 }
 const { front, drive, deep, long, gable, link, out, stair } = flats
-const steps = flats.towers.map(([a, b], i): Solid =>
-  quad(
-    'york-flats-stair-' + i,
-    front,
-    [(a + b) / 2 - stair.half - 0.22, (a + b) / 2 + stair.half + 0.22],
-    [-out - stair.landing - stair.run, -out],
-    1.25
-  )
+const steps = flats.towers.map(
+  ([a, b], i): Solid =>
+    quad(
+      'york-flats-stair-' + i,
+      front,
+      [(a + b) / 2 - stair.half - 0.22, (a + b) / 2 + stair.half + 0.22],
+      [-out - stair.landing - stair.run, -out],
+      1.25
+    )
 )
 /** Landing before the door of the south range, with steps down both ways along the front. */
 export const southStair = { x: 12.3, half: 0.75, reach: 2.75, out: [1.3, 2.55] as Vec2 }
@@ -131,14 +132,19 @@ export const surgeryRing: Vec2[] = (
 ).map(([u, d]) => S.at(u, d))
 /** Shrubs before the verandah: along, behind the line of the west side, and size. Seen in 2016. */
 export const surgeryShrubs: [u: number, d: number, size: number, tint: string][] = [
-  [28.4, 6.2, 1.5, '#5c7a3c'],
-  [30.2, 5.6, 1.7, '#8f9a3c'],
-  [32, 6.3, 1.4, '#4f6e37'],
-  [33.6, 5.5, 1.6, '#a3a443'],
-  [35.2, 6.3, 1.5, '#55743c'],
-  [42.4, 5.6, 1.4, '#a3a443'],
-  [44.3, 4.9, 1.5, '#5c7a3c'],
-  [46, 5.1, 1.3, '#8f9a3c'],
+  [27.6, 6.1, 1.4, '#4f6e37'],
+  [28.9, 5.4, 1.7, '#5c7a3c'],
+  [30, 6.4, 1.5, '#8f9a3c'],
+  [31.3, 5.5, 1.8, '#4f6e37'],
+  [32.5, 6.4, 1.6, '#a3a443'],
+  [33.8, 5.5, 1.8, '#5c7a3c'],
+  [35, 6.4, 1.6, '#4f6e37'],
+  [36.3, 5.5, 1.7, '#a3a443'],
+  [37.6, 6.2, 1.5, '#55743c'],
+  [42.5, 5.7, 1.6, '#a3a443'],
+  [43.8, 4.9, 1.7, '#5c7a3c'],
+  [45.1, 5.1, 1.6, '#8f9a3c'],
+  [46.4, 4.8, 1.5, '#4f6e37'],
 ]
 
 /** Walking outlines that follow the walls as they are drawn. */
@@ -173,6 +179,7 @@ export const yorkMarksSolids: Solid[] = [
   quad('york-flats-end', front, [drive[1], gable], [link, deep], 8),
   ...flats.towers.map((t, i) => quad('york-flats-tower-' + i, front, t, [-out, 0], 6)),
   ...steps,
+  quad('york-flats-pier', front, [11.63, 11.87], [-1.16, 0], 4),
   quad('york-flats-tower-2', flats.south, flats.tower, [-out, 0], 6),
   quad(
     'york-flats-stair-2',
@@ -182,8 +189,16 @@ export const yorkMarksSolids: Solid[] = [
     1.25
   ),
   ...solidLine('york-flats-rail', areaRail, 0.08, 1),
-  ...surgeryPosts.map((u, i) => quad('york-surgery-post-' + i, S.at, [u - 0.07, u + 0.07], [S.posts - 0.07, S.posts + 0.07], 2.4)),
+  ...surgeryPosts.map((u, i) =>
+    quad('york-surgery-post-' + i, S.at, [u - 0.07, u + 0.07], [S.posts - 0.07, S.posts + 0.07], 2.4)
+  ),
   ...surgeryShrubs.map(([u, d, size], i) =>
-    quad('york-surgery-shrub-' + i, S.at, [u - 0.36 * size, u + 0.36 * size], [d - 0.36 * size, d + 0.36 * size], size)
+    quad(
+      'york-surgery-shrub-' + i,
+      S.at,
+      [u - 0.36 * size, u + 0.36 * size],
+      [d - 0.36 * size, d + 0.36 * size],
+      size
+    )
   ),
 ]

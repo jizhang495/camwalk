@@ -62,7 +62,8 @@ const entrance = (x: number, w = 1.05): Item => ({
   top: 2.45,
   deep: 0.12,
   paint: (k, o) => {
-    door(k, o, { paint: dark, frame: white, over: 0.34, step: '#a49d90' })
+    door(k, o, { paint: dark, frame: white, over: 0.34, step: false })
+    k.box(o.x, o.low - 0.07, 0.03, w + 0.16, 0.16, 0.22, '#a49d90')
     soldiers(k, o.x - w / 2 - 0.05, o.x + w / 2 + 0.05, o.top, head)
   },
 })
@@ -78,7 +79,8 @@ const gates = (x: number, w: number, top = 2.75): Item => ({
       const c = o.x + (s * w) / 4
       k.box(c, o.low + h / 2, -0.11, w / 2 - 0.03, h - 0.04, 0.05, dark)
       const n = Math.round(w / 2 / 0.16)
-      for (let i = 1; i < n; i++) k.box(c - w / 4 + (i * w) / 2 / n, o.low + h / 2, -0.083, 0.012, h - 0.12, 0.006, '#121416')
+      for (let i = 1; i < n; i++)
+        k.box(c - w / 4 + (i * w) / 2 / n, o.low + h / 2, -0.083, 0.012, h - 0.12, 0.006, '#121416')
       for (const y of [0.35, h / 2, h - 0.35]) k.box(c, o.low + y, -0.078, w / 2 - 0.08, 0.14, 0.02, '#2e3338')
       k.box(o.x + s * 0.1, o.low + 1.05, -0.06, 0.035, 0.2, 0.05, '#9c9a92')
     }
@@ -103,24 +105,51 @@ function paint(k: Kit, s: Site) {
   }
   // Street range, from 28 to the low part at the corner
   const W: Vec2 = [range, 0]
-  side(k, s, [0, 0], W, {
-    tops: tall,
-    bands,
-    items: [entrance(1.05), office(2.95, 1.5), office(5.2, 1.5), entrance(7.15, 1.5), office(9.1, 1.5), gates(12.6, 2.9), ...[1.7, 4.4, 7.15, 9.9, 12.6].map((x) => window(x, 3.7))],
-  }, (w) => {
-    // Board without lettering between the storeys
-    k.box(7.15, 3.05, 0.035, 5.6, 0.42, 0.05, dark)
-    k.box(7.15, 3.29, 0.06, 5.75, 0.06, 0.12, '#33383d')
-    k.box(w / 2, tall - 0.32, 0.015, w, 0.09, 0.05, head.tint)
-    pipe(k, w - 0.22, s.grade(w - 0.2, 0.1), tall - 0.3)
-    pipe(k, 3.95, s.grade(3.95, 0.1), tall - 0.3)
-  })
+  side(
+    k,
+    s,
+    [0, 0],
+    W,
+    {
+      tops: tall,
+      bands,
+      items: [
+        entrance(1.05),
+        office(2.95, 1.5),
+        office(5.2, 1.5),
+        entrance(7.15, 1.5),
+        office(9.1, 1.5),
+        gates(12.6, 2.9),
+        ...[1.7, 4.4, 7.15, 9.9, 12.6].map((x) => window(x, 3.7)),
+      ],
+    },
+    (w) => {
+      // Board without lettering between the storeys
+      k.box(7.15, 3.05, 0.035, 5.6, 0.42, 0.05, dark)
+      k.box(7.15, 3.29, 0.06, 5.75, 0.06, 0.12, '#33383d')
+      k.box(w / 2, tall - 0.32, 0.015, w, 0.09, 0.05, head.tint)
+      pipe(k, w - 0.22, s.grade(w - 0.2, 0.1), tall - 0.3)
+      pipe(k, 3.95, s.grade(3.95, 0.1), tall - 0.3)
+    }
+  )
   coping([0, 0], W, tall)
   wall(W, [range, -back], tall, [], bands)
-  wall([range, -back], [5.6, -back], tall, [2.2, 5.2, 8.2].map((x) => window(x, 3.95, 0.95, 1.3)), bands, flat - 0.1)
+  wall(
+    [range, -back],
+    [5.6, -back],
+    tall,
+    [2.2, 5.2, 8.2].map((x) => window(x, 3.95, 0.95, 1.3)),
+    bands,
+    flat - 0.1
+  )
   wall(p[4], p[5], tall, [window(1.4, 3.7), window(3.7, 3.7), office(1.5, 1.4), entrance(3.8)], bands)
   wall(p[5], p[6], tall, [], bands)
-  flatRoof(k, [[0, 0], W, [range, -back], [0.1, -back]].map(([x, z]): Vec2 => [x, z]), tall - 0.1, felt)
+  flatRoof(
+    k,
+    [[0, 0], W, [range, -back], [0.1, -back]].map(([x, z]): Vec2 => [x, z]),
+    tall - 0.1,
+    felt
+  )
   // Yard: low walls round a flat roof with rooflights
   wall(p[0], p[1], flat + 0.15)
   wall(p[1], p[2], flat + 0.15, [office(2.4, 1.5), entrance(5.6, 1)])
@@ -145,8 +174,24 @@ function paint(k: Kit, s: Site) {
     side(k, own, [0, 0], [from, 0], { tops: flat + 0.2, bands: plain, items: [gates(2.15, 3)] })
     k.box(from / 2, flat + 0.23, -0.1, from, 0.07, 0.32, stone)
     side(k, own, [from, 0], [long, 0], { tops: eaves, bands: plain, items: [1.3, 3.8, 6.3, 8.8].map((x): Item => ({ ...office(x, 1.5), low: 1.5, top: 2.75, paint: (k, o) => { lights(k, o, { frame: dark, parts: 2 }); soldiers(k, o.x - 0.8, o.x + 0.8, o.top, head); sill(k, o, stone) } })) }) // prettier-ignore
-    side(k, own, [from, -deep], [from, 0], { tops: [[0, eaves], [deep / 2, ridge], [deep, eaves]], bands: plain, base: flat - 0.1 })
-    side(k, own, [long, 0], [long, -deep], { tops: [[0, eaves], [deep / 2, ridge], [deep, eaves]], bands: plain, base: flat - 0.1 })
+    side(k, own, [from, -deep], [from, 0], {
+      tops: [
+        [0, eaves],
+        [deep / 2, ridge],
+        [deep, eaves],
+      ],
+      bands: plain,
+      base: flat - 0.1,
+    })
+    side(k, own, [long, 0], [long, -deep], {
+      tops: [
+        [0, eaves],
+        [deep / 2, ridge],
+        [deep, eaves],
+      ],
+      bands: plain,
+      base: flat - 0.1,
+    })
     side(k, own, [long, -deep], [from, -deep], { tops: eaves, bands: plain, base: flat - 0.1 })
     const rise = (ridge - eaves) / (deep / 2)
     for (const t of [0, 1]) {
@@ -157,7 +202,13 @@ function paint(k: Kit, s: Site) {
         [long + 0.08, deep / 2],
         [from - 0.12, deep / 2],
       ]
-      plane(k, own, slates, eaves, ...line.map(([x, d]): [number, number, number] => [x, eaves + d * rise, z(d)]))
+      plane(
+        k,
+        own,
+        slates,
+        eaves,
+        ...line.map(([x, d]): [number, number, number] => [x, eaves + d * rise, z(d)])
+      )
     }
     k.rod(from - 0.12, ridge + 0.03, -deep / 2, long + 0.08, ridge + 0.03, -deep / 2, 0.09, '#5e5f62', 6)
     eavesBoard(k, [from, 0], [long, 0], eaves, { trim: white, gutter: dark, out: 0.16, drop: 0.09 })
