@@ -121,6 +121,15 @@ test('Railings, walls and hedge leave the footway, the mapped ways and the grave
   ] as Vec2[])
     assert.ok(streetClear(...at(x, z), 0.33), `${x}, ${z}`)
   assert.ok(!streetClear(...at(5, 4.2), 0.2))
+  // The paved strip before 7A is open up to its front and round its canted corner.
+  const strip = frontFrame(site(sevenA.id).points, 5)
+  for (const [u, v] of [
+    [1, -0.1],
+    [6, -0.1],
+    [7.1, -0.4],
+  ] as Vec2[])
+    assert.ok(streetClear(...strip(u, v), 0.3), `7A at ${u}`)
+  for (const u of [1, 6]) assert.ok(!streetClear(...strip(u, -0.6), 0), `7A front at ${u}`)
   // The houses behind railings stand inside the line that stops a walker.
   assert.ok(setBack.rail < setBack.terrace - 0.8)
 })

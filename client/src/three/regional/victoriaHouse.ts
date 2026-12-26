@@ -166,8 +166,8 @@ export function victoriaHouse(k: Kit, site: Feature) {
       ])
       saddle(k, l, r, roof)
       // Stacks in and behind the east party wall.
-      stack(k, r - 0.36, -3.3, 0.72, 1.9, 9.2, 12.9, gault, 'bb', 0.5)
-      behind(k, -left / 2 - w / 2, base)
+      stack(k, r - 0.38, -3.3, 0.72, 1.9, 9.2, 12.9, gault, 'bb', 0.5)
+      behind(k, -left - w / 2, base)
     })
   })
   return true

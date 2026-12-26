@@ -27,7 +27,7 @@ function top(model: BuildingDetail) {
   const k = new Kit('building')
   let y = 0,
     triangles = 0
-  const { tri, box } = k
+  const { tri, box, cyl } = k
   k.tri = (...args) => {
     triangles++
     for (const p of args.slice(0, 3) as number[][]) {
@@ -36,7 +36,12 @@ function top(model: BuildingDetail) {
     }
     tri.apply(k, args)
   }
+  k.cyl = (...args) => {
+    triangles += 4 * (args[7] ?? 12)
+    cyl.apply(k, args)
+  }
   k.box = (...args) => {
+    triangles += 12
     assert.ok(
       args.slice(0, 6).every((n) => Number.isFinite(n)),
       model.id
@@ -51,8 +56,8 @@ function top(model: BuildingDetail) {
 
 test('The Emmanuel College buildings on Parker Street keep their heights and cost', () => {
   for (const [model, low, high, most] of [
-    [hostel, 15.5, 16.6, 30_000],
-    [house, 14.4, 15.6, 30_000],
+    [hostel, 15.5, 16.6, 60_000],
+    [house, 14.4, 15.6, 32_000],
     [range, 6.4, 7, 6_000],
     [gardens, 3.3, 3.8, 3_000],
   ] as const) {

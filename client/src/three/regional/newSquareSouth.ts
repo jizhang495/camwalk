@@ -426,7 +426,6 @@ export function newSquareSouth(k: Kit, site: Feature) {
   return true
 }
 
-/** Two lock-ups under one flat roof behind the yards. */
 /** Small brick store with a flat roof at the west end of the lock-ups. */
 function brickStore(k: Kit, base: number) {
   const { l, r, front, back, high } = store,
@@ -439,6 +438,7 @@ function brickStore(k: Kit, base: number) {
   k.box((l + r) / 2, high + 0.03, (front + back) / 2, r - l + 0.12, 0.09, front - back + 0.12, '#6d6c69')
 }
 
+/** Three lock-ups under one flat roof behind the yards. */
 export function elmStreetGarage(k: Kit, site: Feature) {
   onFront(k, site, 3, (w, base, grade) => {
     const deep = 3.53,

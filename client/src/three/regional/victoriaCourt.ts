@@ -236,7 +236,8 @@ function innerCourt(k: Kit, W: number, foot: number) {
   for (const side of both) {
     const line = bow(side)
     for (let i = 1; i < line.length; i++) {
-      const [a, b]: Spot[] = side > 0 ? [line[i - 1], line[i]] : [line[i], line[i - 1]]
+      // Left to right as seen from the court.
+      const [a, b]: Spot[] = side < 0 ? [line[i - 1], line[i]] : [line[i], line[i - 1]]
       wall(k, W, a, b, (w) => {
         const door = i % 2 === 0
         const lights: Light[] =
@@ -373,7 +374,7 @@ export function christsCourt(k: Kit, site: Feature) {
         // Brick up to the slope behind the level head of the curved wall.
         const a = Math.max(8, fall(d)),
           b = Math.max(8, fall(e))
-        const q: [Spot, Spot, number, number] = side > 0 ? [[s, d], [t, e], a, b] : [[t, e], [s, d], b, a]
+        const q: [Spot, Spot, number, number] = side < 0 ? [[s, d], [t, e], a, b] : [[t, e], [s, d], b, a]
         wall(k, W, q[0], q[1], (w) =>
           sheet(k, [-w / 2, 8, 0], [w / 2, 8, 0], [w / 2, q[3], 0], [-w / 2, q[2], 0], buff)
         )

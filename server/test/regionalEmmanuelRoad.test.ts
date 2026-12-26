@@ -11,7 +11,7 @@ import creeper from '../../client/src/three/blocks/w172396399'
 import pavilion from '../../client/src/three/blocks/w172397102'
 import orchard from '../../client/src/three/blocks/w172397104'
 import { Kit } from '../../client/src/three/kit'
-import { emmanuelRoadSolids } from '../../client/src/three/regional/emmanuelRoadPlan'
+import { cornerFront, emmanuelRoadSolids } from '../../client/src/three/regional/emmanuelRoadPlan'
 import { regionalWalls } from '../../client/src/three/regional/regionalWalls'
 import { nearest, roadWidth, streetClear } from '../../client/src/three/streetPlan'
 
@@ -114,7 +114,7 @@ test('Garden walls keep the pavements and the way behind the terrace open', () =
   )
   for (const s of emmanuelRoadSolids) {
     // The mapped end wall of No. 7 stands close to the middle of Victoria Street.
-    if (s.id === 'emmanuel-road-lean-to') continue
+    if (s.id.startsWith('emmanuel-road-lean-to')) continue
     const gap = Math.min(
       ...streets.flatMap((r) =>
         r.points.slice(1).map((q, i) => Math.sqrt(nearest(...s.centre, r.points[i], q)) - roadWidth(r) / 2)
@@ -127,6 +127,19 @@ test('Garden walls keep the pavements and the way behind the terrace open', () =
     assert.ok(regionalWalls.includes(s), s.id)
     assert.ok(s.height > 0.6 && !streetClear(...s.centre, 0), s.id)
   }
+  // The paved wedge before the flat front of Nos 1 and 2 is open, and that front is not.
+  const [a, b] = cornerFront(site('w171463863').points),
+    [x, z] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2],
+    w = Math.hypot(b[0] - a[0], b[1] - a[1])
+  for (const [out, open] of [
+    [0.4, true],
+    [-0.4, false],
+  ] as const)
+    assert.equal(
+      streetClear(x + ((a[1] - b[1]) * out) / w, z + ((b[0] - a[0]) * out) / w, 0.33),
+      open,
+      `${out}`
+    )
   // A walker cannot step through the blue gates or the wall of No. 14.
   for (const id of ['thirteen-0', 'thirteen-2', 'fourteen-4']) {
     const s = emmanuelRoadSolids.find((v) => v.id.startsWith('emmanuel-road-' + id))!

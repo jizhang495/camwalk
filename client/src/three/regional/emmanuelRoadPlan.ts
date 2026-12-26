@@ -12,7 +12,7 @@ export type WallPart = {
   from: number
   to: number
   height: number
-  kind: 'gault' | 'low' | 'white' | 'pier' | 'blue' | 'green' | 'brown' | 'arch' | 'garage'
+  kind: 'gault' | 'low' | 'white' | 'pier' | 'blue' | 'green' | 'brown' | 'arch'
 }
 export type WallLine = { id: string; host: string; a: Vec2; b: Vec2; depth: number; parts: WallPart[] }
 
@@ -96,6 +96,8 @@ export const emmanuelRoadWalls: WallLine[] = [
 export const garage = { from: 5.6, to: 11.2, deep: 5, high: 2.45 }
 /** White lean-to at the back of No. 7, in the frame of the Victoria Street front. */
 export const leanTo = { wide: 2.75, deep: 4.3, high: 7.35, low: 5 }
+/** White wall that continues its front, with its face this far behind that of No. 7. */
+export const leanToWall = { long: 1, high: 1.35, depth: 0.3, back: 0.11 }
 /** Two-storey bay of No. 18, from the party wall with No. 19. */
 export const bay = { from: 0.12, to: 2.62, out: 0.7, cant: 0.5 }
 
@@ -103,6 +105,16 @@ export const along = ([x, z]: Vec2, [u, v]: Vec2, t: number, r = 0): Vec2 => {
   const w = Math.hypot(u - x, v - z)
   return [x + ((u - x) * t - (v - z) * r) / w, z + ((v - z) * t + (u - x) * r) / w]
 }
+/** The flat front of 1 and 2, between two points on the bent outline. The wedge before it is paved. */
+export const cornerFront = (p: Vec2[]): [Vec2, Vec2] => [along(p[8], p[9], 1.7), along(p[9], p[10], 7.2)]
+/** The red extension beside it turns into Parker Street on a curve. */
+export function cornerCurve(p: Vec2[]): Vec2[] {
+  const mix = (a: Vec2, b: Vec2, t: number): Vec2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+  const [a, b] = [along(p[10], p[9], 1.5), along(p[10], p[0], 1.5)]
+  return Array.from({ length: 7 }, (_, i) => mix(mix(a, p[10], i / 6), mix(p[10], b, i / 6), i / 6))
+}
+/** The outline of 1 and 2 for walkers, along that front and that curve. */
+export const oneAndTwoRing = (p: Vec2[]): Vec2[] => [...p.slice(0, 9), ...cornerFront(p), ...cornerCurve(p)]
 const turn = ([x, z]: Vec2, [u, v]: Vec2) => Math.atan2(z - v, u - x)
 
 function solids(): Solid[] {
@@ -146,6 +158,15 @@ function solids(): Solid[] {
       leanTo.wide,
       leanTo.deep,
       leanTo.low
+    ),
+    solidBox(
+      'emmanuel-road-lean-to-wall',
+      frameAt(e, turn(s, e)),
+      leanTo.wide + leanToWall.long / 2,
+      -leanToWall.back - leanToWall.depth / 2,
+      leanToWall.long,
+      leanToWall.depth,
+      leanToWall.high
     ),
     solidBox(
       'emmanuel-road-bay',

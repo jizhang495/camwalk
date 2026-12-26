@@ -47,7 +47,7 @@ export const vent = emmanuel.at(39.6, offsetAt(backs.park, 39.6) + 0.34)
 export const timberFence = edge(emmanuel, backs.park, 6, 97),
   ironLine = edge(emmanuel, backs.park, 97, 195.6)
 
-// Three bicycles at the downpipe of 10: https://www.geograph.org.uk/photo/4973755.
+// Two of the three bicycles at the downpipe of 10: https://www.geograph.org.uk/photo/4973755.
 const wall = (s: number, out: number): Vec2 => emmanuel.at(s, -5.95 - (s - 99.3) * 0.0093 + out)
 export const bikes: Thing[] = [
   { at: wall(121.2, 0.34), yaw: emmanuel.yaw(121) + 0.06, kind: 4 },

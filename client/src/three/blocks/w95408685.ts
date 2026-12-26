@@ -32,9 +32,7 @@ const wallBrick = 'brick:#cdb7c4',
   frame = '#dcd8cc'
 const slates = coat('slate:#6f7276')
 // U and V are those of the Hostel: along the street from its east end, and back.
-const W = -3.15,
-  E = -10.36,
-  N = 2.75,
+const N = 2.75,
   S = 38.1,
   /** Front of the two-storey part, and the foot of the slope before it. */
   tall = 14.2,
@@ -44,15 +42,19 @@ const eaves = 6.05,
   ridge = 6.62,
   street = 3.15
 const both = [-1, 1]
+// The side walls keep to the mapped lines, which leave the square and fit the 2022 surface.
+/** Wall beside the drive. */
+const west = (v: number) => -3.67 + ((v - 2.7) * 0.76) / 35.4
+const east = (v: number) => -10.39 + ((v - 2.8) * 0.32) / 35.4
 const roofAt = (v: number) =>
   v < low ? foot : Math.min(eaves, foot + ((v - low) * (eaves - foot)) / (tall - low))
 
 /** Side wall between two depths, cut to the slope of the roof. */
-function flank(k: Kit, u: number, v0: number, v1: number, base: number, windows: UV[], doors: number[]) {
-  const south = u === W
+function flank(k: Kit, south: boolean, v0: number, v1: number, base: number, windows: UV[], doors: number[]) {
+  const u = (v: number) => (south ? west(v) : east(v))
   const ends: [UV, UV] = [
-    [u, v0],
-    [u, v1],
+    [u(v0), v0],
+    [u(v1), v1],
   ]
   if (!south) ends.reverse()
   run(k, ...ends, (w) => {
@@ -105,16 +107,16 @@ function streetWall(k: Kit, base: number) {
   const height = street
   for (const [a, b] of [
     [
-      [E, low],
-      [E, N],
+      [east(low), low],
+      [east(N), N],
     ],
     [
-      [E, N],
-      [W - 0.6, N],
+      [east(N), N],
+      [west(N), N],
     ],
     [
-      [W - 0.6, N],
-      [W, low],
+      [west(N), N],
+      [west(low), low],
     ],
   ] as [UV, UV][])
     run(k, a, b, (w) => {
@@ -135,9 +137,9 @@ function mass(k: Kit, site: Feature) {
     base = Math.min(
       ...(
         [
-          [E, N, W, N],
-          [E, N, E, S],
-          [W, N, W, S],
+          [east(N), N, west(N), N],
+          [east(N), N, east(S), S],
+          [west(N), N, west(S), S],
           [-14.8, 18.2, -14.8, 23.4],
         ] as const
       ).map(([a, b, c, d]) => wallProfile(hostel.at(a, b), hostel.at(c, d), level, -0.12).base)
@@ -149,9 +151,9 @@ function mass(k: Kit, site: Feature) {
       ...upper.map((v): UV => [v, 3.95]),
       ...upper.filter((v) => !skip.includes(v)).map((v): UV => [v, 1.15]),
     ]
-    flank(k, W, low, S, base, [...rows([24.4]), [11.6, 1.15]], [24.4])
-    flank(k, E, low, S, base, rows([21]), [])
-    run(k, [W, S], [E, S], (w) => {
+    flank(k, true, low, S, base, [...rows([24.4]), [11.6, 1.15]], [24.4])
+    flank(k, false, low, S, base, rows([21]), [])
+    run(k, [west(S), S], [east(S), S], (w) => {
       const holes = [1.9, 5.3].flatMap((u) => [hole(u, 1.15, 1.15, 2.45), hole(u, 1.15, 3.95, 5.25)])
       brickFace(k, 0, w, base, eaves, body, holes, reveal)
       for (const o of holes) {
@@ -167,18 +169,29 @@ function mass(k: Kit, site: Feature) {
         points.map(([u, v, y]): Point => [u, y, -v]),
         slates
       )
-    k.box((W + E) / 2, foot - 0.08, -(N + 0.3 + low) / 2, W - E - 0.4, 0.1, low - N - 0.3, darkLead)
+    k.box(
+      (west(N) + east(N)) / 2,
+      foot - 0.08,
+      -(N + 0.3 + low) / 2,
+      west(N) - east(N) - 0.4,
+      0.1,
+      low - N - 0.3,
+      darkLead
+    )
     plane([
-      [E - 0.1, low, roofAt(low)],
-      [W + 0.1, low, roofAt(low)],
-      [W + 0.1, tall, eaves],
-      [E - 0.1, tall, eaves],
+      [east(low) - 0.1, low, roofAt(low)],
+      [west(low) + 0.1, low, roofAt(low)],
+      [west(tall) + 0.1, tall, eaves],
+      [east(tall) - 0.1, tall, eaves],
     ])
-    const mid = (W + E) / 2
-    for (const u of [E - 0.12, W + 0.12])
+    const mid = (west(N) + east(N)) / 2
+    for (const [u, t] of [
+      [east(tall) - 0.12, east(S) - 0.12],
+      [west(tall) + 0.12, west(S) + 0.12],
+    ])
       plane([
         [u, tall, eaves],
-        [u, S + 0.12, eaves],
+        [t, S + 0.12, eaves],
         [mid, S - 3, ridge],
         [mid, tall + 2.4, ridge],
       ])
@@ -187,15 +200,15 @@ function mass(k: Kit, site: Feature) {
       [S + 0.12, S - 3],
     ])
       plane([
-        [E - 0.12, v, eaves],
-        [W + 0.12, v, eaves],
+        [east(v) - 0.12, v, eaves],
+        [west(v) + 0.12, v, eaves],
         [mid, r, ridge],
       ])
     k.box(mid, ridge + 0.02, -(tall + S - 0.6) / 2, 0.24, 0.09, S - tall - 5.4, '#6b6d6f')
     // Low annexe on the far side.
     const annexe: [UV, UV][] = [
       [
-        [E, 23.4],
+        [east(23.4), 23.4],
         [-14.8, 23.4],
       ],
       [
@@ -204,7 +217,7 @@ function mass(k: Kit, site: Feature) {
       ],
       [
         [-14.8, 18.2],
-        [E, 18.2],
+        [east(18.2), 18.2],
       ],
     ]
     for (const [a, b] of annexe)
@@ -212,14 +225,14 @@ function mass(k: Kit, site: Feature) {
         brickFace(k, 0, w, base, 2.62, body)
         k.box(w / 2, 2.66, -0.06, w + 0.1, 0.1, 0.26, darkLead)
       })
-    k.box((E - 14.8) / 2, 2.62, -20.8, 4.4, 0.08, 5.1, darkLead)
+    k.box((east(20.8) - 14.8) / 2, 2.62, -20.8, east(20.8) + 14.75, 0.08, 5.1, darkLead)
     if (k.scope === 'district')
       // Paving from the mapped footway back to the wall and the setts of the gate.
       terrain(k, () =>
         k.convexGround(
           [
-            [E, -N],
-            [E, -0.4],
+            [east(N), -N],
+            [east(N), -0.4],
             [-3.72, -0.4],
             [-3.72, -N],
           ],

@@ -13,7 +13,9 @@ import { timberId, timberJetty, timberRing } from './bridgeRowPlan'
 import { economicsCeilings } from './economicsPlan'
 import { boatRings } from './kimberleyBoatsPlan'
 import { kimberleyRings } from './kimberleyCorners'
+import { oneAndTwoRing } from './emmanuelRoadPlan'
 import { hostel, hostelWidth, house, houseWidth, railedRing } from './parkerCollegePlan'
+import { sevenARing } from './parkerPlan'
 import { davyRings } from './davyPlan'
 import { storeyRings } from './storeyPlan'
 import { corrieRings } from './corriePlan'
@@ -64,6 +66,9 @@ if (lab.length === 10)
 // The street fronts of two Emmanuel College buildings stand behind railings.
 openRings.set('w161131065', railedRing(points('w161131065'), hostel, hostelWidth))
 openRings.set('w161131061', railedRing(points('w161131061'), house, houseWidth))
+// 1 and 2 Emmanuel Road and 7A Parker Street stand behind a paved strip inside their outlines.
+openRings.set('w171463863', oneAndTwoRing(points('w171463863')))
+openRings.set('w171463868', sevenARing(points('w171463868')))
 // The corner shop and 17 Aylestone Road stand beside the place where the map has them.
 for (const [id, ring] of kimberleyRings) openRings.set(id, ring)
 // The boathouses and houses below Banhams Close stand square to their own fronts.

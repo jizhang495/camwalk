@@ -384,8 +384,9 @@ export function flight(
   for (let i = 0; i < steps; i++) {
     const y = top - (i * top) / steps
     const z = -back + (i + 0.5) * tread
-    k.box(x, (y + base) / 2, z, w, y - base, tread + 0.002, tint)
-    k.box(x, y - 0.025, z + 0.02, w + 0.03, 0.05, tread + 0.02, lighter(tint, 0.08))
+    // The nosing is the whole tread. It starts under the next step, and the body ends inside it.
+    k.box(x, (y - 0.02 + base) / 2, z, w, y - 0.02 - base, tread + 0.002, tint)
+    k.box(x, y - 0.025, z + 0.01, w + 0.03, 0.05, tread + 0.04, lighter(tint, 0.08))
   }
 }
 

@@ -17,6 +17,7 @@ import {
   slates,
   type Light,
 } from '../regional/emmanuelRoadSouth'
+import { cornerCurve, cornerFront } from '../regional/emmanuelRoadPlan'
 import { pots, shaft } from '../regional/jesusLaneHouses'
 import { pave } from '../regional/placeParts'
 import { offsetRing } from '../regional/unitarianParts'
@@ -51,14 +52,11 @@ const toward = (a: Vec2, b: Vec2, d: number) => mix(a, b, d / Math.hypot(b[0] - 
 
 /** Corners of the three-storey block, the link and the two lower parts. */
 export function cornerPlan(p: Vec2[]) {
-  const north = toward(p[8], p[9], 1.7),
-    south = toward(p[9], p[10], 7.2)
+  const [north, south] = cornerFront(p)
   const square: Vec2 = [south[0] + (south[1] - north[1]), south[1] - (south[0] - north[0])]
   const east = meet(south, square, p[5], p[4])
   const block: Vec2[] = [north, south, east, p[5], p[6], p[7]]
-  // The red extension turns into Parker Street on a curve.
-  const [a, b] = [toward(p[10], south, 1.5), toward(p[10], p[0], 1.5)]
-  const curve = Array.from({ length: 7 }, (_, i) => mix(mix(a, p[10], i / 6), mix(p[10], b, i / 6), i / 6))
+  const curve = cornerCurve(p)
   const inner = meet(south, east, p[0], p[1])
   const red: Vec2[] = [south, ...curve, p[0], p[1], inner]
   const rear: Vec2[] = [p[1], p[2], p[3], p[4], east, inner]

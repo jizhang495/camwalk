@@ -37,7 +37,7 @@ import {
   wing,
   yellow,
 } from './parkerParts'
-import { setBack } from './parkerPlan'
+import { cantedCorner, setBack } from './parkerPlan'
 import { slope } from './wesleyCourt'
 
 // 7, 7A, 8 and 9 to 13 Parker Street, about 1840 to 1850.
@@ -199,7 +199,7 @@ export function parkerSevenA(k: Kit, site: Feature) {
       top = 5.95,
       crest = 7.65,
       z = -step,
-      cut = 1.15,
+      cut = cantedCorner,
       turn = w - cut
     const foot = grade(1.95, 0) + 0.12
     floor(

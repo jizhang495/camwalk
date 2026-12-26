@@ -89,7 +89,7 @@ export function hipped(k: Kit, ring: Vec2[], eaves: number, { a, b, y }: Ridge, 
   roll(eave[3], q)
 }
 
-/** Six flush panels or four, with a letter plate and a knob. */
+/** A door of upright boards with dark joints. */
 export function boards(k: Kit, x: number, floor: number, w: number, h: number, z: number, tint: string) {
   k.box(x, floor + h / 2, z, w, h, 0.05, tint)
   const n = Math.max(3, Math.round(w / 0.16))

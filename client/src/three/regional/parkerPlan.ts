@@ -19,6 +19,19 @@ export function frontFrame(points: Vec2[], edge: number): Frame {
  * railings that follow it. The 2022 height survey shows the same steps.
  */
 export const setBack = { passage: 0.5, terrace: 1.15, rail: 0.14 }
+/** Width of the canted corner of 7A, which leads back to the front of No 8. */
+export const cantedCorner = 1.15
+/** Outline of 7A for walkers: its front, its canted corner, then the mapped sides and back. */
+export function sevenARing(points: Vec2[]): Vec2[] {
+  const at = frontFrame(points, 5),
+    w = length(points[5], points[0])
+  return [
+    at(w, -setBack.terrace),
+    ...points.slice(1, 5),
+    at(0, -setBack.passage),
+    at(w - cantedCorner, -setBack.passage),
+  ]
+}
 
 /** East Court. Its wall stands back too, but its railings stand out from the line. */
 export const court = { id: 'w161131047', edge: 1, wall: 1, rail: 0.45, high: 1.3 }

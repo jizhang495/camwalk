@@ -9,6 +9,7 @@ import victoria from '../../client/src/three/blocks/w145168174'
 import peel from '../../client/src/three/blocks/w145169065'
 import { Kit } from '../../client/src/three/kit'
 import {
+  bow,
   court,
   courtFloor,
   frontAt,
@@ -18,7 +19,7 @@ import {
   southLines,
   victoriaSolids,
 } from '../../client/src/three/regional/victoriaPlan'
-import { occupies, streetClear } from '../../client/src/three/streetPlan'
+import { nearest, occupies, streetClear } from '../../client/src/three/streetPlan'
 
 const along = (a: Vec2, b: Vec2, step = 0.25) => {
   const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / step)
@@ -65,6 +66,31 @@ test('A walker can cross Christ’s Court from the street to the yard, but not i
   for (const s of [1, 4, 12, 15]) assert.ok(!streetClear(...inCourt(s, -court.rail), 0.05), `railing at ${s}`)
   // The railings leave the footway free.
   for (let s = 0.5; s < 16; s += 0.5) assert.ok(streetClear(...inCourt(s, -2.2), 0.33), `footway at ${s}`)
+})
+
+test('The rounded ends of Christ’s Court face the court', () => {
+  const k = new Kit('building')
+  assert.ok(christs.mass!(k, region.buildings.find((f) => f.id === christs.id)!))
+  const middle = (court.front + court.back) / 2,
+    [x, z] = inCourt(court.void.s, middle),
+    curve = [-1, 1].flatMap((side) => {
+      const line = bow(side as -1 | 1).map(([s, d]) => inCourt(s, d))
+      return line.slice(1).map((b, i): [Vec2, Vec2] => [line[i], b])
+    })
+  let area = 0
+  type Faces = Map<string, { count: number; positions: Float64Array }>
+  for (const { count, positions: p } of (k as unknown as { faces: Faces }).faces.values())
+    for (let i = 0; i < count * 9; i += 9) {
+      const on = curve.some(([a, b]) =>
+        [0, 3, 6].every((j) => nearest(p[i + j], p[i + j + 2], a, b) < 0.02 ** 2)
+      )
+      if (!on) continue
+      const [ux, uy, uz, vx, vy, vz] = [3, 4, 5, 6, 7, 8].map((j) => p[i + j] - p[i + (j % 3)])
+      const [nx, nz] = [uy * vz - uz * vy, ux * vy - uy * vx]
+      assert.ok(nx * (x - p[i]) + nz * (z - p[i + 2]) >= 0, `${p[i].toFixed(1)}, ${p[i + 2].toFixed(1)}`)
+      area += Math.hypot(nx, nz) / 2
+    }
+  assert.ok(area > 60, `${area.toFixed(1)} m2`)
 })
 
 test('Yard wings and railings keep clear of every mapped way', () => {

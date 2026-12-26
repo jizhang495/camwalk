@@ -165,8 +165,16 @@ export function dormer(k: Kit, x: number, w: number, lights: number, head: Head)
   for (const s of both) {
     k.box(x + s * (b / 2 - 0.07), (eaves + shoulder) / 2, 0.02, 0.14, shoulder - eaves, 0.07, moulded)
     k.box(x + s * (b / 2 + 0.01), shoulder - 0.07, 0.05, 0.16, 0.16, 0.18, moulded)
-    // Cheeks reach back to the upper slope of the roof.
-    k.box(x + s * (b / 2 - 0.03), (eaves + shoulder) / 2, -0.8, 0.06, shoulder - eaves, 1.6, darkLead)
+    // Cheeks reach back to the upper slope of the roof, and end just under the lead.
+    k.box(
+      x + s * (b / 2 - 0.03),
+      (eaves + shoulder) / 2 - 0.006,
+      -0.8,
+      0.06,
+      shoulder - eaves - 0.012,
+      1.6,
+      darkLead
+    )
     // Lead dressed over the edge of the brickwork.
     k.box(x + s * (b / 2 + 0.01), (eaves + shoulder) / 2, -0.12, 0.03, shoulder - eaves - 0.16, 0.12, lead)
   }
@@ -408,7 +416,15 @@ export function roundGable(k: Kit, x: number, slope: (y: number) => number) {
   for (const s of both) {
     k.box(x + s * (r - 0.13), (high + spring) / 2, 0.03, 0.26, spring - high, 0.1, moulded)
     const back = slope(spring) - 0.2
-    k.box(x + s * (r - 0.03), (high + spring) / 2, back / 2 - 0.02, 0.06, spring - high, -back, darkLead)
+    k.box(
+      x + s * (r - 0.03),
+      (high + spring) / 2 - 0.006,
+      back / 2 - 0.02,
+      0.06,
+      spring - high - 0.012,
+      -back,
+      darkLead
+    )
     // Low scrolls ease the gable into the cornice.
     k.box(x + s * (r + 0.16), high + 0.22, -0.05, 0.32, 0.42, 0.24, moulded)
     k.cyl(x + s * (r + 0.2), high + 0.44, -0.05, 0.16, 0.16, 0.26, moulded, 10, Math.PI / 2)

@@ -24,7 +24,7 @@ import {
   white,
   pavedFoot,
 } from '../regional/emmanuelRoadParts'
-import { emmanuelRoadWalls, garage, leanTo } from '../regional/emmanuelRoadPlan'
+import { emmanuelRoadWalls, garage, leanTo, leanToWall } from '../regional/emmanuelRoadPlan'
 import { elevation, masonry, opening, panel, sheet, type Opening, type Point } from './botolphMasonry'
 import type { BuildingDetail } from './types'
 
@@ -421,7 +421,8 @@ function leanToWing(k: Kit, w: number, base: number) {
       0,
       -Math.atan2(rise, wide)
     )
-    k.box(r + 0.5, (1.35 + base) / 2, -0.2, 1, 1.35 - base, 0.3, white)
+    const { long, high: top, depth, back } = leanToWall
+    k.box(r + long / 2, (top + base) / 2, 0.06 - back - depth / 2, long, top - base, depth, white)
     k.box(l + 1.1, 1.72, 0.02, 0.42, 0.2, 0.02, '#c9bfa9')
   })
 }
