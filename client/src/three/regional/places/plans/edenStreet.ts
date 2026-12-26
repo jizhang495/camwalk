@@ -40,9 +40,13 @@ export const kerbs: Record<-1 | 1, Edge> = {
     [27.7, 1.25, 2.32],
     [28.6, 1.4, 2.6],
     [57, 1.3, 2.4],
-    [69.3, 1.2, 2.3],
-    [69.7, 1.6, 3.3],
-    [108, 2.1, 3.5],
+    [69.25, 1.2, 2.3],
+    // past the corner of the white house: to its door, then to the front gardens
+    [69.3, 1.21, 4.9],
+    [70.7, 1.36, 4.9],
+    [70.75, 1.36, 3.6],
+    [73.5, 1.65, 3.6],
+    [108, 2.1, 3.6],
     [122, 2.75, 4.43],
     [160.7, 2.75, 4.43],
   ],
@@ -104,8 +108,9 @@ export const lane = {
     ...doubled(reach.slice(1), (s) => gardens(s) - 0.4),
   ],
 }
-/** Pavement in front of 50 to 52, which stand farther back than the kerbs reach. */
+/** Pavement in front of 50 to 52, which stand farther back than the kerbs reach, and along the wall with the door of the white house. */
 export const frontage: Vec2[][] = [
+  [on(69, 2.2).at, on(69.5, 2.2).at, on(69.5, 4.9).at, on(69, 4.9).at],
   [on(122.6, 4.3).at, on(141.2, 4.3).at, [897.6, -248.1], [894.7, -243.7], [893.8, -240], [892.6, -240.4], [890.4, -233]],
 ]
 

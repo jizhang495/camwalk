@@ -22,6 +22,31 @@ export function onHillsApproach(f: Feature, index: number) {
 // Extra intersections on skew or divided roads come from the offline
 // tools/terrain/footway-gaps.ts projection, in decimetres along each side.
 const extra: Record<string, number[][]> = gaps
+// The kerbs of De Freville Avenue and its side streets turn rounded corners (places/defrevilleStreets.ts).
+// Both footways stay low up to the end of each curve, or the square corner would stand above the road.
+// In decimetres too, on the left and right of the way.
+const rounded: Record<string, [number[], number[]] | undefined> = {
+  w513368397: [
+    [678, 799, 1714, 1828, 2765, 2886],
+    [683, 808, 2765, 2886],
+  ],
+  w3994648: [
+    [0, 66],
+    [0, 66],
+  ],
+  w42737811: [
+    [2071, 2132],
+    [2057, 2132],
+  ],
+  w3994649: [
+    [0, 66],
+    [0, 66],
+  ],
+  w3994643: [
+    [1822, 1954],
+    [1822, 1954],
+  ],
+}
 function stationsAt(cuts: number[], extra: number[] = []) {
   const openings = cuts.map((s) => [s - clearance, s + clearance])
   for (let i = 0; i < extra.length; i += 2) openings.push([extra[i] / 10, extra[i + 1] / 10])
@@ -38,9 +63,10 @@ function stationsAt(cuts: number[], extra: number[] = []) {
 }
 const bands = new Map<Feature, number[][]>()
 for (const [f, { cuts }] of profiles) {
-  const [l, r] = extra[f.id] ?? []
+  const curves = rounded[f.id]
+  const [l, r] = [0, 1].map((side) => [...(extra[f.id]?.[side] ?? []), ...(curves?.[side] ?? [])])
   const left = stationsAt(cuts, l)
-  bands.set(f, [left, l?.length || r?.length ? stationsAt(cuts, r) : left])
+  bands.set(f, [left, l.length || r.length ? stationsAt(cuts, r) : left])
 }
 
 // The surveyed hardstandings in chestertonRoad and shopPaving continue
