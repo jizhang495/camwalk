@@ -6,8 +6,10 @@ import type { StreetStudy } from '../streetStudies'
 // island and separate footpath are already mapped in OSM (Dec 2026).
 // EA 1 m height composite (2022) for the main roof ranges. The 11 Dec
 // 2019 TL4055 samples show three narrow gables with low returns beside
-// the cycle path. Shutters, windows, garden edges and paths are estimated
-// from the plans and the neighbouring north and east studies.
+// the cycle path. Bands of raised returns in the gardens suggest
+// taller clipped edges near the southwest corner. Positions, trimming,
+// shutters, windows and paths are estimates from the plans and the
+// neighbouring north and east studies.
 // South Newnham plan evidence, Area D, pp. 64–66, for the staggered plots,
 // pitched roofs, partial paving and planting on this 1960s–70s estate.
 // https://www.greatercambridgeplanning.org/media/qmdhk1wj/south-newnham-evidence-base-for-development-policies.pdf#page=64
@@ -71,7 +73,10 @@ export default {
             ],
             patches: [[0.32, 7.67, 2.71, 5.26, hung]],
             paint: '#633b32',
-            fences: [['hedge', [0.3, -10.18], [3.95, -10.15], 0.84]],
+            fences: [
+              ['hedge', [0.5, -10.18], [3.64, -10.15], 0.84],
+              ['hedge', [0.24, -10.08], [0.3, -5.83], 1.16],
+            ],
           },
         ],
         [
@@ -90,6 +95,11 @@ export default {
             patches: [[0.41, 6.9, 2.63, 5.36, boards]],
             plot: 13.4,
             paving: 'block',
+            fences: [
+              ['hedge', [-0.71, -4.32], [-0.43, -8.36], 1.82],
+              ['hedge', [-0.39, -8.45], [-0.19, -12.05], 1.29],
+              ['hedge', [0.04, -12], [2.35, -11.83], 1.13],
+            ],
           },
         ],
       ],
@@ -128,7 +138,11 @@ export default {
               [0.823, 2.37, 4],
             ],
             patches: [[0.34, 7.22, 2.67, 5.04, hung]],
-            fences: [['hedge', [7.05, -14.3], [10.4, -12.16], 0.78]],
+            fences: [
+              ['hedge', [7.05, -14.3], [10.4, -12.16], 1.42],
+              ['hedge', [4.13, -15.78], [6.83, -14.38], 1.75],
+              ['hedge', [10.74, -11.78], [11.32, -6.09], 1.63],
+            ],
           },
         ],
         [
@@ -195,7 +209,11 @@ export default {
               [0.788, 2.07, 3],
             ],
             patches: [[0.419, 4.76, 2.72, 5.26, boards]],
-            fences: [['hedge', [4.76, -13.91], [8.07, -13.76], 0.85]],
+            fences: [
+              ['hedge', [4.76, -13.91], [8.07, -13.76], 0.89],
+              ['hedge', [9.08, -11.92], [9.11, -7.86], 1.41],
+              ['hedge', [9.19, -7.74], [9.31, -2.96], 1.03],
+            ],
           },
         ],
         [
@@ -205,8 +223,9 @@ export default {
             edge: 5,
             main: [-0.06, 7.05],
             depth: 11.93,
-            eaves: 5.5,
-            ridge: 6.5,
+            eaves: 5.24,
+            ridge: 6.6,
+            heads: [2.15, 4.91],
             door: 1.33,
             paint: '#395662',
             upper: hung,
@@ -219,6 +238,7 @@ export default {
               [0.2, 1.26, 2],
               [0.704, 2.53, 4],
             ],
+            fences: [['hedge', [3.17, -3.98], [4.89, -3.69], 0.85]],
           },
         ],
         [
@@ -237,7 +257,10 @@ export default {
             front: { ...garage, paint: '#56768e' },
             lower: [[0.69, 2.56, 4]],
             patches: [[0.5, 5.85, 2.64, 5.19, hung]],
-            fences: [['hedge', [2.9, -10.92], [5.43, -10.54], 0.74]],
+            fences: [
+              ['hedge', [2.9, -10.92], [5.43, -10.54], 0.91],
+              ['hedge', [5.46, -10.28], [5.81, -5.79], 1.37],
+            ],
           },
         ],
       ],

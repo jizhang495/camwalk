@@ -5,8 +5,13 @@ import type { StreetStudy } from '../streetStudies'
 // The front lines, garages and extensions follow the December 2026 OSM
 // plans. EA 1 m composite (2022), TL4055 flown on 11 December 2019, for
 // the eaves, ridges and relative heights of the more complex wings. The
-// north row generally has lower ridges than the row opposite. Roof joins,
-// colours, doors, windows and garden edges at each plot are estimates.
+// north row generally has lower ridges than the row opposite. Fit the
+// pitched roof planes back to the walls for the height of the eaves.
+// The April 2026 panorama looking east by the cycle path shows a pair
+// of green doors under a shared tiled hip, pale fascias, cream render,
+// buff brick gables and thick hedges on the north side. Exact colours,
+// openings, roof joins and garden edges remain estimates.
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=nJmRoyIK5Agj7Ze3CAe35Q&heading=100.27
 //
 // South Newnham plan evidence, pp. 64–66. Detached houses from the mid
 // 1960s, long open or hedged gardens, grass strips and trees by the paths.
@@ -26,6 +31,10 @@ const hung = 'tile:#5b4138'
 const boards = 'board:#e8e6de'
 const garage: Wing = { eaves: 2.62, garage: true, paint: white, trim: white }
 const blue: Wing = { ...garage, paint: '#637f90' }
+// Keep both drives. The shared hip in goughGardens covers the two
+// garage ceilings and the low side rooms behind them.
+const green: Wing = { ...garage, eaves: 2.42, paint: '#31533f', wall: buff }
+const store: Wing = { eaves: 2.42, wall: buff, walls: { front: {}, left: {}, right: {} } }
 const estate: HomeChange = {
   wall: buff,
   trim: white,
@@ -88,14 +97,14 @@ export default {
           {
             edge: [5, 1],
             depth: 7.65,
-            eaves: 5.5,
-            ridge: 6.6,
+            eaves: 5.28,
+            ridge: 6.73,
             door: 7.81,
             wall: warm,
             paint: '#3d5e6b',
             front: garage,
-            patches: [[0.328, 7.85, 2.71, 5.38, boards]],
-            fences: [['hedge', [0.48, -7.36], [3.05, -7.56], 0.77]],
+            patches: [[0.328, 7.85, 2.71, 5.19, boards]],
+            overhang: 0.31,
           },
         ],
         [
@@ -104,8 +113,9 @@ export default {
           {
             edge: [7, 1],
             depth: 8.44,
-            eaves: 5.6,
-            ridge: 6.6,
+            eaves: 5.15,
+            ridge: 6.72,
+            heads: [2.15, 4.84],
             door: 8.06,
             paint: white,
             upper: hung,
@@ -175,7 +185,7 @@ export default {
             },
             add: doubleGarage(0.39, -4.81, 2.78),
             patches: [[0.661, 8.76, 2.68, 5.2, hung]],
-            fences: [['hedge', [9.36, -11.31], [13.09, -11.29], 0.96]],
+            overhang: 0.3,
           },
         ],
         [
@@ -184,17 +194,23 @@ export default {
           {
             edge: [7, 1],
             depth: 7.73,
-            eaves: 5.4,
-            ridge: 6.8,
+            main: [-0.11, 11.12],
+            eaves: 5.21,
+            ridge: 6.84,
+            heads: [2.15, 4.91],
             door: 6.96,
-            front: garage,
+            // The 2.7 m garage roof turns the corner down the path.
+            front: { eaves: 2.69, walls: { front: {}, right: {} } },
+            side: { eaves: 2.69, walls: { front: {}, right: { lower: [[0.62, 1.1, 2, 2.17, 0.72]] } } },
+            drive: 'none',
+            add: doubleGarage(7.64, -4.26, 2.69),
             paint: '#743833',
             lower: [
               [0.673, 1.49, 2],
               [0.867, 2.19, 3],
             ],
-            patches: [[0.304, 7.72, 2.7, 5.29, boards]],
-            rear: { eaves: 5.2, ridge: 6.15, roof: 'gable', wall: warm },
+            patches: [[0.304, 7.72, 2.7, 5.11, boards]],
+            rear: { eaves: 2.88, ridge: 3.54, roof: 'lean', wall: warm },
             walls: {
               right: {
                 upper: [
@@ -212,24 +228,35 @@ export default {
           'L',
           {
             edge: [7, 1],
-            main: [-0.1, 13.8],
+            main: [-0.1, 6.28],
             depth: 12.86,
             eaves: 5.5,
             ridge: 6.8,
             ridgeAt: 7.75,
-            gables: [{ at: 0.647, wide: 5.62, top: 6.8, wall: boards }],
+            // The cross pitch continues back to the rear. The eastern
+            // wall is recessed a further 1.9 m beyond the entrance.
+            side: {
+              eaves: 5.27,
+              ridge: 6.79,
+              roof: 'cross',
+              walls: {
+                front: { lower: [[0.48, 3.12, 4, 2.14, 1.74]], upper: [[0.46, 2.71, 4]] },
+                right: { lower: [[0.34, 1.38, 2]], upper: [[0.67, 1.64, 3]] },
+              },
+            },
             door: 5.37,
             crossing: 3.96,
-            front: { ...garage, eaves: 2.84 },
+            front: { ...garage, eaves: 2.84, paint: '#65594c' },
+            overhang: 0.34,
             wall: warm,
             paint: '#304d57',
-            lower: [[0.893, 1.45, 2]],
+            lower: [],
             upperWindows: [
-              [0.17, 1.87, 3],
-              [0.483, 1.73, 3],
-              [0.816, 2.31, 3],
+              [0.176, 1.98, 3],
+              [0.443, 1.69, 3],
+              [0.639, 1.09, 2],
             ],
-            patches: [[0.5, 7.91, 2.67, 5.37, hung]],
+            patches: [[0.37, 5.97, 2.67, 5.37, hung]],
             rear: { eaves: 2.66, ridge: 3.35, roof: 'lean' },
             walls: {
               left: {
@@ -267,8 +294,9 @@ export default {
             edge: [7, 1],
             main: [2.78, 16.43],
             depth: 9.1,
-            eaves: 5.8,
-            ridge: 7,
+            eaves: 5.15,
+            ridge: 7.21,
+            heads: [2.15, 4.84],
             door: 7.36,
             crossing: 2.93,
             lower: [
@@ -281,12 +309,12 @@ export default {
               [0.635, 1.7, 3],
               [0.854, 2.76, 4],
             ],
-            patches: [[0.406, 7.32, 2.67, 5.59, boards]],
+            patches: [[0.406, 7.32, 2.67, 5.07, boards]],
             front: { eaves: 2.62, walls: { front: {} } },
             add: doubleGarage(0.18, -3.68, 2.77),
             paint: '#5f362e',
             paving: 'block',
-            fences: [['hedge', [10.63, -15.23], [14.88, -13.13], 0.94]],
+            overhang: 0.35,
           },
         ],
         [
@@ -296,8 +324,9 @@ export default {
             edge: [9, 1],
             main: [2.99, 16.71],
             depth: 9.15,
-            eaves: 5.6,
-            ridge: 7,
+            eaves: 5.09,
+            ridge: 7.22,
+            heads: [2.14, 4.78],
             door: 7.15,
             paint: '#41606a',
             wall: buff,
@@ -313,11 +342,11 @@ export default {
               [0.667, 1.28, 2],
               [0.866, 2.38, 4],
             ],
-            patches: [[0.711, 8.92, 2.7, 5.42, hung]],
+            patches: [[0.711, 8.92, 2.7, 5.01, hung]],
             front: { eaves: 2.62, walls: { front: {} } },
             add: doubleGarage(0.24, -4.03, 2.65, '#617d8f'),
             rear: { eaves: 5.29, ridge: 6.56, roof: 'gable', wall: 'brick:#a47959' },
-            fences: [['hedge', [10.21, -12.48], [14.32, -7.97], 0.96]],
+            overhang: 0.32,
           },
         ],
         // An entry between two forward wings. The wider right wing
@@ -354,8 +383,8 @@ export default {
             edge: 1,
             depth: 10,
             main: [-0.12, 11.3],
-            eaves: 5.6,
-            ridge: 7,
+            eaves: 5.32,
+            ridge: 7.15,
             drive: 'side',
             crossing: 4.05,
             side: { eaves: 2.68, paint: white, walls: { front: { lower: [[0.58, 2.47, 0]] }, left: {} } },
@@ -378,8 +407,8 @@ export default {
             edge: [9, 3],
             main: [2.1, 13.42],
             depth: 9.13,
-            eaves: 5.5,
-            ridge: 6.9,
+            eaves: 5.29,
+            ridge: 7.02,
             door: 6.84,
             paint: white,
             wall: warm,
@@ -390,10 +419,10 @@ export default {
               [0.512, 1.27, 2],
               [0.816, 2.62, 4],
             ],
-            patches: [[0.728, 7.12, 2.67, 5.37, hung]],
+            patches: [[0.728, 7.12, 2.67, 5.18, hung]],
             front: { eaves: 2.6, walls: { front: { lower: [[0.51, 2.54, 4]] } } },
             add: doubleGarage(0.13, -5.24, 2.66, '#536674'),
-            fences: [['hedge', [8.78, -9.81], [12.82, -9.84], 0.79]],
+            overhang: 0.3,
           },
         ],
         [
@@ -477,7 +506,7 @@ export default {
       wall: red,
       upper: boards,
       split: 2.69,
-      heads: [2.18, 5.27],
+      heads: [2.18, 4.97],
       sideLight: true,
       upperWindows: broad,
       homes: [
@@ -514,8 +543,8 @@ export default {
           {
             edge: 1,
             depth: 11.05,
-            eaves: 5.9,
-            ridge: 7.9,
+            eaves: 5.58,
+            ridge: 7.95,
             drive: 'full',
             paving: 'block',
             door: 4.04,
@@ -544,45 +573,56 @@ export default {
           'L',
           {
             edge: [1, 3],
+            // The first three metres stay below 3.5 m all the way
+            // through to the rear. The bedrooms start over the door.
+            main: [3.04, 11.8],
             depth: 7.37,
-            eaves: 6.1,
-            ridge: 7.8,
+            eaves: 5.49,
+            ridge: 7.97,
             door: 4.15,
             lower: [[0.739, 2.96, 4]],
-            front: blue,
+            front: green,
+            side: store,
+            wall: buff,
+            upper: 'render:#e3d9be',
+            heads: [2.17, 5.1],
             paint: '#34576c',
             paving: 'block',
             upperWindows: [
-              [0.157, 2.19, 3],
-              [0.467, 2.27, 3],
-              [0.803, 2.66, 4],
+              [0.357, 1.5, 2],
+              [0.558, 1.97, 3],
+              [0.821, 2.65, 4],
             ],
             fences: [['hedge', [6.82, -5.45], [11.25, -5.36], 0.83]],
           },
         ],
+        // The tall boundary and shrubs are in goughGardens.
         [
           'w176195846',
           'R',
           {
             edge: 3,
             depth: 8.21,
-            main: [-0.11, 9.87],
-            eaves: 5.8,
-            ridge: 7.7,
+            main: [-0.11, 9.23],
+            eaves: 5.17,
+            ridge: 7.9,
+            ridgeAt: 4.43,
+            heads: [2.16, 4.83],
+            overhang: 0.39,
             door: 1.83,
             crossing: 3.84,
             wall: buff,
-            upper: 'render:#e6dfd0',
+            upper: 'render:#e2d7bb',
+            sides: buff,
             paint: '#57423d',
-            side: 2.63,
-            front: { ...garage, paint: '#75513c' },
+            side: store,
+            front: green,
             pipes: 'stack',
             lower: [
               [0.45, 1.31, 2],
               [0.775, 2.44, 4],
             ],
             paving: 'tarmac',
-            garden: 'beds',
           },
         ],
       ],
@@ -596,7 +636,8 @@ export default {
       wall: 'gault:#b8a583',
       upper: 'render:#e4ded1',
       split: 2.75,
-      heads: [2.18, 5.28],
+      heads: [2.18, 4.86],
+      overhang: 0.4,
       pipes: 'stack',
       edge: 5,
       homes: [
@@ -606,8 +647,10 @@ export default {
           {
             depth: 8.77,
             main: [-0.1, 11.24],
-            eaves: 5.9,
-            ridge: 7.8,
+            eaves: 5.19,
+            ridge: 7.99,
+            sides: 'gault:#b8a583',
+            upper: 'render:#e5dbbf',
             door: 1.7,
             sideLight: true,
             paint: '#634539',
@@ -621,7 +664,7 @@ export default {
               [0.776, 2.87, 4],
             ],
             upperWindows: broad,
-            fences: [['hedge', [5.25, -5.77], [9.94, -5.96], 0.8]],
+            walls: { right: { upper: [[0.644, 1.21, 2]] } },
           },
         ],
         [
@@ -629,9 +672,11 @@ export default {
           'R',
           {
             depth: 8.5,
-            main: [-0.6, 11.13],
-            eaves: 5.8,
-            ridge: 7.9,
+            // Here the pitch continues above the garage door. Only
+            // the small piece beyond the gable has a low roof.
+            main: [-0.6, 14.12],
+            eaves: 5.13,
+            ridge: 7.99,
             door: 4.56,
             drive: 'none',
             crossing: 4.08,
@@ -646,6 +691,7 @@ export default {
               [0.831, 2.81, 4, 2.18, 1.72],
             ],
             upperWindows: [
+              [0.114, 1.82, 3],
               [0.337, 2.03, 3],
               [0.602, 2.19, 3],
               [0.85, 2.47, 4],
@@ -663,7 +709,7 @@ export default {
       wall: 'brick:#9c5e4a',
       upper: boards,
       split: 2.7,
-      heads: [2.16, 5.18],
+      heads: [2.16, 4.98],
       upperWindows: broad,
       lower: picture,
       sideLight: true,
@@ -674,8 +720,11 @@ export default {
           {
             edge: [2, 4],
             depth: 10.88,
-            eaves: 5.5,
-            ridge: 7.3,
+            eaves: 5.35,
+            ridge: 7.32,
+            ridgeAt: 6.48,
+            gables: [{ at: 0.47, wide: 3.75, top: 6.22, wall: boards }],
+            sides: 'brick:#a86c4d',
             door: 5.98,
             crossing: 4.12,
             front: garage,
@@ -692,8 +741,10 @@ export default {
           {
             edge: [2, 4],
             depth: 8.25,
-            eaves: 5.8,
-            ridge: 7.4,
+            eaves: 5.22,
+            ridge: 7.48,
+            ridgeAt: 4.58,
+            heads: [2.15, 4.87],
             door: 5.31,
             front: blue,
             wall: warm,
@@ -701,7 +752,7 @@ export default {
             upper: 'board:#dadad3',
             frame: '#ebe9e1',
             glazing: 'top',
-            fences: [['hedge', [7.42, -6.58], [9.88, -7.32], 0.78]],
+            fences: [['hedge', [7.42, -5.91], [9.88, -6.59], 0.78]],
           },
         ],
         [
@@ -738,8 +789,10 @@ export default {
           {
             edge: [2, 4],
             depth: 8.3,
-            eaves: 5.7,
-            ridge: 7.4,
+            eaves: 5.42,
+            ridge: 7.47,
+            ridgeAt: 3.38,
+            rearEaves: 4.93,
             door: 5.46,
             crossing: 4.12,
             paint: '#455e59',
@@ -763,7 +816,7 @@ export default {
       ...estate,
       upper: boards,
       split: 2.74,
-      heads: [2.18, 5.31],
+      heads: [2.18, 4.93],
       drive: 'side',
       side: garage,
       pipes: 'stack',
@@ -776,8 +829,8 @@ export default {
             edge: 4,
             main: [-0.57, 10.46],
             depth: 8.8,
-            eaves: 5.7,
-            ridge: 7.8,
+            eaves: 5.24,
+            ridge: 7.99,
             door: 2.03,
             sideLight: true,
             wall: warm,
@@ -798,8 +851,9 @@ export default {
             edge: 5,
             main: [-0.14, 10.39],
             depth: 8.46,
-            eaves: 6,
-            ridge: 7.9,
+            eaves: 5.26,
+            ridge: 8,
+            sides: red,
             door: 1.57,
             paint: '#395563',
             wall: red,
@@ -819,8 +873,8 @@ export default {
             edge: 3,
             main: [-0.1, 9.87],
             depth: 7.96,
-            eaves: 5.8,
-            ridge: 7.8,
+            eaves: 5.32,
+            ridge: 8.02,
             door: 1.87,
             paint: white,
             wall: red,

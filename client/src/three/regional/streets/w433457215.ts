@@ -5,7 +5,10 @@ import type { StreetStudy } from '../streetStudies'
 // storeys and separate footpaths are in the December 2026 OSM extract.
 // EA 1 m composite, 2022, gives the height ranges. Checked against
 // TL4055, 11 Dec 2019, especially the shallow slopes and corner plots.
-// Small returns and exact joins to the garage roofs are estimates.
+// Fit slopes to the eaves at the sides of the narrower gables and
+// to the front wall below the cross-street ridges. Raised bands in
+// the gardens suggest clipped edges and returns. Their heights and
+// locations, like the garage roof joins, are estimates.
 // The estate is principally mid 1960s to 1970s. Pitched roofs, open or
 // hedged gardens and tree-lined verges in the South Newnham evidence, pp.
 // 64–65. Brick colours, white joinery, panels and door positions estimated
@@ -108,6 +111,11 @@ export default {
               [0.641, 1.94, 3],
             ],
             patches: [[0.515, 6.08, 2.66, 5.51, boards]],
+            fences: [
+              ['hedge', [0.49, -10.4], [3.45, -9.93], 1.32],
+              ['hedge', [3.54, -9.92], [5.48, -9.54], 0.92],
+              ['hedge', [15.09, -7.4], [15.05, -3.11], 1.94],
+            ],
           },
         ],
         [
@@ -117,8 +125,9 @@ export default {
             edge: 2,
             main: [-0.12, 8.65],
             depth: 10.8,
-            eaves: 5.6,
-            ridge: 6.9,
+            eaves: 5.18,
+            ridge: 6.98,
+            heads: [2.15, 4.87],
             door: 1.2,
             wall: red,
             side: recessed,
@@ -126,7 +135,10 @@ export default {
             paving: 'block',
             upper: hung,
             split: 2.68,
-            fences: [['hedge', [3.2, -7.6], [7.96, -6.65], 0.87]],
+            fences: [
+              ['hedge', [3.29, -7.56], [5.02, -7.81], 1.06],
+              ['hedge', [5.13, -7.85], [8.02, -8.58], 0.86],
+            ],
           },
         ],
         [
@@ -136,8 +148,9 @@ export default {
             edge: 0,
             main: [-0.15, 8.22],
             depth: 11.7,
-            eaves: 5.5,
-            ridge: 6.8,
+            eaves: 5.26,
+            ridge: 6.93,
+            heads: [2.15, 4.94],
             door: 1.37,
             crossing: 4.14,
             side: {
@@ -153,7 +166,7 @@ export default {
                 right: {},
               },
             },
-            patches: [[0.66, 5.25, 2.68, 5.34, hung]],
+            patches: [[0.66, 5.25, 2.68, 5.16, hung]],
             paint: white,
             lower: [
               [0.67, 2.8, 4],
@@ -196,7 +209,10 @@ export default {
               { at: [0.17, 2.89, -3.41, -3.26], wing: { ...garage, eaves: 2.38 } },
               { at: [2.89, 5.61, -3.41, -3.26], wing: { ...garage, eaves: 2.38 } },
             ],
-            fences: [['hedge', [10.4, -8.1], [14.14, -8.45], 0.67]],
+            fences: [
+              ['hedge', [10.51, -8.09], [12.79, -8.14], 1.14],
+              ['hedge', [12.88, -8.15], [14.09, -8.22], 1.51],
+            ],
           },
         ],
         [
@@ -224,6 +240,10 @@ export default {
               { at: [9.46, 12.16, -3, -2.85], wing: { ...garage, eaves: 2.4 } },
               { at: [12.16, 14.86, -3, -2.85], wing: { ...garage, eaves: 2.4 } },
             ],
+            fences: [
+              ['hedge', [7.57, -11.09], [8.78, -10.91], 1.11],
+              ['hedge', [0.67, -10.84], [2.6, -10.6], 0.91],
+            ],
           },
         ],
       ],
@@ -241,8 +261,9 @@ export default {
             depth: 10.9,
             ridges: 'each',
             drive: 'side',
-            eaves: 5.5,
-            ridge: 6.9,
+            eaves: 5.19,
+            ridge: 7.02,
+            heads: [2.15, 4.85],
             door: 1.41,
             wall: warm,
             paint: '#3e5b62',
@@ -275,14 +296,19 @@ export default {
             edge: 6,
             main: [-1.72, 6.6],
             depth: 11.69,
-            eaves: 5.5,
-            ridge: 6.5,
+            eaves: 5.32,
+            ridge: 6.48,
+            heads: [2.15, 4.94],
             wall: 'brick:#986448',
             paint: white,
             upper: boards,
             split: 2.7,
             rear: { eaves: 2.64, ridge: 3.32, roof: 'lean', glazed: true },
             paving: 'gravel',
+            fences: [
+              ['hedge', [7.13, -4.53], [7.02, -10.58], 1.34],
+              ['hedge', [6.77, -10.61], [5.71, -10.5], 1.02],
+            ],
           },
         ],
         [
@@ -298,7 +324,10 @@ export default {
             paint: '#423932',
             patches: [[0.65, 5.34, 2.67, 5, hung]],
             rear: { eaves: 2.6, ridge: 3.27, roof: 'lean' },
-            fences: [['hedge', [2.85, -10.76], [7.22, -10.57], 0.82]],
+            fences: [
+              ['hedge', [2.85, -10.64], [7.21, -10.56], 0.82],
+              ['hedge', [7.16, -10.39], [7.28, -5.53], 1.07],
+            ],
           },
         ],
         [
@@ -308,16 +337,22 @@ export default {
             edge: 4,
             main: [-1.48, 6.38],
             depth: 10.53,
-            eaves: 5.4,
-            ridge: 6.6,
+            eaves: 5.13,
+            ridge: 6.68,
+            heads: [2.15, 4.82],
             wall: warm,
             front: { ...garage, paint: '#54768a' },
             paint: '#4b6472',
             paving: 'block',
-            patches: [[0.36, 4.46, 2.76, 5.26, boards]],
+            patches: [[0.36, 4.46, 2.76, 5.05, boards]],
             upperWindows: [
               [0.18, 1.5, 2],
               [0.665, 2.47, 4],
+            ],
+            fences: [
+              ['hedge', [5.87, -1.17], [5.56, -5.66], 1.97],
+              ['hedge', [5.56, -5.78], [5.29, -10.83], 1.32],
+              ['hedge', [2.79, -10.84], [4.71, -10.89], 0.91],
             ],
           },
         ],
@@ -328,13 +363,15 @@ export default {
             edge: 4,
             main: [-1.4, 6.8],
             depth: 11.47,
-            eaves: 5.4,
-            ridge: 6.5,
+            eaves: 5.04,
+            ridge: 6.57,
+            heads: [2.15, 4.76],
             wall: red,
             upper: hung,
             split: 2.72,
             paint: white,
             lower: [[0.693, 2.54, 3]],
+            fences: [['hedge', [5.71, -0.75], [5.66, -3.96], 1.42]],
           },
         ],
         // The summary gives a single 5.7 m level. In the underlying 1 m
@@ -366,7 +403,11 @@ export default {
             paint: '#574837',
             paving: 'block',
             plot: 12.46,
-            patches: [[0.69, 4.96, 2.68, 5.22, boards]],
+            patches: [[0.69, 4.96, 2.68, 5.11, boards]],
+            fences: [
+              ['hedge', [0.44, -8.76], [1.38, -10.23], 1.68],
+              ['hedge', [1.47, -10.28], [3.74, -10.21], 1.2],
+            ],
           },
         ],
       ],
@@ -442,6 +483,10 @@ export default {
                 ],
               },
             },
+            fences: [
+              ['hedge', [11.46, -7.41], [15.24, -7.48], 1.04],
+              ['hedge', [15.32, -7.37], [15.26, -4.98], 1.62],
+            ],
           },
         ],
       ],
@@ -460,8 +505,9 @@ export default {
           {
             edge: [2, 4],
             depth: 8.65,
-            eaves: 5.4,
-            ridge: 6.7,
+            eaves: 5.13,
+            ridge: 6.81,
+            heads: [2.15, 4.8],
             door: 7.49,
             wall: red,
             paint: white,
@@ -473,7 +519,7 @@ export default {
               [0.62, 1.12, 2],
               [0.837, 2.2, 3],
             ],
-            patches: [[0.31, 7.46, 2.62, 5.31, hung]],
+            patches: [[0.31, 7.46, 2.62, 5.03, hung]],
             garden: 'beds',
           },
         ],
@@ -483,8 +529,9 @@ export default {
           {
             edge: [4, 0],
             depth: 8.27,
-            eaves: 5.6,
-            ridge: 6.7,
+            eaves: 5.25,
+            ridge: 6.8,
+            heads: [2.15, 4.93],
             door: 8.22,
             wall: warm,
             paint: '#3c5558',
@@ -495,7 +542,11 @@ export default {
               [0.61, 1.2, 2],
               [0.85, 2.4, 3],
             ],
-            patches: [[0.69, 7.34, 2.68, 5.45, boards]],
+            patches: [[0.69, 7.34, 2.68, 5.15, boards]],
+            fences: [
+              ['hedge', [-0.78, -1.2], [-0.81, -4.7], 1.68],
+              ['hedge', [-0.79, -4.84], [0.05, -7.66], 1.09],
+            ],
           },
         ],
         [
@@ -504,8 +555,9 @@ export default {
           {
             edge: [5, 1],
             depth: 6.96,
-            eaves: 5.4,
-            ridge: 6.5,
+            eaves: 5.16,
+            ridge: 6.58,
+            heads: [2.15, 4.85],
             door: 7.65,
             // Carry the apron to the footway as it turns at the green.
             crossing: 3.87,
@@ -520,7 +572,7 @@ export default {
             ],
             upper: hung,
             split: 2.67,
-            fences: [['hedge', [8.75, -9.11], [11.32, -8.58], 0.68]],
+            fences: [['hedge', [8.95, -8.62], [11.19, -8.17], 0.91]],
           },
         ],
       ],
