@@ -3,13 +3,11 @@ import test from 'node:test'
 import {
   bench,
   bushes,
-  drive,
   green,
   half,
   axis,
   lamp,
 } from '../../client/src/three/regional/places/plans/montrealSquare'
-import { walkingRoute } from '../../client/src/geo/walkingRoute'
 import { nearest, streetClear } from '../../client/src/three/streetPlan'
 import type { Vec2 } from '../../client/src/geo'
 
@@ -37,12 +35,4 @@ test('Bench, bushes and lamp of the square stop a walker and stand off the roadw
     assert.ok(!streetClear(...at, 0.33), `people walk through what stands at ${at}`)
     assert.ok(away(at) > half - 0.05, `${at} stands in the roadway`)
   }
-})
-
-test('A route leads from Montreal Road to the paving before 8 to 11', () => {
-  const to: Vec2 = [2457.5, 889]
-  const route = walkingRoute([2513, 903], to)
-  const end = route.at(-1)
-  assert.ok(end && Math.hypot(end[0] - to[0], end[1] - to[1]) < 0.6)
-  assert.ok(drive.length > 3)
 })

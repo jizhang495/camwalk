@@ -30,8 +30,9 @@ import type { StreetStudy } from '../streetStudies'
 //   https://www.geograph.org.uk/photo/776689 (25 April 2008). The pair at the west end
 //   of the north side had a hip at its east end in 2010 and a gable in the survey.
 //   One of the cottages on the south side was painted pale grey then, the next one had
-//   a white hood with a pediment. A white glazed porch stood before 8 to 10 on the north
-//   side. The map leaves too little garden for it, so it is a boarded one here.
+//   a white hood with a pediment. The west home of the second pair on the
+//   north side had a white glazed porch. The map leaves too little garden for it, so it
+//   is a boarded one here.
 // - Montreal Road: https://www.geograph.org.uk/photo/6767036 (1 March 2021) shows 3 to
 //   5 and the gable of 1 Natal Road, https://www.geograph.org.uk/photo/5538536
 //   (16 September 2017) and 3229202 (17 November 2012) show 6 and 7. The gable of 1A is

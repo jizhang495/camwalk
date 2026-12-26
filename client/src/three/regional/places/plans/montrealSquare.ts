@@ -38,18 +38,20 @@ export function beside(o: number): Vec2[] {
     return [x + (a[1] + b[1]) * s, z - (a[0] + b[0]) * s]
   })
 }
-/** East end of the green, behind the footway at the corner of Montreal Road. */
-const east: Vec2[] = [
-  [2478.9, 951.9],
-  [2481.6, 948.2],
-  [2485.2, 942.2],
-  [2486.6, 938.3],
-  [2485.7, 937.5],
-]
 const inner = beside(half + 0.13)
-/** Kerb of the green: its long sides start and end short of the footway. */
-export const kerb: Vec2[] = [[2485.7, 937.5], ...inner.slice(1, -1), [2478.9, 951.9]]
-export const green: Vec2[] = [...kerb, ...east.slice(1, -1)]
+/** Point on the way from a to b, in metres from a. */
+const from = (a: Vec2, b: Vec2, s: number): Vec2 => {
+  const t = s / Math.hypot(b[0] - a[0], b[1] - a[1])
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+}
+/** Kerb of the green: its long sides start and end short of the footway at the corner of Montreal Road. */
+export const kerb: Vec2[] = [
+  from(inner[0], inner[1], 7),
+  ...inner.slice(1, -1),
+  from(inner[inner.length - 1], inner[inner.length - 2], 3.8),
+]
+/** Its east end is rounded, without a kerb. */
+export const green: Vec2[] = [...kerb, [2481.6, 948.2], [2485.2, 942.2], [2486.4, 938.6]]
 
 /** Bench, on the north side of the green facing the south side. */
 export const bench: [at: Vec2, yaw: number] = [[2455.4, 933.4], 0.22]

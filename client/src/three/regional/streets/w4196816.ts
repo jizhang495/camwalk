@@ -8,7 +8,7 @@ import type { StreetStudy } from '../streetStudies'
 export default {
   tarmac: true,
   posts: [
-    [2, 1, 2, 'pole'],
+    [1, 1, 5.5, 'pole'],
     [4, -1, 32, 'lamp'],
   ],
   parking: [
