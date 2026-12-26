@@ -1,7 +1,10 @@
 import type { Feature, Vec2 } from '../../geo'
 import { elevation, masonry, opening, type Opening, type Point } from '../blocks/botolphMasonry'
+import { rng } from '../../art/pixel'
 import type { Kit } from '../kit'
+import { leafCard } from '../plants'
 import { strip } from './barnabasChurch'
+import { face, panel, type Coat } from './homeFinish'
 import { flat } from './maltingHouse'
 
 // Parts shared by the small houses at the west end of Malting Lane and in Church Rate Walk.
@@ -240,7 +243,7 @@ export function plainWall(
   tint: string,
   holes: Opening[] = [],
   paint?: (w: number, grade: (x: number) => number) => void,
-  lining = white
+  lining = '#e9e6dc'
 ) {
   elevation(k, site, ...line, (w, base, grade) => {
     masonry(k, w, base, high, tint, holes, lining)
@@ -253,5 +256,81 @@ export const sillOf = (k: Kit, o: Opening, tint = white, out = 0.07) =>
 export const pipe = (k: Kit, x: number, low: number, high: number, tint = iron) => {
   k.cyl(x, (low + high) / 2, 0.08, 0.042, 0.042, high - low, tint, 8)
   for (let y = low + 0.5; y < high; y += 1.7) k.box(x, y, 0.05, 0.14, 0.05, 0.1, tint)
+}
+/**
+ * Brickwork with openings in a coat that is paler than the brick scan. Reveals are painted.
+ * A pointed top closes a gable on the same wall.
+ */
+export function paleWall(
+  k: Kit,
+  w: number,
+  base: number,
+  high: number,
+  brick: Coat,
+  holes: Opening[] = [],
+  lining = white,
+  apex?: number
+) {
+  const rows = [...new Set([base, base + 0.6, high, ...holes.flatMap((o) => [o.sill, o.head])])].sort(
+    (a, b) => a - b
+  )
+  for (let i = 1; i < rows.length; i++) {
+    const [low, top] = [rows[i - 1], rows[i]],
+      light = (y: number) => 0.7 + 0.3 * Math.min(1, (y - base) / 0.6)
+    let left = -w / 2
+    const cut = holes.filter((o) => o.sill < top && o.head > low).sort((a, b) => a.x - b.x)
+    for (const [l, r] of [...cut.map((o) => [o.x - o.w / 2, o.x + o.w / 2]), [w / 2, w / 2]]) {
+      if (l > left) panel(k, left, l, low, top, 0, brick, 0, light(low), light(top))
+      left = r
+    }
+  }
+  for (const { x, w: wide, sill, head, depth } of holes) {
+    const [l, r] = [x - wide / 2, x + wide / 2]
+    flat(k, [[l, sill, 0], [l, sill, -depth], [l, head, -depth], [l, head, 0]], lining, [1, 0, 0]) // prettier-ignore
+    flat(k, [[r, sill, 0], [r, sill, -depth], [r, head, -depth], [r, head, 0]], lining, [-1, 0, 0]) // prettier-ignore
+    flat(k, [[l, sill, 0], [r, sill, 0], [r, sill, -depth], [l, sill, -depth]], lining, [0, 1, 0]) // prettier-ignore
+    flat(k, [[l, head, 0], [r, head, 0], [r, head, -depth], [l, head, -depth]], '#cfcbbf', [0, -1, 0]) // prettier-ignore
+  }
+  if (apex !== undefined) {
+    const ring: [number, number][] = [
+      [-w / 2, high],
+      [w / 2, high],
+      [0, apex],
+    ]
+    face(k, ring.map(([u, v]): Point => [u, v, 0]), brick, ring) // prettier-ignore
+  }
+}
+
+const greens = ['#a9bd8b', '#93ab76', '#bccb98', '#86a070']
+/** Ivy on the current wall, with loose edges and no flat core. */
+export function ivy(
+  k: Kit,
+  [l, r]: Vec2,
+  [low, high]: Vec2,
+  { seed = 1, per = 34, size = 0.36, tints = greens } = {}
+) {
+  const rand = rng(seed * 997 + 17),
+    count = Math.round((r - l) * (high - low) * per)
+  for (let i = 0; i < count; i++) {
+    const t = rand(),
+      // Thinner towards the top and at both sides.
+      s = rand() ** 1.25,
+      x = l + (r - l) * (0.5 + (t - 0.5) * (1 - 0.45 * s)),
+      y = low + (high - low) * s,
+      reach = size * (0.7 + rand(0.6)),
+      lean = rand(1.8) - 0.9,
+      z = 0.02 + rand(0.1),
+      out = 0.1 + rand(0.32)
+    leafCard(
+      k,
+      (u, v) => [
+        x + (u * 0.24 + v * lean) * reach,
+        y + (v * 0.8 - u * 0.14 * lean - 0.35) * reach,
+        z + v * out * reach,
+      ],
+      tints[Math.floor(rand(tints.length))],
+      [0.6, 1.05]
+    )
+  }
 }
 export { opening }

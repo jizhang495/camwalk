@@ -44,6 +44,7 @@ import {
   yardDoor,
   yardGates,
 } from './maltingLanePlan'
+import { shrub } from './placeParts'
 import { climber } from './wychfieldParts'
 
 // Malting Cottage, The Loft, Frostlake Cottage and Little Newnham, Malting Lane.
@@ -58,8 +59,8 @@ const gault = 'stock:#cbd0c4',
   coping = 'stock:#a8a89c',
   redTiles = 'slate:#cda791',
   mossy = 'slate:#b9a68e',
-  cream = 'stone:#e2dac4',
-  shutters = '#c9c8b4',
+  cream = 'portland:#efe6cd',
+  shutters = '#dad9c6',
   oak = 'matte:#b67c45',
   oakSeam = 'matte:#8d5a2e',
   clay = 'matte:#b8674a',
@@ -281,7 +282,7 @@ function theLoft(k: Kit, site: Feature) {
     k.box(door.x, door.sill + 0.82, -0.055, 0.26, 0.06, 0.02, iron)
     k.ball(door.x + 0.3, door.sill + 0.98, -0.04, 0.03, 0.03, 0.03, iron)
     k.box(door.x, door.head + 0.13, -0.01, door.w + 0.2, 0.26, 0.07, cream)
-    k.box(door.x, door.sill - 0.06, 0.06, door.w + 0.1, 0.12, 0.32, 'stone:#a9a496')
+    k.box(door.x, door.sill - 0.06, 0.06, door.w + 0.1, 0.12, 0.32, 'portland:#b9b4a6')
     // A brick course stands out over the doors.
     k.box(u(split / 2), garage.head + 0.46, 0.012, split, 0.075, 0.05, gault)
     // Swan-neck lamp beside the door and two iron plates on the course.
@@ -292,7 +293,7 @@ function theLoft(k: Kit, site: Feature) {
     k.rod(lx + 0.05, ly + 0.14, 0.2, lx + 0.12, ly + 0.02, 0.33, 0.013, iron, 5)
     k.cyl(lx + 0.12, ly - 0.06, 0.33, 0.05, 0.16, 0.13, iron, 10)
     k.cyl(lx + 0.12, ly - 0.14, 0.33, 0.16, 0.16, 0.03, iron, 10)
-    for (const d of [5.15, 7.3]) k.ball(u(d), garage.head + 0.42, 0.04, 0.09, 0.2, 0.05, iron)
+    for (const d of [5.15, 7.3]) k.ball(u(d), garage.head + 0.42, 0.035, 0.055, 0.12, 0.04, iron)
     // The tall black doors in their white frame.
     const h = stores.head - stores.sill
     for (const s of [-1, 1]) {
@@ -337,7 +338,7 @@ function theLoft(k: Kit, site: Feature) {
         white
       )
     k.box(entry.x, entry.head - 0.03, -0.05, entry.w, 0.07, 0.1, white)
-    k.box(entry.x, entry.sill - 0.06, 0.08, entry.w + 0.2, 0.12, 0.34, 'stone:#a9a496')
+    k.box(entry.x, entry.sill - 0.06, 0.08, entry.w + 0.2, 0.12, 0.34, 'portland:#b9b4a6')
     // Gutter on iron brackets, the white pipe behind the climber.
     k.box(u(split / 2), loft.eaves - 0.03, 0.12, split, 0.05, 0.24, '#5b5147')
     k.box(u((split + w) / 2), loft.eaves - 0.03, 0.12, w - split, 0.05, 0.24, white)
@@ -409,11 +410,9 @@ function loftStrip(k: Kit, site: Feature) {
     k.rod(p[0], ground(p) + railHigh - 0.13, p[1], q[0], ground(q) + railHigh - 0.13, q[1], 0.032, white, 6)
   })
   // Low planting behind the rail.
-  for (let i = 0; i < 13; i++) {
-    const d = 13.6 + i * 0.4,
-      p = beforeLoft(d, 0.62 + 0.28 * Math.sin(i * 2.3)),
-      y = ground(p)
-    k.ball(p[0], y + 0.14, p[1], 0.42, 0.26 + 0.1 * Math.sin(i * 1.7), 0.4, i % 3 ? '#4d5f38' : '#66763f')
+  for (let i = 0; i < 7; i++) {
+    const p = beforeLoft(13.7 + i * 0.75, 0.75 + 0.2 * Math.sin(i * 2.3))
+    shrub(k, ...p, 0.42 + 0.08 * Math.sin(i * 1.7), i % 3 ? '#5d7f45' : '#7c9a55')
   }
 }
 
@@ -429,11 +428,11 @@ function frostlake(k: Kit, site: Feature) {
   plainWall(k, site, line, low, painted, [ground, first, slit], (w, grade) => {
     joinery(k, ground, { cols: 3, rows: 4, sash: true, frame: 0.07 })
     joinery(k, first, { cols: 3, rows: 4, sash: true, frame: 0.07 })
-    k.box(slit.x, 1.5, -0.085, slit.w, 1.6, 0.012, painted)
+    k.box(slit.x, 1.5, -0.085, slit.w, 1.6, 0.012, '#e9e6dc')
     arched(k, ground, rise, painted)
     arched(k, first, rise, painted)
     arched(k, slit, 0.25, painted, true)
-    for (const o of [ground, first, slit]) sillOf(k, o, 'stone:#e4dfd0', 0.06)
+    for (const o of [ground, first, slit]) sillOf(k, o, '#e6e2d6', 0.06)
     for (const s of [-1, 1] as const) shutter(k, ground, 0.02, s, '#e3dfd0', false)
     gableHead(k, half, low, apex, painted)
     verge(k, half, low, apex, painted, 'metal:#d3d5d2')
@@ -444,7 +443,7 @@ function frostlake(k: Kit, site: Feature) {
     // The valley between the two gables drains here.
     pipe(k, w / 2 - 0.02, grade(w / 2 - 0.2), low - 0.1, white)
     k.box(w / 2 - 0.02, low - 0.02, 0.1, 0.24, 0.22, 0.17, lead)
-  }, painted) // prettier-ignore
+  })
   const back = 517.7
   // The east wall shows over the Loft and in its porch.
   plainWall(k, site, [[lane.loft, back], laneAt(lane.loft)], low, painted, [], (w) => {
@@ -484,12 +483,12 @@ function frostlake(k: Kit, site: Feature) {
 /** Tall white sash in painted brick. */
 function whiteSash(k: Kit, o: Opening) {
   joinery(k, o, { cols: 3, rows: 4, sash: true })
-  sillOf(k, o, 'stone:#d9d2bf', 0.1)
+  sillOf(k, o, '#dcd7c8', 0.1)
 }
 function gothic(k: Kit, o: Opening, rise: number) {
   gothicSash(k, o, rise)
-  arched(k, o, rise, painted, true, '#b9baa8')
-  sillOf(k, o, 'stone:#d9d2bf', 0.09)
+  arched(k, o, rise, painted, true, '#d5d5c4')
+  sillOf(k, o, '#dcd7c8', 0.09)
 }
 
 function littleNewnham(k: Kit, site: Feature) {
@@ -505,15 +504,15 @@ function littleNewnham(k: Kit, site: Feature) {
     gothic(k, pointed, 0.6)
     for (const s of [-1, 1] as const) shutter(k, pointed, 0.6, s, shutters)
     whiteSash(k, first)
-    k.box(blocked.x, 1.05, -0.085, blocked.w, 2.2, 0.012, painted)
+    k.box(blocked.x, 1.05, -0.085, blocked.w, 2.2, 0.012, '#e9e6dc')
     k.box(small.x, 1.785, -0.09, small.w, 0.75, 0.02, '#cfccc0')
-    sillOf(k, small, 'stone:#e4dfd0', 0.05)
+    sillOf(k, small, '#e6e2d6', 0.05)
     gableHead(k, half, pile.eaves, apex, painted)
     verge(k, half, pile.eaves, apex, painted, 'metal:#d3d5d2')
     k.cyl(-1.62, 1.25, 0.03, 0.02, 0.02, 2.4, white, 6)
     pipe(k, w / 2 - 0.03, grade(w / 2 - 0.2), pile.eaves - 0.15, white)
     k.box(w / 2 - 0.03, pile.eaves - 0.08, 0.1, 0.24, 0.22, 0.17, iron)
-  }, painted) // prettier-ignore
+  })
   // The west half has its long front to the garden and a hipped end to the lane.
   const north: [Vec2, Vec2] = [laneAt(lane.piles), [lane.west, 511]],
     window = opening(0.1, 1, 0.6, 2.62, 0.17)
@@ -524,7 +523,7 @@ function littleNewnham(k: Kit, site: Feature) {
     k.box(1.55, 4.75, 0.03, 0.18, 0.26, 0.06, '#e0a02c')
     // Iron guard stone at the gateway.
     k.cyl(w / 2 - 0.12, grade(w / 2) + 0.2, 0.05, 0.05, 0.11, 0.46, iron, 7)
-  }, painted) // prettier-ignore
+  })
   const west: [Vec2, Vec2] = [
     [lane.west, 511],
     [-346.7, 526],
@@ -541,11 +540,11 @@ function littleNewnham(k: Kit, site: Feature) {
     }
     for (const o of lower) whiteSash(k, o)
     joinery(k, garden, { cols: 4, rows: 4, posts: 1 })
-    k.box(garden.x, 0.1, 0.12, 1.5, 0.2, 0.34, 'stone:#bdb7a6')
+    k.box(garden.x, 0.1, 0.12, 1.5, 0.2, 0.34, 'portland:#cbc5b5')
     k.box(-0.6, 3.02, 0.42, w - 2.4, 0.07, 0.86, lead)
     k.box(-0.6, 2.93, 0.4, w - 2.5, 0.12, 0.8, white)
     pipe(k, -3.3, grade(-3.3), house.eaves - 0.1, iron)
-  }, painted) // prettier-ignore
+  })
   const south: [Vec2, Vec2] = [
       [-346.7, 526],
       [-339.5, 526],
@@ -875,8 +874,8 @@ function boundary(k: Kit, site: Feature) {
     const l = door.x - door.w / 2,
       r = door.x + door.w / 2,
       y = g + 3.05
-    masonry(k, w, foot, y, painted, [door], painted)
-    arched(k, door, 0.52, painted, false)
+    masonry(k, w, foot, y, painted, [door], '#e9e6dc')
+    arched(k, door, 0.52, painted, false, '#e9e6dc')
     flat(k, [[left, y, 0], [right, y, 0], [right, low, 0], [step, high, 0], [left, high, 0]], painted, [0, 0, 1], y) // prettier-ignore
     flat(k, [[left, foot, -wallThick], [l, foot, -wallThick], [l, y, -wallThick], [left, y, -wallThick]], painted, [0, 0, -1]) // prettier-ignore
     flat(k, [[r, foot, -wallThick], [right, foot, -wallThick], [right, y, -wallThick], [r, y, -wallThick]], painted, [0, 0, -1]) // prettier-ignore
@@ -893,10 +892,10 @@ function boundary(k: Kit, site: Feature) {
       step - left + 0.06,
       0.14,
       wallThick + 0.16,
-      'stone:#c9c6ba'
+      'portland:#d6d2c6'
     )
     const run = Math.hypot(right - step, high - low)
-    k.box((step + right) / 2, (high + low) / 2 + 0.05, -wallThick / 2, run + 0.06, 0.1, wallThick + 0.16, 'stone:#c9c6ba', 0, 0, -Math.atan2(high - low, right - step)) // prettier-ignore
+    k.box((step + right) / 2, (high + low) / 2 + 0.05, -wallThick / 2, run + 0.06, 0.1, wallThick + 0.16, 'portland:#d6d2c6', 0, 0, -Math.atan2(high - low, right - step)) // prettier-ignore
     boards(k, x, g - 0.02, 1.04, 2.9, -0.2, '#d6d3c6', '#b5b2a4')
     k.ball(x + 0.4, g + 1.05, -0.15, 0.03, 0.03, 0.03, iron)
     k.cyl(x + 1.05, grade(x + 1) + 0.2, 0.05, 0.05, 0.11, 0.46, iron, 7)
@@ -914,7 +913,7 @@ function boundary(k: Kit, site: Feature) {
     for (const s of [-1, 1])
       flat(k, [[(s * w) / 2, foot, 0], [(s * w) / 2, foot, -wallThick], [(s * w) / 2, top, -wallThick], [(s * w) / 2, top, 0]], garden, [s, 0, 0]) // prettier-ignore
     flat(k, [[-w / 2, foot, -wallThick], [w / 2, foot, -wallThick], [w / 2, top, -wallThick], [-w / 2, top, -wallThick]], garden, [0, 0, -1]) // prettier-ignore
-    k.box(0, top + 0.05, -wallThick / 2, w + 0.12, 0.12, wallThick + 0.14, 'stone:#bdb6a2')
+    k.box(0, top + 0.05, -wallThick / 2, w + 0.12, 0.12, wallThick + 0.14, 'portland:#cbc4b0')
   })
   for (const [p, q] of yardGates)
     elevation(k, site, p, q, (w, _base, grade) => {

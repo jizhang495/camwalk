@@ -10,13 +10,14 @@ import {
   arched,
   boards,
   eaves,
-  gableHead,
+  ivy,
   glass,
   iron,
   lead,
   opening,
   painted,
   pipe,
+  paleWall,
   pitched,
   plainWall,
   sillOf,
@@ -41,7 +42,8 @@ import {
   walkWall,
   walkWallHigh,
 } from './maltingLanePlan'
-import { climber } from './wychfieldParts'
+import { coat } from './homeFinish'
+import { shrub } from './placeParts'
 
 // The white house on the corner of Malting Lane and Church Rate Walk, and the
 // yellow cottages behind it. The map divides the house between two outlines.
@@ -49,12 +51,12 @@ import { climber } from './wychfieldParts'
 // front, 6527671 (5 July 2020), 2162925 (16 November 2010) and 2203457
 // (20 December 2010) for the cottages. Roofs follow the 1 m laser survey. The
 // west and south sides of the house and the back of the cottages are estimates.
-const yellow = 'stock:#fff0cc',
+const yellow = coat('gault:#d6be8a'),
   plinth = '#e9e6dc',
   green = 'enamel:#1e5a42',
   greenSeam = 'enamel:#154333',
   clay = 'matte:#9c4a38',
-  stone = 'stone:#e9e4d6'
+  stone = '#ece8dc'
 
 const tall = { eaves: 8.65, crown: 9.95 }
 const cottages = { eaves: 5.35, ridge: 7.25 }
@@ -114,18 +116,19 @@ export function whiteHouse(k: Kit, site: Feature) {
       k.box(x, left.sill + 0.07, 0.03, 0.2, 0.13, 0.13, 'matte:#a5583c')
       k.ball(x, left.sill + 0.2, 0.05, 0.14, 0.11, 0.1, i % 2 ? '#58713f' : '#6d8250')
     }
-    for (const s of [-1, 1]) k.box((s * (w / 2 + bay.half)) / 2, 4.62, 0.006, w / 2 - bay.half, 0.045, 0.03, stone)
+    for (const s of [-1, 1])
+      k.box((s * (w / 2 + bay.half)) / 2, 4.62, 0.006, w / 2 - bay.half, 0.045, 0.03, stone)
     consoles(k, w)
     canted(k, grade(0))
     k.box(-w / 2 + 0.16, 3.2, 0.012, 0.24, 0.2, 0.024, iron)
-  }, painted) // prettier-ignore
+  })
   plainWall(k, site, eastFront, tall.eaves, painted, eastHoles(), (w, grade) => {
     const [door, ...windows] = eastHoles()
     for (const o of windows) whiteSash(k, o)
     consoles(k, w)
     pipe(k, -w / 2 + 0.25, grade(-w / 2 + 0.3), tall.eaves - 0.4, white)
     doorSteps(k, door, grade)
-  }, painted) // prettier-ignore
+  })
   const west: [Vec2, Vec2] = [rowPoint(row.north, row.far), rowPoint(0, row.far)],
     holes = westHoles(1.65)
   plainWall(k, site, west, tall.eaves, painted, holes, (w) => {
@@ -133,7 +136,7 @@ export function whiteHouse(k: Kit, site: Feature) {
     for (const o of holes.slice(2, 4)) guard(k, o.x, o.sill + 0.02, 0.14, o.w + 0.1, 0.32)
     k.box(0, 4.62, 0.006, w, 0.045, 0.03, stone)
     consoles(k, w)
-  }, painted) // prettier-ignore
+  })
   hipped(k, row.north, 0, 0.34, 0.02)
   const y = tall.eaves - 0.05
   eaves(k, northFront, y, 0.34)
@@ -207,7 +210,7 @@ function doorSteps(k: Kit, door: Opening, grade: (x: number) => number) {
   for (let i = 0; i < 3; i++) {
     const h = high - i * 0.18,
       d = out - (2 - i) * 0.27
-    k.box(x, (foot + h) / 2 - i * 0.002, d / 2, wide - 0.002 * i, h - foot, d, 'stone:#c5bfae')
+    k.box(x, (foot + h) / 2 - i * 0.002, d / 2, wide - 0.002 * i, h - foot, d, 'portland:#d3cdbd')
   }
   for (const s of [-1, 1]) {
     const u = x + s * (wide / 2 - 0.08)
@@ -283,7 +286,7 @@ export function churchRateCottages(k: Kit, site: Feature) {
       [-1.5, 4.2, 7],
       [8.6, 2.6, 11],
     ])
-      k.at(0, 0, 0.12, 0, () => climber(k, [u - long / 2, u + long / 2], [1.05, 2.5], { seed, leaves: 6 }))
+      k.at(0, 0, 0.15, 0, () => ivy(k, [u - long / 2, u + long / 2], [0.8, 2.5], { seed }))
   })
 }
 
@@ -296,13 +299,13 @@ function southHouse(k: Kit, site: Feature) {
     k.box(0, 4.62, 0.006, w, 0.045, 0.03, stone)
     consoles(k, w)
     pipe(k, -w / 2 + 0.06, 0.1, tall.eaves - 0.4, iron)
-  }, painted) // prettier-ignore
+  })
   // The garden front is exposed for 4.5 m, and above the lower part beyond.
   const south: [Vec2, Vec2] = [rowPoint(row.tall, row.far), rowPoint(row.tall, row.east)],
     rear = [0.75, 3.3, 6.3].map((sill, i) => opening(-1.75, 1, sill, sill + [1.75, 1.9, 1.7][i], 0.12))
   plainWall(k, site, south, tall.eaves, painted, rear, () => {
     for (const o of rear) whiteSash(k, o)
-  }, painted) // prettier-ignore
+  })
   plainWall(k, site, [rowPoint(row.tall, row.east), rowPoint(0, row.east)], tall.eaves, painted) // prettier-ignore
   hipped(k, 0, row.tall, 0.02, 0.34)
   // Lead gutter between the two roofs.
@@ -339,8 +342,8 @@ function lowerPart(k: Kit, site: Feature) {
     boards(k, door.x, grade(door.x), door.w - 0.1, 2.02, -0.09, 'enamel:#2b3a34', 'enamel:#1d2824', 5)
     k.box(door.x, 2.17, -0.06, door.w, 0.16, 0.09, white)
     pipe(k, w / 2 - 0.4, grade(w / 2 - 0.4), low.east - 0.1, iron)
-    climber(k, [-w / 2 + 0.05, -w / 2 + 1.1], [0.3, 4.3], { seed: 4, leaves: 5 })
-  }, painted) // prettier-ignore
+    ivy(k, [-w / 2 + 0.05, -w / 2 + 1], [0.1, 3.6], { seed: 4 })
+  })
   const south: [Vec2, Vec2] = [rowPoint(row.low, row.back), rowPoint(row.low, 0)]
   elevation(k, site, ...south, (w, base) => {
     const axis = w / 2 - low.axis
@@ -351,7 +354,7 @@ function lowerPart(k: Kit, site: Feature) {
     rear = [-1.7, 1.7].flatMap((x) => [opening(x, 1, 0.8, 2.4, 0.1), opening(x, 1, 4.2, 5.8, 0.1)])
   plainWall(k, site, back, low.west, painted, rear, () => {
     for (const o of rear) whiteSash(k, o, 3, 4)
-  }, painted) // prettier-ignore
+  })
   const p = (t: number, d: number, y: number): Point => at(rowPoint(t, d), y),
     over = 0.24,
     end = row.low + 0.08
@@ -399,7 +402,7 @@ function yellowCottages(k: Kit, site: Feature) {
     const door = opening(-0.85, 0.86, g + 0.34, g + 2.66, 0.14),
       passage = opening(0.52, 0.9, g + 0.03, g + 1.98, 0.3),
       cellar = opening(3.3, 1.1, g + 0.02, g + 0.4, 0.1)
-    masonry(k, w, base, high, yellow, [...big, window, ...upper, little, door, passage, cellar], plinth)
+    paleWall(k, w, base, high, yellow, [...big, window, ...upper, little, door, passage, cellar], plinth)
     for (const o of big) joinery(k, o, { cols: 4, rows: 4, sash: true })
     joinery(k, window, { cols: 3, rows: 4, sash: true })
     for (const o of upper) joinery(k, o, { cols: 3, rows: 4, sash: true })
@@ -423,7 +426,7 @@ function yellowCottages(k: Kit, site: Feature) {
     }
     flared(k, window.x, window.head, window.w, 0.32)
     flared(k, door.x, door.head, door.w, 0.36)
-    arched(k, passage, 0.1, yellow, false, 'stock:#b9ae92')
+    arched(k, passage, 0.1, yellow.tint, false, 'stock:#b9ae92')
     flared(k, passage.x, passage.head - 0.09, passage.w, 0.24, 0.09)
     // No. 2 and the boarded door of the passage beside it.
     boards(k, door.x, door.sill, door.w - 0.12, 1.92, -0.1, green, greenSeam, 4)
@@ -451,7 +454,7 @@ function yellowCottages(k: Kit, site: Feature) {
       [0.32, 0.34],
       [0.16, 0.62],
     ])
-      k.box(door.x, g + h / 2 - 0.1, d / 2, 1.05, h + 0.2, d, 'stone:#c5bfae')
+      k.box(door.x, g + h / 2 - 0.1, d / 2, 1.05, h + 0.2, d, 'portland:#d3cdbd')
     k.rod(door.x - 0.5, g + 1.15, 0.05, door.x - 0.5, g + 0.95, 0.58, 0.015, iron, 5)
     k.box(door.x - 0.5, g + 0.46, 0.58, 0.026, 1, 0.026, iron)
     // Cellar light in a white-painted foot, seen under the large window.
@@ -483,23 +486,23 @@ function yellowCottages(k: Kit, site: Feature) {
     k.box(px, high - 0.14, 0.09, 0.2, 0.2, 0.15, iron)
     k.cyl(px - 0.12, 2.9, 0.09, 0.11, 0.05, 0.2, iron, 7)
     pipe(k, px - 0.12, grade(px), 2.82)
-    climber(k, [-w / 2 + 0.02, -w / 2 + 0.75], [g + 0.05, high - 0.3], { seed: 6, leaves: 12, rooted: true })
-    climber(k, [1.65, 2.35], [g + 0.05, 1.9], { seed: 9, leaves: 11, rooted: true })
+    ivy(k, [-w / 2 + 0.02, -w / 2 + 0.8], [g + 0.05, high - 0.2], { seed: 6, per: 44 })
+    ivy(k, [1.6, 2.5], [g + 0.05, 2.1], { seed: 9 })
   })
   const back: [Vec2, Vec2] = [rowPoint(row.low, row.back), rowPoint(row.south, row.back)],
     rear = [-3.4, 0.4, 3.4].flatMap((x) => [opening(x, 1, 0.8, 2.4, 0.12), opening(x, 0.9, 3.4, 4.9, 0.12)])
-  plainWall(k, site, back, high, yellow, rear, () => {
+  elevation(k, site, ...back, (w, base) => {
+    paleWall(k, w, base, high, yellow, rear, plinth)
     for (const o of rear) {
       joinery(k, o, { cols: 3, rows: 4, sash: true })
       sillOf(k, o, plinth)
     }
-  }, plinth) // prettier-ignore
+  })
   const deep = row.back - row.front,
     axis = row.front + deep / 2
-  elevation(k, site, rowPoint(row.south, row.back), rowPoint(row.south, row.front), (w, base) => {
-    masonry(k, w, base, high, yellow)
-    gableHead(k, w / 2, high, ridge - 0.02, yellow)
-  })
+  elevation(k, site, rowPoint(row.south, row.back), rowPoint(row.south, row.front), (w, base) =>
+    paleWall(k, w, base, high, yellow, [], plinth, ridge - 0.02)
+  )
   const over = 0.24,
     y = high - (over * (ridge - high)) / (deep / 2),
     p = (t: number, d: number, h: number): Point => at(rowPoint(t, d), h),
@@ -529,7 +532,7 @@ function front(k: Kit, site: Feature) {
         size = long / parts,
         y = (ground(p) + ground(q)) / 2
       k.at((p[0] + q[0]) / 2, y, (p[1] + q[1]) / 2, Math.atan2(p[1] - q[1], q[0] - p[0]), () => {
-        if (kerb) k.box(0, 0.02, 0, size + 0.02, 0.24, 0.16, 'stone:#b5ae9e')
+        if (kerb) k.box(0, 0.02, 0, size + 0.02, 0.24, 0.16, 'portland:#c6bfae')
         const n = Math.max(1, Math.round(size / 0.21)),
           step = size / n,
           top = railingHigh - step / 4
@@ -564,18 +567,13 @@ function front(k: Kit, site: Feature) {
   for (const line of railings) for (let i = 1; i < line.length; i++) run([line[i - 1], line[i]], true)
   for (const gate of gates) run(gate, false)
   // Loose shrubs in the two front gardens.
-  for (const [t, d, w, h] of [
-    [12.5, -0.55, 0.9, 0.7],
-    [13.6, -0.3, 1, 0.55],
-    [14.7, -0.6, 0.8, 0.6],
-    [19.4, -0.5, 0.9, 0.75],
-    [20.5, -0.35, 1.1, 0.85],
-    [21.5, -0.6, 0.8, 0.6],
-  ]) {
-    const p = rowPoint(t, d),
-      y = ground(p)
-    k.ball(p[0], y + h * 0.4, p[1], w / 2, h * 0.6, w / 2.2, '#5c7440')
-    k.ball(p[0] + 0.2, y + h * 0.62, p[1] - 0.15, w / 3, h * 0.45, w / 3, '#708a4c')
-    k.ball(p[0] - 0.14, y + h * 0.95, p[1] + 0.1, 0.06, 0.05, 0.06, '#e3c23f')
-  }
+  for (const [t, d, size, tint] of [
+    [12.5, -0.6, 0.7, '#5d7f45'],
+    [13.5, -0.35, 0.55, '#7c9a55'],
+    [14.7, -0.6, 0.65, '#6a8a4b'],
+    [19.4, -0.6, 0.7, '#5d7f45'],
+    [20.4, -0.4, 0.85, '#7c9a55'],
+    [21.4, -0.65, 0.6, '#5d7f45'],
+  ] as const)
+    shrub(k, ...rowPoint(t, d), size, tint)
 }
