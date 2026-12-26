@@ -22,7 +22,7 @@ export const shrubs: [x: number, z: number, width: number, height: number, tint:
 ]
 
 export default {
-  bounds: [-366, -1522, -279, -1491],
+  bounds: [-361, -1515, -311, -1492],
   trees: [
     [-363.4, -1503.3, 4.8, 2.9],
     [-344.45, -1498.6, 4.2, 3.1],

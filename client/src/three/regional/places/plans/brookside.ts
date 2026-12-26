@@ -78,7 +78,7 @@ export const brook: Reach[] = [
 // Last section before the conduit turns under Bateman Street.
 export const outlet: Vec2 = [345.7, 995.76]
 export default {
-  bounds: [337, 790, 381, 997],
+  bounds: [339, 791, 377, 997],
   homes: ['w159706921', 'w159706925', 'w159706922', 'w159706919', 'w159706926', 'w159706918', 'w532902196'],
   trees: [
     [346.4, 986, 20.5, 10],

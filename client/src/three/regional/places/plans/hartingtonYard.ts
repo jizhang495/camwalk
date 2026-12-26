@@ -29,7 +29,7 @@ export const shrubs: [u: number, v: number, size: number, tint: string][] = [
 
 type Wall = NonNullable<PlacePlan['walls']>[number]
 export default {
-  bounds: [1822.6, 1857, 1845, 1902],
+  bounds: [1822, 1857, 1845, 1901],
   walls: [
     ...fences.map((line, i): Wall => ['boards-' + i, line, 0.1, 1.78]),
     ['side-gate', gate, 0.1, 1.68],
