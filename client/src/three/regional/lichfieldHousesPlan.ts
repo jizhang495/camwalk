@@ -92,12 +92,12 @@ export const houses = {
         tint: redWall,
         cap: redCap,
       },
-      // The high wall runs on to the garages.
+      // The high wall runs on to the garages, along the back of the footway of Cowper Road.
       {
         kind: 'wall',
         line: [
-          [8.24, 15.34],
-          [8.36, 21.2],
+          [8.04, 15.34],
+          [7.7, 21.2],
         ],
         high: 2.15,
         tint: redWall,

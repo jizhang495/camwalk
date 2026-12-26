@@ -27,7 +27,6 @@ import { spandrels } from '../regional/homeFronts'
 const cream = coat('render:#ecd8b0'),
   brick = coat('brick:#9a5b45'),
   tiles = coat('plain:#5f5046')
-const soldier = coat('brick:#7f4c3c').tint
 const w = 6.74,
   d = 10.8,
   step = 4.3,
@@ -101,15 +100,11 @@ function garage(h: House) {
       }
       k.box(1.42, 1.02, z + 0.07, 0.16, 0.05, 0.03, '#232426')
       // Bricks on end over the doors and along the top.
-      const n = 36
       for (const [y, t] of [
-        [2.12, 2.345],
-        [top - 0.21, top],
+        [2.12, 2.335],
+        [top - 0.215, top],
       ])
-        for (let i = 0; i < n; i++) {
-          const w = (r - l) / n
-          k.box((i + 0.5) * w, (y + t) / 2, 0.004, w - 0.01, t - y - 0.01, 0.022, i % 3 ? brick.tint : soldier)
-        }
+        panel(k, 0, r - l, y, t, 0.012, { ...brick, turn: Math.PI / 2 })
     },
   })
   h.side([r, gate], [r, step], { top, wall: brick })

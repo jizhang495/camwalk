@@ -51,6 +51,16 @@ function solid({ ring, pitch, edge, over = 0.65 }: Body): Solid {
   return { sides, ring, edge }
 }
 const minus = (a: Plane, b: Plane, more = 0): Plane => [a[0] - b[0], a[1] - b[1], a[2] - b[2] + more]
+/** Area over half the outline, which is close to the width of a narrow strip. */
+function breadth(ring: Vec2[]) {
+  let [area, round] = [0, 0]
+  ring.forEach(([u, v], i) => {
+    const [s, t] = ring[(i + 1) % ring.length]
+    area += u * t - s * v
+    round += Math.hypot(s - u, t - v)
+  })
+  return Math.abs(area) / round
+}
 const flip = ([a, b, c]: Plane): Plane => [-a, -b, -c]
 /** The parts of a convex outline outside a range which is given by its half planes. */
 function without(rings: Vec2[][], range: Plane[]) {
@@ -133,6 +143,8 @@ export function hipped(
           ...other.sides.map((s) => s.inside),
         ])
       })
+      // A fold shared by two parts leaves a strip of a hair's width, with creases of its own.
+      pieces = pieces.filter((piece) => breadth(piece) > 1e-3)
       // No crease where one slope runs on into the next part.
       const same = (p: Plane, q: Plane) => p.every((c, m) => Math.abs(c - q[m]) < 1e-6)
       const level = (other: Plane, a: Vec2, b: Vec2) =>
