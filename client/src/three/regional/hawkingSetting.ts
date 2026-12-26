@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { boundarySpan } from './boundarySpan'
-import { solidShrub } from './solidSpans'
+import { frameAt, solidBox, solidPost, solidShrub, type Solid } from './solidSpans'
 
 // Walls, trees and garden furniture round the Stephen Hawking Building. The
 // models draw them and navigation takes the solid pieces from here, so keep
@@ -40,14 +40,22 @@ export const bedWall: Vec2[] = [
 export const wallDepth = 0.32
 
 export type Kind = 'redwood' | 'fir' | 'broad' | 'small' | 'birch'
-export type Planted = { at: Vec2; kind: Kind; h: number; r: number; girth: number }
+export type Planted = {
+  at: Vec2
+  kind: Kind
+  h: number
+  r: number
+  girth: number
+  /** Metres to walk under the boughs from here on, where a path runs north of the trunk. */
+  north?: number
+}
 export const planted: Planted[] = [
   // The giant redwood kept beside the bend of the building.
   { at: [-537, 183.4], kind: 'redwood', h: 24.5, r: 5.2, girth: 0.72 },
   { at: [-541, 190.4], kind: 'fir', h: 15, r: 3.3, girth: 0.34 },
   { at: [-545.4, 168], kind: 'broad', h: 10, r: 3.3, girth: 0.26 },
   // East of the building, between its path and Harvey Court.
-  { at: [-500.6, 161.2], kind: 'redwood', h: 21.5, r: 4.4, girth: 0.52 },
+  { at: [-500.6, 161.2], kind: 'redwood', h: 21.5, r: 4.4, girth: 0.52, north: 2.4 },
   { at: [-500.7, 168.6], kind: 'fir', h: 15, r: 3, girth: 0.32 },
   { at: [-499.6, 176], kind: 'small', h: 5.8, r: 2.1, girth: 0.12 },
   { at: [-502.4, 150.7], kind: 'small', h: 6.4, r: 2.3, girth: 0.13 },
@@ -56,11 +64,22 @@ export const planted: Planted[] = [
 ]
 
 /**
- * Width that a walker has to go round: the trunk of a broad tree, or two thirds of the
- * lowest boughs of a conifer, which hang down to the ground.
+ * What a walker has to go round: the trunk of a broad tree, or the lowest boughs of a
+ * conifer, which hang down to the ground. Two boxes across each other come close to their
+ * round. Only the loose tips give way, and the boughs over a path to the north of the trunk.
  */
-export const girthAt = ({ kind, r, girth }: Planted) =>
-  kind === 'redwood' ? 1.1 * r : kind === 'fir' ? 1.3 * r : 2 * girth
+export function treeSolids(id: string, { at, kind, r, girth, north = Infinity }: Planted): Solid[] {
+  if (kind !== 'redwood' && kind !== 'fir') return [solidPost(id, at, 2 * girth, 3)]
+  const boughs = kind === 'redwood' ? 0.8 * r : r,
+    [far, near] = [0.92 * boughs, 0.6 * boughs]
+  return [
+    [far, near],
+    [near, far],
+  ].map(([across, along], i) => {
+    const top = Math.min(along, north)
+    return solidBox(`${id}-${i}`, frameAt(at, 0), 0, (along - top) / 2, 2 * across, along + top, 3)
+  })
+}
 
 /** Low evergreens by the north-east corner and along the north end: place and height. */
 export const evergreens: [x: number, z: number, h: number][] = [
@@ -118,11 +137,7 @@ export const hawkingEdges = [
     0.9
   ),
   ...evergreens.flatMap(([x, z, h], i) => solidShrub('hawking-evergreen-' + i, [x, z], 1.25 * h, h)),
-  ...planted.map((p, i) => {
-    const [x, z] = p.at,
-      r = girthAt(p) / 2
-    return span('tree-' + i, [x - r, z], [x + r, z], 'square', 3)
-  }),
+  ...planted.flatMap((p, i) => treeSolids('hawking-tree-' + i, p)),
   ...tables.map(([x, z, yaw], i) => {
     const c = Math.cos(yaw) * 0.75,
       s = Math.sin(yaw) * 0.75

@@ -51,7 +51,7 @@ function light(k: Kit, x: number, y: number, w: number, h: number, screen: numbe
     // White fins and bands end at the opening, so the dark lining stands clear of them.
     clear = 0.012
   lining(k, hole(x + clear, y + clear, w - 2 * clear, h - 2 * clear), deep, [frame, frame, shade, frame])
-  pane(k, x, y, -deep, w, h, glass)
+  pane(k, x, y, -deep - 0.005, w, h, glass)
   if (screen) pane(k, x + 0.05, y + 0.1, -deep + 0.012, w - 0.1, screen, veil)
   k.box(x + w / 2, y + 0.05, -deep + 0.03, w, 0.1, 0.06, frame)
   k.box(x + w / 2, y + h - 0.13, -deep + 0.03, w, 0.26, 0.06, shade)
@@ -453,7 +453,7 @@ function box(k: Kit) {
     [west / 2, south - 0.1, deep - 0.06, 0.2],
     [west + 0.1, south / 2, 0.2, south - 0.06],
   ])
-    k.box(x, high + 0.1, z, w, 0.22, d, coping)
+    k.box(x, high + 0.1, z, w + 0.02, 0.22, d + 0.02, coping)
   cover(k, ring, high + 0.02, 'matte:#77797a')
   // Dark metal ceiling with small lamps.
   const under = 'enamel:#54555b'

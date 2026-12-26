@@ -332,7 +332,7 @@ function foyer(k: Kit, l: number, r: number, base: number, posts: number) {
   pane(k, l, foot, z, w, head - foot, 'glass:#33413f')
   for (let i = 0; i <= posts; i++)
     k.box(
-      Math.min(r - 0.05, Math.max(l + 0.05, l + (w * i) / posts)),
+      Math.min(r - 0.055, Math.max(l + 0.055, l + (w * i) / posts)),
       (foot + head) / 2,
       z + 0.05,
       0.1,
@@ -704,8 +704,10 @@ function way(k: Kit) {
       [s - n, 0.6],
       [0, 0.6],
     ]
-    quad(k, [0, nw - 0.6, n], [0, sw - 0.6, s], [0, sw, s], [0, nw, n], rough, uv)
-    quad(k, [inner, se - 0.6, s], [inner, ne - 0.6, n], [inner, ne, n], [inner, se, s], rough, uv)
+    // Half a centimetre before the faces of the piers.
+    const [l, r] = [-0.005, inner + 0.005]
+    quad(k, [l, nw - 0.6, n], [l, sw - 0.6, s], [l, sw, s], [l, nw, n], rough, uv)
+    quad(k, [r, se - 0.6, s], [r, ne - 0.6, n], [r, ne, n], [r, se, s], rough, uv)
   }
 }
 

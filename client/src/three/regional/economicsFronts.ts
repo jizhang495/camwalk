@@ -190,7 +190,7 @@ export function stack(k: Kit, x: number, w: number) {
 
 /** Tall dark stair window with a rail at each landing. */
 export function slot(k: Kit, x: number, z: number, w: number, foot: number, head: number, depth = 0.3) {
-  slab(k, x, foot, z + 0.004, w, head - foot, 0.05, dim)
+  slab(k, x + 0.005, foot, z + 0.004, w - 0.01, head - foot, 0.05, dim)
   slab(k, x, foot, z + 0.03, 0.05, head - foot, 0.08, black)
   slab(k, x + w - 0.05, foot, z + 0.03, 0.05, head - foot, 0.08, black)
   const n = Math.round((head - foot) / 0.96)

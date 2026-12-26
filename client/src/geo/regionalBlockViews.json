@@ -1984,6 +1984,6 @@
   {"id":"w972913152","name":"Gibson House","pos":[1041.91,-231.28],"view":[1036.09,-225.13],"pitch":0.2207,"aliases":["57–61 Burleigh Street"],"connected":true},
   {"id":"w972913153","name":"19–29 Fitzroy Street","pos":[903.5,-300.8],"view":[914,-311.9],"pitch":0.214,"aliases":[],"connected":true},
   {"id":"w972913154","name":"75 Burleigh Street","pos":[954.5,-305.5],"view":[963.7,-292.4],"pitch":0.2045,"aliases":[],"connected":true},
-  {"id":"w98523431","name":"Forbes Mellon Library, Clare College","pos":[-568.9,-121.4],"view":[-546.9,-121.65],"pitch":0.123,"aliases":["Forbes Mellon Library","Ashby Court"],"connected":true},
+  {"id":"w98523431","name":"Forbes Mellon Library, Clare College","pos":[-568.9,-121.4],"view":[-545.9,-121.65],"pitch":0.1177,"aliases":["Forbes Mellon Library","Ashby Court"],"connected":true},
   {"id":"w98523434","name":"Memorial Court · Ashby Court Range","pos":[-561.5,-112.1],"view":[-549.5,-104.8],"pitch":0.205,"aliases":["Memorial Court","Ashby Court Range"],"connected":true,"partOf":"w139285980"}
 ]

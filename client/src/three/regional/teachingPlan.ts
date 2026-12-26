@@ -203,7 +203,13 @@ export const teachingSolids: Solid[] = [
   ),
   ...line('door-rail', [doorRail.from, doorRail.v], [doorRail.to, doorRail.v], 0.08, 1.05),
   solidPost('teaching-post', inGarden(...pushPost), 0.14, 1),
-  ...hornbeams.map((p, i) => solidPost('teaching-hornbeam-' + i, inHall(...p), 3.2, 0.7)),
+  // Cycle hoops and rough stones stand in a ring round each trunk.
+  ...hornbeams.flatMap((p, i) =>
+    [
+      [3.2, 1.9],
+      [1.9, 3.2],
+    ].map(([w, d], j) => solidBox(`teaching-hornbeam-${i}-${j}`, inHall, ...p, w, d, 0.7))
+  ),
   solidBox(
     'teaching-stands',
     inHall,
