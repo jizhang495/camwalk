@@ -1,6 +1,6 @@
 import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
-import { terrain, type Kit } from '../kit'
+import { rigid, terrain, type Kit } from '../kit'
 import { coat, face, flat, panel, sheet, type Point } from './homeFinish'
 import { door, lights, onEdge, opening, pipe, sill, slope, wall, type Opening, type Site } from './gwydirParts'
 import { from, landing, recess, rows, stair, stairAt, yardHigh, yardWall, type Row } from './newParkPlan'
@@ -415,23 +415,26 @@ function streetEdge(k: Kit, r: Row) {
 
 /** Brick wall with a stone coping on the ground, through places on the map. */
 export function yard(k: Kit, line: Vec2[], high: number) {
-  terrain(k, () => {
-    for (let i = 1; i < line.length; i++) {
-      const [p, q] = [line[i - 1], line[i]],
-        w = Math.hypot(q[0] - p[0], q[1] - p[1]),
-        n = Math.ceil(w / 3)
-      for (let j = 0; j < n; j++) {
-        const at = (t: number): Vec2 => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]
-        const [a, b] = [at(j / n), at((j + 1) / n)]
+  for (let i = 1; i < line.length; i++) {
+    const [p, q] = [line[i - 1], line[i]],
+      w = Math.hypot(q[0] - p[0], q[1] - p[1]),
+      n = Math.ceil(w / 4)
+    for (let j = 0; j < n; j++) {
+      const at = (t: number): Vec2 => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]
+      const [a, b] = [at(j / n), at((j + 1) / n)]
+      rigid(k, k.ground((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), () => {
         for (const [l, m] of [
           [a, b],
           [b, a],
         ])
-          onEdge(k, l, m, (d) => panel(k, -0.1, d + 0.1, -0.2, high - 0.07, 0.1, flat(brick.tint), l === a ? (j * w) / n : 0))
-        onEdge(k, a, b, (d) => k.box(d / 2, high - 0.035, 0, d + 0.2, 0.07, 0.28, stone))
-      }
+          onEdge(k, l, m, (d) => {
+            panel(k, -0.1, d + 0.1, -0.25, high - 0.07, 0.1, brick, l === a ? (j * w) / n : 0)
+            k.at(d, 0, 0, Math.PI / 2, () => panel(k, -0.1, 0.1, -0.25, high - 0.07, 0.1, brick))
+          })
+        onEdge(k, a, b, (d) => k.box(d / 2, high - 0.035, 0, d + 0.24, 0.07, 0.28, stone))
+      })
     }
-  })
+  }
 }
 
 export const newParkRow =

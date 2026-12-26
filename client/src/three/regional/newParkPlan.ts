@@ -213,17 +213,29 @@ const corners = (points: Vec2[], heights: number[]): Floor['corners'] => {
   const ring = points.map(([x, z], i): [number, number, number] => [x, heights[i], z])
   return (area > 0 ? ring.reverse() : ring) as Floor['corners']
 }
-const open: Vec2 = [a1[0] + b1[0] - inner[0], a1[1] + b1[1] - inner[1]]
-const level = (points: Vec2[]): Floor => ({
+const onRail = (line: Line, p: Vec2, dir: Vec2) => meet(line, [p, move(p, [dir, 1])])
+const footA = onRail(railA, a1, alongA),
+  footB = onRail(railB, b1, alongB)
+/** Strips of the forecourt before the round ends, as rings. */
+export const courtEnds: Vec2[][] = [
+  [a0, onRail(railA, a0, alongA), footA, a1],
+  [rows.south.at(endB, 0.3), rows.south.at(endB, rows.south.rail), footB, b1],
+]
+/** Head of the steps, in pieces that match the flight. */
+const third = [0, 1, 2, 3].map((i) => (i / 1.5 - 1) * steps.half)
+const flag = (points: Vec2[]): Floor => ({
   way: 'new-park-court',
-  corners: corners(points, [0, 0, 0, 0].map(() => high(courtRise))),
+  corners: corners(
+    points,
+    points.map(() => high(courtRise))
+  ),
   rails: 0,
 })
-const onRail = (line: Line, p: Vec2, dir: Vec2) => meet(line, [p, move(p, [dir, 1])])
+const fan = (a: Vec2, b: Vec2): Floor => flag([stepsCentre, a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], b])
 /** The curved flight, the court between the wings and its strips along both streets. */
 export const newParkFloors: Floor[] = [
-  ...[-1, 0, 1].map((i): Floor => {
-    const [l, r] = [i - 0.5, i + 0.5].map((t) => (t * 2 * steps.half) / 3)
+  ...third.slice(1).map((r, i): Floor => {
+    const l = third[i]
     const [low, top] = [foot + 0.22, steps.top]
     const ground = (p: Vec2) => terrainHeight(...p) + 0.05
     const p = [stepPoint(low, l), stepPoint(low, r), stepPoint(top, r), stepPoint(top, l)]
@@ -233,20 +245,14 @@ export const newParkFloors: Floor[] = [
       rails: 0,
     }
   }),
-  level([
-    stepPoint(steps.top, -steps.half),
-    stepPoint(steps.top, steps.half),
-    move(stepPoint(steps.top, steps.half), [inward, 2]),
-    move(stepPoint(steps.top, -steps.half), [inward, 2]),
-  ]),
-  level([a1, open, b1, inner]),
-  level([a0, onRail(railA, a0, alongA), onRail(railA, open, alongA), open]),
-  level([
-    rows.south.at(endB, 0.3),
-    rows.south.at(endB, rows.south.rail),
-    onRail(railB, open, alongB),
-    open,
-  ]),
+  ...third.slice(1).map((r, i) => fan(stepPoint(steps.top, third[i]), stepPoint(steps.top, r))),
+  fan(footA, stepPoint(foot, -steps.half)),
+  fan(stepPoint(foot, steps.half), footB),
+  fan(footB, b1),
+  fan(b1, inner),
+  fan(inner, a1),
+  fan(a1, footA),
+  ...courtEnds.map(flag),
 ]
 
 /** Shrubs of the forecourt on the side of New Park Street: place, width and height above it. */

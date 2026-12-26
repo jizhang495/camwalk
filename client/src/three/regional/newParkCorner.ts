@@ -10,6 +10,7 @@ import {
   alongB,
   balconyDeep,
   block,
+  courtEnds,
   courtHedge,
   courtLevel,
   courtRail,
@@ -364,20 +365,14 @@ function forecourt(k: Kit) {
     }
   }
   const [lineA, lineB] = courtWalls
-  const { a0, a1, a2, a3, b1, b2, b3, c1, c2 } = block
-  const foot = (p: Vec2, [a, b]: Vec2[]): Vec2 => {
-    const w = size(a, b),
-      t = ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / (w * w)
-    return lerp(a, b, t)
-  }
-  const sA = foot(a1, lineA.slice(1, 3)),
-    sB = foot(b1, lineB.slice(1, 3))
+  const { a1, a2, a3, b1, b2, b3, c1, c2 } = block
+  const [endA, endB] = courtEnds
   const n = 9
   const turn = (i: number) => -steps.half + (2 * steps.half * i) / n
   const head = Array.from({ length: n + 1 }, (_, i) => stepPoint(steps.top, turn(i)))
-  floorOf([a0, lineA[1], sA, a1])
-  floorOf([lineB[0], lineB[1], sB, b1])
-  floorOf([sA, lineA[2], ...head, lineB[2], sB, b1, b2, b3, c2, c1, a3, a2, a1], stepsCentre)
+  floorOf(endA)
+  floorOf(endB)
+  floorOf([endA[2], lineA[2], ...head, lineB[2], endB[2], b1, b2, b3, c2, c1, a3, a2, a1], stepsCentre)
 
   // Five curved steps of grey stone.
   for (let i = 0; i < steps.n; i++) {
