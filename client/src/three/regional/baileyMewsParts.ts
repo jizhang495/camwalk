@@ -229,7 +229,7 @@ export function hood(k: Kit, [u0, u1]: Vec2, v: number, low: number, out = 1.05,
     mid = (u0 + u1) / 2
   slope(k, [[u0, low, f], [u1, low, f], [u1, high, b], [u0, high, b]], slates) // prettier-ignore
   k.box(mid, low - 0.05, f + 0.02, u1 - u0 + 0.02, 0.13, 0.09, brown)
-  k.box(mid, low - 0.045, (f + b) / 2, u1 - u0, 0.03, out, dim(boards, 0.8))
+  k.box(mid, low - 0.03, (f + b) / 2, u1 - u0, 0.06, out, dim(boards, 0.8))
   k.tri([u0, low, f], [u0, high, b], [u0, low, b], boards)
   k.tri([u1, low, f], [u1, low, b], [u1, high, b], boards)
 }

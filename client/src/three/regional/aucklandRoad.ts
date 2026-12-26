@@ -46,7 +46,7 @@ function framed(k: Kit, { x, w, low, top, split }: Opening, z: number, frame: st
   const [y, h, t] = [(low + top) / 2, top - low, 0.06]
   sheet(k, x - w / 2, x + w / 2, low, top, z, glass)
   for (const s of both) {
-    k.box(x + s * (w / 2 - t / 2), y, z + 0.03, t, h, 0.06, frame)
+    k.box(x + s * (w / 2 - t / 2 - 0.004), y, z + 0.03, t, h, 0.06, frame)
     k.box(x, y + s * (h / 2 - t / 2), z + 0.028, w - 2 * t, t, 0.056, frame)
   }
   if (split) k.box(x + (split - 0.5) * w, y, z + 0.029, t, h, 0.058, frame)
