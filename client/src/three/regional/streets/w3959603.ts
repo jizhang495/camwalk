@@ -29,7 +29,7 @@ import type { StreetStudy } from '../streetStudies'
 // all of the bungalow but its walls and roof. The map has the fronts of the first
 // eight on the west side 1.5 to 2.5 m too far back. They stay where it has them.
 const red = 'brick:#9c5340',
-  bright = 'brick:#a4523c',
+  bright = 'brick:#ad6047',
   scarlet = 'brick:#b04a35',
   pale = 'gault:#c2b492',
   brown = 'gault:#a4926d',
@@ -116,6 +116,7 @@ const redCorners = {
   garden: 'rail',
   railFoot: 0.62,
   gardenWall: pale,
+  yard: plot(12),
 } satisfies Partial<HomeRow>
 
 /** White lintels, white round arches and brick teeth under the eaves. */
@@ -124,6 +125,7 @@ const whiteArches = {
   dentil: 'brick:#6e4c3c',
   cogged: 'eaves',
   bay: bay('#ecebe5'),
+  yard: plot(9.5),
 } satisfies Partial<HomeRow>
 
 /** Long brown row with two red courses and a wide window of two lights over each bay. */
@@ -270,6 +272,7 @@ export default {
           'R',
           {
             paint: black,
+            flank: 'wall',
             loft: ['box'],
             walls: { right: {} },
             outrigger: { two: 4, one: 1.5 },
@@ -400,6 +403,7 @@ export default {
       cogged: 'eaves',
       bay: bay('#ecebe5', 'battlement'),
       gardenWall: 'gault:#b09c76',
+      yard: plot(9),
       homes: [
         [
           'w134025079',
@@ -409,7 +413,6 @@ export default {
             loft: ['box'],
             walls: { left: {} },
             outrigger: { two: 2, one: 1 },
-            yard: plot(9),
           },
         ],
         ['w430813494', 'L', { paint: navy, garden: 'privet', outrigger: { one: 2 } }],
@@ -431,6 +434,7 @@ export default {
       stack: 'both',
       garden: 'wall',
       gardenWall: 'gault:#b09c76',
+      yard: plot(9),
       homes: [
         [
           'w430813501',
@@ -459,7 +463,13 @@ export default {
       depth: 7.7,
       wall: 'gault:#bfb193',
       stackWall: 'gault:#a08e6c',
-      homes: [['w430813503', 'R', { paint: '#2b3566', gardenWall: 'gault:#b09c76', outrigger: { one: 1 } }]],
+      homes: [
+        [
+          'w430813503',
+          'R',
+          { paint: '#2b3566', gardenWall: 'gault:#b09c76', yard: plot(9), outrigger: { one: 1 } },
+        ],
+      ],
     },
     {
       ...west,
@@ -475,6 +485,7 @@ export default {
       dentil: red,
       cogged: 'eaves',
       gardenWall: 'brick:#7e4f40',
+      yard: plot(6.5),
       homes: [
         ['w134025111', 'R', { paint: '#8c2b2e', outrigger: { two: 3, one: 1 } }],
         ['w430376580', 'L', { paint: navy, sides: 'brick:#7e5a48', outrigger: { two: 3, one: 1 } }],
@@ -511,6 +522,7 @@ export default {
       ],
       paint: '#6b4a33',
       garden: 'open',
+      drive: 'front',
       paving: 'gravel',
       homes: [
         [
@@ -669,7 +681,7 @@ export default {
       gardenWall: 'brick:#7e5546',
       paving: 'flags',
       drive: 'none',
-      homes: [['w134025101', 'L', { paint: door, rear: [5.6, 6.5, 'shed'] }]],
+      homes: [['w134025101', 'L', { door: 1.08, paint: door, rear: [5.6, 6.5, 'shed'] }]],
     },
     // Red frieze and courses, round red arches, doors side by side.
     {
