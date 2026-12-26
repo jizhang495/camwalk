@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "West pier beside Wolfson South",
+      "address": "Trinity College, facing the gap at Blue Boar Court",
+      "source": "https://malishevengineers.com/portfolio/wolfson-building-trinity-college-cambridge",
+      "windows": "The view from Blue Boar shows a broad glass box under a narrower window. The brickwork beside it has two ranks of full-height slot windows separated by projecting pale concrete slab edges."
+    },
+    {
+      "name": "South approach",
+      "source": "https://www.5thstudio.co.uk/projects/trinity-college-cambridge/",
+      "windows": "The section for the 2006 refurbishment shows a ramp below the suspended room. The projection of the southern glass box differs from the taller northern recess."
+    },
+    {
+      "name": "Wolfson South overlap",
+      "source": "https://www.openstreetmap.org/way/681094142",
+      "windows": "This footprint overlaps w135558509 and touches the west end of w166139314. The model dresses only the exposed pier beside the opening."
+    }
+  ],
+  "issues": [
+    "The main structure, roof and hanging glass room belong to w135558509. The slim window widths, spacing and detail at the end of the ramp are estimates. The elevated walk is absent in the game."
+  ],
+  "lastVerified": "2026-12-26"
+}

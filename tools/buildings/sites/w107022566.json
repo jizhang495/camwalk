@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Winstanley Lecture Theatre",
+      "address": "East of Blue Boar Court, Trinity College",
+      "source": "https://files.econ.cam.ac.uk/rjs65conf/docs/winstanley-directions.pdf",
+      "windows": "The April 2014 directions plan shows the square hall across a small cloister from the tower staircase. The central gable runs east to west within a lower four-sided roof. Both have a regular pattern of seams."
+    },
+    {
+      "name": "Auditorium gable",
+      "source": "https://commons.wikimedia.org/wiki/File:Winstanley_lecture_hall.jpg",
+      "windows": "Magnus Manske, 23 November 2016. The interior shows the open pitch over the seats, repeated timber roof bays, a curtained side wall and a circular light above the projection room."
+    },
+    {
+      "name": "Approach from the common room",
+      "source": "https://www.trin.cam.ac.uk/download/trinity-college-annual-record-2019/?wpdmdl=29299#page=153",
+      "windows": "The description in the 2019 Annual Record, p. 152, distinguishes the stair under the campanile, the small cloister and the separate auditorium."
+    }
+  ],
+  "issues": [
+    "No clear exterior photograph of the side or service walls was found. The brick piers, vents, high lights, projection-room eye facing the cloister, doors and roof finishes are interpretations of the plan, the interior and the adjoining Blue Boar ranges.",
+    "The eaves and ridge follow the height survey. The two roof pitches and the width of the higher portion are estimates."
+  ]
+}

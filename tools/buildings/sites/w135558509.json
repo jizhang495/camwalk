@@ -1,0 +1,40 @@
+{
+  "frontages": [
+    {
+      "name": "Wolfson Building stepped wings",
+      "address": "Trinity College, between Whewell's Court and Blue Boar Court",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0008/P8222139.html",
+      "windows": "22 August 2000, before conversion. Five rows of full-height lights open along the short returns. Two more lights mark the corners of each end. Pale concrete floor edges run around the brick steps. Paired vents pierce the plinth. The photographer notes two roof spikes and a raised walk."
+    },
+    {
+      "name": "North and south seminar rooms",
+      "source": "https://malishevengineers.com/portfolio/wolfson-building-trinity-college-cambridge",
+      "windows": "The engineers' installation views show a wide glass box facing Blue Boar, a narrower double-height glazed opening in the opposite elevation, thin metal roof caps, dark soffits and tall slot lights between exposed slab edges."
+    },
+    {
+      "name": "Wolfson Building refurbishment",
+      "source": "https://www.5thstudio.co.uk/projects/trinity-college-cambridge/",
+      "windows": "5th Studio's section of the 2006 refurbishment locates the two hanging glass rooms over the entrances, the northern entrance lower than the southern ramp. The rooftop photograph shows dark solar panels, fine galvanised rails, triangular glazing bars and a tank with a deep overhang."
+    },
+    {
+      "name": "Original stepped structure",
+      "source": "https://www.trin.cam.ac.uk/download/trinity-college-annual-record-2019/?wpdmdl=29299#page=145",
+      "windows": "Trinity Annual Record 2019, pp. 144–147. Six storeys taper towards two pointed skylights beside a lead tank. The original light brick walls between precast concrete bands leave deep openings on both long sides. Footnote 6 dates the suspended seminar rooms to 2006."
+    },
+    {
+      "name": "Wolfson roof above H staircase",
+      "source": "https://commons.wikimedia.org/wiki/File:Cmglee_Cambridge_Trinity_College_Blue_Boar_Court.jpg",
+      "windows": "The photograph uploaded 7 October 2013 shows thin rails along the roof, a metal-clad housing and the raking bars and glazing of a roof spike."
+    },
+    {
+      "name": "Wolfson casements",
+      "source": "https://www.trin.cam.ac.uk/download/typical-accommodation-undergraduates/?wpdmdl=3035#page=4",
+      "windows": "Trinity's undergraduate accommodation booklet, July 2026. The windows on the steps have broad single panes in pale reveals. A dark course crosses the brick base."
+    }
+  ],
+  "issues": [
+    "The east wing reads about one storey higher in the roof survey. The exact setbacks, storey count there, rooflight positions, plant and heights of the glass rooms are estimates.",
+    "The local terrain falls more than two metres along the building. The plinth follows it down to the game surface. The real upper walk and the routes beneath the suspended rooms need coordinated ground and collision work. The entrance screens remain closed."
+  ],
+  "lastVerified": "2026-12-26"
+}

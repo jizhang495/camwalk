@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "Blue Boar Court north and west ranges",
+      "address": "Trinity College, behind Green Street",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0008/P8222140.html",
+      "windows": "22 August 2000. Pairs of canted oriels stand each side of the oak staircase doors. A continuous band of dark-framed windows wraps the corner above pale stone lintels. The return has a rectangular passage and a door with a circular light."
+    },
+    {
+      "name": "H staircase",
+      "source": "https://commons.wikimedia.org/wiki/File:Cmglee_Cambridge_Trinity_College_Blue_Boar_Court.jpg",
+      "windows": "Cmglee's photograph, uploaded 7 October 2013, shows the thin dark edging of each casement, stepped stone door surround, letter H, tiny square-ended light, hopper and two roof vents at the east end."
+    },
+    {
+      "name": "Gifford Place and corner turrets",
+      "source": "https://www.trin.cam.ac.uk/download/trinity-college-annual-record-2019/?wpdmdl=29299#page=153",
+      "windows": "Trinity Annual Record 2019, p. 152. Two main storeys above a podium, Ancaster and Clipsham stone, yellow brick and lead-coated steel windows. The tower over the approach from Green Street and the corner turrets rise above the main roof."
+    }
+  ],
+  "issues": [
+    "Only H is clearly legible. The two preceding stair letters follow the presumed sequence around the court. The stair spacing on the south, heights of the turret lights, service windows and rear gate are estimates from the mapped walls, roof survey and court views.",
+    "The walk follows local ground under the real podium. Door sills and window levels follow this lower surface. Gifford Place and the passage towards Whewell's Court have closed leaves at the existing collision line. The surrounding Green Street shop models keep their own elevations."
+  ],
+  "lastVerified": "2026-12-26"
+}

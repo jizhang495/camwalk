@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "Common room and campanile",
+      "address": "East side of Blue Boar Court, Trinity College",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0009/P9202554.html",
+      "windows": "20 September 2000. The entrance axis has three curved steps, a square-headed opening, circular window, small single light and two long casements under a barrel roof. A broad common-room window and roof vent to the left sit higher than the canted bay and shallow roof on the right."
+    },
+    {
+      "name": "Stair to Winstanley Lecture Theatre",
+      "source": "https://commons.wikimedia.org/wiki/File:Cmglee_Cambridge_Trinity_College_Blue_Boar_Court.jpg",
+      "windows": "The photograph uploaded 7 October 2013 shows the lettering over the stairs, the two narrow metal rails, projecting stone bands and pale metal capping to the arched tower roof."
+    },
+    {
+      "name": "Cloister",
+      "source": "https://files.econ.cam.ac.uk/rjs65conf/docs/winstanley-directions.pdf",
+      "windows": "The 2014 directions plan shows the barrel extending back along the stair towards an enclosed square between the common room and the lecture theatre."
+    }
+  ],
+  "issues": [
+    "The north, east and cloister glazing patterns are inferred. The height difference between the two hips, vent dimensions and tower depth are estimates.",
+    "The in-game walk has no elevated podium here. The steps stop at the mapped wall with a dark glazed screen in the opening. The real stairs continue inside."
+  ],
+  "lastVerified": "2026-12-26"
+}
