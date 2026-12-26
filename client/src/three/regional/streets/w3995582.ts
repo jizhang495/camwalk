@@ -148,8 +148,8 @@ export default {
       levels: [10.83, 12.83],
       depth: 6.9,
       plot: 1.4,
-      // The path to the garages turns round its corner.
-      homes: [['w173033835', 'L', { ...navy, fences: [...fore(4.6, '', 1.4), ...yard(7.1, 12, 6.8, true)] }]],
+      // The path to the garages turns round its corner, so it has no front wall.
+      homes: [['w173033835', 'L', { ...navy, fences: yard(7.1, 12, 6.8, true) }]],
     },
     // 25 and 26, joined to 21 to 24.
     {
