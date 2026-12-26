@@ -1,4 +1,5 @@
 import { catharineSolids } from './catharinePlan'
+import { rossSolids } from './rossPlan'
 import { annsCourtSolids } from './annsCourtPlan'
 import { annsLibrarySolids } from './annsLibraryPlan'
 import { ashbySolids } from './ashbyPlan'
@@ -113,6 +114,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // 73 Sedgwick Street, Jubilee Terrace and Cavendish Place have gates, garden walls and fences.
 // The Austin Robinson Building has a fence and a gate, a porch and shrubs.
 // Clough Hall has railings, a hedge, seats and cycle stands.
+// The buildings of Ross Street have low walls, bays, rails and a brick store.
 export const regionalWalls = [
   ...Object.values(districtWalls).flat(),
   ...crippsSolids,
@@ -151,4 +153,5 @@ export const regionalWalls = [
   ...newSquareSolids,
   ...toiletSolids,
   ...eastHouseSolids,
+  ...rossSolids,
 ]

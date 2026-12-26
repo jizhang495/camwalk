@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "80 and 82 Ross Street, rear wing",
+      "address": "80 and 82 Ross Street, Cambridge",
+      "source": "https://environment.data.gov.uk/survey",
+      "windows": "The survey of 11 December 2019 shows a shared wing of two storeys behind the middle of the pair, about 4 m wide."
+    }
+  ],
+  "issues": [
+    "The map gives this ID the back half of both homes, which the model of w129692323 draws.",
+    "The windows of the wing are estimates."
+  ]
+}

@@ -42,6 +42,7 @@ import { corner as newSquareCorner, cornerRing } from './newSquarePlan'
 import { graftonCeilings, graftonId, graftonRing } from './graftonPlan'
 import { thodayRings } from './thodayCornersPlan'
 import { bowRing, cornerId } from './johnsBow'
+import { rossRings } from './rossPlan'
 
 // The map draws one outline for all storeys. These buildings stand open below
 // or beside an upper floor, so walkers need the outline of the lower walls.
@@ -148,6 +149,8 @@ for (const [id, ring] of thodayRings) openRings.set(id, ring)
 // The rounded corner of Bridge Street and St John's Street, with its stall risers.
 const rounded = bowRing()
 if (rounded) openRings.set(cornerId, rounded)
+// The community centre, the courts and the corner buildings of Ross Street leave their outlines.
+for (const [id, walls] of rossRings) openRings.set(id, walls)
 
 /** Upper storeys and door canopies above open ground, as ceilings for the camera. */
 export const overhead: { roof: Vec2[]; low: number; high: number }[] =

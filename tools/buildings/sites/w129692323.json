@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "80 and 82 Ross Street",
+      "address": "80 and 82 Ross Street, Cambridge",
+      "source": "https://environment.data.gov.uk/survey",
+      "windows": "No photograph of the front was found. The survey of 11 December 2019 shows two homes side by side, 9.3 m wide and about 4 m behind the edge on the map, eaves 5.7 m, ridge 7.7 m, with one stack at the north gable. Windows, arched doors and brick follow the pair 84 and 86 beside it."
+    }
+  ],
+  "issues": [
+    "The map cuts the pair along its ridge into a front and a back building. This model draws both homes.",
+    "Which of the two homes has which number is read from the order of the street and is an estimate.",
+    "Windows, doors and colours are estimates."
+  ]
+}
