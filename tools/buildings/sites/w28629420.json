@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "Market Rise shops, Cherry Hinton Road",
+      "address": "Cambridge Leisure Park, north side of Cherry Hinton Road, Cambridge CB1 7DZ",
+      "source": "https://greatercambridgeplanning.org/media/3q2l5vvm/suburbs-and-approaches-hills-road.pdf#page=28",
+      "windows": "The junction photograph on printed page 24 of the council’s 2012 Hills Road study looks east across the lawn. The taller north end has three storeys over the shops and the longer southern part has two. Shallow gables, deep pale eaves, buff brick, narrow punched windows and broad dark-framed bays with reddish brown panels distinguish the two ranges. The white shop band runs below the step in the roof."
+    },
+    {
+      "name": "Tesco Express at Market Rise",
+      "address": "1 Market Rise, Cherry Hinton Road, Cambridge CB1 7DZ",
+      "source": "https://www.tesco.com/store-locator/cambridge/1-market-rise",
+      "windows": "Tesco lists this as Cambridge Clifton Rd Express. The January 2009 council report 08/1531/FUL records a vacant former video shop with a 38 m west frontage. It describes new aluminium glazing, central sliding doors, grey panels around a cash machine at the north end and replacement windows at the old south entrance. https://democracy.cambridge.gov.uk/Data/East%20Area%20Committee/20090115/Agenda/Item%208.1%20-%20Unit%201%20%26%202%2C%20Cambridge%20Leisure%20Park.pdf#page=2"
+    },
+    {
+      "name": "Subway Cambridge Leisure Park",
+      "address": "Unit 3, Market Rise, Cambridge Leisure Park, Cambridge CB1 7DZ",
+      "source": "https://www.cambridgeleisure.co.uk/en/eat-listing/subway",
+      "windows": "The park and restaurant list the branch at the Hills Road junction. https://restaurants.subway.com/united-kingdom/en/cambridge/hills-rd-%26-cherry-hinton-road and https://www.just-eat.co.uk/takeaway/brands/subway/cambridge identify the location and unit. The park directory photographed in the 2014 Local Centres Appendix B lists both Subway and Tesco. https://democracy.cambridge.gov.uk/documents/s26475/Local%20Centres%20Appendix%20B...pdf#page=14"
+    }
+  ],
+  "issues": [
+    "The council plan of 15 January 2009 places units 1 and 2 at the south end opposite the hotel, leaving the smaller corner against the cinema for unit 3. The report describes access to the flats from the south and rear and proposes a covered service yard. Rear fenestration, service doors and ventilation grilles are estimates. No enclosure is assumed beyond the mapped wall. https://democracy.cambridge.gov.uk/Data/East%20Area%20Committee/20090115/Agenda/Item%208.2%20-%20Unit%201%20%26%202%2C%20Cambridge%20Leisure%20Park.pdf#page=15",
+    "The 5.437 m west and 2.9 m south signs and the projecting cases follow the January 2009 proposal 08/1533/ADV. Exact current graphics, cash machine, display racks and film panels are unverified. https://democracy.cambridge.gov.uk/Data/East%20Area%20Committee/20090115/Agenda/Item%208.3%20-%20Unit%201%20%26%202%2C%20Cambridge%20Leisure%20Park.pdf#page=2",
+    "The 10 m low eaves and 13.7 m upper ridge follow the regional height survey. Roof pitch, step position, window spacing and cladding colour are estimates from the distant junction photograph. The north return is obscured in that view. Subway door position, sign placement, furniture, menu panels and both shops’ displays are representative."
+  ]
+}
