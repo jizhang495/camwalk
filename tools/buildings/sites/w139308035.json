@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Clare west range, Master’s Garden side",
+      "address": "Old Court, Clare College",
+      "source": "https://stories.clare.cam.ac.uk/the-campaign-for-old-court/index.html",
+      "windows": "The College’s oblique river photograph shows nine sash bays north of the gate, tall pilasters, raised window heads, white dormers and the blind brick return. The wider 26 February 2000 view shows how this front continues south on w139308031. https://www.cambridge2000.com/cambridge2000/html/0002/P2260190.html"
+    },
+    {
+      "name": "Master’s Lodge end of the west range",
+      "address": "Old Court, Clare College",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0005/P5311030.html",
+      "windows": "The photograph of 31 May 2000 shows the five northern bays of the west range with a pedimented stair door beside the Hall. The return to the Hall and the limits of the exposed east wall follow the Witherford Watson Mann plan. https://architecturetoday.co.uk/clare-college-cambridge-witherford-watson-mann-architects/"
+    }
+  ],
+  "issues": [
+    "The west gate is centred on the adjoining footprint w139308031. The surveyed 15 m eaves on this footprint would put the Lodge one storey above the rest of the range. The model follows the level courses visible in both photographs, compensating for the lower ground on the north side.",
+    "The masked ground floor, northern brickwork and blind opening sizes, ridge and stack locations are estimated. The historic Lodge identification and materials follow https://historicengland.org.uk/listing/the-list/list-entry/1320280."
+  ]
+}

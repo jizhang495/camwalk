@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Clare south range and return to the Cam",
+      "address": "Old Court, Clare College",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0002/P2260190.html",
+      "windows": "The oblique view of 26 February 2000 shows the change from alternating two- and three-light stone windows to taller sashes between pilasters at the southwest corner. The College’s river view places seven sash bays south of the pedimented gate. https://stories.clare.cam.ac.uk/the-campaign-for-old-court/index.html"
+    },
+    {
+      "name": "South range stair facing the Hall",
+      "address": "Old Court, Clare College",
+      "source": "https://commons.wikimedia.org/wiki/File:Clare_College_-_geograph.org.uk_-_3788487.jpg",
+      "windows": "The photograph of 6 October 2013 gives the central stair doorway, moulded strings and balustrade. The stair axis and the distribution of openings on the long outer wall follow the Witherford Watson Mann plan. https://architecturetoday.co.uk/clare-college-cambridge-witherford-watson-mann-architects/"
+    },
+    {
+      "name": "Clare river gate, Old Court side",
+      "address": "Old Court, Clare College",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0005/P5311030.html",
+      "windows": "The view of 31 May 2000 shows a central arcaded crown with sashes above the arch, a stair entrance at either end of the range and five mullioned bays either side. The northern five belong to w139308035."
+    }
+  ],
+  "issues": [
+    "The gate centre falls just south of the Lodge boundary. This model carries both stone surrounds across that seam. The walking map closes the passage from (-189.10, -115.92) to (-179.90, -116.95), so closed leaves replace the photographed view through to the bridge.",
+    "The 11.42 m common cornice and 13.96 m ridge use the 11.8 m and 14.4 m survey as a guide. Stack positions, the lower garden sashes masked by the boundary and the division of windows at the east corner are approximate. Materials follow https://historicengland.org.uk/listing/the-list/list-entry/1320280."
+  ]
+}

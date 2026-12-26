@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Clare Old Court east gatehouse, Fore Court side",
+      "address": "Clare College, Trinity Lane, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Clare_College_-_geograph.org.uk_-_3788485.jpg",
+      "windows": "The photograph of 6 October 2013 shows the triangular crown, roundels, columns, projecting bow, rusticated arch and stone mullions. The forecourt railings and gate on Trinity Lane stand further east and belong to w104344510."
+    },
+    {
+      "name": "East range clock, Old Court side",
+      "address": "Old Court, Clare College",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0009/P9052370.html",
+      "windows": "The close view of 5 September 2000 shows the clock, arched niche, shields and returns of the bow. Five bays each side and a stair in the south corner are visible on 6 October 2013. https://commons.wikimedia.org/wiki/File:Clare_College_-_geograph.org.uk_-_3788493.jpg"
+    }
+  ],
+  "issues": [
+    "The surveyed 11.3 m eaves are adjusted to the continuous court cornice. The 18.3 m survey maximum includes roof furniture. Hip heights, chimney positions, carved detail and clock hands are estimates. The stone, slate and lead follow https://historicengland.org.uk/listing/the-list/list-entry/1320280 and the college’s roof photographs at https://stories.clare.cam.ac.uk/clarereview-202425-oldcourt/.",
+    "The through passage between the doors at (-125.21, -123.30) and (-135.10, -121.94) is solid in the walking map. Both elevations show closed gates pending a mapped opening."
+  ]
+}

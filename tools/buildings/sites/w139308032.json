@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Clare Hall and library, north side of Old Court",
+      "address": "Old Court, Clare College",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0009/P9062413.html",
+      "windows": "The photograph of 6 September 2000 shows the raised porch below the bell turret, tall sashes on the west, four leaded cross windows over blind panels on the east and the door to the ante-chapel. The photograph of 6 October 2013 shows the climbers and extent of the library side. https://commons.wikimedia.org/wiki/File:Clare_College_-_geograph.org.uk_-_3788489.jpg"
+    },
+    {
+      "name": "Clare north range, North Passage side",
+      "address": "Clare College, off Trinity Lane",
+      "source": "https://architecturetoday.co.uk/clare-college-cambridge-witherford-watson-mann-architects/",
+      "windows": "Witherford Watson Mann’s plan and Philip Vile’s photographs of 8 June 2023 show the relationship of the court entrance to the south stair, the new oak and glass screen, stair, brick stacks and dormers."
+    }
+  ],
+  "issues": [
+    "The 18.3 m surveyed eaves and 23.4 m maximum conflict with the level parapet visible in the 2000, 2013 and 2023 views. The survey may include the temporary roof erected during the North Range works. The model uses the adjoining cornice and estimates the turret and stack heights. https://www.clare.cam.ac.uk/sites/default/files/2023-02/clare-news-37-summer-2019-Med-res.pdf#page=3 https://cocksedge.com/case-study/clare-college/",
+    "The stair at (-158.83, -136.37) is compressed against the wall pending a walkable flight. The modern stair and gallery follow the mapped service projections. The extended River Room beyond the footprint, a new route to the Cam and service ground levels remain outside the model. Rear Hall windows, yard doors and partly obscured openings are estimates."
+  ]
+}
