@@ -1,4 +1,5 @@
 import { brick, eaves, mission, tiles } from '../regional/castleEndMission'
+import { poundGround } from '../regional/poundGround'
 import type { BuildingDetail } from './types'
 
 // Castle End Mission and Working Men's Institute, 5 Pound Hill, opened in 1884. The Cambridge
@@ -22,6 +23,7 @@ const model: BuildingDetail = {
   eaves,
   mass(k, site) {
     mission(k, site)
+    poundGround(k, 'mission')
     return true
   },
 }

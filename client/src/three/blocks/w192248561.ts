@@ -1,4 +1,5 @@
 import { mottled, numberTwo, plain } from '../regional/poundHillHouses'
+import { poundGround } from '../regional/poundGround'
 import type { BuildingDetail } from './types'
 
 // House with a tiled mansard roof. regional/poundHillHouses.ts lists the photographs.
@@ -12,6 +13,7 @@ const model: BuildingDetail = {
   eaves: 5.8,
   mass(k, site) {
     numberTwo(k, site)
+    poundGround(k, 'two')
     return true
   },
 }

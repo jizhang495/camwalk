@@ -1,4 +1,5 @@
 import { bricks, cornerShop, slates } from '../regional/poundHillShop'
+import { poundGround } from '../regional/poundGround'
 import type { BuildingDetail } from './types'
 
 // Shop on the corner of Pound Hill and St Peter's Street, late Victorian by its style.
@@ -13,6 +14,7 @@ const model: BuildingDetail = {
   eaves: 5.5,
   mass(k, site) {
     cornerShop(k, site)
+    poundGround(k, 'shop')
     return true
   },
 }

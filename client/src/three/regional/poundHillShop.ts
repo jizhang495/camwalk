@@ -18,8 +18,8 @@ import { pitch, stack } from './magdaleneVillage'
 export const bricks = coat('gault:#8f7a57').tint,
   slates = coat('slate:#6c7076').tint
 const red = coat('brick:#a5513a').tint,
-  navy = '#232836',
-  deep = '#1a1e29',
+  navy = '#2a2f3a',
+  deep = '#20242d',
   white = '#ebe9e3',
   stone = 'portland:#dccfae',
   iron = '#25272b',

@@ -1,4 +1,5 @@
 import { black, ironMission, sheetRoof } from '../regional/ironHall'
+import { poundGround } from '../regional/poundGround'
 import type { BuildingDetail } from './types'
 
 // Iron hall of Castle End Mission.
@@ -18,6 +19,7 @@ const model: BuildingDetail = {
   eaves: 2.5,
   mass(k, site) {
     ironMission(k, site)
+    poundGround(k, 'hall')
     return true
   },
 }

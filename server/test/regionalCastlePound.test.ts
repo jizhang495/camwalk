@@ -6,7 +6,7 @@ import { region } from '../../client/src/geo/region'
 import { Kit } from '../../client/src/three/kit'
 import { streetClear } from '../../client/src/three/streetPlan'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
-import { wallOf } from '../../client/src/three/regional/castlePoundPlan'
+import { poundShrubs, poundWalls, wallOf } from '../../client/src/three/regional/castlePoundPlan'
 
 type P = [number, number, number]
 const ids = [
@@ -25,6 +25,7 @@ const ids = [
   'w147984448',
   'w147984444',
   'w146196556',
+  'w146196553',
 ]
 const signs: Record<string, string[]> = {
   w146205315: [...'劍橋華人基督教會', 'Cambridge Chinese Christian Church', '剑桥华人基督教会', 'Est. 1997 成立'],
@@ -123,5 +124,10 @@ test('A walker meets the porches and steps round Pound Hill and passes beside th
   check('porch of the iron hall', iron(4.1, 0.6), false)
   check('forecourt left of the porch', iron(2.6, 0.7), true)
   check('forecourt right of the porch', iron(5.6, 0.7), true)
+  for (const { part, id, line } of poundWalls)
+    line.slice(1).forEach(([x, z], i) => check(`wall ${part} ${id} ${i}`, [(x + line[i][0]) / 2, (z + line[i][1]) / 2], false))
+  check('gap before the iron hall', [-336.9, -838.9], true)
+  check('gap before Nos. 1 and 2', [-351.5, -810.9], true)
+  for (const { at } of poundShrubs.filter((b) => b.h > 1.5)) check('shrub', at, false)
   assert.deepEqual(faults, [])
 })

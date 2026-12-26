@@ -1,12 +1,12 @@
 import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import { yawOf } from '../roadPlan'
-import { frameAt, solidBox, type Frame, type Solid } from './solidSpans'
+import { frameAt, solidBox, solidShrub, type Frame, type Solid } from './solidSpans'
 
 // Porches, steps and rails of the buildings round Pound Hill and St Peter's Street, for the
 // painters in blocks/ and for walkers. Metres along one mapped wall from its left end as
 // seen from outside, then out of it.
-const ringOf = (id: string) => region.buildings.find((b) => b.id === id)?.points ?? []
+export const ringOf = (id: string) => region.buildings.find((b) => b.id === id)?.points ?? []
 /** Frame of one wall of a building, or nothing if the map has changed. */
 export function wallOf(id: string, edge: number, corners: number): Frame | undefined {
   const ring = ringOf(id)
@@ -71,5 +71,51 @@ const gardenSolids = frontGarden.flatMap(({ id, edge, out, walls }): Solid[] => 
   return at ? walls.map(([l, r], i) => solidBox(`${id}-front-${i}`, at, (l + r) / 2, out, r - l, 0.26, 0.6)) : []
 })
 
+// Garden walls, shrubs and cycle stands on the back of the pavement, in map coordinates.
+// Two lines follow the pavement of Pound Hill, 0.3 m behind it.
+export type PoundPart = 'mission' | 'hall' | 'shop' | 'four' | 'one' | 'two' | 'eight'
+const along = (from: Vec2, by: Vec2) => (d: number): Vec2 => [from[0] + by[0] * d, from[1] + by[1] * d]
+/** Before Nos. 1 and 2 from the corner of Haymarket Road, and before the iron hall. */
+const homes = along([-354.576, -805.019], [0.462, -0.887]),
+  court = along([-340.055, -832.91], [0.467, -0.884])
+const rubble = 'stock:#d9d0bd',
+  coping = 'stock:#b5a892'
+export const poundWalls: { part: PoundPart; id: string; line: Vec2[]; h: number; depth: number; tint: string; cap: string }[] = [
+  // Tall brick wall round the corner of Haymarket Road
+  { part: 'one', id: 'corner', line: [[-359.71, -809.03], [-355.4, -805.37], [-354.87, -805.1], homes(0.35), homes(2.2)], h: 1.5, depth: 0.24, tint: 'gault:#a5977a', cap: 'gault:#8f8268' },
+  { part: 'one', id: 'low', line: [homes(2.2), homes(5.9)], h: 0.5, depth: 0.3, tint: rubble, cap: coping },
+  { part: 'two', id: 'low', line: [homes(7.3), homes(14.3), [-349.0, -821.2]], h: 0.5, depth: 0.3, tint: rubble, cap: coping },
+  { part: 'hall', id: 'court', line: [[-342.65, -834.45], court(0.1), court(5.9)], h: 0.68, depth: 0.3, tint: rubble, cap: coping },
+  { part: 'hall', id: 'pier', line: [court(5.9), court(6.3)], h: 0.8, depth: 0.4, tint: 'brick:#a2684f', cap: coping },
+  { part: 'hall', id: 'side', line: [[-336.45, -839.8], [-338.4, -843.35]], h: 0.42, depth: 0.28, tint: 'brick:#a2684f', cap: coping },
+  { part: 'eight', id: 'front', line: [[-309.62, -843.35], [-306.43, -840.7]], h: 0.5, depth: 0.26, tint: 'gault:#8f8268', cap: coping },
+]
+const yellow = ['#8a8f45', '#7d8a48', '#6f7f45', '#97984f'],
+  grey = ['#7c8a68', '#6d7c5c', '#8b9676', '#5f6f50'],
+  dusk = ['#5a6540', '#4e5a38', '#67704a', '#75694a'],
+  lavender = ['#8d9a80', '#7f8a86', '#9aa58c']
+export const poundShrubs: { part: PoundPart; at: Vec2; r: number; h: number; tints: string[] }[] = [
+  { part: 'one', at: [-357.3, -808.7], r: 1.35, h: 3.2, tints: yellow },
+  { part: 'one', at: [-356.5, -811.2], r: 1.15, h: 2.2, tints: grey },
+  { part: 'one', at: [-354.9, -809.9], r: 0.9, h: 1.7, tints: dusk },
+  { part: 'two', at: [-353.0, -816.1], r: 1.75, h: 2.9, tints: dusk },
+  { part: 'two', at: [-350.9, -818.3], r: 1.25, h: 2, tints: grey },
+  { part: 'two', at: [-351.9, -813.2], r: 0.55, h: 0.6, tints: lavender },
+  { part: 'two', at: [-350.4, -814.6], r: 0.6, h: 0.7, tints: lavender },
+  { part: 'hall', at: [-339.1, -842.2], r: 0.6, h: 0.75, tints: dusk },
+  { part: 'eight', at: [-308.2, -841.45], r: 0.6, h: 1.05, tints: grey },
+]
+/** Rows of cycle stands: both ends and how many. */
+export const hoops: { from: Vec2; to: Vec2; n: number }[] = [
+  { from: [-342.0, -843.75], to: [-339.95, -843.3], n: 4 },
+  { from: [-343.9, -836.4], to: [-343.2, -836.0], n: 2 },
+]
+const span = (id: string, a: Vec2, b: Vec2, depth: number, h: number): Solid => solidBox(id, frameAt([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], yawOf(a, b)), 0, 0, Math.hypot(b[0] - a[0], b[1] - a[1]), depth, h)
+const boundary: Solid[] = [
+  ...poundWalls.flatMap(({ part, id, line, h, depth }) => line.slice(1).map((b, i) => span(`pound-${part}-${id}-${i}`, line[i], b, depth, h))),
+  ...poundShrubs.flatMap(({ part, at, r, h }, i) => solidShrub(`pound-${part}-shrub-${i}`, at, 2 * r, h)),
+  ...hoops.map(({ from, to }, i) => span(`pound-stands-${i}`, from, to, 0.56, 0.76)),
+]
+
 export const poundRings: [string, Vec2[]][] = ironAt ? [[ironHall.id, ironRing]] : []
-export const poundSolids: Solid[] = [...(corner ? missionSteps(corner) : []), ...(ironAt ? ironSteps(ironAt) : []), ...gardenSolids]
+export const poundSolids: Solid[] = [...(corner ? missionSteps(corner) : []), ...(ironAt ? ironSteps(ironAt) : []), ...gardenSolids, ...boundary]

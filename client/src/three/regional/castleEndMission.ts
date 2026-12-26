@@ -15,13 +15,13 @@ import { yawOf } from '../streetPlan'
 //
 // The frame runs along the long side to Pound Hill from the corner over the foundation stone,
 // with z towards the street. Heights are above one level of the sea.
-export const brick = coat('brick:#a2684f').tint,
+export const brick = coat('brick:#9a5c45').tint,
   tiles = 'pantile:#756b63',
   crest = 'matte:#5b524b',
   gault = coat('gault:#ab9668').tint
 const stone = 'portland:#ead9ae',
   pale = 'portland:#f1ead8',
-  sunk = '#9c8860',
+  sunk = '#7f6d4b',
   blue = '#577a9e',
   black = '#26282c',
   glass = 'glass:#39444c',
@@ -169,19 +169,19 @@ function entrance(k: Kit, w: number, foot: number, ground: (u: number, v: number
       k.tri(at(l, -0.02, 0.02), at(m, -0.02, 0.02), at(m, 0.17, 0.02), sunk)
       k.tri(at(l, -0.02, 0.02), at(m, 0.17, 0.02), at(l, 0.17, 0.02), sunk)
     }
-    cut(k, text, long - 0.1, 0.13, '#e8dcbc', (u, v) => at(u, v + 0.01, 0.028), 0.15)
+    cut(k, text, long - 0.1, 0.13, '#dccda4', (u, v) => at(u, v + 0.01, 0.028), 0.15)
   }
   words('INSTITUTE 1884', 0.2, 1.02, 1)
   words('WORKING·MENS', 0.2, 1.02, -1)
   plate(k, [[x - 1.12, 3.67], [x + 1.12, 3.67], [x + 1.12, 3.87], [x - 1.12, 3.87]], [], 0.026, sunk)
-  cut(k, 'CASTLE END MISSION AND', 2.1, 0.14, '#e8dcbc', (u, v) => [x + u, 3.7 + v, 0.034], 0.15)
+  cut(k, 'CASTLE END MISSION AND', 2.1, 0.14, '#dccda4', (u, v) => [x + u, 3.7 + v, 0.034], 0.15)
   // Oak leaves
   const z = -0.29
-  plate(k, archRing(a, 0.01, 0), [], z, '#554638')
+  plate(k, archRing(a, 0.01, 0), [], z, '#42362c')
   for (let i = 1; i < 12; i++) {
     const u = x - 0.75 + i * 0.125,
       top = a.spring + Math.sqrt(Math.max(0, (r + c) ** 2 - (Math.abs(u - x) + c) ** 2))
-    k.box(u, (a.sill + top) / 2, z + 0.002, i === 6 ? 0.022 : 0.01, top - a.sill, 0.012, i === 6 ? '#2c241d' : '#43372c')
+    k.box(u, (a.sill + top) / 2, z + 0.002, i === 6 ? 0.022 : 0.01, top - a.sill, 0.012, i === 6 ? '#1f1915' : '#2f261f')
   }
   for (const s of both) for (const y of [a.sill + 0.42, 1.98]) hinge(k, x + s * 0.73, y, s === 1 ? -1 : 1, z)
   k.cyl(x - 0.09, 1.28, z + 0.03, 0.06, 0.06, 0.03, black, 12, Math.PI / 2)

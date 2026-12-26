@@ -1,4 +1,5 @@
 import { numberFour, pale, redTile } from '../regional/poundHillHouses'
+import { poundGround } from '../regional/poundGround'
 import type { BuildingDetail } from './types'
 
 // House of the late 20th century by its style, under red pantiles.
@@ -12,6 +13,7 @@ const model: BuildingDetail = {
   eaves: 4.85,
   mass(k, site) {
     numberFour(k, site)
+    poundGround(k, 'four')
     return true
   },
 }

@@ -1,4 +1,5 @@
 import { buff, numberOne, slates } from '../regional/poundHillHouses'
+import { doorway, poundGround } from '../regional/poundGround'
 import type { BuildingDetail } from './types'
 
 // House at the corner of Haymarket Road. regional/poundHillHouses.ts lists the photographs.
@@ -11,6 +12,8 @@ const model: BuildingDetail = {
   eaves: 5.95,
   mass(k, site) {
     numberOne(k, site)
+    poundGround(k, 'one')
+    doorway(k)
     return true
   },
 }
