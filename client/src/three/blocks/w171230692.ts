@@ -157,7 +157,7 @@ const model: BuildingDetail = {
   mass(k, site) {
     plot(k, site, 5, (p) => {
       paint(k, p)
-      endBay(k, right[0], 12.077, foundationLevel(site))
+      endBay(k, right[0], 11.877, foundationLevel(site))
     })
     return true
   },

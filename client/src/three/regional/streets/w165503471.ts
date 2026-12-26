@@ -225,10 +225,11 @@ export default {
           'w172031008',
           'LRLRRL',
           {
-            at: [2.28, 7.18, 12.08, 17, 21.6],
+            stretch: [0.2, 0],
+            at: [2.48, 7.38, 12.28, 17.2, 21.8],
             each: {
               // The map gives the end of 64 with its front door to Eden Court. See edenEndBay.ts.
-              0: { doorStyle: 'none', lower: [[0.31, 0.98, 1]], upperWindows: [[0.355, 0.98, 1]] },
+              0: { doorStyle: 'none', lower: [[0.367, 0.98, 1]], upperWindows: [[0.407, 0.98, 1]] },
               1: { paint: '#e9e5da' },
               2: { paint: '#6b2d33' },
               3: { paint: '#e6e2d6' },

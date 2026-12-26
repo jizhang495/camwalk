@@ -89,7 +89,9 @@ export function endBay(k: Kit, from: number, to: number, level: number) {
     slope(deep.low + 0.1, high.foot - 0.1, deep.tall, high.lean)
     const x = (from + to) / 2
     k.box(x, ridge + 0.02, -deep.ridge, w, 0.09, 0.2, '#5e5f62')
-    k.box(x, eaves - out * fall - 0.028, out + 0.046, w, 0.078, 0.092, options.gutter!)
+    // The gutter of the other part begins where the outline of Eden Court ends, 0.2 m farther on.
+    k.box(x + 0.1, eaves - out * fall - 0.075, out / 2, w + 0.2, 0.17, out, options.trim ?? '#e9e8e1')
+    k.box(x + 0.1, eaves - out * fall - 0.028, out + 0.046, w + 0.2, 0.078, 0.092, options.gutter!)
     k.box(x, high.eaves - 0.05, -deep.tall - 0.14, w, 0.078, 0.092, options.gutter!)
     k.box(x, high.foot - 0.13, -deep.low - 0.14, w, 0.078, 0.092, options.gutter!)
   })
