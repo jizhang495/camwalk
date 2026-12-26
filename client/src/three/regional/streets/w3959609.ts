@@ -230,7 +230,8 @@ export default {
               0: {
                 paint: '#26384d',
                 walls: { left: {} },
-                outrigger: { two: 2.7, wide: 2.7, eaves: 5, ridge: 6.3 },
+                // The kit would cut this wing short beside the lane.
+                add: [{ at: [0.78, 3.48, 6.7, 9.3], wing: [5, 6.3, 'shed'] }],
               },
               1: {
                 paint: '#5e2f2b',
@@ -346,14 +347,24 @@ export default {
             edge: 0,
             depth: 6.6,
             main: [0, 8.4],
-            side: {
-              eaves: 5.6,
-              ridge: 7.5,
-              roof: 'hip',
-              open: 2.7,
-              walls: { front: { upper: [[0.5, 0.9, 1]] }, right: {}, rear: { upper: [[0.5, 0.9, 1]] } },
-            },
-            rear: [5.6, 7.1, 'gable'],
+            // Walkers get through the archway only where the outline is not solid. A front set back
+            // by a hair makes the kit take the walls as drawn, with the rooms behind named here.
+            setBack: 0.01,
+            side: false,
+            add: [
+              { at: [0, 5.5, 6.6, 12.8], wing: [5.6, 7.1, 'gable'] },
+              {
+                // As deep as the roof it carries on, which shares its ridge with No. 33.
+                at: [8.4, 11.1, 0, 6.73],
+                wing: {
+                  eaves: 5.6,
+                  ridge: 7.5,
+                  roof: 'hip',
+                  open: 2.7,
+                  walls: { front: { upper: [[0.5, 0.9, 1]] }, right: {}, rear: { upper: [[0.5, 0.9, 1]] } },
+                },
+              },
+            ],
             outrigger: false,
             door: 4.2,
             lower: [
@@ -518,7 +529,14 @@ export default {
                 ridge: 8.5,
                 paint: '#5b3a2c',
                 walls: { right: {} },
-                outrigger: { two: 4.5, wide: 4, eaves: 4.9, ridge: 6.6 },
+                // The survey has a tall wing, a low room beside it and an open way along the side of
+                // No. 24, which the map builds over. The front stands where it was, to a hair.
+                setBack: 0.01,
+                outrigger: false,
+                add: [
+                  { at: [0, 2.8, 7.35, 11.4], wing: [4.9, 6.5, 'shed'] },
+                  { at: [2.8, 4.1, 7.35, 10.9], wing: 2.9 },
+                ],
               },
             },
           },
