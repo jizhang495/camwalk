@@ -48,16 +48,23 @@ export default {
       drive: 'none',
       paving: 'block',
       homes: [
-        ['w1193870054', 'R', { edge: 1, depth: 12.62, eaves: 7.13, ridge: 9.5, wall: 'brick:#965d49' }],
+        // Take the two paths on the bend to the angled edge of the footway.
+        [
+          'w1193870054',
+          'R',
+          { edge: 1, depth: 12.62, eaves: 7.13, ridge: 9.5, wall: 'brick:#965d49', crossing: 4.58 },
+        ],
         ['w1389871939', 'R', { eaves: 6.45, ridge: 9.42 }],
-        ['w1389871938', 'R', { paint: '#515958' }],
+        ['w1389871938', 'R', { paint: '#515958', crossing: 4.52 }],
         ['w1389871937', 'R', { ridge: 9.7, wall: 'brick:#a36850' }],
         ['w1389871936', 'R', { eaves: 6.5, ridge: 9.8 }],
         ['w1389871935', 'L', { edge: 5, eaves: 7, ridge: 10, wall: 'brick:#925944' }],
         ['w1389871934', 'L', { edge: 5, eaves: 7.1, ridge: 9.9 }],
       ],
     },
-    // North-west side, set back behind private hard standings.
+    // North-west side. OSM marks the close as a shared surface with no
+    // sidewalk. Extend the gates to the 3.15 m half-width of the paving
+    // while leaving the beds on the original plot line.
     {
       type: 'flushRow',
       edge: 0,
@@ -75,6 +82,7 @@ export default {
       ],
       drive: 'front',
       garden: 'beds',
+      crossing: 3.34,
       paving: 'block',
       homes: [
         [
@@ -89,7 +97,7 @@ export default {
         ['w860344408', 'R', { wall: 'gault:#c3aa84' }],
       ],
     },
-    // Parking doors to the close. The long eave is along the street.
+    // The short, full-width aprons opposite follow the same paved edge.
     {
       type: 'garageTown',
       edge: 2,
@@ -117,6 +125,7 @@ export default {
       tall: [1.58, 1.62],
       garden: 'paved',
       drive: 'full',
+      footway: 3.42,
       homes: [
         ['w860344424', 'R', { eaves: 7.81, ridge: 9.98 }],
         ['w860344423', 'L'],

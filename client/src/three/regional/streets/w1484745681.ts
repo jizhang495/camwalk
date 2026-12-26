@@ -77,6 +77,18 @@ export default {
         },
         clad: { 1: ['...a..'] },
         finishes: { a: 'brick:#875742' },
+        // The side step faces the bend in w1446567452. Take the flags
+        // to the asphalt while the main approach stays on its old line.
+        paths: [
+          [
+            [-0.36, 1.63],
+            [-2.62, 1.61],
+          ],
+          [
+            [10.57, -0.35],
+            [10.57, -5.4],
+          ],
+        ],
         fences: [
           ['beds', [0.5, -1.9], [7.3, -1.9], 0.59],
           ['beds', [13, -1.95], [17.7, -1.95], 0.52],

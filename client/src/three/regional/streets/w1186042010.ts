@@ -83,7 +83,7 @@ export default {
       ...small,
       edge: 3,
       homes: [
-        ['w1300725124', 'L', { paint: '#46555d' }],
+        ['w1300725124', 'L', { paint: '#46555d', crossing: 4.56 }],
         ['w1364725721', 'L', { paint: '#5c4841' }],
       ],
     },

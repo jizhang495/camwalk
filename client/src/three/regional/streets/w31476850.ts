@@ -20,7 +20,10 @@ const clay = 'plain:#70483d'
 const stucco = 'render:#e5ded0'
 const timber = '#42372e'
 const oak = '#583f31'
+// The two mapped footways leave 28 cm of grass beyond most gates.
+// Carry the gravel a few centimetres onto the edge of the path.
 const deep = {
+  crossing: 5.78,
   drive: 'side',
   garden: 'hedge',
   paving: 'gravel',
@@ -32,6 +35,7 @@ const deep = {
   tall: [1.55, 1.4],
 } satisfies HomeChange
 const casements = {
+  crossing: 5.75,
   bay: false,
   porch: 'hood',
   doorStyle: 'panel',
@@ -149,6 +153,10 @@ export default {
             gardenWall: red,
             piers: 'cap',
             plot: 22.1,
+            // On the deep, skew plots the pedestrian gates and side
+            // drives meet the footway at different distances. The short
+            // angled infills are in howesApproaches.
+            each: { 0: { crossing: 4.99 }, 1: { crossing: 6.04 } },
           },
         ],
       ],
@@ -213,7 +221,7 @@ export default {
             ],
             porch: 'gable',
             stack: 'far',
-            each: { 0: { paint: '#3b4a54' }, 1: { paint: '#563e35' } },
+            each: { 0: { paint: '#3b4a54', crossing: 5 }, 1: { paint: '#563e35', crossing: 5.85 } },
           },
         ],
         [
@@ -227,6 +235,7 @@ export default {
             rear: [3.12, 4.2, 'hip'],
             porch: 'arch',
             plot: 27.25,
+            crossing: 4.82,
             wall: 'gault:#bfa681',
             paint: '#4c5645',
           },
@@ -260,6 +269,7 @@ export default {
             eaves: 5.5,
             ridge: 7.9,
             plot: 24.3,
+            crossing: 4.42,
             front: {
               eaves: 2.9,
               ridge: 3.87,
@@ -283,6 +293,7 @@ export default {
             eaves: 5.7,
             ridge: 7.9,
             plot: 26.7,
+            crossing: 4.38,
             upper: 'dash:#cfc3ae',
             front: {
               eaves: 2.9,
@@ -316,6 +327,7 @@ export default {
       garden: 'hedge',
       paving: 'gravel',
       plot: 23.7,
+      crossing: 3.6,
       lower: [[0.35, 1.86, 3]],
       upperWindows: [
         [0.11, 1.08, 2],
@@ -325,6 +337,7 @@ export default {
     },
     {
       type: 'lowSemi',
+      crossing: 5.78,
       edge: 5,
       eaves: 5.8,
       ridge: 7.4,
@@ -440,6 +453,7 @@ export default {
     },
     {
       type: 'bungalow',
+      crossing: 5.78,
       edge: 3,
       eaves: 3,
       ridge: 4.5,

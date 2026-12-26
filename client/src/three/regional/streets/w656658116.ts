@@ -124,6 +124,7 @@ export default {
           {
             garden: 'open',
             plot: 3.16,
+            crossing: 4.06,
             walls: {
               left: {
                 lower: [[0.38, 0.61, 1]],

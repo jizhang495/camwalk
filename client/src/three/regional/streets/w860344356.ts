@@ -172,7 +172,12 @@ export default {
       homes: [
         ['w1566741585', 'L', { walls: { left: {} } }],
         ['w1566741587', 'R'],
-        ['w1566454299', 'L', { edge: 0, depth: 9.23, wall: buff, ridge: 8.12, walls: { left: end } }],
+        // The last gate meets the footway at the change of bearing.
+        [
+          'w1566454299',
+          'L',
+          { edge: 0, depth: 9.23, wall: buff, ridge: 8.12, crossing: 4.45, walls: { left: end } },
+        ],
       ],
     },
   ],

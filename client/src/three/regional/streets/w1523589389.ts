@@ -176,7 +176,10 @@ export default {
       front: [6.5, 8.15, 'gable'],
       porch: 'hood',
       stack: 'none',
-      garden: 'paved',
+      // The projecting gable almost touches the private court.
+      garden: 'open',
+      plot: 0.98,
+      drive: 'none',
       door: 1.45,
       lower: [[0.36, 1.7, 3]],
       upperWindows: [

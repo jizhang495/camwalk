@@ -69,7 +69,11 @@ export default {
       paint: '#403f3d',
       homes: [
         ['w1547981184', 'R', { drive: 'front' }],
-        ['w1547981189', 'L', { edge: 5, side: garage, wall: 'gault:#c6b294', drive: 'full', loft: ['solar'] }],
+        [
+          'w1547981189',
+          'L',
+          { edge: 5, crossing: 4.41, side: garage, wall: 'gault:#c6b294', drive: 'full', loft: ['solar'] },
+        ],
         ['w1547981190', 'R', { edge: 1, side: garage, wall: 'gault:#c6b294', drive: 'full' }],
         ['w1547981186', 'L', { drive: 'front', loft: ['solar'] }],
       ],

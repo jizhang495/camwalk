@@ -75,8 +75,11 @@ export default {
       tall: [1.35, 1.33],
       garden: 'open',
       drive: 'full',
+      crossing: 2,
       homes: [
-        ['w261884941', 'L'],
+        // The service way ends opposite the first garage. Carry the
+        // neighbouring apron depth across all three doors and the stair.
+        ['w261884941', 'L', { plot: 3.35 }],
         ['w1460179556', 'L', { paint: '#464b4f' }],
       ],
     },

@@ -45,7 +45,9 @@ export default {
       bay: false,
       porch: 'hood',
       stack: 'none',
-      garden: 'paved',
+      garden: 'open',
+      paving: 'concrete',
+      plot: 0.87,
       drive: 'none',
       lower: [[0.33, 1.18, 2]],
       upperWindows: [

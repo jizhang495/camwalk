@@ -22,6 +22,22 @@ const garage = {
   garage: true,
   paint: '#4a494a',
 } satisfies Wing
+// The mapped side ranges sit directly in front of the separate garages.
+// Estimate open carports here, with a shallow recess in the adjoining
+// brick front. The posts stand just inside the surveyed roof edges.
+const carport = {
+  eaves: 2.6,
+  ridge: 3.76,
+  roof: 'gable',
+  open: 2.35,
+  posts: true,
+  cover: grey,
+} satisfies Wing
+const lowBeds = {
+  garden: 'open',
+  drive: 'none',
+  bins: false,
+} satisfies HomeChange
 const house = {
   road: 'w1179764728',
   edge: 1,
@@ -62,6 +78,7 @@ export default {
     {
       type: 'flushRow',
       ...house,
+      ...lowBeds,
       homes: [
         [
           'w1186053685',
@@ -74,27 +91,86 @@ export default {
             depth: 8.65,
             front: [5.65, 7.75, 'gable'],
             rear: 2.7,
+            fences: [
+              ['hedge', [0.36, -1.96], [3.4, -1.96], 0.48],
+              ['hedge', [5.12, -1.96], [8.15, -1.96], 0.48],
+            ],
           },
         ],
-        ['w1255757212', 'C', { ...wide, wall: red, cover: warm, paint: '#4e4c43', drive: 'side' }],
-        ['w1255757211', 'C', { ...wide, paint: '#524e4b', loft: ['lights'] }],
+        [
+          'w1255757212',
+          'C',
+          {
+            ...wide,
+            wall: red,
+            cover: warm,
+            paint: '#4e4c43',
+            fences: [
+              ['hedge', [0.35, -2.45], [3.82, -2.45], 0.44],
+              ['hedge', [5.54, -2.45], [8.99, -2.45], 0.44],
+            ],
+          },
+        ],
+        [
+          'w1255757211',
+          'C',
+          {
+            ...wide,
+            paint: '#524e4b',
+            loft: ['lights'],
+            fences: [
+              ['hedge', [0.36, -2.62], [3.46, -2.62], 0.52],
+              ['hedge', [5.18, -2.62], [8.24, -2.62], 0.52],
+            ],
+          },
+        ],
       ],
     },
-    // Twin entrances on the two pairs. Short lateral wings abut drives
-    // leading to the pitched garages set behind the houses.
+    // Twin entrances on the two pairs. Keep the planting inside each
+    // frontage, clear of the five runs of block paving in wallaceDrives.
     {
       type: 'flushRow',
       ...house,
+      ...lowBeds,
       eaves: 5.62,
       ridge: 8.58,
       homes: [
-        ['w1564410216', 'R', { edge: 5, side: garage, drive: 'side' }],
-        ['w1564410219', 'L', { paint: '#504039' }],
-        ['w1564410223', 'R', { wall: red, cover: warm, paint: '#3c4144' }],
+        [
+          'w1564410216',
+          'R',
+          {
+            edge: 5,
+            setBack: 0.18,
+            depth: 8.96,
+            side: false,
+            add: [{ at: [-3.74, 0, 0.34, 5.58], wing: carport }],
+            fences: [['hedge', [0.36, -1.75], [4.06, -1.75], 0.46]],
+          },
+        ],
+        ['w1564410219', 'L', { paint: '#504039', fences: [['hedge', [1.8, -0.92], [5.58, -0.92], 0.45]] }],
+        [
+          'w1564410223',
+          'R',
+          {
+            wall: red,
+            cover: warm,
+            paint: '#3c4144',
+            fences: [['hedge', [0.36, -1.04], [4.15, -1.04], 0.45]],
+          },
+        ],
         [
           'w1564410220',
           'L',
-          { edge: 3, wall: red, cover: warm, side: { ...garage, cover: warm }, drive: 'side' },
+          {
+            edge: 3,
+            wall: red,
+            cover: warm,
+            setBack: 0.18,
+            depth: 8.91,
+            side: false,
+            add: [{ at: [5.96, 9.65, 0.32, 5.5], wing: { ...carport, cover: warm } }],
+            fences: [['hedge', [1.8, -1.06], [5.58, -1.06], 0.46]],
+          },
         ],
         // The mapped corner touches the pavement. Keep the rear wall
         // and recess the entrance front behind the through walking line.

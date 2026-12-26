@@ -84,6 +84,7 @@ export default {
     {
       type: 'flushRow',
       road: 'w1460179536',
+      crossing: 2,
       edge: 2,
       eaves: 5.25,
       ridge: 7.8,

@@ -68,8 +68,10 @@ export default {
         ['w860344369', 'L', { ridge: 10 }],
         ['w860344370', 'L', { eaves: 7.34, ridge: 10, paint: '#414847' }],
         ['w860344371', 'L', { eaves: 6.78, ridge: 10, wall: russet }],
-        ['w860344372', 'L', { eaves: 6.8, ridge: 10 }],
-        ['w860344373', 'L', { eaves: 7.3, wall: russet, garden: 'open' }],
+        // Extend the straight aprons to meet the flags on both sides
+        // of the bend.
+        ['w860344372', 'L', { eaves: 6.8, ridge: 10, crossing: 4.61 }],
+        ['w860344373', 'L', { eaves: 7.3, wall: russet, garden: 'open', crossing: 4.7 }],
       ],
     },
     {
@@ -94,8 +96,8 @@ export default {
         ['w860344378', 'R', { eaves: 6.14, ridge: 9.15, wall: clay }],
         ['w860344375', 'R', { ridge: 9.43 }],
         ['w860344374', 'R', { eaves: 6.3, wall: clay, paint: '#384d56' }],
-        ['w860344377', 'R', { eaves: 6.99, ridge: 9.79 }],
-        ['w860344376', 'R', { eaves: 6.12, wall: clay }],
+        ['w860344377', 'R', { eaves: 6.99, ridge: 9.79, crossing: 4.61 }],
+        ['w860344376', 'R', { eaves: 6.12, wall: clay, crossing: 4.7 }],
       ],
     },
     // Two fronts right against the path on the unnamed northern stub.

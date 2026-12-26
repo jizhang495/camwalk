@@ -128,7 +128,7 @@ export default {
           { paint: '#654439', walls: { right: { lower: [[0.45, 0.73, 1]], upper: [[0.45, 0.73, 1]] } } },
         ],
         ['w1564422441', 'R', { edge: 0, paint: '#544646' }],
-        ['w1564422438', 'L', { edge: 0, paint: '#414957' }],
+        ['w1564422438', 'L', { edge: 0, paint: '#414957', crossing: 4.9 }],
       ],
     },
     // Twin gables with the doors at the free ends, as in the upper elevation.
@@ -202,7 +202,7 @@ export default {
       depth: 9.05,
       garden: 'paved',
       homes: [
-        ['w1564407084', 'R', { paint: '#445665' }],
+        ['w1564407084', 'R', { paint: '#445665', footway: 4.6 }],
         ['w1564407083', 'L', { paint: '#445665' }],
         ['w1564407082', 'R', { paint: '#6f4e3b' }],
         ['w1564407081', 'L', { paint: '#6f4e3b' }],

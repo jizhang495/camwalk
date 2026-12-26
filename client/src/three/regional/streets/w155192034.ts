@@ -68,6 +68,13 @@ export default {
         eaves: 8.8,
         ridge: 11.3,
         walls: { 0: ['BwnnJB', 'Fwnnww'], 1: ['JgwB', 'wDwF'], 2: ['.'], 4: ['wWnw'] },
+        // The side path meets w155192026 just beyond the drive end.
+        paths: [
+          [
+            [18.13, 3.94],
+            [21.73, 3.96],
+          ],
+        ],
         clad: { 0: ['c...cc'], 1: ['.c..'] },
       },
     ],
@@ -80,6 +87,12 @@ export default {
         eaves: 8.9,
         ridge: 11,
         walls: { 9: ['BwgJ', 'FwDw'], 0: ['wJ', 'ww'], 4: ['JnB', 'wnF'], 6: ['wnWw'] },
+        paths: [
+          [
+            [6.65, -0.35],
+            [6.65, -8.38],
+          ],
+        ],
         clad: { 9: ['..c.'], 4: ['..c'] },
         fences: [
           ['beds', [0.3, -2.7], [5.3, -2.7], 0.75],
@@ -101,6 +114,13 @@ export default {
         roofLights: 4.2,
         head: 2.17,
         walls: { 0: ['wJwgwJw', 'wwwDwww'], 1: ['nWn'], 2: ['wwnWnww'], 3: ['nw'] },
+        // Reach the hard edge of w1434602138 at both entrances.
+        paths: [
+          [
+            [10.49, -0.35],
+            [10.49, -1.84],
+          ],
+        ],
         clad: { 0: ['.c...c.'] },
       },
     ],
@@ -115,6 +135,12 @@ export default {
         ridge: 14.7,
         floors: 4,
         walls: { 0: ['BwJgJwB', 'FwWDWwF'], 1: ['nJn', 'nwn'], 5: ['wJw', 'wnw'] },
+        paths: [
+          [
+            [8.98, -0.35],
+            [8.98, -2.61],
+          ],
+        ],
         clad: { 0: ['.c...c.'] },
         widths: { 0: [1.32, 1, 1, 0.93, 1, 1, 1.32] },
         fences: [

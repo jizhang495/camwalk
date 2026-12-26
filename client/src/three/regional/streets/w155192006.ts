@@ -157,8 +157,9 @@ export default {
       type: 'flushRow',
       ...coach,
       homes: [
-        ['w1460179572', 'R', { road: 'w1460179573', edge: 3, eaves: 5.4, ridge: 7.8 }],
-        ['w190746516', 'L', { road: 'w155192036', edge: 3, eaves: 5.2, ridge: 7.7, plot: 3 }],
+        ['w1460179572', 'R', { road: 'w1460179573', edge: 3, crossing: 1.98, eaves: 5.4, ridge: 7.8 }],
+        // The garage apron reaches the elbow of the parking lane.
+        ['w190746516', 'L', { road: 'w155192036', edge: 3, crossing: 0.97, eaves: 5.2, ridge: 7.7, plot: 3 }],
       ],
     },
     {

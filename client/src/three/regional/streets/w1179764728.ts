@@ -101,9 +101,11 @@ export default {
       ...linked,
       edge: 0,
       homes: [
-        ['w1186053672', 'R', { paint: blue, road: 'w860344388', plot: 2.35, drive: 'none' }],
-        ['w1394934156', 'L', { edge: 2, paint: blue, plot: 5.1, garden: 'open', drive: 'none' }],
-        ['w1389871932', 'R', { paint: olive, wall: red, cover: plain }],
+        // Carry the two narrow paths out to the block paving where
+        // the side lane cuts diagonally across the Wallace Way bend.
+        ['w1186053672', 'R', { paint: blue, road: 'w860344388', plot: 2.35, crossing: 1.18, drive: 'none' }],
+        ['w1394934156', 'L', { edge: 2, paint: blue, plot: 5.1, crossing: 2.1, garden: 'open', drive: 'none' }],
+        ['w1389871932', 'R', { paint: olive, wall: red, cover: plain, crossing: 4.79 }],
         ['w1389871931', 'R', { paint: olive, wall: red, cover: plain }],
         ['w1389871930', 'R', { paint: clay, wall: red, cover: plain }],
         ['w1389871929', 'R', { paint: blue, wall: red, cover: plain }],
@@ -159,7 +161,7 @@ export default {
       cover: plain,
       homes: [
         ['w1186053686', 'C', { paint: olive }],
-        ['w1186053687', 'C', { paint: blue, garden: 'open', plot: 2.25, drive: 'none' }],
+        ['w1186053687', 'C', { paint: blue, garden: 'open', plot: 2.25, crossing: 3.9, drive: 'none' }],
       ],
     },
     {
@@ -169,12 +171,16 @@ export default {
       depth: 8.53,
       door: 3.35,
       drive: 'none',
+      // Keep the 3 m drives to the rear garages free of projecting beds
+      // and bins. Their shared aprons are in beagleApproaches.
+      garden: 'open',
+      bins: false,
       homes: [
         ['w1186053684', 'L', { paint: blue }],
         ['w1186053683', 'R', { paint: olive, wall: red, cover: plain }],
         ['w1186053682', 'L', { paint: olive, wall: red, cover: plain }],
         ['w1186053681', 'R', { paint: blue }],
-        ['w1186053680', 'L', { paint: clay }],
+        ['w1186053680', 'L', { paint: clay, garden: 'beds' }],
       ],
     },
     // Three detached garages behind the outer row. Doors face the side

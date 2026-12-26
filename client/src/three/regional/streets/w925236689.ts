@@ -83,12 +83,18 @@ export default {
       homes: [
         ['w860344401', 'L', { road: 'w860344389', paint: '#39444a' }],
         ['w860344400', 'R', { road: 'w860344389', paint: '#473a34' }],
+        // Keep the garden limits at this pair. The short walk reaches
+        // the paved branch, the longer one the far side of its splay.
         [
           'w860344416',
           'L',
-          { road: 'w860344389', paint: '#4d3934', garden: 'open', drive: 'none', plot: 3.15 },
+          { road: 'w860344389', paint: '#4d3934', garden: 'open', drive: 'none', plot: 3.15, crossing: 3.27 },
         ],
-        ['w860344415', 'R', { road: 'w860344389', paint: '#36474b', garden: 'open', drive: 'none', plot: 4.3 }],
+        [
+          'w860344415',
+          'R',
+          { road: 'w860344389', paint: '#36474b', garden: 'open', drive: 'none', plot: 4.3, crossing: 0.84 },
+        ],
         ['w860344414', 'L', { paint: '#424b50', wall: 'brick:#a36a53' }],
         ['w860344413', 'R', { paint: '#50443b', wall: 'brick:#a36a53' }],
         ['w860344412', 'L', { paint: '#3a4949' }],
@@ -110,7 +116,8 @@ export default {
       lintel: 'gault:#c0a175',
       homes: [
         ['w860344417', 'L', { depth: 8.66, garden: 'open' }],
-        ['w860344404', 'R', { road: 'w999743745', depth: 7.89, paint: '#585344', plot: 4.38 }],
+        // Cross the remaining 1.68 m between the end bed and the cycle link.
+        ['w860344404', 'R', { road: 'w999743745', depth: 7.89, paint: '#585344', plot: 4.38, crossing: 0.01 }],
       ],
     },
     {
@@ -120,7 +127,8 @@ export default {
         ['w860344420', 'C', { paint: '#45535b' }],
         ['w860344419', 'C', { paint: '#574438' }],
         ['w860344418', 'C', { paint: '#3b4744' }],
-        ['w860344421', 'C', { road: 'w860344390', footway: 3.28, garden: 'paved', paint: '#434e50' }],
+        // The stepped apron at the cycle link is in beagleApproaches.
+        ['w860344421', 'C', { road: 'w860344390', garden: 'none', paint: '#434e50' }],
         [
           'w860344422',
           'C',
@@ -177,7 +185,8 @@ export default {
         [0.76, 1.04, 2, 4.93, 1.95],
       ],
       lower: [[0.76, 1.04, 2]],
-      homes: [['w860344393', 'R', { paint: '#3d3837', drive: 'none', garden: 'paved' }]],
+      // At the splay the pavement meets the door path on the diagonal.
+      homes: [['w860344393', 'R', { paint: '#3d3837', drive: 'none', garden: 'open', plot: 2.91 }]],
     },
   ],
 } satisfies StreetStudy

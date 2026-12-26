@@ -53,6 +53,8 @@ const walkUp: BlockOptions = {
 export default {
   homes: [
     // The two straight runs are set slightly back from the end gables.
+    // Fit the solid aprons of both types to the drawn 1.64 m footway
+    // with a small lap under its edge, leaving the cycle route clear.
     {
       type: 'cubeTown',
       edge: 4,
@@ -84,6 +86,7 @@ export default {
       rear,
       drive: 'none',
       garden: 'paved',
+      footway: 1.09,
       homes: [
         ['w1568763750', 'L', { walls: { right: end }, paint: '#475151' }],
         ['w1568763751', 'R', { paint: '#59625a' }],
@@ -122,6 +125,7 @@ export default {
       ],
       drive: 'none',
       garden: 'paved',
+      footway: 1.09,
       homes: [
         ['w1568763747', 'L', { walls: { left: end, right: {} }, paint: '#4e5c58' }],
         ['w1574982188', 'L', { walls: { left: end, right: {} }, wall: red, paint: '#4d5258' }],

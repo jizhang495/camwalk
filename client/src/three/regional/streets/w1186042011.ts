@@ -142,7 +142,11 @@ export default {
         ['w1186053666', 'L', { paint: '#425349' }],
         ['w1186053665', 'L', { garden: 'paved' }],
         ['w1186053663', 'L', { garden: 'paved', paint: '#495458' }],
-        ['w1186053664', 'L', { road: 'w1434317725', plot: 3.12, garden: 'open', drive: 'side' }],
+        [
+          'w1186053664',
+          'L',
+          { road: 'w1434317725', plot: 3.12, crossing: 0.89, garden: 'open', drive: 'side' },
+        ],
         // Single house opposite, at the narrow waist of the crescent.
         ['w1564411541', 'R', { edge: 3, wall: stock, cover: greyTile, drive: 'none', paint: '#6d4a42' }],
       ],

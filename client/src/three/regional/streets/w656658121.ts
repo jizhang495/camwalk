@@ -74,7 +74,8 @@ export default {
         },
         clad: { 2: ['s'], 6: ['s'], 12: ['s'], 16: ['s'] },
         usual: ['.'],
-        // Stop at the flags and at the head of the rear service spur.
+        // Meet the side of w924137248 just before its square end.
+        // A straight approach to the head would miss the paving.
         mitrePaths: true,
         paths: [
           [
@@ -91,8 +92,9 @@ export default {
           ],
           [
             [14.01, 8.39],
-            [14.01, 12.48],
-            [17.83, 15.31],
+            [14.01, 11.26],
+            [19.73, 13.91],
+            [19.79, 14.9],
           ],
         ],
         fences: [
@@ -190,6 +192,21 @@ export default {
         usual: ['.'],
         clad: { 2: ['.s.'] },
         solar: 6,
+        // The rear stair is beyond the blind end of w1196778708.
+        // Turn back to meet its paving just before the road ends.
+        mitrePaths: true,
+        paths: [
+          [
+            [13.58, 0.57],
+            [13.58, -7.98],
+          ],
+          [
+            [13.51, 9.3],
+            [13.51, 10.1],
+            [11.7, 11.9],
+            [11.7, 12.66],
+          ],
+        ],
         fences: [
           ['beds', [0.7, -2.1], [9.2, -2.1], 0.6],
           ['beds', [17.8, -2.1], [25.3, -2.1], 0.6],
@@ -243,8 +260,11 @@ export default {
             [26.36, 11.43],
           ],
           [
+            // The door is less than a metre from the edge of the
+            // drive. Turn onto it clear of the opening under the flats.
             [12.46, 25.78],
-            [15.6, 26.83],
+            [14.3, 25.78],
+            [14.31, 26.67],
           ],
         ],
         fences: [

@@ -42,6 +42,7 @@ export default {
       eaves: 7.7,
       ridge: 10.45,
       depth: 9.95,
+      crossing: 2,
       wall: honey,
       cover: clay,
       frame: white,
@@ -69,6 +70,8 @@ export default {
     {
       type: 'flushRow',
       road: 'w261882283',
+      // Finish at the edge of the separately mapped cycle path.
+      crossing: 1.4,
       edge: 2,
       floors: 3,
       eaves: 7.2,
@@ -123,7 +126,7 @@ export default {
       drive: 'full',
       paving: 'block',
       homes: [
-        ['w155192055', 'R'],
+        ['w155192055', 'R', { crossing: 2 }],
         // The drive stops partway across this frontage.
         ['w190746506', 'L', { plot: 3.62 }],
         // Three mapped levels but only 5.4 m to the eaves. Show the
