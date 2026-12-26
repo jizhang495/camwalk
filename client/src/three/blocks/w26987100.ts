@@ -21,7 +21,7 @@ const model: BuildingDetail = {
   id: 'w26987100',
   name: 'Rosalind Franklin Building',
   partOf: 'w628604790',
-  view: [-546.9, 437.2, -533.4, 450.4, 4.2],
+  view: [-541.9, 449.6, -533.35, 456.4, 4],
   wall: brick,
   roof: tile,
   eaves: 5.5,

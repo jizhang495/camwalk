@@ -425,7 +425,7 @@ export function franklin(k: Kit, base: number) {
         [way[0] - 0.55, 1.1],
         [way[1] + 0.55, 1.1],
       ])
-        k.box(x, (base + lobby.high) / 2, 0.02, w, lobby.high - base, 0.04, 'plaster:#dfe1de')
+        k.box(x, (base + lobby.high) / 2, 0.02, w, lobby.high - base, 0.04, '#dfe1de')
       k.box((way[0] + way[1]) / 2, lobby.high + 0.09, 0.04, way[1] - way[0] + 2.3, 0.18, 0.12, black)
     })
     k.at(0, 0, -half, -Math.PI / 2, () => end(k, base, true))
@@ -512,7 +512,7 @@ export function franklinGrounds(k: Kit) {
       for (let i = 0; i < edges.length; i += 2) {
         const ring = rect(edges[i] + 0.05, edges[i + 1] - 0.05, 0.02, 1.15)
         level(k, ring, 0.02, soil)
-        plant(k, ring, i % 4 ? 'shade' : 'lavender', 210 + i, 0.92)
+        plant(k, ring, 'shade', 210 + i, 0.92)
       }
       level(
         k,
@@ -526,8 +526,8 @@ export function franklinGrounds(k: Kit) {
         gravel
       )
       balconies.forEach(({ from, to, l, r }, i) => {
-        level(k, rect(from, to, -bay.back, 1.15), 0.006, 'concrete:#918a7d')
-        level(k, rect(l, r, i === through ? -deep - 0.5 : -lobby.back, -bay.back), 0.006, 'concrete:#918a7d')
+        level(k, rect(from, to, -bay.back, 1.15), 0.006, 'asphalt:#cfc8ba')
+        level(k, rect(l, r, i === through ? -deep - 0.5 : -lobby.back, -bay.back), 0.006, 'asphalt:#cfc8ba')
       })
       // Bed on the side of the lane, narrower towards Newnham Walk.
       const { l, r } = balconies[through]

@@ -35,7 +35,7 @@ function front(k: Kit, w: number, base: number, high: number, ground: Win[], fir
   ground.forEach(([x, d], i) => window(k, x, low, d, i * 5 + Math.round(w)))
   first.forEach(([x, d], i) => window(k, x, up, d, i * 7 + 2))
   for (const x of doors) {
-    k.box(x, 1.05, -0.12, 1, 2.1 - base * 0, 0.05, '#5a3a2c')
+    k.box(x, 1.05, -0.12, 1, 2.1, 0.05, '#5a3a2c')
     k.box(x, 1.5, -0.09, 0.5, 0.7, 0.02, 'glass:#56636d')
     for (const s of sides) k.box(x + s * 0.46, 1.05, -0.08, 0.08, 2.1, 0.1, frame)
     k.box(x + 0.34, 1.02, -0.07, 0.04, 0.14, 0.06, '#b8b4a8')
@@ -55,13 +55,17 @@ export function precincts(k: Kit, site: Feature) {
       pitch = (crest - eaves) / half
     front(k, w, base, eaves, [[2.6, 1.6], [7.2, 1.6], [16.2, 1.6], [20.4, 0.9], [24.2, 1.6]], [[2.6, 1.6], [7.2, 1.6], [11.7, 0.9], [16.2, 1.6], [20.4, 0.9], [24.2, 1.6]], [11.7]) // prettier-ignore
     k.at(
-      far,
+      w,
       0,
       -deep,
       Math.PI,
       () =>
-      front(k, far, base, eaves - 0, [[far - 3.2, 1.6], [far - 7.6, 1.6], [far - 16.4, 1.6], [far - 23.4, 1.6], [3.4, 1.2]], [[far - 3.2, 1.6], [far - 7.6, 0.9], [far - 12, 1.6], [far - 16.4, 1.6], [far - 20, 0.9], [far - 23.4, 1.6]].filter(([x]) => x > far - w + 0.9) as Win[], [far - 12, far - 20]) // prettier-ignore
+      front(k, w, base, eaves, [[2.6, 1.6], [6.6, 1.6], [15.2, 1.6], [24, 1.6]], [[2.6, 1.6], [6.6, 0.9], [11, 1.6], [15.2, 1.6], [19.4, 0.9], [24, 1.6]], [11, 19.4]) // prettier-ignore
     )
+    k.at(far, 0, -deep, Math.PI, () => {
+      pierced(k, [0, far - w], [base, 2.75], [[2.8, 4, 0.95, 2.1]], brick)
+      window(k, 3.4, [0.95, 2.1], 1.2, 2)
+    })
     // West gable with one broad window high up, east gable cut by a hip.
     const hip = 7.1,
       cut = (crest - hip) / pitch,
@@ -113,7 +117,7 @@ export function precincts(k: Kit, site: Feature) {
       for (const x of s > 0 ? [5, 10.6, 15.8, 21.2] : [7, 18])
         k.at(x, eaves + lift + 2.6 * pitch, z(-2.6), 0, () => {
           k.box(0, 0.03, 0, 0.62, 0.08, 0.95, gutter, s * Math.atan(pitch))
-          k.box(0, 0.05, 0, 0.48, 0.07, 0.8, 'glass:#66788c', s * Math.atan(pitch))
+          k.box(0, 0.05, 0, 0.48, 0.07, 0.8, 'glass:#33404c', s * Math.atan(pitch))
         })
     }
     plane(k, [[w + 0.12, hip + lift, -half + cut], [w + 0.12, hip + lift, -half - cut], [w - run, crest + lift, -half]], tile) // prettier-ignore

@@ -1,5 +1,6 @@
 import type { Feature, Vec2 } from '../../geo'
-import type { Kit } from '../kit'
+import { terrain, type Kit } from '../kit'
+import { level } from './newnhamFawcett'
 import { hoops, parked, storePosts, storeRun } from './franklinPlan'
 import { inFrame, side, sides } from './newnhamLibrary'
 
@@ -60,7 +61,8 @@ export function cycleStore(k: Kit, site: Feature) {
       k.box(x, (base + top) / 2, -0.1, 0.09, top - base, 0.09, steel)
       k.box(x, top - 0.02, inner / 2, 0.07, 0.12, -inner, steel)
     }
-    k.box(long / 2, 0.01, inner / 2, long - 0.2, 0.05, -inner - 0.1, 'concrete:#a9a59b')
+    if (k.scope === 'district')
+      terrain(k, () => level(k, [[0.1, inner], [long - 0.1, inner], [long - 0.1, 0.05], [0.1, 0.05]], 0.006, 'asphalt:#b4afa7')) // prettier-ignore
     // Two stands to a bay, set square to the front, with a few cycles.
     const z = -storeRun.stand
     for (const x of hoops) {
