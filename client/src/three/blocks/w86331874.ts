@@ -10,7 +10,7 @@ import type { BuildingDetail } from './types'
 // https://www.jesus.cam.ac.uk/articles/giving-old-building-new-lease-life (October 2020, right edge)
 // The public laser survey of 2022 gives the heights. The door and the walls
 // towards the field, the north and Park Street are estimates.
-const brick = 'stock:#ad9681',
+const brick = 'stock:#cdbfab',
   coping = 'portland:#b7ac99',
   felt = '#55585a'
 const tall = 6.6,
@@ -79,7 +79,10 @@ const model: BuildingDetail = {
         const [a, b] = [p[5], p[6]],
           w = Math.hypot(b[0] - a[0], b[1] - a[1]),
           [u, v] = [(b[0] - a[0]) / w, (b[1] - a[1]) / w]
-        const on = (along: number, back: number): Vec2 => [a[0] + u * along + v * back, a[1] + v * along - u * back]
+        const on = (along: number, back: number): Vec2 => [
+          a[0] + u * along + v * back,
+          a[1] + v * along - u * back,
+        ]
         const lid = (points: Vec2[], y: number) => slope(k, felt, ...points.map(([x, z]): Point => [x, y, z]))
         const [s, n] = [on(0, deep), on(w, deep)]
         lid([a, on(short, 0), on(short, deep), s], end - 0.1)

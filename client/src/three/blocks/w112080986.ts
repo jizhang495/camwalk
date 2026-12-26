@@ -13,6 +13,7 @@ import {
   mended,
   oddBricks,
   panel,
+  redBrick,
   reveals,
   sheet,
   standPipe,
@@ -25,9 +26,9 @@ import {
 import {
   bedEdge,
   cornerBed,
-  forumAt,
   forumFloor,
   inForum,
+  links,
   northLong,
   northRamp,
   pavings,
@@ -91,7 +92,7 @@ const valley = long - 13.7,
   shoulder = long - 1.05
 /** Top of the brick, with the raised pier at the corner. */
 const gableTop: Vec2[] = [
-  [9.3, 5.72],
+  [8.6, 5.93],
   [valley, 4.42],
   [apex, 6],
   [shoulder, 4.3],
@@ -130,9 +131,10 @@ function rise(k: Kit, from: number, points: Vec2[], tint = forumBrick) {
 }
 
 function eastGable(k: Kit, base: number, step: (x: number) => number) {
-  const start = 9.3,
+  // It runs on behind the corner of West Court, which stands a little forward.
+  const start = 8.6,
     mid = 3.35
-  const way: Hole = { l: start, r: 12.35, low: base, high: 3.02 }
+  const way: Hole = { l: 9.3, r: 12.35, low: base, high: 3.02 }
   const holes = [way, ...gableWindows]
   brickwork(k, start, long, base, mid, holes, { tint: forumBrick, foot: true })
   // Above the windows: the wall left and right of the round opening, then around it.
@@ -165,7 +167,7 @@ function eastGable(k: Kit, base: number, step: (x: number) => number) {
   for (const x of [bandL + 0.12, 18.93, 22.28, bandR - 0.13])
     panel(k, x, 1.4, 0.004, 0.24, 2.8, mended, 0.95, 1)
   const band: Hole = { l: bandL, r: bandR, low: -0.02, high: 3.2 }
-  oddBricks(k, [start, long], base + 0.1, topAt, [way, band, round], { red: 0.3, pale: 0.12, dark: 0.16 })
+  oddBricks(k, [start, long], base + 0.1, topAt, [way, band, round], { red: 0.24, pale: 0.16, dark: 0.16 })
   gableWindows.forEach((h) => {
     reveals(k, h, 0.18, mended)
     tallWindow(k, h)
@@ -192,7 +194,7 @@ function roundWindow(k: Kit) {
     n = 40
   for (let i = 0; i < n; i++) {
     const a = (i * 2 * Math.PI) / n
-    const tint = i % 5 === 1 ? 'stock:#d98c6e' : i % 7 === 3 ? darkBrick : i % 2 ? 'stock:#d8c3a6' : forumBrick
+    const tint = i % 5 === 1 ? redBrick : i % 7 === 3 ? darkBrick : i % 2 ? mended : forumBrick
     k.box(x + 0.9 * Math.cos(a), y + 0.9 * Math.sin(a), -0.125, 0.225, 0.122, 0.28, tint, 0, 0, a)
   }
   panel(k, x, y, -0.25, 1.62, 1.62, forumBrick, 0.75, 0.55)
@@ -231,7 +233,8 @@ function oldDoorway(k: Kit, step: (x: number) => number) {
     w = r - m,
     z = -0.16
   panel(k, x, (foot + head) / 2, z, w, head - foot, 'glass:#39413f', 1, 0.8)
-  for (const u of [m + 0.035, m + 0.36, r - 0.035]) k.box(u, (foot + head) / 2, z + 0.04, 0.07, head - foot, 0.09, steel)
+  for (const u of [m + 0.035, m + 0.36, r - 0.035])
+    k.box(u, (foot + head) / 2, z + 0.04, 0.07, head - foot, 0.09, steel)
   for (const [y, h] of [
     [head - 0.04, 0.08],
     [foot + 1.02, 0.07],
@@ -262,7 +265,7 @@ function oldDoorway(k: Kit, step: (x: number) => number) {
       0.215,
       0.092,
       0.08,
-      i % 3 ? 'stock:#d6c1a4' : darkBrick,
+      i % 3 ? mended : darkBrick,
       0,
       0,
       a
@@ -275,8 +278,14 @@ function oldDoorway(k: Kit, step: (x: number) => number) {
 
 // ---- North wall. X runs west from the same corner.
 const bay = 3.35,
-  piers = Array.from({ length: 13 }, (_, i) => 3.2 + i * bay),
-  door: Hole = { l: 20.25, r: 22, low: -0.02, high: 2.4 }
+  // The bay of the door is narrower.
+  piers = [0, 1, 2, 3, 4]
+    .map((i) => 3.2 + i * bay)
+    .concat(
+      [18.95, 21.65],
+      [1, 2, 3, 4, 5, 6, 7].map((i) => 21.65 + i * bay)
+    ),
+  door: Hole = { l: 19.42, r: 21.18, low: -0.02, high: 2.4 }
 const northWindows = [0, 1, 2, 3].map((i): Hole => {
   const x = piers[i] + bay / 2
   return { l: x - 1, r: x + 1, low: 0.06, high: 2.8 }
@@ -286,7 +295,7 @@ function northWall(k: Kit, w: number, base: number) {
   const holes = [...northWindows, door],
     top = eaves + 0.06
   brickwork(k, 0, w, base, top, holes, { tint: forumBrick, foot: true })
-  oddBricks(k, [0, w], base + 0.1, () => 3.5, holes, { red: 0.36, pale: 0.12, dark: 0.12 })
+  oddBricks(k, [0, w], base + 0.1, () => 3.5, holes, { red: 0.3, pale: 0.14, dark: 0.14 })
   // Paler mended brick round the new windows.
   for (const h of northWindows) {
     for (const [a, b] of [
@@ -300,28 +309,31 @@ function northWall(k: Kit, w: number, base: number) {
     reveals(k, h, 0.18, mended)
     tallWindow(k, h, i !== 2)
   })
-  for (const x of piers) if (x < w - 0.3) k.box(x, (base + 3.42) / 2, 0.045, 0.48, 3.42 - base, 0.13, forumBrick)
+  for (const x of piers)
+    if (x < w - 0.3) k.box(x, (base + 3.42) / 2, 0.045, 0.48, 3.42 - base, 0.13, forumBrick)
   // Two courses step out over a row of dentils under the gutter.
   k.box(w / 2, 3.68, 0.04, w, 0.16, 0.12, forumBrick)
   k.box(w / 2, 3.5, 0.02, w, 0.045, 0.09, darkBrick)
   const n = Math.round(w / 0.23)
-  for (let i = 0; i < n; i++) k.box(((i + 0.5) / n) * w, 3.565, 0.035, 0.11, 0.075, 0.1, i % 4 ? forumBrick : darkBrick)
+  for (let i = 0; i < n; i++)
+    k.box(((i + 0.5) / n) * w, 3.565, 0.035, 0.11, 0.075, 0.1, i % 4 ? forumBrick : darkBrick)
   k.box(w / 2 + 0.05, 3.83, 0.1, w - 0.1, 0.15, 0.17, steel)
   k.box(w / 2 + 0.05, 3.92, 0.12, w - 0.1, 0.04, 0.22, steel)
   standPipe(k, 0.42, base, 2.1)
-  for (const x of [6.55, 25.8, 28.6]) blackPipe(k, x, base, 3.76, x < 7 ? 0.15 : 0.08)
+  for (const x of [6.55, 23.2, 26.3]) blackPipe(k, x, base, 3.76, x < 7 ? 0.15 : 0.08)
   // White louvre, estimated from the edge of one photograph.
-  k.box(30.4, 2.3, 0.02, 1.1, 1.1, 0.05, '#c9ccc9')
-  for (let i = 0; i < 9; i++) k.box(30.4, 1.86 + i * 0.11, 0.055, 1, 0.075, 0.03, '#dcdedb', 0.5)
-  wallLamp(k, 19.4, 2.75)
-  k.box(20.05, 2.85, 0.09, 0.2, 0.28, 0.1, 'enamel:#1d4a9c')
+  k.box(28.3, 2.3, 0.02, 1.1, 1.1, 0.05, '#c9ccc9')
+  for (let i = 0; i < 9; i++) k.box(28.3, 1.86 + i * 0.11, 0.055, 1, 0.075, 0.03, '#dcdedb', 0.5)
+  wallLamp(k, 18.45, 2.75)
+  k.box(19.7, 2.85, 0.05, 0.2, 0.28, 0.1, 'enamel:#1d4a9c')
   // Glazed double door with a side light.
   const { l, r, low, high } = door
   reveals(k, door, 0.16, forumBrick)
   panel(k, (l + r) / 2, (low + high) / 2, -0.15, r - l, high - low, 'glass:#3f4744', 1, 0.8)
   for (const x of [l + 0.04, (l + r) / 2 - 0.03, (l + r) / 2 + 0.05, r - 0.04])
     k.box(x, (low + high) / 2, -0.11, 0.075, high - low, 0.09, steel)
-  for (const y of [low + 0.13, high - 0.05]) k.box((l + r) / 2, y, -0.115, r - l, y < 1 ? 0.24 : 0.1, 0.08, steel)
+  for (const y of [low + 0.13, high - 0.05])
+    k.box((l + r) / 2, y, -0.115, r - l, y < 1 ? 0.24 : 0.1, 0.08, steel)
   for (const s of both) k.box((l + r) / 2 + 0.01 + s * 0.14, 1.02, -0.04, 0.03, 0.42, 0.04, 'metal:#c4c6c4')
 }
 
@@ -330,7 +342,7 @@ function ramp(k: Kit) {
   if (k.scope === 'building') return
   const { foot, head, end, wide } = northRamp,
     low = rampGround - forumFloor,
-    concrete = 'pavement:#b9ae9a',
+    concrete = '#a79e8d',
     side = '#4c5052'
   const deep = low - 0.3
   sheet(k, [foot, low, wide], [head, 0, wide], [head, 0, 0.01], [foot, low, 0.01], concrete)
@@ -339,11 +351,13 @@ function ramp(k: Kit) {
   k.tri([foot, deep, face], [head, deep, face], [head, -0.03, face], side)
   k.tri([foot, deep, face], [head, -0.03, face], [foot, low, face], side)
   panel(k, (head + end) / 2, (deep - 0.03) / 2, face, end - head, -0.03 - deep, side)
-  k.at(end + 0.02, 0, 0, Math.PI / 2, () => panel(k, -wide / 2, (deep - 0.03) / 2, 0.012, wide + 0.06, -0.03 - deep, side))
+  k.at(end + 0.02, 0, 0, Math.PI / 2, () =>
+    panel(k, -wide / 2, (deep - 0.03) / 2, 0.012, wide + 0.06, -0.03 - deep, side)
+  )
   const black = '#25272a',
     out = wide - 0.06
   const level = (u: number) => (u < head ? low * (1 - (u - foot) / (head - foot)) : 0)
-  const posts = [foot + 0.15, foot + 1.75, foot + 3.35, foot + 4.95, head, end - 0.06]
+  const posts = [foot + 0.15, foot + 1.85, foot + 3.55, foot + 5.25, head, end - 0.06]
   for (const u of posts) k.box(u, level(u) + 0.5, out, 0.1, 1.16, 0.1, black)
   for (let i = 1; i < posts.length; i++) {
     const [a, b] = [posts[i - 1], posts[i]],
@@ -371,7 +385,11 @@ function roofs(k: Kit) {
     }
   }
   strips(north, (v) => eastEnd(v) - 0.02, westEnd)
-  strips(southEast, (v) => eastEnd(v) - 0.02, () => split)
+  strips(
+    southEast,
+    (v) => eastEnd(v) - 0.02,
+    () => split
+  )
   strips(southWest, () => split - 0.02, westEnd)
   // End of the large south ridge over the two small ones.
   const cuts = [...new Set([...southEast, ...southWest].map(([v]) => v))].sort((a, b) => a - b)
@@ -383,7 +401,15 @@ function roofs(k: Kit) {
   // The membrane turns up along a kerb above the eaves, as on the photographs.
   k.box(northLong / 2, heightIn(north, 1.5) + 0.1, -1.5, northLong - 1.4, 0.24, 0.16, '#3a3d40')
   for (const [v, y] of [north[1], southEast[1]])
-    k.box((v < 10 ? northLong : split + 0.4) / 2, y + 0.02, -v, (v < 10 ? northLong : split) - 0.5, 0.06, 0.5, '#404346')
+    k.box(
+      (v < 10 ? northLong : split + 0.4) / 2,
+      y + 0.02,
+      -v,
+      (v < 10 ? northLong : split) - 0.5,
+      0.06,
+      0.5,
+      '#404346'
+    )
   // South eaves over the flat roof of the service rooms.
   const [a, b] = [eastEnd(27.6), westEnd(27.6)]
   k.box((a + b) / 2, 3.88, -27.55, b - a, 0.3, 0.14, steel)
@@ -405,9 +431,10 @@ function serviceDoor(k: Kit, x: number, foot: number) {
 }
 
 // ---- Terrace, walls and plants before the gable.
+const turnAt = terraceWalls[1][1]
 const red = 'brick:#dfb7a8',
   redCap = 'brick:#e7c3b4',
-  bar = 'metal:#6f6555'
+  bar = '#857b6b'
 function terraceSetting(k: Kit) {
   terraceWalls.forEach((line, n) => {
     for (let i = 1; i < line.length; i++) {
@@ -422,13 +449,22 @@ function terraceSetting(k: Kit) {
         k.box(mid, wallTop - 0.05, 0, w + longer / 2 + 0.02, 0.1, wallDeep + 0.03, redCap)
         // Joints between the bricks on edge along the top.
         const joints = Math.round(w / 0.3)
-        for (let j = 1; j < joints; j++) k.box((j / joints - 0.5) * w, wallTop - 0.045, 0, 0.012, 0.1, wallDeep + 0.034, '#a58b7c')
+        for (let j = 1; j < joints; j++)
+          k.box((j / joints - 0.5) * w, wallTop - 0.045, 0, 0.012, 0.1, wallDeep + 0.034, '#a58b7c')
         for (const s of both)
           k.at(0, 0, (s * wallDeep) / 2, s > 0 ? 0 : Math.PI, () => {
             for (let j = 0; j < w * 2.4; j++) {
               const u = (((j * 0.618 + n * 0.3 + i * 0.17) % 1) - 0.5) * (w - 0.4),
                 row = Math.floor(((j * 0.414 + 0.2) % 1) * 9)
-              panel(k, u, wallTop - 0.2 - row * 0.1, 0.004, j % 3 ? 0.22 : 0.11, 0.062, j % 2 ? 'brick:#7c8292' : 'brick:#8d7f86')
+              panel(
+                k,
+                u,
+                wallTop - 0.2 - row * 0.1,
+                0.004,
+                j % 3 ? 0.22 : 0.11,
+                0.062,
+                j % 2 ? 'brick:#7c8292' : 'brick:#8d7f86'
+              )
             }
           })
         // Flat steel uprights on the terrace side. The short east wall by the path has none.
@@ -458,8 +494,8 @@ function terraceSetting(k: Kit) {
         g = terrainHeight(x, z)
       k.at(x, g, z, yawOf(a, b), () => {
         for (const [y, tint] of [
-          [0.05, '#8d8068'],
-          [0.24, '#9a8d74'],
+          [0.05, '#6e624e'],
+          [0.24, '#7b6f59'],
         ] as [number, string][])
           for (const s of both) k.box((s * w) / 4, y, 0, w / 2 - 0.015, 0.18, 0.2, tint)
       })
@@ -483,16 +519,28 @@ function plants(k: Kit) {
     [two, 0.75, 1.15, 1.75, 1.35],
   ] as [Vec2[], number, number, number, number][]) {
     const p = spot(line, t, back)
-    clump(k, p, tall, wide, '#b3bf78', { seed: t * 7, cards: 22, light: 1.05 })
-    clump(k, p, tall * 0.7, wide * 1.15, '#8ea55c', { seed: t * 11, cards: 12, light: 0.9 })
+    for (let i = 0; i < 7; i++) {
+      const a = i * 2.4 + t * 9,
+        r = i ? 0.3 * wide : 0
+      clump(
+        k,
+        [p[0] + r * Math.cos(a), p[1], p[2] + r * Math.sin(a)],
+        tall * (i ? 0.72 + 0.05 * (i % 4) : 1),
+        0.62,
+        ['#c3c98c', '#a9b872', '#93a663'][i % 3],
+        { seed: a, cards: 9, light: 1 }
+      )
+    }
   }
   const green = foliage('#5f7f45'),
     ivy = foliage('#7c8f4c')
   leafyShrub(k, spot(one, 0.85, 0.9), 0.9, 0.8, green, { cards: 60, seed: 2 })
   leafyShrub(k, spot(two, 0.12, 0.85), 1, 0.75, green, { cards: 60, seed: 3 })
-  for (const t of [0.12, 0.45, 0.72, 0.95]) leafyShrub(k, spot(one, t, 0.45), 0.6, 0.3, ivy, { cards: 24, seed: t * 9 })
+  for (const t of [0.12, 0.45, 0.72, 0.95])
+    leafyShrub(k, spot(one, t, 0.45), 0.6, 0.3, ivy, { cards: 24, seed: t * 9 })
   for (const t of [0.3, 0.6, 0.9]) leafyShrub(k, spot(two, t, 0.45), 0.6, 0.3, ivy, { cards: 24, seed: t * 5 })
-  for (const t of [0.25, 0.6]) leafyShrub(k, spot(cornerBed, t, -0.5), 0.6, 0.32, ivy, { cards: 26, seed: t * 6 })
+  for (const t of [0.25, 0.6])
+    leafyShrub(k, spot(cornerBed, t, -0.5), 0.6, 0.32, ivy, { cards: 26, seed: t * 6 })
   // A climber hangs over the rail beside the ramp.
   const [, a, b] = terraceWalls[0]
   for (const [t, wide, tall] of [
@@ -535,7 +583,18 @@ const model: BuildingDetail = {
       for (let i = 1; i < top.length; i++) {
         const [a, b] = [top[i - 1], top[i]].map(([v, y]): Vec2 => [x(v), y]),
           run = Math.hypot(b[0] - a[0], b[1] - a[1])
-        k.box((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 0.03, -0.1, run + 0.04, 0.1, 0.36, steel, 0, 0, Math.atan2(b[1] - a[1], b[0] - a[0]))
+        k.box(
+          (a[0] + b[0]) / 2,
+          (a[1] + b[1]) / 2 + 0.03,
+          -0.1,
+          run + 0.04,
+          0.1,
+          0.36,
+          steel,
+          0,
+          0,
+          Math.atan2(b[1] - a[1], b[0] - a[0])
+        )
       }
     }
     const west: Vec2[] = [...north, ...southWest.slice(1)]
@@ -553,9 +612,15 @@ const model: BuildingDetail = {
     if (k.scope === 'district') {
       above(k, site, () => terraceSetting(k), 0)
       terrain(k, () => {
-        for (const piece of pavings) k.convexGround(piece, 0.03, 'flags:#d8ccb2')
-        k.convexGround([...bedEdge, [258.95, -566.6], [256.9, -566.45], [251, -564.6]], 0.026, '#4c4134')
-        k.convexGround([cornerBed[1], cornerBed[0], [247.7, -566.2], [244.9, -562.9]], 0.026, '#4c4134')
+        for (const piece of pavings) k.convexGround(piece, 0.03, 'flags:#ecdcb8')
+        // Slabs between the mapped path and the foot of both ramps.
+        for (const piece of links) k.convexGround(piece, 0.012, 'flags:#ecdcb8')
+        k.convexGround(
+          [...bedEdge, [258.95, -566.6], [256.9, -566.45], [turnAt[0], turnAt[1] - 0.2]],
+          0.026,
+          '#4c4134'
+        )
+        k.convexGround([cornerBed[1], cornerBed[0], [247.35, -566.1], [244.9, -562.9]], 0.026, '#4c4134')
       })
     }
     return true

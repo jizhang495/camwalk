@@ -5,11 +5,11 @@ import { brickwork, type Hole } from './wesleyRanges'
 
 // Brickwork and dark metal joinery shared by the Forum of Jesus College and the
 // squash courts beside it. Tints are matched by eye to the photographs of 2020.
-export const forumBrick = 'stock:#c6ac93',
-  redBrick = 'stock:#d98c6e',
-  paleBrick = 'stock:#f0dfc2',
-  darkBrick = 'stock:#80766f',
-  mended = 'stock:#e6d3b8',
+export const forumBrick = 'stock:#e6d9c3',
+  redBrick = 'stock:#eca184',
+  paleBrick = 'stock:#fff3da',
+  darkBrick = 'stock:#8f867e',
+  mended = 'stock:#fff0d6',
   steel = 'metal:#26282a',
   membrane = '#4a4d50',
   pane = 'glass:#4b5450'
@@ -76,14 +76,14 @@ export function tallWindow(k: Kit, { l, r, low, high }: Hole, open = false) {
     bar = high - 0.33 * h
   panel(k, x, (low + bar) / 2, z, w, bar - low, pane, 1, 0.8)
   panel(k, x, (bar + high) / 2, z, w, high - bar, open ? '#22282b' : pane, 0.9, 0.7)
-  // Pale walls and a dark dado of the hall show through the glass.
-  panel(k, x + 0.12 * w, (low + bar) / 2 + 0.1, z + 0.004, 0.62 * w, bar - low - 0.5, 'glass:#7a766a')
+  // The pale wall of the hall shows through the glass over dark furniture.
+  panel(k, x, (low + 0.8 + bar) / 2, z + 0.006, w - 0.1, bar - low - 0.8, 'glass:#77705f', 0.85, 1)
   for (const s of both) k.box(x + s * (w / 2 - 0.035), y, z + 0.04, 0.07, h, 0.1, steel)
   k.box(x, high - 0.035, z + 0.04, w, 0.07, 0.1, steel)
   k.box(x, low + 0.04, z + 0.04, w, 0.08, 0.1, steel)
   k.box(x, bar, z + 0.045, w, 0.14, 0.11, steel)
   k.box(x, (bar + high) / 2, z + 0.04, 0.09, high - bar, 0.1, steel)
-  k.box(x, low - 0.02, -0.06, w + 0.04, 0.04, 0.22, steel)
+  k.box(x, low, -0.06, w + 0.04, 0.04, 0.22, steel)
   if (open)
     for (const s of both) {
       // Hung from the head, a hand open at the foot.

@@ -31,7 +31,7 @@ export const inForum = ([x, z]: Vec2): Vec2 => [
 ]
 
 /** Concrete ramp up to the door in the north wall, and its landing. */
-export const northRamp = { foot: 13, head: 19.6, end: 22.1, wide: 1.75 }
+export const northRamp = { foot: 12, head: 18.9, end: 21.35, wide: 2.1 }
 const { foot, head, end, wide } = northRamp
 export const rampGround = terrainHeight(...forumAt(foot, -wide / 2)) + 0.02
 const at = (u: number, v: number, y: number): [number, number, number] => {
@@ -67,30 +67,31 @@ export const wallTop = 3.12,
   railTop = 0.98,
   wallDeep = 0.34
 /** Pier beside the path and the foot of the gable where the first wall ends. */
-const west: Vec2 = [247.75, -566.3],
-  east: Vec2 = [249.95, -567.05],
-  turn: Vec2 = [250.95, -564.35]
+const west: Vec2 = [247.4, -566.15],
+  south: Vec2 = [249.2, -560.4],
+  east: Vec2 = [250.35, -567.15],
+  turn: Vec2 = [251.35, -564.45]
 /** Middle lines of the walls: gable to pier to terrace, then the east side round to West Court. */
 export const terraceWalls: Vec2[][] = [
-  [[244.95, -562.8], west, [249.6, -560.4]],
+  [[244.95, -562.8], west, south],
   [east, turn, [256.9, -566.25], [258.85, -566.35]],
 ]
 /** Timber edge of the planted bed between the east wall and the path. */
 export const bedEdge: Vec2[] = [
-  [250.15, -567.25],
+  [250.6, -567.35],
   [254.6, -568.55],
   [259.3, -569.1],
 ]
 /** Small bed at the foot of the gable. */
 export const cornerBed: Vec2[] = [
-  [247.5, -566.55],
-  [244.75, -565.35],
+  [247.15, -566.45],
+  [244.75, -565.4],
 ]
 /** Paved pieces, each convex. */
 export const pavings: Vec2[][] = [
-  [[244.8, -562.85], west, [249.75, -560.3], [250.1, -558.4], [247.4, -554.2]],
-  [west, east, turn, [252.3, -560], [250.1, -558.4], [249.75, -560.3]],
-  [turn, [256.9, -566.3], [257.05, -559.2], [252.3, -560]],
+  [[244.8, -562.85], west, south, [249.6, -558.4], [247.4, -554.2]],
+  [west, east, turn, [252.6, -560], [249.6, -558.4], south],
+  [turn, [256.9, -566.3], [257.05, -559.2], [252.6, -560]],
   [
     [256.9, -566.3],
     [258.95, -566.4],
@@ -98,8 +99,8 @@ export const pavings: Vec2[][] = [
     [256.5, -564.7],
   ],
   [
-    [250.1, -558.4],
-    [252.3, -560],
+    [249.6, -558.4],
+    [252.6, -560],
     [257.05, -559.2],
     [257.05, -553.5],
     [256.55, -547.6],
@@ -108,7 +109,26 @@ export const pavings: Vec2[][] = [
   ],
 ]
 
+/** Slabs from the mapped path to the terrace and to the north ramp. */
+export const links: Vec2[][] = [
+  [
+    [247.3, -566.2],
+    [247.5, -567.4],
+    [250.5, -568.5],
+    [250.4, -567.1],
+  ],
+  [forumAt(9, -0.05), forumAt(9, -1.5), forumAt(foot + 0.1, -2.6), forumAt(foot + 0.1, -0.05)],
+]
+
 export const forumEdges: Solid[] = [
+  // Rails of the ramp, in short pieces that follow its slope.
+  ...solidLine(
+    'forum-ramp-rail',
+    [forumAt(foot + 0.1, 0.06 - wide), forumAt(end - 0.06, 0.06 - wide), forumAt(end - 0.06, -0.05)],
+    0.12,
+    1.8,
+    0.6
+  ),
   ...terraceWalls.flatMap((line, i) => solidLine('forum-wall-' + i, line, wallDeep, 1.75, 2)),
   ...solidLine('forum-bed', bedEdge, 0.24, 0.42, 2),
   ...solidLine('forum-corner-bed', cornerBed, 0.24, 0.42, 2),

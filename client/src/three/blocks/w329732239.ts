@@ -12,7 +12,6 @@ import {
   lightHole,
   mullioned,
   pale,
-  plinth,
   rangeEdge,
   type Hole,
   type Light,
@@ -48,13 +47,38 @@ function greatDoor(k: Kit, foot: number) {
   // Inside of the brick opening.
   for (let i = 1; i < curve.length; i++) {
     const [a, b] = [curve[i - 1], curve[i]]
-    sheet(k, [x + a[0], a[1], 0], [x + b[0], b[1], 0], [x + b[0], b[1], z], [x + a[0], a[1], z], '#7c5a4c', 0.9, 0.55)
+    sheet(
+      k,
+      [x + a[0], a[1], 0],
+      [x + b[0], b[1], 0],
+      [x + b[0], b[1], z],
+      [x + a[0], a[1], z],
+      '#7c5a4c',
+      0.9,
+      0.55
+    )
   }
   const inner = archLine({ half: half - 0.14, spring, rise: rise - 0.1 }, foot, 0, 9)
   for (let i = 1; i < inner.length; i++) {
     const [a, b, c, d] = [curve[i - 1], curve[i], inner[i], inner[i - 1]]
-    sheet(k, [x + a[0], a[1], z + 0.1], [x + d[0], d[1], z + 0.1], [x + c[0], c[1], z + 0.1], [x + b[0], b[1], z + 0.1], oakWarm)
-    sheet(k, [x + d[0], d[1], z + 0.1], [x + d[0], d[1], z], [x + c[0], c[1], z], [x + c[0], c[1], z + 0.1], '#8b6540', 1, 0.7)
+    sheet(
+      k,
+      [x + a[0], a[1], z + 0.1],
+      [x + d[0], d[1], z + 0.1],
+      [x + c[0], c[1], z + 0.1],
+      [x + b[0], b[1], z + 0.1],
+      oakWarm
+    )
+    sheet(
+      k,
+      [x + d[0], d[1], z + 0.1],
+      [x + d[0], d[1], z],
+      [x + c[0], c[1], z],
+      [x + c[0], c[1], z + 0.1],
+      '#8b6540',
+      1,
+      0.7
+    )
   }
   // Each leaf: glass with one rounded corner in a broad oak frame.
   for (const s of both) {
@@ -91,10 +115,24 @@ function greatDoor(k: Kit, foot: number) {
     for (let i = 0; i < n; i++) {
       const t = ((i + 0.5) / n) * 2 - 1,
         cx = t * (half + grow),
-        y = spring + (rise + grow) * Math.sqrt(1 - Math.min(0.94, t * t)) - (1 - Math.sqrt(1 - Math.min(0.94, t * t))) * 0.02
+        y =
+          spring +
+          (rise + grow) * Math.sqrt(1 - Math.min(0.94, t * t)) -
+          (1 - Math.sqrt(1 - Math.min(0.94, t * t))) * 0.02
       if (Math.abs(t) > 0.97) continue
       const slant = Math.atan2(cx * (rise + grow), (half + grow) ** 2 * Math.sqrt(1 - Math.min(0.94, t * t)))
-      k.box(x + cx, y, 0.012, (2 * (half + grow)) / n - 0.012, wide - 0.012, 0.06, i % 6 === 2 ? 'brick:#8b8ea6' : 'brick:#c5b0b2', 0, 0, -slant)
+      k.box(
+        x + cx,
+        y,
+        0.012,
+        (2 * (half + grow)) / n - 0.012,
+        wide - 0.012,
+        0.06,
+        i % 6 === 2 ? 'brick:#7f86a3' : 'brick:#dcc0bd',
+        0,
+        0,
+        -slant
+      )
     }
   for (const s of both) k.box(x + s * (half + 0.17), spring - 0.02, -0.03, 0.34, 0.42, 0.1, dressing)
   k.box(x, foot - 0.04, 0.02, 2 * half, 0.1, 0.5, pale)
@@ -115,7 +153,6 @@ const model: BuildingDetail = {
     // Front beside the Webb Building, a four-light window on each floor.
     side(4, (w, base) => {
       brickwork(k, 0, w, base, front, [ground, first].map(lightHole), { mixed: front, foot: true })
-      plinth(k, 0, w, base, [], 0.42)
       for (const o of [ground, first]) mullioned(k, o)
       parapet(k, w, front)
     })
@@ -155,8 +192,8 @@ const model: BuildingDetail = {
       brickwork(k, 0, w, base, front, [], { mixed: front, foot: true })
       parapet(k, w, front)
     })
-    side(7, (w) => {
-      brickwork(k, 0, w, 3.2, front)
+    side(7, (w, base) => {
+      brickwork(k, 0, w, base, front)
       parapet(k, w, front)
     })
     for (const i of [0, 1])
@@ -168,8 +205,8 @@ const model: BuildingDetail = {
       const lid = (points: Vec2[], y: number, finish: string) =>
         slope(k, finish, ...points.map(([x, z]): Point => [x, y, z]))
       const low = front - 0.28
-      lid([p[0], p[1], p[2], p[3]], low, leadFlat)
-      lid([p[0], p[3], p[4], p[5], p[6], p[7]], low, leadFlat)
+      lid([p[1], p[2], p[3], p[4]], low, leadFlat)
+      lid([p[0], p[1], p[4], p[5], p[6], p[7]], low, leadFlat)
       // The upper floor stands back behind the parapet on both open sides.
       const upper: Vec2[] = [
         [252.9, -538.5],

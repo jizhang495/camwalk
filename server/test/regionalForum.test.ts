@@ -75,7 +75,7 @@ test('A visitor walks up to the north door of the Forum and between the walls to
   try {
     const { foot, head, end } = northRamp
     const walks: [name: string, from: Vec2, to: Vec2, most: number, end?: number][] = [
-      ['North ramp', forumAt(foot - 4, -1.6), forumAt((head + end) / 2, -0.85), 14, forumFloor],
+      ['North ramp', forumAt(foot - 4, -1.6), forumAt((head + end) / 2, -1.05), 16, forumFloor],
       ['Path past the ramp', forumAt(8, -1.6), forumAt(27, -1.4), 24],
       ['Terrace', [249.2, -570], [251.6, -549.2], 25],
     ]
