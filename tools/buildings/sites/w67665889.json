@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "The Geldart",
+      "address": "1 Ainsworth Street, Cambridge",
+      "source": "https://camra.org.uk/pubs/geldart-cambridge-131489",
+      "windows": "CAMRA's photograph of July 2023 shows both street fronts, the cut corner with its door, boards, letters, sunflowers, baskets and roof. The photograph at https://capturingcambridge.org/sturton-town/ainsworth-street/the-geldart-1-ainsworth-street/ (online since August 2020) shows the east front in the sun with the same sign and boards."
+    }
+  ],
+  "issues": [
+    "Sizes are scaled from the photographs. The door in the corner is 1.8 m wide with its piers there and 2.5 m on the map, so the model runs on past the mapped corner. The drawing of the pub on the hanging sign and the sunflowers are simplified. The walls to the yard, the low wing's window, the gate and the yard are estimates."
+  ]
+}

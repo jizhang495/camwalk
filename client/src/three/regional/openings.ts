@@ -1,5 +1,6 @@
 import { yorkMarksRings } from './yorkMarksPlan'
 import { laneRings } from './quaysideLanePlan'
+import { pubId, pubRing } from './ainsworthModelsPlan'
 import { millId, millRing } from './romseyMillPlan'
 import { janesCeilings, janesRings } from './janesCourtPlan'
 import { wc, wcRing } from './hemingfordPlan'
@@ -211,6 +212,8 @@ for (const [id, ring] of combRings) openRings.set(id, ring)
 // The shops of 15 and 16 Bridge Street stand back under two jetties, with a way in to Jordan’s Yard.
 const timber = points(timberId)
 if (timber.length === 6) openRings.set(timberId, timberRing(timber))
+// The Geldart fills more of its corner than the map shows.
+openRings.set(pubId, pubRing)
 // 28 Clarendon Street has a cut corner below its first floor, and a way through beside it.
 for (const [id, ring] of clarendonRings) openRings.set(id, ring)
 // The public houses and the shop in Prospect Row stand back from their mapped fronts.

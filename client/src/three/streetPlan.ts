@@ -67,6 +67,7 @@ import { gwydirEdges } from './regional/gwydirPlan'
 import { richmondEdges } from './regional/richmondYards'
 import { parkParadeEdges } from './regional/parkParadePlan'
 import { cornerEdges } from './regional/sturtonCornersPlan'
+import { ainsworthEdges } from './regional/ainsworthModelsPlan'
 import { norfolkCornerEdges } from './regional/norfolkCornersPlan'
 import { stMatthewsEdges } from './regional/stMatthewsPlan'
 import { thodayCornerEdges } from './regional/thodayCornersPlan'
@@ -400,6 +401,7 @@ const newerWalls = [
   ...castleStreetEdges,
   ...castleRowEdges,
   ...cornerEdges,
+  ...ainsworthEdges,
   ...norfolkCornerEdges,
   ...stMatthewsEdges,
   ...thodayCornerEdges,
