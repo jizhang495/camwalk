@@ -231,7 +231,7 @@ const model: BuildingDetail = {
   id,
   name: 'Quayside, North Range',
   partOf: mainId,
-  view: [-17.5, -671.5, -9.8, -682.6, 6.6],
+  view: [-20.4, -674.4, -9.8, -682.6, 6.6],
   wall: red,
   roof: tile,
   eaves,
