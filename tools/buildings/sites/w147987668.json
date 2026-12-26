@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Westminster College Bounds",
+      "address": "Westminster College, Madingley Road, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331871",
+      "windows": "The north-west range of 1899 is the timber-framed part of the college. Paragraphs 1.2 and 8.16 of the 6 August 2014 Cambridge City Council report place the Bounds north of the Woolf Institute site and identify its two gables. https://democracy.cambridge.gov.uk/documents/s25349/14-0922-FUL%20planning%20report%20-%20Westminster.pdf"
+    },
+    {
+      "name": "Garden elevation",
+      "source": "https://commons.wikimedia.org/wiki/File:1-2_The_Bounds,_Westminster_College,_Cambridge.jpg",
+      "windows": "The 7 June 2022 view shows narrow vents and stone-framed paired attic lights in both gables, a taller brick chimney on the return, white casements between dark studs and a canted bay below the right gable. The older 13 November 2017 view from Madingley Road confirms the uneven dormers and intervening chimney. https://commons.wikimedia.org/wiki/File:Pedestrian_entrance_to_Woolf_Institute_from_Madingley_Road.jpg"
+    },
+    {
+      "name": "Roof returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 2022 composite DSM, 1 m crop E544310–544390, N259015–259115. Two parallel ridges turn into a broad transverse roof and another ridge on the east. The tallest ordinary roof returns in this range are about 10 m above ground."
+    }
+  ],
+  "issues": [
+    "Lower wall height of 6.4 m estimated from the two visible storeys. The ridge positions and heights use the surface survey. Valleys, stacks, glazing bars and the recesses are simplified. The projection of the canted bay is limited by the mapped footprint.",
+    "The north doors and windows and the Lady Margaret Road elevation are estimates. The range farther north often called No 3 is a separate footprint. No individual residential entrance appears in the directory."
+  ]
+}
