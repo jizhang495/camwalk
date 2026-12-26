@@ -2,9 +2,21 @@ import type { Feature } from '../../geo'
 import { opening, type Opening, type Point } from '../blocks/botolphMasonry'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
-import { chimney, ridgeTiles, roof } from './earlStreetParts'
+import { chimney, flagged, ridgeTiles, roof } from './earlStreetParts'
 import { gateAt, gateHigh, gates } from './dollsClosePlan'
-import { dark, doorcase, eavesLine, gauged, lead, newer, red, sash, slate, sooty, steps } from './dollsCloseParts'
+import {
+  dark,
+  doorcase,
+  eavesLine,
+  gauged,
+  lead,
+  newer,
+  red,
+  sash,
+  slate,
+  sooty,
+  steps,
+} from './dollsCloseParts'
 import { blindWindow, roundDoor } from './emmanuelRoadParts'
 import { panelledDoor } from './jesusLaneHouses'
 import { brick, door, downpipe, gable, groove, onFront, strip, type Grade } from './parkerParts'
@@ -20,8 +32,8 @@ import { slope } from './wesleyCourt'
 // Heights follow the 2022 survey, which has the pair 1.3 m narrower than the map. A wall
 // and a gate fill the rest, as in the photographs. Estimates: all backs, and the coach house,
 // of which no photograph was found.
-const pale = 'stock:#e4d4ae',
-  stone = 'stone:#bdb3a0',
+const pale = 'stock:#e8e4cb',
+  stone = 'stone:#dedbd2',
   white = '#eeece4'
 const T = 5.72,
   R = 7.5
@@ -49,6 +61,9 @@ function handrail(k: Kit, x: number, ground: number, top: number) {
 }
 
 export function shortStreetHouse(k: Kit, site: Feature) {
+  const p = site.points
+  flagged(k, p[3], p[0], ['w3986766'], [0, site.id === 'w303098380' ? 1.3 : 0])
+  if (site.id === 'w303098380') flagged(k, p[0], p[1], ['w3986869'], [1.5, 2.7])
   const down = lift(site),
     top = T - down,
     ridge = R - down
@@ -73,19 +88,38 @@ export function shortStreetHouse(k: Kit, site: Feature) {
       )
       steps(k, entry, foot - 0.02, grade(entry, 0.4), 1.2)
       if (style.rail) handrail(k, entry, grade(entry, 0.6), foot)
-      roof(k, { l: 0, r: w, L: 0, R: w, dl: deep, dr: deep }, [[0, top], [back, ridge], [deep, top]], newer, { near: 0.24, rear: 0.2, ends: [top - 0.4, top - 0.4] })
+      roof(
+        k,
+        { l: 0, r: w, L: 0, R: w, dl: deep, dr: deep },
+        [
+          [0, top],
+          [back, ridge],
+          [deep, top],
+        ],
+        newer,
+        { near: 0.24, rear: 0.2, ends: [top - 0.4, top - 0.4] }
+      )
       ridgeTiles(k, 0, w, back, ridge)
       // Rear, two windows above a window and a door.
       const g = grade(w / 2, -deep - 0.4) + 0.12
-      brick(k, [w, -deep], [0, -deep], base, top, newer, [upper(1), upper(2.9), lower(1), opening(2.9, 0.88, g, g + 2.05, 0.12)], (o) =>
-        o.sill === g ? door(k, o, 'enamel:' + style.tint, { light: 0.3, bars: 2 }) : glazed(o)
+      brick(
+        k,
+        [w, -deep],
+        [0, -deep],
+        base,
+        top,
+        newer,
+        [upper(1), upper(2.9), lower(1), opening(2.9, 0.88, g, g + 2.05, 0.12)],
+        (o) => (o.sill === g ? door(k, o, 'enamel:' + style.tint, { light: 0.3, bars: 2 }) : glazed(o))
       )
       // The end wall over the lower roof of No 6.
       if (site.id === 'w303098377') brick(k, [0, -deep], [0, 0], base, top, newer)
       eavesLine(k, 0, w, top, white, 0.2)
       k.box(w / 2, top - 0.05, -deep - 0.2, w, 0.1, 0.1, dark)
-      if (site.id === 'w303098377') chimney(k, 0.5, 4.2, [0.62, 1.1], ridge - 0.6, ridge + 0.95, [red, red, red], 'stock:#9f927a', 0.5)
-      if (site.id === 'w303098379') chimney(k, w - 0.4, 4.9, [0.55, 0.9], ridge - 0.6, ridge + 0.9, [red], newer, 0.55)
+      if (site.id === 'w303098377')
+        chimney(k, 0.5, 4.2, [0.62, 1.1], ridge - 0.6, ridge + 0.95, [red, red, red], 'stock:#a9b0a4', 0.5)
+      if (site.id === 'w303098379')
+        chimney(k, w - 0.4, 4.9, [0.55, 0.9], ridge - 0.6, ridge + 0.9, [red], newer, 0.55)
       if (site.id === 'w303098377') downpipe(k, 0.12, 0, grade(0.12, 0.2), top - 0.1, dark)
       return
     }
@@ -109,9 +143,19 @@ export function shortStreetHouse(k: Kit, site: Feature) {
     })
     // Shallow blind panels, two above and one below.
     const blind = (x: number, o: Opening) => ({ ...o, x, w: 0.92, depth: 0.05 })
-    brick(k, [w, -5.7], [w, turn], base, top, newer, [blind(1.55, upper(0)), blind(1.55, lower(0))], (o) => blindWindow(k, o, newer, 'stock:#cdbb92'), newer)
+    brick(
+      k,
+      [w, -5.7],
+      [w, turn],
+      base,
+      top,
+      newer,
+      [blind(1.55, upper(0)), blind(1.55, lower(0))],
+      (o) => blindWindow(k, o, newer, 'stock:#d0ccab'),
+      newer
+    )
     k.at(w, 0, -1.42, Math.PI / 2, () => {
-      k.box(0, 4.52 - down, 0.004, 0.98, 1.5, 0.012, 'stock:#cbb88f')
+      k.box(0, 4.52 - down, 0.004, 0.98, 1.5, 0.012, 'stock:#cbc7a6')
       k.box(0, 4.52 - down, 0.008, 0.88, 1.4, 0.012, newer)
     })
     // Brick strips on both sides of the corner and at the far end.
@@ -144,6 +188,7 @@ export function shortStreetHouse(k: Kit, site: Feature) {
 /** The two narrow houses beside No 2. The second stands at the gate wall. */
 export function infillHouse(k: Kit, site: Feature) {
   const east = site.id === 'w172306876'
+  flagged(k, site.points[0], site.points[1], ['w3986869'], [0, east ? 0.8 : 0])
   onFront(k, site, 0, (mapped, base, grade) => {
     const w = east ? mapped - 1.35 : mapped - 0.55,
       l = east ? -0.55 : 0,
@@ -175,12 +220,34 @@ export function infillHouse(k: Kit, site: Feature) {
       k.box(o.x, foot - 0.09, 0.14, 1.15, 0.18, 0.36, stone)
     })
     const g = grade((l + r) / 2, -deep - 0.4) + 0.12
-    brick(k, [r, -deep], [l, -deep], base, top, newer, [opening(0.9, 0.9, 3.95, 5.25, 0.1), opening(w - 0.8, 0.9, 3.95, 5.25, 0.1), opening(0.95, 1, g, g + 2.1, 0.1), opening(w - 0.85, 0.95, 1.2, 2.7, 0.1)], (o) =>
-      o.sill === g ? door(k, o, 'enamel:#e3e2db', { light: 0.5, bars: 2 }) : sash(k, o)
+    brick(
+      k,
+      [r, -deep],
+      [l, -deep],
+      base,
+      top,
+      newer,
+      [
+        opening(0.9, 0.9, 3.95, 5.25, 0.1),
+        opening(w - 0.8, 0.9, 3.95, 5.25, 0.1),
+        opening(0.95, 1, g, g + 2.1, 0.1),
+        opening(w - 0.85, 0.95, 1.2, 2.7, 0.1),
+      ],
+      (o) => (o.sill === g ? door(k, o, 'enamel:#e3e2db', { light: 0.5, bars: 2 }) : sash(k, o))
     )
     if (east) brick(k, [r, 0], [r, -deep], base, top - 0.1, newer)
     else brick(k, [l, -deep], [l, 0], base, top - 0.1, newer)
-    roof(k, { l, r, L: l, R: r, dl: deep, dr: deep }, [[0, top], [half, ridge], [deep, top]], newer, { near: 0.24, rear: 0.2, ends: [top - 0.12, top - 0.12] })
+    roof(
+      k,
+      { l, r, L: l, R: r, dl: deep, dr: deep },
+      [
+        [0, top],
+        [half, ridge],
+        [deep, top],
+      ],
+      newer,
+      { near: 0.24, rear: 0.2, ends: [top - 0.12, top - 0.12] }
+    )
     ridgeTiles(k, l, r, half, ridge)
     eavesLine(k, l, r, top, white, 0.2)
     k.box((l + r) / 2, top - 0.05, -deep - 0.2, r - l, 0.1, 0.1, dark)
@@ -207,21 +274,56 @@ function sideGate(k: Kit, site: Feature, name: keyof typeof gates) {
       const x = 0.42,
         o = opening(x + w / 2, 0.92, ground + 0.06, ground + 2.12, 0.1)
       brick(k, [-w / 2, 0], [-w / 2 + 0.75, 0], base, top, newer)
-      brick(k, [-w / 2 + 0.75, 0], [w / 2, 0], base, top - 0.06, 'stock:#a99a80', [{ ...o, x: o.x - 0.75 }], (h) => {
-        k.box(h.x, (h.sill + h.head) / 2, -0.08, h.w, h.head - h.sill, 0.05, 'enamel:#ecebe4')
-        for (let i = 1; i < 6; i++) k.box(h.x + (i / 6 - 0.5) * h.w, (h.sill + h.head) / 2, -0.052, 0.012, h.head - h.sill - 0.06, 0.008, '#c5c4bc')
-        k.box(h.x + 0.06, h.sill + 1.05, -0.045, 0.24, 0.055, 0.02, '#3b3a37')
-      })
+      brick(
+        k,
+        [-w / 2 + 0.75, 0],
+        [w / 2, 0],
+        base,
+        top - 0.06,
+        'stock:#aab0a5',
+        [{ ...o, x: o.x - 0.75 }],
+        (h) => {
+          k.box(h.x, (h.sill + h.head) / 2, -0.08, h.w, h.head - h.sill, 0.05, 'enamel:#ecebe4')
+          for (let i = 1; i < 6; i++)
+            k.box(
+              h.x + (i / 6 - 0.5) * h.w,
+              (h.sill + h.head) / 2,
+              -0.052,
+              0.012,
+              h.head - h.sill - 0.06,
+              0.008,
+              '#c5c4bc'
+            )
+          k.box(h.x + 0.06, h.sill + 1.05, -0.045, 0.24, 0.055, 0.02, '#3b3a37')
+        }
+      )
       k.box(-w / 2 + 0.38, top + 0.03, -0.1, 0.8, 0.07, 0.36, stone)
-      k.box(0.38, top - 0.03, -0.1, w - 0.75, 0.07, 0.3, 'stock:#9a8c74')
-      brick(k, [w / 2, -0.22], [-w / 2, -0.22], base, top - 0.06, 'stock:#a99a80')
+      k.box(0.38, top - 0.03, -0.1, w - 0.75, 0.07, 0.3, 'stock:#9ea399')
+      brick(k, [w / 2, -0.22], [-w / 2, -0.22], base, top - 0.06, 'stock:#aab0a5')
       return
     }
     const x = 0.25,
       floor = ground + 0.05,
       spring = floor + 1.62
-    brick(k, [-w / 2, 0], [w / 2, 0], base, top, newer, [opening(x + w / 2, 0.94, floor, spring + 0.47, 0.18)], (o) =>
-      roundDoor(k, o.x, floor, { a: 0.47, spring, depth: 0.18, wall: newer, lining: newer, ring: pale, tint: 'enamel:#24282c', groove: groove('enamel:#24282c') })
+    brick(
+      k,
+      [-w / 2, 0],
+      [w / 2, 0],
+      base,
+      top,
+      newer,
+      [opening(x + w / 2, 0.94, floor, spring + 0.47, 0.18)],
+      (o) =>
+        roundDoor(k, o.x, floor, {
+          a: 0.47,
+          spring,
+          depth: 0.18,
+          wall: newer,
+          lining: newer,
+          ring: pale,
+          tint: 'enamel:#24282c',
+          groove: groove('enamel:#24282c'),
+        })
     )
     brick(k, [w / 2, -0.22], [-w / 2, -0.22], base, top, newer)
     k.box(0, top + 0.03, -0.1, w, 0.07, 0.32, stone)
@@ -243,20 +345,48 @@ export function coachHouse(k: Kit, site: Feature) {
     const old = sooty,
       boards = 'enamel:#4a5a4f'
     const wide = opening(1.75, 2.3, y, y + 2.35, 0.14)
-    brick(k, [0, 0], [w, 0], base, top, old, [wide, opening(3.75, 0.7, y + 0.9, y + 2.05, 0.12), opening(1.75, 1.1, 3.05, 4.2, 0.12)], (o) => {
-      if (o !== undefined && o.w > 2) {
-        for (const s of [-1, 1]) {
-          k.box(o.x + s * 0.57, (o.sill + o.head) / 2, -o.depth, 1.12, o.head - o.sill, 0.06, boards)
-          for (let i = 1; i < 8; i++) k.box(o.x + s * 0.57 + (i / 8 - 0.5) * 1.12, (o.sill + o.head) / 2, 0.034 - o.depth, 0.012, o.head - o.sill - 0.05, 0.008, '#2f3a33')
-          for (const v of [0.35, 1.9]) k.box(o.x + s * 0.8, o.sill + v, 0.04 - o.depth, 0.62, 0.05, 0.02, dark)
+    brick(
+      k,
+      [0, 0],
+      [w, 0],
+      base,
+      top,
+      old,
+      [wide, opening(3.75, 0.7, y + 0.9, y + 2.05, 0.12), opening(1.75, 1.1, 3.05, 4.2, 0.12)],
+      (o) => {
+        if (o !== undefined && o.w > 2) {
+          for (const s of [-1, 1]) {
+            k.box(o.x + s * 0.57, (o.sill + o.head) / 2, -o.depth, 1.12, o.head - o.sill, 0.06, boards)
+            for (let i = 1; i < 8; i++)
+              k.box(
+                o.x + s * 0.57 + (i / 8 - 0.5) * 1.12,
+                (o.sill + o.head) / 2,
+                0.034 - o.depth,
+                0.012,
+                o.head - o.sill - 0.05,
+                0.008,
+                '#2f3a33'
+              )
+            for (const v of [0.35, 1.9])
+              k.box(o.x + s * 0.8, o.sill + v, 0.04 - o.depth, 0.62, 0.05, 0.02, dark)
+          }
+          k.box(o.x, o.head + 0.11, 0.01, o.w + 0.4, 0.22, 0.06, 'stone:#b3ab9a')
+          return
         }
-        k.box(o.x, o.head + 0.11, 0.01, o.w + 0.4, 0.22, 0.06, 'stone:#b3ab9a')
-        return
+        sash(k, o, 2, o.w > 1 ? 4 : 2, 1)
+        gauged(k, o)
       }
-      sash(k, o, 2, o.w > 1 ? 4 : 2, 1)
-      gauged(k, o)
-    })
-    brick(k, [0, -deep], [0, 0], base, top, old, [opening(3, 0.9, 3, 4.15, 0.1), opening(6.6, 0.9, 1.1, 2.3, 0.1)], (o) => sash(k, o, 1))
+    )
+    brick(
+      k,
+      [0, -deep],
+      [0, 0],
+      base,
+      top,
+      old,
+      [opening(3, 0.9, 3, 4.15, 0.1), opening(6.6, 0.9, 1.1, 2.3, 0.1)],
+      (o) => sash(k, o, 1)
+    )
     brick(k, [w, -deep], [0, -deep], base, top, old, [opening(half, 0.9, 3, 4.15, 0.1)], (o) => sash(k, o, 1))
     brick(k, [w, 0], [w, -deep], base, top, old, [opening(7.4, 0.9, 1.1, 2.3, 0.1)], (o) => sash(k, o, 3))
     // Ridge front to back, with a hip over the lane.
@@ -267,7 +397,18 @@ export function coachHouse(k: Kit, site: Feature) {
     slope(k, slate, [-o, e, o], [w + o, e, o], near)
     slope(k, slate, [-o, e, -deep - 0.05], [-o, e, o], near, [half, ridge, -deep - 0.05])
     slope(k, slate, [w + o, e, o], [w + o, e, -deep - 0.05], [half, ridge, -deep - 0.05], near)
-    gable(k, [w, -deep], [0, -deep], top - 0.05, [[0, top - 0.02], [half, ridge - 0.02], [w, top - 0.02]], old)
+    gable(
+      k,
+      [w, -deep],
+      [0, -deep],
+      top - 0.05,
+      [
+        [0, top - 0.02],
+        [half, ridge - 0.02],
+        [w, top - 0.02],
+      ],
+      old
+    )
     k.rod(...near, ...far, 0.08, 'slate:#77767a', 6)
     for (const s of [-o, w + o]) k.rod(s, e, o, ...near, 0.05, 'matte:#6f7072', 6)
     k.box(half, top - 0.03, o + 0.02, w + 0.4, 0.1, 0.1, dark)
@@ -275,13 +416,55 @@ export function coachHouse(k: Kit, site: Feature) {
     // The low room, with a lean-to roof against the taller part.
     const g = grade(6, 0.3) + 0.06
     brick(k, [w, 0], [shed, 0], base, low, old, [opening(1.6, 1, g, g + 2, 0.12)], (h) =>
-      panelledDoor(k, h.x, h.sill, h.w, h.head - h.sill, -h.depth, boards, [[0.06, 0.45], [0.53, 0.94]], groove(boards))
+      panelledDoor(
+        k,
+        h.x,
+        h.sill,
+        h.w,
+        h.head - h.sill,
+        -h.depth,
+        boards,
+        [
+          [0.06, 0.45],
+          [0.53, 0.94],
+        ],
+        groove(boards)
+      )
     )
-    brick(k, [shed, 0], [shed, -back], base, low, old, [opening(3, 1.2, 1.15, 2.05, 0.1)], (o) => sash(k, o, 1, 3, 1))
+    brick(k, [shed, 0], [shed, -back], base, low, old, [opening(3, 1.2, 1.15, 2.05, 0.1)], (o) =>
+      sash(k, o, 1, 3, 1)
+    )
     brick(k, [shed, -back], [w, -back], base, low, old)
-    slope(k, slate, [shed + 0.12, low - 0.03, 0.12], [shed + 0.12, low - 0.03, -back - 0.12], [w, low + 0.78, -back - 0.12], [w, low + 0.78, 0.12])
-    gable(k, [w, 0], [shed, 0], low - 0.02, [[0, low + 0.75], [shed - w, low]], old)
-    gable(k, [shed, -back], [w, -back], low - 0.02, [[0, low], [shed - w, low + 0.75]], old)
+    slope(
+      k,
+      slate,
+      [shed + 0.12, low - 0.03, 0.12],
+      [shed + 0.12, low - 0.03, -back - 0.12],
+      [w, low + 0.78, -back - 0.12],
+      [w, low + 0.78, 0.12]
+    )
+    gable(
+      k,
+      [w, 0],
+      [shed, 0],
+      low - 0.02,
+      [
+        [0, low + 0.75],
+        [shed - w, low],
+      ],
+      old
+    )
+    gable(
+      k,
+      [shed, -back],
+      [w, -back],
+      low - 0.02,
+      [
+        [0, low],
+        [shed - w, low + 0.75],
+      ],
+      old
+    )
     k.box(shed + 0.15, low - 0.02, -back / 2, 0.1, 0.1, back + 0.2, dark)
     chimney(k, half, deep - 0.5, [0.62, 0.5], ridge - 0.5, ridge + 0.85, [red], old, 0.4)
   })

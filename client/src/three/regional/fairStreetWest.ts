@@ -3,7 +3,7 @@ import { opening, type Opening, type Point } from '../blocks/botolphMasonry'
 import { foundationLevel, wallFooting } from '../foundations'
 import type { Kit } from '../kit'
 import { walkHeight } from '../walkHeight'
-import { chimney, ridgeTiles, roof, yardWall } from './earlStreetParts'
+import { chimney, flagged, ridgeTiles, roof, yardWall } from './earlStreetParts'
 import { fair, fairAt, fairYaw, south } from './dollsClosePlan'
 import {
   arches,
@@ -54,7 +54,9 @@ function onFair(k: Kit, site: Feature, draw: (base: number, grade: Grade) => voi
   const p = site.points,
     level = foundationLevel(site),
     street = k.scope === 'district'
-  const base = street ? Math.min(...p.map((q, i) => wallFooting(q, p[(i + 1) % p.length], level, -0.16))) - 0.1 : -0.02
+  const base = street
+    ? Math.min(...p.map((q, i) => wallFooting(q, p[(i + 1) % p.length], level, -0.16))) - 0.1
+    : -0.02
   const grade: Grade = (x, z) => (street ? walkHeight(...fairAt(x, z)) - level : 0)
   k.at(798.6, 0, -365.3, fairYaw, () => draw(base, grade))
 }
@@ -110,10 +112,18 @@ function houseFront(k: Kit, i: number, base: number, grade: Grade) {
   )
   plat(k, l, r)
   k.at(l, 0, 0, 0, () => steps(k, entry, foot - 0.02, grade(l + entry, 0.4), 1.12))
-  yardWall(k, { l, r, L: l, R: r, dl: fair.deep, dr: fair.deep }, base, 5.6, grade(w / 2 + l, -fair.deep - 0.5) + 0.12, sooty, [
-    [3.75, 5.05],
-    [1, 2.5],
-  ])
+  yardWall(
+    k,
+    { l, r, L: l, R: r, dl: fair.deep, dr: fair.deep },
+    base,
+    5.6,
+    grade(w / 2 + l, -fair.deep - 0.5) + 0.12,
+    sooty,
+    [
+      [3.75, 5.05],
+      [1, 2.5],
+    ]
+  )
 }
 
 /** North end of No 1: a pediment over a broad arch with one window on each floor. */
@@ -128,13 +138,36 @@ function pavilion(k: Kit, base: number, grade: Grade) {
     top = 5.56
   const ground = grade(u + 0.4, -x),
     foot = Math.max(base + 0.02, ground - 0.08)
-  brick(k, [u, 0], [u, -deep], base, top, sooty, [opening(x, 2 * half, foot, spring + rise, d)], (o) => {
-    roundHead(k, o.x, spring, half, rise, d, sooty, sooty)
-    archRing(k, o.x, spring, half, rise, 0.23, 0.007, arches)
-    for (const s of [-1, 1]) k.box(o.x + s * (half + 0.46), (foot + ground + 0.6) / 2, 0.01, 0.94, ground + 0.6 - foot, 0.09, 'stock:#a2977e')
-  }, sooty)
+  brick(
+    k,
+    [u, 0],
+    [u, -deep],
+    base,
+    top,
+    sooty,
+    [opening(x, 2 * half, foot, spring + rise, d)],
+    (o) => {
+      roundHead(k, o.x, spring, half, rise, d, sooty, sooty)
+      archRing(k, o.x, spring, half, rise, 0.23, 0.007, arches)
+      for (const s of [-1, 1])
+        k.box(
+          o.x + s * (half + 0.46),
+          (foot + ground + 0.6) / 2,
+          0.01,
+          0.94,
+          ground + 0.6 - foot,
+          0.09,
+          'stock:#a5ada4'
+        )
+    },
+    sooty
+  )
   const low = ground + 0.06
-  const lights = [opening(half, 1.05, low, low + 0.68, 0.1), opening(half, 1.08, 1.36, 3.16, 0.13), opening(half, 1.08, 4.2, 5.34, 0.13)]
+  const lights = [
+    opening(half, 1.05, low, low + 0.68, 0.1),
+    opening(half, 1.08, 1.36, 3.16, 0.13),
+    opening(half, 1.08, 4.2, 5.34, 0.13),
+  ]
   brick(k, [u - d, half - x], [u - d, -half - x], foot, spring + rise + 0.03, sooty, lights, (o) => {
     if (o.sill === low) {
       lowLight(k, o)
@@ -145,11 +178,11 @@ function pavilion(k: Kit, base: number, grade: Grade) {
   })
   // The blank panel between the two upper windows.
   wall(k, [u - d, half - x], [u - d, -half - x], () => {
-    k.box(0, 3.72, 0.012, 1.2, 0.42, 0.03, 'stock:#a2977e')
-    k.box(0, 3.72, 0.022, 1.06, 0.3, 0.02, 'stock:#c2b48f')
+    k.box(0, 3.72, 0.012, 1.2, 0.42, 0.03, 'stock:#a5ada4')
+    k.box(0, 3.72, 0.022, 1.06, 0.3, 0.02, 'stock:#c6ccbb')
   })
   // Cornice, level and up the two sides of the gable.
-  const grey = 'stone:#b5ad9c',
+  const grey = 'stone:#cfcabd',
     end = -5.5,
     line = (z: number) => (z > -B ? T + ((R - T) * -z) / B : R - ((-z - B) * (R - 5.6)) / (deep - B))
   k.box(u + 0.1, T - 0.06, end / 2 + 0.08, 0.26, 0.13, -end + 0.36, grey)
@@ -163,6 +196,8 @@ function pavilion(k: Kit, base: number, grade: Grade) {
   }
 }
 
+const worn = 'stock:#a5ada4'
+
 /** The room over the archway to the service lane. Its walls also line the way through. */
 function carriageArch(k: Kit, base: number, grade: Grade) {
   const { hostel: l, houses: r } = fair,
@@ -174,30 +209,83 @@ function carriageArch(k: Kit, base: number, grade: Grade) {
   const foot = Math.min(base, grade(l + w / 2, 0) - 0.12, grade(l + w / 2, -deep) - 0.12)
   const way = opening(w / 2, wide, foot, spring + rise, thick)
   k.at(0, 0, -back, 0, () => {
-    brick(k, [l, 0], [r, 0], foot, 3.5, sooty, [way], (o) => {
-      roundHead(k, o.x, spring, wide / 2, rise, thick, sooty, 'stock:#8f8570')
-      archRing(k, o.x, spring, wide / 2, rise, 0.24, 0.008, arches)
-    }, 'stock:#a2977e')
+    brick(
+      k,
+      [l, 0],
+      [r, 0],
+      foot,
+      3.5,
+      sooty,
+      [way],
+      (o) => {
+        roundHead(k, o.x, spring, wide / 2, rise, thick, sooty, 'stock:#939a90')
+        archRing(k, o.x, spring, wide / 2, rise, 0.24, 0.008, arches)
+      },
+      'stock:#a5ada4'
+    )
     brick(k, [l, 0], [r, 0], 3.5, T - 0.05, sooty, [opening(w / 2 + 0.02, 1.16, 4.02, 5.3, 0.13)], (o) => {
       sash(k, o, 1, 4)
       gauged(k, o, sooty)
     })
     plat(k, l, r)
     eavesLine(k, l, r, T - 0.05)
-    roof(k, { l, r, L: l, R: r, dl: thick, dr: thick }, [[0, T - 0.05], [B - 0.35, R - 0.08], [thick, 6.05]], sooty, { near: 0.14, rear: 0.12, ends: [5.5, 5.5] })
+    roof(
+      k,
+      { l, r, L: l, R: r, dl: thick, dr: thick },
+      [
+        [0, T - 0.05],
+        [B - 0.35, R - 0.08],
+        [thick, 6.05],
+      ],
+      sooty,
+      { near: 0.14, rear: 0.12, ends: [5.5, 5.5] }
+    )
     ridgeTiles(k, l, r, B - 0.35, R - 0.08)
   })
   // Back of the room, and the arch as seen from the lane.
-  brick(k, [r, -deep], [l, -deep], foot, 6.05, sooty, [{ ...way, depth: 0.02 }, opening(w / 2, 0.95, 4.1, 5.35, 0.12)], (o) => {
-    if (o.sill > 3) return sash(k, o, 2)
-    roundHead(k, o.x, spring, wide / 2, rise, 0.02, sooty, sooty)
-    archRing(k, o.x, spring, wide / 2, rise, 0.24, 0.008, arches)
-  }, sooty)
+  brick(
+    k,
+    [r, -deep],
+    [l, -deep],
+    foot,
+    6.05,
+    sooty,
+    [{ ...way, depth: 0.02 }, opening(w / 2, 0.95, 4.1, 5.35, 0.12)],
+    (o) => {
+      if (o.sill > 3) return sash(k, o, 2)
+      roundHead(k, o.x, spring, wide / 2, rise, 0.02, sooty, sooty)
+      archRing(k, o.x, spring, wide / 2, rise, 0.24, 0.008, arches)
+    },
+    sooty
+  )
+  // Brick lining of the way through, a finger in front of the plain reveals.
+  brick(k, [l + 0.09, -back], [l + 0.09, -deep], foot, spring, worn)
+  brick(k, [r - 0.09, -deep], [r - 0.09, -back], foot, spring, worn)
+  const n = 16,
+    point = (i: number, z: number): Point => {
+      const t = Math.PI - (i * Math.PI) / n
+      return [l + w / 2 + (wide / 2 - 0.015) * Math.cos(t), spring + (rise - 0.015) * Math.sin(t), z]
+    }
+  for (let i = 0; i < n; i++) {
+    const p = [point(i, -back), point(i, -deep), point(i + 1, -deep), point(i + 1, -back)],
+      [s, t] = [i * 0.262, (i + 1) * 0.262]
+    k.tri(p[0], p[1], p[2], worn, [
+      [0, s],
+      [thick, s],
+      [thick, t],
+    ])
+    k.tri(p[0], p[2], p[3], worn, [
+      [0, s],
+      [thick, t],
+      [0, t],
+    ])
+  }
   // Cheeks beside the arch room, where the neighbours stand forward.
   brick(k, [r, -back], [r, 0], base, T, sooty)
 }
 
 export function fairStreetHouses(k: Kit, site: Feature) {
+  flagged(k, fairAt(fair.houses, 0), fairAt(fair.end, 0), ['w147495418'], [0, 0.9])
   onFair(k, site, (base, grade) => {
     for (let i = 0; i < 5; i++) houseFront(k, i, base, grade)
     pavilion(k, base, grade)
@@ -205,15 +293,28 @@ export function fairStreetHouses(k: Kit, site: Feature) {
     const { houses: l, end: r, deep } = fair
     // The south wall of No 5 above and behind the arch.
     brick(k, [l, -deep], [l, -fair.arch.deep], base, 5.6, sooty)
-    roof(k, { l, r, L: l, R: r, dl: deep, dr: deep }, [[0, T], [B, R], [deep, 5.6]], sooty, { near: 0.16, rear: 0.14, ends: [5.55, 5.55] })
+    roof(
+      k,
+      { l, r, L: l, R: r, dl: deep, dr: deep },
+      [
+        [0, T],
+        [B, R],
+        [deep, 5.6],
+      ],
+      sooty,
+      { near: 0.16, rear: 0.14, ends: [5.55, 5.55] }
+    )
     ridgeTiles(k, l, r + 0.12, B, R)
     eavesLine(k, l, r + 0.12, T)
     k.box((l + r) / 2, 5.55, -deep - 0.16, r - l, 0.1, 0.1, dark)
-    fair.parties.slice(0, 5).forEach((u, i) =>
-      chimney(k, i ? u : u + 0.34, 3.25, [0.62, 1.45], 6.2, 8.2 + (i % 3) * 0.06, potsOf[i % 2], sooty, 0.58)
-    )
-    chimney(k, fair.hostel + 0.36, 3.3, [0.6, 1.1], 6.2, 8.1, potsOf[1], sooty, 0.62)
-    for (const u of [fair.parties[1] + 3.05, fair.parties[3] + 3.05, r - 0.14]) downpipe(k, u, 0, grade(u, 0.2), T - 0.08, dark)
+    fair.parties
+      .slice(0, 5)
+      .forEach((u, i) =>
+        chimney(k, i ? u : u + 0.34, 3.25, [0.62, 1.45], 6.2, 8.2 + (i % 3) * 0.06, potsOf[i % 2], sooty, 0.58)
+      )
+    chimney(k, fair.hostel + 0.5, 3.3, [0.9, 0.95], 6.2, 8.1, potsOf[1], sooty, 0.62)
+    for (const u of [fair.parties[1] + 3.05, fair.parties[3] + 3.05, r - 0.14])
+      downpipe(k, u, 0, grade(u, 0.2), T - 0.08, dark)
   })
   return true
 }
@@ -233,16 +334,25 @@ function hostel(k: Kit, site: Feature) {
       sunk = (x: number, head = 5.42, sill = 4) => opening(x, 0.95, sill, head, 0.1)
     const glazed = (o: Opening) => {
       sash(k, o, Math.round(o.x * 2))
-      gauged(k, o, 'stock:#dfcfa9')
+      gauged(k, o, 'stock:#e2e1c8')
     }
     const closed = (o: Opening) => {
-      blindWindow(k, o, clean, o.sill > 3 ? chalk : 'stock:#cdbd97')
-      gauged(k, o, 'stock:#dfcfa9')
+      blindWindow(k, o, clean, o.sill > 3 ? chalk : 'stock:#d0d0b4')
+      gauged(k, o, 'stock:#e2e1c8')
     }
     const split = 3.85
     brick(k, [0, 0], [split, 0], base, top, clean, [sunk(2.39), sunk(2.39, 3.06, 1.3)], closed, clean)
     const bays = [5.31, 8.23, 11.15, 14.07]
-    brick(k, [split, 0], [n, 0], base, top, clean, bays.flatMap((x) => [high(x - split), ground(x - split)]), glazed)
+    brick(
+      k,
+      [split, 0],
+      [n, 0],
+      base,
+      top,
+      clean,
+      bays.flatMap((x) => [high(x - split), ground(x - split)]),
+      glazed
+    )
     for (const u of [8.6]) vent(k, u, grade(u, 0.2))
     // Willow Walk: strip pilasters at both ends, the middle windows blocked.
     brick(k, [0, W], [0, -6.2], base, top, clean, [high(1.78), ground(1.78)], glazed)
@@ -250,18 +360,59 @@ function hostel(k: Kit, site: Feature) {
     brick(k, [0, -3.2], [0, 0], base, top, clean, [high(1.42), ground(1.42)], glazed)
     k.at(0, 0, 0, -Math.PI / 2, () => {
       // Seen from Willow Walk: x runs east along the wall and ends at the corner.
-      for (const x of [W + 0.32, -0.3]) strip(k, x, 0.56, 0.07, Math.max(base, grade(-0.2, x) - 0.1), top - 0.1, clean)
+      for (const x of [W + 0.32, -0.3])
+        strip(k, x, 0.56, 0.07, Math.max(base, grade(-0.2, x) - 0.1), top - 0.1, clean)
       downpipe(k, -1.05, 0, grade(-0.2, -1), top - 0.08, dark)
       vent(k, -2.1, grade(-0.2, -2.1))
     })
     // Hidden sides.
     brick(k, [deep, W], [0, W], base, top, clean)
-    brick(k, [deep, -wing], [deep, W], base, top, clean, [opening(1.7, 0.9, 3.9, 5.2, 0.1), opening(1.7, 0.9, 1.1, 2.5, 0.1)], (o) => sash(k, o))
-    brick(k, [n, -wing], [deep, -wing], base, top, clean, [2, 5, 8].flatMap((x) => [opening(x, 0.9, 3.9, 5.2, 0.1), opening(x, 0.9, 1.1, 2.5, 0.1)]), (o) => sash(k, o, 1))
+    brick(
+      k,
+      [deep, -wing],
+      [deep, W],
+      base,
+      top,
+      clean,
+      [opening(1.7, 0.9, 3.9, 5.2, 0.1), opening(1.7, 0.9, 1.1, 2.5, 0.1)],
+      (o) => sash(k, o)
+    )
+    brick(
+      k,
+      [n, -wing],
+      [deep, -wing],
+      base,
+      top,
+      clean,
+      [2, 5, 8].flatMap((x) => [opening(x, 0.9, 3.9, 5.2, 0.1), opening(x, 0.9, 1.1, 2.5, 0.1)]),
+      (o) => sash(k, o, 1)
+    )
     brick(k, [n, 0], [n, -fair.arch.back], base, top, clean)
     brick(k, [n, -fair.arch.deep], [n, -wing], base, top, clean)
-    gable(k, [n, 0], [n, -wing], top - 0.1, [[0, top - 0.03], [e, ridge - 0.03], [wing, top - 0.03]], clean)
-    gable(k, [deep, W], [0, W], top - 0.1, [[0, top - 0.03], [deep / 2, ridge - 0.03], [deep, top - 0.03]], clean)
+    gable(
+      k,
+      [n, 0],
+      [n, -wing],
+      top - 0.1,
+      [
+        [0, top - 0.03],
+        [e, ridge - 0.03],
+        [wing, top - 0.03],
+      ],
+      clean
+    )
+    gable(
+      k,
+      [deep, W],
+      [0, W],
+      top - 0.1,
+      [
+        [0, top - 0.03],
+        [deep / 2, ridge - 0.03],
+        [deep, top - 0.03],
+      ],
+      clean
+    )
     const o = 0.18,
       low = top - 0.06,
       a: Point = [deep / 2, ridge, W - 0.08],
@@ -297,8 +448,8 @@ function eighteen(k: Kit, site: Feature) {
     const w = south.tall,
       d = south.deep,
       top = 9.3,
-      plain = 'stock:#c9bb98',
-      heads = 'stock:#d3c6a5',
+      plain = 'stock:#cccdb6',
+      heads = 'stock:#d6d7c2',
       cols: Vec2[] = [
         [1.35, 0.95],
         [3.95, 1],
@@ -312,9 +463,23 @@ function eighteen(k: Kit, site: Feature) {
       else sash(k, o, Math.round(o.x), o.w < 0.8 ? 2 : 3)
       gauged(k, o, heads)
     }
-    const row = (sill: number, head: number, skip = 0) => cols.slice(skip).map(([x, w]) => opening(x, w, sill, head, 0.13))
-    brick(k, [0, 0], [w, 0], base, top, plain, [way, ...row(1.1, 2.72, 1), ...row(3.9, 5.4), ...row(6.55, 7.95)], draw)
-    const rear = [2, 5, 7.8].flatMap((x) => [opening(x, 0.95, 1.1, 2.5, 0.1), opening(x, 0.95, 3.9, 5.2, 0.1), opening(x, 0.95, 6.55, 7.85, 0.1)])
+    const row = (sill: number, head: number, skip = 0) =>
+      cols.slice(skip).map(([x, w]) => opening(x, w, sill, head, 0.13))
+    brick(
+      k,
+      [0, 0],
+      [w, 0],
+      base,
+      top,
+      plain,
+      [way, ...row(1.1, 2.72, 1), ...row(3.9, 5.4), ...row(6.55, 7.95)],
+      draw
+    )
+    const rear = [2, 5, 7.8].flatMap((x) => [
+      opening(x, 0.95, 1.1, 2.5, 0.1),
+      opening(x, 0.95, 3.9, 5.2, 0.1),
+      opening(x, 0.95, 6.55, 7.85, 0.1),
+    ])
     brick(k, [w, 0], [w, -d], base, top, plain)
     brick(k, [w, -d], [0, -d], base, top, plain, rear, (o) => sash(k, o))
     brick(k, [0, -d], [0, 0], base, top, plain)
@@ -336,8 +501,17 @@ function eighteen(k: Kit, site: Feature) {
       y = grade((l + r) / 2, 0.3) + 0.06
     brick(k, [l, z], [r, z], base, high, clean, [opening((r - l) / 2, 0.98, y, y + 2.1, 0.12)], (o) => {
       k.box(o.x, (o.sill + o.head) / 2, -o.depth, o.w, o.head - o.sill, 0.05, 'enamel:#3c4a44')
-      for (let i = 1; i < 7; i++) k.box(o.x + (i / 7 - 0.5) * o.w, (o.sill + o.head) / 2, 0.028 - o.depth, 0.012, o.head - o.sill - 0.04, 0.008, '#232b28')
-      k.box(o.x, o.head + 0.09, 0.02, o.w + 0.3, 0.18, 0.08, 'stone:#c9c0b0')
+      for (let i = 1; i < 7; i++)
+        k.box(
+          o.x + (i / 7 - 0.5) * o.w,
+          (o.sill + o.head) / 2,
+          0.028 - o.depth,
+          0.012,
+          o.head - o.sill - 0.04,
+          0.008,
+          '#232b28'
+        )
+      k.box(o.x, o.head + 0.09, 0.02, o.w + 0.3, 0.18, 0.08, 'stone:#d2cdc0')
     })
     brick(k, [r, -5.8], [l, -5.8], base, high, clean)
     k.box((l + r) / 2, high + 0.04, (z - 5.8) / 2, r - l - 0.01, 0.1, 5.8 + z + 0.24, 'matte:#75767a')
@@ -345,6 +519,8 @@ function eighteen(k: Kit, site: Feature) {
 }
 
 export function fairStreetHostel(k: Kit, site: Feature) {
+  flagged(k, fairAt(0, 0), fairAt(fair.hostel, 0), ['w147495418'], [1.4, 0])
+  flagged(k, site.points[0], site.points[1], ['w3986869'], [0.3, 1.2])
   hostel(k, site)
   eighteen(k, site)
   return true

@@ -8,7 +8,13 @@ import { frameAt, frameOf, solidLine, type Solid } from './solidSpans'
 // route planner loads it first. Positions follow the map and the 2022 height survey.
 
 /** Willow Walk: metres from the west end of the terrace, then out to the pavement. */
-export const willow = { w: 83.87, homes: 16, deep: 7.3, west: { w: 5.26, deep: 10 }, east: { w: 5.02, deep: 9.62 } }
+export const willow = {
+  w: 83.87,
+  homes: 16,
+  deep: 7.3,
+  west: { w: 5.26, deep: 10 },
+  east: { w: 5.02, deep: 9.62 },
+}
 export const willowHouse = willow.w / willow.homes
 export const willowAt = frameAt([693.3, -357.8], Math.atan2(363.1 - 357.8, 777 - 693.3))
 
@@ -41,7 +47,15 @@ const hostelRing: Vec2[] = [
 /** The ground floor stands open between the hostel and No 5. */
 export const dollsCloseRings: [string, Vec2[]][] = [
   ['w137027729', hostelRing],
-  ['w137027737', [fairAt(fair.houses, 0), fairAt(fair.end, 0), fairAt(fair.end, -fair.deep), fairAt(fair.houses, -fair.deep)]],
+  [
+    'w137027737',
+    [
+      fairAt(fair.houses, 0),
+      fairAt(fair.end, 0),
+      fairAt(fair.end, -fair.deep),
+      fairAt(fair.houses, -fair.deep),
+    ],
+  ],
 ]
 const through = terrainHeight(...fairAt((fair.hostel + fair.houses) / 2, 0))
 export const dollsCloseCeilings = [
@@ -95,7 +109,11 @@ function side(from: number, to: number, out: number, high: number, doors: [x: nu
   let start = from
   const wall = (end: number) => {
     if (end - start > 0.3)
-      laneWalls.push({ line: [beside(start, out), beside(end, out)], high, tone: laneWalls.length % 3 === 1 ? 1 : 0 })
+      laneWalls.push({
+        line: [beside(start, out), beside(end, out)],
+        high,
+        tone: laneWalls.length % 3 === 1 ? 1 : 0,
+      })
   }
   for (const [x, w] of doors) {
     wall(x - w / 2)

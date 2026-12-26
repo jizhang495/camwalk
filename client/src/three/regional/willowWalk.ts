@@ -1,7 +1,7 @@
 import type { Feature, Vec2 } from '../../geo'
 import { opening, type Opening, type Point } from '../blocks/botolphMasonry'
 import type { Kit } from '../kit'
-import { chimney, ridgeTiles, roof, yardWall } from './earlStreetParts'
+import { chimney, flagged, ridgeTiles, roof, yardWall } from './earlStreetParts'
 import { willow, willowHouse as home } from './dollsClosePlan'
 import {
   archedDoors,
@@ -58,14 +58,14 @@ const upper = (x: number): Opening => opening(x, 0.92, 4.08, 5.4, 0.13),
 /** Floor of a house, no more than three steps above the pavement. */
 const threshold = (ground: number) => Math.max(ground + 0.17, Math.min(0.58, ground + 0.5))
 const doors: [string, string][] = [
-  ['#4b57b0', '#a94670'],
+  ['#4f5890', '#94506b'],
   ['#1f4a36', '#1f4a36'],
   ['#e8e6dc', '#2b3b4f'],
   ['#1d1f22', '#6d2a2c'],
   ['#27384d', '#dcd9cc'],
   ['#e9e7df', '#24443a'],
 ]
-const shutters = ['#d99c9f', '#d99c9f', '#d99c9f', '#21483a', '#e9e7df', '#e9e7df']
+const shutters = ['#c79a98', '#c79a98', '#c79a98', '#2a4a3e', '#e9e7df', '#e9e7df']
 
 /** Two houses that share the arch over their doors, seen from the left end of the pair. */
 function pair(k: Kit, n: number, base: number, grade: Grade) {
@@ -97,7 +97,8 @@ function pair(k: Kit, n: number, base: number, grade: Grade) {
       gauged(k, o)
       const tint = shutters[2 * n + (o.x > 0 ? 1 : 0)]
       if (o.sill < 2 && tint)
-        for (const s of [-1, 1]) shutter(k, o.x + s * (o.w / 2 + 0.27), o.sill - 0.02, o.head, 0.48, 'enamel:' + tint, false)
+        for (const s of [-1, 1])
+          shutter(k, o.x + s * (o.w / 2 + 0.27), o.sill - 0.02, o.head, 0.48, 'enamel:' + tint, false)
     }
   )
   k.at(l, 0, -set, 0, () => steps(k, home, foot - 0.09, grade(l + home, 0.4), 1.9))
@@ -115,10 +116,20 @@ function endHouse(k: Kit, turn: 1 | -1, base: number, grade: Grade) {
     line = 3.75,
     deep = 0.13
   const recess = opening(x, 2 * a, foot, spring + rise, deep)
-  brick(k, [l, 0], [l + home, 0], base, line, sooty, [recess], (o) => {
-    roundHead(k, o.x, spring, a, rise, deep, sooty, sooty)
-    archRing(k, o.x, spring, a, rise, 0.23, 0.007, arches)
-  }, sooty)
+  brick(
+    k,
+    [l, 0],
+    [l + home, 0],
+    base,
+    line,
+    sooty,
+    [recess],
+    (o) => {
+      roundHead(k, o.x, spring, a, rise, deep, sooty, sooty)
+      archRing(k, o.x, spring, a, rise, 0.23, 0.007, arches)
+    },
+    sooty
+  )
   brick(k, [l, 0], [l + home, 0], line, T, sooty, [upper(x)], (o) => {
     sash(k, o, turn)
     gauged(k, o)
@@ -185,16 +196,23 @@ function endWing(k: Kit, turn: 1 | -1, base: number, grade: Grade) {
   const foot = Math.max(grade(X(-0.4), -3.2) + 0.12, 0.3),
     entry = opening(deep - 3.2, 0.98, foot, foot + 2.45, 0.14),
     blind = opening(deep - 3.2, 0.92, 4.08, 5.4, 0.1)
-  wallTo([0, n], [0, 0], [entry, blind, opening(2.4, 0.9, 4.08, 5.4, 0.1), opening(2.4, 0.9, 1.5, 2.95, 0.1)], (o) => {
-    if (o.sill === foot) {
-      door(k, o, turn > 0 ? 'enamel:#2f4a3e' : 'enamel:#23282d', { light: 0.34, bars: 3 })
-      return gauged(k, o)
+  wallTo(
+    [0, n],
+    [0, 0],
+    [entry, blind, opening(2.4, 0.9, 4.08, 5.4, 0.1), opening(2.4, 0.9, 1.5, 2.95, 0.1)],
+    (o) => {
+      if (o.sill === foot) {
+        door(k, o, turn > 0 ? 'enamel:#2f4a3e' : 'enamel:#23282d', { light: 0.34, bars: 3 })
+        return gauged(k, o)
+      }
+      if (o.sill > 4 && o.w > 0.91) blindWindow(k, o, sooty, 'stone:#a59b88')
+      else sash(k, o, 1)
+      gauged(k, o)
     }
-    if (o.sill > 4 && o.w > 0.91) blindWindow(k, o, sooty, 'stone:#a59b88')
-    else sash(k, o, 1)
-    gauged(k, o)
-  })
-  wallTo([w, n], [0, n], [opening(w / 2, 0.9, 4.08, 5.3, 0.1), opening(w / 2, 0.95, 1.3, 2.7, 0.1)], (o) => sash(k, o, 3))
+  )
+  wallTo([w, n], [0, n], [opening(w / 2, 0.9, 4.08, 5.3, 0.1), opening(w / 2, 0.95, 1.3, 2.7, 0.1)], (o) =>
+    sash(k, o, 3)
+  )
   wallTo([w, -D], [w, n], [], () => {})
   // Gutters along the side and the back.
   k.box(X(-0.17), T - 0.03, n / 2, 0.11, 0.1, deep + 0.3, dark)
@@ -236,7 +254,14 @@ function centrepiece(k: Kit, base: number, grade: Grade) {
     w = 2 * home,
     bay = 3.4,
     foot = threshold(grade(mid, 0.3))
-  const arch = (at: number, tint: string): Paired => ({ at, half: 0.5, spring: 2.86, rise: 0.34, foot, tints: [tint] })
+  const arch = (at: number, tint: string): Paired => ({
+    at,
+    half: 0.5,
+    spring: 2.86,
+    rise: 0.34,
+    foot,
+    tints: [tint],
+  })
   const pairOf = [arch(home - 0.86, '#2b3f36'), arch(home + 0.86, '#28374c')]
   const cellar = [home - bay, home + bay].map((x): Opening => {
     const y = grade(l + x, 0.2) + 0.07
@@ -249,7 +274,12 @@ function centrepiece(k: Kit, base: number, grade: Grade) {
     base,
     T,
     sooty,
-    [...[-bay, 0, bay].map((x) => upper(home + x)), ...[-bay, bay].map((x) => lower(home + x)), ...pairOf.map(doorway), ...cellar],
+    [
+      ...[-bay, 0, bay].map((x) => upper(home + x)),
+      ...[-bay, bay].map((x) => lower(home + x)),
+      ...pairOf.map(doorway),
+      ...cellar,
+    ],
     (o) => {
       const kind = (o as Opening & { kind?: string }).kind
       if (kind === 'arch') return archedDoors(k, o, { ...pairOf[o.x < 0 ? 0 : 1], at: o.x }, sooty)
@@ -269,15 +299,18 @@ function centrepiece(k: Kit, base: number, grade: Grade) {
   for (const u of [-home + 0.24, -bay / 2, bay / 2, home - 0.24]) {
     const y = Math.max(base, grade(mid + u, 0.3) - 0.1)
     strip(k, mid + u, 0.46, 0.09, y, T - 0.1, sooty)
-    k.box(mid + u, T - 0.06, 0.07, 0.54, 0.1, 0.16, 'stock:#a89c80')
+    k.box(mid + u, T - 0.06, 0.07, 0.54, 0.1, 0.16, 'stock:#a9b0a6')
   }
   k.at(mid, 0, 0.09, 0, () => pediment(k, T + 0.08, R + 0.06, (y) => -((y - T) / (R - T)) * B - 0.2, true))
   // The same at the back, on a wall that stands forward by as much.
   const v = -D - 0.1
-  k.at(mid, 0, v, Math.PI, () => pediment(k, behind + 0.08, R + 0.06, (y) => -((y - behind) / (R - behind)) * (D - B) - 0.25, false))
+  k.at(mid, 0, v, Math.PI, () =>
+    pediment(k, behind + 0.08, R + 0.06, (y) => -((y - behind) / (R - behind)) * (D - B) - 0.25, false)
+  )
 }
 
 export function willowWalk(k: Kit, site: Feature) {
+  flagged(k, site.points[0], site.points[1], ['w3986869'], [0, 0.3])
   onFront(k, site, 0, (_, base, grade) => {
     for (const turn of [1, -1] as const) {
       endHouse(k, turn, base, grade)
@@ -315,10 +348,18 @@ export function willowWalk(k: Kit, site: Feature) {
         if (r - l > 0.02) brick(k, [r, -D], [l, -D], base, behind, sooty)
         continue
       }
-      yardWall(k, { l, r, L: l, R: r, dl: d, dr: d }, base, behind, grade((l + r) / 2, -d - 0.5) + 0.12, sooty, [
-        [3.75, 5.2],
-        [1.05, 2.55],
-      ])
+      yardWall(
+        k,
+        { l, r, L: l, R: r, dl: d, dr: d },
+        base,
+        behind,
+        grade((l + r) / 2, -d - 0.5) + 0.12,
+        sooty,
+        [
+          [3.75, 5.2],
+          [1.05, 2.55],
+        ]
+      )
     }
     for (const [u, turn] of [
       [mid - home, 1],
@@ -338,7 +379,17 @@ export function willowWalk(k: Kit, site: Feature) {
       [buff, red, red, buff],
     ]
     ;[1, 3, 5, 7, 8, 9, 11, 13, 15].forEach((i, j) =>
-      chimney(k, i * home, 4.3, [0.62, i === 8 ? 1.6 : 1.3], 6.1, i === 8 ? 8.35 : 7.85 + (j % 3) * 0.07, rows[(j * 3) % 4], sooty, 0.62)
+      chimney(
+        k,
+        i * home,
+        4.3,
+        [0.62, i === 8 ? 1.6 : 1.3],
+        6.1,
+        i === 8 ? 8.35 : 7.85 + (j % 3) * 0.07,
+        rows[(j * 3) % 4],
+        sooty,
+        0.62
+      )
     )
     for (const i of [1, 3, 5, 7, 9, 11, 13, 15]) {
       const u = i * home,

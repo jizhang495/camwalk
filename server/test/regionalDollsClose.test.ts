@@ -56,7 +56,8 @@ test('The houses round Willow Walk are closed from above, within their budgets',
       if (!(o instanceof Mesh)) return
       const { position } = o.geometry.attributes
       for (const v of position.array) assert.ok(Number.isFinite(v), model.id)
-      triangles += ((o.geometry.index?.count ?? position.count) / 3) * (o instanceof InstancedMesh ? o.count : 1)
+      triangles +=
+        ((o.geometry.index?.count ?? position.count) / 3) * (o instanceof InstancedMesh ? o.count : 1)
       const m = (o.material as Material).clone()
       m.side = DoubleSide
       o.material = m
@@ -96,12 +97,15 @@ test('Walkers can use the carriage arch and the lane behind it', () => {
     assert.equal(streetClear(...fairAt(fair.houses - 0.1, v), 0.33), false, 'north side of the arch')
   }
   for (let x = 681; x < 791; x += 1) assert.ok(streetClear(...beside(x, 0), 0.4), 'lane at ' + x)
-  for (const { line: [a, b] } of laneWalls) {
+  for (const {
+    line: [a, b],
+  } of laneWalls) {
     const p: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
     assert.equal(streetClear(...p, 0.2), false, 'garden wall at ' + p)
   }
   for (const { at } of laneGates) assert.equal(streetClear(...at, 0.2), false, 'gate at ' + at)
   for (const name of ['no1', 'no2'] as const) assert.equal(streetClear(...gateAt(name)(0, 0), 0.2), false, name)
   // Every door of Willow Walk can be reached from the pavement.
-  for (let i = 0; i < 16; i++) assert.ok(streetClear(...willowAt((i + 0.5) * (row.w / 16), 0.75), 0.33), 'pavement at house ' + i)
+  for (let i = 0; i < 16; i++)
+    assert.ok(streetClear(...willowAt((i + 0.5) * (row.w / 16), 0.75), 0.33), 'pavement at house ' + i)
 })
