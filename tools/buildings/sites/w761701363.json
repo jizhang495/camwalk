@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "Graduate by Hilton Cambridge",
+      "address": "Granta Place, Mill Lane, Cambridge CB2 1RT",
+      "source": "https://www.visitcambridge.org/place/graduate-cambridge/",
+      "windows": "The 2016 Granta Place appraisal, page 1, shows the former DoubleTree entrance, pale brick, staggered red-railed balconies and round supports. SHH describes replacing the frontage and canopy. The new sloping glass, revolving door, bronze trim and lettering interpret the published entrance image descriptions. https://www.greatercambridgeplanning.org/media/s2poqswe/granta-place.pdf https://hospitalitysnapshots.com/projects/20036/cambridge-graduate-hotel/ https://www.cbre.co.uk/press-releases/cbre-appointed-to-market-graduate-by-hilton-cambridge"
+    },
+    {
+      "name": "Garden House river elevation",
+      "source": "https://www.geograph.org.uk/photo/7561304",
+      "windows": "The views of 29 July 2023 and 27 May 2026 show the garden glazing beneath a pale band, long concrete balcony fascias, dark red guards and pairs of lights set into the steep, grey roof with raised ribs. Three narrow lights punctuate the higher pitch. The adjoining range changes to pale frames, a dark brown upper band and a pale roof addition. https://www.geograph.org.uk/photo/8329031"
+    },
+    {
+      "name": "Coe Fen elevation",
+      "source": "https://www.geograph.org.uk/photo/648478",
+      "windows": "The view of 22 December 2007 shows a separate lower apron of slate with red-silled windows above the ground-floor slits. The 24 December 2017 view also shows the change of building line at the red service wing and brown cladding above. https://www.geograph.org.uk/photo/6482705"
+    }
+  ],
+  "issues": [
+    "The 2022 regional composite spans 12.6 to 16.8 m. The model starts the visible mansard lower at 10.28 m and reaches 16.65 m. The 13.9 m flat range and roof plant follow the scale proposed in council report 14/1740/FUL, sections 8.12–8.13. The proposal does not establish the precise as-built dimensions or finishes. https://democracy.cambridge.gov.uk/documents/s28150/141740FUL%20-%20Report.pdf",
+    "McBains and Edgewater document the 2021–22 replacement of the southern leisure centre with a new pool and additional bedrooms. The two levels, 8 m height, fenestration and distribution of those ten rooms over the retained map outline are estimates. https://mcbains.co.uk/projects/graduate-hotels https://www.edgewatercontracts.co.uk/project/graduate-cambridge/",
+    "Bay counts behind the trees, roof joints, return windows, entrance glazing angles, service doors and thresholds are inferred. The modern entrance references supplied descriptions only. The older photograph anchors its position on the north return. The revolving door is shallow to stay against the mapped solid. The game has grass at the foot of the entrance where the hotel has a forecourt."
+  ]
+}

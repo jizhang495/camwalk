@@ -1,0 +1,12 @@
+{
+  "frontages": [
+    {
+      "name": "Graduate Cambridge riverside gazebo",
+      "source": "https://www.geograph.org.uk/photo/7561304",
+      "windows": "On 29 July 2023 the view from the opposite bank shows an open timber shelter between the hotel terrace and the Cam. It has braced posts, a short ridge and a low grey hipped roof. The 27 May 2026 view shows the same timber frame in use with refreshments carts beneath it. https://www.geograph.org.uk/photo/8329031"
+    }
+  ],
+  "issues": [
+    "The roof pitch, six-post spacing, knee braces and trim sizes follow the photographs by eye. The 4.2 by 3 m mapped footprint is solid in the game. Low crossed rails mark this collision boundary and are a modelling compromise. The photographs show open sides. Post-only collision would allow the rails to be removed. No seasonal carts or signs are assumed permanent."
+  ]
+}
