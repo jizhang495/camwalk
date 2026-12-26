@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Grand Arcade car park",
+      "address": "Corn Exchange Street, Cambridge CB2 3QF",
+      "source": "https://oc2.greatercambridgeplanning.org/docfiles/204/making_space_for_people_baseline_report_chapters_5_to_8.pdf#page=26",
+      "windows": "Image 82 on p85 of Making Space for People, June 2019, looks south along the east side of Corn Exchange Street. Recessed car lanes with suspended headroom bars sit below the open steel railing. A slim metal canopy with inset lights runs under the pale blue vertical screens. Broad yellow brick piers carry the projecting lettering. The last pier gives way to the blind curved ramp with raised bands below its parapet."
+    },
+    {
+      "name": "Upper and lower parking levels",
+      "source": "https://www.cambridge.gov.uk/media/7337/grand-arcade-car-park-02-300.jpg",
+      "windows": "The council photograph dated 9 May 2017 shows the two blue parking symbols, variable displays and black direction arrows. The council lists a 1.98 m clearance at https://www.cambridge.gov.uk/grand-arcade-car-park."
+    }
+  ],
+  "issues": [
+    "The Historic Core Appraisal 2016, Corn Exchange Street pp1 and 3, shows the junction with the northern drum and the Hilton at https://greatercambridgeplanning.org/media/t2dlztir/corn-exchange-street.pdf. Cambridge Cycling Campaign Newsletter 78 p16 shows the openings by the cycle track at https://www.camcycle.org.uk/files/magazine/newsletter78/nl78.pdf#page=16.",
+    "Pier and louvre spacing, lane widths, portal depths, ramp curvature and the stepped roof decks are estimates. The raised islands and closed barrier arms align with the solid street edge. The white parking board omits small type and live availability.",
+    "The east part of the car park overlaps the mall w273015950. The west wall also appears on w5236376. Only this model draws the shared parking elevation. The upper walk w375395070 and vehicle portals remain outside the playable paths."
+  ]
+}

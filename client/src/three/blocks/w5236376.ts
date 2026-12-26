@@ -1,0 +1,331 @@
+import type { Vec2 } from '../../geo'
+import { buildingLevel } from '../foundations'
+import type { Kit } from '../kit'
+import {
+  along,
+  blue,
+  buff,
+  concrete,
+  cornExchange,
+  iron,
+  louvres,
+  plinth,
+  rail,
+  storey,
+  walk,
+  zinc,
+} from './cornExchangeWalk'
+import type { BuildingDetail } from './types'
+
+// The 2016 Historic Core Appraisal, Lion Yard pp2–4, describes the
+// restaurant on Fisher Square and Corn Exchange Street p3 shows the
+// walk passing UNDER the curved blue band at the foot of the brick drum.
+const id = 'w5236376'
+const parking = 'w163574957'
+const frame = 'enamel:#d9dcd8'
+const graphite = 'metal:#485055'
+const glass = 'glass:#667d89'
+const counter = '#9a6541'
+
+function sill(k: Kit, x: number) {
+  return k.scope === 'district' ? k.ground(x, 0.12) - buildingLevel(parking) : 0
+}
+
+function deli(k: Kit, w: number, floor: number, display: boolean) {
+  // Stainless pendant shades over the counter, and open shelves behind
+  // the outer pane, based on the restaurant's own photograph.
+  k.box(0, 2.941, -1.271, w, 3.206, 0.158, 'plaster:#c6b28f')
+  k.box(0, floor + 0.409, -0.721, w - 0.789, 0.846, 0.692, counter)
+  k.box(0, floor + 0.864, -0.725, w - 0.723, 0.071, 0.775, frame)
+  for (const s of [-1, 1]) {
+    const x = s * 0.786
+    k.box(x, 4.127, -0.75, 0.014, 0.898, 0.014, graphite)
+    k.cyl(x, 3.723, -0.75, 0.059, 0.177, 0.237, zinc, 8)
+    k.cyl(x, 3.603, -0.75, 0.151, 0.151, 0.021, '!#ffdeaa', 8)
+  }
+  if (display) {
+    const stock = ['#893625', '#ca9a4b', '#e0c290', '#345442', '#a95c35']
+    for (let j = 0; j < 3; ++j) {
+      const y = floor + 0.925 + j * 0.444
+      k.box(0, y, -1.005, w - 0.967, 0.047, 0.356, frame)
+      for (let m = -4; m <= 4; ++m) {
+        const h = 0.207 + ((j + m + 4) % 3) * 0.064
+        const x = m * 0.302
+        k.box(x, y + h / 2 + 0.024, -0.975, 0.228, h, 0.152, stock[(j * 3 + m + 4) % stock.length])
+        if ((j + m) % 2) k.box(x, y + 0.146, -0.889, 0.166, 0.074, 0.022, '#f1dfbd')
+      }
+    }
+  } else {
+    k.box(0, floor + 1.117, -0.671, w - 0.827, 0.045, 0.643, zinc)
+    for (const x of [-1.455, 0, 1.455]) k.box(x, floor + 0.998, -0.639, 0.059, 0.203, 0.277, zinc)
+    for (let m = -3; m <= 3; ++m) {
+      const wide = m % 2
+      k.cyl(
+        m * 0.368,
+        floor + 1.189,
+        -0.58,
+        wide ? 0.151 : 0.127,
+        0.143,
+        0.102,
+        wide ? '#cd8e53' : '#996033',
+        8
+      )
+    }
+  }
+}
+
+function restaurant(k: Kit, w: number, bay: number) {
+  const door = bay === 19
+  const foot = sill(k, w / 2)
+  const threshold = foot + (door ? 0.014 : 0.09)
+  k.box(w / 2, (threshold - 0.67) / 2, -0.379, w, threshold + 0.67, 0.694, concrete)
+  k.box(w / 2, 4.614, -0.383, w + 0.032, 0.423, 0.791, graphite)
+  k.box(w / 2, 6.411, -0.119, w, 3.289, 0.119, glass)
+  k.box(w / 2, 8.116, -0.019, w + 0.047, 0.254, 0.296, zinc)
+  for (const h of [4.328, 4.857, 7.452]) k.box(w / 2, h, 0.027, w + 0.019, 0.089, 0.162, frame)
+  if (door) {
+    // AccessAble records a level threshold and a 1.80 m clear opening.
+    k.box(w / 2, (4.338 + foot) / 2, -0.179, w, 4.338 - foot, 0.126, 'glass:#4e615e')
+    k.box(w / 2, foot + 2.297, 0.049, w - 0.26, 0.107, 0.171, frame)
+    k.box(w / 2, 4.6, 0.103, 3.521, 0.659, 0.155, blue)
+    k.sign(w / 2, 4.607, 0.191, 3.463, 0.597, "Carluccio's", '#20396a', '#f9f6eb', 0, {
+      height: 0.82,
+      weight: 500,
+      border: false,
+    })
+    for (const s of [-1, 1]) {
+      k.box(w / 2 + s * 1.822, foot + 0.135, 0.027, 1.694, 0.089, 0.162, frame)
+      k.box(w / 2 + s * 0.167, foot + 1.04, 0.176, 0.032, 0.895, 0.047, zinc)
+      for (const h of [0.636, 1.454]) k.box(w / 2 + s * 0.167, foot + h, 0.114, 0.034, 0.041, 0.112, zinc)
+      k.box(w / 2 + s * 1.738, foot + 0.957, 0.039, 1.273, 0.068, 0.119, frame)
+    }
+  } else {
+    k.at(w / 2, 0, 0, 0, () => deli(k, w, foot, bay === 18))
+    k.box(w / 2, (4.32 + foot) / 2, -0.049, w, 4.32 - foot, 0.026, 'plateGlass:#aac2c7')
+    k.box(w / 2, foot + 0.135, 0.027, w + 0.019, 0.089, 0.162, frame)
+  }
+  const bars = door ? [0.08, w / 2 - 0.94, w / 2, w / 2 + 0.94] : [0.08, w / 3, (w * 2) / 3]
+  for (const x of bars) k.box(x, (8.03 + foot) / 2, 0.025, 0.079, 8.053 - foot, 0.137, frame)
+  k.cyl(w - 0.017, (8.116 + foot) / 2, -0.065, 0.152, 0.152, 8.116 - foot, frame, 10)
+}
+
+function stairs(k: Kit, w: number) {
+  const foot = sill(k, 0)
+  const rise = walk - foot
+  const treads = 16
+  for (let i = 0; i < treads; ++i) {
+    const y = foot + (rise * (i + 1)) / treads
+    k.box(((i + 0.5) * w) / treads, (y - 0.35) / 2, -1.166, w / treads, y + 0.35, 2.33, plinth)
+  }
+  rail(k, w, foot, rise)
+  k.at(0, 0, -2.19, 0, () => rail(k, w, foot, rise))
+}
+
+function corner(k: Kit, p: Vec2[]) {
+  // The public front is 19 → 7. Everything from 7 back to 0 coincides
+  // with w163574957, including the car ramps and the Hilton return.
+  const back: Vec2[] = [[-0.28, -11.251], [-14.594, -11.801], p[22], p[21], p[20]]
+  const front = [p[19], p[18], p[17], p[15], p[14], p[13], p[12], p[11], p[10]]
+  const core: Vec2[] = [
+    [-31.446, -19.927],
+    [-33.851, -14.375],
+    [-33.836, -10.509],
+    [-32.096, -7.981],
+    [-29.22, -5.138],
+    [-26.725, -4.317],
+    [-23.751, -4.356],
+    [-20.421, -5.286],
+    [-17.329, -6.306],
+    [-11.355, -7.328],
+    [-0.169, -6.81],
+    ...back,
+  ]
+  storey(k, core, -0.692, 8.209, buff)
+  along(k, p[19], core[0], (w) => k.box(w / 2, 4.016, 0, w + 0.03, 8.387, 0.136, buff))
+  for (const [a, b] of [
+    [19, 18],
+    [18, 17],
+    [17, 15],
+  ])
+    along(k, p[a], p[b], (w) => restaurant(k, w, a))
+  const upper: Vec2[] = [...front, [-12.047, -4.674], [-0.086, -3.074], ...back]
+  storey(k, upper, 8.203, 17.167, buff, 'metal:#8e8d88')
+  for (let i = 0; i < front.length - 1; ++i) {
+    along(k, front[i], front[i + 1], (w) => {
+      const street = i >= 3
+      if (street) {
+        louvres(k, w, 7.041, 9.747, 0.035, 'enamel:#647d92', 'metal:#bbc2c5')
+        k.box(w / 2, 7.075, -0.671, w, 0.123, 1.551, graphite)
+      }
+      const base = street ? 9.928 : 8.241
+      k.box(w / 2, base, 0.068, w + 0.069, 0.384, 0.198, zinc)
+      if (i !== 7) {
+        const x = w * 0.47
+        const foot = 10.284,
+          h = 4.312
+        k.box(x, foot + h / 2, 0.017, 0.631, h, 0.057, graphite)
+        k.box(x, foot + h / 2, 0.063, 0.419, h - 0.144, 0.049, glass)
+        k.box(x, foot, 0.128, 0.719, 0.072, 0.267, zinc)
+        for (const s of [-1, 1]) k.box(x + s * 0.331, foot + h / 2, 0.082, 0.118, h + 0.052, 0.183, buff)
+      }
+      k.box(w / 2, 17.149, 0.016, w + 0.056, 0.162, 0.224, zinc)
+    })
+  }
+  // The narrow glazed band is cantilevered over the upper pavement.
+  storey(k, [...front.slice(3), [-16.91, -6.83], [-28.51, -5.742], [-31.68, -7.867]], 7.109, 8.228, graphite)
+  storey(
+    k,
+    [p[14], p[13], p[12], p[11], p[10], p[9], [-11.218, -7.73], [-23.76, -6.246], [-29.344, -4.809]],
+    -0.698,
+    3.513,
+    plinth
+  )
+  storey(
+    k,
+    [p[14], p[13], p[12], p[11], p[10], p[9], p[8], p[7], [-0.196, -7.84], [-23.76, -6.246], [-29.344, -4.809]],
+    3.511,
+    walk,
+    concrete,
+    'flags:#9f9a90'
+  )
+  along(k, p[15], p[14], (w) => stairs(k, w))
+  for (let i = 14; i > 7; --i) along(k, p[i], p[i - 1], (w) => rail(k, w))
+  for (let i = 4; i < 8; ++i)
+    along(k, core[i], core[i + 1], (w) => {
+      k.box(w / 2, 5.356, 0.049, w - 0.175, 3.034, 0.133, 'glass:#536368')
+      k.box(w / 2, 5.356, 0.138, 0.079, 3.034, 0.104, zinc)
+      k.box(w / 2, 6.307, 0.139, w - 0.123, 0.071, 0.101, zinc)
+    })
+  storey(
+    k,
+    [
+      [-29.687, -12.108],
+      [-21.717, -8.62],
+      [-4.924, -9.941],
+      [-5.427, -11.283],
+      [-14.681, -11.927],
+      [-14.566, -23.147],
+      [-26.312, -24.712],
+      [-29.61, -20.01],
+    ],
+    17.137,
+    19.338,
+    'metal:#888c89'
+  )
+}
+
+function bicycle(k: Kit, tint: string) {
+  function line(x: number, y: number, u: number, v: number, d: number, colour: string) {
+    k.box(
+      (x + u) / 2,
+      (y + v) / 2,
+      0,
+      Math.hypot(u - x, v - y) + 0.014,
+      d,
+      d,
+      colour,
+      0,
+      0,
+      Math.atan2(v - y, u - x)
+    )
+  }
+  for (const centre of [-0.533, 0.533]) {
+    for (let j = 0; j < 12; ++j) {
+      const a = (j * Math.PI) / 6,
+        b = a + Math.PI / 6
+      line(
+        centre + 0.327 * Math.cos(a),
+        0.347 + 0.327 * Math.sin(a),
+        centre + 0.327 * Math.cos(b),
+        0.347 + 0.327 * Math.sin(b),
+        0.042,
+        iron
+      )
+    }
+  }
+  line(-0.533, 0.347, -0.152, 0.858, 0.036, tint)
+  line(-0.533, 0.347, 0.012, 0.294, 0.036, tint)
+  line(-0.214, 0.961, 0.012, 0.294, 0.04, tint)
+  line(0.012, 0.294, 0.366, 0.751, 0.044, tint)
+  line(-0.152, 0.819, 0.344, 0.839, 0.043, tint)
+  line(0.533, 0.347, 0.294, 1.012, 0.036, tint)
+  line(-0.307, 0.97, -0.086, 0.97, 0.062, iron)
+  line(0.218, 1.018, 0.411, 1.018, 0.042, iron)
+}
+
+function cyclePark(k: Kit, w: number) {
+  // The red cycle track meets the outline at the left half of this bay.
+  // The blue-framed shop is visible beyond the parking stands in the
+  // June–July 2008 Cambridge Cycling Campaign newsletter.
+  const foot = sill(k, 4.281)
+  k.box(w / 2, 1.511, -3.141, w, 4.026, 0.361, 'plaster:#817c6c')
+  k.box(w / 2, 3.345, -1.723, w, 0.413, 3.281, concrete)
+  for (const x of [0.552, 6.648, w - 0.452]) k.box(x, 1.37, -1.55, 0.943, 3.94, 3.02, plinth)
+  k.box(3.85, 2.908, -0.128, 5.733, 0.46, 0.212, blue)
+  k.sign(3.85, 2.911, -0.008, 4.51, 0.386, 'Cycle Park', '#20396a', '#ffffff', 0, {
+    font: 'Arial,sans-serif',
+    weight: 500,
+    border: false,
+    height: 0.844,
+  })
+  // Face the front row of Sheffield stands onto the cycle lane so they
+  // mark the existing solid edge. The shop display stays behind them.
+  for (const x of [1.683, 2.963, 4.243, 5.523]) {
+    k.box(x, foot + 0.806, -0.226, 1.112, 0.054, 0.055, zinc)
+    for (const u of [-0.532, 0.532]) k.box(x + u, foot + 0.327, -0.226, 0.055, 0.958, 0.055, zinc)
+    k.box(x, 3.113, -1.67, 0.18, 0.058, 1.708, '!#fff8d1')
+  }
+  k.at(2.743, foot + 0.026, -0.469, 0.236, () => bicycle(k, 'enamel:#315969'))
+  const x = 9.018
+  k.box(x, 1.664, -0.902, 4.261, 3.062, 0.136, 'plaster:#b1b2aa')
+  k.box(x, foot - 0.094, -0.424, 4.23, 0.694, 0.797, blue)
+  k.at(x, foot + 0.254, -0.521, -0.136, () => bicycle(k, 'enamel:#b53529'))
+  k.box(x, 1.699, 0.008, 4.06, 2.666, 0.018, 'plateGlass:#a1bbc1')
+  for (const p of [-1.951, -0.832, 0.853, 1.951]) k.box(x + p, 1.626, 0.052, 0.105, 2.95, 0.102, blue)
+  k.box(x, 2.944, 0.079, 4.198, 0.425, 0.188, blue)
+  k.box(x, foot + 0.193, 0.041, 4.201, 0.138, 0.172, blue)
+}
+
+function link(k: Kit, p: Vec2[]) {
+  along(k, p[9], p[7], (w) => cyclePark(k, w))
+  const pier: Vec2 = [-12.047, -4.674]
+  const join: Vec2 = [-0.086, -3.074]
+  storey(k, [p[10], pier, join, [-0.175, -7.92], [-16.937, -7.62]], 7.076, 8.216, buff)
+  along(k, p[10], pier, (w) => {
+    k.box(w / 2, 5.533, -1.138, w, 3.482, 2.297, buff)
+    k.box(w / 2, 17.158, 0, w + 0.144, 0.147, 0.188, zinc)
+  })
+  along(k, pier, join, (w) => {
+    const pitch = w / 2
+    for (let i = 0; i < 2; ++i) {
+      const x = pitch * i
+      k.box(x + 0.613, 9.607, -1.471, 1.248, 11.652, 3.166, buff)
+      k.at(x + 1.231, 0, 0, 0, () => {
+        louvres(k, pitch - 1.23, 7.438, 15.387, 0.028, 'enamel:#9dbdc2', 'metal:#89a3ac')
+        for (const y of [7.53, 12.094, 15.395])
+          k.box((pitch - 1.23) / 2, y, 0.125, pitch - 1.23, 0.103, 0.248, graphite)
+        k.box((pitch - 1.23) / 2, 5.469, -1.187, pitch - 1.23, 3.289, 0.176, glass)
+      })
+    }
+    k.box(w / 2, 17.158, 0, w + 0.091, 0.154, 0.196, zinc)
+  })
+  storey(k, [p[9], p[8], p[7], [-0.16, -6.98], [-11.01, -7.42]], 7.111, 7.513, zinc)
+}
+
+export default {
+  id,
+  name: 'Fisher Square rotunda and cycle park',
+  view: [178.501, -41.054, 186.914, -35.216, 5.854],
+  mass(k, b) {
+    // One structural level for the 100 m gallery. The two footprint
+    // medians differ by 38 cm where the ground rises into Fisher Square.
+    const delta = k.scope === 'district' ? buildingLevel(parking) - buildingLevel(id) : 0
+    k.at(0, delta, 0, 0, () =>
+      cornExchange(k, b.points, 7, 5, (p) => {
+        corner(k, p)
+        link(k, p)
+      })
+    )
+    return true
+  },
+} satisfies BuildingDetail
