@@ -21,6 +21,9 @@ import type { StreetStudy } from '../streetStudies'
 // door colours except the red one of 133, and all windows at the rear. Doors without
 // a photograph stand on the side of the rooms behind, away from the chimney.
 
+/** Board fences round the gardens, which meet those of the next street half way. Their lines are estimates. */
+const plot = (deep: number): HomeChange['yard'] => ({ deep, kind: 'fence', gate: 'none' })
+
 const sooty = 'gault:#8d7f63',
   brown = 'gault:#998a6b',
   stock = 'gault:#a5946f',
@@ -269,6 +272,7 @@ export default {
       ...bayed,
       ...west,
       depth: 7.6,
+      yard: plot(19),
       eaves: 5.45,
       ridge: 7.7,
       wall: pale,
@@ -376,6 +380,7 @@ export default {
       ...bayed,
       ...east,
       depth: 6.55,
+      yard: plot(17.8),
       eaves: 5.4,
       ridge: 7.5,
       wall: stock,
@@ -453,6 +458,7 @@ export default {
       ...row,
       ...east,
       depth: 7.2,
+      yard: plot(18.4),
       eaves: 4.95,
       ridge: 7.3,
       wall: brown,

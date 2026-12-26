@@ -119,6 +119,7 @@ const wetenhall = frame([1929.8, 428.8], [1815.6, 398.2])
  * wall behind 58 and to the fence behind 56.
  */
 export const aprons: [Vec2, Vec2, Vec2, Vec2][] = [
+  [wetenhall(3.6, -3.1), wetenhall(6.1, -3.1), wetenhall(6.1, -6.08), wetenhall(3.6, -6.12)],
   [wetenhall(6.1, -4.41), wetenhall(10.75, -4.41), wetenhall(10.75, -5.62), wetenhall(6.1, -6.08)],
   [wetenhall(10.75, -4.41), wetenhall(22, -4.41), wetenhall(22, -4.66), wetenhall(10.75, -5.62)],
   [philip(17.35, -4.41), philip(24.5, -4.41), philip(24.5, -4.6), philip(17.35, -4.52)],
@@ -202,6 +203,8 @@ export const yard = {
 }
 /** Boards behind 56, and the yard of 93 along Wetenhall Road. */
 export const boards: Line = ['56', philip(19.4, 5.96), philip(24, 5.76), 1.8]
+/** Boards from the wall behind 58 to the end wall of Jubilee Terrace. An estimate. */
+export const close: Line = ['58-close', philip(24.55, -4.58), [1929.1, 519.7], 1.8]
 export const brick: Line = ['93', street(6.6, 10.25), street(6.6, 21.4), 1.75]
 
 const square = ([x, z]: Vec2, half: number): [Vec2, Vec2, Vec2, Vec2] => [
@@ -214,7 +217,7 @@ export default {
   bounds: [1882, 425, 1933, 559],
   ways: ['w43868212', 'w4678144'],
   walls: [
-    ...[...gates, yard.pier, yard.boards, yard.wall, boards, brick].map(
+    ...[...gates, yard.pier, yard.boards, yard.wall, boards, close, brick].map(
       ([name, from, to, high]): [string, Vec2[], number, number] => [
         name,
         [from, to],

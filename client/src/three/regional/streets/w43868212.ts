@@ -23,6 +23,9 @@ import type { StreetStudy } from '../streetStudies'
 // behind. House numbers in the long outlines come from counting both. The seventeen
 // homes of the long row are drawn equally wide.
 
+/** Board fences round the gardens, which meet those of the next street half way. Their lines are estimates. */
+const plot = (deep: number): HomeChange['yard'] => ({ deep, kind: 'fence', gate: 'none' })
+
 const sooty = 'gault:#766b55',
   brown = 'gault:#94866a',
   stock = 'gault:#a08f6c',
@@ -106,6 +109,7 @@ export default {
     {
       ...east,
       depth: 7.8,
+      yard: plot(18.7),
       eaves: 5.2,
       ridge: 7.45,
       wall: brown,
@@ -192,6 +196,8 @@ export default {
                 arch: 'scalloped',
                 reveals: black,
                 splay: { size: 1.1, ground: true, window: true, parapet: 0.8 },
+                // Its walls are in places/plans/sedgwickMiddle.ts.
+                yard: false,
                 panes: [1, 1],
                 sill: '#26272a',
                 plinth: 'render:#2b2b2d',
@@ -226,6 +232,7 @@ export default {
     {
       ...east,
       depth: 7.75,
+      yard: plot(17.8),
       eaves: 5.25,
       ridge: 7.75,
       wall: pale,
@@ -246,6 +253,8 @@ export default {
             doorStyle: 'none',
             paint: '#e9e8e3',
             stack: 'none',
+            // The fence behind it is in places/plans/sedgwickMiddle.ts, as is the wall of 93.
+            yard: false,
             lower: [[0.5, 1.35, 2]],
             upperWindows: [
               [0.27, 0.8, 1],
@@ -296,6 +305,7 @@ export default {
     {
       ...east,
       depth: 7.75,
+      yard: plot(17.8),
       eaves: 5.35,
       ridge: 7.85,
       wall: warm,
@@ -322,6 +332,7 @@ export default {
     {
       ...east,
       depth: 7.7,
+      yard: plot(17.8),
       eaves: 5.3,
       ridge: 7.8,
       wall: stock,
@@ -339,6 +350,7 @@ export default {
     {
       ...west,
       depth: 7.5,
+      yard: plot(18),
       eaves: 5.35,
       ridge: 7.75,
       wall: stock,
@@ -382,6 +394,7 @@ export default {
     {
       ...west,
       depth: 7.8,
+      yard: plot(18),
       eaves: 5.45,
       ridge: 8.4,
       wall: stock,
@@ -411,6 +424,7 @@ export default {
     {
       ...west,
       depth: 7.8,
+      yard: plot(18),
       eaves: 5.3,
       ridge: 7.95,
       wall: brown,
@@ -436,6 +450,8 @@ export default {
     {
       ...west,
       depth: 7.3,
+      // The place paves up to the walls.
+      garden: 'none',
       eaves: 5.4,
       ridge: 7.9,
       wall: stock,

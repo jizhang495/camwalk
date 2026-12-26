@@ -170,6 +170,13 @@ export const apron: Vec2[] = [
   [1974.5, 531.3],
   [1964.1, 528],
 ]
+/** And between the yard wall behind it and the pavement. */
+export const apronBack: Vec2[] = [
+  [1971.6, 529.35],
+  [1982.8, 533.7],
+  [1982.4, 534.8],
+  [1971.2, 530.45],
+]
 export const bollards: Vec2[] = [on(7.75, 3.25).at, on(7.8, 4.75).at, on(7.7, 6.6).at]
 export const sign: Vec2 = on(8.3, 3).at
 export const pole: Vec2 = on(114.8, 4.45).at
@@ -204,7 +211,7 @@ const square = ([x, z]: Vec2, half: number): [Vec2, Vec2, Vec2, Vec2] => [
   [x - half, z + half],
 ]
 export default {
-  bounds: [1955, 393, 2016, 533],
+  bounds: [1955, 393, 2016, 536],
   ways: ['w23794291'],
   walls: [
     ...gates.map(([name, from, to, high]): [string, Vec2[], number, number] => [

@@ -1,3 +1,4 @@
+import type { HomeChange } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // Catharine Street, north end: 127 to 165 on the west side, 126A to 164 on the
@@ -18,6 +19,9 @@ import type { StreetStudy } from '../streetStudies'
 //   gable of 154 behind the trees
 // Estimated: 126A to 126D, the windows and finishes of 154 to 165, every colour of
 // a door from 127 to 145, and the box on 145, which stood in scaffolding in 2020.
+/** Board fences round the gardens, which meet those of the next street half way. Their lines are estimates. */
+const plot = (deep: number): HomeChange['yard'] => ({ deep, kind: 'fence', gate: 'none' })
+
 const white = 'render:#efede6'
 const pale = 'gault:#c5b892',
   brown = 'gault:#a39678',
@@ -139,6 +143,7 @@ export default {
       eaves: 5.4,
       ridge: 7.75,
       depth: 7.2,
+      yard: plot(18.4),
       bandAt: [0.8, 2.6, 3.4, 4.85],
       heads: [2.55, 4.83],
       tall: [1.68, 1.35],
@@ -170,6 +175,7 @@ export default {
       eaves: 5.6,
       ridge: 8,
       depth: 7.2,
+      yard: plot(17.8),
       rear: false,
       bandAt: [0.86, 2.68, 3.52, 5.05],
       heads: [2.62, 5.02],
@@ -197,6 +203,7 @@ export default {
       eaves: 5.2,
       ridge: 7.75,
       depth: 8,
+      yard: plot(19),
       wall: 'gault:#b3a27a',
       sides: 'gault:#a3936f',
       gutter: '#26282a',
@@ -240,6 +247,7 @@ export default {
       eaves: 5.45,
       ridge: 8.2,
       depth: 6.95,
+      yard: plot(19.8),
       homes: [
         [
           'w430813393',
@@ -262,6 +270,7 @@ export default {
       eaves: 5.3,
       ridge: 7.82,
       depth: 6.95,
+      yard: plot(19.8),
       homes: [
         [
           'w430813450',
@@ -315,6 +324,7 @@ export default {
       eaves: 5.42,
       ridge: 7.97,
       depth: 6.95,
+      yard: plot(19.8),
       homes: [
         [
           'w430813437',
@@ -375,6 +385,7 @@ export default {
       eaves: 5.1,
       ridge: 7.7,
       depth: 7.4,
+      yard: plot(15),
       homes: [
         [
           'w133643312',
@@ -451,6 +462,7 @@ export default {
       eaves: 5.05,
       ridge: 7.75,
       depth: 6.9,
+      yard: plot(13.4),
       homes: [
         ['w430376271', 'R', { paint: '#e9e8e3', garden: 'hedge', outrigger: kitchen(4.4, 'right', 3) }],
         [

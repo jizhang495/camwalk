@@ -5,6 +5,7 @@ import { absolute, rigid, terrain, type Kit } from '../../kit'
 import { foliage, leafyShrub } from '../../plants'
 import { length, yawOf } from '../../streetPlan'
 import { broadTree } from '../castleEndTrees'
+import { front, shopDoor, shopGround, shopRoof, upperCorner } from '../catharineShops'
 import { coat, face, flat, panel, shaded, sheet, type Coat, type Point } from '../homeFinish'
 import { homePlans, toWorld, type HomePlan } from '../homePlan'
 import { kerbside, walk, type Kerbside } from '../kerbside'
@@ -15,6 +16,7 @@ import { roadSection } from '../roadSection'
 import { strip } from '../ruralParts'
 import {
   apron,
+  apronBack,
   bays,
   bed,
   bins,
@@ -96,42 +98,11 @@ function along(
 /** Height of the pavement over the ground, as in kerbside.ts. */
 const pavement = (r: number) => (r < 2.95 ? 0.018 : 0.03 + (0.036 * (r - 2.95)) / 1.48)
 
-/** Work on the front of a home: X from its left end, Z out over the pavement. */
-function front(k: Kit, id: string, paint: (plan: HomePlan) => void, index = 0) {
-  const plan = homePlans.get(id)![index]
-  const { frame, datum } = plan
-  rigid(k, datum, () => k.at(frame.x, 0, frame.z, Math.atan2(-frame.dz, frame.dx), () => paint(plan)))
-}
-
 const lead = coat('zinc:#777d84'),
   cream = coat('render:#ebe1b6'),
   timber = flat(white),
   glass = 'glass:#2b3640'
 const metres = (points: Point[]) => points.map(([x, y, z]): Vec2 => [x + z, y])
-
-/** Lead roof, fascia and brackets over a shop front from one end to the other. */
-function shopRoof(k: Kit, x0: number, x1: number, brackets: number[], over = 0) {
-  const [wall, lip] = [3.32, 3.04],
-    out = 0.42
-  const top: Point[] = [
-    [x0, lip, out],
-    [x1 + over, lip, out],
-    [x1, wall, 0.01],
-    [x0, wall, 0.01],
-  ]
-  face(k, top, lead, metres(top))
-  const w = x1 + over - x0,
-    mid = (x0 + x1 + over) / 2
-  k.box(mid, lip - 0.03, out - 0.03, w, 0.1, 0.08, white)
-  k.box(mid, lip - 0.09, out / 2, w, 0.03, out - 0.02, '#dedcd3')
-  k.box((x0 + x1) / 2, 2.83, 0.05, x1 - x0, 0.32, 0.09, white)
-  // Small teeth under the soffit.
-  for (let x = x0 + 0.15; x < x1 - 0.05; x += 0.3) k.box(x, 2.95, 0.13, 0.13, 0.06, 0.07, white)
-  for (const x of brackets) {
-    k.box(x, 2.78, 0.13, 0.13, 0.36, 0.16, white)
-    k.box(x, 2.9, 0.25, 0.12, 0.14, 0.28, white)
-  }
-}
 
 /** White timber window that stands out from a wall, with slanting sides. The roof is lead. */
 function oriel(
@@ -215,35 +186,18 @@ function plinth(k: Kit, x: number, w: number, top: number, out: number, paint: C
   })
 }
 
-/** White door with two tall panes, a letter box in the middle and a light over it. */
-function cornerDoor(k: Kit, x: number, y: number) {
-  const w = 1,
-    top = 2.62 - y
-  k.at(x, y, 0, 0, () => {
-    k.box(0, -0.06, 0.06, w + 0.08, 0.12, 0.17, '#a9a397')
-    sheet(k, -w / 2, w / 2, 0, top, 0.012, white)
-    for (const s of [-1, 1]) k.box(s * (w / 2 - 0.035), top / 2, 0.03, 0.07, top, 0.06, white)
-    for (const h of [2.03, top - 0.03]) k.box(0, h, 0.03, w - 0.1, 0.06, 0.06, white)
-    sheet(k, -0.42, 0.42, 2.07, top - 0.06, 0.018, glass)
-    k.box(0, 1, 0.018, 0.84, 1.98, 0.02, '#e6e6e2')
-    for (const s of [-1, 1]) {
-      sheet(k, s * 0.195 - 0.135, s * 0.195 + 0.135, 0.98, 1.88, 0.031, glass)
-      sheet(k, s * 0.195 - 0.135, s * 0.195 + 0.135, 0.18, 0.72, 0.031, '#dadad5')
-    }
-    k.box(0, 0.85, 0.034, 0.26, 0.05, 0.01, 'metal:#a8935a')
-    k.box(-0.35, 1, 0.045, 0.04, 0.12, 0.04, 'metal:#a8935a')
-  })
-}
-
 /** 66 on the corner and 68 beside it, both once shops. */
 function shops(k: Kit) {
+  shopGround(k, 'w133636159', 14, walk, 0.04)
   front(k, 'w133636159', ({ wide }) => shopRoof(k, 0, wide, [0.22, 2.75, wide - 0.2]), 13)
   front(
     k,
     'w133636159',
-    ({ wide, depth, datum }) => {
-      shopRoof(k, 0, wide, [0.2, 2.78, wide - 0.12], 0.42)
-      cornerDoor(k, 3.68, k.ground(3.68, 0.2) - datum + 0.05)
+    (plan) => {
+      const { wide, depth } = plan
+      upperCorner(k, plan, 2.98, 'gault:#b7a274')
+      shopRoof(k, 0, wide, [0.2, 2.78, wide - 0.12], [0, 0.42])
+      shopDoor(k, plan, true)
       k.box(3.72, 3.52, 0.02, 1.14, 0.19, 0.03, '#f0efea')
       k.sign(3.72, 3.52, 0.037, 1.1, 0.16, 'CATHARINE STREET', '#f0efea', '#24272a', 0, {
         border: false,
@@ -445,7 +399,10 @@ const place: Place = {
     }
     shops(k)
     // The pavement of St Philip's Road reaches the end wall of 66.
-    terrain(k, () => k.convexGround(apron, 0.025, walk))
+    terrain(k, () => {
+      k.convexGround(apron, 0.025, walk)
+      k.convexGround(apronBack, 0.025, walk)
+    })
     yield
     planter(k)
     broadTree(k, {

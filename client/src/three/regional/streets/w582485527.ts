@@ -25,6 +25,9 @@ import type { StreetStudy } from '../streetStudies'
 // without a photograph follow the chimneys and rear rooms. House numbers inside
 // the long outlines come from counting both.
 
+/** Board fences round the gardens, which meet those of the next street half way. Their lines are estimates. */
+const plot = (deep: number): HomeChange['yard'] => ({ deep, kind: 'fence', gate: 'none' })
+
 const sooty = 'gault:#8d7f63',
   stock = 'gault:#a08f6c',
   warm = 'gault:#ab996f',
@@ -93,6 +96,7 @@ export default {
     {
       ...west,
       depth: 7.9,
+      yard: plot(18.4),
       eaves: 5.4,
       ridge: 7.3,
       wall: stock,
@@ -126,6 +130,7 @@ export default {
     {
       ...west,
       depth: 8.25,
+      yard: plot(18.4),
       eaves: 5.2,
       ridge: 7.75,
       wall: clean,
@@ -198,6 +203,7 @@ export default {
     {
       ...west,
       depth: 7.55,
+      yard: plot(18.4),
       eaves: 5.4,
       ridge: 7.6,
       wall: warm,
@@ -251,6 +257,7 @@ export default {
     {
       ...west,
       depth: 7.4,
+      yard: plot(18.6),
       eaves: 5.5,
       ridge: 7.7,
       wall: clean,
@@ -294,6 +301,7 @@ export default {
     {
       ...west,
       depth: 7.3,
+      yard: plot(18.7),
       eaves: 5.25,
       ridge: 7.6,
       wall: stock,
@@ -319,6 +327,7 @@ export default {
     {
       ...west,
       depth: 7.45,
+      yard: plot(18.6),
       eaves: 5.4,
       ridge: 8,
       wall: clean,
@@ -345,6 +354,7 @@ export default {
     {
       ...west,
       depth: 7.95,
+      yard: plot(17.9),
       eaves: 5.15,
       ridge: 7.6,
       heads: [2.3, 4.75],
@@ -442,6 +452,7 @@ export default {
     {
       ...east,
       depth: 7.5,
+      yard: plot(9.5),
       eaves: 5.3,
       ridge: 7.7,
       wall: sooty,
@@ -488,6 +499,7 @@ export default {
     {
       ...east,
       depth: 6.9,
+      yard: plot(11),
       eaves: 5.35,
       ridge: 7.6,
       wall: stock,
@@ -528,6 +540,7 @@ export default {
     {
       ...east,
       depth: 6.6,
+      yard: plot(12),
       eaves: 5.5,
       ridge: 7.5,
       wall: stock,
@@ -551,6 +564,7 @@ export default {
     {
       ...east,
       depth: 7,
+      yard: plot(16),
       eaves: 5.55,
       ridge: 7.85,
       wall: stock,
@@ -593,6 +607,7 @@ export default {
       ...east,
       edge: 4,
       depth: 7.4,
+      yard: plot(19.8),
       eaves: 5.05,
       ridge: 7.6,
       heads: [2.32, 4.68],
@@ -606,22 +621,35 @@ export default {
           {
             at: [4.55, 9.75, 13.35, 17.8, 22.25, 26.7, 31.15, 35.6, 40.05, 44.5, 48.95, 53.4],
             each: {
+              // White timber and boards below and bricks above. The corner is cut off below the first
+              // floor only: the kit leaves both floors open, and places/catharineSouth.ts adds the
+              // bricks over it, the lead roof and the door.
               0: {
-                wall: warm,
+                wall: 'render:#e9e7e0',
+                upper: warm,
+                split: 2.86,
+                splay: { size: 1.2, door: true, parapet: -0.15 },
                 doorStyle: 'none',
-                lower: [],
-                shop: { paint: '#eeece6', fascia: '#e9e7e0', door: 'left', stall: 0.8, high: 2.75, round: 2.6 },
-                upperWindows: [[0.52, 1.05, 1]],
+                paint: '#7d8a99',
+                frame: '#efeee9',
+                glazing: 'top',
+                lintel: 'render:#e9e7e0',
+                upperLintel: white,
+                lower: [[0.66, 1.75, 3]],
+                upperWindows: [[0.58, 1.05, 1]],
                 roofLights: [0.4, 0.72],
                 loft: ['lights', 'box'],
                 rear: [3.3, 5, 'lean'],
+                yard: { deep: 14, kind: 'wall', gate: 'none' },
+                gardenWall: stock,
+                allHeads: true,
                 walls: {
                   left: {
-                    door: 0.5,
-                    lower: [],
+                    door: 0.53,
+                    lower: [[0.83, 1.5, 3]],
                     upper: [
-                      [0.42, 0.84, 1],
-                      [0.79, 0.84, 1],
+                      [0.34, 0.84, 1],
+                      [0.77, 0.84, 1],
                     ],
                   },
                 },

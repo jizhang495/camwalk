@@ -55,6 +55,14 @@ export const bollards: Vec2[] = [
   [1952.5, 531.45],
 ]
 export const kerb = 0.13
+/** Metres cut off the corner of 64 below its first floor, as in streets/w582485527.ts. */
+export const corner64 = 1.2
+export const beside64: Vec2[] = [
+  [1959.9, 536.6],
+  [1980.1, 544.5],
+  [1980.55, 543.35],
+  [1960.35, 535.4],
+]
 
 const square = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
   [x - r, z - r],
@@ -63,7 +71,7 @@ const square = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
   [x - r, z + r],
 ]
 export default {
-  bounds: [1884, 527, 1962, 712],
+  bounds: [1884, 527, 1982, 712],
   trees: [[1949.3, 530.45, 7.6, 4.6]],
   walls: [['yard-fence', fence, 0.08, 0.9]],
   solids: [

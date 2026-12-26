@@ -4,12 +4,17 @@ import { rigid, terrain, type Kit } from '../../kit'
 import { foliage, leafyShrub } from '../../plants'
 import { climber } from '../defrevilleParts'
 import { arrow, cycle } from '../madingleyFurniture'
+import { front, shopDoor, shopGround, shopRoof, upperCorner } from '../catharineShops'
+import { coat, panel } from '../homeFinish'
+import { alongEdge } from '../homeRoof'
 import type { Place } from '../placePainters'
 import { along, pave, shrub } from '../placeParts'
 import { roadSection } from '../roadSection'
 import {
   bed,
+  beside64,
   bollards,
+  corner64,
   fence,
   kerb,
   lamps,
@@ -360,6 +365,33 @@ function ivy(k: Kit) {
   )
 }
 
+/** Front of 64, once a shop: lead roof, white door in the cut corner, and the bricks above and behind it. */
+function shop(k: Kit) {
+  const brick = 'gault:#ab996f'
+  shopGround(k, 'w133636150', 0, 'asphalt:#aaa6a0', 0.036)
+  // From the end wall and the yard behind it to the pavement of St Philip's Road.
+  pave(k, beside64, 0.025, 'asphalt:#aaa6a0')
+  front(k, 'w133636150', (plan) => {
+    const { wide } = plan
+    upperCorner(k, plan, 2.86, brick)
+    shopRoof(k, 0, wide, [0.14, wide - 0.12], [0.42, 0], [3.12, 2.94])
+    shopDoor(k, plan, false)
+    // Along St Philip's Road, from the back to the corner. The bricks begin behind the window.
+    const wall = plan.main.edges.find((e) => e.face === 'left')!
+    alongEdge(k, wall.p, [0, 0], (long) => {
+      const shop = long - 3.35,
+        door = 0.53 * (long - corner64)
+      k.at(shop, 0, 0, 0, () => shopRoof(k, 0, 3.35, [0.1], [0, 0], [3.12, 2.94]))
+      for (const [a, b, low] of [
+        [0, door - 0.6, -0.3],
+        [door + 0.6, shop, -0.3],
+        [door - 0.6, door + 0.6, 2.6],
+      ])
+        panel(k, a, b, low, 2.87, 0.014, coat(brick))
+    })
+  })
+}
+
 const place: Place = {
   *paint(k) {
     terrain(k, () => markings(k))
@@ -377,6 +409,8 @@ const place: Place = {
     posts(k)
     yield
     ivy(k)
+    yield
+    shop(k)
   },
 }
 export default place

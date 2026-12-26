@@ -16,6 +16,7 @@ import {
   bays,
   bed,
   boards,
+  close,
   bollards,
   brick,
   cars,
@@ -465,6 +466,7 @@ function boundaries(k: Kit) {
   boardFence(k, [yard.boards[1], yard.boards[2]], yard.boards[3], '#232527')
   gardenWall(k, [yard.wall[1], yard.wall[2]], yard.wall[3], 'stock:#e6cf9e', '#a49a86', 0.22)
   boardFence(k, [boards[1], boards[2]], boards[3], '#6d5848')
+  boardFence(k, [close[1], close[2]], close[3], '#695a49')
   gardenWall(k, [brick[1], brick[2]], brick[3], 'stock:#e2cda0', '#8f8877', 0.22)
 }
 

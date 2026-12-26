@@ -1,3 +1,4 @@
+import type { HomeChange } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // Catharine Street from St Philip's Road northwards: 75 to 125 on the west side
@@ -19,6 +20,9 @@ import type { StreetStudy } from '../streetStudies'
 // 75 to 95A, 111 to 125, 70 to 94 or 122 to 126 near enough. Their doors stand on
 // the side of the deeper rooms at the back and away from the chimney, as on every
 // front in the photographs.
+/** Board fences round the gardens, which meet those of the next street half way. Their lines are estimates. */
+const plot = (deep: number): HomeChange['yard'] => ({ deep, kind: 'fence', gate: 'none' })
+
 const white = 'render:#e9e7df'
 const sooty = 'gault:#8f7f62',
   brown = 'gault:#a08f6c',
@@ -71,6 +75,7 @@ export default {
       eaves: 5.25,
       ridge: 7.6,
       depth: 7.5,
+      yard: plot(18.8),
       homes: [
         ['w133643314', 'R', { stack: 'none', paint: '#26384d', outrigger: across(2.4) }],
         ['w430813514', 'L', { paint: '#7c2528', wall: sooty, outrigger: { two: 2.2 } }],
@@ -108,6 +113,7 @@ export default {
       eaves: 5.25,
       ridge: 7.7,
       depth: 7.6,
+      yard: plot(18.7),
       homes: [
         ['w133643318', 'L', { paint: '#5d7484', outrigger: across(2.5) }],
         ['w430813535', 'R', { wall: yellow, paint: '#1e2023', outrigger: { two: 2.3 } }],
@@ -136,6 +142,7 @@ export default {
       eaves: 5.7,
       ridge: 8.1,
       depth: 8.6,
+      yard: plot(17.8),
       garden: 'paved',
       homes: [
         ['w133643324', 'R'],
@@ -150,6 +157,7 @@ export default {
       eaves: 5.8,
       ridge: 8.2,
       depth: 7.6,
+      yard: plot(18.8),
       overhang: 0.3,
       band: red,
       bandAt: [1.02, 2.72, 2.95],
@@ -208,6 +216,7 @@ export default {
       eaves: 5.25,
       ridge: 7.6,
       depth: 8.3,
+      yard: plot(18.6),
       wall: 'gault:#c0ad80',
       lintel: 'gault:#b5a174',
       arch: 'gauged',
@@ -224,6 +233,7 @@ export default {
       eaves: 5.2,
       ridge: 7.45,
       depth: 7,
+      yard: plot(18.7),
       homes: [
         [
           'w133643333',
@@ -247,6 +257,7 @@ export default {
       eaves: 5.6,
       ridge: 7.85,
       depth: 7.5,
+      yard: plot(18.7),
       heads: [2.45, 5.15],
       homes: [
         [
@@ -365,9 +376,12 @@ export default {
                   { side: 'right', two: 3.8 },
                 ],
               },
-              // The place draws its door, which really stands in the corner cut
-              // off below the first floor.
+              // The corner is cut off below the first floor only. The kit leaves both floors
+              // open, and places/catharineStreet.ts adds the bricks above and the shop door.
               14: {
+                splay: { size: 1.2, door: true, parapet: -0.15 },
+                yard: { deep: 12, kind: 'wall', gate: 'none' },
+                gardenWall: brown,
                 wall: 'render:#ebe1b6',
                 upper: 'gault:#b7a274',
                 split: 2.98,
@@ -586,6 +600,7 @@ export default {
       eaves: 5.2,
       ridge: 7.9,
       depth: 8,
+      yard: plot(19.2),
       homes: [
         [
           'w133636144',
