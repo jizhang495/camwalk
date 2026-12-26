@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "I Staircase, Downing College",
+      "address": "Downing College, Regent Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Downing_College_-_I_staircase.jpg",
+      "windows": "The wub, 14 March 2024. Four Ionic columns shelter two pairs of sashes around a wreath, lantern and tablets. Stone pedestals divide the steps. The pediment has a pierced round ornament. The same photographer’s view on 7 September 2013 shows the first bays of the return."
+    },
+    {
+      "name": "I Staircase facing the Quadrangle",
+      "source": "https://commons.wikimedia.org/wiki/File:Downing_College,_Cambridge,_England_-_IMG_0610.JPG",
+      "windows": "25 June 2011. Three tiers of white sashes, short groups of balusters and the round-headed opening beside J. The 2012 visitor plan identifies the portico between H and the north-west corner."
+    }
+  ],
+  "issues": [
+    "The portico depth and decorative motifs are approximated within the mapped footprint. The western roof pitch uses the 11.5 m ridge estimate and high western strip from the December 2019 Environment Agency lidar survey. The stair treatment follows neighbouring J, with spacing adjusted to the mapped entrance and existing steps.",
+    "The Kenny Court elevation, north end, stack positions and rear service door are estimated. The college accommodation FAQ places a laundry behind I but the door use is unconfirmed.",
+    "The private path w134800846 turns through the solid outline at 359.37, 339.89. Closed iron leaves represent that obstruction at each face of the turn. The gate design, vault and north entrance are estimates. The existing approach from the north stays open."
+  ],
+  "lastVerified": "2026-12-26"
+}
