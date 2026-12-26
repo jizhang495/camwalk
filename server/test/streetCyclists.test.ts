@@ -4,10 +4,12 @@ import { test } from 'node:test'
 import * as T from 'three'
 import { bridgeSection, camDeckHeight, terrainHeight } from '@camwalk/shared'
 import { region } from '../../client/src/geo/region'
-import { nearest, streetAxes, streetClear } from '../../client/src/three/streetPlan'
+import { nearest, roadWidth, streetAxes, streetClear } from '../../client/src/three/streetPlan'
 import { roadSection } from '../../client/src/three/regional/roadSection'
-import { walkHeight } from '../../client/src/three/walkHeight'
+import { pavementLift } from '../../client/src/three/pavementHeight'
+import { roadDeckHeight, walkHeight } from '../../client/src/three/walkHeight'
 import { cycleRoutes, cycleTraffic } from '../../client/src/three/life/cycleRoutes'
+import { cycleWays } from '../../client/src/three/life/cycleWays'
 import { bicycles } from '../../client/src/three/life/Cyclists'
 import { streetCast } from '../../client/src/three/life/districtRoster'
 import { listenToStreet } from '../../client/src/three/life/sources'
@@ -15,6 +17,7 @@ import { onStreet } from '../../client/src/three/life/streetObserver'
 
 // A signed shared path and the crossing that continues a cycle route.
 const sharedPaths = new Set(['w501347257', 'w1127507076'])
+const beyond = new Set(cycleWays.map(({ name }) => name))
 
 test('Cycle tracks stay on public ways, return on the left and follow both faces of the raised deck', () => {
   const p = new T.Vector3(),
@@ -31,6 +34,7 @@ test('Cycle tracks stay on public ways, return on the left and follow both faces
       assert.notEqual(tags.access, 'private')
       assert.ok(!tags.oneway || tags.oneway === 'no')
     }
+    if (beyond.has(path.name)) continue // see the next test
     path.sample(-0.2, before)
     for (let m = 0; m < path.length; m += 0.2) {
       path.sample(m, p)
@@ -70,6 +74,104 @@ test('Cycle tracks stay on public ways, return on the left and follow both faces
   assert.equal(directions, 2)
   assert.equal(crests, 2)
   assert.ok(highRoad, 'Only bridges should impose the climbing speed limit')
+})
+
+test('Riders beyond the centre keep left on their own path, on the ground and clear of everything beside it', () => {
+  const [p, before, ahead, other] = Array.from({ length: 4 }, () => new T.Vector3())
+  const step = 0.25
+  const lanes: { name: string; bounds: T.Box3; points: T.Vector2[] }[] = []
+  for (const path of cycleRoutes()) {
+    // Two routes never meet, so no rider can pass through another.
+    const bounds = path.bounds.clone().expandByScalar(1)
+    const points = Array.from({ length: Math.ceil(path.length) }, (_, m) => {
+      path.sample(m, p)
+      return new T.Vector2(p.x, p.z)
+    })
+    if (beyond.has(path.name))
+      for (const lane of lanes)
+        if (lane.bounds.intersectsBox(bounds))
+          for (const a of points)
+            assert.ok(
+              lane.points.every((b) => a.distanceToSquared(b) > 1.4),
+              path.name + ' meets ' + lane.name
+            )
+    lanes.push({ name: path.name, bounds, points })
+    if (!beyond.has(path.name)) continue
+    const ways = path.ways.map((id) => region.roads.find((f) => f.id === id)!)
+    const floors: number[] = []
+    for (let m = -0.75; m < path.length + 0.75; m += step) {
+      path.sample(m, p)
+      floors.push(
+        roadDeckHeight(p.x, p.z, path.ids) ?? terrainHeight(p.x, p.z) + (pavementLift(p.x, p.z) || -0.017)
+      )
+    }
+    assert.ok(path.length / path.count > 50 && path.length / path.count < 100, path.name + ' riders')
+    // Cars beside the path or across it. A bridge has its own kerbs.
+    const { min, max } = path.bounds
+    const roads = region.roads.filter(
+      ({ tags, points }) =>
+        /^(primary|secondary|tertiary|unclassified|residential|living_street)$/.test(tags.highway) &&
+        !tags.bridge &&
+        points.some(([x, z]) => x > min.x - 200 && x < max.x + 200 && z > min.z - 200 && z < max.z + 200)
+    )
+    let crossing = 0
+    path.sample(-step, before)
+    for (let i = 0; i * step < path.length; i++) {
+      const m = i * step,
+        at = path.name + ' ' + m
+      path.sample(m, p)
+      // Both tyres have at least 25 cm of paving beside them.
+      const inside = Math.max(
+        ...ways.map((f) => {
+          const gaps = f.points.slice(1).map((b, j) => nearest(p.x, p.z, f.points[j], b))
+          return roadWidth(f) / 2 - Math.sqrt(Math.min(...gaps))
+        })
+      )
+      assert.ok(inside > 0.25, at + ' is off the path')
+      assert.ok(streetClear(p.x, p.z, 0.4, false, p.y), at + ' is blocked')
+      // Over a kerb the wheels rise or fall within 75 cm of it.
+      const near = floors.slice(i, i + 7)
+      assert.ok(p.y > Math.min(...near) - 0.01 && p.y < Math.max(...near) + 0.01, at + ' is off the ground')
+      assert.ok(Math.abs(p.y - before.y) < 0.035 && p.distanceTo(before) < step + 0.005, at + ' jumps')
+      const inRoad =
+        roadDeckHeight(p.x, p.z) === undefined &&
+        roads.some((f) =>
+          f.points.some((b, j) => j && nearest(p.x, p.z, f.points[j - 1], b) < (roadWidth(f) / 2) ** 2)
+        )
+      crossing = inRoad ? crossing + step : 0
+      assert.ok(crossing < 8, at + ' is in the road')
+      path.sample(m + 0.5, ahead)
+      path.sample(m - 0.5, other)
+      const heading = ahead.clone().sub(p).setY(0).normalize()
+      const turn = p.clone().sub(other).setY(0).angleTo(heading)
+      const v = path.speed(m, p, 0)
+      assert.ok(v >= 1.3 && (v ** 2 * turn) / 0.5 < 2.4, at + ' leans too far')
+      // Handlebars clear of the rails on a bridge.
+      const onDeck = (x: number, z: number) => roadDeckHeight(x, z, path.ids) !== undefined
+      if ([other, p, ahead].every(({ x, z }) => onDeck(x, z)))
+        for (const r of [-0.35, 0.35])
+          assert.ok(onDeck(p.x - heading.z * r, p.z + heading.x * r), at + ' touches a rail')
+      // The lane back is on the right.
+      if (i % 40 === 20 && m < path.length / 2 - 8 && m > 8) {
+        let gap = Infinity
+        for (let n = path.length / 2 + 4; n < path.length - 4; n += 0.5) {
+          path.sample(n, ahead)
+          if (ahead.distanceTo(p) < gap) gap = other.copy(ahead).distanceTo(p)
+        }
+        other.sub(p)
+        assert.ok(gap < 2.5 && other.z * heading.x - other.x * heading.z > 0.9, at + ' is on the right')
+      }
+      before.copy(p)
+    }
+  }
+})
+
+test('A path beyond the centre places its riders when someone first comes near', () => {
+  for (const { bounds, riders, advance } of cycleTraffic().slice(-cycleWays.length)) {
+    assert.ok(riders.every(({ pos }) => pos.lengthSq() === 0))
+    advance(1 / 60, bounds.getCenter(new T.Vector3()).setY(99), false)
+    for (const { pos, speed } of riders) assert.ok(bounds.containsPoint(pos) && speed > 1)
+  }
 })
 
 test('Riders use both red tracks of Eddington Avenue one way, with the road on their right', () => {
