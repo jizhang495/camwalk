@@ -83,7 +83,8 @@ export default {
     [0, 1, 83.8, 'lamp'],
     [0, 1, 22.6, 'lamp'],
     [0, 1, 102, 'pole'],
-    [0, -1, 37, 'pole'],
+    // Behind the wall of the campus. The place is measured in the photograph of 2018, to about 4 m.
+    [0, -1, 88, 'pole', 1.5],
   ],
   // On the south side only. The north side has double yellow lines.
   parking: [

@@ -4,12 +4,19 @@ import { terrainHeight, withinCity } from '@camwalk/shared'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import { Kit } from '../../client/src/three/kit'
+import { openGround } from '../../client/src/three/regional/estatePlan'
 import { parkedCar } from '../../client/src/three/regional/parking'
 import { parkedCars, burleighStands, parkingGuards } from '../../client/src/three/regional/parkingPlan'
-import { places, unraised } from '../../client/src/three/regional/places'
+import { placeGuards, places, unraised } from '../../client/src/three/regional/places'
 import { footWidth, localFootway, roadSection } from '../../client/src/three/regional/roadSection'
 import { backAt, kerbAt } from '../../client/src/three/regional/sturtonEdges'
-import { length, nearest, regionalFurniture, streetClear } from '../../client/src/three/streetPlan'
+import {
+  collisionRing,
+  length,
+  nearest,
+  regionalFurniture,
+  streetClear,
+} from '../../client/src/three/streetPlan'
 
 // Mapped outlines which cover a footway, with or without parked cars. The homes
 // beside Langham Road are drawn too far north, so w172791799 stands on the south
@@ -44,8 +51,8 @@ const onPavement = (way: string, side: number, x: number, z: number) =>
 // the fronts of 31 to 45 Suez Road up to 1 m too near the kerb. The same two homes on
 // Manhattan Drive and three rows of St Matthew's Gardens stand in the footway.
 // The poles of York Street stand on a footway which is 1.2 m wide on the map.
-// So do the poles and lamps of Young Street, where the lecture theatre and the old
-// school on the north side narrow the other footway.
+// So do the poles and lamps of Young Street, where the lecture theatre, the old
+// school and the railings on the north side narrow the other footway.
 // Geldart Street is drawn 1.4 m wider than it is, so the old wall at the Sturton Street
 // corner and the vicarage w52116758 stand in its south footway.
 // Somewhere across each of them there has to be room for a walker.
@@ -134,7 +141,8 @@ test('The parked rows keep both footways, through lanes and the Burleigh aisle o
           if (foot > 2) offsets.push(localFootway / 2)
           const across =
             side && (narrowed.has(id) || narrowedAt(x, z))
-              ? Array.from({ length: 29 }, (_, n) => 0.05 * (n + 1))
+              ? // On the pavement, and not through a gap in what stands behind it.
+                Array.from({ length: 29 }, (_, n) => 0.05 * (n + 1)).filter((off) => off + 0.33 < foot + 0.03)
               : []
           const open = (from: number[], r: number) =>
             from.some((off) => {
@@ -157,6 +165,53 @@ test('The parked rows keep both footways, through lanes and the Burleigh aisle o
   const aisle = region.roads.find((f) => f.id === 'w134757107')!
   for (const rack of burleighStands)
     for (const p of rack.points) assert.ok(nearest(...p, aisle.points[0], aisle.points[1]) > 2.04 ** 2)
+})
+
+test('No parked car stands in a building or in a place of its own', () => {
+  const ring = (points: Vec2[]) => ({
+    points,
+    west: Math.min(...points.map((p) => p[0])),
+    east: Math.max(...points.map((p) => p[0])),
+    north: Math.min(...points.map((p) => p[1])),
+    south: Math.max(...points.map((p) => p[1])),
+  })
+  // Where a mapped outline is wrong, or the ground under a building is open, the walls count.
+  const solid = [
+    ...region.buildings.flatMap((f) =>
+      (openGround.get(f)?.solid ?? [collisionRing(f)]).map((points) => ({ id: f.id, ...ring(points) }))
+    ),
+    ...placeGuards.map((f) => ({ id: f.id, ...ring(f.points) })),
+  ]
+  const within = ([x, z]: Vec2, points: Vec2[]) =>
+    points.reduce((odd, [a, b], i) => {
+      const [c, d] = points[(i + 1) % points.length]
+      return b > z !== d > z && x < ((c - a) * (z - b)) / (d - b) + a ? !odd : odd
+    }, false)
+  const crosses = (a: Vec2, b: Vec2, c: Vec2, d: Vec2) => {
+    const turn = (p: Vec2, q: Vec2, r: Vec2) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    return turn(a, b, c) * turn(a, b, d) < 0 && turn(c, d, a) * turn(c, d, b) < 0
+  }
+  for (const { way, centre, yaw, scale } of parkedCars) {
+    const [c, s] = [Math.cos(yaw), Math.sin(yaw)]
+    const car = ring(
+      [
+        [-0.88, -2.2],
+        [0.88, -2.2],
+        [0.88, 2.2],
+        [-0.88, 2.2],
+      ].map(([u, v]): Vec2 => [centre[0] + c * u + s * v * scale, centre[1] - s * u + c * v * scale])
+    )
+    for (const f of solid) {
+      if (f.west > car.east || f.east < car.west || f.north > car.south || f.south < car.north) continue
+      const free =
+        !car.points.some((p) => within(p, f.points)) &&
+        !f.points.some((p) => within(p, car.points)) &&
+        !car.points.some((p, i) =>
+          f.points.some((q, j) => crosses(p, car.points[(i + 1) % 4], q, f.points[(j + 1) % f.points.length]))
+        )
+      assert.ok(free, `a car on ${way} at ${centre.map((n) => n.toFixed(1))} stands in ${f.id}`)
+    }
+  }
 })
 
 test('All four tyres sit on the grade and the static car shell stays inside its kerb', () => {
