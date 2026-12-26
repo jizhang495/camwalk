@@ -9,9 +9,11 @@ import {
   house,
   hung,
   iron,
+  pipe,
   stack,
   type Face,
   type Hole,
+  type Quad,
 } from '../regional/kingStreetSouth'
 import { plate } from '../regional/magdaleneRiver'
 import { pierced } from '../regional/quaysideParts'
@@ -367,39 +369,46 @@ export default {
       back: ({ w }) => plate(k, box(w, 4, 8.29), [], rearWhite),
     })
     // Two wings run back from the street with a yard between them.
-    house(k, site, {
-      quad: [back, sw, [526, -350], [526.75, -359.4]],
-      section: [
-        [0, 7.4],
-        [1.9, 8.25],
-        [4.6, 6.1],
-      ],
-      roof: [tile],
-      wall: rearWhite,
-      over: 0,
-      right: ({ w, base, grade }, ring) => {
-        const holes: Hole[] = [
-          { x: -0.6, sill: 5.6, w: 0.85, h: 1.2 },
-          { x: -0.6, sill: 3.2, w: 0.9, h: 1.35 },
-          { x: -1, sill: 0.9, w: 0.9, h: 1.3 },
-          { x: 1.1, sill: base + 0.01, w: 0.95, h: grade(1.1) + 2.1 - base },
-        ]
-        pierced(k, ring, holes, rearWhite)
-        for (const o of holes.slice(0, 3)) hung(k, o, 2, 2)
-        door(k, 1.1, grade(1.1), 0.95, grade(1.1) + 2.1, '#2b2b2c')
-        k.cyl(w / 2 - 0.1, 3, 0.1, 0.045, 0.045, 6, iron, 7)
-      },
-      back: ({ w, base }) => {
-        plate(k, box(w, base, 6.1), [], rearWhite)
-        k.at(w / 2 - 2.4, 0, 0, 0, () => backWindows(k, 3.6, [1.2, 3.6], 1))
-      },
-    })
+    const west = mix(back, sw, 0.56)
+    for (const [end, quad] of [
+      [false, [back, west, [526.7, -354.7], [526.75, -359.4]]],
+      [true, [west, sw, [526, -350], [526.7, -354.7]]],
+    ] as [boolean, Quad][])
+      house(k, site, {
+        quad,
+        section: [
+          [0, 7.4],
+          [1.9, 8.25],
+          [4.6, 6.1],
+        ],
+        roof: [tile],
+        wall: rearWhite,
+        over: 0,
+        right:
+          end &&
+          (({ w, base, grade }, ring) => {
+            const holes: Hole[] = [
+              { x: -0.6, sill: 5.6, w: 0.85, h: 1.2 },
+              { x: -0.6, sill: 3.2, w: 0.9, h: 1.35 },
+              { x: -1, sill: 0.9, w: 0.9, h: 1.3 },
+              { x: 1.1, sill: base + 0.01, w: 0.95, h: grade(1.1) + 2.1 - base },
+            ]
+            pierced(k, ring, holes, rearWhite)
+            for (const o of holes.slice(0, 3)) hung(k, o, 2, 2)
+            door(k, 1.1, grade(1.1), 0.95, grade(1.1) + 2.1, '#2b2b2c')
+            pipe(k, w / 2 - 0.1, 0.06, 6)
+          }),
+        back: ({ w, base }) => {
+          plate(k, box(w, base, 6.1), [], rearWhite)
+          if (end) backWindows(k, w, [1.2, 3.6], 1)
+        },
+      })
     house(k, site, {
       quad: [
         [531.2, -359.1],
         [526.75, -359.4],
-        [526.7, -354.7],
-        [531.3, -354.55],
+        [526.7, -354.65],
+        [531.4, -354.45],
       ],
       section: [
         [0, 7.7],
@@ -410,13 +419,12 @@ export default {
       over: 0,
       back: ({ w }) => backWindows(k, w, [1.2, 3.6], 2),
     })
-    const ridge = { up: 9.4, at: 2.1 }
-    for (const [quad, east, wide] of [
+    const eastWing: [quad: Quad, east: number, wide: number][] = [
       [
         [
           [531.2, -360.2],
-          [531.3, -356.4],
-          [535.1, -356.4],
+          [531.3, -356.55],
+          [535.1, -356.55],
           [535.2, -360.2],
         ],
         7.6,
@@ -424,42 +432,56 @@ export default {
       ],
       [
         [
-          [531.3, -356.4],
-          [531.5, -350.5],
-          [536.3, -350.4],
-          [536.75, -356.4],
+          [531.3, -356.55],
+          [531.4, -354.45],
+          [536.9, -354.4],
+          [536.72, -356.6],
         ],
         6.5,
         5.1,
       ],
-    ] as [[Vec2, Vec2, Vec2, Vec2], number, number][])
+      [
+        [
+          [531.4, -354.45],
+          [531.5, -350.5],
+          [536.3, -350.4],
+          [536.9, -354.4],
+        ],
+        6.5,
+        5.1,
+      ],
+    ]
+    eastWing.forEach(([quad, east, wide], i) =>
       house(k, site, {
         quad,
         section: [
           [0, 7.4],
-          [ridge.at, ridge.up],
+          [2.1, 9.4],
           [wide, east],
         ],
         roof: [tile],
         wall: rearWhite,
         over: 0,
-        left: true,
-        right: ({ w, base }, ring) => {
-          const holes: Hole[] = [
-            { x: -0.3, sill: 6.2, w: 0.9, h: 1.25 },
-            { x: -0.3, sill: 3.3, w: 0.95, h: 1.4 },
-            { x: -0.3, sill: 0.95, w: 0.95, h: 1.35 },
-          ]
-          if (wide < 5) return plate(k, ring, [], rearWhite)
-          pierced(k, ring, holes, rearWhite)
-          for (const o of holes) hung(k, o, 2, 2)
-          k.cyl(w / 2 - 0.12, base + 3.2, 0.1, 0.045, 0.045, 6.2, iron, 7)
-        },
+        // The first part ends in a gable over the flat roof, the second is wider than the first.
+        left: i < 2,
+        right:
+          i === 2 &&
+          (({ w }, ring) => {
+            const holes: Hole[] = [
+              { x: -0.3, sill: 6.2, w: 0.9, h: 1.25 },
+              { x: -0.3, sill: 3.3, w: 0.95, h: 1.4 },
+              { x: -0.3, sill: 0.95, w: 0.95, h: 1.35 },
+            ]
+            pierced(k, ring, holes, rearWhite)
+            for (const o of holes) hung(k, o, 2, 2)
+            pipe(k, w / 2 - 0.12, 0.06, 6.4)
+          }),
         front: ({ w, base }) => {
           plate(k, box(w, base, 7.4), [], rearWhite)
-          if (wide > 5) backWindows(k, w, [1.2, 3.9], 1)
+          if (i === 2) backWindows(k, w, [1.2, 3.9], 1)
         },
       })
+    )
     return true
   },
 } satisfies BuildingDetail

@@ -319,7 +319,7 @@ function gate(k: Kit, site: Parameters<NonNullable<BuildingDetail['mass']>>[1]) 
 
 const a: Vec2 = [555.9, -363.6],
   b: Vec2 = [535.3, -363.3],
-  c: Vec2 = [535.12, -357],
+  c: Vec2 = [535.12, -356.65],
   corner: Vec2 = [556.8, -356.3],
   d: Vec2 = [556.65, -357.55]
 
