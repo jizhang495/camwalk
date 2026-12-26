@@ -57,16 +57,21 @@ const rearRooms = [
   [9, [2.4, 3.2, 'lean']],
 ] satisfies HomeChange['rear']
 
+// At the bend the square collision footprint reaches almost 20 cm
+// either side of the post. Keep it inside the kerb and leave the middle
+// of the 1.48 m footway clear for the walking capsule.
+const lampSetback = 0.205
+
 export default {
   // The paired lanterns at the western end stand on the opposite
   // kerb, in places/riversideBank. Resume single lights east of them.
   posts: [
-    [2, 1, 18.7, 'lamp'],
-    [3, 1, 21.1, 'lamp'],
-    [6, 1, 8, 'lamp'],
-    [8, 1, 10, 'lamp'],
-    [10, 1, 16.5, 'lamp'],
-    [11, 1, 17, 'lamp'],
+    [2, 1, 18.7, 'lamp', lampSetback],
+    [3, 1, 21.1, 'lamp', lampSetback],
+    [6, 1, 8, 'lamp', lampSetback],
+    [8, 1, 10, 'lamp', lampSetback],
+    [10, 1, 16.5, 'lamp', lampSetback],
+    [11, 1, 17, 'lamp', lampSetback],
   ],
   homes: [
     // At the footbridge end the short front pair looks onto the path

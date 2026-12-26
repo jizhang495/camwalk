@@ -6,7 +6,7 @@ import { region } from '../../client/src/geo/region'
 import views from '../../client/src/geo/regionalBlockViews.json'
 import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
 import { Kit } from '../../client/src/three/kit'
-import { axisHeight, radius } from '../../client/src/three/motor'
+import { axisHeight, clearance, radius } from '../../client/src/three/motor'
 import { pavementLift } from '../../client/src/three/pavementHeight'
 import { headroom } from '../../client/src/three/regional/estatePlan'
 import { raisedFootway } from '../../client/src/three/regional/footways'
@@ -451,7 +451,7 @@ test('The yellow lines on Marshall Road follow the fitted kerbs past the gable',
       }
 })
 
-test('The Riverside rail closes the bank and keeps the raised river walk clear', () => {
+test('The rail closes the bank and both Riverside pavements stay clear', () => {
   // The short gate between the two runs of rail also needs a solid.
   for (let i = 1; i < bank.length; i++) {
     const a = bank[i - 1],
@@ -464,12 +464,15 @@ test('The Riverside rail closes the bank and keeps the raised river walk clear',
     }
   }
   const road = region.roads.find((r) => r.id === 'w3875326')!
-  for (let i = 0; i <= 10; i++) {
+  for (let i = 0; i + 1 < road.points.length; i++) {
     const { point, half, d } = roadSection(road, i)
-    const n = Math.ceil(d / 0.25)
-    for (let j = 0; j <= n; j++) {
-      const [x, , z] = point(j / n, -half - footWidth(road) / 2, 0)
-      assert.ok(streetClear(x, z, radius), 'narrow river walk at ' + [x, z])
+    const middle = half + footWidth(road) / 2
+    const n = Math.ceil(d / 0.1)
+    for (const side of [-1, 1]) {
+      for (let j = 0; j <= n; j++) {
+        const [x, , z] = point(j / n, side * middle, 0)
+        assert.ok(streetClear(x, z, radius + clearance), 'narrow Riverside pavement at ' + [x, z])
+      }
     }
   }
 })
