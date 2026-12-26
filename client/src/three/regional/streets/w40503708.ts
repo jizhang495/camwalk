@@ -43,22 +43,24 @@ const bayed: HomeChange = {
 }
 
 export default {
+  // The mapped fronts leave about a metre of pavement on the east side.
+  footway: 0.9,
   tarmac: true,
   // Two poles in the photographs, beside the pavement of the east side.
   posts: [
-    [0, -1, 35.5, 'pole'],
-    [0, -1, 85.7, 'pole'],
+    [0, -1, 32.3, 'pole'],
+    [0, -1, 82.6, 'pole'],
   ],
-  // One side only: the lane beside them is as wide as a car.
+  // One side only, between the front doors. The lane beside them is as wide as a car.
   parking: [
-    [0, 25, -1.95, 1],
-    [0, 42, -1.95, 4],
-    [0, 55, -1.95, 6],
-    [0, 67.5, -1.95, 0],
-    [0, 80, -1.95, 3],
-    [0, 92.5, -1.95, 2],
-    [0, 105, -1.95, 5],
-    [0, 119, -1.95, 1],
+    [0, 21.4, -1.95, 1],
+    [0, 32.5, -1.95, 4],
+    [0, 48.9, -1.95, 6],
+    [0, 59.5, -1.95, 0],
+    [0, 74.1, -1.95, 3],
+    [0, 91.8, -1.95, 2],
+    [0, 101.9, -1.95, 5],
+    [0, 111, -1.95, 1],
   ],
   homes: [
     // East side, from Mill Road north. Seen from the street, north is on the
@@ -303,7 +305,7 @@ export default {
             storePaint: '#dedcd2',
             lower: [
               [0.52, 0.95, 1],
-              [0.93, 0.8],
+              [0.93, 0.8, 0],
             ],
             loft: ['box'],
             outrigger: [
@@ -321,7 +323,7 @@ export default {
             storePaint: '#6b2c2c',
             lower: [
               [0.5, 1.5, 2],
-              [0.93, 0.8],
+              [0.93, 0.8, 0],
             ],
             outrigger: { two: 4, one: 4.5, side: 'both' },
           },
@@ -547,8 +549,7 @@ export default {
       dentil: red,
       cogged: 'eaves',
       bay: { top: 'battlement', out: 0.48, lights: 1, paint: '#eceae3' },
-      footway: 3.4,
-      gardenWall: 'brick:#7c5a4b',
+      garden: 'paved',
       homes: [
         [
           'w134025092',
@@ -562,14 +563,11 @@ export default {
                 doorStyle: 'none',
                 porch: 'none',
                 bay: false,
-                lower: [[0.6, 2.3]],
+                lower: [[0.6, 2.3, 0]],
                 upperWindows: [[0.6, 1.25, 2, 5.3, 1.15]],
                 glazing: 'mixed',
                 paint: '#eeeeea',
                 stack: 'none',
-                garden: 'open',
-                drive: 'garage',
-                paving: 'concrete',
                 outrigger: false,
               },
               1: {
@@ -578,16 +576,15 @@ export default {
                 lintel: stone,
                 paint: '#e9e8e2',
                 bay: { top: 'hip' },
-                gardenWall: 'brick:#8f5644',
                 outrigger: { two: 4.7, side: 'left' },
               },
-              2: { paint: teal, garden: 'privet', outrigger: { two: 4.7, side: 'right' } },
-              3: { paint: '#2c6350', gardenWall: 'brick:#96503d', outrigger: { two: 4.7, side: 'left' } },
+              2: { paint: teal, outrigger: { two: 4.7, side: 'right' } },
+              3: { paint: '#2c6350', outrigger: { two: 4.7, side: 'left' } },
               4: {
                 paint: '#2f4687',
                 storePaint: '#2c6350',
                 bay: { at: 0.53, wide: 2 },
-                lower: [[0.95, 0.75]],
+                lower: [[0.95, 0.75, 0]],
                 loft: ['box'],
                 outrigger: { two: 4.7, side: 'right' },
               },
@@ -595,9 +592,8 @@ export default {
                 paint: '#8f9f86',
                 storePaint: '#a3ae93',
                 bay: { at: 0.53, wide: 2, paint: '#a98f6e' },
-                lower: [[0.95, 0.75]],
+                lower: [[0.95, 0.75, 0]],
                 loft: ['box'],
-                gardenWall: pale,
                 outrigger: { two: 4.7, side: 'left' },
               },
             },
@@ -606,8 +602,8 @@ export default {
       ],
     },
     // Two pairs of 1902 to 1904, with a passage through the middle.
-    // The survey map leaves no room for their narrow front gardens, or for the walls
-    // of the three houses before the infill.
+    // The map puts the west side closer to the road than it
+    // stands, so none of its houses has room for the low wall or hedge in front.
     {
       type: 'lintelRow',
       edge: 0,
@@ -631,7 +627,7 @@ export default {
             loft: ['box'],
             lower: [
               [0.52, 1.5, 2],
-              [0.95, 0.75],
+              [0.95, 0.75, 0],
             ],
             outrigger: [
               { side: 'left', one: 4.5 },
@@ -670,7 +666,7 @@ export default {
             storePaint: '#7a2f2b',
             lower: [
               [0.52, 1.5, 2],
-              [0.95, 0.75],
+              [0.95, 0.75, 0],
             ],
             outrigger: { two: 4, one: 4.5, side: 'left' },
           },
@@ -720,7 +716,7 @@ export default {
         ],
       ],
     },
-    // Four of 1898 to 1904 behind small planted gardens.
+    // Four of 1898 to 1904.
     {
       type: 'lintelRow',
       edge: 0,
@@ -734,8 +730,7 @@ export default {
       dentil: 'brick:#8f6a54',
       cogged: 'none',
       lower: [[0.66, 1.5, 2]],
-      footway: 3.4,
-      garden: 'beds',
+      garden: 'paved',
       homes: [
         [
           'w134025099',
@@ -744,7 +739,7 @@ export default {
             each: {
               0: {
                 paint: '#5b6a58',
-                garden: 'beds',
+
                 loft: ['box'],
                 outrigger: { two: 2.6, one: 1.5, side: 'right' },
               },
@@ -755,10 +750,10 @@ export default {
                 door: 1.5,
                 lower: [[0.72, 1.4, 2]],
                 passage: [0.02, 0.85, 'arch'],
-                garden: 'beds',
+
                 outrigger: { one: 2.5, side: 'left' },
               },
-              3: { wall: dark, paint: '#a8293f', garden: 'open', outrigger: { two: 2.4, side: 'left' } },
+              3: { wall: dark, paint: '#a8293f', outrigger: { two: 2.4, side: 'left' } },
             },
           },
         ],
