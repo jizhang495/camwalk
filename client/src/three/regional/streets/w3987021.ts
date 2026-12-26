@@ -54,7 +54,7 @@ const front: Omit<HomeRow, 'homes'> = {
   potColour: '#a4532f',
   garden: 'wall',
   // The front walls stand right behind the footway.
-  footway: 4.4,
+  footway: 4.45,
   divider: 'wall',
   rear: false,
 }
@@ -62,30 +62,31 @@ const front: Omit<HomeRow, 'homes'> = {
 export default {
   // About 1.5 m in the photographs. The mapped way runs 1.1 m north of the true
   // middle, so a little less leaves room for the front walls on the north side.
-  footway: 1.45,
+  footway: 1.33,
+  // The photographs show a lamp near Sturton Street on the north side, one halfway along the
+  // south side and a pole on that side as well.
   posts: [
     [0, 1, 16, 'lamp'],
-    [0, 1, 44.9, 'lamp'],
     [0, -1, 48.3, 'lamp'],
     [0, -1, 20.8, 'pole'],
   ],
   // Cars on both sides, one lane free. None on the double lines by Sturton Street.
   parking: [
-    [0, 15, 1.75, 4],
-    [0, 22.1, 1.75, 1],
-    [0, 28.3, 1.75, 3],
-    [0, 39.4, 1.75, 5],
-    [0, 45.6, 1.75, 2],
-    [0, 57.2, 1.75, 0],
-    [0, 63.3, 1.75, 1],
-    [0, 74.8, 1.75, 4],
-    [0, 24.7, -1.75, 2],
-    [0, 30.9, -1.75, 0],
-    [0, 36.8, -1.75, 5],
-    [0, 42.9, -1.75, 3],
-    [0, 54.4, -1.75, 1],
-    [0, 60.6, -1.75, 4],
-    [0, 72.1, -1.75, 2],
+    [0, 15, 1.9, 4],
+    [0, 22.1, 1.9, 1],
+    [0, 28.3, 1.92, 3],
+    [0, 39.4, 1.93, 5],
+    [0, 45.6, 1.95, 2],
+    [0, 57.2, 1.92, 0],
+    [0, 63.3, 1.95, 1],
+    [0, 74.8, 1.93, 4],
+    [0, 24.7, -1.94, 2],
+    [0, 30.9, -1.95, 0],
+    [0, 36.8, -1.92, 5],
+    [0, 42.9, -1.95, 3],
+    [0, 54.4, -1.93, 1],
+    [0, 60.6, -1.95, 4],
+    [0, 72.1, -1.92, 2],
   ],
   homes: [
     // 2 to 12, one roof.
@@ -175,8 +176,8 @@ export default {
     {
       ...front,
       edge: 0,
-      // 0.4 m behind the measured front. Nearer the street the kit leaves out the front walls.
-      setBack: 0.2,
+      // 0.45 m behind the measured front. Nearer the street the kit leaves out the front walls.
+      setBack: 0.25,
       depth: 7.4,
       yard: { deep: 12, kind: 'fence', gate: 'none' },
       levels: [11.9, 13.87],
