@@ -118,7 +118,7 @@ export default {
   ],
   // Cars stand along the east side only, here between the pairs of doors. Their number is an estimate.
   parking: [
-    [0, 18.4, 0.56, 1],
+    [0, 18.4, 0.33, 1],
     [0, 29.3, 0.36, 4],
     [0, 37.2, 0.33, 0],
     [0, 44.6, 0.39, 3],

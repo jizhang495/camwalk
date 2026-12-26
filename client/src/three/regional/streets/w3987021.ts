@@ -62,7 +62,7 @@ const front: Omit<HomeRow, 'homes'> = {
 export default {
   // About 1.5 m in the photographs. The mapped way runs 1.1 m north of the true
   // middle, so a little less leaves room for the front walls on the north side.
-  footway: 1.4,
+  footway: 1.45,
   posts: [
     [0, 1, 16, 'lamp'],
     [0, 1, 44.9, 'lamp'],

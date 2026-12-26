@@ -142,7 +142,7 @@ export default {
     [9, 1, 6, 'pole'],
     [9, 1, 24, 'lamp'],
     [9, 1, 38, 'pole'],
-    [9, 1, 60, 'lamp'],
+    [9, 1, 50, 'lamp'],
   ],
   // East side, between the drives.
   parking: [
