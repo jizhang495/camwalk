@@ -25,7 +25,7 @@ export const plates = [72.4, 97].map((s) => ({
 
 const end = clarendon.long
 export default {
-  bounds: [664, -182, 762, -11],
+  bounds: [667, -182, 762, -13],
   ways: ['w3986857'],
   unraised: ['w3986857'],
   kerbs: {

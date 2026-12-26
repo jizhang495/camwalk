@@ -136,6 +136,7 @@ export const shrubs: [x: number, z: number, high: number][] = [
 export default {
   bounds: [1901, 254, 2080, 422.1],
   trees: [
+    // Tall and dark, behind 15 Wetenhall Road.
     [1905.5, 401, 17.5, 9.5],
     [1923.5, 364.5, 9.2, 4.6],
     [2008, 312, 8.2, 5.8],

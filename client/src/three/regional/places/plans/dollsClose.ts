@@ -6,7 +6,7 @@ import { guards, plot } from '../../yardPlan'
 // stand in dollsClosePlan.ts, where the route planner finds them.
 const closed = guards(yard)
 export default {
-  bounds: [675, -387, 806, -352],
+  bounds: [675, -387, 800, -353],
   walls: closed.walls,
   solids: [...closed.solids, ['spiky-plant', plot(spiky, 0.0743, 0.85, 0.55), 0.95]],
 } satisfies PlacePlan

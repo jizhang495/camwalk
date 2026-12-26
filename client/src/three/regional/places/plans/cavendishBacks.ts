@@ -211,8 +211,6 @@ export default {
     [1792.6, 346.2, 4.6, 2.8],
     [1791, 365, 4, 4],
     [1796.6, 332.4, 3.5, 2.8],
-    // Tall and dark, behind 15 Wetenhall Road.
-    [1906, 401, 17.5, 10.5],
   ],
   walls,
   solids,

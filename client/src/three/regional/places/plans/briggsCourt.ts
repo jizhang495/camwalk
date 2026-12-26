@@ -50,7 +50,7 @@ export const corners = ({ s, r }: { s: Vec2; r: Vec2 }): [Vec2, Vec2, Vec2, Vec2
   front(s[0], r[0]),
 ]
 export default {
-  bounds: [2079, 459, 2114, 504],
+  bounds: [2085, 458, 2112, 503],
   ways: ['w3959594'],
   unraised: ['w3959594'],
   walls: [['rail', rail, 0.08, 1]],
