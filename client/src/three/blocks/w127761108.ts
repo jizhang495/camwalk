@@ -2,6 +2,7 @@ import type { Vec2 } from '../../geo'
 import { terrain, type Kit } from '../kit'
 import { bush, flags, kerbside } from '../regional/castleEndGround'
 import { brownTile, gutter } from '../regional/castleStreetHouses'
+import { giles } from '../regional/castleStreetPlan'
 import { plane, side, type Item } from '../regional/catharineParts'
 import { lights, onFront, sill, verge, type Opening, type Site } from '../regional/gwydirParts'
 import { coat, type Point } from '../regional/homeFinish'
@@ -22,7 +23,7 @@ const buff = coat('gault:#c7a878'),
   frame = '#3c4043',
   timber = '#41433f',
   sillStone = '#c9c0ad'
-const mid = 14.2,
+const { mid, set } = giles,
   half = 28.36,
   wing = { at: 10.5, half: 3.75, bay: 10.25 }
 
@@ -186,6 +187,17 @@ function crossGable(
   k.rod(x, peak + 0.14, z + out, x, peak + 0.14, z - into, 0.09, '#4c3a33', 6)
 }
 
+/** The tall light over the entrance, up into the point of its gable. */
+function gableLight(k: Kit, y: number, g: string) {
+  k.tri([mid - 0.75, y + 7.1, 0.03], [mid + 0.75, y + 7.1, 0.03], [mid + 0.75, y + 9.2, 0.03], g)
+  k.tri([mid - 0.75, y + 7.1, 0.03], [mid + 0.75, y + 9.2, 0.03], [mid - 0.75, y + 9.2, 0.03], g)
+  k.tri([mid - 0.75, y + 9.2, 0.03], [mid + 0.75, y + 9.2, 0.03], [mid, y + 10.1, 0.03], g)
+  for (const u of [-0.75, 0, 0.75])
+    k.box(mid + u, y + 8.15 + (u ? 0 : 0.4), 0.06, 0.09, u ? 2.1 : 2.95, 0.1, frame)
+  for (const v of [7.12, 8.3]) k.box(mid, y + v, 0.06, 1.5, 0.09, 0.1, frame)
+  for (const t of [-1, 1]) k.box(mid + t * 0.38, y + 9.65, 0.06, 1.18, 0.09, 0.1, frame, 0, 0, -t * 0.87)
+}
+
 function roofs(k: Kit, s: Site, y: number) {
   const eaves = y + 8.05,
     ridge = y + 12.5,
@@ -194,7 +206,7 @@ function roofs(k: Kit, s: Site, y: number) {
     deep = 14.6
   // Two ranges side by side, with a valley between them.
   const line: [z: number, h: number][] = [
-    [0.45, eaves - 0.42],
+    [set + 0.45, eaves - 0.42],
     [-4.6, ridge],
     [-7.35, dip],
     [-10.1, ridge],
@@ -206,33 +218,28 @@ function roofs(k: Kit, s: Site, y: number) {
     plane(k, s, brownTile, Math.min(h, g), [-0.2, h, z], [w + 0.2, h, z], [w + 0.2, g, v], [-0.2, g, v])
   }
   for (const z of [-4.6, -10.1]) k.rod(-0.2, ridge + 0.04, z, w + 0.2, ridge + 0.04, z, 0.09, '#4c3a33', 6)
-  k.box(w / 2, eaves - 0.42, 0.52, w, 0.11, 0.12, gutter)
-  for (const t of [-1, 1]) crossGable(k, s, mid + t * wing.at, wing.half, eaves + 0.5, y + 12.35, 4.5)
-  crossGable(k, s, mid, 1.9, y + 8.6, y + 11.0, 3.4, 0.9)
+  k.box(w / 2, eaves - 0.42, set + 0.52, w, 0.11, 0.12, gutter)
+  for (const t of [-1, 1])
+    crossGable(k, s, mid + t * wing.at, wing.half, eaves + 0.5, y + 12.35, 4.1, 0.75, set)
+  crossGable(k, s, mid, 1.9, y + 8.6, y + 11, 3.2, 0.9, set)
   const g = 'glass:#354153'
-  k.tri([mid - 0.75, y + 7.1, 0.03], [mid + 0.75, y + 7.1, 0.03], [mid + 0.75, y + 9.2, 0.03], g)
-  k.tri([mid - 0.75, y + 7.1, 0.03], [mid + 0.75, y + 9.2, 0.03], [mid - 0.75, y + 9.2, 0.03], g)
-  k.tri([mid - 0.75, y + 9.2, 0.03], [mid + 0.75, y + 9.2, 0.03], [mid, y + 10.1, 0.03], g)
-  for (const u of [-0.75, 0, 0.75])
-    k.box(mid + u, y + 8.15 + (u ? 0 : 0.4), 0.06, 0.09, u ? 2.1 : 2.95, 0.1, frame)
-  for (const v of [7.12, 8.3]) k.box(mid, y + v, 0.06, 1.5, 0.09, 0.1, frame)
-  for (const t of [-1, 1]) k.box(mid + t * 0.38, y + 9.65, 0.06, 1.18, 0.09, 0.1, frame, 0, 0, -t * 0.87)
+  k.at(0, 0, set, 0, () => gableLight(k, y, g))
   // Rooflights over the pairs of windows.
-  const lean = Math.atan2(ridge - eaves + 0.42, 5.05)
+  const lean = Math.atan2(ridge - eaves + 0.42, 4.5)
   for (const d of [-5.1, -3.5, 3.5, 5.1])
-    k.at(mid + d, eaves + 1.35, -1.52, 0, () => {
+    k.at(mid + d, eaves + 1.25, -1.72, 0, () => {
       k.box(0, 0.05, 0, 0.92, 0.08, 1.5, frame, lean)
       k.box(0, 0.1, 0.02, 0.76, 0.04, 1.32, 'glass:#52667a', lean)
     })
   // End walls under both ranges.
-  const [p0, p1, , , , , p6] = s.ring
+  const [, p1, , , , , p6] = s.ring
   const ends: [Vec2, Vec2][] = [
-    [p6, [0, 0]],
-    [p0, p1],
+    [p6, [0, set]],
+    [[w, set], p1],
   ]
   for (const [i, [a, b]] of ends.entries()) {
     const n = Math.hypot(b[0] - a[0], b[1] - a[1]),
-      f = (z: number) => (i ? -z : n + z)
+      f = (z: number) => (i ? set - z : n + z - set)
     side(k, s, a, b, {
       tops: eaves,
       bands: [[99, buff]],
@@ -246,7 +253,7 @@ function roofs(k: Kit, s: Site, y: number) {
       [-7.35, -deep],
     ]) {
       // prettier-ignore
-      const m = from ? -10.1 : -4.6
+      const m = from < -1 ? -10.1 : -4.6
       const [l, r] = i ? [f(from), f(to)] : [f(to), f(from)]
       const tops: Vec2[] = [
         [0, (i ? from : to) === -7.35 ? dip : eaves],
@@ -312,12 +319,12 @@ function rear(k: Kit, s: Site, y: number) {
 
 /** Red brick planter, railings and the steps at the door. */
 function forecourt(k: Kit, s: Site, y: number) {
-  const depth = 0.46,
+  const depth = giles.out,
     w = s.width
   const iron = 'enamel:#20231f'
   for (const [from, to] of [
-    [0.2, mid - 1.95],
-    [mid + 1.95, w - 0.2],
+    [mid - 11.95, mid - 1.95],
+    [mid + 1.95, mid + 11.95],
   ]) {
     const n = Math.round((to - from) / 1.6)
     for (let i = 0; i < n; i++) {
@@ -326,7 +333,7 @@ function forecourt(k: Kit, s: Site, y: number) {
         top = Math.max(g + 0.35, y - 0.3)
       k.box(x, (top + g - 0.4) / 2, depth - 0.12, (to - from) / n + 0.02, top - g + 0.4, 0.24, redBrick.tint)
       k.box(x, top + 0.03, depth - 0.12, (to - from) / n + 0.02, 0.07, 0.28, '#7e4636')
-      k.box(x, top - 0.08, 0.16, (to - from) / n, 0.1, 0.32, '#4c4034')
+      k.box(x, top - 0.08, (set + depth) / 2 - 0.1, (to - from) / n, 0.1, depth - set - 0.2, '#4c4034')
     }
   }
   for (const [from, to] of [
@@ -343,11 +350,11 @@ function forecourt(k: Kit, s: Site, y: number) {
     risers = Math.max(2, Math.round((y - g) / 0.17))
   for (let i = 0; i < risers; i++) {
     const top = g + ((i + 1) * (y - g)) / risers,
-      z = 0.62 - i * 0.24
-    k.box(mid, (top + g - 0.3) / 2, z - 0.8, 1.7 + (z > 0.1 ? 1.4 : 0), top - g + 0.3, 1.6, '#9a978f')
+      z = giles.steps - i * 0.24
+    k.box(mid, (top + g - 0.3) / 2, z - 0.8, 1.7 + (z > -0.3 ? 1.4 : 0), top - g + 0.3, 1.6, '#9a978f')
   }
   for (const t of [-1, 1])
-    k.rod(mid + t * 0.8, g + 1.0, 0.6, mid + t * 0.8, y + 0.95, -0.9, 0.022, '#5b5f60', 6)
+    k.rod(mid + t * 0.8, g + 1.0, 0.3, mid + t * 0.8, y + 0.95, -0.9, 0.022, '#5b5f60', 6)
 }
 
 export default {
@@ -362,7 +369,7 @@ export default {
     onFront(k, b, 7, (s) => {
       // The ground floor is level. The street climbs three metres past it.
       const y = s.grade(mid, 0.6) + 1.0
-      front(k, s, y)
+      k.at(0, 0, set, 0, () => front(k, s, y))
       roofs(k, s, y)
       rear(k, s, y)
       forecourt(k, s, y)
@@ -371,16 +378,9 @@ export default {
       kerbside(k, [b.points[7], b.points[0]], ['w148815865', 'w1426200051'], flags, 7)
       const [a, c] = [b.points[7], b.points[0]]
       terrain(k, () => {
-        for (const [i, d] of [1.6, 4.2, 6.6, 21.4, 23.6, 26.2].entries()) {
+        for (const [i, d] of [2.8, 5.4, 7.2, 20.8, 23.2, 25.6].entries()) {
           const t = d / half
-          bush(
-            k,
-            a[0] + (c[0] - a[0]) * t - 0.2,
-            a[1] + (c[1] - a[1]) * t + 0.14,
-            0.3,
-            d < 14 ? 0.7 : 1.7,
-            700 + i
-          )
+          bush(k, a[0] + (c[0] - a[0]) * t + 0.05, a[1] + (c[1] - a[1]) * t, 0.3, d < 14 ? 0.7 : 1.7, 700 + i)
         }
       })
     }

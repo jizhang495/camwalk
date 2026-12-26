@@ -2,7 +2,9 @@
   "frontages": [
     {
       "name": "House on St Peter’s Street",
-      "address": "St Peter’s Street, Cambridge"
+      "address": "St Peter’s Street, Cambridge",
+      "source": "https://www.openstreetmap.org/way/378294931",
+      "windows": "Outline only. No photograph was found."
     }
   ],
   "issues": [

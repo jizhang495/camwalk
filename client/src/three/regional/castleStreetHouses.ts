@@ -6,9 +6,9 @@ import { coat, dim, type Coat } from './homeFinish'
 
 // Colours and openings shared by the older houses of lower Castle Street and
 // Bell's Court. Colours were read from the photographs which each model names.
-export const gault = coat('gault:#bfae86'),
+export const gault = coat('gault:#b8a680'),
   oldGault = coat('gault:#a89973'),
-  pale = coat('gault:#c9bda0'),
+  pale = coat('gault:#b8aa8c'),
   red = coat('brick:#9a5440'),
   render = coat('render:#e3dccb'),
   brownTile = coat('plain:#55423a'),

@@ -1,5 +1,10 @@
 import type { Kit } from '../kit'
+import { terrain } from '../kit'
+import { length, yawOf } from '../streetPlan'
+import { bush } from './castleEndGround'
+import { broadTree } from './castleEndTrees'
 import { brownTile, dormer, entrance, gutter, oldGault, sashes, white } from './castleStreetHouses'
+import { greenRail, greenShrubs, greenTree } from './castleStreetPlan'
 import { downpipe, plane, side } from './catharineParts'
 import { eavesBoard, stack, type Site } from './gwydirParts'
 
@@ -12,7 +17,8 @@ import { eavesBoard, stack, type Site } from './gwydirParts'
 // 2019. The back is an estimate.
 export function courtHouse(k: Kit, s: Site, half: 'left' | 'right') {
   const w = s.width,
-    y = s.grade(w / 2, 0.5),
+    // Both halves take their level at the shared wall.
+    y = s.grade(half === 'left' ? w : 0, 0.5),
     eaves = y + 5.2,
     [knee, ridge] = [y + 7.65, y + 8.15],
     low = y + 4.7,
@@ -83,4 +89,45 @@ export function courtHouse(k: Kit, s: Site, half: 'left' | 'right') {
   k.box(0, y + 1.05, 0.015, 0.14, 2.1, 0.07, white)
   for (const t of [-1, 1]) k.box(t * 0.92, y + 1.0, 0.01, 0.1, 2.05, 0.06, white)
   k.sign(0.02, y + 2.82, 0.03, 1.12, 0.16, 'BELL’S COURT', '#ece8da', '#2a2a28', 0, { height: 0.72, border: false, weight: 600 }) // prettier-ignore
+}
+
+/**
+ * The lawn before the houses, with a leaning willow, laurels and an iron rail on
+ * posts along the lane and Castle Street.
+ * Seen: both views of 31 October 2021 on Commons, and the rail in
+ * https://www.geograph.org.uk/photo/2838483 (March 2012). Positions are estimates.
+ */
+export function courtGreen(k: Kit) {
+  const iron = 'enamel:#20231f'
+  broadTree(k, {
+    ...greenTree,
+    h: 9.5,
+    clear: 2.1,
+    r: 4.6,
+    lean: [0.7, 0.4],
+    tints: ['#a3b56c', '#8fa45c', '#b5c27c', '#97aa60'],
+    bark: '#6b5e4e',
+    limbs: 13,
+    sprays: 78,
+    size: 0.72,
+    weep: 0.55,
+  })
+  for (const [i, { at, r, h }] of greenShrubs.entries()) bush(k, at[0], at[1], r, h, 510 + i)
+  terrain(k, () => {
+    greenRail.slice(1).forEach((b, i) => {
+      const a = greenRail[i],
+        n = Math.round(length(a, b) / 1.9)
+      for (let j = 0; j < n; j++) {
+        const t = (j + 0.5) / n
+        k.at(a[0] + (b[0] - a[0]) * t, 0, a[1] + (b[1] - a[1]) * t, yawOf(a, b), () => {
+          const w = length(a, b) / n
+          k.box(0, 0.82, 0, w, 0.05, 0.05, iron)
+          for (const x of j === n - 1 ? [-w / 2, w / 2] : [-w / 2]) {
+            k.cyl(x, 0.45, 0, 0.055, 0.065, 1.0, iron, 8)
+            k.ball(x, 1.0, 0, 0.075, 0.075, 0.075, iron)
+          }
+        })
+      }
+    })
+  })
 }

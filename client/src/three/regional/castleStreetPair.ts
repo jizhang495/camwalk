@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { entrance, gault, gutter, pale, red, sashes, slates, stone } from './castleStreetHouses'
+import { entrance, gutter, pale, red, sashes, slates, stone } from './castleStreetHouses'
+import { pairBay } from './castleStreetPlan'
 import { course, plane, side, type Item } from './catharineParts'
 import { stack, verge, type Site } from './gwydirParts'
 import { coat, type Coat, type Point } from './homeFinish'
@@ -15,13 +16,11 @@ import { coat, type Coat, type Point } from './homeFinish'
 // Estimates: the front door of the right house, which stays out of sight in all
 // three, and the windows at the back.
 const bayStone = coat('render:#cfc7b4'),
-  wallCoat: [number, Coat][] = [[99, gault]]
+  wallCoat: [number, Coat][] = [[99, coat('gault:#b1a081')]]
 
 /** Canted bay of two floors under a slate hip. */
 function bay(k: Kit, s: Site, x: number, y: number) {
-  const w = 2.3,
-    d = 0.8,
-    cant = 0.62,
+  const { w, d, cant } = pairBay,
     top = y + 6.55
   const ring: Vec2[] = [
     [x - w / 2, 0],
@@ -63,7 +62,8 @@ function bay(k: Kit, s: Site, x: number, y: number) {
 
 export function terraceHouse(k: Kit, s: Site, left: boolean) {
   const w = s.width,
-    y = s.grade(w / 2, 0.6),
+    // Both houses take their level at the wall between them.
+    y = s.grade(left ? w : 0, 0.6),
     eaves = y + 7,
     ridge = y + 11.2,
     back = -6,
@@ -73,7 +73,7 @@ export function terraceHouse(k: Kit, s: Site, left: boolean) {
   // Measured from the party wall, u runs outwards on both houses.
   const at = (u: number) => (left ? w - u : u)
   const door = at(3.75),
-    bayAt = at(1.45)
+    bayAt = at(pairBay.at)
   const front: Item[] = [
     entrance(door, 0.98, y + 2.75, '#2d3a34', { over: 0.56, round: true, ring: stone }),
     sashes(door, 0.85, y + 4.2, y + 5.9, { lights: 1, rows: 1, head: 'painted' }),

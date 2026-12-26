@@ -14,7 +14,21 @@ import {
   worn,
   type Gothic,
 } from '../regional/castleStreetGothic'
-import { churchKerb, churchPoint, churchRails, kerbHeight, railHeight } from '../regional/castleStreetPlan'
+import {
+  block,
+  churchKerb,
+  churchPlan,
+  churchPoint,
+  churchRails,
+  hall,
+  kerbHeight,
+  link,
+  nave,
+  porch as entry,
+  railHeight,
+  tower,
+  yardPiers,
+} from '../regional/castleStreetPlan'
 import type { P3 } from '../regional/placeParts'
 import { length, yawOf } from '../streetPlan'
 import { walkHeight } from '../walkHeight'
@@ -41,9 +55,7 @@ const slate = 'slate:#8a9198',
   lead = 'metal:#8d949a',
   base = -1.3
 
-// Metres along the front from the hall, then back from the street. The side
-// walls lean a few degrees towards the car park, as on the map.
-const P = (x: number, d: number): Vec2 => [x + (0.085 - 0.0009 * x) * d, -d]
+const P = churchPlan
 const at = (x: number, d: number, y: number): P3 => {
   const [u, v] = P(x, d)
   return [u, y, v]
@@ -116,7 +128,6 @@ const dentils = (k: Kit, w: number, y: number) => {
   for (let x = 0.15; x < w; x += 0.32) k.box(x, y, 0.07, 0.13, 0.14, 0.16, worn)
 }
 
-const hall = { l: 0.5, r: 9.4, mid: 4.95, back: 15, eaves: 3.9, ridge: 8.3 }
 function hallFront(k: Kit, grade: (x: number) => number) {
   const w = hall.r - hall.l,
     m = w / 2,
@@ -194,7 +205,7 @@ function hallSides(k: Kit) {
     }
   }
   // Porch under a lean-to in the yard, with its door to the church.
-  const out = r + 1.05
+  const out = r + hall.porch
   wall(
     k,
     P(out, 0.7),
@@ -210,8 +221,6 @@ function hallSides(k: Kit) {
   slope(k, [at(out + 0.2, 0.55, 2.78), at(out + 0.2, 3.25, 2.78), at(r, 3.25, 4), at(r, 0.55, 4)], slate)
 }
 
-const nave = { l: 14.5, r: 24.85, mid: 18.9, back: 18.6, left: 5.9, right: 5.5, ridge: 10.6 },
-  tower = { l: 21.9, r: 25.1, d: 3.2, band: 7.7, top: 11.45 }
 function churchFront(k: Kit, grade: (x: number) => number) {
   const l = 14.6,
     w = tower.l - l,
@@ -251,11 +260,10 @@ function churchFront(k: Kit, grade: (x: number) => number) {
       }
     }
   )
-  porch(k, l + m - 0.3, door)
+  porch(k, entry.x, door)
 }
 function porch(k: Kit, x: number, door: number) {
-  const w = 3.7,
-    out = 0.62,
+  const { w, out } = entry,
     top = 4.05
   k.at(x - w / 2, 0, out, 0, () => {
     const arch: Gothic = { x: w / 2, sill: door, apex: 3.2, w: 1.62, splay: 0.46, door: plate }
@@ -387,23 +395,23 @@ function naveSides(k: Kit) {
     (w) => {
       foot(k, w)
       dentils(k, w, left - 0.36)
-      for (const d of [3.5, 6.55, 10]) pier(k, back - d, 0.46, [[2.5, 0.6], [4.4, 0.34]], base) // prettier-ignore
+      for (const d of yardPiers.yard) pier(k, back - d, 0.46, [[2.5, 0.6], [4.4, 0.34]], base) // prettier-ignore
     }
   )
   // Low block between the front and the yard.
-  const [a, b] = [13.25, 3.1]
+  const { l: a, near, far: b } = block
   const cornice = (w: number) => {
     k.box(w / 2, 4.15, 0.06, w + 0.12, 0.2, 0.2, worn)
     band(k, 0, w, 3.55, 0.12)
     foot(k, w)
   }
-  wall(k, P(a, 0.3), P(14.7, 0.3), 4.3, [{ x: 0.85, sill: 1.6, apex: 3.2, w: 0.34, splay: 0.14 }], (w) => {
+  wall(k, P(a, near), P(14.7, near), 4.3, [{ x: 0.85, sill: 1.6, apex: 3.2, w: 0.34, splay: 0.14 }], (w) => {
     cornice(w)
     pier(k, 0.24, 0.44, [[2.4, 0.42], [3.4, 0.26]], base) // prettier-ignore
   })
-  wall(k, P(a, b), P(a, 0.3), 4.3, [], cornice)
+  wall(k, P(a, b), P(a, near), 4.3, [], cornice)
   wall(k, P(l, b), P(a, b), 4.3, [], cornice)
-  slope(k, [at(a, 0.3, 4.24), at(14.7, 0.3, 4.24), at(14.7, b, 4.24), at(a, b, 4.24)], lead)
+  slope(k, [at(a, near, 4.24), at(14.7, near, 4.24), at(14.7, b, 4.24), at(a, b, 4.24)], lead)
   // Gable towards St Peter's Street, over the lower end block.
   wall(
     k,
@@ -457,7 +465,7 @@ function rear(k: Kit, q: Vec2[]) {
   k.box(stack[0] + 2.6, 10.3, stack[1], 0.84, 0.14, 0.64, worn)
 
   // The link. Dark steel frames from floor to roof, with the doors in the middle.
-  const [a, b] = [P(hall.r, 12), P(nave.l, 12)]
+  const [a, b] = [P(hall.r, link), P(nave.l, link)]
   face(k, a, b, (w) => {
     k.box(w / 2, 2.95, -0.04, w, 5.9 - 0.1, 0.05, plate)
     const n = 5

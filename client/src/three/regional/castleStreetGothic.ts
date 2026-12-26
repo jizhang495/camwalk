@@ -6,7 +6,7 @@ import { coat } from './homeFinish'
 // Cast faience and red brick of the Methodist church in Castle Street. The
 // windows have low pointed heads with a hood on small stops, long and short
 // blocks down each jamb and tracery of crossing bars.
-export const brick = coat('brick:#a35b43').tint,
+export const brick = coat('brick:#9b5a46').tint,
   plinth = coat('brick:#7c4334').tint,
   faience = 'portland:#e6d8b8',
   worn = 'portland:#c6b899',

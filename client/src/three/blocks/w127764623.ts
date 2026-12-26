@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { courtGreen } from '../regional/bellsCourt'
 import { flags, kerbside } from '../regional/castleEndGround'
 import {
   brownTile,
@@ -198,8 +199,10 @@ export default {
   mass: (k, b) => {
     if (b.points.length !== 8) return false
     onFront(k, b, 6, (s) => row(k, s))
-    if (k.scope === 'district')
+    if (k.scope === 'district') {
+      courtGreen(k)
       kerbside(k, [b.points[5], b.points[6], [-283.6, -878.4]], ['w1426200051', 'w431083497'], flags, 7)
+    }
     return true
   },
 } satisfies BuildingDetail

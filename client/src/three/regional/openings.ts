@@ -1,6 +1,7 @@
 import { annsCeilings } from './annsCourtPlan'
 import { libraryCeilings } from './annsLibraryPlan'
 import { catharineRings } from './catharinePlan'
+import { churchRing } from './castleStreetPlan'
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
@@ -97,6 +98,10 @@ openRings.set('w165213144', churchRing)
 // dome of the toilets on Midsummer Common covers a walk round their walls.
 openRings.set(newSquareCorner.id, cornerRing)
 openRings.set(toilets.id, drumRing)
+
+// The yard of the Methodist church in Castle Street lies open between hall and church.
+const methodist = points('w166383909')
+if (methodist.length === 10) openRings.set('w166383909', churchRing(methodist))
 
 /** Upper storeys and door canopies above open ground, as ceilings for the camera. */
 export const overhead: { roof: Vec2[]; low: number; high: number }[] =
