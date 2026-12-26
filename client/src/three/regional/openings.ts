@@ -21,6 +21,7 @@ import { boatRings } from './kimberleyBoatsPlan'
 import { richmondCeilings, richmondRings } from './richmondYards'
 import { buttery, butteryRing } from './kennedyPlan'
 import { kimberleyRings } from './kimberleyCorners'
+import { maltingLaneRings } from './maltingLanePlan'
 import { oneAndTwoRing } from './emmanuelRoadPlan'
 import { beaulandsRings } from './beaulandsPlan'
 import { belvoirRings } from './belvoirBoatsPlan'
@@ -112,6 +113,8 @@ openRings.set('w171463868', sevenARing(points('w171463868')))
 // The corner shop, 17 and 21 Aylestone Road stand beside the place where the map has them,
 // and the court of 92 Kimberley Road is open.
 for (const [id, ring] of kimberleyRings) openRings.set(id, ring)
+// The Loft on Malting Lane and the cottages on Church Rate Walk stand behind their mapped lines.
+for (const [id, ring] of maltingLaneRings) openRings.set(id, ring)
 // The corners below the turrets of Richmond Terrace and St John's Road are cut off.
 for (const [id, ring] of richmondRings(points)) openRings.set(id, ring)
 // The hostels on West Road and 38 and 40 Grange Road have bays and a recess that the map leaves out.

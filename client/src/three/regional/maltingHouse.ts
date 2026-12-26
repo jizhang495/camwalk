@@ -55,7 +55,7 @@ const unit = (a: Point): Point => {
 }
 
 /** A flat convex face. The first edge is its foot, so courses run along it. */
-function flat(k: Kit, ring: Point[], tint: string, out: Point, v0 = 0) {
+export function flat(k: Kit, ring: Point[], tint: string, out: Point, v0 = 0) {
   const e = unit(minus(ring[1], ring[0]))
   const last = minus(ring[ring.length - 1], ring[0])
   const up = unit(last.map((v, i) => v - e[i] * dot(last, e)) as Point)
@@ -74,7 +74,7 @@ function flat(k: Kit, ring: Point[], tint: string, out: Point, v0 = 0) {
 
 type Glazing = { cols: number; rows: number; posts?: number; sash?: boolean; frame?: number }
 /** White joinery just inside an opening. Posts split a casement into lights. */
-function joinery(k: Kit, o: Opening, { cols, rows, posts = 0, sash = false, frame = 0.085 }: Glazing) {
+export function joinery(k: Kit, o: Opening, { cols, rows, posts = 0, sash = false, frame = 0.085 }: Glazing) {
   const { x, w, sill, head, depth } = o,
     h = head - sill,
     y = (sill + head) / 2,
@@ -96,12 +96,12 @@ function joinery(k: Kit, o: Opening, { cols, rows, posts = 0, sash = false, fram
   }
 }
 /** Bricks on edge over an opening, and its white sill. */
-function dressings(k: Kit, o: Opening, tint = dark, sill = true) {
+export function dressings(k: Kit, o: Opening, tint = dark, sill = true) {
   k.box(o.x, o.head + 0.11, -0.03, o.w + 0.22, 0.22, 0.072, tint)
   if (sill) k.box(o.x, o.sill - 0.035, 0.02 - o.depth / 2, o.w + 0.1, 0.07, o.depth + 0.12, white)
 }
 /** The white head of a low window is cut to a flat arch by the brickwork. */
-function segment(k: Kit, o: Opening, tint: string) {
+export function segment(k: Kit, o: Opening, tint: string) {
   const rise = 0.11,
     n = 6
   const at = (i: number): Point => {
@@ -404,6 +404,33 @@ function eastFront(k: Kit, site: Feature) {
   })
 }
 
+/** Black Cambridge lantern on a scrolled bracket. */
+export function bracketLamp(k: Kit, lx: number, ly: number) {
+  k.rod(lx, ly - 0.55, 0.02, lx, ly - 0.08, 0.72, 0.018, iron, 6)
+  k.rod(lx, ly - 0.08, 0.02, lx, ly - 0.08, 0.74, 0.018, iron, 6)
+  k.cyl(lx, ly - 0.03, 0.74, 0.1, 0.06, 0.09, iron, 6)
+  k.cyl(lx, ly + 0.22, 0.74, 0.19, 0.115, 0.42, 'glass:#c9c7b4', 4, 0, Math.PI / 4)
+  for (const [u, v] of [
+    [-1, -1],
+    [1, -1],
+    [1, 1],
+    [-1, 1],
+  ])
+    k.rod(
+      lx + u * 0.082,
+      ly + 0.01,
+      0.74 + v * 0.082,
+      lx + u * 0.135,
+      ly + 0.43,
+      0.74 + v * 0.135,
+      0.011,
+      iron,
+      4
+    )
+  k.cyl(lx, ly + 0.52, 0.74, 0.07, 0.235, 0.18, iron, 4, 0, Math.PI / 4)
+  k.cyl(lx, ly + 0.67, 0.74, 0.03, 0.07, 0.13, iron, 6)
+}
+
 /** Distances along the lane from the corner of Newnham Road. */
 const laneSashes = [6.1, 8.35, 10.7, 13.35, 16.1, 18.3]
 const laneLights = [3.75, 6.1, 8.35, 10.7, 16.1, 18.3]
@@ -474,32 +501,8 @@ function laneFront(k: Kit, site: Feature) {
       font: 'Arial,sans-serif',
       pixelsPerMetre: 500,
     })
-    // Bracket lamp at the join with the Old Oast House.
-    const lx = at(19.35),
-      ly = 4.42
-    k.rod(lx, ly - 0.55, 0.02, lx, ly - 0.08, 0.72, 0.018, iron, 6)
-    k.rod(lx, ly - 0.08, 0.02, lx, ly - 0.08, 0.74, 0.018, iron, 6)
-    k.cyl(lx, ly - 0.03, 0.74, 0.1, 0.06, 0.09, iron, 6)
-    k.cyl(lx, ly + 0.22, 0.74, 0.19, 0.115, 0.42, 'glass:#c9c7b4', 4, 0, Math.PI / 4)
-    for (const [u, v] of [
-      [-1, -1],
-      [1, -1],
-      [1, 1],
-      [-1, 1],
-    ])
-      k.rod(
-        lx + u * 0.082,
-        ly + 0.01,
-        0.74 + v * 0.082,
-        lx + u * 0.135,
-        ly + 0.43,
-        0.74 + v * 0.135,
-        0.011,
-        iron,
-        4
-      )
-    k.cyl(lx, ly + 0.52, 0.74, 0.07, 0.235, 0.18, iron, 4, 0, Math.PI / 4)
-    k.cyl(lx, ly + 0.67, 0.74, 0.03, 0.07, 0.13, iron, 6)
+    // At the join with the Old Oast House.
+    bracketLamp(k, at(19.35), 4.42)
   })
 }
 

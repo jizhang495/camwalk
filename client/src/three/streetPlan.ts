@@ -39,6 +39,7 @@ import { hawkingEdges } from './regional/hawkingSetting'
 import { chapelEdges } from './regional/johnsChapelPlan'
 import { westminsterEdges } from './regional/westminsterPlan'
 import { maltingEdges } from './regional/maltingPlan'
+import { maltingLaneEdges } from './regional/maltingLanePlan'
 import { bridgeRowEdges } from './regional/bridgeRowPlan'
 import { graftonEdges } from './regional/graftonPlan'
 import { kingStreetEastEdges } from './regional/kingStreetEastPlan'
@@ -349,6 +350,7 @@ const newerWalls = [
   ...westminsterEdges,
   ...richmondEdges,
   ...maltingEdges,
+  ...maltingLaneEdges,
   ...graftonEdges,
   ...kingStreetEastEdges,
   ...clareCourtEdges,
