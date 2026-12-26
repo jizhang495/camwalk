@@ -67,4 +67,9 @@ export default {
     ['wall-north', wallNorth, 0.24, 2],
     ['wall-south', wallSouth, 0.24, 2],
   ],
+  // The larger shrubs in front of the two walls.
+  solids: [
+    ['laurel', [[1668.65, 226.4], [1671, 226.65], [1670.9, 227.7], [1668.6, 227.5]], 1.1], // prettier-ignore
+    ['shrubs-south', [[1667.2, 238.1], [1669.2, 238], [1669, 239.9], [1667.1, 239.1]], 0.85], // prettier-ignore
+  ],
 } satisfies PlacePlan
