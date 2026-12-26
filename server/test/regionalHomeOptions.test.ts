@@ -505,3 +505,19 @@ test('The walls of a side wing do not disappear where the survey is a few centim
     [true]
   )
 })
+
+test('No brick lies in the plane of a sill or a door step', () => {
+  const [brick, stone] = ['brick:#123456', '#654321'] as const
+  for (const type of ['lintelRow', 'councilPlain'] as const) {
+    const [plan] = pair('LR', type, { wall: brick, sides: brick, sill: stone, stepColour: stone })
+    /** Heights of the level faces which are seen from above. */
+    const levels = (tint: string) =>
+      drawn(plan, tint).flatMap(({ at: [a, b, c] }) => {
+        const up = (b[0] - a[0]) * (c[2] - a[2]) - (c[0] - a[0]) * (b[2] - a[2]) < 0
+        return up && Math.abs(a[1] - b[1]) + Math.abs(a[1] - c[1]) < 1e-4 ? [a[1]] : []
+      })
+    const [beds, tops] = [levels(coat(brick).tint), levels(stone)]
+    assert.ok(beds.length > 4 && tops.length > 4, type)
+    for (const y of tops) assert.ok(!beds.some((bed) => Math.abs(bed - y) < 0.004), `${type} ${y}`)
+  }
+})

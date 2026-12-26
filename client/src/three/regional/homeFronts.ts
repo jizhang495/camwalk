@@ -161,8 +161,10 @@ export function paintWall(
         ring.map(([x, y]) => [x + phase, y])
       )
   }
-  for (const { kind, x, w: wide, low: a, top: b, deep } of holes) {
+  for (const { kind, x, w: wide, low, top: b, deep } of holes) {
     if (kind === 'passage') continue
+    // The brick under a sill or a door step ends below its top, or the two flicker. In a recess it is the floor.
+    const a = kind === 'recess' ? low : low - 0.01
     const l = x - wide / 2,
       r = x + wide / 2,
       z = -deep
