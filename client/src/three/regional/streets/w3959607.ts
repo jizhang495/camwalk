@@ -287,6 +287,7 @@ export default {
                 ridge: 8.8,
                 heads: [2.45, 5.5],
                 loft: ['box'],
+                flatBacks: true,
                 paint: black,
                 bay: bay('#e8e0cb'),
                 garden: 'wall',
@@ -485,17 +486,18 @@ export default {
       garden: 'none',
       homes: [['w134018354', 'L']],
     },
-    // Sheds at the ends of the back gardens. Their doors look at the houses.
+    // Sheds at the ends of the back gardens. Their doors look at the houses. The four
+    // with a `depth` are 1.6 to 1.9 m deep on the map, less than the kit builds.
     {
       type: 'shed',
       homes: [
         ['w1504751980', 'L', { edge: 3, eaves: 1.8, ridge: 2.2 }],
         ['w1504751966', 'R', { edge: 0, eaves: 2.3, ridge: 2.6, wall: 'plank:#7d6a52' }],
-        ['w1504751970', 'C', { edge: 3, eaves: 2, ridge: 2.2 }],
+        ['w1504751970', 'C', { edge: 3, depth: 2.05, eaves: 2, ridge: 2.2 }],
         ['w1504751969', 'L', { edge: 1, eaves: 2, ridge: 2.4 }],
         ['w1504751967', 'C', { edge: 1, eaves: 2, ridge: 2 }],
         ['w1504751968', 'C', { edge: 1, eaves: 2.1, ridge: 2.4, ridges: 'each', wall: 'board:#7b7f74' }],
-        ['w1504752028', 'L', { edge: 1, eaves: 1.8, ridge: 2.2 }],
+        ['w1504752028', 'L', { edge: 1, depth: 2.05, eaves: 1.8, ridge: 2.2 }],
         ['w1504752029', 'L', { edge: 1, eaves: 1.9, ridge: 1.9, wall: 'board:#5f6a5c' }],
         // The largest one, with a flat roof and a window. Its use is not known.
         [
@@ -512,8 +514,8 @@ export default {
             lower: [[0.62, 1.8, 3]],
           },
         ],
-        ['w1504752030', 'L', { edge: 3, eaves: 1.8, ridge: 2 }],
-        ['w1504752031', 'C', { edge: 3, eaves: 1.7, ridge: 2 }],
+        ['w1504752030', 'L', { edge: 3, depth: 2.05, eaves: 1.8, ridge: 2 }],
+        ['w1504752031', 'C', { edge: 3, depth: 2.05, eaves: 1.7, ridge: 2 }],
         ['w1504752032', 'L', { edge: 3, eaves: 2, ridge: 2.5, wall: 'board:#7a6248' }],
         ['w1504752033', 'C', { edge: 3, eaves: 1.8, ridge: 2.2 }],
       ],
