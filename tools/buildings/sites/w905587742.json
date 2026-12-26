@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "The Cam Foundry, east rear block",
+      "address": "The Cam Foundry, Mill Road, Cambridge",
+      "source": "https://www.accommodationforstudents.com/student-hall/3131",
+      "windows": "Side towards the court and one garden room, February 2026: brick bays with deep porches under timber soffits, tall windows between them, a room of one storey with a glazed door and double doors beside it."
+    },
+    {
+      "name": "The Cam Foundry, east rear block",
+      "address": "The Cam Foundry, Mill Road, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s28148/141496FUL%20-%20Report.pdf",
+      "windows": "Planning report 14/1496/FUL, March 2015, for the blocks and their materials."
+    }
+  ],
+  "issues": [
+    "The bays follow the mapped outline, the three garden rooms and the top storey the height survey of 11 December 2019. One garden room is photographed, the other two repeat it.",
+    "The south and north ends and the number of windows in the top storey are estimates.",
+    "Porches carry numbers in the photograph. Which porch has which number could not be read, so none is shown."
+  ],
+  "lastVerified": "2026-12-26"
+}

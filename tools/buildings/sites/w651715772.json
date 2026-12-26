@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "The Cam Foundry, north rear block",
+      "address": "The Cam Foundry, Mill Road, Cambridge",
+      "source": "https://www.accommodationforstudents.com/student-hall/3131",
+      "windows": "Side towards the court, February 2026: three brick storeys, windows with perforated side panels, two tall pairs joined by timber, glazed doors with timber panels and a grey metal storey with dark louvres."
+    },
+    {
+      "name": "The Cam Foundry, north rear block",
+      "address": "The Cam Foundry, Mill Road, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s28148/141496FUL%20-%20Report.pdf",
+      "windows": "Planning report 14/1496/FUL, March 2015, for the blocks and their materials."
+    }
+  ],
+  "issues": [
+    "Only the side towards the court is seen in a photograph. The west, north and east sides repeat its windows and are estimates.",
+    "The outline and height of the top storey follow the height survey of 11 December 2019."
+  ],
+  "lastVerified": "2026-12-26"
+}
