@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "28 Clarendon Street",
+      "address": "28 Clarendon Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/8450292",
+      "windows": "White painted corner building with red doors, windows of four lights below and twelve-pane sashes with flower boxes above. The first floor stands out over the cut corner. Seen in 2026 and, from Earl Street, on 2 September 2021. https://www.geograph.org.uk/photo/6955832"
+    }
+  ],
+  "issues": [
+    "The practice in the building is not named on the model.",
+    "Openings towards the yard are estimates.",
+    "Eaves and ridges follow the 2022 height survey."
+  ],
+  "lastVerified": "2026-12-26"
+}

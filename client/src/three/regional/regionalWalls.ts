@@ -9,6 +9,7 @@ import { belvoirBoatSolids } from './belvoirBoatsPlan'
 import { boathouseSolids } from './boathousePlan'
 import { castleEndSolids } from './castleEndPlan'
 import { christChurchSolids } from './christChurchPlan'
+import { clarendonSolids } from './clarendonPlan'
 import { cloughSolids } from './cloughPlan'
 import { courtSolids } from './chapelCourtLevels'
 import { defrevilleSolids } from './defrevillePlan'
@@ -165,6 +166,7 @@ export const regionalWalls = [
   ...economicsSolids,
   ...settingSolids,
   ...catharineSolids,
+  ...clarendonSolids,
   ...cloughSolids,
   ...kennedySolids,
   ...newSquareSolids,
