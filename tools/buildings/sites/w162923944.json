@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road opposite Fontwell Avenue",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The regional fit records a single 5.9 m median. Multiple sections of the Environment Agency 2022 TL4060 surface show a consistent midline peak near 6.3 m with lower sides around 5.3 m. The crest runs back from the road, as on w162923923."
+    },
+    {
+      "name": "Fontwell Avenue junction",
+      "source": "https://democracy.cambridge.gov.uk/documents/s12093/4AppendixCTechnicalAppendixPart3Sites481812.pdf#page=14",
+      "windows": "Cambridge City Council, Site 383 plan, 1 September 2011, p. 481. On the south-west side of Tavistock Road opposite the junction, the last detached plot before the broad corner building has a short frontage. The mapped outline gives a 6.18 m front and a deeper return."
+    },
+    {
+      "name": "Local front window proportions",
+      "source": "https://www.onthemarket.com/details/17955636/",
+      "windows": "The undated McManus estate description on Tavistock Road suggests the broad living-room window. It does not establish the layout of this detached house."
+    }
+  ],
+  "issues": [
+    "No dated close view was available for this plot. The dark boarding, door on the right, glazing pattern, pale brick and rear doors are estimates. The design retains the mapped depth despite offsets between the survey and outline."
+  ]
+}

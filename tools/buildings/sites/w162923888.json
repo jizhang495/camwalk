@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Cliveden Close gable beside the western terrace",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The Environment Agency 2022 composite for TL4060 shows a crest near 6 m along the depth of this short detached footprint, at right angles to the adjacent terrace ridge. Its lower flanks support a steep pitch above the one mapped storey."
+    },
+    {
+      "name": "North end of the western row",
+      "source": "https://democracy.cambridge.gov.uk/documents/s12093/4AppendixCTechnicalAppendixPart3Sites481812.pdf#page=14",
+      "windows": "Cambridge City Council, Site 383 plan, 1 September 2011, p. 481. The small separate plan stands between the corner block and the long row, set back from the west side of Cliveden Close."
+    },
+    {
+      "name": "Local porch precedent",
+      "source": "https://www.onthemarket.com/details/17164150/",
+      "windows": "A description of a different, larger house on this street, built in 1965, records a porch and a room with windows to two sides. The exact frontage here is unconfirmed."
+    }
+  ],
+  "issues": [
+    "The 3.29 m eaves are estimated from the fall of the pitch. The 4.4 m fitted lower range includes roof slope. The gable lights, casements, porch and red brick are inferred without a dated photograph of this end plot. The narrow gap to w162923893 stays clear."
+  ]
+}

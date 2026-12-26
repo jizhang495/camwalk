@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, paired roofs beside the bend",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The Environment Agency 2022 composite surface in TL4060 shows the ridge continuing across w162797844, parallel to Tavistock Road. The fit gives a 7.1 m crest. The neighbouring model sets the common gutter and ridge after correcting for the different foundations."
+    },
+    {
+      "name": "Bend towards Stratfield Close",
+      "source": "https://democracy.cambridge.gov.uk/documents/g3940/Public%20reports%20pack%2016th-Dec-2020%2010.30%20Joint%20Development%20Control%20Committee.pdf?T=10#page=89",
+      "windows": "Cambridge Joint Development Control Committee, 16 December 2020, p. 89. The background of the Allies and Morrison plan shows the line of paired houses on this side of the bend and projections at the outer ends."
+    },
+    {
+      "name": "McManus estate house type",
+      "source": "https://www.onthemarket.com/details/17955636/",
+      "windows": "The undated Tavistock Road listing describes a 1965–75 semi with a large front window, a room lit on two sides and a rear kitchen. Used as a nearby type only."
+    }
+  ],
+  "issues": [
+    "The right-hand entrance, canopy, boarded apron, casement divisions and finishes are estimates. No dated close view of this exact frontage was available. The narrow rear projection in the surface data extends beyond the mapped solid and is omitted."
+  ]
+}
