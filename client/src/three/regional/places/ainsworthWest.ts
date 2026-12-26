@@ -8,10 +8,10 @@ import { wallIvy } from '../wallIvy'
 // by March 2021), which shows the doorway only. How far it runs on the end wall is an estimate.
 export default {
   paint(k) {
-    const { frame, datum, wide, doorX } = homePlans.get('w37800281')![3]
+    const { frame, datum, wide, door } = homePlans.get('w37800281')![3]
     rigid(k, datum, () =>
       k.at(frame.x, 0, frame.z, Math.atan2(-frame.dz, frame.dx), () => {
-        const from = doorX + 0.52
+        const from = door + 0.52
         wallIvy(k, 5, [[from, 0], [wide + 0.04, 0], [wide + 0.04, 3.9], [wide - 0.2, 3.7], [from, 3]], '#4c6a3a', { size: 0.26, each: 12 }) // prettier-ignore
         k.at(
           wide,
