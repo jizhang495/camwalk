@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Downing College Boathouse",
+      "address": "River Cam, downstream of Cutter Ferry Bridge, Cambridge",
+      "source": "https://downingboatclub.co.uk/the-club/facilities/",
+      "windows": "The river front has glazed boat doors, full-height lights on the middle storey and a round window beside the upper landing. The roof slopes down to the east. The club dates the building to 2001 and the rowing tank refit to 2017. https://downingboatclub.co.uk/the-club/history/"
+    }
+  ],
+  "issues": [
+    "Cambridge City Council, Cambridge Boathouses, April 2010, Downing chapter. https://greatercambridgeplanning-uat.azurewebsites.net/media/3pfasb3v/cambridge-boathouses.pdf#page=26",
+    "The height split, zinc cladding and steelwork are fitted to the 2000–01 design in the council survey. The upper flight is modelled, with no ground stair across the landing. The crest and wall date are omitted.",
+    "The model uses the w1246837105 street study for its shell. The public viewpoint is on the opposite bank, with no arrival on the private boat apron."
+  ]
+}
