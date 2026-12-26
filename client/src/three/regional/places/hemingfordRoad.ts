@@ -116,7 +116,7 @@ function brickHump(k: Kit) {
       k,
       section,
       ...across,
-      'herringbone:#8c8078',
+      'herringbone:#a39c94',
       [
         [a, b],
         [a, b],
@@ -247,7 +247,7 @@ const place: Place = {
     yield
     for (const [kind, line] of fronts)
       if (kind === 'hedge') hedge(k, line, 1.22, 0.34, '#7d8a45')
-      else gardenWall(k, line, 0.66, 'brick:#86594a', 'stone:#8f7466')
+      else gardenWall(k, line, 0.66, 'brick:#a07c69', 'stone:#a08a7c')
     hedge(k, tall, 2.05, 0.86, '#56793a')
     for (const [s, r, size] of bushes) shrub(k, ...on(s, r), size, size > 0.75 ? '#7b8b46' : '#5a7a41')
     yield

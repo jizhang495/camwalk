@@ -9,6 +9,7 @@ import laundry from '../../client/src/three/blocks/w256225582'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
 import { house, wc } from '../../client/src/three/regional/hemingfordPlan'
 import { fence, millAt } from '../../client/src/three/regional/romseyMillPlan'
+import setting, { bed, fronts, on, tall } from '../../client/src/three/regional/places/plans/hemingfordRoad'
 import { streetClear } from '../../client/src/three/streetPlan'
 
 /** Counts triangles and finds the highest and the lowest painted point. */
@@ -111,4 +112,20 @@ test('A walker reaches the door of 119 and the doors of the toilets, and meets w
   assert.ok(streetClear(...wc.at(4.25, 2.2), 0.2), 'middle door')
   assert.ok(!streetClear(...wc.at(4.25, 1.5), 0.1), 'timber front')
   for (const [u, v] of wc.hoops) assert.ok(!streetClear(...wc.at(u, v), 0.1), 'hoop')
+})
+
+test('The planted bed, the low walls and the hedge stop walkers and leave the pavement open', () => {
+  const [near, far] = bed.r,
+    middle = (near + far) / 2
+  for (let s = bed.s[0] + 0.3; s < bed.s[1]; s += 0.5) {
+    assert.ok(!streetClear(...on(s, middle), 0.1), `bed at ${s}`)
+    assert.ok(streetClear(...on(s, far - 0.75), 0.45), `pavement at ${s}`)
+  }
+  for (const [, [a, b]] of [...fronts, ['hedge', tall] as const])
+    for (const t of [0.1, 0.5, 0.9])
+      assert.ok(!streetClear(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, 0.1), `front at ${a}`)
+  // The doors of 9, 11, 41 and 43 are reached between the walls.
+  for (const s of [106.9, 102.1, 36.6, 34.7])
+    for (const r of [2.6, 3, 3.4]) assert.ok(streetClear(...on(s, r), 0.33), `door at ${s}`)
+  assert.ok(setting.trees.length > 20)
 })
