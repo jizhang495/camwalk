@@ -11,6 +11,8 @@ import type { StreetStudy } from '../streetStudies'
 // in places/thorntonSemis.ts, https://www.geograph.org.uk/photo/1436633
 // Door sides, bays, materials, rear additions and the missing heights at
 // the bend and within the rows are estimates. The kerb cuts help locate drives.
+// Low timber palings interrupt the walls and privet on both sides of the
+// straight. See thorntonPalings for the August 2014 view and garden survey.
 const earth = 'brick:#935f49'
 const russet = 'plain:#754939'
 const ivory = 'render:#e6dfce'
@@ -264,7 +266,8 @@ export default {
           {
             drive: 'front',
             paving: 'concrete',
-            garden: 'hedge',
+            garden: 'picket',
+            divider: 'hedge',
             rear: [
               [2.4, [5, 6.2, 'hip']],
               [3, 2.7],
@@ -395,7 +398,7 @@ export default {
       ridge: 8.3,
       depth: 9.7,
       homes: [
-        ['w1368815458', 'L', { drive: 'front', garden: 'wall', paint: '#25454d' }],
+        ['w1368815458', 'L', { drive: 'front', garden: 'picket', divider: 'fence', paint: '#25454d' }],
         [
           'w171767403',
           'R',
@@ -480,6 +483,8 @@ export default {
               [3.9, 2.6],
             ],
             drive: 'front',
+            garden: 'picket',
+            divider: 'hedge',
             paving: 'gravel',
             paint: '#ece9dd',
           },
@@ -526,7 +531,7 @@ export default {
           'L',
           {
             edge: 3,
-            garden: 'hedge',
+            garden: 'picket',
             rear: [
               [0.7, 2.85],
               [2.65, 2.55],
@@ -609,7 +614,8 @@ export default {
           'w171767399',
           'R',
           {
-            garden: 'hedge',
+            garden: 'picket',
+            divider: 'hedge',
             drive: 'side',
             rear: [
               [3.6, 2.9],
