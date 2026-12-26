@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { region } from '../../client/src/geo/region'
+import { region, surveyedBuildings } from '../../client/src/geo/region'
 import views from '../../client/src/geo/regionalBlockViews.json'
 import { roofPieces } from '../../client/src/three/regional/homeBlockPaint'
 import { blockPlans } from '../../client/src/three/regional/homeBlockPlan'
@@ -26,11 +26,16 @@ const districts = {
     'w19n8 w20n6 w19n6 w17n6 w20n5 w17n5 w16n5 w20n4 w17n4 w16n4 w16n7 w15n7 w16n6 w13n6 w12n6 w11n6 w13n5 w12n5 w11n5 w13n4 w12n4 w12s1 w12s4',
 }
 const published = new Set(views.map((v) => v.id))
-const owners = assignments(region).filter((entry) => entry.kind === 'buildings')
+// Howe Farm filled the last surveyed plot in w19n20. Retain coverage of the
+// original batches and check that demolished footprints have no renderer.
+const standing = new Set(region.buildings.map(({ id }) => id))
+const owners = assignments({ ...region, buildings: surveyedBuildings }).filter(
+  (entry) => entry.kind === 'buildings'
+)
 for (const [district, cells] of Object.entries(districts)) {
   const batches = new Set(cells.split(' '))
   const buildings = owners.filter((entry) => batches.has(entry.owner))
-  test(district + ' keeps a single model on every surveyed footprint', () => {
+  test(district + ' keeps a single model on each standing footprint and none on demolished plots', () => {
     assert.deepEqual(new Set(buildings.map((b) => b.owner)), batches)
     const faults: string[] = []
     for (const {
@@ -46,7 +51,8 @@ for (const [district, cells] of Object.entries(districts)) {
         shopRows.has(id),
         terracePlots.has(id),
       ].filter(Boolean).length
-      if (renderers !== 1) faults.push(owner + ' ' + id + ' has ' + renderers + ' models')
+      if (renderers !== (standing.has(id) ? 1 : 0))
+        faults.push(owner + ' ' + id + ' has ' + renderers + ' models')
     }
     assert.deepEqual(faults, [])
   })
