@@ -105,6 +105,7 @@ import { manorSolids } from './manorPlan'
 import { yorkMarksSolids } from './yorkMarksPlan'
 import { philipsMillSolids } from './philipsMillPlan'
 import { beehiveSolids } from './beehivePlan'
+import { philipsSedleySolids } from './philipsSedleyPlan'
 import { romseyShopSolids } from './romseyShopsPlan'
 import { romseyMillSolids } from './romseyMillPlan'
 import { houseSolids, wcSolids } from './hemingfordPlan'
@@ -282,6 +283,7 @@ export const regionalWalls = [
   ...romseyMillSolids,
   ...philipsMillSolids,
   ...beehiveSolids,
+  ...philipsSedleySolids,
   ...houseSolids,
   ...wcSolids,
   ...millRoadEastSolids,
