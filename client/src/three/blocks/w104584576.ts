@@ -45,7 +45,7 @@ function boards(k: Kit, { w, base }: Face, gabled: boolean, gap?: Vec2) {
   const n = Math.floor(((gabled ? ridge : eaves) - 0.06) / course)
   for (let i = 0; i < n; i++) {
     const y = 0.1 + i * course,
-      half = y < eaves ? w / 2 : (w / 2) * ((ridge - y - 0.06) / (ridge - eaves))
+      half = y < eaves ? w / 2 : (w / 2) * ((ridge - y - 0.17) / (ridge - eaves))
     if (half < 0.15) break
     const runs: Vec2[] =
       gap && y < 2.12

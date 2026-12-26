@@ -223,7 +223,7 @@ function front(k: Kit, f: Face) {
   k.box(0, 4.76, 0.02, w, 0.08, 0.05, gault)
   k.box(0, 4.85, 0.04, w, 0.09, 0.09, gault)
   k.box(0, 4.98, 0.17, w + 0.06, 0.1, 0.12, iron)
-  pipe(k, -0.05, 0.06, 4.9)
+  pipe(k, -0.05, grade(-0.05) - 0.02, 4.9)
   k.cyl(w / 2 - 0.2, 2.5, 0.06, 0.02, 0.02, 4.4, iron, 5)
   for (const x of [-6.4, 0.6, 7.3]) k.box(x, 0.3, 0.006, 0.23, 0.15, 0.02, '#232323')
   // Cast plate at the corner of Pike's Walk.
