@@ -138,8 +138,8 @@ export const corners: { kerb: Vec2[]; back: Vec2[] }[] = [
   {
     kerb: [
       ...bend(beside(eden, 10.6, -2.3), elmFrame(-0.9, 0.55), elmFrame(1.4, 0.5)),
-      elmFrame(9.5, 0.45),
-      elmFrame(elm.end + 0.1, 0.35),
+      elmFrame(9.5, 0.86),
+      elmFrame(elm.end + 0.1, 1.55),
     ],
     back: [
       elmFrame(elm.end, elm.wing - 0.05),
@@ -158,7 +158,9 @@ export const aprons: Vec2[][] = [
     cricketFrame(-1, 0.3),
     cricketFrame(5.15, 0.01),
     cricketFrame(6.34, -1.2),
-    cricketFrame(6.42, -5),
+    cricketFrame(5.98, -22.3),
+    cricketFrame(7.5, -22.3),
+    cricketFrame(8, -5),
     cricketFrame(9, -4),
     [817.6, -118.4],
     elmFrame(0.4, -6.05),
@@ -168,15 +170,17 @@ export const aprons: Vec2[][] = [
     shopFrame(-1.5, shop.side),
     shopFrame(-0.02, shop.front),
     shopFrame(6, shop.front + 0.02),
-    beside(row, 9, -2.4),
+    beside(row, 9, -1.4),
+    beside(row, 9, 1),
   ],
   [
     rowFrame(45.52, -1.5),
     pressFrame(-0.12, -2.4),
     pressFrame(-0.12, -1.2),
     pressFrame(1.3, 0),
-    beside(row, 62.6, -2.6),
-    beside(row, 55.6, -2.1),
+    beside(row, 64, -3),
+    beside(row, 64, 2),
+    beside(row, 55, 2),
     rowFrame(43.4, 0.05),
   ],
   // Paving under the awning of The Free Press
@@ -215,8 +219,9 @@ export const paths: Vec2[][] = [
   [
     beside(path, 28, 2.4),
     beside(path, 36, 1.75),
-    beside(path, 52, 1.5),
-    cityRow(9.5, 0.02),
+    beside(path, 53, 1.5),
+    cityRow(13, 1.4),
+    cityRow(13, 0.02),
     cityRow(0, 0.02),
     cityRow(-1.83, -0.86),
     frontFrame(points('w172019953'), 0)(3.7, -0.7),
@@ -242,7 +247,7 @@ export const bed: Vec2[] = [
 const tree = beside(path, 42.6, 3.3)
 
 export default {
-  bounds: [808, -137, 902, -74],
+  bounds: [808, -138, 903, -74],
   ways: Object.keys(kerbs),
   kerbs,
   trees: [[...tree, 8.5, 6.5, 'Acer']],

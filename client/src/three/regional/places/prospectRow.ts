@@ -114,10 +114,10 @@ export default {
       bush(k, x, z, high, wide, ['#4f6d38', '#64824a', '#3f5a2f'])
     }
     yield
-    // The rose beside the hood of No. 2, seen in 2025, and shrubs behind the railings.
+    // The rose beside the door of No. 2, seen in 2025, and shrubs behind the railings. The rose also
+    // climbs over the hood and the window, which is left out.
     for (const [u, v, high, wide, bloom] of [
-      [19.25, -1.2, 3.7, 0.85, '#dfa3a6'],
-      [19.7, -0.85, 2.1, 1.0, '#d98a9c'],
+      [19.45, -0.85, 2, 1.45, '#d98a9c'],
       [22.1, -0.8, 1.5, 1.05, undefined],
       [26, -0.8, 1.35, 1.0, undefined],
       [9.6, -0.75, 1, 0.75, '#e6dfd2'],

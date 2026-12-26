@@ -256,7 +256,7 @@ export function cricketers(k: Kit, site: Feature) {
 }
 
 function post(k: Kit, x: number, z: number, y: number) {
-  k.box(x, y + 1.9, z, 0.2, 4, 0.2, '#1d1f20')
+  k.box(x, y + 1.42, z, 0.2, 3.1, 0.2, '#1d1f20')
   k.box(x, y + 0.25, z, 0.28, 0.6, 0.28, '#1d1f20')
   const mid = y + 3.62
   // It is read from Eden Street and from Prospect Row alike.

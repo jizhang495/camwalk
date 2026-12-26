@@ -109,9 +109,11 @@ export function freePress(k: Kit, site: Feature) {
       ]
     // Upper wall and the narrow part of the front beside the bar.
     const sash = (x: number): Light => ({ x, w: 1.02, sill: y + 3.12, head: y + 4.62, cols: 3, rows: 2 })
-    face(k, ...plain, y + 2.5, top, gault, [sash(2.05), sash(7.15)])
+    // The roof of the bar meets it here. Below that the bar takes the place of the corner.
+    const cap = y + 2.96
+    face(k, ...plain, cap, top, gault, [sash(2.05), sash(7.15)])
     const floor = grade(8.6, z + 0.4) + 0.1
-    face(k, [bar, z], [w, z], base, y + 2.5, gault, [], [
+    face(k, [bar, z], [w, z], base, cap, gault, [], [
       { x: 2.55, w: 0.92, floor, head: floor + 2.12, tint: 'enamel:#e6e2d6', light: 0.28 },
     ])
     k.at(bar, 0, z, 0, () => {
@@ -150,6 +152,8 @@ export function freePress(k: Kit, site: Feature) {
       fascia(k, v, y, 'GOOD FOOD')
       for (const s of both) lamp(k, s * (v / 2 - 0.06), y + 2.2, 0.36)
     })
+    // Corner block between both boards
+    k.box(cx - 1.36, y + 2.72, cz + 0.02, 0.24, 0.46, 0.24, dark)
     lid(k, [[-0.1, side], [-0.1, cz], [cx, 0], [bar, 0], [bar, z], [0, z], [0, side]], y + 2.98, lead)
     lamp(k, bar + 0.3, y + 2.25, z + 0.45)
 
@@ -163,14 +167,15 @@ export function freePress(k: Kit, site: Feature) {
       { x: span - 1.6, w: 0.86, sill: y + 1.42, head: y + 2.42, cols: 1, rows: 1, rise: 0.12, frost: 0.4 },
       { x: 0.75, w: 0.7, sill: y + 1.3, head: y + 2.5, cols: 1, rows: 1 },
     ] as Light[]
-    face(k, ...west, base, y + 2.6, coat, lights)
+    const foot: [Vec2, Vec2] = [west[0], [0, cz]]
+    face(k, ...foot, base, cap, coat, lights)
     const slopeTo = (long: number): [number, number][] => [
       [0, top],
       [long / 2, peak],
       [long, top],
     ]
-    gable(k, ...west, y + 2.6, slopeTo(span), coat)
-    plinth(k, ...west, base, y + 1.28, tar)
+    gable(k, ...west, cap, slopeTo(span), coat)
+    plinth(k, ...foot, base, y + 1.28, tar)
     wall(k, ...west, () => {
       const at = (d: number) => span / 2 - d,
         x = at(4)
