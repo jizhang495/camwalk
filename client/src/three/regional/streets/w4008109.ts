@@ -168,7 +168,8 @@ export default {
       drive: 'full',
       wall: cream,
       homes: [
-        ['w803111685', 'L', { paint: '#354a47' }],
+        // Keep the door path away from the footway at the end of the row.
+        ['w803111685', 'R', { paint: '#354a47' }],
         ['w803111686', 'R'],
         ['w803111687', 'L', { paint: '#3c4353' }],
         ['w803111688', 'R', { paint: '#354a47' }],
