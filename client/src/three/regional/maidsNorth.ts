@@ -38,47 +38,68 @@ function blind(k: Kit, o: Opening, tone: string, dressed = true) {
   k.box(o.x, o.sill - 0.04, 0.02 - o.depth / 2, o.w + 0.14, 0.09, 0.12 + o.depth, white)
   if (dressed) wedge(k, o, 0.27, 0.15)
 }
-/** The hipped roof as a whole, in the frame of a front whose party wall stands at `x`. Only No 27 draws it. */
-function hipped(k: Kit, x: number, y: number) {
+/** One half of the hipped roof, west (-1) or east (1) of the party wall at `x`. The ridge lies over No 27. */
+function hipped(k: Kit, x: number, y: number, side: -1 | 1) {
   const [l, r, o] = [x - hip.left, x + hip.right, 0.3],
     c = (l + r) / 2,
     pitch = (hip.ridge - hip.eaves) / run,
     e = y + hip.eaves - o * pitch,
     top = y + hip.ridge,
-    [a, b, d, f]: Point[] = [
-      [l - o, e, o],
-      [r + o, e, o],
-      [r + o, e, -hip.deep - o],
-      [l - o, e, -hip.deep - o],
-    ],
+    back = -hip.deep - o,
+    // Where the hips cross the party wall.
+    d = r + o - x,
+    level = e + d * pitch,
+    p: Point = [x, level, o - d],
+    q: Point = [x, level, back + d],
     n: Point = [c, top, -run],
-    m: Point = [c, top, run - hip.deep]
-  slope(k, slate, a, b, n)
-  slope(k, slate, b, d, m, n)
-  slope(k, slate, d, f, m)
-  slope(k, slate, f, a, n, m)
-  for (const p of [a, b]) k.rod(p[0], p[1] + 0.03, p[2], n[0], n[1] + 0.03, n[2], 0.07, 'slate:#6f6f72', 6)
-  for (const p of [d, f]) k.rod(p[0], p[1] + 0.03, p[2], m[0], m[1] + 0.03, m[2], 0.07, 'slate:#6f6f72', 6)
-  k.rod(...n, ...m, 0.08, 'slate:#6f6f72', 6)
-  // Boarded eaves and gutters on all four sides.
-  const g = y + hip.eaves - 0.12
+    m: Point = [c, top, run - hip.deep],
+    tiles = 'slate:#6f6f72'
+  const rim = (a: Point, b: Point) => k.rod(a[0], a[1] + 0.03, a[2], b[0], b[1] + 0.03, b[2], 0.07, tiles, 6)
+  if (side > 0) {
+    slope(k, slate, [x, e, o], [r + o, e, o], p)
+    slope(k, slate, [r + o, e, o], [r + o, e, back], q, p)
+    slope(k, slate, [r + o, e, back], [x, e, back], q)
+    rim([r + o, e, o], p)
+    rim([r + o, e, back], q)
+  } else {
+    slope(k, slate, [l - o, e, o], [x, e, o], p, n)
+    slope(k, slate, [x, e, back], [l - o, e, back], m, q)
+    slope(k, slate, [l - o, e, back], [l - o, e, o], n, m)
+    slope(k, slate, p, q, m, n)
+    rim([l - o, e, o], n)
+    rim([l - o, e, back], m)
+    rim(n, m)
+    rim(p, n)
+    rim(q, m)
+  }
+  // Party wall up to the slates, seen only where one house stands alone.
+  const under = (z: number) => y + hip.eaves + Math.min(-z, hip.deep + z, d - o) * pitch - 0.05,
+    stops = [0, -(d - o), -(hip.deep - d + o), -hip.deep]
+  gable(
+    k,
+    ...((side > 0 ? [[x, -hip.deep], [x, 0]] : [[x, 0], [x, -hip.deep]]) as [Vec2, Vec2]),
+    y - 0.2,
+    (side > 0 ? [...stops].reverse() : stops).map((z): Vec2 => [side > 0 ? z + hip.deep : -z, under(z)]),
+    gault
+  )
+  // Boarded eaves and gutters.
+  const g = y + hip.eaves - 0.12,
+    [from, to] = side > 0 ? [x, r] : [l, x],
+    wide = to - from,
+    mid = (from + to) / 2 + side * 0.12
   for (const [z, s] of [
     [0, 1],
     [-hip.deep, -1],
   ]) {
-    k.box(c, g + 0.03, z + s * 0.14, r - l + 0.5, 0.05, 0.3, '#35322d')
-    k.box(c, g - 0.01, z + s * 0.33, r - l + 0.72, 0.1, 0.11, dark)
+    k.box(mid, g + 0.03, z + s * 0.14, wide + 0.25, 0.05, 0.3, '#35322d')
+    k.box(mid + side * 0.06, g - 0.01, z + s * 0.33, wide + 0.36, 0.1, 0.11, dark)
   }
-  for (const [u, s] of [
-    [l, -1],
-    [r, 1],
-  ]) {
-    k.box(u + s * 0.14, g + 0.03, -hip.deep / 2, 0.3, 0.05, hip.deep + 0.5, '#35322d')
-    k.box(u + s * 0.33, g - 0.01, -hip.deep / 2, 0.11, 0.1, hip.deep + 0.6, dark)
-  }
+  const edge = side > 0 ? r : l
+  k.box(edge + side * 0.14, g + 0.03, -hip.deep / 2, 0.3, 0.05, hip.deep + 0.5, '#35322d')
+  k.box(edge + side * 0.33, g - 0.01, -hip.deep / 2, 0.11, 0.1, hip.deep + 0.6, dark)
 }
 
-/** No 27, the west half, with the roof of both. */
+/** No 27, the west half, with the ridge. */
 export function twentySeven(k: Kit, site: Feature) {
   onFront(k, site, fronts.n27.edge, (w, base, grade) => {
     const g = grade(w - 1, 0.4),
@@ -90,7 +111,7 @@ export function twentySeven(k: Kit, site: Feature) {
       tall(k, o, 1)
       if (o.sill < g + 2) for (const s of both) shutter(k, o.x + s * (o.w / 2 + 0.33), o.sill, o.head, 0.52, green)
     })
-    hipped(k, w, g)
+    hipped(k, w, g, -1)
     for (const x of [3.95, w + 0.1]) flatDormer(k, x, -1.02, g + 7.32, { w: 1.02, h: 0.98, deep: 1.5, tall: true, cheek: '#dcd8cc' })
     // The tall stack between the two houses has a collar of brick dentils.
     const y = g + 11.1
@@ -145,10 +166,11 @@ export function twentySeven(k: Kit, site: Feature) {
 export function twentyNine(k: Kit, site: Feature) {
   onFront(k, site, fronts.n29.edge, (w, base, grade) => {
     // The eaves run level with those of No 27.
-    const g = grade(1, 0.4) + 0.02,
+    const g = grade(-1, 0.4),
       tone = gault,
       [e, n] = [hip.right, -hip.deep],
       top = g + hip.eaves - 0.08
+    hipped(k, 0, g, 1)
     const x = 1.05,
       foot = grade(x, 0.2)
     brick(k, [0, 0], [e, 0], base, top, tone, [

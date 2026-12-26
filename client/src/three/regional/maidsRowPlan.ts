@@ -161,7 +161,7 @@ export const sideLine = ({ at, x, skew = 0 }: (typeof sides)[number]): [Vec2, Ve
 }
 
 /** Cast-iron railings on the road side of the footway, with gaps where people cross. */
-export const railLine = -1.35
+export const railLine = (x: number) => (x > 892 ? -2.1 : -1.4)
 export const railHigh = 1.12
 export const ironRails: Vec2[][] = (
   [
@@ -172,7 +172,33 @@ export const ironRails: Vec2[][] = (
     [894.4, 912],
     [912, 930.6],
   ] as Vec2[]
-).map(([a, b]) => [besideWay(a, railLine), besideWay(b, railLine)])
+).map(([a, b]) => [besideWay(a, railLine(a)), besideWay(b, railLine(b))])
+
+/** Middle of the road, w36884541, whose raised pavement ends 4.43 m to the south of it. */
+const road: Vec2[] = [
+  [801.7, -428.3],
+  [811.9, -428.3],
+  [844.7, -429.4],
+  [891, -436.1],
+  [915.4, -440.3],
+  [936, -443.8],
+]
+/** The cobbled slope reaches from the railings to the pavement of the road, measured from the footway. */
+export function slopeEnd(x: number) {
+  for (let d = 2.25; d < 3.6; d += 0.05) {
+    const [u, v] = besideWay(x, -d)
+    const away = Math.min(
+      ...road.slice(1).map((b, i) => {
+        const a = road[i],
+          [p, q] = [b[0] - a[0], b[1] - a[1]],
+          t = Math.max(0, Math.min(1, ((u - a[0]) * p + (v - a[1]) * q) / (p * p + q * q)))
+        return Math.hypot(u - a[0] - t * p, v - a[1] - t * q)
+      })
+    )
+    if (away < 4.4) return -d
+  }
+  return -3.6
+}
 
 /** North side: dwarf walls with railings that part the three forecourts. */
 export const forecourts: { line: [Vec2, Vec2]; high: number; rails: boolean }[] = (() => {

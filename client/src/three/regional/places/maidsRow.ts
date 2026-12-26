@@ -19,6 +19,7 @@ import {
   shrubs,
   sideLine,
   sides,
+  slopeEnd,
   wideOf,
 } from '../maidsRowPlan'
 import { along, gardenWall, hedge, pave, shrub } from '../placeParts'
@@ -91,13 +92,11 @@ function* beside(k: Kit, from: number, to: number, near: (x: number) => number, 
     }
   }
 }
-const flat = (n: number) => () => n
-
 const place: Place = {
   *paint(k) {
     // Slabs from the garden walls to the railings, with a cobbled slope down to the road.
-    yield* beside(k, 804.5, 933, flat(railLine - 0.1), (x) => gardenLine(x) + 0.05, 'flags:#b3aea3')
-    for (const [[a], [b]] of ironRails) yield* beside(k, a, b, flat(railLine - 1.25), flat(railLine - 0.1), 'setts:#8d959b')
+    yield* beside(k, 804.5, 933, (x) => railLine(x) - 0.1, (x) => gardenLine(x) + 0.05, 'flags:#b3aea3')
+    for (const [[a], [b]] of ironRails) yield* beside(k, a, b, slopeEnd, (x) => railLine(x) - 0.1, 'setts:#8d959b')
     for (const { kind, line, high } of runs) {
       if (kind === 'rails') railed(k, line)
       else if (kind === 'wall') {

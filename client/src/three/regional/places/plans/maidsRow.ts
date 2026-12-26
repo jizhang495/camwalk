@@ -7,7 +7,7 @@ import { solids, walls } from '../../maidsRowPlan'
 // Nos 32 and 34. They stand a little further towards the road here, clear of the footway. The
 // other two trees by the road are estimates.
 export default {
-  bounds: [803, -442, 936, -412],
+  bounds: [801, -442, 935, -412],
   trees: [
     [863.4, -427.4, 13.5, 8.5, 'Platanus'],
     [889.2, -430.6, 11, 7, 'Platanus'],
