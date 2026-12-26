@@ -148,7 +148,7 @@ const model: BuildingDetail = {
   id: 'w171230692',
   name: 'Eden Court',
   aliases: ['63a Eden Street', 'Higher Grade School'],
-  view: [851.2, -194.2, 861.8, -183.6, 5.2],
+  view: [861.6, -196.8, 861.4, -184.6, 5],
   wall: 'stock:#eeebe2',
   roof: 'slate:#8b8c90',
   eaves: 8.95,

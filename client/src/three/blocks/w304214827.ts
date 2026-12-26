@@ -5,7 +5,7 @@ import type { BuildingDetail } from './types'
 const model: BuildingDetail = {
   id: 'w304214827',
   name: '1–9 Eden Street Backway',
-  view: [852.3, -237.6, 843.6, -228, 2.6],
+  view: [852.3, -237.6, 843.4, -233.6, 2.6],
   wall: 'stock:#d9d0be',
   roof: 'slate:#7f8892',
   eaves: 5.3,

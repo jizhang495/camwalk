@@ -39,7 +39,7 @@ const back = (s: number) =>
 type Garden = NonNullable<HomeChange['garden']>
 const kinds: Record<string, Garden> = { w: 'wall', r: 'rail', b: 'beds', h: 'hedge', p: 'privet' }
 /** One letter for each house: its rear part and its front garden. */
-const row = (first: number, from: number, wide: number, behind: string, gardens: string, paints: string[]) =>
+const row = (first: number, from: number, wide: number, behind: string, gardens: string, paints: `#${string}`[]) =>
   Object.fromEntries(
     paints.map((paint, i): [number, HomeChange] => [
       i,
@@ -221,7 +221,8 @@ export default {
           'w172031008',
           'LRLRRL',
           {
-            at: [4.25, 8.5, 12.75, 17, 21.6],
+            stretch: [2.62, 0],
+            at: [4.9, 9.8, 14.7, 19.62, 24.22],
             each: {
               0: { paint: '#26282b' },
               1: { paint: '#e9e5da' },
@@ -337,5 +338,25 @@ export default {
         ],
       ],
     },
+  ],
+  // Cars stand on the east side only. Which bays are taken is an estimate.
+  parking: [
+    [0, 14, -0.22, 1],
+    [0, 20, -0.06, 4],
+    [0, 31.6, 0.4, 0],
+    [0, 37.4, 0.38, 5],
+    [0, 43.4, 0.36, 2],
+    [0, 55, 0.31, 7],
+    [0, 61, 0.28, 3],
+    [0, 78, 0.68, 6],
+    [0, 84, 0.76, 1],
+    [0, 90, 0.84, 4],
+    [0, 102, 1, 2],
+    [1, 3, 1.5, 5],
+  ],
+  posts: [
+    [0, -1, 38, 'lamp'],
+    [0, -1, 51, 'pole'],
+    [1, -1, 13, 'pole'],
   ],
 } satisfies StreetStudy

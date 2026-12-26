@@ -33,14 +33,14 @@ export type Comb = {
 export const combs: Record<string, Comb> = {
   [portland]: {
     frame: axes([815.1, -209.3], [831.2, -202.3]),
-    tall: [0.4, 6.3, 12.2],
+    tall: [1.2, 7, 12.8],
     side: -1,
     wide: 3.7,
     front: 0.25,
     lobby: 2.7,
     cross: [4.8, 7.6],
     back: 7.6,
-    ends: [0.4, 16.5],
+    ends: [1.2, 17],
     high: 6.05,
     low: 3.45,
     flat: 5.3,
@@ -104,9 +104,9 @@ export const combRings: [string, Vec2[]][] = Object.entries(combs).map(([id, c])
 ])
 const at = (id: string, p: Vec2) => combs[id].frame.map(p)
 /** Old brick wall along the lane between the two groups, and boards round the gardens. */
-export const laneWall: Vec2[] = [at(portland, [16.4, 7.7]), at(backway, [-5.7, 3.6])]
+export const laneWall: Vec2[] = [at(portland, [16.9, 7.7]), at(backway, [-5.7, 3.6])]
 export const boards: Vec2[][] = [
-  [at(portland, [0.3, 7.6]), at(portland, [0.3, 11.6]), at(backway, [-5.9, 14.6])],
+  [at(portland, [1.25, 7.6]), at(portland, [1.25, 11.6]), at(backway, [-5.9, 14.6])],
   [at(backway, [-5.8, 14.6]), at(backway, [-5.8, 17.2]), at(backway, [24.4, 17.2]), at(backway, [24.4, 14.6])],
 ]
 /** Low shrubs in the courts, as size and place. */

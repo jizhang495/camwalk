@@ -57,8 +57,33 @@ export const bays: [side: -1 | 1, from: number, to: number][] = [
 export const pipe = on(97, -3.72).at
 export { boards, laneWall }
 
+const backway: Vec2[] = [
+  [802.6, -144.7],
+  [831.9, -200.3],
+  [841.6, -216.8],
+  [853.3, -239.6],
+  [856.4, -246.7],
+]
+const along = wayFrame(backway)
+/** Strips across a way from one distance to another, for level paving in short pieces. */
+const strips = (on: typeof along, stops: number[], left: (s: number) => number, right: (s: number) => number) =>
+  stops.slice(1).map((b, i): Vec2[] => {
+    const a = stops[i]
+    return [on(a, left(a)).at, on(b, left(b)).at, on(b, right(b)).at, on(a, right(a)).at]
+  })
+const reach = [4.5, 12, 20, 28, 36, 44, 52, 60, 62.8, 70, 76, 81.9]
+/** Ground of the lane between the garden walls, and the drain along its middle. */
+export const lane = {
+  ground: strips(along, reach, () => -2.3, () => 2.4),
+  channel: strips(along, reach, () => -0.14, () => 0.14),
+}
+/** Pavement in front of 50 to 52, which stand farther back than the kerbs reach. */
+export const frontage: Vec2[][] = [
+  [on(122.6, 4.3).at, on(141.2, 4.3).at, [897.6, -248.1], [894.7, -243.7], [893.8, -240], [892.6, -240.4], [890.4, -233]],
+]
+
 export default {
-  bounds: [805, -279, 912, -118],
+  bounds: [802, -277, 903, -123],
   ways: [street],
   kerbs: { [street]: kerbs },
   walls: [

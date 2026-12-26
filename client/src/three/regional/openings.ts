@@ -110,6 +110,7 @@ import { burleighRings } from './burleighPlan'
 import { arcade as kingStreetArcade, arcadeCeiling, kingStreetNorthRings } from './kingStreetNorthPlan'
 import { eightBRing, nineARing, nineRing } from './places/plans/conistonEnd'
 import { yardRings } from './places/plans/hintonYard'
+import { combRings } from './edenBackwayPlan'
 
 // The map draws one outline for all storeys. These buildings stand open below
 // or beside an upper floor, so walkers need the outline of the lower walls.
@@ -203,6 +204,8 @@ openRings.set('w129692491', splayRing(points('w129692491')))
 for (const [id, ring] of philipsMillRings) openRings.set(id, ring)
 // The boathouses and houses below Banhams Close stand square to their own fronts.
 for (const [id, ring] of boatRings) openRings.set(id, ring)
+// The saw-tooth houses on Eden Street Backway stand beside their outlines, with courts between them.
+for (const [id, ring] of combRings) openRings.set(id, ring)
 // The shops of 15 and 16 Bridge Street stand back under two jetties, with a way in to Jordan’s Yard.
 const timber = points(timberId)
 if (timber.length === 6) openRings.set(timberId, timberRing(timber))

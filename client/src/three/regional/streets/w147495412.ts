@@ -12,7 +12,7 @@ import type { StreetStudy } from '../streetStudies'
 // estimates. So is the house behind Eden House, which only the survey shows.
 const white = '#efece3',
   black = '#2a2b2c'
-const paints = ['#33483f', '#e8e5da', '#6b2d33', '#23457c', '#e6e2d6', '#4b5c66', '#26282b']
+const paints: `#${string}`[] = ['#33483f', '#e8e5da', '#6b2d33', '#23457c', '#e6e2d6', '#4b5c66', '#26282b']
 const gardens = ['hedge', 'wall', 'beds', 'privet', 'wall', 'hedge', 'beds'] as const
 
 export default {
