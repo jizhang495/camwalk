@@ -93,7 +93,7 @@ export default {
                 ridge: 7.4,
                 wall: brown,
                 paint: black,
-                passage: [0.94, 0.88, 'arch'],
+                passage: [0.9, 0.88, 'arch'],
                 bay: {
                   shape: 'canted',
                   storeys: 1,
@@ -233,7 +233,7 @@ export default {
           {
             paint: '#5b4436',
             door: 1.4,
-            passage: [0.02, 0.8, 'arch'],
+            passage: [0.1, 0.8, 'arch'],
             lower: [[0.78, 1, 1]],
             outrigger: [
               { side: 'left', one: 1 },
@@ -648,7 +648,7 @@ export default {
             paint: '#28305c',
             loft: ['box'],
             lower: [[0.5, 1.5, 2]],
-            passage: [0.93, 0.88, 'arch'],
+            passage: [0.91, 0.88, 'arch'],
             outrigger: { two: 3.5, one: 1, side: 'left' },
           },
         ],
@@ -754,7 +754,7 @@ export default {
                 paint: '#2f5872',
                 door: 1.5,
                 lower: [[0.72, 1.4, 2]],
-                passage: [0.02, 0.85, 'arch'],
+                passage: [0.095, 0.85, 'arch'],
 
                 outrigger: { one: 2.5, side: 'left' },
               },
