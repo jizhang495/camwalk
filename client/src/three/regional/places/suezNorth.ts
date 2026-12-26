@@ -53,7 +53,6 @@ function mouth(k: Kit) {
   const wall = (from: number, to: number, r: number, tall: number) =>
     gardenWall(k, [at(from, r), at(to, r)], tall - 0.06, gault, coping, 0.22)
   wall(portal.to, doors[0][0], west, high.west)
-  wall(doors[0][1], doors[1][0], west, high.west)
   wall(doors[1][1], 105.45, west, high.west)
   for (const [a, b] of doors) facing(k, (a + b) / 2, west, () => boards(k, b - a, 1.9, blue))
 

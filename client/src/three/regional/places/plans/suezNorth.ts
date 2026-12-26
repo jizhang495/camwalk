@@ -41,8 +41,7 @@ export default {
   walls: [
     ['jamb', [at(portal.from, west), at(passage[0], west)], 0.24, portal.high],
     ['west', [at(passage[1], west), at(100.35, west)], 0.24, high.west],
-    // The rear wing of 316 Mill Road stands here. Take this piece away when that house is built.
-    ['wing', [at(100.35, west), at(103.25, west)], 0.24, high.west],
+    // The rear wing of 316 Mill Road stands between the two doors.
     ['west-end', [at(103.25, west), at(105.4, west)], 0.24, high.west],
     ['east', [at(passage[1] + 0.1, east), at(105.75, east)], 0.24, high.east],
   ],

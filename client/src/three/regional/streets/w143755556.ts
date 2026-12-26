@@ -1,4 +1,4 @@
-import type { Finish, HomeOptions, Wing, WingRoof } from '../homeTypes'
+import type { Finish, HomeChange, HomeOptions, HomeRow, Wing, WingRoof } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // The south side of Mill Road from Hobart Road past Madras Road to Suez Road, and
@@ -20,6 +20,19 @@ import type { StreetStudy } from '../streetStudies'
 // https://www.geograph.org.uk/photo/6923022 (October 2020, 334 from Madras Road)
 // https://www.geograph.org.uk/photo/6938867 (August 2021, the row from the east)
 // Most of 320 to 332 is an estimate.
+//
+// 215 to 285 on the north side and 252 to 256 and 304 to 316 on the south side, all of
+// about 1870 to 1900 but for the vicarage. Heights and wings are from the same survey,
+// which lies 1 to 3 m too far east here, so the wings stand by the outlines. Fronts seen
+// in photographs of 30 and 31 August 2021:
+// - https://capturingcambridge.org/mill-road-area/ with pages for 215, 223, 231, 233, 249,
+//   254, 257, 269, 277, 285, 300, 310 and 312 Mill Road
+// - https://www.geograph.org.uk/photo/3804209 (January 2014), 235 to 285 from the west
+// - https://www.geograph.org.uk/photo/8157502 (August 2025), 304 to 316
+// - https://www.geograph.org.uk/photo/6927544 (October 2020), the wing of 316 on Suez Road
+// - https://www.geograph.org.uk/photo/7189905 (June 2022), the west side of 215
+// Estimates: the doors of 219, 249, 261, 273 and 275, the fronts of 261, 273 and 275, the
+// vicarage, the sheds, everything behind the houses but its height, and all colours to a shade.
 
 const wing = (
   left: number,
@@ -82,6 +95,60 @@ const kerbWall = 0.62
 const behind = (left: number, right: number, wing: Wing = outrigger) => ({
   add: [{ at: [left, right, 8.4, 11.6] as [number, number, number, number], wing }],
 })
+
+// North side from Holland Place to Cyprus Road, and its opposite.
+const old = 'gault:#a4966f'
+const buff = 'gault:#c2b084'
+const brown = 'gault:#94805f'
+const redBrick = 'brick:#94503c'
+const sand = '#d2b88f'
+const slateHip = 'slate:#5f656b'
+/** A sash over the door and two under one head over the bay, on either side of a white pier. */
+const twin: HomeOptions['upperWindows'] = [
+  [0.19, 0.82, 1],
+  [0.69, 1.68, 2],
+]
+const terrace = {
+  gutter: '#2c2e30',
+  stackRows: 1,
+  pots: 6,
+  paving: 'concrete',
+  gardenWall: 'gault:#9c8a66',
+} satisfies HomeChange
+const lowStone = (paint: `#${string}`): HomeChange['bay'] => ({
+  shape: 'canted',
+  storeys: 1,
+  wide: 2.3,
+  out: 0.65,
+  top: 'parapet',
+  lights: 1,
+  paint,
+  base: `render:${paint}`,
+  apron: `render:${paint}`,
+})
+const tallStone = (paint: `#${string}`, apron: Finish): HomeChange['bay'] => ({
+  storeys: 2,
+  wide: 2.35,
+  out: 0.68,
+  top: 'hip',
+  lights: 1,
+  paint,
+  base: `render:${paint}`,
+  apron,
+})
+// The mapped line runs 1 to 2 m north of the middle of the road here. So the low walls of 215
+// to 257 stand a little inside the drawn footway, which is then as wide as the real one.
+const near = 4.45
+const saw = {
+  ...terrace,
+  footway: near,
+  type: 'stoneBayRow',
+  edge: 3,
+  stack: 'left',
+  pots: 4,
+  potColour: '#b8a17a',
+  upperWindows: twin,
+} satisfies Partial<HomeRow>
 
 export default {
   homes: [
@@ -378,6 +445,903 @@ export default {
       gutter: '#b9a680',
       paint: '#232628',
       homes: [['w753550217', 'C']],
+    },
+    // 215 and 217, one pair beside Holland Place. 215 was a hair salon in 2021.
+    {
+      ...terrace,
+      type: 'tallBayRow',
+      edge: 3,
+      footway: near,
+      eaves: 6.6,
+      ridge: 8,
+      depth: 8.2,
+      rear: false,
+      porch: 'round',
+      keystone: true,
+      heads: [2.55, 5.55],
+      upperWindows: [[0.2, 0.85, 1]],
+      stack: 'far',
+      pots: 4,
+      finial: '#8d4a37',
+      gardenWall: 'brick:#a98a63',
+      homes: [
+        [
+          'w757286119',
+          'R',
+          {
+            coat: 'painted:#e4e5ea',
+            sides: 'painted:#e4e5ea',
+            dentil: 'painted:#5b6166',
+            lintel: 'render:#5b6166',
+            sill: '#5b6166',
+            trim: '#5b6166',
+            bay: tallStone('#5b6166', 'painted:#e4e5ea'),
+            doorStyle: 'half',
+            paint: '#4a4f54',
+            plaque: [0.03, 4.55, 0.5, 0.4],
+            add: [wing(1.4, 5.4, 8.2, 13.2, 4.9, 7.1), wing(1.4, 5.4, 13.2, 14.7, 2.7)],
+          },
+        ],
+        [
+          'w132854416',
+          'L',
+          {
+            wall: dark,
+            dentil: dark,
+            lintel: 'render:#ecebe5',
+            sill: '#ecebe5',
+            bay: tallStone(white, dark),
+            doorStyle: 'fan',
+            paint: '#ecebe6',
+            add: [wing(0, 3, 8.2, 11, 4.9, 7.1), wing(0, 3, 11, 13.2, 2.8)],
+          },
+        ],
+      ],
+    },
+    // 219 to 231 step back from the street one by one, so that each west wall shows.
+    {
+      ...saw,
+      eaves: 7,
+      ridge: 8.5,
+      homes: [
+        [
+          'w134027653',
+          'L',
+          {
+            wall: buff,
+            sides: 'gault:#8d7d5e',
+            lintel: `render:${cream}`,
+            heads: [2.5, 5.75],
+            bay: lowStone(cream),
+            potColour: '#9c4a35',
+            dormers: [{ at: 0.55, wide: 2.1, lights: 2, high: 1, up: 0.15, roof: 'hip', wall: 'zinc:#4d4b57' }],
+            outrigger: { side: 'left', two: 3, one: 1.5, wide: 2.9, eaves: 5, ridge: 5.9 },
+          },
+        ],
+      ],
+    },
+    {
+      ...saw,
+      type: 'tallBayRow',
+      eaves: 6.6,
+      ridge: 8.3,
+      homes: [
+        [
+          'w134027647',
+          'R',
+          {
+            wall: buff,
+            porch: 'round',
+            heads: [2.5, 5.45],
+            lintel: `render:${cream}`,
+            bay: {
+              storeys: 2,
+              wide: 2.5,
+              out: 0.68,
+              top: 'flat',
+              lights: 1,
+              brick: buff,
+              base: buff,
+              apron: buff,
+              paint: cream,
+            },
+            upperWindows: [[0.18, 0.72, 1]],
+            trim: '#cfc3a6',
+            stack: 'right',
+            dormers: [{ at: 0.6, wide: 1.9, lights: 2, high: 1, up: 0.15, roof: 'hip', wall: 'zinc:#4d4b57' }],
+            outrigger: { side: 'left', two: 2, one: 2.5, wide: 2.9, eaves: 4.9, ridge: 5.7 },
+          },
+        ],
+      ],
+    },
+    // Red courses round both sides, a gabled stone hood and the name in a red frame.
+    {
+      ...saw,
+      eaves: 6.7,
+      ridge: 8.5,
+      homes: [
+        [
+          'w134027644',
+          'R',
+          {
+            wall: buff,
+            dentil: redBrick,
+            cogged: 'eaves',
+            band: redBrick,
+            bandAt: [2.95, 3.65, 4, 5.75],
+            bandHigh: 0.09,
+            heads: [2.5, 5.55],
+            tall: [1.65, 1.62],
+            lintel: `render:${white}`,
+            bay: { ...lowStone('#e3d8c4'), top: 'hip' },
+            hood: 'zinc:#cfc5b2',
+            porch: 'gable',
+            porchSize: [1.55, 0.3],
+            porchFace: `render:${white}`,
+            porchPaint: white,
+            patches: [[0.4, 0.86, 4.68, 5.3, redBrick]],
+            plaque: [0.4, 4.99, 0.66, 0.44, 'CARLTON HOUSE'],
+            outrigger: { side: 'right', two: 3.5, one: 2.5, wide: 3.4, eaves: 5.2, ridge: 6.2 },
+          },
+        ],
+      ],
+    },
+    {
+      ...saw,
+      eaves: 6.3,
+      ridge: 8.2,
+      homes: [
+        [
+          'w134027654',
+          'L',
+          {
+            wall: dark,
+            dentil: 'brick:#6f4438',
+            cogged: 'eaves',
+            band: 'brick:#6f4438',
+            bandAt: [2.95, 3.55, 5.3],
+            bandHigh: 0.09,
+            arch: 'scalloped',
+            motif: true,
+            lintel: `render:${cream}`,
+            sill: cream,
+            heads: [2.5, 5.2],
+            bay: { ...lowStone(cream), roundels: true },
+            plaque: [0.4, 4.6, 0.62, 0.36, 'ANNERDALE HOUSE'],
+            outrigger: { side: 'left', two: 3, one: 2.5, wide: 2.8, eaves: 5, ridge: 5.9 },
+          },
+        ],
+      ],
+    },
+    {
+      ...saw,
+      eaves: 6.2,
+      ridge: 8,
+      homes: [
+        [
+          'w134027648',
+          'R',
+          {
+            wall: dark,
+            sides: 'gault:#c4ab74',
+            dentil: 'gault:#8d7f62',
+            gutter: '#dcdbd4',
+            heads: [2.5, 5.1],
+            lintel: `render:${white}`,
+            sill: white,
+            bay: { ...lowStone('#e4dfd3'), top: 'hip' },
+            hood: slateHip,
+            outrigger: { side: 'right', two: 3, one: 1, wide: 3.3, eaves: 5.2, ridge: 6 },
+          },
+        ],
+      ],
+    },
+    // Two doors under one white beam. Traffic lights and Hemingford Road at the free gable.
+    {
+      ...saw,
+      eaves: 6.7,
+      ridge: 8.9,
+      porch: 'none',
+      doorHead: `render:${white}`,
+      heads: [2.5, 5.5],
+      upperWindows: [
+        [0.2, 0.86, 1],
+        [0.68, 0.98, 1],
+      ],
+      lintel: `render:${white}`,
+      sill: white,
+      bay: lowStone(white),
+      gardenWall: 'gault:#7c6a55',
+      homes: [
+        [
+          'w132854411',
+          'RL',
+          {
+            each: {
+              0: {
+                wall: 'gault:#cdb67f',
+                dentil: 'gault:#cdb67f',
+                paint: '#8893a5',
+                stack: 'left',
+                roofLights: [0.25, 0.55, 0.8],
+                loft: ['light'],
+                patches: [[0.45, 1.25, 4.35, 5.05, 'render:#e8e6df']],
+                outrigger: { side: 'right', two: 5.8, wide: 3.4, eaves: 5.6, ridge: 7.5 },
+              },
+              1: {
+                wall: old,
+                dentil: old,
+                paint: '#e9e8e3',
+                stack: 'right',
+                walls: { right: {} },
+                outrigger: { side: 'left', two: 5.8, wide: 3.4, eaves: 5.6, ridge: 7.5 },
+              },
+            },
+          },
+        ],
+      ],
+    },
+    // 233 and 235. The outlines take in their stone bays.
+    {
+      ...terrace,
+      type: 'stoneBayRow',
+      edge: [9, 3],
+      fill: true,
+      setBack: 1,
+      footway: near,
+      eaves: 6.2,
+      ridge: 8.2,
+      depth: 8,
+      wall: dark,
+      dentil: 'brick:#7d5140',
+      arch: 'scalloped',
+      lintel: `render:${white}`,
+      sill: white,
+      gutter: '#e6e5df',
+      heads: [2.55, 5.3],
+      upperWindows: twin,
+      bay: { ...lowStone(white), roundels: true },
+      potColour: '#a5553c',
+      gardenWall: 'gault:#7f7157',
+      paving: 'tiles',
+      paint: '#ecebe6',
+      homes: [
+        [
+          'w132852499',
+          'R',
+          {
+            stack: 'left',
+            pots: 5,
+            outrigger: { side: 'right', two: 3.2, wide: 3.9, eaves: 5.2, ridge: 7.4 },
+          },
+        ],
+        [
+          'w1445747696',
+          'L',
+          {
+            doorStyle: 'fan',
+            sides: 'gault:#b8a883',
+            loft: ['light'],
+            roofLights: [0.1],
+            stack: 'right',
+            pots: 2,
+            walls: { right: { lower: [[0.62, 0.7, 1]], upper: [] } },
+            outrigger: { side: 'left', two: 3.2, wide: 3.9, eaves: 5.2, ridge: 7.4 },
+          },
+        ],
+      ],
+    },
+    // 249 and 251, Ivy Villas of 1870, taller than their neighbours. An arched way to the
+    // yards stands between the bays.
+    {
+      ...terrace,
+      type: 'stoneBayRow',
+      edge: 4,
+      footway: near,
+      eaves: 6.3,
+      ridge: 9.2,
+      depth: 8.4,
+      wall: 'gault:#9b835c',
+      dentil: 'gault:#9b835c',
+      heads: [2.6, 5.4],
+      tall: [1.8, 1.6],
+      hood: slateHip,
+      gardenWall: 'gault:#9a8560',
+      potColour: '#9a7a5a',
+      homes: [
+        [
+          'w134027642',
+          'LR',
+          {
+            each: {
+              0: {
+                bay: { ...lowStone(white), top: 'hip', at: 0.55, wide: 2.2 },
+                upperWindows: [
+                  [0.2, 0.8, 1],
+                  [0.56, 0.85, 1],
+                ],
+                lintel: `render:${white}`,
+                passage: [0.9, 0.95, 'arch'],
+                storePaint: '#4a4740',
+                plaque: [0.93, 5, 0.85, 0.5, 'IVY VILLAS'],
+                garden: 'privet',
+                leaves: '#3c4a2c',
+                outrigger: { side: 'left', two: 1.5, one: 2, wide: 2.6, eaves: 5.3, ridge: 6.4 },
+              },
+              1: {
+                porch: 'none',
+                doorStyle: 'plank',
+                paint: '#d8bf9c',
+                lintel: 'render:#c3a6a2',
+                sill: '#b99c98',
+                reveals: '#bfa29e',
+                bay: { ...lowStone('#c3a4a3'), top: 'hip', at: 0.55, wide: 2.2 },
+                upperWindows: [
+                  [0.14, 0.8, 1],
+                  [0.55, 0.85, 1],
+                ],
+                stack: 'left',
+                walls: { right: { gable: [[0.5, 0.66, 1]] } },
+                outrigger: { side: 'right', two: 4.5, one: 5, wide: 2.6, eaves: 5.2, ridge: 7, low: 3 },
+              },
+            },
+          },
+        ],
+      ],
+    },
+    // 253, 255 and 257, each front in another dress under one new slate roof.
+    {
+      ...terrace,
+      type: 'stoneBayRow',
+      edge: 3,
+      footway: near,
+      eaves: 5.6,
+      ridge: 8,
+      bay: false,
+      heads: [2.5, 4.95],
+      tall: [1.7, 1.45],
+      arch: 'segment',
+      crest: '#a34a34',
+      crested: true,
+      potColour: '#9c4a35',
+      homes: [
+        [
+          'w134027650',
+          'LRL',
+          {
+            at: [3.7, 8],
+            each: {
+              0: {
+                coat: 'painted:#ecebe9',
+                lintel: 'render:#5a5d66',
+                sill: '#5a5d66',
+                paint: '#ecebe6',
+                lower: [[0.69, 1.3, 2]],
+                upperWindows: [
+                  [0.19, 0.62, 1],
+                  [0.7, 0.86, 1],
+                ],
+                stack: 'none',
+                gardenWall: 'brick:#8c3f31',
+                outrigger: { side: 'left', two: 3, one: 1, wide: 2.3, eaves: 5, ridge: 6.4 },
+              },
+              1: {
+                wall: 'gault:#8b7552',
+                lintel: 'brick:#9a4a34',
+                porch: 'arch',
+                keystone: false,
+                band: 'brick:#8f4a38',
+                bandAt: [3.75],
+                bandHigh: 0.09,
+                patches: [[0.7, 1.75, 2.5, 2.8, 'render:#cdb98f']],
+                paint: '#c9a98a',
+                lower: [[0.7, 1.45, 2]],
+                upperWindows: [
+                  [0.16, 0.66, 1],
+                  [0.72, 0.78, 1],
+                ],
+                stack: 'left',
+                garden: 'rail',
+                paving: 'tiles',
+                outrigger: { side: 'right', two: 1, one: 3, wide: 2.4, eaves: 5, ridge: 5.6 },
+              },
+              2: {
+                wall: 'gault:#ccb377',
+                sides: 'gault:#8f7a56',
+                lintel: `render:${white}`,
+                sill: white,
+                porch: 'arch',
+                keystone: true,
+                paint: '#e4e2da',
+                dentil: 'gault:#ccb377',
+                band: 'brick:#b5573a',
+                bandAt: [0.75, 2.95, 3.45, 4.95],
+                bandHigh: 0.1,
+                bandOn: 'front',
+                patches: [[0.66, 2, 2.5, 2.82, `render:${white}`]],
+                wideMiddle: true,
+                lower: [[0.66, 1.75, 3]],
+                upperWindows: [
+                  [0.17, 0.72, 1],
+                  [0.66, 0.92, 1],
+                ],
+                stack: 'right',
+                garden: 'paved',
+                outrigger: { side: 'left', two: 3.5, wide: 3.2, eaves: 5, ridge: 5.6 },
+              },
+            },
+          },
+        ],
+      ],
+    },
+    // 259 and 261, lower and tiled, one lean-to over the bays and the arched doors.
+    {
+      ...terrace,
+      type: 'roofedBayRow',
+      edge: 3,
+      garden: 'paved',
+      eaves: 5.6,
+      ridge: 7.5,
+      depth: 8.4,
+      stretch: [0, 0, 0, 1.4],
+      cover: 'plain:#5d4a3f',
+      crest: '#5d4a3f',
+      wall: 'gault:#a18e62',
+      gutter: '#dcdad2',
+      glazing: 'plain',
+      heads: [2.35, 4.9],
+      tall: [1.5, 1.35],
+      lintel: 'gault:#b79c68',
+      upperWindows: [
+        [0.2, 0.75, 1],
+        [0.62, 1.3, 2],
+      ],
+      bay: { shape: 'square', wide: 2.5, out: 0.45, lights: 3, paint: white, base: 'gault:#a18e62' },
+      paint: '#e3ddd0',
+      doorStyle: 'half',
+      hood: 'plain:#5d4a3f',
+      pots: 4,
+      homes: [
+        [
+          'w132852498',
+          'LR',
+          {
+            each: {
+              0: { stack: 'none', outrigger: { side: 'left', two: 4, wide: 2.4, eaves: 4.4, ridge: 5.4 } },
+              1: {
+                stack: 'none',
+                walls: { right: {} },
+                outrigger: { side: 'right', two: 6, wide: 2.6, eaves: 4.7, ridge: 5.9 },
+              },
+            },
+          },
+        ],
+      ],
+    },
+    // 263 to 271, five fronts of buff stone and gault between Belgrave Road and Cyprus Road.
+    {
+      ...terrace,
+      type: 'tallBayRow',
+      edge: 11,
+      eaves: 6.1,
+      ridge: 8.2,
+      depth: 8.8,
+      wall: old,
+      dentil: 'gault:#b09f74',
+      lintel: `render:${sand}`,
+      sill: sand,
+      arch: 'segment',
+      heads: [2.5, 5.05],
+      tall: [1.65, 1.55],
+      upperWindows: [[0.18, 0.84, 1]],
+      bay: { ...tallStone(sand, old), camber: true },
+      doorStyle: 'long',
+      finial: '#9a4b36',
+      trim: '#2e3032',
+      potColour: '#a04c38',
+      rear: [4.6, 6.1, 'shed'],
+      homes: [
+        [
+          'w132852500',
+          'LRLRL',
+          {
+            each: {
+              0: {
+                wall: 'painted:#d3c5a8',
+                sides: old,
+                bay: { ...tallStone('#cfc0a0', 'painted:#cfc0a0'), top: 'flat' },
+                dentil: 'painted:#d3c5a8',
+                paint: '#5b5f63',
+                stack: 'right',
+                pots: 5,
+                rear: false,
+                add: [wing(0, 2.4, 8.8, 10.6, 4.1, 5, 'lean'), wing(0, 2.4, 10.6, 13.4, 2.4)],
+              },
+              1: {
+                coat: 'painted:#e9e8e2',
+                lintel: 'render:#e9e8e2',
+                sill: '#e2e1da',
+                bay: tallStone('#ecebe6', 'painted:#e9e8e2'),
+                paint: '#25306b',
+                stack: 'none',
+                add: [wing(1.4, 4.62, 11.8, 14, 2.7)],
+              },
+              2: {
+                bay: { ...tallStone(sand, old), top: 'flat', camber: true },
+                wall: 'gault:#a08659',
+                paint: '#27356d',
+                stack: 'right',
+                pots: 7,
+                add: [wing(0, 2.7, 11.8, 14, 2.7)],
+              },
+              3: { paint: '#1f2124', stack: 'none' },
+              4: { paint: '#1f2124', stack: 'right', walls: { right: {} }, add: [wing(0, 2.6, 11.8, 14, 2.7)] },
+            },
+          },
+        ],
+      ],
+    },
+    // 273 to 277 beside the way to the yards.
+    {
+      ...terrace,
+      type: 'stoneBayRow',
+      edge: 9,
+      eaves: 6,
+      ridge: 8.1,
+      depth: 7.5,
+      wall: brown,
+      cover: 'plain:#6a5a4d',
+      crest: '#5e5148',
+      porch: 'none',
+      doorLintel: true,
+      lintel: `render:${white}`,
+      sill: white,
+      heads: [2.55, 5.15],
+      tall: [1.7, 1.6],
+      bay: { ...lowStone(white), top: 'hip' },
+      hood: 'plain:#6a5a4d',
+      gutter: '#e2e1da',
+      pipe: '#e2e1da',
+      upperWindows: [
+        [0.2, 0.84, 1],
+        [0.62, 0.95, 1],
+      ],
+      stack: 'left',
+      pots: 4,
+      rear: [4.6, 6.1, 'shed'],
+      homes: [
+        [
+          'w132852504',
+          'LRL',
+          {
+            each: {
+              0: {
+                rear: [4.8, 6.3, 'gable'],
+                stack: 'right',
+                paint: '#2b4537',
+                wall: old,
+                walls: { left: {} },
+              },
+              1: { stack: 'none', paint: '#7c2528' },
+              2: {
+                stack: 'right',
+                doorStyle: 'fan',
+                paint: '#eeede8',
+                bay: { base: brown },
+                garden: 'open',
+                paving: 'gravel',
+                plaque: [0.12, 2.82, 0.95, 0.24, 'SYCAMORE HOUSE'],
+                walls: { right: {} },
+                add: [wing(0, 2.3, 10.5, 16, 2.7)],
+              },
+            },
+          },
+        ],
+      ],
+    },
+    // 279 to 285. The western two are lilac, with one dark hood from bay to bay.
+    {
+      ...terrace,
+      type: 'stoneBayRow',
+      edge: 11,
+      eaves: 6,
+      ridge: 7.9,
+      depth: 8.3,
+      wall: 'gault:#8f8062',
+      band: redBrick,
+      bandAt: [3.45, 4.75],
+      bandHigh: 0.09,
+      dentil: redBrick,
+      cogged: 'eaves',
+      crest: '#a34a34',
+      heads: [2.6, 5.35],
+      tall: [1.7, 1.55],
+      upperWindows: twin,
+      potColour: '#9c4a35',
+      homes: [
+        [
+          'w132852506',
+          'RLRL',
+          {
+            each: {
+              0: {
+                coat: 'painted:#d9d6e6',
+                sides: 'painted:#d9d6e6',
+                lintel: 'render:#e1dfea',
+                sill: '#e4e3ea',
+                bay: { ...lowStone('#e1dfea'), top: 'flat' },
+                trim: '#33353f',
+                gutter: '#23294a',
+                paint: '#1f2024',
+                garden: 'rail',
+                stack: 'left',
+                potColour: '#c0a579',
+                rear: [
+                  [4.2, [4.4, 6.9, 'shed']],
+                  [7.2, 3.5],
+                ],
+              },
+              1: {
+                coat: 'painted:#d9d6e6',
+                lintel: 'render:#e1dfea',
+                sill: '#e4e3ea',
+                bay: { ...lowStone('#e1dfea'), top: 'flat' },
+                trim: '#33353f',
+                gutter: '#23294a',
+                paint: '#1f2024',
+                garden: 'rail',
+                stack: 'right',
+                rear: [
+                  [4.2, [4.8, 6.9, 'shed']],
+                  [7.2, 3.5],
+                ],
+              },
+              2: {
+                lintel: 'render:#a9a7a1',
+                sill: '#a9a7a1',
+                bay: { ...lowStone('#a9a7a1'), top: 'battlement' },
+                paint: '#23273f',
+                stack: 'none',
+                gardenWall: 'brick:#8c4335',
+                rear: [4.9, 7.1, 'shed'],
+              },
+              3: {
+                lintel: 'render:#d6c8a8',
+                sill: '#d6c8a8',
+                sides: 'gault:#c6b27f',
+                quoins: 'brick:#a03f2e',
+                bay: { ...lowStone('#d6c8a8'), top: 'flat' },
+                trim: '#33353a',
+                doorStyle: 'half',
+                paint: '#e9e8e3',
+                stack: 'right',
+                walls: { right: {} },
+                rear: [4.9, 7.1, 'shed'],
+              },
+            },
+          },
+        ],
+      ],
+    },
+    // South side. 256 and 254 opposite Holland Place.
+    {
+      ...terrace,
+      type: 'stoneBayRow',
+      edge: 3,
+      eaves: 6.9,
+      ridge: 8.5,
+      depth: 8,
+      wall: 'gault:#85765b',
+      sides: 'gault:#b9a679',
+      band: 'brick:#8b3f31',
+      bandAt: [3.3, 4.5, 6.05],
+      bandHigh: [0.1, 0.1, 0.3],
+      dentil: 'brick:#8b3f31',
+      cogged: 'eaves',
+      lintel: `render:${cream}`,
+      sill: cream,
+      heads: [2.6, 5.75],
+      tall: [1.75, 1.6],
+      upperWindows: twin,
+      bay: { ...lowStone(cream), roundels: true },
+      potColour: '#9c4a35',
+      gutter: '#a9a9a4',
+      gardenWall: 'gault:#8a7758',
+      rear: [
+        [5.8, [5.7, 7.7, 'shed']],
+        [2.4, 3.1],
+      ],
+      homes: [
+        [
+          'w129695132',
+          'RL',
+          {
+            each: {
+              0: { paint: '#b3262b', doorStyle: 'half', garden: 'privet', stack: 'left', walls: { left: {} } },
+              1: { paint: '#26376b', doorStyle: 'half', frame: '#4a2a22', stack: 'none', walls: { right: {} } },
+            },
+          },
+        ],
+      ],
+    },
+    // The vicarage of St Philip's at 252, a later house behind a forecourt.
+    {
+      type: 'buffHouse',
+      edge: 1,
+      eaves: 5.5,
+      ridge: 7.5,
+      roof: ['gable', 'hip'],
+      main: [2.3, 14.9],
+      side: [2.5, 3.6, 'lean'],
+      wall: 'brick:#a57a62',
+      band: undefined,
+      bandAt: [],
+      cover: 'concrete:#4c4541',
+      crest: '#4c4541',
+      frame: '#ecebe5',
+      upperWindows: [
+        [0.12, 1.1, 2],
+        [0.42, 1.1, 2],
+        [0.75, 1.7, 3],
+      ],
+      lower: [
+        [0.42, 1.1, 2],
+        [0.75, 2.2, 3],
+      ],
+      garden: 'open',
+      drive: 'none',
+      homes: [['w129695122', 'R']],
+    },
+    // 308, 306 and 304, flat fronts on the pavement.
+    {
+      ...terrace,
+      type: 'lintelRow',
+      edge: 1,
+      eaves: 5.7,
+      ridge: 7.8,
+      depth: 8.6,
+      porch: 'round',
+      keystone: true,
+      wall: 'gault:#97886a',
+      sides: 'gault:#b5a273',
+      dentil: 'gault:#97886a',
+      lintel: `render:${white}`,
+      sill: white,
+      potColour: '#b59a6c',
+      paint: '#1f2124',
+      lower: [[0.66, 1.05, 1]],
+      upperWindows: [
+        [0.2, 0.84, 1],
+        [0.7, 0.98, 1],
+      ],
+      homes: [
+        [
+          'w134111535',
+          'LRL',
+          {
+            each: {
+              0: {
+                stack: 'none',
+                outrigger: { side: 'left', two: 2.5, one: 1.5, wide: 2.1, eaves: 4.4, ridge: 5.3 },
+              },
+              1: {
+                coat: 'painted:#e6dfc6',
+                stack: 'left',
+                outrigger: { side: 'right', two: 6.5, one: 3.5, wide: 2.4, eaves: 4.5, ridge: 5.5 },
+              },
+              2: {
+                stack: 'right',
+                walls: { right: {} },
+                fences: [['fence', [4.95, 0.6], [7.5, 0.6], 2.3, '#1d1f21']],
+                outrigger: { side: 'left', two: 6.5, one: 3.5, wide: 2.2, eaves: 4.5, ridge: 5.5 },
+              },
+            },
+          },
+        ],
+      ],
+    },
+    // 316 to 310 from Suez Road. The bathroom wing of 316 stands on that street, behind a
+    // small yard.
+    {
+      ...terrace,
+      type: 'redBayRow',
+      edge: 1,
+      eaves: 5.6,
+      ridge: 8.2,
+      depth: 8.7,
+      wall: 'gault:#a99a70',
+      lintel: redBrick,
+      dentil: redBrick,
+      band: redBrick,
+      bandAt: [3.35, 4.5],
+      bandHigh: 0.09,
+      porch: 'round',
+      heads: [2.45, 4.95],
+      tall: [1.6, 1.5],
+      hood: slateHip,
+      sill: white,
+      potColour: '#a5553c',
+      upperWindows: two,
+      gardenWall: 'gault:#a8946a',
+      homes: [
+        [
+          'w134111545',
+          'RLRL',
+          {
+            at: [5, 10, 14.5],
+            each: {
+              0: {
+                stack: 'left',
+                sides: 'gault:#c0ad7c',
+                walls: { left: {} },
+                paint: '#5b3a28',
+                add: [
+                  wing(1.2, 4.4, 8.7, 11, 4.9, 5.5),
+                  {
+                    at: [0.28, 3.1, 11, 13.85],
+                    wing: {
+                      eaves: 5.3,
+                      wall: 'gault:#a08a58',
+                      trim: '#33342f',
+                      walls: { left: {}, front: {} },
+                    },
+                  },
+                ],
+              },
+              1: {
+                ring: `render:${white}`,
+                keystone: true,
+                paint: '#6f7f7a',
+                bay: { brick: `painted:${white}`, base: `painted:${white}` },
+                stack: 'none',
+                garden: 'privet',
+              },
+              2: {
+                paint: '#5b3a86',
+                doorStyle: 'stained',
+                stack: 'left',
+                outrigger: [
+                  { side: 'left', two: 2, one: 1.5, wide: 1.9, eaves: 4.6, ridge: 5.3 },
+                  { side: 'right', two: 1.5, one: 3.5, wide: 1.9, eaves: 4.6, ridge: 5.2 },
+                ],
+              },
+              3: {
+                coat: 'dash:#e6e5e0',
+                lintel: 'render:#e6e5e0',
+                ring: 'render:#2b2d30',
+                sill: '#2b2d30',
+                paint: '#e9e8e3',
+                bay: { brick: 'dash:#e6e5e0', base: 'dash:#e6e5e0', at: 0.55 },
+                trim: '#2b2d30',
+                lower: [[0.89, 1.15]],
+                storePaint: '#e9e8e4',
+                upperWindows: [
+                  [0.15, 0.75, 1],
+                  [0.52, 0.92, 1],
+                  [0.89, 0.75, 1],
+                ],
+                stack: 'right',
+                gardenWall: 'painted:#e4e2da',
+                outrigger: false,
+              },
+            },
+          },
+        ],
+      ],
+    },
+    // Sheds in the gardens behind 233 to 245.
+    {
+      type: 'shed',
+      eaves: 2.1,
+      ridge: 2.5,
+      wall: 'plank:#51453a',
+      cover: 'felt:#4a4a4b',
+      homes: [
+        ['w1504751994', 'C'],
+        ['w1504751995', 'C'],
+        ['w1504751996', 'C'],
+        ['w1504751997', 'C'],
+      ],
     },
   ],
 } satisfies StreetStudy
