@@ -141,10 +141,9 @@ export const yard: Yard = {
   cars: [
     under(mews, 12.65, 2.45, 1, 1),
     under(mews, 17.35, 2.45, 3, 1),
-    under(mews, 25, 2.45, 0, -1),
+    under(mews, 27.35, 2.45, 0, -1),
     under(mews, 32.6, 2.45, 2, 1),
     under(metal, -5.82, 0.95, 3, 1),
-    under(metal, -2.1, 1, 4, 1),
     under(metal, 5.1, 1, 0, -1),
     { at: [1040.2, -174.9], yaw: 2.72, paint: 2, scale: 1.06 },
   ],
