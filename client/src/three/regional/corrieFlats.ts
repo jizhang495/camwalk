@@ -18,6 +18,7 @@ import {
   lamp,
   middle,
   porch,
+  shrubs,
   squares,
   store,
   wide,
@@ -561,20 +562,10 @@ function approach(k: Kit, id: string) {
       y,
       finish
     )
-  const plant = (list: [u: number, v: number, size: number, tint?: string][]) => {
-    for (const [u, v, size, tint] of list) shrub(k, u, -v, size, tint)
-  }
+  for (const [u, v, size, tint] of shrubs[id]) shrub(k, u, -v, size, tint)
   if (id === 'w172658458') {
     patch([8.85, 13.5], [-1.35, -0.02], 'xuGravel:#a8987c')
     patch([12.62, 13.5], [-0.02, 3.5], 'xuGravel:#a8987c')
-    plant([
-      [9.75, -0.95, 1.55, '#4f7d3a'],
-      [12, -0.4, 1.5, '#6e9a3f'],
-      [2.7, -1, 1.5, '#5b7f4b'],
-      [1.2, -1.2, 1.2, '#668c55'],
-      [3.2, -2, 0.6, '#8a6a6c'],
-      [0.3, -0.9, 1.1, '#55763f'],
-    ])
     for (const [i, u] of [10.4, 11, 11.55].entries())
       k.box(
         u,
@@ -596,23 +587,6 @@ function approach(k: Kit, id: string) {
     0.01
   )
   patch([5.1, 7.5], [-3.5, -1.62], 'flags:#aaa297')
-  plant(
-    id === last
-      ? [
-          [1.2, -1.6, 1.6, '#6c8a3f'],
-          [1.4, -4.2, 2.5, '#6f8f3e'],
-          [1.7, -6.4, 2, '#7a9845'],
-          [9.7, -0.8, 1, '#5e7f45'],
-          [14.2, -1.4, 2.2, '#6b8a42'],
-          [14.1, -3.6, 2.4, '#73923f'],
-        ]
-      : [
-          [2.4, -0.9, 1.2, '#64843f'],
-          [0.8, -1.6, 1.5, '#6c8a3f'],
-          [10.4, -1, 1.4, '#7a9845'],
-          [12, -1.3, 1.2, '#5e7f45'],
-        ]
-  )
 }
 /** Board fence with the joints between its boards on both faces. */
 function boarded(k: Kit, line: Vec2[], high: number, tint: string) {
@@ -1078,17 +1052,10 @@ function courtGround(k: Kit, west: boolean) {
       y,
       finish
     )
-  const plant = (list: [u: number, v: number, size: number, tint: string][]) => {
-    for (const [u, v, size, tint] of list) shrub(k, u, -v, size, tint)
-  }
+  for (const [u, v, size, tint] of shrubs[west ? 'w172658454' : 'w173054752']) shrub(k, u, -v, size, tint)
   const [r0] = arms.range
   if (!west) {
     patch([15.2, arms.east[0] + 0.1], [entry.v + 0.2, r0 - 0.3], 'flags:#aaa297', 0.014)
-    plant([
-      [11.6, 6.8, 0.9, '#6f8c5f'],
-      [14, 6.9, 1, '#64824f'],
-      [15.6, 5, 0.9, '#6f8c5f'],
-    ])
     return
   }
   patch([8.8, 15.2], [-4.9, 4.9], 'asphalt:#8f8b86', 0.012)
@@ -1096,15 +1063,6 @@ function courtGround(k: Kit, west: boolean) {
   patch([arms.west[1] - 0.05, 8.8], [entry.v + 0.25, r0 - 0.25], 'flags:#aaa297', 0.014)
   patch([8.1, 9.3], [4.9, entry.v + 0.3], 'flags:#aaa297', 0.014)
   patch([5.3, 8.8], [-1.1, -0.1], 'flags:#a39c91', 0.014)
-  plant([
-    [10.6, 6.3, 1.25, '#7f9670'],
-    [11.7, 5.9, 1.05, '#738c62'],
-    [10, 5.5, 0.85, '#86987a'],
-    [7, 1.2, 0.8, '#6c7f4e'],
-    [7.2, 4.2, 0.7, '#7a8a5a'],
-    [6.6, -2.1, 2, '#4f7040'],
-    [6.9, -3.6, 1.7, '#587a45'],
-  ])
 }
 
 // ---- Former Scout hut -------------------------------------------------------

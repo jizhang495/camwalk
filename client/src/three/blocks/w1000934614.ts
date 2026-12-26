@@ -1,5 +1,5 @@
 import { lowBar } from '../regional/brackynFlats'
-import { east } from '../regional/brackynPorches'
+import { bars } from '../regional/brackynPorches'
 import type { BuildingDetail } from './types'
 
 // The lower bar beside Brackyn Road. Its front is on two property listings,
@@ -13,11 +13,7 @@ const flats: BuildingDetail = {
   roof: 'slate:#594f49',
   mass(k, b) {
     lowBar(k, b, {
-      group: east,
-      front: [
-        [12.5, -6.38],
-        [12.5, 7.68],
-      ],
+      ...bars.w1000934614,
       deep: 6.05,
       joined: 6.38,
       paths: [
@@ -27,13 +23,6 @@ const flats: BuildingDetail = {
           [8.16, -7],
           [7.06, -7],
         ],
-      ],
-      shrubs: [
-        [4.3, -0.6, 0.9, '#6f8a52'],
-        [5.6, -0.5, 0.55, '#7d8f6a'],
-        [9.4, -0.5, 0.5],
-        [12.4, -0.8, 1.15, '#5f8247'],
-        [13.4, -0.7, 0.8, '#6d8b4a'],
       ],
     })
     return true

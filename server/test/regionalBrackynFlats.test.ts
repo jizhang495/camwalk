@@ -135,7 +135,7 @@ test('A walker reaches each porch of the flats and every review camera', () => {
     onMap(east, [-7.7, 32.9]),
   ]
   for (const [x, z] of porches) assert.ok(streetClear(x, z, 0.4), `Blocked porch at ${x}, ${z}`)
-  // Nobody walks through the brick beside the doors or the six posts of 1b Brackyn Road.
-  assert.equal(brackynPorches.length, 9 + 6)
+  // Nobody walks through the brick beside the doors, the six posts of 1b Brackyn Road or a shrub.
+  assert.equal(brackynPorches.filter(({ id }) => !id.includes('shrub')).length, 9 + 6)
   for (const { id, centre } of brackynPorches) assert.ok(!streetClear(...centre, 0.1), id)
 })

@@ -8,7 +8,7 @@ import vicarage from '../../client/src/three/blocks/w172640764'
 import flats from '../../client/src/three/blocks/w172640773'
 import { foundationLevel } from '../../client/src/three/foundations'
 import { Kit } from '../../client/src/three/kit'
-import { court, floor, stMartinSolids } from '../../client/src/three/regional/stMartinPlan'
+import { aisles, court, floor, recess, stMartinSolids } from '../../client/src/three/regional/stMartinPlan'
 import { suezHomesSolids } from '../../client/src/three/regional/suezHomesPlan'
 import { streetClear } from '../../client/src/three/streetPlan'
 
@@ -76,6 +76,12 @@ test('Garages, fences and bollards are solid and leave the ways open', () => {
     [2161.4, 1211.5],
     [2150, 1213],
   ]
+  // The garden up to the north wall of the church, and the recess of its main doors.
+  for (const u of [20, 30, 40]) {
+    ways.push(court(u, aisles.v[0] - 0.5))
+    assert.ok(!streetClear(...court(u, aisles.v[0] + 0.1), 0.1), 'Open wall at ' + u)
+  }
+  ways.push(court(13.5, recess.v[0] + 0.45))
   for (const [x, z] of ways) assert.ok(streetClear(x, z, 0.3), x.toFixed(1) + ' ' + z.toFixed(1))
   const site = region.buildings.find((f) => f.id === church.id)!
   assert.ok(Math.abs(foundationLevel(site) - floor) < 0.7)

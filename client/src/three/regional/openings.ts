@@ -21,6 +21,7 @@ import { criminology, criminologyRing, teachingCeilings } from './teachingPlan'
 import { cafeRing, greenhalghRing } from './wesleyRangesPlan'
 import { unionId, unionRing } from './unionPlan'
 import { championId, championRing } from './kingStreetPlan'
+import { churchRing } from './stMartinPlan'
 
 // The map draws one outline for all storeys. These buildings stand open below
 // or beside an upper floor, so walkers need the outline of the lower walls.
@@ -85,6 +86,8 @@ if (north && south) openRings.set('w172791751', hawkesRing(north, south))
 openRings.set(unionId, unionRing)
 // The corner door of the Champion of the Thames stands back under the first floor.
 openRings.set(championId, championRing(points(championId)))
+// St Martin's Church is narrower than its outline, and its main doors stand in a recess.
+openRings.set('w165213144', churchRing)
 
 /** Upper storeys and door canopies above open ground, as ceilings for the camera. */
 export const overhead: { roof: Vec2[]; low: number; high: number }[] =

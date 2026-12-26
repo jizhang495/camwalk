@@ -1,6 +1,6 @@
 import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { cornerDepth, cornerPiers, middleDepth, middlePiers, onMap, type Group } from './brackynPorches'
+import { cornerDepth, cornerPiers, middleDepth, middlePiers, onMap, type Bar } from './brackynPorches'
 import { casement, type Hole } from './homeFronts'
 import { heightAt, type Plane } from './homePlan'
 import { pave, shrub } from './placeParts'
@@ -508,18 +508,14 @@ export function vents(k: Kit, roofs: Roof[], points: Vec2[]) {
   }
 }
 
-export type LowBar = {
-  /** Ends of the front, from left to right as seen from the street. */
-  front: [Vec2, Vec2]
-  group: Group
+export type LowBar = Bar & {
   deep: number
   /** From here to the right end the back stands against the tall block. */
   joined: number
   paths?: Vec2[][]
-  shrubs?: [u: number, v: number, size: number, tint?: string][]
 }
 /** Bar of two storeys with a hip beside the tall block and a gable at its free end. */
-export function lowBar(k: Kit, site: Feature, { front, group, deep, joined, paths = [], shrubs = [] }: LowBar) {
+export function lowBar(k: Kit, site: Feature, { front, group, deep, joined, paths = [], shrubs }: LowBar) {
   const [a, b] = front.map((p) => onMap(group, p))
   const place = placeOn(k, site, a, b)
   const long = Math.hypot(b[0] - a[0], b[1] - a[1])
@@ -586,7 +582,7 @@ export function lowBar(k: Kit, site: Feature, { front, group, deep, joined, path
   })
 }
 /** Paths and shrubs in the plan of a building. */
-export function ground(k: Kit, paths: Vec2[][], shrubs: NonNullable<LowBar['shrubs']>) {
+export function ground(k: Kit, paths: Vec2[][], shrubs: Bar['shrubs']) {
   for (const path of paths)
     pave(
       k,
@@ -597,8 +593,7 @@ export function ground(k: Kit, paths: Vec2[][], shrubs: NonNullable<LowBar['shru
   for (const [u, v, size, tint] of shrubs) shrub(k, u, -v, size, tint)
 }
 
-export type TallBar = {
-  group: Group
+export type TallBar = Bar & {
   roofs: Roof[]
   sides: Side[]
   /** Wall which holds the porch and the place of the inner corner along it. */
@@ -606,7 +601,6 @@ export type TallBar = {
   vents: Vec2[]
   aerial: Vec2
   paths?: Vec2[][]
-  shrubs?: LowBar['shrubs']
 }
 export const tallRoof = (
   u: Vec2,
@@ -618,9 +612,10 @@ export const tallRoof = (
 export function tallBar(
   k: Kit,
   site: Feature,
-  { group, roofs, sides, porch, paths = [], shrubs = [], ...top }: TallBar
+  { group, front, roofs, sides, porch, paths = [], shrubs, ...top }: TallBar
 ) {
-  const place: Place = placeOn(k, site, onMap(group, [0, 0]), onMap(group, [1, 0]))
+  const [a, b] = front.map((p) => onMap(group, p))
+  const place: Place = placeOn(k, site, a, b)
   const all = [
     ...roofs,
     ...sides.flatMap((side) => (side.columns ?? []).filter((c) => c.gablet).map((c) => gabletRoof(side, c.x))),

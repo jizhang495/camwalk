@@ -25,7 +25,19 @@ import {
   windowed,
   type Light,
 } from '../regional/stMartinParts'
-import { aisles, centre, court, hall, lobby, low, nave, porch, ramp, terrace } from '../regional/stMartinPlan'
+import {
+  aisles,
+  centre,
+  court,
+  hall,
+  lobby,
+  low,
+  nave,
+  porch,
+  ramp,
+  recess,
+  terrace,
+} from '../regional/stMartinPlan'
 import { bellTurret, roadSigns } from '../regional/stMartinTurret'
 import { front, run, type Item } from '../regional/sturtonYardParts'
 import type { BuildingDetail } from './types'
@@ -161,7 +173,7 @@ const sideLight = (from: number, to: number, slot = false): Item => ({
 /** South wall of the lobby along the court, with the recess of the main doors at its end. */
 function courtWall(k: Kit, s: Site) {
   const v = aisles.v[1],
-    piers = [4, 7.35, 10.9],
+    piers = [4, 7.35, recess.u[0]],
     gap = 0.17
   front(k, s, run('south', v, 0.85, piers[2]), {
     eaves: wallTop,
@@ -193,8 +205,8 @@ function courtWall(k: Kit, s: Site) {
     for (let i = 1; i < waste.length; i++) k.rod(...waste[i - 1], ...waste[i], 0.025, white, 6)
   })
   // Recess behind the line of the wall.
-  const back = -1.15,
-    end = 15.4
+  const back = recess.v[0],
+    end = recess.u[1]
   onEdge(k, [piers[2], v], [piers[2], back], (w) =>
     panel(k, 0, w, s.foot([piers[2], v], [piers[2], back]), wallTop, 0, shaded(brick, 0.8))
   )

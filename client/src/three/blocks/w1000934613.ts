@@ -1,5 +1,5 @@
 import { tallBar, tallRoof } from '../regional/brackynFlats'
-import { east } from '../regional/brackynPorches'
+import { bars } from '../regional/brackynPorches'
 import type { BuildingDetail } from './types'
 
 // The south half of the tall bar with a wing to the west, under one roof with
@@ -18,7 +18,7 @@ const flats: BuildingDetail = {
   roof: 'slate:#594f49',
   mass(k, b) {
     tallBar(k, b, {
-      group: east,
+      ...bars.w1000934613,
       roofs: [bar, wing],
       sides: [
         {
@@ -86,17 +86,6 @@ const flats: BuildingDetail = {
           [19.6, 9.25],
           [8.1, 9.25],
         ],
-      ],
-      shrubs: [
-        [-0.75, 15.2, 0.8],
-        [-0.8, 14.2, 1],
-        [-0.8, 13, 1.1, '#6b8a4c'],
-        [-0.9, 11.6, 1.2, '#5c7a44'],
-        [-2.4, 11.1, 1.1],
-        [-3.9, 11.1, 0.8, '#6b8a4c'],
-        [7.2, 12.4, 0.9, '#5c7a44'],
-        [7.2, 14, 0.7],
-        [3.2, -0.8, 0.9],
       ],
     })
     return true

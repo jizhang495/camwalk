@@ -13,7 +13,8 @@ import westNorth from '../../client/src/three/blocks/w173049699'
 import northEast from '../../client/src/three/blocks/w173049702'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
 import { Kit } from '../../client/src/three/kit'
-import { davySolids, paths, toMap, units } from '../../client/src/three/regional/davyPlan'
+import { cycleStore, davySolids, paths, toMap, units } from '../../client/src/three/regional/davyPlan'
+import { frameOf } from '../../client/src/three/regional/solidSpans'
 import { crossesWall, streetClear } from '../../client/src/three/streetPlan'
 
 // Two models also draw the service road, the flowers and the trees of the green.
@@ -79,6 +80,17 @@ test('Every stair has a clear path from the service road, between its bins', () 
     const walk = walkingRoute(at(reach), at(1))
     assert.ok(walk.length > 1, id)
   }
+})
+
+test('The cycle store of 30A Davy Road holds a walker at its walls and nowhere else', () => {
+  const { from, to, deep } = cycleStore
+  const at = frameOf(from, to),
+    half = distance(from, to) / 2
+  for (const s of [-1, 1])
+    for (const v of [0.2, deep - 0.2]) {
+      assert.ok(!streetClear(...at(s * (half - 0.2), v), 0.05), `Open wall at ${s}, ${v}`)
+      assert.ok(streetClear(...at(s * (half + 0.45), v), 0.33), `Unseen wall at ${s}, ${v}`)
+    }
 })
 
 test('Rails, bins, trees and walls leave the mapped ways open', () => {

@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../../../geo'
 import { avenueTree, stem } from '../../avenuePlan'
 import type { PlacePlan } from '../../places'
-import { guards, offset, type Yard } from '../../yardPlan'
+import { guards, offset, plot, type Yard } from '../../yardPlan'
 
 // Trees, fences, lamps and parking of Brackyn Road, the loop of Corrie Road and the
 // west part of Davy Road. ../brackynGreen.ts draws what is not a tree and names the
@@ -364,6 +364,7 @@ export default {
     ...behind.solids,
     ...[...whitebeams, ...roadside].map((tree, i): Solid => ['tree-' + i, stem(tree), 3]),
     ['dead-end', square(deadEnd, 0.06), 2.4],
+    ['name', plot(namePlate.at, namePlate.yaw, 1.15, 0.1), 0.72],
     ...lamps.map(([at], i): Solid => ['lamp-' + i, square(at, 0.09), 6]),
     ...shrubs.map(([x, z, size], i): Solid => ['shrub-' + i, square([x, z], size * 0.42), size]),
     ...cars.map(car),

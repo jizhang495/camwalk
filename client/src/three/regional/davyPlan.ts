@@ -293,10 +293,7 @@ export const daffodils: { at: Vec2; half: number }[] = [
   { at: [1857.6, 1172.2], half: 0.9 },
 ]
 /** Lamp columns behind the kerb, from the photographs. */
-export const lamps = [
-  { u: 14.6, v: -0.4 },
-  { u: 59.4, v: -0.4 },
-].map(({ u }) => {
+export const lamps = [14.6, 59.4].map((u) => {
   let v = 1
   while (v < 30 && toLine(toMap('north', u, -v), loop) > lane + 0.42) v += 0.05
   return { at: toMap('north', u, -v), yaw: Math.atan2(-direction(blocks.north)[1], direction(blocks.north)[0]) }
@@ -333,7 +330,7 @@ export const cycleStore = { from: [1779.4, 1145.9] as Vec2, to: [1783.9, 1147] a
 const store = (() => {
   const { from: a, to: b, deep: d } = cycleStore
   const l = Math.hypot(b[0] - a[0], b[1] - a[1]),
-    n: Vec2 = [((a[1] - b[1]) / l) * -d, ((b[0] - a[0]) / l) * d]
+    n: Vec2 = [((a[1] - b[1]) / l) * d, ((b[0] - a[0]) / l) * d]
   return [a, b, [b[0] + n[0], b[1] + n[1]], [a[0] + n[0], a[1] + n[1]]] as [Vec2, Vec2, Vec2, Vec2]
 })()
 

@@ -1,5 +1,5 @@
 import { tallBar, tallRoof } from '../regional/brackynFlats'
-import { west } from '../regional/brackynPorches'
+import { bars } from '../regional/brackynPorches'
 import type { BuildingDetail } from './types'
 
 // Three storeys with a wing to the east, beside Corrie Road. A property listing
@@ -16,7 +16,7 @@ const flats: BuildingDetail = {
   roof: 'slate:#594f49',
   mass(k, b) {
     tallBar(k, b, {
-      group: west,
+      ...bars.w1000934605,
       roofs: [bar, wing],
       sides: [
         { p: [0, 0], q: [6.37, 0], columns: [{ x: 1.85, lights: 1 }], gable: bar.planes.slice(0, 2) },
@@ -85,12 +85,6 @@ const flats: BuildingDetail = {
           [-10.6, 8.7],
           [-1.6, 9],
         ],
-      ],
-      shrubs: [
-        [-0.7, 3.4, 0.8],
-        [-0.7, 1.4, 0.65, '#6b8a4c'],
-        [7.1, 2.2, 0.9],
-        [10.4, 4.6, 0.8, '#66824a'],
       ],
     })
     return true

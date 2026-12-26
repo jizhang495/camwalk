@@ -1,5 +1,5 @@
 import { tallBar, tallRoof } from '../regional/brackynFlats'
-import { east } from '../regional/brackynPorches'
+import { bars } from '../regional/brackynPorches'
 import type { BuildingDetail } from './types'
 
 // Three storeys with a wing whose east gable closes the view down Brackyn Road.
@@ -17,7 +17,7 @@ const flats: BuildingDetail = {
   roof: 'slate:#594f49',
   mass(k, b) {
     tallBar(k, b, {
-      group: east,
+      ...bars.w1000934611,
       roofs: [bar, wing],
       sides: [
         {
@@ -83,15 +83,6 @@ const flats: BuildingDetail = {
           [-22.4, 25.7],
           [-1.6, 26.3],
         ],
-      ],
-      shrubs: [
-        [-0.75, 22.3, 1.5, '#4c6b3c'],
-        [-0.6, 19.3, 0.6],
-        [-0.7, 17.6, 0.85, '#6b8a4c'],
-        [7.2, 18.2, 0.8],
-        [7.3, 19.4, 1, '#5c7a44'],
-        [12.4, 21, 0.9],
-        [17, 27.2, 0.7, '#66824a'],
       ],
     })
     return true

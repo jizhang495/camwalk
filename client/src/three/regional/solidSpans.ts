@@ -48,6 +48,15 @@ export function solidBox(
 export const solidPost = (id: string, place: Vec2, size: number, height: number, yaw = 0): Solid =>
   solidBox(id, frameAt(place, yaw), 0, 0, size, size, height)
 
+/** Plants up to this height give way to a walker. */
+const knee = 0.9
+/**
+ * A loose shrub by its drawn width and height, or nothing where it is low. Leaves stand
+ * out from its thick part all round, so the solid is narrower.
+ */
+export const solidShrub = (id: string, place: Vec2, width: number, height: number): Solid[] =>
+  height > knee ? [solidPost(id, place, 0.7 * width, height)] : []
+
 /** Any four corners in order, for a range that is not square. */
 export function solidQuad(id: string, ring: [Vec2, Vec2, Vec2, Vec2], height: number): Solid {
   const [a, b, c, d] = ring

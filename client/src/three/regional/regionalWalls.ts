@@ -97,7 +97,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // rooms behind the houses that the map leaves out.
 // The Courtyard in Sturton Street has a stair, stores, seats and an open gate.
 // St Martin's on Suez Road reaches past its outline and has a garage, a fence and bollards.
-// No. 128 opposite has a garage behind it.
+// No. 128 opposite has a garage behind it and shrubs in front.
 // Chapel Court at Jesus College has an iron screen, Second Court two clipped yews.
 // Merton House has a garden wall and a yard wall.
 // 73 Sedgwick Street, Jubilee Terrace and Cavendish Place have gates, garden walls and fences.

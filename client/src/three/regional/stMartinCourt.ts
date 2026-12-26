@@ -7,7 +7,21 @@ import { dim } from './homeFinish'
 import { hedge as clipped } from './placeParts'
 import { block, leaves, planted, redBrick, steel } from './stMartinParts'
 import { lightBicycle } from './stEdmundsCycles'
-import { bench, bollards, corner, hedge, hoops, pickets, planters, tree, turn } from './stMartinPlan'
+import {
+  bench,
+  bollards,
+  chair,
+  corner,
+  hedge,
+  hoops,
+  lowHedge,
+  pampas,
+  pickets,
+  planters,
+  shrubs,
+  tree,
+  turn,
+} from './stMartinPlan'
 
 // Court between St Martin's Church, its former vicarage and the road. Brown
 // blocks, the red walk to the church doors, slabs, bollards, beds and planters
@@ -112,19 +126,7 @@ export function courtThings(k: Kit, s: Site) {
     if (!i)
       leafyShrub(k, [u - 0.1, g + high - 0.12, v - 0.1], 2.1, 1.25, leaves('#7f8f78'), { seed: 3, size: 0.42 })
   })
-  // Low clipped hedge below the first window of the vicarage.
-  planted(k, s, () =>
-    clipped(
-      k,
-      [
-        [15.05, 1.6],
-        [15.05, 3.45],
-      ],
-      0.8,
-      0.6,
-      '#7f9158'
-    )
-  )
+  planted(k, s, () => clipped(k, lowHedge.line, lowHedge.high, lowHedge.deep, '#7f9158'))
   const bed: [number, number, number, string][] = [
     [4.6, 4.75, 1.25, '#a98a5e'],
     [5.7, 4.25, 1, '#b08c5a'],
@@ -136,10 +138,9 @@ export function courtThings(k: Kit, s: Site) {
     leafyShrub(k, [u, s.grade(u, v) - 0.02, v], w, 0.34, leaves(tint), { seed: i, size: 0.2 })
   )
 
-  // Wooden armchair beside the beds, turned to the west.
-  const [u, v] = [11, 4.35],
+  const [u, v] = chair.at,
     oak = '#9a5a35'
-  k.at(u, s.grade(u, v), v, -1.9, () => {
+  k.at(u, s.grade(u, v), v, chair.turn, () => {
     for (const x of [-0.29, 0.29]) {
       k.box(x, 0.3, 0.24, 0.055, 0.62, 0.055, oak)
       k.box(x, 0.48, -0.24, 0.055, 0.98, 0.055, oak)
@@ -184,19 +185,10 @@ export function gardenThings(k: Kit, s: Site) {
       size: 0.55,
     })
   )
-  const beds: [number, number, number, number, string][] = [
-    [57.4, -8.9, 1.5, 1.05, '#5d6a3c'],
-    [57.5, -10.3, 1.5, 1.25, '#a8483c'],
-    [57.9, -11.6, 1.6, 1.6, '#8d8a5a'],
-    [58.9, -12.3, 1.3, 1.3, '#44552f'],
-    [60.1, -12.7, 1.1, 0.95, '#d3b23a'],
-  ]
-  beds.forEach(([u, v, w, h, tint], i) =>
+  shrubs.forEach(([u, v, w, h, tint], i) =>
     leafyShrub(k, [u, s.grade(u, v) - 0.03, v], w, h, leaves(tint), { seed: i * 2.1 })
   )
-  // Pampas grass near the foot of the ramp.
-  const pampas: [number, number] = [62, -12.7],
-    y = s.grade(...pampas)
+  const y = s.grade(...pampas)
   clump(k, [pampas[0], y, pampas[1]], 1.35, 1.7, '#a9a06c', { cards: 26, light: 1.2 })
   for (let i = 0; i < 9; i++) {
     const a = i * 2.4,

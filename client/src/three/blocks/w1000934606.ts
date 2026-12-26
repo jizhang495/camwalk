@@ -1,5 +1,5 @@
 import { lowBar } from '../regional/brackynFlats'
-import { west } from '../regional/brackynPorches'
+import { bars } from '../regional/brackynPorches'
 import type { BuildingDetail } from './types'
 
 // The lower bar beside Corrie Road: four studio flats behind one small porch.
@@ -14,11 +14,7 @@ const flats: BuildingDetail = {
   roof: 'slate:#594f49',
   mass(k, b) {
     lowBar(k, b, {
-      group: west,
-      front: [
-        [-6.17, 24.4],
-        [-6.17, 9.2],
-      ],
+      ...bars.w1000934606,
       deep: 6.14,
       joined: 8,
       paths: [
@@ -28,10 +24,6 @@ const flats: BuildingDetail = {
           [9.3, -4.6],
           [8.2, -4.6],
         ],
-      ],
-      shrubs: [
-        [1.2, -0.7, 0.8],
-        [11.3, -0.55, 0.5, '#66824a'],
       ],
     })
     return true

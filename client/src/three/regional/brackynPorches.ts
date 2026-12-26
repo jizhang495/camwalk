@@ -1,8 +1,8 @@
 import type { Vec2 } from '../../geo'
-import { frameAt, solidLine, solidPost, type Solid } from './solidSpans'
+import { frameAt, frameOf, solidLine, solidPost, solidShrub, type Solid } from './solidSpans'
 
 // Where the two groups of flats at the end of Brackyn Road and on Corrie Road
-// stand, and the brick piers of their porches for walkers and routes. No
+// stand, and the brick piers of their porches and the shrubs for walkers and routes. No
 // drawing code here, because the route planner loads the solids first.
 export type Group = { x: number; z: number; turn: number }
 /** Plan of a group in metres from the south-west corner of its tall bar, east and north. */
@@ -12,6 +12,95 @@ export function onMap({ x, z, turn }: Group, [u, v]: Vec2): Vec2 {
   const a = (turn * Math.PI) / 180
   return [x + u * Math.cos(a) + v * Math.sin(a), z + u * Math.sin(a) - v * Math.cos(a)]
 }
+
+export type Bar = {
+  group: Group
+  /** Ends of the front, from left to right as seen from the street. */
+  front: [Vec2, Vec2]
+  /** Middle along the front and back from it, size and leaves. */
+  shrubs: [u: number, v: number, size: number, tint?: string][]
+}
+/** The tall bars lie in the plan of their group. */
+const plain: Bar['front'] = [
+  [0, 0],
+  [1, 0],
+]
+export const bars = {
+  w1000934605: {
+    group: west,
+    front: plain,
+    shrubs: [
+      [-0.7, 3.4, 0.8],
+      [-0.7, 1.4, 0.65, '#6b8a4c'],
+      [7.1, 2.2, 0.9],
+      [10.4, 4.6, 0.8, '#66824a'],
+    ],
+  },
+  w1000934606: {
+    group: west,
+    front: [
+      [-6.17, 24.4],
+      [-6.17, 9.2],
+    ],
+    shrubs: [
+      [1.2, -0.7, 0.8],
+      [11.3, -0.55, 0.5, '#66824a'],
+    ],
+  },
+  w1000934611: {
+    group: east,
+    front: plain,
+    shrubs: [
+      [-0.75, 22.3, 1.5, '#4c6b3c'],
+      [-0.6, 19.3, 0.6],
+      [-0.7, 17.6, 0.85, '#6b8a4c'],
+      [7.2, 18.2, 0.8],
+      [7.3, 19.4, 1, '#5c7a44'],
+      [12.4, 21, 0.9],
+      [17, 27.2, 0.7, '#66824a'],
+    ],
+  },
+  w1000934612: {
+    group: east,
+    front: [
+      [-5.83, 40.07],
+      [-5.83, 26.45],
+    ],
+    shrubs: [
+      [4.9, -0.6, 0.7],
+      [12.9, -0.75, 0.9, '#7b8a58'],
+    ],
+  },
+  w1000934613: {
+    group: east,
+    front: plain,
+    shrubs: [
+      [-0.75, 15.2, 0.8],
+      [-0.8, 14.2, 1],
+      [-0.8, 13, 1.1, '#6b8a4c'],
+      [-0.9, 11.6, 1.2, '#5c7a44'],
+      [-2.4, 11.1, 1.1],
+      [-3.9, 11.1, 0.8, '#6b8a4c'],
+      [7.2, 12.4, 0.9, '#5c7a44'],
+      [7.2, 14, 0.7],
+      [3.2, -0.8, 0.9],
+    ],
+  },
+  w1000934614: {
+    group: east,
+    front: [
+      [12.5, -6.38],
+      [12.5, 7.68],
+    ],
+    shrubs: [
+      [4.3, -0.6, 0.9, '#6f8a52'],
+      [5.6, -0.5, 0.55, '#7d8f6a'],
+      [9.4, -0.5, 0.5],
+      [12.4, -0.8, 1.15, '#5f8247'],
+      [13.4, -0.7, 0.8, '#6d8b4a'],
+    ],
+  },
+} satisfies Record<string, Bar>
 
 /** Porch in an inner corner: the piers with the slots, from the corner along the wall. */
 export const cornerPiers: Vec2 = [1.65, 3.48]
@@ -49,4 +138,11 @@ export const brackynPorches: Solid[] = [
     ...pier(p, middlePiers, middleDepth),
     ...pier(p, [-middlePiers[1], -middlePiers[0]], middleDepth),
   ]),
+  ...Object.entries<Bar>(bars).flatMap(([id, { group, front, shrubs }]) => {
+    const [a, b] = front.map((p) => onMap(group, p))
+    const half = Math.hypot(b[0] - a[0], b[1] - a[1]) / 2
+    return shrubs.flatMap(([u, v, size], i) =>
+      solidShrub(`${id}-shrub-${i}`, frameOf(a, b)(u - half, -v), 1.2 * size, size)
+    )
+  }),
 ]

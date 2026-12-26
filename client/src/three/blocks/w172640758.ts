@@ -20,7 +20,7 @@ import {
   trim,
   wallLamp,
 } from '../regional/suezHomes'
-import { garage } from '../regional/suezHomesPlan'
+import { garage, shrubs } from '../regional/suezHomesPlan'
 import type { BuildingDetail } from './types'
 
 // 128 Suez Road, opposite St Martin's, which opened it as a care home for people
@@ -236,7 +236,7 @@ function shed(k: Kit, s: Site) {
   flatRoof(k, s, x, z, h, coat('felt:#6a6b68'))
 }
 
-/** Tarmac, the path to the door and a few shrubs. The survey shows where shrubs stand. */
+/** Tarmac, the path to the door and a few shrubs. */
 function garden(k: Kit, s: Site) {
   paveMap(
     k,
@@ -251,17 +251,6 @@ function garden(k: Kit, s: Site) {
   )
   const at = (x: number, z: number) => s.map(x, z)
   paveMap(k, s, [at(6.6, 0.1), at(7.8, 0.1), at(7.8, 11.4), at(6.6, 11.4)], 'flags:#c3bdb0')
-  const shrubs: [number, number, number, number, string][] = [
-    [2190.4, 1199.4, 1.9, 1.5, '#66774a'],
-    [2190.2, 1201, 1.4, 1, '#7f8a52'],
-    [2192, 1206.6, 1.5, 1.2, '#5b6c44'],
-    [2191.4, 1208.4, 1.4, 1.05, '#6f7f4b'],
-    [2188.4, 1209.3, 2.2, 1.6, '#5a6a41'],
-    [2186.4, 1208.4, 1.7, 1.4, '#7d8455'],
-    [2184, 1209.9, 1.1, 0.8, '#8b8a5a'],
-    [2190.9, 1194.1, 1.7, 1.2, '#64744a'],
-    [2189.3, 1192.9, 1.4, 0.9, '#76804f'],
-  ]
   shrubs.forEach(([x, z, w, h, tint], i) => {
     const [u, v] = s.local([x, z])
     leafyShrub(k, [u, s.grade(u, v) - 0.03, v], w, h, leaves(dim(tint, 1.05)), { seed: i * 1.7 })

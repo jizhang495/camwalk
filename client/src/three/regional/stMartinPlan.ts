@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { frameAt, solidBox, solidLine, solidPost, type Solid } from './solidSpans'
+import { frameAt, solidBox, solidLine, solidPost, solidShrub, type Solid } from './solidSpans'
 
 // Plan of St Martin's Church, its vicarage and the court between them on Suez
 // Road. U runs along the south wall of the church from the road to the garden,
@@ -19,6 +19,8 @@ export const low = 3.12
 export const lobby: Box = { u: [-2.6, 0.3], v: [-11.1, -1.95], top: low },
   hall: Box = { u: [0.3, 15.1], v: [-13.4, -5.5], top: 4.55 },
   aisles: Box = { u: [15.4, 45.4], v: [-13.4, -0.25], top: low },
+  /** The main doors, set back from the wall along the court. */
+  recess: Pick<Box, 'u' | 'v'> = { u: [10.9, 15.4], v: [-1.15, -0.25] },
   centre: Box = { u: [45.4, 53.9], v: [-13.4, -0.25], top: 2.55 },
   porch: Box = { u: [46.3, 51], v: [-14.85, -13.4], top: 2.4 }
 /** The steep roof: line of the ridge, its height, the fall per metre and where the slates end. */
@@ -37,6 +39,30 @@ export const terrace = {
   deck: -0.42,
   wall: -0.02,
 }
+/**
+ * The walls on the ground. The rectangle of the map reaches 1.4 m further north and
+ * fills the recess of the main doors. The lobby has a solid of its own below.
+ */
+export const churchRing: Vec2[] = (
+  [
+    [hall.u[0], hall.v[0]],
+    [porch.u[0], hall.v[0]],
+    [porch.u[0], porch.v[0]],
+    [porch.u[1], porch.v[0]],
+    [porch.u[1], centre.v[0]],
+    [centre.u[1], centre.v[0]],
+    [centre.u[1], centre.v[1]],
+    [recess.u[1], recess.v[1]],
+    [recess.u[1], recess.v[0]],
+    [recess.u[0], recess.v[0]],
+    [recess.u[0], recess.v[1]],
+    [turret.u[1], recess.v[1]],
+    [turret.u[1], turret.v[1]],
+    [turret.u[0], turret.v[1]],
+    [turret.u[0], turret.v[0]],
+    [hall.u[0], turret.v[0]],
+  ] as Vec2[]
+).map(([u, v]) => court(u, v))
 export const ramp = { u: [51, 63.5] as Vec2, v: [-14.75, -13.55] as Vec2 }
 
 export const house: Box = { u: [15.62, 25.4], v: [1.04, 11.3], top: 5 }
@@ -84,6 +110,28 @@ export const planters: { at: Vec2; size: Vec2; high: number }[] = [
   { at: [14.05, 4.35], size: [0.6, 1.7], high: 0.5 },
 ]
 
+/** Wooden armchair beside the beds, turned to the west. */
+export const chair = { at: [11, 4.35] as Vec2, turn: -1.9 }
+/** Low clipped hedge below the first window of the vicarage. */
+export const lowHedge = {
+  line: [
+    [15.05, 1.6],
+    [15.05, 3.45],
+  ] as Vec2[],
+  high: 0.8,
+  deep: 0.6,
+}
+/** Shrubs between the terrace and the ramp: middle, width, height and leaves. */
+export const shrubs: [u: number, v: number, wide: number, high: number, tint: string][] = [
+  [57.4, -8.9, 1.5, 1.05, '#5d6a3c'],
+  [57.5, -10.3, 1.5, 1.25, '#a8483c'],
+  [57.9, -11.6, 1.6, 1.6, '#8d8a5a'],
+  [58.9, -12.3, 1.3, 1.3, '#44552f'],
+  [60.1, -12.7, 1.1, 0.95, '#d3b23a'],
+]
+/** Pampas grass near the foot of the ramp. */
+export const pampas: Vec2 = [62, -12.7]
+
 const box = (id: string, { u, v, top }: Box) =>
   solidBox('st-martin-' + id, court, (u[0] + u[1]) / 2, (v[0] + v[1]) / 2, u[1] - u[0], v[1] - v[0], top)
 const line = (id: string, points: Vec2[], depth: number, height: number) =>
@@ -126,4 +174,8 @@ export const stMartinSolids: Solid[] = [
   ...planters.map(({ at, size, high }, i) =>
     solidBox('st-martin-planter-' + i, court, at[0], at[1], size[0], size[1], high)
   ),
+  solidPost('st-martin-chair', court(...chair.at), 0.65, 0.98, turn + chair.turn),
+  ...line('low-hedge', lowHedge.line, lowHedge.deep, lowHedge.high),
+  ...shrubs.flatMap(([u, v, wide, high], i) => solidShrub('st-martin-shrub-' + i, court(u, v), wide, high)),
+  ...solidShrub('st-martin-pampas', court(...pampas), 1.7, 1.35),
 ]

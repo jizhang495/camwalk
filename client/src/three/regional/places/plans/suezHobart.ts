@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
+import { plot } from '../../yardPlan'
 
 // Garden trees behind and before the council rows of Hobart Road and the south end of Suez
 // Road, a pillar box and two street names. The homes are in streets/w4196804.ts.
@@ -10,6 +11,12 @@ import type { PlacePlan } from '../../places'
 
 /** Before the white wall of the last house on Coleridge Road. */
 export const pillarBox: Vec2 = [2035.15, 1085.17]
+
+/** Street names on two posts beside 108 Suez Road: middle, turn of the front and width. */
+export const names: [name: string, at: Vec2, yaw: number, wide: number][] = [
+  ['SUEZ ROAD', [2206.2, 1143.5], Math.PI / 2, 1.05],
+  ['HOBART ROAD', [2193.8, 1132.9], 2.923, 1.25],
+]
 
 const [x, z] = pillarBox
 export default {
@@ -60,5 +67,10 @@ export default {
       ],
       1.4,
     ],
+    ...names.map(([name, at, yaw, wide]): [string, ReturnType<typeof plot>, number] => [
+      name.toLowerCase().replace(' ', '-'),
+      plot(at, yaw, wide, 0.1),
+      0.88,
+    ]),
   ],
 } satisfies PlacePlan

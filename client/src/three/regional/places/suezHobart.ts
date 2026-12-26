@@ -2,7 +2,7 @@ import { rigid, type Kit } from '../../kit'
 import { streetName } from '../defrevilleGrounds'
 import type { Place } from '../placePainters'
 import { thicket } from '../ruralParts'
-import plan, { pillarBox } from './plans/suezHobart'
+import plan, { names, pillarBox } from './plans/suezHobart'
 
 // Small things beside the rows of Hobart Road.
 //   https://www.geograph.org.uk/photo/8052241 (20 May 2025), the pillar box before the white wall
@@ -31,8 +31,7 @@ function letters(k: Kit) {
 function* paint(k: Kit) {
   letters(k)
   yield
-  streetName(k, 2206.2, -1143.5, Math.PI / 2, 'SUEZ ROAD', 1.05)
-  streetName(k, 2193.8, -1132.9, 2.923, 'HOBART ROAD', 1.25)
+  for (const [name, [x, z], yaw, wide] of names) streetName(k, x, -z, yaw, name, wide)
   yield
   for (const [, line, deep, high] of plan.walls)
     thicket(k, line, deep, high, { rough: 0.09, sprays: 6, size: 0.55 })

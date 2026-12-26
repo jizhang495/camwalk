@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { toWorld, type Frame } from './homePlan'
-import { solidLine, solidPost, solidQuad, type Solid } from './solidSpans'
+import { solidLine, solidPost, solidQuad, solidShrub, type Solid } from './solidSpans'
 
 // Ground plans of the flats off Corrie Road and of the hut beside the path to
 // Rustat Road. Walkers and routes need the walls, porches and fences before
@@ -224,6 +224,52 @@ export const lamp: Vec2 = toWorld(court, [9.6, 5.6])
 /** Birch on the lawn west of the store, on both listings of the lower flats. */
 export const birch = { at: toWorld(court, [-3.6, -1.6]), h: 9.2 }
 
+/** Shrubs in the plan of the blocks and of the court: middle, size and leaves. */
+export type Shrub = [u: number, v: number, size: number, tint?: string]
+const paired: Shrub[] = [
+  [2.4, -0.9, 1.2, '#64843f'],
+  [0.8, -1.6, 1.5, '#6c8a3f'],
+  [10.4, -1, 1.4, '#7a9845'],
+  [12, -1.3, 1.2, '#5e7f45'],
+]
+export const shrubs: Record<string, Shrub[]> = {
+  [north]: [
+    [9.75, -0.95, 1.55, '#4f7d3a'],
+    [12, -0.4, 1.5, '#6e9a3f'],
+    [2.7, -1, 1.5, '#5b7f4b'],
+    [1.2, -1.2, 1.2, '#668c55'],
+    [3.2, -2, 0.6, '#8a6a6c'],
+    [0.3, -0.9, 1.1, '#55763f'],
+  ],
+  [first]: paired,
+  [second]: paired,
+  [third]: [
+    [1.2, -1.6, 1.6, '#6c8a3f'],
+    [1.4, -4.2, 2.5, '#6f8f3e'],
+    [1.7, -6.4, 2, '#7a9845'],
+    [9.7, -0.8, 1, '#5e7f45'],
+    // The survey shows a low hedge here, between the parked cars and the garages.
+    [13.1, -1, 1.6, '#6b8a42'],
+    [12.95, -3, 1.25, '#73923f'],
+    [12.95, -4.8, 1.25, '#6b8a42'],
+  ],
+  // Beds by the two arms of the court, then the pair beside the store
+  w172658454: [
+    [10.6, 6.3, 1.25, '#7f9670'],
+    [11.7, 5.9, 1.05, '#738c62'],
+    [10, 5.5, 0.85, '#86987a'],
+    [7, 1.2, 0.8, '#6c7f4e'],
+    [7.2, 4.2, 0.7, '#7a8a5a'],
+    [6.6, -2.1, 2, '#4f7040'],
+    [6.9, -3.6, 1.7, '#587a45'],
+  ],
+  w173054752: [
+    [11.6, 6.8, 0.9, '#6f8c5f'],
+    [14, 6.9, 1, '#64824f'],
+    [15.6, 5, 0.9, '#6f8c5f'],
+  ],
+}
+
 export const corrieEdges: Solid[] = [
   solidPost('w172658454-birch', birch.at, 0.3, 3),
   box('w172658454-store', court, store),
@@ -244,4 +290,9 @@ export const corrieEdges: Solid[] = [
   ),
   solidPost('w172658454-lamp', lamp, 0.2, 3),
   ...parked,
+  ...Object.entries(shrubs).flatMap(([id, list]) =>
+    list.flatMap(([u, v, size], i) =>
+      solidShrub(`${id}-shrub-${i}`, toWorld(squares[id] ?? court, [u, v]), 1.2 * size, size)
+    )
+  ),
 ]
