@@ -10,6 +10,11 @@
       "name": "Roof beside the service gate",
       "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
       "windows": "The 2022 Environment Agency one-metre survey near OS grid 544685, 258236 shows a nearly level surface about 11.5–11.6 m above Ordnance Datum, generally 2.6–3.1 m above local terrain."
+    },
+    {
+      "name": "Webb’s Court service yard footprint",
+      "source": "https://greatercambridgeplanning.org/media/dqgijlhs/mill-lane-key-issues-report-environment.pdf#page=101",
+      "windows": "The 1978 Ordnance Survey sheet TL4458SE shows a stepped north edge and two adjoining parts on the Webb’s Court side. The separate premises across the boundary close off the southern edge. The same outline appears on the 1993 plan on PDF page 105."
     }
   ],
   "issues": [
