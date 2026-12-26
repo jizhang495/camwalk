@@ -18,6 +18,7 @@ import { porchFloors } from './kingStreetNorthPlan'
 import { mertonFloors } from './mertonPlan'
 import { newParkFloors } from './newParkPlan'
 import { flatsFloors } from './castleRowPlan'
+import { forumFloors } from './forumPlan'
 import { moundFloors } from './moundPlan'
 import { ridleyFloors } from './ridleyEastPlan'
 import { cloisterFloors } from './newCourtPlan'
@@ -643,6 +644,7 @@ export const placedFloors = [
   ...grantaFloors,
   ...newParkFloors,
   ...flatsFloors,
+  ...forumFloors,
 ]
 export const placedWays: ReadonlySet<string> = new Set(placedFloors.map((floor) => floor.way))
 

@@ -59,6 +59,7 @@ import { lichfieldFurniture } from './regional/lichfieldPlan'
 import { nevilleTrunks } from './regional/nevilleGrounds'
 import { pythagorasYardEdges } from './regional/pythagorasYardEdges'
 import { wesleyEdges } from './regional/wesleyRangesPlan'
+import { forumEdges } from './regional/forumPlan'
 import { vineryEdges } from './regional/vineryPlan'
 import { castleStreetEdges } from './regional/castleStreetPlan'
 import { castleRowEdges } from './regional/castleRowPlan'
@@ -412,6 +413,7 @@ const newerWalls = [
   ...corrieEdges,
   ...matthewsVillaEdges,
   ...wesleyEdges,
+  ...forumEdges,
   ...hawkingEdges,
   ...matthewsCornerEdges,
   ...matthewsPairEdges,
