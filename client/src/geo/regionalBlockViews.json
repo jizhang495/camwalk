@@ -714,7 +714,7 @@
   {"id":"w171285878","name":"1 Dover Street","pos":[1070.6,-37.8],"view":[1063.4,-47.4],"pitch":0.2387,"aliases":[],"connected":true},
   {"id":"w171285881","name":"Eastings","pos":[1050.6,-2.6],"view":[1037.2,-6.8],"pitch":0.3243,"aliases":["191 East Road"],"connected":true},
   {"id":"w171463852","name":"15 and 16 Emmanuel Road","pos":[608.9,-219.4],"view":[621.2,-211.2],"pitch":0.1158,"aliases":[],"connected":true},
-  {"id":"w171463854","name":"Link behind the Unitarian Hall","pos":[602.7,-92.3],"view":[606.5,-102.1],"pitch":0.1249,"aliases":[],"connected":false,"partOf":"w171463867"},
+  {"id":"w171463854","name":"Link behind the Unitarian Hall","pos":[605.7,-89.3],"view":[606.5,-102.1],"pitch":0.1026,"aliases":[],"connected":true,"partOf":"w171463867"},
   {"id":"w171463858","name":"1 to 6 Parker Street","pos":[600,-56.5],"view":[593,-65],"pitch":0.1638,"aliases":[],"connected":true},
   {"id":"w171463861","name":"Yard row behind 1 to 6 Parker Street","pos":[611,-81.5],"view":[608.6,-77.6],"pitch":-0.0393,"aliases":[],"connected":true,"partOf":"w171463858"},
   {"id":"w171463863","name":"1–2 Emmanuel Road","pos":[551,-91],"view":[563.5,-87],"pitch":0.2478,"aliases":[],"connected":true},

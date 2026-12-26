@@ -3,6 +3,8 @@ import { test } from 'node:test'
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
+import institute from '../../client/src/three/blocks/w26987089'
+import { Kit } from '../../client/src/three/kit'
 import {
   birches,
   block,
@@ -84,4 +86,16 @@ test('the birches stand in the gravel, clear of the path between the buildings',
     assert.ok(Math.abs(terrainHeight(...inGarden(u, v)) - terrainHeight(...garden.at)) < 1)
   }
   for (const { corners } of wayFloors) assert.equal(corners.length, 4)
+})
+
+test('the institute with its garden stays within the budget of the walk', () => {
+  const k = new Kit()
+  let triangles = 0
+  k.box = () => void (triangles += 12)
+  k.cyl = (...args) => void (triangles += 4 * (args[7] ?? 12))
+  k.rod = (...args) => void (triangles += 4 * (args[8] ?? 8))
+  k.ball = () => void (triangles += 80)
+  k.tri = () => void triangles++
+  assert.ok(institute.mass!(k, region.buildings.find((b) => b.id === criminology)!))
+  assert.ok(triangles > 40000 && triangles < 75000, `${triangles} triangles`)
 })
