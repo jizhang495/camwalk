@@ -15,6 +15,7 @@ import {
   toLocal,
   toWorld,
 } from '../../client/src/three/regional/homePlan'
+import { parkingGuards } from '../../client/src/three/regional/parkingPlan'
 import { footWidth, roadSection } from '../../client/src/three/regional/roadSection'
 import { studies } from '../../client/src/three/regional/streetStudies'
 import { openings } from '../../client/src/three/regional/suburbanHome'
@@ -139,10 +140,14 @@ test('The ground in front of a home which stands back is open up to its wall', (
       assert.ok(Math.abs(walked - 1.2 + radius) < 0.2, `${p.id} ${walked}`)
       continue
     }
-    // Start behind the wall or hedge of a front garden, if there is one.
-    const edge = homePieces(box).filter(({ id }) =>
-      new RegExp(`^${p.id}-(wall|hedge|privet|rail|fence|picket)-`).test(id)
-    )
+    // Start behind the wall or hedge of a front garden, if there is one, and beside parked cars
+    // and the shrubs which a place has planted before the wall.
+    const edge = [
+      ...homePieces(box).filter(({ id }) =>
+        new RegExp(`^${p.id}-(wall|hedge|privet|rail|fence|picket)-`).test(id)
+      ),
+      ...parkingGuards.filter(({ points }) => distance(points[0], [x, z]) < p.wide + 3),
+    ]
     // A low wall or a rail can stand too close to the house for that, with the way to the door beside it.
     const [walk] = plain.flatMap((u) => {
       const start = [back, back - 0.3, back - 0.6, back - 0.9].find((v) =>
