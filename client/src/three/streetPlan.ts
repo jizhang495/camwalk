@@ -25,6 +25,7 @@ import { fitzBoundary } from './regional/fitzBoundary'
 import { gardenHostelEdges } from './regional/gardenHostelPlan'
 import { bramptonEdges } from './regional/bramptonEdges'
 import { cromwellEdges } from './regional/cromwellEdges'
+import { cyprusEdges } from './regional/cyprusEdges'
 import { hobartEdges } from './regional/hobartEdges'
 import { maltaEdges } from './regional/maltaEdges'
 import { matthewsCornerEdges } from './regional/matthewsCornerPlan'
@@ -319,6 +320,7 @@ const newerWalls = [
   ...millVineryEdges,
   ...hobartEdges,
   ...cromwellEdges,
+  ...cyprusEdges,
   ...maltaEdges,
   ...bramptonEdges,
   ...yardEdges,

@@ -19,6 +19,7 @@ import { paintBramptonTrees } from './bramptonTrees'
 import { paintCromwellTrees } from './cromwellTrees'
 import { paintHobartTrees } from './hobartTrees'
 import { paintLimes } from './limes'
+import { paintCyprusTrees } from './cyprusTrees'
 import { paintMaltaTrees } from './maltaTrees'
 import { burleighStands, parkedCars } from './parkingPlan'
 import { paintParkTerrace } from './parkTerrace'
@@ -123,6 +124,7 @@ export function streetParking(k: Kit, id: string, index: number) {
   paintCromwellTrees(k, id, index)
   paintParkTerrace(k, id, index)
   if (index === 0) paintMaltaTrees(k, id)
+  if (index === 0) paintCyprusTrees(k, id)
   paintBramptonTrees(k, id, index)
   if (id === parkRoad.id && index === parkRoad.segment) {
     paintPark(k)
