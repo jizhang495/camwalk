@@ -90,6 +90,8 @@ import { southRings } from './fitzroySouthPlan'
 import { manorRings } from './manorPlan'
 import { burleighRings } from './burleighPlan'
 import { arcade as kingStreetArcade, arcadeCeiling, kingStreetNorthRings } from './kingStreetNorthPlan'
+import { eightBRing, nineARing, nineRing } from './places/plans/conistonEnd'
+import { yardRings } from './places/plans/hintonYard'
 
 // The map draws one outline for all storeys. These buildings stand open below
 // or beside an upper floor, so walkers need the outline of the lower walls.
@@ -389,3 +391,10 @@ for (const [id, walls] of flatsRings) openRings.set(id, walls)
 // Open car ports under 27 and 18 Janes Court.
 for (const [id, walls] of janesRings) openRings.set(id, walls)
 overhead.push(...janesCeilings)
+// A flat-roofed room stands beside the low front of 9 Coniston Road, outside its outline.
+openRings.set('w171783429', nineRing)
+// The map cuts a corner of 9a short. 8b has a narrower wing and a longer low end than on the map.
+openRings.set('w171784223', nineARing)
+openRings.set('w171783415', eightBRing)
+// Of the garages behind 181 to 193 Cherry Hinton Road only one is left, and the house beside them has a corner more.
+for (const [id, ring] of yardRings) openRings.set(id, ring)
