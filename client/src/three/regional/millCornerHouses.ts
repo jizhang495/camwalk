@@ -8,8 +8,8 @@ import { arched, eaves, iron, lead, outwards, painted, pipe, sillOf, stack, whit
 // Nos. 26, 28 and the corner of 35 Newnham Road. Views on Geograph: 5296559 (28 February
 // 2017), 6771861 (7 March 2021), 6740730 (28 January 2021), 6524198 (1 July 2020), 7272814
 // (4 September 2022) and 2972578 (27 May 2012). Roof levels follow the 1 m laser survey.
-const gault = 'stock:#bdb8aa',
-  tiles = 'slate:#a89a88',
+const gault = 'stock:#b9c0c2',
+  tiles = 'slate:#b3a690',
   up: Point = [0, 1, 0],
   slab = '#6e6a66'
 
@@ -18,14 +18,10 @@ const length = (a: Vec2, b: Vec2) => Math.hypot(b[0] - a[0], b[1] - a[1])
 function upright(k: Kit, a: Vec2, b: Vec2, paint: (w: number) => void) {
   k.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, yawOf(a, b), () => paint(length(a, b)))
 }
-const face = (k: Kit, ring: Vec2[], tint: string) =>
-  flat(
-    k,
-    ring.map(([x, y]): Point => [x, y, 0]),
-    tint,
-    [0, 0, 1],
-    ring[0][1]
-  )
+/** Convex face in the plane of a wall. Its bricks keep the courses of the masonry around it. */
+function face(k: Kit, ring: Vec2[], tint: string, z = 0) {
+  for (let i = 2; i < ring.length; i++) k.tri([...ring[0], z], [...ring[i - 1], z], [...ring[i], z], tint)
+}
 
 type Dormer = {
   x: number
@@ -125,7 +121,7 @@ export function number26(k: Kit, site: Feature) {
     arched(k, door, 0.1, gault, false, '#8b7f8c')
     voussoirs(k, door, 0.1, 'stock:#a8a294')
     const z = -door.depth,
-      red = 'enamel:#b3202b',
+      red = 'enamel:#a72833',
       leaf = 0.8,
       top = step + 1.98
     k.box(door.x, (base + step) / 2, -0.12, door.w, step - base, 0.36, 'stone:#a39c8e')
@@ -169,22 +165,23 @@ export function number26(k: Kit, site: Feature) {
       gault
     )
     for (const [x, y, l, h, tint] of [
-      [-1.6, 4.1, 1.7, 0.9, 'stock:#cfcbc0'],
-      [0.4, 5.2, 2.1, 1.1, 'stock:#c9c4b8'],
-      [0.1, 3.3, 1.5, 0.55, 'stock:#d3cfc6'],
-      [-0.4, 6.7, 1.1, 0.5, 'stock:#c6c1b5'],
+      [-1.6, 4.1, 1.7, 0.9, 'stock:#c6cbcb'],
+      [0.4, 5.2, 2.1, 1.1, 'stock:#c2c8c9'],
+      [0.1, 3.3, 1.5, 0.55, 'stock:#cacfcf'],
+      [-0.4, 6.7, 1.1, 0.5, 'stock:#c0c6c7'],
     ] as const)
       face(
         k,
         [
-          [x - l / 2, y - h * 0.3],
-          [x - l * 0.1, y - h / 2],
-          [x + l / 2, y - h * 0.2],
-          [x + l * 0.4, y + h * 0.35],
+          [x - l * 0.15, y - h / 2],
+          [x + l * 0.3, y - h * 0.45],
+          [x + l / 2, y - h * 0.1],
+          [x + l * 0.36, y + h * 0.38],
           [x - l * 0.05, y + h / 2],
-          [x - l * 0.42, y + h * 0.25],
+          [x - l * 0.45, y + h * 0.15],
         ].map(([u, v]): Vec2 => [u, v]),
-        tint
+        tint,
+        0.012
       )
   })
   elevation(k, site, rear, inner, (w, base) => {
@@ -372,7 +369,7 @@ export function number28(k: Kit, site: Feature) {
       flat(k, [at(u, h - 0.05), at(v, y - 0.05), at(v, y + 0.12), at(u, h + 0.12)], gault, out)
     })
   }
-  const slates = 'slate:#8a8d90'
+  const slates = 'slate:#a3a29e'
   profile.slice(1).forEach(([d, y], i) => {
     const [e, h] = profile[i]
     const over = i ? 0 : 0.14
@@ -400,7 +397,7 @@ export function number28(k: Kit, site: Feature) {
       foot: 6.35,
       top: 7.95,
       roof,
-      cheeks: 'metal:#767c80',
+      cheeks: 'matte:#5f656a',
       lights: twoOverTwo,
     })
   })
@@ -452,7 +449,7 @@ export function number28(k: Kit, site: Feature) {
 /** One-storey corner of the restaurant at no. 35: brick piers, plate glass and a tiled pyramid. */
 export function number35(k: Kit, site: Feature) {
   const [yard, notch, wall, joint, party, corner, inner, left, right, end] = site.points as Vec2[],
-    brown = 'brick:#8a6a5a',
+    brown = 'stock:#a68a80',
     timber = '#332c28',
     roofTile = 'slate:#96806f',
     gold = 'metal:#d9ae4a',
@@ -488,11 +485,14 @@ export function number35(k: Kit, site: Feature) {
       k.rod(s * half, foot, 0.14, s * (half + 0.12), foot + 0.17, 0.14, 0.032, gold, 6)
       // Scrollwork on the panel.
       for (const [u, v, r] of [
-        [0.36, 0.2, 0.09],
-        [0.15, 0.2, 0.1],
-        [0.13, 0.43, 0.08],
+        [0.42, 0.14, 0.05],
+        [0.29, 0.15, 0.065],
+        [0.14, 0.14, 0.055],
+        [0.25, 0.3, 0.05],
+        [0.12, 0.31, 0.07],
+        [0.09, 0.48, 0.055],
       ])
-        k.cyl(s * u, foot + v, 0.135, r, r * 0.6, 0.03, gold, 8, Math.PI / 2)
+        k.cyl(s * u, foot + v, 0.13, r, r * 0.55, 0.022, 'metal:#b08f42', 7, Math.PI / 2)
     }
     k.rod(-half, foot, 0.14, half, foot, 0.14, 0.04, gold, 6)
     k.cyl(0, peak + 0.13, 0.14, 0.02, 0.055, 0.24, gold, 8)
@@ -572,7 +572,7 @@ export function number35(k: Kit, site: Feature) {
   k.rod(n0[0], drip, n0[2], n1[0], drip, n1[2], 0.05, iron, 6)
   k.rod(n1[0], drip, n1[2], w1[0], drip, w1[2], 0.05, iron, 6)
   // Flat back area, in convex pieces.
-  const lid = (ring: Vec2[]) => flat(k, ring.map((p) => at(p, flatTop)), 'metal:#7d8184', up) // prettier-ignore
+  const lid = (ring: Vec2[]) => flat(k, ring.map((p) => at(p, flatTop)), 'matte:#75787b', up) // prettier-ignore
   lid([[-253.35, 537], party, joint, wall])
   lid([[-253.35, 537], wall, notch, foot])
   lid([foot, notch, yard])
@@ -587,7 +587,7 @@ export function number35(k: Kit, site: Feature) {
   ]) {
     k.rod(x - 0.3 * u, y + 0.62, z - 0.3 * v, x + 0.3 * u, y + 0.62, z + 0.3 * v, 0.011, iron, 5)
     for (const s of [-1, 1])
-      k.box(x + s * 0.34 * u, y + 0.62, z + s * 0.34 * v, 0.02 + 0.08 * u, 0.13, 0.02 + 0.08 * v, iron)
+      k.box(x + s * 0.34 * u, y + 0.62, z + s * 0.34 * v, 0.014 + 0.045 * u, 0.09, 0.014 + 0.045 * v, iron)
   }
   k.rod(x - 0.34, y + 0.98, z - 0.12, x + 0.34, y + 0.98, z + 0.12, 0.012, iron, 5)
   k.box(x - 0.26, y + 0.99, z - 0.09, 0.2, 0.17, 0.012, iron, 0, -0.34)

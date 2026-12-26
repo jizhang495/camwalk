@@ -64,7 +64,7 @@ test('The recessed lobby of the flats is open to a walker and its walls are soli
     assert.ok(!clear(inside), 'wall ' + i)
   })
   // The porch of India House has gone.
-  assert.ok(clear([-252.2, 526.5]))
+  assert.ok(clear([-253.5, 526.25]))
 })
 
 test('The café tables leave the pavement open on both sides', () => {

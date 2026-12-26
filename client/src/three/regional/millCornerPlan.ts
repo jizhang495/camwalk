@@ -55,3 +55,13 @@ export const tableSet = { w: 1.5, d: 0.62 }
 export const millCornerEdges: Solid[] = tables.map(({ at, yaw }, i) =>
   solidBox('mill-corner-table-' + i, frameAt(at, yaw), 0, 0, tableSet.w, tableSet.d, 0.8)
 )
+
+/** Paved ground round the front of the flats. Its edges lie under the pavement and the lane. */
+export const forecourt: Vec2[] = [
+  [-261.1, 534.6],
+  [-256.9, 522.4],
+  [-248.3, 525.2],
+  [-244.3, 528.4],
+  [-243.9, 531],
+  [-255.4, 534.9],
+]

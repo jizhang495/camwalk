@@ -2,10 +2,10 @@ import * as T from 'three'
 import type { Feature, Vec2 } from '../../geo'
 import { elevation, masonry, opening } from '../blocks/botolphMasonry'
 import { foundationLevel } from '../foundations'
-import type { Kit } from '../kit'
+import { terrain, type Kit } from '../kit'
 import { yawOf } from '../streetPlan'
 import { walkHeight } from '../walkHeight'
-import { bend, flatsRing, grey, lobby, red, tables } from './millCornerPlan'
+import { bend, flatsRing, forecourt, grey, lobby, red, tables } from './millCornerPlan'
 import {
   boxWindow,
   cornerWindow,
@@ -28,10 +28,10 @@ import type { Frame } from './solidSpans'
 // 2022), 7097621 (16 February 2022) and 7042391 (13 December 2021), all by John Sutton.
 // The house is fitted to the mapped outline of its predecessor, so the rear is shorter than
 // it was built. The windows to the yard and at the south end are estimates.
-const rust = ['matte:#b0755d', 'matte:#9d6552', 'matte:#bd866d', 'matte:#a86b5a', 'matte:#b27d6a'],
-  silver = ['matte:#aca49a', 'matte:#9a9289', 'matte:#b3aca3', 'matte:#a29b94'],
-  umber = ['matte:#998e80', 'matte:#887e72', 'matte:#a4998a', 'matte:#8f8578'],
-  brick = 'brick:#7a6b62',
+const rust = ['matte:#b0866b', 'matte:#9b735a', 'matte:#bd9377', 'matte:#a67b63', 'matte:#b18a73'],
+  silver = ['matte:#9f978e', 'matte:#8e877f', 'matte:#a7a098', 'matte:#969089'],
+  umber = ['matte:#95897a', 'matte:#82786b', 'matte:#9f9484', 'matte:#8a8072'],
+  brick = 'stock:#8f8a88',
   clear = 'plateGlass:#a1b7be',
   frosted = 'glass:#93a3a4'
 
@@ -298,7 +298,7 @@ function links(k: Kit) {
     k.box(0, top + 0.02, -0.02, w + 0.1, 0.09, 0.2, metal)
   })
   const up = ([x, z]: Vec2): [number, number, number] => [x, top, z]
-  k.tri(up(a), up(b), up(back), 'metal:#8f9294')
+  k.tri(up(a), up(b), up(back), 'matte:#75787b')
   // The second-floor box stands on the roof of the north house and lights the landing.
   block(k, grey, [-4.7, -1.9], [4.7, 6.5], [5.2, 8.85], metal)
   block(k, grey, [-4.8, -1.8], [4.6, 6.5], [8.85, 8.95], pale)
@@ -468,8 +468,8 @@ function groundFloor(k: Kit, site: Feature) {
   const contour = flatsRing.map(([x, z]) => new T.Vector2(x, z))
   for (const tri of T.ShapeUtils.triangulateShape(contour, []))
     for (const [y, tint] of [
-      [0.03, 'flags:#cfc8bd'],
-      [low + 0.005, 'metal:#8f9294'],
+      [0.1, 'flags:#8f897f'],
+      [low + 0.005, 'matte:#75787b'],
     ] as const) {
       const [a, b, c] = tri.map((i): [number, number, number] => [flatsRing[i][0], y, flatsRing[i][1]])
       k.tri(a, c, b, tint)
@@ -483,9 +483,9 @@ function rooms(k: Kit) {
       k.box(0, 1.48, -0.05, Math.hypot(b[0] - a[0], b[1] - a[1]) + 0.06, 2.9, 0.08, tint)
     )
   const back: Vec2[] = [red(1.45, 2.55), red(1.45, 5), grey(-3.2, 5.9), grey(-0.2, 5.9)]
-  wall(back[1], back[0], '#c5beb2')
-  wall(back[2], back[1], '#a89c8c')
-  wall(back[3], back[2], '#c5beb2')
+  wall(back[1], back[0], '#8d857a')
+  wall(back[2], back[1], '#6f675d')
+  wall(back[3], back[2], '#8d857a')
   // Counter with a dark top, shelves behind it and three lamps over it.
   block(k, red, [3.2, 5.6], [3.6, 4.2], [0.03, 1.02], 'matte:#8d6f52')
   block(k, red, [3.12, 5.68], [3.54, 4.26], [1.02, 1.07], '#38352f')
@@ -509,11 +509,11 @@ function rooms(k: Kit) {
     for (const s of [-1, 1]) {
       k.box(x + s * 0.55, 0.45, z, 0.36, 0.04, 0.36, 'matte:#8d6f52')
       k.box(x + s * 0.72, 0.66, z, 0.03, 0.4, 0.34, 'matte:#8d6f52')
-      k.box(x + s * 0.55, 0.23, z, 0.28, 0.42, 0.28, '#4b4640')
+      k.cyl(x + s * 0.55, 0.23, z, 0.03, 0.14, 0.42, dark, 6)
     }
   }
   // Stair hall: white walls, dark treads and a round mirror.
-  const hall = '#d9d5cd'
+  const hall = '#b5b0a7'
   wall(red(1.3, 2.5), red(1.3, 6.4), hall)
   wall(red(1.3, 6.4), red(-0.2, 6.4), hall)
   wall(red(-0.2, 6.4), red(-0.2, lobby.back), hall)
@@ -533,6 +533,8 @@ function rooms(k: Kit) {
 /** Folding tables and white metal chairs on the pavement, May 2023. */
 function pavement(k: Kit, site: Feature) {
   if (k.scope === 'building') return
+  // Block paving between the walls, the pavement and the lane to the mill. It runs on under the floor.
+  terrain(k, () => k.convexGround(forecourt, 0.005, 'setts:#c2b8aa'))
   const level = foundationLevel(site)
   for (const { at, yaw } of tables)
     k.at(at[0], walkHeight(...at) - level, at[1], yaw, () => {

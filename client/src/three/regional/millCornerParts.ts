@@ -116,9 +116,9 @@ export function sheet(k: Kit, ring: Point[], tint: string) {
 
 /** Slats of a blind behind clear glass. */
 function slats(k: Kit, x: number, y: number, z: number, w: number, h: number) {
-  k.box(x, y, z - 0.06, w, h, 0.02, '#6f7271')
-  const n = Math.round(h / 0.062)
-  for (let i = 0; i < n; i++) k.box(x, y + ((i + 0.5) / n - 0.5) * h, z, w - 0.02, 0.034, 0.03, blind, -0.5)
+  k.box(x, y, z - 0.06, w, h, 0.02, '#9da09e')
+  const n = Math.round(h / 0.052)
+  for (let i = 0; i < n; i++) k.box(x, y + ((i + 0.5) / n - 0.5) * h, z, w - 0.02, 0.036, 0.022, blind, -0.4)
 }
 
 /** Window in a metal box that stands out from the tiles. `deep` sets the glass back. */
