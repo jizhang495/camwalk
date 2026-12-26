@@ -54,7 +54,7 @@ export const saplings = {
 export const close: Vec2[] = [hawkes(11.1, 5.7), [2140.4, 1515.5]]
 
 export default {
-  bounds: [2139, 1387, 2281, 1517],
+  bounds: [2139, 1387, 2279, 1517],
   trees: [
     [...saplings.perne, 3.4, 1.9],
     [...saplings.langham, 3.6, 1.8],
