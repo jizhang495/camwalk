@@ -543,6 +543,7 @@
   {"id":"w138144347","name":"King's Building, The Leys School","pos":[322,775],"view":[300,773],"pitch":0.1931,"aliases":["King's Building"],"connected":true,"partOf":"w138144307"},
   {"id":"w138144357","name":"Clapham Building, The Leys School","pos":[113.5,949.4],"view":[104.3,945.5],"pitch":0.3208,"aliases":["Clapham Building"],"connected":true,"partOf":"w138144307"},
   {"id":"w138152004","name":"90 Hills Road","pos":[922.4,955.8],"view":[906.35,969.45],"pitch":0.1097,"aliases":[],"connected":true},
+  {"id":"w138164882","name":"Newnham Terrace","pos":[-299.3,414.3],"view":[-281.4,411.6],"pitch":0.2027,"aliases":["1 Newnham Terrace","8 Newnham Terrace","Newnham Terrace Darwin College"],"connected":true},
   {"id":"w138996685","name":"G Staircase, Selwyn College","pos":[-752.4,366],"view":[-750.3,368.5],"pitch":0.6178,"aliases":[],"connected":true,"partOf":"w112682557"},
   {"id":"w138996688","name":"Selwyn College Hall steps","pos":[-770.7,358],"view":[-764.5,362],"pitch":0.0704,"aliases":[],"connected":true,"partOf":"w112682557"},
   {"id":"w138996834","name":"Selwyn College Library Shed","pos":[-778,270.8],"view":[-788,273.4],"pitch":-0.0271,"aliases":[],"connected":true,"partOf":"w112682557"},

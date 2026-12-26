@@ -76,24 +76,17 @@ export const porch: Vec2[] = [
 /** Levels in metres over the foundation. */
 export const threshold = 1.6
 export const flight = { half: 0.65, landing: 0.5, run: 2.2, risers: 8 }
-/** Mapped flights and the middle of each front door, nos. 1 to 8. */
-export const doors: [way: string, s: number][] = [
-  ['w143469286', 0.87],
-  ['w143469291', 7.66],
-  ['w143469283', 14.28],
-  ['w143469281', 21.15],
-  ['w143469273', 28.1],
-  ['w143469282', 45.15],
-  ['w143469287', 52],
-  ['w143469290', 58.5],
-]
+/** Middle of each front door, nos. 1 to 8, at the mapped flights w143469286, 291, 283, 281, 273, 282, 287 and 290. */
+export const doors = [0.87, 7.66, 14.28, 21.15, 28.1, 45.15, 52, 58.5]
 
 // The same middle height of the corners as in foundations.ts, which loads much more.
 const heights = [north, bend, south, ...rear].map((p) => terrainHeight(...p)).sort((a, b) => a - b)
 export const terraceLevel = (heights[7] + heights[8]) / 2
 
 const stairs = flight.landing + flight.run
-export const terraceFloors: Floor[] = doors.flatMap(([way, s]) => {
+export const terraceFloors: Floor[] = doors.flatMap((s, i) => {
+  // A name outside the map leaves the drawing of treads and rails to the terrace.
+  const way = 'newnham-terrace-steps-' + (i + 1)
   const side: Vec2 = [-s - flight.half, -s + flight.half],
     toMap = ([u, v]: Vec2) => spot(-u, v),
     top = terraceLevel + threshold,
@@ -117,9 +110,9 @@ export function wallOut(s: number) {
 }
 export const wallHigh = 0.75
 /** Raised beds between the paths to the doors. */
-export const beds: [from: number, to: number][] = doors.map(([, s], i) => [
+export const beds: [from: number, to: number][] = doors.map((s, i) => [
   s + flight.half,
-  doors[i + 1] ? doors[i + 1][1] - flight.half : frontLong - 0.1,
+  doors[i + 1] ? doors[i + 1] - flight.half : frontLong - 0.1,
 ])
 /** Railing of the basement windows, and the bed behind it. */
 export const areaOut = 1.2

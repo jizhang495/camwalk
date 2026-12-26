@@ -63,7 +63,7 @@ test('Its plan follows the mapped outline and foundation', () => {
 
 test('All eight front doors are reached by their steps, between closed gardens', () => {
   const end = flight.landing + flight.run
-  doors.forEach(([, s], i) => {
+  doors.forEach((s, i) => {
     const top = walkHeight(...spot(s, flight.landing / 2 + 0.1))
     assert.ok(Math.abs(top - terraceLevel - threshold) < 0.01, `door ${i + 1}: ${top}`)
     let before = top

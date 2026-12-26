@@ -286,7 +286,7 @@ function basement(k: Kit, o: Opening, tint = cream) {
 function uniform(k: Kit, site: Feature, i: number) {
   const h = houses[i],
     mid = (h.from + h.to) / 2,
-    door = doors[i][1] - mid,
+    door = doors[i] - mid,
     bays = [door, door + 2.28, door + 4.55]
   const entry = opening(door, 0.94, threshold, 4.25, 0.24),
     ground = bays.slice(1).map((x) => opening(x, 1, 2.28, 4.24, 0.12)),
@@ -431,7 +431,7 @@ function fifth(k: Kit, site: Feature) {
   const h = n5,
     mid = (h.from + h.to) / 2,
     at = (s: number) => s - mid
-  const entry = hooded(k, at(doors[4][1]), h.door!),
+  const entry = hooded(k, at(doors[4]), h.door!),
     beside = opening(at(30.15), 0.86, 2.35, 4.25, 0.12),
     first = opening(at(29.5), 0.9, 5.75, 7.55, 0.12),
     second = [29.5, 32.3, 36].map((s) => opening(at(s), 0.9, 8.85, 10.35, 0.12)),
@@ -505,7 +505,7 @@ function sixth(k: Kit, site: Feature) {
   const h = n6,
     mid = (h.from + h.to) / 2,
     at = (s: number) => s - mid
-  const entry = hooded(k, at(doors[5][1]), h.door!),
+  const entry = hooded(k, at(doors[5]), h.door!),
     rows = [45.3, 47.3, 49.3].map(at),
     first = rows.map((x) => opening(x, 0.86, 5.75, 7.55, 0.12)),
     second = rows.map((x) => opening(x, 0.86, 8.6, 10.1, 0.12))
@@ -526,7 +526,7 @@ function seventh(k: Kit, site: Feature) {
   const h = n7,
     mid = (h.from + h.to) / 2,
     at = (s: number) => s - mid
-  const entry = hooded(k, at(doors[6][1]), h.door!),
+  const entry = hooded(k, at(doors[6]), h.door!),
     ground = [54.15, 56.2].map((s) => opening(at(s), 0.92, 2.3, 4.25, 0.12)),
     low = [54.15, 56.2].map((s) => opening(at(s), 0.92, 0.42, 1.05, 0.14)),
     rows = [52, 54.1, 56.2].map(at),
@@ -552,7 +552,7 @@ function eighth(k: Kit, site: Feature) {
   const h = n8,
     mid = (h.from + h.to) / 2,
     at = (s: number) => s - mid
-  const entry = hooded(k, at(doors[7][1]), h.door!),
+  const entry = hooded(k, at(doors[7]), h.door!),
     first = opening(at(58.75), 0.86, 5.7, 7.5, 0.12),
     second = [58.75, 60.8, 62.75].map((s) => opening(at(s), 0.9, 8.65, 10.2, 0.12))
   wall(k, site, spot(h.from), spot(h.to), h.eaves, h.front, [entry.o, first, ...second], (w, base) => {
@@ -911,7 +911,7 @@ function wingBehind(k: Kit, site: Feature) {
 }
 
 function steps(k: Kit, i: number) {
-  const [, s] = doors[i],
+  const s = doors[i],
     [x, z] = spot(s),
     yaw = yawOf(spot(s - 0.1), spot(s + 0.1)),
     { half, landing, run, risers } = flight,
@@ -975,7 +975,7 @@ function gardens(k: Kit) {
     pave(k, [spot(l, 0), spot(r, 0), spot(r, areaOut), spot(l, areaOut)], 0.02, 'pavement:#8c867b')
     rails(k, l, r)
   })
-  doors.forEach(([, s]) => {
+  doors.forEach((s) => {
     const { half, landing, run } = flight,
       [a, b] = [landing + run, (t: number) => wallOut(t) + wallThick / 2]
     pave(
