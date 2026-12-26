@@ -2,8 +2,10 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { region } from '../../client/src/geo/region'
 import { foundationLevel } from '../../client/src/three/foundations'
+import { placedFloors, placedWays } from '../../client/src/three/regional/bridgeDecks'
 import { headroom, openGround } from '../../client/src/three/regional/estatePlan'
-import { high, length, low, onRamp } from '../../client/src/three/regional/robinsonDecks'
+import { high, length, low, onRamp, robinsonFloors } from '../../client/src/three/regional/robinsonDecks'
+import { stEdmundsFloors } from '../../client/src/three/regional/stEdmundsAccess'
 import { occupies, streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 
@@ -33,6 +35,21 @@ test('Churchill College passages open between solid jambs in all three groups of
   // Two outer openings where the concrete covered walks meet the rooms.
   assert.ok(streetClear(-1034, -1021, 0.33))
   assert.ok(streetClear(-1027, -879, 0.33))
+})
+
+test('The Robinson ramp and St Edmund’s chapel flight keep their mapped ways and supporting landings', () => {
+  const mapped = new Set(region.roads.map((way) => way.id))
+  for (const [floors, id] of [
+    [robinsonFloors, 'w106337100'],
+    [stEdmundsFloors, 'w147318854'],
+  ] as const) {
+    const ways = new Set(floors.map((floor) => floor.way))
+    assert.deepEqual([...ways].filter((way) => mapped.has(way)), [id])
+    for (const floor of floors) {
+      assert.ok(placedWays.has(floor.way), floor.way)
+      assert.ok(placedFloors.includes(floor), floor.way)
+    }
+  }
 })
 
 test('Robinson College ramp rises from Grange Road to the gate between two brick parapets', () => {

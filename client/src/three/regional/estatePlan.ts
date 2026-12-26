@@ -1,9 +1,9 @@
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
+import { openBlocks } from './homeBlockPlan'
 import { churchillFloors } from './churchillCourtPlan'
 import { hotelGround } from './eddingtonHotelPlan'
 import { fennersFloors } from './fennersPassage'
-import { openBlocks } from './homeBlockPlan'
 import { area, openHomes, toLocal, toWorld, type Frame, type OpenFloor, type Plane } from './homePlan'
 
 // Plan of one block of flats on the Lichfield Road estate. Every outline has

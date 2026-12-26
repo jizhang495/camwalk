@@ -92,13 +92,9 @@ function makeWalker(world: RAPIER.World) {
 test('Raised squares and flights face up and keep both levels open', () => {
   const closed = new Set([...places.values()].flatMap((plan) => plan.closed ?? []))
   const mapped = new Set(region.roads.map((f) => f.id))
-  assert.deepEqual([...placedWays].filter((id) => mapped.has(id)).sort(), [
-    'w106337100',
-    'w1302270332',
-    'w1302270334',
-    'w1302278425',
-    'w147318854',
-  ])
+  // The raised ways of the Ray Dolby Centre. Other plans add their own.
+  for (const id of ['w1302270332', 'w1302270334', 'w1302278425'])
+    assert.ok(placedWays.has(id) && mapped.has(id), id)
   for (const id of [...placedWays, 'w1302270344', 'w1302270345']) assert.ok(!closed.has(id), id + ' is closed')
   for (const { way, corners } of placedFloors) {
     const area = corners.reduce((sum, [x, , z], i) => {
