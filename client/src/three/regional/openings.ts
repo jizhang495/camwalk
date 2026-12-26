@@ -105,6 +105,7 @@ import { thodayRings } from './thodayCornersPlan'
 import { thodayCourtRings } from './thodayCourtsPlan'
 import { bowRing, cornerId } from './johnsBow'
 import { ridleyCeilings } from './ridleyEastPlan'
+import { franklinCeilings } from './franklinPlan'
 import { rossRings } from './rossPlan'
 import { flatsRings } from './robertsFlatsPlan'
 import { castlebrae, castlebraeCeilings, castlebraeRing } from './castlebraePlan'
@@ -377,6 +378,8 @@ overhead.push(...richmondCeilings)
 overhead.push(...newCourtCeilings)
 // The gate tower of Ridley Hall.
 overhead.push(...ridleyCeilings)
+// The balconies, lobbies and way through of the Rosalind Franklin Building.
+overhead.push(...franklinCeilings)
 // The memorial arch of Clare College, with the lintel and the entablatures in it.
 overhead.push(...memorialCeilings)
 // The Raised Faculty Building over the podium of the Sidgwick Site.

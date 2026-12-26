@@ -23,6 +23,7 @@ import { memorialPassages } from './memorialPlan'
 import { mitreOpen } from './mitrePlan'
 import { newCourtOpen } from './newCourtPlan'
 import { ridleyGround, ridleyId } from './ridleyEastPlan'
+import { franklinGround, franklinId } from './franklinPlan'
 import { quaysideOpen } from './quaysidePlan'
 import { laneOpen } from './quaysideLanePlan'
 import { raisedOpen } from './sidgwickRaisedPlan'
@@ -304,6 +305,7 @@ for (const site of region.buildings)
   else if (mitreOpen.has(site)) flats.set(site, mitreOpen.get(site)!)
   else if (bridgeArcadeOpen.has(site)) flats.set(site, bridgeArcadeOpen.get(site)!)
   else if (site.id === ridleyId) flats.set(site, ridleyGround)
+  else if (site.id === franklinId) flats.set(site, franklinGround)
   else if (forecourtOpen.has(site)) flats.set(site, forecourtOpen.get(site)!)
   else if (youngCampusOpen.has(site)) flats.set(site, youngCampusOpen.get(site)!)
   else if (batemanOpen.has(site)) flats.set(site, batemanOpen.get(site)!)

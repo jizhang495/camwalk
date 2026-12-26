@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "Rosalind Franklin Building",
+      "address": "Newnham College, Newnham Walk, Cambridge",
+      "source": "https://alliesandmorrison.com/projects/rosalind-franklin-building",
+      "windows": "The architects’ views of about 1995 show the garden front with white casements, white timber balconies over open undercrofts and black zinc dormers, both gables with a white stone panel between narrow windows, and the lane side under creeper. The view of 7 May 2000 gives the rhythm of the garden front, and the college’s own page the creeper of today. https://cambridge2000.com/cambridge2000/html/0005/P5070891.html https://newn.cam.ac.uk/study-here/postgraduates/accommodation-costs/rosalind-franklin-building https://www.geograph.org.uk/photo/787386"
+    }
+  ],
+  "issues": [
+    "Allies and Morrison, 1995. The date is cut in the stone panel of the north gable.",
+    "Each photograph of a gable shows about two thirds of the wall. The rest is taken as symmetrical. Windows are scaled from the photographs, about 10 percent either way.",
+    "Ground-floor windows of the lane side, the depth of the lobbies and their doors are estimates. The opening through the middle house is seen from both sides, but no view shows it from end to end.",
+    "The ridge at 11.4 m follows the Environment Agency 1 m surface model, which shows the roof about 1 m west of the mapped outline. The model keeps to the outline.",
+    "The plaque in one of the lobbies is left out because its text cannot be read in the photograph."
+  ]
+}

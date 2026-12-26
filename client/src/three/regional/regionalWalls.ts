@@ -1,3 +1,4 @@
+import { franklinSolids } from './franklinPlan'
 import { janesSolids } from './janesCourtPlan'
 import { laneSolids } from './quaysideLanePlan'
 import { lichfieldHouseSolids } from './lichfieldHousesPlan'
@@ -252,6 +253,7 @@ export const regionalWalls = [
   ...eastHouseSolids,
   ...ridleySolids,
   ...ridleyCourtSolids,
+  ...franklinSolids,
   ...rossSolids,
   ...christChurchSolids,
   ...thodayCourtSolids,
