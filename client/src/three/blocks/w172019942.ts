@@ -10,7 +10,7 @@ import type { BuildingDetail } from './types'
 // That view shows the plain north gable and the upper windows, and the heads of
 // the lower ones. The door and everything behind are estimates. Heights follow
 // the 2019 survey. The map names a tenant, whom no photograph confirms.
-const brick = 'stock:#e6d9bc',
+const brick = 'gault:#cdc09c',
   slate = 'slate:#8b8c90',
   white = 'enamel:#f0ede4',
   dark = 'enamel:#33424c'
@@ -44,7 +44,7 @@ function arched(x: number, w: number, b: number, spring: number, door = false): 
         for (const y of [0.55, 1.45]) k.box(x, b + y, -0.05, w - 0.4, 0.68, 0.03, 'enamel:#3d4f5b')
         k.box(x, spring, -0.05, w, 0.09, 0.1, white)
         k.box(x + w / 2 - 0.2, b + 1, -0.02, 0.05, 0.12, 0.05, 'metal:#c9b27a')
-      } else panes(k, x, (b + spring) / 2, -0.105, w, spring - b, 2, 4, white, { stile: 0.08, bar: 0.035, meet: [2], glass: 'glass:#5d6d78' })
+      } else panes(k, x, (b + spring) / 2, -0.105, w - 0.03, spring - b - 0.01, 2, 4, white, { stile: 0.08, bar: 0.035, meet: [2], glass: 'glass:#5d6d78' })
       k.box(x, spring + half * 0.45, -0.09, 0.035, half * 0.9, 0.04, white)
     },
   }

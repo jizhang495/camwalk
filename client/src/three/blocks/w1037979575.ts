@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { plot, shop } from '../regional/fitzroyParts'
-import { band, brick, cover, deck, light, otherWalls, piers, Roof, row, tile, wall, type Deck } from '../regional/fitzroySouthParts'
+import { band, brick, cover, deck, light, otherWalls, pier, piers, Roof, row, tile, wall, type Deck } from '../regional/fitzroySouthParts'
 import { pitch } from '../regional/magdaleneRiver'
 import type { BuildingDetail } from './types'
 
@@ -49,7 +49,10 @@ const model: BuildingDetail = {
         for (const s of [-1, 1]) k.box((h.l + h.r) / 2 + s * 0.36, (h.b + h.t) / 2, 0.012, 0.09, h.t - h.b, 0.045, band)
       }
       piers(k, [[0, 0.75], [w - 0.75, w]], base, head, brick, 0.55)
-      for (const x of [0.37, w - 0.37]) k.box(x, (base + topOut - 1.5) / 2, 0.05, 0.6, topOut - 1.5 - base, 0.1, brick)
+      for (const x of [0.37, w - 0.37]) {
+        pier(k, x - 0.3, x + 0.3, base, topOut - 1.5, 0.1, 0, brick)
+        k.box(x, topOut - 1.47, 0.06, 0.66, 0.07, 0.14, band)
+      }
       shop(k, { l: 0.75, r: w - 0.75, goods: 'fashion', trim: grey, door: [w / 2, 1.8] }, grade, head - 0.02, 5)
       k.box(w / 2, 3.08, -0.05, w - 1.5, 0.62, 0.14, dark)
       otherWalls(k, p, [0], edge, brick, undefined, {
@@ -58,7 +61,7 @@ const model: BuildingDetail = {
           ...row(2, 3, 2, 1.4, 5, 1.2, light({ cols: 2 })),
         ],
       })
-      k.box(6, flat + 0.4, -14.5, 1.8, 0.8, 1.4, 'metal:#a7abab')
+      k.box(6, flat + 0.37, -14.5, 1.8, 0.8, 1.4, 'metal:#a7abab')
     })
     return true
   },

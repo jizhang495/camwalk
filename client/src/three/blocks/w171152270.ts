@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { panes, pipe, plot, side, type Plot } from '../regional/fitzroyParts'
-import { cover, light, oriel, otherWalls, reveal, Roof, row, wall, type Eave, type Hole } from '../regional/fitzroySouthParts'
+import { cover, light, oriel, otherWalls, pier, reveal, Roof, row, wall, type Eave, type Hole } from '../regional/fitzroySouthParts'
 import type { BuildingDetail } from './types'
 
 // Paradise Court, 45 to 47 Paradise Street and 3 to 6 City Road, late 20th
@@ -13,7 +13,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/3165696 (2012, the bay from City Road)
 // The three roof levels follow the 2019 survey. The northern third of the City
 // Road front, most of the Paradise Street front and the court are estimates.
-const brick = 'stock:#e4c194',
+const brick = 'gault:#c69c68',
   tile = 'slate:#7f7b78',
   white = 'enamel:#eff0ec',
   boards = 'matte:#26282a',
@@ -39,7 +39,7 @@ const loggia = (l: number, n: number, pitch: number, b: number, t: number): Hole
     t,
     paint(k: Kit, h: Hole) {
       reveal(k, h, 0.34, brick, sill)
-      panes(k, (h.l + h.r) / 2, (h.b + h.t) / 2, -0.33, h.r - h.l, h.t - h.b, 1, 1, 'enamel:#4a3d33', { glass: 'glass:#3c464b', stile: 0.07 })
+      panes(k, (h.l + h.r) / 2, (h.b + h.t) / 2, -0.33, h.r - h.l - 0.03, h.t - h.b - 0.03, 1, 1, 'enamel:#4a3d33', { glass: 'glass:#3c464b', stile: 0.07 })
     },
   }))
 /** White door in a shallow recess under an arched hood. */
@@ -91,7 +91,7 @@ function cityRoad(k: Kit, p: Plot, top: (q: Vec2) => number) {
     for (const x of doors) doorway(k, x, grade(x))
     k.box((21.4 + 21.4 + 6 * 1.62 - 0.42) / 2, 4.7, 0.05, 6 * 1.62 - 0.1, 0.1, 0.2, sill)
     // Corner pier and pipes.
-    k.box(w - 0.35, (base + eave - 0.1) / 2, 0.06, 0.7, eave - 0.1 - base, 0.12, brick)
+    pier(k, w - 0.7, w, base, eave - 0.1, 0.12, 0, brick)
     for (const x of [0.35, step + 0.25, w - 0.85]) pipe(k, x, base, x < step ? lower - 0.2 : eave - 0.2, 0.1, black)
   })
 }
@@ -136,6 +136,9 @@ const model: BuildingDetail = {
         all = roofs(r),
         top = cover(all)
       for (const q of all) q.paint(k, black, boards, 0.2)
+      // Gables where the roof steps down along either street.
+      wall(k, [33.46, bend - 0.02], [23.87, bend - 0.02], far - 0.3, (q) => all[1].height([q[0], bend - 0.1]) ?? far, brick)
+      wall(k, [step + 0.02, 10.1], [step + 0.02, 0], lower - 0.3, (q) => all[0].height([step + 0.1, q[1]]) ?? lower, brick)
       cityRoad(k, p, top)
       paradiseStreet(k, p, top)
       const door = light({ paint: white, deep: 0.08, jamb: brick, glass: 'enamel:#d9dbd6' })

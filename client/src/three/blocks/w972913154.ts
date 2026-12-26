@@ -2,7 +2,8 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { pipe, plot, side } from '../regional/fitzroyParts'
 import { bank, bankCorner } from '../regional/fitzroySouthPlan'
-import { deck, floor, level, light, outside, wall, type Hole } from '../regional/fitzroySouthParts'
+import { apron, deck, floor, level, light, outside, pier, wall, type Hole } from '../regional/fitzroySouthParts'
+import { coat } from '../regional/homeFinish'
 import { pitch, type Point } from '../regional/magdaleneRiver'
 import { displayCase } from './shopDisplays'
 import type { BuildingDetail } from './types'
@@ -15,7 +16,7 @@ import type { BuildingDetail } from './types'
 // The windows are placed from the view of 2008. Heights follow the 2019 survey.
 // The tenant has changed since, so there is no lettering. The yard and the walls
 // round it are estimates.
-const brick = 'stock:#cdb08c',
+const brick = 'gault:#a88560',
   frame = 'enamel:#74402f',
   leadTint = 'metal:#7c858d',
   seam = 'metal:#666f77',
@@ -32,6 +33,8 @@ const parapet = 7.5,
 function sweep(k: Kit, low: Vec2[], high: Vec2[], y0: number, y1: number, tint: string) {
   const long = Math.hypot(y1 - y0, low[0][0] - high[0][0], low[0][1] - high[0][1])
   let run = 0
+  const { tint: paint, gain } = tint.startsWith('gault:') ? coat(tint) : { tint, gain: 1 },
+    shade: Point = [gain, gain, gain]
   for (let i = 1; i < low.length; i++) {
     const q: Point[] = [
         [low[i - 1][0], y0, -low[i - 1][1]],
@@ -46,8 +49,8 @@ function sweep(k: Kit, low: Vec2[], high: Vec2[], y0: number, y1: number, tint: 
       [next, y0 + long],
       [run, y0 + long],
     ]
-    k.tri(q[0], q[1], q[2], tint, [uv[0], uv[1], uv[2]])
-    k.tri(q[0], q[2], q[3], tint, [uv[0], uv[2], uv[3]])
+    k.tri(q[0], q[1], q[2], paint, [uv[0], uv[1], uv[2]], shade)
+    k.tri(q[0], q[2], q[3], paint, [uv[0], uv[2], uv[3]], shade)
     run = next
   }
 }
@@ -62,9 +65,10 @@ const model: BuildingDetail = {
   roofRise: crown - parapet,
   mass(k, site) {
     if (site.points.length !== 7) return false
+    const bend = bankCorner(site.points)
+    apron(k, 'flags:#d0cbc0', [bend.from, bend.tip, bend.to])
     plot(k, site, 5, (p) => {
       const { ring: r, base, grade, local } = p,
-        bend = bankCorner(site.points),
         [from, to, tip] = [bend.from, bend.to, bend.tip].map(local)
       // The curve touches both fronts where the splay below starts.
       const m: Vec2 = [(from[0] + to[0]) / 2 - tip[0], (from[1] + to[1]) / 2 - tip[1]],
@@ -113,7 +117,7 @@ const model: BuildingDetail = {
       sweep(k, bow, bow, ceiling, parapet, brick)
       side(k, from, to, (w) => {
         const [y, a, b] = [grade(0), w / 2 - 1.05, w / 2 + 1.05]
-        for (const [l, q] of [[0, a], [b, w]]) k.box((l + q) / 2, (base + ceiling) / 2, -0.12, q - l, ceiling - base, 0.24, brick)
+        for (const [l, q] of [[0, a], [b, w]]) pier(k, l, q, base, ceiling, 0, -0.24, brick)
         k.box(w / 2, (2.45 + ceiling) / 2, -0.1, b - a, ceiling - 2.45, 0.06, aqua)
         k.box(w / 2, (base + 2.45) / 2, -0.12, b - a, 2.45 - base, 0.04, 'enamel:#6b3324')
         k.box(w / 2, y + 0.03, -0.02, b - a, 0.14, 0.22, 'stone:#aaa396')
@@ -202,7 +206,7 @@ const model: BuildingDetail = {
       wall(k, r[2], r[3], base, yard, brick)
       wall(k, r[3], r[4], base, yard, brick)
       pitch(k, ([[15.6, 1.9], [22.9, 1.9], [27.3, 8.9], [20.4, 11.8], [15.7, 4.9]] as Vec2[]).map(([s, d]) => [s, yard - 0.02, -d]), deck)
-      k.box(20, yard + 0.45, -6, 1.8, 0.9, 1.4, 'metal:#a7abab')
+      k.box(20, yard + 0.4, -6, 1.8, 0.9, 1.4, 'metal:#a7abab')
 
       for (const [i, x] of [[0, 4.05], [1, 3.35]]) {
         const [a, b] = i ? [to, end] : [left, from]

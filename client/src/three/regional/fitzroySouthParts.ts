@@ -1,7 +1,9 @@
+import { ShapeUtils, Vector2 } from 'three'
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { terrain } from '../kit'
 import { panes, rect, side, sides, type Plot } from './fitzroyParts'
+import { coat } from './homeFinish'
 import { pitch, plate, type Point } from './magdaleneRiver'
 import { strip } from './wallFrame'
 
@@ -10,14 +12,14 @@ import { strip } from './wallFrame'
 // front, metres behind it], in the frame of `plot` in fitzroyParts.ts. Walls
 // and eaves run from left to right as seen from outside.
 // Colours are read from Geograph photographs of 2008 to 2024.
-export const brick = 'stock:#e2c8a4',
+export const brick = 'gault:#bf9868',
   tile = 'slate:#a39a92',
   band = 'portland:#dccfb4',
   bronze = 'enamel:#3a302b',
   white = 'enamel:#e9ebea',
   lead = 'metal:#8b9196',
-  deck = 'metal:#8d8f8d',
-  soffit = 'matte:#8d8478',
+  deck = 'matte:#8b8c8a',
+  soffit = 'matte:#b5a999',
   clear = 'glass:#566a73'
 
 type Line = [s: number, d: number, c: number]
@@ -152,6 +154,32 @@ export type Hole = {
   ring?: Vec2[]
   paint?: (k: Kit, h: Hole) => void
 }
+/**
+ * Flat face of brickwork with its openings cut out. Brick is given as
+ * `gault:` with the colour of a photograph, as in the street files. The colour
+ * of the scan is divided out, so a pale brick needs a factor above one.
+ */
+export function masonry(k: Kit, outline: Vec2[], holes: Vec2[][], finish: string, z = 0) {
+  if (!finish.startsWith('gault:')) return plate(k, outline, holes, finish, z)
+  const { tint, gain } = coat(finish),
+    flat = [outline, ...holes].flat(),
+    [contour, ...voids] = [outline, ...holes].map((ring) => ring.map((p) => new Vector2(...p)))
+  for (const [i, j, l] of ShapeUtils.triangulateShape(contour, voids)) {
+    const [p, q, r] = [flat[i], flat[j], flat[l]],
+      left = (q[0] - p[0]) * (r[1] - p[1]) > (r[0] - p[0]) * (q[1] - p[1]),
+      [a, b, c] = left ? [p, q, r] : [p, r, q]
+    k.tri([...a, z], [...b, z], [...c, z], tint, [a, b, c], [gain, gain, gain])
+  }
+}
+/** Tint of a small block, which takes no factor. */
+const small = (finish: string) => (finish.startsWith('gault:') ? coat(finish).tint : finish)
+/** Upright piece of a wall from BACK to FRONT: its face and its two sides. */
+export function pier(k: Kit, l: number, r: number, b: number, t: number, front: number, back: number, finish: string) {
+  masonry(k, rect(l, b, r, t), [], finish, front)
+  side(k, [l, -back], [l, -front], (w) => masonry(k, rect(0, b, w, t), [], finish))
+  side(k, [r, -front], [r, -back], (w) => masonry(k, rect(0, b, w, t), [], finish))
+}
+
 /** Wall from A to B up to the roof, with its openings cut out. */
 export function wall(
   k: Kit,
@@ -179,7 +207,7 @@ export function wall(
         if (p && Math.abs(q[1] - p[1] - ((y - p[1]) * (q[0] - p[0])) / (s - p[0])) < 0.012) line.pop()
         line.push([s, y])
       }
-    plate(
+    masonry(
       k,
       [[0, base], [w, base], ...line.slice().reverse()],
       holes.map((h) => h.ring ?? rect(h.l, h.b, h.r, h.t)),
@@ -196,6 +224,7 @@ export function wall(
 /** The four sides of an opening. */
 export function reveal(k: Kit, { l, b, r, t }: Hole, deep: number, tint: string, sill = band) {
   const z = -deep / 2 - 0.004
+  tint = small(tint)
   for (const s of sides) k.box(s < 0 ? l + 0.01 : r - 0.01, (b + t) / 2, z, 0.02, t - b, deep, tint)
   k.box((l + r) / 2, t - 0.01, z, r - l, 0.02, deep, tint)
   k.box((l + r) / 2, b + 0.015, z + 0.04, r - l + 0.02, 0.05, deep + 0.09, sill)
@@ -271,7 +300,8 @@ export function oriel(
 ) {
   const { glass = clear, tray = lead, trayHigh = 0.22, cap = tray, bar = 0.07, lip = 0.06 } = o
   const front = outside(path, out),
-    around = [path[0], ...front, path[path.length - 1]]
+    foot = outside(path, -0.03),
+    around = [foot[0], ...front, foot[foot.length - 1]]
   for (let i = 1; i < around.length; i++) {
     const end = i === 1 || i === around.length - 1
     side(k, around[i - 1], around[i], (w) => glazing(k, w, ys, end ? 1 : cols[i - 2], paint, { glass, bar }))
@@ -305,7 +335,7 @@ function fan(k: Kit, edge: Vec2[], y: number, tint: string, up: 1 | -1) {
 
 /** Box plinth, brick piers and the beam of a shop front. The windows stand between the piers. */
 export function piers(k: Kit, spans: Vec2[], base: number, head: number, tint: string, deep = 0.5) {
-  for (const [l, r] of spans) k.box((l + r) / 2, (base + head) / 2, -deep / 2, r - l, head - base, deep, tint)
+  for (const [l, r] of spans) pier(k, l, r, base, head, 0, -deep, tint)
 }
 
 /** Paving inside the outline, below an open corner. */
@@ -318,6 +348,20 @@ export function floor(k: Kit, ring: Vec2[], tint = 'flags:#cbc5b9') {
         tint
       )
     )
+}
+
+/** Paving between a shop wall and the mapped way beside it, just under the surface of the way. */
+export function apron(k: Kit, tint: string, ...rings: Vec2[][]) {
+  if (k.scope === 'building') return
+  terrain(k, () => {
+    for (const ring of rings) {
+      const area = ring.reduce((s, [x, z], i) => {
+        const [u, v] = ring[(i + 1) % ring.length]
+        return s + x * v - z * u
+      }, 0)
+      k.convexGround(area > 0 ? ring.slice().reverse() : ring, -0.034, tint)
+    }
+  })
 }
 
 /** Open corner under the first floor: glazed splay with a double door, its ceiling and its paving. */

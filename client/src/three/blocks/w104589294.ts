@@ -75,7 +75,7 @@ const model: BuildingDetail = {
       street.paint(k)
       wing.paint(k)
       pitch(k, decks[0].ring.map(([s, d]) => [s, flat, -d]), deck)
-      k.box(4, flat + 0.45, -12, 2.2, 0.9, 1.5, 'metal:#a7abab')
+      k.box(4, flat + 0.42, -12, 2.2, 0.9, 1.5, 'metal:#a7abab')
       // Gablet at the end of the ridge over Fitzroy Street.
       const [x0, x1, ridge] = [8.2, 9.75, eave + 4 * slope],
         half = 1.05

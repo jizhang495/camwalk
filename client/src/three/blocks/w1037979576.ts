@@ -1,5 +1,5 @@
 import { pipe, plot, shop, side } from '../regional/fitzroyParts'
-import { band, brick, bronze, cover, light, otherWalls, piers, Roof, tile, wall, type Hole } from '../regional/fitzroySouthParts'
+import { apron, band, brick, bronze, cover, light, otherWalls, piers, Roof, tile, wall, type Hole } from '../regional/fitzroySouthParts'
 import { showcase } from './w104589293'
 import type { BuildingDetail } from './types'
 
@@ -26,6 +26,13 @@ const model: BuildingDetail = {
   roofRise: 2.8,
   mass(k, site) {
     if (site.points.length !== 6) return false
+    // Slabs across the closed end of City Road, from this wall to the former bank.
+    apron(
+      k,
+      'flags:#d0cbc0',
+      [[953.8, -299.3], [952.8, -291.7], [961.7, -291.7], [963.6, -294], [966, -299], [963, -303.9], [957.6, -301.2]],
+      [[953.4, -291.7], [950.3, -273], [958.2, -272.5], [961.7, -291.7]]
+    )
     plot(k, site, 3, (p) => {
       const { w, ring: r, base, grade } = p,
         same = { h: eave, slope, out }

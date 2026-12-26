@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { plot, rect, shop, side, type Plot } from '../regional/fitzroyParts'
 import { toward } from '../regional/fitzroySouthPlan'
-import { deck, glazing, level, light, oriel, otherWalls, outside, reveal, wall, type Hole } from '../regional/fitzroySouthParts'
+import { deck, glazing, level, light, masonry, oriel, otherWalls, outside, reveal, wall, type Hole } from '../regional/fitzroySouthParts'
 import { pitch, plate } from '../regional/magdaleneRiver'
 import type { BuildingDetail } from './types'
 
@@ -18,7 +18,7 @@ import type { BuildingDetail } from './types'
 // because no picture proves that it was built. Shop boards are blank. The west
 // yard and the south wall are estimates.
 export const stone = 'portland:#dfcfb4',
-  brick = 'stock:#dfcfac',
+  brick = 'gault:#cbb78f',
   joint = 'metal:#8b8a84',
   steel = 'metal:#8f979b',
   zinc = 'metal:#b4babb',
@@ -65,7 +65,7 @@ export function colonnade(k: Kit, p: Plot, columns: number[], x0: number, x1: nu
     const [l, r] = [stops[i - 1], stops[i]],
       door = doors[i]
     if (door) shop(k, { l, r, goods: 'home', trim: mullion, door: [(l + r) / 2, door] }, p.grade, head, i, recess)
-    else shop(k, { l, r, goods: i % 3 ? 'shelves' : 'prints', trim: mullion }, p.grade, head, i, recess)
+    else shop(k, { l, r, goods: (['shelves', 'home', 'prints', 'home'] as const)[i % 4], trim: mullion }, p.grade, head, i, recess)
   }
   for (const x of columns) k.cyl(x, (p.base + head) / 2, -0.24, 0.21, 0.21, head - p.base, stone, 16)
   k.box((x0 + x1) / 2, head - 0.01, -0.22, x1 - x0, 0.04, 0.44, stone)
@@ -89,7 +89,7 @@ const blind = (l: number, w: number): Hole[] =>
     t: i ? t : t - 0.25,
     paint: (k: Kit, h: Hole) => {
       reveal(k, h, 0.16, brick, stone)
-      k.box((h.l + h.r) / 2, (h.b + h.t) / 2, -0.17, w, h.t - h.b, 0.04, brick)
+      masonry(k, rect(h.l, h.b, h.r, h.t), [], brick, -0.15)
     },
   }))
 
@@ -120,7 +120,7 @@ const model: BuildingDetail = {
         flank = 3.1,
         turn = toward(r[0], r[10], flank)
       side(k, r[0], r[1], () => {
-        plate(k, rect(boxed, head, w, high), [], brick)
+        masonry(k, rect(boxed, head, w, high), [], brick)
         plate(k, rect(0, head, boxed, 8.1), [], stone)
         panels(k, 0, w, head, 4.32, 1.1, 3.6)
         panels(k, boxed, 8.3, 4.36, high, 0.86, 4)

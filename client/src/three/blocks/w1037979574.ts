@@ -97,7 +97,7 @@ const model: BuildingDetail = {
           { l: 1.2, r: 3.4, b: base + 0.25, t: 2.7, paint: light({ paint: 'grate:#7d8182', deep: 0.12, glass: 'enamel:#6b6f70' }) },
         ],
       })
-      k.box(6, flat + 0.4, -12.5, 1.8, 0.8, 1.4, 'metal:#a7abab')
+      k.box(6, flat + 0.37, -12.5, 1.8, 0.8, 1.4, 'metal:#a7abab')
     })
     return true
   },
