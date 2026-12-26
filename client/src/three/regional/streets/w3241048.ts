@@ -9,9 +9,8 @@ import type { StreetStudy } from '../streetStudies'
 // survey flown on 11 December 2019.
 //
 // Estimates: numbers 9 and 11, whose fronts repeat numbers 10 and 12 with plain gables, and most of
-// number 13. The curved Dutch gables of 10 and 12 are drawn straight, and the round heads of the
-// small middle windows as flat arches. Backs, garden depths and the colours of doors not named by a
-// photograph are estimates too.
+// number 13. At 10 and 12 the round heads of the small middle windows are drawn as flat arches.
+// Backs, garden depths and the colours of doors not named by a photograph are estimates too.
 const gault = 'gault:#958b72',
   yellow = 'gault:#b0a47f',
   red = 'brick:#94604c'
@@ -197,7 +196,7 @@ export default {
       tall: [1.85, 1.65],
       doorStyle: 'none',
       bay: { shape: 'square', wide: 2.8, out: 0.6, at: 0.31, top: 'flat', walls: yellow, lights: 2 },
-      gables: [{ wide: 3, out: 0.6, low: 7.9, top: 9.25, window: [1, 1, 1.1, 0.35] }],
+      gables: [], // Dutch fronts and their roofs in places/lyndewodeGables.
       upperWindows: [[0.8, 0.95, 1]],
       lower: [[0.8, 0.95, 1]],
       homes: [

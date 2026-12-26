@@ -11,7 +11,7 @@ import type { StreetStudy } from '../streetStudies'
 //
 // Estimates: number 9, the backs, the side doors, the plan of the almshouses behind their hedge, and
 // garden depths. Of the school only the front to the road is seen in the photographs of numbers 1 and
-// 2. Its roof parts are measured and the other walls estimated. The clipped gables of numbers 7 and 8 are drawn as plain ones.
+// 2. Its roof parts are measured and the other walls estimated.
 const gault = 'gault:#8b8069',
   yellow = 'gault:#b0a47f',
   golden = 'gault:#a2946f',
@@ -239,7 +239,7 @@ export default {
         lights: 1,
         ...stone(ochre),
       },
-      gables: [{ wide: 3.5, low: 7.5, top: 9.1, window: [0.9, 1, 1.05, 0.7] }],
+      gables: [], // Clipped fronts and their roofs in places/stPaulsGables.
       lower: [[0.2, 1, 1]],
       upperWindows: [[0.2, 1, 1]],
       stack: 'door',
