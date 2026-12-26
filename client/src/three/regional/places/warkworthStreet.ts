@@ -16,12 +16,14 @@ import { along as wall } from '../wallFrame'
 import {
   bollards,
   cornerRail,
+  doorShrub,
   gardenFence,
   gardenGate,
   gardenWalls,
   gatePiers,
   guest,
   guestFence,
+  guestShrubs,
   lamp,
   north,
   rows,
@@ -226,16 +228,7 @@ export default {
     // Low wall of Warkworth House, with shrubs behind it.
     for (const line of guestFence)
       gardenWall(k, line.map((p) => guest.f.map(p)), 0.62, scanOf('gault:#a99f88'), 'stone:#b9ad99', 0.24)
-    for (const [s, d, high, wide] of [
-      [1.6, -0.5, 1.3, 1.2],
-      [4.4, -0.6, 1.1, 1.2],
-      [7.2, -0.6, 1.5, 1.3],
-      [12.2, -0.75, 1.2, 0.9],
-      [16.1, -0.75, 1.2, 0.9],
-      [21.6, -0.5, 3.4, 1.9],
-      [21.9, 3.4, 1.6, 1.3],
-      [21.7, 8, 1.4, 1.3],
-    ]) {
+    for (const [s, d, high, wide] of guestShrubs) {
       const [x, z] = guest.f.map([s, d])
       bush(k, x, z, high, wide, ['#4f6d38', '#64824a', '#3f5a2f'])
     }
@@ -271,7 +264,7 @@ export default {
       [22.75, 9.8, 0.95, 0.9],
       [22.8, 11.4, 1, 0.9],
       [22.8, 12.7, 0.95, 0.8],
-      [23.4, 18.6, 1.7, 1.6],
+      [...doorShrub, 1.7, 1.6],
     ]) {
       const [x, z] = yard.map([s, d])
       bush(k, x, z, high, wide, ['#3f6b35', '#4f7d40', '#33582b'])

@@ -31,7 +31,7 @@ const rowe: HomeOptions = {
   wall: 'gault:#a99a75',
   lintel: 'render:#ece8dc',
   sill: '#ece8dc',
-  cover: 'plain:#6f4b3d',
+  cover: 'plain:#66483b',
   // The hips of the white bay roofs take this colour too.
   crest: '#cbc4b6',
   dentil: red,

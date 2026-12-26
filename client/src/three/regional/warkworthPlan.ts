@@ -91,6 +91,18 @@ export const guestFence: Vec2[][] = [
   ],
 ]
 
+/** Shrubs between its wall and the house: place along and behind the outline, height, width */
+export const guestShrubs: [s: number, d: number, high: number, wide: number][] = [
+  [1.6, -0.5, 1.3, 1.2],
+  [4.4, -0.6, 1.1, 1.2],
+  [7.2, -0.6, 1.5, 1.3],
+  [12.2, -0.75, 1.2, 0.9],
+  [16.1, -0.75, 1.2, 0.9],
+  [21.6, -0.5, 3.4, 1.9],
+  [21.9, 3.4, 1.6, 1.3],
+  [21.7, 8, 1.4, 1.3],
+]
+
 /** 43 Warkworth Street stands about a metre behind its outline. */
 export const cottage = { f: frame(cottageId, 3), front: 0.9, back: 7.4 }
 const cottageWalls: Vec2[] = [
@@ -153,6 +165,8 @@ export const cornerRail: Vec2[] = place(yard, [
 /** Pale boards from the house to the yard wall of The Cricketers. */
 export const gardenFence: Vec2[] = [yard.map([22.38, 19.95]), [837.1, -101.45]]
 export const houseDoor = 15.4
+/** Round shrub beside that door */
+export const doorShrub: Vec2 = [23.4, 18.6]
 
 export const warkworthRings: [string, Vec2[]][] = [
   [guestId, place(guest.f, guestRing)],
@@ -170,6 +184,8 @@ export const warkworthSolids: Solid[] = [
   ...[-1.05, 1.05].map((s, i) =>
     solidPost('guest-pier-' + i, guest.f.map([guest.middle + s, -1.2]), 0.4, 1.3)
   ),
+  ...guestShrubs.map(([s, d, high, wide], i) => solidPost('guest-shrub-' + i, guest.f.map([s, d]), wide * 0.75, high)),
+  solidPost('malting-shrub', yard.map(doorShrub), 1.2, 1.7),
   ...solidLine('cottage-rail', place(cottage.f, cottageRail), 0.1, 1.05),
   box('malting-house', yard, house, 5.4),
   box('malting-box', yard, [first[0], first[1], first[2], house[1] + 0.05], 5.4),
