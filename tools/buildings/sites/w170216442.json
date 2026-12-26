@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Pentlands Court, west block",
+      "address": "Pentlands Close, Cambridge",
+      "source": "https://media.onthemarket.com/properties/2568506/doc_0_0.pdf",
+      "windows": "Pocock + Shaw, PDF dated 17 March 2016. The cover shows four storeys of buff brick, full-width pairs of three-light windows beneath white bands, narrow glazed returns, and two smaller windows of different heights on each floor of the flank. The plan on page 4 shows the principal windows opposite the entrance."
+    },
+    {
+      "name": "Court galleries",
+      "source": "https://fs-02.apex27.co.uk/data_f2ee/listing_68530_0028_b6f21fe3.pdf",
+      "windows": "Pocock + Shaw, March 2024. The cover shows the white slab ends, grey panels and dark rails of the covered access decks, warm timber doors and white casements. The full width of the galleries on this block is uncertain."
+    }
+  ],
+  "issues": [
+    "The Cambridge City Council map of 23 August 2016 identifies the detached west block as the shorter one, at right angles to the long row behind Clare College Boathouse. The gallery side faces the end of Pentlands Close. The public approach looks at the flank from Cutter Ferry Lane. https://cambridge.gov.uk/media/1752/midsummer-common-site-map.pdf",
+    "The flat roof is 10.9 m in the regional EA survey. Bay widths, gallery projections, passages between landings and the stair glazing on the angled return are estimates. Doors at ground level represent the entrances within the solid outline. No private access is provided."
+  ]
+}
