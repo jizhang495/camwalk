@@ -1,6 +1,6 @@
 import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
-import { rigid, terrain, type Kit } from '../kit'
+import { later, rigid, terrain, type Kit } from '../kit'
 import { coat, shaded } from './homeFinish'
 import type { Frame } from './homePlan'
 import { frameOf, roadside, vineryRoad, type Loose, type Tree } from './millVineryEdges'
@@ -451,6 +451,6 @@ export function vineryRoadside(k: Kit) {
     furniture(k)
     priority(k)
     wires(k)
-    for (const t of trees) grow(k, t)
+    for (const t of trees) later(k, () => grow(k, t))
   })
 }

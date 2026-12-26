@@ -405,6 +405,15 @@ export function rigid(k: Kit, level: number, paint: () => void) {
   else paint()
 }
 
+/** Leave a tree or other heavy piece of a street to a step of its own. The painter may pause as well. */
+export function later(k: Kit, paint: () => Iterator<void> | void) {
+  if (k.later) k.later(paint)
+  else drain(paint())
+}
+function drain(work: Iterator<void> | void) {
+  if (work) while (!work.next().done) continue
+}
+
 // Thousands of small masonry and woodwork pieces share a few instanced draws.
 export class Kit {
   // A few frontage painters also supply adjacent street surfaces. Leave
@@ -427,6 +436,40 @@ export class Kit {
   }
   attach(object: T.Object3D) {
     this.root.add(object)
+  }
+  // One stretch of road can bring a dozen trees and the wires to every home
+  // beside it. A streamed district paints those between frames, as soon as
+  // the step which asked for them is over. Anybody else gets them at once.
+  private queue?: { base: T.Matrix4; level: true | number; paint: () => Iterator<void> | void }[]
+  later(paint: () => Iterator<void> | void) {
+    if (this.queue) this.queue.push({ base: this.base, level: this.level, paint })
+    else drain(paint())
+  }
+  *steps(painting: Iterator<void>): Generator<void, void> {
+    for (let done: boolean | undefined = false; !done; yield) {
+      const { base, level } = this
+      const jobs: NonNullable<Kit['queue']> = (this.queue = [])
+      try {
+        done = painting.next().done
+      } finally {
+        this.queue = undefined
+        this.base = base
+        this.level = level
+      }
+      for (const { paint, ...frame } of jobs) {
+        yield
+        yield* this.steps(this.job(frame, paint))
+      }
+    }
+  }
+  private *job(frame: { base: T.Matrix4; level: true | number }, paint: () => Iterator<void> | void) {
+    Object.assign(this, frame)
+    const work = paint()
+    if (work)
+      while (!work.next().done) {
+        yield
+        Object.assign(this, frame)
+      }
   }
   private batches = new Map<string, Batch>()
   private base = new T.Matrix4()
@@ -914,8 +957,7 @@ export function inSections<A extends unknown[]>(sections: (kit: Kit, ...args: A)
   return {
     sections,
     paint(kit: Kit, ...args: A) {
-      const work = sections(kit, ...args)
-      while (!work.next().done) continue
+      drain(sections(kit, ...args))
     },
   }
 }
@@ -941,7 +983,7 @@ export function build(paint: (k: Kit) => void) {
 export function beginBuild(sections: (k: Kit) => Iterator<void>) {
   const kit = new Kit()
   const work = (function* () {
-    for (const painting = sections(kit); !painting.next().done; ) yield
+    yield* kit.steps(sections(kit))
     return yield* kit.finishing()
   })()
   return (until: number) =>

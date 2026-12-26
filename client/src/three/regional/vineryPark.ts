@@ -1,6 +1,6 @@
 import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
-import { rigid, type Kit } from '../kit'
+import { later, rigid, type Kit } from '../kit'
 import { broadTree } from './castleEndTrees'
 import {
   beacons,
@@ -37,7 +37,7 @@ export function paintPark(k: Kit) {
     fence(k)
     furniture(k)
     for (const [i, t] of parkTrees.entries()) grown(k, t, i)
-    for (const p of pollards) pollard(k, p)
+    for (const p of pollards) later(k, () => pollard(k, p))
   })
 }
 

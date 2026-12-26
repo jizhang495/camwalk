@@ -1,4 +1,4 @@
-import type { Kit } from '../kit'
+import { later, type Kit } from '../kit'
 
 type Point = [number, number, number]
 export const gault = 'portland:#faeabe'
@@ -306,7 +306,10 @@ type WallClip = {
   plain?: boolean
 }
 
-export function tilework(k: Kit, w: number, h: number, z = 0.018, base = 0, clip: WallClip = {}) {
+export function tilework(...wall: Parameters<typeof lay>) {
+  later(wall[0], () => lay(...wall))
+}
+function lay(k: Kit, w: number, h: number, z = 0.018, base = 0, clip: WallClip = {}) {
   const start = clip.start ?? -w / 2,
     end = clip.end ?? w / 2
   const left = Math.max(0.067 - w / 2, start),

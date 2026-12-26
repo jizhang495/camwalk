@@ -1,6 +1,6 @@
 import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
-import { rigid, type Kit } from '../kit'
+import { later, rigid, type Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 
 // Hedges, beds, climbers and garden furniture for the grounds of Newnham
@@ -40,7 +40,10 @@ const pick = (r: Random, tints: string[]) => 'xuLeaves:' + tints[Math.floor(r(ti
 
 // A climber on a wall in the space of a façade painter: x to the right, z
 // outwards. It grows up to `reach` and stays off every opening in `holes`.
-export function climber(
+export function climber(...grown: Parameters<typeof climb>) {
+  later(grown[0], () => climb(...grown))
+}
+function climb(
   k: Kit,
   seed: number,
   [x0, x1]: Vec2,

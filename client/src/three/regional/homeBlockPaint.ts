@@ -1,6 +1,6 @@
 import type { Feature, Vec2 } from '../../geo'
 import { wallProfile } from '../foundations'
-import { terrain, type Kit } from '../kit'
+import { later, terrain, type Kit } from '../kit'
 import { walkHeight } from '../walkHeight'
 import {
   along,
@@ -652,7 +652,7 @@ function paintVolume(k: Kit, plan: BlockPlan, volume: Volume) {
       holes.set(o, holesOf(o, foot, step))
     }
     const all = far ? [] : [...holes.values()].flat()
-    alongEdge(k, wall.p, wall.q, () => {
+    const face = () => {
       for (const { x0, x1, y0, y1, part } of wall.stretches) {
         if (Math.max(y0, y1) < foot + 0.05) continue
         const under =
@@ -714,13 +714,14 @@ function paintVolume(k: Kit, plan: BlockPlan, volume: Volume) {
           else if (ring) arch(k, o.x - o.w / 2, o.x + o.w / 2, o.top, paint(o.top), ring)
         } else paintOpening(k, plan, volume, wall, o, own, paint, steps.get(o)!)
       }
-    })
+    }
+    later(k, () => alongEdge(k, wall.p, wall.q, face))
   }
   if (volume.hung) {
     const [a, b, c, d] = volume.ring.map(([u, v]): Point => [u, volume.foot!, -v])
     quad(k, d, c, b, a, dim(options.trim ?? '#e9e8e1', 0.8))
   }
-  paintTop(k, plan, volume)
+  later(k, () => paintTop(k, plan, volume))
 }
 
 /** Projection of the roof beyond a wall. */
@@ -1116,7 +1117,7 @@ export function paintBlockPlan(k: Kit, plan: BlockPlan) {
   const { frame, options, far, seed } = plan
   const yaw = Math.atan2(-frame.dz, frame.dx)
   k.at(frame.x, 0, frame.z, yaw, () => {
-    for (const volume of plan.volumes) paintVolume(k, plan, volume)
+    for (const volume of plan.volumes) later(k, () => paintVolume(k, plan, volume))
     if (far) return
     const { slab = '#d9d8d2' } = options
     for (const wall of plan.volumes[0].walls) {
