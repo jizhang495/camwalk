@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "87 East Road, car sales office",
+      "address": "87 East Road, Cambridge",
+      "source": "https://www.openstreetmap.org/way/134641511",
+      "windows": "No picture was found. The outline is on the map and the height of 3 m comes from the Environment Agency height survey of 2019."
+    }
+  ],
+  "issues": [
+    "Walls, windows and doors are estimates. The map names a business that no picture confirms, so it is left unnamed."
+  ]
+}

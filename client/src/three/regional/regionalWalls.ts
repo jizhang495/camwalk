@@ -29,6 +29,7 @@ import { economicsSolids } from './economicsPlan'
 import { goldingSolids } from './goldingPlan'
 import { emmanuelRoadSolids } from './emmanuelRoadPlan'
 import { youngCampusSolids } from './youngCampusPlan'
+import { newStreetWorksSolids } from './newStreetWorksPlan'
 import { hamiltonSolids } from './hamiltonPlan'
 import { kimberleyCornerSolids } from './kimberleyCorners'
 import { jesusCourtSolids } from './jesusCourtsPlan'
@@ -195,6 +196,7 @@ export const regionalWalls = [
   ...ramanujanSolids,
   ...victoriaSolids,
   ...youngCampusSolids,
+  ...newStreetWorksSolids,
   ...davySolids,
   ...earlStreetSolids,
   ...sturtonYardSolids,
