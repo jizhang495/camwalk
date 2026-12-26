@@ -242,6 +242,16 @@ function streetProfiles() {
     }
     previous = way
   }
+  // The last 20 m of Jenyns Drive run only 1.6 m from the doors of w1564422415.
+  // Fit that return between the doors and the parallel footpath w1434317724
+  // (5.54 m to the left). Keep the 1.8 m pavements and taper the carriageway
+  // to an estimated 4.55 m at Falmouth Avenue.
+  const jenyns = profiles.get(region.roads.find((f) => f.id === 'w1493422832')!)!
+  jenyns.kerbs = []
+  // Start the taper at the bend, 7.4 m before the junction. The usual
+  // 4.6 m transition pinches the walk against the corner of the block.
+  jenyns.kerbs[4] = [0, 0]
+  jenyns.kerbs[5] = jenyns.kerbs[6] = [-1.7, -3.05]
   // Where Seymour Street leaves Vinery Road the mapped line runs 3 m from the end
   // house on the north side (w484549828) and 6.2 m from the one on the south
   // (w134016447). The telegraph pole of https://www.geograph.org.uk/photo/8037795

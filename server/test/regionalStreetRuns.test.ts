@@ -10,8 +10,9 @@ import { along, blockPlans } from '../../client/src/three/regional/homeBlockPlan
 import { roofPieces } from '../../client/src/three/regional/homeBlockPaint'
 import { homePlans } from '../../client/src/three/regional/homePlan'
 import { placeHomes } from '../../client/src/three/regional/places'
+import { footWidth, roadSection } from '../../client/src/three/regional/roadSection'
 import { studies } from '../../client/src/three/regional/streetStudies'
-import { streetClear } from '../../client/src/three/streetPlan'
+import { nearest, streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 import { assignments } from '../../tools/region/batches.mjs'
 
@@ -100,6 +101,25 @@ test('The courtyard exit at Scholars Walk spans the survey point between two wal
   })
   assert.ok(distance(left[1], right[0]) < 0.001)
   assert.ok(Math.abs(distance(left[0], right[1]) - drive.w) < 0.001)
+})
+
+test('Jenyns Drive fits between the parallel path and the doors on the last bend', () => {
+  const way = region.roads.find((r) => r.id === 'w1493422832')!
+  const [a, b] = region.roads.find((r) => r.id === 'w1434317724')!.points
+  const last = way.points.length - 2
+  const width = footWidth(way)
+  // The street axis is only 1.6 m from the end block. The usual section
+  // put one walk through the flats and the other beside the mapped path.
+  for (const i of [last - 1, last]) {
+    const { d, half, point } = roadSection(way, i)
+    for (let s = 0; s < d; s += 0.25)
+      for (const side of [-1, 1]) {
+        const [x, , z] = point(s / d, side * (half + width / 2), 0)
+        assert.ok(streetClear(x, z, radius, false, walkHeight(x, z)), 'blocked at ' + [x, z])
+        if (i === last && s > 2 && side < 0)
+          assert.ok(nearest(x, z, a, b) < (width / 2) ** 2, 'off the path at ' + [x, z])
+      }
+  }
 })
 
 test('The mapped drives through the blocks stay open in both directions', () => {
