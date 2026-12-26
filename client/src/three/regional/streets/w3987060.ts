@@ -222,6 +222,12 @@ const florence: Record<number, HomeChange> = {
   },
 }
 
+/**
+ * The ground falls 0.4 m from 108 to 80 below one level roof. So the doors and lower
+ * windows of each house stand this much lower than those of 108.
+ */
+const fall = [0.38, 0.44, 0.36, 0.35, 0.35, 0.33, 0.3, 0.28, 0.24, 0.2, 0.18, 0.15, 0.1, 0.05, 0]
+
 export default {
   tarmac: true,
   footway: 1.4,
@@ -542,7 +548,17 @@ export default {
       depth: 7.6,
       rear: false,
       divider: 'wall',
-      homes: [['w134445338', 'LRRLRLRLRLRLRLR', { each: florence }]],
+      homes: [
+        [
+          'w134445338',
+          'LRRLRLRLRLRLRLR',
+          {
+            each: Object.fromEntries(
+              fall.map((d, i) => [i, { ...florence[i], heads: [2.42 - d, 5.05] as [number, number] }])
+            ),
+          },
+        ],
+      ],
     },
   ],
 } satisfies StreetStudy
