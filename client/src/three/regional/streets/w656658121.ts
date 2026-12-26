@@ -6,7 +6,7 @@ import type { StreetStudy } from '../streetStudies'
 // separate parking behind. The spurs of w924137248 reach the rear doors.
 // https://www.cambridge.gov.uk/media/9161/north-west-and-west-community-forum-2021-03-17-darwin-green-update-1.pdf#page=9
 // Heights follow the 2022 EA 1 m composite. Details of stair glazing,
-// rails, recesses, PV and tree stations are estimates. The four smaller
+// rails, recesses and PV are estimates. The four smaller
 // ranges share a language but step with the change in road direction.
 const stock: BlockOptions = {
   front: 0,
@@ -30,19 +30,8 @@ const stock: BlockOptions = {
 }
 
 export default {
-  // Keep the southern join clear of the foot route into the campus.
-  verges: [
-    [1, -1, 34.2, 38.6, 5.2],
-    [1, -1, 51.6, 55, 4.5],
-    [1, -1, 68.9, 73.2, 5.1],
-    [3, -1, 9.8, 14.5, 4.9],
-    [4, -1, 6.5, 10.6, 4.6],
-    [4, -1, 20.3, 24.7, 5.1],
-  ],
-  posts: [
-    [1, -1, 42.1, 'lamp'],
-    [3, -1, 27.7, 'lamp'],
-  ],
+  // The cycle lanes, trees and lamps follow the wider kerbs in places/lawrenceWeaver.
+  tarmac: true,
   blocks: [
     // Hawking, with two set-back stairs between three paired wings.
     [

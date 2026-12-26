@@ -117,6 +117,9 @@ export default {
       type: 'flushRow',
       ...town,
       road: 'w155192041',
+      // Set the two privet fronts back and take the paving over the grass.
+      footway: 6.44,
+      crossing: 5.83,
       edge: 0,
       eaves: 8,
       ridge: 10.7,

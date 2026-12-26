@@ -14,6 +14,34 @@ export type KerbFit = {
 }
 
 export const residentialKerbs: Record<string, KerbFit | undefined> = {
+  // Lawrence Weaver Road. Allow 1.4 m each side for the red cycle lanes.
+  // Keep the mitre at the NIAB entrance, taper into the divided approach
+  // at the south end and finish at the flush crossing on Galton Road.
+  w155192041: {
+    kerbs: [
+      [-1.4, 1.4],
+      [0, 0],
+    ],
+    bends: { 0: [[51, -1.4, 1.4]] },
+  },
+  w656658121: {
+    kerbs: [
+      [-1.4, 1.4],
+      [-1.4, 1.4],
+      [-1.4, 1.4],
+      [-1.4, 1.4],
+      [-1.4, 1.4],
+      [-1.4, 1.4],
+    ],
+  },
+  w999743746: {
+    kerbs: [
+      [-1.4, 1.4],
+      [0, 0],
+    ],
+    bends: { 0: [[16, -1.4, 1.4]] },
+  },
+
   // Bend Ayrton Avenue around the enclosure w1463190785, leaving room
   // for the five gates on the opposite side. Shift the rear lane past
   // the ends of w1463172898 and w1463172892.

@@ -86,6 +86,9 @@ export default {
     {
       type: 'flushRow',
       road: 'w155192041',
+      // Behind the cycle lane and the 1.48 m pavement.
+      footway: 6.12,
+      crossing: 5.83,
       edge: 0,
       depth: 6.3,
       floors: 3,
