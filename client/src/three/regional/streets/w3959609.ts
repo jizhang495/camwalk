@@ -51,10 +51,10 @@ export default {
   ],
   // Cars stand along both kerbs in all three photographs. The kerbs are in places/plans/belgraveRoad.ts.
   parking: [
-    [0, 19.6, -3, 6],
-    [0, 25.6, -2.5, 3],
-    [0, 31.4, -2.53, 0],
-    [0, 37.2, -2.03, 1],
+    [0, 19.6, -2.65, 6],
+    [0, 25.6, -2.1, 3],
+    [0, 31.4, -2.06, 0],
+    [0, 37.2, -1.93, 1],
     [0, 45.9, -1.92, 2],
     [0, 55.6, -1.92, 5],
     [0, 64.4, -1.92, 0],
@@ -695,7 +695,7 @@ export default {
     {
       type: 'shed',
       homes: [
-        ['w1504751992', 'C', { edge: 0, ridges: 'across', eaves: 1.6, ridge: 2.6 }],
+        ['w1504751992', 'C', { edge: 0, ridges: 'across', eaves: 1.8, ridge: 2.7 }],
         ['w1504751991', 'C', { edge: 0, fill: true, eaves: 2, ridge: 2 }],
         ['w1504751993', 'C', { edge: 0, roof: 'hip', stretch: [0, 0, 0, 0.2], eaves: 2.1, ridge: 3 }],
         ['w1504752000', 'C', { edge: 0, ridges: 'across', eaves: 2.4, ridge: 2.8 }],

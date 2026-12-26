@@ -18,8 +18,9 @@ export const kerbs: Record<string, Record<-1 | 1, Edge>> = {
       [0, 2.95, 4.6],
       [2.4, 5.1, 6.9],
       [9.4, 5.1, 6.9],
-      [27.2, 3.55, 4.6],
-      [34.5, 3.5, 4.6],
+      [26, 3.25, 5.2],
+      [27.4, 3.15, 4.6],
+      [34.5, 3.1, 4.6],
       [40, 2.95, 4.6],
       [149.9, 2.95, 4.6],
     ],
@@ -50,6 +51,9 @@ export const mouths: Record<-1 | 1, Vec2[]> = {
 }
 /** The dropped kerb before the archway of No. 35. */
 export const drives: Vec2[] = [[119.9, 122.9]]
+
+/** The brick table across the mouth, from one distance to another. */
+export const table: Vec2 = [11.2, 14.6]
 
 type Run = [side: -1 | 1, from: number, to: number]
 export const lines: Run[] = [
