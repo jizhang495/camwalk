@@ -69,6 +69,7 @@ import { castleRowEdges } from './regional/castleRowPlan'
 import { shellyEdges } from './regional/shellyPlan'
 import { gwydirEdges } from './regional/gwydirPlan'
 import { richmondEdges } from './regional/richmondYards'
+import { varsityEdges } from './regional/varsityPlan'
 import { parkParadeEdges } from './regional/parkParadePlan'
 import { cornerEdges } from './regional/sturtonCornersPlan'
 import { ainsworthEdges } from './regional/ainsworthModelsPlan'
@@ -429,6 +430,7 @@ const newerWalls = [
   ...matthewsLodgeEdges,
   ...westminsterEdges,
   ...richmondEdges,
+  ...varsityEdges,
   ...parkParadeEdges(region.buildings),
   ...maltingEdges,
   ...maltingLaneEdges,

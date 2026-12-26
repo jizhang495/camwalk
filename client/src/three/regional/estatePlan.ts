@@ -25,6 +25,7 @@ import { newCourtOpen } from './newCourtPlan'
 import { ridleyGround, ridleyId } from './ridleyEastPlan'
 import { franklinGround, franklinId } from './franklinPlan'
 import { quaysideOpen } from './quaysidePlan'
+import { varsityOpen } from './varsityPlan'
 import { laneOpen } from './quaysideLanePlan'
 import { raisedOpen } from './sidgwickRaisedPlan'
 import { gwydirOpen } from './gwydirPlan'
@@ -322,6 +323,7 @@ for (const site of region.buildings)
   else if (forecourtOpen.has(site)) flats.set(site, forecourtOpen.get(site)!)
   else if (youngCampusOpen.has(site)) flats.set(site, youngCampusOpen.get(site)!)
   else if (batemanOpen.has(site)) flats.set(site, batemanOpen.get(site)!)
+  else if (varsityOpen.has(site)) flats.set(site, varsityOpen.get(site)!)
 /**
  * What navigation needs of each block, and of the homes over a passage: the solid parts of the
  * ground floor, the ceilings of the open rest and the ways through it. The cloister below the
