@@ -125,6 +125,9 @@ export const yard = (() => {
 export const earlLines = [0, 8.8, 17.3, 21.2, 25.35, 29.5, 33.3, 37]
 export const earlDepths = [4.6, 9.9, 6.45, 9, 9, 6.45, 6.45, 6.45]
 
+/** The way through beside the vet in that row, and the middle of its pier from the left. */
+export const carriage = { l: 3.55, r: 8.15, deep: 1.6, pier: 2.05 }
+
 /** Two flat garages beside the gate of the studio, and the brick wall south of them. */
 export const garages = (() => {
   const row = frontFrame(points(rows.east.id), rows.east.edge)
@@ -148,6 +151,7 @@ function solids(): Solid[] {
     ...wings.map(({ row, l, r, from, to, eaves }, i) =>
       solidBox('wing-' + i, frame(row), (l + r) / 2, -(from + 0.1 + to) / 2, r - l, to - from - 0.1, eaves)
     ),
+    solidPost('carriage-pier', frame('earl')(carriage.l + carriage.pier, -0.2), 0.36, 2.6),
     // The map cuts the rear of two ranges in Earl Street short.
     solidBox('earl-37', frame('earl'), 13.05, -8.1, 8.4, 3.5, 7),
     solidBox('earl-31', frame('earl'), 25.35, -7.7, 8.2, 2.5, 5.2),
@@ -198,8 +202,6 @@ export function corner(p: Vec2[], size: number): [Vec2, Vec2] {
   return [step(p[2], p[1]), step(p[2], p[3])]
 }
 
-/** The way through beside the vet, from its own left end in the row of Earl Street. */
-export const carriage = { l: 3.55, r: 8.15, deep: 1.6 }
 /** Outlines for walkers: the cut corner of the vet and the way through beside it. */
 export const clarendonRings: [string, Vec2[]][] = (() => {
   const own = points(vet.id),

@@ -208,7 +208,10 @@ export function victoriaHall(k: Kit, site: Feature) {
         let left = 0
         for (const { x, a, sill } of list) {
           brick(k, [left, 0], [x - a - 0.1, 0], from, to, red)
-          brick(k, [x - a - 0.1, 0], [x + a + 0.1, 0], from, sill, red)
+          const wide = 2 * a + 0.2
+          // A piece lower than the splash course of ordinary masonry is one sheet.
+          if (sill - from > 0.68) brick(k, [x - a - 0.1, 0], [x + a + 0.1, 0], from, sill, red)
+          else panel(k, x, (from + sill) / 2, 0, wide, sill - from, red, 0.7)
           left = x + a + 0.1
         }
         brick(k, [left, 0], [w, 0], from, to, red)

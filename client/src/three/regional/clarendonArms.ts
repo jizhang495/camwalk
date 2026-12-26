@@ -505,7 +505,7 @@ export function clarendonSouth(k: Kit, site: Feature) {
       [lines[4] - 0.35, 3.3, [0.62, 1.5], s(8.7), [red, red, buff]],
       [lines[5] + 0.3, 3.2, [0.72, 2.1], s(9.1), [buff, buff, red]],
     ])
-    for (const x of [lines[1] + 0.08, lines[2] + 1.75, lines[4] - 0.12]) downpipe(k, x, 0, grade(x, 0.3) + 0.04, s(5.7))
+    for (const x of [lines[1] + 0.08, lines[2] + 2.6, lines[4] - 0.12]) downpipe(k, x, 0, grade(x, 0.3) + 0.04, s(5.7))
   })
   // The end of the public house in Victoria Street, in the same paint.
   onFront(k, site, 3, (w, base, grade) => {

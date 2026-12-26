@@ -11,7 +11,7 @@ import { slope } from './wesleyCourt'
 // roof shows over them in https://www.geograph.org.uk/photo/1182410 (17 February 2009).
 // Height and plan follow the map and the 2022 height survey. Openings are estimates.
 const wall = 'stock:#f1ecd8',
-  tiles = 'tile:#74503f',
+  tiles = 'slate:#b98f7c',
   trim = '#e6e1d4'
 
 export function clarendonStudio(k: Kit, site: Feature) {
@@ -46,7 +46,7 @@ export function clarendonStudio(k: Kit, site: Feature) {
     slope(k, tiles, [-o, low - rise * o, o], [w + o, low - rise * o, o], [w + o, top, -near / 2], [-o, top, -near / 2])
     slope(k, tiles, [w + o, low - rise * o, -near - o], [step, low - rise * o, -near - o], [step, top, -near / 2], [w + o, top, -near / 2])
     slope(k, tiles, [step + 0.05, low - 0.3, -far - o], [-o, low - 0.3, -far - o], [-o, top, -near / 2], [step + 0.05, top, -near / 2])
-    k.box(w / 2, top + 0.03, -near / 2, w + 2 * o, 0.1, 0.24, 'tile:#5f4337')
+    k.box(w / 2, top + 0.03, -near / 2, w + 2 * o, 0.1, 0.24, 'slate:#9a7565')
     for (const x of [-o, w + o])
       for (const s of [-1, 1])
         k.box(x, (low + top) / 2 - 0.12, -near / 2 + (s * (near + o)) / 4, 0.04, 0.2, Math.hypot(near / 2 + o, top - low) + 0.1, trim, s * Math.atan2(top - low, near / 2))

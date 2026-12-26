@@ -131,7 +131,7 @@ function carriage(k: Kit, l: number, base: number, lift: number, g: number) {
   brick(k, [l, 0], [l, -deep], base, top, modern)
   brick(k, [r, -deep], [r, 0], base, top, modern)
   // Pier of brown brick in the middle, with a steel beam above.
-  k.box(l + 2.05, y, -0.2, 0.36, h, 0.36, 'brick:#bb9d90')
+  k.box(l + way.pier, y, -0.2, 0.36, h, 0.36, 'stock:#d3aa92')
   k.box((l + r) / 2, top + 0.1, 0.004, r - l + 0.2, 0.2, 0.05, 'stock:#b39c7c')
 }
 
