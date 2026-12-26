@@ -49,6 +49,7 @@ import { stMatthewsRings } from './stMatthewsPlan'
 import { davyRings } from './davyPlan'
 import { storeyRings } from './storeyPlan'
 import { corrieRings } from './corriePlan'
+import { shopRings } from './cromwellShopsPlan'
 import { hawkesRing } from './hawkesPlan'
 import { linnettCeilings, sturtonRings } from './sturtonHallsPlan'
 import { doors, toMap, type UV } from './rayDolbyDecks'
@@ -174,6 +175,8 @@ for (const [id, walls] of manorRings(points)) openRings.set(id, walls)
 for (const [id, walls] of davyRings) openRings.set(id, walls)
 // The corner door of 25 Northampton Street cuts its outline, and the shop windows of 21 to 24 bow out.
 for (const [id, walls] of storeyRings) openRings.set(id, walls)
+// 23 to 33 Cromwell Road are shallower than their outlines.
+for (const [id, walls] of shopRings) openRings.set(id, walls)
 // The porches of the flats off Corrie Road stand outside their outlines.
 for (const [id, walls] of corrieRings) openRings.set(id, walls)
 

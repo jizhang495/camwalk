@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
-import { onFront, rearRooms, things } from '../../client/src/three/regional/cromwellShopsPlan'
+import { houseAt, onFront, rearRooms, things } from '../../client/src/three/regional/cromwellShopsPlan'
 import { railing } from '../../client/src/three/regional/winstanleyGround'
 import { east, footprint, gables, link, onMap, porchHalf, south, towers, west } from '../../client/src/three/regional/winstanleyPlan'
 import { length, streetClear } from '../../client/src/three/streetPlan'
@@ -32,6 +32,9 @@ test('Towers, porches, gables and the railing stop a walker, and every path stay
     const [, a, b] = footprint(part, half, out)
     assert.ok(!streetClear(...middle(a, b), 0.33))
   }
+  // The south walls of the west end stand a little outside the map.
+  for (const spot of [[35, south.deep], [38, south.deep], [west.near, 12.4]] as Vec2[])
+    assert.ok(!streetClear(...onMap(spot), 0.33), 'wall at ' + spot)
   for (let i = 1; i < railing.length; i++) assert.ok(!streetClear(...middle(railing[i - 1], railing[i]), 0.33))
   for (const way of ['w1007077604', 'w1007077607', 'w1007077608']) {
     const { points } = region.roads.find((f) => f.id === way)!
@@ -51,6 +54,11 @@ test('The shops can be reached along the forecourt and the lane behind them stay
   for (let u = 0; u < 24; u += 0.5) assert.ok(streetClear(...onFront(u, 0.75), 0.33), 'front ' + u)
   for (const [u, out] of Object.values(things)) assert.ok(!streetClear(...onFront(u, out), 0.05))
   for (const { from, to, out } of rearRooms) assert.ok(!streetClear(...onFront((from + to) / 2, -out + 0.1), 0.33))
+  // The houses are shallower than their outline, up to the drawn wall.
+  for (const u of [2, 6, 10]) {
+    assert.ok(streetClear(...houseAt(u, -8.45), 0.33), 'behind the houses ' + u)
+    assert.ok(!streetClear(...houseAt(u, -8), 0.33))
+  }
   const lane = region.roads.find((f) => f.id === 'w359825691')!.points
   for (let i = 1; i < 4; i++)
     for (let t = 0; t < 1; t += 0.05) {

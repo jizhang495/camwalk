@@ -81,8 +81,20 @@ export function footprint({ p, q, at }: Bay, half: number, out: number): Quad {
     onMap([p[0] + a[0] * along + a[1] * off, p[1] + a[1] * along - a[0] * off])
   return [point(at - half, 0), point(at - half, out), point(at + half, out), point(at + half, 0)]
 }
+/** Ends of the south walls, which the map draws 0.3 to 0.5 m farther in. */
+const proud: [string, Quad, number][] = (
+  [
+    ['wall-south', 26, west.near + 0.05, south.deep],
+    ['wall-west', west.near, west.near + 0.8, west.south],
+  ] satisfies [string, number, number, number][]
+).map(([id, from, to, face]) => [
+  id,
+  [onMap([from, south.deep - 0.7]), onMap([to, south.deep - 0.7]), onMap([to, face]), onMap([from, face])],
+  7,
+])
 /** Everything that stands outside the mapped outlines. */
 export const winstanleySolids: [string, Quad, number][] = [
+  ...proud,
   ...Object.entries(gables).map(([id, g]): [string, Quad, number] => ['gable-' + id, footprint(g, g.half, g.out), 7]),
   ...Object.entries(towers).flatMap(([id, t]): [string, Quad, number][] => [
     ['tower-' + id, footprint(t, t.half, t.out), 7],

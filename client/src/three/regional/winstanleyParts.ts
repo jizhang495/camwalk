@@ -18,10 +18,10 @@ import { courtFrame, porchHalf, type Bay } from './winstanleyPlan'
 // https://www.rightmove.co.uk/properties/88292148 (September 2026: gables, path and railing)
 // No photograph was found of the faces towards Cromwell Road and of the low south-east end.
 // They repeat the west face and are an estimate.
-// The bricks of the court are smooth and even, so they take the scan without the stains of old ones.
-const even = (tint: string) => ({ ...coat('painted:' + tint), scale: 1.4 })
-export const brick = even('#cba974'),
-  red = even('#9a5644')
+// The scans have old, uneven bricks. A finer size and paler tints bring them near the even ones of the court.
+const fine = (finish: string) => ({ ...coat(finish), scale: coat(finish).scale * 1.45 })
+export const brick = fine('gault:#d8bc88'),
+  red = fine('brick:#935f4b')
 export const slates = 'slate:#6f7276',
   white = '#eeede8',
   black = 'metal:#1f2224'
@@ -161,7 +161,7 @@ export function brickFace(bed: Bed, p: Vec2, q: Vec2, face: Face) {
       }
       for (const y of bands) run(y, y + 0.225, 0.012)
       if (plinth) {
-        run(k.scope === 'building' ? -0.12 : -0.35, 0.72, 0.014)
+        run(k.scope === 'building' ? -0.12 : -1, 0.72, 0.014)
       }
       for (const x of pipes) pipe(k, x, top(x) - 0.72)
       detail?.(w)

@@ -40,7 +40,7 @@ export function pane(k: Kit, { x, w, low, h, posts = [], bar, frame = white }: P
   const z = -0.06,
     y = low + h / 2,
     f = 0.055
-  sheet(k, x - w / 2 + 0.02, x + w / 2 - 0.02, low + 0.02, low + h - 0.02, z, frame === white ? rooms[Math.round(x * 3) % rooms.length] : 'glass:#2f3a40')
+  sheet(k, x - w / 2 + 0.02, x + w / 2 - 0.02, low + 0.02, low + h - 0.02, z + 0.004, frame === white ? rooms[Math.round(x * 3) % rooms.length] : 'glass:#2f3a40')
   for (const s of [-1, 1]) {
     k.box(x + s * (w / 2 - f / 2), y, z + 0.035, f, h, 0.07, frame)
     k.box(x, y + s * (h / 2 - f / 2), z + 0.035, w - 2 * f, f, 0.07, frame)
@@ -98,7 +98,7 @@ export function shopFront(k: Kit, shop: Shop, index: number) {
     x = (from + to) / 2
   // Dark room behind, soffit and floor of the recess.
   sheet(k, from, to, -0.1, low + 0.1, -inset - 0.02, '#3b3734')
-  k.box(x, low, -inset / 2, to - from - 0.02, 0.05, inset, frame)
+  k.box(x, low, -inset / 2 - 0.006, to - from - 0.02, 0.05, inset - 0.012, frame)
   k.box(x, 0.0, -inset / 2, to - from - 0.02, 0.05, inset, 'stone:#9d978c')
   k.box(x, (low + high) / 2, 0.06, to - from - 0.06, high - low, 0.14, board)
   k.box(x, high + 0.03, 0.1, to - from - 0.02, 0.05, 0.24, frame)

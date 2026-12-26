@@ -89,7 +89,7 @@ const range: BuildingDetail = {
         bands: [1, 2, 3].map((n) => n * storey + 0.24),
       })
       // North end over the plainer range which goes on from here.
-      brickFace(bed, [near, north], [far, north], { under: roof, foot: 8, bands: [] })
+      brickFace(bed, [near, north], [far, north], { under: roof, foot: 0, bands: [] })
       const verge = end + 0.35
       slope(bed, rect(near - 0.35, mid, north - 0.05, verge), roof[0], slates)
       slope(bed, rect(mid, far + 0.35, north - 0.05, verge), roof[1], slates)

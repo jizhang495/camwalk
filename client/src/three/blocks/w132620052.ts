@@ -157,7 +157,7 @@ const parade: BuildingDetail = {
         detail: () => {
           for (const one of windows) pane(k, one)
           k.box(wide / 2, 1.3 + base / 2, -0.55, wide - 0.04, 2.6 - base, 0.3, '#3b3734')
-          for (const x of [0.03, 6.05, 12.09, 18.13, 24.2]) k.box(x, (2.62 + base) / 2, -0.17, 0.06, 2.62 - base, 0.38, '#8d8f8c')
+          for (const x of [0.045, 6.05, 12.09, 18.13, 24.19]) k.box(x, (2.62 + base) / 2, -0.17, 0.06, 2.62 - base, 0.38, '#8d8f8c')
           for (const x of [6.05, 18.13]) pipe(k, x, e - 0.2)
           shops.forEach((shop, i) => shopFront(k, shop, i * 3))
           trims()

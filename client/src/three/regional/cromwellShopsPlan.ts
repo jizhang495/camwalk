@@ -46,6 +46,11 @@ export const houseAt = (u: number, out: number): Vec2 => {
     [a, b] = [2.9 / w, -11.4 / w]
   return [bend[0] + u * a - out * b, bend[1] + u * b + out * a]
 }
+/** Walls of the shops and of the houses, 8 m deep. The map draws them up to 1.3 m deeper. */
+export const shopRings: [string, Vec2[]][] = [
+  ['w132620052', [onFront(0, 0), onFront(24.23, 0), onFront(23.11, -8), onFront(0, -8)]],
+  ['w132620060', [houseAt(0, 0), houseAt(11.76, 0), houseAt(11.76, -8), houseAt(0, -8)]],
+]
 export const bayUnits: [string, Quad, number][] = [2.25, 9.51].map((u, i) => [
   'bay-' + i,
   [houseAt(u - 1.4, 0), houseAt(u - 1.4, 0.68), houseAt(u + 1.4, 0.68), houseAt(u + 1.4, 0)],
