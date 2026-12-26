@@ -113,7 +113,8 @@ function glazing(k: Kit, h: Hole, z: number, seed: number) {
   const n = Math.round(h.x * 7 + h.floor * 11 + seed)
   const bar = 0.06
   const upright = (x: number, w = bar) => sheet(k, x - w / 2, x + w / 2, b, t, z + 0.035, frame)
-  const level = (y: number, x0: number, x1: number, w = bar) => sheet(k, x0, x1, y - w / 2, y + w / 2, z + 0.034, frame)
+  const level = (y: number, x0: number, x1: number, w = bar) =>
+    sheet(k, x0, x1, y - w / 2, y + w / 2, z + 0.034, frame)
   const surround = () => {
     upright(l + bar / 2)
     upright(r - bar / 2)
@@ -122,7 +123,16 @@ function glazing(k: Kit, h: Hole, z: number, seed: number) {
   }
   // Some rooms have drawn a white curtain across part of the glass.
   const curtain = (from: number, to: number) => {
-    if (n % 5 < 3) sheet(k, from, from + (to - from) * (n % 5 ? 0.45 + (n % 4) * 0.12 : 1), b + 0.05, t - 0.05, z + 0.012, n % 2 ? 'glass:#c3c8c9' : 'glass:#adb5b8')
+    if (n % 5 < 3)
+      sheet(
+        k,
+        from,
+        from + (to - from) * (n % 5 ? 0.45 + (n % 4) * 0.12 : 1),
+        b + 0.05,
+        t - 0.05,
+        z + 0.012,
+        n % 2 ? 'glass:#c3c8c9' : 'glass:#adb5b8'
+      )
   }
   switch (h.letter) {
     case 'g':
@@ -134,7 +144,15 @@ function glazing(k: Kit, h: Hole, z: number, seed: number) {
       const mid = l + h.w * 0.47
       if (h.letter === 'g') upright(mid)
       level(b + 1.12, l, r)
-      sheet(k, l + bar, r - bar, b + bar, b + 1.09, z + 0.03, n % 2 ? 'plateGlass:#93a3a6' : 'plateGlass:#7f9094')
+      sheet(
+        k,
+        l + bar,
+        r - bar,
+        b + bar,
+        b + 1.09,
+        z + 0.03,
+        n % 2 ? 'plateGlass:#93a3a6' : 'plateGlass:#7f9094'
+      )
       return
     }
     case 'd':
@@ -396,7 +414,11 @@ function block(k: Kit, { ring, sides, floors, level }: Block, ground: number, i:
   })
 }
 
-const B = (x0: number, x1: number, kind: Balcony['kind'] = 'bars', rest: Partial<Balcony> = {}): Balcony => ({ x: [x0, x1], kind, ...rest })
+const B = (x0: number, x1: number, kind: Balcony['kind'] = 'bars', rest: Partial<Balcony> = {}): Balcony => ({
+  x: [x0, x1],
+  kind,
+  ...rest,
+})
 const plain = (brick: Coat): Side => ({ brick })
 /** What the three towers share: the joint and the recess with its balconies. */
 const recess: Side = { brick: pale, bays: [[1.5, 'n'], [4.3, 'd']], balconies: [B(0.02, neck.south - 14.2 - 0.02, 'bars', { set: true, deep: neck.deep - 0.04 })] } // prettier-ignore
@@ -408,32 +430,109 @@ const towerSides: Record<string, (Side | Side[])[]> = {
     { brick: dark, bays: [[2.75, 'd'], [9.4, 'd', 'd']], balconies: [B(0.12, 5), B(7.7, 11.2)].map((b) => ({ ...b, kind: 'solid' })), pipes: [5.4] }, // prettier-ignore
     plain(dark),
     { brick: pale, bays: [[1.4, 'w'], [7, 'e']], balconies: [B(5, 9.1)], bands: 'courses', pipes: [10.1] }, // prettier-ignore
-    { brick: pale, bays: [[2.1, 'w'], [5.9, 'w'], [9.5, 'w']], pipes: [0.2, 12.2] },
+    {
+      brick: pale,
+      bays: [
+        [2.1, 'w'],
+        [5.9, 'w'],
+        [9.5, 'w'],
+      ],
+      pipes: [0.2, 12.2],
+    },
     plain(pale),
     jointSide,
     { brick: dark, bands: 'line' },
-    { brick: dark, bays: [[3.6, 'w', 'w', 3], [7.4, 'w', 'w', 3], [11.9, 's']], bands: 'line' },
-    { brick: dark, bays: [[2.4, 'g', 'g'], [6.7, 'g', 'S'], [11, 'g', 'V']], pipes: [0.2] },
+    {
+      brick: dark,
+      bays: [
+        [3.6, 'w', 'w', 3],
+        [7.4, 'w', 'w', 3],
+        [11.9, 's'],
+      ],
+      bands: 'line',
+    },
+    {
+      brick: dark,
+      bays: [
+        [2.4, 'g', 'g'],
+        [6.7, 'g', 'S'],
+        [11, 'g', 'V'],
+      ],
+      pipes: [0.2],
+    },
     plain(pale),
-    { brick: pale, bays: [[2.5, 'g', 'D'], [6.4, 'g', 'g']] },
-    { brick: pale, bays: [[1.2, 's'], [4.4, 'w'], [7.8, 'w'], [11.2, 'w']], pipes: [13.8] },
+    {
+      brick: pale,
+      bays: [
+        [2.5, 'g', 'D'],
+        [6.4, 'g', 'g'],
+      ],
+    },
+    {
+      brick: pale,
+      bays: [
+        [1.2, 's'],
+        [4.4, 'w'],
+        [7.8, 'w'],
+        [11.2, 'w'],
+      ],
+      pipes: [13.8],
+    },
     plain(pale),
     recess,
     plain(dark),
-    { brick: dark, bays: [[2, 'w'], [5.7, 'w'], [9.4, 'w']], pipes: [11.9] },
+    {
+      brick: dark,
+      bays: [
+        [2, 'w'],
+        [5.7, 'w'],
+        [9.4, 'w'],
+      ],
+      pipes: [11.9],
+    },
   ],
   cherry: [
     { brick: dark, bays: [[3.2, 'w'], [11.2, 'e', 'w']], balconies: [B(9.9, 13.3, 'solid')], pipes: [0.25] }, // prettier-ignore
     { brick: dark, bands: 'line' },
-    { brick: pale, bays: [[1.7, 'w'], [6.8, 'e']], balconies: [B(4.8, 9)], bands: 'courses' },
-    { brick: pale, bays: [[1.9, 'w'], [5.6, 'w'], [9.4, 'w']], pipes: [0.2, 11.8] },
+    {
+      brick: pale,
+      bays: [
+        [1.7, 'w'],
+        [6.8, 'e'],
+      ],
+      balconies: [B(4.8, 9)],
+      bands: 'courses',
+    },
+    {
+      brick: pale,
+      bays: [
+        [1.9, 'w'],
+        [5.6, 'w'],
+        [9.4, 'w'],
+      ],
+      pipes: [0.2, 11.8],
+    },
     plain(pale),
     jointSide,
     { brick: dark, bands: 'line' },
     { brick: dark, bays: [[2, 'w', '', 4], [4.9, 'w', '', 4], [7.8, 'w', '', 4], [9.9, 's', 's']], bands: 'line' }, // prettier-ignore
-    { brick: dark, bays: [[2.6, 'g'], [7.5, 'g', 'S'], [12.4, 'g', 'g']], pipes: [0.2] },
+    {
+      brick: dark,
+      bays: [
+        [2.6, 'g'],
+        [7.5, 'g', 'S'],
+        [12.4, 'g', 'g'],
+      ],
+      pipes: [0.2],
+    },
     plain(pale),
-    { brick: pale, bays: [[2.8, 'g', 'g'], [7, 'g', 'D']] },
+    {
+      brick: pale,
+      bays: [
+        [2.8, 'g', 'g'],
+        [7, 'g', 'D'],
+      ],
+    },
     { brick: pale, bays: [[1.2, 's'], [3.9, 'w', '', 3], [7, 'w', '', 3], [10.1, 'w', '', 3]], pipes: [11.75] }, // prettier-ignore
     plain(pale),
     recess,
@@ -443,18 +542,48 @@ const towerSides: Record<string, (Side | Side[])[]> = {
   walnut: [
     { brick: dark, bays: [[3.4, 'w'], [11.6, 'e', 'w']], balconies: [B(10.3, 13.7, 'solid')], pipes: [0.25] }, // prettier-ignore
     { brick: dark, bands: 'line' },
-    { brick: pale, bays: [[1.5, 'n', 'w'], [5.6, 'w', 'e']], bands: 'courses', pipes: [8.3] },
-    { brick: pale, bays: [[2.2, 'e'], [5, 'n'], [8, 'w']], balconies: [B(0.15, 3.7)] },
+    {
+      brick: pale,
+      bays: [
+        [1.5, 'n', 'w'],
+        [5.6, 'w', 'e'],
+      ],
+      bands: 'courses',
+      pipes: [8.3],
+    },
+    {
+      brick: pale,
+      bays: [
+        [2.2, 'e'],
+        [5, 'n'],
+        [8, 'w'],
+      ],
+      balconies: [B(0.15, 3.7)],
+    },
     plain(pale),
     jointSide,
     { brick: dark, bands: 'line' },
     { brick: dark, bays: [[2.2, 'w', '', 2], [4.9, 'w', '', 2], [7.5, 'w', '', 2], [9.4, 's', 's']], bands: 'line', pipes: [0.15] }, // prettier-ignore
     [
-      { brick: dark, bays: [[2.6, 'g'], [7.4, 'g', 'S']], pipes: [0.2], span: [0, 10.1] },
+      {
+        brick: dark,
+        bays: [
+          [2.6, 'g'],
+          [7.4, 'g', 'S'],
+        ],
+        pipes: [0.2],
+        span: [0, 10.1],
+      },
       { brick: pale, bays: [[11.6, 'w']], span: [10.1, 13.56] },
     ],
     plain(pale),
-    { brick: pale, bays: [[2.4, 'g', 'g'], [6.4, 'g', 'g']] },
+    {
+      brick: pale,
+      bays: [
+        [2.4, 'g', 'g'],
+        [6.4, 'g', 'g'],
+      ],
+    },
     { brick: pale, bays: [[1.2, 's'], [3.7, 'w', '', 4], [6.6, 'w', '', 4], [9.5, 'w', '', 4]], pipes: [11] }, // prettier-ignore
     plain(pale),
     { ...recess },
@@ -473,12 +602,35 @@ const slabSides = (b: Slab): (Side | Side[])[] => {
     plain(dark),
     { brick: dark, bays: [[2.6, 'e', 'd']], balconies: [B(0.9, 4.4, 'solid')], bands: 'line' },
     { brick: dark, bays: [[2.4, 'e', 'd'], [6, 'w', 'w', over], [8.8, 'w', 'w', over], [end - 1.2, 's']], balconies: [B(0.4, 3.9, 'solid')], bands: 'line' }, // prettier-ignore
-    { brick: dark, bays: [[2.4, 'g'], [6.2, 'g', 'S']], pipes: [0.2] },
+    {
+      brick: dark,
+      bays: [
+        [2.4, 'g'],
+        [6.2, 'g', 'S'],
+      ],
+      pipes: [0.2],
+    },
     plain(dark),
     { brick: dark, bays: [[1.5, 'w', 'D']], bands: 'line' },
     plain(pale),
-    { brick: pale, bays: [[2.5, 'g', 'S'], [6.9, 'g'], [11.3, 'g'], [15.9, 'g', 'g']] },
-    { brick: pale, bays: [[1.2, 's'], [5, 'w', '', over], [end - 3.6, 'w', '', over]], pipes: [end - 0.25] },
+    {
+      brick: pale,
+      bays: [
+        [2.5, 'g', 'S'],
+        [6.9, 'g'],
+        [11.3, 'g'],
+        [15.9, 'g', 'g'],
+      ],
+    },
+    {
+      brick: pale,
+      bays: [
+        [1.2, 's'],
+        [5, 'w', '', over],
+        [end - 3.6, 'w', '', over],
+      ],
+      pipes: [end - 0.25],
+    },
   ]
 }
 
@@ -492,7 +644,16 @@ const linkBays: Record<string, { park: Side; rail: Side }> = {
     rail: { brick: pale, bays: [[1.1, 'n', 'b'], [3.4, 'n', 'n'], [6.42, 'w', 'P'], [10.1, 'b', 'D']], pipes: [10.95] }, // prettier-ignore
   },
   'link-3': {
-    park: { brick: pale, bays: [[1.2, 'b', 'D'], [3.7, 'm', 'm'], [7.2, 'm', 'Q'], [9.8, 'm', 'D']], pipes: [5.6] },
+    park: {
+      brick: pale,
+      bays: [
+        [1.2, 'b', 'D'],
+        [3.7, 'm', 'm'],
+        [7.2, 'm', 'Q'],
+        [9.8, 'm', 'D'],
+      ],
+      pipes: [5.6],
+    },
     rail: { brick: pale, bays: [[1.9, 'w', 'm'], [4.3, 'b', 'D'], [6.9, 'b', 'D'], [9.3, 'w', 'm']], pipes: [5.6] }, // prettier-ignore
   },
   'link-4': {
@@ -518,12 +679,16 @@ function link(k: Kit, l: Link, ground: number, i: number) {
       const y = passageHigh
       k.tri([a, y, v[0]], [b, y, v[0]], [b, y, v[1]], '#b9b7ae')
       k.tri([a, y, v[0]], [b, y, v[1]], [a, y, v[1]], '#b9b7ae')
-      for (const t of [0.25, 0.75]) k.cyl((a + b) / 2, y - 0.02, v[0] + (v[1] - v[0]) * t, 0.13, 0.13, 0.03, '!#ffeec8', 10)
+      for (const t of [0.25, 0.75])
+        k.cyl((a + b) / 2, y - 0.02, v[0] + (v[1] - v[0]) * t, 0.13, 0.13, 0.03, '!#ffeec8', 10)
     }
     const roof = top - 0.95
     k.tri([u[0], roof, v[0]], [u[0], roof, v[1]], [u[1], roof, v[1]], sedum)
     k.tri([u[0], roof, v[0]], [u[1], roof, v[1]], [u[1], roof, v[0]], sedum)
-    for (const [p, q] of [
+    for (const [
+      p,
+      q,
+    ] of [
       [[u[0], v[1]], [u[1], v[1]]],
       [[u[1], v[0]], [u[0], v[0]]],
     ] as [Vec2, Vec2][]) // prettier-ignore
@@ -541,11 +706,18 @@ export function paintChain(k: Kit, site: Feature) {
   const ground = foundationLevel(site)
   onPlan(k, () => {
     ;[south, cherry, walnut].forEach((t: Tower, i) => {
-      block(k, { ring: towerRing(t), sides: towerSides[t.name], floors: t.floors, level: t.level }, ground, i * 5)
+      block(
+        k,
+        { ring: towerRing(t), sides: towerSides[t.name], floors: t.floors, level: t.level },
+        ground,
+        i * 5
+      )
       const [, b] = t.u,
         top = topOf(t.floors)
       k.at(0, t.level - ground, 0, 0, () => {
-        edgeOf(k, [b - neck.joint + 0.02, neck.north], [b - neck.joint + 0.02, 14.2], (w) => joint(k, w, top - 0.2, t.floors, i * 7))
+        edgeOf(k, [b - neck.joint + 0.02, neck.north], [b - neck.joint + 0.02, 14.2], (w) =>
+          joint(k, w, top - 0.2, t.floors, i * 7)
+        )
         plant(k, (t.u[0] + b) / 2, 13.5, top)
       })
     })
@@ -558,10 +730,37 @@ export function paintChain(k: Kit, site: Feature) {
 }
 
 const westSides: Side[] = [
-  { brick: pale, bays: [[3.2, 'w'], [7.2, 'w']], bands: 'courses', pipes: [0.2] },
-  { brick: pale, bays: [[2, 'w'], [5.6, 'w'], [9.2, 'w'], [12.8, 's']], bands: 'courses', pipes: [0.2] },
+  {
+    brick: pale,
+    bays: [
+      [3.2, 'w'],
+      [7.2, 'w'],
+    ],
+    bands: 'courses',
+    pipes: [0.2],
+  },
+  {
+    brick: pale,
+    bays: [
+      [2, 'w'],
+      [5.6, 'w'],
+      [9.2, 'w'],
+      [12.8, 's'],
+    ],
+    bands: 'courses',
+    pipes: [0.2],
+  },
   { brick: pale, bays: [[2.9, 'g', 'g'], [6.6, 'g', 'g'], [10.3, 'w', 'S'], [13.9, 'w', 'D'], [17.6, 'g', 'S'], [21.2, 'w', 'D'], [25, 'g', 'D'], [28.8, 'g', 'g']], bands: 'courses' }, // prettier-ignore
-  { brick: pale, bays: [[1.2, 's'], [4.7, 'w'], [8.4, '', 'D'], [12.2, 'w']], bands: 'courses' },
+  {
+    brick: pale,
+    bays: [
+      [1.2, 's'],
+      [4.7, 'w'],
+      [8.4, '', 'D'],
+      [12.2, 'w'],
+    ],
+    bands: 'courses',
+  },
 ]
 const eastSides: Side[] = [
   plain(red),
@@ -571,7 +770,15 @@ const eastSides: Side[] = [
   { brick: red, base: maroon },
   { brick: red, base: maroon, bays: [[1.2, '', 'E']] },
   { brick: red, base: maroon },
-  { brick: red, base: maroon, bays: [[1.6, 'w', 'w'], [5.7, 'g', 'n'], [9.9, 'w', 'E']] },
+  {
+    brick: red,
+    base: maroon,
+    bays: [
+      [1.6, 'w', 'w'],
+      [5.7, 'g', 'n'],
+      [9.9, 'w', 'E'],
+    ],
+  },
   { brick: red, base: maroon, bays: [[1.4, 'w'], [4.4, 'w'], [7.4, 'w'], [10.4, 'g', 'Q'], [13.2, 'w']] }, // prettier-ignore
   plain(red),
 ]
@@ -601,7 +808,17 @@ export function paintMulberry(k: Kit, site: Feature) {
       const [a, b, c, d] = eastRing.slice(4, 8).map(([u, v]): Point => [u, first - 0.02, v])
       k.tri(a, b, c, '#8b3a3f')
       k.tri(a, c, d, '#8b3a3f')
-      k.box((a[0] + d[0]) / 2, first - 0.02, (a[2] + d[2]) / 2, porch.y[1] - porch.y[0], 0.02, 0.02, iron, 0, -mulberry.east.turn)
+      k.box(
+        (a[0] + d[0]) / 2,
+        first - 0.02,
+        (a[2] + d[2]) / 2,
+        porch.y[1] - porch.y[0],
+        0.02,
+        0.02,
+        iron,
+        0,
+        -mulberry.east.turn
+      )
       deck(k, upper, top)
       // Glass between the two wings.
       edgeOf(k, [203.5, 17.6], [203.5, 21.4], (w) => joint(k, w, top - 0.2, floors, 5))
@@ -621,7 +838,14 @@ function upperFront(k: Kit, w: number, floors: number, top: number) {
     panel(k, x, l, 0, top, 0, paint)
     let y = 0
     for (let n = 0; n < floors; n++) {
-      const h: Hole = { x: at, w: wide, low: n * storey + low, top: n * storey + head, letter: letter as Letter, floor: n + 1 }
+      const h: Hole = {
+        x: at,
+        w: wide,
+        low: n * storey + low,
+        top: n * storey + head,
+        letter: letter as Letter,
+        floor: n + 1,
+      }
       panel(k, l - 0.003, r + 0.003, y, h.low, 0, paint)
       reveals(k, h, 0.11, paint)
       glazing(k, h, -0.11, 9)

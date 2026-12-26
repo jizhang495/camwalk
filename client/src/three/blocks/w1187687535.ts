@@ -21,7 +21,9 @@ export default {
       return s + x * v - u * z
     }, 0)
     const loop = area > 0 ? [...ring].reverse() : ring
-    const lengths = loop.map(([x, z], i) => Math.hypot(loop[(i + 1) % loop.length][0] - x, loop[(i + 1) % loop.length][1] - z))
+    const lengths = loop.map(([x, z], i) =>
+      Math.hypot(loop[(i + 1) % loop.length][0] - x, loop[(i + 1) % loop.length][1] - z)
+    )
     const longest = lengths.indexOf(Math.max(...lengths))
     loop.forEach(([x, z], i) => {
       const [u, v] = loop[(i + 1) % loop.length],
