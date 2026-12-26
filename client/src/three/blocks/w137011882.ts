@@ -13,7 +13,7 @@ import type { BuildingDetail } from './types'
 // Measured: the line of the front, the canopy, eaves and ridge in the Environment Agency survey of
 // 11 December 2019. The canopy runs obliquely and is deeper at the east end.
 // Estimates: the rear and the west end, and whatever changed after 2018.
-const buff: Look = { brick: coat('gault:#bd9e72'), red: coat('gault:#b5966b'), stone: '#e9e7e0', frame: '#f1f0ec' } // prettier-ignore
+const buff: Look = { brick: coat('gault:#ad8f66'), red: coat('gault:#a5875f'), stone: '#e9e7e0', frame: '#f1f0ec' } // prettier-ignore
 const W = 26.4,
   D = 18.9,
   strip = 9.35,

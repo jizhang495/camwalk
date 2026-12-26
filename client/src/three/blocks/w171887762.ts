@@ -13,7 +13,7 @@ import type { BuildingDetail } from './types'
 // side: the glazed stair with white mullions, the oriel at the corner and the weathervane.
 // Measured: both flat roofs and the cupola in the Environment Agency survey of 11 December 2019.
 // Estimates: the north side, the west end and the south end.
-const brown: Look = { brick: coat('gault:#9a6d4d'), red: coat('gault:#9a6d4d'), stone: '#eeede8', frame: '#f1f0eb' },
+const brown: Look = { brick: coat('gault:#947150'), red: coat('gault:#947150'), stone: '#eeede8', frame: '#f1f0eb' },
   paint: Look = { ...brown, brick: coat('painted:#eceae3') }
 const W = 20.62,
   D = 9.31,

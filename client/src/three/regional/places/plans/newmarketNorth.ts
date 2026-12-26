@@ -95,7 +95,9 @@ export const yard: Yard = {
     // Building society: low hedges along the pavement, with a gap before the entrance.
     green(society, 'hedge', [[0.6, -2.5], [5, -3], [10, -3.9], [14, -4.6], [17.6, -5.4]], 1.05, 1.1, '#6c8140'), // prettier-ignore
     green(society, 'hedge', [[22.3, -6.4], [24.9, -6.9], [26.9, -5.7], [27, -2.6]], 1.05, 1.1, '#728643'), // prettier-ignore
-    // Yard of the hostel.
+    // Shrubs before the hostel, and the wall of its yard.
+    { kind: 'leaves', line: [[1167.5, -486.3], [1174, -486.6]], height: 2.7, depth: 1.5, tint: '#56713c' }, // prettier-ignore
+    { kind: 'leaves', line: [[1153.2, -484.6], [1153.6, -488.4]], height: 1.9, depth: 1.3, tint: '#69844a' }, // prettier-ignore
     { kind: 'wall', line: yardWall, height: 2.1, tint: 'gault:#8d7a5f', coping: 'stone:#7d7768' },
   ],
   shrubs: [

@@ -15,7 +15,7 @@ import type { BuildingDetail } from './types'
 // Measured: the lines of both fronts, the bays, parapet, ridge and stacks in the Environment Agency
 // survey of 11 December 2019.
 // Estimates: the west half beyond the porch, both flanks and the rear.
-const buff: Look = { brick: coat('gault:#b3a582'), red: coat('gault:#bdaf8c'), stone: '#c9b78f', frame: '#f3f1ea' }
+const buff: Look = { brick: coat('gault:#b5a47c'), red: coat('gault:#bfae86'), stone: '#c9b78f', frame: '#f3f1ea' }
 const ketton = '#d3c5a6',
   shade = '#bfae8b',
   stone = flat(ketton),

@@ -16,7 +16,7 @@ const brick = (line: Vec2[]): Edge => ({ kind: 'wall', line, height: 0.72, tint:
 export const planters: Vec2[] = [5.9, 7.3, 8.7, 10.1, 11.5].map((u) => on(darwin, u, -2.9))
 export const yard: Yard = {
   paving: [
-    { ring: at([-5.6, 1.5], [-5.6, -6], [13, -6], [13, -0.2], [8.7, -0.2], [8.7, 2.4], [1.2, 6.6], [0.3, 1.5]), finish: 'pavers:#c3b7a3' }, // prettier-ignore
+    { ring: at([-5.6, 1.5], [-5.6, -6], [13, -6], [13, -0.2], [8.7, -0.2], [8.7, 2.4], [1.2, 6.6], [0.3, 1.5]), finish: 'pavement:#c9bfae' }, // prettier-ignore
     { ring: bed.slice(0, 4), finish: 'grass:#7f9061', y: 0.55 },
   ],
   edges: [brick(bed)],

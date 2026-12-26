@@ -9,8 +9,8 @@ import { downpipe } from './tenisonMasonry'
 // to a flat curve, slates and long stacks. Read from two undated photographs of No. 21 and its
 // neighbours, taken in summer (https://www.rightmove.co.uk/properties/163895519, for looking only).
 export const soot = '#26292b',
-  tiles = '#a8604b',
-  brickRed = '#93503f',
+  tiles = '#9c5a46',
+  brickRed = '#874a3a',
   welsh = coat('slate:#63676c'),
   oldSlate = coat('slate:#5b5a5c')
 export const greyBrick = coat('gault:#887e6a'),
