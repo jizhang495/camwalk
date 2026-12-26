@@ -1,3 +1,4 @@
+import { janesSolids } from './janesCourtPlan'
 import { catharineSolids } from './catharinePlan'
 import { ridleyCourtSolids } from './ridleyCourtPlan'
 import { ridleySolids } from './ridleyEastPlan'
@@ -153,6 +154,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // Timber Works has two ways through its flats. The blocks to the south of the second one stand here.
 export const regionalWalls = [
   ...timberSolids,
+  ...janesSolids,
   ...yorkMarksSolids,
   ...Object.values(districtWalls).flat(),
   ...annsCourtSolids,

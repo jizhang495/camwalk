@@ -2,7 +2,7 @@ import type { Feature, Vec2 } from '../../geo'
 import { panel, sheet, type Point } from '../blocks/botolphMasonry'
 import { terrain, type Kit } from '../kit'
 import { coat, face, panel as brickPanel } from './homeFinish'
-import { portHead, ports } from './janesCourtPlan'
+import { gardenRail, nameBoard, portHead, ports } from './janesCourtPlan'
 import { both, onFront, wall } from './parkerParts'
 
 // Janes Court, flats and houses finished in 2013 between Seymour Street and Brookfields.
@@ -167,7 +167,7 @@ function fill(k: Kit, o: Hole) {
     k.box(x, y, z, w, h, 0.05, plank)
     const n = Math.round(w / 0.16)
     for (let i = 1; i < n; i++) k.box(x + (i / n - 0.5) * w, y, z + 0.027, 0.014, h - 0.08, 0.008, groove)
-    for (const s of both) k.box(x + s * (w / 2 - 0.03), y, z + 0.02, 0.06, h, 0.07, frame)
+    for (const s of both) k.box(x + s * (w / 2 - 0.034), y, z + 0.02, 0.06, h - 0.008, 0.07, frame)
     k.box(x, head - 0.03, z + 0.02, w - 0.12, 0.06, 0.07, frame)
     if (kind === 'gate') k.box(x, y, z + 0.03, 0.02, h - 0.06, 0.012, groove)
     k.box(x + w * 0.18, sill + 1.12, z + 0.075, 0.03, 0.42, 0.04, steel)
@@ -175,8 +175,8 @@ function fill(k: Kit, o: Hole) {
   }
   const tint = glasses[Math.abs(Math.round(x * 7.3 + sill * 3.1 + w * 11)) % 3]
   panel(k, x, y, z, w, h, tint, 1, 0.78)
-  for (const s of both) k.box(x + s * (w / 2 - 0.035), y, z + 0.03, 0.07, h, 0.07, frame)
-  for (const v of [sill + 0.035, head - 0.035]) k.box(x, v, z + 0.03, w - 0.14, 0.07, 0.07, frame)
+  for (const s of both) k.box(x + s * (w / 2 - 0.039), y, z + 0.03, 0.07, h - 0.008, 0.07, frame)
+  for (const v of [sill + 0.039, head - 0.039]) k.box(x, v, z + 0.03, w - 0.14, 0.07, 0.07, frame)
   if (kind === 'tall') k.box(x, sill + h * 0.34, z + 0.028, w - 0.14, 0.075, 0.06, frame)
   if (kind === 'pair') {
     k.box(x + w * 0.15, y, z + 0.028, 0.1, h - 0.14, 0.066, frame)
@@ -201,7 +201,7 @@ function rails(k: Kit, x: number, w: number, foot: number, z: number, high = 1.0
 
 function greyBox(k: Kit, w: number, b: Box) {
   const { low, top, style } = b,
-    out = 0.4,
+    out = style === 'one' ? 0.2 : 0.4,
     rim = style === 'one' ? 0.1 : 0.24,
     y = (low + top) / 2,
     h = top - low,
@@ -690,7 +690,7 @@ export function janesTower(k: Kit, site: Feature) {
 export function janesNorth(k: Kit, site: Feature) {
   onFront(k, site, 10, (_, base) => {
     block(k, base, {
-      box: [0, 9.25, 0, -9.3],
+      box: [0, 9.25, 0, -9.05],
       eaves: [8.1, 8.1],
       ridge: 9.45,
       skip: ['left'],
@@ -712,7 +712,7 @@ export function janesNorth(k: Kit, site: Feature) {
     })
     // The stair behind stands out by 1.3 m over all three floors.
     block(k, base, {
-      box: [4.4, 8.25, -9.25, -10.6],
+      box: [4.4, 8.25, -9, -10.6],
       eaves: [8.1, 7.85],
       ridge: 8.12,
       at: 0.05,
@@ -726,7 +726,7 @@ export function janesNorth(k: Kit, site: Feature) {
       },
     })
     block(k, base, {
-      box: [9.25, 21.9, 0, -8.78],
+      box: [9.25, 22.12, 0, -8.72],
       eaves: [5.36, 5.36],
       ridge: 6.75,
       skip: ['left'],
@@ -738,14 +738,14 @@ export function janesNorth(k: Kit, site: Feature) {
           hole('small', 10.7, 1, 1.35, 2.42),
           hole('small', 10.7, 1, 4.08, 5.18),
         ],
-        rear: [...bay(5.6, 2), ...bay(8.2, 2), ...bay(11, 2)],
+        rear: [...bay(5.8, 2), ...bay(8.4, 2), ...bay(11.2, 2)],
       },
       boxes: [{ side: 'front', x: 1.68, w: 3, low: 2.5, top: 5.98, style: 'stair' }],
       pipes: [
         ['front', 9.2],
-        ['front', 12.45],
-        ['right', 8.55],
-        ['rear', 4.4],
+        ['front', 12.68],
+        ['right', 8.5],
+        ['rear', 4.6],
       ],
     })
     // Bay towards the court.
@@ -762,6 +762,52 @@ export function janesNorth(k: Kit, site: Feature) {
     for (const x of [8.55, 20.9]) k.box(x, 2.92, 0.05, 0.16, 0.12, 0.1, '#e2e2dc')
   })
   return true
+}
+
+/** Railings, clipped shrubs and the two name boards at the south entrance. */
+function southGarden(k: Kit) {
+  gardenRail.slice(1).forEach((b, i) => {
+    const a = gardenRail[i]
+    wall(k, a, b, (w) => {
+      for (const y of [0.16, 0.9]) k.box(0, y, 0, w, 0.035, 0.03, rail)
+      const n = Math.max(1, Math.round(w / 0.12)),
+        bays = Math.max(1, Math.round(w / 2.4))
+      for (let j = 1; j < n; j++) k.box((j / n - 0.5) * w, 0.52, 0, 0.016, 0.86, 0.016, rail)
+      for (let j = i ? 1 : 0; j <= bays; j++) k.box((j / bays - 0.5) * w, 0.54, 0, 0.055, 1.08, 0.055, rail)
+    })
+  })
+  const shrubs: [number, number, number, string][] = [
+    [2564.3, 686.7, 0.36, '#6d6a45'],
+    [2565.2, 686.75, 0.34, '#7b7049'],
+    [2569, 685.9, 0.5, '#4f6236'],
+    [2569.9, 684.4, 0.48, '#5a6b3b'],
+    [2570.6, 681.6, 0.46, '#4c5f35'],
+    [2571.1, 679.4, 0.42, '#66703f'],
+  ]
+  for (const [x, z, r, tint] of shrubs) {
+    k.ball(x, r * 0.75, z, r, r * 0.85, r, 'foliage:' + tint)
+    k.ball(x + r * 0.5, r * 0.6, z - r * 0.4, r * 0.7, r * 0.62, r * 0.7, 'foliage:' + tint)
+  }
+  const letters = { font: 'Georgia,serif', weight: 600, height: 0.62, border: true, tracking: 0.05, pixelsPerMetre: 420 }
+  const board = (y: number, z: number, w: number, h: number, text: string, height = 0.62) => {
+    k.box(0, y, z, w + 0.012, h + 0.012, 0.02, '#e9eae6')
+    k.sign(0, y, z + 0.0115, w, h, text, '#f2f3ef', '#1d1e20', 0, { ...letters, height })
+  }
+  // On the rails, facing the court.
+  k.at(2565.75, 0, 687.38, -0.195, () => board(0.84, 0.035, 0.72, 0.13, 'JANES COURT'))
+  const { at, yaw, posts } = nameBoard
+  k.at(at[0], 0, at[1], yaw, () => {
+    for (const s of both) k.cyl((s * posts) / 2, 0.6, 0, 0.026, 0.026, 1.24, 'metal:#d3d6d6', 8)
+    board(0.88, 0.04, 0.96, 0.15, 'JANES COURT')
+    k.box(0, 1.12, 0.04, 0.61, 0.27, 0.02, '#e9eae6')
+    ;['PARKING FOR', 'RESIDENTS', 'ONLY'].forEach((text, i) =>
+      k.sign(0, 1.202 - i * 0.082, 0.0515, 0.58, 0.078, text, '#f2f3ef', '#1d1e20', 0, {
+        ...letters,
+        border: false,
+        height: 0.72,
+      })
+    )
+  })
 }
 
 /** Flats at the south end: three storeys along Seymour Street and the arm that meets 27. */
@@ -859,6 +905,7 @@ export function janesSouth(k: Kit, site: Feature) {
     // Meter cupboards at the foot of the wall.
     for (const x of [8.2, 8.75]) k.box(x, 0.62, 0.05, 0.45, 0.62, 0.1, 'enamel:#c9b48c')
   })
+  if (k.scope === 'district') terrain(k, () => southGarden(k))
   return true
 }
 
@@ -924,7 +971,6 @@ export function janesCorner(k: Kit, site: Feature) {
       ridge: 6.65,
       at: 0.42,
       cover: slates,
-      skip: ['left'],
       holes: {
         front: [
           hole('plank', 1.05, 1, grade(1.05, 0.3) + 0.02, 2.2, 0.16),

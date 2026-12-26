@@ -2,6 +2,7 @@ import { terrainHeight } from '@camwalk/shared'
 import { region } from '../../geo/region'
 import type { Vec2 } from '../../geo'
 import { frontFrame } from './parkerPlan'
+import { solidLine } from './solidSpans'
 
 // Open car ports on the ground floor of Janes Court. Painters and collision read the same figures.
 export const portHead = 2.42
@@ -45,3 +46,24 @@ for (const [id, { edge, deep, spans }] of Object.entries(ports)) {
       high: floor + 5,
     })
 }
+
+/**
+ * Black railings round the strip of garden before the south flats, along the back of both
+ * pavements, as in the views of 3 February 2014 and 22 February 2019.
+ */
+export const gardenRail: Vec2[] = [
+  [2562.6, 686.12],
+  [2562.45, 686.72],
+  [2568.2, 687.86],
+  [2570.85, 685.4],
+  [2572.53, 678.1],
+  [2569.25, 677.6],
+]
+/** Name board on two posts at the south entrance, with its middle and the way it faces. */
+export const nameBoard = { at: [2566.2, 698.3] as Vec2, yaw: 1.67, posts: 0.36 }
+const { at: spot, yaw, posts } = nameBoard
+const along = (u: number): Vec2 => [spot[0] + u * Math.cos(yaw), spot[1] - u * Math.sin(yaw)]
+export const janesSolids = [
+  ...solidLine('janes-court-rail', gardenRail, 0.07, 1.05, 3),
+  ...solidLine('janes-court-board', [along(-posts / 2 - 0.3), along(posts / 2 + 0.3)], 0.08, 1.25),
+]
