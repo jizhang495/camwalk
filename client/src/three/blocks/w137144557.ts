@@ -58,7 +58,7 @@ export default {
   mass: (k) => {
     sited(k, corner, () => {
       unit(k, { u: [0, 7.5], v: [0.25, 8.35], bay: false }, 0)
-      unit(k, { u: [7.3, 13.5], v: [-0.2, 7.4], bay: true }, 7.3)
+      unit(k, { u: [7.3, 13.25], v: [-0.2, 7.4], bay: true }, 7.3)
     })
     return true
   },

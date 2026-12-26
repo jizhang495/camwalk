@@ -150,7 +150,7 @@ function northWing(k: Kit) {
   gridWall(k, [-11.9, 25.4], [-11.9, 20.9], [[0, 5.6], [2.25, 8.2], [4.5, 5.6]], look, lights([2.25], 1.5, [[0.85, 2.2], [3.3, 4.7], [5.6, 6.6]])) // prettier-ignore
   wall(k, [-11.9, 20.9], [-5.5, 20.9], 5.6, look, { base: 4 })
   gridWall(k, [-5.5, 25.4], [-11.9, 25.4], 5.6, look, lights([1.6, 4.6]))
-  wall(k, [-5.5, 23.2], [-5.5, 25.4], 5.6, look, { base: 2.3 })
+  wall(k, [-5.5, 20.9], [-5.5, 25.4], [[0, 5.6], [2.25, 8.2], [4.5, 5.6]], look, { base: 2.3 }) // prettier-ignore
   // Lean-to beside it.
   wall(k, [4.65, 25.4], [-5.5, 25.4], 2.45, look, {
     lights: [1.6, 4.4, 7.2].map((x) => ({ x, w: 1.2, low: 1, top: 2.05, panes: [2, 1] as [number, number], head: 'brick' as const })),
@@ -159,7 +159,7 @@ function northWing(k: Kit) {
   slope(k, [[-5.5, 2.36, -25.6], [4.8, 2.36, -25.6], [4.8, 3.45, -23.2], [-5.5, 3.45, -23.2]], slates) // prettier-ignore
   const paint = { cover: slates, board: '#4a2e28', gutter }
   roof(k, { ...paint, u: [-11.9, -5.5], v: [11.6, 20.9], along: 'v', eaves: 4.5, ridge: 6.2, ends: ['hip', 'plain'], hip: 2.6 }) // prettier-ignore
-  roof(k, { ...paint, u: [-11.9, -4.2], v: [20.9, 25.4], along: 'u', eaves: 5.6, ridge: 8.2, ends: ['gable', 'plain'] }) // prettier-ignore
+  roof(k, { ...paint, u: [-11.9, -5.42], v: [20.9, 25.4], along: 'u', eaves: 5.6, ridge: 8.2, ends: ['gable', 'plain'] }) // prettier-ignore
 }
 
 export default {

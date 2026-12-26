@@ -31,7 +31,7 @@ const lights = (at: number[], w = 1.3): Grid[] =>
 
 /** Brick paving of the court between the two sides, up to Wellington Street. */
 const court = (k: Kit) =>
-  ground(k, [[0, -0.6], [0, 13.4], [-8.6, 13.4], [-8.6, -0.6]], 'pavers:#b59a86') // prettier-ignore
+  ground(k, [[0, -0.6], [0, 13.4], [-8.6, 13.4], [-8.6, -0.6]], 'pavers:#e2ccb6') // prettier-ignore
 
 function build(k: Kit) {
   const base = (w: number) => k.box(w / 2, 0.1, 0.02, w, 0.5, 0.06, warm.tint)

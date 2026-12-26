@@ -8,11 +8,11 @@ import { yaw, type Site } from './napierPlan'
 export const mottled = coat('gault:#a58a6c'),
   red = coat('brick:#9c5a42'),
   warm = coat('brick:#8f5341'),
-  rust = coat('brick:#7d4a3c'),
+  rust = coat('brick:#875140'),
   slates = coat('slate:#5f6266'),
   tiles = coat('pantile:#665044')
 export const glassShade = 'glass:#46525c'
-export const maroon = '#7a3026',
+export const maroon = '#632c25',
   blue = 'enamel:#3c54a6',
   bluePanel = 'enamel:#4760ae'
 export const yardLook: Look = { brick: mottled, red: warm, stone: warm.tint, frame: maroon },
