@@ -6,6 +6,7 @@ import { coat } from '../homeFinish'
 import { parkedCar } from '../parking'
 import type { Place } from '../placePainters'
 import { hedge, shrub } from '../placeParts'
+import { strip } from '../ruralParts'
 import { column, stand, stripe } from '../yardParts'
 import {
   backWall,
@@ -278,5 +279,8 @@ function* paint(k: Kit) {
   yield* fronts(k)
 }
 
-// The cobbles and the flags cover the whole lane.
-export default { paint, ribbon: () => {} } satisfies Place
+// The cobbles and the flags cover the whole lane. The short way across its mouth is the road.
+const ribbon: Place['ribbon'] = (k, f, _, section) => {
+  if (f.id === 'w1113776311') strip(k, section, -section.half, section.half, 'asphalt:#c6c1b7', -0.009)
+}
+export default { paint, ribbon } satisfies Place
