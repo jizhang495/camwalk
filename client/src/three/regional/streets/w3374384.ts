@@ -403,7 +403,10 @@ export default {
           'L',
           {
             flatBacks: true,
-            fences: back(20, 6.5, -1.5),
+            fences: [
+              ['fence', [-1.5, 8], [-1.5, 20], 1.8, boards],
+              ['fence', [-1.5, 20], [6.5, 20], 1.8, boards],
+            ],
             bay: { shape: 'bow', base: brick, apron: pebbles },
             roof: ['gable', 'hip'],
             loft: ['box'],
@@ -412,9 +415,9 @@ export default {
             porchSize: [2.3, 0.75],
             porchFoot: 'posts',
             hood: '#e8e6de',
-            sideLight: true,
+
             paint: '#9d2f2a',
-            add: [garage(-2.4, 0, 1.4, 6.4, { paint: '#6a3029' }), behind(0.3, 6.2, 7.6, 1.5)],
+            add: [garage(-2.4, 0, 1.4, 6.4, { paint: '#6a3029' })],
             garden: 'fence',
             drive: 'front',
             paving: 'gravel',
@@ -424,7 +427,8 @@ export default {
           'w173043305',
           'R',
           {
-            fences: back(20, 7.2),
+            // The fence on the party line is here, since 37 is the costliest home of the row.
+            fences: [...back(20, 7.2), ['fence', [0, 8], [0, 20], 1.8, boards]],
             edge: 1,
             bay: { shape: 'bow', base: brick, apron: cream },
             loft: ['solar'],
