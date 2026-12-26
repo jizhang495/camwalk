@@ -97,10 +97,10 @@ const behind = (left: number, right: number, wing: Wing = outrigger) => ({
 })
 
 // North side from Holland Place to Cyprus Road, and its opposite.
-const old = 'gault:#a4966f'
-const buff = 'gault:#c2b084'
-const brown = 'gault:#94805f'
-const redBrick = 'brick:#94503c'
+const old = 'gault:#968a6c'
+const buff = 'gault:#b5a680'
+const brown = 'gault:#8c775c'
+const redBrick = 'brick:#875042'
 const sand = '#d2b88f'
 const slateHip = 'slate:#5f656b'
 /** A sash over the door and two under one head over the bay, on either side of a white pier. */
@@ -109,6 +109,8 @@ const twin: HomeOptions['upperWindows'] = [
   [0.69, 1.68, 2],
 ]
 const terrace = {
+  // Slates bedded on the gables as on the rows further east.
+  trim: verge,
   gutter: '#2c2e30',
   stackRows: 1,
   pots: 6,
@@ -136,9 +138,16 @@ const tallStone = (paint: `#${string}`, apron: Finish): HomeChange['bay'] => ({
   base: `render:${paint}`,
   apron,
 })
-// The mapped line runs 1 to 2 m north of the middle of the road here. So the low walls of 215
-// to 257 stand a little inside the drawn footway, which is then as wide as the real one.
-const near = 4.45
+// The mapped line runs 1 to 2 m north of the middle of the road here, so the back of the drawn
+// footway almost meets the nearer corner of these askew fronts. Their low walls run along it as
+// far as there is room.
+const near = 4.98
+type Spot = [u: number, v: number]
+const lowWall = (runs: [from: Spot, to: Spot][], kind: 'wall' | 'rail' = 'wall'): HomeChange => ({
+  garden: 'open',
+  plot: 0.5,
+  fences: runs.map(([from, to]) => [kind, from, to, kind === 'wall' ? 0.92 : 1.05]),
+})
 const saw = {
   ...terrace,
   footway: near,
@@ -508,13 +517,25 @@ export default {
           'w134027653',
           'L',
           {
+            ...lowWall([
+              [
+                [1.6, -1.18],
+                [3.1, -0.84],
+              ],
+              [
+                [0.09, -1.52],
+                [0.09, -0.02],
+              ],
+            ]),
             wall: buff,
             sides: 'gault:#8d7d5e',
             lintel: `render:${cream}`,
             heads: [2.5, 5.75],
             bay: lowStone(cream),
             potColour: '#9c4a35',
-            dormers: [{ at: 0.55, wide: 2.1, lights: 2, high: 1, up: 0.15, roof: 'hip', wall: 'zinc:#4d4b57' }],
+            dormers: [
+              { at: 0.55, wide: 1.75, lights: 2, high: 0.92, up: 0.15, roof: 'hip', wall: 'zinc:#4d4b57' },
+            ],
             outrigger: { side: 'left', two: 3, one: 1.5, wide: 2.9, eaves: 5, ridge: 5.9 },
           },
         ],
@@ -530,6 +551,12 @@ export default {
           'w134027647',
           'R',
           {
+            ...lowWall([
+              [
+                [0.05, -1.28],
+                [3.6, -0.47],
+              ],
+            ]),
             wall: buff,
             porch: 'round',
             heads: [2.5, 5.45],
@@ -548,7 +575,9 @@ export default {
             upperWindows: [[0.18, 0.72, 1]],
             trim: '#cfc3a6',
             stack: 'right',
-            dormers: [{ at: 0.6, wide: 1.9, lights: 2, high: 1, up: 0.15, roof: 'hip', wall: 'zinc:#4d4b57' }],
+            dormers: [
+              { at: 0.6, wide: 1.75, lights: 2, high: 0.92, up: 0.15, roof: 'hip', wall: 'zinc:#4d4b57' },
+            ],
             outrigger: { side: 'left', two: 2, one: 2.5, wide: 2.9, eaves: 4.9, ridge: 5.7 },
           },
         ],
@@ -564,6 +593,12 @@ export default {
           'w134027644',
           'R',
           {
+            ...lowWall([
+              [
+                [0.05, -1.54],
+                [3.9, -0.65],
+              ],
+            ]),
             wall: buff,
             dentil: redBrick,
             cogged: 'eaves',
@@ -595,6 +630,12 @@ export default {
           'w134027654',
           'L',
           {
+            ...lowWall([
+              [
+                [1.6, -1.04],
+                [2.9, -0.75],
+              ],
+            ]),
             wall: dark,
             dentil: 'brick:#6f4438',
             cogged: 'eaves',
@@ -623,7 +664,7 @@ export default {
           'R',
           {
             wall: dark,
-            sides: 'gault:#c4ab74',
+            sides: 'gault:#bda974',
             dentil: 'gault:#8d7f62',
             gutter: '#dcdbd4',
             heads: [2.5, 5.1],
@@ -659,8 +700,8 @@ export default {
           {
             each: {
               0: {
-                wall: 'gault:#cdb67f',
-                dentil: 'gault:#cdb67f',
+                wall: 'gault:#c3b081',
+                dentil: 'gault:#c3b081',
                 paint: '#8893a5',
                 stack: 'left',
                 roofLights: [0.25, 0.55, 0.8],
@@ -671,6 +712,12 @@ export default {
               1: {
                 wall: old,
                 dentil: old,
+                ...lowWall([
+                  [
+                    [1.6, -0.76],
+                    [2.9, -0.46],
+                  ],
+                ]),
                 paint: '#e9e8e3',
                 stack: 'right',
                 walls: { right: {} },
@@ -719,6 +766,7 @@ export default {
           'w1445747696',
           'L',
           {
+            garden: 'open',
             doorStyle: 'fan',
             sides: 'gault:#b8a883',
             loft: ['light'],
@@ -737,7 +785,7 @@ export default {
       ...terrace,
       type: 'stoneBayRow',
       edge: 4,
-      footway: near,
+      footway: 5.12,
       eaves: 6.3,
       ridge: 9.2,
       depth: 8.4,
@@ -769,6 +817,12 @@ export default {
                 outrigger: { side: 'left', two: 1.5, one: 2, wide: 2.6, eaves: 5.3, ridge: 6.4 },
               },
               1: {
+                ...lowWall([
+                  [
+                    [0.05, -1.83],
+                    [4.45, -0.62],
+                  ],
+                ]),
                 porch: 'none',
                 doorStyle: 'plank',
                 paint: '#d8bf9c',
@@ -829,7 +883,7 @@ export default {
                 wall: 'gault:#8b7552',
                 lintel: 'brick:#9a4a34',
                 porch: 'arch',
-                keystone: false,
+                ring: 'brick:#9a4a34',
                 band: 'brick:#8f4a38',
                 bandAt: [3.75],
                 bandHigh: 0.09,
@@ -841,9 +895,16 @@ export default {
                   [0.72, 0.78, 1],
                 ],
                 stack: 'left',
-                garden: 'rail',
-                paving: 'tiles',
-                outrigger: { side: 'right', two: 1, one: 3, wide: 2.4, eaves: 5, ridge: 5.6 },
+                ...lowWall(
+                  [
+                    [
+                      [0.1, -1.19],
+                      [2.5, -0.57],
+                    ],
+                  ],
+                  'rail'
+                ),
+                outrigger: { side: 'right', two: 1, one: 2, wide: 2.4, eaves: 5, ridge: 5.6 },
               },
               2: {
                 wall: 'gault:#ccb377',
@@ -851,10 +912,10 @@ export default {
                 lintel: `render:${white}`,
                 sill: white,
                 porch: 'arch',
-                keystone: true,
+                ring: `render:${white}`,
                 paint: '#e4e2da',
                 dentil: 'gault:#ccb377',
-                band: 'brick:#b5573a',
+                band: 'brick:#a25a43',
                 bandAt: [0.75, 2.95, 3.45, 4.95],
                 bandHigh: 0.1,
                 bandOn: 'front',
@@ -886,7 +947,7 @@ export default {
       stretch: [0, 0, 0, 1.4],
       cover: 'plain:#5d4a3f',
       crest: '#5d4a3f',
-      wall: 'gault:#a18e62',
+      wall: 'gault:#97876a',
       gutter: '#dcdad2',
       glazing: 'plain',
       heads: [2.35, 4.9],
@@ -896,7 +957,15 @@ export default {
         [0.2, 0.75, 1],
         [0.62, 1.3, 2],
       ],
-      bay: { shape: 'square', wide: 2.5, out: 0.45, lights: 3, paint: white, base: 'gault:#a18e62' },
+      bay: {
+        shape: 'square',
+        wide: 2.5,
+        out: 0.45,
+        lights: 3,
+        paint: white,
+        brick: `painted:${white}`,
+        base: 'gault:#97876a',
+      },
       paint: '#e3ddd0',
       doorStyle: 'half',
       hood: 'plain:#5d4a3f',
@@ -1029,6 +1098,7 @@ export default {
                 paint: '#eeede8',
                 bay: { base: brown },
                 garden: 'open',
+                drive: 'full',
                 paving: 'gravel',
                 plaque: [0.12, 2.82, 0.95, 0.24, 'SYCAMORE HOUSE'],
                 walls: { right: {} },
@@ -1108,8 +1178,8 @@ export default {
               3: {
                 lintel: 'render:#d6c8a8',
                 sill: '#d6c8a8',
-                sides: 'gault:#c6b27f',
-                quoins: 'brick:#a03f2e',
+                sides: 'gault:#b9a980',
+                quoins: 'brick:#8d4a3a',
                 bay: { ...lowStone('#d6c8a8'), top: 'flat' },
                 trim: '#33353a',
                 doorStyle: 'half',
@@ -1132,7 +1202,7 @@ export default {
       ridge: 8.5,
       depth: 8,
       wall: 'gault:#85765b',
-      sides: 'gault:#b9a679',
+      sides: 'gault:#ada07c',
       band: 'brick:#8b3f31',
       bandAt: [3.3, 4.5, 6.05],
       bandHigh: [0.1, 0.1, 0.3],
@@ -1172,8 +1242,8 @@ export default {
       ridge: 7.5,
       roof: ['gable', 'hip'],
       main: [2.3, 14.9],
-      side: [2.5, 3.6, 'lean'],
-      wall: 'brick:#a57a62',
+      side: { eaves: 2.5, ridge: 3.6, roof: 'lean', garage: true },
+      wall: 'brick:#977464',
       band: undefined,
       bandAt: [],
       cover: 'concrete:#4c4541',
@@ -1203,7 +1273,7 @@ export default {
       porch: 'round',
       keystone: true,
       wall: 'gault:#97886a',
-      sides: 'gault:#b5a273',
+      sides: 'gault:#a89a74',
       dentil: 'gault:#97886a',
       lintel: `render:${white}`,
       sill: white,
@@ -1272,7 +1342,7 @@ export default {
             each: {
               0: {
                 stack: 'left',
-                sides: 'gault:#c0ad7c',
+                sides: 'gault:#b3a47c',
                 walls: { left: {} },
                 paint: '#5b3a28',
                 add: [
@@ -1337,7 +1407,7 @@ export default {
       wall: 'plank:#51453a',
       cover: 'felt:#4a4a4b',
       homes: [
-        ['w1504751994', 'C'],
+        ['w1504751994', 'C', { edge: 3, stretch: [0.05, 0.05, 0.1, 0.1] }],
         ['w1504751995', 'C'],
         ['w1504751996', 'C'],
         ['w1504751997', 'C'],
