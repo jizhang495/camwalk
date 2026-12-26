@@ -503,6 +503,10 @@ export default {
     },
   ],
   blocks: [
+    // w131414427 ends at the middle of edge 0. In the source extract
+    // w131414438 beyond it is private and tagged as a building passage
+    // at level -1. Estimate a closed garage shutter with the communal
+    // door to one side. Leave the building solid at street level.
     [
       'w131414426',
       'gardenCourt',
@@ -518,8 +522,10 @@ export default {
           [2.9, 0.15, 'brick:#795448'],
           [6.01, 0.15, 'brick:#795448'],
         ],
-        walls: { 0: ['JwwgwwJ', 'WwwDwwW'], 2: ['WwJwJwW', 'WwwwwwW'] },
-        sizes: { W: [1.8, 1.46, 3], J: [1.74, 2.08, 2] },
+        walls: { 0: ['JwgWwwJ', 'WwDGwwW'], 2: ['WwJwJwW', 'WwwwwwW'] },
+        widths: { 0: [1, 1, 1, 1.53, 1, 1, 1] },
+        sizes: { W: [1.8, 1.46, 3], J: [1.74, 2.08, 2], G: [3.6, 2.49, 0] },
+        garageDoor: '#485155',
         gablets: [[0, 0.5, 4.84, 2.02]],
         rail: dark,
         canopy: 'slab',

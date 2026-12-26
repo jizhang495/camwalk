@@ -9,12 +9,13 @@ import type { BuildingDetail } from './types'
 // Swanke give a clear span of 19 m and soffits from 2.95 to 4.75 m.
 // https://www.aukettswanke.com/projects/radio-house/
 // The EA 2022 regional composite peak is attributed to the central plant.
-const buff = 'stock:#ccb296',
+const buff = 'stock:#ecdbb7',
   precast = 'stone:#d1c8b8',
   graphite = 'metal:#363e43',
   flashing = 'metal:#86898b',
   roof = 'metal:#a0a3a3',
-  spring = 8.75
+  spring = 8.75,
+  lobby = 6.6
 
 // Local X follows the street wall, with Z decreasing towards the river.
 // Use the same circular section for the roof sheet and both arch heads.
@@ -84,23 +85,103 @@ function lights(k: Kit, width: number, y: number, high: number, rear: boolean) {
   }
 }
 
-function reception(k: Kit, width: number, step: number) {
-  const w = width - 0.85
-  k.box(0, 4.33, 0.07, w, 8.56, 0.13, 'glass:#394958')
-  for (let i = 0; i <= 6; i++) k.box(w * (i / 6 - 0.5), 4.34, 0.18, 0.089, 8.63, 0.19, graphite)
-  for (const y of [2.85, 4.43, 6.76, 8.52]) k.box(0, y, 0.184, w, 0.088, 0.193, graphite)
-  k.at(0, step, 0.23, 0, () => glazedEntrance(k, w / 3, 2.81 - step, graphite, true))
-  k.box(0, 3.07, 0.89, w + 0.32, 0.23, 1.94, graphite)
-  k.box(0, 2.926, 0.94, w, 0.06, 1.75, precast)
-  for (const side of [-1, 1]) k.rod(side * 2.76, 3.18, 1.65, side * 2.76, 4.38, 0.25, 0.037, flashing, 6)
+// The published reception photographs show a stair and metal-clad lift
+// behind the glazing. The two flights and their landings fit within one
+// structural bay. The recess and internal dimensions are estimates.
+function lobbyStair(k: Kit, w: number, step: number) {
+  const high = 4.38,
+    half = (high - step) / 2,
+    steel = 'metal:#61696a'
+  k.box(0, step - 0.12, -lobby / 2 + 0.07, w, 0.24, lobby + 0.14, precast)
+  k.box(0, 8.61, -lobby / 2, w, 0.18, lobby, precast)
+  for (const side of [-1, 1])
+    k.box(side * (w / 2 - 0.03), 4.25, -lobby / 2, 0.06, 8.66, lobby, 'plaster:#eadfc7')
+  k.box(0, 4.24, -6.52, w, 8.72, 0.18, 'plaster:#e0d6c0')
+  k.box(1.43, 4.23, -6.16, 2.99, 8.7, 0.57, steel)
+  for (const y of [step, high]) {
+    k.box(1.43, y + 1.16, -5.854, 1.64, 2.32, 0.056, graphite)
+    for (const x of [1.08, 1.78]) k.box(x, y + 1.101, -5.82, 0.686, 2.2, 0.034, flashing)
+  }
+  k.box(2.28, step + half - 0.096, -3.2, 1.53, 0.192, 2.62, precast)
+  k.box(-2.34, high - 0.096, -3.165, 1.65, 0.192, 2.63, precast)
+  k.box(0, high - 0.096, -5.54, w, 0.192, 2.12, precast)
+  for (const dir of [1, -1]) {
+    const z = dir > 0 ? -2.56 : -3.85,
+      y = step + (dir > 0 ? 0 : half)
+    for (let i = 1; i <= 13; i++)
+      k.box(
+        dir * (((i - 0.5) * 3.04) / 13 - 1.52),
+        y + (half * i) / 13 - 0.05,
+        z,
+        3.04 / 13,
+        0.1,
+        1.27,
+        precast
+      )
+    for (const side of [-1, 1]) {
+      const rail = z + 0.57 * side
+      k.box(
+        0,
+        y + half / 2 - 0.08,
+        rail,
+        Math.hypot(half, 3.04),
+        0.18,
+        0.08,
+        steel,
+        0,
+        0,
+        dir * Math.atan2(half, 3.04)
+      )
+      k.rod(-dir * 1.52, y + 1, rail, dir * 1.52, y + half + 1, rail, 0.035, graphite, 6)
+      for (let i = 0; i <= 4; i++) {
+        const x = dir * (i - 2) * 0.76,
+          base = y + (half * i) / 4
+        k.box(x, base + 0.46, rail, 0.044, 1.09, 0.044, graphite)
+      }
+    }
+  }
+  // Low counter set to one side of the entrance.
+  k.box(-2.13, step + 0.5, -1.13, 1.69, 1, 0.65, steel)
+  k.box(-2.13, step + 1.04, -1.13, 1.82, 0.08, 0.74, precast)
+}
+
+function reception(k: Kit, w: number, step: number) {
+  lobbyStair(k, w, step)
+  const leaf = w / 6,
+    top = 8.61
+  k.box(0, (top + step) / 2, 0.076, w, top - step, 0.024, 'plateGlass:#a8c1cc')
+  for (let i = -3; i <= 3; i++) k.box(leaf * i, (top + step) / 2, 0.16, 0.087, top - step, 0.173, graphite)
+  for (const y of [step + 0.08, 2.85, 4.43, 6.76, 8.52]) k.box(0, y, 0.162, w, 0.088, 0.177, graphite)
+  k.at(0, step, 0, 0, () => {
+    k.box(0, 0.03, 0.19, 2 * leaf, 0.07, 0.42, precast)
+    k.box(0, 2.41, 0.21, 2 * leaf, 0.132, 0.14, graphite)
+    for (const side of [-1, 1]) {
+      k.box((side * leaf) / 2, 0.153, 0.213, leaf, 0.159, 0.087, flashing)
+      k.box(side * 0.19, 1.145, 0.353, 0.041, 0.824, 0.048, flashing)
+      for (const y of [0.78, 1.51]) k.box(side * 0.19, y, 0.22, 0.041, 0.047, 0.237, flashing)
+      for (let i = 0; i < 3; i++)
+        for (const y of [0.92, 1.47])
+          k.box(side * (i + 0.5) * leaf, y, 0.095, leaf - 0.146, 0.04, 0.011, '#c8d2ce')
+    }
+  })
+  k.box(0, 3.13, 0.95, w + 0.32, 0.392, 2.03, graphite)
+  k.box(0, 2.9, 1.06, w, 0.07, 1.73, precast)
+  k.sign(0, 3.13, 1.98, 3.52, 0.351, 'RADIO HOUSE', '#293136', '#f3f2e9', 0, {
+    font: 'Arial, sans-serif',
+    weight: 500,
+    tracking: 0.22,
+    height: 0.67,
+    border: false,
+  })
+  for (const side of [-1, 1]) k.rod(side * 2.76, 3.31, 1.75, side * 2.76, 4.38, 0.23, 0.037, flashing, 6)
 }
 
 const model: BuildingDetail = {
   id: 'w114406353',
   name: 'Radio House',
   aliases: ['Pye Radio Works'],
-  // The public approach follows w1014904014 from St Andrew’s Road.
-  view: [1517.65, -1142.45, 1525.8, -1139.1, 4.45],
+  // Look along the vaults to the head of w1014904014 from the far footway.
+  view: [1525.31, -1161.3, 1523.84, -1137.02, 4.51],
   eaves: 9,
   roofRise: 2.6,
   wall: buff,
@@ -118,14 +199,29 @@ const model: BuildingDetail = {
     const step = k.scope === 'building' ? 0 : walkHeight(1523.7, -1136.9) - level
     const back = k.scope === 'building' ? 0 : walkHeight(1539, -1126) - level
     k.at(c[0], 0, c[1], yawOf(c, d), () => {
-      k.box(long / 2, (spring + low - 0.05) / 2, -deep / 2, long, spring - low - 0.05, deep, buff)
+      // Leave a real recess behind the curtain wall of the reception.
+      const clear = pitch - 0.85,
+        centre = 10.5 * pitch
+      const shell = (left: number, right: number, setback: number) =>
+        k.box(
+          (left + right) / 2,
+          (spring + low - 0.05) / 2,
+          -(deep + setback) / 2,
+          right - left,
+          spring - low - 0.05,
+          deep - setback,
+          buff
+        )
+      shell(0, centre - clear / 2, 0)
+      shell(centre - clear / 2, centre + clear / 2, lobby)
+      shell(centre + clear / 2, long, 0)
       for (let i = 0; i < 16; i++) {
         const u = (i + 0.5) * pitch
         k.at(u, 0, 0, 0, () => {
           vault(k, pitch, deep, i === 7 || i === 8)
           if (i === 10) {
             // Offset entrance in the bay on the axis of the mapped path.
-            reception(k, pitch, step)
+            reception(k, clear, step)
           } else {
             lights(k, pitch - 1.64, 2.25, 2.65, false)
             lights(k, pitch - 1.64, 6.58, 3.17, false)

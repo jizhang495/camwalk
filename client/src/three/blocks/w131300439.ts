@@ -117,14 +117,14 @@ const model: BuildingDetail = {
         k.box(x, 2.107, 0.971, 0.131, 0.13, 1.717, pine, -0.53)
       }
       for (const x of [0.08, width - 0.08]) k.box(x, 1.438, 0.084, 0.099, 3.05, 0.105, frame)
-      // Stay below the kerb of w4008098. Keep the apron flush with the
-      // playing field so the walk and the visible floor follow the same grade.
+      // Slip the angled edge just under the compacted footpath w4008098.
+      // Its near side runs from (12.83, 0) to (13.68, 3.64) in this frame.
       if (k.scope !== 'building')
         terrain(k, () => {
           const y = -0.042
-          k.tri([0, y, 0], [0, y, 3.64], [13.4, y, 3.64], apron)
-          k.tri([0, y, 0], [13.4, y, 3.64], [12.55, y, 0], apron)
-          k.tri([width, y, -8.89], [width, y, 0], [12.55, y, 0], apron)
+          k.tri([0, y, 0], [0, y, 3.64], [13.89, y, 3.64], apron)
+          k.tri([0, y, 0], [13.89, y, 3.64], [13.04, y, 0], apron)
+          k.tri([width, y, -8.89], [width, y, 0], [13.04, y, 0], apron)
         })
     })
     return true
