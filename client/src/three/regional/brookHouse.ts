@@ -14,7 +14,7 @@ import {
   groundAt,
   lights,
   roofs,
-  side,
+  sidesOf,
   verge,
   white,
   type Body,
@@ -154,6 +154,7 @@ function canted(k: Kit) {
 }
 
 export function paintBrookHouse(k: Kit, site: Feature) {
+  const side = sidesOf(site)
   inFront(k, brook, () => {
     // South wing. Its gable has three windows and stands behind the flat day rooms.
     const [w0, w1] = south.u,
@@ -221,18 +222,18 @@ export function paintBrookHouse(k: Kit, site: Feature) {
         foot,
         top: [
           [w1, eave],
-          [bay.u - 2.2, eave],
-          [bay.u - 2.2, 5.85],
+          [bay.u - 2.34, eave],
+          [bay.u - 2.34, 5.72],
           [bay.u, 7.55],
-          [bay.u + 2.2, 5.85],
-          [bay.u + 2.2, eave],
+          [bay.u + 2.34, 5.72],
+          [bay.u + 2.34, eave],
           [e1, eave],
         ],
         coat: brick,
         gaps: [
           ...pairs(bays),
           upper(25.35, 0, 1.7),
-          { at: 24.9, y: 0.05, w: 1.9, h: 2.35, deep: 0.1, fit: door({ leaves: 2 }) },
+          { at: 24.9, y: 0, w: 1.9, h: 2.35, deep: 0.1, fit: door({ leaves: 2 }) },
           { ...upper(48.2, 4, 0.52), y: 4.28, h: 0.92 },
           { ...upper(54.1, 1, 0.9) },
           { ...lower(54.1, 4, 0.9) },

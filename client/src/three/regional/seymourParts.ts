@@ -181,6 +181,20 @@ export function side(
   )
 }
 
+/** Walls of one building whose doors stand on the ground outside. */
+export const sidesOf =
+  (site: Feature): typeof side =>
+  (k, face, at, span, elevation, more) => {
+    const out = (p: number): Vec2 =>
+      ({ s: [p, at - 0.35], n: [p, at + 0.35], e: [at + 0.35, p], w: [at - 0.35, p] })[face] as Vec2
+    const gaps = elevation.gaps?.map((o) => {
+      if (o.y > 0) return o
+      const y = groundAt(k, site, out(o.at)) + 0.02
+      return { ...o, y, h: o.h + o.y - y }
+    })
+    side(k, face, at, span, { ...elevation, gaps }, more)
+  }
+
 export type Eaves = { board: string; gutter: string; soffit?: string; over?: number; high?: number }
 /** Board, gutter and soffit along the edge of a roof. */
 export function eaves(
@@ -194,7 +208,7 @@ export function eaves(
   const [a, b] = ends(face, at, span)
   run(k, a, b, (w) => {
     k.box(w / 2, y - high / 2 - 0.01, -0.014, w, high, 0.028, board)
-    k.box(w / 2, y - high, -over / 2 - 0.02, w, 0.02, over, soffit)
+    k.box(w / 2, y - high + 0.02, -over / 2 - 0.02, w, 0.02, over, soffit)
     if (gutter) k.box(w / 2, y - 0.05, 0.05, w, 0.09, 0.1, gutter)
   })
 }

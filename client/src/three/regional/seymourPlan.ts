@@ -124,8 +124,12 @@ export const seymourRings: [id: string, ring: Vec2[]][] = [
   ['w134014616', placed(hospice, reissRing)],
   ['w134015966', placed(office, officeRing)],
 ]
+const healthAt = (u: number, v: number) => place(health, [u, -v])
+/** Air unit in its cage beside the dental department: middle, depth, length and height. */
+export const airUnit = { u: 6, d: 46.6, w: 0.64, long: 1.08, high: 0.98 }
 const hospiceAt = (u: number, v: number) => place(hospice, [u, -v])
 export const seymourSolids: Solid[] = [
+  solidBox('health-air-unit', healthAt, airUnit.u, -airUnit.d, airUnit.w, airUnit.long, airUnit.high),
   solidBox(
     'hospice-link',
     hospiceAt,

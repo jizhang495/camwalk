@@ -13,6 +13,7 @@ import {
   lights,
   roofs,
   side,
+  sidesOf,
   verge,
   white,
   type Body,
@@ -56,6 +57,7 @@ type More = (x: (place: number) => number, w: number) => void
 const E = 29.08,
   N = 35.07
 export function paintArthurRank(k: Kit, site: Feature) {
+  const side = sidesOf(site)
   inFront(k, hospice, () => {
     const i = inset
     const wall = (face: Side, at: number, span: Vec2, gaps: Opening[] = [], more?: More, top = eave - 0.1) =>
@@ -136,7 +138,7 @@ export function paintArthurRank(k: Kit, site: Feature) {
       { u: [0, 15.65], d: [0, N], slopes: { w: s, e: [eave, 0.58], s, n: s }, flat: [5, flat] },
       { u: [0, E], d: [0, 8.25], slopes: { w: s, e: s, s, n: s } },
       { u: [0, E], d: [26.3, N], slopes: { w: s, e: s, s, n: s } },
-      { u: [19.33, E], d: [0, N], slopes: { w: s, e: s } },
+      { u: [19.33, E], d: [0, N], slopes: { w: s, e: s, s, n: s } },
       { u: [21.13, 29.8], d: [30, 38.31], slopes: { w: s, e: s, n: s } },
       { u: [24.2, 35.42], d: [26.49, 34.95], slopes: { s, n: s } },
       { u: [21, 24.62], d: [-5.6, 4], slopes: { w: s } },
@@ -296,6 +298,7 @@ export function paintCourt(k: Kit, site: Feature) {
 }
 
 export function paintReissCentre(k: Kit, site: Feature) {
+  const side = sidesOf(site)
   inFront(k, hospice, () => {
     const i = inset,
       [w, m, e] = reiss.u,
@@ -327,6 +330,7 @@ export function paintReissCentre(k: Kit, site: Feature) {
     wall('e', e - i, [s + i, north - i], [...row(-26, -9, 5), ...upper(-26, -9, 5)], hi - 0.05, pipe(-15.9, hi))
     wall('w', m + i, [s + i, f + i], [...row(-26, -19.4, 2), ...upper(-26, -19.4, 2)], lo - 0.05)
     side(k, 'w', m + i, [f + i, north - i], { foot: 2.6, top: lo + 0.05, coat: brick })
+    side(k, 'e', m + i, [north - i, n - i], { foot, top: eave, coat: brick })
     wall(
       's',
       s + i,
@@ -383,7 +387,8 @@ export function paintReissCentre(k: Kit, site: Feature) {
 }
 
 /** Slim block of one tall storey. Gault and slate follow the old wards beside it. */
-export function paintOffice(k: Kit, _site: Feature) {
+export function paintOffice(k: Kit, site: Feature) {
+  const side = sidesOf(site)
   inFront(k, office, () => {
     const { w, d } = officeSize,
       i = inset,

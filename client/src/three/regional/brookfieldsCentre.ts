@@ -15,14 +15,14 @@ import {
   lights,
   louvres,
   roofs,
-  side,
+  sidesOf,
   white,
   type Body,
   type Eaves,
   type Opening,
   type Side,
 } from './seymourParts'
-import { health, inset } from './seymourPlan'
+import { airUnit, health, inset } from './seymourPlan'
 
 // Brookfields Health Centre: one storey of red brick under broad tiled slopes that hide a flat
 // middle. Sources and estimates are in blocks/w132833291.ts.
@@ -93,6 +93,7 @@ const lamp = (k: Kit, x: number) => {
 const blue = '#1c62b4'
 
 export function paintBrookfieldsCentre(k: Kit, site: Feature) {
+  const side = sidesOf(site)
   inFront(k, health, () => {
     const i = inset
     const wall = (
@@ -311,9 +312,10 @@ export function paintBrookfieldsCentre(k: Kit, site: Feature) {
       k.cyl(1.2, level + 1.7, -d, 0.24, 0.24, 0.12, '#8c8675', 8)
     }
     // Air unit in its cage and two tubs by the dental door.
-    const y = groundAt(k, site, [6.3, 46.6])
-    k.box(6.02, y + 0.5, -46.6, 0.62, 0.95, 1.05, '#c9c8bb')
-    for (const h of [0.2, 0.45, 0.7, 0.92]) k.box(6.34, y + h, -46.6, 0.03, 0.03, 1.1, '#aeb0aa')
+    const y = groundAt(k, site, [6.3, airUnit.d])
+    k.box(airUnit.u, y + 0.47, -airUnit.d, 0.6, 0.94, 1.02, '#c9c8bb')
+    for (const h of [0.2, 0.45, 0.7, 0.92])
+      k.box(airUnit.u + 0.31, y + h, -airUnit.d, 0.03, 0.03, 1.08, '#aeb0aa')
     for (const d of [48.7, 51.3]) {
       const g = groundAt(k, site, [6.2, d])
       k.cyl(6, g + 0.2, -d, 0.3, 0.2, 0.4, '#d9d6cc', 10)
