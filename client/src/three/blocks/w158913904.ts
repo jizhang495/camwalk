@@ -199,6 +199,7 @@ export default {
       [bend, p[7]],
       [p[3], p[8]],
       [p[2], back],
+      [[-21.9, -546.8], p[9]],
       [p[1], p[11]],
       [p[0], p[12]],
     ]
@@ -232,8 +233,8 @@ export default {
       ],
       pipes: [0.4],
     })
-    side(p[9], p[10], 5.5, {})
-    side(p[10], p[11], 5.5, {})
+    // The map has a small step here. One face across it keeps the eaves closed.
+    side(p[9], p[11], 5.5, {})
     side(p[11], p[12], 5.45, {
       windows: [
         [2.2, 2.38],

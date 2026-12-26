@@ -32,8 +32,16 @@ export const runs: Vec2[][] = [
   [between(south, shops, opening[1]), shops],
 ]
 
+/** Flags between the wall and the pavement of Bridge Street. */
+export const pavement: Vec2[] = [south, shops, [-37.5, -615.5], [-11.2, -590.3]]
+
 /** Dark hollies and clipped shrubs in the entrance court: place, width and height. */
 export const holly: [Vec2, number, number] = [[-28.7, -566.4], 4.6, 5.6]
+/** Two tall clipped masses against the garden front, on https://www.geograph.org.uk/photo/2358504 */
+export const ivy: [Vec2, number, number][] = [
+  [[-53.3, -558], 3.3, 6],
+  [[-44.4, -553.4], 2.1, 5.8],
+]
 export const bollard: Vec2 = [-21.4, -572.2]
 
 export const lodgeSolids = [
@@ -41,6 +49,7 @@ export const lodgeSolids = [
   ...piers.map((p, i) => solidPost(`lodge-pier-${i}`, p, pier.size, pier.height)),
   ...leaves.flatMap((run, i) => solidLine(`lodge-gate-${i}`, run, 0.1, leaf.height)),
   solidPost('lodge-holly', holly[0], holly[1] * 0.7, holly[2]),
+  ...ivy.map(([p, w, h], i) => solidPost(`lodge-ivy-${i}`, p, w * 0.7, h, 0.49)),
   solidPost('lodge-bollard', bollard, 0.16, 1.05),
   // The column below the balcony of 33A Bridge Street, as in blocks/w165370806.ts.
   solidPost('bridge-street-balcony-column', [-79.3, -627.8], 0.32, 5),

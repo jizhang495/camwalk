@@ -4,9 +4,21 @@ import { rigid, terrain, type Kit } from '../kit'
 import { foliage, leafyShrub } from '../plants'
 import { yawOf } from '../streetPlan'
 import { dressing } from './chapelCourtStone'
-import { bollard, court, drive, holly, lawn, leaves, pier, piers, runs, wall } from './mastersLodgePlan'
+import {
+  bollard,
+  court,
+  drive,
+  holly,
+  lawn,
+  ivy,
+  leaves,
+  pavement,
+  pier,
+  piers,
+  runs,
+  wall,
+} from './mastersLodgePlan'
 import { maufeBrick } from './maufe'
-import { paveWay } from './quaysideParts'
 import { both } from './selwynStone'
 import { along } from './wallFrame'
 
@@ -99,13 +111,11 @@ export function lodgeGrounds(k: Kit) {
   terrain(k, () => {
     ground(k, court, 0.02, gravel)
     ground(k, lawn, 0.045, grass)
+    ground(k, pavement, -0.036, 'flags:#c4bdb0')
     const { north, south } = drive
     for (let i = 1; i < north.length; i++)
       ground(k, [north[i - 1], north[i], south[i], south[i - 1]], 0.02, gravel)
   })
-  // Flags from the pavement of Bridge Street up to the wall.
-  const [first, last] = [runs[1][3], runs[2][1]]
-  along(k, last, first, (w) => paveWay(k, 0, w, 0, 'flags:#c4bdb0', 4.2))
   // Stone kerbs along the lawns.
   for (const line of [...Object.values(drive), [...lawn, lawn[0]]])
     for (let i = 1; i < line.length; i++) {
@@ -127,7 +137,8 @@ export function lodgeGrounds(k: Kit) {
     rigid(k, terrainHeight(x, z), () =>
       leafyShrub(k, [x, 0, z], w, h, foliage(color), { seed, cards: Math.round(70 + 60 * w) })
     )
-  shrub(holly[0], holly[1], holly[2], '#35502a', 3)
+  shrub(...holly, '#35502a', 3)
+  for (const [i, mass] of ivy.entries()) shrub(...mass, '#3f5a2c', 7 + i)
   const from: Vec2 = [-33.6, -564.2],
     to: Vec2 = [-71, -583.9],
     run = Math.hypot(to[0] - from[0], to[1] - from[1]),
