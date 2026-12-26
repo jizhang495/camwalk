@@ -149,7 +149,7 @@ export default {
   id: 'r546315',
   name: 'Grafton East car park',
   aliases: ['Grafton East', 'Grafton Centre car park'],
-  view: [1262, -345, 1236.6, -354, 7],
+  view: [1262, -345, 1235.2, -354.5, 7],
   mass(k, b) {
     const p = b.points,
       well = b.holes?.[0]

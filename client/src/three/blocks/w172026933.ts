@@ -69,6 +69,7 @@ function box(k: Kit, x: number, half: number, [y, Y]: Vec2) {
 function plainSide(k: Kit, w: number, base: number) {
   flat(k, 0, w, base, bands[0][0], 0, 'brick:#a08a6c')
   for (const [y, Y] of bands) flat(k, 0, w, y, Y, 0.02, panelTint)
+  flat(k, 0, w, lights[0][1], bands[1][0], 0, panelTint)
   flat(k, 0, w, 11.4, eaves + 0.1, 0, panelTint)
   for (const [y, Y] of lights) {
     const n = Math.max(1, Math.round(w / 6.6))
@@ -88,7 +89,7 @@ function plainSide(k: Kit, w: number, base: number) {
 const model: BuildingDetail = {
   id: 'w172026933',
   name: 'Sancton Wood School, Bateman Street',
-  view: [790, 938.9, 793.5, 951.2, 5],
+  view: [790, 938.9, 793.8, 952.2, 5],
   wall: panelTint,
   roof,
   eaves,
@@ -126,9 +127,10 @@ const model: BuildingDetail = {
       })
       deck(
         k,
+        // It begins behind the lowest band.
         [
-          [0, 0],
-          [w, 0],
+          [0, -0.895],
+          [w, -0.895],
           [w, -5.2],
           [0, -5.2],
         ],

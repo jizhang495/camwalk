@@ -31,6 +31,7 @@ import { montrealCeilings, montrealRings } from './montrealMewsPlan'
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import { brooksideRings } from './brooksideWalls'
+import { drawnCeilings, drawnRings } from './drawnWalls'
 import { hotelOverhead } from './eddingtonHotelPlan'
 import { marketLane } from './eddingtonMarketLane'
 import { fennersRoofs } from './fennersPassage'
@@ -662,3 +663,6 @@ for (const [id, ring] of northRings) openRings.set(id, ring)
 openRings.set(passageId, passageRing)
 overhead.push(passageCeiling)
 openRings.set(pikesCorner, pikesCornerRing)
+// Eaves, upper floors, bays and porches that the map mixes up with the walls near the ground.
+for (const [id, ring] of drawnRings) openRings.set(id, ring)
+overhead.push(...drawnCeilings)

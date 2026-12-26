@@ -626,7 +626,7 @@ function grounds(k: Kit) {
 const model: BuildingDetail = {
   id: 'w39185760',
   name: 'Fenners Building, Hughes Hall',
-  view: [955, 345, 935, 356, 6],
+  view: [955, 345, 937, 356, 6],
   wall: brick,
   roof: roofing,
   eaves: 13.7,

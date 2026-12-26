@@ -63,6 +63,20 @@ export const chapel: Vec2[] = graftonMapped
 export const north = { east: [1204.7, -377.6] as Vec2, west: [1163.4, -375.2] as Vec2 }
 /** The car park east of the centre. Its ramp is a circle where the map has seven sides. */
 export const carParkId = 'r546315'
+/** The shops below the car park in Wellington Street stand back behind columns, between two piers. */
+const eastShops: Vec2[] = [
+  [1234.75, -341.75],
+  [1232.9, -373.6],
+]
+const eastColumns: Vec2[] = [
+  [1234.42, -369.73],
+  [1234.7, -365.75],
+  [1234.9, -361.8],
+  [1235.15, -357.8],
+  [1235.4, -353.8],
+  [1235.6, -349.8],
+  [1235.87, -345.8],
+]
 export const drum = { x: 1218.05, z: -382.9, r: 11.05 }
 export function rampLine(p: Vec2[]): Vec2[] {
   const angle = ([x, z]: Vec2) => Math.atan2(z - drum.z, x - drum.x)
@@ -79,7 +93,9 @@ export function rampLine(p: Vec2[]): Vec2[] {
 const carPark = region.buildings.find((b) => b.id === carParkId)?.points ?? []
 /** Its outline as a walker meets it, or none if the map has changed. */
 export const carParkRing: Vec2[] =
-  carPark.length === 18 ? [...carPark.slice(0, 7), ...rampLine(carPark), ...carPark.slice(16)] : []
+  carPark.length === 18
+    ? [...carPark.slice(0, 5), ...eastShops, ...rampLine(carPark), ...carPark.slice(16)]
+    : []
 /** Slated hood beside the brick tower at Napier Street. */
 export const hood: Vec2[] = [
   [1146.1, -374.2],
@@ -105,7 +121,10 @@ export const graftonRing: Vec2[] = !graftonMapped
       point(2),
       ...chapel,
       ...outline.slice(6, 25),
-      ...outline.slice(27, 66),
+      ...outline.slice(27, 56),
+      [1237.35, -341.75],
+      ...eastShops,
+      ...outline.slice(58, 66),
       north.east,
       north.west,
       ...hood,
@@ -146,6 +165,9 @@ export const graftonEdges: Solid[] = !graftonMapped
   : [
       ...storeSolids(storeRing),
       ...[...square.columns, ...lane.columns].map((p, i) => solidPost('grafton-column-' + i, p, 0.62, 3.5)),
+      ...eastColumns.map((p, i) => solidPost('grafton-east-column-' + i, p, 0.65, 4)),
+      solidQuad('grafton-east-pier-north', [[1233.7, -373.7], [1235.6, -373.85], [1235.75, -371.4], [1234.3, -371.3]], 4), // prettier-ignore
+      solidQuad('grafton-east-pier-south', [[1235.6, -341.8], [1237.4, -341.9], [1237.35, -344.35], [1235.9, -344.2]], 4), // prettier-ignore
       ...flats.hoods.flatMap((s, i) =>
         [0.12, flats.hood - 0.12].map((d, j) =>
           solidPost(`grafton-hood-${i}-${j}`, flatsFrame(s + d - flatsLong / 2, flats.reach - 0.12), 0.2, 2.4)
@@ -166,6 +188,12 @@ export const graftonCeilings = [
     low: terrainHeight(...(corner as Vec2)) + 3.6,
     high: terrainHeight(...(corner as Vec2)) + 8,
   }))
+  // The car park over the columns in Wellington Street
+  .concat({
+    roof: [...eastShops, [1235.5, -373.75], [1237.35, -341.75]],
+    low: terrainHeight(...eastColumns[3]) + 3.6,
+    high: terrainHeight(...eastColumns[3]) + 8,
+  })
   // The footbridge over the lane
   .concat({
     roof: [[bridge.west, bridge.front], [bridge.east, bridge.front], [bridge.east, bridge.back], [bridge.west, bridge.back]], // prettier-ignore

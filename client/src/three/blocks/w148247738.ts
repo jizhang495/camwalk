@@ -67,7 +67,7 @@ function porch(k: Kit, { w }: Wall, base: number) {
 const model: BuildingDetail = {
   id: 'w148247738',
   name: 'Porters’ Lodge and Buttery, Churchill College',
-  view: [-918, -951, -937.5, -958, 3],
+  view: [-918, -951, -938.6, -958.4, 3],
   wall: brick,
   roof: felt,
   eaves: top,
