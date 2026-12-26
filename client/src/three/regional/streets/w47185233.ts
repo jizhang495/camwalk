@@ -12,12 +12,12 @@ import type { StreetStudy } from '../streetStudies'
 // Seen:
 // 30 and 28 at the front, 30 to 22 at the rear, and all front gardens of 30 to 24 from the air
 // (January 2026), https://www.rightmove.co.uk/properties/171409856
-// 6 to 30 at a distance, with the plain brick end wall of 6 (20 December 2017),
-// https://www.geograph.org.uk/photo/7818869, and 6 to 12 (29 March 2008),
+// 6 to 30 at a distance, with the brown end wall and garage of 6 and the hedges of 14 to 8
+// (20 December 2017), https://www.geograph.org.uk/photo/7818869, and 6 to 12 (29 March 2008),
 // https://www.geograph.org.uk/photo/743104
 //
 // Estimates: everything but size and roof of 1 to 9, of which no photograph was found, the door
-// colours and gardens of 26 to 6, back fences beyond 28, the lamps, and which places are taken by
+// colours of 26 to 6, the other gardens, back fences beyond 28, the lamps, and which places are taken by
 // cars. The survey and the photographs show cars on both sides.
 
 const boards = 'board:#ebe9e2'
@@ -60,7 +60,8 @@ const flat = {
   eaves: 5.45,
   ridge: 5.45,
   depth: 11.4,
-  wall: 'brick:#a3785c',
+  wall: 'gault:#99785c',
+  sides: 'gault:#85695a',
   cover: 'felt',
   overhang: 0.12,
   trim: '#efeee8',
@@ -181,11 +182,49 @@ export default {
     {
       ...flat,
       homes: [
-        ['w133033451', 'L', home({ paint: '#2f4a3c', walls: { left: {} }, garden: 'hedge' })],
-        ['w1127995840', 'L', home({ paint: '#e4e1d9' }, 17.48)],
+        [
+          'w133033451',
+          'L',
+          home({ paint: '#2f4a3c', walls: { left: {} }, garden: 'hedge', leaves: '#8a6a48' }),
+        ],
+        ['w1127995840', 'L', home({ paint: '#e4e1d9', garden: 'hedge' })],
         ['w133033438', 'L', home({ paint: '#3a3d3f', glazing: 'mixed' }, 17.4, -0.22)],
-        ['w1127995839', 'L', home({ paint: '#e4e1d9' }, 17.31)],
-        ['w1127995838', 'L', home({ paint: '#5b2f2c', walls: { right: {} } }, 17.26)],
+        ['w1127995839', 'L', home({ paint: '#e4e1d9', garden: 'hedge', leaves: '#94a052' })],
+        // One flat roof over a white garage door and a dark gateway, and a long store behind them (2008, 2017).
+        // The map lacks it.
+        [
+          'w1127995838',
+          'L',
+          home(
+            {
+              paint: '#5b2f2c',
+              walls: { right: {} },
+              add: [
+                {
+                  at: [5.1, 7.5, -0.8, 21.6],
+                  wing: {
+                    eaves: 2.35,
+                    wall: 'gault:#85695a',
+                    garage: true,
+                    paint: '#e8e6df',
+                    trim: '#4a453f',
+                    walls: { left: {}, right: {}, rear: {} },
+                  },
+                },
+                {
+                  at: [7.5, 9.7, -0.7, 21.6],
+                  wing: {
+                    eaves: 2.35,
+                    wall: 'plank:#46423d',
+                    trim: '#4a453f',
+                    walls: { front: {}, left: {}, right: {}, rear: {} },
+                  },
+                },
+              ],
+            },
+            17.26
+          ),
+        ],
       ],
     },
     // 1. The house runs on past the mapped end. No photograph.
