@@ -51,6 +51,8 @@ export const mouths: Record<-1 | 1, Vec2[]> = {
 }
 /** The dropped kerb before the archway of No. 35. */
 export const drives: Vec2[] = [[119.9, 122.9]]
+/** The way under it, as far as the walls on both sides. Its surface is an estimate. */
+export const archway: Vec2 = [119.75, 123.65]
 
 /** The brick table across the mouth, from one distance to another. */
 export const table: Vec2 = [11.2, 14.6]

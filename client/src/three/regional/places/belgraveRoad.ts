@@ -4,7 +4,7 @@ import type { Place } from '../placePainters'
 import { strip } from '../ruralParts'
 import { kerbAt } from '../sturtonEdges'
 import { kerbMarks, kerbOf } from '../sturtonKerb'
-import { bays, drives, kerbs, lines, mouths, table } from './plans/belgraveRoad'
+import { archway, bays, drives, kerbs, lines, mouths, table } from './plans/belgraveRoad'
 
 // The road, the kerbs and both pavements of Belgrave Road, with its yellow lines and bays.
 const [edges] = Object.values(kerbs)
@@ -24,12 +24,18 @@ function brickTable(k: Parameters<Ribbon>[0], section: Parameters<Ribbon>[3]) {
     strip(k, section, [u - 0.36, u], [u + 0.36, u], 'marking:#dcdad2', -0.002, t(from - 1.4), t(from - 0.2))
   }
 }
+/** Tarmac under the archway of No. 35, from the forecourt to the back wall. It ends below the walls beside it. */
+function archWay(k: Parameters<Ribbon>[0], section: Parameters<Ribbon>[3]) {
+  const [from, to] = archway
+  strip(k, section, -13.7, -6.85, 'asphalt:#8f8c88', 0.012, from / section.d, to / section.d)
+}
 
 export default {
   ribbon(k, f, index, section) {
     if (!index) {
       kerbMarks(k, f.id, edges, lines, bays, sides)
       brickTable(k, section)
+      archWay(k, section)
     }
     kerbside(k, f, index, section, -1, sides[-1])
     kerbside(k, f, index, section, 1, sides[1])
