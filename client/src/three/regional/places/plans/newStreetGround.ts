@@ -37,12 +37,21 @@ const park = (s: number): Vec2 => offset(york, s, -5.7)
 export const roundabout: Vec2 = [1452.5, -369.1]
 /** Blue signs of the roundabout, each with the direction it faces. */
 export const signs: [at: Vec2, faces: Vec2][] = [
-  [[1458.4, -375.8], [1475, -379]],
-  [[1448.6, -360.9], [1440, -364]],
+  [
+    [1458.4, -375.8],
+    [1475, -379],
+  ],
+  [
+    [1448.6, -360.9],
+    [1440, -364],
+  ],
 ]
 
 /** Metres along the front of the car sales office from the south, then out from it. */
-const sales = (u: number, out: number): Vec2 => [1367 + 0.8025 * u - 0.597 * out, -388.7 - 0.597 * u - 0.8025 * out]
+const sales = (u: number, out: number): Vec2 => [
+  1367 + 0.8025 * u - 0.597 * out,
+  -388.7 - 0.597 * u - 0.8025 * out,
+]
 const forSale: Vehicle[] = (
   [
     [2.9, 0],
@@ -54,6 +63,7 @@ const forSale: Vehicle[] = (
 
 // By the university west of its passage: https://www.geograph.org.uk/photo/5708583 (16 March 2018), and on
 // both sides beyond the roundabout: https://www.geograph.org.uk/photo/4844927 (17 October 2015).
+// Those on the left stand between the garden gates.
 const kerbside: Vehicle[] = (
   [
     [63, 1.92, 2],
@@ -62,9 +72,9 @@ const kerbside: Vehicle[] = (
     [183.4, 1.93, 1],
     [202.4, 1.92, 5],
     [208.5, 1.93, 0],
-    [195.4, -1.92, 2],
-    [201.5, -1.93, 3],
-    [213.9, -1.92, 4],
+    [192.4, -1.92, 2],
+    [202.4, -1.93, 3],
+    [212.6, -1.92, 4],
   ] as [number, number, number][]
 ).map(([s, r, paint]) => parked(on(s, r), on(s - Math.sign(r), r), paint, 1 - (paint % 3) * 0.058))
 
@@ -138,8 +148,9 @@ export const pole: Vec2 = [1361.6, -284]
 export const bollards: Vec2[] = [10, 13.5, 21, 26].map((s) => on(s, 4.8))
 
 const solid = guards(yard)
-const bushes = (yard.shrubs ?? []).flatMap(([x, z, size], i): NonNullable<PlacePlan['solids']> =>
-  size < 1.2 ? [] : [['bush-' + i, plot([x, z], 0.4, 0.8 * size, 0.8 * size), 0.95 * size]]
+const bushes = (yard.shrubs ?? []).flatMap(
+  ([x, z, size], i): NonNullable<PlacePlan['solids']> =>
+    size < 1.2 ? [] : [['bush-' + i, plot([x, z], 0.4, 0.8 * size, 0.8 * size), 0.95 * size]]
 )
 
 export default {
@@ -180,7 +191,11 @@ export default {
   solids: [
     ...solid.solids,
     ...bushes,
-    ...barberries.map((at, i): [string, ReturnType<typeof post>, number] => ['barberry-' + i, post(at, 1), 0.95]),
+    ...barberries.map((at, i): [string, ReturnType<typeof post>, number] => [
+      'barberry-' + i,
+      post(at, 1),
+      0.95,
+    ]),
     ['pole', post(pole, 0.24), 6],
     ...bollards.map((at, i): [string, ReturnType<typeof post>, number] => ['bollard-' + i, post(at, 0.14), 1]),
     ...signs.map(([at], i): [string, ReturnType<typeof post>, number] => ['sign-' + i, post(at, 0.1), 2.5]),

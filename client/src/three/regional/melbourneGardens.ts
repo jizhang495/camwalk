@@ -23,6 +23,8 @@ const edges: NonNullable<Yard['edges']> = [],
 
 /** Middle of the footpath, measured out from the row. */
 export const pathAt = (s: number) => 7.82 - 0.00966 * s
+/** Paving beside the path lies just under the edge of its slabs, where feet stay on the ground. */
+const beside = -0.02
 /** Half the width of its slabs. */
 export const pathHalf = 1.5
 /** Garden walls stand just clear of the slabs. */
@@ -96,6 +98,7 @@ houses.forEach(({ no, l, r, door }, i) => {
       rowAt(d - 0.52, front(d) + 0.2),
     ],
     finish: 'flags:#bcb5a7',
+    y: beside,
   })
   // Low wall between neighbours.
   if (i)
@@ -271,6 +274,7 @@ paving.push({
     ] as Vec2[]
   ).map(([u, v]) => collegeAt(u, v)),
   finish: 'asphalt:#a5a3a0',
+  y: beside,
 })
 // Tarmac round the front and the north end of the block, up to the slabs of the path.
 paving.push({
@@ -286,6 +290,7 @@ paving.push({
     ] as Vec2[]
   ).map(([u, v]) => blockRailAt(u, v)),
   finish: 'asphalt:#a5a3a0',
+  y: beside,
 })
 /** Cars seen beside the hall in 2018. Their places are estimates. */
 const cars = [18.4, 21.1, 23.8, 29.2].map((v, i) =>
