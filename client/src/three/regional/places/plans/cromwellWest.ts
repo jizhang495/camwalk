@@ -1,3 +1,4 @@
+import type { Vec2 } from '../../../../geo'
 import { bushSolids, storeSolids, type Store } from '../../cromwellStoresPlan'
 import type { PlacePlan } from '../../places'
 import { guards, type Yard } from '../../yardPlan'
@@ -14,6 +15,41 @@ import { guards, type Yard } from '../../yardPlan'
 // Doors, colours and the boards behind 77 to 83B are estimates.
 const lane = -1.88,
   street = 1.21
+/**
+ * The way from Cromwell Road to Clara Rackham Street, w102777189, between 53 and 55. That photograph shows tarmac
+ * up to the hedge of 53 and a strip of blocks in it, 20 by 3.2 m. The road there runs 3 m nearer to 53 than the mapped
+ * line, with planting and parked cars under that line. The line stays open here, so those are left out.
+ */
+const line: [from: Vec2, to: Vec2] = [
+    [1996.5, 133.7],
+    [1938.8, 110.4],
+  ],
+  long = Math.hypot(line[1][0] - line[0][0], line[1][1] - line[0][1])
+/** Metres along that way and to its right, which is the north side. */
+const beside = (along: number, off: number): Vec2 => {
+  const [x, z] = [(line[1][0] - line[0][0]) / long, (line[1][1] - line[0][1]) / long]
+  return [line[0][0] + x * along - z * off, line[0][1] + z * along + x * off]
+}
+export const tarmac = [
+    [3, -1.7],
+    [3, -5.4],
+    [20, -5.8],
+    [22.5, -6.6],
+    [41.6, -6.6],
+    [41.6, -1.7],
+  ].map(([a, b]) => beside(a, b)),
+  strip = [
+    [15, -1.4],
+    [15, -4.6],
+    [35, -4.6],
+    [35, -1.4],
+  ].map(([a, b]) => beside(a, b)),
+  kerb = [
+    [3, -4.75],
+    [3, -4.88],
+    [41.6, -4.88],
+    [41.6, -4.75],
+  ].map(([a, b]) => beside(a, b))
 export const stores: Store[] = [
   // 49, across the foot of the garden, and the one at the lane beside it
   {
@@ -101,6 +137,7 @@ export const yard: Yard = {
 
 export default {
   bounds: [1946, 23, 2015, 195],
+  ways: ['w102777189'],
   trees: [
     [1986, 86.4, 11, 3.6],
     [1980.6, 79, 11, 3.4],

@@ -1,9 +1,12 @@
 import { rigid, type Kit } from '../../kit'
 import { paintStores } from '../cromwellStores'
+import { blocks } from '../claraFronts'
+import { road } from '../kerbside'
 import type { Place } from '../placePainters'
-import { houseDoor } from '../placeParts'
+import { houseDoor, pave } from '../placeParts'
+import { strip as band } from '../ruralParts'
 import { paintYard } from '../yardParts'
-import { stores, yard } from './plans/cromwellWest'
+import { kerb, stores, strip, tarmac, yard } from './plans/cromwellWest'
 
 /**
  * The front door of 83 in the strip of its end wall beside the step to 83A: white with a glazed upper half,
@@ -39,7 +42,12 @@ function sideDoor(k: Kit) {
 
 // Stores, sheds, boards and shrubs behind the odd side of Cromwell Road. The plan names the sources.
 export default {
+  ribbon: (k, _, __, section) => band(k, section, -section.half, section.half, road, -0.009),
   *paint(k) {
+    pave(k, tarmac, -0.012, road)
+    pave(k, strip, -0.004, blocks)
+    pave(k, kerb, -0.006, 'pavement:#a49b8e')
+    yield
     yield* paintYard(k, yard)
     yield* paintStores(k, stores)
     sideDoor(k)
