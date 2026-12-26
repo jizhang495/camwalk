@@ -87,9 +87,11 @@ function doorway(k: Kit, x: number, y: number, fan: boolean) {
     white
   )
   for (const s of [-1, 1]) {
+    // Continue the stone step under the wider pilaster bases.
+    k.box(x + s * 0.7, y - 0.05, 0.22, 0.25, 0.16, 0.5, 'stone:#bdb5a6')
     const u = x + s * 0.63
     k.box(u, y + 1.33, 0.084, 0.23, 2.68, 0.18, white)
-    for (const h of [0.12, 2.1, 2.68]) k.box(u, y + h, 0.1, 0.32, 0.115, 0.24, white)
+    for (const h of [0.085, 2.1, 2.68]) k.box(u, y + h, 0.1, 0.32, 0.115, 0.24, white)
     k.box(x + s * 0.44, y + 2.98, 0.075, 1.055, 0.13, 0.36, white, 0, 0, -s * 0.49)
     k.box(x + s * 0.44, y + 3.06, 0.075, 1.085, 0.045, 0.39, lead, 0, 0, -s * 0.49)
   }

@@ -128,7 +128,11 @@ export default {
         ['w190746506', 'L', { plot: 3.62 }],
         // Three mapped levels but only 5.4 m to the eaves. Show the
         // uppermost rooms in the slope above the parking.
-        ['w155192048', 'L', { edge: 0, road: 'w1460179585', eaves: 5.4, depth: 5.9, loft: ['lights'] }],
+        [
+          'w155192048',
+          'L',
+          { edge: 0, road: 'w1460179585', plot: 2.55, eaves: 5.4, depth: 5.9, loft: ['lights'] },
+        ],
       ],
     },
   ],
@@ -226,6 +230,19 @@ export default {
         wall: honey,
         cover: roof,
         walls: { 0: ['LLG'], 3: ['s'] },
+        // Turn past the end house into the parking lane w1460179585.
+        paths: [
+          [
+            [7.125, -0.02],
+            [7.125, -5.47],
+            [12.82, -5.47],
+          ],
+          [
+            [8.475, -0.02],
+            [8.475, -4.12],
+            [12.82, -4.12],
+          ],
+        ],
         usual: ['.'],
       },
     ],
@@ -240,6 +257,16 @@ export default {
         wall: honey,
         cover: roof,
         walls: { 1: ['LG'] },
+        paths: [
+          [
+            [2.555, -0.02],
+            [2.555, -2.79],
+          ],
+          [
+            [3.905, -0.02],
+            [3.905, -2.77],
+          ],
+        ],
         usual: ['.'],
       },
     ],

@@ -165,6 +165,18 @@ export default {
         walls: { 3: ['GT'], 0: ['s'] },
         widths: { 3: [3.12, 1.85] },
         sizes: { T: [1.51, 2.44, 0] },
+        // Two 1.35 m strips meet the back of the Yeoman Drive
+        // pavement, clear of the parallel walk through the arch.
+        paths: [
+          [
+            [0.885, -0.02],
+            [0.885, -5.93],
+          ],
+          [
+            [2.235, -0.02],
+            [2.235, -5.91],
+          ],
+        ],
       },
     ],
     [
