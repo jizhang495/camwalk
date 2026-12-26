@@ -144,3 +144,10 @@ export function tent(k: Kit, x: number, half: number, out: number, low: number, 
 
 /** Sash with one bar down the middle of each half, as put into some of these houses later. */
 export const plainSash = (k: Kit, o: Opening, seed = 0) => sash(k, o, seed, 2, 1)
+
+/** Course of bricks on end across a front, over an opening or under a gutter. */
+export function soldiers(k: Kit, l: number, r: number, y: number, { h = 0.215, step = 0.076, z = 0.002, tints = ['matte:#c98f60', 'matte:#bd8256'], joint = 'matte:#b48a62' } = {}) {
+  k.box((l + r) / 2, y + h / 2, z, r - l, h, 0.012, joint)
+  const n = Math.max(1, Math.round((r - l) / step))
+  for (let i = 0; i < n; i++) k.box(l + ((i + 0.5) * (r - l)) / n, y + h / 2, z + 0.004, (r - l) / n - 0.012, h - 0.012, 0.014, tints[(i * 7) % 3 ? 0 : 1]) // prettier-ignore
+}

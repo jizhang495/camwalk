@@ -657,7 +657,9 @@ function seventyOne(k: Kit, base: number, grade: Grade) {
 
 export function maidsEastRow(k: Kit, site: Feature) {
   onLine(k, site, rows.east.a, rows.east.b, (base, grade) => {
-    for (const h of east) town(k, h, base, grade)
+    // The west wall of No 55 has its door, so it is drawn below as far as the eaves.
+    const wall = grade(east[0].w / 2, 0.4) + 7.59
+    for (const h of east) town(k, h === east[0] ? { ...h, ends: [wall, 6] } : h, base, grade)
     seventyOne(k, base, grade)
     // The gable of No 55 on Brunswick Terrace: a white door in a round head and two stair windows over it.
     const h = east[0],
@@ -665,8 +667,7 @@ export function maidsEastRow(k: Kit, site: Feature) {
       deep = h.deep,
       x = deep - 5.2,
       foot = grade(-0.4, -5.2) + 0.46
-    const line = h.section.map(([d, v]): [number, number] => [deep - d, g + v - 0.04]).reverse()
-    // Brick up to the eaves with the door in it, then the triangle.
+    // Brick up to the eaves with the door in it. The house draws the triangle above.
     const E = g + 7.6
     brick(k, [0, -deep], [0, 0], base, E, sooty, [doorway(x, foot)], (o) => {
       archedDoor(k, o, sooty, { tint: '#e6e4dc', jambs: true })
@@ -675,7 +676,6 @@ export function maidsEastRow(k: Kit, site: Feature) {
       k.rod(o.x - 0.62, o.sill + 0.95, 0.05, o.x - 0.62, o.sill + 0.66, 0.52, 0.02, white, 6)
       k.rod(o.x - 0.62, o.sill + 0.66, 0.52, o.x - 0.62, o.sill - 0.24, 0.52, 0.02, white, 6)
     })
-    gable(k, [0, -deep], [0, 0], E - 0.01, [[0, E], ...line.slice(1, -1), [deep, E]], sooty)
     k.at(0, 0, -5.2, -Math.PI / 2, () => {
       stairWindow(k, 0, g + 4.35, 0.98, 2.5)
       stairWindow(k, 0, g + 7.55, 0.9, 1.9)

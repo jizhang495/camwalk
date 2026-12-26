@@ -1,0 +1,14 @@
+{
+ "frontages": [
+  {
+   "name": "Building behind Maids Causeway",
+   "address": "Behind 59 to 67 Maids Causeway, Cambridge",
+   "source": "https://environment.data.gov.uk/survey",
+   "windows": "No photograph was found. The outline comes from the map, and eaves and ridge from the 2022 height survey of the Environment Agency, about 0.3 m either way."
+  }
+ ],
+ "issues": [
+  "Its use is not known. It is drawn as a coach house, with all doors, windows and finishes as estimates."
+ ],
+ "lastVerified": "2026-12-26"
+}
