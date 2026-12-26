@@ -4,7 +4,7 @@ import { region } from '../../geo/region'
 import { foundationLevel } from '../foundations'
 import { length, yawOf } from '../roadPlan'
 import { plot, type Floor } from './placeFloors'
-import { frameAt } from './solidSpans'
+import { frameAt, frameOf } from './solidSpans'
 
 // Memorial Court of Clare College as walkers and routes meet it: the way through
 // the memorial arch, the passage below the Ashby Court range, the cheeks of the
@@ -47,11 +47,27 @@ export const arch = {
   leaf: { w: 1, back: 0.52 },
   open: 1.2,
 }
-/** Distance of the three-storey part from the arch to its ends. */
-export const tall = 27.3
+/** Distance of the three-storey part from the arch to its ends, and to the middle of its door and centrepiece. */
+export const tall = 27.3,
+  centreBay = 16.1
+/** Piers beside the doors to the court: metres from the middle, width and front. */
+export const porchPier = { x: 1.75, w: 0.76, front: 0.41 }
+/** Sill of the centrepieces towards the gardens. */
+export const centreSill = { w: 2.02, front: 0.43 }
 
 /** Passage below the Ashby Court range, in line with the mapped paths on both sides. */
-export const ashbyPassage = { x: -556.9, half: 0.64 }
+export const ashbyPassage = { x: -556.9, half: 0.64, head: 2.55 }
+/** The two doors of that range towards the great court. Each stands in a bay of this half width and depth. */
+export const ashbyDoors = [-547.5, -569]
+export const doorBay = { half: 2.85, out: 0.32 }
+/** Stone feet of the two columns on the end of a pavilion: metres from its middle, width and front. */
+export const columnBase = { x: 1.28, w: 0.72, front: 0.37 }
+/** The ends that carry them. */
+const columnEnds = [
+  [ashbyRing, 11],
+  [southRing, 1],
+  [southRing, 5],
+] satisfies [Vec2[], number][]
 
 type Open = { solid: Vec2[][]; ceilings: Vec2[][]; walks: Vec2[][] }
 /**
@@ -222,6 +238,128 @@ const box = (at: (u: number, v: number) => Vec2, u: number, v: number, w: number
   at(u + w / 2, v + d / 2),
   at(u - w / 2, v + d / 2),
 ]
+
+/**
+ * Beds along the walls of the great court and of Thirkill Court. Each runs from left to right
+ * as seen from the wall, with its depth, the gaps for doors and paths, and the height of its shrubs.
+ */
+export const courtBeds: { line: [Vec2, Vec2]; deep: number; open: Vec2[]; tall?: number }[] = [
+  // Great court, clear of its doors and paths.
+  {
+    line: [
+      [-501.6, -85.9],
+      [-532.4, -85.9],
+    ],
+    deep: 1.9,
+    open: [[13.8, 17]],
+  },
+  {
+    line: [
+      [-498.1, -117.3],
+      [-497.5, -91.6],
+    ],
+    deep: 1.75,
+    open: [[8.6, 12.2]],
+  },
+  {
+    line: [
+      [-498.6, -152.6],
+      [-498.3, -129.4],
+    ],
+    deep: 1.75,
+    open: [[11.7, 15.3]],
+    tall: 1.05,
+  },
+  // Thirkill Court, both sides of the memorial door, and the front of the south range.
+  {
+    line: [
+      [-574.3, -73.8],
+      [-574.3, -84.9],
+    ],
+    deep: 1.2,
+    open: [[5.9, 9.4]],
+    tall: 0.95,
+  },
+  {
+    line: [
+      [-540.4, -62.9],
+      [-569.4, -62.9],
+    ],
+    deep: 1.1,
+    open: [
+      [4, 7.4],
+      [23.6, 27],
+    ],
+  },
+]
+/** A point s metres along a bed and r metres out from the wall, and the stretches between its gaps. */
+export function bedRuns({ line: [a, b], open }: (typeof courtBeds)[number]) {
+  const long = length(a, b),
+    [ux, uz] = [(b[0] - a[0]) / long, (b[1] - a[1]) / long]
+  const at = (s: number, r: number): Vec2 => [a[0] + ux * s - uz * r, a[1] + uz * s + ux * r]
+  const starts = [0, ...open.map(([, to]) => to)],
+    ends = [...open.map(([from]) => from), long]
+  return { at, runs: starts.map((from, i): Vec2 => [from, ends[i]]).filter(([from, to]) => to - from > 0.4) }
+}
+
+/** What stands before the walls of the ranges at the height of a body. */
+const wallFeet: [name: string, outline: Quad, height: number][] = (() => {
+  const share = (a: Vec2, b: Vec2) => ((axis - a[1]) / (b[1] - a[1])) * length(a, b)
+  const sides = [-1, 1]
+  const { half, out } = doorBay,
+    p = ashbyRing,
+    north = p.length === 18 ? frameAt(p[15], yawOf(p[15], p[17])) : undefined
+  const garden = frameAt(se, yawOf(se, ne)),
+    court = frameAt(nw, yawOf(nw, sw))
+  return [
+    ...sides.flatMap((s): [string, Quad, number][] => [
+      [
+        'sill-' + s,
+        box(garden, share(se, ne) + s * centreBay, centreSill.front / 2, centreSill.w, centreSill.front),
+        1.6,
+      ],
+      ...sides.map((t): [string, Quad, number] => [
+        `pier-${s}-${t}`,
+        box(
+          court,
+          share(nw, sw) + s * centreBay + t * porchPier.x,
+          porchPier.front / 2,
+          porchPier.w,
+          porchPier.front
+        ),
+        5,
+      ]),
+    ]),
+    // The bay of a door in the Ashby Court range, on both sides of the opening.
+    ...(north
+      ? ashbyDoors.flatMap((x, i) =>
+          sides.map((t): [string, Quad, number] => {
+            const [from, to] = [1.2, half + 0.1]
+            return [
+              `bay-${i}-${t}`,
+              box(north, p[15][0] - x + (t * (from + to)) / 2, (out + 0.17) / 2, to - from, out + 0.17),
+              5,
+            ]
+          })
+        )
+      : []),
+    ...columnEnds.flatMap(([ring, i], n) =>
+      ring[i + 1]
+        ? sides.map((s): [string, Quad, number] => [
+            `column-${n}-${s}`,
+            box(
+              frameOf(ring[i], ring[i + 1]),
+              s * columnBase.x,
+              columnBase.front / 2,
+              columnBase.w,
+              columnBase.front
+            ),
+            5,
+          ])
+        : []
+    ),
+  ]
+})()
 /** Everything in the courts that stops a walker, for the plan in places/. */
 export const memorialSolids: [name: string, outline: Quad, height: number][] = [
   // Both parts of the west range beside the door of Thirkill Court, beyond the outline.
@@ -263,4 +401,15 @@ export const memorialSolids: [name: string, outline: Quad, height: number][] = [
     4,
   ]),
   ['double-helix', box(frameAt(helix.at, helix.yaw), 0, 0, 2.5, 1), 3],
+  ...wallFeet,
+  // The thick part of the shrubs. Leaves and the grasses along the edge give way.
+  ...courtBeds.flatMap((bed, i) => {
+    const { at, runs } = bedRuns(bed),
+      deep = 0.7 * bed.deep
+    return runs.map(([from, to], j): [string, Quad, number] => [
+      `bed-${i}-${j}`,
+      [at(from + 0.1, 0), at(to - 0.1, 0), at(to - 0.1, deep), at(from + 0.1, deep)],
+      1.1,
+    ])
+  }),
 ]

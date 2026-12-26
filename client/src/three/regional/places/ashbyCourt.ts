@@ -6,7 +6,8 @@ import { courtSeats, courtTubs, courtWalls, onForbes } from '../ashbyPlan'
 import { scott as brick, worn } from '../forbesParts'
 import type { Place } from '../placePainters'
 import { along, gardenWall, pave, shrub } from '../placeParts'
-import { apron, beds, corners, lawn } from './plans/ashbyCourt'
+import { shrubSize, type Plant } from '../ashbyPlanting'
+import { apron, beds, corners, lawn, planted } from './plans/ashbyCourt'
 
 // Ashby Court, between the gate to the University Library and the Forbes Mellon
 // Library. The lawn, beds and paths follow the map. Finishes and planting:
@@ -52,69 +53,37 @@ function edging(k: Kit, ring: Vec2[], open: number[] = []) {
   })
 }
 
-const inside = ([x, z]: Vec2, ring: Vec2[]) => {
-  let odd = false
-  ring.forEach(([a, b], i) => {
-    const [c, d] = ring[(i + 1) % ring.length]
-    if (b > z !== d > z && x < a + ((z - b) / (d - b)) * (c - a)) odd = !odd
-  })
-  return odd
-}
-const toEdge = ([x, z]: Vec2, ring: Vec2[]) =>
-  Math.min(
-    ...ring.map(([a, b], i) => {
-      const [c, d] = ring[(i + 1) % ring.length],
-        [u, v] = [c - a, d - b]
-      const t = Math.min(1, Math.max(0, ((x - a) * u + (z - b) * v) / (u * u + v * v)))
-      return Math.hypot(x - a - t * u, z - b - t * v)
-    })
-  )
-
 const greens = ['#5e7a42', '#6d8a4c', '#52703c', '#748a50', '#61793f']
 /** Fine grasses at the front, lavender between them and shrubs behind. */
-function* planting(k: Kit, ring: Vec2[], seed: number, clear: (p: Vec2) => boolean, step = 0.92) {
-  const xs = ring.map(([x]) => x),
-    zs = ring.map(([, z]) => z)
-  const [l, b] = [Math.min(...xs), Math.min(...zs)]
-  const [across, down] = [Math.max(...xs) - l, Math.max(...zs) - b].map((d) => Math.ceil(d / step))
-  for (let i = 0; i < across; i++) {
-    for (let j = 0; j < down; j++) {
-      const n = i * 31 + j * 17 + seed,
-        chance = (t: number) => (Math.sin(n * 12.9898 + t * 78.233) * 43758.5453) % 1,
-        unit = (t: number) => Math.abs(chance(t))
-      const p: Vec2 = [
-        l + (i + 0.5 + (j % 2) * 0.4 + (unit(1) - 0.5) * 0.45) * step,
-        b + (j + 0.5 + (unit(2) - 0.5) * 0.45) * step,
-      ]
-      const gap = inside(p, ring) ? toEdge(p, ring) : 0
-      if (gap < 0.3 || !clear(p)) continue
-      // Groups of the same plant run across two or three places.
-      const kind = Math.abs(Math.sin((i >> 1) * 5.1 + (j >> 1) * 9.7 + seed * 1.7))
-      const at = k.ground(...p)
-      if (gap < 0.75 && kind < 0.36)
-        rigid(k, at, () =>
+function* planting(k: Kit, rows: Plant[][]) {
+  for (const row of rows) {
+    for (const plant of row) {
+      const { at: p, kind, n, unit } = plant,
+        level = k.ground(...p)
+      if (kind === 'fine')
+        rigid(k, level, () =>
           clump(k, [p[0], -0.02, p[1]], 0.62 + 0.2 * unit(3), 0.7, '#9aa85a', {
             seed: n,
             cards: 14,
             light: 1.1,
           })
         )
-      else if (kind > 0.36 && kind < 0.47)
-        rigid(k, at, () =>
+      else if (kind === 'lavender')
+        rigid(k, level, () =>
           clump(k, [p[0], -0.02, p[1]], 0.55 + 0.14 * unit(3), 0.75, '#8b8e9c', {
             seed: n,
             cards: 16,
             spikes: true,
           })
         )
-      else if (kind < 0.24 || (kind > 0.5 && kind < 0.62))
-        rigid(k, at, () =>
+      else if (kind === 'tall')
+        rigid(k, level, () =>
           clump(k, [p[0], -0.02, p[1]], 0.95 + 0.4 * unit(3), 1.05, unit(4) > 0.5 ? '#a9a878' : '#93a266', {
             seed: n,
             cards: 20,
           })
         )
-      else shrub(k, ...p, Math.min(1.25, 0.5 + gap * 0.42 + unit(3) * 0.3), greens[n % greens.length])
+      else shrub(k, ...p, shrubSize(plant), greens[n % greens.length])
     }
     yield
   }
@@ -227,12 +196,7 @@ function* paint(k: Kit) {
     pave(k, [onForbes(x, z), onForbes(X, z), onForbes(X, Z), onForbes(x, Z)], -0.006, 'flags:#fff3de')
   yield
 
-  // Seats stand on small pads, and the maple needs room for its trunk.
-  const clear = (p: Vec2) =>
-    courtSeats.every(([at]) => length(p, at) > 1.35) && length(p, [-565.9, -135.2]) > 0.7
-  let seed = 3
-  for (const ring of [...Object.values(beds), ...Object.values(corners)])
-    yield* planting(k, ring, (seed += 11), clear)
+  for (const rows of planted) yield* planting(k, rows)
 
   for (const { line, height } of courtWalls) {
     gardenWall(k, line, height, brick, worn, 0.32)

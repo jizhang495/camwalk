@@ -247,24 +247,6 @@ export function oversail(
       else quad(k, at(p[i], y), at(p[j], y), at(q[j], v), at(q[i], v), finish)
     }
   })
-  // Close the cut ends.
-  let at0 = 0
-  ring.forEach(([, , out], i) => {
-    const before = ring[(i + n - 1) % n][2]
-    const count =
-      Math.abs(normal((i + n - 1) % n)[0] * normal(i)[1] - normal((i + n - 1) % n)[1] * normal(i)[0]) < 0.05
-        ? 2
-        : 1
-    if (!out !== !before)
-      for (let r = 2; r < rings.length; r++)
-        k.tri(
-          at(rings[0][0][at0], soffit),
-          at(rings[r - 1][0][at0], rings[r - 1][1]),
-          at(rings[r][0][at0], rings[r][1]),
-          rim
-        )
-    at0 += count
-  })
   level(rings[4][0], top, cover, !!opening)
   oval.forEach((p, i) => {
     const q = oval[(i + 1) % oval.length]

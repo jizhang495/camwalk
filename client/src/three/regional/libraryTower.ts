@@ -22,7 +22,7 @@ import {
   wall,
   weathered,
 } from './universityLibraryParts'
-import { depth, front, porchBlock } from './libraryPlan'
+import { depth, doorway, front, porchBlock } from './libraryPlan'
 import type { P3 } from './placeParts'
 
 // The tower and the entrance of the University Library, drawn in the frame of
@@ -86,7 +86,7 @@ function rustication(k: Kit, [from, to]: Vec2, z: number, face: number, shift = 
   })
 }
 
-const arch = { r: 2.33, ring: 2.62, spring: 6.03, back: -0.62 }
+const arch = { r: doorway.half, ring: 2.62, spring: 6.03, back: -doorway.screen }
 
 /** Visible length of a line behind the arch, above a given height. */
 function clip([x, y]: Vec2, [dx, dy]: Vec2, low: number): [Vec2, Vec2] | undefined {
@@ -139,7 +139,7 @@ function screen(k: Kit, foot: number) {
 
   // Doorcase, side lights with carved panels above, and the lantern.
   const w = 1.275,
-    door = 0.9,
+    door = doorway.door,
     head = foot + 2.25
   for (const s of both) {
     const mid = (s * (w + r)) / 2,
@@ -219,7 +219,7 @@ function screen(k: Kit, foot: number) {
   k.cyl(0, 5.24, back + 0.26, 0.012, 0.05, 0.36, bronze, 6)
 
   // The lobby is dark behind the open bronze doors.
-  flat(k, [-door, door], [foot, head], back - 1, 'glass:#1d2524')
+  flat(k, [-door, door], [foot, head], 0.01 - doorway.inner, 'glass:#1d2524')
   k.box(0, head + 0.02, back - 0.5, 1.8, 0.05, 1, dark)
   k.box(0, foot + 1.1, back - 0.97, 0.09, 2.2, 0.05, 'enamel:#55483a')
   for (const s of both) {
@@ -292,7 +292,7 @@ function archStones(k: Kit, foot: number) {
 /** The two stone blocks that stand at the foot of the porch. */
 function cornerBlock(k: Kit, foot: number) {
   const { u, w, front: face } = porchBlock,
-    d = face - depth.porch + 0.6
+    d = face - porchBlock.back
   for (const s of both)
     k.at(s * u, 0, face - d / 2, 0, () => {
       k.box(0, (foot + 1.2) / 2 - 0.1, 0.12, w + 0.5, 1.4 - foot, d + 0.24, weathered)
@@ -478,7 +478,7 @@ function side(k: Kit, glazed: number[], lit: number[]) {
   )
   // Stone band, breaking forward at each pier.
   const piers = [-5.42, -3.7, -2.22, -0.74, 0.74, 2.22, 3.7, 5.42]
-  k.box(0, 38.55, face - 0.17, 2 * field + 0.08, 0.4, 0.46, stone)
+  k.box(0, 38.545, face - 0.17, 2 * field + 0.08, 0.41, 0.46, stone)
   for (const x of piers) k.box(x, 38.57, face - 0.1, 0.56, 0.42, 0.42, stone)
 
   // Frontispiece with the five openings.
@@ -512,7 +512,7 @@ function side(k: Kit, glazed: number[], lit: number[]) {
       k.box(x, 41.5, 0.05, 0.5, 0.62, 0.3, stone)
     }
     k.box(0, 41.3, -0.05, 2 * wide + 0.06, 0.2, 0.34, stone)
-    k.box(0, 41.58, -0.06, 2 * wide, 0.36, 0.32, 'portland:#d3bfa2')
+    k.box(0, 41.58, -0.06, 2 * wide + 0.02, 0.36, 0.32, 'portland:#d3bfa2')
     k.box(0, 41.8, 0, 2 * wide + 0.3, 0.12, 0.5, stone)
     k.box(0, 41.9, 0.05, 2 * wide + 0.5, 0.1, 0.62, stone)
     coping(k, [-wide - 0.32, wide + 0.32], [41.96, 0.4], [42.14, -0.45], towerTiles)

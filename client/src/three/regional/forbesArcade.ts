@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { arcade as plan, arcadePosts, forbesSteps, openFlight, stairPosts } from './ashbyPlan'
 import {
   both,
   bow,
@@ -32,14 +33,12 @@ import type { P3 } from './placeParts'
 // https://cambridge2000.com/cambridge2000/html/0008/P8292269.html (29 August 2000)
 // https://commons.wikimedia.org/wiki/File:Memorial_Court,_Clare_College,_Cambridge_-_geograph.org.uk_-_5915686.jpg
 // (27 August 2018, for the present colours, curtains and glazed door).
-const pitch = 3.29,
-  half = 11.7,
-  post = 0.3,
-  beam = 2.7,
+const { pitch, half, post } = plan
+const beam = 2.7,
   string = 4.4,
   parapet = 5.42,
   floor = 0.99,
-  arch = { r: 1.34, spring: 2.68 }
+  arch = { r: forbesSteps.half, spring: 2.68 }
 // The slope of the roof on every side, from its eaves to the parapet above.
 const eaves = { y: 6.6, x: 0.15, z: 11.4 },
   rise = 0.7,
@@ -51,13 +50,12 @@ const slope = (z: number) => eaves.y + rise * (eaves.z - Math.abs(z))
 /** Pale cast stone, a little different from block to block. */
 const blocks = [panel, '#d3cfc1', '#dfdbcf', panel, '#d6d1c2', '#dcd8cb', '#d0cbbc']
 
-const rowPosts = (w: number) => Math.round(w / pitch)
-
 /** One long side of the arcade. The end posts stand just inside both ends. */
 function arcade(k: Kit, w: number, open?: number) {
-  const bays = rowPosts(w),
-    wide = (w - 0.34) / bays
-  const at = (i: number) => (i - bays / 2) * wide
+  const posts = arcadePosts(w),
+    bays = posts.length - 1,
+    wide = posts[1] - posts[0]
+  const at = (i: number) => posts[i]
   for (let i = 0; i <= bays; i++) {
     slab(k, at(i), post, -0.3, string, 0, post, cast)
     slab(k, at(i), 0.38, -0.3, 0.46, 0.04, 0.38, cast)
@@ -157,9 +155,9 @@ function entrance(k: Kit) {
 
   const riser = floor / 6
   for (let i = 0; i < 6; i++) {
-    const z = -2.05 - i * 0.3
+    const z = -forbesSteps.foot - i * 0.3
     slab(k, 0, 2 * r, i * riser - (i ? 0 : 0.3), (i + 1) * riser, z, 5.4 + z, 'portland:#cdc4b4')
-    slab(k, 0, 2 * r, (i + 1) * riser - 0.035, (i + 1) * riser, z + 0.012, 0.05, 'portland:#dcd4c5')
+    slab(k, 0, 2 * r, (i + 1) * riser - 0.03, (i + 1) * riser + 0.005, z + 0.012, 0.05, 'portland:#dcd4c5')
   }
   // Glazed screen with a pair of doors below the round head.
   const grey = 'enamel:#3d4845',
@@ -314,9 +312,9 @@ function ground(k: Kit) {
     [8.25, 3.5, 11.2, 3.8],
   ]) {
     k.box(x, -0.12, z, w, 0.16, d, flags)
-    if (x > 2) k.box(x, 2.84, z, w, 0.06, d, ceiling)
+    if (x > 2) k.box(x, plan.ceiling + 0.03, z, w - 0.02, 0.06, d, ceiling)
   }
-  for (const s of both) k.box(1.2, 2.84, (s * (half + 1.5)) / 2, 2.4, 0.06, half - 1.5, ceiling)
+  for (const s of both) k.box(1.2, plan.ceiling + 0.03, (s * (half + 1.5)) / 2, 2.4, 0.06, half - 1.5, ceiling)
 }
 
 /** The glazed upper rooms, set back behind the terrace. */
@@ -383,12 +381,7 @@ function stairRooms(k: Kit) {
     cheek(6.5, 2.8, s, 10.4, out, -1)
     if (s < 0) cheek(end, 2.8, s, 10.4, out, 1)
     cheek(10.09, -0.3, s, 10.4, 13.5, -1)
-    for (const [px, pz] of s < 0
-      ? [[6.7, -13.05]]
-      : [
-          [6.65, 12.95],
-          [9.85, 12.95],
-        ]) {
+    for (const [px, pz] of stairPosts.filter(([, z]) => z * s > 0)) {
       k.box(px, 1.25, pz, post, 3.1, post, cast)
       k.box(px, 0.1, pz, 0.38, 0.72, 0.38, cast)
     }
@@ -405,11 +398,19 @@ function openStair(k: Kit) {
     steel = '#e4e2da',
     n = 12,
     riser = 4.3 / 24,
-    turn = -15.6
+    turn = openFlight.to
   const flight = (x: number, z: number, step: number, y: number) => {
     const [reach, high] = [n * step, y + n * riser]
     for (let i = 0; i < n; i++)
-      k.box(x, y + (i + 0.5) * riser, z + (i + 0.5) * step, 1.15, riser, Math.abs(step) + 0.03, concrete)
+      k.box(
+        x,
+        y + (i + 0.5) * riser,
+        z + (i + 0.5) * step,
+        openFlight.w,
+        riser,
+        Math.abs(step) + 0.03,
+        concrete
+      )
     k.box(
       x,
       (y + high) / 2 - 0.12,
@@ -422,7 +423,7 @@ function openStair(k: Kit) {
     )
     for (const s of both) k.rod(x + s * 0.53, y + 1, z, x + s * 0.53, high + 1, z + reach, 0.022, steel, 6)
   }
-  flight(7.25, turn + n * 0.18, -0.18, 0)
+  flight(openFlight.x, openFlight.from, -0.18, 0)
   flight(8.85, turn, 0.25, n * riser)
   k.box(8.05, n * riser - 0.08, turn - 0.4, 2.8, 0.16, 0.8, concrete)
   k.box(8.05, n * riser + 0.95, turn - 0.76, 2.8, 0.05, 0.05, steel)

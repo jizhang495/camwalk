@@ -142,6 +142,9 @@ import { parsonageRings } from './parsonagePlan'
 import { combRings } from './edenBackwayPlan'
 import { cornerId as pikesCorner, cornerRing as pikesCornerRing } from './pikesWalkPlan'
 import { passageCeiling, passageId, passageRing } from './shortStreetPlan'
+import { hostelId, hostelRing } from './gardenHostelPlan'
+import { libraryRing } from './libraryPlan'
+import { arcade as forbesArcade, forbesRing, forbesRoofs } from './ashbyPlan'
 
 // The map draws one outline for all storeys. These buildings stand open below
 // or beside an upper floor, so walkers need the outline of the lower walls.
@@ -434,6 +437,14 @@ for (const [id, walls] of timberRings) openRings.set(id, walls)
 // Wyng Gardens stands behind a planted bed, and the door of 5 Thompson's Lane in a recess.
 for (const [id, ring] of laneRings) openRings.set(id, ring)
 
+// The University Library stands on wide stone feet, and its north link behind the mapped outline.
+openRings.set('r1950099', libraryRing)
+// Garden Hostel stands back at its bedroom doors, its timber front and beside the stair tower.
+openRings.set(hostelId, hostelRing)
+// The Forbes Mellon Library has an open arcade on three sides, and its octagon stands outside the outline.
+const forbes = 'w98523431'
+openRings.set(forbes, forbesRing)
+
 /** Upper storeys and door canopies above open ground, as ceilings for the camera. */
 export const overhead: { roof: Vec2[]; low: number; high: number }[] =
   lab.length === 10 ? [{ roof: lab.slice(2, 6), low: 12.9, high: 16.8 }] : []
@@ -517,6 +528,10 @@ overhead.push(...aucklandCeilings)
 overhead.push(julietCeiling)
 // The rooms over the drives of Montreal Mews and Ashtead Court.
 overhead.push(...montrealCeilings)
+// The upper floor of the Forbes Mellon Library over its arcade.
+const forbesFloor = terrainHeight(...forbesRoofs[0][3])
+for (const roof of forbesRoofs)
+  overhead.push({ roof, low: forbesFloor + forbesArcade.ceiling, high: forbesFloor + 5.4 })
 
 // The zinc canopy over the west doors of the Maxwell Centre, and the cheek on
 // each side of it, as modelled in blocks/w390253291.ts.

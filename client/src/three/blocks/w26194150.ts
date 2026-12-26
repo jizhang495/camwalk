@@ -3,13 +3,24 @@ import { foundationLevel } from '../foundations'
 import { terrain, type Kit } from '../kit'
 import { alongRun, onRun, wallRun } from '../regional/bandedWall'
 import {
+  bedroomDoor,
+  drumFoot,
+  drums,
+  gardenShrubs,
   gardenWalls,
+  glassSlot,
   hedgeSize,
   hedges,
-  noseKnots,
+  lobby,
+  northLink,
+  noseLine,
+  southShrub,
+  southShrubs,
   terraceHeight,
   terraceSteps,
   terraceWalls,
+  timberFront,
+  westBays,
 } from '../regional/gardenHostelPlan'
 import {
   boards,
@@ -137,9 +148,8 @@ function louvred(k: Kit, x: number, w: number, count: number) {
 
 /** Recessed bedroom doors with a projecting balcony and a slatted shade. */
 function loggia(k: Kit, x: number, deck: number) {
-  const w = 1.76,
-    head = deck + 2,
-    depth = 0.8
+  const { w, depth } = bedroomDoor,
+    head = deck + 2
   const hole: Hole = [x, x + w, deck, head]
   reveal(k, hole, depth, north)
   k.at(0, 0, -depth, 0, () => lights(k, hole, 2, { bar: 0.09 }))
@@ -486,7 +496,7 @@ const model: BuildingDetail = {
             : walkHeight((p[4][0] + p[5][0]) / 2 + 0.3, (p[4][1] + p[5][1]) / 2 + 0.3) - level
         entrance(k, w, base, floor + 0.02)
         rect(k, 0, w, top, tower, 0, pale)
-        k.box(w / 2, top + 0.02, 0.02, w, 0.18, 0.1, stone)
+        k.box(w / 2, top + 0.02, 0.025, w, 0.18, 0.11, stone)
         soldiers(k, w / 2, 9.8, w, 'stock:#e4c5b0')
         arms(k, w / 2, 9.05)
       }
@@ -630,7 +640,7 @@ const model: BuildingDetail = {
       newer,
       { at: [-570.05, 26.2], radius: [0.27, 0.62] }
     )
-    k.box(-566.4, roofTop + 0.3, 29, 3.2, 0.8, 2.2, 'metal:#55595c')
+    k.box(-566.4, roofTop + 0.28, 29, 3.2, 0.84, 2.2, 'metal:#55595c')
     k.box(-527.6, roofTop + 0.35, -3.2, 2.6, 0.9, 1.7, 'enamel:#d8dcda')
     for (const [x, z] of [
       [-541.5, 29],
@@ -653,13 +663,13 @@ function northSide(k: Kit, level: number, p: Vec2[]) {
     x,
     p[18][1] + ((p[18][0] - x) / (p[18][0] - p[19][0])) * (p[19][1] - p[18][1]),
   ]
-  const deep = 26.6
+  const { from: tower, to: far, z: deep } = northLink
   // Tower face, its tall stair window, then the set-back link.
-  face(k, level, p[18], edge(-536.6), (w, base) => {
+  face(k, level, p[18], edge(tower), (w, base) => {
     rect(k, 0, w, base, top, 0, old)
     k.box(w / 2, top + 0.02, 0.02, w + 0.1, 0.2, 0.12, stone)
   })
-  face(k, level, edge(-536.6), [-536.6, deep], (w, base) => {
+  face(k, level, edge(tower), [tower, deep], (w, base) => {
     const hole: Hole = [0.42, w - 0.25, 0.7, 7.6]
     pierced(k, [0, w, base, top], [hole], old)
     k.box(w / 2, top + 0.02, 0.02, w + 0.1, 0.2, 0.12, stone)
@@ -671,15 +681,15 @@ function northSide(k: Kit, level: number, p: Vec2[]) {
     for (let j = 0; j <= 16; j++)
       k.box(m, y0 + (j / 16) * (y1 - y0), -0.06, x1 - x0, j % 16 ? 0.055 : 0.12, 0.13, stone)
   })
-  face(k, level, [-536.6, deep], [-539.2, deep], (w, base) => {
+  face(k, level, [tower, deep], [far, deep], (w, base) => {
     rect(k, 0, w, base, top, 0, 'stock:#cfa796')
-    rect(k, 0.7, 1.7, 5.9, 7.6, -0.0, 'stock:#bd9484')
+    rect(k, 0.7, 1.7, 5.9, 7.6, 0.01, 'stock:#bd9484')
     for (const x of [0.7, 1.7]) k.box(x, 6.75, 0, 0.11, 1.8, 0.05, 'stock:#cfa796')
     storey(k, w)
   })
-  const east = edge(-539.2),
-    slot = edge(-553.35)
-  face(k, level, [-539.2, deep], east, (w, base) => {
+  const east = edge(far),
+    slot = edge(glassSlot.from)
+  face(k, level, [far, deep], east, (w, base) => {
     rect(k, 0, w, base, top, 0, infill)
     storey(k, w)
   })
@@ -716,8 +726,8 @@ function northSide(k: Kit, level: number, p: Vec2[]) {
   })
   // Glass blocks fill the slot between the new and old brickwork.
   const [sx, sz] = slot,
-    inner: Vec2 = [sx - 0.02, sz + 0.4],
-    west: Vec2 = [-555.2, p[19][1] + 0.4]
+    inner: Vec2 = [sx - 0.02, sz + glassSlot.depth],
+    west: Vec2 = [glassSlot.to, p[19][1] + glassSlot.depth]
   face(k, level, slot, inner, (w, base) => rect(k, 0, w, base, soffit, 0, infill))
   face(k, level, inner, west, (w, base) => {
     rect(k, 0, w, base, 0.2, 0, dark)
@@ -808,9 +818,9 @@ function westEnd(k: Kit, level: number, p: Vec2[]) {
 /** West side of the north wing, with six bays of 2001 and the end of the old range. */
 function westSide(k: Kit, level: number, p: Vec2[]) {
   face(k, level, p[17], p[18], (w, base) => {
-    const bays = Array.from({ length: 6 }, (_, i) => 1.8 + i * 4.55)
+    const bays = westBays
     const decks = [0.12, 2.86, 5.52]
-    const recesses = bays.flatMap((x) => decks.map((y): Hole => [x, x + 1.76, y, y + 2]))
+    const recesses = bays.flatMap((x) => decks.map((y): Hole => [x, x + bedroomDoor.w, y, y + 2]))
     const vents = bays.flatMap((x) => decks.map((y): Hole => [x + 2.35, x + 2.7, y + 0.95, y + 1.3]))
     const turn = 28.9
     pierced(k, [0, turn, base, top], [...recesses, ...vents], north)
@@ -856,23 +866,25 @@ function gardenSide(k: Kit, level: number, p: Vec2[], back: Vec2) {
   // Line of the timber front, south to north, then round the nose.
   const [a, b] = [p[10], p[11]]
   const line = (z: number): Vec2 => [a[0] + ((z - a[1]) / (b[1] - a[1])) * (b[0] - a[0]), z]
-  const start = 5.75
+  const { start, porch, store, column: round } = timberFront
   // South drum, standing in the corner of the old range.
-  const rs = 1.78
-  drum(k, [-523.72, 7.55], rs, -0.32, Math.PI - 0.05, 0.05, soffit)
-  k.cyl(-523.72, -0.1, 7.55, rs + 0.06, rs + 0.06, 0.4, 'stone:#b9b3a6', 28)
+  const stairs = ({ at, r, from, to }: (typeof drums)['south']) => {
+    drum(k, at, r, from, to, 0.05, soffit)
+    k.cyl(at[0], -0.1, at[1], r + drumFoot, r + drumFoot, 0.4, 'stone:#b9b3a6', 28)
+  }
+  stairs(drums.south)
   face(k, level, back, [-524.25, 5.7], (w, base) => {
     rect(k, 0, w, base, soffit, -0.02, 'matte:#e2e3de')
   })
 
   face(k, level, line(start), b, (w, base) => {
-    const deep = 1.35
+    const deep = porch.depth
     // Brick pier, then open and glazed bays in turn.
     rect(k, 0, 1.5, base, top, 0, north)
     k.box(0.75, top + 0.05, -0.1, 1.54, 0.1, 0.3, cap)
     k.at(0, 0, 0, Math.PI / 2, () => rect(k, -0.02, 2.4, base, top, 0, north))
     const open: [number, number][] = [
-      [1.5, 2.95],
+      [porch.from, porch.to],
       [5, 6.75],
       [9, w],
     ]
@@ -914,7 +926,7 @@ function gardenSide(k: Kit, level: number, p: Vec2[], back: Vec2) {
         const m = (l + r) / 2
         // Balcony behind the front: door on the left, boards and a small light.
         k.at(0, 0, -deep, 0, () => {
-          k.box(l + (r - l) * 0.19, (y0 + y1) / 2, 0.02, (r - l) * 0.38, y1 - y0, 0.05, 'glass:#46525b')
+          k.box(l + (r - l) * 0.19, (y0 + y1) / 2, 0.02, (r - l) * 0.38 - 0.02, y1 - y0, 0.05, 'glass:#46525b')
           for (const x of [l + 0.04, l + (r - l) * 0.38])
             k.box(x, (y0 + y1) / 2, 0.04, 0.07, y1 - y0, 0.08, wood)
           boards(k, [l + (r - l) * 0.4, r, y0, y1], 0.01, i * 5)
@@ -934,16 +946,24 @@ function gardenSide(k: Kit, level: number, p: Vec2[], back: Vec2) {
         k.box(m, y0 + 1.1, -0.03, r - l, 0.035, 0.045, steel)
       }
     // Boarded store under the northern bays, set back behind two steel columns.
-    k.at(0, 0, -0.75, 0, () => {
-      boards(k, [5, w - 1.6, base, 2.7], 0, 3)
+    k.at(0, 0, -store.depth, 0, () => {
+      boards(k, [store.from, w - 1.6, base, 2.7], 0, 3)
       k.box(6.1, 1.5, 0.03, 0.4, 0.4, 0.06, 'matte:#c89a62')
       k.box(6.1, 1.5, 0.045, 0.22, 0.22, 0.05, 'glass:#46525b')
       lights(k, [w - 1.6, w, 0.02, 2.7], 2, { bar: 0.1, frame: '#d8d6cc' })
       k.box(w - 0.55, 1.35, 0.05, 0.7, 2.4, 0.02, 'matte:#c08a4c')
     })
-    for (const x of [5, w]) quad(k, [x, base, 0], [x, base, -0.75], [x, 2.7, -0.75], [x, 2.7, 0], wood)
-    quad(k, [5, 2.7, 0], [w, 2.7, 0], [w, 2.7, -0.75], [5, 2.7, -0.75], 'matte:#8a6238')
-    k.cyl(7.2, (2.7 + base) / 2, -0.12, 0.07, 0.07, 2.7 - base, 'metal:#7e94a3', 12)
+    for (const x of [store.from, w])
+      quad(k, [x, base, 0], [x, base, -store.depth], [x, 2.7, -store.depth], [x, 2.7, 0], wood)
+    quad(
+      k,
+      [store.from, 2.7, 0],
+      [w, 2.7, 0],
+      [w, 2.7, -store.depth],
+      [store.from, 2.7, -store.depth],
+      'matte:#8a6238'
+    )
+    k.cyl(round.x, (2.7 + base) / 2, -round.back, round.r, round.r, 2.7 - base, 'metal:#7e94a3', 12)
     // Steel floor edges and the boarded parapet.
     for (const y of [2.84, 5.54]) {
       k.box((1.5 + w) / 2, y, 0.03, w - 1.5, 0.28, 0.06, wood)
@@ -957,7 +977,7 @@ function gardenSide(k: Kit, level: number, p: Vec2[], back: Vec2) {
   })
 
   // The nose bends out and round to the north pier.
-  const nose = wallRun(smooth([b, ...noseKnots, p[13]], 4))
+  const nose = wallRun(noseLine(b, p[13]))
   const seen: [number, number][] = [
     [0.05, 2.7],
     [2.98, 5.4],
@@ -1038,7 +1058,7 @@ function gardenSide(k: Kit, level: number, p: Vec2[], back: Vec2) {
   quad(k, up(p[13], top), up(p[14], top), up(p[15], top), up([-526, -12.6], top), 'metal:#9aa09f')
 
   // Glass lobby, the north drum, white wall and the end of the brickwork.
-  const x = -528.25
+  const { x, tip: stop } = lobby
   face(k, level, [x, p[15][1]], [x, -15.05], (w, base) => {
     rect(k, 0, w, base, 0.05, 0, dark)
     k.box(w / 2, (soffit + 0.05) / 2, 0, w, soffit - 0.05, 0.03, 'glass:#4d666c')
@@ -1050,24 +1070,23 @@ function gardenSide(k: Kit, level: number, p: Vec2[], back: Vec2) {
     rect(k, 0, w, base, top, 0, 'matte:#e8e8e3')
     rect(k, 0, w, top, soffit, 0, light)
   })
-  drum(k, [-528.9, -16.5], 1.6, 0.42, Math.PI - 0.42, 0.05, soffit)
-  k.cyl(-528.9, -0.1, -16.5, 1.66, 1.66, 0.4, 'stone:#b9b3a6', 28)
-  face(k, level, [x, -17.9], [x, -19.25], (w, base) => {
+  stairs(drums.north)
+  face(k, level, [x, -17.9], [x, stop], (w, base) => {
     rect(k, 0, w, base, top - 0.2, 0, 'matte:#e8e8e3')
     rect(k, 0, w, top - 0.2, soffit, 0, 'enamel:#99a19f')
   })
-  const tip: Vec2 = [p[16][0], -19.25]
-  face(k, level, [x, -19.25], tip, (w, base) => rect(k, 0, w, base, top, 0, 'matte:#e8e8e3'))
+  const tip: Vec2 = [p[16][0], stop]
+  face(k, level, [x, stop], tip, (w, base) => rect(k, 0, w, base, top, 0, 'matte:#e8e8e3'))
   face(k, level, tip, p[16], (w, base) => {
     rect(k, 0, w, base, top, 0, north)
     k.box(w / 2, top + 0.05, -0.05, w + 0.04, 0.12, 0.24, cap)
   })
   quad(
     k,
-    up([x, -19.25], soffit),
+    up([x, stop], soffit),
     up([-534, -19.3], soffit),
     up([-534, -19.3], top),
-    up([x, -19.25], top),
+    up([x, stop], top),
     'metal:#7f8887'
   )
 
@@ -1114,28 +1133,6 @@ function rail(k: Kit, from: number, to: number, at: (s: number) => [number, numb
   for (let i = 0; i <= n; i++) k.box(x0 + (i / n) * (x1 - x0), 9.35, z - 0.04, 0.035, 1.1, 0.045, steel)
 }
 
-/** Points of a Catmull-Rom curve through the knots. */
-function smooth(knots: Vec2[], steps: number): Vec2[] {
-  const out: Vec2[] = []
-  for (let i = 0; i < knots.length - 1; i++) {
-    const [a, b, c, d] = [knots[i - 1] ?? knots[i], knots[i], knots[i + 1], knots[i + 2] ?? knots[i + 1]]
-    for (let j = 0; j < steps; j++) {
-      const t = j / steps
-      out.push(
-        [0, 1].map(
-          (n) =>
-            0.5 *
-            (2 * b[n] +
-              (c[n] - a[n]) * t +
-              (2 * a[n] - 5 * b[n] + 4 * c[n] - d[n]) * t * t +
-              (3 * b[n] - a[n] - 3 * c[n] + d[n]) * t ** 3)
-        ) as Vec2
-      )
-    }
-  }
-  return [...out, knots[knots.length - 1]]
-}
-
 /** Hedges, garden walls, the south terrace and the court at the main door. */
 function grounds(k: Kit, p: Vec2[]) {
   for (const line of hedges) hedge(k, line, hedgeSize.h, hedgeSize.d, '#bdd25c')
@@ -1147,28 +1144,12 @@ function grounds(k: Kit, p: Vec2[]) {
         for (const i of [0, 1]) k.box(0, 0.05 + i * 0.07, 0.35 - i * 0.4, 2.5, 0.12, 0.5, 'stone:#c2b8a2')
       })
   })
-  for (const [x, size] of [
-    [-564.6, 1.15],
-    [-560.6, 1.35],
-    [-557.4, 1.05],
-    [-552.8, 1.3],
-    [-549.6, 1.15],
-    [-544.3, 1.45],
-    [-542.2, 1.25],
-    [-539.2, 1],
-  ])
-    shrub(k, x, 35.5 + size * 0.25, size, x % 2 ? '#5d7f45' : '#6f8452')
+  for (const place of southShrubs) {
+    const [x, size] = place
+    shrub(k, ...southShrub(place), size, x % 2 ? '#5d7f45' : '#6f8452')
+  }
   // Planting along the garden side, as in April 2002.
-  for (const [x, z, size, tint] of [
-    [-517.6, -13.4, 2.3, '#4f6c39'],
-    [-516.6, -16.2, 1.9, '#58753f'],
-    [-519, 6.2, 1, '#7f9a5a'],
-    [-518.4, 3.1, 0.75, '#6f8452'],
-    [-518.2, 0.2, 0.7, '#7c9450'],
-    [-517.8, -3, 0.75, '#5d7f45'],
-    [-516.6, -7.4, 0.6, '#7c9450'],
-  ] as const)
-    shrub(k, x, z, size, tint)
+  for (const [x, z, size, tint] of gardenShrubs) shrub(k, x, z, size, tint)
   // Worn tarmac of the car park, once tennis courts. It is blank on the map.
   pave(
     k,

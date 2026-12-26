@@ -624,14 +624,16 @@ export default {
       3.4,
     ],
     ...stands.map(({ from, to }, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => {
-      const w = 0.85
+      // The row stands square to the map, half way between both ends.
+      const w = 0.85,
+        x = (from[0] + to[0]) / 2
       return [
         'stands-' + i,
         [
-          [from[0] - w, from[1] - 0.3],
-          [from[0] + w, from[1] - 0.3],
-          [to[0] + w, to[1] + 0.3],
-          [to[0] - w, to[1] + 0.3],
+          [x - w, from[1] - 0.3],
+          [x + w, from[1] - 0.3],
+          [x + w, to[1] + 0.3],
+          [x - w, to[1] + 0.3],
         ],
         1,
       ]

@@ -10,6 +10,8 @@ import library from '../../client/src/three/blocks/w98523431'
 import { foundationLevel } from '../../client/src/three/foundations'
 import { Kit, rigid } from '../../client/src/three/kit'
 import { gate, onForbes, onGate } from '../../client/src/three/regional/ashbyPlan'
+import { shrubSize } from '../../client/src/three/regional/ashbyPlanting'
+import { planted } from '../../client/src/three/regional/places/plans/ashbyCourt'
 import { crossesWall, occupies, streetClear } from '../../client/src/three/streetPlan'
 
 const siteOf = (id: string) => region.buildings.find((b) => b.id === id)!
@@ -127,6 +129,14 @@ test('The gate of Ashby Court stands open between its posts and shut beside them
     const u = s * ((gate.post.u + gate.pier.u) / 2)
     assert.ok(crossesWall(onGate(u, 1), onGate(u, -1.6)), String(s))
   }
+})
+
+test('One walks through the arcade of the library, but not through its octagon or a tall shrub', () => {
+  for (const v of [-6, 0, 6]) assert.ok(streetClear(...onForbes(1.2, v), 0.33), 'arcade at ' + v)
+  assert.ok(!streetClear(...onForbes(4, 0), 0.33))
+  const shrubs = planted.flat(2).filter((p) => p.kind === 'shrub' && 0.95 * shrubSize(p) > 0.9)
+  assert.ok(shrubs.length > 20)
+  for (const { at } of shrubs) assert.ok(!streetClear(...at, 0.33), 'shrub at ' + at)
 })
 
 test('Each arrival stands on open ground and faces its own building', () => {

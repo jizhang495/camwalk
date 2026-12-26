@@ -38,7 +38,7 @@ import {
   type FloorName,
   type Side,
 } from '../regional/memorialCourt'
-import { ashbyPassage, linkEnd, linkFront, linkRidge } from '../regional/memorialPlan'
+import { ashbyDoors as doors, ashbyPassage, linkEnd, linkFront, linkRidge } from '../regional/memorialPlan'
 import type { BuildingDetail } from './types'
 
 // Memorial Court, west range between the great court and Ashby Court, with the low
@@ -65,8 +65,8 @@ const model: BuildingDetail = {
     const p = site.points
     const edge = (i: number): [Vec2, Vec2] => [p[i], p[(i + 1) % p.length]]
     const storeys = ['ground', 'first', 'second'] as const
-    const { x: passX, half } = ashbyPassage,
-      way = { w: 2 * half, foot: -1, head: 2.55 }
+    const { x: passX, half, head } = ashbyPassage,
+      way = { w: 2 * half, foot: -1, head: head + 0.02 }
     /** One floor of sashes. The course of upright bricks lies on the heads of the first. */
     const row = (floor: FloorName, at: number[], w?: number, columns?: number) =>
       sashes(k, floor, at, w, columns, floor === 'first' ? upper.tall : undefined)
@@ -93,17 +93,16 @@ const model: BuildingDetail = {
         k.box(x + s * (half + 0.2), 1.05, 0, 0.4, 3.1, 0.34, stone)
         k.box(x + s * (half + 0.03), 1.05, 0.02, 0.1, 3.1, 0.36, weathered)
       }
-      k.box(x, 2.8, 0, 2 * half + 0.8, 0.5, 0.34, stone)
+      k.box(x, head + 0.25, 0, 2 * half + 0.8, 0.5, 0.34, stone)
       k.box(x, 3.09, 0.05, 2 * half + 1, 0.1, 0.44, weathered)
     }
-    const doors: number[] = [-547.5, -569]
 
     // North front towards the great court. Local x runs from east to west.
     onWall(k, site, p[15], p[17], (o) => {
       const at = (x: number) => p[15][0] - x,
         pass = at(passX),
         [j, i] = doors.map(at)
-      tall(o, 0, o.w, [{ x: pass, ...way }, ...[i, j].map((x) => ({ x, w: 5.4, foot: 0.3, head: 2.95 }))])
+      tall(o, 0, o.w, [{ x: pass, ...way }, ...[i, j].map((x) => ({ x, w: 5.4, foot: 0.3, head: 2.97 }))])
       for (const x of [j, i]) doorBay(k, x, o.base, o.ground(x))
       mouth(pass)
       const ends = [4.1, 6.6],
@@ -128,6 +127,12 @@ const model: BuildingDetail = {
         row(floor, floor === 'ground' ? bays.filter((x) => Math.abs(x - pass) > 1.5) : bays)
       for (const x of stairs) stairWindow(k, x, 2.6, 5.35)
     })
+    // Brick sides and a plastered ceiling between both mouths. Nobody has photographed the inside.
+    const [far, near] = [-104.35, -96.35],
+      mid = (far + near) / 2
+    for (const s of both)
+      k.box(passX + s * (half + 0.08), (head - 0.6) / 2, mid, 0.16, head + 0.6, near - far, brick)
+    k.box(passX, head + 0.08, mid, 2 * half + 0.3, 0.1, near - far, '#d8d3c6')
     // The west end stands 2.4 m farther south, with narrow windows beside its quoin.
     onWall(k, site, [linkFront, p[3][1]], p[3], (o) => {
       tall(o, 0, o.w, [])

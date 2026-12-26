@@ -1,6 +1,8 @@
 import type { Vec2 } from '../../../../geo'
 import { onForbes } from '../../ashbyPlan'
+import { plantsIn, shrubSize } from '../../ashbyPlanting'
 import type { PlacePlan } from '../../places'
+import { solidShrub } from '../../solidSpans'
 
 // The walls, railings, gate, seats and tubs stand in ../../ashbyPlan.ts.
 
@@ -85,6 +87,11 @@ export const corners: Record<string, Vec2[]> = {
   south: [onForbes(0.4, 12.6), [-546.2, -104.75], [-537.3, -104.75], onForbes(9.7, 12.6)],
 }
 
+/** The plants of each bed and corner, row by row. */
+export const planted = [...Object.values(beds), ...Object.values(corners)].map((ring, i) =>
+  plantsIn(ring, 14 + 11 * i)
+)
+
 /** The way in from the drive, between the two verges. */
 export const apron: Vec2[] = [
   [-582.7, -125.35],
@@ -124,4 +131,16 @@ export default {
     [-589.4, -128.6, 7.4, 5.6],
     [-588.9, -113.9, 7.2, 5.4],
   ],
+  solids: planted
+    .flat(2)
+    .filter(({ kind }) => kind === 'shrub')
+    .flatMap((plant, i) => {
+      const size = shrubSize(plant)
+      return solidShrub('shrub-' + i, plant.at, 1.2 * size, 0.95 * size)
+    })
+    .map(({ id, points, height }): [string, [Vec2, Vec2, Vec2, Vec2], number] => [
+      id,
+      points as [Vec2, Vec2, Vec2, Vec2],
+      height,
+    ]),
 } satisfies PlacePlan

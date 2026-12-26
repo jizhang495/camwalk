@@ -3,7 +3,7 @@ import { foundationLevel, wallProfile } from '../foundations'
 import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 import { walkHeight } from '../walkHeight'
-import { ashbyRing, eastRing, southRing } from './memorialPlan'
+import { ashbyRing, columnBase, doorBay as bay, eastRing, southRing } from './memorialPlan'
 import { pantileUV, type P3 } from './placeParts'
 
 // The grammar that Sir Giles Gilbert Scott used for Clare Memorial Court from 1922
@@ -629,7 +629,7 @@ export function soffit(k: Kit, p: Vec2, q: Vec2, y: number, over = 0.17) {
     k.box(
       length(p, q) / 2,
       y - 0.02,
-      -(over + 0.12) / 2 - 0.02,
+      -(over + 0.12) / 2 - 0.035,
       length(p, q),
       0.07,
       over + 0.12,
@@ -699,12 +699,13 @@ export function turnedRoof(k: Kit, line: Vec2[], tops: Vec2[][], eaves: number, 
  * Roof plan above a canted corner of the court. The part between the two ranges is
  * as deep as the ranges, with its own short ridge parallel to the canted wall.
  * `first` and `second` are the neighbours of its right and left end: a wall line on
- * the outer side and a ridge line for each.
+ * the outer side and a ridge line for each. `depth` runs to the wall behind.
  */
 export function cantRoof(
   cant: [Vec2, Vec2],
   first: { wall: [Vec2, Vec2]; ridge: [Vec2, Vec2] },
-  second: { wall: [Vec2, Vec2]; ridge: [Vec2, Vec2] }
+  second: { wall: [Vec2, Vec2]; ridge: [Vec2, Vec2] },
+  depth = cantDepth
 ) {
   const [a, b] = cant,
     n = length(a, b)
@@ -717,7 +718,7 @@ export function cantRoof(
   }
   return {
     ridge: [meet(line(cantDepth / 2), first.ridge), meet(line(cantDepth / 2), second.ridge)] as [Vec2, Vec2],
-    valley: [meet(line(cantDepth), first.wall), meet(line(cantDepth), second.wall)] as [Vec2, Vec2],
+    valley: [meet(line(depth), first.wall), meet(line(depth), second.wall)] as [Vec2, Vec2],
   }
 }
 /** Depth of the buildings behind the canted corners, as mapped at the south-east one. */
@@ -762,7 +763,8 @@ export function cornerRoofs() {
     south,
     west,
     southEast: cantRoof([p[7], p[8]], east, south),
-    southWest: cantRoof([q[13], q[14]], south, west),
+    // The wall of its re-entrant corner stands 7.9 to 8.25 m behind the canted one.
+    southWest: cantRoof([q[13], q[14]], south, west, 8.15),
   }
 }
 
@@ -776,8 +778,8 @@ export function columnBay(k: Kit, { w, base }: Side) {
   band(k, [-0.03, w + 0.03])
   band(k, [x - 1.6, x + 1.6], 'stone', 0.14)
   for (const s of both) {
-    k.box(x + s * 1.28, 0.55, 0.12, 0.72, 0.94 - base, 0.5, stone)
-    column(k, x + s * 1.28, 0.1, 1.02, bandFoot, 0.24)
+    k.box(x + s * columnBase.x, 0.55, 0.12, columnBase.w, 0.94 - base, 0.5, stone)
+    column(k, x + s * columnBase.x, 0.1, 1.02, bandFoot, 0.24)
   }
   sash(k, x, 'ground')
   sash(k, x, 'first')
@@ -812,8 +814,7 @@ export function lowWall(
  * band, garlands over the door and wide windows on both floors above it.
  */
 export function doorBay(k: Kit, x: number, base: number, ground: number, floor = 0.3) {
-  const half = 2.85,
-    out = 0.32
+  const { half, out } = bay
   k.at(x, 0, out, 0, () => {
     const door = { x: 0, floor }
     wall(k, -half, half, base, tallEaves, [doorHole(door)])

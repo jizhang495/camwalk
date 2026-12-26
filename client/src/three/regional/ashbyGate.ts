@@ -42,7 +42,7 @@ export function pavilion(k: Kit, site: Feature, sides: Side[], decorate?: (w: nu
           part((from + to) / 2, to - from, base, wallTop - 0.14)
           course((from + to) / 2, to - from)
         }
-        part(x, d, h, wallTop - 0.14)
+        part(x, d, h + 0.02, wallTop - 0.14)
         slab(k, x, d + 0.24, h, h + 0.16, 0.014, 0.3, dressing)
         // The door stands well back in the opening.
         slab(k, x, d, 0.02, h, -0.26, 0.04, '#2b2d2c')

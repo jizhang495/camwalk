@@ -35,7 +35,22 @@ import {
   wall,
   weathered,
 } from './universityLibraryParts'
-import { depth, front, libraryOrigin, libraryPoint, libraryYaw } from './libraryPlan'
+import {
+  depth,
+  extensionWalls,
+  flatLinks,
+  front,
+  libraryOrigin,
+  libraryPoint,
+  libraryYaw,
+  linkBack,
+  linkEnd,
+  northWing as north,
+  rangeCorners,
+  sideWalls,
+  southPorch as porch,
+  southWing as south,
+} from './libraryPlan'
 import { sheet, type P3 } from './placeParts'
 
 // The long ranges of the University Library, its two lower wings, the west
@@ -64,7 +79,8 @@ function foot(k: Kit, w: number, base: number, doors: Vec2[] = []) {
 /** Everything above the strips: frieze, cornice, set-back wall and eaves. */
 function crown(k: Kit, w: number, ends: Vec2 = [0, 0]) {
   const back = -0.35
-  k.box(0, 14.95, -0.02, w, 0.66, 0.12, stone)
+  // The frieze reaches a centimetre below the heads of the strips.
+  k.box(0, 14.945, -0.02, w, 0.67, 0.12, stone)
   cornice(k, w, 15.28, ends)
   const n = Math.max(2, Math.round(w / 1.4))
   k.at(0, 0, back, 0, () => {
@@ -252,8 +268,10 @@ export function roofs(k: Kit) {
 
 /** Outer and courtyard walls of the north and south ranges. */
 export function sideRanges(k: Kit, level: number) {
-  onMap(k, [-638.6, -166.5], [-675, -166.64], level, (w, base) => longWall(k, w, base, 10, [0, 1]))
-  onMap(k, [-675, -73.33], [-638.5, -73], level, (w, base) => longWall(k, w, base, 11, [1, 0]))
+  const [a, b] = sideWalls.north,
+    [c, d] = sideWalls.south
+  onMap(k, a, b, level, (w, base) => longWall(k, w, base, 10, [0, 1]))
+  onMap(k, c, d, level, (w, base) => longWall(k, w, base, 11, [1, 0]))
   for (const [z, yaw] of [
     [-153, 0],
     [-87, Math.PI],
@@ -269,13 +287,13 @@ export function sideRanges(k: Kit, level: number) {
       eaves(k, 13.6, { y: eave, over, back: 0 })
     })
   // The front range stands forward of both side ranges. Its west corner shows beside the links.
-  for (const [x, north, south] of [
-    [-638.4, -73.05, -70.78],
-    [-639.6, -167.1, -166.45],
-  ]) {
-    const w = south - north
-    k.at(x, 0, (north + south) / 2, -Math.PI / 2, () => {
-      k.box(0, 8.1, -0.15, w, 17.2, 0.3, brick)
+  for (const {
+    x,
+    z: [from, to],
+  } of Object.values(rangeCorners)) {
+    const w = to - from
+    k.at(x, 0, (from + to) / 2, -Math.PI / 2, () => {
+      k.box(0, 8.1, -0.15, w - 0.02, 17.2, 0.3, brick)
       foot(k, w, -0.6)
       band(k, w, [3.45, 3.88, 4.3])
       k.box(0, 14.95, -0.02, w, 0.66, 0.12, stone)
@@ -466,12 +484,6 @@ export function wings(k: Kit, level: number) {
       eaves(k, w, { y: wingEave, over: wingOver })
     })
   // North wing.
-  const north: Vec2[] = [
-    [-614.1, -187.4],
-    [-678.8, -187.7],
-    [-678.7, -175.9],
-    [-614, -175.6],
-  ]
   face(north[0], north[1], (w) => ({ windows: row(w, 1.85, 3.05, 21) }))
   face(north[1], north[2], () => ({ windows: [-3, 0, 3], corners: 1 }), [wingOver, wingOver], true)
   // A door is mapped here, about a metre further east. It has not been photographed.
@@ -485,7 +497,8 @@ export function wings(k: Kit, level: number) {
     [wingOver, 0],
     true
   )
-  face([-625.9, -175.6], north[3], (w) => ({ windows: row(w, 1.6, 2.2, 4) }), [0, wingOver])
+  // It starts in the link, whose front stands 1.4 m behind the mapped corner.
+  face([-627.3, -175.6], north[3], (w) => ({ windows: row(w, 3, 2.2, 4) }), [0, wingOver])
   end(north[3], north[0])
   hipped(k, north, {
     eave: wingEave,
@@ -496,17 +509,12 @@ export function wings(k: Kit, level: number) {
     near: [13.5, 0],
   })
   // South wing, with the arched entrance.
-  const south: Vec2[] = [
-    [-675.3, -51.8],
-    [-610.9, -51.7],
-    [-610.9, -63.5],
-    [-675.4, -64.1],
-  ]
   face(south[0], [-648.2, -51.7], (w) => ({ windows: row(w, 3.25, 2.73, 9) }), [wingOver, 0])
   face([-637.4, -51.7], south[1], (w) => ({ windows: row(w, 1.42, 2.73, 9) }), [0, wingOver])
   end(south[1], south[2])
   face(south[2], [-624.3, -63.4], (w) => ({ windows: row(w, w - 8.2, 2.2, 4) }), [wingOver, 0])
-  face([-638.4, -63.8], south[3], (w) => ({ windows: row(w, 2, 3, 12) }), [0, wingOver], true)
+  // This wall ends in the link as well, whose back stands 1.9 m inside the mapped corner.
+  face([-636.5, -63.78], south[3], (w) => ({ windows: row(w, 3.9, 3, 12) }), [0, wingOver], true)
   face(south[3], south[0], () => ({ windows: [-3, 0, 3], corners: 1 }), [wingOver, wingOver], true)
   hipped(k, south, {
     eave: wingEave,
@@ -516,12 +524,6 @@ export function wings(k: Kit, level: number) {
     tints: oldTiles,
     near: [0, 14.5],
   })
-  const porch: Vec2[] = [
-    [-648.3, -46.6],
-    [-637.4, -46.8],
-    [-637.4, -51.7],
-    [-648.2, -51.7],
-  ]
   onMap(k, porch[0], porch[1], level, (w, base) => {
     southDoor(k, w, base)
     eaves(k, w, { y: wingEave, over: wingOver })
@@ -574,14 +576,13 @@ export function wings(k: Kit, level: number) {
   const eaveLine = 8.9
   k.at(libraryOrigin[0], 0, libraryOrigin[1], libraryYaw, () => {
     for (const s of both) {
-      // The mapped north wing lies further out than the south one.
-      const far = front.wing + (s > 0 ? 0.75 : 0),
+      const far = s * linkEnd(s),
         size = far - front.end
       k.at((s * (far + front.end)) / 2, 0, depth.link, 0, () => {
         wingWall(k, size, -0.3, { windows: [-2.2, 0, 2.2], low: [-2.2, 2.2], door: 0 })
         k.box(0, eaveLine - 0.1, 0.3, size, 0.14, 0.75, timber)
       })
-      k.at((s * (far + front.end)) / 2, 0, depth.court - 0.1, Math.PI, () => {
+      k.at((s * (far + front.end)) / 2, 0, linkBack, Math.PI, () => {
         wingWall(k, size, -0.6, { windows: [-2.2, 0, 2.2], low: [-2.2, 2.2], door: 0, far: true })
         k.box(0, 8.25, 0.3, size, 0.14, 0.75, timber)
       })
@@ -677,40 +678,24 @@ export function extension(k: Kit, level: number) {
       spread(-w / 2 + 1.7, w / 2 - 1.7, n).map((x): Column => ({ x, low }))
   const three = () => [-3.1, 0, 3.1].map((x): Column => ({ x, low: true }))
   const pair = () => [-0.85, 0.85].map((x): Column => ({ x, w: 0.75 }))
-  ring([-682, -166.66], [-719.3, -166.8], even(12))
-  ring([-719.3, -166.8], [-719, -149], three, [1, 1])
-  ring([-716.5, -149.1], [-716.5, -144.9], pair, [0, 0], [], [-0.95, 0.95], -0.24)
+  const p = extensionWalls
+  ring(p[0], p[1], even(12))
+  ring(p[1], p[2], three, [1, 1])
+  ring(p[3], p[4], pair, [0, 0], [], [-0.95, 0.95], -0.24)
   // Nearly blank middle, with five columns of slits.
   ring(
-    [-718.9, -144.9],
-    [-717.3, -90.6],
+    p[5],
+    p[6],
     (w) => spread(-w / 2 + 1.35, w / 2 - 1.35, 5).map((x): Column => ({ x, w: 0.8 })),
     [1, 1],
     spread(-24, 24, 16)
   )
-  ring([-715.2, -90.6], [-715.2, -86.3], pair, [0, 0], [], [-0.95, 0.95])
-  ring([-717.3, -86.2], [-717.1, -73.7], three, [1, 1])
-  ring([-717.1, -73.7], [-682, -73.4], even(12))
+  ring(p[7], p[8], pair, [0, 0], [], [-0.95, 0.95])
+  ring(p[9], p[10], three, [1, 1])
+  ring(p[10], p[11], even(12))
   // Returns into the two notches.
-  for (const [a, b] of [
-    [
-      [-719, -149],
-      [-716.5, -149.1],
-    ],
-    [
-      [-716.5, -144.9],
-      [-718.9, -144.9],
-    ],
-    [
-      [-717.3, -90.6],
-      [-715.2, -90.6],
-    ],
-    [
-      [-715.2, -86.3],
-      [-717.3, -86.2],
-    ],
-  ] as [Vec2, Vec2][])
-    onMap(k, a, b, level, (w, base) => {
+  for (const i of [2, 4, 6, 8])
+    onMap(k, p[i], p[i + 1], level, (w, base) => {
       flat(k, [-w / 2, w / 2], [base, low], 0, newBrick, 0.9)
       band(k, w, [3.3, 3.75, 4.35])
       k.box(0, (base + 1.05) / 2, 0, w, 1.05 - base, 0.24, stone)
@@ -787,11 +772,11 @@ export function extension(k: Kit, level: number) {
     })
 
   // Flat link, a little behind both neighbours.
-  for (const [a, b, door] of [
-    [[-674.9, -166.1], [-682.1, -166.15], false],
-    [[-682.1, -73.9], [-674.9, -73.85], true],
-  ] as [Vec2, Vec2, boolean][])
-    onMap(k, a, b, level, (w, base) => {
+  for (const { line, door } of [
+    { line: flatLinks.north, door: false },
+    { line: flatLinks.south, door: true },
+  ])
+    onMap(k, line[0], line[1], level, (w, base) => {
       const holes = [-1.6, 1.6].flatMap((x) => [
         opening(x, 1.3, 4.7, 7.45, 0.24),
         opening(x, 1.3, 10.15, 12.9, 0.24),

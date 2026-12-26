@@ -6,7 +6,9 @@ import { cap, iron, stone, weathered } from '../memorialCourt'
 import {
   archAt,
   archYaw,
+  bedRuns,
   boxedTrees,
+  courtBeds,
   frontSteps,
   helix,
   landingLevel,
@@ -307,45 +309,43 @@ function lamp(k: Kit) {
 }
 
 const greens = ['#5f7d36', '#738a3c', '#4a682a', '#83944a', '#66853a', '#8b8a42']
-/** Planting along a wall from a to b. Doors and treads stay clear. */
-function* bed(k: Kit, a: Vec2, b: Vec2, deep: number, open: Vec2[] = [], tall = 1) {
-  const long = Math.hypot(b[0] - a[0], b[1] - a[1]),
-    [ux, uz] = [(b[0] - a[0]) / long, (b[1] - a[1]) / long]
-  // Outdoors lies on the right of whoever walks from a to b.
-  const at = (s: number, r: number): Vec2 => [a[0] + ux * s - uz * r, a[1] + uz * s + ux * r]
-  let from = 0
-  for (const [s, S] of [...open, [long, long]]) {
-    if (s - from > 0.4) {
-      pave(k, [at(from, 0), at(s, 0), at(s, deep), at(from, deep)], -0.014, 'matte:#6b5846')
-      // Tall shrubs against the wall, grasses and lower plants along the edge.
-      let i = 0
-      for (let t = from + 0.6; t < s - 0.5; t += 0.95, i++) {
-        const seed = Math.abs(Math.sin(t * 12.9 + a[0] * 3.1)) * 100,
-          size = tall * (1.02 + 0.55 * (seed % 1)),
-          green = foliage(greens[Math.floor(seed) % greens.length])
-        const [x, z] = at(t, Math.min(0.58 * size + 0.05, deep / 2))
-        rigid(k, k.ground(x, z), () =>
-          leafyShrub(k, [x, -0.03, z], 1.15 * size, size * (0.8 + 0.35 * ((seed * 7) % 1)), green, {
-            seed: seed % 6,
-          })
-        )
-        const [u, v] = at(t + 0.45, deep - 0.38 - 0.12 * ((seed * 3) % 1))
-        if (t + 0.85 > s) continue
-        rigid(k, k.ground(u, v), () => {
-          const kind = Math.floor(seed * 13) % 5
-          if (kind < 2)
-            clump(k, [u, -0.02, v], 0.55 + 0.25 * (seed % 1), 0.85, kind ? '#b8a273' : '#9aa85a', {
-              seed,
-              cards: 18,
-              light: 1.1,
-            })
-          else if (kind === 2) clump(k, [u, -0.02, v], 0.5, 0.7, '#8b8e9c', { seed, cards: 14, spikes: true })
-          else leafyShrub(k, [u, -0.03, v], 0.72, 0.42 + 0.2 * (seed % 1), green, { seed: seed % 6 })
+/** Planting along a wall. Doors and treads stay clear. */
+function* bed(k: Kit, plan: (typeof courtBeds)[number]) {
+  const { at, runs } = bedRuns(plan),
+    {
+      line: [a],
+      deep,
+      tall = 1,
+    } = plan
+  for (const [from, s] of runs) {
+    pave(k, [at(from, 0), at(s, 0), at(s, deep), at(from, deep)], -0.014, 'matte:#6b5846')
+    // Tall shrubs against the wall, grasses and lower plants along the edge.
+    let i = 0
+    for (let t = from + 0.6; t < s - 0.5; t += 0.95, i++) {
+      const seed = Math.abs(Math.sin(t * 12.9 + a[0] * 3.1)) * 100,
+        size = tall * (1.02 + 0.55 * (seed % 1)),
+        green = foliage(greens[Math.floor(seed) % greens.length])
+      const [x, z] = at(t, Math.min(0.58 * size + 0.05, deep / 2))
+      rigid(k, k.ground(x, z), () =>
+        leafyShrub(k, [x, -0.03, z], 1.15 * size, size * (0.8 + 0.35 * ((seed * 7) % 1)), green, {
+          seed: seed % 6,
         })
-      }
-      yield
+      )
+      const [u, v] = at(t + 0.45, deep - 0.38 - 0.12 * ((seed * 3) % 1))
+      if (t + 0.85 > s) continue
+      rigid(k, k.ground(u, v), () => {
+        const kind = Math.floor(seed * 13) % 5
+        if (kind < 2)
+          clump(k, [u, -0.02, v], 0.55 + 0.25 * (seed % 1), 0.85, kind ? '#b8a273' : '#9aa85a', {
+            seed,
+            cards: 18,
+            light: 1.1,
+          })
+        else if (kind === 2) clump(k, [u, -0.02, v], 0.5, 0.7, '#8b8e9c', { seed, cards: 14, spikes: true })
+        else leafyShrub(k, [u, -0.03, v], 0.72, 0.42 + 0.2 * (seed % 1), green, { seed: seed % 6 })
+      })
     }
-    from = S
+    yield
   }
 }
 
@@ -513,16 +513,7 @@ const place: Place = {
       scotsPine(k, pine.at, pine)
       yield
     }
-    // Beds along the walls of the great court, clear of its doors and paths.
-    yield* bed(k, [-501.6, -85.9], [-532.4, -85.9], 1.9, [[13.8, 17]])
-    yield* bed(k, [-498.1, -117.3], [-497.5, -91.6], 1.75, [[8.6, 12.2]])
-    yield* bed(k, [-498.6, -152.6], [-498.3, -129.4], 1.75, [[11.7, 15.3]], 1.05)
-    // Thirkill Court, both sides of the memorial door, and the front of the south range.
-    yield* bed(k, [-574.3, -73.8], [-574.3, -84.9], 1.2, [[5.9, 9.4]], 0.95)
-    yield* bed(k, [-540.4, -62.9], [-569.4, -62.9], 1.1, [
-      [4, 7.4],
-      [23.6, 27],
-    ])
+    for (const plan of courtBeds) yield* bed(k, plan)
   },
 }
 export default place

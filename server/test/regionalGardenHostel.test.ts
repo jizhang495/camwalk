@@ -66,6 +66,19 @@ test('Hedges and walls around Garden Hostel stop walkers and leave both paths op
   }
 })
 
+test('Garden Hostel lets one into its drawn recesses and stops one at the shrubs and drums', () => {
+  for (const [name, x, z, clear] of [
+    ['bedroom door on the west side', -534.4, -8, true],
+    ['beside the stair tower', -537.9, 25.8, true],
+    ['under the timber front', -522.6, 3.5, true],
+    ['north drum', -527.6, -16.5, false],
+    ['nose of the timber front', -520.5, -10.1, false],
+    ['shrub before the south wall', -544.3, 35.9, false],
+    ['shrub on the garden side', -517.6, -13.4, false],
+  ] as [string, number, number, boolean][])
+    assert.equal(streetClear(x, z, clear ? 0.2 : 0.33), clear, name)
+})
+
 test('Garden Hostel stands inside its outline at the height of the survey', () => {
   const [x, , z] = [hostel.view[0], 0, hostel.view[1]]
   assert.ok(streetClear(x, z, 0.45))

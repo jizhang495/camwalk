@@ -11,7 +11,7 @@ const model: BuildingDetail = {
   name: 'Forbes Mellon Library, Clare College',
   aliases: ['Forbes Mellon Library', 'Ashby Court'],
   // On the gravel of Ashby Court, on the axis of the arch.
-  view: [-568.9, -121.4, -546.9, -121.65, 4.4],
+  view: [-568.9, -121.4, -545.9, -121.65, 4.4],
   eaves: 7.1,
   roofRise: 2,
   mass(k) {

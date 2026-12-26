@@ -1,6 +1,16 @@
 import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { arch, archAt, archCentre, archYaw, southRing, tall } from '../regional/memorialPlan'
+import {
+  arch,
+  archAt,
+  archCentre,
+  archYaw,
+  centreBay,
+  centreSill,
+  porchPier,
+  southRing,
+  tall,
+} from '../regional/memorialPlan'
 import {
   band,
   both,
@@ -61,7 +71,7 @@ const along = (a: Vec2, b: Vec2, d: number): Vec2 => {
   return [a[0] + ((b[0] - a[0]) * d) / w, a[1] + ((b[1] - a[1]) * d) / w]
 }
 /** Metres from the arch to each bay of a wing. The fifth holds the centrepiece or the door. */
-const bays = Array.from({ length: 9 }, (_, i) => 7.1 + 2.25 * i),
+const bays = Array.from({ length: 9 }, (_, i) => centreBay + 2.25 * (i - 4)),
   middle = bays[4]
 const regular = bays.filter((_, i) => i < 3 || i > 5)
 /** Top of the arch front, and the springing line of its vault. */
@@ -86,7 +96,7 @@ function centrepiece(k: Kit, x: number) {
   // Balcony-like sill on brackets over a small grille.
   k.box(x, 2.04, 0.12, 2.0, 0.22, 0.52, stone)
   k.box(x, 1.68, 0.1, 1.86, 0.5, 0.4, stone)
-  k.box(x, 1.42, 0.15, 2.02, 0.09, 0.56, weathered)
+  k.box(x, 1.42, centreSill.front - 0.28, centreSill.w, 0.09, 0.56, weathered)
   for (const s of both) k.box(x + s * 0.76, 1.19, 0.1, 0.2, 0.38, 0.4, stone)
   k.box(x, 1.19, 0.005, 1.3, 0.34, 0.03, dark)
   for (let i = -5; i <= 5; i++)
@@ -97,9 +107,9 @@ function centrepiece(k: Kit, x: number) {
 function porch(k: Kit, x: number, ground: number) {
   const out = 0.3
   for (const s of both) {
-    const u = x + s * 1.75
+    const u = x + s * porchPier.x
     k.box(u, 3.2, out - 0.15, 0.62, 4.6, 0.36, brick)
-    k.box(u, 0.5, out - 0.12, 0.76, 1.04, 0.46, stone)
+    k.box(u, 0.5, porchPier.front - 0.23, porchPier.w, 1.04, 0.46, stone)
     k.box(u, 5.26, out - 0.1, 0.7, 0.42, 0.4, stone)
     k.box(u, 5.46, out - 0.07, 0.82, 0.07, 0.46, cap)
     for (const t of both) k.cyl(u + t * 0.31, 5.33, out + 0.09, 0.105, 0.105, 0.08, cap, 12, Math.PI / 2)
@@ -220,7 +230,7 @@ function archFront(k: Kit, base: number, garden: boolean) {
     quoin(k, s > 0 ? l : r - 0.62, s > 0 ? l + 0.62 : r, s > 0 ? 'left' : 'right')
     // Stone pilaster of the opening, and the brick wall of the passage behind it.
     const u = s * (way + pilaster / 2)
-    k.box(u, (5.27 + base) / 2, -0.24, pilaster, 5.27 - base, 0.6, stone)
+    k.box(u, (5.27 + base) / 2, -0.22, pilaster, 5.27 - base, 0.56, stone)
     k.box(u, 5.16, -0.22, pilaster + 0.07, 0.14, 0.66, cap)
     k.box(u, 0.5, -0.2, pilaster + 0.06, 1.02, 0.66, stone)
     if (garden) {
@@ -419,7 +429,7 @@ function passage(k: Kit, base: number) {
       if (lodge.length) {
         k.box(0.1, 1.2, -0.12, 1.1, 2.36, 0.06, timber)
         k.box(0.1, 1.6, -0.09, 0.8, 1.1, 0.05, 'glass:#3b434a')
-        for (const x of both) k.box(0.1 + x * 0.64, 1.2, 0.03, 0.18, 2.5, 0.2, stone)
+        for (const x of both) k.box(0.1 + x * 0.63, 1.2, 0.03, 0.18, 2.5, 0.2, stone)
         k.box(0.1, 2.5, 0.05, 1.7, 0.22, 0.26, stone)
       }
       for (const x of [-1.75, 1.75]) {

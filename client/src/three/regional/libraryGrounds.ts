@@ -2,10 +2,22 @@ import type { Vec2 } from '../../geo'
 import { panel } from '../blocks/botolphMasonry'
 import { terrain, type Kit } from '../kit'
 import { yawOf } from '../streetPlan'
-import { both, brick, course, flat, grille, shade, spread, stone, stoneDoor, weathered } from './universityLibraryParts'
+import {
+  both,
+  brick,
+  course,
+  flat,
+  grille,
+  shade,
+  spread,
+  stone,
+  stoneDoor,
+  weathered,
+} from './universityLibraryParts'
 import {
   bookStacks,
   depth,
+  flank as block,
   front,
   gravel,
   handrails,
@@ -15,7 +27,9 @@ import {
   libraryYaw,
   podium,
   podiumBenches,
+  screenPier,
   screens,
+  screenShrubs,
   screenTop,
 } from './libraryPlan'
 import { along, shrub } from './placeParts'
@@ -45,9 +59,9 @@ function steps(k: Kit) {
   for (let i = 1; i < risers; i++) {
     const top = (rise * (risers - i)) / risers
     k.box(0, top / 2 - 0.1, head + (i - 0.5) * deep, wide, top + 0.2, deep, i % 2 ? mossy : 'portland:#aba491')
-    k.box(0, top - 0.025, head + i * deep + 0.006, wide, 0.05, 0.03, 'portland:#c2baa8')
+    k.box(0, top - 0.019, head + i * deep + 0.006, wide, 0.05, 0.03, 'portland:#c2baa8')
   }
-  k.box(0, rise - 0.025, head + 0.006, wide, 0.05, 0.03, 'portland:#c2baa8')
+  k.box(0, rise - 0.019, head + 0.006, wide, 0.05, 0.03, 'portland:#c2baa8')
   for (const x of handrails) {
     const at = (z: number) => (z < head ? rise : z > foot ? 0 : rise * (1 - (z - head) / (foot - head)))
     for (const h of [0.5, 0.95]) k.rod(x, rise + h, head - 0.1, x, h, foot + 0.05, 0.026, iron, 6)
@@ -61,9 +75,9 @@ function steps(k: Kit) {
 /** Solid block of brick at each side of the forecourt, on a stepped stone foot. */
 function flank(k: Kit, s: number, floor: number) {
   const inner = podium.half,
-    outer = 18.6,
+    outer = block.outer,
     top = 2.72,
-    long = 13
+    long = block.front
   const w = outer - inner
   k.at((s * (inner + outer)) / 2, 0, long / 2, 0, () => {
     k.box(0, 1.2, 0, w, 2.9, long, brick)
@@ -71,7 +85,7 @@ function flank(k: Kit, s: number, floor: number) {
     k.box(0, top + 0.06, 0, w - 0.1, 0.08, long - 0.1, 'portland:#918d84')
     // East front: a stone seat below a stone dado, as on 8 May 2015. Its banner is left out.
     k.at(0, 0, long / 2, 0, () => {
-      k.box(0, 0.18, 0.45, w + 0.24, 0.7, 0.9, stone)
+      k.box(0, 0.18, block.seat / 2, w + 0.24, 0.7, block.seat, stone)
       k.box(0, 0.58, 0.5, w + 0.3, 0.12, 1, weathered)
       k.box(0, 0.98, 0.14, w + 0.12, 0.72, 0.28, stone)
       k.box(0, 1.4, 0.13, w + 0.18, 0.14, 0.32, weathered)
@@ -225,21 +239,10 @@ export function furniture(k: Kit) {
     for (const [x, z] of [line[0], line[line.length - 1]])
       terrain(k, () =>
         k.at(x, 0, z, yawOf(line[0], line[1]), () => {
-          k.box(0, 0.65, 0, 0.62, 1.5, 0.56, 'portland:#a8a294')
+          k.box(0, 0.65, 0, screenPier[0], 1.5, screenPier[1], 'portland:#a8a294')
           k.box(0, 1.41, 0, 0.7, 0.1, 0.64, 'portland:#7d7b76')
         })
       )
-    // Clipped shrubs on the lawn side.
-    const [[x, z], [u, v]] = line
-    spread(0.08, 0.92, 9).forEach((t, i) => {
-      if (i % 4 !== 3)
-        shrub(
-          k,
-          x + (u - x) * t + 1.3,
-          z + (v - z) * t,
-          0.95 + ((i * 5) % 4) * 0.12,
-          i % 3 ? '#47663a' : '#5b7440'
-        )
-    })
   }
+  for (const { place, size, tint } of screenShrubs) shrub(k, ...place, size, tint)
 }

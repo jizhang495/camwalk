@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { octagon, stoneSeat } from './ashbyPlan'
+import { linkWalls, octagon, stoneSeat } from './ashbyPlan'
 import {
   both,
   bow,
@@ -219,9 +219,8 @@ function lantern(k: Kit) {
 function links(k: Kit) {
   const slope = (z: number) => 6.6 + 0.7 * (11.4 - Math.abs(z)) - 0.06
   for (const s of both) {
-    const near: Vec2 = [14.3, s * 9.5],
-      far: Vec2 = s < 0 ? [10.3, -13.45] : [10.35, 13.25]
-    const ends: [Vec2, Vec2] = s < 0 ? [near, far] : [far, near]
+    const ends = linkWalls[s < 0 ? 0 : 1],
+      [near, far] = s < 0 ? ends : [ends[1], ends[0]]
     const low = slope(far[1]),
       high = slope(near[1])
     side(k, ...ends, (w) => {
