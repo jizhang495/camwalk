@@ -397,22 +397,19 @@ export const plants: Plant[] = [
   [1710.8, -287.6, 2.11, 1.09, 'y'],
 ]
 
-/** Clipped hedges: name, line, depth and height. */
+/** Clipped hedges: name, line, depth and height. The crescent ends behind the pavement of the road. */
 export const hedges: [name: string, line: Vec2[], depth: number, height: number][] = [
   [
     'crescent',
     [
-      [1640.36, -309.54],
-      [1643.51, -308.97],
+      [1643.27, -309.01],
       [1646.3, -307.7],
       [1648.7, -306.02],
       [1649.66, -304.84],
       [1650.82, -301.01],
       [1650.99, -298.29],
       [1650.64, -296.29],
-      [1649.84, -293.87],
-      [1648.85, -292.23],
-      [1647.32, -290.85],
+      [1649.08, -292.62],
     ],
     0.95,
     0.85,
