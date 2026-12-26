@@ -18,6 +18,8 @@ import type { StreetStudy } from '../streetStudies'
 // https://www.rightmove.co.uk/properties/151810823
 // 256 to 272 (21 August 2024), https://www.geograph.org.uk/photo/7928840
 // 288 to 298 (21 August 2024), https://www.geograph.org.uk/photo/7928830
+// 235 to 241 with their roofs, and the lamp opposite 229, from above 30 Vinery Way
+// (January 2026), https://www.rightmove.co.uk/properties/171409856
 // The pavement and other rows of the same design (22 August 2017),
 // https://www.geograph.org.uk/photo/5515293
 //
@@ -25,7 +27,7 @@ import type { StreetStudy } from '../streetStudies'
 // those which were seen, with their doors placed by the chimneys. The ground
 // floors of 256 to 266, the fronts of 272, 274 and 296, the side door of 270,
 // most door colours, what grows in the gardens, and the places of all lamps
-// and poles but the two lamps in the photographs of the south side.
+// and poles but the three lamps in photographs of the south side.
 
 type Add = NonNullable<HomeChange['add']>[number]
 type Fence = NonNullable<HomeChange['fences']>[number]
@@ -107,7 +109,7 @@ const council = {
   stack: 'far',
   stackWall: 'gault:#a7966f',
   stackHigh: 1.2,
-  pots: 2,
+  pots: 3,
   potColour: '#a8503a',
   paving: 'tarmac',
 } satisfies Partial<HomeRow>
@@ -167,7 +169,7 @@ export default {
     [7, 1, 28, 'lamp'],
     [7, 1, 66, 'lamp'],
     [7, 1, 104.5, 'lamp'],
-    [9, 1, 14, 'lamp'],
+    [9, 1, 24, 'lamp'],
     [9, 1, 73.3, 'lamp'],
     [7, -1, 72.8, 'pole'],
     [8, -1, 28.4, 'pole'],
@@ -329,14 +331,14 @@ export default {
       26,
       5.52
     ),
-    // 225 to 233. The roof of 225 has newer, redder tiles.
+    // 225 to 233.
     fenced(
       {
         ...council,
         ridge: 8.05,
         depth: 8.65,
         homes: [
-          ['w133033441', 'R', { ...open, stack: 'none', cover: 'pantile:#7d4c3a', paint: '#e6e3da' }],
+          ['w133033441', 'R', { ...open, stack: 'none', paint: '#e6e3da' }],
           [
             'w430376376',
             'L',
@@ -359,20 +361,38 @@ export default {
       24,
       5.66
     ),
-    // 235 to 241. The roof runs on over 243.
+    // 235 to 241, seen from the air. The roof runs on over 243 to 249. The first two have
+    // newer tiles, and the fronts of 237 and 239 are white.
     fenced(
       {
         ...council,
         ridge: 8.05,
         depth: 8.75,
         homes: [
-          ['w133033445', 'L', { garden: 'hedge', drive: 'none', paint: '#3d2f2b' }],
+          [
+            'w133033445',
+            'L',
+            { garden: 'hedge', drive: 'none', cover: 'pantile:#66504e', crest: '#614b48', paint: '#3d2f2b' },
+          ],
           [
             'w430376383',
             'R',
-            { ...beside(6.2, 1.1), ...single, add: [room(0, 2.6, 8.7, 12, [2.4, 3.4])], paint: '#e6e3da' },
+            {
+              ...beside(6.2, 1.9),
+              ...single,
+              wall: 'painted:#ebe6dc',
+              cover: 'pantile:#6b4a3f',
+              loft: ['lights'],
+              roofLights: [0.16, 0.8],
+              add: [room(0, 2.6, 8.7, 12, [2.4, 3.4])],
+              paint: '#e6e3da',
+            },
           ],
-          ['w430376385', 'L', { garden: 'wall', drive: 'front', divider: 'fence', paint: '#35506b' }],
+          [
+            'w430376385',
+            'L',
+            { wall: 'painted:#efeee9', garden: 'wall', drive: 'front', divider: 'fence', paint: '#35506b' },
+          ],
           ['w430376390', 'R', { ...behind('hedge', 1), paint: '#6d2a26', doorStyle: 'fan' }],
         ],
       },
