@@ -16,8 +16,8 @@ import type { BuildingDetail } from './types'
 const brick = coat('gault:#a8926a').tint,
   slate = coat('slate:#54575c').tint,
   dark = '#2c2f33',
-  red = '#b3262c',
-  stone = 'stone:#b5a88e'
+  red = '#c4232b',
+  stone = 'portland:#b3ac9b'
 
 const w = 9.81,
   deep = -9.44,

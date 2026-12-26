@@ -7,7 +7,7 @@ import { region } from '../../geo/region'
 // Metres along the front to the car park from its left end, then into the house.
 export const office = 'w146356316'
 export const porch = { from: 0.32, to: 9.47, deep: 1.25, ceiling: 2.62 }
-export const column = { at: 0.95, out: 0.22, r: 0.16 }
+export const column = { at: 0.95, out: 0.2, r: 0.21 }
 
 const ring = region.buildings.find((b) => b.id === office)?.points ?? []
 const [a, b] = ring.length === 4 ? ring.slice(1) : ([[0, 0], [1, 0]] as Vec2[])

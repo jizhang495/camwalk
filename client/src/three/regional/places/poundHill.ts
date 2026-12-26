@@ -46,9 +46,9 @@ const old = coat('gault:#a18a66').tint,
   coping = coat('gault:#93825f').tint,
   green = '#1f8a5c',
   black = 'metal:#1f2224',
-  slab = 'stone:#a39b88',
+  slab = 'portland:#a49e90',
   tarmac = 'asphalt:#b3a9a6',
-  bricks = 'herringbone:#cdb0a4',
+  bricks = 'herringbone:#e6cfc2',
   lawn = 'grass:#8a9f58'
 const pavers = 'herringbone:#e6ecee'
 
@@ -71,16 +71,22 @@ function wall(k: Kit, stops: [at: Vec2, high: number][], tint: string, cap = cop
         k.tri(p, q, r, finish, [uv(p), uv(q), uv(r)])
         k.tri(p, r, s, finish, [uv(p), uv(r), uv(s)])
       }
+      // Bricks on edge lie across the wall, so their courses run along it
+      const edge = (p: P3, q: P3, r: P3, s: P3, wide: number) => {
+        const [l, m] = [uv(p)[0], uv(q)[0]]
+        k.tri(p, q, r, cap, [[0, l], [0, m], [wide, m]])
+        k.tri(p, r, s, cap, [[0, l], [wide, m], [wide, l]])
+      }
       for (let j = 0; j < n; j++) {
         const [l, r] = [j / n, (j + 1) / n],
           [p, q] = [from + (high - from) * l, from + (high - from) * r].map((h) => h - 0.11)
         for (const s of [1, -1]) {
           const [u, v, m, w] = s > 0 ? [l, r, p, q] : [r, l, q, p]
           quad(at(u, s, -0.35), at(v, s, -0.35), at(v, s, w), at(u, s, m), tint)
-          quad(at(u, s, m, 0.14), at(v, s, w, 0.14), at(v, s, w + 0.11, 0.14), at(u, s, m + 0.11, 0.14), cap)
-          quad(at(u, s, m), at(v, s, w), at(v, s, w, 0.14), at(u, s, m, 0.14), cap)
+          edge(at(u, s, m, 0.14), at(v, s, w, 0.14), at(v, s, w + 0.11, 0.14), at(u, s, m + 0.11, 0.14), 0.11)
+          edge(at(u, s, m), at(v, s, w), at(v, s, w, 0.14), at(u, s, m, 0.14), 0.03)
         }
-        quad(at(l, 1, p + 0.11, 0.14), at(r, 1, q + 0.11, 0.14), at(r, -1, q + 0.11, 0.14), at(l, -1, p + 0.11, 0.14), cap)
+        edge(at(l, 1, p + 0.11, 0.14), at(r, 1, q + 0.11, 0.14), at(r, -1, q + 0.11, 0.14), at(l, -1, p + 0.11, 0.14), thick * 1.14)
       }
       for (const t of [0, 1]) {
         const h = t ? high : from
@@ -119,7 +125,8 @@ function schoolWalls(k: Kit) {
   const mid: Vec2 = [(gate[0][0] + gate[1][0]) / 2, (gate[0][1] + gate[1][1]) / 2]
   stand(k, mid, yaw, () => {
     const w = length(gate[0], gate[1]) - 0.46
-    k.box(0, 0.83, 0, w, 1.5, 0.035, green)
+    k.box(0, -0.06, 0, w, 0.16, 0.34, slab)
+    k.box(0, 0.79, 0, w, 1.58, 0.035, green)
     for (let i = 0; i <= 6; i++) k.box(-w / 2 + (i * w) / 6, 0.83, 0.024, 0.022, 1.5, 0.018, '#1a7850')
     k.box(w / 2 - 0.03, 0.85, 0.02, 0.07, 1.6, 0.07, green)
   })
@@ -140,7 +147,7 @@ function schoolWalls(k: Kit) {
 function garden(k: Kit) {
   pave(k, [school(-7.4, -11.1), school(-7.4, 2), school(-10.6, 0.8), school(-14.5, 0), school(-20, -2.4), school(-24, -6), school(-25.9, -9.6), school(-25.9, -11.1)], -0.02, lawn)
   // Path from the gate to the door
-  pave(k, [school(-10.3, 0.95), school(-9.6, 1.15), school(-7.9, -1.9), school(-7.4, -1.9), school(-7.4, -3), school(-8.5, -3)], -0.008, flags)
+  pave(k, [school(-10.35, 1.17), school(-9.55, 1.35), school(-7.9, -1.9), school(-7.4, -1.9), school(-7.4, -3), school(-8.5, -3)], -0.008, flags)
 }
 function* shrubs(k: Kit) {
   const gold = ['#e5dc6d', '#d3cf62', '#f0e88a', '#b9c257'],
@@ -236,7 +243,7 @@ function* paint(k: Kit) {
   // Pavement from the pub along the wall, past School House and round its garden
   kerbside(
     k,
-    [lanePier, school(-26.15, -9.6), school(-24.25, -5.8), school(-20.2, -2.15), school(-14.55, 0.25), school(-7.4, 2.2), school(-7.3, 2.76), school(0.1, 2.76), ...forecourtWall.map(([p]) => p), [-308.9, -739.7]],
+    [lanePier, school(-26.15, -9.6), school(-24.25, -5.8), school(-20.2, -2.15), school(-14.53, 0.27), school(-10.73, 1.09), school(-9.27, 1.42), school(-7.57, 2.2), school(-7.3, 2.76), school(0.1, 2.76), ...forecourtWall.map(([p]) => p), [-308.9, -739.7]],
     ['w3994561'],
     pavers,
     7

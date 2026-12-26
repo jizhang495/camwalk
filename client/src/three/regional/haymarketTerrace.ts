@@ -33,6 +33,7 @@ export const wall = coat('gault:#a08f6e').tint,
   slates = coat('slate:#62666c').tint
 const red = coat('brick:#b9694c').tint,
   trim = '#eceae2',
+  ledge = 'portland:#b0a997',
   black = 'metal:#26282a',
   crest = 'slate:#8b7f78',
   clay = '#c08a5e'
@@ -103,7 +104,7 @@ function facade(s: Stage, o: HaymarketHouse, w: number) {
           const part = { ...h, x: h.x + (t * h.w) / 4, w: twin ? h.w / 2 : h.w }
           paintedSash(k, part, trim, { cols: 1, sill: false, net: h.y > 3 ? 0 : 0.42, edge: 0.06 })
         }
-        k.box(h.x, h.y - 0.05, 0.03, h.w + 0.2, 0.1, 0.2, 'stone:#b9ad95')
+        k.box(h.x, h.y - 0.05, 0.03, h.w + 0.2, 0.1, 0.2, ledge)
       }
       for (const h of tall) arch(k, h.x, head, 0.47)
       arch(k, door.x, head, 0.55)
@@ -124,7 +125,7 @@ function facade(s: Stage, o: HaymarketHouse, w: number) {
         k.box(x + t * 0.2, floor + 1.45, -0.122, 0.28, 0.9, 0.012, shade(o.door, 0.86))
       }
       k.box(x, floor + 0.95, -0.118, 0.26, 0.06, 0.02, '#b8a468')
-      k.box(x, floor - 0.1, 0.02, wide + 0.12, 0.2, 0.44, 'stone:#a49d90')
+      k.box(x, floor - 0.1, 0.02, wide + 0.12, 0.2, 0.44, ledge)
       // Gutter, and a downpipe at the party wall
       k.rod(0, eaves - 0.02, 0.17, w, eaves - 0.02, 0.17, 0.055, black, 6)
       k.rod(w - 0.06, eaves - 0.05, 0.1, w - 0.06, s.ground(w, 0.2), 0.06, 0.04, '#d9d9d4', 6)

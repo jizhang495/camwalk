@@ -30,7 +30,7 @@ const sooty = coat('gault:#998869').tint,
   green = '#1f7a55',
   buff = 'stock:#d2bd90',
   clay = '#b8593c',
-  stone = 'stone:#b9ad95',
+  stone = 'portland:#b0a997',
   crest = 'slate:#8a8580'
 
 // School House: ridge a little behind the middle, then a lower slope behind it.
@@ -117,11 +117,14 @@ function greenDoor(k: Kit, x: number, sill: number, h: number, step: number) {
     k.box(x + t * 0.21, sill + 0.48, -0.073, 0.3, 0.55, 0.014, dark)
     k.box(x + t * 0.21, sill + 1.2, -0.073, 0.3, 0.66, 0.014, dark)
     k.box(x + t * 0.21, sill + h - 0.24, -0.073, 0.24, 0.26, 0.014, 'glass:#46525a')
+    // Boards along the returns of the opening
+    k.box(x + t * (w / 2 - 0.012), sill + h / 2, -0.035, 0.024, h, 0.085, white)
     // Case
     k.box(x + t * (w / 2 + 0.13), sill + h / 2 - step / 2, 0.05, 0.25, h + step, 0.1, white)
     for (let i = -1; i < 2; i++) k.box(x + t * (w / 2 + 0.13) + i * 0.065, sill + h / 2 + 0.12, 0.104, 0.022, h - 0.36, 0.014, '#cfcdc6')
     k.box(x + t * (w / 2 + 0.13), sill - step / 2 + 0.12, 0.06, 0.29, step + 0.3, 0.13, white)
   }
+  k.box(x, sill + h - 0.012, -0.035, w - 0.05, 0.024, 0.085, white)
   k.box(x, sill + h + 0.09, 0.05, w + 0.52, 0.18, 0.12, white)
   k.box(x, sill + h + 0.21, 0.1, w + 0.62, 0.07, 0.24, white)
   k.box(x, sill + h + 0.265, 0.11, w + 0.68, 0.04, 0.28, lead)
@@ -347,6 +350,7 @@ function schoolroom(s: Stage) {
       h = door.h
     k.box(x, entry + h / 2, -0.13, 0.95, h, 0.05, '#232427')
     k.box(x, entry + h / 2, -0.1, 0.02, h, 0.02, '#101113')
+    for (const t of both) k.box(x + t * 0.463, entry + h / 2, -0.055, 0.024, h, 0.09, '#1d1e21')
     for (const t of both)
       for (const [v, tall] of [
         [0.45, 0.55],
@@ -401,6 +405,7 @@ function cupolaBlock(s: Stage) {
     k.box(at(door.x), door.y + door.h / 2, -0.11, door.w, door.h, 0.05, '#25272b')
     for (const t of both) k.box(at(door.x) + t * 0.42, door.y + door.h / 2, -0.08, 0.05, door.h, 0.05, '#1b1c1f')
     k.box(at(door.x) - 0.3, door.y + 0.98, -0.07, 0.12, 0.03, 0.04, '#a7abad')
+    for (const t of both) k.box(at(door.x) + t * 0.438, door.y + door.h / 2, -0.045, 0.024, door.h, 0.07, '#1b1c1f')
     head(k, at(door.x), door.y + door.h, door.w, buff, 0.24)
     // Pale bricks let in down the jambs
     for (let i = 0; i < 9; i++) for (const t of both) k.box(at(door.x) + t * (0.57 - (i % 2) * 0.05), door.y + 0.12 + i * 0.225, 0.003, 0.22 - (i % 2) * 0.1, 0.07, 0.012, buff)
