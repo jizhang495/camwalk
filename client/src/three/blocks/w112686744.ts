@@ -123,7 +123,7 @@ function bay(k: Kit, u0: number, u1: number, v0: number, v1: number, roofs: type
 const model: BuildingDetail = {
   id: hostel.id,
   name: '23 West Road',
-  view: [-763.4, 190.5, -768.5, 180.1, 4.5],
+  view: [-763.4, 191.9, -768.5, 180.1, 4.5],
   eaves: level,
   roofRise: ridge - level,
   mass(k) {

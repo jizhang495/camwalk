@@ -73,7 +73,7 @@ const model: BuildingDetail = {
   id: brown.id,
   name: 'Brown Hostel',
   aliases: ['21 West Road'],
-  view: [-757.2, 186.5, -751, 174.8, 4.2],
+  view: [-750.7, 187.5, -748.5, 174.6, 4.2],
   eaves: 5,
   roofRise: 2.8,
   mass(k) {
