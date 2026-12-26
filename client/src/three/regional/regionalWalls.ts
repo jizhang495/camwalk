@@ -14,6 +14,7 @@ import { ramanujanSolids } from './ramanujanPlan'
 import { annsCourtSolids } from './annsCourtPlan'
 import { annsLibrarySolids } from './annsLibraryPlan'
 import { ashbySolids } from './ashbyPlan'
+import { beaufortSolids } from './beaufortPlan'
 import { beaulandsSolids } from './beaulandsPlan'
 import { belvoirBoatSolids } from './belvoirBoatsPlan'
 import { boathouseSolids } from './boathousePlan'
@@ -182,6 +183,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // Park Street Primary School has two walled yards with gates and a barrier at the kerb, 1 Park Parade a garden wall.
 // The terraces of Portugal Street have railed areas and steps, the hotel on Park Street has beds and tables in its court.
 // 286 Mill Road has a shop, a store and yard walls outside its outline, 300 two rear wings.
+// Beaufort Place has a pergola, two low walled ranges, hedges, rails and limes towards the lane.
 // The houses on Coleridge Road have bays, a carport, garden walls, hedges and fences.
 // The shops of the Beehive Centre have white columns, bollards and a boarded screen.
 // 62 to 72 Jesus Lane have railed areas, steps, bays and rear wings.
@@ -223,6 +225,7 @@ export const regionalWalls = [
   ...jesusSolids,
   ...belvoirBoatSolids,
   ...beaulandsSolids,
+  ...beaufortSolids,
   ...kimberleyBoatSolids,
   ...unitarianSolids,
   ...ramanujanSolids,
