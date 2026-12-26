@@ -4,7 +4,7 @@ import { onFront } from '../regional/gwydirParts'
 import type { BuildingDetail } from './types'
 
 // 205 Coleridge Road, the second house of a row of three. Sources and estimates for this and 203
-// are in ../regional/coleridgeModern.ts. The third house, w326366991, has no model yet.
+// are in ../regional/coleridgeModern.ts. The third house is w326366991.
 export default {
   id: plan.south,
   name: '205 Coleridge Road',

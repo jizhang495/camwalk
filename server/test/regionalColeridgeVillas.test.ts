@@ -68,6 +68,8 @@ test('Walls that stand outside the mapped outlines stop a walker', () => {
     south(4, 2.7),
     south(modern.gate[1], fence.line + 0.6)
   )
+  const last = frameOf({ id: modern.last, edge: modern.edge })!
+  shut('third house', last(4, fence.line), last(modern.wideSouth, -1.5), last(4, 2.7))
   const mews = frameOf(ashbury)!
   shut('Ashbury Terrace', mews(18, -3.8), mews(2.3, 0.2), mews(-10, 4.4), mews(6, 1.5))
 })
@@ -94,5 +96,7 @@ test('Ways to the doors stay open', () => {
   // The gate stands on the boundary, so its middle lies between both frames.
   const [[x, z], [X, Z]] = [north(a, modern.fence.line), south(b, modern.fence.line)]
   free('shared gate', [(x + X) / 2, (z + Z) / 2], north(6, 1.5), south(1, 1.5), north(0.45, -0.5))
+  const last = frameOf({ id: modern.last, edge: modern.edge })!
+  free('third house', last(modern.lastGate / 2, modern.fence.line), last(1, 1.5))
   free('open garage', north(carport.u[1] - 1, 0.1), north(carport.u[1] + 0.6, 0.1))
 })

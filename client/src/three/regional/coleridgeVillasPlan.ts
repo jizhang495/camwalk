@@ -159,6 +159,8 @@ export const lichfield = {
 export const modern = {
   north: 'w326366990',
   south: 'w326366992',
+  /** Third house of the row. No picture shows it, so it repeats 205. */
+  last: 'w326366991',
   edge: 2,
   wide: 7.96,
   wideSouth: 8.4,
@@ -174,6 +176,8 @@ export const modern = {
   fence: { line: -3.3, from: 2.65, high: 1.85 },
   /** Shared gate on the boundary, standing open: its ends on the ground of 203 and of 205. */
   gate: [7.36, 0.43] as Vec2,
+  /** Way in to the third house, beside the fence of 205. */
+  lastGate: 1.5,
   carport: { u: [-13, -7.4] as Vec2, v: [-2.6, 2.8] as Vec2, store: -15.6, high: 2.25 },
   /** Three wheeled bins beside the open end of the garage. */
   bins: { u: [-6.85, -6.2, -5.55], v: 2.1 },
@@ -369,9 +373,10 @@ for (const [name, house] of Object.entries(twins)) {
 }
 {
   const at = frameOf({ id: modern.north, edge: modern.edge }),
-    next = frameOf({ id: modern.south, edge: modern.edge })
-  if (at && next) {
-    const { wide, wideSouth, deep, black, low, fence, gate, carport } = modern
+    next = frameOf({ id: modern.south, edge: modern.edge }),
+    last = frameOf({ id: modern.last, edge: modern.edge })
+  if (at && next && last) {
+    const { wide, wideSouth, deep, black, low, fence, gate, carport, lastGate } = modern
     open(
       modern.north,
       (
@@ -385,17 +390,21 @@ for (const [name, house] of Object.entries(twins)) {
         ] as Vec2[]
       ).map((p) => at(...p))
     )
-    open(
-      modern.south,
-      (
-        [
-          [0, low.front],
-          [wideSouth, low.front],
-          [wideSouth, deep],
-          [0, deep],
-        ] as Vec2[]
-      ).map((p) => next(...p))
-    )
+    for (const [id, map] of [
+      [modern.south, next],
+      [modern.last, last],
+    ] as const)
+      open(
+        id,
+        (
+          [
+            [0, low.front],
+            [wideSouth, low.front],
+            [wideSouth, deep],
+            [0, deep],
+          ] as Vec2[]
+        ).map((p) => map(...p))
+      )
     const { u, v, store, high } = carport,
       { bins } = modern
     solids.push(
@@ -409,6 +418,8 @@ for (const [name, house] of Object.entries(twins)) {
       ...solidLine('coleridge-203-gate', [next(gate[1], fence.line), next(gate[1], fence.line + 1)], 0.08, 1.8),
       ...line(next, 'coleridge-205-fence', [gate[1], wideSouth], fence.line, 0.12, fence.high),
       ...solidLine('coleridge-205-end', [next(wideSouth, fence.line), next(wideSouth, 0)], 0.12, fence.high),
+      ...line(last, 'coleridge-last-fence', [lastGate, wideSouth], fence.line, 0.12, fence.high),
+      ...solidLine('coleridge-last-end', [last(wideSouth, fence.line), last(wideSouth, 0)], 0.12, fence.high),
       ...solidLine('coleridge-carport-back', [at(u[1], v[1]), at(u[0], v[1])], 0.14, high),
       ...solidLine('coleridge-carport-front', [at(u[1], v[0]), at(u[0], v[0])], 0.14, high),
       ...solidLine('coleridge-carport-end', [at(u[0], v[0]), at(u[0], v[1])], 0.14, high),

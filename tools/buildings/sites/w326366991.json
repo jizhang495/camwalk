@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "House south of 205 Coleridge Road",
+      "address": "Coleridge Road, Cambridge",
+      "source": "https://www.openstreetmap.org/way/326366991",
+      "windows": "The map shows a third house of the same width and depth as 203 and 205. In the view of 9 May 2017 a tree hides its place behind the fence. https://www.geograph.org.uk/photo/5383636"
+    }
+  ],
+  "issues": [
+    "No picture shows this house. The model repeats 205, so its form, openings and heights are estimates, and its number is not known."
+  ]
+}

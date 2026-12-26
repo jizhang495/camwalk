@@ -15,7 +15,8 @@ import { at, P } from './rossParts'
 //   https://www.geograph.org.uk/photo/7341763 (15 November 2022, with the open garage and the fence)
 // all by John Sutton, CC BY-SA 2.0. The survey of 2019 shows nothing here, so heights scale to the
 // fence and the door heights in the pictures. The fence hides the ground floor. Its glazing, the
-// backs and the roofs are estimates.
+// backs and the roofs are estimates. The map has a third house of the same width and depth south of
+// them. A tree hides that place in the pictures, so its model repeats 205 and is an estimate.
 const render = coat('render:#d9d8d1'),
   pale = coat('render:#a9aba8'),
   black = coat('zinc:#34363a'),
@@ -218,6 +219,18 @@ export function southYard(k: Kit) {
       )
     for (const y of [0.35, 1.6]) k.box(0, y, -0.035, long, 0.1, 0.045, dim(wood, 0.82))
   })
+}
+
+/** Fence of the third house, with a way in beside the end of the fence of 205. */
+export function lastYard(k: Kit) {
+  const map = frameOf({ id: plan.last, edge: plan.edge })
+  if (!map || k.scope === 'building') return
+  const {
+    fence: { line, high },
+    wideSouth: w,
+    lastGate,
+  } = plan
+  wovenPanels(k, [map(lastGate, line), map(w, line), map(w, 0)], high)
 }
 
 /** Open garage of both houses at the north end of the plot, with a store behind a picket gate. */
