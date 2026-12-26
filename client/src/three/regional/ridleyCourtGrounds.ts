@@ -1,6 +1,7 @@
 import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
 import { rigid, terrain, type Kit } from '../kit'
+import { foliage, leafyShrub } from '../plants'
 import { length, yawOf } from '../streetPlan'
 import { broadTree } from './castleEndTrees'
 import { course } from './newCourtStone'
@@ -32,9 +33,11 @@ import {
   hedge,
   lawns,
   paths,
+  shed,
   shrubs,
   trees,
   turret,
+  verge,
   wallGate,
   yardPier,
   yardWall,
@@ -44,7 +47,7 @@ import { bench as seat } from './wychfieldParts'
 // Dashwood House, the lawn and paths of the court of Ridley Hall, and the
 // tall garden wall on Sidgwick Avenue. Sources and estimates stand in
 // blocks/w138157375.ts and blocks/w138157371.ts.
-const wallBrick = 'brick:#c4a48b',
+const wallBrick = 'brick:#dcc6a4',
   coping = 'brick:#77787c',
   gate = 'matte:#a98a63',
   copper = 'matte:#9ccbb8',
@@ -89,6 +92,8 @@ export function courtGrounds(k: Kit) {
   terrain(k, () => {
     for (const ring of lawns) k.convexGround(ring.slice().reverse(), 0.008, 'grass:#78a556')
     for (const ring of paths) k.convexGround(ring.slice().reverse(), 0.014, 'asphalt:#bcb6aa')
+    for (const ring of verge) for (const part of along(ring)) level(k, part, 0.008, 'asphalt:#b4afa7')
+    timberShed(k)
     for (const ring of flagged) k.convexGround(ring.slice().reverse(), 0.018, 'flags:#cfc6b4')
     for (const line of gardenWalls)
       for (let i = 1; i < line.length; i++) tall(k, line[i - 1], line[i], gardenWall.height, gardenWall.depth)
@@ -122,7 +127,11 @@ export function courtGrounds(k: Kit) {
       to = at(chapel.south)
     for (const [u, v, w, h, gold] of shrubs) {
       const [x, z] = to(u, v)
-      bush(k, r, x, z, w, h, gold ? ['#e6d24a', '#d8c63c', '#f0de62'] : evergreen, gold ? '#8f8a3a' : undefined)
+      if (gold)
+        rigid(k, k.ground(x, z), () =>
+          leafyShrub(k, [x, 0, z], w, h, foliage('#c9b52c'), { seed: 5, size: 0.4 })
+        )
+      else bush(k, r, x, z, w, h, evergreen)
     }
     const [bx, bz] = to(bench.u, bench.v)
     rigid(k, k.ground(bx, bz), () => k.at(bx, 0.02, bz, turret.yaw, () => seat(k, bench.w, 'matte:#a5794f')))
@@ -136,11 +145,77 @@ export function courtGrounds(k: Kit) {
       girth: h / 48,
       tints: dark ? ['#6f8f5f', '#5f7f54', '#7d9a68'] : ['#9ab46c', '#abc37c', '#8ba65e'],
       bark: '#6a6155',
-      limbs: 18,
-      sprays: 38,
-      size: 0.72,
+      limbs: 20,
+      sprays: 62,
+      size: 0.9,
       tight: 0.95,
     })
+}
+
+/** A strip cut across into parts of about four metres, so that it keeps to the slope. */
+const along = ([a, b, c, d]: Vec2[]): Vec2[][] => {
+  const n = Math.round(length(a, b) / 4),
+    on = (p: Vec2, q: Vec2, t: number): Vec2 => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]
+  return Array.from({ length: n }, (_, i) => [
+    on(a, b, i / n),
+    on(a, b, (i + 1) / n),
+    on(d, c, (i + 1) / n),
+    on(d, c, i / n),
+  ])
+}
+function timberShed(k: Kit) {
+  const { west, east, north, south, eaves, ridge } = shed,
+    w = east - west,
+    d = south - north,
+    boards = 'matte:#4b423b'
+  rigid(k, k.ground((west + east) / 2, (north + south) / 2), () => {
+    for (const [a, b] of [
+      [
+        [west, south],
+        [east, south],
+      ],
+      [
+        [east, south],
+        [east, north],
+      ],
+      [
+        [east, north],
+        [west, north],
+      ],
+      [
+        [west, north],
+        [west, south],
+      ],
+    ] as [Vec2, Vec2][])
+      wall(k, a, b, (l) => {
+        const gable = Math.abs(l - w) < 0.01
+        pierced(
+          k,
+          0,
+          l,
+          -0.3,
+          gable
+            ? [
+                [0, eaves],
+                [l / 2, ridge],
+                [l, eaves],
+              ]
+            : eaves,
+          boards
+        )
+        const n = Math.round(l / 0.32)
+        for (let i = 0; i <= n; i++) {
+          const x = (i * l) / n,
+            high = gable ? eaves + (1 - Math.abs((2 * x) / l - 1)) * (ridge - eaves) : eaves
+          k.box(x, (high - 0.35) / 2, 0.012, 0.035, high + 0.3, 0.03, '#3a332d')
+        }
+      })
+    for (const s of [-1, 1]) {
+      const run = w / 2 + 0.25,
+        rise = ((ridge - eaves) * run) / (w / 2)
+      k.box((west + east) / 2 + (s * run) / 2, ridge - rise / 2 + 0.05, (north + south) / 2, Math.hypot(run, rise), 0.07, d + 0.4, 'felt:#5b5650', 0, 0, -s * Math.atan2(rise, run)) // prettier-ignore
+    }
+  })
 }
 
 /** Close boarded fence with concrete posts. */

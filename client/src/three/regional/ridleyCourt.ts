@@ -51,7 +51,7 @@ import { climber } from './newnhamPlanting'
 // and stone of the east range: the chapel with its bell turret (1891-92), the
 // North Block (1891-92) and the West Block (1912). Heights are metres above
 // the foundation. Sources and estimates stand in the building files.
-const door = 'matte:#b98a55',
+const door = 'matte:#8d6239',
   black = 'matte:#38322d',
   copper = 'matte:#93c3b0',
   grey = 'metal:#8d949a',
@@ -314,8 +314,8 @@ export function northBlock(k: Kit, base: number) {
     )
     // Boston ivy over the ground floor, cut back from the windows and doors.
     const open = [
-      ...spots.map((x): [number, number, number, number] => [x - 0.95, x + 0.95, 0.9, 3]),
-      ...stairBays.doors.map((x): [number, number, number, number] => [x - 1.15, x + 1.15, 0, 3.05]),
+      ...spots.map((x): [number, number, number, number] => [x - 0.76, x + 0.76, 0.95, 2.95]),
+      ...stairBays.doors.map((x): [number, number, number, number] => [x - 1, x + 1, 0, 3]),
     ]
     const growth = (x: number) => 3.35 + 0.35 * Math.sin(x * 1.7) + 0.25 * Math.sin(x * 4.1 + 1)
     const leaves = ['#8fa878', '#7f9a6c', '#9fb584', '#86a566']
@@ -325,11 +325,17 @@ export function northBlock(k: Kit, base: number) {
       [12.6, q[0]],
       [q[1], 24.6],
     ].entries())
-      climber(k, 31 + i, [l, r], (x) => growth(x) + (i === 3 ? 0.5 : 0), open, leaves, { z: 0.04 })
+      climber(k, 31 + i, [l, r], (x) => growth(x) + (i === 3 ? 0.5 : 0), open, leaves, {
+        z: 0.05,
+        density: 46,
+        size: 0.5,
+      })
     for (const [i, [l, r]] of [p, q].entries())
       climber(k, 41 + i, [l + 0.1, r - 0.1], (x) => 3.5 + 0.3 * Math.sin(x * 2.3), open, leaves, {
         z: stairBays.out + 0.04,
         foot: 0.9,
+        density: 40,
+        size: 0.5,
       })
   })
   // Avenue side, from the east.
@@ -429,10 +435,11 @@ function chapelSide(
   windows: Gothic[],
   piers: [number, number, number][],
   clear: Vec2[],
-  from = 0
+  from = 0,
+  holes: Light[] = []
 ) {
   wall(k, span.a, span.b, (w) => {
-    pierced(k, 0, w, base, 5.72, face, windows.map(gothicHole))
+    pierced(k, 0, w, base, 5.72, face, [...windows.map(gothicHole), ...holes])
     for (const o of windows) chapelWindow(k, o)
     const gaps = [...piers.map(([x, w]): Vec2 => [x - w / 2, x + w / 2]), ...clear]
     along(k, from, w, string, gaps, 0.15)
@@ -480,7 +487,8 @@ export function ridleyChapel(k: Kit, base: number) {
     [pair(4.6), pair(7.28), pair(9.98), pair(12.68), single(15.55)],
     chapelPiers.south,
     [[0.9, 2.84]],
-    0.9
+    0.9,
+    [{ ...parallel(chapelDoorway(base), 0.24), depth: 0 }]
   )
   chapelSide(k, north, base, [single(1.35), ...[4.1, 6.8, 9.5, 12.2, 15.1].map(pair)], chapelPiers.north, [])
   chapelDoor(k, base)
@@ -514,19 +522,20 @@ export function ridleyChapel(k: Kit, base: number) {
   bellTurret(k, base)
 }
 
+const chapelDoorway = (base: number) => light(1.92, 1.24, base, 1.95, 0.82, 0.3, dress)
 /** Stone bay beside the turret: pointed doorway, blind arches and two slits below the cornice. */
 function chapelDoor(k: Kit, base: number) {
   wall(k, chapel.south.a, chapel.south.b, () => {
     const [l, r] = [0.88, 2.82],
-      x = 1.92,
       z = 0.1,
-      o = light(x, 1.24, base, 1.95, 0.82, 0.3, dress)
+      o = chapelDoorway(base),
+      { x } = o
     k.at(0, 0, z, 0, () => {
       pierced(k, l, r, base, 5.46, dress, [{ ...parallel(o, 0.24), depth: 0 }])
       orders(k, o, 0.24, 0, 0.32, 3, [dress, aged, dress])
       hoodMould(k, o, 0.3, 0, 0.1, 0.13, aged, 0.06)
       fill(k, o, -0.31, door)
-      for (let i = -3; i <= 3; i++) k.box(x + i * 0.17, 1.35, -0.3, 0.014, 2.2, 0.012, '#7d5a34')
+      for (let i = -3; i <= 3; i++) k.box(x + i * 0.17, 1.35, -0.3, 0.014, 2.2, 0.012, '#5a3d22')
       k.box(x + 0.36, 1.3, -0.28, 0.1, 0.12, 0.04, iron)
       // Finial of the hood, and blind panels on both sides of it.
       k.box(x, 3.28, 0.09, 0.1, 0.46, 0.1, dress)

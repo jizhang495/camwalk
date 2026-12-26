@@ -110,6 +110,14 @@ export const yardPier = { at: byAvenue(-428.4), width: 0.72, top: 3.2 }
 export const hedge = { a: [-507.6, 407.2] as Vec2, b: [-508.1, 432.6] as Vec2, height: 2.3, depth: 1.5 }
 export const fence = { a: [-508.1, 433.4] as Vec2, b: [-508.6, 470] as Vec2, height: 1.8 }
 
+/** Tarmac between the footway and the wall: the ends of each part. */
+export const verge: Vec2[][] = [
+  [-428, -463.2],
+  [-463.2, -509],
+].map(([a, b]) => [byAvenue(a), byAvenue(b), [b, byAvenue(b)[1] - 2], [a, byAvenue(a)[1] - 2]])
+/** Dark timber shed behind the wall, with its gables to the avenue and the North Block. */
+export const shed = { west: -484.3, east: -479.2, north: 406.75, south: 410.9, eaves: 2.15, ridge: 3.75 }
+
 /** The great lawn in three convex parts. */
 export const lawns: Vec2[][] = [
   [
@@ -138,7 +146,7 @@ const box = (west: number, east: number, north: number, south: number): Vec2[] =
   [west, south],
 ]
 export const paths: Vec2[][] = [
-  box(-492.4, -457.2, 422.25, 424.9),
+  box(-492.4, -458.7, 422.25, 424.9),
   box(-494.9, -492.4, 424, 465.5),
   box(-450.6, -434.5, 419.2, 420.95),
   box(-436.95, -433.3, 409.6, 419.2),
@@ -147,7 +155,7 @@ export const paths: Vec2[][] = [
   box(-421.3, -418.95, 424.4, 465.5),
 ]
 /** Flags at the foot of the turret and beside the North Block. */
-export const flagged: Vec2[][] = [box(-458.6, -450.6, 416.95, 420.95), box(-457.2, -455.8, 420.95, 424.9)]
+export const flagged: Vec2[][] = [box(-458.6, -450.6, 416.95, 420.95), box(-458.7, -455.8, 420.95, 424.9)]
 
 /** Old trees in the south of the court, as the surface model shows them. */
 export const trees: { at: Vec2; h: number; r: number; dark: boolean }[] = [
@@ -198,5 +206,6 @@ export const ridleyCourtSolids: Solid[] = [
   ...solidLine('ridley-fence', [fence.a, fence.b], 0.12, fence.height),
   ...trees.map(({ at, h }, i) => solidPost('ridley-court-tree-' + i, at, h / 24, 3)),
   ...shrubs.flatMap(([u, v, w, h], i) => solidShrub('ridley-chapel-shrub-' + i, inCourt(u, v), w, h)),
+  plate('ridley-shed', { a: [shed.west, shed.south], b: [shed.east, shed.south] }, 0, shed.east - shed.west, shed.north - shed.south, 0, 3), // prettier-ignore
   solidBox('ridley-bench', frameAt(inCourt(bench.u, bench.v), turret.yaw), 0, 0, bench.w, 0.5, 0.9),
 ]
