@@ -15,7 +15,9 @@ const along = (id: string, left: Vec2, [du, dv]: Vec2): Site => ({
 export const north = along('w171887771', [1020.2, -526.4], [0.9571, -0.2897]),
   corner = along('w171887773', [1076.2, -543.7], [0.9517, -0.307]),
   common: Site = { id: 'w171887775', left: [1051.5, -584.6], right: [1071.3, -590.1] },
-  shelter: Site = { id: 'w171887784', left: [1059.7, -568], right: [1077, -573.5] }
+  shelter: Site = { id: 'w171887784', left: [1059.7, -568], right: [1077, -573.5] },
+  /** A second shelter between the town houses and the flats. The map leaves it out, the survey shows it. */
+  longShelter: Site = { id: 'w171887771', left: [1040.6, -512.9], right: [1063.3, -520] }
 /** The six town houses from No 45 in the south to No 40. */
 export const houses: Site[] = [
   { id: 'w877670321', left: [1036, -490.8], right: [1034.4, -495.8] },
@@ -33,8 +35,7 @@ export const shalom: Site = { id: 'w171887755', left: [1096.5, -564.2], right: [
   hairy: Site = { id: 'w1226229355', left: [1097, -502.8], right: [1095.1, -509.5] },
   armstrong: Site = { id: 'w171887779', left: [1096.2, -510.4], right: [1089.2, -532.1] }
 
-const quad = (site: Site, points: Vec2[]) =>
-  points.map(([u, v]) => on(site, u, v)) as [Vec2, Vec2, Vec2, Vec2]
+const quad = (site: Site, points: Vec2[]) => points.map(([u, v]) => on(site, u, v)) as [Vec2, Vec2, Vec2, Vec2]
 const box = (site: Site, [a, b]: Vec2, [c, d]: Vec2) => quad(site, [[a, c], [b, c], [b, d], [a, d]]) // prettier-ignore
 
 // The way through the north flats, two storeys high. The solid east of it stands beside the
@@ -85,6 +86,13 @@ const northRing = quad(north, [
 
 /** Back and end walls of the parking shelter, which is open to the mews. */
 export const cover = { w: 18.15, d: 5.4, wall: 0.24, posts: [0.22, 4.65, 9.08, 13.5, 17.93], pier: 0.44 }
+export const longCover = {
+  w: 23.6,
+  d: 5.4,
+  wall: 0.24,
+  posts: [0.22, 4.86, 9.5, 14.1, 18.74, 23.38],
+  pier: 0.44,
+}
 const shelterRing = quad(shelter, [
   [0, 0],
   [cover.wall, 0],
@@ -150,7 +158,15 @@ export const under = { u: 5.2, v: 2.6, high: 2.55, posts: [8.6, 14.8, 21.3] }
 const underRing = quad(courtSouth, [[0, 0], [8.07, 0], [8.07, 21.57], [under.u, 21.57], [under.u, under.v], [0, under.v]]) as Vec2[] // prettier-ignore
 
 /** Garden wall and gates before the Hairy House. */
-export const yard = { v: -1.25, from: -1.6, back: 1.2, gate: [3.75, 6.35] as Vec2, to: 7.05, high: 2.75, thick: 0.34 }
+export const yard = {
+  v: -1.25,
+  from: -1.6,
+  back: 1.2,
+  gate: [3.75, 6.35] as Vec2,
+  to: 7.05,
+  high: 2.75,
+  thick: 0.34,
+}
 
 /** Glass, boards and brick of the synagogue stand back under its upper floor. */
 export const porch = { from: 3.4, to: 8.86, deep: 1.5, high: 2.75 }
@@ -186,8 +202,21 @@ export const aucklandSolids: Solid[] = [
   ...patioWalls.flatMap(({ line, high, hedge = 0 }, i) =>
     solidLine('bailey-patio' + i, line.map(([u, v]) => on(north, u, v)), hedge ? 0.5 : 0.24, high + hedge)), // prettier-ignore
   ...patioGates.flatMap(([a, b], i) =>
-    solidLine('bailey-gate' + i, [on(north, a, patio), on(north, b, patio)], 0.1, 1.1)),
+    solidLine('bailey-gate' + i, [on(north, a, patio), on(north, b, patio)], 0.1, 1.1)
+  ),
   ...cover.posts.map((u, i) => solidPost('bailey-pier' + i, on(shelter, u, 0.24), cover.pier, 2.7, yaw(shelter))), // prettier-ignore
+  ...longCover.posts.map((u, i) => solidPost('bailey-long' + i, on(longShelter, u, 0.24), longCover.pier, 2.7, yaw(longShelter))), // prettier-ignore
+  solidQuad(
+    'bailey-long-back',
+    box(longShelter, [0, longCover.w], [longCover.d - longCover.wall, longCover.d]),
+    4
+  ),
+  solidQuad('bailey-long-west', box(longShelter, [0, longCover.wall], [0, longCover.d]), 4),
+  solidQuad(
+    'bailey-long-east',
+    box(longShelter, [longCover.w - longCover.wall, longCover.w], [0, longCover.d]),
+    4
+  ),
   solidQuad('auckland-south', box(court, south.u, [link.to, south.to]), 8),
   ...under.posts.map((v, i) => solidPost('auckland-post' + i, on(courtSouth, 0.2, v), 0.34, 2.5, yaw(courtSouth))), // prettier-ignore
   solidPost('auckland-ball', on(court, ...ball), 1, 1.2),
@@ -206,6 +235,7 @@ const ceiling = (roof: Vec2[], low: number, high: number) => {
 export const aucklandCeilings = [
   ceiling(box(north, [way.from, way.to], [0.59, deep]), way.high, 10),
   ceiling(box(shelter, [0, cover.w], [0, cover.d]), 2.75, 4.5),
+  ceiling(box(longShelter, [0, longCover.w], [0, longCover.d]), 2.75, 4.5),
   ceiling(box(court, [-3.5, 3.4], [link.from, link.to]), link.high - 1, 8.5),
   ceiling(box(courtSouth, [0, under.u], [under.v, 21.57]), under.high, 8),
   ceiling(box(shalom, [porch.from, porch.to], [-0.5, porch.deep]), porch.high, 6.6),

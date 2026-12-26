@@ -1111,6 +1111,49 @@ function grid() {
     ],
     // The arch under 6 Short Street.
     passageWalk,
+    // The way w3986819 between the Grafton Centre and its western car park.
+    [
+      [957.1, -353.2],
+      [956, -346.5],
+      [955.6, -343.5],
+      [955.9, -336],
+      [956.9, -331.4],
+      [957.1, -326],
+      [957.5, -320],
+      [957.9, -315.4],
+      [957.6, -312.4],
+    ],
+    // Burleigh Place, w147495401, behind the shops of Burleigh Street.
+    [
+      [1023.2, -275.1],
+      [1014, -274.95],
+      [1007, -274.65],
+      [999, -274.3],
+      [992.9, -272.6],
+    ],
+    // The alley w172138430 and the passage w272542823 of Bailey Mews.
+    [
+      [1068.1, -554.9],
+      [1069.1, -552.2],
+      [1069.6, -550.2],
+      [1071.1, -545.7],
+      [1072.8, -540.4],
+    ],
+    [
+      [1047.2, -530.6],
+      [1045.9, -534.9],
+      [1043.1, -544.5],
+      [1042.2, -547.2],
+    ],
+    // Wellington Passage, w237684845, beside Byron House.
+    [
+      [1230.8, -420.1],
+      [1231.9, -416],
+      [1233, -411],
+      [1234.1, -404.5],
+      [1234.3, -402.5],
+      [1234.1, -397.4],
+    ],
   ] satisfies Vec2[][])
     stroke(line, 1, false, 'fitted')
   // The Westcott House courts are reached behind All Saints’ Church. The gap

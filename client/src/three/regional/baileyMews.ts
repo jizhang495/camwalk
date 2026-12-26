@@ -27,7 +27,21 @@ import {
   type Levels,
   type Pane,
 } from './baileyMewsParts'
-import { block, coat, dim, ground, on, panel, roof, rooflight, sheet, slope, wall, white, type Light } from './defrevilleParts'
+import {
+  block,
+  coat,
+  dim,
+  ground,
+  on,
+  panel,
+  roof,
+  rooflight,
+  sheet,
+  slope,
+  wall,
+  white,
+  type Light,
+} from './defrevilleParts'
 
 import type { Plane } from './homePlan'
 import { eavesOn, pitched } from './mitchamsParts'
@@ -87,7 +101,15 @@ function gardens(k: Kit) {
       // The second length starts beside the first, so that no faces share a place.
       if (i > 1) a[0] > b[0] ? (p[1] -= 0.24) : (p[0] += 0.24)
       block(k, p, q, [-0.5, high], buff)
-      k.box((p[0] + p[1]) / 2, high + 0.03, -(q[0] + q[1]) / 2, p[1] - p[0] + 0.03, 0.07, q[1] - q[0] + 0.03, cap)
+      k.box(
+        (p[0] + p[1]) / 2,
+        high + 0.03,
+        -(q[0] + q[1]) / 2,
+        p[1] - p[0] + 0.03,
+        0.07,
+        q[1] - q[0] + 0.03,
+        cap
+      )
     }
     if (green) k.at(0, high, 0, 0, () => hedge(k, line.map(([u, v]): Vec2 => [u, -v]), green, 0.62, '#4c6b35')) // prettier-ignore
   }
@@ -325,9 +347,9 @@ export function townHouse(k: Kit, index: number, level: number) {
 const warm = coat('brick:#b8643f'),
   grey = '#a7acae'
 /** Slated shelter for cars on brick piers, open to the mews. */
-export function parkingShelter(k: Kit) {
-  const { w, d, wall: t, posts, pier } = plan.cover
-  sited(k, plan.shelter, () => {
+export function parkingShelter(k: Kit, site = plan.shelter, cover = plan.cover) {
+  const { w, d, wall: t, posts, pier } = cover
+  sited(k, site, () => {
     block(k, [0, t], [0, d], [-0.4, 2.62], warm)
     block(k, [w - t, w], [0, d], [-0.4, 2.62], warm)
     block(k, [t, w - t], [d - t, d], [-0.4, 2.62], warm)
@@ -347,4 +369,3 @@ export function parkingShelter(k: Kit) {
     roof(k, { u: [w / 2 - 0.75, w / 2 + 0.75], v: [d / 2 - 0.45, d / 2 + 0.45], along: 'u', eaves: 5.7, ridge: 6.05, ends: ['hip', 'hip'], hip: 0.45, over: 0.12, cover: slates, gutter: false }) // prettier-ignore
   })
 }
-
