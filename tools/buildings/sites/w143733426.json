@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Greek Orthodox Church of St Athanasios",
+      "address": "154 Cherry Hinton Road, Cambridge CB1 7AJ",
+      "source": "https://stathanasios.org.uk/",
+      "windows": "The parish identifies this address on the south side of the road and the adjoining hall."
+    },
+    {
+      "name": "Corner church and halls",
+      "source": "https://friendsofrockroadlibrary.wordpress.com/wp-content/uploads/2021/11/coleridge_frrl_kyp_quiz_4.pdf",
+      "windows": "Friends of Rock Road Library walk, 2021, page 3. The 1928 church on the corner stands beyond the earlier meeting space and memorial hall. The Orthodox congregation acquired the site in 2015."
+    },
+    {
+      "name": "Church exterior",
+      "source": "https://www.geograph.org.uk/photo/7142729",
+      "windows": "N Chadwick, 25 June 2021. Red brick church, buttresses, arched glazing and tiled roofs. The smaller front gable faces the road."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 1 m range is 6.4–9.1 m for the whole outline. Cross-range and porch heights, return windows, entrance details and blue notice board are estimates. The view is from the pavement."
+  ]
+}
