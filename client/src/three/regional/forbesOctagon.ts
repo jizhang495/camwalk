@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { octagon, stoneSeat } from './ashbyPlan'
 import {
   both,
   bow,
@@ -36,18 +37,9 @@ const wall = 7.1,
   string = [5.62, 5.92],
   opening = 1.75,
   spring = 5.75
-const [w0, n0, e0, d0] = [15.3, 10.85, 27, 4.47]
 /** Outer corners from the west end of the south side, round the east front. */
-const outer: Vec2[] = [
-  [w0, 9.3],
-  [w0, n0],
-  [20.54, n0],
-  [e0, d0],
-  [e0, -d0],
-  [20.54, -n0],
-  [w0, -n0],
-  [w0, -9.3],
-]
+const w0 = octagon[0][0]
+const outer: Vec2[] = [[w0, 9.3], ...octagon, [w0, -9.3]]
 /** The cornice stands behind a flat ledge. */
 const inner: Vec2[] = [
   [w0, 9.42],
@@ -79,7 +71,7 @@ function window(k: Kit) {
     high = 5.68,
     back = -1.2
   // Stone jambs of the arch above the string course, then the barrel.
-  for (const s of both) slab(k, s * (opening + 0.3), 0.6, string[1], wall, 0.02, 1.4, dressing)
+  for (const s of both) slab(k, s * (opening + 0.3), 0.6, string[1], wall - 0.012, 0.02, 1.4, dressing)
   bow(k, 0, spring, -0.7, opening + 0.14, [-Math.PI / 2, Math.PI / 2], 20, 0.28, 1.5, dressing)
   bow(k, 0, spring, 0.02, opening + 0.05, [-Math.PI / 2, Math.PI / 2], 20, 0.1, 0.12, 'portland:#f4f0e6')
   slab(k, 0, 2 * opening, -0.3, spring, back, 0.1, '#d6cebd')
@@ -137,7 +129,7 @@ function face(k: Kit, w: number, kind: 'window' | 'panel' | 'plain', ends: numbe
         slab(k, (s * (w / 2 + sunk)) / 2 + s * 0.008, w / 2 - sunk + 0.016, -0.3, plinth, 0.04, deep, dressing)
       slab(k, 0, 2 * sunk, -0.3, 0.42, -0.2, 0.2, '#57504a')
       slab(k, 0, 2 * sunk + 0.5, 0.42, plinth, 0.33, 0.6, dressing)
-      slab(k, 0, 2 * sunk + 0.54, plinth - 0.1, plinth + 0.015, 0.36, 0.62, dressing)
+      slab(k, 0, stoneSeat.long, plinth - 0.1, stoneSeat.high, stoneSeat.out, 0.62, dressing)
     } else {
       slab(k, x, l, plinth, band[0], 0, deep, brick)
       course(-0.3, plinth - 0.16, 0.03, dressing)
@@ -185,7 +177,7 @@ function lantern(k: Kit) {
     const q = ring[(i + 1) % ring.length]
     sheetTo(k, [p, q, [middle[0], 9.2, middle[1]]], flat, [0, 1, 0])
   })
-  k.at(...([middle[0], 0, middle[1], 0] as const), () => {
+  k.at(middle[0], 0, middle[1], 0, () => {
     const turn = Math.PI / 8,
       wide = 4.1,
       neck = 1.32,
@@ -263,12 +255,10 @@ function links(k: Kit) {
       k.at(x, 4.3, 0.02, 0, () => {
         const r = 0.42
         lunette(k, 0, r, 0, dark)
-        k.at(0, 0, 0, 0, () => {
-          for (let i = 0; i < 12; i++) {
-            const [a, b] = [i, i + 1].map((j) => Math.PI + (j * Math.PI) / 12)
-            k.tri([0, 0, 0], [r * Math.cos(a), r * Math.sin(a), 0], [r * Math.cos(b), r * Math.sin(b), 0], dark)
-          }
-        })
+        for (let i = 0; i < 12; i++) {
+          const [a, b] = [i, i + 1].map((j) => Math.PI + (j * Math.PI) / 12)
+          k.tri([0, 0, 0], [r * Math.cos(a), r * Math.sin(a), 0], [r * Math.cos(b), r * Math.sin(b), 0], dark)
+        }
         bow(k, 0, 0, 0.02, r + 0.09, [0, 2 * Math.PI], 20, 0.18, 0.1, dressing)
         k.box(0, 0, 0.012, 0.04, 2 * r, 0.03, frame)
         k.box(0, 0, 0.012, 2 * r, 0.04, 0.03, frame)
@@ -291,7 +281,8 @@ function links(k: Kit) {
           ]) as [Vec2, Vec2]),
       (w) => {
         slab(k, 0, w, -0.3, high + 0.1, 0, 0.3, brick)
-        slab(k, 0, w, -0.3, plinth, 0.04, 0.3, dressing)
+        // It wraps the end of the brick by a centimetre.
+        slab(k, 0, w + 0.02, -0.3, plinth, 0.04, 0.3, dressing)
       }
     )
   }

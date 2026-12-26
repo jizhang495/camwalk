@@ -77,7 +77,12 @@ test('Trees and cars stand on open ground outside the central map', () => {
     for (const b of region.buildings)
       if (meets([...centre, ...centre], box(b.points, 1)))
         assert.ok(!occupies(...centre, b, 1), 'Car in ' + b.id + ' at ' + centre)
-  for (const [x, z] of posts) assert.ok(streetClear(x, z, 0.05), 'Post in a hedge or a tree at ' + [x, z])
+  const others = placeGuards.filter(({ id }) => !id.startsWith('libraryApproach-post-'))
+  for (const [x, z] of posts) {
+    assert.ok(!streetClear(x, z, 0), 'Walkers pass through the post at ' + [x, z])
+    const other = others.find((g) => meets([x, z, x, z], box(g.points, 1)) && occupies(x, z, g, 0.05))
+    assert.equal(other?.id, undefined, 'Post in a hedge or a tree at ' + [x, z])
+  }
 })
 
 test('Every mapped path through the three places stays open', () => {

@@ -612,6 +612,7 @@ export default {
   solids: [
     ...cars.map((car, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => ['car-' + i, carBox(car), 1.4]),
     ...lamps.map((at, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => ['lamp-' + i, square(at, 0.2), 3]),
+    ...posts.map((at, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => ['post-' + i, square(at, 0.07), 0.9]),
     [
       'yew',
       [

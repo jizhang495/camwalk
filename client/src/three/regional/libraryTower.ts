@@ -357,20 +357,18 @@ function gable(k: Kit) {
     tiled(k, eave, oldTiles)
     const run = Math.hypot(tip, apex - low),
       pitch = Math.atan(fall)
-    k.at(0, 0, 0, 0, () => {
-      const slab = (t: number, drop: number, w: number, h: number, z: number, d: number) =>
-        k.box(s * tip * t, y(tip * t, drop), z, w, h, d, timber, 0, 0, -s * pitch)
-      slab(0.5, 0.13, run, 0.05, (lip + back) / 2, lip - back)
-      slab(0.5, 0.1, run + 0.03, 0.17, lip - 0.02, 0.07)
-      slab(0.5, 0.2, run - 0.3, 0.12, face + 0.04, 0.14)
-      for (const t of spread(0.06, 0.97, 11)) {
-        slab(t, 0.24, 0.13, 0.18, face + over / 2 - 0.04, over - 0.1)
-        slab(t, 0.38, 0.11, 0.14, face + over / 4, over / 2)
-      }
-      k.box(s * tip, low - 0.06, (lip + back) / 2, 0.06, 0.15, lip - back, timber)
-      for (const z of spread(back + 0.3, face - 0.2, 3))
-        k.box(s * (tip - 0.42), low - 0.02, z, 0.75, 0.2, 0.12, timber, 0, 0, -s * pitch)
-    })
+    const slab = (t: number, drop: number, w: number, h: number, z: number, d: number) =>
+      k.box(s * tip * t, y(tip * t, drop), z, w, h, d, timber, 0, 0, -s * pitch)
+    slab(0.5, 0.13, run, 0.05, (lip + back) / 2, lip - back)
+    slab(0.5, 0.1, run + 0.03, 0.17, lip - 0.02, 0.07)
+    slab(0.5, 0.2, run - 0.3, 0.12, face + 0.04, 0.14)
+    for (const t of spread(0.06, 0.97, 11)) {
+      slab(t, 0.24, 0.13, 0.18, face + over / 2 - 0.04, over - 0.1)
+      slab(t, 0.38, 0.11, 0.14, face + over / 4, over / 2)
+    }
+    k.box(s * tip, low - 0.06, (lip + back) / 2, 0.06, 0.15, lip - back, timber)
+    for (const z of spread(back + 0.3, face - 0.2, 3))
+      k.box(s * (tip - 0.42), low - 0.02, z, 0.75, 0.2, 0.12, timber, 0, 0, -s * pitch)
   }
   cap(k, [0, apex, back - 0.3], [0, apex, lip])
 }

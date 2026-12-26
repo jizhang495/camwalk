@@ -255,8 +255,8 @@ const lodge = building(
   (k) => stack(k, 4.6, 4.7, 6.6, 8.5, 'stock:#cba897', 3)
 )
 
-// 20 West Road, lived in by 1891 and called Kingsfield in 1901. The writer
-// F. L. Lucas was here from 1925 to 1939 and from 1945 to 1967.
+// 20 West Road, lived in by 1891 and called Kingsfield in 1901. The windows of the
+// north side stand over the roof of the lean-to.
 const redBrick: Look = {
   wall: 'stock:#e0b8a4',
   roof: tiles,
@@ -279,7 +279,7 @@ const twenty = building(
       hips: [3.4, 3.2],
       open: {
         N: [
-          [5.4, 1.1, 3.5, 4.75],
+          [5.4, 1.1, 4, 4.75],
           [2.3, 1.1, 4, 4.75, 1],
         ],
         W: windows([2.2, 5.5, 8.8], 1.2, two),
@@ -328,7 +328,7 @@ const twenty = building(
   }
 )
 
-// 22 West Road, called Lysmore in 1901. Professor James Gray is recorded here in 1939 and 1962.
+// 22 West Road, called Lysmore in 1901.
 const buff: Look = {
   wall: 'stock:#e9c6ad',
   roof: 'slate:#bb8a74',

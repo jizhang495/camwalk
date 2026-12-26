@@ -45,7 +45,7 @@ export function pierced(k: Kit, [x0, x1, y0, y1]: Hole, holes: Hole[], finish: s
   }
 }
 
-/** Sides, soffit and floor of an opening that runs back from the wall face. */
+/** Sides and soffit of an opening that runs back from the wall face. */
 export function reveal(k: Kit, [x0, x1, y0, y1]: Hole, depth: number, finish: string, soffit = finish) {
   for (const x of [x0, x1])
     quad(k, [x, y0, 0], [x, y0, -depth], [x, y1, -depth], [x, y1, 0], finish, [

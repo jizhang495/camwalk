@@ -375,7 +375,8 @@ function stairRooms(k: Kit) {
             [end, out],
           ]) as [Vec2, Vec2]),
       (w) => {
-        slab(k, 0, w, 2.8, top(out), 0, 0.25, brick)
+        // The stone lintel shows its underside alone.
+        slab(k, 0, w, 2.82, top(out), 0, 0.25, brick)
         slab(k, 0, w, 2.8, 2.98, 0.03, 0.3, dressing)
       }
     )

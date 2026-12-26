@@ -261,7 +261,9 @@ export function bay(k: Kit, o: Opening, floor: number) {
   wall(lowest, short[0], plinth)
   for (let i = 0; i < 4; i++)
     wall(short[0] + 0.4 * i, short[0] + 0.4 * (i + 1), stones[(i * 2) % stones.length])
-  quad(k, [0, under, 0], [0, under, back], [w, under, back], [w, under, 0], 'metal:#59646a')
+  // The ceiling starts behind the metal box, whose underside has the same height.
+  const front = -0.52
+  quad(k, [0, under, front], [0, under, back], [w, under, back], [w, under, front], 'metal:#59646a')
   quad(k, [0, floor, 0.02], [w, floor, 0.02], [w, floor, back], [0, floor, back], 'york:#cbbda3')
   const x = 4.55,
     d = 2.1

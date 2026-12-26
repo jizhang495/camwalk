@@ -1,4 +1,5 @@
 import type { Vec2 } from '../../geo'
+import { region } from '../../geo/region'
 import { solidLine, type Solid } from './solidSpans'
 
 // Walls and hedges around Garden Hostel of King's College, off West Road. The
@@ -61,7 +62,21 @@ export const terraceSteps: Vec2[] = [
 ]
 export const terraceHeight = 0.72
 
+/** The timber front bends out and round to the north pier here, up to 0.7 m outside the outline. */
+export const noseKnots: Vec2[] = [
+  [-521.6, -6.6],
+  [-520.95, -8],
+  [-520.4, -9.2],
+  [-520.2, -10.1],
+  [-520.45, -10.95],
+  [-521.05, -11.55],
+  [-521.75, -11.8],
+]
+const outline = region.buildings.find((b) => b.id === 'w26194150')?.points ?? [],
+  [from, to] = [outline[11], outline[13]]
+
 export const gardenHostelEdges: Solid[] = [
+  ...(from && to ? solidLine('garden-hostel-nose', [from, ...noseKnots, to], 0.16, 2.8) : []),
   ...hedges.flatMap((line, i) => solidLine('garden-hostel-hedge-' + i, line, hedgeSize.d, hedgeSize.h)),
   ...gardenWalls.flatMap(({ line, h }, i) => solidLine('garden-hostel-wall-' + i, line, 0.3, h)),
   ...terraceWalls.flatMap((line, i) => solidLine('garden-hostel-terrace-' + i, line, 0.34, terraceHeight)),

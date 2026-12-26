@@ -390,10 +390,8 @@ function slopes(k: Kit, c: Corners, s: 1 | -1) {
     [crown, end],
     [lip, flat],
     [nTop, ne],
-    [ne, crown],
-    [e, crown],
   ] as [Point, Point][])
-    if (a !== ne && a !== e) bar(k, a, b, 0.1, 0.06, finish.flash)
+    bar(k, a, b, 0.1, 0.06, finish.flash)
 }
 
 function roofs(k: Kit) {

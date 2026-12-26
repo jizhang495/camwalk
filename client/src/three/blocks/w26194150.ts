@@ -6,6 +6,7 @@ import {
   gardenWalls,
   hedgeSize,
   hedges,
+  noseKnots,
   terraceHeight,
   terraceSteps,
   terraceWalls,
@@ -30,6 +31,7 @@ import {
 } from '../regional/hostelParts'
 import { gardenWall, hedge, pave, shrub } from '../regional/placeParts'
 import { foliage, leafCard } from '../plants'
+import { length } from '../roadPlan'
 import { walkHeight } from '../walkHeight'
 import type { BuildingDetail } from './types'
 
@@ -643,7 +645,6 @@ const model: BuildingDetail = {
     return true
   },
 }
-const length = (a: Vec2, b: Vec2) => Math.hypot(b[0] - a[0], b[1] - a[1])
 const up = ([x, z]: Vec2, y: number): [number, number, number] => [x, y, z]
 
 /** North side of the south range: link, bays of 2020, glass slot, old windows. */
@@ -748,7 +749,7 @@ function northSide(k: Kit, level: number, p: Vec2[]) {
     const strip: Hole = [0.18, 0.62, 0.3, 7.7]
     const corners = [0.6, 3.36, 6.12].map((y): Hole => [w - 1.9, w, y, y + 1.55])
     pierced(k, [0, w, base, top], [strip, ...corners], infill)
-    k.at(0, 0, 0, 0, () => glassBlocks(k, [0.23, 0.57, 0.3, 7.65], -0.06))
+    glassBlocks(k, [0.23, 0.57, 0.3, 7.65], -0.06)
     for (const x of [0.2, 0.6]) k.box(x, 4, -0.03, 0.05, 7.4, 0.1, dark)
     k.box(0.4, 7.72, -0.03, 0.46, 0.08, 0.1, dark)
     for (const [x0, x1, y0, y1] of corners) {
@@ -956,18 +957,7 @@ function gardenSide(k: Kit, level: number, p: Vec2[], back: Vec2) {
   })
 
   // The nose bends out and round to the north pier.
-  const knots: Vec2[] = [
-    b,
-    [-521.6, -6.6],
-    [-520.95, -8],
-    [-520.4, -9.2],
-    [-520.2, -10.1],
-    [-520.45, -10.95],
-    [-521.05, -11.55],
-    [-521.75, -11.8],
-    p[13],
-  ]
-  const nose = wallRun(smooth(knots, 4))
+  const nose = wallRun(smooth([b, ...noseKnots, p[13]], 4))
   const seen: [number, number][] = [
     [0.05, 2.7],
     [2.98, 5.4],

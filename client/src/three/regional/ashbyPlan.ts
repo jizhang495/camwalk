@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { frameAt, frameOf, solidBox, solidLine, solidPost, type Solid } from './solidSpans'
+import { frameAt, frameOf, solidBox, solidLine, solidPost, solidQuad, type Solid } from './solidSpans'
 
 // Setting out of the Forbes Mellon Library, the gate to the University Library
 // and the walls and railings round Ashby Court, Clare College. The painters and
@@ -13,6 +13,21 @@ import { frameAt, frameOf, solidBox, solidLine, solidPost, type Solid } from './
 export const forbesOrigin: Vec2 = [-547.15, -121.65]
 export const forbesTurn = 0.0165
 export const onForbes = frameAt(forbesOrigin, forbesTurn)
+
+/**
+ * Corners of the octagon at the east end, from its west end on the south side round the
+ * east front. It stands up to 0.45 m outside the mapped outline.
+ */
+export const octagon: Vec2[] = [
+  [15.3, 10.85],
+  [20.54, 10.85],
+  [27, 4.47],
+  [27, -4.47],
+  [20.54, -10.85],
+  [15.3, -10.85],
+]
+/** Stone seat across the middle of the east front: length, front before the wall and height. */
+export const stoneSeat = { long: 4.94, out: 0.36, high: 0.755 }
 
 /** The gate, from the north pavilion to the south one. Local Z points to the drive. */
 export const gateEnds: [Vec2, Vec2] = [
@@ -70,6 +85,7 @@ export const courtSeats: [at: Vec2, yaw: number][] = [
 /** Tubs beside the foot of the library steps. */
 export const courtTubs = [-2.1, 2.1].map((z) => onForbes(-0.75, z))
 
+type Quad = [Vec2, Vec2, Vec2, Vec2]
 export const ashbySolids: Solid[] = [
   ...[-1, 1].flatMap((side) => {
     const { pier, post } = gate,
@@ -92,6 +108,16 @@ export const ashbySolids: Solid[] = [
   ),
   ...courtWalls.flatMap(({ id, line, height }) => solidLine('ashby-wall-' + id, line, 0.36, height)),
   ...courtSeats.map(([at, yaw], i) => solidBox('ashby-seat-' + i, frameAt(at, yaw), 0, 0, 1.7, 0.55, 0.8)),
+  solidQuad('ashby-octagon', octagon.slice(1, 5).map((p) => onForbes(...p)) as Quad, 7),
+  solidBox(
+    'ashby-stone-seat',
+    onForbes,
+    octagon[2][0] + stoneSeat.out / 2,
+    0,
+    stoneSeat.out,
+    stoneSeat.long,
+    0.8
+  ),
   ...courtTubs.map((at, i) => solidPost('ashby-tub-' + i, at, 0.54, 0.8)),
   // The iron posts at the foot of the rails up to the library door.
   ...[-1.75, 1.75].map((z, i) => solidPost('ashby-rail-foot-' + i, onForbes(-0.55, z), 0.12, 0.95)),

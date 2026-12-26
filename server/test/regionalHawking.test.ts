@@ -12,8 +12,8 @@ import { streetClear } from '../../client/src/three/streetPlan'
 
 const site = (id: string) => region.buildings.find((b) => b.id === id)!
 /** Corners of every sheet and the middle of every piece in map space, with the triangles they cost. */
-function measure(model: BuildingDetail, b: Feature) {
-  const k = new Kit('building'),
+function measure(model: BuildingDetail, b: Feature, scope: 'building' | 'district' = 'building') {
+  const k = new Kit(scope),
     points: { p: Vector3; tint: string }[] = []
   let triangles = 0
   const add = (x: number, y: number, z: number, tint: string) => {
@@ -68,6 +68,9 @@ test('The Hawking Building and its lodge stay on their outlines and within the b
     const high = Math.max(...points.map(({ p }) => p.y))
     assert.ok(high > top - 1.2 && high < top, model.id + ' is ' + high + ' m high')
   }
+  // In the walk the grounds of the college come with the building.
+  const walk = measure(hawking, site(hawking.id), 'district').triangles
+  assert.ok(walk < 90000, 'With its grounds it costs ' + walk + ' triangles')
 })
 
 test('The walls, trees and tables leave the college paths and doors free', () => {

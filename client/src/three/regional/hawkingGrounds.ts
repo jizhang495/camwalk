@@ -4,7 +4,7 @@ import { region } from '../../geo/region'
 import { rigid, terrain, type Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 import type { Side } from './hawkingShell'
-import { bedWall, lamps, planted, rampWalls, tables, wallDepth, type Planted } from './hawkingSetting'
+import { bedWall, board, lamps, planted, rampWalls, tables, wallDepth, type Planted } from './hawkingSetting'
 import { court, shrub, tree } from './sidgwickPlanting'
 import { lay } from './sidgwickPrecinct'
 
@@ -312,9 +312,7 @@ export function hawkingGrounds(k: Kit, west: Side, east: Side) {
   flowers(k)
 
   // Board seen on 4 January 2007. Only its first line can be read there.
-  const [x, z] = e(28.4, 1.5),
-    [u, v] = e(28.4, 2.5)
-  k.at(x, 0, z, Math.atan2(u - x, v - z) + 1.0, () =>
+  k.at(board.at[0], 0, board.at[1], board.yaw, () =>
     rigid(k, k.ground(0, 0), () => {
       for (const s of [-1, 1]) k.box(s * 0.56, 0.55, 0, 0.05, 1.3, 0.05, 'metal:#6f7678')
       k.box(0, 0.86, 0.005, 1.06, 0.66, 0.03, 'enamel:#17191b')

@@ -100,7 +100,7 @@ export const podiumBenches: [number, number, number][] = [
   [13.3, 5.2, Math.PI],
   [13.3, 7.7, Math.PI],
 ]
-/** Handrails across the steps, in line with the two stone blocks. They are too thin to walk into. */
+/** Handrails across the steps, in line with the two stone blocks. */
 export const handrails = [-7, 7]
 /** Stone blocks beside the arch, in U and V. */
 export const porchBlock = { u: 6.6, w: 1.66, front: 6.98 }
@@ -123,6 +123,9 @@ export const librarySolids: Solid[] = [
       porchBlock.front - depth.porch,
       3.7
     )
+  ),
+  ...handrails.flatMap((u, i) =>
+    solidLine('library-handrail-' + i, [along(u, podium.head - 0.45), along(u, podium.foot + 0.05)], 0.06, 0.95)
   ),
   ...podiumBenches.map(([u, v], i) => solidBox('library-bench-' + i, along, u, v, 0.6, 1.7, 1.75)),
 ]

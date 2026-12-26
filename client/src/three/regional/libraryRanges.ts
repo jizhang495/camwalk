@@ -601,7 +601,7 @@ export function wings(k: Kit, level: number) {
   }
 }
 
-// West extension of the 1990s.
+// The later west extension.
 const west = { eave: 14.5, ridge: 17.8, over: 0.75 }
 type Column = { x: number; w?: number; low?: boolean; upper?: boolean }
 /** Three storeys of paler brick. Upper windows share a shallow recess the height of the wall. */
@@ -829,7 +829,7 @@ export function interior(k: Kit) {
     ],
     'matte:#8f8d86'
   )
-  // Book stack of 1972 and two later bars in front of it.
+  // Later book stack and two bars in front of it.
   volume(k, [-702, -694], [-152, -88], [3.4, 13.3], darkBrick, roof)
   volume(k, [-694, -688], [-154, -131], [3.4, 18], darkBrick, roof)
   volume(k, [-694, -688], [-109, -85], [3.4, 18], darkBrick, roof)

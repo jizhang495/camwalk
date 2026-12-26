@@ -66,6 +66,8 @@ export const lamps: Vec2[] = [
 ]
 /** Hoops north of the lodge, where the college map marks visitors’ cycles. */
 export const stands: [Vec2, Vec2, number] = [[-504.6, 137.9], [-501.2, 137.6], 5]
+/** Board on two posts between the path and the main door, 4 January 2007. */
+export const board = { at: [-510.98, 170.16] as Vec2, yaw: 3.0865, w: 1.17 }
 
 const span = (id: string, a: Vec2, b: Vec2, depth: number | 'square', height: number) => ({
   ...boundarySpan(a, b, depth),
@@ -74,6 +76,11 @@ const span = (id: string, a: Vec2, b: Vec2, depth: number | 'square', height: nu
 })
 const line = (id: string, points: Vec2[], depth: number, height: number) =>
   points.slice(1).map((b, i) => span(id + '-' + i, points[i], b, depth, height))
+
+const onBoard = (u: number): Vec2 => [
+  board.at[0] + u * Math.cos(board.yaw),
+  board.at[1] - u * Math.sin(board.yaw),
+]
 
 export const hawkingEdges = [
   ...rampWalls.flatMap((w, i) => line('ramp-' + i, w, wallDepth, 0.95)),
@@ -85,5 +92,6 @@ export const hawkingEdges = [
     return span('table-' + i, [x - c, z + s], [x + c, z - s], 1.6, 0.8)
   }),
   ...lamps.map(([x, z], i) => span('lamp-' + i, [x - 0.09, z], [x + 0.09, z], 'square', 3)),
+  span('board', onBoard(-board.w / 2), onBoard(board.w / 2), 0.1, 1.2),
   span('stands', stands[0], stands[1], 1.7, 0.9),
 ]
