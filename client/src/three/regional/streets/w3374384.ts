@@ -25,7 +25,7 @@ import type { StreetStudy } from '../streetStudies'
 // Estimates: brick and tile tints, the bays of 11 and 15, most door colours, end
 // and rear windows, the depth of low rear rooms, and the gardens of 7 to 11, 15,
 // 18, 20, 39 and 47. Cars on the drives are left out.
-const brick = 'brick:#95604b'
+const brick = 'brick:#84604f'
 const white = 'render:#eceae1'
 const cream = 'render:#e2d8bf'
 const pebbles = 'dash:#b5a68a'
@@ -40,13 +40,13 @@ const pair = {
   cover: 'plain:#5a4a40',
   crest: '#6b5145',
   stack: 'far',
-  stackWall: 'brick:#8a5746',
-  stackBand: 'brick:#8a5746',
+  stackWall: 'brick:#7c5a4b',
+  stackBand: 'brick:#7c5a4b',
   pots: 4,
   upperWindows: [[0.17, 0.75, 1]],
   screen: 'some',
   divider: 'fence',
-  gardenWall: 'brick:#96604c',
+  gardenWall: 'brick:#8a6352',
   bins: false,
 } satisfies HomeChange
 // Splayed bay with a panel between its windows, and the face of the gable over it.
@@ -63,6 +63,21 @@ const garage = (left: number, right: number, front: number, back: number, change
   wing: { eaves: 2.6, garage: true, ...change },
 })
 const three = [0.24, 0.5, 0.76]
+
+// Close-boarded fences behind the houses. Their lines follow the gaps between the
+// pairs. How far the gardens run, 20 m on the north side and 17 m on the south side
+// counted from the fronts, is an estimate.
+type Fences = NonNullable<HomeChange['fences']>
+const boards = '#857a69'
+const back = (end: number, right: number, left?: number, from = 8): Fences => {
+  const across: Fences[number] = ['fence', [left ?? 0, end], [right, end], 1.8, boards]
+  if (left === undefined) return [across]
+  return [
+    ['fence', [left, from], [left, end], 1.8, boards],
+    ['fence', [right, from], [right, end], 1.8, boards],
+    across,
+  ]
+}
 
 export default {
   tarmac: true,
@@ -141,6 +156,7 @@ export default {
           'w173043296',
           'L',
           {
+            fences: back(20, 5.7, -1.5),
             ...panel(pebbles),
             glazing: 'bars',
             garden: 'privet',
@@ -161,7 +177,11 @@ export default {
             ],
           },
         ],
-        ['w172660679', 'R', { ...panel(pebbles), garden: 'wall', add: [behind(0.3, 5.9, 7.1, 1.5)] }],
+        [
+          'w172660679',
+          'R',
+          { fences: back(20, 8.7), ...panel(pebbles), garden: 'wall', add: [behind(0.3, 5.9, 7.1, 1.5)] },
+        ],
       ],
     },
     {
@@ -175,9 +195,16 @@ export default {
         [
           'w172660674',
           'L',
-          { ...panel(white), roof: ['gable', 'hip'], loft: ['box'], rear: [2.8, 3.3, 'lean'], garden: 'wall' },
+          {
+            fences: back(20, 6.2, -2.5, 10.5),
+            ...panel(white),
+            roof: ['gable', 'hip'],
+            loft: ['box'],
+            rear: [2.8, 3.3, 'lean'],
+            garden: 'wall',
+          },
         ],
-        ['w173043297', 'R', { ...panel(white), rear: [4.9, 6, 'hip'], garden: 'fence' }],
+        ['w173043297', 'R', { fences: back(20, 8.9), ...panel(white), rear: [4.9, 6, 'hip'], garden: 'fence' }],
       ],
     },
     {
@@ -194,6 +221,7 @@ export default {
           'w172660677',
           'L',
           {
+            fences: back(20, 8.3, -1.3, 8),
             ...flat(white),
             stretch: [2.2, 0],
             door: 3.3,
@@ -212,6 +240,7 @@ export default {
           'w173043299',
           'R',
           {
+            fences: back(20, 7.9),
             ...flat(white),
             roof: ['hip', 'gable'],
             loft: ['box'],
@@ -231,8 +260,8 @@ export default {
       ridge: 8.1,
       depth: 8.2,
       homes: [
-        ['w172660692', 'L', { ...flat(white), garden: 'fence' }],
-        ['w173043303', 'R', { ...flat(pebbles), garden: 'beds' }],
+        ['w172660692', 'L', { fences: back(20, 6.7, -1.5), ...flat(white), garden: 'fence' }],
+        ['w173043303', 'R', { fences: back(20, 8.4), ...flat(pebbles), garden: 'beds' }],
       ],
     },
     {
@@ -243,14 +272,15 @@ export default {
       depth: 7.9,
       cover: 'plain:#6e5041',
       crest: '#7d5746',
-      wall: 'brick:#a5684e',
-      upper: 'brick:#a5684e',
+      wall: 'brick:#96684f',
+      upper: 'brick:#96684f',
       homes: [
         // The wall over the door is painted white up to the eaves.
         [
           'w172660666',
           'L',
           {
+            fences: back(20, 6.8, -1.9, 8),
             ...panel(white),
             edge: 0,
             patches: [[0.29, 3.7, 2.75, 5.12, 'render:#eeebe3']],
@@ -262,6 +292,7 @@ export default {
           'w173043307',
           'R',
           {
+            fences: back(20, 8.2),
             ...panel(pebbles),
             edge: 2,
             roof: ['hip', 'gable'],
@@ -283,8 +314,8 @@ export default {
       piers: 'cap',
       garden: 'wall',
       homes: [
-        ['w172660697', 'L', flat(pebbles)],
-        ['w173043286', 'R', flat(white)],
+        ['w172660697', 'L', { ...flat(pebbles), fences: back(20, 6.3, -1.3, 9.2) }],
+        ['w173043286', 'R', { ...flat(white), fences: back(20, 8.3) }],
       ],
     },
     {
@@ -299,6 +330,7 @@ export default {
           'w172660671',
           'L',
           {
+            fences: back(20, 5.9, -1.9, 9.3),
             ...flat(white),
             porch: 'none',
             doorStyle: 'half',
@@ -312,6 +344,7 @@ export default {
           'w173043304',
           'R',
           {
+            fences: back(20, 8.1),
             ...flat(white),
             roof: ['hip', 'gable'],
             loft: ['box'],
@@ -336,15 +369,22 @@ export default {
       depth: 8.1,
       cover: 'plain:#86583f',
       crest: '#8f5c45',
-      wall: 'brick:#a5684e',
-      upper: 'brick:#a5684e',
-      sides: 'brick:#a5684e',
+      wall: 'brick:#96684f',
+      upper: 'brick:#96684f',
+      sides: 'brick:#96684f',
       homes: [
-        ['w172660686', 'L', { ...flat(pebbles), garden: 'wall', piers: 'cap' }],
+        ['w172660686', 'L', { fences: back(20, 5.7, -2), ...flat(pebbles), garden: 'wall', piers: 'cap' }],
         [
           'w173043302',
           'R',
-          { ...flat(pebbles), paint: '#24392f', garden: 'wall', drive: 'front', paving: 'tarmac' },
+          {
+            fences: back(20, 7.6),
+            ...flat(pebbles),
+            paint: '#24392f',
+            garden: 'wall',
+            drive: 'front',
+            paving: 'tarmac',
+          },
         ],
       ],
     },
@@ -362,6 +402,8 @@ export default {
           'w172660685',
           'L',
           {
+            flatBacks: true,
+            fences: back(20, 6.5, -1.5),
             bay: { shape: 'bow', base: brick, apron: pebbles },
             roof: ['gable', 'hip'],
             loft: ['box'],
@@ -382,6 +424,7 @@ export default {
           'w173043305',
           'R',
           {
+            fences: back(20, 7.2),
             edge: 1,
             bay: { shape: 'bow', base: brick, apron: cream },
             loft: ['solar'],
@@ -390,7 +433,7 @@ export default {
             side: false,
             rear: false,
             // Flat-roofed side wing in cream render, up to the garage of 41.
-            add: [{ at: [5.15, 8.4, 2.3, 8.4], wing: { eaves: 5.4, wall: cream } }],
+            add: [{ at: [5.15, 8.4, 2.3, 8.4], wing: { eaves: 5.4, wall: cream, walls: { front: {} } } }],
             garden: 'fence',
           },
         ],
@@ -403,11 +446,14 @@ export default {
       eaves: 5.2,
       ridge: 8,
       depth: 7.8,
+      // Keeps the front fences behind the footway round the bend.
+      footway: 6.25,
       homes: [
         [
           'w172660655',
           'L',
           {
+            fences: back(20, 6.3, -1.9, 9.2),
             ...panel(pebbles, white),
             add: [garage(-2.35, 0, 1, 8.4, { eaves: 2.75, paint: '#2b4335' }), behind(0.4, 5, 7.8, 1.3)],
             garden: 'fence',
@@ -416,7 +462,14 @@ export default {
         [
           'w173043291',
           'R',
-          { ...panel(white), trim: black, garden: 'fence', drive: 'front', paving: 'gravel' },
+          {
+            fences: back(20, 9.5),
+            ...panel(white),
+            trim: black,
+            garden: 'fence',
+            drive: 'front',
+            paving: 'gravel',
+          },
         ],
       ],
     },
@@ -427,11 +480,13 @@ export default {
       eaves: 5.25,
       ridge: 8.05,
       depth: 7.7,
+      footway: 6.25,
       homes: [
         [
           'w172660702',
           'L',
           {
+            fences: back(20, 6.7, -3, 11.2),
             ...flat(white),
             porch: 'lean',
             porchSize: [3.2, 1.3],
@@ -444,7 +499,7 @@ export default {
               [1.3, 2.5],
               [9, false],
             ],
-            add: [garage(-2.5, 0, 0.9, 9.4, { eaves: 2.9 })],
+            add: [garage(-2.5, 0, 0.9, 9.4, { eaves: 2.9, paint: '#e4e2da' })],
             garden: 'wall',
             drive: 'front',
             paving: 'gravel',
@@ -454,6 +509,7 @@ export default {
           'w173043292',
           'R',
           {
+            fences: back(20, 7.3),
             ...flat(white),
             glazing: 'bars',
             porch: 'none',
@@ -473,12 +529,17 @@ export default {
       ridge: 8,
       depth: 7.7,
       homes: [
-        ['w172660668', 'L', { ...panel(cream), garden: 'fence', add: [behind(0.3, 3.4, 7.7, 1.5)] }],
+        [
+          'w172660668',
+          'L',
+          { fences: back(20, 6.2, -2.2), ...panel(cream), garden: 'fence', add: [behind(0.3, 3.4, 7.7, 1.5)] },
+        ],
         // Gable, new tiles and the box dormer behind of spring 2025.
         [
           'w173043300',
           'R',
           {
+            fences: back(20, 8.3),
             ...panel('render:#c9cac8', white),
             trim: black,
             cover: 'plain:#6d5347',
@@ -506,6 +567,8 @@ export default {
           'w173048096',
           'L',
           {
+            flatBacks: true,
+            fences: back(19, 6.7, -3, 13.2),
             ...panel(white),
             edge: 3,
             frame: '#4b372e',
@@ -521,6 +584,7 @@ export default {
           'w172664186',
           'R',
           {
+            fences: back(17, 9.5),
             ...panel(white),
             edge: 1,
             glazing: 'bars',
@@ -561,13 +625,19 @@ export default {
         [
           'w173048091',
           'L',
-          { ...panel(pebbles), rear: [2.8, 3.3, 'lean'], add: [{ at: [2.7, 6.6, 9.1, 12.6], wing: 2.9 }] },
+          {
+            fences: back(17, 7.3, -1.9, 12.7),
+            ...panel(pebbles),
+            rear: [2.8, 3.3, 'lean'],
+            add: [{ at: [2.7, 6.6, 9.1, 12.6], wing: { eaves: 2.9, trim: '#e6e4dc' } }],
+          },
         ],
         // The outline runs half a metre past the end wall which the survey shows.
         [
           'w172664189',
           'R',
           {
+            fences: back(17, 11.3),
             ...panel(pebbles),
             main: [0, 9.1],
             side: false,
@@ -596,6 +666,7 @@ export default {
           'w173048100',
           'L',
           {
+            fences: back(17, 5.7, -2.3, 10.8),
             ...panel(white),
             roof: ['gable', 'hip'],
             loft: ['box'],
@@ -609,6 +680,7 @@ export default {
           'w172664149',
           'R',
           {
+            fences: back(17, 7.5),
             ...panel(white),
             rear: [5, 6.3, 'hip'],
             roofLights: [0.25, 0.62],
@@ -632,6 +704,7 @@ export default {
           'w173048098',
           'L',
           {
+            fences: back(17, 7.8, -1.6, 10.9),
             ...flat(white),
             stretch: [0.9, 0],
             door: 2,
@@ -643,6 +716,7 @@ export default {
           'w172664153',
           'R',
           {
+            fences: back(17, 7.6),
             ...flat(white),
             glazing: 'bars',
             add: [behind(0.3, 5.1, 7.8, 1.7)],
@@ -666,6 +740,7 @@ export default {
           'w173048093',
           'L',
           {
+            fences: back(17, 6.9, -2.1, 10.5),
             ...flat(white),
             roof: ['gable', 'hip'],
             add: [{ at: [0.05, 4.1, 7.8, 10.4], wing: 5.4 }],
@@ -674,7 +749,7 @@ export default {
             paving: 'block',
           },
         ],
-        ['w172664198', 'R', { ...flat(white), roof: ['hip', 'gable'], garden: 'hedge' }],
+        ['w172664198', 'R', { fences: back(17, 7.9), ...flat(white), roof: ['hip', 'gable'], garden: 'hedge' }],
       ],
     },
     {
@@ -693,6 +768,7 @@ export default {
           'w173048094',
           'L',
           {
+            fences: back(17, 8.5, -1),
             ...flat(white),
             main: [2.05, 8.5],
             door: 3.15,
@@ -708,6 +784,7 @@ export default {
           'w172664201',
           'R',
           {
+            fences: back(17, 7.4),
             ...flat(white),
             add: [
               garage(5.5, 8.2, 0.05, 5.6, {
@@ -735,6 +812,7 @@ export default {
           'w173048097',
           'L',
           {
+            fences: back(17, 6.7, -1.7),
             ...panel(white),
             paint: '#d5dadb',
             add: [garage(-2.5, 0, 0.5, 5.8, { eaves: 2.5, paint: '#e9e7e0' }), behind(0.3, 6.4, 7.4, 1.5)],
@@ -745,6 +823,7 @@ export default {
           'w172664141',
           'R',
           {
+            fences: back(17, 7.4),
             ...panel(pebbles),
             add: [behind(0.3, 6.1, 7.4, 1.6)],
             garden: 'open',
@@ -771,8 +850,8 @@ export default {
             gutter: black,
             door: 4.2,
             glazing: 'plain',
-            sides: 'brick:#ad7862',
-            patches: [[0.165, 3, 0, 5.2, 'brick:#ad7862']],
+            sides: 'brick:#a27a66',
+            patches: [[0.165, 3, 0, 5.2, 'brick:#a27a66']],
             upperWindows: [
               [0.165, 1.25, 2],
               [0.46, 0.8, 1],
@@ -782,10 +861,18 @@ export default {
             rear: [2.4, 3.2, 'lean'],
             garden: 'fence',
             flank: 'fence',
-            fences: [['fence', [0.06, 8.2], [0.06, 24], 1.9, '#8b7f6e']],
+            fences: [
+              ['fence', [0.06, 8.2], [0.06, 19], 1.9, boards],
+              ['fence', [0.06, 19], [9.1, 19], 1.8, boards],
+              ['fence', [9.1, 9.9], [9.1, 19], 1.8, boards],
+            ],
           },
         ],
-        ['w172664160', 'R', { ...panel(white), edge: 1, rear: [2.4, 3.2, 'lean'], garden: 'hedge' }],
+        [
+          'w172664160',
+          'R',
+          { fences: back(19, 7), ...panel(white), edge: 1, rear: [2.4, 3.2, 'lean'], garden: 'hedge' },
+        ],
       ],
     },
     // Store in the garden behind 30a.
