@@ -1179,6 +1179,15 @@ function grid() {
       [1234.3, -402.5],
       [1234.1, -397.4],
     ],
+    // Willow Place, w147495438, between the walls of 7 to 10 and 11 to 12 Fair Street.
+    [
+      [803.2, -365.5],
+      [808.5, -365.3],
+      [814, -365.85],
+      [819, -366.2],
+      [824, -366.6],
+      [830.1, -367.2],
+    ],
   ] satisfies Vec2[][])
     stroke(line, 1, false, 'fitted')
   // The Westcott House courts are reached behind All Saints’ Church. The gap
