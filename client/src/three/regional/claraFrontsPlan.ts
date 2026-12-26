@@ -63,14 +63,38 @@ const square = ([x, z]: Vec2, w: number): Four => [
   [x + w, z + w],
   [x - w, z + w],
 ]
+/** Grey shed at the end of a garden beside the party wall, in metres from the left corner and out from the wall. */
+export type Garden = [front: Front, end: number]
+export function shed([front, end]: Garden): { u: number; out: number; wide: number; deep: number } {
+  const wide = 1.8,
+    deep = 1.25
+  const u = front[5] === 'L' ? width(front) - 0.12 - wide / 2 : 0.12 + wide / 2
+  return { u, out: -(end - 0.14 - deep / 2), wide, deep }
+}
+export const shedHigh = 1.95
 export const chargerOut = 1.08
 /** What stops a walker: beds, chargers and lamps, made from what ../places draws. */
 export const solids = (
   fronts: Front[],
   chargers: Front[],
   lamps: Vec2[],
+  gardens: Garden[],
   cars: Parked[] = []
 ): NonNullable<PlacePlan['solids']> => [
+  ...gardens.map((g): NonNullable<PlacePlan['solids']>[number] => {
+    const { u, out, wide, deep } = shed(g),
+      f = g[0]
+    return [
+      'shed-' + f[0],
+      [
+        before(f, u - wide / 2, out - deep / 2),
+        before(f, u + wide / 2, out - deep / 2),
+        before(f, u + wide / 2, out + deep / 2),
+        before(f, u - wide / 2, out + deep / 2),
+      ],
+      shedHigh,
+    ]
+  }),
   ...cars.map(([f, u], i): NonNullable<PlacePlan['solids']>[number] => [
     'car-' + i,
     [

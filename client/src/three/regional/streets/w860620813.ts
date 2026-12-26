@@ -9,7 +9,7 @@ import type { StreetStudy } from '../streetStudies'
 // plans in the developer's brochure of October 2020, and `stretch` makes up for it.
 //
 // Fronts of 11 to 17 and 49 to 53 follow photographs with offers of 2025, the side of 1
-// Geograph 7122638 of 19 March 2022, the row, forecourts and brown brick Geograph 7281682
+// Geograph 7122638 of 19 March 2022 with the rear of 3 and the brick wall between them, the row, forecourts and brown brick Geograph 7281682
 // and 7281694 of 13 September 2022, the rear walls a photograph behind 51. The other
 // buff houses repeat that front, as they do in photographs across the park. Their bricks
 // change from pair to pair, but which pair has which is only known for those named above.
@@ -23,10 +23,11 @@ type Row = HomeOptions & { type: 'ownGable' | 'flushRow' }
 const light = { wall: 'gault:#bcae96', deep: 'gault:#857862' } as const,
   brown = { wall: 'gault:#b19a80', deep: 'gault:#7b6b5b' } as const,
   grey = { wall: 'gault:#8c7d72', deep: 'gault:#5f534a' } as const,
-  red = { wall: 'brick:#8f7469', deep: 'brick:#64504a' } as const,
+  pink = { wall: 'gault:#ae8b7a', deep: 'gault:#7d6153' } as const,
+  red = { wall: 'brick:#8f6e61', deep: 'brick:#644d45' } as const,
   dark = '#2f3439',
   boards = '#a08b6c'
-type Brick = typeof light | typeof brown | typeof grey | typeof red
+type Brick = typeof light | typeof brown | typeof grey | typeof pink | typeof red
 
 /** Every second course stands out from the wall beside a door, from 0.1 to 1.4 m off the corner. */
 const courses = (wide: number, { wall, deep }: Brick): Patch[] =>
@@ -62,6 +63,7 @@ const common = {
   paving: 'block',
   screen: true,
   bins: false,
+  footway: 5.1,
 } satisfies HomeOptions
 
 /** Glass from the ground to the head of a door, on its outer side. Both in metres from the door end. */
@@ -173,18 +175,20 @@ const pair = (
   brick: Brick,
   to: number,
   gap: number,
-  [left, right]: [HomeOptions, HomeOptions]
+  [left, right]: [HomeOptions, HomeOptions],
+  start = -gap
 ): [string, Side, HomeOptions][] => {
   const from = (o: HomeOptions) => 6.42 + (o.stretch?.[3] ?? 0)
   return [
-    [a, 'L', oak('L', w, brick, { ...left, fences: yard(w, from(left), to, -gap) })],
+    [a, 'L', oak('L', w, brick, { ...left, fences: yard(w, from(left), to, start) })],
     [b, 'R', oak('R', v, brick, { ...right, fences: yard(v + gap, from(right), to) })],
   ]
 }
 const outer = [{ stretch: [1, 0, 0, 1.9] }, { stretch: [0, 1, 0, 1.9] }] satisfies [HomeOptions, HomeOptions]
 
 export default {
-  footway: 1.9,
+  // Its narrowest part, beside 1 and 3. The rows below name the wider one before their fronts.
+  footway: 0.95,
   tarmac: true,
   // On the block paving, between the two front doors of a pair.
   parking: [
@@ -224,12 +228,10 @@ export default {
               right: { upper: [[0.72 / 8.3, 1.2, 1, 5, 1.9]] },
               rear: oak('R', 5.79, red).walls!.rear,
             },
-            // The brick wall stands at the pavement beside the house.
-            gardenWall: red.wall,
+            // The place claraRackhamEast has the brick wall beside the pavement.
             fences: [
-              ['wall', [5.68, 8.35], [5.68, 17], 1.8, '#7d5143'],
-              ['fence', [0, 17], [5.6, 17], 1.8, boards],
-              ['fence', [0, 8.32], [0, 17], 1.8, boards],
+              ['fence', [0, 26.8], [5.85, 26.8], 1.8, boards],
+              ['fence', [0, 8.32], [0, 26.8], 1.8, boards],
             ],
           }),
         ],
@@ -240,22 +242,30 @@ export default {
       ...gabled,
       edge: 2,
       homes: [
-        ...pair(['w1005422090', 'w1005422091'], [4.79, 5.79], brown, 17.5, 0.9, [
-          // As wide as mapped, or its side would stand in the road.
-          {
-            stretch: [0, 0, 0, 1.9],
-            door: 2.35,
-            lower: [slit(2.35, 4.79), [1 - 1.05 / 4.79, 0.9, 1, 2.15, 1.3]],
-            upperWindows: [
-              [1.85 / 4.79, 1.55, 2, 5.1, 2.2],
-              [1 - 1.05 / 4.79, 0.9, 1, 5.1, 1.4],
-            ],
-          },
-          outer[1],
-        ]),
-        ...pair(['w860620849', 'w860620850'], [5.66, 5.79], light, 17.5, 0.6, outer),
-        ...pair(['w860620847', 'w860620848'], [5.79, 5.7], grey, 17.5, 0.7, outer),
-        ...pair(['w860620845', 'w860620846'], [5.79, 5.35], brown, 17.5, 0.4, [
+        ...pair(
+          ['w1005422090', 'w1005422091'],
+          [4.79, 5.79],
+          pink,
+          18,
+          0,
+          [
+            // As wide as mapped, or its side would stand in the road.
+            {
+              stretch: [0, 0, 0, 1.9],
+              door: 2.35,
+              lower: [slit(2.35, 4.79), [1 - 1.05 / 4.79, 0.9, 1, 2.15, 1.3]],
+              upperWindows: [
+                [1.85 / 4.79, 1.55, 2, 5.1, 2.2],
+                [1 - 1.05 / 4.79, 0.9, 1, 5.1, 1.4],
+              ],
+            },
+            outer[1],
+          ],
+          0.6
+        ),
+        ...pair(['w860620849', 'w860620850'], [5.66, 5.79], light, 18, 0.6, outer),
+        ...pair(['w860620847', 'w860620848'], [5.79, 5.7], grey, 18, 0.7, outer),
+        ...pair(['w860620845', 'w860620846'], [5.79, 5.35], brown, 18, 0.4, [
           outer[0],
           { stretch: [0, 0.6, 0, 1.9] },
         ]),
@@ -338,9 +348,9 @@ export default {
             },
             gardenWall: red.wall,
             fences: [
-              ['wall', [0.12, 8.35], [0.12, 16.2], 1.8, '#7d5143'],
+              ['wall', [0.35, 8.35], [2.95, 16.2], 1.8, '#7d5143'],
               ['fence', [5.52, 8.3], [5.52, 16.2], 1.8, boards],
-              ['fence', [0.25, 16.2], [5.52, 16.2], 1.8, boards],
+              ['fence', [3.05, 16.2], [5.52, 16.2], 1.8, boards],
             ],
           }),
         ],
@@ -365,6 +375,7 @@ export default {
     {
       ...walnut,
       edge: 2,
+      road: 'w860620813',
       homes: [
         [
           'w860620828',
@@ -389,7 +400,7 @@ export default {
               right: {
                 upper: [
                   [0.72 / 6, 1.2, 1, 5, 1.9],
-                  [0.72, 1, 1, 5.1, 1.35],
+                  [0.7, 1, 1, 5.1, 1.35],
                 ],
                 gable: [
                   [0.28, 1, 1, 7.9, 1.35],
@@ -413,8 +424,8 @@ export default {
             },
             gardenWall: red.wall,
             fences: [
-              ['wall', [8.78, 6.05], [8.78, 16], 1.8, '#7d5143'],
-              ['fence', [-0.4, 16], [8.7, 16], 1.8, boards],
+              ['wall', [8.45, 6.05], [8.25, 16], 1.8, '#7d5143'],
+              ['fence', [-0.4, 16], [8.15, 16], 1.8, boards],
               ['fence', [-0.4, 6.05], [-0.4, 16], 1.8, boards],
             ],
           },

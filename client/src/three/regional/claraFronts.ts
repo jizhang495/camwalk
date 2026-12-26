@@ -2,7 +2,19 @@ import type { Vec2 } from '../../geo'
 import { rigid, terrain, type Kit } from '../kit'
 import { foliage, leafyShrub } from '../plants'
 import { length, yawOf } from '../streetPlan'
-import { bedRing, beds, before, carOut, chargerOut, width, type Front, type Parked } from './claraFrontsPlan'
+import {
+  bedRing,
+  beds,
+  before,
+  carOut,
+  chargerOut,
+  shed,
+  shedHigh,
+  width,
+  type Front,
+  type Garden,
+  type Parked,
+} from './claraFrontsPlan'
 import { parkedCar } from './parking'
 import { lampColumn, pave } from './placeParts'
 
@@ -11,6 +23,8 @@ const black = '#23262a',
   iron = 'metal:#4d5357',
   soil = 'aggregate:#6f5d4b',
   leaves = ['#6b7f4e', '#7f8b58', '#5f7a4a', '#8a8a5c', '#72845a', '#7c8a52', '#86705a', '#66804f']
+
+export const tar = 'asphalt:#c4c0b8'
 
 /** Tarmac between two distances to the right of a street, behind a pale kerb level with the road. */
 export function* pavement(k: Kit, line: Vec2[], side: 1 | -1, back: (i: number) => number) {
@@ -37,8 +51,8 @@ export function* pavement(k: Kit, line: Vec2[], side: 1 | -1, back: (i: number) 
       return [mix(from, j / n), mix(from, (j + 1) / n), mix(to, (j + 1) / n), mix(to, j / n)]
     }
     for (let j = 0; j < n; j++) {
-      pave(k, quad(kerb, kerb + wide, j), -0.004, 'concrete:#98958d')
-      pave(k, quad(kerb + wide, back(i), j), -0.007, 'asphalt:#c4c0b8')
+      pave(k, quad(kerb, kerb + wide, j), -0.004, 'concrete:#85827a')
+      pave(k, quad(kerb + wide, back(i), j), -0.007, tar)
     }
     yield
   }
@@ -56,7 +70,7 @@ const nearest = (street: Vec2[], x: number, z: number) => {
   }
   return { best, foot }
 }
-const blocks = 'setts:#ddd2bd'
+export const blocks = 'setts:#ddd2bd'
 /**
  * Block paving from the fronts to the pavement, and into the gaps between them as far as
  * their gates. `ends` widens it beside a house at a corner: metres to the left, to the right
@@ -183,5 +197,32 @@ export function cars(k: Kit, parked: Parked[]) {
     const [centre, wall] = [before(front, u, carOut), before(front, u, 0)]
     const yaw = Math.atan2(wall[0] - centre[0], wall[1] - centre[1])
     parkedCar(k, { centre, yaw, paint, scale: 1, height: 1 })
+  }
+}
+
+/** Boarded shed under a felt roof that falls towards the fence. */
+export function sheds(k: Kit, gardens: Garden[]) {
+  for (const garden of gardens) {
+    const { u, out, wide, deep } = shed(garden),
+      front = garden[0]
+    const [x, z] = before(front, u, out)
+    const grey = ['#8b8d88', '#7f827f', '#94938b'][Number(front[0]) % 3]
+    terrain(k, () =>
+      k.at(x, 0, z, yawOf([front[1], front[2]], [front[3], front[4]]) + Math.PI, () => {
+        k.box(0, shedHigh / 2 - 0.05, 0, wide, shedHigh - 0.1, deep, grey)
+        // Door and boards on the side towards the house.
+        for (let i = 1; i < 9; i++)
+          k.box(
+            -wide / 2 + (i * wide) / 9,
+            shedHigh / 2 - 0.05,
+            deep / 2,
+            0.018,
+            shedHigh - 0.2,
+            0.012,
+            '#5d605e'
+          )
+        k.box(0, shedHigh - 0.03, 0.03, wide + 0.14, 0.07, deep + 0.2, '#4b4f53', -0.05)
+      })
+    )
   }
 }

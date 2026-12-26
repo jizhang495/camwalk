@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../../../geo'
-import { solids, type Front } from '../../claraFrontsPlan'
+import { before, solids, type Front, type Garden } from '../../claraFrontsPlan'
 import type { PlacePlan } from '../../places'
 
 // Clara Rackham Street from Cromwell Road to the junction with Leah Manning Close,
@@ -43,12 +43,41 @@ export const lamps: Vec2[] = [
   [1928.3, 153.3],
   [1926.4, 179.8],
   [1923.7, 205.4],
-  [1988.1, 60.4],
+  [1999.4, 65.2],
+]
+/** The houses with a shed, and the depth of their gardens from the front. */
+export const gardens = fronts.flatMap((f): Garden[] => {
+  const n = Number(f[0])
+  return n < 3 || /^(19|21|53)$/.test(f[0]) ? [] : [[f, n < 18 ? 18 : n > 48 ? 18 : n > 44 ? 17 : 16.2]]
+})
+/** Ground between the blocks and the ways beside 3, 21 and 53. */
+export const verges: [finish: 'blocks' | 'tarmac', outline: Vec2[]][] = [
+  ['blocks', [[1966.2, 50.2], [1962.8, 49.2], [1958.6, 50.8], [1956.6, 53.4], [1957.4, 56.5], [1961, 56]]], // prettier-ignore
+  ['blocks', [before(fronts[10], -2.35, -4), before(fronts[10], -2.35, 3.7), before(fronts[10], -4.6, 3.7)]],
+  ['tarmac', [before(fronts[26], 8.8, 1.6), before(fronts[26], 10.2, 1.6), before(fronts[26], 10.05, -15.8), before(fronts[26], 8.8, -15.8)]], // prettier-ignore
+]
+/**
+ * Brick wall from the back of 1 to the back of 3, in the photograph of 19 March 2022. Its
+ * gate stands open to the path behind the gardens.
+ */
+const [one, three] = fronts
+export const bricks: Vec2[][] = [
+  [before(one, 5.68, -8.35), before(one, 6.31, -26.9)],
+  [before(one, 6.36, -28.2), before(one, 6.72, -38)],
+]
+/** Boards between that wall and the ends of the two gardens. */
+export const boards: Vec2[][] = [
+  [before(one, 5.85, -26.8), before(one, 6.2, -26.8)],
+  [before(three, 0.6, -18), before(three, 0.16, -18)],
 ]
 
 export default {
-  bounds: [1916, 47, 2021, 229],
+  bounds: [1915, 46, 2017, 236],
   // The kerb lies level with the road and the pavement, on the side of the houses only.
   unraised: ['w860620813'],
-  solids: solids(fronts, chargers, lamps),
+  walls: [
+    ...bricks.map((line, i): NonNullable<PlacePlan['walls']>[number] => ['bricks-' + i, line, 0.24, 1.85]),
+    ...boards.map((line, i): NonNullable<PlacePlan['walls']>[number] => ['boards-' + i, line, 0.12, 1.8]),
+  ],
+  solids: solids(fronts, chargers, lamps, gardens),
 } satisfies PlacePlan

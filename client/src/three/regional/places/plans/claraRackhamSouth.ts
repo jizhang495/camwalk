@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../../../geo'
-import { solids, type Front, type Parked } from '../../claraFrontsPlan'
+import { solids, type Front, type Garden, type Parked } from '../../claraFrontsPlan'
 import type { PlacePlan } from '../../places'
 
 // The two arms of Clara Rackham Street south of the park, with the fronts of 59 to 93.
@@ -24,11 +24,13 @@ export const fronts: Front[] = [
   ['93', 1839.6, 223.4, 1834.0, 222.16, 'R'],
 ]
 export const lamps: Vec2[] = [
-  [1954.1, 245.3],
+  [1956.6, 245.9],
   [1931.3, 240.9],
   [1883.8, 232.1],
   [1858.0, 226.1],
 ]
+/** The houses with a shed, and the depth of their gardens from the front. */
+export const gardens = fronts.slice(8).map((f): Garden => [f, 16.5])
 /** Clear of the doors. */
 export const parked: Parked[] = [
   [fronts[1], 1.5, 4],
@@ -37,7 +39,7 @@ export const parked: Parked[] = [
 ]
 
 export default {
-  bounds: [1833, 213, 1968, 256],
+  bounds: [1831, 216, 1971, 258],
   unraised: ['w1104934246', 'w1188674320'],
-  solids: solids(fronts, [], lamps, parked),
+  solids: solids(fronts, [], lamps, gardens, parked),
 } satisfies PlacePlan

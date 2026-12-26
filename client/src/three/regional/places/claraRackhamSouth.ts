@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../../geo'
-import { cars, columns, forecourts, meters, pavement, planting } from '../claraFronts'
+import { cars, columns, forecourts, meters, pavement, planting, sheds } from '../claraFronts'
 import type { Place } from '../placePainters'
-import { fronts, lamps, parked } from './plans/claraRackhamSouth'
+import { fronts, gardens, lamps, parked } from './plans/claraRackhamSouth'
 
 // Pavement and fronts of 59 to 93 Clara Rackham Street, across from the park. Tarmac, kerb
 // and beds as before the houses of 2022 on the east side. They show from the air and from
@@ -27,6 +27,7 @@ export default {
       yield
     }
     for (const front of fronts) if (Number(front[0]) > 73) meters(k, front)
+    sheds(k, gardens)
     cars(k, parked)
     columns(k, lamps, [...east, ...west])
   },
