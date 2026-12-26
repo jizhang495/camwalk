@@ -70,16 +70,17 @@ const millRow = {
   type: 'redBayRow',
   road: millRoad,
   edge: 1,
-  wall: 'gault:#b7a883',
-  sides: 'gault:#a89a76',
-  gardenWall: 'gault:#a89a76',
+  trim: '#6b6257',
+  wall: 'gault:#b1a68a',
+  sides: 'gault:#a49a80',
+  gardenWall: 'gault:#a49a80',
   bandAt: [2.86, 4.42],
   bandHigh: [0.24, 0.16],
   upperWindows: [
     [0.26, 0.85, 1],
     [0.72, 0.85, 1],
   ],
-  stackWall: 'gault:#b5a57c',
+  stackWall: 'gault:#aca184',
   potColour: '#a8583f',
 } satisfies Omit<HomeRow, 'homes'>
 
@@ -93,12 +94,12 @@ const newBuff = {
   ridge: 7.9,
   depth: 9.6,
   cover: 'slate:#5f6166',
-  wall: 'gault:#c3ab7e',
+  wall: 'gault:#beab87',
   glazing: 'plain',
   porch: 'hood',
   doorStyle: 'half',
   stack: 'far',
-  stackWall: 'gault:#c3ab7e',
+  stackWall: 'gault:#beab87',
   pots: 2,
   lower: [[0.68, 1.6, 2]],
   upperWindows: [
@@ -125,6 +126,7 @@ export default {
       type: 'councilPlain',
       eaves: 5.4,
       ridge: 8,
+      footway: 2.1,
       cover: 'concrete:#57483f',
       crest: '#4d423b',
       trim: '#3a3836',
@@ -193,6 +195,7 @@ export default {
       eaves: 5.7,
       ridge: 8.2,
       depth: 7.7,
+      footway: 2.1,
       cover: 'concrete:#57483f',
       crest: '#6a5a4a',
       trim: '#3a3836',
@@ -279,8 +282,8 @@ export default {
           'RLRL',
           {
             each: {
-              0: { wall: 'gault:#c0b18c', paint: '#e4e2da' },
-              1: { wall: 'gault:#c0b18c', paint: '#2f4a3c' },
+              0: { wall: 'gault:#bbb095', paint: '#e4e2da' },
+              1: { wall: 'gault:#bbb095', paint: '#2f4a3c' },
               2: { paint: '#26282a' },
               3: { garden: 'privet', paint: '#54303a' },
             },
@@ -312,7 +315,7 @@ export default {
       eaves: 5.9,
       ridge: 7.8,
       depth: 8,
-      wall: 'gault:#a5976f',
+      wall: 'gault:#9b9176',
       sill: '#e2dccb',
       storePaint: '#2e3a37',
       outrigger: { one: 4, side: 'far' },
@@ -325,9 +328,9 @@ export default {
               0: { pots: 5, stackRows: 1, paint: '#55524c' },
               1: {
                 stack: 'none',
-                door: 1.35,
+                door: 1.55,
                 lower: [
-                  [0.105, 0.75],
+                  [0.095, 0.68],
                   [0.74, 0.95, 1],
                 ],
                 paint: '#e8e6de',
@@ -345,11 +348,11 @@ export default {
       eaves: 5.7,
       ridge: 7.4,
       depth: 8,
-      wall: 'gault:#a5976f',
+      wall: 'gault:#9b9176',
       sill: '#cfc8b6',
       garden: 'privet',
       divider: 'hedge',
-      gardenWall: 'gault:#a89a76',
+      gardenWall: 'gault:#a49a80',
       homes: [
         [
           'w132851022',
@@ -381,7 +384,7 @@ export default {
       edge: 3,
       eaves: 5.9,
       ridge: 8.1,
-      wall: 'gault:#b5a478',
+      wall: 'gault:#aea27f',
       cover: 'pantile:#b0603d',
       crest: '#a4523c',
       gutter: '#2f3132',
@@ -450,7 +453,7 @@ export default {
       ridge: 6.9,
       main: [0, 10.4],
       side: 2.6,
-      wall: 'gault:#b39b74',
+      wall: 'gault:#ad9b7c',
       cover: 'concrete:#4c4a4a',
       trim: '#26282a',
       gutter: '#26282a',
@@ -480,7 +483,7 @@ export default {
       eaves: 6,
       ridge: 7.8,
       depth: 6.5,
-      wall: 'gault:#b9a47b',
+      wall: 'gault:#b4a585',
       porch: 'hood',
       garden: 'hedge',
       drive: 'none',
@@ -504,7 +507,7 @@ export default {
       eaves: 6,
       ridge: 8.2,
       depth: 8,
-      wall: 'gault:#b3a47c',
+      wall: 'gault:#aca182',
       stack: 'left',
       stackRows: 1,
       pots: 4,
@@ -522,8 +525,8 @@ export default {
       eaves: 6,
       ridge: 7.7,
       depth: 7.4,
-      wall: 'gault:#b8ad84',
-      dentil: 'gault:#aea27a',
+      wall: 'gault:#b2a98a',
+      dentil: 'gault:#a89f82',
       lintel: 'brick:#844c3e',
       bandAt: [],
       gutter: '#26282a',
@@ -569,7 +572,7 @@ export default {
       eaves: 5.8,
       ridge: 7.7,
       depth: 7.3,
-      wall: 'gault:#cfc08e',
+      wall: 'gault:#cbbf97',
       cover: 'pantile:#bb6440',
       crest: '#a4523c',
       hood: 'pantile:#b85f3c',
@@ -577,10 +580,10 @@ export default {
       bandAt: [3.1],
       bandHigh: 0.42,
       bandOn: 'front',
-      lintel: 'gault:#cfc08e',
+      lintel: 'gault:#cbbf97',
       sill: '#8a4a38',
       gutter: '#dedcd5',
-      bay: { base: 'gault:#c5b684', top: 'hip', lights: 3, wide: 2.2 },
+      bay: { base: 'gault:#c1b58e', top: 'hip', lights: 3, wide: 2.2 },
       upperWindows: [
         [0.17, 0.5, 1],
         [0.38, 0.5, 1],
@@ -624,7 +627,7 @@ export default {
       ],
     },
     // 8 to 11, behind the gardens, seen along their drive.
-    { ...newBuff, homes: [['w596205130', 'R', { plot: 7 }], ['w596205134', 'L', { paint: '#34495a' }]] },
+    { ...newBuff, homes: [['w596205130', 'R', { plot: 7 }], ['w596205134', 'L', { plot: 7, paint: '#34495a' }]] },
     { ...newBuff, homes: [['w596204380', 'L', { paint: '#3f5a4a' }]] },
     {
       ...newBuff,
@@ -652,7 +655,7 @@ export default {
       eaves: 5.4,
       ridge: 7,
       depth: 8.7,
-      wall: 'brick:#87584a',
+      wall: 'brick:#7f5a4e',
       cover: 'concrete:#6a4c3c',
       crest: '#6a4c3c',
       porch: 'hood',
@@ -675,7 +678,13 @@ export default {
           'C',
           {
             paint: '#e8e7e1',
-            patches: [],
+            // The corner plot lies behind a hedge, with a green board fence towards 5.
+            fences: [
+              ['hedge', [-6.9, 10.6], [-9.2, 2.6], 1.6],
+              ['hedge', [-9.2, 2.6], [-7.1, -0.5], 1.6],
+              ['hedge', [-7.1, -0.5], [-0.5, -0.5], 1.4],
+              ['fence', [-6.4, 11], [-0.2, 9.4], 1.7, '#66735c'],
+            ],
             walls: {
               left: {
                 lower: [
@@ -702,13 +711,12 @@ export default {
       ridge: 7.7,
       depth: 7.9,
       roof: ['gable', 'hip'],
-      wall: 'brick:#8a5a4b',
+      wall: 'brick:#835d50',
       cover: 'pantile:#a35f45',
       crest: '#9a5a42',
       gutter: '#2f3132',
       stackWall: 'brick:#7d4c40',
       pots: 4,
-      lintel: 'brick:#7d4c40',
       porch: 'none',
       door: 3,
       bay: { shape: 'square', storeys: 2, wide: 2.1, out: 0.5, lights: 3, top: 'flat', apron: 'render:#e6dfc6', at: 0.83 },
@@ -725,7 +733,11 @@ export default {
           {
             each: {
               0: {
-                garden: 'picket',
+                garden: 'open',
+                fences: [
+                  ['picket', [-3, -1.5], [2.2, -1.5], 1, '#b98f62'],
+                  ['picket', [3.8, -1.5], [6.9, -1.5], 1, '#b98f62'],
+                ],
                 paint: '#e8e7e1',
                 add: [
                   {
