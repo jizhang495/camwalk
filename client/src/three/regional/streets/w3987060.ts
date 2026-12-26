@@ -3,7 +3,7 @@ import type { StreetStudy } from '../streetStudies'
 
 // Ainsworth Street, east side: 2 to 24, 30 to 72 and 80 to 108, terraces of about
 // 1865 to 1880. Left is north, so the numbers rise from left to right. The west
-// side is in w37800279.ts.
+// side is in w37800279.ts, and ../places/ainsworthStreet.ts plants the empty plots.
 //
 // Measured in the Environment Agency 1 m height survey, flown on 11 December 2019:
 // eaves, ridges, chimneys, rooms behind the houses and boxes on the rear roofs. It
@@ -69,7 +69,7 @@ const flowered: HomeOptions = { arch: 'scalloped', motif: true, lintel: buff, si
 const orleans: Record<number, HomeChange> = {
   0: { paint: green, outrigger: back([0, 4], [4, 4]) },
   1: { paint: '#5f6f7a', outrigger: back([4, 4], [0, 0]) },
-  2: { paint: '#a9222b', plaque: [0.11, 4.7, 0.7, 0.4], outrigger: back([0, 0], [2, 4]) },
+  2: { paint: '#a9222b', doorStyle: 'long', plaque: [0.11, 4.7, 0.7, 0.4], outrigger: back([0, 0], [2, 4]) },
   3: { paint: black, stack: 'none', outrigger: back([2, 4], [0, 0]) },
   4: { paint: '#a9bfa6', doorStyle: 'half', outrigger: back([0, 2], [2.4, 4]) },
   5: { paint: '#e2dac2', frame: '#5a2f28', loft: ['box'], outrigger: back([3.4, 3.4], [3.4, 3.4]) },
@@ -103,7 +103,6 @@ const florence: Record<number, HomeChange> = {
     hood: 'slate:#6b665d',
     porchFoot: 'posts',
     porchPaint: '#33566b',
-    porchSize: [1.7, 0.95],
     paint: '#33566b',
     lintel: 'painted:#eff0ee',
     lower: [],
@@ -111,8 +110,8 @@ const florence: Record<number, HomeChange> = {
       shape: 'square',
       storeys: 1,
       wide: 1.95,
-      out: 0.85,
-      top: 'hip',
+      out: 0.62,
+      top: 'flat',
       lights: 3,
       paint: '#33566b',
       base: 'painted:#eff0ee',
