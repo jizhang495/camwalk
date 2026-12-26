@@ -29,8 +29,8 @@ function shop(k: Kit, x: number, g: number, tint: string) {
   for (let i = 0; i <= 3; i++) k.box(x + (i / 3 - 0.5) * w, (low + head) / 2, 0.05, i % 3 ? 0.045 : 0.1, head - low, 0.09, tint)
   k.box(x, head - 0.42, 0.045, w, 0.035, 0.07, tint)
   k.box(x, low - 0.03, 0.09, w + 0.2, 0.09, 0.22, tint)
-  k.box(x, low - 0.24, 0.035, w + 0.1, 0.34, 0.07, tint)
-  k.box(x, head + 0.17, 0.06, w + 0.24, 0.34, 0.12, tint)
+  k.box(x, low - 0.24, 0.041, w + 0.1, 0.34, 0.07, tint)
+  k.box(x, head + 0.17, 0.066, w + 0.24, 0.34, 0.12, tint)
   k.box(x, head + 0.38, 0.13, w + 0.36, 0.08, 0.28, tint)
   for (const s of both) k.box(x + s * (w / 2 + 0.1), head + 0.13, 0.12, 0.09, 0.38, 0.16, tint)
 }

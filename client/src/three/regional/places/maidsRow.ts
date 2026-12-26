@@ -96,6 +96,9 @@ const place: Place = {
   *paint(k) {
     // Slabs from the garden walls to the railings, with a cobbled slope down to the road.
     yield* beside(k, 804.5, 933, (x) => railLine(x) - 0.1, (x) => gardenLine(x) + 0.05, 'flags:#b3aea3')
+    // The corner of Fair Street, a little lower than the mapped pavements around it.
+    pave(k, [besideWay(800.6, -0.8), besideWay(804.5, -1.5), besideWay(804.5, 1.8), besideWay(801.3, 1.8)], 0.004, 'flags:#b3aea3')
+    pave(k, [[800.9, -418.2], [801.9, -418.2], [802.05, -414.6], [801.1, -414.6]], 0.004, 'flags:#b3aea3')
     for (const [[a], [b]] of ironRails) yield* beside(k, a, b, slopeEnd, (x) => railLine(x) - 0.1, 'setts:#8d959b')
     for (const { kind, line, high } of runs) {
       if (kind === 'rails') railed(k, line)

@@ -216,8 +216,8 @@ export function twentyNine(k: Kit, site: Feature) {
       })
     slope(k, lead, [bl - 0.12, bt + 0.02, bn + 0.12], [br + 0.12, bt + 0.02, bn + 0.12], [br + 0.12, bt + 0.12, bf - 0.12], [bl - 0.12, bt + 0.12, bf - 0.12])
     k.box((bl + br) / 2, bt - 0.02, bn + 0.12, br - bl + 0.24, 0.12, 0.05, '#6b7072')
-    brick(k, [w - 0.05, bn], [w - 0.05, bf], base, g + 5.95, tone, [opening(3, 1, g + 3.9, g + 5.4, 0.1)], (o) => sash(k, o, 1))
-    back(k, [e, w - 0.05], bf, base, g + 5.95, tone, [{ ...opening(0.7, 0.9, grade(4, bf - 0.5) + 0.12, grade(4, bf - 0.5) + 2.3, 0.1), door: '#4d5a52' }])
+    brick(k, [w - 0.05, bn], [w - 0.05, bf], base, g + 5.9, tone, [opening(3, 1, g + 3.9, g + 5.4, 0.1)], (o) => sash(k, o, 1))
+    back(k, [e, w - 0.05], bf, base, g + 5.9, tone, [{ ...opening(0.7, 0.9, grade(4, bf - 0.5) + 0.12, grade(4, bf - 0.5) + 2.3, 0.1), door: '#4d5a52' }])
     chimney(k, 2.7, 10.3, [1.1, 0.6], bt - 0.2, bt + 1, [buff, buff, buff], tone, 0.55)
   })
   return true

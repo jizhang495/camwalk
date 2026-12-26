@@ -279,7 +279,7 @@ export function thirty(k: Kit, site: Feature) {
       [4.1, g + 12.15],
       [deep, g + 9.95],
     ]
-    roof(k, { l: 0, r: w, L: 0, R: w, dl: deep, dr: deep }, section, sooty, { ends: [g + 7.6, g + 7.4] })
+    roof(k, { l: 0, r: w, L: 0, R: w, dl: deep, dr: deep }, section, sooty, { ends: [base, base] })
     ridgeTiles(k, 0, w, 4.1, g + 12.15)
     eavesLine(k, 0, w, top)
     chimney(k, w - 0.36, 4.2, [0.7, 1.6], g + 10.5, g + 13.6, [red, buff, red, red], sooty)

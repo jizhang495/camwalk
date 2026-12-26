@@ -132,7 +132,7 @@ export function archedDoor(k: Kit, o: Opening, wall: string, { tint, ribs = 0, j
   for (const s of both) {
     k.box(o.x + s * (arch.half + 0.125), spring - 0.07, 0.01, 0.27, 0.2, 0.07, ring)
     const w = jambs ? 0.2 : 0.09
-    k.box(o.x + s * (arch.half + w / 2), (o.sill + spring - 0.17) / 2, 0.005, w, spring - 0.17 - o.sill, 0.05, ring)
+    k.box(o.x + s * (arch.half + w / 2 - 0.004), (o.sill + spring - 0.17) / 2, 0.005, w, spring - 0.17 - o.sill, 0.05, ring)
   }
   if (lamp) lantern(k, o.x + lamp * (arch.half + 0.42), spring - 0.1, 0.02)
 }

@@ -110,6 +110,8 @@ const west: Home[] = [
     cellar: { xs: [1.95] },
     stoop: stoops.no32,
     entry: { tint: '#191c22', ribs: 0 },
+    // No 30 does not cover the whole of this side.
+    ends: [6.6, -1],
     stack: { back: 4.2, plan: [0.72, 1.7], top: 13.1, pots: [red, red, '#7a4a3b', red, red] },
     pipes: [19.5],
   }),
@@ -285,9 +287,10 @@ export function maidsRow(k: Kit, site: Feature) {
       [23.8, 26.4, 3.3, 2.8],
     ]
     for (const [l, r, high, low] of rooms) {
-      const far = line((l + r) / 2),
+      // The outline turns away at the back of No 50.
+      const far = l < 1 ? -9.3 : line((l + r) / 2),
         g = grade((l + r) / 2, far - 0.6)
-      outshot(k, [l, r], [-9, Math.min(far, -9.35)], base, [g + high, g + low], l > 20 ? cream : sooty, [
+      outshot(k, [l, r], [-9, far], base, [g + high, g + low], l > 20 ? cream : sooty, [
         opening((r - l) * 0.3, 0.95, g + 0.95, g + 2.1, 0.1),
         opening((r - l) * 0.75, 0.9, g + 0.12, g + 2.15, 0.1),
       ])
@@ -299,7 +302,7 @@ export function maidsRow(k: Kit, site: Feature) {
     shed(k, [[27.02, -16.8], [30.77, -16.78], [31.38, -25.07], [27.58, -25.23]], base, g1 + 4.5, g1 + 5.7, 'stock:#c6bfa8', [opening(4, 1, g1 + 2.9, g1 + 4.1, 0.1)])
     shed(k, [[32.48, -16.77], [36.97, -16.8], [37.61, -24.91], [33.21, -25.14]], base, g2 + 4.6, g2 + 6, 'stock:#b9b4a4', [opening(4, 1, g2 + 2.9, g2 + 4.1, 0.1)])
     const flat = 'matte:#74777a'
-    outshot(k, [26.5, 30.75], [-9, -16.8], base, [g1 + 2.95, g1 + 2.75], 'stock:#c6bfa8', [], flat)
+    outshot(k, [26.75, 30.75], [-9, -16.8], base, [g1 + 2.95, g1 + 2.75], 'stock:#c6bfa8', [], flat)
     outshot(k, [32.5, 36.35], [-9, -16.8], base, [g2 + 2.45, g2 + 2.3], 'stock:#b9b4a4', [], flat)
     const g3 = yard(42, -14.4)
     outshot(k, [39.97, 44.2], [-9, -14], base, [g3 + 2.95, g3 + 2.5], 'stock:#bcb8aa', [opening(1.2, 1, g3 + 0.9, g3 + 2, 0.1), opening(3, 0.9, g3 + 0.1, g3 + 2.1, 0.1)])
