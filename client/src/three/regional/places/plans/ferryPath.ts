@@ -204,7 +204,7 @@ export default {
     ),
     ...overgrown.map(([a, b, height], i): [string, Vec2[], number, number] => [
       'leaves-' + i,
-      run(a, b, line + 0.75),
+      run(a, b, line + 1.15),
       1,
       height,
     ]),
