@@ -139,7 +139,7 @@ export function paintArthurRank(k: Kit, site: Feature) {
       { u: [0, E], d: [0, 8.25], slopes: { w: s, e: s, s, n: s } },
       { u: [0, E], d: [26.3, N], slopes: { w: s, e: s, s, n: s } },
       { u: [19.33, E], d: [0, N], slopes: { w: s, e: s, s, n: s } },
-      { u: [21.13, 29.8], d: [30, 38.31], slopes: { w: s, e: s, n: s } },
+      { u: [21.13, 29.8], d: [26.3, 38.31], slopes: { w: s, e: s, s, n: s } },
       { u: [24.2, 35.42], d: [26.49, 34.95], slopes: { s, n: s } },
       { u: [21, 24.62], d: [-5.6, 4], slopes: { w: s } },
       { u: [24.55, E], d: [-5.6, 0.68], slopes: { w: [5.98, 0.58], e: [5.5, 0.55] } },
@@ -150,7 +150,8 @@ export function paintArthurRank(k: Kit, site: Feature) {
     const crown = (a: [number, number, number], b: [number, number, number]) => ridge(k, a, b, cap, 0.085)
     const mid = (19.33 + E) / 2,
       high = eave + (p * (E - 19.33)) / 2
-    crown([mid, 0.7, high], [mid, 33.5, high])
+    crown([mid, 0.7, high], [mid, 30.2, high])
+    crown([25.46, 30.64, 4.92], [25.46, 33.98, 4.92])
     crown([crest, -5.6, 7.01], [crest, 0.68, 7.01])
     crown([24.95, 30.72, 4.86], [35.42, 30.72, 4.86])
     for (const [u, d, a, b] of [
