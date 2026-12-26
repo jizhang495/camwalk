@@ -9,17 +9,17 @@ import { pitch, plate, rect, wall, type Point } from './magdaleneRiver'
 // caps and brown tiled roofs. Work in wall space, with +Z outdoors and Y above the shared datum.
 // Storeys are scaled from the river view of 6 April 2000, ±0.15 m:
 // https://cambridge2000.com/cambridge2000/html/0004/P4060545.html
-export const buff = 'stock:#f3e2d6',
-  band = 'stone:#e6dcc6',
-  lead = 'metal:#94a0a8',
-  brown = 'matte:#6b3f2c',
-  teak = 'matte:#8f5533',
+export const buff = 'stock:#ffece2',
+  band = 'portland:#f1e4c8',
+  lead = 'matte:#7f8689',
+  brown = 'matte:#664a3a',
+  teak = 'matte:#94694a',
   dark = 'matte:#2a201b',
   bronze = 'enamel:#3a2c25',
-  cream = 'plaster:#ece2c4',
-  white = 'plaster:#e9e5da',
-  tile = 'slate:#c79c80',
-  engineering = 'brick:#7a6a6c',
+  cream = '#ddd1b0',
+  white = '#e2ded1',
+  tile = 'slate:#d6bba0',
+  engineering = 'stock:#5f5c66',
   hollow = '#17181a',
   gutter = 'enamel:#2b2522'
 const panes = ['glass:#3d4a54', 'glass:#4a5660', 'glass:#8f9694'],
@@ -56,7 +56,15 @@ export function glazing(
   let from = x - w / 2
   shares.forEach((share, i) => {
     const wide = share * w
-    k.box(from + wide / 2, mid, z, wide, h, 0.03, panes[(seed * 5 + i * 3 + (seed >> 1)) % 7 < 2 ? 2 : (seed + i) % 2])
+    k.box(
+      from + wide / 2,
+      mid,
+      z,
+      wide,
+      h,
+      0.03,
+      panes[(seed * 5 + i * 3 + (seed >> 1)) % 7 < 2 ? 2 : (seed + i) % 2]
+    )
     if (i) k.box(from, mid, front - 0.006, 0.065, h, 0.1, timber)
     from += wide
   })
@@ -84,7 +92,8 @@ export function oriel(
     k.box(x, glass, out / 2 - 0.05, w - 0.1, 1.77, out - 0.06, panes[(seed + i) % 2])
     // Blinds and curtains behind some of the panes.
     const pale = (seed + i * 2) % 3
-    if (pale < 2) k.box(x + (pale - 0.5) * (w / 2 - 0.05), c + 1.2, out - 0.074, w / 2 - 0.14, 1.02, 0.02, panes[2])
+    if (pale < 2)
+      k.box(x + (pale - 0.5) * (w / 2 - 0.05), c + 1.2, out - 0.074, w / 2 - 0.14, 1.02, 0.02, panes[2])
     for (const s of [-1, 1]) {
       k.box(x + s * (w / 2 - 0.055), glass, out - 0.055, 0.11, 1.77, 0.11, timber)
       k.box(x + s * (w / 2 - 0.03), glass, 0.05, 0.06, 1.77, 0.1, timber)
@@ -155,36 +164,50 @@ function balcony(k: Kit, { kind, l, r, slant, screen }: Item, c: number, i: numb
     y = floor + high / 2,
     back = -0.26 - deep
   k.box(m, y, back - 0.05, w, high, 0.1, kind === 'gallery' ? cream : white)
-  for (const x of [l + 0.03, r - 0.03]) k.box(x, y, (back - 0.26) / 2, 0.06, high, deep, white)
+  // A landing runs from wall to wall, so its sides reach the front.
+  const lip = kind === 'gallery' ? -0.02 : -0.26
+  for (const x of [l + 0.03, r - 0.03]) k.box(x, y, (back + lip) / 2, 0.06, high, lip - back, white)
   k.box(m, c + clear + 0.035, (back - 0.26) / 2, w, 0.07, deep, white)
   k.box(m, floor - 0.04, (back - 0.26) / 2, w, 0.08, deep, 'stone:#b9b2a4')
   if (kind === 'gallery') {
     // Front doors of the flats off an open landing, with a round light.
     const x = m + w * 0.2
     k.box(x, floor + 1.02, back + 0.02, 0.98, 2.06, 0.07, brown)
-    k.box(x, floor + 1, back + 0.05, 0.84, 1.98, 0.04, 'matte:#c9922f')
+    k.box(x, floor + 1, back + 0.05, 0.84, 1.98, 0.04, 'matte:#b38a3c')
     k.cyl(x, floor + 1.45, back + 0.07, 0.19, 0.19, 0.03, 'glass:#59686b', 16, Math.PI / 2)
     k.cyl(x, floor + 1.45, back + 0.064, 0.225, 0.225, 0.03, brown, 16, Math.PI / 2)
-    if (w > 2.6) glazing(k, m - w * 0.24, floor + 0.9, Math.min(1.3, w * 0.36), 1.25, { z: back + 0.03, seed: i })
+    if (w > 2.6)
+      glazing(k, m - w * 0.24, floor + 0.9, Math.min(1.3, w * 0.36), 1.25, { z: back + 0.03, seed: i })
   } else {
     // Glazed doors, a timber screen beside them and the pale post in front.
     const n = screen ? [-1, 1] : [0]
     for (const s of n) {
       const wide = Math.min(2.3, w / n.length - 0.95),
         x = m + (s * w) / 4 + (s || 1) * 0.3
-      glazing(k, x, floor, wide, 2.18, { lights: wide > 1.8 ? 3 : 2, z: back + 0.03, timber: teak, seed: i + s + 3 })
+      glazing(k, x, floor, wide, 2.18, {
+        lights: wide > 1.8 ? 3 : 2,
+        z: back + 0.03,
+        timber: teak,
+        seed: i + s + 3,
+      })
       k.box(x - (s || 1) * (wide / 2 + 0.38), floor + 1.1, back + 0.05, 0.7, 2.2, 0.1, teak)
     }
     if (screen) {
       k.box(m, floor + 0.98, (back - 0.3) / 2, 0.06, 1.96, deep - 0.05, teak)
-      for (let j = 0; j < 7; j++) k.box(m, floor + 0.2 + j * 0.27, (back - 0.3) / 2, 0.075, 0.02, deep - 0.03, dark)
+      for (let j = 0; j < 7; j++)
+        k.box(m, floor + 0.2 + j * 0.27, (back - 0.3) / 2, 0.075, 0.02, deep - 0.03, dark)
     } else k.box(m + w * 0.12, c + clear / 2, -0.15, 0.13, clear, 0.13, '#d9d5c8')
   }
   if (!slant) return rail(k, [l + 0.02, 0], [r - 0.02, 0], c)
   // The parapet comes forward from the wall.
   const out = 0.55,
     run = 1.1
-  const line: Vec2[] = [[l, 0], [l + (slant.includes('left') ? run : 0), out], [r - (slant.includes('right') ? run : 0), out], [r, 0]]
+  const line: Vec2[] = [
+    [l, 0],
+    [l + (slant.includes('left') ? run : 0), out],
+    [r - (slant.includes('right') ? run : 0), out],
+    [r, 0],
+  ]
   const bottom = i ? c - 0.86 : soffit
   line.slice(1).forEach((b, j) => {
     const a = line[j]
@@ -195,8 +218,16 @@ function balcony(k: Kit, { kind, l, r, slant, screen }: Item, c: number, i: numb
     })
     if (j === 1 || Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.7) rail(k, a, b, c)
   })
-  pitch(k, line.map(([x, z]): Point => [x, bottom, z]), white)
-  pitch(k, line.map(([x, z]): Point => [x, c - 0.2, z]), band)
+  pitch(
+    k,
+    line.map(([x, z]): Point => [x, bottom, z]),
+    white
+  )
+  pitch(
+    k,
+    line.map(([x, z]): Point => [x, c - 0.2, z]),
+    band
+  )
 }
 
 /** Whole storeys of a front between its beams: piers, windows, oriels and balconies. */
@@ -223,7 +254,8 @@ export function storeys(k: Kit, items: Item[], floors: number, seed = 0) {
     })
   }
   for (const [j, o] of items.entries())
-    if (o.kind === 'oriel') oriel(k, (o.l + o.r) / 2, o.r - o.l - 0.12, floors, { out: 0.7, timber: teak, seed: seed + j })
+    if (o.kind === 'oriel')
+      oriel(k, (o.l + o.r) / 2, o.r - o.l - 0.12, floors, { out: 0.7, timber: teak, seed: seed + j })
 }
 
 /** Planted wall beside the boardwalk and the open floor behind it, below the flats. */
@@ -243,10 +275,10 @@ export function riverBase(
   k.box(m, (foot + 0.38) / 2, 0.02, w, 0.38 - foot, 0.13, buff)
   k.box(m, 0.42, 0.035, w, 0.14, 0.09, engineering, -0.6)
   k.box(m, -0.12, 0.06, w, 0.2, 0.17, 'stone:#aba58f')
-  k.box(m, top - 0.05, -1.05, w, 0.06, 1.6, 'matte:#4a4034')
-  k.box(m, 2.05, -1.95, w, 1.45, 0.1, hollow)
-  k.box(m, soffit + 0.05, -1.1, w, 0.06, 1.68, white)
-  for (const x of [l + 0.05, r - 0.05]) k.box(x, 2.05, -1.05, 0.1, 1.36, 1.7, buff)
+  k.box(m, top - 0.05, -1.05, w - 0.3, 0.06, 1.6, 'matte:#4a4034')
+  k.box(m, 2.05, -1.95, w - 0.3, 1.45, 0.1, hollow)
+  k.box(m, soffit + 0.05, -1.1, w - 0.3, 0.06, 1.68, white)
+  for (const x of [l + 0.16, r - 0.16]) k.box(x, 2.05, -1.05, 0.16, 1.36, 1.7, buff)
   parts.forEach((o, i) => {
     const x = (o.l + o.r) / 2,
       wide = o.r - o.l,
@@ -264,11 +296,18 @@ export function riverBase(
     for (let j = 0; j < n; j++) {
       const u = o.l + (wide * (j + 0.5)) / n + 0.3 * Math.sin(i * 2.1 + j * 3.7)
       if ((i + j) % 3 !== 2)
-        leafyShrub(k, [u, top - 0.06, -0.42], 1.3 + 0.3 * Math.sin(j * 1.9 + i), 0.55, foliage(foliageTint), {
+        leafyShrub(k, [u, top - 0.06, -0.42], 1.5 + 0.35 * Math.sin(j * 1.9 + i), 0.72, foliage(foliageTint), {
           seed: i + j,
-          cards: 34,
-          size: 0.3,
+          cards: 46,
+          size: 0.34,
         })
+      if ((i * 2 + j) % 4 === 1)
+        for (const e of [0, 0.7])
+          leafyShrub(k, [u + e - 0.35, top - 0.7 + e * 0.2, -0.24], 1.1, 0.85 - e * 0.2, foliage(foliageTint), {
+            seed: i + j + e,
+            cards: 26,
+            size: 0.3,
+          })
     }
   })
 }
@@ -299,6 +338,17 @@ function hollowFloor(k: Kit, l: number, r: number, high: number, deep = 2) {
   for (const x of [l + 0.03, r - 0.03]) k.box(x, high / 2, -deep / 2 - 0.02, 0.06, high, deep, buff)
   k.box(m, high - 0.03, -deep / 2 - 0.02, w, 0.06, deep, white)
   k.box(m, 0.03, -deep / 2 - 0.02, w, 0.24, deep, 'asphalt:#6f6d69')
+}
+
+/** Pair of barred gates across the open floor. */
+function ironGate(k: Kit, l: number, r: number, top: number) {
+  const m = (l + r) / 2,
+    w = r - l,
+    n = Math.round(w / 0.13)
+  for (const y of [0.16, 1.1, top]) k.box(m, y, -0.14, w, 0.05, 0.05, bronze)
+  for (let i = 0; i <= n; i++) k.box(l + (w * i) / n, (top + 0.12) / 2, -0.14, 0.024, top - 0.1, 0.024, bronze)
+  for (const x of [l + 0.03, m - 0.035, m + 0.035, r - 0.03])
+    k.box(x, (top + 0.1) / 2, -0.14, 0.055, top, 0.055, bronze)
 }
 
 /** Tall landing windows with a handrail behind the glass, below a stone beam. */
@@ -363,7 +413,15 @@ export function stairBay(k: Kit, w: number, floors: number, base: number, tower:
     k.box((a + b) / 2, top + 0.86, 0.06, b - a, 0.17, 0.24, band)
 
     // Lead edge and dark parking below the corner window, behind iron bars.
-    k.box((under[0][0] + under[1][0]) / 2, soffit + 0.03, 0.01, under[1][0] - under[0][0] + 0.1, 0.1, 0.12, lead)
+    k.box(
+      (under[0][0] + under[1][0]) / 2,
+      soffit + 0.03,
+      0.01,
+      under[1][0] - under[0][0] + 0.1,
+      0.1,
+      0.12,
+      lead
+    )
     k.at(0, 0, 0, 0, () => hollowFloor(k, under[0][0], under[1][0], soffit, 1.8))
     for (let x = under[0][0] + 0.1; x < under[1][0]; x += 0.16) k.box(x, 1.15, -0.32, 0.025, 1.5, 0.025, bronze)
     k.box((under[0][0] + under[1][0]) / 2, 1.88, -0.32, under[1][0] - under[0][0], 0.05, 0.04, bronze)
@@ -429,7 +487,13 @@ export type Wing = {
   drop?: number
 }
 /** Brick wing on the lane with a column of narrow windows and a stack of oriels. */
-export function wing(k: Kit, w: number, base: number, { floors, top, windows = [], oriel: at, drop }: Wing, seed = 0) {
+export function wing(
+  k: Kit,
+  w: number,
+  base: number,
+  { floors, top, windows = [], oriel: at, drop }: Wing,
+  seed = 0
+) {
   const place = (x: number) => x - w / 2
   const holes = windows.flatMap(([x, wide]) =>
     Array.from({ length: floors }, (_, i) =>
@@ -474,11 +538,17 @@ export function landings(
   storeys(k, [{ kind: 'gallery', l, r }], floors, 1)
   // Rendered wall over the top landing, up to the roof.
   const head = sill(floors - 1) + clear + 0.15
-  const outline: Vec2[] = [[l, head], [r, head], [r, top[1]], [l + cut, top[1]]]
+  const outline: Vec2[] = [
+    [l, head],
+    [r, head],
+    [r, top[1]],
+    [l + cut, top[1]],
+  ]
   if (cut) outline.push([l, Math.max(head + 0.02, top[0])])
   plate(k, outline, [], cream, -0.02)
   if (open) {
     hollowFloor(k, l, r, soffit, 2.2)
+    ironGate(k, l + 0.06, r - 0.06, soffit - 0.12)
     if (base < -0.1) k.box(m, base / 2 - 0.05, -0.1, w, -base - 0.1, 0.2, buff)
   } else {
     plate(k, rect(l, base, r, soffit), [rect(m - 0.55, 0.05, m + 0.55, 2.2)], buff)
@@ -529,16 +599,58 @@ export function twinRoof(k: Kit, { l, r, heights: [y0, y1, yv, y2], ranges }: Tw
   const inset = (y: number) => r - (y - y0) / pitchRise
   const [a, v, b] = [inset(y1), inset(yv), inset(y2)]
   const [za, zv, zb] = ridges
-  pitch(k, [[l, y0, eaveOut], [r, y0, eaveOut], [a, y1, za], [l, y1, za]], tile)
-  pitch(k, [[l, y1, za], [a, y1, za], [v, yv, zv], [l, yv, zv]], tile)
-  pitch(k, [[l, yv, zv], [v, yv, zv], [b, y2, zb], [l, y2, zb]], tile)
+  pitch(
+    k,
+    [
+      [l, y0, eaveOut],
+      [r, y0, eaveOut],
+      [a, y1, za],
+      [l, y1, za],
+    ],
+    tile
+  )
+  pitch(
+    k,
+    [
+      [l, y1, za],
+      [a, y1, za],
+      [v, yv, zv],
+      [l, yv, zv],
+    ],
+    tile
+  )
+  pitch(
+    k,
+    [
+      [l, yv, zv],
+      [v, yv, zv],
+      [b, y2, zb],
+      [l, y2, zb],
+    ],
+    tile
+  )
   let last = 0
   for (const { l: x0, r: x1, edge } of ranges) {
     const y = laneSlope(y2, edge)
     if (x1 >= r) {
       const e = Math.min(r, inset(y))
-      pitch(k, [[x0, y2, zb], [b, y2, zb], [e, y, edge], [x0, y, edge]], tile)
-      const hip: Point[] = [[r, y0, eaveOut], [a, y1, za], [v, yv, zv], [b, y2, zb], [e, y, edge]]
+      pitch(
+        k,
+        [
+          [x0, y2, zb],
+          [b, y2, zb],
+          [e, y, edge],
+          [x0, y, edge],
+        ],
+        tile
+      )
+      const hip: Point[] = [
+        [r, y0, eaveOut],
+        [a, y1, za],
+        [v, yv, zv],
+        [b, y2, zb],
+        [e, y, edge],
+      ]
       if (e < r - 0.01) hip.push([r, y0, edge])
       pitch(k, hip, tile)
       for (const [p, q] of [
@@ -547,7 +659,17 @@ export function twinRoof(k: Kit, { l, r, heights: [y0, y1, yv, y2], ranges }: Tw
       ])
         k.rod(...p, ...q, 0.075, tile, 6)
       last = e
-    } else pitch(k, [[x0, y2, zb], [x1, y2, zb], [x1, y, edge], [x0, y, edge]], tile)
+    } else
+      pitch(
+        k,
+        [
+          [x0, y2, zb],
+          [x1, y2, zb],
+          [x1, y, edge],
+          [x0, y, edge],
+        ],
+        tile
+      )
     // Dark verge at the sides, where one part of the slope runs on further than the next.
     for (const x of [x0, x1]) if (x < r) k.rod(x, y - 0.02, edge, x, y2 - 0.02, zb, 0.05, gutter, 5)
   }

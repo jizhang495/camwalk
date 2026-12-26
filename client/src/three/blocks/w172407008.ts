@@ -8,7 +8,7 @@ const model: BuildingDetail = {
   id: 'w172407008',
   name: 'Beaufort Place 1–4',
   partOf: 'w172407007',
-  view: [34.6, -732.2, 24.3, -741.8, 5],
+  view: [32.4, -733.8, 23.3, -741.3, 4.8],
   mass(k, site) {
     south(k, site)
     beaufortGarden(k, 0, 20, {

@@ -90,7 +90,9 @@ function riverEave(k: Kit, l: number, r: number, y: number) {
   eave(k, l, r, 0, eaveOut - 0.02, y - 0.02)
 }
 
-const gap = 0.64
+/** Width of the joints between the blocks, which the map leaves open. */
+const gap = 0.64,
+  joint = 0.62
 
 /** Flats 1 to 4, beside the alley. */
 export function south(k: Kit, site: Feature) {
@@ -113,7 +115,8 @@ export function south(k: Kit, site: Feature) {
     storeys(
       k,
       [
-        { kind: 'balcony', l: 5.75, r: r - 0.02, slant: ['left'] },
+        { kind: 'pier', l: r - 0.14, r: r - 0.02 },
+        { kind: 'balcony', l: 5.75, r: r - 0.14, slant: ['left'] },
         { kind: 'window', l: 3.5, r: 5.75 },
         { kind: 'pier', l: 1.3, r: 3.5 },
         { kind: 'oriel', l: -1.2, r: 1.3 },
@@ -147,7 +150,7 @@ export function south(k: Kit, site: Feature) {
       )
       coping(k, -back / 2, top, w + back)
       eave(k, -w / 2, -w / 2 - back, 0, 0.28, y0 - 0.02)
-      k.box(-w / 2 + 3.1, 8.3, 0.01, 0.34, 0.34, 0.04, '#c9c2b0')
+      k.box(-w / 2 + 3.1, 8.6, 0.01, 0.26, 0.26, 0.04, '#b8ad97')
     })
     k.at(r, 0, 0, Math.PI / 2, () => {
       // Back of the parapet, seen from the roofs around it.
@@ -159,7 +162,21 @@ export function south(k: Kit, site: Feature) {
     const eaves = [e[0] - 0.45, e[1] - 0.45, e[3] - 0.45]
     const at = (z: number) => laneSlope(y2, z) - 0.04
     side(0, (w, base) => {
-      wing(k, w, base, { floors, top: [at(e[0]), at(e[0])], windows: [[1.5, 1.05], [3.6, 0.95]], oriel: 5.6 }, 2)
+      wing(
+        k,
+        w,
+        base,
+        {
+          floors,
+          top: [at(e[0]), at(e[0])],
+          windows: [
+            [1.5, 1.05],
+            [3.6, 0.95],
+          ],
+          oriel: 5.6,
+        },
+        2
+      )
       eave(k, -w / 2, w / 2, 0, 0.45, at(eaves[0]) + 0.02)
     })
     side(1, (w, base) => blank(k, w, base, at(e[0]), at(e[1])))
@@ -367,7 +384,8 @@ export function north(k: Kit, site: Feature) {
         { kind: 'balcony', l: -9.4, r: -5.55 },
         { kind: 'pier', l: -10.2, r: -9.4 },
         { kind: 'window', l: -12.3, r: -10.2 },
-        { kind: 'balcony', l: l + 0.02, r: -12.3, slant: ['right'] },
+        { kind: 'balcony', l: l + 0.14, r: -12.3, slant: ['right'] },
+        { kind: 'pier', l: l + 0.02, r: l + 0.14 },
       ],
       floors,
       6
@@ -376,12 +394,37 @@ export function north(k: Kit, site: Feature) {
     for (const x of [7.95, -2.4, -9.8]) pipe(k, x, soffit, ledge - 0.3, 0.07, false)
     // Tiled ledge in front of the set-back floor.
     const set = -2.1
-    pitch(k, [[l - 0.3, ledge, eaveOut], [far, ledge, eaveOut], [far, deck, set], [l - 0.3, deck, set]], tile)
+    pitch(
+      k,
+      [
+        [l - 0.3, ledge, eaveOut],
+        [far, ledge, eaveOut],
+        [far, deck, set],
+        [l - 0.3, deck, set],
+      ],
+      tile
+    )
     wall(k, [l, set], [far, set], (w) => strip(k, w, deck, top, 2))
 
-    // South wall over the roof of the middle block.
-    side(11, (w) => {
-      plate(k, [[-w / 2, 10.6], [w / 2, 10.6], [w / 2, top], [-w / 2 - set, top], [-w / 2 - set, deck], [-w / 2, ledge - 0.05]], [], cream)
+    // South wall over the roof of the middle block. It closes the joint between the two as well.
+    const [q0, q1] = [p[0], p[1]],
+      run = Math.hypot(q1[0] - q0[0], q1[1] - q0[1])
+    const end: Vec2 = [q0[0] - ((q1[0] - q0[0]) * joint) / run, q0[1] - ((q1[1] - q0[1]) * joint) / run]
+    wall(k, p[11], end, (w) => {
+      plate(
+        k,
+        [
+          [-w / 2, 10.6],
+          [w / 2, 10.6],
+          [w / 2, top],
+          [-w / 2 - set, top],
+          [-w / 2 - set, deck],
+          [-w / 2, ledge - 0.05],
+        ],
+        [],
+        cream
+      )
+      plate(k, rect(w / 2 - 1.4, foot(p[0], p[1]), w / 2, 10.6), [], buff)
       eave(k, -w / 2 - set - 0.6, w / 2, 0, 0.36, top - 0.02)
     })
     // North end towards Jesus Green.
@@ -390,7 +433,18 @@ export function north(k: Kit, site: Feature) {
       const holes = [-4.6, -1.5, 2.1].flatMap((x) =>
         [0, 1, 2].map((i) => rect(x - 0.75, sill(i), x + 0.75, sill(i) + clear))
       )
-      plate(k, [[-w / 2, base], [w / 2, base], [w / 2, ledge - 0.05], [edge, deck], [-w / 2, deck]], holes, buff)
+      plate(
+        k,
+        [
+          [-w / 2, base],
+          [w / 2, base],
+          [w / 2, ledge - 0.05],
+          [edge, deck],
+          [-w / 2, deck],
+        ],
+        holes,
+        buff
+      )
       for (const [j, h] of holes.entries()) {
         const x = h[0][0] + 0.75,
           y = h[0][1]
@@ -418,12 +472,12 @@ export function north(k: Kit, site: Feature) {
         eave(k, -w / 2, w / 2, 0, 0.55, top - 0.02)
         pipe(k, 1.1 - w / 2, base, crown - 0.5)
       },
-      0.62
+      joint
     )
     side(1, (w, base) => {
       blank(k, w, base, crown)
       plate(k, rect(-w / 2, crown, w / 2, top), [], cream)
-      eave(k, -w / 2, w / 2, 0, 0.4, top - 0.02)
+      eave(k, -w / 2 + 0.06, w / 2 - 0.06, 0, 0.4, top - 0.02)
     })
     const set2 = (i: number, open: boolean, seed: number) =>
       side(i, (w, base) => {
@@ -443,7 +497,20 @@ export function north(k: Kit, site: Feature) {
       k.at((stairWidth - w) / 2, 0, 0, 0, () => stairBay(k, stairWidth, floors, base, stair, true))
       const rest = w - stairWidth
       k.at(stairWidth / 2, 0, 0, 0, () => {
-        wing(k, rest, base, { floors: 4, top: [flat, flat], windows: [[0.95, 0.95], [2.5, 0.95]] }, 2)
+        wing(
+          k,
+          rest,
+          base,
+          {
+            floors: 4,
+            top: [flat, flat],
+            windows: [
+              [0.95, 0.95],
+              [2.5, 0.95],
+            ],
+          },
+          2
+        )
         coping(k, 0, flat, rest)
       })
     })
@@ -455,10 +522,24 @@ export function north(k: Kit, site: Feature) {
     side(7, (w, base) => {
       blank(k, w, base, crown)
       plate(k, rect(-w / 2, crown, w / 2, top), [], cream)
-      eave(k, -w / 2, w / 2, 0, 0.4, top - 0.02)
+      eave(k, -w / 2 + 0.06, w / 2 - 0.06, 0, 0.4, top - 0.02)
     })
     side(8, (w, base) => {
-      wing(k, w, base, { floors, top: [crown, crown], windows: [[2.2, 1], [3.7, 1]], oriel: 5.75 }, 2)
+      wing(
+        k,
+        w,
+        base,
+        {
+          floors,
+          top: [crown, crown],
+          windows: [
+            [2.2, 1],
+            [3.7, 1],
+          ],
+          oriel: 5.75,
+        },
+        2
+      )
       upper(w, 6)
       eave(k, -w / 2, w / 2, 0, 0.55, top - 0.02)
     })

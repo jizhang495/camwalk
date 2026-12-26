@@ -72,6 +72,9 @@ export const shrubs: [number, number, number, number][] = [
   [4.6, 5.4, 1.6, 1.35],
   [2.7, 7.1, 1.9, 1.9],
   [4.6, 7.2, 1.7, 1.7],
+  [10.3, 5, 1.2, 0.95],
+  [10.2, 6.4, 1.1, 0.95],
+  [10.2, 7.9, 1.3, 1.15],
   [15.8, 7.5, 1.5, 1.1],
   [30.6, 7, 1.7, 1.6],
   [32.4, 6.9, 1.6, 1.5],
@@ -86,7 +89,9 @@ export const beaufortSolids: Solid[] = [
     solidQuad('beaufort-hedge-' + i, plot(t, u, o - depth / 2, o + depth / 2), height)
   ),
   ...rails.map(({ t, u, o }, i) => solidQuad('beaufort-rail-' + i, plot(t, u, o - 0.05, o + 0.05), railHeight)),
-  ...ranges.map(({ t, u, near, far }, i) => solidQuad('beaufort-range-' + i, plot(t, u, near, far), rangeHeight)),
+  ...ranges.map(({ t, u, near, far }, i) =>
+    solidQuad('beaufort-range-' + i, plot(t, u, near, far), rangeHeight)
+  ),
   ...limes.map((p, i) => post(p, 'beaufort-lime-' + i, 0.3, 3)),
   ...shrubs.map(([t, o, w, h], i) => post([t, o], 'beaufort-shrub-' + i, w * 0.7, h)),
 ]
@@ -101,7 +106,5 @@ for (const [id, a, b] of [
   const at = frameOf(a, b),
     w = Math.hypot(b[0] - a[0], b[1] - a[1])
   for (const [i, [x, wide]] of [shaft.first, shaft.second].entries())
-    beaufortSolids.push(
-      solidBox(`beaufort-shaft-${id}-${i}`, at, x - w / 2, shaft.out / 2, wide, shaft.out, 3)
-    )
+    beaufortSolids.push(solidBox(`beaufort-shaft-${id}-${i}`, at, x - w / 2, shaft.out / 2, wide, shaft.out, 3))
 }

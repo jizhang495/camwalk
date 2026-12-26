@@ -22,7 +22,7 @@ import { hedge, pave, shrub } from './placeParts'
 // Ground and planting between Beaufort Place and Richmond Terrace, from the photographs named in the
 // site record. Every figure that people have to walk round stands in beaufortPlan.ts.
 const soil = 'matte:#584c3c',
-  bricks = 'herringbone:#b9a093',
+  bricks = 'pavers:#b4b8a6',
   grey = 'matte:#8b857a',
   bark = '#6a6156',
   black = 'enamel:#1f2021'
@@ -100,7 +100,7 @@ function range(k: Kit, { t, u, near, far }: (typeof ranges)[number], seed: numbe
         }
         for (const e of [-1, 1])
           if (i === (e < 0 ? 0 : n - 1)) k.box(e * (w / 2 - 0.13), high - 0.055, 0, 0.36, 0.12, d, engineering)
-        k.box(0, high - 0.13, 0, w, 0.06, d - 0.4, 'matte:#6b6a63')
+        k.box(0, high - 0.13, 0, w, 0.06, d - 0.4, 'matte:#4a4a3f')
         // Timbers over the range, on short posts.
         for (const s of [-1, 1]) k.box(0, high + 0.34, s * (d / 2 - 0.16), w + 0.02, 0.17, 0.1, grey)
         for (let j = 0; j < 3; j++) {
@@ -109,11 +109,18 @@ function range(k: Kit, { t, u, near, far }: (typeof ranges)[number], seed: numbe
           for (const s of [-1, 1]) k.box(v, high + 0.13, s * (d / 2 - 0.16), 0.09, 0.3, 0.09, grey)
         }
         for (let j = 0; j < 2; j++)
-          leafyShrub(k, [w * (j - 0.5) * 0.5, high - 0.15, 0.6 * Math.sin(seed + i + j * 2)], 2.1, 0.75, foliage('#5b7a3c'), {
-            seed: i + j + seed,
-            size: 0.42,
-            cards: 46,
-          })
+          leafyShrub(
+            k,
+            [w * (j - 0.5) * 0.5, high - 0.15, 0.6 * Math.sin(seed + i + j * 2)],
+            2.1,
+            0.75,
+            foliage('#5b7a3c'),
+            {
+              seed: i + j + seed,
+              size: 0.42,
+              cards: 46,
+            }
+          )
         // Diamond trellis on the brick.
         if (i % 2 === seed % 2) {
           const wide = Math.min(2.6, w - 0.6),
@@ -129,7 +136,18 @@ function range(k: Kit, { t, u, near, far }: (typeof ranges)[number], seed: numbe
                 hi = Math.min(rise / 2, wide / 2 - c)
               if (hi - lo < 0.05) continue
               const mid = (lo + hi) / 2
-              k.box(s * (c + mid), y + mid, front + s * 0.006, (hi - lo) * Math.SQRT2, 0.022, 0.012, dark, 0, 0, (s * Math.PI) / 4)
+              k.box(
+                s * (c + mid),
+                y + mid,
+                front + s * 0.006,
+                (hi - lo) * Math.SQRT2,
+                0.022,
+                0.012,
+                dark,
+                0,
+                0,
+                (s * Math.PI) / 4
+              )
             }
           for (const s of [-1, 1]) {
             k.box(0, y + (s * rise) / 2, front, wide + 0.04, 0.04, 0.035, dark)
@@ -143,7 +161,12 @@ function range(k: Kit, { t, u, near, far }: (typeof ranges)[number], seed: numbe
 
 const inside = (from: number, to: number) => (t: number) => t >= from && t < to
 /** Everything between two distances along the street. Each block paints the ground in front of it. */
-export function beaufortGarden(k: Kit, from: number, to: number, ground: { grass: Vec2[][]; paving: Vec2[][]; beds: Vec2[][] }) {
+export function beaufortGarden(
+  k: Kit,
+  from: number,
+  to: number,
+  ground: { grass: Vec2[][]; paving: Vec2[][]; beds: Vec2[][] }
+) {
   if (k.scope !== 'district') return
   const here = inside(from, to)
   for (const ring of ground.grass) pave(k, ring, 0.014, 'grass:#8ea35f')
