@@ -369,4 +369,61 @@ export const residentialKerbs: Record<string, KerbFit | undefined> = {
       [1.45, 0],
     ],
   },
+
+  // Gisborne Road. The corner houses w172791766 and w172788328 are 1.56 and
+  // 1.52 m from the line. The survey of 2019 has them 3.5 m further back than the
+  // map. Bring the kerb on their side in and leave a pavement of at least 0.8 m.
+  w4196884: {
+    kerbs: [
+      [0, 0],
+      [0, 0],
+      [0, 0],
+      [0, 0],
+    ],
+    bends: {
+      0: [
+        [27, 0, 0],
+        [35.1, 0, -2.24],
+        [36, 0, -2.24],
+        [43.5, 0, 0],
+      ],
+      2: [
+        [12.3, 0, 0],
+        [20.5, 0, -2.28],
+        [24.3, 0, -1.95],
+        [32, 0, 0],
+      ],
+    },
+  },
+
+  // Argyle Street, the short arm behind Mill Road. The fronts from w1446979019 to
+  // w133169128 are 3.8–4.2 m from the line and their bays stand out 0.6 m. The row
+  // opposite has 5.5 m. Bring the kerb on the north side in past the bays.
+  w44142063: {
+    kerbs: [
+      [0, 0],
+      [0.9, 0],
+      [0, 0],
+    ],
+    bends: {
+      0: [
+        [33, 0, 0],
+        [38, 0.9, 0],
+      ],
+    },
+  },
+
+  // Mill Road at Romsey Mill Centre. The corners of w132852503 are 3.6 and 3.1 m
+  // from the line, and the lawn of the Labour Club opposite has room. Move the whole
+  // road south past them.
+  w143755556: {
+    kerbs: [...Array<undefined>(12).fill(undefined), [0, 0], [0.9, 0.9], [0, 0]],
+    bends: {
+      12: [
+        [8, 0, 0],
+        [18, 0.75, 0.75],
+      ],
+      13: [[16, 0, 0]],
+    },
+  },
 }

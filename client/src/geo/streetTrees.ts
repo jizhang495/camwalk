@@ -45,6 +45,9 @@ const positions: [number, number, number?, number?][] = [
   // stems are estimated on the verge behind its west footway.
   [2450.2, 1661.9, 1661.1, 2446.2],
   [2454.1, 1644, 1643.1, 2449.6],
+  // Mill Road at Romsey Mill Centre. The mapped point falls on the steps of the entrance w132852503.
+  // The stem is estimated at the edge of its forecourt.
+  [2111.3, 754.4, 754.3, 2109.2],
   // w3959599. Likewise at the north end of Vinery Road, behind the east footway.
   [2432, 138.3, 139.75, 2434.1],
   // w3128389. Planes of Sturton Street, behind the bollards of the park.
