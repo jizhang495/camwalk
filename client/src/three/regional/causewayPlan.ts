@@ -41,7 +41,7 @@ export const cornerArea = { from: 0.35, to: 17.2, out: 0.95 },
 export const villaFlights = [flight(5.05, 6, 0.18, 0.25, 0.6), flight(6.75, 6, 0.18, 0.25, 0.6)],
   villaSide = flight(7.2, 2, 0.17, 0.28, 0.6),
   villaAreas: Vec2[] = [[0.1, 4.4], [7.4, 14.2]], // prettier-ignore
-  turret = { u: 16.35, v: 1.35, r: 1.72 }
+  turret = { u: 16.6, v: 1.1, r: 2.03 }
 /** Stone porch of 73 Maids' Causeway and its forecourt. */
 export const porch = { x: 10.35, half: 2.05, out: 1.75 }
 /** Canted bay and front garden of 66 Maids' Causeway. */

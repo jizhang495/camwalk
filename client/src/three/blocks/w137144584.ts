@@ -134,7 +134,7 @@ function cornerHouse(k: Kit) {
   const line: Vec2[] = [[1.9, top], [1.84, top + 0.25], [1.6, top + 0.75], [1.18, top + 1.2], [0.68, top + 1.55], [0.32, top + 1.95], [0.14, top + 2.45], [0.04, top + 2.9]] // prettier-ignore
   for (let j = 1; j < line.length; j++)
     for (let i = 0; i < n; i++) {
-      const [[r0, y0], [r1, y1]] = [line[j - 1], line[j]]
+      const [[r0, y0], [r1, y1]] = [line[j - 1], line[j]].map(([out, y]): Vec2 => [(out * r) / 1.72, y])
       const [a, b, c, d] = [at(i, r0), at(i + 1, r0), at(i + 1, r1), at(i, r1)].map(([p, q], m): [number, number, number] => [p, m < 2 ? y0 : y1, -q]) // prettier-ignore
       const paint = ['#7fa594', '#789e8e', '#86ab9a'][(i + j) % 3]
       k.tri(a, c, b, paint)
@@ -148,7 +148,7 @@ function bands(k: Kit, w: number) {
 }
 
 function roofs(k: Kit) {
-  roof(k, { u: [0, W], v: [0, D], along: 'u', eaves, ridge, at: 5.1, ends: ['gable', 'hip'], hip: 4.2, over: 0.25, cover: slates, board: cream, gutter }) // prettier-ignore
+  roof(k, { u: [0, W], v: [0, D], along: 'u', eaves, ridge, at: 5.1, ends: ['gable', 'hip'], hip: 4.2, over: 0.12, cover: slates, board: cream, gutter }) // prettier-ignore
   endWall(k, 0, -1, [[0, eaves], [5.1, ridge], [D, eaves]], buff, -0.6, [one(3.2, 7.35, 8.7), one(7, 7.35, 8.7)]) // prettier-ignore
   front(k, [split, D], [0, D], eaves, buff, {
     sashes: [1.5, 4.4, 7.4, 10.3].flatMap((x) => [one(x, 7.2, 8.6), one(x, 4.2, 5.8), one(x, 1.4, 3.1)]),
