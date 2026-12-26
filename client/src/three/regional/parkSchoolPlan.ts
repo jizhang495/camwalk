@@ -56,7 +56,7 @@ export const playGate: [Vec2, Vec2] = [
   mix(north, terrace, playWall.gate[0]),
 ]
 /** Paving between that wall and the pavement, which the map leaves as grass. */
-export const playPaving: Vec2[] = [north, terrace, [127.7, -665.8], [133.6, -657.35]]
+export const playPaving: Vec2[] = [north, terrace, [127.2, -665.87], [133.46, -657.28]]
 /** Street cabinet before it, green in 2008 and grey in 2021. */
 export const cabinet = { at: 1.7, w: 1.05, d: 0.45, h: 1.15 }
 export const cabinetFrame = frameOf(
