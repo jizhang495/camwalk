@@ -29,6 +29,7 @@ import { flatsId, flatsRing } from './eastRoadPlan'
 import { gardenId, gardenRing, shedId, shedRing } from './tramYardPlan'
 import { honeyCeilings, honeyRings } from './honeyHillPlan'
 import { officeCeilings, officeRings } from './poundHillPlan'
+import { mewsCeilings, mewsRings } from './honeyMewsPlan'
 import { boatRings } from './kimberleyBoatsPlan'
 import { splayRing } from './romseyShopsPlan'
 import { richmondCeilings, richmondRings } from './richmondYards'
@@ -262,6 +263,8 @@ if (brae.length === 16) openRings.set(castlebrae, castlebraeRing(brae))
 for (const [id, outline] of honeyRings) openRings.set(id, outline)
 // The glass front of Pound Hill House stands back behind its column.
 for (const [id, outline] of officeRings) openRings.set(id, outline)
+// Car ports below the flats of Honey Hill Mews.
+for (const [id, outline] of mewsRings) openRings.set(id, outline)
 
 /** Upper storeys and door canopies above open ground, as ceilings for the camera. */
 export const overhead: { roof: Vec2[]; low: number; high: number }[] =
@@ -310,6 +313,8 @@ overhead.push(...annsCeilings)
 overhead.push(...honeyCeilings)
 // The roof of Pound Hill House over its recessed front.
 overhead.push(...officeCeilings)
+// Flats above the car ports of Honey Hill Mews.
+overhead.push(...mewsCeilings)
 // The terrace over the loggia of the Bartlam Library beside it.
 overhead.push(...libraryCeilings)
 // The room over the carriage arch on Fair Street.
