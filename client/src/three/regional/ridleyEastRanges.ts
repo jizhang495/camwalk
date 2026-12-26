@@ -560,10 +560,7 @@ export function gateTower(k: Kit, base: number, level: number) {
       [c + 1.05, w],
     ])
       band(k, l, r, 11.92, 0.18, 0.14)
-    for (const [l, r] of [
-      [0.85, c - 1.85],
-      [c + 1.85, w],
-    ]) {
+    for (const [l, r] of [[c + 1.85, w]]) {
       plinth(k, l, r, base, 0.95)
       band(k, l, r, 3.55)
     }
@@ -582,7 +579,7 @@ export function gateTower(k: Kit, base: number, level: number) {
     k.at(c, 0, 0, 0, () => gateOriel(k))
     // Letter box and a small plate, both on the wall beside the arch.
     k.box(c - 1.98, 1.3, 0.07, 0.42, 0.4, 0.14, iron)
-    k.box(c + 1.86, 1.35, 0.012, 0.36, 0.42, 0.024, '#2d1a1f')
+    k.box(c + 1.86, 1.55, 0.012, 0.36, 0.42, 0.024, '#2d1a1f')
     // Two lamps on brackets beside the arch.
     for (const s of both) {
       const x = c + s * 2.05
@@ -785,7 +782,8 @@ export function hallWing(k: Kit, base: number) {
       [0.77, x - half],
       [x + half, w],
     ]) {
-      plinth(k, l, r, base, 0.95)
+      // The plinth runs on along the side of the corner buttress.
+      plinth(k, l, r === w ? w + 0.9 : r, base, 0.95)
       band(k, l, r, 2.86)
       band(k, l, r, 8.0)
     }

@@ -1012,6 +1012,7 @@
   {"id":"w26987090","name":"Lady Mitchell Hall","pos":[-556,338],"view":[-569,349],"pitch":0.0774,"aliases":[],"connected":true},
   {"id":"w26987091","name":"Faculty of Classics and Museum of Classical Archaeology","pos":[-463.32,394.61],"view":[-472.33,385.13],"pitch":0.2131,"aliases":["Faculty of Classics","Museum of Classical Archaeology"],"connected":true},
   {"id":"w26987097","name":"Faculty of Divinity","pos":[-637,217],"view":[-648.7,232.25],"pitch":0.2211,"aliases":["Divinity Faculty","Divinity Faculty Library"],"connected":true},
+  {"id":"w26987102","name":"Ridley Hall","pos":[-395.6,450.6],"view":[-408.6,449],"pitch":0.3323,"aliases":["Ridley Hall Theological College","Ridley Hall Principal’s Lodge","Ridley Hall Gatehouse"],"connected":true},
   {"id":"w26987565","name":"Terrace at Mitcham's Corner, Chesterton Road","pos":[614.5,-1168.4],"view":[598.8,-1177.4],"pitch":0.2343,"aliases":[],"connected":true},
   {"id":"w26987568","name":"Westbrook Centre Blocks 3 and 4","pos":[417.9,-1363.7],"view":[426.55,-1366.1],"pitch":0.3542,"aliases":[],"connected":true,"partOf":"w26987569"},
   {"id":"w26987569","name":"Westbrook Centre","pos":[456.2,-1308.6],"view":[458.6,-1317.25],"pitch":0.3542,"aliases":[],"connected":true},

@@ -37,12 +37,12 @@ function lowRun(k: Kit, a: Vec2, b: Vec2) {
 }
 
 /** A clipped hedge: a leafy core with single leaves standing out of every side. */
-function yew(k: Kit, a: Vec2, b: Vec2, h: number, depth: number, seed: number) {
+function hedge(k: Kit, a: Vec2, b: Vec2, h: number, depth: number, seed: number, tint = '#3f5a2e') {
   const w = length(a, b),
     bays = Math.max(1, Math.round(w / 2.6)),
     step = w / bays,
     r = rng(seed),
-    { core, tints, light = 1 } = foliage('#3f5a2e')
+    { core, tints, light = 1 } = foliage(tint)
   const leaf = (at: (across: number, up: number) => [number, number, number]) => {
     const t = tints[Math.floor(r(tints.length))]
     leafCard(k, at, t, [0.65 * light, 1.05 * light])
@@ -338,19 +338,20 @@ function name(k: Kit, w: number, second = '') {
 
 /** Mixed shrubs grown together behind the wall on Newnham Walk. */
 function growth(k: Kit) {
+  hedge(k, thicket.a, thicket.b, 1.65, 1.2, 83, '#58763b')
   const { a, b } = thicket,
     w = length(a, b),
-    n = Math.round(w / 1.75),
+    n = Math.round(w / 2.2),
     r = rng(29)
   for (let i = 0; i < n; i++) {
     const t = (i + 0.5) / n,
       x = a[0] + (b[0] - a[0]) * t,
       z = a[1] + (b[1] - a[1]) * t + (r() - 0.5) * 0.3,
-      h = 2.1 + r(1),
+      h = 1.9 + r(0.9),
       tint = ['#5d7c3e', '#6f8a47', '#4f7038', '#7b8f4c'][i % 4]
     rigid(k, k.ground(x, z), () =>
       k.at(x, 0, z, r(6.28), () =>
-        leafyShrub(k, [0, 0, 0], 2.1, h, foliage(tint), { seed: 40 + i, size: 0.6, cards: 74 })
+        leafyShrub(k, [0, 0, 0], 2.5, h, foliage(tint), { seed: 40 + i, size: 0.6, cards: 74 })
       )
     )
   }
@@ -372,9 +373,9 @@ const bands = ([a, b, c, d]: Vec2[]): Vec2[][] => {
 export function ridleyGrounds(k: Kit) {
   if (k.scope !== 'district') return
   terrain(k, () => {
-    for (const ring of paved) for (const part of bands(ring)) level(k, part, 0.008, 'asphalt:#8f8c88')
+    for (const ring of paved) for (const part of bands(ring)) level(k, part, 0.008, 'asphalt:#b4afa7')
     for (const line of lowWalls) for (let i = 1; i < line.length; i++) lowRun(k, line[i - 1], line[i])
-    hedges.forEach(({ a, b, height, depth }, i) => yew(k, a, b, height, depth, 71 + i))
+    hedges.forEach(({ a, b, height, depth }, i) => hedge(k, a, b, height, depth, 71 + i))
     gatePiers.forEach((p) => pier(k, p, Math.PI / 2 + 0.0356))
     leaves.forEach(({ a, b, height }, i) => leaf(k, a, b, height, i < 2))
     for (const ring of gravelled) for (const part of bands(ring)) level(k, part, 0.006, gravel)
@@ -431,7 +432,7 @@ export function ridleyGrounds(k: Kit) {
       at,
       h,
       r,
-      clear: i ? 2.6 : 1.1,
+      clear: i ? 2.6 : 2,
       girth: h / 55,
       tints: i ? ['#b4c986', '#c3d396', '#a3ba78'] : ['#9ab46c', '#abc37c', '#8ba65e'],
       bark: '#6a6155',

@@ -193,7 +193,7 @@ export const thicket = {
   a: behind(byWalk(-436), 0, -1.15),
   b: behind(byWalk(-408), 0, -1.15),
   depth: 1.6,
-  height: 2.3,
+  height: 2,
 }
 /** Dark yews in the corner of the avenue: place, width and height. */
 export const yews: [x: number, z: number, w: number, h: number][] = [
@@ -205,7 +205,7 @@ export const yews: [x: number, z: number, w: number, h: number][] = [
 ]
 /** Trees between the drive and the hedge: a thorn south of the gate and slender ones north of it. */
 export const trees: { at: Vec2; h: number; r: number }[] = [
-  { at: [-401.75, 457.5], h: 5.2, r: 2.3 },
+  { at: [-401.8, 460.5], h: 5.4, r: 2.1 },
   { at: [-401.25, 437.5], h: 12.5, r: 2.6 },
   { at: [-400.95, 425], h: 10.8, r: 2.3 },
   { at: [-400.6, 413.8], h: 12, r: 2.5 },
@@ -250,6 +250,12 @@ export const paved: Vec2[][] = [
 /** Gravel on both sides of the drive, and the beds along the wall. */
 const edge = (z: number, side: -1 | 1) => -403.4 - (1.1 * (z - 410.2)) / 85.3 + side * 1.78
 export const gravelled: Vec2[][] = [
+  [
+    [-410.7, 451.95],
+    [-407.22, 451.95],
+    [-407.22, 453],
+    [-410.7, 453],
+  ],
   [
     [-410.7, 453],
     [edge(453, -1), 453],
