@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "West Cambridge Park and Cycle, Madingley Road row",
+      "address": "South of Madingley Road, West Cambridge",
+      "source": "https://www.cl.cam.ac.uk/~mrd45/wcam/c05_design_and_access.pdf#page=33",
+      "windows": "The September 2017 University design statement shows the car park in figure 250 and its arched, open-sided covers in figure 38. The March 2014 record for https://www.openstreetmap.org/way/164365636 describes private covered lockers W052.1 on a 40.55 m line parallel to the northern boundary. The Environment Agency 2022 DSM minus DTM gives long runs close to 1.2 m high."
+    }
+  ],
+  "issues": [
+    "The cover is inferred from the site photograph, which does not isolate this whole row. Its 3.14 m crown, overhang, eight locker groups, south-facing doors, metalwork and finish are estimates. A break in the surface returns near the middle may separate two runs. The game footprint remains continuous."
+  ]
+}

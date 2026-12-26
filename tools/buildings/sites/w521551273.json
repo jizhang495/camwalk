@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "West Cambridge Park and Cycle, south side of the entrance",
+      "address": "Clerk Maxwell Road, West Cambridge",
+      "source": "https://www.cl.cam.ac.uk/~mrd45/wcam/c05_design_and_access.pdf#page=33",
+      "windows": "The University’s September 2017 statement, §3.4.20 and figure 38, locates the Park and Cycle drive and shows shallow curved roofs raised on slender frames. The short 14.9 m range south of the drive is W052.10. The 15 October 2020 revision of https://www.openstreetmap.org/way/521551273 records 13 lockers."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 2022 composite has a cluster of 1.1–1.2 m returns towards the east and little continuous roof relief. The photograph does not resolve the full depth, every door or the present finish. Three bays, west-facing doors, sheet joints and the 3.31 m crown are estimates. The cabinets occupy the mapped solid, which may include space under the canopy."
+  ]
+}
