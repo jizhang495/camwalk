@@ -19,6 +19,9 @@ for (const file of files) sources[file] = (await import(new URL(file, root).href
 const roster = districtRoster(sources)
 const sharedPath = ({ tags }: Feature) =>
   tags.highway === 'cycleway' && /^(designated|yes|permissive)$/.test(tags.foot)
+// These older scenes put people beside the mapped line of a path. They keep the limits of a pavement.
+const beside = ['w1302270339', 'w486138182', 'w501347160', 'w501347180', 'w501347257']
+const footpath = ({ id, tags }: Feature) => /^(footway|path)$/.test(tags.highway) && !beside.includes(id)
 const streets = files.map((file) => {
   const way = region.roads.find((w) => w.id === file.slice(0, -3))!
   const scene = sources[file]
@@ -57,8 +60,11 @@ test('Each street owns a mapped way, uses the flags or pedestrian paving and cle
           const offset =
             Math.sqrt(Math.min(...way.points.slice(1).map((b, i) => nearest(x, z, way.points[i], b)))) -
             roadWidth(way) / 2
-          // On a path shared with cycles, stay off its middle instead.
-          const inside = sharedPath(way) && offset < -0.3 && offset > 0.6 - roadWidth(way) / 2
+          // On a path shared with cycles, stay off its middle instead. A footpath
+          // has no kerb: keep both feet on its own width.
+          const inside =
+            offset < -0.3 && (footpath(way) || (sharedPath(way) && offset > 0.6 - roadWidth(way) / 2))
+          if (footpath(way)) assert.ok(inside, msg)
           assert.ok(inside || (offset > 0.31 && offset < footWidth(way) - 0.28), msg)
         }
       }
@@ -108,17 +114,31 @@ test('Oversubscribed streets report unplaced actors instead of replacing a local
   assert.ok(testRoster.missing.every((s) => s.includes('w1113762764 photo')))
 })
 
-test('The three study streets keep room between walking parties and people by the windows', () => {
-  for (const { way, cast } of streets) {
-    if (!['w1113762764', 'w134757107', 'w1590428804'].includes(way.id)) continue
-    const paths = cast.map(motion)
-    for (let j = 0; j < 1800; j++) {
-      const at = paths.map((fn) => fn(j / 5))
-      for (let i = 0; i < at.length; i++)
-        for (let n = 0; n < i; n++)
-          assert.ok((at[i].x - at[n].x) ** 2 + (at[i].z - at[n].z) ** 2 > 0.74 ** 2, way.id + ' at ' + j / 5)
+test('Walking parties and people who stand still keep room between them, on one street and where two meet', () => {
+  // Two walkers of this shared path keep 0.63 m between their lines.
+  const closer: Record<string, number> = { w133762365: 0.6 }
+  const parties = streets.flatMap(({ way, cast }) =>
+    cast.map((p) => ({
+      way: way.id,
+      still: !p.speed,
+      at: motion(p),
+      west: Math.min(p.x, p.x + p.dx) - 1,
+      east: Math.max(p.x, p.x + p.dx) + 1,
+      north: Math.min(p.z, p.z + p.dz) - 1,
+      south: Math.max(p.z, p.z + p.dz) + 1,
+    }))
+  )
+  parties.forEach((a, i) => {
+    for (const b of parties.slice(0, i)) {
+      if (a.west > b.east || b.west > a.east || a.north > b.south || b.north > a.south) continue
+      const least = (a.way === b.way && closer[a.way]) || 0.74
+      for (let j = 0; j < (a.still && b.still ? 1 : 1800); j++) {
+        const p = a.at(j / 5),
+          q = b.at(j / 5)
+        assert.ok((p.x - q.x) ** 2 + (p.z - q.z) ** 2 > least ** 2, a.way + ' and ' + b.way + ' at ' + j / 5)
+      }
     }
-  }
+  })
 })
 
 test('A regional walk, teleport and return use the same buffers and restore all city-centre colours and poses', (t) => {
