@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "20 Silver Street",
+      "address": "20 Silver Street",
+      "source": "https://www.greatercambridgeplanning.org/media/cc4dc5wr/mill-lane-site-analysis.pdf#page=23",
+      "windows": "Sheppard Robson, January 2008, site photo 02. The carriage arch is on the west half. On the east side an ordinary ground-floor sash, first-floor sash and single flat-topped dormer interrupt the run of shop windows. Brick bands run across the arch pier."
+    },
+    {
+      "name": "Carriage entrance pediment",
+      "source": "https://www.greatercambridgeplanning.org/media/fe1ii40k/mill-lane-historic-environment-analysis.pdf#page=35",
+      "windows": "Beacon Planning, October 2008, printed pages 31–32. Rusticated jambs under the brick arch, two individual sashes stacked above the arch and a tall pediment above the main eaves."
+    },
+    {
+      "name": "Covered way",
+      "source": "https://www.greatercambridgeplanning.org/media/43qfc4ws/silver-street.pdf#page=4",
+      "windows": "The 2016 Cambridge Historic Core Appraisal identifies the rare wood-block surface of the tunnel. Its position follows both ends of footway w136330967 on the No.20 outline."
+    }
+  ],
+  "issues": [
+    "Site photo 02 shows an open recess with cycles. Mapped footway w136330967 intersects the solid building at about (-81.83, 206.68) and (-80.09, 213.95). Both ends are represented as closed ironwork to match current collision. Opening the passage would require a shared navigation and collision change.",
+    "The arch rise, ironwork, timber block sizes, depth of the pediment, rear elevation and exact masonry courses are estimates."
+  ]
+}

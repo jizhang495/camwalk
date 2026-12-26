@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Laundress Lane cycle workshop",
+      "address": "15 Laundress Lane",
+      "source": "https://www.greatercambridgeplanning.org/media/5lnhsbeg/laundress-lane.pdf#page=1",
+      "windows": "Cambridge Historic Core Appraisal, 2016. On the west wall the white loading door sits over the shop entrance and the red bicycle bracket and baskets mark the corner. The two display lights with blue sills give way to a lower, wider transomed window, then two narrower bays."
+    },
+    {
+      "name": "Workshop yard gable",
+      "source": "https://www.greatercambridgeplanning.org/media/fe1ii40k/mill-lane-historic-environment-analysis.pdf#page=42",
+      "windows": "Beacon Planning, October 2008, printed page 38. North gable with two broad white frames under cambered heads, a partly hidden ground-floor light and darker early brickwork. The roof is slate and the main walls are gault brick."
+    }
+  ],
+  "issues": [
+    "The shop name has varied between surveys. The signs identify the trade only. The baskets and board sit against the pier to keep the walking line clear.",
+    "The roof pitch, opening dimensions, frame divisions in the last two bays and the obscured parts of the gable are estimates. The ridge is about half a metre above the smoothed height grid to allow for the visible gable. East and south walls abut Mill Lane Studio."
+  ]
+}

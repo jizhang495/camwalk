@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "18 Silver Street",
+      "address": "18 Silver Street",
+      "source": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2021/03/17115126/Thies-Lindenthal-Slides.pdf#page=2",
+      "windows": "Lindenthal, March 2021 presentation. The dark stepped door adjoins the pale door of No.19. The display returns beside it, below three six-over-six timber sashes. A pair of shorter sashes and a projecting light mark the shaped brick gable."
+    },
+    {
+      "name": "Shaped gable and yard",
+      "source": "https://www.greatercambridgeplanning.org/media/fe1ii40k/mill-lane-historic-environment-analysis.pdf#page=35",
+      "windows": "Beacon Planning, October 2008, printed pages 31–32. Stepped shoulders and curved brick heads above a strongly moulded cornice, red clay lower slope and slate upper slope. Rear walls are gault brick."
+    }
+  ],
+  "issues": [
+    "Node n1495613068 is near the centre of this mapped frontage. The entrance recess follows the paired doors in the photograph, towards No.19. No map pins or access rules have moved.",
+    "The gable radii, step depth and rear openings are estimates. The display recess is shallower than in the photograph to keep the mapped footway clear. The plaques are blank."
+  ]
+}

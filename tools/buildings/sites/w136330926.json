@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "17 Silver Street",
+      "address": "17 Silver Street",
+      "source": "https://www.greatercambridgeplanning.org/media/fe1ii40k/mill-lane-historic-environment-analysis.pdf#page=35",
+      "windows": "Beacon Planning, October 2008, printed pages 31–32. This house has the first paired flat-topped dormer east of the turret and a prominent rear gable. The cover aerial of the January 2008 site analysis shows both the front dormer and the cross roof facing the yard (https://www.greatercambridgeplanning.org/media/cc4dc5wr/mill-lane-site-analysis.pdf#page=1)."
+    },
+    {
+      "name": "West entry and display",
+      "source": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2021/03/17115126/Thies-Lindenthal-Slides.pdf#page=2",
+      "windows": "Lindenthal, March 2021 presentation. Oblique view west across the former shopfronts with a dark blue fascia, a recessed doorway beside No.16, blinds and three tall white sashes under the deep eaves."
+    }
+  ],
+  "issues": [
+    "The glass divisions, blind position and door details are estimated from oblique views. The fascia is unlettered. The eaves and top of the mansard are aligned to adjoining houses.",
+    "The ground-floor yard door, rear window positions, precise gable pitch and service wing height are estimated."
+  ]
+}

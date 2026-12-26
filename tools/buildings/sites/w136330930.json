@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "19 Silver Street",
+      "address": "19 Silver Street",
+      "source": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2021/03/17115126/Thies-Lindenthal-Slides.pdf#page=2",
+      "windows": "Lindenthal, March 2021 presentation. Pale panelled entrance to No.19 beside the blue door of No.18. Glazed transom, letter slot, small brass plate, dark painted shopfront, alarm and blinded display. The AccessAble guide confirms the stepped entrance (https://www.accessable.co.uk/university-of-cambridge/silver-street-and-mill-lane/access-guides/department-of-land-economy-16-21-silver-street)."
+    },
+    {
+      "name": "Silver Street and rear gable",
+      "source": "https://www.greatercambridgeplanning.org/media/fe1ii40k/mill-lane-historic-environment-analysis.pdf#page=35",
+      "windows": "Beacon Planning, October 2008, printed pages 31–32. Flat-topped paired dormer immediately west of the carriage arch and pronounced gable to the yard. The University recruitment booklet dated January 2022 shows the display bars and vertical blinds under three white timber sashes (https://www.hr.admin.cam.ac.uk/files/grosvenor.pdf#page=5)."
+    }
+  ],
+  "issues": [
+    "The fascia was red in the earlier photograph and blue in the view reproduced in 2021. The model uses blue and leaves the plaques unlettered.",
+    "The entrance recess, blind divisions and first-floor spacing are estimates. The rear gable is visible on the January 2008 Sheppard Robson cover aerial but the yard door, service windows and exact roof pitches are inferred."
+  ]
+}
