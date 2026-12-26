@@ -1,12 +1,12 @@
 import type { Vec2 } from '../../geo'
 import type { BuildingDetail } from '../blocks/types'
+import { foliage, leafyShrub } from '../plants'
 import { dim, panel, sheet } from './defrevilleParts'
 import { black, both, white } from './matthewsCornerParts'
 import { box, deepBay, hipped, mirrored, type Body } from './matthewsRoofs'
 import { buff, villa, type House } from './matthewsVillaHouse'
 import { endBay, splay } from './matthewsVillaPlan'
 import { leadHood, pipe, type Window } from './matthewsVillaParts'
-import { shrub } from './placeParts'
 
 // 27, 85 and 155 St Matthew's Gardens, the brick houses which end three of the rows with
 // a hipped roof, a splayed bay through three storeys and a lead hood over a deep porch.
@@ -119,14 +119,16 @@ function paint(h: House): Body[] {
     const at = (list: Vec2[]) => list.map(flip)
     h.lay(at(box([0.1, edgeOfBay - 0.1], [-bay.out - 0.35, 0])), 'soil:#6d5f49')
     h.lay(at(box([edgeOfBay - 0.05, w], [-bay.out - 0.35, deep])), 'flags:#c3bba9')
-    for (const [u, v, size] of [
-      [0.38, -0.5, 0.75],
-      [bay.at - 0.65, -bay.out - 0.16, 0.5],
-      [bay.at - 0.05, -bay.out - 0.2, 0.4],
-      [bay.at + 0.6, -bay.out - 0.14, 0.5],
-      [edgeOfBay - 0.15, -0.6, 0.7],
-    ])
-      shrub(k, h.flip([u, v])[0], -v, size, size > 0.44 ? '#5d7f45' : '#7d8a6b')
+    // Geograph 8287672: shrubs up to the sills, rosemary before the bay and a climber beside the door.
+    for (const [u, v, wide, high, tint] of [
+      [0.42, -0.5, 0.9, 1.1, '#5d7236'],
+      [bay.at - 0.72, -bay.out - 0.08, 0.76, 0.8, '#6b7f45'],
+      [bay.at - 0.05, -bay.out - 0.12, 0.74, 0.6, '#74857c'],
+      [bay.at + 0.62, -bay.out - 0.08, 0.76, 0.72, '#4f6a34'],
+      [edgeOfBay - 0.2, -0.58, 0.7, 0.62, '#5d7f45'],
+      [edgeOfBay - 0.08, -0.24, 0.5, 2.2, '#6a4c3b'],
+    ] as const)
+      leafyShrub(k, [h.flip([u, v])[0], -0.02, -v], wide, high, foliage(tint), { seed: u * 3 })
   }
   return bodies
 }

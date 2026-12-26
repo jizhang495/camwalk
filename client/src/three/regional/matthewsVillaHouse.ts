@@ -218,7 +218,7 @@ export const villa = (
   name,
   view,
   wall: walls === cream ? 'paintedStock:#e8d9ac' : 'stock:#d9c79f',
-  roof: 'slate:#6b6a68',
+  roof: 'slate:#6f685f',
   eaves,
   roofRise: rise,
   mass(k, site) {

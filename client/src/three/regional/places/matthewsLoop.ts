@@ -1,8 +1,8 @@
 import type { Vec2 } from '../../../geo'
 import { region } from '../../../geo/region'
-import type { Kit } from '../../kit'
+import { terrain, type Kit } from '../../kit'
 import { noWaiting } from '../laidPavement'
-import { part } from '../madingleyRoad'
+import { part, stationsOf, stripe } from '../madingleyRoad'
 import { castBollard } from '../matthewsGroundParts'
 import { bikes, bins as wheeledBins } from '../parkerFurniture'
 import type { Place } from '../placePainters'
@@ -78,10 +78,17 @@ function* paint(k: Kit) {
     mouth = [63.4, 74.2]
   noWaiting(k, part(outer, 0, mouth[0]).reverse())
   noWaiting(k, part(outer, mouth[1]).reverse())
+  // At the south-east corner on both sides: https://www.geograph.org.uk/photo/8287672 (3 April 2026)
+  const inner = kerb('w884149320', -1),
+    along = stationsOf(inner)
+  noWaiting(k, part(inner, along[4] - 7, along[6] + 50))
   yield
   // Both sides of the entrance, short of the bends at its ends.
   noWaiting(k, part(kerb('w4678126', -1), 5.6, 36.6))
   noWaiting(k, part(kerb('w4678126', 1), 5.6, 36.6).reverse())
+  // Worn middle line: https://www.geograph.org.uk/photo/4813578 (20 June 2015)
+  const middle = part(road('w4678126').points, 4.6, 37)
+  terrain(k, () => stripe(k, middle, 0, 0.08, 'marking:#8d8b85'))
   yield
   bikes(k, cycles)
   yield

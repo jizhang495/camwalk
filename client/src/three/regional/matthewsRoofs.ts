@@ -19,7 +19,7 @@ export type Body = {
   /** Distance of the eaves from the wall, which gives the width of the underside. */
   over?: number | number[]
 }
-export const slates = coat('slate:#6b6a68')
+export const slates = coat('slate:#6f685f')
 const soffit = '#d5d2c8',
   fascia = '#ebe8df',
   gutter = 'enamel:#24272a',

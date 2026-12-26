@@ -14,7 +14,7 @@ import { black, both, deep, lead, sash, white, type Opening } from './matthewsCo
 
 export const buff = coat('painted:#cfb38c'),
   rendered = coat('render:#e6e0cf'),
-  slates = coat('slate:#6b6a68')
+  slates = coat('slate:#6f685f')
 export const trim = '#e2d8b8',
   stone = '#ebe7dc',
   tile = '#5f5850'

@@ -44,7 +44,7 @@ import {
 const buff = coat('painted:#cfb38c'),
   cream = coat('render:#e8d9ac'),
   hung = coat('slate:#4b5157'),
-  slates = coat('slate:#6b6a68'),
+  slates = coat('slate:#6f685f'),
   steep = coat('slate:#55595e')
 const frame = '#f0efea'
 
@@ -827,7 +827,7 @@ export const cornerBlock = (id: string, name: string, view: BuildingDetail['view
   name,
   view,
   wall: 'painted:#cfb38c',
-  roof: 'slate:#6b6a68',
+  roof: 'slate:#6f685f',
   eaves: soffitAt,
   roofRise: 3,
   mass: paintCorner,

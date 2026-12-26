@@ -40,6 +40,9 @@ export default {
     [1, 1, 26, 'lamp'],
     [3, 1, 12, 'lamp'],
     [3, 1, 42, 'lamp'],
+    // Two at the corner by 157, one with a sign: https://www.geograph.org.uk/photo/8287743 (3 April 2026)
+    [4, 1, 1.2, 'lamp'],
+    [5, 1, 2.2, 'limit'],
     [6, 1, 17, 'lamp'],
     [6, 1, 47, 'lamp'],
     [6, 1, 68, 'lamp'],

@@ -6,6 +6,7 @@
 // - the same before 68 to 80: https://www.rightmove.co.uk/properties/159955655 (June 2025)
 // - bollards and cycles before 1 to 25: https://www.rightmove.co.uk/properties/174888791 (April 2026)
 // - bollards before 113 to 127: https://www.rightmove.co.uk/properties/157035671 (January 2025)
+// - bins before 153: https://www.geograph.org.uk/photo/8287672 (3 April 2026)
 // - bollards in the passage: https://www.geograph.org.uk/photo/8287946 (3 April 2026)
 // - yellow lines on the side of the houses: https://www.geograph.org.uk/photo/7354497 (2 December 2022) and
 //   https://www.geograph.org.uk/photo/8287697 (3 April 2026)
@@ -40,6 +41,11 @@ export const bins: Thing[] = [
   { at: [1664.45, -398.9], yaw: 0.47, kind: 2 },
   { at: [1727.62, -283.99], yaw: -1.25, kind: 1 },
   { at: [1732.49, -269.88], yaw: -1.24, kind: 2 },
+  // Before 153, and at the corner by 163
+  { at: [1736.15, -259.5], yaw: -1.24, kind: 1 },
+  { at: [1735.94, -260.12], yaw: -1.26, kind: 1 },
+  { at: [1735.73, -260.74], yaw: -1.22, kind: 0 },
+  { at: [1739.6, -236.3], yaw: -2.8, kind: 1 },
   { at: [1722.72, -298.19], yaw: -1.25, kind: 0 },
   { at: [1619.91, -345.29], yaw: 1.9, kind: 0 },
   { at: [1722.58, -266.22], yaw: 1.9, kind: 1 },

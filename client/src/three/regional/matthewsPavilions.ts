@@ -316,7 +316,7 @@ export const pavilion = (
   view,
   ...(id === 'w884149327' ? {} : { partOf: 'w884149327' }),
   wall: 'painted:#cfb38c',
-  roof: 'slate:#6b6a68',
+  roof: 'slate:#6f685f',
   eaves: soffit,
   roofRise: 1.9,
   mass,

@@ -33,7 +33,7 @@ import {
 // backs are not on any photograph.
 
 const buff = coat('painted:#cfb38c'),
-  slates = coat('slate:#7d7167'),
+  slates = coat('slate:#78706a'),
   leads = coat('zinc:#7f878b')
 const frame = '#f0efea',
   ridgeTile = '#675d53',
@@ -896,7 +896,7 @@ export const cornerPair = (
   ...(partOf ? { partOf } : {}),
   view,
   wall: 'painted:#cfb38c',
-  roof: 'slate:#7d7167',
+  roof: 'slate:#78706a',
   eaves: soffitAt,
   roofRise: 3.4,
   mass: paintPair,
