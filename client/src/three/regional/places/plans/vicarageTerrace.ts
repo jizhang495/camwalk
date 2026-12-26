@@ -90,7 +90,7 @@ const post = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
   [x - r, z + r],
 ]
 export default {
-  bounds: [1383, -160, 1530, -143],
+  bounds: [1384, -156, 1531, -144],
   ways: ['w3987025'],
   kerbs: { w3987025: { [-1]: north, 1: south } },
   // Tall trees lean over the wall in the photograph. Their places are from the 2019 height survey.
