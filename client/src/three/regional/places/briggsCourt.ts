@@ -6,7 +6,7 @@ import { onEdge } from '../gwydirParts'
 import { panel, sheet } from '../homeFinish'
 import type { Place } from '../placePainters'
 import { arches, blueBrick, buffBrick } from '../thodayCourtsParts'
-import { birches, corners, front, lamp, paving, planterHigh, planters, rail } from './plans/briggsCourt'
+import { birches, corners, front, lamp, paving, planterHigh, planters, rail, wedge } from './plans/briggsCourt'
 
 // The ground of Bill Briggs Court. John Sutton's picture of 5 January 2018 shows dark block
 // paving, two raised brick planters with birches and a clipped hedge, a board, a black lamp
@@ -69,7 +69,11 @@ const place: Place = {
   // The court has one surface from wall to wall, which paint() lays.
   ribbon() {},
   *paint(k) {
-    terrain(k, () => paving.forEach((ring) => k.convexGround(ring, 0.014, dark)))
+    terrain(k, () => {
+      paving.forEach((ring) => k.convexGround(ring, 0.014, dark))
+      // The car park of the Community Centre runs at a small angle to the court. Close the wedge between them.
+      k.convexGround(wedge, 0.006, dark)
+    })
     yield
     planters.forEach((p, i) => planter(k, p, i === 0))
     shrubs(

@@ -1,6 +1,6 @@
 import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
-import { rigid, type Kit } from '../kit'
+import { later, rigid, type Kit } from '../kit'
 import { verge, verges, type Verge } from './vergePlan'
 
 const byWay = new Map<string, Verge[]>()
@@ -41,7 +41,8 @@ const bark = ['#e3dfd4', '#d9d4c8', '#c9c1b2'],
  * Geograph views of Langham Road. Two or three stems rise from a fork at head
  * height, and strings of small leaves hang from the ends of the boughs.
  */
-export function paintBirch(k: Kit, [x, z]: Vec2, h: number) {
+export const paintBirch = (k: Kit, at: Vec2, h: number) => later(k, () => growBirch(k, at, h))
+function growBirch(k: Kit, [x, z]: Vec2, h: number) {
   const r = rng(Math.round(Math.abs(x * 97 + z * 53)))
   const pick = (tints: string[]) => tints[Math.floor(r(tints.length))]
   const girth = 0.035 + h * 0.0088,

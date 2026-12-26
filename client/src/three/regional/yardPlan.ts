@@ -14,6 +14,8 @@ export type Edge = {
   tint: string
   depth?: number
   coping?: string
+  /** Sprays per square metre of a loose hedge, 4.5 unless given. More of them hide its core. */
+  sprays?: number
 }
 /** Local +Z faces out of the door. `roof` slopes both ways when the ridge is higher than the eaves. */
 export type Shed = {

@@ -188,7 +188,8 @@ const outer: Vec2[] = [
 ]
 /** Pieces of that paving before one house, from a distance off its wall, or of the kerb along its edge. */
 export function paving(place: number, near: number, kerb = false): Vec2[][] {
-  const away = (p: Vec2) => Math.hypot(p[0] - front[0][0], p[1] - front[0][1]),
+  const own = frontLine(place),
+    away = (p: Vec2) => Math.hypot(p[0] - front[0][0], p[1] - front[0][1]),
     [from, to] = [Math.max(0.1, away(front[place])), away(front[place + 1])]
   const far = (s: number) => {
     const i = Math.max(
@@ -201,9 +202,10 @@ export function paving(place: number, near: number, kerb = false): Vec2[][] {
   const stops = [from, ...outer.map(([s]) => s).filter((s) => s > from && s < to), to]
   return stops.slice(1).map((b, i) => {
     const a = stops[i],
-      back = (s: number) => (kerb ? far(s) - 0.3 : near),
-      edge = (s: number) => far(s) - (kerb ? 0.12 : 0)
-    return [spot(a, back(a)), spot(b, back(b)), spot(b, edge(b)), spot(a, edge(a))]
+      // The front bends back a little from house to house, so the inner edge keeps to the house itself.
+      back = (s: number) => (kerb ? spot(s, far(s) - 0.3) : own.at(s - away(front[place]), near)),
+      edge = (s: number) => spot(s, far(s) - (kerb ? 0.12 : 0))
+    return [back(a), back(b), edge(b), edge(a)]
   })
 }
 

@@ -87,8 +87,9 @@ const terrace = behind(
   11
 )
 
+/** Before the doors of the mews, and on its path. */
+export const slabs = 'flags:#b5b0a6'
 const tarmac = 'asphalt:#a5a29d',
-  slabs = 'flags:#b5b0a6',
   blocks = 'brick:#8a7265',
   boards = ['#8a7558', '#7d6c56', '#96836a', '#6f6351'],
   green = '#4d6b3a'
@@ -382,8 +383,8 @@ const ground: Yard = {
     [1965.7, 852.6, 0.9, '#4f7038'],
     [1959.5, 852.8, 0.8, '#8c9a55'],
     [1972.6, 861.4, 0.7, '#6f8a45'],
-    [1944.6, 874.4, 0.7, '#5d7f45'],
-    [1940.4, 872.7, 0.6, '#b3ab48'],
+    [1946.6, 872.1, 0.7, '#5d7f45'],
+    [1940.2, 869.9, 0.6, '#b3ab48'],
     [1929.4, 869.6, 0.6, '#5d7f45'],
     [1973, 880.4, 0.8, '#4f7038'],
     [1972.2, 888.4, 0.7, '#7f9061'],
@@ -423,6 +424,7 @@ const plan = guards(yard)
 
 export default {
   bounds: [1890, 762, 2020, 909],
+  ways: ['w4196795'],
   trees: [
     [2019.4, 854.8, 8.6, 4.6],
     [1950.6, 866.6, 4.5, 3.6],

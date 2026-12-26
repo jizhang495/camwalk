@@ -38,6 +38,18 @@ export const plates: [s: number, right: number][] = [
 
 /** Tarmac yard between the end wall of 6 and Unity Court. It is a way through to the back. */
 export const yard: Vec2[] = [on(0.95, 4.5), on(-18.85, 4.5), on(-19.95, 30), on(0.95, 30)]
+/**
+ * Tarmac on both sides of the mapped path of Unity Court, between that yard and the long wall of
+ * w133637628, on to the side of the church. The finish is an estimate.
+ */
+export const court: Vec2[] = [
+  [1900.95, 688.6],
+  [1924.45, 698.8],
+  [1936.6, 703.1],
+  [1935.5, 705.9],
+  [1932.3, 705],
+  [1900, 692],
+]
 /** Pollard, low fence and marker post in front of the end wall of 6. */
 export const pollard = on(-1.1, 5.75)
 export const fence: Vec2[] = [on(0.8, 4.78), on(-3.3, 4.78)]

@@ -51,9 +51,10 @@ export const yard: Yard = {
     [1768.6, 156.2, 1.1, '#7f9061'],
     // Between the court and Stone Street, below the tall tree
     [1748, 132.4, 1.7, '#5d7f45'],
-    [1750.2, 134.6, 1.5, '#587a4c'],
-    [1753.4, 131, 2.3, '#4f7038'],
-    [1753.8, 136.4, 2, '#6f8a45'],
+    // Between the garden fence and the pavement
+    [1749.6, 135.4, 1.5, '#587a4c'],
+    [1751.75, 131, 1.6, '#4f7038'],
+    [1750.9, 137.6, 2, '#6f8a45'],
     [1736.6, 137, 2.1, '#6f8a45'],
     [1732, 151.8, 1.4, '#7f9061'],
     // East side, towards the railway

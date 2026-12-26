@@ -366,7 +366,8 @@ test('Both cycle lanes and their white lines meet across the ends of Lawrence We
     const k = new Kit()
     const points = new Set<string>()
     k.tri = (a, b, c, material) => {
-      if (!/^(asphalt|marking):/.test(material)) return
+      // The red lanes and their lines. The grey edge of the road at a dropped kerb is part of the kerb.
+      if (!/^(asphalt:#a96759$|marking:)/.test(material)) return
       for (const [x, y, z] of [a, b, c]) {
         const d = distance([x, z], junction)
         // Both edges of each separator and the outside of each red lane,

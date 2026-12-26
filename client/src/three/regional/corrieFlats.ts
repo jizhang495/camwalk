@@ -310,7 +310,7 @@ function barredDoor(k: Kit, x: number, step: number, w: number, z: number, { doo
 }
 
 /** Front walls of the porch in the wall space of the block. */
-function squarePorch(k: Kit, place: Place, look: Look, tiles: Roof[]) {
+function squarePorch(k: Kit, place: Place, look: Look, tiles: Roof[], railOut: number) {
   const [l, r] = porch.u,
     front = -porch.out,
     centre = (middle[0] + middle[1]) / 2
@@ -343,8 +343,8 @@ function squarePorch(k: Kit, place: Place, look: Look, tiles: Roof[]) {
         k.box(centre - l, step - 0.08, 0.28, 2.1, 0.12, 0.76, 'flags:#aaa297')
         // Handrail on the left as one comes to the door.
         const [x, y] = [rail.u - l, step + 0.98]
-        k.rod(x, y, 0.02, x, y - 0.06, rail.out - 0.03, 0.022, white, 7)
-        k.rod(x, y - 0.06, rail.out - 0.03, x, step - 0.2, rail.out, 0.022, white, 7)
+        k.rod(x, y, 0.02, x, y - 0.06, railOut - 0.03, 0.022, white, 7)
+        k.rod(x, y - 0.06, railOut - 0.03, x, step - 0.2, railOut, 0.022, white, 7)
         k.at(0, 0, 0.28, 0, () => pipe(k, look.porchPipe === 'left' ? 0.02 : w - 0.02, lean.low, foot))
       },
     },
@@ -548,7 +548,7 @@ export function squareBlock(k: Kit, site: Feature) {
     // Ends of the eaves beside the gable, and their underside over the recess at the back.
     for (const u of [m0 - 0.03, m1 + 0.03]) k.box(u, gutterAt - 0.06, over / 2, 0.05, 0.28, over, white)
     deck(k, middle, [deep - inset, deep], gutterAt - 0.19, coat('board:#d2d1cb'), true)
-    squarePorch(k, place, look, tiles)
+    squarePorch(k, place, look, tiles, rail.out(site.id))
     if (place.inStreet) approach(k, site.id)
   })
   if (place.inStreet) edges(k, site.id)

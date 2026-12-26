@@ -3,6 +3,7 @@ import { region } from '../../../geo/region'
 import { foundationLevel } from '../../foundations'
 import { rigid, type Kit } from '../../kit'
 import { gauged } from '../bridgeLaneParts'
+import { cornerKerb } from '../cornerKerb'
 import { kerbside } from '../kerbside'
 import { plate } from '../magdaleneRiver'
 import { rails } from '../oldMaltings'
@@ -32,7 +33,7 @@ import {
   terraceHomes,
   yard,
 } from '../warkworthPlan'
-import { bays, bikes, cars, kerbs, laburnum, lines, mouths, street } from './plans/warkworthStreet'
+import { bays, bikes, cars, corners, kerbs, laburnum, lines, mouths, street } from './plans/warkworthStreet'
 import { bikes as drawBikes, parked } from '../parkerFurniture'
 
 // The road of Warkworth Street and what the kit for homes lacks on its two terraces: the walls
@@ -145,7 +146,7 @@ function centrepiece(k: Kit) {
   )
 }
 
-/** Name of the street in white letters on two dark plates. */
+/** Name of the street in white letters on two dark plates, between the roof of the bay and the sill above it. */
 function name(k: Kit, id: string, a: Vec2, b: Vec2, x: number, y: number) {
   rigid(k, levelOf(id), () =>
     wall(k, a, b, () => {
@@ -202,9 +203,24 @@ export default {
     // Paving of both rows of areas, of Warkworth House and round the new houses at the corner.
     const slabs = 'flags:#b3ada0',
       tarmac = 'asphalt:#aeaaa2'
-    pave(k, quad(north, -0.4, -2.2, north.w + 0.4, 1.25), 0.012, slabs)
+    // They start at the walls along the pavement, which are not parallel to the map's outlines.
+    const area = (f: typeof north, l: number, first: number, r: number, last: number, far: number) =>
+      pave(
+        k,
+        (
+          [
+            [l, first],
+            [r, last],
+            [r, far],
+            [l, far],
+          ] as Vec2[]
+        ).map((p) => f.map(p)),
+        0.012,
+        slabs
+      )
+    area(north, -0.4, -1.67, north.w + 0.4, -0.38, 1.25)
     yield
-    pave(k, quad(south, 0.05, 0.66, south.w + 0.4, 2.85), 0.012, slabs)
+    area(south, 0.05, 0.45, south.w + 0.4, 0.95, 2.85)
     pave(k, quad(south, south.w + 0.05, 0.6, south.w + 2.2, 11), 0.008, tarmac)
     pave(k, quad(guest.f, 0, -1.6, 23.1, 1.25), 0.012, slabs)
     pave(k, quad(guest.f, 20.6, 0.4, 23.1, 13.6), 0.011, slabs)
@@ -218,13 +234,14 @@ export default {
     )
     pave(k, quad(yard, 22.35, 13.5, 24.4, 17.8), 0.008, tarmac)
     pave(k, apron, -0.015, tarmac)
+    for (const corner of corners) cornerKerb(k, corner)
     pave(k, quad(yard, 19.95, 6.2, 23.1, 13.4), 0.014, '#5b4d3c')
     yield
     yield* fronts(k)
     centrepiece(k)
     yield
-    name(k, rows[0].id, north.map([0, 1.2]), north.map([north.w, 1.2]), north.w - 1.15, 5.15)
-    name(k, rows[1].id, south.map([0, 2.8]), south.map([south.w, 2.8]), south.w - 0.95, 5.15)
+    name(k, rows[0].id, north.map([0, 1.2]), north.map([north.w, 1.2]), north.w - 1.15, 5.41)
+    name(k, rows[1].id, south.map([0, 2.8]), south.map([south.w, 2.8]), south.w - 0.95, 5.41)
 
     // Low wall of Warkworth House, with shrubs behind it.
     for (const line of guestFence)

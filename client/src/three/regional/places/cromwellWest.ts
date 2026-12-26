@@ -46,7 +46,7 @@ export default {
   *paint(k) {
     pave(k, tarmac, -0.012, road)
     pave(k, strip, -0.004, blocks)
-    pave(k, kerb, -0.006, 'pavement:#a49b8e')
+    pave(k, kerb, -0.006, 'stone:#a49b8e')
     yield
     yield* paintYard(k, yard)
     yield* paintStores(k, stores)

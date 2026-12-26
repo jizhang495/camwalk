@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { terrain, type Kit } from '../kit'
+import { later, terrain, type Kit } from '../kit'
 import {
   eavesBoard,
   onEdge,
@@ -1147,7 +1147,7 @@ export default {
     // Heights count from the paving at the south-west side.
     let lift = 0
     facing(k, b, 0, 0, (s) => (lift = k.scope === 'district' ? s.grade(-9, 8.5) : 0.1))
-    const turn = (n: number, paint: (s: Site) => void) => facing(k, b, n * quarter, lift, paint)
+    const turn = (n: number, paint: (s: Site) => void) => later(k, () => facing(k, b, n * quarter, lift, paint))
     turn(-1, (s) => {
       gableEnd(k, s, west, 1.27)
       armSide(k, s, -1, west)

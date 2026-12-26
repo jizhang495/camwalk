@@ -168,7 +168,8 @@ export function jesusTerrace(k: Kit, site: Feature) {
       partyStack(k, i * plot, back + 0.1, 5.7, 7.7 + ((i * 3) % 4) * 0.06, i % 4 ? 3 * i : 1, 1, 0.55)
     partyStack(k, end - 1.35, back + 0.45, 5.4, 7.5, 9, 0.8, 0.5)
     for (const i of [1, 3, 5, 7]) downpipe(k, i * plot + 0.1, 0, grade(i * plot, 0.2), look.top - 0.1, dark)
-    streetPlate(k, end - 0.62, 3.72, 1, 'Jesus Terrace', 0.02)
+    // Below the sill of the last sash, whose glass it would cross any higher
+    streetPlate(k, end - 0.62, 2.84, 1, 'Jesus Terrace', 0.02)
     // The high garden wall goes on from the corner, and a glazed lean-to stands behind it.
     const wallEnd = 43.6
     brick(k, [end, 0], [wallEnd, 0], base, 2.75, 'stock:#c0c1b2')

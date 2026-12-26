@@ -22,6 +22,14 @@ export default {
       yield
     }
     yield* paintFittings(k, fittings)
+    // The guard rail stands on a narrow island with stone kerbs. It is no wider than what the rail closes to walkers.
+    for (const line of fittings.rails ?? [])
+      along(k, line, 2, (size, i, last) => {
+        const [from, to] = [-size / 2 - (i ? 0.01 : 0.35), size / 2 + (last ? 0.35 : 0.01)]
+        k.box((from + to) / 2, 0.02, 0, to - from, 0.2, 0.68, 'stone:#a9a49a')
+        k.box(0, 0.122, 0, size + 0.02, 0.008, 0.42, 'pavement:#a59c90')
+      })
+    yield
     for (const [a, b] of crossings) zebra(k, a, b, 2.6, -0.004)
     // Yellow lines along the outer kerb of the loop
     for (const r of [1.62, 1.78])

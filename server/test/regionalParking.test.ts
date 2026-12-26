@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { Vector3 } from 'three'
 import { terrainHeight, withinCity } from '@camwalk/shared'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
@@ -244,8 +245,10 @@ test('All four tyres sit on the grade and the static car shell stays inside its 
       assert.deepEqual([u, v, turn], [x, z, yaw])
       draw()
     }
-    k.tri = (a, b, d) => {
-      for (const [u, y, v] of [a, b, d]) {
+    const corner = new Vector3()
+    k.stamp = ({ attributes: { position } }, place) => {
+      for (let i = 0; i < position.count; i++) {
+        const [u, y, v] = corner.fromBufferAttribute(position, i).applyMatrix4(place).toArray()
         n++
         const X = x + c * u + s * v,
           Z = z - s * u + c * v

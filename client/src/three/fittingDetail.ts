@@ -9,8 +9,10 @@ import {
   IcosahedronGeometry,
   PerspectiveCamera,
   Vector3,
+  type BufferGeometry,
   type InstancedMesh,
 } from 'three'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
 // Kit's closed cylinders have two rows of side vertices. Each cap has
 // one centre per face followed by its own rim with flat normals and UVs.
@@ -49,13 +51,28 @@ function radius(batch: InstancedMesh, ball: boolean) {
   return Math.sqrt(largest)
 }
 
+/** In `userData.far` of an unindexed shape: how it looks from afar, and by how many metres that differs. */
+export type FarShape = { geometry: BufferGeometry; error: number }
+
 const center = new Vector3()
 
 // Only for opaque, static Kit batches. Keep a single index buffer for all
 // spatial batches of this shape, including the full resolution shadow pass.
 function fittingShape(batch: InstancedMesh) {
   const { geometry, boundingSphere } = batch
-  if (batch.count < 40 || !boundingSphere) return
+  if (!boundingSphere) return
+  // A shape can bring its own plainer copy. Keep it behind the full one.
+  const far = geometry.userData.far as FarShape | undefined
+  if (far) {
+    if (geometry.drawRange.count === Infinity) {
+      const both = mergeGeometries([geometry, far.geometry])
+      geometry.setDrawRange(0, geometry.attributes.position.count)
+      for (const name in both.attributes) geometry.setAttribute(name, both.attributes[name])
+    }
+    const full = geometry.drawRange.count
+    return { full, reduced: geometry.attributes.position.count - full, error: far.error }
+  }
+  if (batch.count < 40) return
   let deviation: number
   if (geometry instanceof CylinderGeometry) {
     const { radialSegments: n, radiusTop, radiusBottom } = geometry.parameters

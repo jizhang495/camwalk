@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { InstancedMesh, Matrix4, Mesh, PerspectiveCamera } from 'three'
+import { InstancedMesh, Matrix4, Mesh, PerspectiveCamera, type BufferAttribute, type Group } from 'three'
 import { inSections } from '../../client/src/three/kit'
+import { districtBytes } from '../../client/src/three/districtReserve'
 import { DistrictStream, type District } from '../../client/src/three/districtStream'
+import { beginTextureDetail } from '../../client/src/three/textureDetail'
 import { detailCatalogue } from '../../client/src/three/blocks/detailPacks'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
 
@@ -491,6 +493,49 @@ test('Context loss releases detached geometry without evicting the current stree
   assert.deepEqual(painted, ['a', 'b', 'a'])
   stream.dispose()
   assert.equal(count, 1)
+})
+
+test('A drawn street gives its arrays away, and a lost context paints it again', (t) => {
+  t.after(beginTextureDetail())
+  const stream = new DistrictStream()
+  const painted: string[] = []
+  const street: District = {
+    distance: () => 0,
+    paint(k) {
+      painted.push('street')
+      for (const finish of ['#825432', 'blades:#fff']) k.tri([0, 0, 0], [3, 0, 0], [0, 4, 0], finish)
+    },
+  }
+  stream.select(new Set([street]))
+  stream.buildPending(Infinity)
+  const [model] = stream.root.children as Group[]
+  const [plain, textured] = model.children as Mesh[]
+  const buffers = ({ geometry: { index, attributes } }: Mesh) => ({ index: index!, ...attributes })
+  const lengths = (mesh: Mesh) =>
+    Object.fromEntries(
+      Object.entries(buffers(mesh)).map(([name, b]) => [name, (b as BufferAttribute).array.length])
+    )
+  assert.deepEqual(lengths(plain), { index: 3, position: 9, color: 9, normal: 9 })
+  const bytes = districtBytes(model)
+  for (const mesh of [plain, textured])
+    for (const buffer of Object.values(buffers(mesh))) (buffer as BufferAttribute).onUploadCallback()
+  assert.deepEqual(lengths(plain), { index: 0, position: 0, color: 0, normal: 0 })
+  // The choice of a scan still looks for its nearest triangle.
+  assert.deepEqual(lengths(textured), { index: 3, position: 9, color: 0, normal: 0, uv: 0 })
+  assert.equal(plain.geometry.index!.count, 3)
+  assert.equal(plain.geometry.boundingSphere!.radius, 2.5)
+  // The copy which WebGL holds still counts.
+  assert.ok(districtBytes(model) > bytes / 2 && districtBytes(model) < bytes)
+
+  let released = 0
+  plain.geometry.addEventListener('dispose', () => released++)
+  stream.loseContext()
+  assert.equal(released, 1)
+  assert.equal(stream.root.children.length, 0)
+  stream.buildPending(5)
+  assert.deepEqual(painted, ['street', 'street'])
+  assert.equal(lengths((stream.root.children[0] as Group).children[0] as Mesh).position, 9)
+  stream.dispose()
 })
 
 test('A quick return reuses the committed arrival, even with no pending jobs at departure', (t) => {

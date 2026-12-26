@@ -29,8 +29,8 @@ export default {
   ],
   trees: [
     // Planes on the south side of Sidgwick Avenue, before the college and Ridley Hall. The stems
-    // from -539.1 on stand where geo/streetTrees.ts puts them, off the traffic lane. Four more
-    // between -737 and -677 keep their plain form, because the map leaves them no pavement.
+    // from -539.1 on stand where geo/streetTrees.ts puts them, off the traffic lane. Eight more
+    // between -737 and -603 stand at the kerb and keep their plain form.
     [-817.4, 399.8, 15.8, 9, 'Platanus'],
     [-774.7, 401, 20, 13, 'Platanus'],
     [-539.1, 405.8, 11, 8, 'Platanus'],

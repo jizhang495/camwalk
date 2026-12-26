@@ -385,6 +385,9 @@ function* walkFaces({ count, positions, colors, uv }: Faces, textured: boolean) 
   geometry.setAttribute('normal', new T.BufferAttribute(normal, 3, true))
   if (texture) geometry.setAttribute('uv', new T.BufferAttribute(texture, 2))
   geometry.setIndex(new T.BufferAttribute(index, 1))
+  // Before the first draw, which would do it for the whole street at once.
+  yield
+  geometry.computeBoundingSphere()
   return geometry
 }
 
@@ -403,6 +406,28 @@ export function terrain(k: Kit, paint: () => void) {
 export function rigid(k: Kit, level: number, paint: () => void) {
   if (k.place) k.place(level, paint)
   else paint()
+}
+
+/** A copy of a shape which all streets share. A collector of plain triangles gets those instead. */
+export function stamp(k: Kit, shape: T.BufferGeometry, place: T.Matrix4, tint?: string) {
+  if (k.stamp) return k.stamp(shape, place, tint)
+  const { position, color } = shape.attributes
+  for (let i = 0; i < position.count; i += 3) {
+    const [a, b, c] = [i, i + 1, i + 2].map((n) =>
+      new T.Vector3().fromBufferAttribute(position, n).applyMatrix4(place).toArray()
+    )
+    // The shapes of a parked car bring their own tints, or none for its paint.
+    const own = color && '#' + new T.Color().fromBufferAttribute(color, i).getHexString()
+    k.tri(a, b, c, own && own !== '#ffffff' ? own : (tint ?? '#ffffff'))
+  }
+}
+/** Leave a tree or other heavy piece of a street to a step of its own. The painter may pause as well. */
+export function later(k: Kit, paint: () => Iterator<void> | void) {
+  if (k.later) k.later(paint)
+  else drain(paint())
+}
+function drain(work: Iterator<void> | void) {
+  if (work) while (!work.next().done) continue
 }
 
 // Thousands of small masonry and woodwork pieces share a few instanced draws.
@@ -427,6 +452,40 @@ export class Kit {
   }
   attach(object: T.Object3D) {
     this.root.add(object)
+  }
+  // One stretch of road can bring a dozen trees and the wires to every home
+  // beside it. A streamed district paints those between frames, as soon as
+  // the step which asked for them is over. Anybody else gets them at once.
+  private queue?: { base: T.Matrix4; level: true | number; paint: () => Iterator<void> | void }[]
+  later(paint: () => Iterator<void> | void) {
+    if (this.queue) this.queue.push({ base: this.base, level: this.level, paint })
+    else drain(paint())
+  }
+  *steps(painting: Iterator<void>): Generator<void, void> {
+    for (let done: boolean | undefined = false; !done; yield) {
+      const { base, level } = this
+      const jobs: NonNullable<Kit['queue']> = (this.queue = [])
+      try {
+        done = painting.next().done
+      } finally {
+        this.queue = undefined
+        this.base = base
+        this.level = level
+      }
+      for (const { paint, ...frame } of jobs) {
+        yield
+        yield* this.steps(this.job(frame, paint))
+      }
+    }
+  }
+  private *job(frame: { base: T.Matrix4; level: true | number }, paint: () => Iterator<void> | void) {
+    Object.assign(this, frame)
+    const work = paint()
+    if (work)
+      while (!work.next().done) {
+        yield
+        Object.assign(this, frame)
+      }
   }
   private batches = new Map<string, Batch>()
   private base = new T.Matrix4()
@@ -515,6 +574,23 @@ export class Kit {
         m[13] += (a + b) * 0.5
       } else m[13] += terrainHeight(x, z)
     } else m[13] += this.level
+    batch.instances.push({ matrix, color })
+  }
+  // A copy of a shape with tints of its own, such as the panels of a parked
+  // car. All streets share its buffers, so a copy costs one transform. The
+  // matrix can stretch or lean it, and the tint colours it once more.
+  stamp(shape: T.BufferGeometry, place: T.Matrix4, tint = '#ffffff') {
+    const [finish, color] = this.tint(tint)
+    const id = finish + shape.uuid
+    let batch = this.batches.get(id)
+    if (!batch) {
+      shape.userData.shared = true
+      batch = { geometry: shape, finish, instances: [] }
+      this.batches.set(id, batch)
+    }
+    const matrix = this.base.clone().multiply(place)
+    const m = matrix.elements
+    m[13] += this.level === true ? terrainHeight(m[12], m[14]) : this.level
     batch.instances.push({ matrix, color })
   }
   box(x: number, y: number, z: number, w: number, h: number, d: number, color: string, rx = 0, ry = 0, rz = 0) {
@@ -812,11 +888,16 @@ export class Kit {
     for (const item of batches) {
       if (baked.has(item)) continue
       const { geometry, finish, instances } = item
-      let material = materials.get(finish)
+      const stamped = geometry.userData.shared === true
+      const tinted = 'color' in geometry.attributes
+      const kind = finish + (stamped ? ' stamped' : '') + (tinted ? ' tinted' : '')
+      let material = materials.get(kind)
       if (!material) {
         material = surface(finish, true)
         if (this.scope === 'building') material.name = finish
-        materials.set(finish, material)
+        material.vertexColors = tinted
+        if (stamped) material.side = T.DoubleSide
+        materials.set(kind, material)
       }
       // Keep the existing draw order for transparent panes. Opaque parts
       // share the same geometry and each instance still has one transform.
@@ -873,6 +954,13 @@ export class Kit {
       // These finishes use only vertex tint in the walk.
       const plain = finish === 'matte' || finish === 'metal' || finish === 'light'
       add(live ? yield* walkFaces(faces, !plain) : fullFaces(faces), finish)
+      // A sign painter can keep this Kit for as long as its street stands. The
+      // scratch buffers are larger than the finished street, so let them go.
+      if (live) this.faces.delete(finish)
+    }
+    if (live) {
+      this.batches.clear()
+      this.groundFaces.clear()
     }
     this.dry.finish(this.root, this.tileGround)
     return this.root
@@ -884,8 +972,7 @@ export function inSections<A extends unknown[]>(sections: (kit: Kit, ...args: A)
   return {
     sections,
     paint(kit: Kit, ...args: A) {
-      const work = sections(kit, ...args)
-      while (!work.next().done) continue
+      drain(sections(kit, ...args))
     },
   }
 }
@@ -911,7 +998,7 @@ export function build(paint: (k: Kit) => void) {
 export function beginBuild(sections: (k: Kit) => Iterator<void>) {
   const kit = new Kit()
   const work = (function* () {
-    for (const painting = sections(kit); !painting.next().done; ) yield
+    yield* kit.steps(sections(kit))
     return yield* kit.finishing()
   })()
   return (until: number) =>
@@ -933,7 +1020,7 @@ export function disposeGroup(root: T.Object3D, source: 'kit' | 'imported' = 'kit
       for (const m of Array.isArray(obj.material) ? obj.material : [obj.material]) mats.add(m)
     }
   })
-  for (const geometry of geometries) geometry.dispose()
+  for (const geometry of geometries) if (!geometry.userData.shared) geometry.dispose()
   // Kit materials borrow their normal and roughness maps. Imported
   // materials can own those maps and share one texture across slots.
   const maps = source === 'imported' ? new Set<T.Texture>() : undefined

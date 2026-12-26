@@ -86,7 +86,8 @@ export default {
     {
       type: 'lintelRow',
       edge: 3,
-      footway: 3.28,
+      // The wall of the north home needs 75 cm behind it.
+      footway: 3.22,
       depth: 8,
       eaves: 5.3,
       ridge: 7.4,

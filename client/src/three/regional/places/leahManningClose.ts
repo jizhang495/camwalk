@@ -43,9 +43,9 @@ const reach: Record<string, Strip[][]> = {
       // 1 to the left and 2 close to the right
       [0.1, 0.22, 5.4, 2.95],
       // The garden walls of 2 and 4 to the right
-      [0.22, 0.4, 5.4, 5.8],
+      [0.22, 0.335, 5.4, 5.8],
       // 3 to 13 to the left
-      [0.4, 0.66, 7.1, 5.8],
+      [0.335, 0.66, 7.1, 5.8],
       [0.66, 1, 7.1, 6.8],
     ],
     // 23 to 29 to the left, the green to the right

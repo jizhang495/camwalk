@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { terrain, type Kit } from '../kit'
+import { later, terrain, type Kit } from '../kit'
 import type { Hole } from '../regional/homeFronts'
 import { davison as edges } from '../regional/millVineryEdges'
 import { slatBench } from '../regional/newnhamPlanting'
@@ -940,9 +940,9 @@ const davison: BuildingDetail = {
       paintRoofs(k, place, roofs, 0.1)
       paintRoofs(k, place, [store], 0.1)
       gutters(k)
-      longBlock(k, place)
+      later(k, () => longBlock(k, place))
       binStore(k, place)
-      middleBlock(k, place)
+      later(k, () => middleBlock(k, place))
       lowRange(k, place)
       roofWork(k)
       if (place.inStreet) terrain(k, () => court(k))

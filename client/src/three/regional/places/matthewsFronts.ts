@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../../geo'
-import type { Kit } from '../../kit'
+import { terrain, type Kit } from '../../kit'
 import { pave } from '../placeParts'
 import type { Place } from '../placePainters'
 
@@ -35,7 +35,46 @@ const rows: [left: Vec2, right: Vec2, out: number][] = [
   [[1691, -391.5], [1712.3, -330.1], 1.3],
 ]
 
+type Spot = [x: number, z: number, y: number]
+/**
+ * Ground between the footway and the plinths of the railings. It falls from the back edge of the
+ * footway to the flags in the gateways.
+ */
+const strips: Spot[][] = [
+  // Before 160 to 164 at the bend
+  [[1669.4, -232.6, 0.04], [1670.1, -227.15, 0.05], [1671.42, -227.3, 0], [1669.8, -232.65, 0]], // prettier-ignore
+  [
+    [1670.1, -227.15, 0.05],
+    [1671.65, -226.4, 0.05],
+    [1671.42, -227.3, 0],
+  ],
+  // Before the two villas between the rows on the south side
+  [[1695.35, -222.3, 0.03], [1712.6, -228.3, 0.03], [1712, -227.05, -0.005], [1696.75, -221.7, -0.005]], // prettier-ignore
+  [[1695.35, -222.3, 0.03], [1696.75, -221.7, -0.005], [1697.2, -220.2, -0.005], [1696.4, -219.4, 0.03]], // prettier-ignore
+  [[1712.6, -228.3, 0.03], [1713.7, -225.2, 0.03], [1712.4, -225.5, -0.005], [1712, -227.05, -0.005]], // prettier-ignore
+]
+/** The inner corner of the footway at the entrance, over which people cut, and the lawn which rises to it. */
+const corner: Spot[] = [[1636.3, -292.1, 0.05], [1638.85, -293.1, 0.05], [1639.75, -290.4, 0.05]] // prettier-ignore
+const bank: Spot[] = [[1639.75, -290.4, 0.048], [1639.6, -289.9, -0.09], [1635.9, -291.6, -0.09], [1636.3, -292.1, 0.048]] // prettier-ignore
+
+/** A convex piece of ground with a height at each corner. */
+function sloped(k: Kit, ring: Spot[], finish: string) {
+  const [first, ...rest] = ring.map(([x, z, y]): [number, number, number] => [x, y, z])
+  const turn =
+    (rest[0][0] - first[0]) * (rest[1][2] - first[2]) - (rest[0][2] - first[2]) * (rest[1][0] - first[0])
+  terrain(k, () => {
+    for (let i = 1; i < rest.length; i++)
+      if (turn > 0) k.tri(first, rest[i], rest[i - 1], finish)
+      else k.tri(first, rest[i - 1], rest[i], finish)
+  })
+}
+
 function* paint(k: Kit) {
+  for (const ring of [...strips, corner]) sloped(k, ring, 'pavement:#cbc5b9')
+  sloped(k, bank, 'grass:#78a556')
+  // Below the dropped ends of both footways at the same corner
+  pave(k, [[1637.2, -294.9], [1638.7, -295.3], [1639.7, -294.6], [1638.8, -293], [1637.4, -293.6]], -0.04, 'pavement:#cbc5b9') // prettier-ignore
+  yield
   for (const [a, b, out] of rows) {
     const long = Math.hypot(b[0] - a[0], b[1] - a[1])
     const [x, z] = [-(b[1] - a[1]) / long, (b[0] - a[0]) / long]

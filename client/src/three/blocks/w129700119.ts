@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import type { Kit } from '../kit'
+import { later, type Kit } from '../kit'
 import { foliage, leafyShrub } from '../plants'
 import { course, downpipe, ground, side, type Item } from '../regional/catharineParts'
 import { eavesBoard, onEdge, onFront, ridge as crest, stack, type Site } from '../regional/gwydirParts'
@@ -659,13 +659,8 @@ export default {
   view: [2019.4, 757.9, 2008.4, 750.2, 3.4],
   mass: (k, b) => {
     onFront(k, b, plan.edge, (s) => {
-      millRoad(k, s)
-      rossStreet(k, s)
-      lowRoom(k, s)
-      backs(k, s)
-      roofs(k, s)
-      gardens(k, s)
-      yard(k, s)
+      for (const part of [millRoad, rossStreet, lowRoom, backs, roofs, gardens, yard])
+        later(k, () => part(k, s))
     })
     return true
   },

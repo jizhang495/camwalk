@@ -160,6 +160,10 @@ function* paint(k: Kit) {
       stripe(k, [p, q], [0, length(p, q)], 0, { wide: 0.08, finish: yellow, y: -0.004 - t * 0.001 })
     }
   yield
+  // The lane beside St Giles Court is surfaced from wall to wall
+  pave(k, [[-239.5, -840.6], [-228.05, -850.3], [-228.05, -846.6], [-239.6, -837.8]], -0.04, 'asphalt:#c6c1b7') // prettier-ignore
+  pave(k, [[-236.7, -836.8], [-228.05, -843.6], [-228.05, -841], [-234.4, -835.4], [-233.8, -834.6], [-234.6, -833.7]], -0.04, 'asphalt:#c6c1b7') // prettier-ignore
+  yield
   // Car park of the church
   for (const v of bays) {
     const [a, b] = [churchPoint(34.6, v), churchPoint(39, v)]

@@ -373,10 +373,12 @@ export default {
       stack: 'far',
       homes: [['w169850240', 'L']],
     },
-    // No. 11, lower and later than its neighbours.
+    // No. 11, lower and later than its neighbours. The survey has it 0.9 m behind its outline, with
+    // open ground where the outline is widest at the back.
     {
       ...house,
       edge: [4, 6],
+      setBack: 0.9,
       depth: 5.6,
       main: [0, 9.8],
       eaves: 5.3,
@@ -385,7 +387,7 @@ export default {
       front: { eaves: 2.4, ridge: 3.2, roof: 'lean', garage: true },
       rear: false,
       stack: 'door',
-      add: [{ at: [0, 4.6, 5.6, 9.9], wing: 5.6 }],
+      add: [{ at: [0, 4.6, 5.6, 9.4], wing: 5.6 }],
       door: 5.4,
       porch: 'hood',
       lower: [[0.2, 2.4, 4]],

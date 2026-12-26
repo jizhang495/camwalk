@@ -1,9 +1,10 @@
 import { terrain, type Kit } from '../../kit'
 import type { Place } from '../placePainters'
 import { marksOn } from '../rossRoad'
+import { strip } from '../ruralParts'
 import { paintYard } from '../yardParts'
 import { kerbs } from './plans/narrowStreets'
-import { lines, signs, yard } from './plans/romseyMews'
+import { lines, signs, slabs, yard } from './plans/romseyMews'
 
 // Yellow lines and signs of Romsey Terrace, the parking at its end and the gardens round Romsey
 // Mews. The photographs are named in the plan.
@@ -18,6 +19,8 @@ function deadEnd(k: Kit) {
 }
 
 export default {
+  // One paving for the path and the strip before the doors, which cross at a small angle.
+  ribbon: (k, _f, _i, section) => strip(k, section, -section.half, section.half, slabs, -0.021),
   *paint(k) {
     const marks = marksOn(way, kerbs[way])
     terrain(k, () => {

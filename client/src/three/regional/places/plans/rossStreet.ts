@@ -57,9 +57,11 @@ const westRows: [s: number, kerb: number, back: number, paved?: number][] = [
   [141.2, 1.48, 3.3],
   [162, 1.62, 3.05],
   [163, 1.64, 3.7],
-  [178.4, 2.1, 3.7],
+  [172, 1.92, 3.7],
+  [178.4, 1.76, 3.7],
   // Before 137 to 147, which have small walled gardens.
-  [179.6, 1.7, 3.2],
+  [181.6, 1.73, 3.7],
+  [182, 1.73, 3.2],
   [201, 1.95, 3.36],
   [207, 2.95, 4.43],
   [end, 2.95, 4.43],
@@ -97,9 +99,7 @@ export const tree = { at: on(7.4, 2.1), h: 10.2, r: 3.7, girth: 0.2, clear: 2.7 
 export const bollards: Vec2[] = [on(4.7, 3.3), on(6, 1.6), on(7.2, -2.66)]
 const [a, b] = [on(9, 0), on(5, 0)]
 /** Cycles both ways, everything else north only. */
-export const signs: Sign[] = [
-  { at: on(6.3, 2.3), yaw: Math.atan2(b[0] - a[0], b[1] - a[1]), kind: 'cycles' },
-]
+export const signs: Sign[] = [{ at: on(6.3, 2.3), yaw: Math.atan2(b[0] - a[0], b[1] - a[1]), kind: 'cycles' }]
 /**
  * Fences between the back gardens of 113 to 135, which stand on the pavement. They begin behind the
  * rear wings and leave the paths to Thoday Street open. Their places follow the party lines, their

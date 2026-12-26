@@ -1,6 +1,6 @@
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
-import { absolute, rigid, type Kit } from '../kit'
+import { absolute, later, rigid, type Kit } from '../kit'
 import { homePlans, toWorld } from './homePlan'
 import { kerbPosts, type KerbPost } from './vergePlan'
 
@@ -24,7 +24,7 @@ export function paintPosts(k: Kit, id: string, index: number) {
     rigid(k, k.ground(x, z), () =>
       k.at(x, 0, z, post.yaw, () => (post.kind === 'pole' ? pole(k, i) : lamp(k, post)))
     )
-    if (post.kind === 'pole') absolute(k, () => wires(k, post))
+    if (post.kind === 'pole') absolute(k, () => later(k, () => wires(k, post)))
   })
 }
 
@@ -90,10 +90,12 @@ const head = ([x, z]: Vec2, [u, v]: Vec2): V => {
   const d = Math.hypot(u - x, v - z)
   return [x + ((u - x) / d) * 0.24, terrainHeight(x, z) + ring + 0.05, z + ((v - z) / d) * 0.24]
 }
-function wires(k: Kit, { way, at }: KerbPost) {
+function* wires(k: Kit, { way, at }: KerbPost) {
   // One to the eaves of each home on the street within reach, at its open corner.
   const [x, z] = at
-  for (const p of homePlans.near({ west: x - reach, east: x + reach, north: z - reach, south: z + reach })) {
+  const place = { west: x - reach, east: x + reach, north: z - reach, south: z + reach }
+  yield* homePlans.prepare(place)
+  for (const p of homePlans.near(place)) {
     if (p.way.id !== way) continue
     const home = toWorld(p.frame, [p.side > 0 ? p.wide - 0.3 : 0.3, -0.04])
     if (Math.hypot(home[0] - x, home[1] - z) > reach) continue

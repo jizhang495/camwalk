@@ -366,7 +366,7 @@ export default {
   view: [1947.5, 740.4, 1953.6, 735.4, 3.2],
   mass(k, b) {
     onFront(k, b, 5, (s) => {
-      slabs(k, s.width, 4.6, -2.2)
+      slabs(k, s.width, 3.3, -2.2)
       mill(k, s)
       thoday(k, s)
       back(k, s)

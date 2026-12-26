@@ -1,6 +1,7 @@
 import { bollards, lamp } from '../../warkworthPlan'
 import type { PlacePlan } from '../../places'
 import type { Edge } from '../../sturtonEdges'
+import { bend, type Corner } from '../../cornerPlan'
 import { plot } from '../../yardPlan'
 import { behind, facing, parkedRow, ruler, solids, type Offsets, type Thing } from '../../laidStreet'
 
@@ -13,22 +14,51 @@ export const kerbs: Record<typeof street, Record<-1 | 1, Edge>> = {
   [street]: {
     [-1]: [
       [0, 2.95, 4.43],
-      [70, 2.95, 4.43],
-      [72, 2.3, 3.7],
+      [69.9, 2.95, 4.43],
+      // to the wall of Warkworth House
+      [70, 2.3, 4.6],
+      [83.4, 2.3, 4.6],
+      [83.5, 2.3, 3.7],
       [140, 2.3, 3.7],
       [141.3, 2.95, 4.43],
       [174.2, 2.95, 4.43],
     ],
+    // to the walls of the areas before the terrace
     1: [
       [0, 2.95, 4.43],
+      [5.2, 2.95, 4.43],
+      [5.3, 2.95, 4.66],
+      [145, 2.95, 4.66],
+      [145.1, 2.95, 4.43],
       [174.2, 2.95, 4.43],
     ],
   },
 }
+/** The kerbs round both corners of Warkworth Terrace. */
+export const corners: Corner[] = [
+  {
+    kerb: bend([900.17, -21.6], [903.06, -19.69], [901.4, -17.38]),
+    back: [
+      [900.19, -18.26],
+      [900.3, -18.75],
+      [898.3, -20.24],
+      [898.12, -20.2],
+    ],
+    finish: 'asphalt:#aeaaa2',
+  },
+  {
+    kerb: bend([909.27, -14.79], [907.68, -15.85], [906.25, -13.87]),
+    back: [
+      [907.46, -13.01],
+      [908.03, -13.84],
+    ],
+    finish: 'asphalt:#aeaaa2',
+  },
+]
 export const mouths: Record<-1 | 1, [number, number][]> = {
   [-1]: [
     [0, 5],
-    [58.6, 70.4],
+    [58.6, 70],
     [136.5, 147.5],
     [168.8, 174.2],
   ],

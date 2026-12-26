@@ -3,6 +3,8 @@ import { beginBuild, build, disposeGroup, type Kit } from './kit'
 import { SignBudget, signVisibility } from './signFaces'
 import type { regionalDistricts } from './Region'
 import { districtBytes, DistrictReserve, spareBytes } from './districtReserve'
+import { progressiveTextures } from './textureDetail'
+import { releaseUploads } from './uploadedArrays'
 
 export type District = {
   paint: (kit: Kit) => void
@@ -145,9 +147,7 @@ export class DistrictStream {
     this.active.set(district, entry)
     const model = entry.model ?? this.recent.take(district)
     if (model) {
-      this.root.add(model)
-      entry.model = model
-      entry.signs = signVisibility(model)
+      this.show(entry, model)
     } else this.pending.add(entry)
     // Read the latest revision at build time. Several packs can finish
     // before the next frame, or before we even reach this tile.
@@ -205,10 +205,15 @@ export class DistrictStream {
       if (detail && detail.revision() < detail.packs.length) model.userData.fittedAt = performance.now()
       this.pending.delete(entry)
       if (entry.model) this.detach(entry.model)
-      this.root.add(model)
-      entry.model = model
-      entry.signs = signVisibility(model)
+      this.show(entry, model)
     }
+  }
+
+  private show(entry: Entry, model: Group) {
+    if (progressiveTextures) releaseUploads(model)
+    this.root.add(model)
+    entry.model = model
+    entry.signs = signVisibility(model)
   }
 
   // buildPending ranks the first shells along the sightline as well as
@@ -230,6 +235,18 @@ export class DistrictStream {
     this.clearLanding()
     this.recent.clear()
     this.release()
+  }
+
+  // The buffers of a lost context are gone, and with them the only copy of
+  // most streets. Paint those again once it returns, the nearest one first.
+  loseContext() {
+    if (progressiveTextures)
+      for (const entry of this.active.values()) {
+        if (entry.model) this.detach(entry.model)
+        entry.model = entry.signs = undefined
+        this.pending.add(entry)
+      }
+    this.clearRecent()
   }
 
   dispose() {

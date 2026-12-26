@@ -260,6 +260,14 @@ test('Garden walls, hedges and islands stay beyond the walk, so none needs a col
       pieces++
       for (const [x, y, z] of corners.slice(0, 3) as [number, number, number][]) beyond(x, y, z)
     }
+    // Glazing bars and other shapes which all streets share.
+    k.stamp = ({ attributes: { position } }, place) => {
+      pieces += position.count / 3
+      for (let i = 0; i < position.count; i++) {
+        const p = new Vector3().fromBufferAttribute(position, i).applyMatrix4(place)
+        beyond(p.x, p.y, p.z)
+      }
+    }
     // Corners of the turned box.
     k.box = (x, y, z, w, h, d, _finish, rx = 0, ry = 0, rz = 0) => {
       pieces++

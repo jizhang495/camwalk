@@ -37,7 +37,9 @@ export default {
     pave(k, strip(16, 18.6, 3.8, 6.1), 0.011, 'asphalt:#96928d')
     yield
     pave(k, [houseAt(0.3, 0), houseAt(11.7, 0), houseAt(11.7, 4.9), houseAt(3.9, 4.9), houseAt(0.3, 4.1)], -0.002, 'grass:#87a35d')
-    for (const u of [4.75, 7.01]) pave(k, [houseAt(u - 0.55, 0), houseAt(u + 0.55, 0), houseAt(u + 0.55, 6), houseAt(u - 0.55, 6)], 0.01, 'flags:#b5ab9d')
+    for (const [u, out] of [[4.75, 9.8], [7.01, 10.2]]) pave(k, [houseAt(u - 0.55, 0), houseAt(u + 0.55, 0), houseAt(u + 0.55, out), houseAt(u - 0.55, out)], 0.01, 'flags:#b5ab9d')
+    // The map gives the roundabout no pavement. Join those of the two arms along its kerb.
+    pave(k, [[2008.6, 221], [2008.3, 223.2], [2008.75, 225.4], [2006.95, 225.7], [2006.35, 223.3], [2006.65, 221.1]], -0.034, 'asphalt:#aaa6a0')
     yield
     yield* paintYard(k, forecourt)
     // Brick wall which falls towards the road.

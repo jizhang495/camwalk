@@ -2,6 +2,7 @@ import type { Vec2 } from '../../../geo'
 import { rigid, type Kit } from '../../kit'
 import { pave, sheet } from '../placeParts'
 import type { Place } from '../placePainters'
+import { pavementMargin } from '../pavementMargin'
 import { noWaiting, paintYard, stand, stripe } from '../yardParts'
 import { notice, yard } from './plans/pretoriaGardens'
 
@@ -94,6 +95,17 @@ function* paint(k: Kit) {
     ],
     -0.036,
     'asphalt:#a7a49e'
+  )
+  // The footway of Aylestone Road runs on to the garden wall of its corner.
+  pavementMargin(
+    k,
+    'w3994643',
+    -1,
+    [
+      [24.8, 6.65],
+      [42.8, 7.2],
+    ],
+    'asphalt:#aaa6a0'
   )
   yield
   // Short dashes and yellow lines towards the corner of Aylestone Road.

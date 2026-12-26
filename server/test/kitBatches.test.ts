@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as T from 'three'
 import { terrainHeight } from '@camwalk/shared'
-import { build, disposeGroup, Kit, terrain } from '../../client/src/three/kit'
+import { beginBuild, build, disposeGroup, Kit, later, rigid, terrain } from '../../client/src/three/kit'
 import { releaseSharedTextures } from '../../client/src/three/materials'
 import { beginTextureDetail } from '../../client/src/three/textureDetail'
 
@@ -478,4 +478,50 @@ test('Discarded imports release textures once across slots and meshes, preservin
   disposeGroup(root, 'imported')
   assert.deepEqual(disposed.sort(), ['color', 'details', 'geometry', 'glass', 'trim'])
   shared.dispose()
+})
+
+test('A streamed street leaves its trees to steps of their own, in their own places', () => {
+  const log: string[] = []
+  const box = (k: Kit, name: string, x: number) => {
+    log.push(name)
+    k.box(x, 1, 0, 1, 1, 1, '#777')
+  }
+  const street = function* (k: Kit) {
+    k.at(100, 2, 30, 0.6, () => {
+      later(k, function* () {
+        box(k, 'poles', 1)
+        yield
+        box(k, 'wires', 2)
+      })
+      rigid(k, 5, () =>
+        k.at(3, 0, 0, 0, () =>
+          later(k, () => {
+            box(k, 'tree', 3)
+            later(k, () => box(k, 'ivy', 4))
+          })
+        )
+      )
+      box(k, 'kerb', 5)
+    })
+    yield
+    box(k, 'homes', 6)
+  }
+  const places = (group: T.Group) => {
+    const [batch] = group.children as T.InstancedMesh[]
+    return Array.from({ length: batch.count }, (_, i) =>
+      [...batch.instanceMatrix.array.slice(i * 16, i * 16 + 16)].map((v) => v.toFixed(4)).join()
+    ).sort()
+  }
+  const whole = build((k) => {
+    for (const _ of street(k));
+  })
+  assert.equal(log.splice(0).join(), 'poles,wires,tree,ivy,kerb,homes')
+  const advance = beginBuild(street)
+  const each: string[] = []
+  let parts: T.Group | undefined
+  while (!(parts = advance(0))) each.push(log.splice(0).join('+'))
+  assert.deepEqual(each.filter(Boolean), ['kerb', 'poles', 'wires', 'tree', 'ivy', 'homes'])
+  assert.deepEqual(places(parts), places(whole))
+  disposeGroup(whole)
+  disposeGroup(parts)
 })

@@ -15,6 +15,7 @@ import {
   beside64,
   bollards,
   corner64,
+  court,
   fence,
   kerb,
   lamps,
@@ -265,6 +266,7 @@ function oneWay(k: Kit, [s, right]: (typeof plates)[number]) {
 
 /** Yard beside 6 with a tree cut back to a round head behind a low fence. */
 function sideYard(k: Kit) {
+  pave(k, court, -0.03, 'asphalt:#a5a29d')
   pave(k, yard, 0.012, 'asphalt:#a5a29d')
   const [x, z] = pollard,
     bark = '#6b6155'

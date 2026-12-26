@@ -172,7 +172,8 @@ export const hedges: { name: string; line: Vec2[]; depth: number; height: number
       [1033.4, -781.5],
       [1034.2, -797],
       [1035.6, -811],
-      [1036.5, -825.4],
+      // Up to the wall, so that nobody walks through its last leaves
+      [1036.5, -826],
     ],
     depth: 1.3,
     height: 2.3,

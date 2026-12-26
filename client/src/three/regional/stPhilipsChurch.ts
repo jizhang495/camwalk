@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import type { Kit } from '../kit'
+import { later, type Kit } from '../kit'
 import { buttress as stoneButtress, gable as coping, strip } from './barnabasChurch'
 import { coat, flat } from './homeFinish'
 import {
@@ -956,10 +956,6 @@ export function paintStPhilips(k: Kit) {
   inFront(k, church, () => {
     pave(k, [-6.4, 17], [-1.7, 4.6], paving)
     pave(k, [8, 17], [-15.4, -1.7], paving)
-    southGable(k)
-    aisles(k)
-    roofs(k)
-    centre(k)
-    spire(k)
+    for (const part of [southGable, aisles, roofs, centre, spire]) later(k, () => part(k))
   })
 }
