@@ -75,7 +75,7 @@ const north = {
   wall: grey,
   stackWall: grey,
   dentil: 'gault:#ab9c79',
-  yard: plot(13),
+  yard: plot(25),
 } satisfies Partial<HomeRow>
 const south = {
   ...common,
@@ -204,7 +204,7 @@ export default {
             door: 1.02,
             paint: '#8e2c33',
             potColour: '#c39a72',
-            bay: { ...bay(cream), wide: 2.7, at: 0.62, lights: 1, moulded: true },
+            bay: { ...bay(cream), wide: 2.7, at: 0.62, lights: 1, pier: 0.34, moulded: true },
             rear: [5.4, 6.4, 'shed'],
           },
         ],
@@ -269,6 +269,7 @@ export default {
       depth: 8.4,
       wall: warm,
       stackWall: warm,
+      yard: plot(24),
       homes: [
         [
           'w430376403',
@@ -317,6 +318,7 @@ export default {
       eaves: 5.9,
       ridge: 7.9,
       depth: 7.9,
+      yard: plot(24),
       reveals: white,
       bay: false,
       lower: [[0.64, 1.5, 2]],
@@ -360,7 +362,7 @@ export default {
           'R',
           {
             paint: '#e6dfe0',
-            bay: { ...bay(white, 'parapet', true), wide: 2.6, at: 0.6 },
+            bay: { ...bay(white, 'parapet', true), wide: 2.6, at: 0.6, lights: 1, pier: 0.32 },
             gardenWall: 'brick:#8a5f50',
             garden: 'privet',
             rear: [5.2, 6.3, 'shed'],
