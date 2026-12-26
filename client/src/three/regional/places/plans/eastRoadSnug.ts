@@ -27,15 +27,13 @@ export const gate: Vec2[] = [
 export const site: Vec2[] = [...hoarding.slice(0, -1), [1126.8, -183.1], [1137.5, -173], [1139.4, -170.6]]
 
 /** Metres along East Road from the mouth of Norfolk Street, then out from its cycle lane to the flats. */
-export const road = (t: number, o: number): Vec2 => [1155.4 + 0.654 * t + 0.757 * o, -148.5 - 0.757 * t + 0.654 * o]
+export const road = (t: number, o: number): Vec2 => [
+  1155.4 + 0.654 * t + 0.757 * o,
+  -148.5 - 0.757 * t + 0.654 * o,
+]
 /** Low wall with a railing round the grass, then the high wall on both sides of the steps. */
 export const rails: Vec2[][] = [
-  [
-    [1173.4, -118.6],
-    [1156.1, -124.4],
-    [1161.1, -147],
-    road(7.5, 3.95),
-  ],
+  [[1173.4, -118.6], [1156.1, -124.4], [1161.1, -147], road(7.5, 3.95)],
   [road(35, 3.2), road(56, 3.2)],
 ]
 export const walls: Vec2[][] = [
@@ -52,7 +50,10 @@ const kerb: Vec2[] = [
 export const bollards: Vec2[] = kerb.slice(1).flatMap((b, i) => {
   const a = kerb[i],
     n = Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 1.7)
-  return Array.from({ length: n }, (_, j): Vec2 => [a[0] + ((b[0] - a[0]) * j) / n, a[1] + ((b[1] - a[1]) * j) / n])
+  return Array.from(
+    { length: n },
+    (_, j): Vec2 => [a[0] + ((b[0] - a[0]) * j) / n, a[1] + ((b[1] - a[1]) * j) / n]
+  )
 })
 
 /** Pavement from the fronts of the pub, 169 and 168 and the boards to the mapped footway. */
@@ -129,13 +130,21 @@ export const verge: Vec2[] = [
   [1154.3, -124.4],
 ]
 /** Foot of the steps to the deck, from the gap in the wall. */
-export const apron: Vec2[] = [road(18.7, 4.7), road(20.7, 4.7), [1175.2, -164.9], [1176.8, -165.6], [1178.2, -157.5], [1178.4, -156.4], [1172.2, -155.6]]
+export const apron: Vec2[] = [
+  road(18.7, 4.7),
+  road(20.7, 4.7),
+  [1175.2, -164.9],
+  [1176.8, -165.6],
+  [1178.2, -157.5],
+  [1178.4, -156.4],
+  [1172.2, -155.6],
+]
 
 export default {
   bounds: [1093, -216, 1220, -117],
   // The mapped deck of the flats and its steps. Walkers stay on the ground beside them.
   ways: ['w135053161', 'w135070409'],
-  closed: ['w135053161'],
+  closed: ['w135053161', 'w135070409'],
   walls: [
     ['hoarding', hoarding, 0.12, 2.4],
     ['hoarding-rear', rear, 0.12, 2.4],

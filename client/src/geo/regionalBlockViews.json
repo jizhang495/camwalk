@@ -266,7 +266,7 @@
   {"id":"w12861748","name":"Centre for Mathematical Sciences","pos":[-1022,-672],"view":[-1048,-680],"pitch":0.1214,"aliases":["Department of Applied Mathematics and Theoretical Physics","Faculty of Mathematics","DAMTP","Pavilion A"],"connected":true},
   {"id":"w12861793","name":"Betty and Gordon Moore Library","pos":[-990,-664],"view":[-978,-684],"pitch":0.1831,"aliases":["Moore Library"],"connected":true},
   {"id":"w12861842","name":"Isaac Newton Institute for Mathematical Sciences","pos":[-1003,-600],"view":[-999,-613],"pitch":0.3075,"aliases":["Isaac Newton Institute","Newton Institute"],"connected":true},
-  {"id":"w1288738588","name":"13 St John’s Street","pos":[44.9,-465.6],"view":[52.4,-460.7],"pitch":0.3549,"aliases":[],"connected":true},
+  {"id":"w1288738588","name":"13 St John’s Street","pos":[48.9,-467.2],"view":[52.4,-460.7],"pitch":0.4226,"aliases":[],"connected":true},
   {"id":"w1288738593","name":"14 and 15 St John’s Street","pos":[49.8,-473.2],"view":[57.4,-467.1],"pitch":0.2911,"aliases":[],"connected":true},
   {"id":"w1288738594","name":"63 to 65 Bridge Street and 16 and 17 St John’s Street","pos":[73.2,-492.6],"view":[71.2,-481.1],"pitch":0.2451,"aliases":["Pocket Watch & Petticoats"],"connected":true},
   {"id":"w1288738597","name":"66 Bridge Street","pos":[87.6,-475.4],"view":[81.3,-470.8],"pitch":0.3125,"aliases":[],"connected":true,"partOf":"w1288738594"},

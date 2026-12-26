@@ -1057,6 +1057,42 @@ function grid() {
       [764.86, -149.76],
       [810.25, -124.36],
     ],
+    // The gap in the estate wall of the East Road flats, and on to the corner of the stair.
+    [
+      [1167.5, -164],
+      [1172.63, -159.54],
+      [1174.2, -158.6],
+    ],
+    [
+      [1176, -160.5],
+      [1177.45, -157.62],
+    ],
+    // Portugal Place, its path to the river past a garden wall and its short arm to the east.
+    [
+      [91.6, -637.3],
+      [63.84, -587.75],
+    ],
+    [
+      [90.6, -635.4],
+      [82.61, -639.96],
+      [68.62, -652.88],
+    ],
+    [
+      [97.7, -608.3],
+      [81.46, -618.55],
+    ],
+    // The path w147495439 between two houses at Mud Lane.
+    [
+      [836, -64.3],
+      [829.44, -69.73],
+      [808.01, -79.61],
+      [805.91, -80.79],
+    ],
+    // The recess between two blocks of Winstanley Court with a door at its end.
+    [
+      [1980.6, 0.2],
+      [1977.92, 6.3],
+    ],
   ] satisfies Vec2[][])
     stroke(line, 1, false, 'fitted')
   // The Westcott House courts are reached behind All Saints’ Church. The gap
