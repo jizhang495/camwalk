@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Clough Hall",
+      "address": "Newnham College, Sidgwick Avenue, Cambridge CB3 9DF",
+      "source": "https://britishlistedbuildings.co.uk/101186757-newnham-college-clough-hall-cambridge-newnham-ward",
+      "windows": "The garden front follows the Cambridge 2000 views of 18 June 2000 and 9 April 2011 and the college’s garden pages: two outer pavilions, the white oriel over the garden door, round lead dormers, the tile-hung link with its railed terrace, and the dining hall with two glazed bays and a cupola. The court front follows N Chadwick’s square view of 20 May 2017 and John Sutton’s view of 16 October 2018, with five wavy gables, three storeys of paired windows and a rubbed brick frontispiece. https://cambridge2000.com/cambridge2000/html/0006/P6181386.html https://cambridge2000.com/cambridge2000/html/2011/P40949477e.html https://newn.cam.ac.uk/about/gardens/tour-gardens https://www.geograph.org.uk/photo/5525358 https://www.geograph.org.uk/photo/6433908 https://www.geograph.org.uk/photo/6433909 https://www.geograph.org.uk/photo/5525355 https://www.geograph.org.uk/photo/4055397"
+    },
+    {
+      "name": "Clough Hall kitchens",
+      "address": "Newnham College, Sidgwick Avenue, Cambridge CB3 9DF",
+      "source": "https://cambridge2000.com/cambridge2000/html/2007/P61417674.html",
+      "windows": "R H Partnership, 2005–06. Two steep gables of orange brick with raised courses, a ribbon window under each and a zinc link between them, from the views of 14 June 2007, 20 May 2017 and 15 December 2026. https://www.geograph.org.uk/photo/5525361 https://www.geograph.org.uk/photo/8467382"
+    }
+  ],
+  "issues": [
+    "Basil Champneys. The list entry 1186757 dates the hall 1888 and the Victoria County History has it opened in that year. The college’s own page says built in 1886.",
+    "Ridges, eaves, flats and the places of the larger stacks follow the Environment Agency 1 m surface model, which shows the roofs about 2 m south of the mapped outline. The model keeps to the outline. Window sizes and heights are scaled from the photographs, about 10 percent either way.",
+    "No clear photograph was found of the south end and west face of the west wing, the court side and terrace side of the east wing, the west gable of the dining hall, the recessed links and low rooms beside the court front, and the small pier between the link and the hall. Their openings are estimates. The kitchen roofs away from the avenue, the rooflights and the plant are estimates too.",
+    "The avenue railings, posts, hedge, gate, paving and cycle stands follow the views of 2017 and 2018 in kind and height. Their line is fitted between the footway and the building. The borders, seats and path lights of the garden front are placed by eye."
+  ]
+}

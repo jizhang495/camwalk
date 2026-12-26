@@ -5,6 +5,7 @@ import { ashbySolids } from './ashbyPlan'
 import { belvoirBoatSolids } from './belvoirBoatsPlan'
 import { boathouseSolids } from './boathousePlan'
 import { castleEndSolids } from './castleEndPlan'
+import { cloughSolids } from './cloughPlan'
 import { courtSolids } from './chapelCourtLevels'
 import { defrevilleSolids } from './defrevillePlan'
 import { crippsSolids } from './crippsPlan'
@@ -100,6 +101,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // Merton House has a garden wall and a yard wall.
 // 73 Sedgwick Street, Jubilee Terrace and Cavendish Place have gates, garden walls and fences.
 // The Austin Robinson Building has a fence and a gate, a porch and shrubs.
+// Clough Hall has railings, a hedge, seats and cycle stands.
 export const regionalWalls = [
   ...Object.values(districtWalls).flat(),
   ...crippsSolids,
@@ -130,4 +132,5 @@ export const regionalWalls = [
   ...suezHomesSolids,
   ...economicsSolids,
   ...catharineSolids,
+  ...cloughSolids,
 ]
