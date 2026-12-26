@@ -249,7 +249,16 @@ export default {
     ],
     ['trunk', square(tree.at, 0.17), 4],
     // The bay window in the end wall of 66.
-    ['bay-66', [on(9.85, 9.95).at, on(9.42, 10.2).at, on(9.42, 12).at, on(9.85, 12.25).at], 3],
+    [
+      'bay-66',
+      [
+        [1968.39, 528.15],
+        [1968.46, 528.66],
+        [1970.14, 529.31],
+        [1970.53, 528.98],
+      ],
+      3,
+    ],
     ...[...bollards, sign].map((at, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => [
       'post-' + i,
       square(at, 0.09),

@@ -1,3 +1,4 @@
+import { shrubSolids } from '../../catharineFences'
 import type { PlacePlan } from '../../places'
 
 // Trees and shrubs in the back gardens between Sedgwick Street, Catharine Street and Thoday Street,
@@ -45,4 +46,5 @@ export default {
     [1921, 564.5, 6.2, 4.6],
     [1890, 650.5, 6.3, 4],
   ],
+  solids: shrubSolids(shrubs),
 } satisfies PlacePlan

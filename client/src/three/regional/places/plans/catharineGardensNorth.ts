@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../../../geo'
-import { fenceWalls, pairs } from '../../catharineFences'
+import { fenceWalls, pairs, shrubSolids } from '../../catharineFences'
 import type { PlacePlan } from '../../places'
 
 // Trees and shrubs in the back gardens between Sedgwick Street, Catharine Street and Thoday Street,
@@ -98,11 +98,9 @@ export const shrubs: [x: number, z: number, high: number][] = [
   [1936.9, 329.5, 2.1],
   [2003.2, 333, 2.6],
   [1992.3, 337.3, 2.6],
-  [1931.2, 341.2, 2.5],
   [1999.8, 341.4, 2.6],
   [2059.3, 343.7, 2.6],
   [1992.5, 347.4, 2.6],
-  [1928.5, 348.5, 2.6],
   [2055.4, 350.2, 2.6],
   [1990.2, 354, 1.3],
   [1925.2, 354.9, 2.6],
@@ -143,4 +141,5 @@ export default {
     [2008, 312, 8.2, 5.8],
   ],
   walls: fenceWalls([...fences, ...pairs(plots)]),
+  solids: shrubSolids(shrubs),
 } satisfies PlacePlan

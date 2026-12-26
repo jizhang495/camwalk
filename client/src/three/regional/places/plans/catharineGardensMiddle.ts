@@ -1,4 +1,4 @@
-import { fenceWalls, pairs } from '../../catharineFences'
+import { fenceWalls, pairs, shrubSolids } from '../../catharineFences'
 import type { PlacePlan } from '../../places'
 
 // Trees and shrubs in the back gardens between Sedgwick Street, Catharine Street and Thoday Street,
@@ -91,4 +91,5 @@ export default {
     [1948.5, 478, 6.8, 4.4],
   ],
   walls: fenceWalls(pairs(plots)),
+  solids: shrubSolids(shrubs),
 } satisfies PlacePlan
