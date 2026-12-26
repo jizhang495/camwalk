@@ -177,7 +177,7 @@ function bay(
       [w, w] as Vec2,
     ].sort((p, q) => p[0] - q[0])) {
       // prettier-ignore
-      if (l - from > 0.35) battlements(k, from, l, crown)
+      if (l - from > 0.35) battlements(k, Math.max(from, 0.012), Math.min(l, w - 0.012), crown)
       from = Math.max(from, r)
     }
     for (const x of pipes) downpipe(k, x, 8.2, -0.1)
