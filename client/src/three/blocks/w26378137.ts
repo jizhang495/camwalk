@@ -1,7 +1,7 @@
 import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
-import { parapet } from '../regional/economicsPlan'
+import { libraryDoor, parapet } from '../regional/economicsPlan'
 import {
   beam,
   black,
@@ -218,7 +218,7 @@ function garden(k: Kit, w: number, foot: number, floor: number) {
     })
     for (const s of [0, 1])
       k.at(x + s * 2.6, 0, s ? 0.42 : 0, s ? Math.PI / 2 : -Math.PI / 2, () =>
-        glazing(k, 0.06, plinth - 0.2, 0.03, 0.32, top - plinth - 0.15, [], [top - plinth - 0.55])
+        glazing(k, 0.06, plinth - 0.2, 0.045, 0.32, top - plinth - 0.15, [], [top - plinth - 0.55])
       )
   }
   // The hall of the library looks out to the garden as well.
@@ -231,7 +231,7 @@ function garden(k: Kit, w: number, foot: number, floor: number) {
 
 /** South side of the hall: the library doors, facing the covered space. */
 function library(k: Kit, w: number, foot: number, floor: number) {
-  const wide = 3.3,
+  const { wide, box, rail } = libraryDoor,
     l = w / 2 - wide / 2,
     r = l + wide,
     top = soffit + 0.15
@@ -256,24 +256,37 @@ function library(k: Kit, w: number, foot: number, floor: number) {
   }
   slab(k, 0.2, top - 0.02, 0.1, w - 0.4, 0.12, 0.16, black)
   // Blue box for returned books, and rails beside the doors.
-  slab(k, l - 1.75, floor - 0.05, 0.95, 0.85, 1.12, 0.6, 'enamel:#2458a6')
-  k.box(l - 1.325, floor + 1.17, 0.62, 0.86, 0.32, 0.5, 'enamel:#2458a6', 0.6)
+  const post = l - box.before
+  slab(k, post - box.w / 2, floor - 0.05, box.out, box.w, 1.12, box.d, 'enamel:#2458a6')
+  k.box(post, floor + 1.17, 0.62, 0.86, 0.32, 0.5, 'enamel:#2458a6', 0.6)
   for (const [i, text] of ['LIBRARY', 'BOOK RETURN'].entries())
-    k.sign(l - 1.325, floor + 0.93 - i * 0.12, 0.955, i ? 0.62 : 0.42, 0.11, text, '#2458a6', '#f2f4f6', 0, {
-      font: 'Arial, sans-serif',
-      weight: 700,
-      height: 0.8,
-      pixelsPerMetre: 500,
-    })
+    k.sign(
+      post,
+      floor + 0.93 - i * 0.12,
+      box.out + 0.005,
+      i ? 0.62 : 0.42,
+      0.11,
+      text,
+      '#2458a6',
+      '#f2f4f6',
+      0,
+      {
+        font: 'Arial, sans-serif',
+        weight: 700,
+        height: 0.8,
+        pixelsPerMetre: 500,
+      }
+    )
   // Beds of pebbles on both sides of the way in.
   for (const [x, end] of [
     [0.9, l - 0.12],
     [r + 0.12, w - 0.9],
   ])
     slab(k, x, floor - 0.06, 1.4, end - x, 0.072, 1.3, 'cobble:#cdc8bc')
-  for (const x of [l - 0.35, r + 0.35]) {
-    slab(k, x - 0.05, floor - 0.1, 1.45, 0.1, 1.1, 0.1, black)
-    for (const y of [0.45, 0.9]) slab(k, x - 0.03, floor + y, 1.4, 0.06, 0.06, 1.3, black)
+  for (const x of [l - rail.aside, r + rail.aside]) {
+    slab(k, x - 0.05, floor - 0.1, rail.out, 0.1, 1.1, 0.1, black)
+    for (const y of [0.45, 0.9])
+      slab(k, x - 0.03, floor + y, rail.out - 0.05, 0.06, 0.06, rail.out - 0.15, black)
   }
 }
 

@@ -109,12 +109,12 @@ function eastSide(k: Kit, w: number, foot: number, door: number) {
     [12.75, 21.35],
     [25.2, 29.9],
   ]
+  // North of the tower it ends level with the heads of the windows.
   let x = -0.035
   for (const [l, r] of [...strips, [36.2, 36.2]]) {
     beam(k, x, l - x, low, top)
     x = r
   }
-  beam(k, x, w - x, -10.15, top)
   for (const [l, r] of strips) {
     slab(k, l, sill, 0.012, r - l, top - sill, 0.05, dim)
     slab(k, l, sill - 0.05, 0.05, r - l, 0.05, 0.09, black)
@@ -138,7 +138,9 @@ function eastSide(k: Kit, w: number, foot: number, door: number) {
   // Stair tower with a glazed slot in its south flank. It stands forward of the
   // wall from the first floor up. Its lower end was hidden by a tree.
   const { from, to, out } = tower
-  k.box((from + to) / 2, level.soffit / 2, out / 2 - 0.05, to - from, -level.soffit, out + 0.1, brick)
+  // The concrete round its foot also forms the underside, so the brick ends just above that.
+  const underneath = level.soffit + 0.02
+  k.box((from + to) / 2, underneath / 2, out / 2 - 0.05, to - from, -underneath, out + 0.1, brick)
   slab(k, from - 0.02, -0.03, out + 0.03, to - from + 0.04, 0.07, out + 0.6, black)
   slab(k, from - 0.035, level.soffit, out + 0.035, to - from + 0.07, level.band - level.soffit, out, concrete)
   slab(k, from + 0.3, foot, 0.012, to - from - 0.6, level.soffit - foot, 0.05, shade)

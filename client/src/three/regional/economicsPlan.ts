@@ -4,7 +4,7 @@ import { region } from '../../geo/region'
 import { yawOf } from '../roadPlan'
 import type { OpenFloor } from './homePlan'
 import { plot, type Floor } from './placeFloors'
-import { frameAt, solidBox, solidLine, type Solid } from './solidSpans'
+import { frameAt, frameOf, solidBox, solidLine, type Solid } from './solidSpans'
 
 // Plan of the Austin Robinson Building, the long brick range on the west side of the
 // Sidgwick Site. The map cuts it into three outlines. The middle one stands on piers:
@@ -132,6 +132,19 @@ export const bushes: [from: number, to: number, out: number, high: number][] = [
   [36.6, 41.6, 1.2, 1.7],
 ]
 
+/** Doors of the library in the middle of the north side of the covered space, with what stands before them. */
+export const libraryDoor = {
+  wide: 3.3,
+  /** Box for returned books: its middle before the left edge of the doors, front, width and depth. */
+  box: { before: 1.325, out: 0.95, w: 0.85, d: 0.6 },
+  /** Rails square to the wall, beside both edges of the doors. */
+  rail: { aside: 0.35, out: 1.45 },
+}
+const [g, h] = points(north)
+/** Metres from the middle of the library doors, and out into the covered space. */
+export const atLibrary = g && h ? frameOf(g, h) : (): Vec2 => [0, 0]
+const { wide, box, rail } = libraryDoor
+
 export const economicsSolids: Solid[] = [
   ...fence.runs.flatMap((run, i) =>
     solidLine('economics-fence-' + i, [hall(run[0], fence.v), hall(run[1], fence.v)], 0.08, fence.high)
@@ -145,6 +158,10 @@ export const economicsSolids: Solid[] = [
     porch.to - porch.from,
     porch.out,
     porch.high
+  ),
+  solidBox('economics-books', atLibrary, -wide / 2 - box.before, box.out - box.d / 2, box.w, box.d, 1.35),
+  ...[-1, 1].map((s) =>
+    solidBox('economics-rail-' + s, atLibrary, s * (wide / 2 + rail.aside), rail.out / 2, 0.1, rail.out, 0.98)
   ),
   ...bushes.map(([l, r, out, high], i) =>
     solidBox('economics-bushes-' + i, terrace, (l + r) / 2, out / 2, r - l, out, high)

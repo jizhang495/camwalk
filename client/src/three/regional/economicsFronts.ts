@@ -59,7 +59,10 @@ export function slab(k: Kit, x: number, y: number, z: number, w: number, h: numb
   k.box(x + w / 2, y + h / 2, z - d / 2, w, h, d, tint)
 }
 
-/** A flat frame round a pane, with upright and level bars at the given places. */
+/**
+ * A flat frame round a pane, with upright and level bars at the given places. The pane
+ * lies 3 cm behind `z`, so on a solid box `z` has to be 0.04 or more.
+ */
 export function glazing(
   k: Kit,
   x: number,
@@ -137,7 +140,7 @@ export function oriel(
   }
   for (const s of [0, 1])
     k.at(x + s * w, 0, s ? out : 0, s ? Math.PI / 2 : -Math.PI / 2, () => {
-      glazing(k, 0.13, low, 0.03, out - 0.24, h, [], [h - 0.36], { bar: 0.07, pane: dim })
+      glazing(k, 0.13, low, 0.045, out - 0.24, h, [], [h - 0.36], { bar: 0.07, pane: dim })
       if (!rail) return
       for (let i = 1; i < 5; i++) slab(k, 0.13 + (i * (out - 0.24)) / 5, low, 0.05, 0.018, 0.95, 0.018, white)
     })
@@ -179,7 +182,7 @@ export function stack(k: Kit, x: number, w: number) {
     }
     for (const s of [0, 1])
       k.at(x + s * w, 0, s ? out : 0, s ? Math.PI / 2 : -Math.PI / 2, () =>
-        glazing(k, 0.1, low, 0.035, out - 0.2, h, [], [h - 0.4], { bar: 0.07, pane: dim })
+        glazing(k, 0.1, low, 0.045, out - 0.2, h, [], [h - 0.4], { bar: 0.07, pane: dim })
       )
   })
   slab(k, x + half - 0.03, foot, out + 0.03, 0.06, -foot - 0.05, 0.06, black)
@@ -303,7 +306,7 @@ export const coping = (k: Kit, w: number) => slab(k, -0.02, -0.03, 0.03, w + 0.0
 
 /** Double doors in a metal frame, from their left foot. */
 export function doors(k: Kit, x: number, y: number, z: number, w: number, h: number, leaves: number) {
-  slab(k, x, y, z - 0.03, w, h, 0.02, 'plateGlass:#c4d3d2')
+  slab(k, x, y, z - 0.028, w, h, 0.012, 'plateGlass:#c4d3d2')
   slab(k, x - 0.05, y + h, z + 0.02, w + 0.1, 0.06, 0.1, aluminium)
   for (const s of [-0.05, w]) slab(k, x + s, y, z + 0.02, 0.05, h, 0.1, aluminium)
   const leaf = w / leaves

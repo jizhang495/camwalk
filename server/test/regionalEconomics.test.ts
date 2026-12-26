@@ -5,12 +5,15 @@ import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
 import { cityCollision } from '../../client/src/three/CitySurface'
+import { Kit } from '../../client/src/three/kit'
 import { nearGround } from '../../client/src/three/nearGround'
 import {
+  atLibrary,
   deep,
   economicsSolids,
   fence,
   hall,
+  libraryDoor,
   middle,
   paving,
   pier,
@@ -65,8 +68,21 @@ test('Piers, fence and porch stop a walker', () => {
   for (const [u, v] of piers) assert.ok(!streetClear(...hall(u + pier / 2, v + pier / 2)), `pier ${u}`)
   for (const [from, to] of fence.runs) assert.ok(!streetClear(...hall((from + to) / 2, fence.v)))
   assert.ok(!streetClear(...terrace((porch.from + porch.to) / 2, porch.out / 2)))
+  // The box for returned books and the rails before the library doors.
+  const { wide, box, rail } = libraryDoor
+  assert.ok(!streetClear(...atLibrary(-wide / 2 - box.before, box.out - box.d / 2), 0))
+  for (const s of [-1, 1]) assert.ok(!streetClear(...atLibrary(s * (wide / 2 + rail.aside), rail.out / 2), 0))
   // The gateway itself, and the middle of the space, stay clear.
   for (const p of [hall(5.2, fence.v), hall(6, 5), hall(6, 0.3)]) assert.ok(streetClear(...p), p.join())
+})
+
+test('No part of the three ranges is turned inside out', async () => {
+  for (const id of ['w26378137', 'w132558143', 'w132558227']) {
+    const { default: model } = await import(`../../client/src/three/blocks/${id}.ts`),
+      k = new Kit()
+    k.box = (...args) => assert.ok(Math.min(...args.slice(3, 6).map(Number)) > 0, id + ': ' + args.join())
+    assert.ok(model.mass(k, region.buildings.find((b) => b.id === id)!))
+  }
 })
 
 test('The storeys above leave more than three metres of headroom', () => {

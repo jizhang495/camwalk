@@ -40,9 +40,11 @@ const detail: BuildingDetail = {
     const [sw, se, ne, nw] = site.points
     const lift = parapet - foundationLevel(site)
     const soffit = level.soffit
+    // The beams show their undersides over the open ground, so the brick starts inside them.
+    const bricks = soffit + 0.02
     // The upper storeys. The bays leave a strip of brick beside the south part.
     wall(k, site, se, ne, (w) => {
-      slab(k, 0, soffit, 0, w, -soffit, 0.2, brick)
+      slab(k, 0, bricks, 0, w, -bricks, 0.2, brick)
       coping(k, w)
       windows(k, [[0.3, 'wide']], level.third)
       windows(k, [[0.9, 'slim']], level.second, 1)
@@ -51,7 +53,7 @@ const detail: BuildingDetail = {
       beam(k, 0, w, soffit, level.band)
     })
     wall(k, site, nw, sw, (w) => {
-      slab(k, 0, soffit, 0, w, -soffit, 0.2, brick)
+      slab(k, 0, bricks, 0, w, -bricks, 0.2, brick)
       coping(k, w)
       windows(k, [[w - 1.8, 'wide']], level.third)
       windows(k, [[w - 1.8, 'wide']], level.second, 1)

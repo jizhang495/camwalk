@@ -195,6 +195,7 @@ export const parkHedge: [Vec2, Vec2] = [
   [-608.4, 382.6],
   [-609.7, 367.2],
 ]
+/** Cycle stands beside Little Hall, first and last. */
 export const littleHoops: [Vec2, Vec2] = [
   [72.35, 76.7],
   [72.35, 79.55],
@@ -233,6 +234,15 @@ export const sidgwickHallSolids: Solid[] = [
   ...cones.map((p, i) => solidPost('halls-bollard-' + i, at(p), 0.42, 0.72, hallTurn)),
   ...line('step-rail', [stepRail.u, stepRail.head], [stepRail.u, stepRail.foot], 0.06, 0.95),
   ...cars.map(([u, v], i) => solidBox('halls-car-' + i, hallPlan, u, v, 4.5, 1.78, 1.45)),
+  solidBox(
+    'halls-hoops',
+    hallPlan,
+    littleHoops[0][0],
+    (littleHoops[0][1] + littleHoops[1][1]) / 2,
+    1.7,
+    littleHoops[1][1] - littleHoops[0][1] + 0.5,
+    1
+  ),
   ...parkTrees.map((p, i) => solidPost('halls-tree-' + i, at(p), 0.2, 2, hallTurn)),
   solidPost('halls-evergreen', at(evergreen), 0.5, 2, hallTurn),
   ...solidLine('halls-hedge', parkHedge, 0.95, 1.85),

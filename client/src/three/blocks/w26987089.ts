@@ -47,14 +47,16 @@ type Span = [kind: Piece, wide: number]
 
 /** A recessed window with a dark head and a pale screen across its foot. */
 function light(k: Kit, x: number, y: number, w: number, h: number, screen: number) {
-  const o = hole(x, y, w, h),
-    deep = 0.24
-  lining(k, o, deep, [frame, frame, shade, frame])
+  const deep = 0.24,
+    // White fins and bands end at the opening, so the dark lining stands clear of them.
+    clear = 0.012
+  lining(k, hole(x + clear, y + clear, w - 2 * clear, h - 2 * clear), deep, [frame, frame, shade, frame])
   pane(k, x, y, -deep, w, h, glass)
   if (screen) pane(k, x + 0.05, y + 0.1, -deep + 0.012, w - 0.1, screen, veil)
   k.box(x + w / 2, y + 0.05, -deep + 0.03, w, 0.1, 0.06, frame)
   k.box(x + w / 2, y + h - 0.13, -deep + 0.03, w, 0.26, 0.06, shade)
-  for (const s of [0.025, w - 0.025]) k.box(x + s, y + h / 2, -deep + 0.03, 0.05, h, 0.06, frame)
+  for (const s of [0.025, w - 0.025])
+    k.box(x + s, y + (h - 0.26) / 2, -deep + 0.03, 0.05, h - 0.26, 0.06, frame)
 }
 
 /** A leaf of dark slats in a frame, from its hinge, turned out of the wall by `turn`. */
@@ -455,11 +457,13 @@ function box(k: Kit) {
   cover(k, ring, high + 0.02, 'matte:#77797a')
   // Dark metal ceiling with small lamps.
   const under = 'enamel:#54555b'
-  quad(k, [west, s, 0], [0, s, 0], [0, s, south], [west, s, south], under)
+  // A centimetre below the white bands, whose undersides end at the same height.
+  const ceiling = s - 0.012
+  quad(k, [west, ceiling, 0], [0, ceiling, 0], [0, ceiling, south], [west, ceiling, south], under)
   for (const x of [-8.2, -6.1, -4, -1.9])
     for (const z of [0.95, 2.9, 4.7, 6.4]) {
-      k.cyl(x, s - 0.006, z, 0.13, 0.13, 0.014, steel, 12)
-      k.cyl(x, s - 0.014, z, 0.095, 0.095, 0.006, '!#ffe9bd', 12)
+      k.cyl(x, ceiling - 0.006, z, 0.13, 0.13, 0.014, steel, 12)
+      k.cyl(x, ceiling - 0.014, z, 0.095, 0.095, 0.006, '!#ffe9bd', 12)
     }
 }
 

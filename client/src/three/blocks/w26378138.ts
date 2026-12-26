@@ -2,7 +2,7 @@ import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 import { lawGrounds } from '../regional/lawGrounds'
-import { lawColumn, lawOrigin, lawTurn } from '../regional/lawPlan'
+import { lawColumn, lawDrum, lawOrigin, lawTurn } from '../regional/lawPlan'
 import { louvre, pane, quad, type Point } from '../regional/sidgwickFronts'
 import type { BuildingDetail } from './types'
 
@@ -224,7 +224,7 @@ function westWall(k: Kit, p: Plan) {
           if (column.length && x > column[0] && x < column[1]) return post
           if (x > core[0] && x < core[1] && y < 10.45) return 'glass:#9dbbad'
           if (from + x < 28.4 && floors.some(([a, b]) => y > a && y < b)) return inner
-          return glass[(i * 5 + Math.floor(y / 2.1) * 3) % 3]
+          return glass[(i * 5 + Math.floor(y / 2.1)) % 3]
         },
         { x: [...column, ...core], y: [...floors.flat(), 10.45] }
       )
@@ -495,7 +495,7 @@ function milkyWall(k: Kit, w: number, l: number, r: number, bays: number, strips
 
 /** Steel drum of the revolving door. Two curved leaves meet in front. */
 function revolvingDoor(k: Kit, x: number, z: number) {
-  const r = 0.98
+  const r = lawDrum.r
   k.at(x, 0, z, 0, () => {
     k.cyl(0, 0.03, 0, r + 0.02, r + 0.02, 0.2, 'metal:#8d9393', 32)
     k.cyl(0, 1.08, 0, r - 0.05, r - 0.05, 1.98, 'glass:#33464a', 32)
@@ -542,7 +542,7 @@ function entrance(k: Kit, p: Plan) {
       [3.45, w],
     ])
       k.box((a + b) / 2, 0, 0.02, b - a, 0.66, 0.18, kerb)
-    revolvingDoor(k, 2.48, 0.32)
+    revolvingDoor(k, lawDrum.along, lawDrum.out)
     // Lettering of 2018 on the corner pane.
     const style = {
       font: 'Arial,Helvetica,sans-serif',
