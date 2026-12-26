@@ -662,7 +662,7 @@ export function oldVicarage(k: Kit, site: Feature) {
     )
     const navy = '#27408c'
     shopfront(k, {
-      span: [0.02, split - 0.02],
+      span: [0.02, split - 0.003],
       floor,
       foot: f,
       head: 2.5,
@@ -686,9 +686,9 @@ export function oldVicarage(k: Kit, site: Feature) {
     })
     k.box(split / 2, 2.62, 0.16, split - 0.1, 0.2, 0.06, '#c22c33')
     // Hanging board, seen along the pavement from both sides.
-    k.box(0.12, 3.2, 0.42, 0.07, 0.78, 0.8, '#eceae4')
+    k.box(0.12, 3.2, 0.68, 0.07, 0.78, 0.8, '#eceae4')
     for (const s of [-1, 1])
-      k.sign(0.12 + s * 0.041, 3.2, 0.42, 0.76, 0.5, 'POST OFFICE', '#c1272f', '#f6f4ee', (s * Math.PI) / 2, {
+      k.sign(0.12 + s * 0.041, 3.2, 0.68, 0.76, 0.5, 'POST OFFICE', '#c1272f', '#f6f4ee', (s * Math.PI) / 2, {
         font: 'Arial,Helvetica,sans-serif',
         weight: 700,
         height: 0.24,
@@ -738,7 +738,7 @@ export function oldVicarage(k: Kit, site: Feature) {
     )
     const step = pavement(k, vicarage, 8)
     shopfront(k, {
-      span: [split + 0.02, east - 0.015],
+      span: [split + 0.003, east - 0.015],
       floor: step,
       foot: f,
       head: 2.86,

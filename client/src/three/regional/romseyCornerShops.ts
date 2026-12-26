@@ -392,7 +392,7 @@ function fronts(k: Kit) {
     weight: 500,
     height: 0.78,
   })
-  k.cyl(at(4) + 0.3, 3.02, 0.15, 0.13, 0.13, 0.02, '#c0303a', 14, 0)
+  k.ball(at(4) + 0.3, 3.02, 0.15, 0.13, 0.13, 0.02, '#c0303a')
   shopfront(k, {
     span: [at(5), at(6) - 0.015],
     floor: base(5),
