@@ -659,7 +659,7 @@ function courtFront(k: Kit, a: Vec2, b: Vec2, foot: (a: Vec2, b: Vec2) => number
           )
         }
         const rear = -(shoulder - eaves) / slope
-        for (const s of sides) k.box(s * (half - 0.05), 9.18, rear / 2, 0.1, 1.54, -rear, brick)
+        for (const s of sides) k.box(s * (half - 0.05), 9.18, rear / 2 - 0.004, 0.1, 1.54, -rear - 0.008, brick)
         const peak = shoulder + (round ? 0.78 : 0.72)
         const deep = -(peak - eaves) / slope - 0.1
         for (let j = 1; j < head.length; j++) {

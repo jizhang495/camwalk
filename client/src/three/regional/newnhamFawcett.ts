@@ -198,7 +198,7 @@ function range(
     else casement(k, c, light, ground[0], ground[1], -0.07)
     casement(k, c, light, first[0], first[1], -0.07)
     for (const [low, high] of [ground, first]) {
-      k.box(c, high + 0.055, -0.05, 0.11, light + 0.04, 0.108, moulding, 0, 0, Math.PI / 2)
+      k.box(c, high + 0.047, -0.05, 0.11, light + 0.04, 0.108, moulding, 0, 0, Math.PI / 2)
       if (low > 0.5) k.box(c, low - 0.03, 0.0, light + 0.05, 0.06, 0.1, '#6d5a50')
     }
     dormer(k, c, true)

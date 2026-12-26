@@ -236,7 +236,7 @@ const model: BuildingDetail = {
       ]) {
         const holes = glazed.filter((o) => o.x > l && o.x < r).map((o) => ({ ...o, x: o.x - l }))
         wall(k, [l, 0], [r, 0], [foot, 4.2], brick, { holes, lining: '#a7b0b2' })
-        k.box((l + r) / 2, (foot + 0.9) / 2, 0.03, r - l, 0.9 - foot, 0.1, stone)
+        k.box((l + r) / 2, (foot + 0.9) / 2, 0.041, r - l, 0.9 - foot, 0.078, stone)
       }
       glazed.forEach((o, i) => {
         if (i === 2) {
@@ -246,7 +246,7 @@ const model: BuildingDetail = {
           cash(k, o.x)
         } else shopWindow(k, o, i)
       })
-      k.box((bay + end) / 2, 3.81, 0.03, end - bay, 0.78, 0.1, stone)
+      k.box((bay + end) / 2, 3.81, 0.041, end - bay, 0.78, 0.078, stone)
       k.box((bay + end) / 2, 4.25, 0.09, end - bay, 0.12, 0.24, worn)
       for (const u of [3.75, 9.72, 15.35, 18.03, 27.87, 30.55, 36.17, 41.95])
         k.box(u, 3.81, 0.05, u === 18.03 || u === 27.87 ? 1.1 : 0.98, 0.78, 0.1, worn)

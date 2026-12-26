@@ -158,7 +158,7 @@ function arcade(k: Kit) {
   // The covered walk behind: flags, a lime-washed wall and two stairs.
   const inside = '#fbf0d8',
     dim = '#5b5145'
-  k.box(0, -0.02, (face + back) / 2, centre * 2, 0.14, face - back, 'flags:#cbbd9f')
+  k.box(0, -0.02, (face - 0.01 + back) / 2, centre * 2, 0.14, face - 0.01 - back, 'flags:#cbbd9f')
   k.box(0, 3.42, (wallBack + back) / 2, centre * 2, 0.1, wallBack - back, inside)
   const doors = [-6.55, 6.55]
   plate(
@@ -320,7 +320,7 @@ function centreFront(k: Kit, base: number) {
   }
   k.box(0, 3.42, face + 0.05, 2.95, 0.06, 0.16, dress)
   k.box(0, 3.63, face + 0.07, 2.95, 0.34, 0.16, '#17191c')
-  k.sign(0, 3.63, face + 0.152, 2.9, 0.3, 'BIBLIOTHECA . PEPYSIANA . 1724', '#17191c', '#d9bb74', 0, {
+  k.sign(0, 3.63, face + 0.158, 2.9, 0.3, 'BIBLIOTHECA . PEPYSIANA . 1724', '#17191c', '#d9bb74', 0, {
     font: 'Georgia,serif',
     weight: 500,
     height: 0.66,
@@ -460,7 +460,7 @@ const model: BuildingDetail = {
         quoins(k, r, -1, 3.75, hip - 0.55, ketton, 0.04)
         const w = r - l
         k.box(mid, (0.42 + front) / 2, 0.03, w + 0.1, 0.42 - front, 0.12, weathered)
-        k.box(mid, 0.45, 0.02, w + 0.06, 0.08, 0.14, dress)
+        k.box(mid, 0.45, 0.03, w + 0.06, 0.08, 0.14, dress)
         k.box(mid, 3.5, 0.03, w + 0.06, 0.1, 0.12, dress)
         k.box(mid, 3.6, 0.06, w + 0.12, 0.09, 0.2, dress)
         k.box(mid, 3.66, 0.07, w + 0.14, 0.03, 0.24, lead)
@@ -700,7 +700,7 @@ function eavesCove(k: Kit, w: number, level: number) {
   k.box(0, level - 0.5, 0.04, w + 0.06, 0.09, 0.12, cove)
   k.box(0, level - 0.27, 0.13, w + 0.12, 0.47, 0.1, cove, 0.52)
   k.box(0, level - 0.03, 0.18, w + 0.4, 0.11, 0.36, cove)
-  k.box(0, level + 0.035, 0.31, w + 0.46, 0.07, 0.1, 'metal:#54524d')
+  k.box(0, level + 0.035, 0.32, w + 0.46, 0.07, 0.1, 'metal:#54524d')
 }
 
 function brickDormer(k: Kit, d: Dormer, window: Lights, red: string) {

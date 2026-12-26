@@ -41,7 +41,7 @@ export default {
             apertures.push(pane)
             const { l, r } = pane
             quad(k, l, r, low, high, -0.15, 'glass:#3c505b')
-            k.box(x, low - 0.04, 0, width + 0.12, 0.08, 0.4, metal)
+            k.box(x, low - 0.03, 0, width + 0.12, 0.08, 0.4, metal)
             for (const u of [l + 0.035, r - 0.035, r - width * 0.27])
               k.box(u, (low + high) / 2, -0.087, 0.071, high - low, 0.12, metal)
             if (!court) {

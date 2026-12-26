@@ -485,7 +485,7 @@ function garden(k: Kit, w: number, head: Height, ground: (x: number) => number) 
   }
   for (const y of [2.792, 6.683, 10.637, 13.902]) k.box(x, y, 0.111, r - l, 0.094, 0.126, mullion)
   k.box(x, 3.329, 0.683, r - l, 0.468, 1.424, charcoal)
-  panel(k, x, 3.078, 1.396, r - l, 0.081, zinc)
+  panel(k, x, 3.078, 1.404, r - l, 0.081, zinc)
   // Glass guard along the open gallery above the lower-ground windows.
   k.box(x, 4.027, 1.211, r - l, 1.054, 0.021, 'plateGlass:#aab7b5')
   k.box(x, 4.593, 1.212, r - l, 0.063, 0.061, '#9b714e')

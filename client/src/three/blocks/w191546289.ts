@@ -212,7 +212,7 @@ function arms(k: Kit) {
     k.ball(0, 6.16, 0.04, 0.15, 0.16, 0.14, pale)
     k.box(0, 6.4, 0.04, 0.34, 0.16, 0.16, pale)
     for (const u of [-0.13, 0, 0.13]) k.box(u, 6.54, 0.04, 0.08, 0.18, 0.12, pale)
-    k.box(0, 5.22, 0.02, 1.5, 0.16, 0.26, pale)
+    k.box(0, 5.22, 0.03, 1.5, 0.16, 0.26, pale)
   })
 }
 
@@ -467,7 +467,7 @@ function front(k: Kit) {
   for (const s of [-1, 1])
     for (const x of [4.7, 9.74]) {
       k.box(s * x, 5.52, 0.09, 3.9, 0.17, 0.22, light)
-      for (const u of [-1.86, 0, 1.86]) k.box(s * x + u, 7.72, 0.03, 0.3, 4.2, 0.06, stone)
+      for (const u of [-1.86, 0, 1.86]) k.box(s * x + u, 7.72, 0.025, 0.284, 4.2, 0.05, stone)
     }
   for (const [a, b] of [
     [-half, -8.06],

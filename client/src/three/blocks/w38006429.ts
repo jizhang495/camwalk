@@ -180,9 +180,9 @@ function endWall(k: Kit, w: number, side: 1 | -1, foot: number) {
     [1, 11.2, 13.75],
     [2, 13.75, top],
   ]) {
-    const a = x(n * step),
+    const a = x(n * step + 0.01),
       b = x(n * step + 0.42)
-    k.box((a + b) / 2, (y0 + y1) / 2, -0.07, 0.42, y1 - y0, 0.14, zinc)
+    k.box((a + b) / 2, (y0 + y1) / 2, -0.075, 0.41, y1 - y0, 0.13, zinc)
   }
   const reachX = w - 0.4 - 2 * step
   k.box((-side * (w - reachX)) / 2, 19.6, -0.12, reachX + 0.1, 0.11, 0.42, coping)
@@ -352,9 +352,9 @@ function prism(k: Kit, a: Vec2, b: Vec2, back: Vec2, notch: Vec2, foot: number, 
     southern ? b[0] : a[0],
     (roofWalk + eaves) / 2,
     southern ? b[1] : a[1],
-    0.18,
+    0.2,
     eaves - roofWalk,
-    0.18,
+    0.2,
     white
   )
   // The flank faces the head of the outside stairs. Its white door is ajar
@@ -695,7 +695,7 @@ function gable(
     k.box(X(u), (foot + y(u)) / 2, 0.03, 0.09, y(u) - foot, 0.12, bar)
   for (const h of [0.08, 2.16]) k.box((X(high) + X(lowU)) / 2, h, 0.03, high - lowU, 0.09, 0.12, bar)
   beam(k, [X(0.05), y(0.05), 0.03], [X(high), y(high), 0.03], 0.18, 0.14, bar)
-  if (side > 0) k.box(X(0.16), (foot + eave) / 2, 0.02, 0.32, eave - foot, 0.14, 'matte:#aaa79d')
+  if (side > 0) k.box(X(0.16), (foot + eave) / 2, 0.02, 0.32, eave - foot, 0.16, 'matte:#aaa79d')
 }
 
 function podium(k: Kit, plan: Vec2[], foot: (a: Vec2, b: Vec2) => number) {
@@ -757,8 +757,8 @@ function podium(k: Kit, plan: Vec2[], foot: (a: Vec2, b: Vec2) => number) {
   }
   face(k, [turnU, turnV], [stairU, turnV], (w) => sheet(k, -w / 2, w / 2, n, deck - 0.1, 0, brick))
   face(k, [turnU, stairV], [turnU, turnV], (w) => sheet(k, -w / 2, w / 2, n, deck - 0.1, 0, brick))
-  face(k, [stairU, turnV], [stairU, edge - 0.05], (w) => sheet(k, -w / 2, w / 2, n, deck, 0, brick))
-  face(k, [31, stairV], [turnU, stairV], (w) => sheet(k, -w / 2, w / 2, n, deck, 0, brick))
+  face(k, [stairU, turnV], [stairU, edge - 0.05], (w) => sheet(k, -w / 2, w / 2, n, deck - 0.1, 0, brick))
+  face(k, [31, stairV], [turnU, stairV], (w) => sheet(k, -w / 2, w / 2, n, deck - 0.1, 0, brick))
 
   // Ramp from the north. The outline carries its low outer wall.
   const w0 = foot(plan[8], plan[9])
@@ -781,7 +781,7 @@ function podium(k: Kit, plan: Vec2[], foot: (a: Vec2, b: Vec2) => number) {
   // Its north end stands just behind the plane of the north face, which
   // laps over it. A gap here would show daylight through the podium.
   const end = line(ramp)[1] + 0.02
-  k.box(ramp + 0.14, (2.6 + n) / 2, (head + end) / 2, 0.28, 2.6 - n, head - end, brick)
+  k.box(ramp + 0.135, (2.6 + n) / 2, (head + end) / 2, 0.29, 2.6 - n, head - end, brick)
   k.box(ramp + 0.14, 2.67, (head - 19.8) / 2, 0.44, 0.15, 19.9 + head, coping)
 
   const lift = deck + 0.11

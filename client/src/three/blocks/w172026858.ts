@@ -57,6 +57,8 @@ const ranges: Range[] = [
     front: gable,
     right: both('m.m'),
     left: both('.n'),
+    // It stands out past the end of the long range behind it.
+    back: [],
   },
   // South wing on Bateman Street, and north wing behind the car park
   { at: [0, 9.3, 8.8, 36.3], along: 'v', eaves: 7.6, ridge: 10.6, front: [], back: gable, right: both('...mmmm'), left: both('mmmnmmm') }, // prettier-ignore

@@ -45,10 +45,10 @@ const model: BuildingDetail = {
         }),
       })
       // The inset on the east return leaves room for the rear block.
-      part(k, { at: [0, stair, 4, turn], top: 9.4, wall: court, roof: false, right: false, left: false })
+      part(k, { at: [0, stair, 4, turn], top: 9.2, wall: court, roof: false, right: false, left: false })
       part(k, {
         at: [notch, stair, turn, rear],
-        top: 9.4,
+        top: 9.2,
         wall: court,
         roof: false,
         front: false,

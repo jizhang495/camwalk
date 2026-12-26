@@ -239,8 +239,8 @@ function mainStair(k: Kit) {
   quad(k, [w, 0, back], [w, 0, 0], [w, h, 0], [w, h, back], '#a7a49b')
   for (let i = 0; i <= 2; i++) {
     const y = i * storey - 0.35
-    if (i) k.box(w / 2, y, -1.5, w, 0.26, 2.4, '#c7c4bc')
-    else k.box(w / 2, 0.02, -1.4, w, 0.04, 2.6, '#8d8a83')
+    if (i) k.box(w / 2, y, -1.49, w - 0.016, 0.26, 2.38, '#c7c4bc')
+    else k.box(w / 2, 0.02, -1.39, w - 0.016, 0.04, 2.58, '#8d8a83')
     // Two flights fold back at a half landing on the south side.
     for (const s of [0, 1]) {
       const a = y + 0.13 + (s ? storey / 2 : 0),
@@ -253,7 +253,7 @@ function mainStair(k: Kit) {
       k.box(2.75, a + rise / 2 + 0.95, z + 0.5, Math.hypot(run, rise), 0.06, 0.04, '#7c807f', 0, 0, slope)
       k.box(2.75, a + rise / 2 + 0.5, z + 0.5, Math.hypot(run, rise), 0.03, 0.03, '#7c807f', 0, 0, slope)
     }
-    if (i < 2) k.box(0.65, y + 0.13 + storey / 2, -1.35, 1.3, 0.2, 2.5, '#cfccc4')
+    if (i < 2) k.box(0.654, y + 0.13 + storey / 2, -1.35, 1.292, 0.2, 2.5, '#cfccc4')
   }
   k.box(w / 2, h / 2, -0.12, w, h, 0.012, 'plateGlass:#a9bcc4')
   for (const x of [0.03, 0.66, 2.1, 3.62, 4.38, w - 0.03]) k.box(x, h / 2, -0.07, 0.06, h, 0.1, pale)
@@ -602,7 +602,16 @@ const model: BuildingDetail = {
           const posts: number[] = []
           for (let x = 0.8; x < span - 0.4; x += posts.length % 2 ? 1.52 : 0.8) posts.push(x)
           lining(k, hole(0, 0, span, h), 0.3, [silver, silver, 'matte:#8f908c', silver])
-          screen(k, hole(0, 0, span, h), -0.27, posts, [2.66 + floor - low], pale, glass, 0.08)
+          screen(
+            k,
+            hole(0.006, 0.006, span - 0.012, h - 0.012),
+            -0.27,
+            posts,
+            [2.66 + floor - low],
+            pale,
+            glass,
+            0.08
+          )
         }),
         cut(w - 0.75 - wide, sill(1), wide, tall, (k) => {
           reveal(k, wide, tall)
@@ -624,7 +633,7 @@ const model: BuildingDetail = {
         [
           cut(0, low, 1.45, h, (k) => {
             lining(k, hole(0, 0, 1.45, h), 0.3, [silver, clay, 'matte:#8f908c', silver])
-            screen(k, hole(0, 0, 1.45, h), -0.27, [], [2.66 + floor - low], pale, glass, 0.08)
+            screen(k, hole(0.006, 0.006, 1.438, h - 0.012), -0.27, [], [2.66 + floor - low], pale, glass, 0.08)
           }),
           cut(w - 1.62, sill(1), 1.5, tall - 2 * plank, plain(1.5, tall - 2 * plank, [0.75])),
         ],
@@ -637,7 +646,7 @@ const model: BuildingDetail = {
     cover(k, [p[4], p[5], p[6], south], lid, roofing)
     // Rooflight along the north wall, over the double-height reading tables.
     front(k, p[4], p[5], (w) => {
-      k.box(w / 2, lid + 0.1, -1.0, w - 1.2, 0.2, 1.15, silver)
+      k.box(w / 2, lid + 0.105, -1.0, w - 1.2, 0.19, 1.15, silver)
       k.box(w / 2, lid + 0.215, -1.0, w - 1.3, 0.03, 1.03, 'glass:#8ba0a6')
     })
 

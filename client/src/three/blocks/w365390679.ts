@@ -26,13 +26,15 @@ export default {
     volume(
       k,
       site,
-      [p[1], p[2], p[3], nw],
+      [p[1], p[2], p[3], nw, p[0]],
       5.2,
       [
         { rows: [wide(4)] },
         { rows: [wide(2)] },
         { rows: [{ ...wide(3), at: [2, 8] }], paint: (w) => hallDoor(k, w / 2, 0.1, 1.6, 2.2, white) },
+        // The lower corner stands against the first part of this side only.
         2.6,
+        {},
       ],
       skin
     )

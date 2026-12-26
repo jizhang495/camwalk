@@ -192,7 +192,7 @@ function carWash(k: Kit) {
   k.box(l + 0.2, 1.55, f - 0.1, 0.4, 4.9, 0.2, brick)
   k.box(pier + 0.1, 1.55, (b + f) / 2 - 0.1, 0.2, 4.9, f - b - 0.3, '#c9ccc8')
   k.box(l + 0.24, 1.55, (b + f) / 2 - 0.1, 0.06, 4.9, f - b - 0.3, '#c9ccc8')
-  k.box((l + pier) / 2, 1.55, b + 0.24, pier - l, 4.9, 0.06, roller)
+  k.box((l + pier) / 2 + 0.01, 1.55, b + 0.24, pier - l - 0.02, 4.9, 0.06, roller)
   k.box((l + pier) / 2, 3.9, (b + f) / 2, pier - l, 0.08, f - b - 0.3, '#7f8482')
   k.box((l + pier) / 2, head + 0.32, f - 0.12, pier - l - 0.4, 0.64, 0.2, roller)
   for (const s of [-1, 1]) {
@@ -209,8 +209,12 @@ function carWash(k: Kit) {
   ]
   ring.forEach((a, i) => {
     const c = ring[(i + 1) % 4]
-    fascia(k, a, c, 3.92, 4.72, 0.14, i === 2 ? white : green)
-    fascia(k, a, c, 3.86, 3.95, 0.16, i === 2 ? white : 'enamel:#d8c63a')
+    // The plain back stays a centimetre inside the coloured ends.
+    if (i === 2) fascia(k, a, c, 3.87, 4.71, 0.13, white)
+    else {
+      fascia(k, a, c, 3.92, 4.72, 0.14, green)
+      fascia(k, a, c, 3.86, 3.95, 0.16, 'enamel:#d8c63a')
+    }
     fascia(k, a, c, 4.7, 4.78, 0.17, '#e9e9e4')
   })
   k.sign(-12.7, 4.32, f + 0.15, 6.6, 0.62, 'car wash', 'transparent', '#f4f5ef', 0, {

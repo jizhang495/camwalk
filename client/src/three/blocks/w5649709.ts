@@ -518,7 +518,7 @@ const model: BuildingDetail = {
       for (const s of [-1, 1]) {
         const u = s * (width / 2 - 0.426)
         k.box(u, 5.973, 0.079, 0.675, 7.749, 0.267, weathered)
-        panel(k, u, 5.916, 0.214, 0.474, 7.13, ashlar)
+        panel(k, u, 5.916, 0.222, 0.474, 7.13, ashlar)
       }
       k.box(0, 1.017, 0.034, width, 2.091, 0.202, weathered)
       k.box(0, 2.13, 0.063, width + 0.123, 0.223, 0.377, ashlar)

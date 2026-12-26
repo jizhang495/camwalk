@@ -166,7 +166,7 @@ function vents(
   )
   const gap = (r - l - 0.4) / n
   for (let i = 0; i <= n; i++) k.box(l + 0.2 + i * gap, top - slot / 2, (back + front) / 2, 0.4, slot, d, brick)
-  k.box((l + r) / 2, top - slot / 2, back + 0.1, r - l, slot, 0.18, dark)
+  k.box((l + r) / 2, top - slot / 2, back + 0.1, r - l - 0.02, slot, 0.18, dark)
   k.box((l + r) / 2, top + 0.05, (back + front) / 2, r - l + 0.06, 0.1, d + 0.06, precast)
 }
 
@@ -275,7 +275,7 @@ function rear(k: Kit) {
     flat(k, 0, courtSide - 2.9, base, 3.1, -1.2, glass)
     soffit(k, 0, courtSide, -1.2, 0, 3.1, precast)
     for (const x of [0.4, 2.9, 5.4]) k.box(x, 1.4, -0.3, 0.6, 3.5, 0.6, dark)
-    for (const x of [1.2, 2, 3.7, 4.5]) k.box(x, 1.5, -1.17, 0.07, 3.1, 0.06, frame)
+    for (const x of [1.2, 2, 3.7, 4.5]) k.box(x, 1.5, -1.18, 0.07, 3.1, 0.08, frame)
   })
   const n = courtBack - far
   k.at(courtSide, 0, far, -Math.PI / 2, () => {
@@ -286,7 +286,7 @@ function rear(k: Kit) {
       [1.4, 3.8, 6.2].map((x) => light(x, 0.15, 1.7, 2.5))
     )
     wall(k, [0, n, 3.3, low], brick, pair([1.2, 3, 4.8, 6.6], [4.15]))
-    finned(k, 0.9, n, low, parapet - 0.1, 4)
+    finned(k, 1, n, low, parapet - 0.1, 4)
   })
   k.at(wide, 0, 0, Math.PI / 2, () => {
     wall(k, [0, -courtBack, base, parapet], brick, [

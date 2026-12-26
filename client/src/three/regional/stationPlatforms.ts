@@ -23,7 +23,7 @@ function canopy(k: Kit, w: number, bay: boolean) {
   const pitch = w / (bay ? 14 : 92)
   k.box(0, 4.015, depth / 2, w, 0.404, depth - 2 * edge, bay ? '#c3c3b9' : '#e1ddd1')
   k.box(0, 3.953, depth - 0.024, w + 0.082, 0.542, 0.128, fascia)
-  k.box(0, 3.699, depth, w + 0.109, 0.053, 0.178, '#858881')
+  k.box(0, 3.699, depth, w + 0.109, 0.053, 0.194, '#858881')
   for (const s of [-1, 1]) {
     const z = depth / 2 + s * (depth / 2 - edge)
     k.box(0, 3.97, z, w + 0.043, 0.435, 0.094, steel)

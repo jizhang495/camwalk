@@ -82,8 +82,8 @@ const model: BuildingDetail = {
           pierced(k, [0, w], [low, lintel], holes, brick)
           for (const hole of holes) {
             opening(k, hole, 0.36, bronze, { posts: [1, 1.1], rails: [0.7, 2.15], bar: 0.09 })
-            k.box(hole[0] + 1.05, 18, -0.02, 2.3, 0.3, 0.1, concrete)
-            k.box(hole[0] + 1.05, 14.98, 0.02, 2.2, 0.24, 0.8, concrete)
+            k.box(hole[0] + 1.05, 18.005, -0.02, 2.3, 0.29, 0.1, concrete)
+            k.box(hole[0] + 1.05, 14.99, 0.02, 2.2, 0.24, 0.8, concrete)
           }
         })
       front([-22.76, -20.86], [-22.64, -27.03], [2])

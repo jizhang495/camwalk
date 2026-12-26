@@ -425,7 +425,7 @@ function pavilion(k: Kit) {
     rect(k, a, a + 1.5, 15.2, 15.7, plane + 0.012, 'paintedStock:#b3bd92')
     block(k, [a, a + 1.5], [10.3, 10.52], [plane, plane + 0.09], stone, 'ftlru')
   }
-  block(k, [-half, half], [foot, top], [wall - 0.1, plane], gault, 'lr')
+  block(k, [-half, half], [foot, top], [wall, plane], gault, 'lr')
   rect(k, -2.8, 2.8, 4.9, 5.4, plane, gault)
   for (const x of [-2.8, 2.1]) rect(k, x, x + 0.7, foot, 5, plane, gault)
 

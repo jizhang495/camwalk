@@ -91,7 +91,8 @@ export default {
     onSide(k, p[1], p[2], (w) => elevation(k, [0, w], [-0.5, top], slot([1.9, 4.6], 1.25), skin))
     // Dark glazed link beside the Baker Building
     onSide(k, p[0], p[1], (w) => {
-      rect(k, 0, w, -0.5, 0.4, 0, brick)
+      rect(k, 0, 3.2, -0.5, 0.4, 0, brick)
+      rect(k, 3.9, w - 0.4, -0.5, 0.4, 0, brick)
       rect(k, 0, 3.2, 0.4, 17.4, -0.05, glass)
       for (let i = 0; i <= 3; i++) rect(k, i * 1.05, i * 1.05 + 0.07, 0.4, 17.4, -0.02, black)
       for (let y = 0.4; y < 17.4; y += 1.7) rect(k, 0, 3.2, y, y + 0.09, -0.015, black)

@@ -78,7 +78,7 @@ export function tower(k: Kit) {
     if (i === 2) shield(k)
     if (i > 4) return
     // The grey fascia carries simple line reliefs of birds and leaves.
-    k.box(0, (porch + fascia) / 2, -0.09, w + 0.05, fascia - porch, 0.3, granite)
+    k.box(0, (porch + fascia) / 2 + 0.005, -0.09, w + 0.05, fascia - porch - 0.01, 0.3, granite)
     k.box(0, fascia, 0.02, w + 0.07, 0.06, 0.14, tone.timber)
     if (!glazed) return
     // Two birds look in at the middle flower.
@@ -325,7 +325,7 @@ function lodge(k: Kit) {
   deck(k, lodgeApron, 0, 'flags:#d9d3c5')
   deck(k, lodgeSoffit, porch, '#b9b4aa', true)
   along(k, lodgeApron, (w) => {
-    k.box(0, -0.3, -0.06, w, 0.6, 0.16, 'stone:#d9d1bd')
+    k.box(0, -0.31, -0.06, w, 0.6, 0.16, 'stone:#d9d1bd')
   })
   // Four corner columns, then a pair beside the back wall.
   for (const [x, z] of lodgeColumns) column(k, x, z, Math.PI / 8)

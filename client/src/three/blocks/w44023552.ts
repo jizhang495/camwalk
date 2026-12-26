@@ -628,7 +628,7 @@ function eastWing(k: Kit, level: number) {
       for (const o of both) k.box(w / 2 + o * 0.43, foot + 1.12, 0.06, 0.7, 2, 0.05, 'glass:#39454f')
     },
   })
-  k.box(s - 1.5, top - 0.46, -18.9, 3, 0.1, 7, '#8f8b80')
+  k.box(s - 1.5, top - 0.46, -18.9, 3, 0.1, 6.98, '#8f8b80')
   k.box(s - 0.12, top - 0.55, -18.9, 0.26, 0.42, 7, 'metal:#3f4547')
   wall(k, level, [s, 15.4], [s, 22.4], top - 0.1, { base: top - 0.42, paint: () => orange })
   k.box(s - 0.08, top - 0.07, -18.4, 0.3, 0.14, 17.3, 'metal:#454c4c')
