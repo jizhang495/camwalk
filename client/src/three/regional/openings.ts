@@ -2,6 +2,7 @@ import { yorkMarksRings } from './yorkMarksPlan'
 import { laneRings } from './quaysideLanePlan'
 import { pubId, pubRing } from './ainsworthModelsPlan'
 import { cornerId as laneCornerId, cornerRing as laneCornerRing } from './jesusLaneEastPlan'
+import { northRings } from './newmarketNorthPlan'
 import { millId, millRing } from './romseyMillPlan'
 import { janesCeilings, janesRings } from './janesCourtPlan'
 import { wc, wcRing } from './hemingfordPlan'
@@ -490,3 +491,5 @@ openRings.set('w171783415', eightBRing)
 for (const [id, ring] of yardRings) openRings.set(id, ring)
 // St Philip's, the Royal Standard and the Labour Club have parts before their mapped fronts.
 for (const [id, walls] of romseyLandmarkRings) openRings.set(id, walls)
+// The villas and Burleigh House stand behind the mapped line of their fronts, and the canopy of the building society is open.
+for (const [id, ring] of northRings) openRings.set(id, ring)

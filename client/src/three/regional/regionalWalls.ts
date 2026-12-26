@@ -22,6 +22,7 @@ import { christChurchSolids } from './christChurchPlan'
 import { clarendonSolids } from './clarendonPlan'
 import { prospectSolids } from './prospectPlan'
 import { causewaySolids } from './causewayPlan'
+import { newmarketNorthSolids } from './newmarketNorthPlan'
 import { melbourneSolids } from './melbourneRowPlan'
 import { collegeSolids } from './parksideCollegePlan'
 import { parksideSolids } from './parksideRowPlan'
@@ -262,6 +263,7 @@ export const regionalWalls = [
   ...christChurchSolids,
   ...thodayCourtSolids,
   ...causewaySolids,
+  ...newmarketNorthSolids,
   ...napierSolids,
   ...aucklandSolids,
   ...newParkSolids,
