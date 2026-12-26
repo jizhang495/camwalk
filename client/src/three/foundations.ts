@@ -75,6 +75,9 @@ const entrances: Record<string, Vec2> = {
   // Beagle Road. Use the shared door beside the drive (w1575582589).
   // The long rear wing pulls the median below the passage by 0.64 m.
   w1186053692: [-1146.76, -1994.59],
+  // Cavendish Link. The west threshold of the north passage (w164365668)
+  // is 0.58 m above the median. The south drive (w164365672) is lower.
+  w14473604: [-1741.4, -627.1],
 }
 
 // Inferred ground floors in metres over the lower river. The DTM drops

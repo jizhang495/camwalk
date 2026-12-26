@@ -1,0 +1,190 @@
+import type { BlockOptions } from '../homeBlocks'
+import type { StreetStudy } from '../streetStudies'
+
+// North path, Homerton. OSM 16 Dec 2026 and EA composite ranges on
+// each mapped volume. Cavendish uses the red brick and Bath dressings
+// in Woodcock (2023). The 2024.1 college plan distinguishes the two
+// lawn doors, the Great Hall and Queen’s Wing. Window counts, chimneys,
+// roof junctions, wing colours and service elevations are estimates.
+// https://www.esc.cam.ac.uk/files/woodcock2023buildingstones.pdf#page=6
+// https://www.homerton.cam.ac.uk/sites/default/files/2025-02/homerton_site_plan_2025.pdf
+const cavendish: BlockOptions = {
+  floors: 4,
+  roof: 'gable',
+  overhang: 0.14,
+  parapet: 0,
+  wall: 'brick:#aa5c48',
+  cover: 'slate:#595866',
+  frame: '#ded0b8',
+  lintel: 'render:#dbc6a5',
+  sill: '#ddcbae',
+  trim: '#b5aa97',
+  glazing: 'top',
+  door: '#533e2d',
+  usual: ['w'],
+  street: ['wwn'],
+  pitch: 3.28,
+  sizes: { w: [1.39, 1.93, 2], n: [0.81, 1.75, 1], W: [2.07, 1.88, 3] },
+  bands: [
+    [0.48, 0.14, 'render:#c7ae8e'],
+    [3.42, 0.14, 'render:#d0b693'],
+    [9.77, 0.14, 'render:#d0b693'],
+  ],
+  canopy: 'none',
+  paths: false,
+}
+export default {
+  blocks: [
+    // No glazing against the Hall or its neighbours. The long eastern
+    // range has a separate tower and a recessed door over w148114015.
+    [
+      'w148113981',
+      'studentRooms',
+      {
+        ...cavendish,
+        front: 5,
+        eaves: 12.9,
+        ridge: 16.3,
+        walls: {
+          0: ['.'],
+          1: ['ww'],
+          2: ['wnw'],
+          3: ['wnwwnw'],
+          5: ['wWw', 'w.w', 'w.w'],
+          7: ['www'],
+          9: ['.'],
+          18: ['nnw'],
+          19: ['wwn'],
+          25: ['www', 'wdw'],
+          27: ['.'],
+          28: ['.'],
+          29: ['www', 'wdw'],
+        },
+        // Local X follows the south door. Short spurs either side of the square
+        // tower have their own faceted caps, clear of the longer cross-ridges.
+        bars: [
+          { at: [-23.59, 27.02, 17.6, 26.63] },
+          { at: [-23.59, -16.71, 7.35, 43.41] },
+          { at: [-23.59, -13.8, 17.61, 43.41] },
+          { at: [-0.06, 10.45, -0.05, 26.63] },
+          { at: [17.58, 27.02, 17.61, 42.05] },
+          { at: [20.2, 27.02, -0.5, 42.05] },
+          { at: [20.2, 28.91, -0.5, 8.78] },
+          { at: [20.2, 35.45, 12.58, 22.84], ridge: 15.7 },
+          { turret: [28.04, 5.98, 3.11], ridge: 17.31 },
+          { turret: [34.88, 22.81, 1.65], ridge: 16.7 },
+        ],
+        gablets: [[3, 0.46, 4.6, 2.77]],
+        stacks: [
+          [1.25, 12.74, 3],
+          [8.7, 12.7, 3],
+          [2.07, 22.55, 2],
+        ],
+      },
+    ],
+    // Harrison Drive returns, falling in height behind the hall.
+    [
+      'w148113978',
+      'courtFlats',
+      {
+        ...cavendish,
+        front: 6,
+        eaves: 6.5,
+        ridge: 11,
+        floors: 2,
+        gablePosts: false,
+        bands: [[3.22, 0.11, 'render:#d0b693']],
+        walls: { 1: ['.'], 2: ['.'], 3: ['.'], 5: ['nnww'], 6: ['wwWww', 'wwdww'] },
+      },
+    ],
+    // No EA fit on the narrow centre bay. Carry the adjacent string
+    // course through it but keep the three party walls closed.
+    [
+      'w148113980',
+      'courtFlats',
+      {
+        ...cavendish,
+        front: 2,
+        eaves: 9.1,
+        ridge: 13.22,
+        floors: 3,
+        bands: [[3.42, 0.14, 'render:#d0b693']],
+        walls: { 0: ['.'], 1: ['.'], 2: ['wWw', 'wnw'], 3: ['.'] },
+      },
+    ],
+    [
+      'w148113982',
+      'courtFlats',
+      {
+        ...cavendish,
+        front: 2,
+        eaves: 9.1,
+        ridge: 13.6,
+        floors: 3,
+        bands: [[3.42, 0.14, 'render:#d0b693']],
+        walls: { 0: ['.'], 1: ['wwwnw'], 2: ['wwWww', 'wnWnw'], 3: ['.'] },
+        roofLights: 4.4,
+      },
+    ],
+    [
+      'w148113994',
+      'studentRooms',
+      {
+        ...cavendish,
+        front: 5,
+        eaves: 13.1,
+        ridge: 16.8,
+        walls: {
+          4: ['wwn'],
+          5: ['wwwWwwwWwww', 'wwdWwwwWwww'],
+          8: ['.'],
+          9: ['.'],
+          10: ['.'],
+          11: ['www', 'wdw'],
+          15: ['www'],
+          17: ['nwn'],
+        },
+        gablets: [
+          [5, 0.275, 4.15, 2.44],
+          [5, 0.72, 4.15, 2.44],
+        ],
+        stacks: [
+          [2.11, 7.8, 3],
+          [19.23, 8, 3],
+          [29.32, 14.1, 3],
+        ],
+      },
+    ],
+    // 1957 wing. The private archway at the join is not in the imported
+    // path network. Keep the boundary intact pending measured clearance.
+    // https://www.homerton.cam.ac.uk/history-homerton-college
+    [
+      'w148113996',
+      'studentRooms',
+      {
+        front: 6,
+        eaves: 10.3,
+        ridge: 12.2,
+        roof: 'gable',
+        cover: 'plain:#72594b',
+        parapet: 0,
+        floors: 3,
+        wall: 'brick:#b27153',
+        frame: '#e9e4d8',
+        glazing: 'top',
+        sill: '#d2c4ae',
+        bands: [
+          [3.58, 0.16, 'render:#dfd3bf'],
+          [6.98, 0.13, 'render:#dfd3bf'],
+        ],
+        walls: {
+          0: ['.ww.'],
+          1: ['wwWwwWwwWwww', 'wwWwwdwwWwww'],
+          5: ['.'],
+          6: ['wwwwwgwwwwwW', 'wwwDwDwwwwwW'],
+        },
+        paths: false,
+      },
+    ],
+  ],
+} satisfies StreetStudy

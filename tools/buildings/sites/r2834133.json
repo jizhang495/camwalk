@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Roger Needham Building",
+      "address": "7 J J Thomson Avenue, Cambridge CB3 0FA",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2002/P3275652.html",
+      "windows": "RMJM building, recorded March 2002. The December 2026 OSM extract gives the three levels, western approach and open inner court. The AccessAble survey describes the covered pair of doors and card reader."
+    }
+  ],
+  "issues": [
+    "The Environment Agency survey of 11 December 2019 gives 12.7 m eaves and a 14.2 m high point. The roof plant, glazing grid, brick colours, door bay and court elevations are estimates. The private path w161871536 is mapped over the building edge. No new public route is inferred there."
+  ],
+  "lastVerified": "2026-12-26"
+}

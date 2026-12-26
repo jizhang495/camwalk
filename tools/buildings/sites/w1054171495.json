@@ -10,10 +10,16 @@
       "name": "Combination Room and Harrison Drive extension",
       "source": "https://www.homerton.cam.ac.uk/homersphere/homertons-arts-and-crafts-heritage",
       "windows": "The College’s account dated 28 February 2022 documents new windows and glazed doors in the 2002 gym conversion. The two-storey extension towards Harrison Drive has red and purple brickwork and a stainless steel roof. The original 1914 roof is tiled."
+    },
+    {
+      "name": "Decorative brickwork",
+      "source": "https://www.homerton.cam.ac.uk/homersphere/news/cambridges-best-new-building",
+      "windows": "The College’s 2023 account of the new dining hall traces its flint studs to the neighbouring Ibberson."
     }
   ],
   "issues": [
-    "Check the present glazing against the 2002 alterations before using the historic gymnasium window pattern. The split between the two roof finishes is unverified."
+    "Check the present glazing against the 2002 alterations before using the historic gymnasium window pattern. The split between the two roof finishes is unverified.",
+    "The EA 2022 composite gives 7.8–12.2 m for the whole footprint. The division into pitched wings, flint pattern, window lights, exact positions of the doors and hidden elevations are estimates. The viewpoint looks from Harrison Drive. Keep the existing college approach."
   ],
   "lastVerified": "2026-12-18"
 }

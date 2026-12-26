@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Møller Institute",
+      "address": "Churchill College, Storey’s Way, Cambridge",
+      "source": "https://www.mollerinstitute.com/about/",
+      "windows": "The institute dates the centre to 1992. The OSM relation includes both the original reception range and later extensions."
+    },
+    {
+      "name": "Tower and playing-field elevation",
+      "source": "https://www.mollerinstitute.com/wp-content/uploads/2020/12/Organiser-info-pack-2020.pdf#page=8",
+      "windows": "The December 2020 organiser pack shows the pale open upper frame, fine rail, glass pyramid with finial, dark gridded glazing and brown brick wings."
+    },
+    {
+      "name": "Original tower",
+      "source": "https://www.maersk.com/~/media_sc9/maersk/corporate/press/publications/files/1993-february-maersk-post-full-issue.pdf#page=9",
+      "windows": "February 1993 account of the opening, with a view of the glazed tower housing the dining and common rooms."
+    },
+    {
+      "name": "Accommodation ranges",
+      "source": "https://www.apmollerfonde.dk/projekter/the-moeller-institute-i-cambridge/",
+      "windows": "Foundation account of the later extension and its matching treatment."
+    }
+  ],
+  "issues": [
+    "The tower parapet and long range use the 13.4 and 9.7 m regional height estimates. Pyramid pitch and rail spacing are estimates.",
+    "The mapped triangular light well is open. Glazed links, the diagonal entrance at w148315412, service returns and bedroom bay counts are approximations. The shallow roofs are simplified as flat."
+  ],
+  "lastVerified": "2026-12-26"
+}

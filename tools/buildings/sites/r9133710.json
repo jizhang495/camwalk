@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Civil Engineering Building",
+      "address": "7a J J Thomson Avenue, Cambridge CB3 0FA",
+      "source": "https://grimshaw.global/sustainability/civilengbuildingcs/",
+      "windows": "The 2019 engineering newsletter shows three rows of glazing with pale vertical fins and dark horizontal fascia. Grimshaw identifies the courtyard, the taller laboratories below and the solar shading. AccessAble describes three doors including the revolving entrance."
+    }
+  ],
+  "issues": [
+    "The OSM footprint and courtyard follow the 16 December 2026 regional extract. The EA 11 December 2019 roof level is 13.3 m. Fin pitch, panel colours, positions of the four cowls and the exact entrance bay facing the approach from the west are estimates. The top floor terrace is simplified."
+  ],
+  "lastVerified": "2026-12-26"
+}
