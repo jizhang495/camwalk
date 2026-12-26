@@ -34,6 +34,7 @@ import {
   signs,
   tree,
   west,
+  westPaving,
 } from './plans/rossStreet'
 
 // The surface of Ross Street north of St Philip's Road. Photographs:
@@ -85,7 +86,7 @@ function gable(k: Kit) {
 
 const place: Place = {
   ribbon(k, f, index, section) {
-    kerbside(k, f, index, section, -1, side(west, drives().west, [[70.5, 78]]))
+    kerbside(k, f, index, section, -1, side(westPaving, drives().west, [[70.5, 78]]))
     kerbside(k, f, index, section, 1, side(east, drives().east))
     streetParking(k, f.id, index)
   },

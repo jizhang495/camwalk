@@ -31,14 +31,27 @@ export const on = (s: number, r: number) => frame(s, r).at
 
 /** Where Ross Street meets Fairfax Road. */
 export const end = 398.4
-export const west: Edge = [
+const westRows: [s: number, kerb: number, back: number, paved?: number][] = [
   [0, 2.95, 4.43],
   [6, 2.42, 3.98],
   [36, 2.42, 3.98],
   [52, 2.12, 3.6],
   [66, 2.05, 3.7],
   [79, 2.2, 4],
+  // Three bay windows of Bill Briggs Court stand over the pavement. The paving runs on under them.
+  [80.8, 2.17, 3.96],
+  [81, 2.17, 3.15, 3.96],
+  [84.1, 2.13, 3.15, 3.89],
+  [84.3, 2.13, 3.89],
+  [95.8, 1.97, 3.63],
+  [97.2, 1.72, 2.8, 3.61],
+  [100.6, 1.72, 2.8, 3.53],
+  [102, 1.86, 3.5],
   [109, 1.78, 3.35],
+  [115.5, 1.65, 3.19],
+  [117, 1.36, 2.32, 3.15],
+  [120.8, 1.36, 2.32, 3.06],
+  [122.2, 1.5, 3.02],
   [123, 1.5, 3],
   [140.4, 1.46, 2.95],
   [141.2, 1.48, 3.3],
@@ -51,6 +64,9 @@ export const west: Edge = [
   [207, 2.95, 4.43],
   [end, 2.95, 4.43],
 ]
+export const west: Edge = westRows.map(([s, kerb, back]) => [s, kerb, back])
+/** As far as the ground is paved behind that kerb. */
+export const westPaving: Edge = westRows.map(([s, kerb, back, paved = back]) => [s, kerb, paved])
 export const east: Edge = [
   [0, 2.95, 4.43],
   [end, 2.95, 4.43],
@@ -62,7 +78,7 @@ export const bays: [side: -1 | 1, from: number, to: number][] = [
   [1, 12.5, 98],
   [1, 104, 181],
   [1, 203, 238],
-  [-1, 84, 104],
+  [-1, 84, 95.5],
   [-1, 126, 238],
 ]
 /** Double yellow lines at the crossing and at the mouth of Bill Briggs Court. */
