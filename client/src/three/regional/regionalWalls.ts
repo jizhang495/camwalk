@@ -93,6 +93,7 @@ import { deckSolids } from './manorDeckPlan'
 import { manorSolids } from './manorPlan'
 import { yorkMarksSolids } from './yorkMarksPlan'
 import { philipsMillSolids } from './philipsMillPlan'
+import { beehiveSolids } from './beehivePlan'
 import { romseyShopSolids } from './romseyShopsPlan'
 import { romseyMillSolids } from './romseyMillPlan'
 import { houseSolids, wcSolids } from './hemingfordPlan'
@@ -172,6 +173,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // Park Street Primary School has two walled yards with gates and a barrier at the kerb, 1 Park Parade a garden wall.
 // 286 Mill Road has a shop, a store and yard walls outside its outline, 300 two rear wings.
 // The houses on Coleridge Road have bays, a carport, garden walls, hedges and fences.
+// The shops of the Beehive Centre have white columns, bollards and a boarded screen.
 export const regionalWalls = [
   ...lichfieldHouseSolids,
   ...timberSolids,
@@ -253,6 +255,7 @@ export const regionalWalls = [
   ...romseyShopSolids,
   ...romseyMillSolids,
   ...philipsMillSolids,
+  ...beehiveSolids,
   ...houseSolids,
   ...wcSolids,
   ...millRoadEastSolids,
