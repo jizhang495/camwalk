@@ -52,8 +52,8 @@ for (const [id, { edge, deep, spans }] of Object.entries(ports)) {
  * pavements, as in the views of 3 February 2014 and 22 February 2019.
  */
 export const gardenRail: Vec2[] = [
-  [2562.6, 686.12],
-  [2562.45, 686.72],
+  [2563.15, 686.2],
+  [2563.05, 686.84],
   [2568.2, 687.86],
   [2570.85, 685.4],
   [2572.53, 678.1],

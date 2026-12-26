@@ -48,9 +48,7 @@ const hole = (kind: Kind, x: number, w: number, sill: number, head: number, dept
 /** One bay of windows, a tall one on each upper floor over a shorter one at the ground. */
 const bay = (x: number, floors: number, w = 1.05, kind: Kind = 'tall', ground = true) => [
   ...(ground ? [hole(kind === 'pair' ? 'pair' : 'small', x, w, 1.06, 2.42)] : []),
-  ...Array.from({ length: floors - 1 }, (_, i) =>
-    hole(kind, x, w, 3.16 + i * upper, 5.18 + i * upper)
-  ),
+  ...Array.from({ length: floors - 1 }, (_, i) => hole(kind, x, w, 3.16 + i * upper, 5.18 + i * upper)),
 ]
 
 /** Grey frame round the windows of two floors, standing out from the wall. */
@@ -249,7 +247,15 @@ function greyBox(k: Kit, w: number, b: Box) {
       x = (-s * (inner - wide)) / 2
     k.box((s * (inner - strip)) / 2, (lo + hi) / 2, 0.1, strip, hi - lo, 0.05, cedar)
     for (const t of [-0.17, 0.17])
-      k.box((s * (inner - strip)) / 2 + t * strip * 2 * 0.98, (lo + hi) / 2, 0.126, 0.01, hi - lo, 0.006, '#6d4630')
+      k.box(
+        (s * (inner - strip)) / 2 + t * strip * 2 * 0.98,
+        (lo + hi) / 2,
+        0.126,
+        0.01,
+        hi - lo,
+        0.006,
+        '#6d4630'
+      )
     pane('tall', x, wide, lo + 0.03, lo + 2.12)
     pane('tall', x, wide, hi - 2.12, hi - 0.03)
   })
@@ -531,14 +537,7 @@ function carPorts(k: Kit, site: Feature, base: number) {
     inside([l, -deep], [r, -deep], 0.45)
     inside([l, -from], [l, -deep], 0.62)
     inside([r, -deep], [r, -from], 0.62)
-    slope(
-      k,
-      '#3a3935',
-      [l, portHead, -from],
-      [r, portHead, -from],
-      [r, portHead, -deep],
-      [l, portHead, -deep]
-    )
+    slope(k, '#3a3935', [l, portHead, -from], [r, portHead, -from], [r, portHead, -deep], [l, portHead, -deep])
     terrain(k, () =>
       k.convexGround(
         [
@@ -681,7 +680,15 @@ export function janesTower(k: Kit, site: Feature) {
     })
     k.box(low.side === 'left' ? -1.7 : w + 1.7, 2.05, 0.05 - low.from, 0.16, 0.24, 0.1, '#dcdcd4')
     pergola(k, l + 0.15, r - 0.15, -low.from - 0.35, -low.from - 3, 3.05)
-    k.box(low.side === 'left' ? -0.95 : w + 0.95, threshold - 0.05, 0.14 - low.from, 1.2, 0.08, 0.5, 'pavers:#a39e93')
+    k.box(
+      low.side === 'left' ? -0.95 : w + 0.95,
+      threshold - 0.05,
+      0.14 - low.from,
+      1.2,
+      0.08,
+      0.5,
+      'pavers:#a39e93'
+    )
   })
   return true
 }
@@ -788,7 +795,14 @@ function southGarden(k: Kit) {
     k.ball(x, r * 0.75, z, r, r * 0.85, r, 'foliage:' + tint)
     k.ball(x + r * 0.5, r * 0.6, z - r * 0.4, r * 0.7, r * 0.62, r * 0.7, 'foliage:' + tint)
   }
-  const letters = { font: 'Georgia,serif', weight: 600, height: 0.62, border: true, tracking: 0.05, pixelsPerMetre: 420 }
+  const letters = {
+    font: 'Georgia,serif',
+    weight: 600,
+    height: 0.62,
+    border: true,
+    tracking: 0.05,
+    pixelsPerMetre: 420,
+  }
   const board = (y: number, z: number, w: number, h: number, text: string, height = 0.62) => {
     k.box(0, y, z, w + 0.012, h + 0.012, 0.02, '#e9eae6')
     k.sign(0, y, z + 0.0115, w, h, text, '#f2f3ef', '#1d1e20', 0, { ...letters, height })
@@ -996,7 +1010,11 @@ export function janesCorner(k: Kit, site: Feature) {
       holes: {
         front: [hole('small', 2.4, 1, 3.7, 4.95)],
         left: [hole('small', 6.1, 0.8, 1.2, 2.42), hole('small', 6.1, 0.8, 3.7, 4.95)],
-        right: [hole('pair', 2.2, 1.4, 1.06, 2.42), hole('pair', 2.2, 1.4, 3.3, 5), hole('small', 5.4, 0.9, 3.7, 5)],
+        right: [
+          hole('pair', 2.2, 1.4, 1.06, 2.42),
+          hole('pair', 2.2, 1.4, 3.3, 5),
+          hole('small', 5.4, 0.9, 3.7, 5),
+        ],
       },
       pipes: [['right', 0.25]],
     })
