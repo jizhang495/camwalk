@@ -28,7 +28,7 @@ function slopes(k: Kit, eaves: Point[], ridge: Point[]) {
     const dx = b[0] - a[0],
       dz = b[2] - a[2],
       w = Math.hypot(dx, dz)
-    function uv([x, y, z]: Point) {
+    function uv([x, y, z]: Point): [number, number] {
       const along = ((x - a[0]) * dx + (z - a[2]) * dz) / w
       const run = ((x - a[0]) * dz - (z - a[2]) * dx) / w
       return [along, Math.hypot(run, y - a[1])]
