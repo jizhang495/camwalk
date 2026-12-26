@@ -30,7 +30,10 @@ const onPavement = (way: string, side: number, x: number, z: number) =>
   (way === 'w143755562' && side > 0 && z > 732.5 && z < 745.5) ||
   (way === 'w3987020' && side < 0 && x > 1456 && x < 1469) ||
   // The corner of w1040561424 is drawn in the bend of Seymour Street, 1.3 m from its middle.
-  (way === 'w3959621' && side < 0 && x > 2602 && z > 810 && z < 815.3)
+  (way === 'w3959621' && side < 0 && x > 2602 && z > 810 && z < 815.3) ||
+  // The mapped line of Cowper Road lies too far west at its south end, 3.6 m from w171768719.
+  // The height survey has 11 m from house to house there, enough for the road and both pavements.
+  (way === 'w3995583' && side > 0 && z > 1804.5 && z < 1818.6)
 // Old houses, gardens and street trees reach into the drawn footways of Hobart,
 // Mawson and Glisson Roads and Norwich Street. On Sturton Street north of Sleaford Street the fronts of
 // w134271460 and w50926432 do, and the garden walls of Oswald Terrace. The flats
@@ -73,6 +76,8 @@ const narrows: [x: number, z: number, reach: number][] = [
   [2457.2, 597.2, 5.4],
   [2150.5, 884.9, 5],
   [2147.7, 893.3, 5],
+  // The end wall of w172664150 leaves 1 to 1.3 m beside Cowper Road.
+  [2144.2, 1585.4, 2.3],
   // Petworth Street begins in the middle of Sturton Street, beside a parked car.
   [1493.7, -267.2, 0.6],
   // The three canted bays of Bill Briggs Court leave about a metre of the pavement on Ross Street.
