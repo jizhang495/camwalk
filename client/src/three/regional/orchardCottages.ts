@@ -2,13 +2,14 @@ import type { Feature, Vec2 } from '../../geo'
 import { opening, panel, type Opening, type Point } from '../blocks/botolphMasonry'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
-import { leafyShrub } from '../plants'
+import { foliage, leafyShrub } from '../plants'
 import { walkHeight } from '../walkHeight'
 import { gault, plainLight } from './earlStreetParts'
 import { streetPlate } from './emmanuelRoadParts'
 import { boxDormer, houseSash, panelledDoor } from './jesusLaneHouses'
 import { cottages, homes, run, stacks } from './orchardPlan'
 import { both, brick, downpipe, gable, groove, onFront, pipe, stack, wall } from './parkerParts'
+import { wallIvy } from './wallIvy'
 import { slope } from './wesleyCourt'
 
 // The cottages which Charles Humfrey built about 1825: 1 to 13A Orchard Street in one
@@ -20,7 +21,7 @@ import { slope } from './wesleyCourt'
 // https://www.geograph.org.uk/photo/5513925 (27 August 2017), the west gable of No. 16
 // Listed Grade II, entries 1331895 and 1126116. Heights follow the 2022 height survey.
 // Doors, curtains and rear windows differ from house to house. Those not seen are estimates.
-const tile = 'slate:#c9977a',
+const tile = 'slate:#c4a084',
   ridge = 'slate:#a87f6b',
   white = '#efece3',
   red = '#a85a43',
@@ -88,8 +89,8 @@ function tiles(k: Kit, a: Cross, b: Cross, section: Section, seed: number) {
     else slope(k, tile, point(b, g, v), point(a, g, v), point(a, f, y), point(b, f, y))
   }
   const run = Math.hypot(b.front[0] - a.front[0], b.front[1] - a.front[1]),
-    n = Math.round(run * 13),
-    tints = ['slate:#b9654a', 'slate:#8d6f62', 'slate:#d9b184', 'slate:#a4513a', 'slate:#7a675e', 'slate:#c98058']
+    n = Math.round(run * 26),
+    tints = ['slate:#c0765a', 'slate:#94796b', 'slate:#dcc29a', 'slate:#b0634b', 'slate:#85756b', 'slate:#d2936c']
   for (let i = 0; i < n; i++) {
     // Even steps in both directions, on courses 0.1 m apart up the street side.
     const t = (i * 0.61803 + seed * 0.317) % 1,
@@ -245,49 +246,89 @@ function modernBay(k: Kit, x: number, base: number, low: number, head: number) {
   k.tri([x - 0.98, y, 0], [x + 0.64, y, out + 0.05], [x + 0.98, y, 0], 'matte:#77756f')
 }
 
-/** Leaves of a climber around one point of a wall. Its height is above the foundation. */
-function climber(k: Kit, x: number, y: number, z: number, wide: number, high: number, seed: number) {
-  leafyShrub(
-    k,
-    [x, y, z],
-    wide,
-    high,
-    { core: 'foliage:#4d6b33', tints: ['#6d8f42', '#5c7d38', '#7f9f4c', '#87a552', '#547334'] },
-    { seed, size: 0.44, cards: Math.round(26 * wide * high) }
-  )
-}
-
-/** The old wisteria of No. 13: two twisted stems, then leaves over the front, the end wall and the stack. */
+const leaf = '#6f8f45'
+/**
+ * The old wisteria of No. 13 on the street front: twisted stems, leaves under the gutter and
+ * loose shoots over the tiles. The end wall and the stack carry the rest.
+ */
 function wisteria(k: Kit, w: number, lift: number) {
   const bark = 'matte:#8b7a68'
   for (const [x, z, u, v, y] of [
-    [w - 0.9, 0.34, w - 0.35, 0.12, 2.5],
-    [w - 0.62, 0.42, w + 0.16, -0.7, 3.1],
-    [w - 0.75, 0.3, w - 1.7, 0.16, 2.35],
-    [w + 0.3, -1.1, w + 0.14, -2.6, 5.4],
+    [w - 0.95, 0.4, w - 0.4, 0.12, 2.4],
+    [w - 0.62, 0.44, w - 0.1, 0.2, 2.6],
+    [w - 0.75, 0.36, w - 2.4, 0.12, 2.2],
+    [w - 0.5, 0.34, w - 3.6, 0.14, 2.3],
   ] as const) {
-    const low = z < 0 ? 0.1 : -0.1,
-      mid = [(x + u) / 2 + 0.12, lift + (low + y) / 2 - 0.15, (z + v) / 2 + 0.1] as const
-    k.rod(x, lift + low, z, ...mid, 0.085, bark, 6)
-    k.rod(...mid, u, lift + y, v, 0.06, bark, 6)
+    const mid = [(x + u) / 2 + 0.14, lift + y / 2 - 0.15, (z + v) / 2 + 0.08] as const
+    k.rod(x, lift - 0.1, z, ...mid, 0.08, bark, 6)
+    k.rod(...mid, u, lift + y, v, 0.055, bark, 6)
   }
+  wallIvy(
+    k,
+    5,
+    [
+      [w - 5.4, lift + 2],
+      [w - 3.4, lift + 1.45],
+      [w - 1.6, lift + 0.95],
+      [w + 0.05, lift + 0.8],
+      [w + 0.05, lift + 2.62],
+      [w - 5.6, lift + 2.62],
+    ],
+    leaf,
+    { each: 4 }
+  )
   let seed = 0
   for (const [x, y, z, wide, high] of [
-    [w - 0.7, 1.75, 0.25, 1.9, 1.3],
-    [w - 2.3, 1.95, 0.25, 1.7, 1],
-    [w - 3.7, 2.05, 0.2, 1.4, 0.8],
-    [w + 0.25, 1.5, -0.9, 1.6, 1.5],
-    [w + 0.25, 1.7, -2.5, 1.7, 1.7],
-    [w + 0.2, 2, -4.1, 1.5, 1.2],
-    [w - 0.5, 2.75, -0.5, 2.1, 1.5],
-    [w - 1.9, 2.7, -0.4, 1.7, 1],
-    [w + 0.15, 3, -1.7, 1.7, 1.9],
-    [w - 0.6, 3.9, -1.3, 1.8, 1.5],
-    [w + 0.1, 3.3, -3.6, 1.6, 1.7],
-    [w - 0.4, 4.8, -2.3, 1.8, 1.7],
-    [w - 0.35, 5.8, -2.6, 1.6, 1.4],
+    [w - 0.55, 2.35, 0.1, 1.6, 0.9],
+    [w - 1.7, 2.3, 0.12, 1.5, 0.75],
+    [w - 2.9, 2.3, 0.12, 1.4, 0.65],
+    [w - 4.2, 2.35, 0.12, 1.2, 0.5],
+    [w - 0.5, 3, -0.45, 1.5, 1.2],
+    [w - 1.6, 2.9, -0.4, 1.3, 0.8],
+    [w - 0.45, 3.9, -1, 1.4, 1.3],
+    [w - 0.35, 4.9, -1.5, 1.3, 1.2],
   ] as const)
-    climber(k, x, lift + y, z, wide, high, (seed += 1.7))
+    leafyShrub(k, [x, lift + y, z], wide, high, foliage(leaf), {
+      seed: (seed += 1.7),
+      size: 0.42,
+      cards: Math.round(34 * wide * high),
+    })
+}
+/** Its growth on the end wall, up to the pots of the stack, which stands half a metre behind. */
+function wisteriaEnd(k: Kit, lift: number) {
+  const bark = 'matte:#8b7a68'
+  for (const [x, u, y] of [
+    [-0.1, 1.5, 3.2],
+    [0.2, 2.7, 5],
+    [0.05, 3.4, 2.4],
+  ]) {
+    k.rod(x, lift - 0.05, 0.2, (x + u) / 2 - 0.2, lift + y * 0.45, 0.16, 0.08, bark, 6)
+    k.rod((x + u) / 2 - 0.2, lift + y * 0.45, 0.16, u, lift + y, 0.1, 0.055, bark, 6)
+  }
+  wallIvy(
+    k,
+    9,
+    (
+      [
+        [-0.15, 0.85],
+        [1.2, 0.55],
+        [3.1, 0.6],
+        [4.9, 1.2],
+        [4.75, 2.7],
+        [4.2, 3.9],
+        [3.5, 5],
+        [3.2, 7],
+        [2.6, 7.35],
+        [1.95, 7],
+        [1.7, 5.25],
+        [0.9, 4.2],
+        [0.35, 2.95],
+        [-0.2, 2.5],
+      ] as Vec2[]
+    ).map(([x, y]): Vec2 => [x, lift + y]),
+    leaf,
+    { each: 4, size: 0.46, out: (_, y) => (y - lift > 5.75 ? -0.44 : 0.02) }
+  )
 }
 
 const lifts = (k: Kit, site: Feature, at: Vec2[]) => {
@@ -448,7 +489,10 @@ export function orchardCottages(k: Kit, site: Feature) {
       }
       k.rod(0, lift(0) + eaves - 0.06, 0.24, w, lift(w) + eaves - 0.06, 0.24, 0.06, pipe, 6)
     })
-  onFront(k, site, 1, (w, base) => endWall(k, [0, 0], [w, 0], long, base, east, 'stock:#c6c0ab'))
+  onFront(k, site, 1, (w, base) => {
+    endWall(k, [0, 0], [w, 0], long, base, east, 'stock:#c6c0ab')
+    wisteriaEnd(k, east)
+  })
   onFront(k, site, 4, (w, base) => {
     endWall(k, [0, 0], [w, 0], long, base, west, 'stock:#c6c0ab', true)
   })

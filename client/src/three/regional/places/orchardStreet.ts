@@ -20,7 +20,7 @@ const blue = 'metal:#51646f',
     ['#5b7a48', '#6d8c56', '#4d6b3c'],
     ['#7f9468', '#93a57b', '#6d8257'],
   ],
-  blooms = ['#8d7fb0', '#d8b43f', '#b8576a', '#e4dfd2', undefined, undefined]
+  blooms = ['#8f84ad', undefined, '#d2b65a', undefined, '#c48a96', undefined, undefined]
 
 /** Low railing of one bed, its soil and what grows in it. */
 function bed(k: Kit, i: number) {
@@ -66,7 +66,7 @@ function bed(k: Kit, i: number) {
   for (let j = 0; j < n; j++) {
     const s = (i * 7 + j * 5) % 11,
       [x, z] = at(l + 0.25 + ((j + 0.5) * (long - 0.5)) / n, out * (0.42 + 0.12 * (s % 3)))
-    bush(k, x, z, 0.45 + 0.09 * (s % 7), 0.62 + 0.05 * (s % 4), greens[s % 4], 1, blooms[s % 6])
+    bush(k, x, z, 0.45 + 0.09 * (s % 7), 0.62 + 0.05 * (s % 4), greens[s % 4], 1, blooms[(s + i) % 7])
   }
 }
 
@@ -93,7 +93,7 @@ const place: Place = {
         railings(k, [-w / 2, 0], [w / 2, 0], 0.1, 0.98, 0.13)
       })
     )
-    brickWall(k, gardenWall.line, gardenWall.high, 'stock:#c9bf9f', 'stock:#a79d80', gardenWall.deep)
+    brickWall(k, gardenWall.line, gardenWall.high, 'stock:#c2bfae', 'stock:#a29f90', gardenWall.deep)
     const [a, b] = gardenWall.line,
       along = (t: number, back: number): Vec2 => {
         const w = Math.hypot(b[0] - a[0], b[1] - a[1])

@@ -20,6 +20,7 @@ import {
 } from './earlStreetParts'
 import { courtYard, plot } from './elmPlan'
 import { both, brick, downpipe, gable, onFront, wall } from './parkerParts'
+import { wallIvy } from './wallIvy'
 import { slope } from './wesleyCourt'
 
 const white = '#efece3'
@@ -205,18 +206,15 @@ function canopy(k: Kit, x: number, y: number, w: number) {
     k.rod(x + s * (w / 2 - 0.06), y - 0.5, 0.03, x + s * (w / 2 - 0.06), y - 0.05, 0.6, 0.026, brown, 5)
   }
 }
-const ivy = ['foliage:#5e8a3c', 'foliage:#4f7834', 'foliage:#74a04a', 'foliage:#46692f']
-/** Virginia creeper: many small leaves flat against the brickwork. */
-export function creeperWall(k: Kit, l: number, r: number, low: number, high: number, seed: number) {
-  const n = Math.round((r - l) * (high - low) * 8)
-  for (let i = 0; i < n; i++) {
-    const u = (i * 0.61803 + seed) % 1,
-      v = (i * 0.75488 + seed * 0.37) % 1,
-      s = 0.34 + 0.2 * ((i * 0.5698) % 1)
-    // The edges fray out.
-    const y = low + v * (high - low - 0.5 * Math.abs(2 * u - 1) * ((i * 0.37) % 1))
-    k.box(l + u * (r - l), y, 0.05 + 0.025 * (i % 3), s, s * 0.8, 0.08, ivy[i % 4], 0, 0.12 * ((i % 5) - 2), i * 1.1)
-  }
+/** Virginia creeper within a stretch of the wall. Its edges fray out. */
+function creeperWall(k: Kit, l: number, r: number, low: number, high: number, seed: number) {
+  const n = Math.max(3, Math.round((r - l) / 1.1))
+  const edge = (y: number, by: number, i: number) => y + by * (((i * 0.61803 + seed) % 1) - 0.5)
+  const line: Vec2[] = [
+    ...Array.from({ length: n + 1 }, (_, i): Vec2 => [l + (i * (r - l)) / n, edge(low, 0.6, i)]),
+    ...Array.from({ length: n + 1 }, (_, i): Vec2 => [r - (i * (r - l)) / n, edge(high, 0.7, i + 5)]),
+  ]
+  wallIvy(k, Math.round(seed * 100), line, '#6a9444', { each: 3, size: 0.4 })
 }
 
 export function orchardCourt(k: Kit, site: Feature) {

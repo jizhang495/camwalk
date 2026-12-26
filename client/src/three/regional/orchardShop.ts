@@ -4,7 +4,7 @@ import type { Kit } from '../kit'
 import { chimney, gault, gutter, mixed, red } from './earlStreetParts'
 import { roundDoor, streetPlate } from './emmanuelRoadParts'
 import { houseSash, panelledDoor } from './jesusLaneHouses'
-import { both, brick, downpipe, gable, groove, onFront, wall } from './parkerParts'
+import { both, brick, downpipe, gable, onFront, wall } from './parkerParts'
 import { slope } from './wesleyCourt'
 
 // 17 Orchard Street, the former corner shop at Clarendon Street and once a beerhouse.
@@ -14,10 +14,10 @@ import { slope } from './wesleyCourt'
 // Eaves and ridge follow the 2022 height survey. The fascia carries no name.
 const coat = 'paintedStock:#efeeea',
   white = '#f0eee7',
-  green = 'enamel:#1f5a45',
-  deep = 'enamel:#194a39',
+  green = 'enamel:#2f7d61',
+  deep = 'enamel:#27694f',
   dark = 'enamel:#231d19',
-  tileBlack = 'stock:#4b423c',
+  tileBlack = 'stock:#746960',
   slate = 'slate:#77797e'
 /** The door stands across the corner, this far from it on both sides. */
 const cut = 0.92,
@@ -26,6 +26,12 @@ const cut = 0.92,
   top = 5,
   low = 0.86,
   head = 2.6
+
+/** How far the great fascia leans out, and the mitre of its boards at the splay. */
+const out: [number, number] = [0.14, 0.44],
+  bend = Math.tan(Math.PI / 8)
+const shopSash = (k: Kit) => (o: Opening) =>
+  houseSash(k, o, { columns: 2, rows: 1, trim: white, sill: white, glass: 'glass:#3b444c' })
 
 type Pane = { l: number; r: number; board?: boolean; bar?: boolean }
 /** Shop windows with their blinds down, over glazed bricks and between green posts. */
@@ -87,16 +93,13 @@ function fascia(k: Kit, a: Vec2, b: Vec2, y: number, reach: [number, number], en
   })
 }
 
-export function orchardShop(k: Kit, site: Feature, base: number, y: number) {
+export function orchardShop(k: Kit, base: number, y: number) {
   // The caller works in the frame of the Orchard Street front, from the corner at x = 0.
   const upper = [
     { x: 1.78, w: 0.92 },
     { x: 4.45, w: 0.85 },
     { x: 5.95, w: 0.8 },
   ]
-  const lights = (o: Opening) => {
-    houseSash(k, o, { columns: 2, rows: 1, trim: white, sill: white, glass: 'glass:#3b444c' })
-  }
   // First floor over the whole front.
   brick(
     k,
@@ -106,7 +109,7 @@ export function orchardShop(k: Kit, site: Feature, base: number, y: number) {
     y + top,
     coat,
     upper.map(({ x, w }) => opening(x, w, y + 3.55, y + 4.84, 0.11)),
-    lights,
+    shopSash(k),
     white
   )
   k.box(0.66, y + 4.18, 0.012, 1.02, 1.42, 0.035, green)
@@ -219,42 +222,12 @@ export function orchardShop(k: Kit, site: Feature, base: number, y: number) {
   k.tri([0.02, y + 0.04, -cut], [cut, y + 0.04, -0.02], [0.02, y + 0.04, -0.02], 'stone:#b3ab9a')
   // Soffit of the overhanging corner.
   k.tri([0, y + 2.63, 0], [cut + 0.1, y + 2.63, 0], [0, y + 2.63, -cut - 0.1], deep)
-  // Fascia: Clarendon Street, the corner, Orchard Street.
-  const out: [number, number] = [0.14, 0.44],
-    bend = Math.tan(Math.PI / 8)
+  // Fascia: the corner, then Orchard Street.
   fascia(k, [cut, 0], [3.5, 0], y, out, [bend, 0])
   k.box(3.52, y + 2.98, 0.17, 0.12, 0.72, 0.34, white)
   k.box(3.52, y + 3.36, 0.22, 0.16, 0.22, 0.46, deep)
   fascia(k, c[0], c[1], y, out, [bend, bend])
 
-  // The Clarendon Street side, in the frame of its own wall. Its right end is the corner.
-  onFront(k, site, 3, (w, own, grade) => {
-    const v = grade(w / 2, 0.5),
-      u = w - cut
-    brick(
-      k,
-      [0, 0],
-      [w, 0],
-      v + 2.62,
-      y + top,
-      coat,
-      [opening(1.75, 0.9, v + 3.55, v + 4.84, 0.11), opening(4.95, 0.92, v + 3.55, v + 4.84, 0.11)],
-      lights,
-      white
-    )
-    brick(k, [0, 0], [0.62, 0], own, v + 2.62, coat)
-    windows(k, 0.62, u - 0.18, own, v, [
-      { l: 0.7, r: 2.55, bar: true },
-      { l: 2.62, r: 3.3, board: true },
-      { l: 3.38, r: u - 0.24, bar: true },
-    ])
-    k.box(u - 0.09, v + 1.34, 0.015, 0.2, 2.68, 0.09, green)
-    fascia(k, [0.55, 0], [u, 0], v, out, [0, bend])
-    k.box(0.53, v + 2.98, 0.17, 0.12, 0.72, 0.34, white)
-    streetPlate(k, 6.35, v + 3.62, 1.45, 'CLARENDON STREET', 0.03)
-    gutter(k, 0, w, 0, y + top)
-    downpipe(k, 0.12, 0, v + 0.03, y + top - 0.1, 'metal:#7d858a')
-  })
   // Low hipped roof. The ridge runs with Orchard Street to the gable of No. 18.
   const [near, far] = [y + top, y + top - 0.1],
     ridgeY = y + 7.4,
@@ -280,4 +253,34 @@ export function orchardShop(k: Kit, site: Feature, base: number, y: number) {
   chimney(k, 3.7, 4.1, [0.62, 1.3], y + 6, y + 9.35, [red, red, red], gault)
   chimney(k, wide - 0.35, 3.2, [0.6, 1], y + 6.6, y + 9.95, [red, red], mixed, 0.6)
 }
-export { groove }
+
+/** The Clarendon Street side, in the frame of its own wall. Its right end is the corner. */
+export function shopSide(k: Kit, site: Feature, y: number) {
+  onFront(k, site, 3, (w, own) => {
+    const v = y,
+      u = w - cut
+    brick(
+      k,
+      [0, 0],
+      [w, 0],
+      v + 2.62,
+      y + top,
+      coat,
+      [opening(1.75, 0.9, v + 3.55, v + 4.84, 0.11), opening(4.95, 0.92, v + 3.55, v + 4.84, 0.11)],
+      shopSash(k),
+      white
+    )
+    brick(k, [0, 0], [0.62, 0], own, v + 2.62, coat)
+    windows(k, 0.62, u - 0.18, own, v, [
+      { l: 0.7, r: 2.55, bar: true },
+      { l: 2.62, r: 3.3, board: true },
+      { l: 3.38, r: u - 0.24, bar: true },
+    ])
+    k.box(u - 0.09, v + 1.34, 0.015, 0.2, 2.68, 0.09, green)
+    fascia(k, [0.55, 0], [u, 0], v, out, [0, bend])
+    k.box(0.53, v + 2.98, 0.17, 0.12, 0.72, 0.34, white)
+    streetPlate(k, 6.35, v + 3.62, 1.45, 'CLARENDON STREET', 0.03)
+    gutter(k, 0, w, 0, y + top)
+    downpipe(k, 0.12, 0, v + 0.03, y + top - 0.1, 'metal:#7d858a')
+  })
+}

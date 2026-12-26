@@ -24,10 +24,10 @@ export function bush(
       { seed, size, cards: Math.round((dense * 6 * width * height) / size ** 2) }
     )
     if (!bloom) return
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 9; i++) {
       const a = seed + i * 2.4,
         r = width * (0.16 + 0.05 * (i % 4))
-      k.ball(x + r * Math.cos(a), height * (0.82 + 0.07 * (i % 3)), z + r * Math.sin(a), 0.045, 0.055, 0.045, bloom)
+      k.ball(x + r * Math.cos(a), height * (0.78 + 0.08 * (i % 3)), z + r * Math.sin(a), 0.026, 0.05, 0.026, bloom)
     }
   })
 }

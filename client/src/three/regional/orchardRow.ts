@@ -1,7 +1,7 @@
 import type { Feature, Vec2 } from '../../geo'
 import { opening, panel, type Opening, type Point } from '../blocks/botolphMasonry'
 import type { Kit } from '../kit'
-import { orchardShop } from './orchardShop'
+import { orchardShop, shopSide } from './orchardShop'
 import { bays, party, railed, steps, type Bay, type Side } from './orchardRowPlan'
 import {
   buff,
@@ -24,6 +24,7 @@ import {
 } from './earlStreetParts'
 import { houseSash } from './jesusLaneHouses'
 import { both, brick, downpipe, flight, floor, onFront, pipe, railings, wall, type Grade } from './parkerParts'
+import { wallIvy } from './wallIvy'
 import { slope } from './wesleyCourt'
 
 // 17 to 31 Orchard Street. Fifteen houses of about 1825 to 1890, no two alike. All but the
@@ -467,20 +468,6 @@ function dentilRow(k: Kit, l: number, r: number, y: number, tint: string) {
   for (let i = 0; i < n; i++) k.box(l + ((i + 0.5) * (r - l)) / n, y - 0.215, 0.03, 0.105, 0.09, 0.09, tint)
 }
 
-/** Leaves of a creeper over a stretch of wall. */
-function creeper(k: Kit, l: number, r: number, low: number, high: number, seed: number) {
-  const n = Math.round((r - l) * (high - low) * 9),
-    tints = ['foliage:#4f7138', 'foliage:#5f8443', 'foliage:#456233', 'foliage:#6d9049']
-  for (let i = 0; i < n; i++) {
-    const u = (i * 0.61803 + seed) % 1,
-      v = (i * 0.75488 + seed * 0.37) % 1
-    const s = 0.3 + 0.18 * ((i * 0.5698) % 1),
-      x = l + u * (r - l),
-      y = low + v * (high - low)
-    k.box(x, y, 0.045 + 0.02 * (i % 3), s, s * 0.8, 0.07, tints[i % 4], 0, 0.3 * ((i % 5) - 2) * 0.4, i * 1.1)
-  }
-}
-
 function forecourts(k: Kit, side: Side, grade: Grade) {
   for (const { side: own, l, r, out, high, kind } of railed) {
     if (own !== side) continue
@@ -615,7 +602,7 @@ export function orchardRow(k: Kit, site: Feature) {
       const near = (u: number) => grade(u, 0.6)
       if (far) {
         const shop = near(3.5)
-        orchardShop(k, site, base, shop)
+        orchardShop(k, base, shop)
         canted(k, bays.n21, base, near(23.1), [[0.75, 2.35]], { top: 2.95, frieze: true })
         canted(
           k,
@@ -651,8 +638,26 @@ export function orchardRow(k: Kit, site: Feature) {
           ],
           panes
         )
-        creeper(k, 9.7, 12.95, near(11) + 2.45, near(11) + 5, 0.3)
-        creeper(k, 13.1, 14, near(13.5) + 2.6, near(13.5) + 5.1, 0.8)
+        // Creeper between the windows of 28 and 29.
+        const c = near(12)
+        const grown = (seed: number, line: Vec2[]) =>
+          wallIvy(k, seed, line.map(([x, y]): Vec2 => [x, c + y]), '#5f8443', { each: 3, size: 0.36 })
+        grown(3, [
+          [9.05, 2.75],
+          [11.4, 2.55],
+          [11.5, 5.1],
+          [10.55, 5.1],
+          [10.5, 3.2],
+          [9.1, 3.15],
+        ])
+        grown(4, [
+          [12.55, 0.4],
+          [13.25, 0.4],
+          [13.45, 2.75],
+          [13.4, 5.15],
+          [12.5, 5.05],
+          [12.6, 2.6],
+        ])
         for (const x of [20.6, 26.1])
           for (const s of both) {
             const v = near(x)
@@ -663,6 +668,11 @@ export function orchardRow(k: Kit, site: Feature) {
       }
       forecourts(k, side, grade)
     })
+  let shop = 0
+  onFront(k, site, 4, (_, __, grade) => {
+    shop = grade(3.5, 0.6)
+  })
+  shopSide(k, site, shop)
   onFront(k, site, 6, (w, base) => {
     // The end wall next to 32 and the rest of the west gable stand in the roof above.
     k.box(w / 2, base + 0.05, 0.01, w, 0.1, 0.02, gault)
