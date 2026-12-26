@@ -80,7 +80,7 @@ about ten seconds and 500 MB for a building. Give several IDs to share the start
 | Report    | Meaning                                                           | Repair                                                                               |
 | --------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | `WALK`    | A walker goes through something drawn 0.35–1.6 m above the ground | Add a solid in the plan that supplies `regionalFurniture` or the pieces of the place |
-| `BLOCKED` | Solid ground lies open to the eye before the drawn walls          | Shape the solid like the drawn plan, or draw what stops people                       |
+| `BLOCKED` | Solid ground lies open to the eye, or the drawn walls have a gap  | Shape the solid like the drawn plan, draw what stops people, or close the gap        |
 | `HOLE`    | From where people stand one looks into a roof or a wall           | Close the wall or the ceiling. The report names a point to look from                 |
 | `FLICKER` | Two colours lie in one plane and overlap                          | Move one face 1 cm, or end the lower one where the upper begins                      |
 

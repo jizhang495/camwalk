@@ -23,6 +23,8 @@ export type Fault = {
   eye?: number[]
   text: string
   source: string[]
+  /** A piece of furniture that seems to have nothing drawn on it. */
+  solid?: Feature
 }
 
 // Vite collects the models and places. Here they load one at a time, as they are asked for.
@@ -342,6 +344,9 @@ const step = 0.1
 const enclosed = 0.7
 /** Step of the second look into a hole, in metres. */
 const hand = 0.12
+// A court holds more cells than a call takes arguments.
+const most = (values: number[]) => values.reduce((a, b) => (b > a ? b : a), -Infinity)
+const least = (values: number[]) => values.reduce((a, b) => (b < a ? b : a), Infinity)
 const m1 = (v: number) => v.toFixed(1)
 const m2 = (v: number) => v.toFixed(2)
 
@@ -386,7 +391,36 @@ async function check(site: Feature) {
     k.prism(b.points, foot - 2, foot + tall)
   }
   const scene = new Scene(k, site, own, owners)
-  return [...scene.walkThrough(), ...scene.blocked(), ...scene.holes(), ...scene.flicker()]
+  const faults = [...scene.walkThrough(), ...scene.blocked(), ...scene.holes(), ...scene.flicker()]
+  const drawn = await drawnFurtherOff(site, all, faults)
+  return faults.filter((fault) => !drawn.has(fault))
+}
+
+/** The grounds of a college often belong to one of its models, which can stand well away. */
+async function drawnFurtherOff(site: Feature, painted: Feature[], faults: Fault[]) {
+  const drawn = new Set<Fault>()
+  const bare = faults.filter(({ solid }) => solid)
+  if (!bare.length) return drawn
+  const near = boxOf(site.points, 80)
+  const more = region.buildings.filter(
+    (b) => !painted.includes(b) && buildingDetails.has(b.id) && meet(boxes.get(b)!, near)
+  )
+  const packs = packsFor(more.flatMap((b) => placeHomes.get(b.id) ?? []))
+  await Promise.all((buildingDetails.tile(more, packs)?.packs ?? []).map((pack) => pack.load()))
+  const k = new Recorder([0, 0, 0])
+  k.owner = 1
+  for (const b of more)
+    rigid(k as unknown as Kit, foundationLevel(b), () => paintRegionalBuilding(k as unknown as Kit, b.id))
+  const areas = bare.map((fault) => ({ fault, box: boxOf(fault.solid!.points), count: 0 }))
+  for (let i = 0; i < k.count * 9; i += 9) {
+    const [x, y, z] = k.position.subarray(i, i + 3)
+    for (const area of areas)
+      if (x > area.box.west && x < area.box.east && z > area.box.north && z < area.box.south) {
+        const up = y - terrainHeight(x, z)
+        if (up > 0.25 && up < 2 && ++area.count > 3) drawn.add(area.fault)
+      }
+  }
+  return drawn
 }
 
 class Scene {
@@ -727,6 +761,31 @@ class Scene {
     }
   }
 
+  /** Metres from each cell to the nearest thing drawn, near enough. */
+  private distances() {
+    const { w, h, seen } = this
+    const far = Float32Array.from(seen, (s) => (s ? 0 : 1e6))
+    const pass = (order: number, near: [number, number, number][]) => {
+      for (let n = 0; n < w * h; n++) {
+        const i = order > 0 ? n : w * h - 1 - n,
+          x = i % w
+        for (const [dx, dz, long] of near) {
+          const j = i + dz * w + dx
+          if (x + dx >= 0 && x + dx < w && j >= 0 && j < w * h) far[i] = Math.min(far[i], far[j] + long)
+        }
+      }
+    }
+    const [straight, slant] = [step * 0.96, step * 1.36]
+    for (const s of [1, -1])
+      pass(s, [
+        [-s, 0, straight],
+        [-s, -s, slant],
+        [0, -s, straight],
+        [s, -s, slant],
+      ])
+    return far
+  }
+
   /** Walk in from the edge of the box, 25 cm clear of whatever is drawn but through the solids. */
   private goIn() {
     const { box, site, w, h, seen } = this
@@ -815,10 +874,10 @@ class Scene {
     const turn = Math.atan2(2 * b, a - c) / 2
     const [s, t] = [Math.sin(turn), Math.cos(turn)]
     const size = [xs.map((x, i) => x * t + zs[i] * s), xs.map((x, i) => zs[i] * t - x * s)].map(
-      (v) => Math.max(...v) - Math.min(...v) + step
+      (v) => most(v) - least(v) + step
     )
     const near = xs.map((x, i) => Math.hypot(x - mx, zs[i] - mz))
-    const middle = near.indexOf(Math.min(...near))
+    const middle = near.indexOf(least(near))
     return { long: size[0], wide: size[1], x: xs[middle], z: zs[middle], xs, zs }
   }
 
@@ -843,7 +902,7 @@ class Scene {
         // A neighbour with a model of its own has its own report.
         const { owner } = k.parts[part]
         if (owner && buildingDetails.has(this.owners[owner])) return
-        const [foot, top] = [Math.min(...group.map((i) => low[i])), Math.max(...group.map((i) => high[i]))]
+        const [foot, top] = [least(group.map((i) => low[i])), most(group.map((i) => high[i]))]
         found.push({ ...this.spread(group), foot, top, part })
       })
       return found
@@ -908,27 +967,57 @@ class Scene {
           }
       edge = next
     }
+    const room = this.distances()
+    // For each cell the narrowest place on the widest way in.
+    const neck = new Int32Array(w * h).fill(-1),
+      width = new Float32Array(w * h).fill(-1)
+    const levels: number[][] = []
+    const push = (i: number, free: number, from: number) => {
+      if (free <= width[i]) return
+      width[i] = free
+      neck[i] = from
+      ;(levels[Math.floor(free / step)] ??= []).push(i)
+    }
+    for (let i = 0; i < w * h; i++) if (depth[i] === 1) push(i, room[i], i)
+    for (let l = levels.length - 1; l >= 0; l--)
+      for (let i = levels[l]?.pop(); i !== undefined; i = levels[l].pop()) {
+        const free = width[i]
+        if (Math.floor(free / step) !== l) continue
+        for (const j of beside(i))
+          if (state[j] === 2) push(j, Math.min(free, room[j]), room[j] < free ? j : neck[i])
+      }
     const found: Fault[] = []
     this.cells(
       Uint8Array.from(depth, (d) => +(d > 0)),
       1,
       (group) => {
         // The body of a walker reaches a little further, up to the drawn wall.
-        const deep = Math.max(...group.map((i) => depth[i])) * step + 0.25,
+        const deep = most(group.map((i) => depth[i])) * step + 0.25,
           area = group.length * step * step
         if (deep < 0.6 || area < 0.5) return
         const { long } = this.spread(group)
         const at = group.reduce((a, b) => (depth[b] > depth[a] ? b : a))
         const [x, z] = this.spot(at)
         const owner = this.solidAt(x, z)
-        const solid = !owner || owner === site ? 'The outline' : owner.id
+        const outline = !owner || owner === site
+        // Nobody expects to walk between cycle stands or into a bush.
+        if (!outline && !group.some((i) => room[i] > 0.8)) return
+        const middle = group.reduce((a, b) => (room[b] > room[a] ? b : a)),
+          gap = neck[middle],
+          wide = room[gap] * 2
+        const way = `${m1(wide)} m wide at ${this.where(...this.spot(gap))}`
+        const far = deep > 25 ? 'over 25' : m1(deep)
         found.push({
           kind: 'BLOCKED',
           id: site.id,
           size: area,
-          at: [x, z],
-          text: `${m1(area)} m2 of open ground are solid, ${m1(long + 0.5)} m long. ${solid} stops people up to ${m1(deep)} m short of ${this.where(x, z)}`,
+          at: deep > 3 ? this.spot(gap) : [x, z],
+          text:
+            area > 60 && deep > 6 && wide < room[middle] * 1.4
+              ? `the drawn walls have a gap ${way}, and ${m1(area)} m2 inside lie open to the eye`
+              : `${m1(area)} m2 of open ground are solid, ${m1(long + 0.5)} m long. ${outline ? 'The outline' : owner.id} stops people up to ${far} m short of ${this.where(x, z)}${deep > 3 ? `. The way in is ${way}` : ''}`,
           source: [],
+          solid: outline ? undefined : owner,
         })
       }
     )
@@ -1066,7 +1155,7 @@ class Scene {
       if (!centre) continue
       const r = opening(centre)
       // From further off a small gap is lost among the shadows.
-      if (side < Math.max(3 * hand - 0.01, r * 0.014)) continue
+      if (side < Math.max(3 * hand - 0.01, r * 0.02)) continue
       const deep = centre.distance - r
       const [x, y, z] = this.world(...centre.at(r)),
         eye = this.world(...seen.view.eye)
@@ -1081,13 +1170,13 @@ class Scene {
         return !!hit && hit.t < own
       }
       if (flat < 0.3 && !roofed(centre.distance - 0.7) && roofed(centre.distance + 0.7)) continue
-      if (flat < 0.3 && deep < 1.5 && beyond > 0.3) continue
+      if (flat < 0.3 && deep < 1.5 && (beyond > 0.3 || side < 0.6)) continue
       if (area < 0.3) continue
       // Over the head of a wall one sees the same dark underside of the roof as under its eaves,
       // and a balcony under the roof has a floor.
       const floored = under && this.n[under.t * 3 + 1] > 0.95
       const [ux, , uz] = this.world(...centre.at(centre.distance - 0.3))
-      if (flat > 0.3 && (deep < 1.5 || floored || this.reach(ux, uz))) continue
+      if (flat > 0.3 && (deep < 2 || floored || this.reach(ux, uz))) continue
       const part = k.parts[k.part[centre.t]]
       gaps.push({
         kind: 'HOLE',
@@ -1292,7 +1381,8 @@ function alike(a: string, b: string) {
     const i = tint.indexOf(':')
     return i < 0 ? ['matte', tint] : [tint.slice(0, i), tint.slice(i + 1)]
   })
-  if (f !== g || !/^#\w{6}$/.test(c) || !/^#\w{6}$/.test(d)) return false
+  const pale = /^(stone|portland)$/
+  if ((f !== g && !(pale.test(f) && pale.test(g))) || !/^#\w{6}$/.test(c) || !/^#\w{6}$/.test(d)) return false
   return [1, 3, 5].every(
     (i) => Math.abs(parseInt(c.slice(i, i + 2), 16) - parseInt(d.slice(i, i + 2), 16)) < 12
   )
@@ -1308,12 +1398,18 @@ for (const id of wanted) {
     continue
   }
   const begun = performance.now()
-  const faults = await check(site)
+  const faults = await check(site).catch((error: Error) => {
+    // One model that cannot be painted must not hide what the others have.
+    console.error(id, 'cannot be checked:', error.stack)
+    process.exitCode = 1
+    return []
+  })
   const order: Kind[] = ['WALK', 'BLOCKED', 'HOLE', 'FLICKER']
   faults.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind) || b.size - a.size)
   const name = buildingDetails.get(id)?.name ?? site.tags.name ?? 'home without a model'
   if (json) {
-    console.log(JSON.stringify({ id, name, seconds: (performance.now() - begun) / 1000, faults }))
+    const plain = faults.map(({ solid, ...fault }) => fault)
+    console.log(JSON.stringify({ id, name, seconds: (performance.now() - begun) / 1000, faults: plain }))
     continue
   }
   console.log(`${id} ${name}: ${faults.length ? faults.length + ' to look at' : 'nothing found'}`)
