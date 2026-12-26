@@ -16,8 +16,9 @@ import type { BuildingDetail } from './types'
 // the back from Castle Mound in May 2015, https://www.geograph.org.uk/photo/4502360
 // Measured: the roof in the Environment Agency 1 m survey of 11 December 2019.
 // Estimates: the lengths of wall between the bays, from the perspective of the
-// front view, dark frames at the back, which were red in 2015, the rear wing beyond its glazed gable, and the depth of the planter,
-// which is narrower here because the mapped pavement runs close to the wall.
+// front view, the rear wing beyond its glazed gable, dark frames at the back, which
+// were red in 2015, and the depth of the planter, which is narrower here because the
+// mapped pavement runs close to the wall.
 const buff = coat('gault:#c7a878'),
   redBrick = coat('brick:#a05a44'),
   frame = '#3c4043',
