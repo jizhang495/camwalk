@@ -132,7 +132,15 @@ for (const [s, to] of [
 const yardEnd = -15.6
 edges.push({
   kind: 'wall',
-  line: [rowAt(0.13, -5.2), rowAt(0.13, yardEnd), rowAt(43, yardEnd), rowAt(rowLong - 0.1, yardEnd)],
+  line: [rowAt(9.3, yardEnd), rowAt(48, yardEnd), rowAt(rowLong - 0.1, yardEnd)],
+  height: 2.1,
+  tint: old,
+  coping: cap,
+})
+// The garages at the north end close the yards of 15 and 16.
+edges.push({
+  kind: 'wall',
+  line: [rowAt(0.13, -5.2), rowAt(0.05, -14.75)],
   height: 2.1,
   tint: old,
   coping: cap,
@@ -141,7 +149,7 @@ for (const s of [...houses.slice(1).map((h) => h.l), rowLong - 0.1]) {
   const room = rearRooms.filter(([l, r]) => s > l - 0.12 && s < r + 0.12).map(([, , back]) => back)
   edges.push({
     kind: 'wall',
-    line: [rowAt(s, -Math.max(mainDepth(s - 0.05), ...room) - 0.06), rowAt(s, yardEnd + 0.15)],
+    line: [rowAt(s, -Math.max(mainDepth(s - 0.05), ...room) - 0.06), rowAt(s, s < 9 ? -14.75 : yardEnd + 0.15)],
     height: 1.65,
     tint: old,
     depth: 0.2,

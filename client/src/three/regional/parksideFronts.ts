@@ -12,6 +12,7 @@ import {
   brick,
   door,
   downpipe,
+  gable,
   gault,
   groove,
   lead,
@@ -29,6 +30,7 @@ import {
 import {
   corner,
   cornerAt,
+  gardenBushes,
   gardenWall,
   lean,
   low,
@@ -234,7 +236,19 @@ function leanTo(k: Kit, base: number) {
   const { l, r, far, low, high } = lean,
     near = -11.57
   brick(k, [l, far], [-0.54, near], base, low, gault)
-  k.tri([l, low, far], [-0.54, low, near], [-0.54, high, near], gault)
+  const slopes = (a: Vec2, b: Vec2, from: number, to: number, tint: string) =>
+    gable(
+      k,
+      a,
+      b,
+      low,
+      [
+        [0, from],
+        [Math.hypot(b[0] - a[0], b[1] - a[1]), to],
+      ],
+      tint
+    )
+  slopes([l, far], [-0.54, near], low, high, gault)
   brick(
     k,
     [r, far],
@@ -246,7 +260,7 @@ function leanTo(k: Kit, base: number) {
     (o) => (o.sill < 0.5 ? door(k, o, 'enamel:#2f6b52') : light(k)(o))
   )
   brick(k, [r, near - 0.14], [r, far], base, low, sooty)
-  k.tri([r, low, near - 0.14], [r, low, far], [r, high, near - 0.14], sooty)
+  slopes([r, near - 0.14], [r, far], high, low, sooty)
   const e = low - 0.05
   slope(
     k,
@@ -287,20 +301,14 @@ function garden(k: Kit, grade: Grade) {
           y = grade(at(0), at(1)),
           x = (t - 0.5) * d
         k.box(x, y + high / 2 - 0.1, 0, d / n + 0.01, high + 0.1, 0.28, 'stock:#a89c86')
-        k.box(x, y + 0.22, 0, d / n + 0.01, 0.66, 0.34, 'stock:#8d8375')
+        k.box(x, y + 0.22, 0, d / n - 0.02, 0.66, 0.34, 'stock:#8d8375')
         k.box(x, y + high - 0.02, 0, d / n + 0.01, 0.1, 0.34, 'stock:#8b8478')
       }
       const y = grade(...line[i])
       if (i === 1)
         k.at(0, 0, 0.15, 0, () => ivy(k, [-1.4, 0.9], [y + 0.9, y + high + 0.3], { seed: 9, per: 30 }))
     })
-  for (const [i, [u, v, wide, tall]] of (
-    [
-      [1.7, -16.6, 2.4, 3.5],
-      [1.9, -20.4, 2.8, 4.2],
-      [2.3, -24.6, 2.2, 3.2],
-    ] as const
-  ).entries())
+  for (const [i, [u, v, wide, tall]] of gardenBushes.entries())
     leafyShrub(k, [u, grade(u, v), v], wide, tall, foliage(['#6f8748', '#5d7a40', '#6a8045'][i]), {
       seed: i + 4,
     })
@@ -414,10 +422,20 @@ export function parksidePediment(k: Kit, site: Feature) {
     // The middle bay stands forward and runs up into the open pediment.
     const mid = opening(half, 1.44, steps.top, 3.3, 0.28)
     k.at(0, 0, 0.12, 0, () => {
-      brick(k, [c - half, 0], [c + half, 0], base, top + 0.2, tint, [upper(half), mid], (o) => {
-        if (o.sill > 3) return window(o)
-        frontDoor(k, o)
-      })
+      brick(
+        k,
+        [c - half, 0],
+        [c + half, 0],
+        base,
+        top + 0.2,
+        tint,
+        [upper(half), mid],
+        (o) => {
+          if (o.sill > 3) return window(o)
+          frontDoor(k, o)
+        },
+        stone
+      )
       for (const s of both)
         wall(k, s < 0 ? [c - half, -0.12] : [c + half, 0], s < 0 ? [c - half, 0] : [c + half, -0.12], (d) =>
           panel(k, 0, (base + top) / 2, 0, d, top - base, tint, 0.86)
@@ -622,8 +640,7 @@ function roofs(k: Kit, w: number, c: number) {
   slope(k, slates, [l, 8.1, near], [l, 8.1, far], [m, 10.65, far + 1.6], [m, 10.65, near])
   slope(k, slates, [l, 8.1, far], [n, 7.6, far], [m, 10.65, far + 1.6])
   k.tri([l, 8.1, near], [n, 7.6, near], [m, 10.65, near], sooty)
-  k.tri([l, 7.3, far + 0.15], [l, 7.3, near], [l, 8.1, near], sooty)
-  k.tri([l, 7.3, far + 0.15], [l, 8.1, near], [l, 8.1, far + 0.15], sooty)
+  brick(k, [l, far + 0.15], [l, near], 7.3, 8.1, sooty)
   cap(k, [m, 10.65, near], [m, 10.65, far + 1.6], 0.08)
   slope(k, lead, [10.6, 3.7, -18.15], [w + 0.05, 3.7, -18.15], [w + 0.05, 4.1, -14.2], [10.6, 4.1, -14.2])
   k.box(3.6, 8.75, -8.3, 1.9, 1.5, 1.9, '#a9a79d')

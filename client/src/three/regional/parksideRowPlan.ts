@@ -53,6 +53,12 @@ export const gardenWall: { line: Vec2[]; high: number } = {
   ],
   high: 2.35,
 }
+/** Bushes behind it: place, width and height. */
+export const gardenBushes: [u: number, v: number, wide: number, high: number][] = [
+  [1.7, -16.6, 2.4, 3.5],
+  [1.9, -20.4, 2.8, 4.2],
+  [2.3, -24.6, 2.2, 3.2],
+]
 
 /** The rails of 22 curve in to its steps. */
 export const steps = { at: 6.42, half: 1.15, top: 0.5, out: 1.25 }
@@ -175,6 +181,7 @@ function solids(): Solid[] {
       0.3,
       gardenWall.high
     ),
+    ...gardenBushes.map(([u, v, wide, high], i) => solidPost(`shrub-${i}`, cornerAt(u, v), 0.8 * wide, high)),
     solidPost('low-pier', cornerAt(low.pier, low.rail), 0.5, 1.7),
     ...pedimentRails.flatMap((line, i) =>
       solidLine(

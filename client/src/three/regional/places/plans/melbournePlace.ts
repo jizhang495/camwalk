@@ -16,6 +16,14 @@ import { guards, plot } from '../../yardPlan'
 // Melbourne Place with its front gardens, and the gateway of the college drive. The figures
 // and photographs are in melbourneGardens.ts.
 const closed = guards(melbourneYard)
+/** Sprays spread beyond the drawn line of the loose greenery, most of all at both ends. */
+const spread = (line: Vec2[]): Vec2[] => {
+  const beyond = (a: Vec2, b: Vec2): Vec2 => {
+    const d = Math.hypot(b[0] - a[0], b[1] - a[1])
+    return [a[0] + ((a[0] - b[0]) * 0.6) / d, a[1] + ((a[1] - b[1]) * 0.6) / d]
+  }
+  return [beyond(line[0], line[1]), ...line.slice(1, -1), beyond(line.at(-1)!, line.at(-2)!)]
+}
 const middle = (a: Vec2, b: Vec2): Vec2 => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
 export default {
   bounds: [718, -121, 828, 33],
@@ -23,7 +31,9 @@ export default {
   unraised: ['w147495419'],
   trees,
   walls: [
-    ...closed.walls,
+    ...closed.walls.map(([id, line, depth, high]): [string, Vec2[], number, number] =>
+      id.startsWith('leaves') ? [id, spread(line), 1.7, high] : [id, line, depth, high]
+    ),
     ...collegeRails.map((line, i): [string, Vec2[], number, number] => ['rail-' + i, line, 0.14, 1.65]),
   ],
   solids: [

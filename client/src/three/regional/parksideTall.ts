@@ -257,8 +257,7 @@ function roof(k: Kit) {
   slope(k, slates, g, h, i, j)
   cap(k, g, j)
   k.tri([wing, 7.45, -11.7], [r, 7.45, -11.7], [r, 10.15, -11.7], brown)
-  k.tri([r, 7.45, -11.7], [r, 7.45, -deep], [r, 10.15, -deep], brown)
-  k.tri([r, 7.45, -11.7], [r, 10.15, -deep], [r, 10.15, -11.7], brown)
+  brick(k, [r, -11.7], [r, -deep], 7.45, 10.15, brown)
   // The other side of the same ridge, over the back stairs.
   slope(k, slates, [19.4, 9.6, -11.85], [19.4, 9.6, -deep], [r, 10.2, -deep], [r, 10.2, -11.85])
   brick(k, [19.4, -11.7], [19.4, -deep], 6, 9.58, brown)
@@ -281,8 +280,7 @@ function roof(k: Kit) {
   slope(k, slates, [wing + 0.12, 3.55, -rear], [wing + 0.12, 3.55, -11.7], [m, 4.15, -11.7], [m, 4.15, -rear])
   k.tri([wing, 3.05, -rear + 0.01], [m, 3.05, -rear + 0.01], [m, 4.1, -rear + 0.01], brown)
   k.tri([wing, 3.05, -rear + 0.01], [m, 4.1, -rear + 0.01], [wing, 3.55, -rear + 0.01], brown)
-  k.tri([m, 3.05, -rear], [m, 3.05, end], [m, 4.1, end], brown)
-  k.tri([m, 3.05, -rear], [m, 4.1, end], [m, 4.1, -rear], brown)
+  brick(k, [m, -rear], [m, end], 3.05, 4.1, brown)
   slope(k, lead, [m, 3.1, -rear - 0.1], [inner - 0.1, 3.1, -rear - 0.1], [inner - 0.1, 3.3, end], [m, 3.3, end])
 }
 
