@@ -63,11 +63,11 @@ export const bushes: [s: number, r: number, size: number][] = [
 export const tall: [Vec2, Vec2] = [north(1.2, -6.2), north(29.5, -6.2)]
 /** Pavement from the kerb line of Romsey Road to the garden wall and the low side room of 100. */
 export const apron: Vec2[] = [
-  romsey(118.3, 4.38),
+  romsey(121.6, 4.38),
   romsey(97.4, 4.38),
   romsey(97.4, 7.9),
   romsey(108.1, 7.02),
-  romsey(118.4, 7.83),
+  romsey(119, 7.83),
 ]
 /** Low hump of brick across Romsey Road. */
 export const hump = { s: [38.9, 42.2], r: [-2.85, 2.85], high: 0.04 } as const

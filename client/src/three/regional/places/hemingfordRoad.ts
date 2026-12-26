@@ -4,6 +4,7 @@ import { region } from '../../../geo/region'
 import { paintedSheet, rigid, terrain, type Kit } from '../../kit'
 import { foliage, leafyShrub } from '../../plants'
 import { length, yawOf } from '../../streetPlan'
+import { coat } from '../homeFinish'
 import { homePlans, type HomePlan } from '../homePlan'
 import { gardenWall, hedge, shrub } from '../placeParts'
 import type { Place } from '../placePainters'
@@ -203,6 +204,8 @@ function gable(k: Kit, { wide }: HomePlan) {
   )
 }
 
+/** The red-brown brick of the low walls, as in the kit. */
+const low = coat('brick:#98715f')
 /** Front gardens too narrow for grass: from the wall at the pavement to the house. */
 const gravel: [id: string, homes: number][] = [
   ['w134023661', 6],
@@ -247,7 +250,7 @@ const place: Place = {
     yield
     for (const [kind, line] of fronts)
       if (kind === 'hedge') hedge(k, line, 1.22, 0.34, '#7d8a45')
-      else gardenWall(k, line, 0.66, 'brick:#a07c69', 'stone:#a08a7c')
+      else gardenWall(k, line, 0.66, low.tint, low.tint)
     hedge(k, tall, 2.05, 0.86, '#56793a')
     for (const [s, r, size] of bushes) shrub(k, ...on(s, r), size, size > 0.75 ? '#7b8b46' : '#5a7a41')
     yield
