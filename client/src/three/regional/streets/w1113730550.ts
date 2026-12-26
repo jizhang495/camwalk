@@ -36,13 +36,20 @@ import type { StreetStudy } from '../streetStudies'
 // gardens, the front of 105 to the ground, the places of lamps, poles and cars to a few metres.
 
 type Piece = NonNullable<HomeOptions['add']>[number]
+type Fence = NonNullable<HomeOptions['fences']>[number]
 /** Room behind or beside the house: left, right, front and back, then the wing. */
 const room = (left: number, right: number, front: number, back: number, wing: Wing): Piece => ({
   at: [left, right, front, back],
   wing,
 })
 /** Boards between the back gardens. The kit ends them where a mapped path crosses. */
-const boards = { deep: 17, kind: 'fence', high: 1.6, gate: 'none' } as const
+const boards = (deep: number) => ({ deep, kind: 'fence', high: 1.6, gate: 'none' }) as const
+/** The same around the garden of an end house whose side is not that of its outline: side, party line and depths. */
+const around = (side: number, from: number, party: number, back: number): Fence[] => [
+  ['fence', [side, from], [side, back], 1.7],
+  ['fence', [side, back], [party, back], 1.6],
+  ['fence', [party, 7.4], [party, back], 1.6],
+]
 
 /**
  * Half of a rear wing of two floors, which two homes with their doors side by side share. `wide` is
@@ -87,7 +94,8 @@ const terrace: Omit<HomeRow, 'homes'> = {
   sides: 'gault:#ab9a76',
   garden: 'hedge',
   drive: 'none',
-  yard: boards,
+  divider: 'hedge',
+  dividerHigh: 1.1,
 }
 
 /** Rendered front in its own colour, without heads over the windows. */
@@ -143,7 +151,7 @@ export default {
       gutter: '#2e2f31',
       trim: '#47525f',
       footway: 6.2,
-      yard: boards,
+      yard: boards(17),
       homes: [
         [
           'w132702995',
@@ -198,7 +206,7 @@ export default {
       ring: 'brick:#985c4a',
       bay: { top: 'roof', wide: 2.75, apron: 'render:#ddd8c8', base: 'render:#dcd7c8' },
       footway: 6.2,
-      yard: boards,
+      yard: boards(17),
       homes: [
         [
           'w132703007',
@@ -244,7 +252,7 @@ export default {
         [0.66, 0.9, 2],
       ],
       footway: 6.4,
-      yard: boards,
+      yard: boards(17),
       homes: [
         [
           'w132702993',
@@ -269,6 +277,7 @@ export default {
     {
       ...terrace,
       edge: 18,
+      yard: boards(29),
       footway: 6.6,
       crossing: 5.5,
       homes: [
@@ -284,6 +293,10 @@ export default {
                 glazing: 'mixed',
                 garden: 'privet',
                 gardenWall: 'render:#b9b2a1',
+                flank: 'hedge',
+                walls: { left: { lower: [], upper: [] } },
+                yard: false,
+                fences: around(-2.55, 19, 4.95, 36),
                 paint: '#e7e5de',
                 // Two flat floors on the north side behind the main roof, then one deep low room.
                 add: [
@@ -297,6 +310,7 @@ export default {
                 paint: '#33363b',
                 garden: 'wall',
                 gardenWall: redWall,
+                divider: 'wall',
                 bay: { fascia: '#4a5f86' },
                 add: [shared(0, 7.21, 11.6)],
               },
@@ -305,6 +319,7 @@ export default {
                 garden: 'wall',
                 gardenWall: 'brick:#7c4a3e',
                 piers: 'cap',
+                divider: 'wall',
                 drive: 'front',
                 paint: '#e9e7e0',
                 rearDormers: [[0.62, 2.3, 2]],
@@ -320,6 +335,8 @@ export default {
                 ...coat('render:#e6e5df'),
                 garden: 'open',
                 drive: 'full',
+                gardenWall: redWall,
+                divider: 'wall',
                 paint: '#2f4558',
                 add: [shared(0, 7.21, 11.7)],
               },
@@ -355,11 +372,7 @@ export default {
                 garden: 'hedge',
                 flank: 'fence',
                 paint: '#e6e6e2',
-                add: [
-                  shared(0, 7.21, 11.7),
-                  room(3.05, 4.9, 7.21, 11.7, 3.1),
-                  room(0.1, 4.9, 11.7, 18.5, 2.7),
-                ],
+                add: [shared(0, 7.21, 11.7), room(3.05, 4.9, 7.21, 11.7, 3.1), room(0.1, 4.9, 11.7, 18.5, 2.7)],
               },
             },
           },
@@ -373,6 +386,7 @@ export default {
       ...terrace,
       edge: 18,
       stretch: [1.4, 0],
+      yard: boards(29),
       footway: 7.6,
       crossing: 5.45,
       homes: [
@@ -385,6 +399,8 @@ export default {
               0: {
                 ...coat('render:#e3d9b9'),
                 sides: 'render:#e2dfd4',
+                walls: { left: { lower: [], upper: [] } },
+                flank: 'hedge',
                 stack: 'none',
                 paint: '#3a4f43',
                 add: [shared(4.8, 7.21, 11.4), room(2.4, 4.6, 15.9, 18, 2.2)],
@@ -440,9 +456,18 @@ export default {
                   [0.435, 0.84, 1],
                 ],
                 sides: 'render:#e6e4dc',
+                walls: { right: { lower: [], upper: [] } },
                 stack: 'none',
-                garden: 'wall',
+                // The outline goes on to the middle of the path, so the garden is laid out by hand.
+                garden: 'open',
                 gardenWall: 'render:#cc8a64',
+                yard: false,
+                fences: [
+                  ['wall', [1.7, -7.6], [5.3, -7.6], 0.95, '#d8b98f'],
+                  ['hedge', [5.35, -7.3], [5.35, -0.7], 1.35],
+                  ['fence', [5.35, 0.2], [5.35, 36], 1.7],
+                  ['fence', [0, 36], [5.35, 36], 1.6],
+                ],
                 paint: '#e4e2da',
                 add: [shared(0, 7.21, 11.4), room(0.05, 4.4, 11.4, 17.8, 2.6)],
               },
@@ -456,6 +481,7 @@ export default {
     {
       ...terrace,
       edge: 18,
+      yard: boards(27),
       footway: 7.6,
       crossing: 5.45,
       homes: [
@@ -475,10 +501,17 @@ export default {
                 piers: 'cap',
                 divider: 'hedge',
                 dividerHigh: 1.5,
+                flank: 'hedge',
+                walls: { left: { lower: [], upper: [] } },
+                yard: false,
+                fences: [['fence', [-3.1, 5.8], [-0.1, 5.8], 1.7], ...around(-3.1, 5.8, 4.8, 34)],
                 paint: '#5a2226',
                 add: [
-                  room(-2.8, 0, 5.9, 11.4, 5.7),
-                  room(0, 1.75, 7.21, 11.4, 5.7),
+                  room(-2.8, 0, 5.9, 11.4, {
+                    eaves: 5.7,
+                    walls: { front: { upper: [[0.5, 0.7, 1]] }, left: { upper: [[0.6, 0.7, 1]] }, rear: {} },
+                  }),
+                  room(0, 1.75, 7.21, 11.4, { eaves: 5.7, walls: { rear: { upper: [[0.5, 0.8, 1]] } } }),
                   shared(4.8, 7.21, 11.4),
                   room(-2.8, 3.3, 11.4, 19, 3),
                 ],
@@ -549,8 +582,9 @@ export default {
     {
       ...terrace,
       edge: 24,
-      depth: 7.4,
-      stretch: [0, 4.8],
+      // The last 0.4 m bring every step of the outline behind the main roof.
+      stretch: [0, 4.8, 0, 0.4],
+      yard: boards(21),
       footway: 6,
       crossing: 4.83,
       homes: [
@@ -567,6 +601,8 @@ export default {
                 side: false,
                 sides: 'render:#d9d3c5',
                 doorStyle: 'none',
+                // The way to the side door runs along the pavement.
+                door: 0.4,
                 bay: { at: 0.605, paint: '#e4e0d6' },
                 upperWindows: [
                   [0.41, 0.86, 1],
@@ -577,12 +613,19 @@ export default {
                 stack: 'none',
                 loft: ['box', 'lights'],
                 roofLights: [0.36, 0.72],
-                garden: 'wall',
+                // The outline reaches a metre into the pavement of Hobart Road.
+                garden: 'open',
                 gardenWall: redWall,
-                piers: 'cap',
+                drive: 'front',
+                yard: false,
+                fences: [
+                  ['wall', [1.15, -5.85], [2.5, -5.85], 0.95],
+                  ['wall', [1.15, -5.75], [1.15, -0.2], 0.95],
+                  ...around(1.1, 11.2, 5.8, 28.2),
+                ],
                 walls: { left: { door: 0.62, upper: [] } },
                 paint: '#5b1f22',
-                add: [room(1, 4, 7.41, 11.2, 5.2)],
+                add: [room(1, 4, 7.21, 11.2, 5.2)],
               },
               1: {
                 ...coat('render:#e2dccd'),
@@ -593,19 +636,19 @@ export default {
                 loft: ['lights'],
                 roofLights: [0.14, 0.5],
                 paint: '#2b2d30',
-                add: [shared(4.8, 7.41, 12.2)],
+                add: [shared(4.8, 7.21, 12.2)],
               },
               2: {
                 ...coat('render:#e6dfcb'),
                 paint: '#e8e6df',
-                add: [shared(0, 7.41, 12.2)],
+                add: [shared(0, 7.21, 12.2)],
               },
               3: {
                 ...coat('render:#e9e8e3'),
                 garden: 'open',
                 drive: 'full',
                 paint: '#eceae4',
-                add: [shared(4.8, 7.41, 12.2)],
+                add: [shared(4.8, 7.21, 12.2)],
               },
               // Pale yellow with solar panels, sage green in 2018.
               4: {
@@ -614,17 +657,17 @@ export default {
                 loft: ['box', 'solar', 'light'],
                 roofLights: [0.8],
                 paint: '#eceae4',
-                add: [shared(0, 7.41, 12.2), room(3.05, 4.75, 7.41, 12, 2.9)],
+                add: [shared(0, 7.21, 12.2), room(3.05, 4.75, 7.21, 12, 2.9)],
               },
               5: {
                 ...coat('render:#d9cdbd'),
                 paint: '#4a4540',
-                add: [shared(4.8, 7.41, 12.2), room(0.05, 1.5, 7.41, 12, 2.9)],
+                add: [shared(4.8, 7.21, 12.2), room(0.05, 1.5, 7.21, 12, 2.9)],
               },
               6: {
                 ...coat('render:#e2d8bd'),
                 paint: '#3b5a4b',
-                add: [shared(0, 7.41, 12.2)],
+                add: [shared(0, 7.21, 12.2)],
               },
               7: {
                 ...coat(white),
@@ -632,8 +675,8 @@ export default {
                 gardenWall: redWall,
                 paint: '#6d2f2a',
                 add: [
-                  shared(4.8, 7.41, 12.2),
-                  room(0.3, 1.75, 7.41, 12.2, 2.9),
+                  shared(4.8, 7.21, 12.2),
+                  room(0.3, 1.75, 7.21, 12.2, 2.9),
                   room(2.3, 4.75, 12.2, 13.8, 2.6),
                 ],
               },
@@ -642,40 +685,37 @@ export default {
                 garden: 'open',
                 drive: 'full',
                 paint: '#2c3a56',
-                add: [shared(0, 7.41, 12.2), room(0.05, 3.6, 12.2, 14.4, 2.6)],
+                add: [shared(0, 7.21, 12.2), room(0.05, 3.6, 12.2, 14.4, 2.6)],
               },
               9: {
                 ...coat(cream),
                 garden: 'picket',
                 paint: '#e8e6df',
-                add: [shared(4.8, 7.41, 12.2)],
+                add: [shared(4.8, 7.21, 12.2)],
               },
               10: {
                 ...coat(white),
                 garden: 'wall',
                 gardenWall: gaultWall,
                 paint: '#33363b',
-                add: [shared(0, 7.41, 12.2), room(0.1, 2.8, 12.2, 13.7, 2.6)],
+                add: [shared(0, 7.21, 12.2), room(0.1, 2.8, 12.2, 13.7, 2.6)],
               },
               11: {
                 ...coat('render:#e4ddc9'),
                 paint: '#5f3527',
-                add: [
-                  shared(4.8, 7.41, 12.2),
-                  room(0.1, 1.75, 7.41, 12.2, 3),
-                  room(0.5, 4.75, 12.2, 15, 3.1),
-                ],
+                add: [shared(4.8, 7.21, 12.2), room(0.1, 1.75, 7.21, 12.2, 3), room(0.5, 4.75, 12.2, 15, 3.1)],
               },
               // Hipped towards 101, which stands less than a metre away.
               12: {
                 ...coat(white),
                 roof: ['gable', 'hip'],
                 sides: 'render:#e0ddd2',
+                walls: { right: { lower: [], upper: [] } },
                 stack: 'none',
                 garden: 'wall',
                 gardenWall: redWall,
                 paint: '#e6e4dc',
-                add: [shared(0, 7.41, 12.2), room(0.05, 2.8, 12.2, 15, 3.1)],
+                add: [shared(0, 7.21, 12.2), room(0.05, 2.8, 12.2, 15, 3.1)],
               },
             },
           },
@@ -705,7 +745,7 @@ export default {
         [0.7, 1.3, 2],
       ],
       footway: 5.4,
-      yard: boards,
+      yard: boards(17),
       garden: 'hedge',
       drive: 'none',
       homes: [
@@ -720,7 +760,8 @@ export default {
       edge: 8,
       eaves: 5.5,
       ridge: 7.6,
-      depth: 8.6,
+      depth: 8.2,
+      stretch: [0, 3],
       quoins: false,
       rear: 2.7,
       stackWall: 'gault:#8d7a5e',
@@ -728,7 +769,7 @@ export default {
       gutter: '#2c2d2f',
       footway: 5.4,
       drive: 'none',
-      yard: boards,
+      yard: boards(17),
       homes: [
         [
           'w170463192',
@@ -756,17 +797,28 @@ export default {
                 doorStyle: 'none',
                 porch: 'none',
                 bay: false,
-                lower: [[0.5, 1.7, 3]],
-                upperWindows: [[0.5, 1.2, 2]],
-                side: {
-                  eaves: 5.5,
-                  ridge: 7.3,
-                  roof: 'hip',
-                  walls: {
-                    front: { door: 0.22, lower: [[0.52, 0.4, 1]], upper: [[0.42, 1.15, 2]] },
-                    right: { upper: [[0.6, 0.6, 1]] },
+                // Measured over the whole width from the door end.
+                lower: [[0.72, 1.7, 3]],
+                upperWindows: [[0.72, 1.2, 2]],
+                main: [0, 3.95],
+                side: false,
+                rear: false,
+                door: 2.1,
+                add: [
+                  {
+                    at: [3.95, 6.95, 2.6, 8.2],
+                    wing: {
+                      eaves: 5.5,
+                      ridge: 7.2,
+                      roof: 'hip',
+                      walls: {
+                        front: { door: 0.3, lower: [[0.6, 0.4, 1]], upper: [[0.42, 1.15, 2]] },
+                        right: { upper: [[0.6, 0.6, 1]] },
+                      },
+                    },
                   },
-                },
+                  room(3, 6.95, 8.2, 9.45, 2.7),
+                ],
                 garden: 'fence',
                 paint: '#e2dfd6',
               },
