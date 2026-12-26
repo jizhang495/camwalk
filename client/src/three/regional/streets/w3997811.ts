@@ -1,0 +1,192 @@
+import type { StreetStudy } from '../streetStudies'
+
+// North side of the western Barton Road approach, backing onto the
+// Stukeley plots. Large detached houses in staggered gardens.
+// https://www.greatercambridgeplanning.org/media/sglbrhgx/suburbs-and-approaches-barton-road.pdf
+// OSM wings and the EA 2022 composite give the scale. Doors, materials,
+// driveways, roof junctions and stacks are estimates. Hold front gardens
+// inside the plots, behind the separate cycleway w1580780539.
+export default {
+  homes: [
+    {
+      type: 'gabledDetached',
+      garden: 'open',
+      drive: 'front',
+      paving: 'gravel',
+      screen: false,
+      bins: false,
+      footway: 17.4,
+      homes: [
+        [
+          'w175888426',
+          'R',
+          {
+            edge: 3,
+            eaves: 4.9,
+            ridge: 7.9,
+            wall: 'brick:#a5694d',
+            paint: '#355047',
+            cover: 'plain:#81513e',
+            stack: 'door',
+          },
+        ],
+        [
+          'w175888421',
+          'L',
+          {
+            edge: 5,
+            eaves: 6.3,
+            ridge: 8.6,
+            wall: 'brick:#a45843',
+            upper: 'dash:#ded1b8',
+            cover: 'plain:#96543e',
+            paint: '#673839',
+            stack: 'far',
+            rear: [5.43, 7.81, 'hip'],
+          },
+        ],
+      ],
+    },
+    {
+      type: 'detached',
+      garden: 'open',
+      drive: 'front',
+      paving: 'block',
+      screen: false,
+      bins: false,
+      footway: 17.4,
+      homes: [
+        [
+          'w175888415',
+          'L',
+          {
+            edge: 3,
+            eaves: 6.5,
+            ridge: 8.6,
+            wall: 'render:#dfd7c5',
+            cover: 'plain:#905033',
+            paint: '#323b4b',
+            stack: 'both',
+            porch: 'hood',
+            upperWindows: [
+              [0.14, 1.3, 2],
+              [0.42, 1.77, 3],
+              [0.79, 2.1, 3],
+            ],
+          },
+        ],
+        [
+          'w175888411',
+          'R',
+          {
+            edge: 7,
+            eaves: 5.6,
+            ridge: 8,
+            wall: 'brick:#a7644a',
+            upper: 'render:#e6dece',
+            paint: '#415768',
+            cover: 'plain:#79483e',
+            depth: 6.33,
+            rear: [4.56, 7.06, 'hip'],
+            lower: [[0.34, 1.54, 2]],
+            upperWindows: [
+              [0.16, 1.66, 3],
+              [0.41, 1.39, 2],
+              [0.77, 2.35, 4],
+            ],
+          },
+        ],
+      ],
+    },
+    {
+      type: 'timberedSemi',
+      garden: 'open',
+      drive: 'front',
+      paving: 'gravel',
+      screen: false,
+      bins: false,
+      footway: 17.4,
+      homes: [
+        [
+          'w175888431',
+          'C',
+          {
+            edge: 3,
+            eaves: 5.6,
+            ridge: 7.5,
+            wall: 'brick:#aa6347',
+            upper: 'dash:#e6dcc2',
+            cover: 'plain:#874837',
+            paint: '#355047',
+            bay: { twin: true, wide: 3.69 },
+            stack: 'both',
+            lower: [
+              [0.35, 1.67, 3],
+              [0.65, 1.67, 3],
+            ],
+            upperWindows: [
+              [0.36, 1.69, 3],
+              [0.64, 1.69, 3],
+            ],
+          },
+        ],
+      ],
+    },
+  ],
+  blocks: [
+    [
+      'w175888413',
+      'gardenCourt',
+      {
+        front: 3,
+        eaves: 6.6,
+        ridge: 8.6,
+        glazing: 'bars',
+        sill: '#eee5d5',
+        lintel: 'render:#e4dac6',
+        wall: 'brick:#9d5440',
+        cover: 'plain:#794432',
+        roof: 'hip',
+        floors: 2,
+        door: '#355047',
+        canopy: 'hood',
+        usual: ['wnw', 'wwW'],
+        pitch: 3.52,
+        bay: [2.78, 0.88],
+        bands: [[3.27, 0.13, 'render:#e4dac6']],
+        head: 2.47,
+        sizes: { w: [1.19, 1.59, 2], W: [1.83, 1.62, 3] },
+        walls: { 1: ['W', 'C'], 3: ['w', 'D'], 5: ['W', 'C'], 6: ['wWwnw', 'wwWww'] },
+        gablets: [
+          [1, 0.5, 4.38, 2.06],
+          [5, 0.5, 3.94, 2.02],
+        ],
+        stacks: [
+          [-1.69, 5.4, 4],
+          [5.93, 6.84, 4],
+        ],
+        paths: false,
+      },
+    ],
+    [
+      'w175888440',
+      'gardenCourt',
+      {
+        front: 3,
+        eaves: 5.8,
+        ridge: 7.4,
+        floors: 2,
+        wall: 'brick:#b77955',
+        upper: 'board:#e2d7bd',
+        cover: 'concrete:#73584b',
+        roof: 'hip',
+        glazing: 'top',
+        door: '#323b4b',
+        usual: ['wW', 'Ww'],
+        walls: { 0: ['nwWw', 'WwwW'], 1: ['W', 'W'], 3: ['wn', 'Dw'], 7: ['w', 'w'] },
+        stacks: [[4.18, 6.9, 3]],
+        paths: false,
+      },
+    ],
+  ],
+} satisfies StreetStudy

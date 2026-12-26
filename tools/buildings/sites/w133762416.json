@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Burrell’s Field, staircase H",
+      "address": "Trinity College, Grange Road, Cambridge",
+      "source": "https://www.trin.cam.ac.uk/download/burrell-s-field-map/",
+      "windows": "Staircase letter and position from the college map. Dark projecting lights and pale brick follow the March 2000 photograph of the group by MacCormac Jamieson Prichard. https://www.cambridge2000.com/cambridge2000/html/0003/P3040218.html"
+    }
+  ],
+  "issues": [
+    "The stair to the north follows the longer mapped projection. Its door, landings and sill heights are estimates. The Environment Agency 1 m composite indicates 7.3–10.5 m."
+  ],
+  "lastVerified": "2026-12-26"
+}

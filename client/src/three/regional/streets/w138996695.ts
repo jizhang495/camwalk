@@ -1,0 +1,200 @@
+import type { StreetStudy } from '../streetStudies'
+
+// 21–27 Grange Road. Their east projections and the different angles of
+// the canted windows are already surveyed. Treat the deep plans as parallel
+// student ranges, with short cross roofs on the rear half. EA 1 m composite
+// for each roof height. Brick, high sashes, tile, stacks and doors estimated
+// from the local character in the West Cambridge appraisal, 2011, pp 28–32.
+// https://www.greatercambridgeplanning.org/media/qr1e3jq4/west-cambridge-conservation-area-appraisal.pdf
+export default {
+  blocks: [
+    [
+      'w138996852',
+      'gardenCourt',
+      {
+        front: 2,
+        floors: 2,
+        eaves: 7,
+        ridge: 10.7,
+        roof: 'gable',
+        ridges: 'along',
+        cover: 'plain:#69453c',
+        wall: 'brick:#ad654e',
+        glazing: 'bars',
+        lintel: 'brick:#924433',
+        door: '#384337',
+        usual: ['.'],
+        walls: {
+          0: ['w'],
+          1: ['n'],
+          2: ['W'],
+          3: ['n'],
+          4: ['n', 'd'],
+          6: ['www', 'wdw'],
+          7: ['.ww..nw.', '.wn..ww.'],
+        },
+        bars: [
+          { at: [-2.61, 5.29, 0.8, 11.96], ridges: 'along' },
+          { at: [-2.44, 5.66, 8, 20.14], ridges: 'across', ridge: 10.2 },
+        ],
+        gablets: [[2, 0.5, 3.64, 2.15]],
+        stacks: [
+          [4.48, 6.16, 4],
+          [1.12, 16.7, 2],
+        ],
+        paths: false,
+      },
+    ],
+    [
+      'w138996856',
+      'gardenCourt',
+      {
+        front: 2,
+        floors: 2,
+        eaves: 7,
+        ridge: 10.5,
+        roof: 'gable',
+        ridges: 'along',
+        cover: 'plain:#70483b',
+        wall: 'brick:#aa5d44',
+        glazing: 'bars',
+        lintel: 'brick:#974938',
+        door: '#384856',
+        usual: ['.'],
+        walls: { 0: ['n'], 1: ['n'], 2: ['w'], 3: ['n'], 4: ['nw', 'dw'], 6: ['wnw', 'wdw'] },
+        bars: [
+          { at: [-2.5, 6.27, 0.87, 12.1], ridges: 'along' },
+          { at: [-2.93, 5.63, 8, 20.4], ridges: 'across', ridge: 10.16 },
+        ],
+        gablets: [[2, 0.5, 3.36, 2]],
+        stacks: [
+          [5.11, 6.18, 3],
+          [1.51, 17.2, 3],
+        ],
+        paths: false,
+      },
+    ],
+    [
+      'w138996859',
+      'gardenCourt',
+      {
+        front: 2,
+        floors: 2,
+        eaves: 6.9,
+        ridge: 10.7,
+        roof: 'gable',
+        ridges: 'along',
+        cover: 'plain:#69453c',
+        wall: 'brick:#b06a50',
+        glazing: 'bars',
+        lintel: 'brick:#994835',
+        door: '#692f30',
+        usual: ['.'],
+        walls: { 0: ['wn', 'wd'], 2: ['W'], 3: ['n'], 4: ['n'], 6: ['wwn', 'dww'] },
+        bars: [
+          { at: [-3.9, 4.36, 0.87, 12.03], ridges: 'along' },
+          { at: [-4.06, 4.2, 8, 20.24], ridges: 'across', ridge: 10.32 },
+        ],
+        gablets: [[2, 0.5, 3.72, 2.19]],
+        stacks: [
+          [3.49, 6.3, 4],
+          [0.2, 16.26, 2],
+        ],
+        paths: false,
+      },
+    ],
+    [
+      'w138996682',
+      'gardenCourt',
+      {
+        front: 6,
+        floors: 2,
+        eaves: 7.1,
+        ridge: 10.7,
+        roof: 'gable',
+        cover: 'plain:#70483b',
+        wall: 'brick:#a95f4a',
+        glazing: 'bars',
+        lintel: 'brick:#974938',
+        door: '#263f40',
+        usual: ['.'],
+        walls: {
+          2: ['n'],
+          3: ['n'],
+          4: ['w'],
+          5: ['n'],
+          6: ['wn', 'wd'],
+          7: ['.wn..ww.', '.ww..ww.'],
+          8: ['wwwn', 'wwdw'],
+        },
+        bars: [
+          { at: [-4.32, 4.05, 0, 11.1], ridges: 'along' },
+          { at: [-5, 4.72, 7.64, 19.34], ridges: 'across', ridge: 10.13 },
+        ],
+        gablets: [[4, 0.5, 3.32, 1.95]],
+        stacks: [
+          [3.17, 5.49, 4],
+          [-0.44, 16.17, 3],
+        ],
+        paths: false,
+      },
+    ],
+    // Free-standing university houses north of the row. Hipped returns
+    // over the deep plots, the second with its mapped polygonal bay.
+    [
+      'w138996861',
+      'gardenCourt',
+      {
+        front: 2,
+        eaves: 8.9,
+        ridge: 10.9,
+        wall: 'brick:#ab7059',
+        cover: 'plain:#734e40',
+        glazing: 'bars',
+        usual: ['w'],
+        walls: { 2: ['wwwww', 'wwDww'], 1: ['w.n'], 3: ['wsww'], 4: ['ww'] },
+        stacks: [
+          [2.96, 5.77, 4],
+          [9.6, 9.24, 3],
+        ],
+        door: '#355345',
+        paths: false,
+      },
+    ],
+    [
+      'w138996865',
+      'gardenCourt',
+      {
+        front: 11,
+        floors: 2,
+        eaves: 6.96,
+        ridge: 10.21,
+        wall: 'gault:#bda17d',
+        cover: 'slate:#585860',
+        glazing: 'bars',
+        frame: '#eae7d9',
+        usual: ['.'],
+        walls: {
+          2: ['ww'],
+          3: ['w.ww'],
+          4: ['n'],
+          8: ['n'],
+          11: ['www', 'wDw'],
+          12: ['ww.ws.ww'],
+          13: ['ww'],
+          14: ['wnw'],
+        },
+        bars: [
+          { at: [-4.5, 9.25, 0, 11.4] },
+          { at: [3.4, 9.35, 8.1, 22.58], ridge: 9.59 },
+          { turret: [-1.58, 0.11, 1.8], sides: 8, ridge: 9.12 },
+        ],
+        stacks: [
+          [-2, 5.4, 4],
+          [6.32, 16.8, 3],
+        ],
+        paths: false,
+      },
+    ],
+  ],
+} satisfies StreetStudy

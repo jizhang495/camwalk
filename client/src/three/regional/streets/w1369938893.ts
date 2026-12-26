@@ -1,0 +1,166 @@
+import type { StreetStudy } from '../streetStudies'
+
+// Wellbrook Way, Girton. The arm running back from w4076052. Continue
+// the white fascias, black gutters and buff brick of w1369938892.
+// Hugh Venables, 1 Sep 2012 https://www.geograph.org.uk/photo/3154134
+// Keith Edkins, 9 May 2010 https://www.geograph.org.uk/photo/1849491
+// EA 1 m survey, ridge 8.1 m along the short terrace. Align the eaves
+// with its southern neighbour, allowing for the tile in wall samples.
+// Door hands, planting, exact colour and casement sizes estimated.
+export default {
+  homes: [
+    {
+      type: 'infill',
+      edge: 0,
+      road: 'w1369938892',
+      depth: 9.29,
+      eaves: 5.12,
+      ridge: 8.1,
+      flatBacks: true,
+      wall: 'gault:#9e815b',
+      lintel: 'gault:#93764e',
+      cover: 'concrete:#51483e',
+      gutter: '#25272a',
+      frame: '#efeeea',
+      trim: '#efeeea',
+      doorStyle: 'panel',
+      door: 0.98,
+      porch: 'hood',
+      hood: '#efeeea',
+      garden: 'open',
+      drive: 'none',
+      paving: 'flags',
+      screen: false,
+      overhang: 0.2,
+      lower: [[0.71, 1.54, 2]],
+      upperWindows: [
+        [0.21, 0.62, 1],
+        [0.71, 1.28, 2],
+      ],
+      homes: [
+        ['w1098930176', 'R', { paint: '#303d49' }],
+        ['w1098930177', 'L', { paint: '#823b35', garden: 'beds' }],
+      ],
+    },
+    // Double-fronted house facing the north arm.
+    {
+      type: 'infill',
+      edge: 1,
+      depth: 6,
+      eaves: 6.1,
+      ridge: 7.8,
+      wall: 'gault:#a98d68',
+      cover: 'concrete:#51483e',
+      frame: '#efeeea',
+      gutter: '#25272a',
+      paint: '#44534f',
+      porch: 'hood',
+      hood: '#efeeea',
+      overhang: 0.22,
+      flatBacks: true,
+      garden: 'open',
+      drive: 'none',
+      screen: false,
+      paving: 'block',
+      lower: [
+        [0.21, 1.85, 3],
+        [0.79, 1.85, 3],
+      ],
+      upperWindows: [
+        [0.21, 1.58, 2],
+        [0.5, 0.97, 1],
+        [0.79, 1.58, 2],
+      ],
+      homes: [['w486138202', 'C']],
+    },
+  ],
+  blocks: [
+    // The two northern ends share an oblique party line. Keep both roof
+    // pitches on the same line, leaving the extra width to the rear of 191.
+    [
+      'w1098930178',
+      'gardenCourt',
+      {
+        front: 0,
+        floors: 2,
+        eaves: 5.12,
+        ridge: 8.1,
+        roof: 'gable',
+        ridges: 'along',
+        bars: [{ at: [-0.11, 5.02, 0, 9.29], ridges: 'along' }],
+        wall: 'gault:#9e815b',
+        cover: 'concrete:#51483e',
+        overhang: 0.2,
+        glazing: 'plain',
+        frame: '#efeeea',
+        gutter: '#25272a',
+        walls: { 0: ['wn', 'wd'] },
+        usual: ['.'],
+        door: '#587267',
+        paths: false,
+      },
+    ],
+    [
+      'w486138191',
+      'gardenCourt',
+      {
+        front: 0,
+        floors: 2,
+        eaves: 5.12,
+        ridge: 8.1,
+        roof: 'gable',
+        bars: [{ at: [-5.2, 5.06, 0, 9.31], ridges: 'along' }],
+        wall: 'gault:#9e815b',
+        cover: 'concrete:#51483e',
+        overhang: 0.2,
+        glazing: 'plain',
+        frame: '#efeeea',
+        gutter: '#25272a',
+        walls: { 0: ['nw', 'dw'], 2: ['wwW', 'wWw'], 1: ['.n.'] },
+        usual: ['.'],
+        door: '#303d49',
+        paths: false,
+      },
+    ],
+    // Two L-shaped buildings turn the bend. End elevations face one another
+    // across the path. Keep the corners open.
+    [
+      'w486138214',
+      'gardenCourt',
+      {
+        front: 3,
+        floors: 3,
+        eaves: 7.2,
+        ridge: 9.6,
+        wall: 'gault:#a98d68',
+        cover: 'concrete:#51483e',
+        glazing: 'plain',
+        frame: '#efeeea',
+        gutter: '#25272a',
+        walls: { 3: ['wnnw', 'wddw'], 4: ['w.nw'], 2: ['wnw'], 5: ['w'], 1: ['nw'] },
+        usual: ['.'],
+        door: '#425249',
+        paths: false,
+      },
+    ],
+    [
+      'w486138228',
+      'gardenCourt',
+      {
+        front: 1,
+        floors: 2,
+        eaves: 5.45,
+        ridge: 8.06,
+        wall: 'gault:#a98d68',
+        cover: 'concrete:#51483e',
+        glazing: 'plain',
+        frame: '#efeeea',
+        gutter: '#25272a',
+        walls: { 1: ['wnw', 'wdw'], 0: ['wwwW', 'wwww'], 2: ['nw'], 5: ['wn'] },
+        usual: ['.'],
+        door: '#813f3b',
+        paths: false,
+      },
+    ],
+  ],
+} satisfies StreetStudy
