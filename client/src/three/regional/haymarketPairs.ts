@@ -4,7 +4,7 @@ import { eaves, pale, slates, wall } from './haymarketTerrace'
 import { both, lights, paintedSash, slope, type Hole, type P2, type Stage, type V3 } from './laneStage'
 import { plate } from './bodleyMasonry'
 
-// Fronts of Nos. 6 to 9 Haymarket Road. Each house has one broad window under a round red arch
+// Fronts of Nos. 1 to 9 Haymarket Road. Each house has one broad window under a round red arch
 // and a pair of sashes over it. Two neighbours share one wide arch with their front doors
 // side by side. In the middle of the terrace a low passage takes the place of that arch, below
 // a slated gable with a white face.
@@ -123,7 +123,8 @@ function gable(s: Stage, x: number, wide: number, top: number, back: number) {
   k.rod(x, top + 0.07, 0.22, x, top + 0.07, back, 0.07, 'slate:#8b7f78', 6)
 }
 
-export const haymarketFront = (o: HaymarketFront, at: number) => (s: Stage, w: number) => {
+/** `at` is the place in `frontGarden`. The place poundHill lays out the gardens of the first five houses. */
+export const haymarketFront = (o: HaymarketFront, at?: number) => (s: Stage, w: number) => {
   const { k } = s,
     side = typeof o.door === 'string' ? o.door : undefined,
     r = 0.71,
@@ -199,7 +200,7 @@ export const haymarketFront = (o: HaymarketFront, at: number) => (s: Stage, w: n
   if (side === 'L' || o.passage !== undefined) k.rod(w - 0.06, eaves - 0.05, 0.1, w - 0.06, s.ground(w, 0.2), 0.06, 0.042, '#d9d9d4', 6)
 
   // Steps, rail and the low wall of the front garden
-  const garden = frontGarden[at],
+  const garden = at === undefined ? undefined : frontGarden[at],
     x = side ? edge + (side === 'L' ? 1 : -1) * (broad / 2) : (o.door as number),
     g = s.ground(x, 0.5),
     count = Math.max(1, Math.round((floor - g) / 0.17))
@@ -213,11 +214,11 @@ export const haymarketFront = (o: HaymarketFront, at: number) => (s: Stage, w: n
     k.rod(u, floor + 0.85, 0.08, u, g + 0.86, far, 0.02, black, 6)
     for (const [z, y] of [[0.08, floor + 0.85], [far, g + 0.86]]) k.rod(u, y, z, u, g - 0.1, z, 0.018, black, 6)
   }
-  for (const [l, m] of garden.walls) {
+  for (const [l, m] of garden?.walls ?? []) {
     const mid = (l + m) / 2,
-      y = s.ground(mid, garden.out)
-    k.box(mid, y + 0.1, garden.out, m - l, 0.8, 0.24, 'gault:#a3946f')
-    k.box(mid, y + 0.53, garden.out, m - l + 0.02, 0.07, 0.3, ledge)
+      y = s.ground(mid, garden!.out)
+    k.box(mid, y + 0.1, garden!.out, m - l, 0.8, 0.24, 'gault:#a3946f')
+    k.box(mid, y + 0.53, garden!.out, m - l + 0.02, 0.07, 0.3, ledge)
   }
 }
 export { pale }

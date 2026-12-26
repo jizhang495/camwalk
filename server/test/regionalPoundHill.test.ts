@@ -12,7 +12,7 @@ import plan, {
   gardenWalls,
   gate,
   island,
-  parties,
+  doors,
   school,
   sideDoor,
   terrace,
@@ -120,10 +120,7 @@ test('A walker reaches the doors of Pound Hill, and its walls are solid', () => 
   for (const id of ['w146623237', 'w146623512', 'w1113776311']) free(region.roads.find((r) => r.id === id)!.points as Vec2[], 0.33, id)
   free([school(-3.55, -12.3), school(-3.55, -11.85)], 0.33, 'the annexe door')
   free([school(-1.3, -12.3), school(-1.3, -11.85)], 0.33, 'the school door')
-  parties.slice(1).forEach((r, i) => {
-    const m = (parties[i] + r) / 2
-    free([terrace(m, 2.4), terrace(m, 0.5)], 0.33, 'front door ' + i)
-  })
+  doors.forEach((m, i) => free([terrace(m, 2.4), terrace(m, 0.5)], 0.33, 'front door ' + i))
   free([inside(3.5, -2.5), inside(3.5, 0.75)], 0.33, 'the glass front')
   free([school(-26.8, -9.5), school(-24.8, -5.4), school(-20.6, -1.5), school(-14.8, 0.95), school(-7.6, 3.4), school(1, 3.6), school(11, 5.3), school(21.4, 6.95), school(35.5, 7.6)], 0.33, 'the pavement')
   for (const { id, view } of models) if (!streetClear(view[0], view[1], 0.45)) faults.push(`${id} view`)

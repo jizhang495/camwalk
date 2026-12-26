@@ -30,6 +30,7 @@ import {
   sideDoor,
   terrace,
   terraceLamps,
+  windows,
   wallThick,
   yardWall,
 } from './plans/poundHill'
@@ -41,6 +42,7 @@ import {
 //   https://www.geograph.org.uk/photo/4434740 (18 April 2015), mouth of the lane, pier,
 //   bollard, front gardens of the terrace
 //   https://www.geograph.org.uk/photo/4434751 (18 April 2015), car park
+//   https://www.geograph.org.uk/photo/7798210 (15 June 2024), paired doors of the terrace
 //   Agents' photographs of 2025, looked at only: garden, lane and car park from the air
 // The yard of the school and the backs of the terrace were not seen. The number of cars,
 // their paint and the plants of each front garden are illustrative.
@@ -233,14 +235,13 @@ function* fronts(k: Kit) {
   for (const line of frontWalls) wall(k, level(line, frontHigh), old, slab, 0.24)
   yield
   const tints = ['#5f7f45', '#72904f', '#4f7038', '#8a9a55', '#7d9d6a', '#66803f']
-  for (let i = 0; i < last; i++) {
-    const [l, r] = [parties[i], parties[i + 1]],
-      m = (l + r) / 2
-    pave(k, [terrace(m - 0.58, 0.02), terrace(m - 0.58, 1.55), terrace(m + 0.58, 1.55), terrace(m + 0.58, 0.02)], -0.012, i % 2 ? 'flags:#b9b1a1' : 'pavers:#b98f7c')
-    if (i)
-      for (const [j, u] of [l + 0.75, r - 0.75].entries())
-        shrub(k, ...terrace(u, 0.72), 0.75 + ((i * 3 + j * 5) % 4) * 0.13, tints[(i * 2 + j) % 6])
-    if (i % 2) shrub(k, ...terrace(m + 1.15, 0.6), 0.4, tints[(i + 3) % 6])
+  // One path before each pair of doors, and one before the single door of No. 5
+  for (const [i, [l, r]] of [[4.25, 6.25], [14.05, 16.05], [24.1, 25.34]].entries())
+    pave(k, [terrace(l, 0.02), terrace(l, 1.55), terrace(r, 1.55), terrace(r, 0.02)], -0.012, i % 2 ? 'flags:#b9b1a1' : 'pavers:#b98f7c')
+  for (const [i, u] of windows.entries()) {
+    if (!i) continue
+    for (const [j, t] of [-1.05, -0.1, 0.85].entries())
+      shrub(k, ...terrace(u + t, 0.68 + (j % 2) * 0.12), 0.6 + ((i * 3 + j * 5) % 4) * 0.13, tints[(i * 2 + j) % 6])
     yield
   }
   // Loose shrubs fill the garden of the first house, in the view of 18 April 2015

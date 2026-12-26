@@ -92,21 +92,21 @@ export const backWall: Vec2[] = [
 
 /** Party lines of the five houses along the front, in metres from the end. */
 export const parties = [0, 5.25, 10.22, 15.05, 20.52, 26.27]
-/** Low front walls either side of each path. The first house has a hedge instead. */
-export const frontWalls: Vec2[][] = parties.slice(1).flatMap((r, i) => {
-  const l = parties[i],
-    middle = (l + r) / 2
-  if (!i) return []
-  return [
-    [terrace(l + 0.02, 1.32), terrace(middle - 0.62, 1.32)],
-    [terrace(middle + 0.62, 1.32), terrace(r - 0.02, 1.32)],
-  ]
-})
+/** Middle of each front door. Nos. 1 and 2 share one arch, and so do Nos. 3 and 4. */
+export const doors = [4.8, 5.7, 14.6, 15.5, 24.72]
+/** Middle of the broad window of each house. */
+export const windows = [1.85, 8.2, 12.17, 18.2, 22.27]
+/** Low front walls between the paths. The first house has a hedge instead. */
+export const frontWalls: Vec2[][] = [
+  [6.27, 14.03],
+  [16.07, 24.1],
+  [25.34, 26.25],
+].map(([l, r]) => [terrace(l, 1.32), terrace(r, 1.32)])
 export const frontHigh = 0.5
 /** Loose light green shrubs before the first house, on both sides of its path. */
 export const laurels: Vec2[][] = [
   [terrace(0.15, 0.78), terrace(1.85, 0.78)],
-  [terrace(3.4, 0.78), terrace(5.1, 0.78)],
+  [terrace(2.05, 0.78), terrace(3.65, 0.78)],
 ]
 /** Pale street lamps on the line of the front walls. */
 export const terraceLamps: Vec2[] = [terrace(0.12, 1.5), terrace(10.22, 1.45)]

@@ -1,7 +1,9 @@
+import { haymarketFront } from '../regional/haymarketPairs'
 import { eaves, haymarketHouse, slates, wall } from '../regional/haymarketTerrace'
 import type { BuildingDetail } from './types'
 
-// One house of the terrace. regional/haymarketTerrace.ts lists the photographs.
+// One house of the terrace. regional/haymarketPairs.ts lists the photographs.
+const face = haymarketFront({ window: 3.15, door: 'L', paint: '#33383d' })
 const model: BuildingDetail = {
   id: 'w147549435',
   name: 'Haymarket Road, fourth house from Pound Hill',
@@ -11,7 +13,7 @@ const model: BuildingDetail = {
   roof: slates,
   eaves,
   mass(k, site) {
-    haymarketHouse(k, site, { front: 1, wing: 'L', door: '#33383d' })
+    haymarketHouse(k, site, { front: 1, wing: 'L', door: '#33383d', face })
     return true
   },
 }
