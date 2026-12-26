@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { nearest } from '../streetPlan'
+import { axis, chapelRamp, floor, porchFace, rampBend, riser, treads } from './stEdmundsAccess'
 import { skin, triangles } from './stEdmundsChapelStone'
 import type { P3 } from './stEdmundsShell'
 
@@ -8,25 +9,12 @@ import type { P3 } from './stEdmundsShell'
 // the south front and Z towards the lawn. The porch is centred on X 5.95
 // with its face at Z 20.3. Proportions follow the frontal photograph of
 // autumn 2019, scaled by the surveyed porch. See w147318813.json.
-export const floor = 0.27,
-  axis = 5.95,
-  porchFace = 20.3
+export { axis, floor, porchFace, treads } from './stEdmundsAccess'
 const brick = 'brick:#f0cec5',
   cap = 'portland:#cfc6b0',
   nosing = 'portland:#aaa392',
   flags = 'flags:#c9b99f',
   cover = 'grass:#93a867' // low growth at the edges of the beds
-
-// Four risers. Half-widths and depths of the half-ellipses, top first. The
-// lowest tread stops short of the mapped path (w136023189) so that a walker
-// can pass its foot.
-export const treads: Vec2[] = [
-  [3.8, 2.32],
-  [4.15, 2.65],
-  [4.5, 2.98],
-  [4.86, 3.31],
-]
-const riser = 0.145
 
 function steps(k: Kit, base: number) {
   const n = 26
@@ -149,7 +137,7 @@ export const rampFront: Vec2[] = [
 // the range beside the steps of Door A. The ground climbs that way.
 export const rampBack: Vec2[] = [
   [8.3, 18.95],
-  [11.2, 18.35],
+  rampBend,
   [15.9, 15.35],
   [16.75, 15.12],
   [17.4, 14.88],
@@ -487,15 +475,7 @@ export function chapelTerrace(k: Kit, foot: number) {
   k.box(10.3, floor + 0.06, 20.395, 0.74, 0.44, 0.022, 'portland:#ddd0b2')
   // Ramp surface, from the landing down to the path. Its foot laps the
   // tarmac and stands just clear of it.
-  const ramp: P3[] = [
-    [8.15, floor - 0.004, 20.3],
-    [9.75, floor - 0.004, 20.35],
-    [10.6, floor - 0.004, 19.9],
-    [16.43, 0.116, 16.73],
-    [16.03, 0.193, 15.23],
-    [11.2, floor - 0.004, 18.3],
-    [8.15, floor - 0.004, 18.95],
-  ]
+  const ramp = chapelRamp
   for (const [a, b, c] of [
     [0, 1, 6],
     [1, 5, 6],
@@ -777,11 +757,11 @@ function planting(k: Kit) {
   growth(k, eastBed, rampBack.length - 1, '#f4f1e8')
   // Clumps trail over the coping behind the ramp.
   for (const [x, z, r] of [
-    [11.7, 17.85, 0.26],
-    [12.3, 17.5, 0.34],
-    [13.5, 16.75, 0.26],
-    [14.4, 16.2, 0.4],
-    [15.1, 15.75, 0.28],
+    [11.7, 17.45, 0.26],
+    [12.3, 17.15, 0.34],
+    [13.5, 16.52, 0.26],
+    [14.4, 16.05, 0.4],
+    [15.1, 15.67, 0.28],
     [16.5, 15.08, 0.3],
   ])
     tussock(k, [x, bank(x) + 0.13, z], [r, 0.14, 0.22], 0.09, greens, '#f4f1e8', 10)

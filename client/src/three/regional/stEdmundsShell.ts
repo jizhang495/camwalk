@@ -10,7 +10,7 @@ import { length, yawOf } from '../streetPlan'
 // tools/heights/README.md, registered to the outlines within about 70 cm.
 export type P3 = [number, number, number]
 /** Local X runs along the south ranges (east-south-east), local Z towards the drive. */
-export const collegeYaw = Math.atan2(-0.324, 0.946)
+export { collegeYaw } from './stEdmundsAccess'
 
 /**
  * A lamplit interior. The shared light finish has one colour day and night,
