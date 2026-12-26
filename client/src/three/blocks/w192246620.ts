@@ -14,7 +14,7 @@ import {
   type Hole,
   type P2,
 } from '../regional/honeyMews'
-import { levels } from '../regional/honeyMewsPlan'
+import { levels, orielDeep } from '../regional/honeyMewsPlan'
 import type { BuildingDetail } from './types'
 import { plainDoor } from './w192246622'
 
@@ -72,7 +72,7 @@ const model: BuildingDetail = {
         near = [...pair(6.2 - step, 0.98), ...pair(7.9 - step, 0.98)]
       s.wall({ a, b, top: crestOf(all, a, b), holes: near }, (w, grade) => {
         near.forEach((o, i) => pane(k, o, { net: i }))
-        oriel(k, 2.95 - step, 2.2, 0.34, eaves + 0.14, glass, { lights: 3, out: 0.36 })
+        oriel(k, 2.95 - step, 2.2, 0.34, eaves + 0.14, glass, { lights: 3, out: orielDeep })
         rainpipe(k, w - 0.2, eaves, grade(w - 0.2) - 0.05)
         course(k, 2.95 - step + 1.12, w, 3)
       })
@@ -82,7 +82,7 @@ const model: BuildingDetail = {
       const lane = pair(5.4, 1.2)
       s.wall({ a: p[1], b: p[2], top: crestOf(all, p[1], p[2]), holes: lane }, (w, grade) => {
         lane.forEach((o, i) => pane(k, o, { net: 2 - i }))
-        oriel(k, 1.95, 2.2, 0.34, eaves - 0.04, glass, { lights: 3, out: 0.36, net: 3 })
+        oriel(k, 1.95, 2.2, 0.34, eaves - 0.04, glass, { lights: 3, out: orielDeep, net: 3 })
         course(k, 3.1, w, 3)
         rainpipe(k, w - 0.2, eaves - 0.1, grade(w - 0.2) - 0.05)
       })
@@ -90,7 +90,7 @@ const model: BuildingDetail = {
       const hill = [1.6, 7.3, 8.8, 11.6, 17.3].flatMap((x) => pair(x, x === 7.3 || x === 8.8 ? 0.98 : 1.2))
       s.wall({ a: p[2], b: p[3], top: crestOf(all, p[2], p[3]), holes: hill }, (w, grade) => {
         hill.forEach((o, i) => pane(k, o, { net: (i * 3) % 4 }))
-        for (const x of [4.6, 14.5]) oriel(k, x, 2.2, 0.34, eaves - 0.04, glass, { lights: 3, out: 0.36, net: x > 9 ? 1 : 2 })
+        for (const x of [4.6, 14.5]) oriel(k, x, 2.2, 0.34, eaves - 0.04, glass, { lights: 3, out: orielDeep, net: x > 9 ? 1 : 2 })
         for (const [l, r] of [
           [0.02, 3.48],
           [5.72, 13.38],
@@ -108,12 +108,12 @@ const model: BuildingDetail = {
       })
       const g = s.ground(7.6, -7.8),
         door = { x: 2.9, y: s.foot, w: 1, h: g + 2.2 - s.foot, deep: 0.12 },
-        court = [...pair(0.95, 1), ...pair(2.9, 0.8).slice(1), ...pair(5.1, 1.2)]
-      s.wall({ a: p[5], b: [2.95, -7.53], top: crestOf(all, p[5], [2.95, -7.53]), holes: [door, ...court] }, (_, grade) => {
+        court = [...pair(0.95, 1), ...pair(2.9, 0.8).slice(1), ...pair(5.1, 1.2), ...pair(8.6, 1.2)]
+      s.wall({ a: p[5], b: p[6], top: crestOf(all, p[5], p[6]), holes: [door, ...court] }, (_, grade) => {
         court.forEach((o, i) => pane(k, o, { net: i % 4, lights: o.w < 0.9 ? 1 : 2 }))
         plainDoor(k, door.x, grade(door.x) + 0.03, g + 2.2)
         lamp(k, 3.75, g + 2)
-        rainpipe(k, 7.3, eaves - 0.1, grade(7.3) - 0.05)
+        rainpipe(k, 6.6, eaves - 0.1, grade(6.6) - 0.05)
       })
       roofs(k, all)
       ridges(k, all, [

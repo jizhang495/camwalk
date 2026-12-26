@@ -192,17 +192,17 @@ function* planting(k: Kit) {
     [flights[1] + 1.6, 16.6],
   ])
     for (let u = from; u < to; u += 1.25) {
-      shrub(k, ...lane(u, -15.3 + ((i * 3) % 4) * 0.12), 0.8 + ((i * 5) % 4) * 0.12, tints[(i * 3) % tints.length])
+      shrub(k, ...lane(u, -15.3 + ((i * 3) % 4) * 0.12), 0.7 + ((i * 5) % 4) * 0.1, tints[(i * 3) % tints.length])
       if (++i % 6 === 0) yield
     }
   yield
   for (const [u, size, tint] of [
-    [-9.4, 0.9, '#6f8a45'],
-    [-8.7, 1, '#7f9a5a'],
+    [-9.4, 1.3, '#6f8a45'],
+    [-8.7, 1.45, '#7f9a5a'],
     [10.6, 0.6, '#6f8a45'],
     [16.2, 0.6, '#8b9b4a'],
   ] as const)
-    shrub(k, ...lane(u, -18.9), size, tint)
+    shrub(k, ...lane(u, -19.1), size, tint)
   for (const [x, z] of [
     [-327.6, -797.2],
     [-325.9, -795.9],

@@ -12,11 +12,20 @@ export const ports: Port[] = [
   { id: 'w192246622', edge: 1, from: 0.45, to: 3.95, deep: 5, ceiling: 2.36 },
   { id: 'w192246622', edge: 1, from: 7.3, to: 12.5, deep: 5, ceiling: 2.36 },
 ]
+/** Oriels that stand out over the terrace and the gardens: middle and width along a wall, then their depth. */
+export const oriels: [id: string, edge: number, at: number, wide: number][] = [
+  ['w192246622', 6, 11.1, 2.3],
+  ['w192246622', 6, 19.1, 2.2],
+  ['w192246620', 1, 1.95, 2.2],
+  ['w192246620', 2, 4.6, 2.2],
+  ['w192246620', 2, 14.5, 2.2],
+]
+export const orielDeep = 0.36
 /** Level above the sea of the drawings of each pair of linked blocks. */
 export const levels = { front: 8.3, back: 8.4 }
 
 const outlines = new Map<string, Vec2[]>()
-for (const b of region.buildings) if (ports.some((p) => p.id === b.id)) outlines.set(b.id, b.points)
+for (const b of region.buildings) if (ports.some((p) => p.id === b.id) || oriels.some(([id]) => id === b.id)) outlines.set(b.id, b.points)
 
 /** A place in the frame of one wall of a ring: along it, then into the building. */
 export function inside(ring: Vec2[], edge: number, u: number, v: number): Vec2 {
@@ -40,4 +49,11 @@ export const mewsCeilings = found.map((port) => {
   const roof = recess(port),
     floor = terrainHeight(...roof[0])
   return { roof, low: floor + port.ceiling - 0.1, high: floor + 5 }
+})
+/** Ground plan of each oriel, with a hand of the wall behind it. */
+export const orielPlans = oriels.flatMap(([id, edge, at, wide]): [Vec2, Vec2, Vec2, Vec2][] => {
+  const ring = outlines.get(id)
+  if (!ring || ring.length <= edge) return []
+  const place = (u: number, v: number) => inside(ring, edge, u, v)
+  return [[place(at - wide / 2, 0.1), place(at + wide / 2, 0.1), place(at + wide / 2, -orielDeep), place(at - wide / 2, -orielDeep)]]
 })

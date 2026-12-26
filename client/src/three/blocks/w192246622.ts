@@ -19,7 +19,7 @@ import {
   type Hole,
   type P2,
 } from '../regional/honeyMews'
-import { levels, ports } from '../regional/honeyMewsPlan'
+import { levels, orielDeep, ports } from '../regional/honeyMewsPlan'
 import type { BuildingDetail } from './types'
 
 // Honey Hill Mews, the range above the cobbled lane: a long front with boxed oriels over the
@@ -79,7 +79,7 @@ const model: BuildingDetail = {
         first = pair(2.2, 1.35, 1.52)
       s.wall({ a, b, top: crestOf(all, a, b), holes: first }, (w, grade) => {
         first.forEach((o, i) => pane(k, o, { net: i + 1 }))
-        oriel(k, 6.3, 2.3, 0.34, eaves + 0.14, glass, { lights: 3, out: 0.36 })
+        oriel(k, 6.3, 2.3, 0.34, eaves + 0.14, glass, { lights: 3, out: orielDeep })
         rainpipe(k, 0.2, eaves, grade(0.2) - 0.05)
         lamp(k, 0.75, 2.2)
         course(k, 0.02, 5.1, 3)
@@ -90,14 +90,14 @@ const model: BuildingDetail = {
         windows = [...pair(14.75 - step, 0.98), ...pair(16.2 - step, 0.98)]
       s.wall({ a: c, b: p[0], top: crestOf(all, c, p[0]), holes: windows }, (w, grade) => {
         windows.forEach((o, i) => pane(k, o, { net: (i * 3) % 4 }))
-        oriel(k, 11.1 - step, 2.3, 0.34, eaves - 0.04, glass, { lights: 3, out: 0.36, net: 2 })
-        oriel(k, 19.1 - step, 2.2, 0.34, eaves - 0.04, glass, { lights: 3, out: 0.36 })
+        oriel(k, 11.1 - step, 2.3, 0.34, eaves - 0.04, glass, { lights: 3, out: orielDeep, net: 2 })
+        oriel(k, 19.1 - step, 2.2, 0.34, eaves - 0.04, glass, { lights: 3, out: orielDeep })
         rainpipe(k, 0.24, eaves - 0.1, grade(0.24) - 0.05)
         course(k, 0.02, 11.1 - step - 1.16, 3)
         course(k, 11.1 - step + 1.16, 19.1 - step - 1.12, 3)
         course(k, 19.1 - step + 1.12, w, 3)
       })
-      s.wall({ a: p[5], b: p[6], top: crestOf(all, p[5], [0, -back - 0.02]) })
+      s.wall({ a: p[5], b: [0, -back], top: crestOf(all, [0.02, -1.88], [0.02, -back]) })
       // Double gable to the mews
       const own = ports.filter(({ id }) => id === site.id),
         road = s.ground(14, -13.6),

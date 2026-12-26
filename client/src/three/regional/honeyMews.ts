@@ -341,7 +341,7 @@ export function portRoom(k: Kit, { from, to, deep, ceiling }: Port, foot: number
   face([from, 0], [from, -deep])
   face([from, -deep], [to, -deep])
   face([to, -deep], [to, 0])
-  k.box(mid, top + 0.03, -deep / 2, to - from, 0.06, deep, '#a9a79f')
+  k.box(mid, top + 0.03, -deep / 2 - 0.02, to - from, 0.06, deep - 0.04, '#a9a79f')
   course(k, from - 0.1, to + 0.1, top)
   k.box(mid, top - 0.05, -deep / 2, 0.12, 0.05, 1.2, '#e8e6dc')
   const [a, b, c, d] = [

@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
+import { orielPlans } from '../../honeyMewsPlan'
 import { parked, plot, type Vehicle } from '../../yardPlan'
 
 // Honey Hill Mews: the paved mews with its garages, the strip to Pound Hill, the terrace
@@ -81,6 +82,8 @@ const plan: PlacePlan = {
   solids: [
     ...cars.map(({ at, yaw, scale }, i): NonNullable<PlacePlan['solids']>[number] => ['car-' + i, plot(at, yaw, 1.8, 4.4 * scale), 1.45]),
     ...bays.map(([u, w], i): NonNullable<PlacePlan['solids']>[number] => ['bay-' + i, plot(pound(u, 0.12), Math.atan2(-0.8976, -0.4408), w, 0.5), 2.5]),
+    ...orielPlans.map((plan, i): NonNullable<PlacePlan['solids']>[number] => ['oriel-' + i, plan, 3]),
+    ['wisteria', plot(lane(-9.05, -19.1), 0, 0.9, 0.9), 1.4],
   ],
 }
 export default plan
