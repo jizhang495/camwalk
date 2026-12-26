@@ -13,7 +13,7 @@ import { outline } from './quaysideParts'
 // https://www.geograph.org.uk/photo/517242 (5 August 2007), bays and doors
 // https://www.geograph.org.uk/photo/7795864 (27 April 2024)
 export const brick = 'brick:#dba987',
-  tile = 'tile:#a9604a',
+  tile = 'slate:#c9745c',
   leadFlat = 'metal:#8b9196',
   roughcast = 'dash:#eeebe2',
   eaves = 5.95,
@@ -84,7 +84,7 @@ function panelled(k: Kit, x: number, floor: number, w: number, spring: number, p
 /** Broad dormer of three casements with tiled cheeks and a flat lead roof. */
 export function dormer(k: Kit, x: number, w = 1.95) {
   const [y, h, z, deep] = [6.62, 1.32, 0.02, 1.25]
-  k.box(x, y + h / 2, z - deep / 2, w, h, deep, 'tile:#9c5844')
+  k.box(x, y + h / 2, z - deep / 2, w, h, deep, 'slate:#b96a54')
   k.box(x, y + h / 2, z + 0.02, w - 0.04, h, 0.05, trim)
   casements(k, x, y + 0.08, w - 0.16, h - 0.2, 3, z + 0.055)
   k.box(x, y + h + 0.05, z - deep / 2 + 0.12, w + 0.34, 0.1, deep + 0.3, trim)

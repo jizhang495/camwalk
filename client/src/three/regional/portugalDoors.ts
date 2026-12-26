@@ -14,9 +14,9 @@ import { along } from './wallFrame'
 // https://commons.wikimedia.org/wiki/File:23-27_Portugal_Place,_Cambridge.jpg (31 October 2021)
 // https://commons.wikimedia.org/wiki/File:28-29_Portugal_Place,_Cambridge.jpg (31 October 2021)
 // Brick is tinted towards grey, because the scan itself is a warm yellow.
-export const gault = 'gault:#b5a88a',
-  gaultArch = 'gault:#cdbf98',
-  yellow = 'gault:#cbb988',
+export const gault = 'stock:#dfddd2',
+  gaultArch = 'stock:#fbf3dd',
+  yellow = 'stock:#fffbea',
   white = 'paintedStock:#f1efe9',
   cream = 'paintedStock:#f0e9dc',
   mint = 'paintedStock:#e8efe8',
@@ -93,7 +93,7 @@ export function doorway(k: Kit, d: Door, head: string) {
   for (const s of sides) k.box(x + s * (r + 0.09), spring - 0.02, 0.025, 0.24, 0.13, 0.09, '#eeece6')
   k.box(x, floor + h / 2, z - 0.01, w, h, 0.05, paint)
   // Frame and transom.
-  for (const s of sides) k.box(x + s * (r - 0.035), floor + h / 2, z + 0.03, 0.07, h, 0.08, trim)
+  for (const s of sides) k.box(x + s * (r - 0.04), floor + h / 2, z + 0.03, 0.07, h, 0.08, trim)
   k.box(x, spring - 0.02, z + 0.035, w - 0.14, 0.1, 0.1, trim)
   const leaf = w - 0.16
   for (const s of sides)
@@ -220,7 +220,7 @@ export function cage(k: Kit, c: Cage, foot: number) {
   ])
     k.box(x, foot + y, z, w + 0.03, 0.024, 0.024, paint)
   const top = foot + high - 0.1
-  k.box(x, top / 2 + foot / 2, 0.012, w - 0.12, top - foot, 0.024, '#e9e7e0')
+  k.box(x, top / 2 + foot / 2, 0.017, w - 0.12, top - foot, 0.024, '#e9e7e0')
   k.box(x, top / 2 + foot / 2 - 0.02, 0.028, w - 0.24, top - foot - 0.12, 0.016, dark)
   k.box(x, top / 2 + foot / 2, 0.04, 0.03, top - foot - 0.1, 0.014, '#e9e7e0')
   k.box(x, foot + 0.02, out / 2 + 0.05, w + 0.16, 0.05, out + 0.16, york)
@@ -318,7 +318,7 @@ export function bay(
 
 /** Black gutter on a board under the slates. */
 export function gutter(k: Kit, l: number, r: number, y: number, out = 0.17) {
-  k.box((l + r) / 2, y - 0.1, 0.03, r - l, 0.16, 0.06, black)
+  k.box((l + r) / 2, y - 0.1, 0.036, r - l, 0.16, 0.06, black)
   k.box((l + r) / 2, y - 0.02, out - 0.06, r - l, 0.09, 0.13, black)
 }
 

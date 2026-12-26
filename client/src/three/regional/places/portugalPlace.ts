@@ -19,7 +19,7 @@ const flags = 'flags:#b3a99a',
   flat = -0.003,
   under = -0.03,
   brick = 'brick:#a5644a',
-  slab = 'stone:#a49c8c'
+  slab = 'stone:#a8a69f'
 /** Middle of the lane between its fronts, then of the north arm. */
 const channel: Vec2[] = [
   [64.6, -590.7],
@@ -86,8 +86,8 @@ function* paint(k: Kit) {
   tiled(k, arm, flat, flags, [1, 0])
   yield
   terrain(k, () => {
-    strip(k, channel, -0.16, 0.16, -0.001, -0.001, slab)
-    strip(k, channel, -0.045, 0.045, 0.001, 0.001, 'stone:#6f695e')
+    strip(k, channel, -0.17, 0.17, -0.001, -0.001, 'flags:#a29c92')
+    strip(k, channel, -0.045, 0.045, 0.001, 0.001, 'flags:#6d6961')
   })
   yield
   // Yard of 15 and 16, the terrace of the public house and the ground beside its bar.

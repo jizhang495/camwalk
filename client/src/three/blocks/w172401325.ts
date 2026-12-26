@@ -144,7 +144,9 @@ const model: BuildingDetail = {
             [0, 6.1],
           ],
           [],
-          tint
+          tint,
+          // The taller gable of No. 28 stands in the same line.
+          -0.015
         )
       )
     end(p[1], p[2], crest, white)

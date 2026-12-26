@@ -134,8 +134,8 @@ const model: BuildingDetail = {
       for (const [l, r, out] of plan.south.areas) {
         area(k, l, r, out, ground((l + r) / 2, out))
         // Cellar lights behind the railing.
-        k.box((l + r) / 2, ground(l) + 0.12, 0.012, 0.95, 0.4, 0.024, trim)
-        k.box((l + r) / 2, ground(l) + 0.12, 0.028, 0.8, 0.28, 0.016, 'glass:#2e3643')
+        k.box((l + r) / 2, ground(l) + 0.12, 0.017, 0.95, 0.4, 0.024, trim)
+        k.box((l + r) / 2, ground(l) + 0.12, 0.033, 0.8, 0.28, 0.016, 'glass:#2e3643')
       }
       for (const [x, z, size] of [
         [13, 0.36, 0.4],
@@ -267,7 +267,7 @@ function nine(
         { x: 5.3, sill: 4.05, w: 1, h: 1.55 },
       ]
     )
-    k.box((l + r) / 2, (sill + head) / 2, 0.012, r - l, head - sill, 0.024, shop)
+    k.box((l + r) / 2, (sill + head) / 2, 0.017, r - l, head - sill, 0.024, shop)
     k.box((l + r) / 2, (sill + head) / 2 + 0.02, 0.03, r - l - 0.2, head - sill - 0.16, 0.016, 'shopWindow:#7f8280')
     for (const u of [l + 0.05, r + 0.03]) k.box(u, (sill + head) / 2, 0.04, 0.1, head - sill, 0.08, shop)
     k.box((l + w) / 2, sill - 0.03, 0.05, w - l + 0.1, 0.1, 0.14, shop)
@@ -323,8 +323,8 @@ function nine(
     k.box(w - 0.5, foot + 1.1, 0.02, 0.8, 2.3, 0.04, shop)
     k.box(w - 0.5, foot + 1, 0.045, 0.6, 1.9, 0.02, 'enamel:#2c353a')
   })
-  // Party wall over the lower rear of No. 8.
-  along(k, p[1], p[2], (w) => plate(k, rect(0, 4.2, w, 6.3), [], render))
+  // Side towards No. 8, which covers its first half, and the yard behind it.
+  along(k, p[1], p[2], (w) => plate(k, rect(0, base, w, 6.3), [], render))
   along(k, p[5], p[6], (w) => {
     const q = (x: number, z: number, y: number): Point => [x, y, -z]
     // Back corners in the frame of this wall.

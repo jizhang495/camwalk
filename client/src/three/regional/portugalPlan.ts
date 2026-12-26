@@ -192,12 +192,14 @@ const pub = rings.get(maypoleId)
 export const maypoleRings: [string, Vec2[]][] = []
 export const barCorners: Vec2[] = []
 let canopyPier: Vec2 | undefined
+const bench: Solid[] = []
 if (pub?.length === 6) {
   const [a, b] = [pub[2], pub[3]],
     east = lineFrame(a, b)
   const w = Math.hypot(b[0] - a[0], b[1] - a[1])
   barCorners.push(east(0, bar.out), east(w, bar.out))
   maypoleRings.push([maypoleId, [pub[0], pub[1], ...barCorners, pub[4], pub[5]]])
+  bench.push(solidBox('portugal-maypole-bench', lineFrame(pub[1], a), 9.6, 0.3, 1.9, 0.36, 0.5))
   canopyPier = east(-bar.canopy + bar.pier / 2, bar.out - bar.pier / 2)
 }
 
@@ -223,5 +225,6 @@ export const hytheGarden = (() => {
 export const portugalPlaceSolids: Solid[] = [
   ...Object.entries(fronts).flatMap(([name, front]) => solidsOf('portugal-' + name, front)),
   ...(canopyPier ? [solidPost('portugal-maypole-pier', canopyPier, bar.pier, bar.high)] : []),
+  ...bench,
 ]
 export const maypolePier = canopyPier

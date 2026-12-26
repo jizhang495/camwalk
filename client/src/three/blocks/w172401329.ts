@@ -39,7 +39,7 @@ const model: BuildingDetail = {
       hytheFront(k, { w, base, b: plan.hythe22.bays[0], door: 0.98, paint: 'enamel:#25303f' })
       slope(k, 0, w)
       stack(k, 0.1, -3.4, 0.75, 1.9, 7.6, 10.5, brick, 5)
-      stack(k, 3.9, -12.4, 0.7, 1.4, 7.6, 9.9, 'gault:#9a8c70', 3)
+      stack(k, 3.9, -12.4, 0.7, 1.4, 7.6, 9.9, 'stock:#c2b9a8', 3)
     })
     sectionRoof(k, quad, side.slice(1), leadFlat)
     sectionEnd(k, p[0], p[3], side, base, gault, false)

@@ -71,8 +71,8 @@ const model: BuildingDetail = {
         ],
         slate
       )
-      stack(k, l + 0.4, -m - 0.2, 0.75, 1.7, 9.5, 13.1, 'gault:#a89a78', 4)
-      stack(k, r - 0.4, -m + 0.2, 0.75, 1.7, 9.5, 13, 'gault:#a89a78', 4)
+      stack(k, l + 0.4, -m - 0.2, 0.75, 1.7, 9.5, 13.1, 'stock:#d0c7b5', 4)
+      stack(k, r - 0.4, -m + 0.2, 0.75, 1.7, 9.5, 13, 'stock:#d0c7b5', 4)
       for (const [a, b] of [
         [0, l],
         [r, w],

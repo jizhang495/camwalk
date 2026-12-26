@@ -12,7 +12,7 @@ import { along } from './wallFrame'
 export const render = 'render:#dfe3e4',
   frame = 'enamel:#4a515c',
   eaves = 9.15,
-  soot = 'gault:#a89a7c'
+  soot = 'stock:#d6cebd'
 /** Share of the depth and height of every fold of the roof. */
 export const section: Vec2[] = [
   [0, eaves],
@@ -55,23 +55,18 @@ export function shell(k: Kit, quad: Quad, base: number) {
   })
 }
 
-/** Two gilded strands with their rungs, hung clear of the wall. The height runs from Y upwards. */
-export function goldHelix(k: Kit, x: number, y: number, z: number, h = 1.25, r = 0.2) {
-  const gold = 'metal:#d9a92b',
-    n = 26,
-    turns = 1.6
-  const at = (i: number, phase: number): [number, number, number] => {
-    const a = phase + (i / n) * turns * Math.PI * 2
+/** One gilded strand in five turns, hung clear of the wall. It is a single helix, not the double one. */
+export function goldHelix(k: Kit, x: number, y: number, z: number, h = 1.2, r = 0.15) {
+  const gold = 'metal:#f4bf45',
+    turns = 4.75,
+    n = 57
+  const at = (i: number): [number, number, number] => {
+    const a = 0.6 + (i / n) * turns * Math.PI * 2
     return [x + r * Math.cos(a), y + (h * i) / n, z + r * Math.sin(a)]
   }
-  for (const phase of [0, 2.4])
-    for (let i = 0; i < n; i++) {
-      const [a, b] = [at(i, phase), at(i + 1, phase)]
-      k.rod(...a, ...b, 0.026, gold, 6)
-    }
-  for (let i = 1; i < n; i += 2.5) k.rod(...at(i, 0), ...at(i, 2.4), 0.014, gold, 4)
-  // Bracket to the wall at both ends.
-  for (const u of [y + 0.12, y + h - 0.12]) k.rod(x, u, 0, x, u, z, 0.012, '#26282a', 4)
+  for (let i = 0; i < n; i++) k.rod(...at(i), ...at(i + 1), 0.034, gold, 6)
+  // Iron brackets hold it at both ends and in the middle.
+  for (const t of [0.05, 0.5, 0.95]) k.rod(x, y + h * t, 0, x, y + h * t, z, 0.012, '#26282a', 4)
 }
 
 /** East gable of No. 20 over the roofs of the Maypole, with its broad stack. */
@@ -81,10 +76,10 @@ export function eastGable(k: Kit, rear: Vec2, front: Vec2, base: number) {
     plate(k, [[0, base], [w, base], ...top], [], soot)
     const m = w * 0.5
     k.box(m, 11.1, -0.36, 3.1, 4.8, 0.72, soot)
-    k.box(m, 13.35, -0.36, 3.24, 0.22, 0.86, 'gault:#85795f')
+    k.box(m, 13.35, -0.36, 3.24, 0.22, 0.86, 'stock:#a9a194')
     k.box(m, 13.53, -0.36, 3.16, 0.14, 0.78, 'stone:#6f675c')
     // Yellow breast that runs up the wall on the garden side.
-    k.box(m - 1.15, (base + 13.4) / 2, 0.08, 0.85, 13.4 - base, 0.18, 'gault:#c9b684')
+    k.box(m - 1.15, (base + 13.4) / 2, 0.08, 0.85, 13.4 - base, 0.18, 'stock:#f8edd0')
     for (let i = 0; i < 8; i++)
       k.cyl(
         m - 1.35 + i * 0.385,

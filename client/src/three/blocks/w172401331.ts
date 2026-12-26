@@ -10,7 +10,7 @@ import { walkHeight } from '../walkHeight'
 import type { BuildingDetail } from './types'
 
 // The Golden Helix, 20 Portugal Place, home of Francis Crick from the 1950s, with the
-// single gilded helix that he hung over the door. Grey-white render, a canted bay
+// gilded single helix that he hung over the door. Grey-white render, a canted bay
 // with dark blue-grey frames, and stone steps behind hooped railings.
 // https://www.geograph.org.uk/photo/6224647 (30 July 2019), the helix and both fronts
 // https://www.geograph.org.uk/photo/7373042 (28 December 2022), the bay, door and steps

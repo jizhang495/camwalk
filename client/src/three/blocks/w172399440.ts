@@ -150,7 +150,7 @@ const model: BuildingDetail = {
         ],
         slate
       )
-      stack(k, J - 0.4, -4.1, 0.72, 1.9, 8.8, 12, 'gault:#948a72', 4)
+      stack(k, J - 0.4, -4.1, 0.72, 1.9, 8.8, 12, 'stock:#b9b2a3', 4)
       stack(k, 12.6, -6.2, 1.5, 0.62, 5.6, 8.9, gault, 4)
     })
     // North end of No. 18: one window over another, with shutters below.
@@ -219,8 +219,8 @@ const model: BuildingDetail = {
       k.box(0.36, 3.42, 0.07, 0.17, 0.44, 0.13, '#2b2d2f')
       for (const [x, z, size, y] of [
         [1.5, 0.3, 0.42, 0],
-        [2.3, 0.34, 0.46, 0],
-        [3.1, 0.36, 0.44, 0],
+        [2.3, 0.3, 0.42, 0],
+        [3.1, 0.32, 0.4, 0],
         [3.9, 0.32, 0.36, 0],
         [6.7, 0.3, 0.38, 0],
         [7.5, 0.32, 0.4, 0],

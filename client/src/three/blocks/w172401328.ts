@@ -14,7 +14,7 @@ import type { BuildingDetail } from './types'
 // render above it. No photograph shows a door of its own in this front.
 // https://www.geograph.org.uk/photo/6224647 (30 July 2019)
 // https://www.geograph.org.uk/photo/7373042 (28 December 2022)
-const brown = 'gault:#968a72'
+const brown = 'stock:#c2b8a8'
 
 const model: BuildingDetail = {
   id: 'w172401328',

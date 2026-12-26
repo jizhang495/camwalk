@@ -15,8 +15,8 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/6064281 (19 February 2019), every side to the streets
 // https://www.geograph.org.uk/photo/6082347 (8 March 2019), the shop from Park Street
 // The side to the yard is hidden, so its windows are estimates.
-const brick = 'gault:#a89a78',
-  pale = 'gault:#cdbd8f',
+const brick = 'stock:#ddd5c3',
+  pale = 'stock:#fff9e6',
   tint = 'slate:#8f959b',
   grey = 'enamel:#6d7887',
   redDoor = 'enamel:#b3202c',
@@ -127,9 +127,9 @@ const model: BuildingDetail = {
         ],
         tint
       )
-      stack(k, 0.3, -3.6, 0.62, 1.7, 7.5, 11.7, 'gault:#9f9172', 4)
-      stack(k, 4, -3.1, 0.7, 1.5, 9, 11.1, 'gault:#9f9172', 4)
-      stack(k, w - 0.35, -3.6, 0.62, 1.4, 7.5, 11.2, 'gault:#9f9172', 3)
+      stack(k, 0.3, -3.6, 0.62, 1.7, 7.5, 11.7, 'stock:#d0c7b5', 4)
+      stack(k, 4, -3.1, 0.7, 1.5, 9, 11.1, 'stock:#d0c7b5', 4)
+      stack(k, w - 0.35, -3.6, 0.62, 1.4, 7.5, 11.2, 'stock:#d0c7b5', 3)
     })
     // South gable above the shop, with a coping along both slopes.
     const back = F.map([shop, 5.06])
@@ -264,7 +264,9 @@ function wallDormer(k: Kit, x: number) {
 /** Fixed window in a deep moulded frame under a cornice, with a pale blind behind the glass. */
 function shopWindow(k: Kit, { x, sill, w, h }: Hole) {
   lining(k, outline({ x, sill, w, h }), 0, -0.16, grey)
-  k.box(x, sill + h / 2, -0.15, w, h, 0.02, 'shopWindow:#c9ccd0')
+  k.box(x, sill + h / 2, -0.15, w, h, 0.02, 'glass:#6d757c')
+  // The blind was down in both photographs.
+  k.box(x, sill + h / 2 + 0.06, -0.135, w - 0.3, h - 0.3, 0.008, 'matte:#c9cbca')
   for (const s of sides) {
     k.box(x + s * (w / 2 + 0.04), sill + h / 2, 0.02, 0.24, h + 0.3, 0.1, grey)
     k.box(x + s * (w / 2 - 0.1), sill + h / 2, -0.09, 0.09, h, 0.08, grey)
