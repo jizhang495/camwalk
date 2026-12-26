@@ -240,7 +240,10 @@ export default {
       },
     ],
     ['w1573844802', 'store', { ...loft, walls: { 5: ['wwn', 'wDn'] } }],
-    ['w1573844803', 'store', { ...loft, walls: { 0: ['nw'], 5: ['wnw', 'wDw'] } }],
+    // The private drive w1549980787 passes under the east end of
+    // French's Loft. The rear wall is skew. Keep the full three metres
+    // open at the back and clear of the adjoining office.
+    ['w1573844803', 'store', { ...loft, widths: { 5: [1.86, 4.08] }, walls: { 0: ['nw'], 5: ['wW', 'DT'] } }],
     // Metal and dark timber beyond the old range, a separate narrow
     // door at the eastern end. Small screened store and cycle roofs.
     [

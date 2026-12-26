@@ -2,7 +2,8 @@ import type { Vec2 } from '../../../geo'
 import { absolute, type Kit } from '../../kit'
 import { clump } from '../../plants'
 import type { Place } from '../placePainters'
-import { pave, shrub } from '../placeParts'
+import { along, hedge, pave, shrub } from '../placeParts'
+import { board, schoolEdge, shortReturn } from './plans/chestertonMillYard'
 
 // Chesterton Mill. Entrance court, paved terraces and drifts of grasses
 // from the estate brochure, November 2024, pp. 1, 4–6
@@ -25,8 +26,80 @@ function grasses(k: Kit, [x, z]: Vec2, [u, v]: Vec2) {
     }
   })
 }
+// A local account in Trinity 2024 describes the chestnuts where the
+// drive opens into the court. Two crowns above the bends are in the plan.
+// https://kirbylaingcentre.co.uk/wp-content/uploads/2024/09/TBP10-Economics.pdf#page=52
+// The estate's May 2021 visualisation shows a property name at the
+// entrance. Supports, exact position and style of lettering estimated.
+// https://www.chestertonmill.com/media/e1vjubhf/the-office-availability-050521.pdf#page=1
+function* approach(k: Kit) {
+  // Shoulder from the end of French's Road to the turning into the
+  // workspaces. The mapped service lane runs clear through the middle.
+  pave(
+    k,
+    [
+      [-171.2, -1600.1],
+      [-166.8, -1618.36],
+      [-164.46, -1617.9],
+      [-168.85, -1599.62],
+    ],
+    -0.032,
+    'herringbone:#b3a38a'
+  )
+  pave(
+    k,
+    [
+      [-166.05, -1599.08],
+      [-161.61, -1617.44],
+      [-160.15, -1617.11],
+      [-164.61, -1598.77],
+    ],
+    -0.032,
+    'aggregate:#b8b19e'
+  )
+  hedge(k, schoolEdge, 1.82, 0.74, '#526e40')
+  hedge(k, shortReturn, 1.18, 0.64, '#60753d')
+  yield
+  // Set the low sign at the foot of the western tree. Leave a clear
+  // view above it to the brick loft and the windmill beyond.
+  const iron = 'enamel:#343d3f'
+  along(k, board, 3, (w) => {
+    for (const x of [-1.03, 1.03]) k.box(x, 0.57, -0.036, 0.074, 1.36, 0.075, iron)
+    k.box(0, 0.99, 0, w, 0.73, 0.1, iron)
+    k.box(0, 1.345, 0, w + 0.024, 0.033, 0.135, 'metal:#797f79')
+    k.sign(0, 0.99, 0.062, w - 0.24, 0.28, 'CHESTERTON MILL', 'transparent', '#f2eee3', 0, {
+      border: false,
+      font: 'Arial,sans-serif',
+      height: 0.78,
+      weight: 600,
+      tracking: 0.052,
+    })
+  })
+  yield
+  // The shoulders and margins remain passable. The underplanting,
+  // short hedge and precise clipping line are inferred.
+  for (const [x, z, h] of [
+    [-175.61, -1602.4, 0.47],
+    [-175.14, -1602.04, 0.43],
+    [-172.49, -1601.79, 0.46],
+    [-172.04, -1602.24, 0.41],
+    [-171.94, -1603.01, 0.45],
+    [-177.12, -1602.84, 0.49],
+    [-177.48, -1604.32, 0.44],
+    [-177.03, -1605.21, 0.41],
+    [-177.31, -1606.03, 0.49],
+  ])
+    shrub(k, x, z, h, '#627d3f')
+  grasses(k, [-175.95, -1601.73], [-172.41, -1601.06])
+  grasses(k, [-178.1, -1607.47], [-177.33, -1611.27])
+  grasses(k, [-182.4, -1602.11], [-185.8, -1602.69])
+  grasses(k, [-162.22, -1604.27], [-161.04, -1608.56])
+  yield
+}
+
 export default {
   *paint(k) {
+    yield* approach(k)
     // Let the service road show through both the entrance and the bend.
     pave(
       k,

@@ -105,23 +105,42 @@ export default {
         ],
       },
     ],
-    // Small hooked footprint between the two drives. No identification
-    // or height return for this one, so keep the low eaves and plain doors.
+    // The small hooked outline behind the school gate has no secure
+    // identification. The EA last returns (TL4055, P_10771, 11 Dec 2019)
+    // rise to a 6.1 m ridge in the east part and a level 2.4 m in the west.
+    // https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178
     [
       'w167062621',
       'store',
       {
         front: 1,
-        eaves: 2.8,
-        ridge: 4.05,
+        floors: 2,
+        eaves: 4.82,
+        ridge: 6.15,
         roof: 'gable',
+        ridges: 'along',
+        bars: [
+          { at: [-0.05, 8.76, -0.06, 9.58] },
+          { at: [-4.8, 0.35, 5.04, 9.62], eaves: 2.4, ridge: 2.4, roof: 'flat', cover: 'felt:#545653' },
+        ],
         wall: 'gault:#bcaa84',
         cover: 'plain:#5a4d44',
+        overhang: 0.21,
         trim: joinery,
         frame: joinery,
         door: green,
         canopy: 'hood',
-        walls: { 0: ['n'], 1: ['Wdw'], 2: ['wss'], 3: ['swws'], 4: ['s'], 5: ['w'] },
+        glazing: 'top',
+        head: 2.03,
+        sizes: { w: [1.35, 1.14, 2], W: [1.93, 1.17, 3], n: [0.76, 1, 1] },
+        walls: {
+          0: ['n'],
+          1: ['Wnw', 'Wdw'],
+          2: ['wsw', 'Wsw'],
+          3: ['wwn..', 'wwsns'],
+          4: ['.', 's'],
+          5: ['.', 'w'],
+        },
       },
     ],
   ],
