@@ -14,7 +14,7 @@ import type { StreetStudy } from '../streetStudies'
 // eaves, ridges and the rooms behind the houses. It lies 2 m east of the outlines, which
 // stay where the map has them.
 // Estimated: the fronts of 7 and 18A, the east half of 3, the upper windows of 2 to 24,
-// all rear windows and the fences of the back gardens. The kerbs are in ../places/plans/narrowStreets.ts.
+// all rear windows and the fences of the back gardens. The kerbs are in ../places/plans/narrowPetersfield.ts.
 const white = 'render:#eeece4',
   bath = 'render:#c9a86e',
   cream = 'painted:#e9dfc6'
@@ -90,7 +90,7 @@ const yard = (wide: number, from: number): HomeOptions['fences'] => [
 
 export default {
   tarmac: true,
-  // Metres behind the usual kerb. The pavements as drawn are in ../places/plans/narrowStreets.ts.
+  // Metres behind the usual kerb. The pavements as drawn are in ../places/plans/narrowPetersfield.ts.
   footway: 0.5,
   posts: [
     [0, -1, 31, 'lamp'],

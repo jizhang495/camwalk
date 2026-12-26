@@ -9,7 +9,7 @@ import type { StreetStudy } from '../streetStudies'
 // Measured in the Environment Agency 1 m height survey, flown on 11 December 2019:
 // eaves, ridges, chimneys and the rooms behind the houses. No photograph was found. So
 // the brick, paint, doors and windows follow the plainest rows of Ainsworth Street and
-// are estimates. The kerbs are in ../places/plans/narrowStreets.ts.
+// are estimates. The kerbs are in ../places/plans/narrowPetersfield.ts.
 const white = 'render:#eeece4'
 const brown = 'gault:#a08f6d',
   sooty = 'gault:#7d6d52',
