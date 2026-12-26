@@ -54,12 +54,18 @@ const rooms = (left: Room | 0, right: Room | 0): HomeChange => {
       ['right', right],
     ] as const
   ).flatMap(([side, room]) => (room ? [{ side, two: room[0], one: room[1] }] : []))
-  return { outrigger: list.length ? list : false }
+  // One alone keeps to its half of the house. In a list of one it would take the whole width.
+  return { outrigger: list.length > 1 ? list : (list[0] ?? false) }
 }
+
+/** Boarded gardens. A line in the survey ends them 20 m behind the houses as far as 61, then 11 to 12 m. */
+const garden = (deep: number): HomeChange => ({ yard: { deep, kind: 'fence', high: 1.7, gate: 'none' } })
+const short = garden(11.5)
 
 const row = {
   type: 'lintelRow',
   edge: 1,
+  ...garden(20.1),
   eaves: 5.4,
   ridge: 7.1,
   depth: 6.5,
@@ -139,6 +145,7 @@ export default {
           'w67660195',
           'L',
           {
+            ...garden(8),
             wall: yellow,
             paint: '#26384d',
             stack: 'both',
@@ -151,8 +158,12 @@ export default {
             },
           },
         ],
-        ['w67660170', 'L', { paint: '#7d3a2c', ...rooms([0, 5], 0) }],
-        ['w67660208', 'R', { wall: yellow, paint: '#e6e4dc', panes: one, ...rooms([0, 2.2], [0, 2.9]) }],
+        ['w67660170', 'L', { ...garden(13), paint: '#7d3a2c', ...rooms([0, 5], 0) }],
+        [
+          'w67660208',
+          'R',
+          { ...garden(15), wall: yellow, paint: '#e6e4dc', panes: one, ...rooms([0, 2.2], [0, 2.9]) },
+        ],
         ['w67660178', 'L', { wall: brown, ...ochre, paint: '#2c4437', ...rooms([0, 2.8], 0) }],
         ['w67660217', 'R', { ...over(cream, '#e6dcc8'), paint: '#33475a', ...rooms(0, [3.7, 0]) }],
         ['w67660191', 'L', { wall: olive, paint: '#1f2123', scraper: true, ...rooms([3.4, 0], [4.2, 0]) }],
@@ -287,53 +298,84 @@ export default {
             ...rooms([0, 1.8], [0, 1.8]),
           },
         ],
-        ['w67660183', 'L', { wall: brown, depth: 6.7, paint: '#7f2b2b', ...rooms([0, 2.6], [0, 2.6]) }],
+        [
+          'w67660183',
+          'L',
+          { wall: brown, depth: 6.7, ...short, paint: '#7f2b2b', ...rooms([0, 2.6], [0, 2.6]) },
+        ],
         [
           'w67660223',
           'R',
-          { ...over(white, '#eeece6'), depth: 6.7, paint: '#1f2f49', panes: one, ...rooms([2.9, 0], [2.9, 0]) },
+          {
+            ...over(white, '#eeece6'),
+            depth: 6.7,
+            ...short,
+            paint: '#1f2f49',
+            panes: one,
+            ...rooms([2.9, 0], [2.9, 0]),
+          },
         ],
         [
           'w67660199',
           'L',
-          { ...over(cream, '#e6ddcb'), depth: 6.7, paint: '#5f8c98', ...rooms([3, 0], [3, 0]) },
+          { ...over(cream, '#e6ddcb'), depth: 6.7, ...short, paint: '#5f8c98', ...rooms([3, 0], [3, 0]) },
         ],
-        ['w67660180', 'R', { depth: 6.7, paint: '#2d2a28', scraper: true, ...rooms([3, 0], [3, 0]) }],
-        ['w67660220', 'L', { wall: yellow, depth: 6.7, paint: '#5a6b4f', ...rooms([3.4, 0], [3.4, 0]) }],
+        ['w67660180', 'R', { depth: 6.7, ...short, paint: '#2d2a28', scraper: true, ...rooms([3, 0], [3, 0]) }],
+        [
+          'w67660220',
+          'L',
+          { wall: yellow, depth: 6.7, ...short, paint: '#5a6b4f', ...rooms([3.4, 0], [3.4, 0]) },
+        ],
         [
           'w67660196',
           'R',
-          { ...over(white, '#eceae4'), depth: 6.7, paint: '#a03a30', ...rooms([3.3, 0], [3.3, 0]) },
+          { ...over(white, '#eceae4'), depth: 6.7, ...short, paint: '#a03a30', ...rooms([3.3, 0], [3.3, 0]) },
         ],
         [
           'w67660171',
           'L',
-          { wall: brown, ...ochre, depth: 6.7, paint: '#e7e5de', panes: one, ...rooms(0, [0, 2.8]) },
+          { wall: brown, ...ochre, depth: 6.7, ...short, paint: '#e7e5de', panes: one, ...rooms(0, [0, 2.8]) },
         ],
-        ['w67660203', 'R', { depth: 6.7, paint: '#26384d', ...rooms([0, 3], [0, 3]) }],
+        ['w67660203', 'R', { depth: 6.7, ...short, paint: '#26384d', ...rooms([0, 3], [0, 3]) }],
         [
           'w67660179',
           'L',
-          { wall: yellow, depth: 6.7, paint: '#1f2123', loft: ['light'], ...rooms([0, 3.1], [0, 3.1]) },
+          {
+            wall: yellow,
+            depth: 6.7,
+            ...short,
+            paint: '#1f2123',
+            loft: ['light'],
+            ...rooms([0, 3.1], [0, 3.1]),
+          },
         ],
         [
           'w67660218',
           'R',
-          { ...over(tan, '#d8c9a8'), depth: 6.7, paint: '#2c4437', ...rooms([0, 3.2], [0, 4.8]) },
+          { ...over(tan, '#d8c9a8'), depth: 6.7, ...short, paint: '#2c4437', ...rooms([0, 3.2], [0, 4.8]) },
         ],
         [
           'w67660192',
           'L',
-          { wall: olive, depth: 6.7, paint: '#8a4a2c', scraper: true, ...rooms([3.8, 0], [3.8, 0]) },
+          { wall: olive, depth: 6.7, ...short, paint: '#8a4a2c', scraper: true, ...rooms([3.8, 0], [3.8, 0]) },
         ],
-        ['w67660175', 'R', { ...over(white, '#edebe5'), depth: 6.7, paint: '#9fb4be', ...rooms([0, 2.8], 0) }],
-        ['w67660214', 'L', { wall: brown, depth: 6.7, paint: '#3b5a75', ...rooms([0, 3.2], [0, 3.2]) }],
+        [
+          'w67660175',
+          'R',
+          { ...over(white, '#edebe5'), depth: 6.7, ...short, paint: '#9fb4be', ...rooms([0, 2.8], 0) },
+        ],
+        [
+          'w67660214',
+          'L',
+          { wall: brown, depth: 6.7, ...short, paint: '#3b5a75', ...rooms([0, 3.2], [0, 3.2]) },
+        ],
         [
           'w67660188',
           'R',
           {
             wall: olive,
             depth: 6.7,
+            ...short,
             paint: '#a4552a',
             doorStyle: 'plank',
             scraper: true,
@@ -346,6 +388,7 @@ export default {
           {
             wall: olive,
             depth: 6.7,
+            ...short,
             paint: '#a4552a',
             doorStyle: 'plank',
             scraper: true,
@@ -361,6 +404,7 @@ export default {
             wall: olive,
             ...plainTop('gault:#ad9d72'),
             depth: 6.7,
+            ...short,
             paint: '#f1f1ee',
             doorStyle: 'fan',
             glazing: 'plain',
@@ -375,22 +419,27 @@ export default {
           {
             ...over(white, '#efeeea'),
             depth: 6.7,
+            ...short,
             paint: '#e0b22c',
             doorStyle: 'half',
             ...rooms([0, 3.9], [0, 3.9]),
           },
         ],
-        ['w67660198', 'R', { depth: 6.7, paint: '#24372e', ...rooms([2, 0], [2, 0]) }],
+        ['w67660198', 'R', { depth: 6.7, ...short, paint: '#24372e', ...rooms([2, 0], [2, 0]) }],
         [
           'w67660174',
           'L',
-          { wall: yellow, depth: 6.7, paint: '#7c2a28', panes: one, ...rooms([0, 2.9], [0, 2.9]) },
+          { wall: yellow, depth: 6.7, ...short, paint: '#7c2a28', panes: one, ...rooms([0, 2.9], [0, 2.9]) },
         ],
-        ['w67660219', 'R', { wall: brown, depth: 6.7, paint: '#dfe0d8', ...rooms([3.2, 0], [0, 2.7]) }],
+        [
+          'w67660219',
+          'R',
+          { wall: brown, depth: 6.7, ...short, paint: '#dfe0d8', ...rooms([3.2, 0], [0, 2.7]) },
+        ],
         [
           'w67660194',
           'L',
-          { ...over(cream, '#e6dcc8'), depth: 6.7, paint: '#33475a', ...rooms([0, 2.7], [0, 2.7]) },
+          { ...over(cream, '#e6dcc8'), depth: 6.7, ...short, paint: '#33475a', ...rooms([0, 2.7], [0, 2.7]) },
         ],
         // Its chimney stands over the door.
         [
@@ -398,6 +447,7 @@ export default {
           'L',
           {
             depth: 6.7,
+            ...short,
             stack: 'door',
             paint: '#1c1d20',
             doorStyle: 'long',
@@ -498,6 +548,7 @@ export default {
       eaves: 5.6,
       ridge: 7.9,
       depth: 9.6,
+      ...garden(10.5),
       lower: [[0.7, 1.1, 1]],
       upperWindows: [
         [0.22, 0.75, 1, 5.2, 1.1],
@@ -517,6 +568,7 @@ export default {
     // The end of the old terrace. The map has the low rooms behind these homes.
     {
       ...row,
+      ...garden(11),
       eaves: 5.3,
       ridge: 6.9,
       depth: 7,

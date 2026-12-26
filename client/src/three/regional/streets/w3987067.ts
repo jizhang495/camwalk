@@ -36,6 +36,14 @@ const rooms = (left: Room | 0, right: Room | 0): HomeChange => {
   return { outrigger: list.length > 1 ? list : (list[0] ?? false) }
 }
 
+/**
+ * Boarded gardens behind. They meet those of York Street on a line which the survey shows 31 m west of
+ * its middle, so they grow 13 cm shorter from house to house. Those of 2 to 6 end at the gardens of Sleaford Street.
+ */
+const garden = (deep: number, shed = false): HomeChange => ({
+  yard: { deep, kind: 'fence', high: 1.7, gate: 'none', shed },
+})
+
 /** One long stone head lies over the two doors of a pair. */
 const row = {
   type: 'lintelRow',
@@ -141,23 +149,33 @@ export default {
           'w50920096',
           'R',
           {
+            ...garden(9.4),
             sides: 'render:#e3d8bd',
             paint: '#26384d',
             walls: { right: { lower: [], upper: [] } },
             ...rooms([4, 0], [0, 6]),
           },
         ],
-        ['w50920098', 'L', { wall: yellow, paint: '#24372e', ...rooms([4, 0], [0, 2.5]) }],
-        ['w50920101', 'R', { paint: '#7c2a28', panes: one, ...rooms([0, 4.2], [4, 0]) }],
-        ['w50920099', 'L', { wall: brown, paint: '#1f2123', scraper: true, ...rooms([3.6, 0], 0) }],
-        ['w50920100', 'R', { wall: yellow, paint: '#e6e4dc', ...rooms(0, [0, 4.2]) }],
-        ['w50920105', 'L', { coat: cream, paint: '#33475a', panes: one, ...rooms([4, 0], 0) }],
-        ['w50920107', 'R', { paint: '#5a6b4f', ...rooms([0, 3], [0, 3]) }],
-        ['w50920108', 'L', { paint: '#9aa39a', loft: ['lights'], panes: one, ...rooms([0, 1.8], 0) }],
+        ['w50920098', 'L', { ...garden(9.4), wall: yellow, paint: '#24372e', ...rooms([4, 0], [0, 2.5]) }],
+        ['w50920101', 'R', { ...garden(9.4), paint: '#7c2a28', panes: one, ...rooms([0, 4.2], [4, 0]) }],
+        [
+          'w50920099',
+          'L',
+          { ...garden(28.45), wall: brown, paint: '#1f2123', scraper: true, ...rooms([3.6, 0], 0) },
+        ],
+        ['w50920100', 'R', { ...garden(28.32, true), wall: yellow, paint: '#e6e4dc', ...rooms(0, [0, 4.2]) }],
+        ['w50920105', 'L', { ...garden(28.2), coat: cream, paint: '#33475a', panes: one, ...rooms([4, 0], 0) }],
+        ['w50920107', 'R', { ...garden(28.07), paint: '#5a6b4f', ...rooms([0, 3], [0, 3]) }],
+        [
+          'w50920108',
+          'L',
+          { ...garden(27.95, true), paint: '#9aa39a', loft: ['lights'], panes: one, ...rooms([0, 1.8], 0) },
+        ],
         [
           'w50920110',
           'R',
           {
+            ...garden(27.82),
             paint: '#1c2238',
             frame: '#1c2238',
             sill: '#ece9e2',
@@ -165,11 +183,12 @@ export default {
             ...rooms([3.8, 0], [3.8, 0]),
           },
         ],
-        ['w50920111', 'L', { paint: '#8f9c98', scraper: true, outrigger: false }],
+        ['w50920111', 'L', { ...garden(27.7), paint: '#8f9c98', scraper: true, outrigger: false }],
         [
           'w50920112',
           'R',
           {
+            ...garden(27.57),
             coat: 'painted:#dccbc0',
             lintel: 'render:#eceae3',
             paint: '#f0eeea',
@@ -177,13 +196,18 @@ export default {
             ...rooms([0, 3.2], [0, 3.4]),
           },
         ],
-        ['w50920113', 'L', { wall: yellow, paint: '#b0202a', ...rooms([3.6, 0], [0, 3.1]) }],
+        [
+          'w50920113',
+          'L',
+          { ...garden(27.45, true), wall: yellow, paint: '#b0202a', ...rooms([3.6, 0], [0, 3.1]) },
+        ],
         // The way through to the gardens is open and has no gate. A low room behind it is left out,
         // so that it stays clear.
         [
           'w50920094',
           'R',
           {
+            ...garden(27.32),
             wall: yellow,
             upper: 'render:#cdb68b',
             split: 2.75,
@@ -199,17 +223,31 @@ export default {
         [
           'w50920122',
           'L',
-          { wall: yellow, paint: '#1f9a7c', doorStyle: 'fan', scraper: true, ...rooms([3.6, 0], [0, 3.6]) },
+          {
+            ...garden(27.2, true),
+            wall: yellow,
+            paint: '#1f9a7c',
+            doorStyle: 'fan',
+            scraper: true,
+            ...rooms([3.6, 0], [0, 3.6]),
+          },
         ],
         [
           'w50920124',
           'R',
-          { wall: yellow, plinth: 'painted:#eceae4', paint: '#2f6485', ...rooms([0, 3.8], [4, 0]) },
+          {
+            ...garden(27.07),
+            wall: yellow,
+            plinth: 'painted:#eceae4',
+            paint: '#2f6485',
+            ...rooms([0, 3.8], [4, 0]),
+          },
         ],
         [
           'w50920125',
           'L',
           {
+            ...garden(26.95),
             coat: white,
             lintel: 'render:#eceae4',
             plinth: 'painted:#26282a',
@@ -221,6 +259,7 @@ export default {
           'w50920127',
           'R',
           {
+            ...garden(26.82),
             wall: white,
             upper: yellow,
             split: 2.72,
@@ -230,11 +269,15 @@ export default {
             ...rooms([3.3, 0], [3.8, 0]),
           },
         ],
-        ['w50920129', 'L', { paint: '#26384d', ...rooms([4.4, 0], 0) }],
-        ['w50920131', 'R', { wall: brown, paint: '#8a2c28', panes: one, ...rooms([0, 3.6], [0, 2.5]) }],
-        ['w50920132', 'L', { wall: yellow, paint: '#5f8c98', ...rooms([5, 0], [4.6, 0]) }],
-        ['w50920134', 'R', { coat: white, paint: '#1f2123', ...rooms([0, 3.1], [0, 3.5]) }],
-        ['w50920136', 'L', { wall: brown, paint: '#2c4437', ...rooms([3.8, 0], 0) }],
+        ['w50920129', 'L', { ...garden(26.7), paint: '#26384d', ...rooms([4.4, 0], 0) }],
+        [
+          'w50920131',
+          'R',
+          { ...garden(26.57), wall: brown, paint: '#8a2c28', panes: one, ...rooms([0, 3.6], [0, 2.5]) },
+        ],
+        ['w50920132', 'L', { ...garden(26.45), wall: yellow, paint: '#5f8c98', ...rooms([5, 0], [4.6, 0]) }],
+        ['w50920134', 'R', { ...garden(26.32), coat: white, paint: '#1f2123', ...rooms([0, 3.1], [0, 3.5]) }],
+        ['w50920136', 'L', { ...garden(26.2), wall: brown, paint: '#2c4437', ...rooms([3.8, 0], 0) }],
       ],
     },
     // West side, the older row. Its backs with two floors fill the rest of the outlines.
@@ -340,7 +383,25 @@ export default {
       wall: 'gault:#c3ad80',
       cover: 'slate:#67686b',
       garden: 'paved',
-      homes: [['w134531009', 'L', { paint: '#3a4a36' }]],
+      homes: [
+        [
+          'w134531009',
+          'L',
+          {
+            paint: '#3a4a36',
+            // Abbey Court runs through the middle of this outline on the map, and the survey shows one
+            // roof over it. So the way in is taken for an archway. Its width and height are estimates.
+            passage: [0.5, 2],
+            door: 0.95,
+            lower: [[0.86, 0.8, 1]],
+            upperWindows: [
+              [0.2, 1, 2],
+              [0.5, 1, 2],
+              [0.8, 1, 2],
+            ],
+          },
+        ],
+      ],
     },
     // Three pairs of one estate of the late 1980s, two homes in each outline.
     {

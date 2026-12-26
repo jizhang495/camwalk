@@ -2,13 +2,14 @@ import { terrain } from '../../kit'
 import { coat } from '../homeFinish'
 import { parkedCar } from '../parking'
 import type { Place } from '../placePainters'
-import { gardenWall, pave, shrub } from '../placeParts'
+import { gardenWall, hedge, pave, shrub } from '../placeParts'
+import { noWaiting } from '../yardParts'
 import { rosaFront, rosaPoint } from '../yorkMarksPlan'
-import { bed, bins, cars, grasses } from './plans/abbeyWalk'
+import { axis, bed, bins, cars, grasses, guest, hedge as screen, standing } from './plans/abbeyWalk'
 
 // Cars nose to tail along the terrace, bins beside the doors and tall dry grasses behind a low
 // brick wall at its south end: https://www.geograph.org.uk/photo/6353894 (John Sutton, 29
-// December 2019). The number of cars and their colours are made up.
+// December 2019). It also shows the hedge, the double lines and the paved standing opposite. The number of cars and their colours are made up.
 const [[x0, z0], [x1, z1]] = rosaFront,
   yaw = Math.atan2(z0 - z1, x1 - x0)
 
@@ -34,6 +35,11 @@ export default {
         })
       )
     yield
-    for (const car of cars) parkedCar(k, car)
+    for (const car of [...cars, guest]) parkedCar(k, car)
+    yield
+    noWaiting(k, axis, [6, 57], 2.95)
+    noWaiting(k, axis, [52, 57.5], -2.95)
+    pave(k, standing, 0.02, 'pavers:#d8c4b4')
+    hedge(k, screen, 2.2, 0.9, '#47683a')
   },
 } satisfies Place
