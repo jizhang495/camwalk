@@ -4,7 +4,7 @@ import { bush, kerbside, pave } from '../castleEndGround'
 import { pieredWall } from '../gardenIron'
 import type { Place } from '../placePainters'
 import { hedge } from '../placeParts'
-import { masonry, stand } from '../yardParts'
+import { masonry, noWaiting, stand } from '../yardParts'
 import {
   clipped,
   cornerBush,
@@ -30,13 +30,27 @@ import {
 //   https://www.geograph.org.uk/photo/6524169 (1 July 2020), pier and wall by the drive
 // The depth of the planters and the far end of the lane are estimates.
 const flags = 'pavement:#d2cbbf',
-  setts = 'pavement:#cdbfb2',
+  setts = 'pavers:#cfc0b2',
   buff = 'aggregate:#c7b797',
   white = 'paintedStock:#efede6',
   dark = 'brick:#b4b0a6',
   brown = masonry('gault:#9c8b74'),
   slab = 'stone:#8b8474',
   black = 'metal:#1e2123'
+
+/** Middle of the street, west from the side road and west from the lane. */
+const kerbs: Vec2[][] = [
+  [
+    [-276.6, -723.4],
+    [-292.5, -711],
+    [-296.1, -708.6],
+  ],
+  [
+    [-296.1, -708.6],
+    [-319.1, -697.4],
+    [-355.1, -684.1],
+  ],
+]
 
 /** Black column with a short bracket and a flat lantern. Local +Z points to the street. */
 function lamp(k: Kit) {
@@ -64,7 +78,8 @@ function* paint(k: Kit) {
       [-288.6, -691.2],
       terrace(-0.2, -6.12),
       terrace(0, 0),
-      terrace(-0.4, 1.8),
+      terrace(0, 3.2),
+      [-293.6, -705.7],
     ],
     -0.034,
     setts
@@ -72,7 +87,7 @@ function* paint(k: Kit) {
   yield
   pave(
     k,
-    [side(1.9, 0), side(20.3, 0), side(20.3, 1), side(18.4, 3.3), side(1.2, 3.3), side(0, 2.2), side(0, 0)],
+    [side(1.9, 0), side(20.3, 0), side(20.3, 1), side(18.6, 3.3), side(10, 3.9), side(0.6, 4.4), side(0, 2.2), side(0, 0)],
     -0.034,
     buff
   )
@@ -94,10 +109,10 @@ function* paint(k: Kit) {
     for (const s of [a + 0.11, b - 0.11])
       stand(k, side(s, out / 2), yaw, () => k.box(0, planterHigh / 2 - 0.1, 0, 0.22, planterHigh + 0.2, out, white))
   }
-  hedge(k, clipped, 2, 0.72, '#5f8148')
+  hedge(k, clipped, 2, 0.72, '#86ab63')
   yield
   golden.forEach(([s, wide, high], i) =>
-    bush(k, ...side(s, 0.52), wide, high, 41 + i, ['#d9d35c', '#c8c64e', '#e4dd78', '#b5b84a'])
+    bush(k, ...side(s, 0.52), wide, high, 41 + i, ['#fff27e', '#f4e160', '#ffeb94', '#dfe06a'])
   )
   for (const [s, wide, high] of lowGreen) bush(k, ...side(s, 0.52), wide, high, 57)
   yield
@@ -124,6 +139,10 @@ function* paint(k: Kit) {
     k.box(0, height + 0.05, 0, wide + 0.2, 0.13, wide + 0.2, slab)
   })
   for (const [at, yaw] of lamps) stand(k, at, yaw, () => lamp(k))
+  // Double yellow lines along the south kerb, on both sides of the lane
+  noWaiting(k, kerbs[0], [0.5, 17.6], -4)
+  noWaiting(k, kerbs[1], [1.6, 26.5], -4)
 }
 
-export default { paint } satisfies Place
+// The pavers above cover the whole lane, wall to wall.
+export default { paint, ribbon: () => {} } satisfies Place

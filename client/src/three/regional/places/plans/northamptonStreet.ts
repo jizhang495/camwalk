@@ -52,6 +52,7 @@ export const lamps: [at: Vec2, yaw: number][] = [
 
 const plan: PlacePlan = {
   bounds: [-324, -724, -250, -685],
+  ways: ['w158932460'],
   walls: [
     ['drive-wall', driveWall, 0.34, 2.3],
     ...planters.map(([a, b, out], i): NonNullable<PlacePlan['walls']>[number] => [
