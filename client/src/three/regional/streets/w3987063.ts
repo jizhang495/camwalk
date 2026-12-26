@@ -190,6 +190,7 @@ export default {
       ...row,
       type: 'lintelRow',
       road: 'w37798163',
+      footway: 2,
       edge: 3,
       eaves: 6,
       ridge: 8.3,

@@ -90,6 +90,8 @@ const yard = (wide: number, from: number): HomeOptions['fences'] => [
 
 export default {
   tarmac: true,
+  // Metres behind the usual kerb. The pavements as drawn are in ../places/plans/narrowStreets.ts.
+  footway: 0.5,
   posts: [
     [0, -1, 31, 'lamp'],
     [0, -1, 52.2, 'pole'],
@@ -97,17 +99,17 @@ export default {
     [2, -1, 26.5, 'pole'],
     [2, 1, 19.6, 'lamp'],
   ],
+  // Between the front doors, which stand in pairs
   parking: [
     [0, 18.6, 1.6, 1],
     [0, 24.4, 1.5, 5],
-    [0, 40.5, 1.28, 2],
-    [0, 46.8, 1.28, 0],
-    [1, 6.3, 1.28, 4],
-    [1, 12.4, 1.28, 6],
-    [2, 6, -1.6, 3],
-    [2, 12.2, -1.6, 1],
-    [2, 18.4, -1.6, 0],
-    [2, 27.6, -1.6, 5],
+    [0, 40.9, 1.28, 2],
+    [0, 50, 1.28, 0],
+    [1, 10, 1.28, 4],
+    [1, 17, -1.6, 6],
+    [2, 8.2, -1.6, 3],
+    [2, 16.7, -1.6, 1],
+    [2, 27.8, -1.6, 0],
   ],
   homes: [
     // 1 and 3, Ebenezer Villas of 1884, straight on the pavement.
@@ -115,6 +117,7 @@ export default {
       ...row,
       type: 'lintelRow',
       edge: 0,
+      footway: 4.68,
       eaves: 5.4,
       ridge: 6.9,
       depth: 5.5,
@@ -181,6 +184,8 @@ export default {
       eaves: 5.8,
       ridge: 8.3,
       depth: 7.6,
+      // The front turns a little at 19.
+      ridgeAt: 3.8,
       wall: pale,
       sides: pale,
       porch: 'none',
@@ -466,7 +471,7 @@ export default {
     {
       ...row,
       edge: 2,
-      footway: 3.3,
+      footway: 3.58,
       eaves: 5.8,
       ridge: 7.9,
       depth: 7.3,
@@ -538,6 +543,7 @@ export default {
       ...row,
       type: 'cottage',
       edge: 2,
+      footway: 4.68,
       main: [2.9, 11.3],
       eaves: 5.75,
       ridge: 7.75,
