@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import {
+  bright,
   cames,
   cover,
   crown,
@@ -11,6 +12,7 @@ import {
   pediment,
   pilaster,
   roof,
+  spike,
   string,
   sash,
   wavy,
@@ -22,7 +24,6 @@ import {
   balustrade,
   carved,
   cut,
-  finial,
   lead,
   leadFlat,
   pane,
@@ -49,7 +50,7 @@ const cornice = 6.55,
 type Arch = { x: number; half: number; low: number; spring: number }
 // Rubbed brick with deep round-headed recesses. The face is cut around each
 // arch, and the recess has its own reveal and back wall.
-function arcade(k: Kit, w: number, base: number, high: number, arches: Arch[], brick = rubbed) {
+function arcade(k: Kit, w: number, base: number, high: number, arches: Arch[], brick = bright) {
   const deep = 0.3,
     flat = cut(brick)
   let left = -w / 2
@@ -115,7 +116,7 @@ function columns(k: Kit, x: number, base: number, pair: boolean) {
   k.box(x, (base + 1.15) / 2, 0.08, w, 1.15 - base, 0.36, rubbed)
   k.box(x, 1.2, 0.08, w + 0.1, 0.1, 0.42, dusky)
   for (const u of set) {
-    k.cyl(x + u, 3.42, 0.1, 0.15, 0.17, 4.3, rubbed, 10)
+    k.cyl(x + u, 3.42, 0.1, 0.15, 0.17, 4.3, bright, 10)
     k.cyl(x + u, 1.34, 0.1, 0.19, 0.22, 0.2, carved, 10)
     k.cyl(x + u, 3.62, 0.1, 0.19, 0.19, 0.09, carved, 10)
     k.cyl(x + u, 5.68, 0.1, 0.23, 0.16, 0.26, carved, 8)
@@ -128,7 +129,7 @@ function pinnacle(k: Kit, x: number) {
   // Scrolled foot in front of the pedestal.
   k.ball(x, 6.86, 0.28, 0.15, 0.24, 0.14, carved)
   k.box(x, 7.52, 0, 0.56, 0.12, 0.6, dusky)
-  finial(k, x, 7.58, 0, 0.95)
+  spike(k, x, 7.58, 0, 0.95)
 }
 function swag(k: Kit, x: number, w: number) {
   k.box(x, 5.98, 0.05, 0.2, 0.52, 0.18, carved)
@@ -148,11 +149,11 @@ function glazedBay(k: Kit, line: Vec2[], base: number, wallZ: number) {
   for (let i = 1; i < line.length; i++)
     side(k, line[i - 1], line[i], (w) => {
       const n = cols[i - 1]
-      k.box(0, (base + plinth) / 2, -0.12, w, plinth - base, 0.24, rubbed)
+      k.box(0, (base + plinth) / 2, -0.12, w, plinth - base, 0.24, bright)
       k.box(0, 0.16, 0.02, w + 0.04, 0.32 - 2 * base, 0.1, dusky)
       k.box(0, (glass + head) / 2, -0.1, w, head - glass, 0.2, white)
       const h = glass - plinth
-      cames(k, 0, plinth, w - 0.1, h, n * 2, 20, -0.06)
+      cames(k, 0, plinth, w - 0.1, h, n * 2, 10, -0.06)
       for (const s of sides) k.box(s * (w / 2 - 0.055), plinth + h / 2, -0.03, 0.15, h, 0.16, white)
       for (let j = 1; j < n; j++) k.box(w * (j / n - 0.5), plinth + h / 2, -0.03, 0.06, h, 0.1, white)
       // The middle transom is the widest.
@@ -198,10 +199,10 @@ function glazedBay(k: Kit, line: Vec2[], base: number, wallZ: number) {
         [Math.cos(t) * 0.6, 0.8, Math.sin(t) * 0.6]
       )
       // Rolled seams on every rib of the lower dome.
-      if (i > 2 && i < 7) {
+      if (i > 2 && i < 7 && n % 2) {
         const p = at(steps[i - 1], n),
           q = at(steps[i], n)
-        k.rod(p[0], p[1], p[2], q[0], q[1], q[2], 0.022, lead, 5)
+        k.rod(p[0], p[1], p[2], q[0], q[1], q[2], 0.024, lead, 4)
       }
     }
 }
@@ -223,7 +224,7 @@ function cupola(k: Kit, x: number, z: number) {
         panel(k, [a[i], a[j], b[j], b[i]], finish, [Math.cos(t), 0.3, Math.sin(t)])
       }
     }
-    band(1.06, 10.7, 0.88, 12.75, 'enamel:#3a4043')
+    band(1.06, 10.7, 0.88, 12.75, '#e2e5e3')
     for (let i = 0; i < 8; i++) {
       const t = (Math.PI * 2 * (i + 0.5)) / 8
       k.at(0, 0, 0, Math.PI / 2 - t, () => {
@@ -231,7 +232,7 @@ function cupola(k: Kit, x: number, z: number) {
           const y = 11.05 + j * 0.46,
             r = (1.06 - (0.18 * (y - 10.7)) / 2.05) * Math.cos(Math.PI / 8) + 0.015,
             w = r * Math.tan(Math.PI / 8)
-          for (const s of sides) k.box((s * w) / 2, y + 0.12, r, w * 1.18, 0.23, 0.02, '#dfe3e2', 0, 0, -s * 0.55)
+          for (const s of sides) k.box((s * w) / 2, y + 0.12, r, w * 1.2, 0.09, 0.02, '#33393c', 0, 0, -s * 0.72)
         }
         // Arched opening between white posts.
         const r = 0.8 * Math.cos(Math.PI / 8),
@@ -283,9 +284,9 @@ export function diningHall(k: Kit, p: Vec2[], base: number) {
       )
       for (const x of xs) {
         hallWindow(k, x, 1.12, 3.75, 1.5)
-        ribbon(k, arc(x, 4.1, 1.16, 1.16, 0, Math.PI, 12), 0.03, 0.2, 0.12, rubbed)
-        ribbon(k, arc(x, 4.1, 1.32, 1.32, 0, Math.PI, 12), 0.05, 0.08, 0.16, carved)
-        ribbon(k, arc(x, 4.1, 0.9, 0.9, 0, Math.PI, 12), -0.18, 0.22, 0.14, rubbed)
+        ribbon(k, arc(x, 4.1, 1.16, 1.16, 0, Math.PI, 10), 0.03, 0.2, 0.12, rubbed)
+        ribbon(k, arc(x, 4.1, 1.32, 1.32, 0, Math.PI, 10), 0.05, 0.08, 0.16, carved)
+        ribbon(k, arc(x, 4.1, 0.9, 0.9, 0, Math.PI, 10), -0.18, 0.22, 0.14, rubbed)
         k.box(x, 5.36, 0.07, 0.26, 0.42, 0.2, carved)
         for (const s of sides) k.box(x + s * 1.2, 4.05, 0.05, 0.3, 0.14, 0.2, dusky)
         swag(k, x, 2.1)
@@ -331,12 +332,12 @@ export function diningHall(k: Kit, p: Vec2[], base: number) {
   side(k, corner, p[45], (w) => {
     k.box(0, (base + cornice) / 2, -0.15, w, cornice - base, 0.3, red)
     k.box(0, 0.35, 0.02, w, 0.7 - 2 * base, 0.12, rubbed)
-    for (const s of sides) pilaster(k, s * (w / 2 - 0.5), 0.9, [[0.7, 3.6], [3.75, 6.3]])
+    for (const s of sides) pilaster(k, s * (w / 2 - 0.5), 0.9, [[0.7, 3.6], [3.75, 6.3]], 0.13, bright)
     k.box(0, (cornice + 8) / 2, -0.17, w, 8 - cornice, 0.34, red)
     for (const s of sides) {
       k.box(s * (w / 2 - 0.3), 7.3, -0.05, 0.6, 1.5, 0.5, rubbed)
       k.box(s * (w / 2 - 0.3), 8.1, -0.05, 0.72, 0.12, 0.62, dusky)
-      finial(k, s * (w / 2 - 0.3), 8.16, -0.05, 0.95)
+      spike(k, s * (w / 2 - 0.3), 8.16, -0.05, 0.95)
     }
     wavy(k, 0.1, 8, { half: 3.75, rise: 4.35, plaque: false, broad: true })
     k.box(0.1, 9.55, 0.015, 2.1, 3.7, 0.06, rubbed)
@@ -358,7 +359,7 @@ export function diningHall(k: Kit, p: Vec2[], base: number) {
     wavy(k, 0.1, 8, { half: 3.75, rise: 4.35, plaque: false, broad: true })
     k.box(w / 2 - 0.3, 7.3, -0.05, 0.6, 1.5, 0.5, rubbed)
     k.box(w / 2 - 0.3, 8.1, -0.05, 0.72, 0.12, 0.62, dusky)
-    finial(k, w / 2 - 0.3, 8.16, -0.05, 0.95)
+    spike(k, w / 2 - 0.3, 8.16, -0.05, 0.95)
   })
   const eaves: Vec2[] = [
     [north + 0.1, 7.7],
@@ -458,5 +459,5 @@ export function link(k: Kit, p: Vec2[], base: number, behind: number) {
   const rail: Vec2[] = [[west + 0.05, z - 0.42]]
   for (const x of lights) rail.push([x - 0.8, z - 0.42], [x - 0.8, z + 0.12], [x + 0.8, z + 0.12], [x + 0.8, z - 0.42])
   rail.push([b[0], z - 0.42], [b[0], z - 1.5], [p[31][0] + 0.1, z - 1.5])
-  for (let i = 1; i < rail.length; i++) balustrade(k, rail[i - 1], rail[i], terrace + 0.03)
+  for (let i = 1; i < rail.length; i++) balustrade(k, rail[i - 1], rail[i], terrace + 0.03, false)
 }

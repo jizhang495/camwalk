@@ -3,8 +3,8 @@ import type { Kit } from '../kit'
 import {
   arc,
   carved,
+  cut,
   fanlight,
-  finial,
   iron,
   lead,
   leadFlat,
@@ -26,7 +26,9 @@ import {
 // Parts shared by the ranges of Clough Hall, in Champneys' manner of
 // 1886-88. Everything is drawn in the straight frame of the building or in
 // the plane of one wall. See blocks/w125079761.ts for the sources.
-export const dusky = 'brick:#a87463'
+export const dusky = 'brick:#a87463',
+  // Clean rubbed brick of the hall, more orange than the strings.
+  bright = 'brick:#ecb08e'
 
 // A flat panel that faces a given way, whichever way its corners run.
 export function panel(k: Kit, points: Point[], finish: string, toward: Point) {
@@ -112,13 +114,46 @@ export function modillions(k: Kit, a: Vec2, b: Vec2, y: number) {
     k.box(0, y - 0.05, 0.22, w, 0.1, 0.56, white)
     k.box(0, y - 0.32, 0.05, w, 0.12, 0.14, white)
     k.box(0, y + 0.05, 0.31, w, 0.1, 0.42, white)
-    k.box(0, y + 0.13, 0.4, w, 0.07, 0.24, lead)
-    const n = Math.round(w / 0.36)
+    const n = Math.round(w / 0.42)
     for (let i = 0; i < n; i++) k.box(w * ((i + 0.5) / n - 0.5), y - 0.17, 0.2, 0.13, 0.15, 0.34, white)
   })
 }
 
 type Sash = { cols?: number; rows?: number; mid?: boolean; flat?: boolean; rail?: number; trim?: boolean }
+// White timber light with small panes, almost flush with the brick.
+function casement(
+  k: Kit,
+  x: number,
+  low: number,
+  w: number,
+  h: number,
+  cols: number,
+  rows: number,
+  mid: boolean,
+  rail: number
+) {
+  const f = 0.09,
+    y = low + h / 2,
+    iw = w - 2 * f,
+    ih = h - 2 * f,
+    [l, r, t] = [x - w / 2 + 0.04, x + w / 2 - 0.04, low + h - 0.04]
+  k.tri([l, low + 0.04, 0.035], [r, low + 0.04, 0.035], [r, t, 0.035], pane)
+  k.tri([l, low + 0.04, 0.035], [r, t, 0.035], [l, t, 0.035], pane)
+  for (const s of sides) {
+    k.box(x + (s * (w - f)) / 2, y, 0.04, f, h, 0.12, white)
+    k.box(x, y + (s * (h - f)) / 2, 0.038, iw, f, 0.112, white)
+  }
+  for (let i = 1; i < cols; i++) {
+    const post = mid && i * 2 === cols
+    k.box(x + iw * (i / cols - 0.5), y, 0.044, post ? 0.1 : 0.03, ih, post ? 0.076 : 0.034, white)
+  }
+  for (let j = 1; j < rows; j++) {
+    const main = rail > 0 && Math.abs(j / rows - rail) < 0.26 / rows
+    k.box(x, y + ih * (j / rows - 0.5), main ? 0.048 : 0.043, iw, main ? 0.056 : 0.03, main ? 0.058 : 0.03, white)
+  }
+  if (rail > 0 && Math.abs(rail * rows - Math.round(rail * rows)) > 0.26)
+    k.box(x, y + ih * (rail - 0.5), 0.048, iw, 0.056, 0.058, white)
+}
 // White casement under a rubbed segmental head with a small keyblock.
 export function sash(
   k: Kit,
@@ -128,7 +163,7 @@ export function sash(
   h: number,
   { cols = 4, rows = 4, mid = cols === 4, flat = false, rail = 0.5, trim = true }: Sash = {}
 ) {
-  panes(k, x, low, w, h, cols, rows, { mid, rail: rows > 2 ? rail : undefined, cill: false, frame: 0.09 })
+  casement(k, x, low, w, h, cols, rows, mid, rows > 2 ? rail : 0)
   if (trim) k.box(x, low - 0.05, 0.05, w + 0.18, 0.1, 0.16, dusky)
   const top = low + h,
     rise = flat ? 0 : Math.min(0.13, w * 0.1)
@@ -138,8 +173,17 @@ export function sash(
     for (let i = 1; i < line.length; i++) k.tri([x, top - 0.01, 0.1], [...line[i], 0.1], [...line[i - 1], 0.1], white)
   }
   if (!trim) return
-  ribbon(k, arcHead(x, top + 0.13, w + 0.12, rise), -0.01, 0.24, 0.07, rubbed)
-  k.box(x, top + rise + 0.19, 0.015, 0.17, 0.3, 0.12, carved)
+  // Only the face of the brick head can be seen, so it is drawn flat.
+  const foot = arcHead(x, top + 0.01, w + 0.12, rise),
+    brick = cut(rubbed)
+  for (let i = 1; i < foot.length; i++) {
+    const [a, b] = foot[i - 1],
+      [c, d] = foot[i]
+    const spread = (u: number) => x + (u - x) * 1.12
+    k.tri([a, b, 0.02], [c, d, 0.02], [spread(c), d + 0.24, 0.02], brick)
+    k.tri([a, b, 0.02], [spread(c), d + 0.24, 0.02], [spread(a), b + 0.24, 0.02], brick)
+  }
+  if (h > 1.4) k.box(x, top + rise + 0.15, 0.015, 0.17, 0.3, 0.12, carved)
 }
 // Left to right over an opening. Four short chords are enough for a flat curve.
 function arcHead(x: number, y: number, w: number, rise: number): Vec2[] {
@@ -159,17 +203,23 @@ export function pipe(k: Kit, x: number, base: number, top: number) {
   k.cyl(x, (base + top) / 2, 0.09, 0.055, 0.055, top - base, iron, 7)
   k.box(x, top + 0.08, 0.13, 0.3, 0.22, 0.22, iron)
   k.box(x, top + 0.21, 0.13, 0.42, 0.07, 0.3, iron)
-  for (let y = 1.4; y < top - 0.6; y += 1.9) k.box(x, y, 0.07, 0.2, 0.07, 0.12, iron)
+  k.box(x, (base + top) / 2, 0.07, 0.2, 0.07, 0.12, iron)
 }
 // Rubbed pilaster strip with a base and cap at each storey.
-export function pilaster(k: Kit, x: number, w: number, stages: Vec2[], out = 0.13) {
+export function pilaster(k: Kit, x: number, w: number, stages: Vec2[], out = 0.13, brick = rubbed) {
   for (const [low, high] of stages) {
-    k.box(x, (low + high) / 2, out / 2 - 0.02, w, high - low, out + 0.04, rubbed)
-    k.box(x, low + 0.12, out / 2, w + 0.1, 0.24, out + 0.08, rubbed)
+    k.box(x, (low + high) / 2, out / 2 - 0.02, w, high - low, out + 0.04, brick)
     k.box(x, high - 0.32, out / 2, w + 0.08, 0.09, out + 0.08, carved)
   }
 }
 
+// Terracotta spike on a parapet: a ringed foot, a bulb and a point.
+export function spike(k: Kit, x: number, y: number, z: number, h: number) {
+  const tint = 'brick:#cc7c66'
+  k.cyl(x, y + h * 0.08, z, 0.09, 0.18, h * 0.16, tint, 6)
+  k.cyl(x, y + h * 0.3, z, 0.17, 0.1, h * 0.28, tint, 6)
+  k.cyl(x, y + h * 0.72, z, 0.012, 0.15, h * 0.56, tint, 6)
+}
 export const globe = (k: Kit, x: number, y: number, z: number) => {
   k.cyl(x, y + 0.13, z, 0.07, 0.15, 0.3, 'brick:#c98673', 8)
   k.ball(x, y + 0.42, z, 0.19, 0.19, 0.19, 'brick:#cc7c66')
@@ -179,17 +229,14 @@ export const globe = (k: Kit, x: number, y: number, z: number) => {
 // valley, measured on the 2018 view for a bay of 4.86 m.
 const wave: Vec2[] = [
   [2.43, 0],
-  [2.05, 0.08],
-  [1.75, 0.2],
+  [1.95, 0.11],
   [1.48, 0.4],
   [1.24, 0.62],
-  [1.09, 0.85],
-  [1, 1.1],
+  [1.04, 0.98],
   [0.89, 1.33],
   [0.72, 1.54],
   [0.5, 1.77],
   [0.32, 2],
-  [0.2, 2.2],
   [0.13, 2.4],
 ]
 // The broad gables at the ends of the hall and the wings stay above the
@@ -197,16 +244,14 @@ const wave: Vec2[] = [
 const broadWave: Vec2[] = [
   [3.75, 0],
   [3.36, 0.22],
-  [3.12, 0.65],
-  [3.02, 1.2],
-  [2.86, 1.7],
+  [3.1, 0.68],
+  [2.94, 1.5],
   [2.55, 2.15],
   [2.12, 2.52],
   [1.76, 2.8],
   [1.5, 3.15],
   [1.14, 3.55],
   [0.7, 3.86],
-  [0.34, 4.06],
   [0.2, 4.35],
 ]
 type Gable = { broad?: boolean;  half: number; rise: number; depth?: number; plaque?: boolean; ball?: boolean; brick?: string }
@@ -229,18 +274,30 @@ export function wavy(
       -depth,
       brick
     )
-    // Moulded brick edge in front, and the lead that covers it.
+    // Moulded brick edge in front, and the lead that covers it. Three faces
+    // of every length are enough, because the wall closes the back.
     for (const s of sides) {
-      const edge = profile.map(([u, v]): Vec2 => [s * (u + 0.02), v + y])
-      ribbon(k, edge, 0, 0.13, 0.14, dusky)
-      ribbon(
-        k,
-        edge.map(([u, v]): Vec2 => [u + s * 0.05, v + 0.075]),
-        -depth / 2 + 0.03,
-        0.045,
-        depth + 0.2,
-        lead
-      )
+      const line = profile.map(([u, v]): Vec2 => [s * u, v + y])
+      for (let i = 1; i < line.length; i++) {
+        const [a, b] = line[i - 1],
+          [c, d] = line[i],
+          run = Math.hypot(c - a, d - b)
+        // Outward normal in the plane of the wall.
+        const nx = (s * (d - b)) / run,
+          ny = (-s * (c - a)) / run
+        const at = (u: number, v: number, out: number, z: number): Point => [u + nx * out, v + ny * out, z]
+        const front: Point[] = [at(a, b, -0.07, 0.08), at(c, d, -0.07, 0.08), at(c, d, 0.08, 0.08), at(a, b, 0.08, 0.08)]
+        const under: Point[] = [at(a, b, -0.07, 0), at(c, d, -0.07, 0), at(c, d, -0.07, 0.08), at(a, b, -0.07, 0.08)]
+        const over: Point[] = [
+          at(a, b, 0.08, 0.1),
+          at(c, d, 0.08, 0.1),
+          at(c, d, 0.08, -depth - 0.08),
+          at(a, b, 0.08, -depth - 0.08),
+        ]
+        panel(k, front, dusky, [0, 0, 1])
+        panel(k, under, dusky, [-nx, -ny, 0])
+        panel(k, over, lead, [nx, ny + 0.01, 0])
+      }
     }
     const top = y + rise
     k.box(0, top + 0.06, -depth / 2, 0.42, 0.12, depth + 0.1, dusky)
@@ -253,7 +310,6 @@ export function wavy(
       for (const s of sides) {
         k.box(0, c + s * q * 0.5, 0.03, q + 0.08, 0.07, 0.1, dusky)
         k.box(s * q * 0.5, c, 0.03, 0.07, q, 0.1, dusky)
-        k.box(s * q * 0.17, c, 0.05, 0.05, q * 0.75, 0.06, rubbed, 0, 0, s * 0.7)
       }
     }
   })
@@ -324,7 +380,7 @@ export function aedicule(k: Kit, x: number, y: number, w: number, tall: number, 
         )
       }
       ribbon(k, arc(0, head + 0.08, r2 - 0.06, 0.44, 0, Math.PI, 8), 0.02, 0.11, 0.14, dusky)
-      finial(k, 0, head + 0.56, -d / 2, 0.75)
+      spike(k, 0, head + 0.56, -d / 2, 0.75)
     } else {
       const h = u * 0.4,
         half = u / 2 + 0.12
@@ -378,7 +434,7 @@ export function parapet(k: Kit, a: Vec2, b: Vec2, low: number, high: number, spi
     for (const x of spikes) {
       k.box(x, (low + high) / 2 + 0.08, -0.1, 0.42, high - low + 0.16, 0.44, rubbed)
       k.box(x, high + 0.18, -0.1, 0.52, 0.09, 0.52, dusky)
-      finial(k, x, high + 0.22, -0.1, 0.85)
+      spike(k, x, high + 0.22, -0.1, 0.85)
     }
   })
 }

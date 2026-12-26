@@ -1,16 +1,18 @@
+import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
 import { bicycle } from '../furniture'
 import { rigid, terrain, type Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
-import { cloughFrame, hedgeRun, hoops, leaves, rails, railTop, seats } from './cloughPlan'
+import { cloughFrame, hedgeRun, hoops, leaves, rails, railTop, seats, shrubs } from './cloughPlan'
 import { level } from './newnhamFawcett'
 import { iron } from './newnhamLibrary'
-import { hedge, pathLight, plant, stands } from './newnhamPlanting'
+import { bush, evergreen, hedge, laurel, pathLight, plant, stands } from './newnhamPlanting'
 
 // Avenue railings with ball-headed posts, a clipped hedge, the paved court
 // and the borders of the garden front.
 const paving = 'setts:#b9b6b0',
   soil = 'aggregate:#6d5441'
+const holly = ['#a9b283', '#93a06f', '#b9bd92', '#7f8f5e']
 const beech = ['#7f9a5c', '#8ba568', '#728c50', '#9a9a5e']
 
 function railing(k: Kit, a: Vec2, b: Vec2) {
@@ -20,11 +22,11 @@ function railing(k: Kit, a: Vec2, b: Vec2) {
   k.at(a[0], 0, a[1], yawOf(a, b), () => {
     for (let i = 0; i < bays; i++) {
       for (const y of [0.18, 1.2, railTop - 0.2]) k.box((i + 0.5) * step, y, 0, step, 0.05, 0.018, iron)
-      const n = Math.round(step / 0.135)
+      const n = Math.round(step / 0.15)
       for (let j = 0; j < n; j++) {
         const x = (i + (j + 0.5) / n) * step
         k.box(x, railTop / 2 + 0.02, 0, 0.018, railTop, 0.018, iron)
-        k.cyl(x, railTop + 0.07, 0, 0.001, 0.016, 0.1, iron, 4)
+        k.cyl(x, railTop + 0.07, 0, 0.001, 0.016, 0.1, iron, 3)
       }
     }
   })
@@ -82,8 +84,7 @@ export function cloughGrounds(k: Kit) {
     k.at(cloughFrame.at[0], 0, cloughFrame.at[1], cloughFrame.yaw, () => {
       hoops.forEach(({ from, to, count }, i) =>
         stands(k, from, to, count, [
-          [i + 1, (kit) => bicycle(kit, i ? '#40667a' : '#7d3b38', !i)],
-          [i + 4, (kit) => bicycle(kit, i ? '#4b4f55' : '#5b7358', !!i)],
+          [i ? 1 : 3, (kit) => bicycle(kit, i ? '#40667a' : '#7d3b38', !i)],
         ])
       )
       for (const [u, v] of seats) seat(k, u, v)
@@ -105,8 +106,12 @@ export function cloughGrounds(k: Kit) {
           [u0, v1],
         ]
         level(k, ring, 0.012, soil)
-        plant(k, ring, seed === 16 ? 'rose' : 'border', seed, 0.98)
+        plant(k, ring, seed === 16 ? 'rose' : 'border', seed, 0.86)
       }
+      // Larger shrubs beside the doors and between the windows, and the
+      // variegated holly at the end of the hall.
+      const r = rng(41)
+      for (const [u, v, w, h] of shrubs) bush(k, r, u, v, w, h, w > 1.6 ? holly : v > 2 ? evergreen : laurel)
       for (const [u, v] of [
         [17.6, 3.3],
         [47.6, 5.6],

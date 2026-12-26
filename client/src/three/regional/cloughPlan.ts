@@ -43,6 +43,22 @@ export const seats: Vec2[] = [
   [40.4, 2.55],
   [57.1, 4.15],
 ]
+/** Shrubs of the front: place, width and height. */
+export const shrubs: [u: number, v: number, w: number, h: number][] = [
+  [-6.2, 3.5, 1.5, 1.4],
+  [-1, 3.6, 1.3, 1.1],
+  [8.9, 1.3, 1.4, 1.5],
+  [10.2, 2.4, 1.3, 1.7],
+  [16.8, 2.2, 1.1, 1.2],
+  [21.2, 1.3, 1.4, 1.5],
+  [25.6, 1.4, 1.5, 1.3],
+  [29, 3.7, 1.5, 1.1],
+  [33.2, 3.6, 1.2, 0.9],
+  [44.3, 4, 1.2, 1.2],
+  [54, 3.7, 1.2, 0.9],
+  [60.6, 3.7, 1.2, 1],
+  [68, 4.1, 2.1, 3.3],
+]
 /** Hoops before the court front, given by the first and last one. */
 export const hoops: { from: Vec2; to: Vec2; count: number }[] = [
   { from: [25.2, -14.75], to: [17.2, -14.75], count: 6 },
@@ -54,6 +70,8 @@ export const cloughSolids: Solid[] = [
   ...leaves.flatMap((line, i) => solidLine('clough-gate-' + i, line, 0.08, railTop)),
   ...hedgeRun.lines.flatMap((line, i) => solidLine('clough-hedge-' + i, line, hedgeRun.depth, hedgeRun.height)),
   ...seats.map(([u, v], i) => solidBox('clough-seat-' + i, inPlan, u, v, 1.8, 0.62, 0.8)),
+  // Only the tall holly is dense enough to stop a walker.
+  solidPost('clough-holly', inPlan(shrubs[12][0], shrubs[12][1]), 1.3, 2.6, cloughFrame.yaw),
   ...hoops.flatMap(({ from, to, count }, i) =>
     Array.from({ length: count }, (_, j) => {
       const t = (j + 0.5) / count

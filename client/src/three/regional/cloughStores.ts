@@ -34,7 +34,7 @@ function lid(k: Kit, ring: Vec2[], y: number) {
     z0 = Math.min(...zs) - 0.22,
     z1 = Math.max(...zs) + 0.22
   k.box((x0 + x1) / 2, y, (z0 + z1) / 2, x1 - x0, 0.12, z1 - z0, sheet)
-  k.box((x0 + x1) / 2, y + 0.075, (z0 + z1) / 2, x1 - x0 - 0.14, 0.04, z1 - z0 - 0.14, 'enamel:#7a7f80')
+  k.box((x0 + x1) / 2, y + 0.075, (z0 + z1) / 2, x1 - x0 - 0.14, 0.04, z1 - z0 - 0.14, 'matte:#767b7c')
 }
 // Large wheeled bin with a sloping lid.
 function bin(k: Kit, x: number, z: number, tint: string) {

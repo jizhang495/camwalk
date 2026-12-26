@@ -426,8 +426,7 @@ export function westWing(k: Kit, p: Vec2[], base: number) {
   const w = p[66][0],
     e = p[64][0],
     n = p[65][1],
-    s = p[6][1],
-    mid = 7.72
+    s = p[6][1]
   // North end to the avenue, from the 2018 and 2017 views.
   wingEnd(
     k,
@@ -675,7 +674,6 @@ export function westWing(k: Kit, p: Vec2[], base: number) {
     tile,
     [0.5, 0.8, 0]
   )
-  void mid
 }
 
 // Wide tile-cheeked dormer that breaks the eave on the court side. `turn`
@@ -683,8 +681,8 @@ export function westWing(k: Kit, p: Vec2[], base: number) {
 function dormer(k: Kit, x: number, z: number, turn: number) {
   k.at(x, 0, z, (turn * Math.PI) / 2, () => {
     k.box(0, 7.55, -1.1, 2, 2.3, 2.2, tile)
-    k.box(0, 7.55, 0, 2, 2.3, 0.1, white)
-    sash(k, 0, 6.6, 1.8, 1.9, { cols: 4, flat: true, trim: false })
+    k.box(0, 7.55, -0.04, 2, 2.3, 0.1, white)
+    sash(k, 0, 6.62, 1.8, 1.88, { cols: 4, flat: true, trim: false })
     k.box(0, 6.5, 0.06, 2.06, 0.12, 0.2, white)
     roof(
       k,
@@ -843,7 +841,7 @@ export function eastWing(k: Kit, p: Vec2[], base: number) {
   for (const z of [-18.4, -13.2])
     k.at(e - 1.6, 0, z, Math.PI / 2, () => {
       k.box(0, 9.6, -0.6, 1.8, 1.7, 1.5, tile)
-      sash(k, 0, 8.95, 1.4, 1.2, { flat: true, trim: false })
+      k.box(0, 9.6, 0.14, 1.4, 1.2, 0.05, 'glass:#354153')
       k.box(0, 10.5, -0.5, 2.1, 0.12, 1.9, lead)
     })
 }
