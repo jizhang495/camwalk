@@ -69,6 +69,8 @@ function stairHall(k: Kit, l: number, r: number, low: number, top: number) {
     k.box(x, y, z + 0.008, 0.2, 0.05, 0.01, '#8b8f8c')
     k.box(x, y + 0.48, z + 0.008, 0.018, 0.85, 0.01, '#d6d9d6')
   }
+  // Its string runs under the steps.
+  k.rod(l + 0.3, low + 0.16, z + 0.01, l + 1.75, low + 0.16 + 1.45 * 1.18, z + 0.01, 0.05, '#747a78', 4)
   k.rod(
     l + 0.3,
     low + 1.1,

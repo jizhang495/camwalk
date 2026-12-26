@@ -147,7 +147,7 @@ function hall(k: Kit, s: Site) {
     [b, c],
     [c, d],
   ])
-    for (let z = -deep - 1.6; z > edge((x + u) / 2) + 1; z -= 2.4) {
+    for (let z = -deep - 1.6; z > Math.max(edge(x), edge(u)) + 0.4; z -= 2.4) {
       const lean = Math.atan2(v - y, u - x)
       k.box(
         (x + u) / 2,
@@ -161,7 +161,9 @@ function hall(k: Kit, s: Site) {
         0,
         lean
       )
-      k.box((x + u) / 2, (y + v) / 2 + 0.025, z - 1.2, 2.2, 0.05, 0.9, '#b9c2c4', 0, 0, lean)
+      // The last light ends before the slanting east wall.
+      if (z - 1.9 > edge((x + u) / 2 + 1.1) && z - 1.9 > edge((x + u) / 2 - 1.1))
+        k.box((x + u) / 2, (y + v) / 2 + 0.025, z - 1.2, 2.2, 0.05, 0.9, '#b9c2c4', 0, 0, lean)
     }
   onEdge(k, near, far, (w) => k.box(w / 2, line(24.3) - 0.02, 0.06, w, 0.16, 0.13, iron))
   onEdge(k, far, back, () => verge(k, [[-0.12, line(24.3)], [share(18.3), line(18.3)], [share(11.5), line(11.5)], [span + 0.1, line(6.2)]], 0.075, iron, 0.14, 0.12)) // prettier-ignore
