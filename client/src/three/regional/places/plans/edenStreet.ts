@@ -29,8 +29,7 @@ export const kerbs: Record<-1 | 1, Edge> = {
     [160.7, 3.05, 4.6],
   ],
   1: [
-    [0, 1.6, 4.43],
-    [6.6, 0.75, 4.43],
+    [0, 0.65, 1.66],
     [6.9, 0.7, 1.72],
     [27.7, 1.25, 2.32],
     [28.6, 1.4, 2.6],
@@ -42,19 +41,19 @@ export const kerbs: Record<-1 | 1, Edge> = {
     [160.7, 2.75, 4.43],
   ],
 }
-/** Elm Street and the paved end leave no kerb. */
-export const mouths: Record<-1 | 1, Vec2[]> = { [-1]: [[0, 4.4]], 1: [[0, 4.4]] }
+/** Elm Street comes in from the west. The house at the corner opposite stands on the pavement. */
+export const mouths: Record<-1 | 1, Vec2[]> = { [-1]: [[0, 4.4]], 1: [] }
 /** Double yellow lines on the side of the front gardens and at both ends opposite. */
 export const lines: [side: -1 | 1, from: number, to: number][] = [
   [-1, 4.6, 159],
-  [1, 4.6, 10],
+  [1, 0.4, 10],
   [1, 150, 159],
 ]
 export const bays: [side: -1 | 1, from: number, to: number][] = [
   [1, 10.5, 66],
   [1, 73, 118],
 ]
-export const pipe = on(97, -3.72).at
+export const pipe = on(98.8, -3.98).at
 export { boards, laneWall }
 
 const backway: Vec2[] = [

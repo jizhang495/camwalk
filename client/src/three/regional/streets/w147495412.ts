@@ -85,6 +85,7 @@ export default {
       ridge: 8.5,
       depth: 6.6,
       main: [2.9, 8.6],
+      door: 3.7,
       side: 2.4,
       rear: 2.6,
       wall: 'gault:#a8966f',

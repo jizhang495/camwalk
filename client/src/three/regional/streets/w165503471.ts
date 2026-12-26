@@ -99,6 +99,8 @@ south[21] = {
   gables: [{ ...pediment.gables![0], at: 0 }],
   patches: [pilaster(0.045, 0.34), pilaster(0.95, 0.36)],
 }
+// 23 and 24 meet at the bend of the street, 0.3 m apart in height.
+south[22] = { ...south[22], ridgeAt: 3.3 }
 south[0] = { ...south[0], plaque: [0.36, 4.42, 1.05, 0.17, 'EDEN STREET'] }
 
 const stonework = 'render:#ece7da',
@@ -121,6 +123,8 @@ const early: HomeChange = {
 }
 export default {
   tarmac: true,
+  // The narrowest pavement, on the east side. The kerbs are in places/plans/edenStreet.ts.
+  footway: 0.6,
   homes: [
     {
       type: 'roundDoorRow',
@@ -224,7 +228,7 @@ export default {
             stretch: [2.62, 0],
             at: [4.9, 9.8, 14.7, 19.62, 24.22],
             each: {
-              0: { paint: '#26282b' },
+              0: { doorStyle: 'none' },
               1: { paint: '#e9e5da' },
               2: { paint: '#6b2d33' },
               3: { paint: '#e6e2d6' },
@@ -284,7 +288,7 @@ export default {
       ],
       garden: 'privet',
       drive: 'none',
-      footway: 3.7,
+      footway: 3.85,
       homes: [
         [
           'w171230697',
@@ -341,22 +345,22 @@ export default {
   ],
   // Cars stand on the east side only. Which bays are taken is an estimate.
   parking: [
-    [0, 14, -0.22, 1],
-    [0, 20, -0.06, 4],
-    [0, 31.6, 0.4, 0],
-    [0, 37.4, 0.38, 5],
-    [0, 43.4, 0.36, 2],
-    [0, 55, 0.31, 7],
-    [0, 61, 0.28, 3],
-    [0, 78, 0.68, 6],
-    [0, 84, 0.76, 1],
-    [0, 90, 0.84, 4],
-    [0, 102, 1, 2],
-    [1, 3, 1.5, 5],
+    [0, 13.8, -0.26, 1],
+    [0, 19, -0.14, 4],
+    [0, 30.8, 0.26, 0],
+    [0, 38.8, 0.24, 5],
+    [0, 44.8, 0.22, 2],
+    [0, 55, 0.18, 7],
+    [0, 61.4, 0.14, 3],
+    [0, 78, 0.56, 6],
+    [0, 87.6, 0.68, 1],
+    [0, 98.6, 0.84, 4],
+    [0, 109, 0.96, 2],
+    [1, 6, 1.36, 5],
   ],
   posts: [
-    [0, -1, 38, 'lamp'],
-    [0, -1, 51, 'pole'],
-    [1, -1, 13, 'pole'],
+    [0, -1, 37.7, 'lamp'],
+    [0, -1, 49.2, 'pole'],
+    [1, -1, 14.7, 'pole'],
   ],
 } satisfies StreetStudy
