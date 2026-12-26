@@ -39,7 +39,7 @@ import type { BuildingDetail } from './types'
 // Measured: parapets, ridges, the turret and the rear wings in the Environment Agency survey of 11 December 2019.
 // Estimates: no dated photograph was found, so colours, glazing bars, the fronts of Nos 22 and 24
 // and the exact place of every opening are estimates.
-const red: Look = { brick: redBrick, red: coat('brick:#a85a44'), stone: 'stone:#cfc3ac', frame: cream },
+const red: Look = { brick: redBrick, red: coat('brick:#a85a44'), stone: '#d2c7b1', frame: cream },
   buff: Look = { ...sootyLook, brick: coat('gault:#b3a07a'), red: coat('brick:#a35a45') }
 const W = 17.7,
   split = 11.8,
