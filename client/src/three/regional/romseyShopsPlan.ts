@@ -23,6 +23,8 @@ export const place = ({ origin, yaw }: Row, [u, d]: Vec2): Vec2 => frameAt(origi
 export const landing = { from: 29.95, to: 34.9, slope: 33.4, out: 1.15, high: 0.24, rail: [31.6, 34.8] as Vec2 }
 /** Brick infill and gate between the vicarage and 236. */
 export const infill = { from: 9.76, gate: 11.35, to: 12.56, front: 0.12, back: 4 }
+/** Hedge between the post office and Millcroft Court. */
+export const hedgeLine = { from: -0.55, to: -4.6, d: 1, high: 1.65 }
 export const pillarBox: Vec2 = [0.42, -0.5]
 /** Cut corner of 270 below its cornice. */
 export const cut = 1.1
@@ -38,7 +40,14 @@ export const romseyShopSolids: Solid[] = [
     ],
     0.08,
     1.15,
-    1.2
+    0.6
+  ),
+  ...solidLine(
+    'romsey-millcroft-hedge',
+    [place(vicarage, [hedgeLine.from, hedgeLine.d]), place(vicarage, [hedgeLine.to, hedgeLine.d])],
+    0.7,
+    hedgeLine.high,
+    1.5
   ),
   solidBox(
     'romsey-infill',

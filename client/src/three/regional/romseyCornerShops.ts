@@ -4,7 +4,9 @@ import { panel } from '../wallPanel'
 import { bar, box4, facade, lights, pane, sash, type Opening } from './kingstonTerraces'
 import { sheet, type P3 } from './placeParts'
 import {
+  apron,
   coping,
+  gault,
   gutter,
   inRow,
   letters,
@@ -30,7 +32,7 @@ import { cornerShop, cut, gaultRange } from './romseyShopsPlan'
 // 25 June 2021 and 3 October 2020, Romsey Terrace: https://www.geograph.org.uk/photo/7150064
 // and https://www.geograph.org.uk/photo/6927577
 // Heights come from the 2019 survey. The yard sides are estimates.
-const gault = 'gault:#b09f76',
+const weathered = gault('#b3a279'),
   painted = '#eae8e0'
 const foot = (k: Kit) => (k.scope === 'building' ? -0.12 : -0.75)
 
@@ -48,7 +50,7 @@ function upper(k: Kit) {
       [i * house, 0],
       [(i + 1) * house, 0],
       [3.6, eaves],
-      gault,
+      weathered,
       [1.12, 3.02, 4.2].map(
         (x): Opening => ({ x, y: 4.2, w: 0.92, h: 1.45, cols: i < 3 ? 2 : 1, depth: 0.09, frame: '#f0eee8' })
       )
@@ -66,7 +68,7 @@ function upper(k: Kit) {
   }
 }
 
-/** 258 to 268, six houses with shops in one gault range. */
+/** 258 to 268, six houses with shops in one weathered range. */
 export function gaultShops(k: Kit, site: Feature) {
   if (site.points.length !== 12) return false
   inRow(k, site, gaultRange, () => {
@@ -92,12 +94,12 @@ export function gaultShops(k: Kit, site: Feature) {
     rearRoof(yard, west, 10.3)
     rearRoof(west, long + 0.12, rear)
     k.box(long / 2, ridge + 0.04, -crest, long + 0.2, 0.12, 0.22, '#5d5f63')
-    wallTo(k, [west, 10.15], [yard, 10.15], [f, slope(10.3) + 0.04], gault, [
+    wallTo(k, [west, 10.15], [yard, 10.15], [f, slope(10.3) + 0.04], weathered, [
       { x: 1.6, y: 3.7, w: 0.9, h: 1.4 },
       { x: 4.4, y: 3.7, w: 0.9, h: 1.4 },
       { x: 3, y: 0.1, w: 1, h: 2.1, kind: 'door', paint: '#4a4f4c', look: 'boards' },
     ])
-    stack(k, [15.15, crest + 0.7], [7.4, 9.5], [0.75, 1.1], 3, 'gault:#aa9b76', '#c9a468', 2)
+    stack(k, [15.15, crest + 0.7], [7.4, 9.5], [0.75, 1.1], 3, gault('#9f9170'), '#c9a468', 2)
     // Roof light over 262.
     k.at(17.6, eaves + (ridge - eaves) * 0.62, -0.62 * crest + 0.02, 0, () =>
       k.box(0, 0.06, 0, 0.8, 0.09, 1.0, 'metal:#34373a', Math.atan2(ridge - eaves, crest))
@@ -107,7 +109,7 @@ export function gaultShops(k: Kit, site: Feature) {
     )
 
     // Gable and long wall on Romsey Terrace, paler and rougher towards the back.
-    const pale = 'stock:#cbb08d',
+    const pale = 'stock:#f2dcc0',
       deep = 26.75,
       wide = 15.3
     run(k, [0, rear], [0, 0], (w) =>
@@ -120,7 +122,7 @@ export function gaultShops(k: Kit, site: Feature) {
           [w - crest, ridge - 0.02],
           [0, flat],
         ],
-        gault
+        weathered
       )
     )
     run(k, [0.01, deep], [0, rear], (w) => {
@@ -216,7 +218,7 @@ export function gaultShops(k: Kit, site: Feature) {
           [crest, ridge - 0.02],
           [0, eaves],
         ],
-        gault
+        weathered
       )
     )
     run(k, [edge(rear), rear], [edge(far), far], (w) => {
@@ -271,6 +273,7 @@ export function gaultShops(k: Kit, site: Feature) {
       )
     )
     fronts(k)
+    apron(k, [-0.5, long + 0.4], 3.7)
   })
   return true
 }
@@ -296,7 +299,7 @@ function fronts(k: Kit) {
   }
   shopfront(k, {
     ...market,
-    span: [0, at(1)],
+    span: [0.015, at(1)],
     floor: base(0),
     units: [
       { w: 0.36, kind: 'solid' },
@@ -310,9 +313,9 @@ function fronts(k: Kit) {
     floor: base(1),
     units: [
       { w: 0.36, kind: 'solid' },
-      { w: 0.75, kind: 'glass', back: 0.75, sill: 0.14, plain: true },
-      { w: 1.9, kind: 'door', double: true, back: 0.75, paint: '#8e877f' },
-      { w: 1.6, kind: 'glass', back: 0.75, sill: 0.14, plain: true },
+      { w: 0.75, kind: 'glass', back: 0.5, sill: 0.14, plain: true },
+      { w: 1.9, kind: 'door', double: true, back: 0.5, paint: '#8e877f' },
+      { w: 1.6, kind: 'glass', back: 0.5, sill: 0.14, plain: true },
       { w: 0.42, kind: 'solid' },
     ],
   })
@@ -391,7 +394,7 @@ function fronts(k: Kit) {
   })
   k.cyl(at(4) + 0.3, 3.02, 0.15, 0.13, 0.13, 0.02, '#c0303a', 14, 0)
   shopfront(k, {
-    span: [at(5), at(6)],
+    span: [at(5), at(6) - 0.015],
     floor: base(5),
     foot: f,
     head: 2.72,
@@ -421,7 +424,7 @@ function fronts(k: Kit) {
 export function gaultStore(k: Kit, site: Feature) {
   if (site.points.length !== 4) return false
   inRow(k, site, gaultRange, () => {
-    const brick = 'stock:#bfa582',
+    const brick = 'stock:#ecd5b4',
       f = foot(k),
       top = 3.75,
       [a, b, c, d]: Vec2[] = [
@@ -462,7 +465,7 @@ export function gaultStore(k: Kit, site: Feature) {
 
 const cream = 'paintedStock:#e8dccb',
   brickHead = 'brick:#6d4a3b',
-  yellow = 'gault:#ab9c72',
+  yellow = gault('#ab9c72'),
   sill = '#5b4a3f',
   bottle = '#22392f'
 /** 270, a corner shop with a splayed corner and a taller range along Romsey Terrace. */
@@ -641,6 +644,7 @@ export function cornerHouse(k: Kit, site: Feature) {
     gutter(k, [0, -0.14], [6.4, -0.14], low - 0.04, 'metal:#26272a')
     stack(k, [0.75, mid + 0.1], [8.2, 10.25], [0.72, 0.6], 1, yellow, '#a4432f')
     stack(k, [3.6, 6.9], [7, 9.85], [0.6, 0.6], 1, yellow, '#a4432f')
+    apron(k, [-0.3, 6.9], 3)
     range270(k, f, yellow, { east, west, depth, low, high: 8.9, end: 17.3 })
   })
   return true

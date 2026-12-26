@@ -1,8 +1,9 @@
 import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
-import type { Kit } from '../kit'
+import { terrain, type Kit } from '../kit'
 import { yawOf } from '../streetPlan'
 import { panel } from '../wallPanel'
+import { coat } from './homeFinish'
 import { bar, box4, facade, iron, type Opening } from './kingstonTerraces'
 import { sheet, type P3 } from './placeParts'
 import type { Row } from './romseyShopsPlan'
@@ -10,10 +11,13 @@ import type { Row } from './romseyShopsPlan'
 // Parts of the Mill Road shops from 226 to 270. The frames are explained in
 // ./romseyShopsPlan.ts: X runs west along a front, Y up from the floor of the
 // row, and a point D metres into the building has Z = -D.
-export const slates = 'slate:#7b8087',
+export const slates = 'slate:#9a9da2',
   felt = 'matte:#6b6b6a',
   coping = 'stone:#b5ae9f',
   plate = 'plateGlass:#a1b7be'
+
+/** Gault brick by its colour in daylight, as in the street files. */
+export const gault = (hex: string) => coat('gault:' + hex).tint
 
 /** Paint in the frame of a row, above the floor which its buildings share. */
 export const inRow = (k: Kit, site: Feature, row: Row, paint: () => void) =>
@@ -84,6 +88,26 @@ export function stack(
       )
 }
 
+/** Flags from a front out to the mapped footway, which covers their far edge. */
+export function apron(k: Kit, [l, r]: Vec2, reach: number, tint = 'flags:#c9c5bb') {
+  if (k.scope === 'building') return
+  const n = Math.ceil((r - l) / 1.5),
+    x = (i: number) => l + ((r - l) * i) / n
+  terrain(k, () => {
+    for (let i = 0; i < n; i++)
+      k.convexGround(
+        [
+          [x(i), -0.05],
+          [x(i), reach],
+          [x(i + 1), reach],
+          [x(i + 1), -0.05],
+        ],
+        -0.034,
+        tint
+      )
+  })
+}
+
 export type Unit = {
   /** Share of the width of the front. */
   w: number
@@ -115,10 +139,10 @@ export type Front = {
   transom?: number
   riser?: string
   room?: string
-  stock?: 'shelves' | 'seats' | 'none'
+  stock?: 'shelves' | 'seats' | 'posters' | 'none'
   out?: number
 }
-const goods = ['#b9553f', '#d9b45a', '#6f8f61', '#e2dccb', '#4d6f8e', '#c98a4b']
+const goods = ['#8f4d40', '#b79d63', '#66755c', '#d3cdbd', '#56667a', '#a37c55', '#c4bba6']
 
 /** Room behind a shop window: back, sides, floor and a lit ceiling. */
 function room(k: Kit, a: number, b: number, floor: number, head: number, tint: string, stock: Front['stock']) {
@@ -156,7 +180,7 @@ function room(k: Kit, a: number, b: number, floor: number, head: number, tint: s
       const y = floor + 0.32 + j * 0.46
       if (y > head - 0.35) break
       k.box((p + q) / 2, y, -0.86, q - p, 0.03, 0.3, '#d8d4c8')
-      const n = Math.max(2, Math.round((q - p) / 0.34))
+      const n = Math.max(2, Math.round((q - p) / 0.24))
       for (let i = 0; i < n; i++)
         if ((i * 7 + j * 3) % 5)
           k.box(
@@ -164,11 +188,21 @@ function room(k: Kit, a: number, b: number, floor: number, head: number, tint: s
             y + 0.13 + 0.03 * ((i + j) % 3),
             -0.84,
             ((q - p) / n) * 0.8,
-            0.22 + 0.06 * ((i + j) % 3),
+            0.2 + 0.05 * ((i + j) % 3),
             0.2,
             goods[(i * 2 + j) % goods.length]
           )
     }
+  // Printed sheets hang behind the glass.
+  if (stock === 'posters') {
+    const n = Math.max(1, Math.round(w / 0.95))
+    for (let i = 0; i < n; i++) {
+      const x = a + ((i + 0.5) * w) / n
+      k.box(x, floor + 1.02, -0.2, 0.62, 1.15, 0.015, '#4c545e')
+      k.box(x, floor + 1.3, -0.19, 0.56, 0.4, 0.015, '#2f6fae')
+      k.box(x, floor + 0.72, -0.19, 0.56, 0.34, 0.015, i % 2 ? '#e5c33a' : '#e8e6dd')
+    }
+  }
   if (stock === 'seats')
     for (let i = 0; i < Math.max(1, Math.round(w / 1.4)); i++) {
       const x = a + ((i + 0.5) * w) / Math.max(1, Math.round(w / 1.4))
@@ -190,12 +224,18 @@ export function shopfront(k: Kit, f: Front) {
   k.box(mid, head + 0.02, out / 2 - 0.1, wide - 0.02, 0.05, out + 0.24, frame)
   const transom = f.transom ?? head - 0.5
   let at = span[0]
-  units.forEach((unit) => {
+  units.forEach((unit, i) => {
     const { kind, lights = 1, back = 0, paint = frame } = unit
     const a = at,
       b = (at += unit.w * scale),
       x = (a + b) / 2,
       w = b - a
+    // Sides of a lobby, where the unit next to it stands forward.
+    for (const s of [-1, 1])
+      if (back > 0.3 && (units[i + s]?.back ?? 0) < back)
+        k.at(x + (s * w) / 2, 0, s < 0 ? 0 : -back, (-s * Math.PI) / 2, () =>
+          panel(k, back / 2, (foot + head) / 2, 0.012, back, head - foot, frame)
+        )
     if (kind === 'solid') {
       k.box(x, (foot + head) / 2, 0.03, w, head - foot, 0.16, paint)
       return
@@ -205,10 +245,11 @@ export function shopfront(k: Kit, f: Front) {
         n = unit.double ? 2 : 1,
         high = Math.min(head - 0.06, floor + 2.12)
       k.box(x, (foot + floor + 0.02) / 2, z / 2 - 0.02, w, floor + 0.02 - foot, -z + 0.06, 'stone:#a49e93')
-      for (const s of [-1, 1])
-        k.at(x + (s * w) / 2, 0, s < 0 ? 0 : z, (-s * Math.PI) / 2, () =>
-          panel(k, -z / 2, (floor + head) / 2, 0.001, -z, head - floor, back > 0.4 ? 'glass:#59646b' : paint)
-        )
+      if (back <= 0.3)
+        for (const s of [-1, 1])
+          k.at(x + (s * w) / 2, 0, s < 0 ? 0 : z, (-s * Math.PI) / 2, () =>
+            panel(k, -z / 2, (floor + head) / 2, 0.001, -z, head - floor, paint)
+          )
       sheet(
         k,
         [

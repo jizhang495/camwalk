@@ -3,7 +3,9 @@ import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
 import { bar, box4, dark, facade, pane, type Opening } from './kingstonTerraces'
 import {
+  apron,
   coping,
+  gault,
   gutter,
   inRow,
   letters,
@@ -18,7 +20,8 @@ import {
   wallTo,
   type Front,
 } from './romseyShopParts'
-import { infill, landing, pillarBox, slateRange, vicarage } from './romseyShopsPlan'
+import { hedge } from './placeParts'
+import { hedgeLine, infill, landing, pillarBox, slateRange, vicarage } from './romseyShopsPlan'
 
 // 226 to 242 Mill Road. 226 to 236 are one slate range whose front gardens were
 // filled with flat shops: the upper windows look over the shop roofs. 238 to 242
@@ -40,9 +43,11 @@ const front = 3.2,
 /** Height of the rear slope over a place D metres behind the shop fronts. */
 const fall = (ridge - back) / (rear + 0.13 - crest)
 const meets = (y: number) => rear + 0.13 - (y - back) / fall
-const stockBrick = 'gault:#a3946b',
-  gault = 'gault:#a89a76',
-  sooty = 'gault:#7d7466',
+const stockBrick = gault('#a3946b'),
+  weathered = gault('#ab9d7a'),
+  sooty = gault('#7d7466'),
+  smoked = gault('#736a5c'),
+  buff = gault('#d6c084'),
   buffPot = '#c9a468',
   white = '#e9e6dc'
 
@@ -106,7 +111,7 @@ const homes: Home[] = [
   {
     id: 'w133144748',
     span: [29.6, 36.65],
-    upper: gault,
+    upper: weathered,
     windows: [31.4, 34.1],
     lintel: white,
     shop: 3.95,
@@ -158,7 +163,7 @@ function range(k: Kit, { span: [a, b], upper, windows, lintel, wide = 0.92, shop
   const n = Math.round((b - a) / 0.62)
   for (let i = 0; i < n; i++)
     k.box(a + ((i + 0.5) * (b - a)) / n, eaves - 0.24, 0.07 - front, 0.09, 0.12, 0.13, '#4c463d')
-  wallTo(k, e(b, rear), e(a, rear), [low, back + 0.02], gault)
+  wallTo(k, e(b, rear), e(a, rear), [low, back + 0.02], weathered)
   gutter(k, e(b, rear + 0.06), e(a, rear + 0.06), back - 0.02)
 }
 function gable(k: Kit, u: number, finish: string, low: number) {
@@ -252,7 +257,7 @@ const paint: Record<string, (k: Kit, home: Home) => void> = {
       floor = pavement(k, slateRange, 5)
     boxShop(k, home, 'stock:#a58466')
     range(k, home, foot(k))
-    gable(k, 0, gault, foot(k))
+    gable(k, 0, weathered, foot(k))
     shopfront(k, {
       ...blue(k, [a, b], floor),
       units: [
@@ -278,9 +283,9 @@ const paint: Record<string, (k: Kit, home: Home) => void> = {
       low = 5.45,
       crown = 7.3,
       out = 0.14
-    wallTo(k, [r, rear], [r, end], [foot(k), low], gault)
-    wallTo(k, [r, end], [l, end], [foot(k), low], gault)
-    wallTo(k, [l, end], [l, rear], [foot(k), low], gault)
+    wallTo(k, [r, rear], [r, end], [foot(k), low], weathered)
+    wallTo(k, [r, end], [l, end], [foot(k), low], weathered)
+    wallTo(k, [l, end], [l, rear], [foot(k), low], weathered)
     run(k, [r, end], [l, end], () => [1.6, 5].forEach((x) => pane(k, x, 3.5, 0.9, 1.2)))
     run(k, [l, end], [l, rear], (w) => pane(k, w / 2, 3.5, 0.9, 1.2))
     const y = low - 0.07,
@@ -289,7 +294,7 @@ const paint: Record<string, (k: Kit, home: Home) => void> = {
     roof(k, slates, [q, rear, y], [q, e, y], [mid, apex, crown], [mid, meets(crown), crown])
     roof(k, slates, [p, e, y], [p, rear, y], [mid, meets(crown), crown], [mid, apex, crown])
     roof(k, slates, [q, e, y], [p, e, y], [mid, apex, crown])
-    stack(k, [9.45, crest + 0.1], [6.9, 9.35], [0.72, 1.45], 3, 'gault:#6f675a', buffPot, 2)
+    stack(k, [9.45, crest + 0.1], [6.9, 9.35], [0.72, 1.45], 3, smoked, buffPot, 2)
   },
   // 234, the other half.
   w133144753(k, home) {
@@ -309,7 +314,7 @@ const paint: Record<string, (k: Kit, home: Home) => void> = {
       ],
     })
     tiles(k, a + 0.01, a + 0.29, floor + 0.1, 2.6)
-    halfWing(k, 14.79, 10.56, 15.5, 5, 6.7, gault)
+    halfWing(k, 14.79, 10.56, 15.5, 5, 6.7, weathered)
   },
   // 232, dark green under a pale fascia.
   w133144752(k, home) {
@@ -338,11 +343,11 @@ const paint: Record<string, (k: Kit, home: Home) => void> = {
         { w: 0.2, kind: 'solid' },
       ],
     })
-    halfWing(k, 14.79, 18.05, 17.4, 5, 6.7, gault)
+    halfWing(k, 14.79, 18.05, 17.4, 5, 6.7, weathered)
     // The wing of 234 is shorter, so the party wall shows beyond it.
-    wallTo(k, [14.82, 17.4], [14.8, 15.6], [foot(k), 6.66], gault)
+    wallTo(k, [14.82, 17.4], [14.8, 15.6], [foot(k), 6.66], weathered)
     lowRoom(k, [14.84, 18.02], [17.4, 18.95], [2.6, 2.2])
-    stack(k, [19.7, crest + 0.1], [6.9, 9.3], [0.72, 1.45], 3, 'gault:#6f675a', buffPot, 2)
+    stack(k, [19.7, crest + 0.1], [6.9, 9.3], [0.72, 1.45], 3, smoked, buffPot, 2)
   },
   // 230, bright blue: narrow slots beside three lights with round corners.
   w133144745(k, home) {
@@ -447,7 +452,7 @@ const paint: Record<string, (k: Kit, home: Home) => void> = {
     })
     halfWing(k, 24.6, 27.75, 17.4, 4.9, 6.4, stockBrick)
     lowRoom(k, [24.63, 27.75], [17.4, 19], [2.5, 2])
-    stack(k, [29.5, crest + 0.1], [6.9, 9.3], [0.72, 1.45], 3, 'gault:#6f675a', buffPot, 2)
+    stack(k, [29.5, crest + 0.1], [6.9, 9.3], [0.72, 1.45], 3, smoked, buffPot, 2)
   },
   // 226, black, with a landing of chequered plate before its door.
   w133144748(k, home) {
@@ -456,7 +461,7 @@ const paint: Record<string, (k: Kit, home: Home) => void> = {
       black = '#1d1e21'
     boxShop(k, home, black)
     range(k, home, 2.7)
-    gable(k, 36.65, gault, 2.7)
+    gable(k, 36.65, weathered, 2.7)
     shopfront(k, {
       span: [a, b],
       floor,
@@ -534,8 +539,8 @@ const blue = (k: Kit, span: Vec2, floor: number): Omit<Front, 'units'> => ({
   fascia: coral,
   sill: 0.35,
   transom: 2.3,
-  room: '#4a6f9c',
-  stock: 'none',
+  room: '#3c434d',
+  stock: 'posters',
 })
 
 /** Single-storey room behind a wing. The first height is at the wing. */
@@ -595,13 +600,16 @@ function ramp(k: Kit, floor: number) {
 export function slateShop(k: Kit, site: Feature) {
   const home = homes.find(({ id }) => id === site.id)
   if (!home) return false
-  inRow(k, site, slateRange, () => paint[site.id](k, home))
+  inRow(k, site, slateRange, () => {
+    apron(k, home.span, 1.75)
+    paint[site.id](k, home)
+  })
   return true
 }
 
 const red = '#a8242b',
   band = 'brick:#a4503c',
-  green = 'gault:#aa9d75'
+  green = gault('#aa9d75')
 /** 238 to 242: post office, shop and the old vicarage behind them. */
 export function oldVicarage(k: Kit, site: Feature) {
   if (site.points.length !== 4) return false
@@ -727,14 +735,14 @@ export function oldVicarage(k: Kit, site: Feature) {
     )
     const step = pavement(k, vicarage, 8)
     shopfront(k, {
-      span: [split + 0.02, east],
+      span: [split + 0.02, east - 0.015],
       floor: step,
       foot: f,
       head: 2.86,
       top: 3.55,
       frame: red,
       fascia: red,
-      riser: 'gault:#d6c084',
+      riser: buff,
       sill: 1.02,
       transom: 2.24,
       room: '#c6bda8',
@@ -902,6 +910,8 @@ export function oldVicarage(k: Kit, site: Feature) {
       2.8
     )
     gapFiller(k, step)
+    apron(k, [-0.4, 12.7], 3.4)
+    millcroft(k)
     stack(k, [mid + 1.4, 11], [6.6, 9.1], [0.6, 0.95], 2, green, '#b8674a')
   })
   return true
@@ -909,8 +919,7 @@ export function oldVicarage(k: Kit, site: Feature) {
 /** Buff brick infill with a red window, then a dark gate beside 236. */
 function gapFiller(k: Kit, floor: number) {
   const { from, gate, to, front: face, back: rearLine } = infill
-  const buff = 'gault:#d6c084',
-    top = 2.95,
+  const top = 2.95,
     f = foot(k)
   wallTo(
     k,
@@ -955,6 +964,30 @@ function gapFiller(k: Kit, floor: number) {
     ],
     top - 0.05
   )
+}
+/** Clipped hedge towards Millcroft Court, with the name of the court in front of it. */
+function millcroft(k: Kit) {
+  const { from, to, d, high } = hedgeLine
+  hedge(
+    k,
+    [
+      [from, -d],
+      [to, -d],
+    ],
+    high,
+    0.85,
+    '#48663a'
+  )
+  const y = pavement(k, vicarage, -2.4, 0.2)
+  k.box(-2.4, y + 0.55, 0.06 - d + 0.5, 1.9, 0.26, 0.04, '#b9b3a2')
+  k.sign(-2.4, y + 0.55, 0.085 - d + 0.5, 1.84, 0.22, 'MILLCROFT COURT', '#b9b3a2', '#3b3833', 0, {
+    font: 'Arial,Helvetica,sans-serif',
+    weight: 700,
+    height: 0.74,
+    border: false,
+    pixelsPerMetre: 320,
+  })
+  for (const x of [-3.2, -1.6]) k.box(x, y + 0.25, 0.02 - d + 0.5, 0.07, 0.6, 0.05, '#6c5f4e')
 }
 function postBox(k: Kit) {
   const [u, d] = pillarBox,
