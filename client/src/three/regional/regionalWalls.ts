@@ -82,6 +82,7 @@ import { lodgeSolids } from './mastersLodgePlan'
 import { deckSolids } from './manorDeckPlan'
 import { manorSolids } from './manorPlan'
 import { yorkMarksSolids } from './yorkMarksPlan'
+import { philipsMillSolids } from './philipsMillPlan'
 import { romseyShopSolids } from './romseyShopsPlan'
 import { romseyMillSolids } from './romseyMillPlan'
 
@@ -156,6 +157,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // Its chapel has buttresses and a turret, and the court a garden wall, a hedge, a fence and trees.
 // Timber Works has two ways through its flats. The blocks to the south of the second one stand here.
 // Park Street Primary School has two walled yards with gates and a barrier at the kerb, 1 Park Parade a garden wall.
+// 286 Mill Road has a shop, a store and yard walls outside its outline, 300 two rear wings.
 export const regionalWalls = [
   ...timberSolids,
   ...janesSolids,
@@ -227,4 +229,5 @@ export const regionalWalls = [
   ...newParkSolids,
   ...romseyShopSolids,
   ...romseyMillSolids,
+  ...philipsMillSolids,
 ]

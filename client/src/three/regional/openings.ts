@@ -92,6 +92,7 @@ import { burleighRings } from './burleighPlan'
 import { arcade as kingStreetArcade, arcadeCeiling, kingStreetNorthRings } from './kingStreetNorthPlan'
 import { eightBRing, nineARing, nineRing } from './places/plans/conistonEnd'
 import { yardRings } from './places/plans/hintonYard'
+import { philipsMillRings } from './philipsMillPlan'
 
 // The map draws one outline for all storeys. These buildings stand open below
 // or beside an upper floor, so walkers need the outline of the lower walls.
@@ -175,6 +176,8 @@ for (const [id, ring] of westRoadRings) openRings.set(id, ring)
 openRings.set(buttery, butteryRing(points(buttery)))
 // The corner of 270 Mill Road is cut off below its cornice.
 openRings.set('w129692491', splayRing(points('w129692491')))
+// The yard of 298 Mill Road is open to Cyprus Road, and Beechwood House ends short of its outline.
+for (const [id, ring] of philipsMillRings) openRings.set(id, ring)
 // The boathouses and houses below Banhams Close stand square to their own fronts.
 for (const [id, ring] of boatRings) openRings.set(id, ring)
 // The shops of 15 and 16 Bridge Street stand back under two jetties, with a way in to Jordan’s Yard.
