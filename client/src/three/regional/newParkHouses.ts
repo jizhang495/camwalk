@@ -147,7 +147,7 @@ function bay(k: Kit, s: Site, r: Row, l: number) {
     door(k, doors[0], { paint: '#dfddd3', frame: white, kind: 'glazed', over: 0.32, step: false })
     lights(k, doors[1], { frame: white, parts: 2, bars: 4, glass: 'glass:#4b565c' })
   })
-  k.box(mid, floors.soffit + 0.03, -deep / 2 - 0.13, recess, 0.06, deep - 0.26, '#f6f4ec')
+  k.box(mid, floors.soffit + 0.03, -deep / 2 - 0.15, recess, 0.06, deep - 0.3, '#f6f4ec')
 
   // Glazed tower: two panes in front and one on each splay, through both floors.
   const plan: Vec2[] = (
@@ -209,7 +209,9 @@ function terrace(k: Kit, r: Row, l: number) {
   const [a, b] = parapet(r, l),
     w = b - a,
     mid = (a + b) / 2
-  k.box(mid, (floors.soffit + floors.band) / 2, -0.14, w, floors.band - floors.soffit, 0.31, stone)
+  // At the end of the row the band returns on the gable.
+  const [e, E] = [a === r.left ? a - 0.02 : a, b === r.right ? b + 0.02 : b]
+  k.box((e + E) / 2, (floors.soffit + floors.band) / 2, -0.14, E - e, floors.band - floors.soffit, 0.31, stone)
   panel(k, a, b, floors.band, floors.parapet, 0, brick)
   // The parapet turns back into the slates on both sides.
   const flank = (u: number, inside: boolean) => {
@@ -246,9 +248,10 @@ function terrace(k: Kit, r: Row, l: number) {
   k.at(0, 0, -floors.room, 0, () => {
     lights(k, front, { frame: white, parts: 4, glass: 'glass:#4d5a62' })
     k.box(mid, floors.canopy - 0.12, 0.02, w, 0.18, 0.1, white)
-    for (const s of [-1, 1]) k.box(mid + s * (w / 2 - 0.09), 7.5, 0.02, 0.18, 2.3, 0.09, zinc)
+    for (const s of [-1, 1]) k.box(mid + s * (w / 2 - 0.11), 7.5, 0.02, 0.18, 2.3, 0.09, zinc)
   })
-  for (const u of [a, b]) {
+  // At the end of the row they stand just behind the gable.
+  for (const u of [e + (a - e) * 2, E + (b - E) * 2]) {
     const cheek: Point[] = [
       [u, 7.2, -floors.room + 0.06],
       [u, floors.canopy - 0.02, -floors.room + 0.06],
