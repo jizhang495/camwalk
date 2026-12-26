@@ -34,7 +34,12 @@ export default {
       plot: 5.4,
       homes: [
         ['w430114046', 'L', { crossing: 2.65, paint: '#37444a' }],
-        ['w136305137', 'R', { road: 'w4076006', loft: ['light'], paint: '#64483d', plot: 4.15 }],
+        // The tall hedge turns around this gate in places/akemanWest.
+        [
+          'w136305137',
+          'R',
+          { road: 'w4076006', loft: ['light'], paint: '#64483d', plot: 4.15, garden: 'open' },
+        ],
       ],
     },
     // North side of Akeman Street. A shallow, gable-fronted single storey

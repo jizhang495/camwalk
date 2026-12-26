@@ -1,10 +1,10 @@
 import type { StreetStudy } from '../streetStudies'
 
 // Stanley Road. The 2011 appraisal describes the two short terraces (143–155)
-// and modern end house. The 2010 report gives the opposite pair, a narrow
+// and modern end house. The April 2011 report gives the opposite pair, a narrow
 // older house and two flat-roofed homes at the Riverside end.
-// https://democracy.cambridge.gov.uk/documents/s6065/Riverside%20CA%20Appendix%202%20-%20Appraisal.pdf#page=16
-// https://democracy.cambridge.gov.uk/documents/s4413/10-0642%20152%20Stanley%20Road%20Report%20n%20Image.pdf#page=1
+// https://democracy.cambridge.gov.uk/documents/s6065/Riverside%20CA%20Appendix%202%20-%20Appraisal.pdf#page=17
+// https://democracy.cambridge.gov.uk/documents/g280/Public%20reports%20pack%2014th-Apr-2011%2019.00%20East%20Area%20Committee.pdf?T=10#page=73
 // The borough built housing here by 1920. The precise limits are uncertain.
 // https://capturingcambridge.org/explore-by-theme/social-and-charitable-housing-cambridge/
 // EA 2022 composite eaves, ridges and NE roof axes. The shallow-eaved bank
@@ -12,12 +12,15 @@ import type { StreetStudy } from '../streetStudies'
 // and garden treatments. The southern rows still face w3875398 beyond the bend.
 export default {
   tarmac: true,
-  posts: [
-    [0, 1, 19, 'lamp'],
-    [0, -1, 47, 'lamp'],
-    [0, 1, 70, 'lamp'],
-    [1, -1, 19, 'lamp'],
-    [2, 1, 12, 'lamp'],
+  // Looking towards Riverside in September 2020, cars stand on the terrace
+  // side. Estimate occupancy and colours. Leave the drive w120447117 clear.
+  // The lamps stand close to the kerb. See places/plans/stanleyRoad.ts.
+  // https://www.google.com/maps/@?api=1&map_action=pano&pano=gJDy7QihxjRzqvU_NMtaBw&heading=311.72
+  parking: [
+    [0, 49.7, -1.91, 4],
+    [0, 56.35, -1.9, 5],
+    [0, 67.12, -1.92, 0],
+    [0, 79.4, -1.91, 1],
   ],
   homes: [
     {
@@ -70,6 +73,14 @@ export default {
             eaves: 5.6,
             ridge: 7.6,
             depth: 7.4,
+            // The same view shows shallow arches and a narrow red course on
+            // this recessed row. Estimate two courses just above the heads.
+            arch: 'segment',
+            lintel: 'brick:#9f5a43',
+            band: 'brick:#a35c45',
+            bandOn: 'front',
+            bandAt: [2.88],
+            bandHigh: 0.15,
             rear: [4.7, 5.55, 'lean'],
             each: {
               0: { paint: '#2e4044' },

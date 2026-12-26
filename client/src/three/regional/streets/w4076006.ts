@@ -62,9 +62,19 @@ const north: HomeChange = {
 }
 
 export default {
-  // The two long paths on either side are w1443061539 and w1443062666.
-  // Leave the south approach to the new centre open at the east end.
+  // The northern walk follows w1443061536 from Histon Road and
+  // w1443061539 beyond the bend. The south walk w1443062666
+  // continues to the new centre at the east end.
   tarmac: true,
+  // Western approach from Histon Road. Parked cars in the April 2026
+  // view and three short rises on the south edge in the 2019 survey
+  // cited in places/plans/akemanWest. Illustrative positions and paint.
+  // Leave the gap beside Akeman House and both drives clear.
+  parking: [
+    [0, 50.5, 1.85, 4],
+    [0, 61.45, 1.84, 3],
+    [0, 67.2, 1.86, 0],
+  ],
   posts: [
     [8, -1, 33, 'lamp'],
     [8, 1, 78.5, 'lamp'],
