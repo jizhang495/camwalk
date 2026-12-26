@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "1 Little St Mary’s Lane",
+      "address": "1 Little St Mary’s Lane",
+      "source": "https://commons.wikimedia.org/wiki/File:1_Little_St_Mary%27s_Lane,_Cambridge.jpg",
+      "windows": "On 19 March 2022 three broad white eight-over-eight sashes stood over a cellar grille in grey Gault brick. The glazed door on the right has a splayed head like the windows. The gas lamp projects from the south-east corner below the parapet."
+    }
+  ],
+  "issues": [
+    "The appraisal identifies the gas lamp and basement on page 4 of https://www.greatercambridgeplanning.org/media/0dqpyc4b/little-st-mary-s-lane.pdf. The lamp bracket, cellar depth, side openings and yard elevation are estimates. The front parapet hides much of the roof."
+  ]
+}
