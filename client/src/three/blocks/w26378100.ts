@@ -73,12 +73,16 @@ const footing: Vec2[] = [
   [0, short[0]],
 ]
 
-/** Upright end of the coping and parapet where the middle of an end wall is lower. */
+/** Upright ends of the coping, the parapet and the plinth where the middle of an end wall stands back. */
 function stop(k: Kit, c: Corner, turn: boolean) {
-  const [a, b] = [0.06, -0.4]
-  const p = [off(c, a, terrace), off(c, b, terrace), off(c, b, coping), off(c, a, coping)]
-  if (turn) quad(k, p[1], p[0], p[3], p[2], sill)
-  else quad(k, p[0], p[1], p[2], p[3], sill)
+  const [a, b] = [0.06, -0.4],
+    [out, high] = footing[1]
+  for (const [p, tint] of [
+    [[off(c, a, terrace), off(c, b, terrace), off(c, b, coping), off(c, a, coping)], sill],
+    [[off(c, out, lowest), off(c, 0, lowest), off(c, 0, short[0]), off(c, out, high)], grey[0]],
+  ] as const)
+    if (turn) quad(k, p[1], p[0], p[3], p[2], tint)
+    else quad(k, p[0], p[1], p[2], p[3], tint)
 }
 
 // Two corner piers with a panel set back between them and one tall window.
@@ -108,6 +112,16 @@ function end(k: Kit, a: Vec2, b: Vec2, left: number, right: number, ribs: boolea
       pane(k, x, y, d, u, h, tint)
     plain(l, lowest, win.x - l, short[0] - lowest, plinth, z + 0.04)
     plain(win.x + win.w, lowest, r - win.x - win.w, short[0] - lowest, plinth, z + 0.04)
+    // Top and inner end of the plinth, which stands 4 cm before the stone above it.
+    const [y, e] = [short[0], z + 0.04]
+    for (const [u, v] of [
+      [l, win.x],
+      [win.x + win.w, r],
+    ])
+      quad(k, [u, y, z], [u, y, e], [v, y, e], [v, y, z], plinth)
+    quad(k, [win.x, lowest, e], [win.x, lowest, z], [win.x, y, z], [win.x, y, e], plinth)
+    const s = win.x + win.w
+    quad(k, [s, lowest, z], [s, lowest, e], [s, y, e], [s, y, z], plinth)
     k.box(mid, (lowest + win.y - 0.012) / 2, z - 0.1, win.w, win.y - 0.012 - lowest, 0.28, plinth)
     // Stone in courses, or fluted along the whole height.
     const rows = 20,

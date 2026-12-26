@@ -321,7 +321,7 @@ function arcade(k: Kit, w: number, depth: number, n: number, gap: Gap) {
     panel(k, mid, 1.935, 0.026, r - l, 4.026, dark)
     k.box(mid, 2.071, 0.236, r - l - 0.035, 3.748, 0.022, 'plateGlass:#9ebdca')
     k.box(mid, 0.106, 0.146, r - l, 0.298, 0.297, bronze)
-    panel(k, mid, 0.269, 0.295, r - l, 0.054, steel)
+    panel(k, mid, 0.269, 0.303, r - l, 0.054, steel)
     k.box(mid, 3.864, 0.199, r - l - 0.063, 0.138, 0.257, dark)
     k.box(r, 2.087, 0.155, 0.058, 3.746, 0.224, dark)
   }
@@ -361,7 +361,7 @@ function arcade(k: Kit, w: number, depth: number, n: number, gap: Gap) {
     k.box(edge, 2.087, 0.155, 0.058, 3.746, 0.224, dark)
   }
   // Standing joints between the soffit boards.
-  const y = datum - 0.014
+  const y = datum - 0.022
   slats(
     k,
     [start, y, -0.012],

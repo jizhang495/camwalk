@@ -71,9 +71,23 @@ const buttressFeet = feet.map(([[u, v], turn, out, w], i): Solid => {
 
 const t = turret.foot + 0.12,
   cut = t * Math.tan(Math.PI / 8)
+/** The turret has eight sides, so each box across it covers two of them. */
+const across = (name: string, turn: number, long: number) =>
+  solidBox(
+    'w158913949-turret-' + name,
+    frameAt(chapelAt(turret.u, turret.v), chapelYaw + turn),
+    0,
+    0,
+    2 * cut,
+    long,
+    27
+  )
 export const chapelEdges = [
   ...buttressFeet,
   solidBox('w158913949-turret', chapelAt, turret.u, turret.v, 2 * t, 2 * cut, 27),
+  // The low door towards the lawn stands out a little from its side.
+  across('door', Math.PI / 4, 2 * (turret.foot + 0.3)),
+  across('corner', -Math.PI / 4, 2 * t),
   solidQuad(
     'w158913949-stair',
     [
@@ -95,3 +109,16 @@ export const chapelEdges = [
     5
   ),
 ]
+
+/**
+ * Outline of the walls for walkers. The map has the front of the north transept 0.7 m too far
+ * out, and one buttress of the round end 1.3 m west of its place. The drawn feet are listed above.
+ */
+export const chapelRing = (ring: Vec2[]) =>
+  ring.flatMap((p): Vec2[] => {
+    const is = (x: number, z: number) => p[0] === x && p[1] === z
+    if (is(38.2, -471.4) || is(37, -472.1)) return []
+    if (is(6.8, -492.5)) return [chapelAt(-0.24, north.front - 0.15)]
+    if (is(-3.9, -498.2)) return [chapelAt(-12.31, north.front - 0.15)]
+    return [p]
+  })

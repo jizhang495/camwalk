@@ -436,6 +436,8 @@ function rear(k: Kit, ring: Vec2[]) {
     along = (u: number): Vec2 => [a[0] - u, a[1] + ((b[1] - a[1]) * u) / (a[0] - b[0])],
     bend = along(a[0] - lodge[0]),
     corner = along(a[0] - barry[1])
+  // The end of the lodge shows above the low roof of the link behind it.
+  back(k, [lodge[1], a[1]], a, 9, [], { low: 7.1 })
   back(k, a, bend, 9, bays(1.3, 2.8, 5), { doors: [2] })
   back(k, bend, corner, 7.75, [2.1])
   back(k, corner, b, 9.05, [])

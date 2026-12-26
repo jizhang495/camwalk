@@ -42,7 +42,7 @@ function window(k: Kit, l: number, r: number) {
   for (const x of [l + 0.03, a]) k.box(x, (y + Y) / 2, z + 0.03, 0.06, Y - y, 0.06, steel)
   for (const v of [y + 0.03, y + 0.9, y + 1.85, Y - 0.03])
     k.box((l + a) / 2, v, z + 0.03, a - l, v > y + 0.1 && v < Y - 0.1 ? 0.03 : 0.06, 0.05, steel)
-  k.box((l + r) / 2, y - 0.03, -0.18, r - l, 0.06, 0.42, coping)
+  k.box((l + r) / 2, y - 0.02, -0.18, r - l, 0.06, 0.42, coping)
 }
 const bays: Vec2[] = [
   [11.4, 15.3],

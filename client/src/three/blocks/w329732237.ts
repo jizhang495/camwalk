@@ -173,7 +173,7 @@ function firstFloor(k: Kit, bay: number, f: number) {
     }
   }
   sheet(k, [-f / 2, 6.35, -0.36], [-f / 2, 6.35, 0.03], [f / 2, 6.35, 0.03], [f / 2, 6.35, -0.36], '#5e4630')
-  k.box(0, 6.405, -0.16, f + 0.02, 0.11, 0.42, oakGrey)
+  k.box(0, 6.41, -0.16, f + 0.02, 0.1, 0.42, oakGrey)
   k.box(0, 6.472, -0.155, f + 0.04, 0.024, 0.45, dark)
 }
 
@@ -441,7 +441,7 @@ const model: BuildingDetail = {
         [-6.2, 9],
         [5.1, 5.6],
       ]) {
-        k.box(u, roof + 0.36, 0, w, 0.72, 2.8, 'metal:#777b7b')
+        k.box(u, roof + 0.365, 0, w, 0.71, 2.8, 'metal:#777b7b')
         k.box(u, roof + 0.74, 0, w + 0.1, 0.05, 2.9, lead)
       }
     })

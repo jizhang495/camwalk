@@ -33,7 +33,7 @@ function slatted(k: Kit, x: number, y: number, w: number, h: number) {
     k.tri([x + l, y, z], [x + r, y, z], [x + r, y + h, z], tint)
     k.tri([x + l, y, z], [x + r, y + h, z], [x + l, y + h, z], tint)
   }
-  k.box(x, y + h / 2, 0.02, w + 0.16, h + 0.16, 0.12, dark)
+  k.box(x, y + h / 2, 0.012, w + 0.16, h + 0.16, 0.12, dark)
   strip(-w / 2, w / 2, 0.082, glass)
   if (w < 1.2) return strip(-w / 2, -w / 2 + 0.36 * w, 0.086, oak)
   const wide = Math.min(1.7, w * 0.5),

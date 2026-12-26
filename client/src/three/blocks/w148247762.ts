@@ -34,7 +34,7 @@ const model: BuildingDetail = {
       // Brick piers divide the long side.
       const n = Math.max(2, Math.round(w / 6.5))
       for (let i = 0; i <= n; i++)
-        k.box(0.35 + (i * (w - 0.7)) / n, (base + top - 0.1) / 2, 0.14, 0.7, top - base - 0.1, 0.4, brick)
+        k.box(0.35 + (i * (w - 0.7)) / n, (base + top - 0.1) / 2, 0.14, 0.716, top - base - 0.1, 0.4, brick)
     })
     return true
   },

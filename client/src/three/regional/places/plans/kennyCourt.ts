@@ -180,7 +180,11 @@ export default {
     ...gates.flatMap(({ piers, pier, high }, i) =>
       piers.map((p, j): [string, Quad, number] => ['pier-' + i + j, square(p, pier + 0.1), high])
     ),
-    ['loggia', plate(loggia, [2.1, 22.5], [-0.1, 2.6]), 3],
+    ...[2.57, 6.41, 10.27, 14.24, 18.22, 22.04].map((t, i): [string, Quad, number] => [
+      'loggia-' + i,
+      plate(loggia, [t - 0.4, t + 0.4], [1.66, 2.46]),
+      3,
+    ]),
     ['howard-steps', plate(howard, [11.1, 13.3], [-0.1, 1]), 0.4],
     ...benches.map((p, i): [string, Quad, number] => ['bench-' + i, against(p, 0.536, 0.95, 0.36), 0.9]),
     ...lamps.map((p, i): [string, Quad, number] => ['lamp-' + i, square(p, 0.34), 3.7]),

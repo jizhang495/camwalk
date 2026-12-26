@@ -217,7 +217,7 @@ export function coryLink(f: Front) {
 export function coryWest(f: Front) {
   const { k, w } = f,
     eaves = 4.38,
-    deep = 5.63
+    deep = 5.6
   jettied(k, f, 0, w, eaves)
   const roof: Section = [
     [0.2, eaves - 0.1],
@@ -231,6 +231,8 @@ export function coryWest(f: Front) {
     x1: w,
     tint: tile,
     sag: 0.07,
+    // It shows behind the shallower link to the next house.
+    left: { tint: cream, base: f.base },
     right: { tint: cream, base: f.base },
     flash: '#a39d92',
   })
@@ -281,7 +283,6 @@ export function coryWest(f: Front) {
     paned(k, 2.7, 5.3, 0.44, 0.52, { cols: 2, rows: 2, frame })
     k.rod(1.9, 5.2, 0.06, 1.9, f.base, 0.06, 0.036, black, 7)
   })
-  along(k, [0, -deep], [0, -4.1], (v) => plain(k, 0, v, f.base, 4.5, 0, cream))
   along(k, [w, -deep], [0, -deep], (v) => {
     plain(k, 0, v, f.base, 4.6, 0, cream)
     paned(k, 2, 3, 0.95, 1.15, { lights: 2, cols: 1, rows: 3, frame })

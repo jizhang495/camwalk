@@ -199,7 +199,7 @@ export function kelseyKerridge(k: Kit, { points: p }: Feature) {
     for (let i = 0; i < n; i++) k.box(from + ((i + 0.5) / n) * wide, 5.2, 0.42, 0.16, 2.6, 0.36, fin)
     k.box(mid, 6.9, 0.4, wide, 0.8, 0.8, concrete)
     // Hall: brick, four rows of pale glass and the glazed gallery under its metal roof.
-    k.box(mid, 11, 0.35, wide, 7.4, 0.7, brown)
+    k.box(mid, 10.95, 0.35, wide, 7.3, 0.7, brown)
     k.at(0, 0, 0.7, 0, () => {
       screen(k, [from + 4.2, w - 0.6], [7.9, 14.1], 0.06, [18, 4], pale, 'matte:#3a4247')
       k.box(from + 2, 11, 0.03, 2.3, 2.6, 0.06, 'matte:#e9e8e3')
@@ -233,6 +233,8 @@ export function kelseyKerridge(k: Kit, { points: p }: Feature) {
       k.rod(u, 15.4, 0.15, u, 17.5, 1.05, 0.05, white, 4)
     }
   })
+  // The short return between the hall front and the decks behind it.
+  onSide(k, p[6], p[7], (w) => k.box(w / 2, 1.14, -0.1, w, 3.88, 0.2, brown))
   onSide(k, p[7], p[8], (w) => decks(k, 0, w, 13.2, 0.78))
   onSide(k, p[8], p[0], (w) => decks(k, 0, w, 13.2, 1.15))
   onSide(k, p[0], p[1], () => decks(k, 0, 30.6, 13.2, 1.15))
@@ -290,6 +292,8 @@ export function parksidePools(k: Kit, site: Feature) {
     k.at(0, 0, -front, 0, () => {
       k.box(long / 2, -0.25, 0.1, long, 1.7, 0.2, 'stone:#a9a294')
       screen(k, [0, 67.5], [0.6, 7.7], 0.1, [45, 5], glass, white, 0.06)
+      // The same glass goes on over the roof of the low entrance.
+      screen(k, [67.5, long], [4.36, 7.7], 0.1, [10, 2], glass, white, 0.06)
       k.box(0.2, 3.7, 0.1, 0.5, 8, 0.4, yellow)
     })
     for (let i = 0; i <= 11; i++) {
@@ -351,8 +355,8 @@ export function parksidePools(k: Kit, site: Feature) {
         [
           [long, -1.1, -v],
           [long, -1.1, -V],
-          [long, Y, -V],
-          [long, y, -v],
+          [long, Y - 0.45, -V],
+          [long, y - 0.45, -v],
         ] as P3[],
         yellow
       )
@@ -426,8 +430,10 @@ export function parksidePools(k: Kit, site: Feature) {
     site,
     4.3,
     ({ w }, base, i) => {
-      if (i > 2) return
+      // The two sides within the hall stay open. The last one closes the lobby under the canopy.
+      if (i === 3 || i === 4) return
       k.box(0, (4.3 + base) / 2, -0.1, w, 4.3 - base, 0.2, yellow)
+      if (i > 2) return
       k.box(0, 4.18, 0.2, w + 0.5, 0.35, 0.4, white)
       if (i > 0) k.at(-w / 2, 0, 0, 0, () => screen(k, [0.6, w - 0.6], [0.2, 3.3], 0.06, [5, 2], glass, white))
       if (i === 1) k.box(0, 1.15, 0.14, 2, 2.3, 0.06, 'glass:#2f3d44')
@@ -459,7 +465,8 @@ export function parksidePools(k: Kit, site: Feature) {
   for (const i of [1, 2, 3, 4, 5, 6])
     onSide(k, p[i], p[i + 1], (w) => {
       const h = i < 3 ? 6.9 : 10.7
-      const base = i <= 3 ? poolHeight : -1.1
+      // The ceiling of the passage hides the foot of the upper wall.
+      const base = i <= 3 ? poolHeight + 0.012 : -1.1
       k.box(w / 2, (h + base) / 2, -0.1, w, h - base, 0.2, i < 2 ? brown : yellow)
       if (i < 4) return
       k.box(w / 2, 10.45, 0.6, w, 0.3, 1.5, white)

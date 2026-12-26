@@ -47,8 +47,9 @@ function wall(k: Kit, w: number, low: number, top: Line, panes: Pane[], more: Li
   const holes = panes.map((o) => light(o.x, o.w, o.sill, o.head, 0, 0.13, reveal))
   pierced(k, -w / 2, w / 2, low, top, red, [...holes, ...more])
   for (const { x, w: wide, sill, head, lights = 2 } of panes) {
-    sashWindow(k, x, (sill + head) / 2, -0.13, wide, head - sill, lights, white)
-    k.box(x, sill - 0.04, 0.03, wide + 0.18, 0.08, 0.16, moulded)
+    // The frame runs a little way into the brick.
+    sashWindow(k, x, (sill + head) / 2, -0.13, wide + 0.014, head - sill, lights, white)
+    k.box(x, sill - 0.036, 0.03, wide + 0.18, 0.088, 0.16, moulded)
     k.box(x, head + 0.12, 0.012, wide + 0.24, 0.24, 0.03, moulded)
   }
   // A string in a gable stops at the tiles on both sides.
@@ -254,6 +255,8 @@ const model: BuildingDetail = {
         )
         verge(k, w, eave, ridge, x)
       })
+      // Short return to the south wall, which stands a little further out
+      facing(k, [9.66, 5.25], [9.55, 4.98], (w) => pierced(k, -w / 2, w / 2, -0.3, 5.7, red, []))
       facing(k, [0, -10.5], [0, -4.3], (w) => {
         wall(k, w, -0.3, gable(w, wing.eave, wing.top), [ground(-1.1, 0.95), first(-1.1, 0.95)])
         verge(k, w, wing.eave, wing.top)

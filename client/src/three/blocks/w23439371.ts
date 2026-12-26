@@ -22,7 +22,7 @@ function portico(k: Kit) {
     k.cyl(x, 6.035, 4.88, 0.51, 0.38, 0.17, light, 20)
     k.box(x, 6.2, 4.88, 1.03, 0.16, 1.03, ashlar)
   }
-  k.box(0, 6.69, 2.7, 8.24, 0.84, 5.58, ashlar)
+  k.box(0, 6.695, 2.7, 8.24, 0.83, 5.58, ashlar)
   k.box(0, 6.57, 2.7, 8.4, 0.09, 5.72, light)
   for (let i = -6; i <= 6; i++) k.box(i * 0.62, 6.82, 5.53, 0.21, 0.4, 0.13, coping)
   k.box(0, 7.085, 2.7, 8.64, 0.19, 5.94, light)
@@ -37,7 +37,7 @@ function portico(k: Kit) {
   )
   for (const sign of [-1, 1]) {
     k.box(sign * 2.14, 7.9, 2.6, 4.62, 0.18, 6.1, light, 0, 0, -sign * 0.328)
-    k.box(sign * 2.14, 8.006, 2.6, 4.62, 0.061, 6.1, 'metal:#777973', 0, 0, -sign * 0.328)
+    k.box(sign * 2.14, 8.006, 2.6, 4.62, 0.061, 6.12, 'metal:#777973', 0, 0, -sign * 0.328)
   }
 }
 function lantern(k: Kit) {

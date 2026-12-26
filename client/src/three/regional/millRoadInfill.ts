@@ -32,7 +32,7 @@ export function stoneSash(
     if (i) k.box(at - each / 2 - 0.045, low + h / 2, -deep + 0.045, 0.1, h, 0.1, paint)
   }
   k.box(x, low - 0.045, 0.02, w + 0.16, 0.09, 0.2, stone)
-  k.box(x, low + h + 0.11, -0.03, w + 0.22, 0.22, 0.09, stone)
+  k.box(x, low + h + 0.106, -0.03, w + 0.22, 0.228, 0.09, stone)
 }
 
 /** Brick courses stepping out below the gutter. */

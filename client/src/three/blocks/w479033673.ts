@@ -180,8 +180,8 @@ const model: BuildingDetail = {
       )
       wall(k, [w, 0], [w, back], [foot, low], mixed, [], (deep) => speckle(k, deep, [0.1, 3.2], [], 60, 23))
       flat(k, [old, w], [back, 0], low - 0.12, lead)
-      block(k, [w - 0.3, w], [back, 0], [low - 0.15, low + 0.04], weathered)
-      block(k, [old, w - 0.3], [back, back + 0.3], [low - 0.15, low + 0.04], weathered)
+      block(k, [w - 0.3, w + 0.01], [back - 0.01, 0.01], [low - 0.15, low + 0.04], weathered)
+      block(k, [old, w - 0.3], [back - 0.01, back + 0.3], [low - 0.15, low + 0.04], weathered)
 
       // Long rooflight on the garden slope, just proud of the slates
       const rise = ridge - eaves + 0.12,

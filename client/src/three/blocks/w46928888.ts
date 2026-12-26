@@ -109,6 +109,7 @@ export default {
         [9, 10],
         [11, 12],
         [12, 13],
+        [13, 14],
       ])
         wall(a, b, low)
       lid(k, [...r.slice(1, 14), [mid, 0.4], [1.4, 0.4]], 5.15, felt)
@@ -234,7 +235,7 @@ export default {
       side(15, 16, 25, 4)
       side(16, 17, 4, 7)
       side(17, 18, 8, 1)
-      onSide(k, [mid, r[14][1]], [mid, 0.4], (w) => storeys(k, [0, w], [5, high], [], 0))
+      onSide(k, r[14], [mid, 0.4], (w) => storeys(k, [0, w], [5, high], [], 0))
       onSide(k, [mid, 0.4], r[18], (w) => rect(k, 0, w, 5, high, 0, brick))
       lid(k, [r[14], r[15], r[16], r[17], r[18], [mid, 0.5]], 9.35, felt)
       teeth(47.6, east - 0.5, -29.9, 6, 5.5, 9.4, 11.5, 1.7)

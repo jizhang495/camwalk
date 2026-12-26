@@ -201,7 +201,7 @@ const model: BuildingDetail = {
     k.at(a[0], 0, a[1], yawOf(a, b), () => {
       slopes(k, [-0.4, 9.35, -11.35, 0.2], eaves + 0.12, [4.2, 4.6, -7, -4.4], 7.3, slate)
       slopes(k, [0.85, 9.5, -14.8, -8.5], eaves + 0.11, [4.6, 5.6, -11.4, -8.6], 7, slate)
-      level(k, [0.9, 9.3, -14.6, -0.1], eaves + 0.02, slate)
+      level(k, [0.9, 9.3, -14.6, -0.1], eaves + 0.035, slate)
       chimney(k, 1.2, -4, 9)
       chimney(k, 5, -6, 9)
     })

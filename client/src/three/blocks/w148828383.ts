@@ -57,6 +57,8 @@ function tooth(k: Kit, w: number, i: number) {
   k.box(w / 2, (foot + 3) / 2, -0.6, w, 3 - foot, 0.1, 'matte:#514f4c')
   for (const x of [0.2, w - 0.2]) k.box(x, (foot + 3) / 2, -0.25, 0.4, 3 - foot, 0.6, dark)
   k.box(w / 2, 3.44, -0.02, w, 0.9, 0.24, fascia)
+  // Ceiling from the board back over the doorway
+  k.box(w / 2, 3.025, -0.38, w, 0.06, 0.54, dark)
   // Windows either side of a doorway that is set back behind them
   const spans: Vec2[] = [
     [0.4, door - 0.55],
@@ -85,8 +87,8 @@ function side(k: Kit, w: number, corner: 'left' | 'right', depth: number) {
     pane(k, hole, 0.12, fin, glass, 0.05)
     const n = Math.round(hole.w / 1.6)
     for (let i = 1; i < n; i++)
-      k.box(hole.x + (i * hole.w) / n, hole.y + hole.h / 2, -0.07, 0.07, hole.h, 0.1, fin)
-    k.box((a + b) / 2, hole.y - 0.65, 0.03, b - a, 0.9, 0.06, 'matte:#7d8388')
+      k.box(hole.x + (i * hole.w) / n, hole.y + hole.h / 2, -0.078, 0.07, hole.h, 0.1, fin)
+    k.box((a + b) / 2, hole.y - 0.65, 0.025, b - a, 0.9, 0.07, 'matte:#7d8388')
   }
   const x = corner === 'left' ? 0.88 : w - 0.88
   for (const [y, Y] of [
@@ -129,7 +131,7 @@ const model: BuildingDetail = {
       for (const hole of holes) {
         lining(k, hole, 0.12, render)
         pane(k, hole, 0.12, fin, glass)
-        for (let x = 2.6; x < w - 1; x += 1.8) k.box(x, hole.y + 0.75, -0.08, 0.07, 1.5, 0.08, fin)
+        for (let x = 2.6; x < w - 1; x += 1.8) k.box(x, hole.y + 0.75, -0.088, 0.07, 1.5, 0.08, fin)
       }
     })
     const slab = [p[15], ...p.slice(0, 10), p[14]]

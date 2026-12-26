@@ -370,6 +370,7 @@ function teaching(bed: Bed) {
   wall(bed, [w1, n], [w0, n], { brick: render, under: [under(flat)], foot: 2.5 })
   wall(bed, [w0, n], [w0, s], { brick: render, under: [under(flat)], foot: 2.5 })
   wall(bed, [w0, s], [w1, s], { brick: render, under: [under(flat)], foot: 6.5 })
+  wall(bed, [w1, s], [w1, n], { brick: render, under: [under(flat)], foot: 2.5 })
   brim(bed, [w1 + 0.25, n + 0.3], [w0 - 0.2, n + 0.3], flat, 0.3)
   brim(bed, [w0 - 0.2, n + 0.3], [w0 - 0.2, s - 0.2], flat, 0.2)
   brim(bed, [w0 - 0.2, s - 0.2], [w1 + 0.25, s - 0.2], flat, 0.2)

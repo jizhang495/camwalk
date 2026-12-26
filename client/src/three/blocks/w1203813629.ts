@@ -674,7 +674,7 @@ const model: BuildingDetail = {
         coping(k, w, -w / 2, u(n.z) - n.half - 0.05)
         coping(k, w, u(n.z) + n.half + 0.05, u(s.z) - s.half - 0.05)
         coping(k, w, u(s.z) + s.half + 0.05, w / 2)
-        for (const g of [n, s]) k.at(u(g.z), 0, 0, 0, () => peak(k, g.half))
+        for (const g of [n, s]) k.at(u(g.z), 0, 0, 0, () => peak(k, g.half, band + 0.02))
         // Hopper and pipe beside the first gable.
         k.box(u(-17.55), 5.35, 0.16, 0.3, 0.34, 0.28, frame)
         k.cyl(u(-17.55), 4, 0.14, 0.055, 0.055, 2.6, frame, 8)
@@ -762,7 +762,8 @@ function oldLibrary(k: Kit, p: Vec2[], base: number, west: number, north: number
       ],
       tile
     )
-    const a: Vec2 = [x, north],
+    // Behind the edge of the street gable
+    const a: Vec2 = [x, north + 0.35],
       b: Vec2 = [x, south]
     side(k, s > 0 ? b : a, s > 0 ? a : b, (d) => {
       k.box(0, (eave + base) / 2, -0.15, d, eave - base, 0.3, red)

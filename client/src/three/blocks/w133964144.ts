@@ -159,7 +159,7 @@ function dormer(k: Kit) {
     low = 8.12,
     high = 8.72
   const depth = (y: number) => -(y - eaves) / slope
-  k.box(0, 7.62, front - 0.05, 1.5, 1.06, 0.1, ivory)
+  k.box(0, 7.62, front - 0.05, 1.488, 1.06, 0.1, ivory)
   leaded(k, { x: 0, sill: 7.24, w: 1.24, h: 0.82, lights: 2, post: ivory }, front + 0.01)
   k.box(0, 7.16, front + 0.05, 1.6, 0.1, 0.2, ivory)
   for (const s of [-1, 1]) {
@@ -486,8 +486,8 @@ const model: BuildingDetail = {
     ])
       along(k, line(to, from), 2.6, (size) => {
         k.box(0, 1, 0, size + 0.01, 2.3, 0.24, white)
-        k.box(0, 0.12, 0.012, size + 0.01, 0.7, 0.25, tar)
-        k.box(0, 2.18, 0, size + 0.01, 0.08, 0.32, 'stone:#b9b1a3')
+        k.box(0, 0.12, 0.012, size + 0.026, 0.7, 0.25, tar)
+        k.box(0, 2.18, 0, size + 0.026, 0.08, 0.32, 'stone:#b9b1a3')
       })
     along(k, line(gate[1], gate[0]), 9, (size) => {
       for (const x of [-1, 0, 1]) k.box((x * (size - 0.06)) / 2, 1.05, 0, 0.05, 2, 0.05, black)

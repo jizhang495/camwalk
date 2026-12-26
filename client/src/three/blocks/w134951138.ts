@@ -169,7 +169,11 @@ const model: BuildingDetail = {
       },
     })
     flank(k, site, p[5], p[0], low, low, limed, { paint: (w) => rim(w, low) })
-    flank(k, site, p[0], p[1], low, low, limed, { paint: (w) => rim(w, low) })
+    // The party wall of Bacchanalia is drawn on this line, so this one stands just inside it.
+    const [a, b] = [p[0], p[1]],
+      span = Math.hypot(b[0] - a[0], b[1] - a[1]),
+      inwards = ([x, z]: Vec2): Vec2 => [x - (0.012 * (a[1] - b[1])) / span, z - (0.012 * (b[0] - a[0])) / span]
+    flank(k, site, inwards(a), inwards(b), low, low, limed, { paint: (w) => rim(w, low) })
     lid(k, [left, right, p[5], p[0], p[1]], low)
     apron(k, site, p[2], p[3], 'w1530338643', [0, 1.2])
     apron(k, site, p[3], p[4], 'w1530338643')

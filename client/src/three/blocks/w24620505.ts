@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { panel } from '../regional/hughesHall'
+import { sheet } from '../regional/placeParts'
 import {
   brick,
   deck,
@@ -53,7 +54,7 @@ function upper(k: Kit, w: number, n: number, start = 0) {
     panel(k, x - 0.56, x + 0.56, 4.08, 4.82, 0.058, glass)
     k.box(x, 3.94, 0.12, 1.42, 0.14, 0.26, lead)
   }
-  k.box(w / 2, under + 0.16, 0.03, w, 0.32, 0.1, pale)
+  k.box(w / 2, under + 0.17, 0.03, w, 0.32, 0.1, pale)
 }
 /** Wall behind the arcade: dark glass and panels of exposed aggregate in turn. */
 function lower(k: Kit, w: number, n: number, door = -1) {
@@ -130,7 +131,8 @@ const model: BuildingDetail = {
       const kitchen: Vec2[] = rect(-0.2, w + 0.35, -40.4, back)
       const [h, floors] = [7.4, 2]
       shell(k, kitchen, [-0.35, h], brick, [
-        null,
+        // Ends of both walks behind the arcade
+        undefined,
         (d) => range(k, d, 'w.w', { h, floors, bare: true }),
         (d) => range(k, d, 'wDwww', { h, floors }),
         (d) => range(k, d, '...', { h, floors, bare: true }),
@@ -143,7 +145,19 @@ const model: BuildingDetail = {
       // Rooms towards the west court
       const west = rect(-9.2, -0.2, -37.7, -27.8)
       shell(k, west, [-0.35, 5.4], brick, [
-        (d) => gardenRoom(k, d - 1.1, { open: 3, n: 7 }),
+        (d) => {
+          gardenRoom(k, d - 1.1, { open: 3, n: 7 })
+          sheet(
+            k,
+            [
+              [d - 1.4, 5.4, 0],
+              [d, 5.4, 0],
+              [d, 6.3, -0.5],
+              [d - 1.4, 6.3, -0.5],
+            ],
+            lead
+          )
+        },
         null,
         (d) => gardenRoom(k, d, { open: 0, n: 7 }),
         null,

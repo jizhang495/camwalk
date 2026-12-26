@@ -488,6 +488,12 @@ function walls(k: Kit, site: Feature) {
     backFront(k, -w / 2, split, base, northTop, [-5.6, -3.4, -1.2], [-4.5])
     backFront(k, split, w / 2, base, westTop, [split + 2, split + 5], [split + 0.3])
   })
+  // The west range rises above the rear slope of the north range.
+  const [low, high] = [north(0, 7.2, 0), north(0, 10.4, 0)]
+  span([low[0], low[2]], [high[0], high[2]], (w) => {
+    pierced(k, -w / 2, w / 2, 6.3, 9.4, 0, rough)
+    parapet(k, 0, w, 9.4, westTop)
+  })
   edge(42, (w, base) => backFront(k, -w / 2, w / 2, base, backTop, [0], []))
   edge(43, (w, base) => {
     const l = -w / 2,

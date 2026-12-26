@@ -185,8 +185,11 @@ function tier(k: Kit, t: Tier, ends: number[], bays: [outer: number, inner: numb
 }
 /** Frame in the middle of the square at one end. +Z looks out of the building. */
 function end(k: Kit, s: number, paint: () => void) {
-  const { a, x, z } = line(s)
-  k.at(x, 0, z, s < total / 2 ? Math.PI - a : -a, paint)
+  // The square lies on the straight wall of its end, which runs on past the start of the bend.
+  const from = s < total / 2 ? straight : total - straight,
+    { a, x, z } = line(from),
+    on = s - from
+  k.at(x - Math.sin(a) * on, 0, z + Math.cos(a) * on, s < total / 2 ? Math.PI - a : -a, paint)
 }
 
 /** The two legs of a notch in a corner, looking out along Z and along X. */

@@ -59,7 +59,7 @@ function courses(k: Kit, l: number, r: number, corner = 0) {
 
 function pilaster(k: Kit, x: number, top = cornice) {
   const block = (low: number, high: number, w: number, out: number, finish: string) =>
-    k.box(x, (low + high) / 2, out / 2, w, high - low, out, finish)
+    k.box(x, (low + high) / 2, out / 2 - 0.005, w, high - low, out + 0.01, finish)
   block(foot, 0.9, 0.68, 0.25, dark)
   block(0.9, 1.84, 0.6, 0.17, brick)
   block(1.84, 2.07, 0.74, 0.29, dark)
@@ -314,7 +314,7 @@ function southGable(k: Kit) {
   }
   for (const x of [-2.72, 0, 2.72]) {
     const block = (low: number, high: number, wide: number, out: number, finish: string) =>
-      k.box(x, (low + high) / 2, out / 2, wide, high - low, out, finish)
+      k.box(x, (low + high) / 2, out / 2 - 0.005, wide, high - low, out + 0.01, finish)
     block(cornice, 7.36, 0.62, 0.2, dark)
     block(7.36, 10.05, 0.46, 0.11, dark)
     for (const u of [-0.15, -0.05, 0.05, 0.15]) k.box(x + u, 8.2, 0.125, 0.05, 1.6, 0.05, sooty)

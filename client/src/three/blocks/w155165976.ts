@@ -3,14 +3,14 @@ import type { Kit } from '../kit'
 import { foliage, leafCard } from '../plants'
 import {
   brick,
-  column,
   concrete,
   edge,
   loggia,
   recess,
   roof,
   seams,
-  slit,
+  column as plainColumn,
+  slit as plainSlit,
   wall,
   type Part,
 } from '../regional/newHallRanges'
@@ -50,6 +50,11 @@ const court: Rows = [
     [7.16, 8.16],
   ]
 const module = 14.3
+
+/** The opening starts 1 cm above the top of the concrete sill, so that the two do not share a plane. */
+const onSill = (part: Part): Part => ({ ...part, hole: { ...part.hole, y: part.hole.y + 0.01 } })
+const column = (...all: Parameters<typeof plainColumn>) => onSill(plainColumn(...all))
+const slit = (...all: Parameters<typeof plainSlit>) => onSill(plainSlit(...all))
 
 /** One front of the court system. `kinds` gives the middle of each bay in turn. */
 function courtParts(w: number, start: number, kinds: string, foot: number, from = 0): Part[] {

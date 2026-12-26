@@ -186,7 +186,7 @@ function lounge(k: Kit, x: number, w: number, shade?: 'sage' | 'print', finish?:
   k.box(x, 2.126, 0.12, w, 4.271, 0.025, pane)
   for (let j = 0; j <= n; j++) {
     const u = x + (j / n - 0.5) * w
-    k.box(u, 2.142, 0.162, 0.061, 4.322, 0.083, frame)
+    k.box(u, 2.142, 0.162, j === 0 || j === n ? 0.077 : 0.061, 4.322, 0.083, frame)
     face(k, u + 0.017, 2.145, 0.211, 0.013, 4.26, brass)
     if (j === 0 || j === n) jamb(k, u, 2.136, -0.359, 1.013, 4.302, bronze)
   }
@@ -275,7 +275,7 @@ function entrance(k: Kit) {
   for (let j = -3; j <= 3; j++) {
     k.box(j * 1.15, 6.024, 0.364, 0.077, 2.976, 0.738, bronze)
     face(k, j * 1.15 + 0.025, 6.02, 0.741, 0.018, 2.94, 'metal:#cac0b2')
-    k.box(j * 1.15, 4.09, 2.08, 0.057, 0.079, 4.08, frame)
+    k.box(j * 1.145, 4.09, 2.08, 0.057, 0.079, 4.08, frame)
   }
   for (let j = 1; j <= 3; j++) k.box(0, 4.101, j * 1.019, 7.002, 0.071, 0.058, bronze)
   k.box(0, 4.202, 2.086, 7.03, 0.061, 4.08, 'plateGlass:#bdcec9')

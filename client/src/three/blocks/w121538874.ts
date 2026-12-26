@@ -163,7 +163,8 @@ function gardenPavilion(k: Kit) {
   for (const x of [-0.165, 0.165]) k.box(x, y, 0.08, 0.03, 1.72, 0.03, white)
   for (const v of [-0.46, 0, 0.46]) k.box(0, y + v, 0.08, v ? 0.86 : 0.98, v ? 0.03 : 0.05, 0.03, white)
   k.box(0, y + 1.3, 0.06, 0.2, 0.42, 0.12, rubbed)
-  bellGable(k, pavilion / 2, 11.8, 13.6, 0.68, 17.1)
+  // A little proud of the brick on its flanks
+  bellGable(k, pavilion / 2 + 0.007, 11.8, 13.6, 0.68, 17.1)
 }
 
 function gardenCentre(k: Kit) {
@@ -200,7 +201,7 @@ function gardenCentre(k: Kit) {
   k.box(0, 10.62, 0.03, 2.5, 0.44, 0.06, rubbed)
   for (let i = -3; i <= 3; i++) k.cyl(i * 0.33, 10.62, 0.08, 0.13, 0.13, 0.07, rubbed, 8, Math.PI / 2)
   course(k, w, 11.22, 0.28, 0.17)
-  bellGable(k, w / 2, 11.2, 12.95, 0.46, 14.95, 0.85)
+  bellGable(k, w / 2 + 0.007, 11.2, 12.95, 0.46, 14.95, 0.85)
   k.at(0, 0, 0.02, 0, () => venetian(k, 11.42, 1.46, 0.49))
 }
 
@@ -592,7 +593,7 @@ function eastSide(k: Kit) {
     course(k, w, string, 0.2, 0.12)
     for (const s of both)
       k.at((s * w) / 4, 0, 0, 0, () => {
-        bellGable(k, w / 4 - 0.02, parapet - 0.02, 13.35, 0.66, 16.3)
+        bellGable(k, w / 4 - 0.02, parapet, 13.35, 0.66, 16.3)
         for (const u of both) light(k, u * 0.92, 12, { w: 0.92, h: 1.24, cols: 3, rows: 4, head: rubbed })
       })
   })

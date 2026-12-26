@@ -144,7 +144,7 @@ function drum(k: Kit, foot: Foot, step: Foot) {
       [to, -1],
     ]) {
       const r = drumWall(turn),
-        [p, q] = [at(turn, r), at(turn, r - 0.55)]
+        [p, q] = [at(turn, r), at(turn, r - 0.85)]
       curtain(
         k,
         s > 0 ? [q, p] : [p, q],
@@ -171,6 +171,8 @@ function drum(k: Kit, foot: Foot, step: Foot) {
   screen(k, b, a, (w) => {
     const h = { l: -w / 2, r: w / 2, y: foot(b), Y: crown }
     glass(k, h, 0, { tint, frame: steel, lights: 2, bars: transoms(h.y, h.Y, 2.75), bar: 0.09 })
+    // Its back shows above the drum.
+    quad(k, h.l, h.r, h.y, h.Y, -0.012, tint)
     door(k, 0, step(at(19, 10.6)) + 0.02, w - 0.2, '#7f8a88', 2)
   })
   screen(k, c, b, (w) => {
@@ -311,8 +313,8 @@ function eastFront(k: Kit, w: number, base: number) {
 
 /** Wall at one end of the wing. `s` is 1 where the higher part of the roof lies to the right. */
 function gable(k: Kit, w: number, base: number, s: 1 | -1, holes: Hole[], open: Vec2[]) {
-  const peak = -s * (w / 2 - run),
-    end = (-s * w) / 2
+  const peak = s * (w / 2 - run),
+    end = (s * w) / 2
   const [l, r] = [Math.min(peak, end), Math.max(peak, end)]
   for (const [a, b] of open)
     pierced(
@@ -444,6 +446,12 @@ function link(k: Kit, ring: Vec2[], foot: Foot, step: Foot) {
   face(29, bays(4))
   face(30, () => [])
   face(31, bays(1))
+  // Narrow returns to the drum on the north and to the fin on the south
+  for (const [a, b] of [
+    [at(206, drumWall(206) - 0.05), ring[28]],
+    [ring[7], at(116, fin(116) - 0.05)],
+  ])
+    screen(k, a, b, (w) => quad(k, -w / 2, w / 2, Math.min(foot(a), foot(b)), low + 0.12, 0, white))
   level(
     k,
     [4, 5, 6, 7, 28, 29, 30, 31, 32].map((i) => ring[i]),

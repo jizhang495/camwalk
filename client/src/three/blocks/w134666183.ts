@@ -148,6 +148,8 @@ export default {
     k.at(p[4][0], 0, p[4][1], yawOf(p[4], p[5]), () => {
       // Rendered block with the entrance, then the low rooms behind it.
       cream(k, [0.3, 10.4], [foot, 6], [0, 6.8], 'front left back')
+      // It stands a little forward of the brick house.
+      cream(k, [0.3, 10.4], [foot, 6], [0, 0.95], 'right')
       block(k, [0.3, 10.4], [5.98, 6.02], [-6.8, 0], felt, 't')
       cream(k, [0.1, 9.7], [foot, 3.2], [6.8, 23.6], 'left back')
       block(k, [0.1, 9.7], [3.18, 3.22], [-23.6, -6.8], felt, 't')

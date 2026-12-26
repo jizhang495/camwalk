@@ -58,7 +58,7 @@ function squareWindow(k: Kit, x: number, sill: number, head: number, w: number) 
   reveals(k, { x, w, sill, head }, 0.16)
   steel(k, x, sill, w, head - sill, 4, 8)
   k.box(x, sill + (head - sill) * 0.5, -0.1, w, 0.055, 0.07, bars)
-  k.box(x, head + 0.13, -0.1, w + 0.14, 0.26, 0.23, orange)
+  k.box(x, head + 0.125, -0.1, w + 0.14, 0.27, 0.23, orange)
   k.box(x, sill - 0.04, -0.03, w + 0.12, 0.08, 0.24, pale)
 }
 
@@ -198,7 +198,7 @@ function glazedWall(
 
 function gutter(k: Kit, w: number, y: number, z: number) {
   k.box(0, y, z, w, 0.09, 0.1, rain)
-  k.box(0, y - 0.03, z / 2, w, 0.05, Math.abs(z), '#5b4a3d')
+  k.box(0, y - 0.03, z / 2, w, 0.05, Math.abs(z) + 0.02, '#5b4a3d')
 }
 
 // Main range, one steep roof with coped gables at either end.
@@ -303,7 +303,7 @@ function paint(k: Kit, level: number) {
       const { x } = o
       reveals(k, o, 0.16)
       steel(k, x, 2.7, 0.92, 1.3, 4, 4)
-      k.box(x, 4.13, -0.1, 1.06, 0.26, 0.23, orange)
+      k.box(x, 4.125, -0.1, 1.06, 0.27, 0.23, orange)
       k.box(x, 2.66, -0.03, 1.04, 0.08, 0.24, pale)
     }
     plinth(k, w, base)
@@ -490,7 +490,8 @@ function paint(k: Kit, level: number) {
     tn = (top - drip) / (mid - vn + 0.3),
     northEave = drip + 0.3 * tn
   wall('s', 18.76, 30.42, vs, ({ w, base }) => {
-    glazedWall(k, w, base, 0.92, 2.36, 2.62)
+    // The timber stands just clear of the brick return at its end.
+    glazedWall(k, w + 0.02, base, 0.92, 2.36, 2.62)
     gutter(k, w, low - 0.3 * ts + 0.02, 0.34)
   })
   const back = -2.63,

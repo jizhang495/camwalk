@@ -83,7 +83,7 @@ function topStorey(k: Kit, r: Run, part: Vec2) {
     for (let i = 0; i < n; i++) {
       const x = i * bay,
         y = bend - 0.4
-      quad(k, x, x + wide, y, top, 0, hung)
+      quad(k, x, x + wide, bend, top, 0, hung)
       grid(k, x + wide / 2 - 1.05, 15.3, [3, 1], 0.7, { tall: 0.95 })
       for (const [l, z, m, q] of [
         [x + wide, 0, x + wide + deep, -deep],
@@ -319,6 +319,7 @@ export function* paintRange(k: Kit) {
   end(k, high, last - 1.2, section(gardenWall, terrace), true)
   block(k, box(high, [last - 1.2, last + 4.8], [0, 8.4]), foot, 8.6, { roof: paver })
   block(k, box(high, [last - 1.2, last + 3.6], [eaves - 0.5, 10]), 8, 16.4)
+  level(k, box(high, [last - 1.2, last + 3.6], [8.3, 10]), 8, brick, true)
   block(k, box(high, [last + 2, last + 4.4], [8.4, 10.4]), foot, 18.5, { roof: dark })
 }
 const hexagon = ([x, z]: Vec2, r: number) =>
@@ -347,7 +348,8 @@ export function paintHalls(k: Kit) {
     at(long, 40.6, gardenWall),
   ]
   level(k, [...halls, ...inner], upper, paver)
-  halls.slice(1).forEach((b, i) =>
+  // The last wall runs back to the range.
+  ;[...halls.slice(1), inner[0]].forEach((b, i) =>
     face(k, halls[i], b, (w) => {
       quad(k, 0, w, foot, upper + 0.95, 0, brick)
       k.box(w / 2, upper + 1, -0.05, w, 0.12, 0.34, shade)

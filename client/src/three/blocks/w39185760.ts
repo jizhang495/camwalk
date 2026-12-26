@@ -105,9 +105,18 @@ function part(k: Kit, span: Span, [d, D]: Span, low: number, high: number, finis
   gable(k, span[1], outline, finish, true)
   lid(k, span, [d, D], [high, high], top)
 }
-/** Thin roof with a light edge on every side. */
-function slab(k: Kit, span: Span, depth: Span, [y, Y]: Span, thick: number, finish: string, edge = white) {
-  const [d, D] = depth
+/** Thin roof with a light edge on every side, which stands just proud of the walls below. */
+function slab(
+  k: Kit,
+  [from, to]: Span,
+  depth: Span,
+  [y, Y]: Span,
+  thick: number,
+  finish: string,
+  edge = white
+) {
+  const [d, D] = depth,
+    span: Span = [from - 0.012, to + 0.012]
   lid(k, span, depth, [y, Y], finish)
   lid(k, span, depth, [y - thick, Y - thick], edge, false)
   face(k, span, d, y - thick, y, edge)
@@ -617,7 +626,7 @@ function grounds(k: Kit) {
 const model: BuildingDetail = {
   id: 'w39185760',
   name: 'Fenners Building, Hughes Hall',
-  view: [955, 345, 935, 356, 6],
+  view: [955, 345, 937, 356, 6],
   wall: brick,
   roof: roofing,
   eaves: 13.7,

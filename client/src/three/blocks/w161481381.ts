@@ -128,7 +128,7 @@ const model: BuildingDetail = {
       )
       wall([11.8, 2], [13.9, 2], (w, base) => {
         const small = [hole(0, 0.6, 1, 1.2), hole(0, 0.6, 3.9, 1.2)]
-        openWall(k, w, base, 8.2, small, white)
+        openWall(k, w, base, 8, small, white)
         fill(k, small, { frame, lights: 1 })
       })
 

@@ -333,7 +333,7 @@ export function gableRoof(k: Kit, { half, plate, slope, verge, out = 0.45, behin
     )
     const x = (s * reach) / 2,
       y = (edge + ridge) / 2
-    k.box(x, y - 0.17, verge, long + 0.04, 0.26, 0.05, white, 0, 0, -s * a)
+    k.box(x, y - 0.18, verge, long + 0.04, 0.26, 0.05, white, 0, 0, -s * a)
     k.box(x, y - 0.03, verge + 0.02, long + 0.08, 0.05, 0.12, court.black, 0, 0, -s * a)
     // Purlin ends carry the boards at the wall plates.
     k.box(s * (half - 0.02), plate - 0.27, verge / 2 - 0.02, 0.17, 0.26, verge, white)
@@ -655,7 +655,7 @@ export function stairGlass(k: Kit, w: number, y0: number, y1: number, door?: num
     head = sill(1) + 0.2
   const side = w / 2 - 0.12 - mullion - 0.17,
     edge = mullion + 0.17 + side / 2
-  k.box(0, middle, 0.02, w, y1 - y0, 0.1, glass)
+  k.box(0, middle, 0.02, w - 0.02, y1 - y0, 0.1, glass)
   for (const s of [-1, 1]) {
     k.box(s * (w / 2 - 0.06), middle, 0.11, 0.12, y1 - y0, 0.16, white)
     k.box(s * mullion, middle, 0.11, 0.34, y1 - y0, 0.18, white)

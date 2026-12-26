@@ -273,7 +273,8 @@ const model: BuildingDetail = {
           for (const q of both) k.box(t[0] + q * 0.2, 9.85, 0.01, 0.14, 0.74, 0.07, dress)
           k.box(t[0], 9.85, 0.005, 0.27, 0.74, 0.03, '#231f1e')
         },
-        { sky, low: 5 }
+        // The gate range covers most of the north end, but not its western corner.
+        { sky, low: s > 0 ? 5 : foot(a, b) }
       )
       return w
     }

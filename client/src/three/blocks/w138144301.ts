@@ -1,5 +1,16 @@
 import type { Vec2 } from '../../geo'
-import { bays, hallDoor, slate, volume, white, wing, type Light, type Skin } from '../regional/leysParts'
+import { onSide } from '../regional/judgeParts'
+import {
+  bays,
+  elevation,
+  hallDoor,
+  slate,
+  volume,
+  white,
+  wing,
+  type Light,
+  type Skin,
+} from '../regional/leysParts'
 import { near } from './regionalDetails'
 import type { BuildingDetail } from './types'
 
@@ -69,6 +80,8 @@ export default {
       [{ rows: rows(3) }, null, { rows: rows(3) }, { rows: rows(4) }],
       skin
     )
+    // Step between the two fronts
+    onSide(k, p[0], p[1], (w) => elevation(k, [0, w], [-0.4, 8], [], skin))
     return true
   },
 } satisfies BuildingDetail

@@ -124,6 +124,9 @@ const model: BuildingDetail = {
       )
       slab(k, long / 2, lantern - 0.25, 8.4, 8.6, long + 0.4, 0.05, '#dcdedb')
       wall([long, 8.95], [0, 8.95], (w) => quad(k, -w / 2, w / 2, 6.2, 8.38, 0, 'metal:#c6c8c6'), 6.2)
+      // White brick carries the lantern beside the rooms and above the low entrance.
+      wall([4.3, 8.95], [0, 8.95], (w, base) => quad(k, -w / 2, w / 2, base, 6.2, 0, white))
+      wall([long, 8.95], [14.6, 8.95], (w) => quad(k, -w / 2, w / 2, 3, 6.2, 0, white), 3)
 
       // East end: slope of the slates over white brick, then the glazed end of the gallery.
       wall([long, 0], [long, lantern], (w, base) => {

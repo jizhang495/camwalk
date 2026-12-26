@@ -108,7 +108,7 @@ function gardenGable(k: Kit, base: number) {
   // Broad corner pilasters, capped by a small upper pier and lead.
   for (const s of sides) {
     const x = s * (half - 0.41)
-    k.box(x, (6.56 + base) / 2, 0.02, 0.82, 6.56 - base, 0.2, rubbed)
+    k.box(x, (6.56 + base) / 2, 0.02, 0.836, 6.56 - base, 0.2, rubbed)
     k.box(x, 0.36, 0.05, 0.92, 0.5, 0.24, rubbed)
     k.box(x, 6.63, 0.05, 0.98, 0.17, 0.36, carved)
     k.box(x, 6.74, 0.04, 1.02, 0.05, 0.42, lead)
@@ -608,7 +608,7 @@ const model: BuildingDetail = {
         ],
         tile
       )
-      k.box(mid, flat - 0.06, (front + back) / 2, x1 - x0, 0.1, front - back, leadFlat)
+      k.box(mid, flat - 0.06, (front + back) / 2, x1 - x0 - 0.04, 0.1, front - back, leadFlat)
       for (const [z, s] of [
         [front, 1],
         [back, -1],
@@ -677,7 +677,7 @@ const model: BuildingDetail = {
             ],
             tile
           )
-          const f: Vec2 = [x, tz - 0.39],
+          const f: Vec2 = [x, tz - 0.4],
             r: Vec2 = [x, reach(9.66) - 0.3]
           side(k, s > 0 ? f : r, s > 0 ? r : f, (d) => {
             k.box(0, (9.7 + base) / 2, -0.15, d, 9.7 - base, 0.3, red)
@@ -704,9 +704,23 @@ const model: BuildingDetail = {
           plane(k, [[e, eave, -0.34], peak, [ridge, top, end - 0.1], [e, eave, end - 0.1]], tile)
         }
         k.rod(...peak, ridge, top, end, 0.1, 'slate:#a86a52', 6)
+        // Brick end above the slope of the east range, seen from the north.
+        if (east)
+          plane(
+            k,
+            [
+              [b, eaves - 0.1, end],
+              [a, eaves - 0.1, end],
+              [a, eave, end],
+              [ridge, top - 0.02, end],
+              [b, eave, end],
+            ],
+            red
+          )
         // Inner wall towards the main range, standing proud of the recess.
         const inner = east ? a : b
-        const n: Vec2 = [inner, 0],
+        // Behind the edge of the shaped gable
+        const n: Vec2 = [inner, -0.38],
           m: Vec2 = [inner, end]
         wall(k, east ? m : n, east ? n : m, base, block, red)
         k.at(inner, 0, -0.45, 0, () => k.box(0, 6.63, 0, 0.36, 0.12, 0.94, carved))
@@ -850,8 +864,8 @@ function westWing(k: Kit, p: Vec2[], base: number, south: number) {
       tile
     )
   }
-  wall(k, [x, south], [-3.6, south], base, 8.36, red, undefined, 0.34)
-  wall(k, [-3.6, n], [x, n], base, 8.36, red, undefined, 0.34)
+  wall(k, [x + 0.35, south], [-3.88, south], base, 8.36, red, undefined, 0.34)
+  wall(k, [-3.6, n], [x + 0.35, n], base, 8.36, red, undefined, 0.34)
 
   // Lean-to in the corner. The low bay continues round to the gable.
   const low = 4.9

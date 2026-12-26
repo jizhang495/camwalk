@@ -130,6 +130,8 @@ function lowStrip(k: Kit) {
     solid(k, w, -0.3, 2.95, render)
     steel(k, 0, 1, 1.2, 1.5)
   })
+  // The other end meets the pavilion.
+  onWall(k, [11.49, 0], [join, -1.92], (w) => solid(k, w, -0.3, 2.95, render))
   k.box(0.35, 3.02, -1.15, 24.2, 0.18, 3.7, white)
   k.box(0.35, 3.13, -1.15, 24.3, 0.06, 3.8, 'metal:#8d9ba3')
   // The same height behind, along the north side

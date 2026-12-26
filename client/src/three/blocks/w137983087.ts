@@ -171,7 +171,7 @@ function shopfront(k: Kit, holes: Opening[], w: number, base: number, grade: (x:
     k.box(x, y + s * 0.29, 0.09, 4.3, 0.035, 0.03, '#f3f1ec')
     k.box(x + s * 2.24, y, 0.09, 0.035, 0.42, 0.03, '#f3f1ec')
   }
-  k.sign(x, y, 0.082, 4.3, 0.5, '20', '#e9e7e2', '#33363a', 0, { border: false, height: 0.34 })
+  k.sign(x, y, 0.09, 4.3, 0.5, '20', '#e9e7e2', '#33363a', 0, { border: false, height: 0.34 })
   // First-floor lights
   casement(k, first, 3, { bars: [2, 3], paint: '#e9e6da', curtain: '#bfb1ad' })
   for (const s of [-1, 1]) {

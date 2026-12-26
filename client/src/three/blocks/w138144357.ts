@@ -118,7 +118,7 @@ export default {
       elevation(k, [r, w], [-0.4, 3.3], [wide(1, [w - 3.2], 3)], outer)
       rect(k, l, r, 2.75, 3.3, 0, brick)
       rect(k, l, r, -0.4, 2.75, -1.9, 'glass:#3c4752')
-      for (const x of [l, l + (r - l) / 3, r - (r - l) / 3, r]) k.box(x, 1.3, -0.1, 0.2, 2.9, 0.2, cream)
+      for (const x of [l, l + (r - l) / 3, r - (r - l) / 3, r]) k.box(x, 1.3, -0.09, 0.2, 2.9, 0.2, cream)
       block(k, [l, r], [2.6, 2.8], [-1.9, 0.06], cream, 'fu')
       for (let i = 1; i < 8; i++)
         rect(k, l + ((r - l) * i) / 8 - 0.03, l + ((r - l) * i) / 8 + 0.03, 0, 2.75, -1.88, black)

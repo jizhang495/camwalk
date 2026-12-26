@@ -1097,7 +1097,8 @@ function gardenSide(k: Kit, level: number, p: Vec2[], back: Vec2) {
       const s = w / panes
       for (let i = 0; i < panes; i++) {
         if (solid.includes(i)) continue
-        lights(k, [i * s + 0.06, (i + 1) * s - 0.06, sill, soffit - 0.12], 2, {
+        // One centimetre more than the depth of the wall face, so that no frame ends in the plane of the next wall.
+        lights(k, [i * s + 0.07, (i + 1) * s - 0.07, sill, soffit - 0.12], 2, {
           bar: 0.06,
           frame: '#b9c1c3',
           transom: 0.55,

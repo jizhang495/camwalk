@@ -89,7 +89,11 @@ export const cloisterBack: [Vec2, Vec2] = [
 /** What stands on the ground, and the ways through the arches. The ceilings are listed below. */
 export const annsOpen: Record<string, { solid: Vec2[][]; ceilings: Vec2[][]; walks: Vec2[][] }> = {
   [eastId]: {
-    solid: [[arcadeBack[1], ...east.slice(1, 10), way.north[1], arcadeBack[0]]],
+    solid: [
+      [arcadeBack[1], ...east.slice(1, 10), way.north[1], arcadeBack[0]],
+      // The west wall of the passage between the two ranges.
+      [east[10], east[11], [-752.98, 233.7], [-752.94, 217.1]],
+    ],
     ceilings: [],
     walks: [
       [

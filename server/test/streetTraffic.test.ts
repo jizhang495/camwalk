@@ -132,7 +132,7 @@ test('U1 and following cars clear both shared junctions even after queuing', () 
   assert.ok(trips >= 22)
 })
 
-test('a quiet street allocates no traffic meshes, the whole fleet shares five batches', () => {
+test('a quiet street allocates no traffic meshes, the whole fleet shares six batches', () => {
   const fleet = vehicleFleet()
   fleet.begin()
   fleet.end()
@@ -141,15 +141,15 @@ test('a quiet street allocates no traffic meshes, the whole fleet shares five ba
   for (const v of trafficMotion().vehicles)
     fleet.add(v.kind, v.id, v.pos.x, v.pos.z, 0, v.at, false, true, true)
   fleet.end()
-  assert.equal(fleet.group.children.length, 5)
+  assert.equal(fleet.group.children.length, 6)
   assert.ok(fleet.group.visible)
   // Painted cars and untinted trim should take the same shader path.
   const meshes = fleet.group.children.filter((o) => o instanceof InstancedMesh)
-  assert.equal(meshes.length, 4)
+  assert.equal(meshes.length, 5)
   assert.equal(new Set(meshes.map((o) => o.material)).size, 1)
   for (const mesh of meshes) assert.ok(mesh.instanceColor)
   const plain = meshes.filter((m) => m.instanceColor!.array.every((value) => value === 1))
-  assert.equal(plain.length, 3)
+  assert.equal(plain.length, 4)
   assert.ok(plain.every((m) => m.instanceColor!.version === 0))
   fleet.begin()
   fleet.end()

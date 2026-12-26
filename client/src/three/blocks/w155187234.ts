@@ -79,6 +79,9 @@ function west(k: Kit) {
   }
   strip(14, 20.9, 3)
   strip(26.1, deep, 2)
+  // The walls of the former common room stand inside its slab.
+  face(k, 20.9, 21.45, -0.4, head, 0, brick)
+  face(k, 25.75, 26.1, -0.4, head, 0, brick)
   k.box(deep / 2, head + 0.06, -0.12, deep, 0.13, 0.36, concrete)
   // Brick apron, canted out at its foot. Its ends show at both corners.
   sheet(
@@ -176,7 +179,9 @@ function east(k: Kit, step: (x: number) => number) {
   k.box(10.1, y + 2.33, 0.08, 2.5, 0.13, 0.36, concrete)
   k.ball(10.1, y + 3.1, 0.16, 0.13, 0.13, 0.13, '#f1ecdc')
   k.box(10.1, y + 3.1, 0.03, 0.09, 0.09, 0.08, 'metal:#77736b')
-  const slots = [17.5, 14.8, 13.4, 12.2, 7.8, 4.4, 3.2, 1.7].map((d): Hole => [deep - d, 4.2, 0.42, roof - 4.2])
+  const slots = [17.5, 14.8, 13.4, 12.2, 7.8, 4.4, 3.2, 1.7].map(
+    (d): Hole => [deep - d, 4.2, 0.42, roof - 4.21]
+  )
   pierced(k, [from, deep], [3.2, roof], slots, brick)
   for (const slot of slots) {
     lining(k, slot, 0.3, brick)
@@ -307,17 +312,18 @@ function kite(k: Kit, step: (x: number, z: number) => number) {
   // North side, beside the lawn
   along(k, wall[1], porch, (w) => {
     const strip: Hole = [1, 1.75, w - 2.6, 0.55]
-    pierced(k, [0, w - 0.5], [-0.4, under], [strip], brick, -0.5)
+    // Meets the wall beside the main door in the corner
+    pierced(k, [0, w - 0.2], [-0.4, under], [strip], brick, -0.5)
     lining(k, strip, 0.12, brick, -0.5)
     light(k, strip, -0.62, { posts: [1.6, 3.3, 5], glass: glazing })
   })
   // Main door, brick panel, glazed lobby and the open west tip
   along(k, porch, tip, (w) => {
     const y = step(-10.6, -9.6),
-      door: Hole = [1.05, y, 2.1, under - y - 0.12]
-    face(k, 0.5, 1.05, -0.4, under, -0.5, brick)
+      door: Hole = [1.06, y, 2.08, under - y - 0.12]
+    face(k, 0.2, 1.05, -0.4, under, -0.5, brick)
     face(k, 1.05, 3.15, door[1] + door[3], under, -1.2, timber)
-    lining(k, [1.05, -0.4, 2.1, under + 0.4], 0.7, brick, -0.5)
+    lining(k, [1.05, -0.4, 2.1, under + 0.41], 0.7, brick, -0.5)
     doors(k, door, -1.2, timber, 'glass:#4b4440', true)
     face(k, 3.15, 9.3, -0.4, under, -0.5, brick)
     pier(9.7, -0.36)
@@ -351,8 +357,8 @@ function kite(k: Kit, step: (x: number, z: number) => number) {
     face(k, 1.2, 3.3, -0.1, 2.2, 0.03, 'glass:#4b4440')
   })
   along(k, heel, root, (w) => {
-    light(k, [0.8, -0.1, 4.4, under + 0.1], -0.5, {
-      posts: [1.5, 2.95],
+    light(k, [0, -0.1, 5.2, under + 0.1], -0.5, {
+      posts: [0.8, 2.3, 3.75],
       rails: [0.35],
       glass: glazing,
       frame: '#4a3024',
@@ -400,7 +406,7 @@ const model: BuildingDetail = {
       k.box(13.05, 7, -12.03, 7.3, 0.6, 0.06, brick)
       k.box(9.37, 7, -6.2, 0.06, 0.6, 11.7, brick)
       k.box(16.73, 7, -6.2, 0.06, 0.6, 11.7, brick)
-      for (const v of [-4, -6.4, -8.8]) k.box(27, roof + 0.2, v, 1.3, 0.4, 0.9, 'glass:#8b9a9c')
+      for (const v of [-4, -6.4, -8.8]) k.box(27, roof + 0.19, v, 1.3, 0.42, 0.9, 'glass:#8b9a9c')
       k.at(17.25, 0, -22, 0, () => lantern(k, roof))
       kite(k, ground)
     })

@@ -77,15 +77,13 @@ const model: BuildingDetail = {
       wall(k, [ql, qd], [0, 0], base, 2.6, brick)
       wall(k, [ql, qd], [0, 0], 2.6, eave, ochre)
       wall(k, [w, 0], [rl, rd], base, eave, ochre)
-      // Both slopes break at the knee, closed by a plastered gable at each end.
+      // Both slopes break at the knee, closed by a plastered gable at each end, out to the eaves.
       const shape = (x: number): Point[] => [
-        [x, eave - 0.05, back],
-        [x, eave - 0.05, 0],
-        [x, eave, 0],
+        [x, eave - 0.1, back - lip],
+        [x, eave - 0.1, lip],
         [x, knee, set],
         [x, ridge, mid],
         [x, knee, back - set],
-        [x, eave, back],
       ]
       facet(k, shape(0), ochre)
       facet(k, shape(w).reverse(), ochre)
@@ -130,6 +128,7 @@ const model: BuildingDetail = {
       k.rod(L, ridge + 0.02, mid, R, ridge + 0.02, mid, 0.09, verge, 6)
       for (const z of [set, back - set]) k.rod(L, knee + 0.01, z, R, knee + 0.01, z, 0.055, 'metal:#5d6063', 6)
       k.box(w / 2, eave - 0.1, 0.09, w, 0.17, 0.16, green)
+      k.box(w / 2, eave - 0.13, back - lip / 2, w, 0.05, lip, timber)
       k.rod(0, eave - 0.07, lip + 0.05, w, eave - 0.07, lip + 0.05, 0.058, iron, 6)
       k.rod(0, eave - 0.07, back - lip - 0.05, w, eave - 0.07, back - lip - 0.05, 0.058, iron, 6)
       stack(k, w - 1.1, mid - 0.1, 0.62, 1.15, 8.2, 10.1, 'brick:#a9a09c', 3)

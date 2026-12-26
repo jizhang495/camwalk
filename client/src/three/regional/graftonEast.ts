@@ -333,7 +333,7 @@ function squareTower(s: Site) {
         glass: 'glass:#93a3aa',
         deep: 0.05,
       })
-      for (const x of [0.15, w * 0.5, w - 0.15]) k.box(x, 14.55, 0.03, 0.26, 2.4, 0.12, '#cfd3d1')
+      for (const x of [0.16, w * 0.5, w - 0.16]) k.box(x, 14.55, 0.03, 0.26, 2.4, 0.12, '#cfd3d1')
       if (i > 1) return
       const g = paving(s, a, b, w / 2)
       bands(k, 0, w, g, 5)

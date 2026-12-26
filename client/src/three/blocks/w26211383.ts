@@ -151,7 +151,7 @@ const model: BuildingDetail = {
         // Southern range and the gallery to the north
         { at: [0, 2, 25.7, 11.7], top: 7.8, ghost: true },
         { at: [-14.5, 3.5, 0, 9], top: 8.2, ghost: true },
-        { at: [-1, -46, 7, -36], top: 7, ghost: true },
+        { at: [0.2, -40, 7, -36.05], top: 4.6, ghost: true },
       ],
       (wall, base) => {
         const { look, side, w, low, top } = wall

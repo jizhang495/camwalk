@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
-import { onSide } from '../regional/judgeParts'
+import { face, onSide } from '../regional/judgeParts'
 import {
   archDoor,
   chimney,
@@ -62,6 +62,54 @@ export default {
       ],
       roof,
     })
+    // The front is narrower than the back, so its walls rise a little more to meet the slopes.
+    onSide(k, a, p[1], (w) => {
+      face(
+        k,
+        [
+          [0, 5.1, 0],
+          [w / 2, 8.55, 0],
+          [0, 6.05, 0],
+        ],
+        brick
+      )
+      face(
+        k,
+        [
+          [w, 5.1, 0],
+          [w, 5.45, 0],
+          [w / 2, 8.55, 0],
+        ],
+        brick
+      )
+    })
+    onSide(k, p[6], p[7], (w) =>
+      face(
+        k,
+        [
+          [0, 5.1, 0],
+          [w / 2, 8.55, 0],
+          [0, 5.45, 0],
+        ],
+        brick
+      )
+    )
+    for (const [from, to, low, high] of [
+      [p[7], a, 5.1, 6.05],
+      [p[1], p[6], 5.45, 5.45],
+    ] as [Vec2, Vec2, number, number][])
+      onSide(k, from, to, (w) =>
+        face(
+          k,
+          [
+            [0, 5.05, 0],
+            [w, 5.05, 0],
+            [w, high, 0],
+            [0, low, 0],
+          ],
+          brick
+        )
+      )
     wing(k, site, {
       at: [p[0], a, step(p[8], p[9], 0.1), p[9]],
       eaves: 4.7,
@@ -69,7 +117,7 @@ export default {
       skin,
       sides: [
         { rows: [low([2.2]), high([2.2])] },
-        null,
+        4.6,
         {
           rows: [high([2])],
           paint: () => archDoor(k, 2, sill(k, 2, level), 1, 2.1, '#26372f'),

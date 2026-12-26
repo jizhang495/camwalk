@@ -61,7 +61,12 @@ function arch(k: Kit, z: number, s: number) {
 }
 /** Boarded gable below the edge of the vault. */
 function gable(k: Kit, base: number, trellis: boolean) {
-  const half: Vec2[] = [...skin, ...roof.slice(1)]
+  const [x0, y0] = skin[skin.length - 1],
+    [x1, y1] = roof[0],
+    [x2, y2] = roof[1]
+  // The roof line stands above the top of the slats, from where it runs on over the eaves.
+  const under = y1 + ((y2 - y1) * (x1 - x0)) / (x1 - x2)
+  const half: Vec2[] = [...skin, [x0, under], ...roof.slice(1)]
   const at = (x: number) => {
     const d = Math.abs(x)
     for (let i = 1; i < half.length; i++)
@@ -75,8 +80,18 @@ function gable(k: Kit, base: number, trellis: boolean) {
   const n = 31
   for (let i = 0; i < n; i++) {
     const [l, r] = [-9.3 + (18.6 * i) / n, -9.3 + (18.6 * (i + 1)) / n]
-    quad(k, [l, 0.45, 0], [r, 0.45, 0], [r, at(r) - 0.12, 0], [l, at(l) - 0.12, 0], cedar[i % 2])
+    // One panel ends right where the outline steps up from the slats to the roof.
+    quad(
+      k,
+      [l, 0.45, 0],
+      [r, 0.45, 0],
+      [r, at(r - 0.001) - 0.01, 0],
+      [l, at(l + 0.001) - 0.01, 0],
+      cedar[i % 2]
+    )
   }
+  k.tri([x0, y0, 0], [x1, y1, 0], [x0, under, 0], cedar[0])
+  k.tri([-x1, y1, 0], [-x0, y0, 0], [-x0, under, 0], cedar[0])
   // Louvred strip and door toward the right, a clear pane above
   screen(k, [6.1, 6.7], [0.1, 4.3], 0.03, {
     step: 0.6,
@@ -84,7 +99,7 @@ function gable(k: Kit, base: number, trellis: boolean) {
     frame: '#8f9594',
     glass: 'matte:#5f6564',
   })
-  k.box(7.4, 1.2, 0.03, 1.1, 2.3, 0.06, '#6f7675')
+  k.box(7.4, 1.2, 0.02, 1.1, 2.3, 0.08, '#6f7675')
   screen(k, [6.85, 7.75], [2.8, 3.9], 0.03, { step: 0.9, frame: '#d8dad6' })
   if (!trellis) return
   for (let i = 0; i < 9; i++) {
@@ -120,6 +135,8 @@ const model: BuildingDetail = {
         for (const s of [-1, 1]) {
           curve(k, roof, [back - 0.8, front + 0.8], s, () => metal)
           curve(k, skin, [back, front], s, (i) => cedar[i % 2])
+          // Soffit from the top of the slats out to the edge of the roof
+          curve(k, [skin[skin.length - 1], roof[0]], [back - 0.8, front + 0.8], s, () => cedar[0])
           // Standing seams, and the gaps between the slats
           for (let i = 1; i < 34; i++) {
             const z = back - 0.8 + ((front - back + 1.6) * i) / 34

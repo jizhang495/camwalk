@@ -1,8 +1,18 @@
 import type { Vec2 } from '../../geo'
-import { block, onSide, rect } from '../regional/judgeParts'
+import { block, face, onSide, rect } from '../regional/judgeParts'
 import { pitch } from '../regional/groveJudgeParts'
 import type { Kit } from '../kit'
-import { dark, felt, hallDoor, slate, volume, wing, type Light, type Skin } from '../regional/leysParts'
+import {
+  dark,
+  elevation,
+  felt,
+  hallDoor,
+  slate,
+  volume,
+  wing,
+  type Light,
+  type Skin,
+} from '../regional/leysParts'
 import type { P3 } from '../regional/placeParts'
 import { near } from './regionalDetails'
 import type { BuildingDetail } from './types'
@@ -65,7 +75,8 @@ export default {
     onSide(k, p[3], p[4], (w) => {
       clad(k, 0, w, under, top, 4)
       blades(k, w - 2.6, w - 0.1, 3.9, 7.7)
-      rect(k, 0.3, w - 0.3, 0, under - 0.1, -0.5, 'glass:#4b5864')
+      rect(k, 0, w - 0.3, 0, under - 0.1, -0.5, 'glass:#4b5864')
+      k.box(0.03, under / 2 - 0.2, -0.27, 0.06, under + 0.4, 0.54, brick)
       for (let i = 0; i <= 5; i++) k.box(0.3 + ((w - 0.6) * i) / 5, under / 2, -0.46, 0.1, under, 0.1, dark)
       rect(k, 0, w, -0.4, 0, -0.46, dark)
       k.at(2.2, 0, -0.5, 0, () => hallDoor(k, 0, 0.05, 1.9, 2.5, dark))
@@ -73,6 +84,7 @@ export default {
     onSide(k, p[5], p[6], (w) => {
       clad(k, 0, w, under, top, 7)
       rect(k, 0, w, -0.4, under, -0.3, brick)
+      k.box(w - 0.03, under / 2 - 0.2, -0.16, 0.06, under + 0.4, 0.32, brick)
     })
     const foyer: Vec2[] = [p[3], p[4], p[5], p[6]]
     pitch(
@@ -117,7 +129,7 @@ export default {
         { rows: [pane(1, 1.6, 3), pane(4.8, 1.6, 3)] },
       ],
       skin,
-      { parapet: 0 }
+      { parapet: 0.02 }
     )
     body.forEach((q, i) => {
       if (i === 2) return
@@ -145,6 +157,26 @@ export default {
       crown.map(([x, z]): P3 => [x, 12, z]),
       felt
     )
+    // The end of the hipped roof beside the old range
+    onSide(k, [123.3, 843.1], p[14], (w) =>
+      face(
+        k,
+        [
+          [0, eaves, 0],
+          [w, eaves, 0],
+          [w, 8.5, 0],
+          [0, 9.95, 0],
+        ],
+        brick
+      )
+    )
+    // Corner between the foyer and the old range
+    onSide(k, p[6], [147, 843.4], (w) => elevation(k, [0, w], [-0.4, top], [], skin))
+    pitch(
+      k,
+      [p[3], p[6], [147, 843.4], [144.3, 843.4]].map(([x, z]): P3 => [x, top - 0.04, z]),
+      felt
+    )
     // Old range whose ridge runs on into the Thomson Building
     wing(k, site, {
       at: [
@@ -156,7 +188,7 @@ export default {
       eaves: 11.6,
       ridge: 15.2,
       skin,
-      sides: [7.5, 7.5, 7.5, { rows: [pane(1, 1.6, 2), pane(4.8, 1.6, 2)] }],
+      sides: [7.5, {}, 5.6, { rows: [pane(1, 1.6, 2), pane(4.8, 1.6, 2)] }],
       roof: { finish: slate, cope: 'stone:#d9c4a4', over: 0.1 },
     })
     // Stage tower and the rooms beside it
@@ -168,6 +200,8 @@ export default {
       [11.3, 10, { rows: [pane(1.1, 1.6, 3), pane(4.8, 1.6, 3)] }, { rows: [pane(4.8, 1.6, 4)] }],
       skin
     )
+    // Below that, the tower stands clear of the rooms on the north.
+    onSide(k, p[8], p[9], (w) => elevation(k, [0, w], [-0.4, 10], [], skin))
     volume(
       k,
       site,

@@ -86,7 +86,7 @@ function pointed(
     k.box(x, (foot + apex) / 2, -deep + 0.043, 0.055, apex - foot, 0.046, '#3c2e22')
     k.box(x - 0.12, foot + 1.04, -deep + 0.079, 0.12, 0.18, 0.06, iron)
   } else {
-    k.box(x, foot - 0.058, 0.02, r * 2 + width * 2, 0.116, 0.18, worn)
+    k.box(x, foot - 0.05, 0.02, r * 2 + width * 2, 0.116, 0.18, worn)
     if (kind === 'slit')
       for (const u of [-0.3, 0.3]) k.box(x + u * r, spring - 0.14, -deep + 0.04, 0.027, 1.48, 0.03, iron)
   }

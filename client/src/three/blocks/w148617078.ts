@@ -38,7 +38,7 @@ function shaped(k: Kit, x: number, profile: Profile, depth: number) {
         [x - s * H, Y],
       ]
       if (H < 0.01) p.pop()
-      if (s > 0) fan(k, p, 0.02, brick)
+      if (s > 0) fan(k, p, 0.012, brick)
       else
         fan(
           k,
@@ -287,7 +287,7 @@ const model: BuildingDetail = {
       // Small shaped gable over the eaves, with its own roof.
       face(k, [8.24, -0.02], [0, -0.02], () => {
         const c = 3.1
-        k.box(c, eaves + 0.42, -0.14, 1.72, 0.9, 0.3, brick)
+        k.box(c, eaves + 0.42, -0.145, 1.72, 0.9, 0.3, brick)
         shaped(k, c, [[eaves + 0.85, 0.86], [8.15, 0.86], [8.2, 0.66], [8.62, 0.44], ...curve(8.68, 0.42)], 0.3)
         window(c, 7.2, 0.72, 0.95)
         k.at(c, 0, -1.4, 0, () => {
@@ -309,7 +309,7 @@ const model: BuildingDetail = {
                   ],
               tile
             )
-          for (const s of [-1, 1]) k.box(s * 0.82, 7.6, 0, 0.08, 0.8, 2.6, tile)
+          for (const s of [-1, 1]) k.box(s * 0.81, 7.6, 0, 0.08, 0.8, 2.6, tile)
         })
         // Roof light.
         k.at(1.35, 8.35, -1.72, 0, () =>

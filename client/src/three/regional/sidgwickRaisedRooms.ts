@@ -3,7 +3,7 @@ import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 import { cutWall, hole, lining, pane, quad, screen, type Point } from './sidgwickFronts'
 import { finish } from './sidgwickRaised'
-import { flight, heights, hexagon, rooms, type Room } from './sidgwickRaisedPlan'
+import { flight, heights, hexagon, rooms, wings, type Room } from './sidgwickRaisedPlan'
 
 // The rooms and the stair under the Raised Faculty Building, and the hexagonal hall
 // beside it. Walls reach up into the hollows of the soffit, which hides their tops.
@@ -141,10 +141,12 @@ export function reception(k: Kit) {
     bar = 'metal:#3a3f43'
   for (const side of ['front', 'right', 'back', 'left'] as const)
     against(k, rooms.reception, side, (w) => {
-      if (side === 'back') {
-        pane(k, 0, -0.05, 0, w, ceiling + 0.05, black)
-        return slabs(k, w)
-      }
+      // The black wall stands just before the ends of the glazed sides.
+      if (side === 'back')
+        return k.at(0, 0, 0.006, 0, () => {
+          pane(k, 0, -0.05, 0, w, ceiling + 0.05, black)
+          slabs(k, w)
+        })
       pane(k, 0, 2.5, -0.02, w, ceiling - 2.5, black)
       const n = Math.max(2, Math.round(w / 1.4)),
         o = hole(0, 0, w, 2.5)
@@ -239,5 +241,11 @@ export function hexagonalHall(k: Kit, foot: number) {
     k.tri(at(a), at(b), [middle[0], 13.35, middle[1]], 'metal:#8c9294')
   })
   const [a, b] = [ring.at(-1)!, ring[0]]
+  // The north wing ends a hand short of the hall. Stone closes the gap above the slab.
+  const { at, long } = wings.north
+  const gap = a[0] - at[0] - long
+  k.at(a[0], 0, a[1], Math.PI, () =>
+    pane(k, 0, heights.slabTop, 0, gap, heights.wallTop - heights.slabTop, stone)
+  )
   k.tri([a[0], eaves + 0.2, a[1]], [b[0], eaves + 0.2, b[1]], [middle[0], 13.35, middle[1]], 'metal:#8c9294')
 }

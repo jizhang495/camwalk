@@ -56,7 +56,8 @@ export const fennersFloors = new Map<Feature, OpenFloor>([
   [
     centre,
     {
-      solid: [[k[0], k[1], ...westWall, ...k.slice(6)], wing],
+      // The brick front of the hall stands half a metre outside the map.
+      solid: [[k[0], k[1], ...westWall, front(mouth[1], -0.55), front(40, -0.55), ...k.slice(7)], wing],
       walks: [path.slice(2), way('w1014426429')],
       ceilings: [],
     },

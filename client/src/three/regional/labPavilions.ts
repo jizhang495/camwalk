@@ -279,7 +279,9 @@ function range(k: Kit, w: number, groups: number[], wide = 5) {
       const half = wide / 2 - 0.2
       for (const s of [-1, 1]) pair(k, x + s * (half / 2 + 0.2), half, y, h, -0.22)
       k.cyl(x, y + h / 2, -0.06, 0.17, 0.17, h, stone, 10)
-      k.box(x, y - 0.09, 0.08, wide + 0.3, 0.18, 0.34, stone)
+      // Stone behind the column, between the two panes
+      face(k, x - 0.21, x + 0.21, y, y + h, -0.195, stone)
+      k.box(x, y - 0.082, 0.08, wide + 0.3, 0.18, 0.34, stone)
       from = to
     }
   })
@@ -533,7 +535,7 @@ function walls(k: Kit, which: keyof typeof shares) {
               sill: pale,
             })
             pair(k, 0, 2.2, y, h, -0.22)
-            k.box(0, y - 0.09, 0.08, 2.4, 0.18, 0.3, stone)
+            k.box(0, y - 0.082, 0.08, 2.4, 0.18, 0.3, stone)
           }
         else face(k, -w / 2, w / 2, low, parapet, 0, brick)
         courses(k, w)
@@ -793,13 +795,28 @@ function sangerRoofs(k: Kit) {
   sheet(
     k,
     [
-      [64.4, 12, -19.1],
-      [69.5, 12, -19.1],
-      [69.5, 12, -33.1],
-      [64.4, 12, -33.1],
+      [64.4, 12, -20.2],
+      [69.5, 12, -20.2],
+      [69.5, 12, -32],
+      [64.4, 12, -32],
     ],
     'matte:#6d706f'
   )
+  for (const v of [-20.2, -32]) k.box(66.95, 11.98, v, 5.1, 0.16, 0.3, dark)
+  // The eaves on this side reach far over the wall. Their soffit runs in to it.
+  const under = (u: number, v: number): P3 => [u, eaves - thick + pitch * (65.8 - u), v]
+  sheet(k, [under(60.15, -19.4), under(63.25, -19.4), under(63.25, -0.85), under(60.15, -0.85)], dark)
+  // Its grey walls reach up to it, above the eaves of the wings.
+  const foot = eaves - thick - 0.05
+  k.at(0, 0, -19.1 - setback, 0, () => {
+    face(k, 64.4, 69.5, foot, 11.99, 0, panel)
+    face(k, 68.25, 69.5, parapet, foot, 0, panel)
+  })
+  k.at(0, 0, setback - 33.1, Math.PI, () => {
+    face(k, -69.5, -64.4, foot, 11.99, 0, panel)
+    face(k, -69.5, -68.25, parapet, foot, 0, panel)
+  })
+  k.at(64.4, 0, 0, -Math.PI / 2, () => face(k, -33.1, -19.1, eaves, 11.99, 0, panel))
 }
 
 /** Paint one of the two buildings from the frame of its block. */

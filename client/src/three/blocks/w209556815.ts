@@ -63,6 +63,8 @@ export default {
   view: [-559.5, 719.4, -578.2, 718.6, 3],
   extra(k) {
     k.at(x, 0, z, Math.atan2(z - Z, X - x), () => {
+      // The edge board of the flat roof at the back runs on as far as the tiles.
+      k.box(-0.333, 2.81, -11.9, 0.35, 0.24, 1.3, white)
       gable(k, 0.04, 3.86, 3.02, 5.33, 0.04)
       gable(k, 15.24, 19.26, 3.02, 5.33, 0.04)
       gable(k, 7.25, 9.95, 3.75, 5.45, -1.36)

@@ -12,7 +12,7 @@ import type { BuildingDetail } from './types'
 const model: BuildingDetail = {
   id: 'w731796259',
   name: '50/60 Station Road',
-  view: [1216, 1046.4, 1222.2, 1067.4, 12],
+  view: [1216, 1046.4, 1222.8, 1069.5, 12],
   wall: 'matte:#e6dbc7',
   eaves: 29.8,
   roofRise: 0,

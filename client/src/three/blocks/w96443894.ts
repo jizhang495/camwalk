@@ -54,7 +54,7 @@ function front(k: Kit) {
       const y = storeys[f] + 0.95
       ribbon(k, [0.25, w - 0.25], [y, y + 1.75], {
         panes: bays * 2,
-        spandrel: f ? [y - 0.8, sage] : undefined,
+        spandrel: f ? [y - 1.6, sage] : undefined,
         n: f * 7,
         transom: 0.34,
       })
@@ -62,14 +62,14 @@ function front(k: Kit) {
     }
     // The top storey stands back behind the columns.
     const [y, back] = [storeys[3], 1.5]
-    k.box(w / 2, y + 0.45, -0.02, w - 0.5, 0.95, 0.06, '#c9ccc6')
+    k.box(w / 2, y + 0.15, -0.02, w - 0.5, 1.55, 0.06, '#c9ccc6')
     sheet(k, 0.25, w - 0.25, y, y + 1, -back, white)
     sheet(k, 0.25, w - 0.25, y + 1, main - 0.4, -back, white)
     for (let i = 0; i < bays; i++)
       sheet(k, 0.3 + i * each, 0.25 + (i + 1) * each - 0.05, y + 1.05, main - 0.5, 0.02 - back, glassOf(i))
     k.tri([0.25, y + 0.1, 0], [w - 0.25, y + 0.1, 0], [w - 0.25, y + 0.1, -back], felt)
     k.tri([0.25, y + 0.1, 0], [w - 0.25, y + 0.1, -back], [0.25, y + 0.1, -back], felt)
-    k.box(w / 2, main - 0.2, -0.7, w, 0.42, 1.7, white)
+    k.box(w / 2, main - 0.2, -0.7, w + 0.024, 0.42, 1.7, white)
     for (let i = 0; i <= bays; i++)
       k.box(0.25 + i * each, (main - 0.4 + foot) / 2, 0.09, 0.16, main - 0.4 - foot, 0.16, white)
   })
@@ -91,7 +91,7 @@ function front(k: Kit) {
   roof(k, [u, U], [0, V], main - 0.05)
   // Stair and lift tower behind the link. The aerials on it are left out.
   tower(k, u + 2.4, -V + 2.6, 4.6, 5, [main - 0.1, main + 2.1], buff, white)
-  k.box(27, main + 0.65, -7.4, 7, 1.4, 3, 'metal:#a3a6a7')
+  k.box(27, main + 0.625, -7.4, 7, 1.45, 3, 'metal:#a3a6a7')
 }
 
 function link(k: Kit) {
@@ -112,7 +112,7 @@ function link(k: Kit) {
       sheet(k, x, X, 1.9, 5.92, 0.025, 'glass:#4a545b')
       sheet(k, x, X, foot + 0.2, 1.8, 0.025, 'glass:#2f3a49')
     }
-    k.box(w / 2, side - 0.22, -0.06, w, 0.46, 0.22, white)
+    k.box(w / 2 - 0.006, side - 0.22, -0.06, w - 0.012, 0.46, 0.22, white)
   })
   roof(k, [u, U], [v, 59], side - 0.1)
   // The lobby below fills the mapped corner in front of the link.
@@ -141,7 +141,9 @@ function wing(k: Kit) {
     k.box(w / 2, side - 0.2, -0.06, w, 0.42, 0.22, white)
   })
   const rest: [Vec2, Vec2, number][] = [
-    [[8.5, 59], [-2.2, 59], side],
+    [[9.6, 59], [-2.2, 59], side],
+    [[8.5, 60.9], [8.5, 59], rear],
+    [[18.9, 58.9], [18.9, 60.9], rear],
     [[18.9, 60.9], [8.5, 60.9], rear],
     [[25, 58.9], [18.9, 58.9], rear],
     [[25, 81], [25, 58.9], rear],

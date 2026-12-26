@@ -293,10 +293,10 @@ function ground(k: Kit) {
       k.box(
         x + s * (0.17 + i * 0.32),
         (terrace - i * 0.18 + foot) / 2,
-        1.55,
+        1.545,
         0.34,
         terrace - i * 0.18 - foot,
-        1.5,
+        1.51,
         'stone:#c9c1b0'
       )
     const cheek: Vec2[] = [

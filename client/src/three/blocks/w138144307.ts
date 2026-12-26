@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
+import { pitch } from '../regional/groveJudgeParts'
 import { onSide, rect, ring } from '../regional/judgeParts'
 import {
   archDoor,
@@ -113,9 +114,20 @@ export default {
       eaves,
       ridge,
       skin,
-      sides: [null, 6, null, 0],
+      sides: [null, {}, null, 0],
       roof,
     })
+    // The north slope goes on to the end wall, which stands askew.
+    pitch(
+      k,
+      [
+        [276.1, eaves - 0.02, 793.6],
+        [275.85, ridge - 0.03, 799.85],
+        [275.3, ridge - 0.03, 799.9],
+        [274.9, eaves - 0.02, 793.7],
+      ],
+      tile
+    )
     // The west bay is a little narrower.
     wing(k, site, {
       at: [p[0], p[1], nw, p[11]],
@@ -149,7 +161,7 @@ export default {
       ridge,
       skin,
       sides: [
-        8,
+        {},
         {
           tall: { y: 3.7, h: 7.1, w: 3.5, at: 1, lights: 5, rise: 2.6, rails: [0.34], depth: 0.3 },
           paint(w) {

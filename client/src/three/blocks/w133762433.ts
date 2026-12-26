@@ -81,6 +81,8 @@ const model: BuildingDetail = {
         sash(k, at(2) + 1.75, 1.1, 0.75, 1.5, small)
         dormer(k, w / 2, -0.7, eaves + 0.65, 3.3, 1.55, 2.4, { roof: leadwork, gable: true, bars: 5 })
         for (const x of [7.6, 19]) k.at(x, 0, -d / 2, 0, () => stack(k, 0, 0, ridge - 0.5, 12.3, brown, 3))
+        // Return of the wing, which is a little deeper
+        k.at(0, 0, -d, Math.PI / 2, () => quad(k, 0, 11.5 - d, low, 3.6, 0, brown))
         // South end
         k.at(w, 0, 0, Math.PI / 2, () => {
           rows(k, 1, d - 1, 3, [lower, upper], 1.05, small)

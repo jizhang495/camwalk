@@ -161,6 +161,7 @@ function westFront(k: Kit) {
     taper(k, at, [12.9, 13.2], [1.12, 1.12], mould)
     taper(k, at, [13.2, 15.3], [0.68, 0.68], dark)
     sidesOf(k, at, 1, [0, 1, 2, 3, 4, 5, 6, 7], () => k.box(-0.38, 14.25, -0.08, 0.17, 2.1, 0.17, stone))
+    taper(k, at, [15.12, 15.3], [0.66, 1.15], mould)
     taper(k, at, [15.3, 15.6], [1.15, 1.15], mould)
     taper(k, at, [15.6, 18.3], [1.08, 0.04], mould)
     west(k, 0.05, () => cross(k, -v, 18.2, 0, 0.8))
@@ -195,6 +196,13 @@ function westFront(k: Kit) {
   // Low chapel in the corner behind it
   part(k, { at: [ante.to, 12.5, 0.6, 4.7], foot, top: 5.6, wall: stone, roof: false, left: false, back: false })
   tileSlope(k, [12.6, 5.6, -0.5], [12.6, 5.6, -4.7], [ante.to, 9, -4.7], [ante.to, 9, -0.5], tile)
+  const cheek: Pt[] = [
+    [ante.to, 5.5],
+    [12.58, 5.5],
+    [12.58, 5.6],
+    [ante.to, 8.98],
+  ]
+  south(k, 0.6, () => plate(k, cheek, [], 0, stone))
 }
 
 function naveSides(k: Kit) {
@@ -203,12 +211,13 @@ function naveSides(k: Kit) {
   const { half, eaves } = nave
   const sides = [
     { turn: south, s: 1, wall: mid - half, outer: 4.6, from: 12.5, low: 7.2, apex: 6.1 },
-    { turn: north, s: -1, wall: mid + half, outer: 22.3, from: 11.6, low: 5.7, apex: 5.1 },
+    { turn: north, s: -1, wall: mid + half, outer: 22.3, from: 10.7, low: 5.7, apex: 5.1 },
   ]
   for (const { turn, s, wall: v, outer, from, low, apex } of sides) {
     const span = (a: number, b: number): Vec2 => (s > 0 ? [a, b] : [-b, -a])
     turn(k, v, () => {
-      const [a, b] = span(nave.from, nave.to)
+      // The wall runs on to the transept.
+      const [a, b] = span(nave.from, cross0.x - cross0.half + 0.05)
       wall(
         k,
         slab(a, b, low + 1, eaves),

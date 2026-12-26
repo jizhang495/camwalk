@@ -137,7 +137,7 @@ export function undercroft(k: Kit, w: number, { from, to, bays, depth, floor, tr
     long = r - l
   k.at(0, 0, -depth, 0, () => {
     const white = bank ? '#e4e3dc' : 'matte:#4a565d'
-    panel(k, x, (floor + top) / 2, 0, long, top - floor, bank ? glass : dark)
+    panel(k, x, (floor + top) / 2, -0.01, long, top - floor, bank ? glass : dark)
     k.box(x, floor + 0.17, 0.03, long, 0.34, 0.06, white)
     // A red strip runs behind the glass, just above the sill.
     k.box(x, floor + 0.5, 0.008, long - 0.1, bank ? 0.2 : 0.34, 0.012, 'matte:#a8322e')

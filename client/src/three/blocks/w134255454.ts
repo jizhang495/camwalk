@@ -151,6 +151,12 @@ const model: BuildingDetail = {
       const foot = (x: number): Point => [x, eaves + 0.02, -deep - 0.02]
       lay(foot(mid - 3.2), [mid, top, -deep - 0.02], [mid, top, -half])
       lay(foot(mid + 3.2), [mid, top, -half], [mid, top, -deep - 0.02])
+      // Its end shows where it stands higher than the roof next door.
+      face(k, [foot(mid + 3.2), foot(mid - 3.2), [mid, top, -deep - 0.02]], coat('gault:#a39678'), [
+        [0, eaves],
+        [6.4, eaves],
+        [3.2, top],
+      ])
       for (const [p, q] of [
         [SW, SE],
         [SE, NE],

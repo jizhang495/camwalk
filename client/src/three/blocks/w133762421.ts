@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import { along, foot, groundAt, lead } from '../regional/burrellsParts'
 import { red, rows, sash, stack, tile, white } from '../regional/burrellsVillas'
-import { pitched } from '../regional/placeParts'
+import { pitched, sheet } from '../regional/placeParts'
 import { level, quad } from '../regional/wychfieldParts'
 import type { BuildingDetail } from './types'
 
@@ -107,6 +107,17 @@ const model: BuildingDetail = {
       roof(10.2, -9.3, 0, 10.4, 3.95, 9.7)
       roof(11.2, -12, across, 4.1, 3.4, 9.5)
       roof(8, -4.1, 0.78, 5.6, 4.2, 10)
+      // Boards under its eaves, where the wall in the angle stands further back
+      sheet(
+        k,
+        [
+          [13.5, 5.93, -5.1],
+          [15.05, 5.93, -5.16],
+          [12.49, 5.93, -2.6],
+          [11.8, 5.93, -3.3],
+        ],
+        white
+      )
       roof(10.2, -2.2, 0.78 - across, 3, 1.95, 8.4)
       roof(0.3, -3, 0, 2.6, 2.6, 8.4)
       for (const [x, z, y] of [

@@ -474,6 +474,14 @@ const model: BuildingDetail = {
       wings.forEach((g) => wingRoof(k, g))
       framedGable(k, wings[0], wings[0].l + 0.05, wings[0].r - 0.55)
       framedGable(k, wings[2], wings[2].l, 34.95)
+      // Brick corner between the last window and the side wall
+      const { r: edge } = wings[0],
+        side = edge - 0.55
+      const corner: Vec2[] = [
+        [0, under(wings[0], side) - 0.16],
+        [0.55, under(wings[0], edge) - 0.16],
+      ]
+      wall(k, at(side, 0), at(edge, 0), corner, look, { base: parapet - 0.02 })
       glazedGable(k, wings[1])
       backs(k, foot)
       balcony(k, grade)
@@ -490,7 +498,9 @@ const model: BuildingDetail = {
         k.box(...P(32.6 + i * 0.25, 1.5 + (i - 2) * 0.1, 8.9), 0.02, 0.02, 0.55, '#9a9ea0', 0, 0.4)
       if (k.scope !== 'district') return
       // Fence between the shed and the brick wall, and the tarmac in front.
-      on(k, at(4, queensPlan.fence), at(front[0], queensPlan.fence), (w) => boarding(k, 0, w, foot, grade(5, 1.7) + 1.8, 0, '#7a5c43', 0.16))
+      on(k, at(4, queensPlan.fence), at(front[0], queensPlan.fence), (w) =>
+        boarding(k, 0, w, foot, grade(5, 1.7) + 1.8, 0, '#7a5c43', 0.16)
+      )
       yard(k, slip, [
         [-9, -1],
         [0, 0],

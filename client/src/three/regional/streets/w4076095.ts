@@ -90,7 +90,7 @@ export default {
           { edge: 6, deep: 8.6, roof: 'gable', eaves: 6.1, ridge: 8.8 },
           { edge: 3, deep: 11.7, roof: 'gable', eaves: 5.4, ridge: 8.6 },
           { edge: 1, deep: 8, roof: 'gable', eaves: 3, ridge: 4.7 },
-          { edge: 11, deep: 8.6, more: [0.3, 0.3], roof: 'gable', eaves: 3, ridge: 4.6 },
+          { edge: 11, deep: 10.2, more: [0.3, 0.3], roof: 'gable', eaves: 3, ridge: 4.6 },
         ],
         walls: {
           6: ['wwwww', 'wwwww'],

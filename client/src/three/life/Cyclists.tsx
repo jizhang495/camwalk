@@ -7,6 +7,7 @@ import { StreetFrustum } from '../streetFrustum'
 import { StreetConditions, type Conditions } from './conditions'
 import { cycleTraffic } from './cycleRoutes'
 import type { StreetObserver } from './streetObserver'
+import { districtStreets } from './trafficNetwork'
 import { reportStreetSound } from './sources'
 
 // Local +X points along the bicycle, +Z to its right. The spoke reflector
@@ -34,7 +35,9 @@ function wheel() {
 export function bicycles() {
   const traffic = cycleTraffic()
   for (const path of traffic) path.bounds.expandByScalar(streetViewDistance)
-  const capacity = traffic.reduce((n, p) => n + p.riders.length, 0)
+  // Riders in the traffic of the main roads share the batches.
+  const onRoads = 40
+  const capacity = onRoads + traffic.reduce((n, p) => n + p.riders.length, 0)
   const group = new T.Group()
   const view = new StreetFrustum()
   const bounds = new T.Sphere(new T.Vector3(), 2.3)
@@ -89,7 +92,11 @@ export function bicycles() {
   const colours = [0x763a32, 0x175f65, 0xc39239, 0x294064, 0xa4462c, 0x445139, 0x474056]
   const faces = [0xe0b192, 0x86543d, 0xc9845d, 0xf1c8ac, 0xae7250]
   const trousers = [0x313644, 0x565152, 0x395065]
-  function draw(r: (typeof traffic)[number]['riders'][number], night: boolean, rain: boolean) {
+  type Rider = Pick<
+    (typeof traffic)[number]['riders'][number],
+    'id' | 'rear' | 'front' | 'pos' | 'speed' | 'crank' | 'rolled'
+  >
+  function draw(r: Rider, night: boolean, rain: boolean) {
     const { id, rear, front, pos, speed, crank } = r
     const dx = front.x - rear.x,
       dz = front.z - rear.z
@@ -196,25 +203,29 @@ export function bicycles() {
     seconds: number,
     camera: T.Camera,
     { night, rain }: Conditions,
-    walker: StreetObserver = camera.position
+    walker: StreetObserver = camera.position,
+    others: readonly (Rider & { kind: string })[] = []
   ) {
     const eye = camera.position
     view.update(camera)
     for (const mesh of batches) mesh.count = 0
+    const show = (rider: Rider) => {
+      const distance = rider.pos.distanceToSquared(eye)
+      if (distance > streetViewDistance ** 2) return false
+      if ((rider.pos.x - walker.x) ** 2 + (rider.pos.z - walker.z) ** 2 < 20 ** 2 && rider.speed > 0.2)
+        reportStreetSound('cycle', rider.pos.x, rider.pos.z, rider.speed)
+      bounds.center.copy(rider.pos)
+      if (distance > 65 ** 2 && !view.intersectsSphere(bounds)) return false
+      draw(rider, night, rain)
+      return true
+    }
     for (const path of traffic) {
       if (!path.bounds.containsPoint(eye)) continue
       path.advance(Math.min(0.12, seconds), walker, rain, night)
-      for (const rider of path.riders) {
-        if (!rider.visible) continue
-        const distance = rider.pos.distanceToSquared(eye)
-        if (distance > streetViewDistance ** 2) continue
-        if ((rider.pos.x - walker.x) ** 2 + (rider.pos.z - walker.z) ** 2 < 20 ** 2 && rider.speed > 0.2)
-          reportStreetSound('cycle', rider.pos.x, rider.pos.z, rider.speed)
-        bounds.center.copy(rider.pos)
-        if (distance > 65 ** 2 && !view.intersectsSphere(bounds)) continue
-        draw(rider, night, rain)
-      }
+      for (const rider of path.riders) if (rider.visible) show(rider)
     }
+    let room = onRoads
+    for (const rider of others) if (rider.kind === 'cycle' && show(rider) && !--room) break
     group.visible = tyres.count > 0
     if (!group.visible) return
     for (const mesh of batches) {
@@ -243,6 +254,8 @@ export function Cyclists(conditions: Conditions) {
   const bikes = useMemo(bicycles, [])
   const { listener } = useContext(StreetConditions)
   useEffect(() => bikes.dispose, [bikes])
-  useFrame(({ camera }, dt) => bikes.update(dt, camera, conditions, listener?.current ?? camera.position))
+  useFrame(({ camera }, dt) =>
+    bikes.update(dt, camera, conditions, listener?.current ?? camera.position, districtStreets()?.near)
+  )
   return <primitive object={bikes.group} />
 }

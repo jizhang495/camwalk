@@ -109,6 +109,8 @@ function courtFace(k: Kit, w: number, centre: number, open: 'left' | 'right', na
   const deep = -0.95
   flight(k, centre, 1, w - centre, open === 'right')
   flight(k, centre, -1, centre, open === 'left')
+  // Return of the wall at the inner corner, where the upper storeys stand back
+  cheek(k, open === 'left' ? w : 0, sills[0], top, 0, set, brick, open === 'left' ? -1 : 1)
   const [l, r] = [centre - slot, centre + slot]
   const [mid, head] = [5.2, sills[2] + tall]
   for (const [y, Y] of [

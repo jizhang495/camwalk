@@ -336,6 +336,8 @@ function square(k: Kit, w: number) {
     const x = 3.8 + i * step
     k.box(x, 9, -0.276, 0.78, 18.18, 0.697, stone)
     k.box(x, 9, 0.078, 0.055, 18.18, 0.025, frame)
+    // The back wall of the arcade runs on to the north side beyond the last shop.
+    if (i === 8) k.box(w - 1.31, 3.49, -3.106, 1.42, 7.06, 0.183, stone)
     if (i === 8) break
     office(k, x + step / 2, step - 0.76)
     shop(k, x + step / 2, step, i)

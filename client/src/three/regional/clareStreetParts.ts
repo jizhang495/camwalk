@@ -38,6 +38,7 @@ export function officePorch(k: Kit, site: Feature, edge: number, x: number, labe
       height: 0.72,
       border: false,
     })
-    k.box(x, ground + 0.02, out / 2 + 0.2, 2 * half, 0.08, out + 0.4, 'flags:#a9a59b')
+    // Slightly above the step of the house and wider than the cheeks
+    k.box(x, ground + 0.05, out / 2 + 0.2, 2 * half + 0.02, 0.08, out + 0.4, 'flags:#a9a59b')
   })
 }

@@ -320,9 +320,9 @@ function board(bed: Bed) {
     bar(k, m, (y0 + y1) / 2, 0.06, w, y1 - y0, 0.035, navy)
     const style = { font: 'Arial,sans-serif', weight: 400, height: 0.78, border: false, pixelsPerMetre: 420 }
     // The whole face uses the sign finish, so the lines of text leave no patch.
-    k.sign(m, (y0 + y1) / 2, 0.0795, w, y1 - y0, '', navy, navy, 0, { ...style, pixelsPerMetre: 100 })
-    k.sign(m, 3.08, 0.082, 0.76, 0.15, 'Seventh-day', navy, '#f1f3f5', 0, style)
-    k.sign(m, 2.92, 0.082, 0.92, 0.15, 'Adventist Church', navy, '#f1f3f5', 0, style)
+    k.sign(m, (y0 + y1) / 2, 0.0845, w, y1 - y0, '', navy, navy, 0, { ...style, pixelsPerMetre: 100 })
+    k.sign(m, 3.08, 0.088, 0.76, 0.15, 'Seventh-day', navy, '#f1f3f5', 0, style)
+    k.sign(m, 2.92, 0.088, 0.92, 0.15, 'Adventist Church', navy, '#f1f3f5', 0, style)
   })
 }
 

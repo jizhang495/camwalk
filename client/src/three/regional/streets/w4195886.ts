@@ -60,8 +60,9 @@ export default {
           { at: [0, 5.95, 0, 12.9], ridge: 8.7 },
           { at: [9.1, 14.25, 0, 12.9], ridge: 8.7 },
           { at: [-0.1, 14.3, 1.1, 12.9], ridge: 9.4 },
-          { at: [14.2, 21.3, -1.25, 12.9], eaves: 5.6, ridge: 7.6 },
-          { at: [21.2, 26.6, 0, 16.2], roof: 'flat', eaves: 3.4, parapet: 0.3 },
+          { at: [14, 21.3, -1.25, 12.9], eaves: 5.6, ridge: 7.6 },
+          // The low flat part reaches behind the wing, to the mapped corner.
+          { at: [20, 26.6, 0, 16.4], roof: 'flat', eaves: 3.4, parapet: 0.3 },
         ],
         walls: {
           3: ['ww', 'ww'],

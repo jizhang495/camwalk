@@ -104,8 +104,8 @@ const model: BuildingDetail = {
           deep = jetty.end - jetty.shop + 0.05
         k.box(5.175, head + 0.15, -0.03, 1.85, 0.3, 0.26, 'enamel:#25282a')
         for (const [x, face] of [
-          [4.25, 1],
-          [6.1, -1],
+          [4.26, 1],
+          [6.09, -1],
         ])
           k.at(x, 0, -deep / 2, (face * Math.PI) / 2, () =>
             plate(k, rect(-deep / 2, base, deep / 2, head), [], 'stock:#a08065')

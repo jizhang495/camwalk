@@ -98,10 +98,10 @@ function dress(
   else if (typeof look === 'number') sashWindow(k, x, sill + h / 2, -depth, w, h, look, frame)
   else lattice(k, o, look[0], look[1], frame)
   if (ledge && thin) {
-    const [l, r, y] = [x - w / 2 - 0.1, x + w / 2 + 0.1, sill]
+    const [l, r, y] = [x - w / 2 - 0.1, x + w / 2 + 0.1, sill + 0.008]
     quad(k, [l, y - 0.12, 0.12], [r, y - 0.12, 0.12], [r, y, 0.12], [l, y, 0.12], ledge)
     quad(k, [l, y, 0.12], [r, y, 0.12], [r, y, -depth], [l, y, -depth], ledge)
-  } else if (ledge) k.box(x, sill - 0.05, 0.05, w + 0.2, 0.1, 0.16, ledge)
+  } else if (ledge) k.box(x, sill - 0.042, 0.05, w + 0.2, 0.1, 0.16, ledge)
   if (over === 'flat') k.box(x, head + 0.11, 0.012, w + 0.3, 0.24, 0.05, tint)
   if (over === 'splay' || over === 'key') splay(k, x, head, w, 0.27, tint)
   if (over === 'key') k.box(x, head + 0.17, 0.03, 0.2, 0.38, 0.06, tint)

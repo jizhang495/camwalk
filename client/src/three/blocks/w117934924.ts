@@ -57,6 +57,10 @@ export default {
         if (i > 0) k.cyl(x, 4.69, 0.16, 0.05, 0.05, 9.31, 'metal:#373430', 6)
       }
     })
+    // The high wall turns back beside the roof of the lower rooms at the north end.
+    along(k, [-780.1, -154.66], [-779.43, -157.12], (w) =>
+      k.box(w / 2, 7.74, -0.05, w, 3.28, 0.1, 'stock:#fcffe7')
+    )
     // Long clerestory over the unbroken wall of the 1866 court.
     for (const i of [3, 10, 12])
       along(k, p[i], p[i + 1], (w) => {

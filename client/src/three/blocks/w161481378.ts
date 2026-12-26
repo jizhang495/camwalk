@@ -308,7 +308,7 @@ const model: BuildingDetail = {
       wall([1.15, front], [1.15, 6], (w) => quad(k, -w / 2, w / 2, 11.7, 11.9, 0, brick), 11.7)
       wall([1.15, 6], [1.15, back], (w, base) => {
         quad(k, -w / 2, w / 2, base, top(1.15), 0, brick)
-        k.box(0.2, 1.1, 0.03, 1, 2.1, 0.06, board)
+        k.box(0.2, 1.1, 0.035, 1, 2.1, 0.05, board)
       })
       const cap: [number, number, number] = [-0.77, 13, -3.5]
       const eaves = tower.map(([u, d]): [number, number, number] => [

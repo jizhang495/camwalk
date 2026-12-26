@@ -310,8 +310,8 @@ function quoins(k: Kit, x: number, side: number) {
   // A single spine runs up each corner. Only the longer courses extend
   // into the surrounding gault. Their world-space joints stay aligned.
   const step = 0.239
-  panel(k, x + side * 0.077, 12.5 * step + 0.111, 0.022, 0.198, 26 * step, red)
-  for (let i = 0; i < 26; i += 2) panel(k, x + side * 0.246, i * step + 0.111, 0.022, 0.14, step, red)
+  panel(k, x + side * 0.077, 12.5 * step + 0.111, 0.03, 0.198, 26 * step, red)
+  for (let i = 0; i < 26; i += 2) panel(k, x + side * 0.246, i * step + 0.111, 0.03, 0.14, step, red)
 }
 
 function mainFront(k: Kit, w: number, h: number) {

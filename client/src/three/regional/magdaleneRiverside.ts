@@ -42,7 +42,7 @@ export function riverFacing(k: Kit, level: number) {
         foot = water - 0.3
       k.at((p[0] + q[0]) / 2, 0, (p[1] + q[1]) / 2, yaw, () => {
         k.box(0, (top + foot) / 2 - 0.05, -0.1, d + 0.04, top - foot - 0.1, 0.36, facing)
-        k.box(0, water + 0.05, -0.09, d + 0.05, 0.36, 0.38, wet)
+        k.box(0, water + 0.05, -0.084, d + 0.05, 0.36, 0.384, wet)
         k.box(0, top - 0.09, -0.1, d + 0.06, 0.06, 0.42, facing, 0, 0, lean)
         k.box(0, top - 0.02, -0.1, d + 0.07, 0.11, 0.48, capping, 0, 0, lean)
         // Round tie plates and weep holes, one of each to a length.

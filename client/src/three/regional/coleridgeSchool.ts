@@ -138,7 +138,7 @@ export function paintGroup(k: Kit, g: Group, seed = 0) {
   const w = groupWidth(g),
     { at: x, low, top, lights, rows } = g
   const wide = lights.length > 1 ? 0.27 : 0.24
-  k.box(x, top + 0.14, -0.05, w + 2 * wide, 0.28, 0.136, white)
+  k.box(x, top + 0.135, -0.05, w + 2 * wide, 0.29, 0.136, white)
   k.box(x, low - 0.052, -0.012, w + 0.2, 0.104, 0.18, white)
   let left = x - w / 2
   lights.forEach(([wide, cols], i) => {

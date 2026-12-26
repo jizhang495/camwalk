@@ -40,7 +40,7 @@ const block: BuildingDetail = {
           0.38,
           '#b8b0a2'
         )
-      k.box(w / 2, (foot + step) / 2, back / 2 - 0.08, w - 0.02, step - foot, -back - 0.1, '#b8b0a2')
+      k.box(w / 2, (foot + step) / 2, back / 2 - 0.065, w - 0.02, step - foot, -back - 0.13, '#b8b0a2')
       const doors = [4.9, 10, 15.1]
       wall(k, [0.4, back], [w - 0.4, back], [step, 3.4], brick, {
         holes: [

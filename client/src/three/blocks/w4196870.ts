@@ -182,7 +182,7 @@ function lanes(k: Kit, w: number) {
     panel(k, x, 2.463, 0.527, 0.476, 0.116, '#f6f4ee')
     panel(k, x, 1.141, 0.021, span, 2.298, '#1f282b')
     panel(k, x, 1.973, 0.037, span, 0.51, '#373f42')
-    shelf(k, x, 2.19, span, 0.02, 0.459, '#3b4649')
+    shelf(k, x, 2.18, span, 0.02, 0.459, '#3b4649')
     panel(k, x, 1.72, 0.028, span, 0.119, '#313b3d')
     for (const s of [-1, 1]) {
       panel(k, x + s * 1.166, 0.873, 0.031, 0.146, 1.588, '#33393b')

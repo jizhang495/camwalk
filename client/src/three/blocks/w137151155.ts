@@ -112,7 +112,11 @@ const block: BuildingDetail = {
         })
       }
       plain(r[7], r[8], eaves)
-      plain(r[8], r[0], eaves)
+      // The higher wall of the next house stands on this line, so this one keeps just inside it.
+      const reach = Math.hypot(r[0][0] - r[8][0], r[0][1] - r[8][1]),
+        [du, dv] = [0, 1].map((i) => (0.012 * (r[0][i] - r[8][i])) / reach),
+        inside = ([u, v]: Vec2): Vec2 => [u + dv, v - du]
+      plain(inside(r[8]), inside(r[0]), eaves)
       plain(r[0], r[1], eaves)
       plain(r[1], r[2], eaves)
       plain(r[2], r[3], 5.4)

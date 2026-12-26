@@ -321,7 +321,7 @@ const model: BuildingDetail = {
 
       // Entrance block, a storey high in darker brick.
       face([east, -4.71], [-63.15, -4.71], lobby, (f) => entrance(k, f))
-      plain([east, 0], [east, -4.71], lobby, lobbyBrick)
+      plain([east + 0.008, 0], [east + 0.008, -4.71], lobby, lobbyBrick)
       plain([-63.15, -4.71], [-63.15, 2.29], lobby, lobbyBrick)
       plain([-63.15, 2.29], [west, 2.29], lobby, lobbyBrick)
       slab(k, -63.05, west + 0.1, -4.6, 2.2, 3.74, membrane)

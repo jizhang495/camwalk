@@ -98,7 +98,7 @@ export default {
       [7.7, 10.7],
       [
         { rows: [square(1.2, 3), square(4.4, 3)] },
-        null,
+        5.4,
         { rows: [square(1.2, [2.5, 5]), square(4.4, [2.5, 5]), square(7.6, [5])] },
         { rows: [square(1.2, 4), square(4.4, 4)] },
       ],
@@ -135,7 +135,7 @@ export default {
     volume(
       k,
       site,
-      [nw, ne, p[1], p[2], p[3], p[4], s0, wn],
+      [nw, ne, p[1], p[2], p[3], p[4], s0, p[7], wn],
       5.6,
       [
         null,
@@ -150,8 +150,9 @@ export default {
         {},
         {},
         null,
-        null,
-        null,
+        {},
+        3.1,
+        3.1,
       ],
       { wall: 'glass:#4b5864', dress: white },
       { roof: 'glass:#8fa3ad', parapet: 0.05 }

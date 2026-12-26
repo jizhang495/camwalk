@@ -620,7 +620,8 @@ export function buttress(k: Kit, x: number, o: Buttress = {}) {
   k.box(x, 10.75, mid / 2, w + 0.1, 0.12, mid + 0.12, weathered)
   setOff(k, x, [10.8, w - 0.02, mid + 0.03], [12.1, 0.76, up])
   pier(k, x, 0.76, 12.1, top + 0.3, up)
-  k.box(x, top - 0.1, up / 2, 0.98, 0.34, up + 0.24, weathered)
+  // One centimetre before the string of the cornice, also where the pier is shallow.
+  k.box(x, top - 0.1, up / 2, 0.98, 0.34, up + 0.26, weathered)
   gargoyle(k, x, top - 0.1, up)
   pinnacle(k, x, up - 0.4, top + 0.1, tip)
 }

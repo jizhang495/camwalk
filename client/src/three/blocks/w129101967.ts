@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import { terrain, type Kit } from '../kit'
-import { onSide } from '../regional/judgeParts'
+import { coat } from '../regional/homeFinish'
+import { face, onSide } from '../regional/judgeParts'
 import { near } from './regionalDetails'
 import type { BuildingDetail } from './types'
 
@@ -50,6 +51,21 @@ export default {
       [13.7, 19.2],
     ])
       pierced(k, front(from), front(to))
+    // The west wing above the flat roof beside it
+    onSide(k, a, b, () =>
+      k.at(3.08, 0, 0, Math.PI / 2, () =>
+        face(
+          k,
+          [
+            [7.9, 5.2, 0],
+            [11.65, 5.2, 0],
+            [11.65, 8.52, 0],
+            [7.9, 8.52, 0],
+          ],
+          coat(gault).tint
+        )
+      )
+    )
     onSide(k, a, b, (w) => {
       // Spikes on the corner turret, the big gable and the two small ones.
       for (const [x, y, v] of [

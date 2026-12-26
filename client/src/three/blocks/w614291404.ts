@@ -57,7 +57,7 @@ function reception(k: Kit, w: number, west: boolean) {
   const count = 16
   const step = w / count
   for (let i = 0; i <= count; i++) {
-    const x = (w - 0.35) * (i / count - 0.5)
+    const x = (w - 0.39) * (i / count - 0.5)
     if (west && i === 8) continue
     k.box(x, h / 2, 0.18, west ? 0.34 : 0.16, h, 0.44, west ? 'brick:#414663' : frame)
     if (west) {

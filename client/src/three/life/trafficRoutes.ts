@@ -116,15 +116,22 @@ export function carriageHeight(x: number, z: number, route: ReadonlySet<string> 
 
 // The U1 has over three metres of body behind the back axle. Lift the
 // suspension at changes in slope so the 21 cm skirt clears the road.
-export function busSuspension(x: number, z: number, y: number, yaw: number, pitch: number) {
+export function busSuspension(
+  x: number,
+  z: number,
+  y: number,
+  yaw: number,
+  pitch: number,
+  route: ReadonlySet<string> = ways
+) {
   const reach = 5.96 * Math.cos(pitch)
   const dx = reach * Math.sin(yaw),
     dz = reach * Math.cos(yaw),
     rise = 5.96 * Math.sin(pitch)
   const road = Math.max(
-    carriageHeight(x - dx, z - dz) + rise,
-    carriageHeight(x + dx, z + dz) - rise,
-    carriageHeight(x, z)
+    carriageHeight(x - dx, z - dz, route) + rise,
+    carriageHeight(x + dx, z + dz, route) - rise,
+    carriageHeight(x, z, route)
   )
   return Math.max(0, road - y - 0.15)
 }
@@ -330,7 +337,7 @@ export function trafficMotion() {
   let next = 1,
     reserved = false,
     dwell = 0
-  function advance(delta: number, walker: StreetObserver, rain: boolean, night: boolean) {
+  function advance(delta: number, walker: StreetObserver, rain: boolean, night: boolean, ahead = Infinity) {
     const dt = Math.min(0.25, delta)
     const scale = (rain ? 0.85 : 1) * (night ? 0.94 : 1)
     // Give the long tail room to swing at Silver Street and West Road.
@@ -341,7 +348,8 @@ export function trafficMotion() {
     const turning = turn > -42 && turn < 18
     const merging = along >= 0 && service.at < bus.west + 10
     const toStop = (stops[next] ?? bus.length - 15) - service.at
-    let busGap = toStop
+    // Other traffic may stand between the bus and its stop, but never makes it stop for good.
+    let busGap = Math.min(toStop, Math.max(0, ahead))
     for (const { path, cars, turns } of lanes)
       for (let i = 0; i < cars.length; i++) {
         const car = cars[i]

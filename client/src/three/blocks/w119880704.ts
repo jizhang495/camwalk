@@ -100,7 +100,7 @@ function rangeTop(k: Kit, w: number, xs: number[]) {
   const gaps = xs.map((x) => ({ x, w: 2.1 }))
   parapet(k, -w / 2, w / 2, leads, top, orange, gaps)
   for (const x of xs) slotted(k, x, 2.1, leads, top + 0.02)
-  return gaps.map((g): Light => light(g.x, g.w, leads + 0.02, top - 0.1, 0, 0.34, orange))
+  return gaps.map((g): Light => light(g.x, g.w + 0.016, leads + 0.02, top - 0.09, 0, 0.34, orange))
 }
 
 function court(k: Kit, w: number, base: number, level: number) {
@@ -125,7 +125,9 @@ function court(k: Kit, w: number, base: number, level: number) {
     stoneDoor(k, o, 0.3, 3.5, stepAt(k, p8, p9, o.x, level), orange)
     wallLantern(k, o.x - 1.35, 2.98)
   }
-  pierced(k, -w / 2, w / 2, base, top, orange, [...lights, ...doors, ...rangeTop(k, w, xs)])
+  // The brick stands just behind the stone of the door cases.
+  const cut = doors.map((o): Light => ({ ...o, w: o.w + 0.016, spring: o.spring + 0.008 }))
+  pierced(k, -w / 2, w / 2, base, top, orange, [...lights, ...cut, ...rangeTop(k, w, xs)])
   const stops = [-w / 2, ...doors.flatMap((o) => [o.x - 0.88, o.x + 0.88]), w / 2]
   for (let i = 0; i < stops.length; i += 2) {
     course(k, stops[i], stops[i + 1], 0.4, 0.55, 0.09)
@@ -370,11 +372,12 @@ function pavilion(k: Kit, level: number) {
     abutment(k, -w / 2, xs[0] - arch.wide / 2, base, xs[0] - arch.wide / 2)
     abutment(k, xs[1] + arch.wide / 2, w / 2, base, xs[1] + arch.wide / 2)
     pier(k, (xs[0] + xs[1]) / 2, base, xs[1] - xs[0] - arch.wide)
-    // The second arch is blind, with a window like those of the arcade.
+    // The second arch is blind, with a window like those of the arcade. Its wall
+    // starts at the back of the arcade, which stands within the first arch.
     k.at(0, 0, -arch.pier, 0, () => {
       const o = light(xs[1], 1.15, 1.25, 2.75, 0, 0.2, orange)
       casement(k, o, 2, [], brown, brown, 3)
-      pierced(k, xs[1] - 1.3, xs[1] + 1.3, base, 3.75, orange, [o])
+      pierced(k, arch.deep - w / 2, xs[1] + 1.3, base, 3.75, orange, [o])
       course(k, xs[1] - 1.1, xs[1] + 1.1, 1.1, 1.24, 0.07)
     })
   })

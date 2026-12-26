@@ -132,7 +132,8 @@ const model: BuildingDetail = {
         for (let y = ground - 0.2; y < high; y += storey) k.box(w / 2, y, 0.03, g, 0.32, 0.07, white)
       }
       shell(k, link, [-0.35, high], red, {
-        ...Object.fromEntries(link.map((_, i) => [i, i % 2 ? undefined : slot])),
+        // Side 4 is a plain end in the open side of a tower.
+        ...Object.fromEntries(link.map((_, i) => [i, i % 2 || i === 4 ? undefined : slot])),
         2: (w) => {
           // Way in from the path between the towers.
           slot(w)
@@ -140,15 +141,13 @@ const model: BuildingDetail = {
           for (const s of [-1, 0, 1]) k.box(w / 2 + s * 0.85, 1.1, 0.09, 0.08, 2.24, 0.06, frame)
           k.box(w / 2, 2.62, 0.55, 2.8, 0.18, 1.1, white)
         },
-        4: null,
-        13: null,
-      } as Record<number, ((w: number) => void) | null>)
+      } as Record<number, (w: number) => void>)
       deck(k, link, high, 'matte:#7b7b78')
       for (const [a, b] of [
         [7.2, -19.2],
         [9.4, -24],
       ])
-        k.box(a, high + 0.5, b, 2.2, 1, 2.6, white)
+        k.box(a, high + 0.49, b, 2.2, 1.02, 2.6, white)
     })
     return true
   },

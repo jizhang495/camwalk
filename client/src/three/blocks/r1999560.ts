@@ -42,7 +42,7 @@ function rooms(k: Kit, w: number, base: number, count: number, seed: number) {
         quad(k, x + u - 0.035, x + u + 0.035, sill, head, -0.065, frame)
       for (const y of [sill + 0.034, head - 0.42, head - 0.034])
         quad(k, x - r, x + r, y - 0.034, y + 0.034, -0.052, frame)
-      band(k, x - r - 0.07, x + r + 0.07, sill - 0.085, sill, 0.073, stone)
+      band(k, x - r - 0.07, x + r + 0.07, sill - 0.085, sill + 0.008, 0.073, stone)
     }
     band(k, -half, half, head + 0.23, head + 0.41, 0.036, stone)
   }
@@ -111,7 +111,7 @@ function glazing(k: Kit, site: Feature, face: Elevation, base: number, entry: bo
     const y = (i * head) / levels,
       Y = ((i + 1) * head) / levels
     if (entry && !i) {
-      k.at(0, bottom, -0.23, 0, () => glazedEntrance(k, face.w, 2.46 - bottom, zinc, true))
+      k.at(0, bottom, -0.23, 0, () => glazedEntrance(k, face.w - 0.02, 2.46 - bottom, zinc, true))
       lining(k, [-half, half, bottom, 2.46], 0, -0.23, zinc)
       lights(k, -half, half, 2.46, Y - 0.21, { frame, glass })
       k.box(0, 2.68, 0.93, face.w + 0.31, 0.16, 2.04, zinc)

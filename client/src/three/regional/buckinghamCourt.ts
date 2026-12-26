@@ -171,7 +171,7 @@ export function clerestory(k: Kit, o: Opening, lights: number) {
       frame
     )
   for (const y of [sill + 0.03, head - 0.03]) k.box(x, y, -depth + 0.04, w, 0.06, 0.08, frame)
-  k.box(x, sill - 0.03, 0.02, w + 0.04, 0.06, 0.16, concrete)
+  k.box(x, sill - 0.022, 0.02, w + 0.04, 0.06, 0.16, concrete)
 }
 
 export function glazedDoor(k: Kit, o: Opening, base: number, grade: (x: number) => number) {

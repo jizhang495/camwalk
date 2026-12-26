@@ -118,9 +118,21 @@ export default {
     volume(
       k,
       site,
-      [p[1], [85.4, 981], inner, p[8], p[9], p[10], p[11], p[12], p[13]],
+      [p[1], [85.4, 981], inner, p[8], p[9], p[10], p[11], p[12], p[13], p[14]],
       3.5,
-      [side3(15.3, 5), null, null, side3(12.4, 3), {}, side3(5.1, 1), {}, side3(8.8, 3), side3(25.3, 8)],
+      [
+        side3(15.3, 5),
+        null,
+        null,
+        side3(12.4, 3),
+        {},
+        side3(5.1, 1),
+        {},
+        side3(8.8, 3),
+        side3(25.3, 8),
+        // Over the roof of the lower porch
+        { from: 2.95 },
+      ],
       low,
       { cap: concrete }
     )

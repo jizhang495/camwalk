@@ -102,7 +102,7 @@ function hall(k: Kit, foot: number) {
   wall(k, [-3.5, -19.64], [1.18, -19.64], (w) => schoolWall(k, w, foot, 3.31, 1))
   wall(k, [-3.5, -30], [-3.5, -19.64], (w) => schoolWall(k, w, foot, 3.31, 2))
   wall(k, [2.5, -30], [-3.5, -30], (w) => schoolWall(k, w, foot, 3.31, 1))
-  k.box(-0.5, 3.253, -24.82, 6, 0.11, 10.36, zinc)
+  k.box(-0.5, 3.253, -24.82, 5.96, 0.11, 10.32, zinc)
   for (const z of [-22.23, -27.41]) {
     k.at(-0.5, 0, z, 0, () =>
       pitched(k, {
@@ -112,7 +112,7 @@ function hall(k: Kit, foot: number) {
         ridge: 5.18,
         finish: tile,
         wall: gault,
-        over: 0.04,
+        over: 0.055,
         verge: 0.08,
         trim: white,
       })
@@ -153,7 +153,7 @@ function light(k: Kit, hole: Hole, lights: number) {
     rail: hole[3] - hole[2] - 0.37,
     glass: 'glass:#52656d',
   })
-  band(k, hole[0] - 0.046, hole[1] + 0.046, hole[2] - 0.074, hole[2], 0.065, 'stone:#d6d0bf')
+  band(k, hole[0] - 0.046, hole[1] + 0.046, hole[2] - 0.074, hole[2] + 0.008, 0.065, 'stone:#d6d0bf')
 }
 
 function entrance(k: Kit, foot: number, sill: number) {

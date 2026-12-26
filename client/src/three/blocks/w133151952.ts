@@ -234,7 +234,7 @@ function entrance(k: Kit, ring: Ring) {
   }
   side(k, ring, 0, () => {
     masonry(k, [0, w], [footing, head], brick, [...[2.9, 4, 8.3, 9.3].map(small), doors])
-    k.box(10.45, 1.55, 0.03, 0.85, 0.7, 0.06, '#33393a')
+    k.box(10.45, 1.55, 0.025, 0.85, 0.7, 0.07, '#33393a')
     pane(k, [10.09, 10.81], [1.26, 1.84], 0.064, '#d8d7cd')
   })
   side(k, ring, 1, (w) => masonry(k, [0, w], [footing, head], brick, [small(1.2)]))

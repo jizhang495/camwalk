@@ -414,7 +414,9 @@ const model: BuildingDetail = {
         )
         for (const o of small) sash(k, o, navy, blue)
       })
-      face(k, [end, 0], [end, -5.8], (w) => k.box(w / 2, (2.95 + foot) / 2, -0.1, w, 2.95 - foot, 0.2, gault))
+      face(k, [end, 0], [end, -5.8], (w) =>
+        k.box(w / 2 + 0.005, (2.95 + foot) / 2, -0.1, w - 0.01, 2.95 - foot, 0.2, gault)
+      )
       slope(
         k,
         [

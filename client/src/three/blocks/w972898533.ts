@@ -3,6 +3,7 @@ import { onSide } from '../regional/judgeParts'
 import {
   chimney,
   crossGable,
+  elevation,
   lead,
   red,
   slate,
@@ -199,7 +200,7 @@ export default {
       sides: [
         8,
         { rows: [row(1.3, 3), row(4.5, 3), row(7.4, 3, 1.4)] },
-        null,
+        {},
         { rows: [row(1.3, 3), row(4.5, 3), row(7.4, 3, 1.4)] },
       ],
       roof,
@@ -211,13 +212,15 @@ export default {
       along: 1,
       skin,
       sides: [
-        { from: 9 },
+        {},
         { rows: [row(1.3, [2.3]), row(4.5, [2.3]), row(7.7, [2.3], 1.7)] },
         9,
         { rows: [row(4.5, [2.2])] },
       ],
       roof,
     })
+    // Corner between the cross range and the old hall
+    onSide(k, [213.6, 818.9], [213.4, 819.3], (w) => elevation(k, [0, w], [-0.4, 9.6], [], skin))
     return true
   },
 } satisfies BuildingDetail

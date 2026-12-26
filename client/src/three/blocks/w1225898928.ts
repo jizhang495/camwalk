@@ -69,7 +69,7 @@ export default {
       along: 1,
       skin,
       sides: [
-        9,
+        {},
         side,
         {
           paint(w) {

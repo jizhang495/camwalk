@@ -66,6 +66,11 @@ function drum(k: Kit) {
     arc(k, r, ...span(a, b), 9.05, 9.6, brick)
     hoop(k, r - 0.3, r + 0.04, ...span(a, b), 8.95, 9.13, stone)
     // Gates of upright bars, below a dark ceiling
+    hoop(k, r - 0.92, r - 0.29, ...span(a, b), 9, 9.05, 'matte:#4a4a47')
+    for (const t of span(a, b)) {
+      const p = (d: number, y: number): P3 => [d * Math.sin(t), y, d * Math.cos(t)]
+      sheet(k, [p(r, low), p(r - 0.92, low), p(r - 0.92, 9.05), p(r, 9.05)], brick)
+    }
     const mid = (a + b) / 2
     arc(k, r - 0.9, ...span(a, b), low, 9.05, 'matte:#4a4a47')
     k.at(0, 0, 0, s * mid, () => {

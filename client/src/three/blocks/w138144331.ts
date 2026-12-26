@@ -73,7 +73,7 @@ export default {
       eaves: 4.2,
       parapet: 0.25,
       skin,
-      sides: [null, null, null, {}],
+      sides: [null, null, {}, {}],
     })
     onSide(k, w0, w1, (w) => {
       rect(k, 0, w, 4.6, 4.9, 0.01, brick)

@@ -1,4 +1,5 @@
-import { bays, step, wing } from '../regional/leysParts'
+import { onSide } from '../regional/judgeParts'
+import { bays, gableWall, step, wing } from '../regional/leysParts'
 import { gisborneRange, skin, white } from '../regional/leysPeterhouse'
 import { near } from './regionalDetails'
 import type { BuildingDetail } from './types'
@@ -25,6 +26,8 @@ export default {
         { y: 4.25, h: 1.9, w: 1.25, at, lights: 2, rise: 0.5 },
       ],
     })
+    // Gable over the lower building on the east
+    onSide(k, p[3], p[4], (w) => gableWall(k, w, [3.5, 7.3], 10.2, [], skin))
     const wide = bays(0.6, 12.2, 4).flatMap((x) => [x - 0.7, x + 0.7])
     wing(k, site, {
       at: [p[0], p[1], p[2], corner],

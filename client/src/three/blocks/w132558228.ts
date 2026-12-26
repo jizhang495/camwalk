@@ -239,12 +239,14 @@ function stairCase(k: Kit, points: Vec2[], low: number, high: number, inner: str
     cutWall(k, w, low, high, [hole(l, foot, s, top - foot)], frame)
     lining(k, hole(l, foot, s, top - foot), 0.2, [matt, matt, matt, frame])
     k.at(l, 0, 0, 0, () => {
-      const back = -1.5
+      // The room begins behind the lining of the opening.
+      const back = -1.5,
+        near = -0.2
       pane(k, 0, foot, back, s, top - foot, inner)
-      quad(k, [0, foot, 0], [0, foot, back], [0, top, back], [0, top, 0], '#cfccc2')
-      quad(k, [s, foot, back], [s, foot, 0], [s, top, 0], [s, top, back], inner)
-      quad(k, [0, top, 0], [0, top, back], [s, top, back], [s, top, 0], '#cfccc2')
-      quad(k, [0, foot, back], [0, foot, 0], [s, foot, 0], [s, foot, back], '#77756f')
+      quad(k, [0, foot, near], [0, foot, back], [0, top, back], [0, top, near], '#cfccc2')
+      quad(k, [s, foot, back], [s, foot, near], [s, top, near], [s, top, back], inner)
+      quad(k, [0, top, near], [0, top, back], [s, top, back], [s, top, near], '#cfccc2')
+      quad(k, [0, foot, back], [0, foot, near], [s, foot, near], [s, foot, back], '#77756f')
       // Landings show as pale edges, with a flight rising past the glass.
       for (let i = 1; i < 4; i++) {
         k.box(s / 2, storey * i - 0.12, -0.9, s, 0.24, 1.1, '#d8d5cb')

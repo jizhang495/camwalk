@@ -134,6 +134,9 @@ const [a, b, c, d]: Quad = [
   notch: [number, number] = [450.4, -365.7],
   middle = mix(east, west, 0.545)
 
+/** The rooms behind lean on the back wall of the range and need no wall of their own. */
+const againstRange = () => {}
+
 export default {
   id: 'w1037990955',
   name: '62 and 64 King Street',
@@ -166,6 +169,7 @@ export default {
       roof: ['felt:#6a6b6a'],
       wall: white,
       over: 0,
+      front: againstRange,
       right: true,
       back: ({ w }) => backWindows(k, w, [1.5], 2),
     })
@@ -178,6 +182,7 @@ export default {
       roof: ['felt:#5f6060'],
       wall: white,
       over: 0,
+      front: againstRange,
       left: true,
       right: true,
       back: ({ w, grade }) => {

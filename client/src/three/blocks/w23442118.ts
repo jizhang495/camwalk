@@ -224,7 +224,7 @@ const model: BuildingDetail = {
         for (const s of [0.445, 0.985]) k.rod(at(s), 0, 0.09, at(s), 2.8, 0.09, 0.045, black, 6)
       } else if (i === 17) {
         for (let n = 0; n < 4; n++) casement(k, at((n + 0.5) / 4), 0.95, 1.15, 1.3)
-        for (let n = 0; n <= 4; n++) k.box(at(0.02 + n * 0.24), 1.4, 0.06, 0.36, 2.9, 0.12, cast)
+        for (let n = 0; n <= 4; n++) k.box(at(0.02 + n * 0.24), 1.4, 0.055, 0.36, 2.9, 0.13, cast)
       } else if (i === 12) casement(k, 0, 0.95, 1.15, 1.3)
       else if (i === 11)
         for (const s of [0.36, 0.56, 0.76]) {

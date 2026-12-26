@@ -31,6 +31,7 @@ import { montrealCeilings, montrealRings } from './montrealMewsPlan'
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import { brooksideRings } from './brooksideWalls'
+import { drawnCeilings, drawnRings } from './drawnWalls'
 import { hotelOverhead } from './eddingtonHotelPlan'
 import { marketLane } from './eddingtonMarketLane'
 import { fennersRoofs } from './fennersPassage'
@@ -43,6 +44,7 @@ import { whiteSwanRing } from './whiteSwanPlan'
 import { region } from '../../geo/region'
 import { arcadeRoofs } from './johnsThirdPlan'
 import { buckinghamRing } from './buckinghamDecks'
+import { chapelRing } from './johnsChapelPlan'
 import { raisedCeilings } from './sidgwickRaisedPlan'
 import { memorialCeilings } from './memorialPlan'
 import { newCourtCeilings } from './newCourtPlan'
@@ -209,6 +211,8 @@ if (lab.length === 10)
 for (const [id, ring] of shellyRings) openRings.set(id, ring)
 // The raised passage of Buckingham Court runs on to the wall above the car park door.
 openRings.set('w137992304', buckinghamRing(points('w137992304')))
+// The north transept and the round end of St John's College Chapel stand inside the mapped lines.
+openRings.set('w158913949', chapelRing(points('w158913949')))
 // Two college boathouses stand behind their outlines on the river.
 for (const [id, ring] of belvoirRings) openRings.set(id, ring)
 // The porch of 30a Lichfield Road stands back in its front.
@@ -659,3 +663,6 @@ for (const [id, ring] of northRings) openRings.set(id, ring)
 openRings.set(passageId, passageRing)
 overhead.push(passageCeiling)
 openRings.set(pikesCorner, pikesCornerRing)
+// Eaves, upper floors, bays and porches that the map mixes up with the walls near the ground.
+for (const [id, ring] of drawnRings) openRings.set(id, ring)
+overhead.push(...drawnCeilings)

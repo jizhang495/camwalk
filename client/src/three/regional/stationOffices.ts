@@ -76,7 +76,9 @@ export function glaze(
   for (let i = 1; i < across.length; i++)
     for (let j = 1; j < up.length; j++)
       pane(k, [across[i - 1] + edge, across[i] - edge], [up[j - 1] + edge, up[j] - edge], z + 0.012, tint)
-  for (const x of across.slice(1, -1)) k.box(x, (b + t) / 2, z + bar[1] / 2, bar[0], t - b, bar[1], bar[2])
+  // The bars start behind the frame and stop short of the reveal.
+  for (const x of across.slice(1, -1))
+    k.box(x, (b + t) / 2, z + bar[1] / 2 - 0.01, bar[0], t - b - 0.012, bar[1] + 0.02, bar[2])
   if (sill) k.box((l + r) / 2, b + 0.02, z + sill / 2, r - l, 0.05, sill, frame)
 }
 
@@ -397,10 +399,12 @@ export function stationTwin(k: Kit, site: Feature, number: 20 | 22) {
       }
     })
     if (!stone)
-      for (const part of parts) k.box((part[0] + part[1]) / 2, 7.08, 0.01, part[1] - part[0], 0.34, 0.06, cream)
+      for (const part of parts)
+        k.box((part[0] + part[1]) / 2, 7.08, 0.01, part[1] - part[0] + 0.016, 0.34, 0.06, cream)
 
-    k.box((l + r) / 2, 19.4, -0.17, r - l, 0.6, 0.46, cream)
-    k.box((l + r) / 2, 19.74, -0.14, r - l, 0.08, 0.58, cream)
+    // The bands stand just past the brick at the glass corners.
+    k.box((l + r) / 2, 19.4, -0.17, r - l + 0.016, 0.6, 0.46, cream)
+    k.box((l + r) / 2, 19.74, -0.14, r - l + 0.016, 0.08, 0.58, cream)
     const corner = { cut, inset, look, wall: buff, high: parapet }
     for (const end of [-1, 1] as const) {
       if (rear || (i === 0 && end < 0) || (i === 2 && end > 0)) continue

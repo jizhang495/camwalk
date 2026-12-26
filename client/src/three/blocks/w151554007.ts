@@ -125,6 +125,8 @@ function shops(k: Kit) {
   // No. 34, with its door on the right.
   lights(k, [0.42, 3.05], [0.55, 2.5], 4, 1)
   shopDoor(k, 3.76, 2.5)
+  // Board between the window and the door frame
+  k.box(3.16, 1.2, -0.13, 0.18, 2.62, 0.08, olive)
   for (const x of [0.2, 4.47]) pilaster(k, x, 0.24, [-0.12, 2.5], 0.09, olive)
   band(k, [0.06, 4.62], [2.5, 2.96], 0.12, olive)
   band(k, [0.02, 4.68], [2.96, 3.02], 0.24, shade)
@@ -147,7 +149,7 @@ function shops(k: Kit) {
   lights(k, [8.84, 11.08], [0.5, 2.1], 4, 4)
   for (const x of [7.4, 8.64, 11.2]) k.box(x, 1.22, -0.05, 0.15, 1.78, 0.2, oak)
   for (const x of [7.4, 8.64, 11.2]) k.box(x, 0.12, -0.05, 0.2, 0.44, 0.22, red)
-  band(k, [7.2, 11.4], [2.1, 2.58], 0.12, olive)
+  band(k, [7.2, 11.4], [2.1, 2.58], 0.12, olive, 0.02)
   band(k, [7.16, 11.46], [2.58, 2.64], 0.24, shade)
 }
 

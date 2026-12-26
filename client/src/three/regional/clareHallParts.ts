@@ -57,7 +57,7 @@ export function fill(
 ) {
   for (const h of holes) {
     glass(k, h, -deep, { tint, frame, lights, bars })
-    if (sill) k.box((h.l + h.r) / 2, h.y - 0.03, 0.03, h.r - h.l + 0.1, 0.06, 0.12, sill)
+    if (sill) k.box((h.l + h.r) / 2, h.y - 0.026, 0.03, h.r - h.l + 0.1, 0.068, 0.12, sill)
   }
 }
 

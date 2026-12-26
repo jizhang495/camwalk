@@ -89,7 +89,9 @@ export default {
       rect(k, w / 2 - 0.35, w / 2 + 0.35, 8.6, 9.6, 0.02, dress)
       rect(k, w / 2 - 0.2, w / 2 + 0.2, 8.75, 9.45, 0.034, 'glass:#3c4752')
     })
+    // Short returns, the first of them between the bay and the east gable
     for (const [a, b] of [
+      [[205.4, 794.6] as Vec2, p[1]],
       [p[2], p[3]],
       [p[6], p[7]],
       [p[4], p[5]],

@@ -316,7 +316,7 @@ export default {
       { ...pair(3.4, 0.87, 1.78), triple: true, door: step + 0.12 },
       pair(3.4, 4.2, 2.07, 6),
     ])
-    line(k, p[8], inner, (w) => face(k, 0, w, 3, 8.3))
+    line(k, p[8], inner, (w) => face(k, 0, w, -0.3, 8.3))
     gap(k, site, inner, south)
     pavilion(k, site)
 

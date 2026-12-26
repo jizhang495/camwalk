@@ -123,13 +123,17 @@ function others(k: Kit, foot: number) {
     // The boards lean out towards the foot, so the window stands clear of them at its sill.
     k.at(0, 0, z(4.3), 0, () => pane(k, 5.4, 6.4, 4.3, 5.3, 1))
   })
-  on(k, [towerGround.r, front + 3.1], [towerGround.r, towerGround.corner.back], (w) => panel(k, 0, w, foot, lift, 0, coat('render:' + render)))
+  on(k, [towerGround.r, front + 3.1], [towerGround.r, towerGround.corner.back], (w) =>
+    panel(k, 0, w, foot, lift, 0, coat('render:' + render))
+  )
   // West side over the low box, then the box itself.
   on(k, [tall.left, back], [tall.left, front - 0.1], (w) => {
     boards(k, flatRoof - 0.1, tall.rear[0], () => [0, w])
     k.tri([0, tall.rear[0], 0], [w, tall.rear[0], 0], [w, tall.heights[0], 0], planks[2])
     stud(k, [-0.05, tall.rear[0]], [w + 0.05, tall.heights[0]], 0.18, '#eceae4', 0.05, 0.12)
   })
+  // The tower stands out behind the box, down to the ground floor.
+  on(k, [tall.left, back], [tall.left, back - 0.4], (w) => boards(k, lift, flatRoof - 0.1, () => [0.012, w]))
   on(k, [0.35, back - 0.4], [0.35, front], (w) => {
     boards(k, lift, shelf, () => [0, w])
     pane(k, 2.2, 4, 3.9, 5.1, 2)
@@ -144,7 +148,15 @@ function others(k: Kit, foot: number) {
     pane(k, 4.6, 5.8, 1.2, 2.3, 2)
   })
   on(k, [9.0, back], [tall.left, back], (w) => {
-    boards(k, lift, tall.rear[1] - 0.05, (y) => [9 - lean(y) - 0.02, w])
+    const y = tall.rear[1] - 0.05
+    boards(k, lift, y, (y) => [9 - lean(y) - 0.02, w])
+    // Close the wall up to the slopes of the roof.
+    const [p, q, r] = tall.rear,
+      dip = 9 - tall.dip
+    k.tri([9 - lean(y), y, 0], [dip, y, 0], [dip, q, 0], planks[1])
+    k.tri([9 - lean(y), y, 0], [dip, q, 0], [9 - lean(r), r, 0], planks[1])
+    k.tri([dip, y, 0], [w, y, 0], [w, p, 0], planks[1])
+    k.tri([dip, y, 0], [w, p, 0], [dip, q, 0], planks[1])
     for (const [a, b, low, top] of [
       [1.4, 2.8, 4.1, 5.3],
       [1.4, 2.8, 6.9, 8.1],
@@ -199,8 +211,8 @@ function tops(k: Kit) {
     felt
   )
   // The shelf between the two boxes on the left, and the underside of the lowest one.
-  slab(k, [0.35, 0.65], [front, back - 0.4], shelf + 0.02, 0.05, '#4f473f')
-  slab(k, [0.35, 9.25], [front - 0.1, back], lift + 0.02, 0.12, '#4a433b')
+  slab(k, [0.342, 0.65], [front - 0.008, back - 0.392], shelf + 0.02, 0.05, '#4f473f')
+  slab(k, [0.342, 9.25], [front - 0.1, back + 0.008], lift + 0.02, 0.12, '#4a433b')
   // Solar panels lean on the tower.
   slope(k, [at(1.7, 2.4, 9.1), at(1.7, 7.4, 9.1), at(4.0, 7.4, 10.15), at(4.0, 2.4, 10.15)], flat('#23303f'))
   underside(k, [at(1.7, 2.4, 9.08), at(1.7, 7.4, 9.08), at(4.0, 7.4, 10.13), at(4.0, 2.4, 10.13)], '#1d242c')

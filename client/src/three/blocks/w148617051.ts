@@ -125,7 +125,7 @@ const model: BuildingDetail = {
       side(k, [W, L - 14.6], [W, 0], rest, 4, true)
       face(k, [W - 1.5, L - 11], [W - 1.5, L - 14.6], (w) => {
         louvres(k, w, 3.3, four)
-        k.box(w / 2, 1.1, 0.04, 1.9, 2.25, 0.06, 'glass:#8b8367')
+        k.box(w / 2, 1.1, 0.045, 1.9, 2.25, 0.07, 'glass:#8b8367')
         for (const x of [-0.98, 0, 0.98]) k.box(w / 2 + x, 1.12, 0.08, 0.07, 2.3, 0.07, dark)
         for (const x of [-0.12, 0.12]) k.box(w / 2 + x, 1.1, 0.14, 0.03, 0.9, 0.03, 'metal:#c3c5c4')
         k.box(w / 2, 2.75, 0.75, w, 0.18, 1.5, dark)

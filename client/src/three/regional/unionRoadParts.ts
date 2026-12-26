@@ -130,7 +130,7 @@ export function steppedFront(k: Kit, w: number, blocks: [left: number, right: nu
     const [l, r] = [ends[i], ends[i + 1]]
     if (r - l < 0.5) continue
     panel(k, (l + r) / 2, 6.3, 0.02, r - l, 4.6, shade, 0.85, 1)
-    for (const y of [4.1, 6.4, 8.5]) k.box((l + r) / 2, y, 0.04, r - l, 0.1, 0.08, '#4a453f')
+    for (const y of [4.1, 6.4, 8.5]) k.box((l + r) / 2, y, 0.035, r - l, 0.1, 0.09, '#4a453f')
     panel(k, (l + r) / 2, 1.7, 0.02, Math.min(1.2, r - l), 2.6, shade)
   }
 }

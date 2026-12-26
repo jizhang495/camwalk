@@ -43,7 +43,14 @@ function strip(k: Kit, [l, r]: Span, [b, t]: Span, z: number, n: number) {
   pane(k, [l, r], [b + 0.4, t - 0.3], z, glasses[n % 4])
   pane(k, [l, r], [t - 0.3, t], z, bronze)
 }
-type Frame = { levels: number[]; top: number; bays: number; deep?: number }
+type Frame = {
+  levels: number[]
+  top: number
+  bays: number
+  deep?: number
+  /** Ends in an inner corner, left -1 and right 1, where a floor without a fin needs a side. */
+  ends?: number[]
+}
 /** Even fins between slabs. The top row stands open above its glass. */
 function grid(k: Kit, w: number, { levels, top, bays, deep = 0.6 }: Frame) {
   const low = levels[0],
@@ -60,7 +67,7 @@ function grid(k: Kit, w: number, { levels, top, bays, deep = 0.6 }: Frame) {
   }
 }
 /** Fins that shift by half a bay from floor to floor, with some solid panels between them. */
-function woven(k: Kit, w: number, { levels, top, bays, deep = 0.8 }: Frame, seed = 0) {
+function woven(k: Kit, w: number, { levels, top, bays, deep = 0.8, ends = [] }: Frame, seed = 0) {
   const bay = w / bays,
     wide = 0.46
   levels.forEach((y, i) => {
@@ -73,6 +80,7 @@ function woven(k: Kit, w: number, { levels, top, bays, deep = 0.8 }: Frame, seed
     pane(k, [-w / 2, w / 2], [y, y + slab], 0, pale)
     soffit(k, 0, y, -deep / 2, w, deep, pale)
     strip(k, [-w / 2, w / 2], [y + slab, glass], -deep, i + seed)
+    if (shift) for (const s of ends) jamb(k, (s * w) / 2, mid, -deep / 2, deep, tall, pale)
     for (let n = 0; n <= bays; n++) {
       const x = Math.max(wide / 2 - w / 2, Math.min(w / 2 - wide / 2, n * bay - w / 2 + shift))
       pane(k, [x - wide / 2, x + wide / 2], [y + slab, high], 0, pale)
@@ -88,7 +96,7 @@ function stonework(k: Kit, [l, r]: Span, base: number, high: number, bays: numbe
   const holes = bays ? row([l + 0.6, r - 0.6], bays, wide) : []
   pierced(k, [l, r], [base, high], [b, t], holes, 0.35, pale)
   courses(k, [l, r], [3.25], 0.025, joint, holes, [b, t])
-  k.box((l + r) / 2, (base + 0.45) / 2, 0.01, r - l, 0.45 - base, 0.04, dark)
+  k.box((l + r) / 2, (base + 0.44) / 2, 0.01, r - l, 0.44 - base, 0.04, dark)
   // Upright joints between the cast panels
   holes.slice(1).forEach(([x], i) => {
     const mid = (x + holes[i][1]) / 2
@@ -176,12 +184,12 @@ export function fiftySixty(k: Kit, site: Feature) {
     pane(k, [-w / 2, w / 2], [3.9, soffitAt], 0, pale)
   })
   wall(k, yardB, p[1], (w) => {
-    woven(k, w, { ...west, bays: 8 }, 1)
+    woven(k, w, { ...west, bays: 8, ends: [1] }, 1)
     stonework(k, [-w / 2, w / 2], base, soffitAt, 2, 3.1, [0.75, 3.1])
   })
   // Below the short sides of both blocks, stone closes the ends of the lobbies.
   wall(k, p[10], p[11], (w) => {
-    woven(k, w, { ...west, bays: 4 }, 1)
+    woven(k, w, { ...west, bays: 4, ends: [-1] }, 1)
     stonework(k, [-w / 2, w / 2 - 3.95], base, soffitAt, 0, 0, [base, base])
   })
   // East block
@@ -190,11 +198,11 @@ export function fiftySixty(k: Kit, site: Feature) {
     colonnade(k, w, foot(p[7], p[8]), soffitAt, [-7.2, 0.1, 7.4], [-6.4, 0.8], 1)
   })
   wall(k, p[8], p[9], (w) => {
-    woven(k, w, { ...east, bays: 4 })
+    woven(k, w, { ...east, bays: 4, ends: [1] })
     stonework(k, [3.95 - w / 2, w / 2], base, soffitAt, 0, 0, [base, base])
   })
   wall(k, p[2], p[3], (w) => {
-    woven(k, w, { ...east, bays: 9 })
+    woven(k, w, { ...east, bays: 9, ends: [-1] })
     stonework(k, [-w / 2, w / 2], base, soffitAt, 3, 3.1, [0.75, 3.1])
   })
   wall(k, p[3], p[4], (w) => {
@@ -243,6 +251,8 @@ export function fiftySixty(k: Kit, site: Feature) {
       if (i % 2) ribs(k, 0, y + 0.42, 0.01, w - 0.4, 0.6, 'grate:#3c4145', 6)
     }
     k.box(0, 20.6, -0.7, w, 0.4, 1.4, dark)
+    // Both blocks close the ends of the terraces and of the recess below them.
+    for (const s of [-1, 1]) jamb(k, (s * w) / 2, (base + 20.8) / 2, -0.6, 1.2, 20.8 - base, pale)
     pane(k, [l, r], [base, 7.1], -0.4, dark)
     k.at(0, foot(p[9], p[10]), 0, 0, () => {
       glaze(k, [-2.4, 2.4], [0, 2.6], -0.36, { frame: dark, glass: 'glass:#4d6066', bars: [0.25, 0.5, 0.75] })

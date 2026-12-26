@@ -89,6 +89,12 @@ test('The chapel is roofed from the tower to the apse and over both transepts an
 test('The turret and the porch stop walkers, and the lawn beside them stays clear', () => {
   assert.equal(streetClear(...chapelAt(turret.u, turret.v), 0.3), false)
   assert.equal(streetClear(...chapelAt(turret.u + 1.5, turret.v), 0.2), false)
+  // All eight sides, also the one with the low door, and room to pass before it
+  for (let i = 0; i < 8; i++) {
+    const [s, c] = [Math.sin((i * Math.PI) / 4), Math.cos((i * Math.PI) / 4)]
+    assert.equal(streetClear(...chapelAt(turret.u + 1.5 * s, turret.v + 1.5 * c), 0.1), false, 'side ' + i)
+  }
+  assert.ok(streetClear(...chapelAt(turret.u + 1.7, turret.v + 1.7), 0.35))
   assert.equal(streetClear(...chapelAt(porch.east - 0.2, 10), 0.3), false)
   assert.ok(streetClear(...chapelAt(porch.east + 2.5, 10), 0.4))
   const [x, z] = chapel.view as number[]

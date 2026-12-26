@@ -189,7 +189,8 @@ function paintGate(k: Kit) {
     grid(k, 1, 3.4, [5, 4], 0.6, { bars: timber })
   })
   face(k, at(library, G, depth), at(library, G, 0), (w) => {
-    quad(k, 0, w, deck, head, 0, timber)
+    // The boards stand clear of the brick side of the tower.
+    quad(k, 0, w, deck, head, 0.012, timber)
     grid(k, 0.8, 3.7, [13, 3], 0.6, { bars: timber, tint: 'glass:#8f8468', tall: 0.8 })
     for (let x = 0.8; x < 8.7; x += 0.6) quad(k, x + 0.08, x + 0.52, deck + 0.2, 3.5, 0.03, 'matte:#744a30')
   })
@@ -399,6 +400,14 @@ function paintOffices(k: Kit) {
     [walk, foot],
   ]
   end(k, offices, 0, section, false)
+  // At the other end the overhang shows beside the corner tower.
+  const beside: Vec2[] = [
+    [out, 5.95],
+    [out, 8.66],
+    [0.5, 9.87],
+    [0.5, 5.95],
+  ]
+  end(k, offices, length, beside, true)
   // The corner tower rises to High Court, over the place where the Bin Brook runs through.
   const tower: Vec2[] = [
     [-816.8, -154.1],
@@ -729,7 +738,9 @@ function paintDeck(k: Kit) {
     deck,
     paver
   )
+  // The parapet starts at the west end of the range.
   const edge: Vec2[] = [
+    [-932.09, -76.98],
     [-932.4, -75.7],
     [-918.5, -72.7],
     [-916.2, -68.3],

@@ -1,5 +1,6 @@
 import type { Kit } from '../kit'
 import { brick, cap, from, gardenRoom, lead, metal, range, rect, shell } from '../regional/wolfsonParts'
+import { sheet } from '../regional/placeParts'
 import type { BuildingDetail } from './types'
 
 // KSJ Room of Wolfson College, between the dining hall and Bredon House. Ferrey and
@@ -21,7 +22,18 @@ const model: BuildingDetail = {
       const link = w - 1.7
       shell(k, rect(0.1, link, -12.3, 0), [-0.35, 5.4], brick, [
         (d) => gardenRoom(k, d, { open: 3, n: 7, h: 6.4 }),
-        null,
+        // Lead side above the brick joint
+        (d) =>
+          sheet(
+            k,
+            [
+              [0, 5.4, 0],
+              [d, 5.4, 0],
+              [d - 0.45, 6.4, -0.42],
+              [0.45, 6.4, -0.42],
+            ],
+            lead
+          ),
         (d) => gardenRoom(k, d, { open: 0, n: 6, h: 6.4 }),
         null,
       ])

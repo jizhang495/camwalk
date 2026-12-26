@@ -164,7 +164,26 @@ ring('steps', southSteps, lowEdge, highEdge, 4)
 // The last length of each flight runs in below the bastion, whose face bends away from it.
 lay('steps', lowEdge(14), lowEdge(25.3), highEdge(19.8), highEdge(14), 4)
 lay('steps', lowEdge(41.7), lowEdge(53), highEdge(53), highEdge(47.2), 4)
-ring('flags', [-46, -32.5, -14.3, 5, 25, 43, 62, 76, 90], highEdge, outside)
+/** The straight lengths of an edge between these angles, so that two pieces share one line. */
+const straight = (edge: (t: number) => Point, angles: number[]) => (t: number) => {
+  const i = Math.max(
+    1,
+    angles.findIndex((a) => t <= a + 1e-6)
+  )
+  const [p, q] = [edge(angles[i - 1]), edge(angles[i])],
+    turn = (t * Math.PI) / 180
+  const aside = ([x, , z]: Point) => (x - middle[0]) * Math.sin(turn) - (z - middle[1]) * Math.cos(turn)
+  const s = aside(p) / (aside(p) - aside(q))
+  return p.map((v, j) => mix(v, q[j], s)) as Point
+}
+const heads = [...eastSteps, 19.8, 25, 43, 47.2, ...southSteps, 90],
+  rims = [-46, -32.5, -14.3, 5, 25, 43, 62, 76, 90]
+ring(
+  'flags',
+  [...new Set([...heads, ...rims])].sort((a, b) => a - b),
+  straight(highEdge, heads),
+  straight(outside, rims)
+)
 
 /** Half round bastion between both flights, with its coping at the height of a seat behind. */
 export const bastion = { r: 2.3, back: 0.62, coping: 2.78, thick: 0.34, turn: 33.5 }

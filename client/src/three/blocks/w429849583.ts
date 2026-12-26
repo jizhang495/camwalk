@@ -101,7 +101,7 @@ export default {
               dormer(k, x, [1.25, 1.1], { eaves, slope, back: 0.7, finish: roof, paint: '#4a3a30' })
           },
         },
-        null,
+        6.4,
       ],
       roof: { finish: roof, cope: stone, over: 0.16 },
     })

@@ -75,6 +75,17 @@ export const birches: [at: Vec2, height: number][] = [
 ]
 for (const [i, [at]] of birches.entries()) round(hallId + '-birch-' + i, at, 0.15, 1.7)
 
+/** Posts of the bar front and the porch of the pub. The walls behind them are in drawnWalls.ts. */
+const posts: Vec2[] = [
+  [2437.4, 1634.5],
+  [2436.7, 1636],
+  [2435.7, 1640.2],
+  [2434.7, 1644.45],
+  [2433.72, 1648.75],
+  [2433.95, 1650],
+]
+for (const [i, at] of posts.entries()) round(pubId + '-post-' + i, at, 0.12, 1.7)
+
 /** Hedge under the windows of the building beside the hall. */
 export const annexeHedge = { a: [2366.35, 1603.2] as Vec2, b: [2370.3, 1610.55] as Vec2, h: 1.02, deep: 0.75 }
 guard(annexeId + '-hedge', annexeHedge.a, annexeHedge.b, annexeHedge.deep, annexeHedge.h)

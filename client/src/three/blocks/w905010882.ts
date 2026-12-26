@@ -166,7 +166,7 @@ const model: BuildingDetail = {
           : []
         storeyWall(plot, p, q, top, [...panes, ...door], () => {
           k.box(w / 2, top + 0.03, -0.12, w + 0.04, 0.09, 0.34, capping)
-          sheet(k, 0, w, top - 0.03, top + 0.0, 0.05, zinc)
+          sheet(k, 0, w, top - 0.03, top + 0.0, 0.058, zinc)
           if (i === 1) {
             joint(k, 3, 3, 9.1)
             joint(k, 6.85, 3, 9.1)

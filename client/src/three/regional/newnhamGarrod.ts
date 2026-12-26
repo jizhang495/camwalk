@@ -245,7 +245,7 @@ export function windows(k: Kit, wall: Wall, { x, w, court, clear }: Column, tint
       if (court) railing(k, x, -0.05, w - 0.02, next[0] + 0.02, 1.08)
     } else course(k, l, r, high, top, tint)
     // Bricks on end above each head.
-    k.box(x, high + 0.056, -0.05, 0.112, w + 0.02, 0.11, soldier, 0, 0, Math.PI / 2)
+    k.box(x, high + 0.048, -0.05, 0.112, w + 0.02, 0.11, soldier, 0, 0, Math.PI / 2)
   })
 }
 

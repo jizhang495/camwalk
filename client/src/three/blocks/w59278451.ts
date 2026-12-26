@@ -103,6 +103,7 @@ export default {
         rect(k, x - 0.72, x + 0.72, 4.72, 5.88, 0.026, 'glass:#4b5864')
       }
     })
+    wall(n2, n1, 2.6, 0)
     wall(nw, sw, -0.6, 8, (w) => lights(w, 8, 4.4))
     // Low side of the hall between the stair and the western block
     wall(n1, n0, -0.6, 5, (w) => {
@@ -122,6 +123,7 @@ export default {
       [SW, SE, r2, r1],
       [SE, NE, r2],
       [NE, [254, 7.35, 1045.6] as P3, r2],
+      [[254, 7.35, 1045.6] as P3, N1, r2],
       [N1, N0, r1, r2],
       [N0, NW, r1],
       [NW, SW, r1],

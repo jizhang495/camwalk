@@ -32,8 +32,7 @@ const model: BuildingDetail = {
           ]),
           look: { across: 3, frame: dark, glass: 'glass:#4a5962' },
         }),
-        right: false,
-        back: false,
+        // The right side and the back are plain. The light well beside the hall shows them.
         left: (n) => ({ holes: ranks([n / 2], 2.4, [[8, 9.8]]), look: { across: 3, frame: dark } }),
       })
       face(k, [w * 0.2, -deep * 0.5], [w * 0.8, -deep * 0.5], (n) =>

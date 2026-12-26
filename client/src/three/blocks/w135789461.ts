@@ -212,6 +212,17 @@ function street(k: Kit, w: number) {
     k.rod(a[0], a[1], a[2], b[0], b[1], b[2], 0.09, tile, 6)
     k.rod(b[0], b[1], b[2], high[j][0], high[j][1], high[j][2], 0.09, tile, 6)
   })
+  // The tiles reach past the rear wall as far as they do beside the wing. Boards close them from below.
+  sheet(
+    k,
+    [
+      [l, eaves + 0.06, n],
+      [10.3, eaves + 0.06, n],
+      [10.3, eaves + 0.06, rear],
+      [l, eaves + 0.06, rear],
+    ],
+    white
+  )
   sheet(k, high, 'matte:#77756f')
   k.box(13.5, 15.25, -11.6, 13, 6.5, 5.6, redBrick)
   k.box(13.5, 18.53, -11.6, 13.1, 0.1, 5.7, 'matte:#8a8379')

@@ -83,7 +83,7 @@ function opening(k: Kit, a: Opening) {
       for (const y of [0.41, 1.59]) k.box(x - w * 0.18, y, -0.26, w * 0.64, 0.06, 0.039, iron)
       k.cyl(x + w * 0.3, 1.04, -0.23, 0.059, 0.059, 0.086, bronze, 8, right)
     }
-    k.box(x, sill - 0.045, 0, w + 0.38, 0.09, 0.57, mould)
+    k.box(x, sill - 0.037, 0, w + 0.38, 0.09, 0.57, mould)
     return
   }
   for (let y = sill + 0.58; y < spring - 0.1; y += 0.63)

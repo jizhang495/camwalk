@@ -50,6 +50,9 @@ function outside(k: Kit, { w, side }: Wall, base: number) {
     const y = floors[i],
       z = i * 0.07
     boards(k, 0, w, y, Y, z, i + side.charCodeAt(0))
+    // The storeys that stand out meet at the corners
+    quad(k, -z, 0, y, Y, z, old)
+    quad(k, w, w + z, y, Y, z, old)
     // Each floor stands a little further out, over a shadow
     if (i) k.box(w / 2, y - 0.01, z / 2, w + 2 * z, 0.05, z + 0.02, gap)
     const n = 9,
@@ -63,8 +66,8 @@ function outside(k: Kit, { w, side }: Wall, base: number) {
     if (!north || i) return
     // Way in by the east corner, and doors to the garden
     window(k, 1.7, y + 0.82, 0)
-    quad(k, 3.6, 5.3, 0.05, 2.75, 0.012, lining)
-    quad(k, 3.75, 4.6, 0.1, 2.6, 0.02, 'glass:#2c3134')
+    quad(k, 3.6, 5.3, 0.05, 2.75, 0.028, lining)
+    quad(k, 3.75, 4.6, 0.1, 2.6, 0.036, 'glass:#2c3134')
     for (let j = 0; j < 6; j++) {
       const x = 7.4 + j * 3.2
       k.box(x, 1.55, 0.03, 1.75, 2.35, 0.12, oak)

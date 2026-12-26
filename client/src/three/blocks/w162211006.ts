@@ -132,8 +132,11 @@ const model: BuildingDetail = {
           felt
         )
       const [start, deep] = [0.8, 5.5]
-      roof(low, [-3.4, 0.73], [0, 0], [start, 0], [start, 6.22], [-2.85, 6.2])
+      roof(low, [-3.4, 0.73], [0, 0], [start, 0], [1.16, 6.25], [-2.85, 6.2])
       roof(mid, [1.16, deep], [7.5, deep], [7.65, 8.75], [1.71, 9.06])
+      // Step between the two flat roofs
+      roof(mid, [start, deep], [1.16, deep], [1.16, 6.25])
+      facing(k, [1.16, -6.25], [start, -deep], (w) => panel(k, 0, w, low - 0.05, mid, 0, block))
       k.at(start, 0, -deep, -Math.PI / 2, () => {
         boards(k, 0, deep, low, 3.85)
         lights(k, 1.6, deep - 0.6, 3.88, 5.35)

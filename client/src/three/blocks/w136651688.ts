@@ -174,6 +174,8 @@ function naveAndChancel(k: Kit) {
   roof(k, arch, east, [north, south], chancel.eaves, chancel.ridge, tile)
   wall(k, [arch, south], [east, south], box(east - arch, 5, chancel.eaves))
   wall(k, [east, north], [arch, north], box(east - arch, 5, chancel.eaves))
+  // Down to the ground where the chancel passes the end of the aisle
+  wall(k, [east, north], [east - 0.5, north], box(0.5, base, 5))
   const ring: Vec2[] = [
     [east, south],
     [34.3, south - 1.3],
