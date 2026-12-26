@@ -58,7 +58,7 @@ export function sash(k: Kit, o: Sash, head: string) {
   gauged(k, { x, sill, w, h }, head)
   lining(k, outline({ x, sill, w, h }), 0, -0.13, reveal)
   sashWindow(k, x, sill + h / 2, -0.135, w, h, lights, paint)
-  k.box(x, sill - 0.045, 0.02, w + 0.2, 0.09, 0.2, '#e6e4dd')
+  k.box(x, sill - 0.04, 0.02, w + 0.2, 0.09, 0.2, '#e6e4dd')
   if (o.box) planter(k, x, sill, w - 0.1, o.box === 'iron')
 }
 
