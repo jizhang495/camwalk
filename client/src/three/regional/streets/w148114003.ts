@@ -36,7 +36,7 @@ const cavendish: BlockOptions = {
 export default {
   blocks: [
     // No glazing against the Hall or its neighbours. The long eastern
-    // range has a separate tower and a recessed door over w148114015.
+    // range has the recessed Cavendish Door over w148114015.
     [
       'w148113981',
       'studentRooms',
@@ -60,19 +60,20 @@ export default {
           28: ['.'],
           29: ['www', 'wdw'],
         },
-        // Local X follows the south door. Short spurs either side of the square
-        // tower have their own faceted caps, clear of the longer cross-ridges.
+        // Local X follows the south door. EA P_10771 (11 Dec 2019) shows
+        // the two levels of the link crossing into Queen’s Wing and a low
+        // north return behind the court gable. Keep the passage solid.
         bars: [
           { at: [-23.59, 27.02, 17.6, 26.63] },
           { at: [-23.59, -16.71, 7.35, 43.41] },
           { at: [-23.59, -13.8, 17.61, 43.41] },
           { at: [-0.06, 10.45, -0.05, 26.63] },
           { at: [17.58, 27.02, 17.61, 42.05] },
-          { at: [20.2, 27.02, -0.5, 42.05] },
-          { at: [20.2, 28.91, -0.5, 8.78] },
-          { at: [20.2, 35.45, 12.58, 22.84], ridge: 15.7 },
-          { turret: [28.04, 5.98, 3.11], ridge: 17.31 },
-          { turret: [34.88, 22.81, 1.65], ridge: 16.7 },
+          { at: [20.2, 27.02, 7.6, 42.05] },
+          { at: [20.2, 35.45, 12.58, 20.25], ridge: 15.7 },
+          { at: [20.2, 26.45, -0.5, 7.6], roof: 'flat', eaves: 7.15, cover: 'felt:#777675' },
+          { at: [26.45, 31, -0.5, 8.9], roof: 'flat', eaves: 4.2, cover: 'felt:#777675' },
+          { at: [26.95, 36.2, 20.25, 24.15], roof: 'flat', eaves: 4.7, cover: 'felt:#777675' },
         ],
         gablets: [[3, 0.46, 4.6, 2.77]],
         stacks: [
@@ -126,6 +127,8 @@ export default {
         roofLights: 4.4,
       },
     ],
+    // West of Great Hall. The tower above the east return of this
+    // lawn frontage has its own masonry in blocks/w148113994.ts.
     [
       'w148113994',
       'studentRooms',

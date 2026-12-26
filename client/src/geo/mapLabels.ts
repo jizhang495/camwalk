@@ -2,6 +2,7 @@ import { insetCityPoint, withinCity } from '@camwalk/shared'
 import { streetAxes } from '../three/streetPlan'
 import { city, type Vec2 } from './index'
 import { region } from './region'
+import { siteViews } from './glasshouseAndCintra'
 import { xuZhimo } from './xuZhimo'
 import { crippsApproach, landmarkSites } from './landmarkSites'
 import { greenAddresses } from './greenStreet'
@@ -47,6 +48,7 @@ export const addressLabels: Record<string, string> = {
   ...Object.fromEntries(exteriorStops.map(({ name, address }) => [name, address])),
   ...Object.fromEntries(regionalCourtViews.map(({ name, address }) => [name, address + ' · Exterior only'])),
   ...Object.fromEntries(regionalStreetViews.map(({ name, address }) => [name, address])),
+  ...Object.fromEntries(siteViews.map(({ name, address }) => [name, address])),
   ...Object.fromEntries(shopApproaches.map(({ name, address }) => [name, address])),
   ...Object.fromEntries([...landmarkSites, crippsApproach].map((site) => [site.name, site.address])),
   'Scott’s Building · Alan Turing plaque': 'King’s College · Trumpington Street',
@@ -99,6 +101,7 @@ const photographed = new Set(viewpoints.map((s) => s.name))
 const campusRooms = new Set(exteriorStops.map((s) => s.name))
 const overrides: Record<string, Category> = {
   ...Object.fromEntries(regionalStreetViews.map(({ name }) => [name, 'Streets'])),
+  ...Object.fromEntries(siteViews.map(({ name }) => [name, 'Sights'])),
   'Downing Site': 'Colleges',
   'Social Anthropology': 'Colleges',
   '14A Trinity Street': 'Services',

@@ -172,6 +172,9 @@ const model: BuildingDetail = {
   id,
   name: 'The Fat Lounge, 1 to 5 Station Road',
   aliases: ['Great Northern Hotel'],
+  // The mapped Smokeworks closed here in April 2026. Its Free School Lane branch has its own pin.
+  // https://camra.org.uk/pubs/fat-lounge-cambridge-131497
+  tenantUnverified: true,
   view: [951, 999.5, 953.5, 986.1, 4.5],
   eaves,
   roofRise: 0,

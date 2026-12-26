@@ -13,11 +13,16 @@
     {
       "name": "Street front, 18 October 2015",
       "source": "https://www.geograph.org.uk/photo/4904324"
+    },
+    {
+      "name": "4 and 5 Bene't Place",
+      "source": "https://docs.planning.org.uk/20260413/179/TCUXONDXFGB00/99odfkwzsocx9abs.pdf#page=1",
+      "windows": "Greater Cambridge Shared Planning acknowledged application 26/01314/LBC on 13 April 2026. The proposed medical practice and external ramp concern the basement of the former teaching premises."
     }
   ],
   "issues": [
     "The listing gives two storeys and seven windows. The model follows the later photographs with three storeys and eight windows per row.",
-    "The verandah depth, ironwork pattern and rear elevations are estimates. No dated evidence confirms the present occupier."
+    "The verandah depth, ironwork pattern and rear elevations are estimates. The application does not confirm that the ramp has been built or that a practice has opened. No occupier is named on the model."
   ],
   "lastVerified": "2026-12-26"
 }

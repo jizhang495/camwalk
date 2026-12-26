@@ -8,6 +8,7 @@ import {
   destinations,
   distance,
   inCity,
+  isDirectoryStreet,
   resolveWaypoint,
   searchWaypoints,
   snapDestination,
@@ -171,9 +172,11 @@ test('Street names select their own approaches, with room past the signs and par
   }
 })
 
-test('Every mapped street inside the playable region is searchable, including clipped streets', () => {
+test('Every directory street inside the playable region is searchable, including clipped streets', () => {
   const names = new Set(
-    [...city.roads, ...region.roads].filter((f) => f.tags.name && f.points.some(inCity)).map((f) => f.tags.name)
+    [...city.roads, ...region.roads]
+      .filter((f) => isDirectoryStreet(f) && f.points.some(inCity))
+      .map((f) => f.tags.name)
   )
   for (const name of names) {
     const target = resolveWaypoint(name)

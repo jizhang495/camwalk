@@ -1,11 +1,12 @@
 import { cityBounds, terrainHeight, withinCity } from '@camwalk/shared'
 import type { Vec2 } from './index'
+import { missesEntrance } from './closedApproaches'
 import { besideWall, crossesWall, nearest, streetClear } from '../three/streetPlan'
 import { streetObstacles } from '../three/fixtures'
 import { placedFloors } from '../three/regional/bridgeDecks'
 import { bridgeRoutes, deck, directions, guard, raised, tracks, underneath, slender } from './bridgeRoutes'
-import { regionalFloor } from '../three/walkHeight'
-import { axisHeight } from '../three/motor'
+import { regionalFloor, walkHeight } from '../three/walkHeight'
+import { axisHeight, clearance, radius } from '../three/motor'
 
 // Preserve the 1.2 m lattice through the college gates. A dense grid of
 // predecessor and distance arrays would cost hundreds of MB at city scale.
@@ -84,6 +85,34 @@ function placeFurniture() {
   }
 }
 type Clear = (x: number, z: number) => boolean
+function besideFurniture(x: number, z: number) {
+  return furniture
+    .get(furnished(x, z))
+    ?.some((f) => Math.abs(x - f.pos[0]) < f.r + 0.46 && Math.hypot(x - f.pos[0], z - f.pos[1]) < f.r + 0.46)
+}
+// The discs at the sample points overlap across the full diameter of the
+// player, including separation. Even halfway between samples a thin wall
+// cannot slip between them. Use this only on surveyed ground passages.
+const pitch = 0.18
+const guideRadius = Math.hypot(radius + clearance, pitch / 2)
+// A rotated rectangular opening may extend a little beyond the building
+// outline. Follow its actual side walls all the way to the two mouths.
+type Guide = { sides: [Vec2, Vec2][] }
+function clearGuide([x, z]: Vec2, [u, v]: Vec2, guide: Guide) {
+  const n = Math.max(1, Math.ceil(Math.hypot(u - x, v - z) / pitch))
+  let y = terrainHeight(x, z)
+  for (let i = 0; i <= n; i++) {
+    const X = x + ((u - x) * i) / n,
+      Z = z + ((v - z) * i) / n
+    const floor = walkHeight(X, Z, y)
+    if (Math.abs(floor - y) > 0.25 || !streetClear(X, Z, guideRadius, false, floor) || besideFurniture(X, Z))
+      return false
+    for (const [a, b] of guide.sides) if (nearest(X, Z, a, b) < guideRadius ** 2) return false
+    y = floor
+  }
+  return true
+}
+
 type Scratch = {
   prev: Int8Array
   score: Int32Array
@@ -110,7 +139,13 @@ export function navigationGrid() {
   const scratch: Scratch[] = []
   // Keep strokes in registration order, but rasterise only the 76.8 m tiles
   // a route actually visits. The first pin no longer paints the whole city.
-  type Stroke = { a: Vec2; b: Vec2; r: number; obstacle: boolean; passage: boolean | 'centreline' | 'fitted' }
+  type Stroke = {
+    a: Vec2
+    b: Vec2
+    r: number
+    obstacle: boolean
+    passage: boolean | 'centreline' | 'fitted' | Guide
+  }
   type Box = { west: number; east: number; north: number; south: number }
   const pending = new Array<(Stroke & { turn: number })[] | undefined>(cols * rows)
   // Lines which are only worked out for the tiles in use, each kind in its turn.
@@ -120,8 +155,13 @@ export function navigationGrid() {
   // a point inside its own cell after checking clearance on the guide.
   // Keep ordinary narrow walks on the original two clearance checks.
   const narrow = new Map<number, Vec2 | null>()
+  const guided = new Map<number, Guide>()
   const gateTiles = new Set<number>()
   function paint(page: Uint8Array, n: number, { a, b, r, obstacle, passage }: Stroke) {
+    const guide = typeof passage === 'object' ? passage : undefined
+    // A guide only claims the cells it crosses. Leave cells beside it
+    // on their ordinary clearance checks, even if the guide is blocked.
+    const reach2 = guide ? (step / 2) ** 2 : 1.32 ** 2
     const x0 = (n % cols) * side,
       z0 = Math.floor(n / cols) * side
     const pad = r + 1.3
@@ -141,9 +181,9 @@ export function navigationGrid() {
       for (let x = left; x <= right; x++) {
         const d = nearest(world(x), y, a, b)
         if (d >= pad * pad) continue
-        if (passage && d < 1.32 ** 2) {
+        if (passage && d < reach2) {
           const id = x + z * width
-          if (!narrow.has(id)) narrow.set(id, null)
+          if (!guide && !narrow.has(id)) narrow.set(id, null)
           // On a 1.64 m timber deck the 1.2 m grid can put a walker
           // beyond the parapet. Use the nearest stretch at a bend.
           if (passage !== true) {
@@ -154,10 +194,12 @@ export function navigationGrid() {
               const t = ((world(x) - a[0]) * dx + (y - a[1]) * dz) / (dx * dx + dz * dz || 1)
               const u = Math.max(0, Math.min(1, t))
               const projected: Vec2 = [a[0] + u * dx, a[1] + u * dz]
-              if (streetClear(...projected, 0.49)) {
+              if (streetClear(...projected, guide ? guideRadius : 0.49)) {
                 centres.set(id, projected)
-                if (besideWall(projected)) gateTiles.add(n)
-                narrow.set(id, passage === 'fitted' && d < (step / 2) ** 2 ? projected : null)
+                if (guide) guided.set(id, guide)
+                else if (p) guided.delete(id)
+                if (guide || besideWall(projected)) gateTiles.add(n)
+                narrow.set(id, guide || (passage === 'fitted' && d < (step / 2) ** 2) ? projected : null)
               }
             }
           }
@@ -300,12 +342,16 @@ export function navigationGrid() {
           }
           if (stacked.has(n) && railBetween([x, z], point(id), level)) continue
           if (cellCost(id, costsAt(n, id >= count), k) && (!landing || clearLanding(id))) {
+            // The pin can be around the corner from the projected point.
+            const guide = guided.get(id)
+            if (guide && !landing && !clearGuide([x, z], point(id), guide)) continue
             const shut = skip && pocket(id, limit)
             if (shut) {
               shut.forEach((other) => skip.add(other))
               continue
             }
             if (crossesWall([x, z], point(id))) {
+              if (guide) continue
               if (d < across) {
                 across = d
                 beyond = id
@@ -316,7 +362,8 @@ export function navigationGrid() {
             }
           }
         }
-    return best < 0 ? beyond : best
+    const id = best < 0 ? beyond : best
+    return id >= 0 && missesEntrance(x, z, point(id)) ? -1 : id
   }
   // Searches come past the same corners again and again. Keep what was found there by tile:
   // two bits for each diagonal, for one that was looked at and one that is open.
@@ -329,7 +376,11 @@ export function navigationGrid() {
       j = index(a),
       bit = 1 << (2 * edges.indexOf(b - a) - 8)
     if (!(known[j] & bit)) {
-      const open = narrow.has(a) && narrow.has(b) && openStep(a, b, (x, z) => streetClear(x, z, 0.47))
+      const guide = guided.get(a)
+      const open =
+        guide && guide === guided.get(b)
+          ? passesGate(a, b)
+          : narrow.has(a) && narrow.has(b) && openStep(a, b, (x, z) => streetClear(x, z, 0.47))
       known[j] |= open ? bit * 3 : bit
     }
     return (known[j] & (bit * 2)) !== 0
@@ -350,7 +401,17 @@ export function navigationGrid() {
   const clearStep = (a: number, b: number) =>
     once(steps, a, b, () => openStep(a, b, (x, z) => clearAt(x, z, 0.47, a >= count && b >= count)))
   // A cell moved onto the line of a gate can face its neighbour across the post or the wall beside it.
-  const passesGate = (a: number, b: number) => once(gates, a, b, () => !crossesWall(point(a), point(b)))
+  // Projecting a cell can stretch even a cardinal step across a thin
+  // partition. Sweep every link into, along and out of a guided passage.
+  const passesGate = (a: number, b: number) =>
+    once(gates, a, b, () => {
+      const p = point(a),
+        q = point(b)
+      if (crossesWall(p, q)) return false
+      const from = guided.get(a),
+        to = guided.get(b)
+      return (!from || clearGuide(p, q, from)) && (!to || to === from || clearGuide(p, q, to))
+    })
   // Between the corners of two benches, neither cardinal neighbour is free.
   const openCorner = (a: number, b: number) => stacked.has(tile(a % count)) && clearStep(a, b)
   function openStep(a: number, b: number, clear: Clear) {
@@ -359,15 +420,7 @@ export function navigationGrid() {
     for (let i = 1; i < 9; i++) {
       const X = x + ((u - x) * i) / 9,
         Z = z + ((v - z) * i) / 9
-      if (
-        !clear(X, Z) ||
-        furniture
-          .get(furnished(X, Z))
-          ?.some(
-            (f) => Math.abs(X - f.pos[0]) < f.r + 0.46 && Math.hypot(X - f.pos[0], Z - f.pos[1]) < f.r + 0.46
-          )
-      )
-        return false
+      if (!clear(X, Z) || besideFurniture(X, Z)) return false
     }
     return true
   }
@@ -402,9 +455,6 @@ export function navigationGrid() {
   let lastDestination = -1
   const remaining = new Map<number, number>()
   const turns: Vec2[] = []
-  function tail(start: Vec2, src: number) {
-    return [start, point(src), ...turns.slice(0, remaining.get(src)).reverse()]
-  }
 
   function route(start: Vec2, end: Vec2, fromY?: number, toY?: number): Vec2[] {
     const src = snap(start, false, fromY),
@@ -428,7 +478,29 @@ export function navigationGrid() {
     return a === src && b === dest ? path : search(start, end, a, b)
   }
   function search(start: Vec2, end: Vec2, src: number, dest: number): Vec2[] {
-    if (dest === lastDestination && remaining.has(src)) return tail(start, src)
+    function tail() {
+      const path = [start, point(src)]
+      if (src !== dest) path.push(...turns.slice(0, remaining.get(src)).reverse())
+      // Avoid walking backwards to a rounded cell when the pin already
+      // lies on the first or last leg. Sweep the shortened leg as well.
+      const onLeg = (pin: Vec2, cell: Vec2, next: Vec2, guide: Guide) =>
+        nearest(...pin, cell, next) < clearance ** 2 && clearGuide(pin, next, guide)
+      const from = guided.get(src)
+      if (from && path.length > 2 && onLeg(start, path[1], path[2], from)) path.splice(1, 1)
+      // In a narrow court, the pin can be well beyond the last grid cell.
+      // Snap already swept this connector. Keep it separate from cached turns.
+      const to = guided.get(dest)
+      if (to) {
+        const last = path.length - 1
+        const d = Math.hypot(end[0] - path[last][0], end[1] - path[last][1])
+        if (d > 0.001 && d <= 2 * step) {
+          if (onLeg(end, path[last], path[last - 1], to)) path[last] = end
+          else path.push(end)
+        }
+      }
+      return path
+    }
+    if (src === dest || (dest === lastDestination && remaining.has(src))) return tail()
     const pages: Scratch[] = new Array(cols * rows)
     let used = 0
     const page = (id: number) => pages[tile(id)] ?? open(tile(id))
@@ -457,7 +529,6 @@ export function navigationGrid() {
       buffer.score.fill(maxScore)
       return (pages[n] = buffer)
     }
-    if (src === dest) return [start, point(dest)]
     // Search from both ends. If a courtyard is closed, the search from
     // that side runs out of space almost immediately. A one-sided search
     // could otherwise flood the entire city before reporting no route.
@@ -489,6 +560,7 @@ export function navigationGrid() {
         if (
           i &&
           (i === path.length - 1 ||
+            guided.has(path[i]) ||
             path[i + 1] - path[i] !== path[i] - path[i - 1] ||
             (!centres.has(path[i]) && (centres.has(path[i - 1]) || centres.has(path[i + 1]))) ||
             // The narrow approach and timber path can turn even when grid steps line up.
@@ -499,7 +571,7 @@ export function navigationGrid() {
         )
           turns.push(point(path[i]))
       }
-      return tail(start, src)
+      return tail()
     }
     // Integer A* buckets, biased toward the goal on long trips so a single
     // walk does not exhaustively search kilometres of side streets.
@@ -639,6 +711,10 @@ export function navigationGrid() {
 
   return {
     stroke,
+    /** A surveyed ground line through a pinch or between a passage's side walls. */
+    guide(points: Vec2[], sides: Guide['sides'] = []) {
+      stroke(points, 1, false, { sides })
+    },
     /** Lines like those of `stroke` for each square of the map as a route first comes there. */
     strokes(lines: (box: Box) => Vec2[][], r: number, passage: Stroke['passage'] = false) {
       late.push({ turn: ++turn, lines, r, passage })

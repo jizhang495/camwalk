@@ -14,13 +14,14 @@ import { streetObstacles } from '../three/fixtures'
 import { laundressGates } from '../three/MillApproach'
 import { millApproach, millBerth } from '../three/life/millBerth'
 import { saxCorner } from '../three/life/saxCorner'
-import { city, type Vec2 } from './index'
+import { city, type Feature, type Vec2 } from './index'
 import { isCentre, region } from './region'
 import { placeWays } from '../three/regional/places'
 import { footWidth, riversideWalk } from '../three/regional/roadSection'
 import { parkedCars } from '../three/regional/parkingPlan'
 import { navigationGrid } from './navigationGrid'
 import { grantaApproach, landingRoute } from './landingRoute'
+import { servicePinLevel } from './servicePin'
 import { coreJunctions, parsonsGate, parsonsPassage } from './coreJunctions'
 import {
   cityStops,
@@ -767,6 +768,13 @@ for (const site of exteriorStops) physicalPins.set(site.name, site.pin)
 physicalPins.set('Scudamore’s Mill Lane Punting Station', [-107.2, 277.02])
 export const physicalPosition = (place: Waypoint) => physicalPins.get(place.name) ?? place.pos
 
+// The service drives at Petersfield Mansions share the name of the flats
+// (w134555065). Only the two inner ways carry a private access tag.
+const homeDrives = new Set(['w3986799', 'w642028186', 'w642028187'])
+export function isDirectoryStreet({ id, tags }: Feature) {
+  return !!tags.name && (tags.highway !== 'service' || !homeDrives.has(id))
+}
+
 function makeDirectory() {
   const entries: { place: Waypoint; keys: string[] }[] = []
   const indexed = new Map<string, Waypoint>()
@@ -846,11 +854,12 @@ function makeDirectory() {
   // Streets span multiple OSM ways. Take the midpoint of their longest
   // in-bounds segment, never the centroid of a curve across a city block.
   const roads = new Map<string, { length: number; pos: Vec2 }>()
-  for (const {
-    tags: { name },
-    points,
-  } of [...streetAxes, ...region.roads]) {
-    if (!name) continue
+  for (const way of [...streetAxes, ...region.roads]) {
+    if (!isDirectoryStreet(way)) continue
+    const {
+      points,
+      tags: { name },
+    } = way
     for (let i = 1; i < points.length; i++) {
       const a = points[i - 1],
         b = points[i]
@@ -878,6 +887,8 @@ function makeDirectory() {
     "Jordan's Yard": [44, -526.7],
     'Hope Street Yard': [1838.2, 736.3],
     'Tredgold Lane': [1116.6, -418.9],
+    // Use the Hills Road arm (w4235425). The longer arm beyond the gate is private.
+    "St Paul's Walk": [815.2, 736.4],
   }
   for (const [name, { pos }] of roads) add(name, junctions[name] ?? pos)
   // Historic tenant nodes replaced by more recent photographed shopfronts.
@@ -969,6 +980,18 @@ function grid() {
     const { highway, access, foot } = f.tags
     if (!highway || foot === 'no' || access === 'private' || access === 'no' || highway.startsWith('motorway'))
       continue
+    // Wellbrook Way. The surveyed footway runs between w486138192 and
+    // w1098930166. Its mapped axis is only 24 cm from the first wall,
+    // 69 cm from the opposite corner. Follow the middle through the pinch.
+    if (f.id === 'w1098930163') {
+      const [a, b] = f.points
+      const d = distance(a, b)
+      const dx = (b[0] - a[0]) / d,
+        dz = (b[1] - a[1]) / d
+      const middle = (s: number): Vec2 => [a[0] + s * dx - 0.22 * dz, a[1] + s * dz + 0.22 * dx]
+      graph.guide([a, middle(3), middle(d - 4), b])
+      continue
+    }
     stroke(
       f.points,
       Math.max(1, roadWidth(f) * 0.42),
@@ -1363,9 +1386,23 @@ function grid() {
       'fitted'
     )
   }
-  // The stairs and bridges of the Lichfield Road flats are less than 3 m wide,
-  // and so are the passages between the homes.
-  for (const [, { walks }] of openGround) for (const walk of walks) stroke(walk, 1, false, 'fitted')
+  // Follow the actual openings of the two Ravensworth wings and the
+  // Norfolk Street arch. The mapped lines at Ravensworth graze the jamb
+  // of one and turn through the side wall of the other.
+  const passages = new Set(['w134668654', 'w134668655', 'w865475152'])
+  for (const [site, { walks, ceilings }] of openGround) {
+    if (passages.has(site.id) && walks.length === 1 && ceilings.length === 1 && ceilings[0].length === 4) {
+      const [a, b, c, d] = ceilings[0]
+      graph.guide(walks[0], [
+        [a, d],
+        [b, c],
+      ])
+    } else {
+      // The Lichfield Road stairs and bridges and many other passages
+      // are less than 3 m wide. Fit them on the usual clearance.
+      for (const walk of walks) stroke(walk, 1, false, 'fitted')
+    }
+  }
   // The footway between a parked car and the garden walls is not two cells wide.
   for (const { way, segment, centre } of parkedCars) {
     const f = region.roads.find((road) => road.id === way)!
@@ -1569,7 +1606,10 @@ export function snapDestination(pos: Vec2): Vec2 | undefined {
 export const enclosedGround = (pos: Vec2) => (cache ??= grid()).enclosed(pos)
 
 export function walkingRoute(start: Vec2, end: Vec2, fromY?: number, toY?: number): Vec2[] {
-  return landingRoute((cache ??= grid()).route, start, publicApproach(end), fromY, toY)
+  const target = publicApproach(end)
+  fromY ??= servicePinLevel(start, target, toY)
+  toY ??= servicePinLevel(target, start, fromY)
+  return landingRoute((cache ??= grid()).route, start, target, fromY, toY)
 }
 
 // These courts have their own landing spots. Offer a separate walk to a

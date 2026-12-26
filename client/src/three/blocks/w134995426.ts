@@ -164,6 +164,9 @@ function boarded(k: Kit, w: number) {
 const model: BuildingDetail = {
   id: 'w134995426',
   name: '94A Mill Road',
+  // H Gee's shop was vacant after the fire. Planning statement, March 2025, page 4.
+  // https://docs.planning.org.uk/20250307/179/SSNS3RDXI4B00/xyr94ivz1w0l0541.pdf#page=4
+  tenantUnverified: true,
   view: [1446, 497.2, 1440.3, 506.55, 4.05],
   ...millGables({
     front: [1442.7, 508],

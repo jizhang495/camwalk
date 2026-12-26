@@ -1,10 +1,11 @@
 import type { Vec2 } from './index'
 import type { Viewpoint } from './walkingRoute'
 import { region } from './region'
+import { siteViews } from './glasshouseAndCintra'
 import regionalBlockViews from './regionalBlockViews.json'
 
 // Address the public approach rather than e.g. a similarly named car park.
-// Only the way cameras below have atlas previews.
+// Preview cameras are selected in previews.ts.
 const regionAliases: Record<string, string[]> = {
   'Cambridge Railway Station': [
     'Cambridge Station',
@@ -177,6 +178,7 @@ export const regionalApproaches = [
   ...regionalStops.values(),
   ...regionalCourtViews,
   ...regionalStreetViews,
+  ...siteViews,
   stationShop('Caffè Nero', [1316.4, 1056], [1308.39, 1052.38], 'Nero Station Square'),
   stationShop('Greggs', [1323.6, 1041.6], [1315.14, 1037.72]),
   stationShop('Wasabi', [1329.6, 1027.2], [1321.88, 1023.06]),

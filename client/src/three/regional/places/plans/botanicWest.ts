@@ -7,12 +7,14 @@ export const range = (u: number, v: number): Vec2 => [
   +(548 + 0.991 * u + 0.134 * v).toFixed(2),
   +(1054 - 0.134 * u + 0.991 * v).toFixed(2),
 ]
-const block = (l: number, b: number, r: number, f: number): Quad => [
-  range(l, f),
-  range(r, f),
-  range(r, b),
-  range(l, b),
-]
+const block = (west: number, north: number, east: number, south: number) => {
+  const sw = range(west, south),
+    se = range(east, south),
+    ne = range(east, north),
+    nw = range(west, north)
+  const outline: Quad = [sw, se, ne, nw]
+  return { west, north, east, south, sw, se, ne, nw, outline }
+}
 /** Low houses on the south side of the corridor: middle, half width, eaves and ridge. */
 export const low: [at: number, half: number, eaves: number, ridge: number][] = [
   [26, 2.35, 1.9, 3.1],
@@ -27,6 +29,38 @@ export const front = 27.7
 // The projecting porch and round-headed doorway share the middle bay.
 export const tropicalCentre = 58.5
 export const porchHalfWidth = 2.9
+
+const corridor = block(10, 9, 91, 13)
+const teak = block(9.8, 12.8, 18.8, 26.6)
+const tropical = block(50, corridor.south, 67, 25)
+const porch = block(tropicalCentre - porchHalfWidth, tropical.south, tropicalCentre + porchHalfWidth, 28.3)
+const sheds = block(58, 5, 76, corridor.north)
+const houses = low.map(([at, half]) => block(at - half, corridor.south, at + half, front))
+
+// Trace the outside of the same surveyed houses used for collision. The teak
+// house overlaps the corridor by 20 cm. Keep the gaps between the low houses.
+const bays = [...houses, tropical].sort((a, b) => a.west - b.west)
+export const glasshouseOutline = [
+  teak.sw,
+  teak.se,
+  range(teak.east, corridor.south),
+  ...bays.flatMap((bay) => [
+    bay.nw,
+    bay.sw,
+    ...(bay === tropical ? [porch.nw, porch.sw, porch.se, porch.ne] : []),
+    bay.se,
+    bay.ne,
+  ]),
+  corridor.se,
+  corridor.ne,
+  sheds.se,
+  sheds.ne,
+  sheds.nw,
+  sheds.sw,
+  corridor.nw,
+  range(corridor.west, teak.north),
+  teak.nw,
+]
 
 export default {
   bounds: [557, 1045, 645, 1083],
@@ -44,15 +78,11 @@ export default {
     'w141329916',
   ],
   solids: [
-    ['corridor', block(10, 9, 91, 13), 4.4],
-    ['teak', block(9.8, 12.8, 18.8, 26.6), 6.6],
-    ['tropical', block(50, 13, 67, 25), 8],
-    ['tropical-porch', block(tropicalCentre - porchHalfWidth, 25, tropicalCentre + porchHalfWidth, 28.3), 5],
-    ['sheds', block(58, 5, 76, 9), 2.4],
-    ...low.map(([at, half, , ridge], i): [string, Quad, number] => [
-      'low-' + i,
-      block(at - half, 13, at + half, front),
-      ridge,
-    ]),
+    ['corridor', corridor.outline, 4.4],
+    ['teak', teak.outline, 6.6],
+    ['tropical', tropical.outline, 8],
+    ['tropical-porch', porch.outline, 5],
+    ['sheds', sheds.outline, 2.4],
+    ...houses.map(({ outline }, i): [string, Quad, number] => ['low-' + i, outline, low[i][3]]),
   ],
 } satisfies PlacePlan

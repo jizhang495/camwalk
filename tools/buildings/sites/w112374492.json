@@ -10,8 +10,25 @@
       "name": "Junction with New Court",
       "source": "https://historicengland.org.uk/listing/the-list/list-entry/1489406",
       "windows": "The 2024 New Court entry dates the squash courts to 1981 and describes the blank wall opposite staircases S and T."
+    },
+    {
+      "name": "Gym and squash courts",
+      "source": "https://www.fitz.cam.ac.uk/sites/default/files/RCCA%20Accounts%202015-1.pdf#page=8",
+      "windows": "Fitzwilliam College’s 2015 annual report dates the gym’s move into the squash building to July 2015."
+    },
+    {
+      "name": "Gym and squash courts",
+      "source": "https://www.fitz.cam.ac.uk/sites/default/files/Fitzwilliam%202015%20web%20part%20I.pdf#page=13",
+      "windows": "The 2015 College Journal describes a mezzanine inserted in one of the three courts. This accounts for the extra floor without raising the roof."
+    },
+    {
+      "name": "Entrance off the Storey’s Way car park",
+      "source": "https://www.accessable.co.uk/fitzwilliam-college/access-guides/squash-courts",
+      "windows": "AccessAble describes a sheltered single door with an 85 cm opening and a fob reader 96 cm above the floor. The entrance serves both the gym and the courts."
     }
   ],
-  "issues": ["The west side was not seen. Changes for the gym of 2015 are not dated in any photograph used."],
+  "issues": [
+    "The west window strip repeats the east side. No dated photograph confirms the lettering or the entrance’s exact position on the car park side."
+  ],
   "lastVerified": "2026-12-26"
 }

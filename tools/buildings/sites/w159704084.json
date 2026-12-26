@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "69–71 Lensfield Road",
+      "address": "69–71 Lensfield Road, Cambridge CB2 1EN",
+      "source": "https://propertylinkassets.estatesgazette.com/images/20240408/1-119566941.pdf#page=2",
+      "windows": "The sale particulars describe three storeys of brick on the south side at Brookside. The ground-floor shop and adjoining workshop have separate entrances on Lensfield Road. The upper offices have their own doors on Lensfield Road and Brookside."
+    },
+    {
+      "name": "Lensfield Road and Brookside corner",
+      "source": "https://www.eddisons.com/news/freehold-sold-on-cambridge-city-centre-property",
+      "windows": "On 17 June 2025 Eddisons reported the sale of Nos. 69 and 71 for Cambridge City Council with vacant possession."
+    },
+    {
+      "name": "Lensfield Road and Brookside corner",
+      "source": "https://docs.planning.org.uk/20251128/179/T6AFVHDXGJG00/p193cfab88l3egeo.pdf#page=6",
+      "windows": "Cass Allen’s survey of 13 November 2025, section 3, places Lensfield Road to the north and Brookside to the west. It records commercial space below two office floors and describes a proposed conversion above the shops."
+    }
+  ],
+  "issues": [
+    "No current shop sign is confirmed. The blue fascia and window layout follow the older street views, with the lettering left off and screened glass an estimate. The proposed conversion is not evidence of completed works.",
+    "The model simplifies the yard and rear elevations. The Brookside office entrance is omitted."
+  ],
+  "lastVerified": "2026-12-26"
+}

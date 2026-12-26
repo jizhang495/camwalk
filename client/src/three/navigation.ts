@@ -1,6 +1,7 @@
 import type Rapier from '@dimforge/rapier3d-compat'
 import { anchorLandingHeight, camDeckHeight, insetCityPoint, spawn, teamSize, type Pose } from '@camwalk/shared'
 import type { Vec2 } from '../geo'
+import { missesEntrance } from '../geo/closedApproaches'
 import {
   arrivalViews,
   mapDirectory,
@@ -149,6 +150,7 @@ export function safeLanding(
     const [x, z] = pos
     if (!clearLanding(pos, obstacles, referenceY === undefined ? undefined : walkHeight(x, z, referenceY)))
       return
+    if (missesEntrance(...approach, pos)) return
     const ground = probeFloor(world, rapier, x, z, referenceY)
     if (!ground) return
     if (pinnedLevel !== undefined && Math.abs(ground.y - pinnedLevel) >= tolerance) return

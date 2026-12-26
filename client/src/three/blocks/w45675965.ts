@@ -5,8 +5,13 @@ import { light, panel, pierced, quad, type Hole } from '../regional/stationTerra
 import { length } from '../streetPlan'
 import type { BuildingDetail } from './types'
 
-// Kett House, offices of 1962 refurbished in 2000. Consent to demolish it was
-// given on 4 February 2026. No report of the work starting was found.
+// Kett House, offices of 1962 refurbished in 2000. The committee voted
+// for redevelopment on 4 February 2026. Greater Cambridge records the
+// subsequent grant and a 24 July deed (table 2.4.C). Hugh Venables
+// photographed the building from Hills Road on 27 July 2026.
+// https://democracy.cambridge.gov.uk/documents/b19509/4%20Feb%20Plan%20Cmte%20Minutes%2004th-Mar-2026%2010.00%20Planning.pdf?T=9#page=3
+// https://www.greatercambridgeplanning.org/media/f40fekyh/written-statement-cil-authority.pdf#page=10
+// https://www.geograph.org.uk/photo/8404514
 // Dates and photographs (pages 9 and 10): council report 25/04039/FUL and its
 // plans. Heights: Environment Agency 1 m lidar, 11 December 2019. Kett's Oak
 // is a sandstone relief by Willi Soukop, 1962 to 1963. Its branches, the bay
