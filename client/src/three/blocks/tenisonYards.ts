@@ -111,7 +111,7 @@ export function yardRange(
     plane(k, [top(b, h), top(c, h), top(left, r), top(right, r)], roof)
     plane(k, [top(d, h), top(a, h), top(right, r), top(left, r)], roof)
     const [x, z] = divide(left, right)
-    k.box(x, r + 0.013, z, length(left, right) + 0.03, 0.07, 0.19, 'metal:#747475', yawOf(left, right))
+    k.box(x, r + 0.013, z, length(left, right) + 0.03, 0.07, 0.19, 'metal:#747475', 0, yawOf(left, right))
   }
   sides.forEach(({ holes = [], pipe, party, omit, extra }, i) => {
     if (omit) return
