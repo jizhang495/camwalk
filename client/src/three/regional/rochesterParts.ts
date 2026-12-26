@@ -96,7 +96,6 @@ export function stoneBay(
         light = (w - 2 * edge - gap * (n - 1)) / n
       k.box(w / 2, (foot + sill) / 2, -0.06, w, sill - foot, 0.12, stone)
       k.box(w / 2, sill - 0.05, 0, w + 0.05, 0.1, 0.2, dim(stone, 1.03))
-      k.box(w / 2, 0.24, 0.005, w + 0.02, 0.08, 0.04, dim(stone, 0.94))
       const post = (x: number, wide: number) => {
         k.box(x, (sill + head) / 2, -0.05, wide, head - sill, 0.12, stone)
         k.box(x, head - 0.09, 0.005, wide + 0.05, 0.13, 0.07, dim(stone, 1.03))
@@ -135,8 +134,8 @@ export function stoneBay(
         for (let j = 0; j <= m; j++) k.box((j * w) / m, top + 0.32, -0.05, 0.016, 0.52, 0.016, rail)
         for (let j = 0; j < m; j += 2) {
           const x = ((j + 0.5) * w) / m
-          k.rod(x - 0.06, top + 0.2, -0.05, x + 0.06, top + 0.38, -0.05, 0.009, rail, 4)
-          k.rod(x + 0.06, top + 0.2, -0.05, x - 0.06, top + 0.38, -0.05, 0.009, rail, 4)
+          k.rod(x - 0.06, top + 0.2, -0.05, x + 0.06, top + 0.38, -0.05, 0.009, rail, 3)
+          k.rod(x + 0.06, top + 0.2, -0.05, x - 0.06, top + 0.38, -0.05, 0.009, rail, 3)
         }
       }
     })

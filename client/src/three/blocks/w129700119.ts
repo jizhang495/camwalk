@@ -54,7 +54,7 @@ const mix = (a: Vec2, b: Vec2, t: number): Vec2 => [a[0] + (b[0] - a[0]) * t, a[
 
 function toothed(k: Kit, w: number, y: number) {
   course(k, 0, w, y - 0.32, y - 0.24, gauged, 0.03)
-  for (let x = 0.12; x < w; x += 0.24) k.box(x, y - 0.19, 0.04, 0.12, 0.09, 0.08, '#834a3b')
+  for (let x = 0.12; x < w; x += 0.36) k.box(x, y - 0.19, 0.04, 0.18, 0.09, 0.08, '#834a3b')
 }
 /** One stretch of the terrace: brick and doors of each house, then stone, dormers and pipes. */
 function villas(
@@ -468,7 +468,6 @@ function roofs(k: Kit, s: Site) {
     [9.75, 4.6, 2.5, 8, 9.5],
   ])
     stack(k, { x: u, z: -v, long, wide: 0.62, low: 7.3, top: t, pots, brick: red, clay: '#a94f38' })
-  stack(k, { x: 18.6, z: -7.2, long: 1, wide: 0.6, low: 8, top: 10, pots: 3, brick: red, clay: '#a94f38' })
 }
 
 /** Free wall between two local points, with a coping. */
@@ -532,7 +531,8 @@ function gardens(k: Kit, s: Site) {
     const p = line(timber[0] + (i * run) / n)
     k.at(p[0], s.grade(...p), p[1], turn, () => {
       k.box(0, 0.47, 0, 0.075, 0.9, 0.022, i % 3 ? oak : dim(oak, 0.9))
-      if (i < n) for (const y of [0.25, 0.7]) k.box(0.063, y, -0.03, 0.14, 0.07, 0.035, dim(oak, 0.8))
+      if (i % 4 === 0 && i < n)
+        for (const y of [0.25, 0.7]) k.box(0.25, y, -0.03, 0.51, 0.07, 0.035, dim(oak, 0.8))
       if (i % 14 === 0) k.box(0, 0.48, -0.08, 0.09, 1, 0.09, dim(oak, 0.75))
     })
   }
@@ -571,9 +571,9 @@ function gardens(k: Kit, s: Site) {
         k,
         [p[0], s.grade(...p), p[1]],
         deep + 0.45,
-        tallness * (1 + 0.05 * ((j * 7) % 4)),
+        tallness * (1.12 + 0.05 * ((j * 7) % 4)),
         greens[i][j % 2],
-        { seed: j + 11 * i, sides: 5, cards: 52 }
+        { seed: j + 11 * i, sides: 5, cards: 22 }
       )
     }
   })
@@ -612,7 +612,7 @@ function yard(k: Kit, s: Site) {
     span = Math.hypot(t1[0] - t0[0], t1[1] - t0[1])
   k.at(t0[0] + 0.14, s.grade(...t0), t0[1], Math.atan2(t0[1] - t1[1], t1[0] - t0[0]), () => {
     for (let i = 0; i <= 8; i++) k.box((i * span) / 8, 2.3, 0, 0.03, 2.9, 0.02, oak)
-    for (let i = 0; i <= 15; i++) k.box(span / 2, 0.95 + i * 0.18, 0.02, span, 0.03, 0.02, oak)
+    for (let i = 0; i <= 12; i++) k.box(span / 2, 0.95 + i * 0.225, 0.02, span, 0.03, 0.02, oak)
     for (const x of [0, span]) k.box(x, 1.9, 0.01, 0.07, 3.8, 0.07, dim(oak, 0.8))
   })
   const leaf = ['#4d6b38', '#5f7d44', '#6d8650'].map(foliage)

@@ -203,7 +203,7 @@
   {"id":"w129101967","name":"Sancton Wood School","pos":[873,660],"view":[866,648],"pitch":0.2346,"aliases":["Sancton Wood Prep School","1 and 2 St Paul's Road"],"connected":true},
   {"id":"w129101968","name":"School hall, St Paul's Road","pos":[836,667],"view":[841,660],"pitch":0.1523,"aliases":[],"connected":true,"partOf":"w129101967"},
   {"id":"w129692323","name":"80 and 82 Ross Street","pos":[2093.8,527.6],"view":[2105.9,530],"pitch":0.1066,"aliases":["80 Ross Street","82 Ross Street"],"connected":true},
-  {"id":"w129700119","name":"Corner of Mill Road and Ross Street","pos":[2019.4,757.9],"view":[2008.4,750.2],"pitch":0.1274,"aliases":[],"connected":true},
+  {"id":"w129700119","name":"201 Mill Road to the corner of Ross Street","pos":[2019.4,757.9],"view":[2008.4,750.2],"pitch":0.1274,"aliases":[],"connected":true},
   {"id":"w129700122","name":"191 and 193 Mill Road","pos":[1947.5,740.4],"view":[1953.6,735.4],"pitch":0.1904,"aliases":[],"connected":true},
   {"id":"w129700125","name":"197 and 199 Mill Road","pos":[1972.6,757],"view":[1975.7,745.3],"pitch":0.1734,"aliases":[],"connected":true},
   {"id":"w129700126","name":"195 Mill Road","pos":[1964.2,752.2],"view":[1967,742.2],"pitch":0.1641,"aliases":[],"connected":true},
