@@ -204,6 +204,7 @@ export default {
       stackBand: 'brick:#a8573f',
       gutter: '#e4e2da',
       ring: 'brick:#985c4a',
+      stepColour: '#8e4a38',
       bay: { top: 'roof', wide: 2.75, apron: 'render:#ddd8c8', base: 'render:#dcd7c8' },
       footway: 6.2,
       yard: boards(17),
@@ -653,8 +654,7 @@ export default {
               4: {
                 ...coat('render:#e8dba0'),
                 bay: { paint: '#eae6d6' },
-                loft: ['box', 'solar', 'light'],
-                roofLights: [0.8],
+                loft: ['box', 'solar'],
                 paint: '#eceae4',
                 add: [shared(0, 7.21, 12.2), room(3.05, 4.75, 7.21, 12, 2.9)],
               },
