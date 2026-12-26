@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Sherlock Court bell passage",
+      "address": "St Catharine’s College, Cambridge",
+      "source": "https://www.fishpal.com/vendor/caths",
+      "windows": "The college accommodation photographs labelled Archway and Sherlock Court show an open brick bellcote with a pale gabled cap, a triangular doorway hood on fluted consoles, recessed pilasters, a thin parapet and climbing plants. The file names indicate February 2026 uploads. The exposure dates are unknown."
+    },
+    {
+      "name": "End towards Main Court",
+      "source": "https://darkhearttravel.com/st-catharines-college/",
+      "windows": "The view towards Trumpington Street published 21 August 2015 shows the low link beside the west end of the lodge, a small arched door head and the pitched metal roof above the bell."
+    },
+    {
+      "name": "Passage through CATHS011",
+      "source": "https://www.caths.cam.ac.uk/sites/default/files/StCatharines-VisitorMap.pdf",
+      "windows": "The June 2015 visitor plan and the private footpath w1546274776 locate the opening between Main Court and Sherlock Court. The December 2019 Environment Agency 1 m surface minus terrain places the main roof at about 2.7 m with a small high return above."
+    }
+  ],
+  "issues": [
+    "The passage is modelled through to both courts. The photographs show a clear opening. Low removable chains are added at each end to represent the game’s closed collision boundary. The two side doors near w1546274775, bell profile, head mouldings and coping levels are estimates."
+  ]
+}

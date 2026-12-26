@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Master’s Lodge, west garden front",
+      "address": "St Catharine’s College, Silver Street, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0010/PA122695.html",
+      "windows": "12 October 2000. Broad three-, four- and five-light windows between the main brick gables. A little gabled dormer sits on the lower tiled roof between the projecting bays. The same arrangement and grouped flues appear in Christopher Hilton’s 30 April 2017 Geograph photograph 5984735."
+    },
+    {
+      "name": "South front towards Silver Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Master%27s_Lodge,_Saint_Catharine%27s_College,_Cambridge_(Southwest_View).jpg",
+      "windows": "3 March 2022. A deep chimney breast interrupts the dark red brick facing Silver Street. A single smaller gable breaks the southern eaves, with paired casements on the west end. Historic England 1332214 identifies W. M. Fawcett’s 1875–76 work and Ramsey tiles."
+    }
+  ],
+  "issues": [
+    "The four stack centres follow high points on the December 2019 EA surface. Flue groupings, ivy, stepped stone surrounds and the depths of the gabled roofs are simplified. The service returns are inferred around two mapped entries."
+  ]
+}

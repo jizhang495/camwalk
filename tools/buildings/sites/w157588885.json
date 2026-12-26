@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Garage and yard, CATHS027",
+      "address": "Behind Johns’ Building, St Catharine’s College, Cambridge",
+      "source": "https://www.caths.cam.ac.uk/sites/default/files/StCatharines-VisitorMap.pdf",
+      "windows": "The June 2015 plan shows the narrow projection at the back of the Sherlock Court range, facing the service court between the Master’s Lodge and the Fellows’ car park."
+    },
+    {
+      "name": "Service yard roof profile",
+      "source": "https://environment.data.gov.uk/spatialdata/lidar-composite-digital-surface-model-last-return-dsm-1m/wcs?service=WCS&version=2.0.1&request=GetCapabilities",
+      "windows": "Environment Agency 1 m surface less terrain, TL4055, flight 11 December 2019. A narrow level strip against Johns’ stands about 2.7 m above the yard. Much of the wider western part returns ground level."
+    }
+  ],
+  "issues": [
+    "No direct dated photograph of the enclosed garage was found. The western edge is interpreted as a low enclosure on its mapped perimeter. Brick colour, wall height, north garage leaves, vents and high side lights are estimates. The original collision footprint is retained."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "Samuel Smiley",
+      "address": "68–69 Trumpington Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:1402090_II_70_Trumpington_Street_Cambridge_20260523_0003.jpg",
+      "windows": "The 23 May 2026 photograph shows the adjacent Samuel Smiley fascia with dark lettering and pale green paint. The street level at 69 is now dark, with green trim. Historic England 1125484 describes Egyptian half-columns at 68."
+    },
+    {
+      "name": "Gift shop frontages",
+      "address": "68–69 Trumpington Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_-_68_Trumpington_Street_-_20230930073414.jpg",
+      "windows": "30 September 2023. Paired four-storey Gault fronts, three sashes across each. The northern shop has navy columns, white arched heads and blinds. The southern shop has a low blue fascia on white brick and a narrow door next to the party line."
+    },
+    {
+      "name": "Gift displays",
+      "address": "68–69 Trumpington Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7532826",
+      "windows": "Michael Garlick, 4 July 2023. The raised stallriser, transoms and blue columns stand in front of displays of sweatshirts, mugs and souvenirs. The small jersey forms and shelf stock are interpreted from this set of photographs."
+    },
+    {
+      "name": "Ede & Ravenscroft, north display",
+      "address": "70 Trumpington Street, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1402090",
+      "windows": "The Grade II record and Wikimedia Commons photograph Cambridge - 70 Trumpington Street - 20230930073500.jpg show the stone carriage arch, six arched shop lights, pedimented first floor and dormers. The tailor’s own contact page at https://cambridge.edeandravenscroft.com/pages/contact confirms 70–72."
+    },
+    {
+      "name": "Woodlark Building and adjacent stairs",
+      "address": "St Catharine’s College, Trumpington Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/3781047",
+      "windows": "6 October 2013. Though captioned 70, this view shows Woodlark next to the north end of the gift shop, with paired low lights, pale surrounds and flat dormers. The 2016 council street appraisal, page 11, identifies the 1949–51 range. The June 2015 college map locates G and H facing Sherlock Court."
+    }
+  ],
+  "issues": [
+    "Street divisions are fitted to the photographs, the roof profile and the mapped approach. The May 2026 image shows only part of number 68. The newer paint is carried across the 2023 window layout. Garments and small goods are indicative.",
+    "Sherlock Court windows and stair door placement are estimates. The street return at the Porters’ Lodge and the corner tailor’s frontage belong to existing models w157588854 and w157588880. No changes were made to those buildings."
+  ]
+}

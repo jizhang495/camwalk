@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Shakeshaft Library, King’s Lane",
+      "address": "St Catharine’s College, Cambridge",
+      "source": "https://www.caths.cam.ac.uk/sites/default/files/StCatharines-VisitorMap.pdf",
+      "windows": "The June 2015 plan places New Library in the angle of the tall accommodation ranges with entry from inside college. Woodcock’s 2023 stone survey records Portland Roach facings in Chapel Court."
+    },
+    {
+      "name": "Library roof",
+      "source": "https://environment.data.gov.uk/spatialdata/lidar-composite-digital-surface-model-last-return-dsm-1m/wcs?service=WCS&version=2.0.1&request=GetCapabilities",
+      "windows": "Environment Agency surface minus bare ground, TL4055, 11 December 2019. A level rim at 2.7–3 m surrounds a square pitched roof rising to about 6.9 m."
+    },
+    {
+      "name": "Shakeshaft reading room",
+      "source": "https://www.catalog.group.cam.ac.uk/2024/01/st-catharines-college-library-visit/",
+      "windows": "The 18 January 2024 account describes broad glazing beside the desks, and identifies Shakeshaft as an addition from the 1980s. The June 2000 Cambridge 2000 view P6151290 shows the stone and dark window frames of the older surrounding courts."
+    }
+  ],
+  "issues": [
+    "The reading-room photograph does not establish the lane elevation. Placement of the high lights, desk windows, roof seams and drains is inferred. No lane entrance is shown. The King’s Lane passage and the tall adjacent McGrath range stay on w157588872."
+  ]
+}
