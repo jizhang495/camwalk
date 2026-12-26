@@ -581,8 +581,9 @@ export default {
         ],
       ],
     },
-    // 83, 83A and 83B, each a step behind the last. The door is in the strip of end wall beside
-    // the step, under a slate lean-to on white brackets.
+    // 83, 83A and 83B, each a step behind the last. The door of 83A is in the strip of end wall
+    // beside the step, under a slate lean-to. That of 83 is too, but the kit treats its whole
+    // end as a party wall, so it stands in the front beside the corner.
     {
       ...town,
       edge: 0,
@@ -599,11 +600,11 @@ export default {
           'w132630028',
           'R',
           {
-            lower: [
-              [0.24, 0.95, 2],
-              [0.74, 0.95, 2],
-            ],
-            walls: { right: { door: 0.17, upper: [[0.17, 0.6, 1]] } },
+            porch: 'lean',
+            porchSize: [1.5, 0.9],
+            doorStyle: 'half',
+            lower: [[0.7, 0.95, 2]],
+            plot: 6.5,
             outrigger: { side: 'left', two: 4, eaves: 5.4, ridge: 7 },
             flank: 'hedge',
           },
@@ -633,6 +634,14 @@ export default {
               [0.24, 0.95, 2],
               [0.72, 1.3, 3],
             ],
+            plot: 4.5,
+            // The slate slope over the side door.
+            add: [
+              {
+                at: [4.79, 5.75, 0.8, 2.4],
+                wing: { eaves: 2.35, ridge: 3.1, roof: 'lean', open: 2.15, cover: 'slate:#5b5d60' },
+              },
+            ],
             walls: { right: { door: 0.2, upper: [[0.2, 0.6, 1]] } },
           },
         ],
@@ -652,7 +661,7 @@ export default {
       drive: 'full',
       paving: 'block',
       garden: 'open',
-      homes: [['w132630025', 'R']],
+      homes: [['w132630025', 'R', { plot: 2 }]],
     },
   ],
   blocks: [
