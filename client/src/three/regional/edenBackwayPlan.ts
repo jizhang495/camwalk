@@ -97,11 +97,56 @@ export function outline(c: Comb): Vec2[] {
       ] as Vec2[])
   return [...front, ...rear]
 }
+const on = (a: Vec2, b: Vec2, ring: Vec2[]) => ring.map((p) => axes(a, b).map(p))
+/** Drawn walls of Eden Court with the end of No. 64, and of 50 to 52 with the gate beside them. */
+export const streetRings: [string, Vec2[]][] = [
+  [
+    'w171230692',
+    on([862.3, -186.4], [856.7, -175.7], [
+      [0, 0],
+      [12.1, 0],
+      [12.1, 11.1],
+      [12.7, 11.1],
+      [12.7, 20.57],
+      [1.9, 20.57],
+      [1.9, 7.28],
+      [0, 7.28],
+    ]),
+  ],
+  [
+    'w171230686',
+    on([892.5, -240.3], [890.5, -233.2], [
+      [-8.8, 2.7],
+      [-3.7, 1.1],
+      [0, 1.3],
+      [0, 0],
+      [5.1, 0],
+      [5.1, 0.25],
+      [7.4, 0.25],
+      [7.4, 0.45],
+      [5.1, 0.45],
+      [5.1, 4.2],
+      [7.8, 4.2],
+      [8.15, 8.4],
+      [5.1, 8.4],
+      [5.1, 11.7],
+      [2.2, 11.7],
+      [1.9, 8.6],
+      [0.1, 8.6],
+      [0.1, 9.7],
+      [0.85, 9.7],
+      [0.92, 13.2],
+      [-2.2, 13.6],
+      [-2.5, 9.72],
+      [-8.6, 10.3],
+    ]),
+  ],
+]
 /** What stops a walker, on the map. */
-export const combRings: [string, Vec2[]][] = Object.entries(combs).map(([id, c]) => [
-  id,
-  outline(c).map((p) => c.frame.map(p)),
-])
+export const combRings: [string, Vec2[]][] = [
+  ...Object.entries(combs).map(([id, c]): [string, Vec2[]] => [id, outline(c).map((p) => c.frame.map(p))]),
+  ...streetRings,
+]
 const at = (id: string, p: Vec2) => combs[id].frame.map(p)
 /** Old brick wall along the lane between the two groups, and boards round the gardens. */
 export const laneWall: Vec2[] = [at(portland, [16.9, 7.7]), at(backway, [-5.7, 3.6])]

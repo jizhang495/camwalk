@@ -16,13 +16,12 @@ const brick = 'gault:#9c8c6d',
   soot = 'metal:#2b2d2e'
 
 /** Sash of two panes over two in a white reveal, under a flat brick arch. */
-const sash = (jamb: string) => (k: Kit, h: Hole) => {
+const sash = (k: Kit, h: Hole) => {
   light({ cols: 2, rows: 2, paint: white, deep: 0.1, jamb: 'gault:#eae6da', sill: white, glass: 'glass:#38444d' })(k, h)
   const x = (h.l + h.r) / 2,
     y = (h.b + h.t) / 2
   k.box(x, y, -0.05, h.r - h.l - 0.1, 0.07, 0.07, white)
   k.box(x, h.b - 0.04, 0.03, h.r - h.l + 0.2, 0.08, 0.14, white)
-  void jamb
 }
 const door = (paint: string) => (k: Kit, h: Hole) => {
   const x = (h.l + h.r) / 2,
@@ -34,7 +33,7 @@ const door = (paint: string) => (k: Kit, h: Hole) => {
   k.box(x, h.b + 2.26, -0.085, w - 0.16, 0.28, 0.03, 'glass:#4a565c')
   k.box(x, h.b - 0.05, 0.06, w + 0.2, 0.12, 0.36, 'stone:#a9a498')
 }
-const window = (x: number, b: number, h: number, w = 0.98): Hole => ({ l: x - w / 2, r: x + w / 2, b, t: b + h, paint: sash(brick) })
+const window = (x: number, b: number, h: number, w = 0.98): Hole => ({ l: x - w / 2, r: x + w / 2, b, t: b + h, paint: sash })
 
 function stack(k: Kit, [s, d]: Vec2, from: number, top: number, pots: number) {
   k.box(s, (from + top) / 2, -d, 0.5, top - from, 0.45 + pots * 0.27, 'stock:#c5b898')
@@ -62,7 +61,7 @@ function paint(k: Kit, { ring, base, grade }: Plot) {
     slate
   )
   const top = cover([house])
-  const [w1, w2] = [Math.hypot(b[0] - a[0], b[1] - a[1]), Math.hypot(c[0] - b[0], c[1] - b[1])]
+  const w2 = Math.hypot(c[0] - b[0], c[1] - b[1])
   wall(k, a, b, base, top, brick, [
     window(1.15, g + 0.75, 1.6),
     { l: 2.35, r: 3.27, b: g + 0.05, t: g + 2.45, paint: door('enamel:#33483f') },
@@ -74,11 +73,9 @@ function paint(k: Kit, { ring, base, grade }: Plot) {
   wall(k, rearLeft, a, base, top, brick)
   wall(k, inside, rearLeft, base, top, brick, [window(2, g + 3.3, 1.3), window(6, g + 3.3, 1.3), window(4, g + 0.9, 1.4, 1.3)])
   house.paint(k, soot, 'matte:#b5a999', 0.1)
-  void w1
   // Low room in the corner behind it.
-  const shed: [Vec2, Vec2, Vec2, Vec2] = [p(9), p(8), p(7), [-2.2, 10.1]]
-  void shed
   const yard: Vec2[] = [[-2.5, 9.7], [0.85, 9.7], [0.92, 13.2], [-2.2, 13.6]]
+  wall(k, [-0.4, 9.7], yard[1], base, 2.7, brick)
   wall(k, yard[1], yard[2], base, 2.7, brick)
   wall(k, yard[2], yard[3], base, 2.7, brick, [window(1.6, 0.9, 1.2)])
   wall(k, yard[3], yard[0], base, 2.7, brick)
