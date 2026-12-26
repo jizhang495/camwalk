@@ -30,6 +30,7 @@ import { mawsonSolids } from './mawsonPlan'
 import { mertonSolids } from './mertonPlan'
 import { newnhamSolids } from './newnhamPlan'
 import { parkStreetSolids } from './parkStreetPlan'
+import { parkTerraceEdges } from './parkTerracePlan'
 import { hallSolids } from './quranicCentrePlan'
 import { parkerSolids } from './parkerPlan'
 import { parkerCollegeSolids } from './parkerCollegePlan'
@@ -109,6 +110,7 @@ export const regionalWalls = [
   ...hallSolids,
   ...littleTrinitySolids,
   ...parkStreetSolids,
+  ...parkTerraceEdges,
   ...parkerSolids,
   ...radegundSolids,
   ...defrevilleSolids,
