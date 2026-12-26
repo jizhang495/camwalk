@@ -44,7 +44,9 @@ function shopfront(k: Kit, w: number, base: number) {
     })
   )
   // Bare brick between the shopfront and the way.
-  k.at(at((end + house) / 2), 0, 0, 0, () => brickwork(k, house - end, { low: base, top: head, bands: [[99, brown]] }))
+  k.at(at((end + house) / 2), 0, 0, 0, () =>
+    brickwork(k, house - end, { low: base, top: head, bands: [[99, brown]] })
+  )
   k.at(0, 0, 0.03, 0, () => {
     for (const o of windows) {
       arched(k, o, { cols: 3, rows: 2 })
@@ -60,7 +62,8 @@ function shopfront(k: Kit, w: number, base: number) {
       z = -door.depth,
       teal = 'enamel:#4f8790'
     k.box(x, (step + door.head) / 2, z + 0.03, dw - 0.1, door.head - step, 0.05, teal)
-    for (const s of [-1, 1]) k.box(x + s * (dw / 2 - 0.03), (step + door.head) / 2, z + 0.05, 0.07, door.head - step, 0.1, white)
+    for (const s of [-1, 1])
+      k.box(x + s * (dw / 2 - 0.03), (step + door.head) / 2, z + 0.05, 0.07, door.head - step, 0.1, white)
     k.box(x, door.head - 0.03, z + 0.05, dw - 0.13, 0.07, 0.1, white)
     for (const s of [-1, 1])
       for (const [a, b] of [
@@ -79,7 +82,15 @@ function shopfront(k: Kit, w: number, base: number) {
     k.box(at(end / 2), 2.7, 0.08, end + 0.12, 0.1, 0.24, white)
     k.box(at(end / 2), 2.77, 0.07, end + 0.06, 0.05, 0.2, 'metal:#9aa3a6')
   })
-  k.box(at((end + house) / 2), (2.22 + wayHead) / 2, 0.005, house - end + 0.01, wayHead - 2.22, 0.02, brown.tint)
+  k.box(
+    at((end + house) / 2),
+    (2.22 + wayHead) / 2,
+    0.005,
+    house - end + 0.01,
+    wayHead - 2.22,
+    0.02,
+    brown.tint
+  )
   k.box(at((end + house) / 2), 1.5, 0.08, 0.26, 0.42, 0.14, 'enamel:#21493a')
   basket(k, at(6.5), 2.98, 0.22)
   pipe(k, at(house - 0.06), base, 2.6, 0.07)

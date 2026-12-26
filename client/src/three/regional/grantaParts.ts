@@ -83,9 +83,7 @@ export function brickwork(
     const [l, r] = [cuts[i - 1], cuts[i]],
       m = (l + r) / 2
     let y = low
-    for (const o of holes
-      .filter((o) => Math.abs(m - o.x) < o.w / 2)
-      .sort((a, b) => a.sill - b.sill)) {
+    for (const o of holes.filter((o) => Math.abs(m - o.x) < o.w / 2).sort((a, b) => a.sill - b.sill)) {
       piece(l, r, y, o.sill, o.sill)
       y = o.head
     }
@@ -154,7 +152,8 @@ export function arched(
     z = -depth,
     meet = a + (head - a) * 0.5
   k.box(x, (a + head) / 2, z + 0.012, w - 0.01, head - a, 0.018, pane)
-  for (const s of [-1, 1]) k.box(x + s * (w / 2 - 0.036), (a + spring) / 2, z + 0.055, 0.072, spring - a, 0.1, tint)
+  for (const s of [-1, 1])
+    k.box(x + s * (w / 2 - 0.036), (a + spring) / 2, z + 0.055, 0.072, spring - a, 0.1, tint)
   k.box(x, a + 0.045, z + 0.053, w - 0.144, 0.09, 0.096, tint)
   if (rise) strip(k, arc(o, -0.036), 0.036, z + 0.005, 0.1, tint)
   else k.box(x, head - 0.036, z + 0.053, w - 0.144, 0.072, 0.096, tint)

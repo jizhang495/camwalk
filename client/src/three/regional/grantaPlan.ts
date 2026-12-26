@@ -67,9 +67,7 @@ export const rearMeet: Vec2 = [-256.15, 475.69]
 export const overWay: Vec2[] = [jamb, northWest, rearMeet, rearJamb]
 /** Head of the carriage way, over the foundation of the house. */
 export const wayHead = 2.78
-export const grantaCeilings = [
-  { roof: overWay, low: passageLevel + wayHead - 0.05, high: passageLevel + 6.4 },
-]
+export const grantaCeilings = [{ roof: overWay, low: passageLevel + wayHead - 0.05, high: passageLevel + 6.4 }]
 
 /** Metres along Newnham Road from the mapped bend before the terrace, and out from its line. */
 export const onRoad = (t: number, d: number): Vec2 => [
@@ -79,6 +77,8 @@ export const onRoad = (t: number, d: number): Vec2 => [
 const boundary = 7.4
 export const pierSize = 0.6
 export const piers: Vec2[] = [onRoad(6.95, boundary), onRoad(9.55, boundary)]
+/** Middle of both leaves of the gate, folded back into the yard beside the piers. */
+export const leaves: Vec2[] = [onRoad(7.29, boundary + 0.8), onRoad(9.21, boundary + 0.8)]
 /** Low brick wall of the yard with railings on top, then the timber fence to the bank. */
 export const yardWall: Vec2[] = [onRoad(9.85, boundary), onRoad(16.6, boundary)]
 export const yardFence: Vec2[] = [onRoad(18.3, boundary), [-255.3, 495], [-247.2, 495.2]]
@@ -90,10 +90,10 @@ export const sheds: { at: Vec2; w: number; d: number; yaw: number }[] = [
   { at: [-252.6, 493.3], w: 2.5, d: 2, yaw: 0.05 },
 ]
 export const yardTables: [x: number, z: number, yaw: number, shade: boolean][] = [
-  [-254.3, 484.1, 0.4, true],
-  [-254.6, 488.3, 0.2, true],
-  [-250.6, 486.2, 0.7, false],
-  [-250.7, 489.6, 0.1, true],
+  [-251.5, 484, 0.35, true],
+  [-254.4, 489.4, 0.2, true],
+  [-255.9, 486.3, 0.5, false],
+  [-250.4, 488.2, 0.1, true],
 ]
 /** Planter with a bush before the wall, as in 2020. */
 export const planter = onRoad(13.4, 6.78)
@@ -137,6 +137,10 @@ export const grantaEdges: Solid[] = [
   ...[-1, 1].map((s, i) =>
     solidBox('granta-pedestal-' + i, onFront, porch.u + s * porch.column, 0.66, 0.42, 1.3, 1.9)
   ),
+  ...[-1, 1].map((s, i) =>
+    solidBox('granta-cheek-' + i, onFront, porch.u + s * (flight.half + 0.08), 1.8, 0.12, 1.05, 1)
+  ),
+  ...leaves.map((p, i) => solidBox('granta-leaf-' + i, frameAt(p, 0.347), 0, 0, 0.96, 0.1, 1.8)),
   // The landing of the verandah with its stair.
   quad(
     'granta-landing',
@@ -148,17 +152,15 @@ export const grantaEdges: Solid[] = [
     ],
     1.3
   ),
-  ...piers.map((p, i) => solidPost('granta-pier-' + i, p, pierSize, 2.3, -0.347)),
+  ...piers.map((p, i) => solidPost('granta-pier-' + i, p, pierSize, 2.3, 0.347)),
   ...solidLine('granta-wall', yardWall, wallThick, 1.75),
   ...solidLine('granta-fence', yardFence, 0.12, 1.5),
-  ...sheds.map(({ at, w, d, yaw }, i) =>
-    solidBox('granta-shed-' + i, frameAt(at, yaw), 0, 0, w, d, 2.3)
-  ),
+  ...sheds.map(({ at, w, d, yaw }, i) => solidBox('granta-shed-' + i, frameAt(at, yaw), 0, 0, w, d, 2.3)),
   ...yardTables.map(([x, z, yaw], i) =>
     solidBox('granta-table-' + i, frameAt([x, z], yaw), 0, 0, 1.6, 1.35, 0.75)
   ),
   solidPost('granta-lamp', lamp, 0.2, 3),
-  solidPost('granta-planter', planter, 0.62, 1.1, -0.347),
+  solidPost('granta-planter', planter, 0.62, 1.1, 0.347),
   quad('granta-terrace-0', [t[0], t[1], t[5], t[7]], 1.9),
   quad('granta-terrace-1', [t[1], t[2], t[3], t[4]], 1.9),
   quad('granta-terrace-2', [t[1], t[4], t[5], t[6]], 1.9),

@@ -106,7 +106,10 @@ function roadGable(k: Kit, site: Feature) {
       [half, wallTop],
       ...sides.slice(0, -1),
       [0, ridge + 0.05],
-      ...sides.slice(0, -1).reverse().map(([x, y]): Vec2 => [-x, y]),
+      ...sides
+        .slice(0, -1)
+        .reverse()
+        .map(([x, y]): Vec2 => [-x, y]),
       [-half, wallTop],
     ]
     const top = (x: number) => {
@@ -161,7 +164,15 @@ function roadGable(k: Kit, site: Feature) {
     const [mx, my] = [1.72, 1.6 + road]
     k.box(mx, my, 0.025, 0.56, 0.92, 0.04, '#191a1a')
     for (let i = 0; i < 7; i++)
-      k.box(mx, my + 0.34 - i * 0.11, 0.048, i ? 0.2 + 0.05 * ((i * 3) % 4) : 0.26, i ? 0.022 : 0.05, 0.006, '#c9c7bf')
+      k.box(
+        mx,
+        my + 0.34 - i * 0.11,
+        0.048,
+        i ? 0.2 + 0.05 * ((i * 3) % 4) : 0.26,
+        i ? 0.022 : 0.05,
+        0.006,
+        '#c9c7bf'
+      )
     k.box(-1.45, 3.06 + road, 0.02, 0.17, 0.24, 0.03, '#9aa39c')
     pipe(k, -half + 0.1, base, wallTop - 0.4, 0.07)
   })
@@ -212,7 +223,14 @@ function southFront(k: Kit, site: Feature) {
     // Shallow sunk panels under the eaves.
     const count = 9,
       panels = Array.from({ length: count }, (_, i) =>
-        hole((((i + 0.5) / count) * (w - 0.3) - (w - 0.3) / 2) as number, 0.88, 7.42 + road, 7.96 + road, 0, 0.035)
+        hole(
+          (((i + 0.5) / count) * (w - 0.3) - (w - 0.3) / 2) as number,
+          0.88,
+          7.42 + road,
+          7.96 + road,
+          0,
+          0.035
+        )
       )
     brickwork(k, w, { low: base, top: wallTop, bands, holes: [...first, ...ground, door, ...panels] })
     for (const p of panels)
@@ -387,7 +405,15 @@ const deck = floorAt,
 const roofAt = (z: number) => peakY - Math.abs(z - verandah.ridge) * slope
 const post = (k: Kit, x: number, z: number, h: number, along: 'x' | 'z' = 'x') => {
   for (const s of [-1, 1])
-    k.box(x + (along === 'x' ? s * 0.055 : 0), deck + h / 2, z + (along === 'z' ? s * 0.055 : 0), 0.075, h, 0.1, timber)
+    k.box(
+      x + (along === 'x' ? s * 0.055 : 0),
+      deck + h / 2,
+      z + (along === 'z' ? s * 0.055 : 0),
+      0.075,
+      h,
+      0.1,
+      timber
+    )
 }
 /** Rails of three broad boards with an iron bar on top. */
 function balustrade(k: Kit, l: number, r: number, z: number) {
@@ -445,7 +471,15 @@ function overPond(k: Kit, site: Feature) {
       brickwork(k, w + 0.1, { low: foot, top: deck - 0.1, bands: [[99, river]], holes: [hatch, store] })
       for (const o of [hatch, store]) {
         for (const s of [-1, 1]) {
-          k.box(o.x + (s * o.w) / 4, (o.sill + o.head) / 2, -0.05, o.w / 2 - 0.03, o.head - o.sill - 0.04, 0.05, dark)
+          k.box(
+            o.x + (s * o.w) / 4,
+            (o.sill + o.head) / 2,
+            -0.05,
+            o.w / 2 - 0.03,
+            o.head - o.sill - 0.04,
+            0.05,
+            dark
+          )
           k.box(o.x + (s * o.w) / 2, (o.sill + o.head) / 2, -0.02, 0.07, o.head - o.sill + 0.06, 0.09, dark)
         }
         k.box(o.x, o.head, -0.02, o.w + 0.1, 0.07, 0.09, dark)
@@ -475,9 +509,7 @@ function overPond(k: Kit, site: Feature) {
       braces(k, x, out, i === 0 ? [1] : i === 5 ? [-1] : [-1, 1])
       if (i === 5) continue
       balustrade(k, x + 0.09, x + step - 0.09, out)
-      k.at(0, 0, out + 0.08, 0, () =>
-        sillPots(k, x + step / 2, deck + 0.98, 0.78, '#8a7a62', i + 3)
-      )
+      k.at(0, 0, out + 0.08, 0, () => sillPots(k, x + step / 2, deck + 0.98, 0.78, '#8a7a62', i + 3))
     }
     k.box(0, deck + 2.25, out, w + 0.1, 0.17, 0.13, timber)
     // Glazed wall behind the open front, dark inside.
@@ -485,7 +517,8 @@ function overPond(k: Kit, site: Feature) {
     k.box(0, deck + 0.45, screen, w - 0.1, 0.9, 0.06, '#8b8e86')
     k.box(0, deck + 1.62, screen - 0.02, w - 0.1, 1.5, 0.03, 'glass:#2a3036')
     k.box(0, deck + 2.42, screen, w - 0.1, 0.24, 0.08, boards)
-    for (let i = 0; i <= 8; i++) k.box(-w / 2 + 0.1 + ((w - 0.2) * i) / 8, deck + 1.25, screen + 0.02, 0.08, 2.5, 0.1, boards)
+    for (let i = 0; i <= 8; i++)
+      k.box(-w / 2 + 0.1 + ((w - 0.2) * i) / 8, deck + 1.25, screen + 0.02, 0.08, 2.5, 0.1, boards)
     k.box(0, deck + 0.92, screen + 0.03, w - 0.1, 0.07, 0.12, boards)
     // Tables and seats along the rail.
     for (let i = 0; i < 4; i++) {
@@ -495,14 +528,35 @@ function overPond(k: Kit, site: Feature) {
       for (const s of [-1, 1]) {
         k.box(x + s * 0.68, deck + 0.45, -0.75, 0.4, 0.04, 0.4, '#4b4038')
         k.box(x + s * 0.87, deck + 0.68, -0.75, 0.035, 0.45, 0.4, '#4b4038')
-        for (const t of [-1, 1]) k.box(x + s * 0.68, deck + 0.22, -0.75 + t * 0.16, 0.34, 0.44, 0.035, '#4b4038')
+        for (const t of [-1, 1])
+          k.box(x + s * 0.68, deck + 0.22, -0.75 + t * 0.16, 0.34, 0.44, 0.035, '#4b4038')
       }
     }
     // Low roof of grey sheets with raised seams.
     const [l, r, back] = [-w / 2 - 0.28, w / 2 + 0.28, -d - 0.05],
       edge = roofAt(eave)
-    flat(k, [[l, edge, eave], [r, edge, eave], [r, peakY, rz], [l, peakY, rz]], sheet, up)
-    flat(k, [[r, roofAt(back), back], [l, roofAt(back), back], [l, peakY, rz], [r, peakY, rz]], sheet, up)
+    flat(
+      k,
+      [
+        [l, edge, eave],
+        [r, edge, eave],
+        [r, peakY, rz],
+        [l, peakY, rz],
+      ],
+      sheet,
+      up
+    )
+    flat(
+      k,
+      [
+        [r, roofAt(back), back],
+        [l, roofAt(back), back],
+        [l, peakY, rz],
+        [r, peakY, rz],
+      ],
+      sheet,
+      up
+    )
     flat(k, [[l, edge - 0.05, eave], [r, edge - 0.05, eave], [r, peakY - 0.05, rz], [l, peakY - 0.05, rz]], '#b9b8ad', [0, -1, 0]) // prettier-ignore
     k.box(0, edge - 0.03, eave, r - l, 0.09, 0.05, 'metal:#6f716e')
     const run = eave - rz,
@@ -531,7 +585,8 @@ function overPond(k: Kit, site: Feature) {
     k.box((-w / 2 + inner) / 2 + 0.9, deck + 1.1, -0.05, inner + w / 2 - 1.8, 2.2, 0.06, boards)
     k.box((-w / 2 + inner) / 2 + 1, deck + 1.45, 0, 1, 1, 0.03, 'glass:#2a3036')
     k.box(-w / 2 + 0.95, deck + 1.05, -0.08, 1.7, 2.1, 0.05, 'glass:#2a3036')
-    for (const x of [-w / 2 + 0.08, -w / 2 + 0.95, -w / 2 + 1.82]) k.box(x, deck + 1.1, -0.02, 0.1, 2.2, 0.12, timber)
+    for (const x of [-w / 2 + 0.08, -w / 2 + 0.95, -w / 2 + 1.82])
+      k.box(x, deck + 1.1, -0.02, 0.1, 2.2, 0.12, timber)
     k.box(-w / 2 + 0.95, deck + 2.1, -0.02, 1.8, 0.12, 0.12, timber)
     k.box(0.2, deck - 0.09, 0.05, w - 0.3, 0.25, 0.05, timber)
     // The brick base carries on along the yard.
@@ -581,7 +636,11 @@ function kitchen(k: Kit, site: Feature) {
     k.box(door.x, (door.sill + door.head) / 2, -0.09, door.w, door.head - door.sill, 0.05, dark)
   })
   const [a, b, c, d2] = [rearEast, rearNorth, northEast, southEast],
-    side = (p: Vec2, q: Vec2, t: number, y: number): Point => [p[0] + (q[0] - p[0]) * t, y, p[1] + (q[1] - p[1]) * t]
+    side = (p: Vec2, q: Vec2, t: number, y: number): Point => [
+      p[0] + (q[0] - p[0]) * t,
+      y,
+      p[1] + (q[1] - p[1]) * t,
+    ]
   // Ridge from the wall of the front house to the hip.
   const inner = side(d2, c, 0.5, peak),
     m = side(a, b, 0.5, peak),
@@ -609,7 +668,15 @@ function stairs(k: Kit) {
       n = flight.risers,
       rise = (floorAt - low) / n,
       tread = flight.run / (n - 1)
-    k.box(0, (floorAt + low) / 2 - 0.1, flight.landing / 2, 2 * flight.half, floorAt - low + 0.18, flight.landing, york)
+    k.box(
+      0,
+      (floorAt + low) / 2 - 0.1,
+      flight.landing / 2,
+      2 * flight.half,
+      floorAt - low + 0.18,
+      flight.landing,
+      york
+    )
     for (let i = 1; i < n; i++) {
       const y = floorAt - i * rise,
         v = flight.landing + (i - 0.5) * tread
@@ -636,7 +703,15 @@ function stairs(k: Kit) {
       tread = run / (n - 1),
       right = 10.4 - landing.from
     // The verandah splays away from the front, so its deck covers the far corner.
-    k.box(right / 2, (floorAt + low) / 2 - 0.12, landing.out / 2, right, floorAt - low + 0.18, landing.out, 'stock:#efe4c6')
+    k.box(
+      right / 2,
+      (floorAt + low) / 2 - 0.12,
+      landing.out / 2,
+      right,
+      floorAt - low + 0.18,
+      landing.out,
+      'stock:#efe4c6'
+    )
     k.box(right / 2, floorAt - 0.01, landing.out / 2, right + 0.04, 0.05, landing.out + 0.06, york)
     for (let i = 1; i < n; i++) {
       const y = floorAt - i * rise

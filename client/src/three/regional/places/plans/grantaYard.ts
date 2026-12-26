@@ -4,7 +4,7 @@ import type { PlacePlan } from '../../places'
 // grantaPlan.ts. The crowns are from the 1 m laser survey, their kinds from the photographs
 // of 2011 to 2023.
 export default {
-  bounds: [-266, 463, -229, 503],
+  bounds: [-269, 461, -230, 501],
   trees: [
     [-247.4, 498.3, 9, 4.6, 'Alnus'],
     [-249.4, 501.6, 7.6, 3.8, 'Betula'],

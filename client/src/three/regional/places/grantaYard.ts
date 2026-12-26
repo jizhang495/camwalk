@@ -1,6 +1,7 @@
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../../geo'
 import { absolute, rigid, terrain, type Kit } from '../../kit'
+import { foliage, leafyShrub } from '../../plants'
 import { length, yawOf } from '../../streetPlan'
 import { brickwork, iron } from '../grantaParts'
 import {
@@ -8,6 +9,7 @@ import {
   bankWest,
   jamb,
   lamp,
+  leaves,
   northWest,
   onRoad,
   onVerandah,
@@ -30,7 +32,7 @@ import {
 } from '../grantaPlan'
 import { coat } from '../homeFinish'
 import type { Place } from '../placePainters'
-import { along, lampColumn, pave, sheet, shrub, type P3 } from '../placeParts'
+import { along, lampColumn, pave, sheet, type P3 } from '../placeParts'
 
 // Yard, terraces and punt stage of The Granta. Views on Geograph under CC BY-SA 2.0:
 // gate and wall 6438338 (John Sutton, 10 April 2020) and 5426559 (JThomas, 10 June 2017),
@@ -112,7 +114,15 @@ function* yard(k: Kit) {
         z = 487.3 + t * 7.7,
         right = z < 492 ? -247.75 + (z - 487) * 0.35 : -246,
         left = -251.8 - t * 0.8
-      k.box((left + right) / 2, 0.02, z, right - left, 0.05, 0.155, ['#94866f', '#8b7d67', '#9c8f79'][(i * 5) % 3])
+      k.box(
+        (left + right) / 2,
+        0.02,
+        z,
+        right - left,
+        0.05,
+        0.155,
+        ['#94866f', '#8b7d67', '#9c8f79'][(i * 5) % 3]
+      )
     }
   })
   absolute(k, () => {
@@ -181,18 +191,16 @@ function boundary(k: Kit) {
       k.box(0, 1.45, pierSize / 2 + 0.047, 0.25, 0.38, 0.006, '#e9e7de')
     })
   )
-  piers.forEach(([x, z], i) => {
-    const s = i ? -1 : 1
+  leaves.forEach(([x, z]) =>
     rigid(k, k.ground(x, z), () =>
-      k.at(x, 0, z, yaw + Math.PI / 2, () =>
-        k.at(-0.3, 0, -s * (pierSize / 2 + 0.05), 0, () => {
-          // Local X now runs across the wall. The leaf lies along it, inside the yard.
-          for (const y of [0.16, 0.95, 1.62]) k.box(-0.5, y, 0, 0.96, 0.045, 0.03, iron)
-          for (let j = 0; j <= 8; j++) k.box(-0.02 - j * 0.12, 0.92, 0, 0.02, j % 8 ? 1.62 : 1.76, 0.02, iron)
-        })
-      )
+      k.at(x, 0, z, yaw + Math.PI / 2, () => {
+        // Local X runs from the pier into the yard.
+        for (const y of [0.16, 0.95, 1.62]) k.box(0, y, 0, 0.96, 0.045, 0.03, iron)
+        for (let j = 0; j <= 8; j++) k.box(j * 0.12 - 0.48, 0.92, 0, 0.02, j % 8 ? 1.62 : 1.76, 0.02, iron)
+        k.box(0, 0.56, 0, 0.94, 0.03, 0.026, iron)
+      })
     )
-  })
+  )
   along(k, yardWall, 2.2, (size, _, last) => {
     k.box(0, 0.42, 0, size + 0.01, 1.24, wallThick, brick)
     k.box(0, 1.07, 0, size + 0.012, 0.08, wallThick + 0.06, cap)
@@ -213,7 +221,9 @@ function boundary(k: Kit) {
       k.box(0, 0.5, 0, 0.7, 0.07, 0.7, '#5b6265')
     })
   )
-  shrub(k, bx, bz, 1.05, '#4f7a3a')
+  rigid(k, k.ground(bx, bz) + 0.45, () =>
+    leafyShrub(k, [bx, 0, bz], 0.95, 0.85, foliage('#56783f'), { seed: 3 })
+  )
 }
 
 function* terraces(k: Kit) {
@@ -230,7 +240,8 @@ function* terraces(k: Kit) {
         brickwork(k, w, { low, top: terraceTop - 0.05, bands: [[99, pond]] })
         k.box(0, terraceTop + 0.02, -0.12, w + 0.1, 0.14, 0.34, concrete)
         const from = i ? -w / 2 : -w / 2 + 1.25
-        for (const y of [0.55, 1.02]) k.rod(from, terraceTop + y, -0.12, w / 2, terraceTop + y, -0.12, 0.022, iron, 6)
+        for (const y of [0.55, 1.02])
+          k.rod(from, terraceTop + y, -0.12, w / 2, terraceTop + y, -0.12, 0.022, iron, 6)
         const n = Math.max(1, Math.round((w / 2 - from) / 1.5))
         for (let j = 0; j <= n; j++) {
           const x = from + ((w / 2 - from) * j) / n
@@ -279,11 +290,20 @@ function* terraces(k: Kit) {
         l = -half - 0.55,
         r = half + 1.1
       k.box((l + r) / 2, top - 0.09, face + 0.62, r - l, 0.16, 1.2, concrete)
-      for (let i = 0; i < 6; i++) k.box(l + 0.3 + (i * (r - l - 0.6)) / 5, -0.05, face + 1, 0.14, 0.6, 0.14, '#6f6350')
+      for (let i = 0; i < 6; i++)
+        k.box(l + 0.3 + (i * (r - l - 0.6)) / 5, -0.05, face + 1, 0.14, 0.6, 0.14, '#6f6350')
       const flight = (from: number, dir: number, n: number, high: number, tread: number) => {
         for (let i = 0; i < n; i++) {
           const y = top + ((i + 1) * (high - top)) / n
-          k.box(from + dir * (i + 0.5) * tread, y / 2 - 0.25, face + 0.55, tread, y + 0.5, 1, i % 2 ? concrete : '#aca492')
+          k.box(
+            from + dir * (i + 0.5) * tread,
+            y / 2 - 0.25,
+            face + 0.55,
+            tread,
+            y + 0.5,
+            1,
+            i % 2 ? concrete : '#aca492'
+          )
         }
         const end = from + dir * n * tread
         for (const z of [face + 1.02]) {
@@ -303,7 +323,8 @@ function* terraces(k: Kit) {
         [2.7, 0.8],
         [3.9, 1.1],
       ])
-        for (let i = 0; i < 6; i++) k.box(x, top + 0.08 + (i * h) / 6, face + 0.2 - i * 0.015, 1, 0.09, 0.03, '#8b7a62', -0.1)
+        for (let i = 0; i < 6; i++)
+          k.box(x, top + 0.08 + (i * h) / 6, face + 0.2 - i * 0.015, 1, 0.09, 0.03, '#8b7a62', -0.1)
     })
     const pontoon: Vec2[] = [onVerandah(-half + 0.6, 2.4), [-243.5, 492.6], [-244.1, 499.4]]
     for (let i = 1; i < 3; i++) {
