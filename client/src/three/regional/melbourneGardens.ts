@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { houses, rowAt, rowLong, rowYaw } from './melbourneRowPlan'
+import { houses, mainDepth, rearRooms, rowAt, rowLong, rowYaw } from './melbourneRowPlan'
 import { blockRail, blockRailAt, collegeAt } from './parksideCollegePlan'
 import { tallAt } from './parksideRowPlan'
 import { parked, type Edge, type Yard } from './yardPlan'
@@ -126,6 +126,28 @@ for (const [s, to] of [
     tint: old,
     coping: cap,
   })
+
+// Yards behind the row. The 2022 height survey shows walls and sheds of 2 to 2.5 m some 15 to 16 m
+// behind the fronts. Their brick and the lower walls between the yards are estimates.
+const yardEnd = -15.6
+edges.push({
+  kind: 'wall',
+  line: [rowAt(0.13, -5.2), rowAt(0.13, yardEnd), rowAt(43, yardEnd), rowAt(rowLong - 0.1, yardEnd)],
+  height: 2.1,
+  tint: old,
+  coping: cap,
+})
+for (const s of [...houses.slice(1).map((h) => h.l), rowLong - 0.1]) {
+  const room = rearRooms.filter(([l, r]) => s > l - 0.12 && s < r + 0.12).map(([, , back]) => back)
+  edges.push({
+    kind: 'wall',
+    line: [rowAt(s, -Math.max(mainDepth(s - 0.05), ...room) - 0.06), rowAt(s, yardEnd + 0.15)],
+    height: 1.65,
+    tint: old,
+    depth: 0.2,
+    coping: cap,
+  })
+}
 
 // College side: dark rails with greenery behind them, then an old brick wall near Parkside.
 const across = (s: number, more = 0): Vec2 => rowAt(s, pathAt(s) + pathHalf + 0.18 + more)

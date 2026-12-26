@@ -11,7 +11,7 @@ export default {
       {
         front: 0,
         eaves: 3.3,
-        wall: 'brick:#9c6a58',
+        wall: 'brick:#8a5a48',
         cover: 'felt:#7a766f',
         trim: '#e4e2da',
         gutter: '#3a3835',

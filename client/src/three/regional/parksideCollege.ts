@@ -53,7 +53,7 @@ function classrooms(k: Kit, list: Gable[], deep: number, { lamps = false, ends =
     // Tiles fall to the lead valleys on both sides.
     slope(k, tiles, [l, s + up, -deep], [l, s + up, o], [c, ridge + up, o], [c, ridge + up, -deep])
     slope(k, tiles, [r, s + up, o], [r, s + up, -deep], [c, ridge + up, -deep], [c, ridge + up, o])
-    k.rod(c, ridge + 0.09, o, c, ridge + 0.09, -deep, 0.09, 'slate:#7d5c4e', 6)
+    k.rod(c, ridge + 0.09, 0.05, c, ridge + 0.09, -deep, 0.09, 'slate:#7d5c4e', 6)
     for (const x of [l, r]) verge(k, [x, s, 0.07], [c, ridge, 0.07])
     // Slit for air near the top, in a brick frame.
     k.box(c, ridge - 0.72, 0.012, 0.36, 0.98, 0.024, 'brick:#a27f6b')

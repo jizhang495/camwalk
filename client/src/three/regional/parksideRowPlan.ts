@@ -42,6 +42,18 @@ export const low = {
   pier: 14.36,
 }
 
+/** Lean-to behind No. 20 along Clarendon Street, seen in the photograph of 22 February 2008. */
+export const lean = { l: -0.6, r: 3.6, far: -13.7, low: 4.8, high: 6 }
+/** Old brick wall of the garden, from the lean-to to the garage wall of the studio. */
+export const gardenWall: { line: Vec2[]; high: number } = {
+  line: [
+    [lean.l + 0.1, lean.far],
+    [-0.1, -21],
+    [0.74, -28.5],
+  ],
+  high: 2.35,
+}
+
 /** The rails of 22 curve in to its steps. */
 export const steps = { at: 6.42, half: 1.15, top: 0.5, out: 1.25 }
 const railOut = (u: number) => 1.24 + 0.058 * u
@@ -100,6 +112,20 @@ export const passage = { l: 0.02, r: 0.98, v: -0.5, high: 2.75 }
 /** Outlines for walkers where the drawn walls leave the map. */
 export const parksideRings: [string, Vec2[]][] = [
   [
+    corner.id,
+    (
+      [
+        [0, 0],
+        [-0.54, -11.57],
+        [lean.l, lean.far],
+        [lean.r, lean.far],
+        [lean.r, -11.71],
+        [13.95, -12.05],
+        [14.65, 0],
+      ] as Vec2[]
+    ).map(([u, v]) => cornerAt(u, v)),
+  ],
+  [
     tall.id,
     (
       [
@@ -142,6 +168,12 @@ function solids(): Solid[] {
     ]),
     ...low.runs.flatMap(([l, r], i) =>
       solidLine(`low-${i}`, [cornerAt(l, low.rail), cornerAt(r, low.rail)], 0.2, low.high)
+    ),
+    ...solidLine(
+      'garden-wall',
+      gardenWall.line.map(([u, v]) => cornerAt(u, v)),
+      0.3,
+      gardenWall.high
     ),
     solidPost('low-pier', cornerAt(low.pier, low.rail), 0.5, 1.7),
     ...pedimentRails.flatMap((line, i) =>

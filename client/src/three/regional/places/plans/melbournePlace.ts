@@ -18,7 +18,7 @@ import { guards, plot } from '../../yardPlan'
 const closed = guards(melbourneYard)
 const middle = (a: Vec2, b: Vec2): Vec2 => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
 export default {
-  bounds: [718, -121, 822, 33],
+  bounds: [718, -121, 828, 33],
   ways: ['w147495419'],
   unraised: ['w147495419'],
   trees,

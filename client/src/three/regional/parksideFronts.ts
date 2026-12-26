@@ -1,10 +1,12 @@
 import type { Feature, Vec2 } from '../../geo'
 import { opening, panel, stroke, type Opening, type Point } from '../blocks/botolphMasonry'
 import type { Kit } from '../kit'
+import { foliage, leafyShrub } from '../plants'
 import { areaRail } from './clarendonParts'
 import { flagged } from './earlStreetParts'
 import { shutter, streetPlate } from './emmanuelRoadParts'
 import { flatArch, houseSash, panelledDoor } from './jesusLaneHouses'
+import { ivy } from './maltingLaneParts'
 import {
   both,
   brick,
@@ -27,6 +29,8 @@ import {
 import {
   corner,
   cornerAt,
+  gardenWall,
+  lean,
   low,
   pedimentAt,
   pedimentPiers,
@@ -172,7 +176,7 @@ export function parksideCorner(k: Kit, site: Feature) {
       k.box(w / 2, 6.0, 0.16, w + 0.1, 0.05, 0.36, '#3d3a36')
       k.box(w / 2 - 0.12, 6.03, 0.33, w + 0.5, 0.1, 0.11, 'metal:#2b2b2a')
     })
-    porch(k, porches[0], 'paintedStock:#e9e4d6', grade)
+    porch(k, porches[0], 'enamel:#e6e1d2', grade)
     porch(k, porches[1], 'enamel:#33443d', grade)
     for (const [l, r] of low.runs) areaRail(k, l, r, low.rail, grade, low.high)
     const y = grade(low.pier, low.rail)
@@ -199,7 +203,7 @@ export function parksideCorner(k: Kit, site: Feature) {
     streetPlate(k, 0.62, 4.42, 0.8, 'Parkside')
     // The sides and the back that only the yards see.
     brick(k, [w - 0.03, 0], [rear[0][0] - 0.03, rear[0][1]], base, 7.05, gault)
-    const yard = [2.2, 5.1, 9.6, 12.2]
+    const yard = [2.2, 5.1, 9.6]
     brick(
       k,
       rear[0],
@@ -210,10 +214,12 @@ export function parksideCorner(k: Kit, site: Feature) {
       [
         ...yard.map((x) => opening(x, 0.95, 4.2, 5.7, 0.12)),
         ...[2.4, 9.5].map((x) => opening(x, 1.05, 1, 2.7, 0.12)),
-        ...[5.2, 12.3].map((x) => opening(x, 0.9, 0.1, 2.2, 0.12)),
+        opening(5.2, 0.9, 0.1, 2.2, 0.12),
       ],
       (o) => (o.sill < 0.5 ? door(k, o, 'enamel:#3a4a44') : light(k)(o))
     )
+    leanTo(k, base)
+    garden(k, grade)
     twoRoofs(k, w)
     const buff = '#c9a878',
       red = '#a05b45'
@@ -221,6 +227,83 @@ export function parksideCorner(k: Kit, site: Feature) {
     stack(k, [11.2, -6], [0.95, 0.6], 8, 10, sooty, [buff, buff], 0.5)
   })
   flagged(k, cornerAt(0.02, 0), cornerAt(14.65, 0), parkside)
+}
+
+/** Lean-to behind No. 20. Its slope shows above Clarendon Street, the side to the yard is an estimate. */
+function leanTo(k: Kit, base: number) {
+  const { l, r, far, low, high } = lean,
+    near = -11.57
+  brick(k, [l, far], [-0.54, near], base, low, gault)
+  k.tri([l, low, far], [-0.54, low, near], [-0.54, high, near], gault)
+  brick(
+    k,
+    [r, far],
+    [l, far],
+    base,
+    low,
+    sooty,
+    [opening(1, 0.86, 0.1, 2.15, 0.12), opening(2.8, 1, 1.05, 2.3, 0.12), opening(2.8, 0.9, 3.1, 4.3, 0.12)],
+    (o) => (o.sill < 0.5 ? door(k, o, 'enamel:#2f6b52') : light(k)(o))
+  )
+  brick(k, [r, near - 0.14], [r, far], base, low, sooty)
+  k.tri([r, low, near - 0.14], [r, low, far], [r, high, near - 0.14], sooty)
+  const e = low - 0.05
+  slope(
+    k,
+    slates,
+    [r + 0.12, e, far - 0.16],
+    [l - 0.06, e, far - 0.16],
+    [l - 0.06, high, near],
+    [r + 0.12, high, near - 0.1]
+  )
+  // Dark edge along the slope, and the gutter over the yard.
+  for (const x of [l - 0.05, r + 0.1])
+    wall(k, x < 0 ? [x, far - 0.16] : [x, near], x < 0 ? [x, near] : [x, far - 0.16], (d) =>
+      k.box(
+        0,
+        (e + high) / 2 - 0.05,
+        0.02,
+        Math.hypot(d, high - e),
+        0.12,
+        0.05,
+        '#3d3a36',
+        0,
+        0,
+        Math.atan2(high - e, d) * (x < 0 ? 1 : -1)
+      )
+    )
+  k.box((l + r) / 2, e - 0.02, far - 0.2, r - l + 0.2, 0.1, 0.11, 'metal:#2b2b2a')
+}
+
+/** Garden wall along Clarendon Street, with the ivy and the bushes that show above it. */
+function garden(k: Kit, grade: Grade) {
+  const { line, high } = gardenWall
+  for (let i = 1; i < line.length; i++)
+    wall(k, line[i], line[i - 1], (d) => {
+      const n = 2
+      for (let j = 0; j < n; j++) {
+        const t = (j + 0.5) / n,
+          at = (m: 0 | 1) => line[i][m] + (line[i - 1][m] - line[i][m]) * t,
+          y = grade(at(0), at(1)),
+          x = (t - 0.5) * d
+        k.box(x, y + high / 2 - 0.1, 0, d / n + 0.01, high + 0.1, 0.28, 'stock:#a89c86')
+        k.box(x, y + 0.22, 0, d / n + 0.01, 0.66, 0.34, 'stock:#8d8375')
+        k.box(x, y + high - 0.02, 0, d / n + 0.01, 0.1, 0.34, 'stock:#8b8478')
+      }
+      const y = grade(...line[i])
+      if (i === 1)
+        k.at(0, 0, 0.15, 0, () => ivy(k, [-1.4, 0.9], [y + 0.9, y + high + 0.3], { seed: 9, per: 30 }))
+    })
+  for (const [i, [u, v, wide, tall]] of (
+    [
+      [1.7, -16.6, 2.4, 3.5],
+      [1.9, -20.4, 2.8, 4.2],
+      [2.3, -24.6, 2.2, 3.2],
+    ] as const
+  ).entries())
+    leafyShrub(k, [u, grade(u, v), v], wide, tall, foliage(['#6f8748', '#5d7a40', '#6a8045'][i]), {
+      seed: i + 4,
+    })
 }
 
 /** Round-headed sash with radial bars over the stairs. */
@@ -404,6 +487,8 @@ function frontDoor(k: Kit, o: Opening) {
     k.box(o.x + s * (o.w / 2 + 0.22), (o.sill + o.head) / 2, 0.06, 0.06, o.head - o.sill, 0.12, stone)
     k.box(o.x + s * (o.w / 2 + 0.16), 3.5, 0.12, 0.2, 0.36, 0.2, stone)
   }
+  // Dark rebate behind the meeting edge of the two leaves.
+  k.box(o.x, (o.sill + 2.75) / 2, z - 0.03, o.w, 2.75 - o.sill, 0.03, '#24170f')
   k.box(o.x, 2.75, z + 0.05, o.w, 0.1, 0.12, wood)
   panel(k, o.x, 3.03, z + 0.02, o.w - 0.1, 0.48, 'glass:#2c3337', 0.9, 0.6)
   k.box(o.x, o.head + 0.13, 0.04, o.w + 0.5, 0.26, 0.08, stone)
