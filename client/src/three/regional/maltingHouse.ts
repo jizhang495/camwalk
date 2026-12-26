@@ -13,6 +13,7 @@ import {
   gardenWall,
   gardenWallHigh,
   gardenWallThick,
+  onGable,
   porchColumnOut,
   porchColumns,
 } from './maltingPlan'
@@ -25,20 +26,20 @@ import {
 // 5563024 (5 October 2017), 5525588 (20 May 2017), 783063 (14 April 2008),
 // 2203444 (20 December 2010) and 6721782 (3 January 2021).
 // Roof levels follow the 1 m laser survey. The garden side is an estimate.
-const gault = 'stock:#b3a484',
-  worn = 'brick:#a9654a',
-  garden = 'stock:#c4b48e',
-  coping = 'stock:#8f8570',
-  dark = 'stock:#8d7d66',
-  tiles = 'slate:#a08a6a',
-  pebbledash = 'plaster:#a5814c',
-  stone = 'stone:#cfc3a6',
+const gault = 'stock:#cbd0c4',
+  worn = 'stock:#d3ae9b',
+  garden = 'stock:#dcd6bc',
+  coping = 'stock:#a8a89c',
+  dark = 'stock:#a4a69c',
+  tiles = 'slate:#b6aa90',
+  pebbledash = 'plaster:#c8a878',
+  stone = 'portland:#d9d2c2',
   white = '#f2f0e8',
   glass = 'glass:#354153',
   lead = 'metal:#8d9497',
   iron = 'enamel:#1f2424',
   green = 'enamel:#1d5138',
-  stack = 'brick:#c08a66',
+  stack = 'stock:#f6d8bd',
   terracotta = 'matte:#c4794f'
 
 const minus = (a: Point, b: Point): Point => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
@@ -294,7 +295,7 @@ function entrance(k: Kit, ground: number) {
       k.box(0, foot - 0.2, -0.1, w + 0.08, 0.4, 0.34, stone)
       k.box(0, foot + 0.02, -0.08, w + 0.12, 0.07, 0.4, stone)
       if (i === 1)
-        k.sign(0, foot - 0.17, 0.074, 1.4, 0.16, 'THE MALTING HOUSE', '#cfc3a6', '#6f685a', 0, {
+        k.sign(0, foot - 0.17, 0.074, 1.4, 0.16, 'THE MALTING HOUSE', 'transparent', '#5f5a50', 0, {
           border: false,
           weight: 500,
           height: 0.7,
@@ -353,10 +354,15 @@ function eastFront(k: Kit, site: Feature) {
     k.box(bowAxis, ground - 0.02, 0.1, 1.2, 0.16, 0.5, stone)
     k.box(bowAxis, ground + 2.2, 0.0, 1.32, 0.13, 0.12, white)
     for (const s of [-1, 1]) k.box(bowAxis + s * 0.6, ground + 1.12, 0.0, 0.13, 2.12, 0.12, white)
+    // Flags between the columns, level with the pavement.
+    if (k.scope === 'district') {
+      const top = Math.max(ground, walkHeight(...onGable(bowAxis, 1.5)) - level) + 0.012
+      k.box(bowAxis, top - 0.15, 0.72, 2.7, 0.3, 1.44, 'flags:#c3b9aa')
+    }
     plankDoor(k, bowAxis, ground + 0.06, 1.06, 2.1, -0.1)
     entrance(k, ground)
     gableHead(k, 0, 1, swept, swept, 4.7, pebbledash)
-    oval(k, 0.02, 8.62)
+    oval(k, 0.02, 8.94)
     // Stepped brick kneelers carry the swept eaves at both corners.
     for (const s of [-1, 1])
       for (let i = 0; i < 6; i++)
@@ -373,7 +379,7 @@ function eastFront(k: Kit, site: Feature) {
           Math.hypot(o - p, y - q) + 0.03,
           0.085,
           0.12,
-          i === 6 ? 'slate:#8b7657' : 'stone:#b7ad97',
+          i === 6 ? 'slate:#9c8f76' : 'stone:#b7ad97',
           0,
           0,
           Math.atan2(q - y, s * (p - o))
@@ -387,7 +393,7 @@ function eastFront(k: Kit, site: Feature) {
     // Low stone kerbs and the clipped shrubs behind them.
     for (const [l, r] of gableKerbs) {
       const g = grade((l + r) / 2)
-      k.box((l + r) / 2, g + 0.03, gableKerbOut, r - l, 0.42, 0.22, stone)
+      k.box((l + r) / 2, g - 0.08, gableKerbOut, r - l, 0.62, 0.22, stone)
     }
     for (const x of gableShrubs) {
       const g = grade(x)
@@ -396,7 +402,6 @@ function eastFront(k: Kit, site: Feature) {
       k.ball(x - 0.22, g + 0.66, 0.54, 0.34, 0.4, 0.32, '#2b3826')
     }
   })
-  return level
 }
 
 /** Distances along the lane from the corner of Newnham Road. */
@@ -565,7 +570,7 @@ function roofs(k: Kit) {
     )
   }
   const ridge = (z: number): Point => [0, 10.52, z]
-  k.rod(...ridge(0.1), ...ridge(-depth), 0.095, 'slate:#8b7657', 6)
+  k.rod(...ridge(0.1), ...ridge(-depth), 0.095, 'slate:#9c8f76', 6)
   // Lead roll at the break of each slope.
   for (const s of [-1, 1])
     k.rod(...side(s, 3.24, 8.02, 0.08), ...side(s, 3.24, 8.02, -depth), 0.045, 'metal:#c3c5c0', 6)
@@ -664,7 +669,7 @@ function kiln(k: Kit, site: Feature) {
       [-1.9, 3.1, 1.7, 1.1],
       [1.6, 2.2, 2.2, 0.9],
     ])
-      flat(k, patch(x, y, u, v), 'stock:#b58f73', [0, 0, 1])
+      flat(k, patch(x, y, u, v), 'stock:#d6bba8', [0, 0, 1])
   })
   elevation(k, site, p[3], p[4], (w, base, grade) => {
     const o = opening(3.1, 0.72, 2.75, 3.95, 0.08)
@@ -675,7 +680,7 @@ function kiln(k: Kit, site: Feature) {
       [-2.4, 3.2, 2.6, 1.2],
       [0.6, 2.9, 1.7, 1.5],
     ])
-      flat(k, patch(x, y, u, v), 'stock:#b58f73', [0, 0, 1])
+      flat(k, patch(x, y, u, v), 'stock:#d6bba8', [0, 0, 1])
     k.cyl(-0.2, (eaves + grade(-0.2)) / 2, 0.08, 0.045, 0.045, eaves - grade(-0.2), iron, 8)
   })
   const width = Math.hypot(b[0] - a[0], b[1] - a[1]) / 2,
@@ -701,17 +706,22 @@ function kiln(k: Kit, site: Feature) {
     const inside = behind(x, z)
     rim.push([x, Math.max(eaves, eaves + 0.72 * Math.min(1, Math.max(0, (inside + 0.75) / 0.87))), z])
   }
-  const steps = (n: number, from: Vec2, to: Vec2) => {
-    for (let i = 0; i < n; i++)
-      add(from[0] + ((to[0] - from[0]) * i) / n, from[1] + ((to[1] - from[1]) * i) / n)
-  }
   const corners: Vec2[] = [
     [-s, over],
     [s, over],
     [s, back(s)],
     [-s, back(-s)],
   ]
-  corners.forEach((v, i) => steps([14, 16, 14, 12][i], v, corners[(i + 1) % 4]))
+  // Which side of the skirt each point of the rim begins.
+  const sides: number[] = []
+  corners.forEach(([x, z], i) => {
+    const [u, v] = corners[(i + 1) % 4],
+      n = [14, 16, 14, 12][i]
+    for (let j = 0; j < n; j++) {
+      add(x + ((u - x) * j) / n, z + ((v - z) * j) / n)
+      sides.push(i)
+    }
+  })
   const upper = 8,
     neck = 0.84,
     rake = 2.1
@@ -730,10 +740,12 @@ function kiln(k: Kit, site: Feature) {
       const j = (i + 1) % n,
         [A, B, C, D] = [rim[i], rim[j], join[j], join[i]]
       const out: Point = [A[0] + B[0], 6, A[2] + B[2] + 2 * drum]
-      // A twisted strip: two triangles with courses parallel to the eaves.
+      // Courses run level along the eaves of each side.
+      const [u0, w0] = corners[sides[i]],
+        [u1, w1] = corners[(sides[i] + 1) % 4]
+      const e: Point = unit([u1 - u0, 0, w1 - w0])
       const run = (q: Point): [number, number] => {
-        const e = unit(minus(B, A)),
-          f = minus(q, A),
+        const f = minus(q, [u0, eaves, w0]),
           along = dot(f, e)
         return [along, Math.sqrt(Math.max(0, dot(f, f) - along * along))]
       }
@@ -921,7 +933,7 @@ export function oastHouse(k: Kit, site: Feature) {
     for (const o of casements) joinery(k, o, { cols: 2, rows: 2, posts: 1, frame: 0.07 })
     for (const o of lights) {
       joinery(k, o, { cols: 2, rows: 2, frame: 0.07 })
-      k.box(o.x, o.head + 0.1, -0.02, o.w + 0.2, 0.2, 0.056, 'brick:#8f5540')
+      k.box(o.x, o.head + 0.1, -0.02, o.w + 0.2, 0.2, 0.056, 'stock:#b8917f')
     }
     for (const o of [loading, ...casements, ...lights])
       k.box(o.x, o.sill - 0.03, 0.01, o.w + 0.08, 0.06, 0.16, white)
@@ -931,7 +943,7 @@ export function oastHouse(k: Kit, site: Feature) {
       [12.6, 2.5, 3.6],
       [17.4, 2.72, 2.6],
     ])
-      k.box(at(d), y, -0.024, long, 0.16, 0.055, 'brick:#83503c')
+      k.box(at(d), y, -0.024, long, 0.16, 0.055, 'stock:#ab8674')
     k.box(0, low + 0.0, 0.1, w, 0.05, 0.2, '#6d5a49')
     k.box(0, low + 0.03, 0.26, w, 0.11, 0.12, iron)
     for (let i = 0; i < 8; i++) k.box(at(1.3 + i * 2.45), low - 0.05, 0.13, 0.03, 0.05, 0.26, iron)
@@ -958,7 +970,8 @@ export function oastHouse(k: Kit, site: Feature) {
     joinery(k, door, { cols: 4, rows: 4, posts: 1, frame: 0.1 })
     k.box(0, high, 0.24, w, 0.1, 0.12, iron)
   })
-  elevation(k, site, p[0], p[1], (w, base) => masonry(k, w, base, high, gault))
+  // The short return at the west corner stands farther in, so its wall reaches higher.
+  elevation(k, site, p[0], p[1], (w, base) => masonry(k, w, base, high + 0.78, gault))
   elevation(k, site, p[1], p[2], (w, base) => masonry(k, w, base, high, gault))
   // One even roof between the two taller neighbours. The ridge runs along the middle.
   const [ne, nw] = [p[4], p[5]],
@@ -982,21 +995,26 @@ export function oastHouse(k: Kit, site: Feature) {
     flat(k, [[l, low + 0.02, over], [r, low + 0.02, over], ridge(r), ridge(l)], tiles, [0, 1, 0])
     // The garden slope, with the short return at the west corner.
     flat(k, [[e[0], high, e[1] - over], [s[0], high, s[1] - over], ridge(s[0]), ridge(l)], tiles, [0, 1, 0])
-    const pitch = (top - high) / (-4.95 - (s[1] - over))
-    const y = high + (f[1] - over - (s[1] - over)) * pitch
-    flat(k, [[f[0], y, f[1] - over], [c[0], y, c[1] - over], ridge(r), ridge(s[0])], tiles, [0, 1, 0])
+    const plane = (z: number) => high + ((z - (s[1] - over)) * (top - high)) / (-4.95 - (s[1] - over))
+    const y = plane(f[1] - over)
+    flat(
+      k,
+      [[s[0] - 0.12, y - 0.004, f[1] - over], [c[0], y - 0.004, c[1] - over], ridge(r), ridge(s[0] - 0.12)],
+      tiles,
+      [0, 1, 0]
+    )
     flat(
       k,
       [
-        [f[0], high - 0.1, s[1]],
+        [s[0], high - 0.1, s[1]],
         [f[0], high - 0.1, f[1]],
-        [f[0], y, f[1]],
-        [f[0], high, s[1]],
+        [f[0], plane(f[1]), f[1]],
+        [s[0], plane(s[1]), s[1]],
       ],
       gault,
       [1, 0, 0]
     )
-    k.rod(...ridge(l), ...ridge(r), 0.09, 'slate:#8b7657', 6)
+    k.rod(...ridge(l), ...ridge(r), 0.09, 'slate:#9c8f76', 6)
     // Gable ends, mostly hidden by the neighbours.
     for (const [x, back, out] of [
       [l, e[1], -1],
