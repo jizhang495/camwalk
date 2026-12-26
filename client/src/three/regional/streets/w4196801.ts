@@ -124,11 +124,7 @@ export default {
         ['w430041003', 'L', { garden: 'open', fences: [hedge(16.6, 1, 1.7)] }],
         ['w430040947', 'R', { garden: 'hedge' }],
         ['w430040856', 'L', { garden: 'picket', fences: [hedge(13, 1, 1.5)] }],
-        [
-          'w132703975',
-          'R',
-          { garden: 'hedge', flank: 'hedge', walls: { right: { upper: [[0.86, 0.5, 1]] } } },
-        ],
+        ['w132703975', 'R', { garden: 'hedge', flank: 'hedge', walls: { right: { upper: [[0.86, 0.5, 1]] } } }],
       ],
     },
     // 3 to 11A, straight on the pavement between Malta Road and Cyprus Road. The survey ends
@@ -155,11 +151,32 @@ export default {
           {
             each: {
               0: { stack: 'none', walls: { left: {} }, paint: '#26384d' },
-              1: { coat: 'painted:#e6dfc8', outrigger: { two: 2.8, one: 2, wide: 2.2, eaves: 4.6, ridge: 5.6 } },
+              1: {
+                coat: 'painted:#e6dfc8',
+                outrigger: { two: 2.8, one: 2, wide: 2.2, eaves: 4.6, ridge: 5.6 },
+              },
               2: { paint: '#7a2f2b' },
               3: { paint: '#e6e4dc', outrigger: { two: 2.8, one: 3, wide: 2, eaves: 4.6, ridge: 5.6 } },
               4: { coat: 'painted:#e9e7df', outrigger: { two: 3, wide: 2.6, eaves: 5, ridge: 6.3 } },
-              5: { stack: 'none', walls: { right: {} }, paint: '#33453f', outrigger: { two: 3, wide: 2.4, eaves: 4.8, ridge: 5.8 } },
+              5: {
+                stack: 'none',
+                walls: { right: {} },
+                paint: '#33453f',
+                yard: { deep: 9.4, kind: 'fence', gate: 'none' },
+                add: [
+                  { at: [0, 2.4, 7.7, 10.7], wing: [4.8, 5.8, 'shed'] },
+                  // The garage at the end of the garden opens on Cyprus Road.
+                  {
+                    at: [0.1, 4.25, 17.4, 21],
+                    wing: {
+                      eaves: 2.45,
+                      wall: 'gault:#a4966f',
+                      paint: '#e6e4dc',
+                      walls: { front: {}, left: {}, rear: {}, right: { lower: [[0.5, 2.4]] } },
+                    },
+                  },
+                ],
+              },
             },
           },
         ],
@@ -174,6 +191,7 @@ export default {
       depth: 7.9,
       roof: 'half',
       thrift: true,
+      stack: 'none',
       wall: 'gault:#b99f77',
       drive: 'none',
       yard: { deep: 14, kind: 'fence', gate: 'none' },
@@ -218,7 +236,11 @@ export default {
           {
             each: {
               0: { walls: { left: {} }, outrigger: { two: 3.4, wide: 2.4, eaves: 4.9, ridge: 5.9 } },
-              1: { paint: '#7a2f2b', walls: { right: {} }, outrigger: { two: 3.4, one: 1.6, wide: 2.6, eaves: 5.4, ridge: 6.6 } },
+              1: {
+                paint: '#7a2f2b',
+                walls: { right: {} },
+                outrigger: { two: 3.4, one: 1.6, wide: 2.6, eaves: 5.4, ridge: 6.6 },
+              },
             },
           },
         ],
