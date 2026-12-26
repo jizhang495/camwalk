@@ -50,7 +50,7 @@ export const bays: [side: -1 | 1, from: number, to: number][] = [[1, 11.5, 137.5
 export const laburnum: [x: number, z: number, high: number, wide: number] = [832.1, -71, 3, 2.3]
 
 export default {
-  bounds: [813, -103, 963, 20],
+  bounds: [813, -102, 961, 11],
   ways: [street],
   kerbs,
   solids: [

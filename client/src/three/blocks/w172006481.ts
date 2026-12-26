@@ -5,7 +5,7 @@ import type { BuildingDetail } from './types'
 const model: BuildingDetail = {
   id: 'w172006481',
   name: '43 Warkworth Street',
-  view: [840.3, -58.6, 836.4, -68, 2.6],
+  view: [841.3, -59.6, 836.4, -68, 2.6],
   wall: 'paintedStock:#eeece4',
   roof: scanOf('slates:#77706a'),
   eaves: 4.8,
