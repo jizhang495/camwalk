@@ -28,10 +28,10 @@ export type HaymarketHouse = {
   lift?: number
 }
 
-export const wall = coat('gault:#a5926c').tint,
-  pale = coat('gault:#cdb685').tint,
+export const wall = coat('gault:#a08f6e').tint,
+  pale = coat('gault:#c9b88e').tint,
   slates = coat('slate:#62666c').tint
-const red = 'brick:#b8604a',
+const red = coat('brick:#b9694c').tint,
   trim = '#eceae2',
   black = 'metal:#26282a',
   crest = 'slate:#8b7f78',

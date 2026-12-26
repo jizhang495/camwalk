@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "St Giles Hall and School House",
+      "address": "Pound Hill, Cambridge",
+      "source": "https://capturingcambridge.org/projects/castle/pound-hill/",
+      "windows": "About 2021: garden front with twelve-pane sashes and a green door, forecourt with large white windows, fire door over an iron landing, white cove and louvred ventilator, plates SCHOOL HOUSE and SCHOOL HOUSE ANNEXE 1. A view of 1970 on the same page shows the gable to Pound Hill."
+    },
+    {
+      "name": "Former Pound Hill School",
+      "address": "Pound Hill, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/875512",
+      "windows": "From Northampton Street, 17 June 2008: strip of white windows on the later block, lower slope with a roof light, tall wall beside the pub."
+    }
+  ],
+  "issues": [
+    "School House is listed Grade II, list entry 1126102. The Royal Commission describes the school as monument 99.",
+    "Openings to the forecourt were read from oblique views, to about 0.3 m. The two eastern windows and the walls to the back yard are estimates.",
+    "The two western schoolroom windows and the tablet above the middle one follow the plan and text of the Royal Commission. No photograph shows them squarely.",
+    "Offices in the building change. No tenant is shown.",
+    "Roof heights follow the Environment Agency 1 m survey of 11 December 2019."
+  ],
+  "lastVerified": "2026-12-26"
+}

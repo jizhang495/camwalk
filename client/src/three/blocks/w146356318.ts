@@ -11,7 +11,7 @@ import type { BuildingDetail } from './types'
 // its windows are an estimate. What the notices say cannot be read.
 //
 // The frame runs along the blank wall from Pound Hill, with z towards the car park.
-const red = 'brick:#a87464',
+const red = coat('brick:#ab644c').tint,
   slate = coat('slate:#746a72').tint,
   coping = 'stone:#b8ab93',
   black = 'metal:#26282b'

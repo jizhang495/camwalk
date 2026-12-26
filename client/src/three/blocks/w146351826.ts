@@ -19,9 +19,9 @@ import type { BuildingDetail } from './types'
 //
 // The frame runs along the forecourt front of the school from School House, with z
 // towards Pound Hill.
-const sooty = coat('gault:#a18c66').tint,
-  warm = coat('gault:#b08c60').tint,
-  clean = coat('gault:#b49e72').tint,
+const sooty = coat('gault:#998869').tint,
+  warm = coat('gault:#ab8a63').tint,
+  clean = coat('gault:#ad9a73').tint,
   grey = coat('slate:#6d7177').tint,
   purple = coat('slate:#71686f').tint,
   white = '#eceae3',
@@ -128,6 +128,29 @@ function greenDoor(k: Kit, x: number, sill: number, h: number, step: number) {
   k.box(x, sill + 0.85, -0.07, 0.26, 0.055, 0.02, '#a8a59a')
   k.box(x, sill - step / 2 - 0.02, 0.1, w + 0.1, step + 0.04, 0.46, stone)
 }
+/** Leaves of a climbing plant against a wall, about a hand deep. */
+function climber(k: Kit, x: number, y: number, half: number, high: number, n: number) {
+  const greens = ['#7c9a4a', '#91ab56', '#66853f', '#a3b562']
+  for (let i = 0; i < n; i++) {
+    const a = i * 2.4,
+      r = Math.sqrt((i + 0.5) / n),
+      u = x + half * r * Math.cos(a),
+      v = y + high * (0.5 + 0.5 * r * Math.sin(a)),
+      z = 0.05 + (1 - r) * 0.09 + (i % 3) * 0.015,
+      size = 0.12 + (i % 4) * 0.02,
+      c = size * Math.cos(i * 1.7),
+      d = size * Math.sin(i * 1.7)
+    const p: V3[] = [
+      [u - c, v - d, z],
+      [u + d, v - c, z + 0.03],
+      [u + c, v + d, z + 0.05],
+      [u - d, v + c, z + 0.02],
+    ]
+    const tint = 'xuLeaves:' + greens[i % 4]
+    k.tri(p[0], p[1], p[2], tint, [[0, 0], [1, 0], [1, 1]])
+    k.tri(p[0], p[2], p[3], tint, [[0, 0], [1, 1], [0, 1]])
+  }
+}
 function lantern(k: Kit, x: number, y: number, z: number) {
   k.box(x, y + 0.1, z, 0.16, 0.05, 0.12, black)
   k.cyl(x, y - 0.06, z + 0.06, 0.09, 0.055, 0.24, '#c9c2a4', 6)
@@ -159,16 +182,10 @@ function schoolHouse(s: Stage) {
     gutter(k, -w / 2 - 0.05, w / 2 + 0.05, houseEaves - 0.02, 0.2)
     for (const x of [4.6, 3]) k.cyl(x - w / 2, 2.6, 0.03, 0.15, 0.15, 0.03, '#d8d8d2', 12, Math.PI / 2)
     k.rod(9.95 - w / 2, houseEaves - 0.1, 0.05, 9.95 - w / 2, grade(9.95 - w / 2), 0.05, 0.022, '#3a3632', 5)
-    // Bare creeper between the windows, in leaf round the door
-    const leaves = ['#6f8d3f', '#87a04a', '#5d7a38']
-    for (let i = 0; i < 26; i++) {
-      const t = i / 25,
-        x = 7.4 - w / 2 + Math.sin(i * 2.4) * 0.55 + (t - 0.5) * 1.2,
-        y = 3.15 + Math.cos(i * 1.7) * 0.3
-      k.ball(x, y, 0.1, 0.2, 0.15, 0.1, leaves[i % 3])
-    }
+    // Creeper over the door side and beside the strip
+    climber(k, 7.35 - w / 2, 2.72, 1.05, 0.62, 95)
+    climber(k, 4.45 - w / 2, 1.35, 0.5, 1.7, 70)
     k.rod(7.2 - w / 2, grade(7.2 - w / 2), 0.05, 7.1 - w / 2, 3.1, 0.05, 0.03, '#6b5a47', 5)
-    for (let i = 0; i < 12; i++) k.ball(4.35 - w / 2 + Math.sin(i * 2.1) * 0.35, 1.5 + i * 0.13, 0.08, 0.17, 0.15, 0.08, leaves[i % 3])
   })
   // Gable on Pound Hill and the end of the lower slope beside it
   const back = 6.2,
