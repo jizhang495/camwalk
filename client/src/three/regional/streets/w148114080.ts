@@ -136,6 +136,7 @@ export default {
       garden: 'open',
       drive: 'none',
       paving: 'concrete',
+      crossing: 2,
       homes: [['w915481008', 'L', { paint: '#364753' }]],
     },
   ],

@@ -66,10 +66,13 @@ export default {
   homes: [
     // West return onto the park path, interrupted by a full-height link
     // with an open ground floor (w893732795 below).
+    // Carry the paving on both paths over the 28 cm grass strip left
+    // behind the mapped footway. The gates and arch stay where they are.
     {
       ...houses,
       type: 'townHouse',
       road: 'w1518058728',
+      crossing: 0.77,
       edge: 2,
       depth: 7.74,
       garden: 'rail',
@@ -87,6 +90,7 @@ export default {
       ...houses,
       type: 'townHouse',
       road: 'w4235440',
+      crossing: 0.77,
       edge: 0,
       depth: 8.65,
       floors: 2,

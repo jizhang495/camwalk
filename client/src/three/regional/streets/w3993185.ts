@@ -186,6 +186,9 @@ export default {
       paving: 'block',
       flatBacks: true,
       plot: 13.14,
+      // The drive continues 2.83 m beyond the plot to the southern
+      // pavement at the turning head. Leave the front setback in place.
+      crossing: 1.85,
       homes: [['w172506964', 'R']],
     },
   ],

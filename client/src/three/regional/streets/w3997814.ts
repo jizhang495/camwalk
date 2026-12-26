@@ -60,6 +60,7 @@ export default {
             depth: 9.45,
             eaves: 5.4,
             door: 7.54,
+            crossing: 4.14,
             wall: red,
             lower: [[0.839, 2.7, 4, 2.15, 1.63]],
             upperWindows: [
@@ -95,7 +96,7 @@ export default {
     },
     // The two homes at the southwest corner share only the oblique
     // wall (edges 2 and 10). Keep both low roofs at the same nominal
-    // height and stop the drives short of the path around the bend.
+    // height. The west drive joins the path via the south frontage.
     {
       type: 'lowSemi',
       ...estate,
@@ -142,6 +143,7 @@ export default {
             door: 1.38,
             paint: '#394d52',
             plot: 14.64,
+            crossing: 3.94,
             paving: 'block',
             lower: [
               [0.464, 1.84, 3],
@@ -182,6 +184,7 @@ export default {
             eaves: 5.4,
             ridge: 6.6,
             door: 3.08,
+            crossing: 3.75,
             wall: red,
             paint: white,
             paving: 'gravel',
@@ -208,6 +211,8 @@ export default {
             paint: '#395662',
             upper: hung,
             split: 2.67,
+            // The path already reaches the kerb. Only the outside
+            // corner of the garage drive continues in goughApproaches.
             plot: 15.26,
             lower: [[0.709, 2.72, 4, 2.16, 1.68]],
             upperWindows: [

@@ -139,6 +139,7 @@ export default {
             eaves: 5.5,
             ridge: 6.8,
             door: 1.37,
+            crossing: 4.14,
             side: {
               eaves: 2.58,
               paint: '#637e8a',
@@ -506,6 +507,8 @@ export default {
             eaves: 5.4,
             ridge: 6.5,
             door: 7.65,
+            // Carry the apron to the footway as it turns at the green.
+            crossing: 3.87,
             front: { ...garage, paint: '#537183' },
             paint: '#375564',
             lower: [[0.84, 2.2, 3]],

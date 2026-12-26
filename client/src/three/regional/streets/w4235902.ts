@@ -313,7 +313,7 @@ export default {
             ],
             each: {
               0: { paint: green, wall: red },
-              1: { wall: red, garden: 'privet' },
+              1: { wall: red, garden: 'privet', crossing: 4.43 },
               2: { paint: '#7e3938' },
               3: { garden: 'rail' },
               4: { paint: navy, loft: ['light'] },

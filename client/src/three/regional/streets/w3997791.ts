@@ -73,6 +73,7 @@ export default {
             eaves: 5.3,
             ridge: 6.9,
             door: 5.65,
+            crossing: 4.15,
             doorStyle: 'half',
             porch: 'canopy',
             hood: white,
@@ -171,6 +172,9 @@ export default {
             eaves: 5.7,
             ridge: 6.9,
             door: 8.51,
+            // Meet the pavement at the door. The drives need a longer
+            // taper at this bend, continued separately in goughApproaches.
+            crossing: 4.06,
             lower: [[0.85, 2.48, 4]],
             upperWindows: [
               [0.28, 1.8, 3],
@@ -240,6 +244,7 @@ export default {
       ],
     },
     // Separate doors on either side of the party wall, sharing a flat roof.
+    // The pavement bends away farther across the eastern apron.
     {
       type: 'garage',
       edge: 3,
@@ -253,8 +258,8 @@ export default {
       garden: 'open',
       bins: false,
       homes: [
-        ['w176193849', 'C'],
-        ['w433968973', 'C', { paint: '#e1dfd6' }],
+        ['w176193849', 'C', { crossing: 4.41 }],
+        ['w433968973', 'C', { crossing: 4.17, paint: '#e1dfd6' }],
       ],
     },
   ],

@@ -8,6 +8,8 @@ import type { StreetStudy } from '../streetStudies'
 // https://www.cambridge.gov.uk/media/lsdbw4xc/tree-data-ward-profile-coleridge.pdf
 // https://www.camcycle.org.uk/campaigning/subgroups/obstructions/south/
 // Low tiled gables, casements, brickwork and garden layouts are estimates.
+// The drives converge before the turning head. Continue the same block
+// finish over the junction and the shared apron in places/rustatApproaches.
 export default {
   homes: [
     {
@@ -41,7 +43,7 @@ export default {
       paint: '#624640',
       garden: 'open',
       drive: 'front',
-      paving: 'gravel',
+      paving: 'block',
       plot: 4.9,
       flatBacks: true,
       homes: [['w173283056', 'R']],

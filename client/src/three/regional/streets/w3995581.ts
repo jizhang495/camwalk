@@ -12,6 +12,9 @@ import type { StreetStudy } from '../streetStudies'
 // The low roofs follow the EA 1 m ranges, sharing a pitch across the party
 // wall. The pair by the eastern bend lacks both samples. Its heights, the
 // individual finishes, windows, front gardens and lamps are estimates.
+// The walk curves away from the straight garden boundaries. The crossings
+// extend just the hard strips across the last 28–63 cm of verge, allowing
+// a few centimetres of overlap at each outer corner of the drive.
 const cream = 'render:#e1d7bf',
   buff = 'brick:#aa7959',
   red = 'brick:#9c604b'
@@ -52,6 +55,7 @@ export default {
       eaves: 5.8,
       ridge: 7.4,
       depth: 8.55,
+      crossing: 0.42,
       wall: buff,
       homes: [['w430040723', 'R', { paint: '#415269', garden: 'open' }]],
     },
@@ -64,8 +68,8 @@ export default {
       wall: buff,
       cover: 'concrete:#584843',
       homes: [
-        ['w170446910', 'L', { paint: '#3b4944', garden: 'hedge', paving: 'concrete' }],
-        ['w430040853', 'R', { paint: '#663336', porch: 'glazed', paving: 'block' }],
+        ['w170446910', 'L', { paint: '#3b4944', garden: 'hedge', paving: 'concrete', crossing: 0.54 }],
+        ['w430040853', 'R', { paint: '#663336', porch: 'glazed', paving: 'block', crossing: 0.77 }],
       ],
     },
     {
@@ -76,8 +80,12 @@ export default {
       depth: 8.34,
       wall: 'render:#d5c8a9',
       homes: [
-        ['w170446894', 'L', { paint: '#3a4755', garden: 'open', porch: 'canopy' }],
-        ['w430040944', 'R', { paint: '#413934', garden: 'hedge', drive: 'none', paving: 'flags' }],
+        ['w170446894', 'L', { paint: '#3a4755', garden: 'open', porch: 'canopy', crossing: 0.77 }],
+        [
+          'w430040944',
+          'R',
+          { paint: '#413934', garden: 'hedge', drive: 'none', paving: 'flags', crossing: 0.67 },
+        ],
       ],
     },
     {
@@ -86,6 +94,7 @@ export default {
       eaves: 5.7,
       ridge: 7.8,
       depth: 8.27,
+      crossing: 0.52,
       wall: red,
       cover: 'plain:#6d5145',
       homes: [
@@ -99,6 +108,7 @@ export default {
       eaves: 5.8,
       ridge: 7.5,
       depth: 8.61,
+      crossing: 0.67,
       homes: [
         ['w170446908', 'L', { paint: '#374c60', porch: 'canopy', garden: 'hedge', paving: 'block' }],
         ['w430040611', 'R', { paint: '#763531', paving: 'concrete', garden: 'open' }],
@@ -112,8 +122,12 @@ export default {
       depth: 8.73,
       wall: buff,
       homes: [
-        ['w170446904', 'L', { paint: '#38524d', garden: 'privet', drive: 'none', paving: 'flags' }],
-        ['w430040630', 'R', { paint: '#524134', porch: 'glazed', paving: 'block' }],
+        [
+          'w170446904',
+          'L',
+          { paint: '#38524d', garden: 'privet', drive: 'none', paving: 'flags', crossing: 0.57 },
+        ],
+        ['w430040630', 'R', { paint: '#524134', porch: 'glazed', paving: 'block', crossing: 0.77 }],
       ],
     },
     // Broader fronts and a short plot leave room for the cycleway at the turn.
@@ -123,7 +137,6 @@ export default {
       eaves: 5.8,
       ridge: 7.5,
       depth: 8.71,
-      plot: 4.65,
       lower: [
         [0.335, 1.05, 2],
         [0.68, 2.65, 4],
@@ -137,8 +150,11 @@ export default {
       drive: 'none',
       paving: 'flags',
       homes: [
-        ['w170446893', 'L', { paint: '#2f434c', garden: 'beds' }],
-        ['w430040650', 'R', { paint: '#723937', porch: 'hood' }],
+        ['w170446893', 'L', { paint: '#2f434c', garden: 'beds', plot: 4.65, crossing: 0.49 }],
+        // The next door is beside w4196829. A full garden path would
+        // extend across the cycleway. The last flag follows its diagonal
+        // edge in places/rustatApproaches.
+        ['w430040650', 'R', { paint: '#723937', porch: 'hood', plot: 0.62 }],
       ],
     },
 
@@ -152,8 +168,8 @@ export default {
       depth: 8.54,
       wall: red,
       homes: [
-        ['w170446898', 'L', { paint: '#713532', garden: 'open', paving: 'concrete' }],
-        ['w430040791', 'R', { paint: '#294451', garden: 'hedge', porch: 'canopy' }],
+        ['w170446898', 'L', { paint: '#713532', garden: 'open', paving: 'concrete', crossing: 0.49 }],
+        ['w430040791', 'R', { paint: '#294451', garden: 'hedge', porch: 'canopy', crossing: 0.77 }],
       ],
     },
     {
@@ -162,6 +178,7 @@ export default {
       eaves: 5.47,
       ridge: 7.09,
       depth: 8.93,
+      crossing: 0.69,
       cover: 'plain:#694a3f',
       homes: [
         ['w170446899', 'L', { paint: '#445561', garden: 'hedge', porch: 'glazed', paving: 'block' }],
@@ -176,8 +193,12 @@ export default {
       depth: 8.65,
       wall: buff,
       homes: [
-        ['w170446900', 'L', { paint: '#3b3532', garden: 'hedge', drive: 'none', paving: 'flags' }],
-        ['w430040763', 'R', { paint: '#3d5266', garden: 'open', paving: 'concrete' }],
+        [
+          'w170446900',
+          'L',
+          { paint: '#3b3532', garden: 'hedge', drive: 'none', paving: 'flags', crossing: 0.7 },
+        ],
+        ['w430040763', 'R', { paint: '#3d5266', garden: 'open', paving: 'concrete', crossing: 0.55 }],
       ],
     },
     {
@@ -187,8 +208,8 @@ export default {
       ridge: 7.6,
       depth: 8.44,
       homes: [
-        ['w170446891', 'L', { paint: '#3c4841', paving: 'block', porch: 'canopy' }],
-        ['w430040750', 'R', { paint: '#634542', wall: 'render:#d8ceba', garden: 'hedge' }],
+        ['w170446891', 'L', { paint: '#3c4841', paving: 'block', porch: 'canopy', crossing: 0.54 }],
+        ['w430040750', 'R', { paint: '#634542', wall: 'render:#d8ceba', garden: 'hedge', crossing: 0.67 }],
       ],
     },
     {
@@ -199,8 +220,8 @@ export default {
       depth: 8.8,
       wall: buff,
       homes: [
-        ['w170446903', 'L', { paint: '#7c3736', garden: 'open', paving: 'block' }],
-        ['w430040727', 'R', { paint: '#3f4e62', porch: 'glazed' }],
+        ['w170446903', 'L', { paint: '#7c3736', garden: 'open', paving: 'block', crossing: 0.69 }],
+        ['w430040727', 'R', { paint: '#3f4e62', porch: 'glazed', crossing: 0.6 }],
       ],
     },
     {
@@ -213,7 +234,11 @@ export default {
       plot: 5.5,
       homes: [
         ['w170446897', 'L', { paint: '#30433b', garden: 'open', paving: 'concrete' }],
-        ['w430040706', 'R', { paint: '#694236', garden: 'privet', drive: 'none', paving: 'flags' }],
+        [
+          'w430040706',
+          'R',
+          { paint: '#694236', garden: 'privet', drive: 'none', paving: 'flags', crossing: 0.49 },
+        ],
       ],
     },
     // Turning north at the head of the green.

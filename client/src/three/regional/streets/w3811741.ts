@@ -136,7 +136,8 @@ export default {
               0: { paint: '#28434c', drive: 'front', paving: 'gravel' },
               1: { garden: 'privet', paint: '#753a32' },
               2: { paint: '#355145', loft: ['light'] },
-              3: { garden: 'rail', paint: '#2e3940' },
+              // Only the fourth gate falls short where the footway changes direction.
+              3: { garden: 'rail', paint: '#2e3940', crossing: 4.53 },
               4: { paint: '#e6e6dc', garden: 'wall' },
               5: { drive: 'front', paving: 'block', paint: '#eeeae1' },
             },

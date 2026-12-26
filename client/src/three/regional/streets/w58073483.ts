@@ -95,6 +95,8 @@ export default {
             paint: '#60342c',
             garden: 'wall',
             drive: 'front',
+            // The far corner of the drive needs another 83 cm at the bend.
+            crossing: 3.77,
             paving: 'gravel',
           },
         ],
@@ -116,7 +118,7 @@ export default {
       ],
       homes: [
         ['w176966056', 'R', { edge: 2, paint: '#5b3b32' }],
-        ['w176966044', 'L', { edge: 0, paint: '#334d4c', garden: 'privet', loft: ['light'] }],
+        ['w176966044', 'L', { edge: 0, paint: '#334d4c', garden: 'privet', loft: ['light'], crossing: 4.51 }],
       ],
     },
     {
@@ -412,8 +414,10 @@ export default {
       garden: 'privet',
       drive: 'front',
       homes: [
-        ['w176967987', 'R', { edge: 4, paint: '#4b5551', plot: 9.28, side: 2.61 }],
-        ['w176967982', 'L', { edge: 2, paint: '#334452', garden: 'open', loft: ['lights'] }],
+        // Keep the privet back on the turn. The first drive crosses a
+        // two-metre verge, the second only needs a little at the corner.
+        ['w176967987', 'R', { edge: 4, paint: '#4b5551', plot: 9.28, side: 2.61, crossing: 2.53 }],
+        ['w176967982', 'L', { edge: 2, paint: '#334452', garden: 'open', loft: ['lights'], crossing: 4.39 }],
       ],
     },
     {

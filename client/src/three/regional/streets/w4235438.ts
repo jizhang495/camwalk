@@ -164,15 +164,18 @@ export default {
         ['w134683203', 'R', { paint: '#6b3742' }],
         ['w884948913', 'L', { paint: '#27374b' }],
         ['w884948912', 'R', { paint: '#3b534c', garden: 'rail' }],
-        ['w884948911', 'L', { paint: '#433354', garden: 'rail' }],
+        ['w884948911', 'L', { paint: '#433354', garden: 'rail', crossing: 4.55 }],
       ],
     },
     // Five narrow fronts look onto the path at the west side of the terrace.
-    // There is little more than a metre to its centre line.
+    // A 1.10 m offset lets the paving meet the 82 cm half-width of the
+    // mapped path. At its southern end only the door is still opposite
+    // the path, so finish that approach with a short strip of flags.
     {
       ...lower,
       type: 'townHouse',
       road: 'w884948914',
+      footway: 1.1,
       edge: 2,
       depth: 9.13,
       eaves: 6.48,
@@ -195,6 +198,9 @@ export default {
           'L',
           {
             paint: '#32383a',
+            garden: 'open',
+            paving: 'flags',
+            plot: 0.52,
             walls: {
               right: {
                 lower: [[0.7, 0.8, 2]],

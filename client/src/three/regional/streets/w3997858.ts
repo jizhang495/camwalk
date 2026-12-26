@@ -219,6 +219,7 @@ export default {
             ridgeAt: 7.75,
             gables: [{ at: 0.647, wide: 5.62, top: 6.8, wall: boards }],
             door: 5.37,
+            crossing: 3.96,
             front: { ...garage, eaves: 2.84 },
             wall: warm,
             paint: '#304d57',
@@ -249,7 +250,9 @@ export default {
     },
     // The line of front walls holds its bearing while the road swings
     // north. At the broadest gardens the drive meets the footpath well
-    // before the outside of the bend. Keep the long sides open there.
+    // before the outside of the bend. Set the crossings to the separate
+    // footpath. The paired drives on the steepest part of the curve
+    // finish in tapered aprons in goughApproaches.
     {
       type: 'lowSemi',
       ...estate,
@@ -267,6 +270,7 @@ export default {
             eaves: 5.8,
             ridge: 7,
             door: 7.36,
+            crossing: 2.93,
             lower: [
               [0.621, 1.8, 3],
               [0.84, 2.7, 4],
@@ -298,6 +302,7 @@ export default {
             paint: '#41606a',
             wall: buff,
             plot: 19.1,
+            crossing: 3.3,
             lower: [
               [0.595, 1.83, 3],
               [0.844, 2.87, 4],
@@ -352,6 +357,7 @@ export default {
             eaves: 5.6,
             ridge: 7,
             drive: 'side',
+            crossing: 4.05,
             side: { eaves: 2.68, paint: white, walls: { front: { lower: [[0.58, 2.47, 0]] }, left: {} } },
             rear: { eaves: 2.68, walls: { left: {}, right: {} } },
             paint: '#513b30',
@@ -564,6 +570,7 @@ export default {
             eaves: 5.8,
             ridge: 7.7,
             door: 1.83,
+            crossing: 3.84,
             wall: buff,
             upper: 'render:#e6dfd0',
             paint: '#57423d',
@@ -605,6 +612,7 @@ export default {
             sideLight: true,
             paint: '#634539',
             drive: 'side',
+            crossing: 3.71,
             paving: 'block',
             side: { eaves: 2.65, garage: true, paint: white, trim: white },
             rear: { eaves: 2.65, walls: { rear: {}, left: {}, right: {} } },
@@ -626,6 +634,7 @@ export default {
             ridge: 7.9,
             door: 4.56,
             drive: 'none',
+            crossing: 4.08,
             paint: '#365664',
             sideLight: true,
             wall: 'gault:#b69e79',
@@ -668,6 +677,7 @@ export default {
             eaves: 5.5,
             ridge: 7.3,
             door: 5.98,
+            crossing: 4.12,
             front: garage,
             paint: white,
             stack: 'far',
@@ -709,6 +719,8 @@ export default {
               [0.775, 2.82, 4, 2.15, 1.8],
             ],
             drive: 'full',
+            // The middle of this wide drive faces a bend in the footpath.
+            crossing: 3.59,
             paving: 'gravel',
             paint: '#735643',
             wall: buff,
@@ -729,6 +741,7 @@ export default {
             eaves: 5.7,
             ridge: 7.4,
             door: 5.46,
+            crossing: 4.12,
             paint: '#455e59',
             front: { ...garage, paint: '#684834' },
             paving: 'block',

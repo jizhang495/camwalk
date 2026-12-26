@@ -75,6 +75,8 @@ export default {
     {
       type: 'lowBungalow',
       road: 'w23721098',
+      // Carry the gravel onto the margin of the service drive.
+      crossing: 2,
       edge: 1,
       depth: 10.5,
       eaves: 2.5,

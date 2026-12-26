@@ -50,7 +50,8 @@ export default {
             garden: 'open',
             drive: 'garage',
             paving: 'block',
-            crossing: 4.3,
+            // The splayed pavement pulls away by 0.7 m at the gate.
+            crossing: 3.5,
             bins: false,
             fences: [['hedge', [1.2, -1.94], [4.63, -3.27], 0.71]],
           },

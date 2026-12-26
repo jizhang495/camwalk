@@ -153,6 +153,8 @@ export default {
       ],
     },
     // The small house on the return faces the connecting cycle path.
+    // Its door is 4.6 m back from the west edge of w4196835. Estimate
+    // a narrow walk across the grass where Rathmore Road ends.
     {
       type: 'buffHouse',
       edge: 1,
@@ -161,8 +163,9 @@ export default {
       eaves: 5.7,
       ridge: 7.6,
       cover: 'concrete:#615649',
-      garden: 'paved',
-      footway: 4.45,
+      garden: 'open',
+      plot: 4.6,
+      paving: 'flags',
       drive: 'none',
       side: [5.65, 7.14, 'cross'],
       homes: [
@@ -295,6 +298,7 @@ export default {
       wall: 'brick:#a57d66',
       garden: 'beds',
       drive: 'none',
+      crossing: 4.43,
       homes: [['w172152120', 'C', { paint: '#495647' }]],
     },
     // West side of Rock Road, south of its northern bend. Count along
