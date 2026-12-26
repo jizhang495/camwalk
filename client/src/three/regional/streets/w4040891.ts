@@ -41,8 +41,9 @@ export default {
               3: { paint: '#26282a' },
               4: { paint: '#7b2d28' },
               5: { paint: '#33493d' },
-              6: { paint: '#26282a' },
-              7: { paint: '#e2ded2' },
+              // The path ends before these two. Each has a short one of its own from its door.
+              6: { paint: '#26282a', garden: 'open', plot: 1.2 },
+              7: { paint: '#e2ded2', garden: 'open', plot: 1.2 },
               8: {
                 ridges: 'each',
                 depth: 8.8,

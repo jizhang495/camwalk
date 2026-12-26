@@ -150,8 +150,8 @@ export const gate = { from: 0.86, to: 2.06 }
 export const signPost: Vec2 = [-2.17, 0]
 export const bollards: Vec2[] = [
   [3.05, 0.3],
-  [-3.3, -3.45],
-  [-2.15, -3.45],
+  [-2.96, -3.45],
+  [-1.81, -3.45],
 ]
 /** Brick paving from wall to wall. */
 export const paved: Vec2[] = [
@@ -210,11 +210,15 @@ export const apron: Vec2[] = [
   [2.95, -4.3],
   [2.95, -7.6],
 ].map(([u, v]) => on([u, v]))
-export const bed = { u: [-3.25, -2.3], v: [-3.1, 0.7] } as const
+/**
+ * The bed, with the bollards and the stands before it, leaves a pavement of 1.6 m at Nos. 19 and 21. It is as
+ * wide as that on https://www.geograph.org.uk/photo/8292949 (9 April 2026), where the sign stands in the plants.
+ */
+export const bed = { u: [-2.91, -2.08], v: [-3.1, 0.7] } as const
 /** Sheffield stands with the number of bicycles at each. */
 export const stands: { at: Vec2; bikes: number }[] = [
-  { at: [-2.45, -4.6], bikes: 2 },
-  { at: [-3.2, -4.6], bikes: 1 },
+  { at: [-2.11, -4.6], bikes: 2 },
+  { at: [-2.86, -4.6], bikes: 1 },
 ]
 
 const block = ([u, v]: Vec2, w: number, d: number): [Vec2, Vec2, Vec2, Vec2] => [
