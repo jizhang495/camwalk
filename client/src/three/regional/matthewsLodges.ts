@@ -4,7 +4,17 @@ import { rigid, terrain, type Kit } from '../kit'
 import { roofProfiles } from '../foundations'
 import { apart, meet, outOf, towards } from './matthewsCornerPlan'
 import { bars, french, frenchHoles, hood, leaf, rail, sash, streetDoor } from './matthewsCornerParts'
-import { doorsAt, gableHalf, gableOut, lodges, plus, stairOut, type Lodge } from './matthewsLodgesPlan'
+import {
+  doorsAt,
+  gableHalf,
+  gableOut,
+  lodges,
+  plus,
+  stackHalf,
+  stackOut,
+  stairOut,
+  type Lodge,
+} from './matthewsLodgesPlan'
 import {
   both,
   buff,
@@ -109,10 +119,7 @@ function gardenWall(b: Shell, p: Vec2, q: Vec2, middle: number, phase: number) {
   const step = b.ground(plus(plus(p, towards(p, q), middle), out, 0.3)) + 0.05
   b.wall(p, q, (l, at) => {
     const x = at(middle)
-    const holes = [
-      ...frenchHoles(x, w, 0.86, lower.top, step),
-      ...frenchHoles(x, w, 3.5, upper.top, floor),
-    ]
+    const holes = [...frenchHoles(x, w, 0.86, lower.top, step), ...frenchHoles(x, w, 3.5, upper.top, floor)]
     b.skin([0, l], [b.foot(p, q), soffit], holes, buff, phase)
     french(k, { x, w, low: 0.86, top: lower.top }, step, false)
     french(k, { x, w, low: 3.5, top: upper.top }, floor, true)
@@ -155,7 +162,8 @@ function gable(b: Shell, plan: Lodge) {
       k.box(w / 2, bandTop, 0.012, w + 0.02, 0.05, 0.03, stone)
       courses(w)
       // Round air bricks, one on each floor.
-      for (const y of [0.85, 2.38, 5.25]) k.cyl(w * 0.45, y, 0.012, 0.075, 0.075, 0.03, '#9c7f68', 10, Math.PI / 2)
+      for (const y of [0.85, 2.38, 5.25])
+        k.cyl(w * 0.45, y, 0.012, 0.075, 0.075, 0.03, '#9c7f68', 10, Math.PI / 2)
     })
     const side = towards(p, q)
     const o = outOf(side, plan.turned)
@@ -168,7 +176,9 @@ function gable(b: Shell, plan: Lodge) {
   }
   b.wall(front[0], front[1], (w) => {
     const x = w / 2
-    const steps = both.map((s) => b.ground(plus(plus(feet[0], d, gableHalf + s * doorsAt), out, gableOut + 0.4)))
+    const steps = both.map((s) =>
+      b.ground(plus(plus(feet[0], d, gableHalf + s * doorsAt), out, gableOut + 0.4))
+    )
     const step = (steps[0] + steps[1]) / 2,
       head = Math.max(2.12, step + 2.06)
     const doors = both.map((s): Opening => ({ x: x + s * doorsAt, w: 0.92, low: step, top: head }))
@@ -239,14 +249,33 @@ function gable(b: Shell, plan: Lodge) {
     const turn = Math.atan(wingPitch)
     for (const s of both) {
       const end = s < 0 ? l : r
-      k.box(end - s * 0.005, line(end) + rise / 2 - 0.02, -thick / 2, 0.03, rise + 0.02, thick - 0.01, '#6c7579')
+      k.box(
+        end - s * 0.005,
+        line(end) + rise / 2 - 0.02,
+        -thick / 2,
+        0.03,
+        rise + 0.02,
+        thick - 0.01,
+        '#6c7579'
+      )
       // Coping, which runs out a little beyond the shoulder.
       const long = Math.hypot(x - l + 0.1, (x - l + 0.1) * wingPitch)
       const u = (end + s * 0.1 + x) / 2
       k.box(u, line(u) + rise + 0.03, -thick / 2, long, 0.075, thick + 0.12, stone, 0, 0, -s * turn)
       // Edge of the slates below the shoulder, the end of the eaves and the stone under them.
       const [m, n] = [s < 0 ? -wingOver : w + wingOver, end]
-      k.box((m + n) / 2, line((m + n) / 2) - 0.045, 0.02, Math.hypot(n - m, (n - m) * wingPitch), 0.08, 0.05, stone, 0, 0, -s * turn)
+      k.box(
+        (m + n) / 2,
+        line((m + n) / 2) - 0.045,
+        0.02,
+        Math.hypot(n - m, (n - m) * wingPitch),
+        0.08,
+        0.05,
+        stone,
+        0,
+        0,
+        -s * turn
+      )
       const box: Point[] = [
         [m, wingSoffit - 0.05, 0.02],
         [s < 0 ? 0.02 : w - 0.02, wingSoffit - 0.05, 0.02],
@@ -292,8 +321,8 @@ function stack(b: Shell, p: Vec2, q: Vec2) {
   const base = b.foot(p, q)
   b.wall(p, q, (w) => {
     const x = w / 2,
-      z = 0.42
-    const half = 1.42,
+      z = stackOut
+    const half = stackHalf,
       flue = 0.56,
       low = 4.05,
       high = 5.02
@@ -343,14 +372,19 @@ function stack(b: Shell, p: Vec2, q: Vec2) {
         [0, 1, 2],
         [0, 2, 3],
       ])
-        k.tri(quad[e], quad[f], quad[g], reveal.tint, [coords[e], coords[f], coords[g]], [
-          reveal.gain,
-          reveal.gain,
-          reveal.gain,
-        ])
+        k.tri(
+          quad[e],
+          quad[f],
+          quad[g],
+          reveal.tint,
+          [coords[e], coords[f], coords[g]],
+          [reveal.gain, reveal.gain, reveal.gain]
+        )
     }
     for (const s of both) {
-      k.at(x + s * half, 0, 0, (s * Math.PI) / 2, () => panel(k, s > 0 ? -z : 0, s > 0 ? 0 : z, base, low, 0, shade))
+      k.at(x + s * half, 0, 0, (s * Math.PI) / 2, () =>
+        panel(k, s > 0 ? -z : 0, s > 0 ? 0 : z, base, low, 0, shade)
+      )
       k.at(x + s * flue, 0, 0, (s * Math.PI) / 2, () =>
         panel(k, s > 0 ? -z : 0, s > 0 ? 0 : z, high, soffit, 0, shade)
       )
@@ -385,7 +419,16 @@ function stack(b: Shell, p: Vec2, q: Vec2) {
         const along = side % 2 ? deep : wide,
           away = side % 2 ? wide : deep
         k.at(x, 0, middle, (side * Math.PI) / 2, () => {
-          panel(k, -along / 2, along / 2, from, to, away / 2, side === 1 || side === 3 ? { ...buff, gain: buff.gain * 0.9 } : buff, side)
+          panel(
+            k,
+            -along / 2,
+            along / 2,
+            from,
+            to,
+            away / 2,
+            side === 1 || side === 3 ? { ...buff, gain: buff.gain * 0.9 } : buff,
+            side
+          )
         })
       }
     k.box(x, 9.41, middle, flue * 2 + 0.1, 0.03, 0.82, '#a89a7c')
@@ -460,12 +503,23 @@ function stairs(b: Shell, plan: Lodge) {
   const y = height(stairOut + 0.26)
   down(
     k,
-    [place(-0.1, stairOut), place(wide + 0.1, stairOut), place(wide + 0.1, stairOut + 0.24), place(-0.1, stairOut + 0.24)].map(
-      ([m, n]): Point => [m, y - 0.06, -n]
-    ),
+    [
+      place(-0.1, stairOut),
+      place(wide + 0.1, stairOut),
+      place(wide + 0.1, stairOut + 0.24),
+      place(-0.1, stairOut + 0.24),
+    ].map(([m, n]): Point => [m, y - 0.06, -n]),
     trim
   )
-  ridge(k, place(-0.14, stairOut + 0.3), y - 0.03, place(wide + 0.14, stairOut + 0.3), y - 0.03, 0.055, '#24272a')
+  ridge(
+    k,
+    place(-0.14, stairOut + 0.3),
+    y - 0.03,
+    place(wide + 0.14, stairOut + 0.3),
+    y - 0.03,
+    0.055,
+    '#24272a'
+  )
 }
 
 /** Paving behind the railings and up to the doors in the gable. */
@@ -537,9 +591,17 @@ export function paintLodge(k: Kit, site: Feature) {
       b.skin([0, w], [b.foot(p, q), soffit], holes, buff, p[0])
       for (const h of holes) lintelled(k, h)
     })
-  back(n[3], n[2], [0.3, 0.72].map((s) => s * apart(n[3], n[2])))
+  back(
+    n[3],
+    n[2],
+    [0.3, 0.72].map((s) => s * apart(n[3], n[2]))
+  )
   back(n[2], n[1], [1.25, apart(n[2], n[1]) - 1.25])
-  back(n[1], n[0], [0.3, 0.72].map((s) => s * apart(n[1], n[0])))
+  back(
+    n[1],
+    n[0],
+    [0.3, 0.72].map((s) => s * apart(n[1], n[0]))
+  )
   stairs(b, plan)
 
   // Main roof: a band with a hip at each end. Its corners lie on the mitres.

@@ -89,9 +89,15 @@ export const street = {
   /** Distance of the railings from the wall, and half the way in. */
   rail: { w884149375: 1.75, w884149417: 1.45 } as Record<string, number>,
   gate: 1.15,
+  /** Projection in the middle of the court side: half its width, how far it stands out and its walls. */
+  rear: {
+    half: 2.85,
+    out: { w884149375: 2.1, w884149417: 1 } as Record<string, number>,
+    high: { w884149375: 10.5, w884149417: 5.3 } as Record<string, number>,
+  },
 }
-/** Block with two gables: width of each, the wall between them and the porch in front of it. */
-export const gabled = { w: 5.4, back: 0.45, porch: { half: 1.42, out: 0.6 } }
+/** Block with two gables: width of each, the wall between them, the porch in front of it and the projection behind. */
+export const gabled = { w: 5.4, back: 0.45, porch: { half: 1.42, out: 0.6 }, rear: { half: 2.5, out: 0.9 } }
 /** End houses: bay beside the row and the porch at the free end. */
 export const endBay = (w: number): Canted =>
   w > 5.5 ? { at: 1.95, half: 1.5, front: 1.25, out: 0.9 } : { at: 1.68, half: 1.32, front: 1.1, out: 0.75 }
@@ -155,7 +161,7 @@ export function rails(villa: Villa): Vec2[][] {
     ]
   return []
 }
-/** Boxes that stand outside the outlines: brick piers, sheds and the walls of a porch. */
+/** Boxes that stand outside the outlines: brick piers, sheds, the walls of a porch and projections behind. */
 export function blocks(villa: Villa): { from: Vec2; to: Vec2; high: number }[] {
   const w = wide(villa),
     mid = w / 2,
@@ -181,17 +187,24 @@ export function blocks(villa: Villa): { from: Vec2; to: Vec2; high: number }[] {
       to: [mid + s * (street.gate + 0.2) + 0.24, v + 0.24],
       high: 1.4,
     }))
+    const { half, out, high } = street.rear
+    piers.push({ from: [mid - half, d], to: [mid + half, d + out[id]], high: high[id] })
     if (step) piers.push({ from: [w - step[1], d], to: [w - step[0], d + step[2]], high: 3.5 })
-    else piers.push({ from: [mid - 2.85, d], to: [mid + 2.85, d + 2.1], high: 10 })
     return piers
   }
   if (id === 'w884149395') {
-    const { half, out } = gabled.porch
-    return [-1, 1].map((s) => ({
-      from: [mid + s * (half - 0.15) - 0.15, -out],
-      to: [mid + s * (half - 0.15) + 0.15, 0],
-      high: 3,
-    }))
+    const {
+      porch: { half, out },
+      rear,
+    } = gabled
+    return [
+      ...[-1, 1].map((s): { from: Vec2; to: Vec2; high: number } => ({
+        from: [mid + s * (half - 0.15) - 0.15, -out],
+        to: [mid + s * (half - 0.15) + 0.15, 0],
+        high: 3,
+      })),
+      { from: [mid - rear.half, d], to: [mid + rear.half, d + rear.out], high: 7 },
+    ]
   }
   return []
 }

@@ -6,7 +6,16 @@ import { Kit } from '../../client/src/three/kit'
 import { endVilla } from '../../client/src/three/regional/matthewsVillaEnds'
 import { gabledVilla } from '../../client/src/three/regional/matthewsVillaGables'
 import { lawnVilla } from '../../client/src/three/regional/matthewsVillaLawn'
-import { bays, onMap, onPlan, splay, villas, wide } from '../../client/src/three/regional/matthewsVillaPlan'
+import {
+  bays,
+  gabled,
+  onMap,
+  onPlan,
+  splay,
+  street,
+  villas,
+  wide,
+} from '../../client/src/three/regional/matthewsVillaPlan'
 import { streetVilla } from '../../client/src/three/regional/matthewsVillaStreet'
 import { crossesWall, streetClear } from '../../client/src/three/streetPlan'
 
@@ -120,6 +129,15 @@ test('A walker reaches the entrance of each block between its railings', () => {
     assert.ok(!crossesWall(at(u, -2.6), at(u, -0.4)), id)
     // Bays stand outside the outlines on the map.
     for (const bay of bays(villa)) assert.ok(!streetClear(...at(bay.at, 0.2 - bay.out)), id)
+    // So do the projections in the middle of the court side, up to both corners.
+    const rear = street.rear.out[id]
+      ? { half: street.rear.half, out: street.rear.out[id] }
+      : id === 'w884149395'
+        ? gabled.rear
+        : undefined
+    if (rear)
+      for (const x of [w / 2 - rear.half + 0.1, w / 2, w / 2 + rear.half - 0.1])
+        assert.ok(!streetClear(...at(x, villa.d + rear.out - 0.1), 0.05), `${id} behind at ${x.toFixed(1)}`)
     // Railings close the yards of the wide blocks.
     if (w > 15) assert.ok(crossesWall(at(w / 2 + 2.6, -2.6), at(w / 2 + 2.6, -0.4)), id)
   }

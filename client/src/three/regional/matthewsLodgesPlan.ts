@@ -6,7 +6,7 @@ import { solidLine, solidPost, solidQuad, type Solid } from './solidSpans'
 
 // Outlines of the two entrance blocks of St Matthew's Gardens and of what stands in
 // front of their mapped walls: the gabled wing towards the road, the stair wing in
-// the yard, the canopies and the railings. A plan point is x to the east and y to
+// the yard, the outside stack, the canopies and the railings. A plan point is x to the east and y to
 // the north, so it lies at (x, -y) on the map. This file holds no drawing code,
 // because the route planner loads it.
 //
@@ -40,6 +40,8 @@ export type Lodge = {
   /** The stair wing in the yard, in the order of the walk round the building. */
   stair: { from: number; to: number; feet: [Vec2, Vec2]; back: [Vec2, Vec2] }
   canopies: [Canopy, Canopy]
+  /** The outside stack: its corners on the end wall, then the ones in front of it. */
+  stack: [Vec2, Vec2, Vec2, Vec2]
   rails: Vec2[][]
 }
 
@@ -49,6 +51,9 @@ export const gableHalf = 2.25,
   gableOut = 2.5
 export const stairHalf = 0.95,
   stairOut = 3.3
+/** Half the width of the outside stack in the middle of the end wall, and its depth. */
+export const stackHalf = 1.42,
+  stackOut = 0.42
 /** Doors on both sides of the middle of the gable. */
 export const doorsAt = 1.3
 /** Railings before the lawn and along the loop road, where the footway is narrow. */
@@ -69,7 +74,8 @@ function plan(id: keyof typeof sites, points: Vec2[]): Lodge {
     return { from: middle - half, to: middle + half, feet, ends }
   }
   const { ends: front, ...gable } = wing(outer[1], outer[2], gableHalf, gableOut),
-    { ends: back, ...stair } = wing(inner[2], inner[1], stairHalf, stairOut)
+    { ends: back, ...stair } = wing(inner[2], inner[1], stairHalf, stairOut),
+    breast = wing(inner[0], outer[0], stackHalf, stackOut)
   const lawn = apart(outer[0], outer[1]),
     road = apart(outer[2], outer[3])
   const canopies: [Canopy, Canopy] = [
@@ -96,7 +102,17 @@ function plan(id: keyof typeof sites, points: Vec2[]): Lodge {
       plus(ahead(3, e, 0.04), e.d, -0.06),
     ],
   ]
-  return { id, turned, outer, inner, gable: { ...gable, front }, stair: { ...stair, back }, canopies, rails }
+  return {
+    id,
+    turned,
+    outer,
+    inner,
+    gable: { ...gable, front },
+    stair: { ...stair, back },
+    canopies,
+    stack: [...breast.feet, breast.ends[1], breast.ends[0]],
+    rails,
+  }
 }
 
 let found: Map<string, Lodge> | undefined
@@ -135,9 +151,10 @@ const map = ([x, y]: Vec2): Vec2 => [x, -y]
 type Quad = [Vec2, Vec2, Vec2, Vec2]
 /** Wings, posts, railings, planting and the bay, which stand outside the outlines on the map. */
 export const matthewsLodgeEdges: Solid[] = [
-  ...[...lodges().values()].flatMap(({ id, turned, gable, stair, canopies, rails }) => [
+  ...[...lodges().values()].flatMap(({ id, turned, gable, stair, canopies, stack, rails }) => [
     solidQuad(`${id}-gable`, [...gable.feet, gable.front[1], gable.front[0]].map(map) as Quad, 8),
     solidQuad(`${id}-stair`, [...stair.feet, stair.back[1], stair.back[0]].map(map) as Quad, 4),
+    solidQuad(`${id}-stack`, stack.map(map) as Quad, 9),
     ...canopies.flatMap((canopy, i) => {
       const d = towards(canopy.p, canopy.q),
         out = outOf(d, turned)

@@ -111,7 +111,7 @@ test('The entrance blocks, the south-west corner and the pavilions are closed on
 
 test('A walker reaches both doors of the gabled wings and not the garden behind the railings', () => {
   assert.equal(lodges().size, 2)
-  for (const [id, { gable, turned, rails }] of lodges()) {
+  for (const [id, { gable, turned, rails, stack }] of lodges()) {
     const d = towards(gable.front[0], gable.front[1]),
       out = outOf(d, turned)
     const at = (t: number, away: number): Vec2 => {
@@ -123,6 +123,8 @@ test('A walker reaches both doors of the gabled wings and not the garden behind 
         assert.ok(streetClear(...at(gableHalf + s * doorsAt, v)), `${id} door at ${v.toFixed(2)}`)
     // The wing stands outside the outline on the map.
     assert.ok(!streetClear(...at(gableHalf, -1)), id)
+    // So does the outside stack.
+    for (const [x, y] of stack.slice(2)) assert.ok(!streetClear(x, -y, 0.02), `${id} stack at ${x}, ${-y}`)
     for (const line of rails) {
       const [a, b] = [line[1], line[2]],
         e = towards(a, b),

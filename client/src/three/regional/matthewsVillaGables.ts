@@ -217,7 +217,11 @@ function paint(h: House): Body[] {
     gableRoof(0),
     gableRoof(w - g),
     {
-      ring: box([mid - 2.5, mid + 2.5], [d - 4.6, d + 0.9], [0, over, over, over]),
+      ring: box(
+        [mid - gabled.rear.half, mid + gabled.rear.half],
+        [d - 4.6, d + gabled.rear.out],
+        [0, over, over, over]
+      ),
       pitch: [0, pitch, pitch, pitch],
       edge,
       over,
@@ -236,8 +240,9 @@ function paint(h: House): Body[] {
 /** Garden side: doors and sashes after the other rendered blocks. */
 function rear(h: House) {
   const { k, w, d } = h
-  const [u0, u1] = [w / 2 - 2.5, w / 2 + 2.5],
-    fore = d + 0.9
+  const { half, out } = gabled.rear
+  const [u0, u1] = [w / 2 - half, w / 2 + half],
+    fore = d + out
   const wing = (from: number, to: number, at: (t: number) => number) =>
     h.side([from, d], [to, d], {
       top: edge,
@@ -262,9 +267,9 @@ function rear(h: House) {
     paint: lined,
     courses,
     windows: [
-      { kind: 'triple', at: 2.5, low: 0.55, top: 2.16 },
-      { kind: 'triple', at: 2.5, low: first.low, top: first.top, head: 'label' },
-      { kind: 'triple', at: 2.5, ...top },
+      { kind: 'triple', at: half, low: 0.55, top: 2.16 },
+      { kind: 'triple', at: half, low: first.low, top: first.top, head: 'label' },
+      { kind: 'triple', at: half, ...top },
     ],
   })
 }

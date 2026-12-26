@@ -152,8 +152,9 @@ function paint(h: House): Body[] {
     edge,
     over: [0.5, 0.5, 0.5, 0.5, 0, 0.5],
   })
+  const { half: rear, out } = street.rear
   bodies.push({
-    ring: box([mid - 2.85, mid + 2.85], [d - 5, d + (high ? 2.1 : 1)], [0, over, over, over]),
+    ring: box([mid - rear, mid + rear], [d - 5, d + out[h.villa.id]], [0, over, over, over]),
     pitch: [0, pitch, pitch, pitch],
     edge,
     over,
@@ -186,8 +187,9 @@ function paint(h: House): Body[] {
 /** Court side: glazed doors behind railings at both ends and a projection in the middle. */
 function back(h: House, rows: Row[], edge: number, high: boolean) {
   const { k, w, d } = h
-  const [u0, u1] = [w / 2 - 2.85, w / 2 + 2.85],
-    fore = d + (high ? 2.1 : 1)
+  const { half, out: far } = street.rear
+  const [u0, u1] = [w / 2 - half, w / 2 + half],
+    fore = d + far[h.villa.id]
   const last = rows.length - 1
   const wing = (from: number, to: number, at: (t: number) => number) =>
     h.side([from, d], [to, d], {
@@ -206,8 +208,7 @@ function back(h: House, rows: Row[], edge: number, high: boolean) {
           ]
         }),
       ],
-      more: (l) =>
-        pipe(k, at(0.3), edge - 0.06, h.ground([from - at(0.3) * Math.sign(l), d + 0.2]), over + 0.02),
+      more: () => pipe(k, at(0.3), edge - 0.06, h.ground([from - at(0.3), d + 0.2]), over + 0.02),
     })
   wing(w, u1, (t) => t)
   wing(u0, 0, (t) => u0 - t)
@@ -216,11 +217,11 @@ function back(h: House, rows: Row[], edge: number, high: boolean) {
   h.side([u1, fore], [u0, fore], {
     top: edge,
     windows: [
-      ...(high ? [{ kind: 'triple', at: 2.85, low: 0.55, top: 2.18, head: 'arch' } as Window] : []),
+      ...(high ? [{ kind: 'triple', at: half, low: 0.55, top: 2.18, head: 'arch' } as Window] : []),
       ...rows.map(
         (r, i): Window => ({
           kind: 'triple',
-          at: 2.85,
+          at: half,
           low: r.low,
           top: r.top,
           head: i === last ? 'soldiers' : 'arch',

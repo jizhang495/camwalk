@@ -97,8 +97,8 @@ class Block {
     on(this.k, a, b, (w) => paint(w, (t) => (turned ? w - t : t)))
   }
   /** Brickwork or render with openings cut out of it. The openings are places seen from outside. */
-  skin(w: number, base: number, top: number, holes: Opening[], phase = 0, paint = this.walls, from = 0) {
-    const { k } = this
+  skin(w: number, base: number, top: number, holes: Opening[], phase = 0) {
+    const { k, walls: paint } = this
     const ys = [base, Math.min(top, base + 0.7), top, ...holes.flatMap((h) => [h.low, h.top])]
       .filter((y) => y >= base && y <= top)
       .sort((a, b) => a - b)
@@ -107,7 +107,7 @@ class Block {
     for (let i = 1; i < ys.length; i++) {
       const [low, high] = [ys[i - 1], ys[i]]
       if (high - low < 1e-4) continue
-      let left = from
+      let left = 0
       const pier = (to: number) => {
         if (to - left > 1e-3) panel(k, left, to, low, high, 0, paint, phase, light(low), light(high))
       }
@@ -579,7 +579,6 @@ function link(b: Block, r: Roofs) {
   const head = 6.5,
     knee = 8.2
   // Side of the block over the link, and the plain walls beside it.
-  b.wall(far, start, () => {})
   b.wall(start, far, (w) => b.skin(w, b.foot(start, far), soffitAt, [], far[0]))
   if (rest.length > 3) b.wall(inner, step, (w) => b.skin(w, b.foot(inner, step), soffitAt, [], inner[0]))
   cheek(b, step, start, 5.8)
