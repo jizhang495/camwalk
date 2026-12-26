@@ -1,0 +1,41 @@
+{
+  "frontages": [
+    {
+      "name": "Oldham Hall and Porters’ Lodge, Lucy Cavendish College",
+      "address": "Lady Margaret Road, Cambridge CB3 0BU",
+      "source": "https://www.lucy.cam.ac.uk/sites/default/files/inline-files/Lucy-map-2024.pdf",
+      "windows": "The college’s 2024 illustrated plan places the lodge on the west side of Lady Margaret Road at the north end of Oldham Hall. It shows three peaked roof lights in the low street slope, two cross wings, a garden roof lantern and a curved entrance."
+    },
+    {
+      "name": "Madingley Road end of Oldham Hall",
+      "source": "https://www.geograph.org.uk/photo/703753",
+      "windows": "25 February 2008. Red brick, offset gable peaks edged in white, pale sills, paired dark windows, largely blank return to the street with a small pale roundel, angular glazing high in the next gable and a long low roof beyond."
+    },
+    {
+      "name": "Lady Margaret Road entrance",
+      "source": "https://www.geograph.org.uk/photo/8138637",
+      "windows": "25 August 2025. The low wraparound canopy with two distinct roof levels, timber framing and glazed screens sits below a taller gable with white-edged stair glass and a rectangular chimney."
+    },
+    {
+      "name": "Oldham Hall extension",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2005/P92717408.html",
+      "windows": "Cambridge 2000 describes the 2005 extension as a Porters’ Lodge with lecture rooms."
+    },
+    {
+      "name": "Garden side of Oldham Hall",
+      "source": "https://commons.wikimedia.org/wiki/File:College_House_and_Oldham_Hall.jpg",
+      "windows": "Photograph dated 26 September 2026 in the image metadata, published 9 October. Narrow lower lights, a larger paired window and white-trimmed angular glazing on the gable beside College House."
+    },
+    {
+      "name": "Environment Agency 1 m composite surface",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Roof profiles checked on a 100 m crop around the two buildings, British National Grid E544240–544340, N259020–259120."
+    }
+  ],
+  "issues": [
+    "The regional estimate of 7.9 m to eaves and 10.5 m to ridge combines several wings. The separate roof planes use about 7.6 m and 11.05 m for the main range, 3.3 m for the lodge and about 3 m for the garden room.",
+    "The entrance aligns with the mapped path on edge 16. Door widths, the roundel finish, exact glazing divisions, the recessed garden side, lantern and dormer sizes are estimates. Trees and the boundary wall obscure parts of the fronts in the photographs.",
+    "The public view stays on Lady Margaret Road. College House and the small court feature share this approach."
+  ],
+  "lastVerified": "2026-12-26"
+}
