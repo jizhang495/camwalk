@@ -23,7 +23,7 @@ export const axis: Vec2[] = [
   [2482.8, 954.7],
 ]
 /** Half the width of the roadway. Cars fill nearly half of it in the photographs. */
-export const half = 1.75
+export const half = 1.95
 /** The line moved to the left. The green lies on that side. */
 export function beside(o: number): Vec2[] {
   const way = axis.slice(1).map(([x, z], i): Vec2 => {
@@ -60,7 +60,7 @@ export const bushes: [at: Vec2, size: number, tint: string][] = [
   [[2485, 939.2], 1.6, '#5d7f45'],
 ]
 /** Lamp before the hedge of 2, seen in 2023. */
-export const lamp: Vec2 = [2474.3, 930.9]
+export const lamp: Vec2 = [2474.35, 930.65]
 export const drive: Vec2[] = [
   [2456.3, 895.9],
   [2458.3, 887.4],
@@ -88,6 +88,18 @@ export default {
   bounds: [2432, 868, 2494, 957],
   ways: ['w132851734'],
   unraised: ['w132851734'],
+  kerbs: {
+    w132851734: {
+      [-1]: [
+        [0, half, half],
+        [130, half, half],
+      ],
+      1: [
+        [0, half, half],
+        [130, half, half],
+      ],
+    },
+  },
   trees: [
     // The green
     [2439.8, 939.9, 10.6, 6.2, 'Pinus'],

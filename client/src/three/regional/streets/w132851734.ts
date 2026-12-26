@@ -121,12 +121,17 @@ const newBuff = {
 } satisfies Omit<HomeRow, 'homes'>
 
 export default {
+  // No pavement: the gardens begin behind a strip of grass beside the narrow roadway.
+  footway: 0,
+  parking: [
+    [0, 38, -0.95, 1],
+    [9, 12, -0.95, 5],
+  ],
   homes: [
     {
       type: 'councilPlain',
       eaves: 5.4,
       ridge: 8,
-      footway: 2.1,
       cover: 'concrete:#57483f',
       crest: '#4d423b',
       trim: '#3a3836',
@@ -195,7 +200,6 @@ export default {
       eaves: 5.7,
       ridge: 8.2,
       depth: 7.7,
-      footway: 2.1,
       cover: 'concrete:#57483f',
       crest: '#6a5a4a',
       trim: '#3a3836',
@@ -330,7 +334,7 @@ export default {
                 stack: 'none',
                 door: 1.55,
                 lower: [
-                  [0.095, 0.68],
+                  [0.095, 0.68, 0],
                   [0.74, 0.95, 1],
                 ],
                 paint: '#e8e6de',
@@ -421,7 +425,12 @@ export default {
             depth: 8.2,
             each: {
               0: {
-                porch: 'glazed',
+                // The white glazed porch is too deep for the garden the map leaves.
+                porch: 'gable',
+                porchSize: [1.5, 0.65],
+                porchFoot: 'both',
+                porchBase: 'board:#ece9e0',
+                porchFace: 'board:#ece9e0',
                 paint: '#e8e7e1',
                 upperWindows: [
                   [0.15, 0.5, 1],
@@ -681,8 +690,8 @@ export default {
             // The corner plot lies behind a hedge, with a green board fence towards 5.
             fences: [
               ['hedge', [-6.9, 10.6], [-9.2, 2.6], 1.6],
-              ['hedge', [-9.2, 2.6], [-7.1, -0.5], 1.6],
-              ['hedge', [-7.1, -0.5], [-0.5, -0.5], 1.4],
+              ['hedge', [-9.2, 2.6], [-7.1, 0], 1.6],
+              ['hedge', [-7.1, 0], [-0.4, 0], 1.4],
               ['fence', [-6.4, 11], [-0.2, 9.4], 1.7, '#66735c'],
             ],
             walls: {
@@ -735,8 +744,8 @@ export default {
               0: {
                 garden: 'open',
                 fences: [
-                  ['picket', [-3, -1.5], [2.2, -1.5], 1, '#b98f62'],
-                  ['picket', [3.8, -1.5], [6.9, -1.5], 1, '#b98f62'],
+                  ['fence', [-3, -1.1], [2.2, -1.1], 1.05, '#b98f62'],
+                  ['fence', [3.8, -1.1], [6.9, -1.1], 1.05, '#b98f62'],
                 ],
                 paint: '#e8e7e1',
                 add: [
