@@ -44,7 +44,10 @@ test('The Robinson ramp and St Edmund’s chapel flight keep their mapped ways a
     [stEdmundsFloors, 'w147318854'],
   ] as const) {
     const ways = new Set(floors.map((floor) => floor.way))
-    assert.deepEqual([...ways].filter((way) => mapped.has(way)), [id])
+    assert.deepEqual(
+      [...ways].filter((way) => mapped.has(way)),
+      [id]
+    )
     for (const floor of floors) {
       assert.ok(placedWays.has(floor.way), floor.way)
       assert.ok(placedFloors.includes(floor), floor.way)
