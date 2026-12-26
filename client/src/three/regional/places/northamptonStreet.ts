@@ -30,7 +30,7 @@ import {
 //   https://www.geograph.org.uk/photo/6524169 (1 July 2020), pier and wall by the drive
 // The depth of the planters and the far end of the lane are estimates.
 const flags = 'pavement:#d2cbbf',
-  setts = 'pavers:#cfc0b2',
+  setts = 'pavers:#bcc8c0',
   buff = 'aggregate:#c7b797',
   white = 'paintedStock:#efede6',
   dark = 'brick:#b4b0a6',
