@@ -84,6 +84,7 @@ test('people walk round what stands before the corner houses and into their open
   assert.ok(!open(at(cyprusWest, [2.5, yard298.from - 0.6])))
   assert.ok(!open(at(cyprusEast, [3, wings300.back - 0.5])))
   assert.ok(open(at(cyprusEast, [6.9, wings300.back + 0.6])))
+  assert.ok(open(at(cyprusEast, [4.55, 0.5])))
   assert.ok(open(at(beechwood, [beech.south + 0.6, 2])))
   assert.ok(!open(at(beechwood, [(beech.store[0] + beech.store[2]) / 2, 6])))
 })

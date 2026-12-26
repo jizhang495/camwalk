@@ -60,6 +60,7 @@ import { jesusRings } from './squareRowsPlan'
 import { davyRings } from './davyPlan'
 import { storeyRings } from './storeyPlan'
 import { corrieRings } from './corriePlan'
+import { philipsMillRings } from './philipsMillPlan'
 import { shopRings } from './cromwellShopsPlan'
 import { anLacRing } from './anLacPlan'
 import { hawkesRing } from './hawkesPlan'
@@ -92,7 +93,6 @@ import { burleighRings } from './burleighPlan'
 import { arcade as kingStreetArcade, arcadeCeiling, kingStreetNorthRings } from './kingStreetNorthPlan'
 import { eightBRing, nineARing, nineRing } from './places/plans/conistonEnd'
 import { yardRings } from './places/plans/hintonYard'
-import { philipsMillRings } from './philipsMillPlan'
 
 // The map draws one outline for all storeys. These buildings stand open below
 // or beside an upper floor, so walkers need the outline of the lower walls.
@@ -176,7 +176,7 @@ for (const [id, ring] of westRoadRings) openRings.set(id, ring)
 openRings.set(buttery, butteryRing(points(buttery)))
 // The corner of 270 Mill Road is cut off below its cornice.
 openRings.set('w129692491', splayRing(points('w129692491')))
-// The yard of 298 Mill Road is open to Cyprus Road, and Beechwood House ends short of its outline.
+// 300 Mill Road has a recessed door, the yard of 298 is open, and Beechwood House ends short of its outline.
 for (const [id, ring] of philipsMillRings) openRings.set(id, ring)
 // The boathouses and houses below Banhams Close stand square to their own fronts.
 for (const [id, ring] of boatRings) openRings.set(id, ring)

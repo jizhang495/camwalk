@@ -129,6 +129,21 @@ export const philipsMillRings = new Map<string, Vec2[]>([
     ]),
   ],
   [
+    'w134111543',
+    ring(cyprusEast, [
+      [0, 0],
+      [3.62, 0],
+      [3.62, 0.9],
+      [5.48, 0.9],
+      [5.48, 0],
+      [11.33, 0],
+      [11.37, 11.5],
+      [wings300.near[0], 11.5],
+      [wings300.near[0], 10.42],
+      [0, 10.42],
+    ]),
+  ],
+  [
     'w653215702',
     ring(beechwood, [
       [0, 0],

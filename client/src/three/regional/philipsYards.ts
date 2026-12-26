@@ -40,7 +40,18 @@ export function beechwoodHouse(k: Kit, site: Feature) {
       eaves = 6.55
     const door = pavement(k, beechwood, 1.5) + 0.05
     gable(k, [0, 0], [south, 0], [f, north, eaves], [mid, ridge - 0.03], buff, [
-      { x: 1.55, y: door, w: 1, h: 2.45, kind: 'door', leaf: 2.05, look: 'half', paint: '#3c4a52', frame, depth: 0.12 },
+      {
+        x: 1.55,
+        y: door,
+        w: 1,
+        h: 2.45,
+        kind: 'door',
+        leaf: 2.05,
+        look: 'half',
+        paint: '#3c4a52',
+        frame,
+        depth: 0.12,
+      },
       casement(4.5, 0.95, 1.5, 1.25, 3),
       casement(1.55, 3.6, 0.9, 1.2, 1),
       casement(4.5, 3.6, 1.5, 1.2, 3),
@@ -98,9 +109,18 @@ export function beechwoodHouse(k: Kit, site: Feature) {
         panel(k, w / 2, (sill + top) / 2, 0, w, top - sill, dark)
         k.at(w / 2, sill + 0.22, 0.005, 0, () => lights(k, 1.6, top - sill - 0.42, frame, 3, 'glass:#4d5a62'))
       })
-      for (const d of [c - half, c + half])
-        roof(k, dark, [face, d, sill], [face, d, top], [back, d, top])
-      lid(k, [[face + 0.12, c - half - 0.1], [face + 0.12, c + half + 0.1], [back - 0.1, c + half + 0.1], [back - 0.1, c - half - 0.1]], top + 0.1, lead)
+      for (const d of [c - half, c + half]) roof(k, dark, [face, d, sill], [face, d, top], [back, d, top])
+      lid(
+        k,
+        [
+          [face + 0.12, c - half - 0.1],
+          [face + 0.12, c + half + 0.1],
+          [back - 0.1, c + half + 0.1],
+          [back - 0.1, c - half - 0.1],
+        ],
+        top + 0.1,
+        lead
+      )
       ledge(
         k,
         [
@@ -145,8 +165,30 @@ function yard(k: Kit, f: number) {
       for (const y of [0.35, 1.7]) k.box(x, y, 0.035, 1.1, 0.1, 0.03, '#5b4c3d')
     }
   })
-  lid(k, [[a - 0.12, c - 0.12], [b + 0.12, c - 0.12], [b + 0.12, d + 0.12], [a - 0.12, d + 0.12]], top + 0.1, '#5f6162')
-  ledge(k, [[a, d], [a, c], [b, c], [b, d], [a, d]], [top - 0.04, top + 0.099], [-0.02, 0.12], '#4a4b4b')
+  lid(
+    k,
+    [
+      [a - 0.12, c - 0.12],
+      [b + 0.12, c - 0.12],
+      [b + 0.12, d + 0.12],
+      [a - 0.12, d + 0.12],
+    ],
+    top + 0.1,
+    '#5f6162'
+  )
+  ledge(
+    k,
+    [
+      [a, d],
+      [a, c],
+      [b, c],
+      [b, d],
+      [a, d],
+    ],
+    [top - 0.04, top + 0.099],
+    [-0.02, 0.12],
+    '#4a4b4b'
+  )
   if (k.scope === 'building') return
   pave(
     k,
@@ -166,7 +208,7 @@ export function cyprusFlats(k: Kit, site: Feature) {
   if (site.points.length !== 4) return false
   inRow(k, site, flats24, () => {
     const f = foot(k),
-      brick = as('gault:#b0936a'),
+      brick = as('gault:#b3946c'),
       tiles = as('concrete:#54453c'),
       wide = 6.36,
       deep = 8.42,
@@ -213,8 +255,17 @@ export function cyprusFlats(k: Kit, site: Feature) {
           -s * rise
         )
     })
-    wallTo(k, [wide, 0], [wide, deep], [f, eaves], brick, [casement(2.4, 3.4), casement(5.9, 3.4), casement(5.9, 0.95)])
-    wallTo(k, [wide, deep], [0, deep], [f, eaves], brick, [casement(1.6, 3.4), casement(4.7, 3.4), casement(4.7, 0.95), casement(1.6, 0.95)])
+    wallTo(k, [wide, 0], [wide, deep], [f, eaves], brick, [
+      casement(2.4, 3.4),
+      casement(5.9, 3.4),
+      casement(5.9, 0.95),
+    ])
+    wallTo(k, [wide, deep], [0, deep], [f, eaves], brick, [
+      casement(1.6, 3.4),
+      casement(4.7, 3.4),
+      casement(4.7, 0.95),
+      casement(1.6, 0.95),
+    ])
     wallTo(k, [0, deep], [0, 0], [f, eaves], brick, [casement(2.5, 3.4), casement(6, 3.4), casement(2.5, 0.95)])
     const slope = (ridge - eaves) / mid,
       o = 0.25,
@@ -225,11 +276,37 @@ export function cyprusFlats(k: Kit, site: Feature) {
     roof(k, tiles, [wide + o, deep + o, y], [-o, deep + o, y], [mid, hip, ridge])
     k.rod(mid, ridge + 0.01, 0.1, mid, ridge + 0.01, -hip, 0.085, '#4d3f37', 6)
     for (const x of [-o, wide + o]) k.rod(x, y + 0.02, -deep - o, mid, ridge + 0.01, -hip, 0.075, '#4d3f37', 6)
-    eavesOf(k, [[wide, 0], [wide, deep], [0, deep], [0, 0]], eaves, o)
+    eavesOf(
+      k,
+      [
+        [wide, 0],
+        [wide, deep],
+        [0, deep],
+        [0, 0],
+      ],
+      eaves,
+      o
+    )
     pipe(k, 0.15, f, eaves - 0.1, black)
     pipe(k, wide - 0.15, f, eaves - 0.1, black)
+    path(k, [mid - 1.15, mid + 1.15], 0, 6.2)
   })
   return true
+}
+/** Tarmac from a door or a garage out to the mapped footway, which covers its far edge. */
+const path = (k: Kit, [l, r]: Vec2, near: number, far: number) => {
+  if (k.scope === 'building') return
+  pave(
+    k,
+    [
+      [l, near - 0.05],
+      [r, near - 0.05],
+      [r, far],
+      [l, far],
+    ],
+    -0.034,
+    'asphalt:#a29c95'
+  )
 }
 /** White soffit and black gutter along a line of eaves. */
 function eavesOf(k: Kit, line: Vec2[], eaves: number, out: number) {
@@ -243,7 +320,7 @@ export function sixCyprus(k: Kit, site: Feature) {
   if (site.points.length !== 4) return false
   inRow(k, site, houseSix, () => {
     const f = foot(k),
-      brick = as('brick:#93694c'),
+      brick = as('gault:#a07f5d'),
       tiles = as('concrete:#5a483d'),
       long = 15.06,
       split = 5.1,
@@ -271,7 +348,8 @@ export function sixCyprus(k: Kit, site: Feature) {
     ])
     run(k, [split, 0], [long, 0], () => {
       k.box(3.85, door + 2.3, 0.45, 1.7, 0.1, 0.9, white)
-      for (const s of [-0.75, 0.75]) k.box(3.85 + s, (door + 2.25 + f) / 2, 0.82, 0.09, door + 2.25 - f, 0.09, white)
+      for (const s of [-0.75, 0.75])
+        k.box(3.85 + s, (door + 2.25 + f) / 2, 0.82, 0.09, door + 2.25 - f, 0.09, white)
       k.box(3.85, door - 0.05, 0.42, 1.5, 0.1, 0.8, 'stone:#aaa395')
       pipe(k, 0.12, f, eaves - 0.1, black)
     })
@@ -285,8 +363,30 @@ export function sixCyprus(k: Kit, site: Feature) {
     wallTo(k, [split, depth], [0, depth], [eaves - 0.01, flat], brick)
     wallTo(k, [0, depth], [0, 0], [f, flat], brick, [casement(2.6, 3.4)])
     wallTo(k, [split, 0], [split, depth], [eaves - 0.3, flat], brick)
-    lid(k, [[0, 0], [split, 0], [split, depth], [0, depth]], flat + 0.05, '#6c6e6e')
-    ledge(k, [[split, depth], [0, depth], [0, 0], [split, 0], [split, depth]], [flat - 0.14, flat + 0.07], [-0.12, 0.05], '#e2e0d8')
+    lid(
+      k,
+      [
+        [0, 0],
+        [split, 0],
+        [split, depth],
+        [0, depth],
+      ],
+      flat + 0.05,
+      '#6c6e6e'
+    )
+    ledge(
+      k,
+      [
+        [split, depth],
+        [0, depth],
+        [0, 0],
+        [split, 0],
+        [split, depth],
+      ],
+      [flat - 0.14, flat + 0.07],
+      [-0.12, 0.05],
+      '#e2e0d8'
+    )
     // Hipped roof, its south end against the flat part.
     const o = 0.28,
       mid = depth / 2,
@@ -304,7 +404,19 @@ export function sixCyprus(k: Kit, site: Feature) {
       k.rod(a, y + 0.02, -d, p, ridge + 0.01, -mid, 0.08, '#4d3f37', 6)
       k.rod(e, y + 0.02, -d, q, ridge + 0.01, -mid, 0.08, '#4d3f37', 6)
     }
-    eavesOf(k, [[split + 0.06, 0], [long, 0], [long, depth], [split + 0.06, depth]], eaves, o)
+    eavesOf(
+      k,
+      [
+        [split + 0.06, 0],
+        [long, 0],
+        [long, depth],
+        [split + 0.06, depth],
+      ],
+      eaves,
+      o
+    )
+    path(k, [1, 3.9], 0, 6.2)
+    path(k, [split + 3.2, split + 4.5], 0, 6.2)
     // Lean-to along the whole back.
     const back = 7.4,
       [up, down] = [3.3, 2.75]
@@ -316,7 +428,14 @@ export function sixCyprus(k: Kit, site: Feature) {
       casement(8.6, 0.95, 1.6, 1.2, 3),
       casement(12.4, 0.95),
     ])
-    roof(k, tiles, [long + 0.1, back + 0.2, down - 0.03], [-0.1, back + 0.2, down - 0.03], [-0.1, depth, up + 0.04], [long + 0.1, depth, up + 0.04])
+    roof(
+      k,
+      tiles,
+      [long + 0.1, back + 0.2, down - 0.03],
+      [-0.1, back + 0.2, down - 0.03],
+      [-0.1, depth, up + 0.04],
+      [long + 0.1, depth, up + 0.04]
+    )
     gutter(k, [long, back + 0.16], [0, back + 0.16], down + 0.01, black)
   })
   return true
@@ -386,7 +505,18 @@ export function oldBakery(k: Kit, site: Feature) {
     const south = [8.3, 11.1, 16.9, 20.6]
     wallTo(k, [from, 0], [23.53, 0], [f, eaves], brick, [
       ...south.map((x) => window(x - from)),
-      { x: 13.9 - from, y: 0.02, w: 0.95, h: 2.06, kind: 'door', look: 'half', paint: '#465a55', frame, head: red, shape: 'flat' },
+      {
+        x: 13.9 - from,
+        y: 0.02,
+        w: 0.95,
+        h: 2.06,
+        kind: 'door',
+        look: 'half',
+        paint: '#465a55',
+        frame,
+        head: red,
+        shape: 'flat',
+      },
     ])
     run(k, [from, 0], [23.53, 0], () => side(south.map((x) => x - from)))
     wallTo(k, [23.3, 6.06], [from, 5.91], [f, eaves], brick, [window(4.2), window(10.6)])
@@ -395,8 +525,22 @@ export function oldBakery(k: Kit, site: Feature) {
     const slope = (ridge - eaves) / mid,
       o = 0.18,
       y = eaves - o * slope
-    roof(k, slates, [from - 0.08, -o, y], [to + 0.12, -o, y], [to + 0.12, mid, ridge], [from - 0.08, mid, ridge])
-    roof(k, slates, [to + 0.05, 6.06 + o, y], [from - 0.08, 5.95 + o, y], [from - 0.08, mid, ridge], [to + 0.12, mid, ridge])
+    roof(
+      k,
+      slates,
+      [from - 0.08, -o, y],
+      [to + 0.12, -o, y],
+      [to + 0.12, mid, ridge],
+      [from - 0.08, mid, ridge]
+    )
+    roof(
+      k,
+      slates,
+      [to + 0.05, 6.06 + o, y],
+      [from - 0.08, 5.95 + o, y],
+      [from - 0.08, mid, ridge],
+      [to + 0.12, mid, ridge]
+    )
     k.box((from + to) / 2, ridge + 0.03, -mid, to - from + 0.2, 0.1, 0.2, '#7d4a38')
     gutter(k, [from, -o + 0.02], [23.55, -o + 0.02], y + 0.04, black)
     gutter(k, [23.4, 6.06 + o], [from, 5.93 + o], y + 0.04, black)
@@ -416,6 +560,8 @@ export function oldBakery(k: Kit, site: Feature) {
       k.box(u, h + 0.03, -d, 0.8, 0.07, 1, 'metal:#3b3e41', s * pitch)
       k.box(u, h + 0.075, -d, 0.66, 0.03, 0.84, 'glass:#5b6973', s * pitch)
     }
+    // The lane runs up to the wide door.
+    k.at(23.45, 0, 0, Math.PI / 2, () => path(k, [0.3, 5.7], 0, 4))
     // Lower end, painted, under a flat roof.
     const low = 2.72,
       a: Vec2 = [0, 0],

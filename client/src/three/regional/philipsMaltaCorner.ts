@@ -2,8 +2,8 @@ import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
 import { bar, box4, facade, lights, pane } from './kingstonTerraces'
-import { gutter, inRow, letters, lid, pavement, pipe, roof, run, stack, wallTo } from './romseyShopParts'
-import { along } from './placeParts'
+import { apron, gutter, inRow, letters, lid, pavement, pipe, roof, run, stack, wallTo } from './romseyShopParts'
+import { along, pave } from './placeParts'
 import { as, band, corbel, gable, lead, ledge, white } from './philipsMillParts'
 import { malta, maltaCorner } from './philipsMillPlan'
 
@@ -12,14 +12,15 @@ import { malta, maltaCorner } from './philipsMillPlan'
 // 3 March 2023 and 3 October 2020, the side on Malta Road with the stores behind:
 // https://www.geograph.org.uk/photo/7640156 and https://www.geograph.org.uk/photo/6927553
 // Heights come from the 2019 survey. The back towards the gardens is an estimate.
-const brick = as('gault:#c9b78f'),
-  shade = as('gault:#a89870'),
-  garden = as('brick:#8d5a48'),
+const brick = 'stock:#fff8e8',
+  shade = as('gault:#a99578'),
+  garden = as('brick:#8a6652'),
   tiles = as('plain:#62493e'),
-  warm = as('plain:#7d4c3c'),
-  bright = as('plain:#94503f'),
-  maroon = '#5d302c',
-  deep = '#432729',
+  warm = as('plain:#735042'),
+  bright = as('plain:#8a5442'),
+  maroon = '#754a40',
+  deep = '#543a35',
+  tarmac = 'asphalt:#a29c95',
   curtain = 'glass:#aaa79c'
 const eaves = 5.6,
   ridge = 8,
@@ -43,6 +44,19 @@ export function maltaHouse(k: Kit, site: Feature) {
     bay(k, foot)
     store(k, foot)
     yard(k, foot, grade)
+    apron(k, [-1.7, long + 0.5], 4.1, tarmac)
+    if (k.scope !== 'building')
+      pave(
+        k,
+        [
+          [-1.7, -0.05],
+          [0.05, -0.05],
+          [1.18, -6.33],
+          [0.3, -6.4],
+        ],
+        -0.034,
+        tarmac
+      )
   })
   return true
 }
@@ -62,7 +76,7 @@ function front(k: Kit, foot: number, grade: (u: number) => number) {
       h: 2.72,
       kind: 'door',
       leaf: 2.1,
-      paint: '#5a2622',
+      paint: '#6b3f38',
       frame: maroon,
       depth: 0.12,
     },
@@ -81,8 +95,7 @@ function front(k: Kit, foot: number, grade: (u: number) => number) {
       depth: 0.12,
     },
   ])
-  for (const x of [8.95, 10.16])
-    k.box(x, grade(x) - 0.02, 0.12, 1.12, 0.15, 0.34, 'stone:#a29b8d')
+  for (const x of [8.95, 10.16]) k.box(x, grade(x) - 0.02, 0.12, 1.12, 0.15, 0.34, 'stone:#a29b8d')
   k.box(long / 2, eaves - 0.16, 0.05, long, 0.17, 0.1, '#33302e')
   pipe(k, 4.62, 3.7, eaves - 0.1, 'metal:#9b9c98')
 }
@@ -115,7 +128,17 @@ function side(k: Kit, foot: number) {
   wallTo(k, step, corner, [foot, eaves], brick)
   run(k, back, step, (w) => {
     facade(k, box4([0, w], [foot, eaves]), brick, [
-      { x: 0.92, y: 4.2, w: 0.55, h: 0.95, kind: 'lights', cols: 1, transom: 0.5, frame: '#eeeeea', sill: '#7c7467' },
+      {
+        x: 0.92,
+        y: 4.2,
+        w: 0.55,
+        h: 0.95,
+        kind: 'lights',
+        cols: 1,
+        transom: 0.5,
+        frame: '#eeeeea',
+        sill: '#7c7467',
+      },
     ])
     pipe(k, 1.45, foot, eaves - 0.1, 'metal:#a3a4a0')
   })
@@ -157,7 +180,17 @@ function roofs(k: Kit) {
   roof(k, tiles, low(e), low(d), peak, end)
   // Soffit and gutters below the eaves.
   const under = eaves - 0.17
-  lid(k, [[0, 0], [long, 0], [long, -0.2], [-0.22, -0.2]], under, '#4b4541')
+  lid(
+    k,
+    [
+      [0, 0],
+      [long, 0],
+      [long, -0.2],
+      [-0.22, -0.2],
+    ],
+    under,
+    '#4b4541'
+  )
   lid(k, [[0, 0], [-0.22, -0.2], [0.92, 6.55], corner], under, '#4b4541')
   gutter(k, [-0.2, -0.17], [long + 0.1, -0.17], y + 0.02, 'metal:#8d8f8c')
   gutter(k, [0.95, 6.5], [-0.2, -0.17], y + 0.02, 'metal:#8d8f8c')
@@ -166,7 +199,7 @@ function roofs(k: Kit) {
   gutter(k, [long + 0.1, 7.93], [3.1, 8.0], y + 0.02, 'metal:#3b3c3c')
   // Hips and ridge in half round tiles.
   const cap = (p: [number, number, number], q: [number, number, number]) =>
-    k.rod(p[0], p[2] + 0.01, -p[1], q[0], q[2] + 0.01, -q[1], 0.09, '#8d4d3a', 6)
+    k.rod(p[0], p[2] + 0.01, -p[1], q[0], q[2] + 0.01, -q[1], 0.09, '#7b4b3c', 6)
   cap(peak, end)
   for (const p of [a, b, d]) cap(low(p), peak)
   // Rear wing, whose ridge dies into the back slope.
@@ -219,7 +252,10 @@ function shop(k: Kit, foot: number, ground: number) {
       k.box(0, 2.4, 0.045, 0.98, 0.09, 0.11, deep)
       panel(k, 0, 1.04, 0.05, 0.27, 0.075, '#e4e2da')
       bar(k, [-0.44, -0.41], [0.9, 1.2], [0, 0.09], 'metal:#c9c9c4', 'lrtb')
-      letters(k, '286A', [0, 2.23, 0.046], [0.3, 0.13], ['transparent', '#e6e4dc'], { height: 0.8, weight: 500 })
+      letters(k, '286A', [0, 2.23, 0.046], [0.3, 0.13], ['transparent', '#e6e4dc'], {
+        height: 0.8,
+        weight: 500,
+      })
     })
     k.box(1.09, sill - 0.05, 0.06, 1.3, 0.1, 0.2, 'stone:#8d877c')
     // Pilaster on the corner.
@@ -274,9 +310,19 @@ function bay(k: Kit, foot: number) {
   roof(k, bright, [from, d, y], [e, d, y], [6.95, 0.02, top], [from, 0.02, top])
   roof(k, bright, [e, d, y], [e, 0.02, y], [6.95, 0.02, top])
   roof(k, brick, [from, 0.02, y], [from, d, y], [from, 0.02, top])
-  lid(k, [[from, 0.02], [e, 0.02], [e, d], [from, d]], y - 0.005, white)
+  lid(
+    k,
+    [
+      [from, 0.02],
+      [e, 0.02],
+      [e, d],
+      [from, d],
+    ],
+    y - 0.005,
+    white
+  )
   gutter(k, [from, d - 0.02], [e, d - 0.02], y + 0.03, '#2c2b2a')
-  k.rod(e, y + 0.02, -d, 6.95, top + 0.02, 0, 0.055, '#8d4d3a', 6)
+  k.rod(e, y + 0.02, -d, 6.95, top + 0.02, 0, 0.055, '#7b4b3c', 6)
 }
 
 /** Store before the west house, boarded like a garage below a white fascia. */
@@ -292,20 +338,21 @@ function store(k: Kit, foot: number) {
   wallTo(k, line[0], line[1], [foot, high], shade)
   wallTo(k, line[2], line[3], [foot, high], shade)
   run(k, line[1], line[2], (w) => {
-    const face = '#5a2f2b',
-      post = '#43241f'
+    const face = '#6c473d',
+      post = '#533730'
     panel(k, w / 2, (foot + low) / 2, 0, w, low - foot, face)
     // Windows over boards, each in its own frame.
     for (const [l, r, y, tint] of [
-      [0.3, 1.62, 2.3, 'glass:#7d3b48'],
-      [1.72, 2.5, 2.52, 'glass:#8a4450'],
+      [0.3, 1.62, 2.3, 'glass:#74434b'],
+      [1.72, 2.5, 2.52, 'glass:#804c54'],
       [2.72, 3.86, 2.24, 'glass:#a3a6a2'],
     ] as [number, number, number, string][]) {
       panel(k, (l + r) / 2, (y + low - 0.08) / 2, 0.02, r - l, low - 0.08 - y, tint)
       for (const x of [l, r]) k.box(x, (y + low) / 2, 0.03, 0.07, low - y, 0.06, post)
       k.box((l + r) / 2, y, 0.03, r - l + 0.07, 0.07, 0.06, post)
     }
-    for (const x of [0.06, 1.67, 2.61, w - 0.06]) k.box(x, (foot + low) / 2, 0.025, 0.08, low - foot, 0.07, post)
+    for (const x of [0.06, 1.67, 2.61, w - 0.06])
+      k.box(x, (foot + low) / 2, 0.025, 0.08, low - foot, 0.07, post)
     k.box(w / 2, low - 0.04, 0.03, w, 0.09, 0.07, post)
     k.box(w / 2, foot + 0.55, 0.02, w, 0.2, 0.05, post)
   })
@@ -347,8 +394,8 @@ function yard(k: Kit, foot: number, grade: (u: number, out?: number) => number) 
         w: 0.92,
         h: 2.06,
         kind: 'door',
-        paint: '#4a2a28',
-        frame: '#4a2a28',
+        paint: '#5a3d36',
+        frame: '#5a3d36',
         look: 'boards',
         depth: 0.08,
       },
@@ -360,7 +407,7 @@ function yard(k: Kit, foot: number, grade: (u: number, out?: number) => number) 
   wallTo(k, c, b, [foot, board], brick, [{ x: 4.2, y: 1.2, w: 1.1, h: 0.95, kind: 'lights', cols: 2 }])
   wallTo(k, d, c, [foot, board], brick)
   const line = [d, c, b, a]
-  band(k, line, [board, top], 0.05, '#5a3632')
+  band(k, line, [board, top], 0.05, '#6c463c')
   ledge(k, line, [top - 0.03, top + 0.07], [-0.02, 0.12], '#2f302f', '#55585a')
   lid(k, [a, malta.yard[5], [6.2, 14.4], b], top + 0.069, '#6a6c6b')
   lid(k, [e, d, c, [6.2, 14.4]], top + 0.069, '#6a6c6b')
@@ -368,15 +415,25 @@ function yard(k: Kit, foot: number, grade: (u: number, out?: number) => number) 
   // Garden wall in red brick with a stone edge, and a boarded gate.
   const [p, q] = malta.garden
   const fence = (from: Vec2, to: Vec2, high: number) =>
-    along(k, [from, to].map(([u, v]): Vec2 => [u, -v]), 2, (size) => {
-      k.box(0, high / 2 - 0.15, 0, size + 0.01, high + 0.3, 0.22, garden)
-      k.box(0, high + 0.04, 0, size + 0.01, 0.08, 0.28, '#7d7265')
-    })
+    along(
+      k,
+      [from, to].map(([u, v]): Vec2 => [u, -v]),
+      2,
+      (size) => {
+        k.box(0, high / 2 - 0.15, 0, size + 0.01, high + 0.3, 0.22, garden)
+        k.box(0, high + 0.04, 0, size + 0.01, 0.08, 0.28, '#7d7265')
+      }
+    )
   fence(p, q, 1.22)
   fence(malta.end[0], malta.end[1], 1.22)
   fence(malta.end[1], malta.end[2], 1.22)
-  along(k, malta.gate.map(([u, v]): Vec2 => [u, -v]), 2, (size) => {
-    k.box(0, 0.86, 0, size - 0.06, 1.55, 0.05, '#4e3a33')
-    for (const s of [-1, 1]) k.box((s * size) / 2, 0.75, 0, 0.12, 1.75, 0.12, '#4e3a33')
-  })
+  along(
+    k,
+    malta.gate.map(([u, v]): Vec2 => [u, -v]),
+    2,
+    (size) => {
+      k.box(0, 0.86, 0, size - 0.06, 1.55, 0.05, '#4e3a33')
+      for (const s of [-1, 1]) k.box((s * size) / 2, 0.75, 0, 0.12, 1.75, 0.12, '#4e3a33')
+    }
+  )
 }

@@ -3,6 +3,7 @@ import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
 import { bar, box4, facade, lights, pane, sash, type Opening } from './kingstonTerraces'
 import {
+  apron,
   gutter,
   inRow,
   letters,
@@ -17,8 +18,20 @@ import {
   wallTo,
   type Front,
 } from './romseyShopParts'
-import { sheet, type P3 } from './placeParts'
-import { as, band, black, blind, cooler, dentils, gable, lead, ledge, slopeWall, white } from './philipsMillParts'
+import { pave, sheet, type P3 } from './placeParts'
+import {
+  as,
+  band,
+  black,
+  blind,
+  cooler,
+  dentils,
+  gable,
+  lead,
+  ledge,
+  slopeWall,
+  white,
+} from './philipsMillParts'
 import { cyprusEast, cyprusWest, lowShop, side298, wings300, yard298 } from './philipsMillPlan'
 
 // 296, 298 and 300 Mill Road, on both sides of the mouth of Cyprus Road.
@@ -29,7 +42,7 @@ import { cyprusEast, cyprusWest, lowShop, side298, wings300, yard298 } from './p
 // 298 with a plain landscape in place of an advertisement. The yard sides are estimates.
 const foot = (k: Kit) => (k.scope === 'building' ? -0.12 : -0.45)
 const lime = as('painted:#e9e8e2'),
-  stock = as('gault:#a4936c'),
+  stock = as('gault:#a08d70'),
   felt = '#5f6162',
   tar = '#2b2b2b'
 
@@ -40,30 +53,37 @@ export function chineseShop(k: Kit, site: Feature) {
     const f = foot(k),
       base = pavement(k, lowShop, 2.7),
       deep = 24.2,
+      end = 24.95,
       east = (d: number): Vec2 => [0.128 * d, d],
       west = (d: number): Vec2 => [5.49 + 0.1384 * d, d]
     const top = 3.45,
       [low, high] = [3.24, 3.86],
       crest = 4.12
-    wallTo(k, east(deep), east(0.05), [f, top], stock)
+    wallTo(k, east(end), east(0.05), [f, top], stock)
     wallTo(k, west(0.05), west(deep), [f, top], stock)
-    wallTo(k, west(deep), east(deep), [f, top], stock, [
+    wallTo(k, west(deep), east(end), [f, top], stock, [
       { x: 1.5, y: 0.05, w: 0.95, h: 2.1, kind: 'door', look: 'boards', paint: '#4c524f' },
       { x: 3.9, y: 1, w: 1.5, h: 1.1, kind: 'lights', cols: 2 },
     ])
     const back = 1.15
-    lid(k, [east(back), west(back), west(deep), east(deep)], top - 0.05, felt)
+    lid(k, [east(back), west(back), west(deep), east(end)], top - 0.05, felt)
     for (const [a, b] of [
-      [east(deep), east(back)],
+      [east(end), east(back)],
       [west(back), west(deep)],
-      [west(deep), east(deep)],
+      [west(deep), east(end)],
     ])
       run(k, a, b, (w) => bar(k, [0, w], [top - 0.06, top + 0.06], [-0.2, 0.05], '#8d897f', 'lrtb'))
-    for (const d of [6, 12, 18])
-      k.box(3.1 + 0.13 * d, top + 0.06, -d, 1.1, 0.22, 1.5, '#c9ccca')
+    for (const d of [6, 12, 18]) k.box(3.1 + 0.13 * d, top + 0.06, -d, 1.1, 0.22, 1.5, '#c9ccca')
 
     // The front rises to a deep fascia, and the felt falls back from its edge to the flat roof.
-    roof(k, felt, [-0.02, -0.2, crest], [5.51, -0.2, crest], [...west(back), top] as P3, [...east(back), top] as P3)
+    roof(
+      k,
+      felt,
+      [-0.02, -0.2, crest],
+      [5.51, -0.2, crest],
+      [...west(back), top] as P3,
+      [...east(back), top] as P3
+    )
     for (const [[u, d], s] of [
       [east(back), 0],
       [west(back), 1],
@@ -101,7 +121,18 @@ export function chineseShop(k: Kit, site: Feature) {
       k.box(4.88, door - 0.05, 0.08, 0.96, 0.1, 0.24, 'stone:#8c867b')
       // A small fan of glass in the door.
       for (const s of [-0.2, -0.07, 0.07, 0.2])
-        k.box(4.88 + s, door + 1.74 - Math.abs(s) * 0.35, -0.045, 0.085, 0.2, 0.02, 'glass:#8a959b', 0, 0, -s * 1.6)
+        k.box(
+          4.88 + s,
+          door + 1.74 - Math.abs(s) * 0.35,
+          -0.045,
+          0.085,
+          0.2,
+          0.02,
+          'glass:#8a959b',
+          0,
+          0,
+          -s * 1.6
+        )
       pipe(k, 5.38, f, crest - 0.2, '#3f5f55')
     })
     const blue = '#2b3c66'
@@ -117,7 +148,7 @@ export function chineseShop(k: Kit, site: Feature) {
       sill: 0.3,
       transom: base + 2.4,
       room: '#b7ab8d',
-      stock: 'shelves',
+      stock: 'none',
       out: 0.02,
       units: [
         { w: 1.72, kind: 'glass', lights: 2 },
@@ -135,7 +166,21 @@ export function chineseShop(k: Kit, site: Feature) {
         [2.2, 1.35, 0.48, 1.25, '#e4e2da'],
       ] as [number, number, number, number, string][])
         k.box(x, base + y, -0.09, w, h, 0.01, t)
+      // A cabinet of small drawers at the back of the window.
+      k.box(1.78, base + 1.2, -0.92, 1.05, 1.6, 0.2, '#8a5f3d')
+      for (let i = 0; i < 5; i++)
+        for (let j = 0; j < 6; j++)
+          k.box(
+            1.36 + i * 0.21,
+            base + 0.55 + j * 0.25,
+            -0.81,
+            0.18,
+            0.21,
+            0.02,
+            (i + j) % 2 ? '#a47449' : '#9a6b43'
+          )
     })
+    apron(k, [-0.3, 5.6], 2.5)
     // Party wall to 294, carried up over both flat roofs, with bricks on edge along its top.
     k.at(5.42, 0, -0.98, -0.137, () => {
       k.box(0, (top - 0.3 + 4.02) / 2, 0, 0.26, 4.02 - top + 0.3, 1.94, as('render:#6f6252'))
@@ -182,10 +227,53 @@ function hoarding(k: Kit, x: number, [low, high]: Vec2, w: number) {
       )
     }
   }
-  hills('#7c8f86', [[0, 0.42], [0.2, 0.47], [0.38, 0.45], [0.6, 0.56], [0.82, 0.68], [1, 0.72]], 0.3, 0.004)
-  hills('#6d8450', [[0, 0.36], [0.25, 0.38], [0.5, 0.41], [0.75, 0.5], [1, 0.52]], 0.2, 0.008)
-  hills('#83934f', [[0, 0.24], [0.3, 0.27], [0.65, 0.3], [1, 0.34]], 0, 0.012)
-  hills('#59703c', [[0, 0.14], [0.4, 0.12], [0.7, 0.17], [1, 0.13]], 0, 0.016)
+  hills(
+    '#7c8f86',
+    [
+      [0, 0.42],
+      [0.2, 0.47],
+      [0.38, 0.45],
+      [0.6, 0.56],
+      [0.82, 0.68],
+      [1, 0.72],
+    ],
+    0.3,
+    0.004
+  )
+  hills(
+    '#6d8450',
+    [
+      [0, 0.36],
+      [0.25, 0.38],
+      [0.5, 0.41],
+      [0.75, 0.5],
+      [1, 0.52],
+    ],
+    0.2,
+    0.008
+  )
+  hills(
+    '#83934f',
+    [
+      [0, 0.24],
+      [0.3, 0.27],
+      [0.65, 0.3],
+      [1, 0.34],
+    ],
+    0,
+    0.012
+  )
+  hills(
+    '#59703c',
+    [
+      [0, 0.14],
+      [0.4, 0.12],
+      [0.7, 0.17],
+      [1, 0.13],
+    ],
+    0,
+    0.016
+  )
 }
 
 /** 298: a white house with an oriel, a hoarding on its gable and its wings along Cyprus Road. */
@@ -217,7 +305,14 @@ export function whiteShop(k: Kit, site: Feature) {
     })
     gutter(k, [-0.05, -0.17], [wide + 0.05, -0.17], eaves - 0.04, black)
     const o = 0.1
-    roof(k, slates, [-o, -0.24, eaves - 0.12], [wide + o, -0.24, eaves - 0.12], [wide + o, mid, ridge], [-o, mid, ridge])
+    roof(
+      k,
+      slates,
+      [-o, -0.24, eaves - 0.12],
+      [wide + o, -0.24, eaves - 0.12],
+      [wide + o, mid, ridge],
+      [-o, mid, ridge]
+    )
     roof(
       k,
       slates,
@@ -285,16 +380,30 @@ export function whiteShop(k: Kit, site: Feature) {
     shopfront(k, front298(f, base))
     run(k, [0, 0], [wide, 0], (w) => {
       plinth(k, w, f, [2.93, 4])
-      letters(k, '298', [3.46, base + 2.02, -0.065], [0.24, 0.1], ['#1d1f22', '#eceae4'], { height: 0.8 })
+      letters(k, '298', [3.46, base + 1.86, -0.05], [0.3, 0.13], ['#1d1f22', '#eceae4'], { height: 0.8 })
       k.box(w / 2, shop + 0.02, 0.1, w, 0.05, 0.26, '#3a4a78')
       for (const x of [0.03, w - 0.03]) k.box(x, 2.82, 0.075, 0.06, 0.5, 0.2, '#3a4a78')
     })
     rear298(k, f, E, W)
+    apron(k, [-0.6, wide + 0.3], 2.1)
+    const { from, to } = yard298
+    if (k.scope !== 'building')
+      pave(
+        k,
+        [E(from - 0.05), W(from - 0.05), W(to + 0.05), E(to + 0.05)].map(([u, d]): Vec2 => [u, -d]),
+        0.012,
+        'asphalt:#98938c'
+      )
   })
   return true
 }
 const plinth = (k: Kit, w: number, f: number, gap?: Vec2) => {
-  for (const [l, r] of gap ? [[0, gap[0]], [gap[1], w]] : [[0, w]])
+  for (const [l, r] of gap
+    ? [
+        [0, gap[0]],
+        [gap[1], w],
+      ]
+    : [[0, w]])
     k.box((l + r) / 2, (f + 0.26) / 2, 0.03, r - l, 0.26 - f, 0.09, '#26272a')
 }
 const front298 = (f: number, base: number): Front => ({
@@ -392,7 +501,16 @@ function rear298(k: Kit, f: number, E: (d: number) => Vec2, W: (d: number) => Ve
   const [up, down] = [2.95, 2.22]
   const door = pavement(k, cyprusWest, 0, -11) + 0.04
   slopeWall(k, E(end), E(start), f, [down, up], lime, [
-    { x: end - 11.05, y: door, w: 0.98, h: 2.02, kind: 'door', look: 'boards', paint: '#1f2022', frame: '#1f2022' },
+    {
+      x: end - 11.05,
+      y: door,
+      w: 0.98,
+      h: 2.02,
+      kind: 'door',
+      look: 'boards',
+      paint: '#1f2022',
+      frame: '#1f2022',
+    },
     { x: end - 13, y: 1.5, w: 0.8, h: 0.55, kind: 'lights', cols: 1, frame: '#55585a' },
   ])
   run(k, E(end), E(start), (w) => plinth(k, w, f, [end - 11.56, end - 10.54]))
@@ -408,11 +526,22 @@ function rear298(k: Kit, f: number, E: (d: number) => Vec2, W: (d: number) => Ve
   )
   // Verge board along the slope.
   run(k, E(end), E(start), (w) =>
-    k.box(w / 2, (up + down) / 2 - 0.01, 0.04, Math.hypot(w, up - down) + 0.1, 0.1, 0.09, '#3a3b3b', 0, 0, Math.atan2(up - down, w))
+    k.box(
+      w / 2,
+      (up + down) / 2 - 0.03,
+      0.04,
+      Math.hypot(w, up - down) + 0.1,
+      0.1,
+      0.09,
+      '#3a3b3b',
+      0,
+      0,
+      Math.atan2(up - down, w)
+    )
   )
 
   // Block at the end in orange brick under a slope to the east.
-  const orange = as('brick:#b0774d'),
+  const orange = as('gault:#c08e5e'),
     [from, to] = [yard298.to, 26.9],
     [side, tall] = [5.55, 6.5]
   const window = (x: number, y: number, w = 1.15, h = 1.15): Opening => ({
@@ -469,7 +598,7 @@ function rear298(k: Kit, f: number, E: (d: number) => Vec2, W: (d: number) => Ve
     )
 }
 
-const weathered = as('gault:#a39267'),
+const weathered = as('gault:#a08d6e'),
   redBrick = as('brick:#97503c'),
   graphite = '#3d4244'
 /** 300: a broad gault house above one long shop front. */
@@ -504,12 +633,19 @@ export function gaultShop(k: Kit, site: Feature) {
       k.box(w / 2, 3.7, 0.008, w, 0.075, 0.03, redBrick)
       k.box(w / 2, eaves - 0.36, 0.008, w, 0.075, 0.03, redBrick)
       dentils(k, w, eaves - 0.3, weathered)
-      k.box(5.6, 4.86, 0.01, 0.46, 0.27, 0.03, 'stone:#b29a73')
+      k.box(5.6, 4.86, 0.01, 0.46, 0.27, 0.03, 'stone:#cdb893')
       k.box(2.78, 4.16, 0.05, 0.16, 0.26, 0.09, '#e3e1d8')
       pipe(k, 0.07, f, eaves - 0.1, black)
     })
     const o = 0.09
-    roof(k, slates, [-o, -0.26, eaves - 0.13], [wide + o, -0.26, eaves - 0.13], [wide + o, mid, ridge], [-o, mid, ridge])
+    roof(
+      k,
+      slates,
+      [-o, -0.26, eaves - 0.13],
+      [wide + o, -0.26, eaves - 0.13],
+      [wide + o, mid, ridge],
+      [-o, mid, ridge]
+    )
     roof(
       k,
       slates,
@@ -551,7 +687,7 @@ export function gaultShop(k: Kit, site: Feature) {
           ...[2.05, 5.4, 8.1].map((x): Opening => ({ ...upper(x), w: 0.86, glass: dark })),
           { x: 5.5, y: 6.75, w: 0.8, h: 1.1, kind: 'lights', cols: 2, frame: '#f0f0ed', sill: '#3f4344' },
           { x: 4.3, y: 1.35, w: 0.8, h: 0.95, arch: 0.07, frame: '#f0f0ed', glass: dark, sill: '#3f4344' },
-          { x: 8.9, y: entry, w: 0.95, h: 2.4, arch: 0.08, kind: 'door', leaf: 2.02, paint: '#3a4144', frame: '#d9d8d2' },
+          { x: 8.9, y: entry, w: 0.95, h: 2.42, kind: 'door', leaf: 2.02, paint: '#3a4144', frame: '#d9d8d2' },
         ]
       )
       for (const x of [2.05, 5.4, 8.1]) head(k, x, 5.36, 0.86)
@@ -571,6 +707,7 @@ export function gaultShop(k: Kit, site: Feature) {
     wallTo(k, [wide + 0.04, deep], [0, deep], [f, eaves], weathered)
     wings(k, f)
     funeral(k, f, base, [low, high])
+    apron(k, [-0.4, wide + 0.6], 1.5, 'asphalt:#a29c95')
   })
   return true
 }
@@ -579,7 +716,18 @@ function head(k: Kit, x: number, y: number, w: number) {
   const n = 9
   for (let i = 0; i < n; i++) {
     const t = (i + 0.5) / n - 0.5
-    k.box(x + t * (w + 0.18), y + 0.16 - t * t * 0.16, 0.012, (w + 0.16) / n - 0.012, 0.28, 0.03, redBrick, 0, 0, -t * 0.3)
+    k.box(
+      x + t * (w + 0.18),
+      y + 0.16 - t * t * 0.16,
+      0.012,
+      (w + 0.16) / n - 0.012,
+      0.28,
+      0.03,
+      redBrick,
+      0,
+      0,
+      -t * 0.3
+    )
   }
 }
 
@@ -595,14 +743,45 @@ function wings(k: Kit, f: number) {
       { x: (r - l) / 2, y: 0.9, w: 1.05, h: 1.3, frame: '#f0f0ed' },
     ])
     wallTo(k, [l, back], [l, start], [f, top], weathered)
-    lid(k, [[l, start], [r, start], [r, back], [l, back]], top, felt)
-    ledge(k, [[r, start], [r, back], [l, back], [l, start]], [top - 0.12, top + 0.06], [-0.05, 0.08], '#4b4c4c')
+    lid(
+      k,
+      [
+        [l, start],
+        [r, start],
+        [r, back],
+        [l, back],
+      ],
+      top,
+      felt
+    )
+    ledge(
+      k,
+      [
+        [r, start],
+        [r, back],
+        [l, back],
+        [l, start],
+      ],
+      [top - 0.12, top + 0.06],
+      [-0.05, 0.08],
+      '#4b4c4c'
+    )
   }
   run(k, [far[1], start], [far[1], back], () => pane(k, 1.45, 3.45, 0.9, 1.25))
   wallTo(k, [far[0], 12.4], [near[1], 12.4], [f, 3.5], weathered, [
     { x: 0.7, y: 0.08, w: 0.9, h: 2.1, kind: 'door', look: 'half', paint: '#4a5153' },
   ])
-  lid(k, [[near[1], start], [far[0], start], [far[0], 12.45], [near[1], 12.45]], 3.5, felt)
+  lid(
+    k,
+    [
+      [near[1], start],
+      [far[0], start],
+      [far[0], 12.45],
+      [near[1], 12.45],
+    ],
+    3.5,
+    felt
+  )
 }
 
 /** Grey shop front with blinds, a recessed door and a glazed return on Cyprus Road. */
