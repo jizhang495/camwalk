@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Anthony Low Building",
+      "address": "Clare Hall, Herschel Road, Cambridge CB3 9AL",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6271543.html",
+      "windows": "The 27 June 2000 view shows a narrow brick pier between two sloping lintels, the metal balcony and opaque panels on the garden side, four upper lights on the return and three separate stair windows."
+    },
+    {
+      "name": "Fellows’ Garden corner",
+      "source": "https://www.clarehall.cam.ac.uk/wp-content/uploads/2022/08/Annotated-map-of-Clare-Hall.pdf",
+      "windows": "The August 2022 college map identifies the freestanding square pavilion and shows its diagonal roof fold and two-storey glazed corner."
+    }
+  ],
+  "issues": [
+    "The brick coping, 6.4 m high point and balcony dimensions are approximate. The two recesses are shallower than the photographed openings to follow the mapped solid.",
+    "The west lights and north door are estimates guided by the two paths. The college still lists the building under facilities, so no proposed replacement is shown."
+  ],
+  "lastVerified": "2026-12-26"
+}
