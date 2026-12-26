@@ -81,11 +81,18 @@ const model: BuildingDetail = {
       gables: [gable, dark],
       rear: [14],
     })
-    row(k, site, f, homes[0].to, [0, 7.5], { eaves, ridge, rear: 5.4, at: 4.1, ends: 0 }, homes.slice(1), {
+    row(k, site, f, homes[0].to, [0, 7.5], { eaves, ridge, rear: 5.4, at: 4.1, ends: 0 }, homes.slice(1, 6), {
       look,
       gables: [false, dark],
       back: dark,
-      rear: [21, 24, 27.2, 33.4, 36, 44, 51.6],
+      rear: [21, 24, 27.2, 33.4, 36, 44],
+    })
+    // The last house is half a metre shallower.
+    row(k, site, f, homes[5].to, [0, 6.95], { eaves, ridge, rear: 5.6, at: 4.1, ends: 0 }, homes.slice(6), {
+      look,
+      gables: [false, dark],
+      back: dark,
+      rear: [51.75],
     })
     // Wings behind, from the height survey.
     wing(k, site, f, [16.9, 18.95], [7.5, 12.65], [5, 6], dark, { right: [rearSash(2.6, 3.3, 0.7)], end: [] })
@@ -95,7 +102,7 @@ const model: BuildingDetail = {
     wing(k, site, f, [37, 38.75], [7.5, 15.76], [4.8, 5.6], dark, { left: [rearSash(4, 3.1, 0.8, 1.2)] })
     wing(k, site, f, [38.75, 44.95], [7.5, 12.88], [2.7, 4.6], dark, { end: [rearSash(3.6, 0.9, 1.7, 1.3)] })
     leanTo(k, site, f, [44.95, 46.9], [7.5, 9.47], [3.2, 2.4], dark)
-    wing(k, site, f, [46.9, 51.18], [7.5, 16.2], [4.7, 6.1], dark, {
+    wing(k, site, f, [46.9, 51.18], [6.95, 16.2], [4.7, 6.1], dark, {
       right: [rearSash(3, 3.1), rearSash(6.4, 3.1), rearSash(3, 0.9, 1.2)],
       end: [rearSash(2.1, 3), rearSash(2.1, 0.9, 1.3)],
     })
@@ -139,6 +146,10 @@ function small(k: Kit, site: Parameters<NonNullable<BuildingDetail['mass']>>[1],
     k.box(w / 2, 1.93, -0.1, w, 0.07, 0.26, 'stone:#b0a899')
   })
   wallOn(k, site, f, [0.22, 0], [0.22, 9.38], ({ w, base }) => pierced(k, box(0, base, w, 1.9), brick, []))
+  wallOn(k, site, f, [1.72, 9.41], [-0.22, 9.38], ({ w, base }) => {
+    pierced(k, box(0, base, w, 1.9), brick, [])
+    k.box(w / 2, 1.93, -0.1, w, 0.07, 0.26, 'stone:#b0a899')
+  })
   // 3: white, with one window over another and a narrow door at the right.
   house(k, site, f, [1.5, 0, 5, 7.5], { eaves: 5.15, ridge: 7.15, at: 3.8, cover: 'slates:#4c4e53', ends: 0.06 }, (side, wall) => {
     if (side === 'right') return
@@ -221,9 +232,9 @@ function small(k: Kit, site: Parameters<NonNullable<BuildingDetail['mass']>>[1],
     )
   )
   // One roof over the backs of all three.
-  house(k, site, f, [1.66, 7.5, 11, 12.7], { eaves: 6, ridge: 7, rear: 5.2, at: 8.9, ends: 0.04, over: 0.12 }, (side, { ring, w }) => {
+  house(k, site, f, [1.66, 7.5, 12.03, 12.7], { eaves: 6, ridge: 7, rear: 5.2, at: 8.9, ends: 0.04, over: 0.12 }, (side, { ring, w }) => {
     if (side === 'front') return
-    pierced(k, ring, dark, side === 'rear' ? [rearSash(1.6, 3.2), rearSash(4.7, 3.2), rearSash(7.7, 3.2), rearSash(3, 0.9, 1.6)] : [])
+    pierced(k, ring, dark, side === 'rear' ? [rearSash(2.2, 3.2), rearSash(5.4, 3.2), rearSash(8.6, 3.2), rearSash(3, 0.9, 1.6)] : [])
     if (side === 'rear') eavesGutter(k, [0, w], 5.2, 0.12)
   })
   stack(k, f, [5, 3.8], [6.4, 8.9], [0.7, 1], 'gault:#8b8068', [redPot, redPot], 2)

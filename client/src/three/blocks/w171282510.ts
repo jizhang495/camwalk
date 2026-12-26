@@ -108,7 +108,7 @@ function street(k: Kit, { w, base, ground, ring }: { w: number; base: number; gr
   ]
   pierced(k, box(0, base, w, split), lower, [window, ...ways])
   // Paving up to the inner doors.
-  for (const o of ways) k.box(o.x, o.sill - 0.05, -(o.deep ?? 0) / 2, o.w - 0.02, 0.1, o.deep ?? 0.1, 'stone:#a99c8a')
+  for (const o of ways) k.box(o.x, o.sill - 0.04, -(o.deep ?? 0) / 2 - 0.01, o.w - 0.02, 0.1, (o.deep ?? 0.1) - 0.02, 'stone:#a99c8a')
   const lights = [tier(1.35, 3.74, 1.22, 3.35, 2, 0.24), { ...tier(3.62, 3.86, 1.5, 3.95, 3, 0.24) }, tier(5.88, 3.88, 1.2, 3.3, 2, 0.22)]
   pierced(k, [[0, split], [w, split], ...ring.slice(2)], upper, lights)
   // The lowest light on the left stands ajar in the photograph.

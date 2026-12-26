@@ -85,9 +85,16 @@ export const sash = (x: number, foot: number, w: number, h: number, more: Partia
 
 /** A wall cut round its openings, with their paint and stone. */
 export function pierced(k: Kit, ring: Vec2[], brick: string, openings: Opening[]) {
-  walling(k, ring, brick, openings)
+  // The sills stand 1 cm above the foot of the openings, clear of the brick there.
+  walling(
+    k,
+    ring,
+    brick,
+    openings.map((o) => ({ ...o, ledge: false }))
+  )
   for (const o of openings) {
-    const { x, sill: foot, w, h, arch = 0, reveal, deep = 0.12 } = o
+    const { x, sill: foot, w, h, arch = 0, reveal, deep = 0.12, ledge } = o
+    if (ledge) k.box(x, foot - 0.035, 0.03, w + 0.16, 0.09, 0.16, ledge)
     if (reveal)
       for (const s of sides)
         k.box(x + s * (w / 2 - 0.006), foot + (h - arch) / 2, -deep / 2 + 0.003, 0.012, h - arch, deep, reveal)

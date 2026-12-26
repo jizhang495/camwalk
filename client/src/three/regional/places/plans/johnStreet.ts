@@ -151,6 +151,8 @@ export default {
     ['island-east', half(island, 2, 3, 4, 5), 0.6],
     ['island-west', half(island, 0, 1, 2, 7), 0.6],
     ['island-south', half(island, 2, 5, 6, 7), 0.6],
+    ['bed-wall', [bed[1], bed[2], bed[3], bed[0]], 0.6],
+    ['bed-corner', [bed[0], bed[3], bed[5], bed[8]], 0.6],
     ['villa-bay', villaBay.map(([s, d]) => villa.map([s, -d])) as Corners, 7.4],
     // The doors in the gaps on both sides of 12.
     ['gap-west', quad(detached, -1, 0.1, 0.02, 0.4), 2.5],

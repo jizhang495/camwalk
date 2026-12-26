@@ -138,7 +138,7 @@ function bay(k: Kit, base: number) {
           deep: 0.12,
           fill(kit, o) {
             const n = Math.max(2, Math.round(o.w / 0.17))
-            plate(kit, box(l, low, r, high), [], 'matte:#4c463c', -0.12)
+            plate(kit, box(l, low, r, high), [], 'matte:#4c463c', -0.1)
             for (let j = 0; j < n; j++)
               for (const s of [-1, 1])
                 kit.box(l + (o.w * (j + 0.5)) / n, (low + high) / 2, -0.04, 0.045, Math.hypot(o.w / n, high - low), 0.07, dress, 0, 0, s * Math.atan2(o.w / n, high - low))
