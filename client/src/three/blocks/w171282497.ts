@@ -166,9 +166,9 @@ function pair(k: Kit, { x, sill: foot, w, h, deep = 0.08 }: Opening) {
     const c = x + (s * each) / 2
     k.box(c, foot + h / 2, z, each - 0.012, h - 0.02, 0.04, cream)
     for (const [low, high] of [
-      [0.14, 0.78],
-      [0.92, 1.5],
-      [1.64, h - 0.14],
+      [0.22, 1.2],
+      [1.3, 1.68],
+      [1.76, h - 0.12],
     ]) {
       k.box(c, foot + (low + high) / 2, z + 0.021, each - 0.2, high - low, 0.006, '#a9a698')
       k.box(c, foot + (low + high) / 2, z + 0.026, each - 0.28, high - low - 0.08, 0.008, cream)
@@ -182,7 +182,7 @@ function pair(k: Kit, { x, sill: foot, w, h, deep = 0.08 }: Opening) {
 function cornerDoor(k: Kit, site: Feature, f: Axes) {
   wallOn(k, site, f, [f.w - splay, 0], [f.w, splay], ({ w, base, ground }) => {
     const foot = ground(w / 2, 0.2) + 0.05
-    const way: Opening = { x: w / 2, sill: foot, w: w - 0.24, h: 2.36 - foot, deep: 0.08 }
+    const way: Opening = { x: w / 2, sill: foot, w: w - 0.42, h: 2.36 - foot, deep: 0.08 }
     pierced(
       k,
       [
@@ -194,8 +194,9 @@ function cornerDoor(k: Kit, site: Feature, f: Axes) {
       cream,
       [{ ...way, fill: pair }]
     )
-    for (const s of sides) k.box(w / 2 + s * (w / 2 - 0.05), 1.3, 0.015, 0.1, 2.75, 0.05, cream)
-    k.box(w / 2, 2.44, 0.02, w - 0.1, 0.1, 0.07, cream)
+    for (const s of sides) k.box(w / 2 + s * (w / 2 - 0.1), 1.3, 0.02, 0.18, 2.75, 0.06, cream)
+    k.box(w / 2, 2.44, 0.025, w - 0.1, 0.1, 0.08, cream)
+    k.box(w / 2, 2.62, 0.14, 0.26, 0.1, 0.2, '#d8d6cc')
     k.box(w / 2, foot - 0.06, 0.02, w - 0.1, 0.13, 0.3, '#a39c90')
   })
 }

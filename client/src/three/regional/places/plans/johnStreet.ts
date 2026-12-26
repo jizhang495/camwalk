@@ -18,6 +18,9 @@ const line: Vec2[] = [
 export const on = wayFrame(line)
 export const at = (s: number, r: number) => on(s, r).at
 
+/** The road is laid with setts from the corner of the Old Stables to its east end. */
+export const settsFrom = 112.4
+
 export const edges: Record<-1 | 1, Edge> = {
   [-1]: [
     [0, 2.95, 4.43],
@@ -28,6 +31,7 @@ export const edges: Record<-1 | 1, Edge> = {
     [38, 0.75, 1.88],
     [92.6, 0.42, 1.57],
     [102.6, 0.4, 1.57],
+    [settsFrom, 0.36, 1.53],
     [125.8, 0.2, 1.32],
   ],
   1: [
@@ -36,6 +40,7 @@ export const edges: Record<-1 | 1, Edge> = {
     [10, 3.2, 4.43],
     [84, 3.3, 4.68],
     [90, 3.35, 4.78],
+    [settsFrom, 3.33, 4.76],
     [125.8, 3.3, 4.75],
   ],
 }
@@ -44,18 +49,17 @@ export const open: Record<-1 | 1, Vec2[]> = { [-1]: [[0, 4.4]], 1: [[0, 4.4]] }
 export const lines: [side: -1 | 1, from: number, to: number][] = [
   [-1, 5, 125],
   [1, 5, 38],
-  [1, 92, 112],
+  [1, 112.6, 125],
 ]
 export const bays: [side: -1 | 1, from: number, to: number][] = [
-  [1, 40, 89],
-  [1, 113, 121],
+  [1, 40, 112.2],
 ]
 export const cars = kerbCars(on, edges, [
   [1, 43.2, 2],
   [1, 53.5, 4],
   [1, 72, 3],
   [1, 87, 0],
-  [1, 116.2, 1],
+  [1, 102.4, 1],
 ])
 
 /** Island between the street and the cycleway: ivy over a kerb, with shrubs and a tree. */
@@ -82,10 +86,10 @@ export const bed: Vec2[] = [
   [1015.6, -70.1],
 ]
 export const shrubs: [x: number, z: number, size: number, tint: string][] = [
-  [1017, -72.3, 1.7, '#3f5f35'],
-  [1018.5, -72.6, 1.9, '#486b38'],
-  [1019.3, -71.3, 1.5, '#557841'],
-  [1017.7, -71, 1.4, '#3f5f35'],
+  [1017.1, -72.4, 2.3, '#3f5f35'],
+  [1018.7, -72.5, 2.5, '#486b38'],
+  [1019.3, -71.2, 2, '#557841'],
+  [1017.8, -71, 2.1, '#3f5f35'],
 ]
 /** Wall of the garden of 15 along Adam and Eve Street. The gate is beside the gable. */
 export const gardenWall: Vec2[] = [
@@ -171,7 +175,7 @@ export default {
   ways: [way],
   kerbs: { [way]: edges },
   trees: [
-    [1018.4, -71.9, 6.5, 3.6, 'Betula'],
+    [1018.4, -71.9, 7.2, 6.4],
     [...at(97.2, 6.35), 8, 3.8, 'Betula'],
   ],
   walls: [
@@ -181,9 +185,9 @@ export default {
     ['yard-wall', yardWall, 0.24, 2.1],
   ],
   solids: [
-    ['island-east', half(island, 2, 3, 4, 5), 0.6],
-    ['island-west', half(island, 0, 1, 2, 7), 0.6],
-    ['island-south', half(island, 2, 5, 6, 7), 0.6],
+    ['island-east', half(island, 2, 3, 4, 5), 1.8],
+    ['island-west', half(island, 0, 1, 2, 7), 1.8],
+    ['island-south', half(island, 2, 5, 6, 7), 1.8],
     ['bed-wall', [bed[1], bed[2], bed[3], bed[0]], 0.6],
     ['bed-corner', [bed[0], bed[3], bed[5], bed[8]], 0.6],
     ['villa-bay', villaBay.map(([s, d]) => villa.map([s, -d])) as Corners, 7.4],

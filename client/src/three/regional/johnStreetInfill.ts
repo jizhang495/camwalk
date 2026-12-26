@@ -11,7 +11,7 @@ import { along } from './wallFrame'
 // 18 and 20 John Street, a pair of flats that fills the gap between 1 to 2 and the Old
 // Stables. Mixed orange-brown brick with a blue-grey band, dark timber windows and slits,
 // and between them two taller parts whose roofs fall away from their common wall.
-export const mixed = 'gault:#9c7757',
+export const mixed = 'clay:#a3775a',
   timber = '#3a2c25',
   band = 'gault:#77777a',
   slates = 'slates:#66625f'

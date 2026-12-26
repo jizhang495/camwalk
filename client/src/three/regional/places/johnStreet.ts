@@ -2,7 +2,7 @@ import type { Vec2 } from '../../../geo'
 import { rng } from '../../../art/pixel'
 import { absolute, terrain, type Kit } from '../../kit'
 import { foliage, leafCard } from '../../plants'
-import { kerbside, walk } from '../kerbside'
+import { kerbside, road, walk } from '../kerbside'
 import { wirePole } from '../parkerFurniture'
 import { parkedCar, streetParking } from '../parking'
 import type { Place } from '../placePainters'
@@ -27,6 +27,7 @@ import {
   on,
   open,
   poles,
+  settsFrom,
   shrubs,
   sideGate,
   sign,
@@ -36,6 +37,8 @@ import {
 
 // The street, its island and its furniture. plans/johnStreet.ts has the sources.
 const sides = { [-1]: kerbOf(edges[-1], open[-1], []), 1: kerbOf(edges[1], open[1], []) }
+const slabs = 'flags:#b9b4ab',
+  blocks = 'setts:#aa9f90'
 const strip = (s0: number, s1: number, r0: number, r1: number): Vec2[] => [at(s0, r0), at(s1, r0), at(s1, r1), at(s0, r1)]
 
 const inside = ([x, z]: Vec2, ring: Vec2[]) => {
@@ -97,24 +100,20 @@ function* ivy(k: Kit, ring: Vec2[], high: number, tint: string, seed: number) {
     }
 }
 
-/** The photographs show flags where `kerbside` lays tarmac. Their joints run along the street. */
+/**
+ * The photographs show flags where `kerbside` lays tarmac, and setts on the road at the east end.
+ * Their joints run along the street.
+ */
 function flagged(k: Kit, paint: () => void) {
   const plain = k.tri,
     own = Object.hasOwn(k, 'tri'),
     [x0, z0] = at(0, 0),
     [u, v] = on(0, 0).along
-  k.tri = (a, b, c, finish, coords, shade) =>
-    finish === walk
-      ? plain.call(
-          k,
-          a,
-          b,
-          c,
-          'flags:#b9b4ab',
-          [a, b, c].map(([x, , z]): Vec2 => [(x - x0) * u + (z - z0) * v, (z - z0) * u - (x - x0) * v]),
-          shade
-        )
-      : plain.call(k, a, b, c, finish, coords, shade)
+  k.tri = (a, b, c, finish, coords, shade) => {
+    const uv = [a, b, c].map(([x, , z]): Vec2 => [(x - x0) * u + (z - z0) * v, (z - z0) * u - (x - x0) * v])
+    const laid = finish === walk ? slabs : finish === road && uv.every(([s]) => s > settsFrom - 0.01) ? blocks : ''
+    plain.call(k, a, b, c, laid || finish, laid ? uv : coords, shade)
+  }
   try {
     paint()
   } finally {
@@ -164,8 +163,8 @@ export default {
     pave(k, strip(104.7, 113, 4.72, 5.6), 0.014, 'setts:#b5a48c')
     yield
     pave(k, strip(112.6, 119.6, 4.72, 7.35), 0.012, 'flags:#b5afa6')
-    pave(k, strip(119.6, 127.2, 4.72, 9.5), 0.012, 'flags:#b5afa6')
-    pave(k, between, 0.011, 'flags:#b5afa6')
+    pave(k, strip(119.6, 127.2, 4.72, 9.5), 0.012, blocks)
+    pave(k, between, 0.011, blocks)
     pave(k, gateway, 0.012, 'flags:#b5afa6')
     // The pavement of Grafton Street up to the fronts at its west end.
     pave(k, graftonFoot, 0.014, 'flags:#b5afa6')
@@ -212,7 +211,6 @@ export default {
         k.at(p[0], 0, p[1], 0, () => {
           k.cyl(0, 0.45, 0, 0.065, 0.075, 1.02, 'metal:#222325', 10)
           k.cyl(0, 0.97, 0, 0.05, 0.075, 0.06, 'metal:#222325', 10)
-          k.cyl(0, 0.8, 0, 0.078, 0.078, 0.05, '#dcdcd6', 10)
         })
       )
   },
@@ -227,6 +225,7 @@ function noEntry(k: Kit, [x, z]: Vec2) {
   terrain(k, () =>
     k.at(x, 0, z, 0.55, () => {
       k.cyl(0, 1.25, 0, 0.035, 0.035, 2.6, 'metal:#8f9495', 10)
+      k.cyl(0, 0.5, 0, 0.055, 0.06, 1.1, 'metal:#8f9495', 10)
       k.rod(0, 2.35, 0.035, 0, 2.35, 0.052, 0.3, '#b9202b', 24)
       k.box(0, 2.35, 0.056, 0.44, 0.1, 0.008, '#efefea')
       k.rod(0, 2.35, 0.028, 0, 2.35, 0.034, 0.3, '#8d9192', 24)

@@ -4,9 +4,11 @@ import { axes } from '../regional/quaysidePlan'
 import type { BuildingDetail } from './types'
 
 // 20 John Street. The part beside 18 is set back and rises to its east wall. A recessed
-// corner has the door under a dark window, and the front goes on under a common gable roof.
+// corner has the door under a dark window. The front goes on under a common gable roof, with
+// one window on each floor and bare brick beside them.
 // https://www.geograph.org.uk/photo/6455910 (27 April 2020, seen along the street)
-// The windows on the front and the rear are estimates. Heights are from the survey of 2019.
+// https://www.geograph.org.uk/photo/3165643 (6 October 2012, the front from its west end)
+// The rear is an estimate. Heights are from the survey of 2019.
 const eaves = 6.3,
   ridge = 8.6,
   high = 8.4,
@@ -43,8 +45,8 @@ const model: BuildingDetail = {
         {
           top: [eaves, eaves],
           gutter: true,
-          pipe: 0.12,
-          open: () => [dark(1.15, 3.85, 0.9, 1.5), dark(4.3, 3.85, 1.25, 1.5, 2), dark(1.15, 0.95, 0.9, 1.5), dark(4.3, 0.95, 1.25, 1.5, 2)],
+          pipe: 5.6,
+          open: () => [dark(1.2, 3.9, 1.08, 1.75, 2), dark(1.2, 1.1, 1.08, 1.8, 2)],
         },
         { top: [eaves, eaves], peak: [[at, ridge]] },
         { top: [eaves, eaves], gutter: true, open: () => [dark(1.3, 3.55, 1.25, 1.4, 2), dark(3.7, 3.55, 1.25, 1.4, 2), dark(2.4, 0.3, 2.2, 2.1, 3)] },
