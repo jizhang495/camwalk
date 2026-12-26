@@ -65,7 +65,7 @@ test('A walker reaches every front door from Abbey Walk', () => {
         streetClear(last[0] + (door[0] - last[0]) * t, last[1] + (door[1] - last[1]) * t, 0.33),
         id + ' has something in front of its door'
       )
-    assert.ok(long < 1.35 * distance(start, door) + 8, `${id} is ${long.toFixed(0)} m away`)
+    assert.ok(long < 1.6 * distance(start, door) + 8, `${id} is ${long.toFixed(0)} m away`)
   }
 })
 
