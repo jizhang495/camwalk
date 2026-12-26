@@ -8,7 +8,7 @@ export default {
   id: 'w855161120',
   name: 'Manor Place, North Block, Unit 6',
   partOf: 'w855161122',
-  view: [501.5, -388.5, 503.2, -392.7, 4],
+  view: [501.4, -387.4, 503.2, -392.7, 4],
   wall: manorBrick,
   roof: manorSlate,
   mass(k, site) {

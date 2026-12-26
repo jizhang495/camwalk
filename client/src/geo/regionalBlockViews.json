@@ -1176,7 +1176,7 @@
   {"id":"w855161117","name":"Manor Place, King Street, Block 5","pos":[480,-371.5],"view":[485.8,-379.1],"pitch":0.2381,"aliases":[],"connected":true,"partOf":"w855161113"},
   {"id":"w855161118","name":"Manor Place, King Street, Block 6","pos":[512.5,-370.5],"view":[506.5,-378.2],"pitch":0.2333,"aliases":[],"connected":true,"partOf":"w855161113"},
   {"id":"w855161119","name":"89 King Street","pos":[512.5,-369.5],"view":[511,-378.7],"pitch":0.045,"aliases":[],"connected":true},
-  {"id":"w855161120","name":"Manor Place, North Block, Unit 6","pos":[501.5,-388.5],"view":[503.2,-392.7],"pitch":0.4732,"aliases":[],"connected":true,"partOf":"w855161122"},
+  {"id":"w855161120","name":"Manor Place, North Block, Unit 6","pos":[501.4,-387.4],"view":[503.2,-392.7],"pitch":0.3929,"aliases":[],"connected":true,"partOf":"w855161122"},
   {"id":"w855161121","name":"Manor Place, North Block, Unit 5","pos":[487,-390.5],"view":[489.6,-395.6],"pitch":0.385,"aliases":[],"connected":true,"partOf":"w855161122"},
   {"id":"w855161122","name":"Manor Place, North Block","pos":[452,-428],"view":[471.6,-413.2],"pitch":0.1344,"aliases":[],"connected":true},
   {"id":"w855161123","name":"Manor Place, North Block, Unit 2","pos":[448,-430],"view":[465.5,-415],"pitch":0.1431,"aliases":[],"connected":true,"partOf":"w855161122"},
