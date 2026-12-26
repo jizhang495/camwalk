@@ -217,12 +217,14 @@ export default {
       ridge: 8.4,
       depth: 9.2,
       homes: [
-        // The survey has open ground at the west end of its outline.
+        // The survey has open ground at the west end of its outline. The small
+        // `setBack` lets walkers in there.
         [
           'w430376478',
           'R',
           {
             stretch: [0, -2.45],
+            setBack: 0.01,
             stack: 'far',
             loft: ['box'],
             paint: '#2f4f6d',
@@ -381,6 +383,7 @@ export default {
       dentil: warm,
       lintel: 'gault:#97886d',
       sill: '#8f8069',
+      trim: '#9a8e73',
       upperWindows: [
         [0.31, 0.86, 1],
         [0.62, 0.86, 1],
