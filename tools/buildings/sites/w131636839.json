@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "Old Music School chapel front",
+      "address": "Downing Place, Cambridge CB2 3EL",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/language-centre-old-music-school",
+      "windows": "The two street views and entrance detail dated 30 July 2024 in the image metadata place the blue double doors at the junction of the ranges. They show five pairs of white lower lights below a shaped parapet, three upper arches beneath a circular vent and a four-window projection with railings on either side."
+    },
+    {
+      "name": "East Building and former chapel",
+      "source": "https://www.greatercambridgeplanning.org/media/ambp0xt2/downing-place.pdf",
+      "windows": "The 2016 Historic Core Appraisal identifies the Gault brick East Building and the former Congregational chapel. Its east-side photograph shows the projecting lower range, the taller central hood mouldings and the smaller openings either side. The building table records a hipped slate roof over the chapel."
+    },
+    {
+      "name": "Language Centre door and side gate",
+      "source": "https://www.langcen.cam.ac.uk/access.html",
+      "windows": "The University access page identifies the stepped main door and the intercom entrance farther south. Its front door photograph dated 24 January 2014 shows the white fanlight and narrow glazed slots in the blue leaves."
+    }
+  ],
+  "issues": [
+    "The mapped entrance n1448543178 is about nine metres southeast of the photographed main doorway, opposite the low projection. The door is estimated at [368.63,121.5] on the join shown by the photos. The mapped position, existing Language Centre frontage view and approach stay unchanged.",
+    "The chapel setback, side gate, profiles of the parapets, ridge ends, private yard elevations and rear roof heights are inferred from the photos, the footprint and the height grid. The closed side gate and boarded return follow the surveyed street corner. No extra passage through the site is implied."
+  ],
+  "lastVerified": "2026-12-26"
+}

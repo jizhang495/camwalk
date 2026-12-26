@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "Mineralogy north court façade",
+      "address": "D033, Downing Site, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1448989?section=overview",
+      "windows": "Historic England's assessment of 11 July 2017 describes the five levels, three entrance bays and seven office bays, the stone shield panels, the sixth bay's glazed escape and the taller lecture theatre glazing on Downing Place."
+    },
+    {
+      "name": "Mineralogy court door and west return",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/department-of-earth-sciences-mineralogy-building",
+      "windows": "The entrance and exterior photographs dated 5 and 6 August 2024 in the image metadata show the recessed timber panels, pale reveals, closely divided metal casements, flush brown brick and dark-framed stair enclosure. D033-B is n1448453422, D033-A is n1448453410 and D033-C is n1448453431."
+    },
+    {
+      "name": "Mineralogy south elevation",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6171368.html",
+      "windows": "The photograph taken on 17 June 2000 looking past the south wall towards Physiology shows seven paired lights at each level, a bracketed centre panel with a shield and the change to smaller staircase openings."
+    }
+  ],
+  "issues": [
+    "The survey has no ridge and a nine-metre fallback height. The 17.8 m parapet and floor heights are estimated from five storeys in the photographs and the adjoining ranges.",
+    "The escape uses the mapped straight edges and simplified landings. The Downing Place secondary door, stair offsets, glazing divisions, colours and concealed roof are estimates. The two party walls are plain."
+  ],
+  "lastVerified": "2026-12-26"
+}
