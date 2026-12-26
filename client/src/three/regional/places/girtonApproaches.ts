@@ -6,6 +6,7 @@ import { pave } from '../placeParts'
 // finishes are estimates between the kit paving and the existing footways.
 const gravel = 'aggregate:#cdb892'
 const tar = 'asphalt:#938e86'
+const concrete = 'asphalt:#bdb9b0'
 
 export default {
   *paint(k) {
@@ -111,6 +112,101 @@ export default {
       ],
       -0.029,
       gravel
+    )
+    yield
+
+    // Garage aprons estimated between the door faces and the paths or
+    // service lane on the 16 December map. The finishes are estimates too.
+    // The first double garage (r20420497) faces the long approach from
+    // Bandon Road. The other two follow the bends in the same lane, w870312085.
+    pave(
+      k,
+      [
+        [-1958.49, -2418.28],
+        [-1963.73, -2420.9],
+        [-1962.67, -2423.01],
+        [-1957.44, -2420.36],
+      ],
+      -0.029,
+      concrete
+    )
+    yield
+
+    // w918489016 and w918489017 face each other across the narrow section.
+    // Run the aprons past the garage pairs to the louvred store doors.
+    pave(
+      k,
+      [
+        [-1976.39, -2435.82],
+        [-1974.58, -2444.19],
+        [-1972.88, -2443.82],
+        [-1973.33, -2442.52],
+        [-1972.78, -2435.04],
+      ],
+      -0.029,
+      concrete
+    )
+    pave(
+      k,
+      [
+        [-1965.04, -2441.8],
+        [-1966.76, -2433.31],
+        [-1969.12, -2433.79],
+        [-1969.31, -2434.6],
+        [-1969.87, -2442.08],
+        [-1969.64, -2442.73],
+      ],
+      -0.029,
+      concrete
+    )
+    yield
+
+    // The single garage of w238449225 opens towards the inside corner
+    // of Wilderspin Close (w4076065). Turn onto the short arm, keeping
+    // the gravel clear of the adjacent house's forecourt.
+    pave(
+      k,
+      [
+        [-1980.75, -2656.06],
+        [-1982.05, -2658.54],
+        [-1980.67, -2659.27],
+        [-1977.57, -2663.69],
+        [-1976.92, -2664.04],
+        [-1975.61, -2661.38],
+        [-1978.77, -2657.1],
+      ],
+      -0.029,
+      gravel
+    )
+    yield
+
+    // St Margaret's Road (w4076061). A single drive at w238449224
+    // stops at the back of the footway. Across the road the double doors
+    // of w918489021 share the gap between the hedge and the next flower bed.
+    pave(
+      k,
+      [
+        [-1988.04, -2620.41],
+        [-1985.36, -2620.13],
+        [-1986.49, -2609.23],
+        [-1989.16, -2609.73],
+      ],
+      -0.032,
+      tar
+    )
+    pave(
+      k,
+      [
+        [-1969.92, -2588.41],
+        [-1975.39, -2589.36],
+        [-1975.92, -2591.4],
+        [-1975.34, -2594.72],
+        [-1971.87, -2594.08],
+        [-1972.24, -2591.97],
+        [-1969.65, -2589.97],
+      ],
+      -0.032,
+      concrete
     )
     yield
   },

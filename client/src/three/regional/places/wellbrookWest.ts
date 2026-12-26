@@ -20,7 +20,7 @@ function court(k: Kit) {
     pave(k, [at(u, v), at(U, v), at(U, V), at(u, V)], y, finish)
   // Keep the return below the mapped lane. Alongside the hall a narrow
   // walk runs down to the service doors, separate from the turning space.
-  rect(18.43, 20.5, 0.35, 31.2, -0.025, 'flags:#d0c9b9')
+  rect(18.43, 20.5, 0.16, 31.2, -0.025, 'flags:#d0c9b9')
   rect(23.02, 34.54, 1.1, 30.2, -0.026, 'herringbone:#b6bcbe')
   rect(29.42, 34.54, 1.1, 30.2, -0.019, 'herringbone:#a79786')
   rect(34.54, 34.76, 1.1, 30.2, -0.019, 'setts:#bdb8b2')

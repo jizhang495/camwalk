@@ -13,19 +13,17 @@ import { edge, seat } from './plans/sedgwickPocket'
 // December 2026 OSM plots. Tree sizes, finishes and planting estimated.
 const place: Place = {
   *paint(k) {
-    // Paving wraps round the long grass verge and returns to the footway.
+    // Follow both footways about 8 cm under the flags. The long lawn
+    // and the planted bed have their own outlines above this paving.
     pave(
       k,
       [
-        plot(-83.32, -74.12),
-        plot(-77.81, -74.12),
+        plot(-83.18, -74.29),
+        plot(-77.81, -74.28),
         plot(-77.81, -66.79),
         plot(-76.54, -63.6),
         plot(-76.54, -60.6),
-        plot(-83.35, -60.6),
-        plot(-83.35, -65.27),
-        plot(-82.89, -66.85),
-        plot(-82.89, -72.2),
+        plot(-83.51, -60.6),
       ],
       -0.029,
       'flags:#b6b1a6'
