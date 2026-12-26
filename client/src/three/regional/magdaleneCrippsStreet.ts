@@ -331,10 +331,16 @@ const letters =
   (c: CanvasRenderingContext2D, w: number, h: number) => {
     c.clearRect(0, 0, w, h)
     c.fillStyle = tint
-    c.font = `${Math.round(h * font)}px Cinzel, "Trajan Pro", "Times New Roman", serif`
-    const chars = [...text],
-      wide = chars.map((ch) => c.measureText(ch).width + spread * h),
-      total = wide.reduce((a, b) => a + b, 0)
+    const chars = [...text]
+    const measure = (size: number) => {
+      c.font = `${Math.round(size)}px Cinzel, "Trajan Pro", "Times New Roman", serif`
+      return chars.map((ch) => c.measureText(ch).width + spread * size)
+    }
+    const sum = (list: number[]) => list.reduce((a, b) => a + b, 0)
+    // Computers have different fonts, so shrink a line that would run off its stone.
+    const fit = Math.min(1, (0.95 * w) / sum(measure(h * font))),
+      wide = measure(h * font * fit),
+      total = sum(wide)
     let x = w / 2 - total / 2
     chars.forEach((ch, i) => {
       c.fillText(ch, x + wide[i] / 2, h * 0.54)
@@ -433,12 +439,12 @@ export function entrance(k: Kit, b: Feature) {
         oakPanel(m(c) - 0.27, m(c) + 0.27)
         oakPanel(m(inner[1]) + 0.02, m(windows[1]) - 0.15)
         for (const [a, b] of [[m(windows[0]) - 0.8, m(inner[0])], [m(inner[1]), m(windows[1]) + 0.8]]) k.box((a + b) / 2, y + 8.96, 0.02, b - a, 0.13, 0.09, oak) // prettier-ignore
-        board(k, m(c), y + 2.55, 0.127, 2.3, 0.34, letters('CRIPPS COURT', 0.86, '#7d7263', 0.12), { clear: true, scale: 600 }) // prettier-ignore
+        board(k, m(c), y + 2.55, 0.127, 2.6, 0.34, letters('CRIPPS COURT', 0.86, '#7d7263', 0.12), { clear: true, scale: 600 }) // prettier-ignore
         // A ribbon with the college motto over the middle window.
         k.box(m(c), y + 5.66, 0.05, 1.5, 0.24, 0.03, '#e6dcc6')
         for (const t of [-1, 1])
           k.cyl(m(c) + t * 0.79, y + 5.66, 0.055, 0.12, 0.12, 0.03, '#e6dcc6', 12, Math.PI / 2)
-        board(k, m(c), y + 5.66, 0.068, 1.36, 0.2, letters('GARDE·TA·FOY', 0.84, '#a8412f', 0.08), { clear: true, scale: 900 }) // prettier-ignore
+        board(k, m(c), y + 5.66, 0.068, 1.5, 0.2, letters('GARDE·TA·FOY', 0.84, '#a8412f', 0.08), { clear: true, scale: 900 }) // prettier-ignore
       }
     )
     // Brick gable that stands up through the eaves, with a stone coping.

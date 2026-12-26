@@ -13,7 +13,7 @@ import { arch, backLeaves, backPiers, beds, benches, coping, driveLeaves, driveP
 const iron = 'enamel:#23282b',
   brick = masonry(gaultWall),
   slab = '#cbbda6',
-  treadStone = '#b3a592'
+  treadStone = '#988a7b'
 type High = [x: number, y: number, z: number]
 
 /** Level surface at a height above the zero of the map, with sides down to LOW. */

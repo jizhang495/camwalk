@@ -125,7 +125,7 @@ export function wentworth(k: Kit, b: Feature) {
               k.box(0, 2.27, 0.07, 1.56, 0.32, 0.14, blue)
               k.box(0, 2.47, 0.11, 1.76, 0.09, 0.26, blue)
               k.box(0, 2.525, 0.11, 1.8, 0.025, 0.28, '#4b5157')
-              k.box(0, 1.02, 0.03, 1.09, 2.04, 0.06, blue)
+              k.box(0, 1.06, 0.03, 1.09, 2.12, 0.06, blue)
               for (const u of [-0.26, 0.26])
                 for (const [a, h] of [[0.4, 0.55], [1.12, 0.62], [1.75, 0.38]]) {
                   sheet(k, u - 0.2, u + 0.2, a - h / 2, a + h / 2, 0.063, blueDark)
@@ -133,11 +133,11 @@ export function wentworth(k: Kit, b: Feature) {
                 }
               k.ball(0, 1.42, 0.09, 0.05, 0.05, 0.04, '#1f2224')
               k.box(0, -0.06, 0.2, 1.5, 0.16, 0.5, '#a8a091')
-              board(k, 0, 2.28, 0.146, 1.3, 0.13, (c, W, H) => {
+              board(k, 0, 2.28, 0.146, 1.46, 0.13, (c, W, H) => {
                 c.clearRect(0, 0, W, H)
                 c.fillStyle = '#e4e7e6'
                 c.font = `${Math.round(H * 0.82)}px "Times New Roman", serif`
-                c.fillText('WENTWORTH  HOUSE', W / 2, H * 0.54, W * 0.98)
+                c.fillText('WENTWORTH  HOUSE', W / 2, H * 0.54, W * 0.94)
               }, { clear: true, scale: 700 }) // prettier-ignore
               // Lamp on a swan neck in the head of the arch.
               k.rod(0, 2.72, 0.01, 0, 2.98, 0.14, 0.012, '#1f2224', 5)
@@ -336,8 +336,9 @@ export function roadHouse(k: Kit, b: Feature) {
             paint: look.door.paint,
             frame: white,
             over: 0.42,
-            step: look.basement ? false : '#b5ac9b',
+            step: false,
           })
+          if (!look.basement) k.box(o.x, floor - 0.12, 0.17, 1.2, 0.2, 0.32, '#b5ac9b')
           for (const t of [-1, 1]) k.box(o.x + t * 0.6, floor + 1.3, 0.03, 0.2, 2.6, 0.08, white)
           k.box(o.x, floor + 2.68, 0.08, 1.5, 0.16, 0.2, white)
         },
