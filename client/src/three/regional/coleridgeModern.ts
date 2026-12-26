@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { downpipe, plane, side } from './catharineParts'
-import { floor, leaf, lid, pane, patch, shell, verge, wovenPanels } from './coleridgeVillasParts'
+import { floor, laps, leaf, lid, pane, patch, shell, verge, wovenPanels } from './coleridgeVillasParts'
 import { frameOf, modern as plan } from './coleridgeVillasPlan'
 import { type Bands, type Site } from './gwydirParts'
 import { coat, dim } from './homeFinish'
@@ -17,7 +17,7 @@ import { at, P } from './rossParts'
 // fence and the door heights in the pictures. The fence hides the ground floor. Its glazing, the
 // backs and the roofs are estimates.
 const render = coat('render:#d9d8d1'),
-  pale = coat('board:#c3c5c2'),
+  pale = coat('render:#a9aba8'),
   black = coat('zinc:#34363a'),
   frame = '#3a3d40',
   edge = '#6c7072',
@@ -32,6 +32,23 @@ const slot = (mid: number, w: number, low: number, head: number, parts = 1) =>
   pane(mid, w, low, head, { parts, frame, sill: frame, deep: 0.07 })
 const glazed = (mid: number, w: number, parts: number) => pane(mid, w, 0.1, 2.25, { parts, frame, sill: false })
 
+type Faces = Parameters<typeof shell>[5]
+/** Walls of level boards round a rectangle. */
+function boarded(k: Kit, s: Site, u: Vec2, v: Vec2, bands: Bands, faces: Faces, tint = '#7f8280') {
+  const lined: Faces = {}
+  for (const name of ['front', 'right', 'back', 'left'] as const) {
+    const one = faces[name]
+    if (one)
+      lined[name] = {
+        ...one,
+        paint: (w) => {
+          laps(k, w, one, tint)
+          one.paint?.(w)
+        },
+      }
+  }
+  shell(k, s, u, v, bands, lined)
+}
 /** Dark trim along the head of a boarded box, and its roof. */
 function cap(k: Kit, u: Vec2, v: Vec2) {
   lid(k, u, v, top + 0.02, deck, edge)
@@ -143,10 +160,10 @@ export function northHouse(k: Kit, s: Site) {
     at([b[0] - 0.02, deep + over], 4.35)
   )
   const u: Vec2 = [b[1], wide - 0.06]
-  shell(k, s, u, [back, deep], boxes, {
+  boarded(k, s, u, [back, deep], boxes, {
     front: { tops: top, base: high - 0.15, items: [slot(0.5, 0.7, 2.8, 4.7), slot(3.15, 1.25, 3.4, 4.65, 2)] },
     right: { tops: top, base: high - 0.15, paint: () => downpipe(k, 0.35, high, top - 0.45, 0.08) },
-    back: { tops: top, base: high - 0.02, items: [slot(1.4, 1.5, 3.4, 4.7, 2), slot(3.6, 0.8, 3.4, 4.7)] },
+    back: { tops: top, base: high, items: [slot(1.4, 1.5, 3.4, 4.7, 2), slot(3.6, 0.8, 3.4, 4.7)] },
   })
   k.box(u[1] + 0.09, top - 0.36, -back - 0.35, 0.16, 0.22, 0.2, '#4b4e50')
   cap(k, u, [back, deep])
@@ -164,20 +181,17 @@ export function southHouse(k: Kit, s: Site) {
   })
   lid(k, [0, wide], [0, back + 0.1], high + 0.02, deck, '#e2e1da')
   lid(k, [0, gap.to], [back, gap.back + 0.1], high + 0.02, deck)
-  side(k, s, P([0, gap.back]), P([gap.to, gap.back]), {
-    tops: top - 0.25,
-    base: high - 0.1,
-    bands: boxes,
-    items: [slot(0.9, 0.7, 2.85, 4.7)],
+  boarded(k, s, [0, gap.to], [gap.back, deep], boxes, {
+    front: { tops: top - 0.25, base: high - 0.1, items: [slot(0.9, 0.7, 2.85, 4.7)] },
+    back: { tops: top - 0.25, base: high - 0.02 },
   })
-  side(k, s, P([gap.to, deep]), P([0, deep]), { tops: top - 0.25, base: high - 0.02, bands: boxes })
   lid(k, [0, gap.to], [gap.back, deep], top - 0.23, deck, edge)
   const u: Vec2 = [gap.to, wide]
-  shell(k, s, u, [back, deep], boxes, {
+  boarded(k, s, u, [back, deep], boxes, {
     left: { tops: top, base: high - 0.1, items: [slot(deep - back - 1.1, 0.62, 2.85, 4.7)] },
     front: { tops: top, base: high - 0.15, items: [slot(0.7, 0.7, 2.8, 4.75), slot(5.7, 0.7, 2.8, 4.75)] },
-    right: { tops: top, base: high - 0.02, paint: () => downpipe(k, 0.4, 0.1, top - 0.45, 0.08) },
-    back: { tops: top, base: high - 0.02, items: [slot(1.6, 1.5, 3.4, 4.7, 2), slot(4.9, 1.5, 3.4, 4.7, 2)] },
+    right: { tops: top, base: high, paint: () => downpipe(k, 0.4, 0.1, top - 0.45, 0.08) },
+    back: { tops: top, base: high, items: [slot(1.6, 1.5, 3.4, 4.7, 2), slot(4.9, 1.5, 3.4, 4.7, 2)] },
   })
   k.box(wide + 0.09, top - 0.36, -back - 0.4, 0.16, 0.22, 0.2, '#4b4e50')
   cap(k, u, [back, deep])
@@ -226,20 +240,18 @@ export function carport(k: Kit, s: Site) {
     pitch = (peak - h) / ((b - f) / 2),
     out = 0.22,
     slates = coat('slate:#5e6468'),
-    boards: Bands = [[99, coat('board:#d2cfc3')]],
+    boards: Bands = [[99, coat('render:#bcb9ac')]],
+    lap = '#8f8c80',
     dark = 'board:#4b443b'
   const gable: Vec2[] = [
     [0, h],
     [m - f, peak],
     [b - f, h],
   ]
-  shell(k, s, [l, r], [f, b], boards, {
-    front: { tops: h },
-    back: { tops: h },
-    left: { tops: gable },
-  })
+  boarded(k, s, [l, r], [f, b], boards, { front: { tops: h }, back: { tops: h }, left: { tops: gable } }, lap)
   // Gable over the open end between two boarded piers.
-  side(k, s, P([r, f]), P([r, b]), { tops: gable, base: h - 0.05, bands: boards }, () => {
+  side(k, s, P([r, f]), P([r, b]), { tops: gable, base: h - 0.05, bands: boards }, (w) => {
+    laps(k, w, { tops: gable, base: h }, lap)
     k.box((b - f) / 2, h - 0.08, 0.02, b - f, 0.2, 0.1, '#bdbaae')
     verge(
       k,
@@ -252,7 +264,7 @@ export function carport(k: Kit, s: Site) {
       { z: 0.16, high: 0.16, deep: 0.05 }
     )
   })
-  for (const w of [f + 0.24, b - 0.24]) k.box(r - 0.1, h / 2, -w, 0.24, h, 0.48, 'board:#d2cfc3')
+  for (const w of [f + 0.24, b - 0.24]) k.box(r - 0.1, h / 2, -w, 0.24, h, 0.45, '#b4b1a4')
   // Dark boards inside, and the ceiling under the slates.
   k.box((l + r) / 2, h / 2, -f - 0.07, r - l - 0.2, h, 0.05, dark)
   k.box((l + r) / 2, h / 2, -b + 0.07, r - l - 0.2, h, 0.05, dark)
@@ -282,11 +294,15 @@ export function carport(k: Kit, s: Site) {
   )
   k.rod(l - e, peak + 0.03, -m, r + e, peak + 0.03, -m, 0.08, '#54595c', 6)
   const [sf, sb] = [f + 0.4, b - 1.2]
-  shell(k, s, [store, l], [sf, sb], boards, {
-    front: { tops: 2.1 },
-    left: { tops: 2.1 },
-    back: { tops: 2.1 },
-  })
+  boarded(
+    k,
+    s,
+    [store, l],
+    [sf, sb],
+    boards,
+    { front: { tops: 2.1 }, left: { tops: 2.1 }, back: { tops: 2.1 } },
+    lap
+  )
   lid(k, [store, l], [sf, sb], 2.13, '#6d7174', '#bdbaae')
   // Pale picket gate in the front of the store.
   for (let i = 0; i < 9; i++) k.box(l - 1.35 + i * 0.13, 0.95, -sf + 0.04, 0.085, 1.65, 0.025, '#dedbd0')
@@ -303,12 +319,10 @@ export function carport(k: Kit, s: Site) {
     0.01,
     'asphalt:#77777a'
   )
-  for (const [x, z, tint] of [
-    [r + 0.55, -b + 0.7, '#2f4a7c'],
-    [r + 1.2, -b + 0.7, '#2f3336'],
-    [r + 1.85, -b + 0.7, '#3d6b48'],
-  ] as const) {
+  plan.bins.u.forEach((x, i) => {
+    const tint = ['#2f4a7c', '#2c4470', '#3d6b48'][i],
+      z = -plan.bins.v
     k.box(x, 0.56, z, 0.54, 0.98, 0.62, tint)
     k.box(x, 1.08, z + 0.02, 0.58, 0.08, 0.7, dim(tint, 0.85))
-  }
+  })
 }

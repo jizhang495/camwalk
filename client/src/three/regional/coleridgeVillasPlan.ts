@@ -116,7 +116,14 @@ export const corner = {
 }
 
 /** Lavatories on the recreation ground. */
-export const lavatories = { id: 'w170463282', edge: 0, wide: 10.46, deep: 7.65 }
+export const lavatories = {
+  id: 'w170463282',
+  edge: 0,
+  wide: 10.46,
+  deep: 7.65,
+  /** Recess before the doors in the south gable. */
+  entry: { v: [2.75, 4.9] as Vec2, deep: 0.9 },
+}
 
 /** 169. A low room under the long roof stands forward at the north end, then the gable. */
 export const sweptHouse = {
@@ -162,6 +169,8 @@ export const modern = {
   /** Shared gate, standing open. */
   gate: [2.7, 3.75] as Vec2,
   carport: { u: [-13, -7.4] as Vec2, v: [-2.6, 2.8] as Vec2, store: -15.6, high: 2.25 },
+  /** Three wheeled bins beside the open end of the garage. */
+  bins: { u: [-6.85, -6.2, -5.55], v: 2.1 },
 }
 
 /** Ashbury Terrace, in the frame of its longest front to the drive. Blocks as u from, to and v from, to. */
@@ -297,6 +306,27 @@ for (const [name, house] of Object.entries(twins)) {
   }
 }
 {
+  const at = frameOf(lavatories)
+  if (at) {
+    const { wide, deep, entry } = lavatories
+    open(
+      lavatories.id,
+      (
+        [
+          [0, 0],
+          [wide, 0],
+          [wide, deep],
+          [0, deep],
+          [0, entry.v[1]],
+          [entry.deep, entry.v[1]],
+          [entry.deep, entry.v[0]],
+          [0, entry.v[0]],
+        ] as Vec2[]
+      ).map((p) => at(...p))
+    )
+  }
+}
+{
   const at = frameOf(sweptHouse)
   if (at) {
     const { wide, low, gable, front, deep, wall } = sweptHouse
@@ -347,7 +377,8 @@ for (const [name, house] of Object.entries(twins)) {
         ] as Vec2[]
       ).map((p) => at(...p))
     )
-    const { u, v, store, high } = carport
+    const { u, v, store, high } = carport,
+      { bins } = modern
     solids.push(
       ...line(at, 'coleridge-203-fence', [fence.from, gate[0]], fence.line, 0.12, fence.high),
       ...line(at, 'coleridge-203-more', [gate[1], wide], fence.line, 0.12, fence.high),
@@ -364,6 +395,7 @@ for (const [name, house] of Object.entries(twins)) {
       ...solidLine('coleridge-carport-back', [at(u[1], v[1]), at(u[0], v[1])], 0.14, high),
       ...solidLine('coleridge-carport-front', [at(u[1], v[0]), at(u[0], v[0])], 0.14, high),
       ...solidLine('coleridge-carport-end', [at(u[0], v[0]), at(u[0], v[1])], 0.14, high),
+      box(at, 'coleridge-bins', [bins.u[0] - 0.29, bins.u[2] + 0.29], [bins.v - 0.35, bins.v + 0.33], 1.1),
       box(at, 'coleridge-carport-store', [store, u[0]], [v[0] + 0.4, v[1] - 1.2], 2.1)
     )
   }

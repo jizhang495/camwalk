@@ -200,7 +200,7 @@ function gable(k: Kit, s: Site, c: number, t: 1 | -1) {
 
 function middleHomes(k: Kit, s: Site) {
   const items: Item[] = [-1, 1].flatMap((t): Item[] => [
-    leaf(mid + t * 4.9, 0.92, 2.12, '#e4e6e2'),
+    leaf(mid + t * 4.9, 0.92, 2.12, '#e4e6e2', { lights: 1, light: 0.52 }),
     pane(mid + t * 7, 0.95, 1.02, 2.12, { parts: 1, transom: 0.7, sill: white }),
   ])
   side(k, s, P([0, 0]), P([wide, 0]), { tops: eaves, bands, items }, () => {

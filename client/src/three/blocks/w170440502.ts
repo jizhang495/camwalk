@@ -15,11 +15,11 @@ import type { BuildingDetail } from './types'
 // Ridge and eaves come from the height survey of 2019. Trees hide the south end of the front, so
 // its windows are estimates, like the back and the south side.
 const { wide, low: room, gable, front, deep, wall } = plan,
-  brick = coat('brick:#96614a'),
+  brick = coat('brick:#8c624e'),
   head = coat('brick:#83503c'),
-  tiles = coat('plain:#66503f'),
+  tiles = coat('plain:#625549'),
   white = '#efeee8',
-  crest = '#5f4a3c',
+  crest = '#5d5046',
   dark = '#33322f'
 const bands: Bands = [[99, brick]]
 const eaves = 5.6,
@@ -62,12 +62,12 @@ function walls(k: Kit, s: Site) {
       ],
       bands,
       items: [
-        pane(gm - room, 1.75, 4, 5.4, { ...win, parts: 3 }),
+        pane(gm - room, 1.75, 4, 5.4, { ...win, transom: undefined, parts: 3 }),
         leaf(1.65, 0.86, 2.1, '#dda71f', { lights: 1, frame: white }),
       ],
     },
     () => {
-      flatHood(k, 0.95, 2.35, 2.32, 0.65, white)
+      flatHood(k, 0.95, 2.35, 2.32, 0.65, '#8d7048')
       verge(
         k,
         [

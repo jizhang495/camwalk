@@ -12,8 +12,8 @@ import type { BuildingDetail } from './types'
 // The picture shows the south gable and a green door in the east wall behind the trees. Eaves and
 // ridge come from the height survey of 2019. All other openings are estimates, and no sign is shown
 // because none can be read.
-const { wide, deep } = plan,
-  brick = coat('brick:#96583f'),
+const { wide, deep, entry } = plan,
+  brick = coat('brick:#8c5c4a'),
   soldier = coat('brick:#7f4936'),
   tiles = coat('plain:#7a5b49'),
   white = '#e9e7df',
@@ -53,12 +53,12 @@ export default {
           tops: gable,
           items: [
             {
-              from: 2.75,
-              to: 4.9,
+              from: entry.v[0],
+              to: entry.v[1],
               top: 2.35,
-              deep: 0.9,
+              deep: entry.deep,
               paint: (kit, o) => {
-                sheet(kit, 2.75, 4.9, o.low, 2.35, -0.9, '#4a3a32')
+                sheet(kit, ...entry.v, o.low, 2.35, -entry.deep, '#4a3a32')
                 for (const x of [3.3, 4.35]) {
                   kit.box(x, (o.low + 2.1) / 2, -0.86, 0.86, 2.1 - o.low, 0.05, green)
                   kit.box(x, 1, -0.82, 0.05, 0.16, 0.05, '#b9bab4')

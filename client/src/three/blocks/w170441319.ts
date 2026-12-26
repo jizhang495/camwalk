@@ -29,10 +29,10 @@ import type { BuildingDetail } from './types'
 // all by John Sutton, CC BY-SA 2.0. Eaves and ridge come from the height survey of 2019. No picture
 // shows the front to Coleridge Road or the south side, so both are estimates.
 const { wide, deep, bay, garage, fence, end, tree } = plan,
-  brick = coat('brick:#98614a'),
+  brick = coat('brick:#876150'),
   head = coat('brick:#7d4c3a'),
-  tiles = coat('plain:#4e4139'),
-  hung = coat('tile:#6d5141'),
+  tiles = coat('plain:#48413c'),
+  hung = coat('tile:#7d6a58'),
   clad = coat('zinc:#4d5a60'),
   render = coat('render:#dcdcd4'),
   white = '#f0efe9',
@@ -215,7 +215,7 @@ function dormer(k: Kit, s: Site) {
       items: [pane(c, 1.8, 6.85, 7.92, { parts: 3, frame: white, sill: white })],
     },
     () => {
-      const glass = '#8da0aa',
+      const glass = '#7f939e',
         rise = (dorm.apex - dorm.eaves) / c
       const roof = (x: number) => dorm.apex - Math.abs(x - c) * rise - 0.2
       for (const t of [-1, 1]) {
@@ -322,6 +322,7 @@ export default {
           ],
           paint: tiles,
           eaves: dorm.eaves,
+          loose: true,
         },
       ])
       ridge(k, at([mid, -0.14], top), at([mid, deep + 0.14], top), crest)
@@ -369,8 +370,8 @@ export default {
     })
     const map = frameOf(plan)
     if (k.scope !== 'building' && map) {
-      boards(k, [map(fence.u[0], fence.line), map(fence.u[1], fence.line)], fence.high, '#b08c5c', '#8f7550')
-      boards(k, [map(end.u[0], fence.line), map(end.u[1], fence.line)], end.high, '#b08c5c', '#8f7550')
+      boards(k, [map(fence.u[0], fence.line), map(fence.u[1], fence.line)], fence.high, '#a08b6a', '#8d7a5c')
+      boards(k, [map(end.u[0], fence.line), map(end.u[1], fence.line)], end.high, '#a08b6a', '#8d7a5c')
       broadTree(k, {
         at: map(...tree.at),
         girth: tree.girth,

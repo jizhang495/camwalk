@@ -14,7 +14,7 @@ import type { BuildingDetail } from './types'
 //   https://www.geograph.org.uk/photo/6042063 (John Sutton, 2 February 2019, CC BY-SA 2.0)
 // It stands only in the background of that picture. The blocks, ridges and eaves come from the
 // height survey of 2019. The place of every door and window is an estimate, and so is the west side.
-const brick = coat('brick:#a35f47'),
+const brick = coat('brick:#95604e'),
   head = coat('brick:#8a4c39'),
   slates = coat('slate:#5b6166'),
   clad = coat('zinc:#7c8386'),
@@ -206,7 +206,7 @@ export default {
       shell(k, s, link.u, link.v, grey, {
         front: { tops: 5.7, items: [pane(1.05, 1.1, 3.3, 4.7, { frame, sill: lead }), door(1.05, '#5b4a3e')] },
         back: { tops: 5.7, items: [pane(1.05, 1.1, 3.3, 4.7, { frame, sill: lead })] },
-        left: { tops: 5.7, base: 4 },
+        left: { tops: 5.7 },
         right: { tops: 5.7, base: 4 },
       })
       lid(k, link.u, link.v, 5.73, '#70757a', lead)

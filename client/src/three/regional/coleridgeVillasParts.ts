@@ -20,6 +20,8 @@ export type Body = {
   slopes: Slope[]
   paint: Coat
   eaves: number
+  /** Lies over the other roofs and leaves them whole, for a dormer whose roof hangs past its walls. */
+  loose?: boolean
 }
 const height = ([a, b, c]: Slope, [u, v]: Vec2) => a * u + b * v + c
 export const roofTop = ({ slopes }: Pick<Body, 'slopes'>, p: Vec2) =>
@@ -52,7 +54,7 @@ export function roofs(k: Kit, s: Site, bodies: Body[]) {
         ),
       ]
       bodies.forEach((other, j) => {
-        if (j === i) return
+        if (j === i || other.loose) return
         // An equal height goes to the first body.
         const tie = j < i ? 1e-4 : -1e-4
         const [L, R, F, B] = [...other.u, ...other.v]
@@ -131,7 +133,8 @@ export const leaf = (
     lights: slits = 2,
     deep = 0.12,
     side = 0,
-  }: { frame?: string; lights?: number; deep?: number; side?: number } = {}
+    light = 0.1,
+  }: { frame?: string; lights?: number; deep?: number; side?: number; light?: number } = {}
 ): Item => ({
   from: mid - w / 2,
   to: mid + w / 2,
@@ -146,7 +149,7 @@ export const leaf = (
       wide = w - s,
       c = x - (Math.sign(side) * s) / 2
     for (const t of [-1, 1])
-      k.box(x + t * (w / 2 - f / 2), (low + top) / 2, z + 0.045, f, top - low, 0.09, frame)
+      k.box(x + t * (w / 2 - f / 2 - 0.004), (low + top) / 2, z + 0.045, f, top - low, 0.09, frame)
     k.box(x, top - f / 2, z + 0.045, w - 2 * f, f, 0.09, frame)
     if (s) {
       const g = x + (Math.sign(side) * (w - s)) / 2
@@ -161,11 +164,11 @@ export const leaf = (
         [0.14, 0.42],
       ]) {
         const g = c + (i - (slits - 1) / 2) * 0.2
-        sheet(k, g - 0.05, g + 0.05, low + h * a, low + h * b, z + 0.046, '#2c353c')
+        sheet(k, g - light / 2, g + light / 2, low + h * a, low + h * b, z + 0.046, '#2c353c')
       }
     k.box(c, low + 1, z + 0.05, 0.26, 0.04, 0.02, '#c9c7bf')
     k.box(c + wide * 0.36, low + 1.02, z + 0.06, 0.03, 0.14, 0.05, '#b9b7af')
-    k.box(x, low - 0.07, 0.03 - deep / 2, w + 0.1, 0.14, deep + 0.18, '#a9a69c')
+    k.box(x, low - 0.06, 0.03 - deep / 2, w + 0.1, 0.14, deep + 0.18, '#a9a69c')
   },
 })
 /** Panelled metal door of a garage. */
@@ -204,6 +207,7 @@ export type BayLook = {
   parts: number
   /** Small panes above this share of each window. */
   bars?: number
+  glass?: string
   cornice: string
   top: number
 }
@@ -215,7 +219,7 @@ export function cantedBay(k: Kit, s: Site, { x, half, front, out }: Bay, look: B
     [x + front, -out],
     [x + half, 0],
   ]
-  const { floors, coat, frame, parts, bars, cornice, top } = look
+  const { floors, coat, frame, parts, bars, glass, cornice, top } = look
   for (let i = 1; i < ring.length; i++) {
     const [p, q] = [P(ring[i - 1]), P(ring[i])]
     const light = i === 2 ? 1 : 0.94
@@ -225,7 +229,7 @@ export function cantedBay(k: Kit, s: Site, { x, half, front, out }: Bay, look: B
         panel(k, 0, w, from, low, 0, shaded(coat, light))
         const o = opening(w / 2, w - 0.05, low, high, 0.035)
         const n = i === 2 ? parts : 1
-        lights(k, o, { frame, parts: n, transom: bars ? low + (high - low) * bars : undefined })
+        lights(k, o, { frame, parts: n, transom: bars ? low + (high - low) * bars : undefined, glass })
         if (bars) {
           const y0 = low + (high - low) * bars,
             each = (o.w - 0.12) / n
@@ -266,10 +270,12 @@ export function skin(k: Kit, s: Site, paint: Coat, eaves: number, line: Vec2[], 
 export function verge(k: Kit, line: Vec2[], tint: string, { z = 0.05, high = 0.09, deep = 0.12 } = {}) {
   for (let i = 1; i < line.length; i++) {
     const [a, b] = [line[i - 1], line[i]],
-      turn = Math.atan2(b[1] - a[1], b[0] - a[0])
+      turn = Math.atan2(b[1] - a[1], b[0] - a[0]),
+      // Just under the tiles, which would flicker in one plane with it.
+      drop = high / 2 + 0.012
     k.box(
-      (a[0] + b[0]) / 2 + (Math.sin(turn) * high) / 2,
-      (a[1] + b[1]) / 2 - (Math.cos(turn) * high) / 2,
+      (a[0] + b[0]) / 2 + Math.sin(turn) * drop,
+      (a[1] + b[1]) / 2 - Math.cos(turn) * drop,
       z,
       Math.hypot(b[0] - a[0], b[1] - a[1]) + 0.02,
       high,
@@ -336,8 +342,8 @@ export function boards(k: Kit, line: Vec2[], high: number, tint: string, post = 
 export function wovenPanels(k: Kit, line: Vec2[], high: number, tint = '#8f8878') {
   along(k, line, 1.92, (w, i, last) => {
     for (const x of last ? [-w / 2, w / 2] : [-w / 2])
-      k.box(x, high / 2 + 0.02, 0, 0.12, high + 0.2, 0.12, 'stone:#aaa69a')
-    k.box(0, 0.1, 0, w - 0.1, 0.32, 0.05, 'stone:#a39f93')
+      k.box(x, high / 2 + 0.02, 0, 0.12, high + 0.2, 0.12, '#aba79b')
+    k.box(0, 0.1, 0, w - 0.1, 0.32, 0.05, '#a09c90')
     const n = 9,
       from = 0.25,
       h = (high - from) / n
@@ -420,4 +426,36 @@ export function shell(
   draw(right, [r, f], [r, b])
   draw(back, [r, b], [l, b])
   draw(left, [l, b], [l, f])
+}
+
+/** Shadow lines between boards laid level on a wall, broken at its openings. */
+export function laps(k: Kit, w: number, { tops, items = [], base = 0.1 }: Face, tint: string, step = 0.19) {
+  const line: Vec2[] =
+    typeof tops === 'number'
+      ? [
+          [0, tops],
+          [w, tops],
+        ]
+      : tops
+  const top = Math.max(...line.map(([, y]) => y))
+  for (let y = base + step; y < top - 0.08; y += step) {
+    // The wall is convex, so each line has one left and one right end.
+    let [l, r] = [Infinity, -Infinity]
+    line.forEach(([x, h], i) => {
+      if (h >= y) [l, r] = [Math.min(l, x), Math.max(r, x)]
+      const [a, b] = line[i + 1] ?? [x, h]
+      if ((h - y) * (b - y) < 0) {
+        const cut = x + ((a - x) * (y - h)) / (b - h)
+        ;[l, r] = [Math.min(l, cut), Math.max(r, cut)]
+      }
+    })
+    const holes = items
+      .filter(({ low = 0, top: head }) => y > low - 0.08 && y < head + 0.03)
+      .map(({ from, to }): Vec2 => [from - 0.08, to + 0.08])
+      .sort((a, b) => a[0] - b[0])
+    for (const [a, b] of [...holes, [r, r] as Vec2]) {
+      if (a - l > 0.05) sheet(k, l, Math.min(a, r), y - 0.009, y + 0.009, 0.005, tint)
+      l = Math.max(l, b)
+    }
+  }
 }

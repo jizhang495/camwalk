@@ -38,10 +38,10 @@ export default {
           coat: coat('render:#c3c0ae'),
           frame: '#eeeee9',
           parts: 3,
-          bars: 0.66,
+          bars: 0.72,
           cornice: '#e4e4de',
         },
-        stack: { x: 0.35, v: 2.5, long: 0.75, brick: coat('gault:#8a7a5c'), pots: 2 },
+        stack: { x: 0.1, v: 2.5, long: 0.75, brick: coat('gault:#8a7a5c'), pots: 2 },
         door: { side: 'right', paint: '#e4e4de' },
       })
       forecourt(k, 5.1, 7.9, 3.45, 'pavers:#a3978a')

@@ -31,7 +31,7 @@ import type { BuildingDetail } from './types'
 // east side and the inside of the porch are estimates.
 const brick = coat('gault:#c0aa79'),
   red = coat('brick:#9c5540'),
-  tiles = coat('pantile:#874f3b'),
+  tiles = coat('pantile:#82503f'),
   hung = coat('tile:#5c4036'),
   white = '#eeeee9'
 const bands: Bands = [[99, brick]]
@@ -43,10 +43,6 @@ const eaves = 5.65,
   top = eaves + (gable / 2) * hip
 
 function walls(k: Kit, s: Site) {
-  const corners = (w: number) => {
-    quoins(k, 0, 1, 0, eaves - 0.1, red)
-    quoins(k, w, -1, 0, eaves - 0.1, red)
-  }
   side(
     k,
     s,
@@ -94,12 +90,13 @@ function walls(k: Kit, s: Site) {
   shell(k, s, [0, wide], [0, deep], bands, {
     right: {
       tops: eaves,
+      bands: [[99, coat('gault:#cdb88b')]],
       items: [
         pane(5.35, 0.6, 3.75, 5.15, { parts: 1, transom: 0.7 }),
         pane(6.15, 1.15, 1.05, 2.2, { transom: 0.7, head: red }),
       ],
-      paint: (w) => {
-        corners(w)
+      paint: () => {
+        quoins(k, 0, 1, 0, eaves - 0.1, red)
         downpipe(k, 4.95, s.grade(wide + 0.2, -4.95), eaves - 0.2, 0.08)
         k.rod(4.95, 5.45, 0.08, 4.95, 6.3, 0.32, 0.045, '#26282a', 6)
         downpipe(k, 7.5, s.grade(wide + 0.2, -7.5), eaves - 0.2, 0.08)
@@ -114,7 +111,6 @@ function walls(k: Kit, s: Site) {
         pane(3.2, 2.6, 0.12, 2.2, { parts: 4, sill: false, head: red }),
         pane(8.6, 1.5, 0.95, 2.2, { parts: 3, head: red }),
       ],
-      paint: corners,
     },
     left: {
       tops: eaves,
@@ -125,7 +121,7 @@ function walls(k: Kit, s: Site) {
         leaf(2.6, 0.9, 2.1, '#e6e6e0'),
       ],
       paint: (w) => {
-        corners(w)
+        quoins(k, w, -1, 0, eaves - 0.1, red)
         downpipe(k, 7.4, s.grade(-0.2, -1.2), eaves - 0.2, 0.08)
       },
     },
@@ -237,6 +233,7 @@ export default {
         {
           u: [0.25, 3.45],
           v: [0.68, 5.42],
+          loose: true,
           slopes: [[0.302, 0, 6.87]],
           paint: coat('felt:#56585a'),
           eaves: 6.9,
@@ -303,15 +300,16 @@ export default {
       boards(k, plan.tall, plan.tallHigh, '#6d5140')
       broadTree(k, {
         ...plan.beech,
-        h: 7.3,
-        clear: 1.9,
-        r: 3,
+        h: 7.1,
+        clear: 1.7,
+        r: 2.9,
+        tight: 0.95,
         // The scanned leaf is green, so a purple crown needs a mauve tint.
         tints: ['#84436f', '#74395f', '#8e4c6c', '#663452'],
         bark: '#8a8576',
-        limbs: 13,
-        sprays: 74,
-        size: 0.66,
+        limbs: 18,
+        sprays: 78,
+        size: 0.62,
         stems: 2,
       })
     }
