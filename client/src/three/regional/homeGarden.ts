@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { fenceBoards, fenceLight } from '../materials'
 import { coat, dim, sheet } from './homeFinish'
 import type { HomePlan, Item } from './homePlan'
 import { paintPiers, paintTiledPath } from './homeVilla'
@@ -30,13 +31,6 @@ const leafScan: [number, number][][] = [
     [0, 1],
   ],
 ]
-const boards = new Map<string, string[]>()
-function shades(tone: string) {
-  let result = boards.get(tone)
-  if (!result) boards.set(tone, (result = [tone, dim(tone, 0.94), dim(tone, 1.04), dim(tone, 0.82)]))
-  return result
-}
-
 // Front gardens follow the ground. Each piece stands on the solids which
 // navigation takes from the same plan.
 export function paintGarden(k: Kit, plan: HomePlan) {
@@ -129,21 +123,26 @@ export function paintItem(k: Kit, plan: HomePlan, { kind, a, b, thick, height, c
       // Upright boards between posts. No two boards weather quite alike.
       const tone = colour ?? (kind === 'screen' ? timber[(seed + 1) % timber.length] : wood)
       const count = Math.max(2, Math.round(long / 0.17))
-      const step = long / count
-      // A board behind the joints. Without it the lawn shows through them from
-      // one side.
-      sheet(k, -long / 2, long / 2, 0.05, height - 0.04, 0.004, shades(tone)[3])
-      for (let i = 0; i < count; i++) {
-        const [l, r] = [i * step - long / 2, Math.min(long, (i + 1) * step + 0.012) - long / 2]
-        const z = i % 2 ? 0.012 : -0.004
-        const board = shades(tone)[(i * 5 + (i >> 2) + seed) % 3]
-        k.tri([l, 0.04, z], [r, 0.04, z], [r, height - 0.03, z], board)
-        k.tri([l, 0.04, z], [r, height - 0.03, z], [l, height - 0.03, z], board)
+      const finish = 'fence:' + dim(tone, fenceLight)
+      // One side shows every other board, and the other side those between them.
+      for (const back of [0, 1]) {
+        const [l, r, low, top, z] = [-long / 2, long / 2, 0.04, height - 0.03, back ? -0.004 : 0.012]
+        const [s, e] = [0, count].map((i) => ((seed % 6) * 2 + back + i) / fenceBoards)
+        k.tri([l, low, z], [r, low, z], [r, top, z], finish, [
+          [s, 0],
+          [e, 0],
+          [e, 1],
+        ])
+        k.tri([l, low, z], [r, top, z], [l, top, z], finish, [
+          [s, 0],
+          [e, 1],
+          [s, 1],
+        ])
       }
       const posts = Math.max(1, Math.round(long / 1.83))
       for (let i = 0; i <= posts; i++) {
         const x = Math.max(0.045, Math.min(long - 0.045, (i * long) / posts)) - long / 2
-        k.box(x, height / 2, 0, 0.09, height + 0.03, 0.09, shades(tone)[3])
+        k.box(x, height / 2, 0, 0.09, height + 0.03, 0.09, dim(tone, 0.82))
       }
       k.box(0, height - 0.02, 0, long, 0.045, 0.06, tone)
       return
