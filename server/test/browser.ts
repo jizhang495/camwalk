@@ -105,6 +105,26 @@ async function unlockWithKey(page: Page, key: string) {
   await page.locator('.reticle').waitFor({ state: 'detached' })
 }
 
+// Measure the movement frames received by the other player. Keep holding
+// through the landing so a second jump needs a fresh press.
+async function checkJump(observer: Page, press: () => Promise<void>, release?: () => Promise<void>) {
+  const poses = frames.get(observer)!
+  const first = poses.length
+  const peak = () => Math.max(...poses.slice(first).map(aboveGround))
+  try {
+    await press()
+    await waitUntil(() => peak() > 0.18, 'No synchronized jump')
+    await waitUntil(() => aboveGround(poses.at(-1)!) < 0.04, 'The player did not land after jumping')
+    if (release) assert.ok(peak() > 1.05, 'Held jump only reached ' + peak())
+    else assert.ok(peak() < 0.95, 'Tap reached ' + peak())
+  } catch (error) {
+    console.error('Jump trace', { heights: poses.slice(first).map(aboveGround), errors })
+    throw error
+  } finally {
+    await release?.()
+  }
+}
+
 async function walkAndLook(page: Page, observer: Page, key: string, slot: 0 | 1, release: 'Tab' | 'Escape') {
   await page.bringToFront()
   const canvas = page.getByLabel('Cambridge 3D world')
@@ -171,20 +191,12 @@ async function walkAndLook(page: Page, observer: Page, key: string, slot: 0 | 1,
       Math.abs(Math.cos(strafe.yaw - heading)) < 0.1,
     'The other tab should see the avatar face sideways along its path while the view stays independent'
   )
-  await page.keyboard.press('Space')
-  try {
-    await waitUntil(() => poses.some((p) => aboveGround(p) > 0.18), 'No synchronized jump')
-  } catch (error) {
-    console.error('Jump trace', {
-      slot,
-      frames: poses.length,
-      last: poses.at(-1),
-      heights: poses.slice(-12).map(aboveGround),
-      errors,
-    })
-    throw error
-  }
-  await waitUntil(() => aboveGround(poses.at(-1)!) < 0.14, 'The player did not land after jumping')
+  await checkJump(observer, () => page.keyboard.press('Space'))
+  await checkJump(
+    observer,
+    () => page.keyboard.down('Space'),
+    () => page.keyboard.up('Space')
+  )
   if (slot === 0) {
     await page.keyboard.press('h')
     await page.locator('.reticle').waitFor()
@@ -240,7 +252,7 @@ async function walkAndLook(page: Page, observer: Page, key: string, slot: 0 | 1,
   await observer.screenshot({ path: 'test-results/' + key + '-observer.png' })
 }
 
-async function touchZoom(page: Page) {
+async function touchControls(page: Page, observer: Page) {
   await page.bringToFront()
   const session = await page.context().newCDPSession(page)
   const { width, height } = page.viewportSize()!
@@ -256,6 +268,33 @@ async function touchZoom(page: Page) {
     await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: fingers(100) })
     await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
     await waitForZoom(page, 1)
+    const button = page.locator('.tool.jump')
+    await button.waitFor()
+    const box = await button.boundingBox()
+    assert(box)
+    const finger = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+    const down = async () => {
+      await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [finger] })
+    }
+    await checkJump(observer, async () => {
+      await down()
+      await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    })
+    // A thumb can slide beyond the button while held. The next Space
+    // tap also verifies that cancellation released the touch hold.
+    await checkJump(
+      observer,
+      async () => {
+        await down()
+        await session.send('Input.dispatchTouchEvent', {
+          type: 'touchMove',
+          touchPoints: [{ ...finger, x: finger.x - 90 }],
+        })
+      },
+      async () => {
+        await session.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] })
+      }
+    )
   } finally {
     await session.send('Emulation.setTouchEmulationEnabled', { enabled: false })
     await session.detach()
@@ -1354,7 +1393,7 @@ try {
   await a.getByTitle('Friends', { exact: true }).filter({ hasText: '2/6' }).waitFor()
   await a.setViewportSize({ width: 375, height: 667 })
   await walkHelp(a, true)
-  await touchZoom(a)
+  await touchControls(a, b)
   await a.getByTitle('Voice settings').filter({ hasText: 'Team' }).waitFor()
   await a.getByRole('button', { name: '1 online, 1 nearby' }).waitFor()
   await a.setViewportSize(viewport)
