@@ -103,7 +103,7 @@ export default {
     [3, -1, 76.1, 83.5],
     // West end. Birches from the survey at 110, 124, 139 and 182 m on the north side
     // and at 129, 157 and 190 m on the south side. The one at 166 m stands in the
-    // view of 2019, and the young tree at 153 m in the one of 2025.
+    // view of 2019. The young tree at 153 m stands in places/gisborneFronts.ts.
     [3, 1, 84.8, 86.9],
     [3, 1, 90.8, 94.8],
     [3, 1, 106.7, 114.4, 5.5, 110],
@@ -111,7 +111,7 @@ export default {
     [3, 1, 121, 129, 5.4, 124],
     [3, 1, 130.5, 132.6],
     [3, 1, 134.1, 142.1, 6.2, 139],
-    [3, 1, 148.3, 156.4, 5, 153],
+    [3, 1, 148.3, 156.4],
     [3, 1, 162.3, 171.8, 8.4, 166.3],
     [3, 1, 178.3, 185.9, 7.6, 182],
     [3, 1, 190, 195.5],
@@ -850,7 +850,6 @@ export default {
             drive: 'front',
             paving: 'tarmac',
             bins: false,
-            fences: [['fence', [0.2, -4.6], [3.1, -4.6], 0.75, '#5b4336']],
             add: [{ at: [3.2, 5.3, 7.2, 8.5], wing: [2, 2.6, 'lean'] }],
           },
         ],
@@ -987,8 +986,7 @@ export default {
                 wing: { eaves: 2, ridge: 2.5, wall: 'board:#7d7263', cover: 'felt' },
               },
             ],
-            // The real boards stand 2 to 3 m further out, where the map has the road.
-            fences: [['fence', [5.9, 8.9], [9.75, 21.5], 1.8, '#8d8373']],
+            // The fence towards Gisborne Road stands in places/gisborneFronts.ts.
           },
         ],
       ],

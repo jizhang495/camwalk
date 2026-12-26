@@ -47,7 +47,7 @@ const west = {
   stackWall: 'gault:#ab9e7a',
   gutter: darkGutter,
 } satisfies Omit<HomeRow, 'homes'>
-const red = 'painted:#b04a3c'
+const red = 'painted:#7a4540'
 
 export default {
   tarmac: true,
@@ -60,7 +60,7 @@ export default {
   // heights are estimates.
   verges: [
     // West end. The birches at 16, 22 and 25 m stand in the view of 2009, the large one
-    // at 39 m and the young tree across the road in the one of 2023.
+    // at 39 m in the one of 2023. The young tree across the road is in places/gisborneFronts.ts.
     [0, -1, 7.2, 9.4],
     [0, -1, 12.9, 19.1, 7.8, 16],
     [0, -1, 22.6, 27.7, 7.6],
@@ -68,7 +68,7 @@ export default {
     [0, -1, 49.5, 52.2],
     [0, 1, 6.3, 11.2, 7.4, 8],
     [0, 1, 17.6, 25.6, 7.2, 22],
-    [0, 1, 35.8, 39.8, 5, 38.4],
+    [0, 1, 35.8, 39.8],
     [0, 1, 41.3, 43.7],
     [0, 1, 45.4, 53.4],
     [0, -1, 52.6, 55.5, 8.4],
