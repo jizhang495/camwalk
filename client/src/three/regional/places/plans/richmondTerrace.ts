@@ -53,6 +53,14 @@ export const yardWall: Vec2[] = [
   [79.75, -811],
 ]
 export const yardWallHeight = 1.65
+/** Tar from the pavement to the flank of 28 Park Parade, which the map sets too far back. */
+export const flank: Vec2[] = [
+  terrace.at(96.4, 3.9),
+  [79.75, -811],
+  [86.4, -816.1],
+  [85.6, -817.2],
+  terrace.at(105, 4.5),
+]
 export const alleyHedge: Vec2[] = [
   [23.1, -728.35],
   [25.75, -729.95],

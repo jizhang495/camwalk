@@ -476,10 +476,10 @@ export function garden(k: Kit, g: Garden, h: Pick<House, 'no' | 'hand' | 'kind'>
           px + out * Math.cos(turn),
           tall * v,
           pz + out * Math.sin(turn),
-          0.075,
-          0.06,
-          0.075,
-          j % 3 ? 'foliage:#c79aa8' : 'foliage:#b98fb4'
+          0.062,
+          0.05,
+          0.062,
+          j % 3 ? '#cf9fae' : '#c3a0bd'
         )
       }
     })

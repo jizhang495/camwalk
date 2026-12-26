@@ -1,12 +1,13 @@
 import { bikes as drawBikes, bins as drawBins, column, parked } from '../parkerFurniture'
 import type { Place } from '../placePainters'
-import { hedge } from '../placeParts'
+import { hedge, pave } from '../placeParts'
 import { banded, brickRun, laid, routeSign } from '../richmondLay'
 import {
   alleyHedge,
   bikes,
   bins,
   cars,
+  flank,
   lamps,
   posts,
   sign,
@@ -22,6 +23,7 @@ export default {
     yield
     parked(k, cars.slice(4))
     yield
+    pave(k, flank, 0.004, 'asphalt:#b3a69c')
     brickRun(k, yardWall, yardWallHeight, 'stock:#f0c3ac')
     hedge(k, alleyHedge, 0.85, 0.5, '#55733a')
     drawBikes(k, bikes)
