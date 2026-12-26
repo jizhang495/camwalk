@@ -207,6 +207,8 @@ export type Floor = {
   bare?: boolean
   columns?: number
   rows?: number
+  /** What fills these openings in place of a sash. */
+  draw?: (k: Kit, o: Opening) => void
 }
 export type Home = {
   l: number
@@ -266,7 +268,8 @@ export function house(k: Kit, h: Home, base: number, grade: Grade, own?: (g: num
         return wedge(k, o, 0.16, 0.1)
       }
       const f = h.floors[floor!]
-      sash(k, o, Math.round(o.x * 3 + l), f.columns, f.rows)
+      if (f.draw) f.draw(k, o)
+      else sash(k, o, Math.round(o.x * 3 + l), f.columns, f.rows)
       if (!f.bare) wedge(k, o)
       if (f.guard) sillGuard(k, o, f.guard)
     },
