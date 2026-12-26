@@ -15,7 +15,8 @@ test('The railing of the Fairfax Road allotments is solid and leaves the track o
   const track = region.roads.find((f) => f.id === 'w1442161498')!
   const [a, b] = track.points
   const d = Math.hypot(b[0] - a[0], b[1] - a[1])
-  for (let s = 0; s < 25; s += 0.5) {
+  // From the north kerb. A car stands across the road.
+  for (let s = 3; s < 25; s += 0.5) {
     const at = [a[0] + ((b[0] - a[0]) * s) / d, a[1] + ((b[1] - a[1]) * s) / d] as const
     assert.ok(streetClear(...at, 1.2), 'the track is shut at ' + at)
   }
