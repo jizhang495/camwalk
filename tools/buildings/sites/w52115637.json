@@ -1,0 +1,11 @@
+{
+  "frontages": [
+    {
+      "name": "Fairsford Place, 9 to 12",
+      "address": "9 to 12 Fairsford Place, Cambridge",
+      "source": "https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc",
+      "windows": "The survey of 11 December 2019 gives the same roof as over 6 to 8."
+    }
+  ],
+  "issues": ["Doors, garages, windows, backs and yards are estimates."]
+}
