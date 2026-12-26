@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "South front with the porch",
+      "source": "https://www.geograph.org.uk/photo/5704508",
+      "windows": "Six-over-six sashes in two storeys, four white dormers in gaps of the parapet, and a Tuscan porch before a wide fanlight, 11 November 2017."
+    },
+    {
+      "name": "Porch and wisteria",
+      "source": "https://www.geograph.org.uk/photo/6456387",
+      "windows": "Panelled door between side lights and pilasters, 26 April 2020."
+    }
+  ],
+  "issues": [
+    "The exact spacing of the sashes is an estimate from oblique photographs.",
+    "Both side walls and the rear are estimates.",
+    "The wisteria is shown in leaf.",
+    "Outlines follow the map. Eaves, ridges and flat roofs follow the height survey of 11 December 2019."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -14,6 +14,7 @@ import { boathouseSolids } from './boathousePlan'
 import { castleEndSolids } from './castleEndPlan'
 import { christChurchSolids } from './christChurchPlan'
 import { clarendonSolids } from './clarendonPlan'
+import { causewaySolids } from './causewayPlan'
 import { napierSolids } from './napierPlan'
 import { timberSolids } from './timberWorksPlan'
 import { newParkSolids } from './newParkPlan'
@@ -221,6 +222,7 @@ export const regionalWalls = [
   ...rossSolids,
   ...christChurchSolids,
   ...thodayCourtSolids,
+  ...causewaySolids,
   ...napierSolids,
   ...newParkSolids,
   ...romseyShopSolids,
