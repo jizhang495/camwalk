@@ -232,6 +232,7 @@ export default {
             {
               ...beside(6, 1.5),
               wall: 'painted:#efeeea',
+              lintel: 'painted:#efeeea',
               glazing: 'plain',
               frame: '#e4e3de',
               porch: 'canopy',
@@ -247,6 +248,7 @@ export default {
             {
               ...beside(6.4, 1.8, 'full'),
               wall: 'painted:#e9e6df',
+              lintel: 'painted:#e9e6df',
               loft: ['box', 'light'],
               roofLights: [0.65],
               dormerWall: 'tile:#6d5147',
@@ -381,6 +383,7 @@ export default {
               ...beside(6.2, 1.9),
               ...single,
               wall: 'painted:#ebe6dc',
+              lintel: 'painted:#ebe6dc',
               cover: 'pantile:#6b4a3f',
               loft: ['lights'],
               roofLights: [0.16, 0.8],
@@ -391,7 +394,14 @@ export default {
           [
             'w430376385',
             'L',
-            { wall: 'painted:#efeee9', garden: 'wall', drive: 'front', divider: 'fence', paint: '#35506b' },
+            {
+              wall: 'painted:#efeee9',
+              lintel: 'painted:#efeee9',
+              garden: 'wall',
+              drive: 'front',
+              divider: 'fence',
+              paint: '#35506b',
+            },
           ],
           ['w430376390', 'R', { ...behind('hedge', 1), paint: '#6d2a26', doorStyle: 'fan' }],
         ],
