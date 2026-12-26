@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import type { Vec2 } from '../../client/src/geo'
+import { region } from '../../client/src/geo/region'
+import { footWidth, roadSection } from '../../client/src/three/regional/roadSection'
+import { streetClear } from '../../client/src/three/streetPlan'
+
+// West-facing walls, sampled independently of the walking outline. The
+// front of each canted bay projects about 0.8 m beyond the brickwork.
+test('Brookside forecourts end at the wall or the projecting bay', () => {
+  const faces: Vec2[] = [
+    // Nos 5 and 6, then the terrace from 17 down to 8 and the corner at 18–19.
+    [371.105, 928.444],
+    [368.999, 912.981],
+    [361.056, 811.187],
+    [362.625, 826.456],
+    [363.51, 835.061],
+    [364.338, 843.119],
+    [364.977, 849.336],
+    [365.626, 855.653],
+    [366.327, 862.467],
+    [367.027, 869.281],
+    [367.728, 876.095],
+    [368.428, 882.909],
+    [360.619, 808.224],
+    [358.877, 795.755],
+    // Projecting centres at 6, 12, 14, 16 and the corner house.
+    [368.633, 918.245],
+    [365.006, 857.928],
+    [363.742, 845.14],
+    [361.548, 823.803],
+    [358.359, 798.19],
+  ]
+  for (const [x, z] of faces) {
+    assert.ok(streetClear(x - 0.36, z, 0.31), 'Stopped short of the facade at ' + [x, z])
+    assert.ok(!streetClear(x + 0.05, z, 0.02), 'Inside the facade at ' + [x, z])
+  }
+  // The short south-facing return of No. 8, before the steps of No. 7.
+  assert.ok(!streetClear(371.32, 887.005, 0.02))
+  assert.ok(streetClear(371.32, 887.21, 0.06))
+})
+
+test('Brookside keeps the pavement past the steps and both bridge decks clear', () => {
+  for (const id of ['w148699120', 'w4040785', 'w23799054', 'w23799056']) {
+    const way = region.roads.find((r) => r.id === id)!
+    for (let i = 0; i < way.points.length - 1; i++) {
+      const { point, d, half } = roadSection(way, i)
+      const side = id === 'w148699120' ? 1 : id === 'w4040785' ? -1 : 0
+      for (let s = 0; s <= d; s += 0.25) {
+        const [x, , z] = point(s / d, side * (half + footWidth(way) / 2), 0)
+        if (z < 703 || z > 977) continue
+        assert.ok(streetClear(x, z, 0.36), id + ' at ' + [x, z])
+      }
+    }
+  }
+  for (const [x, z] of [
+    [342.45, 793.5],
+    [342.5, 788.2],
+    [341.5, 899],
+    [341.4, 905.5],
+  ]) {
+    assert.ok(!streetClear(x, z, 0.1), 'Open water at ' + [x, z])
+  }
+})
