@@ -372,15 +372,9 @@ function lowHome(k: Kit, site: Feature, home: Terrace) {
       )
     }
     if (n === low.length - 1) {
-      const start = walls.back - walls.front - 0.3
+      // The whole side, since a crack stays open beside the front of 7.
       const long = s.deep[0]
-      wall(k, s, d, at(0, start), {
-        tops: [
-          [0, y(long) - 0.04],
-          [long - start, y(start) - 0.04],
-        ],
-        bands: side,
-      })
+      wall(k, s, d, [0, 0], { tops: line(long, y, crest, true), bands: side })
     }
     const [l, r] = [-ends[0], w + ends[1]]
     const roof = (x0: number, x1: number, b0: number, b1: number) =>
