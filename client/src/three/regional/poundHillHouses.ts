@@ -1,7 +1,7 @@
 import type { Feature } from '../../geo'
 import type { Kit } from '../kit'
 import { coat } from './homeFinish'
-import { both, crestOf, mews, range, ridges, roofLevel, roofs, slope, type Hole, type P2, type Range, type V3 } from './honeyMews'
+import { both, crestOf, mews, range, ridges, roofLevel, roofs, slope, type Hole, type Mews, type P2, type Range, type V3 } from './honeyMews'
 import { lights, paintedSash } from './laneStage'
 import { pitch, stack } from './magdaleneVillage'
 import { plate } from './bodleyMasonry'
@@ -44,6 +44,11 @@ const head = (k: Kit, h: Hole, tint: string) => {
     uv = c.map(([x, v]): P2 => [v, x])
   k.tri(c[0], c[1], c[2], tint, [uv[0], uv[1], uv[2]])
   k.tri(c[0], c[2], c[3], tint, [uv[0], uv[2], uv[3]])
+}
+/** Garden wall of the house with plain sashes. Not seen, so their places are an estimate. */
+const rear = (s: Mews, a: P2, b: P2, top: number, high: number[], low: number[]) => {
+  const holes: Hole[] = [...high.map((x) => ({ x, y: 3.25, w: 0.9, h: 1.35 })), ...low.map((x) => ({ x, y: 1, w: 1.05, h: 1.35 }))]
+  s.wall({ a, b, top, tint: pale, holes }, () => holes.forEach((h) => sash(s.k, h, 2, 2)))
 }
 const pipe = (k: Kit, x: number, top: number, foot: number) => {
   k.rod(x, top, 0.09, x, foot, 0.09, 0.045, iron, 7)
@@ -92,7 +97,7 @@ export function numberOne(k: Kit, site: Feature) {
         k.box(h.x, h.y - 0.03, 0.02, h.w + 0.1, 0.06, 0.18, ledge)
       }
     })
-    s.wall({ a: p[4], b: p[5], top: 5.55, tint: pale })
+    rear(s, p[4], p[5], 5.55, [1.5, 4.6], [1.5])
     s.wall({ a: p[3], b: p[4], from: 2, top: crown(all, p[3], p[4], eaves), tint: buff })
     // Lean-to with a slate roof before the corner
     const top = 3.15,
@@ -188,7 +193,7 @@ export function numberTwo(k: Kit, site: Feature) {
       rim.slice(1).forEach(([x, y], i) => k.rod(rim[i][0], rim[i][1] - 0.05, 0.05, x, y - 0.05, 0.05, 0.045, crest, 4))
     })
     s.wall({ a: [l, back[0]], b: [l, 0], from: 2, top: line.map(([u, y]): P2 => [8 - u, y]).reverse(), tint: mottled })
-    s.wall({ a: [r, back[0]], b: [l, back[0]], top: back[1], tint: pale })
+    rear(s, [r, back[0]], [l, back[0]], back[1], [2.2, 5.1, 8], [2.2, 8])
     stack(k, 5.05, apex[0], 0.95, 0.72, 7.9, 9.95, pale, { pots: 4, pot: '#b0502f' })
 
     // Low part under the red roof of No. 4, with a window and a boxed bay

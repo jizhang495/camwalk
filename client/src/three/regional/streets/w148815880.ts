@@ -10,7 +10,7 @@ import type { StreetStudy } from '../streetStudies'
 // - Nos. 1 to 4 from the south-east: https://www.geograph.org.uk/photo/6875163 (21 June 2021)
 // - both groups from the north-west: https://www.geograph.org.uk/photo/4434924 (18 April 2015)
 // - from the shop: https://www.geograph.org.uk/photo/5905495 (24 August 2018)
-// Rooflines, ridges and the rooms behind follow the Environment Agency 1 m height survey.
+// Rooflines, ridges and the rear wings on the map follow the Environment Agency 1 m height survey.
 // Most colours of the doors, the divisions between the gardens and all rear walls are
 // estimates. The house numbers run up from the west end.
 const brown = 'gault:#8d8268',
@@ -60,19 +60,19 @@ export default {
       ...terrace,
       levels: [14.8, 17.45],
       homes: [
-        ['w146351834', 'R', { edge: 3, depth: 9.2, paint: '#33506b', garden: 'hedge', outrigger: { two: 3.9, side: 'right', wide: 2.3, eaves: 4.9, ridge: 6.8 } }],
-        ['w146351830', 'L', { edge: 1, depth: 8.6, paint: '#24272b', panes: [3, 2], outrigger: { two: 4.5, side: 'left', wide: 3.8, eaves: 4.9, ridge: 6.8 } }],
-        ['w146351824', 'R', { edge: 3, depth: 8.5, paint: '#2d4a39', outrigger: { two: 4.4, side: 'right', wide: 3.1, roof: 'flat', eaves: 7.9 } }],
-        ['w146351832', 'L', { edge: 1, depth: 8.25, paint: '#55606a', garden: 'hedge', outrigger: { two: 4.4, side: 'left', wide: 4.0, roof: 'flat', eaves: 7.9 } }],
+        ['w146351834', 'R', { edge: 3, depth: 9.2, paint: '#33506b', garden: 'hedge', rear: [4.9, 6.8, 'shed'] }],
+        ['w146351830', 'L', { edge: 1, depth: 8.6, paint: '#24272b', panes: [3, 2], rear: [4.9, 6.8, 'shed'] }],
+        ['w146351824', 'R', { edge: 3, depth: 8.5, paint: '#2d4a39', rear: 7.4 }],
+        ['w146351832', 'L', { edge: 1, depth: 8.25, paint: '#55606a', garden: 'hedge', rear: 7.4 }],
       ],
     },
     {
       ...terrace,
       levels: [15.3, 17.9],
       homes: [
-        ['w146196555', 'R', { edge: 3, depth: 8, paint: '#24272b', garden: 'hedge', outrigger: { two: 3.7, side: 'right', wide: 3.3, eaves: 4.6, ridge: 6.8 } }],
-        ['w146196547', 'L', { edge: 1, depth: 8.8, paint: '#6b2f2c', outrigger: { two: 3.5, side: 'left', wide: 3.6, eaves: 4.6, ridge: 6.8 } }],
-        ['w146196549', 'R', { edge: 3, depth: 8.8, paint: '#33506b', outrigger: { two: 4.7, side: 'right', wide: 2.4, roof: 'flat', eaves: 7.7 } }],
+        ['w146196555', 'R', { edge: 3, depth: 8, paint: '#24272b', garden: 'hedge', rear: [4.8, 6.4, 'shed'] }],
+        ['w146196547', 'L', { edge: 1, depth: 8.8, paint: '#6b2f2c', rear: [4.7, 6.3, 'shed'] }],
+        ['w146196549', 'R', { edge: 3, depth: 8.8, paint: '#33506b', rear: [[2.7, 7.2], [9, 2.9]] }],
       ],
     },
   ],

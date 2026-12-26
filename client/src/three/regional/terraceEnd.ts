@@ -16,7 +16,7 @@ import { stack } from './magdaleneVillage'
 export const brown = coat('gault:#8d8268').tint,
   slates = coat('slate:#6c7076').tint
 const red = coat('brick:#b4705a').tint,
-  terracotta = '#9c4a35',
+  terracotta = '#a8705c',
   stone = 'portland:#d8c9a0',
   shade = 'portland:#b9ab85',
   white = '#eceae2',
@@ -98,11 +98,11 @@ function baySide(k: Kit, w: number, foot: number, net: [number, number]) {
   k.box(x, 2.86, 0.03, w + 0.03, 0.06, 0.1, stone)
   k.box(x, 3.17, 0.012, w, 0.56, 0.03, brown)
   k.box(x, 3.17, 0.03, wide + 0.04, 0.5, 0.03, terracotta)
-  k.box(x, 3.17, 0.046, wide - 0.06, 0.4, 0.012, '#8a3f2d')
+  k.box(x, 3.17, 0.046, wide - 0.06, 0.4, 0.012, '#9c6350')
   // Leaf work round a boss, simplified to low rosettes
-  k.cyl(x, 3.17, 0.056, 0.1, 0.12, 0.02, '#99492f', 8, Math.PI / 2)
-  k.cyl(x, 3.17, 0.068, 0.04, 0.05, 0.02, '#8a3f2d', 8, Math.PI / 2)
-  for (const t of both) for (const u of both) k.cyl(x + t * (wide * 0.5 - 0.12), 3.17 + u * 0.12, 0.054, 0.045, 0.06, 0.015, '#99492f', 6, Math.PI / 2)
+  k.cyl(x, 3.17, 0.056, 0.1, 0.12, 0.02, '#b07a66', 8, Math.PI / 2)
+  k.cyl(x, 3.17, 0.068, 0.04, 0.05, 0.02, '#9c6350', 8, Math.PI / 2)
+  for (const t of both) for (const u of both) k.cyl(x + t * (wide * 0.5 - 0.12), 3.17 + u * 0.12, 0.054, 0.045, 0.06, 0.015, '#b07a66', 6, Math.PI / 2)
   cornice(k, w)
 }
 

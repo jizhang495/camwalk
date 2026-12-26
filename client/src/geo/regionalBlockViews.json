@@ -824,6 +824,7 @@
   {"id":"w145169065","name":"1A Victoria Street","pos":[600.4,-124.4],"view":[603.3,-130.6],"pitch":0.1905,"aliases":[],"connected":true},
   {"id":"w146196548","name":"8 Pound Hill","pos":[-330.94,-837.52],"view":[-323.24,-833.92],"pitch":0.1541,"aliases":[],"connected":true},
   {"id":"w146196551","name":"Eve Waldron Design, 6 Pound Hill","pos":[-320.03,-853.98],"view":[-317.3,-844.85],"pitch":0.0962,"aliases":["6 Pound Hill","Eve Waldron Design"],"connected":true},
+  {"id":"w146196553","name":"8 The Terrace, St Peter's Street","pos":[-303.6,-848.4],"view":[-308.8,-840.6],"pitch":0.1607,"aliases":[],"connected":true},
   {"id":"w146196554","name":"First garage, Honey Hill Mews","pos":[-324.2,-801.6],"view":[-320,-807],"pitch":0.0321,"aliases":[],"connected":true,"partOf":"w146351814"},
   {"id":"w146196556","name":"9 Pound Hill","pos":[-335.87,-828.18],"view":[-328.77,-822.1],"pitch":0.1403,"aliases":[],"connected":true},
   {"id":"w146202984","name":"Garage of 13 St Peter's Street","pos":[-323,-854],"view":[-318.1,-860.4],"pitch":0.0149,"aliases":[],"connected":true},
