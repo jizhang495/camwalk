@@ -72,7 +72,7 @@ export default {
   footway: 1.52,
   posts: [
     [0, -1, 18.5, 'lamp'],
-    [3, 1, 11.6, 'lamp'],
+    [3, 1, 10.3, 'lamp'],
   ],
   homes: [
     // North side of the close, beginning by the short block-paved lane.

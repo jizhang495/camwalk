@@ -61,7 +61,7 @@ export default {
   // The bank is kept clear. The columns are on the house side.
   posts: [
     [2, 1, 9, 'lamp'],
-    [3, 1, 22.5, 'lamp'],
+    [3, 1, 21.1, 'lamp'],
     [6, 1, 8, 'lamp'],
     [8, 1, 10, 'lamp'],
     [10, 1, 16.5, 'lamp'],

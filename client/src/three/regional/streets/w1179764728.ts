@@ -87,11 +87,11 @@ export default {
   footway: 1.78,
   posts: [
     [3, -1, 20.6, 'lamp'],
-    [3, 1, 50.9, 'lamp'],
+    [3, 1, 48.1, 'lamp'],
     [3, -1, 91.8, 'lamp'],
     [6, 1, 28.7, 'lamp'],
     [6, -1, 65.1, 'lamp'],
-    [6, 1, 93.8, 'lamp'],
+    [6, 1, 95.8, 'lamp'],
   ],
   homes: [
     // From the lane by Howes Place eastwards. Entrances remain on the

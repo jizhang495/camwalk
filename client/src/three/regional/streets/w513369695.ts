@@ -13,7 +13,7 @@ export default {
   // Retain the 1.48 m section at the Lynfield Lane turn.
   posts: [
     [2, -1, 18, 'lamp'],
-    [2, 1, 49.8, 'lamp'],
+    [2, 1, 51.1, 'lamp'],
   ],
   homes: [
     {

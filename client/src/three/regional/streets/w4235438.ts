@@ -77,7 +77,7 @@ const flats = {
 export default {
   posts: [
     [0, -1, 45, 'lamp'],
-    [4, -1, 6.6, 'lamp'],
+    [4, -1, 5.2, 'lamp'],
   ],
   homes: [
     // Fifteen houses in one line, ordered left to right from the street.

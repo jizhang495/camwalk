@@ -19,10 +19,10 @@ export default {
     [0, -1, 66.2, 'lamp'],
     [0, 1, 96.2, 'lamp'],
     [1, -1, 22.5, 'lamp'],
-    [1, 1, 54.4, 'pole'],
-    [1, 1, 91.2, 'lamp'],
+    [1, 1, 56.2, 'pole'],
+    [1, 1, 92, 'lamp'],
     [1, -1, 117.4, 'lamp'],
-    [1, 1, 135.4, 'lamp'],
+    [1, 1, 136.4, 'lamp'],
   ],
   homes: [
     // North side, reaching the curve from Hills Road.

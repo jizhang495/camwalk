@@ -38,8 +38,8 @@ export default {
     [0, -1, 62, 'pole'],
     [2, 1, 29, 'lamp'],
     [2, -1, 59, 'pole'],
-    [2, 1, 82, 'lamp'],
-    [2, -1, 114, 'lamp'],
+    [2, 1, 80.6, 'lamp'],
+    [2, -1, 112.6, 'lamp'],
   ],
   homes: [
     // North side. The first pair sits on the bend. The ridge heights agree

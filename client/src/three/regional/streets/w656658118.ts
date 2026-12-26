@@ -17,7 +17,7 @@ export default {
   footway: 1.65,
   posts: [
     [0, 1, 16, 'lamp'],
-    [2, -1, 22.5, 'lamp'],
+    [2, -1, 21.7, 'lamp'],
     [3, 1, 36.3, 'lamp'],
     [6, -1, 22.4, 'lamp'],
   ],

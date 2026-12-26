@@ -20,10 +20,10 @@ export default {
   // to w213140727 and the access between the two pairs at the west end.
   posts: [
     [0, 1, 17, 'lamp'],
-    [0, -1, 47, 'pole'],
-    [0, 1, 68, 'lamp'],
+    [0, -1, 46.3, 'pole'],
+    [0, 1, 64.5, 'lamp'],
     [0, -1, 89, 'lamp'],
-    [1, 1, 16, 'pole'],
+    [1, 1, 17.2, 'pole'],
     [2, 1, 17, 'lamp'],
   ],
   homes: [

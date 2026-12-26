@@ -56,7 +56,7 @@ export default {
     [1, 1, 95, 'lamp'],
     [2, -1, 19, 'lamp'],
     [2, 1, 68, 'lamp'],
-    [3, -1, 23, 'lamp'],
+    [3, -1, 23.8, 'lamp'],
     [4, 1, 27.2, 'lamp'],
   ],
   parking: [

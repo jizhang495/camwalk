@@ -12,7 +12,7 @@ export default {
   posts: [
     [0, 1, 33.7, 'lamp'],
     [0, -1, 54.5, 'lamp'],
-    [1, 1, 10.1, 'lamp'],
+    [1, 1, 9.4, 'lamp'],
   ],
   blocks: [
     [

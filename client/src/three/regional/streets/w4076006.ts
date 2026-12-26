@@ -66,10 +66,10 @@ export default {
   // Leave the south approach to the new centre open at the east end.
   tarmac: true,
   posts: [
-    [8, -1, 32, 'lamp'],
-    [8, 1, 79.5, 'lamp'],
-    [8, -1, 121, 'lamp'],
-    [8, 1, 166, 'lamp'],
+    [8, -1, 33, 'lamp'],
+    [8, 1, 78.5, 'lamp'],
+    [8, -1, 120.4, 'lamp'],
+    [8, 1, 167.6, 'lamp'],
   ],
   homes: [
     // North pavement, west to east. Outer doors and shared stacks.

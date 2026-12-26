@@ -26,7 +26,7 @@ export default {
   posts: [
     [0, 1, 14, 'lamp'],
     [1, 1, 11, 'pole'],
-    [3, 1, 8, 'lamp'],
+    [3, 1, 3.3, 'lamp'],
     [4, 1, 12, 'pole'],
     // The paths to the south run too close to both kerbs for posts.
   ],

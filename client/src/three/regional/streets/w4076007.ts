@@ -74,8 +74,8 @@ export default {
   // clear at the two opposite doglegs and both mouths of the loop.
   tarmac: true,
   posts: [
-    [0, 1, 40, 'lamp'],
-    [5, -1, 39, 'lamp'],
+    [0, 1, 36, 'lamp'],
+    [5, -1, 40, 'lamp'],
   ],
   homes: [
     // The two terraces facing each other between Akeman and Erasmus.
