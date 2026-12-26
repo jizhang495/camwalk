@@ -22,6 +22,9 @@ export default {
     [2095.7, 1550.2, 5.4, 2.2],
     [2107, 1544.3, 5.2, 1.7],
     [2129.7, 1549.4, 5.4, 1.7],
+    // The young cherry between two stakes in front of 7 and 9, in blossom in April 2026:
+    // https://www.geograph.org.uk/photo/8287163
+    [2005.2, 1622.9, 3.9, 1.6, 'Prunus'],
     // South side
     [1989.5, 1635.4, 5.2, 1.6],
     [2017.7, 1625.2, 6.6, 2.4],
@@ -30,6 +33,10 @@ export default {
     [2076.4, 1576.6, 5.3, 1.6],
     [2092.1, 1563.3, 5, 1.5],
     [2115.6, 1553.2, 5, 1.5],
+    // The lime on the lawn between 67 and the flats, higher than the ridges in December 2025. It was
+    // bare then, and the survey of 2019 has lost it. Its place is good to about 2 m, its size is an estimate:
+    // https://www.geograph.org.uk/photo/8215463
+    [2209.8, 1574.8, 15, 8.5, 'Tilia'],
     // Front gardens
     [2135.7, 1564.1, 8.2, 4.6, 'Betula'],
     [2100.6, 1538.6, 3, 1.9, 'Taxus'],

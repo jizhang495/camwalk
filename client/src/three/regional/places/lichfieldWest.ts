@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../../geo'
 import { rigid, terrain, type Kit } from '../../kit'
 import { coat } from '../homeFinish'
+import { stakes } from '../libraryParts'
 import { atHome, hungGable } from '../lichfieldFronts'
 import { garageDoor, hedge, pave, type P3 } from '../placeParts'
 import type { Place } from '../placePainters'
@@ -14,6 +15,7 @@ import { drive, garage, yard } from './plans/lichfieldWest'
 // - The wisteria of 31 over its door and side gate (6911155, July 2021)
 // - The garage beside 4a: an ivy hedge as high as the survey of 2019 over red brick, with a
 //   pale door toward the road (7651506, October 2023)
+// - The stakes of the young cherry before 7 and 9 (8287163, April 2026)
 // - Double yellow lines on the north side before 1 to 3 (7767425 and 7651506)
 const road: Vec2[] = [
   [1957.6, 1633.8],
@@ -22,6 +24,8 @@ const road: Vec2[] = [
   [1982.8, 1633],
   [1998.9, 1629.2],
 ]
+/** Its trunk stands in plans/lichfieldRoadTrees.ts. */
+const cherry: Vec2 = [2005.2, 1622.9]
 const spring = ['#8fae4c', '#a3bd5a', '#7f9f45', '#94ad52']
 
 function wisteria(k: Kit) {
@@ -111,6 +115,7 @@ export default {
   *paint(k) {
     pave(k, drive, 0.004, 'aggregate:#b9ab92')
     noWaiting(k, road, [8, 27], -3.2)
+    stakes(k, ...cherry, 0.35)
     yield
     hungGable(k, 'w172660674', 'tile:#5c443a')
     yield

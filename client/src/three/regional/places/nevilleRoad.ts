@@ -4,6 +4,7 @@ import { closeBoards } from '../closeBoards'
 import { parkedCar } from '../parking'
 import { boardFence, garageDoor, pave, pitched, shrub } from '../placeParts'
 import type { Place } from '../placePainters'
+import { noWaiting } from '../yardParts'
 import { bins, cars, fences, garages, heading, shrubs } from './plans/nevilleRoad'
 
 // What stands between the homes of Neville Road. The street file w3374382.ts has the homes,
@@ -73,8 +74,16 @@ const setts: Vec2[][] = [
   ],
 ]
 
+/** The road from Lichfield Road. */
+const road: Vec2[] = [
+  [2232.2, 1591.5],
+  [2211.7, 1686.8],
+]
+
 export default {
   *paint(k) {
+    // At the west corner of Lichfield Road, up to the bend of the kerb (Geograph 8215463, 20 December 2025)
+    noWaiting(k, road, [8, 15], 2.5)
     for (const outline of setts) pave(k, outline, -0.006, 'setts:#a9aaa8')
     for (const [[x, z], size, tint] of shrubs) shrub(k, x, z, size, tint)
     yield
