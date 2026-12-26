@@ -1,6 +1,6 @@
-import { gableBoards, brickFace, broadGable, column, crest, eaves, onCourt, rect, slates, stairTower, white } from '../regional/winstanleyParts'
+import { gableBoards, brickFace, broadGable, column, crest, eaves, onCourt, rect, slates, slope, stairTower, white } from '../regional/winstanleyParts'
 import { gables, link, south, towers, walls } from '../regional/winstanleyPlan'
-import { facing, slope, soffit } from '../regional/planBlocks'
+import { facing, soffit } from '../regional/planBlocks'
 import type { BuildingDetail } from './types'
 import { southRoof } from './w132630019'
 

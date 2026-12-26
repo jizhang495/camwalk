@@ -1,6 +1,5 @@
 import type { Plane } from '../regional/homePlan'
-import { slope } from '../regional/planBlocks'
-import { brickFace, column, cornerHood, crest, eaves, onCourt, rect, slates, whiteDoor } from '../regional/winstanleyParts'
+import { bandsOf, brickFace, column, cornerHood, crest, eaves, onCourt, rect, slates, slope, whiteDoor } from '../regional/winstanleyParts'
 import { low, store } from '../regional/winstanleyPlan'
 import type { BuildingDetail } from './types'
 
@@ -26,10 +25,12 @@ const house: BuildingDetail = {
   view: [2023.6, 46.6, 2018.4, 41.4, 3.2],
   mass(k, b) {
     onCourt(k, b, 'east', e, (bed) => {
-      brickFace(bed, [near, north], [near, end], { under: e, windows: [...column(1.8, 'T', two), ...column(4.9, 'T', two)] })
+      brickFace(bed, [near, north], [near, end], { under: e,
+        bands: bandsOf(2), windows: [...column(1.8, 'T', two), ...column(4.9, 'T', two)] })
       const doors = [5.35, 9.5]
       brickFace(bed, [near, end], [far, end], {
         under: e,
+        bands: bandsOf(2),
         windows: [...column(1.5, 'T', two), ...column(3.7, 'T', two), ...column(5.35, 'N', [1]), ...column(7.4, 'T', two), ...column(9.4, 'N', [1])],
         doors: doors.map((x) => ({ x, w: 0.95, top: 2.1 })),
         pipes: [6.4],
@@ -42,6 +43,7 @@ const house: BuildingDetail = {
       })
       brickFace(bed, [far, end], [far, north], {
         under: e,
+        bands: bandsOf(2),
         behind: [[0, end - store.north]],
         windows: [...column(1.3, 'S', [1]), ...column(4.9, 'T', two)],
       })

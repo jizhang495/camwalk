@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "Cromwell Newsagents",
+      "source": "https://www.geograph.org.uk/photo/7960360",
+      "windows": "White and yellow letters on blue, glazed front under a dark shutter box and grey parcel lockers at the left corner, on 17 January 2025."
+    },
+    {
+      "name": "Twenty-Nine Architecture",
+      "address": "25 Cromwell Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7960360",
+      "windows": "Dark blue-grey front with two frosted panes and a double door between them, on 17 January 2025. The number 25 stands on the sign."
+    },
+    {
+      "name": "Wardrobe",
+      "source": "https://www.geograph.org.uk/photo/7960360",
+      "windows": "Fancy dress hire. Black script on white over a scalloped blind, a window on each side of the door, on 17 January 2025."
+    },
+    {
+      "name": "Cromwell Takeaway",
+      "source": "https://www.geograph.org.uk/photo/7960360",
+      "windows": "White on red over grey tiles, with a second door at the right end, on 17 January 2025."
+    }
+  ],
+  "issues": [
+    "Only the number 25 can be read. 23, 27 and 29 follow from the order of the row.",
+    "The back is not photographed. Its windows are an estimate, and the flat rooms are cut short of the measured depth to keep the mapped lane open.",
+    "The survey of 11 December 2019 lies about 3.5 m east of the mapped outline. The model keeps the outline.",
+    "The age of the range is unknown."
+  ],
+  "lastVerified": "2026-12-26"
+}

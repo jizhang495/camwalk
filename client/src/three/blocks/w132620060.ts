@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Plane } from '../regional/homePlan'
 import {
+  boxes,
   brick,
   cover,
   eaves,
@@ -42,6 +43,22 @@ const houses: BuildingDetail = {
   view: [2005.7, 225.5, 1997, 222, 2.8],
   mass(k, b) {
     onParade(k, b, [1995.1, 229.7], [1998, 218.3], (bed) => {
+      // Shallow square bay with a tiled lean-to roof.
+      const bay = (x: number) => {
+        const [w, out] = [2.7, 0.55]
+        k.box(x, 0.35, out / 2, w, 1, out, boxes)
+        k.at(x, 0, out + 0.05, 0, () => pane(k, { x: 0, w, low: 0.88, h: 1.35, posts: [0.25, 0.5, 0.75], bar: 0.72 }))
+        for (const s of [-1, 1]) {
+          k.box(x + s * (w / 2 - 0.02), 1.55, out / 2, 0.05, 1.36, out - 0.02, white)
+        }
+        k.box(x, 2.28, out / 2 + 0.05, w + 0.2, 0.1, out + 0.2, white)
+        const lean: Plane = [0, 0.75, 2.88]
+        slope(bed, [[x - w / 2 - 0.14, -out - 0.2], [x + w / 2 + 0.14, -out - 0.2], [x + w / 2 + 0.14, 0], [x - w / 2 - 0.14, 0]], lean, cover)
+        for (const s of [-1, 1]) {
+          const u = x + s * (w / 2 + 0.12)
+          k.tri([u, 2.31, 0], [u, 2.31, out + 0.2], [u, 2.87, 0], white)
+        }
+      }
       wall(bed, [0, 0], [wide, 0], {
         brick,
         under: e,
@@ -63,22 +80,6 @@ const houses: BuildingDetail = {
           eaves(k, 0, w + over)
         },
       })
-      // Shallow square bay with a tiled lean-to roof.
-      const bay = (x: number) => {
-        const [w, out] = [2.7, 0.55]
-        k.box(x, 0.35, out / 2, w, 1, out, 'brick:#8d5b47')
-        k.at(x, 0, out + 0.05, 0, () => pane(k, { x: 0, w, low: 0.88, h: 1.35, posts: [0.25, 0.5, 0.75], bar: 0.72 }))
-        for (const s of [-1, 1]) {
-          k.box(x + s * (w / 2 - 0.02), 1.55, out / 2, 0.05, 1.36, out - 0.02, white)
-        }
-        k.box(x, 2.28, out / 2 + 0.05, w + 0.2, 0.1, out + 0.2, white)
-        const lean: Plane = [0, 0.75, 2.88]
-        slope(bed, [[x - w / 2 - 0.14, -out - 0.2], [x + w / 2 + 0.14, -out - 0.2], [x + w / 2 + 0.14, 0], [x - w / 2 - 0.14, 0]], lean, cover)
-        for (const s of [-1, 1]) {
-          const u = x + s * (w / 2 + 0.12)
-          k.tri([u, 2.31, 0], [u, 2.31, out + 0.2], [u, 2.87, 0], white)
-        }
-      }
       wall(bed, [wide, 0], [wide, deep], {
         brick,
         under: e,

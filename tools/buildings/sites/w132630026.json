@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "Winstanley Court south-west corner",
+      "source": "https://www.rightmove.co.uk/properties/160221818",
+      "windows": "Estate agents' photographs of 2025 and 2026 show yellow brick with red bands, red flat arches and a dark red foot, white two-light casements over pale sills, slate-grey tiles and white boards. The west face has four floors, a broad gable with a white post and tie, and three-light windows with pale keys. The recessed corner has a door under a tiled lean-to.",
+      "address": "Winstanley Court, Cambridge"
+    }
+  ],
+  "issues": [
+    "The windows of the south gable are an estimate.",
+    "The range goes on to the north in w132630016, which is outside this work and stays plain.",
+    "Eaves, ridges, gables and towers come from the Environment Agency survey of 11 December 2019, which lies about 3 m east of the mapped outline. The model keeps the outline."
+  ],
+  "lastVerified": "2026-12-26"
+}

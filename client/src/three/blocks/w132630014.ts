@@ -1,5 +1,4 @@
 import type { Plane } from '../regional/homePlan'
-import { slope } from '../regional/planBlocks'
 import {
   brickFace,
   broadGable,
@@ -10,6 +9,7 @@ import {
   onCourt,
   rect,
   slates,
+  slope,
   whiteDoor,
 } from '../regional/winstanleyParts'
 import { east, gables, link, south, walls } from '../regional/winstanleyPlan'

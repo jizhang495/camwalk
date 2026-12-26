@@ -1,6 +1,5 @@
 import type { Plane } from '../regional/homePlan'
-import { slope } from '../regional/planBlocks'
-import { brickFace, broadGable, column, crest, eaves, onCourt, slates, stairTower } from '../regional/winstanleyParts'
+import { brickFace, broadGable, column, crest, eaves, onCourt, slates, slope, stairTower } from '../regional/winstanleyParts'
 import { east, gables, south, towers, walls } from '../regional/winstanleyPlan'
 import type { BuildingDetail } from './types'
 import { eastRoof, hipDeep } from './w132630014'
@@ -51,8 +50,8 @@ const range: BuildingDetail = {
       const out = 0.35,
         turn = (out * fall) / pitch,
         corner = [near + turn, far - turn]
-      slope(bed, [[near + out, party], [near + out, north], [corner[0], north - out], [mid, top], [mid, party]].reverse() as [number, number][], court, slates)
-      slope(bed, [[far - out, north], [far - out, party], [mid, party], [mid, top], [corner[1], north - out]].reverse() as [number, number][], road, slates)
+      slope(bed, [[near + out, party], [near + out, north], [corner[0], north - out], [mid, top], [mid, party]], court, slates)
+      slope(bed, [[far - out, north], [far - out, party], [mid, party], [mid, top], [corner[1], north - out]], road, slates)
       slope(bed, [[corner[1], north - out], [corner[0], north - out], [mid, top]], hip, slates)
       crest(bed, [mid, top], [mid, party], east.ridge)
       for (const u of corner) crest(bed, [u, north - out], [mid, top], e - fall * out, east.ridge)

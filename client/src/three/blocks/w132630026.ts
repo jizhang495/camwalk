@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { slope, facing, soffit } from '../regional/planBlocks'
+import { facing, soffit } from '../regional/planBlocks'
 import type { Plane } from '../regional/homePlan'
 import {
   brickFace,
@@ -12,6 +12,7 @@ import {
   onCourt,
   rect,
   slates,
+  slope,
   storey,
   white,
   whiteDoor,

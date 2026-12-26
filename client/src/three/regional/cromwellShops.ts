@@ -12,8 +12,10 @@ import { coat, frameOn, onPlan, slope, wall, type Bed, type Plane } from './plan
 // The Environment Agency survey flown on 11 December 2019 gives the depth of 8 m, the eaves, the
 // ridge and the flat rooms behind the shops. It lies about 3.5 m east of the map. No photograph of
 // the back was found, so its windows are an estimate. The age of the range is unknown.
-export const brick = coat('brick:#8d5b47'),
-  cover = 'plain:#66574c',
+export const brick = { ...coat('brick:#7f5546'), scale: coat('brick').scale * 1.25 },
+  cover = 'plain:#4f443b',
+  /** The same brick on boxes, which take no gain. */
+  boxes = 'brick:#b58a78',
   white = '#e9e8e2',
   gutter = 'metal:#26292b'
 export const size = { deep: 8, eaves: 5.9, ridge: 8.5, over: 0.4 }
@@ -57,7 +59,7 @@ export function eaves(k: Kit, a: number, b: number) {
   k.rod(a, y - 0.03, over + 0.05, b, y - 0.03, over + 0.05, 0.055, gutter, 6)
 }
 export function ridge(k: Kit, a: Vec2, b: Vec2, from: number, to = from) {
-  k.rod(a[0], from + 0.01, -a[1], b[0], to + 0.01, -b[1], 0.1, 'brick:#6b5247', 6)
+  k.rod(a[0], from + 0.01, -a[1], b[0], to + 0.01, -b[1], 0.1, 'brick:#7a6358', 6)
 }
 export function roofs(bed: Bed, ringFront: Vec2[], ringRear: Vec2[]) {
   slope(bed, ringFront, front, cover)
@@ -65,7 +67,7 @@ export function roofs(bed: Bed, ringFront: Vec2[], ringRear: Vec2[]) {
 }
 /** Brick stack with an oversailing head. */
 export function stack(k: Kit, u: number, v: number, wide: number, deep: number, foot: number, top: number, pots: number[]) {
-  const red = 'brick:#8d5b47'
+  const red = boxes
   k.box(u, (foot + top) / 2, -v, wide, top - foot, deep, red)
   k.box(u, top - 0.2, -v, wide + 0.1, 0.12, deep + 0.1, red)
   k.box(u, top - 0.05, -v, wide + 0.18, 0.12, deep + 0.18, red)

@@ -113,22 +113,6 @@ const parade: BuildingDetail = {
   mass(k, b) {
     onParade(k, b, [1986.1, 252.2], [1995.1, 229.7], (bed) => {
       const base = k.scope === 'building' ? -0.12 : -0.35
-      // Brick from the sign boards up, on piers between the shops.
-      wall(bed, [0, 0], [wide, 0], {
-        brick,
-        under: e,
-        foot: 2.6,
-        openings: holes(windows),
-        detail: () => {
-          for (const one of windows) pane(k, one)
-          k.box(wide / 2, 1.3 + base / 2, -0.55, wide - 0.04, 2.6 - base, 0.3, '#3b3734')
-          for (const x of [0.03, 6.05, 12.09, 18.13, 24.2]) k.box(x, (2.62 + base) / 2, -0.17, 0.06, 2.62 - base, 0.38, '#8d8f8c')
-          for (const x of [6.05, 18.13]) pipe(k, x, e - 0.2)
-          shops.forEach((shop, i) => shopFront(k, shop, i * 3))
-          trims()
-          eaves(k, -over, wide)
-        },
-      })
       const trims = () => {
         const arial = { font: 'Arial', border: false }
         // 23: white and yellow on blue, the shutter box under it and grey parcel lockers.
@@ -164,6 +148,22 @@ const parade: BuildingDetail = {
         for (const [x, y] of [[5.85, 3.72], [17.95, 3.85], [21, 4.5]]) k.box(x, y, 0.05, 0.22, 0.24, 0.09, '#e3e2dc')
         k.cyl(0.3, 3.85, 0.08, 0.06, 0.05, 0.4, '#c3b23c', 8)
       }
+      // Brick from the sign boards up, on piers between the shops.
+      wall(bed, [0, 0], [wide, 0], {
+        brick,
+        under: e,
+        foot: 2.6,
+        openings: holes(windows),
+        detail: () => {
+          for (const one of windows) pane(k, one)
+          k.box(wide / 2, 1.3 + base / 2, -0.55, wide - 0.04, 2.6 - base, 0.3, '#3b3734')
+          for (const x of [0.03, 6.05, 12.09, 18.13, 24.2]) k.box(x, (2.62 + base) / 2, -0.17, 0.06, 2.62 - base, 0.38, '#8d8f8c')
+          for (const x of [6.05, 18.13]) pipe(k, x, e - 0.2)
+          shops.forEach((shop, i) => shopFront(k, shop, i * 3))
+          trims()
+          eaves(k, -over, wide)
+        },
+      })
       wall(bed, [0, deep], [0, 0], { brick, under: e, detail: (w) => eaves(k, -over, w + over) })
       const back = [2.2, 5, 8.2, 11, 14.3, 17, 20.4, 22.2].map((u): Pane => ({ x: party(deep) - u, w: 1.2, low: 4, h: 1.25, posts: [0.5] }))
       wall(bed, [party(deep), deep], [0, deep], {

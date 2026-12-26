@@ -4,7 +4,7 @@ import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
 import { panel, sheet } from './homeFinish'
 import { wallTop } from './homeRoof'
-import { coat, facing, heightAt, onPlan, piece, rake, slope, soffit, soldiers, wall } from './planBlocks'
+import { coat, facing, heightAt, onPlan, piece, rake, slope as tiled, soffit, soldiers, wall } from './planBlocks'
 import type { Bed, Plane } from './planBlocks'
 import { courtFrame, porchHalf, type Bay } from './winstanleyPlan'
 
@@ -18,12 +18,14 @@ import { courtFrame, porchHalf, type Bay } from './winstanleyPlan'
 // https://www.rightmove.co.uk/properties/88292148 (September 2026: gables, path and railing)
 // No photograph was found of the faces towards Cromwell Road and of the low south-east end.
 // They repeat the west face and are an estimate.
-export const brick = coat('gault:#cda868'),
-  red = coat('brick:#8f3d33')
+// The scan has old, uneven bricks. At a finer size it reads as the smooth ones of the court.
+const fine = (finish: string, by: number) => ({ ...coat(finish), scale: coat(finish).scale * by })
+export const brick = fine('gault:#d0b483', 1.5),
+  red = fine('brick:#864a3f', 1.3)
 export const slates = 'slate:#6f7276',
   white = '#eeede8',
   black = 'metal:#1f2224'
-const stone = 'stone:#aaa292'
+const stone = '#bcb5a5'
 /** Floor to floor, and the sill, height and band of each floor. */
 export const storey = 2.6
 const sill = 0.92,
@@ -121,7 +123,7 @@ export const bandsOf = (floors: number) => Array.from({ length: floors - 1 }, (_
 /** A brick wall of the court with its windows, bands and foot. */
 export function brickFace(bed: Bed, p: Vec2, q: Vec2, face: Face) {
   const { k } = bed
-  const { under, foot, windows = [], bands = [], plinth = foot === undefined, behind = [], doors = [], pipes = [], phase, detail } = face
+  const { under, foot, windows = [], bands = foot === undefined ? bandsOf(3) : [], plinth = foot === undefined, behind = [], doors = [], pipes = [], phase, detail } = face
   const top = (x: number) => {
     if (typeof under === 'number') return under
     const d = Math.hypot(q[0] - p[0], q[1] - p[1])
@@ -201,6 +203,14 @@ export const rect = (u0: number, u1: number, v0: number, v1: number): Vec2[] => 
   [u1, v1],
   [u0, v1],
 ]
+/** Slates on one slope. The corners may run either way round. */
+export function slope(bed: Bed, ring: Vec2[], plane: Plane, cover: string) {
+  const area = ring.reduce((sum, [u, v], i) => {
+    const [s, t] = ring[(i + 1) % ring.length]
+    return sum + u * t - s * v
+  }, 0)
+  tiled(bed, area > 0 ? ring : ring.slice().reverse(), plane, cover)
+}
 /** Ridge or hip tiles from one point of the plan to another. */
 export function crest({ k }: Bed, a: Vec2, b: Vec2, from: number, to = from) {
   k.rod(a[0], from + 0.015, -a[1], b[0], to + 0.015, -b[1], 0.075, 'slate:#5d6064', 6)
