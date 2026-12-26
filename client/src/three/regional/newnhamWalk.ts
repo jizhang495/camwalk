@@ -20,6 +20,7 @@ import {
   hedges,
   kneeRail,
   plaquePier,
+  plate,
   screen,
   screenSize,
   sideHedge,
@@ -90,7 +91,7 @@ export function eaves(
 ) {
   run(k, a, b, (w) => {
     k.box(w / 2, y + 0.02, -over / 2 - 0.02, w, 0.04, over + 0.02, soffit)
-    k.box(w / 2, y + high / 2, -0.03, w, high, 0.05, fascia)
+    k.box(w / 2, y + high / 2 - 0.01, -0.03, w, high + 0.02, 0.05, fascia)
     k.box(w / 2, y + high + 0.02, 0.05, w + 0.1, 0.1, 0.12, black)
     k.box(w / 2, y + high + 0.075, 0.05, w + 0.08, 0.016, 0.07, dark)
   })
@@ -321,11 +322,10 @@ function surgeryCorner(k: Kit) {
     })
   )
   // Ivy over the end of the wall and its street side.
-  const [a, b] = surgeryLine,
-    w = length(a, b)
+  const [a, b] = surgeryLine
   rigid(k, k.ground(...b), () =>
     k.at(b[0], 0, b[1], yawOf(b, a), () => {
-      climber(k, 611, [0.3, 5.4], (x) => surgeryWall.height + 0.12 - 0.02 * x, [[0.3, 1.5, 0, 1.25], [2.4, 3.1, 0, 0.9], [3.1, 5.4, 0, 1.2 + 0.05 * w]], ['#b9c284', '#a7b574', '#c6cb93'], { z: surgeryWall.depth / 2 + 0.03, size: 0.34, density: 42 }) // prettier-ignore
+      climber(k, 611, [0.3, 5.4], (x) => surgeryWall.height + 0.12 - 0.02 * x, [[0.3, 1.2, 0, 1.1], [1.2, 2.6, 0, 0.75], [2.6, 3.7, 0, 1.05], [3.7, 5.4, 0, 1.3]], ['#d3dc97', '#bfcb84', '#e0e3a8'], { z: surgeryWall.depth / 2 + 0.03, size: 0.34, density: 80 }) // prettier-ignore
     })
   )
 }
@@ -363,8 +363,9 @@ function parkRail(k: Kit) {
         if (i < n) k.box(((i + 0.5) * w) / n, 0.5, 0.075, w / n, 0.11, 0.045, 'matte:#978a6b')
       })
   })
-  rigid(k, k.ground(-453.2, 501.4), () =>
-    k.at(-453.2, 0, 501.4, 2.5, () => {
+  const [x, z] = plate.at
+  rigid(k, k.ground(x, z), () =>
+    k.at(x, 0, z, plate.yaw, () => {
       for (const s of sides) k.box(s * 0.5, 0.4, 0, 0.07, 0.9, 0.05, black)
       k.box(0, 0.72, 0.03, 1.24, 0.21, 0.03, '#eceae4')
       k.sign(0, 0.72, 0.047, 1.2, 0.18, 'WORDSWORTH GROVE', '#eceae4', '#1d1e20', 0, {

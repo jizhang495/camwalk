@@ -16,7 +16,7 @@ export const brick = 'brick:#ffd8c8',
 const orange = 'brick:#ffd2b8',
   dim = 'brick:#c4988a',
   cast = 'plaster:#e8dfc6',
-  stone = 'stone:#c2ab80',
+  stone = 'stone:#e3d2a8',
   brown = 'enamel:#54382c',
   oak = 'matte:#8a5a30',
   lead = 'metal:#7f868a',
@@ -358,10 +358,10 @@ function entrance(k: Kit, site: Feature, base: number, p: number) {
     plane(k, [[a[0], a[1], 0.014], [b[0], b[1], 0.014], [b[0], b[1], -deep], [a[0], a[1], -deep]], brick) // prettier-ignore
   }
   for (const s of sides) {
-    const x = p + s * (recess + 0.05)
+    const x = p + s * (recess + 0.042)
     k.box(x, (1.35 + spring) / 2, -deep / 2, 0.1, spring - 1.35, deep, brick)
     k.box(x - s * 0.02, (base + 1.35) / 2, -deep / 2 + 0.01, 0.12, 1.35 - base, deep, stone)
-    k.box(x - s * 0.03, 1.37, -deep / 2 + 0.01, 0.13, 0.07, deep, 'stone:#a98f64')
+    k.box(x - s * 0.03, 1.37, -deep / 2 + 0.01, 0.13, 0.07, deep, 'stone:#cdb98c')
   }
   k.box(p, (base + crown) / 2, -deep - 0.05, 2 * recess + 0.2, crown - base, 0.1, brick)
   k.box(p, (base + floor) / 2, -deep / 2, 2 * recess, floor - base, deep, stone)

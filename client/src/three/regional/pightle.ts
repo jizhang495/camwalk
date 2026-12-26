@@ -140,14 +140,14 @@ function sash(k: Kit, x: number, upper: boolean, seed: number, w = upper ? 0.92 
   const j = upper ? 0.19 : 0.21,
     out = 0.075
   for (const s of sides) {
-    k.box(x + s * (w / 2 + j / 2), y + 0.02, out / 2 - 0.06, j, h + 0.04, out + 0.12, stone)
-    k.box(x + s * (w / 2 + j - 0.03), y + 0.02, out / 2 + 0.03, 0.06, h + 0.04, out - 0.03, pale)
+    k.box(x + s * (w / 2 + j / 2 - 0.003), y + 0.02, out / 2 - 0.06, j + 0.006, h + 0.04, out + 0.12, stone)
+    k.box(x + s * (w / 2 + j - 0.022), y + 0.02, out / 2 + 0.03, 0.06, h + 0.04, out - 0.03, pale)
     k.box(x + s * (w / 2 - 0.012), y, -0.1, 0.03, h, 0.2, stone)
   }
-  k.box(x, y1 + j / 2, out / 2 - 0.06, w + 2 * j, j, out + 0.12, stone)
-  k.box(x, y1 + j - 0.03, out / 2 + 0.03, w + 2 * j + 0.02, 0.06, out - 0.01, pale)
-  k.box(x, y0 - 0.06, 0.03, w + 2 * j + 0.1, 0.12, 0.3, stone)
-  k.box(x, y0 - 0.02, 0.05, w + 2 * j + 0.04, 0.04, 0.31, pale)
+  k.box(x, y1 + j / 2 - 0.004, out / 2 - 0.06, w + 2 * j, j + 0.008, out + 0.12, stone)
+  k.box(x, y1 + j - 0.022, out / 2 + 0.03, w + 2 * j + 0.036, 0.06, out - 0.01, pale)
+  k.box(x, y0 - 0.054, 0.03, w + 2 * j + 0.1, 0.12, 0.3, stone)
+  k.box(x, y0 - 0.004, 0.05, w + 2 * j + 0.04, 0.04, 0.31, pale)
   if (upper) return
   // Frieze and cornice, darker with age on top.
   k.box(x, y1 + j + 0.08, 0.01, w + 2 * j - 0.04, 0.16, 0.12, stone)

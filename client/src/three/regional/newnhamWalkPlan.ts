@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { frameAt, solidLine, solidPost, solidQuad, solidShrub, type Solid } from './solidSpans'
+import { frameAt, solidBox, solidLine, solidPost, solidQuad, solidShrub, type Solid } from './solidSpans'
 
 // Plan of the south side of Newnham Walk: The Pightle with its garage, the
 // Newnham Walk Surgery and 3 Newnham Walk, with the walls, hedges and trees
@@ -152,6 +152,8 @@ export const kneeRail: [Vec2, Vec2] = [
   [-452.45, 502.6],
   [-452.95, 518.6],
 ]
+/** Street name of Wordsworth Grove on two short posts. */
+export const plate = { at: [-453.2, 501.4] as Vec2, yaw: 2.5, wide: 1.24 }
 /** Cars at rest: middle, turn and paint. They are only here to give the yard its scale. */
 export const cars: { at: Vec2; yaw: number; paint: number }[] = [
   { at: [-456.2, 504.1], yaw: Math.PI / 2 - 0.03, paint: 0 },
@@ -207,6 +209,7 @@ export const newnhamWalkSolids: Solid[] = [
     plaquePier.height
   ),
   ...solidLine('walk-screen', screen, screenSize.depth, screenSize.height),
+  solidBox('walk-name', frameAt(plate.at, plate.yaw), 0, 0, plate.wide, 0.14, 0.85),
   ...solidLine('walk-knee', kneeRail, 0.12, 0.6),
   ...solidShrub('walk-shrub', surgery.map(shrub.u, shrub.v), shrub.wide, shrub.high),
   solidQuad(
