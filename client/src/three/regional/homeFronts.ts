@@ -978,17 +978,11 @@ function brackets(l: number, r: number, inset: number, shared?: 0 | 1) {
 /** Posts or brick walls which carry the roof over a door. */
 function paintFeet(k: Kit, plan: HomePlan, threshold: number, top: number, trim: string) {
   const { options } = plan
+  // The ground lies below the door step and the flight of steps to it.
+  const ground = threshold - (options.raise ?? 0)
   for (const [l, r, from, to] of porchFeet(plan)) {
     if (options.porchFoot === 'posts') {
-      k.box(
-        (l + r) / 2,
-        (threshold - 0.3 + top) / 2,
-        (from + to) / 2,
-        r - l,
-        top - threshold + 0.3,
-        to - from,
-        trim
-      )
+      k.box((l + r) / 2, (ground - 0.3 + top) / 2, (from + to) / 2, r - l, top - ground + 0.3, to - from, trim)
       continue
     }
     const brick = coat(options.porchBase ?? options.wall ?? 'brick')
@@ -999,7 +993,7 @@ function paintFeet(k: Kit, plan: HomePlan, threshold: number, top: number, trim:
       [r, from],
     ]
     for (let i = 1; i < ring.length; i++)
-      onFacet(k, ring[i - 1], ring[i], (w) => panel(k, 0, w, threshold - 0.35, top, 0, brick, l))
+      onFacet(k, ring[i - 1], ring[i], (w) => panel(k, 0, w, ground - 0.35, top, 0, brick, l))
   }
 }
 /** Small tiled roof against the wall. */

@@ -331,7 +331,7 @@ export type HomeOptions = Extra & {
   camber?: boolean
   /** Block at the top of the ring over a `round` door, in the finish of the ring or a colour of its own. */
   keystone?: boolean | Hex
-  /** Colour of the store and passage doors in the front wall, which then have a head like the windows. */
+  /** Colour of the store and passage doors on every wall. With `thrift` those in the front get a head like the windows. */
   storePaint?: Hex
   /** Joints of a wall with every other course set back, from one height to another. */
   ribs?: [low: number, high: number]

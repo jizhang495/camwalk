@@ -1485,7 +1485,9 @@ export function smallPorch(plan: Pick<HomePlan, 'options' | 'door' | 'wide' | 's
 export function porchFeet(plan: HomePlan): [l: number, r: number, from: number, to: number][] {
   const { options, bay } = plan
   const { porch = 'none', porchFoot } = options
-  if (!porchFoot || !/hood|gable|lean|canopy/.test(porch) || (porch === 'lean' && bay?.storeys === 1)) return []
+  if (!porchFoot || !/hood|gable|lean|canopy/.test(porch)) return []
+  // A lean-to over a bay or with fretwork has none.
+  if (porch === 'lean' && (bay?.storeys === 1 || options.fret)) return []
   const { l, r, out, shared } = smallPorch(plan)
   if (porchFoot === 'posts') {
     const posts: [number, number, number, number][] = []
@@ -2204,20 +2206,28 @@ export class Homes {
       if (Math.abs(p.door - centre) < wide / 2 + 0.4)
         throw new Error('Home ' + p.id + ': the bay covers the door. Move it with `at` or make it narrower')
   }
-  /** Lay the roof over this home and every one which can lie under it. */
-  private roof(p: Draft) {
+  /** Lay the roof over this home and every one which can lie under it, with a pause after each home. */
+  private *cover(p: Draft): Generator<void, void> {
     if (this.roofed.has(p)) return
     const row = new Set([p])
     for (const q of row) {
+      const { size } = this.attached
       this.attach(q)
       for (const [end, next] of q.joined.entries()) {
         if (typeof next === 'boolean') continue
         this.attach(next as Draft)
         if (next.joined[1 - end] === q) row.add(next as Draft)
       }
+      if (this.attached.size > size) yield
     }
+    // Another question about this row can come during a pause.
+    if (this.roofed.has(p)) return
     roofs([...row])
     for (const q of row) this.roofed.add(q)
+  }
+  private roof(p: Draft) {
+    const steps = this.cover(p)
+    while (!steps.next().done);
   }
   /** Lay out the ground in front of a home. The finish keeps it off the paths next door. */
   private plant(p: Draft) {
@@ -2298,7 +2308,8 @@ export class Homes {
     for (const [step, done] of steps)
       for (const p of homes) {
         if (done.has(p)) continue
-        this[step](p)
+        if (step === 'roof') yield* this.cover(p)
+        else this[step](p)
         yield
       }
   }
@@ -2314,8 +2325,9 @@ export class Homes {
       return ways[0] && openFloor(ways[0], [turned(site.points.map((q) => toLocal(ways[0].frame, q)))])
     const result: OpenFloor = { solid: [], ceilings: [], walks: [] }
     for (const p of plans) {
-      if (loose.includes(p)) continue
-      const rings = ownBlocks(p).flatMap(({ ring }) => (ring.length ? [turned(ring)] : []))
+      const rings = loose.includes(p)
+        ? []
+        : ownBlocks(p).flatMap(({ ring }) => (ring.length ? [turned(ring)] : []))
       const floor = ways.includes(p) ? openFloor(p, rings) : undefined
       result.solid.push(...(floor?.solid ?? rings.map((ring) => ring.map((q) => toWorld(p.frame, q)))))
       result.ceilings.push(...(floor?.ceilings ?? []))

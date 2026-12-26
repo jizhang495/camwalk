@@ -220,6 +220,19 @@ test('What carries a porch is drawn where a walker meets it', () => {
       assert.ok(r < plan.door - 0.48 || l > plan.door + 0.48)
     }
   }
+  // Under a raised door they stand on the ground, not on the level of the door.
+  const foot = (raise: number) =>
+    span(
+      drawn(
+        pair('LR', 'councilPlain', { porch: 'gable', porchFoot: 'both', porchBase: 'brick:#123456', raise })[0],
+        coat('brick:#123456').tint
+      ),
+      1
+    )[0]
+  near(foot(0.6), foot(0))
+  // Fretwork takes their place under a lean-to.
+  const [fret] = pair('LR', 'councilPlain', { porch: 'lean', porchFoot: 'both', fret: '#e9e8e1' })
+  assert.ok(!homeSolids(fret).some((s) => s.id.includes('-foot-')))
 })
 
 test('A house can stand forward of its outline and run on behind it', () => {
@@ -356,6 +369,9 @@ test('A front of one of several homes which stands back leaves the ground before
   assert.ok(at(last, 0.2))
   for (const p of plans.slice(0, -1)) assert.ok(at(p, 0.2), p.id)
   assert.equal(corner({}).open(last.site), undefined)
+  // A passage through it still has its ceiling and its line for the route planner.
+  const through = corner({ setBack: 0.4, passage: [0.8, 0.9] }).open(last.site)!
+  assert.deepEqual([through.ceilings.length, through.walks.length], [1, 1])
 })
 
 const garden = { shape: 'canted', storeys: 1, wide: 2.5, out: 0.65, top: 'hip', lights: 2, at: 0.3 } as const
