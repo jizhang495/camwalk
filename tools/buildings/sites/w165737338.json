@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Trinity Hall · West side of Avery Court",
+      "address": "Trinity Hall, Trinity Lane, Cambridge CB2 1TJ",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331807",
+      "windows": "Historic England NHLE 1331807 describes the 1823 west range of South Court as three storeys of grey brick with stone sills and coping, a plain parapet, sash bars and round-headed doorways."
+    },
+    {
+      "name": "H staircase and bay",
+      "source": "https://www.niallmclaughlin.com/projects/song-school/",
+      "windows": "Níall McLaughlin Architects’ WongAvery project photographs show four lights above and below the transom on the front of the polygonal bay and two on each chamfer. The ground plan shows two openings either side of the central entrance."
+    },
+    {
+      "name": "Brick and joinery",
+      "source": "https://www.bauwelt.de/dl/2098346/52_bis_55_10_Trinity_ub_p1-4.pdf#page=1",
+      "windows": "Bauwelt 11.2024, pp. 52–53, photographs by David Valinsky. The three-storey west side has pale stock, dark projecting sills, regularly spaced white sashes and a small door canopy."
+    },
+    {
+      "name": "Staircases H and I",
+      "source": "https://www.trinhall.cam.ac.uk/wp-content/uploads/2026/03/CentralMap2026-v3.pdf#page=1",
+      "windows": "The March 2026 college plan puts H at the middle door and I at the narrow return adjoining the chapel."
+    }
+  ],
+  "issues": [
+    "The 10.33 m front parapet is estimated from the photographed storeys and the roof survey, which gives the lower eave as 7.3 m. The fanlights behind the canopies, hidden return beside the chapel, sash widths, flues and rear service openings are approximate."
+  ],
+  "lastVerified": "2026-12-26"
+}

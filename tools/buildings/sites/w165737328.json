@@ -3,7 +3,27 @@
     {
       "name": "Latham Building",
       "source": "https://www.trinhall.cam.ac.uk/about/history/"
+    },
+    {
+      "name": "Latham Lawn · East oriel",
+      "address": "Trinity Hall, Trinity Lane, Cambridge CB2 1TJ",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0008/P8242180.html",
+      "windows": "Cambridge 2000, 24 August 2000. Only the right-hand bay with a flat attic parapet and the polygonal corner belong to this outline. The red-brick oriel has stone bands, three main lights and splayed returns. The lower tiers have transoms."
+    },
+    {
+      "name": "Side door beside the Old Library",
+      "source": "https://darkhearttravel.com/trinity-hall/",
+      "windows": "Jonathan Goddard, 27 August 2014, DSC_0567. The view across the end of Library Court shows an arched dark timber door below a lamp and inset shield, an upper brick flank and a narrow glazed return."
+    },
+    {
+      "name": "Position",
+      "source": "https://www.trinhall.cam.ac.uk/wp-content/uploads/2026/03/CentralMap2026-v3.pdf#page=1",
+      "windows": "Trinity Hall’s 2026 map puts this east end between Latham Lawn and Cherry Tree Court."
     }
   ],
-  "issues": ["The same college reference also occurs on w165737340. Keep the two outlines separate."]
+  "issues": [
+    "The same college reference also occurs on w165737340. Keep the two outlines separate.",
+    "The attic edge is estimated at 13.35 m between the survey eave and ridge values. The shallow oriel projection, flue positions, simplified shield and windows away from the lawn on the courtyard flank are approximate."
+  ],
+  "lastVerified": "2026-12-26"
 }

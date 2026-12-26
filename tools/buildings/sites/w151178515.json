@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "Trinity Hall · Former Avery Court shelter",
+      "address": "Trinity Hall, Trinity Lane, Cambridge CB2 1TJ",
+      "source": "https://thegardenstrust.org/wp-content/uploads/2016/11/GT-WEEKLY-LIST-010318-TWITTER.pdf#page=2",
+      "windows": "The Gardens Trust weekly list of 1 March 2018, pp. 2–3, records Cambridge application 18/0281/FUL to remove a single-storey building from Avery Court."
+    },
+    {
+      "name": "Earlier court plan",
+      "source": "https://cambridgeshiregardenstrust.org.uk/wp-content/uploads/2021/05/cgtnewsletter50email.pdf#page=5",
+      "windows": "Cambridgeshire Gardens Trust, newsletter 50, 2021, fig. 1 reproduces the earlier layout. It shows a shallow-roofed block by the south boundary and a diagonal path across the lawn."
+    },
+    {
+      "name": "Historical use",
+      "source": "https://www.trinhall.cam.ac.uk/news/the-housekeeper-celebrating-20-years-at-trinity-hall/",
+      "windows": "The college’s 2 December 2022 account recalls the Boat Club once having a room in this court. Its exact location within the demolished building is uncertain."
+    },
+    {
+      "name": "Change in footprint",
+      "source": "https://arquitecturaviva.com/works/galeria-wongavery-cambridge-reino-unido",
+      "windows": "Arquitectura Viva describes the former shelter against the south wall and the new cruciform WongAvery building at the centre of the court."
+    },
+    {
+      "name": "Construction history",
+      "source": "https://wongaverymusicgallery.com/",
+      "windows": "The Avery-Tsui Foundation dates demolition of the utility building to February 2019 and completion of its replacement to August 2021."
+    },
+    {
+      "name": "Present court",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2023/P7023418o.html",
+      "windows": "Cambridge 2000, 2 July 2023. The modern gallery occupies the open court, away from this former boundary strip."
+    }
+  ],
+  "issues": [
+    "This model represents the former site at approximately (−124, −156) and the west door n1772727848. No current occupant is asserted. No adequate photograph of the lost elevation was found. The low roof pitch, stock brickwork, lights, timber door and vines are estimates.",
+    "The replacement near (−123, −165) crosses the mapped diagonal path. It requires a new footprint, lawns, route and collision changes. The mapped shelter and path remain in place here."
+  ]
+}
