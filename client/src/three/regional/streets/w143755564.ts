@@ -93,6 +93,14 @@ const wing = { two: 2.5, one: 2 }
 
 export default {
   tarmac: true,
+  // Poles on the east pavement between the front doors. Their places are estimates.
+  // Lamps, kerbs and cars are in places/plans/thodaySouth.ts.
+  posts: [
+    [0, -1, 17, 'pole'],
+    [1, -1, 21.3, 'pole'],
+    [1, -1, 69, 'pole'],
+    [1, -1, 108.7, 'pole'],
+  ],
   homes: [
     // 1 to 11.
     {
@@ -152,6 +160,7 @@ export default {
                 lower: [[0.64, 1.45, 3]],
                 walls: { right: { lower: [[0.78, 0.9, 1]], upper: [] } },
                 outrigger: { two: 3.4, one: 1 },
+                yard: { deep: 17, gate: 'left', kind: 'fence' },
               },
             },
           },
@@ -291,6 +300,8 @@ export default {
       ridge: 8.1,
       depth: 7.9,
       outrigger: wing,
+      // The path to Ross Street runs behind the gardens.
+      yard: { deep: 19, gate: 'left', kind: 'fence' },
       stackHigh: 1.1,
       homes: [
         [
