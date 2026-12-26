@@ -16,8 +16,10 @@ import m121 from '../../client/src/three/blocks/w855161121'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
 import { Kit } from '../../client/src/three/kit'
 import { bays, half } from '../../client/src/three/regional/manorPlaceStreet'
+import { flight, flights, guards, onWalk, ramp, walkTop, walkway } from '../../client/src/three/regional/manorDeckPlan'
 import { manorGate, manorWall } from '../../client/src/three/regional/manorPlan'
 import { streetClear } from '../../client/src/three/streetPlan'
+import { walkHeight } from '../../client/src/three/walkHeight'
 
 const site = (id: string) => region.buildings.find((f) => f.id === id)!
 
@@ -86,4 +88,32 @@ test('The garden wall of No. 89 is solid and the path beside the gable is open',
     assert.ok(!streetClear(mid[0], mid[1], 0.33))
   }
   assert.ok(streetClear(508, -377, 0.33) && streetClear(508, -381, 0.33))
+})
+
+test('The raised walk can be reached by its flights and ramp and is guarded elsewhere', () => {
+  for (let u = 0; u < walkway.to - 0.5; u += 1) {
+    const p = onWalk(u, 1.4)
+    assert.ok(Math.abs(walkHeight(...p) - walkTop) < 0.02 && streetClear(...p, 0.33), 'walk at ' + u)
+  }
+  const falls = (points: Vec2[], label: string) => {
+    let last = walkTop + 0.01
+    for (const p of points) {
+      const y = walkHeight(...p)
+      assert.ok(y <= last + 0.03 && y > last - 0.3, `${label} ${p} ${y} after ${last}`)
+      assert.ok(streetClear(...p, 0.33), `${label} blocked at ${p}`)
+      last = y
+    }
+    assert.ok(last < 3.6, `${label} ends at ${last}`)
+  }
+  const far = walkway.inner + flight.treads * flight.run + 0.4
+  for (const u of flights)
+    falls(
+      Array.from({ length: 14 }, (_, i) => onWalk(u, walkway.inner - 0.3 + (i * (far - walkway.inner + 0.3)) / 13)),
+      'flight ' + u
+    )
+  falls(
+    Array.from({ length: 40 }, (_, i) => onWalk((ramp.from + ramp.to) / 2 + 0.05, -i * 0.31)),
+    'ramp'
+  )
+  for (const [[a, b], [c, d]] of guards) assert.ok(!streetClear(...onWalk((a + c) / 2, (b + d) / 2), 0.2))
 })
