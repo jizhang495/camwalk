@@ -1,11 +1,14 @@
 import type { PlacePlan } from '../../places'
 
-// Girton, Huntingdon Road and the older streets between Histon Road and Garden Walk.
+// Girton, Huntingdon Road and the streets and grounds towards Garden Walk.
 // Environment Agency 2022 1 m composite, TL4055 and TL4060.
 // Flight P_10771, 11 December 2019. Gaps between first and last returns help
 // separate foliage from roofs. Crown peaks give approximate stem positions.
-// Heights use the local 90th percentile above bare ground. Diameters follow
-// 16 radial cuts at half height. Species and later changes are unknown.
+// Heights use the local 90th percentile above bare ground. For single peaks
+// use 16 radial cuts at half height to estimate the spread. For clusters,
+// use the area of connected cells over 2.5 m high with returns over 1.5 m
+// apart. Split at distinct peaks and narrow the crowns to fit the available
+// space. Species, precise stems and later changes are unknown.
 // https://environment.data.gov.uk/dataset/df4e3ec3-315e-48aa-aaaf-b5ae74d7b2bb
 export default {
   trees: [
@@ -15,6 +18,14 @@ export default {
     [-2115.6, -2747, 18.6, 16],
     [-2098.6, -2812.6, 20.1, 12],
     [-2060.7, -2775.4, 23.2, 16],
+    // Thornton Road w4076056. Six clusters on the first straight, inside
+    // the garden boundaries on both sides. Skip returns over paved drives.
+    [-2022.4, -2816.1, 5, 4.6],
+    [-2002.3, -2819.8, 9.2, 7],
+    [-1956.3, -2765.1, 7.1, 5.6],
+    [-1946.5, -2777.2, 4.7, 4.2],
+    [-1929, -2763.8, 6.5, 4.8],
+    [-1896, -2738.2, 10.6, 5.6],
     // Gardens off Thornton Close and Thornton Way
     [-1634.1, -2362.9, 18, 13],
     [-1507.6, -2618.4, 11.5, 10.2],
@@ -54,6 +65,32 @@ export default {
     [-731.5, -1698.4, 11, 9.8],
     [-656.1, -1640.2, 16.6, 12],
     [-614.2, -1740.1, 10, 8.8],
+    // Histon Road Recreation Ground. The June 2021 audit records strips
+    // of broadleaf woodland and two mature tree lines. Estimate stems in
+    // the clusters around the western entrance and along w215394705.
+    // Keep the drain w1274911635 and the paths on each bank open.
+    // https://www.cambridge.gov.uk/media/9597/biodiversity-audit.pdf#page=196
+    [-664.4, -1615.6, 10.1, 10.5],
+    [-655, -1602.2, 12.8, 8],
+    [-652, -1609.1, 9.1, 7.5],
+    [-646.4, -1603.3, 11.4, 8.9],
+    [-656.3, -1577.7, 11.6, 7.8],
+    [-652.4, -1586.4, 14.7, 5.4],
+    [-647.3, -1581.3, 10.8, 7.6],
+    [-644.5, -1590.9, 12.4, 7.2],
+    // Stop short of play area w372030248 and the proposed access path.
+    [-631.4, -1611, 12.1, 9.4],
+    [-624.2, -1606.7, 12.5, 7.2],
+    [-620.6, -1600.8, 10.6, 7],
+    [-616.7, -1610.9, 14.2, 9.8],
+    [-615, -1594.1, 7.3, 6],
+    [-622, -1578.6, 11, 8],
+    [-613.6, -1582, 8.7, 6.8],
+    // Ascension Parish Burial Ground. Two small clusters, one beside the
+    // crossing of w403327892 and w403327893 and one near the lodge hedge.
+    // They may include shrubs. The larger trees are in ascensionGround.
+    [-1189.6, -1502.6, 5.5, 4.2],
+    [-1170.4, -1506.1, 6, 5.3],
     // All Souls Lane, Huntingdon Road and Halifax Road
     [-1112.3, -1542.4, 10.5, 8],
     [-1096.2, -1547.9, 18.9, 10],
@@ -83,6 +120,11 @@ export default {
     [-65.9, -1630, 17.9, 15],
     [-48.6, -1844.7, 14.2, 12.6],
     [-27.6, -1809, 13.9, 8],
+    // Akeman Street w4076006. One cluster on the grass by the Histon
+    // Road crossing and two taller ones behind the hedge near the bend.
+    [-382.3, -1774.3, 4.6, 3.5],
+    [-323.8, -1764.2, 9.2, 7],
+    [-302.6, -1760.2, 12.9, 10.8],
     // Akeman Street near Stretten Avenue
     [-85.5, -1713.7, 11.6, 10.2],
     // Harvey Goodwin Avenue, Garden Walk and Stretten Avenue

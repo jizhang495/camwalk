@@ -5,8 +5,9 @@ import type { PlacePlan } from '../../places'
 // Environment Agency 2022 1 m composite, TL4555.
 // Flight P_10771, 11 December 2019. Gaps between first and last returns help
 // separate foliage from roofs. Crown peaks give approximate stem positions.
-// Heights use the local 90th percentile above bare ground. Diameters follow
-// 16 radial cuts at half height. Species and later changes are unknown.
+// Heights use the local 90th percentile above bare ground. Unless noted,
+// diameters follow 16 radial cuts at half height. Species and later changes
+// are unknown.
 // https://environment.data.gov.uk/dataset/df4e3ec3-315e-48aa-aaaf-b5ae74d7b2bb
 export default {
   trees: [
@@ -28,6 +29,24 @@ export default {
     [1385.6, -1060.2, 13.5, 10],
     [1420.2, -1080.2, 12.6, 10],
     [1424.8, -1102.1, 11.9, 8],
+    // Regatta Court, from Oyster Row along Stanley Road w1113762770.
+    // The May 2012 council assessment notes the garden trees at site 468.
+    // https://www.cambridge.gov.uk/media/2623/technical-appendix-annex15-part1-table.pdf#page=6
+    // Estimate spreads from the area of connected cells over 2.5 m high
+    // with returns over 1.5 m apart. Split at distinct peaks and narrow
+    // the crowns beside the flats. Keep stems behind the hedge and clear
+    // of paths w137334532 and w137334536.
+    [1944.1, -1098.7, 13.7, 7],
+    [1938, -1093.9, 14.2, 7.6],
+    [1928.3, -1092.4, 13.1, 8.6],
+    [1920.2, -1101.4, 7.5, 6],
+    [1912.9, -1107.9, 9.9, 8],
+    [1906.6, -1114.8, 7.8, 5.4],
+    [1897.8, -1121.1, 7.3, 6.4],
+    // The smaller group beside drive w120447074, towards w137334541
+    [1890.4, -1128.2, 6.9, 6],
+    [1892.5, -1134.2, 6.5, 5.5],
+    [1898.3, -1139.3, 9.6, 7.5],
     // Mariner’s Way and the river gardens
     [1321.4, -921, 12.8, 9],
     [1395.8, -830.8, 12.6, 10],
