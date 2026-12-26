@@ -47,7 +47,8 @@ export function coveredWalk(k: Kit, p: Vec2[], base: number) {
         spring = 1.42
       spokes(k, x, low, spring, r, 0.7, 0.07)
       // Small round lights beside the head.
-      for (const s of sides) k.cyl(x + s * (step / 2 - 0.22), 2.06, 0.055, 0.075, 0.075, 0.01, '#39434c', 10, Math.PI / 2)
+      for (const s of sides)
+        k.cyl(x + s * (step / 2 - 0.22), 2.06, 0.055, 0.075, 0.075, 0.01, '#39434c', 10, Math.PI / 2)
       if (i === 3) {
         k.box(x, 0.56, 0.08, 1.24, 0.94, 0.05, white)
         for (const s of sides) {
@@ -116,7 +117,15 @@ export function summerHouse(k: Kit, p: Vec2[], base: number) {
       k.box(0, (base + top) / 2, -0.07, w, top - base, 0.05, post)
       const boards = Math.round(w / 0.15)
       for (let j = 0; j < boards; j++)
-        k.box(w * ((j + 0.5) / boards - 0.5), (0.06 + top) / 2, -0.07, w / boards - 0.012, top - 0.06, 0.08, oak)
+        k.box(
+          w * ((j + 0.5) / boards - 0.5),
+          (0.06 + top) / 2,
+          -0.07,
+          w / boards - 0.012,
+          top - 0.06,
+          0.08,
+          oak
+        )
       if (open(i)) k.box(0, top + 0.02, -0.07, w, 0.07, 0.16, post)
       k.box(0, high - 0.06, -0.06, w, 0.16, 0.14, post)
       if (i === 2)
@@ -126,14 +135,42 @@ export function summerHouse(k: Kit, p: Vec2[], base: number) {
           k.box(0, 0.44 + s * 0.26, -0.02, 0.9, 0.09, 0.04, post)
         }
     })
-    k.box(a[0] + (cx - a[0]) * 0.025, (base + high) / 2, a[1] + (cz - a[1]) * 0.025, 0.14, high - base, 0.14, post, 0, Math.atan2(a[0] - cx, a[1] - cz))
+    k.box(
+      a[0] + (cx - a[0]) * 0.025,
+      (base + high) / 2,
+      a[1] + (cz - a[1]) * 0.025,
+      0.14,
+      high - base,
+      0.14,
+      post,
+      0,
+      Math.atan2(a[0] - cx, a[1] - cz)
+    )
     // Roof, its soffit and a ribbed hip.
     const out = (q: Vec2): Vec2 => [cx + (q[0] - cx) * 1.13, cz + (q[1] - cz) * 1.13]
     const [u, v] = out(a),
       [s, t] = out(b),
       toward: [number, number, number] = [(u + s) / 2 - cx, 1, (v + t) / 2 - cz]
-    panel(k, [[u, high, v], [s, high, t], [cx, peak, cz]], shingle, toward)
-    panel(k, [[u, high, v], [s, high, t], [cx, high + 0.05, cz]], post, [0, -1, 0])
+    panel(
+      k,
+      [
+        [u, high, v],
+        [s, high, t],
+        [cx, peak, cz],
+      ],
+      shingle,
+      toward
+    )
+    panel(
+      k,
+      [
+        [u, high, v],
+        [s, high, t],
+        [cx, high + 0.05, cz],
+      ],
+      post,
+      [0, -1, 0]
+    )
     k.rod(u, high + 0.02, v, cx, peak, cz, 0.05, post, 5)
     side(k, [u, v], [s, t], (w) => k.box(0, high, -0.02, w + 0.04, 0.12, 0.05, post))
   }
@@ -142,5 +179,10 @@ export function summerHouse(k: Kit, p: Vec2[], base: number) {
   // Bench against the back.
   k.box(cx - 1.75, 0.43, cz, 0.45, 0.06, 2.4, oak)
   for (const s of sides) k.box(cx - 1.75, 0.2, cz + s * 1, 0.38, 0.42, 0.06, post)
-  panel(k, p.map(([x, z]) => [cx + (x - cx) * 0.98, 0.04, cz + (z - cz) * 0.98]), 'flags:#b3aa98', [0, 1, 0])
+  panel(
+    k,
+    p.map(([x, z]) => [cx + (x - cx) * 0.98, 0.04, cz + (z - cz) * 0.98]),
+    'flags:#b3aa98',
+    [0, 1, 0]
+  )
 }

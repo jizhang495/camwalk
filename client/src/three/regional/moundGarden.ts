@@ -1,7 +1,10 @@
 import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
-import { absolute, type Kit } from '../kit'
+import { absolute, terrain, type Kit } from '../kit'
 import { length } from '../streetPlan'
+import { front, shrubs } from './kennedyPlan'
+import { level } from './newnhamFawcett'
+import { bush, evergreen, laurel, plant, type Planting } from './newnhamPlanting'
 import { bank, brow, centre, crown, flights, foot, rise, seat } from './moundPlan'
 
 // The Mound: grass banks, four flights of stone steps, paved ways to the
@@ -24,7 +27,14 @@ function face(k: Kit, points: Point[], tint: string) {
     return s + z * u - x * v
   }, 0)
   const ring = area > 0 ? points : points.slice().reverse()
-  for (let i = 2; i < ring.length; i++) k.tri(ring[0], ring[i - 1], ring[i], tint, [ring[0], ring[i - 1], ring[i]].map(([x, , z]) => [x, -z]) as [number, number][])
+  for (let i = 2; i < ring.length; i++)
+    k.tri(
+      ring[0],
+      ring[i - 1],
+      ring[i],
+      tint,
+      [ring[0], ring[i - 1], ring[i]].map(([x, , z]) => [x, -z]) as [number, number][]
+    )
 }
 const flat = (k: Kit, ring: Vec2[], y: number, tint: string) =>
   face(
@@ -62,10 +72,46 @@ function sundial(k: Kit) {
   })
 }
 
+/** Border under the garden front of the Kennedy Building. Its doors keep a way through. */
+export function kennedyBorder(k: Kit) {
+  if (k.scope !== 'district') return
+  terrain(k, () =>
+    k.at(front.at[0], 0, front.at[1], front.turn, () => {
+      const beds: [Vec2, Vec2, Planting][] = [
+        [[0.2, 0.12], [8.9, 1.9], 'border'],
+        [[13, 0.95], [15.6, 2.2], 'lavender'],
+        [[19.8, 0.12], [28.7, 2.2], 'rose'],
+      ]
+      beds.forEach(([[u0, v0], [u1, v1], mix], i) => {
+        const ring: Vec2[] = [
+          [u0, v0],
+          [u1, v0],
+          [u1, v1],
+          [u0, v1],
+        ]
+        level(k, ring, 0.012, soil)
+        plant(k, ring, mix, 31 + i, 0.88)
+      })
+      const r = rng(77)
+      shrubs.forEach(([u, v, w, h], i) => bush(k, r, u, v, w, h, i % 3 === 1 ? evergreen : laurel))
+    })
+  )
+}
+
 // Low clipped hedge between two points on the lawn.
 function edging(k: Kit, a: Vec2, b: Vec2, h: number, tint: string) {
   const w = length(a, b)
-  k.box((a[0] + b[0]) / 2, crown + h / 2 - 0.02, (a[1] + b[1]) / 2, w + 0.22, h, 0.24, tint, 0, Math.atan2(a[1] - b[1], b[0] - a[0]))
+  k.box(
+    (a[0] + b[0]) / 2,
+    crown + h / 2 - 0.02,
+    (a[1] + b[1]) / 2,
+    w + 0.22,
+    h,
+    0.24,
+    tint,
+    0,
+    Math.atan2(a[1] - b[1], b[0] - a[0])
+  )
 }
 
 function knot(k: Kit, ring: Vec2[], seed: number) {
@@ -75,21 +121,44 @@ function knot(k: Kit, ring: Vec2[], seed: number) {
   const n = ring.length
   for (let i = 0; i < n; i++) edging(k, ring[i], ring[(i + 1) % n], 0.32, box)
   // Two bands cross each other, one a little higher, round a clipped ball.
-  const half = (i: number): Vec2 => [(ring[i % n][0] + ring[(i + 1) % n][0]) / 2, (ring[i % n][1] + ring[(i + 1) % n][1]) / 2]
+  const half = (i: number): Vec2 => [
+    (ring[i % n][0] + ring[(i + 1) % n][0]) / 2,
+    (ring[i % n][1] + ring[(i + 1) % n][1]) / 2,
+  ]
   for (let i = 0; i < n; i++) edging(k, half(i), half(i + 1), 0.36, clip)
-  const turnRing = Array.from({ length: 10 }, (_, i): Vec2 => [mid[0] + 0.95 * Math.cos((i * Math.PI) / 5), mid[1] + 0.95 * Math.sin((i * Math.PI) / 5)])
+  const turnRing = Array.from(
+    { length: 10 },
+    (_, i): Vec2 => [mid[0] + 0.95 * Math.cos((i * Math.PI) / 5), mid[1] + 0.95 * Math.sin((i * Math.PI) / 5)]
+  )
   for (let i = 0; i < 10; i++) edging(k, turnRing[i], turnRing[(i + 1) % 10], 0.4, box)
   k.ball(mid[0], crown + 0.4, mid[1], 0.42, 0.44, 0.42, box)
   k.ball(mid[0], crown + 0.42, mid[1], 0.38, 0.43, 0.43, clip)
-  // Grey and purple cushions between the hedges.
-  const tints = ['#8f9b86', '#8478a8', '#9aa08c', '#7c8f63']
-  for (let i = 0; i < n; i++) {
-    const c = ring[i]
-    for (const t of [0.2, 0.62]) {
-      const x = c[0] + (mid[0] - c[0]) * t + (r() - 0.5) * 0.12,
-        z = c[1] + (mid[1] - c[1]) * t + (r() - 0.5) * 0.12
-      k.ball(x, crown + 0.1, z, 0.24 + r(0.1), 0.17 + r(0.06), 0.24 + r(0.1), 'grass:' + tints[(i + (t > 0.5 ? 1 : 0)) % 4])
+  // Lavender and grey herbs between the hedges.
+  for (let i = 0; i < n; i++)
+    for (const t of [0.16, 0.36, 0.6]) {
+      const c = ring[i],
+        x = c[0] + (mid[0] - c[0]) * t + (r() - 0.5) * 0.16,
+        z = c[1] + (mid[1] - c[1]) * t + (r() - 0.5) * 0.16
+      herb(k, r, x, z, i % 2 ? '#8f9b86' : '#7f8f6c', i % 2 ? '#8478a8' : '#a9ad9c')
     }
+}
+
+// A low clump of upright stems with coloured tips.
+function herb(k: Kit, r: ReturnType<typeof rng>, x: number, z: number, leaf: string, flower: string) {
+  for (let i = 0; i < 16; i++) {
+    const a = i * 2.39996 + r(0.5),
+      q = 0.25 * Math.sqrt((i + 0.5) / 16),
+      h = 0.24 + r(0.12),
+      [c, s] = [Math.cos(a), Math.sin(a)]
+    const at = (t: number, w: number): Point => [
+      x + q * (0.4 + 0.8 * t) * c - s * w,
+      crown + h * t,
+      z + q * (0.4 + 0.8 * t) * s + c * w,
+    ]
+    k.tri(at(0, -0.035), at(0, 0.035), at(0.8, 0), leaf)
+    k.tri(at(0.55, -0.026), at(0.55, 0.026), at(1, 0), flower)
+    k.tri(at(0, 0.035), at(0, -0.035), at(0.8, 0), leaf)
+    k.tri(at(0.55, 0.026), at(0.55, -0.026), at(1, 0), flower)
   }
 }
 
@@ -133,14 +202,25 @@ export function moundGarden(k: Kit) {
         }
         const slope = Math.atan2(rise, bank)
         for (const s of [-1, 1])
-          k.box(s * (wide / 2 + 0.12), rise / 2 + 0.06, -bank / 2, 0.24, 0.2, Math.hypot(rise, bank) + 0.16, stone, slope)
+          k.box(
+            s * (wide / 2 + 0.12),
+            rise / 2 + 0.06,
+            -bank / 2,
+            0.24,
+            0.2,
+            Math.hypot(rise, bank) + 0.16,
+            stone,
+            slope
+          )
       })
       // Paved way from the head of the steps to the seat.
       const [ix, iz] = [uz, -ux],
         head: Vec2 = [at[0] + ix * bank, at[1] + iz * bank]
       const across = Math.abs(ux) > 0.7,
         near = seat.half + 0.2,
-        end: Vec2 = across ? [cx + (head[0] - cx) * 0.2, cz + Math.sign(head[1] - cz) * near] : [cx + Math.sign(head[0] - cx) * near, cz + (head[1] - cz) * 0.2]
+        end: Vec2 = across
+          ? [cx + (head[0] - cx) * 0.2, cz + Math.sign(head[1] - cz) * near]
+          : [cx + Math.sign(head[0] - cx) * near, cz + (head[1] - cz) * 0.2]
       const h = 0.72
       flat(
         k,
@@ -183,7 +263,11 @@ export function moundGarden(k: Kit) {
     ]) {
       const p = (u: number, v: number): Vec2 => [cx + s * u, cz + t * v]
       // The bed starts at its inner corner, from where every other one is in view.
-      knot(k, [p(2.75, 2.75), p(2.75, 1.35), p(6.2, 1.35), p(6.2, 3.1), p(3.3, 6.2), p(1.35, 6.2), p(1.35, 2.75)], 70 + i)
+      knot(
+        k,
+        [p(2.75, 2.75), p(2.75, 1.35), p(6.2, 1.35), p(6.2, 3.1), p(3.3, 6.2), p(1.35, 6.2), p(1.35, 2.75)],
+        70 + i
+      )
     }
   })
 }

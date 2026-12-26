@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { deck, flatLead } from './cloughHall'
+import { deck } from './cloughHall'
 import { porch } from './kennedyPlan'
 import { arc, side, sides, wall } from './newnhamLibrary'
 
@@ -19,7 +19,6 @@ const orange = 'brick:#f0c8b1',
   etched = '#6fa39c',
   faint = '#4d7f7a'
 const top = 3.96,
-  crown = 4.2,
   terrace = 4.06
 const low = 0.26,
   head = 3.02
@@ -45,7 +44,17 @@ function stroke(k: Kit, line: Vec2[], from: number, to: number, tint: string, z:
   }
 }
 // A leaf from its root, bent to one side, with a dark rib left open.
-function leaf(k: Kit, x: number, y: number, turn: number, l: number, w: number, bend: number, tint: string, z: number) {
+function leaf(
+  k: Kit,
+  x: number,
+  y: number,
+  turn: number,
+  l: number,
+  w: number,
+  bend: number,
+  tint: string,
+  z: number
+) {
   const at = (t: number, s: number): Vec2 => {
     const a = turn + bend * t,
       m = turn + (bend * t) / 2
@@ -53,10 +62,14 @@ function leaf(k: Kit, x: number, y: number, turn: number, l: number, w: number, 
   }
   const n = 5
   for (const s of sides) {
-    const outer = Array.from({ length: n + 1 }, (_, i) => at(i / n, s * w * Math.sin(Math.PI * Math.min(1, 0.12 + (0.88 * i) / n)))),
+    const outer = Array.from({ length: n + 1 }, (_, i) =>
+        at(i / n, s * w * Math.sin(Math.PI * Math.min(1, 0.12 + (0.88 * i) / n)))
+      ),
       inner = Array.from({ length: n + 1 }, (_, i) => at(i / n, s * 0.012))
     for (let i = 0; i < n; i++) {
-      const [a, b, c, d] = [inner[i], inner[i + 1], outer[i + 1], outer[i]].map((q): [number, number, number] => [...q, z])
+      const [a, b, c, d] = [inner[i], inner[i + 1], outer[i + 1], outer[i]].map(
+        (q): [number, number, number] => [...q, z]
+      )
       if (s > 0) {
         k.tri(a, b, c, tint)
         k.tri(a, c, d, tint)
@@ -67,8 +80,19 @@ function leaf(k: Kit, x: number, y: number, turn: number, l: number, w: number, 
     }
   }
 }
-function spiral(k: Kit, x: number, y: number, r: number, turns: number, from: number, dir: number, w: number, tint: string, z: number) {
-  const n = Math.round(turns * 12)
+function spiral(
+  k: Kit,
+  x: number,
+  y: number,
+  r: number,
+  turns: number,
+  from: number,
+  dir: number,
+  w: number,
+  tint: string,
+  z: number
+) {
+  const n = Math.round(turns * 18)
   const line = Array.from({ length: n + 1 }, (_, i): Vec2 => {
     const t = i / n,
       a = from + dir * t * turns * 2 * Math.PI,
@@ -85,25 +109,107 @@ function etching(k: Kit, x: number, flip: number, kind: number) {
     // Plume in the middle, taller in every second window.
     const tall = kind ? 1.75 : 1.45,
       foot = kind ? 0.62 : 0.5
-    for (let i = -4; i <= 4; i++) {
-      const a = Math.PI / 2 - i * 0.24
-      leaf(k, i * 0.05, foot, a, tall * (1 - Math.abs(i) * 0.1), 0.15 - Math.abs(i) * 0.008, -i * 0.13, i % 2 ? faint : etched, i % 2 ? 0.004 : 0.008)
+    for (let i = -5; i <= 5; i++) {
+      const a = Math.PI / 2 - i * 0.15
+      leaf(
+        k,
+        i * 0.045,
+        foot,
+        a,
+        tall * (1 - Math.abs(i) * 0.115),
+        0.12 - Math.abs(i) * 0.006,
+        -i * 0.22,
+        i % 2 ? faint : etched,
+        i % 2 ? 0.004 : 0.008
+      )
     }
+    // Three broad leaves clasp its foot.
+    for (const i of [-1, 1, 0])
+      leaf(k, i * 0.05, foot - 0.16, Math.PI / 2 - i * 0.5, 0.52, 0.13, -i * 0.5, i ? faint : etched, 0.01)
     // A sunflower to one side.
     const [fx, fy, r] = [flip * 0.68, kind ? 1.62 : 1.2, 0.2]
-    for (let i = 0; i < 12; i++) leaf(k, fx + r * 0.75 * Math.cos((i * Math.PI) / 6), fy + r * 0.75 * Math.sin((i * Math.PI) / 6), (i * Math.PI) / 6, 0.22, 0.045, 0.2, etched, 0.012)
+    for (let i = 0; i < 12; i++)
+      leaf(
+        k,
+        fx + r * 0.75 * Math.cos((i * Math.PI) / 6),
+        fy + r * 0.75 * Math.sin((i * Math.PI) / 6),
+        (i * Math.PI) / 6,
+        0.22,
+        0.045,
+        0.2,
+        etched,
+        0.012
+      )
     const seeds = arc(fx, fy, r * 0.7, r * 0.7, 0, 2 * Math.PI, 12)
-    for (let i = 1; i < seeds.length; i++) k.tri([fx, fy, 0.012], [...seeds[i - 1], 0.012], [...seeds[i], 0.012], faint)
+    for (let i = 1; i < seeds.length; i++)
+      k.tri([fx, fy, 0.012], [...seeds[i - 1], 0.012], [...seeds[i], 0.012], faint)
     // Two great scrolls at the foot and smaller ones on their stems.
     for (const s of sides) {
-      spiral(k, s * 0.6, 0.48, 0.42, 1.9, s > 0 ? Math.PI * 0.55 : Math.PI * 0.45, -s, 0.055, etched, 0.016)
-      spiral(k, s * 0.88, kind === 0 || s === flip ? 1.02 : 1.2, 0.2, 1.4, s > 0 ? Math.PI : 0, s, 0.035, etched, 0.016)
-      stroke(k, arc(s * 0.5, 0.95, 0.42, 0.95, s > 0 ? -0.6 : Math.PI + 0.6, s > 0 ? 1.1 : Math.PI - 1.1, 8), 0.04, 0.02, etched, 0.014)
-      for (let i = 0; i < 4; i++) leaf(k, s * (0.2 + i * 0.22), 0.1, Math.PI / 2 - s * (0.5 + i * 0.12), 0.42, 0.07, -s * 0.5, faint, 0.006)
+      spiral(k, s * 0.56, 0.56, 0.5, 2.1, s > 0 ? Math.PI * 0.55 : Math.PI * 0.45, -s, 0.085, etched, 0.016)
+      for (let i = 0; i < 5; i++) {
+        // Small leaves on the back of the scroll.
+        const a = Math.PI / 2 - s * (0.5 + i * 0.62)
+        leaf(
+          k,
+          s * 0.56 + 0.5 * Math.cos(a),
+          0.56 + 0.5 * Math.sin(a),
+          a + s * 0.5,
+          0.24,
+          0.05,
+          -s * 0.7,
+          faint,
+          0.01
+        )
+      }
+      spiral(
+        k,
+        s * 0.84,
+        kind === 0 || s === flip ? 1.3 : 1.42,
+        0.22,
+        1.6,
+        s > 0 ? Math.PI : 0,
+        s,
+        0.035,
+        etched,
+        0.016
+      )
+      stroke(
+        k,
+        arc(s * 0.62, 0.78, 0.3, 0.5, s > 0 ? -0.5 : Math.PI + 0.5, s > 0 ? 1 : Math.PI - 1, 10),
+        0.028,
+        0.01,
+        faint,
+        0.014
+      )
+      for (let i = 0; i < 4; i++)
+        leaf(
+          k,
+          s * (0.2 + i * 0.22),
+          0.1,
+          Math.PI / 2 - s * (0.5 + i * 0.12),
+          0.42,
+          0.07,
+          -s * 0.5,
+          faint,
+          0.006
+        )
     }
     const [sx, sy] = [-flip * 0.62, h * 0.66]
     spiral(k, sx, sy, 0.24, 1.5, -Math.PI / 2, flip, 0.035, etched, 0.016)
-    stroke(k, [[-flip * 0.9, 0.9], [-flip * 1, 1.3], [-flip * 0.92, 1.6], [sx, sy - 0.24]], 0.04, 0.03, etched, 0.016)
+    stroke(
+      k,
+      [
+        [-flip * 0.8, 1.05],
+        [-flip * 0.9, 1.22],
+        [-flip * 0.9, 1.4],
+        [-flip * 0.8, 1.53],
+        [sx, sy - 0.24],
+      ],
+      0.012,
+      0.032,
+      etched,
+      0.016
+    )
   })
 }
 
@@ -119,9 +225,7 @@ function joints(k: Kit, x0: number, x1: number, y0: number, y1: number) {
 export function butteryFront(k: Kit, p: Vec2[], base: number) {
   const end = p[13][0],
     { end: e, pier, jamb, back, deep } = porch
-  // Avenue front, in its own plane. The wall is seen from the north, so X
-  // runs west.
-  // The outline frame has +Z out of this front already.
+  // Avenue front. The frame has +Z out of it already.
   let x = jamb
   for (let i = 0; i < count; i++) {
     const a = first + i * pitch,
@@ -165,10 +269,6 @@ export function butteryFront(k: Kit, p: Vec2[], base: number) {
     k.box(0, 2.42, 0.03, w, 0.12, 0.08, dark)
   })
   // Side light in the west jamb, and dark metal beside the library door.
-  side(k, [jamb, back], [jamb, 0], (w) => {
-    // Seen from inside the porch, which lies to the east of it.
-    void w
-  })
   k.at(jamb, 0, back / 2, -Math.PI / 2, () => {
     const w = -back
     k.box(0, 1.45, -0.06, w, 2.95, 0.1, orange)
@@ -181,17 +281,14 @@ export function butteryFront(k: Kit, p: Vec2[], base: number) {
   })
   // Metal fascia over the opening to the east, level with the next canopy.
   side(k, [e, back], [e, -deep], (w) => {
-    for (let i = 0; i < 3; i++) k.box(0, 2.98 + i * 0.29, -0.1 - i * 0.012, w, 0.282, 0.2, i % 2 ? zinc : 'enamel:#97a2a5')
+    for (let i = 0; i < 3; i++)
+      k.box(0, 2.98 + i * 0.29, -0.1 - i * 0.012, w, 0.282, 0.2, i % 2 ? zinc : 'enamel:#97a2a5')
     k.box(0, 3.74, -0.1, w, 0.06, 0.3, seam)
   })
   // Steel rails close to both jambs.
-  for (const [u, s] of [
-    [pier + 0.07, 1],
-    [jamb - 0.07, -1],
-  ]) {
+  for (const u of [pier + 0.07, jamb - 0.07]) {
     for (const v of [-0.12, -0.95]) k.box(u, 0.52, v, 0.045, 0.98, 0.045, steel)
     k.rod(u, 1.01, -0.06, u, 1.01, -1.02, 0.024, steel, 8)
-    void s
   }
   // Coping, terrace and its railing.
   const west = p[14][1]
@@ -203,10 +300,10 @@ export function butteryFront(k: Kit, p: Vec2[], base: number) {
   cope([e, 0], [end, 0])
   cope([e, -deep], [e, 0])
   cope(p[13], p[14])
-  void crown
   wall(k, p[13], p[14], base, top, orange, (w) => joints(k, -w / 2, w / 2, 0, top))
   // Party walls. Clough Hall and its kitchens stand against them.
-  for (const i of [14, 0, 1, 2, 3, 4, 5, 6]) wall(k, p[i], p[(i + 1) % 15], base, terrace - 0.05, orange)
+  for (const i of [14, 0, 1, 2, 3, 4, 5, 6])
+    wall(k, p[i], p[(i + 1) % 15], base, terrace - 0.05, i === 6 ? zinc : orange)
   const step = p[3][1],
     notch = p[2][1]
   deck(k, e + 1.1, end - 0.1, step, -0.1, terrace)
@@ -226,5 +323,4 @@ export function butteryFront(k: Kit, p: Vec2[], base: number) {
   rail([e + 0.5, -0.5], [end - 0.5, -0.5])
   rail([e + 0.5, -deep], [e + 0.5, -0.5])
   rail([end - 0.5, -0.5], [end - 0.5, west + 0.4])
-  void flatLead
 }

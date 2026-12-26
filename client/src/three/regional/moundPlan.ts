@@ -68,11 +68,13 @@ export const moundFloors: Floor[] = [
     [0, 1, 2, 7],
     [7, 2, 3, 6],
     [6, 3, 4, 5],
-  ].map((ids): Floor => ({
-    way,
-    corners: ids.map((i) => [brow[i][0], crown, brow[i][1]]) as Floor['corners'],
-    rails: 0,
-  })),
+  ].map(
+    (ids): Floor => ({
+      way,
+      corners: ids.map((i) => [brow[i][0], crown, brow[i][1]]) as Floor['corners'],
+      rails: 0,
+    })
+  ),
 ]
 
 /** Stone seat round the sundial, half its width and its height. */

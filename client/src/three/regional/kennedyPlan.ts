@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { moundSolids } from './moundPlan'
-import { frameAt, solidQuad, type Solid } from './solidSpans'
+import { frameAt, solidQuad, solidShrub, type Solid } from './solidSpans'
 
 // The Buttery of Newnham College as walkers meet it. U runs west along its
 // front on Sidgwick Avenue, V north out of it. The map draws the entrance
@@ -28,17 +28,25 @@ export function butteryRing(ring: Vec2[]): Vec2[] {
     ...ring.slice(13),
   ]
 }
+/** The garden front of the Kennedy Building: U from its west corner, V out of it. */
+export const front = { at: [-809.7, 416.1] as Vec2, turn: Math.atan2(416.1 - 418, -780.8 + 809.7) }
+/** Taller shrubs of its border: place, width and height. By eye from the view of 2000 and the college's own pages. */
+export const shrubs: [u: number, v: number, w: number, h: number][] = [
+  [8.3, 1.3, 1.1, 1.3],
+  [21.2, 1.5, 1.4, 1.3],
+  [23.4, 1.2, 1.2, 1.1],
+  [27.9, 1.5, 2.3, 1.6],
+  [30.3, -1.6, 2.1, 1.4],
+  [30.2, -7.9, 2, 1.2],
+]
+const onFront = frameAt(front.at, front.turn)
 /** Brick pier at the corner of the porch, and the seat on the Mound. */
 export const kennedySolids: Solid[] = [
   solidQuad(
     'buttery-pier',
-    [
-      at(porch.end, 0),
-      at(porch.pier, 0),
-      at(porch.pier, -porch.deep),
-      at(porch.end, -porch.deep),
-    ],
+    [at(porch.end, 0), at(porch.pier, 0), at(porch.pier, -porch.deep), at(porch.end, -porch.deep)],
     4
   ),
+  ...shrubs.flatMap(([u, v, w, h], i) => solidShrub('kennedy-shrub-' + i, onFront(u, v), w, h)),
   ...moundSolids,
 ]

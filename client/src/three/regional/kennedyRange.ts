@@ -1,19 +1,15 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { deck, dullLead, dusky, flatLead, girdle, panel, pipe, roof, sash } from './cloughHall'
+import { deck, dusky, girdle, panel, pipe, roof, sash } from './cloughHall'
 import {
   arc,
   carved,
   cut,
   iron,
   lead,
-  leadFlat,
   pane,
   panes,
-  plane,
-  red,
   ribbon,
-  rubbed,
   shapedWall,
   side,
   sides,
@@ -32,9 +28,14 @@ const eave = 7.4,
   bend = 10.2,
   crest = 13.05,
   slope = 0.55
-const stone = 'stone:#cfc2a3',
-  worn = 'stone:#8f8672',
-  brown = 'brick:#c09a88',
+// Brown-red facing brick and bright rubbed brick. The two differ more here
+// than on Clough Hall, on every photograph since 2000.
+const red = 'brick:#d2a897',
+  field = 'brick:#b58c7d',
+  rubbed = 'brick:#f2ac88'
+const stone = 'portland:#d6ccb6',
+  worn = 'stone:#978e7a',
+  brown = 'brick:#a98776',
   dim = 'glass:#5d7384'
 /** Distance in from the wall and height along the bell-cast lower slope. */
 const cast: Vec2[] = [
@@ -47,11 +48,11 @@ const start = 0.85,
   top = bend + 0.2
 
 // Rusticated brick: level courses with a sunk joint between them.
-export function quoin(k: Kit, x: number, w: number, low: number, high: number, out = 0.07) {
-  const n = Math.max(1, Math.round((high - low) / 0.37)),
+export function quoin(k: Kit, x: number, w: number, low: number, high: number, out = 0.09) {
+  const n = Math.max(1, Math.round((high - low) / 0.38)),
     step = (high - low) / n
   for (let i = 0; i < n; i++)
-    k.box(x, low + (i + 0.5) * step, out / 2 - 0.03, w, step - 0.055, out + 0.06, rubbed)
+    k.box(x, low + (i + 0.5) * step, out / 2 - 0.03, w, step - 0.07, out + 0.06, rubbed)
 }
 /** One at both ends of a wall. They pass the corner, so two walls meet in one block. */
 function corners(k: Kit, w: number, low: number, high: number, which = sides) {
@@ -111,11 +112,15 @@ export function spokes(
 ) {
   const f = 0.07,
     h = spring - low
-  const at = (t: number, s: number): Vec2 => [x + (r - f / 2) * s * Math.cos(t), spring + (ry - f / 2) * s * Math.sin(t)]
+  const at = (t: number, s: number): Vec2 => [
+    x + (r - f / 2) * s * Math.cos(t),
+    spring + (ry - f / 2) * s * Math.sin(t),
+  ]
   const curve = (s: number, m: number) => Array.from({ length: m + 1 }, (_, i) => at((Math.PI * i) / m, s))
   k.box(x, low + h / 2, z, 2 * r - f, h, 0.02, tint)
   const rim = curve(1, 12)
-  for (let i = 1; i < rim.length; i++) k.tri([x, spring, z + 0.01], [...rim[i - 1], z + 0.01], [...rim[i], z + 0.01], tint)
+  for (let i = 1; i < rim.length; i++)
+    k.tri([x, spring, z + 0.01], [...rim[i - 1], z + 0.01], [...rim[i], z + 0.01], tint)
   ribbon(k, rim, z + 0.02, f, 0.09, white)
   ribbon(k, curve(0.52, 8), z + 0.02, 0.03, 0.04, white)
   for (let i = 1; i < n; i++) {
@@ -151,7 +156,17 @@ function dormer(k: Kit, x: number, units = 1) {
 }
 
 // Tall stack with a blind arch on two sides and four oversailing courses.
-function chimney(k: Kit, x: number, z: number, low: number, high: number, w: number, d: number, tint = brown, niche = true) {
+function chimney(
+  k: Kit,
+  x: number,
+  z: number,
+  low: number,
+  high: number,
+  w: number,
+  d: number,
+  tint = brown,
+  niche = true
+) {
   const cap = high - 0.62,
     neck = high - 2.6
   k.box(x, (low + cap) / 2, z, w, cap - low, d, tint)
@@ -165,7 +180,17 @@ function chimney(k: Kit, x: number, z: number, low: number, high: number, w: num
     k.box(x, cap + y, z, w + 2 * out, 0.12, d + 2 * out, y ? tint : dusky)
   k.box(x, cap + 0.36, z, w + 0.18, 0.1, d + 0.18, dusky)
   k.box(x, cap + 0.44, z, w - 0.1, 0.1, d - 0.1, tint)
-  for (const s of sides) k.cyl(x + (w > d ? s * w * 0.24 : 0), cap + 0.58, z + (w > d ? 0 : s * d * 0.24), 0.1, 0.12, 0.24, 'brick:#d8b08d', 8)
+  for (const s of sides)
+    k.cyl(
+      x + (w > d ? s * w * 0.24 : 0),
+      cap + 0.58,
+      z + (w > d ? 0 : s * d * 0.24),
+      0.1,
+      0.12,
+      0.24,
+      'brick:#d8b08d',
+      8
+    )
   if (!niche) return
   for (const s of sides) {
     const face = z + s * (d / 2 + 0.004),
@@ -189,8 +214,6 @@ function cornice(k: Kit, a: Vec2, b: Vec2, ends: [number, number] = [0.5, 0.5]) 
     for (let i = 0; i < n; i++) k.box(l + ((i + 0.5) * (r - l)) / n, eave - 0.15, 0.29, 0.13, 0.09, 0.3, white)
   })
 }
-
-export type Outline = { p: Vec2[]; base: number }
 
 // Mansard on an outline with a notch in its north-east corner.
 function mansard(k: Kit, p: Vec2[]) {
@@ -383,18 +406,22 @@ const outlineOf: Vec2[] = [
 function gable(k: Kit, x: number, outer: number) {
   k.at(x, 0, 0, 0, () => {
     shapedWall(k, outlineOf, 0, -0.36, red)
-    // Lead on the shoulders. It is broad and pale, and shows from below.
+    // Lead on the shoulders. It is broad and pale, and shows from below. The
+    // two gables meet in a short valley over a shared scroll.
     for (const s of sides) {
-      const line = outlineOf.map(([u, y]): Vec2 => [s * (u + 0.03), y])
-      ribbon(k, line.slice(1), -0.12, 0.09, 0.62, lead)
-      // Carved disc in the scroll. The two gables share the middle one.
-      const u = s * 1.86,
+      const out = s === outer,
+        line = outlineOf.slice(out ? 1 : 3).map(([u, y]): Vec2 => [s * (u + 0.03), y])
+      ribbon(k, line, -0.12, 0.09, 0.62, lead)
+      if (!out && x > 0) continue
+      const at = out ? s * 1.88 : s * 2.275,
         y = 8.62
-      if (s !== outer && x > 0) continue
-      const at = s === outer ? u : s * 2.275
-      k.cyl(at, y, 0.05, 0.34, 0.34, 0.16, dusky, 14, Math.PI / 2)
-      k.cyl(at, y, 0.14, 0.23, 0.23, 0.06, rubbed, 12, Math.PI / 2)
-      k.cyl(at, y, 0.17, 0.12, 0.12, 0.06, carved, 10, Math.PI / 2)
+      if (!out) {
+        k.box(at, 8.5, -0.18, 0.7, 1.32, 0.34, red)
+        k.box(at, 9.19, -0.12, 0.66, 0.09, 0.62, lead)
+      }
+      k.cyl(at, y, 0.05, 0.36, 0.36, 0.16, dusky, 16, Math.PI / 2)
+      k.cyl(at, y, 0.14, 0.25, 0.25, 0.06, rubbed, 14, Math.PI / 2)
+      k.cyl(at, y, 0.17, 0.13, 0.13, 0.08, carved, 10, Math.PI / 2)
     }
     gridArch(k, 0, 7.88, 7.92, 2.3, 8, { posts: [3, 5], pitch: 0.36, surround: 0.24, z: 0.02, sill: false })
     k.box(0, 9.28, 0.05, 0.24, 0.5, 0.18, carved)
@@ -701,7 +728,7 @@ export function avenueRange(k: Kit, p: Vec2[], base: number) {
       if (i) k.box(x - pitch / 2, 5.3, 0, 0.48, 2.1, 0.1, rubbed)
       if (i) column(k, x - pitch / 2, base)
     }
-    k.box(0, 5.2, -0.19, w, 2.9, 0.3, red)
+    k.box(0, 5.2, -0.19, w, 2.9, 0.3, field)
     k.box(0, 4.31, 0, w, 0.2, 0.1, rubbed)
     k.box(0, 6.28, 0, w, 0.26, 0.1, rubbed)
     for (const s of sides) {
@@ -777,15 +804,30 @@ export function avenueRange(k: Kit, p: Vec2[], base: number) {
       g = f - 0.32,
       z = n + 1.2,
       ridge = 9.75
-    panel(k, [[x - o, y + 0.06, g], [x + o, y + 0.06, g], [x, ridge, g + o]], tile, [0, 1, -1])
+    panel(
+      k,
+      [
+        [x - o, y + 0.06, g],
+        [x + o, y + 0.06, g],
+        [x, ridge, g + o],
+      ],
+      tile,
+      [0, 1, -1]
+    )
     for (const s of sides)
-      panel(k, [[x + s * o, y + 0.06, g], [x + s * o, y + 0.06, z], [x, ridge, z], [x, ridge, g + o]], tile, [s, 1, 0])
+      panel(
+        k,
+        [
+          [x + s * o, y + 0.06, g],
+          [x + s * o, y + 0.06, z],
+          [x, ridge, z],
+          [x, ridge, g + o],
+        ],
+        tile,
+        [s, 1, 0]
+      )
   }
   chimney(k, 14.6, -11.35, 6.6, 15.5, 1.35, 1.1)
   k.box(14.6, 8.4, -11.35, 1.75, 0.2, 1.5, dusky)
   k.box(14.6, 7.5, -11.35, 1.6, 1.8, 1.35, brown)
-  void leadFlat
-  void dullLead
-  void flatLead
-  void plane
 }

@@ -1,5 +1,5 @@
 import { avenueRange, house } from '../regional/kennedyRange'
-import { moundGarden } from '../regional/moundGarden'
+import { kennedyBorder, moundGarden } from '../regional/moundGarden'
 import { inFrame, red, tile } from '../regional/newnhamLibrary'
 import type { BuildingDetail } from './types'
 
@@ -32,6 +32,7 @@ const model: BuildingDetail = {
       house(k, p, base)
       avenueRange(k, p, base)
     })
+    kennedyBorder(k)
     moundGarden(k)
     return true
   },
