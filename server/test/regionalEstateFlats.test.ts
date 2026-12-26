@@ -19,6 +19,7 @@ import {
 import { toWorld } from '../../client/src/three/regional/homePlan'
 import {
   westCars,
+  westFences,
   westGarages,
   westPaths,
   westShrubs,
@@ -270,6 +271,15 @@ test('The ground at the west end is open along its paths and solid where somethi
     }
   for (const { at } of [...westTrees, ...westShrubs]) assert.ok(!streetClear(...at, 0.1), String(at))
   for (const { centre } of westCars) assert.ok(!streetClear(...centre, 0.1), String(centre))
+  // Nobody walks through the fence of No 67, and the lawn between it and the flats stays open.
+  for (const { line } of westFences)
+    assert.ok(!streetClear((line[0][0] + line[1][0]) / 2, (line[0][1] + line[1][1]) / 2, 0.1), String(line))
+  for (const p of [
+    [2212, 1576],
+    [2211.4, 1566.5],
+    [2214.6, 1559],
+  ] as Vec2[])
+    assert.ok(streetClear(...p, 0.33), 'lawn beside 67 ' + p)
   // The yard and the lane can be walked from the back fence to the flats at the archway.
   for (const p of [
     [2259.5, 1769],

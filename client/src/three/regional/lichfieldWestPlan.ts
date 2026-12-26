@@ -12,6 +12,8 @@ import { boundarySpan } from './boundarySpan'
 // https://www.geograph.org.uk/photo/6725403 (January 2021)
 // https://www.geograph.org.uk/photo/7370041 (December 2022)
 // https://www.geograph.org.uk/photo/7729871 (March 2024)
+// A fifth, matched in the same way, has the lawn between No 67 and the flats:
+// https://www.geograph.org.uk/photo/8215463 (December 2025)
 // The garages, their yard and lane and the paths are on the council's site plan of September
 // 2023, and the garages are 2.3 m high in the Environment Agency survey flown on 11 December
 // 2019. See estatePlan.ts. On the plan the lane comes from the road through an archway between
@@ -28,6 +30,8 @@ export const westTrees: Tree[] = [
   { block: corner, at: [2234.7, 1583.9], h: 10.6, r: 3.1, clear: 3.2, girth: 0.21 },
   // Small spreading tree on the lawn
   { block: corner, at: [2232.1, 1573.6], h: 5.8, r: 2.7, clear: 1.6, girth: 0.12 },
+  // Tall tree against the fence of No 67. Its limbs are in the survey of 2019 within a metre of here.
+  { block: corner, at: [2207.9, 1572.8], h: 15.2, r: 5, clear: 5.6, girth: 0.3 },
 ]
 
 /** Loose shrubs along the walls: middle, size and colour. */
@@ -38,6 +42,8 @@ export const westShrubs: { block: string; at: Vec2; size: number; tint: string }
   { block: corner, at: [2232.3, 1569.3], size: 1.3, tint: '#5d7a40' },
   { block: corner, at: [2234.2, 1568.4], size: 1.6, tint: '#a3a548' },
   { block: corner, at: [2237.6, 1566.3], size: 1.1, tint: '#b0ac4a' },
+  // Low plant at the foot of the gable by the footway
+  { block: corner, at: [2219.9, 1579.95], size: 0.5, tint: '#4f7040' },
 ]
 
 /** Cars in the court beside the stair of 93–103, as examples: middle, turn of the nose and paint. */
@@ -130,7 +136,7 @@ export const westKerb: { block: string; line: Vec2[] } = {
 }
 /** Tarmac paths which the map leaves out: middle line and width. */
 export const westPaths: { block: string; line: Vec2[]; wide: number }[] = [
-  // From the footway to the stairs of 93–103 and, as an estimate, of 69–79
+  // From the footway to the stair of 93–103. Grass runs up to the wall of 69–79 without a path.
   {
     block: court,
     line: [
@@ -138,15 +144,6 @@ export const westPaths: { block: string; line: Vec2[]; wide: number }[] = [
       [2236.1, 1586.3],
     ],
     wide: 1.6,
-  },
-  {
-    block: corner,
-    line: [
-      [2215.9, 1571.6],
-      [2214.4, 1572.4],
-      [2218.9, 1580.9],
-    ],
-    wide: 1.4,
   },
   // Along both sides of 110 to 132 and round the south gable
   {
@@ -264,6 +261,43 @@ export const westPosts: Vec2[] = [
   [2313.2, 1756.9],
 ]
 
+/**
+ * Dark upright boards between the lawn and No 67, low beside the house. The rear part is an
+ * estimate, up to the fence across the end of that garden.
+ */
+export const westFences: { block: string; line: Vec2[]; high: number }[] = [
+  {
+    block: corner,
+    line: [
+      [2206.4, 1575.5],
+      [2210.55, 1564.15],
+    ],
+    high: 0.92,
+  },
+  {
+    block: corner,
+    line: [
+      [2210.55, 1564.15],
+      [2213.9, 1552.7],
+    ],
+    high: 1.75,
+  },
+]
+/** Short timber post at the edge of that lawn. */
+export const westStub = { block: corner, at: [2218, 1578.6] as Vec2, high: 0.45 }
+/**
+ * Kerb at the west corner of Neville Road, from that road to Lichfield Road, with double yellow
+ * lines. The photograph has their end in Lichfield Road. Their length in Neville Road is an estimate.
+ */
+export const westLines: { block: string; kerb: Vec2[] } = {
+  block: corner,
+  kerb: [
+    [2227.27, 1602.54],
+    [2229.16, 1593.74],
+    [2220.7, 1590.66],
+  ],
+}
+
 /** The row of five garages between 132 and 158. Their doors look west to the yard. The paints are estimates. */
 export const westGarages = {
   block: garageBlock,
@@ -304,6 +338,16 @@ export const lichfieldWestEdges = [
     id: garageBlock + '-post-' + i,
     height: 0.95,
   })),
+  ...westFences.map(({ block, line: [a, b], high }, i) => ({
+    ...boundarySpan(a, b, 0.1),
+    id: block + '-fence-' + i,
+    height: high,
+  })),
+  {
+    ...boundarySpan([westStub.at[0] - 0.05, westStub.at[1]], [westStub.at[0] + 0.05, westStub.at[1]], 'square'),
+    id: westStub.block + '-stub',
+    height: westStub.high,
+  },
   { ...garageSpan(), id: garageBlock + '-garages', height: westGarages.high },
 ]
 function garageSpan() {

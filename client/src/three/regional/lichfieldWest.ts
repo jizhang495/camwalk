@@ -2,17 +2,22 @@ import type { Feature, Vec2 } from '../../geo'
 import { rigid, terrain, type Kit } from '../kit'
 import { yawOf } from '../streetPlan'
 import { broadTree } from './castleEndTrees'
+import { closeBoards } from './closeBoards'
 import { paintFlats, type FlatOptions } from './estateFlats'
 import { coat } from './homeFinish'
 import { paintWall } from './homeFronts'
 import { homeTypes } from './homeTypes'
+import { noWaiting } from './laidPavement'
 import {
   westCars,
+  westFences,
   westGarages,
   westKerb,
+  westLines,
   westPaths,
   westPosts,
   westShrubs,
+  westStub,
   westTarmac,
   westTrees,
 } from './lichfieldWestPlan'
@@ -21,7 +26,8 @@ import { along, garageDoor, pave, shrub } from './placeParts'
 
 const leaf = ['#6f8a55', '#5f7a49', '#7f9863', '#8ba073'],
   bark = '#665f53',
-  tarmac = 'asphalt:#8d8a85'
+  tarmac = 'asphalt:#8d8a85',
+  darkBoards = ['#5d554b', '#565046', '#655c50', '#4f493f']
 // The brick of the flats
 const buff = coat(homeTypes.estateRow.wall)
 
@@ -93,6 +99,14 @@ export function paintWest(k: Kit, site: Feature, options: FlatOptions) {
     for (const quad of strip(line, wide)) pave(k, quad, 0.006, tarmac)
   if (westKerb.block === site.id)
     along(k, westKerb.line, 0.9, (size) => k.box(0, 0.01, 0, size + 0.01, 0.08, 0.12, 'concrete:#b9b4a8'))
+  if (westLines.block === site.id) noWaiting(k, westLines.kerb)
+  if (westStub.block === site.id)
+    terrain(k, () =>
+      k.box(westStub.at[0], westStub.high / 2 - 0.05, westStub.at[1], 0.1, westStub.high + 0.1, 0.1, '#7a7064')
+    )
+  terrain(k, () => {
+    for (const { line, high } of own(westFences)) closeBoards(k, line, high, darkBoards)
+  })
   if (westGarages.block === site.id) {
     garages(k)
     for (const [x, z] of westPosts)
