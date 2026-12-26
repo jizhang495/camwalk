@@ -71,7 +71,7 @@ export const yard: Yard = {
       kind: 'leaves',
       line: [
         [2274, 1597.4],
-        [2278, 1597.3],
+        [2277.4, 1597.3],
       ],
       height: 2.3,
       tint: '#56743a',
@@ -82,6 +82,7 @@ export const yard: Yard = {
     [2273.6, 1590.9, 2, '#6f8a45'],
     [2272.2, 1601, 1.1, '#7f9061'],
     [2276, 1600.4, 1.7, '#5d7f45'],
+    [2278.5, 1597.3, 2, '#56743a'],
   ],
 }
 const { walls, solids } = frontGuards(yard)
