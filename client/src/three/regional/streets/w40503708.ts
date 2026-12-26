@@ -10,8 +10,11 @@ import type { StreetStudy } from '../streetStudies'
 //
 // Seen: doors, bays, window heads, paint and front walls, on the photographs of
 // 2012 in Allan Brigham's house histories of the road (second edit October 2017).
-// https://capturingcambridge.org/mill-road-area/hemingford-road/
-// The planted corner and the green door at the north end were there in 2021 too.
+// https://capturingcambridge.org/wp-content/uploads/2026/02/Hemingford-Road-House-Histories.1.-Odd-numbers.-1-129.pdf
+// https://capturingcambridge.org/wp-content/uploads/2026/02/Hemingford-Road-House-Histories.2.-Even-numbers.-Romsey-Mill-112.pdf
+// The four at the north end, with lintels, courses and the green and blue doors,
+// on an undated photograph uploaded in 2021.
+// https://capturingcambridge.org/romsey/hemingford-road/50-hemingford-road/
 //
 // Estimates: the party lines between the six homes north of Romsey Mill, the
 // whole front of the last four houses on the west side, side and rear windows,
@@ -23,7 +26,6 @@ const red = 'brick:#9c5340',
   dark = 'gault:#857659',
   stone = 'render:#ebe8df',
   ochre = 'render:#cdb98f',
-  white = '#ebe8df',
   cream = '#e8e0c8',
   black = '#26282a',
   blue = '#35557f',
@@ -412,23 +414,22 @@ export default {
         ],
       ],
     },
-    // Built in 1904: one broad window to each floor, red courses, and each pair
-    // of doors under one flat white head.
+    // Built in 1904: one broad window to each floor, three red courses, and a
+    // small cross in every white lintel.
     {
       type: 'bandedRow',
       edge: 2,
       eaves: 5.9,
       ridge: 7.8,
       depth: 7,
-      wall: 'gault:#b5a584',
+      wall: 'gault:#a89a7c',
       band: red,
-      bandAt: [2.95, 5.2],
+      bandAt: [0.66, 2.8, 3.28],
       bandHigh: 0.14,
       dentil: red,
       cogged: 'none',
       lintel: stone,
-      porch: 'hood',
-      porchShared: true,
+      motif: true,
       upperWindows: [[0.68, 1.35, 2]],
       lower: [[0.68, 1.35, 2]],
       garden: 'paved',
@@ -439,6 +440,7 @@ export default {
           'L',
           {
             paint: '#ddd9cc',
+            lintel: 'render:#ebe8de',
             outrigger: [
               { side: 'left', two: 5, one: 1 },
               { side: 'right', two: 2 },
@@ -460,8 +462,9 @@ export default {
           'w430040901',
           'L',
           {
-            paint: crimson,
-            frame: '#93383a',
+            // Repainted since 2012, when door and frames were red.
+            paint: '#23566b',
+            lintel: 'render:#ebe8de',
             outrigger: [
               { side: 'left', two: 4.7, one: 1 },
               { side: 'right', two: 2, one: 3.5 },
@@ -472,7 +475,9 @@ export default {
           'w430040916',
           'R',
           {
-            paint: '#3d7a5c',
+            paint: '#5d7a68',
+            lower: [[0.68, 1.6, 3]],
+            wideMiddle: true,
             outrigger: [
               { side: 'left', two: 2, one: 2.5 },
               { side: 'right', two: 4.5, one: 1 },
@@ -700,7 +705,7 @@ export default {
               0: {
                 paint: black,
                 outrigger: { two: 2.6, side: 'right' },
-                plaque: [0.97, 3.55, 0.7, 0.4, 'A.D. 1881'],
+                plaque: [0.5, 3.6, 0.55, 0.32, 'A.D. 1881'],
               },
               1: { paint: '#33231d', outrigger: { two: 2.6, side: 'left', wide: 1.7 } },
               2: { paint: '#8b9a84', upperWindows: [[0.6, 0.85, 1]], outrigger: { two: 2.6, side: 'right' } },
