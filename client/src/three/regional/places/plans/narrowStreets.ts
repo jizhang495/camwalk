@@ -2,11 +2,11 @@ import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
 import type { Edge } from '../../sturtonEdges'
 
-// Kerbs of six streets whose fronts stand too near to the mapped line for a road and two
+// Kerbs of seven streets whose fronts stand too near to the mapped line for a road and two
 // pavements of the usual width: Hemingford Road south of St Philip's Road, Ainsworth Street,
-// Romsey Terrace, Norfolk Street, Napier Street and Cyprus Road. Both pavements run up to the
-// fronts, which are measured, and leave about 0.95 m at the narrowest. The kerbs are estimates.
-// Cars, poles and lamps are in streets/ with the homes.
+// Romsey Terrace, Norfolk Street, Napier Street, Cyprus Road and Willow Walk. The pavements run
+// up to the fronts, which are measured, and leave about 0.95 m at the narrowest. The kerbs are
+// estimates. Cars, poles and lamps are in streets/ with the homes.
 
 type Sides = Record<-1 | 1, Edge>
 /** Metres along each way, to the kerb and to the back of the pavement, on the left (-1) and right. */
@@ -228,6 +228,38 @@ export const kerbs = {
       [174.6, 2.95, 4.43],
     ],
   },
+  // Willow Walk, the terrace on the left. On the right only a kerb runs along the garden walls
+  // and villas of New Square.
+  w3986869: {
+    [-1]: [
+      [0, 2.95, 4.43],
+      [56, 2.95, 4.43],
+      [62, 2.95, 4.05],
+      [108.9, 2.45, 3.54],
+      [110, 2.45, 3.54],
+      [111, 2.95, 4.17],
+      [131.9, 2.95, 4.15],
+      [132.5, 2.95, 4.43],
+      [136.1, 2.95, 4.43],
+    ],
+    1: [
+      [0, 2.75, 3],
+      [11.2, 2.75, 3],
+      [12, 2.1, 2.35],
+      [29.3, 2.1, 2.35],
+      [30, 2.75, 3],
+      [44.2, 2.75, 3],
+      [45, 2.4, 2.65],
+      [58.8, 2.4, 2.65],
+      [59.6, 1.95, 2.2],
+      [65, 1.95, 2.2],
+      [65.8, 2.7, 2.95],
+      [103.2, 2.7, 2.95],
+      [104, 2.5, 2.75],
+      [132.5, 2, 2.25],
+      [136.1, 2, 2.25],
+    ],
+  },
 } satisfies Record<string, Sides>
 
 /** Where a side street leaves no kerb, from one distance to another. */
@@ -288,6 +320,16 @@ export const mouths: Record<keyof typeof kerbs, Record<-1 | 1, Vec2[]>> = {
     1: [
       [0, 5.6],
       [170, 174.6],
+    ],
+  },
+  w3986869: {
+    [-1]: [
+      [0, 4.6],
+      [131.5, 136.1],
+    ],
+    1: [
+      [0, 4.6],
+      [131.5, 136.1],
     ],
   },
 }

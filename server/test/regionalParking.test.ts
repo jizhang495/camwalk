@@ -33,7 +33,10 @@ const onPavement = (way: string, side: number, x: number, z: number) =>
   (way === 'w3959621' && side < 0 && x > 2602 && z > 810 && z < 815.3) ||
   // The mapped line of Cowper Road lies too far west at its south end, 3.6 m from w171768719.
   // The height survey has 11 m from house to house there, enough for the road and both pavements.
-  (way === 'w3995583' && side > 0 && z > 1804.5 && z < 1818.6)
+  (way === 'w3995583' && side > 0 && z > 1804.5 && z < 1818.6) ||
+  // A planted bed before the west end of Doll's Close takes up the pavement of Willow Walk:
+  // https://www.geograph.org.uk/photo/8226630 (26 December 2025)
+  (way === 'w3986869' && side < 0 && x < 683)
 // Old houses, gardens and street trees reach into the drawn footways of Hobart,
 // Mawson and Glisson Roads and Norwich Street. On Sturton Street north of Sleaford Street the fronts of
 // w134271460 and w50926432 do, and the garden walls of Oswald Terrace. The flats
@@ -116,6 +119,8 @@ test('The parked rows keep both footways, through lanes and the Burleigh aisle o
           const edge = side ? edges?.[side] : undefined
           const kerb = edge ? kerbAt(edge, start + j) : half
           const foot = edge ? backAt(edge, start + j) - kerb : footWidth(road)
+          // Along a wall there can be a kerb and no pavement.
+          if (foot < 0.3) continue
           const [x, , z] = point(j / d, side * (kerb + foot / 2), 0)
           if (onPavement(id, side, x, z) && !streetClear(x, z, 0.46, true)) continue
           const room = side ? 0.46 : 0.77
