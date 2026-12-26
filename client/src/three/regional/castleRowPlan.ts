@@ -77,12 +77,18 @@ export const flatsFloors: Floor[] = (() => {
   ]
 })()
 
+const toward = ([x, z]: Vec2, [u, v]: Vec2, step = 0.2): Vec2 => {
+  const long = Math.hypot(u - x, v - z)
+  return [x + ((u - x) / long) * step, z + ((v - z) / long) * step]
+}
 /** The rooms beside the car ports. Walls and piers round the ports are solids of their own. */
 export const flatsRing = (points: Vec2[]): Vec2[] => [
   at(row.port, 0),
   points[1],
   points[2],
-  points[3],
+  // The mapped path squeezes past this corner, so a walker may brush it by 0.1 m.
+  toward(points[3], points[2], 0.9),
+  toward(points[3], at(row.port, rear(row.port))),
   at(row.port, rear(row.port)),
 ]
 const ports: Vec2[] = [at(-0.27, rear(-0.27)), at(0, 0), at(row.port, 0), at(row.port, rear(row.port))]

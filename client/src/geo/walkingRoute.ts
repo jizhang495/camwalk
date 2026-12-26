@@ -1255,6 +1255,20 @@ function grid() {
     false,
     'fitted'
   )
+  // The middle of the path behind the flats of Castle Row, a metre wide between two corners.
+  stroke(
+    [
+      [-310, -938.4],
+      [-312.865, -937.537],
+      [-315.173, -936.894],
+      [-316.18, -936.55],
+      [-316.95, -936.15],
+      [-319.7, -935.7],
+    ],
+    1,
+    false,
+    'fitted'
+  )
   // The pavement between the fronts of Trafalgar Street and the parked cars, about
   // a metre wide. Seven front doors open on to it.
   stroke(

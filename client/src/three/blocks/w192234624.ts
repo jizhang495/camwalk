@@ -6,7 +6,7 @@ import type { BuildingDetail } from './types'
 export default {
   id: 'w192234624',
   name: '9 Castle Row',
-  view: [-331.4, -902.8, -327.2, -894.8, 3.2],
+  view: [-330.9, -903.5, -327.2, -894.8, 3.2],
   mass: (k, b) => {
     if (b.points.length !== 4) return false
     onFront(k, b, 2, (s) => redHouse(k, s, true))

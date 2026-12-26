@@ -6,7 +6,7 @@ import type { BuildingDetail } from './types'
 export default {
   id: 'w127812947',
   name: '14 to 17 Castle Row',
-  view: [-351.2, -913.6, -343.8, -923.8, 3.4],
+  view: [-349.2, -925.6, -342.6, -921.4, 3.4],
   mass: (k, b) => {
     if (b.points.length !== 10) return false
     onFront(k, b, 9, (s) => terrace14(k, s))

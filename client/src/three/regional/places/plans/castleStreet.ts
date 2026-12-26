@@ -89,7 +89,7 @@ const beside = (s: number, paint: number, scale = 0.96) => {
   const at = (d: number): Vec2 => offset(peters, d, -(kerb - 1.05))
   return parked(at(s), at(s + 2), paint, scale)
 }
-export const streetCars = [beside(24.5, 1), beside(30.2, 4, 0.94), beside(36, 2), beside(66.5, 5), beside(72.4, 0, 0.94)]
+export const streetCars = [beside(24.5, 1), beside(36, 2), beside(41.6, 4, 0.94), beside(66.5, 5), beside(72.4, 0, 0.94)]
 
 /** Shelter of the bus stop: rear corners from left to right as seen from the road. */
 export const shelter: [Vec2, Vec2] = [offset(street, 15.4, 9.9), offset(street, 11.4, 9.9)]
@@ -98,7 +98,7 @@ export const lamps = [
   [20, -4.35],
   [38, 4.35],
   [79, 5],
-  [103, -4.45],
+  [103, -5.1],
   [122, 4.75],
 ].map(([s, r]) => {
   const at = offset(street, s, r),
@@ -111,7 +111,7 @@ export const peterLamps = [18, 60].map((s) => {
   return { at, yaw: Math.atan2(x - at[0], z - at[1]) }
 })
 export const bollards: Vec2[] = [
-  [-296.75, -887.55],
+  [-296.3, -886.7],
   [-308.45, -921.2],
 ]
 /** Bicycles against the rail of Bell's Court, on the side of the lane. */
@@ -131,13 +131,13 @@ export const shrubs: [x: number, z: number, size: number, tint: string][] = [
   [-291.6, -848.0, 1.1, '#6d8a48'],
   [-289.4, -849.6, 0.8, '#8a9a55'],
   [-302.9, -846.4, 1.4, '#4f7038'],
-  [-304.6, -849.4, 1.2, '#66803f'],
+  [-306.2, -850.4, 1.2, '#66803f'],
   [-303.2, -855.6, 1.1, '#7d9d6a'],
   [-296.8, -857.6, 1.3, '#5a7a43'],
 ]
 
 const plan: PlacePlan = {
-  bounds: [-315, -958, -242, -800],
+  bounds: [-319, -954, -228, -819],
   trees: [
     [-268, -903, 7.7, 5.2],
     [-264.5, -911.6, 8.5, 5.6],

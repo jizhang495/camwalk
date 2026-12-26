@@ -9,7 +9,7 @@ import { placeGuards } from '../../client/src/three/regional/places'
 import { offset } from '../../client/src/three/regional/yardPlan'
 import { streetClear } from '../../client/src/three/streetPlan'
 
-const guards = placeGuards.filter(({ id }) => /^(castleStreet|shellyGardens|magdaleneCripps)-/.test(id))
+const guards = placeGuards.filter(({ id }) => /^(castleStreet|shellyGardens|terraceGardens|magdaleneCripps)-/.test(id))
 /** Inside a convex outline, whichever way it runs. */
 const inside = (ring: Vec2[], [x, z]: Vec2) => {
   const sides = ring.map(([a, b], i) => {

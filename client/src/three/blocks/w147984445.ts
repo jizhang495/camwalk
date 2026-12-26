@@ -5,7 +5,7 @@ import type { BuildingDetail } from './types'
 const model: BuildingDetail = {
   id: 'w147984445',
   name: 'Mason’s Court',
-  view: [-372.94, -847.36, -367.87, -842.53, 2.4],
+  view: [-370.7, -846.1, -367.87, -842.53, 2.4],
   wall: brick,
   roof: slates,
   eaves: 3.75,
