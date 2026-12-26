@@ -77,6 +77,8 @@ function outline({ x, w, low, spring, crown }: Arched, margin = 0): Vec2[] {
   }
   return out
 }
+/** Only the lower half of the upper arches shows under the gutter. */
+const underEaves = 0.09
 /** Bricks on end over an opening, with their joints towards the centre of the curve. */
 function soldiers(k: Kit, o: Arched, deep = 0.225) {
   const inner = outline(o).slice(2),
@@ -328,7 +330,8 @@ function front(k: Kit, f: Frame, i: number, own: Home[]) {
         doorway(h.door, g),
       ]
       all.push(low, high, way)
-      for (const o of [low, high, way]) soldiers(k, o)
+      for (const o of [low, way]) soldiers(k, o)
+      soldiers(k, high, underEaves)
       boxSash(k, low, h.no)
       boxSash(k, high, h.no + 3)
       door(k, way, green)
@@ -358,7 +361,8 @@ function back(k: Kit, f: Frame, i: number, own: Home[]) {
         high = upper(h.window, top),
         way = doorway(h.door, f.ground(wall, h.door))
       all.push(low, high, way)
-      for (const o of [low, high, way]) soldiers(k, o)
+      for (const o of [low, way]) soldiers(k, o)
+      soldiers(k, high, underEaves)
       boxSash(k, low, no + 1)
       boxSash(k, high, no + 5)
       door(k, way, white, true)
@@ -698,7 +702,7 @@ export function tallCottage(k: Kit, site: Feature) {
       upper(tall.door, top - 0.06),
     ]
     for (const [i, o] of windows.entries()) {
-      soldiers(k, o)
+      soldiers(k, o, i ? underEaves : 0.225)
       boxSash(k, o, 43 + i)
     }
     // Round head with three vanes over a white door.
@@ -759,7 +763,7 @@ export function tallCottage(k: Kit, site: Feature) {
   onto(k, rear, () => {
     const windows = [upper(1.25, top - 0.06), upper(3.6, top - 0.06), lower(3.6, f.ground(rear, 3.6))],
       way = doorway(1.5, f.ground(rear, 1.5))
-    for (const o of [...windows, way]) soldiers(k, o)
+    for (const o of [...windows, way]) soldiers(k, o, o.crown > top - 0.3 ? underEaves : 0.225)
     windows.forEach((o, i) => boxSash(k, o, i + 2))
     door(k, way, white, true)
     brickwork(k, 0, rear.wide, f.base(rear), top, [...windows, way])
@@ -897,7 +901,7 @@ function lowWall(k: Kit, line: Vec2[]) {
         size / n - 0.011,
         0.105,
         d + 0.012,
-        ['#a9976f', '#9b8b69', '#b5a47c', '#8a7d62'][(i * 5 + j * 3) % 4]
+        ['#8f8264', '#82775d', '#9c8e6e', '#776d57'][(i * 5 + j * 3) % 4]
       )
     for (const s of [-1, 1]) k.box((s * (size - 0.012)) / 2, h / 2 - 0.1, 0, 0.01, h, d - 0.01, 'stock:#dcd8bf')
   })
