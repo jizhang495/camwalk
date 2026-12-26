@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Rayne Building, Silver Street bays",
+      "address": "Darwin College, Silver Street, Cambridge CB3 9EU",
+      "source": "https://commons.wikimedia.org/wiki/File:Darwin_College_-_Silver_Street_-_geograph.org.uk_-_1131555.jpg",
+      "windows": "The photograph dated 27 December 2008 shows the change from the tall white sashes of Newnham Grange to five bays of deep metal box windows. Dark slots flank the glass. The tall brick piers interrupt the grey horizontal bands and stand above the parapet."
+    },
+    {
+      "name": "Gatehouse and garden elevation",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1485694",
+      "windows": "Historic England’s listing of 8 June 2023 describes the 1967–69 gatehouse with studded lead doors, vertical lights, a splayed garden side and small openings on the west. The accommodation range has five bays on both sides and three dormers on each roof slope."
+    },
+    {
+      "name": "Roof and window section",
+      "source": "https://democracy.cambridge.gov.uk/documents/b18685/2%2BApr%2BCommittee%2BPlans%2BPack%2B02nd-Apr-2025%2B10.00%2BPlanning.pdf?T=9#page=29",
+      "windows": "The 2 April 2025 Cambridge City Council plans pack shows the door positions on page 8, window projections and the setback at the foot of the roof on page 29, and the relative heights of the parapet, dormers and four-storey stair tower on page 37."
+    }
+  ],
+  "issues": [
+    "The mapped two levels omit the upper accommodation. The ridge follows the regional 11.3 m estimate. The lower parapet, 11.73 m tower, lead folds and dormer heights are scaled from the section and adjoining Newnham Grange.",
+    "The north photograph gives an oblique view of the tower. The number of studs, jamb widths, return openings, garden framing and precise finishes are estimates from the listing and plans. The garden door follows the mapped facets. Both doors are closed in the walk.",
+    "Darwin College describes refurbishment in 2025–27 at https://www.darwin.cam.ac.uk/construction-and-degasification-plans/. Temporary screens, scaffolding and unverified glazing changes are omitted."
+  ],
+  "lastVerified": "2026-12-26"
+}

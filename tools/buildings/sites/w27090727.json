@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "The Hermitage, Silver Street",
+      "address": "Darwin College, Silver Street, Cambridge CB3 9EU",
+      "source": "https://democracy.cambridge.gov.uk/documents/b18685/2%2BApr%2BCommittee%2BPlans%2BPack%2B02nd-Apr-2025%2B10.00%2BPlanning.pdf?T=9#page=23",
+      "windows": "The street elevation on page 23 of the Cambridge City Council plans pack of 2 April 2025 places six two-storey bays alongside four taller bays. The double-height oriel breaks the two bands. The image on page 36 places the oriel, stack and low corner screen in the context of a proposed extension."
+    },
+    {
+      "name": "Garden bow and veranda",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1320391",
+      "windows": "Historic England’s entry amended 8 June 2023 identifies the gault brick house of 1853, its western addition around 1870 and the conversion of the former door to a window around 1970. It describes six-over-six sashes, three openings on each level of the bow, a conical roof and an iron veranda with four supports."
+    },
+    {
+      "name": "Newnham Road return",
+      "source": "https://democracy.cambridge.gov.uk/documents/s68691/24-03580-FUL%20Darwin%20College.pdf#page=14",
+      "windows": "The council report for April 2025 identifies the opaque glazing and sloping extension as proposed work. The return keeps the low screen and the earlier connection to the dining hall."
+    }
+  ],
+  "issues": [
+    "The two eaves lines and ridge heights are estimates scaled to the street drawing and regional survey. Historic England's six-over-six description guides the sash bars where the drawing shows fewer divisions.",
+    "The 2025 views include visualisations of proposed changes. No separate dated photograph was available to check the full garden and junction elevations. The mapped polygon approximates the curved bow. The corner screen, link glazing, stack profiles, rear casements and colours are inferred.",
+    "The oriel and veranda columns sit close to the wall for the mapped collision line. The canopy projects over the path. The decorative iron vines and tiled floor are omitted."
+  ],
+  "lastVerified": "2026-12-26"
+}
