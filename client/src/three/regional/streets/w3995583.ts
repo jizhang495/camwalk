@@ -35,6 +35,8 @@ const pair = {
   stackWall: 'brick:#7c5a4b',
   stackBand: 'brick:#7c5a4b',
   pots: 4,
+  // Runs in to the door over the floor of the porch.
+  stepColour: '#8e4a38',
   upperWindows: [[0.17, 0.75, 1]],
   screen: 'some',
   divider: 'fence',
