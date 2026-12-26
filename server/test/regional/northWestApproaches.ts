@@ -9,6 +9,7 @@ import { roadEnd } from '../../../client/src/three/regional/huntingdonRoad'
 import { on } from '../../../client/src/three/regional/places/plans/huntingdon'
 import { rails, hedges } from '../../../client/src/three/regional/places/plans/eddingtonAvenue'
 import { at, keepLeft, posts } from '../../../client/src/three/regional/places/plans/victoriaRefuge'
+import avenue from '../../../client/src/three/regional/places/eddingtonAvenue'
 import huntingdon from '../../../client/src/three/regional/places/huntingdonJunction'
 import madingley from '../../../client/src/three/regional/places/madingleyVerge'
 import victoria from '../../../client/src/three/regional/places/victoriaRefuge'
@@ -49,6 +50,26 @@ test('Huntingdon Road keeps its south-west lanes to the playing field path and e
     for (let i = 1; i < line.length; i++)
       for (const [p, q] of way('w430429949').points.slice(0, 3))
         assert.ok(nearest(p, q, line[i - 1], line[i]) > 2.5 ** 2)
+})
+
+test('The block paving from Eddington Avenue reaches the Huntingdon Road footway without a grass seam', () => {
+  const verge = new Ground(/^grass:/)
+  for (const _ of huntingdon.paint!(verge) ?? []);
+  const grass = verge.groundIndex.finish()
+  const f = way('w430429949')
+  const path = new Ground(/^setts:/)
+  for (const i of [0, 1]) avenue.ribbon!(path, f, i, roadSection(f, i))
+  const blocks = path.groundIndex.finish()
+  // The oblique join spans both segments and crosses the back of the asphalt.
+  for (const i of [0, 1]) {
+    const { point, d } = roadSection(f, i)
+    for (let s = 0.05; s < d; s += 0.05)
+      for (const r of [-1.75, -1, 0, 1, 1.75]) {
+        const [x, , z] = point(s / d, r, 0)
+        const top = surfaceHeight(blocks, x, z, -1)
+        assert.ok(top > -0.02 && surfaceHeight(grass, x, z, -1) < top, 'path at ' + [x, z])
+      }
+  }
 })
 
 test('Madingley Road has grass between the kerbs and paths, with hard crossings for the south drives', () => {

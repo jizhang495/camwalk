@@ -145,7 +145,11 @@ const part = ({ line, lift }: Edge, from: number, to?: number): Edge => ({
 })
 const paved = (k: Kit, edge: Edge) => {
   lip(k, low(edge, 0.22), 1, 1.9, 0.003, path)
-  strip(k, edge.line, 1.9, 2.4, 0.003, -0.05, meadow)
+  // The setts on w430429949 run under the back of the asphalt. Start
+  // the raised grass edge beyond the far corner of the crossing.
+  const [pastCrossing] = on(308, southEast(308))
+  const grassEdge = edge.line.filter(([x]) => x >= pastCrossing)
+  strip(k, grassEdge, 1.9, 2.4, 0.003, -0.05, meadow)
 }
 /** The shared path beside it lies lower. */
 const shared = (k: Kit, edge: Edge) => lip(k, low(edge, 0.22), 1, 1.4, -0.014, path)
