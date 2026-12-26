@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import type { OpenFloor } from './homePlan'
-import { solidLine, solidQuad, type Solid } from './solidSpans'
+import { solidLine, solidPost, solidQuad, type Solid } from './solidSpans'
 
 // Walls of the corner buildings and the newer houses round Catharine Street
 // where they leave their outlines on the map. U runs along the street front
@@ -137,6 +137,8 @@ export const cavendish = {
     [2.35, -1.5],
     [0.2, -1.5],
   ] as Vec2[],
+  /** The maple between the drives of nos 21 and 23. */
+  tree: { at: [8.5, -4.95] as Vec2, girth: 0.12 },
 }
 
 /** 67 and 69 Catharine Street, with a cut corner towards St Philip's Road. */
@@ -246,7 +248,8 @@ if (onJubilee) {
     }
     solids.push(
       ...solidLine('cavendish-place-back', map([0, yard], [end, yard]), 0.12, 1.75),
-      ...solidLine('cavendish-place-bed', map(...cavendish.planter), 0.2, 0.95)
+      ...solidLine('cavendish-place-bed', map(...cavendish.planter), 0.2, 0.95),
+      solidPost('cavendish-place-maple', at(...cavendish.tree.at), 2 * cavendish.tree.girth, 3)
     )
   }
 }

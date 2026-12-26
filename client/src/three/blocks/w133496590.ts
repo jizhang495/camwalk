@@ -2,7 +2,8 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { clump, foliage, leafyShrub } from '../plants'
 import { ground } from '../regional/catharineParts'
-import { cavendish as plan } from '../regional/catharinePlan'
+import { broadTree } from '../regional/castleEndTrees'
+import { cavendish as plan, frontOf } from '../regional/catharinePlan'
 import { endWall, flank, row, scroll, sideWing, yellow, type Home } from '../regional/cavendishRow'
 import { onFront, type Site } from '../regional/gwydirParts'
 import { railings } from '../regional/parkerParts'
@@ -13,8 +14,9 @@ import type { BuildingDetail } from './types'
 // north end. cavendishRow.ts names the photographs and draws the design which
 // the three rows share.
 // The pictures of September 2025 show nos 19 and 21 set back, the curved walls
-// at the north end and at the step, the door of no. 23 and the walled bed at
-// the corner, whose size and shrubs are estimates. The wing at the
+// at the north end and at the step, the door of no. 23, the maple in autumn
+// colours between the drives and the walled bed at the corner, whose size and
+// shrubs are estimates. The wing at the
 // south end is known from the survey and from its twin at no. 16. The colours
 // of the doors from no. 25 on are estimates, taken from the row opposite.
 const { step, count, back, deep, yard, wing } = plan
@@ -145,6 +147,21 @@ export default {
       forecourt(k, s)
       if (k.scope !== 'building') planter(k, s)
     })
+    const at = frontOf(plan.id, plan.edge)
+    if (at && k.scope !== 'building')
+      broadTree(k, {
+        at: at(...plan.tree.at),
+        h: 7,
+        r: 2.3,
+        girth: plan.tree.girth,
+        clear: 2,
+        limbs: 14,
+        sprays: 60,
+        size: 0.52,
+        tints: ['#b9793f', '#c98d4a', '#a88645', '#9c6a3c', '#8f8f4e'],
+        bark: '#75695c',
+        stems: 3,
+      })
     return true
   },
 } satisfies BuildingDetail
