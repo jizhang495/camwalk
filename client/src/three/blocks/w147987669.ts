@@ -351,7 +351,7 @@ function westWing(k: Kit, site: Feature) {
       oakDoor(k, { x: 18.6, step: 0.1 })
       // The gravel lies lower here, so a broad stone halves the rise to the door.
       const ground = Math.min(step(18.6), 0)
-      k.box(18.6, (ground + 0.1) / 2 - 0.25, 0.42, 2, 0.5, 0.84, worn)
+      k.box(18.6, (ground + 0.1) / 2 - 0.25, 0.41, 2, 0.5, 0.86, worn)
       pipe(k, 5.5, base, 5.3)
       pipe(k, 23.7, base, 5.2)
     },
