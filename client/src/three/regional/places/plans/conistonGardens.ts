@@ -114,7 +114,7 @@ export const huts: {
   // At the ends of the gardens of 58 and 60 Cowper Road
   { at: [2076.2, 1665.9], yaw: 1.309, wide: 11.2, deep: 8.6, high: 2.85, walls: 'gault:#a08d72' },
   // Behind 10 and 12 Lichfield Road
-  { at: [2043.5, 1638.4], yaw: -2.535, wide: 7.6, deep: 7.8, high: 2.5, walls: 'board:#6d5b46' },
+  { at: [2043.5, 1638.4], yaw: -2.535, wide: 7.6, deep: 7.8, high: 2.5, walls: 'brick:#94664f' },
 ]
 
 const { walls, solids } = frontGuards(yard)

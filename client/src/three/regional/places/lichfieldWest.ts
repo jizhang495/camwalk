@@ -28,6 +28,14 @@ function wisteria(k: Kit) {
   atHome(k, 'w173043304', ({ wide }) => {
     climber(k, [3.1, wide], [2.45, 3.35], { seed: 31, leaves: 13, tints: spring, size: 0.55 })
     climber(k, [wide, wide + 2.1], [2.05, 3.1], { seed: 32, leaves: 15, tints: spring, size: 0.6, thick: 0.2 })
+    // Leaves hang round the trunk below the door head.
+    climber(k, [wide - 0.42, wide + 0.05], [1.75, 2.7], {
+      seed: 34,
+      leaves: 12,
+      tints: spring,
+      size: 0.45,
+      thick: 0.22,
+    })
     // It crosses the side gate on a wire, so close its back as well.
     k.at(wide + 1.05, 0, 0.14, Math.PI, () =>
       climber(k, [-1.05, 1.05], [2.1, 3], { seed: 33, leaves: 6, tints: spring, size: 0.5, thick: 0.02 })

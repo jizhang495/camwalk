@@ -15,7 +15,12 @@ export default {
   *paint(k) {
     hungGable(k, 'w172660685', 'tile:#4b3a33')
     panels(k, 'w172660685', 1, [[0.55, 3.76, 0.27]], [1.05, 1.6])
-    atHome(k, 'w172660685', () => climber(k, [2.75, 3.75], [2.3, 3.9], { seed: 37, leaves: 9, size: 0.4 }))
+    atHome(k, 'w172660685', () => {
+      climber(k, [2.75, 3.75], [2.3, 3.9], { seed: 37, leaves: 9, size: 0.4 })
+      // Its stem goes up beside the bay.
+      k.rod(3.55, -0.05, 0.07, 3.62, 1.3, 0.05, 0.022, 'matte:#6f6250', 6)
+      k.rod(3.62, 1.3, 0.05, 3.4, 2.7, 0.05, 0.02, 'matte:#6f6250', 6)
+    })
     yield
     hungGable(k, 'w172660688', 'board:#232324', [3.35, 7.05])
     yield
