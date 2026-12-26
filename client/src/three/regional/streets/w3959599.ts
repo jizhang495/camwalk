@@ -26,6 +26,10 @@ import type { StreetStudy } from '../streetStudies'
 // 7540740 (2023) and 2195831 (12 December 2010), 118 to 128 beside the crossing.
 // 6031052 (2019), 94 to 116 from the recreation ground.
 // 7086705 (2022) and 6330608 (2019), 74 to 92 beside the allotment track.
+// 4337267 also shows the north end of the same row at 152 and the long front of
+// 154 to 172 with its low bays, stacks and south gable.
+// 172 and the door of 170, front and rear (September 2024),
+// https://www.rightmove.co.uk/properties/151997861
 // 7828482 (2024), 6330608, 4828397 (2016) and 3002193 (2012), the west row with
 // its bands, battlements and the gable on Romsey Road. Its stacks and doors give
 // ten homes. 8248784 (2026) shows the flat porch at the south end of 74 to 92.
@@ -37,7 +41,8 @@ import type { StreetStudy } from '../streetStudies'
 // 115 and 117, 12/1621/FUL of 25 April 2013: double bays, and six flats in place of 117,
 // https://democracy.cambridge.gov.uk/documents/s18913/121621FUL%20-%20Report.pdf
 //
-// Estimates: the ground floors of 135 to 145, the fronts of 176 to 182 and of
+// Estimates: the doors, colours and front gardens of 146 to 168. Hedges stand
+// where the survey has them. The ground floors of 135 to 145, the fronts of 176 to 182 and of
 // 119 to 125, the finish of 117, the colours of most doors, every window at the
 // back, garden edges and paving outside the photographs, the finish of the sheds
 // and the place of each car. Photo 8248784 shows a red-brown fence beside the
@@ -94,6 +99,29 @@ const bayTerrace = (door: 'L' | 'R', low?: number, change: HomeChange = {}): Hom
 const tallTerrace = (door: 'L' | 'R', low?: number, change: HomeChange = {}): HomeChange => ({
   walls: behind(door),
   add: outrigger(door, 4.54, 7.5, 12, 7, low),
+  ...change,
+})
+/** Half of the brick wing behind two doors, 3.1 m wide, as seen behind 172. Its garden doors are glazed there. */
+const pairWing = (door: 'L' | 'R', doors = false, low?: number): Add => {
+  const at = (from: number, to: number): Add[number]['at'] =>
+    door === 'L' ? [0, 3.1, from, to] : [1.84, 4.94, from, to]
+  const wing: Wing = {
+    eaves: 5.3,
+    ridge: 6.75,
+    roof: 'shed',
+    walls: {
+      [door === 'L' ? 'right' : 'left']: { lower: [[0.45, 0.9, 1]], upper: [[0.5, 0.8, 1]] },
+      [door === 'L' ? 'left' : 'right']: {},
+      rear: { lower: doors ? [[0.5, 1.5, 2, 2.15, 2.05]] : [[0.5, 1.2, 2]], upper: [[0.5, 0.9, 1]] },
+    },
+  }
+  return [{ at: at(7.6, 12), wing }, ...(low ? [{ at: at(12, low), wing: 2.9 }] : [])]
+}
+const lowTerrace = (door: 'L' | 'R', low?: number, change: HomeChange = {}): HomeChange => ({
+  walls: {
+    rear: { lower: [[door === 'L' ? 0.18 : 0.82, 0.95, 1]], upper: [[door === 'L' ? 0.18 : 0.82, 0.8, 1]] },
+  },
+  add: pairWing(door, false, low),
   ...change,
 })
 const cream = 'render:#ece4c4'
@@ -877,6 +905,67 @@ export default {
         ],
       ],
     },
+    // 172 to 154. One sash over the bay and one over the door, white blocks under the gutter. 172 has red
+    // blocks, clipped hedges, a boarded gate and a carport (2024).
+    {
+      type: 'gaultBay',
+      edge: 2,
+      eaves: 5.5,
+      ridge: 7.45,
+      depth: 7.6,
+      wall: 'gault:#a59676',
+      sides: 'gault:#bba878',
+      stackWall: 'gault:#c0ad81',
+      lintel: 'gault:#968a6a',
+      doorHead: 'gault:#968a6a',
+      dentil: 'render:#e6e3d9',
+      trim: '#d8d3c5',
+      gutter: '#242628',
+      sill: '#a39b88',
+      door: 0.72,
+      bay: { wide: 2.3, out: 0.7, lights: 2, at: 0.68, paint: '#ebe9e3', base: 'render:#ebe9e3', fascia: '#33302d' },
+      upperWindows: [
+        [0.17, 0.72, 1],
+        [0.68, 0.92, 1],
+      ],
+      pots: 5,
+      potColour: '#b2553c',
+      homes: [
+        [
+          'w430553251',
+          'R',
+          lowTerrace('R', undefined, {
+            stack: 'none',
+            paint: '#86ab8f',
+            garden: 'open',
+            drive: 'full',
+            paving: 'block',
+            add: [
+              ...pairWing('R', true),
+              // Carport behind the gate
+              { at: [-2.9, -0.1, 0.9, 6.2], wing: { eaves: 2.45, open: 2.2, posts: true, wall: 'plank:#8a7a64' } },
+            ],
+            fences: [
+              ['hedge', [4.9, -4.9], [4.9, -0.3], 1.05],
+              ['fence', [-3, 0.5], [-0.05, 0.5], 1.9, '#8b7d6b'],
+            ],
+          }),
+        ],
+        [
+          'w430553249',
+          'L',
+          lowTerrace('L', undefined, { garden: 'hedge', paint: '#24508f', doorStyle: 'half' }),
+        ],
+        ['w430553245', 'R', lowTerrace('R', 17.3, { garden: 'hedge', paint: '#3a3d3f' })],
+        ['w430553244', 'L', lowTerrace('L', 17.3, { garden: 'open', drive: 'front', paving: 'block', paint: '#7a2a24' })],
+        ['w430553242', 'R', lowTerrace('R', undefined, { garden: 'wall', paint: '#e4e1d8' })],
+        ['w430553241', 'L', lowTerrace('L', undefined, { garden: 'open', drive: 'front', paving: 'concrete', paint: '#2f4a3c' })],
+        ['w430553239', 'R', lowTerrace('R', undefined, { garden: 'fence', divider: 'hedge', paint: '#35506b' })],
+        ['w430553231', 'L', lowTerrace('L', undefined, { garden: 'hedge', paint: '#4a2d27' })],
+        ['w430553230', 'R', lowTerrace('R', undefined, { garden: 'open', drive: 'front', paving: 'gravel', paint: '#2b2d30' })],
+        ['w133618249', 'L', lowTerrace('L', undefined, { garden: 'hedge', stack: 'none', paint: '#8a8f86' })],
+      ],
+    },
     // East side. The row goes on to the north with the same bays.
     {
       type: 'gaultTallBay',
@@ -892,6 +981,11 @@ export default {
       trim: '#d2cab7',
       pots: 5,
       homes: [
+        // 152 to 146, after the rest of the row. The free north end carries no chimney.
+        ['w430553229', 'R', tallTerrace('R', undefined, { garden: 'fence', bins: true, stack: 'none' })],
+        ['w430553228', 'L', tallTerrace('L', undefined, { garden: 'fence', divider: 'hedge' })],
+        ['w430553219', 'R', tallTerrace('R', undefined, { garden: 'hedge' })],
+        ['w430553216', 'L', tallTerrace('L', undefined, { garden: 'picket', divider: 'hedge' })],
         ['w430553214', 'R', tallTerrace('R', undefined, { garden: 'hedge' })],
         ['w430553212', 'L', tallTerrace('L', 14.8, { garden: 'picket' })],
         ['w430553210', 'R', tallTerrace('R', 14.8, { garden: 'hedge', loft: ['box'] })],
