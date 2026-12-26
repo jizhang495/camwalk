@@ -465,13 +465,7 @@ const model: BuildingDetail = {
       )
       terrain(k, () => {
         // Climber on the wall beside the porch and shrubs behind the hedge.
-        for (const [x, z, r, h] of [
-          [18.6, 0.5, 0.85, 2.5],
-          [13.9, 0.45, 0.7, 2.1],
-          [6, 3.7, 0.9, 1.5],
-          [9.8, 3.9, 1.1, 1.9],
-          [2, 4, 0.7, 1.3],
-        ] as const)
+        for (const [x, z, r, h] of school.shrubs)
           for (let i = 0; i < 5; i++) {
             const a = i * 2.4
             k.ball(

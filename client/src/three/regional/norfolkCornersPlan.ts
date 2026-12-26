@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { boundarySpan } from './boundarySpan'
-import { solidLine, solidPost, type Solid } from './solidSpans'
+import { solidLine, solidPost, solidShrub, type Solid } from './solidSpans'
 import { before } from './sturtonCornersPlan'
 
 // True walls of the corner buildings of Norfolk Street, the Old School and
@@ -96,6 +96,14 @@ export const school = {
     ],
   ] as Vec2[][],
   hedge: { high: 1.65, deep: 0.8 },
+  /** Climbers at the wall and shrubs behind the hedge: place, half width and height. */
+  shrubs: [
+    [18.6, 0.5, 0.85, 2.5],
+    [13.9, 0.45, 0.7, 2.1],
+    [6, 3.7, 0.9, 1.5],
+    [9.8, 3.9, 1.1, 1.9],
+    [2, 4, 0.7, 1.3],
+  ] as [number, number, number, number][],
   gate: [
     [-6.55, 4.35],
     [-5.75, 4.35],
@@ -150,6 +158,9 @@ const onSchool = (p: Vec2) => before(fronts.school, p)
 export const norfolkCornerEdges: Solid[] = [
   ...school.hedges.flatMap((line, i) =>
     solidLine('old-school-hedge-' + i, line.map(onSchool), school.hedge.deep, school.hedge.high)
+  ),
+  ...school.shrubs.flatMap(([x, z, r, high], i) =>
+    solidShrub('old-school-shrub-' + i, onSchool([x, z]), 2 * r, high)
   ),
   {
     ...boundarySpan(onSchool(school.gate[0]), onSchool(school.gate[1]), 0.08),

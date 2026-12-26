@@ -170,7 +170,8 @@ function fronts(k: Kit, s: Site) {
   const main = opening(wide / 2, 0.94, step, head - 0.02, 0.1)
   wall(k, s, P, Q, { tops: head, bands: [[99, bar]], ops: [main] }, () => {
     const z = -main.deep
-    sheet(k, main.x - 0.45, main.x + 0.45, 2.24, 2.58, z + 0.01, 'glass:#4a4744')
+    sheet(k, main.x - 0.47, main.x + 0.47, step, 2.6, z + 0.004, '#1c1b1c')
+    sheet(k, main.x - 0.45, main.x + 0.45, 2.24, 2.58, z + 0.014, 'glass:#4a4744')
     k.box(main.x, 2.2, z + 0.06, 0.94, 0.09, 0.12, black)
     k.box(main.x, 2.29, z + 0.05, 0.94, 0.04, 0.09, dim(black, 1.4))
     for (const d of [-1, 1]) k.box(main.x + d * 0.445, (step + 2.6) / 2, z + 0.05, 0.05, 2.6 - step, 0.1, black)
