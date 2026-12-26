@@ -219,7 +219,7 @@ export const westDoorSteps = westDoors.flatMap((u, i) =>
     const v = (a + b) / 2
     const high = northFloor - drop - terrainHeight(...on(north, u, v))
     const half = doorSteps.width / 2
-    return { id: 'step-' + i + '-' + j, points: box(north, [u - half, a], [u + half, b]), height: high }
+    return { id: 'step-' + i + '-' + j, points: box(north, [u - half, u + half], [a, b]), height: high }
   })
 )
 export const aucklandSolids: Solid[] = [

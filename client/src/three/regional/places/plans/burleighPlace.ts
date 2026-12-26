@@ -67,7 +67,7 @@ export const fittings: Fittings = {
 const { walls, solids } = guards(yard)
 
 export default {
-  bounds: [1019, -297, 1160, -206],
+  bounds: [1020, -294, 1147, -206],
   ways: ['w147495402'],
   walls,
   solids: [

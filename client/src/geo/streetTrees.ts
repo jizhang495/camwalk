@@ -65,13 +65,13 @@ const positions: [number, number, number?, number?][] = [
   [765.5, -419.2, -420.5],
   [780.5, -420.8, -421.6],
   // Tenison Road, w143954797. Keep the Citadel row beside the timber posts
-  // and the two western stems ahead of the terrace rail and bay windows.
+  // and the western stems clear of the pavement, rail and bay windows.
   // See mawsonPlan.ts for the 2020 and 2023 views of the posts.
-  [1310.1, 457.3, 458.23, 1312.27],
-  [1304.6, 469.8, 470.78, 1306.9],
-  [1299.1, 481.8, 482.92, 1301.72],
-  [1268.3, 547.4, 546.85, 1267.02],
-  [1220.1, 666, 664.94, 1217.46],
+  [1310.1, 457.3, 458.63, 1313.17],
+  [1304.6, 469.8, 471.18, 1307.8],
+  [1299.1, 481.8, 483.32, 1302.62],
+  [1268.3, 547.4, 545.95, 1265.42],
+  [1220.1, 666, 664.54, 1216.56],
   // Brookgate, w329465080. Centres of the clipped hedges on the north apron,
   // 5.15 m from the axis. See places/plans/brookgate.ts.
   [1214, 1284.8, 1282.16, 1215.39],
@@ -142,7 +142,7 @@ const positions: [number, number, number?, number?][] = [
   [1998.4, 161, 160.39, 2000.01],
   [1809.9, 684.6, 684, 1810.15],
   [2014.8, 750.6, 750.51, 2012.47],
-  [2015.3, 747.8, 747.69, 2012.58],
+  [2015.3, 747.8, 748.19, 2012.68],
   // Swann’s Road w51285822, Abbey Walk w513363349 and Homerton Street
   // w28657610. Clear the near corner of w48204812 at Abbey Walk.
   [2294.5, -1114.9, -1112.54, 2291.31],
@@ -152,8 +152,8 @@ const positions: [number, number, number?, number?][] = [
   // of the boathouse immediately to the east, so the stem goes on the west.
   [579.4, -1206.5, -1208.55, 578.8],
   [646.7, -1029.2, -1029.31, 643.76],
-  // Beside w119695183 west of the drive w138996690 on Sidgwick Avenue.
-  [-807.9, 392.6, 392.53, -810.25],
+  // East of drive w138996690, behind the Sidgwick Avenue walk on w3997769.
+  [-807.9, 392.6, 391.93, -805.75],
   // Perse Way, w4072472. Between the carriageway and path w1354887906.
   [-82.5, -2211.7, -2211.52, -81.41],
 ]
