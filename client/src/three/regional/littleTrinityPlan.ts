@@ -17,7 +17,6 @@ import { frameAt, solidBox, solidLine, solidPost, type Solid } from './solidSpan
 const corners = (id: string) => region.buildings.find((f) => f.id === id)!.points
 const [west, east] = corners('w112080980')
 export const houseTurn = yawOf(west, east)
-export const houseCorner = west
 /** Map position of a point in the frame of the house. */
 export const inGarden = frameAt(west, houseTurn)
 
@@ -88,6 +87,20 @@ export const streetBedTrees: Vec2[] = [
   [0.72, 14.6],
   [-0.42, 5.2],
 ]
+/** Yews outside the west wall: U, V, height and radius. */
+export const wallYews: [number, number, number, number][] = [
+  [0.15, 9.9, 4.5, 0.62],
+  [-0.35, 8.6, 3.7, 0.58],
+]
+/** Low yew hedge along the same bed, with its height and width. */
+export const bedHedge = {
+  line: [
+    [-0.45, 11.9],
+    [-0.42, 18.4],
+  ] as [Vec2, Vec2],
+  high: 0.5,
+  wide: 0.7,
+}
 /** Clipped hedge below the west windows, from U to U. */
 export const frontHedge: [number, number] = [1.1, 5.75]
 
@@ -126,6 +139,13 @@ export const littleTrinitySolids: Solid[] = [
     solidPost('pier-' + i, inGarden(u, v), pierSize, i < 2 ? tops.front : tops.inner, houseTurn)
   ),
   ...[...lawnTrees, ...streetBedTrees].map(([u, v], i) => solidPost('tree-' + i, inGarden(u, v), 0.34, 3)),
+  ...wallYews.map(([u, v, h, r], i) => solidPost('yew-' + i, inGarden(u, v), r * 1.6, h, houseTurn)),
+  ...solidLine(
+    'bed-hedge',
+    bedHedge.line.map(([u, v]) => inGarden(u, v)),
+    bedHedge.wide,
+    bedHedge.high
+  ),
   solidPost('lamp', lampPost, 0.2, 3),
   ...bollards.map((at, i) => solidPost('bollard-' + i, at, 0.32, 1.05, refuge.yaw)),
 ].map((s) => ({ ...s, id: 'little-trinity-' + s.id }))

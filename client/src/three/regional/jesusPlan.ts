@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { boundarySpan } from './boundarySpan'
-import { frameOf, solidBox, solidLine, solidPost, type Solid } from './solidSpans'
+import { frameAt, frameOf, solidBox, solidLine, solidPost, type Solid } from './solidSpans'
 
 // Plans of the cloister and of the low boundary wall at Jesus College, for
 // their painters and for the people who walk there. Nothing here draws. The
@@ -37,6 +37,9 @@ export const walks = {
   east: { a: cloister[2], b: cloister[1], arches: 5 },
   south: { a: cloister[1], b: cloister[0], arches: 4 },
 } as const
+/** Railings in the east walk before the entrance to the chapter house: the wall
+ * behind them from end to end, and how far they stand in front of it. */
+export const chapterHouse = { a: [448.4, -583.4] as Vec2, b: [448.3, -577.1] as Vec2, out: 0.62 }
 export const archAt = (w: number, arches: number, i: number) => (w * (i + 0.5)) / arches
 
 /** Solid parts of one arcade: a pier at each end and between two arches. */
@@ -94,12 +97,26 @@ const lodgeFront: [Vec2, Vec2] = [
   [414.7, -560.4],
 ]
 
+/** Low shrubs between the windows of the north range: place along the map X, radius and height. */
+export const northShrubs = [
+  [383.6, 0.45, 1.1],
+  [402.3, 0.5, 1.2],
+  [405.2, 0.62, 1.7],
+  [413.6, 0.42, 1],
+].map(([x, r, h]) => ({ at: [x, -613.2 + ((x - 382.2) * 4.9) / 38.1 + r + 0.1] as Vec2, r, h }))
+
 export const jesusSolids: Solid[] = [
   ...Object.entries(walks).flatMap(([name, w]) => piers(name, w)),
   ...solidLine('orchard-wall', orchardWall, orchardHeight.depth, orchardHeight.rail),
   ...orchardGate.piers.map((p, i) => solidPost('orchard-pier-' + i, p, orchardGate.size, 2.4)),
   ...openLeaves.map((l, i) => ({ ...boundarySpan(...l, 0.08), id: 'orchard-leaf-' + i, height: 1.9 })),
   ...yews.map(([p, w, h], i) => solidPost('yew-' + i, p, w * 0.8, h)),
+  ...northShrubs.map(({ at, r, h }, i) => solidPost('north-shrub-' + i, at, r * 1.5, h)),
+  (() => {
+    const { a, b, out } = chapterHouse,
+      w = Math.hypot(b[0] - a[0], b[1] - a[1])
+    return solidBox('chapter-rail', frameAt(a, Math.atan2(a[1] - b[1], b[0] - a[0])), w / 2, out, w, 0.06, 1.1)
+  })(),
   {
     ...boundarySpan(
       ...([lodgeBay.left + 0.5, lodgeBay.right - 0.5].map((t) =>

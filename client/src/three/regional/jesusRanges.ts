@@ -613,10 +613,12 @@ export function lateStack(k: Kit, x: number, z: number, foot: number, top: numbe
       ]) {
         const n = Math.max(2, Math.round((shafts * w) / size)),
           each = w / n
+        // The outer shafts must not end in the plane of the core behind them.
+        const wide = Math.abs(each * 0.22 - g / 2) < 0.015 ? each - g - 0.03 : each * 0.56
         // Every shaft runs through to the far side, so one box serves both faces.
         for (let i = 0; i < n; i++) {
           const u = -w / 2 + each * (i + 0.5)
-          k.at(0, 0, 0, turn, () => k.box(u, (low + cap) / 2, 0, each * 0.56, cap - low, d, tint))
+          k.at(0, 0, 0, turn, () => k.box(u, (low + cap) / 2, 0, wide, cap - low, d, tint))
         }
       }
     }

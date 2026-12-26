@@ -17,6 +17,7 @@ import {
   type Range,
   type Side,
 } from '../regional/jesusRanges'
+import { cutEnds } from '../regional/jesusPassagePlan'
 import { along, both, courtLead, lift } from '../regional/jesusWork'
 import type { BuildingDetail } from './types'
 
@@ -152,9 +153,7 @@ function drive(k: Kit, site: Feature, a: Vec2, b: Vec2, south: boolean) {
 function walls(k: Kit, site: Feature) {
   const p = site.points,
     n = p.length
-  const cut = 2.7,
-    west = along(p[34], p[33], cut),
-    south = along(p[34], p[35], cut)
+  const [west, south] = cutEnds(p)
   const side = (r: Range, i: number, s: Side = {}, a = p[i], b = p[(i + 1) % n]) =>
     rangeSide(k, site, r, a, b, s)
 

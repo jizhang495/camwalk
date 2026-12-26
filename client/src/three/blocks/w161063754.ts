@@ -1,7 +1,7 @@
 import type { Feature, Vec2 } from '../../geo'
 import { rigid, terrain, type Kit } from '../kit'
 import { clump } from '../plants'
-import { spruces, westBay, yews } from '../regional/jesusCourtsPlan'
+import { bedShrubs, courtBed, goldConifer, spruces, westBay, yews } from '../regional/jesusCourtsPlan'
 import { bedShrub, conifer, eggYew } from '../regional/jesusGarden'
 import {
   aloft,
@@ -219,12 +219,6 @@ function bay(k: Kit, base: number) {
   k.box((from + to) / 2, 5.7, out / 2, to - from - 0.3, 0.05, out - 0.1, '#7d8286')
 }
 
-/** Place in the bed along the court front, in metres from its west end and out from the wall. */
-const bed = (x: number, out: number): Vec2 => [
-  396.2 + 0.966 * x + 0.259 * out,
-  -667.8 + 0.259 * x + 0.966 * out,
-]
-
 export default {
   id: 'w161063754',
   name: 'Waterhouse Building, Jesus College',
@@ -269,18 +263,12 @@ export default {
       terrain(k, () => {
         yews.forEach(({ at, w, h, lean }, i) => eggYew(k, ...at, w, h, lean, 5 + 6 * i))
         spruces.forEach(({ at, h, reach }, i) => conifer(k, ...at, h, reach, 3 + 5 * i))
-        conifer(k, ...bed(9.9, 1.5), 3.9, 0.7, 4, true)
-        for (const [i, [x, w, h]] of [
-          [8.6, 1.2, 0.8],
-          [11.6, 1.9, 1.2],
-          [13.4, 1.7, 1.05],
-          [15.2, 1.6, 1.3],
-        ].entries())
-          bedShrub(k, ...bed(x, 1.25), w, h, i)
+        conifer(k, ...goldConifer.at, goldConifer.h, goldConifer.reach, 4, true)
+        bedShrubs.forEach(({ at, w, h }, i) => bedShrub(k, ...at, w, h, i))
         // Lavender and upright grasses between the corner and the first door.
         for (let i = 0; i < 13; i++) {
           const grass = i % 3 === 1,
-            [x, z] = bed(0.5 + 0.44 * i, 1 + 0.42 * (i % 2)),
+            [x, z] = courtBed(0.5 + 0.44 * i, 1 + 0.42 * (i % 2)),
             tall = (grass ? 0.78 : 0.42) + 0.06 * (i % 4)
           rigid(k, k.ground(x, z), () =>
             clump(k, [x, 0, z], tall, grass ? 0.55 : 0.6, grass ? '#a3b06a' : '#8a86a8', {

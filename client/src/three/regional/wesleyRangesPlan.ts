@@ -1,7 +1,8 @@
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
+import { region } from '../../geo/region'
 import { plot, type Floor } from './placeFloors'
-import { frameAt, solidBox, solidLine, solidPost, solidQuad, type Solid } from './solidSpans'
+import { frameAt, frameOf, solidBox, solidLine, solidPost, solidQuad, type Solid } from './solidSpans'
 
 // Plan of the west and north ranges of Wesley House, the café terrace of West
 // Court behind them and the Greenhalgh Building. The painters, the walking
@@ -12,6 +13,22 @@ import { frameAt, solidBox, solidLine, solidPost, solidQuad, type Solid } from '
 
 /** Floor of the ranges in metres above the Cam, level with the court. */
 export const rangeFloor = 2.6
+
+// ---- Canted stone bays of the library and the dining hall, outside the outline.
+/** Reach from the wall, half the front and half the width at the wall. */
+export const stoneBays = { deep: 0.56, front: 1.12, half: 1.62 }
+/** Middles in metres along the court front, and along the front of the hall. */
+export const courtBays = [18.1, 24.25, 30.4]
+export const hallBay = 7.6
+const webb = region.buildings.find((b) => b.id === 'w329732238')?.points ?? []
+const bayRings = [...courtBays.map((x) => [14, x]), [10, hallBay]].flatMap(([i, x]) => {
+  const [a, b] = webb.slice(i, i + 2)
+  if (!b) return []
+  const at = frameOf(a, b),
+    u = x - Math.hypot(b[0] - a[0], b[1] - a[1]) / 2,
+    { deep, front, half } = stoneBays
+  return [[at(u - half, 0), at(u - front, deep), at(u + front, deep), at(u + half, 0)]]
+}) as [Vec2, Vec2, Vec2, Vec2][]
 
 // ---- Café terrace. U runs west along the garden front of the library from
 // the mapped foot of path w408942232, V runs out into the garden.
@@ -184,6 +201,7 @@ export const wesleyEdges: Solid[] = [
   ...solidLine('fellows-garden', gardenWall, 0.3, gardenWallHeight),
   solidQuad('greenhalgh-room', corner, 3.4),
   solidQuad('west-court-gallery', gallery, 6),
+  ...bayRings.map((ring, i) => solidQuad('webb-bay-' + i, ring, 9)),
   ...posts.map(([u, v], i) => solidPost('west-court-post-' + i, gardenAt(u, v), 0.2, 2.7, gardenYaw)),
   ...tables.map(([u, v], i) => solidBox('west-court-table-' + i, onDeck, u, v, 1.9, 0.8, 0.85)),
 ]

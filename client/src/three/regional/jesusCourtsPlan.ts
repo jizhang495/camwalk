@@ -2,8 +2,8 @@ import type { Vec2 } from '../../geo'
 import { frameOf, solidBox, solidLine, solidPost, type Solid } from './solidSpans'
 
 // Obstacles in the younger courts of Jesus College that the map leaves out:
-// the iron screen on the north side of Chapel Court, the clipped yews and
-// spruces of Second Court and the stone bay on the west gable of the Waterhouse range.
+// the iron screen on the north side of Chapel Court, the clipped yews, conifers
+// and shrubs of Second Court and the stone bay on the west gable of the Waterhouse range.
 
 /** Line of the screen, from the service yard to the pier beside the footpath.
  * The gate piers follow from the photograph and the list entry, the end pier
@@ -27,6 +27,19 @@ export const spruces: { at: Vec2; h: number; reach: number }[] = [
   { at: [415, -658.3], h: 9.6, reach: 2.1 },
   { at: [420.6, -658.9], h: 4.6, reach: 0.95 },
 ]
+/** Place in the bed along the court front, in metres from its west end and out from the wall. */
+export const courtBed = (x: number, out: number): Vec2 => [
+  396.2 + 0.966 * x + 0.259 * out,
+  -667.8 + 0.259 * x + 0.966 * out,
+]
+/** Golden conifer in that bed and the shrubs beside it: place, height or width and height. */
+export const goldConifer = { at: courtBed(9.9, 1.5), h: 3.9, reach: 0.7 }
+export const bedShrubs = [
+  [8.6, 1.2, 0.8],
+  [11.6, 1.9, 1.2],
+  [13.4, 1.7, 1.05],
+  [15.2, 1.6, 1.3],
+].map(([x, w, h]) => ({ at: courtBed(x, 1.25), w, h }))
 /** Bay on the gable from a to b: its ends along the wall, reach and height. */
 export const westBay = { from: 0.5, to: 3.5, out: 1.05, high: 6.25 }
 const gable: [Vec2, Vec2] = [
@@ -67,7 +80,8 @@ export const jesusCourtSolids: Solid[] = [
     2.9
   ),
   ...yews.map((y, i) => solidPost(`jesus-second-yew-${i}`, y.at, y.w * 0.72, y.h)),
-  ...spruces.map((s, i) => solidPost(`jesus-spruce-${i}`, s.at, s.reach * 1.2, 2)),
+  ...[...spruces, goldConifer].map((s, i) => solidPost(`jesus-spruce-${i}`, s.at, s.reach * 1.2, 2)),
+  ...bedShrubs.map((s, i) => solidPost(`jesus-bed-shrub-${i}`, s.at, s.w * 0.7, s.h, -0.262)),
   // The round evergreens before the Master’s Lodge, see blocks/w161063781.ts.
   solidPost('jesus-master-bush-0', [423.5, -547.6], 2.6, 2.6),
   solidPost('jesus-master-bush-1', [435, -547.3], 2.1, 2.1),

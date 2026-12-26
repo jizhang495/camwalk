@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { mould, outline, type Head } from './jesusChapelWork'
+import { buttressSize } from './johnsChapelPlan'
 import { sheet, type Point } from './magdaleneCourt'
 import { triangles } from './stEdmundsChapelStone'
 
@@ -603,7 +604,7 @@ export type Buttress = {
 }
 /** Stepped buttress that carries a statue below and a pinnacle above. */
 export function buttress(k: Kit, x: number, o: Buttress = {}) {
-  const { top = 15.05, tip = 20.4, out = 1.36, w = 1.12, statue = true, base = -0.3 } = o,
+  const { top = 15.05, tip = 20.4, out = buttressSize.out, w = buttressSize.w, statue = true, base = -0.3 } = o,
     mid = statue ? out - 0.72 : out - 0.35,
     up = Math.min(mid, 0.42)
   pier(k, x, w + 0.42, base, 0.6, out + 0.15)

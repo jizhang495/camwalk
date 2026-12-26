@@ -196,8 +196,10 @@ export function flight(k: Kit, f: Face, x: number, wide: number, top = floor) {
     tread = (reach - 0.08 - first) / (n - 1)
   for (let i = 0; i < n; i++) {
     const y = top - i * rise,
-      d = first + i * tread
-    k.box(x, (y + foot - 0.2) / 2, d / 2 - 0.12, wide, y - foot + 0.2, d + 0.24, i % 2 ? worn : stone)
+      d = first + i * tread,
+      // Each step ends at the riser of the one above it, so the sides never overlap.
+      back = i ? d - tread : -0.24
+    k.box(x, (y + foot - 0.2) / 2, (back + d) / 2, wide, y - foot + 0.2, d - back, i % 2 ? worn : stone)
     k.box(x, y - 0.018, d - 0.06, wide + 0.03, 0.05, 0.16, nosing)
   }
   return (z: number) => top - Math.max(0, Math.ceil((z - first) / tread)) * rise

@@ -46,7 +46,8 @@ const buff = ['#c9ad83', '#b8996f', '#d2ba92', '#a5876a', '#c19f80', '#b39168', 
     (c) => 'plaster:' + c
   ),
   pale = ['#f4ead2', '#e6d8ba', '#fbf3e2', '#dccaa6', '#efe1c5'].map((c) => 'plaster:' + c)
-const spread = (i: number, j: number) => {
+/** An even spread of values from 0 to 1, always the same for the same two numbers. */
+export const spread = (i: number, j: number) => {
   const s = Math.abs(Math.sin(i * 12.9898 + j * 78.233)) * 43758.5453
   return s - Math.floor(s)
 }

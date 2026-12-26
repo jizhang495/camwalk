@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { chapelOrigin, chapelYaw, plan, porch, turret } from '../regional/johnsChapelPlan'
+import { chapelOrigin, chapelYaw, plan, porch, roundEnd, turret } from '../regional/johnsChapelPlan'
 import {
   arcade,
   ashlar,
@@ -384,10 +384,7 @@ function choir(k: Kit) {
     balustrade(k, -h + 0.36, h, rail)
   })
   // Five sides of a decagon round the east end.
-  const at = (i: number, r: number): Vec2 => {
-    const t = Math.PI / 2 - (i * Math.PI) / 5
-    return [apse + r * Math.cos(t), r * Math.sin(t)]
-  }
+  const at = roundEnd
   for (let i = 0; i < 5; i++)
     wall(k, at(i, half), at(i + 1, half), (h) => {
       bays(k, -h, h, [{ x: 0, window: round, arches: [-h + 0.66, h - 0.66, 3] }])
@@ -559,7 +556,7 @@ function transepts(k: Kit) {
   }
   // Above the lead of the cloister the west wall steps back.
   k.box(-12.02, 3.1, 0.95, 0.86, 0.5, 23.9, weathered)
-  k.box(-12.02, 1.3, 0.95, 0.86, 3.3, 23.9, ashlar)
+  k.box(-12.02, 1.25, 0.95, 0.86, 3.2, 23.9, ashlar)
 }
 /** Faces of a regular octagon, from one height and half width to another. */
 function octagon(k: Kit, low: number, r: number, high: number, q: number, tint: string) {

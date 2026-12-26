@@ -9,6 +9,7 @@ import { stroke } from '../blocks/botolphMasonry'
 import { broadTree } from './castleEndTrees'
 import {
   axisU,
+  bedHedge,
   frontHedge,
   frontPiers,
   frontV,
@@ -22,6 +23,7 @@ import {
   streetBedTrees,
   tops,
   wallDepth,
+  wallYews,
 } from './littleTrinityPlan'
 import { hedge, laurel, yew, yewClump } from './newnhamPlanting'
 import { footWidth } from './roadSection'
@@ -267,11 +269,12 @@ function planting(k: Kit) {
   ])
     hedge(k, map([a, 0.6]), map([b, 0.6]), h, 0.7, laurel)
   // Dark evergreens show over the wall west of the lawn.
-  yewClump(k, [
-    [...map([0.15, 9.9]), 4.5, 0.62],
-    [...map([-0.35, 8.6]), 3.7, 0.58],
-  ])
-  hedge(k, map([-0.45, 11.9]), map([-0.42, 18.4]), 0.5, 0.7, yew)
+  yewClump(
+    k,
+    wallYews.map(([u, v, h, r]) => [...map([u, v]), h, r])
+  )
+  const { line, high, wide } = bedHedge
+  hedge(k, map(line[0]), map(line[1]), high, wide, yew)
 }
 
 // Flat ground pieces, a little above the grass and below the public flags.

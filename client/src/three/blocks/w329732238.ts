@@ -35,7 +35,16 @@ import {
   type Light,
 } from '../regional/wesleyRanges'
 import { leadFlat, oakGrey, oakShade, oakWarm, slope, wesleyBrick } from '../regional/wesleyCourt'
-import { gardenAt, gardenYaw, deck, gallery, rangeFloor } from '../regional/wesleyRangesPlan'
+import {
+  courtBays,
+  deck,
+  gallery,
+  gardenAt,
+  gardenYaw,
+  hallBay,
+  rangeFloor,
+  stoneBays,
+} from '../regional/wesleyRangesPlan'
 import { panel, sheet, type Point } from './botolphMasonry'
 import type { BuildingDetail } from './types'
 
@@ -80,9 +89,7 @@ function run(
 }
 
 // ---- Canted stone bays of the library and the dining hall.
-const bayDeep = 0.56,
-  bayFront = 1.12,
-  bayHalf = 1.62
+const { deep: bayDeep, front: bayFront, half: bayHalf } = stoneBays
 /** Low rail, a row of carved lozenges and a rail over them. */
 function brattishing(k: Kit, w: number, y: number) {
   k.box(0, y, 0.05, w + 0.12, 0.16, 0.26, lichen)
@@ -204,8 +211,6 @@ function stoneBay(k: Kit, { x, base, door, sills, head, court }: StoneBay) {
   panel(k, x, peak - 0.2, 0.02, 2 * bayFront, 0.5, lichen)
 }
 
-/** Shell shared with the court front: where the three gables stand. */
-export const courtBays = [18.1, 24.25, 30.4]
 export const bayTiers = [3.85, 5.35, 6.72, 8.02]
 const bayHead = 9.06,
   parapet = 9.15,
@@ -430,7 +435,7 @@ function oculus(k: Kit, x: number, y: number, r: number) {
 // ---- Court side of the west range: the dining hall, then the rooms.
 function hallFront(k: Kit, w: number, base: number, step: (x: number) => number) {
   const tall = (x: number): Light => ({ x, sill: 3.95, head: 7.84, bars: [5.42, 6.72], lights: 3 })
-  const centre = 7.6,
+  const centre = hallBay,
     lights = [at({ x: 3, lights: 3 }, ground), at({ x: 12.1, lights: 3 }, ground), tall(3), tall(12.1)],
     solid: Hole[] = [{ l: centre - bayHalf, r: centre + bayHalf, low: base, high: eaves }]
   lights.push(at({ x: 15.6, lights: 2 }, first), at({ x: 15.4, lights: 1 }, top))

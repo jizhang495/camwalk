@@ -2,9 +2,9 @@ import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import { terrain, type Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
-import { openLeaves, orchardGate, orchardHeight, orchardWall, yews } from './jesusPlan'
+import { northShrubs, openLeaves, orchardGate, orchardHeight, orchardWall, yews } from './jesusPlan'
 import { along, both, courtIron, courtStone, courtWorn, tudorPatch } from './jesusWork'
-import { border, groundOver, shrub, type Ground } from './magdaleneGrounds'
+import { border, groundOver, shrub, spread, type Ground } from './magdaleneGrounds'
 import { hedge } from './selwynIvy'
 
 // The ground of Outer Court, Jesus College. The mapped paths of York stone
@@ -80,10 +80,6 @@ function blade(
     k.tri(mid, edge, tip, tint)
     k.tri(mid, tip, edge, tint)
   }
-}
-const spread = (i: number, j: number) => {
-  const s = Math.abs(Math.sin(i * 12.9898 + j * 78.233)) * 43758.5453
-  return s - Math.floor(s)
 }
 const greens = ['#5d7d36', '#4b6b2b', '#74903f', '#6a8747']
 
@@ -305,13 +301,5 @@ export function outerCourt(k: Kit, site: Feature) {
   ])
     border(k, along(front, end, l), along(front, end, r), 0.62, ground, [])
   // Low shrubs stand against the north range between the windows.
-  for (const [x, r, h] of [
-    [383.6, 0.45, 1.1],
-    [402.3, 0.5, 1.2],
-    [405.2, 0.62, 1.7],
-    [413.6, 0.42, 1],
-  ]) {
-    const z = -613.2 + ((x - 382.2) * 4.9) / 38.1 + r + 0.1
-    shrub(k, x, z, r, h, ground)
-  }
+  for (const { at, r, h } of northShrubs) shrub(k, ...at, r, h, ground)
 }

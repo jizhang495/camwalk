@@ -7,6 +7,7 @@ import { courtWalls } from '../jesusLaneWork'
 import { collegeLamp, conifer } from '../jesusGarden'
 import { arcade, archAt, walks } from '../jesusPlan'
 import { collegeDatum } from '../jesusWork'
+import { spread as chance } from '../magdaleneGrounds'
 import type { Place } from '../placePainters'
 import { pave } from '../placeParts'
 import { lightBicycle } from '../stEdmundsCycles'
@@ -98,11 +99,6 @@ function* margins(k: Kit) {
       )
     }
   }
-}
-
-const chance = (i: number, j: number) => {
-  const s = Math.abs(Math.sin(i * 12.9898 + j * 78.233)) * 43758.5453
-  return s - Math.floor(s)
 }
 
 /** A full basket of white and red flowers on three chains under the crown of an arch. */

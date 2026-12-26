@@ -3,7 +3,7 @@ import { foundationLevel } from '../foundations'
 import { terrain, type Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 import { walkHeight } from '../walkHeight'
-import { arcade, archAt, behind, cloister, walks } from './jesusPlan'
+import { arcade, archAt, behind, chapterHouse as house, cloister, walks } from './jesusPlan'
 import {
   archLine,
   both,
@@ -200,8 +200,7 @@ function covers(k: Kit, site: Feature) {
 /** Remains of the 13th-century entrance to the chapter house in the wall of
  * the east walk: three round arches, each with two lancets and dark boards. */
 function chapterHouse(k: Kit, site: Feature) {
-  const a: Vec2 = [448.4, -583.4],
-    b: Vec2 = [448.3, -577.1],
+  const { a, b } = house,
     w = length(a, b),
     old = 'portland:#d9c7a0',
     board = '#1f4a3c'
@@ -235,7 +234,7 @@ function chapterHouse(k: Kit, site: Feature) {
       })
     }
     // Black railings keep people off the stone.
-    const z = 0.62
+    const z = house.out
     for (const y of [0.02, 0.86]) k.box(w / 2, y, z, w, 0.035, 0.035, courtIron)
     const n = Math.round(w / 0.14)
     for (let i = 0; i <= n; i++)

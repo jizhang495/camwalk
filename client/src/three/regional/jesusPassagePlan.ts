@@ -36,6 +36,15 @@ export const passages = {
   second: { site: 'w161063754', from: [423.81, -660.4], to: [426, -668.95], half: 0.82 },
 } satisfies Record<string, Passage>
 
+/** The inner corner between Carpenter’s north range and its wing, by its place in
+ * the outline. A wall with two staircase doors cuts it off, as far along both sides. */
+export const cutCorner = { site: 'w161063746', at: 34, cut: 2.7 }
+/** Both ends of that wall, from the wing to the range. */
+export function cutEnds(ring: Vec2[]): [Vec2, Vec2] {
+  const { at, cut } = cutCorner
+  return [out(ring[at], ring[at - 1], -cut), out(ring[at], ring[at + 1], -cut)]
+}
+
 /** The gate towards the avenue has one leaf shut, as on 26 December 2025. The
  * other end of the passage is always open.
  * https://www.geograph.org.uk/photo/8221935 */
@@ -86,7 +95,12 @@ export const span = ({ from, to }: Passage) => Math.hypot(to[0] - from[0], to[1]
 
 function floorOf(site: Feature): OpenFloor {
   const ways: Passage[] = Object.values(passages).filter((p) => p.site === site.id)
-  let solid: Ring[] = [site.points]
+  const ring = site.points
+  let solid: Ring[] = [
+    site.id === cutCorner.site
+      ? [...ring.slice(0, cutCorner.at), ...cutEnds(ring), ...ring.slice(cutCorner.at + 1)]
+      : ring,
+  ]
   // Each way divides the piece that it runs through.
   for (const { from, to, half } of ways)
     solid = solid.flatMap((ring) =>
