@@ -56,7 +56,22 @@ test('Portugal Place stays clear between its doorsteps and railings', () => {
   assert.ok(walked > 100)
 })
 
-test('steps, guards and bays stop a walker and leave 1.8 m of the lane', () => {
+test('1.8 m of the lane stay clear past every doorstep and railing', () => {
+  const [a, b] = region.roads.find((r) => r.id === 'w172401326')!.points,
+    d = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    [u, v] = [(b[0] - a[0]) / d, (b[1] - a[1]) / d]
+  for (let s = 3; s < d - 3; s += 0.25) {
+    let run = 0,
+      best = 0
+    for (let q = -4; q <= 4; q += 0.05) {
+      run = streetClear(a[0] + u * s - v * q, a[1] + v * s + u * q, 0.02) ? run + 0.05 : 0
+      best = Math.max(best, run)
+    }
+    assert.ok(best >= 1.8, `only ${best.toFixed(2)} m are clear ${s} m into the lane`)
+  }
+})
+
+test('steps and guards stop a walker', () => {
   for (const [name, front] of Object.entries(fronts)) {
     const at = frontFrame(front)
     assert.ok(at, name)
