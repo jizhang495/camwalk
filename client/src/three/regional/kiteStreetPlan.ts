@@ -34,3 +34,42 @@ export const columns: { at: Vec2; yaw: number; high: number; black?: boolean }[]
   { at: [637.5, -420.75], yaw: Math.PI, high: 9 },
   { at: [901.05, -499.4], yaw: 1.35, high: 5.8 },
 ]
+/** North edge of the lane before 65 to 71 Jesus Lane, where the pavement ends. */
+export const laneKerb: Vec2[] = [
+  [611.4, -431.1],
+  [633.5, -426.6],
+]
+/**
+ * Island of the Four Lamps junction between the arms of Jesus Lane. The other islands there are paved too,
+ * https://www.geograph.org.uk/photo/8137470. The outline follows the mapped lanes, with blunt ends.
+ */
+export const islands: Vec2[][] = [
+  [
+    [625.7, -437.35],
+    [628.9, -438.25],
+    [629.25, -436.05],
+    [625.7, -436.75],
+  ],
+  [
+    [630.75, -438.75],
+    [633.7, -440.55],
+    [634.4, -440.3],
+    [634.55, -434.95],
+    [634.05, -434.6],
+    [631.1, -435.65],
+  ],
+]
+/** The whole space between the lanes. */
+export const islandGround: Vec2[][] = [
+  [
+    [622.8, -436.85],
+    [629.1, -438.9],
+    [629.6, -435.4],
+  ],
+  [
+    [630.4, -438.9],
+    [634.9, -441.6],
+    [635, -433.9],
+    [630.9, -435.4],
+  ],
+]
