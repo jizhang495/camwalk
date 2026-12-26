@@ -32,7 +32,7 @@ import {
 //   https://www.geograph.org.uk/photo/4949668 (14 May 2016), gravel, flags and wisteria
 // The walls along Honey Hill, the gardens behind them, the wall between the mews and these
 // gardens, and the plants were not seen from the street and are illustrative.
-const buff = coat('brick:#c79a74').tint,
+const buff = coat('brick:#c0a077').tint,
   yellow = coat('gault:#b7a175').tint,
   stone = 'stone:#c6beae',
   black = 'metal:#1f2224',

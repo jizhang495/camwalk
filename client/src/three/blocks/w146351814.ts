@@ -155,7 +155,7 @@ const model: BuildingDetail = {
       roofs(k, all)
       ridges(k, all, [
         [[2.8, -4.05], [12.95, -4.05]],
-        [[4.26, -12.15], [2.8, -4.05]],
+        [[4.22, -11.93], [2.8, -4.05]],
         // The canted corner has its own small slope between two hips
         [[2.8, -4.05], [1.36, -2.85]],
         [[1.36, -2.85], p[7]],

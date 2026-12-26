@@ -11,11 +11,11 @@ import { both, slope, type Hole, type P2, type V3, type Wall } from './laneStage
 // Brick, roofs, windows and boxed oriels of Honey Hill Mews and its garages. Each building
 // is drawn from one mapped wall: x runs left to right along it as seen from outside, z
 // points out of it and y is metres above one level shared by the linked blocks.
-const facing = coat('brick:#b98e6a')
+const facing = coat('brick:#b4956c')
 export const buff = facing.tint,
-  soldier = coat('brick:#ab8160').tint,
+  soldier = coat('brick:#a6875f').tint,
   roofTile = coat('concrete:#55483f').tint,
-  crest = 'slate:#6b5e57',
+  crest = coat('concrete:#4b3f38').tint,
   dark = '#34383d',
   board = '#4b5057',
   under = '#2f3236',
@@ -259,7 +259,7 @@ export function roofs(k: Kit, ranges: Range[], tint = roofTile, iron = dark) {
 }
 /** Ridge and hip tiles between two places on the roof. */
 export function ridges(k: Kit, ranges: Range[], lines: [P2, P2][], tint = crest) {
-  for (const [a, b] of lines) k.rod(a[0], roofLevel(ranges, ...a) + 0.01, a[1], b[0], roofLevel(ranges, ...b) + 0.01, b[1], 0.09, tint, 6)
+  for (const [a, b] of lines) k.rod(a[0], roofLevel(ranges, ...a) - 0.02, a[1], b[0], roofLevel(ranges, ...b) - 0.02, b[1], 0.09, tint, 6)
 }
 
 /** Dark casement of one or more lights. `rail` is a transom at that share of the height. */
