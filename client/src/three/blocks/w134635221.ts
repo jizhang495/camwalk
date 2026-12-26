@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { downpipe, side, type Item } from '../regional/catharineParts'
-import { lights, onFront, type Site } from '../regional/gwydirParts'
+import { eavesBoard, lights, onFront, type Site } from '../regional/gwydirParts'
 import { coat, dim, sheet } from '../regional/homeFinish'
 import { at, hang, P, saddle, slates, vergeLine } from '../regional/rossParts'
 import { crestTiles } from '../regional/schoolCourtParts'
@@ -265,7 +265,23 @@ function walls(k: Kit, s: Site) {
 function roofs(k: Kit, s: Site) {
   const { range: r, west, middle, east, annexe: a } = plan
   const common = { paint: slate, trim: '#8d7c59', gutter: '#26282a', out: 0.2, crest: true }
-  saddle(k, s, { ...common, u: r.u, v: r.v, eaves: low, ridge: top.range, mid: r.ridge, ends: [0.14, 0.14] })
+  // The back slope of the range, and the front slope above the wings that hide its foot.
+  {
+    const [L, R] = [r.u[0] - 0.14, r.u[1] + 0.14],
+      foot = r.v[0] + ((eaves - low) * (r.ridge - r.v[0])) / (top.range - low),
+      [a, b] = [at([L, r.ridge], top.range), at([R, r.ridge], top.range)],
+      drop = (0.2 * (top.range - low)) / (r.v[1] - r.ridge)
+    slates(k, s, slate, eaves, at([L, foot], eaves), at([R, foot], eaves), b, a)
+    slates(k, s, slate, low, at([L, r.v[1] + 0.2], low - drop), at([R, r.v[1] + 0.2], low - drop), b, a)
+    eavesBoard(k, P([r.u[1], r.v[1]]), P([r.u[0], r.v[1]]), low, {
+      trim: common.trim,
+      gutter: common.gutter,
+      out: 0.2,
+      drop,
+      ends: [0.14, 0.14],
+    })
+    crestTiles(k, a, b)
+  }
   // The wings run into the slope of the range.
   for (const [w, y, [left, right]] of [
     [west, top.west, [0.2, 0]],
