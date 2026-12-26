@@ -2,7 +2,7 @@ import type { Kit } from '../../kit'
 import { bikes } from '../parkerFurniture'
 import type { Place } from '../placePainters'
 import { tiled } from '../stationRoadParts'
-import { bollard } from './bridgeStreetJohns'
+import { bollard } from '../streetIron'
 import { bicycle, flags, posts, yaw } from './plans/roundChurchStreetNorth'
 
 // North side of Round Church Street. The photographs stand in plans/roundChurchStreetNorth.ts.

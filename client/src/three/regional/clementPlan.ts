@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import { axes } from './quaysidePlan'
-import { frameAt, solidBox, solidLine, solidPost, type Solid } from './solidSpans'
+import { frameAt, solidBox, solidLine, solidPost, solidShrub, type Solid } from './solidSpans'
 
 // Plan of St Clement's Church and its churchyard on Bridge Street. Distances
 // run along the west front from its north corner, then eastwards into the
@@ -99,6 +99,22 @@ const sideWalls = [
   ['south', wall([wide, 0], [wide, long]), south],
 ] as const
 
+/** Ivy and self-sown shrubs along the walls and the railings: place and height. */
+export const wild: [x: number, z: number, height: number][] = [
+  [14.7, -583.6, 0.9],
+  [15.6, -590.4, 1.1],
+  [21.5, -593, 1.3],
+  [27.5, -594.6, 1.2],
+  [40.6, -592, 1.4],
+  [49.4, -590.8, 1.5],
+  [57.6, -588.9, 1.4],
+  [58.9, -584.4, 1.2],
+  [55.4, -577.6, 1],
+  [47.4, -567.9, 0.8],
+  [41.2, -563.4, 0.7],
+  [23.2, -580, 0.8],
+]
+
 /** What stands outside the mapped outline, for walkers and routes. */
 export const clementSolids: Solid[] = [
   front('clement-tower', (tower.l + tower.r) / 2, tower.r - tower.l, -tower.front, 15),
@@ -112,6 +128,7 @@ export const clementSolids: Solid[] = [
     solidBox('clement-tomb' + i, frameAt([x, z], yaw), 0, 0, w, Math.max(d, 0.2), h)
   ),
   solidPost('clement-cross', cross, 0.7, 2.2),
+  ...wild.flatMap(([x, z, h], i) => solidShrub('clement-shrub' + i, [x, z], 1.25 * h, h)),
   ...rails.flatMap((run, i) => solidLine('clement-rail' + i, run, 0.2, 1.3)),
   ...solidLine('clement-gate', gate, 0.12, 1.3),
   solidPost('clement-kiosk', kiosk.at, 0.95, 2.5, kiosk.yaw),
