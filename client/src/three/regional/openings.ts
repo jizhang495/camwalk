@@ -16,6 +16,7 @@ import { economicsCeilings } from './economicsPlan'
 import { peterRing } from './boathousePlan'
 import { hamiltonsRing } from './hamiltonPlan'
 import { gardenId, gardenRing, shedId, shedRing } from './tramYardPlan'
+import { honeyCeilings, honeyRings } from './honeyHillPlan'
 import { boatRings } from './kimberleyBoatsPlan'
 import { richmondCeilings, richmondRings } from './richmondYards'
 import { kimberleyRings } from './kimberleyCorners'
@@ -155,6 +156,9 @@ if (rounded) openRings.set(cornerId, rounded)
 // The community centre, the courts and the corner buildings of Ross Street leave their outlines.
 for (const [id, walls] of rossRings) openRings.set(id, walls)
 
+// The loggia of the flats on Honey Hill lies open to the green.
+for (const [id, outline] of honeyRings) openRings.set(id, outline)
+
 /** Upper storeys and door canopies above open ground, as ceilings for the camera. */
 export const overhead: { roof: Vec2[]; low: number; high: number }[] =
   lab.length === 10 ? [{ roof: lab.slice(2, 6), low: 12.9, high: 16.8 }] : []
@@ -185,6 +189,8 @@ overhead.push(...economicsCeilings)
 overhead.push(...teachingCeilings)
 // The storeys of Ann's Court over its arches.
 overhead.push(...annsCeilings)
+// The upper floor of the flats on Honey Hill over that loggia.
+overhead.push(...honeyCeilings)
 // The terrace over the loggia of the Bartlam Library beside it.
 overhead.push(...libraryCeilings)
 // The first floor of the Grafton Centre over its columns.
