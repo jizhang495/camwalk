@@ -57,7 +57,8 @@ export default {
       outrigger: false,
       garden: 'paved',
       homes: [
-        ['w50922520', 'R', { ...lean(4.5, 7.4), paint: '#dfe0da' }],
+        // Its front turns a little from that of 2, so its low rooms run on past the party line.
+        ['w50922520', 'R', { ...lean(4.88, 7.4), paint: '#dfe0da' }],
         ['w50922522', 'L', { ...lean(3.5, 7.4), paint: '#4a6a58', stack: 'right' }],
         ['w50922523', 'R', { ...lean(3.5, 7.4), paint: '#e6e4da' }],
         [

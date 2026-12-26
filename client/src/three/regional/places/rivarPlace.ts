@@ -73,21 +73,9 @@ export default {
           size: 0.36,
           cards: blossom ? 110 : 90,
         })
-        // Blossom in small bunches over the crown.
-        for (let j = 0; blossom && j < 70; j++) {
-          const v = (j + 0.5) / 70,
-            r = Math.sqrt(1 - v * v * 0.95) * wide * 0.52,
-            a = j * 2.39996
-          k.ball(
-            r * Math.cos(a),
-            high * (0.2 + 0.8 * v),
-            r * Math.sin(a),
-            0.06,
-            0.05,
-            0.06,
-            j % 4 ? '#f3efec' : '#e6b9c4'
-          )
-        }
+        // Petals among the outer leaves.
+        if (blossom)
+          leafyShrub(k, [0, -0.02, 0], wide * 1.04, high * 1.03, { core: '#56743c', tints: ['#f4f1ee', '#ecdfe0', '#f1ede6', '#86a35a'], light: 1.25 }, { seed: i * 2.9, size: 0.2, cards: 170 }) // prettier-ignore
       })
       yield
     }

@@ -1,3 +1,4 @@
+import type { Vec2 } from '../../../geo'
 import type { HomeOptions, HomeRow } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
@@ -12,7 +13,8 @@ import type { StreetStudy } from '../streetStudies'
 // where the map has them. It shows 57 running on 3 m north of its outline.
 // Seen in photographs: 65 to 71 on an estate agent's undated picture, the front doors
 // of 87 to 93 on https://capturingcambridge.org (online by March 2021).
-// Estimated: the fronts and doors of 3 to 63 and 73 to 77 and all rear windows. In this
+// The gardens of 3 to 33 end 20 m behind the fronts there. That boards part them is an
+// estimate, like the fronts and doors of 3 to 63 and 73 to 77 and all rear windows. In this
 // street two doors stand side by side and the chimneys at the other party walls, as at
 // 65 to 71. So the measured chimneys name the likely side of each door.
 const white = 'render:#eeece4',
@@ -30,6 +32,19 @@ const back = (left: [two: number, to: number], right: [two: number, to: number])
     to ? [{ side, two, one: Math.max(0, to - two) }] : []
   return [...part('left', left), ...part('right', right)]
 }
+const end = 20
+/**
+ * Boards round a back garden: along its south side from the end of the rooms, across the
+ * end, and along the north side of the last house of a row.
+ */
+const yard = (wide: number, south: number, north?: number): HomeOptions['fences'] => [
+  ['fence', [0, south], [0, end], 1.7],
+  ['fence', [0, end], [wide, end], 1.7],
+  ...(north
+    ? [['fence', [wide, north], [wide, end], 1.7] as [kind: 'fence', from: Vec2, to: Vec2, high: number]]
+    : []),
+]
+
 /** One sash over another, straight on the pavement. */
 const row = {
   type: 'lintelRow',
@@ -79,9 +94,9 @@ export default {
         [9, false],
       ],
       homes: [
-        ['w67665906', 'L', { paint: navy }],
-        ['w67665895', 'R', { coat: 'painted:#eceae2', paint: '#7a2f27' }],
-        ['w67665913', 'L', { wall: sooty, sides: sooty, paint: '#54707f' }],
+        ['w67665906', 'L', { fences: yard(3.41, 10.4), paint: navy }],
+        ['w67665895', 'R', { fences: yard(3.11, 10.4), coat: 'painted:#eceae2', paint: '#7a2f27' }],
+        ['w67665913', 'L', { fences: yard(3.03, 10.4, 10.4), wall: sooty, sides: sooty, paint: '#54707f' }],
       ],
     },
     // 9 to 15 in line with 17, a taller house with a full third floor behind.
@@ -95,6 +110,7 @@ export default {
           'w67665912',
           'L',
           {
+            fences: yard(5.02, 9.6),
             ...double,
             eaves: 5.8,
             ridge: 8.05,
@@ -111,14 +127,34 @@ export default {
         [
           'w67665900',
           'R',
-          { ...double, coat: 'painted:#e8e1cc', paint: '#5d2430', outrigger: back([3, 6], [3, 3]) },
+          {
+            fences: yard(4.32, 13.1),
+            ...double,
+            coat: 'painted:#e8e1cc',
+            paint: '#5d2430',
+            outrigger: back([3, 6], [3, 3]),
+          },
         ],
-        ['w67665887', 'L', { paint: black, stack: 'right', outrigger: back([3.3, 3.3], [0, 1.4]) }],
-        ['w67665907', 'R', { wall: sooty, paint: '#8a9c96', outrigger: back([0, 3], [3, 3]) }],
+        [
+          'w67665887',
+          'L',
+          { fences: yard(3.82, 10.4), paint: black, stack: 'right', outrigger: back([3.3, 3.3], [0, 1.4]) },
+        ],
+        [
+          'w67665907',
+          'R',
+          { fences: yard(3.81, 10.1), wall: sooty, paint: '#8a9c96', outrigger: back([0, 3], [3, 3]) },
+        ],
         [
           'w67665896',
           'L',
-          { coat: 'painted:#edeeea', paint: '#3c5a72', stack: 'right', outrigger: back([2.6, 2.6], [0, 1.6]) },
+          {
+            fences: yard(3.92, 10.1, 8.7),
+            coat: 'painted:#edeeea',
+            paint: '#3c5a72',
+            stack: 'right',
+            outrigger: back([2.6, 2.6], [0, 1.6]),
+          },
         ],
       ],
     },
@@ -132,10 +168,34 @@ export default {
         [
           'w67665888',
           'L',
-          { ...double, paint: '#6b2a2a', stack: 'right', outrigger: { one: 3.6, side: 'both' } },
+          {
+            fences: yard(4.73, 11.5),
+            ...double,
+            paint: '#6b2a2a',
+            stack: 'right',
+            outrigger: { one: 3.6, side: 'both' },
+          },
         ],
-        ['w67665901', 'R', { coat: 'painted:#cfd0cb', paint: navy, outrigger: { one: 3.6, side: 'both' } }],
-        ['w67665883', 'L', { paint: '#d9d8d0', stack: 'right', outrigger: { one: 2.6, side: 'both' } }],
+        [
+          'w67665901',
+          'R',
+          {
+            fences: yard(3.82, 11.5),
+            coat: 'painted:#cfd0cb',
+            paint: navy,
+            outrigger: { one: 3.6, side: 'both' },
+          },
+        ],
+        [
+          'w67665883',
+          'L',
+          {
+            fences: yard(3.52, 11.5, 10.5),
+            paint: '#d9d8d0',
+            stack: 'right',
+            outrigger: { one: 2.6, side: 'both' },
+          },
+        ],
       ],
     },
     // 25, Violet House, one broad house with a long wing behind its south half.
@@ -153,6 +213,7 @@ export default {
           'w67665904',
           'C',
           {
+            fences: yard(6.54, 16.5, 8.2),
             door: 3.25,
             heads: [2.45, 5.25],
             tall: [1.65, 1.5],
@@ -182,13 +243,31 @@ export default {
       heads: [2.4, 5.05],
       tall: [1.62, 1.48],
       homes: [
-        ['w67665911', 'R', { coat: 'painted:#e6ddc4', paint: '#5c6b55', outrigger: back([0, 5.6], [0, 0]) }],
-        ['w67665893', 'L', { paint: '#25306b', stack: 'right', outrigger: back([0, 0], [0, 6.4]) }],
-        ['w67665909', 'R', { wall: sooty, paint: '#9a7446', outrigger: back([4, 4], [4.2, 4.2]) }],
+        [
+          'w67665911',
+          'R',
+          {
+            fences: yard(4.02, 13.1),
+            coat: 'painted:#e6ddc4',
+            paint: '#5c6b55',
+            outrigger: back([0, 5.6], [0, 0]),
+          },
+        ],
+        [
+          'w67665893',
+          'L',
+          { fences: yard(4.83, 7.6), paint: '#25306b', stack: 'right', outrigger: back([0, 0], [0, 6.4]) },
+        ],
+        [
+          'w67665909',
+          'R',
+          { fences: yard(4.16, 14), wall: sooty, paint: '#9a7446', outrigger: back([4, 4], [4.2, 4.2]) },
+        ],
         [
           'w67665891',
           'L',
           {
+            fences: yard(4.64, 11.8),
             paint: black,
             stack: 'right',
             outrigger: [
