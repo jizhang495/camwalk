@@ -21,7 +21,9 @@ const yellow = 'marking:#cbb057',
 export const kerbOf = (edge: Edge, open: Vec2[], drives: Vec2[]): Kerbside => ({
   line: edge.slice(1).flatMap(([s, kerb, back], i) => {
     const [s0, kerb0, back0] = edge[i],
-      n = Math.max(1, Math.ceil(Math.max(Math.abs(back - back0), Math.abs(kerb - kerb0)) / 0.08))
+      wide = Math.max(Math.abs(back - back0), Math.abs(kerb - kerb0)),
+      // A sudden change takes no more than one step every 5 cm.
+      n = Math.max(1, Math.min(Math.ceil(wide / 0.08), Math.round((s - s0) / 0.05)))
     return Array.from({ length: n }, (_, j) => {
       // A hair apart, so that each end keeps its own width.
       const end = (v: number, inset: number): [number, number, number, number] => {

@@ -104,7 +104,8 @@ export function kerbside(
   cuts.slice(1).forEach((u, i) => {
     const t = cuts[i],
       mid = (t + u) / 2
-    if (u - t < 1e-4) return
+    // Steps of a few millimetres count: a gap across the road is left without them.
+    if ((u - t) * d < 1e-4) return
     const s = from + mid * d
     const [A, B] = [t, u].map((v) => edges(plan.line, from + v * d)),
       up = [rise(t, mid), rise(u, mid)],

@@ -1,7 +1,11 @@
 import type { Feature, Vec2 } from '../../geo'
-import type { Kit } from '../kit'
+import { region } from '../../geo/region'
+import { terrain, type Kit } from '../kit'
 import type { Axes } from './quaysidePlan'
 import { downpipe } from './quaysideParts'
+import { kerbs as placeKerbs, way as place } from './places/plans/brandonPlace'
+import { kerbs as rowKerbs, row } from './places/plans/prospectRow'
+import { backAt, type Edge } from './sturtonEdges'
 import { along } from './wallFrame'
 import { box, doors, eachWall, gabled, gutter, iron, slopes, walling, white, type Light } from './tramYardParts'
 
@@ -81,6 +85,9 @@ export function brandon(
     }
     if (pairs.length > 1) downpipe(k, pairs[0] - 1.35, ground(w / 2), high - 0.2, iron, 0.07)
   })
+  if (k.scope !== 'building')
+    for (const [i, { doors: ways = [] }] of Object.entries(walls))
+      for (const x of ways) doorPath(k, ring, +i, x)
   for (const [range, run, [low, top] = [eaves, ridge]] of blocks)
     gabled(k, f, range, run, low, top, { roof, brick: brandonBrick, verge, over: 0.32 })
   for (const [[l, near, r, far], run, [low] = [eaves]] of blocks) {
@@ -129,6 +136,61 @@ export function brandon(
       'matte:#75787a'
     )
   }
+}
+
+const streets = [
+  { id: place, edges: placeKerbs[place] },
+  { id: row, edges: rowKerbs[row] as Record<-1 | 1, Edge> },
+].map(({ id, edges }) => ({ points: region.roads.find((f) => f.id === id)!.points, edges }))
+
+/** Whether a pavement of Brandon Place or Prospect Row covers a point. */
+function onPavement([x, z]: Vec2) {
+  return streets.some(({ points, edges }) => {
+    let start = 0
+    return points.slice(1).some(([c, d], i) => {
+      const [a, b] = points[i],
+        run = Math.hypot(c - a, d - b),
+        [u, v] = [(c - a) / run, (d - b) / run]
+      const s = (x - a) * u + (z - b) * v,
+        r = (z - b) * u - (x - a) * v,
+        at = start + s
+      start += run
+      return s >= 0 && s <= run && Math.abs(r) < backAt(edges[r < 0 ? -1 : 1], at) - 0.03
+    })
+  })
+}
+/** Slabs from a door across the lawn to the pavement. Doors to the courts have none. */
+function doorPath(k: Kit, ring: Vec2[], i: number, x: number) {
+  const a = ring[i],
+    b = ring[(i + 1) % ring.length],
+    w = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    [u, v] = [(b[0] - a[0]) / w, (b[1] - a[1]) / w]
+  const at = (s: number, out: number): Vec2 => [a[0] + u * s - v * out, a[1] + v * s + u * out]
+  let far = 0.1
+  while (far < 6 && !onPavement(at(x, far))) far += 0.05
+  if (far >= 6 || far < 0.2) return
+  // The last step rises to the back of the pavement.
+  const stops: Vec2[] = [
+    [-0.05, -0.012],
+    [Math.max(0.1, far - 0.45), -0.012],
+    [far + 0.05, 0.064],
+  ]
+  terrain(k, () =>
+    stops.slice(1).forEach(([end, high], j) => {
+      const [start, low] = stops[j]
+      const [p, q, r, s] = [
+        [x - 0.65, start, low],
+        [x - 0.65, end, high],
+        [x + 0.65, end, high],
+        [x + 0.65, start, low],
+      ].map(([m, out, y]): [number, number, number] => {
+        const [px, pz] = at(m, out)
+        return [px, y, pz]
+      })
+      k.tri(p, q, r, 'flags:#b9b3a6')
+      k.tri(p, r, s, 'flags:#b9b3a6')
+    })
+  )
 }
 
 /** Brick above a lower roof, between two points of the frame. */

@@ -1,7 +1,7 @@
 import type { Feature } from '../../geo'
 import type { Kit } from '../kit'
 import { brandon, brandonEaves, flatRoof, riser, type Elevation } from './brandonCourt'
-import { courtRing } from './brandonPlan'
+import { courtRing, northRing, storesDepth } from './brandonPlan'
 import { axes } from './quaysidePlan'
 
 // The two western ranges of Brandon Court. Outlines are from the map. Which blocks are two or three
@@ -120,11 +120,12 @@ export function brandonNorth(k: Kit, site: Feature) {
       18: { pairs: [] },
       19: spread(7.4),
     },
-    undefined
+    undefined,
+    northRing(p)
   )
   riser(k, f, [43, -2.2], [49.5, -2.2], wall - 0.2, brandonEaves)
   riser(k, f, [61.7, -2.2], [64.7, -2.2], wall - 0.2, brandonEaves)
   flatRoof(k, f, [43, -5.6, 49.5, -2.2], wall)
-  flatRoof(k, f, [61.7, -12, 64.4, -2.2], wall)
+  flatRoof(k, f, [61.7, -2.2 - storesDepth, 64.4, -2.2], wall)
   return true
 }

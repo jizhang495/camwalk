@@ -25,7 +25,7 @@ export default {
     kerbMarks(k, street, kerbs, yellow, bays, sides)
     yield
     pave(k, table[0], -0.004, 'herringbone:#a39384')
-    pave(k, table[1], -0.002, 'setts:#a9a297')
+    for (const row of table.slice(1)) pave(k, row, -0.002, 'setts:#a9a297')
     yield
     yield* paintYard(k, yard)
     wirePole(k, poles[0], ends([[58, -3.3, 5], [52, -3.2, 5], [80, -2, 5.4], [88, -2, 5.4], [60, 4.4, 5.4], [70, 4.3, 5.4], [78, 4.2, 5.4]]))

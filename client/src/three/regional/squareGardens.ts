@@ -1,4 +1,5 @@
 import type { Vec2 } from '../../geo'
+import { bend, type Corner } from './cornerPlan'
 import { ruler, type ParkedCar } from './laidStreet'
 import {
   east,
@@ -217,6 +218,15 @@ const paving: NonNullable<Yard['paving']> = (
     ],
     // Both corners of Portland Place.
     [slabs, [781.5, -217.2], [800.2, -209.9], [800.5, -210.9], [781, -218.3]],
+    // Tarmac before the wide shutter behind the corner house. No photograph shows it.
+    [
+      'asphalt:#b4afa5',
+      [800.1, -209.9],
+      [800.35, -210.5],
+      [804.35, -208.95],
+      [802.35, -204.1],
+      [797.85, -204.8],
+    ],
     [slabs, eastAt(east.w, 0.1), eastAt(east.w, -8.6), eastAt(east.w + 1.2, -8.6), eastAt(east.w + 1.2, 0.1)],
   ] as [string, ...Vec2[]][]
 ).map(([finish, ...ring]) => ({ ring, finish }))
@@ -295,8 +305,10 @@ export const kerbs: Record<'w147495423' | 'w3986808' | 'w3986856', Sides> = {
   },
   w3986856: {
     [-1]: [
-      [0, 3, 4.4],
-      [4.6, 2, 3.4],
+      // Up to the corner of Elm Street, which has its own kerb below
+      [0, 4.4, 4.42],
+      [4.3, 4.4, 4.42],
+      [4.4, 2.06, 3.46],
       [5.4, 1.75, 3.2],
       [10, 2.05, 3.5],
       [15, 2.55, 3.95],
@@ -317,6 +329,16 @@ export const kerbs: Record<'w147495423' | 'w3986808' | 'w3986856', Sides> = {
       [54.6, 1.7, 3.1],
     ],
   },
+}
+/** The corner of Jesus Terrace and Elm Street, round the house at 1 Jesus Terrace. */
+export const elmCorner: Corner = {
+  kerb: bend([753.9, -183.1], [755.9, -181.7], [757.55, -183.26]),
+  back: [
+    [756.85, -184.42],
+    [755.35, -185.06],
+  ],
+  finish: 'pavement:#cbc5b9',
+  yaw: -0.641,
 }
 /** Where a side road leaves no kerb. */
 export const mouths: Record<keyof typeof kerbs, Record<-1 | 1, Vec2[]>> = {

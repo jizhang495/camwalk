@@ -176,10 +176,12 @@ for (const [a, b, high, tint] of [
 ] as const)
   edges.push({
     kind: 'leaves',
-    line: [across(a, 0.75), across((a + b) / 2, 0.7), across(b, 0.75)],
+    // From south to north, since most sprays grow on the right of the line, here towards the path.
+    line: [across(b, 0.75), across((a + b) / 2, 0.7), across(a, 0.75)],
     height: high,
     tint,
     depth: 0.95,
+    sprays: 11,
   })
 edges.push(
   {

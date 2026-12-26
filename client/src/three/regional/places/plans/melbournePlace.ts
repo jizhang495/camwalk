@@ -23,7 +23,7 @@ const spread = (line: Vec2[]): Vec2[] => {
     [u, v] = [(b[0] - a[0]) / d, (b[1] - a[1]) / d]
   return line.map(([x, z], i) => {
     const along = i === 0 ? -0.6 : i === line.length - 1 ? 0.6 : 0
-    return [x + u * along - 0.3 * v, z + v * along + 0.3 * u]
+    return [x + u * along + 0.3 * v, z + v * along - 0.3 * u]
   })
 }
 const middle = (a: Vec2, b: Vec2): Vec2 => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
