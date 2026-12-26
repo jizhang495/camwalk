@@ -278,10 +278,18 @@ function roofs(k: Kit, s: Site) {
       [w.u[0], left],
       [w.u[1], right],
     ]) {
-      const A = hang(at([u, f], eaves), R(f), out),
-        B = hang(at([u, b], eaves), R(b), out)
-      slates(k, s, slate, eaves, A, B, R(b), R(f))
-      if (out) k.rod(A[0], A[1] - 0.03, A[2], B[0], B[1] - 0.03, B[2], 0.06, '#26282a', 6)
+      // The eaves of the west wing stop at the gable of the range, the slates run on behind it.
+      const stop = w === west && out ? r.v[0] + 0.5 : b
+      for (const [m, n, over] of [
+        [f, stop, out],
+        [stop, b, 0],
+      ]) {
+        if (n - m < 0.01) continue
+        const A = hang(at([u, m], eaves), R(m), over),
+          B = hang(at([u, n], eaves), R(n), over)
+        slates(k, s, slate, eaves, A, B, R(n), R(m))
+        if (over) k.rod(A[0], A[1] - 0.03, A[2], B[0], B[1] - 0.03, B[2], 0.06, '#26282a', 6)
+      }
     }
     crestTiles(k, R(f), R(b))
   }

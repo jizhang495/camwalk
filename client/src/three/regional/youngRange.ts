@@ -352,8 +352,11 @@ function eastDrums(k: Kit, s: Site, p: Range) {
   chords(k, little, (w, i) => {
     glassWall(k, 0, w, 7.9, 9.35, { bay: 1, rails: i % 2 ? [8.9] : [], glass: 'glass:#5a6976' })
     k.box(w / 2, 7.92, 0.02, w + 0.03, 0.07, 0.3, slab)
-    plate(k, 0, w, 9.35, top, 0.005, zinc)
   })
+  // The metal box and the roof over the north drum keep the square corner that the brick rounds off.
+  const square: Vec2[] = [p.lobby[2], p.p[12], p.front[0], inWall(p.front[0], p.front[1], 3.5)]
+  chords(k, square, (w) => plate(k, 0, w, 9.35, top, 0.005, zinc))
+  deck(k, [...square, inWall(p.front[0], p.front[1], 3.5, 3)], 9.36, '#3c3f43', true)
   chords(k, p.north.slice(1, 4), (w, i) => i === 1 && board(k, w / 2, 3.1, 0.62, 0.82))
   chords(
     k,
@@ -391,12 +394,12 @@ function eastDrums(k: Kit, s: Site, p: Range) {
   })
   brickWall(k, s, p.lobby[1], p.lobby[2], { top: top + 0.3, seed: 41 })
   onEdge(k, p.lobby[1], p.lobby[2], (w) => plate(k, 0, w, 7.9, top + 0.3, 0.012, zinc))
-  for (const line of [big, [...little, inWall(p.front[0], p.front[1], 3.5)]]) {
+  for (const line of [big, square]) {
     roofEdge(k, line, top - 0.02, top + 0.2, 0.3, zinc)
     roofEdge(k, line, top + 0.22, top + 0.55, 0.72)
   }
   const n = (s1: number, t: number) => inWall(p.front[0], p.front[1], s1, t)
-  const roof = [...big, p.lobby[0], ...little, n(3.6, 0), n(3.6, 9.4), n(5.7, 9.4)]
+  const roof = [...big, p.lobby[0], ...square, n(3.6, 0), n(3.6, 9.4), n(5.7, 9.4)]
   deck(k, roof, top + 0.5, felt)
   // Ceiling of the recess.
   quad(

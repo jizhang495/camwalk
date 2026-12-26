@@ -1,7 +1,9 @@
 import type { Vec2 } from '../../../geo'
 import { rigid, terrain, type Kit } from '../../kit'
+import { coat, panel } from '../homeFinish'
 import { along, cycleStand } from '../placeParts'
 import type { Place } from '../placePainters'
+import { campusBrick } from '../youngCampusParts'
 import {
   aprons,
   gardenLine,
@@ -26,7 +28,7 @@ import {
 // of 16 July 2023, https://www.geograph.org.uk/photo/7826244. The garden wall and its dark gate
 // stand at the right edge of Hugh Venables' view of 12 May 2018,
 // https://www.geograph.org.uk/photo/5995654. Where they end is an estimate.
-const brick = 'gault:#ab9172',
+const gault = coat('gault:#b5a376'),
   black = '#1f2123',
   steel = 'metal:#9da2a5'
 
@@ -51,6 +53,11 @@ function light(k: Kit, [x, z]: Vec2, high: number) {
   )
 }
 
+/** Brick face on both sides of a wall that runs along X. */
+const brickSides = (k: Kit, size: number, low: number, top: number, deep: number, coat: typeof campusBrick) => {
+  for (const turn of [0, Math.PI])
+    k.at(0, 0, 0, turn, () => panel(k, -size / 2 - 0.005, size / 2 + 0.005, low, top, deep / 2, coat))
+}
 /** Flat ground, turned so that its face looks up. */
 const floor = (k: Kit, ring: Vec2[], up: number, finish: string) => {
   const area = ring.reduce((sum, [x, z], i) => {
@@ -69,12 +76,12 @@ const place: Place = {
     })
     yield
     along(k, seat, 3, (size) => {
-      k.box(0, seatHigh / 2 - 0.18, 0, size + 0.01, seatHigh + 0.2, 0.36, brick)
+      brickSides(k, size, -0.2, seatHigh - 0.08, 0.36, campusBrick)
       k.box(0, seatHigh - 0.04, 0, size + 0.01, 0.08, 0.42, 'stone:#d2ccbd')
     })
     yield
     along(k, railing, 2.4, (size, _, last) => {
-      k.box(0, 0.05, 0, size + 0.01, 0.5, 0.22, brick)
+      brickSides(k, size, -0.2, 0.3, 0.22, campusBrick)
       k.box(0, 0.33, 0, size + 0.01, 0.06, 0.26, 'stone:#c9c3b4')
       for (const y of [0.48, 1.68]) k.box(0, y, 0, size, 0.035, 0.05, black)
       const n = Math.round(size / 0.115)
@@ -85,9 +92,11 @@ const place: Place = {
     for (const [at, high] of lights) light(k, at, high)
     yield
     along(k, gardenLine, 3, (size, i) => {
-      k.box(0, wallHigh / 2 - 0.1, 0, size + 0.01, wallHigh + 0.1, 0.22, 'gault:#b5a376')
+      brickSides(k, size, -0.25, wallHigh - 0.06, 0.22, gault)
       k.box(0, wallHigh - 0.02, 0, size + 0.01, 0.08, 0.3, '#9c8c66')
-      if (i % 2) k.box(-size / 2, wallHigh / 2 - 0.1, 0.02, 0.36, wallHigh + 0.12, 0.3, 'gault:#ad9b70')
+      if (i % 2)
+        for (const s of [-1, 1])
+          k.box(-size / 2, wallHigh / 2 - 0.1, s * 0.13, 0.36, wallHigh + 0.06, 0.06, '#a89669')
     })
     along(k, gate, 1.8, (size, _, last) => {
       for (const x of last ? [-size / 2, size / 2] : [-size / 2])

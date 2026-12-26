@@ -287,7 +287,7 @@ function lane(k: Kit, s: Site, { p, bow }: Theatre, under: (q: Vec2) => number) 
     (rest) => {
       ops.filter((o) => o.x > step).forEach((o) => darkWindow(k, { ...o, x: o.x - step }, { transom: 4 }))
       band(k, rest, sill, second + 0.05, 0.06, 0)
-      band(k, rest - 1.4, second - 0.05, third + 0.05, 0.15, 1)
+      band(k, rest, second - 0.05, third + 0.05, 0.15, 1)
       k.at(rest - 7, 0, 0, 0, () => band(k, 7, third - 0.05, crown - 0.07, 0.24, 2))
     }
   )
@@ -391,7 +391,7 @@ function ground(k: Kit, s: Site, { p, bow, under, columns }: Theatre) {
     // The last five carry the brick box.
     const foot = s.grade(...at) - 0.1,
       top = i > 9 ? 2.78 : floor
-    k.cyl(at[0], (foot + top) / 2, at[1], 0.17, 0.17, top - foot, 'stone:#cdc4b4', 14)
+    k.cyl(at[0], (foot + top) / 2, at[1], 0.17, 0.17, top - foot, '#c9c1b2', 14)
   }
   // Ceiling between the glass and the walls above.
   const rim: Vec2[] = [...bow, p[3], p[4]]
