@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Brook Leys pumping station",
+      "address": "Brook Leys, west of Pheasant Drive, Eddington, Cambridge",
+      "source": "https://www.robinleearchitecture.com/projects/eddington",
+      "windows": "The architect describes the western non-potable water booster station with pale brick panels, white precast columns, sheet steel doors and louvres. The RIBA Journal article of 23 July 2019 places this louvred station beside the artificial lake. https://www.ribaj.com/buildings/robin-lee-architecture-eddington-utility-buildings-cambridge-substations-pumping-stations-picturesque-landscape-masterplan/"
+    }
+  ],
+  "issues": [
+    "Photo A5.8 in the September 2025 North West Cambridge Environmental Statement shows this building beside the southern path, with a pale end, regularly spaced supports and a grey roof. https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=37",
+    "The EA 2022 composite gives 3.7 to 4.6 m above sloping ground. The model uses a level roof at 4.06 m. Bay count, exact roof profile, column spacing, louvres and both pairs of steel doors remain estimates. The public view is from the grass path to the south."
+  ]
+}
