@@ -8,7 +8,7 @@ import { arch, cottage, door, dormer, gutter, iron, lime, lower, sash, tile, tri
 export default cottage({
   id: 'w1210815336',
   name: '4 Little St Mary’s Lane',
-  view: [22.29, 308.72, 17.006, 305.435, 3.023],
+  view: [22.573, 307.903, 17.006, 305.435, 3.023],
   wall: 'plaster:#f4f2ea',
   roof: tile,
   corners: [1, 0, 2, 3],

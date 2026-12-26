@@ -39,7 +39,7 @@ function service(wall: Wall) {
 export default {
   id: 'w28364438',
   name: 'Downing Site west gate outbuilding',
-  view: [248.289, 194.825, 251.513, 202.43, 2.1],
+  view: [241.8, 200.4, 249.57, 204.29, 2.04],
   wall: brick,
   roof,
   eaves,

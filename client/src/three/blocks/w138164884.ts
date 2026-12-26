@@ -82,7 +82,7 @@ function waterGallery(k: Kit, w: number) {
 const model: BuildingDetail = {
   id: 'w138164884',
   name: 'Pointed Room and river gallery',
-  view: [-169, 337.3, -192.55, 330.37, 3.45],
+  view: [-168.6, 337.3, -192.55, 330.37, 3.45],
   mass(k, { points: p }) {
     // The western kink stops at the change from pitched gallery roof
     // to flat-topped chamber, directly over the water door.

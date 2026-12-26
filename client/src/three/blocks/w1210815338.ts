@@ -21,7 +21,7 @@ function curl(k: Kit, x: number, y: number) {
 export default cottage({
   id: 'w1210815338',
   name: '2 Little St Mary’s Lane',
-  view: [27.079, 307.294, 24.826, 302.145, 3.035],
+  view: [27.479, 306.194, 24.826, 302.145, 3.035],
   wall: render,
   roof: tile,
   corners: [3, 4, 1, 0],

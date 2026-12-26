@@ -142,7 +142,7 @@ function link(k: Kit, w: number) {
 export default {
   id: 'w147488012',
   name: "Christ's College Lodge garden wing",
-  view: [325.344, -214.28, 337.324, -203.405, 3.479],
+  view: [325.344, -213.88, 337.324, -203.405, 3.479],
   wall: brick,
   roof: lead,
   roofRise: 0,

@@ -16,7 +16,7 @@ const paving = 'flags:#cec4b2'
 export default {
   id: 'w136340691',
   name: 'Malcolm Place podium and garage court',
-  view: [400.3, -376.97, 399.315, -385.419, 2.15],
+  view: [335.294, -397.485, 343.419, -395.999, 2.052],
   wall: buff,
   roof: paving,
   eaves: deck,

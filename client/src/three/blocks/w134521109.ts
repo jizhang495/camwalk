@@ -85,7 +85,7 @@ function jetty(k: Kit, w: number, base: number, top: number, projection: number)
 export default {
   id: 'w134521109',
   name: '3 Free School Lane',
-  view: [63.306, 21.64, 68.666, 18.369, 5.18],
+  view: [64.033, 19.885, 68.666, 18.369, 4.434],
   wall: lime,
   eaves: 7.981,
   roofRise: 0,

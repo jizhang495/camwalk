@@ -165,7 +165,7 @@ function teaRoom(k: Kit, w: number) {
 export default {
   id: 'w1288738596',
   name: 'Balustraded shop at 11 St John’s Street',
-  view: [39.995, -455.233, 46.637, -451.541, 4.283],
+  view: [42.445, -455.233, 46.637, -451.541, 3.972],
   wall: stucco,
   roof: slate,
   eaves: 9.232,
