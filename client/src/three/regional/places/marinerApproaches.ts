@@ -55,5 +55,61 @@ export default {
       -0.033,
       blocks
     )
+    yield
+    // Capstan Close, OSM 16 Dec 2026. Each short lane ends against
+    // the middle of a pair of garage doors. Estimate the block paving
+    // beside each lane, stopping at the edges of the adjoining drives.
+    // West pair w731794595, off w731794814 beside w131419803.
+    pave(
+      k,
+      [
+        [1366.7, -865],
+        [1366.37, -866.42],
+        [1366.84, -866.53],
+        [1367.18, -865.11],
+      ],
+      -0.03,
+      blocks
+    )
+    pave(
+      k,
+      [
+        [1365.56, -869.8],
+        [1365.2, -871.3],
+        [1366.68, -871.65],
+        [1367.97, -870.85],
+        [1368.09, -870.37],
+      ],
+      -0.03,
+      blocks
+    )
+    yield
+    // North pair w731794596. The head of w731794815 is skew to the
+    // doors, leaving a taper under the eastern leaf.
+    pave(
+      k,
+      [
+        [1383.2, -886.9],
+        [1384.52, -887.24],
+        [1384.89, -884.82],
+        [1384.04, -885.21],
+        [1383.46, -885.89],
+      ],
+      -0.03,
+      blocks
+    )
+    pave(
+      k,
+      [
+        [1386.05, -887.63],
+        [1389.4, -888.5],
+        [1389.68, -887.4],
+        [1389.4, -886.39],
+        [1388.27, -885.62],
+        [1387.92, -887.89],
+      ],
+      -0.03,
+      blocks
+    )
   },
 } satisfies Place

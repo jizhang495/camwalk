@@ -577,20 +577,16 @@ export default {
         sizes: { G: [3.28, 3.06, 0], d: [1.02, 2.19, 1], s: [1.6, 0.8, 3], W: [1.84, 1.73, 2] },
         widths: { 2: [3.8, 3.8, 1.48, 2.39] },
         walls: { 2: ['GGdW'], 1: ['s..ss..s'], 3: ['.ss..ss.'], 0: ['.L.'] },
-        paths: [
-          [
-            [1.98, 0],
-            [1.98, -4.12],
-          ],
-          [
-            [5.94, 0],
-            [5.94, -4.12],
-          ],
-          [
-            [8.69, 0],
-            [8.69, -4.12],
-          ],
-        ],
+        // One workshop forecourt. Lay the 1.35 m courses edge to edge
+        // across both roller shutters and the reception door. Keep the
+        // existing depth to the rear edge of the St Andrew's Road flags.
+        paths: Array.from({ length: 7 }, (_, i) => {
+          const u = (i + 0.5) * 1.35
+          return [
+            [u, 0],
+            [u, -4.12],
+          ]
+        }),
       },
     ],
   ],

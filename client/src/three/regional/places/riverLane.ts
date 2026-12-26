@@ -50,15 +50,17 @@ function corner(k: Kit) {
 // at the centre. Number, type and position within the forecourt estimated.
 // https://democracy.cambridge.gov.uk/documents/g2880/Printed%20minutes%2007th-Apr-2016%2019.00%20East%20Area%20Committee.pdf?T=1#page=8
 function stands(k: Kit) {
+  // Tuck the flags 75 mm under the River Lane pavement and the
+  // parallel asphalt path w259093931 along the centre.
   terrain(k, () =>
     k.convexGround(
       [
-        [1681.652, -727.712],
-        [1683.896, -724.744],
-        [1686.289, -726.553],
-        [1684.045, -729.521],
+        [1681.504, -727.6],
+        [1683.748, -724.632],
+        [1686.649, -726.826],
+        [1684.401, -729.791],
       ],
-      -0.013,
+      -0.023,
       'flags:#c7c1b3'
     )
   )

@@ -90,6 +90,19 @@ function* grounds(k: Kit) {
   )
   pave(k, rect(131.6, 133.7, -25.8, -15.9), -0.024, flags)
   pave(k, rect(131.6, 142.2, -15.9, -14.1), -0.024, flags)
+  // The detached store w695858074 is on a different bearing. Estimate
+  // the walk square to its door and clip the far end to the service yard.
+  pave(
+    k,
+    [
+      [228.76, -1625.1],
+      [227.77, -1624.02],
+      [233.69, -1618.61],
+      [235.61, -1618.84],
+    ],
+    -0.024,
+    flags
+  )
   yield
   // The modern forecourt, with two strips of large flags across the
   // pale blocks and a narrow drainage channel at the drive.
