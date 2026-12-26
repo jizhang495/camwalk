@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Slate roofs by the bridge",
+      "source": "https://assets.ctfassets.net/2u48p9m6vmwh/3d25d9ee-ecf1-42d9-bb03-8b862cb526fb/e6d30c1d33efd2af73670a5238951b5d/BROCHURE_20018307.pdf#page=8",
+      "address": "Girton Road, east side, Girton, Cambridge",
+      "windows": "Page 8 of the Carter Jonas and BTG Eddisons Wellbrook Court brochure, August 2026, looks west across the offices. Behind the low wing a light brick gable has a narrow paired white casement. The long slate ridge, cross gables, dark gutters and several pairs of red pots are visible above the trees. Page 5 puts these houses between the road and the office park."
+    }
+  ],
+  "issues": [
+    "Environment Agency 1 m DSM and DTM composites, 2022 edition. Survey P_10771 was flown on 11 December 2019. Roof profiles were compared with OpenStreetMap outlines in the crop at E542485–542655, N261330–261410. Registration of the two grids is approximate to a few metres. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+    "The survey returns are fragmentary here. A common ridge at 20.78 m above the Cam follows w925210920. The street eaves, chimney locations and division between rear gables are estimates.",
+    "The road-facing doors and windows, the hidden north side and most of the lower rear are inferred. All the residential models share one public view from the east pavement."
+  ]
+}

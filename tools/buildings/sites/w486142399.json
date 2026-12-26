@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Hipped range west of the bridge approach",
+      "source": "https://www.girton-cambs.org.uk/wp-content/uploads/2024/11/Girton-Village-site-analysis-5-12.11.2024.pdf#page=12",
+      "address": "Girton Road, west side, Girton, Cambridge",
+      "windows": "The position of this L-shaped range west of Girton Road follows the parish plan of November 2024. The Wellbrook Court brochure of August 2026 shows a warm brown roof hip and a stack above the trees west of the road. The trees obscure the building below. https://assets.ctfassets.net/2u48p9m6vmwh/3d25d9ee-ecf1-42d9-bb03-8b862cb526fb/e6d30c1d33efd2af73670a5238951b5d/BROCHURE_20018307.pdf#page=8"
+    }
+  ],
+  "issues": [
+    "Environment Agency 1 m DSM and DTM composites, 2022 edition. Survey P_10771 was flown on 11 December 2019. Roof profiles were compared with OpenStreetMap outlines in the crop at E542485–542655, N261330–261410. Registration of the two grids is approximate to a few metres. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+    "Identification in the aerial is tentative. The two perpendicular roof runs and valley follow the surface survey, with eaves and ridge about 6.3 and 8.9 m above the ground.",
+    "Facing brick, chimney locations, doors, casement positions and sill heights are estimates. The review view stays on the Girton Road footway opposite the drive."
+  ]
+}
