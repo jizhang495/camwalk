@@ -17,7 +17,10 @@ const cream = 'render:#e6e2d8'
 const tiles = 'plain:#58493f'
 const blue = '#324b5d'
 const green = '#40584c'
+// The mapped walks w1443061539 and w1443062666 leave a 28 cm strip
+// beyond the garden aprons. Carry the paving 35 cm across it.
 const common: HomeChange = {
+  crossing: 4.33,
   wall: buff,
   stackWall: ochre,
   stackBand: buff,
@@ -130,7 +133,8 @@ export default {
         ['w430114133', 'R', { roof: 'hip', garden: 'hedge', paint: '#384452' }],
       ],
     },
-    // Broad elevation facing the corner, not the short return on Akeman.
+    // The two paths face the chamfer at Darwin Drive. The shared fence
+    // line sits 5.25 m out, with another 4.6 m of paving to the walks.
     {
       type: 'councilPlain',
       ...common,
@@ -138,7 +142,8 @@ export default {
       eaves: 5.9,
       ridge: 7.9,
       depth: 7.8,
-      plot: 5,
+      plot: 5.25,
+      crossing: 0.08,
       homes: [['w136865439', 'LR', { each: { 0: { paint: blue }, 1: { paint: '#6c3330', garden: 'fence' } } }]],
     },
     // South pavement, west to east. From this side the western half
@@ -189,6 +194,7 @@ export default {
     {
       type: 'infill',
       edge: 3,
+      crossing: 4.33,
       cover: 'concrete:#594b42',
       porch: 'hood',
       homes: [
@@ -271,14 +277,17 @@ export default {
       ],
     },
     // Single-storey outbuildings in the long gardens backing on the mill.
+    // Only building=yes on the long flat-roofed one. Its short end abuts
+    // the back of w430114123, so estimate a store door on the open side.
     {
-      type: 'garage',
-      edge: 1,
+      type: 'shed',
+      edge: 0,
       eaves: 2.9,
       ridge: 2.9,
       wall: buff,
       paint: '#485752',
-      homes: [['w1573844811', 'C']],
+      lower: [[0.32, 1.24, 2, 2.1, 0.72]],
+      homes: [['w1573844811', 'R']],
     },
     {
       type: 'shed',

@@ -12,7 +12,9 @@ import type { StreetStudy } from '../streetStudies'
 // Bay shapes, doors, drives and colours estimated. The last two broad
 // outlines are treated as pairs like the divided ones to their west.
 
-const gilbert = 'w37632869'
+// Allow 39 cm beyond the edge of the drives to meet the slight bend
+// in w126946639. The side drives join the same strip at the house.
+const gilbert = { road: 'w37632869', crossing: 4.69 }
 const stock = 'gault:#c2ab80'
 const russet = 'brick:#955b46'
 const white = 'render:#e6e1d4'
@@ -26,7 +28,7 @@ export default {
     // Facing south from the footway, go from west (right) to east.
     {
       type: 'baySemi',
-      road: gilbert,
+      ...gilbert,
       eaves: 5.45,
       ridge: 8.15,
       depth: 9.25,
@@ -45,7 +47,7 @@ export default {
     // These two fronts both step forward beside the party wall.
     {
       type: 'wingPair',
-      road: gilbert,
+      ...gilbert,
       eaves: 5.85,
       ridge: 8.1,
       depth: 9.1,
@@ -74,7 +76,7 @@ export default {
     },
     {
       type: 'paleSemi',
-      road: gilbert,
+      ...gilbert,
       eaves: 5.65,
       ridge: 7.8,
       depth: 9.4,
@@ -115,7 +117,7 @@ export default {
     // A substantial side addition and its narrower neighbour.
     {
       type: 'baySemi',
-      road: gilbert,
+      ...gilbert,
       eaves: 5.55,
       ridge: 7.4,
       depth: 8.9,
@@ -146,7 +148,7 @@ export default {
     },
     {
       type: 'tiledSemi',
-      road: gilbert,
+      ...gilbert,
       edge: 3,
       eaves: 5.35,
       ridge: 7.7,
@@ -167,7 +169,7 @@ export default {
     // The concrete lane separates these from the preceding five pairs.
     {
       type: 'paleSemi',
-      road: gilbert,
+      ...gilbert,
       edge: 1,
       depth: 8.9,
       wall: stock,
@@ -247,7 +249,7 @@ export default {
           [
             [4.82, 0],
             [4.82, -5.4],
-            [5.8, -8.5],
+            [5.98, -9.05],
           ],
         ],
       },

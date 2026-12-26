@@ -8,6 +8,8 @@ import type { StreetStudy } from '../streetStudies'
 // the neighbourhood study in the Sep 2024 statement at 72 Stretten.
 // https://docs.planning.org.uk/20240916/179/SJNMFVDXGWE00/szbhljm0p82rmhq2.pdf#page=5
 // Individual garden depths, finishes and openings are estimates.
+// At the southwest pair, the longer drive reaches the kerb and the
+// other meets w973245699. See strettenApproaches for the turning head.
 const pale = 'gault:#c5b189'
 const render = 'render:#e6dfd1'
 const brown = 'plain:#5f493c'
@@ -25,7 +27,11 @@ export default {
       depth: 7.25,
       plot: 10.3,
       homes: [
-        ['w161613796', 'L', { garden: 'hedge', drive: 'front', paving: 'gravel', paint: '#414943' }],
+        [
+          'w161613796',
+          'L',
+          { crossing: 2.3, garden: 'hedge', drive: 'front', paving: 'gravel', paint: '#414943' },
+        ],
         ['w430114063', 'R', { garden: 'wall', drive: 'front', paving: 'concrete', wall: render }],
       ],
     },

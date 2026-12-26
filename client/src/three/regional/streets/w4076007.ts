@@ -23,7 +23,11 @@ const navy = '#303e54'
 const green = '#37564a'
 const white = '#e6e7e1'
 const red = '#823832'
+// Along the straights the paving needs another 35 cm to lap onto the
+// mapped walks. Vary the length on the bends and where the straight
+// terrace lines diverge from the walking route.
 const pair: HomeChange = {
+  crossing: 4.33,
   wall: buff,
   cover: tile,
   crest: '#5c4638',
@@ -130,14 +134,21 @@ export default {
                 drive: 'full',
               },
               4: { paint: red, garden: 'picket', paving: 'flags' },
-              5: { paint: '#272e35', garden: 'open', drive: 'full', rear: [2.65, 3.35, 'lean'] },
+              5: {
+                paint: '#272e35',
+                garden: 'open',
+                drive: 'full',
+                rear: [2.65, 3.35, 'lean'],
+                crossing: 4.25,
+              },
             },
           },
         ],
       ],
     },
     // Diagonal semis flanking the bend. The long wall of w136865451
-    // looks up toward Erasmus Close.
+    // looks up toward Erasmus Close. The two paths reach different
+    // sections of the curved inner walk w1443061540.
     {
       type: 'councilPlain',
       ...pair,
@@ -150,14 +161,21 @@ export default {
         [
           'w136865451',
           'LR',
-          { each: { 0: { paint: green, porch: 'lean' }, 1: { paint: navy, garden: 'fence', drive: 'front' } } },
+          {
+            each: {
+              0: { paint: green, porch: 'lean', crossing: 0.95 },
+              1: { paint: navy, garden: 'fence', drive: 'front', crossing: 1.3 },
+            },
+          },
         ],
       ],
     },
     // The southern half now has community use downstairs. Preserve
     // its domestic form and the hardstanding. The rear addition in
     // https://democracy.cambridge.gov.uk/documents/s57491/191453FUL%20-%20Report.pdf
-    // (2021) is a proposal, absent from this outline.
+    // (2021) is a proposal, absent from this outline. The northern
+    // door faces the corner between the two roads. Give it a narrow
+    // path to the dropped return at Erasmus, clear of the paired drive.
     {
       type: 'councilPlain',
       ...pair,
@@ -168,9 +186,23 @@ export default {
         [
           'w136869011',
           'L',
-          { edge: 4, paint: green, garden: 'hedge', drive: 'front', rear: [2.55, 3.25, 'lean'] },
+          {
+            edge: 4,
+            paint: green,
+            plot: 13.95,
+            garden: 'open',
+            drive: 'none',
+            screen: false,
+            bins: false,
+            crossing: 4.68,
+            rear: [2.55, 3.25, 'lean'],
+          },
         ],
-        ['w430114028', 'R', { edge: 2, garden: 'open', drive: 'full', paving: 'concrete', paint: white }],
+        [
+          'w430114028',
+          'R',
+          { edge: 2, garden: 'open', drive: 'full', paving: 'concrete', paint: white, crossing: 3.99 },
+        ],
       ],
     },
     // Outer arc east to west. The short eave of w430114152 faces
@@ -183,7 +215,7 @@ export default {
       ridge: 7.25,
       depth: 8,
       homes: [
-        ['w430114152', 'R', { drive: 'front', paint: green, wall: cream }],
+        ['w430114152', 'R', { drive: 'front', paint: green, wall: cream, crossing: 3.42 }],
         ['w136867136', 'L', { paint: '#734237', garden: 'hedge' }],
       ],
     },
@@ -220,7 +252,8 @@ export default {
       ],
     },
     // Centre of the long straight. Six on the outside face the six
-    // under the stepped rear roof on the inside.
+    // under the stepped rear roof on the inside. The outer drives
+    // join w1443061537 where it leaves the roadside pavement.
     {
       type: 'councilPlain',
       ...terrace,
@@ -236,12 +269,12 @@ export default {
           'LRLRLR',
           {
             each: {
-              0: { paint: navy, drive: 'none', garden: 'hedge' },
-              1: { paint: white, garden: 'wall', paving: 'concrete' },
-              2: { paint: green, wall: darker, garden: 'open', drive: 'full' },
-              3: { paint: '#7c3933', garden: 'fence', porch: 'lean' },
-              4: { paint: '#c8d7cd', drive: 'none', wall: cream },
-              5: { paint: navy, drive: 'none', garden: 'hedge' },
+              0: { paint: navy, drive: 'none', garden: 'hedge', crossing: 4.45 },
+              1: { paint: white, garden: 'wall', paving: 'concrete', crossing: 4.12 },
+              2: { paint: green, wall: darker, garden: 'open', drive: 'full', crossing: 3.85 },
+              3: { paint: '#7c3933', garden: 'fence', porch: 'lean', crossing: 3.94 },
+              4: { paint: '#c8d7cd', drive: 'none', wall: cream, crossing: 4.05 },
+              5: { paint: navy, drive: 'none', garden: 'hedge', crossing: 4.28 },
             },
           },
         ],
@@ -251,6 +284,7 @@ export default {
       type: 'councilPlain',
       ...terrace,
       edge: 13,
+      crossing: 4.25,
       eaves: 5.7,
       ridge: 7.5,
       depth: 7.55,
@@ -263,20 +297,23 @@ export default {
           {
             each: {
               0: { paint: green, wall: cream, garden: 'hedge', drive: 'none' },
-              1: { paint: navy, drive: 'full', garden: 'open', paving: 'concrete' },
-              2: { paint: '#282e32', garden: 'fence', porch: 'lean' },
+              1: { paint: navy, drive: 'full', garden: 'open', paving: 'concrete', crossing: 3.98 },
+              2: { paint: '#282e32', garden: 'fence', porch: 'lean', crossing: 3.98 },
               3: { paint: white, garden: 'wall', drive: 'none' },
-              4: { paint: red, garden: 'picket', rear: [2.65, 3.4, 'lean'] },
+              4: { paint: red, garden: 'picket', rear: [2.65, 3.4, 'lean'], crossing: 3.78 },
               5: { paint: green, garden: 'hedge', rear: [2.65, 3.4, 'lean'] },
             },
           },
         ],
       ],
     },
+    // Along this part the gates meet the roadside pavement itself
+    // until the broad drive where the mapped walk turns back in.
     {
       type: 'councilPlain',
       ...outer,
       eaves: 6.3,
+      crossing: 4.45,
       ridge: 8.05,
       depth: 7.8,
       homes: [
@@ -296,7 +333,15 @@ export default {
         [
           'w136867130',
           'L',
-          { depth: 7.9, paint: red, garden: 'open', drive: 'full', paving: 'block', door: 1.35 },
+          {
+            depth: 7.9,
+            paint: red,
+            garden: 'open',
+            drive: 'full',
+            paving: 'block',
+            door: 1.35,
+            crossing: 3.33,
+          },
         ],
       ],
     },
@@ -313,7 +358,12 @@ export default {
         [
           'w136865454',
           'LR',
-          { each: { 0: { paint: navy, drive: 'front' }, 1: { paint: white, garden: 'fence' } } },
+          {
+            each: {
+              0: { paint: navy, drive: 'front', crossing: 1.63 },
+              1: { paint: white, garden: 'fence', crossing: 2.87 },
+            },
+          },
         ],
       ],
     },
@@ -335,6 +385,7 @@ export default {
       garden: 'wall',
       paving: 'flags',
       plot: 3.4,
+      crossing: 0.35,
       homes: [['w1521053756', 'R']],
     },
     {
@@ -388,6 +439,7 @@ export default {
           {
             eaves: 5.4,
             ridge: 7.2,
+            crossing: 4.25,
             paint: green,
             wall: cream,
             rear: [

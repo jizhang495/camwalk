@@ -14,8 +14,12 @@ const cream = 'render:#e3dfd4'
 const plain = 'plain:#5c4a40'
 const brown = 'plain:#704e3d'
 const lowBay = { shape: 'canted', top: 'hip', lights: 3, wide: 2.32 } as const
-const west = { edge: 0, cover: plain, drive: 'front', garden: 'wall', porch: 'hood' } as const
-const east = { edge: 4, cover: brown, wall: brick, drive: 'front', garden: 'wall' } as const
+// Another 36 cm reaches the separate pavements w1448085389 and
+// w1448310106. Past the bend the raised walk is closer to the west
+// gates, with the change in alignment partway along the short terrace.
+const crossing = 3.52
+const west = { crossing, edge: 0, cover: plain, drive: 'front', garden: 'wall', porch: 'hood' } as const
+const east = { crossing, edge: 4, cover: brown, wall: brick, drive: 'front', garden: 'wall' } as const
 
 export default {
   tarmac: true,
@@ -135,9 +139,9 @@ export default {
           {
             at: [5.5, 11.65],
             each: {
-              0: { garden: 'hedge', drive: 'front', paint: '#314959' },
-              1: { garden: 'wall', drive: 'none', porch: 'glazed', upper: 'dash:#cbbb9d' },
-              2: { garden: 'open', drive: 'front', paving: 'block', paint: '#57705c' },
+              0: { crossing: 3.77, garden: 'hedge', drive: 'front', paint: '#314959' },
+              1: { crossing: 3.62, garden: 'wall', drive: 'none', porch: 'glazed', upper: 'dash:#cbbb9d' },
+              2: { crossing: 3.55, garden: 'open', drive: 'front', paving: 'block', paint: '#57705c' },
             },
           },
         ],
@@ -146,6 +150,7 @@ export default {
     {
       type: 'quoinedSemi',
       ...west,
+      crossing: 3.78,
       eaves: 6.1,
       ridge: 8.1,
       depth: 7.8,
@@ -157,13 +162,14 @@ export default {
     {
       type: 'quoinedSemi',
       ...west,
+      crossing: 3.74,
       eaves: 6.2,
       ridge: 8,
       depth: 7.7,
       cover: brown,
       homes: [
         ['w166588798', 'R', { garden: 'privet', paint: '#42545e' }],
-        ['w191212693', 'L', { wall: cream, quoins: false, paving: 'gravel', garden: 'hedge' }],
+        ['w191212693', 'L', { crossing: 3.66, wall: cream, quoins: false, paving: 'gravel', garden: 'hedge' }],
       ],
     },
     // East side, at the head of the bend. The small secondary
@@ -182,7 +188,11 @@ export default {
           'L',
           { edge: 6, side: { eaves: 2.6, garage: true, paint: '#69716e' }, paving: 'concrete', garden: 'open' },
         ],
-        ['w161613805', 'R', { rear: [2.6, 3.4, 'lean'], garden: 'hedge', paving: 'block', paint: '#764638' }],
+        [
+          'w161613805',
+          'R',
+          { crossing: 3.43, rear: [2.6, 3.4, 'lean'], garden: 'hedge', paving: 'block', paint: '#764638' },
+        ],
       ],
     },
     // Low extensions at the outer ends of successive pairs.
@@ -231,6 +241,7 @@ export default {
     // in front of a single window. Keep the door in the recessed half.
     {
       type: 'hoodedRow',
+      crossing,
       edge: [8, 0],
       depth: 11.4,
       eaves: 5.65,
@@ -264,6 +275,7 @@ export default {
     },
     {
       type: 'baySemi',
+      crossing,
       edge: 2,
       eaves: 5.8,
       ridge: 8.1,

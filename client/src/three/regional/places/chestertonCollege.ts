@@ -46,7 +46,8 @@ const rect = (a: number, b: number, c: number, d: number): Vec2[] => [
 
 function* grounds(k: Kit) {
   // Turn at the end of the spur. The apron is below the road and the
-  // paths from the three pairs of houses that face it.
+  // paths from the three pairs of houses that face it. The two far
+  // corners follow the drive edges of w161613810 and w430114125.
   pave(
     k,
     [
@@ -54,8 +55,11 @@ function* grounds(k: Kit) {
       [178.2, -1658.8],
       [183.5, -1656.9],
       [188.3, -1655.1],
-      [192.8, -1657.8],
+      [192.8, -1658.24],
       [191.95, -1645.8],
+      [191.46, -1644.56],
+      [190.66, -1644.86],
+      [189.8, -1646.13],
       [187.4, -1646.6],
       [182.3, -1645.7],
       [176.9, -1644.6],

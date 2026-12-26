@@ -19,6 +19,7 @@ export default {
   blocks: [
     // South gable almost at the end of the lane. Clerestories start
     // well above the playing floor, uninterrupted at the lower level.
+    // Extend the two short paths to the end and bend of w4076031.
     [
       'w100410144',
       'store',
@@ -50,7 +51,7 @@ export default {
         paths: [
           [
             [8.73, 0],
-            [8.73, -1.35],
+            [8.73, -3.4],
           ],
         ],
       },
@@ -100,7 +101,7 @@ export default {
         paths: [
           [
             [3.91, 0],
-            [3.91, -2.15],
+            [3.91, -3.55],
           ],
         ],
       },

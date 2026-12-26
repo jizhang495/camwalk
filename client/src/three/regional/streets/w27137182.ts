@@ -11,6 +11,11 @@ import type { StreetStudy } from '../streetStudies'
 // Bay and leaded glass precedent, undated, consulted 26 Dec 2026.
 // https://www.onthemarket.com/details/17386165/
 // Individual colours, lofts, openings, paving and planting estimated.
+// The gate strips stop about 28 cm before w128363766 and w128363774.
+// Extend them 35 cm. On the east side the ungated thresholds use the
+// measured offset to the path instead. The first three near the bend
+// have a wedge of paving in strettenApproaches.
+const crossing = 4.33
 const avenue = 'w4076019'
 const slate = 'plain:#5c4a3e'
 const red = 'brick:#965d49'
@@ -77,7 +82,7 @@ export default {
       porch: 'hood',
       homes: [
         ['w175856230', 'L', { paint: '#363d4a' }],
-        ['w166607241', 'R', { paint: '#395145', wall: 'render:#ded2bd' }],
+        ['w166607241', 'R', { footway: 5.92, paint: '#395145', wall: 'render:#ded2bd' }],
       ],
     },
     {
@@ -94,12 +99,13 @@ export default {
       bay: { out: 0.48 },
       drive: 'none',
       homes: [
-        ['w175856228', 'L', { garden: 'wall', gardenWall: red, paint: '#703635' }],
-        ['w166607262', 'R', { garden: 'paved', paint: '#39494d', loft: ['box'] }],
+        ['w175856228', 'L', { crossing, garden: 'wall', gardenWall: red, paint: '#703635' }],
+        ['w166607262', 'R', { footway: 5.86, garden: 'paved', paint: '#39494d', loft: ['box'] }],
       ],
     },
     {
       type: 'tallBaySemi',
+      crossing,
       road: avenue,
       edge: 2,
       eaves: 6,
@@ -130,12 +136,13 @@ export default {
       gardenWall: red,
       porch: 'recess',
       homes: [
-        ['w175856225', 'L', { paint: '#345045', loft: ['box'] }],
-        ['w166607242', 'R', { garden: 'paved', upper: white, paint: '#524539' }],
+        ['w175856225', 'L', { crossing, paint: '#345045', loft: ['box'] }],
+        ['w166607242', 'R', { footway: 5.66, garden: 'paved', upper: white, paint: '#524539' }],
       ],
     },
     {
       type: 'quoinedSemi',
+      crossing,
       road: avenue,
       eaves: 5.6,
       ridge: 7.75,
@@ -164,8 +171,8 @@ export default {
       doorStyle: 'stained',
       bay: { out: 0.4 },
       homes: [
-        ['w175856236', 'L', { rear: [2.55, 3.6, 'lean'], paint: '#754736' }],
-        ['w175856224', 'R', { rear: 2.75, paint: '#344e47', loft: ['lights', 'box'] }],
+        ['w175856236', 'L', { footway: 5.53, rear: [2.55, 3.6, 'lean'], paint: '#754736' }],
+        ['w175856224', 'R', { footway: 5.47, rear: 2.75, paint: '#344e47', loft: ['lights', 'box'] }],
       ],
     },
 
@@ -174,6 +181,7 @@ export default {
     // Their upper accommodation and roof windows are estimates.
     {
       type: 'lowBungalow',
+      crossing,
       road: avenue,
       edge: 0,
       eaves: 4.3,
@@ -199,6 +207,7 @@ export default {
     },
     {
       type: 'detached',
+      crossing,
       road: avenue,
       edge: 0,
       eaves: 5.6,
@@ -217,6 +226,7 @@ export default {
     },
     {
       type: 'detached',
+      crossing,
       road: avenue,
       edge: 0,
       eaves: 6.65,
@@ -233,6 +243,7 @@ export default {
     },
     {
       type: 'gabledDetached',
+      crossing,
       road: avenue,
       edge: 0,
       eaves: 5.5,
@@ -248,6 +259,7 @@ export default {
     },
     {
       type: 'paleSemi',
+      crossing,
       road: avenue,
       eaves: 5.6,
       ridge: 7.45,

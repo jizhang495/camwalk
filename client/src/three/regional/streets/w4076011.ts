@@ -16,6 +16,9 @@ import type { StreetStudy } from '../streetStudies'
 // Specific doors, extensions, finishes and boundaries are estimates.
 // The mapped paths either side of the 7.2 m carriageway are asphalt.
 // Lamp and pole positions are estimated between the drive openings.
+// The separate Stretten paths leave 28 cm beyond most garden gates.
+// Carry these aprons 36 cm past their old ends, under the pavement lip.
+const crossing = 4.97
 const pale = 'gault:#c5b389'
 const red = 'brick:#99614e'
 const lime = 'render:#e8e5da'
@@ -23,6 +26,7 @@ const tile = 'plain:#644b3a'
 const brown = 'plain:#584439'
 const shell = 'render:#dbd3ba'
 const north = {
+  crossing,
   cover: tile,
   wall: pale,
   stackWall: 'gault:#ae9872',
@@ -50,6 +54,7 @@ export default {
     // The deep pair and garage at the north end of the west side.
     {
       type: 'garage',
+      crossing,
       edge: 0,
       wall: 'brick:#996d54',
       paint: '#667170',
@@ -60,6 +65,7 @@ export default {
     },
     {
       type: 'quoinedSemi',
+      crossing,
       edge: 0,
       eaves: 6,
       ridge: 8.15,
@@ -172,6 +178,7 @@ export default {
     // https://docs.planning.org.uk/20240307/179/S9TMO9DXMLV00/efj6fydnwldjayqs.pdf#page=8
     {
       type: 'paleSemi',
+      crossing,
       edge: 2,
       eaves: 5.7,
       ridge: 7.6,
@@ -266,6 +273,7 @@ export default {
 
     // Akeman Street. The pair turns obliquely to the crossroads. Edge 7
     // is its west gable. The back wing is centred across the party wall.
+    // The angled mouths at w126946611 are in strettenApproaches.
     {
       type: 'postWarSemi',
       road: 'w1080793158',
@@ -296,6 +304,7 @@ export default {
     // on the 2026 map. Its clipped plan retains the diagonal plot line.
     {
       type: 'infill',
+      crossing,
       edge: 3,
       eaves: 5.55,
       ridge: 7.9,
@@ -322,6 +331,7 @@ export default {
     },
     {
       type: 'hoodedRow',
+      crossing,
       edge: 2,
       eaves: 5.45,
       ridge: 7.8,
@@ -335,6 +345,7 @@ export default {
     },
     {
       type: 'paleSemi',
+      crossing,
       edge: 2,
       eaves: 5.05,
       ridge: 7.5,
@@ -362,6 +373,7 @@ export default {
     },
     {
       type: 'baySemi',
+      crossing,
       edge: 4,
       eaves: 5.1,
       ridge: 7.5,
@@ -378,6 +390,7 @@ export default {
     },
     {
       type: 'bungalow',
+      crossing,
       edge: 2,
       eaves: 3.5,
       ridge: 5.3,
@@ -392,8 +405,11 @@ export default {
     },
     // Shallow thresholds opposite Hale. Keep the mapped footway clear
     // of porches. The round-ended outline is in the garden at the rear.
+    // These wall-to-pavement strips have no gate. Set their road offsets
+    // along w128363775, which bends away from the street towards the south.
     {
       type: 'postWarSemi',
+      footway: 5.85,
       eaves: 5.85,
       ridge: 8.05,
       depth: 9,
@@ -421,6 +437,7 @@ export default {
     },
     {
       type: 'postWarSemi',
+      footway: 5.82,
       edge: 3,
       eaves: 5.8,
       ridge: 7.9,
@@ -442,6 +459,7 @@ export default {
     },
     {
       type: 'detached',
+      footway: 5.81,
       edge: 2,
       eaves: 6.3,
       ridge: 7.9,
@@ -456,6 +474,7 @@ export default {
     },
     {
       type: 'paleSemi',
+      footway: 5.8,
       edge: 2,
       eaves: 5.5,
       ridge: 8.05,
@@ -471,6 +490,7 @@ export default {
     },
     {
       type: 'detached',
+      footway: 5.78,
       edge: 6,
       eaves: 5.65,
       ridge: 8.1,
@@ -487,6 +507,7 @@ export default {
     },
     {
       type: 'bungalow',
+      footway: 5.85,
       edge: 6,
       eaves: 3.7,
       ridge: 5.4,
@@ -501,6 +522,7 @@ export default {
     },
     {
       type: 'bungalow',
+      footway: 5.9,
       edge: 4,
       eaves: 3.5,
       ridge: 5.8,
@@ -528,12 +550,14 @@ export default {
       drive: 'front',
       paving: 'gravel',
       // Shorten the hedge at the change of alignment. A longer run
-      // would cross the approach to the next pair.
+      // would cross the approach to the next pair. Only the paving
+      // continues through the deep setback, in strettenApproaches.
       plot: 6.5,
       homes: [['w169347592', 'R']],
     },
     {
       type: 'tallBaySemi',
+      crossing,
       edge: 0,
       eaves: 6,
       ridge: 8,
@@ -548,6 +572,7 @@ export default {
     },
     {
       type: 'quoinedSemi',
+      crossing,
       edge: 0,
       eaves: 5.75,
       ridge: 7.65,
@@ -578,18 +603,24 @@ export default {
     },
     {
       type: 'quoinedSemi',
+      crossing,
       edge: 0,
       eaves: 5.75,
       ridge: 7.55,
       depth: 7.3,
       cover: tile,
       homes: [
-        ['w175583595', 'R', { garden: 'privet', drive: 'front', paint: '#37404a', flank: 'hedge' }],
+        [
+          'w175583595',
+          'R',
+          { crossing: 4.9, garden: 'privet', drive: 'front', paint: '#37404a', flank: 'hedge' },
+        ],
         ['w169347578', 'L', { garden: 'wall', drive: 'front', paving: 'gravel', wall: shell, quoins: false }],
       ],
     },
     {
       type: 'tiledSemi',
+      crossing,
       edge: 0,
       eaves: 6.05,
       ridge: 7.85,
@@ -603,6 +634,7 @@ export default {
     // Paired side additions sit against one another, recessed 1.2 m.
     {
       type: 'paleSemi',
+      crossing,
       eaves: 5.7,
       ridge: 7.5,
       depth: 8.4,
@@ -616,6 +648,7 @@ export default {
     },
     {
       type: 'baySemi',
+      crossing,
       eaves: 6.35,
       ridge: 8.2,
       depth: 7.65,
@@ -632,6 +665,7 @@ export default {
     },
     {
       type: 'tallBaySemi',
+      crossing,
       edge: 0,
       eaves: 6.5,
       ridge: 8.8,

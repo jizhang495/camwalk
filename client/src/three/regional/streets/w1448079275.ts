@@ -7,6 +7,9 @@ import type { StreetStudy } from '../streetStudies'
 // for the three broad pairs east of the junction. West of it the heights,
 // bow windows, upper render, rear roofs and drives are estimates. The long
 // setbacks end on the mapped Gilbert Road paths, well behind the kerb.
+// Cross the last 36 cm to w126946639 and w126946623. The latter
+// bends just south of the easternmost privet, requiring 39 cm there.
+const crossing = 4.72
 const chalk = 'render:#e7e3d7'
 const brown = 'plain:#694e3d'
 const clay = 'brick:#995d4b'
@@ -16,6 +19,7 @@ export default {
     // the left into narrow service wings, then again at the rear.
     {
       type: 'gabledDetached',
+      crossing,
       road: 'w37632869',
       edge: 5,
       eaves: 5.45,
@@ -44,6 +48,7 @@ export default {
     },
     {
       type: 'detached',
+      crossing,
       road: 'w37632869',
       eaves: 5.5,
       ridge: 8.4,
@@ -82,6 +87,7 @@ export default {
     // East of Stretten the ridges follow Gilbert even on the corner.
     {
       type: 'baySemi',
+      crossing,
       road: 'w3994632',
       edge: 3,
       roof: 'hip',
@@ -142,7 +148,7 @@ export default {
             rear: 2.7,
             each: {
               0: { garden: 'open', paving: 'block' },
-              1: { garden: 'privet', paint: '#323938', loft: ['lights'] },
+              1: { crossing: 4.69, garden: 'privet', paint: '#323938', loft: ['lights'] },
             },
           },
         ],

@@ -15,6 +15,9 @@ const pale = 'render:#e1dccc'
 const clay = 'plain:#6c5143'
 const brick = 'brick:#935e49'
 const trim = '#393a37'
+// Allow 0.35 m extra at each Gilbert gate to close the 0.28 m gap to
+// the paving stones of w126946623. Keep the verge beyond the path.
+const gilbertWalk = 4.73
 
 export default {
   tarmac: true,
@@ -77,6 +80,7 @@ export default {
     {
       type: 'tallBaySemi',
       road: 'w3994632',
+      crossing: gilbertWalk,
       edge: 1,
       depth: 9.2,
       eaves: 6.1,
@@ -126,6 +130,7 @@ export default {
     {
       type: 'wingPair',
       road: 'w3994632',
+      crossing: gilbertWalk,
       edge: [3, 11],
       eaves: 5.95,
       ridge: 8.7,
@@ -164,6 +169,7 @@ export default {
     {
       type: 'tallBaySemi',
       road: 'w3994632',
+      crossing: gilbertWalk,
       edge: 5,
       eaves: 5.9,
       ridge: 8.6,

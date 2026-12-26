@@ -27,7 +27,8 @@ export default {
   tarmac: true,
   homes: [
     // Western half of the back-to-back run, from north to south.
-    // No fences across the end of the court.
+    // Narrow paths from the staggered doors to the shared walk in
+    // akemanApproaches. Leave its turn into the court open.
     {
       type: 'leanPorch',
       edge: 2,
@@ -35,14 +36,18 @@ export default {
       ridge: 7.65,
       mono: 'rear',
       wall: 'brick:#b58365',
-      garden: 'none',
+      garden: 'open',
+      paving: 'flags',
+      plot: 2.68,
+      screen: false,
+      bins: false,
       drive: 'none',
       cover: 'concrete:#54463d',
       homes: [
         ['w176321028', 'L', { paint: green }],
-        ['w176321032', 'R', { paint: '#e9e4dc' }],
+        ['w176321032', 'R', { paint: '#e9e4dc', plot: 1.7 }],
         ['w176321024', 'L', { paint: blue }],
-        ['w176321036', 'R', { paint: '#813f35' }],
+        ['w176321036', 'R', { paint: '#813f35', plot: 1.35 }],
         ['w176318989', 'L', { paint: '#3e403e', frame: '#e7e4dd' }],
       ],
     },
@@ -164,7 +169,8 @@ export default {
       homes: [['w167062631', 'L']],
     },
     // East side of Linden Close and the east half at its head. Open
-    // frontages share the turning space where the first two doors meet.
+    // frontages share the flagged approach in akemanApproaches where
+    // the first two doors meet.
     {
       type: 'councilPlain',
       road: linden,

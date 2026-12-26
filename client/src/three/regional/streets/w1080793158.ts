@@ -31,7 +31,8 @@ export default {
   posts: [[2, -1, 30, 'lamp']],
   homes: [
     // East corner pair canted to face into the junction. The long face
-    // of each half at right angles to it is the return.
+    // of each half at right angles to it is the return. The path at
+    // each end crosses a different width of verge to w126946611.
     {
       type: 'councilPlain',
       edge: 3,
@@ -46,12 +47,26 @@ export default {
       garden: 'hedge',
       paving: 'flags',
       plot: 5,
-      homes: [['w136869007', 'LR', { each: { 0: { paint: blue }, 1: { garden: 'wall', paint: '#6f302b' } } }]],
+      homes: [
+        [
+          'w136869007',
+          'LR',
+          {
+            each: {
+              0: { paint: blue, crossing: 2.07 },
+              1: { garden: 'wall', paint: '#6f302b', crossing: 1.1 },
+            },
+          },
+        ],
+      ],
     },
     // Two pairs with a kitchen wing astride each party wall.
+    // Lap the last few centimetres onto the parallel footway, easing
+    // out at the east end where it turns toward Stretten.
     {
       type: 'postWarSemi',
       edge: 7,
+      crossing: 4.33,
       depth: 7.5,
       wall: buff,
       cover: clay,
@@ -79,7 +94,10 @@ export default {
           {
             eaves: 5.9,
             ridge: 8.1,
-            each: { 0: { garden: 'picket', paint: blue }, 1: { paint: '#ecece4', paving: 'flags' } },
+            each: {
+              0: { garden: 'picket', paint: blue },
+              1: { paint: '#ecece4', paving: 'flags', crossing: 4.12 },
+            },
           },
         ],
       ],
@@ -88,6 +106,7 @@ export default {
     {
       type: 'councilPlain',
       edge: 3,
+      crossing: 4.3,
       eaves: 5.4,
       ridge: 7.2,
       depth: 7.8,
@@ -99,7 +118,7 @@ export default {
       paving: 'flags',
       rear: [2.55, 3.35, 'lean'],
       homes: [
-        ['w136859286', 'R', { paint: green, drive: 'front', paving: 'concrete' }],
+        ['w136859286', 'R', { paint: green, drive: 'front', paving: 'concrete', crossing: 3.97 }],
         ['w430114150', 'L', { paint: '#e0ded5', garden: 'picket' }],
         ['w136859289', 'R', { eaves: 5.8, ridge: 7.85, paint: '#6f3033', garden: 'wall' }],
         ['w430114154', 'L', { eaves: 5.8, ridge: 7.85, paint: blue, wall: pale, loft: ['light'] }],
@@ -123,15 +142,18 @@ export default {
       paving: 'concrete',
       rear: [2.6, 3.4, 'lean'],
       plot: 6,
+      // The two walks meet the splayed footway on either side of
+      // the join between w128363752 and w1443813994.
       homes: [
-        ['w136859292', 'R', { edge: 1, paint: blue }],
-        ['w1458489373', 'L', { paint: green, wall: pale, garden: 'picket' }],
+        ['w136859292', 'R', { edge: 1, paint: blue, crossing: 3.3 }],
+        ['w1458489373', 'L', { paint: green, wall: pale, garden: 'picket', crossing: 3.19 }],
       ],
     },
     // The first three west-side pairs on Stretten south of the bend.
     {
       type: 'councilRow',
       road: 'w4076011',
+      crossing: 4.97,
       edge: 0,
       depth: 7.4,
       wall: buff,
@@ -144,7 +166,7 @@ export default {
       eaves: 5.5,
       ridge: 7.5,
       homes: [
-        ['w169347593', 'R', { paint: green, drive: 'front' }],
+        ['w169347593', 'R', { paint: green, drive: 'front', crossing: 5.1 }],
         ['w175583602', 'L', { paint: '#84372e', garden: 'wall' }],
         ['w175583593', 'R', { eaves: 5.4, ridge: 7.4, wall: pale, paint: '#aaa79e', garden: 'picket' }],
         ['w169347583', 'L', { eaves: 5.4, ridge: 7.4, paint: blue, wall: brick, drive: 'front' }],

@@ -7,6 +7,10 @@ import type { StreetStudy } from '../streetStudies'
 // OSM 16 Dec 2026, EA regional height ranges. Bay form, drives, gates,
 // lamp and infill finishes are estimates. The corner pairs at the east
 // end continue the Stretten Avenue frontage and are in w4076011.
+// At the north gates allow 35 cm to reach w1443812096. Opposite,
+// the flags extend 2.52 m beyond the beds to w128363766. The small
+// ungated forecourt next to it meets the same footway.
+const crossing = 4.93
 const buff = 'gault:#c4b189'
 const brown = 'plain:#604b42'
 export default {
@@ -17,6 +21,7 @@ export default {
     // height sample of 4.6–6.3 m likely includes that house. Estimate one storey.
     {
       type: 'paleSemi',
+      crossing,
       edge: 7,
       eaves: 6,
       ridge: 7.6,
@@ -31,6 +36,7 @@ export default {
     },
     {
       type: 'garage',
+      crossing,
       edge: 3,
       eaves: 2.45,
       ridge: 3.1,
@@ -43,6 +49,7 @@ export default {
     },
     {
       type: 'quoinedSemi',
+      crossing,
       edge: 3,
       eaves: 6.1,
       ridge: 8.05,
@@ -61,6 +68,7 @@ export default {
     // clear of the second little footprint which OSM calls a bungalow.
     {
       type: 'lowBungalow',
+      crossing: 2.76,
       edge: [3, 5],
       eaves: 3.2,
       ridge: 4.4,
@@ -80,6 +88,7 @@ export default {
     // Just 4.8 by 2.7 m. Treat as a low ancillary room, no house number.
     {
       type: 'lowBungalow',
+      footway: 5.37,
       edge: 1,
       eaves: 2.4,
       ridge: 2.95,

@@ -13,6 +13,9 @@ import type { StreetStudy } from '../streetStudies'
 const cream = 'render:#e0dbca'
 const buff = 'gault:#b9a27a'
 const red = 'brick:#995f48'
+// Both sides of w4076012. Carry the paths and drives 0.35 m past their
+// usual ends to meet the separate asphalt walks, keeping the hedges back.
+const collegeWalk = 3.83
 
 export default {
   tarmac: true,
@@ -30,12 +33,14 @@ export default {
       porch: 'hood',
       gutter: '#414340',
       homes: [
-        ['w161613811', 'L', { wall: cream, garden: 'hedge', paint: '#485d63' }],
+        // Meet the estimated shared apron at the end of w4076016.
+        ['w161613811', 'L', { wall: cream, garden: 'hedge', paint: '#485d63', crossing: 4.32 }],
         ['w430114098', 'R', { wall: buff, garden: 'fence', drive: 'front', paving: 'block', paint: '#7c4037' }],
       ],
     },
     // Six plots across 35.4 m, looking across w1448083689. Use the
-    // shorter setback at the west end so the corner stays open.
+    // shorter setback at the west end so the corner stays open. Only
+    // the last gate needs the full 0.35 m to reach the separate path.
     {
       type: 'councilPlain',
       edge: 3,
@@ -54,12 +59,12 @@ export default {
           'LRLRLR',
           {
             each: {
-              0: { wall: cream, garden: 'picket', plot: 7.4, paint: '#35564c' },
+              0: { wall: cream, garden: 'picket', plot: 7.4, paint: '#35564c', crossing: 4.58 },
               1: { paint: '#6a352d', drive: 'front', paving: 'concrete' },
               2: { garden: 'fence', paint: '#e4dfd0', porch: 'glazed' },
               3: { wall: 'painted:#d5d1b9', paint: '#284765', paving: 'flags' },
-              4: { garden: 'open', drive: 'front', paint: '#60523e', paving: 'block' },
-              5: { wall: 'render:#d3ccba', paint: '#704648', garden: 'privet' },
+              4: { garden: 'open', drive: 'front', paint: '#60523e', paving: 'block', crossing: 4.58 },
+              5: { wall: 'render:#d3ccba', paint: '#704648', garden: 'privet', crossing: 4.33 },
             },
           },
         ],
@@ -84,6 +89,7 @@ export default {
     {
       type: 'councilPlain',
       road: 'w4076012',
+      crossing: collegeWalk,
       edge: 5,
       eaves: 5.5,
       ridge: 7.4,
@@ -104,6 +110,7 @@ export default {
     {
       type: 'paleSemi',
       road: 'w4076012',
+      crossing: collegeWalk,
       edge: 1,
       eaves: 6,
       ridge: 7.8,
@@ -119,6 +126,7 @@ export default {
     {
       type: 'councilRow',
       road: 'w4076012',
+      crossing: collegeWalk,
       edge: 1,
       eaves: 5.4,
       ridge: 7.8,
@@ -152,6 +160,7 @@ export default {
     {
       type: 'councilRow',
       road: 'w4076012',
+      crossing: collegeWalk,
       edge: 5,
       eaves: 5.6,
       ridge: 7.45,
@@ -168,6 +177,7 @@ export default {
     {
       type: 'councilPlain',
       road: 'w4076012',
+      crossing: collegeWalk,
       edge: 3,
       eaves: 5.7,
       ridge: 7.9,

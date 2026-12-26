@@ -24,7 +24,9 @@ export default {
   homes: [
     // The two pairs straddle the corner diagonally. The narrow edges at
     // their inner ends continue the common front. The recessed portions
-    // of the western returns have their own roofs.
+    // of the western returns have their own roofs. Extend the paving
+    // beyond these fixed gates to the curved footway. The apron at
+    // w161613787 changes angle and is drawn in strettenApproaches.
     {
       type: 'postWarSemi',
       eaves: 5.8,
@@ -40,7 +42,7 @@ export default {
         [
           'w1448321145',
           'L',
-          { road: 'w4076011', edge: 5, garden: 'hedge', paving: 'gravel', paint: '#3e4d38' },
+          { crossing: 3.07, road: 'w4076011', edge: 5, garden: 'hedge', paving: 'gravel', paint: '#3e4d38' },
         ],
         [
           'w161613787',
@@ -73,6 +75,7 @@ export default {
           'w1443815467',
           'L',
           {
+            crossing: 1.04,
             edge: 4,
             side: [4.85, 6.95, 'cross'],
             plot: 6.1,
@@ -85,15 +88,25 @@ export default {
         [
           'w161613782',
           'R',
-          { road: 'w4076011', edge: 2, plot: 5.7, garden: 'hedge', drive: 'none', paint: '#3b4c42' },
+          {
+            crossing: 1.73,
+            road: 'w4076011',
+            edge: 2,
+            plot: 5.7,
+            garden: 'hedge',
+            drive: 'none',
+            paint: '#3b4c42',
+          },
         ],
       ],
     },
 
     // North side, towards the little loop. Long rear projections sit
     // on the outer ends of the first pair and behind the house at 7.
+    // The ends alternate between w1448083695 and the closer raised walk.
     {
       type: 'councilRow',
+      crossing: 3.83,
       ...hip,
       edge: 7,
       eaves: 5.5,
@@ -108,7 +121,7 @@ export default {
           'LR',
           {
             each: {
-              0: { garden: 'hedge', paving: 'gravel', paint: '#573c2f' },
+              0: { crossing: 3.9, garden: 'hedge', paving: 'gravel', paint: '#573c2f' },
               1: { paving: 'block', paint: '#415247' },
             },
           },
@@ -122,7 +135,7 @@ export default {
             wall: red,
             each: {
               0: { paving: 'block', porch: 'glazed' },
-              1: { garden: 'privet', paving: 'concrete', paint: '#254657' },
+              1: { crossing: 3.88, garden: 'privet', paving: 'concrete', paint: '#254657' },
             },
           },
         ],
@@ -143,8 +156,8 @@ export default {
           'LR',
           {
             each: {
-              0: { garden: 'hedge', drive: 'front', paving: 'gravel' },
-              1: { garden: 'wall', drive: 'front', paint: '#45413a' },
+              0: { crossing: 3.8, garden: 'hedge', drive: 'front', paving: 'gravel' },
+              1: { crossing: 3.9, garden: 'wall', drive: 'front', paint: '#45413a' },
             },
           },
         ],
@@ -152,6 +165,7 @@ export default {
     },
     {
       type: 'councilPlain',
+      crossing: 4.57,
       edge: 2,
       road: 'w4076014',
       wall: 'render:#e2ddcd',
@@ -179,6 +193,7 @@ export default {
     // South side, narrow pairs at regular setbacks on the long bend.
     {
       type: 'councilRow',
+      crossing: 3.79,
       ...hip,
       edge: 1,
       eaves: 6.1,
@@ -191,6 +206,7 @@ export default {
     },
     {
       type: 'paleSemi',
+      crossing: 3.79,
       edge: 1,
       eaves: 5.75,
       ridge: 7.45,
@@ -203,6 +219,7 @@ export default {
     },
     {
       type: 'councilRow',
+      crossing: 3.83,
       ...hip,
       edge: 1,
       eaves: 5.75,
@@ -216,6 +233,7 @@ export default {
     },
     {
       type: 'hoodedRow',
+      crossing: 3.78,
       edge: 1,
       eaves: 5.15,
       ridge: 7.7,
@@ -231,6 +249,7 @@ export default {
     // Easternmost house on this side. Its partner is in e1n12.
     {
       type: 'councilPlain',
+      crossing: 3.83,
       edge: 3,
       eaves: 5.5,
       ridge: 7.4,

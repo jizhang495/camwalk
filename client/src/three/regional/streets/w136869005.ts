@@ -69,7 +69,9 @@ export default {
             ridge: 5.3,
             roof: 'hip',
             paint: '#384862',
-            garden: 'none',
+            // The last metre from the step to the north arm.
+            garden: 'open',
+            plot: 0.86,
             drive: 'none',
           },
         ],

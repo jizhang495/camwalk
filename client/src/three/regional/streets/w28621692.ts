@@ -82,8 +82,9 @@ const shelter: BlockOptions = {
 
 export default {
   homes: [
-    // A separate house north of the entrance court. Do not run a
-    // garden out to the mill drive across the apron of the buildings.
+    // A separate house north of the entrance court. Its narrow path
+    // meets the edge of the yard at (-166.5, -1635.5), ahead of the
+    // service lane. Keep this approach free of a garden boundary.
     {
       type: 'buffHouse',
       edge: 7,
@@ -97,7 +98,8 @@ export default {
       porch: 'hood',
       rear: [5.4, 6.75, 'gable'],
       garden: 'open',
-      plot: 3.1,
+      plot: 7.75,
+      bins: false,
       paving: 'flags',
       drive: 'none',
       door: 4.65,
