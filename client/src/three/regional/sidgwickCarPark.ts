@@ -8,7 +8,8 @@ import {
   asphalt,
   bays,
   boards,
-  bush,
+  bushAt,
+  bushSize,
   carHeading,
   cars,
   cones,
@@ -130,9 +131,7 @@ export function hallGrounds(k: Kit) {
     })
   }
   tree(k, ...hallPlan(...evergreen), glossy)
-  const { se, e } = mitchellCorners.east,
-    t = bush / length(se, e)
-  shrub(k, ...hallPlan(se[0] + (e[0] - se[0]) * t + 0.75, se[1] + (e[1] - se[1]) * t), 1.75, 1.75)
+  shrub(k, ...hallPlan(...bushAt), bushSize, bushSize)
   yewHedge(k, ...parkHedge, 1.85, 0.95)
   hoops(k, hallPlan(...littleHoops[0]), hallPlan(...littleHoops[1]), 4, [0, 1, 0, 0])
 }

@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { boundarySpan } from './boundarySpan'
+import { solidShrub } from './solidSpans'
 
 // Walls, trees and garden furniture round the Stephen Hawking Building. The
 // models draw them and navigation takes the solid pieces from here, so keep
@@ -54,6 +55,30 @@ export const planted: Planted[] = [
   { at: [-516.9, 141], kind: 'birch', h: 8.6, r: 1.9, girth: 0.09 },
 ]
 
+/**
+ * Width that a walker has to go round: the trunk of a broad tree, or two thirds of the
+ * lowest boughs of a conifer, which hang down to the ground.
+ */
+export const girthAt = ({ kind, r, girth }: Planted) =>
+  kind === 'redwood' ? 1.1 * r : kind === 'fir' ? 1.3 * r : 2 * girth
+
+/** Low evergreens by the north-east corner and along the north end: place and height. */
+export const evergreens: [x: number, z: number, h: number][] = [
+  [-515.6, 144.8, 0.7],
+  [-516.3, 146.6, 0.6],
+  [-515.9, 143.1, 0.75],
+  [-519.6, 141.7, 0.7],
+  [-521.4, 141.3, 0.6],
+  [-524.8, 140.9, 1.4],
+  [-527.4, 140.5, 1.7],
+  [-529.6, 140.7, 1.3],
+  [-512.7, 155.8, 0.6],
+  [-513.4, 164.3, 0.7],
+  [-512.3, 166, 0.6],
+  [-504.1, 178.5, 0.9],
+  [-503.9, 184.6, 0.8],
+]
+
 /** Teak tables on the terrace. */
 export const tables: [x: number, z: number, yaw: number][] = [
   [-524, 196.2, 0.2],
@@ -85,7 +110,19 @@ const onBoard = (u: number): Vec2 => [
 export const hawkingEdges = [
   ...rampWalls.flatMap((w, i) => line('ramp-' + i, w, wallDepth, 0.95)),
   ...line('bed', bedWall, wallDepth, 0.6),
-  ...planted.map(({ at: [x, z], girth }, i) => span('tree-' + i, [x - girth, z], [x + girth, z], 'square', 3)),
+  // Shrubs and flowers fill the bed behind its wall.
+  ...line(
+    'plants',
+    bedWall.map(([x, z]) => [x - 0.85, z]),
+    1.3,
+    0.9
+  ),
+  ...evergreens.flatMap(([x, z, h], i) => solidShrub('hawking-evergreen-' + i, [x, z], 1.25 * h, h)),
+  ...planted.map((p, i) => {
+    const [x, z] = p.at,
+      r = girthAt(p) / 2
+    return span('tree-' + i, [x - r, z], [x + r, z], 'square', 3)
+  }),
   ...tables.map(([x, z, yaw], i) => {
     const c = Math.cos(yaw) * 0.75,
       s = Math.sin(yaw) * 0.75

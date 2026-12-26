@@ -40,6 +40,8 @@ import { hawkesRing } from './hawkesPlan'
 import { linnettCeilings, sturtonRings } from './sturtonHallsPlan'
 import { doors, toMap, type UV } from './rayDolbyDecks'
 import { criminology, criminologyRing, teachingCeilings } from './teachingPlan'
+import { hawkingRing, recess } from './hawkingPlan'
+import { mitchell, mitchellRing } from './sidgwickHallsPlan'
 import { cafeRing, greenhalghRing } from './wesleyRangesPlan'
 import { unionId, unionRing } from './unionPlan'
 import { championId, championRing } from './kingStreetPlan'
@@ -162,6 +164,10 @@ openRings.set('w1211030517', cafeRing)
 openRings.set('w408943016', greenhalghRing)
 // The white box of the Institute of Criminology stands on columns over a porch.
 openRings.set(criminology, criminologyRing)
+// A door of the Stephen Hawking Building stands in a recess under a bay, and the
+// south wall of the Lady Mitchell Hall behind its two corners.
+if (hawkingRing) openRings.set('w26378100', hawkingRing)
+if (mitchellRing) openRings.set(mitchell, mitchellRing)
 // The newer houses and the corner buildings round Catharine Street leave their outlines.
 for (const [id, walls] of catharineRings) openRings.set(id, walls)
 // The door of Hawkes House lies at the end of an open passage inside its outline.
@@ -238,6 +244,11 @@ overhead.push(...linnettCeilings)
 overhead.push(...economicsCeilings)
 // The west bay of the Sidgwick Lecture Block over its covered way, and that porch.
 overhead.push(...teachingCeilings)
+// The bay of the Stephen Hawking Building over its recess.
+if (hawkingRing) {
+  const floor = terrainHeight(...recess[0])
+  overhead.push({ roof: recess, low: floor + 2.5, high: floor + 8 })
+}
 // The storeys of Ann's Court over its arches.
 overhead.push(...annsCeilings)
 // The upper floor of the flats on Honey Hill over that loggia.

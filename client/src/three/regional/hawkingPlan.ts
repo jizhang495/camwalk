@@ -1,4 +1,5 @@
 import type { Vec2 } from '../../geo'
+import { region } from '../../geo/region'
 
 // Where everything stands on the long sides of the Stephen Hawking Building.
 // Distances run from the north end of each side in metres.
@@ -54,6 +55,22 @@ export const pipes = {
   west: [9.6, 22.62, 29.6, 41.7, 52.2],
   east: [9.55, 21, 37.6, 47.9],
 }
+
+/**
+ * The recess under the bay on the east side is open ground, 7 m wide and 2.3 m deep, with
+ * a door at its back. The mapped outline runs along the bay above it. The corners are
+ * measured on the curved wall of the model, from south to north.
+ */
+export const recess: [Vec2, Vec2, Vec2, Vec2] = [
+  [-509.16, 177.49],
+  [-511.24, 178.47],
+  [-514.22, 172.14],
+  [-512.14, 171.16],
+]
+const outline = region.buildings.find((b) => b.id === 'w26378100')?.points ?? []
+/** Walking outline. A resurvey of the map falls back to its own outline. */
+export const hawkingRing =
+  outline.length === 26 ? [...outline.slice(0, 15), ...recess, ...outline.slice(16)] : undefined
 
 /** Position of the roof’s middle strip between west and east, from north to south. */
 export const strip: Vec2[] = [

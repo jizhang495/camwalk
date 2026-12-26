@@ -4,7 +4,7 @@ import { region } from '../../geo/region'
 import { rigid, terrain, type Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 import type { Side } from './hawkingShell'
-import { bedWall, board, lamps, planted, rampWalls, tables, wallDepth } from './hawkingSetting'
+import { bedWall, board, evergreens, lamps, planted, rampWalls, tables, wallDepth } from './hawkingSetting'
 import { plant } from './hawkingTrees'
 import { shrub } from './sidgwickPlanting'
 import { lay } from './sidgwickPrecinct'
@@ -219,23 +219,7 @@ export function hawkingGrounds(k: Kit, west: Side, east: Side) {
       )
     }
   }
-  // Low evergreens by the north-east corner and along the north end.
-  for (const [x, z, h] of [
-    [-515.6, 144.8, 0.7],
-    [-516.3, 146.6, 0.6],
-    [-515.9, 143.1, 0.75],
-    [-519.6, 141.7, 0.7],
-    [-521.4, 141.3, 0.6],
-    [-524.8, 140.9, 1.4],
-    [-527.4, 140.5, 1.7],
-    [-529.6, 140.7, 1.3],
-    [-512.7, 155.8, 0.6],
-    [-513.4, 164.3, 0.7],
-    [-512.3, 166, 0.6],
-    [-504.1, 178.5, 0.9],
-    [-503.9, 184.6, 0.8],
-  ])
-    shrub(k, x, z, h * 1.25, h)
+  for (const [x, z, h] of evergreens) shrub(k, x, z, h * 1.25, h)
   for (const p of planted) plant(k, p)
   for (const p of lamps) lamp(k, ...p)
   flowers(k)

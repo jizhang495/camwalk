@@ -63,6 +63,9 @@ export const bandTop = 8.34
 export const tower = { west: 19.15, east: 23.85, out: 4.3, chamfer: 0.6 }
 /** Middle of the columns along the west edge, 0.72 m by 0.85 m. */
 export const wayColumns: Vec2[] = [0.78, 7.15, 13.5].map((v) => [0.36, v])
+/** Piers of green slate beside the outer doors of both staircases, by their middle along the wall. */
+export const slate = { wide: 0.6, out: 0.42 }
+export const slatePiers = [1.97, hall.deep - 1.97]
 /** Notice boards in the covered way, turned towards both approaches. */
 export const boards: Vec2[] = [
   [3, 3.5],
@@ -174,6 +177,9 @@ const poolBox = (id: string, l: number, r: number) =>
 export const teachingSolids: Solid[] = [
   ...lobbyColumns.slice(0, 2).map((p, i) => solidPost('teaching-column-' + i, inGarden(...p), 0.44, 2.8)),
   ...wayColumns.map(([u, v], i) => solidBox('teaching-pier-' + i, inHall, u, v, 0.72, 0.85, 2.4)),
+  ...slatePiers.map((v, i) =>
+    solidBox('teaching-slate-' + i, inHall, inner - slate.out / 2, v, slate.out, slate.wide, 2.4)
+  ),
   ...boards.map((p, i) =>
     solidBox('teaching-board-' + i, frameAt(inHall(...p), hall.turn + boardTurn), 0, 0, 1.5, 0.12, 2)
   ),

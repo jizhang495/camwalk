@@ -134,7 +134,8 @@ export const raisedOpen: Record<string, OpenFloor> = (() => {
       solid: [
         ...pierRings('north'),
         quad(atN, rooms.hall),
-        quad(atN, [flight.x - flight.wide / 2, flight.x + flight.wide / 2, flight.head, flight.foot]),
+        // There is head room under the top steps of the flight.
+        quad(atN, [flight.x - flight.wide / 2, flight.x + flight.wide / 2, flight.head + 1.1, flight.foot]),
       ],
       ceilings: [],
       walks: [

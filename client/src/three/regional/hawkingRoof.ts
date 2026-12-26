@@ -78,6 +78,9 @@ function storey(k: Kit, ring: Corner[], ends: Set<number>) {
     const a = off(ring[i - 1], glazing, 0),
       b = off(ring[i], glazing, 0)
     if (ends.has(i)) continue
+    // At a sharp corner the set-back line turns round. The next pane covers that piece.
+    const [p, q] = [ring[i - 1].p, ring[i].p]
+    if ((b[0] - a[0]) * (q[0] - p[0]) + (b[2] - a[2]) * (q[1] - p[1]) <= 0) continue
     front(k, [a[0], a[2]], [b[0], b[2]], (w) => {
       if (w < 0.05) return
       pane(k, 0, terrace, 0, w, under - terrace, panes[(i * 5 + (i >> 2)) % panes.length])

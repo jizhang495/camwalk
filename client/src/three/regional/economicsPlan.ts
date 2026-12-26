@@ -147,6 +147,11 @@ const [g, h] = points(north)
 export const atLibrary = g && h ? frameOf(g, h) : (): Vec2 => [0, 0]
 const { wide, box, rail } = libraryDoor
 
+/** Two shallow window bays of the library towards the garden: metres from the north end, width and depth. */
+export const libraryBays = { at: [16.3, 19.5], wide: 2.6, out: 0.47 }
+const ends = [points(north)[5], points(north)[0]],
+  onGarden = ends[0] && ends[1] ? frameAt(ends[0], yawOf(ends[0], ends[1])) : (): Vec2 => [0, 0]
+
 export const economicsSolids: Solid[] = [
   ...fence.runs.flatMap((run, i) =>
     solidLine('economics-fence-' + i, [hall(run[0], fence.v), hall(run[1], fence.v)], 0.08, fence.high)
@@ -164,6 +169,17 @@ export const economicsSolids: Solid[] = [
   solidBox('economics-books', atLibrary, -wide / 2 - box.before, box.out - box.d / 2, box.w, box.d, 1.35),
   ...[-1, 1].map((s) =>
     solidBox('economics-rail-' + s, atLibrary, s * (wide / 2 + rail.aside), rail.out / 2, 0.1, rail.out, 0.98)
+  ),
+  ...libraryBays.at.map((x, i) =>
+    solidBox(
+      'economics-bay-' + i,
+      onGarden,
+      x + libraryBays.wide / 2,
+      libraryBays.out / 2,
+      libraryBays.wide,
+      libraryBays.out,
+      3
+    )
   ),
   ...bushes.map(([l, r, out, high], i) =>
     solidBox('economics-bushes-' + i, terrace, (l + r) / 2, out / 2, r - l, out, high)

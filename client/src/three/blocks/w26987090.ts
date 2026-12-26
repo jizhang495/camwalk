@@ -2,7 +2,17 @@ import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { length } from '../streetPlan'
-import { cutWall, front, hole, louvre, pane, quad, type Hole, type Point } from '../regional/sidgwickFronts'
+import {
+  cutWall,
+  front,
+  hole,
+  lining,
+  louvre,
+  pane,
+  quad,
+  type Hole,
+  type Point,
+} from '../regional/sidgwickFronts'
 import {
   bar,
   brickWall,
@@ -81,6 +91,7 @@ function side(k: Kit, c: Corners, flip: boolean) {
     slot(k, strip)
     if (!flip) {
       pane(k, doors.x, doors.y, -0.22, doors.w, doors.h, finish.void)
+      lining(k, doors, 0.22, [finish.brick, finish.brick, finish.concrete, finish.rough])
       for (const s of [0.05, 1.3, 1.36, 2.61])
         k.box(doors.x + s, doors.y + doors.h / 2, -0.17, 0.07, doors.h, 0.07, finish.black)
       for (const s of [0.68, 1.98]) {

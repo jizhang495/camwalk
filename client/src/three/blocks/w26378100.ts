@@ -108,7 +108,7 @@ function end(k: Kit, a: Vec2, b: Vec2, left: number, right: number, ribs: boolea
       pane(k, x, y, d, u, h, tint)
     plain(l, lowest, win.x - l, short[0] - lowest, plinth, z + 0.04)
     plain(win.x + win.w, lowest, r - win.x - win.w, short[0] - lowest, plinth, z + 0.04)
-    k.box(mid, (lowest + win.y) / 2, z - 0.1, win.w, win.y - lowest, 0.28, plinth)
+    k.box(mid, (lowest + win.y - 0.012) / 2, z - 0.1, win.w, win.y - 0.012 - lowest, 0.28, plinth)
     // Stone in courses, or fluted along the whole height.
     const rows = 20,
       rise = (top - short[0]) / rows

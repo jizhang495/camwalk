@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { solidLine, solidPost, type Solid } from './solidSpans'
-import type { Planted } from './hawkingSetting'
+import { girthAt, type Planted } from './hawkingSetting'
 import { inHall } from './teachingPlan'
 
 // Ground, garden wall and trees between the buildings of the Sidgwick Site, where the
@@ -346,7 +346,7 @@ export const forecourtLamp: Vec2 = inHall(14.4, 22.4)
 export const settingSolids: Solid[] = [
   ...solidLine('setting-wall', gardenWall.line, gardenWall.deep, gardenWall.high, 3),
   ...Object.entries(settingTrees).flatMap(([part, trees]) =>
-    trees.map(({ at, girth }, i) => solidPost(`setting-tree-${part}-${i}`, at, 2 * girth, 3))
+    trees.map((p, i) => solidPost(`setting-tree-${part}-${i}`, p.at, girthAt(p), 3))
   ),
   solidPost('setting-lamp', forecourtLamp, 0.16, 3),
 ]

@@ -75,9 +75,10 @@ function flight(k: Kit, steps: Steps, turnLeft = 0, turnRight = 0) {
       const l = turnLeft ? -i * tread * turnLeft : 0,
         r = w + (turnRight ? (i - 1) * tread * turnRight : 0)
       k.box((l + r) / 2, y - 0.3, z, r - l, 0.6, tread, i % 2 ? pale : 'plaster:#cfcecf')
-      k.box((l + r) / 2, y - 0.022, z + tread / 2, r - l, 0.046, 0.03, nosing)
+      k.box((l + r) / 2, y - 0.013, z + tread / 2, r - l, 0.046, 0.03, nosing)
     }
-    k.box(w / 2, top - 0.022, -0.005, w + (turnLeft ? 0.02 : 0), 0.046, 0.05, nosing)
+    // The nosings stand a centimetre over the treads and the paving.
+    k.box(w / 2, top - 0.013, -0.005, w + (turnLeft ? 0.02 : 0), 0.046, 0.05, nosing)
     k.box(w / 2, top - 0.3, -0.05, w, 0.54, 0.1, riser)
   })
 }
@@ -243,7 +244,8 @@ export function southTerrace(k: Kit) {
     sheet(k, [-4, 18.72], [60.2, 71.5], t, slabs)
     sheet(k, [33.1, 76.8], [60.2, 71.5], t, slabs)
     sheet(k, [76.8, 86.2], [60.2, 67.1], t, slabs)
-    sheet(k, [passage.east, 86.2], [58.4, 60.2], t, slabs)
+    // The slabs of the covered way of Lecture Block A end on this strip and stay above it.
+    sheet(k, [passage.east, 86.2], [58.4, 60.2], (_, v) => (v === 58.4 ? t - 0.025 : t), slabs)
     sheet(
       k,
       [passage.west, passage.east],

@@ -1,7 +1,7 @@
 import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
-import { libraryDoor, parapet } from '../regional/economicsPlan'
+import { libraryBays, libraryDoor, parapet } from '../regional/economicsPlan'
 import {
   beam,
   black,
@@ -155,7 +155,7 @@ function court(k: Kit, w: number, foot: number, floor: number) {
       k,
       x,
       y,
-      0.03,
+      0.045,
       wide,
       high,
       Array.from({ length: Math.round(wide / 1.45) - 1 }, (_, i) => (wide * (i + 1)) / Math.round(wide / 1.45)),
@@ -167,7 +167,8 @@ function court(k: Kit, w: number, foot: number, floor: number) {
 /** Side towards the garden, from its north end. */
 function garden(k: Kit, w: number, foot: number, floor: number) {
   const hall = w - foyer - 0.56
-  slab(k, 0, soffit, 0, w, -soffit, 0.2, brick)
+  // The beam shows its underside, so the brick starts inside it.
+  slab(k, 0, soffit + 0.02, 0, w, -soffit - 0.02, 0.2, brick)
   coping(k, w)
   strip(k, {
     from: 0.95,
@@ -211,7 +212,7 @@ function garden(k: Kit, w: number, foot: number, floor: number) {
   for (const x of [0, 5, 10, 15.3, hall]) slab(k, x, foot, 0.05, 0.56, top - foot, 0.3, concrete)
   slab(k, 22.6, plinth, 0.01, hall - 22.6, top - plinth, 0.2, brick)
   // Two shallow bays in white frames.
-  for (const x of [16.3, 19.5]) {
+  for (const x of libraryBays.at) {
     slab(k, x, plinth - 0.35, 0.42, 2.6, top - plinth + 0.2, 0.42, steel)
     glazing(k, x + 0.1, plinth - 0.2, 0.47, 2.4, top - plinth - 0.15, [1.2], [top - plinth - 0.55], {
       bar: 0.07,

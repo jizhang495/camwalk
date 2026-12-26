@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
+import { recess } from '../../client/src/three/regional/hawkingPlan'
 import {
   gardenWall,
   patches,
@@ -49,4 +50,22 @@ test('The garden wall and the trunks stop a walker and leave every mapped way op
         }
       }
     })
+})
+
+test('Drawn walls and boughs stop a walker on the Sidgwick Site, and drawn openings let one in', () => {
+  const at = ([a, b, c, d]: Vec2[], t: number): Vec2 => mid(mid(a, d, 0.5), mid(b, c, 0.5), t)
+  // The recess with the door under the bay of the Stephen Hawking Building, up to its back wall.
+  for (const t of [0.1, 0.5, 0.8]) assert.equal(streetClear(...at(recess, t), 0.33), true, 'recess ' + t)
+  assert.equal(streetClear(...at(recess, 1.2), 0.33), false)
+  for (const [name, x, z, clear] of [
+    ['boughs of the conifer by the Faculty of Law', -574, 226.6, false],
+    ['redwood by the bend of the Hawking Building', -535, 183.4, false],
+    ['bed of the garden terrace', -527.1, 198.5, false],
+    ['bay of the Marshall Library', -626.3, 297.2, false],
+    ['slate pier in the covered way', -522.3, 321.1, false],
+    ['bush by the car park', -566.6, 367.6, false],
+    ['under the top steps of the flight', -610.2, 286.9, true],
+    ['before the south wall of the Lady Mitchell Hall', -576.6, 376.75, true],
+  ] as [string, number, number, boolean][])
+    assert.equal(streetClear(x, z, clear ? 0.2 : 0.33), clear, name)
 })

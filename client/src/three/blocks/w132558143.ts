@@ -266,7 +266,8 @@ function entrance(k: Kit, w: number, foot: number, step: number) {
   const top = step + rooms.high,
     out = rooms.out,
     [l, r] = rooms.door
-  slab(k, 0, foot, 0.005, w, level.soffit - foot, 0.2, shade)
+  // Up to the ceiling of the covered space, which lies over its beams.
+  slab(k, 0, foot, 0.005, w, level.soffit + 0.7 - foot, 0.2, shade)
   // Dark glazing over the rooms leaves the board above the doors in view.
   for (const [x, end, low] of [
     [0.1, l, top],

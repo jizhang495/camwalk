@@ -67,7 +67,8 @@ export const lawSolids: Solid[] = [
     solidBox('hoops-' + i, lawAt, (a + b) / 2, promenadeLine, b - a + 0.5, 1.7, 1)
   ),
   ...drumSolids,
-  solidPost('conifer', lawAt(...lawConifer), 0.6, 2),
+  // Its boughs reach down to the grass.
+  solidPost('conifer', lawAt(...lawConifer), 3.2, 2),
   solidBox('ring', rings, -0.5, 0, 2 * lawRings.ring, 0.4, 3.2),
   solidBox('tube', rings, 1.45, -0.5, 1.45, 1.2, 1.45),
   ...lawBins.map((p, i) => solidPost('bin-' + i, lawAt(...p), 1.15, 1.3, lawTurn)),

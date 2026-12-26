@@ -1,7 +1,8 @@
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
+import { region } from '../../geo/region'
 import type { Floor } from './placeFloors'
-import { frameAt, solidBox, solidLine, solidPost, type Frame, type Solid } from './solidSpans'
+import { frameAt, solidBox, solidLine, solidPost, solidShrub, type Frame, type Solid } from './solidSpans'
 
 // Lady Mitchell Hall, Little Hall and the car park before them, as walkers and
 // routes meet them: columns, rails, bollards, the ramp and parked cars. The
@@ -190,6 +191,23 @@ export const parkTrees: Vec2[] = [
 export const evergreen: Vec2 = [26.6, 98.6]
 /** Bush beside the black doors, 17 June 2000. Metres along the east wall. */
 export const bush = 4.75
+export const bushSize = 1.75
+export const bushAt: Vec2 = (() => {
+  const { se, e } = mitchellCorners.east,
+    t = bush / Math.hypot(e[0] - se[0], e[1] - se[1])
+  return [se[0] + (e[0] - se[0]) * t + 0.75, se[1] + (e[1] - se[1]) * t]
+})()
+const mapped = region.buildings.find((b) => b.id === mitchell)?.points ?? []
+/** Walking outline: the south wall stands back between the corners. A resurvey falls back to the map. */
+export const mitchellRing =
+  mapped.length === 12
+    ? [
+        ...mapped.slice(0, 3),
+        ...([W.s, E.s] as Vec2[]).map(([u, v]) => hallPlan(u, v - 0.5)),
+        ...mapped.slice(3),
+      ]
+    : undefined
+
 /** Hedge along the west edge, about 1.9 m high in the survey of 2022. Map metres. */
 export const parkHedge: [Vec2, Vec2] = [
   [-608.4, 382.6],
@@ -244,7 +262,9 @@ export const sidgwickHallSolids: Solid[] = [
     1
   ),
   ...parkTrees.map((p, i) => solidPost('halls-tree-' + i, at(p), 0.2, 2, hallTurn)),
-  solidPost('halls-evergreen', at(evergreen), 0.5, 2, hallTurn),
+  // The evergreen has leaves down to the ground.
+  solidPost('halls-evergreen', at(evergreen), 2.3, 2, hallTurn),
+  ...solidShrub('halls-bush', at(bushAt), bushSize, bushSize),
   ...solidLine('halls-hedge', parkHedge, 0.95, 1.85),
   solidBox('halls-sign', hallPlan, boards.sign.u, boards.sign.v, boards.sign.w, 0.12, 1.35),
   solidBox('halls-map', hallPlan, boards.map.u, boards.map.v, boards.map.w, 0.14, 2.1),

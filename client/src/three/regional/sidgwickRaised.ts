@@ -129,7 +129,7 @@ function glaze(k: Kit, o: Window, { x, y, w, h }: Hole, i: number) {
     // Curtains and blinds make every pane a little different.
     pane(k, left, y, -0.085, light, h, glass[(i * 3 + j) % glass.length])
     if (o.row === 'low' && (i * 7 + j * 3) % 5 === 0)
-      pane(k, left, y + h * 0.42, -0.083, light, h * 0.58, 'glass:#8e9a9b')
+      pane(k, left, y + h * 0.42, -0.074, light, h * 0.58, 'glass:#8e9a9b')
     // Side lights have no rail, except in the tall library windows.
     if (rail && (o.row === 'tall' || light > 1))
       k.box(left + light / 2, y + rail, -0.035, light, 0.075, 0.11, frame)

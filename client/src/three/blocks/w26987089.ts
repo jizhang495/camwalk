@@ -629,7 +629,7 @@ function paint(k: Kit, site: Feature) {
   k.box(6.4, 13.65, 40, 7.4, 1.1, 6, 'metal:#72767b')
   for (const x of [3.6, 6.4, 9.2]) louvre(k, x - 1.2, 13.25, 43.01, 2.4, 0.8, 0.13, 'metal:#8a8e92', shade)
   for (const z of [6, 16, 26]) {
-    k.box(6.2, 13.3, z, 2.6, 0.36, 1.5, coping)
+    k.box(6.2, 13.29, z, 2.6, 0.36, 1.5, coping)
     k.box(6.2, 13.5, z, 2.4, 0.04, 1.3, glass)
   }
   box(k)

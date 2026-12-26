@@ -3,7 +3,7 @@ import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 import { cutWall, hole, lining, pane, quad, screen, type Point } from './sidgwickFronts'
 import { finish } from './sidgwickRaised'
-import { flight, hexagon, rooms, type Room } from './sidgwickRaisedPlan'
+import { flight, heights, hexagon, rooms, type Room } from './sidgwickRaisedPlan'
 
 // The rooms and the stair under the Raised Faculty Building, and the hexagonal hall
 // beside it. Walls reach up into the hollows of the soffit, which hides their tops.
@@ -215,10 +215,15 @@ export function hexagonalHall(k: Kit, foot: number) {
     eaves = 12.4
   const middle: Vec2 = [0, 1].map((i) => ring.reduce((s, p) => s + p[i], 0) / ring.length) as Vec2
   ring.forEach((a, i) => {
-    // The last side lies inside the east wing.
-    if (i === ring.length - 1) return
     const b = ring[(i + 1) % ring.length],
       w = length(a, b)
+    // The last side lies inside the east wing. Only its lower part shows, in the open
+    // space under the first floor.
+    if (i === ring.length - 1)
+      return k.at(a[0], 0, a[1], yawOf(a, b), () => {
+        cutWall(k, w, 0.6, heights.slabTop, [], stone)
+        k.box(w / 2, (foot + 0.6) / 2, 0.02, w + 0.04, 0.6 - foot, 0.1, concrete)
+      })
     k.at(a[0], 0, a[1], yawOf(a, b), () => {
       const slits = w > 3.4 ? [hole(0.35, 4.6, 0.42, 6.9), hole(w - 0.77, 4.6, 0.42, 6.9)] : []
       cutWall(k, w, 0.6, eaves, slits, stone)
