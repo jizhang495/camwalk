@@ -57,10 +57,11 @@ export default {
     [0, 27.55, 2.19, 1],
   ],
   // OSM records lighting. Estimated positions at breaks in the frontages.
-  // Keep the first on the back course of the taper. The lamp beside the
-  // sloping wall is set out from the wall in halifaxEntrance.
+  // The first kerb tapers a metre towards the road centre here. Set the
+  // post 0.32 m behind the mapped kerb to keep it on the back course of
+  // the flags. The lamp by the sloping wall is in halifaxEntrance.
   posts: [
-    [0, -1, 51.5, 'lamp'],
+    [0, -1, 51.5, 'lamp', 0.32],
     [0, -1, 91.7, 'lamp'],
     [0, -1, 130.5, 'lamp'],
     [0, -1, 165.1, 'lamp'],
