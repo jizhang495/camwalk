@@ -115,10 +115,11 @@ export default {
         hallEdge(k, a, b, cap, cap, 'metal:#858e94', 0.105)
         const y = i % 2 ? 5.64 : 6.39,
           Y = i % 2 ? 6.39 : 5.64
-        hallEdge(k, a, b, y, Y, 'metal:#c1c8cc', 0.074)
         wall(a, b, (w, base, grade) => {
           const l = -w / 2,
             r = w / 2
+          // Keep the sloping flashing behind the level brick parapet.
+          strip(k, [l, y, -0.059], [r, Y, -0.059], 0.074, 0.074, 'metal:#c1c8cc')
           upright(
             k,
             [
