@@ -135,8 +135,8 @@ function planting(k: Kit, [a, b, c, d]: Vec2[], [n, m]: Vec2, wide: number, high
       rigid(k, k.ground(x, z), () =>
         leafyShrub(k, [x, -0.04, z], wide * size, high * size, foliage(leaf[(i + j * 2 + seed) % 4]), {
           seed: seed + i * 1.7 + j,
-          cards: 70,
-          size: 0.32,
+          cards: Math.round(70 * Math.max(1, wide * high * 0.7)),
+          size: 0.32 * Math.max(1, Math.sqrt(high)),
         })
       )
     }
