@@ -62,7 +62,7 @@ export const christsWalls = { wide: 17.6, split: 7.6, face: 1.45, long: 26.9, no
 export const christsSteps = { u: 12.7, w: 9, out: 1.15 }
 export const christsStack = { v: [6.8, 8.15] as Vec2, out: 0.62, beside: 0.12 }
 /** The upper step before the doors of Lady Margaret. */
-export const margaretStep = { u: 3.6, w: 3.9, out: 0.44 }
+export const margaretStep = { u: 3.6, w: 3.9, out: 0.38 }
 /**
  * Queens’: every wing slides to the left for each metre into the site. The outer sides of
  * the three wings with their backs, the flat parts between them, the red shed and the fence

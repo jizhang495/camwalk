@@ -1,4 +1,5 @@
 import type { Vec2 } from '../../../../geo'
+import { region } from '../../../../geo/region'
 import type { PlacePlan } from '../../places'
 import { bushes, gardenRow, guards, merge, parked, type Edge, type Yard } from '../../yardPlan'
 
@@ -372,11 +373,24 @@ const rest: Yard = {
     [684.1, -1151.8, quarter, '#2f6b45'],
   ],
 }
-export const yard = merge(trafalgar, ferry, street, north, rest)
+const all = merge(trafalgar, ferry, street, north, rest)
+const bounds: [left: number, back: number, right: number, forward: number] = [590, -1169, 707, -1027]
+const built = region.buildings.filter(({ points: [[x, z]] }) => x > bounds[0] && x < bounds[2] && z > bounds[1] && z < bounds[3])
+/** Back rooms and sheds of the map take the place of some shrubs in the rows of gardens. */
+const inside = (x: number, z: number) =>
+  built.some(({ points }) => {
+    let odd = false
+    points.forEach(([a, b], i) => {
+      const [c, d] = points[(i + 1) % points.length]
+      if (b > z !== d > z && x < a + ((c - a) * (z - b)) / (d - b)) odd = !odd
+    })
+    return odd
+  })
+export const yard = { ...all, shrubs: (all.shrubs ?? []).filter(([x, z]) => !inside(x, z)) }
 const { walls, solids } = guards(yard)
 
 export default {
-  bounds: [590, -1169, 707, -1027],
+  bounds,
   ways: ['w3994637'],
   unraised: ['w3994637'],
   trees: [
