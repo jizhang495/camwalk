@@ -90,6 +90,8 @@ const coat = (colour: `#${string}`, finish: 'painted' | 'render' = 'painted'): H
 })
 /** Rooms on two floors under a falling roof with a scullery behind. */
 const wing = { two: 2.5, one: 2 }
+/** Board fences round the gardens, which end half way to those of the next street. Their lines are estimates. */
+const plot = (deep: number): HomeChange['yard'] => ({ deep, kind: 'fence', gate: 'none' })
 
 export default {
   tarmac: true,
@@ -110,6 +112,7 @@ export default {
       ridge: 7.8,
       depth: 7.85,
       outrigger: { two: 2.2, one: 1 },
+      yard: plot(20.5),
       homes: [
         [
           'w133631867',
@@ -135,6 +138,8 @@ export default {
       ridge: 7.8,
       depth: 7.6,
       outrigger: wing,
+      // A shared path runs between these fences and those of Catharine Street.
+      yard: plot(20.5),
       homes: [
         [
           'w133631860',
@@ -186,6 +191,7 @@ export default {
       heads: [2.36, 4.82],
       tall: [1.55, 1.42],
       outrigger: { two: 2.1, one: 1 },
+      yard: plot(21.5),
       homes: [
         [
           'w133631865',
@@ -243,6 +249,7 @@ export default {
       ],
       rear: [3.5, 4.2, 'gable'],
       outrigger: false,
+      yard: plot(21.5),
       homes: [['w133631874', 'L', { paint: navy }]],
     },
     // 24 to 30, with a box on the rear roof of 28.
@@ -255,6 +262,7 @@ export default {
       wall: brown,
       sides: brown,
       outrigger: { two: 2.7, one: 1 },
+      yard: plot(21.5),
       homes: [
         [
           'w133631868',
@@ -281,6 +289,7 @@ export default {
       depth: 7.6,
       outrigger: { two: 3, one: 1 },
       stackHigh: 1.15,
+      yard: plot(21),
       homes: [
         [
           'w133631857',

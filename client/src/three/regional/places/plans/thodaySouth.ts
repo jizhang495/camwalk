@@ -139,6 +139,14 @@ export const cabinet = { s: 129.75, r: [-4.42, -4.08] as Vec2, wide: 0.68, high:
 /** No entry from Mill Road into the street, which runs one way to the south. */
 export const sign = on(196.6, -3.3).at
 /**
+ * Yellow marker posts on the kerbs that narrow the crossing, each with a black bollard: beside the
+ * bed before 70 and at the end wall of 39. Seen in the photographs, placed by estimate.
+ */
+export const markers: Vec2[] = [on(1.95, -2.62).at, [2013.6, 549.35]]
+export const bollards: Vec2[] = [on(1.9, -3.3).at, [2012.6, 549.75]]
+/** No entry to St Philip's Road from the crossing. */
+export const closed: Vec2 = [2014.3, 549.75]
+/**
  * Kerbed bed with shrubs and a tree in front of 70. The survey has the crown there. The size of
  * the bed is an estimate.
  */
@@ -187,6 +195,8 @@ const patch = ([s0, s1]: Vec2, [r0, r1]: Vec2): Square => [
 export default {
   bounds: [1941, 545, 2034, 745],
   ways: ['w143755564'],
+  kerbs: { w143755564: { [-1]: east, 1: west } },
+  onto: onto.west,
   // Crowns behind the houses in the height survey. The kinds are not known.
   trees: [[1945, 630, 18, 11]],
   walls: gates.map(([name, from, to, high]): [string, Vec2[], number, number] => [
@@ -205,6 +215,9 @@ export default {
     ...trees.map(({ at }, i): [string, Square, number] => ['trunk-' + i, square(at, 0.2), 4]),
     ...lamps.map(([s, r], i): [string, Square, number] => ['lamp-' + i, square(on(s, r).at, 0.08), 4]),
     ['sign', square(sign, 0.08), 2.6],
+    ['closed', square(closed, 0.08), 2.6],
+    ...markers.map((at, i): [string, Square, number] => ['marker-' + i, square(at, 0.16), 1.2]),
+    ...bollards.map((at, i): [string, Square, number] => ['bollard-' + i, square(at, 0.1), 1]),
     ['pipe', square(pipe, 0.15), 1.2],
     ['cabinet', patch([cabinet.s - cabinet.wide / 2, cabinet.s + cabinet.wide / 2], cabinet.r), cabinet.high],
   ],

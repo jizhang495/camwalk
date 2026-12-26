@@ -13,14 +13,17 @@ import {
   aprons,
   bays,
   bed,
+  bollards,
   cabinet,
   cars,
+  closed,
   dropped,
   east,
   gates,
   kerbAt,
   lamps,
   lines,
+  markers,
   mouths,
   on,
   onto,
@@ -40,6 +43,9 @@ import {
 //   https://capturingcambridge.org/romsey/thoday-street/ (September 2021)
 // - name plate on 39:
 //   https://www.geograph.org.uk/photo/4956311 (19 February 2016)
+// - yellow marker posts beside black bollards with red bands at the crossing, and the
+//   no-entry sign of St Philip's Road beside 39: the same photograph and
+//   https://www.geograph.org.uk/photo/5688452 (22 February 2018)
 // - no-entry sign at the Mill Road corner:
 //   https://www.geograph.org.uk/photo/5644223 (5 January 2018)
 // Estimated: the other lamps, the ends of bays and yellow lines, which bays are taken, the
@@ -183,6 +189,48 @@ function noEntry(k: Kit) {
   )
 }
 
+/** Marker posts, bollards and the sign at the crossing. The posts are flat, with a point at the foot. */
+function crossing(k: Kit) {
+  const amber = 'enamel:#d99a1c',
+    black = 'enamel:#1e2122'
+  // The first faces up and down St Philip's Road, the second the cars that come from the east.
+  for (const [i, [x, z]] of markers.entries())
+    rigid(k, k.ground(x, z), () =>
+      k.at(x, 0, z, i ? 1.28 : 0.5, () => {
+        k.box(0, 0.02, 0, 0.42, 0.08, 0.26, '#8f918d')
+        k.cyl(0, 0.16, 0, 0.05, 0.07, 0.26, black, 8)
+        for (const [from, to, wide] of [
+          [0.22, 0.34, 0.16],
+          [0.34, 0.46, 0.27],
+          [0.46, 1.02, 0.36],
+          [1.02, 1.1, 0.29],
+          [1.1, 1.15, 0.17],
+        ]) {
+          k.box(0, (from + to) / 2, 0, wide + 0.03, to - from, 0.1, black)
+          k.box(0, (from + to) / 2, 0, wide - 0.02, to - from, 0.13, amber)
+        }
+      })
+    )
+  for (const [x, z] of bollards)
+    rigid(k, k.ground(x, z), () =>
+      k.at(x, 0, z, 0, () => {
+        k.cyl(0, 0.36, 0, 0.082, 0.1, 0.84, black, 10)
+        k.cyl(0, 0.84, 0, 0.084, 0.084, 0.13, '#b8322c', 10)
+        k.cyl(0, 0.94, 0, 0.1, 0.1, 0.09, black, 10)
+        k.cyl(0, 1.0, 0, 0.055, 0.095, 0.05, black, 10)
+      })
+    )
+  const [x, z] = closed
+  rigid(k, k.ground(x, z), () =>
+    k.at(x, 0, z, 1.28, () => {
+      k.cyl(0, 1.35, 0, 0.038, 0.038, 2.75, steel, 8)
+      k.box(0, 2.42, 0.045, 0.66, 0.66, 0.012, '#eceded')
+      k.cyl(0, 2.42, 0.054, 0.3, 0.3, 0.008, '#c0262b', 24, Math.PI / 2)
+      k.box(0, 2.42, 0.062, 0.46, 0.1, 0.006, '#f3f4f4')
+    })
+  )
+}
+
 /** Street name on the front of 39 beside the corner, between the red courses. */
 function name(k: Kit) {
   const [a, b]: Vec2[] = [
@@ -283,6 +331,7 @@ const place: Place = {
     stench(k)
     box(k)
     noEntry(k)
+    crossing(k)
     name(k)
     yield
     terrain(k, () =>

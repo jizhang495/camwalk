@@ -164,6 +164,8 @@ const square = ([x, z]: Vec2, half: number): [Vec2, Vec2, Vec2, Vec2] => [
 export default {
   bounds: [2017, 334, 2109, 550],
   ways: ['w3959590'],
+  kerbs: { w3959590: { [-1]: east, 1: west } },
+  onto: onto.west,
   // Crowns in the height survey: three before the semis on the east side, up to 4 m from their
   // place to keep the drives open, then those over the west gardens. The kinds are not known.
   trees: [

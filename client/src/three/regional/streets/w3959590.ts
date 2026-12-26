@@ -87,6 +87,8 @@ const plain = {
 } satisfies Partial<Row>
 /** Board fences and a gate to the lane behind 63 to 89, which is in sight of St Philip's Road. */
 const yard: Row['yard'] = { deep: 19, gate: 'left', kind: 'fence' }
+/** From 91 on they end half way to the gardens of Catharine Street. Their lines are estimates. */
+const plot = (deep: number): Row['yard'] => ({ deep, gate: 'none', kind: 'fence' })
 /** Yellow gauged bricks over the openings and down their sides, as at 36 and 40. */
 const unpainted = { lintel: yellow, arch: 'gauged' } as const
 /** 147 to 167: gault pairs of the 1930s under brown tiles, as in Catharine Street. */
@@ -163,7 +165,11 @@ export default {
             outrigger: wing(2.7, 1),
           },
         ],
-        ['w430813498', 'L', { paint: green, footway: 5.25, lower: [[0.66, 1.3, 2]], stretch: [0, 0.41], outrigger: wing(2.7, 1) }],
+        [
+          'w430813498',
+          'L',
+          { paint: green, footway: 5.25, lower: [[0.66, 1.3, 2]], stretch: [0, 0.41], outrigger: wing(2.7, 1) },
+        ],
       ],
     },
     // 67 to 89.
@@ -200,6 +206,7 @@ export default {
       upperWindows: [[0.62, 1.25, 2]],
       wall: 'gault:#a69778',
       garden: 'wall',
+      yard: plot(21),
       homes: [
         ['w430813546', 'L', { stack: 'both', paint: navy, outrigger: false }],
         ['w430813550', 'R', { paint: wine, outrigger: { one: 2.5 } }],
@@ -211,6 +218,7 @@ export default {
       eaves: 5.6,
       ridge: 7.7,
       depth: 7.65,
+      yard: plot(21),
       homes: [
         ['w430813556', 'L', { wall: sooty, paint: black, outrigger: wing(2.2, 1.5, 2.5) }],
         ['w430813562', 'R', { paint: grey, garden: 'rail', outrigger: wing(2.2, 1) }],
@@ -225,6 +233,7 @@ export default {
       eaves: 5.9,
       ridge: 7.9,
       depth: 7.45,
+      yard: plot(21),
       garden: 'wall',
       homes: [
         ['w133631862', 'R', { stack: 'none', paint: wine, outrigger: { two: 3, one: 1.5, side: 'both' } }],
@@ -243,12 +252,18 @@ export default {
       eaves: 5.7,
       ridge: 7.5,
       depth: 7.5,
+      yard: plot(21),
       garden: 'paved',
       homes: [
         [
           'w133631858',
           'R',
-          { stack: 'none', coat: 'painted:#e6e2d6', paint: grey, outrigger: { two: 3.7, one: 1, side: 'both' } },
+          {
+            stack: 'none',
+            coat: 'painted:#e6e2d6',
+            paint: grey,
+            outrigger: { two: 3.7, one: 1, side: 'both' },
+          },
         ],
         ['w430553185', 'L', { stack: 'none', paint: green, outrigger: wing(3.7, 1.5) }],
       ],
@@ -262,6 +277,7 @@ export default {
       eaves: 5.8,
       ridge: 8,
       depth: 7.7,
+      yard: plot(21),
       garden: 'paved',
       homes: [
         [
@@ -319,12 +335,17 @@ export default {
       eaves: 5.7,
       ridge: 7.8,
       depth: 8,
+      yard: plot(20.5),
       garden: 'paved',
       homes: [
         ['w133631852', 'R', { stack: 'none', paint: green, outrigger: { two: 3.5, one: 0.8, roof: 'shed' } }],
         ['w430813374', 'L', { paint: black, outrigger: { two: 3.5, one: 1, roof: 'shed' } }],
         ['w430813381', 'R', { wall: sooty, paint: wine, outrigger: { two: 3.5, one: 0.8, roof: 'shed' } }],
-        ['w430813387', 'L', { coat: 'painted:#ebe7dc', paint: navy, outrigger: { two: 3.5, one: 0.8, roof: 'shed' } }],
+        [
+          'w430813387',
+          'L',
+          { coat: 'painted:#ebe7dc', paint: navy, outrigger: { two: 3.5, one: 0.8, roof: 'shed' } },
+        ],
         ['w430813392', 'R', { paint: pale, outrigger: { two: 2, one: 0.8, roof: 'shed' } }],
       ],
     },
@@ -335,6 +356,7 @@ export default {
       eaves: 5.7,
       ridge: 8.2,
       depth: 9,
+      yard: plot(19.5),
       wall: 'gault:#b8a075',
       cover: 'concrete:#594c46',
       frame: '#efeee9',
@@ -375,6 +397,7 @@ export default {
       eaves: 5.6,
       ridge: 7.5,
       depth: 7.5,
+      yard: plot(20.5),
       rear: [4.7, 5.6, 'gable'],
       heads: [2.35, 4.75],
       tall: [1.55, 1.4],
@@ -393,6 +416,7 @@ export default {
       eaves: 5.7,
       ridge: 7.6,
       depth: 7,
+      yard: plot(20.5),
       rear: [4.7, 5.6, 'gable'],
       heads: [2.35, 4.8],
       tall: [1.55, 1.4],
@@ -415,7 +439,12 @@ export default {
           'LRR',
           {
             each: {
-              0: { paint: green, garden: 'wall', drive: 'front', add: [{ at: [0.4, 6, 7.4, 10.4], wing: 2.8 }] },
+              0: {
+                paint: green,
+                garden: 'wall',
+                drive: 'front',
+                add: [{ at: [0.4, 6, 7.4, 10.4], wing: 2.8 }],
+              },
               1: { paint: navy, garden: 'hedge', add: [{ at: [1, 5.4, 7.4, 10], wing: 2.9 }] },
               2: {
                 paint: pale,

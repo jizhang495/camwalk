@@ -91,6 +91,8 @@ const semi = {
   ],
   pots: 4,
 } satisfies HomeChange & { type: 'councilPlain' }
+/** Board fences round the gardens. How far they run back is an estimate. */
+const plot = (deep: number): HomeChange['yard'] => ({ deep, kind: 'fence', gate: 'none' })
 /** One coat over the front with its heads. */
 const coat = (colour: `#${string}`, finish: 'painted' | 'render' = 'painted'): HomeChange => ({
   coat: `${finish}:${colour}`,
@@ -115,6 +117,7 @@ export default {
       dentil: 'gault:#7f7156',
       cogged: 'none',
       outrigger: { two: 2.6, one: 1.8, wide: 3, roof: 'lean', eaves: 4.7, ridge: 5.45 },
+      yard: plot(18.8),
       homes: [
         [
           'w430813559',
@@ -216,6 +219,7 @@ export default {
       dentil: red,
       cogged: 'eaves',
       outrigger: { two: 3, one: 1.8, wide: 3.1, roof: 'shed', eaves: 4.9, ridge: 6.15 },
+      yard: plot(18),
       homes: [
         ['w430813384', 'R', { ...three, paint: '#33475f', stretch: [-0.2, 0], stack: 'none' }],
         ['w430813377', 'L', { edge: 2, ...three, wall: dark, paint: '#7a2f2b' }],
@@ -254,16 +258,19 @@ export default {
           {
             ...three,
             paint: '#e4e2da',
+            // 102 to 108 end before the gardens behind Bill Briggs Court.
+            yard: plot(14.5),
             outrigger: { two: 3, one: 4.8, wide: 3.4, roof: 'shed', eaves: 4.9, ridge: 6.15 },
           },
         ],
-        ['w430813323', 'L', { edge: 2, wall: dark, paint: '#26384d' }],
+        ['w430813323', 'L', { edge: 2, wall: dark, paint: '#26384d', yard: plot(14.5) }],
         [
           'w430813319',
           'R',
           {
             paint: '#2f4a3f',
             loft: ['box'],
+            yard: plot(14.5),
             outrigger: { two: 5, wide: 2.9, roof: 'shed', eaves: 5, ridge: 6 },
           },
         ],
@@ -274,6 +281,7 @@ export default {
             ...three,
             wall: dark,
             paint: '#6f7f86',
+            yard: plot(14.5),
             outrigger: { two: 3.6, one: 1.5, wide: 3.5, roof: 'shed', eaves: 4.9, ridge: 6.15 },
           },
         ],
@@ -307,6 +315,7 @@ export default {
       cogged: 'eaves',
       garden: 'wall',
       outrigger: { two: 4.3, wide: 3.1, roof: 'shed', eaves: 5.45, ridge: 6.9 },
+      yard: plot(20),
       homes: [
         ['w430813459', 'R', { stack: 'none', paint: '#26384d' }],
         ['w430813457', 'L', { wall: clean, lintel: yellow, arch: 'gauged', paint: '#232528' }],
@@ -365,6 +374,7 @@ export default {
       cogged: 'eaves',
       garden: 'wall',
       outrigger: { two: 4.2, wide: 3, roof: 'shed', eaves: 5.45, ridge: 6.9 },
+      yard: plot(17),
       homes: [
         [
           'w133626689',
@@ -558,6 +568,7 @@ export default {
       ],
       garden: 'rail',
       outrigger: { two: 3.4, wide: 3.4, roof: 'shed', eaves: 4.9, ridge: 6 },
+      yard: plot(14),
       homes: [
         [
           'w129692322',
