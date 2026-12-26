@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { PlacePlan } from './places'
-import type { Quad } from './yardPlan'
+import { plot, type Quad, type Shed } from './yardPlan'
 
 // Plan of the shop and the hair salon at 4 Vinery Way, in metres. U runs along the street front from
 // the party wall to the south-west (right as seen from the street), V away from the street.
@@ -24,6 +24,15 @@ export const annex: Vec2[] = [
 ]
 /** Steel stair to the flat over the shop: foot, landing and its end along the side wall. */
 export const stair = { foot: 0.95, top: 3.75, end: 5.55, near: 9.98, far: 10.88, rise: 2.95 }
+/** Flat garages or stores behind the salon, 2.6 m high in the survey. The map lacks them, and nobody photographed them. */
+export const garages: Shed = {
+  at: [2476.2, 284],
+  yaw: -0.6435,
+  size: [9.8, 4.6, 2.6, 2.6],
+  walls: 'gault:#85695a',
+  roof: '#4d4e4f',
+  door: '#5d6466',
+}
 const box = (u0: number, u1: number, v0: number, v1: number): Quad => [
   atShop([u0, v0]),
   atShop([u1, v0]),
@@ -44,6 +53,7 @@ export const hoops: Vec2[] = [
 const [a, b, c, e] = annex.map(atShop)
 export const shopSolids: [string, Quad, number][] = [
   ['annex', [a, b, c, e], 3],
+  ['garages', plot(garages.at, garages.yaw, 9.8, 4.6), 2.6],
   ['stair', box(stair.near, stair.far, stair.foot, stair.end), 2.95],
   ['letters', box(-7.55, -7.05, -1.75, -1.25), 1.5],
   ['bin', box(6.6, 7.2, -1.65, -1.05), 1.1],

@@ -129,7 +129,7 @@ export const grounds: Yard = {
     { kind: 'board', line: ([[14, 6], [14, 33.4]] as Vec2[]).map(gate), height: 1.7, tint: '#857a66' },
   ],
   shrubs: [
-    ...([[3.4, 3.4, 0.9], [3, 5.2, 1.1], [3.6, 7.4, 0.8], [2.9, 9.8, 1.2], [3.5, 12.6, 0.9], [2.8, 26, 1.1], [3.4, 28.4, 0.9]] as [number, number, number][]).map(
+    ...([[3.4, 3.4, 0.9], [3, 5.2, 0.95], [3.6, 7.4, 0.8], [2.9, 9.8, 0.95], [3.5, 12.6, 0.9], [2.8, 26, 0.95], [3.4, 28.4, 0.9]] as [number, number, number][]).map(
       ([u, v, size], i): NonNullable<Yard['shrubs']>[number] => [...gate([u, v]), size, ['#8d8a3f', '#4f6b39', '#64793f'][i % 3]]
     ),
     ...(
@@ -152,7 +152,7 @@ export const grounds: Yard = {
         [13.2, 19.5, 0.8, '#4f7038'],
         [13.3, 24.5, 0.7, '#b5788c'],
         [20.6, 14, 0.9, '#5d7f45'],
-        [20.4, 17.6, 1.1, '#4f7038'],
+        [20.4, 17.6, 0.95, '#4f7038'],
         [19.6, 21.5, 0.9, '#b5788c'],
         [20.6, 24.5, 1, '#6f8a45'],
         [16.8, 13, 0.5, '#7f9a4e'],
@@ -172,8 +172,10 @@ export const grove: NonNullable<PlacePlan['trees']> = (
     [21.6, -2.9, 5, 3.6],
   ] as [number, number, number, number][]
 ).map(([u, v, h, crown]) => [...house([u, v]), h, crown])
+/** Bench in the corner beside the dining room. */
+export const bench: Vec2 = house([12, 9.6])
 /** Dark evergreens beside the drive, as high as in the survey. */
 export const evergreens: [at: Vec2, height: number, half: number][] = [
-  [gate([4.2, 18.6]), 7.2, 1.3],
-  [gate([4, 21.8]), 8, 1.5],
+  [gate([3.6, 18.6]), 7.2, 1.2],
+  [gate([3.4, 22.2]), 8, 1.4],
 ]

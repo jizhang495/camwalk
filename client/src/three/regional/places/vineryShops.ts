@@ -2,8 +2,8 @@ import type { Vec2 } from '../../../geo'
 import { letterBox } from '../millFixtures'
 import { boardFence, cycleStand, pave } from '../placeParts'
 import type { Place } from '../placePainters'
-import { atShop, hoops, screen, shopYaw, things } from '../vineryShopPlan'
-import { stand } from '../yardParts'
+import { atShop, garages, hoops, screen, shopYaw, things } from '../vineryShopPlan'
+import { shed, stand } from '../yardParts'
 
 // Forecourt of the shop and the salon at 4 Vinery Way: red blocks, pillar box, bin and hoops as on
 // 29 March 2008, https://www.geograph.org.uk/photo/743104, the boards round the bins and the pole at
@@ -16,8 +16,12 @@ const quad = (u0: number, u1: number, v0: number, v1: number): Vec2[] => [
 ]
 export default {
   *paint(k) {
-    pave(k, quad(-8.2, 10.9, -2, 0.35), 0.008, 'herringbone:#a4695c')
-    pave(k, quad(9.6, 11.1, 0.35, 8.2), 0.004, 'asphalt:#a19c94')
+    pave(k, quad(-8.2, 10.9, -2.6, 0.35), 0.006, 'herringbone:#a4695c')
+    // Tarmac from the forecourt to the lane.
+    const strip: Vec2[] = [[7, -2.6], [7.4, -7.4], [15, -7.4], [13.4, -2.6], [12.2, 3], [11, 8.2], [9.7, 8.2], [9.7, 0.35], [10.9, 0.35], [10.9, -2.6]]
+    pave(k, strip.map(atShop), 0.003, 'asphalt:#a19c94')
+    yield
+    shed(k, garages)
     yield
     boardFence(k, screen.map(atShop), 1.7, '#7b7364')
     stand(k, atShop(things.letters), shopYaw, () => letterBox(k, false))

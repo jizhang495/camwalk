@@ -1,9 +1,10 @@
-import { evergreens, gardenWall, gateSolids, gateWalls, grounds, grove, pond } from '../../anLacPlan'
+import { bench, evergreens, gardenWall, gateSolids, gateWalls, grounds, grove, houseCorners, pond } from '../../anLacPlan'
 import type { PlacePlan } from '../../places'
-import { guards, post } from '../../yardPlan'
+import { guards, plot, post } from '../../yardPlan'
 
 // Drive, gate and gardens of An Lac House. See anLacPlan.ts and anLacParts.ts for the sources.
 const { walls, solids } = guards(grounds)
+const [[ax, az], [bx, bz]] = houseCorners
 export default {
   bounds: [2487, 233, 2540, 308],
   trees: grove,
@@ -12,6 +13,7 @@ export default {
     ...solids,
     ...gateSolids,
     ['pond', post(pond, 1.9), 0.5],
-    ...evergreens.map(([at], i): NonNullable<PlacePlan['solids']>[number] => ['evergreen-' + i, post(at, 1.3), 3]),
+    ['bench', plot(bench, Math.atan2(az - bz, bx - ax), 1.6, 0.6), 0.9],
+    ...evergreens.map(([at], i): NonNullable<PlacePlan['solids']>[number] => ['evergreen-' + i, post(at, 2), 3]),
   ],
 } satisfies PlacePlan

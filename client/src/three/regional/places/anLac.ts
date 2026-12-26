@@ -1,5 +1,5 @@
-import { conifer } from '../jesusGarden'
-import { evergreens, gardenWall, grounds, house, houseCorners, pond, pots } from '../anLacPlan'
+import { evergreen } from '../emmanuelNewCourt'
+import { bench, evergreens, gardenWall, grounds, house, houseCorners, pond, pots } from '../anLacPlan'
 import { pave } from '../placeParts'
 import type { Place } from '../placePainters'
 import { edge, paintYard, stand } from '../yardParts'
@@ -34,13 +34,13 @@ export default {
         k.ball(0, 0.44, 0, 0.18, 0.16, 0.18, i % 2 ? '#6f8a45' : '#8a9a4c')
       })
     // Bench in the corner by the dining room, and a white garden chair.
-    stand(k, house([12, 9.75]), yaw + Math.PI, () => {
+    stand(k, bench, yaw + Math.PI, () => {
       for (const y of [0.44, 0.7, 0.86]) k.box(0, y, y > 0.5 ? -0.2 : 0, 1.5, 0.05, y > 0.5 ? 0.03 : 0.42, '#6d5438')
       for (const x of [-0.68, 0.68]) k.box(x, 0.32, -0.02, 0.06, 0.66, 0.42, '#6d5438')
     })
     yield
     for (const [i, [[x, z], h, half]] of evergreens.entries()) {
-      conifer(k, x, z, h, half, 31 + i)
+      evergreen(k, x, z, h, half, 31 + i, false)
       yield
     }
   },

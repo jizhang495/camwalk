@@ -35,14 +35,14 @@ import { coat, facing, frameOn, heightAt, onPlan, rake, slope, wall, type Bed, t
 // Estimates: windows of the outer walls and of the ends, which no photograph shows, and the place of
 // the second box on the ridge, which comes from the height survey alone.
 
-const teal = '#4c7d76',
-  darkTeal = '#36594f',
-  brick = { ...coat('brick:#a07c4c'), scale: 1.25 },
-  cream = 'stone:#dcc994',
-  cover = 'plain:#66564b',
-  crest = 'brick:#8a7466',
+const teal = '#5b827b',
+  darkTeal = '#3d5651',
+  brick = { ...coat('gault:#a88855'), scale: 1.15 },
+  cream = '#d9c99f',
+  cover = 'plain:#594d43',
+  crest = '#54483f',
   gutter = 'metal:#2b2d2c',
-  red = '#7f2a2c',
+  red = '#84302f',
   steel = 'metal:#99a19e'
 const top = eaves + pitch * over - 0.09
 
@@ -337,7 +337,7 @@ export function anLacGate(k: Kit, site: Feature) {
       const mid = (from + to) / 2,
         p = (high - low) / half
       const post = ([u, v]: Vec2, r: number, h: number) => k.cyl(u, h / 2 - 0.1, -v, r, r, h + 0.2, red, 12)
-      for (const q of posts) post(q, 0.1, low + p * 0.55)
+      for (const q of posts) post(q, 0.1, low + p * 0.35)
       // Beams on the posts, along and across.
       for (const v of [-1.5, 1.5]) k.box(mid, low + 0.36, -v, 6.4, 0.2, 0.12, darkTeal)
       for (const u of [-3.05, -1.9, 1.9, 3.05]) k.box(mid + u, low + 0.32, 0, 0.1, 0.18, 3.2, darkTeal)
@@ -353,7 +353,7 @@ export function anLacGate(k: Kit, site: Feature) {
         k.box(u, foot + 0.3, 0, 0.08, 0.12, 2.1, teal)
         k.tri([u, foot + 0.34, -d + 0.35], [u, foot + 0.34, d - 0.35], [u, head - 0.1, 0], darkTeal)
       }
-      for (const q of sidePosts) post(q, 0.085, sideRoof.eaves + 0.42)
+      for (const q of sidePosts) post(q, 0.085, sideRoof.eaves + 0.34)
       // Railings of grey uprights between the posts.
       for (const [a, b] of railings) {
         const w = b[0] - a[0],
