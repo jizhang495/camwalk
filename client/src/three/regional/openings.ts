@@ -14,6 +14,7 @@ import { economicsCeilings } from './economicsPlan'
 import { peterRing } from './boathousePlan'
 import { hamiltonsRing } from './hamiltonPlan'
 import { boatRings } from './kimberleyBoatsPlan'
+import { richmondCeilings, richmondRings } from './richmondYards'
 import { kimberleyRings } from './kimberleyCorners'
 import { oneAndTwoRing } from './emmanuelRoadPlan'
 import { hostel, hostelWidth, house, houseWidth, railedRing } from './parkerCollegePlan'
@@ -74,6 +75,8 @@ openRings.set('w171463863', oneAndTwoRing(points('w171463863')))
 openRings.set('w171463868', sevenARing(points('w171463868')))
 // The corner shop and 17 Aylestone Road stand beside the place where the map has them.
 for (const [id, ring] of kimberleyRings) openRings.set(id, ring)
+// The corners below the turrets of Richmond Terrace and St John's Road are cut off.
+for (const [id, ring] of richmondRings(points)) openRings.set(id, ring)
 // The boathouses and houses below Banhams Close stand square to their own fronts.
 for (const [id, ring] of boatRings) openRings.set(id, ring)
 // The shops of 15 and 16 Bridge Street stand back under two jetties, with a way in to Jordan’s Yard.
@@ -130,6 +133,8 @@ if (timber.length === 6) {
   const floor = terrainHeight(...timber[0])
   overhead.push({ roof: timberJetty(timber), low: floor + 2.3, high: floor + 7 })
 }
+// The rooms over the passage through Richmond Terrace and St John's Road.
+overhead.push(...richmondCeilings)
 // The Raised Faculty Building over the podium of the Sidgwick Site.
 overhead.push(...raisedCeilings)
 // The cloister and the link of the Fisher Building beside it.

@@ -25,9 +25,7 @@ const dullLead = 'metal:#8b9094'
 const both = [-1, 1]
 export const eaves = 5.9,
   ridge = 8.55,
-  over = 0.2,
-  /** Underside of the rooms over the passage. */
-  ceiling = 2.95
+  over = 0.2
 const deep = 0.12
 
 export type Row = ReturnType<typeof rowOf>
@@ -635,7 +633,7 @@ export function archway(
   crown = 2.85
 ) {
   onFace(k, site, ground, a, b, (w, base) => {
-    const wide = Math.min(1.5, w - 0.16),
+    const wide = Math.min(1.72, w - 0.16),
       r = wide / 2,
       spring = crown - r,
       n = 12

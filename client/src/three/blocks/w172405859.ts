@@ -13,7 +13,8 @@ import {
   rowOf,
   slates,
 } from '../regional/richmondParts'
-import { cream, painted, richmondHouses, richmondLevel } from '../regional/richmondHouses'
+import { cream, painted, richmondHouses } from '../regional/richmondHouses'
+import { richmondLevel } from '../regional/richmondYards'
 import type { BuildingDetail } from './types'
 
 // 5 to 14 Richmond Terrace, ten houses of 5.2 m. The round doors with tall keys, the

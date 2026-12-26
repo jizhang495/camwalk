@@ -23,7 +23,8 @@ import {
   warmSlates,
   white,
 } from '../regional/richmondParts'
-import { johnsLevel, passage } from '../regional/richmondHouses'
+import { passage } from '../regional/richmondHouses'
+import { cornerCuts, johnsLevel } from '../regional/richmondYards'
 import type { BuildingDetail } from './types'
 
 // 1 to 3 St John's Road with 1a, about 1890, on the bend of Thompson's Lane.
@@ -32,7 +33,7 @@ import type { BuildingDetail } from './types'
 // Geograph 746978, 748125 and 748129 (22 March 2008), 6251498 (30 August 2019) and
 // 5916870 (28 August 2018, from the hotel roof). Eaves and ridge follow the 1 m survey.
 // The roof runs on over the passage to No. 4. The garden side is an estimate.
-const cut = 1.05
+const cut = cornerCuts.johns
 const crest = 4.2
 const model: BuildingDetail = {
   id: 'w172404662',

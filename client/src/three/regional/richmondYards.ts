@@ -53,3 +53,76 @@ export const richmondEdges: (Feature & { height: number })[] = [
   ...yardFences.map(([name, a, b]) => span(name, a, b, 0.12, fenceHeight)),
   span('lane', ...laneWall, 0.26, laneWallHeight),
 ]
+
+// The pavement in front of a terrace is nearly level, so each has one datum in metres.
+export const johnsLevel = 2.21,
+  richmondLevel = 1.64,
+  /** Underside of the rooms over the passage, above that pavement. */
+  ceiling = 2.95
+
+/** Ends of the walls on either side of the passage: street corner and garden corner. */
+export const passages = {
+  // Between 3 and 4 St John's Road, seen from that road.
+  johns: {
+    left: [
+      [65.5, -729.8],
+      [59, -735.6],
+    ],
+    right: [
+      [66.6, -731.4],
+      [59.99, -736.81],
+    ],
+    depths: [
+      [4.2, 8.71],
+      [3.8, 8.75],
+    ],
+  },
+  // Between 5 and 4 Richmond Terrace, seen from that street.
+  richmond: {
+    left: [
+      [42.7, -747.5],
+      [49.94, -743.64],
+    ],
+    right: [
+      [42.6, -746.1],
+      [49.7, -742.3],
+    ],
+    depths: [
+      [4, 8.45],
+      [4, 8.05],
+    ],
+  },
+} satisfies Record<string, { left: [Vec2, Vec2]; right: [Vec2, Vec2]; depths: [Vec2, Vec2] }>
+
+/** Camera ceilings: the first floor over the passage of each terrace. */
+export const richmondCeilings = (
+  [
+    [passages.johns, johnsLevel],
+    [passages.richmond, richmondLevel],
+  ] as const
+).map(([{ left, right }, level]) => ({
+  roof: [left[0], right[0], right[1], left[1]] as Vec2[],
+  low: level + ceiling,
+  high: level + 8.5,
+}))
+
+/** Metres cut off both walls at the corner under each turret. */
+export const cornerCuts = { johns: 1.05, richmond: 1.1 }
+/** Walking outlines without those two corners, so that people reach the door and the sash. */
+export const richmondRings = (points: (id: string) => Vec2[]) =>
+  (
+    [
+      ['w172404662', 0, cornerCuts.johns],
+      ['w172405857', 11, cornerCuts.richmond],
+    ] as const
+  ).flatMap(([id, corner, cut]): [string, Vec2[]][] => {
+    const ring = points(id),
+      v = ring[corner]
+    if (!v) return []
+    const toward = ([x, z]: Vec2): Vec2 => {
+      const l = Math.hypot(x - v[0], z - v[1])
+      return [v[0] + ((x - v[0]) * cut) / l, v[1] + ((z - v[1]) * cut) / l]
+    }
+    const [before, after] = [ring[(corner + ring.length - 1) % ring.length], ring[(corner + 1) % ring.length]]
+    return [[id, ring.flatMap((p, i) => (i === corner ? [toward(before), toward(after)] : [p]))]]
+  })

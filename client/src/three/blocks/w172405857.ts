@@ -20,7 +20,8 @@ import {
   wall,
   window,
 } from '../regional/richmondParts'
-import { cream, painted, passage, richmondHouses, richmondLevel } from '../regional/richmondHouses'
+import { cream, painted, passage, richmondHouses } from '../regional/richmondHouses'
+import { cornerCuts, richmondLevel } from '../regional/richmondYards'
 import type { BuildingDetail } from './types'
 
 // 1 to 4 Richmond Terrace, 1860s to about 1890, seen from Thompson's Lane. The turret on
@@ -30,7 +31,7 @@ import type { BuildingDetail } from './types'
 // Geograph 4620785 (19 August 2015) and picture 1 of the appraisal. Colours by number,
 // the order of doors at 2 to 4 and the whole garden side are estimates.
 const soldiers = 'stock:#a7aaa6'
-const cut = 1.1,
+const cut = cornerCuts.richmond,
   crest = 4
 const rear: Vec2[] = [
   [0, 8.25],

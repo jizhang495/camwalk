@@ -6,7 +6,6 @@ import {
   archway,
   bare,
   black,
-  ceiling,
   colonnette,
   cream,
   darkGreen,
@@ -26,45 +25,9 @@ import {
   window,
   type Row,
 } from './richmondParts'
+import { ceiling, passages } from './richmondYards'
 
 // Fronts of the houses and the passage that runs under both terraces.
-// The pavement in front of a terrace is nearly level, so each has one datum in metres.
-export const johnsLevel = 2.21,
-  richmondLevel = 1.64
-
-/** Ends of the walls on either side of the passage: street corner and garden corner. */
-const passages = {
-  // Between 3 and 4 St John's Road, seen from that road.
-  johns: {
-    left: [
-      [65.5, -729.8],
-      [59, -735.6],
-    ],
-    right: [
-      [66.6, -731.4],
-      [59.99, -736.81],
-    ],
-    depths: [
-      [4.2, 8.71],
-      [3.8, 8.75],
-    ],
-  },
-  // Between 5 and 4 Richmond Terrace, seen from that street.
-  richmond: {
-    left: [
-      [42.7, -747.5],
-      [49.94, -743.64],
-    ],
-    right: [
-      [42.6, -746.1],
-      [49.7, -742.3],
-    ],
-    depths: [
-      [4, 8.45],
-      [4, 8.05],
-    ],
-  },
-} satisfies Record<string, { left: [Vec2, Vec2]; right: [Vec2, Vec2]; depths: [Vec2, Vec2] }>
 
 /** Rooms and roof over the passage, its arches, side to side, and the setts on its floor. */
 export function passage(

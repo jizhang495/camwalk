@@ -71,3 +71,21 @@ test('The passage and the paths behind the houses stay open', () => {
     })
   assert.equal(new Set(richmondEdges.map((f) => f.id)).size, richmondEdges.length)
 })
+
+test('People reach the door and the sash below the turrets', () => {
+  // A step in front of each cut-off corner is free, the wall behind it is not.
+  for (const [door, out] of [
+    [
+      [33.15, -727.53],
+      [-0.957, 0.289],
+    ],
+    [
+      [52.97, -716.13],
+      [0.195, 0.981],
+    ],
+  ] as [Vec2, Vec2][]) {
+    const at = (d: number) => [door[0] + d * out[0], door[1] + d * out[1]] as const
+    assert.ok(streetClear(...at(0.42), 0.33), 'step ' + door)
+    assert.ok(!streetClear(...at(-0.2), 0.33), 'wall ' + door)
+  }
+})
