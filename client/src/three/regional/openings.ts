@@ -122,6 +122,7 @@ import { ridleyCeilings } from './ridleyEastPlan'
 import { franklinCeilings, storeId, storeRing } from './franklinPlan'
 import { hollandRings } from './hollandPlan'
 import { rossRings } from './rossPlan'
+import { pavilionId, pavilionRing } from './scholarsGardenPlan'
 import { flatsRings } from './robertsFlatsPlan'
 import { castlebrae, castlebraeCeilings, castlebraeRing } from './castlebraePlan'
 import { flats as rowFlats, flatsCeilings, flatsRing as rowRing } from './castleRowPlan'
@@ -206,6 +207,8 @@ for (const [id, a, b] of [
 // The street fronts of two Emmanuel College buildings stand behind railings.
 openRings.set('w161131065', railedRing(points('w161131065'), hostel, hostelWidth))
 openRings.set('w161131061', railedRing(points('w161131061'), house, houseWidth))
+// The map has the edge of the roof for the pavilion in the Scholars' Garden of St John's College.
+openRings.set(pavilionId, pavilionRing)
 // 1 and 2 Emmanuel Road and 7A Parker Street stand behind a paved strip inside their outlines.
 openRings.set('w171463863', oneAndTwoRing(points('w171463863')))
 openRings.set('w171463868', sevenARing(points('w171463868')))

@@ -280,8 +280,9 @@ test('Garden walls, hedges and islands stay beyond the walk, so none needs a col
 test('The scenery stands beyond the walk and has no pin on the map', () => {
   // Adkins Corner has a test of its own. So does the scenery inside the walk:
   // the marquee and the shrubs behind Jesus Lane, the private buildings on the library drive
-  // and the two garden buildings beside the Sidgwick Site.
-  const inner = ['w1410122090', 'w1410122091', ...[...libraryDrive, ...gardenStores].map((b) => b.id)]
+  // the two garden buildings beside the Sidgwick Site, the railings at its south gate and
+  // a glasshouse of St John's College.
+  const inner = ['w1410122090', 'w1410122091', 'w135449871', 'w158932429', ...[...libraryDrive, ...gardenStores].map((b) => b.id)]
   const rest = [...scenery.keys()].filter((id) => id !== 'r10326739' && !inner.includes(id))
   assert.deepEqual(rest.sort(), models.map(([model]) => model.id).sort())
   for (const id of scenery.keys()) {

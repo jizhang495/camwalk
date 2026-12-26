@@ -88,8 +88,10 @@ import { radegundSolids } from './radegundPlan'
 import { jesusLaneEastSolids } from './jesusLaneEastPlan'
 import { stMartinSolids } from './stMartinPlan'
 import { selwynSolids } from './selwynPlan'
+import { scholarsGardenSolids } from './scholarsGardenPlan'
 import { sidgwickHallSolids } from './sidgwickHallsPlan'
 import { sidgwickSolids } from './sidgwickPlan'
+import { sidgwickRailingSolids } from './sidgwickRailingsPlan'
 import { settingSolids } from './sidgwickSetting'
 import { raisedSolids } from './sidgwickRaisedPlan'
 import { suezHomesSolids } from './suezHomesPlan'
@@ -175,6 +177,8 @@ export const districtWalls: Record<string, Solid[]> = {
 // Chapel Court at Jesus College has an iron screen, Second Court two clipped yews.
 // Merton House has a garden wall and a yard wall. Merton Hall has window bays and
 // the Old Library of St John's buttresses that stand outside the mapped outline.
+// The pavilion in the Scholars' Garden of St John's stands in a yew hedge, and the railings on
+// Sidgwick Avenue start at a gate pier.
 // 73 Sedgwick Street, Jubilee Terrace and Cavendish Place have gates, garden walls and fences.
 // The rows across the road from it have fences, a brick wall and cars, 1 and 2 Leah Manning Close
 // garden walls and boards, and the garage of 3 Wetenhall Road a gate.
@@ -259,6 +263,8 @@ export const regionalWalls = [
   ...lodgeSolids,
   ...mertonSolids,
   ...mertonHallSolids,
+  ...scholarsGardenSolids,
+  ...sidgwickRailingSolids,
   ...thirdCourtSolids,
   ...stMartinSolids,
   ...suezHomesSolids,
