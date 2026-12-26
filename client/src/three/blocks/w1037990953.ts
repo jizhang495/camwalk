@@ -56,7 +56,7 @@ const sides = [-1, 1],
   doorBlue = '#27427f',
   oxblood = 'enamel:#7c1f28',
   navy = 'enamel:#1f2d50',
-  shopWhite = '#d9d3c4'
+  shopWhite = '#ebe6d9'
 
 // A place is given by its distance along the street front from the pub, and by its depth.
 const east: Vec2 = [523.1, -364.1],
@@ -326,7 +326,7 @@ const fronts: Front[] = [
       hung(k, fronts[6].windows[0], 3, 2)
       dormer(k, [0.1, 6, -0.4], 0.88, 0.98, 1.3, { lights: 1, rows: 2 })
       const lettering = { border: false, weight: 600, height: 0.82, tracking: 0.04, pixelsPerMetre: 320 }
-      k.sign(0, 2.8, 0.144, 3.5, 0.34, 'CAMBRIDGE STRINGS', 'transparent', '#f1eee4', 0, lettering)
+      k.sign(0, 2.8, 0.144, 3.5, 0.34, 'CAMBRIDGE STRINGS', '#1f2d50', '#f1eee4', 0, lettering)
       k.box(-1.55, 4.02, 0.5, 0.03, 0.03, 0.96, iron)
       k.box(-1.55, 3.66, 0.6, 0.03, 0.64, 0.74, '#efede6')
       for (const s of sides)
@@ -511,7 +511,7 @@ function backs(k: Kit, site: Parameters<NonNullable<BuildingDetail['mass']>>[1])
         doors.forEach((o, i) => door(k, o.x, grade(o.x), o.w, grade(o.x) + 2.05, i ? '#3b4a52' : joinery))
         for (const x of oriels) oriel(k, x, 3.2, 1.7, 1.25)
         k.box(0, high + 0.06, -0.08, w, 0.1, 0.3, 'portland:#c9c4b6')
-        pipe(k, 0.3 + w * 0.22, 0.1, high - 0.05)
+        pipe(k, 0.3 + w * 0.25, 0.1, high - 0.05)
       },
     })
   }

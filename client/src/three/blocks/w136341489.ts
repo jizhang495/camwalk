@@ -36,8 +36,8 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/7954702
 // The back of the range is an estimate from the 2022 surface.
 const sides = [-1, 1],
-  rubbed = ['brick:#ffd9c0', 'brick:#f0c4aa', 'brick:#ffe4d2', 'brick:#e6b498'],
-  dark = ['brick:#d0a393', 'brick:#b98d7f', 'brick:#dbb3a4'],
+  rubbed = ['#bd6242', '#ad5539', '#c97250', '#b55c40'],
+  dark = ['#93452f', '#7f3a2a', '#a35439'],
   sill = '#2c2b29',
   stone = '#bd9f7a'
 
@@ -52,9 +52,22 @@ const lights = (x: number): Hole[] => [
 /** Bricks on edge, wider at the top, over an opening. */
 function flatArch(k: Kit, x: number, y: number, w: number, h: number, n: number, flare = 0.16) {
   const spread = w + 2 * flare
+  // Lime in the joints.
+  plate(
+    k,
+    [
+      [x - w / 2, y],
+      [x + w / 2, y],
+      [x + spread / 2, y + h],
+      [x - spread / 2, y + h],
+    ],
+    [],
+    '#b7a48f',
+    0.006
+  )
   for (let i = 0; i < n; i++) {
     const [a, b] = [i / n - 0.5, (i + 1) / n - 0.5],
-      gap = 0.004
+      gap = 0.005
     plate(
       k,
       [

@@ -29,8 +29,8 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/6768061
 // The wings behind follow the 2022 surface, their windows are estimates.
 const sides = [-1, 1],
-  stucco = '#dccfb0',
-  trim = '#e6dbc0',
+  stucco = '#efe3c8',
+  trim = '#f4ebd6',
   jet = 'enamel:#1d1b1c',
   sashBlack = '#23252a',
   gold = '#c39a54',
