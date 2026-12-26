@@ -2,7 +2,7 @@ import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
 
 // The car park on Adam and Eve Street with the yards behind East Road, the pavement
-// before the shops from 176 East Road round the corner, and the tables of 44–45
+// before the shops from 182 East Road round the corner, and the tables of 44–45
 // Burleigh Street. The car park, its 46 spaces and the tables are mapped in OpenStreetMap.
 
 /** Metres along the car park from the back of the Tram Depot, then out from the buildings. */
@@ -19,7 +19,11 @@ export const rows: { from: number; count: number; d: [number, number] }[] = [
 export const ground: Vec2[] = [
   park(-0.2, 0),
   park(-0.2, 14.2),
-  park(86.6, 14.2),
+  [1066.7, -135.1],
+  [1068.7, -139.2],
+  [1069.1, -145.5],
+  [1073.2, -147.1],
+  [1075, -150.2],
   [1077.8, -148.7],
   [1090.2, -142],
   [1088.7, -139.3],
@@ -59,15 +63,19 @@ export const cars: { s: number; d: number; paint: number; out: boolean }[] = [
   { s: rows[2].from + 2.5 * space, d: 11.45, paint: 2, out: false },
 ]
 
-/** From the walls of 176 East Road to the back of the mapped pavement, then into Burleigh Street. */
+/** From the walls of 182 East Road to the back of the mapped pavement, then into Burleigh Street. */
 export const pavement: Vec2[] = [
   [1097.4, -97.1],
-  [1099, -96.2],
+  [1087.8, -82.4],
+  [1085.5, -78.8],
+  [1086, -78.4],
+  [1088.8, -81.9],
+  [1099.2, -96.1],
   [1105.8, -105.9],
   [1110.7, -112.9],
   [1122.2, -128.5],
-  [1129, -137.6],
-  [1129.3, -139.2],
+  [1129.7, -137.4],
+  [1130.1, -139.2],
   [1127.9, -141],
   [1116.4, -151.3],
   [1115.3, -150],
