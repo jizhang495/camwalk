@@ -6,7 +6,7 @@ import { region } from '../../client/src/geo/region'
 import { Kit } from '../../client/src/three/kit'
 import { parkedCar } from '../../client/src/three/regional/parking'
 import { parkedCars, burleighStands, parkingGuards } from '../../client/src/three/regional/parkingPlan'
-import { places } from '../../client/src/three/regional/places'
+import { places, unraised } from '../../client/src/three/regional/places'
 import { footWidth, localFootway, roadSection } from '../../client/src/three/regional/roadSection'
 import { backAt, kerbAt } from '../../client/src/three/regional/sturtonEdges'
 import { length, nearest, regionalFurniture, streetClear } from '../../client/src/three/streetPlan'
@@ -95,6 +95,8 @@ test('The parked rows keep both footways, through lanes and the Burleigh aisle o
       const start = station(road.points, i)
       for (let j = 0; j < d; j += 0.25)
         for (const side of [-1, 0, 1] as const) {
+          // Without a raised pavement people walk on the lane, and cars stand in bays beside it.
+          if (side && unraised.has(id)) continue
           const edge = side ? edges?.[side] : undefined
           const kerb = edge ? kerbAt(edge, start + j) : half
           const foot = edge ? backAt(edge, start + j) - kerb : footWidth(road)
@@ -150,6 +152,7 @@ test('All four tyres sit on the grade and the static car shell stays inside its 
       own = ownKerbs.get(car.way)
     /** Whether a point lies between the kerbs, or no further over them than the marks of a bay. */
     const inKerbs = (X: number, Z: number) => {
+      if (unraised.has(car.way)) return true
       if (!own) return nearest(X, Z, p, q) < (half + 0.025) ** 2
       const d = length(p, q),
         [dx, dz] = [(q[0] - p[0]) / d, (q[1] - p[1]) / d]

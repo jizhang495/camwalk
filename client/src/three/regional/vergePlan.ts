@@ -47,11 +47,14 @@ export const verges = [...studies].flatMap(([id, { verges: rows = [], footway = 
   })
 )
 export type Verge = (typeof verges)[number]
-/** Telegraph poles and lamps. Their X axis runs along the street and Z to the right of it. */
+/**
+ * Telegraph poles and lamps, 0.25 m behind the kerb so that a walker passes them on a footway of 1.4 m.
+ * Their X axis runs along the street and Z to the right of it.
+ */
 export const kerbPosts = [...studies].flatMap(([id, { posts = [] }]) =>
   posts.map(([segment, side, along, kind]) => {
     const { at, yaw } = kerbLine(id, segment, side)
-    return { way: id, segment, side, kind, at: at(along, 0.32), yaw }
+    return { way: id, segment, side, kind, at: at(along, 0.25), yaw }
   })
 )
 export type KerbPost = (typeof kerbPosts)[number]
