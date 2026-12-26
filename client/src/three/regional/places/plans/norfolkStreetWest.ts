@@ -30,6 +30,16 @@ export const from = (along: number, back: number): Vec2 => [
 /** Bed behind four courses of sleepers, round from the corner by the tables. */
 export const bed: [Vec2, Vec2, Vec2, Vec2] = [from(3.4, 0.9), from(11.6, 0.9), from(11.6, 8.8), from(3.4, 8.8)]
 export const planter = 0.95
+/** Tables with two chairs each under the awning: centre and turn. */
+export const tables: [Vec2, number][] = [
+  [from(1.35, 2.2), 0.35],
+  [from(1.45, 7.6), 0.35],
+]
+/** Room that a table takes up with its chairs, as turned by k.at. */
+const seats = ([[x, z], a]: [Vec2, number]): [Vec2, Vec2, Vec2, Vec2] => {
+  const at = (u: number, v: number): Vec2 => [x + u * Math.cos(a) + v * Math.sin(a), z - u * Math.sin(a) + v * Math.cos(a)]
+  return [at(-0.84, -0.3), at(0.84, -0.3), at(0.84, 0.3), at(-0.84, 0.3)]
+}
 /** Fence behind the tables, from the back of the café to the bed. */
 export const fence: Vec2[] = [from(0.15, 9.6), from(3.4, 9.6)]
 /** Wooden posts: one before the bed, two at the sides of the cycle gap and one farther along that side. */
@@ -76,6 +86,7 @@ export default {
   solids: [
     ['planter', bed, planter],
     ['hatch', hatch, 2.8],
+    ...tables.map((t, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => ['table-' + i, seats(t), 0.85]),
     ['machine', square(machine, 0.2), 1.75],
     ['pole', square(pole, 0.05), 3],
     ...posts.map((p, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => ['post-' + i, square(p, 0.08), 1.05]),

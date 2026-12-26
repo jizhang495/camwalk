@@ -39,6 +39,7 @@ import { flatsId, flatsRing } from './eastRoadPlan'
 import { timberCeilings, timberRings } from './timberWorksPlan'
 import { gardenId, gardenRing, shedId, shedRing } from './tramYardPlan'
 import { johnCornerId, johnCornerRing } from './johnStreetPlan'
+import { cornerId as norfolkCorner, cornerRing as norfolkRing } from './norfolkWestPlan'
 import { honeyCeilings, honeyRings } from './honeyHillPlan'
 import { officeCeilings, officeRings } from './poundHillPlan'
 import { collegeRing } from './westminsterPlan'
@@ -238,6 +239,8 @@ for (const [id, ring] of seymourRings) openRings.set(id, ring)
 openRings.set(flatsId, flatsRing(points(flatsId)))
 // The old public house at 15 John Street has its doors across the corner, below a square first floor.
 openRings.set(johnCornerId, johnCornerRing(points(johnCornerId)))
+// The door of 15-17 Norfolk Street stands back between its windows.
+openRings.set(norfolkCorner, norfolkRing(points(norfolkCorner)))
 // The corners of Norfolk Street stand behind their mapped fronts, and Beaconsfield House before its own.
 for (const [id, walls] of norfolkRings) openRings.set(id, walls)
 for (const [id, walls] of [...stMatthewsRings, ...stMatthewsBlockRings, ...vicarageRings]) openRings.set(id, walls)

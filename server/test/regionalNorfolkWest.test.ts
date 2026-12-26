@@ -11,7 +11,8 @@ import flower11 from '../../client/src/three/blocks/w134386816'
 import caroline from '../../client/src/three/blocks/w134395070'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
 import { Kit } from '../../client/src/three/kit'
-import { bed, beside, from, posts } from '../../client/src/three/regional/places/plans/norfolkStreetWest'
+import { lobby15 } from '../../client/src/three/regional/norfolkWestPlan'
+import { bed, beside, from, posts, tables } from '../../client/src/three/regional/places/plans/norfolkStreetWest'
 import { placeGuards } from '../../client/src/three/regional/places'
 import { streetClear } from '../../client/src/three/streetPlan'
 
@@ -77,4 +78,12 @@ test('The pavement passes the shops, and the bed, the hatch and the posts stop a
   // The way between the tables and the way round the corner stay open.
   assert.ok(!solid(from(1.7, 5)))
   for (const s of [-0.5, 2.9, 6.5]) assert.ok(!solid(beside(s, 2.2)))
+  for (const [p] of tables) assert.ok(solid(p))
+  // One can step up to the door of 15-17 between its windows, but not through them.
+  const [a, b] = region.buildings.find((f) => f.id === corner.id)!.points.slice(1, 3)
+  const d = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    [x, z] = [(b[0] - a[0]) / d, (b[1] - a[1]) / d]
+  const door = (along: number, inward: number) => streetClear(a[0] + x * along + z * inward, a[1] + z * along - x * inward, 0.3)
+  assert.ok(door((lobby15.left + lobby15.right) / 2, 0.6))
+  for (const u of [1.5, 5.6]) assert.ok(!door(u, 0.1))
 })

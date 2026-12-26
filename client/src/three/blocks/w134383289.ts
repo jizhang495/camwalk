@@ -56,6 +56,7 @@ function shop(k: Kit, s: Site) {
   const o = opening(0.72, 0.92, floor, head - 0.06, 0.08)
   door(k, o, { paint: green, frame: green, over: 0.42, kind: 'plain', step: false })
   sheet(k, 0.38, 1.06, floor + 0.78, floor + 2.06, -0.03, 'glass:#39424a')
+  k.box(0.72, head - 0.03, -0.03, 1.0, 0.1, 0.1, green)
   k.box(0.72, floor + 0.62, -0.02, 0.3, 0.06, 0.03, '#b9a673')
   board(k, 0.72, head - 0.26, -0.055, 0.3, 0.28, (c, w, h) => {
     c.fillStyle = '#d9c68a'

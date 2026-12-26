@@ -7,7 +7,7 @@ import type { Place } from '../placePainters'
 import { board } from '../gwydirParts'
 import { along, pave, shrub } from '../placeParts'
 import { kerbOf } from '../sturtonKerb'
-import { bed, beside, fence, from, kerbs, machine, planter, plate, pole, posts, rails } from './plans/norfolkStreetWest'
+import { bed, beside, fence, from, kerbs, machine, planter, plate, pole, posts, rails, tables } from './plans/norfolkStreetWest'
 
 // The street end beside 5-7 Norfolk Street. The planter of old sleepers, the tables, the posts with
 // their red and white bands and the double yellow lines are in
@@ -48,6 +48,8 @@ export default {
       -0.029,
       'asphalt:#a39c93'
     )
+    // The wedge between the two roads at the end of the pavement.
+    pave(k, [from(1.6, -0.9), from(6, -0.9), from(6, -3.2), from(1.6, -3.2)], -0.043, 'asphalt:#c4bab0')
     yield
     const ring: Vec2[] = [...bed, bed[0]]
     let n = 0
@@ -74,13 +76,9 @@ export default {
       for (let i = 0; i < 5; i++) k.ball(-size / 2 + (i + 0.4) * 0.34, 1.55 + (i % 2) * 0.22, 0.03, 0.26, 0.3, 0.12, 'foliage:#4e6a3a')
     })
     // Two tables with chairs under the awning.
-    for (const [a, b] of [
-      [1.35, 2.2],
-      [1.45, 7.6],
-    ]) {
-      const [x, z] = from(a, b)
+    for (const [[x, z], turn] of tables) {
       terrain(k, () =>
-        k.at(x, 0, z, 0.35, () => {
+        k.at(x, 0, z, turn, () => {
           k.cyl(0, 0.72, 0, 0.36, 0.36, 0.03, '#a9794a', 16)
           k.cyl(0, 0.36, 0, 0.03, 0.03, 0.7, steel, 6)
           k.cyl(0, 0.02, 0, 0.22, 0.24, 0.03, steel, 10)

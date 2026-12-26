@@ -4,6 +4,7 @@ import { coat, dim, flat, sheet } from '../regional/homeFinish'
 import { door, eavesBoard, onEdge, onFront, opening, pipe, sash, sill, slope, stack, verge, wall, type Bands, type Opening, type Site } from '../regional/gwydirParts'
 import { dormer } from '../regional/gwydirShopParts'
 import { black, crest, fascia, lobby, pilaster, quad, slates, sooty, strip } from '../regional/norfolkWestParts'
+import { lobby15 } from '../regional/norfolkWestPlan'
 import type { BuildingDetail } from './types'
 
 // 15-17 Norfolk Street at the corner of Caroline Place, the drapers A. H. Frost for much of the
@@ -31,7 +32,7 @@ function shop(k: Kit, s: Site) {
     foot = s.foot([0, 0], [W, 0]),
     head = 3.5,
     wood = flat(taupe),
-    deep = 1.05
+    { left: b, right: c, deep } = lobby15
   const riser: Bands = [[99, stock]],
     timber: Bands = [[99, wood]]
   /** Two sashes with shutters behind them, top lights, and a brick foot with a cellar light. */
@@ -42,7 +43,7 @@ function shop(k: Kit, s: Site) {
       const o = { ...cellar, x: cellar.x - l }
       sheet(k, o.x - 0.43, o.x + 0.43, 0.34, 0.74, -0.13, 'glass:#3b444b')
       k.box(o.x, 0.55, -0.1, 0.86, 0.04, 0.05, frame)
-      sill(k, o, stone, 0.05, 0.08, 0.06)
+      sill(k, { ...o, low: o.low + 0.01 }, stone, 0.05, 0.08, 0.06)
       for (let i = 0; i < 9; i++) k.box(o.x + (i - 4) * 0.115, 0.85, 0.006, 0.1, 0.2, 0.02, '#c9b27e', 0, 0, (4 - i) * 0.045)
     })
     const sashes = [l + w / 2, r - w / 2].map((x) => opening(x - l, w - 0.12, 1.2, 3.02, 0.06, taupe)),
@@ -54,12 +55,12 @@ function shop(k: Kit, s: Site) {
       k.box((r - l) / 2, 3.07, 0.02, r - l + 0.04, 0.09, 0.1, taupe)
     })
   }
-  const [a, b, c, d] = [0.56, 2.52, 4.6, 6.66]
+  const [a, d] = [0.56, 6.66]
   bay(a, b)
   bay(c, d)
   // Lobby between the bays. The right bay has a sash on its side as well.
   const floor = s.grade(3.5, 0.3) + 0.13
-  lobby(k, [b, c], [floor, head], deep, false, { foot, floor: 'stone:#9c9285' })
+  lobby(k, [b, c], [floor, head - 0.012], deep, false, { foot, floor: 'stone:#9c9285' })
   onEdge(k, [b, 0], [b, -deep], (w) => sheet(k, 0, w, floor, head, 0, dim(taupe, 0.86)))
   const side = opening(deep / 2, deep - 0.2, 1.2, 3.02, 0.05, taupe)
   wall(k, s, [c, -deep], [c, 0], { base: foot, tops: 1.1, bands: riser })
@@ -182,7 +183,7 @@ function roof(k: Kit, s: Site) {
   k.cyl(m - 0.04, top + 0.26, mid, 0.17, 0.17, 0.07, '#8f4a38', 12, 0, 0, Math.PI / 2)
   eavesBoard(k, [0, 0], [W, 0], eaves, { trim: black, gutter: black, out: over, drop: over * t, ends: [0.05, 0.05] })
   for (const x of [2.7, 6.2]) {
-    dormer(k, x, { w: 1.2, eaves, slope: t, back: 1.35, side: 9.85, peak: 10.62, face: 'slate:#858b90', slate: 'slate:#7a7e83', trim: '#e3e2dc', frame: '#e9e8e3', cols: 2 })
+    dormer(k, x, { w: 1.2, eaves, slope: t, back: 1.35, side: 9.85, peak: 10.62, face: 'slate:#b0b5b9', slate: 'slate:#7a7e83', trim: '#e3e2dc', frame: '#e9e8e3', cols: 2 })
     crest(k, [x, 10.62, -1.15], [x, 10.62, -4.1])
   }
 }
