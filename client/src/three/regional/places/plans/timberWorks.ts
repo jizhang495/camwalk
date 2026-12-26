@@ -20,6 +20,16 @@ export const southStreet: Vec2[] = [
   [1904.3, 231.6],
   [1838.1, 216.3],
 ]
+/** The same street on the side of the railway, and the walk along the fence there. */
+export const railStreet: Vec2[] = [
+  [1831.3, 202],
+  [1910, 31.9],
+]
+export const railWalk: Vec2[] = [
+  [1825.2, 206.7],
+  [1858.1, 132.6],
+  [1904.6, 29.4],
+]
 /** Timber rail at knee height on the park side of a street: metres from the corner, and to the right. */
 export const kneeRails: { line: Vec2[]; spans: Vec2[]; r: number }[] = [
   { line: eastStreet, spans: [[9.5, 103.5], [108.5, 152.5]], r: -3.75 }, // prettier-ignore
@@ -221,7 +231,7 @@ const around = ([u, v]: Vec2, r: number, name: string, high: number): [string, Q
   [0, Math.PI / 4].map((turn, i) => [name + '-' + i, box([u, v, turn], 1.85 * r, 0.77 * r * 2, 0, 0), high])
 
 export default {
-  bounds: [1835, 1, 1966, 231],
+  bounds: [1827, 1, 1966, 231],
   // Asphalt between the two play areas only.
   ways: ['w1365335678'],
   trees: saplings.map(([u, v, high, crown, genus]) => {
