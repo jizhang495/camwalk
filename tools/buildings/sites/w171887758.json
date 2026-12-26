@@ -19,11 +19,16 @@
       "name": "Side to Auckland Road",
       "source": "https://www.geograph.org.uk/photo/5998696",
       "windows": "Teal bay and brick gable, 22 November 2018."
+    },
+    {
+      "name": "Gables to the east",
+      "source": "https://www.geograph.org.uk/photo/5455384",
+      "windows": "Three brick gables, each with one teal bay under a small gable, and landings with teal boards beside the main range, 9 July 2017."
     }
   ],
   "issues": [
     "Roof lines, eaves, bays and stacks follow the Environment Agency 1 m height survey of 11 December 2019.",
-    "The stairs on the south side, the east side, the south end of the east wing and the planting away from the photograph are estimates.",
+    "The stairs on the south side, the ground floor of the east side, the south end of the east wing and the planting away from the photograph are estimates.",
     "The survey shows the south end narrower than the map, and the model follows the survey."
   ],
   "lastVerified": "2026-12-26"

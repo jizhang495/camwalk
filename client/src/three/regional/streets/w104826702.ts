@@ -53,7 +53,7 @@ export default {
                 heads: [2.55, 5.55],
                 tall: [1.9, 1.75],
                 lower: [[0.66, 2, 3]],
-                upperWindows: [[0.2, 0.75, 1], [0.66, 2, 3]], // prettier-ignore
+                upperWindows: [[0.12, 0.75, 1], [0.66, 2, 3]], // prettier-ignore
                 paint: '#26303c',
                 stack: 'both',
                 stackIn: 0.4,

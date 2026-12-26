@@ -7,6 +7,7 @@ import {
   block,
   coat,
   dim,
+  ground,
   on,
   panel,
   roof,
@@ -69,7 +70,7 @@ export function bethShalom(k: Kit) {
       { x: 2.3, w: 1.3, low: 0.85, top: 2.2, split: 0.62 },
     ])
     // The boarded floor over the entrance.
-    const tints = ['#8f8a83', '#99948c', '#878079', '#a09b93', '#8b8680', '#948d84']
+    const tints = ['#a19a90', '#aca598', '#978f85', '#b3aca0', '#9c958b', '#a69e92']
     const pane = { x: to - from - 0.95, w: 1.66, low: 3.45, top: 5.5 }
     const planks = (w: number, hole?: Opening) => {
       const n = Math.round((top - high) / 0.14),
@@ -127,8 +128,10 @@ export function bethShalom(k: Kit) {
       on(k, a, b, (w) => {
         for (let i = 0; i < 5; i++) framed(k, { x: ((i + 0.5) * w) / 5, w: w / 5 - 0.1, low: 9, top: 9.75 }, 0.01, '#5b6062') // prettier-ignore
       })
-    k.box((l0 + l1) / 2, up + 0.05, -(lv0 + lv1) / 2, l1 - l0 + 0.3, 0.1, lv1 - lv0 + 0.3, '#8a8f91')
-    // Hoops and posts of steel on the forecourt.
+    k.box((l0 + l1) / 2, up + 0.062, -(lv0 + lv1) / 2, l1 - l0 + 0.3, 0.1, lv1 - lv0 + 0.3, '#8a8f91')
+    // Dark slabs from the entrance to the pavement, with hoops and posts of steel.
+    ground(k, [[0.02, -4.3], [8.84, -4.3], [8.84, 0], [0.02, 0]], 'flags:#a8a39b', 0.012) // prettier-ignore
+    ground(k, [[from, 0], [8.64, 0], [8.64, deep], [from, deep]], 'flags:#a8a39b', 0.012) // prettier-ignore
     for (const [u, v] of plan.stands)
       standing(k, u, v, () => {
         for (const s of both) k.cyl(s * 0.33, 0.36, 0, 0.026, 0.026, 0.76, steel, 8)
@@ -143,9 +146,9 @@ export function bethShalom(k: Kit) {
 // Seen: http://www.cambridge2000.com/cambridge2000/html/2010/P73043214e.html (30 July 2010), wall,
 // gates, slats and grass on the roof, and https://www.geograph.org.uk/photo/5455386 (9 July 2017).
 // Measured: height in the Environment Agency 1 m survey of 11 December 2019.
-// Estimates: the sides away from the road and how far the wall runs on to the south.
+// Estimates: the sides away from the road and the return of the wall to the south.
 const aged = coat('gault:#a99a77'),
-  sooty = coat('gault:#6b6452'),
+  sooty = coat('gault:#847a61'),
   fresh = coat('gault:#cbb892')
 export function hairyHouse(k: Kit) {
   sited(k, plan.hairy, () => {
@@ -173,14 +176,14 @@ export function hairyHouse(k: Kit) {
     on(k, [w, 0], [w, d], (l) => slats(l, [{ x: 0.75, w: 1.5, low: 2.5, top: 4.66 }, { x: 5, w: 1, low: 3.2, top: 4.6 }])) // prettier-ignore
     on(k, [w, d], [0, d], (l) => slats(l, [{ x: 2, w: 2.2, low: 0.05, top: 2.2, split: 0.5 }, { x: 5, w: 1.4, low: 3.2, top: 4.6 }])) // prettier-ignore
     on(k, [0, d], [0, 0], (l) => slats(l, [{ x: 3, w: 1, low: 3.2, top: 4.6 }]))
-    k.box(w / 2, top + 0.02, -d / 2, w + 0.1, 0.08, d + 0.1, '#2b2523')
-    k.box(w / 2, top + 0.075, -d / 2, w - 0.3, 0.05, d - 0.3, 'grass:#7c8152')
+    k.box(w / 2, top + 0.03, -d / 2, w + 0.16, 0.08, d + 0.16, '#2b2523')
+    k.box(w / 2, top + 0.085, -d / 2, w - 0.3, 0.05, d - 0.3, 'grass:#7c8152')
     for (let i = 0; i < 34; i++) {
       const [a, b] = [(i * 0.618 + 0.2) % 1, (i * 0.7549 + 0.1) % 1]
       clump(k, [0.4 + a * (w - 0.8), top + 0.08, -(0.35 + b * (d - 0.7))], 0.32 + 0.3 * ((i * 0.57) % 1), 0.45, i % 3 ? '#a59a63' : '#87904f', { seed: i, cards: 6 }) // prettier-ignore
     }
     // Garden wall: old bricks to the left, new ones round the gates.
-    const { v, from, gate, to, high, thick } = plan.yard
+    const { v, from, gate, to, high, thick, back: yardBack } = plan.yard
     const [a, b] = [v - thick / 2, v + thick / 2],
       joint = gate[0] - 0.42,
       lintel = 2.18
@@ -190,6 +193,9 @@ export function hairyHouse(k: Kit) {
       panel(k, 0.02, l - 0.01, 1.25, high - 0.12, 0.006, sooty)
       panel(k, 0.02, l * 0.45, 0.7, 1.25, 0.006, { ...sooty, gain: sooty.gain * 1.25 })
     })
+    block(k, [from, from + thick], [b, yardBack], [-0.4, high], aged)
+    block(k, [from + thick, 0], [yardBack - thick, yardBack], [-0.4, high], aged)
+    k.box(from + thick / 2, high + 0.05, -(b + yardBack) / 2, thick + 0.02, 0.1, yardBack - b, '#b3a27e')
     block(k, [joint, gate[0]], [a, b], [-0.4, high], fresh)
     block(k, [gate[1], to], [a, b], [-0.4, high], fresh)
     block(k, gate, [a, b], [lintel, high], fresh)
@@ -199,7 +205,7 @@ export function hairyHouse(k: Kit) {
       const each = l / 3
       for (let i = 0; i < 3; i++) {
         const x = (i + 0.5) * each
-        sheet(k, x - each / 2, x + each / 2, -0.05, lintel, -0.12, '#7c8284')
+        sheet(k, x - each / 2, x + each / 2, -0.05, lintel, -0.11, '#7c8284')
         for (const s of both) k.box(x + s * (each / 2 - 0.035), lintel / 2, -0.09, 0.065, lintel, 0.06, '#868d90')
         for (const y of [0.06, lintel - 0.05]) k.box(x, y, -0.092, each, 0.1, 0.056, '#868d90')
         // Open mesh, drawn as rows of dark gaps.
@@ -207,7 +213,7 @@ export function hairyHouse(k: Kit) {
           for (let n = 0; n < 7; n++) {
             const g = x + ((n + (m % 2 ? 0.75 : 0.25)) / 7 - 0.5) * (each - 0.16),
               y = 0.16 + (m * (lintel - 0.3)) / 26
-            k.tri([g - 0.04, y, -0.115], [g + 0.04, y, -0.115], [g, y + 0.055, -0.115], '#33393b')
+            k.tri([g - 0.04, y, -0.1], [g + 0.04, y, -0.1], [g, y + 0.055, -0.1], '#33393b')
           }
       }
     })

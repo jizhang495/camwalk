@@ -206,7 +206,7 @@ export function commonFlats(k: Kit) {
       slope(k, [[-0.25, 7.75, 0.12], [3.5, 7.75, 0.12], [3.5, 6.37, 1.5], [-0.25, 6.37, 1.5]], slates) // prettier-ignore
       between(k, [0, 3.5], -1.17, split, -1.5, { at: [1.85], w: 1.5, open: [1.8, 1.7], base: -0.9 })
       hood(k, [0.3, 3.48], -1.17, 2.35, 1.1)
-      twinBay(k, [3.5, 9.65], -4.12, [-1.17, 0], N, { base: -0.9 })
+      twinBay(k, [3.5, 9.65], -4.12, [0, 0], N, { base: -0.9 })
       between(k, [9.65, 16.1], 0, N, -0.12, { at: [1.7, 4.8], open: [3.1, 5], base: -0.9 })
       hood(k, [9.67, 16.08], 0, 2.6)
       half(k, 16.1, 4.4, -3.02, N, -0.9)
@@ -258,8 +258,8 @@ export function townHouse(k: Kit, index: number, level: number) {
         const [x, z] = [garage.x, -0.12]
         sheet(k, x - 1.15, x + 1.15, 0.01, 2.1, z, '#3e2c24')
         for (let i = 0; i < 15; i++) k.box(x - 0.98 + i * 0.14, 1, z + 0.012, 0.1, 1.94, 0.03, '#4a352b')
-        for (const s of [-1, 1]) k.box(x + s * 1.1, 1.05, z + 0.05, 0.1, 2.1, 0.12, white)
-        k.box(x, 2.05, z + 0.05, 2.1, 0.1, 0.12, white)
+        for (const s of [-1, 1]) k.box(x + s * 1.09, 1.05, z + 0.05, 0.1, 2.09, 0.12, white)
+        k.box(x, 2.045, z + 0.05, 2.08, 0.1, 0.12, white)
         k.box(x, 0.92, z + 0.04, 0.12, 0.06, 0.04, '#b9b4a8')
         // White door at the back of its porch.
         const p = porch.x

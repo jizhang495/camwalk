@@ -23,7 +23,7 @@ import { soldiers } from './modernParts'
 // u along it, v into the house, and a roof which climbs at 45 degrees from `plane` over v = 0.
 export const buff = coat('gault:#d2ab68'),
   orange = coat('brick:#c4552f'),
-  slates = coat('slate:#70757b')
+  slates = coat('slate:#5c5f63')
 export const stone = '#d0c9b8',
   brown = '#33211d',
   pipe = '#2c2422',
@@ -127,7 +127,7 @@ export function gableTop(k: Kit, w: number, { eaves, peak }: Pick<Levels, 'eaves
   const run = Math.hypot(w / 2, peak - eaves),
     turn = Math.atan2(peak - eaves, w / 2)
   for (const s of both)
-    k.box(x + (s * w) / 4, (eaves + peak) / 2 + 0.03, 0.05, run + 0.16, 0.07, 0.24, dim('#70757b', 0.8), 0, 0, -s * turn) // prettier-ignore
+    k.box(x + (s * w) / 4, (eaves + peak) / 2 + 0.03, 0.05, run + 0.16, 0.07, 0.24, dim('#5c5f63', 0.8), 0, 0, -s * turn) // prettier-ignore
 }
 /** Orange corner of a bay on its stone corbel. */
 function corner(k: Kit, x: number, w: number, eaves: number, drop: number) {
@@ -167,7 +167,7 @@ export function saddle(
     )
     if (gutter[s]) k.box(edge, y - 0.01, -(v0 + back(y)) / 2, 0.1, 0.1, back(y) - v0, tint)
   }
-  k.box(mid, peak + 0.06, -(v0 + back(peak)) / 2, 0.2, 0.06, back(peak) - v0, dim('#70757b', 0.75))
+  k.box(mid, peak + 0.06, -(v0 + back(peak)) / 2, 0.2, 0.06, back(peak) - v0, dim('#5c5f63', 0.75))
 }
 
 const floor = (L: Levels, i: number, high: number) => ({ low: L.heads[i] - high, top: L.heads[i] })

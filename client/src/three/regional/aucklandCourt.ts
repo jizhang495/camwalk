@@ -31,11 +31,12 @@ import { court as tree, tree as plant } from './sidgwickPlanting'
 // https://www.geograph.org.uk/photo/6581029 (26 August 2020), the court with two gables, the steel
 // ball in its ring of pebbles, the seat and the decks over the way through.
 // https://www.geograph.org.uk/photo/5998696 (22 November 2018), the side to Auckland Road.
+// https://www.geograph.org.uk/photo/5455384 (9 July 2017), the gables and bays to the east.
 // Measured: ridges, eaves, hips and the narrower south end in the Environment Agency 1 m survey of
-// 11 December 2019. Estimates: the stairs on the south side, the east side, the south end and
-// the planting away from that photograph.
+// 11 December 2019. Estimates: the stairs on the south side, the ground floor of the east side, the
+// south end and the planting away from that photograph.
 const brick = coat('gault:#c3a366'),
-  slates = coat('slate:#77716a'),
+  slates = coat('slate:#6f675f'),
   teal = '#3f8296',
   cream = '#ece5cd',
   band = '#ddd2b4',
@@ -103,14 +104,15 @@ const upper: Vec2[] = [
   [5.75, 7.15],
 ]
 /** Bay on brackets, `out` before the wall and from x to x + w. */
-function bay(k: Kit, x: number, w: number, out: number, cols = 2) {
-  const [low, top] = [2.35, 7.45]
+function bay(k: Kit, x: number, w: number, out: number, up = 0, cols = 2) {
+  const [low, top] = [2.35 + up, 7.45 + up]
+  const floors = upper.map(([a, b]): Vec2 => [a + up, b + up])
   k.box(x + w / 2, (low + top) / 2, out / 2 - 0.02, w, top - low, out, cream)
-  k.at(x, 0, out - 0.015, 0, () => glazing(k, w, low, top, upper, cols))
+  k.at(x, 0, out - 0.015, 0, () => glazing(k, w, low, top, floors, cols))
   for (const s of [0, w]) {
     const z = out / 2
-    for (const [a, b] of upper) k.box(x + s, (a + b) / 2, z - 0.02, 0.03, b - a, out - 0.14, glass)
-    for (const y of [low + 0.06, 5.15, top - 0.06]) k.box(x + s, y, z, 0.05, 0.12, out, teal)
+    for (const [a, b] of floors) k.box(x + s, (a + b) / 2, z - 0.02, 0.03, b - a, out - 0.14, glass)
+    for (const y of [low + 0.06, 5.15 + up, top - 0.06]) k.box(x + s, y, z, 0.05, 0.12, out, teal)
     k.rod(x + (s ? w - 0.12 : 0.12), low - 0.45, 0.02, x + (s ? w - 0.12 : 0.12), low, out - 0.06, 0.045, teal, 6)
   }
 }
@@ -129,7 +131,7 @@ function cornerBay(k: Kit, corner: number, right: boolean) {
     k.rod(u, low - 0.5, -v, s, low, -t, 0.05, teal, 6)
 }
 /** Boarded gable over a bay, in the frame of its wall, with its roof back to the slope behind. */
-function gablet(k: Kit, x: number, half: number, out: number, foot: number, top: number, plane: number, pitch: number) { // prettier-ignore
+function gablet(k: Kit, x: number, half: number, out: number, foot: number, top: number, plane?: number, pitch = 1) { // prettier-ignore
   k.tri([x - half, foot, out], [x + half, foot, out], [x, top, out], cream)
   const n = Math.round((2 * half) / 0.6)
   for (let i = 1; i < n; i++) {
@@ -140,7 +142,8 @@ function gablet(k: Kit, x: number, half: number, out: number, foot: number, top:
   k.box(x, foot + 0.05, out + 0.03, 2 * half, 0.14, 0.09, teal)
   const run = Math.hypot(half, top - foot),
     turn = Math.atan2(top - foot, half),
-    back = (y: number) => -Math.max(0.02 - out, (y - plane) / pitch)
+    // On a gable its roof ends at the wall.
+    back = (y: number) => (plane === undefined ? 0 : -Math.max(0.02 - out, (y - plane) / pitch))
   for (const s of [-1, 1]) {
     k.box(x + (s * half) / 2, (foot + top) / 2 + 0.02, out + 0.14, run + 0.35, 0.24, 0.05, teal, 0, 0, -s * turn)
     const reach = half + 0.25,
@@ -181,8 +184,7 @@ export function aucklandCourt(k: Kit) {
     // Front to the common: corner bays, and two bays under one gable in the middle.
     side(k, [0, 0], [w, 0], e, [
       ...[6.3, 9.85, 17.55, 21.1].flatMap((x) => tall(x)),
-      ...[1.2, 4, 12.35, 15.1, 23.5, 26.2].flatMap((x) => tall(x, [heads[0]])),
-      ...[3.9, 23.6].flatMap((x) => small(x, heads.slice(1))),
+      ...[1.3, 12.35, 15.1, 26.1].flatMap((x) => tall(x, [heads[0]])),
       { x: 13.7, w: 0.95, low: -0.3, top: 1.85 },
     ], { base: -1.1, more: () => {
       bay(k, 11.3, 2.05, 0.4)
@@ -214,6 +216,8 @@ export function aucklandCourt(k: Kit) {
     side(k, [7.02, 17.6], [4.38, 17.6], e, small(1.3))
     // East wing: two gables, the way through under its decks, and the lower south end.
     const up = { bands: [...courses(high), 7.87], base: -0.5 },
+      // The gables to the east carry one bay each, off their middle.
+      bayed = (x: number, top: number) => ({ ...up, more: () => { bay(k, x - 1, 2, 0.4, 0.55); gablet(k, x, 1.25, 0.42, 8, top) } }), // prettier-ignore
       row = { bands: courses(high), base: -0.5 }
     side(k, [4.38, 17.6], [4.38, 24.6], gable(7, 8.25, 10.05), [...tall(1.6, high), ...small(5.1, high)], up) // prettier-ignore
     side(k, [4.38, 24.6], [3.2, 24.6], 8.25, [], row)
@@ -221,15 +225,23 @@ export function aucklandCourt(k: Kit) {
     side(k, [3.2, 25.9], [4.38, 25.9], 8.25, [], row)
     side(k, [4.38, 25.9], [4.38, 32.6], gable(6.7, 8.25, 10), [...tall(1.5, high), ...small(4.95, high)], up) // prettier-ignore
     side(k, [4.38, 32.6], [-4.77, 32.6], 8.25, [{ x: 4.6, w: 0.95, low: 0.95, top: 2.9 }, ...small(6.6, high.slice(1)), ...small(2.4, high.slice(1))], row) // prettier-ignore
-    side(k, [-4.77, 32.6], [-4.77, 25.9], gable(6.7, 8.25, 10), [...tall(1.7, high), ...tall(5, high)], up) // prettier-ignore
+    side(k, [-4.77, 32.6], [-4.77, 25.9], gable(6.7, 8.25, 10), [...small(1.5, high), ...tall(4.9, [high[0]])], bayed(4.9, 9.15)) // prettier-ignore
     side(k, [-4.77, 25.9], [-3.3, 25.9], 8.25, [], row)
     side(k, [-3.3, 25.9], [-3.3, 24.6], 8.6, small(0.65, high), row)
     side(k, [-3.3, 24.6], [-4.77, 24.6], 8.25, [], row)
-    side(k, [-4.77, 24.6], [-4.77, 17.78], gable(6.82, 8.25, 10.05), [...tall(1.7, high), ...tall(5.1, high)], up) // prettier-ignore
+    side(k, [-4.77, 24.6], [-4.77, 17.78], gable(6.82, 8.25, 10.05), [...tall(5.2, high), ...tall(1.6, [high[0]])], bayed(1.6, 9.15)) // prettier-ignore
     side(k, [-4.77, 17.78], [-2, 17.78], e, [])
-    side(k, [-2, 17.78], [-2, 10.15], gable(7.63, e, 9.5), [...tall(2), ...tall(5.6)])
-    side(k, [-2, 10.15], [0, 10.15], e, [])
-    side(k, [0, 10.15], [0, 0], e, [...tall(2.4), ...tall(5.6), ...tall(8.9, [heads[0]])])
+    side(k, [-2, 17.78], [-2, 10.15], gable(7.63, e, 9.5), [...small(1.9), ...tall(5.6, [heads[0]])], { more: () => { bay(k, 4.6, 2, 0.4); gablet(k, 5.6, 1.25, 0.42, 7.45, 8.65) } }) // prettier-ignore
+    // Landings with teal boards in the corner beside the main range.
+    side(k, [-2, 10.15], [0, 10.15], e, [], { more: () => { // prettier-ignore
+      for (const y of [2.6, 5.3]) {
+        sheet(k, 0.1, 1.95, y, y + 2.1, 0.015, '#2f3436')
+        k.box(1, y + 0.08, 0.16, 1.98, 0.2, 0.32, '#b8b2a4')
+        k.box(1, y + 0.68, 0.33, 1.98, 1, 0.05, teal)
+        k.box(1, y + 1.2, 0.33, 1.98, 0.07, 0.1, dim(teal, 0.85))
+      }
+    } })
+    side(k, [0, 10.15], [0, 0], e, [...tall(5.1), ...tall(8.9, [heads[0]])])
     // Roofs.
     pitched(k, [[-0.45, -0.45], [w + 0.45, -0.45], [w + 0.45, 10.4], [-0.45, 10.4]], planes.map(([a, b, c]): Plane => [a, b, c + lift]), slates) // prettier-ignore
     const long = (a: number, b: number, v: number) => {
@@ -295,11 +307,8 @@ function southEnd(k: Kit) {
 }
 
 function garden(k: Kit) {
-  const slab = '#bcae94'
+  const slab = 'flags:#d8c8a6'
   ground(k, [[4.6, 24.95], [18.2, 24.95], [18.2, 34], [4.6, 34]], slab, 0.012) // prettier-ignore
-  // Joints of the slabs, wide apart so that they read without a pattern at a distance.
-  for (let i = 1; i < 11; i++) ground(k, [[4.6, 24.95 + i * 0.9], [18.2, 24.95 + i * 0.9], [18.2, 24.97 + i * 0.9], [4.6, 24.97 + i * 0.9]], '#9d9079', 0.018) // prettier-ignore
-  for (let i = 1; i < 15; i++) ground(k, [[4.6 + i * 0.9, 24.95], [4.62 + i * 0.9, 24.95], [4.62 + i * 0.9, 34], [4.6 + i * 0.9, 34]], '#9d9079', 0.018) // prettier-ignore
   const [bu, bv] = plan.ball
   terrainAt(k, bu, bv, () => {
     k.cyl(0, 0.03, 0, 0.84, 0.84, 0.05, '#8d8b86', 20)

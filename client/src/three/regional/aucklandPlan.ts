@@ -150,7 +150,7 @@ export const under = { u: 5.2, v: 2.6, high: 2.55, posts: [8.6, 14.8, 21.3] }
 const underRing = quad(courtSouth, [[0, 0], [8.07, 0], [8.07, 21.57], [under.u, 21.57], [under.u, under.v], [0, under.v]]) as Vec2[] // prettier-ignore
 
 /** Garden wall and gates before the Hairy House. */
-export const yard = { v: -1.25, from: -2.6, gate: [3.75, 6.35] as Vec2, to: 7.05, high: 2.75, thick: 0.34 }
+export const yard = { v: -1.25, from: -1.6, back: 1.2, gate: [3.75, 6.35] as Vec2, to: 7.05, high: 2.75, thick: 0.34 }
 
 /** Glass, boards and brick of the synagogue stand back under its upper floor. */
 export const porch = { from: 3.4, to: 8.86, deep: 1.5, high: 2.75 }
@@ -158,7 +158,9 @@ const shalomRing = quad(shalom, [
   [0, 0],
   [porch.from, 0],
   [porch.from, porch.deep],
-  [8.86, porch.deep],
+  [8.66, porch.deep],
+  [8.66, 0],
+  [8.86, 0],
   [8.72, 20.9],
   [4.4, 20.85],
   [4.4, 17.15],
@@ -192,7 +194,7 @@ export const aucklandSolids: Solid[] = [
   solidBox('auckland-seat', post(court), ...seat, 0.6, 1.8, 0.85),
   solidPost('auckland-tree', on(court, ...maple), 0.3, 3),
   ...shrubs.flatMap(([u, v, w, h], i) => solidShrub('auckland-shrub' + i, on(court, u, v), w, h)),
-  ...solidLine('hairy-wall', [on(hairy, yard.from, yard.v), on(hairy, yard.to, yard.v)], yard.thick, yard.high), // prettier-ignore
+  ...solidLine('hairy-wall', [[0, yard.back], [yard.from, yard.back], [yard.from, yard.v], [yard.to, yard.v]].map(([u, v]) => on(hairy, u, v)), yard.thick, yard.high), // prettier-ignore
   ...stands.map(([u, v], i) => solidBox('shalom-stand' + i, post(shalom), u, v, 0.75, 0.08, 0.8)),
   ...bollards.map(([u, v], i) => solidPost('shalom-post' + i, on(shalom, u, v), 0.12, 1)),
 ]

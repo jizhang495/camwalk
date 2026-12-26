@@ -40,7 +40,7 @@ function light(k: Kit, { x, w, low, top, vent, panel }: Opening, z = -0.09) {
   const h = top - low,
     y = (low + top) / 2,
     t = 0.055
-  sheet(k, x - w / 2, x + w / 2, low, top, z, panel ? '#41464a' : glass)
+  sheet(k, x - w / 2, x + w / 2, low, top, z, panel ? '#5b6166' : glass)
   for (const s of [-1, 1]) {
     k.box(x + s * (w / 2 - t / 2), y, z + 0.035, t, h, 0.07, metal)
     k.box(x, y + s * (h / 2 - t / 2), z + 0.033, w - 2 * t, t, 0.066, metal)
@@ -60,7 +60,7 @@ function part(k: Kit, a: Vec2, b: Vec2, base: number, tops: number | Vec2[], kin
     more: (w) => {
       for (const o of openings) {
         light(k, o)
-        if (kind === 'brick') soldiers(k, o.x, o.top, o.w + 0.1, brick)
+        if (kind === 'brick' && !o.panel) soldiers(k, o.x, o.top, o.w + 0.1, brick)
       }
       const line: Vec2[] = typeof tops === 'number' ? [[0, tops], [w, tops]] : tops // prettier-ignore
       const height = (x: number) => {
@@ -94,7 +94,7 @@ function part(k: Kit, a: Vec2, b: Vec2, base: number, tops: number | Vec2[], kin
 /** Tall dark metal frame on the wall with one wide window on each of two floors. */
 function framed(k: Kit, x: number, w: number, [low, top]: Vec2, floors: Vec2[], out = 0.42) {
   const mid = x + w / 2
-  k.box(mid, (low + top) / 2, out / 2 - 0.02, w, top - low, out - 0.04, '#3b4044')
+  k.box(mid, (low + top) / 2, out / 2 - 0.035, w, top - low, out - 0.01, '#3b4044')
   // The front is a frame round the glass.
   const z = out - 0.04
   const stops = [low, ...floors.flat(), top]
@@ -125,6 +125,8 @@ function gate(k: Kit, x0: number, x1: number, low: number, top: number) {
   for (const y of [low + 0.08, (low + top) / 2, top - 0.05]) k.box((x0 + x1) / 2, y, -0.12, x1 - x0, 0.05, 0.035, '#1f2122') // prettier-ignore
   sheet(k, x0, x1, low - 0.3, top + 0.1, -1.4, '#26282a')
   k.box((x0 + x1) / 2, top + 0.06, -0.7, x1 - x0, 0.04, 1.4, '#6f706e')
+  k.box((x0 + x1) / 2, top + 0.13, -0.05, x1 - x0, 0.18, 0.08, '#6f706e')
+  for (const x of [x0 + 0.03, x1 - 0.03]) k.box(x, (low + top) / 2 - 0.1, -0.76, 0.05, top - low + 0.3, 1.3, '#4a4b4b') // prettier-ignore
 }
 const pipe = (k: Kit, x: number, top: number, z = 0.08) => k.cyl(x, top / 2 - 0.2, z, 0.05, 0.05, top + 0.4, '#8b9194', 8) // prettier-ignore
 
@@ -212,7 +214,7 @@ export function courtSouth(k: Kit) {
     part(k, [0, from], [0, 0], base, high, 'brick')
     part(k, [inner, from], [0, from], base, high, 'brick')
     part(k, [inner, d], [inner, from], base, high, 'brick', [{ x: 9, w: 1, low: 0, top: 2.1, panel: true }])
-    k.box(inner / 2, high + 0.02, -(from + d) / 2, inner, 0.05, d - from, '#b7b6b0')
+    k.box(inner / 2, high + 0.02, -(from + d) / 2, inner - 0.04, 0.05, d - from - 0.04, '#b7b6b0')
     for (const v of posts) k.box(0.2, high / 2 - 0.3, -v, 0.34, high + 0.6, 0.34, '#d9d9d3')
     for (const v of [6, 11.7, 17.5]) k.box(2.6, high - 0.03, -v, 0.3, 0.05, 1.2, 'light:#f1efe2')
     ground(k, [[0.05, from], [inner, from], [inner, d], [0.05, d]], '#8d8a84', 0.012) // prettier-ignore
