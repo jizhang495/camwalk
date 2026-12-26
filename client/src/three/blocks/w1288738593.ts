@@ -34,7 +34,7 @@ const render = 'matte:#e4dcd0',
 const model: BuildingDetail = {
   id: 'w1288738593',
   name: '14 and 15 St John’s Street',
-  view: [49.8, -473.2, 57.4, -467.1, 4.6],
+  view: [52.4, -473.6, 57.4, -467.1, 4.6],
   wall: render,
   roof: 'slate:#b89c86',
   eaves: 9.2,

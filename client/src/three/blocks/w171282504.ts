@@ -1,4 +1,15 @@
-import { buffPot, door, eavesGutter, house, iron, pierced, redPot, sash, scanOf, stack } from '../regional/johnStreetParts'
+import {
+  buffPot,
+  door,
+  eavesGutter,
+  house,
+  iron,
+  pierced,
+  redPot,
+  sash,
+  scanOf,
+  stack,
+} from '../regional/johnStreetParts'
 import { leanTo, rearSash } from '../regional/johnStreetRow'
 import { axes } from '../regional/quaysidePlan'
 import { downpipe } from '../regional/quaysideParts'
@@ -15,7 +26,7 @@ const eaves = 6.5,
 const model: BuildingDetail = {
   id: 'w171282504',
   name: '17 John Street',
-  view: [1006.2, -83.8, 1004.6, -76, 3.8],
+  view: [1007.1, -82.5, 1004.6, -76, 3.8],
   wall: scanOf(brick),
   roof: scanOf(slate),
   eaves,
@@ -40,7 +51,10 @@ const model: BuildingDetail = {
         eavesGutter(k, [-0.02, wide + 0.02], eaves)
       } else pierced(k, ring, brick, [])
     })
-    leanTo(k, site, f, [0.05, w - 0.05], [deep, 10.08], [3.5, 2.5], brick, [rearSash(1.9, 0.9, 1.5, 1.3), rearSash(4.9, 0.3, 1, 2)])
+    leanTo(k, site, f, [0.05, w - 0.05], [deep, 10.08], [3.5, 2.5], brick, [
+      rearSash(1.9, 0.9, 1.5, 1.3),
+      rearSash(4.9, 0.3, 1, 2),
+    ])
     stack(k, f, [0.44, deep / 2], [7.8, 10.1], [0.76, 1.3], 'gault:#94886c', [redPot, buffPot, redPot], 3)
     return true
   },
