@@ -166,8 +166,11 @@ function* paint(k: Kit) {
             5
           )
         }
-      for (const s of [-1, 1])
-        k.box(s * (w / 2 - 0.17), (spring + 1.1) / 2 + 0.55, 0, 0.022, spring - 1.1, 0.022, iron)
+      // Inner legs, tied to the gate posts at the rails.
+      for (const s of [-1, 1]) {
+        k.box(s * (w / 2 - 0.17), (spring + 1.18) / 2, 0, 0.022, spring - 1.18, 0.022, iron)
+        for (const y of [1.18, gate.high - 0.14]) k.box(s * (w / 2 - 0.085), y, 0, 0.18, 0.03, 0.02, iron)
+      }
       for (let i = 1; i < n; i++) {
         const t = (Math.PI * i) / n,
           r = w / 2 - 0.085,
