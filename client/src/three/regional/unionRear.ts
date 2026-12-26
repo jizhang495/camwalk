@@ -64,8 +64,8 @@ const H = (u: number, d: number, y: number): Point => up(place(hall, u, d), y),
 
 export function roofs(k: Kit) {
   // The long range, a second one behind it and the two gables.
-  roof(k, [H(-4, -0.55, 9.26), H(9.5, -0.55, 9.26), H(9.5, 2.7, 14.3), H(-4, 2.7, 14.3)])
-  roof(k, [H(9.5, 5.6, 11.2), H(-3.2, 5.6, 11.2), H(-3.2, 2.7, 14.3), H(9.5, 2.7, 14.3)])
+  roof(k, [H(-4, -0.55, 9.26), H(14.2, -0.55, 9.26), H(14.2, 2.7, 14.3), H(-4, 2.7, 14.3)])
+  roof(k, [H(14.2, 5.6, 11.2), H(-3.2, 5.6, 11.2), H(-3.2, 2.7, 14.3), H(14.2, 2.7, 14.3)])
   roof(k, [H(4.6, 5.6, 11.2), H(14, 5.6, 11.2), H(14, 9, 14.9), H(4.6, 9, 14.9)])
   roof(k, [H(14, 12.4, 11.2), H(4.6, 12.4, 11.2), H(4.6, 9, 14.9), H(14, 9, 14.9)])
   const ridge = (u: number, half: number, eave: number, top: number, from: number, to: number) => {
