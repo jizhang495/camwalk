@@ -112,6 +112,7 @@ const flatsEdges: Solid[] = [
   ),
   ...portCars.map(({ x, z }, i) => solidBox('castle-row-car-' + i, at, x, z, 1.72, 4.1, 1.4)),
   ...deckPosts.map((x, i) => solidPost('castle-row-post-' + i, at(x, deck.out + 0.06), 0.14, 2.6, yawOf(...flatsFront))),
+  solidBox('castle-row-bay', at, 13.98, 0.2, 1.4, 0.4, 2.2),
   solidBox('castle-row-bed', at, (flatsBed.l + flatsBed.r) / 2, flatsBed.out / 2, flatsBed.r - flatsBed.l, flatsBed.out, 1.1), // prettier-ignore
 ]
 

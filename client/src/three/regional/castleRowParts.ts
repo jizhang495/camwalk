@@ -195,3 +195,21 @@ export function flatRoof(k: Kit, ring: Vec2[], y: number, cap: string, felt = '#
     )
   })
 }
+
+/** Outline moved OUT to the line of the gutters. The ring runs with the site ring. */
+export function eavesRing(ring: Vec2[], out: number): Vec2[] {
+  const n = ring.length
+  return ring.map((p, i) => {
+    const o = ring[(i + n - 1) % n],
+      q = ring[(i + 1) % n]
+    const unit = (a: Vec2, b: Vec2): Vec2 => {
+      const d = Math.hypot(b[0] - a[0], b[1] - a[1])
+      return [-(b[1] - a[1]) / d, (b[0] - a[0]) / d]
+    }
+    const [a, b] = unit(o, p),
+      [c, d] = unit(p, q),
+      det = a * d - b * c
+    if (Math.abs(det) < 0.05) return [p[0] + a * out, p[1] + b * out]
+    return [p[0] + (out * (d - b)) / det, p[1] + (out * (a - c)) / det]
+  })
+}
