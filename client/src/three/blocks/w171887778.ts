@@ -98,7 +98,7 @@ function crest(k: Kit, x: number, w: number, high = 0.26) {
   k.box(x, level.top + high + 0.12, -0.15, w + 0.06, 0.13, 0.42, 'brick:#6b5750')
 }
 const plinth = (k: Kit, x: number, w: number) => {
-  k.box(x, 0.24, 0.03, w, 0.84, 0.07, 'paintedStock:#8f2138')
+  k.box(x, 0.24, 0.03, w, 0.84, 0.07, 'paintedStock:#5c1a2e')
   k.box(x, 0.675, 0.02, w, 0.05, 0.07, wine, 0.5)
 }
 
@@ -299,7 +299,7 @@ function rear(k: Kit, s: Site) {
   onEdge(k, [-2.5, -1.12], [0.02, -1.12], (w) => {
     k.box(w / 2, (high - 0.5) / 2, -0.12, w, high + 0.5, 0.24, blackBrick)
     k.box(w / 2, high + 0.04, -0.12, w + 0.06, 0.08, 0.32, dark)
-    k.box(w / 2 + 0.02, 0.24, 0.025, w, 0.84, 0.07, 'paintedStock:#8f2138')
+    k.box(w / 2 + 0.02, 0.24, 0.025, w, 0.84, 0.07, 'paintedStock:#5c1a2e')
     badge(k, w / 2 - 0.1, 1.75, 0.012, 1.45)
   })
   const twin = [opening(0.55, 0.5, 1.35, 2.2, 0.1), opening(1.25, 0.5, 1.35, 2.2, 0.1)]
