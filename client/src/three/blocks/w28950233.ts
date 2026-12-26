@@ -12,7 +12,7 @@ export default {
   id: 'w28950233',
   name: '36″ Telescope Dome',
   partOf: 'w23439371',
-  view: [-1597.195, -1058.022, -1603.46, -1058.454, 2.95],
+  view: [-1597.195, -1058.022, -1601.98, -1055.76, 3.16],
   eaves: 3.09,
   roofRise: 5.26,
   mass(k, site) {
