@@ -289,8 +289,12 @@ test('Poles and lamps stand at the kerb, and their wires hang clear of lorries',
       along = ((at[0] - a[0]) * (b[0] - a[0]) + (at[1] - a[1]) * (b[1] - a[1])) / d,
       foot: Vec2 = [a[0] + ((b[0] - a[0]) * along) / d, a[1] + ((b[1] - a[1]) * along) / d]
     const behind = length(foot, at) - kerbBeside(road, side, before + along)
-    assert.ok(behind > 0.2 && behind < 0.45, way + ' ' + kind + ' at ' + at)
+    // The north pole of Young Street stands behind the wall of the campus, on no pavement. See w3987020.ts.
+    const walled = way === 'w3987020' && kind === 'pole' && side < 0
+    const [near, far] = walled ? [1.4, 1.6] : [0.2, 0.45]
+    assert.ok(behind > near && behind < far, way + ' ' + kind + ' at ' + at)
     assert.ok(!streetClear(...at, 0.05))
+    if (walled) continue
     // The raised footway keeps to the mapped kerb where a place draws the kerb elsewhere, so look there
     // for a drive or a junction. Pearce Close is so short that its kerb is low from end to end.
     const t = (kerb(road) + behind) / length(foot, at)

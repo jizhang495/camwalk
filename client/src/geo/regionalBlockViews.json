@@ -1177,7 +1177,7 @@
   {"id":"w171152273","name":"Guthrie Court","pos":[1002.9,-190.9],"view":[998,-179.8],"pitch":0.2362,"aliases":[],"connected":true},
   {"id":"w171152274","name":"37–41 Paradise Street","pos":[969,-200.5],"view":[973.7,-190.8],"pitch":0.1035,"aliases":["Sarnia"],"connected":true},
   {"id":"w171152275","name":"33–34a Paradise Street","pos":[1012.6,-184.6],"view":[1013.5,-173.1],"pitch":0.1139,"aliases":[],"connected":true},
-  {"id":"w171152276","name":"172 East Road, unit 1","pos":[1127.4,-113.8],"view":[1113.6,-121.9],"pitch":0.144,"aliases":[],"connected":true},
+  {"id":"w171152276","name":"172 East Road, unit 1","pos":[1125,-115.2],"view":[1113.6,-121.9],"pitch":0.1737,"aliases":[],"connected":true},
   {"id":"w171152277","name":"Workshop of 8 City Road, Paradise Street","pos":[952.4,-207.2],"view":[949.7,-201.5],"pitch":0.019,"aliases":[],"connected":true,"partOf":"w171152266"},
   {"id":"w171230686","name":"50–52 Eden Street","pos":[880.6,-231.5],"view":[891.6,-237],"pitch":0.2331,"aliases":[],"connected":true},
   {"id":"w171230689","name":"25 City Road","pos":[866.2,-117.5],"view":[862.1,-120.3],"pitch":0.144,"aliases":[],"connected":true},
