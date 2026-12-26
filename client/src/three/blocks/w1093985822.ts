@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import type { Kit } from '../kit'
+import { terrain, type Kit } from '../kit'
 import { downpipe, ground, onLine, plane, side, type Item } from '../regional/catharineParts'
 import { onEdge, type Site } from '../regional/gwydirParts'
 import { dutch } from '../regional/hollandPlan'
@@ -15,14 +15,14 @@ import type { BuildingDetail } from './types'
 // Heights and the side to Ross Street: elevations and a picture of the finished shell
 // on https://cdcstudio.co.uk/projects/dutchs-corner, scaled by the figure in the drawing.
 // The back is only on the architect's view from above, so its openings are estimates.
-const brick = coat('brick:#93594a'),
+const brick = coat('brick:#8b6352'),
   slate = coat('slate:#474b52'),
   felt = coat('felt:#6d7072'),
   zinc = '#4c5055',
   cream = '#dcd6c6',
   white = '#e6e3d9',
   black = '#232528',
-  day = 'glass:#6f8a85',
+  day = 'glass:#708580',
   dusk = 'glass:#41504f'
 const [W, B, C, D, E, F] = dutch.x,
   [one, two, three, four] = dutch.front,
@@ -72,8 +72,9 @@ function pane(
   [y0, y1]: Vec2,
   { bars = [], rail, foot = 0, head = 0, left = 0, deep = 0.17, glass = day, blind = 0 }: Pane = {}
 ) {
+  // Just inside the brick of the opening, so that the two faces do not meet.
   const f = 0.075,
-    [w, h] = [r - l, y1 - y0],
+    [w, h] = [r - l - 0.01, y1 - y0 - 0.01],
     [x, y] = [(l + r) / 2, (y0 + y1) / 2],
     z = 0.012 - deep / 2
   for (const t of [-1, 1]) {
@@ -126,7 +127,7 @@ const shop = (from: number, to: number, top: number, bars: number[] = []): Item 
       bars,
       head: 0.36,
       deep: 0.2,
-      glass: 'glass:#5d7a72',
+      glass: 'glass:#52655f',
     })
     k.box(o.x, o.low + 0.02, -0.02, o.w, 0.07, 0.3, '#a8a39a')
   },
@@ -652,12 +653,19 @@ function roofs(k: Kit, s: Site) {
 
 function yard(k: Kit, s: Site) {
   if (k.scope === 'building') return
-  const { screen, side: gate } = dutch,
+  const { screen, side: gate, court } = dutch,
     { x, wall, high } = screen
-  // Forecourt beside the first bay, and the car park behind.
-  ground(k, 0.02, 'flags:#aba69c', [W, one], [B, one], [B, two], [W + 1.6, one + 1.4])
-  ground(k, 0.02, 'flags:#aba69c', [C, recess], [D, recess], [D, three], [C, three])
+  // Flags from the stepped fronts to the back of the pavement, and the car park behind.
+  const flags = 'flags:#aba69c'
+  ground(k, 0.02, flags, [W, one], [B, one], [B, 18.3], [1.6, 15.9])
+  ground(k, 0.02, flags, [B, two], [C, two], [C, 16.1], [B, 18.3])
+  ground(k, 0.02, flags, [C, recess], [D, recess], [D, 15.3], [C, 16.1])
+  ground(k, 0.02, flags, [D, three], [E, three], [E, 14.15], [D, 15.3])
+  ground(k, 0.02, flags, [E, four], [F, four], [F, 12.3], [E, 14.15])
   ground(k, 0.014, 'asphalt:#8d8a87', [W, 0], [F, 0], [21.5, -9.9], [W, -9.9])
+  terrain(k, () => {
+    for (let i = 0; i <= 6; i++) k.box(3.4 + i * 2.6, 0.022, court.z - 2.65, 0.09, 0.006, 4.8, 'marking:#dcdad2')
+  })
   ground(k, 0.02, 'flags:#aba69c', [F, gate.z], [gate.to, gate.z], [gate.to, 0], [F, 0])
   // Brick screen on Ross Street, with openings between the bricks.
   const [near, far] = wall,
@@ -682,6 +690,20 @@ function yard(k: Kit, s: Site) {
     })
   )
   k.box(x, top + 0.03, (near + far) / 2, 2 * half + 0.04, 0.07, near - far + 0.04, '#7d4d40')
+  // Wall between the strip behind the house and the parked cars.
+  for (const [from, to] of court.walls) {
+    const low = Math.min(s.grade(from, court.z), s.grade(to, court.z)) - 0.1,
+      high = Math.max(s.grade(from, court.z), s.grade(to, court.z)) + court.high,
+      c: Vec2[] = [
+        [from, court.z + half],
+        [to, court.z + half],
+        [to, court.z - half],
+        [from, court.z - half],
+      ]
+    c.forEach((p, i) => onEdge(k, p, c[(i + 1) % 4], (w) => panel(k, 0, w, low, high, 0, brick)))
+    k.box((from + to) / 2, high + 0.03, court.z, to - from + 0.04, 0.07, 2 * half + 0.04, '#7d4d40')
+  }
+  bars(k, s, [court.walls[0][1], court.z], [court.walls[1][0], court.z], court.high)
   // Gate between the screen and the house.
   bars(k, s, [x, screen.gate[0]], [x, screen.gate[1]], high)
   bars(k, s, [F + 0.02, gate.z], [gate.to, gate.z], 1.95)

@@ -14,9 +14,9 @@ import { coat, dim, face, sheet, type Point } from './homeFinish'
 // they are. All on https://cdcstudio.co.uk/projects/dutchs-corner. The floor
 // below the ground is not modelled: a dark floor closes the light well.
 
-const white = coat('gault:#dcd5c6'),
-  gravel = coat('dash:#a79e88'),
-  sedum = coat('dash:#76754c'),
+const white = coat('painted:#ded8ca'),
+  gravel = coat('dash:#8f8672'),
+  sedum = coat('dash:#5f5c3d'),
   felt = coat('felt:#46484a')
 const cap = '#e2ddd0',
   yellow = '#a9882f',

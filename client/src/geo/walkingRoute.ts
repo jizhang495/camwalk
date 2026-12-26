@@ -937,6 +937,8 @@ const gardenWalks = new Set([
   'w151748339',
   'w152277741',
   'w220401881',
+  // Holland Place, between the court houses and the gardens of Ross Street.
+  'w1119266140',
   // The lane between the gardens on both sides of Suez Road.
   'w653215684',
   // The paths between the porches and the railings of Winstanley Court.

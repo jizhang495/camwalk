@@ -38,6 +38,15 @@ export const dutch = {
   side: { z: 6.4, to: 26.1 },
   /** Brick screen of the car park along Ross Street, with a gate beside the house. */
   screen: { x: 0.28, gate: [-0.05, -1.75] as Vec2, wall: [-1.75, -5.8] as Vec2, high: 1.85 },
+  /** Wall between the strip behind the house and the parked cars, open at a gate. */
+  court: {
+    z: -1.86,
+    walls: [
+      [0.4, 13.2],
+      [14.3, 25.4],
+    ] as Vec2[],
+    high: 1.75,
+  },
 }
 export const dutchFrame = () => {
   const p = outline(dutch.id)
@@ -104,10 +113,13 @@ const rings: [string, Vec2[]][] = [],
   const at = dutchFrame()
   if (at) {
     rings.push([dutch.id, dutchRing().map((p) => at(...p))])
-    const { x, gate, wall, high } = dutch.screen
+    const { x, gate, wall, high } = dutch.screen,
+      { z, walls, high: tall } = dutch.court
     solids.push(
       ...solidLine('dutch-screen', [at(x, wall[0]), at(x, wall[1])], 0.24, high),
-      ...solidLine('dutch-gate', [at(x, gate[0]), at(x, gate[1])], 0.08, high)
+      ...solidLine('dutch-gate', [at(x, gate[0]), at(x, gate[1])], 0.08, high),
+      ...walls.flatMap(([a, b], i) => solidLine('dutch-court-' + i, [at(a, z), at(b, z)], 0.22, tall)),
+      ...solidLine('dutch-court-gate', [at(walls[0][1], z), at(walls[1][0], z)], 0.08, tall)
     )
   }
 }
