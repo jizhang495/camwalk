@@ -57,12 +57,61 @@ type Home = {
   sides?: [number?, number?]
 }
 const homes: Home[] = [
-  { id: 'w133144751', span: [0, 9.6], upper: 'paintedStock:#cbbb99', windows: [2.3, 6.2, 8.4], lintel: white, shop: 3.45, sides: [foot({ scope: 'district' } as Kit), 3.4] },
-  { id: 'w133144753', span: [9.6, 14.79], upper: 'paintedStock:#cbbb99', windows: [11.2, 13.4], lintel: white, shop: 3.45, sides: [3.2, 3.2] },
-  { id: 'w133144752', span: [14.79, 19.8], upper: 'paintedStock:#dcc39b', windows: [16.3, 18.75], lintel: '#d3b98f', wide: 0.8, shop: 3.5, sides: [3.2, 3.2] },
-  { id: 'w133144745', span: [19.8, 24.6], upper: sooty, windows: [21.2, 23.1], lintel: '#34363f', shop: 3.45, sides: [3.2, 3.2] },
-  { id: 'w133144749', span: [24.6, 29.6], upper: stockBrick, windows: [26, 28.1], lintel: white, shop: 3.5, sides: [3.2, 3.2] },
-  { id: 'w133144748', span: [29.6, 36.65], upper: gault, windows: [31.4, 34.1], lintel: white, shop: 3.95, sides: [3.2, 2.9] },
+  {
+    id: 'w133144751',
+    span: [0, 9.6],
+    upper: 'paintedStock:#cbbb99',
+    windows: [2.3, 6.2, 8.4],
+    lintel: white,
+    shop: 3.45,
+    sides: [foot({ scope: 'district' } as Kit), 3.4],
+  },
+  {
+    id: 'w133144753',
+    span: [9.6, 14.79],
+    upper: 'paintedStock:#cbbb99',
+    windows: [11.2, 13.4],
+    lintel: white,
+    shop: 3.45,
+    sides: [3.2, 3.2],
+  },
+  {
+    id: 'w133144752',
+    span: [14.79, 19.8],
+    upper: 'paintedStock:#dcc39b',
+    windows: [16.3, 18.75],
+    lintel: '#d3b98f',
+    wide: 0.8,
+    shop: 3.5,
+    sides: [3.2, 3.2],
+  },
+  {
+    id: 'w133144745',
+    span: [19.8, 24.6],
+    upper: sooty,
+    windows: [21.2, 23.1],
+    lintel: '#34363f',
+    shop: 3.45,
+    sides: [3.2, 3.2],
+  },
+  {
+    id: 'w133144749',
+    span: [24.6, 29.6],
+    upper: stockBrick,
+    windows: [26, 28.1],
+    lintel: white,
+    shop: 3.5,
+    sides: [3.2, 3.2],
+  },
+  {
+    id: 'w133144748',
+    span: [29.6, 36.65],
+    upper: gault,
+    windows: [31.4, 34.1],
+    lintel: white,
+    shop: 3.95,
+    sides: [3.2, 2.9],
+  },
 ]
 /** The two ends of the row lean a little against its front. */
 const lean = (u: number, d: number) => (u < 0.01 ? -0.027 * d : u > 36.6 ? u - 0.035 * d : u)
@@ -86,8 +135,22 @@ function range(k: Kit, { span: [a, b], upper, windows, lintel, wide = 0.92, shop
   )
   wallTo(k, [a, front], [b, front], [shop - 0.4, eaves], upper, holes)
   const e = (u: number, d: number): [number, number] => [lean(u, d), d]
-  roof(k, slates, [...e(a, front - 0.2), eaves - 0.08], [...e(b, front - 0.2), eaves - 0.08], [...e(b, crest), ridge], [...e(a, crest), ridge])
-  roof(k, slates, [...e(b, rear + 0.13), back], [...e(a, rear + 0.13), back], [...e(a, crest), ridge], [...e(b, crest), ridge])
+  roof(
+    k,
+    slates,
+    [...e(a, front - 0.2), eaves - 0.08],
+    [...e(b, front - 0.2), eaves - 0.08],
+    [...e(b, crest), ridge],
+    [...e(a, crest), ridge]
+  )
+  roof(
+    k,
+    slates,
+    [...e(b, rear + 0.13), back],
+    [...e(a, rear + 0.13), back],
+    [...e(a, crest), ridge],
+    [...e(b, crest), ridge]
+  )
   run(k, e(a, crest), e(b, crest), (w) => k.box(w / 2, ridge + 0.03, 0, w, 0.11, 0.2, '#5d5f63'))
   gutter(k, [a, front - 0.13], [b, front - 0.13], eaves - 0.06)
   k.box((a + b) / 2, eaves - 0.13, 0.06 - front, b - a, 0.1, 0.14, '#4c463d')
@@ -106,8 +169,18 @@ function gable(k: Kit, u: number, finish: string, low: number) {
     [at(crest), ridge - 0.02],
     [at(front), eaves - 0.02],
   ]
-  if (u < 0.01) run(k, [lean(u, rear), rear], [lean(u, front), front], () => facade(k, profile((d) => rear - d).reverse(), finish))
-  else run(k, [lean(u, front), front], [lean(u, rear), rear], () => facade(k, profile((d) => d - front), finish))
+  if (u < 0.01)
+    run(k, [lean(u, rear), rear], [lean(u, front), front], () =>
+      facade(k, profile((d) => rear - d).reverse(), finish)
+    )
+  else
+    run(k, [lean(u, front), front], [lean(u, rear), rear], () =>
+      facade(
+        k,
+        profile((d) => d - front),
+        finish
+      )
+    )
 }
 
 /** Half of a rear wing whose ridge stands on a party line. */
@@ -132,8 +205,18 @@ function halfWing(k: Kit, party: number, side: number, end: number, low: number,
   if (west) wall([side, rear], [side, end])
   else wall([side, end], [side, rear])
   const shape: Vec2[] = west
-    ? [[0, foot(k)], [w, foot(k)], [w, crown - 0.02], [0, low]]
-    : [[0, foot(k)], [w, foot(k)], [w, low], [0, crown - 0.02]]
+    ? [
+        [0, foot(k)],
+        [w, foot(k)],
+        [w, crown - 0.02],
+        [0, low],
+      ]
+    : [
+        [0, foot(k)],
+        [w, foot(k)],
+        [w, low],
+        [0, crown - 0.02],
+      ]
   run(k, west ? [side, end] : [party, end], west ? [party, end] : [side, end], () => {
     facade(k, shape, brick)
     pane(k, w / 2, 3.3, 0.9, 1.2)
@@ -141,7 +224,16 @@ function halfWing(k: Kit, party: number, side: number, end: number, low: number,
 }
 
 const boxShop = (k: Kit, { span: [a, b], shop, sides }: Home, finish: string) => {
-  lid(k, [[lean(a, 0), 0.1], [lean(b, 0), 0.1], [lean(b, front), front], [lean(a, front), front]], shop - 0.12)
+  lid(
+    k,
+    [
+      [lean(a, 0), 0.1],
+      [lean(b, 0), 0.1],
+      [lean(b, front), front],
+      [lean(a, front), front],
+    ],
+    shop - 0.12
+  )
   const [east, west] = sides!
   if (east !== undefined) wallTo(k, [lean(a, front), front], [a, 0], [east, shop], finish, [], true)
   if (west !== undefined) wallTo(k, [b, 0], [lean(b, front), front], [west, shop], finish, [], true)
@@ -172,7 +264,12 @@ const paint: Record<string, (k: Kit, home: Home) => void> = {
         { w: 3, kind: 'glass', lights: 2 },
       ],
     })
-    for (const [l, r] of [[0, 0.5], [4.4, 4.82], [6.17, 6.59]]) tiles(k, l + 0.01, r - 0.01, floor + 0.1, 2.6)
+    for (const [l, r] of [
+      [0, 0.5],
+      [4.4, 4.82],
+      [6.17, 6.59],
+    ])
+      tiles(k, l + 0.01, r - 0.01, floor + 0.1, 2.6)
     letters(k, 'CORAL', [5.4, 3.04, 0.152], [2.9, 0.62], [coral, '#f3f2ee'], { weight: 800, height: 0.86 })
     pipe(k, 0.12, 3.4, eaves - 0.1, '#d9d6cd')
     // Two-storey wing with a hipped end.
@@ -288,14 +385,36 @@ const paint: Record<string, (k: Kit, home: Home) => void> = {
     const [l, r] = [21, 24.5],
       high = 1.95
     for (const [p, q] of [
-      [[r, 17.52], [r, 22.5]],
-      [[l, 22.5], [l, 17.5]],
-      [[l + 0.22, 17.5], [l + 0.22, 22.5]],
-      [[r - 0.22, 22.5], [r - 0.22, 17.52]],
+      [
+        [r, 17.52],
+        [r, 22.5],
+      ],
+      [
+        [l, 22.5],
+        [l, 17.5],
+      ],
+      [
+        [l + 0.22, 17.5],
+        [l + 0.22, 22.5],
+      ],
+      [
+        [r - 0.22, 22.5],
+        [r - 0.22, 17.52],
+      ],
     ] as [Vec2, Vec2][])
       wallTo(k, p, q, [foot(k), high], stockBrick)
     for (const x of [l + 0.11, r - 0.11]) k.box(x, high + 0.03, -20, 0.3, 0.07, 5, coping)
-    lid(k, [[l, 17.4], [r, 17.4], [r, 22.5], [l, 22.5]], 0.03, 'flags:#a29c90')
+    lid(
+      k,
+      [
+        [l, 17.4],
+        [r, 17.4],
+        [r, 22.5],
+        [l, 22.5],
+      ],
+      0.03,
+      'flags:#a29c90'
+    )
     lowRoom(k, [l, r], [22.5, 26], [2.35, 2.35], true)
   },
   // 228, lime green with its door to the east.
@@ -359,22 +478,50 @@ const paint: Record<string, (k: Kit, home: Home) => void> = {
         { w: 0.7, kind: 'solid' },
       ],
     })
-    letters(k, 'ecigwizard', [32.3, 3.4, 0.152], [3.6, 0.7], [black, '#53b4dc'], { height: 0.78, tracking: -0.02 })
+    letters(k, 'ecigwizard', [32.3, 3.4, 0.152], [3.6, 0.7], [black, '#53b4dc'], {
+      height: 0.78,
+      tracking: -0.02,
+    })
     ramp(k, floor)
     // Long flat rooms reach to the back of the plot.
     const w = (d: number) => 36.65 - 0.035 * d,
       e = (d: number) => 29.6 - 0.0093 * d,
       brick = 'stock:#b3a07f'
     wallTo(k, [b, 0], [w(28.8), 28.8], [foot(k), 2.9], brick, [], true)
-    wallTo(k, [w(28.8), 28.8], [e(28.3), 28.3], [foot(k), 2.9], brick, [
-      { x: 1.4, y: 0.05, w: 0.95, h: 2.05, kind: 'door', paint: '#4b5148', look: 'boards' },
-      { x: 4.2, y: 1.1, w: 1.3, h: 1.05, kind: 'lights', cols: 2 },
-    ], true)
-    wallTo(k, [e(28.3), 28.3], [e(rear), rear], [foot(k), 2.9], brick, [
-      { x: 3, y: 1.1, w: 1.1, h: 1.05, kind: 'lights', cols: 2 },
-      { x: 8, y: 1.1, w: 1.1, h: 1.05, kind: 'lights', cols: 2 },
-    ], true)
-    lid(k, [[w(rear), rear - 0.1], [w(28.8), 28.8], [e(28.3), 28.3], [e(rear), rear - 0.1]], 2.8)
+    wallTo(
+      k,
+      [w(28.8), 28.8],
+      [e(28.3), 28.3],
+      [foot(k), 2.9],
+      brick,
+      [
+        { x: 1.4, y: 0.05, w: 0.95, h: 2.05, kind: 'door', paint: '#4b5148', look: 'boards' },
+        { x: 4.2, y: 1.1, w: 1.3, h: 1.05, kind: 'lights', cols: 2 },
+      ],
+      true
+    )
+    wallTo(
+      k,
+      [e(28.3), 28.3],
+      [e(rear), rear],
+      [foot(k), 2.9],
+      brick,
+      [
+        { x: 3, y: 1.1, w: 1.1, h: 1.05, kind: 'lights', cols: 2 },
+        { x: 8, y: 1.1, w: 1.1, h: 1.05, kind: 'lights', cols: 2 },
+      ],
+      true
+    )
+    lid(
+      k,
+      [
+        [w(rear), rear - 0.1],
+        [w(28.8), 28.8],
+        [e(28.3), 28.3],
+        [e(rear), rear - 0.1],
+      ],
+      2.8
+    )
   },
 }
 const blue = (k: Kit, span: Vec2, floor: number): Omit<Front, 'units'> => ({
@@ -394,12 +541,30 @@ const blue = (k: Kit, span: Vec2, floor: number): Omit<Front, 'units'> => ({
 /** Single-storey room behind a wing. The first height is at the wing. */
 function lowRoom(k: Kit, [l, r]: Vec2, [near, far]: Vec2, [high, low]: Vec2, all = false) {
   const side = (from: Vec2, to: Vec2, a: number, b: number) =>
-    run(k, from, to, (w) => facade(k, [[0, foot(k)], [w, foot(k)], [w, b], [0, a]], stockBrick))
+    run(k, from, to, (w) =>
+      facade(
+        k,
+        [
+          [0, foot(k)],
+          [w, foot(k)],
+          [w, b],
+          [0, a],
+        ],
+        stockBrick
+      )
+    )
   side([r, near], [r, far], high, low)
   side([r, far], [l, far], low, low)
   side([l, far], [l, near], low, high)
   if (all) side([l, near], [r, near], high, high)
-  roof(k, high > low ? slates : 'matte:#6b6b6a', [r + 0.06, near, high + 0.04], [r + 0.06, far + 0.1, low + 0.02], [l - 0.06, far + 0.1, low + 0.02], [l - 0.06, near, high + 0.04])
+  roof(
+    k,
+    high > low ? slates : 'matte:#6b6b6a',
+    [r + 0.06, near, high + 0.04],
+    [r + 0.06, far + 0.1, low + 0.02],
+    [l - 0.06, far + 0.1, low + 0.02],
+    [l - 0.06, near, high + 0.04]
+  )
   run(k, [r, far], [l, far], (w) => pane(k, w / 2, 0.95, 0.8, 0.75))
 }
 
@@ -411,8 +576,7 @@ function ramp(k: Kit, floor: number) {
   const y = pavement(k, slateRange, to, 0.6) + 0.03
   const end = to + 0.3
   roof(k, steel, [slope, -0.1, floor], [slope, -out, floor], [end, -out, y], [end, -0.1, y])
-  const face = (z: number) =>
-    k.tri([slope, low, z], [end, y, z], [slope, floor, z], steel)
+  const face = (z: number) => k.tri([slope, low, z], [end, y, z], [slope, floor, z], steel)
   face(out)
   k.tri([slope, low, out], [end, low, out], [end, y, out], steel)
   const z = out - 0.06,
@@ -452,13 +616,39 @@ export function oldVicarage(k: Kit, site: Feature) {
     }
     // Post office.
     const low = 3.4
-    wallTo(k, [0, 7], [0, 0], [f, low], green, [
-      { x: 2.2, y: 1.35, w: 0.75, h: 1.15, kind: 'blind', paint: '#262521', sill: coping },
-      { x: 4.4, y: 1.35, w: 1.1, h: 1.15, kind: 'blind', paint: '#262521', sill: coping },
-    ], true)
+    wallTo(
+      k,
+      [0, 7],
+      [0, 0],
+      [f, low],
+      green,
+      [
+        { x: 2.2, y: 1.35, w: 0.75, h: 1.15, kind: 'blind', paint: '#262521', sill: coping },
+        { x: 4.4, y: 1.35, w: 1.1, h: 1.15, kind: 'blind', paint: '#262521', sill: coping },
+      ],
+      true
+    )
     wallTo(k, [0, 0], [split, 0], [2.5, low], green, [], true)
-    lid(k, [[0, 0], [split, 0], [split, face], [0, face]], low - 0.12)
-    lid(k, [[0, face - 0.1], [side, face - 0.1], [side, 7.1], [0, 7.1]], low - 0.12)
+    lid(
+      k,
+      [
+        [0, 0],
+        [split, 0],
+        [split, face],
+        [0, face],
+      ],
+      low - 0.12
+    )
+    lid(
+      k,
+      [
+        [0, face - 0.1],
+        [side, face - 0.1],
+        [side, 7.1],
+        [0, 7.1],
+      ],
+      low - 0.12
+    )
     const navy = '#27408c'
     shopfront(k, {
       span: [0.02, split - 0.02],
@@ -497,9 +687,27 @@ export function oldVicarage(k: Kit, site: Feature) {
     postBox(k)
     // Shop under a brick storey with a parapet.
     const high = 5.8
-    wallTo(k, [split, 0], [east, 0], [3.4, high], green, [
-      { x: 2.38, y: 3.72, w: 1.08, h: 1.52, head: 'brick:#a4503c', shape: 'splay', cols: 1, frame: '#eeece5', sill: '#e6e2d8' },
-    ], true)
+    wallTo(
+      k,
+      [split, 0],
+      [east, 0],
+      [3.4, high],
+      green,
+      [
+        {
+          x: 2.38,
+          y: 3.72,
+          w: 1.08,
+          h: 1.52,
+          head: 'brick:#a4503c',
+          shape: 'splay',
+          cols: 1,
+          frame: '#eeece5',
+          sill: '#e6e2d8',
+        },
+      ],
+      true
+    )
     run(k, [split, 0], [east, 0], (w) => {
       bar(k, [0, 1.78], [3.98, 4.13], [0, 0.012], band)
       bar(k, [2.98, w], [3.98, 4.13], [0, 0.012], band)
@@ -507,7 +715,16 @@ export function oldVicarage(k: Kit, site: Feature) {
     })
     wallTo(k, [split, face + 0.4], [split, 0], [low - 0.2, high], green, [], true)
     wallTo(k, [east, 0], [east, face + 0.4], [2.7, high], green, [], true)
-    lid(k, [[split, 0], [east, 0], [east, face + 0.3], [split, face + 0.3]], high - 0.42)
+    lid(
+      k,
+      [
+        [split, 0],
+        [east, 0],
+        [east, face + 0.3],
+        [split, face + 0.3],
+      ],
+      high - 0.42
+    )
     const step = pavement(k, vicarage, 8)
     shopfront(k, {
       span: [split + 0.02, east],
@@ -531,7 +748,10 @@ export function oldVicarage(k: Kit, site: Feature) {
     })
     k.box(7, step + 0.56, 0.06, 2.7, 0.66, 0.05, '#8d2430')
     letters(k, 'WE TREAT', [7, step + 0.66, 0.09], [1.6, 0.3], ['#8d2430', '#efe9dd'], { height: 0.8 })
-    letters(k, 'ACUPUNCTURE', [7.75, 3.2, 0.152], [2.2, 0.46], ['#8d2a2c', '#f3efe4'], { height: 0.74, tracking: 0 })
+    letters(k, 'ACUPUNCTURE', [7.75, 3.2, 0.152], [2.2, 0.46], ['#8d2a2c', '#f3efe4'], {
+      height: 0.74,
+      tracking: 0,
+    })
     // Vicarage behind both, under a hipped roof.
     const top = 5.4,
       cottage = { cols: 3, frame: '#eceae3', sill: '#e2ded3' }
@@ -574,10 +794,22 @@ export function oldVicarage(k: Kit, site: Feature) {
     // White boards and gutters round the eaves.
     k.box(mid, eave - 0.05, -(n + s) / 2, r - l - 0.04, 0.07, s - n - 0.04, '#dedbd1')
     for (const [p, q] of [
-      [[l, n], [r, n]],
-      [[r, n], [r, s]],
-      [[r, s], [l, s]],
-      [[l, s], [l, n]],
+      [
+        [l, n],
+        [r, n],
+      ],
+      [
+        [r, n],
+        [r, s],
+      ],
+      [
+        [r, s],
+        [l, s],
+      ],
+      [
+        [l, s],
+        [l, n],
+      ],
     ] as [Vec2, Vec2][])
       run(k, p, q, (w) => k.box(w / 2, eave - 0.05, 0.02, w, 0.13, 0.1, '#e6e3da'))
     run(k, [side, face], [split, face], () => pipe(k, 0.14, low, eave - 0.1, '#e3e0d6'))
@@ -591,10 +823,21 @@ export function oldVicarage(k: Kit, site: Feature) {
     ])
     wallTo(k, [side, to], [0, to], [f, wing], green)
     run(k, [0, to], [0, from], (w) => {
-      facade(k, [[0, f], [w, f], [w, wing], [w / 2, peak], [0, wing]], green, [
-        { x: w / 2, y: 3.6, w: 0.95, h: 1.3, ...cottage },
-        { x: w / 2, y: 0.95, w: 1.2, h: 1.35, ...cottage },
-      ])
+      facade(
+        k,
+        [
+          [0, f],
+          [w, f],
+          [w, wing],
+          [w / 2, peak],
+          [0, wing],
+        ],
+        green,
+        [
+          { x: w / 2, y: 3.6, w: 0.95, h: 1.3, ...cottage },
+          { x: w / 2, y: 0.95, w: 1.2, h: 1.35, ...cottage },
+        ]
+      )
       stripes(w, 3.35)
       k.at(w / 2, 5.75, 0, 0, () => {
         for (let i = 0; i < 12; i++) {
@@ -606,18 +849,58 @@ export function oldVicarage(k: Kit, site: Feature) {
       })
     })
     const deep = 3.6
-    roof(k, slates, [-0.2, from - 0.2, wing - 0.1], [side + 0.6, from - 0.2, wing - 0.1], [deep, centre, peak], [-0.2, centre, peak])
-    roof(k, slates, [side + 0.6, to + 0.2, wing - 0.1], [-0.2, to + 0.2, wing - 0.1], [-0.2, centre, peak], [deep, centre, peak])
+    roof(
+      k,
+      slates,
+      [-0.2, from - 0.2, wing - 0.1],
+      [side + 0.6, from - 0.2, wing - 0.1],
+      [deep, centre, peak],
+      [-0.2, centre, peak]
+    )
+    roof(
+      k,
+      slates,
+      [side + 0.6, to + 0.2, wing - 0.1],
+      [-0.2, to + 0.2, wing - 0.1],
+      [-0.2, centre, peak],
+      [deep, centre, peak]
+    )
     // Flat rooms at the back.
     const deepest = 18.1
     wallTo(k, [east + 0.2, end], [east + 0.21, deepest], [f, 2.9], green, [], true)
-    wallTo(k, [east + 0.21, deepest], [0.17, deepest], [f, 2.9], green, [
-      { x: 2.5, y: 1, w: 1.2, h: 1.2, kind: 'lights', cols: 2 },
-      { x: 6.4, y: 0.05, w: 0.95, h: 2.1, kind: 'door', paint: '#5a6156' },
-    ], true)
+    wallTo(
+      k,
+      [east + 0.21, deepest],
+      [0.17, deepest],
+      [f, 2.9],
+      green,
+      [
+        { x: 2.5, y: 1, w: 1.2, h: 1.2, kind: 'lights', cols: 2 },
+        { x: 6.4, y: 0.05, w: 0.95, h: 2.1, kind: 'door', paint: '#5a6156' },
+      ],
+      true
+    )
     wallTo(k, [0.17, deepest], [0.05, to], [f, 2.9], green, [], true)
-    lid(k, [[side, end - 0.1], [east + 0.2, end - 0.1], [east + 0.21, deepest], [side, deepest]], 2.8)
-    lid(k, [[0.05, to - 0.1], [side + 0.1, to - 0.1], [side + 0.1, deepest], [0.17, deepest]], 2.8)
+    lid(
+      k,
+      [
+        [side, end - 0.1],
+        [east + 0.2, end - 0.1],
+        [east + 0.21, deepest],
+        [side, deepest],
+      ],
+      2.8
+    )
+    lid(
+      k,
+      [
+        [0.05, to - 0.1],
+        [side + 0.1, to - 0.1],
+        [side + 0.1, deepest],
+        [0.17, deepest],
+      ],
+      2.8
+    )
     gapFiller(k, step)
     stack(k, [mid + 1.4, 11], [6.6, 9.1], [0.6, 0.95], 2, green, '#b8674a')
   })
@@ -629,9 +912,28 @@ function gapFiller(k: Kit, floor: number) {
   const buff = 'gault:#d6c084',
     top = 2.95,
     f = foot(k)
-  wallTo(k, [from, face], [gate, face], [f, top], buff, [
-    { x: 0.8, y: floor + 0.95, w: 1, h: 1.2, kind: 'lights', cols: 2, frame: red, depth: 0.06, sill: red, glass: ['#dfe0da', dark] },
-  ], true)
+  wallTo(
+    k,
+    [from, face],
+    [gate, face],
+    [f, top],
+    buff,
+    [
+      {
+        x: 0.8,
+        y: floor + 0.95,
+        w: 1,
+        h: 1.2,
+        kind: 'lights',
+        cols: 2,
+        frame: red,
+        depth: 0.06,
+        sill: red,
+        glass: ['#dfe0da', dark],
+      },
+    ],
+    true
+  )
   run(k, [gate, face], [gate, face + 0.35], (w) => facade(k, box4([0, w], [f, top]), buff))
   run(k, [gate, face + 0.35], [to, face + 0.35], (w) => {
     panel(k, w / 2, (f + top) / 2, 0, w, top - f, '#2c2724')
@@ -641,7 +943,18 @@ function gapFiller(k: Kit, floor: number) {
   })
   wallTo(k, [to, face + 0.35], [to - 0.1, rearLine], [f, top], buff)
   wallTo(k, [to - 0.1, rearLine], [from, rearLine], [f, top], buff)
-  lid(k, [[from, face], [gate, face], [gate, face + 0.35], [to, face + 0.35], [to - 0.1, rearLine], [from, rearLine]], top - 0.05)
+  lid(
+    k,
+    [
+      [from, face],
+      [gate, face],
+      [gate, face + 0.35],
+      [to, face + 0.35],
+      [to - 0.1, rearLine],
+      [from, rearLine],
+    ],
+    top - 0.05
+  )
 }
 function postBox(k: Kit) {
   const [u, d] = pillarBox,

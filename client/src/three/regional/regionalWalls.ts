@@ -71,6 +71,8 @@ import { lodgeSolids } from './mastersLodgePlan'
 import { deckSolids } from './manorDeckPlan'
 import { manorSolids } from './manorPlan'
 import { yorkMarksSolids } from './yorkMarksPlan'
+||||||| parent of d42332c4 (Draft the gault range of 258 to 268 and the corner shop at 270 Mill Road)
+import { romseyShopSolids } from './romseyShopsPlan'
 
 // What walkers and routes have to go round in the eight newer districts:
 // walls, hedges, railings, shut gates, posts and seats. None is on the map.
@@ -195,4 +197,6 @@ export const regionalWalls = [
   ...thodayCourtSolids,
   ...napierSolids,
   ...newParkSolids,
+||||||| parent of d42332c4 (Draft the gault range of 258 to 268 and the corner shop at 270 Mill Road)
+  ...romseyShopSolids,
 ]

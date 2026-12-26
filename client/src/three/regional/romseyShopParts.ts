@@ -129,8 +129,26 @@ function room(k: Kit, a: number, b: number, floor: number, head: number, tint: s
   wall([p, floor, z], [q, floor, z], [q, head, z], [p, head, z])
   wall([a, floor, -0.05], [p, floor, z], [p, head, z], [a, head, -0.05])
   wall([q, floor, z], [b, floor, -0.05], [b, head, -0.05], [q, head, z])
-  sheet(k, [[a, floor, -0.05], [b, floor, -0.05], [q, floor, z], [p, floor, z]], '#6f6252')
-  sheet(k, [[p, head, z], [q, head, z], [b, head, -0.05], [a, head, -0.05]], '#c4beb0')
+  sheet(
+    k,
+    [
+      [a, floor, -0.05],
+      [b, floor, -0.05],
+      [q, floor, z],
+      [p, floor, z],
+    ],
+    '#6f6252'
+  )
+  sheet(
+    k,
+    [
+      [p, head, z],
+      [q, head, z],
+      [b, head, -0.05],
+      [a, head, -0.05],
+    ],
+    '#c4beb0'
+  )
   const w = b - a
   k.box((a + b) / 2, head - 0.03, -0.55, w * 0.7, 0.04, 0.12, 'light:#fff0cf')
   if (stock === 'shelves')
@@ -191,15 +209,26 @@ export function shopfront(k: Kit, f: Front) {
         k.at(x + (s * w) / 2, 0, s < 0 ? 0 : z, (-s * Math.PI) / 2, () =>
           panel(k, -z / 2, (floor + head) / 2, 0.001, -z, head - floor, back > 0.4 ? 'glass:#59646b' : paint)
         )
-      sheet(k, [[a, head, z], [b, head, z], [b, head, 0], [a, head, 0]], '#b9b3a6')
+      sheet(
+        k,
+        [
+          [a, head, z],
+          [b, head, z],
+          [b, head, 0],
+          [a, head, 0],
+        ],
+        '#b9b3a6'
+      )
       panel(k, x, (floor + head) / 2, z, w, head - floor, 'glass:#3b444a')
-      for (const s of [-1, 1]) k.box(x + s * (w / 2 - 0.035), (floor + head) / 2, z + 0.03, 0.07, head - floor, 0.08, paint)
+      for (const s of [-1, 1])
+        k.box(x + s * (w / 2 - 0.035), (floor + head) / 2, z + 0.03, 0.07, head - floor, 0.08, paint)
       k.box(x, high, z + 0.03, w, 0.08, 0.08, paint)
       for (let i = 0; i < n; i++) {
         const l = a + 0.07 + (i * (w - 0.14)) / n,
           r = l + (w - 0.14) / n,
           m = (l + r) / 2
-        for (const e of [l + 0.05, r - 0.05]) k.box(e, (floor + high) / 2, z + 0.035, 0.1, high - floor, 0.05, paint)
+        for (const e of [l + 0.05, r - 0.05])
+          k.box(e, (floor + high) / 2, z + 0.035, 0.1, high - floor, 0.05, paint)
         k.box(m, floor + 0.17, z + 0.035, r - l, 0.3, 0.05, paint)
         k.box(m, high - 0.08, z + 0.035, r - l, 0.1, 0.05, paint)
         const h = i ? l + 0.05 : n > 1 ? r - 0.05 : r - 0.06
@@ -211,14 +240,31 @@ export function shopfront(k: Kit, f: Front) {
       z = -back
     if (back) {
       k.box(x, (foot + floor) / 2, z / 2, w, floor - foot, back, 'stone:#a49e93')
-      sheet(k, [[a, head, z], [b, head, z], [b, head, 0], [a, head, 0]], '#b9b3a6')
+      sheet(
+        k,
+        [
+          [a, head, z],
+          [b, head, z],
+          [b, head, 0],
+          [a, head, 0],
+        ],
+        '#b9b3a6'
+      )
     }
     k.at(0, 0, z, 0, () => {
       k.box(x, (foot + sill) / 2, -0.02, w, sill - foot, 0.12, riser)
       if (unit.panels) {
         const n = Math.max(1, lights)
         for (let i = 0; i < n; i++)
-          k.box(a + ((i + 0.5) * w) / n, (floor + sill) / 2 + 0.03, 0.045, w / n - 0.16, sill - floor - 0.2, 0.03, unit.panels)
+          k.box(
+            a + ((i + 0.5) * w) / n,
+            (floor + sill) / 2 + 0.03,
+            0.045,
+            w / n - 0.16,
+            sill - floor - 0.2,
+            0.03,
+            unit.panels
+          )
       }
       k.box(x, sill + 0.03, 0.0, w, 0.07, 0.2, paint)
       room(k, a, b, sill, head, f.room ?? '#8f8371', f.stock)
@@ -226,7 +272,15 @@ export function shopfront(k: Kit, f: Front) {
       if (unit.frosted) panel(k, x, sill + 0.06 + unit.frosted / 2, -0.022, w - 0.08, unit.frosted, '#dfe3e1')
       for (let i = 0; i <= lights; i++) {
         const s = i % lights ? 0.06 : 0.08
-        k.box(Math.min(b - s / 2, Math.max(a + s / 2, a + (i * w) / lights)), (sill + head) / 2, 0, s, head - sill, 0.1, paint)
+        k.box(
+          Math.min(b - s / 2, Math.max(a + s / 2, a + (i * w) / lights)),
+          (sill + head) / 2,
+          0,
+          s,
+          head - sill,
+          0.1,
+          paint
+        )
       }
       if (!unit.plain) k.box(x, transom, 0, w, 0.06, 0.085, paint)
       k.box(x, head - 0.03, 0, w, 0.06, 0.09, paint)

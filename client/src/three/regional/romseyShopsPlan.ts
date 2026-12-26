@@ -53,7 +53,7 @@ export const romseyShopSolids: Solid[] = [
 ]
 
 /** 270 Mill Road as people meet it: the outline without its corner. */
-export const cornerRing = (points: Vec2[]): Vec2[] =>
+export const splayRing = (points: Vec2[]): Vec2[] =>
   points.length === 4
     ? [points[0], points[1], place(cornerShop, [6.4 - cut, 0]), place(cornerShop, [6.43, cut]), points[3]]
     : points

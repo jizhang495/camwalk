@@ -29,6 +29,7 @@ import { gardenId, gardenRing, shedId, shedRing } from './tramYardPlan'
 import { honeyCeilings, honeyRings } from './honeyHillPlan'
 import { officeCeilings, officeRings } from './poundHillPlan'
 import { boatRings } from './kimberleyBoatsPlan'
+import { splayRing } from './romseyShopsPlan'
 import { richmondCeilings, richmondRings } from './richmondYards'
 import { buttery, butteryRing } from './kennedyPlan'
 import { parkParadeRings } from './parkParadePlan'
@@ -150,6 +151,8 @@ for (const [id, ring] of newParkRings) openRings.set(id, ring)
 for (const [id, ring] of westRoadRings) openRings.set(id, ring)
 // The porch of Newnham’s Buttery stands at its east end, open on two sides.
 openRings.set(buttery, butteryRing(points(buttery)))
+// The corner of 270 Mill Road is cut off below its cornice.
+openRings.set('w129692491', splayRing(points('w129692491')))
 // The boathouses and houses below Banhams Close stand square to their own fronts.
 for (const [id, ring] of boatRings) openRings.set(id, ring)
 // The shops of 15 and 16 Bridge Street stand back under two jetties, with a way in to Jordan’s Yard.
