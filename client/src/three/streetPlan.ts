@@ -34,6 +34,7 @@ import { corrieEdges } from './regional/corriePlan'
 import { hawkingEdges } from './regional/hawkingSetting'
 import { chapelEdges } from './regional/johnsChapelPlan'
 import { westminsterEdges } from './regional/westminsterPlan'
+import { maltingEdges } from './regional/maltingPlan'
 import { homertonRails } from './regional/homerton'
 import { emmanuelRails } from './regional/emmanuelBoundary'
 import { johnsRails } from './regional/johnsRails'
@@ -339,6 +340,7 @@ export const regionalFurniture = [
   ...matthewsLodgeEdges,
   ...westminsterEdges,
   ...richmondEdges,
+  ...maltingEdges,
 ]
 const solid = cells([...buildings, nevileGate, ...region.buildings, ...region.railReserves]),
   furniture = withHomes([...regionalFurniture, ...closedSteps]),
@@ -368,6 +370,7 @@ const solid = cells([...buildings, nevileGate, ...region.buildings, ...region.ra
     ...matthewsLodgeEdges,
     ...westminsterEdges,
     ...richmondEdges,
+    ...maltingEdges,
   ]),
   water = cells(waterAreas),
   regionalDecks = cells(
