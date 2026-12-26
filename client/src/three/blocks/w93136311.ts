@@ -179,7 +179,6 @@ const lip = 0.06
 const block: BuildingDetail = {
   id: 'w93136311',
   name: 'Flats 29 to 37 Beaulands Close',
-  aliases: ['Beaulands Close flats, east block'],
   view: [1008.5, -827.4, 1003.6, -818.2, 4.6],
   mass(k, b) {
     onPlan(k, b, frameOn(...origin), 5, (bed) => {

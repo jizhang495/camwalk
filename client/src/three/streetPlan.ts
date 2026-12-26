@@ -9,6 +9,7 @@ import { walks } from './coveredWalks'
 import { streetTrees } from '../geo/streetTrees'
 import { boundarySpan } from './regional/boundarySpan'
 import { parkingGuards } from './regional/parkingPlan'
+import { placeFences } from './regional/places'
 import { openRings } from './regional/openings'
 import { sidgwickWall } from './regional/sidgwickWall'
 import { coleridgeFurniture } from './regional/coleridgePlan'
@@ -308,19 +309,9 @@ const trunks = Array.from(streetTrees, ([key, [x, z]]) => ({
   height: 3,
   id: 'tree-' + key,
 }))
-// The gardens of the homes are not in this list. See withHomes above.
-export const regionalFurniture = [
-  ...trunks,
-  ...stationFurniture,
-  ...gardenEdges,
-  ...sidgwickWall,
-  ...coleridgeFurniture,
-  ...vergeTrunks,
-  ...parkingGuards,
-  ...homertonRails,
-  ...emmanuelRails,
-  ...johnsRails,
-  ...fitzBoundary,
+// Walls, railings, gates and posts of the newer districts. They stop walkers, and the
+// planner does not step through them either. A new list belongs in here.
+const newerWalls = [
   ...regionalWalls,
   ...lichfieldFurniture,
   ...nevilleTrunks,
@@ -354,42 +345,24 @@ export const regionalFurniture = [
   ...maltingEdges,
   ...graftonEdges,
 ]
+// The gardens of the homes are not in this list. See withHomes above.
+export const regionalFurniture = [
+  ...trunks,
+  ...stationFurniture,
+  ...gardenEdges,
+  ...sidgwickWall,
+  ...coleridgeFurniture,
+  ...vergeTrunks,
+  ...parkingGuards,
+  ...homertonRails,
+  ...emmanuelRails,
+  ...johnsRails,
+  ...fitzBoundary,
+  ...newerWalls,
+]
 const solid = cells([...buildings, nevileGate, ...region.buildings, ...region.railReserves]),
   furniture = withHomes([...regionalFurniture, ...closedSteps]),
-  thinWalls = withHomes([
-    ...regionalWalls,
-    ...lichfieldFurniture,
-    ...nevilleTrunks,
-    ...millVineryEdges,
-    ...hobartEdges,
-    ...cromwellEdges,
-    ...maltaEdges,
-    ...bramptonEdges,
-    ...yardEdges,
-    ...vineryEdges,
-    ...gwydirEdges,
-    ...castleStreetEdges,
-    ...cornerEdges,
-    ...thodayCornerEdges,
-    ...gardenHostelEdges,
-    ...mitchamsEdges,
-    ...pythagorasYardEdges,
-    ...sturtonEdges,
-    ...brackynPorches,
-    ...bridgeRowEdges,
-    ...corrieEdges,
-    ...matthewsVillaEdges,
-    ...wesleyEdges,
-    ...hawkingEdges,
-    ...matthewsCornerEdges,
-    ...matthewsPairEdges,
-    ...chapelEdges,
-    ...matthewsLodgeEdges,
-    ...westminsterEdges,
-    ...richmondEdges,
-    ...maltingEdges,
-    ...graftonEdges,
-  ]),
+  thinWalls = withHomes([...newerWalls, ...placeFences]),
   water = cells(waterAreas),
   regionalDecks = cells(
     region.roads.filter((f) => f.tags.bridge),

@@ -230,10 +230,7 @@ export function workplacePlan(b: Feature, h: number, floors: number, front?: Vec
     boat = boatWalls.get(id)
   const roofRise = t['roof:shape']
     ? undefined
-    : kind === 'curtain' ||
-        kind === 'fire' ||
-        kind === 'tank' ||
-        kind === 'showroom'
+    : kind === 'curtain' || kind === 'fire' || kind === 'tank' || kind === 'showroom'
       ? 0
       : kind === 'parade' || kind === 'library' || kind === 'portland'
         ? 2.15

@@ -7,7 +7,7 @@ import { homePlans } from '../../client/src/three/regional/homePlan'
 import { gardens } from '../../client/src/three/regional/places/plans/ferryPath'
 import { roadSection } from '../../client/src/three/regional/roadSection'
 import { studies } from '../../client/src/three/regional/streetStudies'
-import { streetClear } from '../../client/src/three/streetPlan'
+import { crossesWall, streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 
 const ways = new Map(region.roads.map((f) => [f.id, f]))
@@ -48,6 +48,21 @@ test('The path, the lane and the passages stay open from end to end', () => {
   }
   // Through the house at 14 to the gardens.
   assert.ok(walkingRoute([714.9, -1088.2], [703.5, -1088.2]).length)
+})
+
+test('Routes leave a front garden by its gate and not through the fence', () => {
+  const garden: Vec2 = [712.3, -1052.3]
+  for (const end of [-1032, -1072]) {
+    const path: Vec2 = [716.5, end]
+    for (const [a, b] of [
+      [garden, path],
+      [path, garden],
+    ]) {
+      const route = walkingRoute(a, b)
+      assert.ok(route.length > 1, 'No route between ' + a + ' and ' + b)
+      route.slice(1).forEach((p, i) => assert.ok(!crossesWall(route[i], p), 'Through the fence at ' + p))
+    }
+  }
 })
 
 test('A gate and a clear path lead to the foot of every flight of steps', () => {

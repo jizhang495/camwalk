@@ -15,7 +15,7 @@ const model: BuildingDetail = {
   id: 'w171463854',
   name: 'Link behind the Unitarian Hall',
   partOf: 'w171463867',
-  view: [603, -126.4, 606.2, -110.6, 4],
+  view: [602.7, -92.3, 606.5, -102.1, 3],
   wall: gault,
   roof: slates,
   eaves: low,
