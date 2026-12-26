@@ -1,5 +1,6 @@
 import type { Feature, Vec2 } from '../../geo'
-import { terrain, type Kit } from '../kit'
+import { rigid, terrain, type Kit } from '../kit'
+import { clump } from '../plants'
 import { spruces, westBay, yews } from '../regional/jesusCourtsPlan'
 import { bedShrub, conifer, eggYew } from '../regional/jesusGarden'
 import {
@@ -274,11 +275,21 @@ export default {
           [11.6, 1.9, 1.2],
           [13.4, 1.7, 1.05],
           [15.2, 1.6, 1.3],
-          [1.6, 0.8, 0.5],
-          [3.2, 0.84, 0.45],
-          [4.6, 0.76, 0.55],
         ].entries())
           bedShrub(k, ...bed(x, 1.25), w, h, i)
+        // Lavender and upright grasses between the corner and the first door.
+        for (let i = 0; i < 13; i++) {
+          const grass = i % 3 === 1,
+            [x, z] = bed(0.5 + 0.44 * i, 1 + 0.42 * (i % 2)),
+            tall = (grass ? 0.78 : 0.42) + 0.06 * (i % 4)
+          rigid(k, k.ground(x, z), () =>
+            clump(k, [x, 0, z], tall, grass ? 0.55 : 0.6, grass ? '#a3b06a' : '#8a86a8', {
+              seed: i,
+              cards: 14,
+              spikes: !grass,
+            })
+          )
+        }
       })
     }
     return true
