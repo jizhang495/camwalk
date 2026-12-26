@@ -274,11 +274,11 @@ export const newParkFloors: Floor[] = [
 
 /** Shrubs of the forecourt on the side of New Park Street: place, width and height above it. */
 export const courtShrubs: [Vec2, number, number][] = [
-  [rows.north.at(23.2, 0.98), 0.95, 1.5],
-  [rows.north.at(24.4, 1), 1, 1.15],
-  [rows.north.at(25.7, 0.95), 1.05, 1.6],
-  [rows.north.at(27.3, 0.85), 1.25, 1.35],
-  [rows.north.at(29, 0.8), 1.15, 0.95],
+  [rows.north.at(23.2, 0.98), 0.95, 1.7],
+  [rows.north.at(24.4, 1), 1, 1.4],
+  [rows.north.at(25.7, 0.95), 1.05, 2.5],
+  [rows.north.at(27.3, 0.85), 1.25, 1.6],
+  [rows.north.at(29, 0.8), 1.15, 1.2],
 ]
 /** Low clipped hedge along Portugal Street. */
 export const courtHedge: Vec2[] = [

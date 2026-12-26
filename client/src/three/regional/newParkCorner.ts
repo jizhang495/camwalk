@@ -494,7 +494,8 @@ function forecourt(k: Kit) {
   // Shrubs by New Park Street, a clipped hedge with two box balls by Portugal Street and pots.
   const tints = ['#6f8345', '#5d7a3e', '#87944c', '#567038', '#7d8a4e']
   courtShrubs.forEach(([[x, z], w, h], i) =>
-    leafyShrub(k, [x, y, z], w, h, foliage(tints[i % 5]), { seed: i * 1.7, cards: 90 })
+    // The tall one reaches the balcony in 2019 (Geograph 6297016).
+    leafyShrub(k, [x, y, z], 1.15 * w, h, foliage(tints[i % 5]), { seed: i * 1.7, cards: h > 2 ? 190 : 120 })
   )
   const [h0, h1] = courtHedge
   onEdge(k, h0, h1, (w) => {

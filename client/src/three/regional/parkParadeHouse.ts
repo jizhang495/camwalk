@@ -1,6 +1,7 @@
 import type { Feature, Vec2 } from '../../geo'
 import { sashWindow } from '../blocks/sashWindow'
-import { terrain, type Kit } from '../kit'
+import { rigid, terrain, type Kit } from '../kit'
+import { foliage, leafyShrub } from '../plants'
 import { yawOf } from '../streetPlan'
 import {
   backDoor,
@@ -444,24 +445,44 @@ export function garden(k: Kit, g: Garden, h: Pick<House, 'no' | 'hand' | 'kind'>
     })
   )
   const bay = h.hand > 0 ? [0.5, g.gate - 0.9] : [g.gate + 0.9, g.w - 0.5]
-  // The stone houses have full beds that grow over the wall (Geograph 5560264).
+  // The beds are full and grow over the wall, with pink hydrangeas on St John's Road
+  // (Geograph 5560264 and 4620849). Which plant stands where is invented.
   const full = h.kind === 'stone',
-    n = full ? 5 : 3
+    n = full ? 5 : 4
   for (let i = 0; i < n; i++) {
-    if ((h.no * 5 + i * 3) % 7 < (full ? 1 : 2)) continue
+    if ((h.no * 5 + i * 3) % 7 < 1) continue
     const x = bay[0] + ((bay[1] - bay[0]) * (i + 0.5)) / n,
       middle = i > 0 && i < n - 1
     // The middle of the bay leaves only a narrow bed behind the wall.
     const [px, pz] = place([
       x,
-      g.near > 1.7 ? out2(g, x) - 0.62 : middle ? g.near - (full ? 0.42 : 0.32) : g.near - (full ? 0.6 : 0.45),
+      g.near > 1.7 ? out2(g, x) - 0.62 : middle ? g.near - (full ? 0.42 : 0.34) : g.near - (full ? 0.6 : 0.5),
     ])
-    const size = full
-      ? (middle ? 0.5 : 0.78) + ((h.no + i * 2) % 4) * 0.05
-      : middle && g.near < 1.7
-        ? 0.4
-        : 0.5 + ((h.no + i * 2) % 4) * 0.09
-    shrub(k, px, pz, size, beds[(h.no + i * 2) % beds.length])
+    const size = (middle ? 0.5 : full ? 0.78 : 0.82) + ((h.no + i * 2) % 4) * 0.05,
+      tint = beds[(h.no + i * 2) % beds.length]
+    if (full) {
+      shrub(k, px, pz, size, tint)
+      continue
+    }
+    const tall = 1.4 * size
+    rigid(k, k.ground(px, pz), () => {
+      leafyShrub(k, [px, -0.03, pz], 1.2 * size, tall, foliage(tint), { seed: (px * 7 + pz * 3) % 6 })
+      if ((h.no + i) % 3) return
+      for (let j = 0; j < 9; j++) {
+        const turn = j * 2.4,
+          v = 0.35 + (j % 4) * 0.16,
+          out = 0.58 * size * Math.sqrt(1 - v * v)
+        k.ball(
+          px + out * Math.cos(turn),
+          tall * v,
+          pz + out * Math.sin(turn),
+          0.075,
+          0.06,
+          0.075,
+          j % 3 ? 'foliage:#c79aa8' : 'foliage:#b98fb4'
+        )
+      }
+    })
   }
   if (h.no !== 22 || h.kind !== 'timber') return
   // Short black railings on the wall of the corner house.
