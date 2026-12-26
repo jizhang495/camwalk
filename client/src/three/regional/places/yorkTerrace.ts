@@ -6,7 +6,7 @@ import { streetParking } from '../parking'
 import type { Place } from '../placePainters'
 import { along, gardenWall, lampColumn, shrub } from '../placeParts'
 import { kerbMarks, kerbOf } from '../sturtonKerb'
-import { drive, gate, kerbs, lamp, line, lines, mouth, wall, wallEnd } from './plans/yorkTerrace'
+import { drive, gate, kerbs, lamp, lines, mouth, shrubs, wall, wallEnd } from './plans/yorkTerrace'
 
 // York Terrace: kerbs, yellow lines on the west side, the garden wall south of 2, and the
 // shrubs in front of 23 to 35.
@@ -22,18 +22,6 @@ const sides = {
 
 const brick = coat('gault:#b3a071').tint,
   worn = coat('gault:#a08d62').tint
-
-/** Metres along the way and the size of each shrub. The doors stand between them. */
-const shrubs: [s: number, size: number][] = [
-  [85.6, 1.25],
-  [90, 1.3],
-  [91.6, 1.1],
-  [95.6, 1.2],
-  [101, 1.35],
-  [107.6, 1.2],
-  [114.6, 1.1],
-  [123.6, 1.25],
-]
 
 function boards(k: Kit) {
   along(k, gate, 3, (size) => {
@@ -58,7 +46,7 @@ const place: Place = {
     // The arm reaches over the road, which is west.
     lampColumn(k, ...lamp.at, Math.atan2(lamp.along[1], -lamp.along[0]), 6)
     yield
-    for (const [s, size] of shrubs) shrub(k, ...line(s, -5.2).at, size, s % 2 > 1 ? '#5d7f45' : '#6d8a4a')
+    for (const { at, size, tint } of shrubs) shrub(k, ...at, size, tint)
   },
 }
 export default place

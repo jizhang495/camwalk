@@ -2,9 +2,18 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { Vec2 } from '../../client/src/geo'
 import { homePlans, toWorld } from '../../client/src/three/regional/homePlan'
-import { kerbs, lamp, line } from '../../client/src/three/regional/places/plans/yorkTerrace'
+import {
+  gate,
+  kerbs,
+  lamp,
+  line,
+  shrubs,
+  wall,
+  wallEnd,
+} from '../../client/src/three/regional/places/plans/yorkTerrace'
 import { parkedCars } from '../../client/src/three/regional/parkingPlan'
 import { backAt, kerbAt } from '../../client/src/three/regional/sturtonEdges'
+import { streetClear } from '../../client/src/three/streetPlan'
 import street from '../../client/src/three/regional/streets/w3987067'
 
 const {
@@ -42,4 +51,15 @@ test('cars stand at the east kerb, off the pavement and clear of the doors', () 
       if (local(at)[1] > 0) assert.ok(Math.abs(local(at)[0] - s) > 2.3, id + ': a car before the door')
   }
   assert.ok(doors.every(({ at }) => Math.hypot(at[0] - lamp.at[0], at[1] - lamp.at[1]) > 1))
+})
+
+test('the garden wall, its gate and the shrubs stop a walker, and the doors stay free', () => {
+  for (const [a, b] of [wall, gate, wallEnd])
+    for (const t of [0.05, 0.5, 0.95])
+      assert.ok(!streetClear(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, 0.33))
+  for (const { at } of shrubs) assert.ok(!streetClear(...at, 0.33), 'a shrub to walk through at ' + at)
+  for (const { id, at } of doors) {
+    const [s, r] = local(at)
+    assert.ok(streetClear(...line(s, r - Math.sign(r) * 0.6).at, 0.33), id + ': no room before the door')
+  }
 })

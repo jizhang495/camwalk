@@ -46,27 +46,41 @@ export const lines: [side: -1 | 1, from: number, to: number][] = [
   [-1, 83.2, 124.5],
 ]
 /** Gault, 2 m high, from the back of the corner house to 2, with a boarded gate. */
-export const wall = [line(13.4, 2.6).at, line(27.4, 2.56).at],
-  gate = [line(27.4, 2.56).at, line(28.5, 2.55).at],
-  wallEnd = [line(28.5, 2.55).at, line(32.8, 2.5).at]
+export const wall = [line(13.4, 2.6).at, line(27.4, 2.53).at],
+  gate = [line(27.4, 2.53).at, line(28.5, 2.52).at],
+  wallEnd = [line(28.5, 2.52).at, line(32.8, 2.5).at]
 export const lamp = line(24, 2.2)
 
-const [x, z] = lamp.at,
-  r = 0.08
+/** Beside the doors of 23 to 35. A walker keeps off all but their outer leaves. */
+export const shrubs = (
+  [
+    [85.6, 1.25],
+    [90, 1.3],
+    [91.6, 1.1],
+    [95.6, 1.2],
+    [101, 1.35],
+    [107.6, 1.2],
+    [114.6, 1.1],
+    [123.6, 1.25],
+  ] as Vec2[]
+).map(([s, size]) => ({ at: line(s, -5.2).at, size, tint: s % 2 > 1 ? '#5d7f45' : '#6d8a4a' }))
+
+const square = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
+  [x - r, z - r],
+  [x + r, z - r],
+  [x + r, z + r],
+  [x - r, z + r],
+]
 export default {
-  bounds: [1591, -78, 1637, 45],
+  bounds: [1589, -78, 1637, 47],
   ways: ['w3987067'],
   walls: [['garden', [wall[0], wallEnd[1]], 0.24, 2]],
   solids: [
-    [
-      'lamp',
-      [
-        [x - r, z - r],
-        [x + r, z - r],
-        [x + r, z + r],
-        [x - r, z + r],
-      ],
-      3,
-    ],
+    ['lamp', square(lamp.at, 0.08), 3],
+    ...shrubs.map(({ at, size }, i): [string, ReturnType<typeof square>, number] => [
+      'shrub-' + i,
+      square(at, 0.36 * size),
+      size,
+    ]),
   ],
 } satisfies PlacePlan
