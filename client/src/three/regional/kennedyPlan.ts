@@ -32,6 +32,7 @@ export function butteryRing(ring: Vec2[]): Vec2[] {
 export const front = { at: [-809.7, 416.1] as Vec2, turn: Math.atan2(416.1 - 418, -780.8 + 809.7) }
 /** Taller shrubs of its border: place, width and height. By eye from the view of 2000 and the college's own pages. */
 export const shrubs: [u: number, v: number, w: number, h: number][] = [
+  [6.5, 0.8, 1.1, 0.8],
   [8.3, 1.3, 1.1, 1.3],
   [21.2, 1.5, 1.4, 1.3],
   [23.4, 1.2, 1.2, 1.1],

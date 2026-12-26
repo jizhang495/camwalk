@@ -97,7 +97,8 @@ function pavilion(
       [4.4, 2.05],
       [7.75, 1.85],
     ])
-    for (const s of sides) pilaster(k, s * (w / 2 - 0.3), 0.6, stages)
+    // Round the corner by a centimetre, clear of the face of the return wall.
+    for (const s of sides) pilaster(k, s * (w / 2 - 0.288), 0.6, stages)
     aedicule(k, 0, head + 0.05, ...gable)
   })
   for (const [p, q, n] of [

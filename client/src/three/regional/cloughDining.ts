@@ -395,7 +395,7 @@ export function diningHall(k: Kit, p: Vec2[], base: number) {
   // West gable, above the terrace of the link.
   const west = w0[0] + 0.1
   side(k, [west, north - 0.1], [west, w0[1]], (w) => {
-    k.box(0, (6 + 8.1) / 2, -0.17, w, 2.1, 0.34, red)
+    k.box(0, (6 + 8.1) / 2, -0.182, w, 2.1, 0.34, red)
     k.box(w / 2 - 2.1, (base + 6) / 2, -0.17, 4.2, 6 - base, 0.34, rubbed)
     wavy(k, 0.1, 8, { half: 3.75, rise: 4.35, plaque: false, broad: true })
     k.box(w / 2 - 0.28, 7.3, -0.05, 0.6, 1.5, 0.5, rubbed)
