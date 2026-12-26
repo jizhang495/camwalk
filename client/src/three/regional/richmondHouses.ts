@@ -110,7 +110,7 @@ export function passage(
         mix(right[0], right[1], f),
         mix(right[0], right[1], h),
         mix(left[0], left[1], h),
-      ].map(([x, z]): [number, number, number] => [x, -0.028, z])
+      ].map(([x, z]): [number, number, number] => [x, -0.012, z])
       k.tri(quad[0], quad[1], quad[2], 'setts:#b5a48c')
       k.tri(quad[0], quad[2], quad[3], 'setts:#b5a48c')
     }
