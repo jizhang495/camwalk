@@ -37,7 +37,6 @@ const inns = new Set([
 const dining = new Set([
   'w135037196', // 2 Mill Road, https://fin-boys.com/contact
   'w134022602',
-  'w165370805',
   'w207224825',
   'w172917614',
   'w172917612',
