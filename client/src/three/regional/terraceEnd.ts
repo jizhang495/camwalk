@@ -99,13 +99,10 @@ function baySide(k: Kit, w: number, foot: number, net: [number, number]) {
   k.box(x, 3.17, 0.012, w, 0.56, 0.03, brown)
   k.box(x, 3.17, 0.03, wide + 0.04, 0.5, 0.03, terracotta)
   k.box(x, 3.17, 0.046, wide - 0.06, 0.4, 0.012, '#8a3f2d')
-  // Raised leaf work, only as light and dark lines
-  for (let i = 0; i < 3; i++)
-    for (let j = 0; j < 2; j++) {
-      const [u, v] = [x + (i - 1) * (wide - 0.2) * 0.34, 3.08 + j * 0.18]
-      k.box(u, v, 0.055, 0.13, 0.03, 0.012, '#b05a42', 0, 0, i % 2 ? 0.7 : -0.7)
-      k.box(u, v, 0.055, 0.13, 0.03, 0.012, '#a5523c', 0, 0, i % 2 ? -0.7 : 0.7)
-    }
+  // Leaf work round a boss, simplified to low rosettes
+  k.cyl(x, 3.17, 0.056, 0.1, 0.12, 0.02, '#99492f', 8, Math.PI / 2)
+  k.cyl(x, 3.17, 0.068, 0.04, 0.05, 0.02, '#8a3f2d', 8, Math.PI / 2)
+  for (const t of both) for (const u of both) k.cyl(x + t * (wide * 0.5 - 0.12), 3.17 + u * 0.12, 0.054, 0.045, 0.06, 0.015, '#99492f', 6, Math.PI / 2)
   cornice(k, w)
 }
 
@@ -145,8 +142,7 @@ export function endHouse(k: Kit, site: Feature) {
       cornice(k, l)
       k.rod(l - 0.16, eaves - 0.05, 0.1, l - 0.16, foot, 0.08, 0.05, iron, 7)
     })
-    // Party walls where they stand above the neighbours
-    s.wall({ a: p[6], b: [p[7][0], depth], from: 2, top: crestOf(all, p[6], [p[7][0], depth], eaves), tint: brown })
+    // Party wall over the lower roof of No. 7. The shop draws the other one.
     s.wall({ a: [-0.3, depth], b: [0, 0], from: 3, top: crestOf([main], [-0.3, depth], [0, 0], eaves), tint: brown })
 
     // Rear wing on the party wall, a low store beside it and a low room behind

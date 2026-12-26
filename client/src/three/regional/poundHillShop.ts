@@ -15,7 +15,7 @@ import { pitch, stack } from './magdaleneVillage'
 //
 // The frame runs along the front to St Peter's Street from the wall of No. 8, with z towards
 // that street and heights above one level of the sea.
-export const bricks = coat('gault:#8f7a57').tint,
+export const bricks = coat('gault:#8d7f62').tint,
   slates = coat('slate:#6c7076').tint
 const red = coat('brick:#a5513a').tint,
   navy = '#2a2f3a',

@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import { yawOf } from '../roadPlan'
-import { frameAt, solidBox, solidShrub, type Frame, type Solid } from './solidSpans'
+import { frameAt, solidBox, solidPost, type Frame, type Solid } from './solidSpans'
 
 // Porches, steps and rails of the buildings round Pound Hill and St Peter's Street, for the
 // painters in blocks/ and for walkers. Metres along one mapped wall from its left end as
@@ -82,13 +82,13 @@ const rubble = 'stock:#d9d0bd',
   coping = 'stock:#b5a892'
 export const poundWalls: { part: PoundPart; id: string; line: Vec2[]; h: number; depth: number; tint: string; cap: string }[] = [
   // Tall brick wall round the corner of Haymarket Road
-  { part: 'one', id: 'corner', line: [[-359.71, -809.03], [-355.4, -805.37], [-354.87, -805.1], homes(0.35), homes(2.2)], h: 1.5, depth: 0.24, tint: 'gault:#a5977a', cap: 'gault:#8f8268' },
+  { part: 'one', id: 'corner', line: [[-359.71, -809.03], [-355.4, -805.37], [-354.87, -805.1], homes(0.35), homes(2.2)], h: 1.5, depth: 0.24, tint: 'stock:#cbbfa3', cap: 'stock:#a89b80' },
   { part: 'one', id: 'low', line: [homes(2.2), homes(5.9)], h: 0.5, depth: 0.3, tint: rubble, cap: coping },
   { part: 'two', id: 'low', line: [homes(7.3), homes(14.3), [-349.0, -821.2]], h: 0.5, depth: 0.3, tint: rubble, cap: coping },
   { part: 'hall', id: 'court', line: [[-342.65, -834.45], court(0.1), court(5.9)], h: 0.68, depth: 0.3, tint: rubble, cap: coping },
   { part: 'hall', id: 'pier', line: [court(5.9), court(6.3)], h: 0.8, depth: 0.4, tint: 'brick:#a2684f', cap: coping },
   { part: 'hall', id: 'side', line: [[-336.45, -839.8], [-338.4, -843.35]], h: 0.42, depth: 0.28, tint: 'brick:#a2684f', cap: coping },
-  { part: 'eight', id: 'front', line: [[-309.62, -843.35], [-306.43, -840.7]], h: 0.5, depth: 0.26, tint: 'gault:#8f8268', cap: coping },
+  { part: 'eight', id: 'front', line: [[-309.62, -843.35], [-306.43, -840.7]], h: 0.5, depth: 0.26, tint: 'stock:#b3a588', cap: coping },
 ]
 const yellow = ['#8a8f45', '#7d8a48', '#6f7f45', '#97984f'],
   grey = ['#7c8a68', '#6d7c5c', '#8b9676', '#5f6f50'],
@@ -111,9 +111,14 @@ export const hoops: { from: Vec2; to: Vec2; n: number }[] = [
   { from: [-343.9, -836.4], to: [-343.2, -836.0], n: 2 },
 ]
 const span = (id: string, a: Vec2, b: Vec2, depth: number, h: number): Solid => solidBox(id, frameAt([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], yawOf(a, b)), 0, 0, Math.hypot(b[0] - a[0], b[1] - a[1]), depth, h)
+/** No. 2: the boxed bay, and the rear corner that the map leaves out. */
+const twoFront = wallOf('w192248561', 0, 8),
+  twoLow = wallOf('w192248561', 2, 8)
+const twoSolids = [...(twoLow ? [solidBox('pound-two-bay', twoLow, 2.33, 0.2, 1.5, 0.42, 2.4)] : []), ...(twoFront ? [solidBox('pound-two-corner', twoFront, 9.58, -7.25, 0.95, 1.6, 5)] : [])]
 const boundary: Solid[] = [
+  ...twoSolids,
   ...poundWalls.flatMap(({ part, id, line, h, depth }) => line.slice(1).map((b, i) => span(`pound-${part}-${id}-${i}`, line[i], b, depth, h))),
-  ...poundShrubs.flatMap(({ part, at, r, h }, i) => solidShrub(`pound-${part}-shrub-${i}`, at, 2 * r, h)),
+  ...poundShrubs.map(({ part, at, r, h }, i) => solidPost(`pound-${part}-shrub-${i}`, at, 1.7 * r, h)),
   ...hoops.map(({ from, to }, i) => span(`pound-stands-${i}`, from, to, 0.56, 0.76)),
 ]
 

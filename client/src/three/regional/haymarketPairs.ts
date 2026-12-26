@@ -176,7 +176,7 @@ export const haymarketFront = (o: HaymarketFront, at: number) => (s: Stage, w: n
     const x = o.door as number
     arch(s, x, spring, 0.52)
     for (const t of both) jamb(x + t * 0.52, floor, spring, 0.2, t > 0 ? -1 : 1)
-    door(s, x, 1.04, o.paint)
+    door(s, x, 1.03, o.paint)
   }
   if (o.passage !== undefined) {
     const p = o.passage,

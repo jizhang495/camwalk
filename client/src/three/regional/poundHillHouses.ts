@@ -238,6 +238,9 @@ export function numberFour(k: Kit, site: Feature) {
     // Gable of the front part over the low roof
     s.wall({ a: [7.1, -6.62], b: [0.1, -6.62], from: base, top: crown([block], [7.1, -6.62], [0.1, -6.62], eaves), tint: pale })
 
+    // Back of the front part between the wing and the low roof
+    s.wall({ a: [7, -4.4], b: [7.1, -6.64], from: base - 0.4, top: crown([block], [6.98, -4.4], [7.08, -6.6], eaves), tint: pale })
+
     // Garage
     s.wall({ a: p[2], b: p[3], top: base, tint: pale }, (w, grade) => {
       const [x, wide] = [1.85, 2.5],
@@ -266,7 +269,7 @@ export function numberFour(k: Kit, site: Feature) {
     s.wall({ a: p[6], b: p[7], top: eaves, tint: pale }, (w, grade) => {
       const x = 1.3,
         g = grade(x)
-      k.box(x, 3.72, 0.16, 2.1, 2.1, 0.32, board)
+      k.box(x, 3.72, 0.17, 2.1, 2.1, 0.3, board)
       for (let i = 1; i < 5; i++) k.box(x, 2.68 + i * 0.13, 0.325, 2.06, 0.012, 0.01, '#17110f')
       k.at(x, 0, 0.33, 0, () => lights(k, { x: 0, y: 3.35, w: 1.9, h: 1.2 }, 3, brown, { z: 0.01, glass }))
       k.box(1.05, g + 1.05, 0.03, 1.9, 2.1, 0.05, board)
