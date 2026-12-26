@@ -136,6 +136,12 @@ export const shrubs: [x: number, z: number, size: number, tint: string][] = [
   [-296.8, -857.6, 1.3, '#5a7a43'],
 ]
 
+/** Buttresses on the front of the church, wide enough to walk into. */
+const buttresses: [at: Vec2, wide: number, deep: number][] = [
+  [[-256.4, -840.9], 0.8, 0.4],
+  [[-253, -836.9], 0.7, 0.5],
+  [[-260.9, -846.1], 0.7, 0.4],
+]
 const plan: PlacePlan = {
   bounds: [-319, -954, -228, -819],
   trees: [
@@ -158,6 +164,7 @@ const plan: PlacePlan = {
     ['shelter', shelter, 0.12, 2.5],
   ],
   solids: [
+    ...buttresses.map(([at, wide, deep], i): NonNullable<PlacePlan['solids']>[number] => ['buttress-' + i, plot(at, 2.2888, wide, deep), 3]),
     ['inn', [innAt(0, 0), innAt(innPlan.mid, 0), innAt(innPlan.mid, -7), innAt(0.42, -7.1)], 9],
     ['inn-cottage', [innAt(innPlan.mid, 0), innAt(innPlan.end, 0), innAt(19.1, -10.05), innAt(10, -9.25)], 5],
     ...[...churchCars, ...streetCars].map(({ at, yaw, scale }, i): NonNullable<PlacePlan['solids']>[number] => [

@@ -157,7 +157,7 @@ function hallFront(k: Kit, grade: (x: number) => number) {
         k.box(m + s * 0.22, hall.ridge - 0.36, 0.02, 0.07, 0.72, 0.06, faience, 0, 0, s * 0.66)
       for (const s of [-1, 0, 1]) k.box(m + s * 0.28, 1.35, -0.2, 0.025, 2.4, 0.03, '#2f3f50')
       k.box(m + 0.38, 1.15, -0.17, 0.05, 0.2, 0.08, iron)
-      k.box(m, step - 0.12, 0.2, 1.7, 0.24, 0.5, faience)
+      k.box(m, step - 0.108, 0.2, 1.7, 0.24, 0.5, faience)
       for (const x of [0.02, w - 0.02]) pier(k, x, 0.52, [[1.5, 0.5], [3.3, 0.3]], base) // prettier-ignore
       // Notice of 2024. The two lines are legible in photograph 7797440.
       k.box(w - 0.77, 2.3, 0.1, 0.94, 1.55, 0.2, '#f1efe9')
@@ -279,7 +279,7 @@ function porch(k: Kit, x: number, door: number) {
       quoins(k, s < 0 ? 0 : w, 1.4, 3.75, -s)
     }
     k.box(w / 2, top + 0.02, -out / 2 + 0.06, w + 0.24, 0.12, out + 0.24, worn)
-    k.box(w / 2, top + 0.28, -out / 2 + 0.02, w, 0.42, out + 0.04, faience)
+    k.box(w / 2, top + 0.28, -out / 2 + 0.01, w, 0.42, out + 0.06, faience)
     k.box(w / 2, top + 0.54, -out / 2 + 0.06, w + 0.24, 0.12, out + 0.24, worn)
     for (const u of [-1.55, -0.5, 0.5, 1.55]) k.box(w / 2 + u, top + 0.28, 0.06, 0.18, 0.26, 0.08, worn)
     // Glass doors in a dark steel frame, set back in the arch.
@@ -287,7 +287,7 @@ function porch(k: Kit, x: number, door: number) {
     for (const y of [door + 0.05, 2.35]) k.box(w / 2, y, -0.32, 1.62, 0.07, 0.05, steel)
     for (const s of [-1, 1]) k.box(w / 2 + s * 0.09, door + 1.05, -0.27, 0.025, 0.5, 0.03, 'metal:#b9bcbc')
     for (const [i, d] of [0.75, 0.38].entries())
-      k.box(w / 2, door - 0.09 - i * 0.18 - 0.4, d / 2 - 0.25, 2.5 - i * 0.05 + 0.4 * i, 0.98, d + 0.3 * i + 0.3, faience) // prettier-ignore
+      k.box(w / 2, door - 0.078 - i * 0.18 - 0.4, d / 2 - 0.25, 2.5 - i * 0.05 + 0.4 * i, 0.98, d + 0.3 * i + 0.3, faience) // prettier-ignore
     // Lit box above the left side of the arch, 2023 and 2024.
     k.box(0.85, top + 0.36, 0.26, 0.92, 0.46, 0.12, '#dcdcd8')
     k.sign(0.85, top + 0.36, 0.326, 0.88, 0.42, 'Methodist Church', '#f6f4ee', '#2b2b2b', 0, { font: 'Arial,sans-serif', height: 0.34, border: false }) // prettier-ignore
@@ -358,6 +358,8 @@ function towerWalls(k: Kit) {
     k.box(u, top + 1.5, v, 0.7, 0.13, 0.7, worn)
     k.cyl(u, top + 1.63, v, 0.08, 0.44, 0.16, worn, 4, 0, Math.PI / 4)
   }
+  // The tower stands a little proud of the side of the church. This closes the corner below the eaves.
+  wall(k, P(r, d), P(nave.r - 0.1, d), 5.05)
   slope(k, [at(l, 0, top + 0.28), at(r, 0, top + 0.28), at(r, d, top + 0.28), at(l, d, top + 0.28)], lead)
 }
 

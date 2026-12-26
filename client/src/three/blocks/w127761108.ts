@@ -375,7 +375,7 @@ function forecourt(k: Kit, s: Site, y: number) {
   const g = s.grade(mid, 0.6),
     risers = Math.max(2, Math.round((y - g) / 0.17))
   for (let i = 0; i < risers; i++) {
-    const top = g + ((i + 1) * (y - g)) / risers,
+    const top = g + ((i + 1) * (y - g)) / risers + 0.012, // clear of the threshold
       z = giles.steps - i * 0.24
     k.box(mid, (top + g - 0.3) / 2, z - 0.8, 1.7 + (z > -0.3 ? 1.37 : -0.03), top - g + 0.3, 1.6, '#9a978f')
   }
