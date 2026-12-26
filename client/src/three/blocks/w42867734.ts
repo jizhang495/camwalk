@@ -84,7 +84,7 @@ export default {
   id: 'w42867734',
   name: 'TK Maxx and Homesense, Beehive Centre',
   aliases: ['TK Maxx Beehive Centre', 'Homesense Beehive Centre', 'Unit 10A Beehive Centre'],
-  view: [1906.8, -314.8, 1925.65, -307.95, 3.9],
+  view: [1912.5, -304, 1925.65, -307.95, 3.9],
   eaves: h,
   roofRise: 2,
   mass: (k, site) => retailPair(k, site, h, '10A', board, stock),
