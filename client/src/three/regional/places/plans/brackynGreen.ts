@@ -323,10 +323,11 @@ export default {
   ],
   walls: [
     // Along the footway of the main arm: brown pales and new boards north, white panels south.
+    // The pales begin behind the south part of 68, which was built in 2019.
     [
       'pales',
       [
-        [2019.6, 1080.7],
+        [2009.2, 1078.5],
         [2007.2, 1078.1],
       ],
       0.08,

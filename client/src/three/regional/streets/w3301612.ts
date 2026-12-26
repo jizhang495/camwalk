@@ -214,10 +214,8 @@ export default {
           'C',
           {
             flatBacks: true,
-            garden: 'wall',
-            gardenWall: 'brick:#80503c',
-            flank: 'wall',
-            piers: 'cap',
+            // Its wall with a scalloped top is in ../coleridgeRoadPlan.ts.
+            garden: 'open',
             drive: 'none',
             paint: '#8b9093',
             walls: {
@@ -395,8 +393,8 @@ export default {
         ],
       ],
     },
-    // 131 and 133, two homes in one outline: tile-hung bays and, in 2013, a tile-hung dormer in the
-    // south slope.
+    // 131 and 133, two homes in one outline: tile-hung bays. The dormer in the south slope is in
+    // ../coleridgeRoadPlan.ts.
     {
       type: 'tiledSemi',
       ...north,
@@ -1115,7 +1113,7 @@ export default {
         ['w430040720', 'R', { garden: 'hedge', drive: 'none', paint: '#6d2f2a' }],
       ],
     },
-    // 199 and 201. The boarded carport in front of 201 is open in the photographs. Here it has a door.
+    // 199 and 201, dark roofs. The boarded garage in 7341763 belongs to 203 and 205.
     {
       type: 'tallBaySemi',
       ...southPair,
@@ -1124,28 +1122,11 @@ export default {
       depth: 7.9,
       wall: 'render:#e9e6dc',
       upper: 'render:#e9e6dc',
+      cover: 'plain:#64493d',
+      crest: '#8f6a55',
       homes: [
         ['w170441318', 'L', { garden: 'hedge', drive: 'none', paint: '#e6e4dc' }],
-        [
-          'w430040740',
-          'R',
-          {
-            garden: 'hedge',
-            drive: 'none',
-            paint: '#33363b',
-            add: [
-              room(0.3, 4.5, -9, -4.4, {
-                eaves: 2.3,
-                ridge: 3.3,
-                roof: 'gable',
-                wall: 'plank:#9a968c',
-                cover: 'slate:#54575b',
-                garage: true,
-                paint: '#7d6348',
-              }),
-            ],
-          },
-        ],
+        ['w430040740', 'R', { garden: 'privet', drive: 'none', paint: '#33363b' }],
       ],
     },
 

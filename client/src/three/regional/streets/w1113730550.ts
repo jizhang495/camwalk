@@ -68,6 +68,9 @@ const terrace: Omit<HomeRow, 'homes'> = {
   eaves: 5.6,
   ridge: 7.85,
   depth: 7.2,
+  // Dark grey-brown slates, as in the photographs of 2018 to 2026.
+  cover: 'slate:#5b5954',
+  crest: '#55534f',
   // Cuts the outline off behind the main roof. The wings follow the survey.
   setBack: 0.01,
   outrigger: false,
@@ -743,7 +746,7 @@ export default {
         [0.2, 0.95, 2],
         [0.7, 1.3, 2],
       ],
-      footway: 5.4,
+      footway: 5.8,
       yard: boards(17),
       garden: 'hedge',
       drive: 'none',
@@ -766,7 +769,7 @@ export default {
       stackWall: 'gault:#8d7a5e',
       stackBand: 'brick:#7e4636',
       gutter: '#2c2d2f',
-      footway: 5.4,
+      footway: 5.8,
       drive: 'none',
       yard: boards(17),
       homes: [

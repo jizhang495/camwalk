@@ -540,6 +540,9 @@ export default {
       eaves: 5.6,
       ridge: 7.85,
       depth: 7,
+      // The same slates as the other terraces of the road.
+      cover: 'slate:#5b5954',
+      crest: '#55534f',
       stretch: [1.8, 0],
       // Cuts the outline off behind the main roof.
       setBack: 0.01,
