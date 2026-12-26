@@ -59,7 +59,7 @@ export default {
     if (index === 0) kerbMarks(k, way, edges, lines, [], sides)
   },
   *paint(k) {
-    pave(k, blocks, 0.006, 'herringbone:#b3a199')
+    pave(k, blocks, 0.006, 'herringbone:#e4eeec')
     pave(k, corner, 0.02, tarmac)
     pave(k, cobbles, 0.064, 'cobble:#cdbda6')
     along(k, cornerKerb, 0.6, (size) => k.box(0, -0.03, 0, size + 0.03, 0.11, 0.13, 'stone:#b2ada3'))

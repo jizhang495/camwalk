@@ -115,7 +115,10 @@ export const posts = [-1, 1].flatMap((s) =>
 )
 export default {
   bounds: [102, -546, 176, -474],
-  walls: [['hostel', wallLine, 0.34, 1.75]],
+  walls: [
+    ['hostel', wallLine, 0.34, 1.75],
+    ['barrier', barrier, 0.08, 1.02],
+  ],
   solids: [
     ...posts.map((p, i) => box('post-' + i, p, walkYaw, 0.16, 0.16, 2.4)),
     box('table', pergola.at, walkYaw, 3.6, 2, 0.9),
