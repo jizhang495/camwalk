@@ -11,14 +11,14 @@ import { inset } from './youngCampusPlan'
 // edges and brown louvres. Points are map positions, heights are above the ground floor.
 
 /** Pale brown brick. The cream and the burnt bricks lie on it, see `mottle`. */
-export const campusBrick = coat('gault:#ab9172')
-export const zinc = '#5a5d61',
-  slab = '#46494d',
+export const campusBrick = coat('gault:#bb9f80')
+export const zinc = '#7d8287',
+  slab = '#666a70',
   frame = '#2b2e32',
   felt = '#73767a',
   timber = '#7d5236'
-const cream = '#ddd2bd',
-  burnt = '#85694c'
+const cream = '#e6dccb',
+  burnt = '#96785a'
 
 /** The frame of the map, with heights above the ground floor of a building. */
 export function mapSite(k: Kit, site: Feature): Site {
@@ -40,7 +40,7 @@ const noise = (n: number) => {
   return v - Math.floor(v)
 }
 /** Single cream and burnt bricks, `per` in a square metre, on the courses of a wall. */
-export function mottle(k: Kit, w: number, low: number, high: number, holes: Opening[], seed: number, per = 4) {
+export function mottle(k: Kit, w: number, low: number, high: number, holes: Opening[], seed: number, per = 7) {
   const count = Math.round(w * (high - low) * per),
     out = 0.005
   for (let i = 0; i < count; i++) {
@@ -60,7 +60,7 @@ export function mottle(k: Kit, w: number, low: number, high: number, holes: Open
       )
     )
       continue
-    sheet(k, x, x + wide, y, y + 0.063, out, noise(n + 1.7) < 0.76 ? cream : burnt)
+    sheet(k, x, x + wide, y, y + 0.063, out, noise(n + 1.7) < 0.82 ? cream : burnt)
   }
 }
 let seeds = 0
@@ -75,7 +75,7 @@ export function brickWall(
     base,
     ops = [],
     phase = 0,
-    per = 4,
+    per = 7,
     seed = (seeds = (seeds + 1) % 50),
   }: { top: number; base?: number; ops?: Opening[]; phase?: number; per?: number; seed?: number },
   paint?: (w: number) => void
@@ -87,7 +87,7 @@ export function brickWall(
   })
 }
 /** The same round a curve of short chords, with the bricks in line. */
-export function brickCurve(k: Kit, s: Site, line: Vec2[], top: number, base?: number, per = 4) {
+export function brickCurve(k: Kit, s: Site, line: Vec2[], top: number, base?: number, per = 7) {
   let run = 0
   for (let i = 1; i < line.length; i++) {
     const [a, b] = [line[i - 1], line[i]]

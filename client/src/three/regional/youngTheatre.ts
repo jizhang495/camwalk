@@ -24,9 +24,13 @@ import { annexe, inset, inWall, link, range, stores, theatre as plan } from './y
 // The lecture theatre between Young Street and the range: a bow of green copper over a floor
 // of brick on columns, with black fins under a roof that falls in waves to the east.
 
-const copper = ['#74c9b8', '#6cc2b1', '#7bcebd', '#66bbab']
-const floor = 3,
-  sill = 5.95
+const copper = ['#8fdccc', '#86d5c4', '#97e2d2', '#80cebe']
+const floor = 2.6,
+  sill = 5.35,
+  /** Lower edges of the second and the third band of copper, and the foot of the fins. */
+  second = 7.1,
+  third = 9.3,
+  crown = 12.58
 type Theatre = NonNullable<typeof plan>
 /** Metres east of the bow along Young Street, and the top of the roof there. */
 const waves: Vec2[] = [
@@ -56,9 +60,9 @@ function band(k: Kit, w: number, low: number, top: number, out: number, phase: n
   for (let i = 0; i < n; i++) {
     const [l, r] = [(w * i) / n, (w * (i + 1)) / n]
     sheet(k, l, r, low, top, out, copper[(i * 3 + phase) % 4])
-    k.box(l + 0.012, (low + top) / 2, out + 0.02, 0.024, top - low, 0.04, '#5aa898')
+    k.box(l + 0.012, (low + top) / 2, out + 0.02, 0.024, top - low, 0.04, '#6fbfae')
   }
-  k.box(w / 2, low - 0.02, out / 2, w, 0.05, out + 0.05, '#4f9a8b')
+  k.box(w / 2, low - 0.02, out / 2, w, 0.05, out + 0.05, '#62b0a0')
 }
 /** Black panel with upright fins under the roof. */
 function fins(k: Kit, w: number, low: number, top: (x: number) => number, glazed: boolean) {
@@ -150,21 +154,21 @@ function bowFront(k: Kit, s: Site, { bow }: Theatre, under: (q: Vec2) => number)
     const low = i >= mid - 1 && i <= mid + 2,
       tall = i >= mid - 1 && i <= mid + 1
     if (low) {
-      glassWall(k, 0, w, 3.75, sill, { bay: w, z: -0.12 })
+      glassWall(k, 0, w, 3.2, sill, { bay: w, z: -0.12 })
       k.box(w / 2, sill, 0, w, 0.12, 0.2, slab)
     }
     for (const [n, [y, Y]] of (
       [
-        [sill, 7.95],
-        [7.85, 9.95],
-        [9.85, 12.05],
+        [sill, second + 0.05],
+        [second - 0.05, third + 0.05],
+        [third - 0.05, crown - 0.07],
       ] as Vec2[]
     ).entries()) {
       if (tall && n < 2) continue
       band(k, w, y, Y, 0.06 + n * 0.09, i + n)
     }
-    if (tall) glassWall(k, 0, w, sill, 9.85, { bay: w, rails: [7.9], z: -0.12, glass: 'glass:#5c6874' })
-    fins(k, w, 12.12, (x) => under(a) + ((under(b) - under(a)) * x) / w, i > mid - 5 && i < mid + 4)
+    if (tall) glassWall(k, 0, w, sill, third, { bay: w, rails: [second], z: -0.12, glass: 'glass:#5c6874' })
+    fins(k, w, crown, (x) => under(a) + ((under(b) - under(a)) * x) / w, i > mid - 5 && i < mid + 4)
   })
   // Brick below: single windows in every other chord.
   let phase = 0
@@ -174,10 +178,10 @@ function bowFront(k: Kit, s: Site, { bow }: Theatre, under: (q: Vec2) => number)
     const big = i >= mid - 1 && i <= mid + 2,
       single = !big && Math.abs(i - mid) % 3 === 0
     const o = big
-      ? opening(w / 2, w, 3.75, sill, 0.12)
-      : opening(w / 2, Math.min(0.8, w - 0.06), 4.15, 5.75, 0.16)
+      ? opening(w / 2, w, 3.2, sill, 0.12)
+      : opening(w / 2, Math.min(0.8, w - 0.06), 3.55, 5.1, 0.16)
     brickWall(k, s, a, b, { top: sill, base: floor, ops: big || single ? [o] : [], phase, seed: i + 7 }, () => {
-      if (single) darkWindow(k, o, { transom: 4.6 })
+      if (single) darkWindow(k, o, { transom: 3.95 })
     })
     phase += w
   }
@@ -189,9 +193,9 @@ function youngStreet(k: Kit, s: Site, { p }: Theatre, under: (q: Vec2) => number
     start = 0.93
   const high = (x: number) => under(inWall(a, b, x))
   const ops: Opening[] = [2.6, 5, 7.4, 9.8, 12.4, 15.2, 18.4, 21.4].map((x) =>
-    opening(x - start, x > 14 ? 1.25 : 0.95, 3.95, 5.75, 0.18)
+    opening(x - start, x > 14 ? 1.25 : 0.95, 3.4, 5.1, 0.18)
   )
-  const last = opening(26.4 - start, 2.9, 3.7, 6.3, 0.25, slab)
+  const last = opening(26.4 - start, 2.9, 3.2, 5.9, 0.25, slab)
   // The brick runs up behind the copper, which ends in steps.
   brickWall(
     k,
@@ -202,34 +206,34 @@ function youngStreet(k: Kit, s: Site, { p }: Theatre, under: (q: Vec2) => number
     () =>
       ops
         .filter((o) => o.x < 13.4)
-        .forEach((o) => darkWindow(k, o, { transom: 4.45, blind: o.x % 3 > 1.6 ? 0.8 : 0 }))
+        .forEach((o) => darkWindow(k, o, { transom: 3.9, blind: o.x % 3 > 1.6 ? 0.8 : 0 }))
   )
   const shift = 14.6 - start
   const east = [...ops.filter((o) => o.x > 13.4), last].map((o) => ({ ...o, x: o.x - shift }))
-  brickWall(k, s, inWall(a, b, 14.6), b, { top: 8.3, base: floor, ops: east, seed: 73 }, (w) => {
+  brickWall(k, s, inWall(a, b, 14.6), b, { top: 8, base: floor, ops: east, seed: 73 }, (w) => {
     east.forEach((o, i) => darkWindow(k, o, { transom: o.low + 0.55, parts: i === east.length - 1 ? 2 : 1 }))
     // Ribbon of glass, grey beam and black mesh.
-    k.box(w / 2, 8.33, 0.02, w, 0.09, 0.32, '#c9c4b8')
-    glassWall(k, 0.35, w, 8.36, 9.85, { bay: 1.9, z: -0.1, glass: 'glass:#61707e' })
-    k.box(0.17, 9.1, -0.02, 0.36, 1.55, 0.2, '#85888b')
+    k.box(w / 2, 8.03, 0.02, w, 0.09, 0.32, '#c9c4b8')
+    glassWall(k, 0.35, w, 8.06, 9.85, { bay: 1.9, z: -0.1, glass: 'glass:#61707e' })
+    k.box(0.17, 8.95, -0.02, 0.36, 1.8, 0.2, '#85888b')
   })
   onEdge(k, a, b, () => {
     // Copper with stepped ends.
     k.at(start, 0, 0, 0, () => {
-      band(k, 14.2 - start, sill, 7.95, 0.06, 1)
-      band(k, 9.3 - start, 7.85, 9.95, 0.15, 2)
-      band(k, 7.3 - start, 9.85, 12.05, 0.24, 3)
+      band(k, 14.2 - start, sill, second + 0.05, 0.06, 1)
+      band(k, 9.3 - start, second - 0.05, third + 0.05, 0.15, 2)
+      band(k, 7.3 - start, third - 0.05, crown - 0.07, 0.24, 3)
     })
-    k.at(10.4, 0, 0, 0, () => band(k, 5.2, 7.85, 9.95, 0.15, 0))
+    k.at(10.4, 0, 0, 0, () => band(k, 5.2, second - 0.05, 9.95, 0.15, 0))
     // Slit window between the two sheets.
-    glassWall(k, 9.3, 10.4, 7.9, 9.95, { bay: 1.1, z: 0.02 })
+    glassWall(k, 9.3, 10.4, second, 9.95, { bay: 1.1, z: 0.02 })
     // Fins above, lower beyond the grey frame.
     const stops = [start, 2.4, 4.2, 6.4, 7.3]
     for (let i = 1; i < stops.length; i++)
       k.at(stops[i - 1], 0, 0, 0, () =>
-        fins(k, stops[i] - stops[i - 1], 12.12, (x) => high(stops[i - 1] + x), i < 3)
+        fins(k, stops[i] - stops[i - 1], crown, (x) => high(stops[i - 1] + x), i < 3)
       )
-    k.box(7.42, 11, 0.12, 0.3, 2.5, 0.42, zinc)
+    k.box(7.42, 11, 0.12, 0.3, 2.8, 0.42, zinc)
     const more = [7.55, 8.6, 14.6]
     for (let i = 1; i < more.length; i++)
       k.at(more[i - 1], 0, 0, 0, () =>
@@ -257,7 +261,9 @@ function lane(k: Kit, s: Site, { p, bow }: Theatre, under: (q: Vec2) => number) 
   const [a, b] = [p[4], bow[0]],
     w = Math.hypot(b[0] - a[0], b[1] - a[1])
   const high = (x: number) => under(inWall(a, b, x))
-  const ops = [1.1, 9.6, 12.4, 15.2, 18].filter((x) => x < w - 0.8).map((x) => opening(x, 1.2, 4, 5.8, 0.18))
+  const ops = [1.1, 9.6, 12.4, 15.2, 18]
+    .filter((x) => x < w - 0.8)
+    .map((x) => opening(x, 1.2, 3.45, 5.15, 0.18))
   const step = 11.6
   brickWall(
     k,
@@ -265,7 +271,7 @@ function lane(k: Kit, s: Site, { p, bow }: Theatre, under: (q: Vec2) => number) 
     a,
     inWall(a, b, step),
     { top: 9.85, base: floor, ops: ops.filter((o) => o.x < step - 1), seed: 81 },
-    () => ops.filter((o) => o.x < step - 1).forEach((o) => darkWindow(k, o, { transom: 4.55 }))
+    () => ops.filter((o) => o.x < step - 1).forEach((o) => darkWindow(k, o, { transom: 4 }))
   )
   brickWall(
     k,
@@ -279,10 +285,10 @@ function lane(k: Kit, s: Site, { p, bow }: Theatre, under: (q: Vec2) => number) 
       seed: 83,
     },
     (rest) => {
-      ops.filter((o) => o.x > step).forEach((o) => darkWindow(k, { ...o, x: o.x - step }, { transom: 4.55 }))
-      band(k, rest, sill, 7.95, 0.06, 0)
-      band(k, rest - 1.4, 7.85, 9.95, 0.15, 1)
-      k.at(rest - 7, 0, 0, 0, () => band(k, 7, 9.85, 12.05, 0.24, 2))
+      ops.filter((o) => o.x > step).forEach((o) => darkWindow(k, { ...o, x: o.x - step }, { transom: 4 }))
+      band(k, rest, sill, second + 0.05, 0.06, 0)
+      band(k, rest - 1.4, second - 0.05, third + 0.05, 0.15, 1)
+      k.at(rest - 7, 0, 0, 0, () => band(k, 7, third - 0.05, crown - 0.07, 0.24, 2))
     }
   )
   onEdge(k, a, b, () => {
@@ -291,7 +297,7 @@ function lane(k: Kit, s: Site, { p, bow }: Theatre, under: (q: Vec2) => number) 
       const [l, r] = [Math.min(stops[i - 1], w), Math.min(stops[i], w)]
       if (r - l < 0.1) continue
       k.at(l, 0, 0, 0, () =>
-        fins(k, r - l, i < 5 ? 9.95 : 12.12, (x) => Math.max(i < 5 ? 10 : 12.2, high(l + x)), i > 3)
+        fins(k, r - l, i < 5 ? 9.95 : crown, (x) => Math.max(i < 5 ? 10 : crown + 0.1, high(l + x)), i > 3)
       )
     }
   })
@@ -384,7 +390,7 @@ function ground(k: Kit, s: Site, { p, bow, under, columns }: Theatre) {
     // The last five carry the brick box.
     const foot = s.grade(...at) - 0.1,
       top = i > 9 ? 2.78 : floor
-    k.cyl(at[0], (foot + top) / 2, at[1], 0.17, 0.17, top - foot, 'stone:#b8b0a2', 14)
+    k.cyl(at[0], (foot + top) / 2, at[1], 0.17, 0.17, top - foot, 'stone:#cdc4b4', 14)
   }
   // Ceiling between the glass and the walls above.
   const rim: Vec2[] = [...bow, p[3], p[4]]

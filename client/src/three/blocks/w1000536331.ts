@@ -8,7 +8,8 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/5708583 (John Sutton, 16 March 2018)
 // https://www.geograph.org.uk/photo/5708910 and https://www.geograph.org.uk/photo/4982279
 // (N Chadwick, 12 November 2017 and 12 March 2016, the passage)
-// https://www.geograph.org.uk/photo/5884910 (N Chadwick, 21 April 2018, the west end)
+// https://www.geograph.org.uk/photo/5884913 (N Chadwick, 21 April 2018, the east end)
+// https://www.geograph.org.uk/photo/7826244 (N Chadwick, 16 July 2023, the west end)
 // The court side follows the architects' pictures shown in April 2016,
 // https://e-architect.com/cambridge/anglia-ruskin-university-building-cambridge
 //

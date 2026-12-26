@@ -64,7 +64,8 @@ export function inset(line: Vec2[], d: number): Vec2[] {
   return line.map((p, i) => {
     const m = normal(line[i && i - 1], line[i || 1]),
       n = i < line.length - 1 ? normal(p, line[i + 1]) : m,
-      f = d / (1 + m[0] * n[0] + m[1] * n[1])
+      // A sharp corner is cut short.
+      f = d / Math.max(0.6, 1 + m[0] * n[0] + m[1] * n[1])
     return [p[0] + (m[0] + n[0]) * f, p[1] + (m[1] + n[1]) * f]
   })
 }
@@ -258,11 +259,11 @@ if (theatre) {
   rings.push([theatreId, under])
   columns.forEach((at, i) => solids.push(solidPost('young-column-' + i, at, 0.36, 2.9)))
   cover([p[3], back[0], back[1], joint], 2.75, 6.3)
-  cover([p[2], p[3], inWall(p[2], p[3], 29.7, 1.6), inWall(p[2], p[3], 0, 1.6)], 3, 9)
+  cover([p[2], p[3], inWall(p[2], p[3], 29.7, 1.6), inWall(p[2], p[3], 0, 1.6)], 2.6, 9)
   const west = inset(bow, 1.4)
   for (let i = 3; i < bow.length - 1; i += 3) {
     const j = Math.min(i + 3, bow.length - 1)
-    cover([bow[i], bow[j], west[j], west[i]], 3, 12)
+    cover([bow[i], bow[j], west[j], west[i]], 2.6, 12)
   }
   if (range) {
     const [a, b] = [range.p[0], range.p[1]]
