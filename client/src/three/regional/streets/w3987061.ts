@@ -38,7 +38,8 @@ export default {
       eaves: 5.25,
       ridge: 6.4,
       depth: 4.45,
-      plot: 1.5,
+      plot: 1.05,
+      garden: 'open',
       lower: [
         [0.46, 0.6, 1],
         [0.76, 1.5, 2],

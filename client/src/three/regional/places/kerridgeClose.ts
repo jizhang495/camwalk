@@ -33,8 +33,8 @@ import {
 const timber = ['#4c362b', '#432f26', '#553d31', '#3d2b23'],
   rail = '#3b2a22',
   felt = '#8d8a84'
-const blocks = 'herringbone:#c6ab93',
-  course = 'pavers:#8d6f61',
+const blocks = 'herringbone:#e6d6c4',
+  course = 'pavers:#9c8375',
   slab = 'flags:#c3bcae',
   soil = 'soil:#5b4a3c'
 const leaf = ['#5c7a40', '#6d8747', '#4c6a3c', '#7d8f4c']
@@ -220,10 +220,10 @@ export default {
     planting(
       k,
       [
-        [1600, 221.2],
+        [1599.8, 221.1],
         [1620, 223],
-        [1619.6, 224.9],
-        [1600, 223.4],
+        [1619.8, 224.1],
+        [1599.8, 222.6],
       ],
       [12, 1],
       1.1,

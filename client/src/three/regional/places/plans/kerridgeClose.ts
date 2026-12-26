@@ -114,13 +114,35 @@ export const paving: Vec2[][] = [
     [1590.1, 223.6],
   ],
 ]
-/** Slabs: the path along the doors of 14 to 20, and the ways through at both ends. */
+/** Slabs: the path along the doors of 14 to 20, then those before the gates of 21 to 40. */
 export const slabs: Vec2[][] = [
   [
     [1643, 223.1],
     [1645.1, 199],
     [1647.7, 199],
     [1645.3, 225],
+  ],
+  [
+    [1622.6, 227.4],
+    [1646.8, 230.6],
+    [1647.9, 230.8],
+    [1648.1, 229.3],
+    [1622.7, 226],
+  ],
+  [
+    [1621.8, 242.4],
+    [1644.8, 245.5],
+    [1644.8, 246.3],
+    [1621.6, 243.6],
+  ],
+  [
+    [1599.7, 224.8],
+    [1607.4, 225.8],
+    [1607.6, 224.3],
+    [1622.6, 226.2],
+    [1622.7, 224.6],
+    [1607.7, 222.8],
+    [1599.6, 222.8],
   ],
 ]
 /** Beds with a kerb of bricks on edge. */
@@ -153,10 +175,9 @@ export const beds: Record<'cherry' | 'north' | 'laurel' | 'lane' | 'terrace', Ve
     [1599.5, 220.8],
     [1612.7, 222],
     [1620.4, 222.7],
-    [1619.9, 225.4],
-    [1607.6, 224],
-    [1607.4, 225.4],
-    [1599.7, 224.6],
+    [1620.1, 224.4],
+    [1607.7, 222.9],
+    [1599.6, 222.9],
   ],
 }
 /** Cars across the bays: middle, the way it points in degrees from the north, and the paint. */
@@ -165,7 +186,7 @@ const parked: [x: number, z: number, turn: number, paint: number][] = [
   [1627.5, 210.1, 96, 4],
   [1626.7, 217.9, 276, 2],
   [1617.7, 198.6, 96, 1],
-  [1594.9, 222.1, 6, 3],
+  [1593.2, 221.8, 6, 3],
 ]
 export const cars = parked.map(([x, z, turn, paint]) => ({
   centre: [x, z] as Vec2,
@@ -221,9 +242,9 @@ export default {
   trees: [
     [...cherry, 7.8, 9.5, 'Prunus'],
     // Before the terrace
-    [1601.4, 222.4, 4.2, 2.8],
-    [1605.9, 223.1, 6, 3.6],
-    [1612.2, 223.6, 5.4, 3.8],
+    [1601.4, 221.9, 4.2, 2.8],
+    [1605.9, 222.2, 6, 3.6],
+    [1612.2, 222.7, 5.4, 3.8],
     [1617, 223.7, 5, 3.2],
   ],
   walls: [

@@ -14,7 +14,7 @@ import type { StreetStudy } from '../streetStudies'
 // roof climbs from the street to 10 m, 5.3 m in, and drops 1.7 m to a flat roof behind.
 // Estimated: the number of houses, from the width of the one in the photograph, and
 // that the other two rows look the same. ../places/ainsworthPlace.ts adds the balconies.
-const teal = '#3c9c96'
+const teal = '#5fa9a6'
 const row = {
   type: 'garageTown',
   eaves: 8.05,

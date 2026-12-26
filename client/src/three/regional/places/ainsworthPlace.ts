@@ -16,10 +16,10 @@ import { beds, cars, hedge, paving, shrubs, strips } from './plans/ainsworthPlac
 // the north end, both groups of evergreens and four cars on the drives.
 // Estimated: that every house has such a balcony, the narrow strips between the doors,
 // each plant and the cars.
-const blocks = 'herringbone:#b9a493',
+const blocks = 'herringbone:#cfc3b8',
   edge = 'pavers:#85766c',
   soil = 'soil:#56473a',
-  steel = '#4aa39c',
+  steel = '#68aeaa',
   white = '#f0eee8'
 const leaf = ['#4f6d3c', '#5f7f42', '#466338', '#6d8747']
 
@@ -90,7 +90,7 @@ export default {
     for (const s of [-1, 1]) band(s * half - 0.11, s * half + 0.11, -0.004, edge)
   },
   *paint(k) {
-    for (const ring of paving) pave(k, ring, -0.0165, blocks)
+    for (const ring of paving) pave(k, ring, -0.0115, blocks)
     yield
     for (const id of ['w37652060', 'w134468507', 'w134468505'])
       for (const plan of homePlans.get(id) ?? []) {

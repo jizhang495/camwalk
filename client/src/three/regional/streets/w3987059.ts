@@ -17,7 +17,7 @@ import type { StreetStudy } from '../streetStudies'
 // (12/0935/FUL).
 // Estimated: which houses have a roof light, the shade of single doors, all end
 // walls, and that 14 to 20 and 21 to 40, which no photograph shows, look like the rest.
-const mottled = 'brick:#c3a684'
+const mottled = 'brick:#d0b68e'
 const brown = '#4a3328'
 const row = {
   type: 'leanPorch',
@@ -29,7 +29,7 @@ const row = {
   frame: '#3b2a24',
   sill: '#3b2a24',
   gutter: '#2e2a29',
-  porchSize: [1.36, 0.82],
+  porchSize: [1.26, 0.82],
   porchPaint: '#33251f',
   stack: 'none',
   doorStyle: 'half',
@@ -74,7 +74,7 @@ export default {
           'w863628288',
           'L',
           {
-            wall: 'brick:#b99a78',
+            wall: 'brick:#c9ab84',
             walls: {
               left: { lower: [[0.5, 0.6, 1]] },
               rear: { lower: [[0.5, 1.7, 2, 2.1, 2.02]], upper: [[0.5, 1.2, 2]] },
