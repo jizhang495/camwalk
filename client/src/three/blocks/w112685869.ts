@@ -126,6 +126,7 @@ function roofs(k: Kit) {
     tan: n.tan,
     low: 3.13,
     high: 1.3,
+    valley: 3.48,
     tint: tile,
     gutters: [false, false],
   })
@@ -202,7 +203,7 @@ function north(k: Kit) {
     k.box(x, 2.64, 0.42, 2.78, 0.03, 1, lead)
     k.at(at(main.at), 0, 0, 0, () => {
       timbered(k, between(0, main.ridge - 0.03, main.tan, main.at - join, 4.3), 6.72)
-      k.box(0, up + 1.68, 0.06, 7.9, 0.13, 0.08, timber)
+      k.box(0, up + 1.68, 0.06, 7.7, 0.13, 0.08, timber)
     })
     pipe(k, at(1.75), 5.7)
     pipe(k, at(-1.95), 5.2, 2.7)
@@ -212,7 +213,14 @@ function north(k: Kit) {
 function front(k: Kit) {
   face(k, [-6.27, -5.75], [-6.27, 6.76], (w) => {
     const at = (v: number) => v - 0.505
-    wall(k, w, low, main.ridge - main.tan * 4.07 - 0.03, [above(at(4.2), 0.95), below(at(-4.6), 0.7)], skin)
+    wall(
+      k,
+      w,
+      low,
+      main.ridge - main.tan * 4.07 - 0.08,
+      [{ ...above(at(4.2), 0.95), head: 4.92 }, below(at(-4.6), 0.7)],
+      skin
+    )
     pipe(k, at(6.5), 4.8)
     pipe(k, at(-3.75), 4.8)
   })

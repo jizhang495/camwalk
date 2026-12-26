@@ -93,6 +93,19 @@ function roofs(k: Kit) {
     tint: tile,
     gutters: [true, true],
   })
+  // The north gable comes down farther to the east than the rest.
+  roof(k, {
+    axis: 'v',
+    at,
+    from: -6.6,
+    to: -5,
+    ridge: ridge - 0.004,
+    tan,
+    low: 0.01,
+    high: 3.7,
+    tint: tile,
+    gutters: [false, false],
+  })
   const [n, s] = rear
   roof(k, {
     axis: 'u',
@@ -103,6 +116,7 @@ function roofs(k: Kit) {
     tan: n.tan,
     low: 3.83,
     high: 1.3,
+    valley: 3.65,
     tint: tile,
     gutters: [false, false],
   })
@@ -168,7 +182,7 @@ function walls(k: Kit) {
       k,
       w,
       low,
-      west,
+      west - 0.05,
       [above(at(-3.4), 1.3, 3), above(at(2.25), 1.7, 3), above(at(5.4), 0.8), below(at(-3.4), 1.6, 3)],
       skin
     )

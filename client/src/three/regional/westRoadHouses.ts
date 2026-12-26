@@ -149,6 +149,14 @@ export function course(
   end(w / 2)
 }
 
+/** The top of a wall carried on a little past both ends. */
+const widened = (top: Line, out: number): Line => {
+  if (typeof top === 'number') return top
+  const n = top.length - 1
+  const past = ([x, y]: Vec2, [a, b]: Vec2, d: number): Vec2 => [x + d, y + ((b - y) / (a - x)) * d]
+  return [past(top[0], top[1], -out), ...top.slice(1, n), past(top[n], top[n - 1], out)]
+}
+
 export type Skin = {
   tint?: string
   /** Another finish above this level, standing proud of the brick. */
@@ -174,7 +182,9 @@ export function wall(
       below = panes.filter((o) => o.sill <= upper.from)
     pierced(k, -w / 2, w / 2, low, upper.from + 0.05, tint, [...below.map(cut), ...holes])
     k.at(0, 0, upper.out, 0, () => {
-      pierced(k, -w / 2, w / 2, upper.from, top, upper.tint, above.map(cut))
+      // The finish stands proud, so it runs past the ends to close the corners.
+      const half = w / 2 + upper.out
+      pierced(k, -half, half, upper.from, widened(top, upper.out), upper.tint, above.map(cut))
       for (const o of above.filter(shown)) frame(k, o, white)
     })
     k.box(0, upper.from, upper.out / 2 + 0.01, w + 2 * upper.out, 0.07, upper.out + 0.05, upper.tint)
@@ -245,6 +255,8 @@ export type Run = {
   low: number
   high: number
   tint?: string
+  /** How far the lower side starts along its eave, where another roof covers its beginning. */
+  valley?: number
   /** Length of a hip at each end. */
   hip?: [number, number]
   /** Gutters along the lower and the higher side. */
@@ -253,14 +265,26 @@ export type Run = {
 const slope = (r: Run, t: number) => r.ridge - r.tan * Math.abs(t - r.at)
 /** A tiled roof over one range, closed from below under its eaves. */
 export function roof(k: Kit, r: Run) {
-  const { axis, at, from, to, ridge, low, high, tint = tile, hip = [0, 0], gutters = [true, true] } = r
+  const {
+    axis,
+    at,
+    from,
+    to,
+    ridge,
+    low,
+    high,
+    tint = tile,
+    valley = 0,
+    hip = [0, 0],
+    gutters = [true, true],
+  } = r
   const p = (s: number, t: number, y: number): Point => (axis === 'u' ? [s, y, t] : [t, y, s])
   const a = at - low,
     b = at + high,
     f = from + hip[0],
     e = to - hip[1]
   const faces: Point[][] = [
-    [p(from, a, slope(r, a)), p(to, a, slope(r, a)), p(e, at, ridge), p(f, at, ridge)],
+    [p(from + valley, a, slope(r, a)), p(to, a, slope(r, a)), p(e, at, ridge), p(f, at, ridge)],
     [p(from, b, slope(r, b)), p(to, b, slope(r, b)), p(e, at, ridge), p(f, at, ridge)],
   ]
   if (hip[0]) faces.push([p(from, a, slope(r, a)), p(from, b, slope(r, b)), p(f, at, ridge)])
@@ -376,7 +400,9 @@ export function studs(k: Kit, line: Vec2[], foot: number, out = 0, step = 0.42) 
     [a, b] = at(low)
   if (b - a < 0.3) return
   k.tri([a, low, out + 0.012], [b, low, out + 0.012], [x, top, out + 0.012], infill)
-  k.box((a + b) / 2, low, out + 0.05, b - a, 0.2, 0.09, timber)
+  // The upper corners of the board stay under the tiles.
+  const [c, d] = at(low + 0.12)
+  k.box((c + d) / 2, low, out + 0.05, d - c, 0.2, 0.09, timber)
   const n = Math.floor((b - a) / 2 / step)
   for (let i = -n; i <= n; i++) {
     const u = x + i * step,
