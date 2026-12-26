@@ -3,8 +3,8 @@
     {
       "name": "South block and east range from Fen Causeway",
       "address": "Department of Engineering, Trumpington Street, Cambridge",
-      "source": "https://www.cambridge2000.com/cambridge2000/html/2002/P7201729.html",
-      "windows": "The July 2002 view shows ten tall white steel windows over a stone band, a pale green attic with six wide lights and a curved ribbed end, and a long range with paired narrow lights below a white string and larger windows in the two storeys beneath."
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0007/P7201729.html",
+      "windows": "The 20 July 2000 view shows ten tall white steel windows over a stone band, a pale green attic with six wide lights and a curved ribbed end, and a long range with paired narrow lights below a white string and larger windows in the two storeys beneath."
     },
     {
       "name": "South-east corner",
@@ -15,6 +15,11 @@
       "name": "Entrance from the lane",
       "source": "https://www.geograph.org.uk/photo/4224675",
       "windows": "The 2014 view shows a glass drum under a deep pale fascia, brick storeys with a white string near the top and a glazed storey behind the eaves."
+    },
+    {
+      "name": "Baker Building",
+      "source": "https://www-g.eng.cam.ac.uk/125/1950-1975/milestones.html",
+      "windows": "The Department of Engineering records the opening of the main block in 1952."
     }
   ],
   "issues": [
@@ -23,5 +28,5 @@
     "Windows to the inner courts, and the doors and steps on the lane, are estimates.",
     "The James Dyson Building has covered most of the east end of the south block since 2016."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

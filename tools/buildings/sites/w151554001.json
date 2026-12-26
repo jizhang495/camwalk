@@ -10,6 +10,11 @@
       "name": "North-west flank",
       "source": "https://www.geograph.org.uk/photo/5970819",
       "windows": "Photographs of November 2018 and March 2022 show grey render below brown brick, a paler rendered range behind it with white windows, a handrail on its flat roof and two red stacks."
+    },
+    {
+      "name": "31 Trumpington Street",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1077008",
+      "windows": "The 1950 listing records a datestone of 1727. It describes six windows with red brick arches and a doorway framed by fluted Corinthian pilasters."
     }
   ],
   "issues": [
@@ -17,5 +22,5 @@
     "Window sizes are estimated from the photographs. The rear and the roof behind the parapet are estimates.",
     "The university shield on the hanging sign is simplified and has no lettering."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

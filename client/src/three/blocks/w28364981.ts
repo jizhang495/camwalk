@@ -4,8 +4,9 @@ import { flush, fronted, ledge, rows, volume } from '../regional/regentShopParts
 import { panel } from './botolphMasonry'
 import type { BuildingDetail } from './types'
 
-// Geography Building on the Downing Site. The department moved here in 1935 and
-// the top floor was extended in the 1980s: https://www.geog.cam.ac.uk/alumni/earlyyears/
+// The Geography Department moved to the former School of Forestry in 1935
+// after refurbishment and an extension for lecture theatres and a library.
+// https://www.geog.cam.ac.uk/alumni/earlyyears/
 // Outline: OpenStreetMap. The three roof levels and the low rear parts:
 // Environment Agency 1 m lidar. No photograph of the building was found. Brick,
 // bands and windows follow its neighbour of the same years on the site, Geograph

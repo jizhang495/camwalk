@@ -22,7 +22,7 @@ import { near } from './regionalDetails'
 import type { BuildingDetail } from './types'
 
 // The Baker Building of the Department of Engineering, by J. Murray Easton,
-// opened in November 1952. Cambridge 2000 P7201729 (20 July 2002, from Fen
+// opened in November 1952. Cambridge 2000 P7201729 (20 July 2000, from Fen
 // Causeway) shows the south block, its attic and the long east range. A 2009
 // photograph on Wikimedia Commons gives the sign, the lower windows and the
 // stone bands. Views of the Mole studio (published 11 March 2008) and of the
@@ -30,7 +30,7 @@ import type { BuildingDetail } from './types'
 // Geograph 4224675 (2014) shows the entrance drum and the glazed top storey.
 // Outlines are mapped. Heights come from the 1 m survey. Bay counts are scaled
 // from the photographs. The sides to the inner courts are estimates.
-// https://www.cambridge2000.com/cambridge2000/html/2002/P7201729.html
+// https://www.cambridge2000.com/cambridge2000/html/0007/P7201729.html
 // https://commons.wikimedia.org/wiki/File:Cambridge_university_dept_of_engineering.jpg
 // https://www.geograph.org.uk/photo/4224675
 const top = 21.45,

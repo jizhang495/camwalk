@@ -21,14 +21,19 @@
       "name": "Tennis Court Road",
       "source": "https://www.geograph.org.uk/photo/7857147",
       "windows": "A long band of precast fins over plain brick, with the planted terrace beyond it."
+    },
+    {
+      "name": "Former Addenbrooke’s Hospital, Trumpington Street",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126031",
+      "windows": "The 2018 list entry records the hospital name carved into the stone frieze over the second floor in the 1865 remodelling. It dates the Sainsbury Centre and glazed link to Keynes House to 2017."
     }
   ],
   "issues": [
     "The number of bays in the two long wings, the windows of the ends and backs, and the columns over the yard are estimates.",
-    "HOSPITAL is read from a photograph of the south frieze. ADDENBROOKES on the north frieze is an estimate.",
+    "The south frieze photograph shows HOSPITAL. The spacing and punctuation of ADDENBROOKES on the north frieze remain estimates.",
     "A low link of about 2018 stands in the north court. It lies outside the mapped outline, where nothing would stop a walker, so the court is left open.",
     "University outlines on the map lie 2 to 6 m from the surveyed roofs. The model follows the map.",
     "The western third of the Castle Building lies in this outline. Its own model draws it."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

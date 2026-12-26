@@ -4,12 +4,18 @@
       "name": "Geography Building",
       "address": "Downing Site, Cambridge",
       "source": "https://www.geog.cam.ac.uk/alumni/earlyyears/",
-      "windows": "The department history dates the building to the 1930s and the extended top floor to the 1980s. White windows of small panes are inferred from a neighbour of the same years."
+      "windows": "The department moved into the former School of Forestry in 1935 after conversion and an extension for lecture rooms and a library. A laboratory followed in 1938–39."
+    },
+    {
+      "name": "Neighbouring building on the Downing Site",
+      "source": "https://www.geograph.org.uk/photo/7857149",
+      "windows": "The white windows with small panes and the stone bands follow the neighbouring building."
     }
   ],
   "issues": [
     "No photograph of the building was found. Brick, stone bands, window sizes and the main door are estimates.",
-    "Roof levels of 15.9 m, 12.1 m and lower come from the survey."
+    "Roof levels of 15.9 m, 12.1 m and lower come from the survey.",
+    "The departmental history does not date the upper-floor extension. Roof levels follow the survey."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

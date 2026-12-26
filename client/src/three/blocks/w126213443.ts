@@ -12,7 +12,7 @@ import type { BuildingDetail } from './types'
 // and a grey roof are seen from the road, 20 June 2008,
 //   https://www.geograph.org.uk/photo/851750
 // Window sizes, balconies, bands and doors are estimated from Paula Browne House,
-// by the same architects in the same year.
+// which the college records as opening a year later.
 const light = '#dcdeda',
   tint = 'glass:#4a5f69',
   sea = 'matte:#a9c4ba',

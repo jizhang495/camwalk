@@ -2,18 +2,19 @@
   "frontages": [
     {
       "name": "Porter's Lodge, Downing College",
-      "source": "https://britishlistedbuildings.co.uk/101125518-downing-college-gate-lodge-and-gates-cambridge",
-      "windows": "Three six over six sashes above, a wide shop-like sash, an arched doorway and one sash below, photographs of 14 June 2025",
-      "address": "36 Regent Street"
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1125518",
+      "windows": "Historic England dates the two-storey gault lodge to 1834 and major alterations to 1966. The entry records a central fanlight, a hipped slate roof and iron gates.",
+      "address": "36 Regent Street, Cambridge"
     },
     {
       "name": "Street front and gates in 2025",
-      "source": "https://commons.wikimedia.org/wiki/File:1125518_II_DOWNING_COLLEGE,_GATE_LODGE_AND_GATES,_36,_REGENT_STREET_Cambridge_20250614_0001.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:1125518_II_DOWNING_COLLEGE,_GATE_LODGE_AND_GATES,_36,_REGENT_STREET_Cambridge_20250614_0001.jpg",
+      "windows": "The photograph of 14 June 2025 shows three sashes above a wide window, an arched doorway and a smaller sash. The listing gives two windows."
     }
   ],
   "issues": [
     "Openings away from the street and the glazing of the curved addition are estimated.",
     "The poster board beside the gate changes and stays blank."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

@@ -19,8 +19,8 @@ import type { BuildingDetail } from './types'
 // five storeys of lecture rooms and plant beside Tennis Court Road.
 // https://www.geograph.org.uk/photo/7167497 (lane face, about 2022), from which
 // bays and storeys are scaled.
-// http://www.cambridge2000.com/cambridge2000/html/2002/P6061127.html (lane and
-// south faces, June 2002).
+// https://www.cambridge2000.com/cambridge2000/html/0006/P6061127.html (lane and
+// south faces, 6 June 2000).
 // The survey shows a square tower of 21 by 19 m. The map gives its western third
 // to the main building, so the whole tower is drawn here and left out there.
 // Heights of the cornice and roof: Environment Agency 1 m survey. The north face

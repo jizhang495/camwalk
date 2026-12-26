@@ -4,12 +4,11 @@ import { coping, deck, fronted, lattice, ledge, wall } from '../regional/regentS
 import { opening, panel } from './botolphMasonry'
 import type { BuildingDetail } from './types'
 
-// Butterfield Café and Bar, Downing College. A single storey of 1987 by Quinlan
-// Terry, refitted in 2012. A replacement by Caruso St John was approved in 2021,
-// but the last source does not show it built.
+// Downing College dates the start of Quinlan Terry’s Butterfield Building to
+// October 1987. Caruso St John describes its 2021 replacement scheme as unbuilt.
 // Outline: OpenStreetMap. Eaves, parapet and ridge: Environment Agency 1 m lidar.
-// No photograph was found. The pale stone, the pilasters and the openings are
-// estimated to match the college ranges.
+// The pale stone, pilasters and openings are estimates. The model simplifies
+// the stepped double entrance recorded in the access survey.
 // https://carusostjohn.com/projects/downing-college-student-centre/
 const stone = 'portland:#efe5d1',
   dressed = 'portland:#e2d6b8',

@@ -6,10 +6,10 @@ import { glass, hole, level, pierced, quad } from '../regional/wychfieldParts'
 import { length, yawOf } from '../streetPlan'
 import type { BuildingDetail } from './types'
 
-// Trinity Hall sports pavilion, Wychfield. The tiled pavilion of 1909 faces the
-// field. 5th Generation Architecture built the squash court, gym and entrance
-// behind it, completed in 2000. White walls, entrance, lettering and gym grid:
-// the architects' photographs of about 2000. Field front: their watercolour.
+// Trinity Hall dates its Wychfield pavilion to 1924–25 and credits the later gym
+// and entrance to Freeland Rees Roberts. Works were in progress in March 2004.
+// White walls, entrance, lettering and gym grid follow the project photographs.
+// The field front follows the watercolour. Dates differ in the portfolio.
 // https://5thgenerationarchitecture.co.uk/wychfield-sports-pavilion/
 // Heights: Environment Agency 1 m lidar, December 2019. The curved gables of the
 // watercolour do not show in it, so they are left out.

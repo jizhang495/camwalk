@@ -3,13 +3,23 @@
     {
       "name": "Kellet Lodge",
       "address": "Tennis Court Road, Cambridge",
-      "source": "https://britishlistedbuildings.co.uk/101343654",
-      "windows": "Grade II, about 1825, gault brick and slate. A photograph of 27 October 2013, https://www.geograph.org.uk/photo/3860557, and an undated view on Wikimedia Commons show the light blue shutters, door and pipes, the six over six sashes, both stacks and the low front wall."
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1343654",
+      "windows": "Historic England calls the house Kellett Lodge and dates it to about 1825. On the west side of Tennis Court Road the house has a symmetrical three-bay front with shutters and an arched doorway under a metal fanlight."
+    },
+    {
+      "name": "Street front, 27 October 2013",
+      "source": "https://www.geograph.org.uk/photo/3860557",
+      "windows": "The photograph and an undated view show light blue shutters, door and pipes, six-over-six sashes and the low front wall."
+    },
+    {
+      "name": "University Accommodation Service",
+      "source": "https://www.accommodation.cam.ac.uk/ASContact",
+      "windows": "The University uses the spelling Kellet Lodge for its office on Tennis Court Road."
     }
   ],
   "issues": [
     "The north side, the rear, the side windows and the exact place of the second stack are estimates. Heights come from the Environment Agency 1 m survey.",
-    "The current user is not confirmed. The model carries no occupier's sign."
+    "The office address does not establish the wording of any exterior sign. The model leaves it unsigned."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

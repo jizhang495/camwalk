@@ -38,9 +38,9 @@ import type { BuildingDetail } from './types'
 
 // Howard Building, Downing College, by Quinlan Terry, built 1985 to 1987.
 // North front: The wub, February 2009, CC BY-SA 3.0,
-//   https://commons.wikimedia.org/wiki/Category:Downing_College,_Cambridge
+//   https://commons.wikimedia.org/wiki/File:Howard_Building,_Downing_College_-_Feb_2009.JPG
 // South loggia, east end and roof lanterns: Cambridge 2000 photo P6061129, 6 June 2000,
-//   https://www.cambridge2000.com/cambridge2000/html/2000/P6061129.html
+//   https://www.cambridge2000.com/cambridge2000/html/0006/P6061129.html
 // Order, doorway, niches and loggia are also described in
 //   https://homepages.bluffton.edu/~sullivanm/england/cambridge/downing/
 // Cornice, ridge and lanterns: Environment Agency 1 m lidar. Other heights are

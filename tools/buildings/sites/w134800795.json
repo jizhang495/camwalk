@@ -9,11 +9,16 @@
     {
       "name": "Plan and description",
       "source": "https://www.british-history.ac.uk/rchme/cambs/pp58-61"
+    },
+    {
+      "name": "Master’s Lodge porticos",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1125517",
+      "windows": "The 1950 listing describes Wilkins’ design for six Ionic columns towards the court and four facing south."
     }
   ],
   "issues": [
-    "The number of columns on the south portico is uncertain. The listing and the surveyed width of 10 m support four.",
+    "Four columns fit the surveyed south portico width of 10 m and follow the listed design. No close south view confirms the spacing.",
     "The south and east walls are estimated. They face a private garden."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }
