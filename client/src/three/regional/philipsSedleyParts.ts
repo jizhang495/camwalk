@@ -27,8 +27,11 @@ function withDoors(parts: Part[], openings: Opening[]): Part[] {
     }
     const owner = all.find(holds)
     if (!owner || owner.y[0] <= o.y + 0.001) continue
-    // Wide enough for the windows above it.
-    const near = openings.filter((q) => Math.abs(q.x - o.x) < (q.w + o.w) / 2),
+    // Wide enough for the windows above it in the same part.
+    const near = openings.filter((q) => {
+        const y = q.y + q.h / 2
+        return Math.abs(q.x - o.x) < (q.w + o.w) / 2 && y > owner.y[0] && y < (owner.y[1] ?? Infinity)
+      }),
       from = Math.min(...near.map((q) => q.x - q.w / 2)) - 0.14,
       to = Math.max(...near.map((q) => q.x + q.w / 2)) + 0.14
     const below = all.filter(
