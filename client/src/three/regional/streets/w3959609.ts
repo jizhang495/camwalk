@@ -279,13 +279,13 @@ export default {
         ],
       ],
     },
-    // 27 to 31. The first two are Lincoln Cottages.
+    // 27 to 31, the first two once called Lincoln Cottages. One roof runs on over 33 and 35.
     {
       ...twins,
       type: 'lintelRow',
       edge: 0,
       eaves: 5.6,
-      ridge: 7.6,
+      ridge: 7.5,
       depth: 7.2,
       rear: false,
       wall: 'gault:#c0ae7d',
@@ -321,7 +321,7 @@ export default {
       ...twins,
       type: 'lintelRow',
       eaves: 5.6,
-      ridge: 7.4,
+      ridge: 7.5,
       wall: brown,
       lintel: head,
       garden: 'wall',
@@ -347,7 +347,7 @@ export default {
             main: [0, 8.4],
             side: {
               eaves: 5.6,
-              ridge: 7.4,
+              ridge: 7.5,
               roof: 'hip',
               open: 2.7,
               walls: { front: { upper: [[0.5, 0.9, 1]] }, right: {}, rear: { upper: [[0.5, 0.9, 1]] } },
@@ -693,12 +693,12 @@ export default {
     {
       type: 'shed',
       homes: [
-        ['w1504751992', 'C', { edge: 0, eaves: 1.6, ridge: 2.6 }],
-        ['w1504751993', 'C', { edge: 0, eaves: 2.1, ridge: 3 }],
-        ['w1504752000', 'C', { edge: 0, eaves: 2.4, ridge: 2.8 }],
+        ['w1504751992', 'C', { edge: 0, ridges: 'across', eaves: 1.6, ridge: 2.6 }],
+        ['w1504751993', 'C', { edge: 0, roof: 'hip', eaves: 2.1, ridge: 3 }],
+        ['w1504752000', 'C', { edge: 0, ridges: 'across', eaves: 2.4, ridge: 2.8 }],
         ['w1504752001', 'C', { edge: 0, eaves: 1.9, ridge: 2.2 }],
-        ['w1504751999', 'C', { edge: 0, eaves: 2.4, ridge: 2.7 }],
-        ['w1504752002', 'C', { edge: 0, eaves: 2.1, ridge: 2.9 }],
+        ['w1504751999', 'C', { edge: 0, ridges: 'across', roof: 'hip', eaves: 2.4, ridge: 2.7 }],
+        ['w1504752002', 'C', { edge: 0, roof: 'hip', eaves: 2.1, ridge: 2.9 }],
         ['w1504751998', 'C', { edge: 0, eaves: 1.9, ridge: 2.2 }],
         ['w1507376482', 'C', { edge: 2, eaves: 2, ridge: 3.6 }],
         ['w1507376485', 'C', { edge: 2, eaves: 1.9, ridge: 2.2 }],
@@ -708,7 +708,7 @@ export default {
     {
       type: 'garage',
       homes: [
-        ['w1504751991', 'C', { edge: 0, eaves: 2, ridge: 2, doorStyle: 'plank', wall: 'board:#6d5641' }],
+        ['w1504751991', 'C', { edge: 0, fill: true, eaves: 2, ridge: 2, doorStyle: 'plank', wall: 'board:#6d5641' }],
         ['w1507376483', 'C', { edge: 2, eaves: 1.9, ridge: 1.9, doorStyle: 'plank', wall: 'board:#5f5a4c' }],
         // A workshop on the yard behind Mill Road, and one that goes with the Old Bakery.
         [
@@ -719,7 +719,7 @@ export default {
         [
           'w1504752003',
           'C',
-          { edge: 0, eaves: 2.7, ridge: 4.4, wall: gault, cover: 'slate:#66686c', paint: '#4b5a55' },
+          { edge: 0, ridges: 'across', eaves: 2.7, ridge: 4.4, wall: gault, cover: 'slate:#66686c', paint: '#4b5a55' },
         ],
       ],
     },
