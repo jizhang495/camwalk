@@ -507,9 +507,9 @@ function streetGable(k: Kit, p: Vec2[], foot: number) {
     step(7.4, 8.5, half, half - 0.28)
     step(8.5, 11.4, half - 0.28, half - 0.28)
     step(11.4, 12.5, half - 0.28, half - 0.55)
-    step(12.5, 17.7, half - 0.55, half - 0.55)
     const s = half - 0.55
-    block(k, c - s, c + s, -0.95, out - 0.005, 12.4, 17.7, maufeBrick)
+    block(k, c - s, c + s, -0.95, out, 12.5, 17.7, maufeBrick)
+    block(k, c - s + 0.02, c + s - 0.02, -0.95, out - 0.03, 11.2, 12.5, maufeBrick)
     block(k, c - s - 0.06, c + s + 0.06, -1.01, out + 0.06, 17.5, 17.62, headerBrick)
     block(k, c - s - 0.12, c + s + 0.12, -1.07, out + 0.12, 17.62, 17.8, headerBrick)
     block(k, c - s + 0.2, c + s - 0.2, -0.75, out - 0.2, 17.78, 17.84, '#3a3431')

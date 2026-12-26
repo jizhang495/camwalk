@@ -52,8 +52,10 @@ test('Navigation reads the open ground floors of all four buildings', () => {
 test('The covered walk under 6 to 9 Bridge Street is open between its posts and closed at the shops', () => {
   const F = nineFrame(building(nineId).points).F,
     P = pearceFrame(building(pearceId).points).F
-  clear([F.map([-1, 1.3]), F.map([F.w - 0.1, 1.3])], 'The walk under 8 and 9')
-  clear([P.map([0.1, 1.3]), P.map([12.4, 1.3]), P.map([12.4, -0.9])], 'The walk under 6 and 7')
+  clear(
+    [F.map([-1, 1.3]), F.map([F.w - 0.1, 1.3]), P.map([0.1, 1.3]), P.map([12.4, 1.3]), P.map([12.4, -0.9])],
+    'The covered walk'
+  )
   for (const [frame, posts] of [
     [F, [...ninePosts, ...eightPosts]],
     [P, pearcePosts],

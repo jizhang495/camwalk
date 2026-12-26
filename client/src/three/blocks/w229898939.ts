@@ -151,8 +151,9 @@ const model: BuildingDetail = {
         })
       }
       const [l, r] = [left(deep), right(deep)]
-      k.tri([0, soffit, 0], [l, soffit, -deep], [r, soffit, -deep], '#dedace')
-      k.tri([0, soffit, 0], [r, soffit, -deep], [w, soffit, 0], '#dedace')
+      const ceil = soffit + 0.015
+      k.tri([0, ceil, 0], [l, ceil, -deep], [r, ceil, -deep], '#dedace')
+      k.tri([0, ceil, 0], [r, ceil, -deep], [w, ceil, 0], '#dedace')
       lamps(k, 0.6, w - 0.6, 8, -1.2)
       const z = -deep,
         head = 2.45,
@@ -200,7 +201,7 @@ const model: BuildingDetail = {
     const wall = (m: Vec2, n: Vec2, paintWall: (run: number, foot: number) => void) =>
       along(k, m, n, (run) => paintWall(run, footOf(k, site, m, n)))
     const window = (x: number, y: number, h = 1.5) => {
-      casements(k, x, y, 1.5, h, white, 2, 1, 2)
+      k.at(0, 0, 0.01, 0, () => casements(k, x, y, 1.5, h, white, 2, 1, 2))
       k.box(x, y - h / 2 - 0.06, 0.04, 1.72, 0.1, 0.16, 'brick:#5f6068')
       k.box(x, y + h / 2 + 0.11, 0.004, 1.74, 0.22, 0.02, 'stock:#a99c80')
     }
@@ -209,7 +210,21 @@ const model: BuildingDetail = {
       k.box(run / 2, eaves - 0.06, 0.25, run, 0.11, 0.13, dark)
     }
     wall(p[6], p[7], (run, f) => {
-      plate(k, rect(0, f, run, eaves), [], grey)
+      // The covered walk passes below its front end.
+      const way = run - (deep * run) / q[6][1]
+      plate(
+        k,
+        [
+          [0, f],
+          [way, f],
+          [way, soffit],
+          [run, soffit],
+          [run, eaves],
+          [0, eaves],
+        ],
+        [],
+        grey
+      )
       gutters(run - 0.6)
       // The front twelve metres stand against No. 8.
       for (let i = 0; i < 9; i++) for (const y of [2.05, 5.3, 8.55]) window(2.5 + i * 3.8, y)
@@ -284,6 +299,7 @@ const model: BuildingDetail = {
       k.box(pier / 2, eaves + 0.38, -0.2, pier + 0.12, 0.12, 0.6, coping)
       plate(k, rect(pier, 10.05, run, eaves), [], dark, -0.02)
       k.at(pier, 0, 0, Math.PI / 2, () => plate(k, rect(0, f, 0.35, eaves + 0.35), [], grey))
+      k.at(run, 0, 0, -Math.PI / 2, () => plate(k, rect(-0.4, f, 0, eaves), [], grey))
       const l = pier,
         z = -0.3,
         n = 3,

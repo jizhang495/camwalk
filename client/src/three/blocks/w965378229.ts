@@ -105,8 +105,9 @@ const model: BuildingDetail = {
       fascia(k, split, w, soffit, 3.36, black)
       posts(k, ninePosts, foot, sea, slate)
       posts(k, eightPosts, foot, black, black)
-      k.tri([0, soffit, 0], [left(deep), soffit, -deep], [w, soffit, -deep], '#dcd8ce')
-      k.tri([0, soffit, 0], [w, soffit, -deep], [w, soffit, 0], '#dcd8ce')
+      const ceil = soffit + 0.015
+      k.tri([0, ceil, 0], [left(deep), ceil, -deep], [w, ceil, -deep], '#dcd8ce')
+      k.tri([0, ceil, 0], [w, ceil, -deep], [w, ceil, 0], '#dcd8ce')
       lamps(k, 0.6, w - 0.4, 6, -1.2)
       const sign = { border: false, weight: 400, height: 0.74, pixelsPerMetre: 300, font: 'Georgia, serif' }
       k.sign(2.62, 2.98, 0.023, 3.3, 0.3, 'CATHERINE JONES of CAMBRIDGE', '#7f9fa0', '#4a2f33', 0, sign)
@@ -339,7 +340,22 @@ const model: BuildingDetail = {
     const back = (i: number, paint: (run: number, low: number) => void) =>
       along(k, p[i], p[(i + 1) % 6], (run) => paint(run, footOf(k, site, p[i], p[(i + 1) % 6])))
     const sash = (x: number, y: number, h = 1.3) => framedSash(k, x, y, 0.85, h, ivory, 2, 0.06)
-    back(0, (run, low) => plate(k, rect(0, low, run, eight.eaves), [], gault))
+    // The covered walk goes on below this side into the next building.
+    back(0, (run, low) =>
+      plate(
+        k,
+        [
+          [0, soffit],
+          [deep, soffit],
+          [deep, low],
+          [run, low],
+          [run, eight.eaves],
+          [0, eight.eaves],
+        ],
+        [],
+        gault
+      )
+    )
     back(1, (run, low) => {
       const apex = q[1][0] - rear.s
       plate(

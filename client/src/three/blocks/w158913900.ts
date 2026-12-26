@@ -247,7 +247,7 @@ export default {
         // Back and ends are limewashed. The ceiling is boarded.
         panel(k, l, r, g, head + 0.12, -deep, 'paintedStock:#dcd6c6')
         k.at(l, 0, 0, Math.PI / 2, () => panel(k, 0, deep, g, head + 0.12, 0, maufeBrick))
-        k.at(r, 0, 0, -Math.PI / 2, () => panel(k, -deep, 0, g, head + 0.12, 0, maufeBrick))
+        k.at(r, 0, 0, -Math.PI / 2, () => panel(k, -deep, 0.02 - 2 * half, g, head + 0.12, 0, maufeBrick))
         quad(
           k,
           [l, head + 0.1, -deep],
