@@ -135,7 +135,7 @@ const small = ([x, z]: Vec2, r: number): Corners => [
 ]
 const half = (ring: Vec2[], i: number, j: number, k: number, l: number): Corners => [ring[i], ring[j], ring[k], ring[l]]
 export default {
-  bounds: [898, -132, 1034, -55],
+  bounds: [930, -117, 1033, -56],
   ways: [way],
   kerbs: { [way]: edges },
   trees: [
