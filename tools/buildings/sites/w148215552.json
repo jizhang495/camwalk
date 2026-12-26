@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Friars’ Building, staircases M to P",
+      "address": "Friars’ Court, Queens’ College",
+      "source": "https://history.queens.cam.ac.uk/college/buildings/friars-building-history",
+      "windows": "Queens’ College photographs of 2017 and 2018 show projecting gables over four entrance stairs, offset landing windows, paired pointed ground and first-floor lights, square heads above and green-trimmed dormers. The 1 October 1885 contract drawing locates the bedroom windows, flue groups and stair landings."
+    }
+  ],
+  "issues": [
+    "Roof ridge follows the EA grid. Eaves, dormers and stacks are estimated against the photographed stair spacing. Hidden rear openings and the east gable are inferred from the 1885 plans. Erasmus conceals most of the west gable. Stair projection is reduced to stay within the mapped court edge."
+  ],
+  "lastVerified": "2026-12-26"
+}

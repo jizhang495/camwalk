@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Erasmus Building, Fellows’ Garden",
+      "address": "Queens’ College, Silver Street, Cambridge",
+      "source": "https://history.queens.cam.ac.uk/college/buildings/erasmus-building-history",
+      "windows": "The college’s 2018 and post-refurbishment 2025 views show seven brick supports below paired slit windows, horizontal sliding sashes alternating across the three floors, coloured shutters, the concrete pergola, Guiting stone on the short return and a copper roof housing."
+    },
+    {
+      "name": "Friars’ Court and southern return",
+      "source": "https://history.queens.cam.ac.uk/sites/default/files/erasmus_buiding_design_model_late_1958.jpg",
+      "windows": "The December 1958 model and July 1958 option IV sections place four bedroom bays towards the President’s Garden and three facing Friars’ Court, with the two staircase enclosures on the inner side."
+    }
+  ],
+  "issues": [
+    "Sun-shutter positions approximate the 2025 photograph. Secondary windows, the lift and the glazed lobby positions are estimates. The mapped building remains solid for navigation, so low capped edges below the piers mark the closed perimeter. A walkable undercroft needs a shared collision and route change."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,35 @@
+{
+  "frontages": [
+    {
+      "name": "South walk, Cloister Court",
+      "address": "Queens’ College, between Cloister Court and Pump Court",
+      "source": "https://history.queens.cam.ac.uk/college/buildings/cloister-court",
+      "windows": "The college’s 1860s view and 1959 photograph show a single low, sloping walk with eleven brick arches on a continuous plinth. The central arch retains part of a third chamfered order. A small porch with a circular opening adjoins Hall at the east end."
+    },
+    {
+      "name": "North side of Pump Court",
+      "source": "https://history.queens.cam.ac.uk/college/buildings/pump-court",
+      "windows": "The archive identifies the north side of Pump Court as the back wall of the late 15th-century cloister. It records changes to the courtyard paving in 1990 and 2017."
+    },
+    {
+      "name": "Western arch into Pump Court",
+      "source": "https://www.accessable.co.uk/queens-college/queen-s-college-8aa7cca7-3892-494c-bdfc-8c239d137526/access-guides/old-kitchens",
+      "windows": "AccessAble’s first approach from Cloister Court gives a clear width of 118 cm at this archway. It is open in the college’s 1860s view."
+    },
+    {
+      "name": "Inner wall towards Old Hall",
+      "source": "https://www.accessable.co.uk/queens-college/queen-s-college-8aa7cca7-3892-494c-bdfc-8c239d137526/access-guides/the-grove",
+      "windows": "AccessAble’s photo 24 of the route across college, in its archive by April 2025, shows yellow plaster, dark skirting and a panelled timber door behind the arcade."
+    },
+    {
+      "name": "Approach to Old Hall",
+      "source": "https://www.accessable.co.uk/queens-college/queen-s-college-8aa7cca7-3892-494c-bdfc-8c239d137526/access-guides/old-hall",
+      "windows": "The approach from Cloister Court shows green noticeboards with individual picture lights."
+    }
+  ],
+  "issues": [
+    "Arch profiles and the wall’s continuous fall towards the Cam are estimated from the views and the EA terrain. Rear arch position, drains, board spacing and the shape of the low roof are approximate. The porch stays inside the mapped footprint.",
+    "The existing collision prevents entry. A closed iron grille represents that boundary at the western arch from Pump Court. The real route is open."
+  ],
+  "lastVerified": "2026-12-26"
+}
