@@ -19,6 +19,8 @@ export const cars = parkedRow(johns, east, [
   [60.2, 0],
   [65.6, 4],
 ])
+/** The east pavement, between the cars and the walls. */
+export const pavement = [29, 69].map((s) => behind(johns, east, s, 0.62))
 const wall = (s: number, out: number): Vec2 => behind(johns, backs.johnsWest, s, -out)
 export const bins: Thing[] = [
   [76.1, 0],

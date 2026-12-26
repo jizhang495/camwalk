@@ -53,6 +53,7 @@ import { chimneyGate, churchGate } from '../three/regional/jesusLaneWalls'
 import { riverDoor } from '../three/regional/magdalenePlan'
 import { lodgeGate } from '../three/regional/parkerPlan'
 import { guardRail as hillsRail } from '../three/regional/places/plans/botanicCorner'
+import { pavement as johnsPavement } from '../three/regional/places/plans/johnsRoad'
 import { kitchenGate } from '../three/regional/places/plans/kitchenBridge'
 import { guardRail as stationRail } from '../three/regional/places/plans/stationRoad'
 import { pavement as warkworthPavement } from '../three/regional/places/plans/warkworthStreet'
@@ -1337,8 +1338,8 @@ function grid() {
     false,
     'fitted'
   )
-  // The pavement before the front doors of Warkworth Street, as narrow beside its parked cars.
-  stroke(warkworthPavement, 1, false, 'fitted')
+  // The pavements beside the parked cars of Warkworth Street and St John's Road, as narrow.
+  for (const line of [warkworthPavement, johnsPavement]) stroke(line, 1, false, 'fitted')
   // Gates that stand open, also at an angle: the way to the river at Magdalene,
   // its village, the Chimney at Jesus, the churchyard of All Saints, the
   // garden behind Emmanuel, the gravel of Park Lodge, the Kitchen Bridge of
