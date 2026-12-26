@@ -14,6 +14,9 @@ import plan, { at } from './plans/morleyCourt'
 // photograph. Bay count, end lights and the extent of parking estimated.
 // There is just a narrow strip between west wall and pavement.
 // https://search.savills.com/property-detail/gbcarecal120030l
+// October 2024, Baldock Way. Low shrubs below the windows. Their return
+// around the corner, clipped lengths, colours and sizes are estimated.
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=0pLCurFJSybpbozT6jwvFg&heading=348.3
 const brick = 'brick:#e0b899',
   red = 'brick:#c79072',
   tile = 'slate:#b9a79a',
@@ -163,7 +166,34 @@ const place: Place = {
     )
     yield
     for (const [, line, depth, high] of plan.walls) {
-      hedge(k, line, high, depth, '#5c7547')
+      hedge(k, line, high, depth, high < 0.7 ? '#4f6c3d' : '#5c7547')
+      yield
+    }
+    // Keep the rounded heads below the sills, within the 1.2 m strip.
+    for (const [u, z, h] of [
+      [-0.8, -2.19, 0.62],
+      [-0.91, -1.4, 0.73],
+      [-0.78, -0.59, 0.57],
+      [-0.46, 0.18, 0.65],
+      [0.37, 0.6, 0.58],
+      [1.19, 0.62, 0.67],
+      [2.04, 0.59, 0.51],
+      [6.53, 0.61, 0.56],
+      [7.31, 0.65, 0.66],
+      [8.14, 0.6, 0.62],
+      [9.55, 0.64, 0.49],
+      [10.31, 0.61, 0.63],
+      [15.23, 0.6, 0.65],
+      [16.04, 0.65, 0.56],
+      [18.64, 0.62, 0.61],
+      [19.47, 0.65, 0.55],
+      [23.87, 0.64, 0.52],
+      [24.63, 0.61, 0.63],
+      [25.41, 0.62, 0.56],
+      [26.49, 0.6, 0.61],
+      [31.24, 0.64, 0.57],
+    ]) {
+      shrub(k, ...at(u, z), h, h > 0.62 ? '#657d45' : '#859050')
       yield
     }
     for (const n of [18.01, 19.24, 24.56, 26.32, 31.13]) {

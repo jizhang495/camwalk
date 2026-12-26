@@ -11,6 +11,13 @@ import type { StreetStudy } from '../streetStudies'
 // gardens, materials, stacks and divisions by rear wings are estimates.
 // Follow the modelled outer edge of the cycle strip or footway. The verge
 // narrows briefly at the Hartington Grove crossing.
+// April 2026 street view along Marshall Road towards Hills Road. The
+// north return is red with two short white lights at different heights.
+// The south one is pale with a pair of red courses over a buff wall.
+// Keep the gault fronts on Hills Road. See p. 22 of the appraisal for
+// the local mix of materials. Positions, shades and the rear ranges
+// are estimates.
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=u6iAi8pmvKayBu3NwQ68ng&heading=250.68
 const road = 'w566807933'
 const red = 'brick:#9d5644'
 const tile = 'plain:#854939'
@@ -143,6 +150,18 @@ export default {
                 drive: 'none',
                 paint: '#3c4456',
                 bay: false,
+                sides: 'brick:#a0604c',
+                bandOn: 'front',
+                walls: {
+                  right: {
+                    lower: [[0.34, 0.73, 1, 2.53, 0.46]],
+                    upper: [[0.72, 1.01, 1, 5.42, 0.61]],
+                  },
+                },
+                rear: [
+                  [5.69, { eaves: 5.38, ridge: 6.72, roof: 'shed', walls: { right: {} } }],
+                  [3.51, { eaves: 2.72, roof: 'flat', wall: 'brick:#995c49', walls: { right: {} } }],
+                ],
                 lower: [[0.58, 1.65, 2]],
                 upperWindows: [
                   [0.177, 0.95, 1],
@@ -181,7 +200,16 @@ export default {
       stack: 'far',
       piers: 'cap',
       homes: [
-        ['w172152127', 'RL', { each: { 0: { paint: '#764133' }, 1: { garden: 'rail', paint: '#3c574d' } } }],
+        [
+          'w172152127',
+          'RL',
+          {
+            each: {
+              0: { paint: '#764133', sides: 'gault:#cdbb95', divider: 'wall', gardenWall: 'gault:#bda77e' },
+              1: { garden: 'rail', paint: '#3c574d' },
+            },
+          },
+        ],
       ],
     },
   ],

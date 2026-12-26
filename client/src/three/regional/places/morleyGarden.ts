@@ -1,7 +1,7 @@
 import { terrain } from '../../kit'
 import type { Place } from '../placePainters'
-import { cycleStand, pave, shrub } from '../placeParts'
-import { at, stands } from './plans/morleyGarden'
+import { cycleStand, hedge, pave, shrub } from '../placeParts'
+import plan, { at, stands } from './plans/morleyGarden'
 
 // Morley Memorial, looking north from Blinco Grove. The 2016 view has
 // a paved space at the office and the 2018 one low planting. The stand
@@ -11,6 +11,9 @@ import { at, stands } from './plans/morleyGarden'
 // https://www.geograph.org.uk/photo/5866508
 // https://www.geograph.org.uk/photo/6033377
 // https://www.joonsquare.co.uk/schools/morley-memorial-primary-school-cambridge-eng
+// October 2024, looking up Baldock Way. Hedges inside the railings
+// and trees above them. Cut heights and the eastern return estimated.
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=0pLCurFJSybpbozT6jwvFg&heading=348.3
 const green = 'enamel:#305944'
 const place: Place = {
   *paint(k) {
@@ -43,6 +46,10 @@ const place: Place = {
       )
     }
     yield
+    for (const [, line, depth, high] of plan.walls) {
+      hedge(k, line, high, depth, '#52733e')
+      yield
+    }
     for (const [u, v, h] of [
       [1.47, 1.21, 0.81],
       [2.34, 1.25, 0.72],

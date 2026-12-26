@@ -43,9 +43,13 @@ const flush = {
 } satisfies HomeChange
 
 export default {
-  // Continue flagged footways through the curve. Several north faces are
-  // less than 4.4 m from the centre line and have no room for front walls.
+  // Asphalt behind the stone kerbs in the west, middle and east views
+  // (April 2026). Keep both walks on the existing swept kerb lines.
+  // https://www.google.com/maps/@?api=1&map_action=pano&pano=u6iAi8pmvKayBu3NwQ68ng&heading=250.68
+  // https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.1864707%2C0.1415752&heading=259.58
+  // https://www.google.com/maps/@?api=1&map_action=pano&pano=O1rBMHyHGBlvQn8GTNHiKg&heading=73.85
   footway: 1.48,
+  tarmac: true,
   posts: [
     [0, 1, 71, 'lamp'],
     [1, 1, 25.7, 'pole'],
