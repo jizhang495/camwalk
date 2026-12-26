@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Garage court, Portugal Street",
+      "address": "Behind 21 to 27 Portugal Street, Cambridge",
+      "source": "https://www.openstreetmap.org/way/356499923",
+      "windows": "Blank brick garages with up-and-over doors. No photograph was found."
+    }
+  ],
+  "issues": [
+    "The doors, their number, the brick and the roof covering are estimates. The ridge at 3.9 metres comes from the 1 metre survey."
+  ]
+}

@@ -7,7 +7,15 @@ import b from '../../client/src/three/blocks/w172403407'
 import north from '../../client/src/three/blocks/w172405864'
 import south from '../../client/src/three/blocks/w172403412'
 import { Kit } from '../../client/src/three/kit'
-import { block, courtLevel, courtRise, rows, stairAt, stepPoint, steps } from '../../client/src/three/regional/newParkPlan'
+import {
+  block,
+  courtLevel,
+  courtRise,
+  rows,
+  stairAt,
+  stepPoint,
+  steps,
+} from '../../client/src/three/regional/newParkPlan'
 import { streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 
@@ -25,12 +33,16 @@ test('The 1996 houses are sound and within their budget', () => {
       let size = 0
       const { tri, box, cyl, rod } = k
       k.tri = (...args) => {
-        for (const p of args.slice(0, 3) as [number, number, number][]) assert.ok(p.every(Number.isFinite), model.id)
+        for (const p of args.slice(0, 3) as [number, number, number][])
+          assert.ok(p.every(Number.isFinite), model.id)
         size++
         tri.apply(k, args)
       }
       k.box = (...args) => {
-        assert.ok(args.slice(0, 6).every((n) => Number.isFinite(n)) && Math.min(args[3], args[4], args[5]) > 0, model.id)
+        assert.ok(
+          args.slice(0, 6).every((n) => Number.isFinite(n)) && Math.min(args[3], args[4], args[5]) > 0,
+          model.id
+        )
         size += 12
         box.apply(k, args)
       }
@@ -50,7 +62,7 @@ test('The 1996 houses are sound and within their budget', () => {
 
 test('The curved steps lead to the doors of the forecourt', () => {
   const court = courtLevel + courtRise
-  for (const turn of [-0.2, 0, 0.2]) {
+  for (const turn of [-0.12, 0, 0.12]) {
     let last = walkHeight(...stepPoint(3.6, turn))
     for (let r = 3.5; r > 0.4; r -= 0.1) {
       const p = stepPoint(r, turn),

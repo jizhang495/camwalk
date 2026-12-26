@@ -10,13 +10,14 @@ import { from, landing, recess, rows, stair, stairAt, yardHigh, yardWall, type R
 // parapet. Sizes were read from https://www.geograph.org.uk/photo/748138 (22 March 2008) against the
 // roof heights of the Environment Agency survey. Y is counted from the pavement.
 
-export const brick = coat('gault:#c2a27c'),
+// Even buff brick of the 1990s, paler and greyer than the stock brick of the older streets.
+export const brick = coat('gault:#c0ad92'),
   zinc = 'metal:#76838d',
-  stone = 'stone:#e6dcc6',
+  stone = 'portland:#ece5d6',
   white = '#e9e7de',
   black = '#1b1c1f',
   leadGrey = '#7b858c'
-const slates = coat('slate:#5f646b'),
+const slates = coat('slate:#5c5f64'),
   dark = '#6b6e74',
   well = '#4d4f52'
 export const buff: [number, typeof brick][] = [[99, brick]]
@@ -63,13 +64,14 @@ export function railing(k: Kit, a: number, b: number, z: number, kerb = true, fo
   for (const y of [top - 0.12, 0.27]) k.box((a + b) / 2, foot + y, z, w, 0.035, 0.012, black)
   const n = Math.max(1, Math.round(w / 0.112)),
     bay = Math.max(1, Math.round(w / 1.25))
-  for (let i = 1; i < n; i++) k.box(a + (i * w) / n, foot + (top + 0.18) / 2, z, 0.014, top - 0.18, 0.014, black)
+  for (let i = 1; i < n; i++)
+    k.box(a + (i * w) / n, foot + (top + 0.18) / 2, z, 0.014, top - 0.18, 0.014, black)
   for (let i = 0; i <= bay; i++)
     k.box(a + 0.03 + (i * (w - 0.06)) / bay, foot + (top + 0.06) / 2, z, 0.055, top + 0.06, 0.055, black)
 }
 
 /** Curtains, dark rooms and the pale panels of the floors behind the panes. */
-const glazing = ['glass:#3f4b52', 'glass:#55616a', 'glass:#4a575e', 'glass:#67717a']
+const glazing = ['glass:#4b575e', 'glass:#69757c', 'glass:#58656c', 'glass:#849097']
 function glassFace(k: Kit, p: Vec2, q: Vec2, columns: number, vents: boolean) {
   const n = 9,
     [low, high] = [landing, floors.soffit],
@@ -80,11 +82,20 @@ function glassFace(k: Kit, p: Vec2, q: Vec2, columns: number, vents: boolean) {
       if (i === 4) sheet(k, 0, w, y, y + h, -0.02, '#a3bcc0')
       else
         for (let j = 0; j < columns; j++)
-          sheet(k, (j * w) / columns, ((j + 1) * w) / columns, y, y + h, -0.02, glazing[(i * 3 + j * 2 + columns) % 4])
+          sheet(
+            k,
+            (j * w) / columns,
+            ((j + 1) * w) / columns,
+            y,
+            y + h,
+            -0.02,
+            glazing[(i * 3 + j * 2 + columns) % 4]
+          )
       k.box(w / 2, y + 0.002, 0, w, i === 4 || i === 5 ? 0.075 : 0.05, 0.075, white)
     }
     k.box(w / 2, high - 0.03, 0, w, 0.06, 0.08, white)
-    for (let j = 1; j < columns; j++) k.box((j * w) / columns, (low + high) / 2, 0, 0.05, high - low, 0.08, white)
+    for (let j = 1; j < columns; j++)
+      k.box((j * w) / columns, (low + high) / 2, 0, 0.05, high - low, 0.08, white)
     if (!vents) return
     // Two hinged lights with a heavier frame.
     for (const i of [2, 8]) {
@@ -114,22 +125,29 @@ function bay(k: Kit, s: Site, r: Row, l: number) {
     right = r.hand > 0
   // Walls of the recess. The side by the balcony has two small windows.
   const by = (d: number) => (right ? deep - d : d)
-  const small = [
-    opening(by(1.03), 0.44, 2.45, 2.95, 0.06),
-    opening(by(1.03), 0.44, 4.65, 5.13, 0.06),
-  ]
-  wall(k, s, [l + recess, -deep], [l + recess, 0], { tops: floors.soffit, bands: buff, ops: right ? small : [] }, () => {
-    if (right) small.forEach((o) => peephole(k, o))
-  })
+  const small = [opening(by(1.03), 0.44, 2.45, 2.95, 0.06), opening(by(1.03), 0.44, 4.65, 5.13, 0.06)]
+  wall(
+    k,
+    s,
+    [l + recess, -deep],
+    [l + recess, 0],
+    { tops: floors.soffit, bands: buff, ops: right ? small : [] },
+    () => {
+      if (right) small.forEach((o) => peephole(k, o))
+    }
+  )
   wall(k, s, [l, 0], [l, -deep], { tops: floors.soffit, bands: buff, ops: right ? [] : small }, () => {
     if (!right) small.forEach((o) => peephole(k, o))
   })
-  const doors = [opening(x(2.13) - l, 0.94, landing + 0.02, 3.1, 0.1), opening(x(2.13) - l, 0.94, floors.first + 0.02, 5.7, 0.08)]
+  const doors = [
+    opening(x(2.13) - l, 0.94, landing + 0.02, 3.1, 0.1),
+    opening(x(2.13) - l, 0.94, floors.first + 0.02, 5.7, 0.08),
+  ]
   wall(k, s, [l, -deep], [l + recess, -deep], { tops: floors.soffit, bands: buff, ops: doors }, () => {
     door(k, doors[0], { paint: '#dfddd3', frame: white, kind: 'glazed', over: 0.32, step: false })
     lights(k, doors[1], { frame: white, parts: 2, bars: 4, glass: 'glass:#4b565c' })
   })
-  k.box(mid, floors.soffit + 0.03, -deep / 2 - 0.13, recess, 0.06, deep - 0.26, '#cfcbc0')
+  k.box(mid, floors.soffit + 0.03, -deep / 2 - 0.13, recess, 0.06, deep - 0.26, '#f6f4ec')
 
   // Glazed tower: two panes in front and one on each splay, through both floors.
   const plan: Vec2[] = (
@@ -220,7 +238,8 @@ function terrace(k: Kit, r: Row, l: number) {
   k.box(mid, floors.terrace - 0.04, -0.75, w - 0.1, 0.08, 1.12, '#8f8e88')
   // White tube on low brackets along the coping.
   k.rod(a + 0.1, floors.parapet + 0.24, -0.12, b - 0.1, floors.parapet + 0.24, -0.12, 0.02, white, 6)
-  for (let i = 0; i < 5; i++) k.box(a + 0.15 + (i * (w - 0.3)) / 4, floors.parapet + 0.17, -0.12, 0.03, 0.14, 0.03, white)
+  for (let i = 0; i < 5; i++)
+    k.box(a + 0.15 + (i * (w - 0.3)) / 4, floors.parapet + 0.17, -0.12, 0.03, 0.14, 0.03, white)
 
   // Attic room behind the terrace: glass between zinc cheeks.
   const front = opening(mid, w - 0.36, floors.terrace + 0.12, floors.canopy - 0.2, 0)
@@ -247,22 +266,50 @@ function terrace(k: Kit, r: Row, l: number) {
   const run = canopyBack + 0.12 + out,
     z = out - run / 2
   k.box(x, floors.canopy + 0.055, z, wide, 0.05, run, zinc)
-  k.box(x, floors.canopy + 0.02, z - 0.3, wide - 0.5, 0.04, run - 0.62, '#dcd9d0')
+  k.box(x, floors.canopy + 0.02, z - 0.3, wide - 0.5, 0.04, run - 0.62, '#faf8f2')
   for (const t of [out - 0.02, out - 0.3]) k.box(x, floors.canopy - 0.01, t, wide, 0.09, 0.03, leadGrey)
   for (const u of [c + 0.015, c + 0.24, C - 0.24, C - 0.015])
     k.box(u, floors.canopy - 0.01, z, 0.03, 0.09, run, leadGrey)
   const ribs = Math.round(wide / 0.32)
-  for (let i = 1; i < ribs; i++) k.box(c + (i * wide) / ribs, floors.canopy - 0.005, out - 0.16, 0.025, 0.07, 0.28, leadGrey)
+  for (let i = 1; i < ribs; i++)
+    k.box(c + (i * wide) / ribs, floors.canopy - 0.005, out - 0.16, 0.025, 0.07, 0.28, leadGrey)
   for (const t of [0.3, 2.66]) {
     const u = from(r, l, t)
-    k.cyl(u, (floors.parapet + 0.08 + floors.canopy) / 2, -0.16, 0.04, 0.04, floors.canopy - floors.parapet - 0.06, white, 10)
+    k.cyl(
+      u,
+      (floors.parapet + 0.08 + floors.canopy) / 2,
+      -0.16,
+      0.04,
+      0.04,
+      floors.canopy - floors.parapet - 0.06,
+      white,
+      10
+    )
   }
 }
 
 /** Bar on the slates, from one distance behind the front wall to another. */
-function onSlope(k: Kit, u: number, d0: number, d1: number, wide: number, high: number, tint: string, lift = 0.03) {
+function onSlope(
+  k: Kit,
+  u: number,
+  d0: number,
+  d1: number,
+  wide: number,
+  high: number,
+  tint: string,
+  lift = 0.03
+) {
   const [y0, y1] = [slopeAt(d0), slopeAt(d1)]
-  k.box(u, (y0 + y1) / 2 + lift, -(d0 + d1) / 2, wide, high, Math.hypot(d1 - d0, y1 - y0), tint, Math.atan(roof.rise))
+  k.box(
+    u,
+    (y0 + y1) / 2 + lift,
+    -(d0 + d1) / 2,
+    wide,
+    high,
+    Math.hypot(d1 - d0, y1 - y0),
+    tint,
+    Math.atan(roof.rise)
+  )
 }
 
 /** Short slope of slate over a pier, with its gutter and pipe. */
@@ -286,7 +333,8 @@ function pierRoof(k: Kit, s: Site, a: number, b: number, drain: number) {
   k.rod(a - 0.08, y - 0.03, roof.out + 0.06, b + 0.08, y - 0.03, roof.out + 0.06, 0.06, leadGrey, 8)
   // Ends of the rafters.
   const n = Math.max(2, Math.round((b - a) / 0.5))
-  for (let i = 0; i <= n; i++) k.box(a + 0.08 + (i * (b - a - 0.16)) / n, 6.33, 0.18, 0.06, 0.1, 0.36, '#4b4f54', Math.atan(roof.rise))
+  for (let i = 0; i <= n; i++)
+    k.box(a + 0.08 + (i * (b - a - 0.16)) / n, 6.33, 0.18, 0.06, 0.1, 0.36, '#4b4f54', Math.atan(roof.rise))
   k.rod(drain, y - 0.06, roof.out + 0.05, drain, 5.72, 0.09, 0.042, leadGrey, 8)
   pipe(k, drain, -0.3, 5.75, 0.09, leadGrey, 0.045)
 }
@@ -307,7 +355,8 @@ function gable(k: Kit, s: Site, r: Row, end: 'left' | 'right') {
   ]
   const tops = left ? line.map(([d, y]): Vec2 => [r.depth - d, y]).reverse() : line
   // The survey has no photograph of the end beside the path. Its small windows are estimates.
-  const ops = end === 'left' && r.hand > 0 ? [opening(3.2, 0.62, 4.5, 5.2, 0.09), opening(6.1, 0.62, 4.5, 5.2, 0.09)] : []
+  const ops =
+    end === 'left' && r.hand > 0 ? [opening(3.2, 0.62, 4.5, 5.2, 0.09), opening(6.1, 0.62, 4.5, 5.2, 0.09)] : []
   const [p, q]: Vec2[] = left
     ? [
         [u, -r.depth],
@@ -382,6 +431,8 @@ function rear(k: Kit, s: Site, r: Row) {
     }
 }
 
+/** Flags in front of the railings, up to the mapped pavement. */
+export const flags = 1.1
 /** Light wells, railings and the strip of flags up to the pavement. */
 function streetEdge(k: Kit, r: Row) {
   terrain(k, () => {
@@ -397,7 +448,7 @@ function streetEdge(k: Kit, r: Row) {
         tint
       )
     quad(r.left, r.right, -0.02, r.rail - 0.1, 0.03, 'pavement:' + well)
-    quad(r.left, r.right, r.rail - 0.12, r.rail + 0.75, 0.05, 'pavement:#cbc5b9')
+    quad(r.left, r.right, r.rail - 0.12, r.rail + flags, 0.05, 'pavement:#cbc5b9')
     let last = r.left
     for (const l of [...r.open, Infinity]) {
       const m = stairAt(r, l),
@@ -449,7 +500,7 @@ export const newParkRow =
           wall(k, s, [last, 0], [l, 0], { tops: floors.soffit, bands: buff, phase: last })
           const plaque = r.hand > 0 ? last + 0.24 : l - 0.24
           if ((r.hand > 0 && last > r.left) || (r.hand < 0 && l < r.right)) {
-            k.box(plaque, 2.12, 0.012, 0.19, 0.27, 0.03, 'stone:#efe4cb')
+            k.box(plaque, 2.12, 0.012, 0.19, 0.27, 0.03, 'portland:#f3ecdc')
             k.box(plaque + r.hand * 0.13, 5.5, 0.07, 0.26, 0.28, 0.12, '#e4e3de')
           }
         }
@@ -481,7 +532,17 @@ export const newParkRow =
         slates,
         roof.eaves
       )
-      k.rod(r.left - 0.05, crest + 0.02, -roof.ridge, r.right + 0.05, crest + 0.02, -roof.ridge, 0.09, '#5a5e64', 6)
+      k.rod(
+        r.left - 0.05,
+        crest + 0.02,
+        -roof.ridge,
+        r.right + 0.05,
+        crest + 0.02,
+        -roof.ridge,
+        0.09,
+        '#5a5e64',
+        6
+      )
       gable(k, s, r, 'left')
       gable(k, s, r, 'right')
       rear(k, s, r)

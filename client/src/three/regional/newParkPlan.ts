@@ -29,8 +29,7 @@ function meet([a, b]: Line, [c, d]: Line): Vec2 {
   return [a[0] + t * ux, a[1] + t * uz]
 }
 /** Mean ground at some places, which is the datum of a front. */
-const datum = (places: Vec2[]) =>
-  places.reduce((sum, [x, z]) => sum + terrainHeight(x, z), 0) / places.length
+const datum = (places: Vec2[]) => places.reduce((sum, [x, z]) => sum + terrainHeight(x, z), 0) / places.length
 
 /** Clear width of the open part of each house, and of the brick pier beside it. */
 export const recess = 3.1,
@@ -190,7 +189,12 @@ export const courtLevel =
 const endB = -6.25
 /** Dwarf walls with railings: from the back of each wing's street end round to the steps. */
 export const courtWalls: Vec2[][] = [
-  [a0, meet([a0, move(a0, [inA, 0], [alongA, 1])], railA), stepPoint(foot, -steps.half), stepPoint(steps.top, -steps.half)],
+  [
+    a0,
+    meet([a0, move(a0, [inA, 0], [alongA, 1])], railA),
+    stepPoint(foot, -steps.half),
+    stepPoint(steps.top, -steps.half),
+  ],
   [
     rows.south.at(endB, rows.south.rail - 1.55),
     rows.south.at(endB, rows.south.rail),
@@ -200,6 +204,19 @@ export const courtWalls: Vec2[][] = [
 ]
 /** Open gate at the head of the steps: half its width as an angle. */
 export const gate = { half: 0.36, radius: steps.top - 0.12 }
+/** Flags between the forecourt and the mapped pavement, round the corner of the two streets. */
+const flagsFrom = (r: Row, u: number, out: number): Line => [r.at(0, r.rail + out), r.at(u, r.rail + out)]
+const kerbCorner = meet(flagsFrom(rows.north, 30, 1.1), flagsFrom(rows.south, -30, 1.1))
+export const courtFlags: Vec2[][] = [
+  [
+    rows.north.at(rows.north.right, rows.north.rail - 0.12),
+    rows.north.at(rows.north.right, rows.north.rail + 1.1),
+    kerbCorner,
+    street,
+  ],
+  [rows.south.at(endB, rows.south.rail - 0.12), rows.south.at(endB, rows.south.rail + 1.1), kerbCorner, street],
+  [stepPoint(foot, -steps.half), stepPoint(foot, 0), stepPoint(foot, steps.half), street],
+]
 export const wallTop = courtRise + 0.06,
   courtRail = 0.9
 
@@ -303,7 +320,8 @@ const walls = (r: Row, name: string): Solid[] => {
     })
   let last = r.left
   for (const [l, u] of [...ends, [r.right, r.right] as Vec2]) {
-    if (l - last > 0.1) out.push(...solidLine(`${name}-rail-${out.length}`, [r.at(last, r.rail), r.at(l, r.rail)], 0.16, 1.2))
+    if (l - last > 0.1)
+      out.push(...solidLine(`${name}-rail-${out.length}`, [r.at(last, r.rail), r.at(l, r.rail)], 0.16, 1.2))
     last = u
   }
   ends.forEach(([l, u], i) =>
@@ -314,7 +332,11 @@ const walls = (r: Row, name: string): Solid[] => {
 /** Ends of the railings beside the pavement: at the path and at the garage drive. */
 const returns: [string, Vec2, Vec2][] = [
   ['north-end', rows.north.at(0.06, 0), rows.north.at(0.06, rows.north.rail)],
-  ['south-end', rows.south.at(rows.south.right - 0.06, 0), rows.south.at(rows.south.right - 0.06, rows.south.rail)],
+  [
+    'south-end',
+    rows.south.at(rows.south.right - 0.06, 0),
+    rows.south.at(rows.south.right - 0.06, rows.south.rail),
+  ],
 ]
 /** Railing before the end of wing B, over a light well. */
 export const wellB: [number, number] = [endB, rows.south.left]
@@ -322,7 +344,12 @@ export const newParkSolids: Solid[] = [
   ...walls(rows.north, 'new-park-north'),
   ...walls(rows.south, 'new-park-south'),
   ...returns.flatMap(([id, a, b]) => solidLine('new-park-' + id, [a, b], 0.12, 1.2)),
-  ...solidLine('new-park-well', wellB.map((u) => rows.south.at(u, rows.south.rail)), 0.16, 1.2),
+  ...solidLine(
+    'new-park-well',
+    wellB.map((u) => rows.south.at(u, rows.south.rail)),
+    0.16,
+    1.2
+  ),
   ...courtWalls.flatMap((line, i) => solidLine('new-park-court-' + i, line, 0.26, wallTop + courtRail, 3)),
   ...[-1, 1].flatMap((s) =>
     solidLine(

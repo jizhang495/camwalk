@@ -4,13 +4,27 @@ import { terrain, type Kit } from '../kit'
 import { foliage, leafyShrub } from '../plants'
 import { face, flat, panel, sheet, type Point } from './homeFinish'
 import { lights, onEdge, opening, pipe, sill, wall, type Opening } from './gwydirParts'
-import { balustrade, black, brick, buff, leadGrey, railing, siteOf, stone, white, yard, zinc } from './newParkHouses'
+import {
+  balustrade,
+  black,
+  brick,
+  buff,
+  flags,
+  leadGrey,
+  railing,
+  siteOf,
+  stone,
+  white,
+  yard,
+  zinc,
+} from './newParkHouses'
 import {
   alongA,
   alongB,
   balconyDeep,
   block,
   courtEnds,
+  courtFlags,
   courtHedge,
   courtLevel,
   courtRail,
@@ -24,8 +38,6 @@ import {
   pathWall,
   posts,
   rows,
-
-
   splayOut,
   stepPoint,
   steps,
@@ -85,7 +97,12 @@ function skin(k: Kit, a: Point[], b: Point[], tint: string) {
 function strap(k: Kit, p: Vec2, q: Vec2, dir: Vec2, wide: number, lift: number, tint: string) {
   const span = size(p, q)
   const curve = (t: number, high: number) => across(move(p, [dir, t]), move(q, [dir, t]), section(span, high))
-  const [l, L, r, R] = [curve(-wide / 2, -0.01), curve(-wide / 2, lift), curve(wide / 2, -0.01), curve(wide / 2, lift)]
+  const [l, L, r, R] = [
+    curve(-wide / 2, -0.01),
+    curve(-wide / 2, lift),
+    curve(wide / 2, -0.01),
+    curve(wide / 2, lift),
+  ]
   skin(k, l, L, tint)
   skin(k, L, R, tint)
   skin(k, R, r, tint)
@@ -122,7 +139,8 @@ function french(k: Kit, o: Opening, leaves: number) {
     sheet(k, l, l + leaf, low, top, z + 0.012, 'glass:#4a555b')
     // Curtains hang behind the panes.
     sheet(k, l + 0.09, l + leaf * (i % 2 ? 0.62 : 0.48), low + 0.1, top - 0.1, z + 0.016, 'glass:#8f9a9c')
-    for (const s of [-1, 1]) k.box(c + s * (leaf / 2 - 0.05), (low + top) / 2, z + 0.045, 0.095, top - low - 0.08, 0.055, white)
+    for (const s of [-1, 1])
+      k.box(c + s * (leaf / 2 - 0.05), (low + top) / 2, z + 0.045, 0.095, top - low - 0.08, 0.055, white)
     k.box(c, low + 0.14, z + 0.045, leaf - 0.19, 0.2, 0.055, white)
     k.box(c, top - 0.11, z + 0.045, leaf - 0.19, 0.11, 0.055, white)
     if (i) k.box(l + 0.05, (low + top) / 2 - 0.08, z + 0.09, 0.025, 0.14, 0.04, '#8d9296')
@@ -168,16 +186,23 @@ function roundEnd(k: Kit, p: Vec2, q: Vec2, outward: Vec2) {
   const attic = opening(x, 0.74, spring + 0.12, spring + 1.02, 0.1),
     tall = opening(x, 0.78, upper + 0.02, 5.75, 0.1),
     low = opening(x, 0.76, 2.12, 3.02, 0.1)
-  wall(k, siteOf(k, {} as Feature, (u, v) => [u, v]), p, q, { tops: line, bands: buff, ops: [attic, tall, low], base: -0.35 }, () => {
-    lights(k, attic, { frame: white, parts: 1, glass: 'glass:#4b575f' })
-    lintel(k, x, 1.16, attic.top + 0.02)
-    french(k, tall, 1)
-    lintel(k, x, 1.18, tall.top + 0.01)
-    plain(k, low, false)
-    // String at the foot of the vault, on which the attic window stands.
-    k.box(w / 2, spring + 0.02, 0.005, w + 0.03, 0.17, 0.05, stone)
-    balcony(k, x - 0.52, x + 0.52, 0.36)
-  })
+  wall(
+    k,
+    siteOf(k, {} as Feature, (u, v) => [u, v]),
+    p,
+    q,
+    { tops: line, bands: buff, ops: [attic, tall, low], base: -0.35 },
+    () => {
+      lights(k, attic, { frame: white, parts: 1, glass: 'glass:#4b575f' })
+      lintel(k, x, 1.16, attic.top + 0.02)
+      french(k, tall, 1)
+      lintel(k, x, 1.18, tall.top + 0.01)
+      plain(k, low, false)
+      // String at the foot of the vault, on which the attic window stands.
+      k.box(w / 2, spring + 0.02, 0.005, w + 0.03, 0.17, 0.05, stone)
+      balcony(k, x - 0.52, x + 0.52, 0.36)
+    }
+  )
   strap(k, move(p, [outward, 0.0]), move(q, [outward, 0.0]), outward, 0.24, 0.045, zinc)
 }
 
@@ -191,29 +216,43 @@ function longSide(k: Kit, p: Vec2, q: Vec2, end: 'left' | 'right') {
   const w = size(p, q),
     fromEnd = (d: number) => (end === 'left' ? d : w - d)
   const { high, low } = longBays(w, fromEnd(2.65))
-  wall(k, siteOf(k, {} as Feature, (u, v) => [u, v]), p, q, { tops: spring, bands: buff, ops: [high, low], base: -0.3 }, () => {
-    french(k, high, 3)
-    french(k, low, 3)
-    lintel(k, high.x, 2.78, high.top + 0.01)
-    balcony(k, high.x - 1.42, high.x + 1.42, balconyDeep)
-    bulkhead(k, fromEnd(0.75))
-    k.box(fromEnd(0.95), 6.42, 0.07, 0.3, 0.26, 0.13, '#e8e7e2')
-    k.box(low.x + (end === 'left' ? 1.75 : -1.75), 2.2, 0.012, 0.2, 0.3, 0.03, 'stone:#efe4cb')
-    k.box(w / 2, spring - 0.05, 0.07, w, 0.1, 0.13, leadGrey)
-    k.box(fromEnd(0.22), spring + 0.02, 0.07, 0.5, 0.17, 0.16, stone)
-    pipe(k, fromEnd(w - 0.16), courtRise, spring - 0.05, 0.08, leadGrey)
-    rooflight(k, fromEnd(2.5), 0.8, spring + 0.24, spring + 1.02)
-  })
+  wall(
+    k,
+    siteOf(k, {} as Feature, (u, v) => [u, v]),
+    p,
+    q,
+    { tops: spring, bands: buff, ops: [high, low], base: -0.3 },
+    () => {
+      french(k, high, 3)
+      french(k, low, 3)
+      lintel(k, high.x, 2.78, high.top + 0.01)
+      balcony(k, high.x - 1.42, high.x + 1.42, balconyDeep)
+      bulkhead(k, fromEnd(0.75))
+      k.box(fromEnd(0.95), 6.42, 0.07, 0.3, 0.26, 0.13, '#e8e7e2')
+      k.box(low.x + (end === 'left' ? 1.75 : -1.75), 2.2, 0.012, 0.2, 0.3, 0.03, 'portland:#f3ecdc')
+      k.box(w / 2, spring - 0.05, 0.07, w, 0.1, 0.13, leadGrey)
+      k.box(fromEnd(0.22), spring + 0.02, 0.07, 0.5, 0.17, 0.16, stone)
+      pipe(k, fromEnd(w - 0.16), courtRise, spring - 0.05, 0.08, leadGrey)
+      rooflight(k, fromEnd(2.5), 0.8, spring + 0.24, spring + 1.02)
+    }
+  )
 }
 
 const onDatum = (k: Kit, site: Feature, paint: () => void) =>
   k.at(0, k.scope === 'district' ? courtLevel - foundationLevel(site) : 0, 0, 0, paint)
 const dull = flat(brick.tint, brick.gain * 0.97)
 const blank = (k: Kit, p: Vec2, q: Vec2, ops: Opening[] = []) =>
-  wall(k, siteOf(k, {} as Feature, (u, v) => [u, v]), p, q, { tops: spring, bands: [[99, dull]], ops, base: -0.35 }, (w) => {
-    ops.forEach((o) => plain(k, o))
-    k.box(w / 2, spring - 0.05, 0.07, w, 0.1, 0.13, leadGrey)
-  })
+  wall(
+    k,
+    siteOf(k, {} as Feature, (u, v) => [u, v]),
+    p,
+    q,
+    { tops: spring, bands: [[99, dull]], ops, base: -0.35 },
+    (w) => {
+      ops.forEach((o) => plain(k, o))
+      k.box(w / 2, spring - 0.05, 0.07, w, 0.1, 0.13, leadGrey)
+    }
+  )
 
 export function wingA(k: Kit, site: Feature) {
   const { a0, a1, a2, a3, backA } = block
@@ -227,6 +266,8 @@ export function wingA(k: Kit, site: Feature) {
     lunette(k, a2, backA, zinc)
     if (k.scope === 'district') forecourt(k)
   })
+  if (k.scope === 'district')
+    terrain(k, () => courtFlags.forEach((ring) => k.convexGround(ring, 0.05, 'pavement:#cbc5b9')))
   if (k.scope === 'district') yard(k, pathWall, yardHigh)
   return true
 }
@@ -266,32 +307,56 @@ export function innerCorner(k: Kit, site: Feature) {
     ] as [Vec2, Vec2, number][]) {
       const high = opening(x, 0.8, 4.72, 5.55, 0.1),
         low = opening(x, 1.24, floor, 2.96, 0.1)
-      wall(k, siteOf(k, {} as Feature, (u, v) => [u, v]), p, q, { tops: spring, bands: buff, ops: [high, low], base: -0.3 }, (w) => {
-        plain(k, high)
-        french(k, low, 2)
-        k.box(w / 2, spring - 0.05, 0.05, w, 0.1, 0.1, leadGrey)
-        rooflight(k, x, 0.74, spring + 0.22, spring + 1, 0.06)
-      })
+      wall(
+        k,
+        siteOf(k, {} as Feature, (u, v) => [u, v]),
+        p,
+        q,
+        { tops: spring, bands: buff, ops: [high, low], base: -0.3 },
+        (w) => {
+          plain(k, high)
+          french(k, low, 2)
+          k.box(w / 2, spring - 0.05, 0.05, w, 0.1, 0.1, leadGrey)
+          rooflight(k, x, 0.74, spring + 0.22, spring + 1, 0.06)
+        }
+      )
     }
     const w = size(c1, c2)
     const tall = opening(w / 2, 0.96, upper + 0.02, 5.7, 0.1),
       door = opening(w / 2, 1, floor, 2.96, 0.1)
-    wall(k, siteOf(k, {} as Feature, (u, v) => [u, v]), c1, c2, { tops: spring, bands: buff, ops: [tall, door], base: -0.3 }, () => {
-      french(k, tall, 2)
-      french(k, door, 1)
-      lintel(k, w / 2, w - 0.06, tall.top + 0.01, 0.3)
-      k.box(w / 2, 3.2, 0.012, 0.2, 0.22, 0.03, 'stone:#efe4cb')
-      balcony(k, w / 2 - 0.82, w / 2 + 0.82, dormer.out + 0.12)
-      // The dormer stands forward on two tall posts.
-      const [d, y] = [dormer.out, spring + 0.5]
-      k.box(w / 2, y, d / 2 - 0.15, 2 * dormer.half + 0.16, 1.24, d + 0.3, zinc)
-      k.box(w / 2, spring - 0.09, d / 2, 2 * dormer.half + 0.26, 0.1, d + 0.12, leadGrey)
-      k.box(w / 2, y + 0.65, d / 2 - 0.1, 2 * dormer.half + 0.3, 0.07, d + 0.42, leadGrey)
-      k.box(w / 2, y + 0.04, d + 0.005, 0.9, 0.9, 0.05, white)
-      k.box(w / 2, y + 0.04, d + 0.022, 0.72, 0.72, 0.04, 'glass:#62717a')
-    })
-    blank(k, backB, rear, [2, 4.9].map((x) => opening(x, 0.9, 4.4, 5.4, 0.1)))
-    blank(k, rear, backA, [2.2, 5].map((x) => opening(x, 0.9, 4.4, 5.4, 0.1)))
+    wall(
+      k,
+      siteOf(k, {} as Feature, (u, v) => [u, v]),
+      c1,
+      c2,
+      { tops: spring, bands: buff, ops: [tall, door], base: -0.3 },
+      () => {
+        french(k, tall, 2)
+        french(k, door, 1)
+        lintel(k, w / 2, w - 0.06, tall.top + 0.01, 0.3)
+        k.box(w / 2, 3.2, 0.012, 0.2, 0.22, 0.03, 'portland:#f3ecdc')
+        balcony(k, w / 2 - 0.82, w / 2 + 0.82, dormer.out + 0.12)
+        // The dormer stands forward on two tall posts.
+        const [d, y] = [dormer.out, spring + 0.5]
+        k.box(w / 2, y, d / 2 - 0.15, 2 * dormer.half + 0.16, 1.24, d + 0.3, zinc)
+        k.box(w / 2, spring - 0.09, d / 2, 2 * dormer.half + 0.26, 0.1, d + 0.12, leadGrey)
+        k.box(w / 2, y + 0.65, d / 2 - 0.1, 2 * dormer.half + 0.3, 0.07, d + 0.42, leadGrey)
+        k.box(w / 2, y + 0.04, d + 0.005, 0.9, 0.9, 0.05, white)
+        k.box(w / 2, y + 0.04, d + 0.022, 0.72, 0.72, 0.04, 'glass:#62717a')
+      }
+    )
+    blank(
+      k,
+      backB,
+      rear,
+      [2, 4.9].map((x) => opening(x, 0.9, 4.4, 5.4, 0.1))
+    )
+    blank(
+      k,
+      rear,
+      backA,
+      [2.2, 5].map((x) => opening(x, 0.9, 4.4, 5.4, 0.1))
+    )
 
     const wide = size(a3, backA),
       line = section(wide)
@@ -309,7 +374,9 @@ export function innerCorner(k: Kit, site: Feature) {
       for (let d = 0.46; d < 3.6; d += 0.46) {
         const seam = across(move(start, [dir, d]), move(end, [dir, d]), line)
         for (let i = 1; i < seam.length; i++) {
-          const far = [i - 1, i].map((j) => (curve[j][0] - start[0]) * dir[0] + (curve[j][2] - start[1]) * dir[1])
+          const far = [i - 1, i].map(
+            (j) => (curve[j][0] - start[0]) * dir[0] + (curve[j][2] - start[1]) * dir[1]
+          )
           if (Math.min(...far) > d) k.rod(...seam[i - 1], ...seam[i], 0.018, '#6b7882', 4)
         }
       }
@@ -340,7 +407,7 @@ function well(k: Kit) {
           tint
         )
       quad(0.2, r.rail - 0.1, 0.03, 'pavement:#4d4f52')
-      quad(r.rail - 0.12, r.rail + 0.75, 0.05, 'pavement:#cbc5b9')
+      quad(r.rail - 0.12, r.rail + flags, 0.05, 'pavement:#cbc5b9')
       railing(k, l + 0.15, u, r.rail)
       k.box(-4.9, 0.18, 0.27, 0.8, 0.36, 0.06, white)
       k.box(-4.9, 0.16, 0.29, 0.66, 0.28, 0.05, 'glass:#2b3236')
@@ -374,7 +441,9 @@ function forecourt(k: Kit) {
   floorOf(endB)
   floorOf([endA[2], lineA[2], ...head, lineB[2], endB[2], b1, b2, b3, c2, c1, a3, a2, a1], stepsCentre)
 
-  // Five curved steps of grey stone.
+  // Five curved steps of grey stone, in blocks of slightly different shades.
+  const treads = ['portland:#b2b0a9', 'portland:#aaa8a1', 'portland:#b9b7b0'],
+    risers = ['portland:#9c9a94', 'portland:#95938d', 'portland:#a3a19b']
   for (let i = 0; i < steps.n; i++) {
     const r = steps.top + (steps.n - 1 - i) * steps.run,
       top = (i + 1) * steps.rise
@@ -382,14 +451,15 @@ function forecourt(k: Kit) {
       const [p, q] = [stepPoint(r, turn(j)), stepPoint(r, turn(j + 1))],
         [P, Q] = [stepPoint(r - steps.run - 0.02, turn(j)), stepPoint(r - steps.run - 0.02, turn(j + 1))]
       const low = i ? top - steps.rise : -0.2
-      onEdge(k, q, p, (w) => panel(k, 0, w, low, top, 0, flat('stone:#8f897d'), j * w))
-      onEdge(k, p, q, (w) => panel(k, 0, w, low, top, 0, flat('stone:#8f897d'), j * w))
+      const [l, m] =
+        (q[0] - p[0]) * (p[1] - stepsCentre[1]) > (q[1] - p[1]) * (p[0] - stepsCentre[0]) ? [p, q] : [q, p]
+      onEdge(k, l, m, (w) => panel(k, 0, w, low, top, 0, flat(risers[(i + j) % 3]), j * w))
       if (i < steps.n - 1)
         for (const t of [
           [p, q, Q],
           [p, Q, P],
         ])
-          k.tri(...(t.map(([x, z]): Point => [x, top, z]) as [Point, Point, Point]), 'stone:#aba493')
+          k.tri(...(t.map(([x, z]): Point => [x, top, z]) as [Point, Point, Point]), treads[(i * 2 + j) % 3])
     }
   }
 
@@ -405,7 +475,9 @@ function forecourt(k: Kit) {
       ])
         onEdge(k, l, r, (w) => {
           panel(k, -0.12, w + 0.12, -0.3, wallTop - 0.1, 0.13, flat(brick.tint, brick.gain * 0.92))
-          k.at(w, 0, 0, Math.PI / 2, () => panel(k, -0.13, 0.13, -0.3, wallTop - 0.1, 0.12, flat(brick.tint, brick.gain * 0.92)))
+          k.at(w, 0, 0, Math.PI / 2, () =>
+            panel(k, -0.13, 0.13, -0.3, wallTop - 0.1, 0.12, flat(brick.tint, brick.gain * 0.92))
+          )
         })
       onEdge(k, p, q, (w) => k.box(w / 2, wallTop - 0.05, 0, w + 0.32, 0.11, 0.36, stone))
       rail(p, q, wallTop, courtRail)
@@ -428,7 +500,15 @@ function forecourt(k: Kit) {
   onEdge(k, h0, h1, (w) => {
     const m = Math.ceil(w / 1.1)
     for (let i = 0; i < m; i++)
-      k.box(((i + 0.5) * w) / m, y + 0.2, 0, w / m, 0.4 + (i % 2) * 0.02, 0.5, i % 2 ? 'foliage:#4f6e39' : 'foliage:#4b6936')
+      k.box(
+        ((i + 0.5) * w) / m,
+        y + 0.2,
+        0,
+        w / m,
+        0.4 + (i % 2) * 0.02,
+        0.5,
+        i % 2 ? 'foliage:#4f6e39' : 'foliage:#4b6936'
+      )
     for (const x of [0.25 * w, 0.62 * w]) k.ball(x, y + 0.55, 0.02, 0.27, 0.27, 0.27, 'foliage:#48653a')
   })
   for (const [d, o] of [
