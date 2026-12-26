@@ -80,7 +80,7 @@ const model: BuildingDetail = {
           ...[1.43, 3.5, 5.6].map((x) => arched(x, g + 4.2, 1.12, 1.72)),
         ])
         block(k, twin / 2, g + 3.66, 0.012, twin, 0.17, 0.024, red)
-        block(k, twin / 2, g + 0.36, 0.014, twin, 0.12, 0.028, red)
+        block(k, twin / 2, g + 0.12, 0.02, twin, 0.5, 0.04, 'gault:#a3967a')
         corbels(k, 0, twin)
         k.sign(0.48, g + 2.5, 0.03, 0.44, 0.2, '183', 'transparent', '#26282a', 0, {
           border: false,
@@ -98,7 +98,7 @@ const model: BuildingDetail = {
             l: twin + 0.5,
             foot: m + 0.03,
             top: m + 2.6,
-            paint: 'enamel:#6d1b27',
+            paint: 'enamel:#4f1c22',
             bays: [
               { w: 0.98, kind: 'door', transom: 2.1 },
               { w: 0.22, kind: 'panel' },
@@ -118,14 +118,14 @@ const model: BuildingDetail = {
             ],
           }),
         ])
-        fascia(k, [twin + 0.4, 13.75], [m + 2.62, m + 3.2], 'enamel:#7c1f2b')
-        fascia(k, [14.35, 20.4], [n + 2.62, n + 3.2], 'enamel:#22406e')
+        fascia(k, [twin + 0.4, 13.75], [m + 2.62, m + 3.2], 'enamel:#5a2027')
+        fascia(k, [14.35, 20.4], [n + 2.62, n + 3.2], 'enamel:#2a3f5e')
         awning(k, [14.5, 20.25], n + 2.6, 0.75, 0.3, 'matte:#2c3036', 0.16)
         for (const x of [twin + 0.18, 14.05]) pipe(k, x, ground(x), low - 0.1, x < 8 ? '#dedbd2' : iron)
         // Round signs over the pavement, seen in 2024. Tenants change, so they stay blank.
         for (const [x, y, paint] of [
-          [13.5, m + 3.95, 'enamel:#8c1f2a'],
-          [14.7, n + 4.1, 'enamel:#2f55a8'],
+          [13.5, m + 3.95, 'enamel:#6e2128'],
+          [14.7, n + 4.1, 'enamel:#2f4d8a'],
         ] as const) {
           k.rod(x, y, 0, x, y, 0.35, 0.02, iron, 6)
           k.at(x, y, 0.72, Math.PI / 2, () => {

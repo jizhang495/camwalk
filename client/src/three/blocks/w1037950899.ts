@@ -146,7 +146,7 @@ function tower(k: Kit, s: 1 | -1, w: number, window: number, panel: number) {
 const model: BuildingDetail = {
   id: 'w1037950899',
   name: '44–45 Burleigh Street',
-  view: [1085.4, -187.6, 1088.7, -174.4, 5.2],
+  view: [1083.2, -187, 1088.6, -174.6, 5],
   wall: scanOf(yellow),
   roof: 'matte:#5b5d5f',
   roofRise: 0,
@@ -202,7 +202,7 @@ const model: BuildingDetail = {
         tower(k, 1, long, 1.85, 2.75)
         walling(k, box(long, base, w, brow), yellow, [
           ...bays.map((x) => tall(x, 3.5, 1.9, 2.5)),
-          ...[6.75, 16.4, 26].map(
+          ...[6.75, 11.2, 26].map(
             (x): Light => ({
               x,
               sill: ground(x) + 0.45,
@@ -224,8 +224,8 @@ const model: BuildingDetail = {
             })
           ),
           {
-            x: 11.6,
-            sill: ground(11.6) + 0.03,
+            x: 14.9,
+            sill: ground(14.9) + 0.03,
             w: 2.6,
             h: 2.6,
             deep: 0.2,

@@ -45,10 +45,10 @@ const green = 'enamel:#17342f',
   brick = 'gault:#a08d6a',
   // Depth of the front, its roof and its parapet.
   hall = 4.6,
-  roof = 3.3,
-  top = 3.62,
-  eaves = 5.45,
-  ridge = 7.35,
+  roof = 3.08,
+  top = 3.4,
+  eaves = 5.75,
+  ridge = 7.5,
   peak = 9.6
 
 /** Gold crown on the fascia. */
@@ -132,7 +132,7 @@ const model: BuildingDetail = {
       const g = ground(w / 2)
       if (i === 2) {
         const foot = (x: number) => ground(x) + 0.03,
-          head = g + 2.72
+          head = g + 2.56
         walling(k, box(0, base, w, top), green, [
           shopHole({
             l: 0.75,
@@ -170,24 +170,24 @@ const model: BuildingDetail = {
         ])
         // Pilasters, fascia and cornice.
         for (const x of [0.28, 3, 5.25, 7.65, 11.42]) {
-          board(k, x - 0.16, x + 0.16, ground(x) - 0.1, g + 2.8, 0.07, deep)
-          board(k, x - 0.13, x + 0.13, g + 0.55, g + 2.6, 0.1, green)
+          board(k, x - 0.16, x + 0.16, ground(x) - 0.1, g + 2.62, 0.07, deep)
+          board(k, x - 0.13, x + 0.13, g + 0.55, g + 2.45, 0.1, green)
         }
-        board(k, 0.05, w - 0.02, g + 2.8, g + 3.32, 0.11, deep)
+        board(k, 0.05, w - 0.02, g + 2.62, g + 3.1, 0.11, deep)
         for (const [y, h, out] of [
-          [g + 3.36, 0.07, 0.2],
+          [g + 3.14, 0.07, 0.2],
           [top - 0.02, 0.1, 0.28],
         ])
           k.box(w / 2, y, out / 2, w, h, out, green)
-        k.sign(9.9, g + 3.05, 0.122, 1.9, 0.22, 'GREENE KING', 'transparent', gold, 0, {
+        k.sign(9.9, g + 2.86, 0.122, 1.9, 0.22, 'GREENE KING', 'transparent', gold, 0, {
           border: false,
           font: 'Arial,sans-serif',
           height: 0.85,
           tracking: 0.08,
           pixelsPerMetre: 420,
         })
-        crown(k, 8.35, g + 2.98)
-        for (const x of [3, 5.25, 7.65, 9.6, 11.2]) lantern(k, x, g + 2.25, 0.46)
+        crown(k, 8.35, g + 2.8)
+        for (const x of [3, 5.25, 7.65, 9.6, 11.2]) lantern(k, x, g + 2.1, 0.46)
         pubSign(k, 6.7, g)
       } else if (i === 3) {
         // The end above the roofs of 174. The street is on the left.
@@ -229,7 +229,7 @@ const model: BuildingDetail = {
         k,
         box(0, roof - 0.1, w, eaves),
         brick,
-        [2.9, 5.9, 9.2].map((x) => sash(x, roof + 0.42, 1.05, 1.42, { head: 'gault:#b5a37f', high: 0.24 }))
+        [2.9, 5.9, 9.2].map((x) => sash(x, roof + 0.88, 1.05, 1.5, { head: 'gault:#b5a37f', high: 0.24 }))
       )
       gutter(k, w, eaves - 0.03, 0.2, iron, 0)
       for (const x of [0.35, 7.6, w - 0.3]) pipe(k, x, roof, eaves - 0.1)

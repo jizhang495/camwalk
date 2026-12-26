@@ -31,7 +31,7 @@ import type { BuildingDetail } from './types'
 const green = 'enamel:#143c32',
   cloth = 'matte:#1d5b4c',
   frame = '#e9e9e6',
-  violet = 'enamel:#3a3796',
+  violet = 'enamel:#4b46a0',
   grey = 'matte:#b4b6b9',
   plinth = 'matte:#3a3c3d',
   tiles = 'tiles:#6f6355',
@@ -117,16 +117,16 @@ function burleigh(k: Kit, w: number, base: number, ground: (x: number) => number
   // Board of the snooker club with its lamps, and the street plate.
   board(k, 0.55, 2.72, g + 4.03, g + 6.02 - 0.02, 0.05, '#e6e8ea')
   for (const [text, y, h, x] of [
-    ["WT'S", 5.52, 0.62, 1.65],
+    ["WT'S", 5.52, 0.62, 1.5],
     ['SNOOKER &', 5.03, 0.27, 1.75],
     ['SPORTING', 4.68, 0.27, 1.6],
     ['CLUB', 4.33, 0.27, 0.85],
   ] as const)
     k.sign(1.635, g + y, 0.056, x, h, text, 'transparent', '#17181a', 0, {
       ...plain,
-      font: 'Copperplate,"Copperplate Gothic Bold",Georgia,serif',
+      font: '"Arial Black",Arial,sans-serif',
       weight: 900,
-      height: 0.92,
+      height: 0.9,
     })
   k.box(1.7, g + 5.99, 0.22, 2.35, 0.09, 0.14, 'enamel:#1d1f20')
   k.box(1.24, g + 3.79, 0.02, 1.5, 0.2, 0.03, '#2b2c2c')

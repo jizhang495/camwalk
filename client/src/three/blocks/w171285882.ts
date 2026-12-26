@@ -125,11 +125,11 @@ const model: BuildingDetail = {
             foot: ground(3) + 0.03,
             top: g + 2.65,
             paint: 'enamel:#d8d5cd',
-            stall: 'enamel:#6d1b27',
+            stall: 'enamel:#4f1c22',
             bays: [
               { w: 2.9, stall: 0.5, transom: 2.15, lights: 2 },
               { w: 1, kind: 'door', transom: 2.15 },
-              { w: 0.5, kind: 'panel', paint: 'enamel:#6d1b27' },
+              { w: 0.5, kind: 'panel', paint: 'enamel:#4f1c22' },
             ],
           }),
           shopHole({
@@ -160,7 +160,7 @@ const model: BuildingDetail = {
             bays: [{ w: 3.6, stall: 0.05, transom: 1.15, lights: 3 }],
           }),
         ])
-        fascia(k, [0.6, 5.2], [g + 2.67, g + 3.18], 'enamel:#7c1f2b')
+        fascia(k, [0.6, 5.2], [g + 2.67, g + 3.18], 'enamel:#5a2027')
         fascia(k, [8.2, 11.6], [g + 2.67, g + 3.18], 'enamel:#2a2d30')
         // Upper lights that tilt out, and a brick trough below, as in 2024.
         for (const x of [13.2, 14.4, 15.6]) k.box(x, g + 2.2, 0.06, 1.06, 0.72, 0.03, glass, -0.3)

@@ -25,8 +25,9 @@ import type { BuildingDetail } from './types'
 // Both look along the street, so the spacing of the windows and the parts of the
 // shopfront are estimates, as are the ranges behind. Their heights follow the
 // Environment Agency survey of 2019. The portrait on the sign is left out.
-const cream = 'plaster:#ddd4c3',
-  pale = 'plaster:#e8e5dd',
+const cream = '#d8cfbe',
+  coat = 'render:#d3cab9',
+  pale = '#e2dfd8',
   black = 'enamel:#1f2123',
   cornice = 'enamel:#2a2826',
   slats = 'matte:#47484a',
@@ -65,7 +66,7 @@ const model: BuildingDetail = {
           paint: '#4a4d4f',
           ledge: 'stone:#cfc8b8',
         })
-        walling(k, box(0, base, wide, cap), cream, [
+        walling(k, box(0, base, wide, cap), coat, [
           slit(1.75),
           slit(3.65),
           slit(5.55),
@@ -122,7 +123,7 @@ const model: BuildingDetail = {
         // Box sign over the pavement: white between red sides, wider at the top.
         const [x, y, z] = [6.35, g + 5.05, 0.85]
         blade(k, x, y, [1.12, 1.05], z - 0.56, '#efede8', [
-          { text: 'KFC', y: -0.32, h: 0.33, ink: '#1c1d1f', w: 0.72, weight: 900 },
+          { text: 'KFC', y: -0.33, h: 0.36, ink: '#1c1d1f', w: 0.82, weight: 900 },
         ])
         for (const s of [-1, 1])
           for (const t of [-1, 1])

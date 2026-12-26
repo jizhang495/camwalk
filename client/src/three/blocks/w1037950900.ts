@@ -33,7 +33,7 @@ import type { BuildingDetail } from './types'
 // estimates and the boards are blank. So are the backs. Heights follow the
 // Environment Agency survey of 2019, in which the upper walls of 41 to 43 stand
 // behind their shops.
-const slateGrey = 'matte:#43474c',
+const slateGrey = 'matte:#5f6369',
   blue = 'paintedStock:#43609a',
   eaves = 5.55,
   ridge = 7.3,
@@ -62,11 +62,11 @@ const houses: House[] = [
     l: 0,
     r: 5.2,
     paint: 'enamel:#26292c',
-    board: 'matte:#33373b',
+    board: 'matte:#4b4f54',
     bays: [
       { w: 1.3, kind: 'door', transom: 2.15 },
       { w: 1.1, kind: 'panel', paint: '#d5d4ce' },
-      { w: 2.2, kind: 'panel', paint: 'matte:#43474c' },
+      { w: 2.2, kind: 'panel', paint: 'matte:#5f6369' },
     ],
   },
   {
@@ -85,7 +85,7 @@ const houses: House[] = [
     l: 10.5,
     r: 15.6,
     paint: '#dfddd5',
-    board: 'enamel:#a02b2a',
+    board: 'enamel:#7e2523',
     stall: 'enamel:#25282a',
     bays: [
       { w: 0.95, kind: 'door', transom: 2.05 },
@@ -97,7 +97,7 @@ const houses: House[] = [
     l: 15.6,
     r: 20.2,
     paint: 'enamel:#2d5b3a',
-    board: 'enamel:#2f6b41',
+    board: 'enamel:#2f5b3d',
     bays: [
       { w: 2.05, stall: 0.5, transom: 2.05, lights: 2 },
       { w: 1, kind: 'door', transom: 2.05 },
@@ -159,7 +159,7 @@ function front(k: Kit, w: number, base: number, ground: (x: number) => number) {
   // Grey cladding of 39b with raised letters.
   board(k, 0.03, 5.17, g + 3.5, eaves - 0.02, 0.09, slateGrey)
   board(k, 0.03, 5.17, g + 3.42, g + 3.5, 0.14, 'matte:#2a2d30')
-  board(k, 0.03, 5.17, g + 2.6, g + 3.42, 0.11, 'matte:#33373b')
+  board(k, 0.03, 5.17, g + 2.6, g + 3.42, 0.11, 'matte:#4b4f54')
   k.sign(2.6, g + 4.45, 0.1, 3.5, 1.2, "WT'S", 'transparent', '#e6e6e2', 0, {
     border: false,
     font: '"Arial Narrow",Arial,sans-serif',
@@ -180,7 +180,7 @@ function front(k: Kit, w: number, base: number, ground: (x: number) => number) {
 const model: BuildingDetail = {
   id: 'w1037950900',
   name: '39b to 43 Burleigh Street',
-  view: [1118.2, -163.2, 1108.6, -156.7, 3.9],
+  view: [1109.6, -168.2, 1106.7, -158.6, 3.9],
   wall: paintedBrick,
   roof: 'slate:#8d9197',
   eaves,
