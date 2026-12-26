@@ -27,7 +27,14 @@ const model: BuildingDetail = {
     side(k, site, f, [r, 0], [r, d], eaves, (g, n) => spaced(n, 2, (x) => pane(x, g(x) + 1.1, 1.4, 1.6)))
     side(k, site, f, [r, d], [l, d], eaves)
     side(k, site, f, [l, d], [l, 0], eaves + 0.1, () => [], 2.6)
-    range(k, f, { box: [l, 0, r, d], run: 'd', ridge: (r - l) / 2, high: 7.1, eaves: [eaves, eaves], over: 0.15 })
+    range(k, f, {
+      box: [l, 0, r, d],
+      run: 'd',
+      ridge: (r - l) / 2,
+      high: 7.1,
+      eaves: [eaves, eaves],
+      over: 0.15,
+    })
     // Lower rooms to the east.
     side(k, site, f, [0, 0], [l, 0], low)
     side(k, site, f, q[2], [0, 0], low, (g) => [door(2.6, g(2.6))])

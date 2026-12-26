@@ -5,7 +5,7 @@ import { broad, linkRing, road } from '../helmorePlan'
 import { canopyBack, canopyEdge, known, north, west } from '../matthewSchoolPlan'
 import type { Place } from '../placePainters'
 import { along, hedge, pave, shrub } from '../placeParts'
-import { court, guards, hedges, inner, lane, leaves, backs, mesh, panelEnd, panels, park, pitch, plate, street, wickets } from './plans/matthewSchool' // prettier-ignore
+import { court, guards, hedges, inner, lane, leaves, backs, mesh, panelEnd, panels, park, pitch, plate, shrubs, street, wickets } from './plans/matthewSchool' // prettier-ignore
 
 // Grounds of St Matthew's Primary School and the paved corner before the Helmore Building.
 // The chain link on grey posts, the clipped hedge behind it, the trees and the timber frames on the
@@ -20,11 +20,11 @@ const steel = 'metal:#989fa2',
   wire = 'metal:#8e9698',
   tar = 'asphalt:#908f8e',
   flag = 'flags:#c9b9a6',
-  white = 'marking:#e6e5de'
+  white = 'marking:#e6e5de',
+  greens = ['#6f8b4f', '#829858', '#5f7f49', '#8f9f5e', '#6b8650']
 
 /** Chain link on steel posts. The wires stand wider than the real ones, so that they still show from the street. */
 function* link(k: Kit, line: Vec2[], high: number, low = 0, gap = 0.16) {
-  let n = 0
   along(k, line, 3, (size, _, last) => {
     for (const x of last ? [-size / 2, size / 2] : [-size / 2]) {
       k.cyl(x, high / 2, 0, 0.032, 0.032, high + 0.14, steel, 6)
@@ -37,8 +37,15 @@ function* link(k: Kit, line: Vec2[], high: number, low = 0, gap = 0.16) {
     }
     const cols = Math.round(size / gap)
     for (let i = 0; i < cols; i++)
-      k.box(((i + 0.5) / cols - 0.5) * size, (high + low) / 2 + 0.02, 0.03, 0.007, high - low - 0.06, 0.007, wire)
-    n++
+      k.box(
+        ((i + 0.5) / cols - 0.5) * size,
+        (high + low) / 2 + 0.02,
+        0.03,
+        0.007,
+        high - low - 0.06,
+        0.007,
+        wire
+      )
   })
   yield
 }
@@ -50,19 +57,22 @@ function leaf(k: Kit, line: Vec2[], high: number) {
     k.box(-size / 2 - 0.07, high / 2 + 0.05, 0, 0.1, high + 0.3, 0.1, steel)
     for (const y of [0.16, high / 2 + 0.1, high]) k.box(0, y, 0, size, 0.045, 0.045, steel)
     const n = Math.round(size / 0.12)
-    for (let i = 1; i < n; i++) k.box((i / n - 0.5) * size, high / 2 + 0.08, 0, 0.016, high - 0.16, 0.016, steel)
+    for (let i = 1; i < n; i++)
+      k.box((i / n - 0.5) * size, high / 2 + 0.08, 0, 0.016, high - 0.16, 0.016, steel)
   })
 }
 
 /** Concrete panels between posts under the chain link of the ball court. */
 function wall(k: Kit, line: Vec2[], high: number) {
   along(k, line, 1.85, (size, _, last) => {
-    for (const x of last ? [-size / 2, size / 2] : [-size / 2]) k.box(x, high / 2 - 0.05, 0.02, 0.15, high + 0.16, 0.18, 'stone:#bdb6a8')
-    k.box(0, high / 2 - 0.1, 0, size, high + 0.1, 0.07, 'stone:#9b9182')
-    k.box(0, high - 0.02, 0.01, size, 0.09, 0.13, 'stone:#bdb6a8')
+    for (const x of last ? [-size / 2, size / 2] : [-size / 2])
+      k.box(x, high / 2 - 0.05, 0.02, 0.15, high + 0.16, 0.18, 'aggregate:#d3cec2')
+    k.box(0, high / 2 - 0.1, 0, size, high + 0.1, 0.07, 'aggregate:#c3bbab')
+    k.box(0, high - 0.02, 0.01, size, 0.09, 0.13, 'aggregate:#d3cec2')
     // Joints between the upright slabs.
     const n = Math.round(size / 0.3)
-    for (let i = 1; i < n; i++) k.box((i / n - 0.5) * size, high / 2 - 0.1, 0.037, 0.018, high - 0.06, 0.006, '#6f675b')
+    for (let i = 1; i < n; i++)
+      k.box((i / n - 0.5) * size, high / 2 - 0.1, 0.037, 0.018, high - 0.06, 0.006, '#8b8375')
   })
 }
 
@@ -141,11 +151,9 @@ function* paving(k: Kit) {
     k,
     [
       road.map([end, -0.1]),
-      road.map([end, -9.6]),
-      road.map([-5.2, -9.2]),
-      road.map([-5.2, -7.6]),
-      broad.map([broad.w + 0.6, -5.4]),
-      broad.map([0, -5.2]),
+      [1053.7, -11.9],
+      [1071.7, -39.6],
+      [1113.7, -22.1],
       broad.map([0, 0.1]),
       broad.map([broad.w, 0.1]),
     ],
@@ -176,13 +184,26 @@ function* games(k: Kit) {
     [(x0 + x1) / 2, y1],
   ])
   yield
-  run(Array.from({ length: 19 }, (_, i): Vec2 => [(x0 + x1) / 2 + 1.8 * Math.cos((i * Math.PI) / 9), mid + 1.8 * Math.sin((i * Math.PI) / 9)]))
+  run(
+    Array.from(
+      { length: 19 },
+      (_, i): Vec2 => [
+        (x0 + x1) / 2 + 1.8 * Math.cos((i * Math.PI) / 9),
+        mid + 1.8 * Math.sin((i * Math.PI) / 9),
+      ]
+    )
+  )
   yield
   for (const [x, s] of [
     [x0, 1],
     [x1, -1],
   ]) {
-    run(Array.from({ length: 11 }, (_, i): Vec2 => [x + s * 4.4 * Math.sin((i * Math.PI) / 10), mid - 4.4 * Math.cos((i * Math.PI) / 10)]))
+    run(
+      Array.from(
+        { length: 11 },
+        (_, i): Vec2 => [x + s * 4.4 * Math.sin((i * Math.PI) / 10), mid - 4.4 * Math.cos((i * Math.PI) / 10)]
+      )
+    )
     const [px, pz] = at(x - s * 0.7, mid)
     terrain(k, () =>
       k.at(px, 0, pz, yawOf(at(0, 0), at(0, -s)), () => {
@@ -194,23 +215,6 @@ function* games(k: Kit) {
       })
     )
     yield
-  }
-}
-
-/** Shrubs along a line: spacing, least and greatest size, metres to its right. */
-function* thicket(k: Kit, line: Vec2[], step: number, small: number, great: number, inside: number) {
-  const greens = ['#5a7440', '#6d8248', '#4d6a3a', '#7b8a4e', '#56703f']
-  let n = 0
-  for (const [i, b] of line.slice(1).entries()) {
-    const a = line[i],
-      l = Math.hypot(b[0] - a[0], b[1] - a[1]),
-      [u, v] = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]
-    for (let s = step / 2; s < l; s += step, n++) {
-      const size = small + ((n * 7) % 5) * ((great - small) / 4),
-        off = inside + size * 0.35 + ((n * 3) % 4) * 0.18
-      shrub(k, a[0] + u * s - v * off, a[1] + v * s + u * off, size, greens[n % 5])
-      yield
-    }
   }
 }
 
@@ -230,14 +234,13 @@ export default {
     for (const run of wickets) leaf(k, run, 1.9)
     yield
     for (const [run, height, depth] of hedges) {
-      hedge(k, run, height, depth, '#566b3a')
+      hedge(k, run, height, depth, '#8b9d62')
       yield
     }
-    // Loose shrubs on Broad Street, a thick screen at the corner and gaps along East Road.
-    yield* thicket(k, [[1117, -31], [1104.6, -35.6]], 1.9, 0.9, 1.5, 0.5)
-    yield* thicket(k, [...street.slice(3, 7)], 1.8, 2, 3.1, 0.7)
-    yield* thicket(k, street.slice(6, 10), 3.6, 1.2, 2.2, 0.6)
-    yield* thicket(k, [lane[0], lane[1], [1160, -89]], 4.6, 0.9, 1.6, 0.6)
+    for (const [i, [x, z, size]] of shrubs.entries()) {
+      shrub(k, x, z, size, greens[i % greens.length])
+      yield
+    }
     for (const [x, z] of guards) {
       terrain(k, () =>
         k.at(x, 0, z, 0.35, () => {

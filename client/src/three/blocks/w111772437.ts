@@ -30,14 +30,17 @@ const model: BuildingDetail = {
     /** White boarded panel between the brick piers. */
     const board = (x: number, foot: number, wide: number, high: number) => {
       k.box(x, foot + high / 2, 0.012, wide, high, 0.06, white)
-      for (let i = 1; i < 4; i++) k.box(x + (i / 4 - 0.5) * wide, foot + high / 2, 0.045, 0.02, high - 0.1, 0.012, '#c5c3bb')
+      for (let i = 1; i < 4; i++)
+        k.box(x + (i / 4 - 0.5) * wide, foot + high / 2, 0.045, 0.02, high - 0.1, 0.012, '#c5c3bb')
       k.box(x, foot + high + 0.05, 0.03, wide + 0.1, 0.1, 0.1, trim)
     }
     side(k, site, f, [0, 0], [w, 0], near, (g) => {
       for (const x of [2.1, 5.7, 9.3, 12.9]) board(x, g(x) + 0.25, 2.5, 3.3)
       return []
     })
-    side(k, site, f, q[2], q[3], 3, (g, n) => [15, 18.5, 22, 24.6].filter((x) => x < n - 1).map((x) => pane(x, g(x) + 0.95)))
+    side(k, site, f, q[2], q[3], 3, (g, n) =>
+      [15, 18.5, 22, 24.6].filter((x) => x < n - 1).map((x) => pane(x, g(x) + 0.95))
+    )
     side(k, site, f, [w, 0], [w, back], near, () => [], 2.9)
     side(k, site, f, [w, back], [0, back], far, (g) => [door(13.6, g(13.6))])
     side(k, site, f, [0, back], [0, 0], near, (g) => [pane(2.2, g(2.2) + 1.2, 1.4, 1)])
@@ -51,7 +54,14 @@ const model: BuildingDetail = {
       pane(2.6, g(2.6) + 1, 0.95, 0.75, { leaves: 1, rails: [], head: undefined }),
       pane(4.7, g(4.7) + 1, 0.95, 0.75, { leaves: 1, rails: [], head: undefined }),
     ])
-    range(k, f, { box: [west, 0.45, 0.4, room], run: 's', ridge: 3.9, high: 5.2, eaves: [small, small], over: 0.18 })
+    range(k, f, {
+      box: [west, 0.45, 0.4, room],
+      run: 's',
+      ridge: 3.9,
+      high: 5.2,
+      eaves: [small, small],
+      over: 0.18,
+    })
     const [cx, cz] = f.map([-1.5, 2.9])
     k.box(cx, 5.15, cz, 0.95, 1.5, 0.95, 'metal:#8b9195', 0, 0.32)
     k.box(cx, 5.93, cz, 1.15, 0.12, 1.15, 'metal:#6f757a', 0, 0.32)
@@ -60,9 +70,27 @@ const model: BuildingDetail = {
       crown = 5.3,
       flat = 3.75,
       end = q[3][1]
-    range(k, f, { box: [ridge, back, w + 0.2, end], run: 'd', ridge: 0.02, high: crown, eaves: [crown - 0.01, 3.05], over: 0.12 })
-    side(k, site, f, [ridge, end], [ridge, back], crown - 0.02, (_, n) =>
-      [2, 5, 8, 11].filter((x) => x < n - 1).map((x) => pane(x, flat + 0.35, 2.2, 0.85, { rails: [], head: undefined, leaves: 3 })), flat - 0.3)
+    range(k, f, {
+      box: [ridge, back, w + 0.2, end],
+      run: 'd',
+      ridge: 0.02,
+      high: crown,
+      eaves: [crown - 0.01, 3.05],
+      over: 0.12,
+    })
+    side(
+      k,
+      site,
+      f,
+      [ridge, end],
+      [ridge, back],
+      crown - 0.02,
+      (_, n) =>
+        [2, 5, 8, 11]
+          .filter((x) => x < n - 1)
+          .map((x) => pane(x, flat + 0.35, 2.2, 0.85, { rails: [], head: undefined, leaves: 3 })),
+      flat - 0.3
+    )
     side(k, site, f, [w + 0.2, end], [ridge, end], 3.05, (g) => [pane(3.4, g(3.4) + 0.95, 2.2, 1.35)])
     side(k, site, f, [ridge, end], q[4], flat, (g) => [pane(2.2, g(2.2) + 1.05)])
     side(k, site, f, q[4], q[5], flat, (g) => [door(2.5, g(2.5))])

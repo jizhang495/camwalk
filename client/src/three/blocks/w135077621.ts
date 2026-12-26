@@ -50,7 +50,8 @@ const model: BuildingDetail = {
       // Pale panels below the windows, in line with the low wall beside them.
       k.box(w / 2, (base + 2.42) / 2, 0.02, w, 2.42 - base, 0.06, render)
       k.box(w / 2, 2.45, 0.05, w, 0.08, 0.14, 'metal:#8b9296')
-      for (let i = 1; i < 9; i++) k.box((w * i) / 9, (base + 2.4) / 2, 0.052, 0.02, 2.38 - base, 0.008, '#8f8b80')
+      for (let i = 1; i < 9; i++)
+        k.box((w * i) / 9, (base + 2.4) / 2, 0.052, 0.02, 2.38 - base, 0.008, '#8f8b80')
     })
     onWall(k, site, ...walls[0], (w, base) => {
       const plain = [1.6, 3.3, 5, 8.2, 9.9, 11.6, 14.8, 16.4]
@@ -70,7 +71,10 @@ const model: BuildingDetail = {
         const [a, b] = [p[(i + 3) % 4], p[(i + 1) % 4]],
           l = Math.hypot(a[0] - q[0], a[1] - q[1]),
           m = Math.hypot(b[0] - q[0], b[1] - q[1])
-        return [q[0] + ((a[0] - q[0]) / l + (b[0] - q[0]) / m) * slope, q[1] + ((a[1] - q[1]) / l + (b[1] - q[1]) / m) * slope]
+        return [
+          q[0] + ((a[0] - q[0]) / l + (b[0] - q[0]) / m) * slope,
+          q[1] + ((a[1] - q[1]) / l + (b[1] - q[1]) / m) * slope,
+        ]
       })
     p.forEach((a, i) => {
       const [b, c, d] = [p[(i + 1) % 4], inner[(i + 1) % 4], inner[i]],

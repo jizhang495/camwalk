@@ -176,20 +176,67 @@ export const plate: [Vec2, Vec2] = [
 
 /** Corners of the ball court, round from the west end of its wall. */
 export const pitch: Vec2[] = [[1142.4, -21.2], [1172.5, -10.6], [1172.7, -11.1], [1178.4, -28.2], [1146.8, -39.3], [1141, -24]] // prettier-ignore
+/** Shrubs along a line, `inside` metres to its right: map X/Z and size. */
+const thicket = (line: Vec2[], step: number, small: number, great: number, inside: number) => {
+  const list: [x: number, z: number, size: number][] = []
+  for (const [i, b] of line.slice(1).entries()) {
+    const a = line[i],
+      l = Math.hypot(b[0] - a[0], b[1] - a[1]),
+      [u, v] = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]
+    for (let s = step / 2; s < l; s += step) {
+      const n = list.length,
+        size = small + ((n * 7) % 5) * ((great - small) / 4),
+        off = inside + size * 0.35 + ((n * 3) % 4) * 0.18
+      list.push([a[0] + u * s - v * off, a[1] + v * s + u * off, size])
+    }
+  }
+  return list
+}
+/** Loose shrubs on Broad Street, a thick screen at the corner and gaps along East Road and Caroline Place. */
+export const shrubs = [
+  ...thicket(
+    [
+      [1117, -31],
+      [1104.6, -35.6],
+    ],
+    1.9,
+    0.9,
+    1.5,
+    0.5
+  ),
+  ...thicket(street.slice(3, 7), 1.8, 2, 3.1, 0.7),
+  ...thicket(street.slice(6, 10), 3.6, 1.2, 2.2, 0.6),
+  ...thicket([lane[0], lane[1], [1160, -89]], 4.6, 0.9, 1.6, 0.6),
+  // One gap leaves room for the view of Batim House across East Road.
+].filter(([x, z]) => Math.hypot(x - 1105.4, z + 83.4) > 2.4)
 /** Square frames of timber round young trees before the canopy. */
 export const guards: Vec2[] = [
   [1131.5, -51.8],
   [1136.5, -49.7],
   [1139.6, -53.6],
-  [1127, -47],
+  [1127.4, -47.6],
 ]
 
 export const mesh = { street: 2.25, court: 3.1, low: 1.25, panel: 1.25 }
+/** Outline of a thing of W by D metres, turned as by k.at. */
+const outline = (x: number, z: number, w: number, d: number, a = 0): [Vec2, Vec2, Vec2, Vec2] => {
+  const at = (u: number, v: number): Vec2 => [
+    x + u * Math.cos(a) + v * Math.sin(a),
+    z - u * Math.sin(a) + v * Math.cos(a),
+  ]
+  return [at(-w / 2, -d / 2), at(w / 2, -d / 2), at(w / 2, d / 2), at(-w / 2, d / 2)]
+}
+/** Benches under the canopy, drawn with the building. */
+const benches: Vec2[] = [
+  [1112.1, -44.7],
+  [1117.35, -53.4],
+  [1122.7, -62.25],
+]
 const line = (name: string, runs: Vec2[][], height: number, depth = 0.12): [string, Vec2[], number, number][] =>
   runs.map((run, i) => [`${name}-${i}`, run, depth, height])
 
 export default {
-  bounds: [1059, -105, 1226, -3],
+  bounds: [1053, -105, 1226, -3],
   walls: [
     ...line('school-fence', [street, lane, backs], mesh.street),
     ...line('school-gate', leaves, 2),
@@ -199,7 +246,29 @@ export default {
     ...line('school-inner', inner, mesh.low),
     ...line('school-park', park, 1.8),
     ['broad-street-plate', plate, 0.08, 0.85],
-    ...hedges.map(([run, height, depth], i): [string, Vec2[], number, number] => ['school-hedge-' + i, run, depth, height]),
+    ...hedges.map(([run, height, depth], i): [string, Vec2[], number, number] => [
+      'school-hedge-' + i,
+      run,
+      depth,
+      height,
+    ]),
+  ],
+  solids: [
+    ...shrubs.map(([x, z, size], i): [string, [Vec2, Vec2, Vec2, Vec2], number] => [
+      'school-shrub-' + i,
+      outline(x, z, size * 0.9, size * 0.9),
+      size,
+    ]),
+    ...guards.map(([x, z], i): [string, [Vec2, Vec2, Vec2, Vec2], number] => [
+      'school-frame-' + i,
+      outline(x, z, 1.3, 1.3, 0.35),
+      1.25,
+    ]),
+    ...benches.map(([x, z], i): [string, [Vec2, Vec2, Vec2, Vec2], number] => [
+      'school-bench-' + i,
+      outline(x, z, 1.55, 0.42, 1.028),
+      0.5,
+    ]),
   ],
   // Heights and places from the Environment Agency survey of 2019, kinds as far as photographs show them.
   trees: [

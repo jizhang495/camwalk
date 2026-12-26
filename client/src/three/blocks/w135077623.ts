@@ -64,7 +64,8 @@ function pier(k: Kit, foot: number) {
     groove = 0.3
   // The splay behind the ribs.
   k.box(0, (foot + pierTop) / 2, -0.32, 0.36, pierTop - foot, 0.7, 'gault:#8a7259')
-  for (const s of [-1, 1]) block(k, s * (groove / 2 + rib / 2), (foot + pierTop) / 2, -0.2, rib, pierTop - foot, 0.8, buff)
+  for (const s of [-1, 1])
+    block(k, s * (groove / 2 + rib / 2), (foot + pierTop) / 2, -0.2, rib, pierTop - foot, 0.8, buff)
   k.box(0, pierTop + 0.06, -0.18, 1.42, 0.12, 0.92, weathered)
   const slope: Vec2[] = [
       [0.1, 4.32],
@@ -115,12 +116,19 @@ function lowBlock(k: Kit, l: number, r: number, out: number, foot: number) {
 function ground(k: Kit) {
   const { from, to, near, far, high, tread, risers } = terrace,
     flag = 'flags:#c9b9a6',
-    edge = 'stone:#b9b0a2'
+    edge = 'aggregate:#cfc8ba'
   const at = (s: number, out: number, y: number): [number, number, number] => {
     const [x, z] = road.map([s, -out])
     return [x, y, z]
   }
-  const quad = (a: number, b: number, n: number, f: number, y: (s: number, out: number) => number, tint = flag) => {
+  const quad = (
+    a: number,
+    b: number,
+    n: number,
+    f: number,
+    y: (s: number, out: number) => number,
+    tint = flag
+  ) => {
     const [p, q, r, t] = [at(a, n, y(a, n)), at(a, f, y(a, f)), at(b, f, y(b, f)), at(b, n, y(b, n))]
     k.tri(p, q, r, tint)
     k.tri(p, r, t, tint)
@@ -190,13 +198,24 @@ function ground(k: Kit) {
       for (const s of [-1, 1]) {
         k.box(0, 1.02, s * (d / 2 + 0.006), w - 0.06, 0.22, 0.012, 'enamel:#27418c', 0, 0, 0.16 * s)
         k.box(0, 0.68, s * (d / 2 + 0.005), w - 0.06, 0.44, 0.01, 'enamel:#7fa9cf')
-        k.sign(0, 2.28, s * (d / 2 + 0.012), w - 0.2, 0.5, 'Anglia Ruskin\nUniversity', 'transparent', '#27418c', s < 0 ? Math.PI : 0, {
-          border: false,
-          font: 'Arial,sans-serif',
-          weight: 600,
-          height: 0.34,
-          pixelsPerMetre: 280,
-        })
+        k.sign(
+          0,
+          2.28,
+          s * (d / 2 + 0.012),
+          w - 0.2,
+          0.5,
+          'Anglia Ruskin\nUniversity',
+          'transparent',
+          '#27418c',
+          s < 0 ? Math.PI : 0,
+          {
+            border: false,
+            font: 'Arial,sans-serif',
+            weight: 600,
+            height: 0.34,
+            pixelsPerMetre: 280,
+          }
+        )
       }
     })
   )
@@ -212,7 +231,8 @@ function ground(k: Kit) {
         k.box(x, h / 2 - 0.1, c + 0.1, w + 0.01, h + 0.2, 0.2, 'stock:#7d6650')
         k.box(x, h / 2 - 0.12, (c + d) / 2, w + 0.01, h, d - c - 0.4, 'matte:#4b4034')
       }
-      for (const x of [a + 0.1, b - 0.1]) k.box(x, h / 2 - 0.1, (c + d) / 2, 0.2, h + 0.2, d - c, 'stock:#7d6650')
+      for (const x of [a + 0.1, b - 0.1])
+        k.box(x, h / 2 - 0.1, (c + d) / 2, 0.2, h + 0.2, d - c, 'stock:#7d6650')
       for (let i = 0; i < 46; i++) {
         const x = a + 0.4 + ((b - a - 0.8) * i) / 45,
           z = (c + d) / 2 + (((i * 7) % 5) - 2) * 0.12
@@ -277,7 +297,15 @@ const model: BuildingDetail = {
       const z = front.out - front.thick / 2,
         high = 2.42
       k.box((to + w) / 2, (base + high) / 2, z, w - to, high - base, front.thick, render)
-      k.box(to + front.thick / 2, (base + high) / 2, (out + z) / 2, front.thick, high - base, z - out + 0.1, render)
+      k.box(
+        to + front.thick / 2,
+        (base + high) / 2,
+        (out + z) / 2,
+        front.thick,
+        high - base,
+        z - out + 0.1,
+        render
+      )
       k.box((to + w) / 2 - 0.03, high + 0.04, z, w - to + 0.06, 0.09, 0.4, steel)
       k.box(to + front.thick / 2, high + 0.036, (out + z) / 2, 0.4, 0.085, z - out + 0.1, steel)
     })

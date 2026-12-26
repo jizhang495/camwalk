@@ -12,10 +12,27 @@ import office from '../../client/src/three/blocks/w200576556'
 import link from '../../client/src/three/blocks/w135077621'
 import corner from '../../client/src/three/blocks/w135077623'
 import { Kit } from '../../client/src/three/kit'
-import { angle, buttress, hoops, rail, road, spot, terrace, terraceY } from '../../client/src/three/regional/helmorePlan'
+import {
+  angle,
+  buttress,
+  hoops,
+  rail,
+  road,
+  spot,
+  terrace,
+  terraceY,
+} from '../../client/src/three/regional/helmorePlan'
 import { canopyEdge, north, schoolRing, west as front } from '../../client/src/three/regional/matthewSchoolPlan'
 import grounds from '../../client/src/three/regional/places/matthewSchool'
-import plan, { court, hedges, lane, leaves, panels, street, wickets } from '../../client/src/three/regional/places/plans/matthewSchool'
+import plan, {
+  court,
+  hedges,
+  lane,
+  leaves,
+  panels,
+  street,
+  wickets,
+} from '../../client/src/three/regional/places/plans/matthewSchool'
 import { streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 
@@ -24,7 +41,10 @@ const along = (line: Vec2[], step = 0.25): Vec2[] =>
   line.slice(1).flatMap((b, i) => {
     const a = line[i],
       n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / step)
-    return Array.from({ length: n + 1 }, (_, j): Vec2 => [a[0] + ((b[0] - a[0]) * j) / n, a[1] + ((b[1] - a[1]) * j) / n])
+    return Array.from(
+      { length: n + 1 },
+      (_, j): Vec2 => [a[0] + ((b[0] - a[0]) * j) / n, a[1] + ((b[1] - a[1]) * j) / n]
+    )
   })
 const say = ([x, z]: Vec2) => x.toFixed(1) + ', ' + z.toFixed(1)
 const walk = (line: Vec2[]) => {
@@ -42,7 +62,11 @@ test('the grounds are open through the gates and under the canopy', () => {
   walk([front.map([34, 17]), front.map([6, 17])])
   // From Broad Street to the lawn, and to the hall between the ball court and its wall.
   walk([[1137.6, -21.2], middle([street[0], wickets[0][0]]), [1138, -31], front.map([30, 21])])
-  walk([[1174.6, -6.6], [1175.4, -10], [1177.5, -20]])
+  walk([
+    [1174.6, -6.6],
+    [1175.4, -10],
+    [1177.5, -20],
+  ])
   walk([[1167, -28], middle([court[0][3], court[1][0]]), [1161.6, -38]])
 })
 
@@ -115,5 +139,6 @@ test('the nine buildings and the grounds are finite and within their budget', ()
   // The canopy stands over the walk, and nothing in the grounds is outside the streamed bounds.
   assert.ok(canopyEdge.every(([x, z]) => streetClear(x, z + 0.8, 0.1)))
   const [left, back, right, near] = plan.bounds
-  for (const [, line] of plan.walls) for (const [x, z] of line) assert.ok(x > left && x < right && z > back && z < near)
+  for (const [, line] of plan.walls)
+    for (const [x, z] of line) assert.ok(x > left && x < right && z > back && z < near)
 })

@@ -94,7 +94,8 @@ const model: BuildingDetail = {
             : glassDoor(x, ground(x) + 0.03, i % 3 ? 1.9 : 2.3, 2.6)
         }),
       ])
-      for (const [i, x] of [5.4, 15.6, 25.9].entries()) bench(k, x - 1.7, ground(x, 0.6), i % 2 ? magenta : 'enamel:#b23b2f')
+      for (const [i, x] of [5.4, 15.6, 25.9].entries())
+        bench(k, x - 1.7, ground(x, 0.6), i % 2 ? magenta : 'enamel:#b23b2f')
       plain(k, 0, pier, storey, eaves)
       plain(k, w - 0.95, w, storey, eaves)
       cells(k, pier, w - 0.95, [
@@ -137,16 +138,23 @@ const model: BuildingDetail = {
     })
     wall(tall, 3, (w, base, ground) => {
       plain(k, 0, w, base, storey, greyBrick, [glassDoor(3.5, ground(3.5) + 0.03, 2, 2.6)])
-      plain(k, 0, w, storey, eaves, cream, [
-        slit(3.15, 3.6, 0.95, 3.05),
-        slit(3.15, 7.15, 0.95, 3.45),
-      ])
+      plain(k, 0, w, storey, eaves, cream, [slit(3.15, 3.6, 0.95, 3.05), slit(3.15, 7.15, 0.95, 3.45)])
       course(k, 0, 2.6, 6.72, 7.05)
       course(k, 3.7, w, 6.72, 7.05)
       drain(k, w - 0.14, storey, eaves - 0.05)
     })
     // Above the hall, then the rear towards Caroline Place.
-    wall(tall, 4, (w) => plain(k, 0, w, one - 0.4, eaves, cream, [4.2, 8].map((x) => slit(x, 7.95, 0.95, 2.5))))
+    wall(tall, 4, (w) =>
+      plain(
+        k,
+        0,
+        w,
+        one - 0.4,
+        eaves,
+        cream,
+        [4.2, 8].map((x) => slit(x, 7.95, 0.95, 2.5))
+      )
+    )
     wall(tall, 5, (w, base) => {
       const lights = [2, 5, 9.2, 12.2]
       plain(k, 0, w, base, eaves, cream, [
@@ -172,7 +180,18 @@ const model: BuildingDetail = {
       course(k, 0, w, 6.68, 7.12)
     })
     // Above the lower corner block.
-    for (const i of [8, 9]) wall(tall, i, (w) => plain(k, 0, w, two - 0.4, eaves, cream, i === 8 ? [slit(4, 8.1, 0.95, 2.2), slit(6.4, 8.1, 0.95, 2.2)] : []))
+    for (const i of [8, 9])
+      wall(tall, i, (w) =>
+        plain(
+          k,
+          0,
+          w,
+          two - 0.4,
+          eaves,
+          cream,
+          i === 8 ? [slit(4, 8.1, 0.95, 2.2), slit(6.4, 8.1, 0.95, 2.2)] : []
+        )
+      )
     // East Road, left to right from the north-east.
     wall(tall, 10, (w, base, ground) => {
       const [l, r] = [12.5, 17.4],
@@ -196,7 +215,8 @@ const model: BuildingDetail = {
       plain(k, l, r, base, foot, greyBrick)
       k.box((l + r) / 2, (foot + eaves) / 2, -0.17, r - l, eaves - foot, 0.04, glassDark)
       for (const y of levels) k.box((l + r) / 2, y, -0.1, r - l, 0.09, 0.11, frameGrey)
-      for (let i = 0; i <= n; i++) k.box(l + i * each, (foot + eaves) / 2, -0.09, 0.075, eaves - foot, 0.13, frameGrey)
+      for (let i = 0; i <= n; i++)
+        k.box(l + i * each, (foot + eaves) / 2, -0.09, 0.075, eaves - foot, 0.13, frameGrey)
       for (const [i, j, tint] of [
         [0, 3, magenta],
         [1, 2, blue],
@@ -261,7 +281,8 @@ const model: BuildingDetail = {
           fill(kit) {
             kit.box((l + r) / 2, (a + b) / 2, -0.11, r - l, b - a, 0.02, glassDark)
             for (const y of [a + 0.03, b - 0.03]) kit.box((l + r) / 2, y, -0.07, r - l, 0.06, 0.09, frameGrey)
-            for (let i = 0; i <= 6; i++) kit.box(l + ((r - l) * i) / 6, (a + b) / 2, -0.07, 0.06, b - a, 0.09, frameGrey)
+            for (let i = 0; i <= 6; i++)
+              kit.box(l + ((r - l) * i) / 6, (a + b) / 2, -0.07, 0.06, b - a, 0.09, frameGrey)
           },
         },
       ])
@@ -275,7 +296,19 @@ const model: BuildingDetail = {
       course(k, 0, w, 6.35, 6.6)
       lamp(k, 0.6, 2.9)
     })
-    wall(hall, 2, (w) => plain(k, 0, w, one - 0.4, two, cream, [4, 8, 12].map((x) => slit(x, 4.9, 1.8, 1.5, { leaves: 2, rails: [] }))))
+    wall(hall, 2, (w, base) => {
+      plain(
+        k,
+        0,
+        w,
+        one - 0.4,
+        two,
+        cream,
+        [4, 8, 12].map((x) => slit(x, 4.9, 1.8, 1.5, { leaves: 2, rails: [] }))
+      )
+      // It stands 0.7 m before the lower part on this side.
+      plain(k, 0, 0.72, base, one - 0.4, greyBrick)
+    })
     wall(hall, 3, (w) => plain(k, 0, w, one - 0.4, two, cream, []))
     parapet(k, hall, two, [0, 1, 2, 3])
 
@@ -283,15 +316,16 @@ const model: BuildingDetail = {
     low.slice(0, 9).forEach((_, i) => {
       if (i === 0 || i === 9) return
       wall(low, i, (w, base, ground) => {
-        const lights = {
-          2: [3, 6.2, 9.4, 12.4].map((x) => slit(x, 0.95, 1.8, 1.9, { leaves: 2, rails: [0.72] })),
-          1: [slit(2.8, 0.9, 2, 1.9, { leaves: 2, rails: [0.72] })],
-          3: [slit(3.2, 0.95, 1.8, 1.9, { leaves: 2, rails: [0.72] })],
-          7: [
-            glassDoor(3, ground(3) + 0.03, 3, 2.6, 2),
-            ...[6.6, 9.8, 13, 16.2, 19.2].map((x) => slit(x, 0.75, 0.95, 2.35)),
-          ],
-        }[i] ?? []
+        const lights =
+          {
+            2: [3, 6.2, 9.4, 12.4].map((x) => slit(x, 0.95, 1.8, 1.9, { leaves: 2, rails: [0.72] })),
+            1: [slit(2.8, 0.9, 2, 1.9, { leaves: 2, rails: [0.72] })],
+            3: [slit(3.2, 0.95, 1.8, 1.9, { leaves: 2, rails: [0.72] })],
+            7: [
+              glassDoor(3, ground(3) + 0.03, 3, 2.6, 2),
+              ...[6.6, 9.8, 13, 16.2, 19.2].map((x) => slit(x, 0.75, 0.95, 2.35)),
+            ],
+          }[i] ?? []
         plain(k, 0, w, base, one, cream, lights)
         if (i === 7) {
           // Flat hood over the doors.
@@ -304,7 +338,12 @@ const model: BuildingDetail = {
 
     // Gabled annexe.
     const { l, r, near, far, eaves: gutter, ridge } = annexe
-    gabled(k, north, [l, near - 0.12, r, far], 'd', gutter, ridge, { roof: 'slates:#6e7278', brick: cream, over: 0.25, verge: '#d9d6cc' })
+    gabled(k, north, [l, near - 0.12, r, far], 'd', gutter, ridge, {
+      roof: 'slates:#6e7278',
+      brick: cream,
+      over: 0.25,
+      verge: '#d9d6cc',
+    })
     for (const [a, b] of [
       [
         [r, near],
@@ -327,7 +366,9 @@ const model: BuildingDetail = {
           base,
           gutter,
           cream,
-          (w > 7 ? [2.2, 5, 7.6] : [1.8, 4.6]).map((x) => slit(x, 1.5, 1, 1.9, { cols: 2, rails: [0.5], paint: '#e4e3dd', ledge: 'stone:#cfc6b4' }))
+          (w > 7 ? [2.2, 5, 7.6] : [1.8, 4.6]).map((x) =>
+            slit(x, 1.5, 1, 1.9, { cols: 2, rails: [0.5], paint: '#e4e3dd', ledge: 'stone:#cfc6b4' })
+          )
         )
       )
 

@@ -140,8 +140,7 @@ function cell(k: Kit, kind: Cell, l: number, r: number, low: number, high: numbe
     h = high - low
   if (kind === 'magenta' || kind === 'blue' || kind === 'cream') {
     const half = h / 2
-    for (const s of [-1, 1])
-      k.box(x, y + (s * half) / 2, -0.03, w - 0.03, half - 0.014, 0.05, boards[kind])
+    for (const s of [-1, 1]) k.box(x, y + (s * half) / 2, -0.03, w - 0.03, half - 0.014, 0.05, boards[kind])
     return
   }
   const bare = kind === 'strip',
@@ -202,5 +201,12 @@ export function lamp(k: Kit, x: number, y: number) {
 }
 
 /** Plain wall from the ground to a level top. */
-export const plain = (k: Kit, l: number, r: number, low: number, high: number, tint = cream, lights: Light[] = []) =>
-  walling(k, box(l, low, r, high), tint, lights)
+export const plain = (
+  k: Kit,
+  l: number,
+  r: number,
+  low: number,
+  high: number,
+  tint = cream,
+  lights: Light[] = []
+) => walling(k, box(l, low, r, high), tint, lights)

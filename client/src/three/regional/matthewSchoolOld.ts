@@ -3,7 +3,7 @@ import type { Kit } from '../kit'
 import type { Point } from './magdaleneRiver'
 import type { Axes } from './quaysidePlan'
 import { onWall } from './matthewSchoolParts'
-import { crest, slopes, walling, type Light } from './tramYardParts'
+import { crest, glaze, slopes, walling, type Light } from './tramYardParts'
 import { along } from './wallFrame'
 
 // Older single-storey ranges of St Matthew's Primary School: pale brown brick
@@ -32,7 +32,11 @@ export type Range = {
   over?: number
 }
 /** Roof of a range with the brick of its gables. */
-export function range(k: Kit, f: Axes, { box: [l, n, r, d], run, ridge, high, eaves, ends = [0, 0], over = 0.22 }: Range) {
+export function range(
+  k: Kit,
+  f: Axes,
+  { box: [l, n, r, d], run, ridge, high, eaves, ends = [0, 0], over = 0.22 }: Range
+) {
   const turned = run === 's',
     [a0, a1, b0, b1] = turned ? [l, r, n, d] : [n, d, l, r],
     mid = b0 + ridge,
@@ -54,8 +58,18 @@ export function range(k: Kit, f: Axes, { box: [l, n, r, d], run, ridge, high, ea
   if (h1) planes.push([turn(e1, b0 - over, foot[0]), turn(e1, b1 + over, foot[1]), turn(s1, mid, high)])
   slopes(k, f, planes, roof)
   crest(k, f, turn(t0, mid, high + 0.02), turn(t1, mid, high + 0.02), 'matte:#5f6265', 0.075)
-  if (h0) for (const [b, y] of [[b0 - over, foot[0]], [b1 + over, foot[1]]]) crest(k, f, turn(e0, b, y), turn(s0, mid, high), 'matte:#5f6265', 0.06)
-  if (h1) for (const [b, y] of [[b0 - over, foot[0]], [b1 + over, foot[1]]]) crest(k, f, turn(e1, b, y), turn(s1, mid, high), 'matte:#5f6265', 0.06)
+  if (h0)
+    for (const [b, y] of [
+      [b0 - over, foot[0]],
+      [b1 + over, foot[1]],
+    ])
+      crest(k, f, turn(e0, b, y), turn(s0, mid, high), 'matte:#5f6265', 0.06)
+  if (h1)
+    for (const [b, y] of [
+      [b0 - over, foot[0]],
+      [b1 + over, foot[1]],
+    ])
+      crest(k, f, turn(e1, b, y), turn(s1, mid, high), 'matte:#5f6265', 0.06)
   const spot = (a: number, b: number) => {
     const [s, t] = turn(a, b, 0)
     return f.map([s, t])
@@ -98,7 +112,18 @@ export function range(k: Kit, f: Axes, { box: [l, n, r, d], run, ridge, high, ea
         [wide + over, foot[p === b0 ? 1 : 0]],
       ]) {
         const run2 = Math.hypot(apex - x, high - y)
-        k.box((x + apex) / 2, (y + high) / 2 - 0.07, 0, run2, 0.2, 0.06, trim, 0, 0, Math.atan2(high - y, apex - x) + (x > apex ? Math.PI : 0))
+        k.box(
+          (x + apex) / 2,
+          (y + high) / 2 - 0.07,
+          0,
+          run2,
+          0.2,
+          0.06,
+          trim,
+          0,
+          0,
+          Math.atan2(high - y, apex - x) + (x > apex ? Math.PI : 0)
+        )
       }
     })
   }
@@ -140,10 +165,15 @@ export const pane = (x: number, low: number, w = 1.5, h = 1.35, more: Partial<Li
   rails: [0.68],
   paint: white,
   glass: 'glass:#3b4650',
-  ledge: sill,
+  ledge: false,
   head: 'gault:#a68c69',
   high: 0.22,
   deep: 0.1,
+  fill(k, o) {
+    // The sill lies a few millimetres below the brick of the opening.
+    k.box(o.x, o.sill - 0.046, 0.03, o.w + 0.16, 0.08, 0.16, sill)
+    glaze(k, o)
+  },
   ...more,
 })
 /** Flush door with a small light over it. */

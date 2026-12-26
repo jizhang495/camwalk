@@ -22,12 +22,21 @@ const model: BuildingDetail = {
       [w, d] = [f.w, q[2][1]],
       eaves = 2.7,
       low = 2.95
-    const window = (g: (x: number) => number) => (x: number) => pane(x, g(x) + 0.95, 1.8, 1.4, { head: undefined })
+    const window = (g: (x: number) => number) => (x: number) =>
+      pane(x, g(x) + 0.95, 1.8, 1.4, { head: undefined })
     side(k, site, f, [0, 0], [w, 0], eaves, (g, n) => spaced(n, 5, window(g)))
     side(k, site, f, [w, 0], [w, d], eaves, (g, n) => spaced(n, 3, window(g)))
     side(k, site, f, [w, d], [0, d], eaves, (g, n) => [2.4, n - 5, n - 2].map(window(g)))
     side(k, site, f, [0, d], [0, 0], eaves, (g, n) => spaced(n, 3, window(g)))
-    range(k, f, { box: [0, 0, w, d], run: 's', ridge: d / 2, high: 5.15, eaves: [eaves, eaves], ends: [4.4, 3], over: 0.3 })
+    range(k, f, {
+      box: [0, 0, w, d],
+      run: 's',
+      ridge: d / 2,
+      high: 5.15,
+      eaves: [eaves, eaves],
+      ends: [4.4, 3],
+      over: 0.3,
+    })
     const porch: [number, number][] = [q[6], q[3], q[4], q[5]]
     side(k, site, f, porch[1], porch[2], low)
     side(k, site, f, porch[2], porch[3], low, (g, n) => [door(n / 2, g(n / 2), 'enamel:#2f4a86', 1.7)])

@@ -22,9 +22,13 @@ const model: BuildingDetail = {
       [w, d, far] = [f.w, 7.1, q[6][1]],
       eaves = 3.5,
       low = 3.2
-    side(k, site, f, [0, 0], [w, 0], eaves, (g, n) => spaced(n, 4, (x) => pane(x, g(x) + 1.1, 1.8, 1.9, { rows: 3 })))
+    side(k, site, f, [0, 0], [w, 0], eaves, (g, n) =>
+      spaced(n, 4, (x) => pane(x, g(x) + 1.1, 1.8, 1.9, { rows: 3 }))
+    )
     side(k, site, f, [w, 0], [w, d], eaves)
-    side(k, site, f, [w, d], [0, d], eaves, (g, n) => [n - 1.8, n - 4.7].map((x) => pane(x, g(x) + 1.1, 1.8, 1.9, { rows: 3 })))
+    side(k, site, f, [w, d], [0, d], eaves, (g, n) =>
+      [n - 1.8, n - 4.7].map((x) => pane(x, g(x) + 1.1, 1.8, 1.9, { rows: 3 }))
+    )
     side(k, site, f, [0, d], [0, 0], eaves, (g) => [pane(2.3, g(2.3) + 1.1, 1.6, 1.9, { rows: 3 })])
     range(k, f, { box: [0, 0, w, d], run: 's', ridge: 3.45, high: 6.9, eaves: [eaves, eaves], over: 0.2 })
     // Rooms in the corner towards the cross range.

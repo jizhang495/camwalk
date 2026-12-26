@@ -151,6 +151,11 @@ export const helmoreSolids: Solid[] = [
     onRoad(totem.s - totem.d / 2, totem.s + totem.d / 2, totem.out - totem.w / 2, totem.out + totem.w / 2),
     totem.h
   ),
-  ...solidLine('helmore-hoops', [road.map([hoops.from - 0.3, -hoops.out]), road.map([hoops.to + 0.3, -hoops.out])], 1.5, 1),
+  ...solidLine(
+    'helmore-hoops',
+    [road.map([hoops.from - 0.3, -hoops.out]), road.map([hoops.to + 0.3, -hoops.out])],
+    1.5,
+    1
+  ),
   ...solidLine('helmore-rail', rail, 0.08, 1.05),
 ]
