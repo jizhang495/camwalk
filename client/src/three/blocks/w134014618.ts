@@ -7,7 +7,7 @@ export default {
   id: 'w134014618',
   name: 'Garden court of Arthur Rank House',
   partOf: 'w134014619',
-  view: [2506.4, 672.4, 2492, 670, 2],
+  view: [2506.4, 672.4, 2490.7, 663, 2],
   eaves: 0.1,
   roofRise: 0,
   mass: paintCourt,
