@@ -46,6 +46,7 @@ import { nevilleTrunks } from './regional/nevilleGrounds'
 import { pythagorasYardEdges } from './regional/pythagorasYardEdges'
 import { wesleyEdges } from './regional/wesleyRangesPlan'
 import { vineryEdges } from './regional/vineryPlan'
+import { castleStreetEdges } from './regional/castleStreetPlan'
 import { gwydirEdges } from './regional/gwydirPlan'
 import { richmondEdges } from './regional/richmondYards'
 import { cornerEdges } from './regional/sturtonCornersPlan'
@@ -328,6 +329,7 @@ export const regionalFurniture = [
   ...yardEdges,
   ...vineryEdges,
   ...gwydirEdges,
+  ...castleStreetEdges,
   ...cornerEdges,
   ...gardenHostelEdges,
   ...mitchamsEdges,
@@ -360,6 +362,7 @@ const solid = cells([...buildings, nevileGate, ...region.buildings, ...region.ra
     ...yardEdges,
     ...vineryEdges,
     ...gwydirEdges,
+    ...castleStreetEdges,
     ...cornerEdges,
     ...gardenHostelEdges,
     ...mitchamsEdges,
