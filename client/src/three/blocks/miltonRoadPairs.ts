@@ -121,8 +121,10 @@ function garden(k: Kit, site: Feature, face: Elevation, parallel: boolean) {
     opening(k, s * w * 0.283, 3.831, parallel ? 1.39 : 1.215, 1.565)
     if (parallel) opening(k, s * 1.15, 4.225, 0.831, 1.126)
   }
-  if (parallel) k.box(0, h - 0.04, 0.058, w, 0.119, 0.198, iron)
-  pipe(k, 0, h - 0.082, -0.35)
+  if (parallel) {
+    k.box(0, h - 0.04, 0.058, w, 0.119, 0.198, iron)
+    pipe(k, 0, h - 0.082, -0.35)
+  }
 }
 
 function roofLine(k: Kit, a: P3, b: P3) {
