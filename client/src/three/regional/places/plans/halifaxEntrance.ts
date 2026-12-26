@@ -1,4 +1,4 @@
-import type { Vec2 } from '../../../geo'
+import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
 
 // Metres along the first straight of Halifax Road (w4076089) from
