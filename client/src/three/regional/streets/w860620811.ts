@@ -33,7 +33,7 @@ const alder = {
   type: 'flushRow' as const,
   eaves: 5.4,
   ridge: 8.2,
-  wall: 'gault:#b7a283',
+  wall: 'gault:#b9a390',
   cover: 'slate:#6b7680',
   crest: '#646e78',
   frame: '#33363a',
@@ -108,7 +108,7 @@ const council = {
 
 // Boards round the back gardens, brick where they stand at the street.
 const oakBoards = '#a08b6c',
-  brickWall = 'gault:#b7a283',
+  brickWall = 'gault:#b9a390',
   coping = '#a39378'
 /** Fences behind a house from its rear wall to the end of its garden, open towards the next one. */
 const yard = (wide: number, from: number, to: number): HomeOptions['fences'] => [

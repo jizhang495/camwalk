@@ -42,9 +42,73 @@ export const benches: [at: Vec2, yaw: number][] = [
   [[1879.6, 286.6], 1.33],
   [[1889.4, 289.6], -1.81],
 ]
+/** Left end of a front with its direction in degrees, the depth of the planting and its pieces beside the door. */
+const fronts: [from: Vec2, turn: number, deep: number, pieces: Vec2[]][] = [
+  // 28, 26 and 24
+  [
+    [1877, 279.6],
+    -167,
+    0.55,
+    [
+      [0.1, 1.45],
+      [3.05, 8.3],
+    ],
+  ],
+  [
+    [1868.8, 277.7],
+    -166.8,
+    0.55,
+    [
+      [0.1, 6.9],
+      [8.6, 10.1],
+    ],
+  ],
+  [
+    [1858.73, 275.34],
+    -166.7,
+    0.5,
+    [
+      [0.1, 1.2],
+      [2.9, 17],
+    ],
+  ],
+  // 33 and 31
+  [
+    [1882.1, 318.6],
+    -166.8,
+    0.45,
+    [
+      [0.1, 1.3],
+      [2.95, 6.4],
+    ],
+  ],
+  [
+    [1875.7, 317.1],
+    -167.5,
+    0.45,
+    [
+      [0.1, 3.6],
+      [5.2, 6.35],
+    ],
+  ],
+]
+/** Planted strips along those walls: four corners, and the line of the plants. */
+export const strips = fronts.flatMap(([[x, z], turn, deep, pieces]) => {
+  const t = (turn * Math.PI) / 180,
+    at = (u: number, v: number): Vec2 => [
+      x + Math.cos(t) * u - Math.sin(t) * v,
+      z + Math.sin(t) * u + Math.cos(t) * v,
+    ]
+  return pieces.map(([a, b]) => ({
+    ring: [at(a, 0.01), at(b, 0.01), at(b, deep), at(a, deep)],
+    plants: Array.from({ length: Math.round((b - a) / 0.58) }, (_, i) =>
+      at(a + ((i + 0.5) * (b - a)) / Math.round((b - a) / 0.58), deep * 0.5)
+    ),
+  }))
+})
 
 export default {
-  bounds: [1878, 281, 1895, 295],
+  bounds: [1841, 270, 1895, 320],
   ways: [
     'w860620811',
     'w860620812',
