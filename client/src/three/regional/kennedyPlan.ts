@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { moundSolids } from './moundPlan'
-import { frameAt, solidQuad, solidShrub, type Solid } from './solidSpans'
+import { frameAt, solidBed, solidQuad, solidShrub, type Solid } from './solidSpans'
 
 // The Buttery of Newnham College as walkers meet it. U runs west along its
 // front on Sidgwick Avenue, V north out of it. The map draws the entrance
@@ -35,9 +35,18 @@ export const shrubs: [u: number, v: number, w: number, h: number][] = [
   [8.3, 1.3, 1.1, 1.3],
   [21.2, 1.5, 1.4, 1.3],
   [23.4, 1.2, 1.2, 1.1],
-  [27.9, 1.5, 2.3, 1.6],
+  [25.5, 2.3, 3.7, 3.5],
+  [27.9, 1.7, 2.3, 1.8],
   [30.3, -1.6, 2.1, 1.4],
   [30.2, -7.9, 2, 1.2],
+]
+/** Beds of that border and what grows in them. */
+export const beds: [Vec2, Vec2, 'border' | 'lavender' | 'rose'][] = [
+  [[0.2, 0.12], [8.9, 1.9], 'border'],
+  [[13, 0.95], [15.6, 2.2], 'lavender'],
+  [[19.8, 0.12], [28.7, 2.2], 'rose'],
+  // The deep border on the lawn, with a way round it to both doors.
+  [[1.4, 4.5], [17.2, 7.9], 'border'],
 ]
 const onFront = frameAt(front.at, front.turn)
 /** Brick pier at the corner of the porch, and the seat on the Mound. */
@@ -47,6 +56,9 @@ export const kennedySolids: Solid[] = [
     [at(porch.end, 0), at(porch.pier, 0), at(porch.pier, -porch.deep), at(porch.end, -porch.deep)],
     4
   ),
+  ...beds
+    .filter(([, , mix]) => mix !== 'lavender')
+    .map(([a, b], i) => solidBed('kennedy-bed-' + i, onFront, a, b)),
   ...shrubs.flatMap(([u, v, w, h], i) => solidShrub('kennedy-shrub-' + i, onFront(u, v), w, h)),
   ...moundSolids,
 ]

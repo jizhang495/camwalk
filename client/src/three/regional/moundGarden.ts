@@ -2,9 +2,10 @@ import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
 import { absolute, terrain, type Kit } from '../kit'
 import { length } from '../streetPlan'
-import { front, shrubs } from './kennedyPlan'
+import { backPavement } from './pavementBacks'
+import { beds, front, shrubs } from './kennedyPlan'
 import { level } from './newnhamFawcett'
-import { bush, evergreen, laurel, plant, type Planting } from './newnhamPlanting'
+import { bush, climber, creeper, evergreen, laurel, plant } from './newnhamPlanting'
 import { bank, brow, centre, crown, flights, foot, rise, seat } from './moundPlan'
 
 // The Mound: grass banks, four flights of stone steps, paved ways to the
@@ -75,13 +76,9 @@ function sundial(k: Kit) {
 /** Border under the garden front of the Kennedy Building. Its doors keep a way through. */
 export function kennedyBorder(k: Kit) {
   if (k.scope !== 'district') return
+  backPavement(k, 'w3997769', 0, 1, [-809, -764.8], 2)
   terrain(k, () =>
     k.at(front.at[0], 0, front.at[1], front.turn, () => {
-      const beds: [Vec2, Vec2, Planting][] = [
-        [[0.2, 0.12], [8.9, 1.9], 'border'],
-        [[13, 0.95], [15.6, 2.2], 'lavender'],
-        [[19.8, 0.12], [28.7, 2.2], 'rose'],
-      ]
       beds.forEach(([[u0, v0], [u1, v1], mix], i) => {
         const ring: Vec2[] = [
           [u0, v0],
@@ -92,6 +89,17 @@ export function kennedyBorder(k: Kit) {
         level(k, ring, 0.012, soil)
         plant(k, ring, mix, 31 + i, 0.88)
       })
+      // Creepers between the windows of the east part, as in 2000.
+      const panes = [21.7, 24.17, 26.64].flatMap((u): [number, number, number, number][] => [
+        [u - 0.7, u + 0.7, 0.7, 3.2],
+        [u - 0.7, u + 0.7, 4.6, 7],
+      ])
+      climber(k, 531, [20, 28.6], (u) => 3.7 + 0.9 * Math.sin(u * 0.9 - 1.5) + 0.12 * (u - 20), panes, creeper, {
+        z: 0.12,
+        density: 24,
+        size: 0.52,
+      })
+      climber(k, 532, [2.6, 5.7], (u) => 2.7 + 0.5 * Math.sin(u * 2), [[1.2, 2.6, 0.7, 3.2], [3.67, 5.07, 0.7, 3.2]], creeper, { z: 0.12, density: 20, size: 0.5 }) // prettier-ignore
       const r = rng(77)
       shrubs.forEach(([u, v, w, h], i) => {
         const tints = i % 3 === 1 ? evergreen : laurel

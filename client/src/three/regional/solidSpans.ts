@@ -57,6 +57,13 @@ const knee = 0.9
 export const solidShrub = (id: string, place: Vec2, width: number, height: number): Solid[] =>
   height > knee ? [solidPost(id, place, 0.7 * width, height)] : []
 
+/**
+ * A border with tall flowers between two corners. Its edge gives way to a foot, because
+ * the outer plants lean over it.
+ */
+export const solidBed = (id: string, at: Frame, [u0, v0]: Vec2, [u1, v1]: Vec2): Solid =>
+  solidBox(id, at, (u0 + u1) / 2, (v0 + v1) / 2, Math.abs(u1 - u0) - 0.5, Math.abs(v1 - v0) - 0.5, 0.8)
+
 /** Canted bay on a wall along u, with its middle at x: half its width at the wall and in front, and its depth. */
 export const bayRing = (
   x: number,

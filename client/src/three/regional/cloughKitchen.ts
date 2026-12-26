@@ -105,8 +105,8 @@ export function kitchens(k: Kit, p: Vec2[], base: number) {
     for (const s of sides)
       wall(
         k,
-        s > 0 ? [x + half, end] : [x - half, front + 0.35],
-        s > 0 ? [x + half, front + 0.35] : [x - half, end],
+        s > 0 ? [x + half, end] : [x - half, front + 0.41],
+        s > 0 ? [x + half, front + 0.41] : [x - half, end],
         4,
         eave - 0.05,
         s > 0 === x > 60 || s < 0 === x < 60 ? orange : zinc

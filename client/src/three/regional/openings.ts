@@ -56,6 +56,7 @@ import { romseyLandmarkRings } from './romseyLandmarksPlan'
 import { richmondCeilings, richmondRings } from './richmondYards'
 import { youngCampusCeilings, youngCampusRings } from './youngCampusPlan'
 import { mackayId, mackayRing, vicarageId, vicarageRing } from './newStreetWorksPlan'
+import { clough, cloughRing } from './cloughPlan'
 import { buttery, butteryRing } from './kennedyPlan'
 import { parkParadeRings } from './parkParadePlan'
 import { houseId as paradeOneId, houseRing as paradeOneRing } from './parkParadeOnePlan'
@@ -226,6 +227,8 @@ for (const [id, ring] of newParkRings) openRings.set(id, ring)
 for (const [id, ring] of maypoleRings) openRings.set(id, ring)
 // The hostels on West Road and 38 and 40 Grange Road have bays and a recess that the map leaves out.
 for (const [id, ring] of westRoadRings) openRings.set(id, ring)
+// One steps under the oriel of Clough Hall to its garden door.
+openRings.set(clough, cloughRing(points(clough)))
 // The porch of Newnham’s Buttery stands at its east end, open on two sides.
 openRings.set(buttery, butteryRing(points(buttery)))
 // Newnham’s cycle store beside the Rosalind Franklin Building is open in front of its screen.

@@ -255,7 +255,7 @@ export function butteryFront(k: Kit, p: Vec2[], base: number) {
   k.box((pier + jamb) / 2, 2.93, -0.22, jamb - pier, 0.05, 0.46, dark)
   // Porch: slab, soffit, dark frame with a glazed leaf and an oak one.
   const slab = 0.09
-  k.box((e + jamb) / 2, (base + slab) / 2, back / 2, jamb - e, slab - base, -back - 0.02, 'aggregate:#b9b4aa')
+  k.box((e + jamb) / 2 + 0.006, (base + slab) / 2, back / 2, jamb - e - 0.012, slab - base, -back - 0.02, 'aggregate:#b9b4aa')
   k.box((pier + jamb) / 2, slab / 2, 0.012, jamb - pier, slab + 0.02, 0.03, stone)
   k.box((e + jamb) / 2, 2.84, (back - 0.4) / 2, jamb - e - 0.02, 0.04, -back - 0.4, '#c9c8c2')
   k.at((e + jamb) / 2, 0, back, 0, () => {

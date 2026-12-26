@@ -87,10 +87,10 @@ export function coveredWalk(k: Kit, p: Vec2[], base: number) {
     panel(
       k,
       [
-        [0, eave, a],
-        [w, eave, a],
-        [w, eave, b],
-        [0, eave, b],
+        [0, eave + 0.012, a],
+        [w, eave + 0.012, a],
+        [w, eave + 0.012, b],
+        [0, eave + 0.012, b],
       ],
       white,
       [0, -1, 0]

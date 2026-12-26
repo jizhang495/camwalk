@@ -191,6 +191,17 @@ export const storeRing: Vec2[] = [
   storePlan(storeRun.long, -storeRun.inner),
 ]
 
+/**
+ * Cars of visitors along the laurel hedge and before the building, after the view of
+ * 28 May 2014. The mapped path w771118845 passes between them.
+ * https://www.geograph.org.uk/photo/5011544
+ */
+export const cars: { at: Vec2; yaw: number; paint: number }[] = [
+  { at: [-510.2, 411.4], yaw: 0.03, paint: 4 },
+  { at: [-510.5, 417.4], yaw: 3.17, paint: 3 },
+  { at: [-523.6, 412.6], yaw: 1.6, paint: 1 },
+  { at: [-529.8, 415.2], yaw: 1.55, paint: 6 },
+]
 /** Lamp on a post before the north gable, and low lights along the garden path. */
 export const lamp: Vec2 = [-535.1, 417.7]
 export const lights: Vec2[] = [2.2, 17.2, 29.2, 42.6, 55.4].map((u) => inPlan(u, 1.32))
@@ -219,6 +230,7 @@ export const franklinSolids: Solid[] = [
       0.85
     )
   ),
+  ...cars.map(({ at, yaw }, i) => solidBox('franklin-car-' + i, frameAt(at, yaw), 0, 0, 1.8, 4.4, 1.45)),
   solidPost('franklin-lamp', lamp, 0.12, 3),
   ...lights.map((p, i) => solidPost('franklin-light-' + i, p, 0.13, 1)),
 ]

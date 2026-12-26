@@ -3,6 +3,7 @@ import type { Vec2 } from '../../geo'
 import { rigid, terrain, type Kit } from '../kit'
 import { foliage, leafCard, leafyShrub } from '../plants'
 import { length, yawOf } from '../streetPlan'
+import { backPavement } from './pavementBacks'
 import { ring, course } from './newCourtStone'
 import { level } from './newnhamFawcett'
 import { broadTree } from './castleEndTrees'
@@ -372,6 +373,8 @@ const bands = ([a, b, c, d]: Vec2[]): Vec2[][] => {
 
 export function ridleyGrounds(k: Kit) {
   if (k.scope !== 'district') return
+  backPavement(k, 'w3997833', 0, 1, [405, 489.7], 0.6)
+  backPavement(k, 'w3997937', 1, 1, [-436.7, -403.6], 0.5)
   terrain(k, () => {
     for (const ring of paved) for (const part of bands(ring)) level(k, part, 0.008, 'asphalt:#b4afa7')
     for (const line of lowWalls) for (let i = 1; i < line.length; i++) lowRun(k, line[i - 1], line[i])
@@ -435,7 +438,7 @@ export function ridleyGrounds(k: Kit) {
       clear: i ? 2.6 : 2,
       girth: h / 55,
       tints: i ? ['#b4c986', '#c3d396', '#a3ba78'] : ['#9ab46c', '#abc37c', '#8ba65e'],
-      bark: '#6a6155',
+      bark: '#574c47',
       limbs: i ? 16 : 12,
       sprays: i ? 34 : 40,
       size: i ? 0.62 : 0.46,

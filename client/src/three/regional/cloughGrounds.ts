@@ -3,7 +3,7 @@ import type { Vec2 } from '../../geo'
 import { bicycle } from '../furniture'
 import { rigid, terrain, type Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
-import { cloughFrame, hedgeRun, hoops, leaves, rails, railTop, seats, shrubs } from './cloughPlan'
+import { beds, cloughFrame, courtShrubs, hedgeRun, hoops, leaves, rails, railTop, seats, shrubs } from './cloughPlan'
 import { level } from './newnhamFawcett'
 import { iron } from './newnhamLibrary'
 import { bush, evergreen, hedge, laurel, pathLight, plant, stands } from './newnhamPlanting'
@@ -13,6 +13,19 @@ import { bush, evergreen, hedge, laurel, pathLight, plant, stands } from './newn
 const paving = 'setts:#b9b6b0',
   soil = 'aggregate:#6d5441'
 const holly = ['#a9b283', '#93a06f', '#b9bd92', '#7f8f5e']
+// Cycles by hoop, in each of the two rows.
+const cycles: [number, string][][] = [
+  [
+    [0, '#3a4a5c'],
+    [3, '#7d3b38'],
+    [4, '#55585c'],
+  ],
+  [
+    [1, '#40667a'],
+    [2, '#2f3438'],
+    [5, '#6a2f45'],
+  ],
+]
 const beech = ['#7f9a5c', '#8ba568', '#728c50', '#9a9a5e']
 
 function railing(k: Kit, a: Vec2, b: Vec2) {
@@ -84,21 +97,19 @@ export function cloughGrounds(k: Kit) {
     for (const p of [rails[0][0], rails[0][1], rails[0][2], [-738.6, 402.77] as Vec2, rails[0][3], rails[1][0]])
       post(k, p)
     for (const [a, b] of hedgeRun.lines) hedge(k, a, b, hedgeRun.height, hedgeRun.depth, beech, 'grass:#6f8450')
+    const loose = rng(57)
+    for (const [x, z, w, h] of courtShrubs) bush(k, loose, x, z, w, h, laurel)
     k.at(cloughFrame.at[0], 0, cloughFrame.at[1], cloughFrame.yaw, () => {
       hoops.forEach(({ from, to, count }, i) =>
-        stands(k, from, to, count, [[i ? 1 : 3, (kit) => bicycle(kit, i ? '#40667a' : '#7d3b38', !i)]])
+        stands(
+          k,
+          from,
+          to,
+          count,
+          cycles[i].map(([n, paint]) => [n, (kit) => bicycle(kit, paint, n > 2)])
+        )
       )
       for (const [u, v] of seats) seat(k, u, v)
-      // Shallow borders under the windows. Doors keep their paths.
-      const beds: [Vec2, Vec2, number][] = [
-        [[-6.9, 2.62], [-0.6, 4], 11],
-        [[4.9, 0.12], [10.2, 1.75], 12],
-        [[17, 0.12], [26.9, 1.7], 13],
-        [[27.7, 2.62], [33.4, 4.1], 14],
-        [[36.3, 0.4], [39.1, 1.5], 15],
-        [[52.5, 2.6], [61.9, 3.75], 16],
-        [[66, 2.65], [69.6, 4.5], 17],
-      ]
       for (const [[u0, v0], [u1, v1], seed] of beds) {
         const ring: Vec2[] = [
           [u0, v0],

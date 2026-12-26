@@ -5,6 +5,7 @@ import { length, yawOf } from '../streetPlan'
 import {
   balconies,
   bay,
+  cars,
   column,
   deep,
   driveLeaves,
@@ -32,13 +33,15 @@ import {
 } from './franklinPlan'
 import { level } from './newnhamFawcett'
 import { plane, sides, type Point } from './newnhamLibrary'
-import { climber, creeper, gardenWall, pathLight, plant, rail } from './newnhamPlanting'
+import { climber, gardenWall, pathLight, plant, rail } from './newnhamPlanting'
+import { parkedCar } from './parking'
+import { backPavement } from './pavementBacks'
 
 // The Rosalind Franklin Building of Newnham College, with its walls, gates
 // and planting. U runs south along the garden front from its north corner and
 // V out of it. See blocks/w26987100.ts for the sources and estimates.
 export const brick = 'brick:#f2b995',
-  tile = 'slate:#d29b84'
+  tile = 'slate:#f0a883'
 const white = '#f3f1ea',
   render = '#eceae2',
   stone = 'portland:#e9e5da',
@@ -439,6 +442,8 @@ export function franklin(k: Kit, base: number) {
     if (k.scope === 'district') creepers(k)
   })
 }
+// Light green in the view of May 2000.
+const creeper = ['#b9c47c', '#a9b86f', '#c7cc86', '#98ab68', '#bfb974']
 const wave = (x: number) => 0.4 * Math.sin(x * 1.3) + 0.25 * Math.sin(x * 3.1 + 1)
 function creepers(k: Kit) {
   const holes = openings().map(([a, b, c, d]): Hole => [a - 0.05, b + 0.05, c - 0.1, d + 0.03])
@@ -499,6 +504,7 @@ function leaf(k: Kit, [a, b]: [Vec2, Vec2], h: number, tint: string) {
 /** Paths, beds, walls and gates around the building and the Precincts. */
 export function franklinGrounds(k: Kit) {
   if (k.scope !== 'district') return
+  backPavement(k, 'w3997937', 1, 1, [-535, -441], 0.45)
   terrain(k, () => {
     const rect = (u0: number, u1: number, v0: number, v1: number): Vec2[] => [
       [u0, v0],
@@ -588,6 +594,7 @@ export function franklinGrounds(k: Kit) {
       )
     )
     for (const p of lights) pathLight(k, ...p)
+    for (const { at, yaw, paint } of cars) parkedCar(k, { centre: at, yaw, paint, scale: 1, height: 1 })
     rigid(k, k.ground(...lamp), () => {
       const [x, z] = lamp
       k.cyl(x, 1.9, z, 0.045, 0.06, 4, black, 10)

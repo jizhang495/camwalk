@@ -514,7 +514,7 @@ export function westWing(k: Kit, p: Vec2[], base: number) {
   wall(k, a, b, base, head, red, (d) => {
     for (const x of [-d / 2 + 0.35, -d / 2 + 1.1, 0, d / 2 - 1.1, d / 2 - 0.35]) pilaster(k, x, 0.5, stages)
     k.box(0, 0.25, 0.03, d, 0.5 - 2 * base, 0.16, rubbed)
-    wavy(k, 0, head + 0.65, { half: 3.2, rise: 2.7, broad: true })
+    k.at(0, 0, 0.015, 0, () => wavy(k, 0, head + 0.65, { half: 3.2, rise: 2.7, broad: true }))
     for (const s of sides) sash(k, s * 2.45, 0.8, 1.5, 1.9)
   })
   for (const s of sides) {
@@ -585,10 +585,10 @@ export function westWing(k: Kit, p: Vec2[], base: number) {
     panel(
       k,
       [
-        [-d / 2, 7.4, 0],
-        [-d / 2 + 2.6, 7.4, 0],
-        [-d / 2 + 2.6, 10.2, 0],
-        [-d / 2, 7.9, 0],
+        [-d / 2, 7.4, 0.012],
+        [-d / 2 + 2.6, 7.4, 0.012],
+        [-d / 2 + 2.6, 10.2, 0.012],
+        [-d / 2, 7.9, 0.012],
       ],
       red,
       [0, 0, 1]
@@ -705,7 +705,7 @@ export function westWing(k: Kit, p: Vec2[], base: number) {
 function dormer(k: Kit, x: number, z: number, turn: number) {
   k.at(x, 0, z, (turn * Math.PI) / 2, () => {
     k.box(0, 7.55, -1.1, 2, 2.3, 2.2, tile)
-    k.box(0, 7.55, -0.04, 2, 2.3, 0.1, white)
+    k.box(0, 7.55, -0.035, 1.96, 2.26, 0.1, white)
     sash(k, 0, 6.62, 1.8, 1.88, { cols: 4, flat: true, trim: false })
     k.box(0, 6.5, 0.06, 2.06, 0.12, 0.2, white)
     roof(

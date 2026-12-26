@@ -143,7 +143,7 @@ export function courtGrounds(k: Kit) {
       clear: dark ? 2.4 : 3.2,
       girth: h / 48,
       tints: dark ? ['#6f8f5f', '#5f7f54', '#7d9a68'] : ['#9ab46c', '#abc37c', '#8ba65e'],
-      bark: '#6a6155',
+      bark: '#574c47',
       limbs: 20,
       sprays: 62,
       size: 0.9,

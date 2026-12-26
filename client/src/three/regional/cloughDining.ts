@@ -38,6 +38,7 @@ import {
   white,
   type Point,
 } from './newnhamLibrary'
+import { climber, evergreen } from './newnhamPlanting'
 
 // The dining hall of Clough Hall with its two glazed bays and the cupola,
 // and the lower link with the roof terrace beside it. The front follows the
@@ -272,6 +273,30 @@ function cupola(k: Kit, x: number, z: number) {
   })
 }
 
+// Evergreen climbers round the two eastern arches, in the view of 18 June
+// 2000. They belong to the walk, not to a building exported on its own.
+function hallClimbers(k: Kit, p: Vec2[]) {
+  if (k.scope === 'building') return
+  const arch = (x: number): [number, number, number, number][] => [
+    [x - 0.76, x + 0.76, 0.9, 4],
+    [x - 0.58, x + 0.58, 3.9, 4.75],
+  ]
+  side(k, p[37], p[38], () =>
+    climber(k, 521, [1.95, 4.95], (x) => 4.4 + 0.42 * x - 0.9 * Math.abs(Math.sin(x * 1.7)), arch(3.37), evergreen, {
+      z: 0.2,
+      density: 30,
+      size: 0.46,
+    })
+  )
+  side(k, p[43], p[44], () =>
+    climber(k, 522, [-1.6, 1.35], (x) => 6 - 0.55 * (x + 0.5) ** 2 + 0.2 * Math.sin(x * 5), arch(-0.5), evergreen, {
+      z: 0.2,
+      density: 34,
+      size: 0.46,
+    })
+  )
+}
+
 export function diningHall(k: Kit, p: Vec2[], base: number) {
   const [w0, w1, e0, e1] = [p[31], p[32], p[37], p[38]],
     far = p[43],
@@ -322,6 +347,7 @@ export function diningHall(k: Kit, p: Vec2[], base: number) {
       k.box(0, (6.6 + cornice) / 2, -0.15, w, 0.4, 0.3, red)
       k.box(0, 3.4, -0.6, w, 6.7, 0.06, '#5b4a3c')
     })
+  hallClimbers(k, p)
   const line: Vec2[] = [w0, corner]
   crown(k, line, cornice)
   parapet(k, w0, corner, cornice, top)
@@ -372,9 +398,9 @@ export function diningHall(k: Kit, p: Vec2[], base: number) {
     k.box(0, (6 + 8.1) / 2, -0.17, w, 2.1, 0.34, red)
     k.box(w / 2 - 2.1, (base + 6) / 2, -0.17, 4.2, 6 - base, 0.34, rubbed)
     wavy(k, 0.1, 8, { half: 3.75, rise: 4.35, plaque: false, broad: true })
-    k.box(w / 2 - 0.3, 7.3, -0.05, 0.6, 1.5, 0.5, rubbed)
-    k.box(w / 2 - 0.3, 8.1, -0.05, 0.72, 0.12, 0.62, dusky)
-    spike(k, w / 2 - 0.3, 8.16, -0.05, 0.95)
+    k.box(w / 2 - 0.28, 7.3, -0.05, 0.6, 1.5, 0.5, rubbed)
+    k.box(w / 2 - 0.28, 8.1, -0.05, 0.72, 0.12, 0.62, dusky)
+    spike(k, w / 2 - 0.28, 8.16, -0.05, 0.95)
   })
   const eaves: Vec2[] = [
     [north + 0.1, 7.7],

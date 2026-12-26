@@ -13,7 +13,7 @@ const slat = 'matte:#5f5b54',
 const top = 2.55
 
 function slats(k: Kit, w: number, base: number, doors: number) {
-  k.box(0, (0.1 + top) / 2, -0.09, w, top - 0.1, 0.02, gap)
+  k.box(0, (0.1 + top) / 2, -0.08, w - 0.02, top - 0.1, 0.02, gap)
   const n = Math.round((top - 0.12) / 0.15)
   for (let i = 0; i < n; i++) k.box(0, 0.19 + i * 0.15, -0.035, w - 0.06, 0.115, 0.03, slat)
   const bays = Math.max(1, Math.round(w / 1.9))
@@ -74,7 +74,8 @@ export function store(k: Kit, site: Feature, open: boolean) {
     if (open) {
       k.box(cx, 0.02, cz, Math.abs(a[0] - c[0]) - 0.1, 0.06, Math.abs(a[1] - c[1]) - 0.1, 'concrete:#8a867e')
       ;[0, 1, 2, 3].forEach((n) =>
-        k.at(cx + 0.35, 0.03, cz + (n - 1.5) * 1.62, Math.PI / 2, () =>
+        // The bins fill the bay to its posts.
+        k.at(Math.max(a[0], c[0]) - 0.72, 0.03, cz + (n - 1.5) * 1.62, Math.PI / 2, () =>
           bin(k, 0, 0, n < 2 ? '#7d2f74' : n < 3 ? '#2f6fa0' : '#3f4a43')
         )
       )
