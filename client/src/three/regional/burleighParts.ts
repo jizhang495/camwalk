@@ -12,7 +12,7 @@ import { strip } from './wallFrame'
 // are [metres along the front, metres behind it], in the frame of `plot` in
 // fitzroyParts.ts. Colours are read from photographs of 2008 to 2024.
 const paint = (colour: string) => coat('brick:' + colour).tint
-export const red = paint('#a25a42'),
+export const red = paint('#985844'),
   brown = 'gault:#8d6f59',
   orange = 'gault:#b98c64',
   sooty = 'gault:#887860',
@@ -21,7 +21,7 @@ export const red = paint('#a25a42'),
   white = 'enamel:#eceded',
   black = 'enamel:#24262a',
   render = 'plaster:#e8e8e6',
-  roofing = 'matte:#7d7f80',
+  roofing = 'matte:#5f6262',
   slates = 'slate:#8b8c90',
   lead = 'metal:#5b5f64',
   iron = 'metal:#2b2d2e',

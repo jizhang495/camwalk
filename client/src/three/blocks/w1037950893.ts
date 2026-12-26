@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { backFront, plot, side, type Plot } from '../regional/fitzroyParts'
-import { light, wall } from '../regional/fitzroySouthParts'
+import { apron, light, wall } from '../regional/fitzroySouthParts'
 import { framed, fronts, iron, opening, orange, pane, range, white } from '../regional/burleighParts'
 import type { BuildingDetail } from './types'
 
@@ -26,6 +26,15 @@ const model: BuildingDetail = {
   roofRise: 0,
   mass(k, site) {
     if (site.points.length !== 4) return false
+    // Tarmac from the back of nos 13 to 26 to the middle of Burleigh Place.
+    apron(
+      k,
+      'asphalt:#a5a29b',
+      [[1055.7, -256.2], [1049.7, -249.5], [1052.3, -247], [1059.2, -253.8]],
+      [[1055.7, -256.2], [1059.2, -253.8], [1059, -255.4], [1055.3, -258.8]],
+      [[1070, -241.8], [1079.1, -233], [1079.5, -236.4], [1070.7, -244.6]],
+      [[1079.1, -233], [1075, -228.8], [1086.7, -217.6], [1090.5, -226.2], [1079.5, -236.4]]
+    )
     plot(k, site, 3, (p: Plot) => {
       const { w, ring: r, base } = p
       const [a, b, c]: Vec2[] = [[split, 0], [split, deep], [0.12, deep]],

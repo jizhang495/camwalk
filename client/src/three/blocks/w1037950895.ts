@@ -16,7 +16,7 @@ const head = 2.75,
 const model: BuildingDetail = {
   id: 'w1037950895',
   name: '21 Burleigh Street',
-  view: [1047.8, -214.4, 1053.2, -220.7, 3.3],
+  view: [1049.5, -214.8, 1053.4, -220.8, 3.3],
   wall: render,
   eaves,
   roofRise: 1.4,

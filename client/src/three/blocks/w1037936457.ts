@@ -1,5 +1,5 @@
 import { backFront, pipe, plot, side } from '../regional/fitzroyParts'
-import { letters, rakedPipe, wall } from '../regional/fitzroySouthParts'
+import { apron, letters, rakedPipe, wall } from '../regional/fitzroySouthParts'
 import { framed, fronts, hanging, iron, opening, range, red, solid } from '../regional/burleighParts'
 import type { Vec2 } from '../../geo'
 import type { BuildingDetail } from './types'
@@ -29,6 +29,16 @@ const model: BuildingDetail = {
   roofRise: 0,
   mass(k, site) {
     if (site.points.length !== 8) return false
+    // Tarmac between these walls and Burleigh Place. The map leaves the yards open.
+    apron(
+      k,
+      'asphalt:#a5a29b',
+      [[1013.5, -271.9], [1014.8, -270.4], [1017.4, -272.9], [1014.1, -274.2]],
+      [[1017.4, -272.9], [1024.1, -266.2], [1032.8, -275.1], [1027.8, -277.1], [1023.2, -275.3]],
+      [[1032.8, -275.1], [1038.7, -269.4], [1041.4, -271.8], [1035.5, -277.2]],
+      [[1038.7, -269.4], [1045.5, -266.2], [1045.8, -267.7], [1041.4, -271.8]],
+      [[1031.3, -261.2], [1036.3, -256.7], [1045.5, -266.2], [1038.7, -269.4]]
+    )
     plot(k, site, 7, (p) => {
       const { w, ring: r, base } = p
       const back: Vec2[] = [[25.3, 7], [0.12, 7]]

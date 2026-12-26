@@ -39,7 +39,7 @@ const toward = (a: Vec2, b: Vec2, d: number): Vec2 => {
 const model: BuildingDetail = {
   id: cornerShop,
   name: '46–47 Burleigh Street',
-  view: [1093.7, -186.6, 1085.2, -178, 4.2],
+  view: [1093.5, -183, 1085.4, -178.2, 4.2],
   wall: brick,
   eaves,
   roofRise: 2.4,
