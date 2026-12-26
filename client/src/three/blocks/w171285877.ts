@@ -10,7 +10,7 @@ import type { BuildingDetail } from './types'
 const model: BuildingDetail = {
   id: 'w171285877',
   name: 'Brandon Court, Brandon Place',
-  view: [992.6, -61.8, 985.8, -51.4, 3.4],
+  view: [992.7, -56.3, 985.8, -51.4, 3.4],
   wall: scanOf(brandonBrick),
   roof: scanOf('slates:#5f6166'),
   eaves: brandonEaves,

@@ -189,7 +189,7 @@ const model: BuildingDetail = {
   id: 'w1037936459',
   name: 'Forbidden Planet, Burleigh Street',
   aliases: ['26-30 Burleigh Street'],
-  view: [1080.5, -187, 1077, -198.6, 4.4],
+  view: [1079.2, -187.7, 1077, -198.6, 4.4],
   mass(k, site) {
     onFront(k, site, 3, (s) => {
       front(k, s)
