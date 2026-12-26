@@ -99,7 +99,7 @@ test('The park of Timber Works fills its bounds, stays light and keeps every way
       if (Math.min(x, X) > 1970 || Math.max(x, X) < 1820 || Math.min(z, Z) > 250 || Math.max(z, Z) < 0) continue
       const d = Math.hypot(X - x, Z - z),
         half = f.tags.highway === 'footway' ? 0.45 : roadWidth(f) / 2 - 0.1
-      for (let s = 0.25; s < d; s += 0.5)
+      for (let s = 0.1; s < d; s += 0.1)
         for (const r of [-half, 0, half]) {
           const [p, q] = [x + ((X - x) * s - (Z - z) * r) / d, z + ((Z - z) * s + (X - x) * r) / d]
           for (const g of guards) if (occupies(p, q, g)) blocked.add(g.id + ' in ' + f.id)

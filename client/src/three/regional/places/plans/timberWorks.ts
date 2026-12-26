@@ -33,7 +33,7 @@ export const saplings: [u: number, v: number, height: number, crown: number, gen
   [27.7, 45.9, 4.4, 2, 'Prunus'],
   [16.5, 44.7, 4.6, 2.1, 'Prunus'],
   [7.6, 67, 4.2, 1.9, 'Acer'],
-  [10.6, 70, 4.4, 2, 'Acer'],
+  [6.4, 70.8, 4.4, 2, 'Acer'],
   [17.4, 71.2, 4.6, 2.2, 'Acer'],
   [25.4, 69.6, 4.5, 2.1, 'Acer'],
   [32.6, 64.4, 4.4, 2, 'Acer'],
@@ -175,6 +175,11 @@ export const gardenFences: Vec2[][] = [
   [[99.6, front(2) + 0.1], [99.6, front(2) + 2.6], [106.4, front(2) + 2.6], [106.4, front(2) + 0.1]],
   [[140.9, front(3) + 0.1], [140.9, front(3) + 2.6], [147.7, front(3) + 2.6], [147.7, front(3) + 0.1]],
 ] // prettier-ignore
+/** Brick wall with rails along the ramp to the basement. The ground of the map is level here, so the ramp does not fall. */
+export const rampWall: Vec2[] = [
+  [-3.9, 4],
+  [-3.9, 24],
+]
 /** Brown fence round the garden of the nursery, from the red wing to the store and back. */
 export const nurseryFences: Vec2[][] = [
   [[213.7, 34.3], [212, 43]],
@@ -191,6 +196,7 @@ const box = ([u, v, turn]: Piece, w: number, d: number, du = 0, dv = 0): Quad =>
 }
 const onMap = (line: Vec2[]): Vec2[] => line.map(([u, v]) => at(u, v))
 const walls: NonNullable<PlacePlan['walls']> = [
+  ['ramp', onMap(rampWall), 0.3, 1.1],
   ...kneeRails.flatMap(({ line, spans, r }, i) =>
     spans.map(([a, b], j): [string, Vec2[], number, number] => {
       const n = Math.ceil((b - a) / 4)
@@ -215,7 +221,7 @@ const around = ([u, v]: Vec2, r: number, name: string, high: number): [string, Q
   [0, Math.PI / 4].map((turn, i) => [name + '-' + i, box([u, v, turn], 1.85 * r, 0.77 * r * 2, 0, 0), high])
 
 export default {
-  bounds: [1843, 1, 1966, 231],
+  bounds: [1835, 1, 1966, 231],
   // Asphalt between the two play areas only.
   ways: ['w1365335678'],
   trees: saplings.map(([u, v, high, crown, genus]) => {

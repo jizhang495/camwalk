@@ -4,7 +4,7 @@ import { foliage, leafyShrub } from '../../plants'
 import type { Place } from '../placePainters'
 import { along, lampColumn, pave } from '../placeParts'
 import { at, yaw } from '../timberWorksPlan'
-import { noWaiting, palings } from '../yardParts'
+import { masonry, noWaiting, palings, rails } from '../yardParts'
 import { offset } from '../yardPlan'
 import {
   beds,
@@ -27,6 +27,7 @@ import {
   parkLamps,
   planters,
   play,
+  rampWall,
   rods,
   saplings,
   southStreet,
@@ -42,8 +43,8 @@ import {
 // a mound, seats, staked trees, the courts with their planters, beds and terraces along the
 // walls, and the knee rail to the street. From photographs with offers of flats listed from
 // April 2024 to October 2025. Places are estimates to 2 to 4 m, sizes are estimates.
-const log = 'wood:#a58c69',
-  logDark = 'wood:#8b7455',
+const log = 'wood:#8f8069',
+  logDark = 'wood:#776a56',
   steel = 'metal:#b9bec0',
   iron = '#24282b',
   white = 'matte:#e4e4de',
@@ -81,8 +82,8 @@ function table(k: Kit) {
 }
 /** A peeled trunk on the ground with its cut ends. */
 function trunk(k: Kit) {
-  k.cyl(0, 0.27, 0, 0.27, 0.3, 1.55, 'wood:#8f7d66', 12, 0, 0, Math.PI / 2)
-  for (const s of [-1, 1]) k.cyl(s * 0.78, 0.27, 0, 0.23, 0.23, 0.02, 'wood:#c0a67e', 12, 0, 0, Math.PI / 2)
+  k.cyl(0, 0.27, 0, 0.27, 0.3, 1.55, 'wood:#77705f', 12, 0, 0, Math.PI / 2)
+  for (const s of [-1, 1]) k.cyl(s * 0.78, 0.27, 0, 0.23, 0.23, 0.02, 'wood:#a5977b', 12, 0, 0, Math.PI / 2)
 }
 
 const pole = (k: Kit, a: [number, number, number], b: [number, number, number], r = 0.085, paint = log) =>
@@ -227,7 +228,7 @@ function* kneeRail(k: Kit) {
       for (let i = 0; i <= n; i++) {
         const [x, z] = p(i)
         if (i < n)
-          along(k, [[x, z], p(i + 1)], 9, (size) => k.box(0, 0.44, 0, size + 0.01, 0.09, 0.09, 'wood:#b7a27e'))
+          along(k, [[x, z], p(i + 1)], 9, (size) => k.box(0, 0.44, 0, size + 0.01, 0.09, 0.09, 'wood:#a89a7d'))
         terrain(k, () => k.box(x, 0.15, z, 0.11, 0.58, 0.11, 'wood:#a08a68', 0, i))
         if (i % 12 === 11) yield
       }
@@ -329,8 +330,8 @@ export default {
     yield
     for (const [u, v] of saplings)
       piece(k, u, v, 0, () => {
-        for (const s of [-1, 1]) k.cyl(s * 0.42, 0.5, 0, 0.04, 0.045, 1.25, 'wood:#a98b62', 6)
-        k.box(0, 1.02, 0.05, 0.94, 0.09, 0.04, 'wood:#a98b62')
+        for (const s of [-1, 1]) k.cyl(s * 0.42, 0.5, 0, 0.04, 0.045, 1.25, 'wood:#97866a', 6)
+        k.box(0, 1.02, 0.05, 0.94, 0.09, 0.04, 'wood:#97866a')
         k.cyl(0, -0.02, 0, 0.5, 0.5, 0.03, soil, 10)
       })
     for (const [i, [u, v]] of parkLamps.entries()) {
@@ -391,6 +392,7 @@ export default {
     }
     for (const line of gardenFences) palings(k, onMap(line), 1.5, '#b39f7d')
     yield
+    rails(k, onMap(rampWall), 1.1, masonry('gault:#7a6b5d'), 'stone:#a9a399', 0.45)
     for (const line of nurseryFences) palings(k, onMap(line), 1.8, '#8a6d50')
     yield
     piece(k, ...board, () => {
@@ -399,6 +401,7 @@ export default {
       const lines = ['180-274 EVEN', '276-370 EVEN', '372-436 EVEN']
       lines.forEach((text, i) =>
         k.sign(0, 0.97 - i * 0.19, 0.024, 0.86, 0.19, text, '#f1f1ec', '#15181a', 0, {
+          font: 'Arial,sans-serif',
           weight: 600,
           height: 0.62,
         })
