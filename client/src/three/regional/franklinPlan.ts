@@ -201,6 +201,23 @@ export const cars: { at: Vec2; yaw: number; paint: number }[] = [
   { at: [-510.5, 417.4], yaw: 3.17, paint: 3 },
   { at: [-523.6, 412.6], yaw: 1.6, paint: 1 },
   { at: [-529.8, 415.2], yaw: 1.55, paint: 6 },
+  // In the bays on the north side of Newnham Walk, where the views of 8 April 2007 and
+  // 28 May 2014 show single cars. They keep off the drives. They are not in the `parking` of the
+  // street, whose rows have to leave both pavements open to its end: the mapped line of Newnham Walk
+  // runs up to the wall of Pfeiffer Arch, and its last 5 m leave too little pavement on either side.
+  // https://www.geograph.org.uk/photo/783067
+  // https://www.geograph.org.uk/photo/4055276
+  ...[
+    [47.6, 6],
+    [54.3, 3],
+    [71, 4],
+    [85.4, 0],
+    [92, 2],
+  ].map(([s, paint]) => ({
+    at: [-404.5 - 0.99843 * s + 0.0561 * 1.9, 495.5 - 0.0561 * s - 0.99843 * 1.9] as Vec2,
+    yaw: 1.5147,
+    paint,
+  })),
 ]
 /** Lamp on a post before the north gable, and low lights along the garden path. */
 export const lamp: Vec2 = [-535.1, 417.7]

@@ -154,8 +154,17 @@ export const paths: Vec2[][] = [
   box(-434.5, -421.3, 424.4, 426.6),
   box(-421.3, -418.95, 424.4, 465.5),
 ]
-/** Flags at the foot of the turret and beside the North Block. */
-export const flagged: Vec2[][] = [box(-458.6, -450.6, 416.95, 420.95), box(-458.7, -455.8, 420.95, 424.9)]
+/** Flags at the foot of the turret, beside the North Block, and on from the gate path to the door of Dashwood House. */
+export const flagged: Vec2[][] = [
+  box(-458.6, -450.6, 416.95, 420.95),
+  box(-458.7, -455.8, 420.95, 424.9),
+  [
+    [-499.2, 408.35],
+    [-496.7, 408.35],
+    [-496.7, 412.2],
+    [-499.2, 412],
+  ],
+]
 
 /** Old trees in the south of the court, as the surface model shows them. */
 export const trees: { at: Vec2; h: number; r: number; dark: boolean }[] = [

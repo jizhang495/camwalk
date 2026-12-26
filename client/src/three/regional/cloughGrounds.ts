@@ -2,6 +2,7 @@ import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
 import { bicycle } from '../furniture'
 import { rigid, terrain, type Kit } from '../kit'
+import { foliage, leafyShrub } from '../plants'
 import { length, yawOf } from '../streetPlan'
 import { beds, cloughFrame, courtShrubs, hedgeRun, hoops, leaves, rails, railTop, seats, shrubs } from './cloughPlan'
 import { level } from './newnhamFawcett'
@@ -97,8 +98,13 @@ export function cloughGrounds(k: Kit) {
     for (const p of [rails[0][0], rails[0][1], rails[0][2], [-738.6, 402.77] as Vec2, rails[0][3], rails[1][0]])
       post(k, p)
     for (const [a, b] of hedgeRun.lines) hedge(k, a, b, hedgeRun.height, hedgeRun.depth, beech, 'grass:#6f8450')
-    const loose = rng(57)
-    for (const [x, z, w, h] of courtShrubs) bush(k, loose, x, z, w, h, laurel)
+    courtShrubs.forEach(([x, z, w, h], i) =>
+      rigid(k, k.ground(x, z), () =>
+        k.at(x, 0, z, i * 2.1, () =>
+          leafyShrub(k, [0, 0, 0], w, h, foliage(['#7f9a5c', '#6d8b45', '#8ba568'][i % 3]), { seed: 60 + i, size: 0.42 })
+        )
+      )
+    )
     k.at(cloughFrame.at[0], 0, cloughFrame.at[1], cloughFrame.yaw, () => {
       hoops.forEach(({ from, to, count }, i) =>
         stands(

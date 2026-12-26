@@ -5,6 +5,7 @@ import { regionalTreePoint } from '../../client/src/geo/centreTrees'
 import plan from '../../client/src/three/regional/places/plans/newnhamGarden'
 import { inPlan, beds as cloughBeds } from '../../client/src/three/regional/cloughPlan'
 import { beds, front } from '../../client/src/three/regional/kennedyPlan'
+import { cars } from '../../client/src/three/regional/franklinPlan'
 import { frameAt } from '../../client/src/three/regional/solidSpans'
 import { streetClear } from '../../client/src/three/streetPlan'
 import type { Vec2 } from '../../client/src/geo'
@@ -48,4 +49,17 @@ test('People go round the borders and reach the garden doors', () => {
   for (let u = 10.4; u < 18.6; u += 0.4) assert.ok(streetClear(...kennedy(u, 3.4), 0.33), `closed at ${u.toFixed(1)}`)
   // Under the white oriel to the garden door of Clough Hall.
   for (const z of [431.3, 432.4, 433.5]) assert.ok(streetClear(-733.5, z, 0.33), `the garden door is closed at ${z}`)
+})
+
+test('Cars on Newnham Walk leave the pavement and the road open', () => {
+  const bays = cars.filter(({ at }) => at[1] > 480)
+  assert.equal(bays.length, 5)
+  for (const { at, yaw } of bays) {
+    const beside = frameAt(at, yaw)
+    for (const v of [-2, 0, 2]) {
+      // The car faces east, so U runs to the south: the pavement is 1.8 m north of its middle.
+      assert.ok(streetClear(...beside(1.75, v), 0.33) && streetClear(...beside(-1.75, v), 0.33), `closed at ${at}`)
+      assert.ok(streetClear(...beside(-3.4, v), 0.8), `no room to drive past ${at}`)
+    }
+  }
 })
