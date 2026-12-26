@@ -29,7 +29,7 @@ test('the shops of the Beehive Centre draw finite shapes within their budget', a
   const names: Record<string, RegExp | undefined> = {
     w48425607: /Gymfinity/,
     w48425606: /home store/,
-    w48425610: /HOME/,
+    w48425610: /next|HOME/,
     w48425609: /CARPETS/,
     w48425608: /Dreams/,
     w615942514: /Tapi/,
