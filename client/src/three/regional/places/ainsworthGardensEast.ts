@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../../geo'
 import { between, front, type Rect } from '../frontIvy'
+import { coat } from '../homeFinish'
 import type { Place } from '../placePainters'
 import { surveyShrubs } from '../surveyShrubs'
 import { wallIvy } from '../wallIvy'
@@ -9,6 +10,8 @@ import { shrubs } from './plans/ainsworthGardensEast'
 // says where the shrubs were read. A photograph of 110 on https://capturingcambridge.org (online
 // by 2021) shows a thorny climber over the lower half of the front, thin branches up to the eaves
 // and a patch of red brick to the right of the upper windows.
+const patchBrick = coat('brick:#b58a68').tint
+
 export default {
   *paint(k) {
     yield* surveyShrubs(k, shrubs)
@@ -21,7 +24,7 @@ export default {
         patch[1] - patch[0],
         patch[3] - patch[2],
         0.05,
-        'brick:#a8684c'
+        patchBrick
       )
       between(k, holes, [0.15, wide - 0.3, 0.05, 2.7], '#6b7440', { size: 0.26, each: 7, close: false })
       between(k, holes, [0.9, wide - 0.5, 2.7, 3.7], '#78793f', { size: 0.24, each: 3, close: false })

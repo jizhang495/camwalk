@@ -89,3 +89,17 @@ test('Walls, railings and beds are solid and leave the ways open', () => {
   ]
   for (const [x, z] of walks) assert.ok(streetClear(x, z, 0.3), x.toFixed(1) + ' ' + z.toFixed(1))
 })
+
+test('Planting and yards leave the pavements, paths and doors beside them free', () => {
+  for (const [name, x, z] of [
+    ['side garden of 101 Ainsworth Street', 1661.5, 286.4],
+    ['Sleaford Street before the open corner', 1721.4, 21.9],
+    ['path to the south door of Bury Court', 1768, 152.2],
+    ['path to the west door of Bury Court', 1771, 140],
+    ['way into the car court', 1748, 148.5],
+    ['garden door of Chancellors Court', 1757.6, 210],
+    ['bend of Ainsworth Place', 1737.6, 218.2],
+  ] as const)
+    assert.ok(streetClear(x, z, 0.33), name)
+  assert.ok(!streetClear(1730, 225, 0.33), 'boards beside 72A')
+})

@@ -1,7 +1,7 @@
 import { yorkMarksRings } from './yorkMarksPlan'
 import { shellyRings } from './shellyPlan'
 import { laneRings } from './quaysideLanePlan'
-import { pubId, pubRing } from './ainsworthModelsPlan'
+import { pubId, pubRing, southRowId, southRowRing } from './ainsworthModelsPlan'
 import { cornerId as laneCornerId, cornerRing as laneCornerRing } from './jesusLaneEastPlan'
 import { northRings } from './newmarketNorthPlan'
 import { millId, millRing } from './romseyMillPlan'
@@ -249,6 +249,7 @@ for (const [id, ring] of combRings) openRings.set(id, ring)
 const timber = points(timberId)
 if (timber.length === 6) openRings.set(timberId, timberRing(timber))
 // The Geldart fills more of its corner than the map shows.
+openRings.set(southRowId, southRowRing)
 openRings.set(pubId, pubRing)
 // 28 Clarendon Street has a cut corner below its first floor, and a way through beside it.
 for (const [id, ring] of clarendonRings) openRings.set(id, ring)

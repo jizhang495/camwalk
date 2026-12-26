@@ -110,7 +110,7 @@ export default {
       yield
     }
     for (const [i, [at, wide, high]] of shrubs.entries()) {
-      plant(k, at, wide, high, i)
+      plant(k, at, wide, high, i, 210)
       yield
     }
     for (const line of gardens) boardFence(k, line, 1.75, '#8b7760')

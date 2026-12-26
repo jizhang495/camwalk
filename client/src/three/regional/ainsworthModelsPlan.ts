@@ -94,3 +94,12 @@ export const ainsworthEdges: (Feature & { height: number })[] = [
   ),
   { id: 'ainsworth-pub-wing', tags: {}, points: pubWing.map((p) => before(pubFront, p)), height: 3 },
 ]
+
+/** 101 to 95 Ainsworth Street. The row ends 3.9 m before the south end of its outline, where a garden lies open. */
+export const southRowId = 'w37800282'
+export const southRowRing: Vec2[] = [
+  [1664.48, 284.42],
+  [1666.4, 265],
+  [1660.1, 264.3],
+  [1658.01, 283.67],
+]
