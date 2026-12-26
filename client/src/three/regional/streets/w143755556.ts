@@ -761,6 +761,8 @@ export default {
           'w132852499',
           'R',
           {
+            // A step further from the wall between the two, so that each door has its own way in.
+            door: 1.15,
             stack: 'left',
             pots: 5,
             outrigger: { side: 'right', two: 3.2, wide: 3.9, eaves: 5.2, ridge: 7.4 },
