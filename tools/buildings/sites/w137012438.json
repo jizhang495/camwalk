@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge Fire Station",
+      "address": "Parkside Place, Cambridge CB1 1JF",
+      "source": "https://www.cambsfire.gov.uk/media/3632/cambridgeshire-fire-rescue-service-premises-asset-information.pdf#page=1",
+      "windows": "The fire service register lists four bays. The 2016 Parkside appraisal identifies artificial stone and metal panels on the 2010–13 redevelopment. Modelled glazed appliance doors under two rows of apartment windows."
+    }
+  ],
+  "issues": [
+    "Parkside appraisal, page 4. https://www.greatercambridgeplanning.org/media/jayhhjxz/parkside.pdf#page=4",
+    "Station colour, lettering, bay positions, recessed upper floor and rear openings estimated. The linked eight-storey corner tower is a separate footprint."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Shire Hall",
+      "address": "Castle Street, Cambridge CB3 0AP",
+      "source": "https://files.cambridge.gov.uk/public/ldf/coredocs/RD-NE/RD-NE-150/CASTLE%20CAA.pdf#page=49",
+      "windows": "The 2012 conservation appraisal describes the 15-bay grey brick front, stone surrounds and sashes with twelve panes to each half. A balcony with French doors and a fanlight sits over the entrance. The mapped central stair faces the Castle Hill lawn. The Octagon is a later addition to the north."
+    }
+  ],
+  "issues": [
+    "The county council moved out in 2021. Its June 2025 notice records an agreement for the site. No new tenant or public access is assumed. https://www.cambridgeshire.gov.uk/news/contracts-exchanged-as-250-year-lease-agreed-for-shire-hall-in-cambridge",
+    "The two light wells and elevations follow OSM relation 10402 at 774e0cc2a. The 11.9 m eaves and 16.8 m ridge use the regional EA 1 m height range. Roof junctions, dormer count, step heights, colours, the side and court windows and the height and glazing of the Octagon are estimates. The basement and freestanding lamps need further evidence."
+  ]
+}
