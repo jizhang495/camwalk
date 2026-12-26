@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Trinity College · Old Combination Room bay and S stair",
+      "address": "Great Court, Trinity College",
+      "source": "https://www.trin.cam.ac.uk/download/trinity-college-annual-record-2009/?wpdmdl=29302#page=55",
+      "windows": "Richard Glauert’s photograph on printed page 54 of the 2009 Annual Record shows the pedimented entrance, lamp, lower sashes and tall hooded windows with shorter attic lights. The central three bays stand forward of the side bays."
+    },
+    {
+      "name": "Essex range and adjoining rooms",
+      "source": "https://docs.planning.org.uk/20250131/179/SQWI42DXG9S00/kocenz8laslr8ml3.pdf#page=2",
+      "windows": "The historical development appendix places the Old Combination Room and Allhusen Room in the 1771–74 west range. The Trinity College plan places the Old Combination Room on the first floor of S."
+    }
+  ],
+  "issues": [
+    "The mapped upper room overlaps w166155974. This mesh supplies the whole projection down to the stair entrance and both short external returns. The main ridge continues on w166155974.",
+    "Door panels, pediment pitch, lamp, baluster spacing and sash dimensions are estimated. The internal door on the north party wall is omitted."
+  ],
+  "lastVerified": "2026-12-26"
+}

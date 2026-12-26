@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "Trinity College · Hall steps and Screens porch",
+      "address": "Great Court, Trinity College",
+      "source": "https://www.geograph.org.uk/photo/765818",
+      "windows": "The 7 September 2002 view shows the pointed doorway beneath a projecting stone canopy, open cresting in front of the first tall Hall window, a hanging lamp and curved steps."
+    },
+    {
+      "name": "Screens doorway on the terrace",
+      "address": "Nevile’s Court, Trinity College",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6151299.html",
+      "windows": "The 15 June 2000 view places the simpler west arch in the final bay south of the Tribune. The tall window, cornice and slate ridge continue from the Hall."
+    },
+    {
+      "name": "Stonework at the Hall entrances",
+      "source": "https://www.esc.cam.ac.uk/files/woodcock2023buildingstones.pdf#page=13",
+      "windows": "Nigel Woodcock’s January 2023 Building Stones of Cambridge Colleges distinguishes the reset King’s Cliffe doorways from the Ketton refacing of the Hall."
+    }
+  ],
+  "issues": [
+    "The photographed passage is open. The walk treats the full Screens footprint as solid. The oak leaves are an estimate and stay shut. The real semicircular flight is compressed to three shallow risers against the east wall.",
+    "Opening the crossing and reinstating the full flight would require shared collision, ground levels and navigation work between the east entrance at (-89.47, -310.65) and the west entrance at (-103.53, -312.99).",
+    "The canopy and shield suggest the outline and colours of the stonework. Individual carved figures and heraldic charges are omitted. The foundation sits 0.388 m above that of the adjoining Hall."
+  ],
+  "lastVerified": "2026-12-26"
+}
