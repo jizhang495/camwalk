@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { yawOf } from '../roadPlan'
-import { frameAt, solidLine, solidQuad, type Solid } from './solidSpans'
+import { frameAt, solidBox, solidLine, solidQuad, type Solid } from './solidSpans'
 
 // Bays, planting beds, lean-tos and railings of Shelly Row, Albion Row and 18 to 24
 // St Peter's Street. The painters, the walkers and the route planner read these figures.
@@ -204,7 +204,10 @@ export const shellyRings: [string, Vec2[]][] = [
 ]
 
 const quad = (l: Line, ring: Quad) => ring.map((p) => frame(l)(...p)) as Quad
+/** Rails beside the door of No. 7: along its front, half their distance, and their length. */
+export const handrail = { id: 'w130065920', x: 3.95, half: 0.62, out: 0.4 }
 export const shellyEdges: Solid[] = [
+  ...[-1, 1].map((t) => solidBox('shelly-handrail' + t, frame(houses[handrail.id].front), handrail.x + t * handrail.half, handrail.out / 2, 0.07, handrail.out, 0.95)), // prettier-ignore
   ...Object.entries(houses).flatMap(([id, h]) => {
     const out = h.out ?? bay.out,
       ring = quad(h.front, bayFoot(h.left ? 0 : size(h.front), h.left ? 1 : -1, out, !!h.free)),

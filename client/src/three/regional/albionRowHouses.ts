@@ -37,7 +37,8 @@ const front = (at: number, top: number, paint: string): Item => ({
   to: at + 0.46,
   top,
   deep: 0.14,
-  paint: (k, o) => door(k, o, { paint, frame: white, kind: 'glazed', step: '#a9a397' }),
+  paint: (k, o) =>
+    door(k, { ...o, low: o.low + 0.012 }, { paint, frame: white, kind: 'glazed', step: '#a9a397' }),
 })
 type Range = [number, number]
 export type Plan = {
@@ -51,6 +52,8 @@ export type Plan = {
   strip?: { at: Range; ridge: number; run: number }
   /** Lower wing behind. */
   wing: { at: Range; deep: number; eaves: number }
+  /** Low room beside the right wall: its end along the front, and its two ends in depth. */
+  side?: [number, number, number]
   doors: [number, string][]
   windows: number[]
   stacks: [number, number][]
@@ -188,6 +191,16 @@ export function hipped(k: Kit, s: Site, o: Plan, [from, to]: Range) {
   }
   if (!strip || strip.at[0] > c) flank(l, false, 0, deep, e)
   if (!strip || strip.at[0] < c) flank(r, true, 0, deep, e)
+  if (o.side && on(o.side[0] - 0.1)) {
+    const [x, z0, z1] = o.side,
+      [low, high] = [y + 2.25, y + 3.0],
+      n = x - r
+    side(k, s, [x, z0], [x, z1], { tops: low, bands: walls })
+    side(k, s, [r, z0], [x, z0], { tops: [[0, high], [n, low]], bands: walls }) // prettier-ignore
+    side(k, s, [x, z1], [r, z1], { tops: [[0, low], [n, high]], bands: walls }) // prettier-ignore
+    const over = low - (0.15 * (high - low)) / n
+    plane(k, s, clay, low, [x + 0.15, over, z0 + 0.1], [x + 0.15, over, z1 - 0.1], [r, high, z1 - 0.1], [r, high, z0 + 0.1]) // prettier-ignore
+  }
   // Rear gable over the wing.
   const [wl, wr] = o.wing.at,
     m = (wl + wr) / 2,
@@ -208,8 +221,9 @@ export function hipped(k: Kit, s: Site, o: Plan, [from, to]: Range) {
 }
 
 const seventeen: Plan = { gable: [0, 5.5], ridge: 6.9, eaves: 4.7, deep: 8.84, wing: { at: [1.9, 5.45], deep: 3.55, eaves: 4.4 }, doors: [[1.0, '#33503f']], windows: [3.5], stacks: [[5.1, -4.6]] } // prettier-ignore
-const middle: Plan = { gable: [0, 6.2], ridge: 6.85, eaves: 4.45, deep: 8.75, strip: { at: [6.2, 8.12], ridge: 6.2, run: 6.6 }, wing: { at: [0.1, 5.9], deep: 4.1, eaves: 3.9 }, doors: [[0.95, '#5c2b2b'], [7.15, '#2f4a63']], windows: [2.5, 5.05], stacks: [[3.75, -5.6]] } // prettier-ignore
-const upper: Plan = { gable: [1.8, 7.96], ridge: 6.75, eaves: 4.4, deep: 9.4, strip: { at: [0, 1.8], ridge: 6.2, run: 7 }, wing: { at: [1.15, 7.45], deep: 4.9, eaves: 3.9 }, doors: [[0.9, '#3b3a38'], [6.95, '#33503f']], windows: [3.1, 5.5], stacks: [[4.67, -5.8]] } // prettier-ignore
+const middle: Plan = { gable: [0, 6.2], ridge: 6.85, eaves: 4.45, deep: 8.75, strip: { at: [6.2, 8.12], ridge: 6.2, run: 6.6 }, wing: { at: [1.05, 5.9], deep: 4.1, eaves: 3.9 }, doors: [[0.95, '#5c2b2b'], [7.15, '#2f4a63']], windows: [2.5, 5.05], stacks: [[3.75, -5.6]] } // prettier-ignore
+const upper: Plan = { gable: [1.8, 7.96], ridge: 6.75, eaves: 4.4, deep: 9.8, strip: { at: [0, 1.8], ridge: 6.2, run: 7 }, side: [9, -5.95, -9.15],
+  wing: { at: [1.15, 7.45], deep: 4.5, eaves: 3.9 }, doors: [[0.9, '#3b3a38'], [6.95, '#33503f']], windows: [3.1, 5.5], stacks: [[4.67, -5.8]] } // prettier-ignore
 const twelve: Plan = { gable: [0, 4.88], ridge: 6.45, eaves: 4.5, deep: 9.45, wing: { at: [0.7, 3.5], deep: 3.95, eaves: 4.3 }, doors: [[0.95, '#5c2b2b']], windows: [3.3], stacks: [[0.4, -5]] } // prettier-ignore
 
 const pairs: Record<string, { ends: [Vec2, Vec2]; plan: Plan; part: Range }> = {

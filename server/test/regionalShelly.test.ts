@@ -4,7 +4,16 @@ import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import { Kit } from '../../client/src/three/kit'
 import { frameAt } from '../../client/src/three/regional/solidSpans'
-import { bay, beds, footway, houses, leanRing, rails, zinc } from '../../client/src/three/regional/shellyPlan'
+import {
+  bay,
+  beds,
+  footway,
+  handrail,
+  houses,
+  leanRing,
+  rails,
+  zinc,
+} from '../../client/src/three/regional/shellyPlan'
 import { crossesWall, streetClear, yawOf } from '../../client/src/three/streetPlan'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
 
@@ -82,6 +91,15 @@ test('beds, bays, railings and rear rooms stop a walker', () => {
     if (ring)
       assert.ok(!streetClear((ring[1][0] + ring[2][0]) / 2, (ring[1][1] + ring[2][1]) / 2, 0.1), 'rear room')
   }
+})
+
+test('the handrails of No. 7 are solid and leave its door open', () => {
+  const at = frameAt(houses[handrail.id].front[0], yawOf(...houses[handrail.id].front))
+  for (const t of [-1, 1]) {
+    const x = handrail.x + t * handrail.half
+    assert.ok(crossesWall(at(x - 0.3, 0.2), at(x + 0.3, 0.2)), 'rail ' + t)
+  }
+  assert.ok(streetClear(...at(handrail.x, 0.5), 0.3), 'door')
 })
 
 test('a walker reaches each front door', () => {

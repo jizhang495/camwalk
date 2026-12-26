@@ -4,10 +4,21 @@ import { terrain, type Kit } from '../kit'
 import { brickRun, brownTiles, buff, casement, edgeBrick, lead, oriel, roofOf } from './castleRowParts'
 import { bush, cobble, kerbside, pave } from './castleEndGround'
 import { downpipe, onLine, side, type Item } from './catharineParts'
-import { lights, onFront, stack, type Site } from './gwydirParts'
+import { lights, meet, onFront, stack, type Site } from './gwydirParts'
 import type { Point } from './homeFinish'
 import { stand } from './parkerFurniture'
-import { bedHigh, beds, houses, leanFive, leanRing, long, railHigh, rails, type House } from './shellyPlan'
+import {
+  bedHigh,
+  beds,
+  handrail,
+  houses,
+  leanFive,
+  leanRing,
+  long,
+  railHigh,
+  rails,
+  type House,
+} from './shellyPlan'
 import { brick, feet, french, gable, lit, passage, pierBay, plum, porch, red, saddle, saddleRoof, upper, type Saddle } from './shellyParts' // prettier-ignore
 import { yawOf } from '../streetPlan'
 
@@ -52,10 +63,10 @@ function paint(k: Kit, s: Site, id: string, h: House) {
     if (albion) downpipe(k, w - 0.1, y - 0.2, e - 0.3)
     if (id === 'w130065920') for (const t of [-1, 1]) {
       // Handrail beside the step of No. 7.
-      const x = at(3.95) + t * 0.62,
+      const x = at(handrail.x) + t * handrail.half,
         g = s.grade(x, 0.4)
-      for (const z of [0.08, 0.72]) k.rod(x, g - 0.05, z, x, g + 0.92, z, 0.02, '#34393c', 6)
-      k.rod(x, g + 0.92, 0.04, x, g + 0.86, 0.78, 0.022, '#34393c', 6)
+      for (const z of [0.05, handrail.out]) k.rod(x, g - 0.05, z, x, g + 0.92, z, 0.02, '#34393c', 6)
+      k.rod(x, g + 0.92, 0.02, x, g + 0.88, handrail.out + 0.03, 0.022, '#34393c', 6)
     }
     // Lamp or bell beside the door.
     k.box(at(3.95 - 0.66), y + 1.55, 0.02, 0.08, 0.14, 0.05, '#e4e1d8')
@@ -171,8 +182,8 @@ function gallery(
   })
   const under = height(line) - 0.12
   k.at(xr, 0, line, Math.PI, () => {
-    k.box(w / 2, deck - 0.02, -0.58, w, 0.18, 1.24, plum)
-    k.box(w / 2, under, 0, w, 0.16, 0.12, plum)
+    k.box(w / 2, deck - 0.02, -0.59, w - 0.03, 0.18, 1.26, plum)
+    k.box(w / 2, under, 0, w - 0.03, 0.16, 0.12, plum)
     const posts = Math.max(2, Math.round(w / 2.5))
     for (let i = 0; i <= posts; i++) k.box(0.08 + ((w - 0.16) * i) / posts, (deck + under) / 2, -0.03, 0.12, under - deck, 0.12, plum) // prettier-ignore
     for (const h of [0.14, 1.02]) k.box(w / 2, deck + h, 0, w, 0.05, 0.06, plum)
@@ -300,7 +311,7 @@ export function yardFive(k: Kit, b: Feature) {
     const w = s.width,
       y = s.grade(3, 0.8),
       [, , p2, p3, p4] = s.ring,
-      o: Saddle = { ring: [[0, 0], [w, 0], p3, p4], top: y + 6.9, fall: 1.95, run: 2.5, cope: ['left'] }, // prettier-ignore
+      o: Saddle = { ring: [[0, 0], [w, 0], meet([w, 0], p2, p4, p3), p4], top: y + 6.9, fall: 1.95, run: 2.5, cope: ['left'], cut: [p2, p3] }, // prettier-ignore
       { eaves: e, left, height } = saddle(o)
     side(k, s, [0, 0], [w, 0], {
       tops: e,
@@ -308,7 +319,13 @@ export function yardFive(k: Kit, b: Feature) {
       items: [porch(1.2, 0.95, y + 2.22, '#4c3a30'), casement(3.2, 1.2, y + 0.95, y + 2.12, 2), casement(5.4, 1.2, y + 0.95, y + 2.12, 2), upper(1.4, 1.0, e - 1.5, e - 0.32, 2), upper(4.4, 1.2, e - 1.5, e - 0.32, 2)],
     }, () => feet(k, [[0.12, e], [w, e]])) // prettier-ignore
     side(k, s, [w, 0], p2, { tops: [[0, e], [Math.hypot(p2[0] - w, p2[1]) * (2.5 / -p2[1]), o.top], [Math.hypot(p2[0] - w, p2[1]), height(p2[1])]], bands: brick }) // prettier-ignore
-    side(k, s, p2, p3, { tops: height(p3[1]), bands: brick })
+    side(k, s, p2, p3, {
+      tops: [
+        [0, height(p2[1])],
+        [Math.hypot(p3[0] - p2[0], p3[1] - p2[1]), height(p3[1])],
+      ],
+      bands: brick,
+    })
     const n = p3[0] - p4[0]
     side(k, s, p3, p4, {
       tops: [[0, height(p3[1])], [n, height(p4[1])]],
@@ -348,7 +365,7 @@ export function yardFour(k: Kit, b: Feature) {
       for (const x of [0.12, w - 0.12]) downpipe(k, x, y - 0.2, e - 0.3)
       for (const x of [1.0, w - 0.95]) glassBox(k, x, y + 3.35, y + 4.55)
       // Balcony between them.
-      k.box(3.42, y + 2.7, 0.3, 1.3, 0.12, 0.62, plum)
+      k.box(3.42, y + 2.67, 0.3, 1.3, 0.12, 0.62, plum)
       for (const h of [0.14, 1.0]) k.box(3.42, y + 2.74 + h, 0.6, 1.3, 0.05, 0.05, plum)
       for (let i = 0; i <= 10; i++) k.box(2.79 + i * 0.126, y + 3.3, 0.6, 0.022, 0.9, 0.022, plum)
       for (const x of [2.79, 4.05]) k.box(x, y + 3.74, 0.3, 0.05, 0.05, 0.6, plum)

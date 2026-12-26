@@ -125,6 +125,7 @@ export function zincHouse(k: Kit, b: Feature) {
       const n = Math.hypot(low[i][0] - low[i - 1][0], low[i][1] - low[i - 1][1])
       wall(low[i - 1], low[i], soffit + 0.02, [[99, red]], i < 4 ? [pane(n / 2, n - 0.03, 1.3, 2.1)] : [])
     }
+    wall(low[low.length - 1], arc[arc.length - 1], soffit + 0.02, [[99, red]])
     // Render of the blocks. The top falls in a curve towards the zinc.
     const left: Vec2[] = [[0, top], [2.6, top], [2.86, top - 0.12], [3.1, top - 0.42], [3.3, top - 0.86], [3.52, top - 1.26], [3.86, top - 1.5], [4.3, top - 1.58], [l, top - 1.58]] // prettier-ignore
     const right: Vec2[] = left.map(([x, y]): Vec2 => [x > 2.5 ? corner - r - (x - 2.6) * ((corner - r) / (l - 2.6)) : corner - r, y]).reverse() // prettier-ignore
