@@ -16,10 +16,11 @@ export function roadWidth({ id, tags }: Feature) {
   if (id === 'w4076056') return 6.5
   if (id === 'w4076061') return 5.4
   // Petworth Street, tagged 4.5 m. The height survey of December 2019 has 12.9 m from
-  // wall to wall, and cars stand on both sides with a lane between them:
+  // wall to wall, and cars stand on both sides with a lane between them. The road leaves
+  // both pavements wide enough to pass a lamp:
   // https://www.geograph.org.uk/photo/8140155 (2 September 2025) and
   // https://www.geograph.org.uk/photo/6559158 (17 February 2019).
-  if (id === 'w3987021') return 5.9
+  if (id === 'w3987021') return 5.5
   if (tags.bridge) {
     const widths: Record<string, number> = {
       "King's College Bridge": 5.24,

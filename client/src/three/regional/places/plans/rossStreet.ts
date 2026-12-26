@@ -57,6 +57,8 @@ export function kerbAt(edge: Edge, s: number) {
   return a[1] + ((b[1] - a[1]) * (s - a[0])) / (b[0] - a[0])
 }
 
+/** How far the marks of a bay run on over the kerb. */
+export const onto = 0.4
 /** Marked bays, half on the pavement. Their ends are estimates. */
 export const bays: [side: -1 | 1, from: number, to: number][] = [
   [1, 10, 98],
@@ -83,6 +85,8 @@ export const gates: [name: string, from: Vec2, to: Vec2, high: number][] = [
 export default {
   bounds: [2080, 379, 2154, 567],
   ways: ['w143755560'],
+  kerbs: { w143755560: { [-1]: west, 1: east } },
+  onto,
   walls: gates.map(([name, from, to, high]): [string, Vec2[], number, number] => [
     'gate-' + name,
     [on(...from), on(...to)],

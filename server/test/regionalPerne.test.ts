@@ -14,6 +14,7 @@ import { footWidth, profiles } from '../../client/src/three/regional/roadSection
 import { studies } from '../../client/src/three/regional/streetStudies'
 import {
   kerb,
+  kerbBeside,
   kerbPosts,
   verge,
   verges,
@@ -23,7 +24,14 @@ import {
 import { paintBirch, paintVerges } from '../../client/src/three/regional/birchVerges'
 import { paintPosts } from '../../client/src/three/regional/kerbPosts'
 import { pavementLift } from '../../client/src/three/pavementHeight'
-import { nearest, occupies, regionalFurniture, roadWidth, streetClear } from '../../client/src/three/streetPlan'
+import {
+  length,
+  nearest,
+  occupies,
+  regionalFurniture,
+  roadWidth,
+  streetClear,
+} from '../../client/src/three/streetPlan'
 
 const [first] = homePlans.values().next().value!
 const langham = region.roads.find((f) => f.id === 'w4196885')!
@@ -262,13 +270,22 @@ function solids(paint: (k: Kit) => void) {
 }
 
 test('Poles and lamps stand at the kerb, and their wires hang clear of lorries', () => {
-  for (const { way, at, segment } of kerbPosts) {
+  for (const { way, kind, at, segment, side } of kerbPosts) {
     const road = region.roads.find((f) => f.id === way)!
-    const off = Math.sqrt(nearest(...at, road.points[segment], road.points[segment + 1])) - kerb(road)
-    assert.ok(off > 0.2 && off < 0.45)
+    const [a, b] = [road.points[segment], road.points[segment + 1]]
+    const before = road.points.slice(1, segment + 1).reduce((sum, p, i) => sum + length(road.points[i], p), 0)
+    const d = length(a, b),
+      along = ((at[0] - a[0]) * (b[0] - a[0]) + (at[1] - a[1]) * (b[1] - a[1])) / d,
+      foot: Vec2 = [a[0] + ((b[0] - a[0]) * along) / d, a[1] + ((b[1] - a[1]) * along) / d]
+    const behind = length(foot, at) - kerbBeside(road, side, before + along)
+    assert.ok(behind > 0.2 && behind < 0.45, way + ' ' + kind + ' at ' + at)
     assert.ok(!streetClear(...at, 0.05))
-    // Pearce Close is so short that its kerb is low from end to end.
-    if (way !== 'w3997778') assert.ok(pavementLift(...at) > 0.03, 'a post stands on a dropped kerb')
+    // The raised footway keeps to the mapped kerb where a place draws the kerb elsewhere, so look there
+    // for a drive or a junction. Pearce Close is so short that its kerb is low from end to end.
+    const t = (kerb(road) + behind) / length(foot, at)
+    const [x, z] = [0, 1].map((i) => foot[i] + (at[i] - foot[i]) * t)
+    if (way !== 'w3997778')
+      assert.ok(pavementLift(x, z) > 0.03, `${way} ${kind} at ${at} stands on a dropped kerb`)
   }
   const drawn = langham.points.slice(1).flatMap((_, i) => solids((k) => paintPosts(k, langham.id, i)))
   for (const { at } of drawn) assert.ok(at.every(Number.isFinite))

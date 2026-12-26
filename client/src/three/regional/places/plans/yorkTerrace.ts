@@ -27,8 +27,12 @@ export const kerbs: Record<-1 | 1, Edge> = {
     [0, 2.95, 4],
     [5.3, 1.75, 2.8],
     [13.2, 1.7, 2.86],
-    [32.9, 1.35, 2.42],
-    [52.4, 1.5, 2.55],
+    [13.4, 1.4, 2.5],
+    [24, 1.3, 2.46],
+    [32.9, 1.3, 2.42],
+    [35, 1.3, 2.36],
+    [39, 1.3, 2.37],
+    [52.4, 1.45, 2.55],
     [68.3, 1.65, 2.65],
     [81.3, 1.75, 2.77],
     [94.3, 1.9, 2.92],
@@ -49,7 +53,7 @@ export const lines: [side: -1 | 1, from: number, to: number][] = [
 export const wall = [line(13.4, 2.6).at, line(27.4, 2.53).at],
   gate = [line(27.4, 2.53).at, line(28.5, 2.52).at],
   wallEnd = [line(28.5, 2.52).at, line(32.8, 2.5).at]
-export const lamp = line(24, 2.2)
+export const lamp = line(24, 2.34)
 
 /** Beside the doors of 23 to 35. A walker keeps off all but their outer leaves. */
 export const shrubs = (
@@ -74,6 +78,7 @@ const square = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
 export default {
   bounds: [1569, -78, 1637, 47],
   ways: ['w3987067'],
+  kerbs: { w3987067: kerbs },
   walls: [['garden', [wall[0], wallEnd[1]], 0.24, 2]],
   solids: [
     ['lamp', square(lamp.at, 0.08), 3],

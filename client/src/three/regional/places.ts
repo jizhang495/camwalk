@@ -16,6 +16,14 @@ export type PlacePlan = {
   /** Mapped ways drawn by the painter in place of the standard ribbon. */
   ways?: string[]
   /**
+   * Streets of `ways` whose road runs beside the mapped line: metres from the start of the way, then
+   * from the line to the kerb and to the back of the pavement, on the left (-1) and on the right.
+   * The tests of parked cars and pavements measure from these kerbs.
+   */
+  kerbs?: Record<string, Record<-1 | 1, [s: number, kerb: number, back: number][]>>
+  /** Metres which cars stand over those kerbs, in bays marked half on the pavement. */
+  onto?: number
+  /**
    * Streets without the raised pavement that the map would put against each
    * kerb. Feet stay on the ground there, so draw verges and paths within 2 cm of it.
    */

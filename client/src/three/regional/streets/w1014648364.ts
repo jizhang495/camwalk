@@ -201,7 +201,7 @@ export default {
   posts: [
     [0, 1, 17, 'pole'],
     [0, 1, 36.5, 'lamp'],
-    [1, 1, 5.5, 'lamp'],
+    [1, 1, 6.3, 'lamp'],
     [3, 1, 8, 'pole'],
   ],
   // West side, where 63, 65, 55 and 57 have no drive.

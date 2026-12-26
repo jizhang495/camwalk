@@ -8,7 +8,7 @@ import { streetParking } from '../parking'
 import type { Place } from '../placePainters'
 import { roadSection } from '../roadSection'
 import { strip } from '../ruralParts'
-import { bays, east, end, gates, kerbAt, lines, on, west, type Edge } from './plans/rossStreet'
+import { bays, east, end, gates, kerbAt, lines, on, onto, west, type Edge } from './plans/rossStreet'
 
 // The surface of Ross Street north of St Philip's Road. Photographs:
 // - tarmac pavements, cars half on them inside broken white marks and double yellow
@@ -106,8 +106,6 @@ const boards = [
   ['#6b5a49', '#63533f', '#735f4b'],
   ['#5d4436', '#553d31', '#654b3b'],
 ]
-/** How far the marks of a bay run on over the kerb. */
-const onto = 0.4
 
 const place: Place = {
   ribbon(k, f, index, section) {

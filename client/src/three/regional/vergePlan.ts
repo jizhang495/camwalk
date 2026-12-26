@@ -1,14 +1,23 @@
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
+import { roadWidth } from '../roadPlan'
 import { boundarySpan } from './boundarySpan'
+import { places } from './places'
 import { studies } from './streetStudies'
+import { kerbAt } from './sturtonEdges'
 
 // Grass verges with their birches, telegraph poles and lamps from the street
 // files. Trunks and posts are solid for walkers, who need them before any
 // street is drawn. So keep drawing code
 // and streetPlan.ts out of here.
-/** From the road axis to the kerb of a residential street. */
-export const kerb = ({ tags }: Feature) => Number.parseFloat(tags.width) / 2 || 2.95
+/** From the road axis to the kerb. */
+export const kerb = (road: Feature) => roadWidth(road) / 2
+const drawn = new Map([...places.values()].flatMap(({ kerbs = {} }) => Object.entries(kerbs)))
+/** The same on one side, by metres from the start of the way. Some places draw the road beside the mapped line. */
+export function kerbBeside(road: Feature, side: -1 | 1, station: number) {
+  const edges = drawn.get(road.id)
+  return edges ? kerbAt(edges[side], station) : kerb(road)
+}
 /** Behind the kerb: both edges of the grass and the trunk of a birch. The rest of the footway is for walkers. */
 export const verge = (footway: number) => ({ near: 0.17, far: footway * 0.55, trunk: footway * 0.23 })
 function kerbLine(id: string, segment: number, side: -1 | 1) {
@@ -18,9 +27,12 @@ function kerbLine(id: string, segment: number, side: -1 | 1) {
   const d = Math.hypot(u - x, v - z),
     dx = (u - x) / d,
     dz = (v - z) / d
+  const start = points
+    .slice(1, segment + 1)
+    .reduce((sum, [px, pz], i) => sum + Math.hypot(px - points[i][0], pz - points[i][1]), 0)
   /** Point over the footway, by metres along the segment and metres behind the kerb. */
   const at = (along: number, behind: number): Vec2 => {
-    const out = side * (kerb(road) + behind)
+    const out = side * (kerbBeside(road, side, start + along) + behind)
     return [x + dx * along - dz * out, z + dz * along + dx * out]
   }
   return { at, d, yaw: Math.atan2(-dz, dx) }

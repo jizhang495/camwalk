@@ -62,7 +62,7 @@ const front: Omit<HomeRow, 'homes'> = {
 export default {
   // About 1.5 m in the photographs. The mapped way runs 1.1 m north of the true
   // middle, so a little less leaves room for the front walls on the north side.
-  footway: 1.2,
+  footway: 1.4,
   posts: [
     [0, 1, 16, 'lamp'],
     [0, 1, 44.9, 'lamp'],
@@ -71,21 +71,21 @@ export default {
   ],
   // Cars on both sides, one lane free. None on the double lines by Sturton Street.
   parking: [
-    [0, 15, 1.9, 4],
-    [0, 22.1, 1.9, 1],
-    [0, 28.3, 1.92, 3],
-    [0, 39.4, 1.93, 5],
-    [0, 45.6, 1.95, 2],
-    [0, 57.2, 1.92, 0],
-    [0, 63.3, 1.95, 1],
-    [0, 74.8, 1.93, 4],
-    [0, 24.7, -1.94, 2],
-    [0, 30.9, -1.95, 0],
-    [0, 36.8, -1.92, 5],
-    [0, 42.9, -1.95, 3],
-    [0, 54.4, -1.93, 1],
-    [0, 60.6, -1.95, 4],
-    [0, 72.1, -1.92, 2],
+    [0, 15, 1.75, 4],
+    [0, 22.1, 1.75, 1],
+    [0, 28.3, 1.75, 3],
+    [0, 39.4, 1.75, 5],
+    [0, 45.6, 1.75, 2],
+    [0, 57.2, 1.75, 0],
+    [0, 63.3, 1.75, 1],
+    [0, 74.8, 1.75, 4],
+    [0, 24.7, -1.75, 2],
+    [0, 30.9, -1.75, 0],
+    [0, 36.8, -1.75, 5],
+    [0, 42.9, -1.75, 3],
+    [0, 54.4, -1.75, 1],
+    [0, 60.6, -1.75, 4],
+    [0, 72.1, -1.75, 2],
   ],
   homes: [
     // 2 to 12, one roof.
