@@ -203,7 +203,13 @@ function streetWalls(k: Kit, s: Site, p: Range) {
     const [a, b] = [line[n], line[n + 1]],
       full = Math.hypot(b[0] - a[0], b[1] - a[1])
     // Cut the long walls at the ends of the passage and at the drums.
-    const cuts = n === 0 ? [1.87, full] : n === 1 ? [0, passage.from, passage.to, full] : [0, 24.4]
+    const drum = p.northEnd[p.northEnd.length - 1]
+    const cuts =
+      n === 0
+        ? [Math.hypot(drum[0] - a[0], drum[1] - a[1]), full]
+        : n === 1
+          ? [0, passage.from, passage.to, full]
+          : [0, 24.4]
     cuts.slice(1).forEach((to, j) => {
       const from = cuts[j],
         base = n === 1 && j === 1 ? passage.high : undefined

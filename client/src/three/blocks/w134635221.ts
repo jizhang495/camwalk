@@ -342,7 +342,7 @@ export default {
   id: schoolId,
   name: 'Music Therapy Centre, Young Street',
   partOf: rangeId,
-  view: [1389.7, -311.6, 1395, -311.8, 3],
+  view: [1388, -307.2, 1395.4, -311, 3],
   mass: (k, b) => {
     onFront(k, b, 0, (s) => {
       walls(k, s)

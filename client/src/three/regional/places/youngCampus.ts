@@ -53,10 +53,25 @@ function light(k: Kit, [x, z]: Vec2, high: number) {
   )
 }
 
-/** Brick face on both sides of a wall that runs along X. */
-const brickSides = (k: Kit, size: number, low: number, top: number, deep: number, coat: typeof campusBrick) => {
-  for (const turn of [0, Math.PI])
-    k.at(0, 0, 0, turn, () => panel(k, -size / 2 - 0.005, size / 2 + 0.005, low, top, deep / 2, coat))
+/** Brick faces on both sides of a wall, in level pieces of three metres at most. */
+function brickSides(k: Kit, line: Vec2[], low: number, top: number, deep: number, coat: typeof campusBrick) {
+  for (let i = 1; i < line.length; i++) {
+    const [a, b] = [line[i - 1], line[i]],
+      long = Math.hypot(b[0] - a[0], b[1] - a[1]),
+      n = Math.max(1, Math.round(long / 3)),
+      yaw = Math.atan2(a[1] - b[1], b[0] - a[0])
+    for (let j = 0; j < n; j++) {
+      const t = (j + 0.5) / n,
+        [x, z] = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t],
+        half = long / n / 2 + 0.01
+      rigid(k, k.ground(x, z), () => {
+        for (const turn of [0, Math.PI])
+          k.at(x, 0, z, yaw + turn, () =>
+            panel(k, -half, half, low, top, deep / 2 + (j % 2) * 0.002, coat, (long * j) / n)
+          )
+      })
+    }
+  }
 }
 /** Flat ground, turned so that its face looks up. */
 const floor = (k: Kit, ring: Vec2[], up: number, finish: string) => {
@@ -75,13 +90,13 @@ const place: Place = {
       for (const ring of lawn) floor(k, ring, 0.03, 'grass:#78a556')
     })
     yield
+    brickSides(k, seat, -0.25, seatHigh - 0.06, 0.36, campusBrick)
     along(k, seat, 3, (size) => {
-      brickSides(k, size, -0.2, seatHigh - 0.08, 0.36, campusBrick)
       k.box(0, seatHigh - 0.04, 0, size + 0.01, 0.08, 0.42, 'stone:#d2ccbd')
     })
     yield
+    brickSides(k, railing, -0.25, 0.32, 0.22, campusBrick)
     along(k, railing, 2.4, (size, _, last) => {
-      brickSides(k, size, -0.2, 0.3, 0.22, campusBrick)
       k.box(0, 0.33, 0, size + 0.01, 0.06, 0.26, 'stone:#c9c3b4')
       for (const y of [0.48, 1.68]) k.box(0, y, 0, size, 0.035, 0.05, black)
       const n = Math.round(size / 0.115)
@@ -91,8 +106,8 @@ const place: Place = {
     yield
     for (const [at, high] of lights) light(k, at, high)
     yield
+    brickSides(k, gardenLine, -0.3, wallHigh - 0.04, 0.22, gault)
     along(k, gardenLine, 3, (size, i) => {
-      brickSides(k, size, -0.25, wallHigh - 0.06, 0.22, gault)
       k.box(0, wallHigh - 0.02, 0, size + 0.01, 0.08, 0.3, '#9c8c66')
       if (i % 2)
         for (const s of [-1, 1])
