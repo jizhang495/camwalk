@@ -278,11 +278,11 @@ const place: Place = {
       [54, 1.5, 2],
       [57, 1.2, 1.6],
     ]) {
-      const [x, z] = path.at(s, 1.75)
+      const [x, z] = path.at(s, 2)
       rigid(k, k.ground(x, z), () =>
         leafyShrub(
           k,
-          [x, 1.25, z],
+          [x, 1.75, z],
           wide,
           high,
           { core: 'foliage:#4c6a33', tints: leaf.laurel },

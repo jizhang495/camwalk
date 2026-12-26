@@ -1,3 +1,4 @@
+import { rng } from '../../art/pixel'
 import type { Feature, Vec2 } from '../../geo'
 import { opening, panel, type Opening, type Point } from '../blocks/botolphMasonry'
 import { foundationLevel } from '../foundations'
@@ -302,30 +303,37 @@ function wisteria(k: Kit, w: number, lift: number) {
       size: 0.42,
       cards: Math.round(34 * wide * high),
     })
-  racemes(k, w - 4.6, w, lift + 1.7, lift + 2.75, 46, (x, y) =>
+  racemes(k, [w - 4.6, w, lift + 1.7, lift + 2.75], 11, (x, y) =>
     y - lift < 1.9 && x < w - 2.4 ? undefined : 0.42 + 0.1 * Math.sin(x * 9)
   )
-  racemes(k, w - 1.9, w + 0.1, lift + 2.8, lift + 5, 30, (x, y) => 0.5 - 0.62 * (y - lift - 2.6))
+  racemes(k, [w - 1.5, w + 0.1, lift + 2.8, lift + 5], 11, (x, y) =>
+    y - lift > 3.2 && x < w - 1.05 ? undefined : 0.2 - 0.55 * (y - lift - 2.55)
+  )
 }
-/** Hanging lilac flowers of April, spread evenly over a rectangle and kept to where `out` gives a wall. */
+/** Hanging lilac flowers of April in loose bunches, kept to where `out` gives a wall. */
 function racemes(
   k: Kit,
-  l: number,
-  r: number,
-  low: number,
-  high: number,
-  n: number,
+  [l, r, low, high]: [l: number, r: number, low: number, high: number],
+  bunches: number,
   out: (x: number, y: number) => number | undefined
 ) {
-  const lilac = ['foliage:#a9a2cf', 'foliage:#b9b3d8', 'foliage:#928bbf', 'foliage:#c7c1dc']
-  for (let i = 0; i < n; i++) {
-    const x = l + (r - l) * ((0.31 + i * 0.61803) % 1),
-      y = low + (high - low) * ((0.17 + i * 0.75488) % 1),
-      z = out(x, y)
-    if (z === undefined) continue
-    const h = 0.26 + 0.05 * (i % 4)
-    k.cyl(x, y - h / 2, z, 0.085, 0.015, h, lilac[i % 4], 5)
-    k.cyl(x, y + 0.03, z, 0.04, 0.085, 0.06, lilac[(i + 1) % 4], 5)
+  const lilac = ['matte:#c9c2ea', 'matte:#b5acdf', 'matte:#d8d3f0', 'matte:#a79dd4'],
+    random = rng(Math.round(bunches * 7 + high * 10))
+  for (let i = 0; i < bunches; i++) {
+    const u = l + random(r - l),
+      v = low + random(high - low),
+      n = 4 + Math.floor(random(6))
+    for (let j = 0; j < n; j++) {
+      const x = u + (random() - 0.5) * 0.62,
+        y = v + (random() - 0.5) * 0.4,
+        z = out(x, y)
+      if (z === undefined) continue
+      const h = 0.17 + random(0.17),
+        wide = 0.042 + random(0.028),
+        tint = lilac[Math.floor(random(4))]
+      k.cyl(x, y - h / 2, z + random(0.1), wide, 0.012, h, tint, 5)
+      k.ball(x, y, z + 0.05, wide * 1.15, 0.06, wide * 1.15, tint)
+    }
   }
 }
 
@@ -364,7 +372,7 @@ function wisteriaEnd(k: Kit, lift: number) {
     leaf,
     { each: 4, size: 0.46, out: (_, y) => (y - lift > 5.75 ? -0.44 : 0.02) }
   )
-  racemes(k, -0.1, 4.7, lift + 0.95, lift + 7.2, 330, (x, y) => {
+  racemes(k, [-0.1, 4.7, lift + 0.95, lift + 7.2], 84, (x, y) => {
     const v = y - lift
     const [l, r] =
       v > 5 ? [1.75, 3.3] : [-0.1 + Math.max(0, v - 2.5) * 0.72, 4.75 - Math.max(0, v - 2.4) * 0.52]
