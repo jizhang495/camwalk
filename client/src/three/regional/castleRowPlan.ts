@@ -40,8 +40,9 @@ export const rear = (x: number) => -7.96 - (x + 0.27) * 0.0362
 export const portLevel = () => terrainHeight(...at(6.45, 0.6))
 
 /** The deck before the upper doors. The mapped path passes at the foot of the flight. */
-export const deck = { l: 2.7, r: 14.2, out: -9.45, level: 2.78, land: [7.5, 8.75] as Vec2, wide: 1.05, foot: 12.3 }
-export const deckPosts = [2.76, 4.6, 7.42, 9.9, 12.1, 14.14]
+export const deck = { l: 2.7, r: 14.2, out: -9.45, level: 2.78, land: [7.3, 9] as Vec2, wide: 1.25, foot: 12.5 }
+// None stands beside the head of the flight, where a route turns on to the deck.
+export const deckPosts = [2.76, 4.1, 6.62, 9.9, 12, 14.14]
 type High = [number, number, number]
 const lift = (x: number, z: number, y: number): High => {
   const [u, v] = at(x, z)
@@ -53,30 +54,19 @@ export const flatsFloors: Floor[] = (() => {
     under = { soffit: y - 0.3 },
     far = out - wide,
     ground = terrainHeight(...at(foot, out - wide / 2))
-  const middle = (x: number) => (rear(x) + out) / 2
-  // Outer edge first, then the right end, the middle and the left end.
-  const piece = (a: number, b: number, rails: number): Floor => ({
-    way: 'w1125751253',
-    corners: [lift(a, out, y), lift(b, out, y), lift(b, middle(b), y), lift(a, middle(a), y)],
-    rails,
-    ...under,
-  })
+  const way = 'w1125751253',
+    wall = (x: number) => lift(x, rear(x), y),
+    edge = (x: number) => lift(x, out, y)
+  // Each arm has its end first and is closed on both sides, so that a route can keep to its middle.
   return [
-    // Strip along the house, closed by its wall and at both ends.
-    {
-      way: 'w1125751253',
-      corners: [lift(r, rear(r), y), lift(l, rear(l), y), lift(l, middle(l), y), lift(r, middle(r), y)],
-      rails: 7,
-      ...under,
-    },
-    piece(l, land[0], 5),
-    piece(land[0], land[1], 0),
-    piece(land[1], r, 6),
+    { way, corners: [wall(l), edge(l), edge(land[0]), wall(land[0])], rails: 7, ...under },
+    { way, corners: [edge(r), wall(r), wall(land[1]), edge(land[1])], rails: 7, ...under },
+    { way, corners: [wall(land[1]), wall(land[0]), edge(land[0]), edge(land[1])], rails: 4, ...under },
     {
       way: 'w1125751252',
       corners: [lift(land[0], far, y), lift(land[1], far, y), lift(land[1], out, y), lift(land[0], out, y)],
+      // Closed below like the flight, so that nobody walks in under the treads.
       rails: 5,
-      ...under,
     },
     {
       way: 'w1125751252',
@@ -110,15 +100,15 @@ export const flatsBed = { l: 15, r: 18.7, out: 1.25, high: 0.5 }
 /** Shrubs between the deck and the path of the court: along the front, out from it, radius, height. */
 export const courtShrubs: [number, number, number, number][] = [
   [3.4, -10.25, 0.45, 1.5],
-  [13.5, -10.2, 0.42, 1.25],
-  [15.1, -9.7, 0.5, 1.6],
+  [16.9, -9.75, 0.42, 1.25],
+  [18.2, -9.7, 0.5, 1.6],
 ]
 const flatsEdges: Solid[] = [
   ...courtShrubs.map(([x, z, r, h], i) => solidPost('castle-row-shrub-' + i, at(x, z), r * 1.3, h)),
   solidQuad('castle-row-port', [at(-0.27, -7.96), at(0, 0), at(0.34, 0), at(0.1, -7.97)], 6),
   ...piers.flatMap(([l, r], i) => [
-    solidBox('castle-row-pier-a' + i, at, (l + r) / 2, -row.wall / 2, r - l, row.wall, 2.6),
-    solidBox('castle-row-pier-b' + i, at, (l + r) / 2, rear((l + r) / 2) + row.wall / 2, r - l, row.wall, 2.6),
+    solidBox('castle-row-pier-a' + i, at, (l + r) / 2, -row.wall / 2, r - l, row.wall, 2.2),
+    solidBox('castle-row-pier-b' + i, at, (l + r) / 2, rear((l + r) / 2) + row.wall / 2, r - l, row.wall, 2.2),
   ]),
   ...row.arches.flatMap(([l, r], i) =>
     i === row.way
@@ -126,7 +116,7 @@ const flatsEdges: Solid[] = [
       : [solidBox('castle-row-sill-' + i, at, (l + r) / 2, rear((l + r) / 2) + row.wall / 2, r - l, 0.24, row.sill)]
   ),
   ...portCars.map(({ x, z }, i) => solidBox('castle-row-car-' + i, at, x, z, 1.72, 4.1, 1.4)),
-  ...deckPosts.map((x, i) => solidPost('castle-row-post-' + i, at(x, deck.out + 0.06), 0.14, 2.6, yawOf(...flatsFront))),
+  ...deckPosts.map((x, i) => solidPost('castle-row-post-' + i, at(x, deck.out + 0.06), 0.14, 2.2, yawOf(...flatsFront))),
   solidBox('castle-row-bay', at, 13.98, 0.2, 1.4, 0.4, 2.2),
   solidBox('castle-row-bed', at, (flatsBed.l + flatsBed.r) / 2, flatsBed.out / 2, flatsBed.r - flatsBed.l, flatsBed.out, 1.1), // prettier-ignore
 ]

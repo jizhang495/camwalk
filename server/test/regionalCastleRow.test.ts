@@ -17,6 +17,7 @@ import no9 from '../../client/src/three/blocks/w192234624'
 import no15 from '../../client/src/three/blocks/w192234625'
 import no8 from '../../client/src/three/blocks/w192234626'
 import no18 from '../../client/src/three/blocks/w192248829'
+import { walkingRoute } from '../../client/src/geo/walkingRoute'
 import { Kit } from '../../client/src/three/kit'
 import { deck, flatsAt, flatsFloors, portCars, portLevel, pubAt, rear, row, tables } from '../../client/src/three/regional/castleRowPlan' // prettier-ignore
 import { crossesWall, streetClear } from '../../client/src/three/streetPlan'
@@ -72,6 +73,14 @@ test('the flight reaches the deck without a step', () => {
   const flight = flatsFloors[flatsFloors.length - 1]
   assert.ok(Math.abs(flight.corners[2][1] - top) < 1e-6 && Math.abs(flight.corners[3][1] - top) < 1e-6)
   assert.ok(flight.corners[0][1] < top - 2)
+})
+
+test('routes from the street reach the doors at both ends of the deck and pass below it', () => {
+  const ground = portLevel(),
+    up = ground + deck.level,
+    street: Vec2 = [-299, -915]
+  for (const x of [3.6, 11]) assert.ok(walkingRoute(street, flatsAt(x, -8.9), ground, up).length, 'door at ' + x)
+  assert.ok(walkingRoute(street, flatsAt(5.9, -11.1), ground, ground).length, 'court')
 })
 
 test('the tables of The Architect are solid and its door is free', () => {
