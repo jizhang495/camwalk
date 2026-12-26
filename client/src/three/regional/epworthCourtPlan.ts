@@ -1,4 +1,5 @@
 import type { Vec2 } from '../../geo'
+import { courtRail } from './kingStreetGround'
 import { bayRing, frameOf, solidLine, solidQuad, solidShrub, type Solid } from './solidSpans'
 
 // Epworth Court, King Street: flats of 1995 between the Wesley Methodist Church and the path
@@ -101,17 +102,10 @@ export const parkRail: Vec2[] = [
   [631.9, -346.6],
   [631.9, -347.4],
 ]
-export const streetRail: Vec2[] = [
-  [577.6, -371.4],
-  [584.6, -374.2],
-  [591.4, -377],
-  [600.6, -380.8],
-  [610, -384.7],
-  [619.2, -388.3],
-]
+export { courtRail as streetRail } from './kingStreetGround'
 /** End wall of the planted bed at the way into the car park. It climbs away from the street. */
 export const bedWall: Vec2[] = [
-  [619.2, -388.3],
+  courtRail[5],
   [618.2, -383.4],
 ]
 /** Edge of that bed towards the paving. */
@@ -123,21 +117,21 @@ export const bedEdge: Vec2[] = [
 /** Shrubs of the bed on King Street and of the strip beside the park: place and size. */
 export const bedShrubs: [Vec2, number][] = [
   [[617, -385.4], 2.1],
-  [[614.9, -384], 1.7],
-  [[615.4, -386], 1.3],
-  [[612.6, -384.2], 1.5],
-  [[610.4, -382.9], 1.2],
-  [[608, -382], 1.4],
-  [[605.6, -381.2], 1.1],
-  [[603.2, -380.1], 1.2],
+  [[614.9, -383.7], 1.7],
+  [[615.6, -384.9], 1.3],
+  [[612.6, -383.3], 1.5],
+  [[610.4, -382.5], 1.2],
+  [[608, -381.3], 1.4],
+  [[605.6, -380.6], 1.1],
+  [[603.4, -379.4], 1.2],
   [[616.6, -382.3], 1.2],
   [[613.4, -381.6], 1],
   [[616, -380.6], 0.8],
   [[611.2, -380.6], 0.85],
   [[609, -379.9], 0.8],
   [[605.3, -379.3], 0.8],
-  [[612.2, -385.1], 0.8],
-  [[606.6, -382.6], 0.8],
+  [[612.2, -383.7], 0.8],
+  [[606.8, -381.2], 0.8],
   [[614.6, -380.2], 0.75],
 ]
 export const parkShrubs: [Vec2, number][] = [
@@ -183,7 +177,7 @@ export const courtSolids: Solid[] = [
     0.6,
     1.2
   ),
-  ...solidLine('epworth-street-rail', streetRail, 0.3, 1.3),
+  ...solidLine('epworth-street-rail', courtRail, 0.3, 1.3),
   ...solidLine('epworth-bed-wall', bedWall, 0.3, 1.2),
   ...bedShrubs.flatMap(([p, size], i) => solidShrub('epworth-shrub-' + i, p, 1.2 * size, 0.95 * size)),
 ]

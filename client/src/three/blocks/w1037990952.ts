@@ -332,7 +332,7 @@ function upper(k: Kit, { w }: Face) {
   k.rod(x, 5.5, 0.04, x, 5.93, 0.55, 0.018, iron, 6)
   k.box(x, 5.27, 0.78, 0.05, 1.22, 0.98, jet)
   k.at(x, 0, 0.78, 0, () =>
-    sheetSign(k, [0, 5.27, 0.027], 0.94, 1.18, 420, picture, { yaws: [Math.PI / 2, -Math.PI / 2] })
+    sheetSign(k, [0, 5.27, 0.031], 0.94, 1.18, 420, picture, { yaws: [Math.PI / 2, -Math.PI / 2] })
   )
 }
 

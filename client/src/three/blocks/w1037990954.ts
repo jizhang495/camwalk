@@ -79,7 +79,8 @@ function front(k: Kit, f: Face) {
     0.12
   )
   k.box(0.78, 1.5, 0.1, 0.09, 0.36, 0.03, '#55524c')
-  gutter(k, w, 5.26)
+  // The boards stand a little off the painted wall.
+  k.at(0, 0, 0.008, 0, () => gutter(k, w, 5.26))
   pipe(k, w / 2 - 0.12, 0.05, 5.1)
   // The slope climbs 3.1 m in 3.5 m.
   dormer(k, [-3, 5.95, -0.62], 1.12, 0.78, 1.0, { hip: 0.5, cheek: joinery })

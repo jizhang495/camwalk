@@ -8,7 +8,7 @@ export const stone = 'portland:#e9e0ca',
   mould = 'portland:#aca391',
   slate = 'slate:#85868a',
   glass = 'leaded:#46525c',
-  oak = 'matte:#6a4a31',
+  oak = 'matte:#4d3a2c',
   dark = 'matte:#2c2622',
   timber = 'enamel:#4a2a20',
   pipe = '#aeb3b8'
@@ -309,7 +309,7 @@ export function doors(k: Kit, h: Head, z: number) {
       const x = h.x + s * (0.06 + (i + 0.5) * ((leaf - 0.1) / 3)),
         wide = (leaf - 0.1) / 3 - 0.07,
         top = h.spring - 0.12 + (i < 2 ? 0.16 * h.rise : -0.1)
-      plate(k, light(x, wide, h.sill + 0.22, top - wide * 0.7, top), [], z + 0.016, '#583b26')
+      plate(k, light(x, wide, h.sill + 0.22, top - wide * 0.7, top), [], z + 0.016, '#3f2f24')
     }
     k.box(h.x + s * leaf * 0.52, h.sill + 0.95, z + 0.03, leaf * 0.92, 0.14, 0.05, oak)
     for (const y of [0.45, h.spring - h.sill - 0.55])

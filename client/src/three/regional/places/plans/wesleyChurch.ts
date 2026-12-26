@@ -6,7 +6,7 @@ import type { PlacePlan } from '../../places'
 export default {
   trees: [
     [613.9, -382.8, 13, 5],
-    [607, -381.2, 12, 5],
+    [607.4, -380.3, 12, 5],
     [604.4, -339.4, 13, 5.5, 'Betula'],
   ],
 } satisfies PlacePlan

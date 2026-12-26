@@ -1287,6 +1287,31 @@ function grid() {
     false,
     'fitted'
   )
+  // Two gaps on King Street: Milton's Walk beside the Champion of the Thames, 1.3 m wide,
+  // and the path between Manor Place and the garden wall of No. 89, 1.5 m wide.
+  stroke(
+    [
+      [477.6, -362.2],
+      [479, -364.2],
+      [479.5, -366.4],
+      [480, -368.5],
+      [480.3, -370.8],
+    ],
+    1,
+    false,
+    'fitted'
+  )
+  stroke(
+    [
+      [507.4, -377.6],
+      [507.8, -380.5],
+      [508.4, -383.5],
+      [508.7, -385.4],
+    ],
+    1,
+    false,
+    'fitted'
+  )
   // The pavement between the fronts of Trafalgar Street and the parked cars, about
   // a metre wide. Seven front doors open on to it.
   stroke(

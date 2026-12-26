@@ -18,7 +18,7 @@ import { sheet, type Point } from './jesusWork'
 // parapets and the stairs. Depths and heights are from the public laser
 // survey: roof 10.3 m, parapets at 8.2, 5.7 and 3.2 m, with 1.4 m between their
 // fronts. The mapped outline is one unit: a flat, a stair, and another flat.
-export const manorBrick = 'stock:#f0dcbb',
+export const manorBrick = 'stock:#ead4b8',
   manorSlate = 'slate:#c3c8cc',
   manorCap = '#8c8d8a'
 const edge = 'stock:#c9b393',
