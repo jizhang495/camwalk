@@ -41,6 +41,8 @@ export const warehouse = {
   /** Old wall and gate of the garden on the left, as far as the corner house. */
   gardenLine: 1.4,
   gardenEnd: -18.7,
+  /** Middle of the bicycle against the front. */
+  bicycle: [2.5, 1.68] as Vec2,
 }
 
 /** Street range of School Court. The archway leads to the court behind. */
@@ -195,7 +197,14 @@ const rings: Ring[] = [],
       ...solidLine('sedgwick-73-gate', [at(right, warehouse.gate), at(6.4, warehouse.gate)], 0.1, 1.95),
       ...solidLine('sedgwick-73-garden', [at(-1.6, gardenLine), at(left, gardenLine)], 0.12, 1.95),
       ...solidLine('sedgwick-73-wall', [at(gardenEnd, gardenLine), at(-1.6, gardenLine)], 0.23, 1.75),
-      quad('sedgwick-73-bins', at, [left, 1.35], [0.85, front], 1.35)
+      quad('sedgwick-73-bins', at, [left, 1.35], [0.85, front], 1.35),
+      quad(
+        'sedgwick-73-bicycle',
+        at,
+        [warehouse.bicycle[0] - 0.87, warehouse.bicycle[0] + 0.87],
+        [warehouse.bicycle[1] - 0.22, front],
+        1.1
+      )
     )
   }
 }

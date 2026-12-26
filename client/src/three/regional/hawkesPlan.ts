@@ -10,6 +10,8 @@ export const hawkes = {
   /** The entrance stands this far behind the gable, between the wing and `entry`. */
   back: 3.6,
   entry: 6.15,
+  /** Grey cabinet before the panel beside the door: from the wing, width and depth. */
+  cabinet: { w: 0.82, deep: 0.5 },
   /** White wall in front of the yard. Its first half metre is lower. */
   wallEnd: 10.05,
   wallTop: 2.88,
@@ -21,12 +23,14 @@ export const hawkes = {
   box: { u: 6.45, v: [11.2, 13.4] as [number, number], top: 4.18 },
 }
 
-const { G, far, back, entry, wallEnd, end, flatBack, box } = hawkes
+const { G, far, back, entry, cabinet, wallEnd, end, flatBack, box } = hawkes
 /** Walls at ground level. The map closes the way to the door, so walkers use this line. */
 const walls: Vec2[] = [
   [0, 0],
   [G, 0],
-  [G, back],
+  [G, back - cabinet.deep],
+  [G + cabinet.w, back - cabinet.deep],
+  [G + cabinet.w, back],
   [entry, back],
   [entry, 0],
   [wallEnd, 0],

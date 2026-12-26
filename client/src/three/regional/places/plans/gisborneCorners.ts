@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
-import { guards, type Yard } from '../../yardPlan'
+import { solidShrub } from '../../solidSpans'
+import { guards, type Quad, type Yard } from '../../yardPlan'
 
 // Grounds of the single buildings on the south-east side of Gisborne Road: the end of the
 // road with the forecourt of Hawkes House, the corner garden of 66 Perne Avenue and the
@@ -162,6 +163,16 @@ export const cabinets: [at: Vec2, wide: number, tint: string][] = [
   [side(15.6, 5.64), 0.72, '#8e999c'],
   [side(16.5, 5.64), 0.6, '#3e5a48'],
 ]
+/** Clipped laurel before the brick panel of 66: its line, depth and height. */
+export const laurel = { line: [side(10.8, 9.4), side(16.6, 8.4)] as Vec2[], depth: 2, height: 1.75 }
+/** Looser shrubs further north. */
+export const shrubs: [at: Vec2, size: number, tint: string][] = [
+  [side(18, 7.3), 1.7, '#7c8450'],
+  [side(20, 7.2), 1.8, '#6c7d48'],
+  [side(22.2, 7.1), 1.5, '#5f7a45'],
+  [[2198, 1467.6], 1, '#6d8450'],
+  [[2192, 1467.2], 0.9, '#64804a'],
+]
 /** Square to Gisborne Road, looking at it. */
 export const facing = Math.atan2(-0.748, -0.6635)
 const { walls, solids } = guards(yard)
@@ -175,9 +186,14 @@ export default {
     [...hawkes(1.4, -23.4), 5.6, 3.8],
     [2129.6, 1508.4, 5.8, 3.6],
   ],
-  walls,
+  walls: [...walls, ['laurel', laurel.line, laurel.depth, laurel.height]],
   solids: [
     ...solids,
+    ...shrubs.flatMap(([at, size], i) =>
+      solidShrub('shrub-' + i, at, 1.2 * size, 0.95 * size).map(
+        ({ id, points, height }): NonNullable<PlacePlan['solids']>[number] => [id, points as Quad, height]
+      )
+    ),
     ...cabinets.map(([[x, z]], i): NonNullable<PlacePlan['solids']>[number] => [
       'cabinet-' + i,
       [

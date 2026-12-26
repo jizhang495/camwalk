@@ -56,6 +56,7 @@ test('Every front door can be reached from the road', () => {
     walk.slice(1).forEach((b, i) => assert.ok(!crossesWall(walk[i], b), name + ' lies behind a wall'))
   }
   const at = edgeMap(outline(hawkesHouse.id), 4)
-  for (let v = -0.3; v < hawkes.back - 0.5; v += 0.2)
+  // As far as the grey cabinet beside the door.
+  for (let v = -0.3; v < hawkes.back - hawkes.cabinet.deep - 0.4; v += 0.2)
     assert.ok(streetClear(...at(passage, v), 0.4), 'the passage is closed at ' + v.toFixed(1))
 })

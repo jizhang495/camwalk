@@ -121,7 +121,8 @@ export const hallSolids: Solid[] = [
     'quranic-car',
     (u, v) => {
       const [c, s] = [Math.cos(car.yaw), Math.sin(car.yaw)]
-      return at(car.u + u * c - v * s, car.v + u * s + v * c)
+      // The kit turns the car the other way round, because V runs away from the road.
+      return at(car.u + u * c + v * s, car.v - u * s + v * c)
     },
     0,
     0,

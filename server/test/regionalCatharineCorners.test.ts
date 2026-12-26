@@ -118,8 +118,8 @@ test('A walker reaches each front and meets walls where the buildings leave thei
     south = frontOf(corner69.id, corner69.edge)!,
     north = frontOf(former120.id, former120.edge)!
   const open = [
-    // The paved space under the first floor of 73, and its porch.
-    s73(3.6, 1.6),
+    // The paved space under the first floor of 73 between its bicycle and the porch, and that porch.
+    s73(3.7, 1.6),
     s73(4.6, 1.6),
     ...jubilee.homes.slice(0, 5).map((u) => onJubilee!(u + 0.95, -0.45)),
     ...Array.from({ length: cavendish.count }, (_, i) =>
@@ -134,6 +134,7 @@ test('A walker reaches each front and meets walls where the buildings leave thei
     s73(2, 6),
     s73(2, 19),
     s73(6, 1.9),
+    s73(...warehouse.bicycle),
     onJubilee!(1, 5),
     onJubilee!(25, 9),
     place(34, 4),

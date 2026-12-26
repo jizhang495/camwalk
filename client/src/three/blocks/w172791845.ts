@@ -2,6 +2,7 @@ import type { Vec2 } from '../../geo'
 import { coat, flat, panel, roof, slope, stack, type Look } from '../regional/defrevilleParts'
 import { face, frontDoor, onEdge, type Pane } from '../regional/gisborneParts'
 import { soldiers } from '../regional/modernParts'
+import { perneCorner } from '../regional/perneCornerPlan'
 import { downpipe } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
 
@@ -18,11 +19,8 @@ const cream = coat('render:#ddd8b8'),
   white = '#f1f0eb',
   black = '#26282a'
 const look: Look = { brick: cream, red: brick, stone: white, frame: white }
-const wide = 6.58,
-  deep = 7,
-  eaves = 5.05,
-  /** The addition: width, end and top. */
-  add = { u: 4, v: 9.75, top: 5.3 }
+const { wide, deep, add, low } = perneCorner
+const eaves = 5.05
 /** Height of the brick panel with its course of upright bricks, and its ends on both walls. */
 const panelTop = 2.62,
   onWest = 3.75,
@@ -118,7 +116,6 @@ export default {
       rim(add.u, (deep + n) / 2, 0.06, n - deep)
       rim(add.u / 2, n, add.u, 0.06)
       // Low part beside it.
-      const low = { u: 6.35, v: 8.5, top: 2.55 }
       face(k, [low.u, deep], [low.u, low.v], low.top, look)
       face(k, [low.u, low.v], [add.u, low.v], low.top, look, [
         { x: 1.1, w: 0.95, low: 0.08, top: 2.12, transom: 0.4 },

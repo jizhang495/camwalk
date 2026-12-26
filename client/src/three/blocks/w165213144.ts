@@ -446,8 +446,10 @@ function steepRoof(k: Kit, s: Site) {
               [c, ridge - 0.01],
               [c + half, low - 0.1],
             ]
-      barge(k, a, b, z - 0.035, 0.2, 0.07, stain)
-      barge(k, a, b, z - 0.2, 0.34, 0.3, '#33211f')
+      // The outer board covers the ends of the slates, and the dark one lies under them.
+      const moved = ([x, y]: Vec2, by: number): Vec2 => [x + t * by, y]
+      barge(k, moved(a, 0.012), moved(b, 0.012), z - 0.035, 0.2, 0.07, stain)
+      barge(k, moved(a, -0.02), moved(b, -0.02), z - 0.2, 0.34, 0.3, '#33211f')
     }
   }
   onEdge(k, [u[0], mid - half], [u[0], mid + half], (w) => {
@@ -685,23 +687,22 @@ function gardenEnd(k: Kit, s: Site) {
   const t = terrace,
     // The garden lies about a metre below the court.
     base = Math.min(-1.2, s.foot([t.u[1], t.v[0]], [t.u[1], t.v[1]])),
-    head = -5.6,
-    tail = -2.9,
+    { head, tail } = t,
     dark = '#4b423b'
   k.box(
     (t.u[0] + t.inner) / 2,
     t.deck - 0.1,
-    (t.v[0] + t.v[1]) / 2,
+    (t.v[0] + t.v[1]) / 2 - 0.01,
     t.inner - t.u[0],
     0.2,
-    t.v[1] - t.v[0],
+    t.v[1] - t.v[0] - 0.02,
     'flags:#a59c8e'
   )
   k.box(
-    (t.inner + t.u[1]) / 2,
+    (t.inner + t.u[1]) / 2 - 0.01,
     t.deck - 0.1,
     (t.v[0] + head) / 2,
-    t.u[1] - t.inner,
+    t.u[1] - t.inner - 0.02,
     0.2,
     head - t.v[0],
     'flags:#a59c8e'

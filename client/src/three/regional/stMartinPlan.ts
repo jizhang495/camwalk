@@ -36,6 +36,9 @@ export const terrace = {
   u: [53.9, 56.6] as Vec2,
   v: [-8.1, -0.9] as Vec2,
   inner: 55.35,
+  /** Top and foot of the stair along V. The ground beyond its foot is open. */
+  head: -5.6,
+  tail: -2.9,
   deck: -0.42,
   wall: -0.02,
 }
@@ -146,7 +149,8 @@ export const stMartinSolids: Solid[] = [
   box('lobby', { ...lobby, u: [lobby.u[0], 0.2] }),
   box('garage', garage),
   box('store', store),
-  box('terrace', { ...terrace, top: 1.3 }),
+  box('terrace', { u: [terrace.u[0], terrace.inner + 0.11], v: terrace.v, top: 1.3 }),
+  box('terrace-stair', { u: [terrace.inner, terrace.u[1]], v: [terrace.v[0], terrace.tail], top: 1.3 }),
   ...line(
     'ramp',
     [

@@ -352,8 +352,8 @@ function rear(k: Kit, s: Site) {
     const hole = { x: [0.7, 3.1] as Vec2, y: [3.1, 4.5] as Vec2 }
     gableFace(k, w, hole)
     k.box(1.9, 3.8, 0.03, 2.4, 1.4, 0.05, copper)
-    shuttered(k, 0.75, 1.75, 3.16, 4.44, 0.055)
-    shuttered(k, 2.05, 3.05, 3.16, 4.44, 0.055)
+    shuttered(k, 0.75, 1.75, 3.16, 4.44, 0.062)
+    shuttered(k, 2.05, 3.05, 3.16, 4.44, 0.062)
   })
   const flatEdge = (w: number) => k.box(w / 2, low + 0.02, 0.02, w + 0.06, 0.12, 0.14, metal)
   side(k, s, [right, -strip], [right, -link], { tops: low, bands: brickBands, phase: 7 }, flatEdge)
@@ -475,7 +475,7 @@ function forecourt(k: Kit, s: Site) {
       { seed: i, cards: 7 }
     )
   }
-  terrain(k, () => k.at(2.5, 0, -front + 0.32, Math.PI / 2, () => bicycle(k, '#33473a', false)))
+  terrain(k, () => k.at(plan.bicycle[0], 0, -plan.bicycle[1], Math.PI / 2, () => bicycle(k, '#33473a', false)))
 
   // Purple gate to the passage beside no. 75.
   const g = -plan.gate,

@@ -98,6 +98,7 @@ import { shopRings } from './cromwellShopsPlan'
 import { anLacRing } from './anLacPlan'
 import { vineryHomesRing } from './vineryPlan'
 import { hawkesRing } from './hawkesPlan'
+import { perneCornerRing } from './perneCornerPlan'
 import { zimbabweId, zimbabweRing } from './zimbabwePlan'
 import { linnettCeilings, sturtonRings } from './sturtonHallsPlan'
 import { matthewsVillaRings } from './matthewsVillaPlan'
@@ -340,6 +341,9 @@ for (const [id, walls] of leahRings) openRings.set(id, walls)
 // The door of Hawkes House lies at the end of an open passage inside its outline.
 const [, , , , north, south] = points('w172791751')
 if (north && south) openRings.set('w172791751', hawkesRing(north, south))
+// The addition of 66 Perne Avenue ends beyond its outline, and a corner beside it is open.
+const [right, , , left] = points('w172791845')
+if (left && right) openRings.set('w172791845', perneCornerRing(left, right))
 // The entrance gables of the Cambridge Union stand side by side, with steps and beds before them.
 openRings.set(unionId, unionRing)
 // The cut corner, the porches and the pavement of Ramanujan House lie inside its mapped outline.

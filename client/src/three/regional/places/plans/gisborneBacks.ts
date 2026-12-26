@@ -383,6 +383,18 @@ export default {
     [2318.4, 1341.4, 8, 5],
     [2319, 1350, 9.2, 6],
   ],
-  walls,
+  // The leaves reach round the end of the shrubs behind 35 Gisborne Road, beside its garden path.
+  walls: [
+    ...walls,
+    [
+      'leaves-end',
+      [
+        [2237.9, 1438.4],
+        [2238.6, 1438.6],
+      ],
+      1.5,
+      2.3,
+    ],
+  ],
   solids,
 } satisfies PlacePlan

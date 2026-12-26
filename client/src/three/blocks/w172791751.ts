@@ -36,7 +36,7 @@ const white = coat('render:#eceae6'),
   capping = '#8d8472',
   foot = '#26282a'
 const look: Look = { brick: white, red: white, stone: '#d9d6cd', frame: grey }
-const { G, far, low, high, back, entry, wallEnd, wallTop, step, flatTop, end } = h
+const { G, far, low, high, back, entry, cabinet, wallEnd, wallTop, step, flatTop, end } = h
 
 /** Black gap between the render and the ground. */
 const base = (k: Kit, w: number) => k.box(w / 2, -0.05, 0.008, w, 0.28, 0.03, foot)
@@ -182,7 +182,7 @@ function entrance(k: Kit) {
     k.at(0.9, 0, -0.03, 0, () => planks(k, [0, w - 0.94], [0.03, 2.3], 0.03, grey, { pitch: 0.16, dark: 0.7 }))
     k.box(0.98, 1.05, 0.03, 0.04, 0.16, 0.05, 'metal:#a9aaa6')
     // Grey cabinet with a sloping lid in front of the panel.
-    k.box(0.42, 0.62, 0.26, 0.8, 1.2, 0.46, dim(grey, 0.97))
+    k.box(0.42, 0.62, 0.26, cabinet.w - 0.02, 1.2, cabinet.deep - 0.04, dim(grey, 0.97))
     k.box(0.42, 0.6, 0.495, 0.66, 1, 0.012, dim(grey, 1.05))
     k.box(0.42, 1.26, 0.27, 0.88, 0.05, 0.55, '#95968f', 0.13)
     // Yard side of the low wing.

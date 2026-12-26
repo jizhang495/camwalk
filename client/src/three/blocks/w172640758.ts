@@ -225,7 +225,8 @@ function shed(k: Kit, s: Site) {
   const doors = [0.5, 3.35].map((from) => flushDoor(from, from + 2.4, 2.35, '#d4d3cb'))
   p.forEach((a, i) => {
     const b = p[(i + 1) % 4]
-    side(k, s, a, b, { tops: h - 0.05, paint: brick, phase: i * 2, items: i === 3 ? doors : [] })
+    // The board at the edge of the roof stands in the plane of the wall.
+    side(k, s, a, b, { tops: h - 0.18, paint: brick, phase: i * 2, items: i === 3 ? doors : [] })
     edging(k, a, b, h, { high: 0.18, tint: '#e0ded6', metal: '#6d7070' })
   })
   onEdge(k, p[3], p[0], () => {

@@ -5,7 +5,19 @@ import { bushes } from '../margaretPlants'
 import type { Place } from '../placePainters'
 import { along, pave, shrub } from '../placeParts'
 import { paintYard, stand } from '../yardParts'
-import { cabinets, facing, gravel, hawkes, head, kerb, lawn, side, yard } from './plans/gisborneCorners'
+import {
+  cabinets,
+  facing,
+  gravel,
+  hawkes,
+  head,
+  kerb,
+  laurel,
+  lawn,
+  shrubs,
+  side,
+  yard,
+} from './plans/gisborneCorners'
 
 // Forecourt of Hawkes House, garden of 66 Perne Avenue and drive of 35 Gisborne Road.
 // https://www.cambridge2000.com/cambridge2000/html/2012/P80657505e.html (6 August 2012) and
@@ -33,18 +45,11 @@ function forecourt(k: Kit) {
 
 function corner(k: Kit) {
   // Clipped laurel in front of the brick panel, then the looser shrubs further north.
-  bushes(k, [side(10.8, 9.4), side(16.6, 8.4)], 2, 1.75, {
+  bushes(k, laurel.line, laurel.depth, laurel.height, {
     core: ['#48692f'],
     tints: ['#5f8a3e', '#527c35', '#6d984a'],
   })
-  for (const [at, size, tint] of [
-    [side(18, 7.3), 1.7, '#7c8450'],
-    [side(20, 7.2), 1.8, '#6c7d48'],
-    [side(22.2, 7.1), 1.5, '#5f7a45'],
-    [[2198, 1467.6], 1, '#6d8450'],
-    [[2192, 1467.2], 0.9, '#64804a'],
-  ] as [Vec2, number, string][])
-    shrub(k, ...at, size, tint)
+  for (const [at, size, tint] of shrubs) shrub(k, ...at, size, tint)
   // Blank name plate: its letters cannot be read in the photograph.
   stand(k, side(13.2, 5.72), facing, () => {
     for (const s of [-1, 1]) k.box(s * 0.42, 0.42, 0, 0.06, 0.9, 0.05, '#24272a')
