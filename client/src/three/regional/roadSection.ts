@@ -1,6 +1,7 @@
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import { gateAxis, length, roadWidth } from '../roadPlan'
+import { pathJoints } from './pathJoints'
 import { unraised } from './places'
 import { residentialKerbs, type KerbFit } from './residentialKerbs'
 import { studies } from './streetStudies'
@@ -55,6 +56,7 @@ function joint(points: Vec2[], i: number, profile?: Profile): Vec2 {
 const southWalk = region.roads.find((f) => f.id === 'w1421108253')!
 const northWalk = region.roads.find((f) => f.id === 'w48650737')!
 const walkJoint = joint([southWalk.points.at(-2)!, northWalk.points[0], northWalk.points[1]], 1)
+const pathEnds = pathJoints(region.roads, joint)
 export const riversideWalk = (f: Feature) => f.id === southWalk.id || f.id === northWalk.id
 
 // The walking surface over this reach is the uncut terrain. Place timber
@@ -94,8 +96,9 @@ export function roadSection(f: Feature, index: number, rail = false) {
     a = gate ? gateAxis[0] : points[index],
     b = points[index + 1]
   const profile = profiles.get(f)
-  const n = gate ? joint([gateAxis[1], a, b], 1) : joint(points, index, profile),
-    m = joint(points, index + 1, profile)
+  const path = rail || profile ? undefined : pathEnds.get(f)
+  const n = gate ? joint([gateAxis[1], a, b], 1) : (index === 0 && path?.start) || joint(points, index, profile)
+  const m = (index + 2 === points.length && path?.end) || joint(points, index + 1, profile)
   const d = length(points[index], b)
   const half = rail ? 1.83 : roadWidth(f) / 2
   const exit = exits[f.id]

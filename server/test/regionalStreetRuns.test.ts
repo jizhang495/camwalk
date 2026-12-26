@@ -13,7 +13,9 @@ import { raisedFootway } from '../../client/src/three/regional/footways'
 import { along, blockPlans } from '../../client/src/three/regional/homeBlockPlan'
 import { paintBlockPlan, roofPieces } from '../../client/src/three/regional/homeBlockPaint'
 import { homePlans, toLocal, toWorld } from '../../client/src/three/regional/homePlan'
+import { pathBends, pathExits } from '../../client/src/three/regional/pathJoints'
 import { placeHomes } from '../../client/src/three/regional/places'
+import lawrenceWeaver from '../../client/src/three/regional/places/lawrenceWeaver'
 import { residentialKerbs } from '../../client/src/three/regional/residentialKerbs'
 import { footWidth, profiles, roadSection } from '../../client/src/three/regional/roadSection'
 import { studies } from '../../client/src/three/regional/streetStudies'
@@ -229,6 +231,80 @@ test('The fitted kerbs leave room for a car and keep the inside of each bend fro
   }
 })
 
+test('Paired paths meet on both edges and leave the far side of each exit unchanged', () => {
+  const owned = new Set(coverage.filter((e) => e.kind === 'roads').map((e) => e.feature.id))
+  const ways = new Map(region.roads.map((r) => [r.id, r]))
+  const nodes = new Map<string, number>()
+  for (const f of ways.values()) for (const p of f.points) nodes.set(String(p), (nodes.get(String(p)) ?? 0) + 1)
+
+  const checked = new Set<string>()
+  for (const pair of [...pathBends, ...pathExits]) {
+    const [id, next] = pair
+    const exit = pathExits.includes(pair)
+    assert.ok(owned.has(id) && (exit || owned.has(next)), id)
+    const a = ways.get(id)!,
+      b = ways.get(next)!
+    const ends = [b.points[0], b.points.at(-1)!]
+    // The paths near Akeman Street share two nodes. The fork at the
+    // west end must still have the original square ends.
+    const joins = [a.points[0], a.points.at(-1)!].filter(
+      (p) => nodes.get(String(p)) === 2 && ends.some((q) => distance(p, q) < 0.001)
+    )
+    assert.equal(joins.length, 1, id)
+    const p = joins[0]
+    assert.ok(!checked.has(String(p)), id)
+    checked.add(String(p))
+    function cross(f: typeof a) {
+      const first = distance(f.points[0], p) < 0.001
+      const i = first ? 0 : f.points.length - 2
+      const { point, half } = roadSection(f, i)
+      const at = (t: number, side: number): Vec2 => {
+        const [x, , z] = point(t, side * half, 0)
+        return [x, z]
+      }
+      assertPanel([at(0, -1), at(1, -1), at(1, 1), at(0, 1)], 1, f.id)
+      // Compare one metre either side of the axis. A drive and a
+      // narrower footway must end on the same line at different widths.
+      const u = (first ? 1 : -1) / half
+      return [at(first ? 0 : 1, -u), at(first ? 0 : 1, u)]
+    }
+    const [left, right] = cross(a),
+      [r, l] = cross(b)
+    assert.ok(distance(left, l) < 0.001 && distance(right, r) < 0.001, id)
+    if (exit) {
+      const q = distance(p, b.points[0]) < 0.001 ? b.points[1] : b.points.at(-2)!
+      const along = (l[0] - r[0]) * (q[0] - p[0]) + (l[1] - r[1]) * (q[1] - p[1])
+      assert.ok(Math.abs(along) < 0.001, next)
+    }
+  }
+})
+
+test('Both cycle lanes and their white lines meet across the ends of Lawrence Weaver Road', () => {
+  // The two southern ways point away from their shared vertex. At the other
+  // end Randal Way interrupts the pavement mitre but the lanes run through.
+  function edges(id: string, last = false) {
+    const f = region.roads.find((r) => r.id === id)!
+    const i = last ? f.points.length - 2 : 0
+    const junction = f.points[last ? i + 1 : i]
+    const k = new Kit()
+    const points = new Set<string>()
+    k.tri = (a, b, c, material) => {
+      if (!/^(asphalt|marking):/.test(material)) return
+      for (const [x, y, z] of [a, b, c]) {
+        const d = distance([x, z], junction)
+        // Both edges of each separator and the outside of each red lane,
+        // inside the stone kerbs and clear of the centre dashes.
+        if (d > 2.8 && d < 4.45) points.add([x, y, z].map((v) => Math.round(v * 1000)).join(','))
+      }
+    }
+    lawrenceWeaver.ribbon(k, f, i, roadSection(f, i))
+    assert.equal(points.size, 6, id)
+    return points
+  }
+  assert.deepEqual(edges('w155192041'), edges('w656658121'))
+  assert.deepEqual(edges('w656658121', true), edges('w999743746'))
+})
+
 test('Marshall Road bends around the gable and regains its line after the garage approach', () => {
   const way = region.roads.find((r) => r.id === 'w4235902')!
   const [a, b] = way.points
@@ -279,6 +355,7 @@ test('Both raised walks follow the carriageway through tapers between survey poi
     ['w161848544', 0, 181, 273], // Kingfisher Way, before and after the service hut
     ['w161848544', 1, 0, 18], // Return to full width past the corner
     ['w4076089', 0, 13, 86], // Halifax Road, Huntingdon Road to the first long row
+    ['w999743746', 0, 17.25, 22], // Galton Road, beyond the drive into the flats
   ]
   for (const [id, i, from, to] of stretches) {
     const way = region.roads.find((r) => r.id === id)!
