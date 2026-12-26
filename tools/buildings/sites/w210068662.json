@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Crofters",
+      "address": "Refreshment kiosk, Lammas Land, Cambridge CB3 9PA",
+      "source": "https://camvalleyforum.uk/wp-content/uploads/2023/11/21486-CAMBRIDGE-redacted-final-bathing_water_application.pdf#page=21",
+      "windows": "The Cam Valley Forum application of 2023 shows the pool on the left of the dark boarded kiosk, the green pool board, the right-hand serving hatch and a peaked white canopy. The March 2021 local account lists drinks, ice creams and pastries. https://stmarksnewnham.org/wp-content/uploads/2021/03/2021-03-seek.pdf#page=6"
+    }
+  ],
+  "issues": [
+    "Crofters is named in the Food Standards Agency inspection of 6 June 2024 and Cambridge City Council’s walks listing reviewed 14 April 2026. https://ratings.food.gov.uk/business/1691700/crofters-cambridge https://www.cambridge.gov.uk/wellbeing-walks",
+    "The pool and Driftway paths suggest a west front on OSM way 210068662. The Environment Agency 2022 last-return surface shows a low pitched roof nearby, slightly offset from the footprint. The ridge height of 3.47 m, gable ends, staff door, ventilation and counter fittings are estimates. The signs and canopy use simplified lettering and colours. The temporary canopy is shortened to clear the path. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178"
+  ]
+}
