@@ -14,6 +14,7 @@ import {
   roundHead,
   shaft,
 } from './jesusLaneHouses'
+import { pavement } from './jesusLaneEast'
 import { broadSteps, buff, datum, sweptRail } from './jesusLaneEastParts'
 import { along, frontLine, pair, pairArea, pairSteps, rearLine, westLine } from './jesusLaneEastPlan'
 import {
@@ -44,8 +45,8 @@ import {
 // https://www.geograph.org.uk/photo/8221963 (26 December 2025, the gable from the west)
 // https://www.geograph.org.uk/photo/3828240 (26 October 2013, the front)
 // The backs are not photographed, so their openings are an estimate.
-const brick = 'stock:#c9c4b0',
-  gauged = 'stock:#d9d2bd',
+const brick = 'stock:#bcc4bd',
+  gauged = 'stock:#d8dcd0',
   blue = 'enamel:#22409b',
   sills = '#e4ded0'
 const roof: Roof = { eave: 9.24, ridge: 11.35, at: 4.72, back: 9.44, rear: 9.24 }
@@ -98,6 +99,7 @@ export function listedHouse(k: Kit, site: Feature) {
   garden(k, site)
   const { at } = line
   lay(k, [at(0, -0.05), at(w, -0.05), at(w, pairArea + 0.1), at(0, pairArea + 0.1)], gravel)
+  pavement(k, place, pairArea + 0.08)
   return true
 }
 
@@ -143,7 +145,7 @@ function approach(k: Kit, f: Face, X: (t: number) => number, inner: number, n: n
   const x = X(half) - inner * 0.06
   sweptRail(k, x, under, landing, f.ground(x, reach), reach)
   if (n === 62) sweptRail(k, X(0.03), under, landing, f.ground(X(0), reach), reach)
-  const kerb = { high: 0.2, tint: 'stone:#8c8f80' }
+  const kerb = { high: 0.2, tint: 'portland:#8b8d80' }
   const [a, b] = [X(half + 0.03), X(f.w)].sort((p, q) => p - q)
   railing(k, f, [a, pairArea], [b, pairArea], 'hoops', kerb)
   if (n === 62) railing(k, f, [f.w - 0.06, pairArea - 0.05], [f.w - 0.06, 0.1], 'hoops', kerb)
@@ -220,7 +222,7 @@ function garden(k: Kit, site: Feature) {
       hole(X(1.3), 0.86, 6.1, 7.5, 0.1),
     ]
     const exit = hole(X(1.3), 0.92, g + 0.05, g + 2.1, 0.12)
-    wall(k, 0, f.w, f.base, roof.rear, 'stock:#d2cbb1', [...panes, exit], true)
+    wall(k, 0, f.w, f.base, roof.rear, 'stock:#c2c4b2', [...panes, exit], true)
     for (const o of panes) {
       plainSash(k, o.x, (o.sill + o.head) / 2, -0.09, o.w, o.head - o.sill)
       k.box(o.x, o.sill - 0.05, 0.02, o.w + 0.14, 0.1, 0.16, stone)

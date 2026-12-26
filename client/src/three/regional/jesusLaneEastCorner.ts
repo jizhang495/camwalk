@@ -2,7 +2,7 @@ import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { streetPlate } from './emmanuelRoadParts'
 import { pots, shaft } from './jesusLaneHouses'
-import { bricks, rearBrick, stoneBay } from './jesusLaneEast'
+import { bricks, pavement, rearBrick, stoneBay } from './jesusLaneEast'
 import {
   black,
   cantedBay,
@@ -28,6 +28,7 @@ import {
   doorStep,
   foldBay,
   foldWall,
+  forecourt,
   frontLine,
   lineOf,
   nookWall,
@@ -40,6 +41,7 @@ import {
 import {
   downpipe,
   face,
+  flags,
   gravel,
   gutter,
   hole,
@@ -67,6 +69,8 @@ import { slope } from './wesleyCourt'
 // east side of the range on King Street is seen in part only. Its hipped roof
 // and the light in its second bay are an estimate.
 const tint = bricks[0]
+/** The same brick on the sides that stand in the sun. */
+const sunny = 'stock:#c0c4b8'
 const p = cornerPlan
 const wallBetween = (a: Vec2, b: Vec2): Line => lineOf(spot(...a), spot(...b))
 
@@ -84,6 +88,7 @@ const brickBay: BayLook = {
   plinth: 1.88,
   light: 0.84,
   single: true,
+  tar: 1.02,
   lintels: chalk,
 }
 const west = 2.68,
@@ -132,8 +137,8 @@ export function cornerHouse(k: Kit, site: Feature) {
     streetPlate(k, 0.52, 4.42, 0.84, 'Jesus Lane')
     dentils(k, 0, w, main.eave, tint)
     gutter(k, 0, w, main.eave)
-    railing(k, f, [0.12, area], [w, area], 'hoops', { high: 0.12, tint: 'stone:#8f9086' })
-    railing(k, f, [0.12, 0.08], [0.12, area - 0.04], 'hoops', { high: 0.12, tint: 'stone:#8f9086' })
+    railing(k, f, [0.12, area], [w, area], 'hoops', { high: 0.12, tint: 'portland:#94938a' })
+    railing(k, f, [0.12, 0.08], [0.12, area - 0.04], 'hoops', { high: 0.12, tint: 'portland:#94938a' })
 
     // The main roof with its verge over the splay, then the ranges behind it.
     const at = ([s, v]: Vec2): Vec2 => [s, v]
@@ -251,8 +256,8 @@ export function cornerHouse(k: Kit, site: Feature) {
         [l, r] = a[0] < b[0] ? [a, b] : [b, a]
       k.at((l[0] + r[0]) / 2, 0, (l[1] + r[1]) / 2, Math.atan2(l[1] - r[1], r[0] - l[0]), () => {
         const run = Math.hypot(r[0] - l[0], r[1] - l[1])
-        k.box(0, (top + low) / 2 - 0.01, -0.1, run, top - low - 0.02, 0.2, 'stone:#8f8e83')
-        k.box(0, top - 0.05, -0.08, run + 0.02, 0.09, 0.22, 'stone:#a3a196')
+        k.box(0, (top + low) / 2 - 0.01, -0.1, run, top - low - 0.02, 0.2, 'portland:#96948a')
+        k.box(0, top - 0.05, -0.08, run + 0.02, 0.09, 0.22, 'portland:#a8a599')
       })
     })
   })
@@ -267,15 +272,15 @@ export function cornerHouse(k: Kit, site: Feature) {
   })
   on(foldWall, (f) => {
     wall(k, 0, f.w, f.base, 1.1, tar, [], true)
-    wall(k, 0, f.w, 1.1, wingEave, tint)
-    cantedBay(k, f, foldBay.at, brickBay)
+    wall(k, 0, f.w, 1.1, wingEave, sunny)
+    cantedBay(k, f, foldBay.at, { ...brickBay, stone: sunny, base: sunny })
     gutter(k, 0, f.w + 0.06, wingEave)
   })
   const kingTar = 1.26
   on(wallBetween(p.bend, p.fold), (f) => {
     wall(k, 0, f.w, f.base, kingTar, tar, [], true)
-    wall(k, 0, f.w, kingTar, 10.7, tint)
-    slant(k, 0, f.w, 10.7, 10.7, kingLean.eave, heightOn(kingLean, p.fold))
+    wall(k, 0, f.w, kingTar, 10.7, sunny)
+    slant(k, 0, f.w, 10.7, 10.7, kingLean.eave, heightOn(kingLean, p.fold), sunny)
     verge(k, f.w, kingLean.eave, heightOn(kingLean, p.fold))
     // Small blue plate beside the bay. Its text is too small to read in the photographs.
     k.box(f.w * 0.5, 1.75, 0.012, 0.19, 0.22, 0.02, 'enamel:#2f7fb5')
@@ -283,9 +288,9 @@ export function cornerHouse(k: Kit, site: Feature) {
   on(wallBetween(p.south, p.bend), (f) => {
     const blind = hole(1.28, 0.92, 1.86, 3.97, 0.11)
     wall(k, 0, f.w, f.base, kingTar, tar, [], true)
-    wall(k, 0, f.w, kingTar, kingLean.eave - 0.03, tint, [blind])
-    k.at(0, 0, -0.11, 0, () => wall(k, blind.x - 0.46, blind.x + 0.46, blind.sill, blind.head, tint))
-    lintel(k, blind, 'stone:#c08a4a', { w: 1.26 })
+    wall(k, 0, f.w, kingTar, kingLean.eave - 0.03, sunny, [blind])
+    k.at(0, 0, -0.11, 0, () => wall(k, blind.x - 0.46, blind.x + 0.46, blind.sill, blind.head, 'stock:#d3cdb6'))
+    lintel(k, blind, 'portland:#bd9058', { w: 1.26 })
     k.box(blind.x, blind.sill - 0.06, 0.03, 1.12, 0.12, 0.2, sillStone)
     streetPlate(k, 0.48, 4.34, 0.82, 'King Street')
     downpipe(k, 0.05, f.ground(0.1, 0.1) - 0.05, kingLean.eave - 0.3)
@@ -296,7 +301,7 @@ export function cornerHouse(k: Kit, site: Feature) {
   // The end towards King Street with its chimney breast.
   const end = lineOf(southWest, spot(...p.south))
   on(end, (f) => {
-    wall(k, 0, f.w, f.base, 10.7, tint, [], true)
+    wall(k, 0, f.w, f.base, 10.7, sunny, [], true)
     flat(
       k,
       [
@@ -307,13 +312,13 @@ export function cornerHouse(k: Kit, site: Feature) {
         [0, 12.62],
       ],
       0,
-      tint
+      sunny
     )
     const x = 1.56,
       wide = 1.3
-    k.box(x, (f.base + 13.1) / 2, 0.08, wide, 13.1 - f.base, 0.28, tint)
+    k.box(x, (f.base + 13.1) / 2, 0.08, wide, 13.1 - f.base, 0.28, sunny)
     k.at(x, 0, 0, 0, () => {
-      shaft(k, 0, -0.16, wide - 0.06, 0.72, 12, 14.55, tint)
+      shaft(k, 0, -0.16, wide - 0.06, 0.72, 12, 14.55, sunny)
       k.box(0, 14.58, -0.16, wide - 0.1, 0.06, 0.66, '#8d877b')
       pots(
         k,
@@ -329,8 +334,8 @@ export function cornerHouse(k: Kit, site: Feature) {
   on(side, (f) => {
     const low = 10.4,
       join = f.w - 2.62
-    wall(k, 0, join, low, 12.6, tint)
-    wall(k, join, f.w, f.base, 12.6, tint, [], true)
+    wall(k, 0, join, low, 12.6, sunny)
+    wall(k, join, f.w, f.base, 12.6, sunny, [], true)
     k.box(f.w / 2, 12.52, 0.1, f.w, 0.12, 0.14, black)
     downpipe(k, join + 0.12, 3.4, 12.3)
   })
@@ -339,7 +344,7 @@ export function cornerHouse(k: Kit, site: Feature) {
   // The strip of back wall between No. 71 and that range.
   on(lineOf(spot(4.92, -9.4), spot(west, -9.4)), (f) => {
     const small = hole(1.42, 0.66, 8.25, 9, 0.1)
-    wall(k, 0, f.w, 3.4, 10.75, rearBrick, [small])
+    wall(k, 0, f.w, 1.5, 10.75, rearBrick, [small])
     sash(k, small, 1)
     dentils(k, 0, f.w, main.eave, rearBrick)
     gutter(k, 0, f.w, main.eave)
@@ -350,11 +355,13 @@ export function cornerHouse(k: Kit, site: Feature) {
   })
   const { at } = line
   lay(k, [at(0.1, -0.05), at(w, -0.05), at(w, area + 0.1), at(0.1, area + 0.1)], gravel)
+  pavement(k, 0, area + 0.08)
+  for (const piece of forecourt) lay(k, piece, flags)
   return true
 }
 
 /** Brick between two lines, given by their heights at the left and the right end. */
-const slant = (k: Kit, l: number, r: number, a: number, b: number, c: number, d: number) =>
+const slant = (k: Kit, l: number, r: number, a: number, b: number, c: number, d: number, finish = tint) =>
   flat(
     k,
     [
@@ -364,7 +371,7 @@ const slant = (k: Kit, l: number, r: number, a: number, b: number, c: number, d:
       [l, c],
     ],
     0,
-    tint
+    finish
   )
 /** Dark edge under the slates of a verge. */
 const verge = (k: Kit, w: number, left: number, right: number) =>
@@ -388,5 +395,5 @@ function basement(k: Kit, w: number) {
 function slab(k: Kit, a: Vec2, b: Vec2, c: Vec2, finish: string) {
   const turn = (b[1] - a[1]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[1] - a[1])
   const [q, r] = turn < 0 ? [c, b] : [b, c]
-  k.tri([a[0], 0, a[1]], [q[0], 0, q[1]], [r[0], 0, r[1]], 'stone:' + finish)
+  k.tri([a[0], 0, a[1]], [q[0], 0, q[1]], [r[0], 0, r[1]], 'portland:' + finish)
 }

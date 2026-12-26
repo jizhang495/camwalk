@@ -112,7 +112,6 @@ test('The row, the listed pair and the workshop are closed from outside and abov
       for (let z = Math.min(...zs); z < Math.max(...zs); z += 0.79) {
         if (!occupies(x, z, f) || p.some((a, i) => nearest(x, z, a, p[(i + 1) % p.length]) < 0.09)) continue
         const hit = look(new Vector3(x, 30, z), down)
-        if (process.env.LIST && !(hit?.shown && hit.at.y > least)) { console.log('OPEN', model.name, x.toFixed(1), z.toFixed(1), hit); continue }
         assert.ok(
           hit?.shown && hit.at.y > least,
           `${model.name} is open above ${x.toFixed(1)}, ${z.toFixed(1)}`
@@ -133,7 +132,6 @@ test('The row, the listed pair and the workshop are closed from outside and abov
           const over = look(new Vector3(from.x, 30, from.z), down)
           if (over && over.at.y > y) continue
           const hit = look(from, out.clone().negate())
-          if (process.env.LIST && !(!hit || hit.shown)) { console.log('BACK', model.name, i, s, y, hit.at.toArray().map((q) => q.toFixed(2)).join(' ')); continue }
           assert.ok(!hit || hit.shown, `${model.name} shows the back of a wall at edge ${i}, ${s}, ${y} m`)
         }
     })
@@ -164,7 +162,7 @@ test('Steps, areas, bays and rear wings are solid where they are drawn, and the 
   solid(sideWall.at(sideBay.at, sideBay.out - 0.05), 'bay beside the splay')
   solid(foldWall.at(foldBay.at, foldBay.out - 0.05), 'bay towards King Street')
   open(nookWall.at(nookWall.w - doorStep[3][0], doorStep[3][1] + 0.6), 'before the door of No. 72')
-  open(sideWall.at(sideBay.at, sideBay.out + 0.45), 'pavement beside the bay')
+  open(sideWall.at(sideBay.at + 1.1, sideBay.out + 0.45), 'pavement beside the bay')
   // The map draws no wall between the splay and the angle. The drawn one is solid.
   solid(nookWall.at(0.3, 0.05), 'range beside the door')
   for (const { id, view } of models) open([view[0], view[1]], `camera of ${id}`)

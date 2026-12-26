@@ -22,12 +22,24 @@ import {
   type BayLook,
   type Cross,
 } from './jesusLaneEastParts'
-import { along, area, bay, frontLine, houses, rearLine, steps, westLine, wings } from './jesusLaneEastPlan'
+import {
+  along,
+  area,
+  bay,
+  frontLine,
+  houses,
+  paving,
+  rearLine,
+  steps,
+  westLine,
+  wings,
+} from './jesusLaneEastPlan'
 import {
   downpipe,
   face,
   gravel,
   gutter,
+  flags,
   hole,
   lay,
   railing,
@@ -54,10 +66,10 @@ import { slope } from './wesleyCourt'
 // Positions come from these views fitted together to the mapped party lines,
 // ridges and stacks from the Environment Agency surface of 2022. The lower
 // storeys of the backs are not photographed, so their openings are an estimate.
-export const bricks = ['stock:#d6d5c6', 'stock:#dddccd', 'stock:#cfcec0']
+export const bricks = ['stock:#cbd6d2', 'stock:#d4dedb', 'stock:#c2cdc9']
 /** Cleaned courses above the white plinth. */
 const cleaned = 'stock:#efe9cf'
-export const rearBrick = 'stock:#d2cbb1'
+export const rearBrick = 'stock:#c6c8b6'
 export const plinth = 1.87
 const frontGable: Cross = { half: 3.85, apex: roof.ridge }
 const rearGables: Record<'high' | 'low', Cross> = {
@@ -89,7 +101,7 @@ export function eastHouse(k: Kit, site: Feature) {
     X = along(door, w),
     inner = door === 'left' ? 1 : -1
   // No. 68 was white in 2000 and has been stripped since. Its bricks stayed paler.
-  const tint = n === 68 ? 'stock:#e4e3d8' : bricks[n % 3]
+  const tint = n === 68 ? 'stock:#dfe8e4' : bricks[n % 3]
   face(k, site, line, datum, (f) => {
     const upper = [
       [5.22, 6.97],
@@ -142,7 +154,14 @@ export function eastHouse(k: Kit, site: Feature) {
   garden(k, site)
   const { at } = line
   lay(k, [at(0, -0.05), at(w, -0.05), at(w, area + 0.1), at(0, area + 0.1)], gravel)
+  pavement(k, place, area + 0.08)
   return true
+}
+
+/** Flags from the railings to the road, with a stone kerb along the service road. */
+export function pavement(k: Kit, place: number, near: number) {
+  for (const piece of paving(place, near)) lay(k, piece, flags)
+  if (place < 7) for (const piece of paving(place, near, 0.14)) lay(k, piece, 'portland:#a3a19a', -0.03)
 }
 
 /** Low red door of the basement beside the steps. */
@@ -161,7 +180,7 @@ function approach(k: Kit, f: Face, X: (t: number) => number, inner: number) {
   const x = X(steps.half) - inner * 0.06
   sweptRail(k, x, under, steps.landing, f.ground(x, steps.reach), steps.reach)
   const [a, b] = [X(steps.half + 0.03), X(f.w)].sort((p, q) => p - q)
-  railing(k, f, [a, area], [b, area], 'hoops', { high: 0.12, tint: 'stone:#8f9086' })
+  railing(k, f, [a, area], [b, area], 'hoops', { high: 0.12, tint: 'portland:#94938a' })
 }
 
 /** The end of the row stands over the roof of No. 63, with a patch of render beside the stack. */
@@ -200,7 +219,7 @@ function garden(k: Kit, site: Feature) {
   const eave = wing === 'high' ? 9.78 : 7.15,
     top = wing === 'high' ? 10.45 : 7.95
   face(k, site, line, datum, (f) => {
-    const low = over ? 3.4 : f.base,
+    const low = over ? 1.5 : f.base,
       g = Math.max(f.ground(X(3.6), 0.1), f.base + 0.1)
     const panes = [
       ...(over ? [] : [hole(X(4.75), 1.02, 1.75, 3.45, 0.1)]),
@@ -214,7 +233,7 @@ function garden(k: Kit, site: Feature) {
     for (const o of exit) {
       k.box(o.x, (o.sill + o.head) / 2, -0.09, o.w, o.head - o.sill, 0.06, 'enamel:#f0ece0')
       k.box(o.x, o.head - 0.4, -0.055, o.w - 0.3, 0.55, 0.016, 'glass:#3a444a')
-      k.box(o.x, o.sill - 0.06, 0.12, o.w + 0.2, 0.14, 0.34, 'stone:#a0a298')
+      k.box(o.x, o.sill - 0.06, 0.12, o.w + 0.2, 0.14, 0.34, 'portland:#a3a196')
     }
     gableWall(k, X, cross, rearBrick, pane, 0.7)
     rearSash(k, pane)

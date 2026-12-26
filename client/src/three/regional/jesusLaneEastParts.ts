@@ -9,9 +9,9 @@ import { slope } from './wesleyCourt'
 // Stone dressings, bays, roofs and ironwork of 64 to 72 Jesus Lane. Heights are
 // metres above the pavement at Nos 64 to 68, like the figures of the plan.
 export { datum }
-export const buff = 'stone:#cdb184',
-  chalk = 'stone:#e9e5d8',
-  sillStone = 'stone:#9d9684',
+export const buff = 'portland:#c9ab7c',
+  chalk = '#e6e2d6',
+  sillStone = 'portland:#a9a294',
   black = 'enamel:#22211f',
   red = 'enamel:#8d1c22',
   redLine = 'enamel:#4d0f13',
@@ -86,7 +86,7 @@ export function lintel(k: Kit, o: Hole, tint = buff, { w = o.w + 0.25, high = 0.
       if (s < 0) sheet(k, p, q, r, t, tint, 0.7, 0.5)
       else sheet(k, q, p, t, r, tint, 0.7, 0.5)
     }
-  scroll(k, o.x, y + 0.055, z + 0.004, 0.105, tint === buff ? '#6d5836' : '#8f8a7c')
+  scroll(k, o.x, y + 0.055, z + 0.004, 0.105, tint === buff ? '#7a6340' : '#8f8a7c')
 }
 
 /** A hung sash with one pane or two in each half, behind white reveals. */
@@ -113,6 +113,8 @@ export type BayLook = {
   columns?: number
   lintels?: string
   cellar?: { w: number; low: number; high: number }
+  /** Top of the black paint at the foot. */
+  tar?: number
 }
 /** Canted bay under a hipped slate cap. X is its middle on the wall. */
 export function cantedBay(k: Kit, f: Face, x: number, b: BayLook) {
@@ -128,13 +130,14 @@ export function cantedBay(k: Kit, f: Face, x: number, b: BayLook) {
       middle = i === 1
     k.at((a + u) / 2, 0, (c + v) / 2, Math.atan2(c - v, u - a), () => {
       const cellar = middle && b.cellar ? [hole(0, b.cellar.w, b.cellar.low, b.cellar.high, 0.12)] : []
-      wall(k, -w / 2, w / 2, f.base, b.plinth, b.base, cellar, true)
+      if (b.tar) wall(k, -w / 2, w / 2, f.base, b.tar, tar, [], true)
+      wall(k, -w / 2, w / 2, b.tar ?? f.base, b.plinth, b.base, cellar, !b.tar)
       const light = middle || !b.single ? [hole(0, middle ? b.light : w * 0.64, b.sill, b.head, 0.13)] : []
       wall(k, -w / 2, w / 2, b.plinth, b.top, b.stone, light)
       for (const o of light) {
         sash(k, o, middle ? b.columns : 1)
         if (b.lintels) lintel(k, o, b.lintels, { w: Math.min(w, o.w + 0.24), high: b.top - b.head - 0.12 })
-        else scroll(k, 0, b.head + 0.13, 0.006, 0.1, '#6d5836')
+        else scroll(k, 0, b.head + 0.13, 0.006, 0.1, '#7a6340')
         // The heads of the lights curve down over the jambs.
         if (!b.lintels)
           for (const s of both)
@@ -205,7 +208,7 @@ export function redDoor(k: Kit, o: Hole, leaf = 3.4) {
   k.box(x, leaf + 0.035, z + 0.05, w - 0.16, 0.08, 0.11, white)
   k.box(x, head - 0.035, z + 0.05, w - 0.16, 0.07, 0.1, white)
   panel(k, x, (leaf + head) / 2, z + 0.02, w - 0.17, head - leaf - 0.1, 'glass:#4b5148', 1, 0.7)
-  k.box(x, sill + 0.03, z + 0.08, w, 0.06, 0.22, 'stone:#a9a496')
+  k.box(x, sill + 0.03, z + 0.08, w, 0.06, 0.22, 'portland:#b0aca0')
   panelledDoor(
     k,
     x,
@@ -297,7 +300,7 @@ export function gableWall(
   )
 }
 /** Thin stone coping up one side of a gable. */
-export function coping(k: Kit, X: (t: number) => number, { half, apex }: Cross, tint = 'stone:#bdb7a6') {
+export function coping(k: Kit, X: (t: number) => number, { half, apex }: Cross, tint = 'portland:#bdb7a6') {
   const [x, y] = [X(half + 0.05), roof.eave - 0.02],
     [u, v] = [X(0), apex + 0.05]
   k.box(
@@ -404,9 +407,9 @@ export function broadSteps(
       r - l,
       y - foot + 0.2,
       d - rear,
-      i % 2 ? 'stone:#8f9086' : 'stone:#979a8f'
+      i % 2 ? 'portland:#94938a' : 'portland:#9d9c92'
     )
-    k.box(x, y - 0.017, d - 0.055, r - l, 0.05, 0.15, 'stone:#a9aba0')
+    k.box(x, y - 0.017, d - 0.055, r - l, 0.05, 0.15, 'portland:#b4b2a7')
   }
   return (z: number) => landing - Math.max(0, Math.ceil((z - deep) / run - 1e-6)) * up
 }

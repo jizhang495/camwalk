@@ -127,7 +127,7 @@ const mapped = (from: Vec2, to: Vec2) => lineOf(spot(...from), spot(...to))
 export const sideWall = mapped(cornerPlan.nook, cornerPlan.splay)
 export const foldWall = mapped(cornerPlan.fold, cornerPlan.point)
 export const cornerBay = { at: 2.7, half: 1.33, front: 0.77, out: 0.6 }
-export const sideBay = { at: 1.28, half: 0.76, front: 0.5, out: 0.45 }
+export const sideBay = { at: 1.02, half: 0.76, front: 0.5, out: 0.45 }
 export const foldBay = { at: 1.25, half: 0.76, front: 0.5, out: 0.45 }
 /** Stone step in the angle before the door, as distances from the nook along the wall and out of it. */
 export const doorStep: Vec2[] = [
@@ -143,6 +143,67 @@ export const nookWall = mapped(cornerPlan.wing, cornerPlan.nook)
 /** Nos 62 and 63: the flight they share, and the railings round the corner of Belmont Place. */
 export const pairSteps = { half: 1.34, landing: 0.98, deep: 0.5, reach: 1.74 }
 export const pairArea = 1.68
+
+/**
+ * Paving from the areas to the kerb before the row, and round the corner of King Street.
+ * Distances along the front and out of it. Each piece is convex.
+ */
+const edge: Vec2[] = [
+  [-3.6, 5.75],
+  [-5.9, 5.1],
+  [-7.9, 4],
+  [-8.2, 1.3],
+  [-7.7, -1.2],
+  [-7.4, -3],
+  [-6.9, -4.4],
+  [-6.4, -5.6],
+  [-5.5, -7.5],
+  [-4.6, -9.9],
+  [-3.9, -11.3],
+  [-2.8, -12.6],
+]
+const { east, splay, nook, wing, point, fold, bend, south } = cornerPlan
+export const forecourt: Vec2[][] = [
+  [[0.1, 1.48], [0.1, 5.8], edge[0], edge[1]],
+  [east, [0.1, 1.48], edge[1], edge[2], edge[3]],
+  [splay, east, edge[3], edge[4]],
+  [nook, splay, edge[4], edge[5]],
+  [wing, nook, edge[5], edge[6]],
+  [point, wing, edge[6], edge[7], edge[8]],
+  [fold, point, edge[8], edge[9]],
+  [bend, fold, edge[9], edge[10]],
+  [south, bend, edge[10], edge[11]],
+].map((piece) => piece.map(([s, v]) => spot(s, v)))
+/** Outer edge of the paving: the service road up to No. 65, then the mapped footway. */
+const outer: Vec2[] = [
+  [0.1, 5.85],
+  [20, 5.55],
+  [35, 5.35],
+  [41, 5.95],
+  [44.5, 6.4],
+  [47, 4.8],
+  [53, 4.3],
+  [64.7, 4.1],
+]
+/** Pieces of that paving before one house, from a distance off its wall. */
+export function paving(place: number, near: number, wide?: number): Vec2[][] {
+  const away = (p: Vec2) => Math.hypot(p[0] - front[0][0], p[1] - front[0][1]),
+    [from, to] = [Math.max(0.1, away(front[place])), away(front[place + 1])]
+  const far = (s: number) => {
+    const i = Math.max(
+        1,
+        outer.findIndex(([u]) => u >= s) >= 0 ? outer.findIndex(([u]) => u >= s) : outer.length - 1
+      ),
+      [[a, b], [c, d]] = [outer[i - 1], outer[i]]
+    return b + ((d - b) * (s - a)) / (c - a)
+  }
+  const stops = [from, ...outer.map(([s]) => s).filter((s) => s > from && s < to), to]
+  return stops.slice(1).map((b, i) => {
+    const a = stops[i],
+      back = (s: number) => (wide ? far(s) - wide : near)
+    return [spot(a, back(a)), spot(b, back(b)), spot(b, far(b)), spot(a, far(a))]
+  })
+}
 
 type Bay = { at: number; half: number; front: number; out: number }
 const bays = (id: string, { at }: Line, b: Bay, height: number): Solid => {
