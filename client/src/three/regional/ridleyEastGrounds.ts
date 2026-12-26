@@ -5,8 +5,9 @@ import { foliage, leafCard, leafyShrub } from '../plants'
 import { length, yawOf } from '../streetPlan'
 import { ring, course } from './newCourtStone'
 import { level } from './newnhamFawcett'
-import { aged, brick, dress, iron } from './ridleyEast'
-import { board, gate, gatePiers, hedges, leaves, lowWall, lowWalls, pierTop, shrubs } from './ridleyEastPlan'
+import { broadTree } from './castleEndTrees'
+import { aged, brick, dress, face, iron, quad } from './ridleyEast'
+import { board, cornerPier, gate, gatePiers, hedges, leaves, lowWall, lowWalls, paved, pierTop, plateAt, shrubs, thicket, trees, yews } from './ridleyEastPlan' // prettier-ignore
 
 // Front boundary of Ridley Hall: low walls, clipped yew, the listed gate
 // piers of Charles Luck with their scrolled iron gates, the gravel beside the
@@ -79,81 +80,181 @@ function yew(k: Kit, a: Vec2, b: Vec2, h: number, depth: number, seed: number) {
   })
 }
 
-/** Gate pier: moulded foot, brick shaft with stone blocks at its corners, and a ribbed ogee cap. */
+/** Square of brick with its corners cut off by `cut`, from its front left corner round to the east. */
+const eight = (h: number, cut: number): Vec2[] => {
+  const n = h - cut
+  return [
+    [-n, h],
+    [n, h],
+    [h, n],
+    [h, -n],
+    [n, -h],
+    [-n, -h],
+    [-h, -n],
+    [-h, n],
+  ]
+}
+/** One stage of a shaft. The cut corners are of stone where it has stone blocks, as wide as `block`. */
+function stage(k: Kit, h: number, cut: number, low: number, high: number, tint = face, block = 0) {
+  const plan = eight(h, cut)
+  plan.forEach(([x, z], i) => {
+    const [u, w] = plan[(i + 1) % 8],
+      long = Math.hypot(u - x, w - z),
+      part = (from: number, to: number, paint: string) => {
+        const p = (t: number, y: number): [number, number, number] => [x + (u - x) * t, y, z + (w - z) * t]
+        const uv = (t: number, y: number): Vec2 => [i * 0.63 + t * long, y]
+        quad(k, p(from, low), p(to, low), p(to, high), p(from, high), paint, [
+          uv(from, low),
+          uv(to, low),
+          uv(to, high),
+          uv(from, high),
+        ])
+      }
+    if (!block) return part(0, 1, tint)
+    if (i % 2) return part(0, 1, dress)
+    const t = block / long
+    part(0, t, dress)
+    part(t, 1 - t, tint)
+    part(1 - t, 1, dress)
+  })
+}
+const corners = [0, 1, 2, 3].map((i) => Math.PI / 4 + (i * Math.PI) / 2)
+
+/** Gate pier: a moulded foot, and a square shaft that stone blocks turn into an octagon under a ribbed ogee cap. */
 function pier(k: Kit, [x, z]: Vec2, turn: number, high = pierTop) {
-  const w = gate.pier,
-    half = w / 2
+  const h = gate.pier / 2,
+    wide = h * 0.586,
+    top = high - 1.18
   rigid(k, k.ground(x, z), () =>
     k.at(x, 0, z, turn, () => {
-      k.box(0, 0.32, 0, w + 0.14, 1.1, w + 0.14, brick)
-      const square = ring(0, 0, half, 4)
+      k.box(0, 0.16, 0, 2 * h + 0.16, 0.76, 2 * h + 0.16, brick)
       course(
         k,
-        square,
+        ring(0, 0, h, 4),
         [
-          [0.07, 0.86],
-          [0.13, 0.9],
-          [0.13, 0.98],
-          [0.05, 1.06],
-          [0.03, 1.12],
-          [0, 1.14],
+          [0.08, 0.53],
+          [0.09, 0.62],
+          [0.14, 0.64],
+          [0.14, 0.68],
+          [0.05, 0.71],
+          [0.04, 0.75],
+          [0, 0.77],
         ],
         aged,
         { closed: true }
       )
-      const neck = high - 0.98
-      // Chamfered shaft: a square and a turned square of brick.
-      k.box(0, (1.1 + neck) / 2, 0, w, neck - 1.1, w - 0.16, brick)
-      k.box(0, (1.1 + neck) / 2, 0, w - 0.16, neck - 1.1, w, brick)
-      for (const [y, h] of [
-        [1.28, 0.24],
-        [1.86, 0.3],
-        [neck - 0.34, 0.3],
-      ])
-        for (const s of [-1, 1])
-          for (const t of [-1, 1]) {
-            k.box(s * (half - 0.12), y + h / 2, t * (half - 0.07), 0.26, h, 0.16, dress)
-            k.box(s * (half - 0.07), y + h / 2, t * (half - 0.12), 0.16, h, 0.26, dress)
-          }
-      // Name panel of stone below the cap.
-      for (const s of [-1, 1]) k.box(0, neck - 0.18, s * half, 0.3, 0.2, 0.03, dress)
-      const eight = ring(0, 0, half * 0.94, 8)
-      course(
-        k,
-        square,
-        [
-          [0, neck - 0.02],
-          [0.06, neck + 0.03],
-          [0.06, neck + 0.1],
-          [-0.02, neck + 0.16],
-        ],
-        aged,
-        { closed: true }
-      )
-      course(
-        k,
-        eight,
-        [
-          [0, neck + 0.08],
-          [0.05, neck + 0.18],
-          [0.06, neck + 0.3],
-          [0.01, neck + 0.44],
-          [-0.12, neck + 0.6],
-          [-0.24, neck + 0.7],
-          [-0.29, neck + 0.8],
-        ],
-        aged,
-        { closed: true, shade: [0.8, 1, 0.95, 0.9, 0.85, 0.8, 0.9] }
-      )
-      // Eight ribs run up to the knop.
-      for (let i = 0; i < 8; i++) {
-        const t = ((i + 0.5) * Math.PI) / 4,
-          p = (d: number, y: number): [number, number, number] => [d * Math.sin(t), neck + y, d * Math.cos(t)]
-        const line = [p(half + 0.05, 0.2), p(half + 0.03, 0.42), p(half * 0.66, 0.62), p(half * 0.24, 0.82)]
-        for (let j = 1; j < line.length; j++) k.rod(...line[j - 1], ...line[j], 0.028, dress, 4)
+      stage(k, h, 0.002, 0.76, 1.62)
+      stage(k, h, 0.07, 1.62, 1.84, face, 0.17)
+      stage(k, h, 0.09, 1.84, 1.98)
+      stage(k, h, 0.13, 1.98, 2.32, face, 0.17)
+      stage(k, h, wide, 2.32, top + 0.04)
+      // Broach stops below and stepped mouldings above on the cut corners.
+      for (const t of corners) {
+        const p = (d: number, a: number, y: number): [number, number, number] => [
+          d * Math.sin(t) + a * Math.cos(t),
+          y,
+          d * Math.cos(t) - a * Math.sin(t),
+        ]
+        const d = Math.SQRT2 * h - 0.05,
+          tip = p(d - 0.002, 0, 1.79)
+        k.tri(p(d, -0.05, 1.622), p(d + 0.05, 0, 1.622), tip, dress)
+        k.tri(p(d + 0.05, 0, 1.622), p(d, 0.05, 1.622), tip, dress)
+        for (const [i, y] of [2.05, 2.15, 2.26].entries()) {
+          const reach = Math.SQRT2 * h - 0.09 + i * 0.012
+          k.box(reach * Math.sin(t), y, reach * Math.cos(t), 0.2 + i * 0.035, 0.05, 0.06, dress, 0, t)
+        }
       }
-      k.cyl(0, neck + 0.86, 0, 0.12, 0.09, 0.14, aged, 8)
-      k.ball(0, neck + 0.96, 0, 0.11, 0.09, 0.11, aged)
+      course(
+        k,
+        eight(h, wide),
+        [
+          [0, top],
+          [0.07, top + 0.06],
+          [0.08, top + 0.12],
+          [0.02, top + 0.17],
+          [0.03, top + 0.27],
+          [-0.02, top + 0.29],
+          [0, top + 0.36],
+          [-0.03, top + 0.46],
+          [-0.13, top + 0.58],
+          [-0.24, top + 0.68],
+          [-0.3, top + 0.8],
+          [-0.31, top + 0.86],
+        ],
+        aged,
+        { closed: true, shade: [0.7, 0.9, 1, 0.85, 0.95, 0.8, 1, 1, 0.95, 0.9, 0.85, 0.9] }
+      )
+      const plan = eight(h, wide)
+      plan.forEach(([a, b], i) => {
+        const [c, d] = plan[(i + 1) % 8],
+          yaw = Math.atan2((a + c) / 2, (b + d) / 2),
+          far = h + 0.045
+        // Small battlements at the foot of the dome.
+        for (let j = 0; j < 4; j++) {
+          const u = (j - 1.5) * 0.085
+          k.box(
+            far * Math.sin(yaw) + u * Math.cos(yaw),
+            top + 0.235,
+            far * Math.cos(yaw) - u * Math.sin(yaw),
+            0.055,
+            0.07,
+            0.05,
+            aged,
+            0,
+            yaw
+          )
+        }
+        // A rib on every edge runs up to the collar.
+        const t = Math.atan2(a, b),
+          p = (r: number, y: number): [number, number, number] => [r * Math.sin(t), top + y, r * Math.cos(t)]
+        const line = [p(h * 1.05, 0.3), p(h * 1.05, 0.44), p(h * 0.76, 0.6), p(h * 0.38, 0.72), p(0.09, 0.86)]
+        for (let j = 1; j < line.length; j++) k.rod(...line[j - 1], ...line[j], 0.022, dress, 4)
+      })
+      k.cyl(0, top + 0.87, 0, 0.12, 0.12, 0.05, aged, 8)
+      k.cyl(0, top + 0.95, 0, 0.055, 0.085, 0.12, aged, 8)
+      for (const t of corners)
+        k.ball(0.08 * Math.sin(t), top + 1.03, 0.08 * Math.cos(t), 0.05, 0.045, 0.05, aged)
+      k.ball(0, top + 1.09, 0, 0.07, 0.09, 0.07, aged)
+    })
+  )
+}
+
+/** The smaller pier at the corner of the avenue: brick with a band of stone, a smooth dome and a cross. */
+function domed(k: Kit) {
+  const {
+      at: [x, z],
+      width,
+      top,
+    } = cornerPier,
+    h = width / 2,
+    cut = h * 0.586
+  rigid(k, k.ground(x, z), () =>
+    k.at(x, 0, z, Math.PI * 0.72, () => {
+      stage(k, h, cut, -0.3, 1.5)
+      stage(k, h + 0.004, cut, 1.5, 1.84, dress)
+      stage(k, h, cut, 1.84, 2.04)
+      course(
+        k,
+        eight(h, cut),
+        [
+          [0, 2.02],
+          [0.05, 2.06],
+          [0.05, 2.11],
+          [0.01, 2.14],
+          [0, 2.22],
+          [-0.05, 2.33],
+          [-0.13, 2.42],
+          [-0.23, 2.48],
+          [-0.26, 2.54],
+          [-0.27, 2.58],
+        ],
+        dress,
+        { closed: true }
+      )
+      k.box(0, top - 0.17, 0, 0.09, 0.36, 0.08, dress)
+      k.box(0, top - 0.13, 0, 0.3, 0.1, 0.078, dress)
+      for (const s of [-1, 1]) k.box(s * 0.14, top - 0.13, 0, 0.05, 0.14, 0.08, dress)
+      k.at(0, 1.15, h + 0.02, 0, () => name(k, 0.36, 'Entrance →'))
     })
   )
 }
@@ -217,20 +318,59 @@ function leaf(k: Kit, a: Vec2, b: Vec2, h: number, scrolls: boolean) {
   )
 }
 
-/** Dark board with the name, as it hung on the south pier in 2014 and stood by the avenue in 2017. */
+/** Dark board with the name, as it hung on a gate pier in 2008 and 2014 and stood by the avenue in 2017. */
 function name(k: Kit, w: number, second: string) {
   const back = '#2d1a1f',
-    ink = '#f1ece4',
-    h = w * 0.98
+    ink = '#e6e0dc',
+    h = w * 1.28,
+    style = { border: false, height: 0.8, weight: 500, font: 'sans-serif', pixelsPerMetre: 700 }
   k.box(0, 0, -0.014, w + 0.02, h + 0.02, 0.022, back)
-  k.sign(0, h * 0.02, 0.002, w * 0.86, w * 0.2, 'Ridley Hall', back, ink, 0, { border: false, height: 0.8, weight: 500, pixelsPerMetre: 700 }) // prettier-ignore
-  k.box(0, -h * 0.14, 0.001, w * 0.76, 0.006, 0.004, ink)
-  k.sign(0, -h * 0.29, 0.002, w * 0.86, w * 0.14, second, back, ink, 0, { border: false, height: 0.8, weight: 500, pixelsPerMetre: 700 }) // prettier-ignore
+  // The flame of the college above its name.
+  for (const [x, y, t] of [
+    [0.012, 0.36, 0.5],
+    [-0.012, 0.29, -0.4],
+  ])
+    k.box(x * w * 2, h * y, 0.001, w * 0.045, h * 0.1, 0.004, ink, 0, 0, t)
+  k.sign(0, h * 0.08, 0.002, w * 0.86, w * 0.2, 'Ridley Hall', back, ink, 0, style)
+  k.box(0, -h * 0.1, 0.001, w * 0.76, 0.006, 0.004, ink)
+  k.sign(0, -h * 0.27, 0.002, w * 0.86, w * 0.14, second, back, ink, 0, style)
+}
+
+/** Mixed shrubs grown together behind the wall on Newnham Walk. */
+function growth(k: Kit) {
+  const { a, b } = thicket,
+    w = length(a, b),
+    n = Math.round(w / 1.75),
+    r = rng(29)
+  for (let i = 0; i < n; i++) {
+    const t = (i + 0.5) / n,
+      x = a[0] + (b[0] - a[0]) * t,
+      z = a[1] + (b[1] - a[1]) * t + (r() - 0.5) * 0.3,
+      h = 2.1 + r(1),
+      tint = ['#5d7c3e', '#6f8a47', '#4f7038', '#7b8f4c'][i % 4]
+    rigid(k, k.ground(x, z), () =>
+      k.at(x, 0, z, r(6.28), () =>
+        leafyShrub(k, [0, 0, 0], 2.1, h, foliage(tint), { seed: 40 + i, size: 0.6, cards: 74 })
+      )
+    )
+  }
+}
+
+/** A long strip in short parts, so that it keeps to the slope of the ground. */
+const bands = ([a, b, c, d]: Vec2[]): Vec2[][] => {
+  const n = Math.max(1, Math.round(length(a, b) / 4)),
+    on = (p: Vec2, q: Vec2, t: number): Vec2 => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]
+  return Array.from({ length: n }, (_, i) => {
+    const s = i / n,
+      t = (i + 1) / n
+    return [on(a, b, s), on(a, b, t), on(d, c, t), on(d, c, s)]
+  })
 }
 
 export function ridleyGrounds(k: Kit) {
   if (k.scope !== 'district') return
   terrain(k, () => {
+    for (const ring of paved) for (const part of bands(ring)) level(k, part, 0.008, 'asphalt:#8f8c88')
     for (const line of lowWalls) for (let i = 1; i < line.length; i++) lowRun(k, line[i - 1], line[i])
     hedges.forEach(({ a, b, height, depth }, i) => yew(k, a, b, height, depth, 71 + i))
     gatePiers.forEach((p) => pier(k, p, Math.PI / 2 + 0.0356))
@@ -276,17 +416,50 @@ export function ridleyGrounds(k: Kit) {
     shrubs.forEach(([x, z, w, h], i) =>
       rigid(k, k.ground(x, z), () => k.at(x, 0, z, i * 1.7, () => planted(k, w, h, i)))
     )
-    const [x, z] = gatePiers[1]
+    growth(k)
+    for (const [i, [x, z, w, h]] of yews.entries())
+      rigid(k, k.ground(x, z), () =>
+        k.at(x, 0, z, i * 2.1, () =>
+          leafyShrub(k, [0, 0, 0], w, h, foliage('#35502b'), { seed: 60 + i, size: 0.62 })
+        )
+      )
+    domed(k)
+    const [x, z] = gatePiers[0]
     rigid(k, k.ground(x, z), () =>
-      k.at(x + gate.pier / 2 + 0.03, 1.72, z, Math.PI / 2 + 0.0356, () => name(k, 0.46, 'Pedestrian Entrance'))
+      k.at(x + gate.pier / 2 + 0.03, 1.3, z, Math.PI / 2 + 0.0356, () => name(k, 0.35, 'Pedestrian Entrance'))
     )
-    rigid(k, k.ground(...board), () =>
-      k.at(board[0], 0, board[1], Math.PI, () => {
-        for (const s of [-1, 1]) k.box(s * 0.36, 0.95, -0.05, 0.06, 1.9, 0.06, iron)
-        k.at(0, 1.45, 0, 0, () => name(k, 0.76, '← Entrance'))
+    // The board by the avenue has two faces. The arrows on both point in through the gate.
+    rigid(k, k.ground(...board), () => {
+      for (const s of [-1, 1]) {
+        k.box(board[0], 0.95, board[1] + s * 0.33, 0.05, 2, 0.05, iron)
+        k.at(board[0] + s * 0.035, 1.5, board[1], (s * Math.PI) / 2, () =>
+          name(k, 0.62, s > 0 ? '← Entrance' : 'Entrance →')
+        )
+      }
+    })
+    rigid(k, k.ground(...plateAt), () =>
+      k.at(plateAt[0], 0, plateAt[1], Math.PI / 2 + 0.0356, () => {
+        for (const s of [-1, 1]) k.box(s * 0.45, 0.32, -0.03, 0.06, 0.9, 0.05, iron)
+        k.box(0, 0.74, 0, 1.14, 0.18, 0.02, '#1d1f1f')
+        k.sign(0, 0.74, 0.012, 1.1, 0.15, 'RIDLEY HALL ROAD', '#e9e8e2', '#1d1f1f', 0, { border: false, height: 0.72, weight: 600, font: 'sans-serif', pixelsPerMetre: 700 }) // prettier-ignore
       })
     )
   })
+  for (const [i, { at, h, r }] of trees.entries())
+    broadTree(k, {
+      at,
+      h,
+      r,
+      clear: i ? 2.6 : 1.1,
+      girth: h / 40,
+      tints: i ? ['#93a868', '#a9ba7c', '#83985c'] : ['#7d9455', '#8ea564', '#6d8449'],
+      bark: '#6a6155',
+      limbs: i ? 16 : 12,
+      sprays: i ? 34 : 40,
+      size: i ? 0.62 : 0.46,
+      tight: 0.9,
+      stems: i ? 1 : 3,
+    })
 }
 function planted(k: Kit, w: number, h: number, i: number) {
   leafyShrub(k, [0, 0, 0], w, h, foliage(i % 3 ? '#54713c' : '#6d7f45'), { seed: i + 3 })

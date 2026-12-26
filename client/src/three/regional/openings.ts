@@ -68,6 +68,7 @@ import { graftonCeilings, graftonId, graftonRing } from './graftonPlan'
 import { thodayRings } from './thodayCornersPlan'
 import { thodayCourtRings } from './thodayCourtsPlan'
 import { bowRing, cornerId } from './johnsBow'
+import { ridleyCeilings } from './ridleyEastPlan'
 import { rossRings } from './rossPlan'
 import { castlebrae, castlebraeCeilings, castlebraeRing } from './castlebraePlan'
 import { southRings } from './fitzroySouthPlan'
@@ -254,6 +255,8 @@ if (timber.length === 6) {
 overhead.push(...richmondCeilings)
 // The tower, the gate and the cloister of New Court at St John's College.
 overhead.push(...newCourtCeilings)
+// The gate tower of Ridley Hall.
+overhead.push(...ridleyCeilings)
 // The memorial arch of Clare College, with the lintel and the entablatures in it.
 overhead.push(...memorialCeilings)
 // The Raised Faculty Building over the podium of the Sidgwick Site.

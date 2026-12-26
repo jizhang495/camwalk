@@ -543,17 +543,22 @@ function courtRange(k: Kit, base: number, a: Vec2, b: Vec2) {
 const towerTop: Crown = { foot: 13.05, gap: 13.75, top: 14.4 }
 export function gateTower(k: Kit, base: number, level: number) {
   const gateway = light(0, arch.half * 2, base, arch.spring + 0.1, arch.rise, 0, dress)
-  const front3 = { n: 3, w: 0.52, sill: 11.52, top: 12.72, bars: [12.25] }
+  const front3 = { n: 3, w: 0.52, sill: 11.1, top: 12.6, bars: [12.1] }
   const floor = landing.level - level
   // East front.
   on(k, fronts.towerEast, (w) => {
     const c = tower.south - arch.middle,
       g = { ...gateway, x: c }
-    front(k, w, { base, top: 13.1, windows: [{ x: c, ...front3 }], holes: [parallel(g, 0.42)] })
-    orders(k, g, 0.42, 0, 0.5, 3, [dress, dress, aged])
-    hoodMould(k, g, 0.5, 0, 0.14, 0.16, aged, 0.1)
+    front(k, w, { base, top: 13.1, windows: [{ x: c, ...front3 }], holes: [parallel(g, 0.36)] })
+    orders(k, g, 0.36, 0, 0.5, 3, [dress, dress, aged])
+    hoodMould(k, g, 0.42, 0, 0.13, 0.16, aged, 0.1)
     battlements(k, 0, w, towerTop, 1.15, 0.45)
-    band(k, 0.9, w, 10.7, 0.18, 0.14)
+    band(k, 0.9, w, 10.02, 0.18, 0.14)
+    for (const [l, r] of [
+      [0.9, c - 1.05],
+      [c + 1.05, w],
+    ])
+      band(k, l, r, 11.92, 0.18, 0.14)
     for (const [l, r] of [
       [0.85, c - 1.85],
       [c + 1.85, w],
@@ -565,7 +570,7 @@ export function gateTower(k: Kit, base: number, level: number) {
       buttress(k, x, wide, base, [
         [3.2, out],
         [7.2, out * 0.78],
-        [10.7, out * 0.6],
+        [9.9, out * 0.6],
       ])
     downpipe(k, 5.35, 12.7, -0.1)
     // Carved spouts on the corners.
@@ -574,6 +579,9 @@ export function gateTower(k: Kit, base: number, level: number) {
       k.box(x, 13.06, 0.78, 0.22, 0.24, 0.24, aged)
     }
     k.at(c, 0, 0, 0, () => gateOriel(k))
+    // Letter box and a small plate, both on the wall beside the arch.
+    k.box(c - 1.98, 1.3, 0.07, 0.42, 0.4, 0.14, iron)
+    k.box(c + 1.86, 1.35, 0.012, 0.36, 0.42, 0.024, '#2d1a1f')
     // Two lamps on brackets beside the arch.
     for (const s of both) {
       const x = c + s * 2.05
@@ -597,7 +605,7 @@ export function gateTower(k: Kit, base: number, level: number) {
     wall(k, a, b, (w) => {
       front(k, w, { base, top: 13.1 })
       battlements(k, 0, w, towerTop, 1.2, 0.45)
-      for (const y of [10.7, 11.9]) band(k, 0, w, y, 0.18, 0.14)
+      for (const y of [10.02, 11.92]) band(k, 0, w, y, 0.18, 0.14)
       const [l, r] = a[0] < b[0] ? [w - 2.15, w] : [0, 2.15]
       plinth(k, l, r, base, 0.95)
       band(k, l, r, 3.55)
@@ -614,10 +622,10 @@ export function gateTower(k: Kit, base: number, level: number) {
         { x: c, n: 3, w: 0.52, sill: 8.0, top: 9.9, bars: [9.2] },
         { x: c, n: 3, w: 0.52, sill: 4.75, top: 6.6, bars: [5.95], drip: true },
       ],
-      holes: [parallel(g, 0.42)],
+      holes: [parallel(g, 0.36)],
     })
-    orders(k, g, 0.42, 0, 0.5, 3, [dress, dress, aged])
-    hoodMould(k, g, 0.5, 0, 0.14, 0.16, aged, 0.1)
+    orders(k, g, 0.36, 0, 0.5, 3, [dress, dress, aged])
+    hoodMould(k, g, 0.42, 0, 0.13, 0.16, aged, 0.1)
     battlements(k, 0, w, towerTop, 1.15, 0.45)
     for (const y of [3.95, 7.3, 10.7]) band(k, 0, w, y, 0.18, 0.14)
     for (const [l, r] of [
@@ -652,7 +660,7 @@ function coveredWay(k: Kit, gateway: Light, base: number, floor: number) {
     for (let i = 0; i < 2 * n; i++) {
       const [a, p] = at(i),
         [b, q] = at(i + 1)
-      quad(k, [b, q, 0], [a, p, 0], [a, p, -deep], [b, q, -deep], 'plaster:#d8ccb4', undefined, [0.72, 0.72])
+      quad(k, [b, q, 0], [a, p, 0], [a, p, -deep], [b, q, -deep], 'plaster:#d8ccb4', [[0, b], [0, a], [deep, a], [deep, b]], [0.72, 0.72]) // prettier-ignore
     }
     for (const z of [-3, -6.2]) {
       for (let i = 0; i < 2 * n; i++) {
@@ -696,38 +704,41 @@ function gateOriel(k: Kit) {
     k,
     plan,
     [
-      [-0.84, 3.75],
-      [-0.62, 4.0],
-      [-0.5, 4.08],
-      [-0.42, 4.26],
-      [-0.2, 4.46],
-      [-0.12, 4.52],
-      [0.06, 4.72],
-      [0.1, 4.8],
-      [0, 4.9],
+      [-0.56, 3.64],
+      [-0.5, 3.8],
+      [-0.4, 3.86],
+      [-0.32, 4.0],
+      [-0.16, 4.12],
+      [-0.1, 4.2],
+      [0.06, 4.34],
+      [0.12, 4.46],
+      [0, 4.56],
     ],
     dress,
     { caps: false, shade: [0.62, 0.7, 0.85, 0.75, 0.92, 0.82, 1, 1, 1] }
   )
+  // Underside of the corbel, just above the drip mould of the arch.
+  const foot = bayPlan(shape, -0.58).map(([x, z]): Point => [x, 3.65, z])
+  quad(k, foot[3], foot[2], foot[1], foot[0], aged)
   canted(k, shape, [
-    { low: 4.88, high: 5.62, tint: dress },
-    { low: 5.62, high: 7.72, tint: dress, glass: { sill: 5.78, top: 7.55, bars: [6.9] } },
-    { low: 7.72, high: 8.5, tint: dress },
-    { low: 8.5, high: 10.62, tint: dress, glass: { sill: 8.66, top: 10.5, bars: [9.5], heads: 'top' } },
-    { low: 10.62, high: 10.95, tint: face },
+    { low: 4.54, high: 5.4, tint: dress },
+    { low: 5.4, high: 7.3, tint: dress, glass: { sill: 5.58, top: 7.1, bars: [6.56] } },
+    { low: 7.3, high: 8.06, tint: dress },
+    { low: 8.06, high: 10.0, tint: dress, glass: { sill: 8.22, top: 9.86, bars: [8.95], heads: 'top' } },
+    { low: 10.0, high: 10.4, tint: face },
   ])
-  for (const y of [5.55, 7.62, 8.42, 10.58]) around(k, shape, y, 0.15, 0.1, y > 10 ? aged : dress)
+  for (const y of [5.26, 7.2, 7.98, 9.96]) around(k, shape, y, 0.15, 0.1, y > 9 ? aged : dress)
   for (let i = 1; i < plan.length; i++)
     wall(k, plan[i - 1], plan[i], (w) => {
       const n = i === 2 ? 3 : 1
-      for (let j = 0; j < n; j++) shield(k, ((j + 0.5) * w) / n, 7.8, 8.42, Math.min(0.66, w / n))
+      for (let j = 0; j < n; j++) shield(k, ((j + 0.5) * w) / n, 7.36, 7.98, Math.min(0.66, w / n))
       // Carved panel below the first window.
       const [l, r] = i === 2 ? [0.12, w - 0.12] : [w * 0.3, w * 0.7]
-      quad(k, [l, 5.0, 0.012], [r, 5.0, 0.012], [r, 5.46, 0.012], [l, 5.46, 0.012], aged)
-      for (let x = l + 0.12; x < r - 0.05; x += 0.2) k.box(x, 5.23, 0.02, 0.1, 0.34, 0.05, dress, 0, 0, 0.7)
-      if (i === 2) k.cyl(w / 2, 5.23, 0.03, 0.17, 0.17, 0.08, dress, 12, Math.PI / 2)
+      quad(k, [l, 4.7, 0.012], [r, 4.7, 0.012], [r, 5.18, 0.012], [l, 5.18, 0.012], aged)
+      for (let x = l + 0.12; x < r - 0.05; x += 0.2) k.box(x, 4.94, 0.02, 0.1, 0.34, 0.05, dress, 0, 0, 0.7)
+      if (i === 2) k.cyl(w / 2, 4.94, 0.03, 0.17, 0.17, 0.08, dress, 12, Math.PI / 2)
     })
-  bayCrown(k, shape, 10.95, 11.42, brick)
+  bayCrown(k, shape, 10.4, 10.86, brick)
 }
 
 // ---------------------------------------------------------------- Hall wing
@@ -745,7 +756,7 @@ export function hallWing(k: Kit, base: number) {
     k.box(w / 2, 11.2, 0.06, 1.0, 0.14, 0.18, aged)
     k.box(w / 2, hallRidge + 0.72, -0.13, 0.5, 0.12, 0.12, dress)
     const { x, half } = hallOriel,
-      shape = { ...hallOriel, n: 3, w: 0.74 }
+      shape = { ...hallOriel, n: 4, w: 0.58 }
     k.at(x, 0, 0, 0, () => {
       canted(k, shape, [
         { low: base, high: 1.0, tint: face },
@@ -759,7 +770,7 @@ export function hallWing(k: Kit, base: number) {
       const plan = bayPlan(shape)
       for (let i = 1; i < plan.length; i++)
         wall(k, plan[i - 1], plan[i], (w) => {
-          const n = i === 2 ? 3 : 1
+          const n = i === 2 ? 4 : 1
           for (let j = 0; j < n; j++) {
             const u = ((j + 0.5) * w) / n,
               r = Math.min(0.42, w / n / 2 - 0.12)

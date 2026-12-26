@@ -77,7 +77,7 @@ export const yard = [
   { west: -427.4, east: -420.4, north: 410.45, south: 413.75, top: 2.5 },
 ]
 /** The covered way under the tower. */
-export const arch = { middle: 448.95, half: 1.37, spring: 1.95, rise: 1.3 }
+export const arch = { middle: 448.95, half: 1.37, spring: 1.97, rise: 1.08 }
 
 // Paving of the covered way: level with the court, two low steps above the drive.
 const court = terrainHeight(-419, arch.middle) + 0.03
@@ -131,14 +131,7 @@ export const ridleyGround: OpenFloor = {
     [...outline.slice(0, 7), [-408.6, s], [-418.85, s], ...outline.slice(23)],
     [[-408.6, n], ...outline.slice(7, 23), [-418.8, n]],
   ],
-  ceilings: [
-    [
-      [-408.7, n],
-      [-408.7, s],
-      [-418.7, s],
-      [-418.7, n],
-    ],
-  ],
+  ceilings: [],
   walks: [
     [
       [-406, arch.middle],
@@ -146,6 +139,20 @@ export const ridleyGround: OpenFloor = {
     ],
   ],
 }
+
+/** Rooms over the covered way: the camera stops a little below the crown of the vault. */
+export const ridleyCeilings = [
+  {
+    roof: [
+      [-408.7, s],
+      [-418.7, s],
+      [-418.7, n],
+      [-408.7, n],
+    ] as Vec2[],
+    low: court + 2.85,
+    high: court + 13,
+  },
+]
 
 // Axes of the three streets, from which the walls keep their distance.
 const roadEast = (z: number) => -393 - 0.0356 * (z - 395.8)
@@ -156,13 +163,15 @@ const byAvenue = (x: number): Vec2 => [x, avenue(x) + 6.6]
 const byWalk = (x: number): Vec2 => [x, walk(x) - 5.1]
 
 /** Low brick walls with a stone coping. */
-export const lowWall = { height: 0.92, depth: 0.34 }
+export const lowWall = { height: 0.8, depth: 0.34 }
 /** Gate piers of brick and stone: position, half width of the shaft and full height. */
-export const gate = { z: 448.9, half: 1.72, pier: 0.74 }
+export const gate = { z: 448.9, half: 1.72, pier: 0.8 }
 const post = gate.half + gate.pier / 2
 export const gatePiers: Vec2[] = [byRoad(gate.z - post), byRoad(gate.z + post), [roadEast(490) - 5.12, 490.15]]
-export const pierTop = 3.4
+export const pierTop = 3.8
 const corner = byRoad(403.1)
+/** Smaller pier with a dome and a cross, where the two walls meet. */
+export const cornerPier = { at: [corner[0] - 0.55, 403.2] as Vec2, width: 0.64, top: 2.85 }
 export const lowWalls: Vec2[][] = [
   [byAvenue(-409.1), byAvenue(-398.9), corner, byRoad(gate.z - post - gate.pier / 2)],
   [byRoad(gate.z + post + gate.pier / 2), byRoad(489.8)],
@@ -170,17 +179,53 @@ export const lowWalls: Vec2[][] = [
     [-402.25, 490.25],
     [-401.8, 490.2],
   ],
-  [byWalk(-437.2), byWalk(-406.7)],
+  [byWalk(-436.75), byWalk(-406.7)],
   [byAvenue(-428), byAvenue(-413.6)],
 ]
 /** Clipped yew behind the walls: ends, height and depth. */
 const behind = (p: Vec2, x: number, z: number): Vec2 => [p[0] + x, p[1] + z]
 export const hedges: { a: Vec2; b: Vec2; height: number; depth: number }[] = [
   { a: behind(byRoad(405.4), -0.75, 0), b: behind(byRoad(446), -0.75, 0), height: 2.15, depth: 0.8 },
-  { a: behind(byRoad(451.9), -0.75, 0), b: behind(byRoad(489), -0.75, 0), height: 2.1, depth: 0.8 },
-  { a: behind(byAvenue(-408.6), 0, 0.75), b: behind(byAvenue(-399.7), 0, 0.75), height: 2.1, depth: 0.8 },
-  { a: behind(byWalk(-436.8), 0, -0.75), b: behind(byWalk(-407.4), 0, -0.75), height: 1.75, depth: 0.8 },
+  { a: behind(byRoad(451.9), -0.75, 0), b: behind(byRoad(488.2), -0.68, 0), height: 2.1, depth: 0.8 },
 ]
+/** Loose growth of mixed shrubs behind the wall on Newnham Walk. */
+export const thicket = {
+  a: behind(byWalk(-436), 0, -1.15),
+  b: behind(byWalk(-408), 0, -1.15),
+  depth: 1.6,
+  height: 2.3,
+}
+/** Dark yews in the corner of the avenue: place, width and height. */
+export const yews: [x: number, z: number, w: number, h: number][] = [
+  [-400.9, 405.1, 1.9, 3.5],
+  [-402.6, 404.8, 2.1, 4.3],
+  [-404.4, 405.2, 2, 4],
+  [-406.1, 404.9, 1.9, 4.6],
+  [-407.5, 405.5, 1.5, 3.4],
+]
+/** Trees between the drive and the hedge: a thorn south of the gate and slender ones north of it. */
+export const trees: { at: Vec2; h: number; r: number }[] = [
+  { at: [-401.75, 457.5], h: 5.2, r: 2.3 },
+  { at: [-401.25, 437.5], h: 12.5, r: 2.6 },
+  { at: [-400.95, 425], h: 10.8, r: 2.3 },
+  { at: [-400.6, 413.8], h: 12, r: 2.5 },
+]
+/** Tarmac between the footways and the walls: the near and far edge. */
+const seam = (from: number, to: number, line: (t: number) => Vec2, depth: Vec2): Vec2[] => [
+  behind(line(from), depth[0], depth[1]),
+  behind(line(to), depth[0], depth[1]),
+  line(to),
+  line(from),
+]
+export const paved: Vec2[][] = [
+  seam(-428, -413.6, byAvenue, [0, -2]),
+  seam(-409.1, -399.3, byAvenue, [0, -2]),
+  seam(404.2, 446.6, byRoad, [0.5, 0]),
+  seam(451.2, 489.7, byRoad, [0.5, 0]),
+  seam(-436.7, -406.8, byWalk, [0, 0.5]),
+]
+/** Street name plate on two posts in front of the wall. */
+export const plateAt: Vec2 = [byRoad(406.6)[0] + 0.3, 406.6]
 /** Open leaves of the three gates, from the hinge to the tip, and their height. */
 export const leaves: { a: Vec2; b: Vec2; height: number }[] = [
   ...[-1, 1].map((t) => {
@@ -206,12 +251,9 @@ export const shrubs: [x: number, z: number, w: number, h: number][] = [
   [-409.7, 432.4, 1.5, 1.1],
   [-409.6, 425.2, 1.8, 1.6],
   [-406.6, 422.9, 1.6, 1.4],
-  [-411.6, 411.6, 1.7, 2.6],
-  [-413.4, 411.9, 1.5, 2.2],
-  [-414.2, 484.0, 1.7, 1.6],
-  [-411.9, 483.6, 1.5, 1.9],
+  [-415.4, 412.5, 1.2, 1.9],
 ]
-export const board: Vec2 = [-414.6, 404]
+export const board: Vec2 = [-413.95, 403.85]
 
 const bayQuad = (id: string, span: Span, { x, half, front, out }: Bay, height: number) => {
   const to = at(span)
@@ -243,5 +285,16 @@ export const ridleySolids: Solid[] = [
   ...hedges.flatMap(({ a, b, height, depth }, i) => solidLine('ridley-hedge-' + i, [a, b], depth, height)),
   ...leaves.flatMap(({ a, b, height }, i) => solidLine('ridley-leaf-' + i, [a, b], 0.08, height)),
   ...shrubs.flatMap(([x, z, w, h], i) => solidShrub('ridley-shrub-' + i, [x, z], w, h)),
-  solidPost('ridley-board', board, 0.3, 1.6),
+  solidQuad(
+    'ridley-board',
+    [-1, 1].flatMap((s) => [
+      [board[0] - s * 0.06, board[1] - 0.36 * s],
+      [board[0] + s * 0.06, board[1] - 0.36 * s],
+    ]) as Vec2[],
+    2
+  ),
+  solidPost('ridley-corner-pier', cornerPier.at, cornerPier.width, cornerPier.top),
+  ...solidLine('ridley-thicket', [thicket.a, thicket.b], thicket.depth, thicket.height),
+  ...yews.flatMap(([x, z, w, h], i) => solidShrub('ridley-yew-' + i, [x, z], w, h)),
+  ...trees.map(({ at, h }, i) => solidPost('ridley-tree-' + i, at, h / 40, 3)),
 ]
