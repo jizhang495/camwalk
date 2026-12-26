@@ -613,9 +613,10 @@ function slatePattern(k: Kit, d: number) {
       [w * pale.scale, h * pale.scale],
       [0, h * pale.scale],
     ]
-    const ring = d > 0 ? [b, a, e, c] : [a, b, c, e]
-    k.tri(ring[0], ring[1], ring[2], pale.tint, [uv[0], uv[1], uv[2]], [1.1, 1.1, 1.1])
-    k.tri(ring[0], ring[2], ring[3], pale.tint, [uv[0], uv[2], uv[3]], [1.1, 1.1, 1.1])
+    const ring = d > 0 ? [b, a, e, c] : [a, b, c, e],
+      light: Point = [pale.gain, pale.gain, pale.gain]
+    k.tri(ring[0], ring[1], ring[2], pale.tint, [uv[0], uv[1], uv[2]], light)
+    k.tri(ring[0], ring[2], ring[3], pale.tint, [uv[0], uv[2], uv[3]], light)
   }
   for (const z of [11.2, 9.05, 6.9]) {
     const r = 3
@@ -990,6 +991,8 @@ function lobbyWork(k: Kit, s: Site) {
     )
   })
   k.rod(mid, top + 0.04, f + 0.38, mid, top + 0.04, back(top), 0.05, steel, 5)
+  // Pale ceiling level with the foot of the closed gable.
+  k.box((10.8 + m) / 2, 3.76, (f + arm) / 2 - 0.05, m - 10.84, 0.04, f - arm - 0.1, '#cdd4d0')
   // Floor, and the inner doors in the wall of the arm.
   k.box((l + m) / 2, base - 0.06, (f + arm) / 2, m - l, 0.12, f - arm, '#6d7272')
   k.at(11.4, 0, arm, 0, () => {
