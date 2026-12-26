@@ -98,6 +98,8 @@ const terrace = {
 } satisfies HomeChange & { type: HomeRow['type'] }
 /** Boarded back gardens of the east side, as far as the footpath behind them. */
 const garden = { yard: { deep: 31.5, kind: 'fence', gate: 'right' } } satisfies HomeChange
+/** Those of the west side reach the hedge which the survey shows behind them. */
+const longGarden = { yard: { deep: 30, kind: 'fence', gate: 'none' } } satisfies HomeChange
 /** White board from the bay to the party wall over the door. */
 const boarded = { doorHead: 'render:#eeece4' } satisfies HomeChange
 /** The two decorated blocks: single sashes in red brick, a deeper red course and a gault foot of the bay. */
@@ -138,49 +140,49 @@ export default {
   // Nose to tail on both sides of the terraces in every view, a few beside the
   // pairs. Their places are examples.
   parking: [
-    [0, 50, 2.2, 2],
-    [0, 62.5, 2.2, 5],
-    [0, 74, 2.2, 0],
-    [0, 98.5, 2.2, 3],
-    [0, 104.5, 2.2, 6],
-    [0, 127.2, 2.2, 4],
-    [0, 132.9, 2.2, 1],
-    [0, 138.8, 2.2, 0],
-    [0, 144.4, 2.2, 5],
-    [0, 150.3, 2.2, 2],
-    [0, 156, 2.2, 6],
-    [0, 167.6, 2.2, 3],
-    [0, 173.2, 2.2, 1],
-    [0, 179.1, 2.2, 4],
-    [0, 184.8, 2.2, 0],
-    [0, 196.4, 2.2, 2],
-    [0, 202.2, 2.2, 5],
-    [0, 207.9, 2.2, 6],
-    [0, 219.5, 2.2, 1],
-    [0, 225.2, 2.2, 3],
-    [0, 236.8, 2.2, 0],
-    [0, 242.6, 2.2, 4],
-    [0, 48, -2.2, 6],
-    [0, 77.5, -2.2, 1],
-    [0, 83.5, -2.2, 4],
-    [0, 119, -2.2, 3],
-    [0, 124.8, -2.2, 0],
-    [0, 130.6, -2.2, 5],
-    [0, 136.4, -2.2, 2],
-    [0, 148, -2.2, 6],
-    [0, 153.8, -2.2, 0],
-    [0, 159.4, -2.2, 1],
-    [0, 165.3, -2.2, 4],
-    [0, 171, -2.2, 2],
-    [0, 182.6, -2.2, 5],
-    [0, 188.3, -2.2, 3],
-    [0, 194.2, -2.2, 0],
-    [0, 205.6, -2.2, 6],
-    [0, 211.4, -2.2, 1],
-    [0, 217.2, -2.2, 2],
-    [0, 228.8, -2.2, 4],
-    [0, 234.5, -2.2, 0],
-    [0, 240.4, -2.2, 5],
+    [0, 50, 2.85, 2],
+    [0, 62.5, 2.85, 5],
+    [0, 74, 2.85, 0],
+    [0, 98.5, 2.85, 3],
+    [0, 104.5, 2.85, 6],
+    [0, 127.2, 2.85, 4],
+    [0, 132.9, 2.85, 1],
+    [0, 138.8, 2.85, 0],
+    [0, 144.4, 2.85, 5],
+    [0, 150.3, 2.85, 2],
+    [0, 156, 2.85, 6],
+    [0, 167.6, 2.85, 3],
+    [0, 173.2, 2.85, 1],
+    [0, 179.1, 2.85, 4],
+    [0, 184.8, 2.85, 0],
+    [0, 196.4, 2.85, 2],
+    [0, 202.2, 2.85, 5],
+    [0, 207.9, 2.85, 6],
+    [0, 219.5, 2.85, 1],
+    [0, 225.2, 2.85, 3],
+    [0, 236.8, 2.85, 0],
+    [0, 242.6, 2.85, 4],
+    [0, 48, -2.85, 6],
+    [0, 77.5, -2.85, 1],
+    [0, 83.5, -2.85, 4],
+    [0, 119, -2.85, 3],
+    [0, 124.8, -2.85, 0],
+    [0, 130.6, -2.85, 5],
+    [0, 136.4, -2.85, 2],
+    [0, 148, -2.85, 6],
+    [0, 153.8, -2.85, 0],
+    [0, 159.4, -2.85, 1],
+    [0, 165.3, -2.85, 4],
+    [0, 171, -2.85, 2],
+    [0, 182.6, -2.85, 5],
+    [0, 188.3, -2.85, 3],
+    [0, 194.2, -2.85, 0],
+    [0, 205.6, -2.85, 6],
+    [0, 211.4, -2.85, 1],
+    [0, 217.2, -2.85, 2],
+    [0, 228.8, -2.85, 4],
+    [0, 234.5, -2.85, 0],
+    [0, 240.4, -2.85, 5],
   ],
   homes: [
     // West side, from the north. The lower number stands on the left.
@@ -564,6 +566,7 @@ export default {
     {
       type: 'garage',
       eaves: 2.4,
+      ridge: 2.4,
       wall: brick,
       paint: '#75857f',
       homes: [['w172664193', 'LL', { edge: 2 }]],
@@ -587,8 +590,8 @@ export default {
                 yard: false,
                 // Clear of the public footpath along the end wall.
                 fences: [
-                  ['fence', [0.45, 7.6], [0.45, 38.9], 1.75, boards],
-                  ['fence', [0.45, 38.9], [4.05, 38.9], 1.75, boards],
+                  ['fence', [0.65, 7.6], [0.65, 37.9], 1.75, boards],
+                  ['fence', [0.65, 37.9], [4.05, 37.9], 1.75, boards],
                 ],
                 bay: false,
                 jambs: gault,
@@ -698,6 +701,7 @@ export default {
     // West side, from the south: 24 to 46.
     {
       ...terrace,
+      ...longGarden,
       edge: 2,
       depth: 7.45,
       homes: [
@@ -738,6 +742,7 @@ export default {
     {
       ...terrace,
       ...decorated,
+      ...longGarden,
       edge: 2,
       depth: 7.45,
       homes: [
