@@ -248,7 +248,7 @@ function planting(k: Kit, u0: number, u1: number, v0: number, v1: number, seed: 
       leafyShrub(k, [x, -0.03, z], 1.25 * size, size, foliage(greens[(i * 5 + seed) % greens.length]), {
         seed: (i * 1.7 + seed) % 6,
         sides: 5,
-        cards: 9,
+        cards: 16,
       })
     )
   }
@@ -358,7 +358,7 @@ export default {
           leafyShrub(k, [a, 0.42, b], 0.95, 0.5 + (j % 4) * 0.22, foliage(greens[(j + i) % 6]), {
             seed: j % 6,
             sides: 5,
-            cards: 14,
+            cards: 40,
           })
         )
       }
