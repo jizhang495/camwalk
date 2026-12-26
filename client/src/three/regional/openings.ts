@@ -55,6 +55,7 @@ import { thodayCourtRings } from './thodayCourtsPlan'
 import { bowRing, cornerId } from './johnsBow'
 import { rossRings } from './rossPlan'
 import { castlebrae, castlebraeCeilings, castlebraeRing } from './castlebraePlan'
+import { southRings } from './fitzroySouthPlan'
 
 // The map draws one outline for all storeys. These buildings stand open below
 // or beside an upper floor, so walkers need the outline of the lower walls.
@@ -143,6 +144,8 @@ openRings.set(gardenId, gardenRing)
 openRings.set(flatsId, flatsRing(points(flatsId)))
 // The corners of Norfolk Street stand behind their mapped fronts, and Beaconsfield House before its own.
 for (const [id, walls] of norfolkRings) openRings.set(id, walls)
+// The shop corners of 22 to 30 Fitzroy Street and of 75 Burleigh Street stand back under their first floors.
+for (const [id, walls] of southRings(points)) openRings.set(id, walls)
 // The flats on Davy Road are shallower than their outlines and stand apart from their stores.
 for (const [id, walls] of davyRings) openRings.set(id, walls)
 // The corner door of 25 Northampton Street cuts its outline, and the shop windows of 21 to 24 bow out.

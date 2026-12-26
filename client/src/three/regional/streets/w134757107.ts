@@ -13,7 +13,7 @@ const gault = 'stock:#e8d9bb',
   pale = 'plaster:#eee7d8'
 export default {
   // Oblique views along both approaches. Keep the current opening plan.
-  joinery: ['w1037979576', 'w172019949'],
+  joinery: ['w172019949'],
   parade: [
     // North-east side from Burleigh Place to Adam and Eve Street.
     ['w1037936456', { edge: 5, wall: red, shops: ['berry', 'pine'] }],
@@ -38,7 +38,6 @@ export default {
     ['w1037936459', { edge: 3, wall: pale, heights: [9.57, 11.52], floors: 3, shops: ['plum', 'ochre'] }],
     ['w1037936460', { edge: 8, wall: red, casements: true, shops: ['pine', 'blue', 'slate', 'black'] }],
     // South-west, opposite the Grafton and beyond Gibson House.
-    ['w972913154', { edge: 3, wall: red, floors: 3, casements: true, shops: ['pine'] }],
     ['w1037950897', { edge: 4, wall: gault, shops: ['blue', 'moss', 'plum'] }],
     ['w1037936463', { edge: 2, wall: pale, heights: [6.8, 8.56], shops: ['black', 'red'] }],
     ['w172019945', { edge: 4, wall: gault, shops: ['berry'] }],
