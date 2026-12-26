@@ -4,9 +4,9 @@ import { rigid, terrain, type Kit } from '../../kit'
 import { nearest, roadWidth } from '../../streetPlan'
 import { streetParking } from '../parking'
 import type { Place } from '../placePainters'
-import { hedge, pave, shrub } from '../placeParts'
+import { boardFence, hedge, pave, shrub } from '../placeParts'
 import { bench } from '../wychfieldParts'
-import { benches, hedges, posts, shrubs, strips } from './plans/leahManningClose'
+import { benches, boards, hedges, landing, posts, shrubs, strips } from './plans/leahManningClose'
 
 // Leah Manning Close, the southern lanes of Timber Works, finished 2023: one
 // surface of herringbone blocks from wall to wall without raised pavements,
@@ -14,7 +14,8 @@ import { benches, hedges, posts, shrubs, strips } from './plans/leahManningClose
 // Seen in the photograph of the entrance offered with 2 Leah Manning Close and
 // in the images of the developer's brochure, 2021. Oak posts and low planting
 // follow the image of 54 to 59. Estimated: exact widths, the planting of the
-// green, its hedge and the two benches, and the plants before 24 to 33.
+// green, its hedge and the two benches, the plants before 24 to 33 and the boards
+// across the west end.
 const blocks = 'herringbone:#e9f0ee',
   bay = 'herringbone:#b9c3c9',
   walk = 'flags:#dedad3',
@@ -83,7 +84,9 @@ const ribbon: Place['ribbon'] = (k, f, index, { point, d, half }) => {
     if (left > half) band(from, to, -left, -half, -0.0165 + lift, bay)
     if (right > half) band(from, to, half, right, -0.0165 + lift, bay)
   }
-  band(0, 1, -half, half, -0.01 + lift, blocks)
+  // The bays run on past the end of the lane, and the lane with them.
+  const end = f.id === 'w860620811' && index === f.points.length - 2 ? 1.035 : 1
+  band(0, end, -half, half, -0.01 + lift, blocks)
   // Leave the channel out where another lane runs in.
   const n = Math.max(1, Math.round(d / 0.5))
   for (const side of [-1, 1]) {
@@ -128,6 +131,8 @@ export default {
         shrub(k, x, z, 0.36 + ((i * 2 + n) % 3) * 0.05, tints[(i + n) % 3])
     }
     yield
+    boardFence(k, boards, 1.8, '#a08b6c')
+    pave(k, landing, -0.012, walk)
     for (const line of hedges) hedge(k, line, 0.9, 0.55, '#5c7f45')
     for (const [[x, z], yaw] of benches)
       rigid(k, k.ground(x, z), () => k.at(x, 0, z, yaw, () => bench(k, 1.6, 'matte:#9a7d58')))

@@ -136,7 +136,7 @@ function planter(k: Kit, s: Site) {
 export default {
   id: 'w133496590',
   name: '19 to 33 Cavendish Place',
-  view: [1895.6, 351, 1905.4, 350, 3.6],
+  view: [1894.4, 346, 1905.4, 349.8, 3.8],
   mass: (k, b) => {
     onFront(k, b, plan.edge, (s) => {
       const turn = 2 * step,

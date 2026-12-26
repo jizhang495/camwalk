@@ -106,6 +106,21 @@ export const strips = fronts.flatMap(([[x, z], turn, deep, pieces]) => {
     ),
   }))
 })
+/** Close boards across the west end of the lane, from the corner of no. 22 to that of no. 24. */
+export const boards: Vec2[] = [
+  [1838.55, 259.95],
+  [1836.3, 270.3],
+  [1841.85, 271.65],
+]
+/** Slabs from the end of the footpath to the door of no. 33. */
+export const landing: Vec2[] = [
+  [1876.6, 315.2],
+  [1881.1, 316.25],
+  [1880.6, 318.2],
+  [1879.5, 317.95],
+  [1879.7, 317.3],
+  [1876.3, 316.5],
+]
 
 export default {
   bounds: [1841, 270, 1895, 320],
@@ -120,7 +135,10 @@ export default {
     'w1339809839',
   ],
   unraised: ['w860620811', 'w860620812', 'w1063542680'],
-  walls: hedges.map((line, i): [string, Vec2[], number, number] => ['hedge-' + i, line, 0.6, 0.9]),
+  walls: [
+    ...hedges.map((line, i): [string, Vec2[], number, number] => ['hedge-' + i, line, 0.6, 0.9]),
+    ['boards', boards, 0.12, 1.8],
+  ],
   solids: [
     ...posts.map(([x, z], i): [string, [Vec2, Vec2, Vec2, Vec2], number] => [
       'post-' + i,
