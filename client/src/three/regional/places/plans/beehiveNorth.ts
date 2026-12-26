@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
-import { plot } from '../../yardPlan'
 import { parkSolids, parkWalls, type Park } from '../../beehiveGroundPlan'
+import { plot } from '../../yardPlan'
 
 // Northern half of the car park of the Beehive Centre, before Hobbycraft, Pets at Home and Asda.
 // The aisles are those of the map. Bays, islands and hedges are fitted to them and to the height survey of
@@ -163,5 +163,8 @@ export const shelter: [Vec2, yaw: number, long: number, wide: number] = [[1859.7
 export default {
   bounds: [1709, -265, 1890, -129],
   walls: parkWalls(park),
+  // Places from the map. Heights and crowns are read from the photographs of 2024.
+  // prettier-ignore
+  trees: [[1750.8, -167.8, 6.7, 4.7, 'Acer'], [1760.3, -170.5, 6.7, 4.7, 'Acer'], [1767.6, -173.2, 6.5, 4.6, 'Acer'], [1775.9, -176.8, 7.2, 5, 'Acer'], [1783.3, -178.8, 6.9, 4.8, 'Acer'], [1834.4, -140.9, 7.4, 6.4, 'Acer'], [1819.3, -148.1, 8.1, 6.9, 'Acer'], [1804.5, -153.3, 6.6, 4.6, 'Acer'], [1771.2, -190.7, 6.6, 4.6, 'Acer'], [1764.3, -205.8, 6.3, 4.4, 'Acer'], [1798.7, -198.7, 6.5, 4.6, 'Acer'], [1799.1, -194.1, 6.8, 4.7, 'Acer'], [1813.2, -173.4, 8.1, 7, 'Acer'], [1817.4, -182.6, 8.3, 7.2, 'Acer'], [1820, -190.9, 7.2, 6.2, 'Acer'], [1828.7, -166.7, 8, 6.9, 'Acer'], [1832.9, -175.8, 7.2, 6.2, 'Acer'], [1835.5, -184.2, 7.1, 6.1, 'Acer'], [1839.3, -160.3, 8.3, 7.2, 'Acer'], [1843.5, -169.5, 7, 6.1, 'Acer'], [1846.1, -177.8, 7.4, 6.4, 'Acer'], [1829.5, -226.3, 8.1, 7, 'Acer'], [1838, -223.1, 8.1, 7, 'Acer'], [1845.1, -219.3, 7.5, 6.4, 'Acer'], [1852.7, -216.1, 8.1, 7, 'Acer'], [1857.6, -230.6, 7.8, 6.7, 'Acer'], [1849.9, -233.8, 7.6, 6.6, 'Acer'], [1842.8, -237.6, 8.2, 7.1, 'Acer'], [1834.4, -240.8, 7.9, 6.8, 'Acer']],
   solids: [...parkSolids(park), ['trolleys', plot(shelter[0], shelter[1], shelter[2], shelter[3]), 2.4]],
 } satisfies PlacePlan

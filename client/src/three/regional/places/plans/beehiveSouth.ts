@@ -108,5 +108,8 @@ export const park: Park = {
 export default {
   bounds: [1728, -166, 1849, -69],
   walls: parkWalls(park),
+  // Places from the map. Heights and crowns are read from the photographs of 2024.
+  // prettier-ignore
+  trees: [[1787.5, -146, 5.9, 4.1], [1791.7, -153.1, 6.9, 4.8], [1797.2, -131, 6.4, 4.5], [1812.2, -121.4, 6.8, 4.7], [1817.5, -111.3, 6.8, 4.7], [1823.9, -118.2, 5.8, 4], [1827.4, -125, 6.5, 4.5]],
   solids: parkSolids(park),
 } satisfies PlacePlan
