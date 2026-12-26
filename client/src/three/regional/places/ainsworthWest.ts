@@ -11,15 +11,16 @@ export default {
     const { frame, datum, wide, door } = homePlans.get('w37800281')![3]
     rigid(k, datum, () =>
       k.at(frame.x, 0, frame.z, Math.atan2(-frame.dz, frame.dx), () => {
-        const from = door + 0.58
-        wallIvy(k, 5, [[from, 0], [wide + 0.1, 0], [wide + 0.1, 3.9], [wide - 0.2, 3.7], [from, 3]], '#5f7f3e', { size: 0.26, each: 12 }) // prettier-ignore
+        // Cut back beside the door, so that no leaf hangs before it
+        const from = door + 0.62
+        wallIvy(k, 5, [[from + 0.08, 0], [wide, 0], [wide, 3.9], [wide - 0.2, 3.7], [from - 0.1, 3], [from, 2.2]], '#5f7f3e', { size: 0.2, each: 16 }) // prettier-ignore
         k.at(
           wide,
           0,
           0,
           Math.PI / 2,
           () =>
-          wallIvy(k, 8, [[-0.1, 0], [1.9, 0], [1.6, 1.6], [0.9, 2.9], [0.3, 3.9], [-0.1, 3.9]], '#5f7f3e', { size: 0.3, each: 8 }) // prettier-ignore
+          wallIvy(k, 8, [[0.02, 0], [1.9, 0], [1.6, 1.6], [0.9, 2.9], [0.3, 3.9], [0.02, 3.9]], '#5f7f3e', { size: 0.3, each: 8 }) // prettier-ignore
         )
       })
     )

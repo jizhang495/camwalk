@@ -24,8 +24,14 @@ export const wide = 12.6,
   deep = 9.4
 export const middle: Vec2 = [4, 8.6]
 export const porch = { u: [3.85, 8.75] as Vec2, out: 1.6 }
-/** Handrail before the door of each porch, on the left as one comes to it. */
-export const rail = { u: (middle[0] + middle[1]) / 2 - 1.08, out: 0.98 }
+/**
+ * Handrail before the door of each porch, on the left as one comes to it. The porch of the northern
+ * block stands on the pavement of Corrie Road, which its rail leaves open.
+ */
+export const rail = {
+  u: (middle[0] + middle[1]) / 2 - 1.08,
+  out: (id: string) => (id === 'w172658458' ? 0.4 : 0.98),
+}
 export const squares: Record<string, Frame> = {
   w172658458: along([1803.9, 1051.3], [1815.9, 1054], -0.15, 1.5),
   w172654072: along([1814.4, 1064.2], [1811.1, 1078], 0.8),
@@ -277,7 +283,7 @@ export const corrieEdges: Solid[] = [
   ...Object.entries(squares).map(([id, frame]) =>
     box(`${id}-rail`, frame, {
       u: [rail.u - 0.04, rail.u + 0.04],
-      v: [-porch.out - rail.out, -porch.out],
+      v: [-porch.out - rail.out(id), -porch.out],
       high: 1,
     })
   ),
