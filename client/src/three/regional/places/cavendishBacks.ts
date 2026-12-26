@@ -2,6 +2,7 @@ import type { Vec2 } from '../../../geo'
 import { rigid, type Kit } from '../../kit'
 import { yawOf } from '../../streetPlan'
 import type { Place } from '../placePainters'
+import { foliage, leafyShrub } from '../../plants'
 import { climber } from '../wychfieldParts'
 import { paintYard } from '../yardParts'
 import { yard } from './plans/cavendishBacks'
@@ -12,8 +13,29 @@ function onWall(k: Kit, a: Vec2, b: Vec2, paint: (k: Kit) => void) {
     half = Math.hypot(b[0] - a[0], b[1] - a[1]) / 2
   rigid(k, k.ground(x, z), () => k.at(x, 0, z, yawOf(a, b), () => k.at(-half, 0, 0, 0, () => paint(k))))
 }
-const wisteria = ['#a9bd8b', '#93ab76', '#bccb98', '#a4b06c'],
-  roses = ['#86a070', '#93ab76', '#f1eee2', '#7b9660', '#ece6d4']
+const wisteria = ['#a9bd8b', '#93ab76', '#bccb98', '#a4b06c']
+/** Tall white rose against a wall. */
+function rose(k: Kit, x: number, wide: number, high: number) {
+  const z = 0.36
+  leafyShrub(k, [x, -0.02, z], wide, high, foliage('#7f9a60'), { seed: x, cards: 150, size: 0.3 })
+  for (let i = 0; i < 22; i++) {
+    // Spread over the side that faces the street.
+    const v = 0.12 + (i / 22) * 0.84,
+      turn = ((i * 0.618) % 1) * 2.8 + 0.17,
+      out = (wide / 2) * Math.sqrt(1 - v * v) + 0.03
+    k.box(
+      x + out * Math.cos(turn),
+      high * v * 0.94,
+      z + out * Math.sin(turn),
+      0.09,
+      0.08,
+      0.07,
+      'matte:#f4efe2',
+      0.5,
+      turn
+    )
+  }
+}
 
 // Fences, sheds, beds and paving around the houses of Cavendish Road and Wetenhall Road.
 // The plan names what is measured and what is an estimate. The climber on 5 Wetenhall Road
@@ -34,8 +56,8 @@ export default {
     })
     yield
     onWall(k, [1859.7, 402.9], [1866.2, 404.6], (k) => {
-      climber(k, [2.25, 3.2], [0, 2.7], { seed: 3, leaves: 17, tints: roses, size: 0.4, rooted: true })
-      climber(k, [5.95, 6.65], [0, 2.5], { seed: 4, leaves: 17, tints: roses, size: 0.4, rooted: true })
+      rose(k, 2.75, 0.95, 2.35)
+      rose(k, 6.3, 0.75, 1.9)
     })
   },
 } satisfies Place

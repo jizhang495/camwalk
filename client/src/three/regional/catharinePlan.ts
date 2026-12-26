@@ -137,8 +137,10 @@ export const cavendish = {
     [2.35, -1.5],
     [0.2, -1.5],
   ] as Vec2[],
-  /** The maple between the drives of nos 21 and 23. */
-  tree: { at: [8.5, -4.95] as Vec2, girth: 0.12 },
+  /** The maple between the drives of nos 21 and 23, the lamp at the kerb before it and the car of no. 23. */
+  tree: { at: [8.25, -4.95] as Vec2, girth: 0.12 },
+  lamp: [8.2, -6.4] as Vec2,
+  car: { u: 9.85, v: -3.5 },
 }
 
 /** 67 and 69 Catharine Street, with a cut corner towards St Philip's Road. */
@@ -249,7 +251,18 @@ if (onJubilee) {
     solids.push(
       ...solidLine('cavendish-place-back', map([0, yard], [end, yard]), 0.12, 1.75),
       ...solidLine('cavendish-place-bed', map(...cavendish.planter), 0.2, 0.95),
-      solidPost('cavendish-place-maple', at(...cavendish.tree.at), 2 * cavendish.tree.girth, 3)
+      solidPost('cavendish-place-maple', at(...cavendish.tree.at), 2 * cavendish.tree.girth, 3),
+      solidPost('cavendish-place-lamp', at(...cavendish.lamp), 0.17, 3),
+      solidQuad(
+        'cavendish-place-car',
+        [
+          [-0.91, 2.2],
+          [0.91, 2.2],
+          [0.91, -2.2],
+          [-0.91, -2.2],
+        ].map(([u, v]) => at(cavendish.car.u + u, cavendish.car.v + v)) as [Vec2, Vec2, Vec2, Vec2],
+        1.46
+      )
     )
   }
 }
