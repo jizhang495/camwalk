@@ -416,8 +416,8 @@ export default {
             porchFoot: 'posts',
             hood: '#e8e6de',
 
-            paint: '#9d2f2a',
-            add: [garage(-2.4, 0, 1.4, 6.4, { paint: '#6a3029' })],
+            paint: '#84302b',
+            add: [garage(-2.4, 0, 1.4, 6.4, { paint: '#583c32' })],
             garden: 'fence',
             drive: 'front',
             paving: 'gravel',
