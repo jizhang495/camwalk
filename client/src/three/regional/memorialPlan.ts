@@ -1,6 +1,7 @@
 import { terrainHeight } from '@camwalk/shared'
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
+import { foundationLevel } from '../foundations'
 import { length, yawOf } from '../roadPlan'
 import { plot, type Floor } from './placeFloors'
 import { frameAt } from './solidSpans'
@@ -42,6 +43,8 @@ export const arch = {
   front: 3.5,
   /** Half the clear width of the doorway in the east front and between the columns in the west one. */
   door: 1.03,
+  /** Leaves of its iron gate, folded back along the passage: width, and hinge behind the recessed front. */
+  leaf: { w: 1, back: 0.52 },
   open: 1.2,
 }
 /** Distance of the three-storey part from the arch to its ends. */
@@ -51,7 +54,10 @@ export const tall = 27.3
 export const ashbyPassage = { x: -556.9, half: 0.64 }
 
 type Open = { solid: Vec2[][]; ceilings: Vec2[][]; walks: Vec2[][] }
-/** Ground floors with a way through, for navigation. The storeys above stay closed to the camera. */
+/**
+ * Ground floors with a way through, for navigation. The passage below the Ashby Court range
+ * has its ceiling here, the higher arch in `memorialCeilings`.
+ */
 export const memorialPassages = new Map<Feature, Open>()
 if (east?.points.length === 4) {
   const { half, way, wall, front, door, open } = arch
@@ -190,6 +196,25 @@ export const pines = [
   { at: [-514.8, -105.6] as Vec2, height: 10.6, crown: 12.5, girth: 0.62, lean: [-0.7, 0.3] as Vec2, seed: 2 },
 ]
 
+/**
+ * What closes the arch from above, for the camera: the vault, the entablature on the columns
+ * of both fronts and the lintel of the doorway. Heights are in map metres.
+ */
+export const memorialCeilings = east
+  ? (
+      [
+        [-arch.front, arch.front, arch.half, 7.9, 13],
+        [arch.front - 0.55, arch.front + 0.1, arch.way, 5.27, 6.3],
+        [-arch.front - 0.1, 0.55 - arch.front, arch.way, 5.27, 6.3],
+        [arch.front - 0.52, arch.front - 0.05, arch.door + 0.4, 3.25, 4.2],
+      ] as const
+    ).map(([from, to, half, low, high]) => ({
+      roof: [archAt(-half, to), archAt(half, to), archAt(half, from), archAt(-half, from)],
+      low: foundationLevel(east) + low,
+      high: foundationLevel(east) + high,
+    }))
+  : []
+
 type Quad = [Vec2, Vec2, Vec2, Vec2]
 const box = (at: (u: number, v: number) => Vec2, u: number, v: number, w: number, d: number): Quad => [
   at(u - w / 2, v - d / 2),
@@ -225,6 +250,11 @@ export const memorialSolids: [name: string, outline: Quad, height: number][] = [
     'cheek-' + i,
     box((x, v) => [x, v], (frontSteps.foot + frontSteps.back) / 2 + 1.9, z, 10.4, frontSteps.cheekWidth),
     1.1,
+  ]),
+  ...[-1, 1].map((s): [string, Quad, number] => [
+    'arch-gate-' + s,
+    box(archAt, s * (arch.door - 0.02), arch.front - arch.leaf.back - arch.leaf.w / 2, 0.06, arch.leaf.w),
+    3.1,
   ]),
   ['falling-warrior', box(frameAt(warrior.at, warrior.yaw), 0, 0, warrior.w, warrior.d), 1.5],
   ...pines.map(({ at: [x, z], girth }, i): [string, Quad, number] => [

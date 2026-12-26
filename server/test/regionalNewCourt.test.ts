@@ -69,6 +69,19 @@ test('The gate, the cloister and the tower of New Court are open to walkers', ()
     }
 })
 
+test('The tower, the gate and the cloister have a ceiling for the camera', () => {
+  for (const [name, plan, low, high] of [
+    ['tower', [tower.walk, (tower.north + tower.south) / 2], 2.4, 2.8],
+    ['gate', [gatehouse.middle, (gatehouse.north + gatehouse.south) / 2], 6, 6.8],
+    ['cloister', [(cloister.west + gatehouse.west) / 2, middle], 4.4, 4.9],
+  ] as [string, Vec2, number, number][]) {
+    const [x, z] = toMap(plan)
+    const ray = new R.Ray({ x, y: walkHeight(x, z) + 1, z }, { x: 0, y: 1, z: 0 })
+    const up = (world.castRay(ray, 30, true)?.timeOfImpact ?? Infinity) + 1
+    assert.ok(up > low && up < high, `The ${name} is open up to ${up} m`)
+  }
+})
+
 test('Routes lead through the gate and the tower', () => {
   const lengths = (line: Vec2[]) => line.slice(1).reduce((sum, p, i) => sum + distance(line[i], p), 0)
   for (const plan of [

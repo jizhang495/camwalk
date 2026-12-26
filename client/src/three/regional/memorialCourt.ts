@@ -322,7 +322,8 @@ function lobby(k: Kit, { x, floor, w = 1.7 }: Door, deep = 1.15) {
   for (const s of both)
     k.box(x + s * (w / 2 + 0.05), floor + h / 2, -deep / 2 - 0.1, 0.1, h, deep - 0.08, 'portland:#b9b1a0')
   k.box(x, doorHead + 0.05, -deep / 2 - 0.1, w + 0.2, 0.1, deep - 0.08, 'portland:#a59d8d')
-  k.box(x, floor - 0.05, -deep / 2 + 0.05, w, 0.1, deep + 0.2, 'portland:#9d9584')
+  // The step lies a centimetre over the brick below the opening.
+  k.box(x, floor - 0.038, -deep / 2 + 0.05, w, 0.1, deep + 0.2, 'portland:#9d9584')
   k.box(x, floor + h / 2, -deep - 0.02, w, h, 0.08, 'portland:#a89f8d')
   const top = Math.min(2.3, h - 0.12)
   k.box(x, floor + top / 2 + 0.03, 0.03 - deep, 1.12, top + 0.06, 0.1, timber)

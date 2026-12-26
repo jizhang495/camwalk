@@ -364,7 +364,7 @@ function doorway(k: Kit, base: number, door: number) {
     k.box(s * (door + 0.19), (3.25 + base) / 2, z, 0.38, 3.25 - base, 0.42, stone)
     k.box(s * (door + 0.06), 1.62, z + 0.02, 0.1, 3.26, 0.44, cap)
     // Each leaf stands against the jamb, inside the passage.
-    k.at(s * (door - 0.02), 0, z - 0.22, (s * Math.PI) / 2, () => {
+    k.at(s * (door - 0.02), 0, -arch.leaf.back, (s * Math.PI) / 2, () => {
       const l = s > 0 ? 0 : -1
       for (const x of [l + 0.03, l + 0.97]) k.box(x, 1.6, 0, 0.05, 3.1, 0.05, iron)
       for (const y of [0.1, 1, 2.6, 3.12]) k.box(l + 0.5, y, 0, 0.98, 0.05, 0.04, iron)
@@ -372,7 +372,7 @@ function doorway(k: Kit, base: number, door: number) {
     })
   }
   k.box(0, 3.54, z, 2 * door + 0.76, 0.58, 0.42, stone)
-  k.box(0, 3.3, z + 0.02, 2 * door + 0.22, 0.1, 0.44, cap)
+  k.box(0, 3.285, z + 0.02, 2 * door + 0.22, 0.1, 0.44, cap)
   k.box(0, 3.87, z + 0.03, 2 * door + 0.86, 0.09, 0.5, 'portland:#beb7a6')
   k.box(0, 3.98, z + 0.08, 2 * door + 1.06, 0.15, 0.62, stone)
   const y = 4.05,

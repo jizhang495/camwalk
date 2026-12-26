@@ -7,6 +7,8 @@ import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import { arcadeRoofs } from './johnsThirdPlan'
 import { raisedCeilings } from './sidgwickRaisedPlan'
+import { memorialCeilings } from './memorialPlan'
+import { newCourtCeilings } from './newCourtPlan'
 import { fisherCeilings } from './fisherPlan'
 import { crippsCeilings } from './crippsPlan'
 import { timberId, timberJetty, timberRing } from './bridgeRowPlan'
@@ -148,6 +150,10 @@ if (timber.length === 6) {
 }
 // The rooms over the passage through Richmond Terrace and St John's Road.
 overhead.push(...richmondCeilings)
+// The tower, the gate and the cloister of New Court at St John's College.
+overhead.push(...newCourtCeilings)
+// The memorial arch of Clare College, with the lintel and the entablatures in it.
+overhead.push(...memorialCeilings)
 // The Raised Faculty Building over the podium of the Sidgwick Site.
 overhead.push(...raisedCeilings)
 // The cloister and the link of the Fisher Building beside it.

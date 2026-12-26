@@ -169,3 +169,20 @@ function plate(
     return [x, datum + height(u, v), z]
   }) as Floor['corners']
 }
+
+/**
+ * What closes the ways through both buildings from above, as ceilings for the camera, in map
+ * metres. Each stands a little below the crown of the vault that is drawn there.
+ */
+export const newCourtCeilings = (
+  [
+    [[tower.walk - tower.half, tower.walk + tower.half], [tower.north, tower.south + 0.45], 2.75, 17],
+    [[gatehouse.west, gatehouse.east], [gatehouse.north, gatehouse.south], 6.5, 12],
+    [[cloister.west, gatehouse.west], [cloister.north, cloister.south], 4.8, 6.6],
+    [[gatehouse.east, cloister.east], [cloister.north, cloister.south], 4.8, 6.6],
+  ] as [Vec2, Vec2, number, number][]
+).map(([[w, e], [n, s], low, high]) => ({
+  roof: [[w, s] as Vec2, [e, s] as Vec2, [e, n] as Vec2, [w, n] as Vec2].map(toMap),
+  low: datum + low,
+  high: datum + high,
+}))

@@ -9,7 +9,7 @@ import { cityCollision } from '../../client/src/three/CitySurface'
 import { foundationLevel } from '../../client/src/three/foundations'
 import { Kit, rigid } from '../../client/src/three/kit'
 import { halfHeight, pedestrian, radius } from '../../client/src/three/motor'
-import { memorialFloors, memorialPassages } from '../../client/src/three/regional/memorialPlan'
+import { archAt, memorialFloors, memorialPassages } from '../../client/src/three/regional/memorialPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 
 const ids = ['w139285980', 'w139285981', 'w98523434', 'w139285983']
@@ -70,6 +70,11 @@ test('People walk from the drive through the memorial arch and below the Ashby C
     motor = pedestrian(world)
   world.step()
   try {
+    // The vault of the arch stops the camera.
+    const [x, z] = archAt(0, 0)
+    const up = new RAPIER.Ray({ x, y: walkHeight(x, z) + 1, z }, { x: 0, y: 1, z: 0 })
+    const vault = (world.castRay(up, 30, true)?.timeOfImpact ?? Infinity) + 1
+    assert.ok(vault > 7.5 && vault < 8.3, 'The arch is open up to ' + vault + ' m')
     const [[, arch], [, ashby]] = memorialPassages
     const lines: [string, Vec2[]][] = [
       ['Arch', [[-466, -123.2], ...arch.walks[0].slice().sort((a, b) => b[0] - a[0]), [-506, -122.9]]],
