@@ -46,34 +46,52 @@ export default {
         ],
       ],
     },
-  ],
-  blocks: [
-    // Three small stair entrances in the 32 m row. Keep the short end
-    // overlooking the bend free of canopies and outward projections.
-    [
-      'w48205330',
-      'courtFlats',
-      {
-        front: 2,
-        floors: 2,
-        eaves: 4.64,
-        ridge: 7.04,
-        roof: 'gable',
-        wall: 'gault:#bfa57e',
-        cover: 'concrete:#725144',
-        frame: '#e5e2d8',
-        trim: '#56453a',
-        bands: [[2.31, 0.14, 'brick:#975c43']],
-        glazing: 'top',
-        canopy: 'hood',
-        head: 2.06,
-        walls: {
-          0: ['WwwWwwWwwWww', 'WwwWwwWwwWww'],
-          1: ['.n.', '..w'],
-          2: ['WwnwWWwnwWWwnwW', 'WwDwWWwDwWWwDwW'],
-          3: ['w..w', 'w..n'],
-        },
+    // Three stair entrances under one ridge. The mapped end of the
+    // 32 m row leaves 44 cm beyond the kerb on the bend of w3875504.
+    // Stop the gable at the back of the pavement. Set the entrance face
+    // one brick back so the solid end also follows the smaller footprint.
+    {
+      type: 'buffHouse',
+      edge: 2,
+      stretch: [-1.1, 0],
+      setBack: 0.22,
+      depth: 11.12,
+      eaves: 4.64,
+      ridge: 7.04,
+      roof: 'gable',
+      wall: 'gault:#bfa57e',
+      cover: 'concrete:#725144',
+      frame: '#e5e2d8',
+      trim: '#56453a',
+      band: 'brick:#975c43',
+      bandAt: [2.31],
+      bandHigh: 0.14,
+      glazing: 'plain',
+      porch: 'hood',
+      heads: [2.06, 4.32],
+      tall: [1.19, 1.13],
+      lower: [
+        [0.12, 1.55, 3],
+        [0.32, 1.08, 2],
+        [0.68, 1.08, 2],
+        [0.88, 1.55, 3],
+      ],
+      upperWindows: [
+        [0.12, 1.55, 3],
+        [0.32, 1.08, 2],
+        [0.5, 0.78, 1],
+        [0.68, 1.08, 2],
+        [0.88, 1.55, 3],
+      ],
+      walls: {
+        left: { upper: [[0.49, 0.79, 1]], lower: [[0.71, 1.1, 2]] },
+        right: { upper: [[0.2, 1.12, 2]], lower: [[0.82, 0.78, 1]] },
       },
-    ],
+      garden: 'open',
+      paving: 'block',
+      drive: 'none',
+      bins: false,
+      homes: [['w48205330', 'CCC']],
+    },
   ],
 } satisfies StreetStudy

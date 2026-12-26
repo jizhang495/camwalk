@@ -205,6 +205,11 @@ export default {
     {
       type: 'cottage',
       edge: 3,
+      // The mapped end wall leaves only 42 cm beyond the Richmond Road
+      // kerb. Fit it to the back of the 1.65 m footway. An estimated
+      // brick's setback gives the corner its own collision outline.
+      stretch: [-1.25, 0],
+      setBack: 0.22,
       eaves: 5.35,
       ridge: 7.75,
       depth: 9.2,

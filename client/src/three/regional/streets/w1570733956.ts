@@ -48,10 +48,10 @@ const south = {
 export default {
   // A few cars on the west, leaving the bend and both junctions clear.
   parking: [
-    [2, 36.6, 1.96, 3],
-    [2, 43.2, 1.96, 1],
-    [2, 54.5, 1.96, 5],
-    [2, 67.6, 1.96, 0],
+    [2, 36.6, 1.9, 3],
+    [2, 43.2, 1.9, 1],
+    [2, 54.5, 1.9, 5],
+    [2, 67.6, 1.9, 0],
   ],
   posts: [
     [2, -1, 18.5, 'lamp'],
