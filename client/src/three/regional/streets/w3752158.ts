@@ -233,7 +233,7 @@ export default {
           ],
         ],
       },
-      18,
+      13,
       5.94
     ),
     // 79 to 83, without chimneys.
