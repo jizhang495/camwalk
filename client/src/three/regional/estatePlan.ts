@@ -3,6 +3,7 @@ import { libraryId, libraryOpen } from './annsLibraryPlan'
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import { chapelCourtOpen } from './chapelCourtPlan'
+import { batemanOpen } from './batemanPlan'
 import { bridgeArcadeOpen } from './bridgeArcadePlan'
 import { bridgeLaneOpen } from './bridgeLanePlan'
 import { crippsOpen } from './crippsPlan'
@@ -303,6 +304,7 @@ for (const site of region.buildings)
   else if (site.id === ridleyId) flats.set(site, ridleyGround)
   else if (forecourtOpen.has(site)) flats.set(site, forecourtOpen.get(site)!)
   else if (youngCampusOpen.has(site)) flats.set(site, youngCampusOpen.get(site)!)
+  else if (batemanOpen.has(site)) flats.set(site, batemanOpen.get(site)!)
 /**
  * What navigation needs of each block, and of the homes over a passage: the solid parts of the
  * ground floor, the ceilings of the open rest and the ways through it. The cloister below the

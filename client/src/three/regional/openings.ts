@@ -72,6 +72,7 @@ import { philipsMillRings } from './philipsMillPlan'
 import { shopRings } from './cromwellShopsPlan'
 import { anLacRing } from './anLacPlan'
 import { hawkesRing } from './hawkesPlan'
+import { zimbabweId, zimbabweRing } from './zimbabwePlan'
 import { linnettCeilings, sturtonRings } from './sturtonHallsPlan'
 import { doors, toMap, type UV } from './rayDolbyDecks'
 import { criminology, criminologyRing, teachingCeilings } from './teachingPlan'
@@ -304,6 +305,8 @@ openRings.set(wc.id, wcRing)
 const brae = points(castlebrae)
 if (brae.length === 16) openRings.set(castlebrae, castlebraeRing(brae))
 
+// The door of 28 Thompson's Lane stands at the head of brick steps beside its gable.
+openRings.set(zimbabweId, zimbabweRing(points(zimbabweId)))
 // The loggia of the flats on Honey Hill lies open to the green.
 for (const [id, outline] of honeyRings) openRings.set(id, outline)
 // The glass front of Pound Hill House stands back behind its column.
