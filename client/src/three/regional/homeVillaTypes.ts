@@ -16,6 +16,8 @@ export type FrontGable = {
   top?: number
   /** Where its slopes begin. Default: the main eaves. Lower or higher gives short or tall side walls. */
   low?: number
+  /** A round head over concave (Dutch) or double-curved (ogee) masonry shoulders. */
+  curve?: 'dutch' | 'ogee'
   /** How far it stands in front of the wall, as over a tall bay. It rests on brackets where no bay carries it. */
   out?: number
   /** Default: the upper wall. */

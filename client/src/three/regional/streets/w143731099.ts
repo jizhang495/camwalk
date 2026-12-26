@@ -166,9 +166,9 @@ export default {
         floors: 3,
         ground: 3.2,
         eaves: 8.47,
-        // The rear wall is oblique. A 24 cm brick strip on the left
-        // puts the opening 12 cm towards the deeper jamb so the floor
-        // reaches the exit across the whole mapped walking line.
+        // Estimate a 4.85 m opening with an extra 24 cm of brick on
+        // the left. The rear wall is oblique. Its two jambs are about
+        // 7.07 m and 7.55 m behind the front, measured on the map.
         walls: { 3: ['.W', '.T'], 1: ['ww', '..'] },
         widths: { 3: [0.24, 5.95] },
         sizes: { ...crescent.sizes, T: [4.85, 2.94, 0], W: [3.04, 1.5, 3] },

@@ -2,6 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { coat, colourOf, dim, face, flat, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
 import { casement, leanRoof, onFacet, paintWall, paintWindow, room, type Hole } from './homeFronts'
+import { curvedFront } from './homeGableProfile'
 import { clip, courseHigh, frontBays, roofHeight, type HomePlan, type PlacedBay, type Plane } from './homePlan'
 import { alongEdge, creases, tiles, type Slope } from './homeRoof'
 import type { Finish } from './homeTypes'
@@ -23,7 +24,7 @@ function hung(finish: string, foot: number): Coat {
   return finish.startsWith('tile') ? { ...paint, drop: foot } : paint
 }
 /** Roof across the main slope, with its ridge, valleys, barge boards and side walls. */
-function crossRoof(k: Kit, plan: HomePlan, about: CrossRoof, sides: Coat) {
+function crossRoof(k: Kit, plan: HomePlan, about: CrossRoof, sides: Coat, parapet = false) {
   const { options, far } = plan
   const { u0, u1, front, base, low, apex, within, hip, cut } = about
   const main = plan.main.planes.find((p) => p[1] > 0.05)!
@@ -33,20 +34,22 @@ function crossRoof(k: Kit, plan: HomePlan, about: CrossRoof, sides: Coat) {
   const trim = options.trim ?? white
   /** Where the main slope reaches a height. */
   const meets = (u: number, y: number) => (y - main[2] - main[0] * u) / main[1]
+  // A raised parapet has its own 20 cm returns at the front.
+  const start = parapet ? front + 0.2 : front
   // Side walls, mostly hidden below the main slope.
   for (const s of [0, 1]) {
     if (s === cut) continue
     const u = s ? u1 : u0
     const back = meets(u, low)
-    if (back - front < 0.04 || low - base < 0.02) continue
+    if (back - start < 0.04 || low - base < 0.02) continue
     const [a, b]: Vec2[] = s
       ? [
-          [u, front],
+          [u, start],
           [u, back],
         ]
       : [
           [u, back],
-          [u, front],
+          [u, start],
         ]
     alongEdge(k, a, b, (w) => panel(k, 0, w, base, low, 0, shaded(sides, 0.92), a[1]))
   }
@@ -63,8 +66,9 @@ function crossRoof(k: Kit, plan: HomePlan, about: CrossRoof, sides: Coat) {
     [-slope, 0, low + slope * u1],
   ]
   if (hip) planes.push([0, slope, low - slope * (front - 0.02)])
-  const [l, r] = [Math.max(u0 - beside, within[0]), Math.min(u1 + beside, within[1])]
-  const near = front - ahead
+  const verge = parapet ? 0 : beside
+  const [l, r] = [Math.max(u0 - verge, within[0]), Math.min(u1 + verge, within[1])]
+  const near = parapet ? front + 0.08 : front - ahead
   let back = Math.min(plan.depth, meets(mid, apex) + 0.05)
   // Near a hip the main roof is lower than this ridge, which then runs on to the slope at the back.
   const rear = plan.main.planes.find((p) => p[1] < -0.05)
@@ -129,6 +133,7 @@ function crossRoof(k: Kit, plan: HomePlan, about: CrossRoof, sides: Coat) {
     const deep = v - near
     if (!hip && deep > 0.2) k.box(u + (s ? -1 : 1) * 0.07, y - 0.03, -(v + near) / 2, 0.15, 0.1, deep, trim)
   }
+  if (parapet) return
   k.at(0, 0, -front, 0, () => {
     if (hip) {
       k.box(mid, low - slope * beside - 0.01, ahead / 2, u1 - u0 + 2 * beside, 0.1, ahead, trim)
@@ -278,16 +283,19 @@ export function paintGables(k: Kit, plan: HomePlan) {
     if (gable.window && !far && cut === undefined) {
       const [wide, lights, high = 1.05, sill = 0.42] = gable.window
       const from = base + sill
-      const w = Math.min(wide, 2 * half - 0.5)
+      const w = Math.min(wide, 2 * half - 0.5, gable.curve ? half * 0.72 : Infinity)
       // The corners keep a hand's breadth below the slopes.
       const most = apex - ((w / 2 + 0.2) / half) * (apex - low)
       const top = Math.min(from + high, most)
       if (top - from > 0.4)
         hole = { kind: 'window', x: mid, w, low: from, top, deep: 0.045, lights, plain: true }
     }
-    crossRoof(k, plan, about, paint)
+    // The curved head and its coping rise clear of a lower slate ridge.
+    const roof = gable.curve ? { ...about, apex: low + 0.74 * (apex - low) } : about
+    crossRoof(k, plan, roof, paint, !!gable.curve)
     k.at(0, 0, -front, 0, () => {
-      gableFace(k, about, paint, hole)
+      if (gable.curve) curvedFront(k, about, gable.curve, paint, options.upstand ?? trim, far, hole)
+      else gableFace(k, about, paint, hole)
       if (hole) {
         const { x, w, low: a, top: b, lights } = hole
         const glazing = options.glazing === 'sash' ? 'plain' : (options.glazing ?? 'mixed')
@@ -299,8 +307,9 @@ export function paintGables(k: Kit, plan: HomePlan) {
         if (top > base + sill + 0.3)
           k.box(mid, (base + sill + top) / 2, 0.01, wide, top - base - sill, 0.03, room(seed))
       }
-      if (gable.timber && !far) gableTimber(k, about, gable.timber, hole)
-      if (options.finial && !far && cut !== 0) spike(k, mid, apex, ahead - 0.06, options.finial)
+      if (gable.timber && !far) gableTimber(k, roof, gable.timber, hole)
+      if (options.finial && !far && cut !== 0)
+        spike(k, mid, apex, gable.curve ? -0.1 : ahead - 0.06, options.finial)
     })
     if (front > -0.05) continue
     const [l, r] = [cut === 0 ? mid : u0, cut === 1 ? mid : u1]

@@ -46,6 +46,8 @@ export type Opening = {
   top: number
   /** Depth of a recess, or of the parking below the block. */
   deep: number
+  /** Rear jambs of a skew passage in plan coordinates, left and right from the entrance. */
+  exit?: [Vec2, Vec2]
   lights: number
   floor: number
   /** Floor level of the opening. */
@@ -985,6 +987,10 @@ function passageExit(walls: Wall[], entry: Wall, o: Opening, out: Vec2) {
     wall.openings.push({ ...o, x, w, letter: 'O', cell: [x - w / 2, x + w / 2] })
   }
   const half = o.w / 2
+  const span = lengthOf(entry)
+  const [u, v] = [(entry.p[0] - entry.q[0]) / span, (entry.p[1] - entry.q[1]) / span]
+  const across = ([x, y]: Vec2) => (x - out[0]) * u + (y - out[1]) * v
+  const beyond = ([x, y]: Vec2) => (x - out[0]) * v - (y - out[1]) * u
   for (const wall of walls) {
     if (wall.kind !== 'outer' || wall === entry) continue
     const d = lengthOf(wall)
@@ -992,18 +998,26 @@ function passageExit(walls: Wall[], entry: Wall, o: Opening, out: Vec2) {
     const x = (out[0] - wall.p[0]) * du + (out[1] - wall.p[1]) * dv
     const off = Math.abs((out[0] - wall.p[0]) * dv - (out[1] - wall.p[1]) * du)
     if (off > 0.3 || x < half || x > d - half) continue
-    return cut(wall, x, o.w)
+    cut(wall, x, o.w)
+    // out is one 5 cm sample past the measured centre depth. If a jamb
+    // still lies beyond it, a square cut leaves a solid wedge in the exit.
+    // Only follow a single exit entirely between the entrance jambs.
+    // This retains the two wall openings and cannot widen either side.
+    const left = along(wall, x + half)
+    const right = along(wall, x - half)
+    const l = across(left),
+      r = across(right)
+    if (l > 0 && l <= half && r < 0 && r >= -half && (beyond(left) > 0 || beyond(right) > 0))
+      o.exit = [left, right]
+    return
   }
   // A survey point can fall inside the opening, as at Scholars Walk. Project
   // both jambs onto the near-straight wall. Never cut just one side or turn
   // a corner into an opening.
-  const d = lengthOf(entry)
-  const [u, v] = [(entry.p[0] - entry.q[0]) / d, (entry.p[1] - entry.q[1]) / d]
-  const across = ([x, y]: Vec2) => (x - out[0]) * u + (y - out[1]) * v
   for (const a of walls) {
     if (a.kind !== 'outer') continue
     const x = across(a.q)
-    if (Math.abs(x) >= half || Math.abs((a.q[0] - out[0]) * v - (a.q[1] - out[1]) * u) > 0.3) continue
+    if (Math.abs(x) >= half || Math.abs(beyond(a.q)) > 0.3) continue
     const b = walls.find((w) => w.kind === 'outer' && w.p[0] === a.q[0] && w.p[1] === a.q[1])
     if (!b || across(a.p) > -half || across(b.q) < half) continue
     const left = (x - across(a.p)) / lengthOf(a)
@@ -1234,8 +1248,8 @@ export function planBlock([id, type, changes]: BlockRow, street: Feature[]): Blo
           const ring = [
             beside(wall, o.x - o.w / 2, 0.05),
             beside(wall, o.x + o.w / 2, 0.05),
-            beside(wall, o.x + o.w / 2, -deep),
-            beside(wall, o.x - o.w / 2, -deep),
+            o.exit?.[1] ?? beside(wall, o.x + o.w / 2, -deep),
+            o.exit?.[0] ?? beside(wall, o.x - o.w / 2, -deep),
           ]
           plan.under.push({ ring, through: o.letter === 'T' })
           continue
@@ -1297,7 +1311,7 @@ function triangles(ring: Vec2[]) {
   }
   return [...result, left]
 }
-/** Keep what lies outside a rectangle. */
+/** Keep what lies outside a convex opening. */
 function without(ring: Vec2[], hole: Vec2[]) {
   const result: Vec2[][] = []
   let rest = ring

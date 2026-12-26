@@ -14,7 +14,11 @@ import type { StreetStudy } from '../streetStudies'
 //
 // Estimates: doors and their colours where a hedge hides them, backs, end walls and garden depths.
 // The houses w134814883, w134814867, w134814882, w134814873, w134802636 and w171236160 were not seen
-// from the front and follow their neighbours. The kit draws the curved gables of w134822933 straight.
+// from the front and follow their neighbours. The shoulder radii on w134822933 are estimates.
+// Google Street View, September 2020: ochre stock with red dressings, concave shoulders and a
+// short step to a semicircle nearly half the width. April 2026: right crest visible past scaffolding.
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=fg-qeDnuReBiJF-9pl7Cpw&heading=128&pitch=13
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=BEPbdRd739uxtjdlfthnAA&heading=128&pitch=13
 const gault = 'gault:#958b72',
   dark = 'gault:#8b8069',
   yellow = 'gault:#a2946f',
@@ -278,8 +282,8 @@ export default {
       rear: [6, 6.8, 'lean'],
       porch: 'round',
       bay: { wide: 2.9, out: 0.8, top: 'parapet', at: 0.66, lights: 1, ...coat(cream) },
-      gables: [{ wide: 4.2, at: 0.66, top: 9.1, window: attic }],
-      upstand: '#d8cfb6',
+      gables: [{ wide: 4.2, at: 0.66, top: 9.1, curve: 'dutch', wall: yellow, window: attic }],
+      upstand: terracotta,
       garden: 'wall',
       homes: [['w134822933', 'LR', { each: { 0: { paint: '#26282a' }, 1: { paint: '#6a2f2c' } } }]],
     },
