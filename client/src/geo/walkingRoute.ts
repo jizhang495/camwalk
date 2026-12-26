@@ -942,6 +942,8 @@ const gardenWalks = new Set([
   // The paths between the porches and the railings of Winstanley Court.
   'w1007077604',
   'w1007077607',
+  // The lane between 50 and 52 Maids' Causeway, at an angle to the grid.
+  'w3986813',
 ])
 function grid() {
   const graph = navigationGrid()
