@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "St John’s College Hall from First Court",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0007/P7281904.html",
+      "windows": "The view of 28 July 2000 shows the two canted bays on the east, tall traceried windows between buttresses and a battlemented parapet."
+    },
+    {
+      "name": "Hall from Second Court",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0007/P7261872.html",
+      "windows": "The view of 26 July 2000 shows the flat west side, three-light pointed openings and a row of gables carrying across to the Hall screens."
+    },
+    {
+      "name": "Hall and former Master’s Lodge",
+      "source": "https://www.british-history.ac.uk/rchme/cambs/pp187-202",
+      "windows": "The 1959 Royal Commission description distinguishes the two oriels, the enlargement of 1863–65 and the hexagonal louvre of 1703 on the ridge."
+    }
+  ],
+  "issues": [
+    "JOH012 uses both mapped bay outlines. The sill levels, transoms, roof pitch and height of the louvre are estimated. The stone tracery is simplified and individual armorial panes are omitted.",
+    "The screens doorway and the smaller bell cupola fall on the adjoining JOH013 footprint."
+  ]
+}

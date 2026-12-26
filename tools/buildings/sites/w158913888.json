@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "North and south ranges of Second Court, St John’s College",
+      "source": "https://commons.wikimedia.org/wiki/File:St_John%27s_College_Cambridge_Second_Court_Panorama.jpg",
+      "windows": "The January 2009 panorama shows ten main gables on each long elevation. Both ranges have stone mullions, labels over the openings, stair doors and a central projecting window with lamps below."
+    },
+    {
+      "name": "Combination Room oriel",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0002/P2260185.html",
+      "windows": "The photograph of 26 February 2000 shows the canted oriel, panelled apron, brackets and cresting."
+    },
+    {
+      "name": "Shrewsbury Tower from Second Court",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0007/P7281900.html",
+      "windows": "On 28 July 2000 the east side showed paired windows flanking the niche, a wider four-light opening above and three armorial panels over the gate."
+    },
+    {
+      "name": "Shrewsbury Tower from Third Court",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0007/P7261870.html",
+      "windows": "The west face on 26 July 2000 has one central window per upper storey. The octagonal towers have narrow stair lights, pale quoins and battlements."
+    },
+    {
+      "name": "Chapel Court side and stairs",
+      "source": "https://www.british-history.ac.uk/rchme/cambs/pp187-202",
+      "windows": "The 1959 Royal Commission inventory and plan identify the projecting north entry, the stairs in the corners of Second Court and the different treatments of the two gate fronts."
+    },
+    {
+      "name": "Kitchen Lane side",
+      "source": "https://architecturetoday.co.uk/old-meets-new-mcw-st-johns-college-cambridge/",
+      "windows": "Aerial photographs taken on 26 January 2023 show the outer stacks, smaller gabled windows and the new copper roof against the south range."
+    }
+  ],
+  "issues": [
+    "JOH014 includes three sides of the court. The rear windows, stack spacing, roof junctions and turret heights are estimates. Carved figures, heraldry and finials are simplified.",
+    "The mapped paths end at solid building outlines. The Shrewsbury and side gates are shown closed. There is no navigable link through the ranges."
+  ]
+}
