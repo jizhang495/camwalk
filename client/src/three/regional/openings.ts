@@ -87,6 +87,7 @@ import { castlebrae, castlebraeCeilings, castlebraeRing } from './castlebraePlan
 import { southRings } from './fitzroySouthPlan'
 import { manorRings } from './manorPlan'
 import { burleighRings } from './burleighPlan'
+import { arcade as kingStreetArcade, arcadeCeiling, kingStreetNorthRings } from './kingStreetNorthPlan'
 
 // The map draws one outline for all storeys. These buildings stand open below
 // or beside an upper floor, so walkers need the outline of the lower walls.
@@ -234,6 +235,8 @@ openRings.set(championId, championRing(points(championId)))
 // The doors of the King Street Run stand in a porch. The gable of Jakenett's Almshouses is straight.
 openRings.set(runId, runRing(points(runId)))
 openRings.set(almsId, almsRing)
+// Cromwell Court has an arcade before its shops, and the almshouses beside it stand behind railings.
+for (const [id, walls] of kingStreetNorthRings(points)) openRings.set(id, walls)
 // St Martin's Church is narrower than its outline, and its main doors stand in a recess.
 openRings.set('w165213144', churchRing)
 // Christ Church on Newmarket Road has a wider glass porch than the map shows.
@@ -340,6 +343,11 @@ overhead.push(...graftonCeilings)
 overhead.push(...castlebraeCeilings)
 // The flats of Timber Works over the two ways through them.
 overhead.push(...timberCeilings)
+// The first floor of Cromwell Court over the arcade.
+{
+  const floor = terrainHeight(...arcadeCeiling[0])
+  overhead.push({ roof: arcadeCeiling, low: floor + kingStreetArcade.head, high: floor + 5.9 })
+}
 // The rooms over the lane and the passage of Napier Street.
 overhead.push(...napierCeilings)
 

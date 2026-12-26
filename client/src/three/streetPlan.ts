@@ -46,6 +46,7 @@ import { bridgeArcadeEdges } from './regional/bridgeArcadePlan'
 import { bridgeRowEdges } from './regional/bridgeRowPlan'
 import { graftonEdges } from './regional/graftonPlan'
 import { kingStreetEastEdges } from './regional/kingStreetEastPlan'
+import { kingStreetNorthEdges } from './regional/kingStreetNorthPlan'
 import { clareCourtEdges } from './regional/clareCourtPlan'
 import { magdaleneCrippsEdges } from './regional/magdaleneCrippsPlan'
 import { chestertonHouseEdges } from './regional/wentworthPlan'
@@ -421,6 +422,7 @@ const newerWalls = [
   ...newnhamTerraceEdges,
   ...graftonEdges,
   ...kingStreetEastEdges,
+  ...kingStreetNorthEdges,
   ...clareCourtEdges,
   ...magdaleneCrippsEdges,
   ...chestertonHouseEdges,
