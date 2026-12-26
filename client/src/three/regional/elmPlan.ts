@@ -81,6 +81,23 @@ export const bins = (
   yaw: yawOf(terrace[7], terrace[0]),
   kind,
 }))
+/** Shrubs of the front gardens: metres along the terrace, metres out, height, width and kind of leaf. */
+export type Leaf = 'laurel' | 'light' | 'ivy' | 'silver'
+export const gardenShrubs: [u: number, out: number, high: number, wide: number, leaf: Leaf][] = [
+  [2.7, 1.6, 1.5, 1.5, 'laurel'],
+  [5.9, 0.5, 2.1, 1, 'light'],
+  [7.4, 0.7, 1.3, 1.1, 'silver'],
+  [9.6, 4.1, 1.7, 1.6, 'light'],
+  [10.1, 2.4, 1.1, 1.2, 'ivy'],
+  [14.9, 1, 2.4, 1.3, 'laurel'],
+  [16.7, 4.7, 1.6, 1.5, 'light'],
+  [17.9, 3, 0.9, 1, 'silver'],
+  [19.1, 0.6, 1.4, 0.9, 'ivy'],
+  [22.8, 1.1, 1.8, 1.2, 'laurel'],
+  [24.6, 5.2, 1.5, 1.5, 'silver'],
+  [25.6, 3.4, 1, 1.1, 'light'],
+  [30.2, 5.6, 1.2, 0.9, 'ivy'],
+]
 /** The clipped yew of 9 Jesus Terrace behind the corner wall. */
 export const yew = { at: [774.6, -171.2] as Vec2, wide: 4.5, high: 6.1 }
 export const cornerWall: Vec2[] = [
@@ -152,6 +169,17 @@ export const northWalls: Vec2[][] = [
   [northFrame(22.8, 0.1), northFrame(22.8, 3.1), northFrame(30.2, 3.75), northFrame(30.2, 0.1)],
   [northFrame(38, 0.1), northFrame(38, 4.2), northFrame(45.3, 4.8), northFrame(45.3, 0.1)],
 ]
+/** Ivy and shrubs over those walls: metres along and out, height, width. */
+export const courtShrubs: [u: number, out: number, high: number, wide: number][] = [
+  [7.8, 2.05, 1.7, 1.4],
+  [15.3, 2.65, 2, 1.6],
+  [24, 3.4, 2.2, 1.6],
+  [26.6, 3.6, 1.9, 1.6],
+  [29, 3.85, 2.3, 1.7],
+  [39.2, 4.45, 2.4, 1.7],
+  [41.8, 4.65, 2.1, 1.7],
+  [44.2, 4.85, 2.6, 1.8],
+]
 /** The low addition at the east end of No. 16, which comes a little nearer the path. */
 export const addition = {
   frame: frameAt([752.6, -159.8], yawOf([752.6, -159.8], [759.6, -155.4])),
@@ -161,6 +189,31 @@ export const addition = {
   back: -3,
   high: 2.45,
 }
+/** Low wall of the garden behind No. 16, round the corner of Clarendon Street and Elm Street, with
+ * shrubs that hang over it: https://www.geograph.org.uk/photo/710715 (22 February 2008). */
+export const backWall: Vec2[] = [
+  [754.9, -164.95],
+  [758.7, -171.6],
+  [759.6, -172.4],
+  [760.8, -172.2],
+  [770.6, -164.9],
+]
+export const backShrubs: [x: number, z: number, high: number, wide: number, leaf: Leaf][] = [
+  [757.5, -167.2, 1.9, 1.7, 'silver'],
+  [759.3, -170, 2.6, 2, 'ivy'],
+  [761.6, -169.9, 3, 2.3, 'laurel'],
+  [764.3, -167.9, 2.7, 2.1, 'ivy'],
+  [767, -165.8, 2.2, 1.9, 'light'],
+  [769, -164.1, 1.8, 1.6, 'laurel'],
+]
+/** Boards between the addition of No. 16 and Orchard Court. */
+export const backGate: Vec2[] = [
+  [762, -154.35],
+  [764.35, -154.15],
+]
+/** Timber pole with its wires and the bins at the corner of the outhouse. */
+export const elmPole: Vec2 = [761.5, -173.15]
+export const cornerBins = [137, 137.75].map((s, i) => ({ at: elm.at(s, 2.6), yaw: elm.yaw(s) + Math.PI, kind: 2 - 2 * i }))
 /** Railing on a low wall round the west end of No. 16. */
 export const westRail: Vec2[] = [
   [754.6, -164.95],

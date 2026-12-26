@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../../../geo'
-import { behind, facing, offsetAt, parkedRow, solids, type Thing } from '../../laidStreet'
+import { behind, boxAt, facing, offsetAt, parkedRow, solids, type Thing } from '../../laidStreet'
 import { backs, kerbs, victoria } from '../../parkerStreets'
 import type { PlacePlan } from '../../places'
 
@@ -75,7 +75,8 @@ export const lamp = { at: behind(victoria, south, 94, 0.38), yaw: facing(victori
 export const churchLamp = { at: wall('south', 120.3, 0.16), yaw: facing(victoria, south, 120.3) }
 export const plates = [
   { at: behind(victoria, north, 70.2, 0.3), yaw: facing(victoria, north, 70.2) },
-  { at: behind(victoria, north, 17.4, 0.3), yaw: facing(victoria, north, 17.4) },
+  // Between the first two cars, out of the view of Victoria Hall
+  { at: behind(victoria, north, 24.4, 0.3), yaw: facing(victoria, north, 24.4) },
   { at: behind(victoria, south, 21.4, 0.34), yaw: facing(victoria, south, 21.4) },
 ]
 
@@ -86,9 +87,7 @@ export default {
   solids: [
     ...solids.cars(cars),
     ...solids.bins(bins),
-    ...solids
-      .bins([{ ...tradeBin, kind: 0 }])
-      .map(([, outline, height]): ReturnType<typeof solids.bins>[number] => ['trade-bin', outline, height]),
+    ['trade-bin', boxAt(tradeBin.at, tradeBin.yaw, 1.4, 0.98), 1.2],
     ...solids.bikes(bikes),
     ...solids.posts('pole', [pole], 0.3, 8),
     ...solids.posts('lamp', [lamp.at, churchLamp.at], 0.18, 6),

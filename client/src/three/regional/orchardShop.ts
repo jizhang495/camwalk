@@ -14,7 +14,7 @@ import { slope } from './wesleyCourt'
 // Eaves and ridge follow the 2022 height survey. The fascia carries no name.
 const coat = 'paintedStock:#efeeea',
   white = '#f0eee7',
-  green = 'enamel:#2f7d61',
+  green = 'enamel:#2b5f4f',
   deep = 'enamel:#27694f',
   dark = 'enamel:#231d19',
   tileBlack = 'stock:#746960',

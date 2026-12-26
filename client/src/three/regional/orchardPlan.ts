@@ -244,11 +244,26 @@ export const gardenWall = {
   high: 0.92,
   deep: 0.24,
 }
-/** Railing on that corner, from the last bed round to the wall. */
+/** Railing on that corner, from the wall round to the last bed. */
 export const cornerBed: Vec2[] = [
   [744.6, -167],
   [743.35, -168.1],
+  [741.88, -169.16],
 ]
+/** Shrubs of that garden: metres along the wall and behind it, height and width. A laurel and a
+ * red-leaved climber stood there in February 2022, the two low ones are estimates. */
+export const cornerShrubs: { at: Vec2; high: number; wide: number }[] = (
+  [
+    [0.58, 1.1, 2.9, 2.6],
+    [0.84, 0.7, 2, 1.7],
+    [0.28, 0.8, 0.8, 1],
+    [0.4, 0.75, 1, 1.1],
+  ] as const
+).map(([t, back, high, wide]) => {
+  const [[x, z], [u, v]] = gardenWall.line,
+    w = Math.hypot(u - x, v - z)
+  return { at: [x + (u - x) * t + ((v - z) / w) * back, z + (v - z) * t - ((u - x) / w) * back], high, wide }
+})
 
 export type Lamp = { at: Vec2; yaw: number }
 export const lamps: Lamp[] = [24, 60, 91, 119].map((s) => ({

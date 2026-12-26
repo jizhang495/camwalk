@@ -15,6 +15,7 @@ import {
   bollard,
   clarendonNorth,
   cornerBed,
+  cornerShrubs,
   gardenWall,
   lamps,
   plate,
@@ -110,33 +111,31 @@ const place: Place = {
       yield
     }
     // The corner bed of No. 13 and the low wall of its garden.
-    const [c, d] = cornerBed
-    terrain(k, () =>
-      k.at((c[0] + d[0]) / 2, 0, (c[1] + d[1]) / 2, yawOf(d, c), () => {
-        const w = Math.hypot(c[0] - d[0], c[1] - d[1])
-        k.box(0, 0.05, 0, w, 0.16, 0.16, 'stone:#a69e8e')
-        railings(k, [-w / 2, 0], [w / 2, 0], 0.1, 0.98, 0.13)
-      })
-    )
+    cornerBed.slice(1).forEach((d, i) => {
+      const c = cornerBed[i]
+      terrain(k, () =>
+        k.at((c[0] + d[0]) / 2, 0, (c[1] + d[1]) / 2, yawOf(d, c), () => {
+          const w = Math.hypot(c[0] - d[0], c[1] - d[1])
+          k.box(0, 0.05, 0, w, 0.16, 0.16, 'stone:#a69e8e')
+          railings(k, [-w / 2, 0], [w / 2, 0], 0.1, 0.98, 0.13)
+        })
+      )
+    })
     brickWall(k, gardenWall.line, gardenWall.high, 'stock:#c2bfae', 'stock:#a29f90', gardenWall.deep)
-    const [a, b] = gardenWall.line,
-      along = (t: number, back: number): Vec2 => {
-        const w = Math.hypot(b[0] - a[0], b[1] - a[1])
-        return [
-          a[0] + (b[0] - a[0]) * t + ((b[1] - a[1]) / w) * back,
-          a[1] + (b[1] - a[1]) * t - ((b[0] - a[0]) / w) * back,
-        ]
-      }
-    // Laurel and a red-leaved climber behind it, as in February 2022.
-    for (const [t, back, high, wide, tints] of [
-      [0.58, 1.1, 2.9, 2.6, ['#4e6f3a', '#5d8045', '#43602f', '#6f9152']],
-      [0.84, 0.7, 2, 1.7, ['#8a4a3a', '#9c5a44', '#74483a', '#6d7a44']],
-      [0.28, 0.8, 0.8, 1, greens[0]],
-      [0.4, 0.75, 1, 1.1, greens[2]],
-    ] as const) {
-      const [x, z] = along(t, back)
-      bush(k, x, z, high, wide, [...tints], 1.1)
-    }
+    for (const [i, { at, high, wide }] of cornerShrubs.entries())
+      bush(
+        k,
+        ...at,
+        high,
+        wide,
+        [
+          ['#4e6f3a', '#5d8045', '#43602f', '#6f9152'],
+          ['#8a4a3a', '#9c5a44', '#74483a', '#6d7a44'],
+          greens[0],
+          greens[2],
+        ][i],
+        1.1
+      )
     yield
     for (const { at, yaw } of lamps) column(k, at, yaw, 5.6)
     drawBins(k, bins)

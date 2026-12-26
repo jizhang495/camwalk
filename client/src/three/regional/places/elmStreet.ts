@@ -5,17 +5,23 @@ import { yawOf } from '../../streetPlan'
 import { plainLight } from '../earlStreetParts'
 import {
   addition,
+  backGate,
+  backShrubs,
+  backWall,
   bins,
   bollards,
   cars,
+  cornerBins,
   cornerWall,
   courtBeds,
   courtFront,
+  courtShrubs,
   edgeOut,
   elm,
   fences,
   front,
   gablets,
+  gardenShrubs,
   northFrame,
   northWalls,
   outhouse,
@@ -30,13 +36,15 @@ import {
   yardLine,
   yardWall,
   yew,
+  elmPole,
 } from '../elmPlan'
 import { bush } from '../orchardPlants'
-import { bins as drawBins, column, parked, stand } from '../parkerFurniture'
+import { bins as drawBins, column, parked, stand, wirePole } from '../parkerFurniture'
+import { noWaiting } from '../yardParts'
 import { brick, gable, railings } from '../parkerParts'
 import { opening } from '../../blocks/botolphMasonry'
 import type { Place } from '../placePainters'
-import { along, gardenWall, pave } from '../placeParts'
+import { along, boardFence, gardenWall, pave } from '../placeParts'
 import { slope } from '../wesleyCourt'
 
 // Elm Street and the footpath of Orchard Street. The photographs stand in elmPlan.ts.
@@ -95,23 +103,9 @@ const place: Place = {
       })
     parked(k, cars)
     drawBins(k, bins)
-    for (const [u, out, high, wide, tints] of [
-      [1.7, 2.1, 1.5, 1.5, leaf.laurel],
-      [4.6, 0.5, 2.1, 1, leaf.light],
-      [8.3, 0.7, 1.3, 1.1, leaf.silver],
-      [9.6, 4.1, 1.7, 1.6, leaf.light],
-      [8.9, 2.4, 1.1, 1.2, leaf.ivy],
-      [15.7, 1, 2.4, 1.3, leaf.laurel],
-      [16.7, 4.7, 1.6, 1.5, leaf.light],
-      [17.6, 3, 0.9, 1, leaf.silver],
-      [19.7, 0.6, 1.4, 0.9, leaf.ivy],
-      [23.8, 1.1, 1.8, 1.2, leaf.laurel],
-      [24.6, 5.2, 1.5, 1.5, leaf.silver],
-      [25.2, 3.4, 1, 1.1, leaf.light],
-      [30.2, 5.6, 1.2, 0.9, leaf.ivy],
-    ] as const) {
+    for (const [u, out, high, wide, kind] of gardenShrubs) {
       const [x, z] = front(u, out)
-      bush(k, x, z, high, wide, [...tints])
+      bush(k, x, z, high, wide, leaf[kind])
     }
     yield
     // The great yew, clipped to a dome over the corner wall.
@@ -189,7 +183,7 @@ const place: Place = {
     ]
     rigid(k, k.ground(...a), () => {
       const { low, high, deep } = outhouse,
-        red = 'stock:#b89c7c'
+        red = 'stock:#a59d8d'
       brick(k, a, b, -0.3, low, red)
       gable(
         k,
@@ -255,6 +249,27 @@ const place: Place = {
       steps(28, 136.2, 40, (s) => elm.at(s, 1.6)),
       steps(28, 136.2, 40, (s) => elm.at(s, yardWall.out - 0.1))
     )
+    // Double yellow lines on both sides of the lane, and tarmac up to the garden of No. 16.
+    const lane: Vec2[] = [elm.at(20, 0), elm.at(82.8, 0), elm.at(93.7, 0), elm.at(104, 0), elm.at(198, 0)]
+    for (const span of [
+      [4, 116],
+      [131, 176],
+    ] as Vec2[])
+      for (const side of [-1.65, 1.65]) noWaiting(k, lane, span, side)
+    strip(
+      steps(146, 162, 6, (s) => elm.at(s, 1.6)),
+      steps(149, 162, 6, (s) => elm.at(s, 2.85))
+    )
+    gardenWall(k, backWall, 0.92, garden, cap, 0.24)
+    boardFence(k, backGate, 1.85, '#6d5d4a')
+    for (const [x, z, high, wide, kind] of backShrubs) bush(k, x, z, high, wide, leaf[kind])
+    drawBins(k, cornerBins)
+    wirePole(k, elmPole, [
+      ...[1, 3, 5, 7].map((i): [number, number, number] => [front(i * 3.87, -0.02)[0], 4.6, front(i * 3.87, -0.02)[1]]),
+      [757.9, 5, -183.8],
+      [762.3, 4.9, -178.2],
+    ])
+    yield
     // Stands behind Orchard Court, mostly gravel.
     strip(
       steps(162, 207, 12, (s) => elm.at(s, 1.6)),
@@ -308,18 +323,9 @@ const place: Place = {
     }
     // Walls and shrubs of the yards towards Elm Street.
     for (const line of northWalls) gardenWall(k, line, 1.7, pale, cap, 0.22)
-    for (const [u, out, high, wide] of [
-      [7.8, 2.4, 1.7, 1.4],
-      [15.3, 3, 2, 1.6],
-      [24, 3.75, 2.2, 1.6],
-      [26.6, 3.95, 1.9, 1.6],
-      [29, 4.2, 2.3, 1.7],
-      [39.2, 4.8, 2.4, 1.7],
-      [41.8, 5, 2.1, 1.7],
-      [44.2, 5.2, 2.6, 1.8],
-    ]) {
-      const [x, z] = northFrame(u, out - 0.35)
-      bush(k, x, z, high, wide, [...leaf.ivy])
+    for (const [u, out, high, wide] of courtShrubs) {
+      const [x, z] = northFrame(u, out)
+      bush(k, x, z, high, wide, leaf.ivy)
     }
     yield
     for (const at of bollards)

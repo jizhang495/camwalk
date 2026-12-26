@@ -1,15 +1,23 @@
 import { solids } from '../../laidStreet'
 import {
   addition,
+  backGate,
+  backShrubs,
+  backWall,
   bins,
   bollards,
   box,
   cars,
+  cornerBins,
   cornerWall,
   courtBeds,
   courtFront,
+  courtShrubs,
   courtYard,
   fences,
+  front,
+  gardenShrubs,
+  northFrame,
   northWalls,
   outhouse,
   paling,
@@ -22,6 +30,7 @@ import {
   yardLine,
   yardWall,
   yew,
+  elmPole,
 } from '../../elmPlan'
 import type { PlacePlan } from '../../places'
 
@@ -34,7 +43,7 @@ const store = [
 ] as ReturnType<typeof box>
 
 export default {
-  bounds: [655, -237, 811, -121],
+  bounds: [654, -240, 811, -121],
   walls: [
     ...fences.map(([name, line]): [string, typeof line, number, number] => [name, line, 0.12, paling.high]),
     ['corner-wall', cornerWall, 0.26, 2],
@@ -47,15 +56,23 @@ export default {
     ]),
     ...northWalls.map((line, i): [string, typeof line, number, number] => ['court-wall-' + i, line, 0.22, 1.7]),
     ['west-rail', westRail, 0.24, 1],
+    ['back-wall', backWall, 0.26, 0.95],
+    ['back-gate', backGate, 0.1, 1.9],
   ],
   solids: [
     ...solids.cars(cars),
-    ...solids.bins(bins),
+    ...solids.bins([...bins, ...cornerBins]),
+    ...solids.posts('pole', [elmPole], 0.3, 8),
+    ...backShrubs.flatMap(([x, z, high, wide], i) => solids.posts('back-shrub-' + i, [[x, z]], wide * 0.7, high)),
     ...solids.posts('pier', piers, 0.4, paling.pier),
     ...solids.posts('bollard', bollards, 0.16, 1),
     ...solids.posts('lamp', pathLamps, 0.16, 6),
     ...solids.posts('pipe', [stinkpipe], 0.24, 8),
     ...solids.posts('yew', [yew.at], 1.1, 6),
+    ...[
+      ...gardenShrubs.map(([u, out, high, wide]) => ({ at: front(u, out), high, wide })),
+      ...courtShrubs.map(([u, out, high, wide]) => ({ at: northFrame(u, out), high, wide })),
+    ].flatMap(({ at, high, wide }, i) => solids.posts('shrub-' + i, [at], wide * 0.7, high)),
     ['store', store, outhouse.high],
     ['addition', box(addition.frame, addition.l, addition.r, addition.out, addition.back), addition.high],
     ['court-yard-0', box(courtFront, courtYard.l, 4.7, -0.05, courtYard.out), courtYard.high],

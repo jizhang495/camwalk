@@ -50,7 +50,7 @@ const home = (tint: string, more: Partial<House> = {}): House => ({
 // From No. 8 at the west end.
 const elmHouses: House[] = [
   home('enamel:#e2e0d7'),
-  home('enamel:#28374d', { wall: 'stock:#e3d9ae' }),
+  home('enamel:#28374d', { wall: 'gault:#c8c2ae' }),
   home('enamel:#1d2023'),
   home('enamel:#8f979a'),
   home('matte:#8a5a34'),
@@ -244,10 +244,12 @@ function eavesDormer(k: Kit, x: number, w: number, from: number, top: number, ba
   }
   const [l, r] = [x - w / 2, x + w / 2]
   // Tiled cheeks, then the roof that runs up into the slope behind.
-  k.tri([l, from, -back * 0.12], [l, top, 0], [l, crest - 0.06, -back], grey)
-  k.tri([l, from, -back * 0.12], [l, from, 0], [l, top, 0], grey)
-  k.tri([r, from, -back * 0.12], [r, crest - 0.06, -back], [r, top, 0], grey)
-  k.tri([r, from, -back * 0.12], [r, top, 0], [r, from, 0], grey)
+  // They stand 1.5 cm outside the frame, so that the two never share a plane.
+  const [p, q] = [l - 0.015, r + 0.015]
+  k.tri([p, from, -back * 0.12], [p, top, 0], [p, crest - 0.06, -back], grey)
+  k.tri([p, from, -back * 0.12], [p, from, 0], [p, top, 0], grey)
+  k.tri([q, from, -back * 0.12], [q, crest - 0.06, -back], [q, top, 0], grey)
+  k.tri([q, from, -back * 0.12], [q, top, 0], [q, from, 0], grey)
   const drop = ((crest - top) / back) * 0.3
   slope(
     k,
@@ -419,10 +421,11 @@ export function orchardCourt(k: Kit, site: Feature) {
       })
     rail([l, 0], [l, out])
     rail([l, out], [4.7, out])
-    rail([4.7, out], [7.1, out], true)
+    // Both leaves of its gate stand open towards the wall.
+    for (const u of [4.7, 7.1]) rail([u, out], [u, 0.12], true)
     rail([7.1, out], [r, out])
     rail([r, out], [r, 0])
-    for (const x of lines.slice(1, 3)) k.box(x, y + 0.6, out / 2, 0.16, 1.2, out - 0.1, 'stock:#cfcdc0')
+    k.box(lines[1], y + 0.6, out / 2, 0.16, 1.2, out - 0.1, 'stock:#cfcdc0')
   })
   return true
 }

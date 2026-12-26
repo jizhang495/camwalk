@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../../../geo'
-import { boxAt } from '../../laidStreet'
+import { solids } from '../../laidStreet'
 import { earl, parker, victoria } from '../../parkerStreets'
 import type { PlacePlan } from '../../places'
 import { gardens, together, wallsOf, type Fence } from '../../terraceYards'
@@ -109,5 +109,11 @@ export default {
   bounds: [578, -170, 705, -45],
   walls: wallsOf(yards.fences),
   trees: yards.trees,
-  solids: parkedInCourt.map(({ at, yaw }, i) => ['car-' + i, boxAt(at, yaw, 4.4, 1.8), 1.45]),
+  solids: [
+    ...solids.cars(parkedInCourt),
+    // Only shrubs that reach above the knee stop a walker.
+    ...yards.shrubs.flatMap(([x, z, size], i) =>
+      size > 0.9 ? solids.posts('shrub-' + i, [[x, z]], size * 0.7, size) : []
+    ),
+  ],
 } satisfies PlacePlan

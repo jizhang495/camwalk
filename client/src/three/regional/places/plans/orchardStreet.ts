@@ -3,6 +3,7 @@ import {
   bedSolids,
   clarendonNorth,
   cornerBed,
+  cornerShrubs,
   gardenWall,
   kerbs,
   lamps,
@@ -31,7 +32,7 @@ export const post = { at: behind(orchard, kerbs.south, 131.2, 0.24), yaw: facing
 export const plate = { at: orchard.at(133.6, -3.12), yaw: orchard.yaw(133.6) }
 /** Bollard on the corner before the shop. */
 export const bollard: Vec2 = [743.35, -160.35]
-export { gardenWall, cornerBed, lamps, clarendonNorth, offsetAt }
+export { gardenWall, cornerBed, cornerShrubs, lamps, clarendonNorth, offsetAt }
 
 export default {
   bounds: [627, -237, 754, -154],
@@ -44,6 +45,7 @@ export default {
   solids: [
     ...bedSolids,
     ...rowSolids,
+    ...cornerShrubs.flatMap(({ at, high, wide }, i) => solids.posts('shrub-' + i, [at], wide * 0.7, high)),
     ...solids.bins(bins),
     ...solids.bikes(bikes),
     ...solids.posts(
