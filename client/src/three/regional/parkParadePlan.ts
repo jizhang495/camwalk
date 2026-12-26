@@ -38,7 +38,7 @@ export const parade: House[] = [
   { ...stone, no: 21, id: 'w100421547', hand: 1, top: 'gable', door: '#9fb6c4', wing: 'own' },
   { ...timber, no: 22, id: 'w100421548', hand: 1, top: 'corner', door: '#1d1e20' },
   { ...timber, no: 23, id: 'w100421536', hand: -1, top: 'dormer', door: '#1f3b30' },
-  { ...timber, no: 24, id: 'w100421539', hand: 1, top: 'dormer', door: '#5d3a22', timber: '#a4622f' },
+  { ...timber, no: 24, id: 'w100421539', hand: 1, top: 'dormer', door: '#5d3a22', timber: '#8b5733' },
   { ...timber, no: 25, id: 'w100421542', hand: -1, top: 'gable', door: '#22335c' },
   { ...timber, no: 26, id: 'w100421544', hand: 1, top: 'dormer', door: '#1d1e20', wing: 'loft' },
   { ...timber, no: 27, id: 'w100421549', hand: -1, top: 'dormer', door: '#1f3b30', wing: 'loft' },

@@ -156,8 +156,8 @@ function corner(k: Kit, a: Vec2, b: Vec2) {
     terrain(k, () => {
       // It turns the corner beside the garden of No. 22.
       for (let i = -1; i < 6; i++) {
-        const [u, v] = [i < 0 ? -2 : (l * i) / 6, (l * (i + 1)) / 6]
-        const far = (x: number) => 5.6 + x * 0.02
+        const [u, v] = [i < 0 ? -3.4 : (l * i) / 6, (l * (i + 1)) / 6]
+        const far = (x: number) => 6.6 + x * 0.02
         k.tri([u, -0.03, 0], [u, -0.03, far(u)], [v, -0.03, far(v)], 'herringbone:#b0a498')
         k.tri([u, -0.03, 0], [v, -0.03, far(v)], [v, -0.03, 0], 'herringbone:#b0a498')
       }

@@ -20,7 +20,11 @@ const site = (id: string) => region.buildings.find((f) => f.id === id)!
 
 test('The houses are sound, keep their height and stay within their budget', () => {
   const models = [
-    ...parade.map((h) => ({ id: h.id, limit: h.no === 16 ? 12000 : 6000, paint: (k: Kit) => paradeHouse(k, site(h.id), h.no) })),
+    ...parade.map((h) => ({
+      id: h.id,
+      limit: h.no === 16 ? 12000 : 6000,
+      paint: (k: Kit) => paradeHouse(k, site(h.id), h.no),
+    })),
     { id: johnsModel.id, limit: 58000, paint: (k: Kit) => johnsModel.mass!(k, site(johnsModel.id)) },
   ]
   let total = 0

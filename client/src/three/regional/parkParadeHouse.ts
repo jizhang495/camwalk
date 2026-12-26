@@ -40,7 +40,7 @@ import {
   type Garden,
   type House,
 } from './parkParadePlan'
-import { boardFence, gardenWall, shrub } from './placeParts'
+import { boardFence, gardenWall, pave, shrub } from './placeParts'
 import { closeBoards } from './closeBoards'
 import { onFace, rowOf, skin } from './richmondParts'
 import { stack } from './tenisonMasonry'
@@ -81,6 +81,7 @@ export function paradeHouse(k: Kit, site: Feature, no: number) {
   if (k.scope === 'district') {
     garden(k, paradeGarden(h, site.points), h)
     if (no === 16) yards(k)
+    if (no > 20 && no < 23) verge(k, c, row, no)
   }
   return true
 }
@@ -390,6 +391,16 @@ function cornerElevation(k: Kit, site: Feature, a: Vec2, b: Vec2, s: Section, de
   })
 }
 
+/** Paving between the pavement of St John's Road and the side walls of Nos 21 and 22. */
+function verge(k: Kit, c: ReturnType<typeof corners>, row: ReturnType<typeof rowOf>, no: number) {
+  const { length: w } = row
+  const ring: Vec2[] =
+    no === 21
+      ? [c.b, c.party, row.map(w + 2.05, row.local(c.party)[1]), row.map(w + 1.9, -1.3)]
+      : [c.main, c.left, c.a, row.map(-0.5, -1.2), row.map(-1.35, row.local(c.main)[1] + 0.8)]
+  pave(k, ring, -0.03, 'pavement:#cbc5b9')
+}
+
 const beds = ['#5d7f45', '#6f8a45', '#4f7038', '#8c9a55', '#7f9061']
 /** Low wall with a rounded top, tiled path, gravel and a few shrubs. */
 export function garden(k: Kit, g: Garden, h: Pick<House, 'no' | 'hand' | 'kind'>, coping = 'stock:#d6cbb4') {
@@ -398,7 +409,7 @@ export function garden(k: Kit, g: Garden, h: Pick<House, 'no' | 'hand' | 'kind'>
     return [g.a[0] + x * d[0] - z * d[1], g.a[1] + x * d[1] + z * d[0]]
   }
   g.walls.forEach(([u, v], i) => {
-    const brick = h.kind === 'red' && i < 2 && h.no % 3 ? 'stock:#cfa58f' : 'stock:#e2dac6'
+    const brick = h.kind === 'red' && i < 2 && h.no % 3 ? 'stock:#ffc9ac' : 'stock:#fbfff0'
     gardenWall(k, [place(u), place(v)], wallHigh - 0.08, brick, coping, 0.23)
   })
   k.at(g.a[0], 0, g.a[1], yawOf(g.a, g.b), () =>

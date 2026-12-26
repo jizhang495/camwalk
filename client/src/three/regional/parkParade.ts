@@ -14,7 +14,7 @@ import { cut, downpipe, reveal, stack } from './tenisonMasonry'
 type P3 = [number, number, number]
 export const gault = 'stock:#f7ffe8',
   red = 'brick:#e6c0b2',
-  stone = 'stone:#f6e3c4',
+  stone = 'stone:#fff0d8',
   slates = 'slate:#b9bcc6',
   clay = 'matte:#9c6555',
   buffPot = '#c8a06b',
@@ -31,10 +31,10 @@ const both = [-1, 1] as const
 export type Section = { eaves: number; ridge: number; crest: number }
 export const paradeSection: Section = { eaves: 6, ridge: 9.6, crest: 4.5 },
   johnsSection: Section = { eaves: 6.2, ridge: 9.5, crest: 3.9 }
-/** The pale brick is brighter than its scan. Only flat faces can take that light, boxes stay darker. */
+/** Pale brick and stone are brighter than their scans. Only flat faces can take that light. */
 const pale = 1.3
 export const brickwork = (k: Kit, outline: Vec2[], holes: Vec2[][] = [], tint = gault) =>
-  cut(k, outline, holes, tint, 0, tint === gault ? pale : 1)
+  cut(k, outline, holes, tint, 0, tint === red ? 1 : pale)
 const pitchOf = ({ eaves, ridge, crest }: Section) => (ridge - eaves) / (crest + over)
 const rearPitch = ({ eaves, ridge, crest }: Section, deep: number) => (ridge - eaves) / (deep - crest + over)
 
@@ -243,10 +243,11 @@ function masonryBay(k: Kit, c: number, kind: 'stone' | 'red', base: number, { ea
   })
 }
 
+/** Upper stage of a timber bay. */
+const slim = { half: 1.3, front: 0.68, out: 0.6 }
 /** Timber bay: transom lights below, a slate skirt, and a narrower stage above it. */
 function timberBay(k: Kit, c: number, base: number, paint: string, peak: number, back: number) {
-  const wide = bays.timber,
-    slim = { half: 1.3, front: 0.68, out: 0.6 }
+  const wide = bays.timber
   const stage = (shape: typeof wide, foot: number, head: number, transom?: number) =>
     faces(k, c, shape, (w) => {
       const m = w / 2,
@@ -517,12 +518,19 @@ export function front(k: Kit, h: Shell, s: Section, base: number, grade: (x: num
   const { foot, slope, top } = gableOf(h, s),
     gabled = h.top !== 'dormer'
   const notch = kind === 'timber' ? 5.34 : eaves - 0.3,
-    rim = eaves + 0.1
+    rim = eaves + 0.1,
+    // The upper stage of a timber bay is narrower. Brick closes in on it above the skirt.
+    step = 3.2,
+    inner = kind === 'timber' ? slim.half - 0.03 : half
   const line: Vec2[] = [
     [0, base],
     [c - half, base],
-    [c - half, notch],
-    [c + half, notch],
+    [c - half, step],
+    [c - inner, step],
+    [c - inner, notch],
+    [c + inner, notch],
+    [c + inner, step],
+    [c + half, step],
     [c + half, base],
     [w, base],
     [w, rim],
@@ -597,7 +605,9 @@ export function front(k: Kit, h: Shell, s: Section, base: number, grade: (x: num
     bayRoof(k, X(c), kind, s, gabled)
   }
   if (h.top === 'dormer') dormer(k, X(c - 0.35), s, kind)
-  downpipe(k, X(kind === 'timber' ? w - 0.07 : 0.1), eaves - 0.1, floor + 0.02, 'enamel:#24272a')
+  // One pipe serves two houses.
+  if (h.hand > 0)
+    downpipe(k, X(kind === 'timber' ? w - 0.07 : 0.1), eaves - 0.1, floor + 0.02, 'enamel:#24272a')
 }
 
 /** Lean-to of slates over the door between two timber bays, on a curved bracket. */
