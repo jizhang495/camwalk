@@ -29,18 +29,19 @@ class Meter extends Kit {
     super()
   }
   private check(values: number[], detail: string, count: number) {
-    assert.ok(values.every(Number.isFinite), this.label + ' ' + detail + ' ' + values.join())
+    // Millions of faces come past here, so only a broken one gets a message.
+    if (!values.every(Number.isFinite)) assert.fail(this.label + ' ' + detail + ' ' + values.join())
     this.triangles += count
   }
   override tri(...args: Parameters<Kit['tri']>) {
     const [a, b, c, finish, uv] = args
-    this.check([a, b, c, uv ?? []].flat(2), finish, 1)
+    this.check(uv ? [...a, ...b, ...c, ...uv.flat()] : [...a, ...b, ...c], finish, 1)
     return super.tri(...args)
   }
   override box(...args: Parameters<Kit['box']>) {
     const [x, y, z, w, h, d, finish] = args
     this.check([x, y, z, w, h, d], finish, 12)
-    assert.ok(w > 0 && h > 0 && d > 0, this.label + ' has an empty box ' + [w, h, d, finish].join())
+    if (!(w > 0 && h > 0 && d > 0)) assert.fail(this.label + ' has an empty box ' + [w, h, d, finish].join())
     return super.box(...args)
   }
   override cyl(...args: Parameters<Kit['cyl']>) {
@@ -121,6 +122,7 @@ test('Placed trees stand clear of buildings and carriageways', () => {
     region.roads.filter((f) => streets.has(f.tags.highway)),
     (f) => box(f.points, 6)
   )
+  const beds = placeGuards.filter((guard) => /-bed\b/.test(guard.id))
   for (const { point } of placeTrees) {
     const [x, z] = point,
       here = [x, z, x, z]
@@ -128,7 +130,7 @@ test('Placed trees stand clear of buildings and carriageways', () => {
     for (const f of roads(here)) {
       const gap = Math.min(...f.points.slice(1).map((b, i) => Math.sqrt(nearest(x, z, f.points[i], b))))
       // A bed with a raised edge narrows the street on purpose. A tree in one keeps off the middle.
-      const bed = placeGuards.some((guard) => /-bed\b/.test(guard.id) && occupies(x, z, guard))
+      const bed = beds.some((guard) => occupies(x, z, guard))
       assert.ok(gap > (bed ? 1.5 : roadWidth(f) / 2 + 0.3), 'Tree on ' + f.id + ' at ' + point)
     }
   }

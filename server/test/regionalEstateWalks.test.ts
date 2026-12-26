@@ -54,6 +54,19 @@ function stroll(line: Vec2[], about: string) {
   }
   return p
 }
+/** Is there a wall at this place? The ground below it and the storey above it do not count. */
+function walled(x: number, y: number, z: number) {
+  const near = world.projectPoint(
+    { x, y, z },
+    false,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    (c) => c.shapeType() !== R.ShapeType.HeightField
+  )
+  return !!near && Math.hypot(near.point.x - x, near.point.y - y, near.point.z - z) < 0.02
+}
 
 test('People walk through every stair passage of the estate in both directions', () => {
   assert.deepEqual(blocks.map((b) => b.id).sort(), Object.keys(estate).sort())
@@ -151,8 +164,7 @@ test('The storey above stops a jump, and the walls beside a passage stay solid',
       for (const [i, a] of ring.entries()) {
         const b = ring[(i + 1) % ring.length]
         const [u, v] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
-        const hit = world.projectPoint({ x: u, y: walkHeight(u, v) + 1, z: v }, false)
-        assert.ok(hit && Math.hypot(hit.point.x - u, hit.point.z - v) < 0.02, id + ' has a gap in its walls')
+        assert.ok(walled(u, walkHeight(u, v) + 1, v), id + ' has a gap in its walls')
       }
     }
   }
@@ -161,18 +173,16 @@ test('The storey above stops a jump, and the walls beside a passage stay solid',
 test('Every other building near the estate is as solid as its outline', () => {
   let count = 0
   for (const b of region.buildings) {
+    if (b.id in estate || !blocks.some(({ site }) => distance(b.points[0], site.points[0]) < 90)) continue
     // The front of a home which stands back is open ground. See regionalHomeWalks.
     if (homePlans.get(b.id)?.some((home) => home.options.setBack)) continue
-    if (b.id in estate || !blocks.some(({ site }) => distance(b.points[0], site.points[0]) < 90)) continue
     count++
     for (const [i, p] of b.points.entries()) {
       const q = b.points[(i + 1) % b.points.length]
       const [x, z] = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]
       assert.ok(!streetClear(x, z, 0.05), b.id)
-      for (const y of [0.4, 1.2, 3]) {
-        const hit = world.projectPoint({ x, y: walkHeight(x, z) + y, z }, false)
-        assert.ok(hit && Math.hypot(hit.point.x - x, hit.point.z - z) < 0.02, b.id + ' has a gap in its walls')
-      }
+      for (const y of [0.4, 1.2, 3])
+        assert.ok(walled(x, walkHeight(x, z) + y, z), b.id + ' has a gap in its walls')
     }
   }
   assert.ok(count > 100, String(count))

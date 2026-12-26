@@ -86,15 +86,19 @@ type Strip = Pick<Verge, 'way' | 'segment' | 'side' | 'from' | 'to' | 'at'>
  */
 function pavedBeside({ at }: Strip, from: number, to: number) {
   const strips = new Map<Vec2[], { site: string; wide: number; along: number[] }>()
-  for (let along = from; along <= to; along += 0.05) {
-    const [x, z] = at(along, 0)
-    for (const { frame, garden, site } of homePlans.near({
-      west: x - 25,
-      east: x + 25,
-      north: z - 25,
-      south: z + 25,
-    }))
-      for (const ring of Math.hypot(frame.x - x, frame.z - z) < 25 ? (garden?.paving ?? []) : []) {
+  // A verge is straight, so the homes beside both ends and between them are all that count.
+  const [a, b] = [at(from, 0), at(to, 0)]
+  const paved = homePlans
+    .near({
+      west: Math.min(a[0], b[0]) - 25,
+      east: Math.max(a[0], b[0]) + 25,
+      north: Math.min(a[1], b[1]) - 25,
+      south: Math.max(a[1], b[1]) + 25,
+    })
+    .map(({ frame, garden, site }) => ({
+      frame,
+      site,
+      rings: (garden?.paving ?? []).map((ring) => {
         const out = Math.min(...ring.map(([, v]) => v))
         const [l, r] = [Math.min(...ring.map(([u]) => u)), Math.max(...ring.map(([u]) => u))]
         const points = [
@@ -103,7 +107,14 @@ function pavedBeside({ at }: Strip, from: number, to: number) {
           [r, out],
           [l, out],
         ].map(([u, v]) => toWorld(frame, [u, v]))
-        if (!occupies(...at(along, 0.5), { id: '', tags: {}, points }, 0)) continue
+        return { ring, l, r, before: { id: '', tags: {}, points } }
+      }),
+    }))
+  for (let along = from; along <= to; along += 0.05) {
+    const [x, z] = at(along, 0)
+    for (const { frame, site, rings } of paved)
+      for (const { ring, l, r, before } of Math.hypot(frame.x - x, frame.z - z) < 25 ? rings : []) {
+        if (!occupies(...at(along, 0.5), before, 0)) continue
         const strip = strips.get(ring) ?? { site: site.id, wide: r - l, along: [] }
         strip.along.push(along)
         strips.set(ring, strip)

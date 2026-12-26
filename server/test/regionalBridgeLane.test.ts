@@ -17,6 +17,7 @@ import { bridgeLaneOpen, canteen, canteenId, joints } from '../../client/src/thr
 import { laneMouth } from '../../client/src/three/regional/bridgeLaneStreet'
 import { axes } from '../../client/src/three/regional/quaysidePlan'
 import { occupies } from '../../client/src/three/streetPlan'
+import { box, boxIndex } from './boxes'
 
 const site = (id: string) => region.buildings.find((b) => b.id === id)!
 // The five houses of Bridge Street share their joints, so their roofs are looked at together.
@@ -120,13 +121,15 @@ test('the row and the lane are finite, closed above and within their budget', ()
 test('the setts, kerb and lines of the lane stay clear of the walls', () => {
   const k = new Kit(),
     seen = new Set<string>()
+  // A front can stand out from its outline on the map, but not by five metres.
+  const buildings = boxIndex(region.buildings, (f) => box(f.points, 5))
   k.tri = (...corners) => {
     const kind = String(corners[3]).split(':')[0]
     seen.add(kind)
     for (const [x, y, z] of corners.slice(0, 3) as [number, number, number][]) {
       assert.ok([x, y, z].every(Number.isFinite), 'finite')
       // The flags of the west footway end at the walls.
-      const wall = kind !== 'flags' && region.buildings.find((f) => occupies(x, z, f))
+      const wall = kind !== 'flags' && [...buildings([x, z, x, z])].find((f) => occupies(x, z, f))
       if (wall) assert.fail(`paint at ${x.toFixed(1)}, ${z.toFixed(1)} is inside ${wall.id}`)
     }
   }

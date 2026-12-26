@@ -66,25 +66,50 @@ function open(plans: HomePlan[], cell: number, deep: number) {
       h = Math.ceil(ys.reduce((a, b) => Math.max(a, b), 0)) + 2
     const nearest = new Float64Array(w * h).fill(-Infinity),
       back = new Int32Array(w * h).fill(-1)
+    const depth = seen[2]
     for (let t = 0; t < size; t++) {
-      const [ax, bx, cx] = xs.subarray(t * 3, t * 3 + 3),
-        [ay, by, cy] = ys.subarray(t * 3, t * 3 + 3),
-        [ad, bd, cd] = seen[2].subarray(t * 3, t * 3 + 3)
+      const [i, j, l] = [t * 3, t * 3 + 1, t * 3 + 2]
+      const [ax, bx, cx] = [xs[i], xs[j], xs[l]],
+        [ay, by, cy] = [ys[i], ys[j], ys[l]],
+        [ad, bd, cd] = [depth[i], depth[j], depth[l]]
       const det = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
       if (Math.abs(det) < 1e-9) continue
       // A roof seen along its own slope has neither side.
       const flat = Math.hypot(...normal(at, t * 9)) * 0.05 > Math.abs(det) * cell * cell
       const mark = det < 0 && k.sheets[t] && !flat ? t : -1
-      for (let y = Math.max(0, Math.ceil(Math.min(ay, by, cy))); y <= Math.max(ay, by, cy); y++)
-        for (let x = Math.max(0, Math.ceil(Math.min(ax, bx, cx))); x <= Math.max(ax, bx, cx); x++) {
+      const left = Math.max(0, Math.ceil(Math.min(ax, bx, cx))),
+        right = Math.max(ax, bx, cx),
+        bottom = Math.max(ay, by, cy)
+      for (let y = Math.max(0, Math.ceil(Math.min(ay, by, cy))); y <= bottom; y++) {
+        // The face covers a part of each row. Skip the rest, all but a cell or two at either end.
+        let from = left,
+          to = right
+        const s0 = (-(y - ay) * (cx - ax)) / det,
+          r0 = ((bx - ax) * (y - ay)) / det,
+          ds = (cy - ay) / det,
+          dr = -(by - ay) / det
+        for (const [start, slope] of [
+          [s0, ds],
+          [r0, dr],
+          [1 - s0 - r0, -ds - dr],
+        ]) {
+          const end = ax - start / slope
+          if (slope > 1e-6) from = Math.max(from, Math.floor(end) - 1)
+          else if (slope < -1e-6) to = Math.min(to, Math.ceil(end) + 1)
+        }
+        for (let x = from; x <= to; x++) {
           const s = ((x - ax) * (cy - ay) - (y - ay) * (cx - ax)) / det,
             r = ((bx - ax) * (y - ay) - (by - ay) * (x - ax)) / det
           if (s < -1e-7 || r < -1e-7 || s + r > 1 + 1e-7) continue
           const d = ad + s * (bd - ad) + r * (cd - ad),
             i = y * w + x
           // Of two faces in one place the one towards the viewer counts.
-          if (d > nearest[i] + 1e-6 || (d > nearest[i] - 1e-6 && mark < 0)) [nearest[i], back[i]] = [d, mark]
+          if (d > nearest[i] + 1e-6 || (d > nearest[i] - 1e-6 && mark < 0)) {
+            nearest[i] = d
+            back[i] = mark
+          }
         }
+      }
     }
     // The edge of a thin strip on a corner is one cell wide. Anything wider is a hole.
     const holes = new Map<number, number>()

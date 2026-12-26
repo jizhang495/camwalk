@@ -1,33 +1,102 @@
 import assert from 'node:assert/strict'
+import { registerHooks } from 'node:module'
 import path from 'node:path'
-import { after, test } from 'node:test'
+import { test } from 'node:test'
+import { pathToFileURL } from 'node:url'
 import * as T from 'three'
 import { createServer } from 'vite'
 import type { Marker } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import { build, Kit } from '../../client/src/three/kit'
 import { placeHomes, places, placeTrees, placeWays } from '../../client/src/three/regional/places'
+import { studies } from '../../client/src/three/regional/streetStudies'
 
-// Load the district code as the game does. Vite supplies the file lists. Reading
-// the whole client takes a while, so two tests share it.
-let loaded: ReturnType<typeof load> | undefined
-const game = () => (loaded ??= load())
-after(async () => (await loaded)?.close())
-async function load() {
+const three = path.join(import.meta.dirname, '../../client/src/three')
+const address = (file: string) => pathToFileURL(path.join(three, file)).href
+/** What Vite makes of `import.meta.glob` in some files: the names it finds, and whether they load on demand. */
+async function globs(files: string[]) {
   const server = await createServer({
     configFile: false,
-    root: path.join(import.meta.dirname, '../../client'),
+    root: path.join(three, '../..'),
     appType: 'custom',
     logLevel: 'error',
     optimizeDeps: { noDiscovery: true },
     server: { middlewareMode: true, hmr: false, ws: false, watch: null },
   })
-  const read = <M>(file: string) => server.ssrLoadModule('/src/three/' + file) as Promise<M>
-  const painting =
-    await read<typeof import('../../client/src/three/regional/placePainters')>('regional/placePainters.ts')
-  await Promise.all(painting.placePacks.map((pack) => pack.load()))
-  const drawing = await read<typeof import('../../client/src/three/Region')>('Region.ts')
-  return { ...painting, ...drawing, close: () => server.close() }
+  try {
+    const found = new Map<string, { names: string[]; lazy: boolean }>()
+    for (const file of files) {
+      const { code } = (await server.transformRequest('/src/three/' + file, { ssr: true }))!
+      const entries = [...code.matchAll(/"(\.\/[^"]+\.ts)": *(\(\) *=>)?/g)]
+      found.set(address(file), { names: entries.map(([, name]) => name), lazy: entries.some((e) => e[2]) })
+    }
+    return found
+  } finally {
+    await server.close()
+  }
+}
+
+// Load the district code as the game does. Vite supplies the file lists and Node the files. Vite
+// would compile the whole client for this one test, and plan every street a second time.
+// Reading them all still takes a while, so two tests share it.
+let loaded: ReturnType<typeof load> | undefined
+const game = () => (loaded ??= load())
+async function load() {
+  const found = await globs([
+    'blocks/discovery.ts',
+    'regional/placePainters.ts',
+    'regional/places.ts',
+    'regional/streetStudies.ts',
+  ])
+  // Outside Vite these two read their folders themselves.
+  for (const [file, known] of [
+    ['regional/places.ts', places],
+    ['regional/streetStudies.ts', studies],
+  ] as const) {
+    const names = found.get(address(file))!.names.map((name) => name.split('/').at(-1)!.slice(0, -3))
+    assert.deepEqual(names.sort(), [...known.keys()].sort(), file)
+    found.delete(address(file))
+  }
+  const hooks = registerHooks({
+    load(url, context, next) {
+      const result = next(url, context),
+        list = found.get(url)
+      if (!list || !result.source) return result
+      const { names, lazy } = list
+      const files = names.map((name, i) => {
+        const own = JSON.stringify(name)
+        return own + (lazy ? `:()=>import(${own}).then((m)=>m.default)` : ':file' + i)
+      })
+      const imports = lazy ? [] : names.map((name, i) => `import file${i} from ${JSON.stringify(name)};`)
+      const source = String(result.source).replace(
+        /import\.meta\.glob(?:<[^(]*>)?\([^)]*\)/,
+        () => `({${files.join()}})`
+      )
+      return { ...result, source: imports.join('') + source }
+    },
+  })
+  try {
+    const painting = await import('../../client/src/three/regional/placePainters')
+    await Promise.all(painting.placePacks.map((pack) => pack.load()))
+    return { ...painting, ...(await import('../../client/src/three/Region')) }
+  } finally {
+    hooks.deregister()
+  }
+}
+
+/** Lets every painter do its work and keeps nothing of it. The Kit itself refuses only shaded faces on terrain. */
+class Blank extends Kit {
+  override tri(...args: Parameters<Kit['tri']>) {
+    if (args[5]) super.tri(...args)
+  }
+  override box() {}
+  override cyl() {}
+  override rod() {}
+  override ball() {}
+  override sign() {}
+  override mountSign() {}
+  override convexGround() {}
+  override groundWall() {}
 }
 
 test('Tiles draw every ground, street, home and tree of a place', async (t) => {
@@ -49,7 +118,7 @@ test('Tiles draw every ground, street, home and tree of a place', async (t) => {
     ...region.roads.filter((f) => ways.includes(f.id)).map((f) => f.points[0]),
   ])
   for (const district of regionalDistricts)
-    if (spots.some(([x, z]) => district.near(x, z, 1))) district.paint(new Kit())
+    if (spots.some(([x, z]) => district.near(x, z, 1))) district.paint(new Blank())
   const missing = [
     ...[...places].filter(([, { bounds }]) => bounds).map(([name]) => name),
     // The ground of a place can cover a way in one piece.
