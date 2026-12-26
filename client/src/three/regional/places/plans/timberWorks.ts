@@ -250,7 +250,7 @@ export default {
     ...around(dish, 1, 'dish', 0.9),
     ...around(spinner, 0.45, 'spinner', 1),
     ['little-slide', box(littleSlide, 2.3, 0.6), 1.1],
-    ...around(mound.at, mound.radius * 0.8, 'mound', mound.high),
+    ...around(mound.at, mound.radius * 0.6, 'mound', mound.high),
     ['slide', box([mound.at[0] - 0.6, mound.at[1] - 3.9, 0], 0.7, 3.4), 1.4],
     [
       'hoops',
