@@ -16,6 +16,16 @@
       "name": "South bay",
       "source": "https://www.geograph.org.uk/photo/6964020",
       "windows": "Banded brick, a stone door case with a segmental hood, and a stone window of two lights and four rows under a small pediment."
+    },
+    {
+      "name": "Cambridge City Council customer service centre",
+      "address": "Mandela House, 4 Regent Street, Cambridge CB2 1BY",
+      "source": "https://www.cambridge.gov.uk/council-offices"
+    },
+    {
+      "name": "Mandela House, south-east of Hobson House",
+      "source": "https://archaeologydataservice.ac.uk/archiveDS/archiveDownload?t=arch-1124-1%2Fdissemination%2Fpdf%2Fpreconst1-387729_1.pdf#page=5",
+      "windows": "The archaeological survey of Hobson House places the council offices on its south-east side and dates them to 1934."
     }
   ],
   "issues": [
@@ -23,5 +33,5 @@
     "The rear, the light wells and the plant room finish are estimates. No photograph of them was found.",
     "The cash machine was last seen in photographs of about 2018 to 2020."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

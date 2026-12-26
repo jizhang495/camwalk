@@ -9,10 +9,12 @@ import type { StreetStudy } from '../streetStudies'
 // follows from the positions of the photographs and the plan of a sale.
 //
 // Selwyn Gardens. The conservation area appraisal of 2011 has 1 to 3 by G H
-// Shackle, 1893, with Dutch gables, 5 and 6 of about 1888 attributed to J J
-// Stephenson, and 8 by W M Fawcett, about 1889, in red brick under a hipped
-// tiled roof. 7 is a student house of Corpus Christi College.
-// https://www.greatercambridgeplanning.org/media/1637/west-cambridge-conservation-area-appraisal-2011.pdf
+// Shackle, 1893, in red brick with Dutch gables, 5 and 6 of about 1888
+// attributed to J J Stephenson, and 8 by W M Fawcett, about 1889, in red brick
+// under a hipped tiled roof. 7 is a student house of Corpus Christi College.
+// https://www.cambridge.gov.uk/media/5793/west-cambridge-caa_0.pdf#page=36
+// The March 2024 planning report places 1 to 3 opposite Tyndale House.
+// https://democracy.cambridge.gov.uk/documents/s65549/23-03519-FUL%20Tyndale%20House%2036%20Selwyn%20Gardens.pdf#page=3
 // 4 and 5, July 2000: https://www.cambridge2000.com/cambridge2000/html/0007/P7201754.html and P7201753.html
 // 6 and 9 in sales of the 2020s: https://www.onthemarket.com/details/14817683/ and /16434050/
 //
@@ -175,6 +177,15 @@ const step = (
   trim,
   street: ['.'],
 })
+/** The stepped brickwork and stone cap above each of the two outer bays. */
+const dutchGable = (offset: number) => [
+  step(offset + 0.12, offset + 4.98, 7.2, 7.7),
+  step(offset + 0.4, offset + 4.7, 7.7, 8.2),
+  step(offset + 0.95, offset + 4.15, 8.2, 8.7),
+  step(offset + 1.3, offset + 3.8, 8.7, 9.2),
+  step(offset + 1.55, offset + 3.55, 9.2, 9.7),
+  step(offset + 1.95, offset + 3.15, 9.7, 10.1, '#cdbf9f'),
+]
 const stacked = [
   [5.1, 9.5],
   [14.9, 19.3],
@@ -612,20 +623,50 @@ export default {
         bay: [3, 0.8],
         stacks: [[2.6, 8, 4]],
         stackWall: red,
-        // The outline of the Dutch gable, in small steps with a stone at the top.
-        add: [
-          step(0.12, 4.98, 7.2, 7.7),
-          step(0.4, 4.7, 7.7, 8.2),
-          step(0.95, 4.15, 8.2, 8.7),
-          step(1.3, 3.8, 8.7, 9.2),
-          step(1.55, 3.55, 9.2, 9.7),
-          step(1.95, 3.15, 9.7, 10.1, '#cdbf9f'),
-        ],
+        add: dutchGable(0),
         fences: [
           ['fence', [-3.2, -6.9], [2.2, -6.9], 1.4, '#6f5c48'],
           ['hedge', [2.4, -6.9], [9.4, -6.9], 1.7],
           ['hedge', [-3.2, -6.7], [-3.2, 12], 1.8],
         ],
+      },
+    ],
+    // Eastern half of 1 to 3. Edge 1 looks south to Selwyn Gardens.
+    // Keep the EA eaves and main ridge. The two floors, outer bay, steps
+    // and garden hedge are estimates from the west half. The rear eaves
+    // follow its 6.9–16.6 m run projected onto the party wall at edge 6.
+    [
+      'w161867962',
+      'store',
+      {
+        ...villa,
+        front: 1,
+        eaves: 7.7,
+        ridge: 9.5,
+        bars: [
+          { at: [0, 11.38, 0, 10.4], crown: 2.2 },
+          { at: [6.78, 10.88, 0.1, 6], roof: 'gable', ridge: 9.7, ridges: 'across' },
+          { at: [-6.56, 5.27, 6.61, 16.31], roof: 'gable', eaves: 6, ridge: 9.2, ridges: 'along' },
+        ],
+        walls: {
+          0: ['ww', '.w'],
+          1: ['wnW', 'wWC'],
+          2: ['wwW', 'wdW'],
+          3: ['ww'],
+          4: ['ww', 'dw'],
+          5: ['wnww'],
+          7: ['wnw'],
+        },
+        widths: { 1: [2.9, 3.28, 5.2] },
+        bay: [3, 0.8],
+        stacks: [
+          [5.88, 5.1, 3],
+          [-0.72, 10.56, 4],
+        ],
+        stackWall: red,
+        door: '#374a46',
+        add: dutchGable(6.28),
+        fences: [['hedge', [0.3, -6.85], [10.7, -6.85], 1.35]],
       },
     ],
     // 9: a roughcast gable and a brick one, with a garage and a fence at the street.

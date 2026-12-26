@@ -8,7 +8,7 @@ import type { BuildingDetail } from './types'
 // Cricket pavilion of the Leys School. Cambridge 2000 P8292237 (29 August 2000)
 // shows its white fascia with a clock, the raised verandah with a white rail and
 // steps, and the green copper lantern. The 1 m survey gives the height. The sides
-// away from the field are estimates.
+// away from the field and the dimensions of the steps are estimates.
 // https://www.cambridge2000.com/cambridge2000/html/0008/P8292237.html
 const skin: Skin = { wall: 'stock:#a8988f', dress: white, bars: white },
   copper = 'metal:#8fae9b'
@@ -49,8 +49,10 @@ export default {
         [5.9, w - 0.15],
       ])
         for (let i = 0; i < 4; i++) k.rod(a, 0.85 + i * 0.22, -0.12, b, 0.85 + i * 0.22, -0.12, 0.022, white, 5)
+      // Four equal rises to the 0.6 m deck. Separate the treads so the
+      // closed ends meet without overlapping on the sloping lawn.
       for (let i = 0; i < 3; i++)
-        block(k, [3.2, 5.7], [-0.2, 0.42 - i * 0.2], [0, 0.3 + i * 0.3], '#b7b0a0', 'ft')
+        block(k, [3.2, 5.7], [-0.2, (3 - i) * 0.15], [i * 0.3, (i + 1) * 0.3], '#b7b0a0')
       disc(k, w / 2, 3.35, 0.135, 0.3, '#23272b', 14)
       disc(k, w / 2, 3.35, 0.145, 0.25, '#f4f2ea', 14)
       rect(k, w / 2 - 0.015, w / 2 + 0.015, 3.35, 3.54, 0.155, '#23272b')

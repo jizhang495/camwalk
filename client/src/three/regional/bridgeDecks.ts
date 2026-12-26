@@ -32,6 +32,8 @@ import { raisedFloors } from './sidgwickRaisedPlan'
 import { rampFloors } from './sidgwickHallsPlan'
 import { studioFloors } from './sturtonHallsPlan'
 import { wayFloors } from './teachingPlan'
+import { robinsonFloors } from './robinsonDecks'
+import { stEdmundsFloors } from './stEdmundsAccess'
 
 type Point = [number, number, number]
 type Lane = {
@@ -192,7 +194,8 @@ const profiles: Profile[] = [
     lanes: [{ id: 'w4241931', before: ['w108165636'], after: ['w819481581'] }],
     levels: [15.55, 15.75, 15.85, 15.87, 15.82, 15.69, 15.5, 15.24, 14.95],
     start: 65,
-    end: 48,
+    // End the east parapets before the walks across Argyle Street and Great Eastern Street.
+    end: 43.25,
     walks: 3,
   },
   {
@@ -647,6 +650,8 @@ export const placedFloors = [
   ...newParkFloors,
   ...flatsFloors,
   ...forumFloors,
+  ...robinsonFloors,
+  ...stEdmundsFloors,
 ]
 export const placedWays: ReadonlySet<string> = new Set(placedFloors.map((floor) => floor.way))
 

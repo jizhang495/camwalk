@@ -20,9 +20,9 @@ export const brick = 'brick:#e8cad0',
   pale = 'metal:#c9cbc6',
   lead = 'metal:#90959a',
   felt = 'matte:#a39a91'
-/** The brick deck of the courts, and High Court with the first-floor walkways, above the ground outside. */
-export const deck = 2.62,
-  upper = 6
+export { deck } from './robinsonDecks'
+/** High Court and the first-floor walkways, above the ground outside. */
+export const upper = 6
 /** Below the lowest ground, by the Bin Brook. */
 export const foot = -1.6
 

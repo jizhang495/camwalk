@@ -66,6 +66,17 @@ export const treadRails: Vec2[][] = [-504.75, -507.45].map((z) => {
     [x - 1.15, z - 0.12],
   ]
 })
+
+// Follow the raised timber edging, turning at the inside corner and
+// stopping against the upper tread rail. The three landings stay open.
+const side = between(shift(southLeg, 1.3), -483.95, -505.26)
+export const boardwalkEdges = {
+  north: [treadRails[1][1], shift(westLeg, 1.3)[1]],
+  reeds: [side[side.length - 1], shift(westLeg, -1.3)[1]],
+  side,
+}
+export const timber = { width: 0.15, height: 0.4 }
+
 /** East side of the paved spur, from the timber return on Coton Path to the boardwalk. */
 export const spurRail: Vec2[] = [
   [-1891.2, -485.95],
@@ -115,6 +126,9 @@ export default {
     // North of the ramp the rail turns towards the planted bed.
     ['ramp-head', [rampRails.east[0], [-1865.45, -524.7]], 0.12, 1.1],
     ...treadRails.map((line, i): Wall => ['treads-' + i, line, 0.1, 1.1]),
+    ...Object.entries(boardwalkEdges).map(
+      ([name, line]): Wall => ['boardwalk-' + name, line, timber.width, timber.height]
+    ),
     ['spur', spurRail, 0.14, 1.15],
     ...returns.map((line, i): Wall => ['return-' + i, line, 0.12, 1.1]),
     ['baskets', eastBaskets, 0.5, 2],

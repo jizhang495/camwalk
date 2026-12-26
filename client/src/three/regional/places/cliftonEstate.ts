@@ -98,7 +98,9 @@ const courts: Vec2[][] = [
     [1466.1, 1510.6],
   ],
   [
-    [1407, 1546],
+    // Follow the inset kerb past w135859537. The back of the footway
+    // meets the workshop at x 1406.7 here.
+    [1406.6, 1546],
     [1465, 1547.3],
     [1464.5, 1565.4],
     [1406.5, 1563.8],

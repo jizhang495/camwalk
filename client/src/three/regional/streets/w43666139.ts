@@ -10,9 +10,9 @@ import type { StreetStudy } from '../streetStudies'
 // Measured: eaves, ridges, gables, side parts and rear wings, from the Environment Agency 1 m height
 // survey flown on 11 December 2019.
 //
-// Estimates: the front of number 44, of which only the curved gables show (they are drawn straight),
-// the corner house and its annexe apart from their roofs, all backs, and door colours which no
-// photograph shows.
+// July and October 2024 Street View also show the gables and square bays at 44 and 124 Tenison Road.
+// Estimates: door colours which no photograph shows, the rest of the corner house and its annexe
+// apart from their roofs, and all backs.
 const gault = 'gault:#a08f6b',
   yellow = 'gault:#b8a273',
   red = 'brick:#94503c',
@@ -648,7 +648,8 @@ export default {
       ],
     },
     // 124 Tenison Road and number 44: pale brick with red courses. The door and the bay of 124 are in its
-    // end wall to Tenison Road.
+    // end wall to Tenison Road. The piers dividing each broad sash on the Lyndewode front
+    // are drawn with the gable in places/tenisonGables.
     {
       ...pair,
       wall: yellow,
@@ -667,6 +668,7 @@ export default {
       depth: 11.5,
       heads: [2.7, 5.85],
       tall: [1.9, 1.5],
+      gables: [], // Curved fronts over Lyndewode Road in places/tenisonGables.
       stackWall: dark,
       stackHigh: 1.3,
       homes: [
@@ -677,12 +679,16 @@ export default {
             edge: 1,
             doorStyle: 'none',
             paint: black,
-            bay: { wide: 2.6, out: 0.75, storeys: 1, top: 'parapet', at: 0.4, ...stone(ochre) },
-            gables: [{ at: 0.4, wide: 3.4, low: 7.5, top: 9.6, wall: yellow, window: [0.7, 1, 0.9, 0.5] }],
-            upperWindows: [
-              [0.8, 0.85, 1],
-              [0.4, 1.6, 2],
-            ],
+            bay: {
+              shape: 'square',
+              wide: 2.6,
+              out: 0.75,
+              storeys: 2,
+              top: 'parapet',
+              at: 0.4,
+              ...stone(cream),
+            },
+            upperWindows: [[0.8, 0.85, 1]],
             lower: [[0.8, 0.85, 1]],
             stack: 'none',
             flank: 'wall',
@@ -707,11 +713,7 @@ export default {
           {
             edge: 1,
             paint: '#33493d',
-            bay: { wide: 2.7, out: 0.8, top: 'parapet', at: 0.72, ...stone(ochre) },
-            gables: [
-              { at: 0.72, wide: 3.4, low: 7.5, top: 9.6, wall: yellow, window: [0.7, 1, 0.9, 0.5] },
-              { at: 0.14, wide: 2, low: 7.5, top: 8.9, wall: yellow },
-            ],
+            bay: { shape: 'square', wide: 2.7, out: 0.8, top: 'parapet', at: 0.72, ...stone(cream) },
             upperWindows: [[0.14, 0.8, 1]],
             stack: 'both',
           },

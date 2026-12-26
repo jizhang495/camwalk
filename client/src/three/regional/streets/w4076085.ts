@@ -36,23 +36,21 @@ export default {
   footway: 2.1,
   // Verge parking was discussed by the council on 13 December 2007.
   // https://democracy.cambridge.gov.uk/Data/West%20Central%20Area%20Committee/20071213/Agenda/2007-minutes-1213AREAW.pdf#page=6
-  // OSM records lighting. Grass lengths, birches and lamp positions
-  // are estimated between drives, clear of the junctions.
-  verges: [
-    [0, -1, 71.5, 76, 6.3],
-    [0, -1, 91, 95.25],
-    [0, -1, 111, 115, 5.1],
-    [0, -1, 130, 134.25],
-    [0, -1, 148, 152, 6.5],
-    [0, 1, 103.5, 108],
-    [0, 1, 121, 125, 5.8],
-    [0, 1, 137, 142],
-    [0, 1, 155, 159, 5.2],
+  // April 2026, looking towards Oxford Road. Clipped hedges and verge parking.
+  // https://www.google.com/maps/@?api=1&map_action=pano&pano=fmeLpWQSEVrXpQFiENCjXQ&heading=136.44&pitch=-6.30&fov=90
+  // The lights are mapped only by tag. Their positions and the parked
+  // cars are estimates. See places/windsorVerges for the marked bays.
+  parking: [
+    [0, 21.2, -1.96, 4],
+    [0, 53.5, -1.94, 6],
+    [0, 73.4, -1.98, 2],
+    [0, 113.3, -1.93, 7],
+    [0, 149.7, -1.98, 0],
   ],
   posts: [
     [0, -1, 93, 'lamp'],
-    [0, -1, 132, 'lamp'],
-    [0, 1, 163, 'lamp'],
+    [0, -1, 129, 'lamp'],
+    [0, 1, 154, 'lamp'],
   ],
   homes: [
     // North-east side, set closer to the street. Doors on the free ends.
@@ -64,10 +62,10 @@ export default {
       eaves: 6.15,
       ridge: 8.4,
       homes: [
-        ['w161887791', 'L', { garden: 'wall', paint: '#384b52', loft: ['box'] }],
+        ['w161887791', 'L', { garden: 'privet', divider: 'fence', paint: '#384b52', loft: ['box'] }],
         ['w886042278', 'R', { crossing: 4.82, paint: '#592d2a', paving: 'gravel' }],
         ['w161887775', 'L', { crossing: 4.82, paint: '#304740', garden: 'beds', paving: 'concrete' }],
-        ['w886042279', 'R', { paint: '#394250', porch: 'glazed', garden: 'wall' }],
+        ['w886042279', 'R', { paint: '#394250', porch: 'glazed', garden: 'hedge', divider: 'fence' }],
       ],
     },
     {
@@ -141,7 +139,7 @@ export default {
         ['w161887806', 'R', { paint: '#42433c', garden: 'hedge' }],
         ['w886042252', 'L', { paint: '#385568', paving: 'concrete', loft: ['box'] }],
         ['w161887793', 'R', { paint: '#773632', drive: 'front', garden: 'open' }],
-        ['w886042253', 'L', { paint: '#262f37', paving: 'gravel', garden: 'wall' }],
+        ['w886042253', 'L', { paint: '#262f37', paving: 'gravel', divider: 'fence' }],
       ],
     },
     {

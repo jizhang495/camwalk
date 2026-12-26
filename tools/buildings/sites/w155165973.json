@@ -5,12 +5,18 @@
       "address": "57 Storey's Way, Cambridge",
       "source": "https://www.geograph.org.uk/photo/2369340",
       "windows": "The 19 March 2011 view shows the hipped south wing with sashes, the attic light, the large chimney and the black railings."
+    },
+    {
+      "name": "Beaufort House, Murray Edwards College",
+      "address": "57 Storey’s Way, Cambridge",
+      "source": "https://www.murrayedwards.cam.ac.uk/sites/default/files/2025-06/Fire%20Site%20Plan_2025_Updated%20%281%29%20%281%29.pdf#page=1",
+      "windows": "The 2025 college site plan identifies Beaufort House as item 18."
     }
   ],
   "issues": [
     "The west front follows the Storey's Way Photographic Survey of 6 April 2016, partly hidden by planting.",
     "The depth of the ground floor bays, the north and east sides and the forecourt outline are estimates.",
-    "The use as student rooms and the name come from a college site plan of about 2009."
+    "The earlier plan of about 2009 described student rooms. The 2025 plan confirms the name and address only."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

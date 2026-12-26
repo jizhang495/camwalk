@@ -15,6 +15,11 @@
       "name": "Forecourt",
       "source": "https://www.geograph.org.uk/photo/4448797",
       "windows": "The 26 April 2015 view agrees."
+    },
+    {
+      "name": "Porters’ Lodge and main entrance",
+      "source": "https://www.murrayedwards.cam.ac.uk/about-us/our-buildings",
+      "windows": "The college dates the revised entrance and new lodge to June 1995."
     }
   ],
   "issues": [
@@ -22,5 +27,5 @@
     "The south side of the wing, the room behind the glass and the roof lights are estimates.",
     "The lower floor of the wing lies below the ground of the walk, so its cycle store is not shown."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

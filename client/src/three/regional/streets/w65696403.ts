@@ -79,13 +79,33 @@ export default {
         floors: 4,
         eaves: 12.3,
         ridge: 14.7,
+        // From St Andrew's Road in April 2026 the left gable, shorter
+        // slate pitch and right mono roof rise above two lower links.
+        // Looking at edge 3, the high end of the mono roof is on the
+        // left. U runs the other way along edge 1. Spans are estimated
+        // from the ten bays within the EA eaves and ridge heights.
+        // https://www.google.com/maps/@?api=1&map_action=pano&pano=9z8JHNRvsYK0n764DFJiWw&heading=43.12&pitch=-6.30&fov=90
+        bars: [
+          { at: [-0.06, 32.11, -0.06, 12.29], roof: 'flat', ridge: 12.3 },
+          { at: [22.43, 32.11, -0.06, 12.29], roof: 'gable', ridges: 'across', ridge: 14.7 },
+          {
+            at: [12.78, 19.27, -0.06, 12.29],
+            roof: 'gable',
+            ridges: 'along',
+            ridgeAt: 8.1,
+            ridge: 14.04,
+            cover: 'slate:#606672',
+          },
+          { at: [-0.06, 9.62, -0.06, 12.29], roof: 'mono', ridges: 'across', ridge: 14.55 },
+        ],
+        finishes: { ...flats.finishes, b: 'brick:#79523e' },
         walls: {
           0: ['nJnw', 'nFnw'],
           1: ['FBPwgFwBPF', 'FFPwDFwFPF'],
           2: ['wwFn'],
           3: ['BFPBFwPBFw', 'FFPFFwPFFw'],
         },
-        clad: { 1: ['.ttt...tt.', '.ttt...tt.', '..........'] },
+        clad: { 1: ['.ttt...tt.', '.ttt...tt.', '..........'], 3: ['bbb....bbb'] },
       },
     ],
     [

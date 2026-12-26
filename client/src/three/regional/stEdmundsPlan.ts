@@ -1,6 +1,17 @@
 import { terrainHeight } from '@camwalk/shared'
 import type { Marker, Vec2 } from '../../geo'
 import { boundarySpan } from './boundarySpan'
+import {
+  atChapel,
+  atLodge,
+  axis,
+  chapelLevel,
+  collegeYaw,
+  lodgeColumns,
+  porchFace,
+  porchHeight,
+  rampBend,
+} from './stEdmundsAccess'
 
 // Grounds of St Edmund's College (batch w5n8). The mapped paths, lawns and
 // building outlines fix the layout. The 2026 college map identifies the car
@@ -9,7 +20,7 @@ import { boundarySpan } from './boundarySpan'
 // Furniture follows dated photographs, with positions estimated to about 2 m.
 // Keep this file data only. The walking grid needs it before the district.
 type Span = ReturnType<typeof boundarySpan>
-export type Guard = Span & { id: string; height: number }
+export type Guard = Span & { id: string; height: number; level?: 'ground' }
 
 const guard = (id: string, span: Span, height: number): Guard => ({ ...span, id: 'st-edmunds-' + id, height })
 const post = (id: string, [x, z]: Vec2, w: number, height: number) =>
@@ -36,41 +47,38 @@ function mass(id: string, points: [Vec2, Vec2, Vec2, Vec2], top: number): Guard 
   }
 }
 
-// Forecourt of the chapel. The four curved treads are shallower than the
-// player needs to settle on, so close them like the other college flights.
-const chapelFloor = 12.904
-const porch: Vec2 = [-606.245, -988.865]
-const tread = (t: number): Vec2 => {
-  const u = 4.86 * Math.cos(t),
-    v = 3.31 * Math.sin(t)
-  return [porch[0] + 0.946 * u - 0.324 * v, porch[1] + 0.324 * u + 0.946 * v]
-}
+// The columns stand on the porch floor, just behind the single step.
+const lodge = lodgeColumns.map((p, i) =>
+  slab('lodge-column-' + i, atLodge(p), collegeYaw, 0.52, 0.52, porchHeight)
+)
+
+// Chapel steps and ramp have walking floors. The planters and the small
+// stone pillar stand on the landing either side of the closed door.
+const coping = atChapel([rampBend[0] + 0.05, rampBend[1] + 0.205])
 const forecourt: Guard[] = [
-  ...[0, 1, 2, 3].map((i) => {
-    const a = (i * Math.PI) / 8,
-      b = ((i + 1) * Math.PI) / 8
-    // Pair opposite points of the half-ellipse. The last strip ends at its foot.
-    const end: [Vec2, Vec2] =
-      i < 3 ? [tread(b), tread(Math.PI - b)] : [tread(b - 0.04), tread(Math.PI - b + 0.04)]
-    return mass('chapel-step-' + i, [tread(Math.PI - a), tread(a), ...end], chapelFloor + 0.27)
-  }),
+  ...[-1.62, 1.62].map((u, i) =>
+    slab('chapel-trough-' + i, atChapel([axis + u, porchFace + 0.2]), collegeYaw, 1.11, 0.33, 0.285)
+  ),
+  slab('chapel-pillar', atChapel([axis - 0.93, porchFace + 0.16]), collegeYaw, 0.24, 0.24, 0.815),
   ...(
     [
       [0.54, [-610.53, -994.67], [-611.84, -990.84], [-608.33, -989.58], [-607.23, -992.8]],
       [-0.07, [-611.71, -991.39], [-610.65, -991.03], [-610.84, -990.5], [-611.9, -990.86]],
-      [0.48, [-603.07, -991.37], [-603.85, -989.09], [-600.67, -988.81], [-599.8, -990.99]],
-      [0.64, [-599.8, -990.99], [-600.67, -988.81], [-595.14, -990.14], [-594.7, -991.87]],
+      [0.48, [-603.07, -991.37], [-603.85, -989.09], coping, [-599.8, -990.99]],
+      [0.64, [-599.8, -990.99], coping, [-595.14, -990.14], [-594.7, -991.87]],
       [0.64, [-599.8, -990.99], [-594.7, -991.87], [-596.85, -992.61], [-599, -993.34]],
       [0.7, [-594.7, -991.87], [-595.14, -990.14], [-593.66, -990.06], [-593.22, -991.36]],
       [0.72, [-593.22, -991.36], [-593.66, -990.06], [-592.86, -990.15], [-592.19, -991.01]],
       [0.71, [-602.47, -988.18], [-601.42, -987.83], [-601.66, -987.15], [-602.7, -987.5]],
       [0.51, [-601.72, -987.6], [-595.05, -988.7], [-595.12, -989.12], [-601.79, -988.01]],
-      // The ramp paving has no walking floor of its own. Close it like the steps.
-      [0.27, [-601.7, -987.79], [-595.31, -988.87], [-595.23, -990.33], [-600.65, -989.01]],
       [0.22, [-601.46, -987.71], [-599.63, -988.01], [-599.55, -987.54], [-601.38, -987.24]],
       [1.09, [-600.63, -987.79], [-599.7, -987.94], [-599.56, -987.15], [-600.5, -987]],
     ] as [number, Vec2, Vec2, Vec2, Vec2][]
-  ).map(([top, ...points], i) => mass('chapel-terrace-' + i, points, chapelFloor + top)),
+  ).map(([top, ...points], i) => ({
+    ...mass('chapel-terrace-' + i, points, chapelLevel + top),
+    // The walls start below the paving, including where their centres fall on it.
+    level: 'ground' as const,
+  })),
 ]
 
 // Walls outside the Maisonettes and Flats outlines. Stubs divide the lawn
@@ -252,7 +260,6 @@ export const terraceRail: [Vec2, Vec2] = [
   [-631.4, -958.35],
 ]
 const railing = boundarySpan(...terraceRail, 0.12)
-const collegeYaw = Math.atan2(-0.324, 0.946)
 /** Low timber platform before the boarded wall, and the steel entry post by the doors. */
 export const terraceSeat = { centre: [-640.25, -958.4] as Vec2, yaw: collegeYaw, w: 1.35, d: 2.3 }
 export const entryPost: Vec2 = [-639.65, -954.75]
@@ -551,6 +558,7 @@ export const collegeGuards: Guard[] = [
   ...spans('lattice', lattice, 0.12, 1.08),
   ...[...pergolaPosts, pergolaCentre].map((p, i) => post('pergola-' + i, p, 0.16, 2.45)),
   ...forecourt,
+  ...lodge,
   ...homes,
   ...norfolkMass,
   ...courtMass,

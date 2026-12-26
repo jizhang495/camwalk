@@ -15,6 +15,11 @@
       "name": "Court side",
       "source": "https://ngs.org.uk/gardens/trinity-hall-wychfield-site-cb3/",
       "windows": "An undated garden photograph shows the stair of D: a tile-hung panel on the left, tall glazing with a dark door on the right, a pale fin and six pale steps with steel rails. Wide dormers stand on both sides."
+    },
+    {
+      "name": "Greenhouse Court, Wychfield visitor map",
+      "source": "https://www.trinhall.cam.ac.uk/wp-content/uploads/2025/07/WychfieldVisitor2025-v1_Optimized.pdf#page=1",
+      "windows": "The 2025 map identifies the lodge and staircases B, C and D. Door dimensions are estimates."
     }
   ],
   "issues": [
@@ -22,5 +27,5 @@
     "The ground floor below the oak box, the court side of C and the openings in both gables are estimates.",
     "Doors to the drive follow the arrows of the 2025 visitor map. Their design is an estimate."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

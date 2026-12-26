@@ -15,13 +15,17 @@
       "name": "Use, architect and date",
       "source": "https://www.cam.ac.uk/news/mapping-human-history",
       "windows": "The University article of 16 June 2005 reports the topping out of the building by Sheppard Robson for the Leverhulme Centre for Human Evolutionary Studies. It describes no windows."
+    },
+    {
+      "name": "Leverhulme Centre for Human Evolutionary Studies",
+      "source": "https://www.arch.cam.ac.uk/files/duckworth_laboratory_human_remains_policy_april_2011.pdf#page=10",
+      "windows": "The University’s April 2011 account dates the centre’s occupation of this building to January 2006."
     }
   ],
   "issues": [
     "Openings are scaled from two oblique photographs against the mapped walls.",
     "Roof levels of 10.8, 14.4 and 16.6 m come from 1 m lidar. The outline of the rooftop plant is approximate.",
-    "No photograph shows the rear, the east side or the west part of the court end. Their windows are estimates.",
-    "No source seen here gives the opening date."
+    "No photograph shows the rear, the east side or the west part of the court end. Their windows are estimates."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

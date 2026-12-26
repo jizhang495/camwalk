@@ -1,14 +1,33 @@
 import type { Place } from '../placePainters'
 import { pave } from '../placeParts'
+import { court, party } from './plans/signetLandings'
 
 // Signet Court offices. The 2017 directions show the turn into the court. Estimate the
 // flagged approaches from the office fronts to the service lanes on the 16 December
-// 2026 map. Leave both passages and the lawn beside the drive intact.
+// 2026 map. Leave the lawn beside the drive intact.
 // https://www.wavefx.co.uk/download/wavefx_map.pdf#page=1
 const flags = 'flags:#cfc8ba'
 
 export default {
   *paint(k) {
+    // The short approach w1304923076 runs almost along the office wall.
+    // Set its flags below the two service lanes where they meet it.
+    pave(k, [court(1.8, -1.57), court(party, -1.47), court(party, 0), court(1.8, 0)], -0.025, flags)
+    // w1304923077 turns under the building before the party wall. One
+    // strip for both legs leaves no mitre projecting through either jamb.
+    pave(k, [court(3.26, 0), court(13.46, 0), court(13.46, 1.75), court(3.26, 1.75)], -0.025, 'flags:#b3ac9f')
+    // The last mapped node is on the face of the building. Allow a
+    // small landing and a brick edge at the lawn, with no continuation
+    // towards Swann's Road or through the grounds of 8–12.
+    pave(k, [court(13.46, 0), court(15.24, 0), court(15.24, 1.75), court(13.46, 1.75)], -0.025, flags)
+    pave(k, [court(15.24, 0), court(15.42, 0), court(15.42, 1.93), court(15.24, 1.93)], -0.025, 'setts:#98765e')
+    pave(
+      k,
+      [court(13.46, 1.75), court(15.24, 1.75), court(15.24, 1.93), court(13.46, 1.93)],
+      -0.025,
+      'setts:#98765e'
+    )
+    yield
     // w296886729, w296886728 and w296886015 face the bend in w120447050.
     pave(
       k,

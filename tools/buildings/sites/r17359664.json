@@ -5,11 +5,16 @@
       "address": "Emmanuel College, Cambridge",
       "source": "https://democracy.cambridge.gov.uk/documents/s50822/191651FUL%20-%20New%20South%20Court%20Emmanuel%20College%20St%20Andrews%20Street.pdf",
       "windows": "The report gives three storeys, brick, precast bands and the heights. The bay of vent, mullion and pane repeats the south range, which was photographed on 28 May 2023."
+    },
+    {
+      "name": "Young’s Court, Emmanuel College",
+      "source": "https://www.emma.cam.ac.uk/publications/Emma%20Review%202023%20web%20no%20Donors.pdf#page=20",
+      "windows": "The 2023 college review identifies the new court and confirms the use of handmade brick for its 48-room scheme."
     }
   ],
   "issues": [
     "No photograph of these sides was found. The number of bays, the stair doors, the rooflights and the paving of the court are estimates.",
-    "The planning report puts the north arm at 10.8 m. It is drawn level with the rest at 11.2 m."
+    "The planning report gives 10.8 m for the north arm. The model keeps it level with the other ranges at 11.2 m. The completed height is unverified."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

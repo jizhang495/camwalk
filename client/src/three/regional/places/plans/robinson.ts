@@ -1,18 +1,7 @@
-import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
+import { clear, half, length, onRamp } from '../../robinsonDecks'
 
-/** Middle of the ramp from the pavement of Grange Road to the gate, and its half width with the walls. */
-export const ramp: [Vec2, Vec2] = [
-  [-811.6, -41.6],
-  [-825.46, -57.26],
-]
-export const half = 2.2
-const [[x, z], [X, Z]] = ramp
-const length = Math.hypot(X - x, Z - z)
-const side = (p: Vec2, s: number): Vec2 => [
-  p[0] - ((Z - z) / length) * half * s,
-  p[1] + ((X - x) / length) * half * s,
-]
+const mid = (half + clear) / 2
 
 // Trees stand where the lidar survey of December 2019 shows them. Bare crowns
 // are thin in it, so most widths are estimated from the college's aerial view.
@@ -32,9 +21,12 @@ export default {
     'w143413306',
     'w143413326',
   ],
-  closed: ['w106337100', 'w143413284'],
+  closed: ['w143413284'],
+  walls: [
+    ['left parapet', [onRamp(0, -mid), onRamp(length, -mid)], half - clear, 1.08],
+    ['right parapet', [onRamp(0, mid), onRamp(length, mid)], half - clear, 1.08],
+  ],
   solids: [
-    ['ramp', [side(ramp[0], 1), side(ramp[1], 1), side(ramp[1], -1), side(ramp[0], -1)], 2.4],
     [
       'library-bays',
       [

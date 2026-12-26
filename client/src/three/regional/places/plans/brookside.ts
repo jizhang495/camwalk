@@ -1,4 +1,6 @@
 import type { PlacePlan } from '../../places'
+import { waterEdges, type Reach } from '../../brooksideBanks'
+import { link, steps } from '../../brooksideWalls'
 
 type Vec2 = [number, number]
 /** Middle of the road from Bateman Street to Pemberton Terrace. */
@@ -19,16 +21,16 @@ export const west: Vec2[][] = [
 ]
 /** Railings before the fronts, each run between two sets of steps. */
 export const east: [from: number, to: number][] = [
-  [811, 814.3],
-  [818, 829.3],
-  [834, 841.4],
-  [843.6, 847.6],
-  [849.8, 853.9],
-  [856.2, 860.7],
-  [863, 867.4],
-  [869.8, 874.3],
-  [876.6, 881.1],
-  [883.4, 887.3],
+  [811, 813.65],
+  [816.4, 828.65],
+  [833.55, 841.1],
+  [843.35, 847.3],
+  [849.55, 853.55],
+  [855.8, 860.35],
+  [862.6, 867.2],
+  [869.45, 874],
+  [876.25, 880.8],
+  [883.1, 887.3],
   [891.4, 902.6],
   [936, 944.4],
   [949.4, 957],
@@ -36,50 +38,47 @@ export const east: [from: number, to: number][] = [
   [969.4, 977.6],
 ]
 export const gate = 5
-/** Course of the brook on the side of Trumpington Road, and its width. */
-export const brook: [line: Vec2[], wide: number][] = [
+// The two 1851 bridges at Pemberton Terrace and midway along Brookside
+// are w23799056 and w23799054. Carry the water just under their edges.
+// The wider reach south of the second bridge narrows by the cycleway.
+// Widths, bank heights and the last bend towards Bateman Street are estimates.
+// https://historicengland.org.uk/listing/the-list/list-entry/1067752
+// https://historicengland.org.uk/listing/the-list/list-entry/1126074
+export const brook: Reach[] = [
   [
-    [
-      [341.6, 797],
-      [341.9, 830],
-      [341.8, 870],
-      [341.5, 897.5],
-    ],
-    1.7,
+    [342.6, 791.4, 1.65, 0],
+    [342.45, 793.5, 1.7, 0.16],
+    [341.6, 797, 1.7, 0.21],
+    [341.9, 830, 1.85, 0.15],
+    [341.8, 870, 1.65, 0.23],
+    [341.5, 897.5, 1.7, 0.19],
+    [341.5, 901.27, 1.7, 0],
   ],
   [
-    [
-      [341.4, 905.5],
-      [342, 915],
-    ],
-    1.9,
+    // Meet the outer stone sill of the 1.64 m footbridge. The water
+    // under the deck used to close the crossing to the routing grid.
+    [341.7, 902.9, 1.7, 0],
+    [341.4, 905.5, 1.9, 0.17],
+    [342, 915, 2.15, 0.2],
+    [342, 918.9, 3.25, 0.21],
+    [342.25, 923.4, 3.4, 0.21],
+    [342.4, 929.1, 3.22, 0.18],
+    [342.72, 933, 2.5, 0.2],
+    [343.08, 937, 1.72, 0.18],
+    [343.38, 941.7, 1.62, 0.16],
+    [343.55, 950, 1.72, 0.13],
+    [343.7, 956.5, 1.65, 0.15],
+    [343.2, 969.5, 1.9, 0.2],
+    [343.2, 986.5, 1.68, 0.19],
+    [345.4, 992.8, 1.59, 0.2],
+    [345.7, 995.6, 1.48, 0.16],
   ],
-  [
-    [
-      [342, 915],
-      [342.4, 931],
-    ],
-    3.4,
-  ],
-  [
-    [
-      [342.4, 931],
-      [343.4, 950],
-      [343.2, 988],
-    ],
-    1.7,
-  ],
-]
-/** Flat link beside No. 6. */
-const link: [Vec2, Vec2, Vec2, Vec2] = [
-  [368.2, 920.9],
-  [369.2, 924.1],
-  [379.5, 923.4],
-  [379.2, 919.8],
 ]
 
+// Last section before the conduit turns under Bateman Street.
+export const outlet: Vec2 = [345.7, 995.76]
 export default {
-  bounds: [337, 791, 379, 990],
+  bounds: [339, 791, 377, 997],
   homes: ['w159706921', 'w159706925', 'w159706922', 'w159706919', 'w159706926', 'w159706918', 'w532902196'],
   trees: [
     [346.4, 986, 20.5, 10],
@@ -98,6 +97,15 @@ export default {
     [345.6, 880, 6.5, 4],
   ],
   walls: [
+    [
+      'headwall',
+      [
+        [outlet[0] - 1.33, outlet[1]],
+        [outlet[0] + 1.33, outlet[1]],
+      ],
+      0.36,
+      0.64,
+    ],
     ...west.map((line, i): [string, Vec2[], number, number] => ['west-' + i, line, 0.12, 1.2]),
     ...east.map(([a, b], i): [string, Vec2[], number, number] => [
       'front-' + i,
@@ -105,7 +113,6 @@ export default {
       0.12,
       1.1,
     ]),
-    ...brook.map(([line, wide], i): [string, Vec2[], number, number] => ['brook-' + i, line, wide, 0.5]),
   ],
-  solids: [['link', link, 5.4]],
+  solids: [link, ...steps, ...waterEdges(brook)],
 } satisfies PlacePlan

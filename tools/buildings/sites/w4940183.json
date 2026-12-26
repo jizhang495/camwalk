@@ -4,19 +4,34 @@
       "name": "Trinity Hall Sports Pavilion",
       "address": "Wychfield, Storey's Way, Cambridge CB3 0DZ",
       "source": "https://5thgenerationarchitecture.co.uk/wychfield-sports-pavilion/",
-      "windows": "The architects' photographs of about 2000 show a blank white box on a brick plinth, and an entrance with black gridded glazing, turquoise columns and dark lettering below a white upper wall."
+      "windows": "The project photographs show a blank white box on a brick plinth, and an entrance with black gridded glazing, turquoise columns and dark lettering below a white upper wall."
     },
     {
       "name": "Field front",
       "source": "https://5thgenerationarchitecture.co.uk/wychfield-sports-pavilion/",
       "windows": "The architects' watercolour shows a veranda of six shallow arches between two half-timbered gabled bays, a round stair of glass blocks, and a gym glazed towards the field above white stores."
+    },
+    {
+      "name": "Wychfield pavilion history",
+      "source": "https://www.trinhall.cam.ac.uk/news/birthdays-and-boat-races-a-look-into-sport-at-trinity-hall/",
+      "windows": "Trinity Hall records construction in 1924–25, later squash courts and a new entrance and gym by Freeland Rees Roberts in the early 2000s."
+    },
+    {
+      "name": "Pavilion extension",
+      "source": "https://democracy.cambridge.gov.uk/Data/Planning/20040303/Agenda/C031349FP%20Wychfield%2C%20Storeys%20Way.pdf#page=1",
+      "windows": "The March 2004 council report describes refurbishment and extension in progress."
+    },
+    {
+      "name": "Trinity Hall sports pavilion, 2 July 2007",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2007/P70217695.html",
+      "windows": "The archive dates the extension to 2003–04."
     }
   ],
   "issues": [
     "No photograph of the field front was found. Its colours, doors and depths are estimates.",
     "The watercolour shows two curved gables above the tiled roof. The 2019 lidar does not, so they are left out.",
     "The west wall, the south-east wall and the depth of the recess with the stair are estimates.",
-    "The lettering follows the photographs of about 2000. No later view was found."
+    "The designer’s portfolio gives 1909 and 2000. The college history and council report support later dates. The model follows the portfolio lettering, whose current form is unverified."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

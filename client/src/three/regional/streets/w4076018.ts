@@ -16,6 +16,17 @@ const brown = 'plain:#604b42'
 export default {
   tarmac: true,
   posts: [[1, 1, 45, 'lamp']],
+  // Rows on both sides of the straight in April 2026. See the
+  // haleAvenue plan for the source and bay markings. Occupancy is
+  // illustrative. Leave the bungalow path and the corner walks open.
+  parking: [
+    [1, 15.46, 2.51, 6],
+    [1, 21.36, 2.47, 2],
+    [1, 27.83, 2.53, 1],
+    [1, 33.41, 2.49, 4],
+    [1, 16.42, -2.48, 3],
+    [1, 23.57, -2.51, 0],
+  ],
   homes: [
     // The garage and the projecting side wing share a wall. The garage
     // height sample of 4.6–6.3 m likely includes that house. Estimate one storey.

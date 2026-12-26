@@ -1,3 +1,4 @@
+import { Shape } from 'three'
 import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import {
@@ -14,8 +15,10 @@ import {
   wall,
   type Opening,
 } from '../regional/kingstonTerraces'
-import { sheet, type P3 } from '../regional/placeParts'
+import { pave, sheet, type P3 } from '../regional/placeParts'
 import { at } from '../regional/places/plans/kingstonStreet'
+import { cutFace } from '../regional/stEdmundsChapelStone'
+import { swanPaint, whiteSwanCorner } from '../regional/whiteSwanPlan'
 import { length, yawOf } from '../streetPlan'
 import type { BuildingDetail } from './types'
 
@@ -23,20 +26,19 @@ import type { BuildingDetail } from './types'
 // Kingston Street side: photograph of September 2021,
 // https://capturingcambridge.org/projects/sturton-town/kingston-street/
 // The spacing of its openings is measured along that view from the south corner.
-// Teal ground floor and cream letters: photographs by Indie Cambridge of
-// October 2023, taken from the shop across the street.
+// Fresh paint, gold letters, four Mill Road sashes and the swan over the
+// rounded entrance: CAMRA, 27 July 2023.
+// https://camra.org.uk/pubs/white-swan-cambridge-131322
 // Roofs, eaves and the stack on the ridge: Environment Agency 1 m lidar.
-// Estimated: the Mill Road front, the rear, and the size of every opening.
+// Estimate the turn, the opening sizes, the joinery and rear elevations.
 const eaves = 6.5,
   ridge = 8.6,
   low = 5.9,
   lowRidge = 8.1,
   band = 3.3
-const cream = 'paintedStock:#f0e4c9',
-  teal = 'paintedStock:#34525e',
-  board = '#2d4a55',
-  trim = '#26404a',
-  frame = '#dcd9cc'
+const { cream, teal, board, trim } = swanPaint
+const frame = '#e5e4d9',
+  gold = '#e2bd71'
 
 const sash = (x: number, y: number, w: number, h: number, rest: Partial<Opening> = {}): Opening => ({
   x,
@@ -51,73 +53,191 @@ const sash = (x: number, y: number, w: number, h: number, rest: Partial<Opening>
 const up = ([x, z]: Vec2, y: number): P3 => [x, y, z]
 const mix = (a: Vec2, b: Vec2, t: number): Vec2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
 
-/** Teal below and cream above, with a moulding between. */
-function twoTone(k: Kit, w: number, foot: number, top: number, below: Opening[], above: Opening[]) {
-  facade(k, box4([0, w], [foot, band]), teal, below)
-  facade(k, box4([0, w], [band, top]), cream, above)
-  bar(k, [0, w], [band - 0.03, band + 0.05], [0, 0.04], board, 'tb')
+function twoTone(k: Kit, span: Vec2, foot: number, below: Opening[] = [], above: Opening[] = []) {
+  facade(k, box4(span, [foot, band]), teal, below)
+  facade(k, box4(span, [band, eaves]), cream, above)
 }
-function sign(k: Kit, x: number, w: number, y: number) {
-  bar(k, [x - w / 2, x + w / 2], [y - 0.29, y + 0.29], [0, 0.09], board, 'lrtb')
-  k.sign(x, y, 0.105, w - 0.3, 0.46, 'WHITE SWAN', board, '#efe6cf', 0, {
-    font: 'Arial,sans-serif',
-    weight: 500,
-    height: 0.68,
-    tracking: 0.04,
+
+function sign(k: Kit, x: number, w: number) {
+  k.sign(x, 3.39, 0.092, w, 0.45, 'WHITE SWAN', board, gold, 0, {
+    font: 'Georgia,serif',
+    weight: 600,
+    height: 0.72,
+    tracking: 0.065,
     border: false,
   })
 }
-/** A pair of glazed doors under a light. */
-function doors(k: Kit, x: number, y: number, w: number) {
-  k.at(x, y, -0.18, 0, () => {
-    lights(k, w, 2.7, '#4d6b75', 2, 'glass:#3b444a', 2.1)
-    for (const s of [-1, 1]) {
-      bar(k, [(s * w) / 4 - w / 4 + 0.07, (s * w) / 4 + w / 4 - 0.07], [0.06, 0.85], [0, 0.045], '#4d6b75', 't')
-      bar(k, [s * 0.09 - 0.015, s * 0.09 + 0.015], [0.95, 1.3], [0, 0.1], 'metal:#b9a467', 'lr')
-    }
+
+// The no-entry roundel faces the mouth of Kingston Street in the
+// corner view. Estimate the brackets over the brick planter.
+// https://capturingcambridge.org/mill-road-area/mill-road/109-mill-road-the-white-swan/
+function roundel(k: Kit) {
+  bar(k, [2.32, 2.46], [2.56, 3.06], [0, 0.026], iron, 'lrtb')
+  for (const y of [2.67, 2.95]) k.box(2.39, y, 0.31, 0.04, 0.045, 0.59, iron)
+  k.at(2.35, 2.81, 0.58, -Math.PI / 2, () => {
+    k.cyl(0, 0, 0, 0.305, 0.305, 0.04, 'metal:#868d8e', 24, Math.PI / 2)
+    k.cyl(0, 0, 0.024, 0.293, 0.293, 0.012, 'enamel:#bf2929', 24, Math.PI / 2)
+    k.box(0, 0, 0.033, 0.424, 0.11, 0.008, '#f3f1e9')
   })
-  bar(k, [x - w / 2 - 0.12, x + w / 2 + 0.12], [y - 0.3, y], [-0.18, 0.2], 'stone:#b9b2a4', 'lrt')
 }
 
-/** Hipped slate roof over four corners, with deep boarded eaves. */
-function hipped(k: Kit, p: Vec2[], run: number) {
+// An original painted swan and a few ripples, drawn in the frame of
+// the corner board. Keep the silhouette legible from across Mill Road.
+function swan(k: Kit, x: number) {
+  k.at(x, 4.24, 0, 0, () => {
+    bar(k, [-0.722, 0.722], [-0.49, 1.76], [0, 0.08], trim, 'lrtb')
+    bar(k, [-0.674, 0.674], [-0.44, 1.71], [0.08, 0.093], gold, 'lrtb')
+    bar(k, [-0.648, 0.648], [-0.412, 1.682], [0.093, 0.1], board, 'lrtb')
+    const fill = (shape: Shape, z: number, color: string) =>
+      cutFace(
+        k,
+        shape.getPoints(6).map(({ x, y }): Vec2 => [x, y]),
+        [],
+        color,
+        z
+      )
+    const bird = new Shape()
+    bird.moveTo(-0.42, 1.11)
+    bird.bezierCurveTo(-0.41, 1.34, 0.06, 1.39, 0.06, 1.03)
+    bird.bezierCurveTo(0.06, 0.79, -0.3, 0.64, -0.25, 0.41)
+    bird.bezierCurveTo(-0.07, 0.6, 0.28, 0.32, 0.52, 0.62)
+    bird.bezierCurveTo(0.54, 0.43, 0.44, 0.29, 0.35, 0.23)
+    bird.lineTo(0.54, 0.29)
+    bird.bezierCurveTo(0.39, -0.07, -0.52, -0.13, -0.48, 0.32)
+    bird.bezierCurveTo(-0.47, 0.69, 0.02, 0.89, -0.1, 1.1)
+    bird.bezierCurveTo(-0.17, 1.19, -0.26, 1.02, -0.42, 1.11)
+    fill(bird, 0.108, '#fff9ea')
+    const wing = new Shape()
+    wing.moveTo(-0.21, 0.31)
+    wing.bezierCurveTo(-0.13, 0.52, 0.21, 0.27, 0.43, 0.49)
+    wing.bezierCurveTo(0.38, 0.3, 0.12, 0.27, 0.31, 0.28)
+    wing.bezierCurveTo(0.19, 0.13, -0.26, 0.1, -0.21, 0.31)
+    fill(wing, 0.114, '#cbd7d5')
+    cutFace(
+      k,
+      [
+        [-0.415, 1.18],
+        [-0.55, 1.05],
+        [-0.385, 1.1],
+      ],
+      [],
+      '#e39844',
+      0.116
+    )
+    cutFace(
+      k,
+      [
+        [-0.39, 1.17],
+        [-0.365, 1.205],
+        [-0.334, 1.176],
+        [-0.361, 1.15],
+      ],
+      [],
+      trim,
+      0.12
+    )
+    for (const [u, v, w] of [
+      [-0.22, -0.05, 0.53],
+      [0.335, -0.05, 0.31],
+      [0.04, -0.13, 0.64],
+      [-0.2, -0.21, 0.25],
+    ])
+      bar(k, [u - w / 2, u + w / 2], [v, v + 0.016], [0.1, 0.107], '#abc7c0')
+  })
+}
+
+/** A pair of glazed doors under a divided fanlight. */
+function doors(k: Kit, x: number, y: number, w: number, depth = 0.18) {
+  k.at(x, y, -depth, 0, () => {
+    const paint = '#345653'
+    lights(k, w, 2.7, paint, 2, 'glass:#35454b', 2.1)
+    bar(k, [-w / 2 + 0.065, w / 2 - 0.065], [0.85, 0.94], [0.01, 0.057], paint, 'tb')
+    for (const s of [-1, 1]) {
+      const mid = (s * w) / 4,
+        l = mid - w / 4,
+        r = mid + w / 4
+      bar(k, [l + 0.028, r - 0.028], [0.06, 0.85], [0.01, 0.045], paint, 'lrt')
+      bar(k, [l + 0.095, r - 0.095], [0.18, 0.745], [0.045, 0.053], trim, 'lrtb')
+      bar(k, [l + 0.12, r - 0.12], [0.21, 0.715], [0.053, 0.062], paint, 'lrtb')
+      bar(k, [mid - 0.014, mid + 0.014], [2.125, 2.635], [0.02, 0.048], paint, 'lr')
+      bar(k, [l + 0.085, r - 0.085], [0.02, 0.108], [0.045, 0.064], 'metal:#ad945e', 'lt')
+      bar(k, [s * 0.09 - 0.015, s * 0.09 + 0.015], [0.95, 1.3], [0, 0.1], 'metal:#b9a467', 'lrtb')
+    }
+  })
+  bar(k, [x - w / 2 - 0.09, x + w / 2 + 0.09], [y - 0.3, y], [-depth, 0.14], 'stone:#b9b2a4', 'lrt')
+}
+
+// Mitred offsets keep both ends of each fascia and soffit together,
+// including the short pieces around the double doors.
+function project(points: Vec2[], out: number) {
+  const n = points.length
+  const normals = points.map((a, i): Vec2 => {
+    const b = points[(i + 1) % n],
+      d = length(a, b)
+    return [(a[1] - b[1]) / d, (b[0] - a[0]) / d]
+  })
+  return points.map(([x, z], i): Vec2 => {
+    const a = normals[(i + n - 1) % n],
+      b = normals[i]
+    const m = out / (1 + a[0] * b[0] + a[1] * b[1])
+    return [x + (a[0] + b[0]) * m, z + (a[1] + b[1]) * m]
+  })
+}
+
+function moulding(
+  k: Kit,
+  base: Vec2[],
+  depth: number,
+  bottom: number,
+  top: number,
+  paint: string,
+  count = base.length
+) {
+  const outer = project(base, depth)
+  for (let i = 0; i < count; i++) {
+    const j = (i + 1) % base.length
+    const [a, b, A, B] = [base[i], base[j], outer[i], outer[j]]
+    sheet(k, [up(A, bottom), up(B, bottom), up(B, top), up(A, top)], paint)
+    sheet(k, [up(A, top), up(B, top), up(b, top), up(a, top)], paint)
+    sheet(k, [up(a, bottom), up(b, bottom), up(B, bottom), up(A, bottom)], paint)
+    if (count < base.length) {
+      if (!i) sheet(k, [up(a, bottom), up(A, bottom), up(A, top), up(a, top)], paint)
+      if (j === count) sheet(k, [up(B, bottom), up(b, bottom), up(b, top), up(B, top)], paint)
+    }
+  }
+}
+
+/** Fan the corner slates out from the hip to the rounded eaves. */
+function hipped(k: Kit, p: Vec2[], walls: Vec2[], run: number) {
   const out = 0.45,
     drop = (out * (ridge - eaves)) / (length(p[0], p[1]) / 2)
-  // Corners pushed out along both of their walls.
-  const q = p.map((c, i): Vec2 => {
-    const [a, b] = [p[(i + 3) % 4], p[(i + 1) % 4]]
-    const [m, n] = [length(a, c), length(b, c)]
-    return [
-      c[0] + (out * (c[0] - a[0])) / m + (out * (c[0] - b[0])) / n,
-      c[1] + (out * (c[1] - a[1])) / m + (out * (c[1] - b[1])) / n,
-    ]
-  })
+  const q = project(walls, out)
   const y = eaves - drop
   // p0 to p1 and p2 to p3 are the short ends.
   const [s, n] = [mix(p[0], p[1], 0.5), mix(p[2], p[3], 0.5)],
     long = length(s, n)
   const [S, N] = [up(mix(s, n, run / long), ridge), up(mix(s, n, 1 - run / long), ridge)]
-  sheet(k, [up(q[0], y), up(q[1], y), S], slate)
-  sheet(k, [up(q[1], y), up(q[2], y), N, S], slate)
-  sheet(k, [up(q[2], y), up(q[3], y), N], slate)
-  sheet(k, [up(q[3], y), up(q[0], y), S, N], slate)
+  const side = q.length - 3
+  for (let i = 0; i < side; i++) sheet(k, [up(q[i], y), up(q[i + 1], y), S], slate)
+  sheet(k, [up(q[side], y), up(q[side + 1], y), N, S], slate)
+  sheet(k, [up(q[side + 1], y), up(q[side + 2], y), N], slate)
+  sheet(k, [up(q[side + 2], y), up(q[0], y), S, N], slate)
   k.rod(...S, ...N, 0.08, 'matte:#4f5357', 6)
   for (const [a, b] of [
     [q[0], S],
-    [q[1], S],
-    [q[2], N],
-    [q[3], N],
+    [q[side / 2], S],
+    [q[side / 2 + 1], S],
+    [q[side + 1], N],
+    [q[side + 2], N],
   ] as [Vec2, P3][])
     k.rod(...up(a, y), ...b, 0.06, 'matte:#4f5357', 6)
   q.forEach((a, i) => {
-    const b = q[(i + 1) % 4]
-    k.at(a[0], 0, a[1], yawOf(a, b), () => {
-      const w = length(a, b)
-      bar(k, [0, w], [y - 0.17, y + 0.01], [-0.02, 0], '#24282a')
-      bar(k, [0, w], [y - 0.05, y + 0.05], [0, 0.11], iron, 'tb')
-    })
-    sheet(k, [up(p[i], y - 0.16), up(p[(i + 1) % 4], y - 0.16), up(b, y - 0.16), up(a, y - 0.16)], '#3a3f40')
+    const j = (i + 1) % q.length,
+      b = q[j]
+    sheet(k, [up(a, y - 0.16), up(b, y - 0.16), up(b, y), up(a, y)], '#24282a')
+    sheet(k, [up(walls[i], y - 0.16), up(walls[j], y - 0.16), up(b, y - 0.16), up(a, y - 0.16)], '#3a3f40')
   })
+  moulding(k, q, 0.11, y - 0.05, y + 0.05, iron)
 }
 
 export default {
@@ -129,43 +249,55 @@ export default {
   roofRise: ridge - eaves,
   mass(k, site: Feature) {
     const [p0, p1, p2, p3, p4, p5, p6, p7] = site.points
-    // Mill Road front.
-    wall(k, site, p1, p2, (w, foot) => {
-      const lift = grade(k, site, w / 2) + 0.06,
-        mid = w / 2
-      const wide = (x: number): Opening => ({
-        x,
-        y: lift + 0.75,
-        w: 2.1,
-        h: 1.9,
-        kind: 'lights',
-        cols: 3,
-        transom: 1.35,
-        frame,
-        sill: trim,
-        depth: 0.12,
-      })
-      twoTone(
-        k,
-        w,
-        foot,
-        eaves,
-        [wide(1.75), { x: mid, y: lift, w: 1.3, h: 2.7, kind: 'open', depth: 0.18 }, wide(w - 1.75)],
-        [1.75, mid, w - 1.75].map((x) => sash(x, 4.25, 1.05, 1.7))
-      )
-      doors(k, mid, lift, 1.3)
-      sign(k, mid, 3.9, 3.42)
-      for (const x of [0.12, w - 0.12])
-        bar(k, [x - 0.12, x + 0.12], [foot, band - 0.03], [0, 0.05], board, 'lr')
+    const { mill, kingston } = whiteSwanCorner(site.points)
+    const walls = [p1, ...mill, ...kingston, p3, p4]
+    // Mill Road has two aligned pairs of sashes. A single fascia turns
+    // over the doors and along Kingston Street.
+    wall(k, site, p1, mill[0], (w, foot) => {
+      const centres = [w * 0.263, w * 0.716]
+      const row = (y: number, wide: number, h: number, head: string) =>
+        centres.map((x) => sash(x, y, wide, h, { head, shape: 'flat', depth: 0.13 }))
+      twoTone(k, [0, w], foot, row(1.02, 1.39, 1.76, trim), row(4.18, 1.13, 1.67, cream))
+      sign(k, w / 2, 4.55)
+      bar(k, [0.1, 0.24], [foot, 3.09], [0, 0.046], board, 'lr')
+      k.rod(0.17, foot, 0.096, 0.17, eaves - 0.2, 0.096, 0.047, iron, 8)
     })
+    for (const turn of [mill, kingston])
+      for (let i = 1; i < turn.length; i++)
+        wall(k, site, turn[i - 1], turn[i], (w, foot) => twoTone(k, [0, w], foot))
+    wall(k, site, mill.at(-1)!, kingston[0], (w, foot) => {
+      const mid = w / 2,
+        lift = grade(k, site, mid) + 0.07
+      const width = 1.46,
+        depth = 0.115
+      twoTone(k, [0, w], foot, [{ x: mid, y: lift, w: width, h: 2.7, kind: 'open', depth }])
+      doors(k, mid, lift, width, depth)
+      for (const x of [mid - width / 2, mid + width / 2]) {
+        const start = x < mid ? x - 0.105 : x
+        bar(k, [start, start + 0.105], [lift, 3.045], [0, 0.05], board, 'lr')
+        bar(k, [start - 0.018, start + 0.123], [2.88, 2.96], [0.05, 0.079], trim, 'lrtb')
+      }
+      swan(k, mid)
+    })
+    // Join the existing Kingston Street paving over the little triangle
+    // inside the surveyed roof corner. The pub itself stays closed.
+    if (k.scope !== 'building') pave(k, [p2, ...mill, ...kingston], -0.005, 'flags:#dbd3c5')
+    const signEnd = 7.24
+    const front = [...walls.slice(0, -2), mix(p2, p3, signEnd / length(p2, p3)), p3, p4]
+    const spans = front.length - 3
+    moulding(k, front, 0.084, 3.095, 3.68, board, spans)
+    moulding(k, front, 0.109, 3.035, 3.095, trim, spans)
+    moulding(k, front, 0.128, 3.68, 3.74, trim, spans)
+    const face = project(front, 0.084)
+    for (const y of [3.121, 3.642]) moulding(k, face, 0.005, y, y + 0.015, gold, spans)
+
     // Kingston Street side, from the south corner.
     wall(k, site, p2, p3, (w, foot) => {
       const lift = grade(k, site, 5.45) + 0.05
       twoTone(
         k,
-        w,
+        [length(p2, kingston.at(-1)!), w],
         foot,
-        eaves,
         [
           sash(3.25, 1.35, 1.25, 1.65),
           { x: 5.45, y: lift, w: 1.1, h: 2.7, kind: 'open', depth: 0.18 },
@@ -175,18 +307,20 @@ export default {
         [sash(3.5, 4.2, 1.1, 1.75), sash(8.15, 4.35, 1, 1.6), sash(10.75, 4.3, 1.15, 1.7)]
       )
       doors(k, 5.45, lift, 1.1)
-      sign(k, 2.75, 3.6, 3.42)
-      k.sign(2.3, 3.92, 0.02, 1.35, 0.17, 'KINGSTON STREET', '#e9e6dc', '#26282a', 0, {
+      sign(k, 4.79, 4.2)
+      roundel(k)
+      bar(k, [signEnd, w], [3.27, 3.35], [0, 0.04], board, 'tb')
+      k.sign(3.29, 3.92, 0.02, 1.56, 0.18, 'KINGSTON STREET', '#e9e6dc', '#26282a', 0, {
         weight: 600,
         height: 0.6,
         border: false,
       })
       // Notice boards, the vents over the bar and the pipe between the halves.
-      bar(k, [1.1, 1.95], [1.25, 2.75], [0, 0.05], '#1d5a45', 'lrtb')
-      bar(k, [1.2, 1.85], [2.35, 2.6], [0, 0.06], '#d9d3bd', 'b')
+      bar(k, [6.36, 7.21], [1.25, 2.75], [0, 0.05], '#1d5a45', 'lrtb')
+      bar(k, [6.46, 7.11], [2.35, 2.6], [0, 0.06], '#d9d3bd', 'b')
       bar(k, [4.2, 4.6], [1.6, 2.2], [0, 0.04], '#e4e1d6', 'lrtb')
       k.rod(9.2, foot, 0.08, 9.2, eaves - 0.25, 0.08, 0.05, trim, 6)
-      bar(k, [0.7, 0.95], [5.05, 5.35], [0, 0.12], '#e8e6df', 'lrtb')
+      bar(k, [2.37, 2.62], [5.05, 5.35], [0, 0.12], '#e8e6df', 'lrtb')
     })
     const plain = (
       a: Vec2,
@@ -258,7 +392,7 @@ export default {
     ])
     plain(p0, p1, eaves)
 
-    hipped(k, [p1, p2, p3, p4], 3.9)
+    hipped(k, [p1, p2, p3, p4], walls, 3.9)
     // Rear roof, running into the west slope of the main one.
     const west = 14.4,
       reach = 11

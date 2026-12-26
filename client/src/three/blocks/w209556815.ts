@@ -1,4 +1,5 @@
 import type { Kit } from '../kit'
+import { bays, benches, front, posts, step } from '../regional/places/plans/caiusPavilion'
 import type { BuildingDetail } from './types'
 
 // Gonville & Caius Sports Ground Pavilion, by W. M. Fawcett, 1895.
@@ -16,11 +17,7 @@ const white = '#eceae2'
 const brown = '#6b4a35'
 const lead = 'metal:#8d979b'
 // Front wall in map metres, from the viewer's left.
-const [x, z, X, Z] = [-576.6, 728.3, -575.7, 709]
-/** The veranda between the two wings. */
-const [left, right] = [3.9, 15.2]
-const bays = 5
-const step = (right - left) / bays
+const [x, z, X, Z] = front
 
 /** Plastered gable with a small arched window. */
 function gable(k: Kit, l: number, r: number, low: number, top: number, out: number) {
@@ -32,8 +29,7 @@ function gable(k: Kit, l: number, r: number, low: number, top: number, out: numb
   k.cyl(mid, low + 0.98, out + 0.01, 0.27, 0.27, 0.06, 'glass:#2c3a42', 12, Math.PI / 2)
 }
 function veranda(k: Kit) {
-  for (let i = 0; i <= bays; i++) {
-    const at = Math.min(right - 0.09, Math.max(left + 0.09, left + i * step))
+  for (const [i, at] of posts.entries()) {
     k.box(at, 1.4, 0.02, 0.15, 2.8, 0.15, white)
     for (const s of [-1, 1]) {
       if ((i === 0 && s < 0) || (i === bays && s > 0)) continue
@@ -72,7 +68,7 @@ export default {
       gable(k, 7.25, 9.95, 3.75, 5.45, -1.36)
       veranda(k)
       turret(k, 8.6, -3.4)
-      for (const at of [5.6, 13.4]) {
+      for (const at of benches) {
         k.box(at, 0.45, 1, 1.7, 0.06, 0.42, white)
         k.box(at, 0.75, 0.8, 1.7, 0.3, 0.05, white)
         for (const s of [-0.7, 0.7]) k.box(at + s, 0.21, 1, 0.07, 0.44, 0.4, white)

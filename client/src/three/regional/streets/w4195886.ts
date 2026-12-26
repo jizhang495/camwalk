@@ -21,12 +21,12 @@ import type { StreetStudy } from '../streetStudies'
 // https://www.cambridge2000.com/cambridge2000/html/2009/P62734818e.html
 // 69 Storey's Way, about 1931, is college housing now.
 // https://www.cambridge2000.com/cambridge2000/html/0003/P3310394.html
-// The lodge of The Grove is of red brick, neo-Tudor, late 19th century.
 //
-// Measured: eaves and ridges, Environment Agency 1 m height survey of 11 December
-// 2019. It has none for Clover House. The descriptions above were read, but no
-// photograph could be opened: the bricks and roofs of the college buildings, all
-// windows and doors, and everything about the last two houses are estimates.
+// Eaves and ridges follow the Environment Agency 1 m survey of 11 December
+// 2019 where available. It has no heights for Clover House. The descriptions
+// above were read, but no photograph could be opened. The bricks and roofs
+// of the college buildings, all windows and doors, and everything about the
+// last two houses are estimates.
 const white = 'gault:#d3ccba',
   red = 'brick:#97573f',
   tile = 'plain:#74483a',
@@ -216,6 +216,16 @@ export default {
         stackWall: 'brick:#97573f',
       },
     ],
+    // Grove Lodge on the south-west side of Huntingdon Road. The council
+    // study above (pp. 9 and 21) places the late-19th-century red-brick
+    // neo-Tudor lodge in front of the north range of Murray Edwards.
+    // Jonathan Pyecroft records its restoration in 2012. The college's
+    // 2025 site map labels it 20, separate from the Porters' Lodge.
+    // https://jonathan-pyecroft-hxfg.squarespace.com/projectgallery
+    // https://www.murrayedwards.cam.ac.uk/sites/default/files/2025-06/Murray%20Edwards%20Digital%20Welcome%20-%20Summer%20Schools%20%281%29.pdf#page=7
+    // The survey gives a height range here. The 18th and 94th percentiles
+    // across the two roof spans are 5.20 and 7.15 m, close to the surveyed
+    // 5.2 and 7.1 m. Pitches, tile colour, stack and openings are estimates.
     [
       'w155165984',
       'councilFlats',

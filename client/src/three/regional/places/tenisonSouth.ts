@@ -4,7 +4,8 @@ import { foundationLevel } from '../../foundations'
 import { rigid, type Kit } from '../../kit'
 import { length, yawOf } from '../../streetPlan'
 import type { Place } from '../placePainters'
-import { boardFence, gardenWall, glazed } from '../placeParts'
+import { boardFence, glazed } from '../placeParts'
+import { tenisonGardenWall } from '../tenisonGardenWall'
 import { arch, band, reveal } from '../tenisonMasonry'
 import { sheer, tint } from '../tenisonSouthParts'
 import { divider, fence, wall as gardens } from './plans/tenisonSouth'
@@ -198,7 +199,7 @@ const place: Place = {
     boardFence(k, fence, 1.8, '#64503d')
     boardFence(k, divider, 1.7, '#64503d')
     yield
-    gardenWall(k, gardens, 1.85, tint('gault:#a8966f'), 'stone:#b9ad95', 0.24)
+    tenisonGardenWall(k, gardens, 1.85, tint('gault:#a8966f'), 'stone:#b9ad95', 0.24)
     // A plank door in the wall.
     const [p, q] = gardens,
       [x, z] = [p[0] + (q[0] - p[0]) * 0.4, p[1] + (q[1] - p[1]) * 0.4]

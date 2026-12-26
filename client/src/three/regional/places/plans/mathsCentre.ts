@@ -1,6 +1,107 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
 
+// A terrace overhangs each of the glazed halls. These are the two short
+// returns and the front of glazedHall in mathsCentreParts, including 0.1 m
+// for the metal frame. The rest of the mapped outline stays solid.
+export const glassHalls: { id: string; first: number; roof: Vec2[]; wall: Vec2[] }[] = [
+  {
+    id: 'w12861665',
+    first: 2,
+    roof: [
+      [-1027.7, -691.3],
+      [-1028.6, -687.7],
+      [-1019.3, -685.3],
+      [-1018.4, -689.1],
+    ],
+    wall: [
+      [-1027, -691.13],
+      [-1027.7, -688.05],
+      [-1019.9, -686.25],
+      [-1019.2, -689.29],
+    ],
+  },
+  {
+    id: 'w12861717',
+    first: 8,
+    roof: [
+      [-1029.9, -653.1],
+      [-1028.1, -657.5],
+      [-1037, -660.9],
+      [-1038.7, -656.4],
+    ],
+    wall: [
+      [-1030.59, -653.37],
+      [-1029.13, -657.05],
+      [-1036.51, -659.98],
+      [-1038.03, -656.15],
+    ],
+  },
+]
+
+// The private walks pass below the landings of the brick stairs. Keep
+// both ends of each way. The bends and the narrow cobbled margins are
+// estimates fitted between the glazed hall and the outside stair.
+// https://commons.wikimedia.org/wiki/File:Centre_for_mathematical_sciences_cambridge_panorama.jpg (16 August 2008)
+export const hallWalks: {
+  way: string
+  spur: string
+  bends: Vec2[]
+  cobbles: Vec2[]
+  foot: Vec2[]
+}[] = [
+  {
+    way: 'w37686744',
+    spur: 'w135774042',
+    bends: [
+      [-1015.9, -686.6],
+      [-1019.09, -684.88],
+      [-1029.03, -687.17],
+      [-1031.34, -690.07],
+    ],
+    cobbles: [
+      [-1027.66, -688.21],
+      [-1019.87, -686.42],
+      [-1020.15, -685.17],
+      [-1021.54, -684.84],
+      [-1021.8, -683.71],
+      [-1028.34, -685.26],
+    ],
+    foot: [
+      [-1021.78, -684.9],
+      [-1020.2, -684.53],
+      [-1020.58, -682.87],
+      [-1021.98, -683.04],
+      [-1021.9, -684.41],
+    ],
+  },
+  {
+    way: 'w37686743',
+    spur: 'w135774052',
+    bends: [
+      [-1024.39, -655.35],
+      [-1027.56, -657.67],
+      [-1037.23, -661.51],
+      [-1041.13, -661.97],
+    ],
+    cobbles: [
+      [-1029.16, -656.89],
+      [-1036.6, -659.84],
+      [-1035.44, -662.76],
+      [-1029.19, -660.3],
+      [-1029.65, -659.14],
+      [-1028.69, -658.09],
+    ],
+    foot: [
+      [-1029.91, -659.24],
+      [-1028.38, -658.63],
+      [-1027.74, -660.26],
+      [-1028.99, -660.96],
+      [-1029.69, -659.79],
+    ],
+  },
+]
+
 /** Low brick walls at the east end of the two lawns, open where the middle path runs through. */
 export const lawnWalls: Vec2[][] = [
   [
@@ -18,6 +119,29 @@ export const lawnWalls: Vec2[][] = [
 export const benches: [x: number, z: number, turn: number][] = [
   [-1042.6, -688.7, 1.7],
   [-1048.7, -667.6, 0.9],
+]
+// Only the seats are solid. Leave the open side and the space inside each arc clear.
+export const seatAngles = [-2, -1, 0, 1, 2].map((i) => i * 0.86 + Math.PI)
+const seats = benches.flatMap(([x, z, turn], i) =>
+  seatAngles.map((angle, j): [string, Vec2[], number, number] => {
+    const c = Math.cos(turn + angle),
+      s = Math.sin(turn + angle)
+    const end = (u: number): Vec2 => [x + u * c + 1.45 * s, z - u * s + 1.45 * c]
+    return ['bench-' + i + '-' + j, [end(-0.56), end(0.56)], 0.42, 0.455]
+  })
+)
+export const lights: Vec2[] = [
+  [-1012, -666.4],
+  [-1021.5, -669.4],
+  [-1031, -672.4],
+  [-1009.4, -670],
+  [-1019, -673],
+  [-1028.6, -676],
+  [-1036, -670.8],
+  [-1033.8, -686.6],
+  [-993.6, -662.6],
+  [-990, -671.6],
+  [-985.6, -660],
 ]
 /** Handrail above the sunk garden beside Pavilion E. */
 export const pitRail: Vec2[] = [
@@ -78,20 +202,23 @@ const box = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
 export default {
   bounds: [-1136, -745, -965, -600],
   homes: ['w135773999', 'w135774098', 'w157567650'],
-  ways: ['w135774062', 'w135774064', 'w135774026', 'w135774030'],
+  ways: [
+    'w135774062',
+    'w135774064',
+    'w135774026',
+    'w135774030',
+    ...hallWalks.flatMap(({ way, spur }) => [way, spur]),
+  ],
   closed: ['w135774026', 'w135774030'],
   walls: [
+    ...seats,
     ...lawnWalls.map((line, i): [string, Vec2[], number, number] => ['lawn-' + i, line, 0.36, 0.5]),
     ['pit-rail', pitRail, 0.1, 1.1],
     ['palisade', palisade, 0.12, 2],
     ['belt', belt, 2.6, 1.6],
   ],
   solids: [
-    ...benches.map(([x, z], i): [string, [Vec2, Vec2, Vec2, Vec2], number] => [
-      'bench-' + i,
-      box([x, z], 1.7),
-      0.5,
-    ]),
+    ...lights.map((p, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => ['light-' + i, box(p, 0.09), 0.98]),
     ['sculpture', box(sculpture, 0.9), 2],
     ...drums.map((p, i): [string, [Vec2, Vec2, Vec2, Vec2], number] => ['drum-' + i, box(p, 2.1), 3]),
     [

@@ -10,11 +10,21 @@
       "name": "Tennis Court Road side",
       "source": "https://www.geograph.org.uk/photo/6834368",
       "windows": "The same sashes and casements in a flat stone wall above the garden wall, with cream downpipes and three square stacks."
+    },
+    {
+      "name": "Howard Court residential building",
+      "source": "https://dow.cam.ac.uk/about/downing-college-history/downing-college-timeline",
+      "windows": "The college records an opening in 1994 under the original name Howard Court."
+    },
+    {
+      "name": "Howard Court, 27 June 2000",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6271558.html",
+      "windows": "The archive dates construction to 1992–96. The college’s opening date falls within this period."
     }
   ],
   "issues": [
     "The four columns at the south end stand up to 0.9 m from their even spacing, so that the mapped path into the colonnade stays open.",
     "The north end and the ground floor behind the lane wall are estimates."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

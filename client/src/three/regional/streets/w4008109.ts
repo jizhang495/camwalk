@@ -189,8 +189,8 @@ export default {
         ['w131414424', 'R', { paint: '#373d43', plot: 7.02 }],
       ],
     },
-    // The six eastern garages on the west spur have narrow paved
-    // strips between the fronts and the footway as it tapers past.
+    // The eight garage fronts sit 2.73–3.41 m off the mapped axis.
+    // Carry each narrow apron just under the shifted footway.
     {
       type: 'garageTown',
       ...town,
@@ -213,10 +213,8 @@ export default {
         ['w803111678', 'L'],
         ['w803111679', 'R', { paint: '#384b45' }],
         ['w803111680', 'L', { paint: '#6b4a3b' }],
-        // At the western end the flags already meet the garage
-        // doors. A separate apron here would reach the asphalt.
-        ['w803111681', 'R', { garden: 'none' }],
-        ['w131412552', 'L', { paint: '#384b45', garden: 'none' }],
+        ['w803111681', 'R'],
+        ['w131412552', 'L', { paint: '#384b45' }],
       ],
     },
     {

@@ -426,8 +426,8 @@ export default {
       ],
       homes: [['w171234467', 'LL', { edge: 0, at: [13] }]],
     },
-    // Red brick of 1895 at the corner of St Paul's Road, between two turreted bays. To keep it light
-    // only the one at the corner has its turret here. The other is the part of the outline in front.
+    // Red brick of 1895 at the corner of St Paul's Road. The second bay is part of the mapped
+    // outline. Bring its flat top to the same head as the first bay for the cap in places/greshamRoad.
     {
       ...villa,
       road: 'w3128570',
@@ -454,7 +454,7 @@ export default {
             overhang: 0,
             side: { eaves: 7, ridge: 8.4, roof: 'gable', walls: { left: pairs } },
             front: {
-              eaves: 7.1,
+              eaves: 6.57,
               roof: 'flat',
               walls: { front: { lower: [[0.5, 1.2, 1]], upper: [[0.5, 1.2, 1]] } },
             },

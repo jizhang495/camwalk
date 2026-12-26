@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../../geo'
 import { terrain, type Kit } from '../../kit'
-import { length, yawOf } from '../../streetPlan'
+import { length, nearest, yawOf } from '../../streetPlan'
 import { dazeley, mewsRow, smallTerrace, stPaulsWalk } from '../cambridgePlaceHouses'
 import {
   arenaHouse,
@@ -34,6 +34,7 @@ import plan, {
   no50,
   norman,
   terrace,
+  walkFronts,
   yard,
 } from './plans/cambridgePlace'
 
@@ -293,16 +294,17 @@ function* gardens(k: Kit) {
   )
   yield
   // Lightwells: a flagged strip with dark gratings behind the railings.
-  for (const [at, size, count] of [
-    [(u: number, o: number) => terrace(43.5 - u, -9.7 - o), 43.5, 6],
-    [(u: number, o: number) => terrace(43.5 + o, 14.8 - u), 24.5, 3],
-  ] as const) {
+  for (const { name, at, size, doors, rails, stairs } of walkFronts) {
     tiled(k, [at(-0.7, -0.05), at(-0.7, 0.76), at(size, 0.76), at(size, -0.05)], -0.018, slabs)
-    const unit = size / count
-    let from = 0.05
-    for (let i = 0; i <= count; i++) {
-      const door = (i + 0.2) * unit,
-        to = i === count ? size : door - 0.72
+    // Estimate short flagstone paths across the lawn wherever the private
+    // walk does not already meet the bottom tread of a raised entrance.
+    const end = name === 'west' ? walk(0, 0) : wood(28.2, 0)
+    for (const [i, u] of doors.entries()) {
+      const out = Math.sqrt(nearest(...at(u, 0), wood(0, 0), end)) - 0.71
+      const edge = stairs[i].at(-1)!.to
+      if (out > edge) band(k, [at(u, edge - 0.04), at(u, out)], 1.25, -0.023, slabs)
+    }
+    for (const [from, to] of rails) {
       if (to - from > 0.4) {
         railings(k, at(from, 0.72), at(to, 0.72), 0.95, { pitch: 0.16, posts: 2 })
         for (const u of [from, to]) railings(k, at(u, 0.04), at(u, 0.72), 0.95, { pitch: 0.17, posts: 2 })
@@ -314,7 +316,6 @@ function* gardens(k: Kit) {
             'metal:#2b2f32'
           )
       }
-      from = door + 0.72
       yield
     }
   }

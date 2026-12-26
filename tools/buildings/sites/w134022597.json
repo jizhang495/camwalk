@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "4 and 5 Bene't Place",
+      "address": "4–5 Bene't Place, Lensfield Road, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126188",
+      "windows": "The 1950 listing describes a pair of about 1820 on the north side. An iron balcony and metal verandah run across the front, with doorways in the lower wings."
+    },
+    {
+      "name": "Street front, 12 January 2014",
+      "source": "https://www.geograph.org.uk/photo/3922362"
+    },
+    {
+      "name": "Street front, 18 October 2015",
+      "source": "https://www.geograph.org.uk/photo/4904324"
+    }
+  ],
+  "issues": [
+    "The listing gives two storeys and seven windows. The model follows the later photographs with three storeys and eight windows per row.",
+    "The verandah depth, ironwork pattern and rear elevations are estimates. No dated evidence confirms the present occupier."
+  ],
+  "lastVerified": "2026-12-26"
+}

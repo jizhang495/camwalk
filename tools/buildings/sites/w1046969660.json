@@ -3,19 +3,29 @@
     {
       "name": "Round Court",
       "address": "Wychfield, Storey's Way, Cambridge",
-      "source": "https://www.trinhall.cam.ac.uk/about/gardens/wychfield"
+      "source": "https://www.trinhall.cam.ac.uk/about/facilities/gardens/wychfield/",
+      "windows": "The college places the circular lawn between Greenhouse Court and Storey’s Way."
     },
     {
       "name": "Architects",
       "source": "https://rhpartnership.co.uk/projects/wychfield-trinity-hall"
+    },
+    {
+      "name": "Wychfield planning application C/03/1349",
+      "source": "https://democracy.cambridge.gov.uk/Data/Planning/20040303/Agenda/C031349FP%20Wychfield%2C%20Storeys%20Way.pdf#page=2",
+      "windows": "Section 2.3 of the March 2004 report proposes clay roof tiles, mixed brick, painted render, oak cladding, terne-coated steel and aluminium windows."
+    },
+    {
+      "name": "Wychfield staircase plan, 2025",
+      "source": "https://www.trinhall.cam.ac.uk/wp-content/uploads/2025/07/WychfieldVisitor2025-v1_Optimized.pdf#page=1"
     }
   ],
   "issues": [
-    "Planning report C/03/1349 of 2004 proposes clay tile, mixed brick, oak cladding, painted render and terne coated steel. Photographs from 2007 to 2026 agree.",
+    "The report gives proposed materials. The appearance of individual bays follows the photographs and the mapped outlines.",
     "The west side, entrance box and red upper floor follow the Storey's Way photographic survey by Goodhart and Gray, 6 April 2016.",
     "The sides of the link and the east side of the gabled wing were not seen. Their windows are estimates.",
     "The wall shared with Greenhouse Court is left plain.",
     "The east wall of the wing stands 0.7 m inside the mapped line, where the December 2019 lidar shows the roof running lower."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

@@ -19,6 +19,11 @@ import type { StreetStudy } from '../streetStudies'
 // Estimates: which house has which door colour, dormer, hedge or painted
 // front, and the backs apart from their heights. The rows of three to five
 // houses north of Wilkin Street follow the long rows opposite and south.
+// Enclosed gardens and gated rear access are described at
+// https://rah.co.uk/property/mawson-road-cambridge/ and
+// https://www.onthemarket.com/details/18278502/ (undated).
+// Allow about 10 m beyond the kitchen wings, following the stated
+// 34 ft garden and the gaps to the next rows. Fence lines estimated.
 const red = 'brick:#94604c',
   gault = 'gault:#b7a37a',
   dark = 'gault:#94846a',
@@ -81,6 +86,7 @@ export default {
           {
             eaves: 6.2,
             ridge: 8.9,
+            yard: { deep: 17, kind: 'fence' },
             outrigger: { two: 7.2, one: 0, wide: 3.7, eaves: 5.4, ridge: 7.4 },
             each: {
               0: { paint: crimson, garden: 'privet' },
@@ -141,6 +147,7 @@ export default {
             depth: 8.7,
             eaves: 6.1,
             ridge: 8.4,
+            yard: { deep: 18, kind: 'fence' },
             outrigger: { two: 8, one: 0, wide: 4, eaves: 5.7, ridge: 7.9 },
             each: {
               0: { paint: green },
@@ -277,9 +284,22 @@ export default {
               75.85, 80.73, 85.6, 90.48, 95.35, 100.23, 105.1, 111.2, 115.7,
             ],
             garden: 'rail',
+            yard: { deep: 15.5, kind: 'fence' },
             outrigger: { two: 5, one: 0, wide: 2.8, eaves: 4.7, ridge: 5.6 },
             each: {
-              0: { paint: green, garden: 'wall', outrigger: false, rear: [4.4, 5.4, 'gable'] },
+              0: {
+                paint: green,
+                garden: 'wall',
+                outrigger: false,
+                rear: [4.4, 5.4, 'gable'],
+                // The garage and gate on Wilkin Street already close this side.
+                // Return from the next plot to the kitchen in mawsonWest.
+                yard: false,
+                fences: [
+                  ['fence', [7.64, 24.05], [7.64, 26.92], 1.75],
+                  ['fence', [7.64, 26.92], [4.69, 26.92], 1.75],
+                ],
+              },
               1: { paint: crimson },
               2: { paint: blue },
               3: { paint: black, garden: 'wall' },

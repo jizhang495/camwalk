@@ -54,6 +54,9 @@ const north = {
 } satisfies HomeChange
 
 export default {
+  // Dark walks on both approaches to the bend by No. 100, April 2026.
+  // https://www.google.com/maps/@?api=1&map_action=pano&pano=INcJX6B8ir6W1obJVVntfQ&heading=145&pitch=-10&fov=90
+  tarmac: true,
   homes: [
     // West of the long run. The extensions behind the bays are already
     // captured in the rings and the second pair has a deeper main range.
@@ -159,7 +162,20 @@ export default {
           'LRLRLR',
           {
             each: {
-              0: { paint: '#3b4b56', garden: 'wall', panes: [2, 1] },
+              // No. 98. Return the low palings beside the drive to 98A.
+              // The automatic divider would run down the middle of the
+              // drive. Keep the original tiled path and gate positions.
+              0: {
+                paint: '#3b4b56',
+                wall: 'render:#e4ded1',
+                garden: 'open',
+                panes: [2, 1],
+                fences: [
+                  ['picket', [-0.61, -8.2], [0.42, -8.18], 0.9],
+                  ['picket', [1.48, -8.16], [5.06, -8.08], 0.9],
+                  ['picket', [-0.57, -8.17], [-0.57, -0.08], 0.9],
+                ],
+              },
               1: { paint: '#763b34', paving: 'flags', garden: 'privet', loft: ['light'] },
               2: { paint: '#394b43', garden: 'rail', doorStyle: 'fan', bay: { paint: '#ddd3b9' } },
               3: { paint: '#344766', porch: 'round', scraper: true },
@@ -189,7 +205,23 @@ export default {
       ],
       homes: [
         ['w176954428', 'L', { paint: '#723f3d', garden: 'rail', paving: 'flags', loft: ['light'] }],
-        ['w176954421', 'R', { paint: '#3d5155', doorStyle: 'fan', garden: 'privet' }],
+        // No. 100. The drive passes on the right of its hedge. Positions
+        // and heights estimated. See hartingtonYard for the sources.
+        [
+          'w176954421',
+          'R',
+          {
+            paint: '#3d5155',
+            doorStyle: 'fan',
+            wall: 'brick:#a04e38',
+            garden: 'open',
+            fences: [
+              ['hedge', [0.05, -8.925], [4.2, -8.49], 0.98],
+              ['hedge', [5.32, -8.375], [6.01, -8.305], 0.94],
+              ['wall', [0.145, -8.69], [0.145, -1.07], 0.72],
+            ],
+          },
+        ],
       ],
     },
     {

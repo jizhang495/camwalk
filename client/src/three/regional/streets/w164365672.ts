@@ -1,8 +1,10 @@
 import type { StreetStudy } from '../streetStudies'
 
-// Link Building, former Cavendish II, shown with the other 1974 buildings
-// before the 2026 strip-out. The University moved Physics in October 2025.
-// https://www.em.admin.cam.ac.uk/what-we-do/developing-our-estate/demolition-cavendish-ii
+// Link Building w14473604 (W013), between Rutherford w14473637 and
+// Bragg w14473479. The November 2026 works newsletter schedules internal
+// strip-out for December. Retain the earlier outline and both crossings
+// until the campus map and collision geometry can be reviewed together.
+// https://www.em.admin.cam.ac.uk/sites/default/files/2026-12/Cavendish%20II%20Newsletter%20%28Nov%29.pdf#page=1
 // OSM December 2026. The short crossways w164365672 and w164365668 run
 // under the two narrow necks. The passages follow their mapped centrelines.
 // Widths, headroom, window spacing and plant are estimates. Split the EA

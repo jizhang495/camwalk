@@ -40,12 +40,15 @@ const trees: NonNullable<PlacePlan['trees']> = [
   [...field.at(13.3, 7.05), 5.5, 3.3],
   [...field.at(36.4, 7.05), 5.7, 3.6],
   [...field.at(53.3, 7.05), 5.2, 3.1],
-  [...field.at(71.05, 7.05), 5.6, 3.6],
+  // The right footway also moves out 1.4 m beside the cycle lane. Estimate
+  // narrower young crowns here and towards Randal Way so the low
+  // sprays end on the verge. The stems and heights stay in place.
+  [...field.at(71.05, 7.05), 5.6, 2.6],
   [...field.at(37.4, -7.45), 4.8, 2.9],
   [...field.at(56, -7.6), 5.2, 3.2],
   [...field.at(69.2, -7.43), 5.4, 3.1],
-  [...darwin.at(12.15, 6.64), 4.3, 2.65],
-  [...randal.at(8.55, 7.03), 5.6, 3.2],
+  [...darwin.at(12.15, 6.64), 4.3, 1.9],
+  [...randal.at(8.55, 7.03), 5.6, 2.3],
   [...randal.at(22.5, 6.93), 5.1, 2.9],
 ]
 

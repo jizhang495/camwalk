@@ -13,7 +13,17 @@
     },
     {
       "name": "History",
-      "source": "https://capturingcambridge.org/centre/st-andrews-street/st-andrews-street-baptist-church/"
+      "source": "https://capturingcambridge.org/centre/st-andrews-street/st-andrews-street-baptist-church/",
+      "windows": "Capturing Cambridge dates G Baines and Son’s church to 1903–04."
+    },
+    {
+      "name": "Church beside Hobson House",
+      "source": "https://archaeologydataservice.ac.uk/archiveDS/archiveDownload?t=arch-1124-1%2Fdissemination%2Fpdf%2Fpreconst1-387729_1.pdf#page=5",
+      "windows": "The archaeological survey places the rebuilt church on the north-west boundary of the former police station."
+    },
+    {
+      "name": "St Andrew’s Street Baptist Church, 1 June 2026",
+      "source": "https://www.flickr.com/photos/30120216%40N07/55331130793"
     }
   ],
   "issues": [
@@ -21,5 +31,5 @@
     "The south side, the low rear rooms and the slope of the aisle roofs are estimates. The low cross range in the lidar on the north side is left out.",
     "The notice boards carry no real notices."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

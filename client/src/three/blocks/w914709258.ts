@@ -1,6 +1,12 @@
-import type { Kit } from '../kit'
+import type { Vec2 } from '../../geo'
+import { foundationLevel, wallFooting } from '../foundations'
+import { terrain, type Kit } from '../kit'
+import { flatRoof } from '../regional/bandedWall'
+import { hotelDatum as datum, hotelHeight, hotelPlan } from '../regional/eddingtonHotelPlan'
 import { pane, panel, quad, reveal, shelf, slats, wall, type Point } from '../regional/eddingtonElevations'
-import { forecourt, near } from './regionalDetails'
+import { walls } from '../regional/placeParts'
+import { length, yawOf } from '../streetPlan'
+import { forecourt } from './regionalDetails'
 import type { BuildingDetail } from './types'
 
 // dRMM. Council sections 2.11–2.15 and 8.31 distinguish the elongated
@@ -22,8 +28,7 @@ const bronze = 'metal:#554941'
 const steel = 'metal:#a8a8a4'
 const dark = 'metal:#333739'
 const concrete = 'portland:#e6ded1'
-const datum = 3.94,
-  south = 2.84,
+const south = 2.84,
   east = 1.52
 const floors = [4.59, 7.561, 10.532]
 const rise = 2.971
@@ -294,18 +299,35 @@ function yard(k: Kit, w: number, h: number, screen: boolean) {
   }
 }
 
-// Lobby and dining room glimpses behind the plate glass. The dark centre
-// screen under the southern canopy remains closed at the mapped route.
-function arcade(k: Kit, w: number, depth: number, n: number) {
+type Gap = [number, number]
+function spans(start: number, end: number, gap?: Gap): Gap[] {
+  if (!gap) return [[start, end]]
+  const sides: Gap[] = [
+    [start, gap[0]],
+    [gap[1], end],
+  ]
+  return sides.filter(([a, b]) => b - a > 0.01)
+}
+
+// Lobby and dining room glimpses behind the plate glass, between the
+// public openings. The upper rooms continue across the full elevation.
+function arcade(k: Kit, w: number, depth: number, n: number, gap: Gap) {
   const market = depth === south
   const start = -w / 2 - (market ? 0 : 0.246),
     end = w / 2 - (market ? east - 0.244 : 0)
-  const pitch = (end - start) / (n * 2),
-    mid = (end + start) / 2
-  panel(k, mid, 1.935, 0.026, end - start, 4.026, dark)
-  k.box(mid, 2.071, 0.236, end - start - 0.035, 3.748, 0.022, 'plateGlass:#9ebdca')
+  const pitch = (end - start) / (n * 2)
+  for (const [l, r] of spans(start, end, gap)) {
+    const mid = (l + r) / 2
+    panel(k, mid, 1.935, 0.026, r - l, 4.026, dark)
+    k.box(mid, 2.071, 0.236, r - l - 0.035, 3.748, 0.022, 'plateGlass:#9ebdca')
+    k.box(mid, 0.106, 0.146, r - l, 0.298, 0.297, bronze)
+    panel(k, mid, 0.269, 0.295, r - l, 0.054, steel)
+    k.box(mid, 3.864, 0.199, r - l - 0.063, 0.138, 0.257, dark)
+    k.box(r, 2.087, 0.155, 0.058, 3.746, 0.224, dark)
+  }
   for (let i = 0; i < n * 2; i++) {
     const x = start + (i + 0.5) * pitch
+    if (x > gap[0] && x < gap[1]) continue
     const recessed = market ? Math.abs(x + 3.23) < 11.1 : Math.abs(x - 7) < 5.6
     const tint = recessed
       ? 'glass:#223636'
@@ -337,26 +359,25 @@ function arcade(k: Kit, w: number, depth: number, n: number) {
     }
     const edge = x - pitch / 2
     k.box(edge, 2.087, 0.155, 0.058, 3.746, 0.224, dark)
-    if (i % 4 === 1) {
-      const u = w * ((i + 0.5) / (2 * n) - 0.5)
-      k.cyl(u, (datum - 0.051) / 2, depth - 0.441, 0.199, 0.199, datum + 0.051, concrete, 12)
-    }
   }
-  k.box(mid, 0.106, 0.146, end - start, 0.298, 0.297, bronze)
-  panel(k, mid, 0.269, 0.295, end - start, 0.054, steel)
-  k.box(mid, 3.864, 0.199, end - start - 0.063, 0.138, 0.257, dark)
   // Standing joints between the soffit boards.
   const y = datum - 0.014
   slats(
     k,
-    [start, y, 0.294],
-    [end, y, 0.294],
-    [end, y, depth - 0.15],
-    [start, y, depth - 0.15],
+    [start, y, -0.012],
+    [end, y, -0.012],
+    [end, y, depth - 0.12],
+    [start, y, depth - 0.12],
     n * 10,
     '#8e877b'
   )
-  forecourt(k, -w / 2, w / 2, depth)
+  // Fold a continuous silver edge under the staggered brickwork. Leave
+  // the circular stack and the adjoining return to close the corner.
+  const stop = market ? w / 2 - east : w / 2
+  const first = -w / 2
+  shelf(k, (first + stop) / 2, y - 0.006, stop - first, depth - 0.13, depth, steel)
+  panel(k, (first + stop) / 2, datum + 0.009, depth + 0.007, stop - first, 0.058, steel)
+  if (k.scope !== 'building') terrain(k, () => forecourt(k, -w / 2, w / 2, depth))
 }
 
 function pendant(k: Kit, x: number, y: number) {
@@ -412,19 +433,19 @@ function lobby(k: Kit, x: number) {
   })
 }
 
-function court(k: Kit, w: number, h: number) {
+function court(k: Kit, w: number, h: number, gap?: Gap) {
   if (w < 2) {
     panel(k, 0, h / 2, 0.025, w, h, '#c7c8c3')
     return
   }
   panel(k, 0, (h + datum) / 2, 0.022, w, h - datum, '#dfe8e2')
-  // The courtyard returns are shaded by the white rainscreen. Model
-  // the column line as engaged piers to keep the passage closed.
-  panel(k, 0, 1.952, 0.024, w, 4.003, dark)
+  for (const [l, r] of spans(-w / 2, w / 2, gap)) {
+    panel(k, (l + r) / 2, 1.952, 0.024, r - l, 4.003, dark)
+    panel(k, (l + r) / 2, 0.089, 0.212, r - l, 0.251, steel)
+  }
   shelf(k, 0, datum, w, 0.028, 0.29, steel)
   panel(k, 0, datum + 0.278, 0.294, w, 0.56, '#dbe5dd')
   shelf(k, 0, datum + 0.558, w, 0.021, 0.295, steel)
-  panel(k, 0, 0.089, 0.212, w, 0.251, steel)
   const n = Math.round(w / 3.524),
     pitch = w / n
   for (let i = 0; i < n; i++) {
@@ -433,12 +454,7 @@ function court(k: Kit, w: number, h: number) {
     for (const s of [-1, 1]) {
       panel(k, x + s * 0.738, (h + datum) / 2, 0.056, 0.019, h - datum - 0.345, '#707579')
       wall(k, x + s * 0.71, 0.038, x + s * 0.71, 0.109, datum, h - 0.716, steel)
-      const u = x + s * pitch * 0.25
-      pane(k, u, 2.036, 0.073, pitch * 0.5 - 0.058, 3.68, i % 3 ? 'glass:#4e6263' : 'glass:#6d766f')
-      panel(k, u + s * 0.621, 2.036, 0.096, 0.318, 3.643, i % 2 ? '#62645a' : '#7d8071')
     }
-    panel(k, x, 0.539, 0.118, pitch - 0.093, 0.645, '#484b43')
-    if (i % 2) k.cyl(x, (datum - 0.051) / 2, 0.064, 0.178, 0.178, datum + 0.051, concrete, 12)
     for (const [j, b] of floors.entries()) {
       sash(k, x, b + rise / 2 - 0.026, 0.071, 1.348, rise - 0.214, i + j * 3)
       slats(
@@ -454,62 +470,156 @@ function court(k: Kit, w: number, h: number) {
     }
     panel(k, x + pitch / 2 - 0.023, (h + datum) / 2, 0.056, 0.014, h - datum, '#828584')
   }
+  // The reveals turn on the paving outline. Respace the ground panes
+  // independently of the upper windows at each end of a cut.
+  for (const [l, r] of spans(-w / 2, w / 2, gap)) {
+    const count = Math.max(1, Math.round((r - l) / 1.76)),
+      size = (r - l) / count
+    for (let i = 0; i < count; i++) {
+      const x = l + (i + 0.5) * size
+      pane(k, x, 2.036, 0.073, size - 0.058, 3.68, i % 3 ? 'glass:#4e6263' : 'glass:#6d766f')
+      panel(k, x + size * 0.28, 2.036, 0.096, 0.318, 3.643, i % 2 ? '#62645a' : '#7d8071')
+      panel(k, x, 0.539, 0.118, size - 0.047, 0.645, '#484b43')
+      if (i % 4 === 2) k.cyl(x, (datum - 0.5) / 2, 0.064, 0.178, 0.178, datum + 0.5, concrete, 12)
+    }
+  }
   for (const b of floors.slice(1)) panel(k, 0, b - 0.021, 0.047, w, 0.181, '#d6dedd')
   for (let i = 1; i < 10; i++) panel(k, 0, datum - 0.128 + i * 1.011, 0.035, w, 0.027, '#808884')
   panel(k, 0, h - 0.119, 0.057, w, 0.238, '#d3d8d6')
   k.box(0, h, 0.058, w + 0.047, 0.088, 0.224, steel)
 }
+// Ryle Yard. The pedestrian opening starts immediately beyond the
+// parking entrance. Keep the vehicle shutter closed under the same head.
+function garage(k: Kit, w: number, h: number, [l, r]: Gap) {
+  returnBays(k, w, h, Math.round(w / 3.57), 0.284)
+  const length = w / 2 + l,
+    mid = l - length / 2
+  panel(k, mid, 1.92, 0.03, length, 4, split)
+  panel(k, mid, 1.54, 0.046, length - 0.54, 3.22, dark)
+  reveal(k, mid, 1.54, length - 0.54, 3.22, 0.045, 0.19, bronze)
+  for (let i = 0; i < 20; i++) panel(k, mid, 0.05 + i * 0.155, 0.078, length - 0.6, 0.122, 'metal:#777975')
+  for (const s of [-1, 1]) panel(k, mid + s * (length / 2 - 0.16), 1.94, 0.18, 0.121, 4, bronze)
+  panel(k, (w / 2 + r) / 2, 1.92, 0.03, w / 2 - r, 4, split)
+}
+
+// Side walls of the three passages, facing the walk. The north cheek
+// at Ryle Yard is opaque where it screens the ramp.
+function lining(k: Kit, a: Vec2, b: Vec2, level: number, screen: boolean) {
+  const w = length(a, b)
+  const foot = k.scope === 'building' ? -0.12 : wallFooting(a, b, level, -0.12)
+  const n = Math.round(w / 1.73),
+    spacing = w / n
+  k.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, yawOf(a, b), () => {
+    k.box(0, (foot + datum) / 2, -0.1, w + 0.025, datum - foot, 0.2, dark)
+    for (let i = 0; i < n; i++) {
+      const x = -w / 2 + (i + 0.5) * spacing
+      if (screen) {
+        panel(k, x, 1.92, 0.036, spacing - 0.037, 3.96, 'metal:#686e66')
+        for (let j = 0; j < 8; j++) panel(k, x + ((j - 3.5) * spacing) / 8, 1.92, 0.061, 0.032, 3.96, steel)
+      } else {
+        pane(
+          k,
+          x,
+          (datum + foot) / 2,
+          0.026,
+          spacing - 0.052,
+          datum - foot,
+          i % 3 ? 'glass:#607670' : 'glass:#77847e'
+        )
+        panel(k, x, datum - 0.59, 0.04, spacing - 0.052, 0.061, bronze)
+        if (i % 3 === 1) panel(k, x + spacing * 0.31, (datum + foot) / 2, 0.041, 0.116, datum - foot, '#85897d')
+      }
+      k.box(x - spacing / 2, (datum + foot) / 2, 0.047, 0.055, datum - foot, 0.117, bronze)
+    }
+    k.box(w / 2, (datum + foot) / 2, 0.047, 0.055, datum - foot, 0.117, bronze)
+    k.box(0, (0.23 + foot) / 2, 0.058, w, 0.23 - foot, 0.123, bronze)
+    k.box(0, datum - 0.087, 0.068, w, 0.174, 0.144, steel)
+  })
+}
+
+const roof = 'metal:#8f8d87'
 const model: BuildingDetail = {
   id: 'w914709258',
   name: 'Hyatt Centric Cambridge',
   aliases: ['37 Eddington Avenue', 'Hyatt Centric'],
-  view: [-2037, -1622, -2049, -1652.42, 7],
+  // Aim over the east jamb of the south passage from the same square.
+  view: [-2037, -1622, -2044.34, -1655.38, 7],
   wall: rose,
-  roof: 'metal:#8f8d87',
-  eaves: 14.36,
+  roof,
+  eaves: hotelHeight,
   roofRise: 0,
-  // Keep the pillars on the footprint and recess the lower glazing.
-  // The covered route to the court is closed in the collision map.
-  shell(b) {
-    return {
-      ...b,
-      points: b.points.map(([x, z]) => {
-        if (near([x, z], -2084.6, -1651.5)) return [-2084.684, -1654.34]
-        if (near([x, z], -2026.4, -1653)) return [-2028.01, -1655.8]
-        if (near([x, z], -2029.1, -1738.7)) return [-2030.62, -1738.66]
-        return [x, z]
-      }),
-    }
-  },
-  facade(k, { a, w, h }) {
-    if (near(a, -2084.684, -1654.34)) {
-      k.at(0.76, 0, 0, 0, () => {
-        const span = w + 1.52,
-          turn = span / 2 - east
-        bays(k, -span / 2, turn, h, 16, south)
-        wall(k, -span / 2, 0, -span / 2, south, datum, h, rose, 0, 0.537)
-        bend(k, turn, h)
-        arcade(k, span, south, 16)
-        canopy(k, span / 2, h)
-      })
-    } else if (near(a, -2028.01, -1655.8)) {
-      const splitAt = w * (17 / 23 - 0.5)
-      bays(k, -w / 2, splitAt, h, 17, east)
-      k.at((splitAt + w / 2) / 2, 0, 0, 0, () => returnBays(k, w / 2 - splitAt, h, 6, east))
-      wall(k, w / 2, east, w / 2, 0, datum, h, split)
-      arcade(k, w, east, 23)
-      lobby(k, -w / 4)
-      k.at(0, 0, 1.52, 0, () => forecourt(k, -w / 2, w / 2, 5.479))
-    } else if (
-      near(a, -2042.1, -1738.5) ||
-      near(a, -2039.6, -1667.7) ||
-      near(a, -2067.6, -1666.6) ||
-      near(a, -2068.9, -1666.6)
+  mass(k, site) {
+    if (!hotelPlan) return false
+    const { p, mouths, columns, reveals, covers } = hotelPlan
+    const level = foundationLevel(site)
+    flatRoof(k, p, hotelHeight, roof)
+    walls(
+      k,
+      site,
+      hotelHeight,
+      ({ a, w, h }, base, i) => {
+        const ends = mouths.get(i)
+        const gap: Gap | undefined = ends && [length(a, ends[0]) - w / 2, length(a, ends[1]) - w / 2]
+        // A continuous upper wall above the openings. Only the glazing
+        // and its backing stop where the wall turns into each passage.
+        k.box(0, (h + datum) / 2, -0.1, w + 0.04, h - datum, 0.2, rose)
+        for (const [l, r] of spans(-w / 2, w / 2, gap))
+          k.box(
+            (l + r) / 2,
+            (datum + base) / 2,
+            -0.1,
+            r - l + 0.023,
+            datum - base,
+            0.2,
+            i === 4 || i === 5 ? bronze : rose
+          )
+        if (i === 4 && gap) {
+          k.at(0.76, 0, 0, 0, () => {
+            const span = w + 1.52,
+              turn = span / 2 - east
+            bays(k, -span / 2, turn, h, 16, south)
+            wall(k, -span / 2, 0, -span / 2, south, datum, h, rose, 0, 0.537)
+            bend(k, turn, h)
+            arcade(k, span, south, 16, [gap[0] - 0.76, gap[1] - 0.76])
+            canopy(k, span / 2, h)
+          })
+        } else if (i === 5 && gap) {
+          const splitAt = w * (17 / 23 - 0.5)
+          bays(k, -w / 2, splitAt, h, 17, east)
+          k.at((splitAt + w / 2) / 2, 0, 0, 0, () => returnBays(k, w / 2 - splitAt, h, 6, east))
+          wall(k, w / 2, east, w / 2, 0, datum, h, split)
+          arcade(k, w, east, 23, gap)
+          lobby(k, -w / 4)
+          if (k.scope !== 'building')
+            terrain(k, () => k.at(0, 0, 1.52, 0, () => forecourt(k, -w / 2, w / 2, 5.479)))
+        } else if (i >= 7 && i <= 10) court(k, w, h, gap)
+        else if (i === 1 && gap) garage(k, w, h, gap)
+        // Leave the two party walls against w1064072659 unfenestrated.
+        else if (i === 0 || i === 12) yard(k, w, h, i === 12)
+      },
+      p
     )
-      court(k, w, h)
-    // Leave the two party walls against w1064072659 unfenestrated.
-    else if (near(a, -2091.6, -1737.3)) yard(k, w, h, true)
-    else if (near(a, -2090.2, -1691.4) || near(a, -2081.4, -1691.6)) yard(k, w, h, false)
+
+    for (const [i, [a, b]] of reveals.entries()) lining(k, a, b, level, i === 0)
+    for (const [x, z] of columns) {
+      const foot = k.scope === 'building' ? -0.12 : k.ground(x, z) - level - 0.12
+      k.cyl(x, (datum + foot) / 2, z, 0.199, 0.199, datum - foot, concrete, 12)
+    }
+    // Fine aluminium standing seams run from the street into the court.
+    for (const cover of covers.slice(0, 3)) {
+      const [a, b, c, d] = cover.map(([x, z]): Point => [x, datum - 0.014, z])
+      quad(k, a, b, c, d, 'metal:#8c9090')
+      const at = ([x, z]: Vec2): Point => [x, datum - 0.028, z]
+      slats(
+        k,
+        at(cover[0]),
+        at(cover[1]),
+        at(cover[2]),
+        at(cover[3]),
+        Math.round(length(cover[0], cover[1]) / 0.33),
+        '#c2c2b9'
+      )
+    }
     return true
   },
 }

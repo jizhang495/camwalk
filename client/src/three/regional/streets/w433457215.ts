@@ -553,6 +553,7 @@ export default {
           'w176193852',
           'L',
           {
+            // The hedge follows the bend beyond this frontage in places/goughFork.
             edge: [5, 1],
             depth: 6.96,
             eaves: 5.16,
@@ -572,7 +573,6 @@ export default {
             ],
             upper: hung,
             split: 2.67,
-            fences: [['hedge', [8.95, -8.62], [11.19, -8.17], 0.91]],
           },
         ],
       ],

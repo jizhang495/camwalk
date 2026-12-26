@@ -7,9 +7,14 @@
       "windows": "The view of July 2004 shows a broad flight between buff brick parapets, glazed doors under a green glass canopy, and grey panels between brick bays."
     },
     {
-      "name": "Shared design with the Sanger Building",
+      "name": "Sanger Building, comparison for the side walls",
       "source": "https://www.cambridge2000.com/cambridge2000/html/0004/P4060484.html",
       "windows": "The range and gable beside it set the pattern for the sides without a photograph."
+    },
+    {
+      "name": "Gurdon Institute in the 2016 Tennis Court Road appraisal",
+      "source": "https://www.greatercambridgeplanning.org/media/1553/historic-core-appraisal-2016-tennis-court-road.pdf#page=6",
+      "windows": "R H Partnership designed the building in 2003–04. The appraisal records three storeys over a basement, buff brick with artificial stone trim and a slate roof."
     }
   ],
   "issues": [
@@ -17,5 +22,5 @@
     "The flight is shallower than in life, so that it stops short of the mapped ramp and steps.",
     "The view dates from 2004. Later changes to the entrance are unknown."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

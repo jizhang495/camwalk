@@ -15,11 +15,16 @@
       "name": "Type of the other fronts",
       "source": "https://www.cambridge2000.com/cambridge2000/html/0004/P4080654.html",
       "windows": "The 8 April 2000 view of Boulton House, by the same architects, shows a projecting window in every bay."
+    },
+    {
+      "name": "Herrick House, Wychfield",
+      "source": "https://www.trinhall.cam.ac.uk/wp-content/uploads/2025/07/WychfieldVisitor2025-v1_Optimized.pdf#page=1",
+      "windows": "Trinity Hall’s 2025 map identifies Herrick House as item 5 and Boulton House as item 8."
     }
   ],
   "issues": [
-    "Sources give 1968 or 1972 for the building.",
+    "The photographic archive dates Herrick House to 1968. Another account gives 1972. The college map confirms the location only.",
     "The north, west and south fronts were not seen. Windows in all their bays, the door under a flat slab and the paving width are estimates."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

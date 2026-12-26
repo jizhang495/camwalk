@@ -15,6 +15,11 @@
       "name": "Kitchen vault",
       "source": "https://www.geograph.org.uk/photo/6674885",
       "windows": "September 2019: a pale ribbed metal half arch ends in a deep hood over a glazed gable with white bracing."
+    },
+    {
+      "name": "New Hall dining hall",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331922",
+      "windows": "The 1993 listing places the hall east of the smaller court. It describes circular staircases at the angles and eight roof leaves admitting indirect light between them."
     }
   ],
   "issues": [
@@ -24,5 +29,5 @@
     "The walls towards the kitchen yard and the light wells have no photograph. Their windows and vents are estimates.",
     "The map puts the ground of the court about 0.5 m above its real level, so the lower openings look shorter than they are."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

@@ -1,15 +1,20 @@
 {
   "frontages": [
     {
-      "name": "New Court, Fitzwilliam College",
+      "name": "New Court, Fitzwilliam College, 31 March 2000",
       "address": "Storey’s Way, Cambridge",
       "source": "https://www.cambridge2000.com/cambridge2000/html/0003/P3310396.html",
       "windows": "Square bays in stone frames step from floor to floor on the court side, beside narrow slits. Studio glazing faces the car park."
+    },
+    {
+      "name": "New Court, staircases Q to T",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1489406",
+      "windows": "The 2024 listing dates the court to 1984–86. The bays step to give rooms corner windows. Central stair entrances line up with the shared kitchen windows above."
     }
   ],
   "issues": [
-    "The west side was not seen. Its plain paired windows are an estimate.",
+    "The listing also describes a stepped west elevation on Wychfield Lane. The model simplifies it to plain paired windows. Their positions and sizes are estimates.",
     "Bay spacing and staircase positions were read from photographs at an angle."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

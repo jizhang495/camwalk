@@ -2,12 +2,13 @@
   "frontages": [
     {
       "name": "Department of Chemical Engineering & Biotechnology",
-      "address": "Philippa Fawcett Drive, Cambridge",
+      "address": "Philippa Fawcett Drive, Cambridge CB3 0AS",
       "source": "https://oar.archi/wp-content/uploads/2022/12/CV-Anca-Mihalache-WEB.pdf#page=13",
-      "windows": "The 2016–17 University Estate Management report records completion. Anca Mihalache’s 2022 portfolio shows the bronze curved west front with a dark horizontal band, large windows and taller copper-coloured laboratory cladding behind it."
+      "windows": "The 2016–17 University Estate Management report records completion. Anca Mihalache’s 2022 portfolio shows the bronze curved west front with a dark horizontal band, large windows and taller copper-coloured laboratory cladding behind it. The department confirms the address at https://www.ceb.cam.ac.uk/contact-us. W111-A meets the steps w603618789 at OpenStreetMap n4290628491. AccessAble records a sheltered, signed entrance with one 1.04 m automatic outer door. https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/department-of-chemical-engineering-and-biotechnology-building"
     }
   ],
   "issues": [
-    "The west door, fin pitch, east service screens, terrace depths and setback of the upper slab are estimates from the outline and 13.9–18.3 m Environment Agency range."
-  ]
+    "The hinge side, weather hood, sign proportions, fin pitch, east service screens, terrace depths and setback of the upper slab are estimates. The Environment Agency roof range is 13.9–18.3 m. The five steps, bypass ramp and Level 2 landing need a measured profile."
+  ],
+  "lastVerified": "2026-12-26"
 }

@@ -14,6 +14,328 @@ export type KerbFit = {
 }
 
 export const residentialKerbs: Record<string, KerbFit | undefined> = {
+  // Mawson Road. Ease past the east bays and the corner of w134835376.
+  // Follow the west fronts and projecting bays north to the dropped
+  // junction at Mill Street, with both 1.2 m walks at their full width.
+  w143954794: {
+    kerbs: [undefined, undefined, undefined, undefined, [0, 0], [0, -0.8], [0.33, 0], [0.57, 0], [1.58, 0]],
+    bends: {
+      4: [
+        [8, 0, 0],
+        [13.15, 0, -0.34],
+        [21, 0, -0.08],
+        [36, 0, -0.14],
+        [42, 0, 0],
+        [46, 0, 0],
+      ],
+      5: [
+        [4.2, 0, 0],
+        [8, 0, 0],
+      ],
+      7: [
+        [1.35, 1.26, 0],
+        [11, 1.29, 0],
+        [17.4, 1.41, -0.83],
+        [23, 1.52, -0.25],
+        [26.4, 1.53, 0.16],
+        [36.5, 1.08, 0.19],
+        [41.5, 0.92, 0.265],
+        [55, 0.8, 0.265],
+        [58.5, 0.54, 0.265],
+        [67.3, 1.15, 0.265],
+        [71, 1.33, 0.265],
+        [81, 1.42, 0.265],
+        [85, 1.54, 0.265],
+        [94, 1.61, 0.13],
+      ],
+    },
+  },
+
+  // French's Road. The front of the pub w136651678 is only 2.11 m
+  // from the road axis. Keep the west kerb beside the parallel path
+  // w92226209 and ease the east one back past w167062617 to nos 12–26.
+  w4076027: {
+    kerbs: [
+      [0, 0],
+      [0, -2.26],
+      [0, 0],
+    ],
+    bends: {
+      1: [
+        [3, 0, -2.26],
+        [11.8, 0, -2.18],
+        [21.5, 0, -1.49],
+        [32, 0, -0.6],
+        [40, 0, -0.6],
+        [45.9, 0, -0.59],
+        [50, 0, 0],
+      ],
+    },
+  },
+
+  // Brookside. Follow the flights below No. 6 (w159706922) and the
+  // Pemberton Terrace corner (w532902196). Keep the west kerb, the
+  // brook crossing and the full width beside both junctions.
+  w148699120: {
+    kerbs: [
+      [0, 0],
+      [0, 0],
+      [0, 0],
+    ],
+    bends: {
+      0: [
+        [79.5, 0, 0],
+        [88.9, 0, -0.87],
+        [93.65, 0, -0.87],
+        [98.5, 0, 0],
+      ],
+      1: [
+        [93.1, 0, 0],
+        [97.9, 0, -0.22],
+        [101.6, 0, -0.22],
+        [106.6, 0, 0],
+      ],
+    },
+  },
+
+  // Panton Street, east side. The raised doors of w172026890 leave
+  // as little as 0.6 m between the kerb and the bottom tread. Bring
+  // the flags in past the row and return before either junction.
+  w4040782: {
+    kerbs: [
+      [0, 0],
+      [0, 0],
+    ],
+    bends: {
+      0: [
+        [60.7, 0, 0],
+        [64, 0, -0.81],
+        [88.9, 0, -0.81],
+      ],
+    },
+  },
+
+  // The garden wall at 124 Tenison Road (w134700793) crosses the west
+  // walk opposite the steps at 93 and 95. Follow the visible return
+  // below the gables and meet w1426085810 on the original mitre.
+  w43666139: {
+    kerbs: [
+      [0, 0],
+      [0, 0],
+    ],
+    bends: {
+      0: [
+        [6.5, 0, -1.05],
+        [7.05, 0, -1.05],
+        [12.6, 0, 0],
+      ],
+    },
+  },
+
+  // Panton Street runs north here. Fit the east side at Coronation Street,
+  // then pass the west gable of the Stephen Perse school (w172029694).
+  // At Pemberton Terrace the mapped width changes by 0.4 m. Allow 0.2 m
+  // on each side to carry the same kerb line across the dropped junction.
+  // See Geograph 6606649 (17 September 2020) and 1581851 (19 February 2009).
+  w148699122: {
+    kerbs: [
+      [0, 0],
+      [0, -0.91],
+    ],
+    bends: {
+      0: [
+        [32, 0, 0],
+        [40.1, 0, -1.43],
+        [49.15, 0, -1.49],
+      ],
+    },
+  },
+  w172834343: {
+    kerbs: [
+      [0, -0.91],
+      [-0.07, -2.47],
+    ],
+    bends: {
+      0: [
+        [5.2, 0, -0.08],
+        [10.3, 0, -0.08],
+        [18.1, 0, -0.18],
+        [34.75, 0, -0.18],
+        [40.5, 0, -0.1],
+        [44.3, 0, -0.75],
+        [51.4, -0.07, -1.92],
+      ],
+    },
+  },
+  w51824373: {
+    kerbs: [
+      [-0.27, -2.27],
+      [0, 0],
+    ],
+    bends: {
+      0: [
+        [1.32, -0.21, -2.34],
+        [2.79, 0, -2.18],
+        [5, 0, -1.84],
+        [14.83, 0, -1.72],
+      ],
+    },
+  },
+
+  // One-way Union Road. Fit the south walk to the old school walls and
+  // the setback of w172029686. Swing south past the Crystallographic
+  // Data Centre (w127718948), then follow the narrow fronts between
+  // Wanstead House and w169704334. See the street study for widths.
+  w4040778: {
+    kerbs: [
+      [-0.29, 0.29],
+      [-0.29, -1.25],
+      [0.09, 0.09],
+      [0, 0],
+      [2.13, 0.58],
+      [2.4, 0.34],
+      [0.14, 0.25],
+      [0.56, -0.89],
+      [0, 0],
+    ],
+    bends: {
+      0: [
+        [2.45, -0.29, -0.77],
+        [17.15, -0.29, -0.85],
+        [30.1, 0.18, -1.02],
+        [38.1, 0.34, -1.12],
+      ],
+      1: [
+        [19.6, -0.21, -1.25],
+        [29.75, -0.07, -1.15],
+        [36.5, 0.05, -0.03],
+      ],
+      2: [
+        [16.25, 0.76, 0],
+        [23.25, 0, 0],
+      ],
+      4: [
+        [2.1, 2.1, 0.72],
+        [33.3, 2.39, 0.65],
+        [35.3, 2.39, 0.56],
+      ],
+      5: [
+        [11, 0.05, 0.32],
+        [20, 0.1, 0.32],
+        [39, 0, 0.28],
+        [46, 0, 0.12],
+        [51, 0.1, -0.35],
+      ],
+      6: [[2.68, 0.37, -0.86]],
+      7: [
+        [10, 0.65, -0.76],
+        [14.3, 0.73, -0.87],
+        [27.6, 0.88, -0.82],
+        [32.4, 1.99, -0.72],
+        [36.25, 2, -0.9],
+        [45.95, 2.16, -0.62],
+        [49.45, 1.67, -0.59],
+        [50.7, 1.43, -0.54],
+      ],
+    },
+  },
+
+  // Huntingdon Road, the south-west kerb beyond Eddington Avenue. The
+  // 11 December 2019 survey (EA TL4060) puts it 7.2 m off the axis at
+  // the end of w1032682140, returning to 4 m in the next 21 m.
+  w1032682138: { kerbs: [[0, 3.2]], fade: 21 },
+
+  // Clifton Road. The west wall of the Clifton Court workshop w135859537
+  // is 3.76–3.79 m from the centre. Fit the east kerb past the wall while
+  // keeping the opposite footway and the junctions in their original line.
+  w23911335: {
+    kerbs: [
+      [0, 0],
+      [0, 0],
+    ],
+    bends: {
+      0: [
+        [10, 0, 0],
+        [21, 0, -0.65],
+        [41, 0, -0.62],
+        [52, 0, 0],
+      ],
+    },
+  },
+
+  // Wellbrook Way, east loop. The EA 1 m roof returns are displaced east
+  // of the map, so estimate these bends from the mapped corners instead.
+  // Clear w486142384 and w486142395, the gravel path and the small tree.
+  w4076052: {
+    kerbs: [
+      [0, 0],
+      [0, 0],
+      [-0.4, -0.5],
+      [-1.1, -1.6],
+      [-1.8, -2.8],
+      [-1.3, -1.95],
+      [0.1, -0.6],
+      [1.2, 0.1],
+      [1.1, 0],
+      [-0.05, 0],
+      [0.45, 0],
+      [1.1, 0],
+      [-0.1, 0],
+      [0, 0],
+      [0, 0],
+    ],
+  },
+  // Continue the clear walk past both fronts at the end of w4076053.
+  // Keep one joint at w925188066 and return to the apron at the first bend.
+  w1369947972: {
+    kerbs: [
+      [0.42, 0],
+      [0.39, 0],
+    ],
+  },
+  w679235532: {
+    kerbs: [
+      [0.39, 0],
+      [0, 0],
+    ],
+  },
+
+  // Comar Mews. The flank of w172265147 stands 2.73 m from the
+  // street line. Keep the parallel gravel lane w23721098 clear, ease
+  // the inside kerb round the house and meet the three steps opposite.
+  w486177983: {
+    kerbs: [
+      [1.75, -0.85],
+      [1.6, -0.7],
+      [0, -0.5],
+    ],
+    bends: { 0: [[20.85, 2.1, -0.72]] },
+  },
+
+  // Camside. Both fronts are about 1.1 m inside the city edge, but
+  // the axis lies outside. Ease out past w135697402, keep the left
+  // kerb at the w4008127 turning and return after w1038236612
+  // before the first lamp. Keep the Church Street junction unchanged.
+  w4008131: {
+    kerbs: [
+      [0, 0],
+      [0, -1.2],
+      [0, 0],
+    ],
+    bends: {
+      0: [
+        [5.8, 0, 0],
+        [15.69, -1.2, -2.38],
+        [25.84, 0, -1.65],
+      ],
+      1: [
+        [1.25, 0, -1.19],
+        [7.09, 0, -1.32],
+        [14, 0, 0],
+      ],
+    },
+  },
+
   // Lawrence Weaver Road. Allow 1.4 m each side for the red cycle lanes.
   // Keep the mitre at the NIAB entrance, taper into the divided approach
   // at the south end and finish at the flush crossing on Galton Road.
@@ -122,18 +444,20 @@ export const residentialKerbs: Record<string, KerbFit | undefined> = {
     ],
   },
 
-  // Keep the first 9 m of the Randal Way spur at the boundary unchanged.
-  // Move both kerbs towards the field between the flats w860344379
-  // and the cycleway w777140726.
+  // Randal Way spur. Start west of the w10n18 boundary to clear both
+  // gables, w693642727 and w693642726. Leave the cycle link w885580562
+  // inside the dropped end. Hold the line at the drive through w860344379
+  // before easing round its corner opposite cycleway w777140726.
   w656658119: {
     kerbs: [
-      [0, 0],
+      [-1.6, -2.46],
       [-1.5, -1.5],
     ],
     bends: {
       0: [
-        [9, 0, 0],
-        [20, -1.6, -1.6],
+        [11, -1.6, -1.6],
+        [29.4, -1.57, -1.57],
+        [39, -1.89, -1.89],
       ],
     },
   },
@@ -319,9 +643,9 @@ export const residentialKerbs: Record<string, KerbFit | undefined> = {
     ],
   },
 
-  // Longworth Avenue. The eight fronts from w131412552 to w803111675
-  // are 2.73–3.41 m from the line. Taper only once inside e10n9, then
-  // widen the 5.05 m carriageway on the short return to w4008116.
+  // Longworth Avenue. Keep the head of the lane at the footpath
+  // w4008070. Ease both kerbs across before the first garage, 2.73 m
+  // off the mapped line, and follow all eight fronts to w4008116.
   w1576149901: {
     kerbs: [
       [0, 0],
@@ -329,10 +653,8 @@ export const residentialKerbs: Record<string, KerbFit | undefined> = {
     ],
     bends: {
       0: [
-        [12.9, 0, 0],
-        [13.7, 0, -0.24],
-        [16, -0.6, -1.18],
-        [19.7, -1.07, -1.92],
+        [4.9, -1.04, -1.74],
+        [7.6, -1.28, -2.13],
       ],
     },
   },

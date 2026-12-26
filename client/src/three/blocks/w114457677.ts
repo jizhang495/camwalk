@@ -106,8 +106,20 @@ function wing(k: Kit, l: number, r: number, n: number, s: number, y: number, top
       const length = r - l
       const count = main ? 6 : Math.round(length / 3.53)
       const bay = length / count
-      k.box(0, (y - 0.415) / 2, -0.119, length - 0.036, y + 0.415, 0.238, main ? gault : render)
-      k.box(0, 0.097, 0.011, length - 0.062, 0.514, 0.052, 'stock:#c6b69d')
+      const wall = (x: number, width: number) => {
+        k.box(x, (y - 0.415) / 2, -0.119, width - 0.036, y + 0.415, 0.238, main ? gault : render)
+        k.box(x, 0.097, 0.011, width - 0.062, 0.514, 0.052, 'stock:#c6b69d')
+      }
+      if (main && d < 0) {
+        // Recess the doors opposite the annexe. The wall faces the
+        // other way, so +X points west along this side.
+        const centre = (l + r) / 2 - 11.26
+        const west = centre + 1.7,
+          east = centre - 1.7
+        wall((west + length / 2) / 2, length / 2 - west)
+        wall((east - length / 2) / 2, east + length / 2)
+        k.box(centre, (y + 3.16) / 2, -0.119, 3.46, y - 3.16, 0.238, gault)
+      } else wall(0, length)
       for (let i = 0; i < count; i++) {
         const x = bay * (i + 0.5 - count / 2)
         if (main && d < 0 && i >= 2) continue
@@ -128,8 +140,9 @@ function wing(k: Kit, l: number, r: number, n: number, s: number, y: number, top
 
 function foyer(k: Kit) {
   // Covered walk. Keep the posts tight to the walls on both sides of the footway.
-  k.at(11.26, 0, -9.31, Math.PI, () => {
+  k.at(11.26, 0, -8.89, Math.PI, () => {
     k.box(0, 1.586, 0.108, 3.434, 3.251, 0.231, wood)
+    for (const side of [-1, 1]) k.box(side * 1.68, 1.54, 0.3, 0.12, 3.34, 0.29, wood)
     k.at(0, 0, 0.226, 0, () => windowWall(k, 0, 0.044, 2.218, 2.557, 2, true))
   })
   k.at(11.575, 0, -11.446, 0, () => windowWall(k, -0.63, 0.028, 1.962, 2.612, 2, true))

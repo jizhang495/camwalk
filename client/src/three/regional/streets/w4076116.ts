@@ -18,6 +18,13 @@ const dormer = 'board:#5e5954'
 
 export default {
   tarmac: true,
+  // On-street parking as well as garages in the undated listing above.
+  // Illustrative positions on the straight between the two junctions,
+  // clear of the footways and the turn into the inner court.
+  parking: [
+    [4, 12.55, -1.84, 3],
+    [4, 35.2, 1.85, 4],
+  ],
   homes: [
     // Set the entrance path back from the separate footway on Tavistock.
     {

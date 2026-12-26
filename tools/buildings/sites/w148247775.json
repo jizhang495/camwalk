@@ -20,6 +20,11 @@
       "name": "West end",
       "source": "https://www.geograph.org.uk/photo/3108989",
       "windows": "The 26 August 2012 view shows black glass with a clear bay at the south-west corner."
+    },
+    {
+      "name": "New Music Centre, Churchill College",
+      "source": "https://archives.chu.cam.ac.uk/online-resources/online-exhibitions/architecture-and-art-of-churchill-college/",
+      "windows": "The college archive dates the DSDHA replacement of the earlier music extension to 2007."
     }
   ],
   "issues": [
@@ -27,5 +32,5 @@
     "The map includes the open terrace at the east end in the outline of the building.",
     "The newest close photograph is from February 2019."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

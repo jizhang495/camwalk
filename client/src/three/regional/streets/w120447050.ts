@@ -98,10 +98,10 @@ export default {
     ],
     // The crossing is near the short return. With 2.45 m to its axis on
     // edge 1 both cheeks emerge on edge 13 before the next projection.
-    // At the other end OSM w1304923077 is a footway through the building.
-    // The mapped line turns in from edge 5 and hugs the party wall. Carry
-    // its long leg straight to the court on edge 4, about 5.7 m past that
-    // turn. The first bay of edge 6 leaves a 1.56 m clear passage.
+    // w1304923077 enters edge 5 just before the party wall and turns
+    // along it to edge 6. Two shallow open bays meet under the corner.
+    // The adjacent block closes the last 7 m of the long side. The
+    // office model lines the two bays as one passage with a return.
     [
       'w171931900',
       'store',
@@ -120,7 +120,18 @@ export default {
           { at: [17.05, 36.56, -2.34, 12.88], ridge: 10.84 },
           { at: [35.54, 49.08, -5.8, 8.52], ridge: 10.75 },
         ],
-        sizes: { T: [4.34, 3.18, 0], W: [2.28, 1.38, 3], w: [1.43, 1.37, 2] },
+        parking: 1.72,
+        // Centre of the flags in signetLandings, from the service
+        // lane round the party wall to the small eastern landing.
+        paths: [
+          [
+            [37.56, -6.48],
+            [40.92, -6.48],
+            [40.92, -4.9],
+            [50.33, -4.9],
+          ],
+        ],
+        sizes: { T: [4.34, 3.18, 0], U: [3.2, 2.6, 0], W: [2.28, 1.38, 3], w: [1.43, 1.37, 2] },
         bands: [
           [3.43, 0.15, 'brick:#92543d'],
           [5.89, 0.16, 'brick:#92543d'],
@@ -130,9 +141,9 @@ export default {
           1: ['WwWWw', 'TwWDw'],
           2: ['n'],
           3: ['WwwWwwW', 'WwdWwdW'],
-          4: ['W', '.'],
-          5: ['wWwWw', 'wW...', '.....'],
-          6: ['wWWwW', 'TWWwW'],
+          4: ['W', 'w'],
+          5: ['W.', '.U'],
+          6: ['wWWwW', 'UWWwW'],
           7: ['wWgWw', 'wWDWw'],
           8: ['Wn'],
           9: ['WwWwWwW', 'WwWwWdW'],
@@ -143,7 +154,7 @@ export default {
           14: ['WwWwWW'],
           15: ['Ww'],
         },
-        widths: { 1: [4.9, 3.13, 3.13, 3.13, 3], 6: [1.9, 3.1, 3.1, 3.1, 3.1] },
+        widths: { 1: [4.9, 3.13, 3.13, 3.13, 3], 5: [3.11, 10.34], 6: [1.9, 3.1, 3.1, 3.1, 3.1] },
       },
     ],
   ],

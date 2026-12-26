@@ -15,12 +15,21 @@
       "name": "East front, facing the oval lawn",
       "source": "https://www.geograph.org.uk/photo/7565863",
       "windows": "The 6 August 2023 view by Chris shows a plain dark brick upper wall with a recessed strip of windows below it at the north end."
+    },
+    {
+      "name": "Central Hall, Fitzwilliam College",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1489400",
+      "windows": "The 2024 listing places copper on the upper west wall in its materials section. Its exterior description assigns the copper window hoods to the east."
+    },
+    {
+      "name": "West wall of the Central Building",
+      "source": "https://www.fitz.cam.ac.uk/sites/default/files/2019-04/BuildingFitzwilliamCollege1963-2013-AnArchitecturalJourney.pdf#page=5",
+      "windows": "Fitzwilliam’s architectural history places the projecting upper windows and copper facing on the west, consistent with the 2000 photograph."
     }
   ],
   "issues": [
     "The copper bays are set 3.9 m apart, scaled from a photograph and the architects' drawing.",
-    "The plan of the glazing under the entrance roof, the windows inside the west ground floor and the north windows are estimates.",
-    "The list entry, 1489400, was read on a mirror site. It places copper on the east front, where the views of 2003 and 2023 show none."
+    "The plan of the glazing under the entrance roof, the windows inside the west ground floor and the north windows are estimates."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

@@ -23,7 +23,8 @@ import type { BuildingDetail } from './types'
 // Hall of Fitzwilliam College, Denys Lasdun, 1960 to 1963. Grade II, 2024, list entry 1489400.
 // Block, lantern, roof levels and doors: Environment Agency lidar of December
 // 2019 and OpenStreetMap. West front and lantern: views of 2000, 2003 and about
-// 2021, which show copper on this side and not on the east as the list entry says.
+// 2021. The college history places the copper on the west, matching these views.
+// The materials and exterior sections of the listing disagree on the side.
 // South and east fronts: views of 2003 and 6 August 2023 and the architects'
 // drone view. Estimated: the plan of the glazing under the kite roof, the inner
 // ground floor windows, the north windows and all storey heights within 0.2 m.

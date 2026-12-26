@@ -1,8 +1,22 @@
+import { terrainHeight } from '@camwalk/shared'
 import type { Feature, Vec2 } from '../../geo'
+import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
+import {
+  eastWall,
+  fennersRoofs,
+  hallBays,
+  hallHeight,
+  mouth,
+  poolHeight,
+  poolWall,
+  recess,
+  westWall,
+  wing,
+} from './fennersPassage'
 import { deck, face, grow, onSide } from './judgeParts'
 import { coat } from './homeFinish'
-import { walls, type P3 } from './placeParts'
+import { pave, walls, type P3 } from './placeParts'
 
 // Sports buildings round Fenner's: the sports centre, the pools and the cricket school. Heights and roof curves are from the Environment Agency 1 m survey flown on
 // 11 December 2019. Finishes come from the photographs named in the block files.
@@ -92,28 +106,70 @@ function canopy(k: Kit, x: number, X: number) {
     }
 }
 
+// At ground level the two buildings share an angled passage. Draw its
+// reveals on the walking outlines. The widths, brick finishes, concrete
+// soffit and spacing of the fittings are estimates. See fennersPassage.
+function reveal(k: Kit, line: Vec2[], high: number, wall: string) {
+  for (const [i, [u, v]] of line.slice(1).entries()) {
+    const [x, z] = line[i]
+    face(
+      k,
+      [
+        [x, -1.3, z],
+        [u, -1.3, v],
+        [u, high, v],
+        [x, high, z],
+      ],
+      wall
+    )
+  }
+}
+
+function passage(k: Kit, high: number, first: number, end: number) {
+  const middle = ([x, z]: Vec2, [u, v]: Vec2): Vec2 => [(x + u) / 2, (z + v) / 2]
+  for (const { roof } of fennersRoofs.slice(first, end)) {
+    face(k, roof.map(([x, z]): P3 => [x, high, z]).reverse(), 'matte:#b6b5aa')
+    // Continue the 1.64 m asphalt strip out to the walls at every bend.
+    if (k.scope !== 'building') pave(k, roof, -0.014, 'asphalt:#959189')
+    const [a, b, c, d] = roof
+    onSide(k, middle(a, b), middle(c, d), (w) => {
+      const count = Math.round(w / 6)
+      for (let j = 0; j < count; j++) {
+        const x = (w * (j + 0.5)) / count
+        k.box(x, high - 0.025, 0, 1.24, 0.05, 0.34, steel)
+        k.box(x, high - 0.058, 0, 1.17, 0.026, 0.27, 'light:#e5e5db')
+      }
+    })
+  }
+}
+
 /** The sports centre over its car park: brown brick boxes with decks, a hall front and an entrance wing. */
 export function kelseyKerridge(k: Kit, { points: p }: Feature) {
   if (p.length !== 9) return false
   const flat = 'matte:#6b6d6e'
   // Local -z runs in from the wall beside the pools.
-  onSide(k, p[0], p[1], () => {
-    for (const [u, U, v, V, h] of [
-      [0, 31, 0, 57.1, 13.2],
-      [31, 58, 0, 36, 18.3],
-      [30, 57.6, 36, 60.2, 16.9],
-      [25, 31, 34, 43, 18.5],
-      [57.3, 69.9, 52.6, 60.9, 13],
+  onSide(k, p[0], p[1], (w) => {
+    const above = hallHeight + 0.08
+    for (const [u, U, v, V, h, base] of [
+      [0, 31, 0, 57.1, 13.2, -0.6],
+      [31, 58, 0, 36, 18.3, above],
+      [30, 57.6, 36, 60.2, 16.9, above],
+      [25, 31, 34, 43, 18.5, -0.6],
+      [57.3, 69.9, 52.6, 60.9, 13, above],
     ]) {
-      k.box((u + U) / 2, h / 2 - 0.3, -(v + V) / 2, U - u, h + 0.6, V - v, brown)
+      k.box((u + U) / 2, (h + base) / 2, -(v + V) / 2, U - u, h - base, V - v, brown)
       k.box((u + U) / 2, h + 0.05, -(v + V) / 2, U - u + 0.1, 0.1, V - v + 0.1, flat)
     }
+    k.box((31 + w) / 2, 1.15, -0.1, w - 31, 3.9, 0.2, brown)
   })
+  reveal(k, [p[1], ...westWall], hallHeight, brown)
+  reveal(k, [...wing, wing[0]], hallHeight + 0.16, brown)
+  passage(k, hallHeight, 0, hallBays)
   // Brick wing with the lettering, then the glazed hall over the open parking.
   onSide(k, p[5], p[6], (w) => {
     k.box(6.2, 2.1, 0.05, 6.4, 4.2, 0.1, 'glass:#5d747c')
     for (const x of [3, 5.1, 7.2, 9.4]) k.box(x, 2.1, 0.08, 0.1, 4.2, 0.12, white)
-    for (const x of [1.1, 11]) k.box(x, 2.3, 0.35, 0.7, 4.6, 0.7, 'stone:#c9bfa5')
+    for (const x of [1.1, 10.08]) k.box(x, 2.3, 0.35, 0.7, 4.6, 0.7, 'stone:#c9bfa5')
     k.box(6.2, 1.1, 0.12, 2, 2.2, 0.05, 'glass:#2f3d44')
     canopy(k, 1.5, 10.8)
     ;['KELSEY KERRIDGE', 'SPORTS CENTRE', 'AND CAMBRIDGE', 'PARKSIDE POOLS'].forEach((text, i) =>
@@ -127,12 +183,16 @@ export function kelseyKerridge(k: Kit, { points: p }: Feature) {
     const from = 13.2,
       mid = (from + w) / 2,
       wide = w - from
-    // Parking below, with purple posts behind a low railing.
-    k.box(mid, 1.5, 0.04, wide, 3, 0.08, dark)
+    // The passage starts beside the canopy, before the first purple post.
+    const carPark = mouth[1],
+      run = w - carPark,
+      centre = (carPark + w) / 2
+    k.box((mouth[0] + from) / 2, 3.45, 0.4, from - mouth[0], 0.9, 0.8, concrete)
+    k.box(centre, 1.5, 0.04, run, 3, 0.08, dark)
     for (let i = 0; i < 6; i++)
-      k.box(from + 1 + (i * (wide - 2)) / 5, 1.6, 0.25, 0.4, 3.2, 0.4, 'matte:#6f5f93')
-    k.box(mid, 1.05, 0.62, wide, 0.06, 0.05, fin)
-    for (let i = 0; i < 40; i++) k.box(from + ((i + 0.5) / 40) * wide, 0.55, 0.62, 0.05, 1.05, 0.04, fin)
+      k.box(carPark + 1 + (i * (run - 2)) / 5, 1.6, 0.25, 0.4, 3.2, 0.4, 'matte:#6f5f93')
+    k.box(centre, 1.05, 0.62, run, 0.06, 0.05, fin)
+    for (let i = 0; i < 40; i++) k.box(carPark + ((i + 0.5) / 40) * run, 0.55, 0.62, 0.05, 1.05, 0.04, fin)
     k.box(mid, 3.45, 0.4, wide, 0.9, 0.8, concrete)
     k.box(mid, 5.2, 0.1, wide, 2.6, 0.2, dark)
     const n = Math.round(wide / 0.6)
@@ -211,8 +271,17 @@ export function parksidePools(k: Kit, site: Feature) {
   const yellow = coat('gault:#c4b084').tint,
     sheetMetal = 'metal:#b9c0c2',
     long = 82
-  const slab = (u: number, U: number, v: number, V: number, h: number, wall: string, roof: string) => {
-    k.box((u + U) / 2, h / 2 - 0.55, -(v + V) / 2, U - u, h + 1.1, V - v, wall)
+  const slab = (
+    u: number,
+    U: number,
+    v: number,
+    V: number,
+    h: number,
+    wall: string,
+    roof: string,
+    base: number
+  ) => {
+    k.box((u + U) / 2, (h + base) / 2, -(v + V) / 2, U - u, h - base, V - v, wall)
     k.box((u + U) / 2, h + 0.06, -(v + V) / 2, U - u + 0.1, 0.12, V - v + 0.1, roof)
   }
   onSide(k, a, b, () => {
@@ -328,10 +397,20 @@ export function parksidePools(k: Kit, site: Feature) {
     k.box(30, raised(15) - 0.95, -15.02, 8, 1.9, 0.05, white)
     k.box(30, raised(36.5) - 0.95, -36.48, 8, 1.9, 0.05, white)
     // Link, then the older brick parts of the sports centre which the map counts with the pools.
-    slab(long, 87, 5, 29, 6.9, yellow, 'matte:#74777a')
-    slab(87, 100, 5, 38.4, 13.9, brown, 'matte:#6b6d6e')
-    slab(87.2, 99.9, -4.5, 5, 19.4, brown, 'matte:#6b6d6e')
-    slab(87.3, 100, -13.7, -4.5, 12.7, brown, 'matte:#6b6d6e')
+    const above = poolHeight + 0.08
+    slab(long, 87, 5, 29, 6.9, yellow, 'matte:#74777a', -1.1)
+    slab(87, 100, 5, 38.4, 13.9, brown, 'matte:#6b6d6e', above)
+    slab(87.2, 99.9, -4.5, 5, 19.4, brown, 'matte:#6b6d6e', above)
+    slab(87.3, 100, -13.7, -4.5, 12.7, brown, 'matte:#6b6d6e', above)
+  })
+  // The bent exit passes under the existing rear wing. The short spur
+  // ends at a recessed screen, with no route through the interior.
+  reveal(k, [...poolWall, p[4]], poolHeight, yellow)
+  reveal(k, [p[1], p[2], ...eastWall], poolHeight, brown)
+  passage(k, poolHeight, hallBays, fennersRoofs.length)
+  onSide(k, recess[0], recess[1], (w) => {
+    const y = terrainHeight(...p[0]) - foundationLevel(site)
+    screen(k, [w / 2 - 0.95, w / 2 + 0.95], [y - 0.08, y + 2.25], 0.04, [2, 2], glass, steel)
   })
   // Low entrance between the two, on the line of the map.
   const low: Vec2[] = [p[9], p[10], p[11], p[12]]
@@ -380,7 +459,8 @@ export function parksidePools(k: Kit, site: Feature) {
   for (const i of [1, 2, 3, 4, 5, 6])
     onSide(k, p[i], p[i + 1], (w) => {
       const h = i < 3 ? 6.9 : 10.7
-      k.box(w / 2, h / 2 - 0.55, -0.1, w, h + 1.1, 0.2, i < 2 ? brown : yellow)
+      const base = i <= 3 ? poolHeight : -1.1
+      k.box(w / 2, (h + base) / 2, -0.1, w, h - base, 0.2, i < 2 ? brown : yellow)
       if (i < 4) return
       k.box(w / 2, 10.45, 0.6, w, 0.3, 1.5, white)
       const n = Math.max(1, Math.round(w / 6))

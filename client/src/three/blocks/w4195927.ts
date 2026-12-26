@@ -1,6 +1,8 @@
 import type { BuildingDetail } from './types'
 import { near } from './regionalDetails'
-import { laboratoryEntry, stripLights } from '../regional/engineeringGlazing'
+import { rigid } from '../kit'
+import { stripLights } from '../regional/engineeringGlazing'
+import { labEntrance } from '../regional/westLabEntries'
 import { panel } from '../regional/westCambridgeLabs'
 
 // Former CAPE building. The low office arc fronts the service bend, with the
@@ -20,10 +22,10 @@ const model: BuildingDetail = {
   roofRise: 0,
   eaves: 8.75,
   facade(k, { a, w, h }) {
-    // The pointed end encloses the mapped fountain. Face the doors towards
-    // the visitor parking on the other side, off the service bend.
-    const porch = near(a, -1671.7, -707.3)
-    const bowed = porch || near(a, -1692.4, -712.5) || (a[1] > -704 && a[0] < -1635)
+    // W048-A (OSM n1738329977, 26 Dec 2026) sits halfway along the
+    // 5.6 m west-facing return. AccessAble records no canopy here.
+    const porch = near(a, -1670.2, -712.7)
+    const bowed = porch || near(a, -1671.7, -707.3) || near(a, -1692.4, -712.5) || (a[1] > -704 && a[0] < -1635)
     k.box(0, h - 0.07, 0.128, w + 0.05, 0.18, 0.3, aluminium)
     if (bowed) {
       // Carry the floor bands around each chord of the southern bow.
@@ -35,11 +37,16 @@ const model: BuildingDetail = {
       }
       for (let i = 0; i <= n; i++) {
         const x = w * (i / n - 0.5)
-        const bottom = porch && Math.abs(x) < 3.15 ? 3.3 : 0.12
+        const bottom = porch && Math.abs(x) < 2.55 ? 3.4 : 0.12
         k.box(x, (h + bottom) / 2, 0.082, 0.083, h - bottom, 0.17, aluminium)
         if (i < n) k.box(x + w / (2 * n), 6.27, 0.282, 0.075, 3.21, 0.55, aluminium)
       }
-      if (porch) laboratoryEntry(k, 0, true)
+      if (porch) {
+        // The forecourt lies 0.16 m above the building's median floor.
+        rigid(k, k.scope === 'district' ? k.ground(0, 0.3) : 0, () => labEntrance(k, 'swing'))
+        k.box(0, 3.462, 0.082, 4.207, 0.35, 0.196, aluminium)
+        k.sign(0, 3.462, 0.191, 4.14, 0.297, 'Electrical Engineering', '#303f44', '#f5f4ed')
+      }
     } else if (w > 4) {
       for (const base of [1.12, 5.47]) stripLights(k, w, base, 2.1, 1.86, ash, 'glass:#576c76')
     }

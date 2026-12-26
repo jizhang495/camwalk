@@ -1,45 +1,79 @@
 import type { Vec2 } from '../../geo'
-import type { Kit } from '../kit'
+import { rigid, terrain, type Kit } from '../kit'
+import { clump } from '../plants'
 import { length } from '../streetPlan'
-import { band } from './groveJudgeParts'
-import { hedge, shrub } from './placeParts'
+import type { Reach } from './brooksideBanks'
+import { hedge, shrub, type P3 } from './placeParts'
 import { railings } from './trumpingtonFronts'
 
-// The green strip between Brookside and Trumpington Road.
-const mud = 'aggregate:#6f5f49',
-  water = 'water:#33483f'
+// Hobson's Brook, between Brookside and Trumpington Road. The 2012
+// conservation appraisal shows the water, sloping banks, railings and
+// dense planting. Estimate the profiles of the mud and turf above the
+// water, and groups of sedges. Keep the terrain surface under the stream.
+// https://www.greatercambridgeplanning.org/media/oi2fbcnx/new-town-and-glisson-road-conservation-area-appraisal.pdf#page=48
 const between = (a: Vec2, b: Vec2, t: number): Vec2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
 
-/** Level strip in pieces of about 4 m, so that the ground never cuts through a long one. */
-function lay(k: Kit, line: Vec2[], width: number, y: number, finish: string) {
-  line.slice(1).forEach((b, i) => {
-    const n = Math.ceil(length(line[i], b) / 4),
-      points = Array.from({ length: n + 1 }, (_, j) => between(line[i], b, j / n))
-    band(k, points, width, y, finish)
-  })
+const turf = 'grass:#6f8b4b',
+  earth = 'aggregate:#705b42'
+const shallow = 'water:#495b45',
+  deep = 'water:#314b44'
+const finishes = [turf, earth, shallow, deep, shallow, earth, turf]
+
+// Meet each water edge with a short earthen face. The grassy lip falls
+// back to the lawn on the outside and down to the deck at each bridge.
+function section([x, z, width, lip]: Reach[number]): P3[] {
+  const w = width / 2,
+    top = lip || -0.026
+  return [
+    [x - w - 0.58, -0.055, z],
+    [x - w - 0.28, top, z],
+    [x - w, -0.022, z],
+    [x - w + 0.14, -0.022, z],
+    [x + w - 0.14, -0.022, z],
+    [x + w, -0.022, z],
+    [x + w + 0.28, top, z],
+    [x + w + 0.58, -0.055, z],
+  ]
 }
-/** The brook between muddy edges, with tufts of sedge on alternate banks. */
-export function* stream(k: Kit, runs: [line: Vec2[], wide: number][]) {
-  let bank = 1
-  for (const [line, wide] of runs) {
-    lay(k, line, wide + 0.6, -0.032, mud)
-    lay(k, line, wide, -0.022, water)
-    yield
-    for (const [i, b] of line.slice(1).entries()) {
-      const a = line[i],
-        d = length(a, b),
-        n = Math.max(1, Math.round(d / 5.5)),
-        side: Vec2 = [(b[1] - a[1]) / d, (a[0] - b[0]) / d]
+
+// Stagger the sedges between the two banks, leaving the water visible
+// from the bridges and the cycleway.
+export function* stream(k: Kit, runs: Reach[]) {
+  let tuft = 0
+  for (const run of runs) {
+    const rings = run.map(section)
+    for (let i = 1; i < run.length; i++) {
+      const a = rings[i - 1],
+        b = rings[i]
+      terrain(k, () =>
+        finishes.forEach((finish, j) => {
+          k.tri(a[j], b[j], b[j + 1], finish)
+          k.tri(a[j], b[j + 1], a[j + 1], finish)
+        })
+      )
+      const [x, z, w, h] = run[i - 1],
+        [X, Z, W, H] = run[i]
+      const n = Math.round((Z - z) / 4.8)
       for (let j = 0; j < n; j++) {
-        bank = -bank
-        const [x, z] = between(a, b, (j + 0.5) / n),
-          out = bank * (wide / 2 + 0.25)
-        shrub(k, x + side[0] * out, z + side[1] * out, 0.5 + ((j * 3 + i) % 4) * 0.09, '#86904f')
+        const t = (j + 0.5) / n,
+          side = tuft++ % 2 ? 1 : -1
+        const out = (w + t * (W - w)) / 2 + 0.17
+        const u = x + t * (X - x) + side * out,
+          v = z + t * (Z - z)
+        const base = (h + t * (H - h)) * 0.44 - 0.04
+        rigid(k, k.ground(u, v), () =>
+          clump(k, [u, base, v], 0.47 + (tuft % 4) * 0.08, 0.58, tuft % 3 ? '#7a8946' : '#949450', {
+            seed: u + v,
+            cards: 9,
+            spikes: tuft % 5 === 0,
+          })
+        )
       }
       yield
     }
   }
 }
+
 /** Iron railings along the road, with loose bushes or a dense screen behind them. */
 export function* fringe(k: Kit, a: Vec2, b: Vec2, dense: boolean) {
   const n = Math.ceil(length(a, b) / 10),
