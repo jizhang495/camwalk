@@ -122,7 +122,14 @@ function front(k: Kit) {
         0.07,
         maroon
       )
-      strip(k, line([at(1.24, 8.1), at(1.12, 7.3), at(1.42, 6.75), at(1.86, 6.32), at(2.1, 5.95)]), 0.075, 0.16, 0.08, maroon)
+      strip(
+        k,
+        line([at(1.24, 8.1), at(1.12, 7.3), at(1.42, 6.75), at(1.86, 6.32), at(2.1, 5.95)]),
+        0.075,
+        0.16,
+        0.08,
+        maroon
+      )
       strip(k, line([at(1.44, 7.62), at(1.3, 7.2), at(1.12, 7.3)]), 0.05, 0.17, 0.06, maroon)
       k.box(s * 2.12, 5.96, 0.14, 0.24, 0.26, 0.3, maroon)
       // Braces from the corner of the gable to the wall and to the bay.
@@ -177,7 +184,13 @@ function roofs(k: Kit) {
     [right - 0.42, 3.75, 4, 0.66],
     [right - 0.42, 8.3, 3, 0.66],
   ])
-    chimney(k, [u, d], [6.8, 11.9], [thin, 1.2], { shaft: stucco, cap: d < 5 ? old : red, head: 1.05, pots, pot: '#4b4642' })
+    chimney(k, [u, d], [6.8, 11.9], [thin, 1.2], {
+      shaft: stucco,
+      cap: d < 5 ? old : red,
+      head: 1.05,
+      pots,
+      pot: '#4b4642',
+    })
 }
 
 /** Bar with its two splays. The door stands between the two windows of the front. */
@@ -245,12 +258,19 @@ function barFront(k: Kit) {
     base(0, 3.82)
     base(5.17, w)
     curtain([0.5, 3.25, 5.75, w - 0.5])
-    letters(k, 'THE ROYAL STANDARD', [4.55, (head + high) / 2 + 0.03, 0.145], [3.7, 0.42], [timber, '#c79a3e'], {
-      weight: 400,
-      font: 'Georgia,Times New Roman,serif',
-      height: 0.74,
-      tracking: 0.03,
-    })
+    letters(
+      k,
+      'THE ROYAL STANDARD',
+      [4.55, (head + high) / 2 + 0.03, 0.145],
+      [3.7, 0.42],
+      [timber, '#c79a3e'],
+      {
+        weight: 400,
+        font: 'Georgia,Times New Roman,serif',
+        height: 0.74,
+        tracking: 0.03,
+      }
+    )
     for (const x of [1.9, 7.6]) {
       k.rod(x, high - 0.02, 0.14, x, high + 0.02, 0.42, 0.012, gutters, 5)
       k.box(x, high - 0.02, 0.44, 0.5, 0.06, 0.09, gutters)
@@ -269,7 +289,10 @@ function barFront(k: Kit) {
     base(0, w)
     curtain([0.5, w - 0.5])
     ;['CRAFT ALE', '&', 'BELGIAN BEER'].forEach((text, i) =>
-      letters(k, text, [w / 2, high - 0.13 - i * 0.18, 0.145], [1.5, 0.17], [timber, '#c79a3e'], { weight: 500, height: 0.8 })
+      letters(k, text, [w / 2, high - 0.13 - i * 0.18, 0.145], [1.5, 0.17], [timber, '#c79a3e'], {
+        weight: 500,
+        height: 0.8,
+      })
     )
   })
   // White returns to the house.
@@ -277,7 +300,9 @@ function barFront(k: Kit) {
     [bar[0], bar[1]],
     [bar[4], bar[5]],
   ])
-    wall(k, a, b, { foot, top: high + 0.02, coat: stucco }, (w) => k.box(w / 2, high + 0.03, -0.08, w, 0.07, 0.4, lead))
+    wall(k, a, b, { foot, top: high + 0.02, coat: stucco }, (w) =>
+      k.box(w / 2, high + 0.03, -0.08, w, 0.07, 0.4, lead)
+    )
   lid(k, bar, high + 0.055, lead)
 }
 
@@ -295,10 +320,16 @@ export function paintRoyalStandard(k: Kit) {
     wall(k, [left, near], [bar[0][0], near], { foot, top: 3.6, coat: stucco })
     wall(k, [bar[5][0], near], [right, near], { foot, top: 3.6, coat: stucco })
     wall(k, [left, far], [left, near], { foot, top: gableTop, coat: stucco })
-    wall(k, [right, near], [right, far], { foot, top: eaves, coat: stucco, gaps: [sash(4.3, 0.9), sash(6.6, 0.9)] }, (w) => {
-      pipe(k, 0.15, foot, eaves - 0.2, gutters)
-      pipe(k, w - 0.15, foot, eaves - 0.2, gutters)
-    })
+    wall(
+      k,
+      [right, near],
+      [right, far],
+      { foot, top: eaves, coat: stucco, gaps: [sash(4.3, 0.9), sash(6.6, 0.9)] },
+      (w) => {
+        pipe(k, 0.15, foot, eaves - 0.2, gutters)
+        pipe(k, w - 0.15, foot, eaves - 0.2, gutters)
+      }
+    )
     const [, r, end] = pubHouse.wing,
       split = -1.2
     wall(k, [right, far], [r, far], {
@@ -314,7 +345,12 @@ export function paintRoyalStandard(k: Kit) {
     })
     wall(k, [r, far], [left, far], { foot: 5.4, top: eaves, coat: stucco })
     // Wing to the yard.
-    wall(k, [r, far], [r, end], { foot, top: 6.35, coat: stucco, gaps: [sash(1.7, 0.9, 3.7, 1.4), sash(4, 0.9, 3.7, 1.4), sash(2.8, 1.1, 1, 1.2)] })
+    wall(k, [r, far], [r, end], {
+      foot,
+      top: 6.35,
+      coat: stucco,
+      gaps: [sash(1.7, 0.9, 3.7, 1.4), sash(4, 0.9, 3.7, 1.4), sash(2.8, 1.1, 1, 1.2)],
+    })
     wall(k, [r, end], [split, end], {
       foot,
       top: (w) => [
@@ -328,8 +364,24 @@ export function paintRoyalStandard(k: Kit) {
     wall(k, [split, end], [left, end], { foot, top: 5.7, coat: stucco, gaps: [sash(1.4, 0.8, 3.5, 1.2)] })
     wall(k, [split, end], [split, far], { foot: 5.6, top: 6.35, coat: stucco })
     wall(k, [left, end], [left, far], { foot, top: 5.7, coat: stucco })
-    lid(k, [[left, far], [split, far], [split, end], [left, end]], 5.68, lead)
-    saddle(k, slates, [(split + r) / 2, far - 1.4], [(split + r) / 2, end], { half: (r - split) / 2, eaves: 6.35, top: 8.45, over: 0.2, ends: [0, 0.12] })
+    lid(
+      k,
+      [
+        [left, far],
+        [split, far],
+        [split, end],
+        [left, end],
+      ],
+      5.68,
+      lead
+    )
+    saddle(k, slates, [(split + r) / 2, far - 1.4], [(split + r) / 2, end], {
+      half: (r - split) / 2,
+      eaves: 6.35,
+      top: 8.45,
+      over: 0.2,
+      ends: [0, 0.12],
+    })
     void cut
   })
   return true

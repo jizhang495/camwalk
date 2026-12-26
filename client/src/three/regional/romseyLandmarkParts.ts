@@ -207,15 +207,7 @@ export function wall(
   })
 }
 /** Level courses of another brick, which stop at the openings. */
-export function course(
-  k: Kit,
-  [l, r]: Vec2,
-  y: number,
-  high: number,
-  coat: Coat,
-  gaps: Gap[] = [],
-  z = 0.006
-) {
+export function course(k: Kit, [l, r]: Vec2, y: number, high: number, coat: Coat, gaps: Gap[] = [], z = 0.006) {
   let from = l
   for (const o of [...gaps].sort((p, q) => p.x - q.x)) {
     if (o.y > y + high || o.y + o.h + (o.rise ?? 0) < y) continue
@@ -434,12 +426,19 @@ export function hipped(
     tint,
   }: { eaves: number; top: number; hips: Vec2; over?: number; deep?: boolean; tint?: string }
 ) {
-  const [[a, b], [p, q]] = deep ? [[n, f], [l, r]] : [[l, r], [n, f]],
+  const [[a, b], [p, q]] = deep
+      ? [
+          [n, f],
+          [l, r],
+        ]
+      : [
+          [l, r],
+          [n, f],
+        ],
     mid = (p + q) / 2,
     half = (q - p) / 2,
     drop = eaves - ((top - eaves) / half) * over
-  const at = (along: number, across: number, y: number): P3 =>
-    deep ? [across, along, y] : [along, across, y]
+  const at = (along: number, across: number, y: number): P3 => (deep ? [across, along, y] : [along, across, y])
   // A gable end keeps its slates near the wall.
   const [i, j] = [hips[0] ? over : 0.1, hips[1] ? over : 0.1],
     [c, d] = [hips[0] ? a + hips[0] : a - 0.1, hips[1] ? b - hips[1] : b + 0.1]

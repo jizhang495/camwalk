@@ -48,13 +48,25 @@ function dutch(w: number): Vec2[] {
   }
   arc(6, (t) => [0.58 * Math.sin((t * Math.PI) / 2), 7.35 + 0.58 * Math.cos((t * Math.PI) / 2)])
   half.push([0.66, 7.3])
-  arc(4, (t) => [0.68 + 0.36 * (1 - Math.cos((t * Math.PI) / 2)), 6.85 + 0.42 * (1 - Math.sin((t * Math.PI) / 2))])
+  arc(4, (t) => [
+    0.68 + 0.36 * (1 - Math.cos((t * Math.PI) / 2)),
+    6.85 + 0.42 * (1 - Math.sin((t * Math.PI) / 2)),
+  ])
   half.push([1.06, 7], [1.3, 7])
   arc(7, (t) => [1.31 + 1.08 * t, 6.72 - 0.36 * Math.sin(t * Math.PI)])
   half.push([2.42, 6.92], [2.96, 6.92])
-  arc(7, (t) => [2.98 + 1.03 * (1 - Math.cos((t * Math.PI) / 2)), 5.42 + 1.2 * (1 - Math.sin((t * Math.PI) / 2))])
+  arc(7, (t) => [
+    2.98 + 1.03 * (1 - Math.cos((t * Math.PI) / 2)),
+    5.42 + 1.2 * (1 - Math.sin((t * Math.PI) / 2)),
+  ])
   half.push([4.03, 5.66], [w / 2, 5.66])
-  return [...half.reverse().map(([x, y]): Vec2 => [w / 2 + x, y]), ...half.reverse().slice(1).map(([x, y]): Vec2 => [w / 2 - x, y])]
+  return [
+    ...half.reverse().map(([x, y]): Vec2 => [w / 2 + x, y]),
+    ...half
+      .reverse()
+      .slice(1)
+      .map(([x, y]): Vec2 => [w / 2 - x, y]),
+  ]
 }
 
 function oldFront(k: Kit, rise: number) {
@@ -93,7 +105,15 @@ function oldFront(k: Kit, rise: number) {
       deep: 0.2,
       head: rubbed,
       high: 0.3,
-      fit: doors({ paint: blue, leaves: 2, high: 2.42, solid: 3.24 - rise, rays: 12, frame: white, light: 'glass:#54606c' }),
+      fit: doors({
+        paint: blue,
+        leaves: 2,
+        high: 2.42,
+        solid: 3.24 - rise,
+        rays: 12,
+        frame: white,
+        light: 'glass:#54606c',
+      }),
     },
     wide(mid + 1.92, 1.1),
     wide(mid + 3.44, 0.9),
@@ -157,10 +177,12 @@ function oldFront(k: Kit, rise: number) {
     // Louvred panel under a small arch.
     k.box(mid, 6.2, 0.006, 0.62, 1.05, 0.03, 'brick:#5c3128')
     for (let i = 0; i < 13; i++) k.box(mid, 5.74 + i * 0.077, 0.03, 0.56, 0.03, 0.03, 'brick:#8a4636')
-    for (const s of [-1, 1]) block(k, [mid + s * 0.42 - 0.09, mid + s * 0.42 + 0.09], [5.14, 6.8], [0, 0.05], rubbed)
+    for (const s of [-1, 1])
+      block(k, [mid + s * 0.42 - 0.09, mid + s * 0.42 + 0.09], [5.14, 6.8], [0, 0.05], rubbed)
     arch(k, { x: mid, y: 5, w: 0.66, h: 1.75, rise: 0.3 }, 0, 0.18, rubbed, 0.05, 0.05)
     // Small arches over the wide windows, blocked lights, a tablet and the lamps.
-    for (const x of [1.92, 3.44]) arch(k, { x: mid + x, y: 2.9, w: 0.42, h: 0.2, rise: 0.2 }, 0, 0.16, moulded, 0.03, 0.03)
+    for (const x of [1.92, 3.44])
+      arch(k, { x: mid + x, y: 2.9, w: 0.42, h: 0.2, rise: 0.2 }, 0, 0.16, moulded, 0.03, 0.03)
     for (const x of [1.55, 2.3]) k.box(mid + x, 3.78, 0.01, 0.34, 0.36, 0.03, '#dcd8ce')
     k.box(mid + 3.2, 3.75, 0.008, 0.3, 0.32, 0.02, '#2a2724')
     k.box(mid + 1.92, 0.88, 0.05, 0.66, 0.42, 0.03, 'stone:#d5c7a4')
@@ -219,7 +241,8 @@ function newFront(k: Kit, rise: number) {
       high: 0.23,
       fit: (kit, o) => {
         doors({ paint: '#2257a8', leaves: 2, high: 2.12, frame: white, light: 'glass:#a89f7c' })(kit, o)
-        for (let i = 1; i < 6; i++) kit.box(o.x + (i / 6 - 0.5) * o.w, o.y + 2.45, -0.13, 0.03, 0.62, 0.04, white)
+        for (let i = 1; i < 6; i++)
+          kit.box(o.x + (i / 6 - 0.5) * o.w, o.y + 2.45, -0.13, 0.03, 0.62, 0.04, white)
       },
     },
     slot(5.98),
@@ -237,23 +260,49 @@ function newFront(k: Kit, rise: number) {
       fit: panes({ cols: -3, rails: [0.56], bars: [0.8], frame: white }),
     },
   ]
-  wall(k, [l, 0], [l + w, 0], { foot, top: (n) => [[n, 4.3], [n / 2, top], [0, 4.3]], coat: brick, gaps }, (n) => {
-    for (const [y, out] of [
-      [3.92, 0.1],
-      [3.8, 0.06],
-    ])
-      block(k, [0, n], [y, y + 0.1], [0, out], moulded)
-    block(k, [0, mid - 0.72], [foot, 1.05], [0, 0.04], brick)
-    block(k, [mid + 0.72, n], [foot, 1.05], [0, 0.04], brick)
-    strip(k, [[n + 0.02, 4.28], [mid, top + 0.06], [-0.02, 4.28]], 0.075, -0.3, 0.42, dark)
-    const vent: Gap = { x: mid, y: 6.2, w: 0.6, h: 0.05, rise: 0.28 }
-    cut(k, [[mid - 0.3, 6.2], [mid + 0.3, 6.2], ...headLine(vent)], [], coat('slate:#4c5158'), 0.012)
-    arch(k, vent, 0, 0.14, bright, 0.014)
-    for (const x of [mid - 1.06, mid + 1.06]) k.box(x, 3.42, 0.1, 0.13, 0.1, 0.2, '#2b2b2c', 0.4)
-    k.box(mid + 2.38, 2.1, 0.01, 0.24, 0.32, 0.02, '#e6e6e3')
-    k.box(7.6, 1.0, 0.05, 0.46, 0.28, 0.03, 'stone:#c9b68f')
-    k.box(mid, rise - 0.06, 0.1, 1.6, 0.12, 0.34, 'stone:#8e8678')
-  })
+  wall(
+    k,
+    [l, 0],
+    [l + w, 0],
+    {
+      foot,
+      top: (n) => [
+        [n, 4.3],
+        [n / 2, top],
+        [0, 4.3],
+      ],
+      coat: brick,
+      gaps,
+    },
+    (n) => {
+      for (const [y, out] of [
+        [3.92, 0.1],
+        [3.8, 0.06],
+      ])
+        block(k, [0, n], [y, y + 0.1], [0, out], moulded)
+      block(k, [0, mid - 0.72], [foot, 1.05], [0, 0.04], brick)
+      block(k, [mid + 0.72, n], [foot, 1.05], [0, 0.04], brick)
+      strip(
+        k,
+        [
+          [n + 0.02, 4.28],
+          [mid, top + 0.06],
+          [-0.02, 4.28],
+        ],
+        0.075,
+        -0.3,
+        0.42,
+        dark
+      )
+      const vent: Gap = { x: mid, y: 6.2, w: 0.6, h: 0.05, rise: 0.28 }
+      cut(k, [[mid - 0.3, 6.2], [mid + 0.3, 6.2], ...headLine(vent)], [], coat('slate:#4c5158'), 0.012)
+      arch(k, vent, 0, 0.14, bright, 0.014)
+      for (const x of [mid - 1.06, mid + 1.06]) k.box(x, 3.42, 0.1, 0.13, 0.1, 0.2, '#2b2b2c', 0.4)
+      k.box(mid + 2.38, 2.1, 0.01, 0.24, 0.32, 0.02, '#e6e6e3')
+      k.box(7.6, 1.0, 0.05, 0.46, 0.28, 0.03, 'stone:#c9b68f')
+      k.box(mid, rise - 0.06, 0.1, 1.6, 0.12, 0.34, 'stone:#8e8678')
+    }
+  )
 }
 
 /** Red bay with a small shop window under a white blind box. */
@@ -306,7 +355,17 @@ function shopBay(k: Kit, rise: number) {
   wall(k, [l, 6.5], [l, 0], { foot: 3.6, top: high, coat: bright })
   wall(k, [l + w, 0], [l + w - 0.05, 6.5], { foot, top: high, coat: stock })
   wall(k, [l + w - 0.05, 6.5], [l, 6.5], { foot: 2.6, top: high, coat: stock })
-  lid(k, [[l, 0], [l + w, 0], [l + w, 6.5], [l, 6.5]], high - 0.06, felt)
+  lid(
+    k,
+    [
+      [l, 0],
+      [l + w, 0],
+      [l + w, 6.5],
+      [l, 6.5],
+    ],
+    high - 0.06,
+    felt
+  )
 }
 
 export function paintSalisbury(k: Kit, site: Feature) {
@@ -317,15 +376,50 @@ export function paintSalisbury(k: Kit, site: Feature) {
     shopBay(k, ground(21) + 0.06)
     // Roofs of both halls, with the lean-to and the flat roof behind them.
     const long = 21.42
-    saddle(k, slates, [4.675, 0.12], [4.675, 12.8], { half: 4.675, eaves: 3.95, top: 6.5, over: 0.12, ends: [0, 0.12] })
-    saddle(k, slates, [14.05, 0.12], [14.05, long], { half: [0, 4.6], eaves: 4.1, top: 7.38, over: 0, ends: [0, 0.12] })
-    saddle(k, slates, [14.05, 0.12], [14.05, long], { half: [4.6, 0], eaves: 4.1, top: 7.38, over: 0, ends: [0, 0.12] })
-    slope(k, slates, [22.5, 6.4, 2.84], [22.5, long + 0.12, 2.84], [18.62, long + 0.12, 4.12], [18.62, 6.4, 4.12])
+    saddle(k, slates, [4.675, 0.12], [4.675, 12.8], {
+      half: 4.675,
+      eaves: 3.95,
+      top: 6.5,
+      over: 0.12,
+      ends: [0, 0.12],
+    })
+    saddle(k, slates, [14.05, 0.12], [14.05, long], {
+      half: [0, 4.6],
+      eaves: 4.1,
+      top: 7.38,
+      over: 0,
+      ends: [0, 0.12],
+    })
+    saddle(k, slates, [14.05, 0.12], [14.05, long], {
+      half: [4.6, 0],
+      eaves: 4.1,
+      top: 7.38,
+      over: 0,
+      ends: [0, 0.12],
+    })
+    slope(
+      k,
+      slates,
+      [22.5, 6.4, 2.84],
+      [22.5, long + 0.12, 2.84],
+      [18.62, long + 0.12, 4.12],
+      [18.62, 6.4, 4.12]
+    )
     k.rod(4.675, 6.52, -0.3, 4.675, 6.52, -12.9, 0.08, '#55585d', 6)
     k.rod(14.05, 7.4, -0.3, 14.05, 7.4, -long - 0.1, 0.08, '#55585d', 6)
     // Between the valley and the higher hall.
     wall(k, [9.45, long], [9.45, 0], { foot: 3.6, top: 4.14, coat: stock })
-    lid(k, [[9.2, 0.1], [9.6, 0.1], [9.6, 12.9], [9.2, 12.9]], 4.06, '#777b7f')
+    lid(
+      k,
+      [
+        [9.2, 0.1],
+        [9.6, 0.1],
+        [9.6, 12.9],
+        [9.2, 12.9],
+      ],
+      4.06,
+      '#777b7f'
+    )
     // East side to the lane, then round the back.
     const side: Gap[] = [2.6, 5.4, 8.2, 16, 19, 22].map((x) => ({
       x,
@@ -340,26 +434,76 @@ export function paintSalisbury(k: Kit, site: Feature) {
     wall(k, [0.88, 27.9], [0.08, 13], { foot, top: 4.05, coat: stock, gaps: side.slice(0, 3) })
     wall(k, [0.08, 13], [0, 0], { foot, top: 4.02, coat: stock, gaps: side.slice(0, 3) })
     gutter(k, [-0.12, 12.9], [-0.12, 0.3], 3.9)
-    wall(k, [9.35, 12.8], [0, 12.8], { foot: 3.9, top: (n) => [[n, 3.95], [n / 2, 6.5], [0, 3.95]], coat: stock })
-    wall(k, [8.05, 27.85], [0.88, 27.9], { foot, top: 4.05, coat: stock, gaps: [{ x: 3.6, y: rear, w: 1, h: 2.05, deep: 0.1, fit: doors({ paint: '#45566b', high: 2.03, frame: '#d9d5cb' }) }] })
+    wall(k, [9.35, 12.8], [0, 12.8], {
+      foot: 3.9,
+      top: (n) => [
+        [n, 3.95],
+        [n / 2, 6.5],
+        [0, 3.95],
+      ],
+      coat: stock,
+    })
+    wall(k, [8.05, 27.85], [0.88, 27.9], {
+      foot,
+      top: 4.05,
+      coat: stock,
+      gaps: [
+        {
+          x: 3.6,
+          y: rear,
+          w: 1,
+          h: 2.05,
+          deep: 0.1,
+          fit: doors({ paint: '#45566b', high: 2.03, frame: '#d9d5cb' }),
+        },
+      ],
+    })
     wall(k, [8.26, 23.44], [8.05, 27.85], { foot, top: 4.05, coat: stock })
     wall(k, [9.05, 23.42], [8.26, 23.44], { foot, top: 4.05, coat: stock })
     wall(k, [9.02, long], [9.05, 23.42], { foot, top: 4.05, coat: stock })
-    lid(k, [[0.08, 12.8], [9.45, 12.8], [9.45, long], [9.04, 23.42], [8.26, 23.44], [8.05, 27.85], [0.88, 27.9]], 4, felt)
-    wall(
+    lid(
       k,
-      [22.36, long],
-      [9.02, long],
-      {
-        foot,
-        top: (n) => [[n, 4.05], [n - 0.42, 4.1], [n - 5.03, 7.38], [n - 9.62, 4.12], [0, 2.9]],
-        coat: stock,
-        gaps: [
-          { x: 8.3, y: 4.9, w: 1.1, h: 1.1, rise: 0.2, deep: 0.1, head: stock, fit: panes({ cols: 3, bars: [0.5], frame: white }) },
-        ],
-      }
+      [
+        [0.08, 12.8],
+        [9.45, 12.8],
+        [9.45, long],
+        [9.04, 23.42],
+        [8.26, 23.44],
+        [8.05, 27.85],
+        [0.88, 27.9],
+      ],
+      4,
+      felt
     )
-    wall(k, [22.5, 6.5], [22.36, long], { foot, top: 2.92, coat: stock, gaps: side.slice(0, 3).map((o) => ({ ...o, x: o.x + 2, h: 1 })) })
+    wall(k, [22.36, long], [9.02, long], {
+      foot,
+      top: (n) => [
+        [n, 4.05],
+        [n - 0.42, 4.1],
+        [n - 5.03, 7.38],
+        [n - 9.62, 4.12],
+        [0, 2.9],
+      ],
+      coat: stock,
+      gaps: [
+        {
+          x: 8.3,
+          y: 4.9,
+          w: 1.1,
+          h: 1.1,
+          rise: 0.2,
+          deep: 0.1,
+          head: stock,
+          fit: panes({ cols: 3, bars: [0.5], frame: white }),
+        },
+      ],
+    })
+    wall(k, [22.5, 6.5], [22.36, long], {
+      foot,
+      top: 2.92,
+      coat: stock,
+      gaps: side.slice(0, 3).map((o) => ({ ...o, x: o.x + 2, h: 1 })),
+    })
     for (const [u, d, w, h, y] of [
       [9.3, 9.2, 1.3, 1.1, 4.3],
       [3, 17.2, 1.6, 0.9, 4],
@@ -397,7 +541,9 @@ export function paintSalisburyHall(k: Kit) {
     const face = (a: Vec2, b: Vec2, n: number, high = eaves) => {
       const w = Math.hypot(b[0] - a[0], b[1] - a[1])
       const gaps = n ? [...row(n, w, 1, 1.3), ...row(n, w, 3.6, 1.2)] : []
-      wall(k, a, b, { foot, top: high, coat: stock, gaps }, (long) => course(k, [0, long], 3.05, 0.15, rubbed, gaps))
+      wall(k, a, b, { foot, top: high, coat: stock, gaps }, (long) =>
+        course(k, [0, long], 3.05, 0.15, rubbed, gaps)
+      )
     }
     face([-0.1, 8.81], [0, 0], 2)
     face([0, 0], [2.31, 0], 0)
@@ -405,17 +551,46 @@ export function paintSalisburyHall(k: Kit) {
     face([13.74, 0], [13.51, 9.11], 2)
     face([13.51, 9.11], [-0.1, 8.81], 4)
     const out: Gap[] = [
-      { x: 2.3, y: foot, w: 1, h: 2.15 - foot, deep: 0.14, head: rubbed, fit: doors({ paint: '#45566b', high: 2.1 - foot, frame: '#d9d5cb' }) },
+      {
+        x: 2.3,
+        y: foot,
+        w: 1,
+        h: 2.15 - foot,
+        deep: 0.14,
+        head: rubbed,
+        fit: doors({ paint: '#45566b', high: 2.1 - foot, frame: '#d9d5cb' }),
+      },
       ...row(1, 4.6, 3.3, 1.1),
     ]
-    wall(k, [2.36, -2.28], [6.97, -2.28], { foot, top: (w) => [[w, 4.75], [w / 2, 6.55], [0, 4.75]], coat: stock, gaps: out })
+    wall(k, [2.36, -2.28], [6.97, -2.28], {
+      foot,
+      top: (w) => [
+        [w, 4.75],
+        [w / 2, 6.55],
+        [0, 4.75],
+      ],
+      coat: stock,
+      gaps: out,
+    })
     wall(k, [2.33, 0], [2.36, -2.28], { foot, top: 4.75, coat: stock })
     wall(k, [6.97, -2.28], [6.95, 0], { foot, top: 4.75, coat: stock })
-    hipped(k, slates, [-0.05, 13.62], [-0.05, 8.95], { eaves, top, hips: [2.7, 2.7], over: 0.25, tint: '#55585d' })
+    hipped(k, slates, [-0.05, 13.62], [-0.05, 8.95], {
+      eaves,
+      top,
+      hips: [2.7, 2.7],
+      over: 0.25,
+      tint: '#55585d',
+    })
     saddle(k, slates, [4.66, -2.28], [4.66, 2.4], { half: 2.3, eaves: 4.75, top: 6.55, over: 0.2 })
     for (const [a, b] of [
-      [[13.7, -0.2], [7, -0.3]],
-      [[13.6, 9.15], [0, 8.95]],
+      [
+        [13.7, -0.2],
+        [7, -0.3],
+      ],
+      [
+        [13.6, 9.15],
+        [0, 8.95],
+      ],
     ] as [Vec2, Vec2][])
       gutter(k, b, a, 5.4)
   })

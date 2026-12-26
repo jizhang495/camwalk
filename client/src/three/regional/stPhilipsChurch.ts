@@ -125,7 +125,18 @@ function southGable(k: Kit) {
       line.forEach(([x, y], i) => {
         if (i % 2 || i === line.length - 1) return
         const [u, v] = line[i + 1]
-        k.box(x, y, 0.016, Math.hypot(u - x, v - y), 0.12, 0.012, 'gault:#5b5149', 0, 0, Math.atan2(v - y, u - x))
+        k.box(
+          x,
+          y,
+          0.016,
+          Math.hypot(u - x, v - y),
+          0.12,
+          0.012,
+          'gault:#5b5149',
+          0,
+          0,
+          Math.atan2(v - y, u - x)
+        )
       })
       for (const s of [-1, 1])
         k.box(mid + s * (great.w / 2 + 0.24), great.y + great.h - 0.07, 0.06, 0.62, 0.14, 0.14, 'stone:#6f675c')
@@ -197,7 +208,13 @@ function greatWindow(k: Kit, o: Gap) {
       k,
       lights.map((l) => ({
         ...l,
-        fit: panes({ frame: '#5c6266', glass: 'glass:#53606b', wide: 0.035, bars: [0.27, 0.54, 0.81], thin: 0.03 }),
+        fit: panes({
+          frame: '#5c6266',
+          glass: 'glass:#53606b',
+          wide: 0.035,
+          bars: [0.27, 0.54, 0.81],
+          thin: 0.03,
+        }),
       })),
       red
     )
@@ -226,8 +243,7 @@ function spire(k: Kit) {
     for (let i = 0; i < 4; i++)
       k.at(0, 0, 0, (i * Math.PI) / 2, () => {
         sheet(k, [-half, half], [7.9, 10.1], half, tiles)
-        for (let j = 0; j < 7; j++)
-          k.box(0, 9.2 + j * 0.115, half + 0.02, 0.96, 0.05, 0.1, '#e6e4dc', 0.6)
+        for (let j = 0; j < 7; j++) k.box(0, 9.2 + j * 0.115, half + 0.02, 0.96, 0.05, 0.1, '#e6e4dc', 0.6)
         k.box(0, 9.58, half + 0.004, 1, 0.86, 0.01, '#26282a')
         // Arched lights of the belfry between posts.
         const o: Gap = { x: 0, y: 10.3, w: 0.94, h: 0.3, rise: 0.44, form: 'point', deep: 0.1 }
@@ -359,7 +375,15 @@ function aisles(k: Kit) {
     k,
     [nave.w, from],
     [e, from],
-    { foot, top: (w) => [[w, 2.86], [0, 2.86]], coat: pale, gaps: south },
+    {
+      foot,
+      top: (w) => [
+        [w, 2.86],
+        [0, 2.86],
+      ],
+      coat: pale,
+      gaps: south,
+    },
     (w) => {
       speckle(k, [0, w], [0, 2.8], south)
       for (const y of [0.62, 0.95]) course(k, [0, w], y, y < 0.9 ? 0.075 : 0.15, red, south)
@@ -369,7 +393,18 @@ function aisles(k: Kit) {
         [w - 0.32, low + 0.32 * pitch - 0.2],
         [0.16, eaves - 0.16 * pitch - 0.2],
       ]
-      cut(k, [[0, 2.86], [w, 2.86], [w, low], [0, eaves]], [], flat(brown), -0.02)
+      cut(
+        k,
+        [
+          [0, 2.86],
+          [w, 2.86],
+          [w, low],
+          [0, eaves],
+        ],
+        [],
+        flat(brown),
+        -0.02
+      )
       cut(k, line, [], flat('glass:#4b5357'), 0)
       strip(k, [...line, line[0]], 0.05, 0, 0.05, brown)
       for (const x of [1.25, 2.4])
@@ -399,11 +434,25 @@ function aisles(k: Kit) {
     course(k, [0, w], 1.12, 0.15, red, north)
   )
   const end = (a: Vec2, b: Vec2, high: number, side: number) =>
-    wall(k, a, b, { foot, top: (w) => [[w, side], [0, high]], coat: buff })
+    wall(k, a, b, {
+      foot,
+      top: (w) => [
+        [w, side],
+        [0, high],
+      ],
+      coat: buff,
+    })
   end([e, to], [nave.w, to], low, eaves)
   // Slates from the nave down to the gutter.
   const edge = (x: number) => low - (x - e) * pitch
-  slope(k, slates, [e + over, from - 0.2, edge(e + over)], [e + over, to + 0.1, edge(e + over)], [nave.w, to + 0.1, eaves], [nave.w, from - 0.2, eaves])
+  slope(
+    k,
+    slates,
+    [e + over, from - 0.2, edge(e + over)],
+    [e + over, to + 0.1, edge(e + over)],
+    [nave.w, to + 0.1, eaves],
+    [nave.w, from - 0.2, eaves]
+  )
   for (const [a, b] of [
     [from - 0.2, p],
     [q, t],
@@ -418,7 +467,14 @@ function aisles(k: Kit) {
   wall(k, [w, t], [w, back], { foot, top: eaves - 1.5, coat: buff })
   wall(k, [w, to], [w, u], { foot, top: eaves - 1.5, coat: buff, gaps: [lancet(3, 1.35, 0.4, 0.85, 0.36)] })
   end([0, to], [w, to], eaves, eaves - 1.5)
-  slope(k, slates, [w - over, to + 0.1, eaves - 1.5 - over * fall], [w - over, back, eaves - 1.5 - over * fall], [0, back, eaves], [0, to + 0.1, eaves])
+  slope(
+    k,
+    slates,
+    [w - over, to + 0.1, eaves - 1.5 - over * fall],
+    [w - over, back, eaves - 1.5 - over * fall],
+    [0, back, eaves],
+    [0, to + 0.1, eaves]
+  )
   // Porch with its arch filled in pale brick.
   const [near, out] = [porch.d, porch.out],
     centre = (near[0] + near[1]) / 2,
@@ -445,18 +501,37 @@ function aisles(k: Kit) {
       }
     },
   }
-  crossGable(k, [[out, near[0]], [out, near[1]]], { side: 2.55, top: 4.12, gaps: [filled] })
+  crossGable(
+    k,
+    [
+      [out, near[0]],
+      [out, near[1]],
+    ],
+    { side: 2.55, top: 4.12, gaps: [filled] }
+  )
   for (const [a, b] of [
-    [[e, near[0]], [out, near[0]]],
-    [[out, near[1]], [e, near[1]]],
+    [
+      [e, near[0]],
+      [out, near[0]],
+    ],
+    [
+      [out, near[1]],
+      [e, near[1]],
+    ],
   ] as [Vec2, Vec2][])
     wall(k, a, b, { foot, top: 2.55, coat: buff }, (wide) => {
       course(k, [0, wide], 1.12, 0.15, red)
       course(k, [0, wide], 2.28, 0.15, red)
     })
   // It runs back over the aisle until the slates reach its height.
-  const inner = nave.w + ((eaves - 4.12) / pitch) - 0.05
-  saddle(k, tiles, [inner, centre], [out - 0.16, centre], { half, eaves: 2.55, top: 4.12, over: 0.14, ends: [0, 0] })
+  const inner = nave.w + (eaves - 4.12) / pitch - 0.05
+  saddle(k, tiles, [inner, centre], [out - 0.16, centre], {
+    half,
+    eaves: 2.55,
+    top: 4.12,
+    over: 0.14,
+    ends: [0, 0],
+  })
   crested(k, [inner, centre, 4.12], [out - 0.3, centre, 4.12])
   k.box(out + 0.02, 3.42, -centre, 0.12, 0.2, 0.16, '#e8e6de')
 
@@ -466,16 +541,48 @@ function aisles(k: Kit) {
       m = (a + b) / 2,
       reach = (b - a) / 2
     const pair = [lancet(reach - 0.42, 1.7, 0.46, 1.15, 0.42), lancet(reach + 0.42, 1.7, 0.46, 1.15, 0.42)]
-    crossGable(k, [[transepts.out, a], [transepts.out, b]], { side: 3.85, top: 5.85, gaps: pair })
-    crossGable(k, [[w - 0.02, b], [w - 0.02, a]], { side: 3.85, top: 5.85, gaps: pair, plain: true })
+    crossGable(
+      k,
+      [
+        [transepts.out, a],
+        [transepts.out, b],
+      ],
+      { side: 3.85, top: 5.85, gaps: pair }
+    )
+    crossGable(
+      k,
+      [
+        [w - 0.02, b],
+        [w - 0.02, a],
+      ],
+      { side: 3.85, top: 5.85, gaps: pair, plain: true }
+    )
     const tip = mid + ((crest - 5.85) * mid) / (crest - eaves)
-    saddle(k, tiles, [tip, m], [transepts.out - 0.16, m], { half: reach, eaves: 3.85, top: 5.85, over: 0, ends: [0, 0] })
-    saddle(k, tiles, [w - 0.05, m], [nave.w - tip, m], { half: reach, eaves: 3.85, top: 5.85, over: 0, ends: [0, 0] })
+    saddle(k, tiles, [tip, m], [transepts.out - 0.16, m], {
+      half: reach,
+      eaves: 3.85,
+      top: 5.85,
+      over: 0,
+      ends: [0, 0],
+    })
+    saddle(k, tiles, [w - 0.05, m], [nave.w - tip, m], {
+      half: reach,
+      eaves: 3.85,
+      top: 5.85,
+      over: 0,
+      ends: [0, 0],
+    })
     crested(k, [tip, m, 5.85], [transepts.out - 0.3, m, 5.85])
   }
   for (const [a, b] of [
-    [[e, transepts.d[0]], [transepts.out, transepts.d[0]]],
-    [[transepts.out, transepts.d[2]], [e, transepts.d[2]]],
+    [
+      [e, transepts.d[0]],
+      [transepts.out, transepts.d[0]],
+    ],
+    [
+      [transepts.out, transepts.d[2]],
+      [e, transepts.d[2]],
+    ],
   ] as [Vec2, Vec2][])
     wall(k, a, b, { foot, top: 3.85, coat: buff }, (wide) => course(k, [0, wide], 1.7, 0.15, red))
   // Triangles between the aisle slates and the sides of the transepts.
@@ -487,10 +594,42 @@ function aisles(k: Kit) {
       [nave.w, e],
       [0, w],
     ]) {
-      const run: [Vec2, Vec2] = (s > 0) === b > a ? [[a, d], [b, d]] : [[b, d], [a, d]]
-      wall(k, ...run, { foot: 3.2, top: (n) => (run[0][0] === a ? [[n, 3.85], [0, 5.02]] : [[n, 5.02], [0, 3.85]]), coat: buff })
+      const run: [Vec2, Vec2] =
+        s > 0 === b > a
+          ? [
+              [a, d],
+              [b, d],
+            ]
+          : [
+              [b, d],
+              [a, d],
+            ]
+      wall(k, ...run, {
+        foot: 3.2,
+        top: (n) =>
+          run[0][0] === a
+            ? [
+                [n, 3.85],
+                [0, 5.02],
+              ]
+            : [
+                [n, 5.02],
+                [0, 3.85],
+              ],
+        coat: buff,
+      })
     }
-  lid(k, [[e, transepts.d[1] - 0.12], [transepts.out, transepts.d[1] - 0.12], [transepts.out, transepts.d[1] + 0.12], [e, transepts.d[1] + 0.12]], 3.93, lead)
+  lid(
+    k,
+    [
+      [e, transepts.d[1] - 0.12],
+      [transepts.out, transepts.d[1] - 0.12],
+      [transepts.out, transepts.d[1] + 0.12],
+      [e, transepts.d[1] + 0.12],
+    ],
+    3.93,
+    lead
+  )
 }
 
 function roofs(k: Kit) {
@@ -499,10 +638,33 @@ function roofs(k: Kit) {
   // North gable and the sides of the chancel past the aisles.
   const [, to] = nave.aisle
   const end: Gap[] = [-0.95, 0, 0.95].map((x) => lancet(mid + x, 3.4, 0.55, x ? 1.6 : 2.2, 0.5))
-  wall(k, [nave.w, nave.long], [0, nave.long], { foot, top: (w) => [[w, eaves], [w / 2, crest], [0, eaves]], coat: buff, gaps: end }, (w) => {
-    for (const y of [1.12, 3.1]) course(k, [0, w], y, 0.15, red, end)
-    coping(k, [[-0.12, eaves - 0.05], [mid, crest + 0.1], [w + 0.12, eaves - 0.05]], { finish: weathered, depth: 0.45, thick: 0.15 })
-  })
+  wall(
+    k,
+    [nave.w, nave.long],
+    [0, nave.long],
+    {
+      foot,
+      top: (w) => [
+        [w, eaves],
+        [w / 2, crest],
+        [0, eaves],
+      ],
+      coat: buff,
+      gaps: end,
+    },
+    (w) => {
+      for (const y of [1.12, 3.1]) course(k, [0, w], y, 0.15, red, end)
+      coping(
+        k,
+        [
+          [-0.12, eaves - 0.05],
+          [mid, crest + 0.1],
+          [w + 0.12, eaves - 0.05],
+        ],
+        { finish: weathered, depth: 0.45, thick: 0.15 }
+      )
+    }
+  )
   wall(k, [nave.w, to], [nave.w, nave.long], { foot, top: eaves, coat: buff })
   wall(k, [0, nave.long], [0, to], { foot, top: eaves, coat: buff })
   // The wall of the nave south of the aisles and over the café.
@@ -524,8 +686,22 @@ function roofs(k: Kit) {
     k.tri([-0.42, -0.12, 0.34], [0.42, -0.12, 0.34], [0, 0.56, 0.34], '#e9e7df')
     k.tri([-0.26, -0.02, 0.35], [0.26, -0.02, 0.35], [0, 0.4, 0.35], '#3b3f42')
   })
-  slope(k, tiles, [u + 0.36, d - 0.46, y - 0.14], [u - 0.1, d - 0.46, y - 0.05], [u - 0.62, d, y + 0.6], [u + 0.36, d, y + 0.6])
-  slope(k, tiles, [u + 0.36, d + 0.46, y - 0.14], [u - 0.1, d + 0.46, y - 0.05], [u - 0.62, d, y + 0.6], [u + 0.36, d, y + 0.6])
+  slope(
+    k,
+    tiles,
+    [u + 0.36, d - 0.46, y - 0.14],
+    [u - 0.1, d - 0.46, y - 0.05],
+    [u - 0.62, d, y + 0.6],
+    [u + 0.36, d, y + 0.6]
+  )
+  slope(
+    k,
+    tiles,
+    [u + 0.36, d + 0.46, y - 0.14],
+    [u - 0.1, d + 0.46, y - 0.05],
+    [u - 0.62, d, y + 0.6],
+    [u + 0.36, d, y + 0.6]
+  )
 }
 
 function centre(k: Kit) {
@@ -560,24 +736,82 @@ function centre(k: Kit) {
     form: 'point',
     deep: 0.14,
     sill: brown,
-    fit: panes({ frame: '#4d4a47', glass: 'glass:#465056', rails: [0.52], bars: [0.98], wide: 0.045, thin: 0.05 }),
+    fit: panes({
+      frame: '#4d4a47',
+      glass: 'glass:#465056',
+      rails: [0.52],
+      bars: [0.98],
+      wide: 0.045,
+      thin: 0.05,
+    }),
   }
-  wall(k, [l, front], [r, front], { foot, top: (w) => [[w, 2.55], [w / 2, 3.86], [0, 2.55]], coat: pale, gaps: [pointed] }, (w) => {
-    speckle(k, [0, w], [0, 2.5], [pointed], 7)
-    course(k, [0, w], 0.6, 0.075, red, [pointed])
-    course(k, [0, w], 1.92, 0.075, red, [pointed])
-    coping(k, [[-0.06, 2.52], [w / 2, 3.94], [w + 0.06, 2.52]], { finish: weathered, depth: 0.34, thick: 0.13, kneelers: false })
-    for (const s of [-1, 1])
-      k.box(w / 2 + s * 0.98, 3.1, 0.004, 1.95, 0.075, 0.01, 'brick:#c2533a', 0, 0, -s * Math.atan2(1.31, 1.8))
-  })
+  wall(
+    k,
+    [l, front],
+    [r, front],
+    {
+      foot,
+      top: (w) => [
+        [w, 2.55],
+        [w / 2, 3.86],
+        [0, 2.55],
+      ],
+      coat: pale,
+      gaps: [pointed],
+    },
+    (w) => {
+      speckle(k, [0, w], [0, 2.5], [pointed], 7)
+      course(k, [0, w], 0.6, 0.075, red, [pointed])
+      course(k, [0, w], 1.92, 0.075, red, [pointed])
+      coping(
+        k,
+        [
+          [-0.06, 2.52],
+          [w / 2, 3.94],
+          [w + 0.06, 2.52],
+        ],
+        { finish: weathered, depth: 0.34, thick: 0.13, kneelers: false }
+      )
+      for (const s of [-1, 1])
+        k.box(
+          w / 2 + s * 0.98,
+          3.1,
+          0.004,
+          1.95,
+          0.075,
+          0.01,
+          'brick:#c2533a',
+          0,
+          0,
+          -s * Math.atan2(1.31, 1.8)
+        )
+    }
+  )
   wall(k, [l, -glass], [l, front], { foot, top: 2.95, coat: pale })
-  wall(k, [r, front], [r, -lobby.front], { foot, top: 2.95, coat: pale }, (w) => course(k, [0, w], 1.92, 0.075, red))
-  saddle(k, coat('slate:#55585b'), [m, front + 0.1], [m, 0.02], { half: (r - l) / 2, eaves: 2.58, top: 3.88, over: 0.12, ends: [0, 0] })
+  wall(k, [r, front], [r, -lobby.front], { foot, top: 2.95, coat: pale }, (w) =>
+    course(k, [0, w], 1.92, 0.075, red)
+  )
+  saddle(k, coat('slate:#55585b'), [m, front + 0.1], [m, 0.02], {
+    half: (r - l) / 2,
+    eaves: 2.58,
+    top: 3.88,
+    over: 0.12,
+    ends: [0, 0],
+  })
   // Lobby: a glazed corner, then the doors.
   const frame = (a: Vec2, b: Vec2, foot0: number, posts: number[], rails: number[]) =>
     wall(k, a, b, { foot, top: foot0, coat: pale }, (w) => {
       k.box(w / 2, (foot0 + head) / 2, -0.06, w, head - foot0, 0.02, 'glass:#4d565a')
-      for (const x of posts) k.box(Math.min(w - 0.035, Math.max(0.035, x * w)), (foot0 + head) / 2, -0.03, 0.07, head - foot0, 0.09, brown)
+      for (const x of posts)
+        k.box(
+          Math.min(w - 0.035, Math.max(0.035, x * w)),
+          (foot0 + head) / 2,
+          -0.03,
+          0.07,
+          head - foot0,
+          0.09,
+          brown
+        )
       for (const y of rails) k.box(w / 2, y, -0.03, w, 0.06, 0.08, brown)
     })
   frame([r, -lobby.front], [lobby.to, -lobby.front], 0.7, [0, 1], [0.73, 1.35, 1.95, head - 0.03])
@@ -589,30 +823,102 @@ function centre(k: Kit) {
     w: 0.96,
     h: head - level,
     deep: 0.08,
-    fit: doors({ paint: brown, frame: brown, leaves: 1, high: 2.1, rows: [[0.04, 0.12], [0.16, 0.95]], glazed: 'glass:#4d565a', light: 'glass:#4d565a' }),
+    fit: doors({
+      paint: brown,
+      frame: brown,
+      leaves: 1,
+      high: 2.1,
+      rows: [
+        [0.04, 0.12],
+        [0.16, 0.95],
+      ],
+      glazed: 'glass:#4d565a',
+      light: 'glass:#4d565a',
+    }),
   }
   wall(k, [lobby.to, -door.front], [door.to, -door.front], { foot, top: head, coat: flat(brown), gaps: [pair] })
-  wall(k, [door.to, -door.front], [door.to, 0], { foot, top: head, coat: pale }, (w) => course(k, [0, w], 1.95, 0.15, red))
+  wall(k, [door.to, -door.front], [door.to, 0], { foot, top: head, coat: pale }, (w) =>
+    course(k, [0, w], 1.95, 0.15, red)
+  )
   // Roof deck behind a grey edge, with a strip of glass beside the gable.
   const out = 0.38
-  lid(k, [[west, -glass - 0.12], [l, -glass - 0.12], [l, 0], [west, 0]], deck, lead)
-  lid(k, [[west, 0], [0, 0], [0, annexe.d[0]], [west, annexe.d[0]]], deck, lead)
-  lid(k, [[r, -lobby.front - out], [7.95, -lobby.front - out], [7.95, 0], [r, 0]], deck, lead)
-  lid(k, [[r, -lobby.front - out], [7.95, -lobby.front - out], [7.95, 0], [r, 0]], head + 0.03, '#d6d4cc')
+  lid(
+    k,
+    [
+      [west, -glass - 0.12],
+      [l, -glass - 0.12],
+      [l, 0],
+      [west, 0],
+    ],
+    deck,
+    lead
+  )
+  lid(
+    k,
+    [
+      [west, 0],
+      [0, 0],
+      [0, annexe.d[0]],
+      [west, annexe.d[0]],
+    ],
+    deck,
+    lead
+  )
+  lid(
+    k,
+    [
+      [r, -lobby.front - out],
+      [7.95, -lobby.front - out],
+      [7.95, 0],
+      [r, 0],
+    ],
+    deck,
+    lead
+  )
+  lid(
+    k,
+    [
+      [r, -lobby.front - out],
+      [7.95, -lobby.front - out],
+      [7.95, 0],
+      [r, 0],
+    ],
+    head + 0.03,
+    '#d6d4cc'
+  )
   k.box((r + 7.95) / 2, (deck + head) / 2 + 0.02, lobby.front + out, 7.95 - r, deck - head, 0.05, '#7d8184')
-  k.box(7.95, (deck + head) / 2 + 0.02, (lobby.front + out) / 2, 0.05, deck - head, lobby.front + out, '#7d8184')
+  k.box(
+    7.95,
+    (deck + head) / 2 + 0.02,
+    (lobby.front + out) / 2,
+    0.05,
+    deck - head,
+    lobby.front + out,
+    '#7d8184'
+  )
   k.box((west + l) / 2, (deck + head) / 2 + 0.04, glass + 0.1, l - west, deck - head, 0.12, '#7d8184')
   for (let i = 0; i < 4; i++)
     k.at(r + 0.28 + i * 0.34, 3.12, (lobby.front + out) / 2, 0, () => {
       k.box(0, 0.12, 0, 0.3, 0.03, 2.2, 'glass:#8ea2a6', 0.28)
       k.box(0.17, 0.13, 0, 0.05, 0.06, 2.25, '#c4c8c8', 0.28)
     })
-  k.sign(6.7, 2.74, lobby.front + out + 0.04, 1.62, 0.36, 'St Philip’s Church Centre', '#e9e8e4', '#2c2e30', 0, {
-    font: 'Rockwell,Roboto Slab,Georgia,serif',
-    height: 0.34,
-    border: false,
-    pixelsPerMetre: 420,
-  })
+  k.sign(
+    6.7,
+    2.74,
+    lobby.front + out + 0.04,
+    1.62,
+    0.36,
+    'St Philip’s Church Centre',
+    '#e9e8e4',
+    '#2c2e30',
+    0,
+    {
+      font: 'Rockwell,Roboto Slab,Georgia,serif',
+      height: 0.34,
+      border: false,
+      pixelsPerMetre: 420,
+    }
+  )
   k.cyl(5.78, 2.74, lobby.front + out + 0.04, 0.11, 0.11, 0.012, '#d2432f', 18, Math.PI / 2)
   wall(k, [west, annexe.d[0]], [west, -glass], { foot, top: deck, coat: pale })
 
@@ -631,7 +937,17 @@ function centre(k: Kit) {
   wall(k, [1.45, a], [1.45, b], { foot: 5.9, top: high, coat: pale })
   wall(k, [0, a], [1.45, a], { foot: 4.8, top: high, coat: pale })
   wall(k, [1.45, b], [0, b], { foot: 4.8, top: high, coat: pale })
-  lid(k, [[annexe.u, a], [1.45, a], [1.45, b], [annexe.u, b]], high, lead)
+  lid(
+    k,
+    [
+      [annexe.u, a],
+      [1.45, a],
+      [1.45, b],
+      [annexe.u, b],
+    ],
+    high,
+    lead
+  )
 }
 
 export function paintStPhilips(k: Kit) {

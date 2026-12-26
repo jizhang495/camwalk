@@ -73,12 +73,19 @@ const lintel = (k: Kit, list: Gap[], more = 0.14) => {
 
 /** Shields, helmets and leaves of the stone round the date, in rough. */
 function trophies(k: Kit, x: number) {
-  const bud = (u: number, y: number, r: number, tall = 1, tint = pale) => k.ball(x + u, y, 0.13, r, r * tall, 0.07, tint)
+  const bud = (u: number, y: number, r: number, tall = 1, tint = pale) =>
+    k.ball(x + u, y, 0.13, r, r * tall, 0.07, tint)
   for (const s of [-1, 1]) {
     // Two swags hang beside the shield.
     for (let i = 0; i < 9; i++) {
       const y = 3.78 - i * 0.075
-      bud(s * (0.62 + 0.025 * Math.sin(i * 2.1)), y, 0.055 + 0.028 * Math.sin((i / 8) * Math.PI), 1, i % 2 ? pale : 'stone:#a3967d')
+      bud(
+        s * (0.62 + 0.025 * Math.sin(i * 2.1)),
+        y,
+        0.055 + 0.028 * Math.sin((i / 8) * Math.PI),
+        1,
+        i % 2 ? pale : 'stone:#a3967d'
+      )
     }
     k.cyl(x + s * 0.63, 3.1, 0.14, 0.02, 0.09, 0.17, pale, 8)
     for (const [u, y, r] of [
@@ -102,9 +109,14 @@ function trophies(k: Kit, x: number) {
     k.rod(x + s * 0.9, 3.12, 0.1, x + s * 1.08, 2.9, 0.1, 0.03, pale, 6)
   }
   k.ball(x, 3.28, 0.13, 0.17, 0.23, 0.09, 'stone:#c2b79e')
-  for (let i = 0; i < 5; i++) k.box(x + (i - 2) * 0.055, 3.73 + 0.03 * Math.abs(i - 2), 0.15, 0.03, 0.13, 0.05, pale)
+  for (let i = 0; i < 5; i++)
+    k.box(x + (i - 2) * 0.055, 3.73 + 0.03 * Math.abs(i - 2), 0.15, 0.03, 0.13, 0.05, pale)
   k.box(x, 3.62, 0.15, 0.24, 0.06, 0.08, pale)
-  k.sign(x, 3.28, 0.224, 0.22, 0.14, '1928', '#c2b79e', '#5d5342', 0, { height: 0.9, border: false, pixelsPerMetre: 700 })
+  k.sign(x, 3.28, 0.224, 0.22, 0.14, '1928', '#c2b79e', '#5d5342', 0, {
+    height: 0.9,
+    border: false,
+    pixelsPerMetre: 700,
+  })
 }
 
 /** Middle of the front with the doorway, two Venetian windows and the lettered parapet. */
@@ -128,74 +140,92 @@ function centre(k: Kit, floor: number) {
     lining: brick,
     fit: doors({ paint: oak, frame: oak, leaves: 2, high: 2.1 - floor, light: 'glass:#2d2a2b', rays: 6 }),
   }
-  wall(k, [l, depth.main], [r, depth.main], { foot, top: top + 0.45, coat: brick, gaps: [...a, ...b, door] }, () => {
-    for (const x of [0.36, w - 0.36]) {
-      banded(k, [x - 0.36, x + 0.36], [0.5, 3.86], 0.07, brick)
-      block(k, [x - 0.38, x + 0.38], [foot, 0.45], [0, 0.09], dark)
+  wall(
+    k,
+    [l, depth.main],
+    [r, depth.main],
+    { foot, top: top + 0.45, coat: brick, gaps: [...a, ...b, door] },
+    () => {
+      for (const x of [0.36, w - 0.36]) {
+        banded(k, [x - 0.36, x + 0.36], [0.5, 3.86], 0.07, brick)
+        block(k, [x - 0.38, x + 0.38], [foot, 0.45], [0, 0.09], dark)
+      }
+      block(k, [0.72, mid - 1.1], [foot, 0.42], [0, 0.05], dark)
+      block(k, [mid + 1.1, w - 0.72], [foot, 0.42], [0, 0.05], dark)
+      // Stone parapet with its mouldings and raised letters.
+      block(k, [0, w], [3.9, 4.02], [0, 0.14], stone)
+      block(k, [0, w], [4.02, 4.58], [0, 0.06], stone)
+      block(k, [0, w], [4.58, 4.7], [-0.2, 0.17], stone)
+      for (const x of [0.36, w - 0.36]) {
+        block(k, [x - 0.34, x + 0.34], [4.02, 4.58], [0, 0.11], stone)
+        k.box(x, 4.3, 0.115, 0.3, 0.38, 0.03, 'stone:#a3977f')
+        k.box(x, 4.3, 0.13, 0.16, 0.2, 0.03, pale)
+      }
+      k.box(mid, 4.3, 0.055, 6.05, 0.44, 0.03, 'stone:#aa9e86')
+      k.sign(mid, 4.3, 0.073, 5.9, 0.4, 'ROMSEY TOWN LABOUR CLUB', '#a99c83', '#e0d8c4', 0, {
+        font: 'Georgia,Times New Roman,serif',
+        weight: 700,
+        height: 0.72,
+        tracking: 0.05,
+        border: false,
+        pixelsPerMetre: 330,
+      })
+      for (const s of [-1, 1]) {
+        const x = mid + s * 3.22
+        strip(
+          k,
+          [
+            [x - 0.14, 4.16],
+            [x + 0.14, 4.16],
+            [x + 0.14, 4.44],
+            [x - 0.14, 4.44],
+            [x - 0.14, 4.16],
+          ],
+          0.03,
+          0.05,
+          0.05,
+          pale
+        )
+        k.box(x, 4.3, 0.07, 0.1, 0.1, 0.05, pale)
+      }
+      // Doorway: brick piers, a stone arch with a chain of leaves and the carved panel over it.
+      for (const s of [-1, 1]) {
+        block(k, [mid + s * 0.93 - 0.17, mid + s * 0.93 + 0.17], [foot, 2.13], [0, 0.1], brick)
+        block(k, [mid + s * 0.93 - 0.2, mid + s * 0.93 + 0.2], [2.13, 2.23], [0, 0.14], stone)
+        // Lanterns
+        k.box(mid + s * 1.24, 2.42, 0.1, 0.03, 0.03, 0.2, iron)
+        k.cyl(mid + s * 1.24, 2.28, 0.18, 0.075, 0.05, 0.22, 'glass:#8b8f86', 6)
+        k.cyl(mid + s * 1.24, 2.42, 0.18, 0.015, 0.1, 0.08, iron, 6)
+      }
+      block(k, [mid - 0.92, mid + 0.92], [2.98, 3.9], [0, 0.06], stone)
+      block(k, [mid - 0.98, mid + 0.98], [3.82, 3.9], [0, 0.18], stone)
+      const o: Gap = { x: mid, y: floor, w: 1.52, h: 2.23 - floor, rise: 0.74 }
+      arch(k, o, 0, 0.34, stone, 0.1, 0.1)
+      arch(k, o, 0.3, 0.36, shaded(stone, 0.9), 0.125, 0.03)
+      arch(k, o, 0, 0.05, shaded(stone, 0.9), 0.125, 0.03)
+      for (const [i, [x, y]] of headLine(o, 0.18, 14).entries())
+        if (i && i < 14 && i !== 7) k.ball(x, y, 0.11, 0.055, 0.055, 0.03, i % 2 ? pale : 'stone:#9c8f77')
+      k.box(mid, 2.23 + 0.74 + 0.16, 0.12, 0.17, 0.36, 0.14, pale)
+      trophies(k, mid)
+      // Red arches which step down over the side lights.
+      for (const group of [a, b]) {
+        const [p, q, s] = group
+        for (const [i, high] of [0, 1, 2, 3, 4].map((n) => [n, 0.62 - 0.028 * n * n] as const)) void [i, high]
+        arch(k, q, 0, 0.42, rubbed, 0.016, 0.02)
+        for (const [o, from, to] of [
+          [p, p.x - 0.46, q.x - 0.36],
+          [s, q.x + 0.36, s.x + 0.46],
+        ] as [Gap, number, number][])
+          course(k, [from, to], o.y + o.h, 0.44, rubbed, [{ ...q, w: q.w + 0.72, rise: 0.6 }], 0.012)
+        for (const x of [q.x - 0.37, q.x + 0.37]) k.box(x, 2.5, 0.02, 0.15, 0.1, 0.06, 'brick:#8c4230')
+        block(k, [p.x - 0.4, s.x + 0.4], [1.08, 1.22], [-0.04, 0.09], dark)
+        block(k, [p.x - 0.36, s.x + 0.36], [0.98, 1.08], [0, 0.05], brick)
+      }
+      k.box(mid - 1.95, 3.28, 0.05, 0.16, 0.26, 0.08, '#e9e8e4')
+      k.box(mid + 1.55, 3.42, 0.006, 0.26, 0.17, 0.01, 'brick:#a9503a')
+      k.box(mid, floor - 0.08, 0.16, 1.9, 0.16, 0.5, 'stone:#8d857a')
     }
-    block(k, [0.72, mid - 1.1], [foot, 0.42], [0, 0.05], dark)
-    block(k, [mid + 1.1, w - 0.72], [foot, 0.42], [0, 0.05], dark)
-    // Stone parapet with its mouldings and raised letters.
-    block(k, [0, w], [3.9, 4.02], [0, 0.14], stone)
-    block(k, [0, w], [4.02, 4.58], [0, 0.06], stone)
-    block(k, [0, w], [4.58, 4.7], [-0.2, 0.17], stone)
-    for (const x of [0.36, w - 0.36]) {
-      block(k, [x - 0.34, x + 0.34], [4.02, 4.58], [0, 0.11], stone)
-      k.box(x, 4.3, 0.115, 0.3, 0.38, 0.03, 'stone:#a3977f')
-      k.box(x, 4.3, 0.13, 0.16, 0.2, 0.03, pale)
-    }
-    k.box(mid, 4.3, 0.055, 6.05, 0.44, 0.03, 'stone:#aa9e86')
-    k.sign(mid, 4.3, 0.073, 5.9, 0.4, 'ROMSEY TOWN LABOUR CLUB', '#a99c83', '#e0d8c4', 0, {
-      font: 'Georgia,Times New Roman,serif',
-      weight: 700,
-      height: 0.72,
-      tracking: 0.05,
-      border: false,
-      pixelsPerMetre: 330,
-    })
-    for (const s of [-1, 1]) {
-      const x = mid + s * 3.22
-      strip(k, [[x - 0.14, 4.16], [x + 0.14, 4.16], [x + 0.14, 4.44], [x - 0.14, 4.44], [x - 0.14, 4.16]], 0.03, 0.05, 0.05, pale)
-      k.box(x, 4.3, 0.07, 0.1, 0.1, 0.05, pale)
-    }
-    // Doorway: brick piers, a stone arch with a chain of leaves and the carved panel over it.
-    for (const s of [-1, 1]) {
-      block(k, [mid + s * 0.93 - 0.17, mid + s * 0.93 + 0.17], [foot, 2.13], [0, 0.1], brick)
-      block(k, [mid + s * 0.93 - 0.2, mid + s * 0.93 + 0.2], [2.13, 2.23], [0, 0.14], stone)
-      // Lanterns
-      k.box(mid + s * 1.24, 2.42, 0.1, 0.03, 0.03, 0.2, iron)
-      k.cyl(mid + s * 1.24, 2.28, 0.18, 0.075, 0.05, 0.22, 'glass:#8b8f86', 6)
-      k.cyl(mid + s * 1.24, 2.42, 0.18, 0.015, 0.1, 0.08, iron, 6)
-    }
-    block(k, [mid - 0.92, mid + 0.92], [2.98, 3.9], [0, 0.06], stone)
-    block(k, [mid - 0.98, mid + 0.98], [3.82, 3.9], [0, 0.18], stone)
-    const o: Gap = { x: mid, y: floor, w: 1.52, h: 2.23 - floor, rise: 0.74 }
-    arch(k, o, 0, 0.34, stone, 0.1, 0.1)
-    arch(k, o, 0.3, 0.36, shaded(stone, 0.9), 0.125, 0.03)
-    arch(k, o, 0, 0.05, shaded(stone, 0.9), 0.125, 0.03)
-    for (const [i, [x, y]] of headLine(o, 0.18, 14).entries())
-      if (i && i < 14 && i !== 7) k.ball(x, y, 0.11, 0.055, 0.055, 0.03, i % 2 ? pale : 'stone:#9c8f77')
-    k.box(mid, 2.23 + 0.74 + 0.16, 0.12, 0.17, 0.36, 0.14, pale)
-    trophies(k, mid)
-    // Red arches which step down over the side lights.
-    for (const group of [a, b]) {
-      const [p, q, s] = group
-      for (const [i, high] of [0, 1, 2, 3, 4].map((n) => [n, 0.62 - 0.028 * n * n] as const))
-        void [i, high]
-      arch(k, q, 0, 0.42, rubbed, 0.016, 0.02)
-      for (const [o, from, to] of [
-        [p, p.x - 0.46, q.x - 0.36],
-        [s, q.x + 0.36, s.x + 0.46],
-      ] as [Gap, number, number][])
-        course(k, [from, to], o.y + o.h, 0.44, rubbed, [{ ...q, w: q.w + 0.72, rise: 0.6 }], 0.012)
-      for (const x of [q.x - 0.37, q.x + 0.37]) k.box(x, 2.5, 0.02, 0.15, 0.1, 0.06, 'brick:#8c4230')
-      block(k, [p.x - 0.4, s.x + 0.4], [1.08, 1.22], [-0.04, 0.09], dark)
-      block(k, [p.x - 0.36, s.x + 0.36], [0.98, 1.08], [0, 0.05], brick)
-    }
-    k.box(mid - 1.95, 3.28, 0.05, 0.16, 0.26, 0.08, '#e9e8e4')
-    k.box(mid + 1.55, 3.42, 0.006, 0.26, 0.17, 0.01, 'brick:#a9503a')
-    k.box(mid, floor - 0.08, 0.16, 1.9, 0.16, 0.5, 'stone:#8d857a')
-  })
+  )
 }
 
 /** Hall of 1932 with its curved gable. */
@@ -219,7 +249,15 @@ function sportsHall(k: Kit, floor: number, ground: number) {
     rise: 0.71,
     deep: 0.3,
     fit: (kit, o) => {
-      doors({ paint: '#3f2a22', frame: '#3f2a22', leaves: 3, high: 2.06, rows: [[0.1, 0.95]], glazed: 'glass:#5b5a55', light: 'glass:#232529' })(kit, o)
+      doors({
+        paint: '#3f2a22',
+        frame: '#3f2a22',
+        leaves: 3,
+        high: 2.06,
+        rows: [[0.1, 0.95]],
+        glazed: 'glass:#5b5a55',
+        light: 'glass:#232529',
+      })(kit, o)
     },
   }
   const gaps = [side(mid - 1.72), side(mid + 1.72), door]
@@ -267,13 +305,42 @@ function sportsHall(k: Kit, floor: number, ground: number) {
     const n2 = Math.max(1, Math.round((floor - ground) / 0.16)),
       rise = (floor - ground) / n2
     for (let i = 0; i < n2; i++)
-      k.box(mid, ground + (i + 0.5) * rise - 0.15, 0.16 + (0.28 * (n2 - i)) / 2, 2.1 + 0.22 * (n2 - i), rise + 0.3, 0.32 + 0.28 * (n2 - i), 'stone:#8b867b')
+      k.box(
+        mid,
+        ground + (i + 0.5) * rise - 0.15,
+        0.16 + (0.28 * (n2 - i)) / 2,
+        2.1 + 0.22 * (n2 - i),
+        rise + 0.3,
+        0.32 + 0.28 * (n2 - i),
+        'stone:#8b867b'
+      )
   })
   // Flank of yellow brick on the yard.
   const flank: Gap[] = [
-    { x: 14.6, y: 1.5, w: 1.15, h: 1.35, deep: 0.1, fit: panes({ cols: 3, bars: [0.25, 0.5, 0.75], frame: '#55606a' }) },
-    { x: 10.4, y: 1.5, w: 1.15, h: 1.35, deep: 0.1, fit: panes({ cols: 3, bars: [0.25, 0.5, 0.75], frame: '#55606a' }) },
-    { x: 6.2, y: 1.5, w: 1.15, h: 1.35, deep: 0.1, fit: panes({ cols: 3, bars: [0.25, 0.5, 0.75], frame: '#55606a' }) },
+    {
+      x: 14.6,
+      y: 1.5,
+      w: 1.15,
+      h: 1.35,
+      deep: 0.1,
+      fit: panes({ cols: 3, bars: [0.25, 0.5, 0.75], frame: '#55606a' }),
+    },
+    {
+      x: 10.4,
+      y: 1.5,
+      w: 1.15,
+      h: 1.35,
+      deep: 0.1,
+      fit: panes({ cols: 3, bars: [0.25, 0.5, 0.75], frame: '#55606a' }),
+    },
+    {
+      x: 6.2,
+      y: 1.5,
+      w: 1.15,
+      h: 1.35,
+      deep: 0.1,
+      fit: panes({ cols: 3, bars: [0.25, 0.5, 0.75], frame: '#55606a' }),
+    },
   ]
   wall(k, [-0.2, 17.4], [0, depth.hall], { foot, top: 4.05, coat: gault, gaps: flank }, (n) => {
     for (const o of flank) lintel(k, [o], 0.12)
@@ -300,7 +367,19 @@ export function paintLabourClub(k: Kit, site: Feature) {
         k,
         [bl, 0],
         [br, 0],
-        { foot, top: (n) => [[n, 4.35], [n - 0.9, 4.35], [n - 0.9, 4.62], [0.9, 4.62], [0.9, 4.35], [0, 4.35]], coat: dark, gaps: row },
+        {
+          foot,
+          top: (n) => [
+            [n, 4.35],
+            [n - 0.9, 4.35],
+            [n - 0.9, 4.62],
+            [0.9, 4.62],
+            [0.9, 4.35],
+            [0, 4.35],
+          ],
+          coat: dark,
+          gaps: row,
+        },
         (n) => {
           for (const [a, b] of [
             [0, 0.62],
@@ -359,15 +438,37 @@ export function paintLabourClub(k: Kit, site: Feature) {
         // Stone frame, brackets and pediment.
         const x = door.x,
           high = door.y + door.h
-        for (const s of [-1, 1]) block(k, [x + s * 0.66 - 0.12, x + s * 0.66 + 0.12], [door.y - 0.1, high], [0, 0.09], stone)
+        for (const s of [-1, 1])
+          block(k, [x + s * 0.66 - 0.12, x + s * 0.66 + 0.12], [door.y - 0.1, high], [0, 0.09], stone)
         block(k, [x - 0.8, x + 0.8], [high, high + 0.26], [0, 0.1], stone)
         block(k, [x - 0.98, x + 0.98], [high + 0.26, high + 0.36], [0, 0.26], stone)
-        strip(k, [[x + 0.98, high + 0.4], [x, high + 0.86], [x - 0.98, high + 0.4]], 0.05, 0, 0.26, pale)
-        for (const [p, q, r] of [[[x - 0.95, high + 0.36], [x + 0.95, high + 0.36], [x, high + 0.84]]] as Vec2[][])
+        strip(
+          k,
+          [
+            [x + 0.98, high + 0.4],
+            [x, high + 0.86],
+            [x - 0.98, high + 0.4],
+          ],
+          0.05,
+          0,
+          0.26,
+          pale
+        )
+        for (const [p, q, r] of [
+          [
+            [x - 0.95, high + 0.36],
+            [x + 0.95, high + 0.36],
+            [x, high + 0.84],
+          ],
+        ] as Vec2[][])
           k.tri([...p, 0.1], [...q, 0.1], [...r, 0.1], pale)
       })
-      plain([cr, south], [cr, 26.1], lights(3.6, 1.0, 1.7, [0.62, 1.05, 0.62]), [lights(3.6, 1.0, 1.7, [0.62, 1.05, 0.62])], () =>
-        banded(k, [1.1, 1.7], [0.5, 3.5], 0.06, brick)
+      plain(
+        [cr, south],
+        [cr, 26.1],
+        lights(3.6, 1.0, 1.7, [0.62, 1.05, 0.62]),
+        [lights(3.6, 1.0, 1.7, [0.62, 1.05, 0.62])],
+        () => banded(k, [1.1, 1.7], [0.5, 3.5], 0.06, brick)
       )
       const { front, out } = labourBay,
         centre = main + labourBay.x,
@@ -399,17 +500,67 @@ export function paintLabourClub(k: Kit, site: Feature) {
       deep: 0.1,
       fit: panes({ cols: -2, rails: [0.7], frame: white }),
     })
-    wall(k, [cr, 26.1], [19.4, 26.1], { foot, top: 3.05, coat: gault, gaps: [back(2.4), back(5.4)] }, (w) => cope(k, w, 3.05, 'stone:#7b7266', 0.3, 0.07))
-    wall(k, [19.4, 26.1], [19.4, 17.7], { foot, top: 3.05, coat: gault, gaps: [back(2.2)] }, (w) => cope(k, w, 3.05, 'stone:#7b7266', 0.3, 0.07))
-    wall(k, [19.4, 17.7], [-0.2, 17.4], { foot, top: 4.05, coat: gault, gaps: [back(3), back(7), back(11), back(16)] }, (w) =>
-      cope(k, w, 4.05, 'stone:#7b7266', 0.3, 0.07)
+    wall(k, [cr, 26.1], [19.4, 26.1], { foot, top: 3.05, coat: gault, gaps: [back(2.4), back(5.4)] }, (w) =>
+      cope(k, w, 3.05, 'stone:#7b7266', 0.3, 0.07)
+    )
+    wall(k, [19.4, 26.1], [19.4, 17.7], { foot, top: 3.05, coat: gault, gaps: [back(2.2)] }, (w) =>
+      cope(k, w, 3.05, 'stone:#7b7266', 0.3, 0.07)
+    )
+    wall(
+      k,
+      [19.4, 17.7],
+      [-0.2, 17.4],
+      { foot, top: 4.05, coat: gault, gaps: [back(3), back(7), back(11), back(16)] },
+      (w) => cope(k, w, 4.05, 'stone:#7b7266', 0.3, 0.07)
     )
     wall(k, [cr, 21], [19.4, 21], { foot: 2.8, top: 4, coat: gault })
     wall(k, [19.4, 21], [19.4, 17.7], { foot: 2.8, top: 4, coat: gault })
-    lid(k, [[0, depth.hall + 0.1], [bl, depth.hall + 0.1], [bl, 17.5], [-0.2, 17.4]], 3.98, felt)
-    lid(k, [[bl, 0.1], [br, 0.1], [br, 17.6], [bl, 17.5]], 4.18, felt)
-    lid(k, [[br, main + 0.1], [cr, main + 0.1], [cr, 21], [19.4, 21], [19.4, 17.7], [br, 17.6]], 3.96, felt)
-    lid(k, [[cr, 21], [cr, 26.1], [19.4, 26.1], [19.4, 21]], 2.98, felt)
+    lid(
+      k,
+      [
+        [0, depth.hall + 0.1],
+        [bl, depth.hall + 0.1],
+        [bl, 17.5],
+        [-0.2, 17.4],
+      ],
+      3.98,
+      felt
+    )
+    lid(
+      k,
+      [
+        [bl, 0.1],
+        [br, 0.1],
+        [br, 17.6],
+        [bl, 17.5],
+      ],
+      4.18,
+      felt
+    )
+    lid(
+      k,
+      [
+        [br, main + 0.1],
+        [cr, main + 0.1],
+        [cr, 21],
+        [19.4, 21],
+        [19.4, 17.7],
+        [br, 17.6],
+      ],
+      3.96,
+      felt
+    )
+    lid(
+      k,
+      [
+        [cr, 21],
+        [cr, 26.1],
+        [19.4, 26.1],
+        [19.4, 21],
+      ],
+      2.98,
+      felt
+    )
     // Three lanterns light the rooms behind the front.
     for (const [u, d, w, h] of [
       [9, 9, 2.2, 1.4],
