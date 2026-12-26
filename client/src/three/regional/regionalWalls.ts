@@ -64,8 +64,6 @@ import { lodgeSolids } from './mastersLodgePlan'
 // loaded with streetPlan.ts, so it must not import any drawing code.
 // A single building or a short street belongs in regionalWalls below.
 export const districtWalls: Record<string, Solid[]> = {
-  annsCourt: annsCourtSolids,
-  annsLibrary: annsLibrarySolids,
   castleEnd: castleEndSolids,
   emmanuel: [...emmanuelSolids, ...parkerCollegeSolids],
   jesusLane: jesusLaneSolids,
@@ -83,9 +81,10 @@ export const districtWalls: Record<string, Solid[]> = {
     ...librarySolids,
     ...ashbySolids,
   ],
-  westRoadHouses: westRoadHouseSolids,
-  westRoadMusic: westRoadMusicSolids,
 }
+// Ann's Court at Selwyn College and its library stand on piers and columns over open ground,
+// and so does the porch of West Road Concert Hall, which has cycle hoops, a board and a yew hedge.
+// The hostel among the Selwyn houses there has a store, an outside stair, a gate and a hedge.
 // The Cripps Building has hedges beside its cloister, the flats of Golding Road have
 // bins and the Quranic Centre a front wall. Little Trinity, the ADC Theatre and
 // Park Lodge have walled gardens.
@@ -119,6 +118,10 @@ export const districtWalls: Record<string, Solid[]> = {
 // The buildings of Ross Street have low walls, bays, rails and a brick store.
 export const regionalWalls = [
   ...Object.values(districtWalls).flat(),
+  ...annsCourtSolids,
+  ...annsLibrarySolids,
+  ...westRoadHouseSolids,
+  ...westRoadMusicSolids,
   ...crippsSolids,
   ...goldingSolids,
   ...hallSolids,
