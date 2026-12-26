@@ -34,7 +34,7 @@ import { sited } from './napierParts'
 // Estimates: everything towards the yard behind, the roof lights there and the paving under the arches.
 const gault = coat('gault:#c5b888'),
   buff = coat('gault:#cdc4ae'),
-  red = coat('brick:#a9654d')
+  red = coat('brick:#b47c63')
 const slates = newSlate
 // Cut stone without a grain.
 const stone = '#cbb48a',
@@ -42,7 +42,7 @@ const stone = '#cbb48a',
   white = '#f1f0eb',
   green = '#6f7c6e',
   black = '#1e2022',
-  chips = 'aggregate:#77707c',
+  chips = 'aggregate:#77727a',
   slabs = 'flags:#cbbfa8',
   tarmac = 'asphalt:#a9a69f'
 const lift = 0.05
@@ -86,7 +86,7 @@ const doorBays = [1, 4]
 /** Two strips of red bricks which hang from the red course beside each window. */
 function drops(k: Kit, x: number, top: number) {
   for (const s of [-1, 1])
-    for (let i = 0; i < 8; i++) k.box(x + s * 0.7, top - 0.037 - i * 0.075, 0.012, i % 2 ? 0.115 : 0.2, 0.07, 0.03, dim('#a5604a', i % 2 ? 1 : 0.88)) // prettier-ignore
+    for (let i = 0; i < 8; i++) k.box(x + s * 0.7, top - 0.037 - i * 0.075, 0.012, i % 2 ? 0.115 : 0.2, 0.07, 0.03, dim('#ad735b', i % 2 ? 1 : 0.88)) // prettier-ignore
 }
 
 function shopWindow(k: Kit) {
@@ -148,7 +148,7 @@ export function millRoadBlock(k: Kit) {
     const below = bays.slice(1).map((x, i): Opening => doorBays.includes(i + 1)
       ? { x, w: 0.98, low: floor(x), top: 2.47, kind: 'own', deep: 0.14 }
       : { x, w: 0.88, ...lower, kind: 'sash', deep: 0.12 }) // prettier-ignore
-    openWall(k, [0, 0], west[0], eaves, gault, [...sashes, ...below, { x: to / 2, w: to, low: -0.4, top: high + 0.3, kind: 'own', deep: 0.002 }], {
+    openWall(k, [0, 0], west[0], eaves, gault, [...sashes, ...below, { x: to / 2, w: to, low: -0.4, top: high + 0.3, kind: 'own', deep: 1e-4 }], {
       frame: white,
       sill: stone,
       more: (w) => {
@@ -185,7 +185,7 @@ export function millRoadBlock(k: Kit) {
       { x: doorX, w: 0.96, low: sill, top: 2.38, kind: 'own', deep: 0.1 },
       { x: doorX, w: 0.96, ...upper, kind: 'sash' },
       { x: windowX, w: 0.92, ...upper, kind: 'sash' },
-      { x: long * (1 - plan.corner.from / 9.35 / 2), w: (long * plan.corner.from) / 9.35, low: -0.4, top: high + 0.3, kind: 'own', deep: 0.002 },
+      { x: long * (1 - plan.corner.from / 9.35 / 2), w: (long * plan.corner.from) / 9.35, low: -0.4, top: high + 0.3, kind: 'own', deep: 1e-4 },
     ], {
       frame: white,
       sill: stone,
@@ -268,7 +268,7 @@ function link(k: Kit) {
 
 const boardAt = (k: Kit): [number, number, number, number] => {
   const [u, v] = plan.onGable(4.75, 0.28)
-  return [u, floorAt(k, plan.mill, u, v), -v, Math.atan2(9.35, 0.6)]
+  return [u, floorAt(k, plan.mill, u, v), -v, Math.atan2(-9.35, 0.6)]
 }
 /** Slate chips and slabs along the walls, the cabinet, the name board and the bollard. */
 function outside(k: Kit) {
@@ -280,12 +280,13 @@ function outside(k: Kit) {
   strip(9.3, 11.9, 1.25, chips, -0.012)
   // Tarmac from the walls to the footway, under the slate chips, and in the cut corner under the first floor.
   ground(k, [[2.4, -2.5], [17.95, -2.5], [17.95, 0.1], [2.4, 0.1]], tarmac, -0.03) // prettier-ignore
+  ground(k, [[-1.9, -1.9], [2.42, -2.5], [2.42, 0.05], [-1.3, 1.22]], tarmac, -0.03) // prettier-ignore
   ground(k, [plan.onGable(1.2, 1.35), plan.onGable(1.2, -0.3), plan.onGable(11.9, -0.3), plan.onGable(11.9, 3.05)], tarmac, -0.03) // prettier-ignore
   ground(k, [[-0.4, -0.4], [3.7, -0.4], [3.7, 0.3], [0.3, 1.5], [-0.5, 1.5]], tarmac, -0.011) // prettier-ignore
   const { v, out, w, d, high } = plan.cabinet
   const [u] = plan.onGable(v, out + d / 2),
     y = floorAt(k, plan.mill, u, v)
-  k.at(u, y, -v, Math.atan2(9.35, 0.6), () => {
+  k.at(u, y, -v, Math.atan2(-9.35, 0.6), () => {
     const dark = '#2f3a2f'
     k.box(0, high / 2 - 0.05, 0, w, high - 0.1, d, dark)
     for (const s of [-1, 1]) k.box(0, high - 0.02, s * d * 0.26, w + 0.05, 0.05, d * 0.58, dim(dark, 1.15), s * 0.3)
@@ -419,7 +420,7 @@ function northPart(k: Kit) {
     k.box((l + r) / 2, 3.46, 0.03, r - l + 0.06, 0.1, 0.12, green)
     k.box((side + r) / 2, 4.44, 0.026, r - side, 1.9, 0.07, green)
     // Stone beam over the carriage way.
-    k.box(open.x, high + 0.165, 0.012, to - from + 0.5, 0.33, 0.06, beam)
+    k.box(open.x, high + 0.15, 0.012, to - from + 0.5, 0.33, 0.06, beam)
     eavesOn(k, [0, 0], [w, 0], small.eaves - 0.2, 0.28, black, '#33363a')
     k.box(w / 2, small.eaves - 0.12, 0.03, w, 0.2, 0.06, '#2a2d30')
     downpipe(k, 1.55, -0.2, small.eaves - 0.15)
@@ -435,7 +436,7 @@ function northPart(k: Kit) {
       { x: 5.6, w: 0.95, low: 3.55, top: 5.42 },
       { x: 6.4, w: 1, low: 0.72, top: 2.27 },
     ], { frame: green, sill: green, more: () => {
-      k.box(x, high + 0.165, 0.012, to - from + 0.5, 0.33, 0.06, beam)
+      k.box(x, high + 0.15, 0.012, to - from + 0.5, 0.33, 0.06, beam)
       eavesOn(k, [0, 0], [w, 0], small.eaves - 0.2, 0.28, black, '#33363a')
     } }) // prettier-ignore
   })
@@ -463,7 +464,7 @@ function driveRoom(k: Kit) {
     opening,
     { x: 2.5, w: 1.4, low: 3.45, top: 4.9, lights: 2 },
   ], { frame: green, sill: green, more: (w) => {
-    k.box(opening.x - 0.01, high + 0.165, 0.012, opening.w - 0.02, 0.33, 0.06, beam)
+    k.box(opening.x - 0.01, high + 0.15, 0.012, opening.w - 0.02, 0.33, 0.06, beam)
     eavesOn(k, [0, 0], [w, 0], top - 0.2, 0.25, black, '#33363a')
   } }) // prettier-ignore
   const tops = under(planes, [from, deep], [from, front])
@@ -474,7 +475,7 @@ function driveRoom(k: Kit) {
       { ...opening, x: w - opening.x },
       { x: 2, w: 1.4, low: 3.45, top: 4.9, lights: 2 },
     ], { frame: green, sill: green, more: () => {
-      k.box(w - opening.x + 0.01, high + 0.165, 0.012, opening.w - 0.02, 0.33, 0.06, beam)
+      k.box(w - opening.x + 0.01, high + 0.15, 0.012, opening.w - 0.02, 0.33, 0.06, beam)
       eavesOn(k, [0, 0], [w, 0], top - 0.2, 0.25, black, '#33363a')
     } }) // prettier-ignore
   })
@@ -496,7 +497,7 @@ function forecourt(k: Kit) {
     ground(k, [[u0, v0], [u1, v0], [u1, v1], [u0, v1]], finish, y) // prettier-ignore
   const paving = 'pavers:#a5a7a6'
   // Tarmac between the chips and the footway, which draws nearer towards Mill Road.
-  const kerb: Vec2[] = [[south, -4.2], [6, -3.75], [12, -3.1], [18, -2.3], [25.2, -1.25]] // prettier-ignore
+  const kerb: Vec2[] = [[plan.drive.from + plan.drive.wall, -3.4], [south, -4.3], [6, -3.75], [12, -3.1], [18, -2.3], [25.2, -1.25]] // prettier-ignore
   for (let i = 1; i < kerb.length; i++) ground(k, [kerb[i - 1], kerb[i], [kerb[i][0], 0.1], [kerb[i - 1][0], 0.1]], tarmac, -0.03) // prettier-ignore
   // Chips under the windows, slabs before the doors, blocks through both ways.
   let at = south
