@@ -1,3 +1,4 @@
+import { ShapeUtils, Vector2 } from 'three'
 import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
@@ -5,15 +6,15 @@ import { length, yawOf } from '../streetPlan'
 import { walkHeight } from '../walkHeight'
 import { coat } from './homeFinish'
 import type { Port } from './honeyMewsPlan'
-import { reveal } from './castleEndTimber'
-import { both, plain, sheet, slope, type Hole, type P2, type V3, type Wall } from './laneStage'
+import { both, slope, type Hole, type P2, type V3, type Wall } from './laneStage'
 
 // Brick, roofs, windows and boxed oriels of Honey Hill Mews and its garages. Each building
 // is drawn from one mapped wall: x runs left to right along it as seen from outside, z
 // points out of it and y is metres above one level shared by the linked blocks.
-export const buff = coat('gault:#c39c68').tint,
-  soldier = coat('gault:#b48c5b').tint,
-  roofTile = coat('concrete:#6d5f58').tint,
+const facing = coat('brick:#b98e6a')
+export const buff = facing.tint,
+  soldier = coat('brick:#ab8160').tint,
+  roofTile = coat('concrete:#55483f').tint,
   crest = 'slate:#6b5e57',
   dark = '#34383d',
   board = '#4b5057',
@@ -54,13 +55,40 @@ export function mews(k: Kit, site: Feature, edge: number, sea: number, paint: (s
           turn = yawOf(a, b)
         k.at(a[0], 0, a[1], turn, () => {
           const line: P2[] = typeof top === 'number' ? [[0, top], [w, top]] : top
-          sheet(k, [[0, from], [w, from], ...line.slice().reverse()], 0, tint, holes)
-          for (const o of holes) if (o.deep !== 0) reveal(k, o, 0, o.deep ?? 0.11, lining)
+          const gain = tint === buff ? facing.gain : 1
+          brickwork(k, [[0, from], [w, from], ...line.slice().reverse()], tint, holes, gain)
+          for (const o of holes) if (o.deep !== 0) returns(k, o, o.deep ?? 0.11, lining, gain)
           paint?.(w, (x) => ground(a[0] + x * Math.cos(turn) + 0.2 * Math.sin(turn), a[1] - x * Math.sin(turn) + 0.2 * Math.cos(turn)))
         })
       },
     })
   )
+}
+
+/** Upright sheet with real openings. The pale brick is lighter than the scan and needs its gain. */
+function brickwork(k: Kit, outline: P2[], tint: string, holes: Hole[], gain: number) {
+  const ring = (points: P2[]) => points.map(([x, y]) => new Vector2(x, y))
+  const contour = ring(outline)
+  if (ShapeUtils.isClockWise(contour)) contour.reverse()
+  const cuts = holes.map(({ x, y, w, h }) => ring([[x - w / 2, y], [x - w / 2, y + h], [x + w / 2, y + h], [x + w / 2, y]]))
+  const all = [...contour, ...cuts.flat()]
+  for (const f of ShapeUtils.triangulateShape(contour, cuts)) {
+    const [a, b, c] = f.map((i): P2 => [all[i].x, all[i].y])
+    k.tri([...a, 0], [...b, 0], [...c, 0], tint, [a, b, c], [gain, gain, gain])
+  }
+}
+/** Sides, sill and head of an opening, with the courses running through. */
+function returns(k: Kit, { x, y, w, h }: Hole, deep: number, tint: string, gain: number) {
+  const [l, r, t] = [x - w / 2, x + w / 2, y + h],
+    light = [0.94 * gain, 0.94 * gain, 0.94 * gain] as [number, number, number]
+  const quad = (c: V3[], uv: P2[]) => {
+    k.tri(c[0], c[1], c[2], tint, [uv[0], uv[1], uv[2]], light)
+    k.tri(c[0], c[2], c[3], tint, [uv[0], uv[2], uv[3]], light)
+  }
+  quad([[l, y, -deep], [l, y, 0], [l, t, 0], [l, t, -deep]], [[0, y], [deep, y], [deep, t], [0, t]])
+  quad([[r, y, 0], [r, y, -deep], [r, t, -deep], [r, t, 0]], [[0, y], [deep, y], [deep, t], [0, t]])
+  quad([[l, y, 0], [l, y, -deep], [r, y, -deep], [r, y, 0]], [[0, l], [deep, l], [deep, r], [0, r]])
+  quad([[l, t, -deep], [l, t, 0], [r, t, 0], [r, t, -deep]], [[0, l], [deep, l], [deep, r], [0, r]])
 }
 
 // Roofs. A range is a convex outline whose walls carry eaves or gables. Where ranges meet,
@@ -245,9 +273,9 @@ export function pane(k: Kit, { x, y, w, h }: Hole, { lights = 2, rail = 0, net =
   }
   for (let i = 1; i < lights; i++) k.box(x + iw * (i / lights - 0.5), y + h / 2, z + 0.002, 0.075, h - 2 * edge, 0.07, dark)
   if (rail) k.box(x, y + h * rail, z + 0.004, iw, 0.07, 0.066, dark)
-  if (net === 1) for (const s of both) k.box(x + s * iw * 0.36, y + h / 2, z - 0.021, iw * 0.24, h - 0.1, 0.004, '#c9c5b8')
-  if (net === 2) k.box(x, y + h / 2, z - 0.021, iw - 0.02, h - 0.1, 0.004, '#bfc3c1')
-  if (net === 3) k.box(x - iw * 0.27, y + h / 2, z - 0.021, iw * 0.42, h - 0.1, 0.004, '#cfcabb')
+  if (net === 1) for (const s of both) k.box(x + s * iw * 0.36, y + h / 2, z - 0.021, iw * 0.24, h - 0.1, 0.004, '#aeaba0')
+  if (net === 2) k.box(x, y + h / 2, z - 0.021, iw - 0.02, h - 0.1, 0.004, '#9fa5a6')
+  if (net === 3) k.box(x - iw * 0.27, y + h / 2, z - 0.021, iw * 0.42, h - 0.1, 0.004, '#b5b0a2')
   if (sill) k.box(x, y - 0.018, z + 0.075, w + 0.05, 0.036, 0.15, dark)
 }
 /** Upright bricks over an opening or along a floor. */
@@ -259,8 +287,9 @@ export function course(k: Kit, x0: number, x1: number, y: number, h = 0.215, z =
       [x0, y + h, z],
     ],
     uv = c.map(([x, y]): P2 => [y, x])
-  k.tri(c[0], c[1], c[2], soldier, [uv[0], uv[1], uv[2]])
-  k.tri(c[0], c[2], c[3], soldier, [uv[0], uv[2], uv[3]])
+  const g = 1.25
+  k.tri(c[0], c[1], c[2], soldier, [uv[0], uv[1], uv[2]], [g, g, g])
+  k.tri(c[0], c[2], c[3], soldier, [uv[0], uv[2], uv[3]], [g, g, g])
 }
 /**
  * Boxed oriel in front of the wall. `glass` lists the lights from the bottom up, by foot and
@@ -307,9 +336,8 @@ export const portHole = ({ from, to, ceiling }: Port, level: number, foot: numbe
 export function portRoom(k: Kit, { from, to, deep, ceiling }: Port, foot: number, floor: (x: number, z: number) => number) {
   const top = floor((from + to) / 2, 0.2) + ceiling,
     mid = (from + to) / 2,
-    red = coat('gault:#a5835e').tint
-  const face = (a: P2, b: P2) =>
-    k.at(a[0], 0, a[1], yawOf(a, b), () => plain(k, 0, length(a, b), foot, top, 0, red))
+    face = (a: P2, b: P2) =>
+      k.at(a[0], 0, a[1], yawOf(a, b), () => brickwork(k, [[0, foot], [length(a, b), foot], [length(a, b), top], [0, top]], buff, [], 1.05))
   face([from, 0], [from, -deep])
   face([from, -deep], [to, -deep])
   face([to, -deep], [to, 0])
@@ -325,5 +353,5 @@ export function portRoom(k: Kit, { from, to, deep, ceiling }: Port, foot: number
   k.tri(a, b, c, 'plaster:#a8a398')
   k.tri(a, c, d, 'plaster:#a8a398')
 }
-export { both, plain, sheet, slope }
+export { both, slope }
 export type { Hole, P2, V3 }

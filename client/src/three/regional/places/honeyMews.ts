@@ -32,9 +32,9 @@ import {
 //   https://www.geograph.org.uk/photo/4949668 (14 May 2016), gravel, flags and wisteria
 // The walls along Honey Hill, the gardens behind them, the wall between the mews and these
 // gardens, and the plants were not seen from the street and are illustrative.
-const buff = coat('gault:#b98f62').tint,
+const buff = coat('brick:#c79a74').tint,
   yellow = coat('gault:#b7a175').tint,
-  stone = 'stone:#a9a294',
+  stone = 'stone:#c6beae',
   black = 'metal:#1f2224',
   blocks = 'herringbone:#d9d2c6',
   gravel = 'aggregate:#cfc5b0',
@@ -98,12 +98,12 @@ function mews(k: Kit) {
       [-303.3, -779],
       [-299.4, -784.3],
       [-295.5, -789.7],
-      [-305.5, -796.8],
-      [-309.5, -799.6],
-      [-313, -802.3],
-      [-315.3, -804],
-      [-318.4, -806],
-      [-321.3, -808],
+      [-305.2, -797.2],
+      [-309.2, -800],
+      [-312.7, -802.7],
+      [-315, -804.4],
+      [-318.1, -806.4],
+      [-321, -808.4],
       [-327.9, -812.7],
       [-337.4, -820.2],
       [-341, -813.4],
@@ -112,7 +112,7 @@ function mews(k: Kit) {
     blocks
   )
   // Apron along the garages, a hand of concrete behind a dark edge
-  pave(k, [[-321.2, -808], [-318.4, -806], [-315.3, -804], [-313, -802.3], [-309.5, -799.6], [-305.5, -796.8], [-306, -796.1], [-310, -798.9], [-313.5, -801.6], [-315.8, -803.3], [-318.9, -805.3], [-321.7, -807.3]], 0.002, 'plaster:#a39d90')
+  pave(k, [[-320.9, -808.4], [-318.1, -806.4], [-315, -804.4], [-312.7, -802.7], [-309.2, -800], [-305.2, -797.2], [-306, -796.1], [-310, -798.9], [-313.5, -801.6], [-315.8, -803.3], [-318.9, -805.3], [-321.7, -807.3]], 0.002, 'plaster:#a39d90')
   // Channel along the flats
   const channel: Vec2[] = [
     [-334.9, -809.3],
@@ -164,7 +164,7 @@ function terrace(k: Kit) {
     terrain(k, () => {
       for (let i = 0; i < 5; i++) {
         const [x, z] = lane(u, -14.4 - i * 0.4)
-        k.box(x, 0.012, z, w, 0.03, 0.05, '#7b766b', Math.atan2(-0.6008, 0.7994))
+        k.box(x, 0.012, z, w, 0.03, 0.05, '#7b766b', 0, Math.atan2(-0.6008, 0.7994))
       }
     })
     for (const s of [-1, 1]) {
@@ -197,9 +197,8 @@ function* planting(k: Kit) {
     }
   yield
   for (const [u, size, tint] of [
-    [-11.9, 0.7, '#8f86ad'],
-    [-10.8, 0.85, '#7f9a5a'],
-    [-9.6, 0.7, '#9a90b8'],
+    [-9.4, 0.9, '#6f8a45'],
+    [-8.7, 1, '#7f9a5a'],
     [10.6, 0.6, '#6f8a45'],
     [16.2, 0.6, '#8b9b4a'],
   ] as const)
@@ -225,7 +224,7 @@ function* street(k: Kit) {
         n = Math.max(1, Math.round(d / 0.9))
       for (let i = 0; i < n; i++) {
         const t = (i + 0.5) / n
-        k.box(a[0] + (b[0] - a[0]) * t, 0.02, a[1] + (b[1] - a[1]) * t, d / n - 0.012, 0.12, 0.13, 'portland:#a9a59a', yawOf(a, b))
+        k.box(a[0] + (b[0] - a[0]) * t, 0.02, a[1] + (b[1] - a[1]) * t, d / n - 0.012, 0.12, 0.13, 'portland:#a9a59a', 0, yawOf(a, b))
       }
     }
     const [a, b, c, d] = [pound(-1.9, 2.1), pound(4.2, 2.1), pound(4.4, 4.6), pound(-0.6, 4.6)]

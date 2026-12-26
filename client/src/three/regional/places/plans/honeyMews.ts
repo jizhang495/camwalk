@@ -60,12 +60,12 @@ export const rail: Vec2[] = [pound(7.2, 0.08), pound(7.2, 0.64)]
 
 type Wall = NonNullable<PlacePlan['walls']>[number]
 const plan: PlacePlan = {
-  bounds: [-346, -824, -277, -757],
+  bounds: [-350, -821, -263, -763],
   ways: ['w146196550', 'w146623243', 'w146623247'],
   unraised: ['w146196550'],
   trees: [
     [...pound(2.1, 3.5), 8.5, 5, 'Tilia'],
-    [...lane(8.2, -16.9), 3.4, 2.6, 'Acer'],
+    [...lane(8.2, -15.5), 3.4, 2.6, 'Acer'],
     [-292.6, -785.4, 6.6, 4.6],
     [-287.6, -780.2, 7.4, 5.2],
   ],

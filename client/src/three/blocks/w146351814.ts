@@ -154,9 +154,12 @@ const model: BuildingDetail = {
       s.wall({ a: [4.65, -8.15], b: p[4], from: 6.4, top: crestOf([side], [4.65, -8.15], p[4]) })
       roofs(k, all)
       ridges(k, all, [
-        [[0.6, -4.05], [12.95, -4.05]],
-        [[0.6, -4.05], [p[7][0], p[7][1]]],
-        [[4.25, -12], [2.75, -4.3]],
+        [[2.8, -4.05], [12.95, -4.05]],
+        [[4.26, -12.15], [2.8, -4.05]],
+        // The canted corner has its own small slope between two hips
+        [[2.8, -4.05], [1.36, -2.85]],
+        [[1.36, -2.85], p[7]],
+        [[1.36, -2.85], p[6]],
       ])
       for (const [x, z] of [
         [3.6, -5.2],

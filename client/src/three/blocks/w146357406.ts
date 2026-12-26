@@ -9,7 +9,7 @@ import type { BuildingDetail } from './types'
 //
 // The frame runs along the south-west side, with z away from the court.
 const brick = coat('gault:#b69e76').tint,
-  tile = coat('plain:#6b5648').tint,
+  tile = coat('plain:#574539').tint,
   white = '#efece3',
   iron = '#33373a',
   door = '#3d4f4a'
@@ -107,8 +107,8 @@ const model: BuildingDetail = {
       ridges(k, all, [
         [[0, -4.45], [17.05, -4.6]],
         [[0.75, -22.6], [0.8, -15.8]],
-        [[1.6, -15.7], [1.7, -9]],
-        [[14.15, -24.5], [14.65, -9]],
+        [[1.6, -15.6], [1.7, -9.4]],
+        [[14.15, -24.5], [14.64, -9.5]],
       ], 'slate:#6a5549')
       for (const x of [3.2, 13.4]) {
         const t = 7.15

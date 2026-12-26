@@ -6,7 +6,7 @@ const model: BuildingDetail = {
   id: 'w146623234',
   name: 'End garage, Honey Hill Mews',
   partOf: 'w146351814',
-  view: [-312.4, -792.6, -307.6, -798.2, 1.9],
+  view: [-304.4, -792.4, -307.4, -798.2, 1.9],
   wall: 'stock:#d9c79b',
   eaves: 2.7,
   roofRise: 0,
