@@ -9,7 +9,7 @@ import { hallOrigin, hallPlan, hallTurn, terraceLevel } from './sidgwickHallsPla
 // drawn in the frame of sidgwickHallsPlan.ts, X east and Z south, with heights
 // above the terrace. Sources and estimates stand with the two models.
 export const finish = {
-  brick: 'stock:#aba39f',
+  brick: 'stock:#b1adac',
   concrete: 'plaster:#dccfbe',
   rough: 'asphalt:#d3d0c6',
   roof: 'metal:#b3b8b8',

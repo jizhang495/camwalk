@@ -129,6 +129,8 @@ export const porch = { from: 21.5, to: 24.9, out: 1.15, high: 2.55 }
 /** Shrubs along the foot of the wall: start, end, width and height. */
 export const bushes: [from: number, to: number, out: number, high: number][] = [
   [0.6, 8.6, 1.5, 2.2],
+  // Beside the glazed porch, 13 August 2024.
+  [25.4, 27.6, 1.1, 2.5],
   [36.6, 41.6, 1.2, 1.7],
 ]
 
