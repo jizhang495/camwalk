@@ -28,7 +28,7 @@ const brick = 'stock:#d8d3c5'
 const model: BuildingDetail = {
   id: 'w1288738588',
   name: '13 St John’s Street',
-  view: [44.9, -465.6, 52.4, -460.7, 5],
+  view: [48.9, -467.2, 52.4, -460.7, 5],
   wall: brick,
   roof: 'slate:#8f959b',
   eaves: 11.7,

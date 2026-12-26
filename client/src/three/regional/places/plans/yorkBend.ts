@@ -20,12 +20,13 @@ export const axis: Vec2[] = [
   [1548.1, -335.7],
   [1539.1, -349.3],
 ]
-/** Cars at the kerb before the houses. How many stand there and their colours are made up. */
+/** Cars at the kerb before the houses. How many stand there and their colours are made up.
+ * The gates of the last pair are left free. */
 const kerbside = (
   [
     [44.6, 4],
-    [50.2, 0],
-    [55.8, 5],
+    [54, 0],
+    [59.6, 5],
   ] as Vec2[]
 ).map(([s, paint]) => parked(offset(axis, s, 1.9), offset(axis, s + 1, 1.9), paint, 1 - (paint % 3) * 0.058))
 
