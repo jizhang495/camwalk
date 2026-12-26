@@ -123,7 +123,7 @@ export const landing: Vec2[] = [
 ]
 
 export default {
-  bounds: [1841, 270, 1895, 320],
+  bounds: [1835, 259, 1895, 320],
   ways: [
     'w860620811',
     'w860620812',

@@ -358,7 +358,7 @@
   {"id":"w133271223","name":"Christadelphian Hall","pos":[2382.6,254.2],"view":[2389.4,249.2],"pitch":0.0615,"aliases":[],"connected":true},
   {"id":"w133496579","name":"2 to 16 Cavendish Place","pos":[1892.6,360.8],"view":[1881.2,361.6],"pitch":0.1834,"aliases":[],"connected":true},
   {"id":"w133496585","name":"1 to 17 Cavendish Place","pos":[1899.5,341.2],"view":[1903.2,332.6],"pitch":0.2629,"aliases":[],"connected":true},
-  {"id":"w133496590","name":"19 to 33 Cavendish Place","pos":[1895.6,351],"view":[1905.4,350],"pitch":0.1925,"aliases":[],"connected":true},
+  {"id":"w133496590","name":"19 to 33 Cavendish Place","pos":[1894.4,346],"view":[1905.4,349.8],"pitch":0.1802,"aliases":[],"connected":true},
   {"id":"w133497714","name":"1A Wetenhall Road","pos":[1855,410.6],"view":[1853.6,402.7],"pitch":0.0274,"aliases":[],"connected":true},
   {"id":"w133504441","name":"73 Sedgwick Street","pos":[1912.2,485.2],"view":[1903.2,482.6],"pitch":0.14,"aliases":[],"connected":true},
   {"id":"w133619937","name":"Waters Almshouses","pos":[2405,590.5],"view":[2411.8,575.3],"pitch":0.0552,"aliases":["Waters Almhouses"],"connected":true},
