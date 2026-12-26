@@ -10,6 +10,7 @@ import { gables } from './perneGables'
 import { terrace } from './perneTerrace'
 import { villas } from './perneVillas'
 import { sidgwickRailings } from './sidgwickRailings'
+import { smallOutbuildings } from './smallOutbuildings'
 
 /** Outline ID and the complete building, with its garden in the district. */
 export type Scenery = { id: string; paint: (k: Kit, building: Feature) => void }
@@ -30,5 +31,6 @@ export const scenery = new Map(
     villas,
     ...gardenStores,
     ...libraryDrive,
+    ...smallOutbuildings,
   ].map((s) => [s.id, s.paint])
 )

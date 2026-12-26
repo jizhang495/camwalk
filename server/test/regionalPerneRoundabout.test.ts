@@ -30,6 +30,7 @@ import { terrace } from '../../client/src/three/regional/perneTerrace'
 import { villas } from '../../client/src/three/regional/perneVillas'
 import { gardenStores } from '../../client/src/three/regional/gardenStores'
 import { libraryDrive } from '../../client/src/three/regional/libraryDrive'
+import { smallOutbuildings } from '../../client/src/three/regional/smallOutbuildings'
 import { scenery, type Scenery } from '../../client/src/three/regional/scenery'
 
 const site = (id: string) => region.buildings.find((b) => b.id === id)!
@@ -281,8 +282,14 @@ test('The scenery stands beyond the walk and has no pin on the map', () => {
   // Adkins Corner has a test of its own. So does the scenery inside the walk:
   // the marquee and the shrubs behind Jesus Lane, the private buildings on the library drive
   // the two garden buildings beside the Sidgwick Site, the railings at its south gate and
-  // a glasshouse of St John's College.
-  const inner = ['w1410122090', 'w1410122091', 'w135449871', 'w158932429', ...[...libraryDrive, ...gardenStores].map((b) => b.id)]
+  // a glasshouse of St John's College and the small outbuildings in yards and lanes.
+  const inner = [
+    'w1410122090',
+    'w1410122091',
+    'w135449871',
+    'w158932429',
+    ...[...libraryDrive, ...gardenStores, ...smallOutbuildings].map((b) => b.id),
+  ]
   const rest = [...scenery.keys()].filter((id) => id !== 'r10326739' && !inner.includes(id))
   assert.deepEqual(rest.sort(), models.map(([model]) => model.id).sort())
   for (const id of scenery.keys()) {
