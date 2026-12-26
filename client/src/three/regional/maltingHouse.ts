@@ -826,11 +826,11 @@ function kiln(k: Kit, site: Feature) {
   })
 }
 const patch = (x: number, y: number, w: number, h: number): Point[] => [
-  [x - w / 2, y - h / 2, 0.006],
-  [x + w / 2 - 0.2, y - h / 2, 0.006],
-  [x + w / 2, y + h / 3, 0.006],
-  [x + w / 5, y + h / 2, 0.006],
-  [x - w / 2 + 0.15, y + h / 3, 0.006],
+  [x - w / 2, y - h / 2, 0.012],
+  [x + w / 2 - 0.2, y - h / 2, 0.012],
+  [x + w / 2, y + h / 3, 0.012],
+  [x + w / 5, y + h / 2, 0.012],
+  [x - w / 2 + 0.15, y + h / 3, 0.012],
 ]
 
 function boundary(k: Kit, site: Feature) {
@@ -953,7 +953,7 @@ export function oastHouse(k: Kit, site: Feature) {
       [12.6, 2.5, 3.6],
       [17.4, 2.72, 2.6],
     ])
-      k.box(at(d), y, -0.024, long, 0.16, 0.055, 'stock:#ab8674')
+      k.box(at(d), y, -0.015, long, 0.16, 0.055, 'stock:#ab8674')
     k.box(0, low + 0.0, 0.1, w, 0.05, 0.2, '#6d5a49')
     k.box(0, low + 0.03, 0.26, w, 0.11, 0.12, iron)
     for (let i = 0; i < 8; i++) k.box(at(1.3 + i * 2.45), low - 0.05, 0.13, 0.03, 0.05, 0.26, iron)
@@ -979,9 +979,14 @@ export function oastHouse(k: Kit, site: Feature) {
     }
     joinery(k, door, { cols: 4, rows: 4, posts: 1, frame: 0.1 })
     k.box(0, high, 0.24, w, 0.1, 0.12, iron)
+    k.box(0, high + 0.03, 0.1, w, 0.07, 0.2, '#6d5a49')
   })
   // The short return at the west corner stands farther in, so its wall reaches higher.
-  elevation(k, site, p[0], p[1], (w, base) => masonry(k, w, base, high + 0.78, gault))
+  elevation(k, site, p[0], p[1], (w, base) => {
+    masonry(k, w, base, high + 0.78, gault)
+    k.box(0, high + 0.71, 0.1, w, 0.07, 0.2, '#6d5a49')
+    k.box(0, high + 0.68, 0.24, w, 0.1, 0.12, iron)
+  })
   elevation(k, site, p[1], p[2], (w, base) => masonry(k, w, base, high, gault))
   // One even roof between the two taller neighbours. The ridge runs along the middle.
   const [ne, nw] = [p[4], p[5]],

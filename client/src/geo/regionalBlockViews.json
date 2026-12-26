@@ -452,6 +452,8 @@
   {"id":"w141329836","name":"Botanic House, 100 Hills Road","pos":[938.2,980.9],"view":[937.7,1024.7],"pitch":0.1877,"aliases":["Botanic House"],"connected":true},
   {"id":"w141329839","name":"Garden Café","pos":[724.5,1118.4],"view":[731,1110],"pitch":0.0113,"aliases":["Garden Café, Gilmour Suite"],"connected":true,"partOf":"w138142296"},
   {"id":"w1416318379","name":"20 Station Road","pos":[1090.6,1025.4],"view":[1092.4,1044.4],"pitch":0.3198,"aliases":["Fora"],"connected":true},
+  {"id":"w143469259","name":"The Old Oast House","pos":[-311.5,509.2],"view":[-301,509.7],"pitch":0.1061,"aliases":["Old Oast House","Oast House"],"connected":true},
+  {"id":"w143469265","name":"The Malting House","pos":[-256.5,503],"view":[-267.6,509.7],"pitch":0.2215,"aliases":["Malting House","Malting House Darwin College","The Malting House (Darwin College)"],"connected":true},
   {"id":"w14473333","name":"Mott Building","pos":[-1709.1,-533.6],"view":[-1734.4,-527.5],"pitch":0.1645,"aliases":[],"connected":true},
   {"id":"w145162481","name":"32 to 41 Orchard Street","pos":[661.7,-217.4],"view":[663.7,-210.2],"pitch":0.1748,"aliases":[],"connected":true},
   {"id":"w145162482","name":"13 to 23 Earl Street","pos":[656.6,-164.5],"view":[658.1,-153.3],"pitch":0.2025,"aliases":[],"connected":true},

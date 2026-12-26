@@ -44,5 +44,5 @@ export const maltingEdges: Solid[] = [
   ...gableKerbs.flatMap(([l, r], i) =>
     solidLine('malting-kerb-' + i, [onGable(l, gableKerbOut), onGable(r, gableKerbOut)], 0.24, 0.3)
   ),
-  ...gableShrubs.map((x, i) => solidPost('malting-shrub-' + i, onGable(x, 0.52), 0.8, 1.2)),
+  ...gableShrubs.map((x, i) => solidPost('malting-shrub-' + i, onGable(x, 0.52), 1, 1.2)),
 ]

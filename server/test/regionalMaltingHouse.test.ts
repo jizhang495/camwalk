@@ -5,7 +5,13 @@ import { region } from '../../client/src/geo/region'
 import house from '../../client/src/three/blocks/w143469265'
 import oast from '../../client/src/three/blocks/w143469259'
 import { Kit } from '../../client/src/three/kit'
-import { gardenWall, onGable } from '../../client/src/three/regional/maltingPlan'
+import {
+  gableKerbOut,
+  gardenWall,
+  onGable,
+  porchColumnOut,
+  porchColumns,
+} from '../../client/src/three/regional/maltingPlan'
 import { besideWall, streetClear } from '../../client/src/three/streetPlan'
 
 test('The Malting House and the Old Oast House are finite and inside the budget', () => {
@@ -55,5 +61,8 @@ test('The garden wall is closed, the pavement beside it is open and the porch ca
   }
   // Between the two columns, up to the door.
   for (const out of [0.6, 1, 1.5, 2.2]) assert.ok(streetClear(...onGable(0.23, out), 0.35), 'porch at ' + out)
+  // Nobody walks through a column, a kerb or the shrubs behind it.
+  for (const x of porchColumns) assert.ok(!streetClear(...onGable(x, porchColumnOut), 0.33))
+  for (const x of [-4, -3.35, -2, 2.6, 3.75]) assert.ok(!streetClear(...onGable(x, gableKerbOut), 0.33))
   for (const { view } of [house, oast]) assert.ok(streetClear(view[0], view[1], 0.35))
 })
