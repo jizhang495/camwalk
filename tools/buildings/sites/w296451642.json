@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Jesus Green Lido",
+      "address": "Jesus Green, south bank of the Cam, Cambridge",
+      "source": "https://www.cambridge.gov.uk/media/kechacgr/cambridge-matters-spring-2026.pdf#page=3",
+      "windows": "The long east changing range runs parallel to the towpath. The photograph on page 3 of Cambridge Matters, spring 2026, shows pale condensed lettering above blue water and green banks, upright boards, a horizontal rail and an unpainted dark lower section. The council's 30 December 2025 account describes swimmers on the river side. The opposite range at the entrance in Geograph 5916998, 28 August 2018, shows dark boarding, contrasting edge trim and a shallow roof falling towards the pool. The Friends' directions put public access on the riverside path opposite Chesterton Road. https://www.cambridge.gov.uk/news/2025/12/30/new-mural-at-jesus-green-lido-celebrates-cambridges-connection-to-water https://www.geograph.org.uk/photo/5916998 https://jesusgreenlido.org/visit-the-lido/"
+    }
+  ],
+  "issues": [
+    "Exact lettering position and the extent of the 2025 mural across the two ranges are uncertain. The model uses original silhouettes and coloured bands. The 2.46 to 3.06 m roof profile follows the west changing rooms w296451644. The 9 m survey return is inconsistent with the low range under trees.",
+    "The two boarded doors, screened openings, bay count and rainwater fittings are estimates. The public view stays on the towpath beside the existing office. The mapped customer path w974795986 runs through the solid footprint near 397.6, -1013.1 in game coordinates."
+  ]
+}
