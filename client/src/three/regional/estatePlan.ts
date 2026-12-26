@@ -14,6 +14,7 @@ import { thirdCourtOpen } from './johnsThirdPlan'
 import { jesusFloor, jesusOpen } from './jesusPassagePlan'
 import { schoolCourt, schoolCourtGround } from './catharinePlan'
 import { cromarty, cromartyGround } from './rossPlan'
+import { briggsStreet, briggsStreetGround, briggsWest, briggsWestGround } from './thodayCourtsPlan'
 import { midwinterGround, midwinterId } from './kimberleyCorners'
 import { memorialPassages } from './memorialPlan'
 import { newCourtOpen } from './newCourtPlan'
@@ -276,6 +277,8 @@ for (const site of region.buildings)
   else if (gwydirOpen.has(site.id)) flats.set(site, gwydirOpen.get(site.id)!)
   else if (site.id === schoolCourt.id && schoolCourtGround) flats.set(site, schoolCourtGround)
   else if (site.id === cromarty.id && cromartyGround) flats.set(site, cromartyGround)
+  else if (site.id === briggsWest.id && briggsWestGround) flats.set(site, briggsWestGround)
+  else if (site.id === briggsStreet.id && briggsStreetGround) flats.set(site, briggsStreetGround)
   else if (economicsOpen.has(site)) flats.set(site, economicsOpen.get(site)!)
   else if (quaysideOpen.has(site)) flats.set(site, quaysideOpen.get(site)!)
   else if (bridgeLaneOpen.has(site)) flats.set(site, bridgeLaneOpen.get(site)!)

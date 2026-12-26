@@ -1,5 +1,6 @@
 import { catharineSolids } from './catharinePlan'
 import { rossSolids } from './rossPlan'
+import { thodayCourtSolids } from './thodayCourtsPlan'
 import { annsCourtSolids } from './annsCourtPlan'
 import { annsLibrarySolids } from './annsLibraryPlan'
 import { ashbySolids } from './ashbyPlan'
@@ -121,6 +122,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // and the Mound of Newnham College a stone seat.
 // The buildings of Ross Street have low walls, bays, rails and a brick store.
 // Christ Church on Newmarket Road has flint walls, railings and tombs round it.
+// School Court and Bill Briggs Court have bays, a porch and stores outside their outlines.
 export const regionalWalls = [
   ...Object.values(districtWalls).flat(),
   ...annsCourtSolids,
@@ -168,4 +170,5 @@ export const regionalWalls = [
   ...eastHouseSolids,
   ...rossSolids,
   ...christChurchSolids,
+  ...thodayCourtSolids,
 ]

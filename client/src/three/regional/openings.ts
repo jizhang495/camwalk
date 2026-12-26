@@ -49,6 +49,7 @@ import { westRoadRings } from './westRoadHousesPlan'
 import { corner as newSquareCorner, cornerRing } from './newSquarePlan'
 import { graftonCeilings, graftonId, graftonRing } from './graftonPlan'
 import { thodayRings } from './thodayCornersPlan'
+import { thodayCourtRings } from './thodayCourtsPlan'
 import { bowRing, cornerId } from './johnsBow'
 import { rossRings } from './rossPlan'
 import { castlebrae, castlebraeCeilings, castlebraeRing } from './castlebraePlan'
@@ -184,6 +185,8 @@ if (methodist.length === 10) openRings.set('w166383909', methodistRing(methodist
 if (graftonRing.length) openRings.set(graftonId, graftonRing)
 // The Empress, 191 Mill Road and the flats behind it stand partly beside their outlines on Thoday Street.
 for (const [id, ring] of thodayRings) openRings.set(id, ring)
+// School Court leaves a garden and two recesses open, and the north range of Bill Briggs Court a yard.
+for (const [id, ring] of thodayCourtRings) openRings.set(id, ring)
 // The rounded corner of Bridge Street and St John's Street, with its stall risers.
 const rounded = bowRing()
 if (rounded) openRings.set(cornerId, rounded)
