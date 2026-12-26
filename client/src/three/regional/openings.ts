@@ -25,6 +25,7 @@ import { belvoirRings } from './belvoirBoatsPlan'
 import { defrevilleRings } from './defrevillePlan'
 import { hostel, hostelWidth, house, houseWidth, railedRing } from './parkerCollegePlan'
 import { sevenARing } from './parkerPlan'
+import { norfolkRings } from './norfolkCornersPlan'
 import { davyRings } from './davyPlan'
 import { storeyRings } from './storeyPlan'
 import { corrieRings } from './corriePlan'
@@ -107,6 +108,8 @@ openRings.set('w166369116', hamiltonsRing)
 // The Tram Shed leaves room for the gates beside it, and Garden Court fills a notch of the map.
 openRings.set(shedId, shedRing)
 openRings.set(gardenId, gardenRing)
+// The corners of Norfolk Street stand behind their mapped fronts, and Beaconsfield House before its own.
+for (const [id, walls] of norfolkRings) openRings.set(id, walls)
 // The flats on Davy Road are shallower than their outlines and stand apart from their stores.
 for (const [id, walls] of davyRings) openRings.set(id, walls)
 // The corner door of 25 Northampton Street cuts its outline, and the shop windows of 21 to 24 bow out.

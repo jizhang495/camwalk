@@ -53,6 +53,7 @@ import { castleStreetEdges } from './regional/castleStreetPlan'
 import { gwydirEdges } from './regional/gwydirPlan'
 import { richmondEdges } from './regional/richmondYards'
 import { cornerEdges } from './regional/sturtonCornersPlan'
+import { norfolkCornerEdges } from './regional/norfolkCornersPlan'
 import { thodayCornerEdges } from './regional/thodayCornersPlan'
 import { sturtonEdges } from './regional/sturtonHallsPlan'
 import { city, type Feature, type Vec2 } from '../geo'
@@ -325,6 +326,7 @@ const newerWalls = [
   ...gwydirEdges,
   ...castleStreetEdges,
   ...cornerEdges,
+  ...norfolkCornerEdges,
   ...thodayCornerEdges,
   ...gardenHostelEdges,
   ...mitchamsEdges,

@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Beaconsfield House",
+      "address": "1-12 Milford Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/5309890",
+      "windows": "Geograph shows the south-west corner behind scaffolding on 13 March 2017, when the roof was laid anew: buff brick over red courses, narrow windows to the west and a recess to the south."
+    }
+  ],
+  "issues": [
+    "The building stands 1.9 m nearer Milford Street than mapped, by the 2019 height survey. The number and size of windows, the balconies, the doors, the slates and the north side are estimates."
+  ]
+}
