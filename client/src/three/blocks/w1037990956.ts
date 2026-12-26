@@ -51,29 +51,39 @@ const words = [
 function drum(k: Kit) {
   const r = 0.86,
     h = 1.24,
-    span = 3.4,
+    // Wide enough to end inside both walls.
+    span = 4.1,
     y = 3.78
   const { map, onBeforeRender } = paintedSheet(
-    1536,
+    1852,
     656,
     (ctx) => {
       ctx.fillStyle = '#17352f'
-      ctx.fillRect(0, 0, 1536, 656)
+      ctx.fillRect(0, 0, 1852, 656)
       ctx.fillStyle = gilt
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
       words.forEach((line, i) => {
         ctx.font = '700 ' + (i === 5 ? 82 : 66) + 'px Georgia,serif'
-        ctx.fillText(line, 768, 78 + i * 100, 1450)
+        ctx.fillText(line, 926, 78 + i * 100, 1450)
       })
     },
     { anisotropy: 12 }
   )
   const material = new T.MeshStandardMaterial({ map, roughness: 0.45 })
   material.onBeforeRender = onBeforeRender
-  const mesh = new T.Mesh(new T.CylinderGeometry(r, r, h, 20, 1, true, -span / 2, span), material)
-  mesh.position.y = y
-  k.mountSign(mesh)
+  // A sign is left out from behind its own front. Two halves keep the lines
+  // in view along Milton's Walk, over a plain drum that is always there.
+  k.cyl(0, y, 0, r - 0.012, r - 0.012, h, green, 24)
+  for (const s of sides) {
+    const half = new T.CylinderGeometry(r, r, h, 12, 1, true, -span / 4, span / 2),
+      uv = half.getAttribute('uv')
+    for (let i = 0; i < uv.count; i++) uv.setX(i, (uv.getX(i) + (s > 0 ? 1 : 0)) / 2)
+    const mesh = new T.Mesh(half, material)
+    mesh.rotation.y = (s * span) / 4
+    mesh.position.y = y
+    k.mountSign(mesh)
+  }
   for (const s of sides) {
     k.cyl(0, y + s * (h / 2 + 0.03), 0, r + 0.03, r + 0.03, 0.07, green, 20)
     k.cyl(0, y + s * (h / 2 - 0.02), 0, r + 0.02, r + 0.02, 0.03, green, 20)
@@ -232,7 +242,7 @@ function front(k: Kit, f: Face) {
   hung(k, upper[2], 5, 2)
   // Left front, from the cut corner to its pilaster.
   // The board turns the corner over the door.
-  board(k, l - 0.12, l + cut, '& BEERS|BY THE BOTTLE')
+  board(k, l - 0.12, l + cut - 0.05, '& BEERS|BY THE BOTTLE')
   board(k, l + cut + 0.24, -1.52, 'CHAMPION OF THE THAMES')
   k.at(0, 0, 0, 0, () => {
     pilaster(k, l + cut + 0.08, grade(l + cut + 0.1))
@@ -270,7 +280,7 @@ function front(k: Kit, f: Face) {
     k.box(s * 1.07, 1.62, 0.02, 0.34, 0.95, 0.04, green)
     k.box(s * 1.07, 1.62, 0.036, 0.28, 0.86, 0.02, '#2c2f2d')
   }
-  k.cyl(-1.07, 2.5, 0.02, 0.15, 0.15, 0.03, '#c9b98d', 12, Math.PI / 2)
+  k.cyl(-1.07, 2.5, 0.02, 0.15, 0.15, 0.03, '#94875c', 12, Math.PI / 2)
   gutter(k, w, 4.98)
   pipe(k, w / 2 - 0.14, 0.05, 4.8)
   k.box(3.05 + 1.3, 2.35, 0.05, 0.3, 0.3, 0.06, '#8c877b')
@@ -339,8 +349,15 @@ export default {
     // The corner door on the diagonal, with the overhang closed above it.
     const [p, q] = championDoor(d, a, b)
     k.tri([p[0], lintel, p[1]], [q[0], lintel, q[1]], [a[0], lintel, a[1]], '#d9cfb2')
-    // Flags run in under the overhang as far as the step.
-    if (k.scope === 'district') terrain(k, () => k.convexGround([a, q, p], -0.01, 'flags:#d8d3c6'))
+    // Flags run in under the overhang as far as the step, and cover the turf round the corner.
+    if (k.scope === 'district')
+      terrain(k, () =>
+        k.convexGround(
+          [[a[0] + 0.45, a[1] - 0.4], [q[0] + 0.05, q[1] - 0.4], q, p, [p[0] + 0.45, p[1] - 0.05]],
+          -0.036,
+          'flags:#d8d3c6'
+        )
+      )
     elevation(k, site, p, q, (w, base, grade) => {
       const hole: Hole = { x: 0, sill: base + 0.01, w: 0.86, h: grade(0) + 2.3 - base }
       pierced(
