@@ -3,7 +3,7 @@ import type { PlacePlan } from '../../places'
 import type { Edge } from '../../sturtonEdges'
 
 // Kerbs of streets of Petersfield whose fronts stand near to the mapped line, as in narrowStreets.ts:
-// Ainsworth Street, Norfolk Street, Sleaford Street, Stone Street and Stone Terrace. On Sleaford
+// Ainsworth Street, Sleaford Street, Stone Street and Stone Terrace. On Sleaford
 // Street there are front gardens under the bays. Elsewhere the pavements run up to the fronts.
 
 type Sides = Record<-1 | 1, Edge>
@@ -72,40 +72,6 @@ export const kerbs = {
       [276, 2.8, 4.43],
       [286, 2.95, 4.43],
       [291, 2.95, 4.43],
-    ],
-  },
-  // Norfolk Street, north side on the left
-  w54624704: {
-    [-1]: [
-      [0, 2.95, 4.43],
-      [99.3, 2.95, 4.43],
-      [102.4, 2.4, 4.43],
-      [103.9, 2.1, 3.17],
-      [111.6, 2.05, 3.02],
-      [111.9, 2.05, 4.43],
-      [112.4, 2.2, 4.43],
-      [112.7, 2.2, 3.22],
-      [133.3, 2.22, 3.22],
-      [147.8, 2.3, 3.32],
-      [173.6, 2.35, 3.37],
-      [174, 2.4, 4.43],
-      [178, 2.95, 4.43],
-    ],
-    1: [
-      [0, 2.95, 4.43],
-      [118, 2.95, 4.43],
-      [121.5, 2.05, 4.43],
-      [129, 2.05, 4.43],
-      [129.2, 2.05, 3.55],
-      [135.5, 2.05, 3.55],
-      [135.8, 2.05, 3.27],
-      [140.4, 2.05, 3.27],
-      [140.7, 2.05, 4.43],
-      [166.4, 2.05, 4.43],
-      [166.7, 2.05, 3.27],
-      [174, 2.05, 3.17],
-      [174.9, 2.3, 4.1],
-      [178, 2.95, 4.43],
     ],
   },
   // Sleaford Street, north side on the left
@@ -209,18 +175,6 @@ export const mouths: Record<keyof typeof kerbs, Record<-1 | 1, Vec2[]>> = {
       [93.5, 101.5],
       [204.4, 210.9],
       [286.4, 291],
-    ],
-  },
-  w54624704: {
-    [-1]: [
-      [22.5, 28.5],
-      [90.2, 99.3],
-      [174, 178],
-    ],
-    1: [
-      [12, 20],
-      [56, 64],
-      [174.9, 178],
     ],
   },
   w3128391: {

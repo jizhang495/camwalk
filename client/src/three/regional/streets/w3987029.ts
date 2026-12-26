@@ -65,14 +65,26 @@ const cottage: HomeChange = {
   heads: [2.35, 4.92],
   tall: [1.45, 1.4],
 }
-const north: HomeChange = { ...cottage, edge: 3 }
+const north: HomeChange = { ...cottage, edge: 3, yard: { deep: 10, kind: 'fence', gate: 'none' } }
 /** The main roof is 7.3 m deep. The outlines run on behind it, where the survey has lower rooms. */
-const south: HomeChange = { ...cottage, edge: 1, depth: 7.3, rear: false }
-const gwydir: HomeChange = { ...cottage, edge: 2, road: 'w3987028' }
+const south: HomeChange = {
+  ...cottage,
+  edge: 1,
+  depth: 7.3,
+  rear: false,
+  yard: { deep: 14, kind: 'fence', gate: 'none' },
+}
+const gwydir: HomeChange = {
+  ...cottage,
+  edge: 2,
+  road: 'w3987028',
+  yard: { deep: 12, kind: 'fence', gate: 'none' },
+}
 const matthew: HomeChange = {
   ...cottage,
   edge: 2,
   road: 'w1577199161',
+  yard: { deep: 7.5, kind: 'fence', gate: 'none' },
   wall: worn,
   heads: [2.4, 5.1],
   tall: [1.55, 1.45],
@@ -81,9 +93,6 @@ const matthew: HomeChange = {
 export default {
   footway: 1.2,
   tarmac: true,
-  // The one lamp of the street, on the south side in 2025. The map leaves too little room between
-  // the fronts for the cars which park beside it.
-  posts: [[1, 1, 24.2, 'lamp']],
   homes: [
     // Edward Street, north side from St Matthew's Street.
     {

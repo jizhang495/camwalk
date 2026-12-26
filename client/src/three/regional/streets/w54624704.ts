@@ -66,6 +66,7 @@ const terrace: HomeChange = {
 /** Proctor's row of 1872: round doors in painted stone, sashes up to the eaves. */
 const north: HomeChange = {
   ...terrace,
+  yard: { deep: 15, kind: 'fence', gate: 'none' },
   edge: 3,
   setBack: 1.6,
   depth: 8.2,
@@ -79,6 +80,7 @@ const north: HomeChange = {
 }
 const south: HomeChange = {
   ...terrace,
+  yard: { deep: 8, kind: 'fence', gate: 'none' },
   edge: 1,
   setBack: 1.5,
   depth: 7.1,
@@ -91,6 +93,7 @@ const south: HomeChange = {
 }
 const clara: HomeChange = {
   ...terrace,
+  yard: { deep: 12, kind: 'fence', gate: 'none' },
   edge: 2,
   road: 'w50928338',
   depth: 7.3,
@@ -108,6 +111,7 @@ const clara: HomeChange = {
 /** Sheds of two homes meet over their party wall in one gable. */
 const wing = { eaves: 5, ridge: 6.7, roof: 'shed' } satisfies Rooms
 const gardens: HomeChange = {
+  yard: { deep: 14, kind: 'fence', gate: 'none' },
   road: 'w50928338',
   edge: 0,
   stretch: [0, 0, 1.9],
@@ -155,13 +159,13 @@ export default {
     [3, 1, 38.5, 'lamp'],
   ],
   parking: [
-    [3, 29.2, 1.05, 2],
-    [3, 34.7, 1.05, 5],
-    [3, 40.6, 1.05, 0],
-    [3, 46, 1.05, 3],
-    [3, 51.7, 1.05, 1],
-    [3, 57.3, 1.05, 4],
-    [3, 68.2, 1.05, 6],
+    [3, 29.2, 1.97, 2],
+    [3, 34.7, 2.02, 5],
+    [3, 40.6, 2.05, 0],
+    [3, 46, 2.05, 3],
+    [3, 51.7, 2.05, 1],
+    [3, 57.3, 2.05, 4],
+    [3, 68.2, 2.05, 6],
   ],
   homes: [
     // Norfolk Street, north side from the corner with St Matthew's Street. A shop once, now two flats.
