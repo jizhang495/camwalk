@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
-import { frameAt, solidLine, solidPost, type Frame, type Solid } from './solidSpans'
+import { terrainHeight } from '@camwalk/shared'
+import { frameAt, solidLine, solidPost, solidQuad, type Frame, type Solid } from './solidSpans'
 
 // 19 to 43 Lower Park Street, the curved terrace which Jesus College built for its servants in the
 // early 19th century: where every home, door and passage is, and what stands on the lawn in front.
@@ -144,6 +145,35 @@ export const homes: Home[] = stretches.flatMap(({ id, homes }, i) => {
 })
 export const homeAt = (no: number) => homes.find((h) => h.no === no)!
 
+/**
+ * The two passages lie inside the outlines of their homes. Walkers keep to the part east of each
+ * passage as the outline of the building, and the part west of it is a wall of its own.
+ */
+const ways = homes.flatMap((h) => {
+  if (h.passage === undefined) return []
+  const { i, id, passage, no } = h,
+    [front, back, w] = [frontOf(i), backOf(i), passageWide(no) / 2]
+  const [a, b] = [back.at(h.back.passage! - w, 0), back.at(h.back.passage! + w, 0)],
+    [c, d] = [front.at(passage + w, 0), front.at(passage - w, 0)]
+  return [
+    {
+      no,
+      id,
+      middle: [front.at(passage, 0), back.at(h.back.passage!, 0)] as [Vec2, Vec2],
+      east: [b, backLine[i + 1], frontLine[i + 1], d],
+      west: [backLine[i], a, c, frontLine[i]] as [Vec2, Vec2, Vec2, Vec2],
+      roof: [a, b, d, c],
+    },
+  ]
+})
+export const passages = ways.map(({ no, middle }) => ({ no, middle }))
+export const passageRings = ways.map(({ id, east }): [string, Vec2[]] => [id, east])
+/** Bedrooms over the passages, as a ceiling for the camera. */
+export const passageCeilings = ways.map(({ roof, middle: [p] }) => {
+  const floor = terrainHeight(...p)
+  return { roof, low: floor + 2.1, high: floor + 6.6 }
+})
+
 /** Axis of Lower Park Street, w45827771. */
 export const axis: Vec2[] = [
   [143.7, -637],
@@ -219,6 +249,7 @@ export const hedgeLine: Vec2[] = [
 export const bollards: Vec2[] = [3.6, 1.35, -0.9, -3.15].map((d) => [141.8 + d * 0.995, -629.6 + d * 0.096])
 
 export const lowerParkSolids: Solid[] = [
+  ...ways.map(({ no, west }) => solidQuad('passage-' + no, west, 6.5)),
   ...kerbWalls.flatMap((line, i) => solidLine('wall-' + i, line, kerbWall.d, kerbWall.h)),
   ...lamps.map((p, i) => solidPost('lamp-' + i, p, 0.24, 3)),
   ...trees.map((p, i) => solidPost('tree-' + i, p, 0.34, 3)),

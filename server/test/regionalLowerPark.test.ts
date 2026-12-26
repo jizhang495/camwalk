@@ -14,6 +14,7 @@ import {
   kerbWalls,
   lamps,
   outTo,
+  passages,
   pavement,
   stretches,
   tall,
@@ -72,4 +73,20 @@ test('walls, lamps, trees and bollards of Lower Park Street stop a walker beside
   // Room for a walker between the bollards and beside the wall of 19.
   const gaps = [middle(frontLine[0], backLine[0]), ...bollards]
   gaps.slice(2).forEach((p, i) => assert.ok(streetClear(...middle(gaps[i + 1], p), 0.6)))
+})
+
+test('both passages of Lower Park Street lead to the garden, between solid walls', () => {
+  assert.equal(passages.length, 2)
+  for (const { no, middle: line } of passages) {
+    const [a, b] = line,
+      d = gap(a, b)
+    for (let v = -1; v < d + 1.2; v += 0.2) {
+      const p: Vec2 = [a[0] + ((b[0] - a[0]) * v) / d, a[1] + ((b[1] - a[1]) * v) / d]
+      assert.ok(streetClear(...p, 0.33), `the passage of ${no} is shut ${v.toFixed(1)} m in`)
+    }
+    const [x, z] = middle(a, b),
+      [u, v] = [(b[1] - a[1]) / d, (a[0] - b[0]) / d]
+    for (const s of [-1.6, -0.75, 0.75, 1.6])
+      assert.ok(!streetClear(x + u * s, z + v * s, 0.33), 'no wall beside the passage of ' + no)
+  }
 })

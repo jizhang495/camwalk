@@ -37,15 +37,16 @@ import { cut, downpipe, face, leaves } from './tenisonMasonry'
 
 // 19 to 43 Lower Park Street. Sources and dates are in lowerParkPlan.ts.
 type P = [number, number, number]
-const brick = 'stock:#b3a084',
-  arches = 'stock:#bfa67e',
-  sooty = 'stock:#8d8171',
+// The brick is as sooty as that of Park Street. The scan is darker than the tint.
+const brick = 'stock:#d8dbce',
+  arches = 'stock:#f0ecd0',
+  sooty = 'stock:#bbbdb6',
   slates = 'slate:#8b8c90',
   crest = '#76746f',
   lead = 'metal:#9aa1a8',
   black = 'metal:#282a28',
   white = '#efeadd',
-  green = 'enamel:#1f3a2e',
+  green = 'enamel:#2c6a4f',
   clay = 'matte:#b5613f',
   flags = 'pavement:#c9c2b4',
   stone = 'stone:#b8ad99',
@@ -162,6 +163,10 @@ function boxSash(k: Kit, o: Arched, seed: number, paint = white) {
     k.box(x, y + (upper ? -0.005 : 0.015), z + 0.019, wide, 0.021, 0.022, paint)
   }
   k.box(x, mid, -0.052, wide, 0.042, 0.07, paint)
+  // Sides and sill of the box behind the flat front, and a dark room, so that no daylight shows past the sashes.
+  for (const s of [-1, 1]) k.box(x + s * (wide / 2 + 0.012), (b + t) / 2, -0.065, 0.024, t - b, 0.1, paint)
+  k.box(x, b - 0.012, -0.065, wide + 0.04, 0.024, 0.1, paint)
+  k.box(x, (low + o.crown) / 2, -0.13, w, o.crown - low, 0.02, '#23262b')
 }
 
 /** Panelled door in its own frame under a curved head board. Glazed ones open to the garden. */
@@ -241,7 +246,7 @@ function weathering(
       [x + w / 2, y, 0.004],
       [x + w / 2, y + 0.066, 0.004],
       [x - w / 2, y + 0.066, 0.004],
-      i % 5 ? 'stock:#6f665b' : 'stock:#c9b68f'
+      i % 5 ? 'stock:#8f8d86' : 'stock:#fbf4d6'
     )
   }
 }
@@ -371,24 +376,43 @@ function tunnel(k: Kit, f: Frame, h: Home) {
   // Left and right as seen from the street.
   const [a, b] = [fore.at(h.passage! - w, 0), fore.at(h.passage! + w, 0)],
     [c, d] = [rear.at(h.back.passage! - w, 0), rear.at(h.back.passage! + w, 0)]
-  const quad = (p: Vec2, q: Vec2, tint: string) =>
-    sheet(
-      k,
-      [
-        [p[0], low, p[1]],
-        [q[0], low, q[1]],
-        [q[0], high, q[1]],
-        [p[0], high, p[1]],
-      ],
-      tint
-    )
-  quad(a, d, 'paintedStock:#b9b4a6')
-  quad(c, b, 'paintedStock:#b9b4a6')
+  const side = (p: Vec2, q: Vec2, tint: string, near: number, far: number) => {
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1])
+    const ring: P[] = [
+      [p[0], low, p[1]],
+      [q[0], low, q[1]],
+      [q[0], high, q[1]],
+      [p[0], high, p[1]],
+    ]
+    const uv: Vec2[] = [
+      [0, low],
+      [l, low],
+      [l, high],
+      [0, high],
+    ]
+    const light = [near, far, far, near]
+    for (const [i, j, m] of [
+      [0, 1, 2],
+      [0, 2, 3],
+    ])
+      k.tri(ring[i], ring[j], ring[m], tint, [uv[i], uv[j], uv[m]], [light[i], light[j], light[m]])
+  }
+  // White paint behind both ends. Daylight does not reach the middle.
+  const paint = 'paintedStock:#c4c0b3'
+  for (const [from, to, near, far] of [
+    [0, 0.17, 0.8, 0.5],
+    [0.17, 0.5, 0.4, 0.2],
+    [0.5, 0.83, 0.2, 0.4],
+    [0.83, 1, 0.5, 0.8],
+  ]) {
+    side(middle(a, d, from), middle(a, d, to), from > 0.1 && to < 0.9 ? brick : paint, near, far)
+    side(middle(b, c, to), middle(b, c, from), from > 0.1 && to < 0.9 ? brick : paint, far, near)
+  }
   const at = ([x, z]: Vec2): P => [x, high, z]
-  k.tri(at(a), at(b), at(c), 'matte:#5d564b')
-  k.tri(at(a), at(c), at(d), 'matte:#5d564b')
-  k.tri(at(c), at(b), at(a), 'matte:#5d564b')
-  k.tri(at(d), at(c), at(a), 'matte:#5d564b')
+  k.tri(at(a), at(b), at(c), 'matte:#3d382f')
+  k.tri(at(a), at(c), at(d), 'matte:#3d382f')
+  k.tri(at(c), at(b), at(a), 'matte:#3d382f')
+  k.tri(at(d), at(c), at(a), 'matte:#3d382f')
   if (k.scope === 'district') pave(k, [a, b, c, d], 0.034, flags)
 }
 
@@ -485,7 +509,7 @@ function chimney(k: Kit, [x, z]: Vec2, yaw: number, high: number, seed: number, 
           )
         })
       }
-      k.box(0, top - 0.055, 0, w + 0.02, 0.08, d + 0.02, 'stock:#7d7466')
+      k.box(0, top - 0.055, 0, w + 0.02, 0.08, d + 0.02, 'stock:#a7a89f')
       k.box(0, top - 0.1, 0, w + 0.09, 0.02, d + 0.09, '#6d675c')
       k.box(0, top - 0.005, 0, w - 0.1, 0.05, d - 0.1, '#7d786f')
     })
@@ -825,7 +849,21 @@ export function tallCottage(k: Kit, site: Feature) {
       j % 2 ? flags : 'pavement:#bdb6a8'
     )
   for (const line of fences) picket(k, line)
-  clipped(k, hedgeLine, hedge.h, hedge.d, '#5b7a3f')
+  for (let j = 0; j < 5; j++) {
+    const w = joint / 5
+    pave(
+      k,
+      [
+        rear.at(j * w, 0),
+        rear.at((j + 1) * w - 0.02, 0),
+        rear.at((j + 1) * w - 0.02, 1.5),
+        rear.at(j * w, 1.5),
+      ],
+      0.026,
+      j % 2 ? 'pavement:#b9b2a2' : 'pavement:#c2baaa'
+    )
+  }
+  clipped(k, hedgeLine, hedge.h, hedge.d, '#86a85c')
   lamp(k, lamps[2])
   return true
 }
@@ -834,7 +872,7 @@ export function tallCottage(k: Kit, site: Feature) {
 function lowWall(k: Kit, line: Vec2[]) {
   const { h, d } = kerbWall
   along(k, line, 1.4, (size, i) => {
-    wallFaces(k, size, -0.2, h - 0.1, d, 'stock:#a8956f', i * size)
+    wallFaces(k, size, -0.2, h - 0.1, d, 'stock:#dcd8bf', i * size)
     const n = Math.round(size / 0.078)
     k.box(0, h - 0.055, 0, size, 0.09, d - 0.02, '#8f8468')
     for (let j = 0; j < n; j++)
@@ -847,7 +885,7 @@ function lowWall(k: Kit, line: Vec2[]) {
         d + 0.012,
         ['#a9976f', '#9b8b69', '#b5a47c', '#8a7d62'][(i * 5 + j * 3) % 4]
       )
-    for (const s of [-1, 1]) k.box((s * (size - 0.012)) / 2, h / 2 - 0.1, 0, 0.01, h, d - 0.01, 'stock:#a8956f')
+    for (const s of [-1, 1]) k.box((s * (size - 0.012)) / 2, h / 2 - 0.1, 0, 0.01, h, d - 0.01, 'stock:#dcd8bf')
   })
 }
 /** Weathered pickets with pointed tops on two rails. */

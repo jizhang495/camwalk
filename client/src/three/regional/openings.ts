@@ -24,6 +24,7 @@ import { oneAndTwoRing } from './emmanuelRoadPlan'
 import { beaulandsRings } from './beaulandsPlan'
 import { belvoirRings } from './belvoirBoatsPlan'
 import { defrevilleRings } from './defrevillePlan'
+import { passageCeilings, passageRings } from './lowerParkPlan'
 import { hostel, hostelWidth, house, houseWidth, railedRing } from './parkerCollegePlan'
 import { sevenARing } from './parkerPlan'
 import { norfolkRings } from './norfolkCornersPlan'
@@ -148,6 +149,8 @@ const [, , , , north, south] = points('w172791751')
 if (north && south) openRings.set('w172791751', hawkesRing(north, south))
 // The entrance gables of the Cambridge Union stand side by side, with steps and beds before them.
 openRings.set(unionId, unionRing)
+// Two passages lead through the cottages of Lower Park Street to the garden behind them.
+for (const [id, walls] of passageRings) openRings.set(id, walls)
 // The corner door of the Champion of the Thames stands back under the first floor.
 openRings.set(championId, championRing(points(championId)))
 // St Martin's Church is narrower than its outline, and its main doors stand in a recess.
@@ -195,6 +198,8 @@ overhead.push(...raisedCeilings)
 overhead.push(...fisherCeilings)
 // The storeys of the Cripps Building over its open cloister.
 overhead.push(...crippsCeilings)
+// The bedrooms over the two passages of Lower Park Street.
+overhead.push(...passageCeilings)
 // The first floor of Linnett House over the way to its yard.
 overhead.push(...linnettCeilings)
 // The storeys of the Faculty of Economics over the paved space at its doors.
