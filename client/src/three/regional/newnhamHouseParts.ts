@@ -55,9 +55,7 @@ type Band = [top: number, paint: Coat]
  */
 export function brickwork(k: Kit, w: number, base: number, bands: Band[], holes: Opening[] = [], x = 0) {
   const top = bands[bands.length - 1][0],
-    rows = [
-      ...new Set([base, base + 0.5, ...bands.map(([y]) => y), ...holes.flatMap((o) => [o.sill, o.head])]),
-    ]
+    rows = [...new Set([base, base + 0.5, ...bands.map(([y]) => y), ...holes.flatMap((o) => [o.sill, o.head])])]
       .filter((y) => y >= base && y <= top)
       .sort((a, b) => a - b),
     of = (y: number) => bands.find(([t]) => y < t)![1],
@@ -67,10 +65,7 @@ export function brickwork(k: Kit, w: number, base: number, bands: Band[], holes:
       paint = of((low + high) / 2),
       cut = holes.filter((o) => o.sill < high && o.head > low).sort((a, b) => a.x - b.x)
     let left = x - w / 2
-    for (const [l, r] of [
-      ...cut.map((o) => [o.x - o.w / 2, o.x + o.w / 2]),
-      [x + w / 2, x + w / 2],
-    ]) {
+    for (const [l, r] of [...cut.map((o) => [o.x - o.w / 2, o.x + o.w / 2]), [x + w / 2, x + w / 2]]) {
       if (l - left > 1e-4)
         face(
           k,
@@ -143,7 +138,16 @@ export function downpipe(k: Kit, x: number, low: number, high: number, tint = ir
 }
 
 /** A square pier with four faces of brick, in the space of its parent. */
-export function pier(k: Kit, x: number, z: number, w: number, d: number, low: number, high: number, paint: Coat) {
+export function pier(
+  k: Kit,
+  x: number,
+  z: number,
+  w: number,
+  d: number,
+  low: number,
+  high: number,
+  paint: Coat
+) {
   const [l, r, b, f] = [x - w / 2, x + w / 2, z - d / 2, z + d / 2]
   slab(k, [[l, low, f], [r, low, f], [r, high, f], [l, high, f]], paint, forward, low) // prettier-ignore
   slab(k, [[r, low, b], [l, low, b], [l, high, b], [r, high, b]], paint, [0, 0, -1], low) // prettier-ignore
