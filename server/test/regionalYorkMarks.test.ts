@@ -21,6 +21,7 @@ import {
   surgeryPosts,
   surgeryShrubs,
 } from '../../client/src/three/regional/yorkMarksPlan'
+import { places } from '../../client/src/three/regional/places'
 import { streetClear } from '../../client/src/three/streetPlan'
 
 const size = 0.33
@@ -119,4 +120,14 @@ test('Both doors of the medical practice are reached between the posts of its ve
   for (const x of surgeryPosts) stopped(surgery.at(x, surgery.posts), `post at ${x}`)
   for (const [u, d] of surgeryShrubs) stopped(surgery.at(u, d), `shrub at ${u}`)
   stopped(surgery.at(30, surgery.wall + 0.3), 'wall behind the verandah')
+})
+
+test('The birch and the lamps of the car park stand off the steps, and the lane stays open', () => {
+  const plan = places.get('yorkFlats')!
+  const [x, z] = plan.trees![0]
+  for (const [a, b] of flats.towers) {
+    const [u, v] = flats.front((a + b) / 2, -2.8)
+    assert.ok(Math.hypot(u - x, v - z) > 1.6, 'birch in the steps')
+  }
+  for (const [u, v] of region.roads.find((road) => road.id === 'w50921049')!.points) open([u, v], 'lane')
 })

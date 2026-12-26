@@ -12,11 +12,16 @@ export const west = (u: number, v: number): Vec2 => F(u, -v),
 
 export const paving: Vec2[] = [
   [1594.2, -76.4],
-  [1597.5, -77.3],
+  [1599.2, -76.5],
+  [1600.7, -77],
+  [1599.5, -81.4],
   south(19.95, -11.3),
   south(19.95, 2.2),
-  south(8.5, 3.3),
-  west(drive[1] + 0.4, 4.4),
+  south(19.95, 1.65),
+  south(15.2, 1.65),
+  south(15.2, 2.65),
+  south(9.4, 2.65),
+  south(9.4, 1.5),
   west(drive[1], 0),
   west(drive[1], -deep),
   west(drive[1] + 1.6, -deep - 6),
@@ -51,7 +56,7 @@ export const shrubs: [at: Vec2, size: number, tint: string][] = [
   [west(3.4, 2.6), 1.1, '#7d9150'],
   [west(9.4, 3), 1.2, '#4c6b3a'],
   [west(11.3, 2.8), 1, '#8c9a58'],
-  [west(13.3, 2.6), 1.5, '#5d8043'],
+  [west(12.7, 3.6), 1.1, '#5d8043'],
   [south(16.4, 1), 0.8, '#6d8a4a'],
 ]
 
@@ -84,7 +89,7 @@ export default {
   bounds: [1579, -128, 1637, -74],
   ways: ['w50921049'],
   unraised: ['w50921049'],
-  trees: [[...west(16.6, 3.3), 8.5, 4, 'Betula']],
+  trees: [[...west(14.3, 3.1), 8.5, 3.6, 'Betula']],
   walls: [
     ...hedges.map((line, i): [string, Vec2[], number, number] => ['hedge-' + i, line, 0.7, 1]),
     ['border', border, 0.8, 1.9],
