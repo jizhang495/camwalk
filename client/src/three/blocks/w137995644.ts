@@ -9,8 +9,9 @@ import type { BuildingDetail } from './types'
 
 // 1 Chesterton Lane, the lodge at the drive of Castle Court. It was Clare House on the
 // Ordnance Survey map of the 1880s.
-// Seen: the corner of the lane and the drive in the Cambridge Historic Core Appraisal,
-// Chesterton Lane, page 2: white painted brick on a black plinth, two sashes to the lane, a
+// Seen: the corner of the lane and the drive in the Cambridge Historic Core Appraisal 2016,
+// https://www.greatercambridgeplanning.org/media/1488/historic-core-appraisal-2016-chesterton-lane.pdf ,
+// page 2: white painted brick on a black plinth, two sashes to the lane, a
 // dark window of many panes to the drive, mossy slates and two white chimneys.
 // Measured: hipped roof and back wing in the Environment Agency 1 m survey of 11 December 2019.
 // Estimates: the west side and the walls round the yard, with the door there.

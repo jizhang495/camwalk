@@ -8,7 +8,8 @@ import type { BuildingDetail } from './types'
 
 // Ethelreda, 3 Chesterton Lane, a low range of two storeys behind the garden wall. It
 // belongs to Castle Court of Clare College.
-// Known: painted brick and a tiled roof, Cambridge Historic Core Appraisal, Chesterton Lane, 2006.
+// Known: painted brick and a tiled roof, Cambridge Historic Core Appraisal 2016,
+// https://www.greatercambridgeplanning.org/media/1488/historic-core-appraisal-2016-chesterton-lane.pdf .
 // Measured: the hipped roof with its two short back wings and the low room at the west end, in
 // the Environment Agency 1 m survey of 11 December 2019.
 // Estimates: all windows and doors. No photograph of the house was found. They follow
