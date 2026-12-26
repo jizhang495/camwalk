@@ -41,6 +41,7 @@ import { chapelEdges } from './regional/johnsChapelPlan'
 import { westminsterEdges } from './regional/westminsterPlan'
 import { maltingEdges } from './regional/maltingPlan'
 import { maltingLaneEdges } from './regional/maltingLanePlan'
+import { bridgeArcadeEdges } from './regional/bridgeArcadePlan'
 import { bridgeRowEdges } from './regional/bridgeRowPlan'
 import { graftonEdges } from './regional/graftonPlan'
 import { kingStreetEastEdges } from './regional/kingStreetEastPlan'
@@ -341,6 +342,7 @@ const newerWalls = [
   ...pythagorasYardEdges,
   ...sturtonEdges,
   ...brackynPorches,
+  ...bridgeArcadeEdges,
   ...bridgeRowEdges,
   ...corrieEdges,
   ...matthewsVillaEdges,
