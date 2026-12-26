@@ -40,17 +40,17 @@ const range: BuildingDetail = {
   partOf: 'w132630019',
   view: [1986.7, -12.8, 1977.6, 5.2, 5.2],
   mass(k, b) {
-    onCourt(k, b, e, (bed) => {
+    onCourt(k, b, 'south', south.eaves, (bed) => {
       // Recessed corner. The roof of the south range comes down over its upper floor.
       const [a, c] = [36.6, near]
       brickFace(bed, [a, south.notch], [c, south.notch], {
         under: southRoof,
         windows: [...column(1, 'S', [1, 2]), { x: 1, kind: 'S', low: 8.25, top: 9.3 }],
         bands: [2.84, 5.44, 7.6],
-        doors: [{ x: 0.85, w: 1, top: 2.1 }],
+        doors: [{ x: 0.85, w: 1, low: 0.16, top: 2.2 }],
         pipes: [2.95],
         detail: (w) => {
-          k.at(0.85, 0, 0, 0, () => whiteDoor(k, 1, 2.1))
+          k.at(0.85, 0, 0, 0, () => whiteDoor(k, 1, 2.2, 0.16))
           k.box(1.95, 1.5, 0.02, 0.7, 0.42, 0.03, '#b98f5a')
           cornerHood(k, 0.01, w - 0.01, 2.82)
         },
@@ -65,8 +65,9 @@ const range: BuildingDetail = {
       crest(bed, [a, half], [near + 1.98, half], south.ridge)
       eaves(bed, [a, south.notch], [near, south.notch], front[1] * south.notch + south.eaves, front[1], [0, 0], 0.32)
       eaves(bed, [near, south.deep], [a, south.deep], south.eaves, front[1])
-
-      // Four storeys.
+    })
+    // Four storeys.
+    onCourt(k, b, 'west', e, (bed) => {
       brickFace(bed, [near, south.notch], [near, north], {
         under: e,
         windows: [...column(0.62, 'N', four), ...column(1.95, 'S', four), ...column(3.45, 'S', four)],

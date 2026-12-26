@@ -20,7 +20,7 @@ const range: BuildingDetail = {
   name: 'Winstanley Court',
   view: [1986.7, -13, 1991.2, 9.06, 4.6],
   mass(k, b) {
-    onCourt(k, b, e, (bed) => {
+    onCourt(k, b, 'south', e, (bed) => {
       const [from, to] = [17.5, 36.6]
       brickFace(bed, ...walls.court19, {
         under: e,

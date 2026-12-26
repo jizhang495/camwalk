@@ -16,7 +16,7 @@ const range: BuildingDetail = {
   partOf: 'w132630019',
   view: [2007.9, 13.4, 2003.8, 14.4, 5],
   mass(k, b) {
-    onCourt(k, b, e, (bed) => {
+    onCourt(k, b, 'south', e, (bed) => {
       const to = 17.5
       brickFace(bed, ...walls.court23, {
         under: e,

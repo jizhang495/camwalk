@@ -25,7 +25,7 @@ const house: BuildingDetail = {
   partOf: 'w132630019',
   view: [2023.6, 46.6, 2018.4, 41.4, 3.2],
   mass(k, b) {
-    onCourt(k, b, e, (bed) => {
+    onCourt(k, b, 'east', e, (bed) => {
       brickFace(bed, [near, north], [near, end], { under: e, windows: [...column(1.8, 'T', two), ...column(4.9, 'T', two)] })
       const doors = [5.35, 9.5]
       brickFace(bed, [near, end], [far, end], {

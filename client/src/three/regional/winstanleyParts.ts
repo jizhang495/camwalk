@@ -30,12 +30,26 @@ const sill = 0.92,
   tall = 1.2,
   over = 0.35
 
-/** One level for all six outlines, so that the roofs meet. */
-let common: number | undefined
-const datum = () =>
-  (common ??= foundationLevel(region.buildings.find(({ id }) => id === 'w132630019') as Feature))
-export function onCourt(k: Kit, site: Feature, eaves: number, paint: (bed: Bed) => void) {
-  const level = k.scope === 'building' ? 0 : datum()
+/** Ground floors of the ranges. The land falls by 0.7 m from the car park to Cromwell Road. */
+export type Range = 'west' | 'south' | 'east'
+const anchors: Record<Range, [id: string, raise: number]> = {
+  west: ['w132630026', 0],
+  south: ['w132630019', 0.03],
+  east: ['w132630014', 0],
+}
+const datums = new Map<Range, number>()
+function datum(range: Range) {
+  let level = datums.get(range)
+  if (level === undefined) {
+    const [id, raise] = anchors[range]
+    level = foundationLevel(region.buildings.find((b) => b.id === id) as Feature) + raise
+    datums.set(range, level)
+  }
+  return level
+}
+/** Paint in the frame of the court, at the ground floor of a range, so that its roof runs on over a party wall. */
+export function onCourt(k: Kit, site: Feature, range: Range, eaves: number, paint: (bed: Bed) => void) {
+  const level = k.scope === 'building' ? 0 : datum(range)
   const shift = k.scope === 'building' ? 0 : level - foundationLevel(site)
   k.at(0, shift, 0, 0, () => onPlan(k, site, courtFrame, eaves, (bed) => paint({ ...bed, level })))
 }

@@ -41,7 +41,7 @@ const range: BuildingDetail = {
   partOf: 'w132630019',
   view: [2018.5, 13.4, 2014.6, 22.7, 4.4],
   mass(k, b) {
-    onCourt(k, b, e, (bed) => {
+    onCourt(k, b, 'east', e, (bed) => {
       const { near, far, south: end } = east,
         party = -1.5
       brickFace(bed, [near, link.from], [0, link.from], {

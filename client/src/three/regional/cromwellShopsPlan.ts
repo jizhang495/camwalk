@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { plot, type Quad } from './yardPlan'
+import { parked, plot, type Quad, type Yard } from './yardPlan'
 
 // Plan of 23 to 33 Cromwell Road and its forecourt, see cromwellShops.ts for the sources. U runs
 // north along the front from the corner of 23, V away from the road.
@@ -40,3 +40,24 @@ export const forecourtSolids: [string, Quad, number][] = [
     2.8,
   ]),
 ]
+/** The two low bays of 31 and 33. */
+export const houseAt = (u: number, out: number): Vec2 => {
+  const w = Math.hypot(2.9, 11.4),
+    [a, b] = [2.9 / w, -11.4 / w]
+  return [bend[0] + u * a - out * b, bend[1] + u * b + out * a]
+}
+export const bayUnits: [string, Quad, number][] = [2.25, 9.51].map((u, i) => [
+  'bay-' + i,
+  [houseAt(u - 1.4, 0), houseAt(u - 1.4, 0.68), houseAt(u + 1.4, 0.68), houseAt(u + 1.4, 0)],
+  2.4,
+])
+/** Weeping tree by the road at the north corner of the forecourt. */
+export const willow = onFront(27.6, 8.2)
+const nose = (u: number, out: number, paint: number, scale: number) => parked(onFront(u, out), onFront(u - 5, out), paint, scale)
+export const forecourt: Yard = {
+  edges: [
+    { kind: 'leaves', line: [houseAt(0.6, 4.4), houseAt(3.7, 4.4)], height: 1.1, depth: 0.9, tint: '#4f6b3c' },
+    { kind: 'hedge', line: [houseAt(6.6, 4.6), houseAt(11.4, 4.6)], height: 1.2, depth: 0.6, tint: '#55723f' },
+  ],
+  cars: [nose(7.6, 7.35, 2, 1.05), nose(19.6, 7.35, 6, 1.02)],
+}
