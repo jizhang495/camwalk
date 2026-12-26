@@ -6,7 +6,9 @@ import { streetParking } from '../parking'
 import type { Place } from '../placePainters'
 import { front, wave } from '../sturtonFronts'
 import { kerbMarks, kerbOf } from '../sturtonKerb'
-import { bays, hump, kerbs, lines, mouths, way } from './plans/norfolkStreet'
+import { palings } from '../yardParts'
+import { pave } from '../placeParts'
+import { bays, hump, kerbs, lines, mouths, passage, passageFloor, way } from './plans/norfolkStreet'
 
 // Surface of Norfolk Street. Buff slabs with a length of tarmac before 94 to 98, concrete kerbs and
 // double yellow lines on the north side: page of 92 Norfolk Street on capturingcambridge.org, 11
@@ -47,6 +49,27 @@ export default {
         k.box(0, y - 0.29, 0.079, 0.5, 0.2, 0.006, '#ece9e0')
       })
     )
+    yield
+    pave(k, passageFloor, 0.012, buff)
+    palings(k, passage, 1.8, '#5b5146')
+    // Meter boxes and their pipes between the window and the door of 92.
+    front(k, 'w134377744', () => {
+      for (const x of [3.28, 3.56]) {
+        k.box(x, 1.45, 0.06, 0.21, 0.31, 0.12, '#2b2e30')
+        k.box(x, 0.45, 0.03, 0.05, 0.86, 0.05, '#dddbd3')
+      }
+      k.box(3.42, 1.07, 0.07, 0.46, 0.42, 0.14, '#dddbd3')
+      k.box(3.42, 1.07, 0.142, 0.4, 0.36, 0.006, '#d2cfc6')
+    })
+    // The date on the keystone of Proctor's row, page of 100 Norfolk Street, 11 September 2020.
+    front(k, 'w865475153', ({ door }) => {
+      k.box(door, 2.81, 0.04, 0.27, 0.36, 0.11, '#e9e6dc')
+      k.sign(door, 2.87, 0.0965, 0.23, 0.1, '1872', '#e9e6dc', '#a7a296', 0, {
+        border: false,
+        height: 0.8,
+        weight: 500,
+      })
+    })
     yield
     front(k, 'w48204310', (plan, holes) => {
       climber(k, 116, [1.2, plan.wide], (x) => 3.4 + (x - 1.2) * 0.42 + wave(x, 3), holes, creeper, {

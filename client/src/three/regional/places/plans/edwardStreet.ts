@@ -201,7 +201,7 @@ export const yard: Yard = {
     },
     // The garden of the day centre, with a hedge before its fence.
     {
-      kind: 'leaves',
+      kind: 'hedge',
       line: [
         [1403.6, -115.75],
         [1409, -115.9],

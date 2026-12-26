@@ -61,8 +61,23 @@ export const bays: [side: -1 | 1, from: number, to: number][] = [[1, 121, 170]]
 /** Sign for the hump, on the lamp beside the Old School. */
 export const hump = on(133.3, 3.3).at
 
+/** Boards across the passage between 2 St Matthew's Street and 92. They are an estimate. */
+export const passage: Vec2[] = [
+  [1400.5, -66.2],
+  [1402.3, -65.9],
+]
+export const passageFloor: Vec2[] = [
+  [1400.12, -63.4],
+  [1402.1, -63.3],
+  [1402.68, -69.15],
+  [1400.85, -70.2],
+]
+
 export default {
   bounds: [1289, -84, 1468, -48],
   ways: [way],
   kerbs: { [way]: kerbs },
+  // The tall tree behind 79 to 87 stands over the roofs in the photograph of April 2020.
+  trees: [[1328.5, -44, 15, 9]],
+  walls: [['passage', passage, 0.1, 1.8]],
 } satisfies PlacePlan

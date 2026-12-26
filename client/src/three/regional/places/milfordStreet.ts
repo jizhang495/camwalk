@@ -1,9 +1,9 @@
-import { rigid, terrain } from '../../kit'
+import { rigid, terrain, type Kit } from '../../kit'
+import { foliage, leafyShrub } from '../../plants'
 import { kerbside } from '../kerbside'
 import { parkedCar, streetParking } from '../parking'
 import type { Place } from '../placePainters'
 import { shrub } from '../placeParts'
-import { sapling } from '../ruralParts'
 import { kerbMarks, kerbOf } from '../sturtonKerb'
 import { bays, bollard, cars, kerbs, lines, magnolia, mouths, on, way } from './plans/milfordStreet'
 
@@ -12,6 +12,31 @@ import { bays, bollard, cars, kerbs, lines, magnolia, mouths, on, way } from './
 // 16 to 20: https://www.geograph.org.uk/photo/6096438 (John Sutton, 24 March 2019). Estimated: the
 // west half, where lines and bays begin and end, and the kerb round the public house.
 const sides = { [-1]: kerbOf(kerbs[-1], mouths[-1], []), 1: kerbOf(kerbs[1], mouths[1], []) }
+
+const pink = foliage('#dba6b8')
+/** Magnolia in flower: low forks, and a round crown which hangs over the pavement above head height. */
+function blossom(k: Kit, x: number, z: number) {
+  const bark = '#6d6258'
+  rigid(k, k.ground(x, z), () => {
+    k.rod(x, -0.1, z, x + 0.05, 1.2, z, 0.075, bark, 8)
+    for (const [u, y, v] of [
+      [-1.3, 2.7, -0.5],
+      [1.2, 2.9, 0.5],
+      [0.2, 3.3, -0.9],
+      [-0.3, 3, 1.1],
+      [0.1, 3.7, 0.1],
+    ])
+      k.rod(x + 0.05, 1.1, z, x + u, y, z + v, 0.035, bark, 6)
+    for (const [u, y, v, wide, high, seed] of [
+      [-1.35, 2.15, -0.4, 2.3, 1.7, 1],
+      [1.25, 2.2, 0.4, 2.2, 1.7, 4],
+      [0.1, 2.25, 1.2, 2.1, 1.6, 2],
+      [0.2, 2.3, -1.2, 2.1, 1.7, 5],
+      [0, 2.9, 0, 2.6, 1.9, 3],
+    ])
+      leafyShrub(k, [x + u, y, z + v], wide, high, pink, { seed, size: 0.3, cards: 170 })
+  })
+}
 
 export default {
   ribbon(k, f, index, section) {
@@ -29,10 +54,10 @@ export default {
       k.cyl(x, 0.9, z, 0.085, 0.07, 0.07, 'enamel:#1f2224', 10)
       k.cyl(x, 0.965, z, 0.03, 0.08, 0.06, 'enamel:#1f2224', 10)
     })
-    sapling(k, ...magnolia, 3.5, 2.6, ['#d9a3b5', '#e6bcc8', '#cf8fa6', '#ecd0d6'])
+    blossom(k, ...magnolia)
     // Along the garden walls. Clear of the paths to the doors.
     for (const [s, r, size, tint] of [
-      [8.2, 6.3, 0.8, '#4f7040'],
+      [8.7, 5.35, 1.05, '#46653a'],
       [11.2, 5.5, 0.75, '#6f8a45'],
       [18, 5.6, 0.9, '#587a40'],
       [20.2, 6.2, 0.6, '#8a8f4d'],
