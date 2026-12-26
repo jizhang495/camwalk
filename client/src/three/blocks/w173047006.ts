@@ -1,7 +1,7 @@
 import { paintWest } from '../regional/lichfieldWest'
 import type { BuildingDetail } from './types'
 
-// Stair side to the court with the garages, in one line with 110–120. The site
+// Stair side to the lawn east of the garages, in one line with 110–120. The site
 // plan has the store at the back on the south side. No photograph found.
 const model: BuildingDetail = {
   id: 'w173047006',

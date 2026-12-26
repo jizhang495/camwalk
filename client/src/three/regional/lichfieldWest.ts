@@ -3,6 +3,9 @@ import { rigid, terrain, type Kit } from '../kit'
 import { yawOf } from '../streetPlan'
 import { broadTree } from './castleEndTrees'
 import { paintFlats, type FlatOptions } from './estateFlats'
+import { coat } from './homeFinish'
+import { paintWall } from './homeFronts'
+import { homeTypes } from './homeTypes'
 import {
   westCars,
   westGarages,
@@ -18,9 +21,9 @@ import { along, garageDoor, pave, shrub } from './placeParts'
 
 const leaf = ['#6f8a55', '#5f7a49', '#7f9863', '#8ba073'],
   bark = '#665f53',
-  tarmac = 'asphalt:#8d8a85',
-  // The brick of the flats
-  buff = 'gault:#b3a187'
+  tarmac = 'asphalt:#8d8a85'
+// The brick of the flats
+const buff = coat(homeTypes.estateRow.wall)
 
 /** A line of even width as quads which meet in the middle of every bend. */
 export function strip(line: Vec2[], wide: number): Vec2[][] {
@@ -43,7 +46,7 @@ export function strip(line: Vec2[], wide: number): Vec2[][] {
   return sides.slice(1).map(([a, b], i) => [sides[i][0], a, b, sides[i][1]])
 }
 
-/** Flat-roofed brick garages under a dark board, six doors to the court. */
+/** Flat-roofed brick garages under a dark board, with their doors to the yard. */
 function garages(k: Kit) {
   const { ring, high, doors } = westGarages
   const [a, b, , d] = ring
@@ -52,14 +55,29 @@ function garages(k: Kit) {
   const long = Math.hypot(d[0] - a[0], d[1] - a[1]),
     deep = Math.hypot(b[0] - a[0], b[1] - a[1])
   rigid(k, k.ground(x, z), () =>
-    // Local Z points to the court.
+    // Local Z points away from the yard.
     k.at(x, 0, z, Math.atan2(b[0] - a[0], b[1] - a[1]), () => {
-      k.box(0, high / 2 - 0.25, 0, long, high + 0.1, deep, buff)
+      for (let side = 0; side < 4; side++) {
+        const [w, out] = side % 2 ? [deep, long / 2] : [long, deep / 2]
+        k.at(0, 0, 0, (side * Math.PI) / 2, () =>
+          k.at(-w / 2, 0, out, 0, () =>
+            paintWall(k, {
+              w,
+              base: -0.3,
+              tops: [
+                [0, high - 0.1],
+                [w, high - 0.1],
+              ],
+              paint: () => buff,
+            })
+          )
+        )
+      }
       k.box(0, high - 0.1, 0, long + 0.16, 0.22, deep + 0.16, '#35312e')
       k.box(0, high + 0.02, 0, long + 0.06, 0.03, deep + 0.06, 'asphalt:#8a8783')
-      k.at(0, 0, deep / 2, 0, () => {
+      k.at(0, 0, -deep / 2, Math.PI, () => {
         for (const [i, paint] of doors.entries())
-          garageDoor(k, ((i + 0.5) / doors.length - 0.5) * long, -0.06, 1.92, paint, '#4a443e')
+          garageDoor(k, ((i + 0.5) / doors.length - 0.5) * long, -0.06, 2.14, paint, '#4a443e')
       })
     })
   )

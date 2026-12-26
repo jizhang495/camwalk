@@ -12,8 +12,10 @@ import { boundarySpan } from './boundarySpan'
 // https://www.geograph.org.uk/photo/6725403 (January 2021)
 // https://www.geograph.org.uk/photo/7370041 (December 2022)
 // https://www.geograph.org.uk/photo/7729871 (March 2024)
-// The garages and paths are on the council's site plan of September 2023, and the garages are
-// 2.3 m high in the Environment Agency survey flown on 11 December 2019. See estatePlan.ts.
+// The garages, their yard and lane and the paths are on the council's site plan of September
+// 2023, and the garages are 2.3 m high in the Environment Agency survey flown on 11 December
+// 2019. See estatePlan.ts. On the plan the lane comes from the road through an archway between
+// 144 and 152. The models of those flats lack it, so the lane ends at their wall.
 
 const corner = 'w173043293',
   court = 'w173044329',
@@ -45,7 +47,7 @@ export const westCars: { block: string; centre: Vec2; yaw: number; paint: number
   { block: court, centre: [2237, 1580.4], yaw: along + Math.PI, paint: 0 },
 ]
 
-/** Tarmac of the court, as convex pieces which share their edges. */
+/** Tarmac of the court and of the garage yard, in pieces which share their edges. */
 export const westTarmac: { block: string; ring: Vec2[] }[] = [
   {
     block: corner,
@@ -73,6 +75,47 @@ export const westTarmac: { block: string; ring: Vec2[] }[] = [
       [2234.7, 1582.6],
       [2236, 1584.9],
       [2241.9, 1581.5],
+    ],
+  },
+  // The yard west of the garages, up to the path at 132 and nearly to the back fence
+  {
+    block: garageBlock,
+    ring: [
+      [2257.3, 1772],
+      [2260.8, 1757.8],
+      [2264.5, 1758.8],
+      [2265.7, 1754.5],
+      [2271.75, 1755.9],
+      [2271.6, 1756.55],
+      [2274, 1757.15],
+      [2274, 1757.9],
+      [2270.5, 1769.9],
+      [2267.9, 1772.3],
+      [2261.8, 1773.1],
+    ],
+  },
+  // The lane past the south end of the garages to the flats over the archway
+  {
+    block: garageBlock,
+    ring: [
+      [2267.9, 1772.3],
+      [2270.5, 1769.9],
+      [2275.2, 1771.2],
+      [2277.7, 1771.4],
+      [2278.4, 1774.75],
+    ],
+  },
+  {
+    block: garageBlock,
+    ring: [
+      [2278.4, 1774.75],
+      [2277.7, 1771.4],
+      [2288.3, 1773.8],
+      [2291.7, 1774.7],
+      [2295.35, 1775.9],
+      [2294.72, 1778.4],
+      [2290.8, 1777.9],
+      [2285.5, 1776.5],
     ],
   },
 ]
@@ -148,6 +191,35 @@ export const westPaths: { block: string; line: Vec2[]; wide: number }[] = [
     ],
     wide: 1.6,
   },
+  // From the lane to the passages beside the archway
+  {
+    block: garageBlock,
+    line: [
+      [2292, 1774.9],
+      [2292.7, 1773.3],
+      [2294.6, 1772.3],
+      [2296, 1769.7],
+    ],
+    wide: 1.3,
+  },
+  {
+    block: garageBlock,
+    line: [
+      [2290.9, 1777.8],
+      [2291.9, 1780.2],
+      [2292.6, 1782],
+      [2291.6, 1786.5],
+    ],
+    wide: 1.4,
+  },
+  {
+    block: garageBlock,
+    line: [
+      [2291.6, 1786.5],
+      [2275.8, 1782.6],
+    ],
+    wide: 1.4,
+  },
   // Round 158 to 168 and along the gardens to the end unit of 170–180
   {
     block: 'w173047003',
@@ -192,7 +264,7 @@ export const westPosts: Vec2[] = [
   [2313.2, 1756.9],
 ]
 
-/** The row of six garages between 132 and 158. Their doors, an estimate, look to the court. */
+/** The row of five garages between 132 and 158. Their doors look west to the yard. The paints are estimates. */
 export const westGarages = {
   block: garageBlock,
   /** Corners in order: north-west, north-east, south-east and south-west. */
@@ -203,7 +275,7 @@ export const westGarages = {
     [2270.5, 1769.9],
   ] as [Vec2, Vec2, Vec2, Vec2],
   high: 2.3,
-  doors: ['#e4e4de', '#2f5c86', '#e4e4de', '#2c5a4a', '#8b8f8f', '#2f5c86'],
+  doors: ['#e4e4de', '#e4e4de', '#2f5c86', '#e4e4de', '#8b8f8f'],
 }
 
 /** What a walker cannot pass. */

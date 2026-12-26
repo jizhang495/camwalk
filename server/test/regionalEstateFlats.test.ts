@@ -270,6 +270,16 @@ test('The ground at the west end is open along its paths and solid where somethi
     }
   for (const { at } of [...westTrees, ...westShrubs]) assert.ok(!streetClear(...at, 0.1), String(at))
   for (const { centre } of westCars) assert.ok(!streetClear(...centre, 0.1), String(centre))
+  // The yard and the lane can be walked from the back fence to the flats at the archway.
+  for (const p of [
+    [2259.5, 1769],
+    [2266, 1757.5],
+    [2269.5, 1765],
+    [2272, 1772],
+    [2283, 1774.5],
+    [2292, 1776.3],
+  ] as Vec2[])
+    assert.ok(streetClear(...p, 0.4), 'garage yard ' + p)
   // Three quarters of a metre outside each wall of the garages, and just inside.
   const { ring } = westGarages
   for (const [i, a] of ring.entries()) {
