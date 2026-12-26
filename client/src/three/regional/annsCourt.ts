@@ -15,7 +15,7 @@ import { frameOf } from './solidSpans'
 // Roof lines and the garden side follow the 2022 surface and an aerial view in
 // https://www.sel.cam.ac.uk/alumni/anns-court-north
 export const orange = 'brick:#d2b6a5',
-  russet = 'brick:#c8aca0',
+  russet = 'brick:#cfbcb2',
   dress = 'portland:#eee9df',
   tile = 'slate:#ffc6a8',
   zinc = 'metal:#7f8a92',

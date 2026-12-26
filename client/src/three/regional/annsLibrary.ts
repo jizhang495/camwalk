@@ -32,7 +32,7 @@ import { eachSide, pitch, sweep } from './selwynStone'
 // (court side with the tower, June 2021)
 // https://www.sel.cam.ac.uk/node/5626 (north gable, roof and lantern from the air, undated)
 // https://www.sel.cam.ac.uk/alumni/anns-court-north (from the south-east, 2025)
-export const brick = 'brick:#e6cdc4',
+export const brick = 'brick:#ded0c8',
   ashlar = 'portland:#ded7c8',
   shadow = 'stone:#a39b8b',
   bronze = 'enamel:#3a3230',
