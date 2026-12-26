@@ -2,10 +2,11 @@ import type { Vec2 } from '../../geo'
 import { spray } from '../blocks/planting'
 import { sashWindow, type SashLights } from '../blocks/sashWindow'
 import type { Kit } from '../kit'
-import { gauged, halfRound, lining, rect, roundRing, sides } from './bridgeLaneParts'
-import { plate } from './magdaleneRiver'
+import { gauged, halfRound, lining, planes, rect, roundRing, sides } from './bridgeLaneParts'
+import { plate, type Point } from './magdaleneRiver'
 import type { Bay, Cage, Stoop } from './portugalPlan'
-import { outline, type Hole } from './quaysideParts'
+import { leaf, outline, type Hole } from './quaysideParts'
+import { along } from './wallFrame'
 
 // Doors, steps, ironwork and painted sashes of the small houses of 9 to 29
 // Portugal Place. Painters work in the frame of a wall: X from its left end as
@@ -241,7 +242,16 @@ export function fronts(k: Kit, base: number, top: number, zones: Zone[], lights:
   }
 }
 
-export type Storey = { sill: number; h: number; cheek: number; pane: number; lights?: SashLights; side?: SashLights }
+export type Storey = {
+  sill: number
+  h: number
+  cheek: number
+  pane: number
+  lights?: SashLights
+  side?: SashLights
+  /** Casements under a transom, this many in front and one in each cheek. */
+  casement?: number
+}
 /** Canted bay with a sash in each face. A FRAME stands proud of the wall, in dark paint. */
 export function bay(
   k: Kit,
@@ -262,8 +272,9 @@ export function bay(
       run = Math.hypot(q[0] - p[0], q[1] - p[1])
     k.at((p[0] + q[0]) / 2, 0, (p[1] + q[1]) / 2, Math.atan2(p[1] - q[1], q[0] - p[0]), () => {
       const lights = storeys.map(
-        ({ sill, h, cheek, pane, lights = 2, side = 1 }): Sash => ({
+        ({ sill, h, cheek, pane, casement, lights = 2, side = 1 }): Sash & { casement?: number } => ({
           x: 0,
+          casement: casement && (i === 1 ? casement : 1),
           sill,
           h,
           w: i === 1 ? pane : cheek,
@@ -275,7 +286,8 @@ export function bay(
         const { sill, w, h, lights: n = 1 } = o,
           y = sill + h / 2
         lining(k, outline(o), 0, -0.1, frame ?? reveal)
-        sashWindow(k, 0, y, -0.105, w, h, n, trim)
+        if (o.casement) casements(k, 0, sill, w, h, o.casement, -0.07)
+        else sashWindow(k, 0, y, -0.105, w, h, n, trim)
         if (frame) {
           for (const s of sides) k.box(s * (w / 2 + 0.055), y, 0.018, 0.11, h + 0.22, 0.05, frame)
           k.box(0, sill + h + 0.06, 0.019, w, 0.12, 0.05, frame)
@@ -358,4 +370,39 @@ export function tub(k: Kit, x: number, z: number, foot: number, size = 0.34, tin
     [-0.18, -0.08, 1.1],
   ])
     k.ball(x + u * size, foot + size * y, z + v * size, size * 0.5, size * 0.5, size * 0.5, 'foliage:#4f7040')
+}
+
+/** Corners of a house in map metres: front left, front right, rear right, rear left. */
+export type Quad = [Vec2, Vec2, Vec2, Vec2]
+/** Roof over four walls from its section: metres behind the front as a share of the depth, then height. */
+export function sectionRoof(k: Kit, [fl, fr, rr, rl]: Quad, line: Vec2[], tint: string | string[]) {
+  const mix = (a: Vec2, b: Vec2, t: number): Vec2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+  const at = (a: Vec2, b: Vec2, [t, h]: Vec2): Point => {
+    const [x, z] = mix(a, b, t)
+    return [x, h, z]
+  }
+  for (let i = 1; i < line.length; i++) {
+    const [p, q] = [line[i - 1], line[i]]
+    if (q[0] - p[0] < 0.001) continue
+    planes(k, [[at(fl, rl, p), at(fr, rr, p), at(fr, rr, q), at(fl, rl, q)]], Array.isArray(tint) ? tint[i - 1] : tint)
+  }
+}
+/** End wall under the same section. RIGHT is the end on the right hand of the front. */
+export function sectionEnd(k: Kit, front: Vec2, rear: Vec2, line: Vec2[], base: number, tint: string, right: boolean) {
+  along(k, right ? front : rear, right ? rear : front, (w) => {
+    const top = line.map(([t, h]): Vec2 => [(right ? t : 1 - t) * w, h])
+    if (right) top.reverse()
+    plate(k, [[0, base], [w, base], ...top], [], tint)
+  })
+}
+
+/** White casements with a transom over them. */
+export function casements(k: Kit, x: number, sill: number, w: number, h: number, lights: number, z = -0.1, rows = 2) {
+  const each = w / lights,
+    low = h * 0.68
+  for (let i = 0; i < lights; i++) {
+    const u = x + (i - (lights - 1) / 2) * each
+    leaf(k, u, sill + low / 2, z, each, low, 1, 1, trim, 0.05)
+    leaf(k, u, sill + low + (h - low) / 2, z, each, h - low, 1, rows > 1 ? 1 : 2, trim, 0.045)
+  }
 }
