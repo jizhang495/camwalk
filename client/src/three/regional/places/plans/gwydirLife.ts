@@ -46,7 +46,8 @@ const rows: [along: number, paint: number, north?: true][][] = [
     [88.2, 4],
     [97.8, 0, true],
     [118.2, 1, true],
-    [126.8, 6],
+    // A short one between the doors of two houses.
+    [125.8, 5],
   ],
 ]
 export const cars = rows.flatMap((row, i) =>

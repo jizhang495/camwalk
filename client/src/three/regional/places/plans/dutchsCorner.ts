@@ -84,8 +84,10 @@ export default {
   trees: [
     [2023.1, 751.9, 14, 8.4, 'Ginkgo'],
     [1942.8, 736.1, 13.6, 6.8, 'Ginkgo'],
-    [1899.7, 718.3, 9.6, 5.4, 'Ginkgo'],
-    [1913.3, 723.6, 10.8, 6, 'Ginkgo'],
+    // Before Unity Court, up to a metre and a half from the place on the map, so that people pass
+    // between them and the shops, clear of the planters.
+    [1899.6, 718.6, 9.6, 5.4, 'Ginkgo'],
+    [1911.8, 723.6, 10.8, 6, 'Ginkgo'],
     [2215.8, 758.2, 6.4, 3.6],
     // Behind the boards of the path.
     ...[5.4, 9, 13.2, 17, 23.4, 29.8, 36.4, 42.6].map((s, i): [number, number, number, number] => [
