@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Redmond Court",
+      "address": "1 to 6 Redmond Court, Coleridge Road, Cambridge",
+      "source": "https://www.openstreetmap.org/way/132705711",
+      "windows": "No photograph found. All openings are estimates."
+    }
+  ],
+  "issues": [
+    "No photograph found shows this building. Eaves and ridge follow the Environment Agency height survey of 11 December 2019.",
+    "Every front is an estimate with the materials of Denham Place beside it."
+  ]
+}

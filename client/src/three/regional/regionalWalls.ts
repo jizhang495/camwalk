@@ -8,6 +8,9 @@ import { helmoreSolids } from './helmorePlan'
 import { courtSolids as epworthSolids } from './epworthCourtPlan'
 import { churchSolids as wesleySolids } from './wesleyChurchPlan'
 import { ridleyCourtSolids } from './ridleyCourtPlan'
+import { bagnallSolids } from './bagnallPlan'
+import { denhamSolids } from './denhamPlan'
+import { millPairSolids } from './millPairsPlan'
 import { coleridgeVillaSolids } from './coleridgeVillasPlan'
 import { ridleySolids } from './ridleyEastPlan'
 import { hollandSolids } from './hollandPlan'
@@ -204,6 +207,9 @@ export const regionalWalls = [
   ...timberSolids,
   ...janesSolids,
   ...yorkMarksSolids,
+  ...bagnallSolids,
+  ...denhamSolids,
+  ...millPairSolids,
   ...coleridgeVillaSolids,
   ...Object.values(districtWalls).flat(),
   ...annsCourtSolids,

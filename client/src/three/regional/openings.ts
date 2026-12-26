@@ -14,6 +14,7 @@ import { catharineRings } from './catharinePlan'
 import { cornerId as helmoreId, cornerRing as helmoreRing } from './helmorePlan'
 import { known as schoolKnown, schoolId, schoolRing } from './matthewSchoolPlan'
 import { leahRings } from './leahPlan'
+import { bagnallRings } from './bagnallPlan'
 import { coleridgeVillaRings } from './coleridgeVillasPlan'
 import { churchRing as methodistRing } from './castleStreetPlan'
 import { churchId as christId, churchRing as christRing } from './christChurchPlan'
@@ -373,6 +374,8 @@ openRings.set(millId, millRing)
 openRings.set(wc.id, wcRing)
 // The houses on Coleridge Road and Ashbury Terrace are longer, wider or stepped where the map is plain.
 for (const [id, walls] of coleridgeVillaRings) openRings.set(id, walls)
+// Three blocks of Ruth Bagnall Court stand behind their mapped front, and one has a corner open.
+for (const [id, walls] of bagnallRings) openRings.set(id, walls)
 // The tower of Castlebrae stands on open arches.
 const brae = points(castlebrae)
 if (brae.length === 16) openRings.set(castlebrae, castlebraeRing(brae))
