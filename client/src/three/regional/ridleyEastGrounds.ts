@@ -7,7 +7,7 @@ import { ring, course } from './newCourtStone'
 import { level } from './newnhamFawcett'
 import { broadTree } from './castleEndTrees'
 import { aged, brick, dress, face, iron, quad } from './ridleyEast'
-import { board, cornerPier, gate, gatePiers, hedges, leaves, lowWall, lowWalls, paved, pierTop, plateAt, shrubs, thicket, trees, yews } from './ridleyEastPlan' // prettier-ignore
+import { board, cornerPier, gate, gatePiers, gravelled, hedges, leaves, lowWall, lowWalls, paved, pierTop, plateAt, shrubs, thicket, trees, yews } from './ridleyEastPlan' // prettier-ignore
 
 // Front boundary of Ridley Hall: low walls, clipped yew, the listed gate
 // piers of Charles Luck with their scrolled iron gates, the gravel beside the
@@ -254,7 +254,7 @@ function domed(k: Kit) {
       k.box(0, top - 0.17, 0, 0.09, 0.36, 0.08, dress)
       k.box(0, top - 0.13, 0, 0.3, 0.1, 0.078, dress)
       for (const s of [-1, 1]) k.box(s * 0.14, top - 0.13, 0, 0.05, 0.14, 0.08, dress)
-      k.at(0, 1.15, h + 0.02, 0, () => name(k, 0.36, 'Entrance →'))
+      k.at(0, 1.15, h + 0.02, 0, () => name(k, 0.36))
     })
   )
 }
@@ -319,7 +319,7 @@ function leaf(k: Kit, a: Vec2, b: Vec2, h: number, scrolls: boolean) {
 }
 
 /** Dark board with the name, as it hung on a gate pier in 2008 and 2014 and stood by the avenue in 2017. */
-function name(k: Kit, w: number, second: string) {
+function name(k: Kit, w: number, second = '') {
   const back = '#2d1a1f',
     ink = '#e6e0dc',
     h = w * 1.28,
@@ -333,7 +333,7 @@ function name(k: Kit, w: number, second: string) {
     k.box(x * w * 2, h * y, 0.001, w * 0.045, h * 0.1, 0.004, ink, 0, 0, t)
   k.sign(0, h * 0.08, 0.002, w * 0.86, w * 0.2, 'Ridley Hall', back, ink, 0, style)
   k.box(0, -h * 0.1, 0.001, w * 0.76, 0.006, 0.004, ink)
-  k.sign(0, -h * 0.27, 0.002, w * 0.86, w * 0.14, second, back, ink, 0, style)
+  if (second) k.sign(0, -h * 0.27, 0.002, w * 0.86, w * 0.14, second, back, ink, 0, style)
 }
 
 /** Mixed shrubs grown together behind the wall on Newnham Walk. */
@@ -356,14 +356,16 @@ function growth(k: Kit) {
   }
 }
 
-/** A long strip in short parts, so that it keeps to the slope of the ground. */
+/** A four-sided piece of ground in parts of about four metres, so that it keeps to the slope. */
 const bands = ([a, b, c, d]: Vec2[]): Vec2[][] => {
+  const on = (p: Vec2, q: Vec2, t: number): Vec2 => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t],
+    at = (s: number, t: number) => on(on(a, b, s), on(d, c, s), t)
   const n = Math.max(1, Math.round(length(a, b) / 4)),
-    on = (p: Vec2, q: Vec2, t: number): Vec2 => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]
-  return Array.from({ length: n }, (_, i) => {
-    const s = i / n,
-      t = (i + 1) / n
-    return [on(a, b, s), on(a, b, t), on(d, c, t), on(d, c, s)]
+    m = Math.max(1, Math.round(length(a, d) / 4))
+  return Array.from({ length: n * m }, (_, i) => {
+    const s = i % n,
+      t = Math.floor(i / n)
+    return [at(s / n, t / m), at((s + 1) / n, t / m), at((s + 1) / n, (t + 1) / m), at(s / n, (t + 1) / m)]
   })
 }
 
@@ -375,28 +377,7 @@ export function ridleyGrounds(k: Kit) {
     hedges.forEach(({ a, b, height, depth }, i) => yew(k, a, b, height, depth, 71 + i))
     gatePiers.forEach((p) => pier(k, p, Math.PI / 2 + 0.0356))
     leaves.forEach(({ a, b, height }, i) => leaf(k, a, b, height, i < 2))
-    // Gravel between the drive and the walls, kept off the asphalt itself.
-    for (const ring of [
-      [
-        [-410.7, 453],
-        [-406.3, 453],
-        [-406.8, 484],
-        [-410.7, 484],
-      ],
-      [
-        [-410.7, 424.5],
-        [-405.7, 424.5],
-        [-406, 445.4],
-        [-410.7, 445.4],
-      ],
-      [
-        [-402.1, 453],
-        [-401.1, 453],
-        [-402.3, 487],
-        [-402.6, 484],
-      ],
-    ] as Vec2[][])
-      level(k, ring, 0.006, gravel)
+    for (const ring of gravelled) for (const part of bands(ring)) level(k, part, 0.006, gravel)
     // Bed and flagged margin at the foot of the wall.
     for (const [n, s] of [
       [424.6, 445.2],
@@ -451,8 +432,8 @@ export function ridleyGrounds(k: Kit) {
       h,
       r,
       clear: i ? 2.6 : 1.1,
-      girth: h / 40,
-      tints: i ? ['#93a868', '#a9ba7c', '#83985c'] : ['#7d9455', '#8ea564', '#6d8449'],
+      girth: h / 55,
+      tints: i ? ['#b4c986', '#c3d396', '#a3ba78'] : ['#9ab46c', '#abc37c', '#8ba65e'],
       bark: '#6a6155',
       limbs: i ? 16 : 12,
       sprays: i ? 34 : 40,

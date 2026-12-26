@@ -821,10 +821,13 @@ export function hallWing(k: Kit, base: number) {
     battlements(k, 0, split, hallCrown, 0.98, 0.36)
     battlements(k, split, w, { foot: 9.6, gap: 10.15, top: 10.65 }, 1, 0.38)
     band(k, split, w, 6.95)
-    k.box(split + 0.1, 9.2, -0.65, 0.2, 1.9, 1.3, brick)
+    k.box(split + 0.11, 9.2, -0.67, 0.2, 1.86, 1.3, brick)
     let from = 0
     for (const [x, half] of [...list(fronts.hallNorth).map(([x, w]) => [x, w / 2]), [w, 0]]) {
-      band(k, from, Math.max(from, x - half), 4.22)
+      // The string below the great windows steps down at the stair block.
+      const end = Math.max(from, x - half)
+      band(k, from, Math.min(end, split), 4.22)
+      if (end > split) band(k, split, end, 3.7)
       band(k, from, Math.max(from, x - half), 2.75)
       plinth(k, from, Math.max(from + 0.01, x - half), base, 0.45)
       from = x + half

@@ -218,11 +218,62 @@ const seam = (from: number, to: number, line: (t: number) => Vec2, depth: Vec2):
   line(from),
 ]
 export const paved: Vec2[][] = [
-  seam(-428, -413.6, byAvenue, [0, -2]),
-  seam(-409.1, -399.3, byAvenue, [0, -2]),
-  seam(404.2, 446.6, byRoad, [0.5, 0]),
-  seam(451.2, 489.7, byRoad, [0.5, 0]),
-  seam(-436.7, -406.8, byWalk, [0, 0.5]),
+  seam(-428, -399.3, byAvenue, [0, -2]),
+  seam(404.2, 489.7, byRoad, [0.5, 0]),
+  seam(-436.7, -402.6, byWalk, [0, 0.5]),
+  // The two street corners, the yard by the avenue and the ground between the gate and the arch.
+  [
+    [-399.3, 402.7],
+    [-399.3, 400.65],
+    [-397.95, 400.6],
+    [-397.9, 404.2],
+  ],
+  [
+    [-402.6, 491.1],
+    [-402.6, 490.3],
+    [-401, 489.6],
+    [-400.95, 491.1],
+  ],
+  [
+    [-427.4, 404],
+    [-413.1, 403.45],
+    [-413.1, 413.75],
+    [-427.4, 413.75],
+  ],
+  [
+    [-407.2, 445.4],
+    [-400, 445.4],
+    [-400.2, 453],
+    [-407.2, 453],
+  ],
+]
+/** Gravel on both sides of the drive, and the beds along the wall. */
+const edge = (z: number, side: -1 | 1) => -403.4 - (1.1 * (z - 410.2)) / 85.3 + side * 1.78
+export const gravelled: Vec2[][] = [
+  [
+    [-410.7, 453],
+    [edge(453, -1), 453],
+    [edge(484, -1), 484],
+    [-410.7, 484],
+  ],
+  [
+    [-410.7, 424.5],
+    [edge(424.5, -1), 424.5],
+    [edge(445.4, -1), 445.4],
+    [-410.7, 445.4],
+  ],
+  [
+    [edge(412, 1), 412],
+    [roadEast(412) - 6.1, 412],
+    [roadEast(445.4) - 6.1, 445.4],
+    [edge(445.4, 1), 445.4],
+  ],
+  [
+    [edge(453, 1), 453],
+    [roadEast(453) - 6.1, 453],
+    [roadEast(487) - 6.05, 487],
+    [edge(487, 1), 487],
+  ],
 ]
 /** Street name plate on two posts in front of the wall. */
 export const plateAt: Vec2 = [byRoad(406.6)[0] + 0.3, 406.6]
@@ -253,7 +304,7 @@ export const shrubs: [x: number, z: number, w: number, h: number][] = [
   [-406.6, 422.9, 1.6, 1.4],
   [-415.4, 412.5, 1.2, 1.9],
 ]
-export const board: Vec2 = [-413.95, 403.85]
+export const board: Vec2 = [-413.38, 403.95]
 
 const bayQuad = (id: string, span: Span, { x, half, front, out }: Bay, height: number) => {
   const to = at(span)
@@ -280,6 +331,8 @@ export const ridleySolids: Solid[] = [
     9
   ),
   ...yard.map((r, i) => plate('ridley-yard-' + i, plain, r.west, r.east, r.north, r.south, r.top)),
+  // The mapped corner lies a hand behind the wall that is drawn there.
+  plate('ridley-lodge-north', plain, -427, line.west, lodge.north - 0.1, lodge.north + 0.3, 3),
   ...lowWalls.flatMap((points, i) => solidLine('ridley-wall-' + i, points, lowWall.depth, lowWall.height)),
   ...gatePiers.map((p, i) => solidPost('ridley-gate-pier-' + i, p, gate.pier + 0.12, pierTop)),
   ...hedges.flatMap(({ a, b, height, depth }, i) => solidLine('ridley-hedge-' + i, [a, b], depth, height)),
