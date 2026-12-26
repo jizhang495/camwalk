@@ -28,7 +28,9 @@ export default {
       screen: false,
       homes: [
         ['w73484079', 'R', { garden: 'none', drive: 'none', paint: '#554439' }],
-        ['w73484070', 'L', { paint: '#464c52', doorStyle: 'half' }],
+        // The mapped turning head ends obliquely. Carry the short walk
+        // across the open apron beyond its last perpendicular.
+        ['w73484070', 'L', { paint: '#464c52', doorStyle: 'half', plot: 5.8, drive: 'none' }],
         ['w73484045', 'R', { paint: '#5a3932' }],
         ['w73484035', 'L', { paint: '#334b50' }],
         ['w73484090', 'R', { paint: '#614538', doorStyle: 'half' }],

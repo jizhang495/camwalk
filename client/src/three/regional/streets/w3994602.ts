@@ -309,7 +309,8 @@ export default {
             outrigger: false,
             rear: [5.1, 6.25, 'shed'],
             each: {
-              '0': { paint: '#374847', garden: 'privet' },
+              // Leave a clear approach where the row steps towards George Street.
+              '0': { paint: '#374847', garden: 'paved', door: 2.1 },
               '1': { paint: '#354958' },
               '2': { paint: '#674136', garden: 'rail' },
               '3': { paint: '#38443d', loft: ['light'] },

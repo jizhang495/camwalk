@@ -24,18 +24,15 @@ export default {
       porch: 'hood',
       door: 1.36,
       doorStyle: 'panel',
-      garden: 'wall',
-      gardenWall: gault,
+      // The playable edge follows the kerb here. Keep both front
+      // gardens open to leave a continuous approach to the court.
+      garden: 'open',
       drive: 'none',
       paving: 'flags',
       bins: false,
       homes: [
         ['w131311061', 'R', { eaves: 6.2, paint: '#21483d', stack: 'far', stackWall: gault, pots: 2 }],
-        [
-          'w131311057',
-          'L',
-          { eaves: 6, paint: '#434b54', wall: 'gault:#c1ab84', garden: 'open', porch: 'recess' },
-        ],
+        ['w131311057', 'L', { eaves: 6, paint: '#434b54', wall: 'gault:#c1ab84', porch: 'recess' }],
       ],
     },
     {

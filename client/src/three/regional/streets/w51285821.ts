@@ -73,7 +73,7 @@ export default {
       homes: [
         [
           'w137344389',
-          'RL',
+          'LR',
           {
             eaves: 5.8,
             ridge: 7.5,

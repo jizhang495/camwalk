@@ -102,8 +102,16 @@ export default {
           {
             each: {
               0: { paint: '#733a32', drive: 'front', paving: 'gravel' },
-              1: { paint: '#375044', garden: 'beds', porch: 'hood' },
-              2: { paint: '#584137', drive: 'front', paving: 'block', glazing: 'plain' },
+              // Keep the paired approaches clear at the turn into the footway.
+              1: { paint: '#375044', porch: 'hood', bins: false },
+              2: {
+                paint: '#584137',
+                door: 1.75,
+                drive: 'front',
+                paving: 'block',
+                glazing: 'plain',
+                bins: false,
+              },
             },
           },
         ],

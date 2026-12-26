@@ -17,7 +17,7 @@ export default {
   id: 'w133762427',
   name: 'Burrell’s Field, staircases I, J and K',
   partOf: 'w133762415',
-  view: [-743.1, -255.6, -737.7, -253.3, 4],
+  view: [-721.5, -228.7, -733.1, -248.8, 5.6],
   eaves: 7.4,
   roofRise: 5.5,
   mass(k, site) {

@@ -138,6 +138,8 @@ export default {
           {
             eaves: 8.3,
             ridge: 13.1,
+            stack: 'middle',
+            pots: 4,
             heads: [2.79, 5.27],
             tall: [1.66, 1.51],
             bandAt: [3.13, 5.71],

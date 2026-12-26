@@ -128,7 +128,7 @@ const model: BuildingDetail = {
   id: 'w333951298',
   name: 'The C3 Church',
   aliases: ['The C3 Centre', 'Cambridge Community Church'],
-  view: [2728.5, 410.2, 2722.85, 406.5, 3.85],
+  view: [2728.55, 414.8, 2722.74, 407.4, 4.3],
   eaves,
   roofRise: ridge - eaves,
   wall: brick,

@@ -14,7 +14,11 @@ import type { StreetStudy } from '../streetStudies'
 // roof (8.2 / 8.2 at w172667481) and infer w172667475 from its partner.
 // Every long rear wing here is already in the outline.
 
+// The playable edge follows the kerb on this side. Leave an unbroken
+// strip between it and the garden walls, with paths across the verge.
+const verge = { footway: 6.6, crossing: 4.65 }
 const pair = {
+  ...verge,
   type: 'stoneBayRow',
   edge: 0,
   outrigger: false,
@@ -45,6 +49,7 @@ export default {
     // A taller roof just behind the corner, with a broad front and short
     // return to Cherry Hinton Road. Keep the north end clear of the junction.
     {
+      ...verge,
       type: 'tallBayRow',
       edge: 0,
       eaves: 6.3,

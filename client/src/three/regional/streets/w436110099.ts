@@ -256,7 +256,7 @@ export default {
       homes: [
         [
           'w172298788',
-          'LRLRLRL',
+          'LRLRLRR',
           {
             each: {
               0: { paint: '#3e4541', garden: 'paved', lower: [[0.68, 1.42, 2]] },
@@ -265,7 +265,8 @@ export default {
               3: { paint: '#223c4a', paving: 'tiles' },
               4: { paint: '#772f2b', loft: ['light'] },
               5: { paint: '#444d34', coat: 'render:#ede5d6' },
-              6: { paint: '#4d4341', garden: 'paved' },
+              // Run flags to the end door on the recessed college side.
+              6: { paint: '#4d4341', garden: 'open', paving: 'flags', door: 1.27 },
             },
           },
         ],

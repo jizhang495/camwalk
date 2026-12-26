@@ -28,7 +28,13 @@ export default {
         }
       }
       riverDeck(k, 4.08, w - 0.15, 3.07, 1.19, 10, chalk)
-      for (const x of [4.12, 4 + bay, w - 0.19]) k.box(x, 1.45, 1.11, 0.17, 2.9, 0.17, chalk)
+      // Keep the supports against the jambs, clear of the riverside lane.
+      // Estimate stepped brackets under the projecting deck.
+      for (const x of [4.12, 4 + bay, w - 0.19]) {
+        k.box(x, 1.45, 0.085, 0.17, 2.9, 0.19, chalk)
+        k.box(x, 2.77, 0.57, 0.19, 0.18, 1.14, chalk)
+        k.box(x, 2.58, 0.32, 0.16, 0.2, 0.64, chalk)
+      }
       for (let i = 0; i < 5; i++) {
         const x = 4.31 + (i * (w - 4.62)) / 4
         for (const offset of [-0.18, 0, 0.18]) {
