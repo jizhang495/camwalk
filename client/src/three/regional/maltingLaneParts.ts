@@ -159,12 +159,16 @@ export function gothicSash(k: Kit, o: Opening, rise: number, cols = 4, rows = 4)
     k.box(x + m, (sill + spring) / 2, z + 0.034, 0.022, spring - sill, 0.03, white)
     for (const s of [-1, 1]) {
       const bar: Vec2[] = [[x + m, spring]]
+      const at = (a: number): Vec2 => [m + s * (r - r * Math.cos(a)), spring + r * Math.sin(a)]
+      const within = ([u, y]: Vec2) => Math.abs(u) < half && y < top(u) - 0.03
       for (let j = 1; j < 12; j++) {
-        const a = (j / 12) * 1.5,
-          u = m + s * (r - r * Math.cos(a)),
-          y = spring + r * Math.sin(a)
-        if (Math.abs(u) > half || y > top(u) - 0.04) break
+        let a = (j / 12) * 1.5
+        const inside = within(at(a))
+        // The last length runs on until it meets the frame.
+        if (!inside) for (let step = 1.5 / 24; step > 0.001; step /= 2) a += within(at(a)) ? step : -step
+        const [u, y] = at(a)
         bar.push([x + u, y])
+        if (!inside) break
       }
       if (bar.length > 1) strip(k, bar, 0.011, z + 0.02, 0.03, white)
     }
