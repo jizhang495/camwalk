@@ -1,0 +1,79 @@
+import type { StreetStudy } from '../streetStudies'
+
+// Causewayside, 1930s. The 2016 Fen Causeway appraisal describes the
+// flat parapet with pantile coping and three-storey white bays set
+// against brown brick. The companion range turns along the leat.
+// https://www.greatercambridgeplanning.org/media/1498/historic-core-appraisal-2016-fen-causeway.pdf
+// https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf
+// OSM alignment and EA 2022 height. Window rhythm, stair placements and
+// bay projections are estimates. Model the curved bays with splays.
+// The service way meets a change in wall angle. Keep the passage
+// inside the straight eastern stretch, slightly east of the survey node
+// at (-231.8, 642.2). Its precise width and clear height are unknown.
+export default {
+  blocks: [
+    [
+      'w87043727',
+      'cityFlats',
+      {
+        front: 6,
+        eaves: 8.6,
+        ridge: 8.6,
+        floors: 3,
+        wall: 'render:#eee9dc',
+        cover: 'pantile:#90513b',
+        frame: '#e9e8df',
+        trim: '#804631',
+        parapet: 0.42,
+        door: '#394846',
+        balcony: [0.78],
+        canopy: 'slab',
+        usual: ['wWw'],
+        pitch: 3.39,
+        bay: [2.86, 0.81],
+        finishes: { b: 'brick:#875a43' },
+        usualClad: ['b'],
+        streetClad: ['b'],
+        sizes: { w: [1.44, 1.36, 2], W: [2.21, 1.42, 3], T: [3.54, 2.54, 0] },
+        paths: false,
+        walls: {
+          1: ['WwCww', 'TwCww'],
+          3: ['wWgwww', 'wWDwww'],
+          4: ['wwgwWwwwgwWwwgwww', 'wwDwWwwwDwWwwDwww'],
+          5: ['wwW', 'wnw'],
+          6: ['CwWwCwwCwWwwCwCw', 'CwWwCwwCwWwwCwCw'],
+        },
+        widths: { 1: [3.98, 3.2, 4.1, 3.27, 3.32] },
+        bands: [[8.51, 0.19, 'tile:#894c37']],
+      },
+    ],
+    [
+      'w119612809',
+      'cityFlats',
+      {
+        front: 3,
+        eaves: 8.6,
+        ridge: 8.6,
+        floors: 3,
+        wall: 'render:#eee9dc',
+        cover: 'pantile:#90513b',
+        frame: '#e9e8df',
+        trim: '#804631',
+        parapet: 0.42,
+        door: '#394846',
+        balcony: [0.78],
+        canopy: 'slab',
+        usual: ['wWw'],
+        pitch: 3.39,
+        bay: [2.51, 0.58],
+        finishes: { b: 'brick:#875a43' },
+        usualClad: ['b'],
+        streetClad: ['b'],
+        sizes: { w: [1.44, 1.36, 2], W: [2.21, 1.42, 3], T: [3.54, 2.54, 0] },
+        paths: false,
+        walls: { 0: ['Www'], 1: ['CwWwwCwWwC', 'CwWwwCwWwC'], 2: ['wnw'], 3: ['wWgwCwwgwW', 'wWDwCwwDwW'] },
+        bands: [[8.51, 0.19, 'tile:#894c37']],
+      },
+    ],
+  ],
+} satisfies StreetStudy
