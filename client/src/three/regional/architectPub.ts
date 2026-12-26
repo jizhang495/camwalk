@@ -15,7 +15,7 @@ import { coat, dim, panel, sheet, type Coat } from './homeFinish'
 // https://www.rightmove.co.uk/properties/89738928 (June 2026, the back from the air).
 // Measured: ridge, eaves and the low back in the Environment Agency 1 m survey of
 // 11 December 2019. Estimates: chimney tops, the yard side and the windows at the back.
-const brick = coat('brick:#8c5f4a'),
+const brick = coat('brick:#825843'),
   nog = '#86503c',
   tiles = coat('plain:#483b34'),
   flatBrick = coat('brick:#7c4f3e'),

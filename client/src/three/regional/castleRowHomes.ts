@@ -182,7 +182,7 @@ export function terrace14(k: Kit, s: Site) {
   k.tri(soffit[0], soffit[3], soffit[2], '#4b4038')
   k.box(corner[0], d - 0.03, (o + p3[1]) / 2, 0.1, 0.12, o - p3[1], '#26282a')
   // Valley between the terrace and the wing.
-  const low: Point = [wing - 0.05, d, rear + 0.05]
+  const low: Point = [wing - 0.05, d, rear - o]
   lay([wing - 0.05, d, a[1] + 0.12], low, apex, end)
   lay(low, [2.3, d, rear - o], [2.3, top, m], apex)
   // The end house is a little deeper, so its slope runs on lower.

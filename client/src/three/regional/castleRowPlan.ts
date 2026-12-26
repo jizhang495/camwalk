@@ -107,7 +107,14 @@ export const portCars = [
 ]
 /** Bed with a low wall under the windows beside the car ports. */
 export const flatsBed = { l: 15, r: 18.7, out: 1.25, high: 0.5 }
+/** Shrubs between the deck and the path of the court: along the front, out from it, radius, height. */
+export const courtShrubs: [number, number, number, number][] = [
+  [3.4, -10.25, 0.45, 1.5],
+  [13.5, -10.2, 0.42, 1.25],
+  [15.1, -9.7, 0.5, 1.6],
+]
 const flatsEdges: Solid[] = [
+  ...courtShrubs.map(([x, z, r, h], i) => solidPost('castle-row-shrub-' + i, at(x, z), r * 1.3, h)),
   solidQuad('castle-row-port', [at(-0.27, -7.96), at(0, 0), at(0.34, 0), at(0.1, -7.97)], 6),
   ...piers.flatMap(([l, r], i) => [
     solidBox('castle-row-pier-a' + i, at, (l + r) / 2, -row.wall / 2, r - l, row.wall, 2.6),
