@@ -15,7 +15,7 @@ export const steel = 'enamel:#3f474d',
   zinc = 'metal:#858d92',
   zincDark = 'metal:#62696f',
   /** Glazing of shops and lounges. The rooms behind it are dark by day. */
-  dim = 'shopWindow:#52595c'
+  dim = 'glass:#333f45'
 export const sides = [-1, 1]
 
 /** A window or panel by its middle, sill and size. */
@@ -260,7 +260,7 @@ export function glazedFront(k: Kit, f: Front, lined: string) {
   lining(k, l, foot, r, top, 0, z - 0.06, lined)
   k.box(x, (foot + head) / 2, z - 0.05, w, head - foot, 0.02, dim)
   if (band) {
-    k.box(x, top - band / 2, z + 0.03, w, band, 0.12, louvre)
+    k.box(x, top - band / 2 + 0.005, z + 0.03, w, band - 0.01, 0.12, louvre)
     for (let i = 1; i < w / 0.16; i++)
       k.box(l + i * 0.16, top - band / 2, z + 0.1, 0.045, band - 0.2, 0.03, steel)
     k.box(x, top - 0.05, z + 0.1, w, 0.1, 0.06, steel)

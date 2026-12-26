@@ -10,8 +10,8 @@ import { along } from './wallFrame'
 // mansards, stone bays with pierced parapets, raised doors and railed areas. Every painter
 // works in the frame of the front: X from its left end, Y above the foundation, +Z outdoors.
 // Eaves, the break of the roof and the ridge follow the 2022 lidar surface.
-export const gault = 'stock:#e4dedb',
-  sooty = 'stock:#c4bcb8',
+export const gault = 'stock:#e8e0ca',
+  sooty = 'stock:#c8bfa9',
   stone = 'portland:#c6b69d',
   darkStone = 'portland:#8f826d',
   slate = 'slate:#9a9fa6',

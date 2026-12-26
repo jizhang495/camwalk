@@ -13,8 +13,8 @@ import type { BuildingDetail } from './types'
 // The same page says that permission was given in 2026 to replace it. The model shows it as
 // it stood in June 2024. The brass plates carry no lettering. Heights follow the 2022 lidar
 // surface. The other walls have not been photographed and are estimates.
-const red = 'stock:#e6a09c',
-  old = 'stock:#bf948c',
+const red = 'stock:#eea590',
+  old = 'stock:#c99c88',
   coping = 'portland:#b9b3a5',
   brown = 'enamel:#5b3a33',
   tile = 'slate:#c98a63',
@@ -33,7 +33,7 @@ function glazedPorch(k: Kit) {
     spring = 3.05,
     R = w / 2 - 0.02,
     deep = 4.2
-  k.box(x, spring / 2, z - 0.04, w, spring, 0.02, 'shopWindow:#584d45')
+  k.box(x, spring / 2, z - 0.04, w, spring, 0.02, 'glass:#3d3a36')
   const posts = [l + 0.05, l + 0.68, x, r - 0.68, r - 0.05]
   for (const u of posts) k.box(u, spring / 2, z, u === x ? 0.09 : 0.1, spring, 0.1, brown)
   k.box(x, spring - 0.2, z + 0.02, w, 0.5, 0.12, brown)

@@ -15,8 +15,8 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/6615540 (September 2020)
 // Eaves, ridge and the line of the west front follow the 2022 lidar surface. The east and
 // north sides have not been photographed. Their windows are estimates.
-const brick = 'stock:#f6f4fb',
-  strap = 'stock:#b58c80',
+const brick = 'stock:#fffaea',
+  strap = 'stock:#b98f78',
   stone = 'portland:#efe4cb',
   slate = 'slate:#a2a8ae',
   lead = 'metal:#6f7a86',
@@ -280,6 +280,9 @@ const model: BuildingDetail = {
             k.box(0.03, 1.25, 0.03, 0.07, 2.7, 0.09, dark)
             k.box(w / 2, 0.02, 0.03, w, 0.3, 0.09, dark)
           })
+          // Brick closes both ends of the glass.
+          if (i === 0) along(k, [0, 0], [0, -0.6], (n) => pane(k, 0, base, n, 3.4, 0, brick))
+          if (i === steps - 1) along(k, [w, -0.6], [w, 0], (n) => pane(k, 0, base, n, 3.4, 0, brick))
           if (i % 4 === 0) k.cyl(0, 1.2, -0.12, 0.11, 0.11, 2.9, stone, 12)
         })
       }

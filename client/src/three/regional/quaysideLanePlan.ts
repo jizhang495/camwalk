@@ -22,15 +22,24 @@ export const hotelFits = outer.length === 15 && hole.length === 7
 /** S runs along the front to Jordan's Yard from its north end, D into the building. */
 export const yard = hotelFits ? axes(outer[1], outer[2]) : axes([0, 0], [1, 0])
 const at = (s: number, d: number) => yard.map([s, d])
-/** Open floor behind the front to Jordan's Yard, in metres S and D. The court begins at `deep`. */
+/** Open floor behind the front to Jordan's Yard, in metres S and D. The court begins at `courtEdge`. */
 export const undercroft = {
   from: 1.25,
   to: 10.7,
   walk: 3,
   first: [1.25, 4.6] as Vec2,
   second: [7.6, 10.7] as Vec2,
-  deep: 11.86,
   clear: 3,
+}
+/** The front to the court is not quite parallel to the one on Jordan's Yard. */
+export const courtEdge = (s: number): Vec2 => {
+  const [f, g] = hotelFits
+    ? [yard.local(hole[5]), yard.local(hole[6])]
+    : [
+        [1, 0],
+        [0, 0],
+      ]
+  return at(s, f[1] + ((s - f[0]) * (g[1] - f[1])) / (g[0] - f[0]))
 }
 /** Brick piers under the front to Jordan's Yard: middle in S and D, and size. */
 export const piers = [4.7, 7.5].map((s) => ({ s, d: 0.24, size: 0.4 }))
@@ -74,12 +83,12 @@ const hotel = site(hotelId)
 if (hotel && hotelFits) {
   const p = outer,
     [A, B, C, D, E, F, G] = hole,
-    { from, to, walk, first, second, deep } = undercroft
+    { from, to, walk, first, second } = undercroft
   laneOpen.set(hotel, {
     solid: [
-      [p[0], p[1], at(from, 0), at(from, deep), G, A, B, p[9], ...northBow, p[11], p[12], p[13], p[14]],
-      [p[2], p[3], p[4], p[5], p[6], ...southBow, p[8], C, D, E, F, at(to, deep), at(to, 0)],
-      [at(first[1], walk), at(second[0], walk), at(second[0], deep), at(first[1], deep)],
+      [p[0], p[1], at(from, 0), courtEdge(from), G, A, B, p[9], ...northBow, p[11], p[12], p[13], p[14]],
+      [p[2], p[3], p[4], p[5], p[6], ...southBow, p[8], C, D, E, F, courtEdge(to), at(to, 0)],
+      [at(first[1], walk), at(second[0], walk), courtEdge(second[0]), courtEdge(first[1])],
       ...piers.map(({ s, d, size: q }) =>
         [
           [s - q / 2, d - q / 2],
@@ -91,8 +100,8 @@ if (hotel && hotelFits) {
     ],
     ceilings: [
       [at(from, 0), at(to, 0), at(to, walk), at(from, walk)],
-      [at(first[0], walk), at(first[1], walk), at(first[1], deep), at(first[0], deep)],
-      [at(second[0], walk), at(second[1], walk), at(second[1], deep), at(second[0], deep)],
+      [at(first[0], walk), at(first[1], walk), courtEdge(first[1]), courtEdge(first[0])],
+      [at(second[0], walk), at(second[1], walk), courtEdge(second[1]), courtEdge(second[0])],
       [B, C, p[8], p[9]],
     ],
     walks: [
@@ -115,6 +124,17 @@ export const beds = {
 export const bedRing = (): Vec2[] => {
   const { l, r, deep } = beds.north
   return [court.map([l, 0]), court.map([r, 0]), court.map([r, -deep]), court.map([l, -deep])]
+}
+/** Timber bench along the front of the bed. */
+export const benchRing = (): Vec2[] => {
+  const { l, r, deep } = beds.north,
+    [near, far] = [-deep, -deep - 0.42]
+  return [
+    court.map([l + 0.2, near]),
+    court.map([r - 0.2, near]),
+    court.map([r - 0.2, far]),
+    court.map([l + 0.2, far]),
+  ]
 }
 export const tables: Vec2[] = [
   [116.4, -578.6],
@@ -336,11 +356,29 @@ export const laneSolids: Solid[] = [
   ...(hotelFits
     ? [
         solidQuad('wilde-bed', bedRing() as [Vec2, Vec2, Vec2, Vec2], 1.4),
+        solidQuad('wilde-bench', benchRing() as [Vec2, Vec2, Vec2, Vec2], 0.5),
         ...solidLine('wilde-hedge', hedge, 0.8, 1.5),
         ...tables.map((p, i) => solidPost('wilde-table-' + i, p, 0.8, 2.5)),
       ]
     : []),
   ...(oddFits ? rowSolids(oddRow, 'portugal-odd') : []),
+  // The gable on New Park Street stands up to 0.5 m outside the mapped outline.
+  ...(oddFits
+    ? [
+        solidQuad(
+          'portugal-odd-gable',
+          (
+            [
+              [39, 0.05],
+              [oddRow.front.w + 0.03, 0.02],
+              [oddRow.front.w + 0.03, 8.2],
+              [39, 8.2],
+            ] as Vec2[]
+          ).map(oddRow.front.map) as [Vec2, Vec2, Vec2, Vec2],
+          8
+        ),
+      ]
+    : []),
   ...(evenFits ? rowSolids(evenRow, 'portugal-even') : []),
   ...rampWalls.flatMap((line, i) => solidLine('synagogue-ramp-' + i, line, 0.24, 0.9)),
 ]

@@ -3,6 +3,7 @@ import { terrain, type Kit } from '../kit'
 import { pitch, plate, rect } from '../regional/magdaleneRiver'
 import {
   bedRing,
+  courtEdge,
   hedge,
   hotelFits,
   hotelId,
@@ -49,10 +50,10 @@ import type { BuildingDetail } from './types'
 // old car park, so every height comes from the number of storeys: 3.65 m to the first
 // floor and 2.75 m from there on. The backs towards Portugal Place, Blackmoor Head Yard
 // and Jordan's Yard have not been photographed. Their windows and heights are estimates.
-const brown = 'stock:#c6b6b0',
-  soldier = 'stock:#b3a29c',
-  buff = 'stock:#f6ecea',
-  buffSoldier = 'stock:#e4d8d3',
+const brown = 'stock:#cbbda6',
+  soldier = 'stock:#b6a792',
+  buff = 'stock:#faf1dc',
+  buffSoldier = 'stock:#e6dbc5',
   stone = 'portland:#efe3cf',
   render = 'matte:#e6e4dd',
   greyRender = 'matte:#b9bfc4',
@@ -169,7 +170,7 @@ function stoneBay(k: Kit, l: number, r: number, kind: 'gate' | 'shop', base: num
       k.box(l + w * t, (first + 9.6) / 2, 0.06, 0.1, 9.6 - first, 0.13, stone)
     k.box(x, 9.64, -0.24, w, 0.13, 0.82, stone)
     k.box(x, first + 0.04, 0.05, w, 0.12, 0.14, stone)
-    if (kind === 'shop') glazedFront(k, { l, r, foot: 0, top: first, panes: 1 }, steel)
+    if (kind === 'shop') glazedFront(k, { l: l + 0.015, r: r - 0.015, foot: 0, top: first, panes: 1 }, steel)
     else {
       k.box(x, 1.45, -0.18, w, 2.9, 0.06, 'enamel:#2c3338')
       for (let i = 0; i < w / 0.17; i++) k.box(l + 0.06 + i * 0.17, 1.45, -0.1, 0.075, 2.9, 0.1, steel)
@@ -206,7 +207,7 @@ function roofLight(k: Kit, x: number, y0: number, z0: number, y1: number, z1: nu
 
 /** Glazed link over the way in from Park Street. */
 function link(k: Kit, w: number) {
-  const b = undercroft.clear,
+  const b = undercroft.clear + 0.02,
     t = 15.2
   k.box(w / 2, (b + t) / 2, -0.12, w, t - b, 0.04, 'glass:#54748a')
   for (const x of [0.05, w / 3, (2 * w) / 3, w - 0.05]) k.box(x, (b + t) / 2, -0.05, 0.08, t - b, 0.14, steel)
@@ -282,17 +283,24 @@ function pavements(k: Kit, P: Vec2[]) {
   pave(k, [P[7], P[8], P[9], P[10], [141.8, -601.3]], granite)
   pave(k, [P[10], P[11], [140.2, -611.4], [141.8, -601.3]], granite)
   pave(k, [P[11], P[12], [125.4, -625.4], [140, -625.2], [140.2, -611.4]], granite)
-  strip(P[1], P[2], 5, -0.4, 0)
+  pave(k, [P[0], P[1], P[2], [103, -556], [94.5, -556], [88.6, -560]], granite)
+  // Asphalt under the barriers of the car park.
+  const mouth = axes(P[11], P[12])
+  pave(
+    k,
+    [mouth.map([3, 0]), mouth.map([10.1, 0]), mouth.map([10.1, 1.5]), mouth.map([3, 1.5])],
+    'asphalt:#a5a29b'
+  )
 }
 
 function courtGround(k: Kit) {
   if (k.scope === 'building') return
-  const { from, to, deep } = undercroft,
+  const { from, to } = undercroft,
     at = (s: number, d: number) => yard.map([s, d])
   const tint = 'flags:#d9cfba'
   terrain(k, () => {
-    k.convexGround([at(from, -0.4), at(to, -0.4), at(to, deep + 0.1), at(from, deep + 0.1)], 0.02, tint)
-    k.convexGround([at(-5.5, deep), at(12.4, deep), at(12.65, 25.8), at(-6.4, 24.5)], 0.02, tint)
+    k.convexGround([at(from, -0.4), at(to, -0.4), courtEdge(to), courtEdge(from)], 0.02, tint)
+    k.convexGround([courtEdge(-5.5), courtEdge(12.4), at(12.65, 25.8), at(-6.4, 24.5)], 0.02, tint)
     k.convexGround([at(-6.6, 24.4), at(12.65, 25.7), at(-2.3, 34), at(-2.1, 38.5), at(-6, 38.5)], 0.02, tint)
     // Planted bed in a corten edge along the north-west wall, with a timber bench before it.
     const [a, b, c, d] = bedRing()
@@ -349,7 +357,7 @@ const model: BuildingDetail = {
     if (!hotelFits || P.length !== 15 || H?.length !== 7) return false
     const [A, B, C, D, E, F, G] = H,
       base = k.scope === 'building' ? -0.12 : -0.5,
-      { from, to, walk, first: one, second: two, deep, clear } = undercroft,
+      { from, to, walk, first: one, second: two, clear } = undercroft,
       at = (s: number, d: number) => yard.map([s, d])
     const front = axes(P[4], P[5]),
       R1 = front.map([31.1, 0]),
@@ -674,7 +682,7 @@ const model: BuildingDetail = {
       windowWall(k, rect(0, clear, w, high), grid([1.9, 5.1, 8.3, 11.5], sills, 1.02, 1.55), brown)
       pane(k, 0, base, from, clear, 0, brown)
       pane(k, to, base, w, clear, 0, brown)
-      k.box((from + to) / 2, clear + 0.14, 0.02, to - from, 0.28, 0.1, steel)
+      k.box((from + to) / 2, clear + 0.12, 0.02, to - from, 0.28, 0.1, steel)
       for (const { s, d, size } of piers) k.box(s, clear / 2 + base / 2, -d, size, clear - base, size, brown)
       zincFace(
         k,
@@ -688,7 +696,7 @@ const model: BuildingDetail = {
     })
     along(k, F, G, (w) => {
       const f = axes(F, G),
-        cut = [two[1], two[0], one[1], one[0]].map((s) => f.local(at(s, deep))[0]),
+        cut = [two[1], two[0], one[1], one[0]].map((s) => f.local(courtEdge(s))[0]),
         xs = [2.2, 6, 9.8, 13.6, 16.4]
       windowWall(k, rect(0, clear, w, high), grid(xs, sills, 1.02, 1.65), brown, { reveal: 0.12 })
       pane(k, 0, base, cut[0], clear, 0, brown)
@@ -698,7 +706,7 @@ const model: BuildingDetail = {
         [cut[0], cut[1]],
         [cut[2], cut[3]],
       ])
-        k.box((a + b) / 2, clear + 0.14, 0.02, b - a, 0.28, 0.1, steel)
+        k.box((a + b) / 2, clear + 0.12, 0.02, b - a, 0.28, 0.1, steel)
       zincFace(
         k,
         0,
@@ -709,14 +717,14 @@ const model: BuildingDetail = {
         xs.map((x) => light(x, 13.15, 1.02, 1.75))
       )
     })
-    soffit(k, [at(from, 0), at(to, 0), at(to, deep), at(from, deep)], clear, 'matte:#d5d1c6')
+    soffit(k, [at(from, 0), at(to, 0), courtEdge(to), courtEdge(from)], clear, 'matte:#d5d1c6')
     const wallTo = (a: Vec2, b: Vec2, tint: string) =>
       along(k, a, b, (w) => pane(k, 0, base, w, clear, 0, tint))
-    wallTo(at(from, deep), at(from, 0), render)
-    wallTo(at(to, 0), at(to, deep), render)
+    wallTo(courtEdge(from), at(from, 0), render)
+    wallTo(at(to, 0), courtEdge(to), render)
     wallTo(at(one[1], walk), at(two[0], walk), render)
-    wallTo(at(two[0], walk), at(two[0], deep), brown)
-    wallTo(at(one[1], deep), at(one[1], walk), brown)
+    wallTo(at(two[0], walk), courtEdge(two[0]), brown)
+    wallTo(courtEdge(one[1]), at(one[1], walk), brown)
     for (const s of [3, 9.1])
       for (const d of [1.5, 5, 8.5])
         k.cyl(
@@ -798,7 +806,7 @@ const model: BuildingDetail = {
       along(k, a, b, (w) => {
         const xs = Array.from({ length: Math.floor(w / 3.8) }, (_, i) => 1.9 + i * 3.8)
         pane(k, 0, garden - 0.2, w, high, 0, brown)
-        for (const x of xs) steelWindow(k, light(x, sills[2], 1.02, 1.5), 0.02)
+        for (const x of xs) steelWindow(k, light(x, sills[2], 1.02, 1.5), 0.05)
         zincFace(
           k,
           0,

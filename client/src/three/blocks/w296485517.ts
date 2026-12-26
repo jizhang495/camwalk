@@ -12,7 +12,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/5333092 (2 April 2017, the side to the lane)
 // The college on the board of 2011 has left, so the board is not shown. Heights follow the
 // 2022 lidar surface. The walls to the garden have not been photographed and are estimates.
-const brick = 'stock:#dccac4',
+const brick = 'stock:#ddcbb3',
   coping = 'portland:#cfcabd',
   white = 'matte:#eceae4',
   roofing = 'matte:#5e6365'
@@ -82,6 +82,7 @@ const model: BuildingDetail = {
         k.box(0.2, 1.35, 0.28, 0.05, 2.75, 0.5, steel)
       })
       pane(k, 0, base, from, head, 0, brick)
+      along(k, [w, -deep], [w, 0], (n) => pane(k, 0, base, n, head, 0, white))
       k.box(w / 2, head - 0.01, -deep / 2, w, 0.03, deep, '#dedbd2')
       // Deep canopy with a white edge, round the corner to the lane.
       k.box(w / 2 - 0.3, head + 0.1, 0.35, w + 0.9, 0.3, 1.5, white)
@@ -160,7 +161,7 @@ const model: BuildingDetail = {
         [38.8, -608.8],
         [33.9, -606.6],
       ],
-      'herringbone:#b9ab9c'
+      'herringbone:#e3dccf'
     )
     // Lantern over the lower roof.
     const [x, z] = at(6.4, 7)
