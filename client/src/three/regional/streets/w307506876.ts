@@ -136,7 +136,8 @@ function row(wide: number, deep: number, back: number, homes: Home[]): HomeRow['
     )
     const start = Math.max(left, homes[i - 1] ? reach(homes[i - 1], deep) : 0)
     const beyond = !i && !lot.lane
-    fences.push(['fence', [beyond ? -1.2 : 0, beyond ? 1 : start + 0.1], [beyond ? -1.2 : 0, stop], 1.7])
+    if (beyond) fences.push(['fence', [-1.2, 1], [-1.2, stop], 1.7])
+    else if (stop > start + 0.6) fences.push(['fence', [0, start + 0.1], [0, stop], 1.7])
     const level = (u: number) => b0 + ((b1 - b0) * u) / wide
     if (!shed) fences.push(['fence', [0, b0], [wide - 1.1, level(wide - 1.1)], 1.75])
     else {
@@ -478,7 +479,7 @@ export default {
         [
           'w430755266',
           'L',
-          { gabled: 7, near: [2.1, 2.6], lane: true, back: [15.8, 23.4] },
+          { gabled: 7, near: [2.1, 2.6], lane: true, back: [9.9, 23.4] },
           { ...end('left'), ...gable(), screen: false, garden: 'hedge', paint: '#eceae4' },
         ],
         [
