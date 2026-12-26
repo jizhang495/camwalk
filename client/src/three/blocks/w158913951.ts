@@ -769,7 +769,7 @@ function gardenSide(k: Kit, foot: number) {
     })
     // Front of the wing where it stands clear of the old range.
     k.at(0, 0, -11.5, 0, () => panel(k, l, r, 5, top - 0.1, 0, libraryBrick))
-    k.box((l + r) / 2, top - 0.15, (rear - 11.5) / 2, r - l, 0.08, -11.5 - rear, lead)
+    k.box((l + r) / 2, top - 0.15, (rear - 11.5) / 2, r - l - 0.04, 0.08, -11.54 - rear, lead)
     // Low link between the wing and the range, and glass under the nave eaves.
     k.box(axis + s * 4, 5.35, -10.2, 2.7, 0.1, 2.7, lead)
     k.at(axis + s * neck, 0, 0, (s * Math.PI) / 2, () => {

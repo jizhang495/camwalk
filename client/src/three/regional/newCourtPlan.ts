@@ -278,7 +278,7 @@ export const borders = {
   back: cloister.south + 0.62,
   front: 6.75,
   /** Front of the tall plants in the back row. */
-  tall: 5.2,
+  tall: 4.9,
 }
 const westRow = [-50.9, -49.2, -47.3, -45.6, -43.8, -42.1, -40.4, -38.7, -37.2],
   eastRow = [35.3, 37.1, 39, 40.8, 42.6, 44.3]
