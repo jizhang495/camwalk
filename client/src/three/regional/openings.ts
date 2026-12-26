@@ -20,6 +20,7 @@ import { doors, toMap, type UV } from './rayDolbyDecks'
 import { criminology, criminologyRing, teachingCeilings } from './teachingPlan'
 import { cafeRing, greenhalghRing } from './wesleyRangesPlan'
 import { unionId, unionRing } from './unionPlan'
+import { championId, championRing } from './kingStreetPlan'
 
 // The map draws one outline for all storeys. These buildings stand open below
 // or beside an upper floor, so walkers need the outline of the lower walls.
@@ -82,6 +83,8 @@ const [, , , , north, south] = points('w172791751')
 if (north && south) openRings.set('w172791751', hawkesRing(north, south))
 // The entrance gables of the Cambridge Union stand side by side, with steps and beds before them.
 openRings.set(unionId, unionRing)
+// The corner door of the Champion of the Thames stands back under the first floor.
+openRings.set(championId, championRing(points(championId)))
 
 /** Upper storeys and door canopies above open ground, as ceilings for the camera. */
 export const overhead: { roof: Vec2[]; low: number; high: number }[] =
