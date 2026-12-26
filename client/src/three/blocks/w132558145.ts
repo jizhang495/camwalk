@@ -47,7 +47,7 @@ import type { BuildingDetail } from './types'
 // The camera of the first photograph was solved with the surveyed length of 34.4 m. Its
 // heights agree with the survey of 2022 at the eaves and on the plant room to 0.2 m.
 // All heights below are metres over the top of the concrete band.
-const brick = 'stock:#968e8a',
+const brick = 'stock:#949799',
   concrete = 'portland:#a8abb0',
   rough = 'portland:#989a9e',
   cream = 'matte:#d9d6cb',

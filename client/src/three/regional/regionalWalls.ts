@@ -47,6 +47,7 @@ import { stMartinSolids } from './stMartinPlan'
 import { selwynSolids } from './selwynPlan'
 import { sidgwickHallSolids } from './sidgwickHallsPlan'
 import { sidgwickSolids } from './sidgwickPlan'
+import { settingSolids } from './sidgwickSetting'
 import { raisedSolids } from './sidgwickRaisedPlan'
 import { suezHomesSolids } from './suezHomesPlan'
 import { teachingSolids } from './teachingPlan'
@@ -162,6 +163,7 @@ export const regionalWalls = [
   ...stMartinSolids,
   ...suezHomesSolids,
   ...economicsSolids,
+  ...settingSolids,
   ...catharineSolids,
   ...cloughSolids,
   ...kennedySolids,

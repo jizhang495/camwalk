@@ -25,6 +25,7 @@ import {
 } from './sidgwickHallsPlan'
 import { shrub, tree, yewHedge, type Species } from './sidgwickPlanting'
 import { lay } from './sidgwickPrecinct'
+import { settingGround } from './sidgwickSettingGround'
 
 // Asphalt car park between the halls and Sidgwick Avenue, painted with Lady
 // Mitchell Hall. The kerb by the hall, the row of cars, the bay lines and the board
@@ -94,6 +95,7 @@ const glossy: Species = {
 
 export function hallGrounds(k: Kit) {
   if (k.scope === 'building') return
+  settingGround(k, 'halls')
   terrain(k, () => {
     lay(k, { ring: map(asphalt), y: drive, finish: tarmac })
     for (const { u, from, count } of bays)

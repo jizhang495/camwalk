@@ -31,6 +31,7 @@ import {
 } from '../regional/economicsFronts'
 import { along } from '../regional/sidgwickFronts'
 import { shrub } from '../regional/sidgwickPlanting'
+import { settingGround } from '../regional/sidgwickSettingGround'
 import { yawOf } from '../streetPlan'
 import { walkHeight } from '../walkHeight'
 import type { BuildingDetail } from './types'
@@ -386,11 +387,15 @@ const detail: BuildingDetail = {
     const d = Math.hypot(nw[0] - ne[0], nw[1] - ne[1])
     lantern(k, site, se, ne, [(nw[0] - ne[0]) / d, (nw[1] - ne[1]) / d])
     if (k.scope === 'building') return true
+    settingGround(k, 'economics')
+    // Loose shrubs of different heights, with low ones in front, as in 2000 and 2024.
     for (const [l, r, out, high] of bushes) {
-      const n = Math.round((r - l) / 1.05)
+      const n = Math.round((r - l) / 1.3)
       for (let i = 0; i < n; i++) {
-        const [x, z] = terrace(l + ((i + 0.5) * (r - l)) / n, out * (0.48 + 0.08 * (i % 2)))
-        shrub(k, x, z, out * 0.95, high * [1, 0.82, 0.94, 0.75][i % 4], i)
+        const u = l + ((i + 0.5) * (r - l)) / n,
+          h = high * [1.12, 0.84, 1.2, 0.7, 0.98][i % 5]
+        shrub(k, ...terrace(u, out * 0.46), out * 1.22, h, i)
+        shrub(k, ...terrace(u + 0.55, out * 0.78), out * 0.7, h * 0.52, i + 20)
       }
     }
     return true

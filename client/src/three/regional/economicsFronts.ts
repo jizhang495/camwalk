@@ -20,7 +20,7 @@ import { along, cover, footing, front, type Point } from './sidgwickFronts'
 //   https://www.geograph.org.uk/photo/783077
 // Court side above the Lady Mitchell Hall, 15 September 2018:
 //   https://commons.wikimedia.org/wiki/File:Cmglee_Cambridge_University_Lady_Mitchell_Hall.jpg
-export const brick = 'stock:#cbbda8',
+export const brick = 'stock:#c0b9aa',
   concrete = 'plaster:#aea491',
   shade = 'plaster:#77705f',
   steel = 'metal:#5b6366',

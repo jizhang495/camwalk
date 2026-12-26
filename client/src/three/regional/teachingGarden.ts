@@ -6,6 +6,7 @@ import { balusters } from './sidgwickFronts'
 import { hoops } from './sidgwickFurniture'
 import { yewHedge } from './sidgwickPlanting'
 import { lay, slabs } from './sidgwickPrecinct'
+import { settingGround } from './sidgwickSettingGround'
 import {
   birches,
   bridge,
@@ -429,6 +430,7 @@ function hornbeam(k: Kit, h: number, r: ReturnType<typeof rng>) {
 /** Setts with upright hornbeams south of the Lecture Block, and the cycle stands behind it. */
 export function hallGround(k: Kit) {
   if (k.scope === 'building') return
+  settingGround(k, 'lectures')
   terrain(k, () => {
     lay(k, {
       ring: rect(12.2, 34.2, hall.deep + 0.1, 27.5).map((q) => inHall(...q)),

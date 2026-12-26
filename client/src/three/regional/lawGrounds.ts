@@ -2,6 +2,7 @@ import { rigid, terrain, type Kit } from '../kit'
 import { lawAt, lawBins, lawConifer, lawGinkgos, lawRacks, lawRings, lawTurn, promenadeLine } from './lawPlan'
 import { hoops } from './sidgwickFurniture'
 import { ginkgo, tree, type Species } from './sidgwickPlanting'
+import { settingGround } from './sidgwickSettingGround'
 
 // Trees, stands and the lawn beside the Faculty of Law. The paving itself
 // belongs to the precinct, see sidgwickPrecinct.ts. Sources stand with the model
@@ -24,6 +25,7 @@ const fuller: Species = { ...ginkgo, clear: 2.2, leaves: 620, size: 0.45, limbs:
 
 export function lawGrounds(k: Kit) {
   if (k.scope === 'building') return
+  settingGround(k, 'law')
   for (const [u, scale] of lawGinkgos) tree(k, ...lawAt(u, promenadeLine), fuller, scale)
   for (const [a, b, count, pattern] of lawRacks)
     hoops(k, lawAt(a, promenadeLine), lawAt(b, promenadeLine), count, pattern)

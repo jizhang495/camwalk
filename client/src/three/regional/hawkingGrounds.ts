@@ -4,11 +4,12 @@ import { region } from '../../geo/region'
 import { rigid, terrain, type Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 import type { Side } from './hawkingShell'
-import { bedWall, board, lamps, planted, rampWalls, tables, wallDepth, type Planted } from './hawkingSetting'
-import { court, shrub, tree } from './sidgwickPlanting'
+import { bedWall, board, lamps, planted, rampWalls, tables, wallDepth } from './hawkingSetting'
+import { plant } from './hawkingTrees'
+import { shrub } from './sidgwickPlanting'
 import { lay } from './sidgwickPrecinct'
+import { settingGround } from './sidgwickSettingGround'
 
-type V = [number, number, number]
 const render = 'render:#dedbd1',
   cap = 'portland:#d9cdbf',
   gravel = 'xuGravel:#d9c7a4',
@@ -28,79 +29,6 @@ function lowWall(k: Kit, line: Vec2[], height: number, coping: string) {
       })
     )
   }
-}
-
-/** Hanging boughs of cut-out twigs round a dark core without gaps. */
-function conifer(k: Kit, { at: [x, z], h, r, girth, kind }: Planted) {
-  const next = rng(Math.round(Math.abs(x * 41 + z * 23)))
-  const red = kind === 'redwood',
-    tints = red ? ['#8b9c6e', '#9cad7e', '#788a5f', '#aab786'] : ['#7a9a8c', '#8ba99b', '#6a8c7e', '#9ab2a4'],
-    bark = red ? 'matte:#6b4a3c' : 'matte:#6a5b4e',
-    low = red ? 0.9 : 0.8
-  // Boughs form uneven storeys, so the outline is never a plain cone.
-  const reach = (t: number) => r * (red ? Math.min(1, 0.74 + t * 2) * (1 - t) ** 0.72 : (1 - t) ** 0.85) + 0.12
-  const uneven = (t: number, a: number) =>
-    1 + 0.13 * Math.sin(t * h * 1.9 + 2.1 * Math.sin(a)) + 0.09 * Math.sin(3 * a + t * 17)
-  rigid(k, k.ground(x, z), () => {
-    k.cyl(x, h * 0.2, z, girth * 0.62, girth, h * 0.42, bark, 10)
-    k.cyl(x, 0.25, z, girth, girth * 1.18, 0.8, bark, 10)
-    const tiers = 6
-    for (let i = 0; i < tiers; i++) {
-      const [y, g] = [i, i + 1].map((j) => low + 0.9 + (h - low - 1.1) * (j / tiers))
-      const at = (y: number) => Math.max(0.02, reach((y - low) / (h - low)) * (0.5 - (0.24 * y) / h))
-      k.cyl(x, (y + g) / 2, z, at(g), at(y), g - y, 'foliage:#86a06f', 9)
-    }
-    // Close the core underneath with a shallow cone.
-    k.cyl(x, low + 0.7, z, reach(0.03) * 0.5, girth, 0.45, 'foliage:#37482f', 9)
-    const n = Math.round(h * r * (red ? 13 : 14))
-    for (let i = 0; i < n; i++) {
-      const t = 1 - (1 - (i + next()) / n) ** 0.66,
-        a = i * 2.39996 + next(0.8),
-        q = reach(t) * uneven(t, a) * (0.56 + 0.44 * Math.sqrt(next())),
-        l = (red ? 1.25 : 1.05) * (0.7 + next(0.6)) * (1 - 0.35 * t)
-      const c = Math.cos(a),
-        s = Math.sin(a),
-        turn = (next() - 0.5) * 1.3,
-        y = low + (h - low) * t + 0.15
-      // Lower boughs hang, higher ones rise. The leader points upwards.
-      const drop = t > 0.93 ? 1 : -0.62 + 0.75 * t + next(0.4)
-      const in1 = Math.max(0.05, q - l * 0.62)
-      const root: V = [x + in1 * c, y, z + in1 * s]
-      const tip: V = [root[0] + l * Math.cos(a + turn), y + l * drop, root[2] + l * Math.sin(a + turn)]
-      const w = l * 0.38,
-        tilt = (next() - 0.5) * 1.5
-      const half: V = [-Math.sin(a + turn) * w, tilt * w, Math.cos(a + turn) * w]
-      const corner = (p: V, m: number): V => [p[0] + half[0] * m, p[1] + half[1] * m, p[2] + half[2] * m]
-      const tint = 'xuLeaves:' + tints[Math.floor(next(tints.length))]
-      const [p, b, d, e] = [corner(root, -0.66), corner(root, 1.34), corner(tip, 1.34), corner(tip, -0.66)]
-      k.tri(p, b, d, tint, [
-        [0, 0],
-        [1, 0],
-        [1, 1],
-      ])
-      k.tri(p, d, e, tint, [
-        [0, 0],
-        [1, 1],
-        [0, 1],
-      ])
-    }
-  })
-}
-
-function plant(k: Kit, p: Planted) {
-  if (p.kind === 'redwood' || p.kind === 'fir') return conifer(k, p)
-  const birch = p.kind === 'birch'
-  tree(k, ...p.at, {
-    ...court,
-    height: p.h,
-    clear: birch ? 1.7 : Math.min(2.4, p.h * 0.32),
-    radius: p.r,
-    leaves: Math.round(p.h * p.r * (birch ? 34 : 22)),
-    size: birch ? 0.3 : 0.62,
-    girth: p.girth,
-    bark: birch ? 'matte:#d9d6cb' : court.bark,
-    tints: birch ? ['#cfdc92', '#dbe3a2', '#bccc80'] : court.tints,
-  })
 }
 
 /** Round post with a flat dish on two splayed arms, 15 July 2019. */
@@ -211,6 +139,7 @@ const smooth = (line: Vec2[], n: number): Vec2[] => {
 
 /** Paths, terrace, beds and trees between West Road and the Faculty of Law. */
 export function hawkingGrounds(k: Kit, west: Side, east: Side) {
+  settingGround(k, 'hawking')
   const way = (id: string) => region.roads.find((f) => f.id === id)!.points
   gravelPath(k, smooth(way('w137040696'), 2), 1.9)
   gravelPath(k, way('w137040707'), 2.4)
