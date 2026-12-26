@@ -25,14 +25,14 @@ export const lamps: { at: Vec2; to: Vec2 }[] = [
 ]
 /** Hoop-topped railings around the front garden of 22. */
 export const railing: Vec2[] = [
-  alone(4.55, 0.35),
-  alone(4.5, 1.9),
-  alone(3.3, 3),
+  alone(4.3, 0.35),
+  alone(4.25, 1.8),
+  alone(3.2, 3),
   alone(1.5, 4.7),
   alone(0.2, 6.6),
   alone(-0.45, 8.2),
 ]
-export const garden: Vec2[] = [alone(4.6, 0), ...railing.slice(1), alone(-2.4, 8.1), alone(-2.4, 0)]
+export const garden: Vec2[] = [alone(4.35, 0), ...railing.slice(1), alone(-2.4, 8.1), alone(-2.4, 0)]
 /** Position beside 22, size and tint. */
 export const shrubs: [at: Vec2, size: number, tint: string][] = [
   [alone(3.3, 0.85), 0.9, '#6d8a4a'],
@@ -42,7 +42,7 @@ export const shrubs: [at: Vec2, size: number, tint: string][] = [
   [alone(-1.1, 6.2), 1.9, '#4a6a38'],
   [alone(1.1, 3.3), 1.3, '#7c9348'],
   [alone(3.4, 2), 0.7, '#8ea06a'],
-  [alone(6.95, 0.95), 1.4, '#6f8f4e'],
+  [alone(7.3, 0.8), 1.2, '#6f8f4e'],
 ]
 /** Board fences around the back gardens. */
 const back = -14.35,

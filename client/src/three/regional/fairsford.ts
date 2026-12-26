@@ -1,3 +1,4 @@
+import { Color } from 'three'
 import { terrainHeight } from '@camwalk/shared'
 import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
@@ -22,7 +23,7 @@ export const brick = gault.tint,
   pale = 'stock:#ffffe6',
   facing = 'stone:#fffdf4',
   stone = 'matte:#cbb68f',
-  dressing = 'stone:#d3c8b4',
+  dressing = 'stone:#cfdaf0',
   slate = coat('plain:#62676e').tint,
   lead = 'metal:#4a4c50',
   white = '#efeee9',
@@ -145,16 +146,23 @@ export function frontDoor(k: Kit, x: number, y: number, top: number, paint: stri
   const w = 1.02,
     z = -0.12,
     leaf = y + 2.06,
-    light = top - leaf - 0.07
+    light = top - leaf - 0.07,
+    groove = '#' + new Color(paint).multiplyScalar(0.55).getHexString()
   for (const s of [-1, 1]) k.box(x + s * (w / 2 - 0.035), (y + top) / 2, z + 0.045, 0.07, top - y, 0.09, white)
   k.box(x, leaf + 0.035, z + 0.045, w - 0.14, 0.07, 0.088, white)
   leaded(k, x, leaf + 0.07 + light / 2, z, w - 0.14, light)
   k.box(x, y + 1.03, z + 0.02, w - 0.14, 2.06, 0.04, paint)
   for (const s of [-1, 1]) {
     const u = x + s * 0.2
-    if (glazed) k.box(u, y + 1.42, z + 0.041, 0.27, 0.98, 0.012, 'glass:#9aa5a6')
-    else k.box(u, y + 1.42, z + 0.045, 0.27, 0.98, 0.022, paint)
-    k.box(u, y + 0.44, z + 0.045, 0.27, 0.5, 0.022, paint)
+    // Shadow line around each raised panel
+    for (const [v, h] of [
+      [1.42, 1.03],
+      [0.44, 0.55],
+    ])
+      k.box(u, y + v, z + 0.04, 0.315, h, 0.012, groove)
+    if (glazed) k.box(u, y + 1.42, z + 0.047, 0.27, 0.98, 0.012, 'glass:#9aa5a6')
+    else k.box(u, y + 1.42, z + 0.048, 0.27, 0.98, 0.024, paint)
+    k.box(u, y + 0.44, z + 0.048, 0.27, 0.5, 0.024, paint)
   }
   k.box(x, y + 0.81, z + 0.05, 0.26, 0.065, 0.03, 'metal:#b79a55')
   k.box(x - 0.37, y + 1.02, z + 0.06, 0.03, 0.16, 0.05, 'metal:#b79a55')

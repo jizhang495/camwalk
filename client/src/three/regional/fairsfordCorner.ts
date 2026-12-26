@@ -71,7 +71,7 @@ function face(k: Kit, [l, r]: Vec2, foot: number, top: number, holes: Hole[], st
   )
   const w = r - l
   k.box((l + r) / 2, (band[0] + band[1]) / 2, -0.02, w, band[1] - band[0], 0.17, stone)
-  k.box((l + r) / 2, band[1] + 0.02, 0.02, w + 0.03, 0.07, 0.25, 'stone:#d3c8b4')
+  k.box((l + r) / 2, band[1] + 0.02, 0.02, w + 0.03, 0.07, 0.25, 'stone:#cfdaf0')
 }
 
 export function paintCorner(k: Kit, site: Feature) {
