@@ -1,16 +1,16 @@
 import type { Kit } from '../kit'
 import { arch, coat, door, endWall, onWall, panel, roof, stack, type Door, type Look, type Sash, type Vec2 } from '../regional/causewayParts' // prettier-ignore
 import { course } from '../regional/defrevilleParts'
-import { black, boarding, clay, dim, elevation, glaze, house, land, pipe, skylight, slate, stand, white, yardWall } from '../regional/parsonageParts' // prettier-ignore
+import { black, boarding, clay, dim, elevation, glaze, house, land, pipe, skylight, slab, slate, stand, white, yardWall } from '../regional/parsonageParts' // prettier-ignore
 import { deep, glazed, pairs, terrace, wings, yard } from '../regional/parsonagePlan'
 import type { BuildingDetail } from './types'
 
 // 22 to 42 Parsonage Street, five stepped pairs of banded gault brick, and the room which
 // CAMAL Architects added to No. 42 at the north end in 2012.
-const brick = coat('gault:#aca68b'),
+const brick = coat('gault:#a7a593'),
   red = coat('brick:' + clay),
   buff = coat('gault:#c9bd98'),
-  stock = coat('gault:#a98d60'),
+  stock = coat('gault:#ab986f'),
   look: Look = { brick, red, stone: white, frame: white }
 const eaves = 5.5,
   ridge = 7.5,
@@ -72,7 +72,7 @@ function frontWall(k: Kit, i: number, ground: (u: number) => number) {
   })
 }
 
-const back = { brick: coat('gault:#a89f80'), red, stone: white, frame: white }
+const back = { brick: coat('gault:#a8a28a'), red, stone: white, frame: white }
 type Upper = { u: Vec2; to: number; eaves: number; ridge?: number }
 const uppers: Upper[] = [
   { u: [2.8, 8.4], to: 11.5, eaves: 4.6, ridge: 5.75 },
@@ -160,7 +160,7 @@ function rear(k: Kit, i: number) {
 
 /** The room of 2012: brick below, weathered boards and a long window under a wide gable. */
 function room(k: Kit) {
-  const { out, deep: back, eaves: low, ridge: high, at: mid } = glazed
+  const { out, deep: back, eaves: [west, low], ridge: high, at: mid, set } = glazed
   const boards = '#8a7b69',
     timber = '#96623c',
     wood: Look = { brick: coat('plank:' + boards), red: coat('plank:' + boards), stone: timber, frame: timber },
@@ -170,44 +170,52 @@ function room(k: Kit) {
   elevation(k, [out, back], [out, 0], 2.65, base, {
     base: -0.8,
     panes: [{ x: 3.45, w: 1.4, low: 0.95, top: 2.45, lights: [1, 1], sill: '#cbbf9f' }],
-    more: (w) => {
+    more: () => {
       k.box(3.45, 2.53, 0.05, 1.62, 0.17, 0.16, '#34383b')
-      panel(k, w - 0.85, w, 2.65, 3.4, 0.001, stock)
       pipe(k, 0.12, 2.6, 0)
     },
   })
   elevation(k, [out, 0], [u1, 0], 2.65, base, { base: -0.8 })
   elevation(k, [u1, back], [out, back], 2.65, base, { base: -0.8 })
+  // A brick pier carries the corner of the roof. The room stands back behind it.
+  k.box(out + 0.3, 3.05, -0.33, 0.6, 0.86, 0.66, stock.tint)
+  k.box(out + 0.3, 3.5, -0.33, 0.68, 0.07, 0.74, '#8b6b4c')
+  slab(k, [[out, 2.66, 0], [u1, 2.66, 0], [u1, 2.66, -set], [out, 2.66, -set]], '#8d9092') // prettier-ignore
+  k.box((out + u1) / 2, west - 0.12, -set / 2 + 0.2, u1 - out + 0.9, 0.04, set + 0.42, '#e4e2dc')
   // Boards from there up to the eaves.
-  const x = back - mid
-  elevation(k, [out, back], [out, 0], [[0, low], [x, high], [back, low]], wood, { // prettier-ignore
+  const x = back - mid,
+    w = back - set,
+    side = high - ((high - west) * (w - x)) / mid
+  elevation(k, [out, back], [out, set], [[0, low], [x, high], [w, side]], wood, { // prettier-ignore
     base: 2.65,
-    panes: [{ x: 3.5, w: 4.7, low: 2.95, top: 5, lights: [1, 1, 1, 1], frame: timber, sill: timber, deep: 0.16, t: 0.11 }], // prettier-ignore
-    more: (w) => {
-      k.box(w / 2, 2.72, 0.02, w, 0.14, 0.08, '#6d5f50')
+    panes: [{ x: 3.66, w: 4.6, low: 2.98, top: 4.98, lights: [1, 1, 1, 1], frame: timber, sill: timber, deep: 0.14, t: 0.1 }], // prettier-ignore
+    more: () => {
+      k.box(w / 2, 2.72, 0.02, w, 0.14, 0.08, dim(boards, 0.8))
       for (let y = 2.95; y < high - 0.2; y += 0.17) {
-        const rise = Math.max(0, y - low) / (high - low)
-        const [a, b] = [x * rise + 0.02, back - mid * rise - 0.02]
-        for (const [p, q] of y < 5.02 ? [[a, 1.13], [5.87, b]] : [[a, b]]) if (q > p + 0.05) k.box((p + q) / 2, y, 0.003, q - p, 0.018, 0.014, dim(boards, 0.55)) // prettier-ignore
+        const a = y < low ? 0 : (x * (y - low)) / (high - low),
+          b = y < side ? w : w - ((w - x) * (y - side)) / (high - side)
+        for (const [p, q] of y < 5 ? [[a, 1.33], [5.99, b]] : [[a, b]]) if (q > p + 0.05) k.box((p + q) / 2, y, 0.003, q - p - 0.03, 0.018, 0.014, dim(boards, 0.55)) // prettier-ignore
       }
-      // Table lamp and chairs show behind the glass in the photograph. Only the blinds are drawn.
-      for (const s of [0, 1, 2, 3]) k.box(1.72 + s * 1.17, 4.72, -0.13, 1.0, 0.3, 0.02, '#c9c3b4')
+      // Hanging lamp and the back of a chair behind the glass.
+      k.ball(2.3, 4.55, -0.13, 0.16, 0.16, 0.02, '#8f7450')
+      k.box(1.95, 3.35, -0.13, 0.4, 0.62, 0.02, '#8d9290')
     },
   })
-  for (const [a, b] of [[[out, 0], [u1, 0]], [[u1, back], [out, back]]] as [Vec2, Vec2][]) // prettier-ignore
-    onWall(k, a, b, (w) => {
-      boarding(k, 0, w, 2.65, low, boards, 0.17, false, 0)
-      if (a[1]) glaze(k, { x: 1.1, w: 1.1, low: 3.2, top: 4.4, lights: [1, 1], frame: timber }, 0.02)
+  for (const [a, b, top] of [[[out, set], [u1, set], side], [[u1, back], [out, back], low]] as [Vec2, Vec2, number][]) // prettier-ignore
+    onWall(k, a, b, (l) => {
+      boarding(k, 0, l, 2.65, top, boards, 0.17, false, 0)
+      glaze(k, a[1] > 1 ? { x: 1.1, w: 0.9, low: 3.2, top: 4.3, frame: timber } : { x: 0.75, w: 1.15, low: 2.98, top: 4.98, frame: timber }, 0.02) // prettier-ignore
+      if (a[1] > 1) pipe(k, l - 0.3, 4.4, 2.6, '#eceae4')
     })
-  roof(k, { u: [out, u1], v: [0, back], along: 'u', eaves: low, ridge: high, at: mid, ends: ['gable', 'plain'], over: 0.45, verge: 0.55, cover: slate, board: '#f1f0ec', gutter: '#e9e8e3' }) // prettier-ignore
+  roof(k, { u: [out, u1], v: [0, back], along: 'u', eaves: [west, low], ridge: high, at: mid, ends: ['gable', 'plain'], over: 0.45, verge: 0.55, cover: slate, board: '#f1f0ec', gutter: '#e9e8e3' }) // prettier-ignore
   for (let u = out - 0.4; u < u1; u += 0.36) k.box(u, high + 0.02, -mid, 0.34, 0.09, 0.24, '#9c5540')
-  skylight(k, 0, 5.4, [back, low], [mid, high], 0.75, 1.05)
+  skylight(k, -0.1, 5.4, [back, low], [mid, high], 0.75, 1.05)
 }
 
 export default {
   id: terrace.id,
   name: '22 to 42 Parsonage Street',
-  view: [958.9, -594.2, 968.2, -574, 3.6],
+  view: [957.6, -598.4, 968, -575, 3.6],
   mass: (k, b) => {
     const g = land(k, b, terrace)
     const lifts = pairs.slice(1).map((u, i) => g((u + pairs[i]) / 2, -0.3))
@@ -249,7 +257,7 @@ export default {
         k.box(x, y + 0.86, 0.12, 0.86, 1.72, 0.06, '#c39a5f')
         k.cyl(x, y + 1.72, 0.12, 0.43, 0.43, 0.06, '#c39a5f', 24, Math.PI / 2)
         for (const s of [-2, -1, 0, 1, 2]) k.box(x + s * 0.15, y + 1, 0.152, 0.012, 1.98 - Math.abs(s) * 0.09, 0.008, '#8c6a3c')
-        arch(k, { x, w: 0.86, sill: y, head: y + 2.15, rise: 0.42 }, 0.2, red.tint, 0.13)
+        arch(k, { x, w: 0.86, sill: y, head: y + 2.15, rise: 0.42 }, 0.2, coat('gault:#9c8a63').tint, 0.13)
         k.box(x + 0.3, y + 1, 0.17, 0.04, 0.12, 0.05, '#2a2b2c')
       })
     })

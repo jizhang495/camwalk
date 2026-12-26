@@ -120,7 +120,7 @@ function leanTo(k: Kit, [u0, u1]: Vec2, out: number, [low1, high]: Vec2, ways: W
 export default {
   id: cottages.id,
   name: 'Brunswick Cottages',
-  view: [1004, -609, 1010.5, -586.2, 3.4],
+  view: [1018, -613, 1011, -586, 3.4],
   mass: (k, b) => {
     stand(k, cottages, above(b, floor), () => {
       front(k)

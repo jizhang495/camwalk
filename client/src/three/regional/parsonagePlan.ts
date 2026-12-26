@@ -36,17 +36,18 @@ export const wings: [from: number, to: number, back: number][] = [
   [40.39, 46.85, 12.55],
 ]
 /** The room of 2012 at the north end stands before the map's outline, with the wall of its yard. */
-export const glazed = { out: -1.2, deep: 6.8, eaves: 4.85, ridge: 7, at: 3.65 },
+export const glazed = { out: -1.2, deep: 6.8, eaves: [5.05, 4.6] as Vec2, ridge: 7, at: 3.3, set: 0.7 },
   yard: Vec2[] = [[-1.2, 6.8], [0.5, 15.1], [1.6, 15.02]] // prettier-ignore
 
 /** Area rails before No. 8 and the steps, hood and rails of No. 6, on the plan of 6 to 16. */
 export const six = { door: 32.5, half: 0.62, steps: 3, going: 0.28, landing: 0.45, rise: 0.17, post: 0.72 },
   area = { from: 23.4, to: 26.35, out: 0.85 },
+  basement = { from: 29.15, to: 31.72, out: 0.85 },
   evergreen: Vec2 = [28.62, -0.55]
 export const sixReach = six.landing + (six.steps - 1) * six.going
 /** Garden hedge of the Old Brewery House, on its plan. */
-export const breweryHedge: Vec2[] = [[-0.6, -0.4], [-0.6, -4.6], [5.1, -4.6]] // prettier-ignore
-export const breweryShrubs: [Vec2, size: number][] = [[[0.6, -1], 1.5], [[4.6, -0.9], 1.1], [[2.6, -3.2], 1.6]] // prettier-ignore
+export const breweryHedge: Vec2[] = [[-13.4, -2.4], [-13.4, -4.6], [5.1, -4.6]] // prettier-ignore
+export const breweryShrubs: [Vec2, size: number][] = [[[0.6, -1], 1.5], [[4.6, -0.9], 1.1], [[2.6, -3], 1.4], [[-3, -3.2], 1.8], [[-6.4, -3], 2.2], [[-9.8, -3.1], 1.9], [[-12, -2.9], 1.5]] // prettier-ignore
 /** Street wall of 21 Parsonage Street, from the pier with its name. */
 export const vicarageWall: Vec2[] = [[978.3, -512], [973.6, -527.5], [971.5, -528]] // prettier-ignore
 /** Low stub wall by the door of No. 35 and the planting before Nos. 33 and 35. */
@@ -105,9 +106,10 @@ export const parsonageRings: [id: string, ring: Vec2[]][] = [
 ]
 export const parsonageSolids: Solid[] = [
   ...line(south, 'parsonage-area', [[area.from, 0], [area.from, -area.out], [area.to, -area.out], [area.to, 0]], 0.1, 1.05), // prettier-ignore
-  box(south, 'parsonage-steps', [six.door - six.half - 0.12, six.door + six.half + 0.12], [-sixReach, 0.05], 0.52), // prettier-ignore
+  ...line(south, 'parsonage-basement', [[basement.from, 0], [basement.from, -basement.out], [basement.to, -basement.out]], 0.1, 1.05), // prettier-ignore
+  box(south, 'parsonage-steps', [six.door - six.half - 0.12, six.door + six.half + 0.28], [-sixReach, 0.05], 0.52), // prettier-ignore
   shrub('parsonage-evergreen', south, evergreen, 1.3),
-  ...line(brewery, 'parsonage-hedge', breweryHedge, 0.8, 1.5),
+  ...line(brewery, 'parsonage-hedge', breweryHedge, 0.8, 1.2),
   ...breweryShrubs.map(([p, size], i) => shrub('parsonage-brewery-shrub' + i, brewery, p, size)),
   ...solidLine('parsonage-vicarage-wall', vicarageWall, 0.24, 1.8),
   ...line(thirtyFive, 'parsonage-stub', stub, 0.24, 1.2),

@@ -1,6 +1,6 @@
 import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
-import { absolute, type Kit } from '../kit'
+import { absolute, rigid, type Kit } from '../kit'
 import { walkHeight } from '../walkHeight'
 import { front, onWall, panel, railings, range, type Coat, type Door, type Look, type Range } from './causewayParts'
 import { coat, dim, flat, rooflight, slope } from './defrevilleParts'
@@ -13,10 +13,10 @@ import { foliage, leafyShrub } from '../plants'
 // Midsummer Place. Colours are read from the photographs named in the site records.
 export const slate = coat('slate:#5b6168'),
   welsh = coat('slate:#747980'),
-  darkSlate = coat('slate:#40454c'),
+  darkSlate = coat('slate:#575a60'),
   white = '#f0eee8',
   black = '#1f2224',
-  clay = '#a8573f',
+  clay = '#9c5b48',
   lead = '#7f868a',
   glass = 'glass:#354153'
 
@@ -137,10 +137,19 @@ export function mansard(
   )
 }
 function upright(k: Kit, points: [number, number, number][], cover: Coat) {
+  // The scan of the slates ends in a pale ridge after 2.8 m, so it starts at the foot of each wall.
+  const foot = points[0][1]
   for (let i = 2; i < points.length; i++) {
     const part = [points[0], points[i - 1], points[i]]
-    k.tri(part[0], part[1], part[2], cover.tint, part.map(([x, y]): Vec2 => [x * cover.scale, (y % 2.7) * cover.scale]), [cover.gain, cover.gain, cover.gain]) // prettier-ignore
+    k.tri(part[0], part[1], part[2], cover.tint, part.map(([x, y]): Vec2 => [x * cover.scale, (y - foot) * cover.scale]), [cover.gain, cover.gain, cover.gain]) // prettier-ignore
   }
+}
+/** Slates hung on a wall between two heights. */
+export function hung(k: Kit, x0: number, x1: number, y0: number, y1: number, z: number, cover: Coat) {
+  const n = Math.ceil((y1 - y0) / 2.6),
+    h = (y1 - y0) / n
+  for (let i = 0; i < n; i++)
+    upright(k, [[x0, y0 + i * h, z], [x1, y0 + i * h, z], [x1, y0 + (i + 1) * h, z], [x0, y0 + (i + 1) * h, z]], cover) // prettier-ignore
 }
 /** White window in a mansard, in the space of the wall below it. */
 export function tilted(
@@ -235,7 +244,7 @@ export function yardWall(
   }
 }
 
-const stains = ['concrete:#8b877c', 'concrete:#716e66', 'concrete:#97917f', 'concrete:#7d7a72', 'concrete:#6a6862', 'concrete:#8f8b80'] // prettier-ignore
+const stains = ['#8b877c', '#7f7b71', '#938e7f', '#85817a', '#79766d', '#8f8a7d']
 /** Stained concrete with iron railings, on the map and at a level over the Cam. */
 export function retaining(k: Kit, line: Vec2[], { top = bank.top, rail = bank.high, paint = black } = {}) {
   if (k.scope === 'building') return
@@ -249,12 +258,15 @@ export function retaining(k: Kit, line: Vec2[], { top = bank.top, rail = bank.hi
         const [x, z] = [(j + 0.5) / n].flatMap((t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t])
         const foot = walkHeight(x, z) - 0.5
         k.at(x, 0, z, Math.atan2(p[1] - q[1], q[0] - p[0]), () => {
-          k.box(0, (foot + top - 0.13) / 2, 0, long / n + 0.004, top - 0.13 - foot, 0.28, stains[(bay * 5 + 2) % 6])
-          k.box(0, top - 0.065, 0, long / n + 0.004, 0.13, 0.36, stains[(bay * 5 + 4) % 6])
-          // Dark streaks below the coping.
-          for (const [u, w, h] of [[-0.62, 0.34, 0.62], [0.1, 0.5, 0.42], [0.85, 0.26, 0.75]] as const) // prettier-ignore
-            for (const s of [-1, 1])
-              k.box(((u + bay * 0.37) % 1.1) * s, top - 0.13 - (h * (0.7 + ((bay * 3) % 4) * 0.12)) / 2, s * 0.141, w, h * (0.7 + ((bay * 3) % 4) * 0.12), 0.006, 'concrete:#55544f') // prettier-ignore
+          k.box(0, (foot + top - 0.13) / 2, 0, long / n + 0.004, top - 0.13 - foot, 0.28, 'concrete:' + stains[(bay * 5 + 2) % 6])
+          k.box(0, top - 0.065, 0, long / n + 0.004, 0.13, 0.36, 'concrete:' + stains[(bay * 5 + 4) % 6])
+          // Rain has left dark streaks below the coping and pale lime between them.
+          for (let i = 0; i < 12; i++) {
+            const t = (bay * 12 + i) * 0.618,
+              w = 0.04 + 0.1 * ((t * 7.3) % 1),
+              h = 0.25 + 0.75 * ((t * 3.7) % 1)
+            k.box(((i + (t % 1)) / 12 - 0.5) * (long / n - 0.25), top - 0.13 - h / 2, 0, w, h, 0.286 + (i % 3) * 0.002, 'concrete:' + dim(stains[(bay * 5 + 2) % 6], i % 4 ? 0.9 : 1.06)) // prettier-ignore
+          }
         })
         bay++
       }
@@ -280,6 +292,10 @@ export function slab(k: Kit, points: [number, number, number][], finish: string)
 }
 /** Height over the foundation of a level given over the Cam. */
 export const above = (b: Feature, level: number) => level - foundationLevel(b)
+/** Clipped evergreen of any width and height, on the ground of the map. */
+export function yew(k: Kit, x: number, z: number, wide: number, high: number, tint: string) {
+  rigid(k, k.ground(x, z), () => leafyShrub(k, [x, -0.05, z], wide, high, foliage(tint), { size: 0.36, cards: 170, sides: 8 })) // prettier-ignore
+}
 /** Loose shrub on a raised garden, at a place on the map and a level over the Cam. */
 export function bush(k: Kit, [x, z]: Vec2, y: number, size: number, tint: string) {
   absolute(k, () => leafyShrub(k, [x, y - 0.04, z], 1.25 * size, 0.95 * size, foliage(tint), { seed: (x * 7 + z * 3) % 6 })) // prettier-ignore

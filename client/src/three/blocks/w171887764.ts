@@ -1,10 +1,9 @@
 import type { Feature } from '../../geo'
 import type { Kit } from '../kit'
-import { coat, door, flightOf, onWall, panel, railings, roof, skew, stack, type Look, type Sash } from '../regional/causewayParts' // prettier-ignore
+import { coat, door, flightOf, onWall, panel, railings, roof, skew, stack, type Look, type Sash, type Vec2 } from '../regional/causewayParts' // prettier-ignore
 import { course } from '../regional/defrevilleParts'
-import { black, elevation, house, land, pipe, plainDoor, skylight, slate, stand, welsh, white, type Pane } from '../regional/parsonageParts' // prettier-ignore
-import { area, evergreen, six, south } from '../regional/parsonagePlan'
-import { shrub } from '../regional/placeParts'
+import { black, dim, elevation, house, land, pipe, plainDoor, skylight, slate, stand, welsh, white, yew, type Pane } from '../regional/parsonageParts' // prettier-ignore
+import { area, basement, evergreen, six, south } from '../regional/parsonagePlan'
 import type { BuildingDetail } from './types'
 
 // 6 to 16 Parsonage Street: the old houses Nos. 6 and 8 between two infills. The new houses
@@ -12,9 +11,9 @@ import type { BuildingDetail } from './types'
 const soot = coat('gault:#8f7e66'),
   gauged = coat('gault:#a8926f'),
   old: Look = { brick: soot, red: gauged, stone: '#e9e6dc', frame: white },
-  warm = coat('gault:#b48f63'),
-  mixed = coat('brick:#9a7354'),
-  clay = coat('brick:#a5563c'),
+  warm = coat('gault:#ab9170'),
+  mixed = coat('brick:#9c7d63'),
+  clay = coat('brick:#9d5f48'),
   infill: Look = { brick: warm, red: clay, stone: '#cfc6b2', frame: white },
   end: Look = { brick: mixed, red: clay, stone: '#cfc6b2', frame: white }
 const deep = 9,
@@ -58,34 +57,47 @@ function oldPair(k: Kit, b: Feature, g: (u: number, v: number) => number) {
         // Eaves cornice in two plain courses.
         k.box(w / 2, 5.5, 0.02, w, 0.09, 0.07, soot.tint)
         k.box(w / 2, 5.6, 0.04, w, 0.09, 0.11, soot.tint)
-        // Hood of No. 6: a small tent of lead on two iron posts, with trellis sides.
+        // Alarm box and a plate without its name on No. 8.
+        k.box(2.75, 5.02, 0.06, 0.26, 0.32, 0.12, '#e9e8e4')
+        k.box(3.3, 1.75, 0.02, 0.3, 0.36, 0.03, '#a19e90')
+        // Hood of No. 6: a tent of dark metal from a point under the window to two iron posts.
         const x = ways[1].x,
-          top = 3.05
+          [edge, tip, out] = [2.78, 3.58, six.post + 0.12]
+        const metal = '#565c61',
+          front = [-1, 1].map((s): [number, number, number] => [x + s * 0.8, edge, out]),
+          wall = [-1, 1].map((s): [number, number, number] => [x + s * 0.66, edge + 0.12, 0.02]),
+          top: [number, number, number] = [x, tip, 0.03]
+        k.tri(front[0], front[1], top, metal)
+        k.tri(wall[0], front[0], top, dim(metal, 0.85))
+        k.tri(front[1], wall[1], top, dim(metal, 0.85))
+        // The same sheets from below.
+        k.tri(front[1], front[0], top, dim(metal, 0.6))
+        k.tri(front[0], wall[0], top, dim(metal, 0.6))
+        k.tri(wall[1], front[1], top, dim(metal, 0.6))
+        for (const p of [...front, ...wall, [x, edge, out], [x - 0.4, edge, out], [x + 0.4, edge, out]]) k.rod(p[0], p[1], p[2], ...top, 0.014, '#3f4549', 5) // prettier-ignore
+        k.box(x, edge - 0.03, out, 1.62, 0.07, 0.02, dim(metal, 0.8))
+        for (let i = 0; i < 10; i++) k.box(x - 0.72 + i * 0.16, edge - 0.07, out, 0.085, 0.085, 0.016, dim(metal, 0.8), 0, 0, Math.PI / 4) // prettier-ignore
         for (const s of [-1, 1]) {
-          k.rod(x + s * 0.62, foot[1] - 0.6, six.post, x + s * 0.62, top, six.post, 0.022, black, 6)
-          k.box(x + s * 0.62, top, six.post / 2, 0.03, 0.03, six.post, black)
-          for (const z of [0.2, 0.46]) k.box(x + s * 0.62, top - 0.14, z, 0.014, 0.26, 0.014, black)
+          k.rod(x + s * 0.76, foot[1] - six.steps * six.rise - 0.1, out - 0.06, x + s * 0.76, edge, out - 0.06, 0.018, black, 6)
+          const [p, q] = [front[s < 0 ? 0 : 1], wall[s < 0 ? 0 : 1]]
+          k.rod(...p, ...q, 0.014, '#3f4549', 5)
         }
-        const [l, r, z] = [x - 0.72, x + 0.72, six.post + 0.1]
-        const roofing = 'matte:#6d7478'
-        k.tri([l, top + 0.02, z], [r, top + 0.02, z], [r - 0.5, top + 0.52, 0], roofing)
-        k.tri([l, top + 0.02, z], [r - 0.5, top + 0.52, 0], [l + 0.5, top + 0.52, 0], roofing)
-        k.tri([l, top + 0.02, 0], [l, top + 0.02, z], [l + 0.5, top + 0.52, 0], roofing)
-        k.tri([r, top + 0.02, z], [r, top + 0.02, 0], [r - 0.5, top + 0.52, 0], roofing)
-        k.box(x, top - 0.02, z, 1.48, 0.09, 0.03, '#4c5256')
-        for (const s of [-1, 1]) k.box(x + s * 0.735, top - 0.02, z / 2, 0.03, 0.09, z, '#4c5256')
-        for (let i = 0; i < 9; i++) k.box(x - 0.66 + i * 0.165, top - 0.1, z, 0.08, 0.08, 0.02, '#4c5256', 0, 0, Math.PI / 4) // prettier-ignore
       },
     })
     onWall(k, [0, 0], [40, 0], () => {
       flightOf(k, { x: six.door, half: six.half, steps: six.steps, rise: six.rise, going: six.going, landing: six.landing }, 'stone:#b5ad9e', 'stone:#97907f', g(six.door, -0.5) - lift) // prettier-ignore
       const y = g(six.door, -0.6) - lift
       for (const s of [-1, 1]) {
-        const x = six.door + s * (six.half + 0.05)
-        k.rod(x, y, 1.02, x, y + 0.98, 1.02, 0.018, black, 6)
-        k.rod(x, y + 0.98, 1.02, x, y + 1.45, 0.05, 0.018, black, 6)
-        k.rod(x, y + 0.5, 1.02, x, y + 0.97, 0.05, 0.012, black, 6)
+        // Handrails sweep down beside the steps on thin iron bars.
+        const x = six.door + s * (six.half + 0.03),
+          rail: Vec2[] = [[0.03, 1.42], [0.45, 1.4], [0.72, 1.12], [1.02, 0.86]] // prettier-ignore
+        for (let i = 1; i < rail.length; i++) k.rod(x, y + rail[i - 1][1], rail[i - 1][0], x, y + rail[i][1], rail[i][0], 0.02, black, 6) // prettier-ignore
+        for (const [z, h] of [[0.1, 1.41], [0.22, 1.41], [0.34, 1.4], [0.46, 1.38], [0.6, 1.24], [0.73, 1.1], [0.87, 0.98], [1.02, 0.86]]) k.box(x, y + h / 2, z, 0.014, h, 0.014, black) // prettier-ignore
       }
+      // Low brick pier on the side of the next house.
+      k.box(six.door + six.half + 0.2, y + 0.35, 0.5, 0.24, 1.1, 0.98, mixed.tint)
+      k.box(six.door + six.half + 0.2, y + 0.93, 0.5, 0.29, 0.07, 1.03, '#4f4a45')
+      railings(k, [[basement.from, 0.02], [basement.from, basement.out], [basement.to, basement.out]], { foot: (x, z) => g(x, -z) - lift, high: 0.98, step: 0.115 }) // prettier-ignore
       railings(k, [[area.from, 0.02], [area.from, area.out], [area.to, area.out], [area.to, 0.02]], { foot: (x, z) => g(x, -z) - lift, high: 0.98, step: 0.115 }) // prettier-ignore
     })
     // The backs, with a lower wing behind No. 6.
@@ -116,16 +128,8 @@ function oldPair(k: Kit, b: Feature, g: (u: number, v: number) => number) {
   if (k.scope !== 'building') {
     // Dense evergreen between the two houses, taller than the doors.
     const [u, v] = evergreen
-    stand(k, south, 0, () => {
-      for (const [x, z, y, size] of [[0, 0, 0, 1.35], [0.08, 0.06, 1, 1.3], [-0.04, 0.1, 2, 1.1]]) // prettier-ignore
-        k.at(0, 0, 0, 0, () => tall(k, u + x, -v - z, y, size))
-    })
+    stand(k, south, 0, () => yew(k, u, -v, 1.35, 4.2, '#435c37'))
   }
-}
-/** One ball of leaves of a tall evergreen, at a height over the ground. */
-function tall(k: Kit, x: number, z: number, y: number, size: number) {
-  if (y === 0) return shrub(k, x, z, size, '#3d5433')
-  k.at(0, y, 0, 0, () => shrub(k, x, z, size, '#435c37'))
 }
 
 /** Nos. 10 to 16, five narrow houses of the 1980s. */

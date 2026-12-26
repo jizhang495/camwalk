@@ -1,11 +1,11 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { darkSlate, elevation, lead, mansard, plainDoor, tilted, white, type Pane } from './parsonageParts' // prettier-ignore
-import { coat, deck, onWall, panel, type Look } from './causewayParts' // prettier-ignore
+import { darkSlate, elevation, hung, lead, mansard, plainDoor, tilted, white, type Pane } from './parsonageParts' // prettier-ignore
+import { coat, deck, onWall, type Look } from './causewayParts' // prettier-ignore
 
 // Houses of 1972 at the end of North Terrace and on Parsonage Street: brown and buff brick
 // between narrow piers, concrete lintels, slated mansards and flat roofs with domes.
-export const seventies: Look = { brick: coat('gault:#ab8e63'), red: coat('gault:#9b7f57'), stone: '#c5bfb2', frame: white } // prettier-ignore
+export const seventies: Look = { brick: coat('gault:#b19c7d'), red: coat('gault:#9f8b6d'), stone: '#c5bfb2', frame: white } // prettier-ignore
 const concrete = '#aba596'
 
 /** Brick pier which stands before a front, up to a height. */
@@ -76,7 +76,7 @@ function endHouse(k: Kit, w: number, deep: number) {
     inner = 1.7
   const { brick } = seventies
   // The lane side runs from the south (x = 0) to the common.
-  const cedar = '#9a6a42'
+  const cedar = '#a87f55'
   elevation(k, [0, deep], [0, 0], [[0, 4.6], [3.2, 4.6], [3.21, 5.6], [deep, 5.6]], seventies, { // prettier-ignore
     base: -1,
     doors: [{ x: 6.8, w: 2.8, foot: -0.05, top: 2.3, deep: 0.22 }],
@@ -86,14 +86,14 @@ function endHouse(k: Kit, w: number, deep: number) {
       // Boarded garage doors under a dark beam.
       k.box(6.8, 2.38, 0.03, 3.1, 0.2, 0.12, '#4d5357')
       k.box(6.8, 1.12, -0.17, 2.8, 2.36, 0.06, cedar)
-      for (let i = 1; i < 20; i++) k.box(5.4 + i * 0.14, 1.12, -0.135, 0.014, 2.34, 0.012, '#6b4628')
-      k.box(6.8, 1.12, -0.13, 0.03, 2.34, 0.02, '#4a3220')
+      for (let i = 1; i < 20; i++) k.box(5.4 + i * 0.14, 1.12, -0.135, 0.014, 2.34, 0.012, '#7d5a38')
+      k.box(6.8, 1.12, -0.13, 0.03, 2.34, 0.02, '#5c432b')
       k.box(5.12, 1.72, 0.03, 0.16, 0.24, 0.08, '#d9d8d2')
       k.box(4.98, 3.05, 0.05, 0.12, 0.2, 0.12, '#2b2e30')
     },
   })
   const slates = (l: number, r: number, low: number) =>
-    onWall(k, [0, deep], [0, 0], () => panel(k, l, r, low, top, -0.02, darkSlate))
+    onWall(k, [0, deep], [0, 0], () => hung(k, l, r, low, top, -0.02, darkSlate))
   slates(0, 3.05, 4.6)
   slates(3.36, deep - inner, 5.6)
   onWall(k, [0, deep], [0, 0], () => {

@@ -8,7 +8,7 @@ import { shrub } from './placeParts'
 
 // 33 and 35 Parsonage Street, of the same years and bricks as the end of North Terrace.
 const look: Look = seventies,
-  pale = coat('gault:#c4b184')
+  pale = coat('gault:#c6b792')
 const brown = '#6b4229'
 
 /** No. 33: windows beside dark boards, a square one round the corner and a slated top. */
@@ -95,7 +95,7 @@ export function cornerHouse(k: Kit, b: Feature) {
       more: (l) => {
         for (const y of [2.25, 5.1]) panel(k, 2.65, 4.05, y, y + 0.11, 0.013, { ...pale, turn: Math.PI / 2 })
         // Blocked opening beside the upper window, and the thin joint of the floor.
-        panel(k, 1.1, 2.2, 4.4, 5.05, 0.008, coat('gault:#9f835a'))
+        panel(k, 1.1, 2.2, 4.4, 5.05, 0.008, coat('gault:#a18d70'))
         k.box(l / 2, 3.12, 0.004, l, 0.05, 0.02, '#d5c9a8')
         plainDoor(k, 1.2, 0.92, 0.1, 2.2, brown, { z: -0.16, frame: '#4e3020', boards: 6 })
         k.box(2, 1.55, 0.05, 0.22, 0.34, 0.12, '#e4e2dc')

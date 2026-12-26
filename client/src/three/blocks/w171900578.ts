@@ -6,7 +6,7 @@ export default {
   id: thirtyThree.id,
   name: '33 Parsonage Street',
   partOf: thirtyFive.id,
-  view: [972.4, -556.8, 964, -559.2, 4],
+  view: [969.3, -565.2, 964, -559.2, 4],
   mass: (k, b) => {
     mansardHouse(k, b)
     return true

@@ -6,8 +6,8 @@ import { row } from '../regional/parsonagePlan'
 import type { BuildingDetail } from './types'
 
 // 27, 29 and 31 Parsonage Street: golden gault with red bands, arched doors and a gated passage.
-const brick = coat('gault:#c0aa84'),
-  red = coat('brick:#a8573c'),
+const brick = coat('gault:#bda98a'),
+  red = coat('brick:#a05c47'),
   look: Look = { brick, red, stone: white, frame: white },
   back: Look = { brick: coat('gault:#b3a27f'), red, stone: white, frame: white },
   render = coat('render:#a19d90')
@@ -135,7 +135,7 @@ function rear(k: Kit) {
 export default {
   id: row.id,
   name: '27, 29 and 31 Parsonage Street',
-  view: [976.6, -560, 970.2, -548.5, 3.4],
+  view: [975.8, -537.6, 969.6, -549, 3.4],
   mass: (k, b) => {
     const g = land(k, b, row),
       lift = g(length / 2, -0.3)

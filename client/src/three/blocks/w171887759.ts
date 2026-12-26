@@ -43,10 +43,9 @@ function front(k: Kit, w: number, foot: number) {
   const n = 13
   for (let i = 0; i < n; i++) {
     const t = (Math.PI * (i + 0.5)) / n,
-      r = 0.62
-    k.box(x + r * Math.cos(t), 2.1 + r * Math.sin(t), 0.012, 0.22, (Math.PI * 0.73) / n, 0.05, i % 2 ? '#d5ccb9' : '#cbc1ac', 0, 0, t) // prettier-ignore
+      r = 0.64
+    k.box(x + r * Math.cos(t), 2.1 + r * Math.sin(t), 0.012, 0.27, (Math.PI * 0.76) / n, 0.05, i % 2 ? '#d2c6ae' : '#cfc2a9', 0, 0, t) // prettier-ignore
   }
-  k.box(x, 2.1 + 0.67, 0.03, 0.2, 0.3, 0.08, '#ddd5c4')
   door(k, { x, w: 1.02, foot, top: 2.08, paint: '#e9e7e0', fan: 0.49, style: 'four', z: -0.14, frame: white, bars: 6 }) // prettier-ignore
   // Blank slate board where the name is.
   k.box(4.62, 2.02, 0.02, 0.62, 0.2, 0.03, '#3b4046')
@@ -160,8 +159,8 @@ export default {
     if (k.scope === 'building') return true
     // Front garden: hedge to the street and planting beside the path.
     stand(k, brewery, 0, () => {
-      hedge(k, breweryHedge.map(([u, v]): Vec2 => [u, -v]), 1.45, 0.75, '#4d6b38')
-      breweryShrubs.forEach(([[u, v], size], i) => shrub(k, u, -v, size, ['#6b8449', '#55713e', '#7b8d52'][i]))
+      hedge(k, breweryHedge.map(([u, v]): Vec2 => [u, -v]), 1.1, 0.75, '#56743f')
+      breweryShrubs.forEach(([[u, v], size], i) => shrub(k, u, -v, size, ['#6b8449', '#55713e', '#7b8d52', '#4a6637', '#5f7c43', '#6f7d4a', '#486238'][i]))
       onWall(k, [5.45, 0], [6.7, 0], () => {
         for (let i = 0; i < 7; i++) k.box(0.55, g(5.95, -0.45 - i * 0.66) + 0.022, 0.45 + i * 0.66, 0.95, 0.04, 0.6, i % 2 ? 'stone:#b9b1a2' : 'stone:#aea697') // prettier-ignore
       })

@@ -95,7 +95,7 @@ export default {
           k.box(2, 2.42, 0.45, 1.8, 0.12, 0.9, '#5a6066')
         },
       })
-      elevation(k, [0, deep], [0, 0], [[0, 4.2], [deep - 3.5, 4.2], [deep - 3.49, 2.65], [deep, 2.65]], look, { // prettier-ignore
+      elevation(k, [0, deep], [0, 0], [[0, 4.2], [deep - 3.5, 4.2], [deep - 3.49, 3.5], [deep - set, 3.5], [deep - set + 0.01, 2.65], [deep, 2.65]], look, { // prettier-ignore
         base: -1,
         panes: [
           { x: 3, w: 1.2, low: 0.9, top: 2.1, lights: [1, 1] },
@@ -106,7 +106,8 @@ export default {
       elevation(k, [0, 3.5], [wing, 3.5], 4.2, look, { base: 2.4 })
       roof(k, { u: [wing, wide], v: [set, deep], along: 'v', eaves, ridge, ends: ['hip', 'hip'], hip: 4.4, over: 0.36, cover, board: '#efede6', gutter: '#e6e4dc' }) // prettier-ignore
       slope(k, [[-0.25, 4.05, -3.3], [-0.25, 4.05, -deep - 0.2], [wing, 5.35, -deep - 0.2], [wing, 5.35, -3.3]].reverse() as [number, number, number][], cover) // prettier-ignore
-      slope(k, [[0, 2.6, -set], [wing, 2.6, -set], [wing, 3.5, -3.5], [0, 3.5, -3.5]], cover) // prettier-ignore
+      elevation(k, [0, set], [wing, set], 3.5, look, { base: 2.4 })
+      k.box(wing / 2 - 0.03, 3.5, -(set + 3.5) / 2, wing + 0.12, 0.09, 3.5 - set + 0.1, '#6c757b')
       k.box(-0.27, 4.02, -(deep + 3.3) / 2, 0.11, 0.1, deep - 3, '#e6e4dc')
       // Zinc lantern on the ridge.
       const [u, v] = [(wing + wide) / 2, 6.9]

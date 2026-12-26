@@ -15,7 +15,7 @@ export default {
     stand(k, nineteen, 0, () => {
       // Tall wall beside the lane under red tiles, then the low wall of the gardens on its concrete foot.
       yardWall(k, terraceGarden, g, (u, v) => g(u, v) + 2.36, seventies.brick, 'brick:#9a5038')
-      yardWall(k, terraceFront, g, (u, v) => g(u, v) + 1.55, coat('gault:#a58a62'), 'stone:#b3ad9f')
+      yardWall(k, terraceFront, g, (u, v) => g(u, v) + 1.55, coat('gault:#a8947a'), 'stone:#b3ad9f')
       for (const [a, b] of [[terraceFront[0], terraceFront[1]]]) onWall(k, a, b, (w) => {
         const n = Math.round(w / 2)
         for (let i = 0; i < n; i++) {

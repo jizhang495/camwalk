@@ -26,22 +26,22 @@ import { streetClear } from '../../client/src/three/streetPlan'
 
 /** Triangles allowed for each model, and its height in metres. */
 const models: [BuildingDetail, limit: number, high: number][] = [
-  [terrace, 40000, 10.2],
-  [south, 30000, 10.2],
-  [brewery, 20000, 9.8],
-  [vicarage, 12000, 8.9],
-  [twentyThree, 6000, 12.4],
-  [twentyFive, 6000, 12.4],
-  [row, 16000, 9.7],
-  [thirtyThree, 6000, 8.8],
-  [thirtyFive, 8000, 8.4],
-  [nineteen, 16000, 8.5],
-  [eighteen, 8000, 8.5],
-  [cottages, 22000, 9.3],
-  [limes, 12000, 9.3],
-  [four, 8000, 6.6],
-  [three, 8000, 6.6],
-  [two, 10000, 9],
+  [terrace, 30000, 8.7],
+  [south, 20000, 9.6],
+  [brewery, 10000, 9.35],
+  [vicarage, 5000, 8.5],
+  [twentyThree, 5000, 12.3],
+  [twentyFive, 5000, 12.3],
+  [row, 12000, 9.1],
+  [thirtyThree, 5000, 8.2],
+  [thirtyFive, 5000, 8.3],
+  [nineteen, 10000, 8],
+  [eighteen, 5000, 8],
+  [cottages, 12000, 8.85],
+  [limes, 6000, 8.3],
+  [four, 5000, 6.45],
+  [three, 5000, 6.45],
+  [two, 6000, 8.9],
 ]
 
 test('The houses round Parsonage Street are sound, light and as high as surveyed', () => {
@@ -67,7 +67,7 @@ test('The houses round Parsonage Street are sound, light and as high as surveyed
     }
     model.mass!(k, site as never)
     assert.ok(size > 500 && size < limit, `${model.id} has ${size} triangles`)
-    assert.ok(top > high - 1.3 && top < high + 0.7, `${model.id} is ${top} m high`)
+    assert.ok(Math.abs(top - high) < 0.4, `${model.id} is ${top} m high`)
   }
 })
 
