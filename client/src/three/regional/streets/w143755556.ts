@@ -32,7 +32,7 @@ import type { StreetStudy } from '../streetStudies'
 // - https://www.geograph.org.uk/photo/6927544 (October 2020), the wing of 316 on Suez Road
 // - https://www.geograph.org.uk/photo/7189905 (June 2022), the west side of 215
 // Estimates: the doors of 219, 249, 261, 273 and 275, the fronts of 261, 273 and 275, the
-// vicarage, the sheds, everything behind the houses but its height, and all colours to a shade.
+// vicarage, the sheds, the length of the rear gardens, everything behind the houses but its height, and all colours to a shade.
 
 const wing = (
   left: number,
@@ -157,9 +157,13 @@ const saw = {
   pots: 4,
   potColour: '#b8a17a',
   upperWindows: twin,
+  yard: { deep: 14, kind: 'fence', gate: 'none' },
 } satisfies Partial<HomeRow>
 
+// One car stands at the kerb here in the photograph of 269.
 export default {
+  tarmac: true,
+  parking: [[14, 30.5, -1.9, 0]],
   homes: [
     // Nine houses in one outline, from Hobart Road. The roof steps down twice
     // and up again to the painted gable on Madras Road.
@@ -473,6 +477,7 @@ export default {
       pots: 4,
       finial: '#8d4a37',
       gardenWall: 'brick:#a98a63',
+      yard: { deep: 12, kind: 'fence', gate: 'none' },
       homes: [
         [
           'w757286119',
@@ -610,10 +615,8 @@ export default {
             lintel: `render:${white}`,
             bay: { ...lowStone('#e3d8c4'), top: 'hip' },
             hood: 'zinc:#cfc5b2',
-            porch: 'gable',
-            porchSize: [1.55, 0.3],
-            porchFace: `render:${white}`,
-            porchPaint: white,
+            ring: `render:${white}`,
+            keystone: false,
             patches: [[0.4, 0.86, 4.68, 5.3, redBrick]],
             plaque: [0.4, 4.99, 0.66, 0.44, 'CARLTON HOUSE'],
             outrigger: { side: 'right', two: 3.5, one: 2.5, wide: 3.4, eaves: 5.2, ridge: 6.2 },
@@ -752,6 +755,7 @@ export default {
       gardenWall: 'gault:#7f7157',
       paving: 'tiles',
       paint: '#ecebe6',
+      yard: { deep: 9, kind: 'fence', gate: 'none' },
       homes: [
         [
           'w132852499',
@@ -796,6 +800,7 @@ export default {
       hood: slateHip,
       gardenWall: 'gault:#9a8560',
       potColour: '#9a7a5a',
+      yard: { deep: 13, kind: 'fence', gate: 'none' },
       homes: [
         [
           'w134027642',
@@ -835,7 +840,7 @@ export default {
                   [0.55, 0.85, 1],
                 ],
                 stack: 'left',
-                walls: { right: { gable: [[0.5, 0.66, 1]] } },
+                walls: { right: {} },
                 outrigger: { side: 'right', two: 4.5, one: 5, wide: 2.6, eaves: 5.2, ridge: 7, low: 3 },
               },
             },
@@ -858,6 +863,7 @@ export default {
       crest: '#a34a34',
       crested: true,
       potColour: '#9c4a35',
+      yard: { deep: 13, kind: 'fence', gate: 'none' },
       homes: [
         [
           'w134027650',
@@ -970,6 +976,7 @@ export default {
       doorStyle: 'half',
       hood: 'plain:#5d4a3f',
       pots: 4,
+      yard: { deep: 13, kind: 'fence', gate: 'none' },
       homes: [
         [
           'w132852498',
@@ -1009,6 +1016,7 @@ export default {
       trim: '#2e3032',
       potColour: '#a04c38',
       rear: [4.6, 6.1, 'shed'],
+      yard: { deep: 13, kind: 'fence', gate: 'none' },
       homes: [
         [
           'w132852500',
@@ -1078,6 +1086,7 @@ export default {
       stack: 'left',
       pots: 4,
       rear: [4.6, 6.1, 'shed'],
+      yard: { deep: 13, kind: 'fence', gate: 'none' },
       homes: [
         [
           'w132852504',
@@ -1128,6 +1137,7 @@ export default {
       tall: [1.7, 1.55],
       upperWindows: twin,
       potColour: '#9c4a35',
+      yard: { deep: 15, kind: 'fence', gate: 'none' },
       homes: [
         [
           'w132852506',
@@ -1147,7 +1157,7 @@ export default {
                 stack: 'left',
                 potColour: '#c0a579',
                 rear: [
-                  [4.2, [4.4, 6.9, 'shed']],
+                  [4.2, [4.6, 6.9, 'gable']],
                   [7.2, 3.5],
                 ],
               },
@@ -1161,8 +1171,9 @@ export default {
                 paint: '#1f2024',
                 garden: 'rail',
                 stack: 'right',
+                bins: true,
                 rear: [
-                  [4.2, [4.8, 6.9, 'shed']],
+                  [4.2, [4.6, 6.9, 'gable']],
                   [7.2, 3.5],
                 ],
               },
@@ -1221,6 +1232,7 @@ export default {
         [5.8, [5.7, 7.7, 'shed']],
         [2.4, 3.1],
       ],
+      yard: { deep: 14, kind: 'fence', gate: 'none' },
       homes: [
         [
           'w129695132',
@@ -1284,6 +1296,7 @@ export default {
         [0.2, 0.84, 1],
         [0.7, 0.98, 1],
       ],
+      yard: { deep: 16, gate: 'left' },
       homes: [
         [
           'w134111535',
@@ -1302,7 +1315,7 @@ export default {
               2: {
                 stack: 'right',
                 walls: { right: {} },
-                fences: [['fence', [4.95, 0.6], [7.5, 0.6], 2.3, '#1d1f21']],
+                fences: [['fence', [4.95, 0.6], [7.3, 0.6], 2.3, '#1d1f21']],
                 outrigger: { side: 'left', two: 6.5, one: 3.5, wide: 2.2, eaves: 4.5, ridge: 5.5 },
               },
             },
@@ -1333,6 +1346,7 @@ export default {
       potColour: '#a5553c',
       upperWindows: two,
       gardenWall: 'gault:#a8946a',
+      yard: { deep: 16, gate: 'left' },
       homes: [
         [
           'w134111545',
@@ -1341,6 +1355,7 @@ export default {
             at: [5, 10, 14.5],
             each: {
               0: {
+                yard: false,
                 stack: 'left',
                 sides: 'gault:#b3a47c',
                 walls: { left: {} },
@@ -1392,6 +1407,7 @@ export default {
                 ],
                 stack: 'right',
                 gardenWall: 'painted:#e4e2da',
+                bins: true,
                 outrigger: false,
               },
             },
