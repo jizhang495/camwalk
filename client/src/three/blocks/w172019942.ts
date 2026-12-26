@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { panes, pipe, plot, side } from '../regional/fitzroyParts'
-import { cover, light, otherWalls, reveal, Roof, wall, type Hole } from '../regional/fitzroySouthParts'
+import { apron, cover, light, otherWalls, reveal, Roof, wall, type Hole } from '../regional/fitzroySouthParts'
 import type { BuildingDetail } from './types'
 
 // 1 City Road, a small office of pale brick with a slate roof. Three tall
@@ -38,7 +38,6 @@ function arched(x: number, w: number, b: number, spring: number, door = false): 
         }
       }
       arc(half - 0.04, 0.09, -0.08, 0.09, white)
-      arc(half + 0.11, 0.22, 0.006, 0.05, 'stock:#efe3c8')
       if (door) {
         k.box(x, (b + spring) / 2, -0.09, w - 0.1, spring - b, 0.06, dark)
         for (const y of [0.55, 1.45]) k.box(x, b + y, -0.05, w - 0.4, 0.68, 0.03, 'enamel:#3d4f5b')
@@ -61,6 +60,8 @@ const model: BuildingDetail = {
   roofRise: 2.45,
   mass(k, site) {
     if (site.points.length !== 4) return false
+    // Tarmac in the gap towards the former bank.
+    apron(k, 'asphalt:#a5a29c', [[956.7, -264.1], [964.7, -255.7], [969.8, -261.6], [965.9, -265.3], [958.2, -272.5], [957.2, -272.3]])
     plot(k, site, 2, (p) => {
       const { w, ring: r, base, grade } = p
       const roof = new Roof(
@@ -82,8 +83,7 @@ const model: BuildingDetail = {
         arched(8.1, 1.1, y + 0.02, 2.15, true),
       ])
       side(k, r[0], r[1], (q) => {
-        k.box(q / 2, 3.35, 0.02, q, 0.14, 0.06, 'stock:#efe3c8')
-        k.box(q / 2, (base + y + 0.3) / 2, 0.02, q, y + 0.3 - base, 0.06, 'stone:#b3aa98')
+        k.box(q / 2, (base + y + 0.3) / 2, 0.02, q, y + 0.3 - base, 0.06, 'portland:#c4b99f')
         for (const x of [0.3, q - 0.3]) pipe(k, x, base, 6.05, 0.1)
       })
       otherWalls(k, p, [0], top, brick, undefined, {
