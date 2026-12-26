@@ -214,7 +214,12 @@ export function richmondHouses(
     if (h.door) {
       const at = side(0.64)
       holes.push(
-        door(k, at, grade(at), h.door, h.head, { tint, w: 0.9, high: h.head === 'round' ? 2.42 : 2.5 })
+        door(k, at, grade(at), h.door, h.head, {
+          tint,
+          w: 0.9,
+          high: h.head === 'round' ? 2.42 : 2.5,
+          ...(h.door === '#e4e0d4' ? { flush: true, panels: '#cbc6b9' } : {}),
+        })
       )
     }
     holes.push(

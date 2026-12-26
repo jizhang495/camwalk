@@ -3,7 +3,10 @@ import {
   bare,
   backs,
   chimney,
+  colonnette,
+  dormer,
   eaves,
+  frontSlope,
   gable,
   gutter,
   mainRoof,
@@ -26,6 +29,7 @@ import type { BuildingDetail } from './types'
 // 2016 council appraisal of Thompson's Lane (picture 3). The painted fronts follow
 // Geograph 4620785 (19 August 2015) and picture 1 of the appraisal. Colours by number,
 // the order of doors at 2 to 4 and the whole garden side are estimates.
+const soldiers = 'stock:#a7aaa6'
 const cut = 1.1,
   crest = 4
 const rear: Vec2[] = [
@@ -54,12 +58,13 @@ const model: BuildingDetail = {
       const end = w - cut
       richmondHouses(k, houses, base, grade)
       // No. 1 has no door here. A brown stone post divides the pair upstairs.
-      richmondHouses(
-        k,
-        [{ x: 16, w: end - 16, hand: 1, wall: bare, head: 'splay', upper: 'pair', shaft: 'stone:#a88f6c' }],
-        base,
-        grade
-      )
+      const room = 17.75
+      wall(k, 16, end, base, eaves + 0.09, bare, [
+        colonnette(k, room, 1.56, 0.86, 2.4, soldiers),
+        colonnette(k, room, 1.5, 3.55, 5.15, soldiers, 'stone:#c0a47c'),
+      ])
+      k.sign(17.45, 3.08, 0.02, 1.1, 0.15, 'RICHMOND TERRACE', '#e8e3d2', '#2a2a28', 0, { border: true })
+      dormer(k, 18.1, frontSlope(crest), 0.8)
       gutter(k, 0, end - 0.1)
       for (const x of [5.35, 16, end - 0.45]) pipe(k, x, grade(x))
       const start: Vec2 = [w - 4.1, crest]
@@ -90,8 +95,8 @@ const model: BuildingDetail = {
     const [l, r] = [row.map(row.length - cut, 0), side.map(cut, 0)]
     onFace(k, site, richmondLevel, l, r, (w, base, grade) =>
       k.at(w / 2, 0, 0, 0, () => {
-        splay(k, w, base, bare, 'stone:#8d7a63', { colour: '#1c2b26', floor: grade(w / 2) })
-        turret(k, { moulding: 'stone:#867663', relief: 'stone:#74664f' })
+        splay(k, w, base, bare, 'stone:#c2aa88', { colour: '#1c2b26', floor: grade(w / 2) })
+        turret(k, { moulding: 'stone:#ad9c86', relief: 'stone:#978772' })
       })
     )
     gable(

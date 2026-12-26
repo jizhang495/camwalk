@@ -44,6 +44,7 @@ import { pythagorasYardEdges } from './regional/pythagorasYardEdges'
 import { wesleyEdges } from './regional/wesleyRangesPlan'
 import { vineryEdges } from './regional/vineryPlan'
 import { gwydirEdges } from './regional/gwydirPlan'
+import { richmondEdges } from './regional/richmondYards'
 import { cornerEdges } from './regional/sturtonCornersPlan'
 import { sturtonEdges } from './regional/sturtonHallsPlan'
 import { city, type Feature, type Vec2 } from '../geo'
@@ -337,6 +338,7 @@ export const regionalFurniture = [
   ...chapelEdges,
   ...matthewsLodgeEdges,
   ...westminsterEdges,
+  ...richmondEdges,
 ]
 const solid = cells([...buildings, nevileGate, ...region.buildings, ...region.railReserves]),
   furniture = withHomes([...regionalFurniture, ...closedSteps]),
@@ -365,6 +367,7 @@ const solid = cells([...buildings, nevileGate, ...region.buildings, ...region.ra
     ...chapelEdges,
     ...matthewsLodgeEdges,
     ...westminsterEdges,
+    ...richmondEdges,
   ]),
   water = cells(waterAreas),
   regionalDecks = cells(

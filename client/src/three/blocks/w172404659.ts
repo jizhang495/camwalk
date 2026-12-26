@@ -15,6 +15,7 @@ import {
   slates,
 } from '../regional/richmondParts'
 import { cream, johnsHouses, johnsLevel } from '../regional/richmondHouses'
+import { richmondGround } from '../regional/richmondGround'
 import type { BuildingDetail } from './types'
 
 // 4 to 12 St John's Road, about 1890. Nine houses of 5.2 m: the back wings and stacks of
@@ -89,6 +90,7 @@ const model: BuildingDetail = {
     gable(k, site, row, 1, back(7.85, 11.31), bare)
     gable(k, site, row, 23, back(8.75, 11.95), bare)
     backs(k, site, row, [0, 1, 23], depth, () => 2, bare, slates)
+    richmondGround(k)
     return true
   },
 }

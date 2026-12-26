@@ -11,13 +11,13 @@ import { cut, downpipe, leaves, stack } from './tenisonMasonry'
 // Parts for the two terraces that stand back to back between Richmond Terrace and
 // St John's Road. Heights are metres above the pavement in front of each terrace.
 // A row is drawn from its left end: x runs along the front, d is the depth behind it.
-export const bare = 'stock:#c2bbae',
-  painted = 'paintedStock:#ebe8dc',
-  cream = 'paintedStock:#e6dcc0',
+export const bare = 'stock:#b3b8ae',
+  painted = 'paintedStock:#e4decf',
+  cream = 'paintedStock:#ddd1b2',
   white = '#ece9df',
   black = 'enamel:#1f2123',
   lead = 'metal:#aeb6bd',
-  slates = 'slate:#bcbfca',
+  slates = 'slate:#c4c1be',
   warmSlates = 'slate:#d6cdc4',
   darkGreen = '#1f3b30',
   stoneSlates = 'slate:#e2d3b4'
@@ -251,7 +251,8 @@ export function door(
     w = 0.9,
     high = 2.5,
     flush = false,
-  }: { tint?: string; w?: number; high?: number; flush?: boolean } = {}
+    panels,
+  }: { tint?: string; w?: number; high?: number; flush?: boolean; panels?: string } = {}
 ) {
   const z = -deep,
     step = floor + 0.1
@@ -281,8 +282,17 @@ export function door(
     if (head === 'splay') splayed(k, x, w, high, tint)
     if (head === 'hump') hump(k, x, w, high, 1, tint)
   }
-  if (flush) k.box(x, (step + leaf) / 2, z + 0.02, w - 0.14, leaf - step, 0.05, colour)
-  else
+  if (flush) {
+    k.box(x, (step + leaf) / 2, z + 0.02, w - 0.14, leaf - step, 0.05, colour)
+    // Two sunk panels, one shade darker than the paint.
+    if (panels)
+      for (const [low, high] of [
+        [0.2, 0.84],
+        [1.04, leaf - step - 0.14],
+      ])
+        for (const s of both)
+          k.box(x + s * 0.165, step + (low + high) / 2, z + 0.044, 0.23, high - low, 0.012, panels)
+  } else
     leaves(k, x, step, w - 0.14, leaf - step, z + 0.05, 1, colour, [
       [0.16, 0.82, false],
       [1, leaf - step - 0.13, false],
@@ -567,6 +577,25 @@ export function backs(
       }
     })
   }
+  // The house wall goes on above each wing. Over a low one it has a sash of its own.
+  for (const w of wings)
+    onFace(k, site, row.ground, row.map(w.r, depth(w.r)), row.map(w.l, depth(w.l)), (wide) => {
+      cut(
+        k,
+        [
+          [0, w.eaves - 0.35],
+          [wide, w.eaves - 0.35],
+          [wide, eaves + 0.09],
+          [0, eaves + 0.09],
+        ],
+        [],
+        tint
+      )
+      gutter(k, 0, wide)
+      if (w.eaves > 4) return
+      const parts = wide > 5 ? 2 : 1
+      for (let j = 0; j < parts; j++) light((wide * (j + 0.5)) / parts, 0.86, 3.75, 5.15)
+    })
   onFace(k, site, row.ground, row.a, row.b, () => {
     for (const w of wings) {
       const mid = (w.l + w.r) / 2,
@@ -736,8 +765,8 @@ export function splay(
   if (entrance)
     hole = door(k, 0, entrance.floor, entrance.colour, 'plain', { high: 2.42, w: 0.88, flush: true })
   else {
-    hole = opening(0, 0.8, 0.88, 2.3, deep)
-    hung(k, 0, 0.8, 0.88, 2.3)
+    hole = opening(0, 0.74, 0.88, 2.3, deep)
+    hung(k, 0, 0.74, 0.88, 2.3)
     k.box(0, 0.81, 0.04, 1.08, 0.14, 0.2, dressing)
   }
   wall(k, -half, half, base, eaves + 0.05, brick, [hole], dressing)
@@ -754,11 +783,11 @@ export function splay(
           0.14,
           0.36,
           0.04,
-          i % 3 ? dressing : 'stone:#97846a'
+          i % 3 ? dressing : 'stone:#a08c70'
         )
       continue
     }
-    k.box(s * (jamb + 0.03), 1.6, 0.01, 0.07, 1.44, 0.045, dressing)
+    k.box(s * (jamb + 0.02), 1.6, 0.01, 0.05, 1.44, 0.045, dressing)
     for (const [low, high] of [
       [0.74, 1.0],
       [1.38, 1.7],
