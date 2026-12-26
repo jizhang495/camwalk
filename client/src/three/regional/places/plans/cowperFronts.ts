@@ -16,7 +16,7 @@ export const yard: Yard = {
     { at: [2139.2, 1613], yaw: 2.93, paint: 3, scale: 0.95 },
     // 63, and 61 (8339344)
     { at: [2129.4, 1649.8], yaw: -0.25, paint: 6, scale: 0.884 },
-    { at: [2128.2, 1654.1], yaw: 1.33, paint: 0, scale: 0.95 },
+    { at: [2128.6, 1654.2], yaw: 1.33, paint: 0, scale: 0.95 },
     // 57 (8181566)
     { at: [2125.4, 1667.3], yaw: 1.32, paint: 2, scale: 0.95 },
     // 56a, 74, 60 and 64, from the survey and 7664461
