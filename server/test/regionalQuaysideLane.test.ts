@@ -9,6 +9,7 @@ import even from '../../client/src/three/blocks/w165739070'
 import synagogue from '../../client/src/three/blocks/w207703969'
 import five from '../../client/src/three/blocks/w296485517'
 import wyng from '../../client/src/three/blocks/w482007153'
+import { foundationLevel } from '../../client/src/three/foundations'
 import { Kit } from '../../client/src/three/kit'
 import {
   evenRow,
@@ -101,6 +102,10 @@ test('the models round Thompson’s Lane and Park Street are finite and within t
     assert.ok(model.mass!(k, site(id)), id)
     assert.ok(top > 4 && top < tall, id + ' height ' + top.toFixed(1))
     assert.ok(triangles < limit, id + ' has ' + triangles)
+    // Paving, plants and railings on the real ground.
+    const street = new Kit()
+    street.sign = street.mountSign = () => {}
+    street.place(foundationLevel(site(id)), () => model.mass!(street, site(id)))
     if (process.env.COUNT) console.log(id, triangles, top.toFixed(1))
   }
 })

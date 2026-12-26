@@ -324,12 +324,12 @@ const model: BuildingDetail = {
         k.convexGround([at([l, near]), at([r, near]), at([r, far]), at([l, far])], y, tint)
       for (let s = north; s < wyngPlan.bed - 0.1; s += 6) strip(s, Math.min(s + 6, wyngPlan.bed), 0.2, west, 0.34, '#5b4b3a')
       k.convexGround([at([wyngPlan.bed, -0.02]), at([26.6, 0.1]), at([28.4, 1.3]), at([29, 3.7]), at([28.9, 6]), at([wyngPlan.bed, west + 1])], 0.025, 'flags:#cfc6b3')
-      const greens = [foliage('#4f6b3a'), foliage('#5f7d45'), foliage('#73874a')]
-      for (let i = 0; i < 17; i++) {
-        const [x, z] = at([north + 1.1 + i * 2.06, 0.95 + (i % 3) * 0.12])
-        leafyShrub(k, [x, 0.34, z], 1.15 + (i % 4) * 0.12, 0.75 + ((i * 7) % 5) * 0.2, greens[i % 3], { seed: i, sides: 5, cards: 28 })
-      }
     })
+    const greens = [foliage('#4f6b3a'), foliage('#5f7d45'), foliage('#73874a')]
+    for (let i = 0; i < 17; i++) {
+      const [x, z] = at([north + 1.1 + i * 2.06, 0.95 + (i % 3) * 0.12])
+      leafyShrub(k, [x, 0.26, z], 1.15 + (i % 4) * 0.12, 0.75 + ((i * 7) % 5) * 0.2, greens[i % 3], { seed: i, sides: 5, cards: 28 })
+    }
     return true
   },
 }

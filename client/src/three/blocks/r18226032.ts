@@ -259,13 +259,6 @@ function courtGround(k: Kit) {
       for (let i = 0; i < 4; i++) k.box(w / 2, 0.45, 0.1 + i * 0.09, w - 0.4, 0.05, 0.075, 'matte:#a9774a')
       for (let i = 0; i < 5; i++) k.box(0.5 + ((w - 1) * i) / 4, 0.21, 0.24, 0.06, 0.42, 0.3, steel)
     })
-    const greens = [foliage('#6d8c4a'), foliage('#5b7a46'), foliage('#83994f')]
-    for (let i = 0; i < 7; i++) {
-      const t = (i + 0.5) / 7,
-        x = d[0] + (c[0] - d[0]) * t + (a[0] - d[0]) * 0.55,
-        z = d[1] + (c[1] - d[1]) * t + (a[1] - d[1]) * 0.55
-      leafyShrub(k, [x, 0.45, z], 0.85, i % 3 === 1 ? 1.7 : 0.7, greens[i % 3], { seed: i, sides: 5, cards: 26 })
-    }
     along(k, hedge[0], hedge[1], (w) => {
       k.box(w / 2, 0.26, 0, w, 0.52, 0.8, 'matte:#6f4a35')
       k.box(w / 2, 0.98, 0, w - 0.1, 0.95, 0.66, 'foliage:#55713d')
@@ -283,6 +276,14 @@ function courtGround(k: Kit) {
       }
     })
   })
+  const [a, , c, d] = bedRing()
+  const greens = [foliage('#6d8c4a'), foliage('#5b7a46'), foliage('#83994f')]
+  for (let i = 0; i < 7; i++) {
+    const t = (i + 0.5) / 7,
+      x = d[0] + (c[0] - d[0]) * t + (a[0] - d[0]) * 0.55,
+      z = d[1] + (c[1] - d[1]) * t + (a[1] - d[1]) * 0.55
+    leafyShrub(k, [x, 0.52, z], 0.85, i % 3 === 1 ? 1.7 : 0.7, greens[i % 3], { seed: i, sides: 5, cards: 26 })
+  }
 }
 
 const model: BuildingDetail = {
