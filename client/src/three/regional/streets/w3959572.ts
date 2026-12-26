@@ -435,7 +435,7 @@ export default {
             paving: 'block',
             paint: '#eceae4',
             add: [
-              { at: [0, 2.3, 7.7, 10.8], wing: gabled },
+              { at: [0, 2.3, 7.7, 10.8], wing: 3.2 },
               { at: [2.3, 4.78, 7.7, 10.6], wing: 2.75 },
             ],
           },
