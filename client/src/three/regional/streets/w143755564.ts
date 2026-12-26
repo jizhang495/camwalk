@@ -101,7 +101,7 @@ export default {
     [0, -1, 17, 'pole'],
     [1, -1, 21.3, 'pole'],
     [1, -1, 69, 'pole'],
-    [1, -1, 108.7, 'pole'],
+    [2, -1, 9.2, 'pole'],
   ],
   homes: [
     // 1 to 11.
@@ -219,9 +219,11 @@ export default {
               2: { wall: sooty, paint: navy },
               3: { ...coat('#e4dfd0'), paint: grey },
               4: { paint: wine },
-              5: { paint: black },
+              // Patterned glass over panels at 10, small panes at 8.
+              5: { paint: black, doorStyle: 'tall' },
               6: {
                 paint: '#232528',
+                doorStyle: 'half',
                 lower: [[0.66, 1.3, 2]],
                 upperWindows: [[0.66, 1.2, 2]],
               },

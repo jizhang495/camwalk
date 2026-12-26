@@ -105,11 +105,17 @@ export const thodayRings: [string, Vec2[]][] = [
   ],
 ]
 
-/** Cycle hoops before 195 Mill Road, in metres along its front and out from it. */
+/** Cycle hoops with bicycles for sale before 195 Mill Road, in metres along its front and out from it. */
 export const hoops: Vec2[] = [
   [-1.6, 2.6],
   [0.4, 2.6],
   [2.4, 2.6],
+]
+/** Printed pillars beside them, as in the picture of 31 August 2021. Their places are estimates. */
+export const pillars: { at: Vec2; wide: number; high: number; tint: string; text: string[] }[] = [
+  { at: [-2.55, 2.75], wide: 0.36, high: 1.1, tint: '#b8243a', text: ['OPEN', 'NOW'] },
+  { at: [3.4, 2.75], wide: 0.36, high: 1.1, tint: '#4e9a3d', text: ['SAME DAY', 'REPAIRS'] },
+  { at: [4.35, 2.75], wide: 0.36, high: 1.1, tint: '#2f8fc4', text: ['EXPERT', 'ADVICE'] },
 ]
 export const millFront: Front = [
   [1963.7, 741],
@@ -128,8 +134,14 @@ export const thodayCornerEdges: (Feature & { height: number })[] = [
     height: 3,
   },
   ...hoops.map(([x, z], i) => ({
-    ...boundarySpan(before(millFront, [x, z - 0.4]), before(millFront, [x, z + 0.4]), 0.08),
+    // A hoop with a bicycle on either side.
+    ...boundarySpan(before(millFront, [x, z - 0.86]), before(millFront, [x, z + 0.86]), 1.06),
     id: `thoday-hoop-${i}`,
-    height: 0.8,
+    height: 1,
+  })),
+  ...pillars.map(({ at: [x, z], wide, high }, i) => ({
+    ...boundarySpan(before(millFront, [x - wide / 2, z]), before(millFront, [x + wide / 2, z]), 'square'),
+    id: `thoday-pillar-${i}`,
+    height: high,
   })),
 ]

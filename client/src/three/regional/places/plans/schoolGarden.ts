@@ -10,7 +10,7 @@ const frame = frontOf(thodaySchool.id, thodaySchool.edge)
 export const at = (u: number, v: number): Vec2 => frame!(u, v)
 
 export type Area = [u: Vec2, v: Vec2]
-/** The path runs round the three storeys and on to the shared path behind 13 to 39. */
+/** The path runs round the three storeys and along the court to the last door. */
 export const paths: Area[] = [
   [
     [-8.3, -0.95],
@@ -21,7 +21,7 @@ export const paths: Area[] = [
     [9.4, 28.4],
   ],
   [
-    [-0.95, 47],
+    [-0.95, 41.6],
     [26.9, 28.4],
   ],
   [

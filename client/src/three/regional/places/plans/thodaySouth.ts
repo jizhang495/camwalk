@@ -6,7 +6,7 @@ import type { PlacePlan } from '../../places'
 // draws them, and streets/w143755564.ts has the homes with the telegraph poles.
 //
 // The fronts of 13 to 39 stand only 3.7 to 4.1 m from the mapped line, so the west kerb
-// follows them with a pavement of 1.35 m.
+// follows them with a pavement of 1.35 m. The east kerb follows 8 to 18 in the same way.
 const points: Vec2[] = [
   [2019.8, 551.5],
   [2004.5, 590.1],
@@ -41,8 +41,11 @@ export const west: Edge = [
 ]
 export const east: Edge = [
   [0, 2.95, 4.43],
-  [148, 2.95, 4.43],
-  [151.9, 2.7, 4.09],
+  [128, 2.95, 4.43],
+  [134, 2.9, 4.33],
+  [142, 2.76, 4.19],
+  [148, 2.64, 4.07],
+  [151.9, 2.66, 4.05],
   [157.4, 2.8, 4.3],
   [160, 2.95, 4.43],
   [206, 2.95, 4.43],
@@ -69,7 +72,7 @@ export const bays: [side: -1 | 1, from: number, to: number][] = [
   [1, 9.5, 104],
   [1, 133, 157],
   [-1, 8.5, 112],
-  [-1, 125.6, 147],
+  [-1, 124.9, 147],
 ]
 /** Double yellow lines. Those beside the old pipe are in the photograph. */
 export const lines: [side: -1 | 1, from: number, to: number][] = [
@@ -80,7 +83,7 @@ export const lines: [side: -1 | 1, from: number, to: number][] = [
   [-1, 162, 199],
 ]
 /** The cars stand partly on the pavement, as the marks allow: metres over the kerb. */
-export const onto = { west: 0.38, east: 0.32 }
+export const onto = { west: 0.15, east: 0.2 }
 // Which bays are taken and the paint of the cars are illustrative. No car stands across a
 // front door, so that every home can be reached from the street.
 export const cars = (
@@ -104,7 +107,7 @@ export const cars = (
     [-1, 74.9, 0],
     [-1, 84.1, 5],
     [-1, 103.6, 2],
-    [-1, 127.6, 3],
+    [-1, 126.95, 5],
     [-1, 136.9, 6],
     [-1, 144.4, 4],
   ] as [side: -1 | 1, s: number, paint: number][]
@@ -196,7 +199,7 @@ export default {
   bounds: [1941, 545, 2034, 745],
   ways: ['w143755564'],
   kerbs: { w143755564: { [-1]: east, 1: west } },
-  onto: onto.west,
+  onto: Math.max(onto.west, onto.east),
   // Crowns behind the houses in the height survey. The kinds are not known.
   trees: [[1945, 630, 18, 11]],
   walls: gates.map(([name, from, to, high]): [string, Vec2[], number, number] => [

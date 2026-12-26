@@ -4,9 +4,9 @@ import type { PlacePlan } from '../../places'
 // Trees and shrubs in the back gardens on both sides of Thoday Street, from Fairfax Road to
 // St Philip's Road. Places, heights and crowns are read from the Environment Agency height survey
 // of 11 December 2019. What grows there is not known. The fences behind the terraces are the
-// `yard` of each row in the street files, with a few added below. Those round the gardens of the pairs from 147 and 168
-// north are below. They stand half way between two pairs and end half way to the gardens of the
-// next street, which is an estimate.
+// `yard` of each row in the street files, with a few added below. Those round the gardens of the
+// pairs from 147 and 168 north are below. They stand half way between two pairs and end half way
+// to the gardens of the next street, which is an estimate.
 
 /**
  * By home: the fence beside or behind it, and with `side` the boards that close the way beside the

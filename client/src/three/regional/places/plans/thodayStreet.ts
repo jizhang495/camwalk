@@ -39,8 +39,8 @@ export type Edge = [s: number, kerb: number, back: number][]
 export const west: Edge = [
   [0, 2.95, 4.43],
   [336.2, 2.95, 4.43],
-  [337, 2.45, 5.2],
-  [347.8, 2.45, 5.2],
+  [337, 2.45, 5.3],
+  [347.8, 2.45, 5.3],
   [349.5, 2.95, 4.43],
   [354, 2.95, 4.43],
 ]
@@ -88,7 +88,7 @@ export const lines: [side: -1 | 1, from: number, to: number][] = [
   [-1, 332, 347],
 ]
 /** The cars stand partly on the pavement, as the marks allow: metres over the kerb. */
-export const onto = { west: 0.45, east: 0.32 }
+export const onto = { west: 0.45, east: 0.2 }
 // Which bays are taken and the paint of the cars are illustrative. No car stands across a
 // front door, so that every home can be reached from the street, nor before the path at 207 m.
 export const cars = (
@@ -140,8 +140,8 @@ export const cars = (
  * place in the height survey for that.
  */
 export const beds: { s: Vec2; r: Vec2 }[] = [
-  { s: [337.2, 341.6], r: [2.5, 3.95] },
-  { s: [344.5, 347.2], r: [2.5, 3.95] },
+  { s: [337.2, 341.6], r: [2.5, 3.72] },
+  { s: [344.5, 347.2], r: [2.5, 3.72] },
 ]
 export const tree = { at: on(340.5, 3.25).at, h: 8.2, r: 2.9, girth: 0.17 }
 /** Black bollards at the corners, and the round signs that close the street to all but cycles. */
