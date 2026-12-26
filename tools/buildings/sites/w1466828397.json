@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "The Regal",
+      "address": "38–39 St Andrew’s Street, Cambridge CB2 3AR",
+      "source": "https://www.jdwetherspoon.com/pubs/the-regal-cambridge/",
+      "windows": "The 1937 cinema retains a red brick street elevation with stone detailing. Tall geometric glazing rises above the projecting canopy. The pub occupies the ground floor."
+    },
+    {
+      "name": "Arts Picturehouse",
+      "address": "38–39 St Andrew’s Street, Cambridge CB2 3AR",
+      "source": "https://picturehouses.com/cinema/2/information",
+      "windows": "Two cinema entrances flank the central frontage beneath the canopy. The operator identifies the right-hand entrance as the accessible one."
+    }
+  ],
+  "issues": [
+    "Exterior palette from the Historic Core Appraisal (2016), page 7. https://www.greatercambridgeplanning.org/media/l5ffwrjg/st-andrew-s-street.pdf#page=7",
+    "The 1999 conversion preserved the cinema upstairs. Sign layout, blade spacing, glazing divisions, service exits and auditorium roof step are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}
