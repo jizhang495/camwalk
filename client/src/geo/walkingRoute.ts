@@ -52,7 +52,9 @@ import { gardenGate } from '../three/regional/emmanuelWalls'
 import { chimneyGate, churchGate } from '../three/regional/jesusLaneWalls'
 import { riverDoor } from '../three/regional/magdalenePlan'
 import { lodgeGate } from '../three/regional/parkerPlan'
+import { guardRail as hillsRail } from '../three/regional/places/plans/botanicCorner'
 import { kitchenGate } from '../three/regional/places/plans/kitchenBridge'
+import { guardRail as stationRail } from '../three/regional/places/plans/stationRoad'
 import { screenGate } from '../three/regional/selwynPlan'
 import { passageWalk } from '../three/regional/shortStreetPlan'
 import { stationThresholds } from '../three/stationAccess'
@@ -1380,6 +1382,9 @@ function grid() {
   for (const f of city.walls.filter(visibleWall)) stroke(f.points, 0.85, true)
   for (const line of rails) stroke(line, 0.66, true)
   for (const line of hostelSlip.rails) stroke(line, 0.66, true)
+  // The railings at the kerb where Station Road meets Hills Road. The paved walk behind them is
+  // narrow, and there a step from cell to cell could pass over the rail.
+  for (const line of [hillsRail, stationRail]) stroke(line, 0.66, true)
   stroke(xuFence, 0.75, true)
   for (const line of channels) stroke(line, 1.38, true)
   for (const b of bridges) {
