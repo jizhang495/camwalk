@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Forster Court, cycle parking east of the lawn",
+      "source": "https://docs.planning.org.uk/20250911/179/T29OQ3DXK1I00/2pryx5dt98mm2eyo.pdf#page=5",
+      "windows": "The September 2025 Cambridge West detailed wayfinding plan places a bicycle symbol on the stepped plot between the court and the Hauser Forum. The September 2017 aerial in figure 250 shows the low intervening structure. https://www.cl.cam.ac.uk/~mrd45/wcam/c05_design_and_access.pdf#page=132"
+    },
+    {
+      "name": "Three stepped roof runs",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The Environment Agency’s 1 m composite shows three east–west strips, progressively shorter to the south. The highest returns in each reach approximately 20.4 m OD. The hard surface around them reads about 17.9 m OD. The sample is within British National Grid E542805–542895, N258770–258850."
+    }
+  ],
+  "issues": [
+    "The game foundation is about 17.17 m OD. The cap is set 3.17 m above it and the base drops with the smoothed terrain. The regular regional height table has no fit for this footprint.",
+    "The cycle shelter interpretation is supported by the campus plan. No close photograph of the perimeter was located. The gate arrangement, low screen, boarding colour, roof material and seams are inferred."
+  ]
+}
