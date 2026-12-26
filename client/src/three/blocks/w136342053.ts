@@ -6,6 +6,7 @@ import {
   black,
   box,
   door,
+  curtains,
   dormer,
   gutter,
   house,
@@ -362,13 +363,15 @@ function redDoor(k: Kit, f: Face) {
       light(l + 2.18, 2.96, 4.5, 0.8),
     ]
   pierced(k, box(w, base, 4.9), [entry, ...windows], pearl)
+  // Net curtains in all three windows: https://www.geograph.org.uk/photo/5945326.
+  for (const o of windows) curtains(k, o)
   sash(k, windows[0], 0.05)
   for (const o of windows.slice(1)) {
     framed(k, o, pearl)
     guard(k, o.x, 2.96, o.w)
     k.box(o.x, 3.03, 0.12, 0.66, 0.15, 0.14, '#8c877c')
   }
-  door(k, x, foot, 0.84, foot + 2.08, '#8e1822', { frame: joinery })
+  door(k, x, foot, 0.84, foot + 2.08, '#a01f29', { frame: joinery })
   k.box(x, foot + 2.22, -0.11, 0.84, 0.28, 0.03, '#23221f')
   hood(k, l, l + 1.14, foot + 2.52)
   scroll(k, l + 1.05, foot + 2.4)

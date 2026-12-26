@@ -148,6 +148,13 @@ export function hung(
   k.box(x, o.sill + h + architrave / 2, 0.016, w + 2 * architrave, architrave, 0.06, paint)
 }
 
+/** Net curtains behind both sashes of a window, as wide as the panes. */
+export function curtains(k: Kit, { x, sill, w, h, arch = 0 }: Hole, tint = 'glass:#c6c8bf') {
+  const half = (h - arch) / 2
+  k.box(x, sill + 1.5 * half, -0.055, w - 0.02, half - 0.02, 0.028, tint)
+  k.box(x, sill + 0.5 * half, -0.09, w - 0.02, half - 0.02, 0.028, tint)
+}
+
 /** A front door in an opening, on a stone step at the height of the pavement. */
 export function door(
   k: Kit,

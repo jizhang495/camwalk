@@ -14,7 +14,7 @@ import {
   tread,
   treads,
 } from '../regional/kingStreetNorthPlan'
-import { box, door, hung, joinery, pierced, pipe, type Hole } from '../regional/kingStreetSouth'
+import { box, curtains, door, hung, joinery, pierced, pipe, type Hole } from '../regional/kingStreetSouth'
 import { plate } from '../regional/magdaleneRiver'
 import { cover, strip } from '../regional/wallFrame'
 import { elevation, mix, sheet, type Point } from './botolphMasonry'
@@ -340,7 +340,9 @@ export default {
         pierced(k, box(w, base, eaves), [...windows, ...arches], gault, 0.24)
         for (const u of porches) lobby(k, u, floor, base)
         for (const o of windows) {
-          hung(k, o, 2, 1, { sill: '#eceae2' })
+          // Cream sashes with net curtains, in the views of 2017 and 2023.
+          hung(k, o, 2, 1, { paint: '#ece3cd', sill: '#eceae2' })
+          curtains(k, o)
           k.box(o.x, 1.06, 0.012, 1.3, 0.22, 0.03, blue)
         }
         // Yellow stone from each window to the porch, a dentil course and red bricks under the gutter.
