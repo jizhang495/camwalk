@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "The Chapel at Churchill College",
+      "address": "Storey's Way, Cambridge CB3 0DS",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331925",
+      "windows": "Historic England’s 1993 listing identifies the square cross plan, separated brick slabs and four diagonally cut copper roof lights."
+    },
+    {
+      "name": "Concrete frame and narrow windows",
+      "source": "https://c20society.org.uk/building-of-the-month/the-chapel-at-churchill-college-cambridge",
+      "windows": "The 2007 account describes four overscale concrete members and the colours of light through eight slits."
+    },
+    {
+      "name": "West narthex",
+      "source": "https://archives.chu.cam.ac.uk/online-resources/online-exhibitions/architecture-and-art-of-churchill-college/",
+      "windows": "The College Archives describe the glazed projection beyond the central grid and the inward-facing skylights."
+    },
+    {
+      "name": "North approach",
+      "source": "https://chapel.chu.cam.ac.uk/wp-content/uploads/2024/10/Michaelmas-Term-Card-2024.pdf",
+      "windows": "Michaelmas 2024 service information for visitors. The camera looks along the last stretch of mapped college path w148248070."
+    }
+  ],
+  "issues": [
+    "The height of the porch, beam and lantern sections, west glazing divisions and slit spacing are estimated. The coloured panes are simplified.",
+    "The last approach is a private college path. Retain it for review and use the Porters’ Lodge as the visitor destination."
+  ],
+  "lastVerified": "2026-12-26"
+}
