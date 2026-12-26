@@ -15,12 +15,12 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/7638884 (28 October 2023) shows the street.
 // The rear and the east wall are estimates. Heights follow the 2019 survey.
 const brick = 'gault:#d3b68c',
-  zinc = 'metal:#a3aaac',
-  seam = 'metal:#868e91',
-  box = 'metal:#747d81',
-  frame = 'enamel:#6a7275',
+  zinc = 'enamel:#b4babc',
+  seam = 'enamel:#8f9699',
+  box = 'enamel:#848b8f',
+  frame = 'enamel:#7b8387',
   dark = 'metal:#53595b',
-  glass = 'glass:#5b6b75',
+  glass = 'glass:#7f909b',
   green = 'glass:#55706a'
 const { fins, fin, back, low } = metalRow
 /** Front of the zinc or glass of each house. */
@@ -38,7 +38,7 @@ function tower(k: Kit, x: number, z: number) {
     k.box(0, b - 0.06, out / 2, w + 0.22, 0.14, out + 0.04, box)
     const at = out - 0.12
     panes(k, 0, 7.78, at, w, 1.24, 2, 1, frame, { glass, stile: 0.08, bar: 0.1 })
-    k.box(0, 6.72, at, w, 0.86, 0.06, 'glass:#a7b1b3')
+    k.box(0, 6.72, at, w, 0.86, 0.06, 'enamel:#a2acb0')
     k.box(0, 6.72, at + 0.035, 0.04, 0.86, 0.03, frame)
     panes(k, 0, 5.5, at, w, 1.56, 2, 1, frame, { glass, stile: 0.08, bar: 0.1 })
     panes(k, 0, 4.24, at, w, 0.9, 1, 1, frame, { glass, stile: 0.08 })

@@ -11,8 +11,8 @@ import type { BuildingDetail } from './types'
 // The five windows are equally spaced: their places in the photograph of 2021
 // fit that within 0.1 m. The date, the rear and the present boards are
 // estimates, so the boards are blank.
-const brick = 'stock:#a88b78',
-  lattice = 'stock:#ecd3a6',
+const brick = 'stock:#88827c',
+  lattice = 'stock:#c4b09a',
   render = 'plaster:#d9d2c0',
   steel = 'metal:#8d9391',
   white = 'enamel:#eceeec',
@@ -38,11 +38,11 @@ function diamonds(k: Kit, w: number) {
     for (let i = 0; i < bays * 4; i++)
       for (const sign of sides) {
         const x = (i + 0.5) * px + sign * (s + 0.5) * dx,
-          l = Math.max(0, x - 0.13),
-          r = Math.min(w, x + 0.13)
+          l = Math.max(0, x - 0.095),
+          r = Math.min(w, x + 0.095)
         // The two halves of a crossing lie on one spot.
         if (sign < 0 && !s) {
-          plate(k, rect((i + 0.5) * px - 0.19, y0, (i + 0.5) * px + 0.19, y1), [], lattice, 0.012)
+          plate(k, rect((i + 0.5) * px - 0.14, y0, (i + 0.5) * px + 0.14, y1), [], lattice, 0.012)
           continue
         }
         if (s) plate(k, rect(l, y0, r, y1), [], lattice, 0.012)
@@ -52,7 +52,7 @@ function diamonds(k: Kit, w: number) {
 
 /** Metal box window with a curved head over a white panel. */
 function box(k: Kit, x: number, grey: boolean) {
-  const [w, foot, spring, rise, out] = [2.2, floor + 0.12, 6.52, 0.14, 0.36],
+  const [w, foot, spring, rise, out] = [2.2, floor + 0.12, 6.56, 0.1, 0.36],
     mid = foot + 0.78
   const head = (z: number) => {
     const n = 8

@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { backs, golden, joinery, pale, reds, sooty, terrace, whitewash, type Front } from '../regional/cityRoadTerraces'
+import { backs, joinery, pale, reds, sooty, terrace, whitewash, type Front } from '../regional/cityRoadTerraces'
 import { iron, plate, raised, sash, scanOf, stack, type Opening } from '../regional/johnStreetParts'
 import { axes } from '../regional/quaysidePlan'
 import { outline } from '../regional/quaysideParts'
@@ -15,7 +15,8 @@ import type { BuildingDetail } from './types'
 // Doors, windows, the plaque, both ways through, chimneys and colours are seen there. Widths are
 // read from the pictures to about 0.3 m. Eaves, ridges and the backs follow the survey of 2019. What
 // the plaque shows cannot be read, and the yard behind the gates is an estimate.
-const mottled = 'gault:#c39f7c',
+const mottled = 'gault:#d6bb90',
+  bright = 'gault:#e8cb8c',
   earth = 'gault:#a08c67',
   tiles = 'tiles:#77706a'
 
@@ -72,7 +73,7 @@ const pair: Front[] = [
 const north: Front[] = [
   {
     w: 5.8,
-    brick: golden,
+    brick: bright,
     high: [1.25, 4.2],
     low: [4.3],
     cols: 1,
@@ -80,12 +81,12 @@ const north: Front[] = [
     lower: [0.88, 0.98, 1.62],
     upper: [3.72, 0.95, 1.58],
     more: (from, { ground }) => {
-      const foot = ground(from + 1.5) + 0.02
+      const foot = ground(from + 1.62) + 0.02
       return [
         {
-          ...sash(from + 1.5, foot, 1.75, 2.5 - foot, { reveal: undefined, ledge: false, arch: 0.3, deep: 0.02 }),
+          ...sash(from + 1.62, foot, 2.05, 2.5 - foot, { reveal: undefined, ledge: false, arch: 0.3, deep: 0.02 }),
           fill(k, o) {
-            through(k, o, -0.4, golden)
+            through(k, o, -0.4, bright)
             // White head with a level top, dropping to a point at each side.
             const l = o.x - o.w / 2,
               r = o.x + o.w / 2,

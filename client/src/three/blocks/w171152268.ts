@@ -13,7 +13,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/7783945 (28 May 2024, west end)
 // The photographs show the fronts at a sharp angle, so the places of doors and
 // posts in the middle are estimates. Eaves and ridges follow the 2019 survey.
-const brick = 'gault:#cdb283',
+const brick = 'gault:#b89c6b',
   render = 'matte:#e3d3a8',
   tile = 'slate:#6f665c',
   red = 'enamel:#6e3236',
@@ -88,7 +88,21 @@ function street(k: Kit, p: Plot, top: (q: Vec2) => number) {
     oriel(k, [[x - 1.2, back], [x + 1.2, back]], 0.5, [3.55, 4.1, 5.55], [3], paint, { glass, tray: dark ? red : 'enamel:#8b5a4c', trayHigh: 0.4, cap: 'metal:#4b4742', bar: 0.09, lip: 0.05 })
   }
   // Large oriel round the east corner.
-  oriel(k, [[0, 1.5], [0, 0], [2, 0]], 0.6, [3.55, 4.1, 5.6], [2, 3], red, { glass, tray: red, trayHigh: 0.5, cap: 'metal:#4b4742', bar: 0.09, lip: 0.06 })
+  oriel(k, [[0, 1.5], [0, 0], [2, 0]], 0.6, [3.55, 5.6], [2, 3], 'enamel:#4a3230', { glass: 'glass:#a3a595', tray: red, trayHigh: 0.24, cap: 'metal:#4b4742', bar: 0.08, lip: 0.06 })
+  // Cream cove below it, back to the brick.
+  const above: Vec2[] = [[-0.6, 1.5], [-0.6, -0.6], [2, -0.6]],
+    below: Vec2[] = [[-0.02, 1.5], [-0.02, -0.02], [2, -0.02]]
+  const cove = (a: Vec2, b: Vec2, c: Vec2) => {
+    const [p, q, r] = [a, b, c].map(([x, d], i): [number, number, number] => [x, above.includes([a, b, c][i]) ? 3.32 : 2.96, -d])
+    k.tri(p, q, r, render)
+  }
+  // Its two ends.
+  k.tri([2, 2.96, 0.02], [2, 3.32, 0.6], [2, 3.32, 0], render)
+  k.tri([-0.02, 2.96, -1.5], [-0.6, 3.32, -1.5], [0, 3.32, -1.5], render)
+  for (const i of [0, 1]) {
+    cove(below[i], below[i + 1], above[i + 1])
+    cove(below[i], above[i + 1], above[i])
+  }
   for (const [l, r] of [...gables, [37.6, end + 1]]) for (const x of [l - 0.12, r + 0.12]) if (x < end) k.at(0, 0, -back, 0, () => pipe(k, x, low + 0.3, eave - 0.1, 0.08, black))
   for (const [l] of [...gables, [37.6, 0]]) pipe(k, l + 0.12, base, eave - 0.1, 0.07, black)
   pipe(k, 2.48, base, eave - 0.1, 0.07, black)
