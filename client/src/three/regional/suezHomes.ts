@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import { terrain, type Kit } from '../kit'
 import { onEdge, opening, pipe, verge, wall, type Site } from './gwydirParts'
-import { coat, dim, panel, shaded, sheet, type Coat } from './homeFinish'
+import { coat, dim, panel, sheet, type Coat } from './homeFinish'
 import { glazing, windowed } from './stMartinParts'
 import type { Item } from './sturtonYardParts'
 
@@ -165,7 +165,6 @@ export function drop(k: Kit, x: number, low: number, top: number) {
 }
 export const boards = (k: Kit, p: Vec2, q: Vec2, line: (w: number) => Vec2[], over = 0.1) =>
   onEdge(k, p, q, (w) => verge(k, line(w), over, trim, 0.2, 0.05))
-export const dimBuff = shaded(buff, 0.9)
 
 /** Level paving round the homes, given by points of the map. */
 export function paveMap(k: Kit, s: Site, points: Vec2[], tint: string, y = 0.012) {

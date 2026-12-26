@@ -1,7 +1,6 @@
-import * as T from 'three'
 import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel, wallProfile } from '../foundations'
-import { paintedSheet, terrain, type Kit } from '../kit'
+import { terrain, type Kit } from '../kit'
 import { walkHeight } from '../walkHeight'
 import { spread } from './estateFlats'
 import {
@@ -39,8 +38,6 @@ import { alongEdge, tiles, wallTop } from './homeRoof'
 export type StairFlatOptions = {
   /** Colour of the upright boards. They are red-brown in 2016 and nearly black in 2024. */
   boards?: string
-  /** Two lines of house numbers beside the passage, only where a photograph shows them. */
-  numbers?: [string, string]
   /** Slab path from the passage to the nearest pavement or footway, as U and V. */
   path?: Vec2[]
 }
@@ -352,7 +349,7 @@ function paintBin(k: Kit, lid: string) {
   for (const s of [-1, 1]) k.cyl(s * 0.24, 0.12, -0.24, 0.11, 0.11, 0.06, '#1c1d1e', 10, 0, 0, Math.PI / 2)
 }
 
-function paintLink(on: Site, { boards = '#74433a', numbers }: StairFlatOptions) {
+function paintLink(on: Site, { boards = '#74433a' }: StairFlatOptions) {
   const { k, plan, seed } = on
   const w = width(plan),
     { back } = plan
@@ -483,27 +480,8 @@ function paintLink(on: Site, { boards = '#74433a', numbers }: StairFlatOptions) 
   stand(w - 0.4, bin.rear + bin.wide / 2, side, '#2b2e30')
   stand(w - 0.4, bin.rear + 1.5 * bin.wide + 0.05, side, '#2f6a43')
 
-  // Enamelled plate on the brick beside the passage. No photograph shows the figures in Golding Road.
-  plate(k, X(-0.36), 1.56, 0.012, numbers)
-}
-
-function plate(k: Kit, x: number, y: number, z: number, lines?: [string, string]) {
-  k.box(x, y, z, 0.34, 0.34, 0.016, '#e4e3dc')
-  if (!lines || typeof document === 'undefined') return
-  const { map, onBeforeRender } = paintedSheet(128, 128, (ctx) => {
-    ctx.fillStyle = '#e4e3dc'
-    ctx.fillRect(0, 0, 128, 128)
-    ctx.fillStyle = '#23241f'
-    ctx.font = '700 46px Arial,sans-serif'
-    ctx.textAlign = 'center'
-    ctx.textBaseline = 'middle'
-    lines.forEach((line, i) => ctx.fillText(line, 64, 38 + i * 54, 116))
-  })
-  const material = new T.MeshStandardMaterial({ map, roughness: 0.5 })
-  material.onBeforeRender = onBeforeRender
-  const mesh = new T.Mesh(new T.PlaneGeometry(0.32, 0.32), material)
-  mesh.position.set(x, y, z + 0.01)
-  k.mountSign(mesh)
+  // Enamelled plate on the brick beside the passage. No photograph shows its figures, so it is blank.
+  k.box(X(-0.36), 1.56, 0.012, 0.34, 0.34, 0.016, '#e4e3dc')
 }
 
 /** Slabs through the passage and out to the mapped paths. */
