@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Brunswick Walk facing Butt Green, north of the passage",
+      "source": "https://midsummercommon.org.uk/wp-content/uploads/2024/02/Midsummer-Common.pdf#page=20",
+      "windows": "The History of Midsummer Common (2024), p. 20, dates this taller row to 1880. The west view shows four two-storey canted bays, paired raised entrances, tall sashes below the two end gables and two rooflights. The north end is painted white. The next bay is also white against grey brick. The two southern bays have darker stone surrounds."
+    }
+  ],
+  "issues": [
+    "Cambridge City Council's August 2016 plan shows the four plots and passage at https://cambridge.gov.uk/media/1752/midsummer-common-site-map.pdf. The small rear projections extend outside this footprint. The rear openings and end walls are estimates.",
+    "The model takes 11.7 m eaves and a 13.7 m ridge from the regional height survey. Bay widths, gables, chimney positions and stair heights are scaled by eye from the published photograph, whose exposure date is unknown. The bays and entrance steps have shallow projections to keep the mapped path clear."
+  ],
+  "lastVerified": "2026-12-26"
+}
