@@ -161,7 +161,8 @@ export function endGable(
   for (const s of both)
     k.at(s * w, 0, -deep / 2, (s * Math.PI) / 2, () => panel(k, -deep / 2, deep / 2, sides, gableEnd, 0, brick))
   band(k, -w, w, 5.16, 5.44, 0.16, [1, 1])
-  plinth(k, -w, w, base, 1.3, doors)
+  // Return the stone past the brick cheeks by its projection from the front.
+  plinth(k, -w - 0.06, w + 0.06, base, 1.3, doors)
   // The moulded coping runs a little past both ends.
   const ends: Vec2[] = [[-w - 0.22, gableEnd - 0.1], ...gableLine.slice(1, -1), [w + 0.22, gableEnd - 0.1]]
   coping(k, ends, deep, [

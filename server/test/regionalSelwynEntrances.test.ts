@@ -1,9 +1,19 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { region } from '../../client/src/geo/region'
+import eastModel from '../../client/src/three/blocks/w119880704'
 import { Kit } from '../../client/src/three/kit'
-import { dress, light, russet, stoneDoor } from '../../client/src/three/regional/annsCourt'
-import { south, southFront } from '../../client/src/three/regional/annsCourtPlan'
-import { ashlar, mainDoor, plinth } from '../../client/src/three/regional/annsLibrary'
+import { dress, light, orange, russet, stoneDoor } from '../../client/src/three/regional/annsCourt'
+import {
+  arch,
+  east,
+  eastArches,
+  eastFront,
+  pavilionNorth,
+  south,
+  southFront,
+} from '../../client/src/three/regional/annsCourtPlan'
+import { ashlar, endGable, gableHalf, mainDoor, plinth } from '../../client/src/three/regional/annsLibrary'
 import { frameOf } from '../../client/src/three/regional/solidSpans'
 import { dormer, lead, white } from '../../client/src/three/regional/westRoadHouses'
 import { hostel, onMap, stair, stairPosts, stairZ } from '../../client/src/three/regional/westRoadHousesPlan'
@@ -18,6 +28,51 @@ test('Both lobbies on Ann’s Court reach the doors and stop at the leaves', () 
     assert.ok(!streetClear(...front(x, -southFront.depth), 0.32))
     for (const side of [-1, 1]) assert.ok(!streetClear(...front(x + side, -0.4), 0.32))
   }
+})
+
+test('The east doors and blind arch admit a walker up to the leaves and the window wall', () => {
+  const front = frameOf(east[8], east[9])
+  const half = Math.hypot(east[8][0] - east[9][0], east[8][1] - east[9][1]) / 2
+  for (const along of eastFront.entrances) {
+    const x = along - half
+    for (let step = -7; step <= 8; step++) assert.ok(streetClear(...front(x, step / 10), 0.32))
+    assert.ok(!streetClear(...front(x, -eastFront.depth), 0.32))
+    for (const side of [-1, 1]) assert.ok(!streetClear(...front(x + side, -0.4), 0.32))
+  }
+  const end = frameOf(east[0], pavilionNorth[1])
+  const centre =
+    eastArches[1] - Math.hypot(east[0][0] - pavilionNorth[1][0], east[0][1] - pavilionNorth[1][1]) / 2
+  assert.ok(streetClear(...end(centre, -0.25), 0.32))
+  assert.ok(!streetClear(...end(centre, -arch.pier), 0.32))
+  for (const side of [-1, 1]) assert.ok(!streetClear(...end(centre + (side * arch.wide) / 2, -0.25), 0.32))
+})
+
+test('The east door reveals meet the top corners of the rear panels', () => {
+  const kit = new Kit('building')
+  const back = -eastFront.depth
+  const panels = new Set<string>(),
+    returns = new Set<string>()
+  kit.tri = (a, b, c, finish) => {
+    if (finish !== orange) return
+    const triangle = [a, b, c]
+    if (!triangle.every((p) => p[2] === 0 || p[2] === back)) return
+    const corners = triangle.every((p) => p[2] === back) ? panels : returns
+    for (const [x, y, z] of triangle) if (z === back && y > 2 && y < 3) corners.add([x, y].join())
+  }
+  const site = region.buildings.find((b) => b.id === eastModel.id)!
+  assert.ok(eastModel.mass!(kit, site))
+  assert.equal(panels.size, 4)
+  assert.deepEqual(returns, panels)
+})
+
+test('The Bartlam Library plinth projects past both brick returns of the north gable', () => {
+  const kit = new Kit()
+  let projection = 0
+  kit.box = (_x, y, _z, w, _h, _d, finish) => {
+    if (finish === ashlar && y < 1) projection = w / 2 - gableHalf
+  }
+  endGable(kit, -0.12, 1, [], [], [], -0.12)
+  assert.ok(projection >= 0.005 && projection <= 0.07)
 })
 
 test('The landing of 23 West Road stands on posts and leaves room underneath', () => {
