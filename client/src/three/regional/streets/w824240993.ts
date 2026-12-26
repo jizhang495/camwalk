@@ -28,7 +28,7 @@ import type { StreetStudy } from '../streetStudies'
 const buff = 'gault:#b7a076',
   terrace = 'gault:#c2a478',
   northern = 'gault:#bd9c70',
-  orange = 'brick:#ba7c56',
+  orange = 'brick:#bd8a60',
   white = 'render:#f1efe9',
   cream = 'render:#ebe6d8',
   panel = 'render:#ece9e0',
@@ -240,6 +240,7 @@ export default {
           'w430376525',
           'L',
           {
+            stretch: [0, 0.05],
             roof: ['gable', 'hip'],
             cover: 'plain:#86604b',
             loft: ['box', 'light'],
@@ -333,6 +334,7 @@ export default {
           'w430376557',
           'L',
           {
+            stretch: [0, 0.05],
             wall: cream,
             bay: { base: cream },
             outrigger: flat('left', 3.8, 2.75),
@@ -442,6 +444,7 @@ export default {
           'w430755444',
           'L',
           {
+            stretch: [0, 0.05],
             ...plot(11.4, 34.7, 4.57),
             outrigger: [flat('left', 2), flat('right', 5, 3)],
             garden: 'hedge',
