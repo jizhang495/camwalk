@@ -28,7 +28,7 @@ const union: BuildingDetail = {
   id: 'w132297255',
   name: 'Cambridge Union',
   aliases: ['Cambridge Union Society', 'The Cambridge Union', 'Union Society'],
-  view: [118, -495, 130.6, -505.2, 6],
+  view: [118, -495.1, 130.6, -505.2, 6],
   mass(k, site) {
     const foot = (a: Vec2, b: Vec2) =>
       (k.scope === 'building' ? -1.3 : wallProfile(a, b, foundationLevel(site), -0.12).base) - datum

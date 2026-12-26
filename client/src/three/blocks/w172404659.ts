@@ -47,7 +47,7 @@ const model: BuildingDetail = {
   id: 'w172404659',
   name: '4–12 St John’s Road',
   partOf: 'w172404662',
-  view: [81.6, -738.7, 75, -742.2, 3],
+  view: [82.1, -738.7, 75, -742.2, 3],
   wall: bare,
   roof: slates,
   eaves,
