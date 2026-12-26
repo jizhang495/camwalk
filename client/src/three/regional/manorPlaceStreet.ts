@@ -259,10 +259,11 @@ export type Step = { x: number; z: number; lights?: number; veil?: number }
 /** Even row of canted bays, two to a flat. The white pipes stand before a bay. */
 export function bays(w: number, flats: number, gate?: number, corner = false): Step[] {
   const flat = w / flats,
+    foot = Math.min(1.7, flat / 4 - 0.05),
     out: Step[] = []
   for (let j = 0; j < flats * 2 + 1; j++) {
     const c = 0.1 * flat + (j * flat) / 2
-    let [p, q, r, s] = [c - 1.7, c - 0.9, c + 0.9, c + 1.7]
+    let [p, q, r, s] = [c - foot, c - 0.9, c + 0.9, c + foot]
     if (corner) {
       if (p > w - 1) continue
       s = Math.min(s, w - 0.4)

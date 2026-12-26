@@ -8,7 +8,7 @@ export default {
   id: 'w855161114',
   name: 'Manor Place, King Street, Block 2',
   partOf: 'w855161113',
-  view: [437, -374.5, 443, -382.4, 4],
+  view: [436.5, -376.4, 443, -382.4, 4],
   wall: manorBrick,
   roof: manorSlate,
   mass(k, site) {

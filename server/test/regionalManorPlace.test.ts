@@ -85,5 +85,5 @@ test('The garden wall of No. 89 is solid and the path beside the gable is open',
     const mid: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
     assert.ok(!streetClear(mid[0], mid[1], 0.33))
   }
-  assert.ok(streetClear(508.3, -377, 0.33) && streetClear(508.6, -381, 0.33))
+  assert.ok(streetClear(508, -377, 0.33) && streetClear(508, -381, 0.33))
 })
