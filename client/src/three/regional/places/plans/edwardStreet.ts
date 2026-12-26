@@ -117,15 +117,15 @@ export const bays = {
   w3987028: [[-1, 20.5, 48]],
 } satisfies Record<string, [side: -1 | 1, from: number, to: number][]>
 
-/** The row on the south side as in 2017, 2020 and 2025. Paints and places are illustrative. */
+/** The row on the south side as in 2017, 2020 and 2025. Paints are illustrative, and each car keeps clear of the doors. */
 export const cars = [
   ...kerbCars(on, kerbs.w3987029, [
-    [1, 31.7, 5],
-    [1, 42, 0],
-    [1, 47.2, 3],
-    [1, 59.1, 1],
-    [1, 64.1, 2],
-    [1, 73.4, 6],
+    [1, 29.5, 5],
+    [1, 38.9, 0],
+    [1, 48.35, 3],
+    [1, 56.7, 1],
+    [1, 70, 6],
+    [1, 75.2, 4],
   ]),
   ...kerbCars(onGwydir, kerbs.w3987028, [
     [-1, 23.4, 4],

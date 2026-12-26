@@ -49,16 +49,17 @@ export const lines: [side: -1 | 1, from: number, to: number][] = [
   [1, 62, 78.4],
 ]
 export const bays: [side: -1 | 1, from: number, to: number][] = [[1, 11.5, 61]]
-/** The row is as in 2019. Paints and places are illustrative. */
+/** The row is as in 2019. Paints are illustrative, and each car keeps clear of the doors. */
 export const cars = kerbCars(on, kerbs, [
-  [1, 18.2, 3],
-  [1, 24, 0],
-  [1, 35.2, 5],
-  [1, 45, 1],
-  [1, 53.2, 4],
+  [1, 17.8, 2],
+  [1, 22.5, 5],
+  [1, 29.4, 4],
+  [1, 41.9, 0],
+  [1, 50.6, 3],
+  [1, 58.6, 1],
 ])
 /** Black iron post at the corner of 21. */
-export const bollard = on(5.6, 3.35).at
+export const bollard = on(5, 3.35).at
 /** Magnolia in the front garden of 21, 3.5 m high. */
 export const magnolia = on(6.9, 5.85).at
 const post = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
@@ -69,7 +70,7 @@ const post = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
 ]
 
 export default {
-  bounds: [1480, -16, 1562, 20],
+  bounds: [1478, -16, 1563, 12],
   ways: [way],
   kerbs: { [way]: kerbs },
   // In the yard behind the public house, in the 2019 height survey.

@@ -1093,6 +1093,15 @@ function grid() {
       [1980.6, 0.2],
       [1977.92, 6.3],
     ],
+    // The path w134644741 between the council blocks west of St Matthew's Street.
+    [
+      [1283.8, -209.5],
+      [1293.6, -211.5],
+      [1297.65, -211.65],
+      [1305.95, -213.4],
+      [1309.3, -214.8],
+      [1367.5, -226.8],
+    ],
   ] satisfies Vec2[][])
     stroke(line, 1, false, 'fitted')
   // The Westcott House courts are reached behind All Saints’ Church. The gap

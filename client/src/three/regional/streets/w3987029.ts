@@ -74,12 +74,7 @@ const south: HomeChange = {
   rear: false,
   yard: { deep: 14, kind: 'fence', gate: 'none' },
 }
-const gwydir: HomeChange = {
-  ...cottage,
-  edge: 2,
-  road: 'w3987028',
-  yard: { deep: 12, kind: 'fence', gate: 'none' },
-}
+const gwydir: HomeChange = { ...cottage, edge: 2, road: 'w3987028' }
 const matthew: HomeChange = {
   ...cottage,
   edge: 2,
@@ -552,7 +547,13 @@ export default {
         [
           'w52114055',
           'R',
-          { setBack: 0.45, ...one(0.7, 0.86, 0.8), paint: '#2f4356', stack: 'left', outrigger: false },
+          {
+            setBack: 0.45,
+            ...one(0.7, 0.86, 0.8),
+            paint: '#2f4356',
+            stack: 'left',
+            outrigger: false,
+          },
         ],
         [
           'w52114057',
