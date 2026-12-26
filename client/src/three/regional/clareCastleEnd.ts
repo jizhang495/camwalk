@@ -30,7 +30,14 @@ export function stackLights(k: Kit, o: Opening, rows: number[], { parts = 1, vei
   }
   for (let i = 1; i < parts; i++) k.box(x - w / 2 + (i * w) / parts, (low + top) / 2, z + 0.045, 0.07, top - low, 0.08, steel) // prettier-ignore
 }
-export const steelLight = (at: number, w: number, low: number, top: number, rows = [0.8, 0.75, 0.5], parts = 1): Item => ({
+export const steelLight = (
+  at: number,
+  w: number,
+  low: number,
+  top: number,
+  rows = [0.8, 0.75, 0.5],
+  parts = 1
+): Item => ({
   from: at - w / 2,
   to: at + w / 2,
   low,

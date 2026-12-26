@@ -42,8 +42,7 @@ import { maltingEdges } from './regional/maltingPlan'
 import { bridgeRowEdges } from './regional/bridgeRowPlan'
 import { graftonEdges } from './regional/graftonPlan'
 import { kingStreetEastEdges } from './regional/kingStreetEastPlan'
-||||||| parent of 358f1058 (Draft Castlebrae, Braeside, Ethelreda and the lodge of Castle Court)
-import { castlebraeEdges } from './regional/castlebraePlan'
+import { clareCourtEdges } from './regional/clareCourtPlan'
 import { homertonRails } from './regional/homerton'
 import { emmanuelRails } from './regional/emmanuelBoundary'
 import { johnsRails } from './regional/johnsRails'
@@ -352,8 +351,7 @@ const newerWalls = [
   ...maltingEdges,
   ...graftonEdges,
   ...kingStreetEastEdges,
-||||||| parent of 358f1058 (Draft Castlebrae, Braeside, Ethelreda and the lodge of Castle Court)
-  ...castlebraeEdges,
+  ...clareCourtEdges,
 ]
 // The gardens of the homes are not in this list. See withHomes above.
 export const regionalFurniture = [

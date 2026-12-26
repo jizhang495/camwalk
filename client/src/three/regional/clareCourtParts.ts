@@ -7,8 +7,8 @@ import { coat, dim, face, flat, shaded, sheet, type Coat, type Point } from './h
 // Roofs, Tudor windows and patterned brick for the houses of Castle Court, the part of
 // Clare College between Castle Mound and Chesterton Lane. Colours were read from the
 // photographs that each model names.
-export const redBrick = coat('brick:#98553f'),
-  redTile = coat('plain:#74503f'),
+export const redBrick = coat('brick:#9a6b57'),
+  redTile = coat('plain:#73564a'),
   dressing = coat('render:#d8c8a4'),
   ashlar = '#d6c5a0',
   blue = '#4b505c',
@@ -68,9 +68,7 @@ export function ridged(k: Kit, s: Site, r: Roof) {
         const w = Math.abs(n - f),
           deep = over[i] || 0.1
         const [x, z, wide, long] = [end + (i ? -deep / 2 : deep / 2), (n + f) / 2, deep, w]
-        turn
-          ? k.box(z, yn - 0.07, x, long, 0.12, wide, trim)
-          : k.box(x, yn - 0.07, z, wide, 0.12, long, trim)
+        turn ? k.box(z, yn - 0.07, x, long, 0.12, wide, trim) : k.box(x, yn - 0.07, z, wide, 0.12, long, trim)
         const g = end + (i ? 0.05 : -0.05)
         turn ? k.box(z, yn - 0.02, g, long, 0.1, 0.11, gutter) : k.box(g, yn - 0.02, z, 0.11, 0.1, long, gutter)
       }
@@ -90,7 +88,14 @@ type Tudor = {
   blind?: number
 }
 /** Window with stone mullions in a quoined stone surround and dark casements behind. */
-export const tudor = (at: number, w: number, low: number, top: number, parts: number, look: Tudor = {}): Item => ({
+export const tudor = (
+  at: number,
+  w: number,
+  low: number,
+  top: number,
+  parts: number,
+  look: Tudor = {}
+): Item => ({
   from: at - w / 2,
   to: at + w / 2,
   low,
@@ -99,7 +104,12 @@ export const tudor = (at: number, w: number, low: number, top: number, parts: nu
   lining: ashlar,
   paint: (k, o) => mullions(k, o, parts, look),
 })
-export function mullions(k: Kit, o: Opening, parts: number, { transom, stone = ashlar, frame = '#33272a', blind }: Tudor = {}) {
+export function mullions(
+  k: Kit,
+  o: Opening,
+  parts: number,
+  { transom, stone = ashlar, frame = '#33272a', blind }: Tudor = {}
+) {
   const { x, w, low, top, deep } = o,
     z = -deep,
     m = 0.11,
@@ -110,7 +120,16 @@ export function mullions(k: Kit, o: Opening, parts: number, { transom, stone = a
     for (let j = 0; j < rows.length; j += 2) {
       const [a, b] = [rows[j], rows[j + 1]]
       sheet(k, c - each / 2 + 0.03, c + each / 2 - 0.03, a + 0.03, b - 0.03, z + 0.012, room(c * 3 + a))
-      if (blind) sheet(k, c - each / 2 + 0.05, c - each / 2 + 0.05 + each * blind, a + 0.05, b - 0.05, z + 0.02, '#c9c6bd')
+      if (blind)
+        sheet(
+          k,
+          c - each / 2 + 0.05,
+          c - each / 2 + 0.05 + each * blind,
+          a + 0.05,
+          b - 0.05,
+          z + 0.02,
+          '#c9c6bd'
+        )
       for (const t of [-1, 1]) {
         k.box(c + t * (each / 2 - 0.025), (a + b) / 2, z + 0.03, 0.05, b - a, 0.06, frame)
         k.box(c, (a + b) / 2 + t * ((b - a) / 2 - 0.025), z + 0.03, each - 0.1, 0.05, 0.06, frame)
@@ -130,7 +149,16 @@ export function mullions(k: Kit, o: Opening, parts: number, { transom, stone = a
 }
 
 /** Long and short stones up a corner. SX and SZ point along the two walls, away from the corner. */
-export function cornerStones(k: Kit, x: number, z: number, sx: number, sz: number, low: number, high: number, stone = ashlar) {
+export function cornerStones(
+  k: Kit,
+  x: number,
+  z: number,
+  sx: number,
+  sz: number,
+  low: number,
+  high: number,
+  stone = ashlar
+) {
   const n = Math.max(2, Math.round((high - low) / 0.32)),
     h = (high - low) / n
   for (let i = 0; i < n; i++) {
@@ -185,7 +213,13 @@ type Gable = {
   items?: Item[]
 }
 /** Gable with a stepped stone coping, on top of a wall from P to Q. */
-export function shapedGable(k: Kit, s: Site, p: Vec2, q: Vec2, { low, step, apex, kink, brick = redBrick, items }: Gable) {
+export function shapedGable(
+  k: Kit,
+  s: Site,
+  p: Vec2,
+  q: Vec2,
+  { low, step, apex, kink, brick = redBrick, items }: Gable
+) {
   const w = Math.hypot(q[0] - p[0], q[1] - p[1]),
     [dx, dz] = [(q[0] - p[0]) / w, (q[1] - p[1]) / w]
   const at = (u: number, back = 0): Vec2 => [p[0] + dx * u + dz * back, p[1] + dz * u - dx * back]
@@ -261,10 +295,14 @@ export function archedWall(k: Kit, s: Site, p: Vec2, q: Vec2, a: Arch, items: It
       quad([[...d, o], [...e, o], [...e, 0], [...d, 0]], flat(a.ring, 0.9), [[d[0], 0], [e[0], 0], [e[0], o], [d[0], o]]) // prettier-ignore
     }
     const jamb = flat(a.ring ?? ashlar, 0.8)
-    for (const [x, t] of [[a.from, 1], [a.to, -1]] as const) {
+    for (const [x, t] of [
+      [a.from, 1],
+      [a.to, -1],
+    ] as const) {
       const [f, b] = t > 0 ? [0, -a.deep] : [-a.deep, 0]
       quad([[x, a.low - 0.2, f], [x, a.low - 0.2, b], [x, a.spring, b], [x, a.spring, f]], jamb, [[0, a.low], [a.deep, a.low], [a.deep, a.spring], [0, a.spring]]) // prettier-ignore
-      if (a.ring) k.box(x - t * 0.12, (a.low - 0.2 + a.spring) / 2, 0.005, 0.24, a.spring - a.low + 0.2, 0.05, a.ring)
+      if (a.ring)
+        k.box(x - t * 0.12, (a.low - 0.2 + a.spring) / 2, 0.005, 0.24, a.spring - a.low + 0.2, 0.05, a.ring)
     }
   })
 }

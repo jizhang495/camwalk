@@ -78,7 +78,15 @@ export function crowned(
 }
 
 /** Rectangular painted stack with a small cornice and red pots. */
-export function whiteStack(k: Kit, x: number, z: number, low: number, top: number, { w = 0.9, d = 0.62, pots = 2, tint = '#ebe9e2', cap = '#d9d6cd' } = {}) { // prettier-ignore
+export function whiteStack(
+  k: Kit,
+  x: number,
+  z: number,
+  low: number,
+  top: number,
+  { w = 0.9, d = 0.62, pots = 2, tint = '#ebe9e2', cap = '#d9d6cd' } = {}
+) {
+  // prettier-ignore
   k.box(x, (low + top) / 2, z, w, top - low, d, tint)
   k.box(x, top - 0.12, z, w + 0.1, 0.09, d + 0.1, cap)
   k.box(x, top + 0.03, z, w + 0.06, 0.07, d + 0.06, '#8a8780')
