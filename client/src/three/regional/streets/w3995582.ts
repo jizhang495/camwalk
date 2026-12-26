@@ -103,12 +103,25 @@ export default {
       edge: 2,
       levels: [11.13, 13.13],
       depth: 7.7,
-      plot: 1.55,
+      plot: 1.4,
       homes: [
-        ['w430040852', 'L', { ...end, ...navy, fences: [...fore(6.45, 'l', 1.55), ...yard(7.8, 13.6, 6.5)] }],
-        ['w430040799', 'L', { bins: true, fences: [...fore(6.45, 'l', 1.55), ...yard(7.8, 13.6, 6.5)] }],
-        ['w430040721', 'L', { ...red, fences: [...fore(6.4, 'l', 1.55), ...yard(7.8, 13.6, 6.4)] }],
-        ['w172659392', 'L', { ...canopy, fences: [...fore(6.45, 'lr', 1.55), ...yard(7.8, 13.6, 6.5, true)] }],
+        ['w430040852', 'L', { ...end, ...navy, fences: [...fore(6.45, 'l', 1.4), ...yard(7.8, 13.6, 6.5)] }],
+        ['w430040799', 'L', { bins: true, fences: [...fore(6.45, 'l', 1.4), ...yard(7.8, 13.6, 6.5)] }],
+        ['w430040721', 'L', { ...red, fences: [...fore(6.4, 'l', 1.4), ...yard(7.8, 13.6, 6.4)] }],
+        [
+          'w172659392',
+          'L',
+          {
+            ...canopy,
+            fences: [
+              ...fore(6.45, 'lr', 1.4),
+              // The service road cuts the corner of this garden.
+              ['fence', [0.06, 7.86], [0.06, 13.6]],
+              ['fence', [0.06, 13.6], [6.4, 10.1]],
+              ['fence', [6.4, 7.86], [6.4, 10.1]],
+            ],
+          },
+        ],
       ],
     },
     // 5 to 7. The footpath from the road to the garages runs along these doors.
@@ -133,7 +146,8 @@ export default {
       levels: [10.83, 12.83],
       depth: 6.9,
       plot: 1.4,
-      homes: [['w173033835', 'L', { ...navy, fences: [...fore(6.8, 'r', 1.4), ...yard(7.1, 12, 6.8, true)] }]],
+      // The path to the garages turns round its corner.
+      homes: [['w173033835', 'L', { ...navy, fences: [...fore(4.6, '', 1.4), ...yard(7.1, 12, 6.8, true)] }]],
     },
     // 25 and 26, joined to 21 to 24.
     {
@@ -142,10 +156,15 @@ export default {
       road: 'w4196873',
       levels: [10.73, 12.73],
       depth: 7,
-      plot: 1.5,
+      plot: 1.2,
       homes: [
-        ['w173034793', 'L', { ...end, ...green, fences: [...fore(6.3, 'l', 1.5), ...yard(7.1, 11.6, 6.3)] }],
-        ['w173034792', 'L', { bins: true, fences: [...fore(6.3, 'lr', 1.5), ...yard(7.1, 11.6, 6.3, true)] }],
+        // Three paths meet at its corner, so there is no wall before its store.
+        [
+          'w173034793',
+          'L',
+          { ...end, ...green, fences: [...fore(6.3, '', 1.2).slice(1), ...yard(7.1, 11.6, 6.3)] },
+        ],
+        ['w173034792', 'L', { bins: true, fences: [...fore(6.3, 'lr', 1.2), ...yard(7.1, 11.6, 6.3, true)] }],
       ],
     },
     // Row of four without numbers on the map, right behind the footpath.

@@ -12,7 +12,7 @@ import type { PlacePlan } from '../../places'
 /** Black posts with a white drum, from the views of 2014 and 2019. */
 export const lanterns: Vec2[] = [
   [2044.9, 1472.3],
-  [2030.9, 1465.4],
+  [2032.2, 1469.8],
   [2044.6, 1449.4],
 ]
 /** Low shrubs at the foot of the gable of 21 to 24 and in the bed between 48 and 49 to 52. */
@@ -60,7 +60,7 @@ const square = ([x, z]: Vec2, half: number): [Vec2, Vec2, Vec2, Vec2] => [
 ]
 
 export default {
-  bounds: [1954, 1433, 2061, 1553],
+  bounds: [1962, 1432, 2082, 1553],
   trees: [
     // Verge on the north-west side of the road and the trees before 9 to 12, seen in 2022.
     [1957.1, 1525.4, 8, 7, 'Prunus'],
