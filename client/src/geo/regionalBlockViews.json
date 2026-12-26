@@ -423,6 +423,7 @@
   {"id":"w133144752","name":"232 Mill Road","pos":[1912.9,725.4],"view":[1910.6,734.7],"pitch":0.0957,"aliases":[],"connected":true,"partOf":"w133144748"},
   {"id":"w133144753","name":"234 Mill Road","pos":[1917.6,727.4],"view":[1915.3,736.7],"pitch":0.0957,"aliases":[],"connected":true,"partOf":"w133144748"},
   {"id":"w133151952","name":"Mill Road Baptist Church","pos":[1748,661],"view":[1757.5,676],"pitch":0.141,"aliases":[],"connected":true},
+  {"id":"w133269113","name":"Corner of Vinery Road and Coldham’s Lane","pos":[2426.7,122.3],"view":[2418.2,127.7],"pitch":0.1498,"aliases":[],"connected":true},
   {"id":"w133271117","name":"Danesbury Court","pos":[2374.5,357.8],"view":[2358.9,356.6],"pitch":0.0715,"aliases":[],"connected":true},
   {"id":"w133271132","name":"Danesbury Court, south range","pos":[2374.6,357.9],"view":[2370.2,370.2],"pitch":0.0855,"aliases":[],"connected":true,"partOf":"w133271117"},
   {"id":"w133271221","name":"Christadelphian Sunday School","pos":[2394.6,210.5],"view":[2405.5,212],"pitch":0.0109,"aliases":[],"connected":true,"partOf":"w133271223"},
