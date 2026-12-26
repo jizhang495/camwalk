@@ -48,7 +48,8 @@ const model: BuildingDetail = {
     if (p.length !== 5) return false
     const base = k.scope === 'building' ? -0.12 : -0.6
     along(k, p[0], p[1], (w) => {
-      footway(k, w)
+      // Flags to the kerb, as in the view of 2021. They end under the edge of the road.
+      footway(k, w, 2.45)
       const ground = bays
         .filter((_, i) => i !== 2)
         .map((x): Light => ({ x, sill: 1.35, w: 1.12, h: 2.3, shutters: 'louvred' }))

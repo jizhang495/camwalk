@@ -14,6 +14,8 @@ const pink = 'matte:#ecd0c3',
   painted = 'paintedStock:#eecdbd',
   red = 'matte:#a8382d',
   slate = 'slate:#9ba0a4'
+/** First corner of 26 Magdalene Street, w137983092, across the mouth of the yard. */
+const yardCorner: Vec2 = [-102, -675.7]
 const at = (s: number, h: number, d: number): Point => [s, h, -d]
 const rect = (l: number, b: number, r: number, t: number): Vec2[] => [
   [l, b],
@@ -37,6 +39,8 @@ const model: BuildingDetail = {
       jetty = 2.72,
       eaves = 5.05,
       ridge = 7.75
+    // The flags run on across the mouth of Cross Keys Yard to the next shop.
+    along(k, p[2], yardCorner, () => forecourt(k, p[2], yardCorner))
     along(k, p[1], p[2], (w) => {
       forecourt(k, p[1], p[2])
       // Shop: small panes, two pairs of red doors and a painted brick riser.
