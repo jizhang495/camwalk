@@ -1130,6 +1130,18 @@ function grid() {
     false,
     'fitted'
   )
+  // The footpath w462823138 in Ashbury Close, 1.2 m wide between the corners of
+  // houses 7 and 8.
+  stroke(
+    [
+      [2009.5, 1533.3],
+      [2013.5, 1530.2],
+      [2014.6, 1531],
+    ],
+    1,
+    false,
+    'fitted'
+  )
   // The yards between Mawson Road and Tenison Road have two ways in: the alley
   // beside the hall at 2A Tenison Road, and a gap of about 1.2 m between two
   // garages on Felton Street.

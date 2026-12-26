@@ -124,18 +124,20 @@ export default {
         ],
       ],
     },
-    // 5 to 7. The footpath from the road to the garages runs along these doors.
+    // 5 to 7. The footpath from the road to the garages runs along these doors. The fronts stand
+    // 0.3 m behind the outline, so that the other footpath gets through between 7 and 8.
     {
       ...estate,
       edge: 2,
       road: 'w462823139',
       levels: [10.67, 12.67],
-      depth: 8,
+      setBack: 0.3,
+      depth: 7.8,
       plot: 0.7,
       homes: [
-        ['w430040980', 'L', { ...end, ...red, fences: yard(8.2, 12.6, 6.6) }],
-        ['w430040943', 'L', { ...green, bins: true, fences: yard(8.2, 12.6, 6.7) }],
-        ['w172659378', 'L', { fences: yard(8.2, 12.6, 6.8, true) }],
+        ['w430040980', 'L', { ...end, ...red, fences: yard(7.9, 12.3, 6.6) }],
+        ['w430040943', 'L', { ...green, bins: true, fences: yard(7.9, 12.3, 6.7) }],
+        ['w172659378', 'L', { fences: yard(7.9, 12.3, 6.8, true) }],
       ],
     },
     // 8, at the end of the wing of 9 to 12.
