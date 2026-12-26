@@ -76,7 +76,7 @@ export default {
       bandOn: 'front',
       dentil: 'brick:#9a4f3b',
       cogged: 'eaves',
-      bay: { top: 'hip', paint: '#f0efea', wide: 2.3 },
+      bay: { top: 'hip', paint: '#f0efea', base: 'gault:#857558', wide: 2.3 },
       panes: [2, 1],
       garden: 'rail',
       railFoot: 0.12,
@@ -144,7 +144,7 @@ export default {
       motif: true,
       dentil: pink,
       cogged: 'eaves',
-      bay: { wide: 2.3, roundels: true, paint: '#d2c4a4' },
+      bay: { wide: 2.3, roundels: true, paint: '#d2c4a4', base: pink },
       stackRows: 1,
       pots: 4,
       potColour: '#cbb68e',
@@ -191,7 +191,7 @@ export default {
                 porch: 'recess',
                 stepColour: '#e4e2da',
                 paint: '#e6e4dc',
-                bay: { top: 'hip', roundels: false, paint: '#f0efea' },
+                bay: { top: 'hip', roundels: false, paint: '#f0efea', base: dark },
                 stack: 'none',
                 gardenWall: 'brick:#8a4a3e',
                 walls: { right: {} },
@@ -214,7 +214,7 @@ export default {
       sides: dark,
       trim: '#eceae3',
       gutter: '#2b2f38',
-      bay: { top: 'hip', paint: '#f0efea', wide: 2.2 },
+      bay: { top: 'hip', paint: '#f0efea', base: pale, wide: 2.2 },
       gardenWall: 'gault:#c3ad7c',
       yard,
       homes: [
@@ -293,9 +293,15 @@ export default {
       garden: 'rail',
       piers: 'cap',
       gardenWall: red,
+      divider: 'wall',
+      footway: 4.66,
       homes: [
         ['w134020930', 'R', { paint: '#26363f', stack: 'none', railFoot: 0.4, walls: { left: {} }, rear: 2.5 }],
-        ['w134020940', 'L', { paint: '#8e1f26', stack: 'far', railFoot: 0.55, rear: [5.4, 6.8, 'shed'] }],
+        [
+          'w134020940',
+          'L',
+          { paint: '#8e1f26', stack: 'far', footway: 3.8, railFoot: 0.55, rear: [5.4, 6.8, 'shed'] },
+        ],
       ],
     },
     // 65. Painted above, and a buff brick front below that comes forward under red tiles.
@@ -325,6 +331,7 @@ export default {
       garden: 'wall',
       gardenWall: 'gault:#bb9c74',
       piers: 'cap',
+      footway: 4.66,
       homes: [
         [
           'w134020933',
@@ -346,7 +353,7 @@ export default {
               },
               { at: [0.7, 4.5, 8.1, 12.4], wing: { eaves: 5.3, wall: gault } },
             ],
-            fences: [['hedge', [2, -1], [4.3, -1], 1.05]],
+            fences: [['hedge', [2, -0.9], [4.3, -0.9], 1.05]],
           },
         ],
       ],
@@ -507,7 +514,7 @@ export default {
                 reveals: '#f0efea',
                 paint: black,
                 door: 1.1,
-                bay: { at: 0.74, wide: 2.4, lights: 2 },
+                bay: { at: 0.74, wide: 2.4, lights: 2, base: gault },
                 upperWindows: [
                   [0.2, 0.86, 1],
                   [0.72, 1.3, 2],
@@ -542,7 +549,7 @@ export default {
       cover: 'concrete:#51484a',
       crest: '#4d4546',
       doorLintel: true,
-      bay: { paint: '#f0efea', wide: 2.3, moulded: true },
+      bay: { paint: '#f0efea', base: 'gault:#7a6b52', wide: 2.3, moulded: true },
       stackRows: 1,
       pots: 3,
       potColour: '#8f3a2c',
@@ -588,8 +595,7 @@ export default {
       gutter: black,
       upperWindows: pair,
       lower: twin,
-      garden: 'wall',
-      gardenWall: 'brick:#8a4a3e',
+      garden: 'paved',
       yard: { ...yard, deep: 14 },
       homes: [
         [
@@ -689,11 +695,11 @@ export default {
         ['w1504752023', 'C', { edge: 0, ridges: 'along', eaves: 1.9, ridge: 2.2, wall: 'board:#7b7466' }],
         ['w1504752024', 'C', { edge: 3, stretch: [0, 0, 0.3, 0.1], eaves: 1.9, ridge: 2.2 }],
         ['w1504751985', 'C', { edge: 0, eaves: 2.05, ridge: 2.3, wall: 'board:#5a5f58' }],
-        ['w1504751984', 'C', { edge: 0, stretch: [0, 0, 0, 0.4], eaves: 1.9, ridge: 2.2 }],
+        ['w1504751984', 'C', { edge: 0, stretch: [0, 0, 0.1, 0.5], eaves: 1.9, ridge: 2.2 }],
         ['w1504751990', 'C', { edge: 0, eaves: 1.9, ridge: 2.2 }],
         ['w1504751989', 'C', { edge: 0, eaves: 2, ridge: 2.4 }],
         ['w1504751988', 'C', { edge: 0, eaves: 2.4, ridge: 3.4, wall: 'board:#6a6253' }],
-        ['w1504751987', 'C', { edge: 1, stretch: [0.1, 0.1, 0.4, 0.4], eaves: 1.9, ridge: 2.2 }],
+        ['w1504751987', 'C', { edge: 1, stretch: [0.1, 0.1, 0.55, 0.55], eaves: 1.9, ridge: 2.2 }],
         ['w1507376478', 'C', { edge: 1, stretch: [0, 0, 0, 0.1], eaves: 1.9, ridge: 2.2 }],
         ['w1507376484', 'C', { edge: 0, stretch: [0.15, 0.15, 0.2, 0.25], eaves: 1.9, ridge: 2.2 }],
         ['w1507376481', 'C', { edge: 1, eaves: 1.8, ridge: 2.7 }],
@@ -706,7 +712,7 @@ export default {
       homes: [
         ['w1504752026', 'C', { edge: 2, ridges: 'across', eaves: 2.6, ridge: 3.2, cover: 'felt:#4d4a46' }],
         // Beside the drive west of 76.
-        ['w1504751982', 'C', { edge: 1, eaves: 2.4, ridge: 2.4, paint: '#5b6a62' }],
+        ['w1504751982', 'C', { edge: 1, side: 2.4, eaves: 2.4, ridge: 2.4, paint: '#5b6a62' }],
         [
           'w1504751983',
           'C',
