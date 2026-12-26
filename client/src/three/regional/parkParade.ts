@@ -14,7 +14,7 @@ import { cut, downpipe, reveal, stack } from './tenisonMasonry'
 type P3 = [number, number, number]
 export const gault = 'stock:#f7ffe8',
   red = 'brick:#e6c0b2',
-  stone = 'stone:#fff0d8',
+  stone = 'stone:#fff9de',
   slates = 'slate:#b9bcc6',
   clay = 'matte:#9c6555',
   buffPot = '#c8a06b',
@@ -32,9 +32,28 @@ export type Section = { eaves: number; ridge: number; crest: number }
 export const paradeSection: Section = { eaves: 6, ridge: 9.6, crest: 4.5 },
   johnsSection: Section = { eaves: 6.2, ridge: 9.5, crest: 3.9 }
 /** Pale brick and stone are brighter than their scans. Only flat faces can take that light. */
-const pale = 1.3
+const pale = 1.3,
+  ashlarGain = 1.55
 export const brickwork = (k: Kit, outline: Vec2[], holes: Vec2[][] = [], tint = gault) =>
-  cut(k, outline, holes, tint, 0, tint === red ? 1 : pale)
+  cut(k, outline, holes, tint, 0, tint === red ? 1 : tint === stone ? ashlarGain : pale)
+/** Moulded stone: a block whose front takes the same light as the flat ashlar. */
+function moulding(k: Kit, x: number, y: number, z: number, w: number, h: number, d: number) {
+  k.box(x, y, z, w, h, d, stone)
+  const [l, r, front] = [x - w / 2, x + w / 2, z + d / 2 + 0.004]
+  cut(
+    k,
+    [
+      [l, y - h / 2],
+      [r, y - h / 2],
+      [r, y + h / 2],
+      [l, y + h / 2],
+    ],
+    [],
+    stone,
+    front,
+    ashlarGain
+  )
+}
 const pitchOf = ({ eaves, ridge, crest }: Section) => (ridge - eaves) / (crest + over)
 const rearPitch = ({ eaves, ridge, crest }: Section, deep: number) => (ridge - eaves) / (deep - crest + over)
 
@@ -221,7 +240,9 @@ function masonryBay(k: Kit, c: number, kind: 'stone' | 'red', base: number, { ea
       sash(k, m, wide, 3.56, ashlar ? eaves - 0.72 : eaves - 0.75, { rise, lining: tint, ledge: false }),
     ])
     // Sills run round the bay in one piece.
-    for (const y of [0.64, 3.5]) k.box(m, y, 0.035, w + 0.07, 0.13, 0.13, white)
+    for (const y of [0.64, 3.5])
+      if (ashlar) moulding(k, m, y, 0.035, w + 0.07, 0.13, 0.13)
+      else k.box(m, y, 0.035, w + 0.07, 0.13, 0.13, white)
     if (ashlar) {
       k.box(m, 2.91, 0.014, w + 0.02, 0.085, 0.05, red)
       k.box(m, 2.78, 0.01, w + 0.01, 0.05, 0.05, stone)
@@ -502,12 +523,12 @@ export function front(k: Kit, h: Shell, s: Section, base: number, grade: (x: num
   if (kind === 'stone') {
     const upper = sash(k, X(up), 0.92, 3.62, eaves - 0.74, { lights: 1, lining: gault })
     holes.push(upper)
-    k.box(X(up), eaves - 0.62, 0.012, 1.28, 0.24, 0.05, stone)
+    moulding(k, X(up), eaves - 0.62, 0.012, 1.28, 0.24, 0.05)
     gap(X(up), 1.12, 3.4, eaves)
     // One stone beam over the door runs on to the party wall.
     const [l, r] = [X(at - 0.72), X(w - 0.01)].sort((p, q) => p - q)
-    strip(k, l, r, 2.63, 0.3, 0.07, stone, 0.01)
-    strip(k, l, r, 2.81, 0.07, 0.13, stone, 0.03)
+    moulding(k, (l + r) / 2, 2.63, 0.01, r - l, 0.3, 0.07)
+    moulding(k, (l + r) / 2, 2.81, 0.03, r - l, 0.07, 0.13)
   } else {
     const rise = 0.09,
       head = eaves - 0.78
@@ -560,7 +581,7 @@ export function front(k: Kit, h: Shell, s: Section, base: number, grade: (x: num
         lining: kind === 'stone' ? stone : gault,
       })
     )
-    if (kind === 'stone') k.box(X(c), high + 0.1, 0.012, wide + 0.3, 0.2, 0.05, stone)
+    if (kind === 'stone') moulding(k, X(c), high + 0.1, 0.012, wide + 0.3, 0.2, 0.05)
     else {
       const y = kind === 'timber' ? 7.45 : 7.7,
         reach = (top - y) / slope - 0.1
@@ -647,8 +668,8 @@ function bayRoof(k: Kit, x: number, kind: 'stone' | 'red', s: Section, gabled: b
     y = s.eaves + 0.03
   if (gabled && kind === 'stone') {
     faces(k, x, bays.stone, (w) => {
-      k.box(w / 2, s.eaves + 0.16, -0.02, w + 0.03, 0.3, 0.16, stone)
-      k.box(w / 2, s.eaves + 0.34, 0.02, w + 0.1, 0.08, 0.28, stone)
+      moulding(k, w / 2, s.eaves + 0.16, -0.02, w + 0.03, 0.3, 0.16)
+      moulding(k, w / 2, s.eaves + 0.34, 0.02, w + 0.1, 0.08, 0.28)
     })
     skirt(
       k,

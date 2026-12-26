@@ -415,12 +415,13 @@ export function garden(k: Kit, g: Garden, h: Pick<House, 'no' | 'hand' | 'kind'>
   k.at(g.a[0], 0, g.a[1], yawOf(g.a, g.b), () =>
     terrain(k, () => {
       const out = (x: number) => g.near + ((g.far - g.near) * x) / g.w
-      const patch = (l: number, r: number, tint: string, y: number) => {
+      const patch = (l: number, r: number, tint: string, y: number, from?: number) => {
+        const [back, front] = from === undefined ? [() => 0.01, -0.02] : [(x: number) => out(x) + from, 0.6]
         const p: P3[] = [
-          [l, y, 0.01],
-          [l, y, out(l) - 0.02],
-          [r, y, out(r) - 0.02],
-          [r, y, 0.01],
+          [l, y, back(l)],
+          [l, y, out(l) + front],
+          [r, y, out(r) + front],
+          [r, y, back(r)],
         ]
         k.tri(p[0], p[1], p[2], tint)
         k.tri(p[0], p[2], p[3], tint)
@@ -430,6 +431,8 @@ export function garden(k: Kit, g: Garden, h: Pick<House, 'no' | 'hand' | 'kind'>
       if (l > 0.02) patch(0, l, soil, -0.012)
       if (g.w - r > 0.02) patch(r, g.w, soil, -0.012)
       patch(l, r, '#7c4434', -0.008)
+      // The pavement runs up to the wall and the gate, a little under the slabs of the footway.
+      patch(0, g.w, 'pavement:#cbc5b9', -0.03, -0.1)
       // Black and buff quarries over the red ones, set corner to corner.
       const n = Math.floor((g.near - 0.1) / 0.26)
       for (let i = 0; i < n; i++)
@@ -441,18 +444,24 @@ export function garden(k: Kit, g: Garden, h: Pick<House, 'no' | 'hand' | 'kind'>
     })
   )
   const bay = h.hand > 0 ? [0.5, g.gate - 0.9] : [g.gate + 0.9, g.w - 0.5]
-  for (let i = 0; i < 3; i++) {
-    if ((h.no * 5 + i * 3) % 7 < 2) continue
-    const x = bay[0] + ((bay[1] - bay[0]) * (i + 0.5)) / 3
+  // The stone houses have full beds that grow over the wall (Geograph 5560264).
+  const full = h.kind === 'stone',
+    n = full ? 5 : 3
+  for (let i = 0; i < n; i++) {
+    if ((h.no * 5 + i * 3) % 7 < (full ? 1 : 2)) continue
+    const x = bay[0] + ((bay[1] - bay[0]) * (i + 0.5)) / n,
+      middle = i > 0 && i < n - 1
     // The middle of the bay leaves only a narrow bed behind the wall.
-    const [px, pz] = place([x, g.near > 1.7 ? out2(g, x) - 0.62 : i === 1 ? g.near - 0.32 : g.near - 0.45])
-    shrub(
-      k,
-      px,
-      pz,
-      i === 1 && g.near < 1.7 ? 0.4 : 0.5 + ((h.no + i * 2) % 4) * 0.09,
-      beds[(h.no + i * 2) % beds.length]
-    )
+    const [px, pz] = place([
+      x,
+      g.near > 1.7 ? out2(g, x) - 0.62 : middle ? g.near - (full ? 0.42 : 0.32) : g.near - (full ? 0.6 : 0.45),
+    ])
+    const size = full
+      ? (middle ? 0.5 : 0.78) + ((h.no + i * 2) % 4) * 0.05
+      : middle && g.near < 1.7
+        ? 0.4
+        : 0.5 + ((h.no + i * 2) % 4) * 0.09
+    shrub(k, px, pz, size, beds[(h.no + i * 2) % beds.length])
   }
   if (h.no !== 22 || h.kind !== 'timber') return
   // Short black railings on the wall of the corner house.
