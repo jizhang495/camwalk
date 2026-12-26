@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "No. 4 and the Corpus Christi gate",
+      "address": "4 Bene’t Street",
+      "source": "https://commons.wikimedia.org/wiki/File:4_Bene%27t_Street,_Cambridge.jpg",
+      "windows": "17 September 2022. Pale stock brick, two pairs of tall sashes, iron guards with round scrolls, dark frontage, string lights and a radial grille above the gate next to the Bath House."
+    }
+  ],
+  "issues": [
+    "In the walking model, BenetStreet.tsx already draws the whole photographed restaurant and shop doorway on w134519866 to the west. Its arrival remains there. The map places the restaurant node inside this additional 7.85 m frontage and the private Corpus Christi gate at its east end.",
+    "Extra width between the photographic plates is treated as a continuation, with no second shop name or public entrance. Display bays, lights, ironwork and the 9.64 m parapet matching the adjacent plate are estimates. The iron gate follows n1620675011."
+  ],
+  "lastVerified": "2026-12-26"
+}
