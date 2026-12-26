@@ -37,7 +37,7 @@ const garage = { roof: 'lean', eaves: 2.56, ridge: 3.46, more: [0.17, 0.17] } sa
 export default {
   footway: 1.48,
   posts: [
-    [1, 1, 17, 'lamp'],
+    [3, -1, 4.2, 'lamp'],
     [5, -1, 9, 'lamp'],
   ],
   blocks: [

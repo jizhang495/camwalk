@@ -252,6 +252,16 @@ function streetProfiles() {
   // 4.6 m transition pinches the walk against the corner of the block.
   jenyns.kerbs[4] = [0, 0]
   jenyns.kerbs[5] = jenyns.kerbs[6] = [-1.7, -3.05]
+  // Elsworth Place runs 1.9 m from the gable of w172139895 and 7.6 m
+  // from w174448439 opposite. Fit both 1.48 m footways between those
+  // walls. Return to the mapped line before the first garage apron.
+  const elsworth = profiles.get(region.roads.find((f) => f.id === 'w4196839')!)!
+  elsworth.kerbs = [
+    [0, 0],
+    [-1.8, -2.35],
+    [-1.8, -2.62],
+    [0, 0],
+  ]
   // Where Seymour Street leaves Vinery Road the mapped line runs 3 m from the end
   // house on the north side (w484549828) and 6.2 m from the one on the south
   // (w134016447). The telegraph pole of https://www.geograph.org.uk/photo/8037795

@@ -14,6 +14,7 @@ import { homePlans, toLocal, toWorld } from '../../client/src/three/regional/hom
 import { placeHomes } from '../../client/src/three/regional/places'
 import { footWidth, roadSection } from '../../client/src/three/regional/roadSection'
 import { studies } from '../../client/src/three/regional/streetStudies'
+import { kerbPosts, verges } from '../../client/src/three/regional/vergePlan'
 import { nearest, streetClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 import { assignments } from '../../tools/region/batches.mjs'
@@ -39,9 +40,8 @@ const runs = [
   'e9s6 e14s14 e12s14 e12s11 e11s14 e11s11 e13s14 e10s13 e11s13 e9s13 e10s14 e13s15 e12s15 e11s15',
 ]
 const batches = new Set(runs.flatMap((row) => row.split(' ')))
-const buildings = assignments(region).filter(
-  (e) => e.kind === 'buildings' && batches.has(e.owner) && withinCity(...e.anchor)
-)
+const coverage = assignments(region).filter((e) => batches.has(e.owner))
+const buildings = coverage.filter((e) => e.kind === 'buildings' && withinCity(...e.anchor))
 
 test('The surveyed streets keep their complete rows, including houses without a map pin', () => {
   assert.equal(batches.size, 128)
@@ -153,6 +153,36 @@ test('Jenyns Drive fits between the parallel path and the doors on the last bend
           assert.ok(nearest(x, z, a, b) < (width / 2) ** 2, 'off the path at ' + [x, z])
       }
   }
+})
+
+test('Both pavements of Elsworth Place pass the two gables at the Hills Road entrance', () => {
+  const way = region.roads.find((r) => r.id === 'w4196839')!
+  const width = footWidth(way)
+  // The default right kerb and its whole pavement run inside w172139895
+  // for 14 metres. Walk the approach and the turn back to the garages.
+  for (const i of [0, 1, 2]) {
+    const { d, half, point } = roadSection(way, i)
+    for (let s = 0; s <= d; s += 0.2) {
+      for (const side of [-1, 1]) {
+        const [x, , z] = point(s / d, side * (half + width / 2), 0)
+        assert.ok(streetClear(x, z, radius, false, walkHeight(x, z)), 'blocked at ' + [x, z])
+      }
+    }
+  }
+})
+
+test('The new kerb posts and birches stand clear of buildings and one another', () => {
+  const ways = new Set(coverage.filter((e) => e.kind === 'roads').map((e) => e.feature.id))
+  const trees = verges.flatMap(({ way, birch }) => (birch ? [{ way, at: birch.at }] : []))
+  const centres: Vec2[] = []
+  for (const { way, at } of [...kerbPosts, ...trees]) {
+    if (!ways.has(way) || !withinCity(...at, radius)) continue
+    // Ignore the post's own collision box when checking the mapped walls.
+    assert.ok(streetClear(...at, 0.15, true), way + ' at ' + at)
+    for (const p of centres) assert.ok(distance(at, p) > 0.45, way + ' at ' + at)
+    centres.push(at)
+  }
+  assert.ok(centres.length)
 })
 
 test('Garden paths reach the separately mapped walks at the gate', () => {
