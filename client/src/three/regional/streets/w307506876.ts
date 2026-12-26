@@ -17,11 +17,11 @@ import type { StreetStudy } from '../streetStudies'
 // Heights of hoods, panels and sills are scaled from these pictures. The fronts of 84 to 94,
 // 100 to 112 and 130 to 142 are not in any of them. Their doors, gardens and gable colours
 // are estimates in the manner of the street, as are the finishes of all garages.
-const brick = 'gault:#b9a679',
-  cleaned = 'gault:#c5b07c',
-  dull = 'gault:#ab9a72',
+const brick = 'gault:#b3a27c',
+  cleaned = 'gault:#c2b084',
+  dull = 'gault:#a29474',
   panel = 'dash:#ece9e0',
-  red = 'brick:#8d4f3b',
+  red = 'brick:#74483a',
   white = 'render:#efeee8',
   black = '#33302c'
 
@@ -34,9 +34,9 @@ const house = {
   wall: brick,
   sides: brick,
   quoins: false,
-  plinth: 'brick:#8f5a46',
-  cover: 'plain:#5f4c40',
-  crest: '#6f594b',
+  plinth: 'brick:#7a5448',
+  cover: 'plain:#4c4138',
+  crest: '#5b4c41',
   overhang: 0.28,
   bay: {
     shape: 'canted',
@@ -55,7 +55,7 @@ const house = {
   porch: 'lean',
   porchSize: [2.3, 0.75],
   porchShared: true,
-  hood: 'plain:#6b5446',
+  hood: 'plain:#564a3b',
   stack: 'far',
   stackWall: red,
   stackBand: red,
@@ -70,6 +70,7 @@ const house = {
 /** One gable over both bays of a pair, level with their fronts. */
 const gable = (timber: `#${string}` = black, wall: `render:#${string}` = white): HomeOptions => ({
   gables: [{ shared: true, wide: 5.4, top: 7.85, out: 0.47, wall, timber }],
+  ...(timber === black && { trim: black, gutter: '#2b2c2e', porchPaint: '#f0eee6' }),
 })
 /** The free end of a row has a hood of its own and a boarded gate beside the house. */
 const end = (side: 'left' | 'right'): HomeOptions => ({
@@ -150,12 +151,12 @@ function row(wide: number, deep: number, back: number, homes: Home[]): HomeRow['
             front: { door: 0.7 },
             left: {},
             right: {},
-            rear: { lower: [[0.5, Math.min(2.3, r - l - 0.7)]] },
+            rear: { lower: [[0.5, Math.max(1.3, Math.min(2.4, r - l - 0.6)), 0]] },
           },
         },
       })
     }
-    return [id, door, { ...more, add, fences }]
+    return [id, door, { ...more, add, fences: [...fences, ...(more.fences ?? [])] }]
   })
 }
 /** Length of the rooms behind a home at its right side. */
@@ -392,7 +393,7 @@ export default {
           'w430755233',
           'L',
           { across: [3, 2.9], shed: [0.05, 4.45, 27, 33.8, 2.3, 3, 0] },
-          { garden: 'hedge', paint: '#2b2523', hood: 'plain:#54453c' },
+          { garden: 'hedge', paint: '#2b2523', hood: 'plain:#463c34' },
         ],
         [
           'w430755229',
@@ -406,7 +407,7 @@ export default {
           { far: [6.2, 2.7], shed: [2, 4.45, 26, 34.6, 2.2, 2.8, 2] },
           {
             garden: 'fence',
-            cover: 'concrete:#6a685a',
+            cover: 'concrete:#58584c',
             loft: ['box', 'lights'],
             dormerWall: 'tile:#5a4238',
             paint: '#4a3527',
@@ -433,7 +434,12 @@ export default {
             coat: 'render:#dfe1d2',
             bay: { apron: 'render:#dfe1d2', base: 'render:#dfe1d2' },
             gutter: '#26392f',
-            garden: 'fence',
+            garden: 'open',
+            divider: 'fence',
+            fences: [
+              ['fence', [1.3, -5.05], [4.4, -5.05], 0.95, '#6d3029'],
+              ['fence', [4.45, -5], [4.45, -2.2], 1.05, '#35614a'],
+            ],
             paint: '#f0efea',
           },
         ],

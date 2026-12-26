@@ -27,22 +27,23 @@ export function paintBramptonTrees(k: Kit, way: string, segment: number) {
       })
     )
     const [a, b] = ends
-    const count = Math.floor((long - 0.3) / 0.62)
+    const count = Math.floor((long - 0.3) / 0.52)
     for (let i = 0; i < count; i++) {
       const t = (0.42 + (i * (long - 0.84)) / (count - 1)) / long
       const at: [number, number] = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
       if (trees.some((tree) => Math.hypot(tree.at[0] - at[0], tree.at[1] - at[1]) < 0.3)) continue
       broadTree(k, {
         at,
-        h: 0.78 + 0.1 * (i % 2),
-        r: 0.4,
-        girth: 0.02,
-        clear: 0.08,
+        h: 0.66 + 0.08 * (i % 2),
+        r: 0.42,
+        girth: 0.016,
+        clear: 0.05,
         tints: shrub,
         bark: '#5b5145',
-        limbs: 5,
-        sprays: 26,
-        size: 0.16,
+        limbs: 7,
+        sprays: 40,
+        size: 0.14,
+        tight: 1.15,
       })
     }
     for (const { at, h, r } of trees)
