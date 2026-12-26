@@ -93,9 +93,9 @@ export const apron: Vec2[] = [
   front(-1.07, 0),
   front(-1.07, setback - 0.12),
   front(w, setback - 0.12),
-  front(w, setback + 2.1),
-  front(0, setback + 2.3),
-  [212.5, -672.9],
+  front(w, setback + 2.65),
+  front(0, setback + 2.85),
+  [212.9, -673.25],
 ]
 /** Dense evergreen at the corner, over 3 m high. */
 export const bush = { at: front(-0.05, 0.62), w: 1.55, h: 3.2 }
