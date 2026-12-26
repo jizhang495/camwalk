@@ -110,6 +110,7 @@ import { thodayCourtRings } from './thodayCourtsPlan'
 import { bowRing, cornerId } from './johnsBow'
 import { ridleyCeilings } from './ridleyEastPlan'
 import { franklinCeilings, storeId, storeRing } from './franklinPlan'
+import { hollandRings } from './hollandPlan'
 import { rossRings } from './rossPlan'
 import { flatsRings } from './robertsFlatsPlan'
 import { castlebrae, castlebraeCeilings, castlebraeRing } from './castlebraePlan'
@@ -342,6 +343,7 @@ const rounded = bowRing()
 if (rounded) openRings.set(cornerId, rounded)
 // The community centre, the courts and the corner buildings of Ross Street leave their outlines.
 for (const [id, walls] of rossRings) openRings.set(id, walls)
+for (const [id, walls] of hollandRings) openRings.set(id, walls)
 // Romsey Mill Centre has a porch and a lobby before the walls on the map.
 openRings.set(millId, millRing)
 // The middle of the toilets of Vinery Park lies behind the corner that the map draws there.

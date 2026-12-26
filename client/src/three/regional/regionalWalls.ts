@@ -9,6 +9,7 @@ import { churchSolids as wesleySolids } from './wesleyChurchPlan'
 import { ridleyCourtSolids } from './ridleyCourtPlan'
 import { coleridgeVillaSolids } from './coleridgeVillasPlan'
 import { ridleySolids } from './ridleyEastPlan'
+import { hollandSolids } from './hollandPlan'
 import { rossSolids } from './rossPlan'
 import { thodayCourtSolids } from './thodayCourtsPlan'
 import { ramanujanSolids } from './ramanujanPlan'
@@ -268,6 +269,7 @@ export const regionalWalls = [
   ...ridleyCourtSolids,
   ...franklinSolids,
   ...rossSolids,
+  ...hollandSolids,
   ...christChurchSolids,
   ...thodayCourtSolids,
   ...causewaySolids,
