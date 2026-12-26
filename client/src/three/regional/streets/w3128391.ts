@@ -328,7 +328,12 @@ export default {
           'w50922530',
           'L',
           {
-            fences: yard(4.8, 12),
+            // Behind 20B, clear of the path to Rivar Place
+            fences: [
+              ['fence', [4.8, 12], [4.8, end], 1.7],
+              ['fence', [1.7, end], [4.8, end], 1.7],
+              ['fence', [1.7, 14.3], [1.7, end], 1.7],
+            ],
             coat: 'painted:#b9cfe6',
             bay: timberBay('#f0f1f0', 'painted:#b9cfe6'),
             paint: black,
@@ -391,6 +396,7 @@ export default {
             paint: '#3f2326',
             doorStyle: 'half',
             garden: 'privet',
+            footway: 3.74,
             gardenWall: 'gault:#a5936e',
             stack: 'none',
             outrigger: back([0, 3.5], [0, 3.5]),
@@ -422,7 +428,8 @@ export default {
             lintel: white,
             bay: timberBay('#efeee9'),
             paint: black,
-            garden: 'hedge',
+            garden: 'privet',
+            footway: 3.74,
             stack: 'none',
             outrigger: back([0, 0], [0, 2.5]),
           },
