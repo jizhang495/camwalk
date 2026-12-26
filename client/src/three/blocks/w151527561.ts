@@ -1,7 +1,7 @@
 import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import { terrain, type Kit } from '../kit'
-import { adcAt, adcYaw, yardStair } from '../regional/parkStreetPlan'
+import { adcAt, adcDoor as recess, adcYaw, yardStair } from '../regional/parkStreetPlan'
 import { level, slabs, theatreForecourt, theatreYard } from '../regional/parkStreetGround'
 import { cut, downpipe, onWall, plane, reveal, ring, smallSash, type Hole } from '../regional/tenisonMasonry'
 import { yawOf } from '../streetPlan'
@@ -44,7 +44,6 @@ const strip = -0.42,
   left = 1.9,
   right = 10.97,
   eaves = 7.2
-const recess = { from: 5.05, to: 9.55, inner: 8.6, head: 2.35, deep: 1.4 }
 
 const paving = 'pavement:#bdb7ab'
 
@@ -464,6 +463,8 @@ function bar(k: Kit) {
     l = Math.hypot(c[0] - b[0], c[1] - b[1])
   k.at(b[0], 0, b[1], yaw, () => {
     k.box(l / 2, (deck - 0.7) / 2, -0.12, l, deck + 0.7, 0.24, yard)
+    // The same brick closes the space under the terrace and ends inside the poster wall.
+    k.box(-1.175, (deck - 0.72) / 2, -0.12, 2.35, deck + 0.68, 0.24, yard)
     k.box(2.4, 3.95, -0.1, 4.8, 0.72, 0.2, blue)
     k.box(2.4, 5.3, -0.1, 4.8, 2, 0.05, 'glass:#3a4650')
     for (let i = 0; i <= 5; i++) k.box(i * 0.96, 5.3, -0.02, 0.1, 2, 0.14, '#eceae4')

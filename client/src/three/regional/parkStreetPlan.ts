@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { yawOf } from '../roadPlan'
-import { frameAt, solidBox, solidLine, solidPost, type Solid } from './solidSpans'
+import { frameAt, solidBox, solidLine, solidPost, solidQuad, type Solid } from './solidSpans'
 
 // Furniture, walls and gates at the south end of Park Street that nobody can
 // walk through. The painters in parkStreetGround.ts and the route planner both
@@ -14,6 +14,20 @@ export const adcFront: [Vec2, Vec2] = [
 ]
 export const adcYaw = yawOf(...adcFront)
 export const adcAt = frameAt(adcFront[0], adcYaw)
+/** Entrance of the theatre: a recess with a square cheek on the left and a splayed one on the right. */
+export const adcDoor = { from: 5.05, to: 9.55, inner: 8.6, head: 2.35, deep: 1.4 }
+/** The outline of the theatre with that recess, in the side that begins at its seventh corner. */
+export function adcRing(ring: Vec2[]): Vec2[] {
+  const { from, to, inner, deep } = adcDoor
+  return [
+    ...ring.slice(0, 7),
+    adcAt(from, 0),
+    adcAt(from, -deep),
+    adcAt(inner, -deep),
+    adcAt(to, 0),
+    ...ring.slice(7),
+  ]
+}
 /** The 1969 front of the Meeting House, from the corner of Jesus Lane. */
 export const meetingDoor: [Vec2, Vec2] = [
   [187.3, -478.6],
@@ -25,6 +39,15 @@ export const meetingAt = frameAt(meetingDoor[0], meetingYaw)
 export const roomFront: [Vec2, Vec2] = [
   [183.8, -486],
   [178.8, -497.7],
+]
+/** The blue strip of the theatre and the roof behind it close the wedge between both buildings.
+ * Its back corners lie beside the corner of the Meeting House at [171.1, -493.5]. A hand is
+ * left free along both walls. */
+const wedge: [Vec2, Vec2, Vec2, Vec2] = [
+  adcAt(-0.08, -0.05),
+  adcAt(-1.18, -0.05),
+  adcAt(-2.71, -8.6),
+  adcAt(-2.33, -8.6),
 ]
 export const roomYaw = yawOf(...roomFront)
 export const roomAt = frameAt(roomFront[0], roomYaw)
@@ -93,6 +116,7 @@ function solids(): Solid[] {
     ),
     ...signals.map(({ at, yaw }, i) => solidPost('signal-' + i, at, 0.17, 3.4, yaw)),
     ...bollards.map((at, i) => solidPost('bollard-' + i, at, 0.16, 1, meetingYaw)),
+    solidQuad('wedge', wedge, 6),
     solidPost('bin', bin.at, 0.5, 1.1, bin.yaw),
     solidBox('yard-gate', adcAt, (g.from + g.to) / 2, g.out, g.to - g.from, 0.1, g.h),
     solidBox('yard-pier', adcAt, post, g.out, g.pier, g.pier, g.high),

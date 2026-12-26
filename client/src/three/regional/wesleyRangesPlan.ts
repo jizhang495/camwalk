@@ -136,6 +136,17 @@ export const gardenWall: Vec2[] = [
 ]
 export const gardenWallHeight = 2.15
 
+/** Chimney breast on the garden side of the Principal’s Lodge: its middle as a share of
+ * the wall from the left, half its width, its reach and height. */
+export const lodgeBreast = { at: 6.1 / 19.8, half: 0.95, out: 0.36, h: 8 }
+function breastSolid(): Solid[] {
+  const [a, b] = (region.buildings.find((p) => p.id === 'w408942231')?.points ?? []).slice(3, 5)
+  if (!b) return []
+  const { at, half, out, h } = lodgeBreast,
+    u = (at - 0.5) * Math.hypot(b[0] - a[0], b[1] - a[1])
+  return [solidBox('wesley-lodge-breast', frameOf(a, b), u, out / 2, 2 * half, out, h)]
+}
+
 // ---- Greenhalgh Building. The mapped outline is that of the house it
 // replaced. The survey of 2022 shows a shorter one with a gable at each end.
 export const greenhalgh = {
@@ -183,10 +194,40 @@ export const posts: Vec2[] = [
   ...[terrace.posts[0], terrace.posts[7]].flatMap((u) => terrace.rows.slice(0, 2).map((v): Vec2 => [u, v])),
 ]
 
+/** Retaining walls and rails of the café terrace. Both flights of steps stay open between them. */
+function terraceWalls(): Solid[] {
+  const { east, west, north, wall } = terrace,
+    { east: e, west: w } = flights,
+    h = 2.4
+  // A wall from one point of the plan to another, as wide as its brickwork and rail.
+  const piece = (id: string, a: Vec2, b: Vec2, wide = wall) =>
+    solidLine('west-court-' + id, [gardenAt(...a), gardenAt(...b)], wide, h)
+  const front = north - wall / 2,
+    rail = 0.06
+  return [
+    ...piece('front', [e.to, front], [w.from, front]),
+    ...piece('cheek-0', [e.to + rail, e.head], [e.to + rail, north], 2 * rail),
+    ...piece('cheek-1', [w.from - rail, w.head], [w.from - rail, north], 2 * rail),
+    ...piece('cheek-2', [w.to + rail, w.head], [w.to + rail, north], 2 * rail),
+    ...piece('front-west', [w.to, front], [west + 0.12, front]),
+    ...piece('west', [west + rail, 0.15], [west + rail, north], 2 * rail),
+    ...piece('east', [east - rail, 0.15], [east - rail, north], 2 * rail),
+    // Brickwork between the east side and the flight of steps.
+    ...piece(
+      'front-east',
+      [(east - 0.12 + e.from) / 2, e.head],
+      [(east - 0.12 + e.from) / 2, north],
+      e.from - east + 0.12
+    ),
+  ]
+}
+
 const [bedWest, bedEast] = [bed.to, bed.from],
   onDeck = frameAt(start, gardenYaw)
 export const wesleyEdges: Solid[] = [
   ...solidLine('west-court-sunk', sunk, 0.24, 1.6),
+  ...terraceWalls(),
+  ...breastSolid(),
   solidQuad(
     'west-court-bed',
     [

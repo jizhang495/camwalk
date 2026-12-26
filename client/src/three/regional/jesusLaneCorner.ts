@@ -284,6 +284,8 @@ export function tallHouse(k: Kit, site: Feature) {
     for (const s of both) handrail(k, f, steps + s * 0.5, under, false)
     for (const [a, b] of railings(site.id)) railing(k, f, [a, reach], [b, reach], 'spikes', kerb)
     railing(k, f, [corner.right, reach], [corner.right, corner.back + 0.1], 'spikes', kerb)
+    // They turn back to the wall beside the lane.
+    railing(k, f, [0.06, 0.08], [0.06, reach - 0.05], 'spikes', kerb)
     slopes(k, -0.06, w + 0.06, roof)
     ridgeRoll(k, 0, w, roof.ridge, -roof.at)
     stack(k, 0.266, [4.2, 8.3], 10.9, 12.9, 6, tall, { w: 0.54 })
@@ -527,18 +529,21 @@ export function manorHouse(k: Kit, site: Feature) {
       from = bay.door - 0.55,
       foot = f.ground(bay.step, 0.6),
       n = 6
+    // Each step begins where the one above it ends, so their sides share no plane.
+    let left = from
     for (let i = 0; i <= n; i++) {
       const y = floor - (i * (floor - foot)) / (n + 1),
         to = bay.door + 0.6 + i * ((bay.step - bay.door - 0.6) / n)
       k.box(
-        (from + to) / 2,
+        (left + to) / 2,
         (y + foot - 0.2) / 2,
         deep / 2,
-        to - from,
+        to - left,
         y - foot + 0.2,
-        deep - i * 0.002,
+        deep,
         i % 2 ? worn : stone
       )
+      left = to
     }
     const top = floor + 0.92,
       end = foot + 0.98
@@ -607,7 +612,8 @@ function squareBay(k: Kit, base: number, tint: string) {
     // Panelled posts, a frieze and the sash between them.
     for (const [a, b] of [
       [brick, sash[0]],
-      [sash[1], long],
+      // The post at the front corner ends just behind the brick of the return.
+      [sash[1], brick ? long : long - 0.012],
     ])
       if (b - a > 0.02) {
         k.box((a + b) / 2, (sill + 4.02) / 2, -0.05, b - a, 4.02 - sill, 0.1, paint)

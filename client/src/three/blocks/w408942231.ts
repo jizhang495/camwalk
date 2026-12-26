@@ -29,6 +29,7 @@ import {
   type Hole,
   type Light,
 } from '../regional/wesleyRanges'
+import { lodgeBreast } from '../regional/wesleyRangesPlan'
 import { panel, type Point } from './botolphMasonry'
 import type { BuildingDetail } from './types'
 
@@ -135,10 +136,11 @@ const model: BuildingDetail = {
       const low = [12.9, 17].flatMap((x) => floors({ x: x * s, lights: x === 17 ? 3 : 2 }, [ground]))
       wall(k, 0, w, base, eaves, [...upper, ...low], { doors, band: false })
       // Chimney breast between the garden doors.
-      k.at(6.1 * s, 0, 0.36, 0, () => brickwork(k, -0.95, 0.95, base, eaves, [], { foot: true }))
+      const { at, half, out } = lodgeBreast
+      k.at(at * w, 0, out, 0, () => brickwork(k, -half, half, base, eaves, [], { foot: true }))
       for (const t of [-1, 1])
-        k.at(6.1 * s + t * 0.95, 0, 0.18, (t * Math.PI) / 2, () =>
-          brickwork(k, -0.18, 0.18, base, eaves, [], { foot: true })
+        k.at(at * w + t * half, 0, out / 2, (t * Math.PI) / 2, () =>
+          brickwork(k, -out / 2, out / 2, base, eaves, [], { foot: true })
         )
       eavesRun(k, 0, w)
       downpipe(k, 14.9 * s, base, 7.3)

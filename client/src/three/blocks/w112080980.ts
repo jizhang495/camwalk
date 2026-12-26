@@ -246,7 +246,7 @@ function front(k: Kit, base: number, door: number) {
     ])
       k.box(0, y, out / 2 - 0.05, w + 2 * out, h, out + 0.1, stone)
     k.box(0, cornice + 0.012, 0.09, w + 0.56, 0.03, 0.42, '#7d807c')
-    k.box(0, (cornice + parapet) / 2 - 0.1, -0.17, w, parapet - cornice + 0.2, 0.34, mixed)
+    k.box(0, (cornice + parapet) / 2 - 0.1, -0.17, w + 0.02, parapet - cornice + 0.2, 0.34, mixed)
     k.box(0, parapet + 0.03, -0.17, w + 0.08, 0.08, 0.44, worn)
     pediment(k)
     k.box(3.6, 6.6, 0.05, 0.075, 6.3, 0.075, '#54504b')

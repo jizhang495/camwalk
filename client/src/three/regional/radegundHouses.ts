@@ -235,6 +235,8 @@ export function radegundHouse(k: Kit, site: Feature) {
       downpipe(k, p === 'left' ? 0.06 : w - 0.1, f.ground(1, 0.1) - 0.05, roof.eave - 0.3)
     approach(k, f, n, door, steps)
     for (const [a, b] of railings(site.id)) railing(k, f, [a, reach], [b, reach], look.iron, kerbs)
+    // Beside the lane they turn back to the wall.
+    if (n === 50) railing(k, f, [w - 0.06, reach - 0.05], [w - 0.06, 0.08], look.iron, kerbs)
 
     const { hip = 0 } = look
     slopes(

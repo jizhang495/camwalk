@@ -281,7 +281,7 @@ export default {
       k.box(door.x, foot + 1.06, -0.2, 0.98, 2.12, 0.05, '#3f2f28')
       k.box(door.x, foot + 1.42, -0.165, 0.5, 0.95, 0.02, 'glass:#4b545a')
       k.box(door.x + 0.36, foot + 1.02, -0.15, 0.04, 0.2, 0.05, 'metal:#a3a6a7')
-      k.box(door.x, foot - 0.05, 0.02, 1.15, 0.1, 0.6, 'flags:#b9b0a2')
+      k.box(door.x, foot - 0.04, 0.02, 1.15, 0.1, 0.6, 'flags:#b9b0a2')
       k.box(door.x, foot + 2.27, -0.02, 1.22, 0.215, 0.066, course)
       gutter(k, w, eaves - 0.3, [at(0.12), at(10.94)], base)
       for (const [u, l] of rooflights) rooflight(k, at(u), l)

@@ -106,6 +106,7 @@ import { hawkingRing, recess } from './hawkingPlan'
 import { mitchell, mitchellRing } from './sidgwickHallsPlan'
 import { cafeRing, greenhalghRing } from './wesleyRangesPlan'
 import { courtRing, lodgeRing, officeRing } from './jesusRingsPlan'
+import { adcRing } from './parkStreetPlan'
 import { unionId, unionRing } from './unionPlan'
 import { ramanujanCeilings, ramanujanId, ramanujanRing } from './ramanujanPlan'
 import { championId, championRing } from './kingStreetPlan'
@@ -315,6 +316,8 @@ openRings.set('w408943016', greenhalghRing)
 openRings.set('w161063781', lodgeRing(points('w161063781')))
 openRings.set('w161063751', officeRing(points('w161063751')))
 openRings.set('w13208181', courtRing(points('w13208181')))
+// The entrance of the ADC Theatre stands back under its front.
+openRings.set('w151527561', adcRing(points('w151527561')))
 // The white box of the Institute of Criminology stands on columns over a porch.
 openRings.set(criminology, criminologyRing)
 // A door of the Stephen Hawking Building stands in a recess under a bay, and the

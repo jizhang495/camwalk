@@ -457,19 +457,21 @@ const model: BuildingDetail = {
       const last = (far.left + far.right) / 2
       const [low, hall] = [7.3, 11.3]
       // Portico roof, then the low range behind it.
-      const top = 4.62
+      const top = 4.62,
+        // The upright behind stands a finger clear of the wall at the back of the portico.
+        rear = wall + 0.012
       leads(k, lead, [
         [-4.05, top, 0.2 - screen],
         [4.05, top, 0.2 - screen],
-        [4.05, top, -wall],
-        [-4.05, top, -wall],
+        [4.05, top, -rear],
+        [-4.05, top, -rear],
       ])
       sheet(
         k,
-        [w / 2, flat - 0.2, -wall],
-        [-w / 2, flat - 0.2, -wall],
-        [-w / 2, top + 0.02, -wall],
-        [w / 2, top + 0.02, -wall],
+        [w / 2, flat - 0.2, -rear],
+        [-w / 2, flat - 0.2, -rear],
+        [-w / 2, top + 0.02, -rear],
+        [w / 2, top + 0.02, -rear],
         shade
       )
       leads(k, lead, [

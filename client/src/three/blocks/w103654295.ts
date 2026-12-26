@@ -78,7 +78,8 @@ function front(k: Kit, w: number, base: number, grade: (x: number) => number) {
     const x = at((a + b) / 2),
       wide = b - a,
       g = grade(x)
-    k.box(x, (3.32 + base) / 2, -0.13, wide, 3.32 - base, 0.56, gault)
+    // A hair wider than the opening, whose brick reveals stand in its sides.
+    k.box(x, (3.32 + base) / 2, -0.13, wide + 0.016, 3.32 - base, 0.56, gault)
     k.box(x, (g + 0.42 + base) / 2, -0.12, wide + 0.05, g + 0.42 - base, 0.6, sooty)
     for (const [y, h, out] of [
       [3.33, 0.06, 0.08],
