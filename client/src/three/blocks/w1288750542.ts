@@ -30,7 +30,7 @@ const gable = (s: number) => high - fall * Math.abs(s - apex)
 const model: BuildingDetail = {
   id: 'w1288750542',
   name: '10 Bridge Street and 16 Round Church Street',
-  view: [75.6, -495.6, 73.2, -507.2, 3.8],
+  view: [73.6, -496.6, 73.2, -507.2, 3.8],
   wall: white,
   roof: slate,
   eaves,
