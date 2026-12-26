@@ -17,10 +17,10 @@ import { downpipe, onFront } from './parkerParts'
 // Party walls, ridges and eaves follow the 2022 height survey. The mansard of No 40 is newer
 // than the survey, so its height is an estimate. Estimates too: the backs, the rooms in
 // the yards, the door colours of Nos 34 and 42, and all inner sizes of the windows.
-const sooty = 'stock:#a7a59c',
-  grey = 'stock:#b1afa4',
-  pale = 'stock:#c1bfb1',
-  cream = 'paintedStock:#efe5c2',
+const sooty = 'stock:#bcbeb0',
+  grey = 'stock:#d6d8c8',
+  pale = 'stock:#eff2e2',
+  cream = 'paintedStock:#f3ecd4',
   lime = 'paintedStock:#f3f2ec',
   ochre = 'plaster:#c9ab72',
   teal = '#4c6360'
@@ -198,7 +198,7 @@ const east: Home[] = [
     ],
     deep: 9,
     ends: [6.6, 6.2],
-    flank: [pale, 'stock:#e2c79a'],
+    flank: [pale, 'stock:#f0dab0'],
     stoop: stoops.no40,
     entry: { tint: '#91b1b8', ribs: 0 },
     stack: { back: 4.3, plan: [0.72, 1.7], top: 12.1, pots: [buff, buff, buff, buff] },
@@ -254,6 +254,8 @@ export function maidsRow(k: Kit, site: Feature) {
         if (h.l === 0)
           for (const x of [1.45, 3.85])
             gabledDormer(k, x, -0.75, g + 8.35, (y) => -0.32 - ((y - g - 8.15) / 3.05) * 3.78 - 0.1, 'stock:#b8b3a5')
+        // The parapet of No 40 is darker than the wall below.
+        if (h.tone === pale) k.box(h.l + h.w / 2, g + 7.44, 0.005, h.w - 0.02, 0.92, 0.022, 'stock:#a3a498')
         if (h.tone === pale)
           for (const x of [1.55, 4.15])
             flatDormer(k, h.l + x, -0.5, g + 7.85, { w: 1.02, h: 1.5, deep: 1.9, cheek: 'metal:#8c8f90', lights: 1, tall: true })

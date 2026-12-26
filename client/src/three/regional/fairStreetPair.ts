@@ -16,8 +16,8 @@ import { brick, downpipe, groove, onFront, reveal } from './parkerParts'
 // panels, the upper two glazed. So No 14 has a shop window here too, of the same shape. That
 // window, the colours, the backs and the tint of the brick are estimates. The fascias stay
 // blank, because no dated photograph shows their lettering.
-const brickwork = 'stock:#d3c9ae',
-  rubbed = 'stock:#dcd3bb'
+const brickwork = 'stock:#efe8d0',
+  rubbed = 'stock:#f6f0dc'
 const both = [-1, 1]
 
 /** Timber shop window on a low brick wall: three tall lights under a plain fascia on small brackets. */

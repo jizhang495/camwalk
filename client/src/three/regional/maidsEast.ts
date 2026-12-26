@@ -16,9 +16,9 @@ import { slope } from './wesleyCourt'
 // Heights, roofs, stacks and wings follow the 2022 height survey. No photograph of these fronts
 // was found. Their windows, doors and colours follow the houses of 32 to 50 next door and
 // are estimates.
-const gault = 'stock:#bcb9ac',
-  sooty = 'stock:#a9a79d',
-  cream = 'plaster:#e9e0c6'
+const gault = 'stock:#d5d7c7',
+  sooty = 'stock:#bcbeb0',
+  cream = '#ded8c6'
 const light = (x: number, low: number, head: number, w = 1) => opening(x, w, low, head, 0.13)
 
 /** No 52, rendered, with a long wing at the back on its west side. */
@@ -150,18 +150,18 @@ function half(k: Kit, [l, r]: Vec2, [near, far]: Vec2, base: number, g: number, 
 }
 export const fiftyFour = (k: Kit, site: Feature) =>
   cottage(k, site, { edge: fronts.n54.edge, w: 7.14, tone: gault, eaves: 6.45, ridge: 8.65, deep: 7.8, window: 2.1, stoop: stoops.no54, tint: '#2b3b34' }, (g, base, grade) => {
-    half(k, [0, 3.93], [-7.8, -18.96], base, g, -1, 'stock:#c3beae', grade)
+    half(k, [0, 3.93], [-7.8, -18.96], base, g, -1, 'stock:#d3d5c4', grade)
     const y = grade(5.5, -10.8)
     outshot(k, [3.95, 7.1], [-7.8, -10.28], base, [y + 2.9, y + 2.3], gault, [opening(1.6, 1.2, y + 0.95, y + 1.95, 0.1)])
     chimney(k, 6.75, 3.9, [0.68, 1.3], g + 6.5, g + 9.75, [red, buff, red], gault)
     downpipe(k, 6.95, 0, grade(6.9, 0.2), g + 6.35, dark)
   })
 export const fiftySix = (k: Kit, site: Feature) =>
-  cottage(k, site, { edge: fronts.n56.edge, w: 5.82, tone: 'stock:#b5b2a5', eaves: 6.6, ridge: 9.3, deep: 8.3, window: 4.05, stoop: stoops.no56, tint: '#5a2c2b' }, (g, base, grade) => {
-    half(k, [2.08, 5.84], [-8.3, -18.98], base, g, 1, 'stock:#bdb8a8', grade)
+  cottage(k, site, { edge: fronts.n56.edge, w: 5.82, tone: 'stock:#cccebe', eaves: 6.6, ridge: 9.3, deep: 8.3, window: 4.05, stoop: stoops.no56, tint: '#5a2c2b' }, (g, base, grade) => {
+    half(k, [2.08, 5.84], [-8.3, -18.98], base, g, 1, 'stock:#d0d2c0', grade)
     const y = grade(1, -10.4)
     outshot(k, [0.05, 2.05], [-8.3, -9.94], base, [y + 2.8, y + 2.3], gault, [opening(1, 0.9, y + 0.1, y + 2.15, 0.1)])
-    chimney(k, 5.6, 4.1, [0.7, 1.4], g + 6.8, g + 10.6, [red, red, buff, red], 'stock:#b5b2a5')
+    chimney(k, 5.6, 4.1, [0.7, 1.4], g + 6.8, g + 10.6, [red, red, buff, red], 'stock:#cccebe')
     downpipe(k, 0.12, 0, grade(0.2, 0.2), g + 6.5, dark)
   })
 

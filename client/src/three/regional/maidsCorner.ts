@@ -21,11 +21,11 @@ import { slope } from './wesleyCourt'
 // Heights, the bay and the wing along Fair Street follow the 2022 height survey. No photograph
 // of the fronts was found, so the places of the windows and doors, and their colours, are
 // estimates. No 24 mirrors No 28 as in a symmetrical terrace.
-const gault = 'stock:#b9b7aa',
-  sooty = 'stock:#adaba0',
+const gault = 'stock:#d5d7c7',
+  sooty = 'stock:#c0c2b3',
   rubbed = '#e9e6dc',
-  ashlar = 'stone:#d3c9b3',
-  carved = 'stone:#bfb49c'
+  ashlar = 'portland:#e4dac4',
+  carved = 'portland:#d5cab1'
 const both = [-1, 1]
 const upper = { low: 4.55, head: 6.35 },
   lower = { low: 1.55, head: 3.5 }
@@ -105,9 +105,9 @@ export function twentyEight(k: Kit, site: Feature) {
       g = grade(4, 0.4),
       top = g + 8.05
     front(k, [0, mid], base, g, gault, [4.45], [], { x: stoops.no28.x, tint: '#28342f' }, stoops.no28.high, [])
-    front(k, [mid, w], base, g, 'stock:#bfbdb1', [7.25, 9.95], [9.95], { x: stoops.no26.x, tint: '#e9e7df' }, stoops.no26.high, [9.95])
+    front(k, [mid, w], base, g, 'stock:#dadccd', [7.25, 9.95], [9.95], { x: stoops.no26.x, tint: '#e9e7df' }, stoops.no26.high, [9.95])
     // The small light beside the steps of No 26 is blind.
-    k.box(8.35, g + 0.45, -0.04, 0.6, 0.5, 0.1, 'stock:#a5a396')
+    k.box(8.35, g + 0.45, -0.04, 0.6, 0.5, 0.1, 'stock:#b9bfb0')
     wedge(k, opening(8.35, 0.6, g + 0.2, g + 0.72, 0.1), 0.15, 0.08, rubbed)
     for (const s of [stoops.no28, stoops.no26]) stoop(k, s, s.x, g, { rails: false })
     for (const s of [stoops.no28, stoops.no26]) plainRails(k, s.x, g)
