@@ -1,4 +1,5 @@
 import { catharineSolids } from './catharinePlan'
+import { ridleyCourtSolids } from './ridleyCourtPlan'
 import { ridleySolids } from './ridleyEastPlan'
 import { rossSolids } from './rossPlan'
 import { thodayCourtSolids } from './thodayCourtsPlan'
@@ -145,6 +146,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // School Court and Bill Briggs Court have bays, a porch and stores outside their outlines.
 // The flats at York Terrace have stair towers, steps and railings, York Street Medical Practice posts and shrubs.
 // Ridley Hall has buttresses, bays and yard rooms outside its outline, and walls, hedges and gates.
+// Its chapel has buttresses and a turret, and the court a garden wall, a hedge, a fence and trees.
 export const regionalWalls = [
   ...yorkMarksSolids,
   ...Object.values(districtWalls).flat(),
@@ -202,6 +204,7 @@ export const regionalWalls = [
   ...toiletSolids,
   ...eastHouseSolids,
   ...ridleySolids,
+  ...ridleyCourtSolids,
   ...rossSolids,
   ...christChurchSolids,
   ...thodayCourtSolids,

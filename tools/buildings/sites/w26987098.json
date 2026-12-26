@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Ridley Hall North Block, court front",
+      "address": "Ridley Hall Road, Cambridge",
+      "source": "https://cambridge2000.com/cambridge2000/html/0008/P8292234.html",
+      "windows": "The view of 29 August 2000 shows four gables, two stair bays with stone doorways, stone windows of two lights, the ivy and the ribbed stacks. The listing names William Wallace and 1891 to 1892. https://britishlistedbuildings.co.uk/101126106"
+    },
+    {
+      "name": "Ridley Hall North Block, avenue side",
+      "source": "https://www.geograph.org.uk/photo/5525398",
+      "windows": "N Chadwick's view of 20 May 2017 shows the tall stair windows in two projecting bays, the gables and the grey dormers behind the battlements."
+    }
+  ],
+  "issues": [
+    "The west end was not seen. It repeats the ends of the West Block.",
+    "The east bay of the avenue side is half hidden by a tree. Its gable is an estimate.",
+    "Bays and heights were scaled from photographs by eye, to about ten per cent."
+  ]
+}
