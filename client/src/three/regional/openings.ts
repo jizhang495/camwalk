@@ -48,6 +48,7 @@ import { churchRing } from './stMartinPlan'
 import { drumRing, toilets } from './commonToiletsPlan'
 import { westRoadRings } from './westRoadHousesPlan'
 import { corner as newSquareCorner, cornerRing } from './newSquarePlan'
+import { dollsCloseCeilings, dollsCloseRings } from './dollsClosePlan'
 import { graftonCeilings, graftonId, graftonRing } from './graftonPlan'
 import { thodayRings } from './thodayCornersPlan'
 import { thodayCourtRings } from './thodayCourtsPlan'
@@ -179,6 +180,8 @@ openRings.set(christId, christRing)
 // The rounded house at 35 New Square stands outside the mapped line, and the
 // dome of the toilets on Midsummer Common covers a walk round their walls.
 openRings.set(newSquareCorner.id, cornerRing)
+// Fair Street has an arch for carriages between the former hostel and No 5.
+for (const [id, walls] of dollsCloseRings) openRings.set(id, walls)
 openRings.set(toilets.id, drumRing)
 
 // The yard of the Methodist church in Castle Street lies open between hall and church.
@@ -238,6 +241,8 @@ overhead.push(...annsCeilings)
 overhead.push(...honeyCeilings)
 // The terrace over the loggia of the Bartlam Library beside it.
 overhead.push(...libraryCeilings)
+// The room over the carriage arch on Fair Street.
+overhead.push(...dollsCloseCeilings)
 // The first floor of the Grafton Centre over its columns.
 overhead.push(...graftonCeilings)
 // The rooms in the tower of Castlebrae.

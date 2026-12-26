@@ -61,6 +61,7 @@ import { westRoadHouseSolids } from './westRoadHousesPlan'
 import { westRoadMusicSolids } from './westRoadMusicPlan'
 import { toiletSolids } from './commonToiletsPlan'
 import { newSquareSolids } from './newSquarePlan'
+import { dollsCloseSolids } from './dollsClosePlan'
 import { eastHouseSolids } from './jesusEastHousePlan'
 import { lodgeSolids } from './mastersLodgePlan'
 
@@ -122,6 +123,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // The Austin Robinson Building has a fence and a gate, a porch and shrubs.
 // Clough Hall has railings, a hedge, seats and cycle stands. The porch of the Buttery has a pier,
 // and the Mound of Newnham College a stone seat.
+// Willow Walk has two side gates, and garden walls along the lane behind it.
 // The buildings of Ross Street have low walls, bays, rails and a brick store.
 // Christ Church on Newmarket Road has flint walls, railings and tombs round it.
 // School Court and Bill Briggs Court have bays, a porch and stores outside their outlines.
@@ -170,6 +172,7 @@ export const regionalWalls = [
   ...cloughSolids,
   ...kennedySolids,
   ...newSquareSolids,
+  ...dollsCloseSolids,
   ...toiletSolids,
   ...eastHouseSolids,
   ...rossSolids,
