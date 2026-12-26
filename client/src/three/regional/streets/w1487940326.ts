@@ -10,7 +10,10 @@ import type { StreetStudy } from '../streetStudies'
 // side of the road and the cycle route have their own mapped lines.
 const red = 'brick:#975d46'
 const clay = 'plain:#674b3c'
+// Meet the separately mapped paths w969940790 and w1204501395.
+// Their line bends away at the corner by the cycle cut-through.
 const pairs = {
+  crossing: 4.93,
   edge: 1,
   wall: red,
   cover: clay,
@@ -109,8 +112,12 @@ export default {
       bay: { apron: red, wide: 2.6 },
       homes: [
         ['w886042267', 'R', { paint: '#273d4a', loft: ['lights'], garden: 'privet', flank: 'hedge' }],
-        ['w161828814', 'L', { paint: '#4c473e', paving: 'gravel' }],
-        ['w161828808', 'R', { paint: '#302d2d', loft: ['box'], drive: 'front', garden: 'open' }],
+        ['w161828814', 'L', { crossing: 4.76, paint: '#4c473e', paving: 'gravel' }],
+        [
+          'w161828808',
+          'R',
+          { crossing: 4.86, paint: '#302d2d', loft: ['box'], drive: 'front', garden: 'open' },
+        ],
         ['w886042268', 'L', { paint: '#41564f', garden: 'hedge', porch: 'glazed' }],
       ],
     },
@@ -126,7 +133,7 @@ export default {
       eaves: 6.05,
       ridge: 8.25,
       homes: [
-        ['w161828964', 'L', { paint: '#334841', garden: 'beds', flank: 'fence' }],
+        ['w161828964', 'L', { crossing: 4.76, paint: '#334841', garden: 'beds', flank: 'fence' }],
         ['w886042288', 'R', { paint: '#753e34', paving: 'concrete', garden: 'privet' }],
         ['w161828960', 'L', { edge: 5, paint: '#262f35', rear: [2.45, 3.3, 'lean'], garden: 'hedge' }],
         ['w886042289', 'R', { paint: '#344150', paving: 'gravel' }],
@@ -163,6 +170,7 @@ export default {
     // Its partner w886042291 continues in the next study to Histon Road.
     {
       type: 'gabletSemi',
+      crossing: 4.91,
       edge: 3,
       depth: 8.8,
       eaves: 6.3,

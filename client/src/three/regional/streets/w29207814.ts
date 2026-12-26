@@ -73,10 +73,10 @@ export default {
     ],
   ],
   homes: [
-    // Small domestic outline on the lane, facing its short stub.
+    // The path in histonApproaches bends to the closer of the two lane ends.
     {
       type: 'cottage',
-      road: 'w116970442',
+      road: 'w334473983',
       edge: 1,
       eaves: 5.45,
       ridge: 7.2,

@@ -138,9 +138,11 @@ export default {
     ],
   ],
   homes: [
-    // Darwin Drive. Two facing ranges between the junction and garage lane.
+    // Darwin Drive. The gap to the walk narrows along the first row
+    // and widens at the bend opposite.
     {
       type: 'councilPlain',
+      crossing: 4.33,
       road: 'w4076007',
       edge: 0,
       eaves: 5.8,
@@ -160,8 +162,8 @@ export default {
               1: { wall: 'render:#e2dfd3', garden: 'beds' },
               2: { paint: '#324f4b', garden: 'fence' },
               3: { garden: 'privet', paint: '#763a2f' },
-              4: { garden: 'wall', drive: 'front', paving: 'flags' },
-              5: { wall: 'painted:#d6d1be', paint: '#515d60' },
+              4: { crossing: 4.4, garden: 'wall', drive: 'front', paving: 'flags' },
+              5: { crossing: 4.44, wall: 'painted:#d6d1be', paint: '#515d60' },
             },
           },
         ],
@@ -175,8 +177,8 @@ export default {
             each: {
               0: { wall: 'render:#eee9d9', drive: 'front', garden: 'wall' },
               1: { garden: 'picket', paint: '#30445b' },
-              2: { garden: 'fence', paving: 'flags' },
-              3: { paint: '#763a35', porch: 'hood' },
+              2: { crossing: 4.18, garden: 'fence', paving: 'flags' },
+              3: { crossing: 4.18, paint: '#763a35', porch: 'hood' },
               4: { wall: 'painted:#ddd6c0', garden: 'open', drive: 'front' },
               5: { garden: 'hedge', paint: '#3e4739' },
             },
@@ -198,7 +200,11 @@ export default {
       garden: 'hedge',
       drive: 'none',
       homes: [
-        ['w136861157', 'LR', { each: { 0: { paint: '#393c44' }, 1: { paint: '#68443e', garden: 'picket' } } }],
+        [
+          'w136861157',
+          'LR',
+          { each: { 0: { paint: '#393c44' }, 1: { crossing: 4.33, paint: '#68443e', garden: 'picket' } } },
+        ],
         [
           'w136861156',
           'LR',
@@ -206,7 +212,7 @@ export default {
             edge: 0,
             road: 'w4076006',
             depth: 7.1,
-            each: { 0: { paint: '#355b51', garden: 'fence' }, 1: { paint: '#ece8dc' } },
+            each: { 0: { paint: '#355b51', garden: 'fence' }, 1: { crossing: 4.23, paint: '#ece8dc' } },
           },
         ],
       ],

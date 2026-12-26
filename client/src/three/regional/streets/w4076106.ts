@@ -36,7 +36,7 @@ export default {
       garden: 'beds',
       drive: 'none',
       paving: 'concrete',
-      homes: [['w1234018757', 'L', { paint: '#36494b' }]],
+      homes: [['w1234018757', 'L', { crossing: 2, paint: '#36494b' }]],
     },
     // Small end against the older corner block. Leave the joined wall
     // clear and open towards the path off Warwick Road.
@@ -61,7 +61,7 @@ export default {
         [0.45, 1.45, 2],
         [0.79, 2.1, 3],
       ],
-      homes: [['w136276434', 'L', { paint: '#343e42' }]],
+      homes: [['w136276434', 'L', { crossing: 4.51, paint: '#343e42' }]],
     },
     {
       type: 'lowBungalow',
@@ -88,6 +88,7 @@ export default {
     // Three towards Carisbrooke Road. A crop of the EA 1 m surface
     // (TL4060, 2022 composite) shows a continuous ridge. Rebuild the
     // three steps on the OSM outline as ground floor projections.
+    // Both terraces meet w932155234, the footway by the school.
     {
       type: 'steppedRow',
       edge: [2, 8],
@@ -110,6 +111,7 @@ export default {
           'w126946567',
           'RLL',
           {
+            crossing: 6.01,
             at: [6.3, 12.36],
             each: {
               0: { paint: '#394a54', garden: 'beds' },
@@ -152,6 +154,7 @@ export default {
           'w126946674',
           'RLRL',
           {
+            crossing: 6.07,
             each: {
               0: { paint: '#314d45', garden: 'beds' },
               1: { paint: '#6a3735', panels: 'board:#684d42' },

@@ -13,9 +13,11 @@ export default {
   footway: 2.1,
   tarmac: true,
   homes: [
-    // North, above the dogleg. Stop at the half pair in this batch.
+    // North, above the dogleg. The drives run 350 mm past the garden
+    // skirts to meet the separately mapped pavement w1204501395.
     {
       type: 'gabletSemi',
+      crossing: 4.95,
       edge: 3,
       eaves: 6.3,
       ridge: 8.4,
@@ -45,6 +47,7 @@ export default {
     },
     {
       type: 'tiledSemi',
+      crossing: 4.95,
       edge: 3,
       eaves: 6.45,
       ridge: 8.45,
@@ -66,7 +69,15 @@ export default {
         [
           'w886042296',
           'L',
-          { depth: 8.85, ridge: 8.6, garden: 'privet', porch: 'arch', paint: '#463c36', loft: ['lights'] },
+          {
+            crossing: 4.88,
+            depth: 8.85,
+            ridge: 8.6,
+            garden: 'privet',
+            porch: 'arch',
+            paint: '#463c36',
+            loft: ['lights'],
+          },
         ],
         [
           'w161828959',
@@ -83,7 +94,8 @@ export default {
         ],
       ],
     },
-    // South. The road has a separate footway between this row and the kerb.
+    // South. Keep the walls on the same line. The distance to the inner
+    // edge of w969940790 tapers towards the bend, varying at each gate.
     {
       type: 'baySemi',
       edge: 1,
@@ -96,14 +108,29 @@ export default {
       bay: { wide: 2.55, top: 'flat' },
       porch: 'arch',
       homes: [
-        ['w886042269', 'R', { garden: 'hedge', paving: 'block', paint: '#393e40' }],
-        ['w161828819', 'L', { garden: 'wall', paving: 'concrete', paint: '#753a32', loft: ['light'] }],
+        ['w886042269', 'R', { crossing: 6.45, garden: 'hedge', paving: 'block', paint: '#393e40' }],
+        [
+          'w161828819',
+          'L',
+          { crossing: 6.26, garden: 'wall', paving: 'concrete', paint: '#753a32', loft: ['light'] },
+        ],
         [
           'w886042270',
           'R',
-          { depth: 7.65, drive: 'front', garden: 'beds', upper: 'dash:#c9bdaa', paint: '#4a574a' },
+          {
+            crossing: 6.36,
+            depth: 7.65,
+            drive: 'front',
+            garden: 'beds',
+            upper: 'dash:#c9bdaa',
+            paint: '#4a574a',
+          },
         ],
-        ['w161828812', 'L', { depth: 7.65, garden: 'privet', paving: 'gravel', porch: 'glazed' }],
+        [
+          'w161828812',
+          'L',
+          { crossing: 6.49, depth: 7.65, garden: 'privet', paving: 'gravel', porch: 'glazed' },
+        ],
       ],
     },
     {
@@ -119,23 +146,43 @@ export default {
       rear: [2.55, 3.4, 'lean'],
       cover: 'plain:#6e5040',
       homes: [
-        ['w886042271', 'R', { garden: 'hedge', drive: 'none', porch: 'recess', paint: '#344745' }],
-        ['w886042272', 'L', { edge: 1, garden: 'open', drive: 'front', paving: 'block' }],
+        [
+          'w886042271',
+          'R',
+          { crossing: 6.8, garden: 'hedge', drive: 'none', porch: 'recess', paint: '#344745' },
+        ],
+        ['w886042272', 'L', { crossing: 7.09, edge: 1, garden: 'open', drive: 'front', paving: 'block' }],
         [
           'w886042273',
           'R',
-          { depth: 10.25, ridge: 8.1, garden: 'wall', paving: 'concrete', paint: '#803e35', porch: 'arch' },
+          {
+            crossing: 7.18,
+            depth: 10.25,
+            ridge: 8.1,
+            garden: 'wall',
+            paving: 'concrete',
+            paint: '#803e35',
+            porch: 'arch',
+          },
         ],
         [
           'w886042274',
           'L',
-          { depth: 10.25, ridge: 8.1, garden: 'beds', paving: 'gravel', wall: 'dash:#d7c5a6' },
+          { crossing: 7.43, depth: 10.25, ridge: 8.1, garden: 'beds', paving: 'gravel', wall: 'dash:#d7c5a6' },
         ],
-        ['w886042275', 'R', { edge: 1, depth: 9.3, garden: 'privet', paint: '#41474b' }],
+        ['w886042275', 'R', { crossing: 6.95, edge: 1, depth: 9.3, garden: 'privet', paint: '#41474b' }],
         [
           'w161828811',
           'L',
-          { edge: 1, depth: 9.3, garden: 'open', drive: 'front', paving: 'flags', wall: 'brick:#a16750' },
+          {
+            crossing: 8.6,
+            edge: 1,
+            depth: 9.3,
+            garden: 'open',
+            drive: 'front',
+            paving: 'flags',
+            wall: 'brick:#a16750',
+          },
         ],
       ],
     },
@@ -203,6 +250,7 @@ export default {
           'w161828233',
           'C',
           {
+            crossing: 2.91,
             edge: 5,
             eaves: 5.3,
             ridge: 7.3,
@@ -232,6 +280,7 @@ export default {
           'w161828238',
           'C',
           {
+            crossing: 3.97,
             edge: 6,
             eaves: 5.8,
             ridge: 7.2,

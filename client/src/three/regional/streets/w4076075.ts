@@ -100,7 +100,7 @@ export default {
         paths: [
           [
             [16.05, -0.1],
-            [16.05, -6.45],
+            [16.05, -6.65],
           ],
         ],
         fences: [
@@ -321,6 +321,9 @@ export default {
             drive: 'front',
             paving: 'block',
             plot: 5.3,
+            // Continue across the wedge of grass between the hedge
+            // and the turn from Sherlock Road into Sherlock Close.
+            crossing: 3.04,
             bay: { twin: true, at: 0.805, wide: 2.65, top: 'hip' },
             upperWindows: [
               [0.195, 2.25, 3],

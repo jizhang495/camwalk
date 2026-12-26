@@ -63,15 +63,16 @@ export default {
       homes: [
         ['w430114084', 'L', { paint: '#473734', garden: 'beds' }],
         ['w430114079', 'L', { paint: '#3e484c', paving: 'block' }],
-        ['w430114078', 'L', { paint: '#6c4b3a', panels: 'board:#795848' }],
-        ['w430114075', 'L', { paint: '#3b4c45', paving: 'block' }],
-        ['w126946655', 'L', { paint: '#55544d', garden: 'beds' }],
+        ['w430114078', 'L', { crossing: 3.92, paint: '#6c4b3a', panels: 'board:#795848' }],
+        ['w430114075', 'L', { crossing: 3.89, paint: '#3b4c45', paving: 'block' }],
+        ['w126946655', 'L', { crossing: 4.02, paint: '#55544d', garden: 'beds' }],
       ],
     },
     // The lower rows opposite step past one another by about two metres.
     // The panels and broad windows carry on at the new level.
     {
       type: 'lowSemi',
+      crossing: 3.99,
       edge: 3,
       depth: 7.05,
       eaves: 4.95,
@@ -92,7 +93,7 @@ export default {
         ['w885693269', 'L', { paint: '#42443c', garden: 'hedge' }],
         ['w885693264', 'R', { paint: '#3e5249', garden: 'beds' }],
         ['w885693265', 'L', { paint: '#344252', porch: 'glazed' }],
-        ['w885693266', 'R', { paint: '#6f4233', panels: dark }],
+        ['w885693266', 'R', { crossing: 3.88, paint: '#6f4233', panels: dark }],
         ['w885693270', 'L', { paint: '#3d3e3b', garden: 'beds' }],
       ],
     },
@@ -100,8 +101,10 @@ export default {
     // backs to the grass path. The TL4060 1 m surface (EA 2022
     // composite) has one continuous high ridge along all five plans.
     // Keep the doors recessed beside the projecting ground-floor rooms.
+    // Extend the paths to w126289973, further where it turns at the end.
     {
       type: 'steppedRow',
+      crossing: 0.76,
       edge: 1,
       road: 'w126289973',
       depth: 7.95,
@@ -140,7 +143,14 @@ export default {
         [
           'w885693259',
           'L',
-          { edge: [3, 5], paint: '#684332', front: [2.6, 3.05, 'lean'], rear: 2.6, lower: [[0.35, 1.15, 2]] },
+          {
+            crossing: 0.02,
+            edge: [3, 5],
+            paint: '#684332',
+            front: [2.6, 3.05, 'lean'],
+            rear: 2.6,
+            lower: [[0.35, 1.15, 2]],
+          },
         ],
       ],
     },

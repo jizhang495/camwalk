@@ -59,7 +59,7 @@ export default {
       garden: 'beds',
       drive: 'side',
       paving: 'gravel',
-      homes: [['w162923892', 'L', { paint: '#3a5050' }]],
+      homes: [['w162923892', 'L', { crossing: 4.63, paint: '#3a5050' }]],
     },
     // Western terrace, from the Tavistock end. Keep the pavement clear
     // at the service branch opposite the second pair of doors.
@@ -87,6 +87,8 @@ export default {
         ['w906588832', 'R', { paint: '#5e403c', flank: 'fence' }],
       ],
     },
+    // Extend the individual drives to w126289967 or the back of the
+    // pavement where the separate path swings away.
     // Across w126289967 the front projection and flat-topped dormer
     // distinguish each pair. The Environment Agency 1 m surface in
     // TL4060 (2022 composite) has an uninterrupted ridge behind the
@@ -111,8 +113,8 @@ export default {
       dormers: [[0.62, 2.5, 3, 5.4, 1.22]],
       dormerWall: dormer,
       homes: [
-        ['w162923921', 'L', { paint: '#314e51', garden: 'hedge', roofLights: [0.21], plot: 5.98 }],
-        ['w190436082', 'R', { paint: '#514038', paving: 'block' }],
+        ['w162923921', 'L', { crossing: 4, paint: '#314e51', garden: 'hedge', roofLights: [0.21], plot: 5.98 }],
+        ['w190436082', 'R', { crossing: 4.51, paint: '#514038', paving: 'block' }],
       ],
     },
     {
@@ -120,6 +122,7 @@ export default {
       edge: 2,
       depth: 7,
       ridgeAt: 4.28,
+      crossing: 4.32,
       rearEaves: 4.7,
       eaves: 3.8,
       ridge: 7.2,
@@ -132,7 +135,11 @@ export default {
       dormers: [[0.61, 2.7, 3, 5.4, 1.2]],
       dormerWall: dormer,
       homes: [
-        ['w190436083', 'L', { setBack: 1.62, paint: '#364749', garden: 'beds', roofLights: [0.22] }],
+        [
+          'w190436083',
+          'L',
+          { crossing: 4.43, setBack: 1.62, paint: '#364749', garden: 'beds', roofLights: [0.22] },
+        ],
         [
           'w162923889',
           'R',
@@ -161,7 +168,7 @@ export default {
       ],
     },
     // The broad green before the western row is shared open ground.
-    // Stop the short flag paths and planting well short of the other doors.
+    // Join the short flags to the shared path in clivedenApproaches.
     {
       type: 'steppedRow',
       edge: 1,
@@ -173,6 +180,7 @@ export default {
       porch: 'hood',
       panels: 'board:#dcd7c9',
       plot: 6.8,
+      crossing: 4.53,
       garden: 'open',
       drive: 'none',
       paving: 'flags',
@@ -200,6 +208,7 @@ export default {
       garden: 'open',
       drive: 'none',
       plot: 6.5,
+      crossing: 4.53,
       paving: 'flags',
       flatBacks: true,
       homes: [

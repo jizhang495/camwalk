@@ -39,7 +39,10 @@ export default {
   homes: [
     {
       ...villa,
+      // Keep the hedges on the plot line. The mapped walk w1292714671
+      // bends away from the drive crossings towards Sherlock Road.
       footway: 9.95,
+      crossing: 9.52,
       homes: [
         // The first gable projects five metres out of the main range.
         [
@@ -106,6 +109,7 @@ export default {
           'w161650714',
           'C',
           {
+            crossing: 9.3,
             edge: 3,
             eaves: 6.1,
             ridge: 8.7,
@@ -139,6 +143,7 @@ export default {
     {
       ...villa,
       footway: 8.75,
+      crossing: 8,
       edge: 3,
       eaves: 6.2,
       ridge: 8.85,

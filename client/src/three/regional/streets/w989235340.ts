@@ -8,10 +8,13 @@ import type { StreetStudy } from '../streetStudies'
 // https://www.onthemarket.com/details/17151731/
 // https://media.onthemarket.com/properties/3325112/doc_0_0.pdf#page=2
 
+// The drives meet w126946639 across the grass strip. The angled corner
+// front needs an extra half metre to reach the bend.
 export default {
   homes: [
     {
       type: 'detached',
+      crossing: 4.24,
       edge: 3,
       eaves: 5.5,
       ridge: 7.3,
@@ -32,6 +35,7 @@ export default {
     },
     {
       type: 'gabletSemi',
+      crossing: 4.73,
       edge: 1,
       depth: 8.7,
       eaves: 5.4,
@@ -48,6 +52,7 @@ export default {
     },
     {
       type: 'tallBaySemi',
+      crossing: 4.73,
       edge: 1,
       depth: 8,
       eaves: 5.55,
@@ -57,12 +62,17 @@ export default {
       upperWindows: [[0.23, 1.45, 2]],
       cover: 'plain:#604337',
       homes: [
-        ['w1443091125', 'L', { garden: 'hedge', paving: 'concrete', paint: '#752e27', loft: ['light'] }],
+        [
+          'w1443091125',
+          'L',
+          { crossing: 4.67, garden: 'hedge', paving: 'concrete', paint: '#752e27', loft: ['light'] },
+        ],
         ['w165396559', 'R', { garden: 'beds', drive: 'front', porch: 'recess', paint: '#3f4951' }],
       ],
     },
     {
       type: 'baySemi',
+      crossing: 4.73,
       edge: 5,
       depth: 8.2,
       eaves: 5.6,

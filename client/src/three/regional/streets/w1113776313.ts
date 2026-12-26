@@ -10,7 +10,10 @@ import type { StreetStudy } from '../streetStudies'
 // The paths beside the road are mapped in their own right.
 const red = 'brick:#955e4b'
 const buff = 'dash:#d4c6ad'
+// Join both sets of drives to the separate mapped footways, about
+// 0.28 m beyond the paving at a square entrance.
 const west = {
+  crossing: 4.98,
   edge: 1,
   flatBacks: true,
   wall: red,

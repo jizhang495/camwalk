@@ -6,7 +6,8 @@ import type { StreetStudy } from '../streetStudies'
 // OSM outlines and EA 1 m ranges at 60b48e4c. Three terraces around
 // the end of the access road. Garden depths, finishes and opening
 // patterns are estimates. The unclassified 15.6 by 5.3 m strip mirrors
-// the tagged garage row across the same forecourt.
+// the tagged garage row across the same forecourt. Garden paths meet
+// the narrow walk around the green in clivedenApproaches.
 const buff = 'gault:#bba47f'
 const tiles = 'concrete:#584d45'
 
@@ -24,6 +25,7 @@ export default {
       panels: 'board:#e2ded4',
       porch: 'hood',
       plot: 6.25,
+      crossing: 4.53,
       garden: 'open',
       drive: 'none',
       paving: 'flags',
@@ -53,10 +55,13 @@ export default {
       garden: 'open',
       drive: 'none',
       plot: 5.2,
+      crossing: 4.53,
       paving: 'flags',
       flatBacks: true,
       homes: [
-        ['w906588825', 'L', { paint: '#46403b', garden: 'beds' }],
+        // The end path turns at a right angle beside w162923922. Hold
+        // its bed back and keep the same reach to the shared walk.
+        ['w906588825', 'L', { paint: '#46403b', garden: 'beds', plot: 3.45, crossing: 2.78 }],
         ['w906588826', 'R', { paint: '#693831', panels: 'board:#75523f' }],
         ['w162923934', 'L', { paint: '#375354', garden: 'beds', porch: 'glazed' }],
       ],
@@ -73,6 +78,7 @@ export default {
       garden: 'beds',
       drive: 'none',
       plot: 5.5,
+      crossing: 4.53,
       paving: 'concrete',
       flatBacks: true,
       homes: [

@@ -108,6 +108,8 @@ export default {
       ],
     },
     // The houses on the far side are a further three metres back.
+    // The pavement w136841242 runs obliquely to the first drives.
+    // Taper the crossings towards the first joined pair.
     {
       ...windsor,
       type: 'detached',
@@ -117,6 +119,7 @@ export default {
           'w161887770',
           'L',
           {
+            crossing: 7.11,
             eaves: 5.3,
             ridge: 7.7,
             upper: cream,
@@ -136,6 +139,7 @@ export default {
           'w161887779',
           'C',
           {
+            crossing: 7.22,
             eaves: 5.9,
             ridge: 7.8,
             garden: 'wall',
@@ -162,9 +166,13 @@ export default {
         [
           'w886042248',
           'L',
-          { garden: 'wall', drive: 'side', paving: 'block', paint: '#684638', porch: 'recess' },
+          { garden: 'wall', drive: 'side', crossing: 7.5, paving: 'block', paint: '#684638', porch: 'recess' },
         ],
-        ['w161887794', 'R', { garden: 'privet', drive: 'side', bay: { apron: cream }, paint: '#233c43' }],
+        [
+          'w161887794',
+          'R',
+          { garden: 'privet', drive: 'side', crossing: 7.33, bay: { apron: cream }, paint: '#233c43' },
+        ],
       ],
     },
     {

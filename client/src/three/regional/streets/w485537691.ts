@@ -204,7 +204,13 @@ export default {
           'L',
           { garden: 'open', drive: 'front', paving: 'block', rear: [2.45, 3.3, 'lean'], upper: chalk },
         ],
-        ['w162152684', 'R', { garden: 'wall', rear: 2.75, bay: { apron: 'tile:#834b3f' }, paint: '#403635' }],
+        // At Eachard Road this drive meets the narrower pavement
+        // of w485537690 just past the junction.
+        [
+          'w162152684',
+          'R',
+          { garden: 'wall', crossing: 3.45, rear: 2.75, bay: { apron: 'tile:#834b3f' }, paint: '#403635' },
+        ],
       ],
     },
     {
@@ -249,6 +255,7 @@ export default {
           'L',
           {
             plot: 2.1,
+            crossing: 3.38,
             paint: '#3a4754',
             upperWindows: [
               [0.18, 1, 2],

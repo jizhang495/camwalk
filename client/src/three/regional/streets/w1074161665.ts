@@ -12,11 +12,14 @@ import type { StreetStudy } from '../streetStudies'
 // joinery and central door follow the undated RAH front view.
 // https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/kR0wKV8SzEK5x6S41kX6Zg.pdf#page=1
 
+// On both sides of Histon Road, carry the drive and gate strips 350 mm
+// farther to the edges of the separate walks w969940784 and w989234795.
 export default {
   homes: [
     // The small return on the first house is tucked under a roof of its own.
     {
       type: 'detached',
+      crossing: 5.28,
       edge: 4,
       eaves: 5.7,
       ridge: 8.4,
@@ -32,6 +35,7 @@ export default {
     // East side. The two broad plots above the lane into Brookwood.
     {
       type: 'paleSemi',
+      crossing: 5.28,
       edge: 2,
       eaves: 5.7,
       ridge: 7.6,
@@ -44,6 +48,7 @@ export default {
     },
     {
       type: 'baySemi',
+      crossing: 5.28,
       edge: 2,
       eaves: 5.9,
       ridge: 7.8,
@@ -58,6 +63,7 @@ export default {
     // South of the lane the houses narrow to a little under six metres.
     {
       type: 'tallBaySemi',
+      crossing: 5.28,
       edge: 2,
       eaves: 6,
       ridge: 7.9,
@@ -71,6 +77,7 @@ export default {
     },
     {
       type: 'baySemi',
+      crossing: 5.28,
       edge: 2,
       eaves: 6.1,
       ridge: 8,
@@ -85,6 +92,7 @@ export default {
     },
     {
       type: 'paleSemi',
+      crossing: 5.28,
       edge: 2,
       eaves: 6.25,
       ridge: 8.15,
@@ -107,6 +115,7 @@ export default {
     // The last two pairs turn at the kink opposite the parade.
     {
       type: 'tallBaySemi',
+      crossing: 5.28,
       edge: 2,
       eaves: 6.2,
       ridge: 8.15,
@@ -133,6 +142,7 @@ export default {
       wall: 'brick:#a5765b',
       garden: 'beds',
       drive: 'none',
+      crossing: 2.05,
       homes: [
         ['w136276436', 'C', { paint: '#584a40', rear: [2.6, 3.3, 'lean'] }],
         [
@@ -152,6 +162,7 @@ export default {
     },
     {
       type: 'detached',
+      crossing: 5.28,
       edge: 0,
       eaves: 5.6,
       ridge: 7.5,
@@ -169,6 +180,7 @@ export default {
     },
     {
       type: 'bungalow',
+      crossing: 5.28,
       edge: 0,
       depth: 9.2,
       eaves: 3.6,
@@ -182,6 +194,7 @@ export default {
     },
     {
       type: 'baySemi',
+      crossing: 5.28,
       edge: 0,
       depth: 9.1,
       eaves: 5.7,
@@ -228,6 +241,14 @@ export default {
       'courtFlats',
       {
         front: 2,
+        // Meet the square end of the paved drive w122106965 at its own
+        // angle, about 1.75 m beyond the standard doorstep path.
+        paths: [
+          [
+            [8.27, -0.35],
+            [8.2, -5.151],
+          ],
+        ],
         floors: 2,
         eaves: 6.2,
         ridge: 8.2,
@@ -245,14 +266,14 @@ export default {
       {
         front: 2,
         // Meet the square end of the shared Brookwood House drive on
-        // its axis so neither corner of the path projects onto the asphalt.
+        // its axis, with a small overlap under the last flag.
         mitrePaths: true,
         paths: [
           [
             [9.83, -0.02],
             [9.83, -2.4],
             [15.31, -7.04],
-            [15.28, -9.07],
+            [15.28, -9.11],
           ],
         ],
         floors: 2,

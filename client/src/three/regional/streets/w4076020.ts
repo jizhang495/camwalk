@@ -155,7 +155,7 @@ export default {
           [
             [21.48, 2.09],
             [21.57, 0.69],
-            [22.2, 0.46],
+            [22.25, 0.44],
           ],
         ],
         floors: 2,
@@ -195,6 +195,9 @@ export default {
           'w1466090066',
           'RLLR',
           {
+            // The eastern terrace stands 3.34 m back from the western
+            // pair. Carry all four gates to the walk in histonApproaches.
+            crossing: 0.89,
             each: {
               0: { paint: '#47544d' },
               1: { paint: '#763e32', garden: 'fence' },

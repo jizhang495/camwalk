@@ -16,7 +16,8 @@ import type { StreetStudy } from '../streetStudies'
 
 export default {
   homes: [
-    // The white pair faces the junction as one, including the southern half.
+    // The angled white pair has one gate on the Histon footway and one
+    // on Akeman Street. The latter ends on a splay in histonApproaches.
     {
       type: 'tallBaySemi',
       edge: 3,
@@ -32,7 +33,7 @@ export default {
       drive: 'none',
       plot: 5.4,
       homes: [
-        ['w430114046', 'L', { paint: '#37444a' }],
+        ['w430114046', 'L', { crossing: 2.65, paint: '#37444a' }],
         ['w136305137', 'R', { road: 'w4076006', loft: ['light'], paint: '#64483d', plot: 4.15 }],
       ],
     },
@@ -40,6 +41,7 @@ export default {
     // separates the first pair from the angle at Darwin Drive.
     {
       type: 'councilRow',
+      crossing: 4.36,
       road: 'w4076006',
       edge: 3,
       eaves: 6.1,
@@ -55,6 +57,7 @@ export default {
     },
     {
       type: 'lowBungalow',
+      crossing: 4.35,
       road: 'w4076006',
       edge: 3,
       eaves: 2.85,
@@ -72,6 +75,7 @@ export default {
     // South side. Keep the rear projections under separate, lower roofs.
     {
       type: 'paleSemi',
+      crossing: 4.33,
       road: 'w4076006',
       edge: 3,
       eaves: 5.4,
@@ -87,6 +91,7 @@ export default {
     },
     {
       type: 'councilPlain',
+      crossing: 4.33,
       road: 'w4076006',
       edge: 3,
       eaves: 5.15,
@@ -103,6 +108,7 @@ export default {
     },
     {
       type: 'councilPlain',
+      crossing: 4.33,
       road: 'w4076006',
       edge: 3,
       eaves: 5.5,
@@ -160,6 +166,7 @@ export default {
     },
     {
       type: 'gaultBay',
+      crossing: 5.28,
       edge: 0,
       eaves: 6.1,
       ridge: 8.6,
@@ -176,6 +183,7 @@ export default {
     },
     {
       type: 'flatFront',
+      crossing: 5.28,
       edge: 1,
       eaves: 6.1,
       ridge: 8.5,
@@ -192,8 +200,11 @@ export default {
     },
     // East side below Rackham. One isolated 9.5 m flat sample on
     // w1211137564 is an outlier. Follow the adjoining continuous fronts.
+    // The first and last doors already reach w665264595. Extend just the
+    // intermediate paths across the narrow strip outside the gardens.
     {
       type: 'hoodedRow',
+      crossing: 5.28,
       edge: 2,
       eaves: 5.9,
       ridge: 8,
@@ -204,7 +215,7 @@ export default {
       garden: 'wall',
       drive: 'none',
       homes: [
-        ['w1211137563', 'L', { garden: 'hedge', paint: '#702f27' }],
+        ['w1211137563', 'L', { crossing: 5.63, garden: 'hedge', paint: '#702f27' }],
         ['w1211137564', 'R', { garden: 'picket', paint: '#42454a', upper: 'dash:#c9b394' }],
         ['w1211137565', 'L', { garden: 'wall', paint: '#31564b' }],
         ['w136308295', 'R', { garden: 'beds', paint: '#dad7cc', porch: 'hood' }],
@@ -212,6 +223,7 @@ export default {
     },
     {
       type: 'councilRow',
+      crossing: 5.28,
       edge: 2,
       eaves: 6.15,
       ridge: 8,
@@ -227,13 +239,14 @@ export default {
         ['w1211137560', 'L', { garden: 'hedge', paint: '#486358' }],
         ['w1211137561', 'R', { garden: 'open', drive: 'front', paving: 'concrete' }],
         ['w1211137562', 'L', { garden: 'picket', paint: '#6c3432' }],
-        ['w136312585', 'R', { garden: 'beds', paint: '#4b4846' }],
+        ['w136312585', 'R', { crossing: 5.63, garden: 'beds', paint: '#4b4846' }],
       ],
     },
     // West side. Across the entry are two continuous rows with short
     // boundaries fronting the mapped path, west of the new crossing.
     {
       type: 'gaultBay',
+      crossing: 6.21,
       edge: 0,
       eaves: 6,
       ridge: 7.95,
@@ -247,11 +260,12 @@ export default {
       homes: [
         ['w1211137542', 'L', { paint: '#922e25', wall: 'brick:#9c5b45' }],
         ['w1211137543', 'R', { wall: 'render:#e5decb', paint: '#393c40' }],
-        ['w136199273', 'L', { wall: 'render:#e7dfcb', garden: 'hedge', paint: '#475a4e' }],
+        ['w136199273', 'L', { crossing: 6.27, wall: 'render:#e7dfcb', garden: 'hedge', paint: '#475a4e' }],
       ],
     },
     {
       type: 'councilPlain',
+      crossing: 6.21,
       edge: 0,
       eaves: 5.85,
       ridge: 7.8,
@@ -282,6 +296,8 @@ export default {
       eaves: 5.4,
       ridge: 6.8,
       depth: 7.3,
+      // The paved front ends directly at the back of the western walk.
+      footway: 6.25,
       garden: 'paved',
       wall: 'painted:#dfd8c9',
       paint: '#47555b',

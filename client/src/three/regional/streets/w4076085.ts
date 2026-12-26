@@ -14,7 +14,11 @@ import type { StreetStudy } from '../streetStudies'
 // mapped separately. Leave their bends and the joining path open.
 const red = 'brick:#995d49'
 const tile = 'plain:#644a3e'
+// Carry the paving over the narrow grass seam to w136841242 and
+// w1204501395. The first two drives at the bend need a longer apron.
+const crossing = 4.98
 const bays = {
+  crossing,
   wall: red,
   stackWall: red,
   quoins: false,
@@ -61,13 +65,14 @@ export default {
       ridge: 8.4,
       homes: [
         ['w161887791', 'L', { garden: 'wall', paint: '#384b52', loft: ['box'] }],
-        ['w886042278', 'R', { paint: '#592d2a', paving: 'gravel' }],
-        ['w161887775', 'L', { paint: '#304740', garden: 'beds', paving: 'concrete' }],
+        ['w886042278', 'R', { crossing: 4.82, paint: '#592d2a', paving: 'gravel' }],
+        ['w161887775', 'L', { crossing: 4.82, paint: '#304740', garden: 'beds', paving: 'concrete' }],
         ['w886042279', 'R', { paint: '#394250', porch: 'glazed', garden: 'wall' }],
       ],
     },
     {
       type: 'timberedSemi',
+      crossing,
       edge: 3,
       depth: 8.8,
       eaves: 6.1,
@@ -110,6 +115,7 @@ export default {
     },
     {
       type: 'detached',
+      crossing,
       edge: 3,
       depth: 9.8,
       eaves: 6.15,
@@ -156,6 +162,7 @@ export default {
     },
     {
       type: 'tiledSemi',
+      crossing,
       edge: 1,
       depth: 9.95,
       eaves: 5.85,

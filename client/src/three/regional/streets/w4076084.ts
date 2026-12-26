@@ -81,7 +81,7 @@ export default {
               3: { paint: '#344656', coat: 'painted:#e0dccd' },
               4: { paint: '#34302e', garden: 'rail', paving: 'flags' },
               5: { paint: '#6f3833', loft: ['light'] },
-              6: { paint: '#2c4638', garden: 'beds', drive: 'front', paving: 'gravel' },
+              6: { crossing: 6.07, paint: '#2c4638', garden: 'beds', drive: 'front', paving: 'gravel' },
               7: { paint: '#476473', garden: 'privet' },
             },
           },
@@ -140,6 +140,7 @@ export default {
           {
             each: {
               0: {
+                crossing: 5.68,
                 paint: '#2d4039',
                 garden: 'privet',
                 walls: {
@@ -252,7 +253,7 @@ export default {
       wall: pale,
       rear: [2.5, 3.25, 'lean'],
       porch: 'gable',
-      homes: [['w161828240', 'R', { paint: '#375055' }]],
+      homes: [['w161828240', 'R', { crossing: 4.14, paint: '#375055' }]],
     },
   ],
 } satisfies StreetStudy

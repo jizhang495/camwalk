@@ -65,6 +65,9 @@ const south = {
   ...house,
   upper: lime,
   footway: 8.65,
+  // Cross the strip from the gardens to w141699667. It tapers as
+  // the separate walk swings closer to the plots towards town.
+  crossing: 7.4,
   drive: 'side',
   piers: 'cap',
 } as const
@@ -86,6 +89,9 @@ export default {
     {
       ...angles,
       road: 'w31476850',
+      // The walk w1292714671 runs parallel to these gates. Beyond
+      // the cut its offset changes twice before the next junction.
+      crossing: 9.72,
       homes: [
         [
           'w161651465',
@@ -184,6 +190,7 @@ export default {
           'w161651221',
           'C',
           {
+            crossing: 9.72,
             edge: 5,
             eaves: 6,
             ridge: 8.35,
@@ -203,6 +210,7 @@ export default {
           'w161651148',
           'C',
           {
+            crossing: 9.91,
             edge: 3,
             eaves: 5.4,
             ridge: 6.5,
@@ -251,6 +259,7 @@ export default {
           'w161650949',
           'R',
           {
+            crossing: 9.17,
             edge: [5, 1],
             eaves: 6,
             ridge: 8.5,
@@ -330,6 +339,7 @@ export default {
           'w161654744',
           'C',
           {
+            crossing: 7.68,
             eaves: 6.3,
             ridge: 8,
             stack: 'both',
@@ -350,6 +360,7 @@ export default {
           'w161654846',
           'C',
           {
+            crossing: 8.02,
             eaves: 6.05,
             ridge: 8.45,
             porch: 'recess',
@@ -370,6 +381,7 @@ export default {
           'w161654941',
           'C',
           {
+            crossing: 8.38,
             eaves: 6.2,
             ridge: 8.7,
             drive: 'front',

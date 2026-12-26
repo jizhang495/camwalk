@@ -29,8 +29,10 @@ export default {
   homes: [
     // Both rows face the close. At the northern end the path cuts
     // diagonally across to the wider footway along Warwick Road.
+    // The end path crosses the wider verge at the fork of w1443089432.
     {
       type: 'steppedRow',
+      crossing: 4.02,
       edge: 2,
       road: 'w4076107',
       depth: 8.3,
@@ -48,7 +50,7 @@ export default {
         ['w162923911', 'L', { paint: '#743c2f', garden: 'beds' }],
         ['w430114050', 'R', { paint: '#474745' }],
         ['w430114082', 'L', { paint: '#34534e', panels: 'board:#6b554a' }],
-        ['w430114104', 'R', { paint: '#374550', garden: 'beds' }],
+        ['w430114104', 'R', { crossing: 3.69, paint: '#374550', garden: 'beds' }],
       ],
     },
     {

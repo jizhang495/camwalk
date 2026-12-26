@@ -24,6 +24,7 @@ export default {
   homes: [
     // Fronts on Tavistock Road, even at both corner plots. The four
     // detached houses west of the turn have their short gables to the road.
+    // Keep the hedges back and take the drives on to the curved pavement.
     {
       type: 'lowSemi',
       road: 'w4076114',
@@ -39,15 +40,26 @@ export default {
       garden: 'open',
       paving: 'block',
       homes: [
-        ['w162923896', 'L', { depth: 9.85, paint: '#2f4545', garden: 'beds' }],
-        ['w162923912', 'L', { paint: '#5f3a34', porch: 'glazed' }],
+        ['w162923896', 'L', { crossing: 4.08, depth: 9.85, paint: '#2f4545', garden: 'beds' }],
+        ['w162923912', 'L', { crossing: 4.46, paint: '#5f3a34', porch: 'glazed' }],
         [
           'w162923916',
           'L',
-          { depth: 9.05, paint: '#403832', panels: 'board:#725343', plot: 5.2, garden: 'hedge' },
+          {
+            crossing: 1.18,
+            depth: 9.05,
+            paint: '#403832',
+            panels: 'board:#725343',
+            plot: 5.2,
+            garden: 'hedge',
+          },
         ],
         ['w162923947', 'L', { paint: '#324655', paving: 'concrete', garden: 'beds' }],
-        ['w162923951', 'R', { depth: 9.2, paint: '#464c48', wall: buff, garden: 'open', plot: 5.1 }],
+        [
+          'w162923951',
+          'R',
+          { crossing: 4, depth: 9.2, paint: '#464c48', wall: buff, garden: 'open', plot: 5.1 },
+        ],
       ],
     },
     // West side. Similar frontages to the rear neighbours on Stratfield

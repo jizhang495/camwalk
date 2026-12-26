@@ -20,7 +20,8 @@ export default {
     // The last four pairs on Tavistock. The eave fit on one of the
     // southern pair gives the ridge axis, despite an unusually low gutter.
     // The playable boundary runs along the kerb. Keep the short front
-    // gardens well back from this only continuous footway.
+    // gardens well back from this only continuous footway. Fit each
+    // apron to the curve without moving its beds or plot boundary.
     {
       type: 'lowSemi',
       road: 'w4076114',
@@ -36,17 +37,29 @@ export default {
       garden: 'beds',
       flatBacks: true,
       homes: [
-        ['w162797844', 'L', { depth: 8.3, paint: '#464039', plot: 7.15, garden: 'open' }],
-        ['w190440693', 'L', { paint: '#425652', plot: 7.75 }],
-        ['w162797845', 'R', { paint: '#2f4048', paving: 'block', plot: 7.25, garden: 'open' }],
-        ['w190440673', 'R', { depth: 8, paint: '#72514a', plot: 8.25, garden: 'open' }],
-        ['w162797858', 'R', { depth: 8, paint: '#464945', plot: 7.85, garden: 'open' }],
+        ['w162797844', 'L', { crossing: 3.92, depth: 8.3, paint: '#464039', plot: 7.15, garden: 'open' }],
+        ['w190440693', 'L', { crossing: 2.39, paint: '#425652', plot: 7.75 }],
+        ['w162797845', 'R', { crossing: 2.58, paint: '#2f4048', paving: 'block', plot: 7.25, garden: 'open' }],
+        ['w190440673', 'R', { crossing: 3.24, depth: 8, paint: '#72514a', plot: 8.25, garden: 'open' }],
+        ['w162797858', 'R', { crossing: 3.3, depth: 8, paint: '#464945', plot: 7.85, garden: 'open' }],
         [
           'w190440679',
           'L',
-          { depth: 8.75, paint: '#2e4945', wall: russet, paving: 'block', plot: 8.5, garden: 'open' },
+          {
+            crossing: 2.73,
+            depth: 8.75,
+            paint: '#2e4945',
+            wall: russet,
+            paving: 'block',
+            plot: 8.5,
+            garden: 'open',
+          },
         ],
-        ['w162797866', 'R', { depth: 8.75, paint: '#353843', wall: russet, plot: 8.9, garden: 'beds' }],
+        [
+          'w162797866',
+          'R',
+          { crossing: 4.53, depth: 8.75, paint: '#353843', wall: russet, plot: 8.9, garden: 'beds' },
+        ],
       ],
     },
     // Five separated, narrow gables looking across the close. The last
@@ -73,7 +86,7 @@ export default {
       ],
     },
     // Long western row fronting the grass. Keep the entrance paths
-    // short at the turning head instead of paving across the green.
+    // short, meeting the shared path in clivedenApproaches.
     {
       type: 'steppedRow',
       edge: 0,
@@ -85,6 +98,7 @@ export default {
       porch: 'hood',
       panels: 'board:#dfd8c8',
       plot: 5.8,
+      crossing: 4.53,
       drive: 'none',
       garden: 'beds',
       paving: 'flags',
@@ -112,6 +126,7 @@ export default {
       drive: 'none',
       garden: 'open',
       plot: 5.9,
+      crossing: 4.53,
       paving: 'flags',
       flatBacks: true,
       homes: [

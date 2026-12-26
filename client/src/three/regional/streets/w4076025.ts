@@ -9,10 +9,13 @@ import type { StreetStudy } from '../streetStudies'
 // https://democracy.cambridge.gov.uk/documents/s18073/121576FUL%20-%20Report.pdf#page=21
 export default {
   homes: [
+    // Both runs keep the hedge line back from the surfaced edge (4.7 m
+    // from the centre of the close). The westernmost drive is on a bend.
     // The short run by the college's eastern end. Trace both sides of the
     // step on 314 and 557 so that the house door stays in the recess.
     {
       type: 'councilPlain',
+      crossing: 4.63,
       edge: 3,
       depth: 8.4,
       eaves: 5.9,
@@ -30,7 +33,7 @@ export default {
         [0.71, 1.46, 2],
       ],
       homes: [
-        ['w1211137553', 'L', { paint: '#4d5044', garden: 'hedge', drive: 'front' }],
+        ['w1211137553', 'L', { crossing: 4.4, paint: '#4d5044', garden: 'hedge', drive: 'front' }],
         ['w1211137554', 'R', { edge: 5, wall: 'painted:#e3ddce', paint: '#7b3e33' }],
         [
           'w169224314',
@@ -45,6 +48,7 @@ export default {
     // At the bend the pitches steepen and the eaves drop.
     {
       type: 'councilPlain',
+      crossing: 4.63,
       edge: 3,
       depth: 8.75,
       eaves: 5.05,
@@ -73,6 +77,7 @@ export default {
     // carriageway even where a nearer way runs down their side walls.
     {
       type: 'councilPlain',
+      // Here the gates meet the separate walk. The corner by w4076023 already joins it.
       road: 'w4076024',
       edge: 3,
       eaves: 5.8,
@@ -86,15 +91,16 @@ export default {
       garden: 'hedge',
       homes: [
         ['w169224345', 'L', { depth: 10.55, paint: '#375046' }],
-        ['w175257281', 'R', { depth: 10.55, paint: '#76352c', garden: 'fence' }],
-        ['w169224311', 'L', { depth: 8.45, paint: '#4c4840', garden: 'picket' }],
-        ['w175257290', 'R', { edge: 5, depth: 8.45, wall: 'render:#e6e0d4', paint: '#3b4956' }],
-        ['w169224325', 'L', { edge: 5, paint: '#6d4936' }],
+        ['w175257281', 'R', { crossing: 0.77, depth: 10.55, paint: '#76352c', garden: 'fence' }],
+        ['w169224311', 'L', { crossing: 0.77, depth: 8.45, paint: '#4c4840', garden: 'picket' }],
+        ['w175257290', 'R', { crossing: 0.77, edge: 5, depth: 8.45, wall: 'render:#e6e0d4', paint: '#3b4956' }],
+        ['w169224325', 'L', { crossing: 0.77, edge: 5, paint: '#6d4936' }],
       ],
     },
     // South side. Keep one full roof across each long pair.
     {
       type: 'councilPlain',
+      crossing: 4.63,
       edge: 1,
       eaves: 6,
       ridge: 7.85,
@@ -118,6 +124,7 @@ export default {
     },
     {
       type: 'councilPlain',
+      crossing: 4.63,
       edge: 3,
       depth: 8.8,
       eaves: 5.85,
