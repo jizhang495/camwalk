@@ -4,7 +4,7 @@ import type { BuildingDetail } from './types'
 const model: BuildingDetail = {
   id: 'w158062630',
   name: '1a Brunswick Terrace',
-  view: [887, -473.5, 878.2, -476, 2.4],
+  view: [886.2, -484.7, 878.4, -478.4, 3],
   mass: (k, site) => oneA(k, site),
 }
 export default model

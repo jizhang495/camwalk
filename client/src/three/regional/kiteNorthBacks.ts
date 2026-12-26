@@ -219,7 +219,7 @@ export const causewayBacks: Ground = {
       short: 0.12,
       seed: 1,
       skip: [0, 6],
-      sheds: [4],
+      sheds: [4, 5],
     }),
     backs({
       at: tall,
@@ -303,8 +303,8 @@ export const brunswickGardens: Ground = {
         [848.8, -515.4, 0.6, '#b5788c'],
       ],
       cars: [
-        { at: [855.8, -511.4], yaw: 1.72, paint: 4, scale: 1 },
-        { at: [849.8, -510.4], yaw: 1.72, paint: 1, scale: 0.96 },
+        { at: [848.8, -504.4], yaw: 1.7, paint: 4, scale: 1 },
+        { at: [855.2, -505.3], yaw: 1.7, paint: 1, scale: 0.96 },
       ],
       bins: [
         [862.1, -505, -1.42, '#2b2d2f'],
