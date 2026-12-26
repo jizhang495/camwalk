@@ -23,7 +23,7 @@ const black = 'metal:#24272a',
   white = '#e4e4dd',
   tarmac = 'asphalt:#a5a29d'
 
-function lantern(k: Kit, x: number, z: number) {
+export function lantern(k: Kit, x: number, z: number) {
   rigid(k, k.ground(x, z), () =>
     k.at(x, 0, z, 0.6, () => {
       k.cyl(0, 0.45, 0, 0.062, 0.068, 1.1, black, 10)
@@ -52,7 +52,7 @@ const cupboards: [id: string, at: number[][]][] = [
   ['w173042209', [[1.3]]],
   ['w173042219', [[1.3]]],
 ]
-function meters(k: Kit, id: string, at: number[][]) {
+export function meters(k: Kit, id: string, at: number[][]) {
   homePlans.get(id)?.forEach(({ frame, datum }, i) =>
     rigid(k, datum, () =>
       k.at(frame.x, 0, frame.z, Math.atan2(-frame.dz, frame.dx), () => {

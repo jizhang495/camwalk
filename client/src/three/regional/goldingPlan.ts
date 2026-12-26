@@ -32,6 +32,9 @@ export type StairFlats = {
 // The Environment Agency survey flown on 11 December 2019 has one ridge over the
 // five blocks on the south-east side of the road, at 18.3 to 18.4 m above the sea.
 const east = 6.02
+// The same way for two rows in Ashbury Close: 18.36 and 18.27 m.
+const close = 6.03,
+  lawn = 5.94
 export const stairFlats: Record<string, StairFlats> = {
   // 13–19 and 21–27 Golding Road
   w172659374: { edge: 2, link: [7.7, 10.9], ridge: ['u', 'u'], bay: 1, datum: east },
@@ -44,6 +47,16 @@ export const stairFlats: Record<string, StairFlats> = {
   w172660657: { edge: 5, link: [7.05, 10.05], ridge: ['u', 'v'], bay: -1, recess: 0.8 },
   w173038157: { edge: 3, link: [7.25, 10.45], ridge: ['v', 'u'], bay: -1 },
   w173038162: { edge: 4, link: [7.1, 9.75], ridge: ['u', 'v'], bay: 1, recess: 1 },
+  // Ashbury Close: 9–12, 13–16, 17–20 and 21–24 under one ridge, then 35–38, 39–42 and 43–46
+  // under another, and 49–52.
+  w173033832: { edge: 1, link: [0, 3.1], ridge: ['v', 'u'], bay: -1, datum: close },
+  w173033831: { edge: 2, link: [7.1, 10.3], ridge: ['u', 'u'], bay: 1, recess: 0.9, datum: close },
+  w173033833: { edge: 2, link: [7.6, 10.8], ridge: ['u', 'u'], bay: 1, recess: 1, datum: close },
+  w173034791: { edge: 3, link: [7.5, 10.6], ridge: ['u', 'v'], bay: 1, datum: close },
+  w173034796: { edge: 0, link: [0, 3.1], ridge: ['v', 'u'], bay: -1, datum: lawn },
+  w173034795: { edge: 2, link: [5.7, 8.9], ridge: ['u', 'u'], bay: 1, recess: 0.8, datum: lawn },
+  w172659384: { edge: 3, link: [8.1, 11.2], ridge: ['u', 'v'], bay: 1, datum: lawn },
+  w172659397: { edge: 0, link: [7.4, 10.6], ridge: ['u', 'v'], bay: 1, recess: 1, datum: 6.45 },
 }
 
 /** Heights over the datum: eaves, ridge, passage ceiling, upper floor, underside and top of the box. */

@@ -77,7 +77,8 @@ test('Both bars of every block close under level roofs', () => {
 // The survey has one ridge over the five blocks on the south-east side. The others step down
 // from their neighbours by up to half a metre.
 test('The five joined blocks share one roof level', () => {
-  const levels = blocks.filter((b) => stairFlats[b.id].datum).map((b) => planStairFlats(b).level)
+  const east = stairFlats.w172659374.datum
+  const levels = blocks.filter((b) => stairFlats[b.id].datum === east).map((b) => planStairFlats(b).level)
   assert.equal(levels.length, 5)
   assert.equal(new Set(levels).size, 1)
 })
