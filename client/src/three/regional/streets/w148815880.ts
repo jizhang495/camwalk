@@ -13,8 +13,8 @@ import type { StreetStudy } from '../streetStudies'
 // Rooflines, ridges and the rooms behind follow the Environment Agency 1 m height survey.
 // Most colours of the doors, the divisions between the gardens and all rear walls are
 // estimates. The house numbers run up from the west end.
-const brown = 'gault:#94845f',
-  red = 'brick:#a5513a',
+const brown = 'gault:#8d8268',
+  red = 'brick:#b4705a',
   stone = '#d9cba6'
 
 const terrace = {
@@ -22,17 +22,17 @@ const terrace = {
   wall: brown,
   sides: 'gault:#b3a27c',
   band: red,
-  bandAt: [2.86, 3.82],
-  bandHigh: [0.24, 0.08],
+  bandAt: [2.5, 3.5, 5.1],
+  bandHigh: [0.27, 0.08, 0.2],
   dentil: red,
   cogged: 'eaves',
   arch: 'gauged',
-  lintel: brown,
+  lintel: red,
   sill: stone,
   gutter: '#25272a',
   frame: '#eceae2',
   glazing: 'sash',
-  panes: [2, 4],
+  panes: [1, 1],
   heads: [2.5, 5.1],
   tall: [1.75, 1.5],
   lower: [[0.66, 1.62, 2]],
@@ -61,7 +61,7 @@ export default {
       levels: [14.8, 17.45],
       homes: [
         ['w146351834', 'R', { edge: 3, depth: 9.2, paint: '#33506b', garden: 'hedge', outrigger: { two: 3.9, side: 'right', wide: 2.3, eaves: 4.9, ridge: 6.8 } }],
-        ['w146351830', 'L', { edge: 1, depth: 8.6, paint: '#24272b', outrigger: { two: 4.5, side: 'left', wide: 3.8, eaves: 4.9, ridge: 6.8 } }],
+        ['w146351830', 'L', { edge: 1, depth: 8.6, paint: '#24272b', panes: [3, 2], outrigger: { two: 4.5, side: 'left', wide: 3.8, eaves: 4.9, ridge: 6.8 } }],
         ['w146351824', 'R', { edge: 3, depth: 8.5, paint: '#2d4a39', outrigger: { two: 4.4, side: 'right', wide: 3.1, roof: 'flat', eaves: 7.9 } }],
         ['w146351832', 'L', { edge: 1, depth: 8.25, paint: '#55606a', garden: 'hedge', outrigger: { two: 4.4, side: 'left', wide: 4.0, roof: 'flat', eaves: 7.9 } }],
       ],

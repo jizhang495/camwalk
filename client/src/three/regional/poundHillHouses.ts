@@ -291,7 +291,7 @@ export function numberFour(k: Kit, site: Feature) {
 
     roofs(k, all, redTile, brown, tiled)
     const top: P2 = [(eaves - 0.35 - eaves + 0.62 * 7) / (0.75 + 0.62), 0]
-    ridges(k, all, [[[top[0], 0.08], [top[0], -6.7]], [[top[0] + 0.6, -2.4], [p[8][0] + 0.4, -2.5]], [[3.35, -6.7], [3.35, -11.2]]], 'matte:#7d4f3f')
+    ridges(k, all, [[[top[0], 0.08], [top[0], -6.7]], [[top[0] + 0.6, -2.4], [p[8][0] + 0.4, -2.5]], [[3.35, -6.85], [3.35, -11.2]]], 'matte:#7d4f3f')
     // Two roof lights over the garage
     for (const z of [-8.2, -9.9]) {
       const x = 1.6,
