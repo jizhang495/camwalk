@@ -25,7 +25,11 @@ test('walkers meet the drawn walls of the Varsity Hotel, and the alley stays ope
   const [x, z] = low.points.reduce((m, p) => [m[0] + p[0] / 4, m[1] + p[1] / 4], [0, 0])
   assert.ok(!streetClear(x, z, 0.33), 'the low range in the yard is solid')
   // Middle of the alley between the warehouse and Beaufort Place.
-  for (const [a, b] of [[28.9, -726.3], [23.6, -726.2]]) assert.ok(streetClear(a, b, 0.33), a + ' ' + b)
+  for (const [a, b] of [
+    [28.9, -726.3],
+    [23.6, -726.2],
+  ])
+    assert.ok(streetClear(a, b, 0.33), a + ' ' + b)
 })
 
 test('the Varsity Hotel and the Quayside range are finite, closed above and within budget', () => {

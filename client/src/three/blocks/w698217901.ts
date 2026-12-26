@@ -32,8 +32,8 @@ import type { BuildingDetail } from './types'
 // The sides towards Maltings Yard, Ship Lane and the flats have no photograph apart from a glimpse
 // of arched windows and a dormer in https://www.geograph.org.uk/photo/4620860, so they are estimates.
 const id = 'w698217901'
-const sand = 'portland:#efd394',
-  bed = 'portland:#d8ba7e',
+const sand = 'portland:#edd6a3',
+  bed = 'portland:#d3b987',
   darkTile = 'slate:#a48b78'
 // The east side of the plaza stands on a foundation 0.12 m lower. The eaves and the top are one line.
 const eaves = 10.88,
@@ -88,13 +88,17 @@ function plaza(k: Kit, w: number, base: number) {
   // Glass above a deep louvred panel, with no plants in the big window.
   troughWindow(k, { ...arch, sill: arch.sill + 0.75, h: arch.h - 0.75 }, 3, false)
   k.box(arch.x, arch.sill + 0.38, -0.12, arch.w - 0.06, 0.74, 0.03, 'enamel:#22282c')
-  for (let i = 0; i < 7; i++) k.box(arch.x, arch.sill + 0.08 + i * 0.1, -0.09, arch.w - 0.08, 0.02, 0.09, steel, 0.6)
+  for (let i = 0; i < 7; i++)
+    k.box(arch.x, arch.sill + 0.08 + i * 0.1, -0.09, arch.w - 0.08, 0.02, 0.09, steel, 0.6)
   troughWindow(k, square, 2)
   // Bed joints stop at the openings.
   ashlar(k, 0, stone, [3.55, 7.12, 10.3])
-  for (const y of [5.4, 8.75]) {
-    ashlar(k, 0, 1.14, [y])
-    ashlar(k, 4.76, stone, [y])
+  for (const [y, l, r] of [
+    [5.4, 1.19, 4.71],
+    [8.75, 1.81, 4.09],
+  ]) {
+    ashlar(k, 0, l, [y])
+    ashlar(k, r, stone, [y])
   }
   // The wall runs up past the brick eaves as a parapet.
   k.box(stone / 2, 11.12, -0.17, stone, 1.44, 0.34, sand)
@@ -110,7 +114,9 @@ function plaza(k: Kit, w: number, base: number) {
   pierced(k, rect(stone, base, w, low), shops, red, 0.34)
   glassFront(k, { l: 6.7, r: 12.8, top: 3.15, foot: -0.3, bays: 6, door: 3, awning: 'matte:#2f4a40' })
   glassFront(k, { l: 13.55, r: 17.25, top: 3.15, foot: -0.2, bays: 4, door: 2 })
-  const holes = xs.flatMap((x, i) => sills.map((sill, j) => ({ x, sill, w: 1.25, h, bare: i === 5 || (i === 4 && !j) })))
+  const holes = xs.flatMap((x, i) =>
+    sills.map((sill, j) => ({ x, sill, w: 1.25, h, bare: i === 5 || (i === 4 && !j) }))
+  )
   pierced(k, rect(stone, low, w, eaves), holes, red)
   for (const o of holes) troughWindow(k, o, 2, !o.bare)
   for (const x of [stone + 0.13, 12.22, w - 0.14]) downpipe(k, x, base, eaves - 0.1, lead, 0.1)
@@ -150,9 +156,11 @@ function river(k: Kit, w: number, base: number) {
   for (const o of lower) troughWindow(k, o, 2, false)
   // Ground floor: small panes beside the walk, and a boarded door under the canopy.
   k.box(hall.x, hall.sill + hall.h / 2, -0.13, hall.w, hall.h, 0.02, steel)
-  for (const s of [-1, 0, 1]) leaf(k, hall.x + s * 0.64, hall.sill + hall.h / 2, -0.1, 0.62, hall.h - 0.08, 1, 4)
+  for (const s of [-1, 0, 1])
+    leaf(k, hall.x + s * 0.64, hall.sill + hall.h / 2, -0.1, 0.62, hall.h - 0.08, 1, 4)
   k.box(door.x, door.sill + 1.3, -0.12, door.w, door.h, 0.04, 'matte:#4d3b2c')
-  for (let i = 1; i < 14; i++) k.box(door.x + (i / 14 - 0.5) * door.w, door.sill + 1.3, -0.095, 0.02, 2.5, 0.02, '#3a2c20')
+  for (let i = 1; i < 14; i++)
+    k.box(door.x + (i / 14 - 0.5) * door.w, door.sill + 1.3, -0.095, 0.02, 2.5, 0.02, '#3a2c20')
   ashlar(k, 0, w, [3.35, 7.05, 10.3])
   // Lead copings down both gables.
   const line: Vec2[] = [
@@ -165,7 +173,18 @@ function river(k: Kit, w: number, base: number) {
   for (let i = 0; i < 4; i++) {
     const [a, b] = [line[i + 1], line[i]],
       run = Math.hypot(b[0] - a[0], b[1] - a[1])
-    k.box((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 0.05, -0.1, run + 0.08, 0.09, 0.44, 'metal:#c3c8ca', 0, 0, Math.atan2(b[1] - a[1], b[0] - a[0]))
+    k.box(
+      (a[0] + b[0]) / 2,
+      (a[1] + b[1]) / 2 + 0.05,
+      -0.1,
+      run + 0.08,
+      0.09,
+      0.44,
+      'metal:#c3c8ca',
+      0,
+      0,
+      Math.atan2(b[1] - a[1], b[0] - a[0])
+    )
   }
   k.at(8.6, 0, 1.55, 0, () => {
     const e = 1.95,
@@ -184,7 +203,8 @@ function river(k: Kit, w: number, base: number) {
       k.rod(...c[i], ...apex, 0.035, lead, 6)
     }
     k.box(0, y - 0.09, 0, 2 * e, 0.16, 2 * d, 'metal:#7b858b')
-    for (const s of sides) k.rod(s * (e - 0.15), -3.4, d - 0.15, s * (e - 0.15), y - 0.1, d - 0.15, 0.06, lead, 8)
+    for (const s of sides)
+      k.rod(s * (e - 0.15), -3.4, d - 0.15, s * (e - 0.15), y - 0.1, d - 0.15, 0.06, lead, 8)
     // Raking flue from the wall to the top of the canopy.
     k.rod(-2.3, 8.9, -1.5, -0.1, y + 1.2, -0.05, 0.12, 'metal:#aeb6ba', 10)
   })
@@ -320,7 +340,11 @@ const model: BuildingDetail = {
     // Two ridges behind the gables.
     const wallEnd = meet(N, 0, axes(F.map([block, 0]), F.map([block, 1])), 0)
     const run = (a: Vec2, b: Vec2, c: Vec2, d: Vec2, y: [number, number]) =>
-      pitch(k, [a, b, c, d].map((q, i): Point => [q[0], y[i < 2 ? 0 : 1], q[1]]), darkTile)
+      pitch(
+        k,
+        [a, b, c, d].map((q, i): Point => [q[0], y[i < 2 ? 0 : 1], q[1]]),
+        darkTile
+      )
     run(edge(ridges[0]), F.map([block, ridges[0]]), F.map([block, valley]), edge(valley), [peak, sag])
     run(edge(ridges[1]), F.map([block, ridges[1]]), F.map([block, valley]), edge(valley), [peak, sag])
     run(edge(ridges[1]), F.map([block, ridges[1]]), wallEnd, p[4], [peak, northEaves])
@@ -368,7 +392,11 @@ const model: BuildingDetail = {
       darkTile
     )
     const cap = [T0, V, G.map([-0.3, deep]), G.map([-0.3, 7.4]), V2, topS, topN, T1]
-    pitch(k, cap.map((q) => spot(q, crown + 0.22)), lead)
+    pitch(
+      k,
+      cap.map((q) => spot(q, crown + 0.22)),
+      lead
+    )
     cap.forEach((q, i) => {
       const r = cap[(i + 1) % cap.length]
       along(k, q, r, (w) => k.box(w / 2, crown + 0.1, 0.02, w + 0.1, 0.26, 0.14, leadDark))

@@ -115,7 +115,8 @@ function lanefront(k: Kit, base: number) {
   for (const x of [l + 0.04, l + 1.25, l + 2.28, l + door.w - 0.04])
     k.box(x, sill + (h - 0.38) / 2, -deep + 0.03, 0.06, h - 0.38, 0.08, graphite)
   k.box(door.x, sill + 0.05, -deep + 0.03, door.w, 0.1, 0.08, graphite)
-  for (const x of [l + 2.13, l + 2.43]) k.rod(x, sill + 0.35, -deep + 0.12, x, sill + 1.95, -deep + 0.12, 0.02, steel, 7)
+  for (const x of [l + 2.13, l + 2.43])
+    k.rod(x, sill + 0.35, -deep + 0.12, x, sill + 1.95, -deep + 0.12, 0.02, steel, 7)
   k.sign(l + 0.65, sill + 1.5, -deep + 0.03, 1.1, 0.2, 'The Varsity Hotel', 'transparent', '#e6ebe8', 0, {
     border: false,
     font: 'Georgia,serif',
@@ -221,17 +222,23 @@ function tower(k: Kit, { p, at, foot }: Shape) {
     { x: 4.45, sill: brick + 0.35, w: 1.05, h: 2.05, panel: 0.95 },
     { x: 5.3, sill: fifth + 0.35, w: 3, h: 2, lights: 2 },
   ])
-  zincWall(k, back, inner, (w) => {
-    const s = north - step
-    return [
-      [0, brick],
-      [w, brick],
-      [w, sixth],
-      [s, sixth],
-      [s, upper],
-      [0, upper],
-    ]
-  }, (w) => [{ x: w - 3, sill: brick + 0.45, w: 1.2, h: 2 }])
+  zincWall(
+    k,
+    back,
+    inner,
+    (w) => {
+      const s = north - step
+      return [
+        [0, brick],
+        [w, brick],
+        [w, sixth],
+        [s, sixth],
+        [s, upper],
+        [0, upper],
+      ]
+    },
+    (w) => [{ x: w - 3, sill: brick + 0.45, w: 1.2, h: 2 }]
+  )
   zincWall(k, D, back, box(upper), (w) => [
     { x: 3.12, sill: fifth - 0.05, w: 6.1, h: 2.15, lights: 2 },
     { x: 8, sill: fifth - 0.1, w: 1, h: 2.25 },
@@ -263,13 +270,15 @@ function tower(k: Kit, { p, at, foot }: Shape) {
   const glass = fifth + 2.35
   along(k, at(0, terrace), T, (w) => {
     const wide = 2.3
-    const doors = [0, 1, 2, 3, 4].map((i): Pane => ({
-      x: 1.6 + i * ((w - 3.2) / 4),
-      sill: brick + 0.05,
-      w: wide,
-      h: 2.4,
-      lights: 2,
-    }))
+    const doors = [0, 1, 2, 3, 4].map(
+      (i): Pane => ({
+        x: 1.6 + i * ((w - 3.2) / 4),
+        sill: brick + 0.05,
+        w: wide,
+        h: 2.4,
+        lights: 2,
+      })
+    )
     pierced(k, rect(0, brick - 0.05, w, fifth), doors, zinc, 0.12)
     for (const o of doors) metalWindow(k, o, { lights: 2, z: -0.08 })
     // Winter garden above: glass between dark posts from sill to eaves.
@@ -296,7 +305,13 @@ function tower(k: Kit, { p, at, foot }: Shape) {
     'glass:#51636c'
   )
   // Its two ends, one over the zinc return towards Jesus Green.
-  zincWall(k, T, C, (w) => rect(0, brick, w, fifth), () => [])
+  zincWall(
+    k,
+    T,
+    C,
+    (w) => rect(0, brick, w, fifth),
+    () => []
+  )
   for (const [a, b, up] of [
     [T, C, true],
     [at(glazed, setBack), G, false],
@@ -322,9 +337,13 @@ function tower(k: Kit, { p, at, foot }: Shape) {
       k.box(w / 2, (l + r) / 2, 0.03, Math.hypot(w, r - l), 0.12, 0.1, graphite, 0, 0, Math.atan2(r - l, w))
     })
   // The corner of the sixth floor behind the open south end of the terrace.
-  zincWall(k, at(0, setBack), at(glazed, setBack), () => rect(0, fifth, glazed, sixth), () => [
-    { x: 1.5, sill: fifth + 0.3, w: 2.2, h: 2.1, lights: 2 },
-  ])
+  zincWall(
+    k,
+    at(0, setBack),
+    at(glazed, setBack),
+    () => rect(0, fifth, glazed, sixth),
+    () => [{ x: 1.5, sill: fifth + 0.3, w: 2.2, h: 2.1, lights: 2 }]
+  )
   top(k, [at(0, terrace), G, at(glazed, setBack), at(0, setBack)], fifth, 'flags:#b9b2a5')
   rail(k, [at(0.08, setBack), at(0.08, terrace + 0.08), at(glazed, terrace + 0.08)], fifth, 1.05)
   // Roofs, the second of them raised over the north end, with glass all round.
@@ -407,7 +426,8 @@ function pavilion(k: Kit, { p, at, foot }: Shape) {
       k.box(o.x, o.sill + o.h + 0.12, 0.004, o.w + 0.3, 0.22, 0.02, 'stock:#c4a883')
     }
     k.box(4.1, lane + 0.42, 0.01, 0.95, 0.6, 0.04, black)
-    for (let i = 0; i < 5; i++) k.box(4.1, lane + 0.2 + i * 0.11, 0.035, 0.85, 0.03, 0.04, 'enamel:#3c4043', 0.6)
+    for (let i = 0; i < 5; i++)
+      k.box(4.1, lane + 0.2 + i * 0.11, 0.035, 0.85, 0.03, 0.04, 'enamel:#3c4043', 0.6)
     k.box(w - 0.32, (base + eaves) / 2, 0.012, 0.64, eaves - base, 0.03, 'stock:#9d9384')
   })
   // Glazed front of the gym.
@@ -434,7 +454,8 @@ function pavilion(k: Kit, { p, at, foot }: Shape) {
       k.box((u + v) / 2, sill + 1.1, z - 0.02, (v - u) * 0.62, 1.05, 0.012, u === l ? '#8fb2c4' : '#c8cdc9')
       k.box((u + v) / 2, sill + 0.86, z - 0.012, (v - u) * 0.62, 0.5, 0.012, u === l ? '#b9775a' : '#93a08f')
     }
-    for (const x of [mid - 0.12, mid + 0.12]) k.rod(x, sill + 0.5, z + 0.1, x, sill + 1.6, z + 0.1, 0.018, steel, 7)
+    for (const x of [mid - 0.12, mid + 0.12])
+      k.rod(x, sill + 0.5, z + 0.1, x, sill + 1.6, z + 0.1, 0.018, steel, 7)
     // Lettering of 2016 and 2019. The third pane named a changing tenant.
     const style = { border: false, font: 'Arial,sans-serif', pixelsPerMetre: 320 }
     k.sign(mid, sill + 2.4, z + 0.055, 2.3, 0.26, 'THE GLASSWORKS', 'transparent', '#e9ebe6', 0, {
@@ -528,7 +549,8 @@ function warehouse(k: Kit, { p, at, by, foot }: Shape) {
     k.box(19.95, 3.05, 0.006, 6.9, 1.5, 0.03, newer)
     for (const { x, sill, w, h } of shops) {
       k.box(x, sill + h / 2, -0.12, w, h, 0.02, 'glass:#8fb6b8')
-      for (const e of [-0.5, 0, 0.5]) k.box(x + e * (w - 0.07), sill + h / 2, -0.08, 0.07, h, 0.09, 'enamel:#4e6a6c')
+      for (const e of [-0.5, 0, 0.5])
+        k.box(x + e * (w - 0.07), sill + h / 2, -0.08, 0.07, h, 0.09, 'enamel:#4e6a6c')
       for (const e of [0.035, h - 0.035]) k.box(x, sill + e, -0.081, w, 0.07, 0.088, 'enamel:#4e6a6c')
     }
     k.box(19.95, 0.02, 0.02, 6.9, 0.16, 0.08, black)
@@ -589,7 +611,8 @@ function warehouse(k: Kit, { p, at, by, foot }: Shape) {
     garland(k, door.x - 0.85, door.x + 0.85, floor + 0.7, floor + 2.42, blooms, 0.05)
     k.rod(5, floor + 3.3, 0.02, 5, floor + 3.3, 0.5, 0.02, black, 6)
     k.box(5, floor + 2.95, 0.5, 0.2, 0.36, 0.2, '#dfe3de')
-    for (const s of [-0.1, 0.1]) for (const t of [-0.1, 0.1]) k.box(5 + s, floor + 2.95, 0.5 + t, 0.02, 0.38, 0.02, black)
+    for (const s of [-0.1, 0.1])
+      for (const t of [-0.1, 0.1]) k.box(5 + s, floor + 2.95, 0.5 + t, 0.02, 0.38, 0.02, black)
     k.cyl(5, floor + 3.2, 0.5, 0.03, 0.17, 0.16, black, 8)
     k.box(w / 2, low, 0.12, w, 0.13, 0.16, gutter)
     downpipe(k, w - 0.3, base, low, gutter)

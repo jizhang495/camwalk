@@ -130,7 +130,13 @@ export function frenchBay(k: Kit, o: Hole, from: number, to: number, lights: num
 
 export type Pane = Hole & { lights?: number; panel?: number }
 /** Standing-seam zinc between two points of the plan, with windows. The profile may step. */
-export function zincWall(k: Kit, a: Vec2, b: Vec2, profile: (w: number) => Vec2[], panes: (w: number) => Pane[]) {
+export function zincWall(
+  k: Kit,
+  a: Vec2,
+  b: Vec2,
+  profile: (w: number) => Vec2[],
+  panes: (w: number) => Pane[]
+) {
   along(k, a, b, (w) => {
     const ring = profile(w),
       open = panes(w)
@@ -158,7 +164,8 @@ export function zincWall(k: Kit, a: Vec2, b: Vec2, profile: (w: number) => Vec2[
     // Flat caps over the head of each length.
     ring.forEach(([u, v], j) => {
       const [s, t] = ring[(j + 1) % ring.length]
-      if (u > s && Math.abs(v - t) < 0.01) k.box((u + s) / 2, v - 0.05, 0.02, u - s + 0.05, 0.13, 0.09, graphite)
+      if (u > s && Math.abs(v - t) < 0.01)
+        k.box((u + s) / 2, v - 0.05, 0.02, u - s + 0.05, 0.13, 0.09, graphite)
     })
   })
 }
