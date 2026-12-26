@@ -85,7 +85,7 @@ const north: Front[] = [
         {
           ...sash(from + 1.5, foot, 1.75, 2.5 - foot, { reveal: undefined, ledge: false, arch: 0.3, deep: 0.02 }),
           fill(k, o) {
-            through(k, o, -1.1, golden)
+            through(k, o, -0.4, golden)
             // White head with a level top, dropping to a point at each side.
             const l = o.x - o.w / 2,
               r = o.x + o.w / 2,
@@ -146,7 +146,8 @@ const model: BuildingDetail = {
       [1.45, 4.6, 13.75, 3.4, 3],
     ])
     backs(k, site, f, 5.55, mottled, [
-      [4.6, 11.4, 15.6, 3.6, 3],
+      [4.6, 7.4, 13.75, 3.6, 3],
+      [7.4, 11.35, 15.65, 3.6, 3],
       [11.4, 15.6, 9.3, 3.3, 2.6],
     ])
     backs(k, site, f, 6.9, sooty, [

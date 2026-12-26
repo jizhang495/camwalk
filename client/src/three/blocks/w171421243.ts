@@ -120,7 +120,7 @@ const model: BuildingDetail = {
     chimney(k, f, [15.05, 3.4], 7.3, reds(2, 0), 1.15)
     chimney(k, f, [19.75, 3.1], 7.6, reds(2), 0.95)
     // Rooms behind, to the depths on the map.
-    backs(k, site, f, 6.6, sooty, [
+    backs(k, site, f, 6.62, sooty, [
       [0, 4.5, 9.35, 5.2, 4.7],
       [4.5, 8.2, 10.85, 5.2, 4.8],
       [8.2, 11.5, 10.85, 3.1, 2.5],

@@ -1,5 +1,5 @@
 import { backs, chimney, keyed, reds, sooty, terrace, whitewash, type Front } from '../regional/cityRoadTerraces'
-import { eavesGutter, pierced, sash, scanOf, slate, slopes, wallOn } from '../regional/johnStreetParts'
+import { pierced, sash, scanOf, slate, slopes, wallOn } from '../regional/johnStreetParts'
 import { axes } from '../regional/quaysidePlan'
 import { box } from '../regional/tramYardParts'
 import type { BuildingDetail } from './types'
@@ -74,10 +74,7 @@ const model: BuildingDetail = {
       k.box(long / 2, 2.34, -0.1, long, 0.1, 0.32, '#a59c8a')
     })
     wallOn(k, site, f, [-0.02, 8.2], [-0.02, 0], ({ w: long, base }) => pierced(k, box(0, base, long, 2.3), sooty, []))
-    wallOn(k, site, f, [1.7, 8.2], [-0.02, 8.2], ({ w: long, base }) => {
-      pierced(k, box(0, base, long, 2.5), sooty, [])
-      eavesGutter(k, [0, long], 2.5, 0.1)
-    })
+    wallOn(k, site, f, [1.7, 8.2], [-0.02, 8.2], ({ w: long, base }) => pierced(k, box(0, base, long, 2.5), sooty, []))
     slopes(k, f, [[[-0.05, -0.02, 2.36], [1.72, -0.02, 2.36], [1.72, 8.25, 2.56], [-0.05, 8.25, 2.56]]], 'metal:#73777a')
     backs(k, site, f, 8.35, sooty, [
       [1.65, 3, 11.75, 3, 2.4],

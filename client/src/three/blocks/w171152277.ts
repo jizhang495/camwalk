@@ -47,6 +47,8 @@ const model: BuildingDetail = {
     slopes(k, f, [[[-0.05, -0.02, 2.71], [split, -0.02, 2.71], [split, 10.85, 2.71], [-0.55, 10.65, 2.71]]], 'metal:#73777a')
     slopes(k, f, [[[split - 0.08, -0.1, 3.3], [f.w, -0.1, 3.3], [f.w, 7, 4.3], [split - 0.08, 7, 4.3]]], 'slates:#73757b')
     wallOn(k, site, f, [split, 7], [split, 0], ({ w }) => pierced(k, [[0, 2.6], [w, 2.6], [w, 3.3], [0, 4.28]], whitewash, []))
+    // End beside the corner house, whose wall leaves a small gap at the pavement.
+    wallOn(k, site, f, [f.w, 0], [f.w, 6.98], ({ w, base }) => pierced(k, [[0, base], [w, base], [w, 4.28], [0, 3.3]], whitewash, []))
     wallOn(k, site, f, [f.w, 6.98], [split, 6.98], ({ w, base }) => pierced(k, box(0, base, w, 4.28), whitewash, []))
     return true
   },

@@ -60,7 +60,7 @@ export function archBand(k: Kit, o: Opening, wide: number, paint: string, out = 
 export type Way = 'ring' | 'brick' | 'key' | 'flat' | 'stone'
 /** Front door from the step at FOOT to the top of its opening. `blind` fills the round head with a white board. */
 export function frontDoor(x: number, foot: number, paint: string, way: Way = 'ring', w = 0.9, top = 2.56, blind = false): Opening {
-  const step = (k: Kit) => k.box(x, foot - 0.09, 0.05, w + 0.2, 0.18, 0.3, '#b3ada0')
+  const step = (k: Kit) => k.box(x, foot - 0.102, 0.05, w + 0.2, 0.18, 0.3, '#b3ada0')
   if (way === 'flat' || way === 'stone') {
     const o = door(x, foot, w, top - 0.12 - foot, paint, { light: 0.32, frame: joinery, reveal: joinery, stone: way === 'stone' ? 0.3 : undefined })
     return {
@@ -189,7 +189,9 @@ export function terrace(
       for (const x of h.high ?? []) list.push(window(x, b))
       if (h.door) {
         const [x, paint, way, blind] = h.door
-        ways.push(frontDoor(l + x, own.ground(l + x) + 0.1, paint, way, 0.9, own.ground(l + x) + 2.6, blind))
+        const o = frontDoor(l + x, own.ground(l + x) + 0.1, paint, way, 0.9, own.ground(l + x) + 2.6, blind)
+        // The arch of a painted house is under the paint.
+        ways.push(h.brick.startsWith('painted') && o.head ? { ...o, head: undefined } : o)
       }
       const extra = h.more?.(l, own) ?? []
       pierced(k, box(l, own.base, r, eaves), h.brick, [...list, ...ways, ...extra])
