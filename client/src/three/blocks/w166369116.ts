@@ -2,6 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { coat, dim, flat, on, panel, slope, type Look } from '../regional/defrevilleParts'
 import { grounds, onSite, pave } from '../regional/hamiltonParts'
+import { hamiltonsBlock } from '../regional/hamiltonPlan'
 import { flatRoof, glassRail, graphite, metalWall, type Pane } from '../regional/modernParts'
 import { downpipe } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
@@ -19,11 +20,7 @@ const buff = coat('gault:#c8a881'),
   grey = flat('#b3b5b6'),
   metal = flat('#8a8b8e')
 const look: Look = { brick: buff, red: buff, stone: '#b7ab98', frame: graphite }
-const left = 3.05,
-  right = 21.8,
-  bay = 17.75
-const front = 1.2,
-  rear = 17.6
+const { left, right, bay, front, step, rear } = hamiltonsBlock
 const parapet = 9.2,
   roof = 11.7
 
@@ -98,7 +95,7 @@ function street(k: Kit) {
     }
   )
   // Pale metal bay, a little in front of the brick.
-  const out = front - 0.42
+  const out = front - step
   on(k, [bay, front], [bay, out], (w) => panel(k, 0, w, -0.16, parapet + 0.08, 0, flat('#55595d')))
   metalWall(
     k,
@@ -140,8 +137,10 @@ function street(k: Kit) {
       pixelsPerMetre: 420,
     })
   })
-  k.box((a + b) / 2, 3.6, -(v + front) / 2, b - a, 0.06, front - v, '#a4a7a8')
-  k.box((a + b) / 2, 2.52, -(v + front) / 2, b - a, 0.05, front - v, '#3f4347')
+  // Its lid and underside end just behind the fascia.
+  const near = v + 0.015
+  k.box((a + b) / 2, 3.6, -(near + front) / 2, b - a - 0.03, 0.06, front - near, '#a4a7a8')
+  k.box((a + b) / 2, 2.525, -(near + front) / 2, b - a - 0.03, 0.05, front - near, '#3f4347')
   for (const [u, s] of [
     [a, -1],
     [b, 1],
@@ -156,7 +155,7 @@ function sides(k: Kit) {
     { x: v, w, low: 3.86, top: 5.2 },
     { x: v, w, low: 6.75, top: 8.1 },
   ]
-  metalWall(k, [right, front - 0.42], [right, rear], parapet, look, [...row(5.5, 0.9), ...row(11.4, 0.9)], {
+  metalWall(k, [right, front - step], [right, rear], parapet, look, [...row(5.5, 0.9), ...row(11.4, 0.9)], {
     head: false,
   })
   metalWall(

@@ -108,7 +108,8 @@ export function glassRail(k: Kit, x0: number, x1: number, y: number, z: number, 
 
 /** A metal slope with standing seams, given as its two ends from the eaves to the ridge. */
 export function seamed(k: Kit, [a, b, c, d]: [Point, Point, Point, Point], paint: Coat, every = 0.5) {
-  slope(k, [a, b, c, d], paint)
+  // A hip has one point at the ridge.
+  slope(k, c.every((n, i) => n === d[i]) ? [a, b, c] : [a, b, c, d], paint)
   const long = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2])
   const n = Math.max(1, Math.round(long / every))
   const tint = dim(paint.tint, 1.22)

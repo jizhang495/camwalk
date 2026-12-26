@@ -57,6 +57,17 @@ const knee = 0.9
 export const solidShrub = (id: string, place: Vec2, width: number, height: number): Solid[] =>
   height > knee ? [solidPost(id, place, 0.7 * width, height)] : []
 
+/** Canted bay on a wall along u, with its middle at x: half its width at the wall and in front, and its depth. */
+export const bayRing = (
+  x: number,
+  { half, front, out }: { half: number; front: number; out: number }
+): [Vec2, Vec2, Vec2, Vec2] => [
+  [x - half, 0],
+  [x - front, -out],
+  [x + front, -out],
+  [x + half, 0],
+]
+
 /** Any four corners in order, for a range that is not square. */
 export function solidQuad(id: string, ring: [Vec2, Vec2, Vec2, Vec2], height: number): Solid {
   const [a, b, c, d] = ring

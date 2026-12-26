@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
-import { solidLine, solidPost, solidQuad, type Solid } from './solidSpans'
+import { bayRing, solidLine, solidPost, solidQuad, type Solid } from './solidSpans'
 
 // Plots between Chesterton Road and Hamilton Road. Each plan starts at the left
 // end of the front, seen from the street: u runs along it and v into the plot,
@@ -78,6 +78,15 @@ export const box = (u0: number, u1: number, v0: number, v1: number): Quad => [
   [u0, v1],
 ]
 
+/** Canted bays of 49 and 51 Hamilton Road: their middles, half the width at the wall and in front, and depth. */
+export const maneaBays = { at: [4.05, 9.35, 15.3], half: 1.55, front: 0.98, out: 0.78 }
+/** The bay of 88 Chesterton Road, which has no garden wall before it. */
+export const lucyBay = { at: [5.6], half: 1.9, front: 1.05, out: 0.9 }
+const bays = ({ at, ...b }: typeof lucyBay) => at.map((x) => ({ ring: bayRing(x, b), high: 3 }))
+
+/** Walls of The Hamiltons: ends, the pale bay from `bay` to the right, front and rear. */
+export const hamiltonsBlock = { left: 3.05, right: 21.8, bay: 17.75, front: 1.2, step: 0.42, rear: 17.6 }
+
 /** Front line of the gardens along Chesterton Road. */
 export const garden = -5.6
 
@@ -114,6 +123,7 @@ export const plots: Record<Site, Plot> = {
       { ring: box(58.8, 62.8, 1.1, 5.2), high: 0.95 },
       { ring: box(23.55, 23.85, garden, 0), high: 1.5 },
       { ring: box(38.05, 38.35, garden, 0), high: 1.5 },
+      ...bays(lucyBay),
     ],
     posts: [
       [[31.6, -3.9], 0.3, 3],
@@ -145,7 +155,7 @@ export const plots: Record<Site, Plot> = {
   regis: { boundaries: [], wings: [], posts: [] },
   manea: {
     boundaries: [wall(0.72, [9.6, -4.9], [17.9, -4.9]), wall(0.72, [9.3, -4.9], [9.3, -1.6])],
-    wings: [],
+    wings: bays(maneaBays),
     posts: [],
   },
   court: {
@@ -193,3 +203,17 @@ export const hamiltonSolids: Solid[] = (Object.keys(plots) as Site[]).flatMap((s
     ),
   ]
 })
+
+/** The Hamiltons fill less than the outline on the map, so walkers keep to the walls as drawn. */
+export const hamiltonsRing = (() => {
+  const { left, right, bay, front, step, rear } = hamiltonsBlock,
+    at = onMap('hamiltons')
+  return [
+    at(left, front),
+    at(bay, front),
+    at(bay, front - step),
+    at(right, front - step),
+    at(right, rear),
+    at(left, rear),
+  ]
+})()

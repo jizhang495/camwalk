@@ -12,7 +12,15 @@ import juliet from '../../client/src/three/blocks/w310988759'
 import cottage from '../../client/src/three/blocks/w179649172'
 import terrace from '../../client/src/three/blocks/w166369145'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
-import { hamiltonSolids, onMap, plots, type Site } from '../../client/src/three/regional/hamiltonPlan'
+import {
+  hamiltonSolids,
+  hamiltonsBlock,
+  lucyBay,
+  maneaBays,
+  onMap,
+  plots,
+  type Site,
+} from '../../client/src/three/regional/hamiltonPlan'
 import type { Point } from '../../client/src/three/regional/defrevilleParts'
 import { nearest, streetClear } from '../../client/src/three/streetPlan'
 
@@ -101,4 +109,14 @@ test('Garden walls leave the mapped ways open and stop a walker elsewhere', () =
         const [a, b] = [line[i - 1], line[i]]
         assert.ok(!streetClear(...onMap(site)((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), 0.3), site)
       }
+})
+
+test('Bays stop a walker, and the lawn behind The Hamiltons is open up to its wall', () => {
+  const centre = (site: Site, { at, out }: typeof maneaBays) =>
+    at.map((u) => streetClear(...onMap(site)(u, -out / 2), 0.25))
+  assert.deepEqual([...centre('manea', maneaBays), ...centre('terrace', lucyBay)], Array(4).fill(false))
+  const { left, right, rear } = hamiltonsBlock,
+    middle = (left + right) / 2
+  assert.ok(streetClear(...onMap('hamiltons')(middle, rear + 0.5), 0.3))
+  assert.ok(!streetClear(...onMap('hamiltons')(middle, rear), 0.3))
 })

@@ -114,6 +114,24 @@ function front(k: Kit) {
       },
     }
   )
+  // Brick returns at both ends of the recess, and the end of the wall beside the north one.
+  const [side, over] = [0.24, slopeAt(0) - 0.12]
+  for (const [p, q] of [
+    [
+      [a, 0],
+      [a, set],
+    ],
+    [
+      [end - side, set],
+      [end - side, 0],
+    ],
+  ] as [Vec2, Vec2][])
+    on(k, p, q, (w) => {
+      panel(k, 0, w, -0.16, over, 0, red)
+      const [l, r] = [p, q].map(([, v]) => slopeAt(v) - 0.12)
+      k.tri([0, over, 0], [w, over, 0], l > r ? [0, l, 0] : [w, r, 0], red.tint)
+    })
+  on(k, [end - side, 0], [end, 0], (w) => panel(k, 0, w, -0.16, over, 0, red))
   // Red tiled step along the wall.
   k.box((a + end) / 2, 0.02, -set + 0.55, end - a, 0.12, 1.1, '#9b6a55')
 }
@@ -179,6 +197,8 @@ function gables(k: Kit) {
     ],
     { head: false, frame: paint, more: (w) => downpipe(k, w - 0.3, 4.8, 0) }
   )
+  // Render under the foot of the tiles behind the garage, over the flat roof of the store.
+  on(k, [split, lean], [0, lean], (w) => panel(k, 0, w, 2.4, line[0][1], 0, render))
   // Store behind the garage.
   metalWall(
     k,

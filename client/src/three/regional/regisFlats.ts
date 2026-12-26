@@ -179,6 +179,18 @@ function entrance(k: Kit) {
     zinc,
     0.55
   )
+  // It rises above the slopes beside it, so its ends are closed.
+  for (const [u, s] of [
+    [a - 0.05, -1],
+    [b + 0.05, 1],
+  ]) {
+    const [p, q, r]: Point[] = [
+      [u, eaves, 0.26],
+      [u, eaves, -crown],
+      [u, 11.7, -crown],
+    ]
+    k.tri(p, s < 0 ? r : q, s < 0 ? q : r, zinc.tint)
+  }
 }
 function metalBand(k: Kit, x0: number, x1: number, low: number, high: number) {
   sheet(k, x0, x1, low, high, 0, zinc.tint)
@@ -284,13 +296,26 @@ function back(k: Kit) {
 /** Main roof along the block, with the glazed room between the first two gables. */
 function mainRoof(k: Kit) {
   const y = peak - 0.1
+  // The west end is hipped behind the small gable and reaches the ridge of the first front gable.
+  const hip = (gables[0].slab[0] + gables[0].slab[1]) / 2
   seamed(
     k,
     [
       [west + 0.6, eaves, -1],
       [east, eaves, -1],
       [east, y, -crown],
-      [west + 0.6, y, -crown],
+      [hip, y, -crown],
+    ],
+    zinc,
+    0.55
+  )
+  seamed(
+    k,
+    [
+      [west, eaves, -crown],
+      [west, eaves, -rear - 0.15],
+      [hip, y, -crown],
+      [hip, y, -crown],
     ],
     zinc,
     0.55
@@ -301,12 +326,12 @@ function mainRoof(k: Kit) {
       [west, eaves, -rear - 0.15],
       [east, eaves, -rear - 0.15],
       [east, y, -crown],
-      [west, y, -crown],
+      [hip, y, -crown],
     ],
     zinc,
     0.55
   )
-  k.box((west + east) / 2, y + 0.03, -crown, east - west - 1, 0.07, 0.24, dim(graphite, 1.2))
+  k.box((hip + east) / 2, y + 0.03, -crown, east - hip, 0.07, 0.24, dim(graphite, 1.2))
   // Attic terrace with sliding glass and a rail in the first valley.
   const [a, b, v] = [-4.2, -0.6, 4.6]
   k.at(a, 0, -v, 0, () => {

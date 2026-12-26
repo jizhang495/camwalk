@@ -24,6 +24,7 @@ import {
   type Look,
 } from '../regional/defrevilleParts'
 import { grounds, onSite, pave, ridgeCrest } from '../regional/hamiltonParts'
+import { maneaBays } from '../regional/hamiltonPlan'
 import { downpipe, leaves, rake } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
 
@@ -45,7 +46,7 @@ const end = 18.29,
 const eaves = 6,
   crown = 6,
   ridge = 8.4
-const bays = [4.05, 9.35, 15.3]
+const { at: bays, ...bayPlan } = maneaBays
 
 const sash = (x: number, w: number, low: number, top: number): Light => ({ x, w, low, top, head: 'none' })
 
@@ -66,16 +67,14 @@ function entrance(k: Kit, x: number, door: string) {
     [0.12, 0.74, false],
   ])
   k.box(x, 0.88, -0.25, 0.26, 0.06, 0.02, '#c9cac6')
-  k.box(x, 0.02, 0.2, 1.3, 0.12, 0.9, '#c5bda9')
+  k.box(x, 0.035, 0.2, 1.3, 0.12, 0.9, '#c5bda9')
 }
 
 /** Stone bay of two storeys with a small gable on top of it. */
 function bayGable(k: Kit, x: number, name?: string) {
   const line = stoneBay(k, {
     x,
-    half: 1.55,
-    front: 0.98,
-    out: 0.78,
+    ...bayPlan,
     look,
     low: [
       [0.8, 2.72],
@@ -274,7 +273,7 @@ function ends(k: Kit) {
 }
 
 function wings(k: Kit) {
-  // Back wall of the main range and three wings.
+  // Back wall of the main range and three wings. It also shows over the wings and the flat.
   const plain: Look = { ...look, stone: '#d8d4c8' }
   const rail = (w: number) => {
     course(k, w, 2.9, 0.1, red)
@@ -293,6 +292,8 @@ function wings(k: Kit) {
       downpipe(k, 2.35, 6.5, 0)
     },
   })
+  wall(k, [3.6, rear], [0, rear], 6.7, plain, { base: 5.1 })
+  wall(k, [end, rear], [8, rear], 6.7, plain, { base: 4.5 })
   const wing = (a: number, b: number, low: number, top: number, windows: Light[], out = far) => {
     const w = b - a
     wall(k, [b, rear], [b, out], low, plain, {

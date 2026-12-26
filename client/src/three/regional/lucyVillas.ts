@@ -14,6 +14,7 @@ import {
   type Light,
   type Look,
 } from './defrevilleParts'
+import { lucyBay } from './hamiltonPlan'
 import { battlements, bayHip, doorway, facedBay, hood, ridgeCrest, steps } from './hamiltonParts'
 import { floor, wing } from './chestertonTerrace'
 import { downpipe, leaves, rake } from './tenisonMasonry'
@@ -108,7 +109,8 @@ function redHouse(k: Kit) {
           [0, -1],
         ])
           k.box(mid + dx * 0.1, 10.45 + dy * 0.09, 0.006, 0.1, 0.08, 0.02, '#cdb98c')
-        const line = splay(5.6, 1.9, 1.05, 0.9)
+        const { half, front, out } = lucyBay
+        const line = splay(lucyBay.at[0], half, front, out)
         facedBay(k, {
           line,
           tint: white,
