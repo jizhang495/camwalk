@@ -10,11 +10,11 @@ type Outline = [Vec2, Vec2, Vec2, Vec2]
 export const cars: [at: Vec2, turn: number, paint: number][] = [
   // 285, where the photograph of 287 shows a red one
   [[2256.6, 1865.2], 166, 0],
-  // 267, 271, 273 and 293
-  [[2186.1, 1845.7], -13, 6],
+  // 267, 271, 273 and 293. They stand clear of the bay windows.
+  [[2186, 1847.1], -13, 6],
   [[2202.5, 1850.3], 167, 4],
-  [[2207.3, 1851.6], 168, 3],
-  [[2284.7, 1870.1], -14, 1],
+  [[2207.2, 1852.2], 168, 3],
+  [[2284.1, 1871.1], -14, 1],
 ]
 const radians = (degrees: number) => (degrees * Math.PI) / 180
 export const heading = radians

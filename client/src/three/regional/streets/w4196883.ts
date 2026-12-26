@@ -421,6 +421,9 @@ export default {
             edge: 5,
             garden: 'hedge',
             drive: 'none',
+            // The outline leans over the neighbour by 0.25 m.
+            main: [0, 6.43],
+            side: false,
             add: [
               { at: [0.05, 3.3, 7.2, 11.1], wing: [5.1, 6.2, 'hip'] },
               { at: [3.3, 5.6, 7.2, 11.1], wing: 3 },

@@ -118,8 +118,8 @@ export const shrubs: [at: Vec2, size: number, tint: string][] = [
   // 8 and 6
   [[2196.7, 1777.3], 2.55, '#96a052'],
   [[2197, 1782.1], 1.35, '#8b9a4e'],
-  // 44
-  [[2234.2, 1636.1], 2.2, '#5f7d42'],
+  // 44, before the hedge of its yard
+  [[2232.7, 1635.7], 2.2, '#5f7d42'],
 ]
 /** Cars off the road: middle, the way the nose points in degrees from south to east, and paint. */
 export const cars: [at: Vec2, turn: number, paint: number][] = [
