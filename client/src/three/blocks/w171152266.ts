@@ -35,8 +35,6 @@ function shop(k: Kit, l: number, r: number, foot: number) {
     k.box(c, foot + 0.67, 0.09, b - a, 0.07, 0.12, paint)
     k.box(c, foot + 1.65, 0.05, b - a, 1.9, 0.02, glass)
     k.box(c, foot + 2.66, 0.07, b - a, 0.1, 0.07, paint)
-    // Cycles behind the glass.
-    for (const s of [-0.3, 0.3]) k.cyl(c + s * (b - a) * 0.8, foot + 1.02, 0.064, 0.27, 0.27, 0.008, '#8d9698', 12, Math.PI / 2)
   }
   k.box(way, foot + 1.06, 0.06, 0.86, 2.08, 0.05, 'enamel:' + sky)
   k.box(way, foot + 1.36, 0.09, 0.6, 1.24, 0.014, glass)
@@ -120,7 +118,7 @@ const model: BuildingDetail = {
       },
     })
     // Red letters down the corner of Paradise Street.
-    k.at(...cornerAt(f), () => k.sign(0, 4.05, 0, 0.42, 2.5, 'CYCLE REPAIRS', '#eceae4', '#b3392f', 0, { vertical: true, weight: 700, border: false }))
+    k.at(...cornerAt(f), () => k.sign(0, 4.05, 0, 2.5, 0.42, 'CYCLE REPAIRS', '#eceae4', '#b3392f', 0, { vertical: true, weight: 700, border: false }))
     terrace(k, site, f, last, { eaves: 6.05, ridge: 7.55, rear: 6, at: 3.8, deep: 7.5 }, corner, {
       pots: { 0: reds(6, 2), 1: reds(3) },
       flank: {
