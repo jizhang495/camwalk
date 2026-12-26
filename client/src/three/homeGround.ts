@@ -65,36 +65,64 @@ function* prepare(box: ReturnType<typeof boxOf>) {
   yield* prepareBlocks(box)
 }
 
+/** The pieces which one square has added to the world. */
+type Chunk = { collider: Rapier.Collider; awake: boolean }
+
 /** Gives the world the home pieces near each place that is named to it. */
 export function homeGround(world: Rapier.World, rapier: typeof Rapier, body?: Rapier.RigidBody) {
-  const ready = new Set<number>()
-  const solid = new Set<Piece>()
+  // A long wall belongs to every square it touches. The first of them adds it.
+  const ready = new Map<number, Chunk[]>()
+  const solid = new Map<Piece, Chunk>()
+  let awake = new Set<Chunk>()
   let [here, there, next] = [NaN, NaN, 0]
   let work: Generator<void, void> | undefined
   const keyOf = (i: number, j: number) => i * 65536 + j
-  /** Tells whether something solid stands in the square. */
+  /** Tells whether something solid was missing in the square until now. */
   function add(i: number, j: number) {
-    if (ready.has(keyOf(i, j)) || (body && !body.isValid())) return false
-    ready.add(keyOf(i, j))
-    // A long wall belongs to every square it touches. The first of them adds it.
+    const known = ready.get(keyOf(i, j))
+    if (known) return wake(known)
     const box = boxOf(i, j)
-    const pieces = [...homePieces(box), ...blockPieces(box)].filter(
-      (piece) => !solid.has(piece) && touches(piece, box)
-    )
-    for (const piece of pieces) solid.add(piece)
-    if (!pieces.length) return false
-    const { vertices, indices } = mesh(pieces)
-    world.createCollider(rapier.ColliderDesc.trimesh(vertices, indices).setDensity(0), body)
+    const pieces = [...homePieces(box), ...blockPieces(box)].filter((piece) => touches(piece, box))
+    const fresh = pieces.filter((piece) => !solid.has(piece))
+    const chunks = new Set(pieces.flatMap((piece) => solid.get(piece) ?? []))
+    ready.set(keyOf(i, j), [...chunks])
+    const woken = wake(chunks)
+    if (!fresh.length) return woken
+    const { vertices, indices } = mesh(fresh)
+    const collider = world.createCollider(rapier.ColliderDesc.trimesh(vertices, indices).setDensity(0), body)
+    const chunk = { collider, awake: true }
+    awake.add(chunk)
+    ready.get(keyOf(i, j))!.push(chunk)
+    for (const piece of fresh) solid.set(piece, chunk)
     return true
+  }
+  function wake(chunks: Iterable<Chunk>) {
+    let woken = false
+    for (const chunk of chunks) {
+      if (chunk.awake) continue
+      chunk.collider.setEnabled((chunk.awake = woken = true))
+      awake.add(chunk)
+    }
+    return woken
+  }
+  // Each step of the world takes longer with every collider in it, however far away. Leave
+  // the squares behind a walker asleep until somebody comes near them or names them again.
+  function settle(i: number, j: number) {
+    const near = new Set(around.flatMap((n) => ready.get(keyOf(i + n.i, j + n.j)) ?? []))
+    for (const chunk of awake) if (!near.has(chunk)) chunk.collider.setEnabled((chunk.awake = false))
+    const woken = wake(near)
+    awake = near
+    return woken
   }
   /** Goes on with the squares farther out, the nearest first. */
   function ahead(x: number, z: number) {
     const [i, j] = [square(x), square(z)]
+    let fresh = false
     if (i !== here || j !== there) {
       ;[here, there, next] = [i, j, 0]
       work = undefined
+      fresh = settle(i, j)
     }
-    let fresh = false
     for (let n = 0; n < stepsAhead && next < around.length; ) {
       const [u, v] = [i + around[next].i, j + around[next].j]
       if (ready.has(keyOf(u, v))) {
@@ -109,6 +137,7 @@ export function homeGround(world: Rapier.World, rapier: typeof Rapier, body?: Ra
     return fresh
   }
   return (x: number, z: number, walking = false) => {
+    if (body && !body.isValid()) return
     let fresh = false
     for (let i = square(x - reach); i <= square(x + reach); i++)
       for (let j = square(z - reach); j <= square(z + reach); j++) if (add(i, j)) fresh = true
