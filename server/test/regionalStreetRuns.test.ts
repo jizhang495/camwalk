@@ -1,0 +1,129 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { withinCity } from '@camwalk/shared'
+import { region } from '../../client/src/geo/region'
+import views from '../../client/src/geo/regionalBlockViews.json'
+import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
+import { axisHeight, radius } from '../../client/src/three/motor'
+import { headroom } from '../../client/src/three/regional/estatePlan'
+import { blockPlans } from '../../client/src/three/regional/homeBlockPlan'
+import { roofPieces } from '../../client/src/three/regional/homeBlockPaint'
+import { homePlans } from '../../client/src/three/regional/homePlan'
+import { placeHomes } from '../../client/src/three/regional/places'
+import { studies } from '../../client/src/three/regional/streetStudies'
+import { streetClear } from '../../client/src/three/streetPlan'
+import { walkHeight } from '../../client/src/three/walkHeight'
+import { assignments } from '../../tools/region/batches.mjs'
+
+// The streets in #68 stop at these batches. In particular, a long street can have
+// other rows outside the survey. Use the owner of the whole outline, as on the
+// district map, instead of the nearest road or a vertex of the house.
+const runs = [
+  // Girton and Eddington
+  'w15n22 w15n21 w13n21 w13n20 w13n19 w16n22 w15n20 w12n19 w15n18 w12n20 w11n20 w15n19 w16n21',
+  'w13n18 w16n23 w12n21 w11n21 w16n15 w16n17 w16n16 w16n14 w15n15 w15n16 w17n17 w15n14',
+  // Huntingdon Road and Darwin Green
+  'w9n15 w10n15 w10n16 w9n16 w12n16 w8n19 w9n19 w9n14 w10n17 w10n14 w11n17 w9n18 w11n14 w10n18 w11n15 w11n16',
+  // From Windsor Road across Histon Road to Bateson Road
+  'w2n13 w6n13 w1n12 e0n13 w7n15 w6n17 w6n14 e0n12 w6n16 w6n12 w7n13 w5n14 w7n12 w8n15 w8n14 w5n11',
+  'w4n15 w1n13 w2n12 w1n14 e0n14 w3n12 w4n14 w7n16 w2n14 w3n14 w3n15 w6n15 w4n12 w5n15 w4n13 w8n13',
+  'e1n12 w6n11 w5n13 w9n13 e1n13 w3n13 w5n16 w7n14 w8n12 w2n15 w5n12 w7n11 w9n12 w8n16',
+  // Chesterton and Riverside
+  'e9n7 e10n9 e10n8 e7n12 e11n11 e11n10 e10n7 e12n11 e12n10 e11n9 e10n10',
+  'e10n6 e11n6 e12n6 e13n8 e16n9 e14n9 e15n9 e13n9 e14n8',
+  // Gough Way, Accordia, the station, Rustat Road and Blinco Grove
+  'w12s2 w11s3 w12s3 e5s11 e5s10 e6s11 e6s10',
+  'e9s6 e14s14 e12s14 e12s11 e11s14 e11s11 e13s14 e10s13 e11s13 e9s13 e10s14 e13s15 e12s15 e11s15',
+]
+const batches = new Set(runs.flatMap((row) => row.split(' ')))
+const buildings = assignments(region).filter(
+  (e) => e.kind === 'buildings' && batches.has(e.owner) && withinCity(...e.anchor)
+)
+
+test('The surveyed streets keep their complete rows, including houses without a map pin', () => {
+  assert.equal(batches.size, 128)
+  assert.deepEqual(new Set(buildings.map((b) => b.owner)), batches)
+  const cameras = new Set(views.map((view) => view.id))
+  const parades = new Set([...studies.values()].flatMap((s) => s.parade?.map(([id]) => id) ?? []))
+  const missing: string[] = []
+  for (const { owner, feature } of buildings) {
+    const { id } = feature
+    // A public building may add a camera and its own details to a block of the
+    // kit. A private house or a garden painter must have just one renderer.
+    const model = cameras.has(id)
+    const uses = [homePlans.has(id), placeHomes.has(id), parades.has(id), model || blockPlans.has(id)]
+    if (!uses.some(Boolean)) missing.push(owner + ' ' + id)
+    else assert.equal(uses.filter(Boolean).length, 1, id)
+  }
+  assert.deepEqual(missing, [])
+})
+
+test('Flats and workshops have complete elevations and a roof over each mapped volume', () => {
+  for (const { feature } of buildings) {
+    const { id } = feature
+    const block = blockPlans.get(id)
+    if (!block) continue
+    for (const volume of block.volumes) {
+      const pieces = roofPieces(volume).flat()
+      assert.ok(pieces.length, id)
+      for (const { ring, plane } of pieces) {
+        assert.ok(plane.every(Number.isFinite) && ring.flat().every(Number.isFinite), id)
+      }
+      for (const { p, q, kind, stretches, openings } of volume.walls) {
+        if (kind === 'step') continue
+        const width = Math.hypot(q[0] - p[0], q[1] - p[1])
+        let end = 0
+        for (const { x0, x1, y0, y1 } of stretches) {
+          assert.ok(Math.abs(end - x0) < 0.02 && Number.isFinite(y0) && Number.isFinite(y1), id)
+          end = x1
+        }
+        assert.ok(Math.abs(end - width) < 0.02, id)
+        for (const o of openings) {
+          assert.ok(o.w > 0 && o.x >= o.w / 2 && o.x + o.w / 2 <= width && o.top > o.low, id)
+        }
+      }
+    }
+  }
+})
+
+test('The mapped drives through the blocks stay open in both directions', () => {
+  for (const id of [
+    'w916405693', // Michaelmas Place
+    'w1575582589', // Beagle Road
+    'w1450145320', // Falmouth Avenue
+    'w273502118', // Signet Court
+    'w839847053',
+    // The walls of the arch at St Bartholomew’s Court diverge. A thin wedge
+    // across the far mouth used to stop the walker on the way back out.
+    'w1160708201',
+    'w1160708203',
+    'w1160708206',
+  ]) {
+    const way = region.roads.find((r) => r.id === id)!
+    const [a, b] = way.points
+    assert.equal(way.points.length, 2, id)
+    const length = distance(a, b)
+    const n = Math.ceil(length / 0.1)
+    for (let i = 0; i <= n; i++) {
+      const x = a[0] + ((b[0] - a[0]) * i) / n
+      const z = a[1] + ((b[1] - a[1]) * i) / n
+      const y = walkHeight(x, z)
+      assert.ok(streetClear(x, z, radius, false, y), id + ' at ' + [x, z])
+      // The route planner tests horizontal clearance. On Beagle Road the
+      // slope also put the collision ceiling below the top of the capsule.
+      if (id === 'w1575582589') {
+        const ceiling = blockPlans.get('w1186053692')!.datum + headroom
+        assert.ok(ceiling - y > 2 * axisHeight, id + ' low ceiling at ' + [x, z])
+      }
+    }
+    for (const [from, to] of [
+      [a, b],
+      [b, a],
+    ]) {
+      const route = walkingRoute(from, to)
+      assert.ok(route.length && distance(route.at(-1)!, to) < 1.5, id)
+      const walked = route.reduce((sum, p, j) => sum + distance(j ? route[j - 1] : from, p), 0)
+      assert.ok(walked < 2 * length, id + ' detours ' + walked + ' m')
+    }
+  }
+})
