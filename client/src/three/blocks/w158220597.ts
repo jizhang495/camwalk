@@ -61,8 +61,7 @@ function light(k: Kit, x: number, width: number, panes: number, glass: string) {
     k.box(x + (s * (width - 0.059)) / 2, 2.18, -0.076, 0.059, 0.9, 0.108, white)
     k.box(x, 2.18 + s * 0.42, -0.072, width, 0.06, 0.105, white)
   }
-  for (let n = 1; n < panes; n++)
-    k.box(x + (n / panes - 0.5) * width, 2.18, -0.087, 0.037, 0.78, 0.062, white)
+  for (let n = 1; n < panes; n++) k.box(x + (n / panes - 0.5) * width, 2.18, -0.087, 0.037, 0.78, 0.062, white)
   k.box(x, 2.24, -0.081, width - 0.106, 0.039, 0.062, white)
   k.box(x, 1.72, 0.006, width + 0.07, 0.059, 0.166, 'stone:#e3ddd1')
 }
@@ -138,7 +137,15 @@ export default {
         const join = side === 1 ? 1.34 : side === 3 ? -1.34 : end
         const bay = (a: number, b: number, brick: boolean) => {
           if (b - a < 0.001) return
-          k.box((a + b) / 2, (low + high) / 2, -0.109, b - a, high - low, 0.218, brick ? 'brick:#af624c' : 'plaster:#e7cfab')
+          k.box(
+            (a + b) / 2,
+            (low + high) / 2,
+            -0.109,
+            b - a,
+            high - low,
+            0.218,
+            brick ? 'brick:#af624c' : 'plaster:#e7cfab'
+          )
         }
         bay(l, Math.min(r, join), side === 2 || side === 3)
         bay(Math.max(l, join), r, side === 1)

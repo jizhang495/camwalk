@@ -30,8 +30,7 @@ export default {
     sheet(k, deck, 'flags:#b9b7b1')
     points.forEach((_, i) => {
       const j = (i + 1) % points.length
-      const band = (a: P3[], b: P3[], finish: string) =>
-        sheet(k, [a[i], a[j], b[j], b[i]], finish)
+      const band = (a: P3[], b: P3[], finish: string) => sheet(k, [a[i], a[j], b[j], b[i]], finish)
       band(foot, course, 'stone:#9e988b')
       band(course, lip, 'stone:#807a70')
       band(lip, arris, 'stone:#b9b2a7')
