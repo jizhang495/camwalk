@@ -23,7 +23,15 @@ export default {
         walls: { 2: ['wnw', 'wDw'], 1: ['wnww'], 3: ['w.nw'], 0: ['ww'] },
         usual: ['.'],
         door: '#374849',
-        paths: false,
+        // Estimated flags from the existing step, turning square to the bend.
+        mitrePaths: true,
+        paths: [
+          [
+            [3.74, 0],
+            [3.74, -1.15],
+            [3.01, -2.33],
+          ],
+        ],
       },
     ],
     [
@@ -41,7 +49,13 @@ export default {
         walls: { 3: ['wwnw', 'wwdw'], 4: ['wnwww', 'wdwww'], 0: ['wnw'], 2: ['ww'], 5: ['ww'] },
         usual: ['.'],
         door: '#374849',
-        paths: false,
+        // A short return under the step facing the same bend.
+        paths: [
+          [
+            [6.875, -0.3],
+            [7.07, -1.21],
+          ],
+        ],
       },
     ],
   ],
