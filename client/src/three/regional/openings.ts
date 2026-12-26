@@ -42,6 +42,7 @@ import { collegeRing } from './westminsterPlan'
 import { mewsCeilings, mewsRings } from './honeyMewsPlan'
 import { boatRings } from './kimberleyBoatsPlan'
 import { splayRing } from './romseyShopsPlan'
+import { romseyLandmarkRings } from './romseyLandmarksPlan'
 import { richmondCeilings, richmondRings } from './richmondYards'
 import { youngCampusCeilings, youngCampusRings } from './youngCampusPlan'
 import { mackayId, mackayRing, vicarageId, vicarageRing } from './newStreetWorksPlan'
@@ -453,3 +454,5 @@ openRings.set('w171784223', nineARing)
 openRings.set('w171783415', eightBRing)
 // Of the garages behind 181 to 193 Cherry Hinton Road only one is left, and the house beside them has a corner more.
 for (const [id, ring] of yardRings) openRings.set(id, ring)
+// St Philip's, the Royal Standard and the Labour Club have parts before their mapped fronts.
+for (const [id, walls] of romseyLandmarkRings) openRings.set(id, walls)

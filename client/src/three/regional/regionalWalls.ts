@@ -94,6 +94,7 @@ import { philipsMillSolids } from './philipsMillPlan'
 import { romseyShopSolids } from './romseyShopsPlan'
 import { romseyMillSolids } from './romseyMillPlan'
 import { houseSolids, wcSolids } from './hemingfordPlan'
+import { romseyLandmarkSolids } from './romseyLandmarksPlan'
 
 // What walkers and routes have to go round in the eight newer districts:
 // walls, hedges, railings, shut gates, posts and seats. None is on the map.
@@ -250,4 +251,5 @@ export const regionalWalls = [
   ...houseSolids,
   ...wcSolids,
   ...millRoadEastSolids,
+  ...romseyLandmarkSolids,
 ]
