@@ -151,6 +151,8 @@ export type Row = {
   /** Railing in front of the wall, and the ground floor above the foundation. */
   rail: number
   floor: number
+  /** Where the railing begins, from the left end of the front. */
+  start: number
 }
 const none = axes([0, 0], [1, 0])
 const oddRing = site(oddId)?.points ?? [],
@@ -168,6 +170,8 @@ export const oddRow: Row = {
   stacks: [11, 16.9, 28.75, 35.1],
   rail: 1.62,
   floor: 0.78,
+  // The path w136040019 passes the corner of the house.
+  start: 0.45,
 }
 /** The map draws the bays of 4 to 10 as steps in the front. The wall behind them is one line. */
 export const evenRow: Row = {
@@ -180,6 +184,7 @@ export const evenRow: Row = {
   stacks: [5, 12.3, 20],
   rail: 1.62,
   floor: 0.78,
+  start: 0.05,
 }
 export const railHigh = 1.1
 /** One flight for each door or pair of doors. */
@@ -211,8 +216,8 @@ export function railings(row: Row): Vec2[][] {
   const o = row.rail,
     lines: Vec2[][] = []
   let from: Vec2[] = [
-    [0.05, 0.05],
-    [0.05, o],
+    [row.start, 0.05],
+    [row.start, o],
   ]
   for (const { l, r } of flights(row)) {
     lines.push([...from, [l - 0.06, o], [l - 0.06, 0.05]])
