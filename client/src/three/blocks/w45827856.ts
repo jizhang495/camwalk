@@ -71,7 +71,7 @@ function nameBoard(k: Kit, x: number, y: number, w: number, h: number, text: str
   }
   k.sign(x, y, z + 0.034, w - 0.02, h - 0.02, text, '#8dc5ae', '#f4f3e6', 0, {
     border: false,
-    height: Math.min(0.5, (w / h) * 0.13),
+    height: Math.min(0.5, (w / h) * 0.105),
     font: 'Georgia, serif',
     pixelsPerMetre: 260,
   })
