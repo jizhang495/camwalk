@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Bradfield Room",
+      "address": "John Bradfield Court, Silver Street, Cambridge",
+      "source": "https://www.riba.org/explore/awards/uk-awards/regional-awards/2024/east-award-winners/john-bradfield-court-darwin-college/",
+      "windows": "Jack Hobhouse’s July 2023 garden photographs show full-height glazed doors set between metal jambs, sliding mesh screens and a low eaves band. Five hipped roof faces converge on sloped louvres and a smaller vertical lantern. The architects’ plan locates the low service strip against Silver Street."
+    },
+    {
+      "name": "Silver Street roof",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2020/P51719026m.html",
+      "windows": "On 17 May 2020 the unbroken slate plane and two ranks of ventilation blades were visible above the old brick wall. The older gault has a lighter coping."
+    },
+    {
+      "name": "Bradfield Court service gate",
+      "source": "https://www.geograph.org.uk/photo/6514966",
+      "windows": "John Sutton’s 22 June 2020 view shows vertical timber boards in the closed lower gate and the pale section of wall beside the Granary."
+    }
+  ],
+  "issues": [
+    "The plan and map differ at the river-facing corner. The walls follow the surveyed facets, with the roof folded to meet the pentagonal lantern. Blade sizes, glass tint, screen positions and individual roof heights are estimated from the 2020 and 2023 views.",
+    "The gault facing and closed timber gate follow the existing wall w143469322. Their visible heights, about 3.1 m and 2.4 m, are estimates. The shared wall collider remains at 1.48 m across both, so high camera angles may clip the facing. The gate adds no route."
+  ]
+}

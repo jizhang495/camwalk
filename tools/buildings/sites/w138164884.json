@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Pointed Room and Gallery",
+      "address": "Darwin College, Silver Street, Cambridge",
+      "source": "https://www.riba.org/explore/awards/uk-awards/regional-awards/2024/east-award-winners/john-bradfield-court-darwin-college/",
+      "windows": "Jack Hobhouse’s July 2023 photographs show the stone oriel with cusped heads, a pair of high white casements, a gridded door in the water arch, three little blocked lights and a broad multi-pane gallery window under a low tiled roof. The plan labels the rooms and shows the long glazed side of the gallery towards the court."
+    },
+    {
+      "name": "Gallery roof and quay",
+      "source": "https://www.alliesandmorrison.com/projects/darwin-college-cambridge",
+      "windows": "The architects’ aerial photograph shows the change from the high flat roof to the narrow pitched range following the bend in the quay. A railed glazed opening is visible at the far end."
+    }
+  ],
+  "issues": [
+    "The footprint combines a tall chamber with part of a much lower gallery. The recorded 12 m ridge appears to include the neighbouring Granary. The gallery eaves and ridge, chamber division and oriel depth are estimated from the photographs.",
+    "The gallery is truncated to its mapped extent. The terminal gable, closed door and courtyard glazing divisions are estimates. The quay grille and stone tracery are simplified."
+  ]
+}

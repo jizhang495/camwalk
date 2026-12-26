@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Old Granary balcony",
+      "address": "Darwin College, Silver Street, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6171330.html",
+      "windows": "The view of 17 June 2000 shows the long white deck above two levels of small windows. Six braces support the deck, which ends in an open canopy and a white projecting bay. Two hipped dormers flank a low central window, with a separate smaller light above."
+    },
+    {
+      "name": "Old Granary court side",
+      "source": "https://www.geograph.org.uk/photo/6514966",
+      "windows": "John Sutton’s view of 22 June 2020 shows three bays of white casements facing the gate, shorter on the left, with iron ties across the brickwork and two low dormers."
+    },
+    {
+      "name": "South stair and gable",
+      "source": "https://www.riba.org/explore/awards/uk-awards/regional-awards/2024/east-award-winners/john-bradfield-court-darwin-college/",
+      "windows": "Jack Hobhouse’s July 2023 views show the flight with black railings, white door, tile-hung gable and central brick stack. The plan shows the lower court stairwell with opposed short flights."
+    }
+  ],
+  "issues": [
+    "The angled river frontage follows the quay while the balcony runs straight across its bends. The deck projection, bracket positions, dormer cheeks and roof junction are estimated from the 2000 and 2023 photographs and the adjoining footprints.",
+    "The upper stair is recessed to leave the court passage clear. The lower stairwell is indicated by the coping, railings and exposed treads. Neither stair adds a route."
+  ]
+}
