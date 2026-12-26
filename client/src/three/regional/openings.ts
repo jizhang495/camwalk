@@ -43,6 +43,9 @@ import { hostel, hostelWidth, house, houseWidth, railedRing } from './parkerColl
 import { sevenARing } from './parkerPlan'
 import { norfolkRings } from './norfolkCornersPlan'
 import { clarendonRings } from './clarendonPlan'
+||||||| parent of 864cd629 (Model St Matthew's Church and the west side of St Matthew's Street)
+import { stMatthewsBlockRings } from './stMatthewsBlocksPlan'
+import { stMatthewsRings } from './stMatthewsPlan'
 import { davyRings } from './davyPlan'
 import { storeyRings } from './storeyPlan'
 import { corrieRings } from './corriePlan'
@@ -158,6 +161,7 @@ openRings.set(gardenId, gardenRing)
 openRings.set(flatsId, flatsRing(points(flatsId)))
 // The corners of Norfolk Street stand behind their mapped fronts, and Beaconsfield House before its own.
 for (const [id, walls] of norfolkRings) openRings.set(id, walls)
+for (const [id, walls] of [...stMatthewsRings, ...stMatthewsBlockRings]) openRings.set(id, walls)
 // The shop corners of 22 to 30 Fitzroy Street and of 75 Burleigh Street stand back under their first floors.
 for (const [id, walls] of southRings(points)) openRings.set(id, walls)
 // The flats on Davy Road are shallower than their outlines and stand apart from their stores.
