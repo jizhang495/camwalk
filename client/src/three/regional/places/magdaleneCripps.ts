@@ -6,7 +6,7 @@ import type { Place } from '../placePainters'
 import { along, shrub } from '../placeParts'
 import { masonry, paintYard, rails } from '../yardParts'
 import { foliage, leafyShrub } from '../../plants'
-import { arch, backLeaves, backPiers, beds, benches, coping, driveLeaves, drivePiers, gaultWall, houseRails, lawn, leaves, oldWall, piers, pinkFlags, plants, pondBox, railings, soil, yard } from './plans/magdaleneCripps' // prettier-ignore
+import { arch, backLeaves, backPiers, beds, benches, coping, driveLeaves, drivePiers, gardenLeaves, gaultWall, houseRails, lawn, leaves, oldWall, piers, pinkFlags, plants, pondBox, railings, soil, yard } from './plans/magdaleneCripps' // prettier-ignore
 
 // Walls, gates, terrace and planting of Cripps Court. The plan names the photographs and says
 // what is an estimate.
@@ -110,8 +110,21 @@ export default {
     for (const line of houseRails) rails(k, line, 1.45, masonry(oldWall), masonry(coping), 0.4)
     for (const item of piers) pier(k, item, gaultWall)
     for (const item of [...backPiers, ...drivePiers]) pier(k, item, oldWall)
-    for (const item of [...leaves, ...driveLeaves]) ironLeaf(k, item)
+    for (const item of [...leaves, ...driveLeaves, ...gardenLeaves]) ironLeaf(k, item)
     for (const item of backLeaves) boardLeaf(k, item)
+    // Pergola of grey oak behind the gate on Magrath Avenue, on two posts inside the piers
+    {
+      const [a, b] = backPiers.map((p) => p.at),
+        wood = 'matte:#7d7264',
+        w = Math.hypot(b[0] - a[0], b[1] - a[1])
+      rigid(k, Math.max(k.ground(...a), k.ground(...b)), () =>
+        k.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, yawOf(a, b), () => {
+          for (const x of [-1, 1]) for (const z of [0.42, 1.5]) k.box(x * (w / 2 + 0.02), 1.55, z, 0.13, 3.3, 0.13, wood)
+          for (const z of [0.42, 1.5]) k.box(0, 3.16, z, w + 0.7, 0.2, 0.07, wood)
+          for (let i = 0; i < 9; i++) k.box((i / 8 - 0.5) * (w + 0.3), 3.33, 0.96, 0.06, 0.16, 1.9, wood)
+        })
+      )
+    }
     yield
     // Arch of iron over the garden gate of Wentworth House, whose leaf stands open.
     {

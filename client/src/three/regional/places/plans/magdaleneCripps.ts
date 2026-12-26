@@ -88,6 +88,8 @@ export const houseRails: Vec2[][] = [
   ],
 ]
 export const arch = { from: [-18.2, -883.7] as Vec2, to: [-17, -884.1] as Vec2, high: 2.3 }
+/** Its garden leaf, pushed open against the hedge. */
+export const gardenLeaves = [{ from: [-18.16, -883.62], to: [-17.8, -882.55], high: 1.4 }] as { from: Vec2; to: Vec2; high: number }[] // prettier-ignore
 /** College gate beside the house, over the drive. */
 export const drivePiers = [[-11.1, -885.5], [-6.3, -883.6]].map(([x, z]) => ({ at: [x, z] as Vec2, yaw: yawOf([-11.1, -885.5], [-6.3, -883.6]), w: 0.55, high: 2.2, ball: false })) // prettier-ignore
 export const driveLeaves = [
@@ -117,6 +119,8 @@ export const yard: Yard = {
       finish: 'asphalt:#9b9489',
       y: -0.05,
     },
+    // From the garden gate of Wentworth House to its door.
+    { ring: [[-18.05, -884.05], [-17.05, -884.4], [-15.75, -880.15], [-16.75, -879.8]], finish: pinkFlags, y: -0.03 }, // prettier-ignore
     // Lawns between the auditorium and Edward's Court, with a paved edge.
     { ring: [[-28.9, -921.8], [-15.9, -931.8], [-20.4, -937.2], [-34.6, -926.7]], finish: pinkFlags, y: -0.05 }, // prettier-ignore
     { ring: [[-28.6, -923.4], [-17.6, -931.8], [-20.6, -935.4], [-32.4, -926.6]], finish: lawn, y: -0.035 }, // prettier-ignore
@@ -143,7 +147,7 @@ export const yard: Yard = {
     // Wentworth House and the garden behind it.
     hedge(parallel(houseRails[0], 0.6, 6, -0.75), 1.25, 0.6, '#54703f'),
     hedge(parallel(houseRails[1], 0.3, 11.6, -0.75), 1.25, 0.6, '#54703f'),
-    wall([[-29.3, -879.3], [-19.1, -868.6], [-7.1, -859.4]], 1.5, oldWall), // prettier-ignore
+    wall([[-29.3, -879.3], [-19.1, -868.6], [-7.1, -859.4], [-4.9, -867.6], [11.2, -852.9]], 1.5, oldWall), // prettier-ignore
     wall([[-6.1, -883.3], [-5, -880.8], [-1.5, -877.5], [1.5, -877.3], [3.7, -878.2], [12.6, -881.6]], 1.2, oldWall), // prettier-ignore
     // In the angle where the end of Edward's Court stands back from the street.
     hedge(
@@ -192,9 +196,19 @@ const pierBox = (name: string, list: typeof piers) =>
   list.map(({ at, yaw, w, high }, i): [string, Quad, number] => [name + '-' + i, plot(at, yaw, w, w), high])
 const g = (u: Vec2, v: Vec2): Quad => [gallerySide(u[0], v[1]), gallerySide(u[1], v[1]), gallerySide(u[1], v[0]), gallerySide(u[0], v[0])] // prettier-ignore
 export default {
-  bounds: [-111, -964, 14, -858],
+  bounds: [-111, -964, 14, -852],
   ways: ['w137878678', 'w137878679', 'w137878680', 'w137878681', 'w137878682', 'w137878684', 'w137878685', 'w137878686', 'w137878687', 'w137878689', 'w137878690', 'w137878691', 'w137878693', 'w137878694', 'w137878695'], // prettier-ignore
-  trees: [],
+  // Trees of the Fellows' Garden beside the lane, by the crowns of the same survey. Their kinds are not known.
+  trees: [
+    [-84, -825.5, 14.1, 9],
+    [-90.5, -823.5, 12.5, 7.5],
+    [-62.6, -836.6, 14.1, 9],
+    [-62.4, -846.2, 11.5, 7],
+    [-69.4, -844.4, 11.5, 7],
+    [-9, -839.5, 15.7, 9.5],
+    [-3.5, -861.2, 14.2, 8],
+    [4.6, -855.2, 14, 8],
+  ],
   walls: [
     ...walls,
     ...railings.map((line, i): [string, Vec2[], number, number] => ['street-' + i, line, 0.33, 2.1]),
@@ -202,6 +216,7 @@ export default {
     ...leafLine('leaf', leaves),
     ...leafLine('back-leaf', backLeaves),
     ...leafLine('drive-leaf', driveLeaves),
+    ...leafLine('garden-leaf', gardenLeaves),
   ],
   solids: [
     ...solids,
