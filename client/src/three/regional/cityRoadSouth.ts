@@ -5,6 +5,7 @@ import { bush } from './orchardPlants'
 import { chimney, gutter, ridgeTiles, roof, type Plan, type Section } from './earlStreetParts'
 import { downpipe, onFront, type Grade } from './parkerParts'
 import { buff, chalk, coat, face, gault, iron, lead, red, slates, type Entry, type Light } from './prospectParts'
+import { cityBack } from './prospectPlan'
 import { slope } from './wesleyCourt'
 
 // Homes at the south end of City Road: 25a, 25b and 25c beside the planted end of the street and
@@ -132,7 +133,7 @@ const narrow: Record<'a' | 'b' | 'c', Plan> = {
   c: { l: 0, r: 3.67, L: 1.78, R: 5.46, dl: 12.4, dr: 12.2 },
 }
 /** The white walls stand behind the low planters. */
-const set = 0.7
+const set = cityBack
 const section = (y: number): Section => [
   [set, y + 5.12],
   [5, y + 7.7],

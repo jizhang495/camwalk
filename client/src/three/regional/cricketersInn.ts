@@ -8,7 +8,6 @@ import {
   black,
   buff,
   chalk,
-  coat,
   coping,
   dim,
   face,
@@ -34,7 +33,8 @@ import { slope } from './wesleyCourt'
 // https://www.geograph.org.uk/photo/7874248 (28 July 2023), the long side towards the college
 // The rooms and walls of the yard behind follow the 2022 height survey. Their openings are
 // estimates, and so are the exact places of the lower windows in Melbourne Place.
-const green = '#1c3a30',
+const coat = 'render:#f2f1ed',
+  green = '#1c3a30',
   sans = '"Gill Sans","Trebuchet MS",Arial,sans-serif',
   dark = '#26292a'
 /** The side towards Melbourne Place leans in a little over its length. */
@@ -212,9 +212,9 @@ export function cricketers(k: Kit, site: Feature) {
       step = y + 3.2,
       top = y + 4.05,
       mid = (near + far) / 2
-    face(k, [r, far], [l, far], base, step, pale, [
-      { x: 1.8, w: 0.9, sill: y + 1.1, head: y + 2.2, cols: 2, rows: 1 },
-      { x: 5.2, w: 0.9, sill: y + 1.1, head: y + 2.2, cols: 2, rows: 1 },
+    face(k, [0.34, far], [l, far], base, step, pale, [
+      { x: 2.1, w: 0.9, sill: y + 1.1, head: y + 2.2, cols: 2, rows: 1 },
+      { x: 5.5, w: 0.9, sill: y + 1.1, head: y + 2.2, cols: 2, rows: 1 },
     ])
     face(
       k,

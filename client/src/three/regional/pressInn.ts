@@ -85,12 +85,14 @@ function fascia(k: Kit, w: number, y: number, sign: string) {
 }
 
 /** Old red bricks scattered through the patched gable. */
-function patches(k: Kit, w: number, low: number, top: (x: number) => number) {
+function patches(k: Kit, w: number, low: number, top: (x: number) => number, holes: [x: number, half: number, low: number, high: number][]) {
   for (let i = 0; i < 190; i++) {
     const r = (n: number) => ((Math.sin(i * n + n) * 43758.5453) % 1 + 1) % 1
     const x = (r(12.9898) - 0.5) * (w - 0.5),
-      row = Math.floor(r(78.233) * ((top(x) - low - 0.4) / 0.075))
-    k.box(x, low + 0.2 + row * 0.075, 0.001, 0.21, 0.063, 0.006, ['#b9826a', '#c08c70', '#cfa98a', '#a9775f'][i % 4])
+      row = Math.floor(r(78.233) * ((top(x) - low - 0.4) / 0.075)),
+      y = low + 0.2 + row * 0.075
+    if (holes.some(([u, half, from, to]) => Math.abs(x - u) < half && y > from && y < to)) continue
+    k.box(x, y, 0.001, 0.21, 0.063, 0.006, ['#b9826a', '#c08c70', '#cfa98a', '#a9775f'][i % 4])
   }
 }
 
@@ -209,7 +211,10 @@ export function freePress(k: Kit, site: Feature) {
     gable(k, ...east, y + 4.6, slopeTo(span), patchy)
     wall(k, ...east, () => {
       const at = (d: number) => d - span / 2
-      patches(k, span, y + 0.3, (x) => y + 4.9 + 1.5 * (1 - Math.abs(x) / (span / 2)) - 0.2)
+      patches(k, span, y + 0.3, (x) => y + 4.9 + 1.5 * (1 - Math.abs(x) / (span / 2)) - 0.2, [
+        [at(4), 0.72, y + 0.95, y + 2.3],
+        [at(4.7), 0.62, y + 3.3, y + 4.6],
+      ])
       ;['THE', 'FREE', 'PRESS'].forEach((text, i) =>
         letters(k, at(1.75), y + 4.0 - i * 0.44, 0.03, [[0.95, 1.12, 1.4][i], 0.42], text, '#f1efe8', { raised: true })
       )

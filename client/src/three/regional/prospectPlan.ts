@@ -70,24 +70,80 @@ export const cricketTubs: Vec2[] = [
 ]
 
 /** 1 Prospect Row: the front stands back like the houses beside it, with the door across the corner. */
+/** Recess of the shop door between both windows. */
+export const shopDoor = { l: 3.35, r: 5.35, deep: 0.95 }
 export const shop = { edge: 0, front: -1.6, right: 8.55, side: -3.1 }
 const shopWalls = (): Vec2[] => [
   [0, shop.front],
+  [shopDoor.l, shop.front],
+  [shopDoor.l, shop.front - shopDoor.deep],
+  [shopDoor.r, shop.front - shopDoor.deep],
+  [shopDoor.r, shop.front],
   [shop.right, shop.front],
   [8.55, -9.4],
   [8.81, -9.93],
   [-1.97, -8.87],
   [-1.49, shop.side],
 ]
-/** Recess of the shop door between both windows. */
-export const shopDoor = { l: 3.35, r: 5.35, deep: 0.95 }
 
 /** 1 to 6 Prospect Row from the corner shop: how far the wall stands behind the railings. */
-export const row = { edge: 19, back: 1.6, deep: 7.75, rail: 1.5 }
+/** `short` is the depth of No. 3 and of No. 5, and `wing` the west side of the wing behind No. 6. */
+export const row = { edge: 19, back: 1.6, deep: 7.75, rail: 1.5, short: [6.85, 5.05], wing: 41.86 }
 /** The houses from the west: 1, 1a, 2, 3, 4, 5 and 6. */
 export const rowLines = [0, 6.2, 16.5, 22.8, 31, 37, 41.3, 45.5]
 /** Middle of the raised doors and the height of their steps above the pavement. */
 export const rowSteps = [4.95, 10.95, 17.75, 24.1].map((at) => ({ at, half: 0.6, top: 1.2 }))
+
+/**
+ * Railings close the strip before 1 to 4. The door of No. 4 and the paving before 5 and 6 stand
+ * open as far as the low wall of a bin store.
+ */
+export const rowGate: Vec2 = [31.45, 32.75]
+export const rowOpen = 37.05
+export const binWall: Vec2[] = [
+  [42.75, -0.1],
+  [45.38, -0.1],
+  [45.38, -1.5],
+]
+const rowFront: Vec2[] = [
+  [0, 0],
+  [rowGate[0], 0],
+  [rowGate[0], -row.back],
+  [rowGate[1], -row.back],
+  [rowGate[1], 0],
+  [rowOpen, 0],
+  [rowOpen, -row.back],
+  [45.52, -row.back],
+]
+
+/** 25b and 25c City Road: the walls stand behind low planters, with paving at the doors. */
+export const cityB = 'w172019941',
+  cityC = 'w172019953',
+  cityBack = 0.7
+const cityRings: [string, Vec2[]][] = [
+  [
+    cityB,
+    [
+      [0, 0],
+      [2.38, 0],
+      [2.38, -cityBack],
+      [3.78, -cityBack],
+      [4.84, -12.41],
+      [1.12, -12.41],
+    ],
+  ],
+  [
+    cityC,
+    [
+      [0.1, -cityBack],
+      [1.57, -cityBack],
+      [1.57, 0],
+      [3.67, 0],
+      [6.16, -17],
+      [2.1, -17.48],
+    ],
+  ],
+]
 
 /** The Free Press: the bar stands before the wall of the house and has its door across the corner. */
 export const press = { edge: 5, w: 9.76, wall: -0.95, bar: 6.4, corner: [1.3, -1.2] as Vec2, side: -1.75, deep: 8.3 }
@@ -128,11 +184,13 @@ export const prospectRings: [string, Vec2[]][] = [
       const p = points(cricketId),
         [u, v] = [6.35 - cricket.splay, -cricket.splay],
         at = frontFrame(p, cricket.edge)
-      return [...p.slice(1, 6), at(u, 0), at(6.33, v), p[0]]
+      return [...p.slice(0, 6), at(u, 0), at(6.33, v), p[7]]
     })(),
   ],
   [shopId, onMap(shopId, shop.edge, shopWalls())],
   [pressId, onMap(pressId, press.edge, pressWalls)],
+  [rowId, [...onMap(rowId, row.edge, rowFront), ...points(rowId).slice(1, 19)]],
+  ...cityRings.map(([id, line]): [string, Vec2[]] => [id, onMap(id, 0, line)]),
 ]
 
 const frame = (id: string, edge: number): Frame => frontFrame(points(id), edge)
@@ -164,6 +222,8 @@ export const prospectSolids: Solid[] = [
   solidPost('cricket-sign', cricketFrame(...cricketSign), 0.24, 3.3),
   ...cricketTubs.map((p, i) => solidPost('cricket-tub-' + i, cricketFrame(...p), 0.56, 1)),
   ...yardParts.flatMap((line, i) => solidLine('cricket-yard-' + i, line, 0.24, i === 1 ? 2.1 : 2.45)),
+  ...solidLine('row-bins', place(rowFrame, binWall), 0.24, 0.92),
+  ...solidLine('row-bin', place(rowFrame, [[43.3, -0.88], [44.65, -0.88]]), 0.66, 1.05),
   ...solidLine('press-boards', place(pressFrame, pressFence.boards), 0.1, 1.9),
   ...solidLine('press-pales', place(pressFrame, pressFence.pales), 0.1, 1.2),
   ...pressTables.flatMap(([[u, v]], i) =>

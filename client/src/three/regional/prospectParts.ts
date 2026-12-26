@@ -1,6 +1,6 @@
 import { ShapeUtils, Vector2 } from 'three'
 import type { Vec2 } from '../../geo'
-import { opening, panel, sheet, type Opening } from '../blocks/botolphMasonry'
+import { opening, panel, sheet, type Opening, type Point } from '../blocks/botolphMasonry'
 import type { Kit } from '../kit'
 import { archRing, fanlight, flatArch, houseSash, roundHead } from './jesusLaneHouses'
 import { both, brick, door, wall } from './parkerParts'
@@ -155,11 +155,15 @@ export function letters(
 
 /** A flat lid over any outline. */
 export function lid(k: Kit, line: Vec2[], y: number, tint = lead) {
-  for (const [a, b, c] of ShapeUtils.triangulateShape(
+  for (const face of ShapeUtils.triangulateShape(
     line.map(([x, z]) => new Vector2(x, z)),
     []
-  ))
-    k.tri([line[a][0], y, line[a][1]], [line[b][0], y, line[b][1]], [line[c][0], y, line[c][1]], tint)
+  )) {
+    const [a, b, c] = face.map((i): Point => [line[i][0], y, line[i][1]])
+    // The outlines run either way round, but every lid faces the sky.
+    if ((b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]) > 0) k.tri(a, b, c, tint)
+    else k.tri(a, c, b, tint)
+  }
 }
 
 /** Coping along the top of a wall. */

@@ -23,7 +23,7 @@ import {
   type Entry,
   type Light,
 } from './prospectParts'
-import { row, rowLines, rowSteps, shop, shopDoor } from './prospectPlan'
+import { binWall, row, rowGate, rowLines, rowOpen, rowSteps, shop, shopDoor } from './prospectPlan'
 import { slope } from './wesleyCourt'
 
 // The corner shop at 1 Prospect Row and the white houses beside it, 1 to 6 Prospect Row.
@@ -89,7 +89,7 @@ export function cornerShop(k: Kit, site: Feature) {
     const across: [Vec2, Vec2] = [corner, [0, z]]
     brick(k, ...across, base, high - 0.05, steel, [opening(1.06, 1.06, y + 0.12, y + 2.66, 0.55)], (o) => {
       roundHead(k, o.x, o.head - 0.53, 0.53, 0.53, 0.55, steel, steel)
-      k.box(o.x, y + 1.4, -0.53, 1.06, 2.7, 0.05, '#17191b')
+      k.box(o.x, y + 1.4, -0.535, 1.03, 2.7, 0.05, '#17191b')
       for (const s of both) k.box(o.x + s * 0.22, y + 1.14, -0.49, 0.42, 2, 0.05, 'enamel:#22262b')
       for (const s of both) panel(k, o.x + s * 0.22, y + 1.5, -0.46, 0.26, 1.05, 'glass:#3b4147')
       k.cyl(o.x, y + 0.03, 0.02, 0.72, 0.74, 0.17, 'stone:#aaa495', 20)
@@ -150,9 +150,9 @@ function window(k: Kit, a: number, b: number, y: number, base: number) {
     step = w / n
   for (let i = 0; i < n; i++) {
     const x = a + (i + 0.5) * step
-    panel(k, x, y + 1.45, -0.053, step - 0.12, 1.12, '#b4c4c2', 0.95, 0.9)
-    panel(k, x, y + 2.18, -0.053, step - 0.12, 0.3, '#a9b0ad', 0.9, 0.8)
-    for (let j = 0; j < 5; j++) panel(k, x, y + 2.07 + j * 0.055, -0.05, step - 0.12, 0.012, '#7f8785')
+    panel(k, x, y + 1.45, -0.053, step - 0.12, 1.12, '#8fa3a1', 0.95, 0.8)
+    panel(k, x, y + 2.18, -0.053, step - 0.12, 0.3, '#8b9390', 0.9, 0.8)
+    for (let j = 0; j < 5; j++) panel(k, x, y + 2.07 + j * 0.055, -0.05, step - 0.12, 0.012, '#6c7472')
   }
   for (let i = 0; i <= n; i++) k.box(a + i * step, y + 1.82, -0.02, 0.055, 1.95, 0.08, dark)
   for (const v of [2.36, 2.76]) k.box(mid, y + v, -0.02, w, 0.06, 0.09, dark)
@@ -201,7 +201,7 @@ export function prospectTerrace(k: Kit, site: Feature) {
       const grade: Grade = (x, z) => street(x, z - row.back),
         y = grade(15, 1.8),
         deep = row.deep,
-        [, , , west, four, five, six, end] = rowLines,
+        [, , , three, west, four, five, end] = rowLines,
         eaves = y + 6.72
       const sixes = (x: number, w: number, sill: number, head: number, h: House, cap?: string): Light => ({
         x,
@@ -256,8 +256,8 @@ export function prospectTerrace(k: Kit, site: Feature) {
         base,
         tall,
         coat,
-        [32.1, 35.25].flatMap((x) => [pair(x, 3.5, 5.15), pair(x, 6.2, 7.85)]).concat(pair(35.25, 0.95, 2.6)),
-        [{ x: 32.1, w: 0.95, floor: p, head: p + 2.4, tint: 'enamel:#9aa39f', light: 0.4 }]
+        [1.1, 4.25].flatMap((x) => [pair(x, 3.5, 5.15), pair(x, 6.2, 7.85)]).concat(pair(4.25, 0.95, 2.6)),
+        [{ x: 1.1, w: 0.95, floor: p, head: p + 2.4, tint: 'enamel:#9aa39f', light: 0.4 }]
       )
       k.box(34, y + 3.55, 0.01, 0.42, 0.26, 0.03, '#dddbd2')
       const q = level(38.05),
@@ -278,10 +278,10 @@ export function prospectTerrace(k: Kit, site: Feature) {
         base,
         cottage,
         coat,
-        [plastic(39.7, 0.9, 3.5, 4.95), plastic(39.8, 1.05, 0.95, 2.5), plastic(43.9, 1, 3.5, 4.95), plastic(44, 1.2, 0.95, 2.55)],
+        [plastic(2.7, 0.9, 3.5, 4.95), plastic(2.8, 1.05, 0.95, 2.5), plastic(6.9, 1, 3.5, 4.95), plastic(7, 1.2, 0.95, 2.55)],
         [
-          { x: 38.05, w: 0.92, floor: q, head: q + 2.3, tint: 'enamel:#e8e6e0', light: 0.28 },
-          { x: 42.1, w: 0.92, floor: s, head: s + 2.3, tint: 'enamel:#3a4650', light: 0.28 },
+          { x: 1.05, w: 0.92, floor: q, head: q + 2.3, tint: 'enamel:#e8e6e0', light: 0.28 },
+          { x: 5.1, w: 0.92, floor: s, head: s + 2.3, tint: 'enamel:#3a4650', light: 0.28 },
         ]
       )
       streetPlate(k, end - 0.85, y + 3.15, 1.25, 'PROSPECT ROW')
@@ -289,32 +289,35 @@ export function prospectTerrace(k: Kit, site: Feature) {
       downpipe(k, four + 0.12, 0, q, cottage - 0.1, '#e4e2da')
 
       // Roofs with their gables and party walls, from the street to the yards.
-      const roof = (l: number, r: number, [a, b, c]: number[], ends: [string, string]) => {
+      const roof = (l: number, r: number, [a, b, d]: number[], back: number, ends: [string, string]) => {
         const mid = 3.75,
           rise = (b - a) / mid,
-          drop = (b - c) / (deep - mid)
+          drop = (b - d) / (deep - mid),
+          c = b - drop * (back - mid)
         slope(k, slates, [l, a - 0.18 * rise, 0.18], [r, a - 0.18 * rise, 0.18], [r, b, -mid], [l, b, -mid])
-        slope(k, slates, [r, c - 0.15 * drop, -deep - 0.15], [l, c - 0.15 * drop, -deep - 0.15], [l, b, -mid], [r, b, -mid])
+        slope(k, slates, [r, c - 0.15 * drop, -back - 0.15], [l, c - 0.15 * drop, -back - 0.15], [l, b, -mid], [r, b, -mid])
         ridgeTiles(k, l, r, mid, b)
         const line: [number, number][] = [
           [0, a - 0.05],
           [mid, b - 0.05],
-          [deep, c - 0.05],
+          [back, c - 0.05],
         ]
-        gable(k, [r, 0], [r, -deep], base, line, ends[1])
-        gable(k, [l, -deep], [l, 0], base, line.map(([d, v]): [number, number] => [deep - d, v]).reverse(), ends[0])
+        gable(k, [r, 0], [r, -back], base, line, ends[1])
+        gable(k, [l, -back], [l, 0], base, line.map(([d, v]): [number, number] => [back - d, v]).reverse(), ends[0])
       }
       const render = 'plaster:#c9c2b2'
-      roof(0, west, [eaves + 0.04, y + 8.32, y + 6.5], [coat, gault])
-      roof(west + 0.012, four, [tall + 0.04, y + 9.75, y + 8.25], [render, render])
-      roof(four + 0.012, end, [cottage + 0.04, y + 6.55, y + 5.6], [coat, coat])
+      roof(0, three, [eaves + 0.04, y + 8.32, y + 6.5], deep, [coat, gault])
+      roof(three, west, [eaves + 0.04, y + 8.32, y + 6.5], row.short[0], [gault, gault])
+      roof(west + 0.012, four, [tall + 0.04, y + 9.75, y + 8.25], deep, [render, render])
+      roof(four + 0.012, row.wing, [cottage + 0.04, y + 6.55, y + 5.6], row.short[1], [coat, coat])
+      roof(row.wing, end, [cottage + 0.04, y + 6.55, y + 5.6], deep, [coat, coat])
       gutter(k, 0, west, 0, eaves, 'metal:#6f7678', '#6f767a')
       gutter(k, west, four, 0, tall)
       gutter(k, four, end, 0, cottage)
 
       // Stacks. The first stands white on the west gable, as wide as the shop below is deep.
       k.box(0.36, y + 8.1, -3.55, 0.7, 1.7, 2.9, coat)
-      chimney(k, 0.36, 3.55, [0.7, 2.9], y + 8.9, y + 9.55, [red, buff, red, buff, red], gault, 0.68)
+      chimney(k, 0.36, 3.55, [0.7, 2.9], y + 8.96, y + 9.55, [red, buff, red, buff, red], gault, 0.68)
       for (const [x, size, top, pots] of [
         [rowLines[1] + 0.1, [0.66, 1.15], 9.4, [red, red, red]],
         [rowLines[2] + 0.1, [0.66, 1.15], 9.3, [buff, buff, red]],
@@ -364,20 +367,20 @@ function rears(k: Kit, base: number, y: number, grade: Grade) {
   const deep = row.deep,
     back = (d: number) => d - row.back
   const yard: [number, number, number, string][] = [
-    [0, 31, 6.5, gault],
+    [0, 22.8, 6.5, gault],
+    [22.8, 31, 7, gault],
     [31, 37, 8.25, gault],
-    [37, 41.86, 5.6, coat],
+    [37, row.wing, 6.25, coat],
   ]
   const wings: [l: number, r: number, to: number, eaves: number, ridge: number | undefined, tint: string][] = [
-    [0, 18.25, back(9.42), 2.9, undefined, gault],
     [18.25, 23.1, back(14.55), 5.1, 6, gault],
-    [23.1, 25.95, back(8.48), 2.9, undefined, gault],
     [25.95, 32.87, back(11.65), 4.6, 5.5, gault],
     [27.36, 32.87, back(22.3), 2.8, undefined, gault],
     [32.87, 35.66, back(16.93), 4.9, undefined, gault],
     [35.66, 37.75, back(10.41), 3.2, undefined, gault],
   ]
-  for (const [l, r, top, tint] of yard) {
+  for (const [i, [l, r, top, tint]] of yard.entries()) {
+    const deep = i % 2 ? row.short[(i - 1) / 2] : row.deep
     const n = Math.round((r - l) / 3.4)
     face(
       k,
@@ -397,8 +400,8 @@ function rears(k: Kit, base: number, y: number, grade: Grade) {
     )
   }
   for (const [l, r, to, low, ridge, tint] of wings) {
-    if (to < deep) continue
-    const near = l === 27.36 ? back(11.65) : deep,
+    // The last low room fills the corner behind No. 5.
+    const near = r === 37.75 ? row.short[1] : l === 27.36 ? back(11.65) : l > 22 && l < 27 ? row.short[0] : deep,
       top = y + low,
       w = r - l,
       mid = (l + r) / 2,
@@ -426,7 +429,7 @@ function rears(k: Kit, base: number, y: number, grade: Grade) {
   }
 
   // The two-storey wing behind 6, with a plain gable to the north.
-  const [l, r, to] = [41.86, 45.46, back(13.92)],
+  const [l, r, to] = [row.wing, 45.46, back(13.92)],
     top = y + 5.35,
     peak = y + 6.35,
     mid = (l + r) / 2
@@ -438,7 +441,7 @@ function rears(k: Kit, base: number, y: number, grade: Grade) {
     { x: 1.8, w: 0.95, sill: y + 3.4, head: y + 4.7, cols: 1, rows: 1 },
     { x: 1.8, w: 1, sill: y + 1, head: y + 2.3, cols: 1, rows: 1 },
   ])
-  face(k, [l, -to], [l, -deep], base, top, coat, [{ x: 2.4, w: 0.9, sill: y + 3.5, head: y + 4.7, cols: 1, rows: 1 }], [
+  face(k, [l, -to], [l, -row.short[1]], base, top, coat, [{ x: 2.4, w: 0.9, sill: y + 3.5, head: y + 4.7, cols: 1, rows: 1 }], [
     { x: 4.2, w: 0.9, floor: grade(41.5, -9) + 0.08, head: y + 2.2, tint: 'enamel:#4d564f', light: 0.02 },
   ])
   gable(k, [r, -to], [l, -to], top - 0.02, [[0, top], [(r - l) / 2, peak], [r - l, top]], coat)
@@ -460,19 +463,20 @@ function areas(k: Kit, grade: Grade) {
     cuts = rowSteps.map(({ at, half }): Vec2 => [at - half, at + half]),
     spans: Vec2[] = []
   let from = 0.06
-  for (const [l, r] of [...cuts, [31.5, 32.75], [37.5, 38.65]] as Vec2[]) {
+  for (const [l, r] of [...cuts, rowGate]) {
     if (l - from > 0.3) spans.push([from, l])
     from = r
   }
-  spans.push([from, 41.45])
+  spans.push([from, rowOpen])
   for (const [l, r] of spans) areaRail(k, l, r, rail, grade, 1.02)
-  // The west end returns to the wall of the gable.
-  for (let i = 0; i < 10; i++) {
-    const z = 0.1 + i * 0.15,
-      v = grade(0.06, z)
-    k.box(0.06, v + 0.55, z, 0.019, 1, 0.019, iron)
+  // The railings return to the wall at both ends and on both sides of the gate to No. 4.
+  for (const x of [0.06, rowGate[0] - 0.04, rowGate[1] + 0.04, rowOpen - 0.04]) {
+    for (let i = 0; i < 10; i++) {
+      const z = 0.1 + i * 0.15
+      k.box(x, grade(x, z) + 0.55, z, 0.019, 1, 0.019, iron)
+    }
+    for (const v of [0.3, 0.86]) k.box(x, grade(x, 0.8) + v, rail / 2, 0.036, 0.032, rail, iron)
   }
-  for (const v of [0.3, 0.86]) k.box(0.06, grade(0.06, 0.8) + v, rail / 2, 0.036, 0.032, rail, iron)
   for (const { at, half, top } of rowSteps) {
     const v = grade(at, 1.7)
     stoop(k, at, half, v + top, v, rail + 0.06)
@@ -487,10 +491,9 @@ function areas(k: Kit, grade: Grade) {
   }
   // Low brick wall with red copings round the strip before the east end.
   const wallTint = 'stock:#cdb79a'
-  for (const [a, b] of [
-    [[42.75, rail], [45.5, rail]],
-    [[45.38, rail], [45.38, 0]],
-  ] as [Vec2, Vec2][]) {
+  const line = binWall.map(([u, v]): Vec2 => [u, v + row.back])
+  for (const [i, b] of line.slice(1).entries()) {
+    const a = line[i]
     const v = grade((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
     wall(k, a, b, (w) => {
       k.box(0, v + 0.33, 0, w, 1.02, 0.22, wallTint)

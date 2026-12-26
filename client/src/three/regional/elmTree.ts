@@ -32,8 +32,8 @@ import { slope } from './wesleyCourt'
 // https://www.geograph.org.uk/photo/8199575 (23 November 2025), the link and the wing beyond
 // The lettering is that of 2022 to 2025. The windows towards the college and the west end are
 // estimates, because no photograph shows them.
-const cream = 'plaster:#ece6db',
-  green = 'plaster:#8fb48c',
+const cream = 'render:#f3eddf',
+  green = 'render:#9cc49a',
   grey = '#8b93a1',
   foot = '#3f474a',
   sans = '"Gill Sans","Trebuchet MS",Arial,sans-serif'

@@ -63,7 +63,7 @@ export function glassWorks(k: Kit, site: Feature) {
     // The range behind it, with its ridge along the plot.
     const far = 16.5,
       l = -0.02
-    face(k, [w, 0], [7.39, -10.82], base, y + 3.1, gault)
+    face(k, [w - 0.03, 0], [7.36, -10.82], base, y + 3.1, gault)
     face(k, [0.16, -8.23], [0, 0], base, y + 3.9, gault)
     const tail: Vec2[] = [
       [7.39, -10.82],
