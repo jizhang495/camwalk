@@ -8,13 +8,11 @@ import {
   flat,
   ground,
   on,
-
   roof,
   sheet,
   slope,
   wall,
   white,
-
   type Light,
   type Look,
 } from './defrevilleParts'
@@ -35,7 +33,7 @@ import { court as tree, tree as plant } from './sidgwickPlanting'
 // Measured: ridges, eaves, hips and the narrower south end in the Environment Agency 1 m survey of
 // 11 December 2019. Estimates: the stairs on the south side, the ground floor of the east side, the
 // south end and the planting away from that photograph.
-const brick = coat('gault:#c3a366'),
+const brick = coat('gault:#bfa574'),
   slates = coat('slate:#6f675f'),
   teal = '#3f8296',
   cream = '#ece5cd',
@@ -64,7 +62,19 @@ const tall = (x: number, list = heads): Opening[] => list.map((h) => ({ x, w: 0.
 /** Heights of the cream courses: over each head and under the next row of sills. */
 const courses = (list: number[]) => [list[0] + 0.07, list[1] - 1.98, list[1] + 0.07, list[2] - 1.98]
 
-function side(k: Kit, a: Vec2, b: Vec2, tops: number | Vec2[], openings: Opening[], { base = -0.9, bands = courses(heads), more }: { base?: number; bands?: number[]; more?: (w: number) => void } = {}) { // prettier-ignore
+function side(
+  k: Kit,
+  a: Vec2,
+  b: Vec2,
+  tops: number | Vec2[],
+  openings: Opening[],
+  {
+    base = -0.9,
+    bands = courses(heads),
+    more,
+  }: { base?: number; bands?: number[]; more?: (w: number) => void } = {}
+) {
+  // prettier-ignore
   const roofline = typeof tops === 'number' ? tops : Math.min(...tops.map((p) => p[1]))
   wall(k, a, b, tops, look, {
     base,
@@ -113,7 +123,17 @@ function bay(k: Kit, x: number, w: number, out: number, up = 0, cols = 2) {
     const z = out / 2
     for (const [a, b] of floors) k.box(x + s, (a + b) / 2, z - 0.02, 0.03, b - a, out - 0.14, glass)
     for (const y of [low + 0.06, 5.15 + up, top - 0.06]) k.box(x + s, y, z, 0.05, 0.12, out, teal)
-    k.rod(x + (s ? w - 0.12 : 0.12), low - 0.45, 0.02, x + (s ? w - 0.12 : 0.12), low, out - 0.06, 0.045, teal, 6)
+    k.rod(
+      x + (s ? w - 0.12 : 0.12),
+      low - 0.45,
+      0.02,
+      x + (s ? w - 0.12 : 0.12),
+      low,
+      out - 0.06,
+      0.045,
+      teal,
+      6
+    )
   }
 }
 /** Bay round a corner of the front. `turn` is true for the one on the right. */
@@ -125,13 +145,28 @@ function cornerBay(k: Kit, corner: number, right: boolean) {
   on(k, [a, -out], [b, -out], (l) => glazing(k, l, low, top, upper, 2))
   if (right) on(k, [b, -out], [b, w], (l) => glazing(k, l, low, top, upper, 2))
   else on(k, [a, w], [a, -out], (l) => glazing(k, l, low, top, upper, 2))
-  for (const [u, v, s, t] of right
+  for (const [
+    u,
+    v,
+    s,
+    t,
+  ] of right
     ? [[a + 0.2, 0, a + 0.2, -out], [corner, w - 0.2, b, w - 0.2], [corner, 0, b, -out]]
     : [[b - 0.2, 0, b - 0.2, -out], [corner, w - 0.2, a, w - 0.2], [corner, 0, a, -out]]) // prettier-ignore
     k.rod(u, low - 0.5, -v, s, low, -t, 0.05, teal, 6)
 }
 /** Boarded gable over a bay, in the frame of its wall, with its roof back to the slope behind. */
-function gablet(k: Kit, x: number, half: number, out: number, foot: number, top: number, plane?: number, pitch = 1) { // prettier-ignore
+function gablet(
+  k: Kit,
+  x: number,
+  half: number,
+  out: number,
+  foot: number,
+  top: number,
+  plane?: number,
+  pitch = 1
+) {
+  // prettier-ignore
   k.tri([x - half, foot, out], [x + half, foot, out], [x, top, out], cream)
   const n = Math.round((2 * half) / 0.6)
   for (let i = 1; i < n; i++) {
@@ -145,7 +180,18 @@ function gablet(k: Kit, x: number, half: number, out: number, foot: number, top:
     // On a gable its roof ends at the wall.
     back = (y: number) => (plane === undefined ? 0 : -Math.max(0.02 - out, (y - plane) / pitch))
   for (const s of [-1, 1]) {
-    k.box(x + (s * half) / 2, (foot + top) / 2 + 0.02, out + 0.14, run + 0.35, 0.24, 0.05, teal, 0, 0, -s * turn)
+    k.box(
+      x + (s * half) / 2,
+      (foot + top) / 2 + 0.02,
+      out + 0.14,
+      run + 0.35,
+      0.24,
+      0.05,
+      teal,
+      0,
+      0,
+      -s * turn
+    )
     const reach = half + 0.25,
       y = foot - (0.25 * (top - foot)) / half
     slope(
@@ -233,14 +279,17 @@ export function aucklandCourt(k: Kit) {
     side(k, [-4.77, 17.78], [-2, 17.78], e, [])
     side(k, [-2, 17.78], [-2, 10.15], gable(7.63, e, 9.5), [...small(1.9), ...tall(5.6, [heads[0]])], { more: () => { bay(k, 4.6, 2, 0.4); gablet(k, 5.6, 1.25, 0.42, 7.45, 8.65) } }) // prettier-ignore
     // Landings with teal boards in the corner beside the main range.
-    side(k, [-2, 10.15], [0, 10.15], e, [], { more: () => { // prettier-ignore
-      for (const y of [2.6, 5.3]) {
+    side(k, [-2, 10.15], [0, 10.15], e, [], {
+      more: () => {
+        // prettier-ignore
+        for (const y of [2.6, 5.3]) {
         sheet(k, 0.1, 1.95, y, y + 2.1, 0.015, '#2f3436')
         k.box(1, y + 0.08, 0.16, 1.98, 0.2, 0.32, '#b8b2a4')
         k.box(1, y + 0.68, 0.33, 1.98, 1, 0.05, teal)
         k.box(1, y + 1.2, 0.33, 1.98, 0.07, 0.1, dim(teal, 0.85))
       }
-    } })
+      },
+    })
     side(k, [0, 10.15], [0, 0], e, [...tall(5.1), ...tall(8.9, [heads[0]])])
     // Roofs.
     pitched(k, [[-0.45, -0.45], [w + 0.45, -0.45], [w + 0.45, 10.4], [-0.45, 10.4]], planes.map(([a, b, c]): Plane => [a, b, c + lift]), slates) // prettier-ignore
@@ -256,7 +305,11 @@ export function aucklandCourt(k: Kit) {
     const eaves = '#8b8578'
     k.box(w / 2, e - 0.24, 0.24, w + 0.9, 0.05, 0.5, eaves)
     k.box(w / 2, e - 0.17, 0.5, w + 1, 0.11, 0.1, teal)
-    for (const [u, s] of [[0, -1], [w, 1]]) { // prettier-ignore
+    for (const [u, s] of [
+      [0, -1],
+      [w, 1],
+    ]) {
+      // prettier-ignore
       k.box(u + s * 0.24, e - 0.24, -5, 0.44, 0.05, 9.9, eaves)
       k.box(u + s * 0.5, e - 0.17, -5, 0.1, 0.11, 10.4, teal)
     }
@@ -345,5 +398,3 @@ function garden(k: Kit) {
 /** Stand something upright on the ground at a point of the plan. */
 const terrainAt = (k: Kit, u: number, v: number, paint: () => void) =>
   k.at(u, 0, -v, 0, () => rigid(k, k.ground(0, 0), paint))
-
-

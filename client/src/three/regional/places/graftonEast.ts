@@ -7,7 +7,7 @@ import { beds, crossings, fittings, island, yard } from './plans/graftonEast'
 
 // Forecourt of the Grafton Centre on East Road. The plan names the photographs.
 const buff = masonry('brick:#b98a5e'),
-  band = masonry('brick:#8a5f47')
+  band = masonry('brick:#a0714f')
 const close = (ring: Vec2[]) => [...ring, ring[0]]
 
 export default {

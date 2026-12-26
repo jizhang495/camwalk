@@ -184,6 +184,9 @@ function block1983(s: Site) {
     glazing(k, { x: 0.3, w: w - 0.9, low: g(2) + 0.3, top: 3, cols: 2, frame: dark, deep: -0.03 })
   })
 
+  // The end over the low range behind the flats, below the same eaves.
+  front(s, [1025.7, -314.1], point(97), { brick: pink, base: 4, top: 8.2 })
+
   // Slate on all four sides, with a flat roof for the plant inside.
   const ring: Vec2[] = [
     point(97),
@@ -259,13 +262,13 @@ function arcade(s: Site) {
       k.box(x, (g + 2.6) / 2, 0.03, 0.09, 2.6 - g, 0.1, '#50585c')
     for (const x of [3.4, 5.2]) k.box(x, g + 1.15, 0.1, 0.03, 0.5, 0.05, '#cfd3d3')
     // Lettering of the centre itself, photographed in July 2023.
-    k.sign(4.55, 6.9, 0.14, 6.6, 2, 'grafton', 'transparent', '#b9fff3', 0, {
+    k.sign(4.3, 6.9, 0.14, 6, 2.4, 'grafton', 'transparent', '#2fd3c4', 0, {
       font: 'Trebuchet MS,Verdana,sans-serif',
       weight: 800,
       border: false,
       height: 0.72,
     })
-    k.sign(2.2, 8.05, 0.14, 1.4, 0.72, 'the', 'transparent', '#b9fff3', 0, {
+    k.sign(2.15, 8.45, 0.14, 1.5, 0.95, 'the', 'transparent', '#2fd3c4', 0, {
       font: 'Trebuchet MS,Verdana,sans-serif',
       weight: 800,
       border: false,

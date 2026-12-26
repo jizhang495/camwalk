@@ -101,6 +101,11 @@ export function askew(origin: Vec2, v: Vec2, u: Vec2, garden: Parameters<typeof 
   }
 }
 
+/** Bushes of a yard large enough to stop a walker. */
+export const shrubSolids = ({ shrubs = [] }: Yard): NonNullable<PlacePlan['solids']> =>
+  shrubs
+    .filter(([, , size]) => size >= 0.9)
+    .map(([x, z, size], i) => ['shrub-' + i, plot([x, z], 0, 0.9 * size, 0.9 * size), 0.95 * size])
 /** The loose ends of the planted edges of a yard, which reach a little beyond their line. */
 export const leafEnds = ({ edges = [] }: Yard): NonNullable<PlacePlan['walls']> =>
   edges.flatMap(({ kind, line, height, depth = 1 }, i) =>

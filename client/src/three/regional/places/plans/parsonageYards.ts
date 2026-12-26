@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../../../geo'
-import { askew, bushes, type Fittings, fittingSolids, leafEnds } from '../../graftonFittings'
+import { askew, bushes, type Fittings, fittingSolids, leafEnds, shrubSolids } from '../../graftonFittings'
 import { on, type Site } from '../../napierPlan'
 import { four, three } from '../../parsonagePlan'
 import type { PlacePlan } from '../../places'
@@ -111,7 +111,8 @@ const rest: Yard = {
 }
 export const yard = merge(terrace, lower, cottages, ...pairs, west, rest)
 export const fittings: Fittings = { lamps: [[1053.8, -570.6, 4.2]] } // prettier-ignore
-const { walls: lines, solids } = guards(yard)
+const { walls: lines, solids: things } = guards(yard)
+const solids = [...things, ...shrubSolids(yard)]
 const walls = [...lines, ...leafEnds(yard)]
 
 export default {

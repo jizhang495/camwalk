@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../../../geo'
-import { askew, bushes, type Fittings, fittingSolids, leafEnds } from '../../graftonFittings'
+import { askew, bushes, type Fittings, fittingSolids, leafEnds, shrubSolids } from '../../graftonFittings'
 import type { PlacePlan } from '../../places'
 import { guards, merge, parked, type Yard } from '../../yardPlan'
 
@@ -106,7 +106,8 @@ export const fittings: Fittings = {
 }
 /** Lamps with a globe. */
 export const globes: Vec2[] = [[1066.4, -523.8], [1039.4, -513.8], [1078.8, -541.8]] // prettier-ignore
-const { walls: lines, solids } = guards(yard)
+const { walls: lines, solids: things } = guards(yard)
+const solids = [...things, ...shrubSolids(yard)]
 const walls = [...lines, ...leafEnds(yard)]
 
 export default {

@@ -1,4 +1,4 @@
-import { askew, bushes } from '../../graftonFittings'
+import { askew, bushes, shrubSolids } from '../../graftonFittings'
 import type { PlacePlan } from '../../places'
 import { guards, merge, parked, type Yard } from '../../yardPlan'
 
@@ -56,8 +56,8 @@ const rest: Yard = {
     ...bushes([1020.4, -396], [1019.4, -406], 4, 0.9),
     ...bushes([1140.6, -446.4], [1147, -447], 4, 0.7, 1),
     ...bushes([1155.8, -443], [1166, -444.2], 5, 0.7, 3),
-    ...bushes([1216.6, -420.2], [1220.4, -427.6], 4, 0.9, 2),
-    ...bushes([1226.6, -413.4], [1233, -415], 4, 0.9, 4),
+    ...bushes([1216.6, -420.2], [1220.4, -427.6], 4, 0.7, 2),
+    ...bushes([1226.6, -413.4], [1233, -415], 4, 0.7, 4),
   ],
   cars: [
     parked([1015.6, -394], [1012, -394], 1, 1),
@@ -66,7 +66,8 @@ const rest: Yard = {
   ],
 }
 export const yard = merge(gardens, south, rest)
-const { walls, solids } = guards(yard)
+const { walls, solids: things } = guards(yard)
+const solids = [...things, ...shrubSolids(yard)]
 
 export default {
   bounds: [1010, -453, 1237, -353],

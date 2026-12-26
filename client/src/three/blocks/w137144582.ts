@@ -173,7 +173,7 @@ function theatreFront(k: Kit) {
       k.box(way.x, way.top - 0.05, -0.28, way.w, 0.1, 0.1, dim(blue, 0.85))
       k.box(way.x, 0.02, 0.2, way.w + 0.5, 0.24, 0.5, 'stone:#8d7f72')
       // Raised letters, as in all pictures from 2013 to 2018.
-      k.sign(1.86, 3.63, 0.06, 1.72, 0.32, 'CAMBRIDGE', 'transparent', '#c98b3c', 0, { font: 'Arial,Helvetica,sans-serif', weight: 400, height: 0.92, border: false }) // prettier-ignore
+      k.sign(2.05, 3.65, 0.06, 2.3, 0.4, 'CAMBRIDGE', 'transparent', '#d9822b', 0, { font: 'Arial,Helvetica,sans-serif', weight: 400, height: 0.92, border: false }) // prettier-ignore
       k.sign(2.62, 3.13, 0.07, 3.95, 0.62, 'buddhist centre', 'transparent', letters, 0, { font: 'Arial,Helvetica,sans-serif', weight: 700, height: 0.86, border: false, raised: true }) // prettier-ignore
       k.sign(2.66, 2.74, 0.045, 3.3, 0.13, 'BUDDHISM   MEDITATION   YOGA   TAI CHI   MINDFULNESS', 'transparent', letters, 0, { font: 'Arial,Helvetica,sans-serif', weight: 600, height: 0.8, border: false }) // prettier-ignore
       // Notice case beside the doors.

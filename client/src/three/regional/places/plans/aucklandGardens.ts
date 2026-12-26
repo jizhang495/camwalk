@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../../../geo'
-import { askew, bushes, type Fittings, fittingSolids, leafEnds } from '../../graftonFittings'
+import { askew, bushes, type Fittings, fittingSolids, leafEnds, shrubSolids } from '../../graftonFittings'
 import type { PlacePlan } from '../../places'
 import { guards, merge, type Yard } from '../../yardPlan'
 
@@ -127,7 +127,8 @@ export const yard = merge(villas, cottages, road, rest)
 export const fittings: Fittings = { stands: [[[1158.6, -486], [1162.2, -487], 3, [1, 1, 0]]] }
 /** Square bed of the tree in Evening Court. */
 export const bed: Vec2[] = [[1200, -537], [1202, -537], [1202, -535], [1200, -535]] // prettier-ignore
-const { walls: lines, solids } = guards(yard)
+const { walls: lines, solids: things } = guards(yard)
+const solids = [...things, ...shrubSolids(yard)]
 const walls = [...lines, ...leafEnds(yard)]
 
 export default {

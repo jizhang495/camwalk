@@ -1,5 +1,13 @@
 import type { Vec2 } from '../../../../geo'
-import { bushes, type Fittings, fittingSolids, fittingWalls, leafEnds, row } from '../../graftonFittings'
+import {
+  bushes,
+  type Fittings,
+  fittingSolids,
+  fittingWalls,
+  leafEnds,
+  row,
+  shrubSolids,
+} from '../../graftonFittings'
 import type { PlacePlan } from '../../places'
 import { guards, parked, type Yard } from '../../yardPlan'
 
@@ -61,7 +69,8 @@ export const fittings: Fittings = {
   stands: [[[1127.6, -376.8], [1127.4, -380], 3, [1, 0, 1]]],
   hoarding,
 }
-const { walls: lines, solids } = guards(yard)
+const { walls: lines, solids: things } = guards(yard)
+const solids = [...things, ...shrubSolids(yard)]
 const walls = [...lines, ...leafEnds(yard)]
 
 export default {

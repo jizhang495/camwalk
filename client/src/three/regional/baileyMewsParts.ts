@@ -3,7 +3,6 @@ import type { Kit } from '../kit'
 import {
   coat,
   dim,
-
   on,
   panel,
   sheet,
@@ -21,8 +20,8 @@ import { soldiers } from './modernParts'
 
 // Yellow brick, orange gables and dark windows of Bailey Mews. Each front stands in its own frame:
 // u along it, v into the house, and a roof which climbs at 45 degrees from `plane` over v = 0.
-export const buff = coat('gault:#d2ab68'),
-  orange = coat('brick:#c4552f'),
+export const buff = coat('gault:#cbae7c'),
+  orange = coat('brick:#b0583c'),
   slates = coat('slate:#5c5f63')
 export const stone = '#d0c9b8',
   brown = '#33211d',
@@ -59,7 +58,8 @@ export function pane(k: Kit, { x, w, low, top, lights = 1, plain }: Pane, z = -0
     k.box(x + s * (w / 2 - t / 2), y, z + 0.035, t, h, 0.07, frame)
     k.box(x, y + s * (h / 2 - t / 2), z + 0.033, w - 2 * t, t, 0.066, frame)
   }
-  for (let i = 1; i < lights; i++) k.box(x + (i / lights - 0.5) * w, y, z + 0.032, 0.08, h - 2 * t, 0.064, frame)
+  for (let i = 1; i < lights; i++)
+    k.box(x + (i / lights - 0.5) * w, y, z + 0.032, 0.08, h - 2 * t, 0.064, frame)
   if (!plain) k.box(x, low + h * 0.3, z + 0.036, w - 2 * t, 0.075, 0.072, frame)
 }
 /** Yellow brick with dark windows under orange heads. */
@@ -99,7 +99,13 @@ export function under(planes: Plane[], a: Vec2, b: Vec2): Vec2[] {
 }
 
 /** Band, red corners and orange gable on the top of a bay. X runs across it from 0 to w. */
-export function gableTop(k: Kit, w: number, { eaves, peak }: Pick<Levels, 'eaves' | 'peak'>, drop = 2.4, strip = 0.3) {
+export function gableTop(
+  k: Kit,
+  w: number,
+  { eaves, peak }: Pick<Levels, 'eaves' | 'peak'>,
+  drop = 2.4,
+  strip = 0.3
+) {
   for (const s of [0, 1]) corner(k, s ? w - strip : 0, strip, eaves, drop)
   k.box(w / 2, eaves - 0.09, 0.03, w - 0.04, 0.2, 0.12, stone)
   for (const s of [0, 1]) k.box(s ? w - 0.16 : 0.16, eaves - 0.04, 0.05, 0.34, 0.36, 0.2, stone)
@@ -146,7 +152,14 @@ export function saddle(
   [u0, u1]: Vec2,
   front: number,
   { eaves, peak, plane }: Pick<Levels, 'eaves' | 'peak' | 'plane'>,
-  { over = [0.14, 0.14], ahead = 0.12, pitch = 1, cover = slates as Coat, gutter = [true, true], tint = brown } = {}
+  {
+    over = [0.14, 0.14],
+    ahead = 0.12,
+    pitch = 1,
+    cover = slates as Coat,
+    gutter = [true, true],
+    tint = brown,
+  } = {}
 ) {
   const mid = (u0 + u1) / 2,
     rise = (peak - eaves) / (mid - u0),
@@ -188,7 +201,15 @@ export function half(k: Kit, a: number, w: number, front: number, L: Levels, bas
 }
 type Sides = { base?: number; panes?: [boolean, boolean] }
 /** The two sides of a bay, from its front back to the walls beside it. */
-export function flanks(k: Kit, [u0, u1]: Vec2, front: number, [left, right]: Vec2, L: Levels, { base = -0.5, panes = [true, true] }: Sides = {}) { // prettier-ignore
+export function flanks(
+  k: Kit,
+  [u0, u1]: Vec2,
+  front: number,
+  [left, right]: Vec2,
+  L: Levels,
+  { base = -0.5, panes = [true, true] }: Sides = {}
+) {
+  // prettier-ignore
   const small = (x: number): Pane[] => [1, 2].map((i) => ({ x, w: 0.6, ...floor(L, i, 1) }))
   const strip = 0.3
   if (right - front > 0.3)
@@ -261,7 +282,15 @@ type Recess = {
   lights?: number
 }
 /** Wall between two bays, under the main slope. The slates reach out to v = `edge`. */
-export function between(k: Kit, [u0, u1]: Vec2, v: number, L: Levels, edge: number, { at, w = 1.35, open, base = -0.5, lights = 2, top }: Recess) { // prettier-ignore
+export function between(
+  k: Kit,
+  [u0, u1]: Vec2,
+  v: number,
+  L: Levels,
+  edge: number,
+  { at, w = 1.35, open, base = -0.5, lights = 2, top }: Recess
+) {
+  // prettier-ignore
   const height = L.plane + v,
     head = Math.min(L.heads[2], height - 0.1)
   const panes = at.flatMap((x): Pane[] => [
@@ -298,7 +327,8 @@ export function plainSide(
   const rows = L.heads.filter((h) => h < top - 0.02)
   const plain = (a: number, b: number, foot = base) => {
     const n = Math.max(foot > 0 ? 0 : 1, Math.floor((b - a) / step))
-    const panes = Array.from({ length: n }, (_, i) => ((i + 0.5) * (b - a)) / n).flatMap((x, i) =>
+    const panes = Array.from({ length: n }, (_, i) => ((i + 0.5) * (b - a)) / n).flatMap(
+      (x, i) =>
       rows.filter((h) => h - 1.2 > foot).map((h): Pane => ({ x, w: i % 2 ? 0.8 : 1.35, low: h - 1.2, top: h, lights: i % 2 ? 1 : 2, bare: h > top - 0.4 })) // prettier-ignore
     )
     brickWall(k, [a, 0], [b, 0], top, b - a > 1.7 ? panes : [], { base: foot })
@@ -353,4 +383,3 @@ export function ridge(k: Kit, a: number, b: number, v: number, y: number) {
   const n = Math.floor((b - a) / 1.7)
   for (let i = 0; i < n; i++) k.box(a + ((i + 0.5) * (b - a)) / n, y + 0.14, -v, 0.22, 0.12, 0.16, '#474b50')
 }
-

@@ -6,6 +6,7 @@ import {
   door,
   fill,
   front,
+  gable,
   paving,
   rail,
   section,
@@ -43,28 +44,27 @@ const tiled = (out: number, y: number, inset: number, top: number): Cut[] => [
 function east(s: Site, a: Vec2, b: Vec2) {
   const { k } = s
   const g = paving(s, a, b, 16)
-  section(
-    k,
-    [a, b],
-    [
-      [-2.6, -0.3],
-      [-2.6, 3.35, shade],
-      [0.1, 3.3, flat('#8c8578')],
-      [0.15, 4.35, concrete],
-      [-1.4, 4.4, asphalt],
-      [-1.4, 5.85, shade],
-      [0.25, 5.8, flat('#8c8578')],
-      [0.3, 6.75, concrete],
-      [-1.4, 6.8, asphalt],
-      [-1.4, 8.75, shade],
-      ...tiled(1.15, 8.7, 0, 10.1),
-      [-1.4, 10.15, asphalt],
-      [-1.4, 11.45, shade],
-      ...tiled(0.95, 11.35, -0.15, 12.75),
-      [-0.45, 12.8, flat('#5d5853')],
-      [-0.45, deckTop, concrete],
-    ]
-  )
+  const decks: Cut[] = [
+    [-2.6, -0.3],
+    [-2.6, 3.35, shade],
+    [0.1, 3.3, flat('#8c8578')],
+    [0.15, 4.35, concrete],
+    [-1.4, 4.4, asphalt],
+    [-1.4, 5.85, shade],
+    [0.25, 5.8, flat('#8c8578')],
+    [0.3, 6.75, concrete],
+    [-1.4, 6.8, asphalt],
+    [-1.4, 8.75, shade],
+    ...tiled(1.15, 8.7, 0, 10.1),
+    [-1.4, 10.15, asphalt],
+    [-1.4, 11.45, shade],
+    ...tiled(0.95, 11.35, -0.15, 12.75),
+    [-0.45, 12.8, flat('#5d5853')],
+    [-0.45, deckTop, concrete],
+  ]
+  section(k, [a, b], decks)
+  for (const end of ['first', 'last'] as const)
+    gable(k, [a, b], [...decks, [-2.6, deckTop]], end, concrete, 3.3)
   along(k, a, b, (w) => {
     const n = 8
     for (let i = 0; i <= n; i++) {
@@ -164,7 +164,7 @@ export default {
     north(s, p[15], p[17], 6)
     north(s, p[17], p[0], 9.5)
     for (let i = 0; i < 5; i++)
-      front(s, p[i], p[i + 1], { brick: brown, base: 4, top: 12.75, coping: '#a79a84' })
+      front(s, p[i], p[i + 1], { brick: brown, base: i === 4 ? 0 : 4, top: 12.75, coping: '#a79a84' })
     const edge = [...p.slice(0, 7), ...ramp, p[17]]
     fill(k, edge, deckTop, asphalt, false, [well])
     // The well of the ramp is open to the sky.

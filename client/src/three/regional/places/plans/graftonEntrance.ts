@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../../../geo'
-import { type Fittings, fittingSolids, fittingWalls, leafEnds, row } from '../../graftonFittings'
+import { type Fittings, fittingSolids, fittingWalls, leafEnds, row, shrubSolids } from '../../graftonFittings'
 import { north, point } from '../../graftonPlan'
 import type { PlacePlan } from '../../places'
 import { guards, parked, plot, type Yard } from '../../yardPlan'
@@ -56,6 +56,8 @@ export const yard: Yard = {
       finish: 'asphalt:#bdb8af',
     },
     { ring: island, finish: 'pavement:#bdb8ae', y: 0.03 },
+    // Tarmac runs in below the first deck of the car park.
+    { ring: [[1231, -334], [1238.2, -334], [1239.4, -346], [1241.6, -351], [1240.4, -358], [1240, -371], [1231, -371]], finish: 'asphalt:#aaa59c', y: -0.03 }, // prettier-ignore
     { ring: [[1230.6, -393.4], [1236.4, -390.8], [1241.2, -385.4], [1239.6, -384.6], [1235.2, -389.2], [1230.4, -392]], finish: 'soil:#5f4f40', y: -0.012 }, // prettier-ignore
     { ring: [[1249, -361.4], [1254.5, -358.6], [1262, -354.9], [1268.8, -351.8], [1269.4, -358], [1257, -364], [1253, -364], [1252.6, -393], [1248.8, -393], [1248.6, -384]], finish: 'soil:#6b5a49', y: -0.028 }, // prettier-ignore
   ],
@@ -83,7 +85,8 @@ export const fittings: Fittings = {
     [1239.8, -318.4, -1.5, '#2d5f94'],
   ],
 }
-const { walls: lines, solids } = guards(yard)
+const { walls: lines, solids: things } = guards(yard)
+const solids = [...things, ...shrubSolids(yard)]
 const walls = [...lines, ...leafEnds(yard)]
 
 export default {
@@ -106,7 +109,7 @@ export default {
     ]),
     ...machines.map(([p], i): NonNullable<PlacePlan['solids']>[number] => [
       'machine-' + i,
-      plot(p, 0, 0.6, 0.5),
+      plot([p[0] + 0.3, p[1]], 0, 1.1, 0.6),
       1.4,
     ]),
     ['sign', plot(sign, 0, 0.5, 1.1), 4],
