@@ -35,7 +35,7 @@ const pavers = 'herringbone:#e6ecee',
   boards = 'wood:#7d6a55',
   granite = 'stone:#c2b4ac',
   // Worn stones of 10 to 20 cm, larger and darker than those of the green
-  cobble = 'flint:#988c7a'
+  cobble = 'flint:#a8957c'
 
 const stand = (k: Kit, [x, z]: Vec2, yaw: number, paint: () => void) => rigid(k, k.ground(x, z), () => k.at(x, 0, z, yaw, paint))
 
@@ -176,7 +176,15 @@ function furniture(k: Kit) {
     }
     for (const x of [-1, 0, 1]) for (const s of [-1, 1]) k.box(x * (wide / 2 - 0.04), high / 2, s * (deep / 2 - 0.03), 0.08, high + 0.04, 0.08, 'wood:#6b5a48')
     k.box(0, high - 0.08, 0, wide - 0.06, 0.04, deep - 0.06, '#3b3026')
-    for (let i = 0; i < 16; i++) k.ball(((i + 0.5) / 16 - 0.5) * (wide - 0.2), high + 0.02 + (i % 3) * 0.05, ((i % 4) - 1.5) * 0.12, 0.13, 0.12 + (i % 3) * 0.03, 0.12, ['#5d7c43', '#73904f', '#8a9a55'][i % 3])
+    // Narrow leaves of bulbs and grasses
+    for (let i = 0; i < 150; i++) {
+      const x = (((i * 37) % 150) / 149 - 0.5) * (wide - 0.24),
+        z = (((i * 11) % 23) / 22 - 0.5) * (deep - 0.24),
+        turn = i * 2.4,
+        tall = 0.2 + ((i * 7) % 11) * 0.022,
+        [c, s] = [Math.cos(turn), Math.sin(turn)]
+      k.tri([x - s * 0.014, high - 0.07, z + c * 0.014], [x + s * 0.014, high - 0.07, z - c * 0.014], [x + c * tall * 0.38, high - 0.06 + tall, z + s * tall * 0.38], ['#5d7c43', '#73904f', '#8a9a55', '#4c6a3a'][i % 4])
+    }
   })
   stand(k, pole, 0, () => {
     k.cyl(0, 4, 0, 0.095, 0.13, 8.4, 'wood:#5b4c3f', 10)
@@ -214,7 +222,7 @@ function furniture(k: Kit) {
 /** Paving with the stones of the flint scan at the size of cobbles. */
 function cobbles(k: Kit, ring: Vec2[]) {
   const lay = k.tri
-  k.tri = (a, b, c, tint) => lay.call(k, a, b, c, tint, [a, b, c].map(([x, , z]): Vec2 => [x * 1.25, -z * 1.25]))
+  k.tri = (a, b, c, tint) => lay.call(k, a, b, c, tint, [a, b, c].map(([x, , z]): Vec2 => [x * 1.75, -z * 1.75]))
   pave(k, ring, -0.034, cobble)
   k.tri = lay
 }

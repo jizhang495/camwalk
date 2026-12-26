@@ -169,7 +169,7 @@ export function lights(
 export function lapped(k: Kit, outline: (y: number) => P2 | undefined, y0: number, y1: number, tint: string, z = 0) {
   const step = 0.17
   for (let y = y0; y < y1 - 0.01; y += step) {
-    const span = outline(Math.min(y1, y + step / 2))
+    const span = outline(Math.min(y1 + 0.02, y + step + 0.02))
     if (span && span[1] - span[0] > 0.05)
       k.box((span[0] + span[1]) / 2, y + step / 2, z + 0.022, span[1] - span[0], step - 0.006, 0.03, tint, -0.09)
   }

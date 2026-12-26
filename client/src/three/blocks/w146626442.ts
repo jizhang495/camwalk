@@ -3,7 +3,6 @@ import { coat } from '../regional/homeFinish'
 import { brick, tile } from '../regional/honeyHill'
 import { arches, loggia } from '../regional/honeyHillPlan'
 import { both, slope, stage, type Hole, type P2, type Stage, type V3 } from '../regional/laneStage'
-import { archedHead } from '../regional/magdaleneVillage'
 import type { BuildingDetail } from './types'
 
 // Flats for older residents on Honey Hill, C. J. Bourne, 1957 to 1959. Two storeys of
@@ -142,7 +141,7 @@ function greenFront(s: Stage) {
       k.box(8, 0.5, 0.012, 0.22, 0.14, 0.015, dark)
       // Arches of headers with a room behind them
       for (const o of bays) {
-        archedHead(k, { x: o.x, w: o.w, sill: o.y, head: 2.42, depth: arches.wall }, arches.wide / 2, brick, coat('gault:#80705c').tint, 0.23)
+        arch(k, o.x)
         const [l, r] = [o.x - o.w / 2, o.x + o.w / 2],
           spring = 2.42 - arches.wide / 2
         for (const [x, t] of [
@@ -155,6 +154,29 @@ function greenFront(s: Stage) {
     })
   })
 }
+
+/** Round head of an arch, turned in a ring of headers. */
+function arch(k: Kit, x: number) {
+  const r = arches.wide / 2,
+    spring = 2.42 - r,
+    n = 16
+  const at = (i: number): P2 => [x - r * Math.cos((i / n) * Math.PI), spring + r * Math.sin((i / n) * Math.PI)]
+  for (let i = 0; i < n; i++) {
+    const [[a, b], [c, d]] = [at(i), at(i + 1)],
+      [s, e] = [(i / n) * Math.PI * r, ((i + 1) / n) * Math.PI * r]
+    k.tri([a, b, 0], [c, d, 0], [c, 2.42, 0], brick)
+    k.tri([a, b, 0], [c, 2.42, 0], [a, 2.42, 0], brick)
+    // Courses of the underside run through the wall
+    k.tri([c, d, 0], [a, b, 0], [a, b, -arches.wall], brick, [[0, e], [0, s], [arches.wall, s]])
+    k.tri([c, d, 0], [a, b, -arches.wall], [c, d, -arches.wall], brick, [[0, e], [arches.wall, s], [arches.wall, e]])
+  }
+  const headers = 30
+  for (let i = 0; i < headers; i++) {
+    const t = ((i + 0.5) / headers) * Math.PI
+    k.box(x - (r + 0.108) * Math.cos(t), spring + (r + 0.108) * Math.sin(t), 0, 0.074, 0.215, 0.018, ring[(i * 5) % 3], 0, 0, Math.PI / 2 - t)
+  }
+}
+const ring = ['gault:#8b735a', 'gault:#7d6650', 'gault:#977d5f'].map((tint) => coat(tint).tint)
 
 /** Loggia behind the arches, with the doors of two flats. */
 function room(s: Stage) {
@@ -171,7 +193,7 @@ function room(s: Stage) {
     [to, 1],
   ])
     k.box(x + t * 0.05, (s.foot + ceiling) / 2, (back + face) / 2, 0.1, ceiling - s.foot, face - back, brick)
-  k.box(mid, ceiling + 0.05, back / 2, wide + 0.2, 0.1, deep, '#d9d6ca')
+  k.box(mid, ceiling + 0.05, (back + face) / 2, wide + 0.2, 0.1, face - back, '#d9d6ca')
   // Inner faces of the piers and of the wall over the arches
   for (let i = 0; i < 2; i++) {
     const l = arches.at[i] + arches.wide / 2,

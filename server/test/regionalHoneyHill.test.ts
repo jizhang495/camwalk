@@ -116,7 +116,7 @@ test('A walker reaches the doors, the loggia and the lane past the name stone', 
     })
   const way = region.roads.find((r) => r.id === 'w146623241')!
   free(way.points as Vec2[], 0.33, 'the lane')
-  free([lane(2, 4), lane(4.5, 3.4), lane(7, 2.8), lane(12, 2.6), lane(36, 0.8)], 0.33, 'the flags')
+  free([lane(2, 4), lane(4.5, 3), lane(6.3, 2.6), lane(12, 2.6), lane(36, 0.8)], 0.33, 'the flags')
   free([pub(0.2, 1.35), pub(12.6, 1.35)], 0.45, 'the pavement of Pound Hill')
   free([house(1.6, 0.7), house(7, 0.7)], 0.4, 'the garage doors')
   for (const { at } of piers) if (streetClear(...at, 0.1)) faults.push('open pier')
