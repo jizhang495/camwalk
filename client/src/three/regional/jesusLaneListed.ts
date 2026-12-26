@@ -15,7 +15,7 @@ import {
   shaft,
 } from './jesusLaneHouses'
 import { pavement } from './jesusLaneEast'
-import { broadSteps, buff, datum, sweptRail } from './jesusLaneEastParts'
+import { backDoor, broadSteps, buff, datum, sweptRail } from './jesusLaneEastParts'
 import { along, frontLine, pair, pairArea, pairSteps, rearLine, westLine } from './jesusLaneEastPlan'
 import {
   downpipe,
@@ -227,8 +227,7 @@ function garden(k: Kit, site: Feature) {
       plainSash(k, o.x, (o.sill + o.head) / 2, -0.09, o.w, o.head - o.sill)
       k.box(o.x, o.sill - 0.05, 0.02, o.w + 0.14, 0.1, 0.16, stone)
     }
-    k.box(exit.x, (exit.sill + exit.head) / 2, -0.09, exit.w, exit.head - exit.sill, 0.06, blue)
-    k.box(exit.x, exit.head - 0.35, -0.055, exit.w - 0.3, 0.45, 0.016, 'glass:#3a444a')
+    backDoor(k, exit, blue)
     gutter(k, 0, f.w, roof.rear)
     downpipe(k, n === 62 ? 0.12 : f.w - 0.12, g - 0.05, roof.rear - 0.3)
   })

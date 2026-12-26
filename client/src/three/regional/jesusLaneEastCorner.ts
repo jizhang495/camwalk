@@ -2,7 +2,7 @@ import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { streetPlate } from './emmanuelRoadParts'
 import { pots, shaft } from './jesusLaneHouses'
-import { bricks, pavement, rearBrick, stoneBay } from './jesusLaneEast'
+import { bricks, footpath, pavement, rearBrick, stoneBay } from './jesusLaneEast'
 import {
   black,
   cantedBay,
@@ -41,7 +41,6 @@ import {
 import {
   downpipe,
   face,
-  flags,
   gravel,
   gutter,
   hole,
@@ -121,7 +120,7 @@ export function cornerHouse(k: Kit, site: Feature) {
     ].map(([sill, head]) => hole(x, wide, sill, head, 0.2))
   const lights = (list: Hole[]) => {
     for (const o of list) {
-      sash(k, o)
+      sash(k, o, 1, chalk)
       lintel(k, o, chalk)
     }
   }
@@ -283,14 +282,14 @@ export function cornerHouse(k: Kit, site: Feature) {
     slant(k, 0, f.w, 10.7, 10.7, kingLean.eave, heightOn(kingLean, p.fold), sunny)
     verge(k, f.w, kingLean.eave, heightOn(kingLean, p.fold))
     // Small blue plate beside the bay. Its text is too small to read in the photographs.
-    k.box(f.w * 0.5, 1.75, 0.012, 0.19, 0.22, 0.02, 'enamel:#2f7fb5')
+    k.box(f.w * 0.5, 1.75, 0.012, 0.16, 0.2, 0.02, 'enamel:#3f7596')
   })
   on(wallBetween(p.south, p.bend), (f) => {
     const blind = hole(1.28, 0.92, 1.86, 3.97, 0.11)
     wall(k, 0, f.w, f.base, kingTar, tar, [], true)
     wall(k, 0, f.w, kingTar, kingLean.eave - 0.03, sunny, [blind])
     k.at(0, 0, -0.11, 0, () => wall(k, blind.x - 0.46, blind.x + 0.46, blind.sill, blind.head, 'stock:#d3cdb6'))
-    lintel(k, blind, 'portland:#bd9058', { w: 1.26 })
+    lintel(k, blind, 'portland:#cdb083', { w: 1.26 })
     k.box(blind.x, blind.sill - 0.06, 0.03, 1.12, 0.12, 0.2, sillStone)
     streetPlate(k, 0.48, 4.34, 0.82, 'King Street')
     downpipe(k, 0.05, f.ground(0.1, 0.1) - 0.05, kingLean.eave - 0.3)
@@ -339,7 +338,11 @@ export function cornerHouse(k: Kit, site: Feature) {
     k.box(f.w / 2, 12.52, 0.1, f.w, 0.12, 0.14, black)
     downpipe(k, join + 0.12, 3.4, 12.3)
   })
-  on(wallBetween([0.05, -11.85], [0.05, -7.6]), (f) => wall(k, 0, f.w, 10.6, 12.12, tint))
+  on(wallBetween([0.05, -11.85], [0.05, -7.6]), (f) => wall(k, 0, f.w, 10.6, 12.12, sunny))
+  on(wallBetween([0.05, -8.4], p.fold), (f) => {
+    wall(k, 0, f.w, 10.8, wingEave, sunny)
+    gutter(k, 0, f.w, wingEave)
+  })
 
   // The strip of back wall between No. 71 and that range.
   on(lineOf(spot(4.92, -9.4), spot(west, -9.4)), (f) => {
@@ -356,7 +359,7 @@ export function cornerHouse(k: Kit, site: Feature) {
   const { at } = line
   lay(k, [at(0.1, -0.05), at(w, -0.05), at(w, area + 0.1), at(0.1, area + 0.1)], gravel)
   pavement(k, 0, area + 0.08)
-  for (const piece of forecourt) lay(k, piece, flags)
+  for (const piece of forecourt) lay(k, piece, footpath)
   return true
 }
 

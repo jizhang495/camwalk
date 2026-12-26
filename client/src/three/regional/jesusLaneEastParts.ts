@@ -9,7 +9,7 @@ import { slope } from './wesleyCourt'
 // Stone dressings, bays, roofs and ironwork of 64 to 72 Jesus Lane. Heights are
 // metres above the pavement at Nos 64 to 68, like the figures of the plan.
 export { datum }
-export const buff = 'portland:#c9ab7c',
+export const buff = 'portland:#ddcdab',
   chalk = '#e6e2d6',
   sillStone = 'portland:#a9a294',
   black = 'enamel:#22211f',
@@ -90,8 +90,8 @@ export function lintel(k: Kit, o: Hole, tint = buff, { w = o.w + 0.25, high = 0.
 }
 
 /** A hung sash with one pane or two in each half, behind white reveals. */
-export const sash = (k: Kit, o: Hole, columns = 1, rows = 1) =>
-  houseSash(k, o, { columns, rows, trim: white, sill: sillStone, glass: glazing })
+export const sash = (k: Kit, o: Hole, columns = 1, sill = sillStone) =>
+  houseSash(k, o, { columns, rows: 1, trim: white, sill, glass: glazing })
 
 export type BayLook = {
   half: number
@@ -135,7 +135,7 @@ export function cantedBay(k: Kit, f: Face, x: number, b: BayLook) {
       const light = middle || !b.single ? [hole(0, middle ? b.light : w * 0.64, b.sill, b.head, 0.13)] : []
       wall(k, -w / 2, w / 2, b.plinth, b.top, b.stone, light)
       for (const o of light) {
-        sash(k, o, middle ? b.columns : 1)
+        sash(k, o, middle ? b.columns : 1, b.lintels)
         if (b.lintels) lintel(k, o, b.lintels, { w: Math.min(w, o.w + 0.24), high: b.top - b.head - 0.12 })
         else scroll(k, 0, b.head + 0.13, 0.006, 0.1, '#7a6340')
         // The heads of the lights curve down over the jambs.
@@ -223,6 +223,21 @@ export function redDoor(k: Kit, o: Hole, leaf = 3.4) {
     ],
     redLine
   )
+}
+
+/** Back door with a pane over one panel. */
+export function backDoor(k: Kit, { x, w, sill, head, depth }: Hole, tint: string) {
+  const z = -depth,
+    h = head - sill,
+    y = (sill + head) / 2
+  for (const s of both) k.box(x + s * (w / 2 - 0.035), y, z + 0.04, 0.07, h, 0.1, white)
+  k.box(x, head - 0.035, z + 0.04, w - 0.12, 0.07, 0.1, white)
+  k.box(x, y - 0.03, z + 0.01, w - 0.13, h - 0.07, 0.05, tint)
+  k.box(x, sill + h * 0.7, z + 0.037, w - 0.36, h * 0.36, 0.012, 'glass:#3a444a')
+  for (const u of [-0.5, 0.5]) k.box(x + u * (w - 0.36), sill + h * 0.7, z + 0.042, 0.03, h * 0.36, 0.02, tint)
+  k.box(x, sill + h * 0.26, z + 0.038, w - 0.36, h * 0.3, 0.008, '#4c4f52')
+  k.box(x, sill + h * 0.26, z + 0.044, w - 0.41, h * 0.3 - 0.05, 0.012, tint)
+  k.box(x, sill - 0.05, 0.1, w + 0.16, 0.12, 0.3 + depth, 'portland:#a3a196')
 }
 
 /** Brick cornice on small blocks below the gutter. */

@@ -425,7 +425,7 @@ function garden(k: Kit, site: Feature, { rear }: Roof) {
       hole(c - 1.9, 0.98, 4.5, 6.05),
       hole(c + 1.9, 0.98, 4.5, 6.05),
       hole(c + turn * 1.9, 1.04, 1.5, 3.3),
-      hole(c - turn * 0.4, 0.8, 3.2, 4.4),
+      hole(c - turn * 0.45, 0.8, 3.2, 4.4),
     ]
     const g = Math.max(f.ground(c - turn * 1.9, 0.1), f.base + 0.1),
       exit = hole(c - turn * 1.9, 0.95, g + 0.05, g + 2.15, 0.12)

@@ -2,6 +2,7 @@ import type { Feature } from '../../geo'
 import type { Kit } from '../kit'
 import { outline } from './jesusLaneHouses'
 import {
+  backDoor,
   black,
   broadStack,
   broadSteps,
@@ -158,9 +159,10 @@ export function eastHouse(k: Kit, site: Feature) {
   return true
 }
 
-/** Flags from the railings to the road, with a stone kerb along the service road. */
+/** Smooth asphalt before the row and flags before the older pair, with a stone kerb along the service road. */
+export const footpath = 'asphalt:#c6c1b7'
 export function pavement(k: Kit, place: number, near: number) {
-  for (const piece of paving(place, near)) lay(k, piece, flags)
+  for (const piece of paving(place, near)) lay(k, piece, place < 8 ? footpath : flags)
   if (place < 7) for (const piece of paving(place, near, 0.14)) lay(k, piece, 'portland:#a3a19a', -0.03)
 }
 
@@ -231,9 +233,7 @@ function garden(k: Kit, site: Feature) {
     wall(k, 0, w, low, 10.75, rearBrick, [...panes, ...exit, pane], !over)
     for (const o of panes) rearSash(k, o)
     for (const o of exit) {
-      k.box(o.x, (o.sill + o.head) / 2, -0.09, o.w, o.head - o.sill, 0.06, 'enamel:#f0ece0')
-      k.box(o.x, o.head - 0.4, -0.055, o.w - 0.3, 0.55, 0.016, 'glass:#3a444a')
-      k.box(o.x, o.sill - 0.06, 0.12, o.w + 0.2, 0.14, 0.34, 'portland:#a3a196')
+      backDoor(k, o, n % 2 ? 'enamel:#e9e4d6' : 'enamel:#5d1a1e')
     }
     gableWall(k, X, cross, rearBrick, pane, 0.7)
     rearSash(k, pane)

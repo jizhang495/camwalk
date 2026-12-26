@@ -173,6 +173,7 @@ export const forecourt: Vec2[][] = [
   [fold, point, edge[8], edge[9]],
   [bend, fold, edge[9], edge[10]],
   [south, bend, edge[10], edge[11]],
+  [[-0.2, -11.83], edge[11], [-1.2, -13.8], [1.4, -13.25]],
 ].map((piece) => piece.map(([s, v]) => spot(s, v)))
 /** Outer edge of the paving: the service road up to No. 65, then the mapped footway. */
 const outer: Vec2[] = [

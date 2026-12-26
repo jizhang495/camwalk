@@ -52,7 +52,10 @@ import {
 
 const models = [corner, n48, manor, n49, wing, n50, n51, n52, n53, n54, n55, n56, n57, n58, n59, n60, n61]
 const site = (id: string) => region.buildings.find((f) => f.id === id)!
-const near = region.roads.filter((f) => f.points.some(([x, z]) => x > 380 && x < 600 && z > -510 && z < -400))
+// Belmont Place fills the gap beside No. 61 from wall to wall, so it has no kerb to keep clear of.
+const near = region.roads.filter(
+  (f) => f.id !== 'w3993115' && f.points.some(([x, z]) => x > 380 && x < 600 && z > -510 && z < -400)
+)
 const kerb = (p: Vec2, f: (typeof near)[number]) =>
   Math.sqrt(Math.min(...f.points.slice(1).map((b, i) => nearest(...p, f.points[i], b)))) - roadWidth(f) / 2
 
@@ -140,6 +143,9 @@ test('Area railings, lane gates and the corner wall leave the pavements and the 
       assert.ok(!streetClear(...at(u, reach - 0.3), 0.2), `area of ${id} at ${u.toFixed(1)}`)
     }
   }
+  const beside = wallOf('w100355808', 0)
+  for (let u = 0.5; u < beside.w; u += 0.5)
+    assert.ok(streetClear(...beside.at(u, 1.2), 0.45), `Belmont Place at ${u.toFixed(1)}`)
   // The gates stand open, so the lane beside No. 49 can be walked.
   const lane = wallOf('w100357135', 1)
   for (let v = 2.4; v > -9; v -= 0.4) assert.ok(streetClear(...lane.at(-2, v), 0.45), `lane at ${v.toFixed(1)}`)
