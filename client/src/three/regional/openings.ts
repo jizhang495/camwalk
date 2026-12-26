@@ -61,6 +61,7 @@ import { newParkRings } from './newParkPlan'
 import { maypoleRings } from './portugalPlan'
 import { kimberleyRings } from './kimberleyCorners'
 import { maltingLaneRings } from './maltingLanePlan'
+import { flatsId as millCornerId, flatsRing as millCornerRing } from './millCornerPlan'
 import { oneAndTwoRing } from './emmanuelRoadPlan'
 import { beaulandsRings } from './beaulandsPlan'
 import { belvoirRings } from './belvoirBoatsPlan'
@@ -196,6 +197,8 @@ openRings.set('w171463868', sevenARing(points('w171463868')))
 for (const [id, ring] of kimberleyRings) openRings.set(id, ring)
 // The Loft on Malting Lane and the cottages on Church Rate Walk stand behind their mapped lines.
 for (const [id, ring] of maltingLaneRings) openRings.set(id, ring)
+// The flats at 31 Newnham Road have a recessed lobby and no porch, unlike the mapped India House.
+openRings.set(millCornerId, millCornerRing)
 // The corners below the turrets of Richmond Terrace and St John's Road are cut off.
 for (const [id, ring] of richmondRings(points)) openRings.set(id, ring)
 // The houses on Park Parade stand behind front gardens that the map leaves out.

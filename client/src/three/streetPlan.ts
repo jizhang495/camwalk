@@ -41,6 +41,7 @@ import { chapelEdges } from './regional/johnsChapelPlan'
 import { westminsterEdges } from './regional/westminsterPlan'
 import { maltingEdges } from './regional/maltingPlan'
 import { maltingLaneEdges } from './regional/maltingLanePlan'
+import { millCornerEdges } from './regional/millCornerPlan'
 import { newnhamTerraceEdges } from './regional/newnhamTerracePlan'
 import { grantaEdges } from './regional/grantaPlan'
 import { bridgeArcadeEdges } from './regional/bridgeArcadePlan'
@@ -426,6 +427,7 @@ const newerWalls = [
   ...parkParadeEdges(region.buildings),
   ...maltingEdges,
   ...maltingLaneEdges,
+  ...millCornerEdges,
   ...newnhamTerraceEdges,
   ...grantaEdges,
   ...graftonEdges,
