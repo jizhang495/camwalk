@@ -114,27 +114,24 @@ function carpets(k: Kit, w: number, h: number, small: boolean) {
 }
 
 function dreams(k: Kit, w: number, h: number, small: boolean) {
-  const paper = '#e9ebf0',
-    navy = '#2b3270'
-  field(k, 0, 0, w, h, paper)
+  const navy = '#2b3270',
+    serif = 'Georgia,"Times New Roman",serif'
+  field(k, 0, 0, w, h, '#e9ebf0')
   field(k, 0, -h * 0.43, w, h * 0.14, small ? '#2a2358' : '#34488f', 0.004)
-  word(k, 0, h * 0.13, w * 0.84, h * (small ? 0.36 : 0.56), 'Dreams', navy, {
-    font: 'Georgia,"Times New Roman",serif',
-    height: 0.92,
-  })
-  swoosh(k, 0, -h * (small ? 0.13 : 0.17), w * 0.72, h * 0.09, h * 0.022, '#e8a3b4', 0.02)
+  if (small) word(k, 0, h * 0.13, w * 0.84, h * 0.36, 'Dreams', navy, { font: serif, height: 0.92 })
+  else word(k, 0, 0.36, 7.1, 2.15, 'Dreams', navy, { font: serif, height: 0.94, weight: 500 })
+  swoosh(k, 0, -h * (small ? 0.13 : 0.18), w * 0.72, h * 0.09, h * 0.022, '#e8a3b4', 0.02)
 }
 
 function tapi(k: Kit, w: number, h: number, small: boolean) {
-  const ground = '#2a4350'
-  field(k, 0, 0, w, h, ground)
-  const y = small ? h * 0.05 : h * 0.2
-  word(k, 0, y, small ? w * 0.72 : 3.3, small ? h * 0.42 : 1.35, 'Tapi', small ? '#e4e6e4' : '#e9d9bd', {
-    weight: 500,
-    height: 0.86,
-  })
-  if (small) return word(k, 0, -h * 0.32, w * 0.7, h * 0.09, 'CARPETS & FLOORS', '#cfd6d6', { weight: 400 })
-  word(k, 0, -h * 0.24, 3.9, 1.25, 'carpets', '#dfa14d', { weight: 400, height: 0.8 })
+  field(k, 0, 0, w, h, '#2a4350')
+  if (small) {
+    word(k, 0, h * 0.05, w * 0.72, h * 0.42, 'Tapi', '#e4e6e4', { weight: 500, height: 0.86 })
+    word(k, 0, -h * 0.32, w * 0.7, h * 0.09, 'CARPETS & FLOORS', '#cfd6d6', { weight: 400 })
+    return
+  }
+  word(k, 0, 0.6, 3.7, 1.95, 'Tapi', '#e9d9bd', { weight: 500, height: 0.85 })
+  word(k, 0, -0.78, 4.7, 1.55, 'carpets', '#dfa14d', { weight: 400, height: 0.84 })
 }
 
 function craft(k: Kit, w: number, h: number, small: boolean) {

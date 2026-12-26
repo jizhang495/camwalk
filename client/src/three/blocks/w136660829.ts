@@ -14,7 +14,7 @@ const model: BuildingDetail = {
       edge: '#5b2340',
       blade: '#5b2340',
       name: '#5b2340',
-      floor: '#a7a6a1',
+      floor: '#6e6d6a',
       wall: '#8c8a84',
       goods: 'racks',
     }),
