@@ -1,0 +1,35 @@
+{
+  "frontages": [
+    {
+      "name": "Wilberforce Road Athletics Pavilion",
+      "address": "Wilberforce Road Sports Ground, Wilberforce Road, Cambridge CB3 0EQ",
+      "source": "https://www.sport.cam.ac.uk/about-us/plan-your-visit/wilberforce-road-sports-ground",
+      "windows": "The University identifies the Pavilion Room, track and hockey pitches. Pedestrians approach from Adams Road via Hinsley Lane. The pavilion stands between the track on the north and parking to the south, with the original hockey pitch to its west."
+    },
+    {
+      "name": "Clock gable and balcony from the track, Cambridge 2000, 27 June 2000",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6271536.html",
+      "windows": "The photograph shows a dark painted frame with knee braces and diagonal balcony panels. White horizontal boards and small square windows rise above a dark brick base. A glazed booth with a shallow hip projects beneath the clock."
+    },
+    {
+      "name": "University of Cambridge Sport, Events Booking Brochure, March 2026, PDF pages 6 and 7",
+      "source": "https://live-cambridge-sports-cwp.pantheonsite.io/sites/default/files/Events%20Booking%20Brochure.pdf#page=6",
+      "windows": "The aerial, track and room photographs show the long glazed ridge, dark tiled hips, glazed walls on three sides behind the gallery, the clock and small dormers on the lower range. The publication date comes from the PDF metadata. The individual photographs are undated."
+    },
+    {
+      "name": "Cambridge City Council planning report 17/0473/FUL, 7 June 2017, section 2.4",
+      "source": "https://democracy.cambridge.gov.uk/documents/s38745/170473FUL%20-%20Report.pdf#page=2",
+      "windows": "The proposal includes a west balcony and north ground-floor doors. The extent of implementation is uncertain."
+    },
+    {
+      "name": "Wilberforce Road Sports Ground accessible entrance",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/wilberforce-road-sports-ground",
+      "windows": "AccessAble describes a sheltered double doorway with one 75 cm leaf in use. The entrance position along the range is estimated."
+    }
+  ],
+  "issues": [
+    "The 6.8 to 10.8 m regional height range summarises several roofs. The separate high pavilion, entrance bay and L-shaped changing wing follow a 1 m Environment Agency composite DSM crop around British National Grid 543372, 258492. The 7.18 m main eaves, 12.24 m glazed apex, 3.76 m lower eaves and 8.3 m lower ridge are approximate. The footprint is squared to its eight-degree alignment. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+    "The north and east gallery have the clearest views. The car park elevations, changing-room windows, dormer spacing, lobby and service doors, gallery depth, colours and clock details are estimates.",
+    "The booth base and gallery supports stay against the solid footprint. The external stair flights visible on the track side would cross walkable ground and are omitted pending matching collision geometry. No interior access is implied."
+  ]
+}
