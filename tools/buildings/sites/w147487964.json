@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Second Court service block",
+      "address": "Christ's College, St Andrew’s Street, Cambridge",
+      "source": "https://www.christs.cam.ac.uk/sites/default/files/inline-files/Christ%27s%20College%20map%20%28updated%202025%29_1.pdf",
+      "windows": "The college map updated in 2025 places a WC beside the side gate, between the Fellows’ Building and C staircase. The AccessAble guide describes a contrasting signed door, 85 cm clear, with a sloping threshold. https://www.accessable.co.uk/christ-s-college/access-guides/christ-s-college"
+    },
+    {
+      "name": "Wall facing Milton’s Walk",
+      "source": "https://commons.wikimedia.org/wiki/File:Table_tennis_tables,_Christ%27s_Pieces_-_geograph.org.uk_-_4350359.jpg",
+      "windows": "2 February 2015, across the park from the table tennis tables. A high buff wall with a horizontal band and green door stands between the taller college ranges. The college identifies the side gate as members only at https://www.christs.cam.ac.uk/grounds/second-court."
+    }
+  ],
+  "issues": [
+    "The allocation of the WC to this outline follows the map position. The council planning pack of 29 October 2025 shows trees over this corner on pages 4–6. The roof and court elevation are obscured. https://democracy.cambridge.gov.uk/documents/b19123/Planning%20Drawing%20Pack%2029%20Oct%202025%2029th-Oct-2025%2010.00%20Planning.pdf?T=9#page=4",
+    "The low roof, parapet heights, high lights, court door position, brickwork and joinery are estimates. The gate to Milton's Walk is assumed to be in the gap outside the mapped building and the paths are unchanged."
+  ]
+}

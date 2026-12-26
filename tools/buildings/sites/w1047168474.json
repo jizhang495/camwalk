@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Christ’s Pieces Kiosk",
+      "address": "Christ’s Pieces, behind Drummer Street bus station, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Ticket_booth_by_Drummer_Street_bus_station_-_geograph.org.uk_-_4350364.jpg",
+      "windows": "2 February 2015, from the north-east with the bus station canopy behind. Horizontal brown boards, dark green window frames, an angled glazed bay, display panels and a large square canopy under a low, weathered tiled pyramid. The object location on the photograph agrees with the mapped kiosk."
+    },
+    {
+      "name": "Refreshment counter",
+      "source": "https://www.tabletennisengland.co.uk/ping-tables/christs-pieces/",
+      "windows": "Table Tennis England identifies a coffee kiosk next to the tables. The city lists a food and drink kiosk here at https://www.cambridge.gov.uk/bowling-green-kiosk-or-pavilion-problems. The ticket branding in the 2015 view is omitted."
+    }
+  ],
+  "issues": [
+    "The current operator, fit-out, hatch arrangement, rear door and dimensions remain unverified. The cups, bottles and menu illustrations are estimates for the newer use.",
+    "The clipped corners are narrower than in the photograph to stay close to the mapped solid. The projecting canopy has no outlying support posts because the game allows movement beneath it."
+  ]
+}
