@@ -12,7 +12,7 @@ import type { BuildingDetail } from './types'
 // https://commons.wikimedia.org/wiki/File:Round_Church,_Cambridge,_2026.jpg (west front, 6 July 2026)
 // https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre,_Bridge_Street,_Cambridge_(NHLE_Code_1126260)_(October_2025)_(1).jpg (and 2 to 4: west front and turret, 10 October 2025)
 // https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre,_Bridge_Street,_Cambridge_(NHLE_Code_1126260)_(October_2025)_(Doorway).jpg (10 October 2025)
-// https://commons.wikimedia.org/wiki/File:Round_Church_St,_Cambridge_-_geograph.org.uk_-_5906336.jpg (south side, 25 August 2018)
+// https://commons.wikimedia.org/wiki/File:Round_Church_St,_Cambridge_-_geograph.org.uk_-_5906336.jpg (north side, 25 August 2018)
 // https://www.geograph.org.uk/photo/3472379 (south-west buttress and pier, 23 May 2013)
 // https://www.geograph.org.uk/photo/4421177 (three east gables, date not given)
 //

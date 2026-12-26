@@ -76,22 +76,31 @@ function flowers(k: Kit, { x, w, sill }: Hole, seed: number) {
     const u = x + ((i + 0.5) / n - 0.5) * (w - 0.1),
       a = Math.sin(31.7 * (i + seed * 7)),
       b = Math.sin(17.3 * (i + seed * 5))
-    k.ball(u, sill + 0.23 + 0.03 * a, 0.14 + 0.04 * b, 0.085, 0.075, 0.085, ['#5c7a3c', '#6c8a46', '#4e6b36'][i % 3])
-    k.ball(u + 0.03 * b, sill + 0.29 + 0.05 * a, 0.17 + 0.04 * a, 0.032, 0.032, 0.032, i % 3 ? '#cf3d38' : '#f0ece4')
-    if (i % 2) k.ball(u - 0.04, sill + 0.16 + 0.03 * b, 0.23, 0.036, 0.04, 0.036, i % 4 === 1 ? '#c23a3c' : '#6c8a46')
+    k.ball(
+      u,
+      sill + 0.23 + 0.03 * a,
+      0.14 + 0.04 * b,
+      0.085,
+      0.075,
+      0.085,
+      ['#5c7a3c', '#6c8a46', '#4e6b36'][i % 3]
+    )
+    k.ball(
+      u + 0.03 * b,
+      sill + 0.29 + 0.05 * a,
+      0.17 + 0.04 * a,
+      0.032,
+      0.032,
+      0.032,
+      i % 3 ? '#cf3d38' : '#f0ece4'
+    )
+    if (i % 2)
+      k.ball(u - 0.04, sill + 0.16 + 0.03 * b, 0.23, 0.036, 0.04, 0.036, i % 4 === 1 ? '#c23a3c' : '#6c8a46')
   }
 }
 
 // Plain painted wall with square openings, a dark foot and a thin roof edge.
-function wall(
-  k: Kit,
-  l: number,
-  r: number,
-  base: number,
-  top: number,
-  holes: Hole[],
-  tint = white
-) {
+function wall(k: Kit, l: number, r: number, base: number, top: number, holes: Hole[], tint = white) {
   cut(
     k,
     [
@@ -209,7 +218,8 @@ function entrance(k: Kit, site: Feature) {
     const pane = 'plateGlass:#8b989c'
     k.box(l + 0.29, (g + head) / 2, z, 0.5, head - g, 0.012, pane)
     k.box((l + r) / 2, head - 0.06, z + 0.01, r - l, 0.12, 0.09, wood)
-    for (const x of [l + 0.03, l + 0.58, r - 0.03]) k.box(x, (g + head) / 2, z + 0.01, 0.07, head - g, 0.09, wood)
+    for (const x of [l + 0.03, l + 0.58, r - 0.03])
+      k.box(x, (g + head) / 2, z + 0.01, 0.07, head - g, 0.09, wood)
     const leaf = (r - l - 0.66) / 2
     for (const i of [0, 1]) {
       const x = l + 0.62 + leaf * (i + 0.5),
@@ -232,19 +242,39 @@ function entrance(k: Kit, site: Feature) {
     k.box((l + r) / 2 - 0.08, head + 0.16, 0.36, r - l + 0.5, 0.26, 0.76, '#e8e4da')
     k.box((l + r) / 2 - 0.08, head + 0.31, 0.38, r - l + 0.58, 0.05, 0.86, edge)
     k.box((l + r) / 2 - 0.08, head + 0.16, 0.75, r - l + 0.5, 0.26, 0.02, 'enamel:#2f7fb4')
-    k.sign((l + r) / 2 - 0.08, head + 0.16, 0.765, r - l + 0.4, 0.22, 'Jesus Lane Friends Meeting House', '#2c79ab', '#f2f1ec', 0, {
-      pixelsPerMetre: 420,
-      font: 'Georgia,"Times New Roman",serif',
-      weight: 600,
-      height: 0.66,
-      border: false,
-    })
+    k.sign(
+      (l + r) / 2 - 0.08,
+      head + 0.16,
+      0.765,
+      r - l + 0.4,
+      0.22,
+      'Jesus Lane Friends Meeting House',
+      '#2c79ab',
+      '#f2f1ec',
+      0,
+      {
+        pixelsPerMetre: 420,
+        font: 'Georgia,"Times New Roman",serif',
+        weight: 600,
+        height: 0.66,
+        border: false,
+      }
+    )
 
     // Raised letters on the brick.
-    const letters = { font: 'Rockwell,Georgia,serif', weight: 700, border: false, raised: true, pixelsPerMetre: 520 }
+    const letters = {
+      font: 'Rockwell,Georgia,serif',
+      weight: 700,
+      border: false,
+      raised: true,
+      pixelsPerMetre: 520,
+    }
     k.sign(o + 1.13, 3.62, 0.02, 1.5, 0.24, 'QUAKERS', 'transparent', blue, 0, { ...letters, height: 0.92 })
     for (const [i, t] of ['FRIENDS', 'MEETING', 'HOUSE'].entries())
-      k.sign(o + 1.17, 3.37 - i * 0.2, 0.02, 1.12, 0.185, t, 'transparent', '#1f2123', 0, { ...letters, height: 0.88 })
+      k.sign(o + 1.17, 3.37 - i * 0.2, 0.02, 1.12, 0.185, t, 'transparent', '#1f2123', 0, {
+        ...letters,
+        height: 0.88,
+      })
     k.box(o + 0.72, 2.34, 0.012, 0.86, 0.15, 0.018, '#f0efe9')
     k.sign(o + 0.72, 2.34, 0.024, 0.82, 0.13, 'PARK STREET', '#f0efe9', '#25282b', 0, {
       pixelsPerMetre: 520,
@@ -329,7 +359,18 @@ function meetingRoom(k: Kit, site: Feature) {
       const n = 13
       for (let i = 0; i < n; i++) {
         const t = (2 * (i + 0.5)) / n - 1
-        k.box(h.x + t * (h.w / 2 + 0.05), h.head + 0.14, 0.004, h.w / n, 0.27, 0.02, i % 2 ? '#e6e2d7' : '#dfdbcf', 0, 0, -t * 0.2)
+        k.box(
+          h.x + t * (h.w / 2 + 0.05),
+          h.head + 0.14,
+          0.004,
+          h.w / n,
+          0.27,
+          0.02,
+          i % 2 ? '#e6e2d7' : '#dfdbcf',
+          0,
+          0,
+          -t * 0.2
+        )
       }
     }
     reveal(k, ring(slot), 0, -0.1, white)
@@ -337,7 +378,11 @@ function meetingRoom(k: Kit, site: Feature) {
     k.box(slot.x, 2, -0.06, 0.03, 1.1, 0.03, joinery)
     ledge(k, slot, 0.05)
     // The lower wall stands a little forward and ends in uneven courses.
-    const stops = [-w / 2, ...[...lower, slot].flatMap((h) => [h.x - h.w / 2 - 0.12, h.x + h.w / 2 + 0.12]), w / 2].sort((a, b) => a - b)
+    const stops = [
+      -w / 2,
+      ...[...lower, slot].flatMap((h) => [h.x - h.w / 2 - 0.12, h.x + h.w / 2 + 0.12]),
+      w / 2,
+    ].sort((a, b) => a - b)
     for (let i = 0; i < stops.length; i += 2) {
       const [a, b] = [stops[i], stops[i + 1]],
         top = 2.98 - 0.09 * (i % 3)
@@ -433,7 +478,8 @@ function shopfront(k: Kit, w: number, base: number, g: number) {
     mid = (left + w - 0.2) / 2,
     wide = w - 0.2 - left
   k.box(mid, (g + top) / 2, deep, wide, top - g, 0.05, '#bdb4a5')
-  for (const x of [left, w - 0.2]) k.box(x, (g + top) / 2, (near + deep) / 2, 0.05, top - g, near - deep, '#a79e90')
+  for (const x of [left, w - 0.2])
+    k.box(x, (g + top) / 2, (near + deep) / 2, 0.05, top - g, near - deep, '#a79e90')
   k.box(mid, top, (near + deep) / 2, wide, 0.05, near - deep, '#cbc4b7')
   k.box(mid, g - 0.02, (near + deep) / 2, wide, 0.05, near - deep, '#6d5b4a')
   for (const x of [2.9, 5]) k.box(x, top - 0.04, -1.3, 1.3, 0.03, 0.16, '#fff1d2')
@@ -498,7 +544,16 @@ function taylor(k: Kit, site: Feature) {
         wall(k, 0, w, 3.5, eaves - 0.02, windows, pink)
         for (const h of windows) {
           sash(k, h, pink, 1, 1, -0.1, trim)
-          for (const s of both) k.box(h.x + s * (h.w / 2 + 0.07), (h.sill + h.head) / 2, 0.015, 0.14, h.head - h.sill + 0.02, 0.05, trim)
+          for (const s of both)
+            k.box(
+              h.x + s * (h.w / 2 + 0.07),
+              (h.sill + h.head) / 2,
+              0.015,
+              0.14,
+              h.head - h.sill + 0.02,
+              0.05,
+              trim
+            )
           k.box(h.x, h.head + 0.075, 0.02, h.w + 0.3, 0.15, 0.06, trim)
           k.box(h.x, h.head + 0.17, 0.05, h.w + 0.38, 0.05, 0.12, trim)
           k.box(h.x, h.sill - 0.05, 0.05, h.w + 0.34, 0.09, 0.14, trim)
@@ -528,13 +583,25 @@ function taylor(k: Kit, site: Feature) {
     // East gable: local X runs back from the street, seen from the right.
     k.at(w, 0, 0, Math.PI / 2, () => cut(k, gable(deep, ridge.y), [], pink))
     k.at(0, 0, 0, -Math.PI / 2, () =>
-      cut(k, gable(near, ridge.y).map(([q, y]): Vec2 => [-q, y]).reverse(), [], brick)
+      cut(
+        k,
+        gable(near, ridge.y)
+          .map(([q, y]): Vec2 => [-q, y])
+          .reverse(),
+        [],
+        brick
+      )
     )
     const rear = (x: number, X: number, q: number) =>
       k.at((x + X) / 2, 0, -q, Math.PI, () => wall(k, (x - X) / 2, (X - x) / 2, -0.6, roofAt(q), [], pink))
     rear(0, step, near)
     rear(step, w, deep)
-    k.at(step, 0, -(near + deep) / 2, -Math.PI / 2, () =>
+    k.at(
+      step,
+      0,
+      -(near + deep) / 2,
+      -Math.PI / 2,
+      () =>
       cut(k, [[(near - deep) / 2, -0.6], [(deep - near) / 2, -0.6], [(deep - near) / 2, roofAt(near)], [(near - deep) / 2, roofAt(deep)]], [], pink) // prettier-ignore
     )
     k.at(1.5, 0, -near, Math.PI, () => {
@@ -632,7 +699,7 @@ function roofs(k: Kit, site: Feature) {
 const model: BuildingDetail = {
   id: 'w965378222',
   name: 'Jesus Lane Friends Meeting House',
-  aliases: ['Quaker Meeting House, Cambridge', '12 Jesus Lane'],
+  aliases: ['Quaker Meeting House, Cambridge', '11 Jesus Lane', '12 Jesus Lane'],
   view: [194.5, -487.9, 184.5, -482.9, 3.4],
   wall: white,
   roof: felt,

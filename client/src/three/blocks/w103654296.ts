@@ -702,7 +702,7 @@ function eastDrive(k: Kit, corner: Vec2, back: Vec2) {
 const model: BuildingDetail = {
   id: 'w103654296',
   name: '19–22 Jesus Lane',
-  aliases: ['19 Jesus Lane', '20 Jesus Lane', '22 Jesus Lane', 'Marshall Court'],
+  aliases: ['19 Jesus Lane', '20 Jesus Lane', '21 Jesus Lane', '22 Jesus Lane', 'Marshall Court'],
   view: [245.8, -507.3, 238.6, -513.6, 5],
   wall: gault,
   roof: slates,

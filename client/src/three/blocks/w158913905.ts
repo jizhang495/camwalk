@@ -50,8 +50,9 @@ import type { BuildingDetail } from './types'
 // stands beside the library, a timber bell turret rises behind it and three
 // tall arched windows light the ground floor towards the north.
 // https://commons.wikimedia.org/wiki/File:St_John%27s_College_Cambridge_chapel_court_02.JPG
-// https://www.geograph.org.uk/photo/2731250
-// https://c20society.org.uk/?p=34386
+// https://www.geograph.org.uk/photo/6010736 (9 December 2018)
+// https://c20society.org.uk/?p=34386 (undated view by Tim Soar, with
+// the green board of the College Office beside the door)
 
 const brick = 'stock:#c79c88',
   tile = 'slate:#8d7c71',
