@@ -10,7 +10,7 @@ import type { StreetStudy } from '../streetStudies'
 // Measured in the Environment Agency 1 m height survey of 11 December 2019: eaves, ridges, party
 // lines, chimneys, box lofts and the rooms behind each house. The survey shows 84 to 94 as a row
 // of 29 m which stands in line with 76 to 82. The map draws it 6 m shorter and a metre nearer to
-// the road, so it is lengthened to the north here and set back.
+// the road, so it is lengthened to the north here and set back by 0.65 m.
 // Seen in photographs of houses offered for sale: the fronts of 113 to 119 and the backs of 111
 // to 119, 3 to 9 Wetenhall Road from the street, from above and from the garden of no. 3 (2025).
 // The site plan of the application for 3 Wetenhall Road shows the open path between 84 and 82
@@ -143,15 +143,15 @@ export default {
   ],
   // Both sides stood full of cars in the survey and in the photograph.
   parking: [
-    [0, 14, 2.02, 4],
-    [0, 21, 2.02, 1],
-    [0, 31.5, 2.02, 6],
-    [0, 42.5, 2.02, 2],
-    [0, 52, 2.02, 0],
-    [0, 28, -2.02, 5],
-    [0, 38.5, -2.02, 3],
-    [0, 45, -2.02, 1],
-    [0, 55, -2.02, 6],
+    [0, 14, 1.95, 4],
+    [0, 21, 1.95, 1],
+    [0, 31.5, 1.95, 6],
+    [0, 42.5, 1.95, 2],
+    [0, 52, 1.95, 0],
+    [0, 28, -1.95, 5],
+    [0, 38.5, -1.95, 3],
+    [0, 45, -1.95, 1],
+    [0, 55, -1.95, 6],
   ],
   homes: [
     // 111 to 119. The first home is broader and three storeys high at the back.
@@ -235,14 +235,24 @@ export default {
       ridge: 8.2,
       depth: 7.4,
       stretch: [3.9, 0],
-      setBack: 1,
+      // Any further back and the kit takes the mapped front of 96 for a wall before the first window.
+      setBack: 0.65,
       homes: [
         [
           'w133496581',
           'RLRLRL',
           {
             each: {
-              0: { paint: '#3d5a4b', outrigger: half('right', 3.6, 3.4) },
+              // The two walls by hand: the outlines of 94 and 96 overlap where the row runs on.
+              0: {
+                paint: '#3d5a4b',
+                outrigger: half('right', 3.6, 3.4),
+                garden: 'open',
+                fences: [
+                  ['wall', [-1, -1.25], [2.9, -1.24], 0.7, '#dcd8cb'],
+                  ['wall', [4.1, -1.24], [4.45, -1.24], 0.7, '#dcd8cb'],
+                ],
+              },
               1: {
                 paint: '#1f2a3c',
                 wall: warm,
@@ -386,7 +396,7 @@ export default {
           'L',
           {
             paint: '#e3e1d8',
-            flank: 'wall',
+            garden: 'open',
             screen: false,
             add: [
               { at: [0, 4.7, 10.9, 14.6], wing: [2.6, 3.7, 'lean'] },
@@ -400,7 +410,16 @@ export default {
                 },
               },
             ],
-            fences: [['wall', [-1.7, 21.5], [-1.7, 28.6], 1.9, coping]],
+            // A gate beside 94, and boards behind it and across the end of the garden.
+            fences: [
+              ['wall', [-1.7, 21.5], [-1.7, 28.6], 1.9, coping],
+              ['wall', [-1.7, -1.7], [-1.7, 11.35], 0.7, '#dcd8cb'],
+              ['wall', [-1.58, -1.82], [0.35, -1.82], 0.7, '#dcd8cb'],
+              ['wall', [1.55, -1.82], [4.75, -1.81], 0.7, '#dcd8cb'],
+              ['fence', [4.7, 0.6], [5.8, 0.6], 1.8, boards],
+              ['fence', [4.7, 13], [5.9, 13], 1.8, boards],
+              ['fence', [-1.7, 28.6], [5.9, 28.9], 1.8, boards],
+            ],
           },
         ],
       ],
@@ -508,6 +527,8 @@ export default {
               },
               1: { paint: '#e6e4db', garden: 'open', paving: 'block' },
               2: {
+                screen: false,
+                fences: [['fence', [4.67, 0.06], [8.65, 0.06], 1.8, boards]],
                 paint: '#7a2b2b',
                 garden: 'wall',
                 add: [{ at: [0, 2.5, 7.3, 11.2], wing: [2.6, 3.7, 'lean'] }],
@@ -644,13 +665,13 @@ export default {
       edge: 0,
       road: 'w1185838769',
       homes: [
-        ['w374933427', 'C', { eaves: 3.2, ridge: 5 }],
+        ['w374933427', 'C', { eaves: 3.2, ridge: 5, walls: { left: { lower: [[0.5, 3.4, 0]] } } }],
         ['w374933426', 'C', { eaves: 3.1, ridge: 4.3, edge: 3 }],
         ['w1337816005', 'C', { eaves: 2.6, ridge: 2.6, wall: 'zinc:#5d6f63', cover: 'zinc:#74807a' }],
         [
           'w1337816006',
           'C',
-          { stretch: [0, -0.5], eaves: 2.6, ridge: 2.6, wall: 'zinc:#4d6274', cover: 'zinc:#74807a' },
+          { stretch: [0, 0.3], eaves: 2.6, ridge: 2.6, wall: 'zinc:#4d6274', cover: 'zinc:#74807a' },
         ],
         ['w1337816007', 'C', { eaves: 2.6, ridge: 2.6, wall: 'board:#7f8a82', doorStyle: 'plank' }],
         [

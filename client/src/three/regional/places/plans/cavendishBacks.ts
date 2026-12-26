@@ -48,7 +48,7 @@ const r111 = lines(f111, [0, 6.8, 11.3, 15.8, 20.3, 24.33], () => 28),
   r94 = lines(f94, six, () => 30.4),
   // Up to the garden of 3 Wetenhall Road.
   r82 = lines(f82, [0, 5.01, 10.03, 15.04, 20.06], (i) => 31.6 - i * 0.9),
-  r127 = lines(f127, [0, 4.7, 9.5, 14.2], () => 21),
+  r127 = lines(f127, [0, 4.7, 9.5, 16.5], () => 21),
   r5 = lines(w5, [0, 4.95, 9.9, 14.85], () => 28.2)
 
 /** Yards between the front wall and the house: ends along the front and the depth at both. */
@@ -78,8 +78,8 @@ const west = facing(f82),
 const felt = 'matte:#5b5751'
 
 export const yard = merge(
-  slantedGardens({ lines: r111, rears: [12.6, 12.7, 12.7, 12.7, 12.7], seed: 3, thin: 3 }),
-  slantedGardens({ lines: r121, rears: [12, 12, 11], seed: 8, skip: [0], thin: 3 }),
+  slantedGardens({ lines: r111, rears: [7.6, 7.6, 7.6, 7.6, 7.6], seed: 3, deep: 7, thin: 3 }),
+  slantedGardens({ lines: r121, rears: [7.6, 7.6, 7.6], seed: 8, skip: [0], deep: 7, thin: 3 }),
   slantedGardens({
     lines: lines(f125a, [0, 8.8], () => 23),
     rears: [10],
@@ -87,8 +87,8 @@ export const yard = merge(
     skip: [0],
     thin: 3,
   }),
-  slantedGardens({ lines: r94, rears: six.slice(1).map(() => 15.4), seed: 1, thin: 3 }),
-  slantedGardens({ lines: r82, rears: [14.4, 14.4, 14.4, 14.4], seed: 6, thin: 3 }),
+  slantedGardens({ lines: r94, rears: six.slice(1).map(() => 8.05), seed: 1, deep: 7, thin: 3 }),
+  slantedGardens({ lines: r82, rears: [7, 7, 7, 7], seed: 6, deep: 7, thin: 3 }),
   slantedGardens({
     lines: lines(f74, [0, 4.2, 8.44], () => 26.3),
     rears: [14.7, 14.7],
@@ -97,7 +97,7 @@ export const yard = merge(
     thin: 3,
   }),
   slantedGardens({ lines: lines(f127a, [0, 5.77], () => 20), rears: [10.9], seed: 4, thin: 3 }),
-  slantedGardens({ lines: r127, rears: [11.2, 7.3, 11.2], seed: 9, thin: 3 }),
+  slantedGardens({ lines: r127, rears: [7.3, 7.3, 7.3], seed: 9, deep: 7, thin: 3 }),
   // Brick and boards beside the path are drawn with the house.
   slantedGardens({
     lines: lines(f133, [0, 5.63], () => 21),
@@ -106,14 +106,16 @@ export const yard = merge(
     skip: [1],
     thin: 3,
   }),
-  slantedGardens({ lines: r5, rears: [13.8, 13.8, 13.8], seed: 7, thin: 3 }),
+  slantedGardens({ lines: r5, rears: [7.4, 7.4, 7.4], seed: 7, deep: 7, thin: 3 }),
   yards(f111, [0, 6.8, 11.3, 15.8, 20.3, 24.33], [1.2, 1.42], 0, [concrete, bricks, slabs, gravel, grey]),
   yards(f121, [0, 4.8, 9.5, 14.16], [1.5, 2.15], 0, [slabs, grey, concrete]),
-  yards(f94, six, [1.72, 1.44], 1, [gravel, concrete, bricks, grey, slabs, concrete]),
+  yards(f94, six, [1.36, 1.12], 0.65, [gravel, concrete, bricks, grey, slabs, concrete]),
   yards(f82, [0, 5.01, 10.03, 15.04, 20.06], [2, 1.65], 0, [grey, slabs, gravel, concrete]),
   yards(f74, [0, 4.2, 8.44], [1.62, 1.6], 0, [concrete, slabs]),
   yards(w3, [-0.2, 6.8], [2.34, 2.38], 0, [white]),
   yards(w5, [0, 4.95, 9.9, 14.85], [2.54, 2.78], 0, [buff, grey, slabs]),
+  // 127A stands off the street, on the private drive.
+  yards(f127a, [-0.4, 6.2], [5.6, 5.2], 0, [gravel]),
   yards(w15, [-4, 5.3], [2.86, 3.06], 0, [grey]),
   {
     // Tarmac runs on from the pavement to the wall of 72 and the garden wall behind it, and to
