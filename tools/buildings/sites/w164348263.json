@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "Franklin Court",
+      "address": "Charles Babbage Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/38530",
+      "windows": "The view east along the north side of the road on 15 August 2005 shows three levels of vertical boards over pale blockwork, slender horizontal rails at sill height and black window boxes with lower panels. A thin central light separates the outer box from the return glazing on the south end. There are recesses under the overhanging upper floors."
+    },
+    {
+      "name": "Franklin Court west elevation",
+      "source": "https://www.cl.cam.ac.uk/~mrd45/wcam/c05_design_and_access.pdf#page=41",
+      "windows": "Figure 75 of the West Cambridge Design and Access Statement, September 2017, shows three wider projecting stacks, two flatter pairs and a narrow slot towards the north. Some lights have red blinds. Figure 254 on page 134 places Franklin west of the nursery, with the open end of the court facing Charles Babbage Road."
+    },
+    {
+      "name": "Franklin Court and Fawcett Court",
+      "source": "https://www.geograph.org.uk/photo/7929059",
+      "windows": "The 21 August 2024 view west from the junction shows dark brown boards on the matching Fawcett wings. This later finish informs the tint at Franklin, which is further down the street."
+    }
+  ],
+  "issues": [
+    "The 2022 Environment Agency composite gives 10.3 to 11.5 m for the whole footprint. The 11.4 m wings and 8.55 m link follow the photographed storey counts and the roof step modelled on adjacent Fawcett Court. The lower roof height is an estimate.",
+    "The east, inner and rear openings, stair screens, blinds, plaque lettering and widths of the recesses are inferred from the west and south views and the neighbouring court. The corner porches are compressed within the mapped solid. No gate or planting is added across the walk."
+  ],
+  "lastVerified": "2026-12-26"
+}
