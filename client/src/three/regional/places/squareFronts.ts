@@ -69,7 +69,7 @@ const place: Place = {
     for (const { at, yaw, high } of piers)
       rigid(k, k.ground(...at), () =>
         k.at(at[0], 0, at[1], yaw, () => {
-          k.box(0, high / 2 - 0.1, 0, 0.34, high + 0.1, 0.34, 'stock:#c3b594')
+          k.box(0, high / 2 - 0.1, 0, 0.34, high + 0.1, 0.34, 'stock:#c6c5b4')
           k.box(0, high - 0.03, 0, 0.42, 0.08, 0.42, 'stone:#bdb5a3')
         })
       )

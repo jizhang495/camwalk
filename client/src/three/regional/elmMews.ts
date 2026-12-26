@@ -11,10 +11,10 @@ import { slope } from './wesleyCourt'
 // Pale buff brick with flush joints under seamed zinc. Each low gable has its ridge to one side.
 // Heights are estimates from the photographs, because the height survey of 2022 is older than the
 // homes. So are all openings away from the lane. The architect was not found.
-const buff = 'stock:#efe3c6',
+const buff = 'stock:#f1f3ec',
   zinc = 'metal:#8f999f',
   fold = 'metal:#7c868c',
-  stone = 'stone:#ddd2ba',
+  stone = 'matte:#e6e0d1',
   black = 'enamel:#2b2f33',
   frame = 'enamel:#3a3f43'
 
@@ -415,7 +415,7 @@ const homes: Record<string, Home> = {
       ]
       for (let i = 1; i < ring.length; i++) {
         const [a, b] = [ring[i - 1], ring[i]]
-        brick(k, a, b, 3.15, 5.35, i === 1 ? 'glass:#46525a' : zinc)
+        brick(k, a, b, 3.15, 5.35, i === 1 ? 'glass:#46525a' : 'matte:#8f999f')
       }
       for (const y of [3.15, 5.35]) {
         const p = ring.map(([x, w]): Point => [x, y, w])

@@ -7,11 +7,11 @@ import { slope } from './wesleyCourt'
 
 // Parts of the terraces at the south and east of New Square and in Jesus Terrace: the pediment
 // over the middle pair, brick rear walls and the many small rooms in the yards.
-export const sooty = 'stock:#b1a68c',
-  arches = 'stock:#d6c69b',
-  clean = 'stock:#d3c5a0',
+export const sooty = 'stock:#b6bbb3',
+  arches = 'stock:#fff6d6',
+  clean = 'stock:#e2dfc6',
   dark = '#2c2b29',
-  white = 'plaster:#efece2'
+  white = 'enamel:#efede6'
 export type Vec = [number, number]
 
 /** A rear room: its left and right ends, where it begins and ends behind the front, then its heights. */
@@ -206,7 +206,7 @@ export function partyStack(
     low,
     top,
     Array.from({ length: n }, (_, i) => pots[(i * 3 + seed) % 7 === 2 ? 2 : (i + seed) % 5 === 1 ? 3 : i % 2]),
-    seed % 3 === 1 ? 'stock:#c1b394' : sooty,
+    seed % 3 === 1 ? 'stock:#c6c9bd' : sooty,
     0.52
   )
 }

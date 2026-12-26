@@ -27,7 +27,7 @@ import type { Yard } from './yardPlan'
 // The photographs show the gardens up to a metre deeper than the map leaves room for. Which
 // garden has which shrub is an estimate away from those views.
 type Sides = Record<-1 | 1, Edge>
-const brick = 'gault:#b3a88f',
+const brick = 'stock:#b9b7a6',
   cap = 'stone:#bdb5a3'
 export type Pier = { at: Vec2; yaw: number; high: number }
 export const piers: Pier[] = []
@@ -116,16 +116,16 @@ edges.push(
     kind: 'wall',
     line: [between(0), between(0.52)],
     height: 1.95,
-    tint: 'gault:#c0b193',
-    coping: 'gault:#94825f',
+    tint: 'stock:#d0cfbd',
+    coping: 'stock:#a3a192',
   },
   { kind: 'board', line: [between(0.52), between(0.58)], height: 1.9, tint: '#38473f' },
   {
     kind: 'wall',
     line: [between(0.58), between(0.985)],
     height: 1.8,
-    tint: 'gault:#b3a78c',
-    coping: 'gault:#94825f',
+    tint: 'stock:#c3c3b3',
+    coping: 'stock:#a3a192',
   },
   // The wall of No. 9 comes forward to the wall along Elm Street.
   {
@@ -133,7 +133,7 @@ edges.push(
     line: [jesusAt(43.6, -0.12), [762.35, -178.2]],
     height: 2.1,
     tint: brick,
-    coping: 'gault:#94825f',
+    coping: 'stock:#a3a192',
   }
 )
 // Elm Street: louvred gates in the gaps between the homes, gravel yards and small beds.
@@ -155,43 +155,71 @@ export const gates: { at: Vec2; yaw: number; w: number }[] = (
   yaw: Math.atan2(a[1] - b[1], b[0] - a[0]),
   w: Math.hypot(b[0] - a[0], b[1] - a[1]),
 }))
-const gravel = 'aggregate:#cdb98f'
-const paving: NonNullable<Yard['paving']> = [
-  {
-    ring: [
-      [684.2, -224.2],
-      [690.2, -221.5],
-      [691.9, -222.9],
-      [695.1, -229.8],
-      [691.2, -231.7],
+const gravel = 'aggregate:#cdb98f',
+  slabs = 'pavement:#c3bdb0'
+// The first ring runs along the fronts of 18 to 11 and ends under the edge of the lane.
+const paving: NonNullable<Yard['paving']> = (
+  [
+    [
+      gravel,
+      [676.5, -230.2],
       [686.6, -225.5],
-    ],
-    finish: gravel,
-  },
-  {
-    ring: [
+      [691.9, -222.9],
       [700.9, -218.7],
-      [709.9, -214.4],
+      [711.3, -213.9],
+      [715.4, -212],
+      [721.5, -209.6],
+      [725, -208],
+      [726.5, -211.2],
+      [727.9, -210.6],
+      [725.8, -205.8],
+      [729.3, -204.2],
+      [729.9, -202.8],
+      [733.8, -201],
+      [735.9, -205.6],
+      [737.4, -204.9],
+      [734.8, -199.4],
+      [738, -198],
+      [740.6, -203.5],
+      [741.8, -202.9],
+      [738.5, -195.8],
+      [742, -194.2],
+      [741.5, -192],
+      [727.4, -202.6],
+      [718.7, -208.5],
+      [709.1, -213.8],
+      [676.6, -229],
+    ],
+    [gravel, [686.6, -225.5], [691.9, -222.9], [695.1, -229.8], [691.2, -231.7]],
+    [
+      gravel,
+      [700.9, -218.7],
       [711.3, -213.9],
       [714.1, -219.9],
       [709.6, -222.1],
       [707.6, -223.6],
       [704, -225.3],
     ],
-    finish: gravel,
-  },
-  {
-    ring: [
-      [715.4, -212],
-      [716.8, -213.3],
-      [718.7, -217.3],
-      [723.3, -215.1],
-      [721.5, -216.7],
-      [718.4, -218.2],
+    [gravel, [715.4, -212], [721.5, -209.6], [724.4, -216], [721.5, -216.7], [718.4, -218.2]],
+    // Beside 9, 9a and 10 the slabs reach the walls.
+    [
+      slabs,
+      [742, -194.2],
+      [742.7, -193.8],
+      [747.5, -191.5],
+      [746.8, -189.8],
+      [751.2, -187.7],
+      [751.3, -186.8],
+      tenAt(0, 0),
+      [756.8, -180.6],
+      [748.8, -186.6],
+      [741.5, -192],
     ],
-    finish: gravel,
-  },
-]
+    // Both corners of Portland Place.
+    [slabs, [781.5, -217.2], [800.2, -209.9], [800.5, -210.9], [781, -218.3]],
+    [slabs, eastAt(east.w, 0.1), eastAt(east.w, -8.6), eastAt(east.w + 1.2, -8.6), eastAt(east.w + 1.2, 0.1)],
+  ] as [string, ...Vec2[]][]
+).map(([finish, ...ring]) => ({ ring, finish }))
 for (const [u, out] of [
   [0.7, 0.35],
   [1.9, 0.4],

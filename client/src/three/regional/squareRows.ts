@@ -266,8 +266,8 @@ function southCentre(k: Kit, base: number, grade: Grade) {
     apex = 8.3,
     g = 4.5
   for (const u of [-4.25, -1.38, 1.38, 4.25]) {
-    strip(k, c + u, 0.44, 0.1, Math.max(base, grade(c + u, 0.3) - 0.12), top - 0.14, sooty)
-    k.box(c + u, top - 0.09, 0.08, 0.54, 0.11, 0.17, chalk)
+    strip(k, c + u, 0.46, 0.15, Math.max(base, grade(c + u, 0.3) - 0.12), top - 0.14, 'stock:#cdd0c4')
+    k.box(c + u, top - 0.09, 0.105, 0.58, 0.11, 0.21, chalk)
   }
   k.box(c, line - 0.1, 0.15, 2 * g + 0.4, 0.09, 0.3, '#b9b4a6')
   k.box(c, line - 0.02, 0.2, 2 * g + 0.6, 0.09, 0.44, '#d5d1c6')

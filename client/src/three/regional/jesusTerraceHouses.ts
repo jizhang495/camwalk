@@ -93,7 +93,7 @@ function house(i: number): House {
     arch: arches,
     upper: [{ at: 3.4, cap: 'none' }],
     lower: [3.4],
-    doors: [{ at: 1.08, tint: 'enamel:' + doors[i], impost: '#b9ae96', ribs: 5, ring: 'stock:#bdb196' }],
+    doors: [{ at: 1.08, tint: 'enamel:' + doors[i], impost: '#b9ae96', ribs: 5, ring: 'stock:#fff6d6' }],
     scraper: true,
   }
 }
@@ -121,12 +121,12 @@ export function jesusTerrace(k: Kit, site: Feature) {
     k.rod(end + o, low + 0.02, far - o, ...top, 0.06, lead, 6)
     ridgeTiles(k, last, end - 2.7, back, ridge)
     // South end: a sunk panel where a window would be, and a sash further back.
-    brick(k, [end, 0], [end, far], base, look.top, 'stock:#c3b797', [opening(5.4, 0.86, 3.2, 4.7, 0.12)], (h) =>
+    brick(k, [end, 0], [end, far], base, look.top, 'stock:#d0d1c2', [opening(5.4, 0.86, 3.2, 4.7, 0.12)], (h) =>
       plainLight(k, h)
     )
     k.at(end, 0, -2.4, Math.PI / 2, () => {
       panel(k, 0, 3.95, 0.006, 1, 1.9, '#6d6656', 0.9, 0.8)
-      panel(k, 0.03, 3.95, 0.01, 0.92, 1.86, 'stock:#b5a98b')
+      panel(k, 0.03, 3.95, 0.01, 0.92, 1.86, 'stock:#c2c5ba')
     })
     yardSide(
       k,
@@ -164,14 +164,14 @@ export function jesusTerrace(k: Kit, site: Feature) {
     // Slim stacks on every party wall and at the south end, mostly with red pots.
     for (let i = 1; i < homes; i++)
       partyStack(k, i * plot, back + 0.1, 5.7, 7.7 + ((i * 3) % 4) * 0.06, i % 4 ? 3 * i : 1, 1, 0.55)
-    partyStack(k, end - 1.35, back + 0.6, 5.2, 7.55, 9, 0.95, 0.8)
+    partyStack(k, end - 1.35, back + 0.45, 5.4, 7.5, 9, 0.8, 0.5)
     for (const i of [1, 3, 5, 7]) downpipe(k, i * plot + 0.1, 0, grade(i * plot, 0.2), look.top - 0.1, dark)
     streetPlate(k, end - 0.62, 3.72, 1, 'Jesus Terrace', 0.02)
     // The high garden wall goes on from the corner, and a glazed lean-to stands behind it.
     const wallEnd = 43.6
-    brick(k, [end, 0], [wallEnd, 0], base, 2.75, 'stock:#b9a883')
-    k.tri([end, 2.75, 0], [end + 1.4, 2.75, 0], [end, 3.15, 0], 'stock:#b9a883')
-    k.box((end + wallEnd) / 2, 2.78, -0.12, wallEnd - end, 0.09, 0.34, 'stock:#93886c')
+    brick(k, [end, 0], [wallEnd, 0], base, 2.75, 'stock:#c0c1b2')
+    k.tri([end, 2.75, 0], [end + 1.4, 2.75, 0], [end, 3.15, 0], 'stock:#c0c1b2')
+    k.box((end + wallEnd) / 2, 2.78, -0.12, wallEnd - end, 0.09, 0.34, 'stock:#9a9c92')
     slope(
       k,
       'glass:#6d7c80',
@@ -200,8 +200,8 @@ export function jesusTerrace(k: Kit, site: Feature) {
         const [a, p] = line[i - 1],
           [b, q] = line[i]
         for (const z of [0, -0.24]) {
-          k.tri([a, base, z], [b, base, z], [b, q, z], 'stock:#b9a883')
-          k.tri([a, base, z], [b, q, z], [a, p, z], 'stock:#b9a883')
+          k.tri([a, base, z], [b, base, z], [b, q, z], 'stock:#c0c1b2')
+          k.tri([a, base, z], [b, q, z], [a, p, z], 'stock:#c0c1b2')
         }
         k.box(
           (a + b) / 2,
@@ -210,7 +210,7 @@ export function jesusTerrace(k: Kit, site: Feature) {
           Math.hypot(b - a, q - p) + 0.03,
           0.09,
           0.34,
-          'stock:#93886c',
+          'stock:#9a9c92',
           0,
           0,
           Math.atan2(q - p, b - a)
@@ -234,28 +234,31 @@ function blindLight(k: Kit, o: Opening) {
 
 /** No. 1: brick above, and a white shopfront across the corner with its door between two pilasters. */
 function cornerShop(k: Kit, base: number, grade: Grade) {
-  const wallTint = 'stock:#c8ba96',
+  const wallTint = 'stock:#cfd0c1',
     top = look.top,
     band = 2.78,
     cut = corner,
     long = 20.05,
-    deep = 11.2
+    deep = 11.2,
+    /** The side towards Portland Place leaves the front at a little more than a right angle. */
+    skew = 0.0585,
+    out = (d: number) => -skew * d
   const floor = grade(0.2, 0.6) + 0.16
   const upper = (x: number) => opening(x, 1, 3.2, 4.84, 0.13)
   const sash = (o: Opening) => {
     houseSash(k, o, { columns: 3, rows: 2, sill: chalk })
-    flatArch(k, o, 0.24, 0.12, 'stock:#c1b38f', 0.008)
+    flatArch(k, o, 0.24, 0.12, 'stock:#fff1cf', 0.008)
   }
   // Above the shopfront both walls meet at a sharp corner.
   brick(k, [0, 0], [plot, 0], band, top, wallTint, [upper(2.35)], sash)
   brick(k, [cut, 0], [plot, 0], base, band, wallTint, [opening(1.35, 1.75, 0.92, 2.5, 0.1)], (o) =>
     blindLight(k, o)
   )
-  brick(k, [0, -deep], [0, 0], band, top, wallTint, [upper(deep - 2.6), upper(deep - 7.6)], sash)
+  brick(k, [out(deep), -deep], [0, 0], band, top, wallTint, [upper(deep - 2.6), upper(deep - 7.6)], sash)
   brick(
     k,
-    [0, -deep],
-    [0, -cut],
+    [out(deep), -deep],
+    [out(cut), -cut],
     base,
     band,
     wallTint,
@@ -294,10 +297,10 @@ function cornerShop(k: Kit, base: number, grade: Grade) {
   const run = 3.5
   k.box(run / 2 + 0.03, band - 0.12, 0.09, run + 0.34, 0.24, 0.2, chalk)
   k.box(run / 2 + 0.03, band + 0.03, 0.13, run + 0.42, 0.06, 0.32, 'metal:#5b5d60')
-  k.box(-0.09, band - 0.12, -2.05, 0.2, 0.24, 4.3, chalk)
-  k.box(-0.13, band + 0.03, -2.03, 0.32, 0.06, 4.4, 'metal:#5b5d60')
+  k.box(out(2.05) - 0.09, band - 0.12, -2.05, 0.2, 0.24, 4.3, chalk, 0, skew)
+  k.box(out(2.03) - 0.13, band + 0.03, -2.03, 0.32, 0.06, 4.4, 'metal:#5b5d60', 0, skew)
   for (const x of [cut + 0.1, run]) k.box(x, (base + band) / 2, 0.05, 0.18, band - base, 0.1, chalk)
-  for (const z of [cut + 0.1, 4.05]) k.box(-0.05, (base + band) / 2, -z, 0.1, band - base, 0.18, chalk)
+  for (const z of [cut + 0.1, 4.05]) k.box(out(z) - 0.05, (base + band) / 2, -z, 0.1, band - base, 0.18, chalk)
 
   // Hipped slates turn the corner and run back over the wing.
   const o = 0.2,
@@ -309,15 +312,15 @@ function cornerShop(k: Kit, base: number, grade: Grade) {
     fold: Point = [plot + 0.02, 5.45, -6.3],
     join: Point = [plot, ridge, -back]
   slope(k, slates, [-o, low, o], [plot, low, o], join, peak)
-  slope(k, slates, [-o, low, -deep - o], [-o, low, o], peak, tail)
-  slope(k, slates, [plot + o, low, -deep - o], [-o, low, -deep - o], tail)
+  slope(k, slates, [out(deep) - o, low, -deep - o], [-o, low, o], peak, tail)
+  slope(k, slates, [plot + o, low, -deep - o], [out(deep) - o, low, -deep - o], tail)
   slope(k, slates, [plot + o, low, -7.3], [plot + o, low, -deep - o], tail, valley)
   slope(k, slates, tail, valley, peak)
   slope(k, slates, peak, fold, join)
   slope(k, slates, peak, valley, fold)
   for (const [p, q] of [
     [[-o, low + 0.02, o], peak],
-    [[-o, low + 0.02, -deep - o], tail],
+    [[out(deep) - o, low + 0.02, -deep - o], tail],
     [[plot + o, low + 0.02, -deep - o], tail],
   ] as [Point, Point][])
     k.rod(...p, ...q, 0.06, lead, 6)
@@ -325,12 +328,12 @@ function cornerShop(k: Kit, base: number, grade: Grade) {
   ridgeTiles(k, x, plot, back, ridge)
   // Inner wall over the lower roof, and the rear wall above the garages.
   brick(k, [plot, -7], [plot, -deep], base, top, sooty)
-  brick(k, [plot, -deep], [0, -deep], base, top, sooty, [opening(2.2, 0.95, 3.75, 4.85, 0.1)], (h) =>
+  brick(k, [plot, -deep], [out(deep), -deep], base, top, sooty, [opening(2.2, 0.95, 3.75, 4.85, 0.1)], (h) =>
     plainLight(k, h)
   )
   gutter(k, -0.12, plot, 0, top)
-  k.box(-0.06, top - 0.05, -deep / 2, 0.13, 0.1, deep, '#3a3835')
-  k.box(-0.16, top + 0.01, -deep / 2, 0.11, 0.1, deep + 0.2, dark)
+  k.box(out(deep / 2) - 0.06, top - 0.05, -deep / 2, 0.13, 0.1, deep, '#3a3835', 0, skew)
+  k.box(out(deep / 2) - 0.16, top + 0.01, -deep / 2, 0.11, 0.1, deep + 0.2, dark, 0, skew)
   partyStack(k, 2.25, 8.4, 5.4, 7.5, 3, 1, 0.55)
 
   // Low garages along Portland Place.
@@ -338,11 +341,11 @@ function cornerShop(k: Kit, base: number, grade: Grade) {
   const gate = (a: number, w: number) => opening(a, w, base + 0.04, 2.2, 0.12)
   brick(
     k,
-    [0, -long],
-    [0, -deep],
+    [out(long), -long],
+    [out(deep), -deep],
     base,
     high,
-    'stock:#bfb08c',
+    'stock:#c6c7b8',
     [gate(2.1, 2.3), gate(5.3, 2.3)],
     ({ x: u, w, head, depth }) => {
       k.box(u, head / 2, -depth, w, head, 0.05, '#dcdad0')
@@ -351,19 +354,29 @@ function cornerShop(k: Kit, base: number, grade: Grade) {
       k.box(u, head + 0.12, 0.012, w + 0.3, 0.24, 0.05, 'stone:#c3baa6')
     }
   )
-  brick(k, [plot - 0.2, -long], [0, -long], base, high, 'stock:#bfb08c')
-  brick(k, [plot - 0.2, -deep], [plot - 0.2, -long], base, high, 'stock:#bfb08c')
+  brick(k, [plot - 0.2, -long], [out(long), -long], base, high, 'stock:#c6c7b8')
+  brick(k, [plot - 0.2, -deep], [plot - 0.2, -long], base, high, 'stock:#c6c7b8')
   slope(
     k,
     'matte:#6b6d70',
-    [-0.08, high + 0.03, -long - 0.08],
+    [out(long) - 0.08, high + 0.03, -long - 0.08],
     [plot - 0.12, high + 0.03, -long - 0.08],
     [plot - 0.12, high + 0.18, -deep],
-    [-0.08, high + 0.18, -deep]
+    [out(deep) - 0.08, high + 0.18, -deep]
   )
-  for (const u of [-0.05, plot - 0.15])
-    k.box(u, high + 0.07, -(long + deep) / 2, 0.05, 0.22, long - deep, '#4a4a48')
-  k.box(plot / 2 - 0.1, high + 0.01, -long - 0.08, plot, 0.14, 0.05, '#4a4a48')
+  k.box(
+    out((long + deep) / 2) - 0.05,
+    high + 0.07,
+    -(long + deep) / 2,
+    0.05,
+    0.22,
+    long - deep,
+    '#4a4a48',
+    0,
+    skew
+  )
+  k.box(plot - 0.15, high + 0.07, -(long + deep) / 2, 0.05, 0.22, long - deep, '#4a4a48')
+  k.box((plot + out(long)) / 2 - 0.1, high + 0.01, -long - 0.08, plot - out(long), 0.14, 0.05, '#4a4a48')
   streetPlate(k, 0.62, 3.62, 1.05, 'Jesus Terrace', 0.02)
 }
 
@@ -430,7 +443,7 @@ export function tenJesusTerrace(k: Kit, site: Feature) {
     partyStack(k, 1.9, 4.2, 5.2, 7.35, 1, 0.75, 0.75)
     partyStack(k, main - 0.5, 2.3, 5.2, 7, 3, 0.8, 0.5)
     // Buff extension with garage doors and two small sashes.
-    const buffBrick = 'stock:#e0cfa2',
+    const buffBrick = 'stock:#f0ebd2',
       eaves = 4.75
     const gate = opening(3.35, 2.15, base + 0.03, 2.3, 0.1)
     brick(
@@ -512,7 +525,7 @@ export function elmHouse(k: Kit, site: Feature) {
   const nine = site.id === 'w171465030'
   onFront(k, site, nine ? 3 : 5, (w, base, grade) => {
     const foot = (x: number) => Math.max(grade(x, 0.3) + 0.12, base + 0.1),
-      wallTint = nine ? 'stock:#c6b892' : 'stock:#ddcda4'
+      wallTint = nine ? 'stock:#cdcebf' : 'stock:#ece8d0'
     const top = nine ? 5.15 : 5.05,
       depth = nine ? 6.2 : 6.33,
       rear = nine ? 5.2 : 5.05,
@@ -524,12 +537,12 @@ export function elmHouse(k: Kit, site: Feature) {
       {
         w,
         wall: wallTint,
-        arch: 'stock:#d8c89e',
+        arch: 'stock:#fff6d6',
         upper: nine ? [1.25, 3.95] : [{ at: 1.2 }, { at: 3.6 }],
         lower: [nine ? 3.8 : 3.45],
         doors: nine
           ? [{ at: 1.2, tint: 'enamel:#2d4a43', impost: chalk, ribs: 5 }]
-          : [{ at: 1.2, tint: 'enamel:#4a5459', square: true, light: 0.34, cap: 'stock:#d8c89e' }],
+          : [{ at: 1.2, tint: 'enamel:#4a5459', square: true, light: 0.34, cap: 'stock:#fff6d6' }],
         scraper: false,
       },
       { top, upper: [3.02, 4.6, 0.95], lower: [0.72, 2.34, 1.05], spring: 2.1, half: 0.44, step: 0.12 },
