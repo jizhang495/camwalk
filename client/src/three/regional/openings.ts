@@ -50,6 +50,7 @@ import { norfolkRings } from './norfolkCornersPlan'
 import { clarendonRings } from './clarendonPlan'
 import { stMatthewsBlockRings } from './stMatthewsBlocksPlan'
 import { stMatthewsRings } from './stMatthewsPlan'
+import { vicarageRings } from './vicarageTerracePlan'
 import { jesusRings } from './squareRowsPlan'
 import { davyRings } from './davyPlan'
 import { storeyRings } from './storeyPlan'
@@ -180,7 +181,7 @@ openRings.set(gardenId, gardenRing)
 openRings.set(flatsId, flatsRing(points(flatsId)))
 // The corners of Norfolk Street stand behind their mapped fronts, and Beaconsfield House before its own.
 for (const [id, walls] of norfolkRings) openRings.set(id, walls)
-for (const [id, walls] of [...stMatthewsRings, ...stMatthewsBlockRings]) openRings.set(id, walls)
+for (const [id, walls] of [...stMatthewsRings, ...stMatthewsBlockRings, ...vicarageRings]) openRings.set(id, walls)
 // The shop corners of 22 to 30 Fitzroy Street and of 75 Burleigh Street stand back under their first floors.
 for (const [id, walls] of southRings(points)) openRings.set(id, walls)
 // The stairs and gates of Manor Place stand back behind its outlines.
