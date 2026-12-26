@@ -33,8 +33,8 @@ const gault = coat('gault:#a89b79'),
   dusty = coat('gault:#a3987c')
 const red = coat('brick:#9a5745'),
   // Smooth moulded blocks, not bricks.
-  terracotta = '#a3583f',
-  dark = '#874b3a',
+  terracotta = '#9c5742',
+  dark = '#7f4a3c',
   white = '#edebe3',
   cream = '#dcd6bd',
   lead = '#8b9194',

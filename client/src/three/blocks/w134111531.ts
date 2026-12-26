@@ -40,7 +40,7 @@ const model: BuildingDetail = {
     plotAt(k, site, ...barbers.front, barbers.level, (plot) => {
       const { floor } = plot
       const [a, b] = [5.03, 9.76]
-      forecourt(k, [a, 11.4], [-2.9, less.front])
+      forecourt(k, [a - 0.4, 11.4], [-2.9, less.front])
       // Bay over the shop: two sashes in front and one across its corner.
       const bay: Vec2[] = [
         [a, 0.85],
@@ -58,7 +58,8 @@ const model: BuildingDetail = {
           p: bay[i],
           q: bay[i + 1],
           tops: less.eaves,
-          from: 3.4,
+          // Over the door the white paint reaches a little higher.
+          from: i === 2 ? 3.55 : 3.4,
           paint: front,
           holes: wins.map(holeOf),
           dress: (w) => dressUpper(k, w, wins, corners, less.eaves),
@@ -150,7 +151,7 @@ const model: BuildingDetail = {
       ])
         bar(k, [p, foot / 2 + 0.07], [q, foot / 2 + 0.07], 0.11, 0.18 - foot, '#2b2a2c')
       // Lead roof of the shop round the foot of the bay.
-      const leads = '#454b52',
+      const leads = '#47494b',
         edge = top + 0.05,
         rise = 3.62
       cover(
@@ -188,7 +189,7 @@ const model: BuildingDetail = {
       wall(plot, {
         p: [s3[0], less.front],
         q: [b, less.front - 0.05],
-        tops: 3.6,
+        tops: 3.55,
         paint,
         holes: [door],
         dress: (w) => {
@@ -210,7 +211,6 @@ const model: BuildingDetail = {
           k.box(w - 0.14, 2.86, 0.07, 0.2, 0.34, 0.14, '#d9d5c8')
           k.box(w - 0.18, 3.35, 0.13, 0.14, 0.1, 0.24, '#b9bcbb')
           k.box(w - 0.12, 0.06, 0.03, 0.24, 0.2, 0.06, '#2b2a2c')
-          sheet(k, 0, w, 3.57, 3.6, 0.012, '#8d877b')
         },
       })
       // Gable over the yard of the public house.

@@ -37,7 +37,7 @@ const model: BuildingDetail = {
     plotAt(k, site, ...barbers.front, barbers.level, (plot) => {
       const { floor } = plot
       const wide = 5.03
-      forecourt(k, [0, wide], [-2.9, 0])
+      forecourt(k, [0, wide + 0.4], [-2.9, 0.1])
       const step = Math.max(0.02, floor(3.6, -0.4) + 0.03)
       const wins: Light[] = [
         [1.5, 0.78, 1],

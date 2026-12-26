@@ -1,5 +1,9 @@
+import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
+import { terrain, type Kit } from '../kit'
+import { clump } from '../regional/camFoundry'
 import { annexe, column, faceWall, flatRoof, lower, metalStorey, outlineOf, type Face } from '../regional/foundryRear'
+import { forecourt } from '../regional/millRoadEastParts'
 import { foundryGarden, foundryPorch } from '../regional/millRoadEastPlan'
 import { onPlot, rect } from '../regional/millRoadWork'
 import type { BuildingDetail } from './types'
@@ -11,6 +15,15 @@ import type { BuildingDetail } from './types'
 // them, one garden room and its doors. The south end is an estimate.
 const top = 9.15,
   crown = 12
+
+/** Low leaves in the recesses between the bays on the court. */
+function planting(k: Kit) {
+  if (k.scope === 'building') return
+  const random = rng(31)
+  terrain(k, () => {
+    for (const u of [3.1, 5.7, 9.4, 12, 16.2, 19.2, 23.1, 25.7, 29.8, 32.4]) clump(k, random, u, 0, 0.35, 0.5)
+  })
+}
 
 const model: BuildingDetail = {
   id: 'w905587742',
@@ -24,6 +37,11 @@ const model: BuildingDetail = {
     const { points } = site
     onPlot(k, site, points[38], points[60], (plot) => {
       const plan = outlineOf(plot, points)
+      // Grey blocks along the court, slabs before the bays, and a terrace beside each garden room.
+      forecourt(k, [-0.6, 39], [-6.2, -1.5], 'pavement:#9b9995')
+      forecourt(k, [-0.6, 39], [-1.5, 0.6], 'flags:#c0b9ab')
+      for (const { u } of foundryGarden.rooms) forecourt(k, [u[0] - 4.2, u[0]], [9.9, 14.8], 'flags:#c0b5a2')
+      planting(k)
       plan.forEach((p, i) => {
         const q = plan[(i + 1) % plan.length]
         const w = Math.hypot(q[0] - p[0], q[1] - p[1])
@@ -75,7 +93,7 @@ const model: BuildingDetail = {
         annexe(plot, ring, 0, high, {
           1: { bays: [{ x: 3.1, w: 1.5, low: 0.75, top: 2.45, side: 'left' }], lamps: [1.2] },
           2: { bays: [{ x: 1.35, w: 1.5, low: 0.75, top: 2.45, side: 'right' }] },
-          3: { doors: [{ x: 1.75, w: 1.6 }], lamps: [3.6] },
+          3: { doors: [{ x: 1.75, w: 1.6, fixed: true }], lamps: [3.6] },
         })
       }
     })

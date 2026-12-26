@@ -47,7 +47,7 @@ export type Face = {
   bays?: Bay[]
   porch?: Porch
   /** Glazed doors down to the paving, with a timber panel beside them or none. */
-  doors?: { x: number; w: number; leaves?: number; timber?: number }[]
+  doors?: { x: number; w: number; leaves?: number; timber?: number; fixed?: boolean }[]
   lamps?: number[]
 }
 
@@ -104,10 +104,12 @@ export function faceWall(plot: Plot, p: Vec2, q: Vec2, top: number, { bays = [],
         paint: metal,
         lights: Array.from({ length: d.leaves ?? 2 }, () => 1),
         bars: [2.05],
+        // The fixed windows of the garden rooms end in a metal panel.
+        solid: d.fixed ? [{ from: 2.05, to: 2.5 - low - 0.09, tint: '#4d5053' }] : [],
         bar: 0.09,
         seed: Math.round(d.x * 3),
       })
-      for (const s of [-1, 1]) k.box(x + s * 0.09, low + 1, -0.05, 0.025, 0.16, 0.05, 'metal:#c2c4c3')
+      if (!d.fixed) for (const s of [-1, 1]) k.box(x + s * 0.09, low + 1, -0.05, 0.025, 0.16, 0.05, 'metal:#c2c4c3')
       if (side) {
         const c = d.x - d.w / 2 + side / 2
         k.box(c, (low + 2.5) / 2, -0.09, side, 2.5 - low, 0.06, timber)
