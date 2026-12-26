@@ -15,6 +15,8 @@ import { castleEndSolids } from './castleEndPlan'
 import { christChurchSolids } from './christChurchPlan'
 import { clarendonSolids } from './clarendonPlan'
 import { causewaySolids } from './causewayPlan'
+import { collegeSolids } from './parksideCollegePlan'
+import { parksideSolids } from './parksideRowPlan'
 import { napierSolids } from './napierPlan'
 import { timberSolids } from './timberWorksPlan'
 import { newParkSolids } from './newParkPlan'
@@ -216,6 +218,8 @@ export const regionalWalls = [
   ...catharineSolids,
   ...leahSolids,
   ...clarendonSolids,
+  ...parksideSolids,
+  ...collegeSolids,
   ...cloughSolids,
   ...kennedySolids,
   ...newSquareSolids,

@@ -55,6 +55,8 @@ import { hostel, hostelWidth, house, houseWidth, railedRing } from './parkerColl
 import { sevenARing } from './parkerPlan'
 import { norfolkRings } from './norfolkCornersPlan'
 import { clarendonRings } from './clarendonPlan'
+import { collegeRings } from './parksideCollegePlan'
+import { parksideRings } from './parksideRowPlan'
 import { stMatthewsBlockRings } from './stMatthewsBlocksPlan'
 import { stMatthewsRings } from './stMatthewsPlan'
 import { vicarageRings } from './vicarageTerracePlan'
@@ -191,6 +193,10 @@ const timber = points(timberId)
 if (timber.length === 6) openRings.set(timberId, timberRing(timber))
 // 28 Clarendon Street has a cut corner below its first floor, and a way through beside it.
 for (const [id, ring] of clarendonRings) openRings.set(id, ring)
+// 23 to 25 Parkside stand forward of the map, and the back of No. 22 steps in.
+for (const [id, ring] of parksideRings) openRings.set(id, ring)
+// Parkside College has pavilions at its corners and a deeper north range than the map.
+for (const [id, ring] of collegeRings) openRings.set(id, ring)
 // 1 to 10 Jesus Terrace stand behind their mapped fronts.
 for (const [id, ring] of jesusRings) openRings.set(id, ring)
 // The boathouse of Peterhouse and The Hamiltons are narrower than their outlines.
