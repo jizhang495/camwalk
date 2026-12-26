@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Gilbert Road broad bays below the bend",
+      "address": "Gilbert Road, southwest side between the college drive and Gurney Way",
+      "source": "https://www.openstreetmap.org/way/165739820",
+      "windows": "The 16 December 2026 OSM quadrangle has an approximately 14.5 m northeast face, set well back from Gilbert Road, and unusually short flanks of 8.36 and 8.79 m."
+    },
+    {
+      "name": "Gilbert Road broad bays below the bend roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The Environment Agency 2022 composite shows two small rises near the middle of the road edge, a transverse 8.5 m crest and two high shelves on the garden side. I take eaves near 5.89 m below the fitted 6.6 m lower percentile, allowing for the steep slopes."
+    },
+    {
+      "name": "South side of Gilbert Road, local comparison",
+      "source": "https://commons.wikimedia.org/wiki/File:Gilbert_Road,_Cambridge_-_geograph.org.uk_-_4273499.jpg",
+      "windows": "Geograph 4273499, 14 September 2014, shows stacked white bays with high transoms, red brick and render on another house on this side. I place the bays towards the centre here with the entrances at the outsides."
+    }
+  ],
+  "issues": [
+    "The arrangement as a pair, entry canopies and unequal rear dormers are inferred. Low returns further back in the grid extend outside the mapped walls, so their extent and identity remain unresolved.",
+    "The source outline has no house number. The comparison photograph shows other houses along the same street. Finishes, opening sizes and positions, glazing and current alterations remain uncertain."
+  ]
+}

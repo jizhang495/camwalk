@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Gilbert Road gable west of Stretten Avenue",
+      "address": "Gilbert Road, south side west of Stretten Avenue",
+      "source": "https://www.openstreetmap.org/way/165396579",
+      "windows": "The 16 December 2026 OSM outline has a 4.73 m front and a 2.16 m entrance face about 2 m behind it. Both look north towards the paving-stone footway. The rear is nearly 6.9 m wide."
+    },
+    {
+      "name": "Gilbert Road gable west of Stretten Avenue roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "In the Environment Agency 2022 composite the narrow high strip runs back from the road at around 7 m, then broadens near the garden side. Lower returns around 3 m suggest a single-storey back room. With no usable fitted ridge I estimate eaves at 5.59 m and crest at 7.25 m."
+    },
+    {
+      "name": "South side of Gilbert Road, local comparison",
+      "source": "https://commons.wikimedia.org/wiki/File:Houses_on_Gilbert_Road,_Arbury_-_geograph.org.uk_-_7000157.jpg",
+      "windows": "Geograph 7000157, 24 October 2021, looks across the road nearer Stretten Avenue. It shows dark upright timbers in a pale gable, broad white casements with high transoms, a red brick base and a low tiled porch. These inform the recessed entrance, bay, gable and stack."
+    }
+  ],
+  "issues": [
+    "The entrance side follows the footprint step. The timber spacing, small side lights, chimney and distribution of roof heights across the back are estimates. The one-metre surface and mapped outline appear laterally offset.",
+    "The source outline has no house number. The comparison photograph shows other houses along the same street. Finishes, opening sizes and positions, glazing and current alterations remain uncertain."
+  ]
+}

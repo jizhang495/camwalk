@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Gilbert Road paired gables above the bend",
+      "address": "Gilbert Road, southwest side between the college drive and Gurney Way",
+      "source": "https://www.openstreetmap.org/way/165739844",
+      "windows": "OSM, 16 December 2026. A 14.5 m run faces northeast, then two slightly unequal flanks taper towards the rear. The street wall is closer to the footway than the lower wing next door to the southeast."
+    },
+    {
+      "name": "Gilbert Road paired gables above the bend roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The Environment Agency 2022 composite shows two roughly 7.2 m secondary ridges separated by a lower central slope. The main crest reaches 8.5 m, well behind the street wall. The southeast rear stays high further down the slope. I estimate the eaves at 5.84 m."
+    },
+    {
+      "name": "South side of Gilbert Road, local comparison",
+      "source": "https://commons.wikimedia.org/wiki/File:Gilbert_Road,_Cambridge_-_geograph.org.uk_-_4273499.jpg",
+      "windows": "Geograph 4273499, 14 September 2014, shows a broad white-framed bay with fanlights, pale render, dark gutters and a deep tiled eave further up Gilbert Road. The two outer groups here follow the surveyed roof strips."
+    }
+  ],
+  "issues": [
+    "The central doors, buff stock brick, rear dormer and paired arrangement are estimates. Some low readings extend beyond the southwest wall. I retained the mapped edge without extending the house.",
+    "The source outline has no house number. The comparison photograph shows other houses along the same street. Finishes, opening sizes and positions, glazing and current alterations remain uncertain."
+  ]
+}
