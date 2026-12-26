@@ -5,7 +5,8 @@ type Entry = { needs: Record<string, string>; value: unknown }
  * page gets them from Vite. Streets and places are hundreds of small files, and one of them can
  * read the whole map again to work out a wall, so loading takes longer than most tests. Each
  * process therefore finds the values of the last one in test-results/data. A value counts as long
- * as no file changed that it was made from.
+ * as no file changed that it was made from. Node reads JSON twice as fast as its own format,
+ * which is left to the few values that would not come back the same from JSON.
  */
 export function dataFiles<T>(folder: string, names: RegExp): Record<string, T> {
   const fs = process.getBuiltinModule('node:fs'),
@@ -16,7 +17,7 @@ export function dataFiles<T>(folder: string, names: RegExp): Record<string, T> {
   const load = createRequire(import.meta.url)
   const root = path.join(import.meta.dirname, '../../../..'),
     from = path.join(import.meta.dirname, folder),
-    store = path.join(root, 'test-results/data', folder.replaceAll('/', '-') + '.bin')
+    store = path.join(root, 'test-results/data', folder.replaceAll('/', '-'))
 
   // The change time as well: a file moved into place keeps the time of its last edit.
   const stamps = new Map<string, string>()
@@ -37,54 +38,67 @@ export function dataFiles<T>(folder: string, names: RegExp): Record<string, T> {
     return found
   }
 
-  function plain(value: unknown) {
-    try {
-      return isDeepStrictEqual(deserialize(serialize(value)), value)
-    } catch {
-      return false
-    }
-  }
+  const formats = [
+    {
+      end: '.json',
+      write: (value: unknown): string | Buffer => JSON.stringify(value),
+      read: (data: Buffer): unknown => JSON.parse(data.toString()),
+    },
+    { end: '.v8', write: serialize, read: deserialize },
+  ].map((format) => ({ ...format, kept: {} as Record<string, Entry> }))
+  /** The first format from which a value comes back the same. */
+  const formatOf = (value: unknown) =>
+    formats.find(({ write, read }) => {
+      try {
+        return isDeepStrictEqual(read(Buffer.from(write(value))), value)
+      } catch {
+        return false
+      }
+    })
 
-  let known: Record<string, Entry> = {}
-  try {
-    known = deserialize(fs.readFileSync(store))
-  } catch {
-    // The first run in this checkout, or another version of Node.
-  }
   const files: Record<string, T> = {},
-    kept: typeof known = {}
+    known = new Map<string, { last: Entry; kept: Record<string, Entry> }>()
+  for (const { end, read, kept } of formats)
+    try {
+      const list = read(fs.readFileSync(store + end)) as Record<string, Entry>
+      for (const [name, last] of Object.entries(list)) known.set(name, { last, kept })
+    } catch {
+      // The first run in this checkout, or another version of Node.
+    }
   let changed = false
   for (const name of fs.readdirSync(from).sort()) {
     if (!names.test(name)) continue
-    const last = known[name]
+    const { last, kept } = known.get(name) ?? {}
     if (last && Object.entries(last.needs).every(([file, then]) => stamp(file) === then)) {
       files[name] = last.value as T
-      kept[name] = last
+      kept![name] = last
       continue
     }
     const file = path.join(from, name),
       value = (files[name] = load(file).default)
     // A source that lists a folder itself has more sources than it can name. Such files load
     // each time, and so does anything that would not come back the same.
-    const needs = sources(file)
-    if (needs.has(path.relative(root, import.meta.filename)) || !plain(value)) continue
+    const needs = sources(file),
+      format = needs.has(path.relative(root, import.meta.filename)) ? undefined : formatOf(value)
+    if (!format) continue
     // Somebody may save a source while this process reads it. The next one stores it then.
     const stamped = [...needs].map((file) => [file, stamp(file)])
     const old = (time: string) => +time < performance.timeOrigin
     if (!stamped.every(([, stamp]) => stamp.split(' ').slice(1).every(old))) continue
-    kept[name] = { value, needs: Object.fromEntries(stamped) }
+    format.kept[name] = { value, needs: Object.fromEntries(stamped) }
     changed = true
   }
-  if (changed) {
-    // Test files start side by side. A reader sees the old list or the new one, never half of it.
-    const part = store + '.' + process.pid
-    try {
-      fs.mkdirSync(path.dirname(store), { recursive: true })
-      fs.writeFileSync(part, serialize(kept))
-      fs.renameSync(part, store)
-    } catch {
-      fs.rmSync(part, { force: true })
+  if (changed)
+    for (const { end, write, kept } of formats) {
+      // Test files start side by side. A reader sees the old list or the new one, never half of it.
+      const part = store + end + '.' + process.pid
+      try {
+        fs.mkdirSync(path.dirname(store), { recursive: true })
+        fs.writeFileSync(part, write(kept))
+        fs.renameSync(part, store + end)
+      } catch {
+        fs.rmSync(part, { force: true })
+      }
     }
-  }
   return files
 }

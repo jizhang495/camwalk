@@ -262,12 +262,19 @@ function walks(plan: Flats): [stair: Vec2[], bridge: Vec2[]] {
   const world = (line: Vec2[]) => line.map((p) => toWorld(plan.frame, p))
   return [world(stair), world([out(-1), out(1)])]
 }
-const flats = new Map<Feature, OpenFloor>()
+const flats = new Map<Feature, OpenFloor | undefined>()
+/** Many questions never come near the estate. Plan a block on the first one about it. */
+function floorOf(site: Feature) {
+  const known = flats.get(site)
+  if (known || !flats.has(site)) return known
+  const plan = planFlats(site)
+  const floor = { solid: lowerStorey(plan), ceilings: ceilings(plan), walks: walks(plan) }
+  flats.set(site, floor)
+  return floor
+}
 for (const site of region.buildings)
-  if (site.id in estate) {
-    const plan = planFlats(site)
-    flats.set(site, { solid: lowerStorey(plan), ceilings: ceilings(plan), walks: walks(plan) })
-  } else if (newCourtOpen[site.id]) flats.set(site, newCourtOpen[site.id])
+  if (site.id in estate) flats.set(site, undefined)
+  else if (newCourtOpen[site.id]) flats.set(site, newCourtOpen[site.id])
   else if (crippsOpen.has(site)) flats.set(site, crippsOpen.get(site)!)
   else if (chapelCourtOpen.has(site)) flats.set(site, chapelCourtOpen.get(site)!)
   else if (site.id in thirdCourtOpen) flats.set(site, thirdCourtOpen[site.id])
@@ -296,11 +303,11 @@ for (const site of region.buildings)
  * Cripps Building has its own plan.
  */
 export const openGround = {
-  get: (site: Feature) => flats.get(site) ?? openHomes.get(site) ?? openBlocks.get(site),
+  get: (site: Feature) => floorOf(site) ?? openHomes.get(site) ?? openBlocks.get(site),
   *[Symbol.iterator](): Generator<[Feature, OpenFloor]> {
     yield* openHomes
     yield* openBlocks
-    yield* flats
+    for (const site of flats.keys()) yield [site, floorOf(site)!]
   },
 }
 

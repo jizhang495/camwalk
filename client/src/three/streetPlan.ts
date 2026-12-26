@@ -264,7 +264,7 @@ function grid(features: Feature[], margin: number, width: number) {
   const cell = (x: number) => Math.floor(x / width)
   const block = (i: number, j: number) => ((i >> 4) + 64) * 128 + (j >> 4) + 64
   // First and last cell along X, then along Z.
-  const spans = new Int16Array(features.length * 4)
+  let spans: Int16Array | undefined
   function span(f: Feature, to: Int16Array, at: number) {
     // Scan the ring once. Long river polygons can cover thousands of cells.
     let west = Infinity,
@@ -282,17 +282,21 @@ function grid(features: Feature[], margin: number, width: number) {
     to[at + 2] = cell(north - margin)
     to[at + 3] = cell(south + margin)
   }
-  for (let n = 0; n < features.length; n++) {
-    span(features[n], spans, n * 4)
-    const lastX = spans[n * 4 + 1] >> 4,
-      lastZ = spans[n * 4 + 3] >> 4
-    for (let i = spans[n * 4] >> 4; i <= lastX; i++)
-      for (let j = spans[n * 4 + 2] >> 4; j <= lastZ; j++) {
-        const key = block(i * across, j * across)
-        const list = reaching.get(key)
-        if (list) list.push(n)
-        else reaching.set(key, [n])
-      }
+  function measure() {
+    const spans = new Int16Array(features.length * 4)
+    for (let n = 0; n < features.length; n++) {
+      span(features[n], spans, n * 4)
+      const lastX = spans[n * 4 + 1] >> 4,
+        lastZ = spans[n * 4 + 3] >> 4
+      for (let i = spans[n * 4] >> 4; i <= lastX; i++)
+        for (let j = spans[n * 4 + 2] >> 4; j <= lastZ; j++) {
+          const key = block(i * across, j * across)
+          const list = reaching.get(key)
+          if (list) list.push(n)
+          else reaching.set(key, [n])
+        }
+    }
+    return spans
   }
   /** Adds a feature to its cells in the block that begins at this cell. */
   function list(f: Feature, spans: Int16Array, at: number, cells: Cells, west: number, north: number) {
@@ -314,6 +318,7 @@ function grid(features: Feature[], margin: number, width: number) {
     const known = blocks[key]
     if (known) return known
     const cells: Cells = (blocks[key] = new Array(across * across).fill(undefined))
+    spans ??= measure()
     for (const n of reaching.get(key) ?? [])
       list(features[n], spans, n * 4, cells, (i >> 4) * across, (j >> 4) * across)
     return cells
