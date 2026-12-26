@@ -21,7 +21,7 @@ import type { BuildingDetail } from './types'
 // The frame runs along the long front from its left end, with z towards the green.
 const white = '#f1efe8',
   sage = '#8fb39a',
-  plinth = coat('brick:#96543f').tint,
+  plinth = coat('brick:#835241').tint,
   dark = '#3b3431',
   iron = 'metal:#25272a',
   crest = 'slate:#6b5d57',
@@ -372,7 +372,7 @@ function roofs(s: Stage, p: P2[]) {
     back = -depth
   const lowBack = eaves - over * pitch
   // Slope to the court, between the valleys to both wings
-  slope(k, [[-4.1, ridge, axis], [wing, ridge, axis], [court, eaves, back], [court, lowBack, back - over], [-0.35, lowBack, back - over], [-0.35, eaves, back]], tile, under)
+  slope(k, [[-0.35, eaves, back], [-4.1, ridge, axis], [wing, ridge, axis], [court, eaves, back], [court, lowBack, back - over], [-0.35, lowBack, back - over]], tile, under)
   slope(k, [[wing, ridge, axis], [end, ridge, axis], [end, eaves, back]], tile, under)
   // Wing beside Honey Hill
   const w0 = court - over,

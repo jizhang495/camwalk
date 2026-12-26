@@ -15,8 +15,8 @@ import type { BuildingDetail } from './types'
 //
 // Openings were read from these to about 0.2 m, heights from the 1 m survey. The lower
 // parts of the west side and of the back stand against the pub. The date is not known.
-const brick = coat('gault:#b39a6b').tint,
-  stone = 'stone:#e0d3b8',
+const brick = coat('gault:#bba577').tint,
+  stone = 'portland:#e2d8c2',
   slate = coat('slate:#5f5c58').tint,
   dark = '#33363a',
   timber = 'matte:#2f3134',

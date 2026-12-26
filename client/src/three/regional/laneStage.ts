@@ -132,11 +132,16 @@ export function paintedSash(
     for (let j = 1; j < rows / 2; j++) k.box(x, lo + (tall * j) / (rows / 2), z - back, iw - 0.05, 0.02, 0.026, paint)
   }
   if (net) {
-    // White half curtain in soft folds just behind the lower panes
-    const n = Math.round(iw / 0.085),
+    // Pale half curtain in soft folds behind the panes of either leaf
+    const n = Math.round(iw / 0.07),
       hi = y + 0.06 + (h - 0.14) * net
-    for (let i = 0; i < n; i++)
-      k.box(x + iw * ((i + 0.5) / n - 0.5), (y + 0.06 + hi) / 2, z - (hi > mid ? 0.0985 : 0.0975) + (i % 2) * 0.002, iw / n, hi - y - 0.06, 0.004, i % 2 ? '#d5d8d4' : '#c2c6c4')
+    for (const [a, b, back] of [
+      [y + 0.06, Math.min(hi, mid), 0.092],
+      [mid, hi, 0.059],
+    ])
+      if (b > a)
+        for (let i = 0; i < n; i++)
+          k.box(x + iw * ((i + 0.5) / n - 0.5), (a + b) / 2, z - back + (i % 2) * 0.001, iw / n, b - a, 0.004, i % 2 ? '#b3b9bb' : '#a9b0b3')
   }
 }
 

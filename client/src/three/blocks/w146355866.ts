@@ -33,7 +33,7 @@ import type { BuildingDetail } from './types'
 // The frame runs along Pound Hill from the yard gate, with z towards the street.
 const white = 'paintedStock:#f3f3ee',
   blue = '#4f86bd',
-  slate = coat('slate:#76746f').tint,
+  slate = coat('slate:#6a6863').tint,
   felt = 'matte:#55575a',
   grimy = coat('gault:#8d7e69').tint,
   black = 'metal:#1f2224',
@@ -158,13 +158,13 @@ function trough(k: Kit, x: number, y: number, seed: number) {
 }
 
 function frontDoor(k: Kit, x: number, step: number, ground: number) {
-  const oak = 'wood:#8a6a4c',
+  const oak = 'wood:#5f4a37',
     top = 2.31,
     h = top - step
-  k.box(x, step + h / 2, -0.12, 1, h, 0.03, 'wood:#5c4634')
-  for (let i = 0; i < 6; i++) k.box(x + (i - 2.5) * 0.147, step + h / 2 - 0.02, -0.095, 0.138, h - 0.08, 0.035, i % 2 ? oak : 'wood:#927253')
-  for (const s of both) k.box(x + s * 0.47, step + h / 2, -0.08, 0.06, h, 0.09, 'wood:#6d543f')
-  k.box(x, top - 0.03, -0.08, 0.9, 0.06, 0.09, 'wood:#6d543f')
+  k.box(x, step + h / 2, -0.12, 1, h, 0.03, 'wood:#43352a')
+  for (let i = 0; i < 6; i++) k.box(x + (i - 2.5) * 0.147, step + h / 2 - 0.02, -0.095, 0.138, h - 0.08, 0.035, i % 2 ? oak : 'wood:#66503c')
+  for (const s of both) k.box(x + s * 0.47, step + h / 2, -0.08, 0.06, h, 0.09, 'wood:#4d3c2e')
+  k.box(x, top - 0.03, -0.08, 0.9, 0.06, 0.09, 'wood:#4d3c2e')
   // Letter plate, knocker and the number of the house, which the photograph shows
   k.box(x, step + 0.98, -0.072, 0.36, 0.09, 0.02, black)
   k.cyl(x, step + 1.62, -0.07, 0.045, 0.045, 0.03, black, 8, Math.PI / 2)
@@ -231,8 +231,8 @@ function mainFront(s: Stage) {
           k.cyl(4.5 + t * 0.9, 1.97, 0.09, 0.055, 0.055, 0.3, 'metal:#4a4e52', 10)
           k.box(4.5 + t * 0.9, 1.97, 0.02, 0.05, 0.12, 0.05, 'metal:#4a4e52')
         }
-        const brown = '#523527'
-        k.sign(4.5, 2.88, 0.032, 2.56, 0.31, 'THE PUNTER', 'transparent', '#2f1f18', 0, { font: 'Georgia', weight: 700, height: 0.9, border: false, pixelsPerMetre: 420, tracking: 0.03 })
+        const brown = '#43302a'
+        k.sign(4.5, 2.88, 0.032, 2.56, 0.31, 'THE PUNTER', 'transparent', '#211915', 0, { font: 'Georgia', weight: 700, height: 0.9, border: false, pixelsPerMetre: 420, tracking: 0.03 })
         k.sign(4.488, 2.892, 0.05, 2.56, 0.31, 'THE PUNTER', 'transparent', brown, 0, { font: 'Georgia', weight: 700, height: 0.9, border: false, pixelsPerMetre: 420, tracking: 0.03 })
         k.box(9.2, 2.62, 0.012, 1.1, 0.2, 0.02, '#1f2022')
         k.sign(9.2, 2.62, 0.024, 1.08, 0.18, 'POUND HILL', '#eceae2', '#1f2022', 0, { font: 'Georgia', height: 0.66, border: false, pixelsPerMetre: 500 })

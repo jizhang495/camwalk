@@ -56,7 +56,7 @@ export const parasol: Vec2 = pub(-1.35, -4.1)
 const plan: PlacePlan = {
   bounds: [-314, -759, -266, -714],
   ways: ['w146623241'],
-  trees: [[...house(4.3, 1.6), 15.5, 10, 'Acer']],
+  trees: [[...house(4.3, 1.75), 16, 13, 'Acer']],
   walls: [
     ['gate', gate, 0.1, gateHigh],
     ...steps.map(([line, high], i): NonNullable<PlacePlan['walls']>[number] => ['step-' + i, line, 0.34, high + 0.05]),
