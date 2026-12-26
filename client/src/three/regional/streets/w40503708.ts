@@ -44,6 +44,22 @@ const bayed: HomeChange = {
 
 export default {
   tarmac: true,
+  // Two poles in the photographs, beside the pavement of the east side.
+  posts: [
+    [0, -1, 35.5, 'pole'],
+    [0, -1, 85.7, 'pole'],
+  ],
+  // One side only: the lane beside them is as wide as a car.
+  parking: [
+    [0, 25, -1.95, 1],
+    [0, 42, -1.95, 4],
+    [0, 55, -1.95, 6],
+    [0, 67.5, -1.95, 0],
+    [0, 80, -1.95, 3],
+    [0, 92.5, -1.95, 2],
+    [0, 105, -1.95, 5],
+    [0, 119, -1.95, 1],
+  ],
   homes: [
     // East side, from Mill Road north. Seen from the street, north is on the
     // left. Two houses with bays, Fern Cottages and Hemingford House.
@@ -183,6 +199,7 @@ export default {
           'R',
           {
             paint: oak,
+            plaque: [0, 6.45, 0.8, 0.42, 'PRETORIA TERRACE 1901'],
             gables: [{ shared: true, at: 0, wide: 3, wall: 'gault:#a08f6c' }],
             outrigger: [
               { side: 'left', one: 4.5 },
@@ -220,7 +237,11 @@ export default {
             ],
           },
         ],
-        ['w430040752', 'R', { paint: green, outrigger: { two: 3.5, one: 2.5, side: 'both' } }],
+        [
+          'w430040752',
+          'R',
+          { lintel: 'render:#ebe8de', paint: green, outrigger: { two: 3.5, one: 2.5, side: 'both' } },
+        ],
         ...['w430040765', 'w430040780'].map((id, i): [string, string, object] => [
           id,
           i ? 'R' : 'L',
@@ -476,9 +497,7 @@ export default {
       cogged: 'none',
       porch: 'round',
       stack: 'far',
-      footway: 2.1,
-      garden: 'wall',
-      gardenWall: 'brick:#7e5546',
+      garden: 'paved',
       homes: [
         [
           'w134025104',
@@ -505,7 +524,6 @@ export default {
             stack: 'none',
             lower: [],
             bay: { shape: 'canted', storeys: 1, wide: 2.2, out: 0.5, top: 'hip', lights: 1, paint: '#efeee8' },
-            gardenWall: dark,
             outrigger: [
               { side: 'left', one: 1 },
               { side: 'right', two: 2.5, one: 3 },
@@ -528,8 +546,8 @@ export default {
       arch: 'gauged',
       dentil: red,
       cogged: 'eaves',
-      bay: { top: 'battlement', lights: 1, paint: '#eceae3' },
-      footway: 3,
+      bay: { top: 'battlement', out: 0.48, lights: 1, paint: '#eceae3' },
+      footway: 3.4,
       gardenWall: 'brick:#7c5a4b',
       homes: [
         [
@@ -588,6 +606,8 @@ export default {
       ],
     },
     // Two pairs of 1902 to 1904, with a passage through the middle.
+    // The survey map leaves no room for their narrow front gardens, or for the walls
+    // of the three houses before the infill.
     {
       type: 'lintelRow',
       edge: 0,
@@ -600,8 +620,7 @@ export default {
       dentil: 'brick:#8f6a54',
       cogged: 'none',
       lower: [[0.6, 1.5, 2]],
-      footway: 2.1,
-      paving: 'tiles',
+      garden: 'paved',
       homes: [
         [
           'w134025110',
@@ -609,7 +628,6 @@ export default {
           {
             paint: '#4d8fbf',
             storePaint: '#a9b59a',
-            garden: 'picket',
             loft: ['box'],
             lower: [
               [0.52, 1.5, 2],
@@ -627,7 +645,6 @@ export default {
           {
             lintel: ochre,
             paint: '#28305c',
-            garden: 'hedge',
             loft: ['box'],
             lower: [[0.5, 1.5, 2]],
             passage: [0.93, 0.88, 'arch'],
@@ -639,8 +656,6 @@ export default {
           'R',
           {
             paint: '#3d78ab',
-            garden: 'wall',
-            gardenWall: 'gault:#a89c7e',
             outrigger: [
               { side: 'left', one: 1.5 },
               { side: 'right', two: 4 },
@@ -653,7 +668,6 @@ export default {
           {
             paint: '#4a3a36',
             storePaint: '#7a2f2b',
-            garden: 'open',
             lower: [
               [0.52, 1.5, 2],
               [0.95, 0.75],
@@ -720,8 +734,8 @@ export default {
       dentil: 'brick:#8f6a54',
       cogged: 'none',
       lower: [[0.66, 1.5, 2]],
-      footway: 3,
-      garden: 'hedge',
+      footway: 3.4,
+      garden: 'beds',
       homes: [
         [
           'w134025099',
