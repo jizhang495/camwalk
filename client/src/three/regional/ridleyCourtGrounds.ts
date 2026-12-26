@@ -1,4 +1,3 @@
-import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
 import { rigid, terrain, type Kit } from '../kit'
 import { foliage, leafyShrub } from '../plants'
@@ -6,7 +5,7 @@ import { length, yawOf } from '../streetPlan'
 import { broadTree } from './castleEndTrees'
 import { course } from './newCourtStone'
 import { level } from './newnhamFawcett'
-import { bush, evergreen, hedge as clipped, laurel } from './newnhamPlanting'
+import { hedge as clipped, laurel } from './newnhamPlanting'
 import {
   brick,
   cover,
@@ -123,15 +122,15 @@ export function courtGrounds(k: Kit) {
     })
     clipped(k, hedge.a, hedge.b, hedge.height, hedge.depth, laurel)
     boarded(k)
-    const r = rng(17),
-      to = at(chapel.south)
+    const to = at(chapel.south)
     for (const [u, v, w, h, gold] of shrubs) {
       const [x, z] = to(u, v)
-      if (gold)
-        rigid(k, k.ground(x, z), () =>
-          leafyShrub(k, [x, 0, z], w, h, foliage('#c9b52c'), { seed: 5, size: 0.4 })
-        )
-      else bush(k, r, x, z, w, h, evergreen)
+      rigid(k, k.ground(x, z), () =>
+        leafyShrub(k, [x, 0, z], w, h, foliage(gold ? '#c9b52c' : '#4f6f38'), {
+          seed: u,
+          size: gold ? 0.4 : 0.5,
+        })
+      )
     }
     const [bx, bz] = to(bench.u, bench.v)
     rigid(k, k.ground(bx, bz), () => k.at(bx, 0.02, bz, turret.yaw, () => seat(k, bench.w, 'matte:#a5794f')))

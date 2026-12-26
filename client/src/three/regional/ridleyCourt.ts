@@ -709,7 +709,10 @@ function bellTurret(k: Kit, base: number) {
     k.ball(0, 11.56, 0, 0.13, 0.11, 0.13, copper)
     k.rod(0, 11.5, 0, 0, 12.75, 0, 0.025, iron, 5)
     k.ball(0, 12.0, 0, 0.07, 0.07, 0.07, iron)
-    k.box(0.02, 12.45, 0, 0.42, 0.16, 0.015, iron)
+    // Vane: a thin arrow with a small tail.
+    k.box(0, 12.5, 0, 0.5, 0.022, 0.015, iron)
+    k.box(-0.2, 12.5, 0, 0.13, 0.11, 0.012, iron)
+    k.box(0.22, 12.5, 0, 0.06, 0.06, 0.012, iron, 0, 0, Math.PI / 4)
   })
 }
 
