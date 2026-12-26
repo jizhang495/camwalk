@@ -139,7 +139,22 @@ export default {
         ['w176482048', 'L', { paint: doors[1], loft: ['box'], bay: { roundels: false } }],
         ['w176482032', 'R', { paint: doors[4], loft: ['light', 'box'] }],
         ['w176482039', 'L', { paint: doors[3], garden: 'privet' }],
-        ['w166588787', 'R', { paint: doors[2], main: [1.4, 6.7], side: 2.6, stackIn: 1.75 }],
+        [
+          'w166588787',
+          'R',
+          {
+            paint: doors[2],
+            main: [1.4, 6.7],
+            side: 2.6,
+            stackIn: 1.75,
+            // The survey has two storeys behind the house and a low room across the end of the outline.
+            outrigger: false,
+            rear: [
+              [6.9, [5, 6.6, 'shed']],
+              [9, 2.7],
+            ],
+          },
+        ],
         [
           'w166588820',
           'R',

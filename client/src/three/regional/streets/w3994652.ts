@@ -182,7 +182,17 @@ export default {
         ['w578674151', 'L', { edge: 1, garden: 'hedge', paint: '#38424c' }],
         ['w578674152', 'L', { edge: 1, ...red }],
         ['w578674153', 'L', { edge: 1, paint: '#7b8f9c' }],
-        ['w578674159', 'L', { edge: 3, ...red, side: { eaves: 2.4, wall: buff }, garden: 'hedge' }],
+        [
+          'w578674159',
+          'L',
+          {
+            edge: 3,
+            ...red,
+            side: { eaves: 2.4, wall: buff },
+            rear: { eaves: 2.4, wall: buff },
+            garden: 'hedge',
+          },
+        ],
       ],
     },
     // 34 to 30. 34 has a tall white porch with a slot of glass under its roof.
