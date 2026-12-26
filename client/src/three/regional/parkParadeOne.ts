@@ -16,6 +16,7 @@ import {
   garden,
   gardenWalls,
   house,
+  sideApron,
   stack as flue,
   terrace,
   wallFrame,
@@ -596,6 +597,7 @@ function frontGarden(k: Kit) {
   for (const line of gardenWalls)
     gardenWall(k, line, garden.h - 0.08, 'stock:#fbfff0', 'brick:#c98f7c', garden.d)
   pave(k, apron, -0.03, 'pavement:#cbc5b9')
+  pave(k, sideApron, -0.03, 'asphalt:#aeaaa2')
   const quad = (l: number, r: number, a: number, b: number, y: number, tint: string) =>
     pave(k, [frontAt(l, a), frontAt(r, a), frontAt(r, b), frontAt(l, b)], y, tint)
   const [l, r] = [garden.door - 0.5, garden.door + 0.5]
