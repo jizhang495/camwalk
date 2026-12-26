@@ -399,6 +399,7 @@
   {"id":"w263621282","name":"The red archway at 70 Bridge Street","pos":[105.858,-446.107],"view":[101.521,-442.6],"pitch":0.2567,"aliases":[],"connected":true},
   {"id":"w263621283","name":"Lichfield House gable and court","pos":[59.721,-390.856],"view":[65.327,-400.232],"pitch":0.2507,"aliases":[],"connected":true},
   {"id":"w263621284","name":"Old Schoolroom arches at Corfield Court","pos":[64.783,-416.041],"view":[69.269,-423.98],"pitch":0.1292,"aliases":[],"connected":true},
+  {"id":"w26987093","name":"FAMES south frontage, Sidgwick Site","pos":[-456.1,373.2],"view":[-461.4,357.4],"pitch":0.2082,"aliases":["Faculty of Asian and Middle Eastern Studies Building"],"connected":true},
   {"id":"w273015950","name":"Grand Arcade · St Tibb’s Row","pos":[306.27,37.85],"view":[299.49,29.99],"pitch":0.284,"aliases":["Grand Arcade","St Tibb’s Row"],"connected":true},
   {"id":"w273016497","name":"Post Office Terrace exchange arches","pos":[292.55,-86.18],"view":[288.66,-79.67],"pitch":0.1064,"aliases":["Cambridge Central Telephone Exchange"],"connected":true},
   {"id":"w274090660","name":"KFC","pos":[330.42,-90.01],"view":[325.07,-87.33],"pitch":0.1834,"aliases":["5 St Andrew’s Street","5 Saint Andrew’s Street","Kentucky Fried Chicken"],"connected":true},
