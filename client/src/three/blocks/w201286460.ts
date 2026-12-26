@@ -64,12 +64,13 @@ function canopy(k: Kit) {
     for (const y of [3.172, 3.514]) k.box(x, y, 2.341, 0.184, 0.051, 4.812, iron)
   }
   for (const z of [0.183, 1.572, 3.061, 4.497]) k.box(0.024, 3.438, z, 4.127, 0.149, 0.097, steel)
-  // Plant against the rear wall, above the clear walk.
-  k.box(1.611, 2.518, 3.597, 0.607, 0.908, 1.118, 'metal:#a5a39b')
-  for (const s of sides) k.box(1.633, 2.004, 3.597 + s * 0.431, 0.856, 0.102, 0.099, steel)
-  k.cyl(1.282, 2.524, 3.68, 0.378, 0.378, 0.076, steel, 12, 0, 0, Math.PI / 2)
+  // The yard rises about 0.75 m above the works' datum. Recess the
+  // condenser into the solid return at x = 2.31, beside the last sash.
+  k.box(2.303, 2.586, 3.874, 0.321, 0.848, 1.046, 'metal:#a5a39b')
+  for (const s of sides) k.box(2.226, 2.119, 3.874 + s * 0.431, 0.253, 0.086, 0.099, steel)
+  k.cyl(2.124, 2.586, 3.958, 0.364, 0.364, 0.052, steel, 12, 0, 0, Math.PI / 2)
   for (let j = -3; j <= 3; j++)
-    k.box(1.227, 2.524 + j * 0.093, 3.68, 0.044, 0.025, 0.758 - j * j * 0.025, sheet)
+    k.box(2.081, 2.586 + j * 0.093, 3.958, 0.032, 0.025, 0.734 - j * j * 0.025, sheet)
 }
 
 function yard(k: Kit) {
