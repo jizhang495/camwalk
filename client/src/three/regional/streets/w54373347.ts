@@ -26,7 +26,7 @@ const row: Omit<HomeRow, 'homes'> = {
   setBack: 1.2,
   depth: 7.9,
   levels: [11.3, 13.15],
-  wall: 'gault:#a99a88',
+  wall: 'gault:#b7a79a',
   cover: 'concrete:#4b4a4b',
   crest: '#454546',
   trim: white,
@@ -55,7 +55,8 @@ const row: Omit<HomeRow, 'homes'> = {
   gardenWall: 'gault:#8f7f6c',
   divider: 'wall',
 }
-const smooth = 'gault:#cbb088',
+// Even buff brick, lighter than its old neighbours.
+const smooth = 'gault:#dcc59c',
   dressing = 'render:#cfbf9f'
 /** The houses of about 2010. */
 const newer: Omit<HomeRow, 'homes'> = {

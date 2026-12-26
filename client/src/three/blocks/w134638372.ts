@@ -450,7 +450,7 @@ export default {
       lowLink(k, s)
     })
     if (k.scope === 'district') {
-      hedge(k, hedgeLine, 1.6, 0.8, '#48703a')
+      hedge(k, hedgeLine, 1.6, 0.8, '#6f9450')
       pave(k, [hallAt(-0.3, 0.05), hallAt(-0.3, -2.4), hallAt(9.6, -2.4), hallAt(9.6, 1.9), hallAt(8.4, 1.9), hallAt(8.4, 0.05)], -0.03, 'asphalt:#96928c')
     }
     return true
