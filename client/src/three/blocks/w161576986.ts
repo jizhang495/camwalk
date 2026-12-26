@@ -320,13 +320,7 @@ const model: BuildingDetail = {
       )
       for (const [[u]] of plots.kingsford.posts.slice(1)) gatePost(k, u)
     })
-    grounds(k, 'kingsford', {
-      shrubs: [
-        { at: [-4.6, -3.6], wide: 2.4, high: 2.4, tint: '#4b6a35' },
-        { at: [1.2, -3.9], wide: 1.8, high: 1.6, tint: '#64793d' },
-        { at: [16, -3.4], wide: 2.6, high: 2.8, tint: '#56713a' },
-      ],
-    })
+    grounds(k, 'kingsford')
     if (k.scope === 'district') {
       const [[u, v]] = plots.kingsford.posts[0]
       const { x, z, yaw } = place('kingsford')

@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { grounds, onPlot, streetName } from '../regional/defrevilleGrounds'
+import { grounds, onPlot } from '../regional/defrevilleGrounds'
 import { allendalePorch } from '../regional/defrevillePlan'
 import {
   coat,
@@ -464,7 +464,6 @@ const model: BuildingDetail = {
         ],
         'aggregate:#cbb99a'
       )
-      streetName(k, 13.4, -1.6, Math.PI / 2, 'HUMBERSTONE ROAD', 1.3)
       // Green street cabinet at the end of the wall.
       k.box(13.25, 0.62, -4.9, 0.42, 1.24, 0.78, '#2f5a4c')
       k.box(13.25, 1.26, -4.9, 0.48, 0.06, 0.84, '#28493f')
@@ -472,15 +471,6 @@ const model: BuildingDetail = {
     })
     grounds(k, 'allendale', {
       coping: 'stock:#cfc3a4',
-      shrubs: [
-        { at: [1, -1.1], wide: 1.3, high: 0.95, tint: '#56713a' },
-        { at: [2.6, -1.3], wide: 1.4, high: 1 },
-        { at: [6.9, -0.4], wide: 1.5, high: 1.35, tint: '#4b6a35' },
-        { at: [7.6, 1.6], wide: 1.6, high: 2.4, tint: '#5f7a42' },
-        { at: [9.4, 1.4], wide: 1.7, high: 2.2, tint: '#7c8440' },
-        { at: [11.4, 4.2], wide: 2.2, high: 3.1, tint: '#6b7c3f' },
-        { at: [11.5, 7.6], wide: 1.6, high: 2.2, tint: '#64793d' },
-      ],
     })
     return true
   },

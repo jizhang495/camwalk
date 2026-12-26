@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { at, cover, oriel, pipe, rect, side, stairs, type Side, type Stair } from '../regional/beaulandsFlats'
+import { flight } from '../regional/belvoirBoatsPlan'
 import type { Plane } from '../regional/homePlan'
 import { frameOn, onPlan } from '../regional/planBlocks'
 import type { BuildingDetail } from './types'
@@ -166,6 +167,7 @@ export const recess: Stair = {
   to: [w4, 0],
   depth: -back,
   flight: 1.5,
+  store: flight,
   hand: 'left',
   floors: 3,
   hood: [8.25, 7.5],

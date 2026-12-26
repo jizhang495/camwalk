@@ -73,6 +73,7 @@ import { oneAndTwoRing } from './emmanuelRoadPlan'
 import { beaulandsRings } from './beaulandsPlan'
 import { belvoirRings } from './belvoirBoatsPlan'
 import { defrevilleRings } from './defrevillePlan'
+import { shrubberyRing } from './defrevilleYardsPlan'
 import { passageCeilings, passageRings } from './lowerParkPlan'
 import { paradiseCeilings, paradiseRings } from './paradisePlan'
 import { hostel, hostelWidth, house, houseWidth, railedRing } from './parkerCollegePlan'
@@ -198,6 +199,7 @@ openRings.set(mackayId, mackayRing)
 for (const [id, ring] of beaulandsRings) openRings.set(id, ring)
 // The doors of some villas on De Freville Avenue stand back between their bays.
 for (const [id, ring] of defrevilleRings) openRings.set(id, ring)
+openRings.set('w169445982', shrubberyRing)
 // 128 Thoday Street and 151 Ross Street end beside the paths w151748339 and w220401881, for which
 // the map leaves only 0.95 m. Their end walls stand 0.2 m further back, as in the street files.
 for (const [id, a, b] of [

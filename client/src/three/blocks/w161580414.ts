@@ -269,16 +269,7 @@ const model: BuildingDetail = {
           tile
         )
     })
-    grounds(k, 'pair', {
-      shrubs: [
-        { at: [0.6, -4.9], wide: 1.5, high: 1.3, tint: '#5f7a42' },
-        { at: [2.6, -5], wide: 1.7, high: 1.1, tint: '#4b6a35' },
-        { at: [2.4, -1.5], wide: 1.2, high: 0.8, tint: '#6d8450' },
-        { at: [8.9, -4.9], wide: 1.6, high: 1.2, tint: '#56713a' },
-        { at: [10.8, -4.8], wide: 1.6, high: 1.5, tint: '#64793d' },
-        { at: [9, -1.4], wide: 1.3, high: 0.9, tint: '#5d7440' },
-      ],
-    })
+    grounds(k, 'pair')
     return true
   },
 }

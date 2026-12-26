@@ -58,7 +58,7 @@ export function range(
             ...look.brick,
             gain: look.brick.gain * 1.12,
           })
-        else bed.k.box(x, low + h + 0.09, 0.005, w + 0.3, 0.18, 0.04, dim(look.sill, 0.86))
+        else bed.k.box(x, low + h + 0.1, 0.005, w + 0.3, 0.18, 0.04, dim(look.sill, 0.86))
       }
     },
   })

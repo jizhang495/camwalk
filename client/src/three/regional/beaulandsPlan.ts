@@ -31,6 +31,8 @@ const frame = (id: Block): Frame => {
   return (u, v) => at(u, -v)
 }
 
+/** Part of the lower flights that stops a walker, with the store below. The mapped paths to the doors run close beside them. */
+const guard = 1.15
 /** Depth of the landing before the doors, behind the flights. */
 export const landingDeep = 1.15
 export const recesses: Record<'w93136305' | 'w93136309', Stair> = {
@@ -39,6 +41,7 @@ export const recesses: Record<'w93136305' | 'w93136309', Stair> = {
     to: [8.31, 8.5],
     depth: 3.5,
     flight: 1.5,
+    store: guard,
     hand: 'left',
     floors: 3,
     hood: [8.4, 7.55],
@@ -48,6 +51,7 @@ export const recesses: Record<'w93136305' | 'w93136309', Stair> = {
     to: [0, 8.83],
     depth: 3.38,
     flight: 1.5,
+    store: guard,
     hand: 'right',
     floors: 3,
     hood: [8.45, 7.55],
@@ -125,15 +129,13 @@ export const beaulandsRings = (
   return [[id, [...points.slice(0, from), ...ring.map(([u, v]) => at(u, v)), ...points.slice(to)]]]
 })
 
-/** Part of the lower flights that stops a walker. The mapped paths to the doors run close beside them. */
-const guard = 1.15
 export const beaulandsSolids: Solid[] = [
-  ...Object.entries(recesses).map(([id, { from, to, depth, hand }]) => {
+  ...Object.entries(recesses).map(([id, { from, to, depth, hand, store }]) => {
     const at = frame(id as Block),
       wide = Math.hypot(to[0] - from[0], to[1] - from[1]),
       [du, dv] = [(to[0] - from[0]) / wide, (to[1] - from[1]) / wide]
     const place = (x: number, deep: number) => at(from[0] + du * x - dv * deep, from[1] + dv * x + du * deep)
-    const [l, r] = hand === 'left' ? [0, guard] : [wide - guard, wide],
+    const [l, r] = hand === 'left' ? [0, store] : [wide - store, wide],
       back = depth - landingDeep
     return solidQuad(`${id}-flight`, [place(l, 0), place(r, 0), place(r, back), place(l, back)], 2)
   }),

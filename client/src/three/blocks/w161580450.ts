@@ -127,7 +127,7 @@ function bay(k: Kit, x: number) {
     k.box(l / 2, 6.5, 0.03, l + 0.04, 0.09, 0.08, look.red.tint)
   })
   const edge: Vec2[] = line.map(([u, z], i) => [u + (u < x ? -0.2 : 0.2), i === 1 || i === 2 ? z + 0.22 : 0])
-  lid(k, edge, 6.6, '#5b4d44', true)
+  lid(k, edge, 6.612, '#5b4d44', true)
   sides(k, edge, (l) => k.box(l / 2, 6.65, -0.03, l + 0.04, 0.1, 0.1, '#35383b'))
   skirt(
     k,
@@ -612,10 +612,6 @@ const model: BuildingDetail = {
       // The beech is brown in the photographs of early spring. The walk shows summer.
       leaves: ['#a3b85c', '#8fa54e', '#b3c26a', '#b9a860'],
       core: ['#6f8440', '#64793a', '#7a8f48'],
-      shrubs: [
-        { at: [-8.6, 9.6], wide: 2, high: 1.9, tint: '#4c6637' },
-        { at: [-10, 10.8], wide: 2.4, high: 2.3, tint: '#5b7040' },
-      ],
     })
     if (k.scope === 'district') {
       const at = onMap('briarcroft')

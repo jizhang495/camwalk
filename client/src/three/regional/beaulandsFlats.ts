@@ -213,6 +213,8 @@ export type Stair = {
   depth: number
   /** Width of the flights, and the side on which they stand. */
   flight: number
+  /** Width of the brick store under them. Mapped paths run to the doors beside it. */
+  store: number
   hand: 'left' | 'right'
   floors: number
   /** Roof over the top landing: its height at the back and the front. */
@@ -241,7 +243,7 @@ function door({ k }: Bed, x: number, floor: number) {
 /** Open stairs with concrete landings between two arms. */
 export function stairs(bed: Bed, s: Stair) {
   const { k, frame, level } = bed
-  const { from, to, depth, flight, hand, floors, hood } = s
+  const { from, to, depth, flight, store, hand, floors, hood } = s
   const wide = Math.hypot(to[0] - from[0], to[1] - from[1])
   const back = landingDeep,
     half = 1.1,
@@ -257,7 +259,8 @@ export function stairs(bed: Bed, s: Stair) {
     k.box((x0 + x1) / 2, y - slab / 2, (z0 + z1) / 2, x1 - x0 - 0.02, slab, z1 - z0, flats.concrete)
   const front = -0.85
   facing(bed, from, to, () => {
-    k.box(wide / 2, ground - 0.1, -depth / 2, wide - 0.02, 0.22, depth, '#b9b6ac')
+    // The floor ends behind the brick of the store.
+    k.box(wide / 2, ground - 0.1, -depth / 2 - 0.01, wide - 0.02, 0.22, depth - 0.02, '#b9b6ac')
     for (let n = 0; n < floors - 1; n++) {
       const low = n ? storey * n : ground + 0.01,
         mid = storey * n + storey / 2,
@@ -305,13 +308,21 @@ export function stairs(bed: Bed, s: Stair) {
     }
     // Brick store under the first half landing.
     const top = storey / 2 - slab
-    k.at((inner + outer) / 2, 0, 0, 0, () => {
-      const w = flight - 0.04
+    k.at(outer - (dir * store) / 2, 0, 0, 0, () => {
+      const w = store
       panel(k, -w / 2, w / 2, ground - 0.2, top, 0, flats.brick)
       k.at((-dir * w) / 2, 0, -half / 2, (-dir * Math.PI) / 2, () =>
         panel(k, -half / 2, half / 2, ground - 0.2, top, 0, shaded(flats.brick, 0.85))
       )
-      k.box(dir * w * 0.2, (ground + top) / 2, 0.01, 0.62, top - ground - 0.06, 0.05, '#2a2a2b')
+      k.box(
+        dir * Math.min(0.2 * w, w / 2 - 0.36),
+        (ground + top) / 2,
+        0.01,
+        0.62,
+        top - ground - 0.06,
+        0.05,
+        '#2a2a2b'
+      )
     })
     for (let n = 0; n < floors; n++)
       k.at(0, 0, -depth, 0, () => {

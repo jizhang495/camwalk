@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
-import { solidLine, solidPost, solidQuad, type Solid } from './solidSpans'
+import { solidBox, solidLine, solidPost, solidQuad, solidShrub, type Solid } from './solidSpans'
 
 // Plots of the corner villas on De Freville Avenue. Each plan starts at the left
 // end of the front on the avenue, seen from the road: u runs along it and v into
@@ -49,6 +49,10 @@ type Plot = {
   wings: { ring: Quad; high: number }[]
   /** Single posts and stems. */
   posts: Post[]
+  /** Free-standing shrubs with their width and height. */
+  shrubs: { at: Vec2; wide: number; high: number; tint?: string }[]
+  /** Street name at the kerb of the side street, along v. It faces the way u runs, or back if turned. */
+  name?: { at: Vec2; text: string; turned?: boolean }
 }
 const hedge = (high: number, ...line: Vec2[]): Boundary => ({ kind: 'hedge', line, high, deep: 0.62 })
 const wall = (high: number, ...line: Vec2[]): Boundary => ({ kind: 'wall', line, high, deep: 0.24 })
@@ -95,6 +99,20 @@ export const cornerVeranda = {
   posts: [5.28, 6.65],
   line: 1.28,
 }
+/**
+ * Walls of 18: width and front of the main house, its back, the back of the wing behind it and the wing's inner
+ * wall, and the back of the low rooms beside that. Its bay is as wide as `bay.half` to both sides of `bay.u`.
+ */
+export const mervynWalls = {
+  wide: 7.76,
+  face: 0.75,
+  back: 11,
+  end: 17.5,
+  wing: 3.55,
+  low: 17.3,
+  bay: { u: 3.05, half: 1.8, front: 1.12, out: 0.78 },
+}
+
 /** Breasts of the outer stacks, which rise from the ground: left, right, front and back. */
 export const cornerStacks = { north: [-0.42, 0.3, 2.02, 3.53], south: [21.28, 22.3, 2.05, 3.5] } as const
 
@@ -159,6 +177,13 @@ export const plots: Record<Villa, Plot> = {
         ).map((u) => [[u, cornerFront.face + 0.09], 0.11, 3])
       ),
     ],
+    shrubs: [
+      { at: [-2.3, 7], wide: 1.6, high: 1.7, tint: '#5f6f3c' },
+      { at: [-2.4, 9.2], wide: 1.9, high: 2, tint: '#6d7a45' },
+      { at: [-1.9, 10.9], wide: 1.4, high: 1.4 },
+      { at: [-2.1, 1.5], wide: 1.2, high: 1.5, tint: '#7c8f4c' },
+    ],
+    name: { at: [-4.3, -2.6], text: 'HUMBERSTONE ROAD', turned: true },
   },
   allendale: {
     boundaries: [wall(0.62, [0.5, -4], [12.1, -4], [13, -3.1], [13, 4.4]), fence([13, 5.4], [12.95, 14.4])],
@@ -167,6 +192,16 @@ export const plots: Record<Villa, Plot> = {
       { ring: box(4.6, allendalePorch.end, allendalePorch.front, 2.75), high: 3.5 },
     ],
     posts: [[[13.25, 4.9], 0.75, 1.3]],
+    shrubs: [
+      { at: [1, -1.1], wide: 1.3, high: 0.95, tint: '#56713a' },
+      { at: [2.6, -1.3], wide: 1.4, high: 1 },
+      { at: [6.9, -0.4], wide: 1.5, high: 1.35, tint: '#4b6a35' },
+      { at: [7.6, 1.6], wide: 1.6, high: 2.4, tint: '#5f7a42' },
+      { at: [9.4, 1.4], wide: 1.7, high: 2.2, tint: '#7c8440' },
+      { at: [11.4, 4.2], wide: 2.2, high: 3.1, tint: '#6b7c3f' },
+      { at: [11.5, 7.6], wide: 1.6, high: 2.2, tint: '#64793d' },
+    ],
+    name: { at: [13.4, -1.6], text: 'HUMBERSTONE ROAD' },
   },
   georges: {
     boundaries: [boards([2.1, -5], [12.6, -5], [13.5, -4.1], [13.5, 13.4])],
@@ -190,6 +225,13 @@ export const plots: Record<Villa, Plot> = {
       })),
     ],
     posts: [4.95, georgesPorch.to - 0.12].map((u): Post => [[u, georgesPorch.open + 0.08], 0.15, 2.7]),
+    shrubs: [
+      { at: [9, 0.2], wide: 3.2, high: 3.7, tint: '#5b7440' },
+      { at: [11.9, 7], wide: 1.5, high: 2.5, tint: '#73803c' },
+      { at: [12, 10.2], wide: 1.8, high: 3, tint: '#5e7a44' },
+      { at: [0.6, -1.4], wide: 0.9, high: 0.7 },
+    ],
+    name: { at: [13.95, -2.4], text: 'AYLESTONE ROAD' },
   },
   pair: {
     boundaries: [
@@ -199,6 +241,14 @@ export const plots: Record<Villa, Plot> = {
     ],
     wings: [],
     posts: [],
+    shrubs: [
+      { at: [0.6, -4.9], wide: 1.5, high: 1.3, tint: '#5f7a42' },
+      { at: [2.6, -5], wide: 1.7, high: 1.1, tint: '#4b6a35' },
+      { at: [2.4, -1.5], wide: 1.2, high: 0.8, tint: '#6d8450' },
+      { at: [8.9, -4.9], wide: 1.6, high: 1.2, tint: '#56713a' },
+      { at: [10.8, -4.8], wide: 1.6, high: 1.5, tint: '#64793d' },
+      { at: [9, -1.4], wide: 1.3, high: 0.9, tint: '#5d7440' },
+    ],
   },
   mervyn: {
     boundaries: [
@@ -209,6 +259,13 @@ export const plots: Record<Villa, Plot> = {
     ],
     wings: [],
     posts: [],
+    shrubs: [
+      { at: [0.6, -3.6], wide: 2.2, high: 2.8, tint: '#5c7440' },
+      { at: [2.6, -4], wide: 1.9, high: 2.3, tint: '#4b6a35' },
+      { at: [7.6, -3.6], wide: 2, high: 3.2, tint: '#6b7c3f' },
+      { at: [-1.6, 9.2], wide: 1.2, high: 1.7, tint: '#64793d' },
+      { at: [-1.7, 1.2], wide: 1.1, high: 1.3, tint: '#56713a' },
+    ],
   },
   kingsford: {
     boundaries: [hedge(1.5, [-6.3, -5.5], [2.9, -5.5]), hedge(1.5, [7.1, -5.5], [22.4, -5.5])],
@@ -228,6 +285,11 @@ export const plots: Record<Villa, Plot> = {
       [[3.42, -5.5], 0.42, 1.5],
       [[6.58, -5.5], 0.42, 1.5],
     ],
+    shrubs: [
+      { at: [-4.6, -3.6], wide: 2.4, high: 2.4, tint: '#4b6a35' },
+      { at: [1.2, -3.9], wide: 1.8, high: 1.6, tint: '#64793d' },
+      { at: [16, -3.4], wide: 2.6, high: 2.8, tint: '#56713a' },
+    ],
   },
   briarcroft: {
     boundaries: [hedge(1.25, [-6.7, -4.1], [11.6, -4.1])],
@@ -237,6 +299,10 @@ export const plots: Record<Villa, Plot> = {
       [[-11.4, -4.1], 0.3, 1.5],
       [[-5.9, -2.7], 0.5, 3],
       [[-1.8, -2.3], 0.3, 3],
+    ],
+    shrubs: [
+      { at: [-8.6, 9.6], wide: 2, high: 1.9, tint: '#4c6637' },
+      { at: [-10, 10.8], wide: 2.4, high: 2.3, tint: '#5b7040' },
     ],
   },
 }
@@ -273,9 +339,11 @@ export const gardenTrees = {
   ],
 }
 
+/** Length of the boards with the street names. */
+export const nameWide = 1.3
 export const defrevilleSolids: Solid[] = (Object.keys(plots) as Villa[]).flatMap((villa) => {
   const at = onMap(villa),
-    { boundaries, wings, posts } = plots[villa]
+    { boundaries, wings, posts, shrubs, name } = plots[villa]
   const id = 'defreville-' + villa
   const { hinge, turn, long } = briarcroftLeaf
   return [
@@ -302,6 +370,8 @@ export const defrevilleSolids: Solid[] = (Object.keys(plots) as Villa[]).flatMap
     ...posts.map(([[u, v], size, high], i) =>
       solidPost(`${id}-post-${i}`, at(u, v), size, high, place(villa).yaw)
     ),
+    ...(name ? [solidBox(id + '-name', at, ...name.at, 0.12, nameWide, 0.87)] : []),
+    ...shrubs.flatMap(({ at: [u, v], wide, high }, i) => solidShrub(`${id}-shrub-${i}`, at(u, v), wide, high)),
   ]
 })
 
@@ -310,6 +380,7 @@ export const defrevilleRings: [string, Vec2[]][] = (
   [
     ['corner', 8, cornerRing],
     ['briarcroft', 4, briarcroftRing],
+    ['mervyn', 4, mervynRing],
   ] as const
 ).flatMap(([villa, corners, ring]): [string, Vec2[]][] => {
   const { id } = place(villa),
@@ -364,6 +435,20 @@ function cornerRing(): Vec2[] {
     [5.55, 10.28],
     [5.55, 23.7],
     [0, 23.7],
+  ]
+}
+function mervynRing(): Vec2[] {
+  const { wide, face, back, end, wing, low, bay } = mervynWalls
+  return [
+    [0, face],
+    ...splayed(bay.u, face, bay.half, bay.front, bay.out),
+    [wide, face],
+    [wide, back],
+    [6.85, back],
+    [6.85, end],
+    [wing, end],
+    [wing, low],
+    [0, low],
   ]
 }
 function briarcroftRing(): Vec2[] {

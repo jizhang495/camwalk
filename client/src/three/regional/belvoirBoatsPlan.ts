@@ -66,7 +66,7 @@ const stairFoot = (name: string, { u, wide, foot, head }: Record<'u' | 'wide' | 
 }
 const at = boatFrame('catharine')
 /** Width of the lower flight in the recess of the flats. The mapped path w882173868 ends beside it. */
-const flight = 1.15
+export const flight = 1.15
 export const belvoirBoatSolids: Solid[] = [
   stairFoot('left-stair', trinityStairs.left),
   stairFoot('right-stair', trinityStairs.right),

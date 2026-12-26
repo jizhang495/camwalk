@@ -1,4 +1,5 @@
 import type { Vec2 } from '../../geo'
+import { storeWidths } from '../regional/defrevilleYardsPlan'
 import type { Plane } from '../regional/homePlan'
 import {
   cover,
@@ -157,8 +158,8 @@ const above: Side[] = [
 ]
 export const walls = [...outside, ...above]
 export const recesses: Stair[] = [
-  { from: [0, 0], to: [-3.41, 0], depth: 3.76, flight: 1.9, hand: 'left', floors: 3, hood: [8.5, 7.72] },
-  { from: [-7.745, 0], to: [-10.51, 0], depth: 3.76, flight: 1.55, hand: 'left', floors: 2, hood: [5.75, 5.05] },
+  { from: [0, 0], to: [-3.41, 0], depth: 3.76, flight: 1.9, store: storeWidths[0], hand: 'left', floors: 3, hood: [8.5, 7.72] },
+  { from: [-7.745, 0], to: [-10.51, 0], depth: 3.76, flight: 1.55, store: storeWidths[1], hand: 'left', floors: 2, hood: [5.75, 5.05] },
 ]
 export const origin: [Vec2, Vec2] = [
   [925.6, -834.4],

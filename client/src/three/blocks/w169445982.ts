@@ -19,7 +19,10 @@ import {
   gate,
   hedges,
   hedgeSize,
+  outline,
+  south,
   trees,
+  west,
 } from '../regional/defrevilleYardsPlan'
 import { sashWindow } from './sashWindow'
 import type { BuildingDetail } from './types'
@@ -49,29 +52,6 @@ const brick = coat('gault:#968968'),
   green = '#33493c',
   white = '#efece3'
 
-/** Outline of the two storeys, anticlockwise. */
-const west: Vec2[] = [
-    [-2.17, 4.96],
-    [-2.9, 4.23],
-    [-2.9, 2.83],
-    [-2.17, 2.1],
-  ],
-  south: Vec2[] = [
-    [1.25, -3.96],
-    [2, -4.71],
-    [3.92, -4.71],
-    [4.67, -3.96],
-  ]
-export const outline: Vec2[] = [
-  [-2.17, 0],
-  [0, 0],
-  [0, -3.96],
-  ...south,
-  [5.94, -3.96],
-  [5.94, 7.07],
-  [-2.17, 7.07],
-  ...west,
-]
 /** The same outline with every side moved out. */
 const pushed = outline.map((p, i): Vec2 => {
   const [o, q] = [outline.at(i - 1)!, outline[(i + 1) % outline.length]]

@@ -135,6 +135,7 @@ export const recess: Stair = {
   to: [15.95, mouth],
   depth: 3.3,
   flight: 1.3,
+  store: 1.26,
   hand: 'right',
   floors: 2,
   hood: [6, 5.3],

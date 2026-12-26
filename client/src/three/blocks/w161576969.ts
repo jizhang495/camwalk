@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { grounds, onPlot, streetName } from '../regional/defrevilleGrounds'
+import { grounds, onPlot } from '../regional/defrevilleGrounds'
 import { georgesBay, georgesLowBay, georgesPorch, georgesStacks } from '../regional/defrevillePlan'
 import {
   block,
@@ -89,7 +89,7 @@ function bay(k: Kit, x: number) {
   // Pale lead over the bay, drawn up to a point on the wall.
   const edge = spread(line, 0.13)
   sides(k, edge, (l) => k.box(l / 2, 6.14, -0.03, l + 0.04, 0.08, 0.1, '#3c3a37'))
-  lid(k, edge, 6.1, '#b9b7ae', true)
+  lid(k, edge, 6.112, '#b9b7ae', true)
   skirt(
     k,
     edge,
@@ -481,16 +481,9 @@ const model: BuildingDetail = {
         ],
         'flags:#c2b7a2'
       )
-      streetName(k, 13.95, -2.4, Math.PI / 2, 'AYLESTONE ROAD', 1.3)
     })
     grounds(k, 'georges', {
       board: '#6d4532',
-      shrubs: [
-        { at: [9, 0.2], wide: 3.2, high: 3.7, tint: '#5b7440' },
-        { at: [11.9, 7], wide: 1.5, high: 2.5, tint: '#73803c' },
-        { at: [12, 10.2], wide: 1.8, high: 3, tint: '#5e7a44' },
-        { at: [0.6, -1.4], wide: 0.9, high: 0.7 },
-      ],
     })
     return true
   },

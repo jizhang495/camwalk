@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { grounds, onPlot } from '../regional/defrevilleGrounds'
+import { mervynWalls } from '../regional/defrevillePlan'
 import {
   coat,
   course,
@@ -41,14 +42,9 @@ import type { BuildingDetail } from './types'
 const look: Look = { brick: coat('gault:#b8a87e'), red: coat('brick:#96644d'), stone: '#dccfae' }
 const slate = coat('slate:#696c71'),
   clay = '#a75f48'
-const wide = 7.76,
-  face = 0.75,
-  back = 11,
-  end = 17.5
+const { wide, face, back, end, wing } = mervynWalls
 const eaves = 6.1,
   ridge = 9.5
-/** Inner wall of the wing behind. */
-const wing = 3.55
 const sash = (x: number, low: number, top: number, w = 0.86): Light => ({
   x,
   w,
@@ -64,7 +60,7 @@ function tallBay(k: Kit, x: number, half: number, front: number) {
     x,
     half,
     front,
-    out: 0.78,
+    out: mervynWalls.bay.out,
     look,
     top: 5.96,
     panels: false,
@@ -79,7 +75,7 @@ function tallBay(k: Kit, x: number, half: number, front: number) {
 
 function walls(k: Kit) {
   const { red, brick, stone } = look
-  const bay = 3.05,
+  const { u: bay, half, front } = mervynWalls.bay,
     door = 6.3
   wall(k, [0, face], [wide, face], eaves, look, {
     lights: [
@@ -87,14 +83,14 @@ function walls(k: Kit) {
       sash(door, 4.12, 5.58, 0.9),
     ],
     more: (w) => {
-      const gap: Vec2 = [bay - 1.8, bay + 1.8]
+      const gap: Vec2 = [bay - half, bay + half]
       course(k, w, 3.5, 0.09, red, [gap])
       course(k, w, 2.15, 0.09, red, [gap, [door - 0.74, door + 0.74]])
       course(k, w, 4, 0.09, red, [gap, [door - 0.56, door + 0.56]])
       dentilCourse(k, w, 5.74, red, [gap, [door - 0.62, door + 0.62]])
       quoins(k, 0, 1, -0.1, 5.7, red)
       quoins(k, w, -1, -0.1, 5.7, red)
-      tallBay(k, bay, 1.8, 1.12)
+      tallBay(k, bay, half, front)
       archedDoor(k, door, 0.14, brick.tint, stone, '#40504a')
       k.box(door, 2.78, 0.05, 0.17, 0.34, 0.09, stone)
       k.box(door, 0.02, 0.36, 1.25, 0.12, 0.44, 'stone:#a9a294')
@@ -164,7 +160,7 @@ function walls(k: Kit) {
   })
   // Low rooms in the north-east corner.
   const low = 2.6
-  wall(k, [0, 17.3], [0, back], low, look, {
+  wall(k, [0, mervynWalls.low], [0, back], low, look, {
     lights: [
       { x: 1.6, w: 0.92, low: 0.04, top: 2.12, panes: 'open', head: 'brick', deep: 0.1 },
       { ...sash(4.3, 1, 2.1), rise: 0 },
@@ -177,8 +173,8 @@ function walls(k: Kit) {
   })
   wall(
     k,
-    [wing, 17.3],
-    [0, 17.3],
+    [wing, mervynWalls.low],
+    [0, mervynWalls.low],
     [
       [0, 3.7],
       [wing, low],
@@ -236,8 +232,10 @@ function roofs(k: Kit) {
       slate.tint,
       [p, q, r].map((c): Vec2 => [c[2] * slate.scale, (c[0] + 0.2) * 1.06 * slate.scale]) as [Vec2, Vec2, Vec2]
     )
-  k.tri(low[0], low[2], low[1], dim(white, 0.6))
-  k.tri(low[0], low[3], low[2], dim(white, 0.6))
+  // The soffit hangs clear of the slates.
+  const [p, q, r, t] = low.map(([x, y, z]): Point => [x, y - 0.03, z])
+  k.tri(p, r, q, dim(white, 0.6))
+  k.tri(p, t, r, dim(white, 0.6))
   k.box(-0.24, a - 0.03, -(back + 17.5) / 2, 0.1, 0.1, 6.5, '#26282a')
   k.box(
     wing / 2 - 0.1,
@@ -293,13 +291,6 @@ const model: BuildingDetail = {
     })
     grounds(k, 'mervyn', {
       coping: 'brick:#a87a64',
-      shrubs: [
-        { at: [0.6, -3.6], wide: 2.2, high: 2.8, tint: '#5c7440' },
-        { at: [2.6, -4], wide: 1.9, high: 2.3, tint: '#4b6a35' },
-        { at: [7.6, -3.6], wide: 2, high: 3.2, tint: '#6b7c3f' },
-        { at: [-1.6, 9.2], wide: 1.2, high: 1.7, tint: '#64793d' },
-        { at: [-1.7, 1.2], wide: 1.1, high: 1.3, tint: '#56713a' },
-      ],
     })
     return true
   },

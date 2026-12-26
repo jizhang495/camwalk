@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import { rigid, terrain, type Kit } from '../kit'
 import { foliage, leafyShrub } from '../plants'
 import { coat, dim, type Coat } from './homeFinish'
-import { onMap, place, plots, type Villa } from './defrevillePlan'
+import { nameWide, onMap, place, plots, type Villa } from './defrevillePlan'
 import { thicket } from './ruralParts'
 
 // Hedges, garden walls and fences round the corner villas. Their lines come from
@@ -15,8 +15,6 @@ export type Grounds = {
   leaves?: string[]
   core?: string[]
   board?: string
-  /** Shrubs in plan points: u, v, width and height. */
-  shrubs?: { at: Vec2; wide: number; high: number; tint?: string; seed?: number }[]
 }
 const privet = ['#93ab62', '#7f9a52', '#a3b771', '#6d8846'],
   privetCore = ['#566f35', '#4e6630', '#5f783b']
@@ -81,14 +79,15 @@ export function grounds(k: Kit, villa: Villa, look: Grounds = {}) {
     )
   }
   onPlot(k, villa, () => {
+    const { name, shrubs } = plots[villa]
+    if (name) streetName(k, ...name.at, ((name.turned ? -1 : 1) * Math.PI) / 2, name.text, nameWide)
     for (const {
       at: [u, v],
       wide,
       high,
       tint = '#5d7440',
-      seed = u * 3 + v,
-    } of look.shrubs ?? [])
-      rigid(k, k.ground(u, -v), () => leafyShrub(k, [u, 0, -v], wide, high, foliage(tint), { seed }))
+    } of shrubs)
+      rigid(k, k.ground(u, -v), () => leafyShrub(k, [u, 0, -v], wide, high, foliage(tint), { seed: u * 3 + v }))
   })
 }
 

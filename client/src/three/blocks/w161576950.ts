@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { grounds, onPlot, streetName } from '../regional/defrevilleGrounds'
+import { grounds, onPlot } from '../regional/defrevilleGrounds'
 import { cornerFront, cornerStacks, cornerVeranda } from '../regional/defrevillePlan'
 import {
   block,
@@ -229,7 +229,7 @@ function recess(k: Kit, from: number, to: number, open: boolean) {
   on(k, [from, face + 0.07], [to, face + 0.07], (l) => {
     const depth = inner - face
     // Floor of the porch, floor of the balcony, and the slates over both.
-    k.box(l / 2, 0.02, -depth / 2, l, 0.1, depth, '#7a4a3c')
+    k.box(l / 2, 0.02, -depth / 2 - 0.01, l, 0.1, depth - 0.02, '#7a4a3c')
     k.box(l / 2, 3.37, -depth / 2, l, 0.16, depth, white)
     k.box(l / 2, 3.46, -depth / 2, l, 0.03, depth, deck)
     k.box(l / 2, 3.37, 0.04, l, 0.2, 0.06, white)
@@ -686,16 +686,9 @@ const model: BuildingDetail = {
         ],
         tiles
       )
-      streetName(k, -4.3, -2.6, -Math.PI / 2, 'HUMBERSTONE ROAD', 1.3)
     })
     grounds(k, 'corner', {
       board: '#6f6558',
-      shrubs: [
-        { at: [-2.3, 7], wide: 1.6, high: 1.7, tint: '#5f6f3c' },
-        { at: [-2.4, 9.2], wide: 1.9, high: 2, tint: '#6d7a45' },
-        { at: [-1.9, 10.9], wide: 1.4, high: 1.4 },
-        { at: [-2.1, 1.5], wide: 1.2, high: 1.5, tint: '#7c8f4c' },
-      ],
     })
     return true
   },
