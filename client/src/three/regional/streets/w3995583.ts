@@ -96,6 +96,8 @@ const terrace = {
   rear: [4.7, 5.9, 'gable'],
   outrigger: false,
 } satisfies HomeChange & { type: HomeRow['type'] }
+/** Boarded back gardens of the east side, as far as the footpath behind them. */
+const garden = { yard: { deep: 31.5, kind: 'fence', gate: 'right' } } satisfies HomeChange
 /** White board from the bay to the party wall over the door. */
 const boarded = { doorHead: 'render:#eeece4' } satisfies HomeChange
 /** The two decorated blocks: single sashes in red brick, a deeper red course and a gault foot of the bay. */
@@ -387,7 +389,7 @@ export default {
           'L',
           {
             fences: back(22, 6.3, -0.9, 8.6),
-            ...flat('render:#3b3d42'),
+            ...flat('render:#50535a'),
             add: [behind(0.9, 3.2, 8.3, 0.9)],
             garden: 'open',
             drive: 'full',
@@ -570,6 +572,7 @@ export default {
     {
       ...terrace,
       ...decorated,
+      ...garden,
       edge: 2,
       depth: 7.45,
       outrigger: { two: 4.4, one: 0, wide: 2.7, eaves: 4.7, ridge: 5.9, roof: 'shed' },
@@ -581,12 +584,18 @@ export default {
             each: {
               // White glazed porch along the front and brown boards below the window.
               0: {
+                yard: false,
+                // Clear of the public footpath along the end wall.
+                fences: [
+                  ['fence', [0.45, 7.6], [0.45, 38.9], 1.75, boards],
+                  ['fence', [0.45, 38.9], [4.05, 38.9], 1.75, boards],
+                ],
                 bay: false,
                 jambs: gault,
                 lintel: gault,
                 doorStyle: 'none',
                 upperWindows: [[0.55, 1.3, 2, 4.88, 1.2]],
-                patches: [[0.55, 1.5, 2.62, 3.66, 'board:#5a4134']],
+                patches: [[0.55, 1.5, 2.62, 3.66, 'board:#6b4e3e']],
                 add: [
                   {
                     at: [0.12, 3.95, -1.05, 0],
@@ -620,6 +629,7 @@ export default {
     // 47, 45, 43 and 41.
     {
       ...terrace,
+      ...garden,
       edge: 10,
       depth: 7.6,
       homes: [
@@ -641,6 +651,7 @@ export default {
     // 39 to 25. The front of 39 was cleaned before October 2025.
     {
       ...terrace,
+      ...garden,
       edge: 18,
       depth: 8.1,
       homes: [
@@ -780,13 +791,15 @@ export default {
                       open: 2.62,
                       wall: white,
                       walls: {
-                        front: { upper: [[0.36, 2.2, 3, 5.1, 1.5]] },
+                        front: { upper: [[0.36, 2.2, 3, 5.28, 1.42]] },
                         left: {},
                         right: {},
                         rear: { upper: [[0.5, 1.6, 2]] },
                       },
                     },
                   },
+                  // White side wall of the car port, up to the balcony.
+                  { at: [5.5, 5.56, -0.02, 7.45], wing: { eaves: 5.5, wall: white, walls: none } },
                   // Brick wall towards 56a.
                   { at: [10.4, 10.62, 1.2, 12], wing: { eaves: 5.9, wall: 'brick:#835848', walls: none } },
                   // Balcony with a dark screen on a white slab.
