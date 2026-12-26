@@ -39,7 +39,18 @@ export const frontWalls: [Vec2, Vec2][] = [
 ]
 
 /** Railings round the garden of no. 42, with its gate opposite the door. */
-export const lodgeRails: Vec2[][] = []
+export const lodgeRails: Vec2[][] = [
+  [
+    [-249.43, -910.66],
+    [-250.53, -912.44],
+    [-255.25, -909.54],
+  ],
+  [
+    [-256.19, -908.96],
+    [-260.83, -906.1],
+    [-259.73, -904.32],
+  ],
+]
 
 export const castleStreetEdges: Solid[] = [
   ...frontWalls.flatMap((points, i) => solidLine('castle-37-wall-' + i, points, 0.3, 1.45)),

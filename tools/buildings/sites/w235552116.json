@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "42 Castle Street",
+      "address": "42 Castle Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:42_Castle_Street,_Cambridge.jpg",
+      "windows": "31 October 2021: five openings, blue door under a fanlight and a brick pediment, white cornice, hipped slates and railings."
+    },
+    {
+      "name": "Oblique view",
+      "source": "https://www.geograph.org.uk/photo/7103490",
+      "windows": "18 February 2022."
+    }
+  ],
+  "issues": [
+    "Heights follow the Environment Agency 1 m survey of 11 December 2019.",
+    "The map names LGSS Law Ltd. No source confirms a tenant today, so none is named.",
+    "The sides and the back are estimates."
+  ],
+  "lastVerified": "2026-12-25"
+}

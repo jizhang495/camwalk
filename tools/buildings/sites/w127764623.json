@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "1 to 3 Bell’s Court",
+      "address": "Bell’s Court, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Bells_Court_from_Whymans_Lane,_Cambridge.jpg",
+      "windows": "31 October 2021: gault ground floor, rendered upper floor in white, cream and blue, white doors, tiled mansard."
+    },
+    {
+      "name": "End on Castle Street",
+      "source": "https://www.geograph.org.uk/photo/6884111",
+      "windows": "30 June 2021: white doorcase round a door and a window, two casements above."
+    },
+    {
+      "name": "Corner",
+      "source": "https://www.geograph.org.uk/photo/7214616",
+      "windows": "May 2022: hipped mansard, dormer, second white door on the green."
+    }
+  ],
+  "issues": [
+    "Heights follow the Environment Agency 1 m survey of 11 December 2019.",
+    "Dormers and openings behind the willow and the whole back are estimates.",
+    "The number of the Castle Street end is disputed between the list entry (39) and the map, so none is shown."
+  ],
+  "lastVerified": "2026-12-25"
+}

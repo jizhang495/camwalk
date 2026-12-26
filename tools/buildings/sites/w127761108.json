@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "St Giles Court",
+      "address": "24 Castle Street, Cambridge",
+      "source": "http://www.cambridge2000.com/cambridge2000/html/0004/P4060544.html",
+      "windows": "6 April 2000: two gabled wings with canted timber bays, a narrow gabled centre with a round window and the number 24, planter, railings and steps."
+    },
+    {
+      "name": "Later colours",
+      "source": "https://www.geograph.org.uk/photo/6884111",
+      "windows": "Dark grey frames, 30 June 2021. Red ones in 2016: https://www.geograph.org.uk/photo/5223147"
+    },
+    {
+      "name": "Back",
+      "source": "https://www.geograph.org.uk/photo/4502360",
+      "windows": "May 2015, from Castle Mound: glazed gable in red and white."
+    }
+  ],
+  "issues": [
+    "Heights follow the Environment Agency 1 m survey of 11 December 2019.",
+    "The lengths between the bays are read from the perspective of the front view.",
+    "The planter is narrower than in reality because the mapped footway runs close to the wall.",
+    "The rear wing beyond its glazed gable is an estimate."
+  ],
+  "lastVerified": "2026-12-25"
+}

@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Nos. 9 to 13",
+      "address": "9–13 Castle Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/5219944",
+      "windows": "Night view of June 2016: three storeys, four sashes on each upper floor, three wide windows under an orange-red fascia lettered Maharajah Tandoori Restaurant."
+    },
+    {
+      "name": "Nos. 15 to 17",
+      "address": "15–17 Castle Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/5340054",
+      "windows": "Front view of April 2017 with blue joinery. White joinery and a teal door on 28 April 2024: https://www.geograph.org.uk/photo/7797440"
+    }
+  ],
+  "issues": [
+    "Heights follow the Environment Agency 1 m survey of 11 December 2019.",
+    "The restaurant name rests on the photograph of June 2016 and the map. No later view of the fascia was found.",
+    "The position of the restaurant door, the south wall and the back are estimates."
+  ],
+  "lastVerified": "2026-12-25"
+}
