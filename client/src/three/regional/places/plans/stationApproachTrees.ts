@@ -2,7 +2,7 @@ import type { PlacePlan } from '../../places'
 
 // The west side of Station Square by Nos 3 and 4. The January 2017 report
 // (§6.12) calls for eleven trees in hard paving. CB1's 2024 views show the
-// young trees outside the new shops. Keep the mapped stems, including the
+// young trees outside the new shops. Follow the mapped stems, including the
 // one beside the passage to Mill Park. Sizes for the new trees are estimates.
 // https://democracy.cambridge.gov.uk/documents/g2989/Public%20reports%20pack%2004th-Jan-2017%2010.00%20Planning.pdf?T=10#page=49
 // https://www.cb1cambridge.co.uk/offices/three-and-four-station-square
@@ -17,7 +17,12 @@ export default {
     [1298.6, 1145, 9.1, 4],
     // The flight predates the new paving. Use the height of the older tree
     // as a guide for the plaza rows, with slimmer crowns and a clear stem.
-    [1316.5, 1100.2, 9, 3.5],
+    // Estimate the north end of the row across from [1302.1, 1093.5].
+    // The opposite row runs (-3.6, 9) to [1298.5, 1102.5]. Keep the mapped x
+    // and take z from the perpendicular, 1093.5 + 14.4 × 0.4. That puts the
+    // trunk 0.9 m north of the marker, clear of the station approach.
+    // Keep a slightly narrower crown here over the diagonal walk.
+    [1316.5, 1099.3, 9, 3.2],
     [1313.2, 1109, 9, 3.5],
     [1309.5, 1116.6, 9, 3.5],
     [1307, 1123.6, 9, 3.5],
