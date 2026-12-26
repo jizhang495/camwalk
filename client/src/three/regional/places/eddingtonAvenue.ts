@@ -132,7 +132,7 @@ const mouths: [string, number][] = [
   ['w777140732', 1.8],
   ['w906215675', 1.8],
   // huntingdonJunction draws both corners.
-  ['w1032682140', 9.1],
+  ['w1032682140', 13.7],
   ['w1032682144', 9.9],
   ['w1032682145', 5.88],
 ]
@@ -452,7 +452,7 @@ function signs(k: Kit) {
   )
   // White sign before the junction. It faces drivers from Cambridge.
   terrain(k, () =>
-    k.at(-1702.4, 0, -2108.1, 0.886, () => {
+    k.at(-1699.05, 0, -2103.68, 0.886, () => {
       for (const s of [-0.72, 0.72]) k.cyl(s, 2.1, -0.05, 0.045, 0.045, 4.3, 'metal:#a4a9aa', 8)
       k.box(0, 3.05, -0.012, 2.1, 2.3, 0.02, 'metal:#a4a9aa')
       k.box(0, 3.05, 0.004, 2.04, 2.24, 0.012, '#1c1f20')

@@ -46,9 +46,11 @@ import * as at from './plans/huntingdonJunction'
 // (9 September 2017). Exact positions of posts, arrows and dashes, and the
 // spread of the crowns, are estimates.
 //
-// Beyond the avenue the real south-west kerb lies 3 to 5 m further out, where
-// the railing of the avenue stands. The mapped edge stays there. Both corners
-// are tighter than the real ones, because the avenue keeps its mapped arms.
+// South-east of the avenue the line of the south-west kerb is taken from
+// the rise in the 11 December 2019 terrain (TL4060). Carry it to the first
+// leg of w1032682138, where the extra width runs out over another 21 m.
+// The corner radius is fitted to the mapped arm and the stop box is an
+// estimate across the full approach.
 const mouth = 243,
   leaving = 'w449125068',
   entering = 'w1002088703'
@@ -56,13 +58,42 @@ const northKerb = dropped(line(north, seam, roadEnd), [on(roadEnd, -4)])
 // The kerb of the avenue continues from each corner. Its crossing is flush.
 const flush = spot(leaving, 71, -2.95)
 const westTurn = bend([...on(mouth, south(mouth)), 0, ...on(256.95, 6.9), 3.2, ...flush, 0])
-const eastTurn = bend([...spot(entering, 10.3, -2.95), 0, ...on(274.85, 4), 4.6, ...on(285, 4), 0])
+const southEast = taper(
+  285,
+  9.3,
+  295,
+  9.25,
+  300,
+  9,
+  305,
+  8.8,
+  310,
+  8.7,
+  315,
+  8.2,
+  320,
+  7.7,
+  325,
+  7.6,
+  330,
+  7.25,
+  roadEnd,
+  7.2
+)
+const eastTurn = bend([
+  ...spot(entering, 13.65, -2.95),
+  0,
+  ...on(274.85, 9.3),
+  4.2,
+  ...on(285, southEast(285)),
+  0,
+])
 const westLine = [...line(south, opening, mouth).slice(0, -1), ...westTurn]
 const westKerb = dropped(westLine, [...[223.8, 226.4, 229].map((s) => on(s, south(s))), flush])
-/** A path leaves the road here for the far side of the avenue. */
+/** The 3.9 m path w430429949 crosses the kerb obliquely. */
 const eastKerb = dropped(
-  [...eastTurn, ...line(4, 285, roadEnd).slice(1)],
-  [on(309.6, 4), on(312, 4), on(roadEnd, 4)]
+  [...eastTurn, ...line(southEast, 285, roadEnd).slice(1)],
+  [303, 305.5, 307.85, roadEnd].map((s) => on(s, southEast(s)))
 )
 const northBack = [
   [seam, -10.7],
@@ -80,23 +111,21 @@ const northBack = [
 ].map(([s, o]) => on(s, o))
 /** Where grass begins beside the shared path, and ends at the path beyond the avenue */
 const verge = 233.4,
-  fork = 307.5
+  fork = 301.35
 
 function* surfaces(k: Kit) {
   terrain(k, () => {
     band(k, north, south, seam, mouth, road, tar)
     // The lanes of the avenue begin 3.8 m from the axis.
-    for (const [from, to] of [
-      [mouth, 272.16],
-      [272.16, 315.16],
-      [315.16, roadEnd],
-    ])
-      band(k, north, 4, from, to, road, tar)
-    strip(k, [on(roadEnd, -4), on(roadEnd, 4)], -0.8, 0, -0.03, road, tar(roadEnd))
+    band(k, north, 4, mouth, 272.16, road, tar)
+    band(k, north, 4, 272.16, 285, road, tar)
+    band(k, north, southEast, 285, 315.16, road, tar)
+    band(k, north, southEast, 315.16, roadEnd, road, tar)
+    strip(k, [on(roadEnd, -4), on(roadEnd, southEast(roadEnd))], -0.8, 0, -0.03, road, tar(roadEnd))
   })
   for (const [a, b, c, turn] of [
     [on(mouth, 3.9), on(257.2, 3.9), spot(leaving, 71, -2.9), westTurn],
-    [spot(entering, 10.3, -2.9), on(274.7, 3.9), on(285, 3.9), eastTurn],
+    [spot(entering, 13.65, -2.94), on(274.91, 4), on(285, 4), eastTurn],
   ] as const)
     pave(k, [a, b, c, ...[...turn].reverse()], road, tar(mouth))
   yield
@@ -105,7 +134,7 @@ function* surfaces(k: Kit) {
     band(k, outLine, (s) => south(s) - 0.2, seam, mouth, patch - 0.002, redLane)
     // Boxes for cycles before both signals
     band(k, (s) => north(s) + 0.2, outer, 240, 244, patch - 0.002, redLane)
-    band(k, 0.6, 3.8, 289.5, 293.5, patch - 0.002, redLane)
+    band(k, 0.6, (s) => southEast(s) - 0.2, 289.5, 293.5, patch - 0.002, redLane)
   })
   yield
 }
@@ -131,7 +160,11 @@ function* footways(k: Kit) {
     lip(k, low(northKerb, 0.22), -1, 1.2, 0.003, path)
   })
   cover(k, [-1, [on(roadEnd, -4), [-1668, -2100.4]], [on(roadEnd, -6.2), [-1667, -2102.5]]])
-  cover(k, [1, [on(roadEnd, 4), [-1672.7, -2093.9]], [on(roadEnd, 6.2), [-1674.2, -2092.3]]])
+  cover(k, [
+    1,
+    [on(roadEnd, southEast(roadEnd)), [-1673.87, -2091.92]],
+    [on(roadEnd, southEast(roadEnd) + 2.2), [-1675.15, -2090.14]],
+  ])
   yield
   // The south-west footway opens into the shared path to Eddington.
   pave(
@@ -165,12 +198,12 @@ function* footways(k: Kit) {
     k,
     [
       ...eastTurn.slice(0, -1),
-      on(fork, 4),
-      on(303.3, 8.3),
+      ...line(southEast, 285, fork),
+      on(300.8, 10.5),
       on(291.4, 13.9),
       on(286.6, 17.8),
       on(276.2, 17.5),
-      spot(entering, 10.3, -4.4),
+      spot(entering, 13.65, -4.4),
     ],
     -0.026,
     meadow
@@ -179,7 +212,7 @@ function* footways(k: Kit) {
   terrain(k, () => {
     for (const [edge, [x], before, after] of [
       [westKerb, on(verge, south(verge)), shared, grassed],
-      [eastKerb, on(fork, 4), grassed, paved],
+      [eastKerb, on(fork, southEast(fork)), grassed, paved],
     ] as const) {
       kerb(k, low(edge, 0.5), 1, false, stone)
       const split = edge.line.findIndex((p) => p[0] > x)
@@ -210,8 +243,8 @@ const islands = [
   ),
 ]
 /** The hatched strip beyond the avenue narrows to one line between the two streams. */
-const left = taper(290, -1.1, 316, -0.35, 333, 0),
-  right = taper(290, 0.3, 316, -0.25, 333, 0)
+const left = taper(290, -1.1, 316, 0.5, 333, 1.6),
+  right = taper(290, 0.3, 316, 0.6, 333, 1.6)
 
 function* markings(k: Kit) {
   for (const edge of islands) kerbed(k, edge, 'pavers:#b9ada1')
@@ -234,8 +267,8 @@ function* markings(k: Kit) {
     // Stop lines, with the first of each pair for motor traffic
     bar(240, cityLine(240), outer(240) - 0.1, 0.25)
     bar(244.1, north(244) + 0.3, outer(244) - 0.1, 0.25)
-    bar(293.6, 0.4, 3.7, 0.25)
-    bar(289.5, 0.5, 3.7, 0.25)
+    bar(293.6, 0.4, southEast(293.6) - 0.3, 0.25)
+    bar(289.5, 0.5, southEast(289.5) - 0.3, 0.25)
   })
   yield
   terrain(k, () => {
@@ -246,7 +279,7 @@ function* markings(k: Kit) {
     cycle(k, ...on(219, (north(219) + cityLine(219)) / 2), heading(219) - Math.PI / 2)
     cycle(k, ...on(242, -4.6), heading(242) - Math.PI / 2)
     cycle(k, ...on(237, (south(237) + outLine(237)) / 2), heading(237) + Math.PI / 2)
-    cycle(k, ...on(291.5, 2.2), heading(291) + Math.PI / 2)
+    cycle(k, ...on(291.5, 4.8), heading(291) + Math.PI / 2)
     for (const s of [228, 262, 298]) gully(k, s, north(s) + 0.28)
     for (const s of [216, 240]) gully(k, s, south(s) - 0.28)
   })
