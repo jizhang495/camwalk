@@ -97,9 +97,9 @@ export function avenue(k: Kit, place: Place, finish: string, frame: string, uppe
           if (fan) k.box(x, top - 0.1, 0.28, w + 0.5, 0.136, 0.68, 'stone:#e3dac5')
           else hood(k, x, top + 0.26, w + 0.52, look, 0.72)
         })
+        if (upper) k.box(length / 2, 3.06, 0.017, length, 0.09, 0.065, '#87533f')
       }
     )
-    if (upper) k.box(length / 2, 3.06, 0.017, length, 0.09, 0.065, '#87533f')
     if (trim === 'gable') boards(k, p, q, roof.planes, frame, 0)
     if (trim === 'eaves') {
       const offset = ([u, v]: Vec2): Vec2 => [u + dv * tiles.out, v - dx * tiles.out]
