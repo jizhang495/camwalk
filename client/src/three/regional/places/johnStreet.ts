@@ -24,6 +24,7 @@ import {
   island,
   lamps,
   lines,
+  mouth,
   on,
   open,
   poles,
@@ -165,6 +166,7 @@ export default {
     pave(k, strip(112.6, 119.6, 4.72, 7.35), 0.012, 'flags:#b5afa6')
     pave(k, strip(119.6, 127.2, 4.72, 9.5), 0.012, blocks)
     pave(k, between, 0.011, blocks)
+    pave(k, mouth, 0.008, blocks)
     pave(k, gateway, 0.012, 'flags:#b5afa6')
     // The pavement of Grafton Street up to the fronts at its west end.
     pave(k, graftonFoot, 0.014, 'flags:#b5afa6')

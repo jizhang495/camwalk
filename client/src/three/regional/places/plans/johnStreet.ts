@@ -113,6 +113,16 @@ export const between: Vec2[] = [
   [1015.2, -66.2],
   [1014.1, -69.2],
 ]
+/** The corner that the paths and the road leave open at the mouth. */
+export const mouth: Vec2[] = [
+  at(127.1, 4.75),
+  at(125.6, 4.6),
+  at(125.6, 3.1),
+  [1018.2, -76.3],
+  [1020.7, -73.2],
+  [1019, -74.3],
+  [1016.9, -74.2],
+]
 /** Gate in the gap between 16 and 17. */
 export const sideGate: [Vec2, Vec2] = [
   [1008.8, -72.42],
