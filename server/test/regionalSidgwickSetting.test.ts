@@ -64,7 +64,7 @@ test('Drawn walls and boughs stop a walker on the Sidgwick Site, and drawn openi
     ['bay of the Marshall Library', -626.3, 297.2, false],
     ['slate pier in the covered way', -522.3, 321.1, false],
     ['bush by the car park', -566.6, 367.6, false],
-    ['under the top steps of the flight', -610.2, 286.9, true],
+    ['under the top steps of the flight', -610.2, 286.4, true],
     ['before the south wall of the Lady Mitchell Hall', -576.6, 376.75, true],
   ] as [string, number, number, boolean][])
     assert.equal(streetClear(x, z, clear ? 0.2 : 0.33), clear, name)
