@@ -125,7 +125,6 @@ export default {
       homes: [
         ['w155192055', 'R'],
         ['w190746506', 'L'],
-        ['w190740661', 'R', { edge: 1, road: 'w261882285', eaves: 5.2, depth: 6.35, upper: chalk }],
         // Three mapped levels but only 5.4 m to the eaves. Show the
         // uppermost rooms in the slope above the parking.
         ['w155192048', 'L', { edge: 0, road: 'w1460179585', eaves: 5.4, depth: 5.9, loft: ['lights'] }],
@@ -133,6 +132,35 @@ export default {
     },
   ],
   blocks: [
+    // The service lane w1460179587 runs from edge 1 to edge 3.
+    // Its centre is 5.68 m along the front, between a garage and
+    // the store beside the entrance to the upper floor.
+    [
+      'w190740661',
+      'gardenCourt',
+      {
+        front: 1,
+        floors: 2,
+        ground: 2.8,
+        eaves: 5.2,
+        ridge: 7.8,
+        roof: 'gable',
+        overhang: 0.22,
+        wall: honey,
+        upper: chalk,
+        cover: roof,
+        frame: white,
+        glazing: 'plain',
+        door: '#505253',
+        garageDoor: '#696969',
+        canopy: 'hood',
+        head: 2.17,
+        walls: { 1: ['wwww', 'GTLd'], 3: ['wwww', 'w..w'] },
+        usual: ['s', '.'],
+        widths: { 1: [3.52, 4.31, 1.56, 2.03] },
+        sizes: { T: [3.95, 2.55, 0], G: [2.51, 2.11, 0], L: [1.12, 2.08, 0], w: [1.2, 1.24, 2] },
+      },
+    ],
     [
       'w155192054',
       'gardenCourt',

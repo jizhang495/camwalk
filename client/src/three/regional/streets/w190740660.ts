@@ -160,7 +160,11 @@ export default {
         roof: 'gable',
         wall: honey,
         cover: roof,
-        walls: { 3: ['GL'], 0: ['s'] },
+        // Footway w1460179540 is 0.92 m inside the right end of
+        // the frontage. The path comes out on edge 1 beside the store.
+        walls: { 3: ['GT'], 0: ['s'] },
+        widths: { 3: [3.12, 1.85] },
+        sizes: { T: [1.51, 2.44, 0] },
       },
     ],
     [
@@ -168,6 +172,7 @@ export default {
       'gardenCourt',
       {
         front: 13,
+        ground: 2.94,
         eaves: 8.25,
         ridge: 10.7,
         roof: 'gable',
@@ -183,10 +188,14 @@ export default {
           1: ['wJnB', 'wwnF'],
           2: ['nw'],
           3: ['wWn'],
-          6: ['wnw'],
-          8: ['wJw', 'wnw'],
+          // The rear range bridges service way w1460179537.
+          // Its mapped ends lie halfway along edges 6 and 8.
+          6: ['wnw', 'wTw'],
+          8: ['wJw', 'w.w'],
           10: ['Jn', 'wn'],
         },
+        widths: { 6: [2.4, 4.35, 2.45] },
+        sizes: { T: [3.98, 2.63, 0] },
         usual: ['wn'],
         finishes: { c: 'render:#e5dfd2' },
         clad: { 13: ['.c.'], 1: ['...c'] },

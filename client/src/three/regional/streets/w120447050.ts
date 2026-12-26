@@ -98,6 +98,10 @@ export default {
     ],
     // The crossing is near the short return. With 2.45 m to its axis on
     // edge 1 both cheeks emerge on edge 13 before the next projection.
+    // At the other end OSM w1304923077 is a footway through the building.
+    // The mapped line turns in from edge 5 and hugs the party wall. Carry
+    // its long leg straight to the court on edge 4, about 5.7 m past that
+    // turn. The first bay of edge 6 leaves a 1.56 m clear passage.
     [
       'w171931900',
       'store',
@@ -126,9 +130,9 @@ export default {
           1: ['WwWWw', 'TwWDw'],
           2: ['n'],
           3: ['WwwWwwW', 'WwdWwdW'],
-          4: ['W'],
-          5: ['wWwWw', 'wWdWw'],
-          6: ['WwwWW'],
+          4: ['W', '.'],
+          5: ['wWwWw', 'wW...', '.....'],
+          6: ['wWWwW', 'TWWwW'],
           7: ['wWgWw', 'wWDWw'],
           8: ['Wn'],
           9: ['WwWwWwW', 'WwWwWdW'],
@@ -139,7 +143,7 @@ export default {
           14: ['WwWwWW'],
           15: ['Ww'],
         },
-        widths: { 1: [4.9, 3.13, 3.13, 3.13, 3] },
+        widths: { 1: [4.9, 3.13, 3.13, 3.13, 3], 6: [1.9, 3.1, 3.1, 3.1, 3.1] },
       },
     ],
   ],

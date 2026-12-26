@@ -157,7 +157,6 @@ export default {
       type: 'flushRow',
       ...coach,
       homes: [
-        ['w190746511', 'L', { edge: 0, eaves: 4.95, ridge: 7.7, heads: [2.24, 4.63], tall: [1.4, 1.22] }],
         ['w1460179572', 'R', { road: 'w1460179573', edge: 3, eaves: 5.4, ridge: 7.8 }],
         ['w190746516', 'L', { road: 'w155192036', edge: 3, eaves: 5.2, ridge: 7.7, plot: 3 }],
       ],
@@ -176,6 +175,35 @@ export default {
     },
   ],
   blocks: [
+    // The drive w1460179575 passes through the coach house from
+    // Burlton Road to the rear court. It meets edge 0 at 5.53 m and
+    // leaves on edge 2. Raise the low EA eaves by 0.28 m to fit the
+    // 2.43 m clear drive and the rooms above it.
+    [
+      'w190746511',
+      'gardenCourt',
+      {
+        front: 0,
+        floors: 2,
+        ground: 2.68,
+        eaves: 5.08,
+        ridge: 7.7,
+        roof: 'gable',
+        overhang: 0.22,
+        wall: brick,
+        cover: slate,
+        frame: '#e5e5df',
+        glazing: 'plain',
+        door: '#465259',
+        garageDoor: '#686967',
+        canopy: 'hood',
+        head: 2.13,
+        walls: { 0: ['wwww', 'dLTG'], 2: ['wwww', 'w..w'] },
+        usual: ['s', '.'],
+        widths: { 0: [1.92, 1.47, 4.22, 3.59] },
+        sizes: { T: [3.84, 2.43, 0], G: [2.54, 2.11, 0], L: [1.05, 2.08, 0], w: [1.16, 1.22, 2] },
+      },
+    ],
     // The long elevation faces the cross street.
     [
       'w190746510',

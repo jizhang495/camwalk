@@ -1,8 +1,11 @@
 import type { BlockOptions } from '../homeBlocks'
 import type { StreetStudy } from '../streetStudies'
 
-// The mapped service way is at the rear of CB1 block D1. The long front,
-// edge 14, is on the north side of Great Northern Road (w373696931).
+// CB1 block D1. The rear service lane w884938058 continues beneath the
+// block as w884938059, a mapped passage with a 2 m height limit. Its centre
+// lies 7.6 m along edge 11 and 11.7 m along edge 14. Keep the piers on both
+// walls outside that opening. Its width and soffit clearance are estimates.
+// The long front, edge 14, is on the north side of Great Northern Road (w373696931).
 // Cambridge Planning Committee, 8 January 2014, 13/1034/REM, §§2.3,
 // 8.27–32 and 8.39–40. Three entrances, western car access, cycle store,
 // inset winter gardens, projecting stairs and a low northern wing.
@@ -54,8 +57,7 @@ export default {
         frame,
         door: '#3d484c',
         slab: '#636765',
-        garageDoor: '#4d5354',
-        sizes: { G: [3.55, 2.6, 0], L: [2.1, 2.45, 0], R: [2.66, 2.28, 3], F: [1.65, 2.14, 2] },
+        sizes: { T: [3.8, 2.24, 0], L: [2.1, 2.45, 0], R: [2.66, 2.28, 3], F: [1.65, 2.14, 2] },
         walls: {
           // East elevation on the green. Keep the rear spur at one floor.
           0: ['FPRFP.....', 'FPRFPFFFFL'],
@@ -66,7 +68,7 @@ export default {
           5: ['wgP', 'wgL'],
           7: ['FwFP'],
           9: ['Pgw', 'Lgw'],
-          11: ['FPwF'],
+          11: ['FPwF', 'FP.F'],
           12: ['wPFF', 'sLL.'],
           13: ['.'],
           // Group the bays in the order of the three entrances. The western
@@ -75,10 +77,15 @@ export default {
             'PFRFPFRPF' + 'FPFRPFRP' + 'FRPFFRFPFF',
             'PFRFPFRPF' + 'FPFRPFRP' + 'FRPFFRFPFF',
             'PF.FPFRPF' + 'FPFR.FRP' + 'FRPFFR.PFF',
-            'LGLFFLFFD' + 'FFJLFFDF' + 'JFFFLJFDFF',
+            'LLLTFLFFD' + 'FFJLFFDF' + 'JFFFLJFDFF',
           ],
         },
-        widths: { 14: [2.9, 4.1, 2.9, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3] },
+        widths: {
+          11: [2.7, 2.7, 4.4, 3.06],
+          14: [
+            3.1, 3.55, 2.95, 4.32, 2.39, 2.59, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+          ],
+        },
         add: [
           { ...glass, at: [7.14, 9.74, -0.77, 0.02] },
           { ...glass, at: [39.97, 42.72, -0.77, 0.02] },
