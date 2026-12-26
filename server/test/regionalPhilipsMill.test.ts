@@ -76,7 +76,7 @@ test('people walk round what stands before the corner houses and into their open
     [(pier.from + pier.to) / 2, wall.face + 0.1],
     [5, 11],
     [9, 13],
-    [1.6, 9],
+    [1.93, 9],
   ])
     assert.ok(!open(corner(u, d)), `Malta corner ${u}, ${d}`)
   // The yard of 298, the wings of 300 and the yard of Beechwood House.

@@ -54,18 +54,18 @@ export const malta = {
     [6.2, 11.4],
     [6.2, 7.86],
   ] as Vec2[],
-  /** Garden wall on the pavement of Malta Road with its gate. */
+  /** Garden wall along the pavement of Malta Road, 1.25 m from the kerb, with its gate. */
   garden: [
-    [1.17, 6.45],
-    [2.12, 11.75],
+    [1.19, 6.45],
+    [2.74, 11.75],
   ] as Vec2[],
   gate: [
-    [2.12, 11.75],
-    [2.3, 12.75],
+    [2.74, 11.75],
+    [3.03, 12.75],
   ] as Vec2[],
   end: [
-    [2.3, 12.75],
-    [2.58, 14.35],
+    [3.03, 12.75],
+    [3.5, 14.35],
     [3.95, 14.35],
   ] as Vec2[],
 }
