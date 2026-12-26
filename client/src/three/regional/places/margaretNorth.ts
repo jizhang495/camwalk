@@ -219,6 +219,20 @@ const paving: [outline: Vec2[], finish: string][] = [
   [[drive(29.6, -1.6), drive(29.6, 3.4), at36(-5.3, 3.6), at36(-9, 3.6)], tarmac],
   [patch(at36, -5.2, -0.4, 1.2, 0), flags],
   [patch(at36, -5.2, -4.2, 3.6, 1.2), flags],
+  // The plan uses the garage visible in the lidar for both Nos. 38 and 40.
+  // Fit an estimated metre-wide path between w172912828 and No. 36's
+  // lawn. Widen the flags at the turn onto the drive to w238559418.
+  [
+    [
+      at40(-14.3, -5.64),
+      at40(-12.1, -5.64),
+      at40(-8.6, -4.88),
+      at40(-8.2, -3.45),
+      at40(-12.2, -4.62),
+      at40(-14.3, -4.62),
+    ],
+    flags,
+  ],
   [[drive(17.2, 1.7), at40(-5.3, -5.9), at40(-8.9, -5.9), drive(20.8, 1.7)].reverse(), tarmac],
   [[at40(-5.4, 1.4), at40(-0.6, 1.4), at40(-0.6, 0), at40(-5.4, 0)], flags],
   [[head(20.2, 4.3), drive(4.1, 3.2), at42(-4.6, 0.1), at42(-1.5, 0.1)].reverse(), gravel],
@@ -252,6 +266,8 @@ const beds: Vec2[][] = [
   patch(at46, 1.9, 5.6, 0.9, 0),
   patch(at40, 0.4, 4.4, 0.9, 0),
   patch(at36, 0.9, 5, 0.9, 0),
+  // Keep the bed below the other window clear of the gate beside No. 36.
+  patch(at40, -19.1, -16.2, -5.64, -4.8),
 ]
 
 const hedges = {
@@ -375,6 +391,7 @@ const place: Place = {
       yield
     }
     for (const [[x, z], size, kind] of shrubs) bush(k, x, z, size, size * 1.06, tints[kind])
+    for (const u of [-18.6, -17.7, -16.8]) bush(k, ...at40(u, -5.2), 0.7, 0.6, tints.green)
     yield
     // Long grass at the foot of the belt beside the lane.
     for (let s = 11; s < 22; s += 0.8) tuft(k, ...lane(s, -2.5 + ((s * 7) % 3) * 0.12), 0.32, 'matte:#6e7f43')

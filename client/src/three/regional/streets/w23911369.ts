@@ -108,8 +108,9 @@ export default {
     ],
   ],
   homes: [
-    // Backland L-plan house above the west wing. Hartington Grove is
-    // reached through a gap. Its garden ends before the terrace behind it.
+    // Low range of the L-shaped site behind Nos. 98 and 100. Retain
+    // its measured roof and estimate the doorway at the head of the
+    // yard. The private drive faces Hartington Grove, see hartingtonYard.
     {
       type: 'bungalow',
       road: 'w23911368',

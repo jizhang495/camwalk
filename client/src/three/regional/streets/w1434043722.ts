@@ -430,8 +430,8 @@ export default {
         ],
       ],
     },
-    // Set behind the short service arm of St Margaret's Road. Its path
-    // stays on this side of the boarded pedestrian link to Thornton Road.
+    // The lawn of No. 36 comes within 1.3 m of this door. The flags
+    // turn along the wall to the shared garage in margaretNorth.
     {
       type: 'detached',
       road: 'w238559418',
@@ -450,10 +450,10 @@ export default {
             cover: clay,
             bay: false,
             paint: blue,
-            plot: 8.9,
-            garden: 'beds',
-            drive: 'front',
-            paving: 'block',
+            plot: 0.96,
+            garden: 'open',
+            drive: 'none',
+            paving: 'flags',
           },
         ],
       ],
