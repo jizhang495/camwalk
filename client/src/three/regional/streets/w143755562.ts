@@ -127,7 +127,7 @@ export default {
   // Half on the pavement inside white marks, as in the photographs of 2020 to 2025. Which bays are
   // taken is illustrative. None before 50, whose gate would have no way out.
   parking: [
-    [1, 16.3, -2.14, 1],
+    [1, 15.3, -2.14, 1],
     [1, 29.3, -2.14, 4],
     [1, 39.1, -2.14, 3],
     [1, 43.8, -2.14, 0],
