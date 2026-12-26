@@ -208,6 +208,11 @@ export const railings: Vec2[] = [on(242.4, 4.72).at, on(250.2, 4.72).at]
 
 /** Railings with bicycles in front of the wide window of 158. */
 export const front158: Vec2[] = [on(80.5, 3.42).at, on(83.6, 3.42).at]
+/** Middles of its two bicycles, in metres along the street and from the mapped line. */
+export const bicycles: Vec2[] = [
+  [81.4, 3.14],
+  [82.6, 3.14],
+]
 /** Telegraph pole at the kerb between 170 and 172, nearer to it than the row in the street file. */
 export const pole: Vec2 = on(113, 2.46).at
 
@@ -334,6 +339,12 @@ export default {
     ]),
     ['railings', railings, 0.08, 1.15],
     ['railings-158', front158, 0.08, 1.05],
+    ...bicycles.map(([s, r], i): [string, Vec2[], number, number] => [
+      'bicycle-158-' + i,
+      [on(s - 0.87, r).at, on(s + 0.87, r).at],
+      0.4,
+      1.1,
+    ]),
     ['side-191', ground(sideWall), 0.24, sideWall.high],
     ['pale-198', ground(paleWall), 0.22, paleWall.high],
     ['boards-198', ground(boards), 0.08, boards.high],

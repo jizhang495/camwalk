@@ -461,7 +461,7 @@ export function slates(
       flat
         ? k.box(x, y + dy, z + sign * d, b - a, high, w, tint)
         : k.box(x + sign * d, y + dy, z, w, high, b - a, tint)
-    strip(out / 2, out, -drop - 0.075, 0.13, black)
+    strip(out / 2 + 0.004, out, -drop - 0.075, 0.13, black)
     strip(out + 0.05, 0.1, -drop - 0.035, 0.09, '#2a2e31')
     strip(0.02, 0.05, -drop - 0.19, 0.1, '#e6e9e8')
   }

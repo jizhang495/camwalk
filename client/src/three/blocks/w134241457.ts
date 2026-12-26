@@ -13,7 +13,7 @@ import {
   type Opening,
   type Site,
 } from '../regional/gwydirParts'
-import { chapelFence, chapelPoint, hallPoint } from '../regional/sturtonHallsPlan'
+import { chapelBins, chapelFence, chapelPoint, chapelPorch, hallPoint } from '../regional/sturtonHallsPlan'
 import { floodlight, gableCoping, lid, pair, paned } from '../regional/sturtonParts'
 import { bin } from '../regional/tenisonTerraces'
 import { fence } from '../regional/vineryWalls'
@@ -35,7 +35,7 @@ const mossy = '#6b614c',
   iron = '#1d1c1c'
 const wide = 7.9,
   back = -20.6,
-  body = -2.1,
+  body = -chapelPorch.deep,
   /** The parapets of the two gables stand this far behind their faces. */
   thick = 0.36,
   eaves = 4.75,
@@ -43,7 +43,7 @@ const wide = 7.9,
   shoulder = 5.72,
   kneeler = 6.05,
   top = 7.6
-const porch: Vec2 = [1, 6.9],
+const porch: Vec2 = [chapelPorch.from, chapelPorch.to],
   centre = 3.95
 const bricks = (y = 99): [number, typeof brick][] => [
   [y, brick],
@@ -391,8 +391,7 @@ function forecourt(k: Kit, s: Site) {
   })
   for (let i = 1; i < fenceLine.length; i++) fence(k, fenceLine[i], fenceLine[i - 1], 1.8, '#4b3a2f')
   // Wheeled bins and a clump of lavender by the north boundary.
-  bin(k, 0.15, 5.4, '#5b3d74', Math.PI / 2)
-  bin(k, 0.15, 6.1, '#2f5f9b', Math.PI / 2)
+  chapelBins.forEach(([u, v], i) => bin(k, u, -v, i ? '#2f5f9b' : '#5b3d74', Math.PI / 2))
   terrain(k, () => {
     for (let i = 0; i < 6; i++)
       k.ball(

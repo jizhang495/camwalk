@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
+import { solidShrub } from '../../solidSpans'
 
 // The land behind the west side of Gwydir Street: tarmac, parked cars and the
 // notice board of the Enterprise Centre, the wall of Mill Road Cemetery and the
@@ -188,6 +189,12 @@ export default {
       box(at, towards, 4.4, 1.81),
       1.45,
     ]),
+    // As wide and high as `shrub` draws them.
+    ...brambles.flatMap(([x, z, size], i) =>
+      solidShrub('bramble-' + i, [x, z], 1.2 * size, 0.95 * size).map(
+        ({ id, points, height }): [string, Corners, number] => [id, points as Corners, height]
+      )
+    ),
     ['board', box(board.at, [Math.cos(board.turn), -Math.sin(board.turn)], board.wide, 0.14), 2.2],
   ],
 } satisfies PlacePlan

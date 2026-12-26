@@ -97,9 +97,7 @@ function eastSide(k: Kit, s: Site) {
     door(k, landing, { paint: paintBlue, frame: '#9fb0c0', kind: 'plain', step: false })
   })
   // Covered stair. The roof and the boarded side rise together to a landing.
-  const { from, to, out } = stair
-  const top = 4.6,
-    rise = 3.1
+  const { from, top, to, out, rise, post } = stair
   k.at(stair.wall, 0, 0, Math.PI / 2, () => {
     const floor = s.grade(stair.wall + 0.7, -from)
     const up = (x: number) => floor + rise * Math.min(1, Math.max(0, (x - from) / (top - from)))
@@ -168,7 +166,7 @@ function eastSide(k: Kit, s: Site) {
     k.box(to, floor + rise + clear / 2, face / 2, 0.05, clear + 0.1, face, boards)
     k.box((top + to) / 2, floor + rise - 0.06, face / 2, to - top, 0.1, face, '#4d5053')
     for (const x of [top + 0.1, to - 0.1])
-      k.box(x, (floor + rise) / 2, face - 0.06, 0.1, floor + rise, 0.1, '#26282a')
+      k.box(x, (floor + rise) / 2, face - 0.06, post, floor + rise, post, '#26282a')
     // Open steel treads.
     const n = 15
     for (let i = 1; i <= n; i++) {

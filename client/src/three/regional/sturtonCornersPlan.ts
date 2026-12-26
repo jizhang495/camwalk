@@ -1,5 +1,6 @@
 import type { Feature, Vec2 } from '../../geo'
 import { boundarySpan } from './boundarySpan'
+import { bayRing, solidQuad } from './solidSpans'
 
 // Everything solid outside the mapped outlines of the six corner buildings of
 // Sturton Street: the wall and gates of Hanley House, the yard gate of the Old
@@ -61,6 +62,25 @@ export const hanley = {
   low: [piece([17.2, 4.3], [10.72, 4.08], 0.55, 0.24), piece([9.5, 4.04], [-0.2, 3.75], 0.55, 0.24)],
   gate: piece([10.62, 4.08], [9.6, 4.04], 1.15, 0.05),
 }
+/** Canted bays of Hanley House: their middles, half the width at the wall and in front, and the depth. */
+export const hanleyBays = { at: [1.9, 8.5], half: 1.32, front: 0.72, out: 0.8 }
+/** Its garden: a yew by root, height and radius, shrubs by root, width and height, and the rambler on the wall. */
+export const hanleyGarden = {
+  yew: [12.9, 1.6, 6.4, 1.65],
+  shrubs: [
+    [16.2, 2.6, 2.4, 2.9],
+    [19.2, 2.7, 2.6, 2.7],
+    [22, 2.9, 2.2, 2.5],
+  ],
+  rambler: [
+    [23.6, 3.6, 1.7, 4],
+    [21.6, 3.9, 2.4, 9],
+    [19.2, 3.8, 2.2, 13],
+  ],
+} as const
+/** Leaves stand out all round, so a plant is solid over seven tenths of its width. */
+const plant = (x: number, z: number, wide: number, high: number) =>
+  piece([x - 0.35 * wide, z], [x + 0.35 * wide, z], high, 0.7 * wide)
 export const bakehouse = {
   gate: piece([4.1, -0.05], [4.95, 0.1], 1.95, 0.05),
   wall: piece([4.95, 0.1], [6.6, 0.42], 1.9, 0.24),
@@ -74,13 +94,26 @@ export const railings = [
 ]
 /** Steel stair against the north gable of 182. `foot` and `head` are metres behind the front. */
 export const stair = { x: -0.62, wide: 0.95, foot: 1.5, head: 5.9, landing: 7.4, floor: 2.72 }
+/** Where its strings leave 2 m to walk under. */
+const under = stair.foot + ((stair.head - stair.foot) * 2.17) / stair.floor
 
 const solids: [string, Front, Piece[]][] = [
   ['hanley', fronts.hanley, [...hanley.tall, hanley.door, ...hanley.low, hanley.gate]],
   ['bakehouse', fronts.bakehouse, Object.values(bakehouse)],
   ['shop', fronts.shop, [shopWall]],
   ['flats', fronts.flats, railings],
-  ['stair', fronts.end, [piece([stair.x, -stair.foot], [stair.x, -stair.landing], 3, stair.wide)]],
+  ['stair', fronts.end, [piece([stair.x, -stair.foot], [stair.x, -under], 3, stair.wide)]],
+  [
+    'hanley-garden',
+    fronts.hanley,
+    [
+      plant(hanleyGarden.yew[0], hanleyGarden.yew[1], 2 * hanleyGarden.yew[3], hanleyGarden.yew[2]),
+      ...hanleyGarden.shrubs.map(([x, z, wide, high]) => plant(x, z, wide, high)),
+      ...hanleyGarden.rambler.map(([x, z, wide]) =>
+        piece([x - 0.4 * wide, z + 0.3], [x + 0.4 * wide, z + 0.3], 2.4, 0.5)
+      ),
+    ],
+  ],
 ]
 export const cornerEdges: (Feature & { height: number })[] = solids.flatMap(([name, front, pieces]) =>
   pieces.map(({ from, to, high, deep }, i) => ({
@@ -88,4 +121,10 @@ export const cornerEdges: (Feature & { height: number })[] = solids.flatMap(([na
     id: `sturton-${name}-${i}`,
     height: high,
   }))
+)
+cornerEdges.push(
+  ...hanleyBays.at.map((x, i) => {
+    const [a, b, c, d] = bayRing(x, hanleyBays).map(([u, v]) => before(fronts.hanley, [u, -v]))
+    return solidQuad(`sturton-hanley-bay-${i}`, [a, b, c, d], 3.9)
+  })
 )

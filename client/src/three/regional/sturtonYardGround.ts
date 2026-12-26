@@ -3,7 +3,7 @@ import { terrain, type Kit } from '../kit'
 import { coat, dim } from './homeFinish'
 import { parkedCar } from './parking'
 import { lightBicycle } from './stEdmundsCycles'
-import { corner, hoops, hoopSpan, rearWall, seats, turn, yardCar } from './sturtonYardPlan'
+import { corner, hoops, hoopSpan, parked, rearWall, seats, turn, yardCar } from './sturtonYardPlan'
 import { wall, type Site } from './gwydirParts'
 import { steel } from './sturtonYardParts'
 
@@ -233,8 +233,8 @@ const oak = '#c79a4a',
 export function yardSeats(k: Kit, s: Site) {
   const [north, south] = hoopSpan
   // Bicycles at three of the hoops, as in the brochures.
-  for (const i of [2, 5, 7])
-    k.at(hoops[i] + 0.12, s.grade(hoops[i], south), (north + south) / 2, Math.PI / 2, () => lightBicycle(k, i))
+  for (const i of parked.at)
+    k.at(hoops[i] + parked.side, s.grade(hoops[i], south), (north + south) / 2, Math.PI / 2, () => lightBicycle(k, i))
   // Rendered wall behind the two bays beside No. 11.
   const [a, b] = rearWall
   wall(k, s, [b[0], b[1] - 0.1], [a[0], a[1] - 0.1], { tops: 2.2, bands: [[99, coat('render:#aaa79f')]] })

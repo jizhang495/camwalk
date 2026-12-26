@@ -29,7 +29,7 @@ const model: BuildingDetail = {
   name: '19 Sturton Street',
   partOf: 'w37802818',
   tenantUnverified: true,
-  view: [1559.8, 263.9, 1568.6, 261.2, 3.2],
+  view: [1559.7, 264.4, 1568.6, 261.2, 3.2],
   mass(k, building) {
     inYard(k, building, (s) => {
       const yardSide = westFront(party, south)

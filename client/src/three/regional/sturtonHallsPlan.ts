@@ -99,6 +99,17 @@ export const sturtonEdges: (Feature & { height: number })[] = [
   ),
   span('studio-end', studioPoint(terrace.end, terrace.south), studioPoint(terrace.end, 2.4), 0.1, 1.1),
 ]
+// The rail beside the steps falls with them.
+for (const [i, u] of [steps.foot, (steps.foot + steps.top) / 2].entries())
+  sturtonEdges.push(
+    span(
+      'studio-steps-' + i,
+      studioPoint(u, terrace.south),
+      studioPoint(u + (steps.top - steps.foot) / 2, terrace.south),
+      0.1,
+      0.75 + 0.3 * i
+    )
+  )
 /** Grey brick screen that stands out from the east side by the bins, along and behind the south side. */
 export const studioScreen: Vec2[] = [
   [east + 0.02, 34.6],
@@ -114,6 +125,30 @@ export const studioHoops = [
   ...Array.from({ length: 23 }, (_, i) => ({ u: 10.2 + i * 1.08, v: north + 0.95, along: 'v' as const })),
   ...Array.from({ length: 6 }, (_, i) => ({ u: west - 0.95, v: 36 - i * 1.08, along: 'u' as const })),
 ]
+
+sturtonEdges.push(
+  ...studioHoops.map(({ u, v, along }, i) => {
+    const [a, b] = along === 'v' ? [0, 0.38] : [0.38, 0]
+    return span('studio-hoop-' + i, studioPoint(u - a, v - b), studioPoint(u + a, v + b), 0.06, 0.8)
+  })
+)
+/** Two wheeled bins stand in the shelter of that screen, two more by the fence of the chapel. */
+export const studioBins: Vec2[] = [
+  [east + 0.5, 33.95],
+  [east + 1.2, 33.95],
+]
+export const chapelBins: Vec2[] = [
+  [0.15, -5.4],
+  [0.15, -6.1],
+]
+sturtonEdges.push(
+  box('studio-bins', studioPoint, [east + 0.2, east + 1.5], [33.65, 34.25], 1.04),
+  box('chapel-bins', chapelPoint, [-0.15, 0.45], [-6.4, -5.1], 1.04),
+  // Under the overhang of Linnett House, against its wall.
+  box('linnett-bins', linnettPoint, [0.12, 1.42], [linnett.inset - 0.74, linnett.inset], 0.9)
+)
+/** The porch of the chapel is narrower than the front behind it: its ends, and its depth. */
+export const chapelPorch = { from: 1, to: 6.9, deep: 2.1 }
 
 /** Outlines of the lower walls. A resurvey of the map falls back to its own outline. */
 export const sturtonRings: [string, Vec2[]][] = []
@@ -136,6 +171,28 @@ if (outline('w50926432').length === 12) {
     [notch[1], 0],
   ]
   sturtonRings.push(['w50926432', ring.map(([u, d]) => linnettPoint(u, d))])
+}
+const chapelRing = outline('w134241457')
+if (chapelRing.length === 4) {
+  const { from, to, deep } = chapelPorch,
+    wide = Math.hypot(1.2, 7.8)
+  sturtonRings.push([
+    'w134241457',
+    [
+      ...[
+        [from, 0],
+        [to, 0],
+        [to, deep],
+        [wide, deep],
+      ].map(([u, d]) => chapelPoint(u, d)),
+      chapelRing[1],
+      chapelRing[2],
+      ...[
+        [0, deep],
+        [from, deep],
+      ].map(([u, d]) => chapelPoint(u, d)),
+    ],
+  ])
 }
 if (outline('w32543572').length === 4) {
   const { u, v } = studio

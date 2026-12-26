@@ -20,6 +20,7 @@ import {
   cars,
   dairy,
   east,
+  bicycles,
   front158,
   garage,
   lines,
@@ -462,13 +463,10 @@ function park(k: Kit) {
   terrain(k, () => {
     rail(k, railings[0], railings[1], 1.1)
     rail(k, front158[0], front158[1], 1)
-    for (const [s, tint] of [
-      [81.4, '#4f9aa8'],
-      [82.6, '#3c4a35'],
-    ] as const) {
-      const { at, along } = on(s, 3.14)
-      k.at(at[0], 0, at[1], Math.atan2(along[0], along[1]), () => bicycle(k, tint, s < 82))
-    }
+    bicycles.forEach(([s, r], i) => {
+      const { at, along } = on(s, r)
+      k.at(at[0], 0, at[1], Math.atan2(along[0], along[1]), () => bicycle(k, i ? '#3c4a35' : '#4f9aa8', !i))
+    })
   })
 }
 

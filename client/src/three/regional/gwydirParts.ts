@@ -404,7 +404,8 @@ export function door(
   }
   k.box(x + inner * 0.38, low + 1.02, z + 0.06, 0.035, 0.1, 0.05, '#c8ac6c')
   if (kind === 'panels') k.box(x, low + high * 0.46, z + 0.048, 0.24, 0.045, 0.012, lit)
-  if (step) k.box(x, low - 0.08, 0.02 - deep / 2, w + 0.12, 0.16, deep + 0.22, step)
+  // A centimetre over the sill of the opening, whose brick lies in the same place.
+  if (step) k.box(x, low - 0.075, 0.02 - deep / 2, w + 0.12, 0.17, deep + 0.22, step)
 }
 
 const courses = 2.79
@@ -515,7 +516,8 @@ export function eavesBoard(
 ) {
   onEdge(k, p, q, (w) => {
     const [x, wide] = [(w + ends[1] - ends[0]) / 2, w + ends[0] + ends[1]]
-    k.box(x, eaves - drop - 0.06, out / 2, wide, 0.12, out, trim)
+    // Clear of the wall behind it, which is a single face.
+    k.box(x, eaves - drop - 0.06, out / 2 + 0.004, wide, 0.12, out, trim)
     k.box(x, eaves - drop - 0.03, out + 0.045, wide, 0.09, 0.1, gutter)
   })
 }

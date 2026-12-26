@@ -26,9 +26,9 @@ import { block, link } from './sturtonYardPlan'
 // from the measured floor plan, the two sides to the yard from the letting
 // brochures named in sturtonYardParts.ts. The court behind the link and its
 // little store are known from the plan alone.
-/** Slab of felted roof between two corners. */
+/** Slab of felted roof between two corners, just inside the faces of the walls. */
 const level = (k: Kit, [u, v]: Vec2, [w, z]: Vec2, y: number) =>
-  k.box((u + w) / 2, y - 0.06, (v + z) / 2, w - u, 0.12, z - v, '#5a5c5e')
+  k.box((u + w) / 2, y - 0.06, (v + z) / 2, w - u - 0.02, 0.12, z - v - 0.02, '#5a5c5e')
 /** Tiled corner of the block: its west side, and the eaves over its front. */
 const tiled = { west: 34.75, north: 10.9, eaves: 2.16, high: 2.98 }
 

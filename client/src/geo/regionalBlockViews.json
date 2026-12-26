@@ -1757,7 +1757,7 @@
   {"id":"w479033673","name":"Heong Gallery","pos":[522.2,304.8],"view":[514.6,312.5],"pitch":0.048,"aliases":["The Heong Gallery at Downing College","Downing College art gallery"],"connected":true},
   {"id":"w482007153","name":"Wyng Gardens, Trinity Hall","pos":[28.4,-622.5],"view":[33.6,-635.2],"pitch":0.3182,"aliases":["WYNG Gardens (Trinity Hall)"],"connected":true},
   {"id":"w48204295","name":"York Street Medical Practice","pos":[1575.4,-314.2],"view":[1585.8,-328.2],"pitch":0.0641,"aliases":["York Street Surgery"],"connected":true},
-  {"id":"w48204296","name":"19 Sturton Street","pos":[1559.8,263.9],"view":[1568.6,261.2],"pitch":0.1637,"aliases":[],"connected":true,"partOf":"w37802818"},
+  {"id":"w48204296","name":"19 Sturton Street","pos":[1559.7,264.4],"view":[1568.6,261.2],"pitch":0.1594,"aliases":[],"connected":true,"partOf":"w37802818"},
   {"id":"w48204805","name":"33 to 39 Abbey Walk, Rosa Terrace","pos":[1552.6,-204.5],"view":[1558,-203],"pitch":0.2313,"aliases":[],"connected":true},
   {"id":"w48204810","name":"68 to 88 York Terrace","pos":[1595.4,-103.5],"view":[1606.6,-111.5],"pitch":0.1243,"aliases":[],"connected":true},
   {"id":"w48204812","name":"26 Abbey Walk, funeral home","pos":[1554.6,-252.4],"view":[1558.6,-243.9],"pitch":0.1396,"aliases":["Weyman Funeral Home"],"connected":true},

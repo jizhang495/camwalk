@@ -154,7 +154,7 @@ function fronts(k: Kit, s: Site) {
     }
     k.box(x, (low + high) / 2, z + 0.058, 0.02, high - low, 0.012, dim(green, 0.8))
     k.ball(x - 0.07, step + 0.98, z + 0.09, 0.035, 0.035, 0.035, '#a88a4c')
-    k.box(x, step - 0.06, 0.02, 1.36, 0.12, 0.26, '#8d8a83')
+    k.box(x, step - 0.05, 0.02, 1.36, 0.12, 0.26, '#8d8a83')
     k.box(wide / 2, 2.92, 0.05, wide + 0.06, 0.29, 0.1, white)
     k.box(wide / 2, 3.13, 0.06, wide + 0.04, 0.14, 0.12, lead)
     k.cyl(wide / 2 - 0.1, 4.92, 0.05, 0.16, 0.16, 0.09, '#e0b53c', 6, Math.PI / 2)

@@ -25,7 +25,8 @@ import {
 } from '../regional/gwydirParts'
 import { bush, laurel, yewClump } from '../regional/newnhamPlanting'
 import { blossom, boards, boundary, brickWall, gaugedBricks, irons } from '../regional/sturtonCorners'
-import { before, fronts, hanley } from '../regional/sturtonCornersPlan'
+import { before, fronts, hanley, hanleyBays, hanleyGarden } from '../regional/sturtonCornersPlan'
+import { bayRing } from '../regional/solidSpans'
 import type { BuildingDetail } from './types'
 
 // Hanley House, 179 Sturton Street, a brick villa in a walled garden at the
@@ -58,12 +59,7 @@ const heads = ['#93867a', '#857869', '#9c9082', '#7d7163']
 
 /** Canted bay of stone on a brick foot. X is its middle on the front. */
 function bay(k: Kit, s: Site, x: number) {
-  const plan: Vec2[] = [
-    [x - 1.32, 0],
-    [x - 0.72, 0.8],
-    [x + 0.72, 0.8],
-    [x + 1.32, 0],
-  ]
+  const plan = bayRing(x, hanleyBays).map(([u, v]): Vec2 => [u, -v])
   for (let i = 1; i < 4; i++) {
     const [p, q] = [plan[i - 1], plan[i]]
     const w = Math.hypot(q[0] - p[0], q[1] - p[1])
@@ -128,8 +124,7 @@ function front(k: Kit, s: Site) {
     k.box(5.2, step - 0.12, 0.3, 1.3, 0.16, 0.5, '#a7a196')
     k.box(5.2, step + 1.12, -0.165, 0.2, 0.05, 0.02, '#2a2523')
   })
-  bay(k, s, 1.9)
-  bay(k, s, 8.5)
+  for (const x of hanleyBays.at) bay(k, s, x)
   pipe(k, 0.16, s.foot([0, 0], [0.4, 0]) + 0.12, eaves - 0.45, 0.08, iron)
   k.box(0.16, 3.4, 0.08, 0.15, 0.09, 0.13, iron)
   k.box(0.16, eaves - 0.42, 0.11, 0.17, 0.2, 0.17, iron)
@@ -344,24 +339,16 @@ function garden(k: Kit, s: Site) {
   // White rambler over the wall as in July 2023.
   const leaves = ['#8ea86a', '#9db577', '#7c965c', '#a9bd80'],
     rose = ['#f1efe6', '#f7f5ee', '#e6e2d3']
-  for (const [x, z, w, seed] of [
-    [23.6, 3.6, 1.7, 4],
-    [21.6, 3.9, 2.4, 9],
-    [19.2, 3.8, 2.2, 13],
-  ])
+  for (const [x, z, w, seed] of hanleyGarden.rambler)
     k.at(x, s.grade(x, z + 1), z, 0, () => blossom(k, [0, 1.95, 0], [w, 1.1, 0.7], leaves, rose, seed, 0.75))
 }
 /** Yew beside the house and shrubs behind the garden wall. */
 function planting(k: Kit) {
   const at = (x: number, z: number) => before(fronts.hanley, [x, z])
-  const yew = at(12.9, 1.6)
-  yewClump(k, [[yew[0], yew[1], 6.4, 1.65]])
+  const [u, v, high, radius] = hanleyGarden.yew
+  yewClump(k, [[...at(u, v), high, radius]])
   const r = rng(179)
-  for (const [x, z, w, h] of [
-    [16.2, 2.6, 2.4, 2.9],
-    [19.2, 2.7, 2.6, 2.7],
-    [22, 2.9, 2.2, 2.5],
-  ]) {
+  for (const [x, z, w, h] of hanleyGarden.shrubs) {
     const [a, b] = at(x, z)
     bush(k, r, a, b, w, h, laurel)
   }

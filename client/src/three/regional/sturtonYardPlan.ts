@@ -54,6 +54,8 @@ export const leaves: [Vec2, Vec2][] = [
 
 export const hoops = Array.from({ length: 10 }, (_, i) => 25.55 + i * 0.815)
 export const hoopSpan: Vec2 = [17.45, 18.3]
+/** Hoops with a bicycle, and the place of its middle beside the tube. */
+export const parked = { at: [2, 5, 7], side: 0.12 }
 /** Timber seats, as middle, length and width along U and V. */
 export const seats: { at: Vec2; size: Vec2 }[] = [
   { at: [31.4, 13.75], size: [0.46, 1.85] },
@@ -111,7 +113,11 @@ export const sturtonYardSolids: Solid[] = [
   ...piers.map((p, i) => solidPost('sturton-yard-pier-' + i, yard(...p), 0.5, 2.2, turn)),
   ...line('gate-wall', gateWall, 0.24, 1.95),
   ...leaves.flatMap((leaf, i) => line('gate-' + i, leaf, 0.12, 2)),
-  ...hoops.map((u, i) => box('hoop-' + i, [u - 0.03, u + 0.03], hoopSpan, 0.8)),
+  ...hoops.map((u, i) => {
+    if (!parked.at.includes(i)) return box('hoop-' + i, [u - 0.03, u + 0.03], hoopSpan, 0.8)
+    const v = (hoopSpan[0] + hoopSpan[1]) / 2
+    return box('hoop-' + i, [u - 0.03, u + parked.side + 0.1], [v - 0.87, v + 0.87], 1)
+  }),
   ...cabinets.map(({ u, v, top }, i) => box('cabinet-' + i, u, v, top)),
   ...line('rear', rearWall, 0.2, 2.2),
   box('car', [bay[0] - 0.87, bay[0] + 0.87], [bay[1] - 2.07, bay[1] + 2.07], 1.45),

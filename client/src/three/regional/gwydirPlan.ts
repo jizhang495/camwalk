@@ -22,8 +22,13 @@ function onMap([a, b]: readonly [Vec2, Vec2], x: number, z: number): Vec2 {
     [c, s] = [(b[0] - a[0]) / d, (b[1] - a[1]) / d]
   return [a[0] + x * c - z * s, a[1] + x * s + z * c]
 }
-/** Stair against the east wall, in metres behind the south front and out from the wall. */
-export const stair = { from: 0.55, to: 6.4, out: 1.3, wall: 4.67 }
+/**
+ * Stair against the east wall, in metres behind the south front and out from the wall. The steps
+ * climb `rise` as far as `top`, and two posts carry the landing beyond.
+ */
+export const stair = { from: 0.55, top: 4.6, to: 6.4, out: 1.3, wall: 4.67, rise: 3.1, post: 0.1 }
+/** Where the steps leave 2 m to walk under. */
+const under = stair.from + ((stair.top - stair.from) * 2.12) / stair.rise
 /** Gate leaves in front of each building: [x, z] of both ends. */
 export const gates = {
   block: [
@@ -56,10 +61,14 @@ export const gwydirEdges: (Feature & { height: number })[] = [
   span(
     'gwydir-yard-stair',
     onMap(block, stair.wall + stair.out / 2, -stair.from),
-    onMap(block, stair.wall + stair.out / 2, -stair.to),
+    onMap(block, stair.wall + stair.out / 2, -under),
     stair.out,
     3
   ),
+  ...[stair.top + 0.1, stair.to - 0.1].map((along, i) => {
+    const at = (by: number) => onMap(block, stair.wall + stair.out - 0.06, by - along)
+    return span('gwydir-yard-post-' + i, at(0.05), at(-0.05), stair.post, 3)
+  }),
   ...Object.entries(gates).flatMap(([name, leaves]) => {
     const front = name === 'block' ? block : shop
     return leaves.map(([p, q], i) =>

@@ -91,7 +91,8 @@ function front(k: Kit, s: Site) {
       k.rod(x < 1 ? 0.07 : W - 0.08, 5.1, 0.07, x < 1 ? 0.07 : W - 0.08, eaves - 0.12, 0.34, 0.05, iron, 7)
     }
   })
-  passage(k, s, { ...gate, low: way.low, deep, from: 0.2 }, buff, flat('asphalt:#a5a19a'))
+  // It ends at the lining of the opening in the back wall.
+  passage(k, s, { ...gate, low: way.low, deep: deep - 0.1, from: 0.2 }, buff, flat('asphalt:#a5a19a'))
   // Iron gate a little way inside.
   const z = -0.34,
     h = 2.16
@@ -233,7 +234,8 @@ function outside(k: Kit, s: Site) {
   )
   for (const [from, to] of [
     [[s.width + 0.22, -deep], se],
-    [se, [2.2, ne[1]]],
+    [se, ne],
+    [ne, [0.08, -deep]],
   ] as [Vec2, Vec2][])
     boundary(k, s, { from, to, high: 1.75, deep: 0.06 }, boards('#7a6750'))
 }

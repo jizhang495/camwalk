@@ -3,7 +3,7 @@ import { foundationLevel } from '../foundations'
 import { terrain, type Kit } from '../kit'
 import { coat, face, panel, sheet, type Coat } from '../regional/homeFinish'
 import { board, door, lights, onEdge, onFront, opening, room, wall, type Site } from '../regional/gwydirParts'
-import { studio, studioHoops, studioPoint, studioScreen, terraceLevel } from '../regional/sturtonHallsPlan'
+import { studio, studioBins, studioHoops, studioPoint, studioScreen, terraceLevel } from '../regional/sturtonHallsPlan'
 import { boxAlong, curtain, hoop, lid } from '../regional/sturtonParts'
 import { bin } from '../regional/tenisonTerraces'
 import type { BuildingDetail } from './types'
@@ -288,8 +288,7 @@ function eastSide(k: Kit, s: Site) {
     })
   }
   if (k.scope === 'district') {
-    bin(k, east + 0.5, -33.95, '#5b3d74', Math.PI / 2)
-    bin(k, east + 1.2, -33.95, '#2f6fb0', Math.PI / 2)
+    studioBins.forEach(([u, v], i) => bin(k, u, -v, i ? '#2f6fb0' : '#5b3d74', Math.PI / 2))
   }
 }
 

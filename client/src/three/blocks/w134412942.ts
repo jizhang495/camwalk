@@ -65,7 +65,7 @@ function front(k: Kit, s: Site, w: number) {
     sill(k, o, '#e4dece', 0.06, 0.08, 0.05)
   }
   for (const o of pair) sash(k, o, { frame: white, lights: 1, glass: 'glass:#566066' })
-  k.box(4.32, 0.57, -0.02, 2.28, 0.1, 0.18, '#e4dece')
+  k.box(4.32, 0.56, -0.02, 2.28, 0.1, 0.18, '#e4dece')
   passage(
     k,
     s,
@@ -128,6 +128,8 @@ function back(k: Kit, s: Site, w: number) {
   const [nA, nB] = [along(corner, ne, step - depth), ne]
   const [sA, sB] = [along(kink, se, step - 11.3), se]
   const start: Vec2 = [w + (kink[0] - w) * (depth / 11.3), -depth]
+  // Its end stands in the way out of the passage.
+  wall(k, s, corner, [bakery.x + bakery.w / 2, -depth], { tops: bakery.top, bands: plain })
   const parts = [
     { p: corner, q: nA, u: start, v: sA, wall: 4.75, peak: 5.75 },
     { p: nA, q: nB, u: sA, v: sB, wall: 2.45, peak: 3.35 },
