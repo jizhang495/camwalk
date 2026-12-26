@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "Rustat Road south cross gable",
+      "address": "East side of Rustat Road north of Regency Square, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:%27Semis%27_in_Rustat_Road_-_geograph.org.uk_-_2283537.jpg",
+      "windows": "Geograph 2283537, 21 February 2010, is an eastward view of a pair farther south. The right gable has broad white casements with small opening lights above, a tall chimney and dark verge. A high horizontal window and a light door sit beneath the main eaves."
+    }
+  ],
+  "issues": [
+    "The reference illustrates a local design. Its location does not confirm the same design on this plot. The paired plan, road alignment and depth follow OpenStreetMap. The two-storey interpretation also draws on Cambridge City Council report C/02/0370, 21 August 2002, section 1.2, describing the east-side row farther north.",
+    "There is no regional roof fit. Eaves about 5.69 m and rise 2.5 m match the estimated ridge over w172506975. The width of the outer gable, casement divisions, colours, south and rear elevations and current alterations are uncertain."
+  ]
+}
