@@ -2,7 +2,12 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import R from '@dimforge/rapier3d-compat'
 import { ShapeUtils, Vector2 } from 'three'
+import { terrainHeight } from '@camwalk/shared'
+import type { Vec2 } from '../../client/src/geo'
 import { cityCollision, collisionTrimesh } from '../../client/src/three/CitySurface'
+import { foundationLevel } from '../../client/src/three/foundations'
+import { deck, deckPosts, flatsAt, portLevel } from '../../client/src/three/regional/castleRowPlan'
+import { headroom, openGround } from '../../client/src/three/regional/estatePlan'
 import { overhead } from '../../client/src/three/regional/openings'
 
 test('The fixed city mesh can be inspected after the physics world is released', async () => {
@@ -48,15 +53,35 @@ test('Storeys over open ground close all their area, whatever their number of co
     cityCollision().attach(world, R)
     world.step()
     assert.ok(overhead.some((o) => o.roof.length !== 4))
-    for (const { roof, low } of overhead)
+    const bent = [...openGround].flatMap(([f, { ceilings }]) =>
+      ceilings.filter((r) => r.length !== 4).map((roof) => ({ roof, low: foundationLevel(f) + headroom }))
+    )
+    assert.ok(bent.length, 'the way beside the Mitre has five corners')
+    for (const { roof, low } of [...overhead, ...bent])
+      // A point near each corner, since a gap can miss the middles of all triangles.
       for (const corners of ShapeUtils.triangulateShape(
         roof.map(([x, z]) => new Vector2(x, z)),
         []
-      )) {
-        const [x, z] = [0, 1].map((axis) => corners.reduce((sum, i) => sum + roof[i][axis] / 3, 0))
-        const hit = world.castRay(new R.Ray({ x, y: low - 0.02, z }, { x: 0, y: 1, z: 0 }), 0.05, true)
-        assert.ok(hit, `no ceiling ${low.toFixed(2)} m up at ${x.toFixed(1)}, ${z.toFixed(1)}`)
-      }
+      ))
+        for (const near of corners) {
+          const [x, z] = [0, 1].map((axis) =>
+            corners.reduce((sum, i) => sum + roof[i][axis] * (i === near ? 0.8 : 0.1), 0)
+          )
+          const hit = world.castRay(new R.Ray({ x, y: low - 0.02, z }, { x: 0, y: 1, z: 0 }), 0.05, true)
+          assert.ok(hit, `no ceiling ${low.toFixed(2)} m up at ${x.toFixed(1)}, ${z.toFixed(1)}`)
+        }
+    // The posts of the deck on Castle Row stop a walker below it and on it.
+    for (const u of deckPosts) {
+      const [x, z]: Vec2 = flatsAt(u, deck.out + 0.06),
+        [a, b]: Vec2 = flatsAt(u, deck.out - 0.5),
+        way = { x: (x - a) / 0.56, y: 0, z: (z - b) / 0.56 },
+        floor = portLevel() + deck.level
+      for (const y of [terrainHeight(x, z) + 0.4, (terrainHeight(x, z) + floor) / 2, floor - 0.35, floor + 1.4])
+        assert.ok(
+          world.castRay(new R.Ray({ x: a, y, z: b }, way), 0.55, true),
+          `post at ${u}, ${y.toFixed(2)} m`
+        )
+    }
   } finally {
     world.free()
   }

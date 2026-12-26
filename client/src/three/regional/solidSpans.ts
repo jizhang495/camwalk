@@ -4,7 +4,12 @@ import { boundarySpan } from './boundarySpan'
 // Walls, railings and posts that a walker has to go round. Each district
 // lists its own in a plan file, from the same figures that its painters use.
 // Plans hold no drawing code, because the route planner loads them first.
-export type Solid = ReturnType<typeof boundarySpan> & { id: string; height: number }
+export type Solid = ReturnType<typeof boundarySpan> & {
+  id: string
+  height: number
+  /** Stands on the ground below a raised floor, and not on that floor. */
+  level?: 'ground'
+}
 export type Frame = (u: number, v: number) => Vec2
 
 /** Map positions inside `kit.at(x, 0, z, yaw)`. */

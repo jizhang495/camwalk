@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import pub from '../../client/src/three/blocks/w127764625'
@@ -19,7 +20,7 @@ import no8 from '../../client/src/three/blocks/w192234626'
 import no18 from '../../client/src/three/blocks/w192248829'
 import { walkingRoute } from '../../client/src/geo/walkingRoute'
 import { Kit } from '../../client/src/three/kit'
-import { deck, flatsAt, flatsFloors, portCars, portLevel, pubAt, rear, row, tables } from '../../client/src/three/regional/castleRowPlan' // prettier-ignore
+import { castleRowEdges, deck, deckPosts, flatsAt, flatsFloors, portCars, portLevel, pubAt, rear, row, tables } from '../../client/src/three/regional/castleRowPlan' // prettier-ignore
 import { crossesWall, streetClear } from '../../client/src/three/streetPlan'
 
 const models = [pub, shops, no53, flats, no4, terrace, no18, no13, no9, no8, no14, no15, garbettA, garbettB, garage]
@@ -81,6 +82,21 @@ test('routes from the street reach the doors at both ends of the deck and pass b
     street: Vec2 = [-299, -915]
   for (const x of [3.6, 11]) assert.ok(walkingRoute(street, flatsAt(x, -8.9), ground, up).length, 'door at ' + x)
   assert.ok(walkingRoute(street, flatsAt(5.9, -11.1), ground, ground).length, 'court')
+})
+
+test('the posts of the deck are solid from the ground to the roof', () => {
+  const floor = portLevel() + deck.level
+  for (const [i, x] of deckPosts.entries()) {
+    const place = flatsAt(x, deck.out + 0.06),
+      low = castleRowEdges.find((s) => s.id === 'castle-row-post-low-' + i)!,
+      high = castleRowEdges.find((s) => s.id === 'castle-row-post-' + i)!
+    assert.equal(low.level, 'ground')
+    assert.equal(high.level, undefined)
+    // The upper part starts 25 cm below the deck, see CitySurface.ts.
+    const top = terrainHeight(...place) + low.height
+    assert.ok(top > floor - 0.25 && top < floor, `post ${i} ends ${(floor - top).toFixed(2)} m below the deck`)
+    assert.ok(!streetClear(...place), 'post ' + i)
+  }
 })
 
 test('the tables of The Architect are solid and its door is free', () => {

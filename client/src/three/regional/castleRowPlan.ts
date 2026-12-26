@@ -133,9 +133,16 @@ const flatsEdges: Solid[] = [
         ]
   ),
   ...portCars.map(({ x, z }, i) => solidBox('castle-row-car-' + i, at, x, z, 1.72, 4.1, 1.4)),
-  ...deckPosts.map((x, i) =>
-    solidPost('castle-row-post-' + i, at(x, deck.out + 0.06), 0.14, 2.2, yawOf(...flatsFront))
-  ),
+  // Each post runs from the ground through the deck to the roof, so it stands on both floors.
+  ...deckPosts.flatMap((x, i) => {
+    const place = at(x, deck.out + 0.06),
+      yaw = yawOf(...flatsFront),
+      under = portLevel() + deck.level - 0.2 - terrainHeight(...place)
+    return [
+      solidPost('castle-row-post-' + i, place, 0.14, 2.2, yaw),
+      { ...solidPost('castle-row-post-low-' + i, place, 0.14, under, yaw), level: 'ground' as const },
+    ]
+  }),
   solidBox('castle-row-bay', at, 13.98, 0.2, 1.4, 0.4, 2.2),
   solidBox('castle-row-bed', at, (flatsBed.l + flatsBed.r) / 2, flatsBed.out / 2, flatsBed.r - flatsBed.l, flatsBed.out, 1.1), // prettier-ignore
 ]

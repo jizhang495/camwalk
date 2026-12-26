@@ -305,7 +305,7 @@ export function collisionTrimesh(fields?: TerrainField[]) {
       if (open.ceilings.length)
         for (const [i, a] of f.points.entries()) wall(a, f.points[(i + 1) % f.points.length], 5, headroom)
       const y = foundationLevel(f) + headroom
-      for (const [a, b, c, d] of open.ceilings) quad(a, b, c, d, y, y)
+      for (const ring of open.ceilings) level(ring, y)
       continue
     }
     regionalRing(collisionRing(f), tallWalls.get(f.id))
@@ -333,21 +333,23 @@ export function collisionTrimesh(fields?: TerrainField[]) {
     for (const ring of [reserve.points, ...(reserve.holes ?? [])]) loop(ring, 1.35, true)
   }
   for (const [a, b] of railFenceJoins) fence(a, b, 1.35)
-  function shelter(roof: Vec2[], low: number, high: number) {
-    if (roof.length === 4) {
-      const [a, b, c, d] = roof
-      quad(a, b, c, d, low, low)
-      quad(d, c, b, a, high, high)
-    } else {
-      // Storeys over a corner or a bent passage have three corners, or more than four.
-      const flat = roof.map(([x, z]) => new THREE.Vector2(x, z))
-      for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(flat, []))
-        for (const y of [low, high]) {
-          const n = p.length / 3
-          for (const i of [a, b, c]) p.push(roof[i][0], y, roof[i][1])
-          faces.push(n, n + 1, n + 2)
-        }
+  function level(ring: Vec2[], y: number) {
+    if (ring.length === 4) {
+      const [a, b, c, d] = ring
+      quad(a, b, c, d, y, y)
+      return
     }
+    // Storeys over a corner or a bent passage have three corners, or more than four.
+    const flat = ring.map(([x, z]) => new THREE.Vector2(x, z))
+    for (const corners of THREE.ShapeUtils.triangulateShape(flat, [])) {
+      const n = p.length / 3
+      for (const i of corners) p.push(ring[i][0], y, ring[i][1])
+      faces.push(n, n + 1, n + 2)
+    }
+  }
+  function shelter(roof: Vec2[], low: number, high: number) {
+    level(roof, low)
+    level([...roof].reverse(), high)
     roof.forEach((point, i) => absoluteWall(point, roof[(i + 1) % roof.length], high, low))
   }
   shelter(classicsLink.points, classicsLink.low, classicsLink.high)
