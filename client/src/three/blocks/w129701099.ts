@@ -139,8 +139,8 @@ function archway(k: Kit, s: Site) {
 
 /** Stores under a lean-to before the south gable. */
 function stores(k: Kit, s: Site) {
-  const low = 2.34,
-    high = 3.75,
+  const low = 2.56,
+    high = 3.78,
     fall = (high - low) / store,
     walled: [number, typeof buffBrick][] = [
       [0.12, blueBrick],
@@ -162,7 +162,7 @@ function stores(k: Kit, s: Site) {
       vergeLine(
         k,
         [
-          [-0.2, low - 0.2 * fall + 0.05],
+          [-0.16, low - 0.16 * fall + 0.05],
           [w, high + 0.05],
         ],
         '#e5dcc4'
@@ -181,7 +181,7 @@ function stores(k: Kit, s: Site) {
         [2.32, '2'],
         [3.6, '1'],
       ] as const)
-        k.sign(x, floor + 1.86, 0.002, 0.07, 0.08, n, '#1f3566', '#d9dde4', 0, { border: false })
+        k.sign(x + 0.26, floor + 1.74, -0.008, 0.06, 0.1, n, '#1f3566', '#d9dde4', 0, { border: false })
       // Fire assembly point.
       k.box(0.28, 1.62, 0.012, 0.28, 0.42, 0.02, '#2f8f72')
       for (const [a, b] of [
@@ -194,8 +194,8 @@ function stores(k: Kit, s: Site) {
       k.box(0.28, 1.66, 0.024, 0.06, 0.12, 0.006, '#e8f1ec')
       // Name of the court at the corner of the street.
       const x = w - 0.92,
-        y = floor + 2.14
-      k.box(x, y, 0.014, 1.36, 0.17, 0.028, '#e9e9e3')
+        y = 2.275
+      k.box(x, y, 0.014, 1.36, 0.16, 0.028, '#e9e9e3')
       k.sign(x, y, 0.03, 1.32, 0.14, 'BILL BRIGGS COURT', '#efeeea', '#1d1e20', 0, { border: false })
       downpipe(k, w - 0.14, s.grade(-store - 0.15, -0.15), low - 0.15, 0.07, '#55585a')
     }
@@ -215,10 +215,10 @@ function stores(k: Kit, s: Site) {
     (w) =>
       vergeLine(k, [
         [0, high + 0.05],
-        [w + 0.2, low - 0.2 * fall + 0.05],
+        [w + 0.16, low - 0.16 * fall + 0.05],
       ])
   )
-  const o = 0.22,
+  const o = 0.16,
     foot = (v: number) => at([-store - o, v], low - o * fall)
   slates(
     k,

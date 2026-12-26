@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { terrain } from '../kit'
-import { clump, foliage, leafyShrub } from '../plants'
+import { foliage, leafyShrub } from '../plants'
 import { downpipe, ground, plane, side, soldiers, type Item } from '../regional/catharineParts'
 import { door, onEdge, onFront, type Site } from '../regional/gwydirParts'
 import { coat, type Point } from '../regional/homeFinish'
@@ -140,7 +140,7 @@ function entrance(k: Kit, s: Site) {
   plane(k, s, slates, e, C, D, R)
   crestTiles(k, B, L)
   crestTiles(k, C, R)
-  soffit(k, '#dcdcd6', ...[A, B, C, D].map(([x, , z]): Point => [x, low + 0.02, z]))
+  soffit(k, '#dcdcd6', ...[A, B, C, D].map(([x, , z]): Point => [x, low + 0.04, z]))
   for (const [p, q] of [
     [A, B],
     [B, C],
@@ -569,24 +569,20 @@ function garden(k: Kit, s: Site) {
     leafyShrub(k, [u, s.grade(u, z) + 0.02, z], w, h, greens[i % 4], { seed: i * 1.7, cards, sides: 5 })
   const free = (u: number) =>
     ways.slice(0, 5).every((w) => Math.abs(u - w) > 0.95) && Math.abs(u - bay.mid) > 1.7 && u < ways[5] - 0.5
-  const petals = ['#b8637f', '#c67a92', '#a94d6e', '#e8e6da']
+  const petals = ['#a8627c', '#b97c90', '#955068', '#c9c9bd'].map(foliage)
   for (let i = 0; i < 46; i++) {
     const u = from + 0.5 + i * 0.7,
       z = 0.4 + ((i * 5) % 4) * 0.16
     if (!free(u)) continue
     shrub(u, z, 0.62 + ((i * 7) % 4) * 0.1, 0.55 + ((i * 3) % 4) * 0.08, i)
     // Valerian and daisies over the edge of the bed.
-    clump(
-      k,
-      [u + 0.34, s.grade(u + 0.34, 0.95) + 0.02, 0.95],
-      0.5 + (i % 3) * 0.09,
-      0.34,
-      petals[(i * 3) % 4],
-      {
-        seed: i,
-        cards: 9,
-      }
-    )
+    const x = u + 0.34,
+      size = 0.4 + (i % 3) * 0.07
+    leafyShrub(k, [x, s.grade(x, 0.95) + 0.02, 0.95], size, size, petals[(i * 3) % 4], {
+      seed: i * 2.3,
+      cards: 14,
+      sides: 4,
+    })
   }
   // Low dense planting in the garden.
   for (let i = 0; i < 6; i++)

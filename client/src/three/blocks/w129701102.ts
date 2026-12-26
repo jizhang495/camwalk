@@ -197,7 +197,7 @@ export default {
   id: 'w129701102',
   name: '107 to 111 Ross Street',
   partOf: 'w129701099',
-  view: [2125.5, 467.6, 2120.5, 459.7, 3],
+  view: [2123.6, 469.2, 2120.5, 459.7, 3],
   mass: (k, b) => {
     onFront(k, b, plan.edge, (s) => {
       walls(k, s)

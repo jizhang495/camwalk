@@ -104,7 +104,7 @@ export const streetDoor = (mid: number, w = 0.95, top = 2.1): Item => ({
   },
 })
 /** Boarded door of a store in a white frame. */
-export const storeDoor = (mid: number, top = 1.98): Item => ({
+export const storeDoor = (mid: number, top = 2.12): Item => ({
   from: mid - 0.48,
   to: mid + 0.48,
   top,
