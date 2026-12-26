@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Emmanuel Street gatehouse and cloister",
+      "address": "North Court, Emmanuel College, Emmanuel Street, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0004/P4160711.html",
+      "windows": "The street face on 16 April 2000 has two mullioned pairs beneath segmental heads, a carved round arch over timber gates, a five-light gable and two white dormers. Bob Harvey’s view on 18 September 2017 shows the tiled hip and the junction with the boundary wall, https://www.geograph.org.uk/photo/5568507. The 1967–68 widening moved the lodge back. The new casement in the side wall took the Barnes stone from the lost arch. The college identifies the shields and the roses flanking the arms in its 2018 heraldry guide, pp. 26–30, https://apps.emma.cam.ac.uk/college/publications/files/EmmanuelHeraldry.pdf#page=27."
+    },
+    {
+      "name": "North Court arcade",
+      "address": "Emmanuel College, south side of North Court, Cambridge",
+      "source": "https://apps.emma.cam.ac.uk/college/publications/files/Emma%20News_Winter%2022_SC_WEB_Singles.pdf#page=2",
+      "windows": "The winter 2022 archive article reproduces the original cloister with seven arches, buttresses and a stepped parapet. The left entrance was demolished and its neighbouring opening made into an entrance, leaving six arches. See also https://apps.emma.cam.ac.uk/members/blog/?id=607 and Leonard Stokes’s 1910–14 court, https://historicengland.org.uk/listing/the-list/list-entry/1332196."
+    }
+  ],
+  "issues": [
+    "OpenStreetMap way 161131040 says New Court Cloisters, but its reference EMMA/NORTH010, entrances 1731266234 and 1731266235 and the college archive identify North Court. The gatehouse view is separate from the visitor entrance at the main lodge on St Andrew’s Street.",
+    "The survey puts the long ridge near 8 m and the high roof over the western yard near 12 m. Eaves, hips, dormer depths, frontages and window heights are estimated from the surface and photographs. The split stone, small clay tiles and worn heraldic devices are approximations using the adjoining court’s finishes.",
+    "The backs facing St Andrew’s House and Christ’s Lane lack close photographs. Their roof breaks, openings, brickwork and service doors are estimates. The arcade follows the documented changes to the old elevation. Glazing, doors and depth behind the arches are conjectural. Both end openings remain closed at the mapped solid footprint. The regional model supplies the separate side gate, wall, paving and lawn steps."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -336,6 +336,7 @@
   {"id":"w158913885","name":"St John’s College Hall screens and old kitchen range","pos":[-7.766,-425.375],"view":[-25.623,-434.688],"pitch":0.1675,"aliases":[],"connected":false},
   {"id":"w158913888","name":"Shrewsbury Tower and Second Court, St John’s College","pos":[-100.1,-483.35],"view":[-81.085,-474.315],"pitch":0.2206,"aliases":[],"connected":true},
   {"id":"w158913910","name":"Kitchen Lane dining room roof, St John’s College","pos":[-79.726,-398.978],"view":[-66.888,-423.928],"pitch":0.074,"aliases":["Buttery and Kitchen"],"connected":false},
+  {"id":"w161131040","name":"Emmanuel Street gatehouse and cloister","pos":[432.282,-55.89],"view":[424.343,-62.358],"pitch":0.2228,"aliases":["New Court Cloisters"],"connected":true},
   {"id":"w163574957","name":"Corn Exchange Street car park","pos":[198.742,33.084],"view":[215.394,18.476],"pitch":0.2434,"aliases":[],"connected":true},
   {"id":"w164708968","name":"Wilkins Building","pos":[-44,-25],"view":[-57,7.14],"pitch":0.2196,"aliases":[],"connected":true},
   {"id":"w164830068","name":"Wilkins Library and Old Lodge, King’s College","pos":[-152.447,-3.286],"view":[-149.523,22.63],"pitch":0.1385,"aliases":["Old Lodge"],"connected":true},
