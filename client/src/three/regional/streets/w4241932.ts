@@ -80,7 +80,7 @@ export default {
   footway: 1.5,
   posts: [
     [0, 1, 7.2, 'pole'],
-    [0, -1, 15.2, 'lamp'],
+    [0, -1, 18.2, 'lamp'],
     [2, 1, 38.6, 'pole'],
     [2, 1, 68.7, 'lamp'],
     [2, 1, 90.3, 'pole'],
