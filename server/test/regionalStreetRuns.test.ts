@@ -15,6 +15,7 @@ import { paintBlockPlan, roofPieces } from '../../client/src/three/regional/home
 import { homePlans, toLocal, toWorld } from '../../client/src/three/regional/homePlan'
 import { pathBends, pathExits } from '../../client/src/three/regional/pathJoints'
 import { placeHomes } from '../../client/src/three/regional/places'
+import girtonPathEnds from '../../client/src/three/regional/places/girtonPathEnds'
 import lawrenceWeaver from '../../client/src/three/regional/places/lawrenceWeaver'
 import { residentialKerbs } from '../../client/src/three/regional/residentialKerbs'
 import { footWidth, profiles, roadSection } from '../../client/src/three/regional/roadSection'
@@ -276,6 +277,35 @@ test('Paired paths meet on both edges and leave the far side of each exit unchan
       const along = (l[0] - r[0]) * (q[0] - p[0]) + (l[1] - r[1]) * (q[1] - p[1])
       assert.ok(Math.abs(along) < 0.001, next)
     }
+  }
+})
+
+test('The two sharp Girton turns meet the square end of the path beyond the bend', () => {
+  for (const [id, exit] of [
+    ['w1369938876', 'w679235525'],
+    ['w478476245', 'w26370626'],
+  ]) {
+    const f = region.roads.find((r) => r.id === id)!
+    const g = region.roads.find((r) => r.id === exit)!
+    const i = f.points.length - 2
+    const s = roadSection(f, i)
+    const end = roadSection(g, 0)
+    assert.deepEqual(f.points[i + 1], g.points[0])
+    assert.equal(s.half, end.half)
+    const k = new Kit()
+    let area = 0
+    const seam = new Set([-end.half, end.half].map((r) => String(end.point(0, r, -0.021))))
+    k.tri = (a, b, c) => {
+      const up = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2])
+      assert.ok(up > 0, id)
+      area += up / 2
+      for (const p of [a, b, c]) seam.delete(String(p))
+    }
+    girtonPathEnds.ribbon(k, f, i, s)
+    assert.equal(seam.size, 0, id)
+    // Equal widths on either side. The outside wedge should replace
+    // exactly the area trimmed off the inside of the turn.
+    assert.ok(Math.abs(area - 2 * s.half * s.d) < 0.001, id)
   }
 })
 
