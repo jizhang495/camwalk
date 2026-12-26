@@ -1,6 +1,6 @@
 import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { casement, pierced, type Hole } from './franklinRange'
+import { pierced, type Hole } from './franklinRange'
 import { coat, type Coat } from './homeFinish'
 import { arc, plane, ribbon, sides, type Point } from './newnhamLibrary'
 import { climber, creeper } from './newnhamPlanting'
@@ -243,7 +243,7 @@ function front(k: Kit, site: Feature, base: number) {
     k.box(stair + s * ((inner + glow) / 2), spring - 0.04, -0.12, inner - glow + 0.02, 0.08, 0.36, dim)
   }
   for (let i = 1; i <= steps; i++) {
-    const tint = i % 2 ? brick : dim
+    const tint = i % 2 ? 'brick:#d6a596' : dim
     const a = outer[i - 1],
       b = outer[i],
       c = inside[i],
@@ -299,7 +299,7 @@ function front(k: Kit, site: Feature, base: number) {
   for (const [i, [a, b, c, d]] of [low, west].entries()) {
     const x = (a + b) / 2
     k.box(x, c + 0.17, -0.06, b - a, 0.34, 0.1, white)
-    casement(k, x, c + 0.34, d - 0.1, b - a, i + 2, { z: -0.08 })
+    crossed(k, x, c + 0.34, d - 0.1, b - a, 2, i, false)
     // The head is a shallow arch of upright bricks.
     const line = arc(x, d - 0.1, (b - a) / 2, 0.1, Math.PI, 0, 8)
     between(

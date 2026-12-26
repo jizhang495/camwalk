@@ -116,7 +116,7 @@ function cornice(k: Kit, w: number) {
   }
 }
 
-const low: Vec2 = [0.32, 2.46],
+const low: Vec2 = [0.42, 2.5],
   high: Vec2 = [4.2, 6.02]
 /** One sash over another in white frames, in a stone surround. The ground floor carries a cornice. */
 function sash(k: Kit, x: number, upper: boolean, seed: number, w = upper ? 0.92 : 0.96) {
@@ -170,8 +170,8 @@ function street(k: Kit, base: number) {
   const w = east,
     joint = 8.85,
     xs = [2.1, 4.3, 6.4]
-  const hatch: Hole = [9.55, 10.4, 0.06, 0.72],
-    barred: Hole = [11, 12, 0.22, 1.2]
+  const hatch: Hole = [9.55, 10.4, 0.2, 0.88],
+    barred: Hole = [11, 12, 0.34, 1.34]
   walled(k, [0, joint], [base, plate], holes(xs), wall)
   walled(k, [joint, w], [base, plate], [hatch, barred], later)
   k.box(joint, plate / 2 - 0.2, 0.002, 0.012, plate - 0.5, 0.006, '#8b8371')
@@ -185,8 +185,8 @@ function street(k: Kit, base: number) {
   for (let i = 0; i < 6; i++) k.box(7.75, 5.59 + i * 0.053, 0.032, 0.31, 0.03, 0.02, '#74787a')
   k.box(5.36, 5.9, 0.02, 0.2, 0.14, 0.05, '#dfddd4')
   k.box(5.34, 5.5, 0.02, 0.11, 0.13, 0.05, '#c9b9a6')
-  k.box(9.75, 1.08, 0.01, 0.36, 0.25, 0.04, '#7d8b92')
-  for (let i = 0; i < 4; i++) k.box(9.75, 1 + i * 0.054, 0.032, 0.3, 0.02, 0.012, '#4c565b')
+  k.box(9.75, 1.22, 0.01, 0.36, 0.25, 0.04, '#7d8b92')
+  for (let i = 0; i < 4; i++) k.box(9.75, 1.14 + i * 0.054, 0.032, 0.3, 0.02, 0.012, '#4c565b')
   // Boarded hatch, and the low window behind bars.
   const [h0, h1, h2, h3] = hatch
   k.box((h0 + h1) / 2, (h2 + h3) / 2, -0.05, h1 - h0, h3 - h2, 0.06, 'matte:#6d3230')

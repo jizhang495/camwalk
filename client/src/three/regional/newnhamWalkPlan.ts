@@ -119,7 +119,7 @@ const road = (x: number) => 495.5 + ((x + 404.5) * 9.8) / 174.4
 const beside = (x: number, out: number): Vec2 => [x, road(x) + out]
 
 /** Clipped hedges on the back of the pavement, with a gap for the drive of The Pightle. */
-export const hedge = { height: 1.15, depth: 0.86 }
+export const hedge = { height: 0.86, depth: 0.86 }
 export const hedges: [Vec2, Vec2][] = [
   [beside(-530, 5.25), beside(-514.2, 5.25)],
   [beside(-510.3, 5.25), beside(-496.8, 5.25)],
