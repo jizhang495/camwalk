@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "The Elm Tree",
+      "address": "16A Orchard Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/5469301",
+      "windows": "Public house with one front in Eden Street and one in Elm Street, under a gable with a great arch. A tall iron sewer vent stands before the link to the low wing. The signs are those of 2022 to 2025. https://www.geograph.org.uk/photo/7299143 (2022) https://www.geograph.org.uk/photo/7527436 (2023) https://www.geograph.org.uk/photo/8199575 (2025)"
+    }
+  ],
+  "issues": [
+    "The windows towards the south and the west end are estimates.",
+    "Eaves and ridges follow the 2022 height survey."
+  ],
+  "lastVerified": "2026-12-26"
+}

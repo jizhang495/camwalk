@@ -64,6 +64,7 @@ import { hostel, hostelWidth, house, houseWidth, railedRing } from './parkerColl
 import { sevenARing } from './parkerPlan'
 import { norfolkRings } from './norfolkCornersPlan'
 import { clarendonRings } from './clarendonPlan'
+import { prospectRings } from './prospectPlan'
 import { melbourneRings } from './melbourneRowPlan'
 import { collegeRings } from './parksideCollegePlan'
 import { parksideRings } from './parksideRowPlan'
@@ -207,6 +208,8 @@ const timber = points(timberId)
 if (timber.length === 6) openRings.set(timberId, timberRing(timber))
 // 28 Clarendon Street has a cut corner below its first floor, and a way through beside it.
 for (const [id, ring] of clarendonRings) openRings.set(id, ring)
+// The public houses and the shop in Prospect Row stand back from their mapped fronts.
+for (const [id, ring] of prospectRings) openRings.set(id, ring)
 // 23 to 25 Parkside stand forward of the map, and the back of No. 22 steps in.
 for (const [id, ring] of parksideRings) openRings.set(id, ring)
 // Parkside College has pavilions at its corners and a deeper north range than the map.

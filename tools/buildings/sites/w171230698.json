@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "74 Eden Street",
+      "address": "74 Eden Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1257484",
+      "windows": "Old glass works with a white painted gable, a blue door with a sash over it and a wide segmental workshop window. Seen on 17 February 2009. https://www.geograph.org.uk/photo/710707 (2008)"
+    }
+  ],
+  "issues": [
+    "The colours of the door and window may have changed since 2009.",
+    "The range behind the gable and its low roofs are not seen in a photograph.",
+    "Eaves and ridges follow the 2022 height survey."
+  ],
+  "lastVerified": "2026-12-26"
+}
