@@ -33,7 +33,7 @@ const brick = coat('brick:#8a5a48'),
   stock = coat('gault:#8f8370'),
   slates = coat('slate:#6a6d73'),
   cream = '#ded3b4',
-  blue = '#1f4aa8',
+  blue = '#3f68b4',
   white = '#edebe5',
   dark = '#4a332d',
   clay = '#7b4236',
@@ -186,7 +186,7 @@ function oldFront(k: Kit, rise: number) {
       arch(k, { x: mid + x, y: 2.9, w: 0.42, h: 0.2, rise: 0.2 }, 0, 0.16, moulded, 0.03, 0.03)
     for (const x of [1.55, 2.3]) k.box(mid + x, 3.78, 0.01, 0.34, 0.36, 0.03, '#dcd8ce')
     k.box(mid + 3.2, 3.75, 0.008, 0.3, 0.32, 0.02, '#2a2724')
-    k.box(mid + 1.92, 0.88, 0.05, 0.66, 0.42, 0.03, 'stone:#d5c7a4')
+    k.box(mid + 1.92, 0.88, 0.05, 0.66, 0.42, 0.03, '#b9ab88')
     k.box(mid - 2.42, 2.55, 0.01, 0.24, 0.32, 0.02, '#e6e6e3')
     k.cyl(mid - 3.3, 3.85, 0.05, 0.14, 0.14, 0.08, '#d9a63a', 6, Math.PI / 2)
     for (const x of [-0.45, 0, 0.45]) k.box(mid + x, 3.98, 0.14, 0.12, 0.12, 0.2, '#2b2b2c', 0.5)
@@ -241,7 +241,7 @@ function newFront(k: Kit, rise: number) {
       head: bright,
       high: 0.23,
       fit: (kit, o) => {
-        doors({ paint: '#2257a8', leaves: 2, high: 2.12, frame: white, light: 'glass:#a89f7c' })(kit, o)
+        doors({ paint: '#4470b0', leaves: 2, high: 2.12, frame: white, light: 'glass:#a89f7c' })(kit, o)
         for (let i = 1; i < 6; i++)
           kit.box(o.x + (i / 6 - 0.5) * o.w, o.y + 2.45, -0.13, 0.03, 0.62, 0.04, white)
       },
@@ -300,7 +300,7 @@ function newFront(k: Kit, rise: number) {
       arch(k, vent, 0, 0.14, bright, 0.014)
       for (const x of [mid - 1.06, mid + 1.06]) k.box(x, 3.42, 0.1, 0.13, 0.1, 0.2, '#2b2b2c', 0.4)
       k.box(mid + 2.38, 2.1, 0.01, 0.24, 0.32, 0.02, '#e6e6e3')
-      k.box(7.6, 1.0, 0.05, 0.46, 0.28, 0.03, 'stone:#c9b68f')
+      k.box(7.6, 1.0, 0.05, 0.46, 0.28, 0.03, '#b0a07c')
       k.box(mid, rise - 0.052, 0.1, 1.6, 0.12, 0.34, 'stone:#8e8678')
     }
   )
@@ -336,13 +336,14 @@ function shopBay(k: Kit, rise: number) {
     k.box(1.27, 0.52 + rise / 2, 0.05, 2.12, 0.5, 0.1, 'brick:#8c4a38')
     k.box(1.27, 0.82 + rise / 2, 0.08, 2.2, 0.07, 0.18, white)
     k.box(1.27, 1.62, 0.03, 2.12, 1.52, 0.04, '#e9e7e1')
+    k.sign(1.27, 1.7, 0.062, 2.08, 1.36, ' ', '#e9e7e1', '#23252a', 0, { border: false, pixelsPerMetre: 40 })
     for (const [text, y, wide, size] of [
-      ['SALISBURY', 1.98, 1.5, 0.26],
-      ['CLUB', 1.7, 0.8, 0.24],
-      ['HALL FOR HIRE', 1.38, 1.4, 0.16],
-      ['NEW MEMBERS WELCOME', 1.0, 1.5, 0.1],
+      ['SALISBURY', 2.16, 1.5, 0.26],
+      ['CLUB', 1.89, 0.8, 0.24],
+      ['HALL FOR HIRE', 1.6, 1.4, 0.16],
+      ['NEW MEMBERS WELCOME', 1.3, 1.5, 0.1],
     ] as const)
-      k.sign(1.27, y, 0.053, wide, size, text, '#e9e7e1', '#23252a', 0, {
+      k.sign(1.27, y, 0.068, wide, size, text, '#e9e7e1', '#23252a', 0, {
         font: 'Arial,Helvetica,sans-serif',
         weight: 800,
         height: 0.85,
@@ -351,7 +352,7 @@ function shopBay(k: Kit, rise: number) {
       })
     // Side door beside it.
     k.box(3.1, rise + 1.03, 0.02, 0.96, 2.06, 0.05, white)
-    k.box(3.1, rise + 1.0, 0.05, 0.82, 1.96, 0.04, '#2b4f97')
+    k.box(3.1, rise + 1.0, 0.05, 0.82, 1.96, 0.04, '#486fae')
   })
   wall(k, [l, 6.5], [l, 0], { foot: 3.6, top: high, coat: bright })
   wall(k, [l + w, 0], [l + w - 0.05, 6.5], { foot, top: high, coat: stock })
@@ -371,7 +372,7 @@ function shopBay(k: Kit, rise: number) {
 
 export function paintSalisbury(k: Kit, site: Feature) {
   inFront(k, club, () => {
-    pave(k, [-0.2, 22.7], [0.05, 3], 'flags:#b9b2a4')
+    pave(k, [-0.2, 22.7], [0.05, 4.6], 'flags:#b9b2a4')
     const ground = (u: number) => (k.scope === 'building' ? 0 : k.ground(u, 0.4) - foundationLevel(site))
     oldFront(k, ground(4.7) + 0.09)
     newFront(k, ground(14) + 0.07)

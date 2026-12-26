@@ -1,8 +1,10 @@
 import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
+import { rng } from '../../art/pixel'
+import { spray } from '../XuGarden'
 import { strip } from './barnabasChurch'
-import { coat, flat, shaded } from './homeFinish'
+import { coat, shaded } from './homeFinish'
 import {
   arch,
   banded,
@@ -17,7 +19,7 @@ import {
   wall,
   type Gap,
 } from './romseyLandmarkParts'
-import { hallSteps, labour, labourBay, labourFront } from './romseyLandmarksPlan'
+import { growth, hallSteps, labour, labourBay, labourFront } from './romseyLandmarksPlan'
 import { lid, pipe } from './romseyShopParts'
 
 // Romsey Town Labour Club at the corner of Mill Road and Coleridge Road: the club of 1928 with its
@@ -26,8 +28,8 @@ const brick = coat('brick:#8d5a4a'),
   dark = coat('brick:#76493c'),
   rubbed = coat('brick:#ab5a40'),
   gault = coat('gault:#a2946e'),
-  stone = flat('stone:#e4dac4'),
-  pale = 'stone:#efe6d2',
+  stone = coat('render:#aa9e87'),
+  pale = '#b3a78f',
   white = '#ebe8df',
   oak = '#3a2620',
   iron = '#232427',
@@ -84,7 +86,7 @@ function trophies(k: Kit, x: number) {
         y,
         0.055 + 0.028 * Math.sin((i / 8) * Math.PI),
         1,
-        i % 2 ? pale : 'stone:#d9ceb6'
+        i % 2 ? pale : '#a2967e'
       )
     }
     k.cyl(x + s * 0.63, 3.1, 0.14, 0.02, 0.09, 0.17, pale, 8)
@@ -108,7 +110,7 @@ function trophies(k: Kit, x: number) {
     k.cyl(x + s * 0.93, 3.06, 0.1, 0.06, 0.06, 0.09, pale, 10, Math.PI / 2)
     k.rod(x + s * 0.9, 3.12, 0.1, x + s * 1.08, 2.9, 0.1, 0.03, pale, 6)
   }
-  k.ball(x, 3.28, 0.13, 0.17, 0.23, 0.09, 'stone:#f3ead8')
+  k.ball(x, 3.28, 0.13, 0.17, 0.23, 0.09, '#bdb29b')
   for (let i = 0; i < 5; i++)
     k.box(x + (i - 2) * 0.055, 3.73 + 0.03 * Math.abs(i - 2), 0.15, 0.03, 0.13, 0.05, pale)
   k.box(x, 3.62, 0.15, 0.24, 0.06, 0.08, pale)
@@ -158,11 +160,11 @@ function centre(k: Kit, floor: number) {
       block(k, [0, w], [4.58, 4.7], [-0.2, 0.17], stone)
       for (const x of [0.36, w - 0.36]) {
         block(k, [x - 0.34, x + 0.34], [4.02, 4.58], [0, 0.11], stone)
-        k.box(x, 4.3, 0.115, 0.3, 0.38, 0.03, 'stone:#d0c5ae')
+        k.box(x, 4.3, 0.115, 0.3, 0.38, 0.03, '#9c907a')
         k.box(x, 4.3, 0.13, 0.16, 0.2, 0.03, pale)
       }
-      k.box(mid, 4.3, 0.055, 6.05, 0.44, 0.03, 'stone:#dbd0ba')
-      k.sign(mid, 4.3, 0.073, 5.9, 0.4, 'ROMSEY TOWN LABOUR CLUB', '#a99e88', '#d9d0bb', 0, {
+      k.box(mid, 4.3, 0.055, 6.05, 0.44, 0.03, '#a89c85')
+      k.sign(mid, 4.3, 0.073, 5.9, 0.4, 'ROMSEY TOWN LABOUR CLUB', '#a89c85', '#655b4a', 0, {
         font: 'Georgia,Times New Roman,serif',
         weight: 700,
         height: 0.72,
@@ -204,7 +206,7 @@ function centre(k: Kit, floor: number) {
       arch(k, o, 0.3, 0.36, shaded(stone, 0.9), 0.125, 0.03)
       arch(k, o, 0, 0.05, shaded(stone, 0.9), 0.125, 0.03)
       for (const [i, [x, y]] of headLine(o, 0.18, 14).entries())
-        if (i && i < 14 && i !== 7) k.ball(x, y, 0.11, 0.055, 0.055, 0.03, i % 2 ? pale : 'stone:#cfc3aa')
+        if (i && i < 14 && i !== 7) k.ball(x, y, 0.11, 0.055, 0.055, 0.03, i % 2 ? pale : '#998d76')
       k.box(mid, 2.23 + 0.74 + 0.16, 0.12, 0.17, 0.36, 0.14, pale)
       trophies(k, mid)
       // Red arches which step down over the side lights.
@@ -272,10 +274,10 @@ function sportsHall(k: Kit, floor: number, ground: number) {
   }
   wall(k, [l, depth.hall], [r, depth.hall], { foot, top: line, coat: brick, gaps }, (n) => {
     const top = line(n)
-    strip(k, top, 0.05, -0.2, 0.3, 'stone:#a99c8c')
+    strip(k, top, 0.05, -0.2, 0.3, '#8f8474')
     banded(k, [0, 0.66], [floor - 0.1, 4.3], 0.12, brick)
     block(k, [-0.03, 0.7], [foot, floor - 0.12], [0, 0.16], dark)
-    k.box(0.33, 4.44, -0.05, 0.86, 0.12, 0.5, 'stone:#b5a892')
+    k.box(0.33, 4.44, -0.05, 0.86, 0.12, 0.5, '#8f8474')
     k.box(0.33, 4.35, -0.05, 0.76, 0.08, 0.42, 'brick:#743a2f')
     for (const s of [-1, 1]) {
       const [a, b] = s < 0 ? [0.7, mid - 0.96] : [mid + 0.96, n]
@@ -295,7 +297,7 @@ function sportsHall(k: Kit, floor: number, ground: number) {
         block(k, [Math.min(p, q), Math.max(p, q)], [floor, floor + 2.08], [0, z], from ? dark : rubbed)
       }
     }
-    k.box(mid, 4.28, 0.02, 0.52, 0.34, 0.05, 'stone:#d8c6ab')
+    k.box(mid, 4.28, 0.02, 0.52, 0.34, 0.05, '#ab987d')
     k.box(mid - 1.7, 3.72, 0.006, 0.27, 0.17, 0.01, 'brick:#a9503a')
     k.box(mid + 1.7, 3.72, 0.006, 0.27, 0.17, 0.01, 'brick:#a9503a')
     k.rod(n - 0.16, foot, 0.1, n - 0.16, 3.7, 0.1, 0.055, iron, 8)
@@ -343,9 +345,35 @@ function sportsHall(k: Kit, floor: number, ground: number) {
   ]
   wall(k, [-0.2, 17.4], [0, depth.hall], { foot, top: 4.05, coat: gault, gaps: flank }, (n) => {
     for (const o of flank) lintel(k, [o], 0.12)
-    cope(k, n, 4.05, 'stone:#b0a593', 0.3, 0.07)
+    cope(k, n, 4.05, '#8f8474', 0.3, 0.07)
   })
 }
+
+function shrubs(k: Kit, level: number) {
+  for (const [i, [u, d, high, r]] of growth.entries())
+    k.at(u, k.ground(u, -d) - level, -d, 0, () => {
+      const random = rng(31 + i),
+        n = Math.round(24 + 26 * r * high)
+      k.ball(0, high * 0.45, 0, r * 0.72, high * 0.45, r * 0.72, '#2f3f26')
+      for (let j = 0; j < n; j++) {
+        const v = (j + 0.5) / n,
+          a = j * 2.39996,
+          w = Math.sqrt(1 - (1.7 * v - 0.7) ** 2) * r * 0.76
+        spray(
+          k,
+          random,
+          [w * Math.cos(a), 0.05 + v * high * 0.88, w * Math.sin(a)],
+          0.24 + random(0.14),
+          leaves[i % 2],
+          5
+        )
+      }
+    })
+}
+const leaves = [
+  ['#4a6636', '#5d7a44', '#3d5730'],
+  ['#6b8a4c', '#7f9b5e', '#58773f'],
+]
 
 export function paintLabourClub(k: Kit, site: Feature) {
   inFront(k, labour, () => {
@@ -356,6 +384,7 @@ export function paintLabourClub(k: Kit, site: Feature) {
       [wl, wr] = labourFront.wing,
       [cl, cr] = labourFront.corner,
       main = depth.main
+    if (!flat) shrubs(k, level)
     sportsHall(k, 0.24, ground(hallSteps.u, 1.2, -0.3))
     centre(k, Math.max(0.06, ground(19.2, 0, 0) + 0.1))
     // Bay between the hall and the club, under a stepped parapet.
@@ -387,8 +416,8 @@ export function paintLabourClub(k: Kit, site: Feature) {
             banded(k, [a, b], [0.5, 4.0], 0.09, dark)
           block(k, [0, n], [foot, 0.44], [0, 0.12], dark)
           block(k, [-0.02, n + 0.02], [4.06, 4.18], [0, 0.1], stone)
-          k.box(n / 2, 4.66, -0.1, n - 1.7, 0.08, 0.36, 'stone:#b5a892')
-          for (const x of [0.43, n - 0.43]) k.box(x, 4.39, -0.1, 0.92, 0.08, 0.36, 'stone:#b5a892')
+          k.box(n / 2, 4.66, -0.1, n - 1.7, 0.08, 0.36, '#8f8474')
+          for (const x of [0.43, n - 0.43]) k.box(x, 4.39, -0.1, 0.92, 0.08, 0.36, '#8f8474')
           lintel(k, row)
         }
       )
@@ -401,7 +430,7 @@ export function paintLabourClub(k: Kit, site: Feature) {
         for (const row of heads) lintel(k, row)
         block(k, [0, w], [foot, 0.42], [0, 0.05], dark, 't')
         course(k, [0, w], 3.62, 0.07, dark)
-        cope(k, w, top, 'stone:#b5a892')
+        cope(k, w, top, '#8f8474')
         more?.(w)
       })
     {
@@ -485,7 +514,7 @@ export function paintLabourClub(k: Kit, site: Feature) {
           block(k, [0, n], [foot, 0.42], [0, 0.05], dark, 't')
           block(k, [0, n], [3.1, 3.22], [0, 0.06], stone)
           for (const x of [0.06, n - 0.06]) block(k, [x - 0.06, x + 0.06], [0.42, 3.1], [0, 0.03], stone)
-          cope(k, n, i === 1 ? 4.5 : 4.3, 'stone:#d8cdb8')
+          cope(k, n, i === 1 ? 4.5 : 4.3, '#a89c86')
         })
       }
       lid(k, [...ring, [cr - 0.2, south], [cr - 0.2, north]] as Vec2[], 4.22, felt)
@@ -500,17 +529,17 @@ export function paintLabourClub(k: Kit, site: Feature) {
       fit: panes({ cols: -2, rails: [0.7], frame: white }),
     })
     wall(k, [cr, 26.1], [19.4, 26.1], { foot, top: 3.05, coat: gault, gaps: [back(2.4), back(5.4)] }, (w) =>
-      cope(k, w, 3.05, 'stone:#b0a593', 0.3, 0.07)
+      cope(k, w, 3.05, '#8f8474', 0.3, 0.07)
     )
     wall(k, [19.4, 26.1], [19.4, 17.7], { foot, top: 3.05, coat: gault, gaps: [back(2.2)] }, (w) =>
-      cope(k, w, 3.05, 'stone:#b0a593', 0.3, 0.07)
+      cope(k, w, 3.05, '#8f8474', 0.3, 0.07)
     )
     wall(
       k,
       [19.4, 17.7],
       [-0.2, 17.4],
       { foot, top: 4.05, coat: gault, gaps: [back(3), back(7), back(11), back(16)] },
-      (w) => cope(k, w, 4.05, 'stone:#b0a593', 0.3, 0.07)
+      (w) => cope(k, w, 4.05, '#8f8474', 0.3, 0.07)
     )
     wall(k, [cr, 21], [19.4, 21], { foot: 2.8, top: 4, coat: gault })
     wall(k, [19.4, 21], [19.4, 17.7], { foot: 2.8, top: 4, coat: gault })

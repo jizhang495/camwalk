@@ -148,6 +148,18 @@ export const flagpole: Vec2 = [9.62, -0.17]
 /** Steps before the hall of the Labour Club: half width, depth and height of each. */
 export const hallSteps = { u: 3.1, half: 1.5, out: 0.95, rise: 0.17 }
 
+/** Shrubs which grow before the front and along Coleridge Road, as [u, d, height, half width]. */
+export const growth: [number, number, number, number][] = [
+  [13.2, -0.3, 3.1, 1.05],
+  [12.3, -0.9, 1.7, 0.8],
+  [5.2, -0.7, 1.35, 0.7],
+  [24.6, -0.5, 1.1, 0.65],
+  [29.9, 3.2, 2.3, 1],
+  [29.7, 5.2, 1.4, 0.75],
+  [29.8, 9.3, 1.9, 0.85],
+  [30.3, 18.3, 2.2, 1],
+  [29.8, 21.6, 1.5, 0.8],
+]
 /** Railings round the parking of Fincham House. */
 export const finchamRails: [Vec2, Vec2][] = [
   [
@@ -166,6 +178,7 @@ export const romseyLandmarkSolids: Solid[] = [
   ...planters.map(([u, d, w, deep], i) => solidBox('unity-planter-' + i, unityAt, u, -d, w, deep, 0.62)),
   ...coopBins.map(([u, d], i) => solidBox('unity-bin-' + i, unityAt, u, -d, 1.15, 0.6, 1.1)),
   ...coopStands.map(([u, d], i) => solidBox('unity-stand-' + i, unityAt, u, -d, 0.07, 0.75, 0.8)),
+  ...growth.map(([u, d, high, r], i) => solidBox('labour-shrub-' + i, labourAt, u, -d, 1.4 * r, 1.4 * r, high)),
   solidBox('labour-steps', labourAt, hallSteps.u, 0.1, 2.7, 1.1, 0.5),
   ...finchamRails.flatMap(([a, b], i) =>
     solidLine('fincham-rail-' + i, [place(fincham, a), place(fincham, b)], 0.08, 1.1)

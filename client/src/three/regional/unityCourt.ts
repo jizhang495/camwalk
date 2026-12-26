@@ -124,20 +124,17 @@ function shops(k: Kit) {
     k.box(9.4, 2.89, 0.42, 3.5, 0.04, 0.7, '#2f3336')
     const [a, b] = [w - 4.1, w - 0.4]
     k.box((a + b) / 2, 1.1, -0.09, b - a, 1.75, 0.02, '#1d2a1c')
-    for (let i = 0; i < 26; i++) {
-      const x = a + 0.15 + ((i * 0.618) % 1) * (b - a - 0.3),
-        y = 0.32 + ((i * 0.377) % 1) * 1.45,
-        turn = (i * 1.7) % 3
-      k.rod(
+    for (let i = 0; i < 44; i++) {
+      const x = a + 0.2 + ((i * 0.618) % 1) * (b - a - 0.4),
+        y = 0.4 + ((i * 0.377) % 1) * 1.38
+      k.ball(
         x,
         y,
-        -0.07,
-        x + 0.28 * Math.cos(turn),
-        y + 0.24 * Math.sin(turn),
-        -0.07,
-        0.045,
-        ['#3c5f2a', '#527838', '#2c4a24', '#678a46'][i % 4],
-        5
+        -0.078,
+        0.19 + 0.04 * (i % 3),
+        0.09 + 0.03 * (i % 4),
+        0.006 + 0.0004 * i,
+        ['#3c5f2a', '#527838', '#2c4a24', '#678a46'][i % 4]
       )
     }
     k.box(16.1, 1.35, -0.06, 0.6, 0.85, 0.01, '#e7e6e0')
@@ -182,8 +179,8 @@ function shops(k: Kit) {
       [3.84, 3.13, '#56a63a'],
     ] as const)
       k.box(x, y, 0.15, 0.1, 0.1, 0.02, tint)
-    letters(k, 'Pharmacy', [6.35, 3.1, 0.145], [1.2, 0.24], ['#edefef', '#56a63a'], {
-      weight: 500,
+    letters(k, 'Pharmacy', [6.35, 3.1, 0.145], [1.2, 0.24], ['#edefef', '#3f8f2b'], {
+      weight: 700,
       height: 0.85,
     })
     letters(k, 'NHS', [1.55, 3.24, 0.145], [0.42, 0.19], ['#2a4fa2', '#f4f4f2'], { weight: 800, height: 0.95 })
@@ -606,7 +603,8 @@ function street(k: Kit, site: Feature) {
 
 export function paintUnityCourt(k: Kit, site: Feature) {
   inFront(k, unity, () => {
-    pave(k, [-0.4, end + 0.4], [0.05, 5], 'flags:#b3a493')
+    pave(k, [-2.4, end + 0.4], [0.05, 5], 'flags:#b3a493')
+    pave(k, [-2.4, 0], [-2.2, 0.05], 'flags:#b3a493')
     upper(k)
     shops(k)
     side(k)
