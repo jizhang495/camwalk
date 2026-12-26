@@ -44,8 +44,11 @@ export const bedAt = (x: number, out: number) => north(x, out)
 /** Front door of No 1, from the north end of its wall. The floor lies well above the pavement. */
 export const entry = { x: 5, floor: 0.6, steps: { wide: 1.3, out: 0.52 } }
 
-/** The arched way under No 6, measured from the north end of its front. */
-export const way = { l: 4.7, r: 5.64, crown: 2.32, spring: 1.98 }
+/**
+ * The arched way under No 6, measured from the north end of its front. It is a little wider than
+ * in the photograph, because the route planner needs half a metre on both sides of its line.
+ */
+export const way = { l: 4.54, r: 5.64, crown: 2.32, spring: 1.98 }
 const along = ([a, b]: readonly [Vec2, Vec2], x: number): Vec2 => {
   const w = Math.hypot(b[0] - a[0], b[1] - a[1])
   return [a[0] + ((b[0] - a[0]) * x) / w, a[1] + ((b[1] - a[1]) * x) / w]
@@ -67,7 +70,8 @@ export const passageWalk: Vec2[] = [
   [668.6, -371.35],
   mid(gate),
   mid(yard),
-  [679.5, -373.4],
+  [678.7, -372.55],
+  [679.6, -373.4],
   [682.4, -374.6],
 ]
 

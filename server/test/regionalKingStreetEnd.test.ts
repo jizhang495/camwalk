@@ -12,6 +12,7 @@ import two from '../../client/src/three/blocks/w303098372'
 import three from '../../client/src/three/blocks/w303098373'
 import four from '../../client/src/three/blocks/w303098374'
 import six from '../../client/src/three/blocks/w303098376'
+import { walkingRoute } from '../../client/src/geo/walkingRoute'
 import { Kit } from '../../client/src/three/kit'
 import { bollards, parkGate, splayed } from '../../client/src/three/regional/pikesWalkPlan'
 import { bay, bed, bedAt, passageWalk } from '../../client/src/three/regional/shortStreetPlan'
@@ -84,10 +85,19 @@ test('walkers pass the arch of 6 Short Street and the bollards of Pike’s Walk'
   passageWalk.slice(1).forEach((b, i) => {
     for (const t of [0, 0.25, 0.5, 0.75, 1]) {
       const [x, z] = between(passageWalk[i], b, t)
-      assert.ok(streetClear(x, z, 0.4), 'the way is clear at ' + [x.toFixed(1), z.toFixed(1)])
+      assert.ok(streetClear(x, z, 0.49), 'the way is clear at ' + [x.toFixed(1), z.toFixed(1)])
     }
   })
   assert.ok(!streetClear(671.5, -375, 0.2), 'No. 6 is solid')
+  // The planner goes through both and not round the houses.
+  for (const [name, a, b, most] of [
+    ['the arch', [667.6, -371.3], [682.4, -374.6], 22],
+    ['the gap beside the gate', [559.2, -366], [558.5, -340], 32],
+  ] as [string, Vec2, Vec2, number][]) {
+    const route = walkingRoute(a, b)
+    const long = route.slice(1).reduce((s, [x, z], i) => s + Math.hypot(x - route[i][0], z - route[i][1]), 0)
+    assert.ok(route.length > 1 && long < most, 'the route takes ' + name + ': ' + long.toFixed(1) + ' m')
+  }
   // The map's path from Christ's Pieces runs between the bollards and the gate.
   for (const z of [-344.4, -345.1, -346]) assert.ok(streetClear(558.95, z, 0.6), 'the gap is open at ' + z)
   for (const p of bollards) assert.ok(!streetClear(...p, 0.1), 'a bollard is solid')
