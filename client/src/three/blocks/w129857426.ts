@@ -92,16 +92,12 @@ function rotunda(k: Kit, site: Feature) {
     [-2004.2, -778.1],
     [-2002, -775.9],
   ]
-  const centre: Vec2 = [-1999, -781.1]
-  const rim = ring.map(
-    ([x, z]): P3 => [centre[0] + 0.47 * (x - centre[0]), 6.76, centre[1] + 0.47 * (z - centre[1])]
-  )
   walls(
     k,
     site,
     drum,
     (face, base, i) => {
-      const { a, b, w } = face,
+      const { w } = face,
         publicSide = i < 7
       wall(k, w, publicSide ? base : eaves - 0.095, drum, 'brick:#9e5b49')
       k.box(0, drum - 0.028, 0.029, w + 0.117, 0.115, 0.302, rain)
@@ -113,12 +109,19 @@ function rotunda(k: Kit, site: Feature) {
         else lights(k, 0, 0.245, w - 0.174, 2.81, w > 1.6 ? 4 : 2, 5, 2 + i)
         fanlight(k, w - 0.17)
       }
-      const j = (i + 1) % ring.length
-      sheet(k, [point(a, drum), point(b, drum), rim[j], rim[i]], slate)
-      k.tri(rim[i], rim[j], [centre[0], 6.76, centre[1]], deck)
     },
     ring
   )
+  // The drum, rim and lantern share one centre in map coordinates.
+  const centre: Vec2 = [-1999, -781.1]
+  const rim = ring.map(
+    ([x, z]): P3 => [centre[0] + 0.47 * (x - centre[0]), 6.76, centre[1] + 0.47 * (z - centre[1])]
+  )
+  ring.forEach((a, i) => {
+    const j = (i + 1) % ring.length
+    sheet(k, [point(a, drum), point(ring[j], drum), rim[j], rim[i]], slate)
+    k.tri(rim[i], rim[j], point(centre, 6.76), deck)
+  })
   // Shallow conical lantern above the truncated slate roof.
   k.cyl(centre[0], 7.01, centre[1], 0.16, 1.66, 0.52, 'glass:#61727b', 12)
   for (let n = 0; n < 12; n++) {
