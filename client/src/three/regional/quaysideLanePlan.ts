@@ -257,13 +257,16 @@ const rowSolids = (row: Row, name: string): Solid[] => {
     ...railings(row).flatMap((line, i) => solidLine(`${name}-rail-${i}`, line.map(at), 0.06, railHigh, 2)),
     ...bayRings(row).map((ring, i) => solidQuad(`${name}-bay-${i}`, ring, 3.9)),
     ...flights(row).flatMap((flight, i) =>
-      treads(row, flight).map(({ from, to, y, ground }, j) =>
-        solidQuad(
-          `${name}-step-${i}-${j}`,
-          [at([flight.l, from]), at([flight.r, from]), at([flight.r, to]), at([flight.l, to])],
-          Math.max(0.1, y - ground)
+      // A walker steps over the lowest treads.
+      treads(row, flight)
+        .filter(({ y, ground }) => y - ground > 0.3)
+        .map(({ from, to, y, ground }, j) =>
+          solidQuad(
+            `${name}-step-${i}-${j}`,
+            [at([flight.l, from]), at([flight.r, from]), at([flight.r, to]), at([flight.l, to])],
+            y - ground
+          )
         )
-      )
     ),
   ]
 }
