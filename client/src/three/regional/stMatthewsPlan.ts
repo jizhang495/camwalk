@@ -25,7 +25,7 @@ export const apse = { from: 12.2, turns: [0, 22.5, 49.5, 76.5, 103.5, 130.5, 157
 /** Porch at the street: its west, south and east walls. */
 export const porch = { west: -12.42, south: 7.55, east: -9.85 }
 /** Glazed lobby on the south arm: its front, its glass side and its brick side. */
-export const lobby = { front: -7.9, glass: 9.95, brick: 12.85, end: 14.15 }
+export const lobby = { front: -7.9, glass: 9.95, brick: 12.85, end: 14 }
 /** Vestry on the south-east side: far wall and its two ends along that side. */
 export const vestry = { out: 13, ends: [-2.5, 3.05] as Vec2 }
 
@@ -69,7 +69,22 @@ const plan: Vec2[] = [
   [-joint, -arm],
   [-west, -arm],
 ]
-export const stMatthewsRings: [string, Vec2[]][] = [[churchId, plan.map((p) => onChurch(...p))]]
+/**
+ * 30 St Matthew's Street. The lobby in the photograph of 2018 stands where the map draws
+ * the north end of the house, and the survey agrees that this end lies farther south.
+ */
+export const houseId = 'w134377742',
+  houseCut = 0.75
+const houseRing: Vec2[] = [
+  [1388.8, -154.1],
+  [1395.7, -154.7],
+  [1394.56, -168.05],
+  [1387.57, -167.45],
+]
+export const stMatthewsRings: [string, Vec2[]][] = [
+  [churchId, plan.map((p) => onChurch(...p))],
+  [houseId, houseRing],
+]
 
 /** Cycle stands along the wall beside the porch, each from end to end. */
 export const stands: [Vec2, Vec2][] = [0, 1, 2, 3].map((i) => {

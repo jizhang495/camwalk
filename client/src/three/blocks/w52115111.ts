@@ -1,18 +1,9 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import {
-  door,
-  lights,
-  onFront,
-  opening,
-  pipe,
-  sill,
-  wall,
-  type Bands,
-  type Opening,
-} from '../regional/gwydirParts'
+import { lights, onFront, opening, pipe, wall, type Bands, type Opening } from '../regional/gwydirParts'
 import { coat } from '../regional/homeFinish'
 import { lid } from '../regional/sturtonParts'
+import { door, sill } from '../regional/stMatthewsBlocks'
 import type { BuildingDetail } from './types'
 
 // Cherry Trees Day Centre at the corner of St Matthew's Street and Vicarage Terrace. Its

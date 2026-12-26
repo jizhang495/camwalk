@@ -16,7 +16,7 @@ const high = 2.36,
 export default {
   id: 'w1273101718',
   name: 'Garages at St Matthew’s Street',
-  view: [1370.5, -125.3, 1366.8, -118.3, 1.3],
+  view: [1380.6, -122.6, 1373.4, -119.3, 1.3],
   wall: 'stock:#b79c69',
   roofRise: 0,
   mass(k, b) {

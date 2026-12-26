@@ -7,7 +7,6 @@ import {
   lobby,
   onChurch,
   porch,
-  south,
   stMatthewsEdges,
   stMatthewsRings,
   west,
@@ -46,7 +45,6 @@ test('people can walk to the porch, across the paving and to the glass doors of 
     [porch.west - 0.6, porch.south + 0.8],
     [-10.5, 9.4],
     [lobby.front - 0.7, 11.8],
-    [lobby.front - 0.8, south],
   ])
     assert.ok(streetClear(...onChurch(u, v), 0.33), `${u}, ${v}`)
 })

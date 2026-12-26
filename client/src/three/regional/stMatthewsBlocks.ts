@@ -1,14 +1,14 @@
 import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import {
-  door,
+  door as leaf,
   eavesBoard,
   lights,
   onFront,
   opening,
   pipe,
   ridge,
-  sill,
+  sill as ledge,
   slope,
   wall,
   type Bands,
@@ -21,6 +21,12 @@ import { lid } from './sturtonParts'
 
 // The council housing west of St Matthew's Street: long two-storey blocks under level
 // roofs, and the three-storey homes north of Norfolk Street that step back from each other.
+
+// Steps and sills lie 12 mm over the brick floor of their opening, so that only one shows.
+const over = (o: Opening): Opening => ({ ...o, low: o.low + 0.012 })
+export const door = (k: Kit, o: Opening, look: Parameters<typeof leaf>[2]) => leaf(k, over(o), look)
+export const sill = (k: Kit, o: Opening, tint: string, out?: number, high?: number, beside?: number) =>
+  ledge(k, over(o), tint, out, high, beside)
 
 const buff: Bands = [[99, coat('gault:#c2a468')]],
   black = '#232323',

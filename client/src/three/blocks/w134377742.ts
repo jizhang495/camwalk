@@ -1,14 +1,12 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import {
-  door,
   eavesBoard,
   onFront,
   opening,
   pipe,
   ridge,
   sash,
-  sill,
   slope,
   stack,
   verge,
@@ -16,6 +14,8 @@ import {
   type Bands,
 } from '../regional/gwydirParts'
 import { coat } from '../regional/homeFinish'
+import { door, sill } from '../regional/stMatthewsBlocks'
+import { houseCut } from '../regional/stMatthewsPlan'
 import type { BuildingDetail } from './types'
 
 // 30 St Matthew's Street, the long white house in front of the church. The west front and
@@ -23,6 +23,7 @@ import type { BuildingDetail } from './types'
 // from which the spacing of its four windows on each floor was measured. Roof heights agree
 // with the 2019 height survey. The photograph shows no door. The doors, the north gable and
 // the side to the yard are estimates. The use of the house is not known.
+// Its north end stands 0.75 m short of the mapped outline, where the lobby of the church begins.
 const white: Bands = [
     [0.16, coat('painted:#2b2b2d')],
     [99, coat('painted:#efedea')],
@@ -34,10 +35,13 @@ const eaves = 5.15,
 
 function paint(k: Kit, b: Parameters<NonNullable<BuildingDetail['mass']>>[1]) {
   onFront(k, b, 3, (s) => {
-    const [p, q, r, t] = [3, 0, 1, 2].map((i) => s.ring[i])
-    const w = s.width
+    const [p, q, r, t] = [3, 0, 1, 2].map((i): Vec2 => {
+      const [x, z] = s.ring[i]
+      return [x + (i > 1 ? houseCut : 0), z]
+    })
+    const w = s.width - houseCut
     // Seen from the street the church is on the left.
-    const at = [1.55, 5.42, 9.27, 13.05]
+    const at = [1.2, 4.9, 8.6, 12.3]
     const rows = at.flatMap((x) => [opening(x, 0.92, 0.78, 2.22, 0.12), opening(x, 0.92, 2.98, 4.48, 0.12)])
     wall(k, s, p, q, { tops: eaves, bands: white, ops: rows }, () => {
       rows.forEach((o) => {
@@ -53,12 +57,9 @@ function paint(k: Kit, b: Parameters<NonNullable<BuildingDetail['mass']>>[1]) {
       [long, eaves],
     ]
     wall(k, s, q, r, { tops: gable(6.92), bands: white })
-    const step = s.grade(-0.5, -3.5) + 0.08
-    const north = [
-      opening(2.6, 0.98, step, step + 2.5, 0.16),
-      opening(4.7, 0.92, 0.95, 2.25, 0.12),
-      opening(3.5, 0.92, 3.1, 4.4, 0.12),
-    ]
+    const step = s.grade(0.3, -1.7) + 0.08
+    // The lobby of the church covers the other half of this wall.
+    const north = [opening(5.3, 0.98, step, step + 2.5, 0.16), opening(5.3, 0.92, 3.1, 4.4, 0.12)]
     wall(k, s, t, p, { tops: gable(7.02), bands: white, ops: north }, () => {
       door(k, north[0], { paint: '#2f3b46', over: 0.4 })
       for (const o of north.slice(1)) {
@@ -71,8 +72,8 @@ function paint(k: Kit, b: Parameters<NonNullable<BuildingDetail['mass']>>[1]) {
       opening(2, 0.92, 0.95, 2.25, 0.12),
       opening(5.2, 0.96, low, low + 2.1, 0.16),
       opening(8.6, 1.5, 0.95, 2.25, 0.12),
-      opening(12, 0.92, 0.95, 2.25, 0.12),
-      ...[2, 6.9, 12].map((x) => opening(x, 0.92, 3.05, 4.4, 0.12)),
+      opening(11.8, 0.92, 0.95, 2.25, 0.12),
+      ...[2, 6.9, 11.8].map((x) => opening(x, 0.92, 3.05, 4.4, 0.12)),
     ]
     wall(k, s, r, t, { tops: eaves, bands: white, ops: yard }, () =>
       yard.forEach((o, i) => {

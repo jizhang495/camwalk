@@ -665,7 +665,7 @@ function porchWork(k: Kit, s: Site) {
         z,
         redBrick
       )
-    k.box(o.x, step - 0.08, 0.05, 1.5, 0.16, 0.5, '#8f8878')
+    k.box(o.x, step - 0.065, 0.05, 1.5, 0.16, 0.5, '#8f8878')
     // Notice with a blue arrow. Its text is not legible in the photographs.
     k.box(o.x - 0.04, 1.6, -0.27, 0.42, 0.34, 0.03, '#f1f1ee')
     k.box(o.x - 0.04, 1.52, -0.25, 0.32, 0.09, 0.012, '#2f5f91')
@@ -1052,7 +1052,7 @@ function vestryWork(k: Kit, s: Site) {
       0.012,
       redBrick
     )
-    k.box(door.x, step - 0.08, 0.05, 1.3, 0.16, 0.5, '#8f8878')
+    k.box(door.x, step - 0.065, 0.05, 1.3, 0.16, 0.5, '#8f8878')
     lancetWork(k, light)
     ledge(k, light.x, light.low, 0.85)
   })
@@ -1102,8 +1102,8 @@ function ground(k: Kit) {
       lay(
         [
           [-13.6, porch.south],
-          [-13.6, 14.4],
-          [porch.east, 14.4],
+          [-13.6, 14.1],
+          [porch.east, 14.1],
           [porch.east, porch.south],
         ],
         brick
@@ -1111,8 +1111,8 @@ function ground(k: Kit) {
       lay(
         [
           [porch.east, lobby.glass],
-          [porch.east, 14.4],
-          [lobby.front, 14.4],
+          [porch.east, 14.1],
+          [lobby.front, 14.1],
           [lobby.front, lobby.glass],
         ],
         brick
