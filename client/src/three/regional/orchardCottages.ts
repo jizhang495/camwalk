@@ -90,7 +90,14 @@ function tiles(k: Kit, a: Cross, b: Cross, section: Section, seed: number) {
   }
   const run = Math.hypot(b.front[0] - a.front[0], b.front[1] - a.front[1]),
     n = Math.round(run * 26),
-    tints = ['slate:#c0765a', 'slate:#94796b', 'slate:#dcc29a', 'slate:#b0634b', 'slate:#85756b', 'slate:#d2936c']
+    tints = [
+      'slate:#c0765a',
+      'slate:#94796b',
+      'slate:#dcc29a',
+      'slate:#b0634b',
+      'slate:#85756b',
+      'slate:#d2936c',
+    ]
   for (let i = 0; i < n; i++) {
     // Even steps in both directions, on courses 0.1 m apart up the street side.
     const t = (i * 0.61803 + seed * 0.317) % 1,
@@ -111,21 +118,23 @@ function tiles(k: Kit, a: Cross, b: Cross, section: Section, seed: number) {
 }
 
 /** The end wall under the mansard, from the left as seen from outside. */
-function endWall(k: Kit, a: Vec2, b: Vec2, section: Section, base: number, lift: number, tint: string, flip = false) {
+function endWall(
+  k: Kit,
+  a: Vec2,
+  b: Vec2,
+  section: Section,
+  base: number,
+  lift: number,
+  tint: string,
+  flip = false
+) {
   const w = Math.hypot(b[0] - a[0], b[1] - a[1])
   const line: Vec2[] = [
     [0, roofAt(section, 0) + lift - 0.03],
     ...section.rows.slice(1, -1).map(([f, y]): Vec2 => [f * w, y + lift - 0.03]),
     [w, roofAt(section, 1) + lift - 0.03],
   ]
-  gable(
-    k,
-    a,
-    b,
-    base,
-    flip ? line.reverse().map(([d, y]): Vec2 => [w - d, y]) : line,
-    tint
-  )
+  gable(k, a, b, base, flip ? line.reverse().map(([d, y]): Vec2 => [w - d, y]) : line, tint)
 }
 
 type Door = { tint: string; hood?: boolean; shut?: string; bay?: boolean; four?: boolean }
@@ -293,7 +302,33 @@ function wisteria(k: Kit, w: number, lift: number) {
       size: 0.42,
       cards: Math.round(34 * wide * high),
     })
+  racemes(k, w - 4.6, w, lift + 1.7, lift + 2.75, 46, (x, y) =>
+    y - lift < 1.9 && x < w - 2.4 ? undefined : 0.42 + 0.1 * Math.sin(x * 9)
+  )
+  racemes(k, w - 1.9, w + 0.1, lift + 2.8, lift + 5, 30, (x, y) => 0.5 - 0.62 * (y - lift - 2.6))
 }
+/** Hanging lilac flowers of April, spread evenly over a rectangle and kept to where `out` gives a wall. */
+function racemes(
+  k: Kit,
+  l: number,
+  r: number,
+  low: number,
+  high: number,
+  n: number,
+  out: (x: number, y: number) => number | undefined
+) {
+  const lilac = ['foliage:#a9a2cf', 'foliage:#b9b3d8', 'foliage:#928bbf', 'foliage:#c7c1dc']
+  for (let i = 0; i < n; i++) {
+    const x = l + (r - l) * ((0.31 + i * 0.61803) % 1),
+      y = low + (high - low) * ((0.17 + i * 0.75488) % 1),
+      z = out(x, y)
+    if (z === undefined) continue
+    const h = 0.26 + 0.05 * (i % 4)
+    k.cyl(x, y - h / 2, z, 0.085, 0.015, h, lilac[i % 4], 5)
+    k.cyl(x, y + 0.03, z, 0.04, 0.085, 0.06, lilac[(i + 1) % 4], 5)
+  }
+}
+
 /** Its growth on the end wall, up to the pots of the stack, which stands half a metre behind. */
 function wisteriaEnd(k: Kit, lift: number) {
   const bark = 'matte:#8b7a68'
@@ -329,6 +364,12 @@ function wisteriaEnd(k: Kit, lift: number) {
     leaf,
     { each: 4, size: 0.46, out: (_, y) => (y - lift > 5.75 ? -0.44 : 0.02) }
   )
+  racemes(k, -0.1, 4.7, lift + 0.95, lift + 7.2, 330, (x, y) => {
+    const v = y - lift
+    const [l, r] =
+      v > 5 ? [1.75, 3.3] : [-0.1 + Math.max(0, v - 2.5) * 0.72, 4.75 - Math.max(0, v - 2.4) * 0.52]
+    return x < l || x > r ? undefined : v > 5.75 ? -0.2 : 0.28 + 0.05 * Math.sin(x * 11 + y * 7)
+  })
 }
 
 const lifts = (k: Kit, site: Feature, at: Vec2[]) => {
@@ -357,7 +398,13 @@ export function orchardCottages(k: Kit, site: Feature) {
   for (const i of [0, 1]) {
     const n = i ? 3 : 5
     for (let j = 0; j < n; j++)
-      tiles(k, between(cross[i], cross[i + 1], j / n), between(cross[i], cross[i + 1], (j + 1) / n), long, j + i * 5)
+      tiles(
+        k,
+        between(cross[i], cross[i + 1], j / n),
+        between(cross[i], cross[i + 1], (j + 1) / n),
+        long,
+        j + i * 5
+      )
   }
   for (const [edge, a, b] of [
     [5, cross[0], cross[1]],
@@ -427,18 +474,7 @@ export function orchardCottages(k: Kit, site: Feature) {
       // The board and gutter follow the fall of the street in one line.
       const [y, v] = [lift(0), lift(w)]
       k.rod(0, y + eaves - 0.06, 0.24, w, v + eaves - 0.06, 0.24, 0.062, pipe, 6)
-      k.box(
-        w / 2,
-        (y + v) / 2 + eaves - 0.03,
-        0.1,
-        w,
-        0.06,
-        0.24,
-        '#3b3733',
-        0,
-        0,
-        Math.atan2(v - y, w)
-      )
+      k.box(w / 2, (y + v) / 2 + eaves - 0.03, 0.1, w, 0.06, 0.24, '#3b3733', 0, 0, Math.atan2(v - y, w))
       k.rod(0, y + 5.925, -2.5, w, v + 5.925, -2.5, 0.1, ridge, 6)
       const list = edge === 5 ? stacks.west : stacks.east
       list.forEach((x, i) => {
@@ -457,8 +493,7 @@ export function orchardCottages(k: Kit, site: Feature) {
         )
       })
       if (edge === 0) wisteria(k, w, lift(w))
-      if (edge === 0)
-        k.at(w - 5.6, 0, 0, 0, () => k.box(0, lift(w) + 1.5, 0.05, 0.1, 0.2, 0.06, iron))
+      if (edge === 0) k.at(w - 5.6, 0, 0, 0, () => k.box(0, lift(w) + 1.5, 0.05, 0.1, 0.2, 0.06, iron))
     })
   // Yard side: a casement dormer, a window and a door for each house.
   for (const [edge, a, b] of [
@@ -478,7 +513,10 @@ export function orchardCottages(k: Kit, site: Feature) {
           base,
           y + 2.52,
           i % 3 ? 'stock:#d3cdb8' : gault,
-          [opening(0.3 * (r - l), 0.95, y + 0.9, y + 2.1, 0.1), opening(0.68 * (r - l), 0.88, y + 0.08, y + 2.1, 0.1)],
+          [
+            opening(0.3 * (r - l), 0.95, y + 0.9, y + 2.1, 0.1),
+            opening(0.68 * (r - l), 0.88, y + 0.08, y + 2.1, 0.1),
+          ],
           (o) => {
             if (o.sill > y + 0.5) return plainLight(k, o)
             k.box(o.x, (o.sill + o.head) / 2, -0.1, o.w, o.head - o.sill, 0.05, '#5d6a62')

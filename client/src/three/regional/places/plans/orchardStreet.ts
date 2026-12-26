@@ -1,5 +1,14 @@
 import { behind, boxAt, facing, solids, type Thing } from '../../laidStreet'
-import { bedSolids, clarendonNorth, cornerBed, gardenWall, kerbs, lamps, offsetAt, orchard } from '../../orchardPlan'
+import {
+  bedSolids,
+  clarendonNorth,
+  cornerBed,
+  gardenWall,
+  kerbs,
+  lamps,
+  offsetAt,
+  orchard,
+} from '../../orchardPlan'
 import { rowSolids } from '../../orchardRowPlan'
 import type { PlacePlan } from '../../places'
 import type { Vec2 } from '../../../../geo'

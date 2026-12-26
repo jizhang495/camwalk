@@ -67,6 +67,20 @@ const carAt = (u: number, back: number, paint: number, turned = 0): ParkedCar =>
   paint,
 })
 export const cars: ParkedCar[] = [carAt(13.1, 1.6, 2), carAt(28.2, 1.7, 5, Math.PI)]
+/** Wheeled bins behind the paling. */
+export const bins = (
+  [
+    [9.1, 1, 0],
+    [9.75, 0, 0],
+    [16.4, 1, 1],
+    [17.1, 2, 0],
+    [24.9, 1, 0],
+  ] as const
+).map(([u, kind, row]) => ({
+  at: front(u, edgeOut(u) - 0.65 - 0.1 * row),
+  yaw: yawOf(terrace[7], terrace[0]),
+  kind,
+}))
 /** The clipped yew of 9 Jesus Terrace behind the corner wall. */
 export const yew = { at: [774.6, -171.2] as Vec2, wide: 4.5, high: 6.1 }
 export const cornerWall: Vec2[] = [

@@ -5,6 +5,7 @@ import { yawOf } from '../../streetPlan'
 import { plainLight } from '../earlStreetParts'
 import {
   addition,
+  bins,
   bollards,
   cars,
   cornerWall,
@@ -31,7 +32,7 @@ import {
   yew,
 } from '../elmPlan'
 import { bush } from '../orchardPlants'
-import { column, parked, stand } from '../parkerFurniture'
+import { bins as drawBins, column, parked, stand } from '../parkerFurniture'
 import { brick, gable, railings } from '../parkerParts'
 import { opening } from '../../blocks/botolphMasonry'
 import type { Place } from '../placePainters'
@@ -40,10 +41,11 @@ import { slope } from '../wesleyCourt'
 
 // Elm Street and the footpath of Orchard Street. The photographs stand in elmPlan.ts.
 // Planting between the seen gardens is an estimate.
-const garden = 'stock:#b9ae95',
-  pale = 'stock:#cdbf97',
+const garden = 'stock:#b5b0a4',
+  pale = 'stock:#c6c4b8',
   cap = 'stock:#8f8770',
   gravel = 'aggregate:#cdb68f',
+  tarmac = 'asphalt:#c6c1b7',
   leaf = {
     laurel: ['#4e6f3a', '#5d8045', '#43602f'],
     light: ['#7d9c50', '#8fae62', '#6d8c46'],
@@ -92,6 +94,7 @@ const place: Place = {
         k.box(0, paling.pier + 0.02, 0, 0.42, 0.07, 0.42, cap)
       })
     parked(k, cars)
+    drawBins(k, bins)
     for (const [u, out, high, wide, tints] of [
       [1.7, 2.1, 1.5, 1.5, leaf.laurel],
       [4.6, 0.5, 2.1, 1, leaf.light],
@@ -111,18 +114,6 @@ const place: Place = {
       bush(k, x, z, high, wide, [...tints])
     }
     yield
-    // Climbers beside the doors of the two houses west of the middle.
-    for (const u of [8.05, 11.95])
-      for (const [y, w, h] of [
-        [0.4, 0.7, 1.5],
-        [1.7, 1, 1.2],
-        [2.6, 1.5, 0.9],
-      ]) {
-        const [x, z] = front(u, 0.12)
-        rigid(k, k.ground(x, z), () =>
-          leafyShrub(k, [x, y, z], w, h, { core: 'foliage:#4d6b33', tints: leaf.light }, { size: 0.3, seed: u })
-        )
-      }
     // The great yew, clipped to a dome over the corner wall.
     const [x, z] = yew.at
     rigid(k, k.ground(x, z), () => {
@@ -148,7 +139,14 @@ const place: Place = {
         w = Math.hypot(b[0] - a[0], b[1] - a[1])
       const [u, v] = [a[0] + ((b[0] - a[0]) * t) / w, a[1] + ((b[1] - a[1]) * t) / w]
       rigid(k, k.ground(u, v), () =>
-        leafyShrub(k, [u, 1.6, v], 1.5, high, { core: 'foliage:#5a7436', tints: leaf.light }, { size: 0.32, seed: t })
+        leafyShrub(
+          k,
+          [u, 1.6, v],
+          1.5,
+          high,
+          { core: 'foliage:#5a7436', tints: leaf.light },
+          { size: 0.32, seed: t }
+        )
       )
     }
     yield
@@ -193,14 +191,76 @@ const place: Place = {
       const { low, high, deep } = outhouse,
         red = 'stock:#b89c7c'
       brick(k, a, b, -0.3, low, red)
-      gable(k, d, a, -0.3, [[0, high], [deep, low]], red)
-      gable(k, b, c, -0.3, [[0, low], [deep, high]], red)
-      brick(k, c, d, -0.3, high, red, [opening(1.6, 0.9, 1, 2.1, 0.1), opening(3.4, 0.9, 0.05, 2.05, 0.1)], (o) =>
-        plainLight(k, o)
+      gable(
+        k,
+        d,
+        a,
+        -0.3,
+        [
+          [0, high],
+          [deep, low],
+        ],
+        red
       )
-      slope(k, 'slate:#71849b', [a[0], low + 0.05, a[1]], [b[0], low + 0.05, b[1]], [c[0], high + 0.05, c[1]], [d[0], high + 0.05, d[1]])
+      gable(
+        k,
+        b,
+        c,
+        -0.3,
+        [
+          [0, low],
+          [deep, high],
+        ],
+        red
+      )
+      brick(
+        k,
+        c,
+        d,
+        -0.3,
+        high,
+        red,
+        [opening(1.6, 0.9, 1, 2.1, 0.1), opening(3.4, 0.9, 0.05, 2.05, 0.1)],
+        (o) => plainLight(k, o)
+      )
+      slope(
+        k,
+        'slate:#71849b',
+        [a[0], low + 0.05, a[1]],
+        [b[0], low + 0.05, b[1]],
+        [c[0], high + 0.05, c[1]],
+        [d[0], high + 0.05, d[1]]
+      )
       k.rod(a[0], low, a[1], b[0], low, b[1], 0.06, 'metal:#2c2b29', 6)
     })
+    yield
+    // Tarmac from wall to wall along the footpath, and up to the wall of the yards.
+    const strip = (a: Vec2[], b: Vec2[], finish = tarmac) =>
+      a.slice(1).forEach((q, i) => pave(k, [a[i], q, b[i + 1], b[i]], 0.012, finish))
+    const steps = (from: number, to: number, n: number, at: (v: number) => Vec2) =>
+      Array.from({ length: n + 1 }, (_, i) => at(from + ((to - from) * i) / n))
+    strip(
+      steps(4.45, 72, 24, (s) => path.at(s, 0.5)),
+      steps(4.45, 72, 24, (s) => path.at(s, 1.12))
+    )
+    strip(
+      steps(3.6, 16.6, 5, (s) => path.at(s, -0.5)),
+      steps(0.4, 11, 5, (u) => addition.frame(u, 0.02))
+    )
+    strip(
+      steps(16.6, 65.5, 16, (s) => path.at(s, -0.5)),
+      steps(0, 45.35, 16, (u) => courtFront(u, 0))
+    )
+    strip(
+      steps(28, 136.2, 40, (s) => elm.at(s, 1.6)),
+      steps(28, 136.2, 40, (s) => elm.at(s, yardWall.out - 0.1))
+    )
+    // Stands behind Orchard Court, mostly gravel.
+    strip(
+      steps(162, 207, 12, (s) => elm.at(s, 1.6)),
+      steps(45.4, 0, 12, (u) => northFrame(u, 0)),
+      gravel
+    )
     yield
     // Footpath: its long buff wall, the gate of 16a and what leans over it.
     for (const line of pathWall.lines) gardenWall(k, line, pathWall.high, pale, cap, pathWall.deep)
@@ -220,13 +280,25 @@ const place: Place = {
     ]) {
       const [x, z] = path.at(s, 1.75)
       rigid(k, k.ground(x, z), () =>
-        leafyShrub(k, [x, 1.25, z], wide, high, { core: 'foliage:#4c6a33', tints: leaf.laurel }, { size: 0.36, seed: s })
+        leafyShrub(
+          k,
+          [x, 1.25, z],
+          wide,
+          high,
+          { core: 'foliage:#4c6a33', tints: leaf.laurel },
+          { size: 0.36, seed: s }
+        )
       )
     }
     yield
     // Beds of hollyhocks and trailing leaves at the foot of Orchard Court.
     for (const [i, [l, r, out]] of courtBeds.entries()) {
-      pave(k, [courtFront(l, 0.02), courtFront(r, 0.02), courtFront(r, out), courtFront(l, out)], 0.022, 'grass:#6d5d49')
+      pave(
+        k,
+        [courtFront(l, 0.02), courtFront(r, 0.02), courtFront(r, out), courtFront(l, out)],
+        0.022,
+        'grass:#6d5d49'
+      )
       const n = Math.round((r - l) / 0.6)
       for (let j = 0; j < n; j++) {
         const [x, z] = courtFront(l + ((j + 0.5) * (r - l)) / n, out * 0.5),
@@ -270,9 +342,13 @@ const place: Place = {
       at = addition.frame
     rigid(k, k.ground(...at(l, out)), () => {
       const tint = 'stock:#a8a497'
-      brick(k, at(l, out), at(r, out), -0.3, high, tint, [opening(1.9, 0.7, 1.25, 2, 0.1)], (o) => plainLight(k, o))
+      brick(k, at(l, out), at(r, out), -0.3, high, tint, [opening(1.9, 0.7, 1.25, 2, 0.1)], (o) =>
+        plainLight(k, o)
+      )
       brick(k, at(r, out), at(r, back), -0.3, high, tint)
-      brick(k, at(r, back), at(l, back), -0.3, high, tint, [opening(1.3, 0.85, 0.08, 2.05, 0.1)], (o) => plainLight(k, o))
+      brick(k, at(r, back), at(l, back), -0.3, high, tint, [opening(1.3, 0.85, 0.08, 2.05, 0.1)], (o) =>
+        plainLight(k, o)
+      )
       brick(k, at(l, 0), at(l, out), -0.3, high, tint)
       const p = [at(l, out + 0.06), at(r + 0.06, out + 0.06), at(r + 0.06, back - 0.06), at(l, back - 0.06)]
       slope(k, 'matte:#6b6d70', ...p.map(([x, z]): [number, number, number] => [x, high + 0.03, z]))
@@ -304,7 +380,15 @@ const place: Place = {
       rigid(k, k.ground(x, z), () => {
         for (let i = 0; i < 14; i++) {
           const a = i * 2.4
-          k.ball(x + 0.3 * w * Math.cos(a), h * (0.35 + 0.045 * i), z + 0.3 * w * Math.sin(a), 0.06, 0.055, 0.06, '#b32a35')
+          k.ball(
+            x + 0.3 * w * Math.cos(a),
+            h * (0.35 + 0.045 * i),
+            z + 0.3 * w * Math.sin(a),
+            0.06,
+            0.055,
+            0.06,
+            '#b32a35'
+          )
         }
       })
     }

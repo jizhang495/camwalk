@@ -9,7 +9,17 @@ import { railings } from '../parkerParts'
 import type { Place } from '../placePainters'
 import { gardenWall as brickWall, pave } from '../placeParts'
 import { yawOf } from '../../streetPlan'
-import { bikes, bins, bollard, clarendonNorth, cornerBed, gardenWall, lamps, plate, post } from './plans/orchardStreet'
+import {
+  bikes,
+  bins,
+  bollard,
+  clarendonNorth,
+  cornerBed,
+  gardenWall,
+  lamps,
+  plate,
+  post,
+} from './plans/orchardStreet'
 
 // The photographs stand in plans/orchardStreet.ts. Which plants grow where is an estimate,
 // apart from the four clipped laurels and the railings at the Clarendon Street end.
@@ -32,10 +42,9 @@ function bed(k: Kit, i: number) {
     const w = Math.hypot(b[0] - a[0], b[1] - a[1]),
       parts = Math.max(1, Math.round(w / 2.4))
     for (let j = 0; j < parts; j++) {
-      const [p, q] = [j / parts, (j + 1) / parts].map((t): Vec2 => [
-        a[0] + (b[0] - a[0]) * t,
-        a[1] + (b[1] - a[1]) * t,
-      ])
+      const [p, q] = [j / parts, (j + 1) / parts].map(
+        (t): Vec2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+      )
       terrain(k, () =>
         k.at((p[0] + q[0]) / 2, 0, (p[1] + q[1]) / 2, yawOf(p, q), () => {
           const d = w / parts
@@ -45,7 +54,15 @@ function bed(k: Kit, i: number) {
           k.box(0, 0.24, 0, d, 0.022, 0.03, blue)
           const n = Math.round(d / 0.16)
           for (let m = 0; m <= n; m++)
-            k.box((m / n - 0.5) * d, high / 2 + 0.06, 0, m % n ? 0.016 : 0.032, high - 0.06, m % n ? 0.016 : 0.032, blue)
+            k.box(
+              (m / n - 0.5) * d,
+              high / 2 + 0.06,
+              0,
+              m % n ? 0.016 : 0.032,
+              high - 0.06,
+              m % n ? 0.016 : 0.032,
+              blue
+            )
         })
       )
     }
@@ -58,7 +75,15 @@ function bed(k: Kit, i: number) {
     const n = Math.max(1, Math.round(long / 1.9))
     for (let j = 0; j < n; j++) {
       const [x, z] = at(l + ((j + 0.5) * long) / n, out * 0.52)
-      bush(k, x, z, i > 23 ? 2.15 : 1.75, Math.min(1.35, long / n), ['#4e6f3a', '#5d8045', '#43602f', '#6f9152'], 1.25)
+      bush(
+        k,
+        x,
+        z,
+        i > 23 ? 2.15 : 1.75,
+        Math.min(1.35, long / n),
+        ['#4e6f3a', '#5d8045', '#43602f', '#6f9152'],
+        1.25
+      )
     }
     return
   }

@@ -99,7 +99,10 @@ test('Orchard Street and Elm Street are closed from the street, the yards and ab
       const out = new Vector3(a[1] - b[1], 0, b[0] - a[0]).divideScalar(w)
       for (let s = 0.04; s < 1; s += 1.1 / w)
         for (const y of [0.4, 1.3, 2.1]) {
-          const from = new Vector3(a[0] + s * (b[0] - a[0]), y, a[1] + s * (b[1] - a[1])).addScaledVector(out, 1.8)
+          const from = new Vector3(a[0] + s * (b[0] - a[0]), y, a[1] + s * (b[1] - a[1])).addScaledVector(
+            out,
+            1.8
+          )
           const hit = faces(from, out.clone().negate())
           assert.ok(
             hit?.up && hit.at.distanceTo(from) < 3.4,

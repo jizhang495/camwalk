@@ -1,6 +1,7 @@
 import { solids } from '../../laidStreet'
 import {
   addition,
+  bins,
   bollards,
   box,
   cars,
@@ -49,6 +50,7 @@ export default {
   ],
   solids: [
     ...solids.cars(cars),
+    ...solids.bins(bins),
     ...solids.posts('pier', piers, 0.4, paling.pier),
     ...solids.posts('bollard', bollards, 0.16, 1),
     ...solids.posts('lamp', pathLamps, 0.16, 6),

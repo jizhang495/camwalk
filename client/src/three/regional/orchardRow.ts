@@ -74,7 +74,10 @@ const list: Record<Side, Own[]> = {
     {
       house: {
         wall: gault,
-        upper: [{ at: 1.15, cap: white }, { at: 3.2, cap: white }],
+        upper: [
+          { at: 1.15, cap: white },
+          { at: 3.2, cap: white },
+        ],
         lower: [{ at: 3.05, cap: white }],
         doors: [{ at: 1.05, tint: 'enamel:#1f2126', square: true, light: 0.3, cap: white }],
       },
@@ -93,7 +96,10 @@ const list: Record<Side, Own[]> = {
     {
       house: {
         wall: gault,
-        upper: [{ at: 1.15, cap: white }, { at: 3.2, cap: white }],
+        upper: [
+          { at: 1.15, cap: white },
+          { at: 3.2, cap: white },
+        ],
         lower: [{ at: 1.25, cap: white }],
         doors: [{ at: 3.3, tint: 'enamel:#33424d', square: true, light: 0.3, cap: white }],
       },
@@ -114,7 +120,10 @@ const list: Record<Side, Own[]> = {
       house: {
         wall: 'paintedStock:#e8e6dd',
         arch: 'none',
-        upper: [{ at: 1.1, w: 0.85 }, { at: 3.1, w: 0.85 }],
+        upper: [
+          { at: 1.1, w: 0.85 },
+          { at: 3.1, w: 0.85 },
+        ],
         lower: [{ at: 1.25, shut: 'enamel:#66786f' }],
         doors: [{ at: 3.25, tint: 'enamel:#4d6158', square: true, light: 0.02 }],
         scraper: false,
@@ -132,7 +141,10 @@ const list: Record<Side, Own[]> = {
     {
       house: {
         wall: gault,
-        upper: [{ at: 1, cap: white }, { at: 2.85, cap: white }],
+        upper: [
+          { at: 1, cap: white },
+          { at: 2.85, cap: white },
+        ],
         lower: [],
         doors: [
           { ...fan(0.6, 'enamel:#2c4a63'), w: 0.8 },
@@ -152,7 +164,10 @@ const list: Record<Side, Own[]> = {
     {
       house: {
         wall: gault,
-        upper: [{ at: 1.05, cap: white }, { at: 2.95, cap: white }],
+        upper: [
+          { at: 1.05, cap: white },
+          { at: 2.95, cap: white },
+        ],
         lower: [{ at: 1.15, cap: white }],
         doors: [fan(3.1, 'enamel:#dcdad1')],
       },
@@ -384,8 +399,7 @@ function canted(
       const y = foot + top
       if (dentils) {
         const n = Math.round(w / 0.11)
-        for (let i = 0; i < n; i++)
-          k.box(((i + 0.5) / n - 0.5) * w, y - 0.16, 0.05, 0.055, 0.08, 0.07, coat)
+        for (let i = 0; i < n; i++) k.box(((i + 0.5) / n - 0.5) * w, y - 0.16, 0.05, 0.055, 0.08, 0.07, coat)
       }
       if (frieze) {
         // Pierced parapet of rings, as over the bay of No. 23.
@@ -412,7 +426,8 @@ function canted(
 
 /** Dark band painted round a window of No. 24. */
 function surround(k: Kit, x: number, sill: number, head: number, w: number, tint: string) {
-  for (const s of both) k.box(x + s * (w / 2 + 0.09), (sill + head) / 2 + 0.06, 0.008, 0.17, head - sill + 0.12, 0.022, tint)
+  for (const s of both)
+    k.box(x + s * (w / 2 + 0.09), (sill + head) / 2 + 0.06, 0.008, 0.17, head - sill + 0.12, 0.022, tint)
   k.box(x, head + 0.11, 0.008, w + 0.35, 0.2, 0.026, tint)
 }
 
@@ -423,11 +438,29 @@ function hood(k: Kit, x: number, y: number) {
     rise = 0.34,
     wood = 'matte:#4a3c31'
   for (const s of both) {
-    slope(k, 'slate:#6f6660', [x + s * (a + 0.06), y - 0.03, out], [x + s * (a + 0.06), y - 0.03, 0], [x, y + rise, 0], [x, y + rise, out])
+    slope(
+      k,
+      'slate:#6f6660',
+      [x + s * (a + 0.06), y - 0.03, out],
+      [x + s * (a + 0.06), y - 0.03, 0],
+      [x, y + rise, 0],
+      [x, y + rise, out]
+    )
     k.box(x + s * a, y - 0.05, out / 2, 0.07, 0.08, out, wood)
     k.rod(x + s * a, y - 0.62, 0.03, x + s * a, y - 0.08, out - 0.12, 0.034, wood, 5)
     k.box(x + s * a, y - 0.36, 0.03, 0.07, 0.66, 0.06, wood)
-    k.box(x + (s * a) / 2, y + rise / 2 - 0.02, out, Math.hypot(a, rise) + 0.1, 0.09, 0.04, wood, 0, 0, -s * Math.atan2(rise, a))
+    k.box(
+      x + (s * a) / 2,
+      y + rise / 2 - 0.02,
+      out,
+      Math.hypot(a, rise) + 0.1,
+      0.09,
+      0.04,
+      wood,
+      0,
+      0,
+      -s * Math.atan2(rise, a)
+    )
   }
   k.box(x, y - 0.03, out - 0.02, 2 * a, 0.07, 0.06, wood)
   // The underside, seen from the pavement.
@@ -445,7 +478,12 @@ function hood(k: Kit, x: number, y: number) {
 }
 
 /** Box dormer that stands in the slope: painted casements, slated or lead cheeks. */
-function dormer(k: Kit, l: number, y: number, { at, w, low, high, back, tint, flat }: NonNullable<Own['dormer']>[number]) {
+function dormer(
+  k: Kit,
+  l: number,
+  y: number,
+  { at, w, low, high, back, tint, flat }: NonNullable<Own['dormer']>[number]
+) {
   const x = l + at,
     deep = 1.9,
     z = -back,
@@ -483,7 +521,15 @@ function forecourts(k: Kit, side: Side, grade: Grade) {
       for (let i = 0; i < n; i++) {
         const x = l + 0.35 + ((i + 0.5) * (r - l - 0.7)) / n,
           h = 0.24 + 0.09 * (i % 3)
-        k.ball(x, y + high + h * 0.35, out * 0.45, 0.24, h, 0.26, ['foliage:#64823f', 'foliage:#7e955a', 'foliage:#4f6d38'][i % 3])
+        k.ball(
+          x,
+          y + high + h * 0.35,
+          out * 0.45,
+          0.24,
+          h,
+          0.26,
+          ['foliage:#64823f', 'foliage:#7e955a', 'foliage:#4f6d38'][i % 3]
+        )
       }
       continue
     }
@@ -527,7 +573,8 @@ export function orchardRow(k: Kit, site: Feature) {
       const lines = party[side],
         far = side === 4
       // The rear wall in this frame. It steps a little at the bend.
-      const depth = (u: number) => (far ? (u < 36 ? 7.43 - 0.0168 * (u - 6.9) : 6.94 + 0.069 * (u - 36)) : 7.46 - 0.041 * u)
+      const depth = (u: number) =>
+        far ? (u < 36 ? 7.43 - 0.0168 * (u - 6.9) : 6.94 + 0.069 * (u - 36)) : 7.46 - 0.041 * u
       const own = list[side]
       own.forEach((o, i) => {
         const j = far ? i + 1 : i,
@@ -551,23 +598,21 @@ export function orchardRow(k: Kit, site: Feature) {
           dl: depth(start ? 0 : l),
           dr: bend ? 7.27 : depth(r),
         }
-                front(
-          k,
-          l,
-          0,
-          { ...o.house, w: r - l },
-          raised,
-          base,
-          () => lift + raised.step
-        )
+        front(k, l, 0, { ...o.house, w: r - l }, raised, base, () => lift + raised.step)
         const section = o.roof.map(([d, y, finish], n): [number, number, string?] => [
           n === o.roof.length - 1 ? plan.dr : d,
           y + lift,
           finish ?? slate,
         ])
-        roof(k, plan, section, o.house.wall.startsWith('painted') ? [gault, gault] : far && i < 2 ? [mixed, mixed] : o.house.wall, {
-          from: base,
-        })
+        roof(
+          k,
+          plan,
+          section,
+          o.house.wall.startsWith('painted') ? [gault, gault] : far && i < 2 ? [mixed, mixed] : o.house.wall,
+          {
+            from: base,
+          }
+        )
         const peak = section[section.length - 2]
         ridgeTiles(k, l, r, peak[0], peak[1])
         gutter(k, l, r, 0, raised.top)
@@ -597,7 +642,8 @@ export function orchardRow(k: Kit, site: Feature) {
             o.pots,
             i % 4 === 1 ? mixed : gault
           )
-        if (i % 2 === 0) downpipe(k, r - 0.1, 0, lift + 0.03, raised.top - 0.1, far && i === 4 ? 'metal:#2d3a52' : pipe)
+        if (i % 2 === 0)
+          downpipe(k, r - 0.1, 0, lift + 0.03, raised.top - 0.1, far && i === 4 ? 'metal:#2d3a52' : pipe)
       })
       const near = (u: number) => grade(u, 0.6)
       if (far) {
@@ -616,7 +662,12 @@ export function orchardRow(k: Kit, site: Feature) {
           { top: 6.35, apron: 'stock:#d9ccab', plinth: 'paintedStock:#e6e3da', frieze: true }
         )
         const y = near(36.4)
-        canted(k, bays.n24, base, y, [[0.88, 2.55]], { top: 3.12, coat: cream, plinth: 'stock:#c3b99a', dentils: true })
+        canted(k, bays.n24, base, y, [[0.88, 2.55]], {
+          top: 3.12,
+          coat: cream,
+          plinth: 'stock:#c3b99a',
+          dentils: true,
+        })
         for (const x of [1.2, 3.35]) surround(k, 33.2 + x, y + 3.75, y + 5.4, 0.95, 'enamel:#26313c')
         // Teal hood over the door of 24.
         k.box(34.25, y + 2.72, 0.2, 1.3, 0.1, 0.42, 'enamel:#33525a')
@@ -641,7 +692,13 @@ export function orchardRow(k: Kit, site: Feature) {
         // Creeper between the windows of 28 and 29.
         const c = near(12)
         const grown = (seed: number, line: Vec2[]) =>
-          wallIvy(k, seed, line.map(([x, y]): Vec2 => [x, c + y]), '#5f8443', { each: 3, size: 0.36 })
+          wallIvy(
+            k,
+            seed,
+            line.map(([x, y]): Vec2 => [x, c + y]),
+            '#5f8443',
+            { each: 3, size: 0.36 }
+          )
         grown(3, [
           [9.05, 2.75],
           [11.4, 2.55],

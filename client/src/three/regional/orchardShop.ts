@@ -35,7 +35,15 @@ const shopSash = (k: Kit) => (o: Opening) =>
 
 type Pane = { l: number; r: number; board?: boolean; bar?: boolean }
 /** Shop windows with their blinds down, over glazed bricks and between green posts. */
-function windows(k: Kit, l: number, r: number, base: number, y: number, panes: Pane[], grille?: [number, number]) {
+function windows(
+  k: Kit,
+  l: number,
+  r: number,
+  base: number,
+  y: number,
+  panes: Pane[],
+  grille?: [number, number]
+) {
   brick(k, [l, 0], [r, 0], base, y + low, tileBlack)
   // The wall behind the window stage up to the fascia.
   k.box((l + r) / 2, y + (low + head) / 2 + 0.12, -0.13, r - l, head - low + 0.24, 0.02, dark)
@@ -61,23 +69,28 @@ function windows(k: Kit, l: number, r: number, base: number, y: number, panes: P
     const [a, b] = grille,
       n = Math.round((b - a) / 0.11)
     panel(k, (a + b) / 2, y + 0.42, 0.012, b - a, 0.76, '#171413')
-    for (let i = 0; i <= n; i++) k.box(a + (i * (b - a)) / n, y + 0.42, 0.024, 0.02, 0.76, 0.02, 'metal:#2a2725')
+    for (let i = 0; i <= n; i++)
+      k.box(a + (i * (b - a)) / n, y + 0.42, 0.024, 0.02, 0.76, 0.02, 'metal:#2a2725')
   }
 }
 
 /** Leaning fascia between two points, with a moulding below and a green gutter board on top. */
-function fascia(k: Kit, a: Vec2, b: Vec2, y: number, reach: [number, number], ends: [number, number], high = [2.66, 3.18, 3.46]) {
+function fascia(
+  k: Kit,
+  a: Vec2,
+  b: Vec2,
+  y: number,
+  reach: [number, number],
+  ends: [number, number],
+  high = [2.66, 3.18, 3.46]
+) {
   // Offsets move the ends along the wall, so that neighbouring boards share their corners.
   const [low, mid, peak] = high
   wall(k, a, b, (w) => {
     const [l, r] = [-w / 2, w / 2],
       [near, far] = reach,
       [s, e] = ends
-    const at = (side: 0 | 1, out: number, h: number): Point => [
-      side ? r + e * out : l - s * out,
-      y + h,
-      out
-    ]
+    const at = (side: 0 | 1, out: number, h: number): Point => [side ? r + e * out : l - s * out, y + h, out]
     const strip = (o: number, h: number, p: number, v: number, tint: string) => {
       k.tri(at(0, o, h), at(1, o, h), at(1, p, v), tint)
       k.tri(at(0, o, h), at(1, p, v), at(0, p, v), tint)
@@ -153,7 +166,20 @@ export function orchardShop(k: Kit, base: number, y: number) {
   brick(k, [5.2, 0], [7.12, 0], y + 2.44, y + 2.62, coat)
   k.box(5.84, y + 0.06, -0.02, 0.9, 0.22, 0.34, 'stone:#a9a08d')
   k.box(6.2, y + 1.3, -0.2, 1.6, 2.6, 0.03, dark)
-  panelledDoor(k, 5.82, y + 0.18, 0.74, 1.78, -0.13, 'enamel:#25211f', [[0.08, 0.44], [0.54, 0.92]], '#0f0d0c')
+  panelledDoor(
+    k,
+    5.82,
+    y + 0.18,
+    0.74,
+    1.78,
+    -0.13,
+    'enamel:#25211f',
+    [
+      [0.08, 0.44],
+      [0.54, 0.92],
+    ],
+    '#0f0d0c'
+  )
   panel(k, 5.82, y + 2.18, -0.12, 0.68, 0.3, 'glass:#39434b')
   for (const v of [2, 2.36]) k.box(5.82, y + v, -0.1, 0.78, 0.05, 0.07, white)
   brick(k, [6.22, 0], [6.98, 0], base, y + 0.92, tileBlack)
@@ -242,14 +268,33 @@ export function orchardShop(k: Kit, base: number, y: number) {
   slope(k, slate, a, b, end, hip)
   slope(k, slate, d, e, hip, end)
   slope(k, slate, e, a, hip)
-  for (const q of [a, e]) k.rod(q[0], q[1] + 0.02, q[2], hip[0], hip[1] + 0.02, hip[2], 0.08, 'slate:#5f6063', 6)
+  for (const q of [a, e])
+    k.rod(q[0], q[1] + 0.02, q[2], hip[0], hip[1] + 0.02, hip[2], 0.08, 'slate:#5f6063', 6)
   k.rod(hip[0], ridgeY + 0.02, hip[2], end[0], ridgeY + 0.02, end[2], 0.08, 'slate:#5f6063', 6)
   gutter(k, 0, wide, 0, y + top)
   // Yard side, then the upper part of the wall that faces the yard beyond 18.
-  brick(k, [wide, -7.42], [-1.25, -7.32], base, far + 0.02, gault, [opening(2.6, 0.9, y + 3.4, y + 4.7, 0.1), opening(5.6, 0.9, y + 3.4, y + 4.7, 0.1)], (o) =>
-    houseSash(k, o, { columns: 2, rows: 1, trim: white, sill: white })
+  brick(
+    k,
+    [wide, -7.42],
+    [-1.25, -7.32],
+    base,
+    far + 0.02,
+    gault,
+    [opening(2.6, 0.9, y + 3.4, y + 4.7, 0.1), opening(5.6, 0.9, y + 3.4, y + 4.7, 0.1)],
+    (o) => houseSash(k, o, { columns: 2, rows: 1, trim: white, sill: white })
   )
-  gable(k, [wide, 0], [wide, -7.42], base, [[0, near - 0.03], [3.7, ridgeY - 0.03], [7.42, far - 0.03]], gault)
+  gable(
+    k,
+    [wide, 0],
+    [wide, -7.42],
+    base,
+    [
+      [0, near - 0.03],
+      [3.7, ridgeY - 0.03],
+      [7.42, far - 0.03],
+    ],
+    gault
+  )
   chimney(k, 3.7, 4.1, [0.62, 1.3], y + 6, y + 9.35, [red, red, red], gault)
   chimney(k, wide - 0.35, 3.2, [0.6, 1], y + 6.6, y + 9.95, [red, red], mixed, 0.6)
 }
