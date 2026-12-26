@@ -160,11 +160,6 @@ const model: BuildingDetail = {
           y: -0.02,
         },
       ],
-      shrubs: [
-        { at: [8.6, -0.35], wide: 1.7, high: 0.6, tint: '#6d8a3f' },
-        { at: [6.4, -0.3], wide: 1.3, high: 0.35, tint: '#7f9a48' },
-        { at: [-1, -0.9], wide: 2, high: 1.9, tint: '#6a8a3c' },
-      ],
     })
     return true
   },

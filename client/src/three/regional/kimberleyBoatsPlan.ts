@@ -195,7 +195,15 @@ export const banhamsBushes: Record<'banhamsMiddle' | 'banhamsEnd', Bush[]> = {
   ],
 }
 
+/** Railing beside the boathouse of the Rowing Association, with its posts along v. */
+export const slipRail = { u: -4.96, stops: [4.6, 7.4, 10.4], high: 0.95 }
 export const kimberleyBoatSolids: Solid[] = [
+  ...solidLine(
+    'association-rail',
+    slipRail.stops.map((v) => standFrame('association')(slipRail.u, v)),
+    0.06,
+    slipRail.high
+  ),
   ...banhamsHedges.flatMap(({ l, r, high }, i) =>
     solidLine(
       'banhams-hedge-' + i,

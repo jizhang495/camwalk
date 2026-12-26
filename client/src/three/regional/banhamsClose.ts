@@ -86,7 +86,8 @@ export function parapet(k: Kit, a: Vec2, b: Vec2, top: number, down = 0.6) {
 export function coping(k: Kit, u: number, line: Vec2[], thick = 0.27) {
   for (let i = 1; i < line.length; i++) {
     const [[a, y], [b, z]] = [line[i - 1], line[i]]
-    edgeBoard(k, P(u, y - 0.03, a), P(u, z - 0.03, b), 0.5, thick - 0.03, dim(cap, 0.92))
+    // It ends just behind the brick of the gable and of the front.
+    edgeBoard(k, P(u, y - 0.03, i > 1 ? a : a + 0.02), P(u, z - 0.03, b), 0.5, thick - 0.06, dim(cap, 0.92))
     edgeBoard(k, P(u, y + 0.03, a), P(u, z + 0.03, b), 0.07, thick + 0.03, cap)
   }
 }

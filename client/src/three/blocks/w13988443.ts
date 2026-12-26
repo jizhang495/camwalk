@@ -399,7 +399,7 @@ function wing(k: Kit, foot: number, grade: (u: number, v: number) => number) {
   on(k, [m, stop], [r, stop], (w) => {
     k.tri([0, terrace, 0], [w, terrace, 0], [w, lip, 0], cream.tint)
     k.tri([0, terrace, 0], [w, lip, 0], [0, high - 0.01, 0], cream.tint)
-    stud(k, [0, high - 0.05], [w, lip - 0.05], 0.1, white, 0.03, 0.06)
+    stud(k, [0, high - 0.05], [w, lip - 0.05], 0.1, white, 0.04, 0.06)
   })
   wall(
     k,

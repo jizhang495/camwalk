@@ -57,7 +57,7 @@ function river(k: Kit, foot: number) {
   brickWall(k, [room[0], fb], [room[0], out], top, foot)
   brickWall(k, [room[0], out], [room[1], out], top, foot, [{ x: 1.3, w: 1.55, low: 1.7, top: 2.85 }])
   brickWall(k, [room[1], out], [room[1], fb], top, foot)
-  slab(k, room, [out, fb], top - 0.03, 0.1, '#5a5650')
+  slab(k, [room[0] + 0.02, room[1] - 0.02], [out + 0.02, fb], top - 0.03, 0.1, '#5a5650')
   k.box((room[0] + room[1]) / 2, top, -out - 0.12, room[1] - room[0] + 0.02, 0.1, 0.27, '#46382f')
   for (const u of [room[0] + 0.12, room[1] - 0.12])
     k.box(u, top, -(out + fb) / 2, 0.27, 0.1, fb - out, '#46382f')

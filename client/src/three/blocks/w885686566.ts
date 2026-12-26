@@ -154,29 +154,6 @@ function trellis(k: Kit) {
   })
 }
 
-const planted = (): { at: Vec2; wide: number; high: number; tint: string }[] => {
-  const greens = ['#6f7f3f', '#4f6b3a', '#9da33c', '#6b7d52', '#7e6a45', '#58743c', '#3f5536', '#48603c']
-  const list: { at: Vec2; wide: number; high: number; tint: string }[] = [
-    { at: [3.4, -1.5], wide: 1.5, high: 1.5, tint: '#5f8a35' },
-    { at: [5.4, -1.7], wide: 1.6, high: 1.15, tint: '#a8a02f' },
-    { at: [7.4, 0.2], wide: 1.4, high: 1.2, tint: '#74903d' },
-    { at: [9.4, -0.6], wide: 1.5, high: 1.05, tint: '#b3a531' },
-  ]
-  blocks.slice(1).forEach(({ u, v }, i) => {
-    // The beds are full in the photograph, with dark evergreens between lighter shrubs.
-    for (let j = 0; j < 9; j++) {
-      const t = i * 9 + j
-      list.push({
-        at: [u + 1.1 + j * 0.98, v - 0.72 - (j % 2) * 0.62],
-        wide: 1.05 + ((t * 0.37) % 0.6),
-        high: j === 8 && i === 0 ? 2.3 : 0.7 + ((t * 0.53) % 0.85),
-        tint: greens[(t * 5) % 8],
-      })
-    }
-  })
-  return list
-}
-
 const model: BuildingDetail = {
   id: 'w885686566',
   name: 'Midwinter Place',
@@ -240,7 +217,6 @@ const model: BuildingDetail = {
           finish: 'asphalt:#b4b1ac',
         },
       ],
-      shrubs: planted(),
     })
     return true
   },

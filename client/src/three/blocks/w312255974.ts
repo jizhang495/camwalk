@@ -201,11 +201,6 @@ const model: BuildingDetail = {
           finish: 'aggregate:#b9ad95',
         },
       ],
-      shrubs: [
-        { at: [-4.2, 0], wide: 1.3, high: 0.9, tint: '#6f8a48' },
-        { at: [-2.6, -0.1], wide: 1.1, high: 0.7, tint: '#8c9a4c' },
-        { at: [2.6, -0.1], wide: 1.4, high: 1, tint: '#56733a' },
-      ],
     })
     return true
   },

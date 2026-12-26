@@ -130,7 +130,6 @@ export type Grounds = {
   core?: string[]
   /** Paving and beds in plan points. */
   paving?: { ring: Vec2[]; finish: string; y?: number }[]
-  shrubs?: { at: Vec2; wide: number; high: number; tint?: string; seed?: number }[]
 }
 /** Garden walls, fences, gates, hedges, paving and shrubs of a plot. */
 export function grounds(k: Kit, site: Site, look: Grounds = {}) {
@@ -180,9 +179,8 @@ export function grounds(k: Kit, site: Site, look: Grounds = {}) {
       wide,
       high,
       tint = '#5d7440',
-      seed = u * 3 + v,
-    } of look.shrubs ?? [])
-      rigid(k, k.ground(u, -v), () => leafyShrub(k, [u, 0, -v], wide, high, foliage(tint), { seed }))
+    } of plots[site].shrubs ?? [])
+      rigid(k, k.ground(u, -v), () => leafyShrub(k, [u, 0, -v], wide, high, foliage(tint), { seed: u * 3 + v }))
   })
 }
 /** A length of garden wall about the origin, with its coping. */

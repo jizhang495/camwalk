@@ -514,13 +514,6 @@ const model: BuildingDetail = {
           finish: 'setts:#a99780',
         },
       ],
-      shrubs: [
-        { at: [-10.9, 7.9], wide: 2, high: 3.1, tint: '#4f6b35' },
-        { at: [-7, 11.7], wide: 0.9, high: 1.1, tint: '#5f7d45' },
-        { at: [-7.2, 7.9], wide: 0.9, high: 0.8, tint: '#6d8654' },
-        { at: [-11.2, 10.9], wide: 1.2, high: 1.6, tint: '#4c6b3a' },
-        { at: [-7.5, 12.3], wide: 0.7, high: 0.9, tint: '#7d9455' },
-      ],
     })
     return true
   },

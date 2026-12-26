@@ -347,11 +347,6 @@ const model: BuildingDetail = {
           finish: 'flags:#aaa598',
         },
       ],
-      shrubs: [
-        { at: [8.95, -1.9], wide: 1.1, high: 1.1, tint: '#6d5b4a' },
-        { at: [10.1, -2], wide: 1.5, high: 1.35, tint: '#9fb23f' },
-        { at: [11.4, -1.9], wide: 1.2, high: 0.95, tint: '#7f8f45' },
-      ],
     })
     return true
   },

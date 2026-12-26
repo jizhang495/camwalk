@@ -5,6 +5,7 @@ import { boatDoor, footing, railing } from '../regional/boathouseParts'
 import { coat, slope, wall, type Light, type Look } from '../regional/defrevilleParts'
 import { dim, sheet } from '../regional/homeFinish'
 import { apron, blockwork, oars, seam, stand, type Grade } from '../regional/kimberleyBoats'
+import { slipRail } from '../regional/kimberleyBoatsPlan'
 import { downpipe } from '../regional/tenisonMasonry'
 import type { BuildingDetail } from './types'
 
@@ -158,18 +159,16 @@ function sides(k: Kit, foot: number, grade: Grade) {
       downpipe(k, w - 9.4, head - 0.1, foot + 0.3, '#7b7f80')
     },
   })
-  const rail = (v: number): [number, number, number] => [-4.96, grade(-5, v), v]
-  for (const [a, b] of [
-    [4.6, 7.4],
-    [7.4, 10.4],
-  ])
-    railing(k, rail(a), rail(b), {
-      high: 0.95,
+  const { u, stops, high } = slipRail
+  const rail = (v: number): [number, number, number] => [u, grade(-5, v), v]
+  for (const [i, b] of stops.slice(1).entries())
+    railing(k, rail(stops[i]), rail(b), {
+      high,
       bay: 1.5,
       bars: [0.5],
       tint: '#8d9294',
       thick: 0.05,
-      ends: [a < 5, true],
+      ends: [!i, true],
     })
   for (const [a, b, lights] of [
     [2, 3, []],

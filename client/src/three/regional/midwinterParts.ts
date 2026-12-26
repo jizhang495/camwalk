@@ -57,8 +57,8 @@ function blind(k: Kit, { x, w, low, top }: Pane, i: number) {
 function cornerPane(k: Kit, { u, v }: Flats, low: number, top: number) {
   k.box(u + 0.13, (low + top) / 2, -v - 0.13, 0.32, top - low, 0.32, blue)
   // Concrete sill round both sides.
-  k.box(u + 0.87, low - 0.07, -v + 0.03, 1.94, 0.11, 0.18, concrete)
-  k.box(u - 0.03, low - 0.07, -v - 0.62, 0.18, 0.11, 1.42, concrete)
+  k.box(u + 0.87, low - 0.07, -v + 0.03, 1.94, 0.11, 0.2, concrete)
+  k.box(u - 0.03, low - 0.07, -v - 0.62, 0.2, 0.11, 1.42, concrete)
 }
 export function flats(k: Kit, b: Flats) {
   const { u, v, back, long, span, annexe } = b
@@ -79,7 +79,7 @@ export function flats(k: Kit, b: Flats) {
     more: () => {
       front.forEach((p, i) => blind(k, p, Math.round(u) + i))
       for (const p of front.slice(annexe ? 0 : 1))
-        k.box(p.x, p.low - 0.07, 0.03, p.w + 0.22, 0.11, 0.2, concrete)
+        k.box(p.x, p.low - 0.07, 0.03, p.w + 0.25, 0.11, 0.2, concrete)
       k.box(small, 6.75, 0.03, 0.9, 0.09, 0.2, concrete)
     },
   })

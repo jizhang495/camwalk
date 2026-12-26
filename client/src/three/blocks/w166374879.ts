@@ -250,7 +250,7 @@ const block: BuildingDetail = {
       eaves(k, [l, v(l)], [l, -side], y(W, [l, 0]), lip, board, gutter)
       // Felt roof of the south range behind a white board.
       facing(bed, [join, 0], [south, 0], (w) => {
-        k.box(w / 2, low + 0.02, -deep / 2, w + 0.2, 0.05, deep + 0.24, '#5d5c59')
+        k.box(w / 2, low + 0.02, -deep / 2, w + 0.18, 0.05, deep + 0.2, '#5d5c59')
         k.box(w / 2 + 0.05, low - 0.07, 0.1, w + 0.12, 0.2, 0.04, board)
         k.box(w / 2 + 0.05, low - 0.07, -deep - 0.1, w + 0.12, 0.2, 0.04, board)
         k.box(w + 0.1, low - 0.07, -deep / 2, 0.04, 0.2, deep + 0.24, board)

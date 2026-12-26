@@ -125,7 +125,7 @@ function river(k: Kit, foot: number) {
   brickWall(k, [a, fc], [a, out], 3.85, foot)
   brickWall(k, [a, out], [b, out], 3.85, foot, [{ x: 12.1 - a, w: 2.05, low: 1.75, top: 2.87 }])
   brickWall(k, [b, out], [b, fc], 3.85, foot)
-  slab(k, [a, b], [out, fc], 3.82, 0.1, '#5a5650')
+  slab(k, [a + 0.02, b - 0.02], [out + 0.02, fc], 3.82, 0.1, '#5a5650')
   k.box((a + b) / 2, 3.85, -out - 0.12, b - a + 0.02, 0.1, 0.27, '#46382f')
   for (const u of [a + 0.12, b - 0.12]) k.box(u, 3.85, -(out + fc) / 2, 0.27, 0.1, 1.2, '#46382f')
   parapet(k, [west, fa], [step, fa], ta)

@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
 import { feet, slantedGardens, until, type Slanted } from '../../slantedGardens'
+import { bushesOf } from '../../terraceYards'
 import { guards, merge, offset, parked, type Yard } from '../../yardPlan'
 
 // The east end of Aylestone Road: the ground before The Studio and the garages, as in
@@ -127,5 +128,5 @@ export default {
     [1002.2, -1023.6, 16.1, 10.5],
   ],
   walls,
-  solids,
+  solids: [...solids, ...bushesOf(rest.shrubs ?? [])],
 } satisfies PlacePlan

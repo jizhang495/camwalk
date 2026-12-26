@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import type { OpenFloor } from './homePlan'
-import { solidLine, solidPost, solidQuad, type Solid } from './solidSpans'
+import { solidLine, solidPost, solidQuad, solidShrub, type Solid } from './solidSpans'
 
 // Plots of the corner shop, the newer houses and the workshops on Kimberley
 // Road and Aylestone Road, and of Midwinter Place on Hamilton Road. In every
@@ -58,7 +58,10 @@ type Plot = {
   wings?: { ring: Quad; high: number }[]
   /** Posts and bollards: place, size and height. */
   posts?: [Vec2, number, number][]
+  shrubs?: Shrub[]
 }
+/** A free-standing shrub with its width and height. */
+type Shrub = { at: Vec2; wide: number; high: number; tint?: string }
 const line =
   (kind: Boundary['kind'], deep: number) =>
   (high: number, ...points: Vec2[]): Boundary => ({ kind, line: points, high, deep })
@@ -177,6 +180,30 @@ const store = {
   l: verandaStore.u - verandaStore.wide / 2,
   r: verandaStore.u + verandaStore.wide / 2,
 }
+/** Beds of Midwinter Place. */
+function midwinterShrubs(): Shrub[] {
+  const greens = ['#6f7f3f', '#4f6b3a', '#9da33c', '#6b7d52', '#7e6a45', '#58743c', '#3f5536', '#48603c']
+  const list: Shrub[] = [
+    { at: [3.4, -1.5], wide: 1.5, high: 1.5, tint: '#5f8a35' },
+    { at: [5.4, -1.7], wide: 1.6, high: 1.15, tint: '#a8a02f' },
+    { at: [7.4, 0.2], wide: 1.4, high: 1.2, tint: '#74903d' },
+    { at: [9.4, -0.6], wide: 1.5, high: 1.05, tint: '#b3a531' },
+  ]
+  midwinterBlocks.slice(1).forEach(({ u, v }, i) => {
+    // The beds are full in the photograph, with dark evergreens between lighter shrubs.
+    for (let j = 0; j < 9; j++) {
+      const t = i * 9 + j
+      list.push({
+        at: [u + 1.1 + j * 0.98, v - 0.72 - (j % 2) * 0.62],
+        wide: 1.05 + ((t * 0.37) % 0.6),
+        high: j === 8 && i === 0 ? 2.3 : 0.7 + ((t * 0.53) % 0.85),
+        tint: greens[(t * 5) % 8],
+      })
+    }
+  })
+  return list
+}
+
 export const plots: Record<Site, Plot> = {
   shop: {
     boundaries: [
@@ -196,6 +223,11 @@ export const plots: Record<Site, Plot> = {
         high: 5.8,
       },
     ],
+    shrubs: [
+      { at: [8.95, -1.9], wide: 1.1, high: 1.1, tint: '#6d5b4a' },
+      { at: [10.1, -2], wide: 1.5, high: 1.35, tint: '#9fb23f' },
+      { at: [11.4, -1.9], wide: 1.2, high: 0.95, tint: '#7f8f45' },
+    ],
   },
   midwinter: {
     boundaries: [boards(1.62, [-2.15, 1.6], [-2.15, 15.4]), hedge(0.62, [1.5, -3.2], [6, -3.95], [10.4, -4.6])],
@@ -205,6 +237,7 @@ export const plots: Record<Site, Plot> = {
       { ring: box(0, annexeWindow.u, -annexeWindow.out, 0), high: 2.4 },
     ],
     posts: bollards.map((p) => [p, 0.42, 0.85]),
+    shrubs: midwinterShrubs(),
   },
   hart: {
     boundaries: [
@@ -219,6 +252,13 @@ export const plots: Record<Site, Plot> = {
       ...hartStands.posts.p.map((p): [Vec2, number, number] => [[-hartStands.posts.q, p], 0.13, 2.4]),
       [[-hartStands.strut[0], hartStands.strut[1]], 0.11, 2.4],
     ],
+    shrubs: [
+      { at: [-10.9, 7.9], wide: 2, high: 3.1, tint: '#4f6b35' },
+      { at: [-7, 11.7], wide: 0.9, high: 1.1, tint: '#5f7d45' },
+      { at: [-7.2, 7.9], wide: 0.9, high: 0.8, tint: '#6d8654' },
+      { at: [-11.2, 10.9], wide: 1.2, high: 1.6, tint: '#4c6b3a' },
+      { at: [-7.5, 12.3], wide: 0.7, high: 0.9, tint: '#7d9455' },
+    ],
   },
   veranda: {
     boundaries: [
@@ -229,14 +269,33 @@ export const plots: Record<Site, Plot> = {
     ],
     wings: [{ ring: box(store.l, store.r, verandaStore.front, verandaStore.back), high: 1.4 }],
     posts: verandaRoof.posts.map((x) => [verandaRoof.at(x, verandaRoof.line), 0.09, 2.7]),
+    shrubs: [
+      { at: [-12.7, 6.1], wide: 1.3, high: 1.4, tint: '#58753c' },
+      { at: [-12.6, 8.2], wide: 1.1, high: 1, tint: '#75904e' },
+      { at: [-12.7, 10.3], wide: 1.2, high: 1.7, tint: '#4d6b39' },
+      { at: [-1.4, -0.6], wide: 1.1, high: 0.8, tint: '#7d9455' },
+      { at: [-2.8, -0.6], wide: 1, high: 0.7, tint: '#64803f' },
+    ],
   },
   studio: { boundaries: [boards(1.75, [6.7, 0.3], [11.4, 0.45])] },
-  garages: { boundaries: [boards(1.75, [-3.4, 0.4], [-0.3, 0.4])] },
+  garages: {
+    boundaries: [boards(1.75, [-3.4, 0.4], [-0.3, 0.4])],
+    shrubs: [
+      { at: [8.6, -0.35], wide: 1.7, high: 0.6, tint: '#6d8a3f' },
+      { at: [6.4, -0.3], wide: 1.3, high: 0.35, tint: '#7f9a48' },
+      { at: [-1, -0.9], wide: 2, high: 1.9, tint: '#6a8a3c' },
+    ],
+  },
   clad: {
     boundaries: [
       hedge(0.95, [-6.4, -6.9], [-1.6, -7]),
       hedge(0.95, [1.4, -7], [4, -7.05]),
       hedge(0.95, [8.7, -7.15], [12, -7.2]),
+    ],
+    shrubs: [
+      { at: [-4.2, 0], wide: 1.3, high: 0.9, tint: '#6f8a48' },
+      { at: [-2.6, -0.1], wide: 1.1, high: 0.7, tint: '#8c9a4c' },
+      { at: [2.6, -0.1], wide: 1.4, high: 1, tint: '#56733a' },
     ],
   },
   workshop: {
@@ -246,12 +305,17 @@ export const plots: Record<Site, Plot> = {
       slats(1.7, [1.3, -0.1], [1.35, 1.5]),
       wall(0.7, [4.3, -5.15], [10.2, -5.35]),
     ],
+    shrubs: [
+      { at: [8.6, 0.7], wide: 1.3, high: 1, tint: '#6d8748' },
+      { at: [9.8, 0.5], wide: 1, high: 1.5, tint: '#4f6d3a' },
+      { at: [3.2, 0.8], wide: 1.2, high: 0.7, tint: '#8a9a50' },
+    ],
   },
 }
 
 export const kimberleyCornerSolids: Solid[] = (Object.keys(plots) as Site[]).flatMap((site) => {
   const at = onMap(site),
-    { boundaries, wings = [], posts = [] } = plots[site],
+    { boundaries, wings = [], posts = [], shrubs = [] } = plots[site],
     id = 'kimberley-' + site
   return [
     ...boundaries.flatMap(({ kind, line, high, deep }, i) =>
@@ -268,6 +332,7 @@ export const kimberleyCornerSolids: Solid[] = (Object.keys(plots) as Site[]).fla
     ...posts.map(([[u, v], size, high], i) =>
       solidPost(`${id}-post-${i}`, at(u, v), size, high, place(site).yaw)
     ),
+    ...shrubs.flatMap(({ at: [u, v], wide, high }, i) => solidShrub(`${id}-shrub-${i}`, at(u, v), wide, high)),
   ]
 })
 

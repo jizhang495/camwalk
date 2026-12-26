@@ -221,7 +221,7 @@ function ground(k: Kit, foot: number, grade: Grade) {
     k.box((a + b) / 2, 2.78, -0.04, b - a, 0.42, 0.1, cream)
     boatDoor(k, (a + b) / 2, low, 2.57, b - a, red, { look: 'roller', z: -0.24, dark: 0.72 })
     for (const x of [a, b]) {
-      k.box(x, (low + 2.57) / 2, -0.12, 0.12, 2.57 - low, 0.24, '#cfcfc8')
+      k.box(x, (low + 2.57) / 2, -0.11, 0.12, 2.57 - low, 0.24, '#cfcfc8')
     }
     k.box((l + a) / 2, base, 0.008, a - l, 0.05, 0.03, '#c4c9ca')
     k.box((b + r) / 2, base, 0.008, r - b, 0.05, 0.03, '#c4c9ca')
@@ -448,7 +448,7 @@ function rear(k: Kit, foot: number, grade: Grade) {
     [c + half, 1],
   ]) {
     k.box(u, eaves - 0.12, -(back + far(u) + 0.25) / 2, 0.08, 0.28, far(u) + 0.25 - back, '#a4aaad')
-    k.box(u - s * 0.17, eaves - 0.24, -(back + far(u)) / 2, 0.3, 0.04, far(u) - back, '#c9ccca')
+    k.box(u - s * 0.17, eaves - 0.23, -(back + far(u)) / 2, 0.3, 0.04, far(u) - back, '#c9ccca')
   }
   wall(k, [b, back], [b, far(b)], eaves - 0.05, look, {
     base: foot,

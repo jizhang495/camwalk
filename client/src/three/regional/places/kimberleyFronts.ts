@@ -3,6 +3,8 @@ import { clump } from '../../plants'
 import { frontGardens, homesOf, type Plant } from '../frontPlanting'
 import { toWorld } from '../homePlan'
 import type { Place } from '../placePainters'
+import { shrub } from '../placeParts'
+import { tall } from './plans/kimberleyFronts'
 
 // Shrubs, gravel and paving behind the front walls of Kimberley Road.
 //
@@ -12,22 +14,10 @@ import type { Place } from '../placePainters'
 // .../171002717) and the spiky palm of 90 (.../88299462). The golden shrub of 55 stands in
 // https://www.geograph.org.uk/photo/4839844 (25 February 2016). The plants of the other
 // houses are low and mixed, as in https://www.geograph.org.uk/photo/6535208 (13 July 2020),
-// but which stands where is an estimate.
+// but which stands where is an estimate. The tall ones are in the plan.
 const seen = new Map<string, Plant[]>([
-  [
-    'w36000124',
-    [
-      [2.3, -2.1, 1.75, '#3f5a34'],
-      [3.7, -2, 1.1, '#5d7f45'],
-    ],
-  ],
-  [
-    'w36000120',
-    [
-      [1.1, -2.4, 1.6, '#8f86a8'],
-      [2.6, -2.3, 1.05, '#5d7f45'],
-    ],
-  ],
+  ['w36000124', [[3.7, -2, 1.1, '#5d7f45']]],
+  ['w36000120', [[2.6, -2.3, 1.05, '#5d7f45']]],
   [
     'w36292923',
     [
@@ -35,19 +25,14 @@ const seen = new Map<string, Plant[]>([
       [2.5, -1.6, 0.85, '#6f8a45'],
     ],
   ],
-  ['w36292924', [[1.5, -1.65, 1.3, '#8b9684']]],
-  [
-    'w36130108',
-    [
-      [2.2, -2.2, 1.35, '#a3a045'],
-      [3.8, -2.1, 0.9, '#4f7038'],
-    ],
-  ],
+  ['w36292924', []],
+  ['w36130108', [[3.8, -2.1, 0.9, '#4f7038']]],
 ])
 
 function* paint(k: Kit) {
   const homes = [...homesOf('w3994644'), ...homesOf('w3994643').filter((p) => p.options.road === 'w3994644')]
   yield* frontGardens(k, homes, seen)
+  for (const at of tall) shrub(k, ...at)
   const palm = homes.find((p) => p.id === 'w36292927')!
   const [x, z] = toWorld(palm.frame, [1.95, -1.15])
   rigid(k, k.ground(x, z), () => {
