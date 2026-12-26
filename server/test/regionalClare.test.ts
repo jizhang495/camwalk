@@ -10,13 +10,32 @@ import ethelreda from '../../client/src/three/blocks/w137995635'
 import lodge from '../../client/src/three/blocks/w137995644'
 import rooms from '../../client/src/three/blocks/w139269854'
 import shed from '../../client/src/three/blocks/w139269852'
+import castleHouse from '../../client/src/three/blocks/w127761112'
+import fourHouses from '../../client/src/three/blocks/w127761110'
+import ten from '../../client/src/three/blocks/w127761119'
+import twelve from '../../client/src/three/blocks/w139269919'
+import hillside from '../../client/src/three/blocks/w137995628'
 import { Kit } from '../../client/src/three/kit'
 import { tower, towerFront } from '../../client/src/three/regional/castlebraePlan'
 import { frameAt } from '../../client/src/three/regional/solidSpans'
 import { yawOf } from '../../client/src/three/roadPlan'
 import { crossesWall, streetClear } from '../../client/src/three/streetPlan'
 
-const models = [castlebrae, castleEnd, saints, braeside, ethelreda, lodge, rooms, shed]
+const models = [
+  castlebrae,
+  castleEnd,
+  saints,
+  braeside,
+  ethelreda,
+  lodge,
+  rooms,
+  shed,
+  castleHouse,
+  fourHouses,
+  ten,
+  twelve,
+  hillside,
+]
 
 test('the houses of Castle Court stay finite and within their budget', () => {
   for (const model of models) {

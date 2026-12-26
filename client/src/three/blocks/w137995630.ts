@@ -15,7 +15,7 @@ import type { BuildingDetail } from './types'
 // https://www.greatercambridgeplanning.org/media/1488/historic-core-appraisal-2016-chesterton-lane.pdf , page 2.
 // Measured: ridges and stacks in the Environment Agency 1 m survey of 11 December 2019.
 // Estimates: the north-east half, drawn as the mirror image of the other one, and the back.
-const brick = coat('brick:#926453'),
+const brick = coat('brick:#8f5f49'),
   gauged = coat('brick:#a8705a'),
   tiles = coat('plain:#5f584f'),
   roughcast = coat('dash:#c3b796'),
@@ -180,7 +180,7 @@ function paint(k: Kit, s: Site) {
     const floor = y + 1.55,
       high = y + 5.35,
       m = (l + r) / 2
-    archedWall(k, s, [l, front], [r, front], { from: 0.62, to: r - l - 0.62, low: floor, spring: y + 3.75, crown: y + 4.42, deep: 0.36, tops: high, bands, ring: '#a85c40' }) // prettier-ignore
+    archedWall(k, s, [l, front], [r, front], { from: 0.62, to: r - l - 0.62, low: floor, spring: y + 3.75, crown: y + 4.42, deep: 0.36, tops: high, bands, ring: '#93604b' }) // prettier-ignore
     const [a, b]: [Vec2, Vec2] = i ? [[r, front], [r, back]] : [[l, back], [l, front]] // prettier-ignore
     wall(k, s, a, b, { tops: high, bands })
     for (const [v, o] of [
@@ -245,7 +245,7 @@ export default {
   name: "St Giles and St Andrew's",
   partOf: 'w137995633',
   aliases: ['9 Chesterton Lane', '11 Chesterton Lane'],
-  view: [-79.2, -845.4, -88.7, -856.3, 5.2],
+  view: [-97.5, -842.2, -90.8, -856.4, 5.6],
   wall: brick.tint,
   roof: tiles.tint,
   mass: (k: Kit, b: Feature) => {

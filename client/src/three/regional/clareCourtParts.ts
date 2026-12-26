@@ -7,7 +7,7 @@ import { coat, dim, face, flat, shaded, sheet, type Coat, type Point } from './h
 // Roofs, Tudor windows and patterned brick for the houses of Castle Court, the part of
 // Clare College between Castle Mound and Chesterton Lane. Colours were read from the
 // photographs that each model names.
-export const redBrick = coat('brick:#9a6b57'),
+export const redBrick = coat('brick:#9b6046'),
   redTile = coat('plain:#73564a'),
   dressing = coat('render:#d8c8a4'),
   ashlar = '#d6c5a0',
