@@ -15,7 +15,7 @@ import type { StreetStudy } from '../streetStudies'
 // the numbers of the painted fronts were worked out from their angles: white 1, 7, 23 and 25,
 // cream 11 and 13, white 10.
 //
-// Estimates: everything below the upper windows from No. 9 to 37 and from No. 10 to 24, the
+// Estimates: everything below the upper windows from No. 9 to 35 and from No. 10 to 24, the
 // bays of Nos. 18 to 24, all door colours, and which house has which car in front. The archway
 // of No. 35 is described in a council report of April 2010 (09/0869/FUL), not seen.
 
@@ -45,15 +45,16 @@ export default {
   footway: 1.65,
   posts: [
     [0, -1, 22.5, 'lamp'],
-    [0, 1, 36.6, 'pole'],
+    [0, 1, 39.3, 'pole'],
     [0, -1, 90.8, 'lamp'],
     [0, 1, 122.4, 'pole'],
   ],
-  // Cars stand along both kerbs in all three photographs.
+  // Cars stand along both kerbs in all three photographs. The kerbs are in places/plans/belgraveRoad.ts.
   parking: [
-    [0, 25.6, -1.92, 3],
-    [0, 31.4, -1.92, 0],
-    [0, 37.2, -1.92, 1],
+    [0, 19.6, -3, 6],
+    [0, 25.6, -2.5, 3],
+    [0, 31.4, -2.53, 0],
+    [0, 37.2, -2.03, 1],
     [0, 45.9, -1.92, 2],
     [0, 55.6, -1.92, 5],
     [0, 64.4, -1.92, 0],
@@ -689,38 +690,34 @@ export default {
       ],
     },
 
-    // Sheds in the gardens and yards, all known from the height survey only.
+    // Sheds in the gardens and yards, all known from the height survey only. The smallest are
+    // drawn up to 0.4 m larger than on the map.
     {
       type: 'shed',
       homes: [
         ['w1504751992', 'C', { edge: 0, ridges: 'across', eaves: 1.6, ridge: 2.6 }],
-        ['w1504751993', 'C', { edge: 0, roof: 'hip', eaves: 2.1, ridge: 3 }],
+        ['w1504751991', 'C', { edge: 0, fill: true, eaves: 2, ridge: 2 }],
+        ['w1504751993', 'C', { edge: 0, roof: 'hip', stretch: [0, 0, 0, 0.2], eaves: 2.1, ridge: 3 }],
         ['w1504752000', 'C', { edge: 0, ridges: 'across', eaves: 2.4, ridge: 2.8 }],
         ['w1504752001', 'C', { edge: 0, eaves: 1.9, ridge: 2.2 }],
         ['w1504751999', 'C', { edge: 0, ridges: 'across', roof: 'hip', eaves: 2.4, ridge: 2.7 }],
         ['w1504752002', 'C', { edge: 0, roof: 'hip', eaves: 2.1, ridge: 2.9 }],
-        ['w1504751998', 'C', { edge: 0, eaves: 1.9, ridge: 2.2 }],
+        ['w1504751998', 'C', { edge: 0, stretch: [0.22, 0.22], eaves: 1.9, ridge: 2.2 }],
         ['w1507376482', 'C', { edge: 2, eaves: 2, ridge: 3.6 }],
-        ['w1507376485', 'C', { edge: 2, eaves: 1.9, ridge: 2.2 }],
-        ['w1507376479', 'C', { edge: 2, eaves: 1.9, ridge: 2.2 }],
+        ['w1507376483', 'C', { edge: 2, stretch: [0.15, 0.15], eaves: 1.9, ridge: 1.9 }],
+        ['w1507376485', 'C', { edge: 2, stretch: [0, 0, 0, 0.4], eaves: 1.9, ridge: 2.2 }],
+        ['w1507376479', 'C', { edge: 2, stretch: [0.23, 0.23], eaves: 1.9, ridge: 2.2 }],
       ],
     },
     {
       type: 'garage',
+      wall: gault,
+      cover: 'slate:#66686c',
+      paint: '#4b5a55',
       homes: [
-        ['w1504751991', 'C', { edge: 0, fill: true, eaves: 2, ridge: 2, doorStyle: 'plank', wall: 'board:#6d5641' }],
-        ['w1507376483', 'C', { edge: 2, eaves: 1.9, ridge: 1.9, doorStyle: 'plank', wall: 'board:#5f5a4c' }],
         // A workshop on the yard behind Mill Road, and one that goes with the Old Bakery.
-        [
-          'w1507376480',
-          'C',
-          { edge: 1, eaves: 3, ridge: 4.1, wall: gault, cover: 'slate:#66686c', paint: '#4b5a55' },
-        ],
-        [
-          'w1504752003',
-          'C',
-          { edge: 0, ridges: 'across', eaves: 2.7, ridge: 4.4, wall: gault, cover: 'slate:#66686c', paint: '#4b5a55' },
-        ],
+        ['w1507376480', 'C', { edge: 3, eaves: 3, ridge: 4.1 }],
+        ['w1504752003', 'C', { edge: 0, ridges: 'across', eaves: 2.7, ridge: 4.4 }],
       ],
     },
   ],
