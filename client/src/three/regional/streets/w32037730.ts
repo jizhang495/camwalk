@@ -16,7 +16,8 @@ const cream = 'render:#e8ddc2'
 const warmWhite = 'render:#eeeade'
 const white = 'render:#f0f0e9'
 const soot = '#373a38'
-const brampton = 'w307506876'
+// Garden walls stand behind a road of 8 m and a narrow footway, see w307506876.
+const brampton = { road: 'w307506876', footway: 5.7 }
 
 const landing: WallPlan = { lower: [[0.68, 0.76, 1]], upper: [[0.52, 0.86, 1]] }
 const endWindows: WallPlan = {
@@ -48,7 +49,7 @@ export default {
     // West side, north end. The first garden fans out at the bend.
     {
       type: 'renderedRow',
-      road: brampton,
+      ...brampton,
       edge: 0,
       depth: 7.5,
       eaves: 5.75,
@@ -118,7 +119,7 @@ export default {
     // West side, second run. Slightly higher eaves, with painted aprons between the lights.
     {
       type: 'renderedRow',
-      road: brampton,
+      ...brampton,
       edge: 0,
       depth: 7.55,
       eaves: 5.9,
@@ -194,7 +195,7 @@ export default {
     // West side, deeper eight. Low tiled caps over the ground-floor bays.
     {
       type: 'hoodedRow',
-      road: brampton,
+      ...brampton,
       edge: 0,
       depth: 8,
       eaves: 5.55,
@@ -259,7 +260,7 @@ export default {
     // The terrace continues to the south. Keep that end square.
     {
       type: 'renderedRow',
-      road: brampton,
+      ...brampton,
       edge: 0,
       depth: 7.4,
       eaves: 5.95,
@@ -301,7 +302,7 @@ export default {
     // Opposite, by the triangular plot. Model the two mapped shells only. The corner extension and balcony are uncertain.
     {
       type: 'renderedRow',
-      road: brampton,
+      ...brampton,
       edge: 2,
       depth: 8.35,
       eaves: 6,
@@ -343,7 +344,7 @@ export default {
     // Second pair. White paint around the northern return and a darker brick base next door.
     {
       type: 'renderedRow',
-      road: brampton,
+      ...brampton,
       edge: 2,
       depth: 7.15,
       eaves: 5.95,
@@ -383,7 +384,7 @@ export default {
     // East side. The backs of these eight taper towards the southern end.
     {
       type: 'renderedRow',
-      road: brampton,
+      ...brampton,
       edge: 2,
       depth: 7.7,
       eaves: 6.05,
@@ -455,7 +456,7 @@ export default {
     // East side beside the next break. The southern continuation is outside this study.
     {
       type: 'renderedRow',
-      road: brampton,
+      ...brampton,
       edge: 2,
       depth: 7.65,
       eaves: 5.95,
