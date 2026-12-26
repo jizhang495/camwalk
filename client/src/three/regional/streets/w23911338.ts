@@ -696,8 +696,11 @@ export default {
           'C',
           {
             flatBacks: true,
-            bay: { at: 0.8, wide: 2.2 },
-            lower: [[0.2, 1.5, 2]],
+            bay: false,
+            lower: [
+              [0.2, 1.7, 3],
+              [0.8, 1.7, 3],
+            ],
             upperWindows: [
               [0.2, 1.5, 2],
               [0.5, 0.7, 1],
