@@ -35,6 +35,8 @@ const onPavement = (way: string, side: number, x: number, z: number) =>
 // The poles of York Street stand on a footway which is 1.2 m wide on the map.
 // So do the poles and lamps of Young Street, where the lecture theatre and the old
 // school on the north side narrow the other footway.
+// Geldart Street is drawn 1.4 m wider than it is, so the old wall at the Sturton Street
+// corner and the vicarage w52116758 stand in its south footway.
 // Somewhere across each of them there has to be room for a walker.
 const narrowed = new Set([
   'w1014648362',
@@ -48,6 +50,7 @@ const narrowed = new Set([
   'w3241020',
   'w4040799',
   'w3987020',
+  'w54373347',
 ])
 // The same holds for a few short lengths, each a circle on the map. On Hobart Road:
 // w170463197, which faces that terrace, and the hedge at the closed junction with Suez Road.
