@@ -8,8 +8,8 @@ import type { StreetStudy } from '../streetStudies'
 //
 // No photograph of these fronts was found. Doors, windows, courses, colours and
 // backs are estimates by the height and width of the houses. The survey puts the
-// front of the row on the east side 1.5 m farther back than the map does. It stands
-// on the mapped line here, because walkers cannot enter the mapped outline.
+// front of the row on the east side 1.5 m farther back than the map does.
+// Shift all four homes together, leaving their strip of paving behind the footway.
 const gault = 'gault:#ab9a76',
   slate = 'slate:#66686c',
   stone = 'render:#e4ded0',
@@ -103,6 +103,7 @@ export default {
     {
       type: 'lintelRow',
       road: 'w143954794',
+      setBack: 1.5,
       wall: gault,
       stackWall: gault,
       cover: slate,
@@ -118,8 +119,10 @@ export default {
           {
             edge: 2,
             each: {
-              0: { paint: '#31455c' },
-              1: { paint: '#33493d' },
+              // The footway bends in at the former shop on the north end.
+              // Carry both strips of paving to the back of that bend.
+              0: { paint: '#31455c', footway: 3.65 },
+              1: { paint: '#33493d', footway: 4.25 },
               2: { paint: '#7b2d28' },
               3: { paint: '#26282a' },
             },

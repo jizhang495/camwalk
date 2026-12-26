@@ -8,7 +8,7 @@ import type { StreetStudy } from '../streetStudies'
 // Measured: eaves, ridges, hips, rear wings, stacks of the two terraces and the
 // lines of the fronts, from the Environment Agency 1 m height survey flown on
 // 11 December 2019. It puts the east side between 12 and 34 about 2 m behind the
-// mapped outlines, which leave hardly any footway. `setBack` follows it at 28 to 34.
+// mapped outlines, which leave hardly any footway. Follow that line at 12 to 34.
 //
 // Seen in photographs of house sales, for which no dates were found:
 // - 12, 14 and the back of the terrace: rightmove.co.uk/properties/152642201
@@ -39,6 +39,20 @@ const mint = '#a9c6b4',
   black = '#26282b',
   green = '#3f5d4c',
   scarlet = '#94302a'
+
+// Moving the whole terrace back puts its main rear wall about 9 m from
+// the mapped front. Keep the stepped kitchen wings on the old rear lines.
+// Widths and lengths rounded from w167062608, finishes estimated.
+const kitchen = (wide: number, two: number, one = 0): HomeChange['outrigger'] => ({
+  wide,
+  two,
+  one,
+  roof: 'lean',
+  eaves: 4.3,
+  ridge: 5.3,
+  wall: white,
+  low: 2.5,
+})
 
 /** Gabled wing of a pair on Harvey Goodwin Avenue. Its windows are in the bay. */
 const wing = (eaves: number, ridge: number): Wing => ({
@@ -78,8 +92,6 @@ const winged: HomeChange = {
 }
 
 export default {
-  // No parked cars: they need both footways clear along the whole street, and the mapped
-  // outlines on the east side cover part of theirs.
   tarmac: true,
   posts: [
     [1, 1, 87.4, 'lamp'],
@@ -88,15 +100,16 @@ export default {
   ],
   homes: [
     // 12 to 26, from the north. The stone in the front of 24 is too small to read.
-    // They have narrow front gardens. `setBack` cannot open one outline with several
-    // homes for walkers, so they stand on the mapped line with their doors on the
-    // pavement.
+    // Follow the surveyed front and the neighbouring pair at 28 and 30.
+    // The narrow gardens are visible in the sales views above. Low walls
+    // and tiled paths are estimates based on nearby Bermuda Terrace.
     {
       type: 'lintelRow',
       edge: 22,
+      setBack: 2.1,
       eaves: 5.3,
       ridge: 7.2,
-      depth: 7.4,
+      depth: 6.9,
       wall: brown,
       stackWall: brown,
       lintel: stone,
@@ -104,10 +117,10 @@ export default {
         [0.2, 0.62, 1],
         [0.7, 1, 1],
       ],
-      rear: [
-        [2.9, { eaves: 4.3, ridge: 5.3, roof: 'lean', wall: white }],
-        [9, 2.5],
-      ],
+      garden: 'wall',
+      gardenWall: buff,
+      paving: 'tiles',
+      crossing: 4.63,
       yard: { deep: 18, kind: 'fence', shed: true },
       homes: [
         [
@@ -118,6 +131,7 @@ export default {
               0: {
                 eaves: 5.5,
                 ridge: 7.3,
+                outrigger: kitchen(4.15, 2.9, 3.45),
                 arch: 'segment',
                 lintel: brown,
                 sides: red,
@@ -127,17 +141,18 @@ export default {
               },
               1: {
                 coat: 'render:#8f8c8c',
+                outrigger: kitchen(3.15, 2.9, 4.15),
                 upperWindows: [[0.6, 1, 1]],
                 lower: [[0.6, 1, 1]],
                 plaque: [0.2, 4.6, 0.32, 0.32],
                 paint: '#d793a8',
               },
-              2: { paint: scarlet },
-              3: { paint: mint },
-              4: { paint: navy },
-              5: { paint: green },
-              6: { lintel: white, paint: mint },
-              7: { paint: navy },
+              2: { paint: scarlet, outrigger: kitchen(3.7, 1.45) },
+              3: { paint: mint, outrigger: kitchen(3.45, 2.9, 1.7) },
+              4: { paint: navy, outrigger: kitchen(3.55, 2.2) },
+              5: { paint: green, outrigger: kitchen(2.35, 2.2) },
+              6: { lintel: white, paint: mint, outrigger: kitchen(3.1, 1.6) },
+              7: { paint: navy, outrigger: kitchen(2.7, 1.6) },
             },
           },
         ],
