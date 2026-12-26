@@ -40,6 +40,7 @@ import { economicsCeilings } from './economicsPlan'
 import { peterRing } from './boathousePlan'
 import { hamiltonsRing } from './hamiltonPlan'
 import { flatsId, flatsRing } from './eastRoadPlan'
+import { surgeryId, surgeryRing, threeId, threeRing } from './newnhamWalkPlan'
 import { timberCeilings, timberRings } from './timberWorksPlan'
 import { gardenId, gardenRing, shedId, shedRing } from './tramYardPlan'
 import { johnCornerId, johnCornerRing } from './johnStreetPlan'
@@ -500,6 +501,9 @@ export const tallWalls = new Map([[dolby, 11]])
 for (const [id, walls] of yorkMarksRings) openRings.set(id, walls)
 // The council flats beside East Road stand back below their access decks.
 for (const [id, walls] of flatsRings) openRings.set(id, walls)
+// The surgery has a recess before its entrance. 3 Newnham Walk has a north wing and a longer east end than on the map.
+openRings.set(surgeryId, surgeryRing)
+openRings.set(threeId, threeRing)
 // Open car ports under 27 and 18 Janes Court.
 for (const [id, walls] of janesRings) openRings.set(id, walls)
 overhead.push(...janesCeilings)

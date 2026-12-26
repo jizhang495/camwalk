@@ -66,6 +66,7 @@ import { mertonSolids } from './mertonPlan'
 import { mertonHallSolids } from './mertonHallPlan'
 import { thirdCourtSolids } from './johnsThirdPlan'
 import { newnhamSolids } from './newnhamPlan'
+import { newnhamWalkSolids } from './newnhamWalkPlan'
 import { parkStreetSolids } from './parkStreetPlan'
 import { schoolSolids } from './parkSchoolPlan'
 import { houseSolids as paradeOneSolids } from './parkParadeOnePlan'
@@ -269,6 +270,7 @@ export const regionalWalls = [
   ...ridleySolids,
   ...ridleyCourtSolids,
   ...franklinSolids,
+  ...newnhamWalkSolids,
   ...rossSolids,
   ...hollandSolids,
   ...christChurchSolids,
