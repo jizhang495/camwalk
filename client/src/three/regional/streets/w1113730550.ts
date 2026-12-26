@@ -498,7 +498,6 @@ export default {
                 bay: { fascia: '#3f5563' },
                 garden: 'wall',
                 gardenWall: gaultWall,
-                piers: 'cap',
                 divider: 'hedge',
                 dividerHigh: 1.5,
                 flank: 'hedge',
@@ -511,7 +510,7 @@ export default {
                     eaves: 5.7,
                     walls: { front: { upper: [[0.5, 0.7, 1]] }, left: { upper: [[0.6, 0.7, 1]] }, rear: {} },
                   }),
-                  room(0, 1.75, 7.21, 11.4, { eaves: 5.7, walls: { rear: { upper: [[0.5, 0.8, 1]] } } }),
+                  room(0, 1.75, 7.21, 11.4, { eaves: 5.7, walls: { rear: {} } }),
                   shared(4.8, 7.21, 11.4),
                   room(-2.8, 3.3, 11.4, 19, 3),
                 ],
@@ -616,7 +615,7 @@ export default {
                 // The outline reaches a metre into the pavement of Hobart Road.
                 garden: 'open',
                 gardenWall: redWall,
-                drive: 'front',
+                drive: 'none',
                 yard: false,
                 fences: [
                   ['wall', [1.15, -5.85], [2.5, -5.85], 0.95],
