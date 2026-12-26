@@ -82,6 +82,7 @@ import { hawkesRing } from './hawkesPlan'
 import { zimbabweId, zimbabweRing } from './zimbabwePlan'
 import { linnettCeilings, sturtonRings } from './sturtonHallsPlan'
 import { doors, toMap, type UV } from './rayDolbyDecks'
+import { seymourRings } from './seymourPlan'
 import { criminology, criminologyRing, teachingCeilings } from './teachingPlan'
 import { hawkingRing, recess } from './hawkingPlan'
 import { mitchell, mitchellRing } from './sidgwickHallsPlan'
@@ -227,6 +228,8 @@ openRings.set('w166369116', hamiltonsRing)
 // The Tram Shed leaves room for the gates beside it, and Garden Court fills a notch of the map.
 openRings.set(shedId, shedRing)
 openRings.set(gardenId, gardenRing)
+// The care home, the health centre and the former hospice at Brookfields stand inside the edges of their roofs.
+for (const [id, ring] of seymourRings) openRings.set(id, ring)
 // The doorway of 44–45 Burleigh Street cuts the corner off below its tower.
 openRings.set(flatsId, flatsRing(points(flatsId)))
 // The old public house at 15 John Street has its doors across the corner, below a square first floor.

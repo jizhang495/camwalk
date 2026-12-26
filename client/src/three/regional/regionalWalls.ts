@@ -98,6 +98,7 @@ import { romseyShopSolids } from './romseyShopsPlan'
 import { romseyMillSolids } from './romseyMillPlan'
 import { houseSolids, wcSolids } from './hemingfordPlan'
 import { romseyLandmarkSolids } from './romseyLandmarksPlan'
+import { seymourSolids } from './seymourPlan'
 
 // What walkers and routes have to go round in the eight newer districts:
 // walls, hedges, railings, shut gates, posts and seats. None is on the map.
@@ -175,6 +176,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // The houses on Coleridge Road have bays, a carport, garden walls, hedges and fences.
 // The shops of the Beehive Centre have white columns, bollards and a boarded screen.
 export const regionalWalls = [
+  ...seymourSolids,
   ...lichfieldHouseSolids,
   ...timberSolids,
   ...janesSolids,
