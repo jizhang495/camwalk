@@ -1,0 +1,171 @@
+import { terrainHeight } from '@camwalk/shared'
+import type { Vec2 } from '../../geo'
+import { yawOf } from '../roadPlan'
+import type { Floor } from './placeFloors'
+import { frameAt, solidBox, solidLine, solidPost, solidQuad, type Solid } from './solidSpans'
+
+// The open car ports of the Castle Row flats, w127766208, with the deck and the
+// flight behind them, the tables of The Architect and the garden wall of 13 St
+// Peter's Street. The painters, the walkers and the route planner read these figures.
+
+/** Front to Castle Row from left to right. Figures below run along it, then out to the street. */
+export const flats = 'w127766208'
+export const flatsFront: [Vec2, Vec2] = [
+  [-323.2, -914.4],
+  [-310.4, -929.2],
+]
+export const row = {
+  /** Three storeys end here, and the car ports there. */
+  tall: 7.1,
+  port: 12.9,
+  arches: [
+    [0.7, 3.3],
+    [4.1, 6.8],
+    [7.5, 9.95],
+    [10.55, 12.5],
+  ] as Vec2[],
+  wall: 0.4,
+  /** Height of the arches and of the ceiling over the level of the car ports. */
+  crown: 2.5,
+  ceiling: 2.68,
+  eaves: 4.95,
+  /** Bay whose rear arch the mapped path uses. The others have a low wall there. */
+  way: 1,
+  sill: 0.72,
+}
+const at = frameAt(flatsFront[0], yawOf(...flatsFront))
+export const flatsAt = at
+/** Line of the rear wall. */
+export const rear = (x: number) => -7.96 - (x + 0.27) * 0.0362
+export const portLevel = () => terrainHeight(...at(6.45, 0.6))
+
+/** The deck before the upper doors. The mapped path passes at the foot of the flight. */
+export const deck = { l: 2.7, r: 14.2, out: -9.45, level: 2.78, land: [7.5, 8.75] as Vec2, wide: 1.05, foot: 12.3 }
+export const deckPosts = [2.76, 4.6, 7.42, 9.9, 12.1, 14.14]
+type High = [number, number, number]
+const lift = (x: number, z: number, y: number): High => {
+  const [u, v] = at(x, z)
+  return [u, y, v]
+}
+export const flatsFloors: Floor[] = (() => {
+  const { l, r, out, land, wide, foot } = deck,
+    y = portLevel() + deck.level,
+    under = { soffit: y - 0.3 },
+    far = out - wide,
+    ground = terrainHeight(...at(foot, out - wide / 2))
+  // Outer edge first, then the right end, the wall and the left end.
+  const piece = (a: number, b: number, rails: number): Floor => ({
+    way: 'w1125751253',
+    corners: [lift(a, out, y), lift(b, out, y), lift(b, rear(b), y), lift(a, rear(a), y)],
+    rails,
+    ...under,
+  })
+  return [
+    piece(l, land[0], 5),
+    piece(land[0], land[1], 0),
+    piece(land[1], r, 6),
+    {
+      way: 'w1125751252',
+      corners: [lift(land[0], far, y), lift(land[1], far, y), lift(land[1], out, y), lift(land[0], out, y)],
+      rails: 5,
+      ...under,
+    },
+    {
+      way: 'w1125751252',
+      corners: [lift(foot, far, ground), lift(foot, out, ground), lift(land[1], out, y), lift(land[1], far, y)],
+      rails: 3,
+    },
+  ]
+})()
+
+/** The rooms beside the car ports. Walls and piers round the ports are solids of their own. */
+export const flatsRing = (points: Vec2[]): Vec2[] => [
+  at(row.port, 0),
+  points[1],
+  points[2],
+  points[3],
+  at(row.port, rear(row.port)),
+]
+const ports: Vec2[] = [at(-0.27, rear(-0.27)), at(0, 0), at(row.port, 0), at(row.port, rear(row.port))]
+export const flatsCeilings = (() => {
+  const y = portLevel()
+  return [{ roof: ports, low: y + row.ceiling - 0.05, high: y + 9 }]
+})()
+const piers = [0, ...row.arches.map((a) => a[1])].map((from, i): Vec2 => [from, row.arches[i]?.[0] ?? row.port])
+export const portCars = [
+  { x: 2, z: -2.6, paint: 3 },
+  { x: 8.7, z: -4.2, paint: 0 },
+  { x: 11.45, z: -4.4, paint: 1 },
+]
+/** Bed with a low wall under the windows beside the car ports. */
+export const flatsBed = { l: 15, r: 18.7, out: 1.25, high: 0.5 }
+const flatsEdges: Solid[] = [
+  solidQuad('castle-row-port', [at(-0.27, -7.96), at(0, 0), at(0.34, 0), at(0.1, -7.97)], 6),
+  ...piers.flatMap(([l, r], i) => [
+    solidBox('castle-row-pier-a' + i, at, (l + r) / 2, -row.wall / 2, r - l, row.wall, 2.6),
+    solidBox('castle-row-pier-b' + i, at, (l + r) / 2, rear((l + r) / 2) + row.wall / 2, r - l, row.wall, 2.6),
+  ]),
+  ...row.arches.flatMap(([l, r], i) =>
+    i === row.way
+      ? []
+      : [solidBox('castle-row-sill-' + i, at, (l + r) / 2, rear((l + r) / 2) + row.wall / 2, r - l, 0.24, row.sill)]
+  ),
+  ...portCars.map(({ x, z }, i) => solidBox('castle-row-car-' + i, at, x, z, 1.72, 4.1, 1.4)),
+  ...deckPosts.map((x, i) => solidPost('castle-row-post-' + i, at(x, deck.out + 0.06), 0.14, 2.6, yawOf(...flatsFront))),
+  solidBox('castle-row-bed', at, (flatsBed.l + flatsBed.r) / 2, flatsBed.out / 2, flatsBed.r - flatsBed.l, flatsBed.out, 1.1), // prettier-ignore
+]
+
+/** Tables before The Architect, along the front and out from it. Two stood on each side of the door in April 2024. */
+export const pubFront: [Vec2, Vec2] = [
+  [-308.3, -883.8],
+  [-294.5, -891.6],
+]
+export const pubLine: [Vec2, Vec2] = [
+  [-294.5, -891.6],
+  [-300.2, -901.7],
+]
+const pub = frameAt(pubLine[0], yawOf(...pubLine))
+export const pubAt = pub
+export const tables = [
+  { x: 1.35, z: 1.05 },
+  { x: 3.45, z: 1.05 },
+  { x: 9.25, z: 1.05 },
+  { x: 11.35, z: 1.05 },
+]
+export const breast = { from: -6.15, to: -3.55, out: 0.42 }
+const pubEdges: Solid[] = [
+  ...tables.map(({ x, z }, i) => solidBox('architect-table-' + i, pub, x, z, 1.35, 1.45, 0.95)),
+  solidBox('architect-breast', pub, -breast.out / 2, (breast.from + breast.to) / 2, breast.out, breast.to - breast.from, 5), // prettier-ignore
+]
+
+/** Planters at the front of 45 to 47 Castle Street: along the front, width, depth. */
+export const shopLine: [Vec2, Vec2] = [
+  [-300.2, -901.7],
+  [-307.5, -915.5],
+]
+const shop = frameAt(shopLine[0], yawOf(...shopLine))
+export const shopAt = shop
+export const tubs: [x: number, w: number, d: number][] = [
+  [6.55, 3.3, 0.38],
+  [9.35, 0.6, 0.6],
+  [11.55, 0.6, 0.6],
+]
+const shopEdges: Solid[] = tubs.map(([x, w, d], i) => solidBox('castle-45-tub-' + i, shop, x, 0.04 + d / 2, w, d, 1))
+
+/** Wall of the garden beside 13 St Peter's Street, on the mapped line w146202985, with its gate shut. */
+export const gardenWall: Vec2[] = [
+  [-316.75, -859.02],
+  [-311.2, -853.3],
+  [-310.3, -852.8],
+  [-309.1, -852.9],
+  [-305.1, -855.5],
+  [-304, -853.5],
+]
+export const gardenWallHigh = 1.85
+
+export const castleRowEdges: Solid[] = [
+  ...flatsEdges,
+  ...pubEdges,
+  ...shopEdges,
+  ...solidLine('st-peters-13-wall', gardenWall, 0.24, gardenWallHigh),
+]

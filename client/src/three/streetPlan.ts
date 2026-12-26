@@ -61,6 +61,7 @@ import { pythagorasYardEdges } from './regional/pythagorasYardEdges'
 import { wesleyEdges } from './regional/wesleyRangesPlan'
 import { vineryEdges } from './regional/vineryPlan'
 import { castleStreetEdges } from './regional/castleStreetPlan'
+import { castleRowEdges } from './regional/castleRowPlan'
 import { gwydirEdges } from './regional/gwydirPlan'
 import { richmondEdges } from './regional/richmondYards'
 import { parkParadeEdges } from './regional/parkParadePlan'
@@ -396,6 +397,7 @@ const newerWalls = [
   ...vineryEdges,
   ...gwydirEdges,
   ...castleStreetEdges,
+  ...castleRowEdges,
   ...cornerEdges,
   ...norfolkCornerEdges,
   ...stMatthewsEdges,

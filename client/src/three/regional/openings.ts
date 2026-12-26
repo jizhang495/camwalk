@@ -97,6 +97,7 @@ import { ridleyCeilings } from './ridleyEastPlan'
 import { rossRings } from './rossPlan'
 import { flatsRings } from './robertsFlatsPlan'
 import { castlebrae, castlebraeCeilings, castlebraeRing } from './castlebraePlan'
+import { flats as rowFlats, flatsCeilings, flatsRing as rowRing } from './castleRowPlan'
 import { southRings } from './fitzroySouthPlan'
 import { manorRings } from './manorPlan'
 import { burleighRings } from './burleighPlan'
@@ -305,6 +306,9 @@ openRings.set(wc.id, wcRing)
 // The tower of Castlebrae stands on open arches.
 const brae = points(castlebrae)
 if (brae.length === 16) openRings.set(castlebrae, castlebraeRing(brae))
+// The flats of Castle Row stand on open car ports.
+const ports = points(rowFlats)
+if (ports.length === 5) openRings.set(rowFlats, rowRing(ports))
 
 // The door of 28 Thompson's Lane stands at the head of brick steps beside its gable.
 openRings.set(zimbabweId, zimbabweRing(points(zimbabweId)))
@@ -392,6 +396,8 @@ overhead.push(...timberCeilings)
 }
 // The first floor over the carriage way beside The Granta.
 overhead.push(...grantaCeilings)
+// The flats of Castle Row over their car ports.
+overhead.push(...flatsCeilings)
 // The rooms over the lane and the passage of Napier Street.
 overhead.push(...napierCeilings)
 
