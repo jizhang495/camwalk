@@ -22,6 +22,7 @@ import { parksideSolids } from './parksideRowPlan'
 import { millRoadEastSolids } from './millRoadEastPlan'
 import { napierSolids } from './napierPlan'
 import { timberSolids } from './timberWorksPlan'
+import { aucklandSolids } from './aucklandPlan'
 import { newParkSolids } from './newParkPlan'
 import { cloughSolids } from './cloughPlan'
 import { courtSolids } from './chapelCourtLevels'
@@ -241,6 +242,7 @@ export const regionalWalls = [
   ...thodayCourtSolids,
   ...causewaySolids,
   ...napierSolids,
+  ...aucklandSolids,
   ...newParkSolids,
   ...romseyShopSolids,
   ...romseyMillSolids,

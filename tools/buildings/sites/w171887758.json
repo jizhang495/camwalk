@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Front to Midsummer Common",
+      "source": "https://www.geograph.org.uk/photo/6447929",
+      "windows": "White windows in three rows, teal bays at both corners and in the middle under a boarded gable, 30 April 2020."
+    },
+    {
+      "name": "The same front from the river",
+      "source": "https://www.geograph.org.uk/photo/6973366",
+      "windows": "Corner bays on the two upper floors and a white door below, 28 September 2021."
+    },
+    {
+      "name": "Court with the steel ball",
+      "source": "https://www.geograph.org.uk/photo/6581029",
+      "windows": "Gables with one row of tall and one of small windows, cream courses, teal boards, decks over the way through, seat and shrubs, 26 August 2020."
+    },
+    {
+      "name": "Side to Auckland Road",
+      "source": "https://www.geograph.org.uk/photo/5998696",
+      "windows": "Teal bay and brick gable, 22 November 2018."
+    }
+  ],
+  "issues": [
+    "Roof lines, eaves, bays and stacks follow the Environment Agency 1 m height survey of 11 December 2019.",
+    "The stairs on the south side, the east side, the south end of the east wing and the planting away from the photograph are estimates.",
+    "The survey shows the south end narrower than the map, and the model follows the survey."
+  ],
+  "lastVerified": "2026-12-26"
+}
