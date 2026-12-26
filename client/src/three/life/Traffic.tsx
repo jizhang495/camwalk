@@ -4,6 +4,7 @@ import { Sphere } from 'three'
 import { StreetFrustum } from '../streetFrustum'
 import { StreetConditions, type Conditions } from './conditions'
 import { reportStreetSound } from './sources'
+import { districtStreets } from './trafficNetwork'
 import { trafficMotion } from './trafficRoutes'
 import { vehicleFleet } from './trafficVehicles'
 
@@ -21,7 +22,11 @@ export function Traffic({ night, rain }: Conditions) {
   useEffect(() => fleet.dispose, [fleet])
   useFrame(({ camera, gl }, dt) => {
     const eye = listener?.current ?? camera.position
-    motion.advance(dt, eye, rain, night)
+    const streets = districtStreets()
+    const u1 = motion.vehicles[0]
+    const tail = u1.path.point(u1.at - u1.length / 2, u1.rear)
+    motion.advance(dt, eye, rain, night, streets?.share(u1.pos, tail, u1.length, u1.speed))
+    streets?.advance(dt, eye, rain, night)
     view.update(camera)
     fleet.begin()
     for (const v of motion.vehicles) {
@@ -38,6 +43,22 @@ export function Traffic({ night, rain }: Conditions) {
       const b = v.path.point(v.at + (bus ? 3.2 : 1.343), v.front)
       const yaw = Math.atan2(b.x - a.x, b.z - a.z)
       fleet.add(v.kind, v.id, x, z, yaw, v.at, v.braking, night, rain, v.doors)
+    }
+    for (const v of streets?.near ?? []) {
+      if (v.kind === 'cycle') continue
+      const { x, z } = v.pos
+      const distance = (eye.x - x) ** 2 + (eye.z - z) ** 2
+      if (distance < 40 ** 2) reportStreetSound(v.kind, x, z, v.speed)
+      if (distance > 270 ** 2) continue
+      const bus = v.kind === 'bus'
+      body.center.copy(v.pos)
+      body.radius = bus ? 7.4 : 3
+      if (distance > 68 ** 2 && !gl.xr.isPresenting && !view.intersectsSphere(body)) continue
+      const a = streets!.place(v, bus ? -2.65 : -1.379, v.rear)
+      const b = streets!.place(v, bus ? 3.2 : 1.343, v.front)
+      const yaw = Math.atan2(b.x - a.x, b.z - a.z)
+      const street = { ways: streets!.ways, inbound: v.inbound }
+      fleet.add(v.kind, v.id, x, z, yaw, v.rolled, v.braking, night, rain, v.doors, street)
     }
     fleet.end()
   })

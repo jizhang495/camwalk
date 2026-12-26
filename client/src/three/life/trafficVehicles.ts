@@ -30,6 +30,8 @@ const livery: Patch = [2, 58, 296, 96]
 const passengers: Patch = [2, 164, 144, 88]
 const rider: Patch = [155, 165, 64, 87]
 const number: Patch = [2, 2, 67, 50]
+const cityCentre: Patch = [302, 98, 208, 29]
+const parkAndRide: Patch = [302, 130, 208, 29]
 const busBlue = 0x116fad
 
 // A single small sheet is shared between lit bodywork and self-lit displays.
@@ -61,6 +63,14 @@ function fleetMap() {
   ctx.fillRect(12, 119, 270, 2)
   ctx.font = 'bold 12px sans-serif'
   ctx.fillText('Silver Street   •   West Cambridge   •   Eddington', 10, 137, 274)
+  // Services beyond the centre run to the Park & Ride sites on most of the main roads.
+  // They carry no operator's name or number: the blinds and plain finish are illustrative.
+  ctx.fillStyle = '#131919'
+  ctx.fillRect(301, 97, 210, 63)
+  ctx.fillStyle = '#ffbd53'
+  ctx.font = 'bold 25px sans-serif'
+  ctx.fillText('City Centre', 326, 113)
+  ctx.fillText('Park & Ride', 326, 145)
   for (const [x, y, w, h] of [front, rear]) {
     ctx.fillStyle = y === front[1] ? '#f6f6ec' : '#ffcb27'
     ctx.fillRect(x - 1, y - 1, w + 2, h + 2)
@@ -138,22 +148,23 @@ function panels() {
   return { ...panelTools(face), finish }
 }
 
-function busShell() {
+function busShell(plain = false) {
+  const paint = plain ? 0x2c5a53 : busBlue
   const { band, side, end, face, finish } = panels()
   band([0.21, 1.2, -5.94, 5.94], [0.37, 1.24, -5.98, 5.98], trim)
-  band([0.37, 1.24, -5.98, 5.98], [1.18, 1.24, -5.98, 5.98], busBlue)
+  band([0.37, 1.24, -5.98, 5.98], [1.18, 1.24, -5.98, 5.98], paint)
   band([1.18, 1.24, -5.98, 5.98], [2.81, 1.24, -5.98, 5.94], trim)
-  band([2.81, 1.24, -5.98, 5.94], [2.98, 1.15, -5.91, 5.83], 0x12afd0)
+  band([2.81, 1.24, -5.98, 5.94], [2.98, 1.15, -5.91, 5.83], plain ? 0xe4e3d6 : 0x12afd0)
   band([2.98, 1, -5.32, 4.8], [3.29, 0.93, -5.14, 4.57], 0x426078)
   const whiteTint = 0xffffff
   for (const s of sides) {
-    side(s * 1.245, -0.1, 11.46, 1.072, 0.09, 0x26c4da)
+    side(s * 1.245, -0.1, 11.46, 1.072, 0.09, plain ? 0xe4e3d6 : 0x26c4da)
     for (let i = 0; i < 7; i++) {
       const z = -4.99 + i * 1.39
       side(s * 1.25, z, 1.344, 1.24, 1.45, whiteTint, i % 3 === 0 ? glass : i % 2 === 0 ? rider : passengers)
       side(s * 1.255, z, 1.35, 2.38, 0.033, trim)
     }
-    side(s * 1.25, 0.24, 4.12, 0.32, 0.754, whiteTint, livery)
+    if (!plain) side(s * 1.25, 0.24, 4.12, 0.32, 0.754, whiteTint, livery)
     for (let i = 0; i < 6; i++) side(s * 1.251, -4.93, 1.28, 0.5 + i * 0.068, 0.039, 0x254058)
     for (const z of [-5.64, -1.84, 2.37, 4.05]) side(s * 1.256, z, 0.14, 0.45, 0.047, 0xfebb43)
     // Clip-on mirrors above the kerbside entrance and driver.
@@ -166,7 +177,7 @@ function busShell() {
     end(5.99, s * 1.035, 0.088, 0.8, 0.042, 0xffba42)
     end(-5.99, s * 0.985, 0.151, 1.03, 0.079, 0xffba42)
   }
-  side(1.26, 3.434, 0.98, 2.017, 0.33, whiteTint, girton)
+  if (!plain) side(1.26, 3.434, 0.98, 2.017, 0.33, whiteTint, girton)
   side(-1.248, 4.73, 1.83, 1.24, 1.45, whiteTint, glass)
   side(1.25, 4.9, 1.62, 0.24, 2.5, trim)
   for (const z of [4.3, 5.5]) side(1.256, z, 0.036, 0.36, 1.98, 0xf0b438)
@@ -182,10 +193,12 @@ function busShell() {
       trim
     )
   }
-  end(5.991, 0, 1.41, 0.728, 0.189, whiteTint, lettering)
+  if (!plain) end(5.991, 0, 1.41, 0.728, 0.189, whiteTint, lettering)
   end(-5.99, 0, 2.1, 1.5, 1.16, whiteTint, glass)
-  end(-5.994, 0, 0.48, 2.204, 0.383, whiteTint, number)
-  end(-5.99, 0, 1.43, 1.235, 0.208, whiteTint, lettering)
+  if (!plain) {
+    end(-5.994, 0, 0.48, 2.204, 0.383, whiteTint, number)
+    end(-5.99, 0, 1.43, 1.235, 0.208, whiteTint, lettering)
+  }
   for (let i = 0; i < 5; i++) end(-5.99, 0, 1.64, 0.87 + 0.06 * i, 0.034, trim)
   end(5.993, 0, 0.52, 0.49, 0.11, whiteTint, front)
   end(-5.993, 0, 0.52, 0.49, 0.11, whiteTint, rear)
@@ -264,8 +277,12 @@ function signals(map: T.Texture | null, frame: T.Matrix4) {
   return { panel, mesh, end }
 }
 
-const carCount = 16,
-  busCount = 4
+// The busiest junction within sight, with a queue on every arm.
+const carCount = 64,
+  busCount = 12
+
+/** Where a vehicle of the main roads outside the centre is, and which way a bus goes. */
+type Street = { ways: ReadonlySet<string>; inbound: boolean }
 
 function buildFleet(group: T.Group) {
   const frame = new T.Matrix4(),
@@ -290,11 +307,12 @@ function buildFleet(group: T.Group) {
     return mesh
   }
   const [paint, windows] = carShell()
-  const bus = batch(busShell(), busCount),
+  const bus = batch(busShell(), 1),
+    service = batch(busShell(true), busCount),
     cars = batch(paint, carCount),
     trimBatch = batch(windows, carCount),
     wheels = batch(wheel(), (carCount + busCount) * 4)
-  const batches = [bus, cars, trimBatch, wheels]
+  const batches = [bus, service, cars, trimBatch, wheels]
   group.add(lamps.mesh)
   const scale = new T.Vector3()
   const rotateLeft = new T.Matrix4().makeRotationY(Math.PI)
@@ -309,9 +327,12 @@ function buildFleet(group: T.Group) {
     braking: boolean,
     night: boolean,
     rain: boolean,
-    doors = 0
+    doors = 0,
+    street?: Street
   ) {
     const large = kind === 'bus'
+    const shell = !large ? cars : street ? service : bus
+    if (shell.count >= shell.instanceMatrix.count) return
     const length = large ? 1 : 1 - (id % 3) * 0.058
     const rear = large ? -2.65 : -1.379 * length,
       front = large ? 3.2 : 1.343 * length,
@@ -323,7 +344,7 @@ function buildFleet(group: T.Group) {
     for (let i = 0; i < 4; i++) {
       const along = i < 2 ? rear : front,
         across = i % 2 ? -track : track
-      contacts[i] = carriageHeight(x + s * along + c * across, z + c * along - s * across)
+      contacts[i] = carriageHeight(x + s * along + c * across, z + c * along - s * across, street?.ways)
     }
     const backY = (contacts[0] + contacts[1]) / 2
     const grade = ((contacts[2] + contacts[3]) / 2 - backY) / (front - rear)
@@ -331,12 +352,13 @@ function buildFleet(group: T.Group) {
     const pitch = Math.atan(grade)
     const cross = (contacts[0] - contacts[1] + contacts[2] - contacts[3]) / (4 * track)
     const roll = Math.atan(cross * Math.cos(pitch))
-    const lift = large ? busSuspension(x, z, y, yaw, pitch) : 0
+    const lift = large ? busSuspension(x, z, y, yaw, pitch, street?.ways) : 0
     chassis.makeRotationY(yaw).multiply(local.makeRotationX(-pitch)).multiply(local.makeRotationZ(roll))
     frame.copy(chassis).setPosition(x, y + lift, z)
     if (large) {
-      bus.setMatrixAt(bus.count++, frame)
-      lamps.panel(0, 2.365, 5.962, 2.08, 0.369, 0xffffff, girton)
+      shell.setMatrixAt(shell.count++, frame)
+      const blind = !street ? girton : street.inbound ? cityCentre : parkAndRide
+      lamps.panel(0, 2.365, 5.962, 2.08, 0.369, 0xffffff, blind)
       const width = 0.74 - 0.68 * doors
       for (const s of sides) {
         lamps.panel(
@@ -392,7 +414,7 @@ function buildFleet(group: T.Group) {
     for (const mesh of batches) mesh.count = 0
   }
   function end() {
-    group.visible = bus.count + cars.count > 0
+    group.visible = bus.count + service.count + cars.count > 0
     lamps.end()
     for (const mesh of batches) {
       mesh.visible = mesh.count > 0
@@ -431,10 +453,11 @@ export function vehicleFleet() {
     braking,
     night,
     rain,
-    doors
+    doors,
+    street
   ) => {
     fleet ??= buildFleet(group)
-    fleet.add(kind, id, x, z, yaw, distance, braking, night, rain, doors)
+    fleet.add(kind, id, x, z, yaw, distance, braking, night, rain, doors, street)
   }
   return { group, add, begin: () => fleet?.begin(), end: () => fleet?.end(), dispose: () => fleet?.dispose() }
 }
