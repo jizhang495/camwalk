@@ -45,11 +45,11 @@ const deep = 5.55,
   end = 14.42,
   gable = -18.42,
   porch = -20.27
-const brick = 'brick:#b56b58',
-  gauge = '#a4553f',
-  rear = 'brick:#b98a6c',
-  stock = 'stock:#b7a07b',
-  tile = 'slate:#7b6a58',
+const brick = 'brick:#b9ab99',
+  gauge = 'brick:#a08c79',
+  rear = 'brick:#cdc49c',
+  stock = 'stock:#d9cdb2',
+  tile = 'slate:#cbb696',
   paint = '#d3d4c6'
 const slope = (ridge - eaves) / mid,
   out = 0.17
@@ -187,7 +187,7 @@ function side(k: Kit, f: Front) {
   for (const s of both) {
     const a: P2 = [reach - mid + s * mid, eaves],
       b: P2 = [reach - mid, ridge]
-    rake(k, [a[0], a[1] - 0.12], [b[0], b[1] - 0.12], 0.012, 0.16, 0.03, 'brick:#a25a47')
+    rake(k, [a[0], a[1] - 0.12], [b[0], b[1] - 0.12], 0.012, 0.16, 0.03, 'brick:#aa9b89')
   }
   dormer(k, 4.6)
   dormer(k, 9.75)
@@ -215,7 +215,7 @@ function southEast(k: Kit, f: Front) {
         const t = (i + 0.5) / 6,
           x = w / 2 + s * (w / 2) * (1 - t) - s * 0.3,
           y = eaves + (ridge - eaves) * t - 0.26
-        k.box(x, y, 0.004, 0.36, 0.42, 0.014, 'brick:#a97c60', 0, 0, -s * Math.atan(slope))
+        k.box(x, y, 0.004, 0.36, 0.42, 0.014, 'brick:#bdb38c', 0, 0, -s * Math.atan(slope))
       }
     paned(k, 0.62, 3.78, 0.52, 0.72, { cols: 2, rows: 2 })
     paned(k, 4.1, 3.72, 0.58, 0.84, { cols: 2, rows: 2 })
@@ -277,7 +277,7 @@ function angle(k: Kit, f: Front) {
 
 function roofs(k: Kit) {
   // The street wing runs through. The long wing dies into its rear slope.
-  pitched(k, roof, { x0: 0, x1: end - 0.02, tint: tile, ridge: 'slate:#6d5c4c' })
+  pitched(k, roof, { x0: 0, x1: end - 0.02, tint: tile, ridge: 'slate:#b39d82' })
   const low = eaves - out * slope,
     far = gable - 0.06
   tiled(
@@ -302,9 +302,9 @@ function roofs(k: Kit) {
     tile,
     { open: [2, 3] }
   )
-  k.rod(mid, ridge + 0.01, -mid, mid, ridge + 0.01, far, 0.095, 'slate:#6d5c4c', 8)
+  k.rod(mid, ridge + 0.01, -mid, mid, ridge + 0.01, far, 0.095, 'slate:#b39d82', 8)
   // Big stack between the two street dwellings, then the two of the long wing
-  const red = 'brick:#a87058'
+  const red = 'brick:#bdb194'
   chimney(k, { x: 7.35, z: -mid, w: 1.15, d: 0.95, foot: 6.6, top: 10.35, pots: [3, 1], tint: red, tall: 0.5 })
   k.box(7.35, roofAt(roof, -mid + 0.48) + 0.05, -mid + 0.5, 1.3, 0.16, 0.03, lead)
   chimney(k, { x: mid, z: -12.05, w: 0.66, d: 0.92, foot: 6.8, top: 9.5, pots: [0, 0], tint: stock })

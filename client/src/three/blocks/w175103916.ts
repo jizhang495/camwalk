@@ -45,14 +45,14 @@ const wide = 9.57,
   upper = wide - back,
   front0 = -0.12,
   eaves = 7.6
-const render = 'plaster:#eeeae0',
-  tile = 'slate:#6f5d4f',
-  stock = 'stock:#b7a582',
-  joint = 'stone:#8f7440'
+const render = '#f4f0e6',
+  tile = 'slate:#c0a58f',
+  stock = 'stock:#d9cfb6',
+  joint = 'stone:#a98a4e'
 const course = 0.345,
   crown = 3.75,
   second = 4.72
-const golds = ['#c4a263', '#caa96b', '#bd9a5a', '#c8a45f', '#b99a60', '#cdae72']
+const golds = ['#f2d492', '#f7dc9e', '#ebca86', '#f4d48a', '#e6c98e', '#fae2a8']
 
 /** Two ridges with a valley between, hipped to the lane and gabled to number 24. */
 const ridges = { y: 10.65, front: -3.35, valley: -6.1, dip: 8.7, back: -8.85, hip: 1.95 }
@@ -149,7 +149,7 @@ function ground(k: Kit, f: Front) {
   metalWindow(k, w2, 5)
   publicDoor(k, 3.86, 0.78, step, head, 0.14)
   // Carved shield over the street door. Only its outline can be read.
-  k.box(3.86, 3.38, 0.03, 0.46, 0.62, 0.05, 'stone:#b48b4c')
+  k.box(3.86, 3.38, 0.03, 0.46, 0.62, 0.05, 'stone:#d9b26a')
   k.box(3.86, 3.42, 0.06, 0.3, 0.36, 0.03, 'stone:#8e4a34')
   for (const s of both) k.box(3.86 + s * 0.075, 3.42 + s * 0.09, 0.077, 0.15, 0.18, 0.012, 'stone:#c9a75c')
   // Small iron vents near the street door
@@ -311,7 +311,7 @@ function roof(k: Kit) {
   tiled(k, [[l, dip, valley], [v, dip, valley], [e, y, b], [l, y, b]], tile, { open: [3] })
   tiled(k, [[l, low, z1], [l, y, b], [e, y, b], [x1, low, z1]], tile, { open: [0, 3] })
   tiled(k, [[x1, low, z0], [x1, low, z1], [e, y, b], [v, dip, valley], [e, y, a]], tile, { open: [0] })
-  const cap = 'slate:#64503f'
+  const cap = 'slate:#a88d78'
   for (const [z, eave] of [
     [a, z0],
     [b, z1],
@@ -325,7 +325,7 @@ function roof(k: Kit) {
   // Two stacks over the lane and a small one on the party side
   chimney(k, { x: upper - 1, z: a - 0.55, w: 0.72, d: 1, foot: 8.6, top: 11.75, pots: [1, 2], tint: stock, pot: '#8a5a44', tall: 0.34 })
   chimney(k, { x: upper - 1, z: b - 0.35, w: 0.72, d: 1, foot: 8.6, top: 11.6, pots: [1, 2], tint: stock, pot: '#8a5a44', tall: 0.34 })
-  chimney(k, { x: 0.7, z: a, w: 0.7, d: 0.6, foot: 10, top: 11.35, pots: [2, 1], tint: 'stock:#cfc6b2', pot: '#5a5650', tall: 0.3 })
+  chimney(k, { x: 0.7, z: a, w: 0.7, d: 0.6, foot: 10, top: 11.35, pots: [2, 1], tint: 'stock:#e6dfce', pot: '#5a5650', tall: 0.3 })
 }
 
 /** Low brick range behind, with its ridge along the yard, and the link to the house. */

@@ -41,10 +41,10 @@ import type { BuildingDetail } from './types'
 const end = 27.75,
   back = -6.12,
   eaves = 5.85
-const stock = 'stock:#b9ab8c',
-  sooty = 'stock:#a79b80',
-  arch = '#a3946f',
-  tile = 'slate:#594d47',
+const stock = 'stock:#ddd5c0',
+  sooty = 'stock:#c4bca9',
+  arch = 'stock:#c9bd9f',
+  tile = 'slate:#a69489',
   white = '#f1efe8'
 const mansard: Section = [
   [0.15, 5.68],
@@ -178,8 +178,8 @@ function garden(k: Kit, foot: number) {
     gutter(k, 0, w, eaves - 0.13, 0.2)
     for (const x of [3.2, 8.1, 13.2, 19.4, 24.8]) dormer(k, mirror, x)
   })
-  leanTo(k, [[4.62, back], [9, back], [8.8, -8.45], [4.67, -8.42]], 5.55, 3.7, foot, sooty, 'slate:#6d665f')
-  leanTo(k, [[15.86, back], [28.1, back], [27.6, -8.18], [15.8, -9]], 5.6, 3.95, foot, sooty, 'slate:#6d665f')
+  leanTo(k, [[4.62, back], [9, back], [8.8, -8.45], [4.67, -8.42]], 5.55, 3.7, foot, sooty, 'slate:#b3a698')
+  leanTo(k, [[15.86, back], [28.1, back], [27.6, -8.18], [15.8, -9]], 5.6, 3.95, foot, sooty, 'slate:#b3a698')
   rearRange(k, {
     corners: [
       [8.95, back + 0.02],
@@ -192,7 +192,7 @@ function garden(k: Kit, foot: number) {
     ridge: 6.2,
     foot,
     wall: sooty,
-    tint: 'slate:#6d665f',
+    tint: 'slate:#b3a698',
     skip: [0],
     face: (side, w) => {
       if (side === 0) return
@@ -244,7 +244,7 @@ const model: BuildingDetail = {
         tint: tile,
         left: { tint: stock, base: foot },
         right: { tint: stock, base: foot },
-        ridge: 'slate:#4f443e',
+        ridge: 'slate:#8f7e74',
       })
       for (const { x } of bays) dormer(k, mansard, x + 0.05, x > 18 && x < 20 ? 0.5 : undefined)
       // The lane gable has the other end of the iron tie. The west gable has one window.
