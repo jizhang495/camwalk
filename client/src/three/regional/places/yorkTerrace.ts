@@ -17,8 +17,8 @@ import { bins, drive, gate, kerbs, lamp, lines, mouth, shrubs, wall, wallEnd } f
 // https://www.rightmove.co.uk/properties/168476345 (2025) and .../150158363 (2024).
 // Estimated: the kerbs to about 0.3 m, the gate in the wall, and the shrubs at 31 to 35.
 const sides = {
-  [-1]: kerbOf(kerbs[-1], [mouth], [drive]),
-  1: kerbOf(kerbs[1], [], []),
+  [-1]: kerbOf(kerbs[-1], [[0, 2.7], mouth], [drive]),
+  1: kerbOf(kerbs[1], [[0, 2.7]], []),
 } as Record<-1 | 1, ReturnType<typeof kerbOf>>
 
 const brick = coat('gault:#b3a071').tint,

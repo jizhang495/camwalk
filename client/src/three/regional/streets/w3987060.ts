@@ -595,12 +595,12 @@ export default {
       stepColour: '#8a7a62',
       doorLintel: false,
       lower: [
-        [0.17, 1, 1],
-        [0.55, 1, 1],
+        [0.42, 1, 1],
+        [0.83, 1, 1],
       ],
       upperWindows: [
-        [0.17, 0.95, 1],
-        [0.55, 0.95, 1],
+        [0.41, 0.95, 1],
+        [0.8, 0.95, 1],
       ],
       rear: [5.9, 6.9],
       outrigger: false,

@@ -10,6 +10,15 @@ import { trunks } from '../../yorkPlanting'
 
 /** Map X/Z and height in metres. */
 export const shrubs: [x: number, z: number, high: number][] = [
+  // The open ground at the corner of Sleaford Street
+  [1721.5, 22.8, 3.9],
+  [1723.4, 24.6, 3.6],
+  [1724.2, 27.2, 3.2],
+  [1721.2, 28.8, 1.8],
+  [1713, 28.2, 1.8],
+  [1710, 26.8, 1.2],
+  [1725, 33.6, 2.9],
+  [1725.1, 36.2, 3],
   [1709.5, 208.5, 4.2],
   [1715.5, 197.5, 4.1],
   [1704, 186, 3.8],
@@ -78,7 +87,7 @@ export const shrubs: [x: number, z: number, high: number][] = [
 ]
 
 export default {
-  bounds: [1687, 55, 1738, 300],
+  bounds: [1671, 20, 1738, 310],
   trees: [
     [1718, 185.5, 11.7, 6.4],
     [1718, 191.5, 9.3, 5.1],
