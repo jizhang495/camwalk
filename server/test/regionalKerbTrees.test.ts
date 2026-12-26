@@ -74,7 +74,7 @@ test('Mapped stems and their walking guards stay off the fitted carriageways and
     [['w28657610'], [1766]],
     [['w1507192131'], [1147]],
     [['w3994638'], [1898]],
-    [['w138996690'], [268]],
+    [['w138996690', 'w3997769'], [268]],
     [['w4072472'], [413]],
   ] as const) {
     const roads = ids.flatMap((id) => lanes(way(id)))

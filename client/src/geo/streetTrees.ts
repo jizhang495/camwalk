@@ -152,8 +152,9 @@ const positions: [number, number, number?, number?][] = [
   // of the boathouse immediately to the east, so the stem goes on the west.
   [579.4, -1206.5, -1208.55, 578.8],
   [646.7, -1029.2, -1029.31, 643.76],
-  // East of drive w138996690, behind the Sidgwick Avenue walk on w3997769.
-  [-807.9, 392.6, 391.93, -805.75],
+  // Inside the bend of w138996690, clear of both arms of the drive
+  // and the Sidgwick Avenue footway on w3997769.
+  [-807.9, 392.6, 389.33, -805.05],
   // Perse Way, w4072472. Between the carriageway and path w1354887906.
   [-82.5, -2211.7, -2211.52, -81.41],
 ]
