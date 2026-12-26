@@ -1,8 +1,9 @@
 import type { Vec2 } from '../../../geo'
 import { terrain, type Kit } from '../../kit'
 import { length, yawOf } from '../../streetPlan'
+import { pave } from '../placeParts'
 import type { Place } from '../placePainters'
-import { rails } from './plans/philipCorner'
+import { rails, strip } from './plans/philipCorner'
 
 const iron = '#232426'
 
@@ -24,6 +25,7 @@ function railing(k: Kit, line: Vec2[]) {
 
 export default {
   paint(k) {
+    pave(k, strip, 0.012, 'gravel:#a89d8a')
     for (const [, line] of rails) railing(k, line)
   },
 } satisfies Place

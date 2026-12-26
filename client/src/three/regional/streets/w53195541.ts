@@ -27,7 +27,7 @@ import type { StreetStudy } from '../streetStudies'
 // 95A and all of the rear are estimates.
 const brown = 'gault:#a29376'
 
-const dark = 'gault:#7d7058'
+const dark = 'gault:#746651'
 const gault = 'gault:#b9a673'
 const pale = 'gault:#cbb98c'
 const pink = 'gault:#c2a27c'
@@ -44,6 +44,20 @@ const pair: HomeOptions['upperWindows'] = [
 const twin: HomeOptions['lower'] = [[0.68, 1.3, 2]]
 type Yard = Exclude<NonNullable<HomeOptions['yard']>, false>
 const yard: Yard = { deep: 13, kind: 'fence', gate: 'none' }
+/**
+ * Cream panels of 61 and 63 from one opening to the next, cut like teeth in every third course on the
+ * sides that meet a window. Metres from the door end of a front of the given width.
+ */
+const teeth = (wide: number, ...spans: [from: number, to: number, last?: boolean][]): HomeOptions['patches'] =>
+  spans.flatMap(([from, to, last]) =>
+    Array.from({ length: 8 }, (_, i): NonNullable<HomeOptions['patches']>[number] => {
+      const bite = i % 2 ? 0.11 : 0.22,
+        l = from + bite,
+        r = last ? to : to - bite,
+        y = 3.7 + i * 0.225
+      return [(l + r) / 2 / wide, r - l, y, y + 0.225, 'render:#e8e1cf']
+    })
+  )
 /** White stone bay and heads on a brick front. */
 const whiteBay = {
   lintel: head,
@@ -68,7 +82,7 @@ export default {
       edge: 3,
       eaves: 5.8,
       ridge: 8.1,
-      wall: 'gault:#857558',
+      wall: 'gault:#7d6d53',
       motif: true,
       band: 'brick:#9a4f3b',
       bandAt: [3.02, 4.5],
@@ -76,7 +90,7 @@ export default {
       bandOn: 'front',
       dentil: 'brick:#9a4f3b',
       cogged: 'eaves',
-      bay: { top: 'hip', paint: '#f0efea', base: 'gault:#857558', wide: 2.3 },
+      bay: { top: 'hip', paint: '#f0efea', base: 'gault:#7d6d53', wide: 2.3 },
       panes: [2, 1],
       garden: 'paved',
       homes: [
@@ -283,8 +297,7 @@ export default {
       ],
       heads: [2.5, 5.45],
       tall: [1.65, 1.75],
-      patches: [[0.5, 9, 3.68, 5.45, 'render:#e8e1cf']],
-      doorStyle: 'half',
+      doorStyle: 'tall',
       stackWall: red,
       pots: 6,
       potColour: '#9a4632',
@@ -294,11 +307,29 @@ export default {
       divider: 'wall',
       footway: 4.66,
       homes: [
-        ['w134020930', 'R', { paint: '#26363f', stack: 'none', railFoot: 0.4, walls: { left: {} }, rear: 2.5 }],
+        [
+          'w134020930',
+          'R',
+          {
+            paint: '#26363f',
+            patches: teeth(4.4, [1.14, 2.34], [3.64, 4.2, true]),
+            stack: 'none',
+            railFoot: 0.4,
+            walls: { left: {} },
+            rear: 2.5,
+          },
+        ],
         [
           'w134020940',
           'L',
-          { paint: '#8e1f26', stack: 'far', footway: 3.8, railFoot: 0.55, rear: [5.4, 6.8, 'shed'] },
+          {
+            paint: '#8e1f26',
+            patches: teeth(4.78, [1.2, 2.6], [3.9, 4.55, true]),
+            stack: 'far',
+            footway: 3.8,
+            railFoot: 0.55,
+            rear: [5.4, 6.8, 'shed'],
+          },
         ],
       ],
     },
@@ -398,8 +429,8 @@ export default {
                     at: [-2.2, -0.04, 5, 9.5],
                     wing: {
                       eaves: 5.3,
-                      wall: 'board:#33302d',
-                      trim: '#2b2927',
+                      wall: 'board:#4a4540',
+                      trim: '#2f2c2a',
                       walls: { front: {}, left: {} },
                     },
                   },
@@ -707,6 +738,8 @@ export default {
     {
       type: 'garage',
       wall: gault,
+      trim: '#8d8a83',
+      gutter: '#4b4c4c',
       homes: [
         ['w1504752026', 'C', { edge: 2, ridges: 'across', eaves: 2.6, ridge: 3.2, cover: 'felt:#4d4a46' }],
         // Beside the drive west of 76.

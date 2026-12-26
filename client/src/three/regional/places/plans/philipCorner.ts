@@ -17,6 +17,9 @@ export const rails: [name: string, line: Vec2[]][] = [
   ['43-east', [spot(4.76, 0.86), spot(5.12, 0.85), spot(5.12, 0.02)]],
 ]
 
+/** Gravel behind them, from the wall to the pavement. */
+export const strip: Vec2[] = [spot(0, -0.05), spot(5.2, -0.05), spot(5.2, 0.98), spot(0, 1.12)]
+
 export default {
   bounds: [1889, 509, 1897, 513],
   walls: rails.map(([name, line]) => [name, line, 0.08, 1.05]),
