@@ -5,7 +5,7 @@ import { chimney, on } from '../groveParts'
 import { arched, flat, onSite, sash, wall, type Opening } from '../hillsVillas'
 import type { Place } from '../placePainters'
 import { hedge, pave, pitched } from '../placeParts'
-import { front, low, range } from './plans/botanicWest'
+import { front, low, porchHalfWidth, range, tropicalCentre } from './plans/botanicWest'
 
 // The main glasshouses of the Botanic Garden with the frames, pits and sheds behind them.
 // The map has no outline for the main range.
@@ -142,7 +142,7 @@ function tropical(k: Kit) {
   k.at(0, 0, d + 1.65, -Math.PI / 2, () =>
     glasshouse(k, {
       long: 1.65,
-      wide: 2.9,
+      wide: porchHalfWidth,
       eaves: 3.1,
       ridge: 5,
       bar: white,
@@ -189,7 +189,7 @@ const paint: Place['paint'] = function* (k) {
   yield
   at(14.3, 19.7, -Math.PI / 2, () => tiers(k, 6.9, 4.5))
   yield
-  at(58.5, 19, 0, () => tropical(k))
+  at(tropicalCentre, 19, 0, () => tropical(k))
   yield
   for (const [u, half, eaves, ridge] of low) {
     const long = (front - 13) / 2
