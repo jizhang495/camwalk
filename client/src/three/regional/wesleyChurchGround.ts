@@ -62,6 +62,20 @@ function paving(k: Kit) {
     -0.036,
     flags
   )
+  // The islands of the junction are paved too: geograph.org.uk/photo/8137470. They lie between the mapped lanes.
+  pave(
+    k,
+    [
+      [645, -407],
+      [650, -417.4],
+      [666, -421.2],
+      [662.6, -409],
+      [662.5, -400],
+      [656, -407.5],
+    ],
+    -0.034,
+    flags
+  )
   pave(
     k,
     [

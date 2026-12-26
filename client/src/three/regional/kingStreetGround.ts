@@ -310,6 +310,9 @@ export const road: Vec2[] = [
   ...pavements.slice(3, 6).flatMap(({ kerb }) => kerb),
   ...corners.carParkWest,
   ...edge(king, south, 210, 0),
+  // A step under the end of the western part, so that no ground shows at the joint.
+  king.at(-0.7, 2.9),
+  king.at(-0.7, -2.7),
 ]
 
 /**

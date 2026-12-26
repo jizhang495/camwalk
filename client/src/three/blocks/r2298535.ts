@@ -288,7 +288,8 @@ export default {
             const holes = openings(bays(w, i % 2 ? 2 : 3), [6.5])
             pierced(k, box(w, 4.5, top), holes, brick)
             glaze(holes)
-            k.box(0, main.y - 0.1, 0.44, w - 0.9, 0.2, 0.06, white)
+            // The boards of two walls meet in the corner without crossing.
+            k.box(0, main.y - 0.1, 0.44, w - (i % 2 ? 0.94 : 0.9), 0.2, 0.06, white)
             k.box(0, main.y - 0.2, 0.22, w - 0.9, 0.03, 0.44, white)
           })
         })
