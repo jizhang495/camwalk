@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Cellarer's Chequer",
+      "address": "Beche Road at Priory Road, Cambridge",
+      "source": "https://www.cambridge.gov.uk/cellarers-chequer",
+      "windows": "The council identifies the Barnack stone, tiled roof and medieval openings. Historic England list entry 1126103 (26 April 1950) records the surviving doorway and windows. The square hipped roof, blocked openings and timber door follow the exterior views by Keith Edkins (2008) and Alan Murray-Rust (2024). https://historicengland.org.uk/listing/the-list/list-entry/1126103 https://www.geograph.org.uk/photo/798404 https://www.geograph.org.uk/photo/7946907"
+    }
+  ],
+  "issues": [
+    "The model covers the standing Chequer only. Eaves at 5.1 m and ridge at 7 m follow the Environment Agency 2022 composite. The assignment of the doorway to the Beche Road elevation, exact lancet positions, glazing, stonework repairs and ironwork are estimates. The camera gives a public view from Beche Road and implies no access."
+  ]
+}
