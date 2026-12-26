@@ -87,6 +87,8 @@ const narrows: [x: number, z: number, reach: number][] = [
   [2108.7, 491.3, 2.2],
   [2114.8, 476.1, 2.4],
   [2122.2, 457.5, 2.2],
+  // The low addition of 84 Hemingford Road leaves a metre of the pavement on Romsey Road.
+  [2202.9, 506.1, 5],
 ]
 const narrowedAt = (x: number, z: number) => narrows.some(([u, v, r]) => Math.hypot(x - u, z - v) < r)
 
