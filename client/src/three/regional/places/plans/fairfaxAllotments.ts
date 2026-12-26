@@ -28,6 +28,22 @@ export const railings: [name: string, line: Vec2[]][] = [
 ]
 export default {
   bounds: [2160, 183, 2228, 204],
+  // The kerbs of the map. Along the first 12 m, on the right, the planted island between the two
+  // links to Ross Street takes the place of the pavement.
+  kerbs: {
+    w3959572: {
+      [-1]: [
+        [0, 2.95, 5.75],
+        [146, 2.95, 5.75],
+      ],
+      1: [
+        [0, 2.95, 3.1],
+        [11.6, 2.95, 3.1],
+        [12.6, 2.95, 5.75],
+        [146, 2.95, 5.75],
+      ],
+    },
+  },
   walls: railings.map(([name, line]) => [name, line, 0.12, high]),
   trees: [
     [2050, 230.4, 9, 7.5],

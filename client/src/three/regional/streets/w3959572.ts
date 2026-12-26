@@ -138,6 +138,7 @@ const broad = {
 
 /** Tall ivy-clad hedge of 19 along Brampton Road. */
 const ivy: Fences = [
+  ['hedge', [-1.2, -5.2], [-4.1, -3.7], 1.8],
   ['hedge', [-4.2, -3.6], [-5.9, 1.3], 2],
   ['hedge', [-5.9, 1.5], [-6.1, 7.9], 2.9],
   ['hedge', [-6.1, 8.1], [-6.4, 14], 2.9],
@@ -146,10 +147,13 @@ const ivy: Fences = [
 ]
 /** Clipped hedge of 17, from its front path round the corner into Brampton Road. */
 const corner: Fences = [
-  ['hedge', [7.1, -4.1], [10, 0.9], 2.1],
+  ['hedge', [0.2, -7.5], [3.8, -5.9], 1.8],
+  ['hedge', [5.9, -5], [7.1, -4.1], 1.9],
+  ['hedge', [7.2, -4], [10, 0.9], 2.1],
   ['hedge', [10.1, 1.1], [10, 5.6], 2.5],
   ['hedge', [10, 5.8], [8.1, 14.4], 2.5],
   ['hedge', [8.1, 14.6], [6.3, 22], 2.5],
+  ['fence', [5.5, 22.2], [6.1, 22.2], 1.75],
 ]
 /** The same round the corner of Thoday Street at 22. */
 const thoday: Fences = [
@@ -346,13 +350,13 @@ export default {
           'R',
           {
             ...gable(5.7),
-            ...garden(22, 'left'),
             stretch: [0, 3.3],
             door: 4.05,
             bay: { at: 0.8 },
             lower: [[0.19, 1.5, 3]],
             upperWindows: [[0.19, 1.5, 3]],
-            garden: 'hedge',
+            garden: 'open',
+            drive: 'none',
             divider: 'hedge',
             dividerHigh: 2,
             paint: '#eceae4',
