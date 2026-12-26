@@ -43,6 +43,8 @@ import { thirdCourtSolids } from './johnsThirdPlan'
 import { newnhamSolids } from './newnhamPlan'
 import { parkStreetSolids } from './parkStreetPlan'
 import { lowerParkSolids } from './lowerParkPlan'
+import { clementSolids } from './clementPlan'
+import { portugalSolids } from './mitrePlan'
 import { parkTerraceEdges } from './parkTerracePlan'
 import { hallSolids } from './quranicCentrePlan'
 import { parkerSolids } from './parkerPlan'
@@ -174,6 +176,8 @@ export const regionalWalls = [
   ...earlStreetSolids,
   ...sturtonYardSolids,
   ...jesusCourtSolids,
+  ...clementSolids,
+  ...portugalSolids,
   ...lodgeSolids,
   ...mertonSolids,
   ...mertonHallSolids,

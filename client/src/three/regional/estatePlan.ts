@@ -19,6 +19,7 @@ import { cromarty, cromartyGround } from './rossPlan'
 import { briggsStreet, briggsStreetGround, briggsWest, briggsWestGround } from './thodayCourtsPlan'
 import { midwinterGround, midwinterId } from './kimberleyCorners'
 import { memorialPassages } from './memorialPlan'
+import { mitreOpen } from './mitrePlan'
 import { newCourtOpen } from './newCourtPlan'
 import { ridleyGround, ridleyId } from './ridleyEastPlan'
 import { quaysideOpen } from './quaysidePlan'
@@ -296,6 +297,7 @@ for (const site of region.buildings)
   else if (economicsOpen.has(site)) flats.set(site, economicsOpen.get(site)!)
   else if (quaysideOpen.has(site)) flats.set(site, quaysideOpen.get(site)!)
   else if (bridgeLaneOpen.has(site)) flats.set(site, bridgeLaneOpen.get(site)!)
+  else if (mitreOpen.has(site)) flats.set(site, mitreOpen.get(site)!)
   else if (bridgeArcadeOpen.has(site)) flats.set(site, bridgeArcadeOpen.get(site)!)
   else if (site.id === ridleyId) flats.set(site, ridleyGround)
   else if (forecourtOpen.has(site)) flats.set(site, forecourtOpen.get(site)!)
