@@ -83,10 +83,10 @@ export default {
     [0, -1, 98.5, 'pole'],
   ],
   parking: [
-    [0, 50.5, -2.2, 0],
-    [0, 78.3, -2.2, 4],
-    [0, 99.5, 2.2, 1],
-    [0, 111.5, -2.2, 5],
+    [0, 50.5, -1.9, 0],
+    [0, 78.3, -1.9, 4],
+    [0, 99.5, 1.9, 1],
+    [0, 111.5, -1.9, 5],
   ],
   homes: [
     // East side, from the north. The higher number stands on the left. 8 and 7.
