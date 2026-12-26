@@ -72,7 +72,7 @@ function shopfront(k: Kit, w: number, base: number) {
       }
     k.box(x, step + 0.86, z + 0.06, 0.22, 0.05, 0.014, 'metal:#b39a5c')
     k.ball(x + 0.3, step + 0.98, z + 0.08, 0.03, 0.03, 0.03, 'metal:#b39a5c')
-    k.box(x, step - 0.05, 0.06, dw + 0.16, 0.09, 0.34, 'stone:#a9a496')
+    k.box(x, step - 0.05, 0.06, dw + 0.16, 0.09, 0.34, '#b3ad9e')
     k.box(x, 2.14, 0.1, 0.12, 0.17, 0.14, iron)
     // Deep plain board with a cornice, without letters.
     k.box(at(end / 2), 2.42, 0.03, end, 0.46, 0.12, white)
@@ -81,7 +81,7 @@ function shopfront(k: Kit, w: number, base: number) {
   })
   k.box(at((end + house) / 2), (2.22 + wayHead) / 2, 0.005, house - end + 0.01, wayHead - 2.22, 0.02, brown.tint)
   k.box(at((end + house) / 2), 1.5, 0.08, 0.26, 0.42, 0.14, 'enamel:#21493a')
-  basket(k, at(6.5), 2.95, 0.24, ['#c94a4a', '#e07a3a', '#e8c33a'])
+  basket(k, at(6.5), 2.98, 0.22)
   pipe(k, at(house - 0.06), base, 2.6, 0.07)
 }
 
@@ -172,6 +172,6 @@ export function passageHouse(k: Kit, site: Feature) {
     const [x, , z] = p(n, along, across, 0)
     k.at(x, 0, z, yaw, paint)
   }
-  at(0.42, 0.1, () => stack(k, [0, 0], [0.5, 1.15], [5.9, 7.45], 'stock:#8f866f', [[0.35, '#b98f66']])) // prettier-ignore
-  at(10.1, 0.2, () => stack(k, [0, 0], [0.55, 0.55], [6.2, 7.75], 'stock:#c5b996', [[0.4, '#c9ad82']])) // prettier-ignore
+  at(0.42, 0.1, () => stack(k, [0, 0], [0.5, 1.15], [5.9, 7.45], 'stock:#c9bfa4', [[0.35, '#b98f66']])) // prettier-ignore
+  at(10.1, 0.2, () => stack(k, [0, 0], [0.55, 0.55], [6.2, 7.75], 'stock:#f6ecd2', [[0.4, '#c9ad82']])) // prettier-ignore
 }

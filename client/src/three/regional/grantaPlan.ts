@@ -95,17 +95,17 @@ export const yardTables: [x: number, z: number, yaw: number, shade: boolean][] =
   [-250.6, 486.2, 0.7, false],
   [-250.7, 489.6, 0.1, true],
 ]
-const shrubs: Vec2[] = []
-export { shrubs as yardShrubs }
+/** Planter with a bush before the wall, as in 2020. */
+export const planter = onRoad(13.4, 6.78)
 
 /** Raised terrace over the pond wall, east of the verandah. Level over the river. */
 export const terraceTop = 2.2
 export const terraceRing: Vec2[] = [
-  [-238.02, 479.75],
-  [-235.7, 478.05],
-  [-231.4, 474.45],
-  [-231.2, 472],
-  [-232.65, 467.9],
+  [-237.85, 480],
+  [-235.5, 478.3],
+  [-231.15, 474.62],
+  [-230.95, 471.95],
+  [-232.5, 467.9],
   [-242, 467.5],
   [-243, 470.7],
   [-241.2, 475.3],
@@ -158,6 +158,7 @@ export const grantaEdges: Solid[] = [
     solidBox('granta-table-' + i, frameAt([x, z], yaw), 0, 0, 1.6, 1.35, 0.75)
   ),
   solidPost('granta-lamp', lamp, 0.2, 3),
+  solidPost('granta-planter', planter, 0.62, 1.1, -0.347),
   quad('granta-terrace-0', [t[0], t[1], t[5], t[7]], 1.9),
   quad('granta-terrace-1', [t[1], t[2], t[3], t[4]], 1.9),
   quad('granta-terrace-2', [t[1], t[4], t[5], t[6]], 1.9),

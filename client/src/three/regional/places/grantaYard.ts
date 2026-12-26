@@ -1,6 +1,6 @@
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../../geo'
-import { absolute, rigid, type Kit } from '../../kit'
+import { absolute, rigid, terrain, type Kit } from '../../kit'
 import { length, yawOf } from '../../streetPlan'
 import { brickwork, iron } from '../grantaParts'
 import {
@@ -12,6 +12,7 @@ import {
   onRoad,
   onVerandah,
   piers,
+  planter,
   pierSize,
   rearCorner,
   rearJamb,
@@ -29,7 +30,7 @@ import {
 } from '../grantaPlan'
 import { coat } from '../homeFinish'
 import type { Place } from '../placePainters'
-import { along, lampColumn, pave, sheet, type P3 } from '../placeParts'
+import { along, lampColumn, pave, sheet, shrub, type P3 } from '../placeParts'
 
 // Yard, terraces and punt stage of The Granta. Views on Geograph under CC BY-SA 2.0:
 // gate and wall 6438338 (John Sutton, 10 April 2020) and 5426559 (JThomas, 10 June 2017),
@@ -39,15 +40,15 @@ import { along, lampColumn, pave, sheet, type P3 } from '../placeParts'
 // behind the pub, the number of tables and punts.
 const flags = 'pavement:#a39c90',
   tarmac = 'asphalt:#a19c94',
-  boards = 'wood:#8f8270',
-  grey = 'stone:#d3d2cb',
+  boards = '#94866f',
+  grey = 'paintedStock:#cfcfc9',
   plinth = 'enamel:#22292a',
   timber = '#8a7355',
   dark = '#39434a',
-  brick = 'stock:#b7a781',
-  cap = 'stock:#8f8570',
+  brick = 'stock:#dccfae',
+  cap = 'stock:#b8ab8d',
   pond = coat('gault:#a39679'),
-  concrete = 'stone:#c5bda6'
+  concrete = '#b9b19e'
 
 /** Steel and timber table with two benches, and a square shade over it. */
 function table(k: Kit, x: number, y: number, z: number, yaw: number, shade?: string) {
@@ -77,7 +78,7 @@ function table(k: Kit, x: number, y: number, z: number, yaw: number, shade?: str
 /** Punt lying along local X, with its till at the far end. */
 function punt(k: Kit, x: number, z: number, yaw: number, hull: string, y = 0.06) {
   k.at(x, y, z, yaw, () => {
-    const inside = '#b5733f'
+    const inside = '#a06c40'
     k.box(0, 0.1, 0, 5.4, 0.12, 0.82, hull)
     for (const s of [-1, 1]) {
       k.box(0, 0.25, s * 0.42, 5.5, 0.32, 0.05, hull)
@@ -104,7 +105,16 @@ function* yard(k: Kit) {
   const { half } = verandah
   pave(k, [southWest, southEast, onVerandah(-half, 0), [-247.7, 486.9], [-251.8, 487.6], [-252.6, 495], yardFence[1], yardFence[0], yardWall[1], yardWall[0], piers[1], piers[0]], 0.025, 'aggregate:#b3a994') // prettier-ignore
   // Timber boards from the yard out over the bank.
-  pave(k, [[-251.8, 487.6], [-247.7, 486.9], [-246, 492], [-246, 495], [-252.6, 495]], 0.03, boards)
+  const rows = 46
+  terrain(k, () => {
+    for (let i = 0; i < rows; i++) {
+      const t = (i + 0.5) / rows,
+        z = 487.3 + t * 7.7,
+        right = z < 492 ? -247.75 + (z - 487) * 0.35 : -246,
+        left = -251.8 - t * 0.8
+      k.box((left + right) / 2, 0.02, z, right - left, 0.05, 0.155, ['#94866f', '#8b7d67', '#9c8f79'][(i * 5) % 3])
+    }
+  })
   absolute(k, () => {
     const edge: Vec2[] = [
       [-247.2, 486.2],
@@ -196,6 +206,14 @@ function boundary(k: Kit) {
     for (const y of [0.35, 0.85, 1.32]) k.box(0, y, 0.03, size, 0.13, 0.035, '#8f7c62')
   })
   lampColumn(k, ...lamp, yaw + Math.PI, 7.4, 'metal:#a9b0b1')
+  const [bx, bz] = planter
+  rigid(k, k.ground(bx, bz), () =>
+    k.at(bx, 0, bz, yaw, () => {
+      k.box(0, 0.24, 0, 0.62, 0.52, 0.62, '#4d5356')
+      k.box(0, 0.5, 0, 0.7, 0.07, 0.7, '#5b6265')
+    })
+  )
+  shrub(k, bx, bz, 1.05, '#4f7a3a')
 }
 
 function* terraces(k: Kit) {
@@ -265,7 +283,7 @@ function* terraces(k: Kit) {
       const flight = (from: number, dir: number, n: number, high: number, tread: number) => {
         for (let i = 0; i < n; i++) {
           const y = top + ((i + 1) * (high - top)) / n
-          k.box(from + dir * (i + 0.5) * tread, y / 2 - 0.25, face + 0.55, tread, y + 0.5, 1, i % 2 ? concrete : 'stone:#b9b19b')
+          k.box(from + dir * (i + 0.5) * tread, y / 2 - 0.25, face + 0.55, tread, y + 0.5, 1, i % 2 ? concrete : '#aca492')
         }
         const end = from + dir * n * tread
         for (const z of [face + 1.02]) {
@@ -292,12 +310,12 @@ function* terraces(k: Kit) {
       const [a, b] = [pontoon[i - 1], pontoon[i]],
         w = length(a, b)
       k.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, yawOf(a, b), () => {
-        k.box(0, 0.14, 0, w + 0.5, 0.36, 1.3, 'stone:#c9bf9f')
+        k.box(0, 0.14, 0, w + 0.5, 0.36, 1.3, '#bfb697')
         for (let j = 1; j < w / 0.5; j++) k.box(-w / 2 + j * 0.5, 0.323, 0, 0.02, 0.01, 1.28, '#8d846c')
       })
     }
     const hulls = ['#3b4b42', '#6b3b2c', '#2f4257', '#7a4a2e', '#3b4b42']
-    hulls.forEach((hull, i) => punt(k, -240.1 - i * 0.12, 491.6 + i * 1.35, 0.1 + 0.02 * ((i * 3) % 4), hull))
+    hulls.forEach((hull, i) => punt(k, -239.4 - i * 0.12, 491.6 + i * 1.35, 0.1 + 0.02 * ((i * 3) % 4), hull))
     const [sx, sz] = onVerandah(1.6, 2.45)
     punt(k, sx, sz, yawOf(bankWest, bankEast), '#2f4257')
   })

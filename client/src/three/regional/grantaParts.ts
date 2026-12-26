@@ -4,13 +4,14 @@ import type { Kit } from '../kit'
 import { strip } from './barnabasChurch'
 import { face, type Coat } from './homeFinish'
 import { flat } from './maltingHouse'
+import { sillPots } from './maltingLaneParts'
 
 // Arched openings with white painted surrounds, sashes and brickwork of The Granta.
 export const white = '#f2f0e8',
   trim = '#ebe7d9',
   glass = 'glass:#354153',
   iron = 'enamel:#1f2424',
-  sill = 'stone:#6b655a'
+  sill = '#7a7263'
 
 /** An opening with an elliptical head of the given rise, or a square one. */
 export type Hole = { x: number; w: number; sill: number; head: number; depth: number; rise: number }
@@ -190,13 +191,11 @@ export const pipe = (k: Kit, x: number, low: number, high: number, z = 0.09) => 
   k.cyl(x, (low + high) / 2, z, 0.048, 0.048, high - low, iron, 8)
   for (let y = low + 0.4; y < high; y += 1.7) k.box(x, y, z - 0.03, 0.15, 0.06, 0.12, iron)
 }
-/** Half basket of flowers on a wall. */
-export function basket(k: Kit, x: number, y: number, z = 0.16, tints = ['#e8c33a', '#d9a72c', '#c94a4a']) {
-  k.box(x, y - 0.08, z, 0.46, 0.2, 0.26, '#6d5a44')
-  for (let i = 0; i < 9; i++) {
-    const u = (((i * 5) % 9) / 8 - 0.5) * 0.5,
-      v = y + 0.06 + 0.05 * ((i * 7) % 4)
-    k.ball(x + u, v, z + 0.02 * ((i % 3) - 1), 0.12, 0.1, 0.12, i % 2 ? '#6f8c4a' : '#5d7a3e')
-    if (i % 2 === 0) k.ball(x + u, v + 0.09, z + 0.08, 0.045, 0.04, 0.045, tints[i % tints.length])
-  }
+/** Trough of flowers on a wall. */
+export function basket(k: Kit, x: number, y: number, z = 0.14) {
+  k.box(x, y - 0.1, z - 0.08, 0.06, 0.24, 0.12, iron)
+  k.at(0, 0, z, 0, () => {
+    sillPots(k, x, y - 0.12, 0.56, '#5f4f3d', Math.round(Math.abs(x) * 7) + 1)
+    sillPots(k, x, y - 0.02, 0.4, '#5f4f3d', Math.round(Math.abs(x) * 11) + 2)
+  })
 }

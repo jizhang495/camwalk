@@ -51,13 +51,13 @@ import { sillPots } from './maltingLaneParts'
 // 14-newnham-road-granta-hotel-inn/ (1925). Heights are from the 1 m laser survey.
 const pale = coat('gault:#cbc19b'),
   worn = coat('gault:#b5a884'),
-  river = coat('gault:#ab9470'),
+  river = coat('gault:#ab8c68'),
   back = coat('gault:#a89b7a'),
   slates = 'slate:#8f9498',
   lead = 'metal:#b5bfc6',
-  coping = 'stone:#948a76',
-  timber = '#e3e2d8',
-  boards = '#d6d6cc',
+  coping = '#988c74',
+  timber = '#dbdacf',
+  boards = '#cfcfc5',
   sheet = 'metal:#9a9b97',
   dark = '#3b454e',
   up: Point = [0, 1, 0]
@@ -91,7 +91,7 @@ function spot(u: number, v: number, y: number): Point {
   return [lerp(0), y, lerp(1)]
 }
 
-const line = (k: Kit, w: number, y: number, tint = 'stock:#a89d80') => k.box(0, y, 0.012, w + 0.03, 0.07, 0.045, tint)
+const line = (k: Kit, w: number, y: number, tint = '#aca183') => k.box(0, y, 0.012, w + 0.03, 0.07, 0.045, tint)
 
 /** Gable to the road with four arched openings over one another. */
 function roadGable(k: Kit, site: Feature) {
@@ -126,7 +126,7 @@ function roadGable(k: Kit, site: Feature) {
       holes: [cellar, ground, first, attic],
     })
     surround(k, cellar, { peak: 0, blocks: false, wide: 0.19 })
-    surround(k, ground, { peak: 0.13 })
+    surround(k, ground, { peak: 0.1 })
     surround(k, first, { peak: 0.08 })
     surround(k, attic, { peak: 0.1, legs: 1.2, blocks: false, wide: 0.19 })
     // The cellar has a boarded hatch.
@@ -134,7 +134,7 @@ function roadGable(k: Kit, site: Feature) {
     arched(k, ground, { cols: 3, lower: 1, fan: true })
     arched(k, first, { cols: 2, pane: 'glass:#2b3036', tint: '#5a5650' })
     arched(k, attic, { cols: 2 })
-    for (const o of [ground, first, attic]) ledge(k, o, 'stone:#4f4a43', 0.08)
+    for (const o of [ground, first, attic]) ledge(k, o, '#3d3a35', 0.08)
     line(k, w, 4.66 + road)
     line(k, w, 7.2 + road)
     // Raised coping along the gambrel, 0.32 m thick, and the back of the wall behind it.
@@ -412,8 +412,7 @@ function braces(k: Kit, x: number, z: number, sides: number[]) {
 /** Boarded triangle under the roof at one end. `at` gives the depth of a place along the wall. */
 function gableBoards(k: Kit, w: number, at: (x: number) => number, z = 0.02) {
   const low = deck + 2.14,
-    top = (x: number) => roofAt(at(x)) - 0.03,
-    peak = Array.from({ length: 5 }, (_, i) => -w / 2 + (w * i) / 4)
+    top = (x: number) => roofAt(at(x)) - 0.03
   const apex = [-w / 2, w / 2].map((x) => at(x)),
     m = -w / 2 + (w * (verandah.ridge - apex[0])) / (apex[1] - apex[0])
   const ring: Point[] = [[-w / 2, low, z], [w / 2, low, z], [w / 2, top(w / 2), z], [m, top(m), z], [-w / 2, top(-w / 2), z]] // prettier-ignore
@@ -433,7 +432,6 @@ function gableBoards(k: Kit, w: number, at: (x: number) => number, z = 0.02) {
     const [y0, y1] = [top(a), top(b)]
     k.box((a + b) / 2, (y0 + y1) / 2 - 0.05, 0.26, Math.hypot(b - a, y1 - y0) + 0.02, 0.2, 0.04, timber, 0, 0, Math.atan2(y1 - y0, b - a)) // prettier-ignore
   }
-  return peak
 }
 
 function overPond(k: Kit, site: Feature) {
@@ -536,6 +534,9 @@ function overPond(k: Kit, site: Feature) {
     for (const x of [-w / 2 + 0.08, -w / 2 + 0.95, -w / 2 + 1.82]) k.box(x, deck + 1.1, -0.02, 0.1, 2.2, 0.12, timber)
     k.box(-w / 2 + 0.95, deck + 2.1, -0.02, 1.8, 0.12, 0.12, timber)
     k.box(0.2, deck - 0.09, 0.05, w - 0.3, 0.25, 0.05, timber)
+    // The brick base carries on along the yard.
+    const [l, r] = [-w / 2 + landing.out - 0.1, w / 2 - 0.02]
+    k.at((l + r) / 2, 0, 0, 0, () => brickwork(k, r - l, { low: -0.6, top: deck - 0.1, bands: [[99, river]] }))
   })
   // East end to the terrace: one open bay, then a glazed wall and a boarded gable.
   const e: Vec2 = [(rearEast[0] - bankEast[0]) / 5.14, (rearEast[1] - bankEast[1]) / 5.14],
@@ -602,7 +603,7 @@ function stairs(k: Kit) {
   const ground = (u: number, v: number) => walkHeight(...onFront(u, v)) - pubLevel
   const yaw = Math.atan2(southWest[1] - southEast[1], southEast[0] - southWest[0]),
     [x, z] = onFront(porch.u, 0),
-    york = 'stone:#a9a496'
+    york = '#b3ad9e'
   k.at(x, 0, z, yaw, () => {
     const low = ground(porch.u, flight.landing + flight.run + 0.3),
       n = flight.risers,
@@ -612,13 +613,13 @@ function stairs(k: Kit) {
     for (let i = 1; i < n; i++) {
       const y = floorAt - i * rise,
         v = flight.landing + (i - 0.5) * tread
-      k.box(0, (y + low) / 2 - 0.1, v, 2 * flight.half, y - low + 0.2, tread, i % 2 ? 'stone:#a29d8f' : york)
+      k.box(0, (y + low) / 2 - 0.1, v, 2 * flight.half, y - low + 0.2, tread, i % 2 ? '#a9a293' : york)
     }
     for (const s of [-1, 1]) {
       const sx = s * (flight.half + 0.05),
         [a, b] = [porch.out, flight.landing + flight.run]
       const y = (v: number) => floorAt - ((v - flight.landing) / flight.run) * (floorAt - low)
-      k.box(sx, (y(a) + low) / 2, (a + b) / 2, 0.09, 0.02 + y(a) - low, b - a, 'stock:#a89d80')
+      k.box(sx, (y(a) + low) / 2, (a + b) / 2, 0.09, 0.02 + y(a) - low, b - a, trim)
       k.rod(sx, y(a) + 0.88, a, sx, low + 0.92, b, 0.02, iron, 6)
       for (const v of [a + 0.03, b]) k.rod(sx, low, v, sx, y(v) + 0.9, v, 0.018, iron, 6)
     }
@@ -635,11 +636,11 @@ function stairs(k: Kit) {
       tread = run / (n - 1),
       right = 10.4 - landing.from
     // The verandah splays away from the front, so its deck covers the far corner.
-    k.box(right / 2, (floorAt + low) / 2 - 0.12, landing.out / 2, right, floorAt - low + 0.18, landing.out, 'stock:#a89d80')
+    k.box(right / 2, (floorAt + low) / 2 - 0.12, landing.out / 2, right, floorAt - low + 0.18, landing.out, 'stock:#efe4c6')
     k.box(right / 2, floorAt - 0.01, landing.out / 2, right + 0.04, 0.05, landing.out + 0.06, york)
     for (let i = 1; i < n; i++) {
       const y = floorAt - i * rise
-      k.box(-(i - 0.5) * tread, (y + low) / 2 - 0.1, mid, tread, y - low + 0.2, wide, i % 2 ? 'stone:#a29d8f' : york)
+      k.box(-(i - 0.5) * tread, (y + low) / 2 - 0.1, mid, tread, y - low + 0.2, wide, i % 2 ? '#a9a293' : york)
     }
     const line: [number, number][] = [
       [-run, low + 0.95],
