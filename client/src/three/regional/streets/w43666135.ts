@@ -3,7 +3,7 @@ import type { HomeChange, HomeOptions } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // Cavendish Road between Wetenhall Road and Cavendish Place: 111 to 125A on the west side, 72
-// to 96 on the east side and 127 to 133 beyond the bend. Also 3 to 9 and 15 Wetenhall Road and
+// to 96 on the east side and 127 to 133 beyond the bend. Also 3 to 11 and 15 Wetenhall Road and
 // the sheds of the railway yard. Left is the lower number on the west side and the higher one on
 // the east side.
 //
@@ -15,8 +15,8 @@ import type { StreetStudy } from '../streetStudies'
 // to 119, 3 to 9 Wetenhall Road from the street, from above and from the garden of no. 3 (2025).
 // The site plan of the application for 3 Wetenhall Road shows the open path between 84 and 82
 // and the passage between 80 and 78.
-// Estimated: the fronts of 72 to 96, 111, 121 to 133, 125A and 127A Cavendish Road and of 15
-// Wetenhall Road after their neighbours, nearly all door colours, and the finishes of the sheds.
+// Estimated: the fronts of 72 to 96, 111, 121 to 133, 125A and 127A Cavendish Road and of 11 and
+// 15 Wetenhall Road after their neighbours, nearly all door colours, and the finishes of the sheds.
 
 const gault = 'gault:#a8977a',
   sooty = 'gault:#988868',
@@ -267,7 +267,17 @@ export default {
                 outrigger: half('right', 3.6, 3.4),
                 gardenWall: gaultWall,
               },
-              5: { paint: '#38546b', outrigger: half('left', 3.6, 3.4) },
+              // Beside the open path to the back gardens.
+              5: {
+                paint: '#38546b',
+                outrigger: half('left', 3.6, 3.4),
+                screen: false,
+                garden: 'open',
+                fences: [
+                  ['wall', [1.48, -0.96], [4.35, -0.94], 0.82, '#dcd8cb'],
+                  ['wall', [4.33, -0.8], [4.33, -0.05], 0.82, '#dcd8cb'],
+                ],
+              },
             },
           },
         ],
@@ -287,7 +297,16 @@ export default {
           'RLRL',
           {
             each: {
-              0: { paint: '#2c4438', outrigger: half('right', 4, 3.4, { ridge: 6.7, eaves: 4.8 }) },
+              0: {
+                paint: '#2c4438',
+                outrigger: half('right', 4, 3.4, { ridge: 6.7, eaves: 4.8 }),
+                screen: false,
+                garden: 'open',
+                fences: [
+                  ['wall', [0.14, -1.85], [3.53, -1.8], 0.82, '#dcd8cb'],
+                  ['wall', [0.14, -1.7], [0.14, -0.05], 0.82, '#dcd8cb'],
+                ],
+              },
               1: {
                 paint: '#53373f',
                 wall: warm,
@@ -576,11 +595,18 @@ export default {
             stackWall: 'gault:#c5b28a',
             pots: 0,
             rear: 2.9,
-            garden: 'rail',
+            garden: 'open',
             railFoot: 0,
-            paving: 'gravel',
             drive: 'none',
-            screen: true,
+            screen: false,
+            // Railings with a gap at the door. They turn back beside the open path to the gardens.
+            fences: [
+              ['rail', [-0.75, -2.19], [0.72, -2.2], 0.92],
+              ['rail', [1.78, -2.2], [7.55, -2.24], 0.92],
+              ['rail', [7.55, -2.14], [7.55, 0.85], 0.92],
+              ['rail', [-0.72, -2.1], [-0.72, 0.7], 0.92],
+              ['fence', [6.78, 0.94], [7.6, 0.94], 1.8, '#2b2a29'],
+            ],
             add: [
               {
                 at: [3.6, 6.6, 8.6, 11.6],
@@ -591,7 +617,7 @@ export default {
         ],
       ],
     },
-    // 5, 7 and 9 Wetenhall Road. No. 11 shares the chimney and the rooms behind with no. 9.
+    // 5 to 11 Wetenhall Road. No. 11 is taken as the mirror image of no. 9, whose rooms behind it shares.
     {
       ...wetenhall,
       homes: [
@@ -603,6 +629,12 @@ export default {
             walls: { left: { lower: [], upper: [] } },
             stack: 'far',
             pots: 4,
+            garden: 'open',
+            screen: false,
+            fences: [
+              ['wall', [0.14, -2.4], [3.47, -2.45], 0.86, '#a98a74'],
+              ['wall', [0.14, -2.25], [0.14, -0.05], 0.7, '#a98a74'],
+            ],
             outrigger: half('right', 4.6, 1.8, { eaves: 5.6, ridge: 6.9, wide: 2.6 }),
           },
         ],
@@ -623,6 +655,17 @@ export default {
             loft: ['box', 'light'],
             stack: 'far',
             outrigger: half('right', 4.6, 1.8, { eaves: 5.6, ridge: 7, wide: 2.6 }),
+          },
+        ],
+        [
+          'w133497710',
+          'L',
+          {
+            paint: '#6d3336',
+            loft: ['box'],
+            stack: 'far',
+            walls: { right: { lower: [], upper: [] } },
+            outrigger: half('left', 4.6, 1.8, { eaves: 5.6, ridge: 7, wide: 2.6 }),
           },
         ],
       ],

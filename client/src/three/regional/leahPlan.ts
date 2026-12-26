@@ -267,5 +267,29 @@ for (const [name, plan] of Object.entries(corners)) {
     solids.push(...solidLine('wetenhall-3-gate', mapped(at, gate), 0.1, 1.85))
   }
 }
+// 127 to 131 Cavendish Road end 2.4 m before the end of their outline, with a room behind the
+// first and the third home. The kit draws them from streets/w43666135.ts.
+{
+  const id = 'w133494122',
+    at = frontOf(id, 7)
+  if (at)
+    rings.push([
+      id,
+      mapped(at, [
+        [0, 0],
+        [14.2, 0],
+        [14.2, 7.3],
+        [12, 7.3],
+        [12, 11.2],
+        [9.5, 11.2],
+        [9.5, 7.3],
+        [4.7, 7.3],
+        [4.7, 11.2],
+        [1.9, 11.2],
+        [1.9, 7.3],
+        [0, 7.3],
+      ]),
+    ])
+}
 export const leahRings = rings
 export const leahSolids = solids

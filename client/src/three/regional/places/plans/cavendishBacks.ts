@@ -4,13 +4,14 @@ import { slantedGardens, type Slanted } from '../../slantedGardens'
 import { guards, merge, type Edge, type Yard } from '../../yardPlan'
 
 // Back gardens and front yards of Cavendish Road between Wetenhall Road and Cavendish Place,
-// and of 3 to 9 and 15 Wetenhall Road. The homes are in streets/w43666135.ts.
+// and of 3 to 11 and 15 Wetenhall Road. The homes are in streets/w43666135.ts.
 //
 // From the site plan of the application for 3 Wetenhall Road: how far the gardens of 72 to 94
 // and of 3 to 9 run back, their sheds and garages, the garden of 3 which widens behind 1A, and
 // the electricity substation beside 15. Lengths are fitted to the mapped houses.
 // Measured in the Environment Agency 1 m height survey of 11 December 2019: the trees, and the
 // flat room behind 113.
+// Seen in the photographs of 3 Wetenhall Road of 2025: its terrace, shrubs and green shed.
 // Estimates: the gardens of 111 to 133, all fences, terraces, beds and shrubs, and what the
 // front yards are laid with.
 
@@ -31,7 +32,7 @@ const f111 = front([1815.4, 374.8], [1820.9, 351.1]),
   f127 = front([1840.4, 314.9], [1856.5, 318.8]),
   f133 = front([1858.1, 319.2], [1863.6, 320.4]),
   w3 = front([1859.7, 402.9], [1866.2, 404.6]),
-  w5 = front([1868.3, 405], [1882.7, 408.6]),
+  w5 = front([1868.3, 405], [1887.4, 409.8]),
   w15 = front([1893.4, 411.4], [1898.4, 412.5])
 
 const lines = (f: Front, parties: number[], foot: (i: number) => number): Slanted['lines'] =>
@@ -49,7 +50,7 @@ const r111 = lines(f111, [0, 6.8, 11.3, 15.8, 20.3, 24.33], () => 28),
   // Up to the garden of 3 Wetenhall Road.
   r82 = lines(f82, [0, 5.01, 10.03, 15.04, 20.06], (i) => 31.6 - i * 0.9),
   r127 = lines(f127, [0, 4.7, 9.5, 16.5], () => 21),
-  r5 = lines(w5, [0, 4.95, 9.9, 14.85], () => 28.2)
+  r5 = lines(w5, [0, 4.95, 9.9, 14.85, 19.69], () => 28.2)
 
 /** Yards between the front wall and the house: ends along the front and the depth at both. */
 const yards = (f: Front, ends: number[], deep: [number, number], set: number, finishes: string[]): Yard => ({
@@ -106,14 +107,14 @@ export const yard = merge(
     skip: [1],
     thin: 3,
   }),
-  slantedGardens({ lines: r5, rears: [7.4, 7.4, 7.4], seed: 7, deep: 7, thin: 3 }),
+  slantedGardens({ lines: r5, rears: [7.4, 7.4, 7.4, 7.4], seed: 7, deep: 7, thin: 3 }),
   yards(f111, [0, 6.8, 11.3, 15.8, 20.3, 24.33], [1.2, 1.42], 0, [concrete, bricks, slabs, gravel, grey]),
   yards(f121, [0, 4.8, 9.5, 14.16], [1.5, 2.15], 0, [slabs, grey, concrete]),
   yards(f94, six, [1.36, 1.12], 0.65, [gravel, concrete, bricks, grey, slabs, concrete]),
   yards(f82, [0, 5.01, 10.03, 15.04, 20.06], [2, 1.65], 0, [grey, slabs, gravel, concrete]),
   yards(f74, [0, 4.2, 8.44], [1.62, 1.6], 0, [concrete, slabs]),
   yards(w3, [-0.2, 6.8], [2.34, 2.38], 0, [white]),
-  yards(w5, [0, 4.95, 9.9, 14.85], [2.54, 2.78], 0, [buff, grey, slabs]),
+  yards(w5, [0, 4.95, 9.9, 14.85, 19.69], [2.54, 2.86], 0, [buff, grey, slabs, concrete]),
   // 127A stands off the street, on the private drive.
   yards(f127a, [-0.4, 6.2], [5.6, 5.2], 0, [gravel]),
   yards(w15, [-4, 5.3], [2.86, 3.06], 0, [grey]),
@@ -121,6 +122,14 @@ export const yard = merge(
     // Tarmac runs on from the pavement to the wall of 72 and the garden wall behind it, and to
     // the side of 96 as far as its old garage.
     paving: [
+      { ring: [w3(-0.1, 12.6), w3(6.8, 12.6), w3(6.8, 7.4), w3(-0.1, 7.4)], finish: slabs },
+      // The open paths between 84 and 82 and between 3 and 5 Wetenhall Road.
+      { ring: [f94(23, -0.9), f82(-0.1, -1.9), f82(-0.1, 31), f94(23, 30)], finish: grey, y: 0.012 },
+      {
+        ring: [w3(7.6, -2.2), w3(8.75, -2.3), w5(-0.1, 28), w3(7, 30.4), w3(7, 7.4), w3(7.6, 7.4)],
+        finish: grey,
+        y: 0.012,
+      },
       { ring: [f74(10.65, -0.1), f74(10.55, 26), f74(8.55, 26.4), f74(8.5, 0)], finish: grey, y: 0.03 },
       {
         ring: [
@@ -133,6 +142,24 @@ export const yard = merge(
         y: 0.03,
       },
     ],
+    // Terrace, lavender and roses behind no. 3, seen from the garden and from above in 2025.
+    shrubs: [
+      [0.4, 13.1, 0.55, '#7f9061'],
+      [1.3, 13.3, 0.5, '#8d7fa8'],
+      [2.2, 13.2, 0.62, '#6f8a45'],
+      [3.2, 13.3, 0.5, '#8d7fa8'],
+      [4.2, 13.2, 0.55, '#8c9a55'],
+      [5.4, 13, 0.8, '#5d7f45'],
+      [6.2, 14.6, 0.9, '#6f8a45'],
+      [6.3, 17.5, 1, '#5d7f45'],
+      [6, 21, 0.85, '#b3ab48'],
+      [-2.4, 16, 1, '#5d7f45'],
+      [-3.4, 18.5, 0.9, '#7f9061'],
+    ].map(([u, v, size, tint]): [number, number, number, string] => [
+      ...w3(u as number, v as number),
+      size as number,
+      tint as string,
+    ]),
     edges: [
       foot(r111, '#8a7558', 1.7),
       foot([...r121, [f125a(0, 0), f125a(0, 23)], [f125a(8.8, 0), f125a(8.8, 23)]], '#7d6c56'),
@@ -151,6 +178,8 @@ export const yard = merge(
         height: 1.75,
         tint: '#7d6c56',
       },
+      // Behind the path beside 84.
+      { kind: 'board', line: [f94(22.92, 30.4), f82(0, 31.6)], height: 1.8, tint: '#96836a' },
       { kind: 'board', line: [w15(-0.7, 7), w15(-0.7, 26)], height: 1.7, tint: '#8a7558' },
       { kind: 'palings', line: [w15(-4.5, 6.6), w15(-0.9, 6.6)], height: 1.8, tint: '#5f6a58' },
     ],
@@ -185,6 +214,8 @@ export const yard = merge(
         door: '#5d5246',
       },
       { at: f82(17.5, 25.6), yaw: west, size: [3.6, 2.8, 2, 2.5], walls: 'matte:#68705f', roof: felt },
+      // Green shed of 3 Wetenhall Road, behind its garage.
+      { at: w3(-1.5, 11.4), yaw: Math.PI + south, size: [2.2, 3, 2, 2.4], walls: 'matte:#71836f', roof: felt },
       // Electricity substation.
       {
         at: w15(-2.75, 8.6),
@@ -211,6 +242,7 @@ export default {
     [1792.6, 346.2, 4.6, 2.8],
     [1791, 365, 4, 4],
     [1796.6, 332.4, 3.5, 2.8],
+    [1891.3, 396, 5.4, 3.6],
   ],
   walls,
   solids,
