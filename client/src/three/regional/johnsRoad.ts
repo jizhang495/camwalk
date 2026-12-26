@@ -3,6 +3,7 @@ import { terrain, type Kit } from '../kit'
 import { yawOf } from '../streetPlan'
 import {
   bands,
+  brickwork,
   front,
   gault,
   iron,
@@ -18,7 +19,7 @@ import {
 import { cabinets, johns, johnsGardens } from './parkParadePlan'
 import { garden } from './parkParadeHouse'
 import { backs, onFace, rowOf, skin } from './richmondParts'
-import { cut, stack } from './tenisonMasonry'
+import { stack } from './tenisonMasonry'
 import { dormerOn } from './parkParade'
 
 // 13 to 22 St John's Road: ten houses of 5.4 m in one mapped outline. No. 13 stands next to
@@ -72,7 +73,16 @@ export function johnsRoad(k: Kit, site: Feature) {
     }
   })
   // The shared painter of the terrace opposite works for eaves 0.3 m lower.
-  backs(k, site, { ...row, ground: level + 0.3 }, [21, 22, 23], () => depth, () => 2, gault, 'slate:#b9bcc6')
+  backs(
+    k,
+    site,
+    { ...row, ground: level + 0.3 },
+    [21, 22, 23],
+    () => depth,
+    () => 2,
+    gault,
+    'slate:#b9bcc6'
+  )
   end(k, site, p[23], p[0], deep, 1)
   end(k, site, p[21], p[22], deep, -1)
   if (k.scope !== 'district') return true
@@ -96,7 +106,7 @@ function end(k: Kit, site: Feature, a: Vec2, b: Vec2, deep: number, way: 1 | -1)
       [at(deep), rim],
       [at(0), rim],
     ]
-    cut(k, line, [], gault)
+    brickwork(k, line)
     const [l, r] = [at(0.02), at(deep)].sort((p, q) => p - q)
     // The slates fall towards this wall. Their section holds the roof lights and the stacks.
     k.box((l + r) / 2, s.eaves - 0.2, 0.03, r - l, 0.14, 0.09, red)
@@ -144,8 +154,9 @@ function corner(k: Kit, a: Vec2, b: Vec2) {
   const l = Math.hypot(b[0] - a[0], b[1] - a[1])
   k.at(a[0], 0, a[1], yawOf(a, b), () =>
     terrain(k, () => {
-      for (let i = 0; i < 6; i++) {
-        const [u, v] = [(l * i) / 6, (l * (i + 1)) / 6]
+      // It turns the corner beside the garden of No. 22.
+      for (let i = -1; i < 6; i++) {
+        const [u, v] = [i < 0 ? -2 : (l * i) / 6, (l * (i + 1)) / 6]
         const far = (x: number) => 5.6 + x * 0.02
         k.tri([u, -0.03, 0], [u, -0.03, far(u)], [v, -0.03, far(v)], 'herringbone:#b0a498')
         k.tri([u, -0.03, 0], [v, -0.03, far(v)], [v, -0.03, 0], 'herringbone:#b0a498')

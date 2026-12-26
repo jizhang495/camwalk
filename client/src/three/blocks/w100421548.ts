@@ -10,7 +10,7 @@ const model: BuildingDetail = {
   id: 'w100421548',
   name: '22–27 Park Parade',
   aliases: ['22 Park Parade'],
-  view: [108.40, -793.56, 109.65, -785.78, 3.4],
+  view: [108.4, -793.56, 109.65, -785.78, 3.4],
   mass: (k, site) => paradeHouse(k, site, 22),
 }
 export default model

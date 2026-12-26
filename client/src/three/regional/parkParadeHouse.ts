@@ -5,6 +5,7 @@ import { yawOf } from '../streetPlan'
 import {
   backDoor,
   bands,
+  brickwork,
   bargeboards,
   clay,
   cornerGable,
@@ -31,7 +32,6 @@ import {
   fenceHigh,
   parade,
   paradeGarden,
-  setback,
   wallHigh,
   yardFences,
   yardParts,
@@ -43,7 +43,7 @@ import {
 import { boardFence, gardenWall, shrub } from './placeParts'
 import { closeBoards } from './closeBoards'
 import { onFace, rowOf, skin } from './richmondParts'
-import { cut, stack } from './tenisonMasonry'
+import { stack } from './tenisonMasonry'
 
 // Houses 16 to 27 Park Parade from the ground up, their backs, gardens and yards.
 const both = [-1, 1] as const
@@ -67,28 +67,14 @@ export function paradeHouse(k: Kit, site: Feature, no: number) {
     return [from[0] + ((c.party[0] - from[0]) * d) / l, from[1] + ((c.party[1] - from[1]) * d) / l]
   }
   const party = row.local(partyAt(deep))
-  const lean: [number, number] = h.hand < 0 ? [party[0] / deep, (main[0] - w) / deep] : [main[0] / deep, (party[0] - w) / deep]
+  const lean: [number, number] =
+    h.hand < 0 ? [party[0] / deep, (main[0] - w) / deep] : [main[0] / deep, (party[0] - w) / deep]
   const shell: Shell = { ...h, w, deep, lean }
   const side = h.top === 'corner'
   onFace(k, site, level, c.left, c.right, (_, base, grade) => {
     front(k, shell, s, base, grade)
     roof(k, shell, s, side)
     if (h.hand < 0) partyStack(k, w, s, h.kind)
-    // Plain neighbours still stand on the mapped line. Close the step up to them.
-    if (h.closing) {
-      const x = h.hand < 0 && no === 16 ? 0.005 : w - 0.005
-      skin(
-        k,
-        [
-          [x, base, 0],
-          [x, base, setback],
-          [x, 3.4, setback],
-          [x, 3.4, 0],
-        ],
-        [no === 16 ? 1 : -1, 0, 0],
-        gault
-      )
-    }
   })
   back(k, site, h, s, deep, partyAt)
   if (side) cornerElevation(k, site, c.main, c.left, s, deep, level)
@@ -115,17 +101,12 @@ function back(k: Kit, site: Feature, h: House, s: Section, deep: number, partyAt
   const near = partyAt(deep)
   const [from, to] = left ? [c.main, near] : [near, c.main]
   onFace(k, site, level, from, to, (w, base) => {
-    cut(
-      k,
-      [
-        [0, base],
-        [w, base],
-        [w, rim],
-        [0, rim],
-      ],
-      [],
-      gault
-    )
+    brickwork(k, [
+      [0, base],
+      [w, base],
+      [w, rim],
+      [0, rim],
+    ])
     k.box(w / 2, s.eaves - 0.03, 0.15, w, 0.11, 0.13, iron)
     const wide = span(c.main, c.jog),
       x = left ? wide / 2 : w - wide / 2
@@ -137,17 +118,12 @@ function back(k: Kit, site: Feature, h: House, s: Section, deep: number, partyAt
   // Side of the wing towards its own yard.
   const [p, q] = left ? [c.jog, c.wing] : [c.wing, c.jog]
   onFace(k, site, level, p, q, (w, base, grade) => {
-    cut(
-      k,
-      [
-        [0, base],
-        [w, base],
-        [w, eave],
-        [0, eave],
-      ],
-      [],
-      gault
-    )
+    brickwork(k, [
+      [0, base],
+      [w, base],
+      [w, eave],
+      [0, eave],
+    ])
     k.box(w / 2, eave - 0.04, 0.12, w, 0.1, 0.12, iron)
     const x = (f: number) => (left ? f * w : w - f * w)
     backDoor(k, x(0.24), grade(x(0.24)) + 0.05, doorTint)
@@ -164,8 +140,19 @@ function back(k: Kit, site: Feature, h: House, s: Section, deep: number, partyAt
       [w, base],
     ]
     if (h.wing === 'own') line.push([w, eave], [w / 2, top - 0.04], [0, eave])
-    else line.push(...((left ? [[w, top - 0.04], [0, eave]] : [[w, eave], [0, top - 0.04]]) as Vec2[]))
-    cut(k, line, [], gault)
+    else
+      line.push(
+        ...((left
+          ? [
+              [w, top - 0.04],
+              [0, eave],
+            ]
+          : [
+              [w, eave],
+              [0, top - 0.04],
+            ]) as Vec2[])
+      )
+    brickwork(k, line)
     const x = left ? w * 0.42 : w * 0.58
     light(k, x, 1, 0.95, 2.3, true)
     if (h.no % 4 === 1) {
@@ -179,58 +166,54 @@ function back(k: Kit, site: Feature, h: House, s: Section, deep: number, partyAt
   // Blind walls against the plain neighbours and at the open end of No. 21.
   if (h.no === 16)
     onFace(k, site, level, c.party, c.left, (w, base) =>
-      cut(
-        k,
-        [
-          [0, base],
-          [w, base],
-          [w, rim],
-          [w - s.crest, s.ridge - 0.05],
-          [w - inside(top), top - 0.03],
-          [0, top - 0.03],
-        ],
-        [],
-        gault
-      )
+      brickwork(k, [
+        [0, base],
+        [w, base],
+        [w, rim],
+        [w - s.crest, s.ridge - 0.05],
+        [w - inside(top), top - 0.03],
+        [0, top - 0.03],
+      ])
     )
   if (h.no === 27)
     onFace(k, site, level, c.right, c.main, (w, base) =>
-      cut(
-        k,
-        [
-          [0, base],
-          [w, base],
-          [w, rim],
-          [s.crest, s.ridge - 0.05],
-          [0, rim],
-        ],
-        [],
-        gault
-      )
+      brickwork(k, [
+        [0, base],
+        [w, base],
+        [w, rim],
+        [s.crest, s.ridge - 0.05],
+        [0, rim],
+      ])
     )
   if (h.no === 21)
     onFace(k, site, level, c.right, c.party, (w, base) => {
-      cut(
-        k,
-        [
-          [0, base],
-          [w, base],
-          [w, eave],
-          [deep, eave],
-          [deep, rim],
-          [s.crest, s.ridge - 0.05],
-          [0, rim],
-        ],
-        [],
-        gault
-      )
+      brickwork(k, [
+        [0, base],
+        [w, base],
+        [w, eave],
+        [deep, eave],
+        [deep, rim],
+        [s.crest, s.ridge - 0.05],
+        [0, rim],
+      ])
       k.box((deep + w) / 2, eave - 0.04, 0.12, w - deep, 0.1, 0.12, iron)
       // Lead along the edge of the slates.
       for (const [d, y, e, z] of [
         [-0.1, s.eaves, s.crest, s.ridge],
         [s.crest, s.ridge, deep + 0.1, s.eaves],
       ])
-        k.box((d + e) / 2, (y + z) / 2, 0.03, Math.hypot(e - d, z - y), 0.09, 0.1, lead, 0, 0, Math.atan2(z - y, e - d))
+        k.box(
+          (d + e) / 2,
+          (y + z) / 2,
+          0.03,
+          Math.hypot(e - d, z - y),
+          0.09,
+          0.1,
+          lead,
+          0,
+          0,
+          Math.atan2(z - y, e - d)
+        )
       light(k, deep + 2.4, 0.7, 3.4, 4.5)
       light(k, deep + 5.4, 0.7, 1.1, 2.2)
     })
@@ -251,7 +234,17 @@ function back(k: Kit, site: Feature, h: House, s: Section, deep: number, partyAt
         const edge = (d: number) => (e === out ? line(d) : rib(d)) + e * 0.14
         const y = eave - 0.14 * fall
         const i = deep - 0.05
-        skin(k, [[edge(i), y, -i], [edge(end), y, -end], [mid(end), top, -end], [mid(i), top, -i]], [e, 2, 0], slates)
+        skin(
+          k,
+          [
+            [edge(i), y, -i],
+            [edge(end), y, -end],
+            [mid(end), top, -end],
+            [mid(i), top, -i],
+          ],
+          [e, 2, 0],
+          slates
+        )
       }
       k.box(mid(deep + 4), top + 0.03, -(deep + end) / 2, 0.18, 0.1, end - deep, 'slate:#8f9198')
       return
@@ -274,7 +267,17 @@ function back(k: Kit, site: Feature, h: House, s: Section, deep: number, partyAt
     if (h.wing === 'loft') {
       // Cheek of the raised attic above the main slates.
       const u = line(deep)
-      skin(k, [[u, s.eaves, -deep - 0.02], [u, eave, -deep - 0.02], [u, eave, -inside(eave)], [u, s.eaves, -deep + 0.4]], [out, 0, 0], slates)
+      skin(
+        k,
+        [
+          [u, s.eaves, -deep - 0.02],
+          [u, eave, -deep - 0.02],
+          [u, eave, -inside(eave)],
+          [u, s.eaves, -deep + 0.4],
+        ],
+        [out, 0, 0],
+        slates
+      )
     } else {
       k.box(rib(deep + 3), top + 0.03, -(j + end) / 2, 0.2, 0.1, end - j, 'slate:#8f9198')
       // One stack stands on the end of each shared ridge.
@@ -293,20 +296,15 @@ function cornerElevation(k: Kit, site: Feature, a: Vec2, b: Vec2, s: Section, de
       half = deep + 0.2 - cornerGable.ridge,
       slope = (s.ridge - s.eaves) / half,
       run = (s.ridge - 0.05 - rim) / slope
-    cut(
-      k,
-      [
-        [0, base],
-        [w, base],
-        [w, rim],
-        [c + run, rim],
-        [c, s.ridge - 0.05],
-        [Math.max(0, c - run), rim],
-        [0, rim],
-      ],
-      [],
-      gault
-    )
+    brickwork(k, [
+      [0, base],
+      [w, base],
+      [w, rim],
+      [c + run, rim],
+      [c, s.ridge - 0.05],
+      [Math.max(0, c - run), rim],
+      [0, rim],
+    ])
     const [d0, d1, reach] = cornerSide.stack,
       m = at((d0 + d1) / 2),
       wide = d1 - d0
@@ -347,15 +345,46 @@ function cornerElevation(k: Kit, site: Feature, a: Vec2, b: Vec2, s: Section, de
       k.box(bay + e * (bw / 2 - 0.05), 1.5, 0.04, 0.1, 1.95, 0.12, white)
       for (const y of [0.6, 1.82, 2.45]) k.box(bay + e * (bw / 2 - 0.05), y, out / 2, 0.11, 0.1, out, white)
     }
-    for (let i = 0; i < 4; i++) k.box(bay + ((i + 0.5) / 4 - 0.5) * (bw - 0.1), 2.13, out - 0.09, 0.016, 0.55, 0.03, iron)
+    for (let i = 0; i < 4; i++)
+      k.box(bay + ((i + 0.5) / 4 - 0.5) * (bw - 0.1), 2.13, out - 0.09, 0.016, 0.55, 0.03, iron)
     k.box(bay, 2.6, out / 2 + 0.03, bw + 0.1, 0.22, out + 0.08, white)
     k.box(bay, 2.75, out / 2 + 0.07, bw + 0.28, 0.09, out + 0.2, iron)
     const [l, r, f, y] = [bay - bw / 2 - 0.16, bay + bw / 2 + 0.16, out + 0.18, 2.8]
-    skin(k, [[l, y, f], [r, y, f], [r - 0.75, 3.5, 0.01], [l + 0.75, 3.5, 0.01]], [0, 1, 1], slates)
-    skin(k, [[l, y, f], [l + 0.75, 3.5, 0.01], [l, y, 0]], [-1, 1, 0], slates)
-    skin(k, [[r, y, f], [r - 0.75, 3.5, 0.01], [r, y, 0]], [1, 1, 0], slates)
+    skin(
+      k,
+      [
+        [l, y, f],
+        [r, y, f],
+        [r - 0.75, 3.5, 0.01],
+        [l + 0.75, 3.5, 0.01],
+      ],
+      [0, 1, 1],
+      slates
+    )
+    skin(
+      k,
+      [
+        [l, y, f],
+        [l + 0.75, 3.5, 0.01],
+        [l, y, 0],
+      ],
+      [-1, 1, 0],
+      slates
+    )
+    skin(
+      k,
+      [
+        [r, y, f],
+        [r - 0.75, 3.5, 0.01],
+        [r, y, 0],
+      ],
+      [1, 1, 0],
+      slates
+    )
     // White name plate, seen in 2008 (Geograph 767940).
-    k.sign((m + wide / 2 + w) / 2 + 0.1, 3.02, 0.03, 1.2, 0.17, 'ST JOHN’S ROAD', '#e8e6dc', '#23252a', 0, { border: true })
+    k.sign((m + wide / 2 + w) / 2 + 0.1, 3.02, 0.03, 1.2, 0.17, 'ST JOHN’S ROAD', '#e8e6dc', '#23252a', 0, {
+      border: true,
+    })
     bargeboards(k, c, [half, half], s.eaves, s.ridge + 0.02, 0.36, 0.36)
     finial(k, c, s.ridge + 0.05, 0.3)
   })
@@ -406,7 +435,13 @@ export function garden(k: Kit, g: Garden, h: Pick<House, 'no' | 'hand' | 'kind'>
     const x = bay[0] + ((bay[1] - bay[0]) * (i + 0.5)) / 3
     // The middle of the bay leaves only a narrow bed behind the wall.
     const [px, pz] = place([x, g.near > 1.7 ? out2(g, x) - 0.62 : i === 1 ? g.near - 0.32 : g.near - 0.45])
-    shrub(k, px, pz, i === 1 && g.near < 1.7 ? 0.4 : 0.5 + ((h.no + i * 2) % 4) * 0.09, beds[(h.no + i * 2) % beds.length])
+    shrub(
+      k,
+      px,
+      pz,
+      i === 1 && g.near < 1.7 ? 0.4 : 0.5 + ((h.no + i * 2) % 4) * 0.09,
+      beds[(h.no + i * 2) % beds.length]
+    )
   }
   if (h.no !== 22 || h.kind !== 'timber') return
   // Short black railings on the wall of the corner house.
@@ -417,7 +452,8 @@ export function garden(k: Kit, g: Garden, h: Pick<House, 'no' | 'hand' | 'kind'>
         const l = Math.hypot(b[0] - a[0], b[1] - a[1]),
           n = Math.round(l / 0.14)
         for (const y of [wallHigh + 0.12, wallHigh + 0.42]) k.box(0, y, 0, l, 0.03, 0.03, 'metal:#26282a')
-        for (let i = 0; i <= n; i++) k.box((i / n - 0.5) * l, wallHigh + 0.24, 0, 0.018, 0.52, 0.018, 'metal:#26282a')
+        for (let i = 0; i <= n; i++)
+          k.box((i / n - 0.5) * l, wallHigh + 0.24, 0, 0.018, 0.52, 0.018, 'metal:#26282a')
       })
     )
   })

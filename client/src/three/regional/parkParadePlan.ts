@@ -7,8 +7,8 @@ import { solidBox, solidLine, frameOf, type Solid } from './solidSpans'
 // The mapped fronts of Park Parade stand so near the middle of the street that no front
 // garden is left between them and the pavement. Photographs show gardens of about two
 // metres. The houses are drawn 1.3 m behind the mapped front, with the garden wall on it.
-// Nos 1 to 15 and 28 belong to the same rows. Their builders should use the same setback
-// and then drop `closing` below, which hides the step to their plain blocks.
+// Nos 1 to 15 and 28 belong to the same rows and should take the same setback one day. Until
+// then the plain blocks beside No. 16 and No. 27 show their side walls in the gardens.
 export const setback = 1.3
 
 export type Kind = 'stone' | 'timber' | 'red'
@@ -25,14 +25,12 @@ export type House = {
   timber?: string
   /** Shape of the wing: half of a gable shared with the neighbour, its own gable, or a raised loft. */
   wing: 'half' | 'own' | 'loft'
-  /** The party side of a neighbour that is still a plain block. */
-  closing?: true
 }
 const stone = { kind: 'stone', wing: 'half' } as const,
   timber = { kind: 'timber', wing: 'half' } as const
 /** From left to right as seen from Jesus Green. */
 export const parade: House[] = [
-  { ...stone, no: 16, id: 'w100421537', hand: -1, top: 'dormer', door: '#8fb0b2', closing: true },
+  { ...stone, no: 16, id: 'w100421537', hand: -1, top: 'dormer', door: '#8fb0b2' },
   { ...stone, no: 17, id: 'w100421534', hand: 1, top: 'gable', door: '#1d1e20' },
   { ...stone, no: 18, id: 'w100421532', hand: -1, top: 'dormer', door: '#6d1f27' },
   { ...stone, no: 19, id: 'w100421555', hand: 1, top: 'dormer', door: '#22335c' },
@@ -43,7 +41,7 @@ export const parade: House[] = [
   { ...timber, no: 24, id: 'w100421539', hand: 1, top: 'dormer', door: '#5d3a22', timber: '#a4622f' },
   { ...timber, no: 25, id: 'w100421542', hand: -1, top: 'gable', door: '#22335c' },
   { ...timber, no: 26, id: 'w100421544', hand: 1, top: 'dormer', door: '#1d1e20', wing: 'loft' },
-  { ...timber, no: 27, id: 'w100421549', hand: -1, top: 'dormer', door: '#1f3b30', wing: 'loft', closing: true },
+  { ...timber, no: 27, id: 'w100421549', hand: -1, top: 'dormer', door: '#1f3b30', wing: 'loft' },
 ]
 export const johnsId = 'w172404658'
 /** From left to right as seen from St John's Road: No. 13 is next to Park Parade. */
@@ -120,23 +118,25 @@ export const parkParadeRings = (points: (id: string) => Vec2[]) => {
     if (h.no === 22) {
       const l = length(c.left, c.main),
         d: Vec2 = [(c.main[0] - c.left[0]) / l, (c.main[1] - c.left[1]) / l]
-      const at = (u: number, v: number): Vec2 => [c.left[0] + u * d[0] + v * d[1], c.left[1] + u * d[1] - v * d[0]]
+      const at = (u: number, v: number): Vec2 => [
+        c.left[0] + u * d[0] + v * d[1],
+        c.left[1] + u * d[1] - v * d[0],
+      ]
       for (const [from, to, out] of [cornerSide.bay, cornerSide.stack])
         side.push(at(to, 0), at(to, out), at(from, out), at(from, 0))
     }
     rings.push([
       h.id,
-      h.hand < 0 ? [c.party, ...front, c.main, c.jog, c.wing] : [c.wing, c.jog, c.main, ...side, ...front, c.party],
+      h.hand < 0
+        ? [c.party, ...front, c.main, c.jog, c.wing]
+        : [c.wing, c.jog, c.main, ...side, ...front, c.party],
     ])
   }
   const p = points(johnsId)
   if (p.length === 24) {
     const [a, b] = [p[22], p[23]],
       w = length(a, b) / johns.length
-    rings.push([
-      johnsId,
-      [...p.slice(0, 23), ...johns.flatMap((h, i) => bayCorners(a, b, i * w, w, h)), p[23]],
-    ])
+    rings.push([johnsId, [...p.slice(0, 23), ...johns.flatMap((h, i) => bayCorners(a, b, i * w, w, h)), p[23]]])
   }
   return rings
 }
@@ -144,8 +144,23 @@ export const parkParadeRings = (points: (id: string) => Vec2[]) => {
 export const wallHigh = 0.62,
   gate = 1.02
 /** A front garden in the frame of its front: x along it, z out to the street. */
-export type Garden = { a: Vec2; b: Vec2; w: number; walls: [Vec2, Vec2][]; near: number; far: number; gate: number }
-function garden(a: Vec2, b: Vec2, hand: 1 | -1, near: number, far: number, ends: { l?: boolean; r?: boolean }): Garden {
+export type Garden = {
+  a: Vec2
+  b: Vec2
+  w: number
+  walls: [Vec2, Vec2][]
+  near: number
+  far: number
+  gate: number
+}
+function garden(
+  a: Vec2,
+  b: Vec2,
+  hand: 1 | -1,
+  near: number,
+  far: number,
+  ends: { l?: boolean; r?: boolean }
+): Garden {
   const w = length(a, b),
     out = (x: number) => near + ((far - near) * x) / w
   const door = hand > 0 ? doorAt(w) : w - doorAt(w)

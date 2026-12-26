@@ -12,13 +12,13 @@ import { cut, downpipe, reveal, stack } from './tenisonMasonry'
 // the left, y is metres above the pavement and -z is the depth behind the wall.
 // `u` counts from the party wall on the side of the bay, so mirrored houses share all sizes.
 type P3 = [number, number, number]
-export const gault = 'stock:#efe9da',
-  red = 'brick:#dfa99e',
-  stone = 'stone:#dcc193',
+export const gault = 'stock:#f7ffe8',
+  red = 'brick:#e6c0b2',
+  stone = 'stone:#f6e3c4',
   slates = 'slate:#b9bcc6',
-  clay = 'matte:#a5523f',
+  clay = 'matte:#9c6555',
   buffPot = '#c8a06b',
-  redPot = '#a8533d',
+  redPot = '#a5604a',
   white = '#ece9df',
   iron = 'matte:#24262a',
   lead = 'metal:#aeb6bd'
@@ -31,6 +31,10 @@ const both = [-1, 1] as const
 export type Section = { eaves: number; ridge: number; crest: number }
 export const paradeSection: Section = { eaves: 6, ridge: 9.6, crest: 4.5 },
   johnsSection: Section = { eaves: 6.2, ridge: 9.5, crest: 3.9 }
+/** The pale brick is brighter than its scan. Only flat faces can take that light, boxes stay darker. */
+const pale = 1.3
+export const brickwork = (k: Kit, outline: Vec2[], holes: Vec2[][] = [], tint = gault) =>
+  cut(k, outline, holes, tint, 0, tint === gault ? pale : 1)
 const pitchOf = ({ eaves, ridge, crest }: Section) => (ridge - eaves) / (crest + over)
 const rearPitch = ({ eaves, ridge, crest }: Section, deep: number) => (ridge - eaves) / (deep - crest + over)
 
@@ -174,7 +178,9 @@ function skirt(
   for (const i of [0, 1, 2])
     skin(
       k,
-      [p[i], p[i + 1], q[i + 1], q[i]].filter((v, j, all) => !j || Math.hypot(...v.map((e, n) => e - all[j - 1][n])) > 1e-3),
+      [p[i], p[i + 1], q[i + 1], q[i]].filter(
+        (v, j, all) => !j || Math.hypot(...v.map((e, n) => e - all[j - 1][n])) > 1e-3
+      ),
       [i - 1, 0.6, 1],
       tint
     )
@@ -196,7 +202,7 @@ function masonryBay(k: Kit, c: number, kind: 'stone' | 'red', base: number, { ea
     const wide = side ? 0.66 : 0.86,
       m = w / 2
     const flat = (low: number, high: number, paint: string, holes: Vec2[][] = []) =>
-      cut(
+      brickwork(
         k,
         [
           [0, low],
@@ -256,24 +262,20 @@ function timberBay(k: Kit, c: number, base: number, paint: string, peak: number,
       const each = w / 2 - 0.16
       for (const s of both) {
         const x = m + s * (w / 4 - 0.02)
-        for (const f of [-0.17, 0.17]) k.box(x + f * each, (transom + head) / 2, -0.055, 0.016, head - transom - 0.12, 0.02, iron)
+        for (const f of [-0.17, 0.17])
+          k.box(x + f * each, (transom + head) / 2, -0.055, 0.016, head - transom - 0.12, 0.02, iron)
         k.box(x, (transom + head) / 2, -0.055, each, 0.016, 0.02, iron)
       }
     })
   const flat = (shape: typeof wide, low: number, high: number, d: number, tint = paint, z = 0) =>
     faces(k, c, shape, (w) => k.box(w / 2, (low + high) / 2, z, w + z * 0.9, high - low, d, tint))
   faces(k, c, wide, (w) =>
-    cut(
-      k,
-      [
-        [0, base],
-        [w, base],
-        [w, 0.42],
-        [0, 0.42],
-      ],
-      [],
-      gault
-    )
+    brickwork(k, [
+      [0, base],
+      [w, base],
+      [w, 0.42],
+      [0, 0.42],
+    ])
   )
   flat(wide, 0.4, 0.52, 0.2, paint, 0.05)
   flat(wide, 0.52, 0.62, 0.16, paint, 0.02)
@@ -421,7 +423,15 @@ export function finial(k: Kit, x: number, y: number, z: number, tint = clay) {
   k.cyl(x, y + 0.52, z, 0.02, 0.06, 0.12, tint, 6)
 }
 /** Black boards up both slopes of a gable, with the underside of the deep overhang. */
-export function bargeboards(k: Kit, c: number, half: [number, number], foot: number, top: number, z: number, deep: number) {
+export function bargeboards(
+  k: Kit,
+  c: number,
+  half: [number, number],
+  foot: number,
+  top: number,
+  z: number,
+  deep: number
+) {
   both.forEach((e, i) => {
     const run = half[i],
       rise = top - foot
@@ -483,10 +493,10 @@ export function front(k: Kit, h: Shell, s: Section, base: number, grade: (x: num
   const o = door(k, X(at), floor, h.door, 'plain', { w: 0.95, high: 2.46 })
   holes.push(hole(o.x, o.w, o.sill, o.head))
   reveal(k, holes[0], 0, -o.depth, kind === 'stone' ? stone : gault)
-  if (h.number)
-    k.sign(X(at), 2.27, -0.09, 0.2, 0.17, h.number, 'transparent', '#e9e6da', 0, { weight: 500 })
+  if (h.number) k.sign(X(at), 2.27, -0.09, 0.2, 0.17, h.number, 'transparent', '#e9e6da', 0, { weight: 500 })
   const gaps: [number, number, number, number][] = []
-  const gap = (x: number, wide: number, low: number, high: number) => gaps.push([x - wide / 2, x + wide / 2, low, high])
+  const gap = (x: number, wide: number, low: number, high: number) =>
+    gaps.push([x - wide / 2, x + wide / 2, low, high])
   gap(X(at), 1, 0, kind === 'stone' ? 2.86 : 2.72)
   if (kind === 'stone') {
     const upper = sash(k, X(up), 0.92, 3.62, eaves - 0.74, { lights: 1, lining: gault })
@@ -519,13 +529,21 @@ export function front(k: Kit, h: Shell, s: Section, base: number, grade: (x: num
   ]
   if (gabled) {
     const run = (top - 0.05 - rim) / slope
-    line.push([c + run, rim], [c, top - 0.05], [Math.max(0, c - run), Math.max(rim, top - 0.05 - slope * Math.min(c, run))])
+    line.push(
+      [c + run, rim],
+      [c, top - 0.05],
+      [Math.max(0, c - run), Math.max(rim, top - 0.05 - slope * Math.min(c, run))]
+    )
     if (c - run > 0.02) line.push([0, rim])
   } else line.push([0, rim])
   // A small sash in the gable sits on the roof of the bay.
   if (gabled) {
     const attic =
-      kind === 'stone' ? ([0.5, 6.85, 7.95] as const) : kind === 'timber' ? ([0.62, 6.52, 7.62] as const) : ([0.74, 7.15, 8.1] as const)
+      kind === 'stone'
+        ? ([0.5, 6.85, 7.95] as const)
+        : kind === 'timber'
+          ? ([0.62, 6.52, 7.62] as const)
+          : ([0.74, 7.15, 8.1] as const)
     const [wide, low, high] = attic
     holes.push(
       sash(k, X(c), wide, low, high, {
@@ -544,11 +562,10 @@ export function front(k: Kit, h: Shell, s: Section, base: number, grade: (x: num
       }
     }
   }
-  cut(
+  brickwork(
     k,
     line.map(([u, y]): Vec2 => [X(u), y]),
-    holes,
-    gault
+    holes
   )
   const [l, r] = [X(c + half), X(w)].sort((p, q) => p - q)
   bands(k, kind, l, r, gaps)
@@ -566,7 +583,14 @@ export function front(k: Kit, h: Shell, s: Section, base: number, grade: (x: num
     strip(k, a, b, eaves + 0.0, 0.11, 0.12, iron, 0.2)
   }
   if (kind === 'timber') {
-    timberBay(k, X(c), base, h.timber ?? white, gabled ? 6.4 : 6.62, gabled ? 0.01 : -((6.62 - eaves) / pitchOf(s) - over))
+    timberBay(
+      k,
+      X(c),
+      base,
+      h.timber ?? white,
+      gabled ? 6.4 : 6.62,
+      gabled ? 0.01 : -((6.62 - eaves) / pitchOf(s) - over)
+    )
     porch(k, h, X)
   } else {
     masonryBay(k, X(c), kind, base, s)
@@ -583,12 +607,26 @@ function porch(k: Kit, h: Shell, X: (u: number) => number) {
     out = 0.84
   const slab = (y: number, z: number, u: number): P3 => [X(u), y, z]
   skin(k, [slab(2.74, out, from), slab(2.74, out, w), slab(3.38, 0, w), slab(3.38, 0, from)], [0, 1, 1], slates)
-  skin(k, [slab(2.7, out, from), slab(2.7, out, w), slab(3.34, 0, w), slab(3.34, 0, from)], [0, -1, -1], '#cfc9bb')
+  skin(
+    k,
+    [slab(2.7, out, from), slab(2.7, out, w), slab(3.34, 0, w), slab(3.34, 0, from)],
+    [0, -1, -1],
+    '#cfc9bb'
+  )
   const mid = X((from + w) / 2)
   k.box(mid, 2.7, out - 0.03, w - from, 0.12, 0.07, iron)
   k.box(mid, 3.4, 0.03, w - from, 0.06, 0.08, lead)
   const side = X(from + 0.06)
-  skin(k, [[side, 2.7, out], [side, 2.7, 0], [side, 3.36, 0]], [X(0) - X(1), 0, 0], iron)
+  skin(
+    k,
+    [
+      [side, 2.7, out],
+      [side, 2.7, 0],
+      [side, 3.36, 0],
+    ],
+    [X(0) - X(1), 0, 0],
+    iron
+  )
   k.box(side, 2.62, 0.4, 0.07, 0.09, 0.78, iron)
   k.rod(side, 1.95, 0.05, side, 2.58, 0.66, 0.035, iron, 5)
 }
@@ -602,7 +640,13 @@ function bayRoof(k: Kit, x: number, kind: 'stone' | 'red', s: Section, gabled: b
       k.box(w / 2, s.eaves + 0.16, -0.02, w + 0.03, 0.3, 0.16, stone)
       k.box(w / 2, s.eaves + 0.34, 0.02, w + 0.1, 0.08, 0.28, stone)
     })
-    skirt(k, x, { ...bays.stone, y: s.eaves + 0.2 }, { half: 1, front: 0.4, out: 0.01, y: s.eaves + 0.42 }, lead)
+    skirt(
+      k,
+      x,
+      { ...bays.stone, y: s.eaves + 0.2 },
+      { half: 1, front: 0.4, out: 0.01, y: s.eaves + 0.42 },
+      lead
+    )
     return
   }
   const rise = gabled ? 0.95 : 1.02,
@@ -636,7 +680,12 @@ export function roof(k: Kit, h: Shell, s: Section, side = false) {
   const corner = h.top === 'corner',
     from = corner ? c : 0
   skin(k, [P(from, -over, eaves), P(w, -over, eaves), P(w, ci, ridge), P(from, ci, ridge)], [0, 1, 1], slates)
-  skin(k, [P(from, deep + over, eaves), P(w, deep + over, eaves), P(w, ci, ridge), P(from, ci, ridge)], [0, 1, -1], slates)
+  skin(
+    k,
+    [P(from, deep + over, eaves), P(w, deep + over, eaves), P(w, ci, ridge), P(from, ci, ridge)],
+    [0, 1, -1],
+    slates
+  )
   const plain = h.kind === 'stone'
   crest(k, P(from, ci, ridge), P(w, ci, ridge), plain)
   if (h.top === 'dormer') return
@@ -679,16 +728,41 @@ export function roof(k: Kit, h: Shell, s: Section, side = false) {
     const inner = 2 * c - foot
     const back = side ? cornerGable.ridge : deep + 0.32
     const far = deep + over
-    skin(k, [P(foot, -lip, eaves), P(foot, side ? back : back, eaves), P(c, back, top), P(c, -lip, top)], [-dir, 1, 0], slates)
+    skin(
+      k,
+      [P(foot, -lip, eaves), P(foot, side ? back : back, eaves), P(c, back, top), P(c, -lip, top)],
+      [-dir, 1, 0],
+      slates
+    )
     if (side) {
-      skin(k, [P(inner, -lip, eaves), P(inner, far, eaves), P(c, back, top), P(c, -lip, top)], [dir, 1, 0], slates)
+      skin(
+        k,
+        [P(inner, -lip, eaves), P(inner, far, eaves), P(c, back, top), P(c, -lip, top)],
+        [dir, 1, 0],
+        slates
+      )
       const near = back - (far - back)
-      skin(k, [P(-0.36, back, top), P(c, back, top), P(inner, far, eaves), P(-0.36, far, eaves)], [0, 1, -1], slates)
-      skin(k, [P(-0.36, back, top), P(c, back, top), P(c - (c - foot), near, eaves), P(-0.36, near, eaves)], [0, 1, 1], slates)
+      skin(
+        k,
+        [P(-0.36, back, top), P(c, back, top), P(inner, far, eaves), P(-0.36, far, eaves)],
+        [0, 1, -1],
+        slates
+      )
+      skin(
+        k,
+        [P(-0.36, back, top), P(c, back, top), P(c - (c - foot), near, eaves), P(-0.36, near, eaves)],
+        [0, 1, 1],
+        slates
+      )
       crest(k, P(-0.36, back, top), P(c, back, top))
       crest(k, P(c, -lip, top), P(c, back, top))
     } else {
-      skin(k, [P(inner, -lip, eaves), P(inner, back, eaves), P(c, back, top), P(c, -lip, top)], [dir, 1, 0], slates)
+      skin(
+        k,
+        [P(inner, -lip, eaves), P(inner, back, eaves), P(c, back, top), P(c, -lip, top)],
+        [dir, 1, 0],
+        slates
+      )
       crest(k, P(c, -lip, top), P(c, back, top))
     }
   }

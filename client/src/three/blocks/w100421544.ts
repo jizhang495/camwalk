@@ -10,7 +10,7 @@ const model: BuildingDetail = {
   id: 'w100421544',
   name: '26 Park Parade',
   partOf: 'w100421548',
-  view: [102.97, -801.00, 95.66, -803.70, 3.4],
+  view: [102.97, -801.0, 95.66, -803.7, 3.4],
   mass: (k, site) => paradeHouse(k, site, 26),
 }
 export default model
