@@ -54,7 +54,7 @@ const front: Omit<HomeRow, 'homes'> = {
   potColour: '#a4532f',
   garden: 'wall',
   // The front walls stand right behind the footway.
-  footway: 4.6,
+  footway: 4.4,
   divider: 'wall',
   rear: false,
 }
@@ -62,7 +62,7 @@ const front: Omit<HomeRow, 'homes'> = {
 export default {
   // About 1.5 m in the photographs. The mapped way runs 1.1 m north of the true
   // middle, so a little less leaves room for the front walls on the north side.
-  footway: 1.4,
+  footway: 1.2,
   posts: [
     [0, 1, 16, 'lamp'],
     [0, 1, 44.9, 'lamp'],
@@ -158,6 +158,7 @@ export default {
             quoins: red,
             walls: { right: blank },
             upper: 'painted:#e9e7df',
+            sides: gault,
             split: 3.2,
             paint: '#a3322a',
             porch: 'lean',
@@ -174,6 +175,8 @@ export default {
     {
       ...front,
       edge: 0,
+      // 0.4 m behind the measured front. Nearer the street the kit leaves out the front walls.
+      setBack: 0.2,
       depth: 7.4,
       yard: { deep: 12, kind: 'fence', gate: 'none' },
       levels: [11.9, 13.87],
@@ -224,7 +227,7 @@ export default {
               { at: [0, 2.2, 7.4, 11], wing: [4.9, 6, 'shed'] },
               { at: [2.2, 4, 7.4, 14], wing: [2.6, 3.4, 'shed'] },
               {
-                at: [4, 4.3, 3.1, 4.3],
+                at: [4, 4.3, 3.2, 4.4],
                 wing: { eaves: 7.7, trim: '#a8573c', walls: { front: blank, right: blank, rear: blank } },
               },
               {
