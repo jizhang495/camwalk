@@ -16,7 +16,7 @@ import type { BuildingDetail } from './types'
 // the back from Castle Mound in May 2015, https://www.geograph.org.uk/photo/4502360
 // Measured: the roof in the Environment Agency 1 m survey of 11 December 2019.
 // Estimates: the lengths of wall between the bays, from the perspective of the
-// front view, the rear wing beyond its glazed gable, and the depth of the planter,
+// front view, dark frames at the back, which were red in 2015, the rear wing beyond its glazed gable, and the depth of the planter,
 // which is narrower here because the mapped pavement runs close to the wall.
 const buff = coat('gault:#c7a878'),
   redBrick = coat('brick:#a05a44'),
@@ -322,11 +322,11 @@ function rear(k: Kit, s: Site, y: number) {
     k.box(u, y + 5.2, 0.2, 2.5, 8.6, 0.5, '#e9e6de')
     for (const v of [1.9, 4.1, 6.3]) {
       k.box(u, y + v + 0.6, 0.47, 2.3, 1.25, 0.06, 'glass:#354153')
-      for (const t of [-1.15, -0.4, 0.4, 1.15]) k.box(u + t, y + v + 0.6, 0.5, 0.1, 1.4, 0.1, '#a2382f')
-      for (const h of [0, 1.25]) k.box(u, y + v + h, 0.5, 2.4, 0.1, 0.1, '#a2382f')
+      for (const t of [-1.15, -0.4, 0.4, 1.15]) k.box(u + t, y + v + 0.6, 0.5, 0.1, 1.4, 0.1, frame)
+      for (const h of [0, 1.25]) k.box(u, y + v + h, 0.5, 2.4, 0.1, 0.1, frame)
     }
     k.tri([u - 1.25, y + 9.5, 0.44], [u + 1.25, y + 9.5, 0.44], [u, y + 11.1, 0.44], 'glass:#354153')
-    for (const t of [-1, 1]) k.box(u + t * 0.62, y + 10.3, 0.48, 2.05, 0.1, 0.1, '#a2382f', 0, 0, -t * 0.91)
+    for (const t of [-1, 1]) k.box(u + t * 0.62, y + 10.3, 0.48, 2.05, 0.1, 0.1, frame, 0, 0, -t * 0.91)
     for (const [from, to, top] of [[p3[0] - split, wide, ridge], [0, p3[0] - split, ridge - 0.6]]) // prettier-ignore
       side(k, s, [from, 0], [to, 0], { tops: [[0, eaves], [(to - from) / 2, top], [to - from, eaves]], bands: [[99, buff]], base: eaves - 0.02 }) // prettier-ignore
   })
