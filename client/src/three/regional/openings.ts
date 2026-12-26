@@ -2,6 +2,7 @@ import { yorkMarksRings } from './yorkMarksPlan'
 import { millId, millRing } from './romseyMillPlan'
 import { janesCeilings, janesRings } from './janesCourtPlan'
 import { wc, wcRing } from './hemingfordPlan'
+import { millRoadEastCeilings, millRoadEastRings } from './millRoadEastPlan'
 import { annsCeilings } from './annsCourtPlan'
 import { libraryCeilings } from './annsLibraryPlan'
 import { catharineRings } from './catharinePlan'
@@ -377,6 +378,9 @@ overhead.push(...libraryCeilings)
 overhead.push(...dollsCloseCeilings)
 // The first floor of the Grafton Centre over its columns.
 overhead.push(...graftonCeilings)
+// The porches of the Cam Foundry on its court and of Brookfields Hospital.
+overhead.push(...millRoadEastCeilings(points))
+for (const [id, ring] of millRoadEastRings(points)) openRings.set(id, ring)
 // The rooms in the tower of Castlebrae.
 overhead.push(...castlebraeCeilings)
 // The flats of Timber Works over the two ways through them.

@@ -18,6 +18,7 @@ import { causewaySolids } from './causewayPlan'
 import { melbourneSolids } from './melbourneRowPlan'
 import { collegeSolids } from './parksideCollegePlan'
 import { parksideSolids } from './parksideRowPlan'
+import { millRoadEastSolids } from './millRoadEastPlan'
 import { napierSolids } from './napierPlan'
 import { timberSolids } from './timberWorksPlan'
 import { newParkSolids } from './newParkPlan'
@@ -243,4 +244,5 @@ export const regionalWalls = [
   ...philipsMillSolids,
   ...houseSolids,
   ...wcSolids,
+  ...millRoadEastSolids,
 ]
