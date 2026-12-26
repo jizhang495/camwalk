@@ -7,7 +7,6 @@ import {
   apron,
   concrete,
   glazed,
-  pane,
   plate,
   seam,
   shield,

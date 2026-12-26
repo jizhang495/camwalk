@@ -16,7 +16,7 @@ import type { StreetStudy } from '../streetStudies'
 //   .../143338517, .../149937419 and .../150282704
 // 61 to 69 follow the terrace opposite, 72 to 92, in .../171002717, .../174155708 and
 // .../88299462: one sash over each bay and flat stone window heads. Its door arches are of
-// red brick, which the kit cannot draw below stone window heads.
+// red brick. The kit has none below stone window heads, so kimberleyDoors.ts draws them.
 // Aylestone Road is known only from the De Freville Conservation Area Appraisal of May 2020
 // (https://www.greatercambridgeplanning.org/media/etxlayzq/de-freville-2020.pdf): low stone
 // bays, some of them painted, and recessed doors on the south side, plainer and earlier

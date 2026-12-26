@@ -5,8 +5,10 @@ import { dim, panel, type Coat } from './homeFinish'
 import { door } from './perneHouses'
 import { wall, type Bed, type Plane } from './planBlocks'
 
-// Openings and walls for low yard buildings that nobody can see from a street.
-// Each wall takes a short list of openings: [kind, middle, width, foot, height].
+// Openings and walls for plain brick buildings without a photograph: low ranges
+// in yards which nobody can see from a street, and the small house at 1 Montague
+// Road, whose gable faces the road. Each wall takes a short list of openings:
+// [kind, middle, width, foot, height].
 export type Gap = [kind: 'sash' | 'glass' | 'boards' | 'door', x: number, w: number, low: number, h: number]
 export type Look = { brick: Coat; frame: string; paint: string; sill: string }
 

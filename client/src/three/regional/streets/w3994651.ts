@@ -17,8 +17,8 @@ import type { StreetStudy } from '../streetStudies'
 // Appraisal of May 2020 describes the rest: buff brick with red dressings, plainer than
 // the neighbouring roads, slate roofs with terracotta crests, low walls and hedges
 // (https://www.greatercambridgeplanning.org/media/etxlayzq/de-freville-2020.pdf).
-// Estimates: the fronts of 2, 4, 15, 20 to 26, 31, 33, 35, 37 to 50, 45 and 47, door sides
-// where no picture shows them, door colours and most front gardens.
+// Estimates: the fronts of 2, 4, 15, 20 to 26 on the even side, 31, 33, 35, and 37 to 50 without
+// 38 and 40, door sides where no picture shows them, door colours and most front gardens.
 type Piece = NonNullable<HomeChange['add']>[number]
 /** Rooms behind the main roof: left, right, front and back, then the low and high side of their roof. */
 const wing = (

@@ -1,4 +1,3 @@
-import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
 import { feet, slantedGardens, until, type Slanted } from '../../slantedGardens'
 import { guards, merge, type Yard } from '../../yardPlan'
