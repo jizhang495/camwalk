@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Veterinary Anatomy main door D041-A",
+      "address": "Downing Site, Tennis Court Road, Cambridge CB2 3DY",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/department-of-physiology-development-and-neuroscience-veterinary-anatomy-building",
+      "windows": "AccessAble main entrance photograph dated 12 August 2024 shows the raised VETERINARY ANATOMY lettering, gold-brown stone jambs, paired purple-brown doors with long glazed panels and metal kick plates. The approach photographs show two lower rows of grouped windows, twin bands, three rows of taller metal casements, a pale bent flue and a roof screen. The rear door picture shows an off-white pair with a single glazed panel."
+    }
+  ],
+  "issues": [
+    "The guide gives Tennis Court Road for access. The OSM footprint carries the wider site's Downing Street address. The upper plant screen follows the high strip on the survey. The lower service enclosure, ductwork and window divisions are simplified. Most of the west elevation, the precise position of its sunken door and the junction with Anatomy remain estimates."
+  ]
+}

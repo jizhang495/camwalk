@@ -1,0 +1,31 @@
+{
+  "frontages": [
+    {
+      "name": "Physiology west bows, north lawn and main door D034",
+      "address": "Downing Site, Downing Street, Cambridge",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/department-of-physiology-development-and-neuroscience-physiology-building",
+      "windows": "AccessAble exterior and main entrance photographs dated 5 August 2024 show two projecting stone bays above four arched windows, paired gable slits, a dark metal spiral stair, a pediment over four columns and the low entrance with round lamps. The oak leaves have small square panes and crossed glazing bars in the three top lights."
+    },
+    {
+      "name": "Spiral fire escape",
+      "address": "Downing Site, Downing Street, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0004/P4050455.html",
+      "windows": "The April 2000 photograph shows the landing positions on the short return. The stair was then painted pale and the later AccessAble images show a dark finish."
+    },
+    {
+      "name": "Mineralogy court",
+      "address": "Downing Site, Downing Street, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6171368.html",
+      "windows": "The 17 June 2000 view towards the corner with Mineralogy shows three tall round heads with prominent keys, an arch above the side entrance, stone string courses and paired upper rows separated by shallow brick pilasters."
+    },
+    {
+      "name": "Southern return facing Psychology",
+      "address": "Downing Site, Downing Street, Cambridge",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/department-of-psychology-psychology-building",
+      "windows": "In the 7 August 2024 approach photograph the block north of the workshop has a strip of top lights in a patinated metal surround over pale framed casements. The guide also shows a blue service door with a divided fanlight at the end of the workshop lane."
+    }
+  ],
+  "issues": [
+    "The map uses Downing Street for the site. AccessAble gives Downing Place for the approach. Depth of the bows, portico proportions, service elevations, roof details and glazing divisions are estimates. The return nearest the workshop is partly hidden. The external stair is simplified to three exposed turns with services against the wall at pavement level. The narrow D034-A service door is approximate."
+  ]
+}
