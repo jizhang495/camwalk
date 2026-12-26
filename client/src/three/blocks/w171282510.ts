@@ -16,7 +16,7 @@ import type { BuildingDetail } from './types'
 const eaves = 7.7,
   ridge = 10.4,
   upper = 'gault:#b9b78a',
-  lower = 'gault:#b1966c',
+  lower = 'gault:#b8a57d',
   grey = '#b9b9ad',
   iron = 'metal:#232323',
   split = 3.4
@@ -76,12 +76,12 @@ function entrance(k: Kit, o: Opening) {
   const z = -(o.deep ?? 0.3),
     { x, sill: foot, w, h } = o
   plate(k, box(x - w / 2, foot, x + w / 2, foot + h), [], '#8c8c83', z)
-  k.box(x + w * 0.12, foot + h * 0.47, z + 0.03, w * 0.66, h * 0.92, 0.05, '#7c5d42')
+  k.box(x + w * 0.12, foot + h * 0.47, z + 0.03, w * 0.66, h * 0.92, 0.05, '#675443')
   k.box(x + w * 0.2, foot + h * 0.66, z + 0.06, 0.16, 0.62, 0.02, 'glass:#39424a')
   k.box(x - w * 0.36, foot + h * 0.47, z + 0.03, w * 0.2, h * 0.88, 0.04, 'glass:#39424a')
   for (const s of [-1, 1]) k.box(x + s * (w / 2 - 0.05), foot + h / 2, z / 2, 0.1, h, -z - 0.02, grey)
   k.box(x, foot + h - 0.05, z / 2, w, 0.1, -z - 0.02, grey)
-  k.box(x, foot + 0.03, z / 2, w, 0.06, -z, 'stone:#9c8f80')
+  k.box(x, foot + 0.03, z / 2, w, 0.06, -z, '#8f8678')
 }
 
 function street(k: Kit, { w, base, ground, ring }: { w: number; base: number; ground: (x: number) => number; ring: Vec2[] }) {
@@ -108,7 +108,7 @@ function street(k: Kit, { w, base, ground, ring }: { w: number; base: number; gr
   ]
   pierced(k, box(0, base, w, split), lower, [window, ...ways])
   // Paving up to the inner doors.
-  for (const o of ways) k.box(o.x, o.sill - 0.04, -(o.deep ?? 0) / 2 - 0.01, o.w - 0.02, 0.1, (o.deep ?? 0.1) - 0.02, 'stone:#a99c8a')
+  for (const o of ways) k.box(o.x, o.sill - 0.04, -(o.deep ?? 0) / 2 - 0.01, o.w - 0.02, 0.1, (o.deep ?? 0.1) - 0.02, '#a0968a')
   const lights = [tier(1.35, 3.74, 1.22, 3.35, 2, 0.24), { ...tier(3.62, 3.86, 1.5, 3.95, 3, 0.24) }, tier(5.88, 3.88, 1.2, 3.3, 2, 0.22)]
   pierced(k, [[0, split], [w, split], ...ring.slice(2)], upper, lights)
   // The lowest light on the left stands ajar in the photograph.
@@ -117,7 +117,7 @@ function street(k: Kit, { w, base, ground, ring }: { w: number; base: number; gr
   for (const y of [3.75, 4.6]) k.box(1.35, y, y < 4 ? 0.1 : -0.01, 1.1, 0.05, 0.04, grey)
   // Board with the name.
   k.box(w / 2, 3.56, 0.03, w - 0.36, 0.33, 0.06, '#b4b2a6')
-  k.sign(3.62, 3.56, 0.066, 2.35, 0.27, 'THE OLD STABLES', '#b4b2a6', '#2a2927', 0, { height: 0.72, border: false })
+  k.sign(3.62, 3.56, 0.066, 2.35, 0.27, 'THE OLD STABLES', 'transparent', '#2a2927', 0, { height: 0.72, border: false })
   // Hoist: a post on two brackets, an arm and a strut, turned a little to the right.
   const x = 2.5
   for (const y of [4.62, 6.35]) k.box(x - 0.02, y, 0.09, 0.26, 0.34, 0.18, 'metal:#1f1f1f')

@@ -123,7 +123,7 @@ export function houseDoor(
     y0 = foot + 0.03
   plate(k, outline(o), [], frame, z)
   for (const s of sides) k.box(x + s * (w / 2 - 0.035), (foot + top) / 2, z + 0.03, 0.07, top - foot, 0.06, frame)
-  k.box(x, foot + 0.015, z + 0.05, w, 0.03, 0.12, 'stone:#b5ada0')
+  k.box(x, foot + 0.015, z + 0.05, w, 0.03, 0.12, '#aba498')
   k.box(x, y0 + lh / 2, z + 0.018, lw, lh, 0.036, paint)
   // Two long panels over two short ones, sunk between the rails.
   const sunk = dim(paint, 0.78)

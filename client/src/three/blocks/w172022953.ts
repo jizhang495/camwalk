@@ -7,10 +7,10 @@ import type { BuildingDetail } from './types'
 // corner has the door under a dark window, and the front goes on under a common gable roof.
 // https://www.geograph.org.uk/photo/6455910 (27 April 2020, seen along the street)
 // The windows on the front and the rear are estimates. Heights are from the survey of 2019.
-const eaves = 5.9,
-  ridge = 8.5,
-  high = 8.35,
-  low = 6.5
+const eaves = 6.3,
+  ridge = 8.6,
+  high = 8.4,
+  low = 6.7
 const model: BuildingDetail = {
   id: 'w172022953',
   name: '20 John Street',
@@ -35,16 +35,16 @@ const model: BuildingDetail = {
         { top: [shed(0.07), shed(-4)], open: () => [dark(1.2, 3.75, 1.3, 1.5, 2), dark(2.9, 3.75, 0.6, 1.5), dark(2, 0.3, 2.2, 2.1, 3)] },
         { top: [high, high] },
         { top: [high, high], open: () => [dark(0.72, 5.27, 0.8, 1.5), dark(0.72, 3.5, 0.8, 1.5), dark(0.72, 1.2, 0.8, 1.45)] },
-        { top: [high, shed(-0.16)], open: () => [dark(0.5, 5.2, 0.34, 1), dark(0.5, 2.05, 0.34, 0.92), dark(2.35, 3.6, 1.3, 1.45, 2), dark(2.35, 0.95, 1.3, 1.45, 2)] },
+        { top: [high, shed(-0.16)], open: () => [dark(0.55, 4.9, 0.42, 1.35), dark(0.55, 1.95, 0.42, 1)] },
         {
           top: [Math.min(shed(-0.16), eaves + rise * 1.35), eaves],
-          open: (ground) => [dark(0.66, 3.55, 0.86, 1.6), entry(0.66, ground(0.66) + 0.06, 0.92, 2.3)],
+          open: (ground) => [dark(0.66, 4.05, 0.92, 1.85), entry(0.66, ground(0.66) + 0.06, 0.92, 2.3)],
         },
         {
           top: [eaves, eaves],
           gutter: true,
           pipe: 0.12,
-          open: () => [dark(1.15, 3.55, 0.9, 1.5), dark(4.3, 3.55, 1.25, 1.5, 2), dark(1.15, 0.95, 0.9, 1.5), dark(4.3, 0.95, 1.25, 1.5, 2)],
+          open: () => [dark(1.15, 3.85, 0.9, 1.5), dark(4.3, 3.85, 1.25, 1.5, 2), dark(1.15, 0.95, 0.9, 1.5), dark(4.3, 0.95, 1.25, 1.5, 2)],
         },
         { top: [eaves, eaves], peak: [[at, ridge]] },
         { top: [eaves, eaves], gutter: true, open: () => [dark(1.3, 3.55, 1.25, 1.4, 2), dark(3.7, 3.55, 1.25, 1.4, 2), dark(2.4, 0.3, 2.2, 2.1, 3)] },

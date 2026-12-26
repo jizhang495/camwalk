@@ -53,9 +53,9 @@ export const bays: [side: -1 | 1, from: number, to: number][] = [
 export const cars = kerbCars(on, edges, [
   [1, 43.2, 2],
   [1, 53.5, 4],
-  [1, 72, 1],
+  [1, 72, 3],
   [1, 87, 0],
-  [1, 116.2, 3],
+  [1, 116.2, 1],
 ])
 
 /** Island between the street and the cycleway: ivy over a kerb, with shrubs and a tree. */
@@ -95,6 +95,31 @@ export const gardenWall: Vec2[] = [
 export const gardenGate: [Vec2, Vec2] = [
   [1024.12, -85.62],
   [1024.62, -86.65],
+]
+/** Paving round the island and the bed. */
+export const between: Vec2[] = [
+  at(127.1, 4.75),
+  [1016.9, -74.2],
+  [1019, -74.3],
+  [1020.7, -73.2],
+  [1021.1, -71.6],
+  [1020.4, -69.9],
+  [1018.8, -68.3],
+  [1017.8, -67.2],
+  [1015.4, -66.8],
+  [1014.1, -69.2],
+]
+/** Gate in the gap between 16 and 17. */
+export const sideGate: [Vec2, Vec2] = [
+  [1008.8, -72.42],
+  [1007.02, -73.29],
+]
+/** Between the fronts of Grafton Street and the back of the mapped pavement. */
+export const graftonFoot: Vec2[] = [
+  [986.5, -135.55],
+  [920.2, -163.75],
+  [919.9, -164.6],
+  [986.1, -136.6],
 ]
 /** Wall and gates of the yard of 16. */
 export const yardWall: Vec2[] = [
@@ -145,6 +170,7 @@ export default {
   walls: [
     ['garden-gate', gardenGate, 0.1, 2],
     ['garden-wall', gardenWall, 0.24, 2.2],
+    ['side-gate', sideGate, 0.1, 1.95],
     ['yard-wall', yardWall, 0.24, 2.1],
   ],
   solids: [

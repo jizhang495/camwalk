@@ -12,18 +12,21 @@ import {
   at,
   bays,
   bed,
+  between,
   bollards,
   cars,
   edges,
   frontShrubs,
   gardenGate,
   gardenWall,
+  graftonFoot,
   island,
   lamps,
   lines,
   open,
   poles,
   shrubs,
+  sideGate,
   sign,
   way,
   yardWall,
@@ -93,7 +96,7 @@ function* ivy(k: Kit, ring: Vec2[], high: number, tint: string, seed: number) {
 }
 
 /** Low edging of granite round a bed. */
-function edging(k: Kit, ring: Vec2[], finish = 'stone:#a39d92') {
+function edging(k: Kit, ring: Vec2[], finish = 'stone:#d9d5cb') {
   along(k, [...ring, ring[0]], 1, (size) => k.box(0, 0.04, 0, size + 0.05, 0.22, 0.13, finish))
 }
 
@@ -132,6 +135,9 @@ export default {
     yield
     pave(k, strip(112.6, 119.6, 4.72, 7.35), 0.012, 'flags:#b5afa6')
     pave(k, strip(119.6, 127.2, 4.72, 9.5), 0.012, 'flags:#b5afa6')
+    pave(k, between, 0.011, 'flags:#b5afa6')
+    // The pavement of Grafton Street up to the fronts at its west end.
+    pave(k, graftonFoot, 0.014, 'flags:#b5afa6')
     yield
     // Flags before the doors of 15, up to a granite edge.
     pave(k, strip(125.75, 130.9, -1.34, -0.28), 0.024, 'flags:#b5afa6')
@@ -145,6 +151,7 @@ export default {
     yield
     for (const [x, z, size, tint] of frontShrubs) shrub(k, x, z, size, tint)
     yield
+    boardedGate(k, sideGate, 1.95, '#3b4a44', '#2a3631')
     brickWall(k, gardenWall, 2.1, 'stock:#c2ad84')
     boardedGate(k, gardenGate, 2, '#d8d4c6', '#b5b1a3')
     yield

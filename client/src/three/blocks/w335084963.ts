@@ -8,8 +8,8 @@ import type { BuildingDetail } from './types'
 // has the ridge along the street, and its taller west side against 20.
 const eaves = 6.9,
   ridge = 9.05,
-  high = 8.35,
-  low = 6.5
+  high = 8.4,
+  low = 6.7
 const model: BuildingDetail = {
   id: 'w335084963',
   name: '18 John Street',
@@ -46,7 +46,7 @@ const model: BuildingDetail = {
         },
         { top: [eaves, eaves], gutter: true, open: (ground) => [entry(0.8, ground(0.8) + 0.06), dark(0.8, 3.45, 0.86, 1.4)] },
         { top: [eaves, shed(7.46)] },
-        { top: [shed(7.46), shed(10.84)], open: () => [dark(2.95, 5.2, 0.34, 1), dark(2.95, 2.05, 0.34, 0.92), dark(1.25, 3.6, 1.2, 1.45, 2), dark(1.25, 0.95, 1.2, 1.45, 2)] },
+        { top: [shed(7.46), shed(10.84)], open: () => [dark(2.9, 4.9, 0.42, 1.35), dark(2.9, 1.95, 0.42, 1)] },
         { top: [high, high] },
         { top: [shed(10.25), shed(6.48)], open: () => [dark(1.9, 3.75, 1.3, 1.5, 2), dark(1.9, 0.3, 2.2, 2.1, 3)] },
       ],

@@ -19,7 +19,8 @@ import type { BuildingDetail } from './types'
 const eaves = 8,
   ridge = 10.45,
   brick = 'gault:#ab9d7a',
-  dress = 'portland:#cbb793',
+  dress = 'render:#d2bd94',
+  trim = '#d2bd94',
   pale = 'gault:#c3b48c',
   frame = '#ecebe4'
 const segment = (x: number, foot: number, w: number, h: number, arch = 0.16): Opening => ({
@@ -53,8 +54,8 @@ const model: BuildingDetail = {
           },
         })
         pierced(k, ring, brick, [
-          { ...sash(4.25, 1.22, 0.82, 1.85, { reveal: undefined, ledge: 'stone:#cfc5b0' }), head: pale, high: 0.24 },
-          { ...sash(4.25, 4.72, 0.82, 1.85, { reveal: undefined, ledge: 'stone:#cfc5b0' }), head: pale, high: 0.24 },
+          { ...sash(4.25, 1.22, 0.82, 1.85, { reveal: undefined, ledge: '#cdc4b1' }), head: pale, high: 0.24 },
+          { ...sash(4.25, 4.72, 0.82, 1.85, { reveal: undefined, ledge: '#cdc4b1' }), head: pale, high: 0.24 },
           vent(4.6, 7.22, 1.05, 0.34),
           vent(3.85, 3.86, 1.1, 0.34),
           vent(5.85, 3.86, 1.1, 0.34),
@@ -86,10 +87,10 @@ const model: BuildingDetail = {
         }
         pierced(k, ring, brick, [
           way,
-          { ...segment(4.8, 4.35, 0.95, 1.95), head: pale, high: 0.26, ledge: 'stone:#cfc5b0' },
-          { ...segment(3.12, 8.15, 0.72, 1.05), head: pale, high: 0.24, ledge: 'stone:#cfc5b0' },
+          { ...segment(4.8, 4.35, 0.95, 1.95), head: pale, high: 0.26, ledge: '#cdc4b1' },
+          { ...segment(3.12, 8.15, 0.72, 1.05), head: pale, high: 0.24, ledge: '#cdc4b1' },
         ])
-        for (const [i, out] of [0.62, 0.32].entries()) k.box(4.8, ground(4.8) + 0.1 + i * 0.16, out / 2, 1.3, 0.32, out, 'stone:#b9ae9a')
+        for (const [i, out] of [0.62, 0.32].entries()) k.box(4.8, ground(4.8) + 0.1 + i * 0.16, out / 2, 1.3, 0.32, out, '#aaa190')
         bay(k, wall.base)
         // Brick border of the gable below the slates.
         const mid = w / 2,
@@ -107,7 +108,7 @@ const model: BuildingDetail = {
       }
     })
     for (const s of [2.9, 7.7])
-      stack(k, f, [s, 0.4], [7.5, 11.35], [2.05, 0.92], 'gault:#a2946f', [buffPot, buffPot, buffPot, buffPot], 1)
+      stack(k, f, [s, 0.4], [7.5, 11.1], [2, 0.92], 'gault:#a2946f', [buffPot, buffPot, buffPot, buffPot], 1)
     return true
   },
 }
@@ -141,7 +142,7 @@ function bay(k: Kit, base: number) {
             plate(kit, box(l, low, r, high), [], 'matte:#4c463c', -0.1)
             for (let j = 0; j < n; j++)
               for (const s of [-1, 1])
-                kit.box(l + (o.w * (j + 0.5)) / n, (low + high) / 2, -0.04, 0.045, Math.hypot(o.w / n, high - low), 0.07, dress, 0, 0, s * Math.atan2(o.w / n, high - low))
+                kit.box(l + (o.w * (j + 0.5)) / n, (low + high) / 2, -0.04, 0.045, Math.hypot(o.w / n, high - low), 0.07, trim, 0, 0, s * Math.atan2(o.w / n, high - low))
           },
         },
       ])
@@ -154,8 +155,8 @@ function bay(k: Kit, base: number) {
         [6.66, 0.14, 0.12],
         [7.36, 0.1, 0.12],
       ])
-        k.box(w / 2, y, out / 2 - 0.02, w + 2 * e, h, out + 0.04, dress)
-      k.box(w / 2, (base + 0.4) / 2, 0.02, w + 0.04, 0.4 - base, 0.05, dress)
+        k.box(w / 2, y, out / 2 - 0.02, w + 2 * e, h, out + 0.04, trim)
+      k.box(w / 2, (base + 0.4) / 2, 0.02, w + 0.04, 0.4 - base, 0.05, trim)
     })
   })
   // Lead behind the parapet, and its inner faces.
@@ -168,7 +169,7 @@ function bay(k: Kit, base: number) {
   villaBay.slice(1).forEach((a, i) => {
     const b = villaBay[i],
       w = Math.hypot(b[0] - a[0], b[1] - a[1])
-    k.at(a[0], 0, a[1], Math.atan2(a[1] - b[1], b[0] - a[0]), () => plate(k, box(0, 6.8, w, 7.38), [], dress, 0.12))
+    k.at(a[0], 0, a[1], Math.atan2(a[1] - b[1], b[0] - a[0]), () => plate(k, box(0, 6.8, w, 7.38), [], trim, 0.12))
   })
 }
 export default model

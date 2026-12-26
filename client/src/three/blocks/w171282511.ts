@@ -27,7 +27,7 @@ const eaves = 6.25,
   ridge = 8.3,
   deep = 9.35,
   brick = 'gault:#b6aa82',
-  grey = 'stone:#a7a297',
+  grey = '#a5a299',
   blue = '#6d98bf'
 const model: BuildingDetail = {
   id: 'w171282511',

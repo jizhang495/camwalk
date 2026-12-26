@@ -196,7 +196,7 @@ function cornerDoor(k: Kit, site: Feature, f: Axes) {
     )
     for (const s of sides) k.box(w / 2 + s * (w / 2 - 0.05), 1.3, 0.015, 0.1, 2.75, 0.05, cream)
     k.box(w / 2, 2.44, 0.02, w - 0.1, 0.1, 0.07, cream)
-    k.box(w / 2, foot - 0.06, 0.02, w - 0.1, 0.13, 0.3, 'stone:#aaa294')
+    k.box(w / 2, foot - 0.06, 0.02, w - 0.1, 0.13, 0.3, '#a39c90')
   })
 }
 
