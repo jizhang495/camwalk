@@ -1,4 +1,4 @@
-import type { HomeRow } from '../homeTypes'
+import type { HomeOptions, HomeRow } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // Rivar Place: eight small cottages on a path behind Rivar House. Left is south, so the
@@ -12,11 +12,18 @@ import type { StreetStudy } from '../streetStudies'
 // 7 and 8 and all rear windows. The doors stand in pairs between the chimneys.
 const cream = 'painted:#efe9d8'
 /** Low rooms behind one home, in line with those of its neighbours. */
-const lean = (wide: number, deep: number) => ({
+const lean = (wide: number, deep: number): HomeOptions => ({
   add: [
     {
-      at: [0, wide, deep, deep + 3.5] as [number, number, number, number],
-      wing: { eaves: 2.45, ridge: 2.95, roof: 'lean' as const, wall: cream },
+      at: [0, wide, deep, deep + 3.5],
+      wing: {
+        eaves: 2.45,
+        ridge: 2.95,
+        roof: 'lean',
+        wall: cream,
+        // White plastic door and a window with two lights, as behind number 4.
+        walls: { rear: { door: 0.78, lower: [[0.34, 1.25, 2, 2.1, 1.05]] } },
+      },
     },
   ],
 })

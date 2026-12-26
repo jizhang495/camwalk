@@ -17,8 +17,7 @@ import type { StreetStudy } from '../streetStudies'
 // 65 to 71. So the measured chimneys name the likely side of each door.
 const white = 'render:#eeece4',
   buff = 'render:#c9b48c'
-const yellow = 'gault:#bda56f',
-  clean = 'gault:#b9ac8b',
+const clean = 'gault:#b9ac8b',
   brown = 'gault:#a08f6d',
   sooty = 'gault:#75664b'
 const black = '#1d1f22',
@@ -81,12 +80,11 @@ export default {
       ],
       homes: [
         ['w67665906', 'L', { paint: navy }],
-        ['w67665895', 'R', { paint: '#7a2f27', wall: sooty }],
-        // The north end is bare yellow brick on a picture of The Geldart of 2020.
-        ['w67665913', 'L', { coat: 'painted:#eceae2', sides: yellow, stack: 'right', paint: '#54707f' }],
+        ['w67665895', 'R', { coat: 'painted:#eceae2', paint: '#7a2f27' }],
+        ['w67665913', 'L', { wall: sooty, sides: sooty, paint: '#54707f' }],
       ],
     },
-    // 9 to 15 in line with 17, a taller house under brown tiles with a full third floor behind.
+    // 9 to 15 in line with 17, a taller house with a full third floor behind.
     {
       ...row,
       eaves: 5.4,
@@ -101,8 +99,6 @@ export default {
             eaves: 5.8,
             ridge: 8.05,
             heads: [2.42, 5.3],
-            cover: 'plain:#6a5145',
-            crest: '#5d463b',
             wall: 'gault:#ab9a76',
             sides: 'gault:#ab9a76',
             paint: green,
@@ -387,7 +383,8 @@ export default {
                 lintel: 'render:#c9b99a',
                 porch: 'hood',
                 hood: '#a8987b',
-                porchSize: [1.35, 0.2],
+                porchSize: [1.35, 0.24],
+                porchPaint: '#a8987b',
                 paint: '#9a5b34',
                 doorStyle: 'half',
                 stack: 'left',
