@@ -222,7 +222,7 @@ function streetFront(k: Kit, street: Range, foot: Foot) {
     base = foot(a, b)
   along(k, a, b, (w) => {
     // Flags in the recesses and up to the brick.
-    paveWay(k, 0, w, 1.2, 'flags:#c4bdb0', 0.5)
+    paveWay(k, 0, w, 0.2, 'flags:#c4bdb0', 1.3)
     // S runs from the round corner on the right to the low east end on the left.
     const at = (s: number) => w - s,
       drop = at(step - corner)
@@ -355,7 +355,7 @@ function roofs(k: Kit, plan: Court) {
         lean = Math.atan(rise)
       for (let i = 0; i < n; i++) k.box(((i + 0.5) * w) / n, eaves - 0.38, 0.38, 0.075, 0.15, 0.9, rafter, lean)
       // Slate edge and a black gutter board.
-      k.box(w / 2, eaves - rise * over + 0.0, over + 0.02, w, 0.09, 0.05, black)
+      k.box(w / 2, eaves - rise * over - 0.06, over + 0.02, w, 0.2, 0.05, black)
     })
     const [c, d] = flip
       ? [range.at(mitre, edge), range.at(end, edge)]
@@ -547,7 +547,7 @@ function gable(k: Kit, lane: Range, base: number) {
 function eastEnd(k: Kit, street: Range, p: Vec2[], foot: Foot) {
   const [a, b] = [street.at(street.end, depth), street.at(street.end, 0)]
   along(k, a, b, (w) => {
-    brickwork(k, rect(0, foot(a, b), w, low - 0.1), [eye(9.2, 4.4, 0.3)])
+    brickwork(k, rect(0, foot(a, b), w, low - 0.1), [])
     k.box(w / 2, low - 0.58, 0.37, w, 0.1, 0.12, 'metal:#a8adaf')
     k.box(w / 2, low - 0.62, 0.17, w, 0.04, 0.34, rafter)
     // Canopy of ribbed glass over the bins.
@@ -757,7 +757,7 @@ function roundCorner(k: Kit, plan: Court) {
   if (k.scope === 'district')
     terrain(k, () => {
       // Pavement round the shop, inside the mapped outline.
-      const edge = [-42, -28, -14, 0, 14, 28, 42].map((t) => plan.round(t, 8.6))
+      const edge = [-42, -28, -14, 0, 14, 28, 42].map((t) => plan.round(t, 11.5))
       for (let i = 1; i < edge.length; i++)
         k.convexGround([plan.round(0, 2), edge[i - 1], edge[i]], -0.034, 'flags:#c4bdb0')
     })
@@ -803,7 +803,7 @@ function drum(k: Kit, wall: Turn, R: number, ends: number[], under: number, rail
     facet = bay / 2,
     r = R * Math.cos((facet / 2) * rad),
     w = 2 * R * Math.sin((facet / 2) * rad),
-    top = 8.72
+    top = 8.55
   for (let i = 0; i < bays * 2; i++)
     wall(ends[0] + (i + 0.5) * facet, r, () => {
       k.box(0, (under + top) / 2, -0.1, w + 0.01, top - under, 0.14, board)
@@ -842,12 +842,13 @@ function drum(k: Kit, wall: Turn, R: number, ends: number[], under: number, rail
   for (let i = 0; i <= bays; i++) {
     const turn = ends[0] + i * bay
     wall(turn, R, () => {
-      k.box(0, (under + top) / 2, 0.01, 0.2, top - under, 0.14, black)
+      const last = i === 0 || i === bays
+      k.box(0, (under + top) / 2, last ? 0.03 : 0.01, last ? 0.34 : 0.2, top - under, 0.14, black)
       for (const s of sides) {
         k.box(s * 0.09, under - 0.02, 0.1, 0.12, 0.26, 0.24, red)
         k.box(s * 0.09, head + 0.3, 0.1, 0.09, 0.22, 0.2, red)
         // Raking struts to the wide eaves.
-        if (i > 0 && i < bays) k.rod(s * 0.09, head + 0.2, 0.1, s * 0.16, 8.05, 1.25, 0.045, strut, 4)
+        if (i > 0 && i < bays) k.rod(s * 0.09, head + 0.2, 0.1, s * 0.16, 7.9, 1.15, 0.045, strut, 4)
       }
       if (i > 0 && i < bays) k.box(0, (rail + head) / 2 - 0.2, 0.1, 0.13, head - rail + 0.35, 0.06, '#dcdfdf')
     })
@@ -895,9 +896,9 @@ function skirt(k: Kit, wall: Turn, quad: (a: Point, b: Point, c: Point, d: Point
         y = (low + top) / 2,
         h = top - low
       k.box(0, y, -0.12, w, h, 0.03, 'matte:#17181a')
-      k.box(0, y, -0.03, w - 0.14, h - 0.1, 0.03, door ? 'glass:#2b323b' : i % 3 ? 'glass:#33404a' : pane)
-      for (const s of sides) k.box(s * (w / 2 - 0.05), y, 0, 0.12, h, 0.12, black)
-      for (const s of sides) k.box(0, y + s * (h / 2 - 0.05), 0, w - 0.2, 0.1, 0.1, black)
+      k.box(0, y, -0.03, w - 0.1, h - 0.1, 0.03, door ? 'glass:#2b323b' : i % 3 ? 'glass:#33404a' : pane)
+      for (const s of sides) k.box(s * (w / 2 - 0.03), y, 0, 0.07, h, 0.12, black)
+      for (const s of sides) k.box(0, y + s * (h / 2 - 0.05), 0, w - 0.13, 0.1, 0.1, black)
       if (door) {
         k.box(0.18, y, 0.01, 0.07, h, 0.09, black)
         k.box(0.32, 1.05, 0.06, 0.03, 0.3, 0.05, 'metal:#b9bcbc')
@@ -989,7 +990,7 @@ function cone(k: Kit, half: number, quad: (a: Point, b: Point, c: Point, d: Poin
       mid = (a + b) / 2,
       [x, , z] = polar(mid, out * Math.cos(((b - a) * rad) / 2), 0)
     k.at(x, 0, z, mid * rad, () => {
-      k.box(0, at(out), 0.02, wide + 0.02, 0.09, 0.05, black)
+      k.box(0, at(out) - 0.06, 0.02, wide + 0.02, 0.2, 0.05, black)
       for (const s of [-1, 0, 1])
         k.box((s * wide) / 3, at(out) - 0.12, -0.5, 0.085, 0.16, 1.25, rafter, Math.atan(rise))
     })
