@@ -232,7 +232,7 @@ export default {
           'L',
           {
             paint: '#5b4436',
-            door: 1.4,
+            door: 1.5,
             passage: [0.1, 0.8, 'arch'],
             lower: [[0.78, 1, 1]],
             outrigger: [
