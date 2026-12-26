@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Angel Court, former lecture rooms",
+      "address": "West side of Angel Court, Trinity College, Cambridge",
+      "source": "https://openlab.citytech.cuny.edu/montgomeryarch1230sp2017/files/2017/05/Portfolio-Cambridge-Trinity-College-Library.pdf#page=5",
+      "windows": "The historic plan shows the two polygonal ends and the shallow projection on the east face. The footprint is immediately behind the I staircase side of Great Court."
+    },
+    {
+      "name": "Lecture Room Court fabric",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126268",
+      "windows": "The 1972 listing describes the Tudor Gothic ranges, with transomed windows, a low plinth, stone strings, four-centred doorheads and embattled parapets."
+    },
+    {
+      "name": "Angel Court junction",
+      "source": "https://commons.wikimedia.org/wiki/File:Trinity_College_-_Angel_Court_interior.jpg",
+      "windows": "16 September 2023. The view from the I staircase side shows the modern brick cross-wing meeting a pale stone bay above a passage. The red-brick block is on the adjacent footprint."
+    },
+    {
+      "name": "Court context",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0008/P8292272.html",
+      "windows": "29 August 2000. The opposite ranges enclose the grass with a mixture of pale window surrounds and red brick."
+    }
+  ],
+  "issues": [
+    "The dated views look away from the complete west elevation. The opening counts, door on the short southern return, lamp, parapet spacing and brick tint are estimates informed by the plan, listing and the court’s surviving Trinity Lane range.",
+    "The mapped bar entrance is on an internal party wall. No new path or outside bar signage is inferred."
+  ]
+}

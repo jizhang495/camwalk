@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Master’s Lodge, Great Court",
+      "address": "West side of Great Court, Trinity College, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6171360.html",
+      "windows": "17 June 2000. Green climber clipped below the battlements, deep ochre porch with a dark door and lantern, tall canted stone bay with a gable and vane, staggered lights up the corner stair."
+    },
+    {
+      "name": "Winter view from the court",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0012/PC142915.html",
+      "windows": "14 December 2000. Two storeys of paired lights south of the porch. The five groups north of it alternate pairs and triples. Flat-capped dormers and unequal chimney stacks break the long slope."
+    },
+    {
+      "name": "Hall junction",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0004/P4060465.html",
+      "windows": "6 April 2000. The Lodge is set back beside the tall Hall oriel. The octagonal stair at its opposite end rises above the Old Library parapet."
+    },
+    {
+      "name": "Fabric of the Lodge",
+      "source": "https://www.esc.cam.ac.uk/files/woodcock2023buildingstones.pdf#page=13",
+      "windows": "Woodcock’s 2023 survey gives render with Ketton dressings. A warm grey tint on the shared slate stands in for the Collyweston roof."
+    }
+  ],
+  "issues": [
+    "Seasonal planting follows the June photograph. The crest, stair height, flues and peaks are approximations. The separate mapped entrance south of the porch is indistinct in the winter photograph, so that stretch keeps its visible windows.",
+    "Private west and north service windows, brickwork, downpipes and exact sill levels are inferred from the plan, neighbouring ranges and storey heights. The party walls against Hall and Nevile’s Court are left blind."
+  ],
+  "lastVerified": "2026-12-26"
+}
