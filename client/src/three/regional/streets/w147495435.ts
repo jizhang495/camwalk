@@ -76,6 +76,8 @@ const rowe: HomeOptions = {
 }
 
 export default {
+  // The narrow pavement before 34 to 42. The one before 1 to 21 has the usual width.
+  footway: 0.65,
   homes: [
     {
       ...rowe,
@@ -84,6 +86,7 @@ export default {
       ridge: 14.1,
       setBack: 1.2,
       depth: 9.4,
+      footway: 4.68,
       outrigger: { two: 3.2, one: 1.8, eaves: 7.6 },
       homes: [
         [
