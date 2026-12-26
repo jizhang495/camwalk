@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Enclosed Pitt link",
+      "address": "Mill Lane, east of the former Board Room",
+      "source": "https://www.greatercambridgeplanning.org/media/fe1ii40k/mill-lane-historic-environment-analysis.pdf#page=49",
+      "windows": "The October 2008 photograph on p. 45 shows the ochre rendered bridge rising towards the Pitt Building, paired circular lights, green roof edge, pale curved soffit and projecting fitting."
+    },
+    {
+      "name": "Gate from Mill Lane",
+      "source": "https://www.greatercambridgeplanning.org/media/1522/historic-core-appraisal-2016-mill-lane.pdf#page=1",
+      "windows": "The 2016 appraisal identifies the swan-necked bridge over the eastern Mill Lane approach to the Pitt court."
+    }
+  ],
+  "issues": [
+    "The street face is inferred from the photographed court side. Clearances, roof finish and curvature are estimated. The existing fence w136330987 crosses the passage 3.1 m nearer Mill Lane. A closed grille marks the solid footprint at the court edge."
+  ]
+}

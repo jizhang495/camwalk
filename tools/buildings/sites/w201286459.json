@@ -1,0 +1,35 @@
+{
+  "frontages": [
+    {
+      "name": "Old granary and Press warehouses",
+      "address": "16 and 16a Mill Lane",
+      "source": "https://www.greatercambridgeplanning.org/media/fe1ii40k/mill-lane-historic-environment-analysis.pdf#page=47",
+      "windows": "The October 2008 assessment, p. 43, shows four granary bays with twelve-light windows and dentils. Brick piers, arched basement grilles and blue brick bases distinguish Troup’s flanking 1926 and 1928 ranges. The west yard has seven glazed bays and blind end panels."
+    },
+    {
+      "name": "Granary frontage towards the river",
+      "address": "16a Mill Lane",
+      "source": "https://www.greatercambridgeplanning.org/media/1522/historic-core-appraisal-2016-mill-lane.pdf#page=3",
+      "windows": "The 2016 street view confirms the change of alignment, central pipe, arched heads, raised basement and open parapet."
+    },
+    {
+      "name": "West court approach",
+      "address": "16 Mill Lane",
+      "source": "https://www.biology.cam.ac.uk/sites/default/files/oh-map.pdf",
+      "windows": "The University map places the entrance in the courtyard and shows the dark brick base from Mill Lane."
+    },
+    {
+      "name": "Street bay divisions",
+      "source": "https://www.greatercambridgeplanning.org/media/cc4dc5wr/mill-lane-site-analysis.pdf#page=22",
+      "windows": "Sheppard Robson’s 2008 plan distinguishes four windows to the west, four at the projecting granary and six to the east. Photo 08 shows the plinth and basement bars."
+    },
+    {
+      "name": "East service wall",
+      "source": "https://rhollick.wordpress.com/2025/12/15/hinc-lucem-et-pocula-sacra/",
+      "windows": "The December 2025 view through the service gate shows the recessed ground-level openings, sashes and high blind panels along the east return behind the gateway."
+    }
+  ],
+  "issues": [
+    "The lateral offsets, raised roof, smaller service windows and door joinery are estimated. The entrance uses the mapped courtyard threshold. The open route to the courtyard gate is unchanged."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Sindalls printing range",
+      "address": "16 Mill Lane, Silver Street elevation",
+      "source": "https://www.greatercambridgeplanning.org/media/fe1ii40k/mill-lane-historic-environment-analysis.pdf#page=37",
+      "windows": "The October 2008 assessment, pp. 32–33, shows the 1913 five-bay range, the three later bays, arched stone heads, metal casements and the low factory behind. The former carriage opening was filled in."
+    },
+    {
+      "name": "Western laboratory extension",
+      "address": "Silver Street, immediately east of No. 21",
+      "source": "https://www.greatercambridgeplanning.org/media/fe1ii40k/mill-lane-historic-environment-analysis.pdf#page=36",
+      "windows": "The 2008 photograph shows four bays, dark timber panels and projecting upper windows. Glazed dormers break the 1980s slate mansard."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 2022 1 m composites place the tall street range about 9 m deep, with ridges around 13.5–14.4 m. The division between the two roofs is adjusted to the mapped party lines. The rear roof lights are estimates.",
+    "West yard glazing, finishes and door leaves are inferred. The threshold follows the mapped entrance."
+  ]
+}

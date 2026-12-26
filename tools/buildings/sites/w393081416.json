@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Bell and Son warehouse",
+      "address": "17 Mill Lane, Silver Street elevation",
+      "source": "https://www.greatercambridgeplanning.org/media/fe1ii40k/mill-lane-historic-environment-analysis.pdf#page=37",
+      "windows": "The October 2008 assessment, p. 33, records five bays of metal casements between brick buttresses on the 1904 warehouse. Iron grilles fill arched openings in the stone base."
+    },
+    {
+      "name": "East return towards the Pitt Building",
+      "source": "https://greatercambridgeplanning.org/media/1545/historic-core-appraisal-2016-silver-street.pdf#page=1",
+      "windows": "The 2016 appraisal shows matching openings turning the corner, dark bands and small plaques above and below the plinth course."
+    },
+    {
+      "name": "Silver Street corner",
+      "source": "https://www.greatercambridgeplanning.org/media/cc4dc5wr/mill-lane-site-analysis.pdf#page=23",
+      "windows": "Photo 01 in the 2008 site analysis shows the pale grille surround, casements and square plaque on the pier opposite the red telephone boxes."
+    }
+  ],
+  "issues": [
+    "Only the street end of the return is clearly photographed. The bay count towards the back of the passage is inferred. The ridges behind the parapet approximate the 2022 height grid."
+  ]
+}
