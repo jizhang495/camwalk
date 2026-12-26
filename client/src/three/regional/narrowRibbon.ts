@@ -7,12 +7,12 @@ import { kerbOf } from './sturtonKerb'
 
 type Sides<T> = Record<string, Record<-1 | 1, T>>
 
-/** The road, the kerbs and both pavements of the streets in one of the plans narrow*.ts. */
-export function narrowRibbon(kerbs: Sides<Edge>, mouths: Sides<Vec2[]>) {
+/** The road, the kerbs and both pavements of the streets in one of the plans narrow*.ts. Kerbs are dropped at `drives`. */
+export function narrowRibbon(kerbs: Sides<Edge>, mouths: Sides<Vec2[]>, drives: Partial<Sides<Vec2[]>> = {}) {
   const sides = new Map(
     Object.entries(kerbs).map(([id, edges]) => [
       id,
-      { [-1]: kerbOf(edges[-1], mouths[id][-1], []), 1: kerbOf(edges[1], mouths[id][1], []) },
+      { [-1]: kerbOf(edges[-1], mouths[id][-1], drives[id]?.[-1] ?? []), 1: kerbOf(edges[1], mouths[id][1], drives[id]?.[1] ?? []) },
     ])
   )
   return {

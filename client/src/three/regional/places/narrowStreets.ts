@@ -1,4 +1,4 @@
 import { narrowRibbon } from '../narrowRibbon'
-import { kerbs, mouths } from './plans/narrowStreets'
+import { drives, kerbs, mouths } from './plans/narrowStreets'
 
-export default narrowRibbon(kerbs, mouths)
+export default narrowRibbon(kerbs, mouths, drives)

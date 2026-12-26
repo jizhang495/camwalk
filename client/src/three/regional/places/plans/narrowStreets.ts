@@ -195,6 +195,11 @@ export const mouths: Record<keyof typeof kerbs, Record<-1 | 1, Vec2[]>> = {
   },
 }
 
+/** Dropped kerbs, from one distance to another: at the forecourts of the row of 2005 and beside 1a Malta Road. */
+export const drives: Partial<typeof mouths> = {
+  w4196800: { [-1]: [[22.6, 27]], 1: [[54, 129.6]] },
+}
+
 export default {
   ways: Object.keys(kerbs),
   kerbs,

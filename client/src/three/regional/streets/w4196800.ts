@@ -198,7 +198,8 @@ export default {
           'R',
           {
             paint: '#9c2f2a',
-            walls: { right: { gable: [[0.5, 1.05, 2]] } },
+            // Its window with a round head is in places/maltaRoad.ts.
+            walls: { right: {} },
             // The low wall and its shrubs run on round the corner into Marmora Road. The boards
             // of the garden keep to the back of its pavement, which is not square to the house.
             yard: false,

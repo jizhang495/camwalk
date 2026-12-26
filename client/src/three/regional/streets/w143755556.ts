@@ -986,7 +986,8 @@ export default {
       stepColour: '#93503f',
       hood: 'plain:#5d4a3f',
       pots: 4,
-      yard: { deep: 13, kind: 'fence', gate: 'none' },
+      // The brick store of places/belgraveRoad.ts begins behind it.
+      yard: { deep: 8.9, kind: 'fence', gate: 'none' },
       homes: [
         [
           'w132852498',
@@ -1035,7 +1036,9 @@ export default {
             each: {
               0: {
                 wall: 'painted:#d3c5a8',
-                sides: old,
+                // White to Belgrave Road: https://www.geograph.org.uk/photo/6239868 (17 August 2019)
+                sides: 'painted:#e6e3da',
+                walls: { left: { upper: [[0.42, 0.62, 1]], lower: [[0.42, 0.95, 2]] } },
                 bay: { ...tallStone('#cfc0a0', 'painted:#cfc0a0'), top: 'flat' },
                 dentil: 'painted:#d3c5a8',
                 paint: '#5b5f63',
