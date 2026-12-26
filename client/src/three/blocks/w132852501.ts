@@ -92,7 +92,10 @@ export default {
               to: 6.7,
               top: 2.2,
               deep: 0.12,
-              paint: (k, o) => door(k, o, { paint: '#57656b', frame: '#dfe0db', kind: 'plain' }),
+              paint: (k, o) => {
+                door(k, o, { paint: '#57656b', frame: '#dfe0db', kind: 'plain', step: false })
+                k.box(o.x, o.low - 0.065, 0.02 - o.deep / 2, o.w + 0.12, 0.16, o.deep + 0.22, '#a9a397')
+              },
             },
             strip(8.8, 2.2, 1.2, 2.4),
             strip(wide / 2, 1.5, 3.9, 4.8),

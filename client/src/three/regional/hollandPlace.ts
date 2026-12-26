@@ -16,7 +16,7 @@ import { coat, dim, face, sheet, type Point } from './homeFinish'
 
 const white = coat('painted:#ded8ca'),
   gravel = coat('dash:#8f8672'),
-  sedum = coat('dash:#5f5c3d'),
+  sedum = coat('dash:#4b492c'),
   felt = coat('felt:#46484a')
 const cap = '#e2ddd0',
   yellow = '#a9882f',
@@ -226,7 +226,7 @@ function outside(
 ) {
   const { party, block, door, glass: back } = court
   // Slabs between the walls, and grass in the court.
-  ground(k, 0.03, paving, [party, 0.02], [stop, 0.02], [stop, -block.front], [party, -block.front])
+  ground(k, 0.03, paving, [0, 0.32], [stop, 0.32], [stop, -block.front], [0, -block.front])
   ground(
     k,
     0.03,

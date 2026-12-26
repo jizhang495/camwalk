@@ -74,7 +74,10 @@ export default {
             to: 11.95,
             top: 2.25,
             deep: 0.12,
-            paint: (k, o) => door(k, o, { paint: '#4c5f63', kind: 'boards' }),
+            paint: (k, o) => {
+              door(k, o, { paint: '#4c5f63', kind: 'boards', step: false })
+              k.box(o.x, o.low - 0.065, 0.02 - o.deep / 2, o.w + 0.12, 0.16, o.deep + 0.22, '#a9a397')
+            },
           },
           steel(13.6, 1.4, 2),
         ],

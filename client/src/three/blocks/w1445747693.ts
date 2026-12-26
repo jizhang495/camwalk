@@ -36,7 +36,8 @@ const entry = (mid: number): Item => ({
   top: 2.35,
   deep: 0.14,
   paint: (k, o) => {
-    door(k, o, { paint: '#3d5a66', frame: '#ecece7', over: 0.32, kind: 'plain' })
+    door(k, o, { paint: '#3d5a66', frame: '#ecece7', over: 0.32, kind: 'plain', step: false })
+    k.box(o.x, o.low - 0.065, 0.02 - o.deep / 2, o.w + 0.12, 0.16, o.deep + 0.22, '#a9a397')
     // Flat hood over the door.
     k.box(o.x, o.top + 0.12, 0.34, 1.5, 0.1, 0.72, '#e4e3dc')
   },

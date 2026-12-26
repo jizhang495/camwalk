@@ -127,7 +127,7 @@ const shop = (from: number, to: number, top: number, bars: number[] = []): Item 
       bars,
       head: 0.36,
       deep: 0.2,
-      glass: 'glass:#52655f',
+      glass: 'glass:#7d918a',
     })
     k.box(o.x, o.low + 0.02, -0.02, o.w, 0.07, 0.3, '#a8a39a')
   },
@@ -544,7 +544,9 @@ function rear(k: Kit, s: Site) {
     for (let i = 1; i * 0.55 < cheek - wing; i++)
       k.box(i * 0.55, (foot + R) / 2, 0.012, 0.025, R - foot, 0.025, dim(zinc, 0.8))
     for (const x of [1.4, 5.1, 8.7, 12.2])
-      k.at(x, 0, 0.03, 0, () => pane(k, [0, 1.9], [foot + 0.12, 8.75], { bars: [0.95], glass: dusk, deep: 0.03 }))
+      k.at(x, 0, 0.03, 0, () =>
+        pane(k, [0, 1.9], [foot + 0.12, 8.75], { bars: [0.95], glass: dusk, deep: 0.03 })
+      )
     k.box(w / 2, R + 0.01, 0.03, w, 0.12, 0.12, '#34373b')
   })
   // Its east cheek above the last gable.
@@ -664,7 +666,8 @@ function yard(k: Kit, s: Site) {
   ground(k, 0.02, flags, [E, four], [F, four], [F, 12.3], [E, 14.15])
   ground(k, 0.014, 'asphalt:#8d8a87', [W, 0], [F, 0], [21.5, -9.9], [W, -9.9])
   terrain(k, () => {
-    for (let i = 0; i <= 6; i++) k.box(3.4 + i * 2.6, 0.022, court.z - 2.65, 0.09, 0.006, 4.8, 'marking:#dcdad2')
+    for (let i = 0; i <= 6; i++)
+      k.box(3.4 + i * 2.6, 0.022, court.z - 2.65, 0.09, 0.006, 4.8, 'marking:#dcdad2')
   })
   ground(k, 0.02, 'flags:#aba69c', [F, gate.z], [gate.to, gate.z], [gate.to, 0], [F, 0])
   // Brick screen on Ross Street, with openings between the bricks.
@@ -740,7 +743,6 @@ function bars(k: Kit, s: Site, a: Vec2, b: Vec2, high: number) {
     for (let i = 1; i < n; i++) k.box((i * w) / n, y + high / 2, 0, 0.03, high - 0.12, 0.03, '#2f3236')
   })
 }
-
 
 export default {
   id: dutch.id,
