@@ -19,6 +19,7 @@ import {
   type Slope,
 } from '../regional/maufe'
 import { pitch } from '../regional/magdaleneRiver'
+import { axes } from '../regional/quaysidePlan'
 import { both, light, panel, pierced, quad, type Light, type Point } from '../regional/selwynStone'
 import { along, strip } from '../regional/wallFrame'
 import type { BuildingDetail } from './types'
@@ -43,7 +44,7 @@ const main: Slope = { z: over, y: eave, rise },
 const green = 'enamel:#2f4a42',
   doors = 'enamel:#a3c9bf',
   doorEdge = 'enamel:#7faea2',
-  oak = 'matte:#584029',
+  oak = 'matte:#3f2d1e',
   dark = '#2b2724',
   leadGrey = 'metal:#8b9093'
 
@@ -116,13 +117,23 @@ export default {
           if (b > a + 0.05) k.box((a + b) / 2, (g + 0.34) / 2, 0.012, b - a, 0.34 - g, 0.05, plinthStone)
         for (const [x, size] of dormers) copperDormer(k, x, size, 4.42, 5.72, main)
         for (const x of pipes) lanternPipe(k, x, g + 0.1, 2.75)
-        gutter(k, -0.1, w + 0.1, eave - 0.06, over + 0.05)
+        // Beside the shed the eave runs on over the lower roof until it meets it.
+        const { local } = axes(...side(i)),
+          past = (c: number) => {
+            const [q, v] = [corner(c, eave), corner(c, eave, i)].map(([x, , z]) => local([x, z])[0])
+            const e = c === i ? 0 : w
+            k.tri([e, swept.y + brim * rise, 0], [v, eave, 0], [e, eave, 0], maufeBrick)
+            return q
+          },
+          l = i === 2 ? past(2) : -0.1,
+          r = i === 0 ? past(1) : w + 0.1
+        gutter(k, l, r, eave - 0.06, over + 0.05)
         quad(
           k,
-          [w, eave - 0.03, over],
-          [0, eave - 0.03, over],
-          [0, eave - 0.03, 0],
-          [w, eave - 0.03, 0],
+          [r, eave - 0.03, over],
+          [l, eave - 0.03, over],
+          [l, eave - 0.03, 0],
+          [r, eave - 0.03, 0],
           '#4b3830'
         )
       })
@@ -286,7 +297,7 @@ export default {
       for (const s of both) {
         k.box(x + s * 0.89, (g + h) / 2, -0.08, 0.18, h - g, 0.26, maufeStone)
         k.box(x + s * 0.4, (g + 0.05 + h) / 2, -0.29, 0.79, h - g - 0.05, 0.06, oak)
-        for (const y of [0.55, 1.25, 1.95]) k.box(x + s * 0.4, y, -0.25, 0.7, 0.52, 0.03, 'matte:#654b32')
+        for (const y of [0.55, 1.25, 1.95]) k.box(x + s * 0.4, y, -0.25, 0.7, 0.52, 0.03, 'matte:#4a3625')
         k.box(x + s * 0.09, 1.08, -0.22, 0.035, 0.3, 0.05, 'metal:#a08a5a')
       }
       k.box(x, h + 0.07, -0.08, 1.96, 0.16, 0.26, maufeStone)

@@ -223,7 +223,7 @@ export default {
           k.box(x, 2.1, 0.1, 0.16, 0.34, 0.16, steel)
           k.box(x, 2.1, 0.1, 0.17, 0.24, 0.17, 'light:#efe6cf')
         }
-        for (const x of [4.6, 13, 24.7, 35.9]) brickStack(k, x, -4.6, 1.9, 1.4, 15, 17.4, slope)
+        for (const x of [0.7, 13, 24.7, 35.9]) brickStack(k, x, -4.6, 1.9, 1.4, 15, 17.4, slope)
       })
       // Forecourt front in two lengths that bend a little. The low range hides the foot of the second.
       along(k, p[0], p[1], (w) => {
@@ -396,7 +396,7 @@ export default {
       const line = [ridge[0], ridge[1], ridge[2], ridge[3], mid, ridge[4]]
       line.slice(1).forEach((b, i) => {
         const a = line[i]
-        strip(k, [a[0], a[1] + 0.03, a[2]], [b[0], b[1] + 0.03, b[2]], 0.14, 0.26, '#5f5048')
+        strip(k, [a[0], a[1] + 0.03, a[2]], [b[0], b[1] + 0.03, b[2]], 0.14, 0.26, maufeTile)
       })
     }
   },
