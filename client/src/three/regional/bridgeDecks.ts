@@ -24,6 +24,7 @@ import { ridleyFloors } from './ridleyEastPlan'
 import { cloisterFloors } from './newCourtPlan'
 import { terraceFloors } from './newnhamTerracePlan'
 import { grantaFloors } from './grantaPlan'
+import { helmoreFloors } from './helmorePlan'
 import { riverCourtFloors } from './riverCourtPlan'
 import { cafeFloors } from './wesleyRangesPlan'
 import { footWidth, roadSection } from './roadSection'
@@ -642,6 +643,7 @@ export const placedFloors = [
   ...moundFloors,
   ...terraceFloors,
   ...grantaFloors,
+  ...helmoreFloors,
   ...newParkFloors,
   ...flatsFloors,
   ...forumFloors,

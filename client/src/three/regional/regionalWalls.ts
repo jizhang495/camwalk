@@ -4,6 +4,7 @@ import { laneSolids } from './quaysideLanePlan'
 import { quaysideSettingSolids } from './quaysideSettingPlan'
 import { lichfieldHouseSolids } from './lichfieldHousesPlan'
 import { catharineSolids } from './catharinePlan'
+import { helmoreSolids } from './helmorePlan'
 import { courtSolids as epworthSolids } from './epworthCourtPlan'
 import { churchSolids as wesleySolids } from './wesleyChurchPlan'
 import { ridleyCourtSolids } from './ridleyCourtPlan'
@@ -195,6 +196,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // The houses on Coleridge Road have bays, a carport, garden walls, hedges and fences.
 // The shops of the Beehive Centre have white columns, bollards and a boarded screen.
 // 62 to 72 Jesus Lane have railed areas, steps, bays and rear wings.
+// The Helmore Building has a buttress, a planted bed, a rail and cycle hoops round its north corner.
 export const regionalWalls = [
   ...seymourSolids,
   ...poundSolids,
@@ -257,6 +259,7 @@ export const regionalWalls = [
   ...economicsSolids,
   ...settingSolids,
   ...catharineSolids,
+  ...helmoreSolids,
   ...epworthSolids,
   ...wesleySolids,
   ...leahSolids,

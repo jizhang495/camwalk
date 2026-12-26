@@ -11,6 +11,8 @@ import { millRoadEastCeilings, millRoadEastRings } from './millRoadEastPlan'
 import { annsCeilings } from './annsCourtPlan'
 import { libraryCeilings } from './annsLibraryPlan'
 import { catharineRings } from './catharinePlan'
+import { cornerId as helmoreId, cornerRing as helmoreRing } from './helmorePlan'
+import { known as schoolKnown, schoolId, schoolRing } from './matthewSchoolPlan'
 import { leahRings } from './leahPlan'
 import { coleridgeVillaRings } from './coleridgeVillasPlan'
 import { churchRing as methodistRing } from './castleStreetPlan'
@@ -518,6 +520,10 @@ for (const [id, walls] of flatsRings) openRings.set(id, walls)
 // The surgery has a recess before its entrance. 3 Newnham Walk has a north wing and a longer east end than on the map.
 openRings.set(surgeryId, surgeryRing)
 openRings.set(threeId, threeRing)
+// The canopy of St Matthew's Primary School is open, and its walls stand up to two metres off the mapped line.
+if (schoolKnown) openRings.set(schoolId, schoolRing)
+// The corner of the Helmore Building stands back over a low front wall on East Road.
+openRings.set(helmoreId, helmoreRing)
 // Open car ports under 27 and 18 Janes Court.
 for (const [id, walls] of janesRings) openRings.set(id, walls)
 overhead.push(...janesCeilings)
