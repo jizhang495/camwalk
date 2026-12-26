@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Finella, detached north range",
+      "address": "Queen's Road",
+      "source": "https://www.cai.cam.ac.uk/sites/default/files/harvey-court-map.pdf",
+      "windows": "The college's July 2013 plan shows two small roofs running at right angles north of the main house, a narrow return to the west and the Fellows' drive along the south. These are separate from the attached service wing described in Historic England 1268344."
+    },
+    {
+      "name": "Drive and smaller roofs",
+      "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/172702/262306",
+      "windows": "Esri World Imagery, Vantor WorldView-2 dated 18 March 2026 in layer 9 metadata. Branches mask most of this range. It confirms the wooded setting and the courtyard gap at the north edge of the house."
+    },
+    {
+      "name": "Architectural context on the drive",
+      "source": "https://commons.wikimedia.org/wiki/File:Finella,_Cambridge.JPG",
+      "windows": "The 7 September 2013 view is of the adjoining house, a reference for pale frames and dark rainwater pipes only."
+    }
+  ],
+  "issues": [
+    "No ground-level image of the full detached range was found. Boarded openings to the drive, service lights to the garden, the low western roof and door colours are estimates. The model does not assign a use.",
+    "The 2019 survey reports eaves of 4.5 m. Its 10 m peak appears to include trees. The two ridges are estimated at 6 and 5.1 m, with the three volumes squared to the east wing."
+  ]
+}

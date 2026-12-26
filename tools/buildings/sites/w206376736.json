@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "South edge of K Lawn",
+      "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/172700/262306",
+      "windows": "Esri World Imagery, Vantor WorldView-2 dated 18 March 2026 in the layer 9 metadata. Two narrow roof strips run west under the trees. The broader light roof on the east steps forward into the lawn. The hardstanding and approach are on the south."
+    },
+    {
+      "name": "Rear drive by Newnham Cottage",
+      "source": "https://www.cai.cam.ac.uk/sites/default/files/harvey-court-map.pdf",
+      "windows": "The 2013 site plan marks student cycle parking here. It does not show a specific use for the full mapped range."
+    },
+    {
+      "name": "Cycle parking",
+      "source": "https://www.cai.cam.ac.uk/sites/default/files/Caius_Meetings_Brochure_2026-27.pdf#page=15",
+      "windows": "The 2026–27 meetings plan retains the cycle marker on the south side of the lawn and the approach from the Newnham Cottage drive."
+    }
+  ],
+  "issues": [
+    "The 2019 survey eave is 3.6 m. The isolated 9.2 m maximum appears to be tree cover. The eastern section is modelled at the surveyed eave, the lower paired roofs at about 2.8 m.",
+    "There is no confirmed eye-level photograph of these elevations. The ventilation grilles, screened bays, service doors and materials are estimates. The model keeps the western bays closed to the mapped pedestrian boundary."
+  ]
+}

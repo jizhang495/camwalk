@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Finella, south garden",
+      "address": "Queen's Road",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0004/P4070622.html",
+      "windows": "The photograph of 7 April 2000 shows three white canted bays, four upper cross casements, herringbone trellises above and below, a pale pink colourwash and a deep cream fascia."
+    },
+    {
+      "name": "East entrance from Queen's Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Finella,_Cambridge.JPG",
+      "windows": "The photograph of 7 September 2013 gives the proportions of the five-light lower window, basement grille, upper triplets, white entrance surround and projecting cornice."
+    },
+    {
+      "name": "Service wing and roof",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1268344",
+      "windows": "The listing describes the casement transoms, panelled bay heads, irregularly spaced gault stacks on the north pitch and a two-storey service wing under a hip."
+    }
+  ],
+  "issues": [
+    "The survey supplies the overall roof heights. The secondary hips, flue count, western return and rear fenestration are estimates. Foliage obscures the lower part of the entrance so door colour, threshold and detailing are inferred.",
+    "The south wall is recessed behind the mapped face of the bays. The east entrance steps are compressed to the pedestrian boundary."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Harvey Court, garden steps and terraces",
+      "address": "5 West Road",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0004/P4070619.html",
+      "windows": "The south photograph of 7 April 2000 shows the three-bay stair, square brick piers and recessed timber screens. The south-east bedrooms face out to the lawn, the other three ranges into the raised court."
+    },
+    {
+      "name": "Raised court, perimeter galleries and east portico",
+      "source": "https://lkaaarchitecturalreferences.wordpress.com/wp-content/uploads/2018/07/martin_cambridge-harvey-court.pdf",
+      "windows": "The plans, four elevations and Tim Crocker photographs in Architecture Today 225 (2012), pp. 40–49, give the fifteen-bay module, diagonal stair enclosures, sparse top lights, paired glass walls, low rail, new flat-glazed lantern and entrance positions."
+    },
+    {
+      "name": "West Road and the outer piers",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126009",
+      "windows": "The 1993 listing records the buff brick, vertical timber screens, flat roof and cantilevered perimeter."
+    }
+  ],
+  "issues": [
+    "The 2019 survey treats this as one 9.1 m flat roof. Four slabs totalling 10.92 m are estimated from the published section and the 51 m mapped square.",
+    "The game uses one solid ground footprint. Lower screens are brought forward to its edge. Neither the raised court nor the colonnade has an independent walking surface. Stair treads, services and individual small openings are approximate."
+  ]
+}

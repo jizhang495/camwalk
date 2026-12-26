@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Western roof next to the Iain Macpherson Building",
+      "source": "https://www.cai.cam.ac.uk/sites/default/files/harvey-court-map.pdf",
+      "windows": "The July 2013 site plan shows the small hipped roof aligned with the larger range beside Queen's Road, north of the drive to Newnham Cottage."
+    },
+    {
+      "name": "West entrance",
+      "source": "https://www.cai.cam.ac.uk/sites/default/files/Caius_Meetings_Brochure_2026-27.pdf#page=15",
+      "windows": "The 2026–27 college map shows one entrance from the west here and another from the south on the larger range. The plan names the group together. The individual rooms are not assigned."
+    },
+    {
+      "name": "Roof and tree cover",
+      "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/172700/262307",
+      "windows": "Esri World Imagery, Vantor WorldView-2 dated 18 March 2026 in layer 9 metadata. The roof runs west under trees, where its end is obscured. No clear photograph of the elevations was found."
+    }
+  ],
+  "issues": [
+    "The 2019 height survey has isolated high readings on the western edge. Eaves at 4.32 m and ridge at 5.18 m are estimates relative to the adjacent roof, replacing a tree-affected 8.9 m maximum.",
+    "The door surround, fanlight, yard and lawn windows, and finishes are inferred. The roof meets the next building overhead while the two mapped footprints remain separate."
+  ]
+}

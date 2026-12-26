@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Iain Macpherson Building, Queen's Road end",
+      "address": "Queen's Road",
+      "source": "https://www.cai.cam.ac.uk/sites/default/files/harvey-court-map.pdf",
+      "windows": "The college's 2013 site plan identifies the building beside the Fellows' parking area and shows a wide hipped roof and a narrower roof to its west."
+    },
+    {
+      "name": "Drive entrances",
+      "source": "https://www.cai.cam.ac.uk/sites/default/files/Caius_Meetings_Brochure_2026-27.pdf#page=15",
+      "windows": "The 2026–27 meetings plan marks entrances from the south side of the wider range and the west end of the smaller range."
+    },
+    {
+      "name": "Roof and hedge",
+      "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/172700/262307",
+      "windows": "Esri World Imagery, Vantor WorldView-2 dated 18 March 2026 in the layer 9 metadata. The long pale roof runs across the end of the drive at right angles to Queen's Road, its northern side in heavy shadow."
+    },
+    {
+      "name": "Neighbouring drive",
+      "source": "https://www.greatercambridgeplanning.org/media/1536/historic-core-appraisal-2016-queens-road.pdf#page=2",
+      "windows": "The 2016 Queen's Road appraisal shows gault, slate and pale joinery next door at Newnham Cottage. This is context for the palette only."
+    }
+  ],
+  "issues": [
+    "No clear street-level photograph of these elevations was located. The position of the door within the recess, elevated transoms, tall yard windows and brick details are estimates. The 4.7 m eaves and 5.7 m ridge follow the 2019 survey.",
+    "The plan groups this range with the smaller western roof. The models retain the mapped gap and do not assign individual rooms."
+  ]
+}
