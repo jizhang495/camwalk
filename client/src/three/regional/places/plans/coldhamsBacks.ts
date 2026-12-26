@@ -43,7 +43,7 @@ export const yard: Yard = {
     },
     { ring: [[2551.4, 377.5], [2574.6, 383.6], [2575.2, 385.6], [2551.3, 379.4]], finish: 'asphalt:#9b9791' },
     // Coldhams Place has no raised pavement here. The asphalt runs to the blocks before the houses.
-    { ring: [front(12.6, 4.5), front(36.8, 4.5), front(36.8, 16.4), front(14, 16.4), front(12.6, 12.4)], finish: 'asphalt:#a5a19b' },
+    { ring: [front(12.6, 4.5), front(36.8, 4.5), front(36.8, 16.4), front(14, 16.4), front(12.6, 12.4)], finish: 'asphalt:#a5a19b', y: -0.02 },
     { ring: [[2574.4, 325.9], [2577.9, 321.9], [2580.2, 324], [2578.9, 327.7]], finish: 'soil:#5b4c3c' },
   ],
   edges: [
