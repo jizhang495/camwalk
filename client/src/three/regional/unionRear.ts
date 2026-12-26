@@ -312,6 +312,8 @@ export function link(k: Kit, foot: Foot) {
       [0, base + 0.95, -1.8],
       'flags:#b9b4a8'
     )
+    // Closes the porch below its floor, where the street falls away.
+    k.box(l / 2, base + 0.46, -0.9, l, 0.92, 1.84, lime)
     // Projecting frame of limestone with upright fins.
     const [x0, x1, z0, z1, low, high] = [0.25, 4.65, -0.4, 1.05, 3.2, 11.2],
       m = (x0 + x1) / 2
