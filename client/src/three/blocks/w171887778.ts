@@ -29,18 +29,18 @@ import type { BuildingDetail } from './types'
 // Openings were placed along both fronts by perspective from the 2026 picture. The heights come from
 // the same picture against the 1 m survey. The yard inside its walls and the flat roofs are estimates.
 const black = coat('painted:#292a2e'),
-  red = coat('brick:#8f4b38'),
+  red = coat('brick:#76473a'),
   gault = coat('gault:#94805c'),
-  crimson = coat('painted:#9a2745'),
+  crimson = coat('painted:#6d1a30'),
   slates = coat('slate:#6a6c70'),
   felt = coat('felt:#4a4b4d')
 const paint = '#26272b',
   dark = '#17181a',
   blackBrick = 'paintedStock:#292a2e',
-  wine = '#8f2138'
+  wine = '#651628'
 const level = { plinth: 0.68, string: 3.75, sill: 4.05, head: 5.98, band: 6.95, top: 7.55 }
 const front: Bands = [
-  [level.plinth, coat('painted:#8f2138')],
+  [level.plinth, coat('painted:#651628')],
   [level.string, black],
   [level.band, red],
   [99, crimson],
@@ -82,7 +82,7 @@ function pier(k: Kit, x: number) {
 function dress(k: Kit, w: number, l = 0, r = 0) {
   const x = w / 2 + (r - l) / 2,
     wide = w + l + r
-  const course = coat('brick:#7d4132').tint
+  const course = coat('brick:#673c31').tint
   k.box(x, 3.8, 0.02, wide, 0.09, 0.09, course)
   k.box(x, 3.88, 0.03, wide, 0.07, 0.12, course)
   k.box(x, 6.3, 0.012, wide, 0.075, 0.06, course)
@@ -186,9 +186,18 @@ function eastRoadFront(k: Kit, s: Site) {
       lower(k, o, false)
       k.box(o.x, o.low - 0.1, -0.03, o.w + 0.04, 0.24, 0.16, paint, 0.5)
       // Glazed case with the bills of the month.
-      k.box(o.x, 1.95, -0.12, 0.72, 0.9, 0.06, '#0f1011')
-      for (let i = 0; i < 6; i++)
-        k.box(o.x + (i % 2 ? 0.17 : -0.17), 2.2 - Math.floor(i / 2) * 0.27, -0.086, 0.29, 0.22, 0.01, i % 3 ? '#aeb7bd' : '#8894a6')
+      k.box(o.x, 1.98, -0.11, 0.78, 1.14, 0.08, '#0f1011')
+      board(k, o.x, 1.98, -0.066, 0.7, 1.06, (g, W, H) => {
+        g.fillStyle = '#20242c'
+        g.fillRect(0, 0, W, H)
+        for (let i = 0; i < 15; i++) {
+          const [u, v] = [(i % 3) / 3, Math.floor(i / 3) / 5]
+          g.fillStyle = ['#8d99ab', '#b7bcc0', '#5f6f8c', '#a5a0a8', '#73808f'][(i * 7 + Math.floor(i / 3)) % 5]
+          g.fillRect(W * (u + 0.02), H * (v + 0.014), W * 0.29, H * 0.172)
+          g.fillStyle = '#2b3140'
+          for (let j = 0; j < 3; j++) g.fillRect(W * (u + 0.05), H * (v + 0.04 + j * 0.045), W * (0.12 + ((i + j) % 3) * 0.05), H * 0.014)
+        }
+      })
     }
     for (const x of [0.72, 2.3, 3.88]) pier(k, x)
     plinth(k, w / 2, w)
@@ -240,7 +249,7 @@ function mainRoof(k: Kit, s: Site) {
   ])
     k.rod(m[0], m[1] + 0.01, m[2], n[0], n[1] + 0.03, n[2], 0.06, '#6d6b69', 6)
   // One stack at the end of the ridge, the other on the wall beside No. 169.
-  const brick = coat('brick:#8a4634')
+  const brick = coat('brick:#76473a')
   stack(k, { x: 2.3, z: -3, wide: 0.95, long: 1.15, low: 7.2, top: 10.35, pots: 3, brick, clay: '#9e4a35' })
   for (const z of [-3.35, -3, -2.65]) k.cyl(2.62, 10.55, z, 0.09, 0.11, 0.4, '#9e4a35', 8)
   stack(k, { x: 15.9, z: -5.45, wide: 0.75, long: 1, low: 6.2, top: 9.7, pots: 2, brick, clay: '#9e4a35' })

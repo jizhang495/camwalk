@@ -12,8 +12,8 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/7036308 (29 October 2021, rear)
 // https://www.geograph.org.uk/photo/8298265 (9 April 2026, ivy on the gable)
 // The lower range at the back and the rear windows are estimates.
-const bricks = coat('gault:#bb8d52'),
-  dark = coat('gault:#9c7340')
+const bricks = coat('gault:#a07447'),
+  dark = coat('gault:#86613a')
 const brick: Bands = [[99, bricks]]
 const slates = coat('slate:#55575a')
 const brown = '#3f2a20'

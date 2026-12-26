@@ -119,7 +119,7 @@ function roofs(k: Kit, s: Site, b: Block, bays: number[], at: (d: number) => num
   // A stack on each wall between two pairs of flats, and one in each end wall.
   for (let i = 0; i <= b.flats; i += 2) {
     const u = b.start + i * b.unit + (i ? (i === b.flats ? -0.36 : 0) : 0.36)
-    stack(k, { x: u, z: -ridgeAt, wide: 0.7, long: 0.98, low: top - 0.5, top: 12.45, pots: 2, brick: bricks, clay: '#b98a68', tall: 0.16 })
+    stack(k, { x: u, z: -ridgeAt, wide: 0.82, long: 1.2, low: top - 0.5, top: 12.5, pots: 2, brick: bricks, clay: '#8d7a5c', tall: 0.09 })
   }
 }
 
@@ -172,6 +172,8 @@ function pairLight(k: Kit, o: Opening, i: number) {
   sheet(k, x - w / 2, x + w / 2, low, top, z + 0.005, bare)
   if (i % 7) sheet(k, x - w / 2 + f, x + w / 2 - f, y, top - f, z + 0.012, i % 3 ? '#aab2b2' : '#9a9f99')
   if (i % 4 === 1) sheet(k, x - w / 2 + f, x + w / 2 - f, low + f, y, z + 0.012, '#a3abaa')
+  // Folds of a net curtain.
+  if (i % 7) for (const u of [-0.24, -0.05, 0.17]) sheet(k, x + u * w - 0.03, x + u * w + 0.03, y, top - f, z + 0.014, i % 3 ? '#969fa1' : '#878c86')
   for (const t of [-1, 1]) k.box(x + t * (w / 2 - f / 2), (low + top) / 2, z + 0.045, f, top - low, 0.09, white)
   k.box(x, top - f / 2, z + 0.045, w - 2 * f, f, 0.09, white)
   k.box(x, low + f / 2, z + 0.055, w + 0.04, f, 0.12, white)
@@ -366,8 +368,8 @@ export function railing(k: Kit, long: number, deck: number, high = 1.06) {
     k.box(x, deck + high / 2 - 0.18, 0.03, 0.055, high + 0.4, 0.055, black)
     if (long > 2) k.box(x, deck - 0.12, 0.07, 0.14, 0.24, 0.06, black)
   }
-  const bars = Math.max(1, Math.round(long / 0.125))
+  const bars = Math.max(1, Math.round(long / 0.14))
   for (let i = 1; i < bars; i++) k.box((long * i) / bars, deck + (high - 0.03) / 2, 0, 0.014, high - 0.23, 0.014, black)
-  const rings = Math.max(1, Math.round(long / 0.16))
-  for (let i = 0; i < rings; i++) k.cyl((long * (i + 0.5)) / rings, deck + high - 0.066, 0, 0.05, 0.05, 0.016, black, 8, Math.PI / 2)
+  const rings = Math.max(1, Math.round(long / 0.2))
+  for (let i = 0; i < rings; i++) k.cyl((long * (i + 0.5)) / rings, deck + high - 0.066, 0, 0.055, 0.055, 0.016, black, 7, Math.PI / 2)
 }

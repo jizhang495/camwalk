@@ -16,7 +16,7 @@ const model: BuildingDetail = {
   id: 'w106102734',
   partOf: 'w3987107',
   name: 'Amblecote',
-  view: [1160.5, -146, 1174.5, -141, 4.6],
+  view: [1158.2, -148.6, 1174, -142, 4.6],
   mass(k, site) {
     const lift = datum - foundationLevel(site)
     onFront(k, site, 5, (s) => {

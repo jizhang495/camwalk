@@ -59,7 +59,7 @@ function shops(k: Kit, s: Site) {
           continue
         }
         k.box((a + b) / 2, (0.42 + foot) / 2, -0.06, b - a, 0.42 - foot, 0.16, dim(u.frame, 0.85))
-        shopWindow(k, [a, b], [0.42, 2.62], { frame: u.frame, panes: Math.max(1, Math.round((b - a) / 1.7)), seed: u.l + i, back: '#9b9484' })
+        shopWindow(k, [a, b], [0.42, 2.62], { frame: u.frame, panes: Math.max(1, Math.round((b - a) / 1.7)), seed: u.l + i, back: '#77716a' })
       }
       k.box(door, foot / 2 + 0.02, -0.2, wide, -foot, 0.4, '#a39d92')
       shopDoor(k, door, wide, [0.04, 2.62], u.frame)
@@ -85,7 +85,7 @@ function side(k: Kit, s: Site) {
     k.box(w / 2, 2.93, 0.06, w - 0.04, 0.62, 0.16, '#e4e5e0')
     k.box(w / 2, 3.27, 0.08, w, 0.06, 0.24, 'metal:#74797c')
     k.box(w / 2, (0.42 + foot) / 2, -0.06, w - 0.48, 0.42 - foot, 0.16, '#58813b')
-    shopWindow(k, [0.24, w - 0.24], [0.42, 2.62], { frame: '#6a9c44', panes: 3, seed: 3, back: '#9b9484' })
+    shopWindow(k, [0.24, w - 0.24], [0.42, 2.62], { frame: '#6a9c44', panes: 3, seed: 3, back: '#77716a' })
     k.box(w / 2, roof - 0.04, 0.02, w, 0.16, 0.14, '#4c4f52')
   })
   const way = opening(4.3, 0.95, 0.05, 2.15, 0.12),

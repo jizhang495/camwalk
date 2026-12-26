@@ -1,8 +1,9 @@
 import type { Vec2 } from '../../../geo'
 import { terrain, type Kit } from '../../kit'
+import { coat } from '../homeFinish'
 import type { Place } from '../placePainters'
 import { along, gardenWall, pave } from '../placeParts'
-import { apron, bollards, gate, hoarding, pavement, rails, rear, site, walls, yard } from './plans/eastRoadSnug'
+import { apron, bollards, gate, hoarding, pavement, rails, rear, site, verge, walls, yard } from './plans/eastRoadSnug'
 
 // The black hoarding round the site of Abbeygate House, its bollards and the paving are in
 // https://www.geograph.org.uk/photo/8298265 (9 April 2026). Where the boards run behind the
@@ -11,7 +12,7 @@ import { apron, bollards, gate, hoarding, pavement, rails, rear, site, walls, ya
 // https://www.cambridge2000.com/ (photograph P7111628).
 const black = 'matte:#17181a',
   soot = '#1f2022',
-  brick = 'brick:#a2824f'
+  brick = coat('gault:#94794c').tint
 
 function boards(k: Kit, line: Vec2[], lamps: number) {
   let n = 0
@@ -47,8 +48,9 @@ export default {
   *paint(k) {
     pave(k, site, -0.012, 'aggregate:#a19480')
     yield
-    pave(k, pavement, -0.012, 'flags:#b1a79b')
-    pave(k, yard, -0.012, 'setts:#a89c8f')
+    pave(k, pavement, -0.012, 'herringbone:#d2c5ba')
+    pave(k, yard, -0.012, 'herringbone:#d2c5ba')
+    pave(k, verge, -0.012, 'pavement:#b3aea4')
     pave(k, apron, -0.012, 'pavement:#b3aea4')
     yield
     boards(k, hoarding, 5)
@@ -63,9 +65,9 @@ export default {
       yield
     }
     for (const line of walls) {
-      gardenWall(k, line, 1.3, brick, 'brick:#8d7046', 0.23)
+      gardenWall(k, line, 1.3, brick, coat('gault:#6f5f45').tint, 0.23)
       // Red bricks at the foot.
-      along(k, line, 3, (size) => k.box(0, 0.05, 0, size + 0.02, 0.34, 0.245, 'brick:#93543f'))
+      along(k, line, 3, (size) => k.box(0, 0.05, 0, size + 0.02, 0.34, 0.245, coat('brick:#93543f').tint))
     }
     yield
     for (const [i, [x, z]] of bollards.entries())

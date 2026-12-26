@@ -22,7 +22,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/5708923 (N Chadwick, 12 November 2017)
 // https://capturingcambridge.org/the-kite/east-road/170-east-road/ (photograph of 2026)
 // The rear wall and its windows are estimates.
-const brick: Bands = [[99, coat('gault:#a18a62')]]
+const brick: Bands = [[99, coat('gault:#8c7857')]]
 const slates = coat('slate:#66686c')
 const red = '#a81c2a',
   head = 'brick:#a5785a'

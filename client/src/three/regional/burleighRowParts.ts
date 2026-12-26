@@ -4,7 +4,7 @@ import { coat, dim, sheet, type Point } from './homeFinish'
 
 // Shopfronts for the two buildings between Burleigh Place and the Red Cross shop on Burleigh
 // Street. All positions are metres in the frame of the wall, with +Z towards the street.
-const goods = ['#8f5a4a', '#51697b', '#b59a63', '#6f7f5c', '#a8a49a', '#7d5672', '#c0b7a4', '#45505c']
+const goods = ['#6f4b40', '#3f4e5a', '#8d7a55', '#565f49', '#a8a49a', '#54434f', '#c0b7a4', '#35393f']
 
 /** Shop window: a lit room, stock on shelves, the frame and one or more panes. */
 export function shopWindow(
@@ -30,7 +30,7 @@ export function shopWindow(
   k.box(x, top - 0.1, z + 0.2, w * 0.9, 0.03, 0.08, 'light:#ffedc6')
   if (stock)
     for (let i = 0, u = l + 0.18; u < r - 0.3; i++) {
-      const n = seed * 5 + i * 3,
+      const n = Math.round(seed) * 5 + i * 3,
         wide = 0.26 + ((n * 7) % 5) * 0.07,
         high = 0.24 + ((n * 11) % 7) * 0.11
       k.box(u + wide / 2, low + high / 2, z + 0.24, wide, high, 0.2, goods[n % goods.length])
