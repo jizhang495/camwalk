@@ -69,6 +69,7 @@ import { hallSolids } from './quranicCentrePlan'
 import { parkerSolids } from './parkerPlan'
 import { parkerCollegeSolids } from './parkerCollegePlan'
 import { radegundSolids } from './radegundPlan'
+import { jesusLaneEastSolids } from './jesusLaneEastPlan'
 import { stMartinSolids } from './stMartinPlan'
 import { selwynSolids } from './selwynPlan'
 import { sidgwickHallSolids } from './sidgwickHallsPlan'
@@ -177,6 +178,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // 286 Mill Road has a shop, a store and yard walls outside its outline, 300 two rear wings.
 // The houses on Coleridge Road have bays, a carport, garden walls, hedges and fences.
 // The shops of the Beehive Centre have white columns, bollards and a boarded screen.
+// 62 to 72 Jesus Lane have railed areas, steps, bays and rear wings.
 export const regionalWalls = [
   ...seymourSolids,
   ...lichfieldHouseSolids,
@@ -203,6 +205,7 @@ export const regionalWalls = [
   ...paradeOneSolids,
   ...parkerSolids,
   ...radegundSolids,
+  ...jesusLaneEastSolids,
   ...defrevilleSolids,
   ...courtSolids,
   ...emmanuelRoadSolids,

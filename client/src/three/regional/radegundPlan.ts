@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import { frameOf, solidBox, solidLine, solidPost, type Frame, type Solid } from './solidSpans'
 
-// 47 to 58 Jesus Lane in figures: doors, flights of steps, area railings, the
+// 47 to 61 Jesus Lane in figures: doors, flights of steps, area railings, the
 // gates beside No. 49 and the garden wall on Manor Street. The painters and
 // the route planner both read them, so this file holds no drawing code.
 // Openings were measured in several photographs at once, with the lens and
@@ -32,6 +32,9 @@ export const fronts: Record<string, Front> = {
   w100355804: { number: 56, edge: 1, door: 6.32, flight: 6.32 },
   w100355805: { number: 57, edge: 1, door: 6.2, flight: 6.2 },
   w100355806: { number: 58, edge: 1, door: 6.5, flight: 5.44 },
+  w100355807: { number: 59, edge: 1, door: 6.45, flight: 5.4 },
+  w27370202: { number: 60, edge: 1, door: 6.55, flight: 5.49 },
+  w100355808: { number: 61, edge: 1, door: 8.43, flight: 7.37 },
 }
 export const wingId = 'w100357131',
   manorId = 'w104112880'

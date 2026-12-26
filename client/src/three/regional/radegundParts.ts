@@ -58,7 +58,7 @@ export function face(k: Kit, site: Feature, line: Line, datum: number, paint: (f
   k.at(x, lift, z, yawOf(a, b), () => paint({ w, base, lift, ground }))
 }
 
-/** Brick between two levels, cut round the openings, with the returns of each one. */
+/** Brick between two levels, cut round the openings. The returns may have a coat of paint. */
 export function wall(
   k: Kit,
   l: number,
@@ -67,7 +67,8 @@ export function wall(
   high: number,
   tint: string,
   holes: Hole[] = [],
-  foot = false
+  foot = false,
+  lining = tint
 ) {
   const mine = holes
     .filter((o) => o.sill < high - 1e-4 && o.head > low + 1e-4 && o.x > l && o.x < r)
@@ -92,10 +93,10 @@ export function wall(
   }
   for (const { x, w, sill, head, depth } of mine) {
     const [p, q, a, b] = [x - w / 2, x + w / 2, Math.max(sill, low), Math.min(head, high)]
-    sheet(k, [p, b, 0], [p, a, 0], [p, a, -depth], [p, b, -depth], tint, 1, 0.75)
-    sheet(k, [q, a, 0], [q, b, 0], [q, b, -depth], [q, a, -depth], tint, 1, 0.75)
-    if (sill >= low) sheet(k, [p, a, 0], [q, a, 0], [q, a, -depth], [p, a, -depth], tint, 1, 0.8)
-    if (head <= high) sheet(k, [q, b, 0], [p, b, 0], [p, b, -depth], [q, b, -depth], tint, 0.7, 0.55)
+    sheet(k, [p, b, 0], [p, a, 0], [p, a, -depth], [p, b, -depth], lining, 1, 0.75)
+    sheet(k, [q, a, 0], [q, b, 0], [q, b, -depth], [q, a, -depth], lining, 1, 0.75)
+    if (sill >= low) sheet(k, [p, a, 0], [q, a, 0], [q, a, -depth], [p, a, -depth], lining, 1, 0.8)
+    if (head <= high) sheet(k, [q, b, 0], [p, b, 0], [p, b, -depth], [q, b, -depth], lining, 0.7, 0.55)
   }
 }
 

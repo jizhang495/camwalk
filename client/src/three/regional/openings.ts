@@ -1,6 +1,7 @@
 import { yorkMarksRings } from './yorkMarksPlan'
 import { laneRings } from './quaysideLanePlan'
 import { pubId, pubRing } from './ainsworthModelsPlan'
+import { cornerId as laneCornerId, cornerRing as laneCornerRing } from './jesusLaneEastPlan'
 import { millId, millRing } from './romseyMillPlan'
 import { janesCeilings, janesRings } from './janesCourtPlan'
 import { wc, wcRing } from './hemingfordPlan'
@@ -153,6 +154,8 @@ if (lab.length === 10)
 for (const [id, ring] of belvoirRings) openRings.set(id, ring)
 // The porch of 30a Lichfield Road stands back in its front.
 for (const [id, ring] of lichfieldHouseRings) openRings.set(id, ring)
+// 72 Jesus Lane has an angle for its door and a range towards King Street that the map leaves out.
+openRings.set(laneCornerId, laneCornerRing)
 // The buildings between New Street and Young Street.
 for (const [id, ring] of youngCampusRings) openRings.set(id, ring)
 // St Matthew's Vicarage stands back from its mapped front, with a yard before the west wing.
@@ -243,7 +246,8 @@ openRings.set(johnCornerId, johnCornerRing(points(johnCornerId)))
 openRings.set(norfolkCorner, norfolkRing(points(norfolkCorner)))
 // The corners of Norfolk Street stand behind their mapped fronts, and Beaconsfield House before its own.
 for (const [id, walls] of norfolkRings) openRings.set(id, walls)
-for (const [id, walls] of [...stMatthewsRings, ...stMatthewsBlockRings, ...vicarageRings]) openRings.set(id, walls)
+for (const [id, walls] of [...stMatthewsRings, ...stMatthewsBlockRings, ...vicarageRings])
+  openRings.set(id, walls)
 // The shop corners of 22 to 30 Fitzroy Street and of 75 Burleigh Street stand back under their first floors.
 for (const [id, walls] of southRings(points)) openRings.set(id, walls)
 // Car ports under 20 to 27 and 80 to 86 Paradise Street, and a way through 37 to 41.

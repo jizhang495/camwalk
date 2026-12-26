@@ -31,6 +31,7 @@ import {
   ridgeRoll,
   rubbed,
   shelf,
+  slates,
   slopes,
   slot,
   slotHole,
@@ -48,18 +49,21 @@ import {
   type Roof,
 } from './radegundParts'
 import { floor, frontOf, fronts, railings, reach, wallOf } from './radegundPlan'
+import { slope } from './wesleyCourt'
 
-// Radegund Buildings, 50 to 58 Jesus Lane: a terrace of the early nineteenth
-// century in soot-dark gault brick. Nos 50 to 53 and 58 have two broad bays
+// Radegund Buildings, 50 to 61 Jesus Lane: a terrace of the early nineteenth
+// century in soot-dark gault brick. Nos 50 to 53 and 58 to 60 have two broad bays
 // between narrow recesses, a landing in front of the door and steps beside it.
 // Nos 54 to 57 stand one metre taller, with three windows, sunk panels under
-// the eaves and lead dormers. Photographs show the numbers 51, 54, 57 and 58 in
-// the lights over the doors. The others follow by counting.
+// the eaves and lead dormers. No. 61 at the corner of Belmont Place is one bay
+// wider and carries the name of the terrace. Photographs show the numbers 51, 54,
+// 57, 58, 60 and 61 in the lights over the doors. The others follow by counting.
 // https://www.geograph.org.uk/photo/8221969 (26 December 2025, Nos 54 to 57)
 // https://www.geograph.org.uk/photo/5377257 (14 January 2017, Nos 54 to 57 from the west)
 // https://www.geograph.org.uk/photo/3821513 (26 October 2013, Nos 51 to 57)
 // https://www.geograph.org.uk/photo/3821517 (26 October 2013, Nos 58 to 61)
-// https://www.geograph.org.uk/photo/709777 (2008, a landing of the same kind at No. 60)
+// https://www.geograph.org.uk/photo/709777 (22 February 2008, Nos 60 and 61)
+// https://www.geograph.org.uk/photo/5377259 (14 January 2017, No. 61 with its name board and end wall)
 // https://www.geograph.org.uk/photo/626211 (2007, stacks and the gable of No. 57)
 // https://cambridge2000.com/cambridge2000/html/0009/P9062394.html (2000, No. 54)
 // Positions come from these views fitted together to the mapped party lines.
@@ -83,8 +87,11 @@ type Look = {
   cellar: { door?: number; light?: number; tint?: string }
   pipes?: ('left' | 'right')[]
   gable?: 'left' | 'right'
+  /** The slates turn round the east end over this length of the ridge. */
+  hip?: number
   roof?: Partial<Roof>
 }
+const end = { eave: 6.78, ridge: 9.2, rear: 6.78 }
 const twin = {
   windows: [4.98],
   slots: [3.32, 6.74],
@@ -152,8 +159,36 @@ const looks: Record<number, Look> = {
     iron: 'spikes',
     text: '58',
     cellar: { light: 3.0, tint: 'stock:#e6dfc6' },
-    gable: 'left',
-    roof: { eave: 6.78, ridge: 9.2, rear: 6.78 },
+    roof: end,
+  },
+  59: {
+    windows: [2.92],
+    slots: [1.15, 4.6],
+    stacks: [{ x: 0, from: 2.8, to: 5.7, high: 9.75, pots: 6 }],
+    iron: 'spikes',
+    cellar: { light: 3.0, tint: 'stock:#e6dfc6' },
+    pipes: ['left'],
+    roof: end,
+  },
+  60: {
+    windows: [2.95],
+    slots: [1.15, 4.75],
+    stacks: [{ x: 0, from: 2.8, to: 5.7, high: 9.8, pots: 6 }],
+    iron: 'spikes',
+    text: '60',
+    cellar: { light: 3.0, tint: 'stock:#e6dfc6' },
+    pipes: ['left'],
+    roof: end,
+  },
+  61: {
+    windows: [1.67, 5.04],
+    slots: [3.31, 6.75],
+    stacks: [{ x: 3.5, from: 2.8, to: 5.6, high: 9.8, pots: 6 }],
+    iron: 'spikes',
+    text: '61',
+    cellar: { light: 5.0, tint: whitewash },
+    hip: 4.72,
+    roof: end,
   },
 }
 const kerbs = { high: 0.24, tint: 'stone:#9ea196' }
@@ -176,7 +211,8 @@ export function radegundHouse(k: Kit, site: Feature) {
   face(k, site, line, datum, (f) => {
     const cellar: Hole[] = []
     const { door: hatch, light: pane, tint: below = tint } = look.cellar
-    if (pane) cellar.push(hole(pane, 1.1, 0.24, 1.05))
+    // The pavement has risen before No. 61.
+    if (pane) cellar.push(hole(pane, 1.1, n === 61 ? 0.42 : 0.24, 1.05))
     if (hatch) cellar.push(hole(hatch, 0.86, 0.12, 1.02, 0.12))
     wall(k, 0, w, f.base, band, below, cellar, true)
     wall(k, 0, w, band, roof.eave, tint, [...upper, ...lower, way, ...slots, ...panels])
@@ -200,17 +236,26 @@ export function radegundHouse(k: Kit, site: Feature) {
     approach(k, f, n, door, steps)
     for (const [a, b] of railings(site.id)) railing(k, f, [a, reach], [b, reach], look.iron, kerbs)
 
-    slopes(k, look.gable === 'left' ? -0.06 : -0.03, look.gable === 'right' ? w + 0.06 : w + 0.03, roof)
-    ridgeRoll(k, 0, w, roof.ridge, -roof.at)
+    const { hip = 0 } = look
+    slopes(
+      k,
+      hip ? -0.24 : look.gable === 'left' ? -0.06 : -0.03,
+      look.gable === 'right' ? w + 0.06 : w + 0.03,
+      roof,
+      hip || undefined
+    )
+    ridgeRoll(k, hip, w, roof.ridge, -roof.at)
+    if (hip) hipEnd(k, hip, roof)
     for (const x of look.dormers ?? []) dormer(k, x, roof.eave + 0.13, roof)
     for (const s of look.stacks) {
       const foot = Math.min(
         ...[s.from, s.to].map((q) => roof.ridge - (Math.abs(q - roof.at) * (roof.ridge - roof.eave)) / roof.at)
       )
-      stack(k, s.x, [s.from, s.to], foot - 0.3, s.high, s.pots, tint, { w: s.w, rows: s.rows })
+      stack(k, s.x, [s.from, s.to], foot - (hip ? 1.1 : 0.3), s.high, s.pots, tint, { w: s.w, rows: s.rows })
     }
   })
   gables(k, site, look, roof, tint)
+  if (look.hip) eastEnd(k, site, roof, tint)
   garden(k, site, roof)
   apron(k, line, 0, w, reach + 0.08, flags)
   const { at } = line
@@ -297,7 +342,7 @@ function gables(k: Kit, site: Feature, { gable }: Look, { eave, ridge, at, back,
             [f.w, eave],
           ]
     // The wall over the roof of No. 53 is rendered.
-    const plain = n === 50 || n === 58
+    const plain = n === 50
     k.at(f.w / 2, 0, 0, 0, () =>
       outline(
         k,
@@ -326,6 +371,47 @@ function gables(k: Kit, site: Feature, { gable }: Look, { eave, ridge, at, back,
       )
     }
     if (n === 50) k.box(s * 0.35, 4.3, 0.012, 0.7, 0.62, 0.02, 'plaster:#c9c2b0')
+  })
+}
+
+/** Slates over the east end of No. 61, with lead rolls on both hips. */
+function hipEnd(k: Kit, run: number, { eave, ridge, at, back }: Roof) {
+  const over = 0.24,
+    y = eave - ((ridge - eave) / at) * over,
+    peak: [number, number, number] = [run, ridge, -at]
+  slope(k, slates, [-over, y, -back - over], [-over, y, over], peak)
+  for (const z of [over, -back - over]) k.rod(-over, y + 0.02, z, run, ridge + 0.03, -at, 0.05, '#74787b', 6)
+}
+/** The wall of No. 61 on Belmont Place. Its smaller openings were seen at a steep angle only. */
+function eastEnd(k: Kit, site: Feature, roof: Roof, tint: string) {
+  face(k, site, wallOf(site.id, 0), datum, (f) => {
+    const { w } = f,
+      sashes = [hole(w - 8.35, 0.98, 1.8, 3.5), hole(w - 8.35, 0.98, 4.7, 6.3)],
+      small = hole(w - 6.1, 0.6, 5.7, 6.4),
+      low = hole(w - 1.9, 1, 0.2, 0.78)
+    wall(k, 0, w, f.base, band, tint, [low], true)
+    wall(k, 0, w, band, roof.eave, tint, [...sashes, small])
+    for (const o of sashes) window(k, o)
+    window(k, small, { columns: 2, rows: 1 }, false)
+    light(k, low)
+    for (const u of [4.1, 5.2]) {
+      k.at(w - u, 1.95, 0.012, 0, () => k.cyl(0, 0, 0, 0.09, 0.09, 0.03, dark, 10, Math.PI / 2))
+    }
+    gutter(k, 0, w, roof.eave)
+    downpipe(k, 0.12, f.ground(0.2, 0.1) - 0.05, roof.eave - 0.3)
+  })
+  face(k, site, frontOf(site.id), datum, (f) => {
+    // The railings turn back to the wall at the corner.
+    railing(k, f, [0.06, 0.08], [0.06, reach - 0.05], 'spikes', kerbs)
+    k.box(2.72, 4.02, 0.02, 0.78, 0.44, 0.03, '#e9e4d6')
+    ;['RADEGUND', 'BUILDINGS'].forEach((text, i) =>
+      k.sign(2.72, 4.11 - i * 0.19, 0.038, 0.74, 0.18, text, '#e9e4d6', '#26241f', 0, {
+        font: 'Georgia,serif',
+        height: 0.62,
+        border: false,
+        pixelsPerMetre: 420,
+      })
+    )
   })
 }
 

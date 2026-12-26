@@ -25,10 +25,13 @@ import n55 from '../../client/src/three/blocks/w100355803'
 import n56 from '../../client/src/three/blocks/w100355804'
 import n57 from '../../client/src/three/blocks/w100355805'
 import n58 from '../../client/src/three/blocks/w100355806'
+import n59 from '../../client/src/three/blocks/w100355807'
+import n61 from '../../client/src/three/blocks/w100355808'
 import n48 from '../../client/src/three/blocks/w100355823'
 import wing from '../../client/src/three/blocks/w100357131'
 import n49 from '../../client/src/three/blocks/w100357135'
 import manor from '../../client/src/three/blocks/w104112880'
+import n60 from '../../client/src/three/blocks/w27370202'
 import { disposeGroup, Kit } from '../../client/src/three/kit'
 import {
   frontOf,
@@ -47,9 +50,9 @@ import {
   streetClear,
 } from '../../client/src/three/streetPlan'
 
-const models = [corner, n48, manor, n49, wing, n50, n51, n52, n53, n54, n55, n56, n57, n58]
+const models = [corner, n48, manor, n49, wing, n50, n51, n52, n53, n54, n55, n56, n57, n58, n59, n60, n61]
 const site = (id: string) => region.buildings.find((f) => f.id === id)!
-const near = region.roads.filter((f) => f.points.some(([x, z]) => x > 380 && x < 580 && z > -510 && z < -400))
+const near = region.roads.filter((f) => f.points.some(([x, z]) => x > 380 && x < 600 && z > -510 && z < -400))
 const kerb = (p: Vec2, f: (typeof near)[number]) =>
   Math.sqrt(Math.min(...f.points.slice(1).map((b, i) => nearest(...p, f.points[i], b)))) - roadWidth(f) / 2
 
