@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Covered entrance to 70 Bridge Street",
+      "address": "Between 69 and 71 Bridge Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Entrance_Doorway_To_No_70_And_No_70_(The_Flying_Stag)_To_Rear_-_20230930080749.jpg",
+      "windows": "30 September 2023. The deep red entrance has vertical ribs, a shallow arch, moulded side posts and a small black number plate. The two upper floors are continuous white plaster with a paired dentil cornice. Historic England 1126230 identifies the door and the former Flying Stag in the yard."
+    }
+  ],
+  "issues": [
+    "The mapped JOH071 shell overlaps the two more precise outlines w1288738590 and w1288738600. Those models supply the street shopfront and the courtyard ranges. This model fills the uncovered entrance span above walking height.",
+    "The photograph shows a closed door. The passage is open in the walk, so the boards have been folded back against the jambs. Gate depth and the short roof behind the cornice are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

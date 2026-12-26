@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Brick range of the former Flying Stag",
+      "address": "70 Bridge Street, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126230",
+      "windows": "The listing describes the surviving 1842 brick range and an earlier, lower tiled house, with two and three storeys and small-paned sashes."
+    },
+    {
+      "name": "Corfield Court, south side",
+      "address": "Behind 71 Bridge Street, Cambridge",
+      "source": "https://vhh.co.uk/project/corfield-court/",
+      "windows": "N345 shows a cream rendered return with an outside stair and two levels of sashes. N346 and N347 show a hipped slate roof behind the brown tiled pitches. N428 shows the three-storey stock-brick gable, its upper sashes and the blind stack end beside the former schoolroom. The gallery records the 2009 refurbishment. The architects published the project page on 26 May 2020 without individual capture dates."
+    }
+  ],
+  "issues": [
+    "The break in roof heights, the short return and the allocation of the ranges to this footprint are estimates from the views and the 9.5 m surveyed ridge. The rear lane openings and flank behind the street house are uncertain.",
+    "The stair is modelled in shallow relief to keep the walkable court clear. The street doorway is modelled by the overlapping college outline w263621282."
+  ],
+  "lastVerified": "2026-12-26"
+}

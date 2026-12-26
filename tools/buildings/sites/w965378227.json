@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "1–4 Jesus Lane",
+      "address": "1–4 Jesus Lane, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:1-4,_Jesus_Lane.jpg",
+      "windows": "27 August 2016. The grey Gault houses have a low band, two upper windows apiece with white sills, glazed bars, a steep slated attic and red pots. Historic England 1265199 describes the original four early nineteenth-century houses."
+    },
+    {
+      "name": "The Sushi Co, Jesus Lane return",
+      "address": "1–2 Bridge Street, Cambridge",
+      "source": "https://thesushico.com/wp-content/uploads/2026/12/cambridge-1024x576.jpg",
+      "windows": "12 December 2026. The cream fascia continues with dark-framed dining windows and display piers. The narrower bay to the right retains a doorway and separate sash. The high opening in the painted range has timber across its base."
+    },
+    {
+      "name": "5–7 Jesus Lane",
+      "address": "5–7 Jesus Lane, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/4899817",
+      "windows": "28 December 2015. White brickwork with tall square-ended drive, one more storey of windows over it, and a shop beside a separate right door. The east end and glazing bars are visible in https://www.geograph.org.uk/photo/5163560 of 31 May 2016."
+    },
+    {
+      "name": "Primo Cycles",
+      "address": "5–7 Jesus Lane, Cambridge",
+      "source": "https://www.primocycles.co.uk/primo-cycles-jesus-lane-store/",
+      "windows": "Current store entry and photograph show a white fascia with green and black lettering, silver double doors on the left and multiple bicycles behind two large panes. The store photo itself is undated."
+    }
+  ],
+  "issues": [
+    "The two shop widths and break between Gault and painted stock are estimated from the views and the service way w1564004574. The gate is shut to agree with the mapped solid footprint.",
+    "The north yard openings, chimneys, slate pitches and the section tucked behind the former baths are estimated from court clearances and the surveyed 12 m ridge. Interior fittings and displays are simplified."
+  ],
+  "lastVerified": "2026-12-26"
+}

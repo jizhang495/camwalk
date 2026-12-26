@@ -116,6 +116,8 @@
   {"id":"w1288730361","name":"FatFace · 7–8 Market Street","pos":[181.8,-227.08],"view":[178.805,-234.315],"pitch":0.2715,"aliases":["Fat Face","FatFace","7–8 Market Street"],"connected":true},
   {"id":"w1288738590","name":"Lilac Rose","pos":[106.8,-441.6],"view":[104.11,-438.985],"pitch":0,"aliases":["71 Bridge Street"],"connected":true},
   {"id":"w1288738592","name":"35–37 Trinity Street","pos":[51.28,-265.52],"view":[44.9,-267.34],"pitch":0.2,"aliases":[],"connected":true},
+  {"id":"w1288738596","name":"Balustraded shop at 11 St John’s Street","pos":[39.995,-455.233],"view":[46.637,-451.541],"pitch":0.33,"aliases":[],"connected":false},
+  {"id":"w1288738600","name":"Former Flying Stag ranges in Corfield Court","pos":[83.162,-437.417],"view":[85.216,-428.988],"pitch":0.2422,"aliases":[],"connected":false},
   {"id":"w1300594468","name":"Xing Fu Tang","pos":[335,-73.71],"view":[333.66,-69.78],"pitch":0.259,"aliases":["8 St Andrew’s Street","8 Saint Andrew’s Street","幸福堂","Xing Fu Tang Cambridge"],"connected":true},
   {"id":"w131111124","name":"Old Physical Chemistry · Free School Lane","pos":[117.866,149.03],"view":[119.23,146.117],"pitch":0.4961,"aliases":["Old Physical Chemistry","Free School Lane"],"connected":true},
   {"id":"w131625060","name":"Botany service yard west store","pos":[285.044,187.216],"view":[282.521,181.465],"pitch":-0.008,"aliases":["Botany (University of Cambridge)"],"connected":true},
@@ -378,6 +380,11 @@
   {"id":"w23470613","name":"Peterhouse Chapel clock front","pos":[45.6,349.15],"view":[68.964,338.059],"pitch":0.1711,"aliases":["Peterhouse Chapel"],"connected":false},
   {"id":"w26344576","name":"St Edward King and Martyr","pos":[99.1,-69.73],"view":[83.37,-75.83],"pitch":0.192,"aliases":[],"connected":true},
   {"id":"w263621279","name":"Old Divinity School","pos":[34.61,-421.86],"view":[42.81,-427.35],"pitch":0.237,"aliases":[],"connected":true},
+  {"id":"w263621280","name":"The gault range at 67a Bridge Street","pos":[81.435,-441.053],"view":[73.458,-446.643],"pitch":0.1937,"aliases":[],"connected":false},
+  {"id":"w263621281","name":"69 Bridge Street and the southern bays of 68","pos":[93.784,-462.374],"view":[95.446,-451.098],"pitch":0.2686,"aliases":[],"connected":true},
+  {"id":"w263621282","name":"The red archway at 70 Bridge Street","pos":[105.858,-446.107],"view":[101.521,-442.6],"pitch":0.2567,"aliases":[],"connected":true},
+  {"id":"w263621283","name":"Lichfield House gable and court","pos":[59.721,-390.856],"view":[65.327,-400.232],"pitch":0.2507,"aliases":[],"connected":true},
+  {"id":"w263621284","name":"Old Schoolroom arches at Corfield Court","pos":[64.783,-416.041],"view":[69.269,-423.98],"pitch":0.1292,"aliases":[],"connected":true},
   {"id":"w273015950","name":"Grand Arcade · St Tibb’s Row","pos":[306.27,37.85],"view":[299.49,29.99],"pitch":0.284,"aliases":["Grand Arcade","St Tibb’s Row"],"connected":true},
   {"id":"w274090660","name":"KFC","pos":[330.42,-90.01],"view":[325.07,-87.33],"pitch":0.1834,"aliases":["5 St Andrew’s Street","5 Saint Andrew’s Street","Kentucky Fried Chicken"],"connected":true},
   {"id":"w27411570","name":"University Centre","pos":[-97.66,290.48],"view":[-90.543,303.624],"pitch":0.2392,"aliases":["Grad Pad","University Centre (Grad Pad)"],"connected":true},
@@ -434,5 +441,7 @@
   {"id":"w95406730","name":"Michaelhouse","pos":[35.1,-211.2],"view":[42.53,-222.1],"pitch":0.2572,"aliases":["St Michael"],"connected":true},
   {"id":"w95412331","name":"Cockcroft north elevation","pos":[151.154,48.529],"view":[160.613,71.41],"pitch":0.28,"aliases":["Cockcroft Building"],"connected":false},
   {"id":"w965378226","name":"The Cambridge Cheese Company","pos":[90,-408],"view":[89.96,-411.77],"pitch":0,"aliases":["4 All Saints’ Passage","4A All Saints’ Passage"],"connected":true},
+  {"id":"w965378227","name":"Gault and white brick row at 1–7 Jesus Lane","pos":[145.72,-428.861],"view":[143.212,-437.914],"pitch":0.2718,"aliases":[],"connected":true},
+  {"id":"w965378228","name":"1 Bridge Street at the Jesus Lane corner","pos":[124.155,-415.513],"view":[124.951,-423.735],"pitch":0.3865,"aliases":[],"connected":true},
   {"id":"w965378230","name":"Bridge Street Medical Centre","pos":[86.4,-404.4],"view":[82.44,-405.16],"pitch":0,"aliases":["2 All Saints’ Passage"],"connected":true}
 ]

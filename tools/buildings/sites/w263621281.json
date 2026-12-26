@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "69 Bridge Street",
+      "address": "69 Bridge Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:69_Bridge_Street,_Cambridge.jpg",
+      "windows": "14 August 2022. Six red brick bays, flush framed sashes of decreasing height, black six-panel door third from left, white guards under the two right first-floor windows and black hopper heads. Historic England 1126229 records the parapet panels."
+    },
+    {
+      "name": "68 Bridge Street, southern bays",
+      "address": "68 Bridge Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:68_Bridge_Street,_Cambridge.jpg",
+      "windows": "14 August 2022. Black door with rectangular fanlight, two segmental stone heads, two first-floor windows and a hipped dormer. The carriage arch, second dormer and blue door are on the neighbouring w1288738599."
+    },
+    {
+      "name": "Scruffs",
+      "address": "68–69 Bridge Street, Cambridge",
+      "source": "https://scruffs.co.uk/salon/cambridge-hair/",
+      "windows": "The salon gives both street numbers. Its black sign above No. 69 and hanging board by No. 68 are in the 2022 photographs. The same address is recorded for the active company with a June 2026 confirmation statement at https://find-and-update.company-information.service.gov.uk/company/05768741."
+    },
+    {
+      "name": "Corfield Court, east side",
+      "address": "Rear of 69 Bridge Street, Cambridge",
+      "source": "https://vhh.co.uk/project/corfield-court/",
+      "windows": "The architect’s gallery, published 26 May 2020 for the 2009 project, shows two storeys here. N341 and N345 show the broad divided sashes, half-round fanlight with side lights, infilled arch, lower railing and end stack. Section N307 locates two separate ridges."
+    }
+  ],
+  "issues": [
+    "The split between the two houses and parapet height are estimated against the neighbouring 6.55 m gutter. The higher ridge follows the 12.2 m survey. The low service roof, passage openings and dormer depths are estimates.",
+    "The basement guards and court railing stay close to the wall in the absence of surveyed light wells."
+  ],
+  "lastVerified": "2026-12-26"
+}

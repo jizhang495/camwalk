@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "67a Bridge Street, Corfield Court",
+      "address": "67a Bridge Street, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/ajqhfgg0/bridge-street.pdf",
+      "windows": "The Historic Core Appraisal, Bridge Street, dates No. 67a to 1876–77. It identifies two storeys of Gault brick with dressed stone detail and a gabled slate roof."
+    },
+    {
+      "name": "Court elevation and lean-to",
+      "source": "https://vhh.co.uk/project/corfield-court/",
+      "windows": "The 2009 project’s views N338 and N341 show a blind low range below a three-light stone window and single light. The set-back right bay has a transomed ground opening below another triplet. N338 also shows a stone stack, dark gutter and roof light. The architects published the project page on 26 May 2020 without individual capture dates."
+    },
+    {
+      "name": "Gable towards the carriage entrance",
+      "source": "https://www.geograph.org.uk/photo/6365549",
+      "windows": "11 January 2020. The view through the gates at No. 68 shows a central stone-headed door, two transomed side openings and a tall light above. Its placement against the shorter north-east elevation is estimated from the passage alignment."
+    }
+  ],
+  "issues": [
+    "The slate ridge follows the 8.6 m survey. The upper wall setback, lean-to depth and heights of the stack and stone dressings are scaled from the gallery views.",
+    "The little service entrance and openings in the narrow alleys at the back are estimates. No use is attributed to these rooms."
+  ],
+  "lastVerified": "2026-12-26"
+}

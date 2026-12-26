@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Old Schoolroom, outer court",
+      "address": "Corfield Court, St John's College, Cambridge",
+      "source": "https://vhh.co.uk/wp-content/uploads/2020/05/254_N428_webproject-1600x1600.jpg",
+      "windows": "The architect’s photograph of the refurbishment completed in 2009 shows two shallow arches with stone jambs, keystones, a central chimney breast and two four-pane roof lights. The architects published the gallery on 26 May 2020. The capture date is unknown."
+    },
+    {
+      "name": "Old Schoolroom, lawn side",
+      "source": "https://vhh.co.uk/project/corfield-court/",
+      "windows": "N473 shows the simpler inner openings under broad pale lintels. N338 places them against the red brick end of the Old Divinity School. Section N307 identifies the Old Schoolroom and the high round-headed end window."
+    }
+  ],
+  "issues": [
+    "The 9 m height sample here has no ridge. The gable against the Divinity School and the architect’s scaled section suggest a separate low, single-storey roof. Eaves, pitch, stack and end window dimensions are estimates.",
+    "The walk treats the entire footprint as solid. The two pairs of arches have been left open to view with estimated inset iron gates to indicate that the passage is unavailable."
+  ],
+  "lastVerified": "2026-12-26"
+}

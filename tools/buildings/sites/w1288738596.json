@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "11 St John’s Street",
+      "address": "11 St John’s Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:11,_St_John%27s_Street.jpg",
+      "windows": "6 January 2019. The bowed window head, black sign, white inset door with oval glazing bars and narrow menu panels survive below the stucco front. A single first-floor pair sits between recessed panels, with two upper pairs, bracketed cornice and balustrade. Historic England 1331917 identifies the nineteenth-century alterations."
+    },
+    {
+      "name": "Divinity School side",
+      "source": "https://www.geograph.org.uk/photo/6989136",
+      "windows": "12 October 2021. One narrow bay, a tall relief panel with alternating lozenges, and the return of the open balustrade."
+    },
+    {
+      "name": "Le Patissier",
+      "address": "11 St John’s Street, Cambridge",
+      "source": "https://ratings.food.gov.uk/business/1472908/le-patissier-ltd-cambridge",
+      "windows": "The Food Standards Agency inspection of 7 November 2024 confirms the photographed sign at this address. The September 2026 licence application is also listed at https://plota.co.uk/licensing/application/loc0dhadva-le-patissier."
+    }
+  ],
+  "issues": [
+    "The street cornice height is estimated from the adjoining No. 12. The lower rear range follows the surveyed 7.2 m eaves and 9.6 m ridge. Its openings and stack are estimates.",
+    "Menu panels, the small crest and cakes in the case are simplified. The side display colours and lettering are estimated. No photograph has been reproduced on the model."
+  ],
+  "lastVerified": "2026-12-26"
+}
