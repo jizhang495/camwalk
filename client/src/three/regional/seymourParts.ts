@@ -40,7 +40,7 @@ function clip(ring: Vec2[], [a, b, c]: Half): Vec2[] {
   ring.forEach((p, i) => {
     const q = ring[(i + 1) % ring.length],
       [s, t] = [a * p[0] + b * p[1] + c, a * q[0] + b * q[1] + c]
-    if (s >= 0) out.push(p)
+    if (s >= -1e-9) out.push(p)
     if ((s > 1e-9 && t < -1e-9) || (s < -1e-9 && t > 1e-9)) {
       const f = s / (s - t)
       out.push([p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f])
@@ -88,7 +88,8 @@ export function roofs(k: Kit, bodies: Body[], coat: Coat) {
             const out = clip(rest, [-half[0], -half[1], -half[2]])
             if (area(out) > 1e-3) left.push(out)
             rest = clip(rest, half)
-            if (area(rest) <= 1e-3) return left.length === 1 && area(part) - area(left[0]) < 1e-3 ? [part] : left
+            if (area(rest) <= 1e-3)
+              return left.length === 1 && area(part) - area(left[0]) < 1e-3 ? [part] : left
           }
           return left
         })
@@ -102,7 +103,10 @@ function paint(k: Kit, ring: Vec2[], { a, b, c, coat, pitch, side, from }: Plane
   const points = ring.map(([u, d]): P3 => [u, a * u + b * d + c, -d])
   const coords = ring.map(([u, d], i): Vec2 => {
     if (!side) return [u, d]
-    return [side === 's' ? u : side === 'n' ? -u : side === 'e' ? d : -d, ((points[i][1] - from) / pitch) * long]
+    return [
+      side === 's' ? u : side === 'n' ? -u : side === 'e' ? d : -d,
+      ((points[i][1] - from) / pitch) * long,
+    ]
   })
   const turn = points.reduce((s, p, i) => {
     const q = points[(i + 1) % points.length]
@@ -132,7 +136,10 @@ const ends = (side: Side, at: number, [from, to]: Vec2): [Vec2, Vec2] =>
       [at, from],
     ],
   })[side] as [Vec2, Vec2]
-const along = (side: Side, [from, to]: Vec2) => (p: number) => (side === 's' || side === 'e' ? p - from : to - p)
+const along =
+  (side: Side, [from, to]: Vec2) =>
+  (p: number) =>
+    side === 's' || side === 'e' ? p - from : to - p
 
 export type Opening = Omit<Gap, 'x'> & { at: number }
 export type Elevation = {
@@ -162,9 +169,7 @@ export function side(
       coat,
       gaps: gaps.map(({ at, ...g }) => ({ ...g, x: x(at) })),
       top:
-        typeof top === 'number'
-          ? top
-          : () => top.map(([p, y]): Vec2 => [x(p), y]).sort((p, q) => q[0] - p[0]),
+        typeof top === 'number' ? top : () => top.map(([p, y]): Vec2 => [x(p), y]).sort((p, q) => q[0] - p[0]),
     },
     (w) => more?.(x, w)
   )
@@ -239,7 +244,8 @@ export const door =
       const x = o.x + ((i + 0.5) / leaves - 0.5) * w
       if (solid) k.box(x, o.y + high / 2, z + 0.035, one - 0.02, high, 0.04, paint)
       else {
-        for (const s of [-1, 1]) k.box(x + s * (one / 2 - 0.045), o.y + high / 2, z + 0.04, 0.08, high, 0.05, paint)
+        for (const s of [-1, 1])
+          k.box(x + s * (one / 2 - 0.045), o.y + high / 2, z + 0.04, 0.08, high, 0.05, paint)
         for (const [y, h] of [
           [0.09, 0.18],
           [high * 0.48, 0.1],
@@ -257,7 +263,8 @@ export const louvres =
   (k: Kit, o: Gap) => {
     const z = -(o.deep ?? 0.1)
     k.box(o.x, o.y + o.h / 2, z + 0.01, o.w, o.h, 0.02, '#2b2622')
-    for (const s of [-1, 1]) k.box(o.x + (s * (o.w - 0.06)) / 2, o.y + o.h / 2, z + 0.04, 0.06, o.h, 0.06, paint)
+    for (const s of [-1, 1])
+      k.box(o.x + (s * (o.w - 0.06)) / 2, o.y + o.h / 2, z + 0.04, 0.06, o.h, 0.06, paint)
     const n = Math.round(o.h / 0.11)
     for (let i = 0; i < n; i++)
       k.box(o.x, o.y + ((i + 0.5) * o.h) / n, z + 0.045, o.w - 0.1, 0.085, 0.015, paint, -0.6)

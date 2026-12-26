@@ -41,7 +41,10 @@ function measure(model: BuildingDetail) {
   k.place = (_level, paint) => paint()
   k.ground = () => foundationLevel(site)
   k.box = (x, y, z, w, h, d, finish) => {
-    assert.ok([x, z].every(Number.isFinite) && Math.min(w, h, d) > 0, `${model.name}: ${finish} ${[x, y, z, w, h, d]}`)
+    assert.ok(
+      [x, z].every(Number.isFinite) && Math.min(w, h, d) > 0,
+      `${model.name}: ${finish} ${[x, y, z, w, h, d]}`
+    )
     reach(y - h / 2, y + h / 2)
     count += 12
   }
@@ -111,9 +114,14 @@ test('Roofs that meet leave no gap and no face below another', () => {
         const area = (b[0] - a[0]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[0] - a[0])
         const v = ((u - a[0]) * (c[2] - a[2]) - (-d - a[2]) * (c[0] - a[0])) / area,
           w = ((b[0] - a[0]) * (-d - a[2]) - (b[2] - a[2]) * (u - a[0])) / area
-        return v >= -1e-6 && w >= -1e-6 && v + w <= 1 + 1e-6 ? [a[1] + v * (b[1] - a[1]) + w * (c[1] - a[1])] : []
+        return v >= -1e-6 && w >= -1e-6 && v + w <= 1 + 1e-6
+          ? [a[1] + v * (b[1] - a[1]) + w * (c[1] - a[1])]
+          : []
       })
-      assert.ok(hits.length > 0 && hits.every((y) => Math.abs(y - want) < 1e-3), `${u}, ${d}: ${hits} for ${want}`)
+      assert.ok(
+        hits.length > 0 && hits.every((y) => Math.abs(y - want) < 1e-3),
+        `${u}, ${d}: ${hits} for ${want}`
+      )
     }
 })
 
@@ -125,7 +133,7 @@ test('Walkers are stopped at the drawn walls and not at the edges of the map', (
       [
         [25, 3],
         [25.1, 10],
-        [23.7, 16],
+        [23.4, 16],
         [30, 19.8],
         [50.95, 19.1],
         [26.4, 40],
@@ -148,7 +156,15 @@ test('Walkers are stopped at the drawn walls and not at the edges of the map', (
         [7.2, 49],
       ],
     ],
-    [plan.hospice, [[7.7, -4], [28.6, 10], [29.7, -15]], [[31.2, 6]]],
+    [
+      plan.hospice,
+      [
+        [7.7, -4],
+        [28.6, 10],
+        [29.7, -15],
+      ],
+      [[31.2, 6]],
+    ],
   ] as [Front, Vec2[], Vec2[]][]) {
     for (const p of solid) assert.ok(!at(f, p, 0.1), `wall at ${p}`)
     for (const p of open) assert.ok(at(f, p, 0.33), `ground at ${p}`)

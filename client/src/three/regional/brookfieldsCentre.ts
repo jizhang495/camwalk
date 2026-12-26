@@ -142,7 +142,10 @@ export function paintBrookfieldsCentre(k: Kit, site: Feature) {
       ],
       (x) => {
         k.box(x(51.35), 1.72, 0.02, 1.22, 0.6, 0.03, '#eef0ee')
-        letters(k, 'Dental Department', [x(51.35), 1.57, 0.042], [1.2, 0.26], [blue, '#ffffff'], { weight: 700, height: 0.5 })
+        letters(k, 'Dental Department', [x(51.35), 1.57, 0.042], [1.2, 0.26], [blue, '#ffffff'], {
+          weight: 700,
+          height: 0.5,
+        })
         k.box(x(54.42), 1.66, 0.02, 0.26, 0.32, 0.02, '#e7e2ba')
         k.box(x(54.95), 1.66, 0.02, 0.62, 0.42, 0.02, blue)
         k.box(x(54.95), 1.8, 0.03, 0.6, 0.12, 0.012, '#e9edf0')
@@ -152,7 +155,14 @@ export function paintBrookfieldsCentre(k: Kit, site: Feature) {
       }
     )
     // Side to Seymour Street, behind the hedge.
-    const louvre = (at: number, w: number, y: number, h: number): Opening => ({ at, y, w, h, deep: 0.07, fit: louvres() })
+    const louvre = (at: number, w: number, y: number, h: number): Opening => ({
+      at,
+      y,
+      w,
+      h,
+      deep: 0.07,
+      fit: louvres(),
+    })
     wall(
       'e',
       E - i,
@@ -174,20 +184,50 @@ export function paintBrookfieldsCentre(k: Kit, site: Feature) {
     )
     // The other sides cannot be seen in any photograph. They repeat the windows of the front.
     wall('s', S + i, [W - i, E - i], [tall(22.4, 1.2, 1)])
-    wall('e', W - i, [i, S + i], [2.4, 5.8, 9.2, 12.6, 16, 19.4].map((d, n) => tall(d, n % 3 ? 1.15 : 1.85, n, 0.98)))
-    wall('s', i, [i, W - i], [...[2.6, 5.9, 13.2, 16.9].map((u, n) => tall(u, 1.85, n + 1, 0.98)), glassDoor(9.6, 1.6)])
+    wall(
+      'e',
+      W - i,
+      [i, S + i],
+      [2.4, 5.8, 9.2, 12.6, 16, 19.4].map((d, n) => tall(d, n % 3 ? 1.15 : 1.85, n, 0.98))
+    )
+    wall(
+      's',
+      i,
+      [i, W - i],
+      [...[2.6, 5.9, 13.2, 16.9].map((u, n) => tall(u, 1.85, n + 1, 0.98)), glassDoor(9.6, 1.6)]
+    )
     wall(
       'w',
       i,
       [i, P.s + i],
-      [...[3, 6.6, 10.2, 13.8, 21, 24.6, 28.2, 31.8, 35.4].map((d, n) => tall(d, n % 2 ? 1.15 : 1.85, n, 0.98)), glassDoor(17.4)],
+      [
+        ...[3, 6.6, 10.2, 13.8, 21, 24.6, 28.2, 31.8, 35.4].map((d, n) =>
+          tall(d, n % 2 ? 1.15 : 1.85, n, 0.98)
+        ),
+        glassDoor(17.4),
+      ],
       (x) => {
         for (const d of [12, 27]) downpipe(k, x(d), foot, eave, white, i)
       }
     )
-    wall('s', P.s + i, [P.w + i, i], [-7.8, -4.8, -1.8].map((u, n) => tall(u, 1.15, n, 0.98)))
-    wall('w', P.w + i, [P.s + i, P.n - i], [41.2, 44.6, 48, 51.4, 54].map((d, n) => tall(d, n === 4 ? 0.7 : 1.15, n + 1, 0.98)))
-    wall('n', P.n - i, [P.w + i, P.e - i], [...[-7.8, -4.6, 0.6, 3.6].map((u, n) => tall(u, 1.5, n, 0.98)), glassDoor(-2)])
+    wall(
+      's',
+      P.s + i,
+      [P.w + i, i],
+      [-7.8, -4.8, -1.8].map((u, n) => tall(u, 1.15, n, 0.98))
+    )
+    wall(
+      'w',
+      P.w + i,
+      [P.s + i, P.n - i],
+      [41.2, 44.6, 48, 51.4, 54].map((d, n) => tall(d, n === 4 ? 0.7 : 1.15, n + 1, 0.98))
+    )
+    wall(
+      'n',
+      P.n - i,
+      [P.w + i, P.e - i],
+      [...[-7.8, -4.6, 0.6, 3.6].map((u, n) => tall(u, 1.5, n, 0.98)), glassDoor(-2)]
+    )
 
     // Slopes round the flat roofs. Every band rises from the board to a crest and falls again.
     const plain = [eave, pitch] as [number, number]
@@ -225,7 +265,8 @@ export function paintBrookfieldsCentre(k: Kit, site: Feature) {
     hip(P.e, P.n, -1, -1, 2.2)
     hip(P.w, P.n, 1, -1, 2.2)
     hip(P.w, P.s, 1, 1, 2.2)
-    const crest = (a: Vec2, b: Vec2, deep: number) => ridge(k, [...a, rise(deep)], [...b, rise(deep)], hipTile, 0.08)
+    const crest = (a: Vec2, b: Vec2, deep: number) =>
+      ridge(k, [...a, rise(deep)], [...b, rise(deep)], hipTile, 0.08)
     crest([3, 4.6], [3, 40.4], 3)
     crest([4.95, 4.95], [W - 4.95, 4.95], 4.95)
     crest([W - 2.85, 5.2], [W - 2.85, 24.9], 2.85)

@@ -98,7 +98,12 @@ export function paintArthurRank(k: Kit, site: Feature) {
       coat: brick,
       gaps: [way(25.8), window(27.6, 1.1, 1, 3.6, 1.2)],
     })
-    side(k, 'e', E - i, [i - 5.5, 0.6], { foot, top: 5.65, coat: brick, gaps: [window(-2.5, 1.5, 0, 3.6, 1.2), window(-2.5, 1.5, 1)] })
+    side(k, 'e', E - i, [i - 5.5, 0.6], {
+      foot,
+      top: 5.65,
+      coat: brick,
+      gaps: [window(-2.5, 1.5, 0, 3.6, 1.2), window(-2.5, 1.5, 1)],
+    })
     side(k, 'w', 24.6, [i - 5.5, 0.6], { foot: 3.2, top: 6.05, coat: brick })
     side(k, 'n', 0.6, [24.6, E - i], {
       foot: 2.6,
@@ -111,7 +116,12 @@ export function paintArthurRank(k: Kit, site: Feature) {
     })
     // Court.
     const c = [15.95, 19.6, 20.76] as const
-    wall('e', 15.65 - i, [8.25 - i, 26.3 + i], [...row(9, 16, 2, 1.8), way(17.4, 1.7), ...row(18.8, 26, 2, 1.8)])
+    wall(
+      'e',
+      15.65 - i,
+      [8.25 - i, 26.3 + i],
+      [...row(9, 16, 2, 1.8), way(17.4, 1.7), ...row(18.8, 26, 2, 1.8)]
+    )
     wall('n', 8.25 - i, [15.65 - i, 20.76 + i], [window(18.2, 1.8)])
     wall('s', 26.3 + i, [15.65 - i, 20.76 + i], [window(18.2, 1.8)])
     wall('w', 19.33 + i, [10.15 - i, 24.28 + i], row(10.6, 24, 4, 1.8))
@@ -141,7 +151,6 @@ export function paintArthurRank(k: Kit, site: Feature) {
     crown([mid, 0.7, high], [mid, 33.5, high])
     crown([crest, -5.6, 7.01], [crest, 0.68, 7.01])
     crown([29, 30.72, 4.86], [35.42, 30.72, 4.86])
-    crown([25.46, 34, 4.92], [25.46, 33.97, 4.92])
     for (const [u, d, a, b] of [
       [0, 0, 1, 1],
       [0, N, 1, -1],
@@ -167,12 +176,61 @@ export function paintArthurRank(k: Kit, site: Feature) {
     ] as [Side, number, Vec2][])
       eaves(k, face, at, span, eave, line)
     eaves(k, 'e', E, [-5.6, 0.68], 5.5, line)
-    verge(k, 's', -5.6, [[21, eave + 0.02], [24.58, 4.54]], white)
-    verge(k, 's', -5.6, [[24.55, 6], [crest, 7.03], [E, 5.52]], white)
-    verge(k, 'n', 0.68, [[24.55, 6], [crest, 7.03], [E, 5.52]], white)
-    verge(k, 'e', 35.42, [[26.49, eave + 0.02], [30.72, 4.88], [34.95, eave + 0.02]], white)
+    verge(
+      k,
+      's',
+      -5.6,
+      [
+        [21, eave + 0.02],
+        [24.58, 4.54],
+      ],
+      white
+    )
+    verge(
+      k,
+      's',
+      -5.6,
+      [
+        [24.55, 6],
+        [crest, 7.03],
+        [E, 5.52],
+      ],
+      white
+    )
+    verge(
+      k,
+      'n',
+      0.68,
+      [
+        [24.55, 6],
+        [crest, 7.03],
+        [E, 5.52],
+      ],
+      white
+    )
+    verge(
+      k,
+      'e',
+      35.42,
+      [
+        [26.49, eave + 0.02],
+        [30.72, 4.88],
+        [34.95, eave + 0.02],
+      ],
+      white
+    )
     // Posts and board of the hood.
-    verge(k, 'e', 31.5, [[13.6, 2.52], [15.5, 3.47], [17.4, 2.52]], white)
+    verge(
+      k,
+      'e',
+      31.5,
+      [
+        [13.6, 2.52],
+        [15.5, 3.47],
+        [17.4, 2.52],
+      ],
+      white
+    )
     for (const d of [13.75, 17.25]) {
       const y = groundAt(k, site, [31.2, d])
       k.box(31.2, (y + 2.5) / 2, -d, 0.14, 2.5 - y, 0.14, '#6b5442')
@@ -250,7 +308,14 @@ export function paintReissCentre(k: Kit, site: Feature) {
       (x) =>
         downpipe(k, x(at), foot, high, '#4a4541', i)
     // Ward of one storey to the west.
-    wall('s', f + i, [w + i, m + i], [...row(-1.4, 11.6, 4), way(12.8, 1.7), ...row(14.4, 20, 2)], undefined, pipe(5.2, eave))
+    wall(
+      's',
+      f + i,
+      [w + i, m + i],
+      [...row(-1.4, 11.6, 4), way(12.8, 1.7), ...row(14.4, 20, 2)],
+      undefined,
+      pipe(5.2, eave)
+    )
     wall('n', n - i, [w + i, m + i], [...row(-1.4, 6.2, 2), ...row(9.4, 20, 3)], undefined, pipe(1.6, eave))
     wall('w', w + i, [f + i, n - i], row(f + 1, n - 1, 2))
     // Range of two storeys to the east.
@@ -262,7 +327,13 @@ export function paintReissCentre(k: Kit, site: Feature) {
     wall('e', e - i, [s + i, north - i], [...row(-26, -9, 5), ...upper(-26, -9, 5)], hi - 0.05, pipe(-15.9, hi))
     wall('w', m + i, [s + i, f + i], [...row(-26, -19.4, 2), ...upper(-26, -19.4, 2)], lo - 0.05)
     side(k, 'w', m + i, [f + i, north - i], { foot: 2.6, top: lo + 0.05, coat: brick })
-    wall('s', s + i, [m + i, e - i], [way(25.2, 1.7), window(22.4), window(28, 1.5, 1), ...upper(21.2, 29.2, 3)], lo - 0.05)
+    wall(
+      's',
+      s + i,
+      [m + i, e - i],
+      [way(25.2, 1.7), window(22.4), window(28, 1.5, 1), ...upper(21.2, 29.2, 3)],
+      lo - 0.05
+    )
     side(k, 'n', north - i, [m + i, e - i], {
       foot,
       top: [
@@ -295,7 +366,17 @@ export function paintReissCentre(k: Kit, site: Feature) {
     eaves(k, 'e', e, [s, north], hi, line)
     eaves(k, 'w', m, [s, north], lo, line)
     eaves(k, 's', s, [m, e], lo, line)
-    verge(k, 'n', north, [[m, lo + 0.02], [crest, top + 0.03], [e, hi + 0.02]], white)
+    verge(
+      k,
+      'n',
+      north,
+      [
+        [m, lo + 0.02],
+        [crest, top + 0.03],
+        [e, hi + 0.02],
+      ],
+      white
+    )
     k.box(24.3, 7.15, 14.6, 0.5, 0.7, 0.5, '#8d8f8c')
   })
   return true
@@ -324,7 +405,16 @@ export function paintOffice(k: Kit, _site: Feature) {
       sill: 'stone:#c9bfa8',
       fit: lights(2, 0.5, k0 % 3 ? dark : curtain),
     })
-    const entry: Opening = { at: 9.04, y: 0, w: 1.1, h: 2.75, deep: 0.12, head: stone, high: 0.26, fit: door({ solid: true, paint: '#33506e', high: 2.1 }) }
+    const entry: Opening = {
+      at: 9.04,
+      y: 0,
+      w: 1.1,
+      h: 2.75,
+      deep: 0.12,
+      head: stone,
+      high: 0.26,
+      fit: door({ solid: true, paint: '#33506e', high: 2.1 }),
+    }
     const more: More = (x, long) => {
       k.box(long / 2, 0.32, 0.02, long, 0.09, 0.05, stone.tint)
       for (const u of [0.6, w - 0.6]) downpipe(k, x(u), foot, low, '#2f3133', i)
@@ -332,7 +422,14 @@ export function paintOffice(k: Kit, _site: Feature) {
     const bays = [2, 4.35, 6.7, 11.4, 13.75, 16.1]
     const ground = { foot, top: base, coat: gault }
     side(k, 's', i, [i, w - i], { ...ground, gaps: [...bays.map(sash), entry] }, more)
-    side(k, 'n', d - i, [i, w - i], { ...ground, gaps: [2, 4.35, 6.7, 9.04, 11.4, 13.75, 16.1].map(sash) }, more)
+    side(
+      k,
+      'n',
+      d - i,
+      [i, w - i],
+      { ...ground, gaps: [2, 4.35, 6.7, 9.04, 11.4, 13.75, 16.1].map(sash) },
+      more
+    )
     const gable: Vec2[] = [
       [i, base],
       [d / 2, top],
@@ -349,7 +446,19 @@ export function paintOffice(k: Kit, _site: Feature) {
       ['e', w - 0.1],
       ['w', 0.1],
     ] as const)
-      verge(k, face, at, [[0, low], [d / 2, top + 0.02], [d, low]], '#4b4a47', 0.18, 0.04)
+      verge(
+        k,
+        face,
+        at,
+        [
+          [0, low],
+          [d / 2, top + 0.02],
+          [d, low],
+        ],
+        '#4b4a47',
+        0.18,
+        0.04
+      )
   })
   return true
 }

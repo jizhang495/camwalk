@@ -92,8 +92,22 @@ function canted(k: Kit) {
       k.at(a[0], 0, a[1], Math.atan2(a[1] - b[1], b[0] - a[0]), () => {
         const n = i === 1 ? 3 : 1
         const gaps: Gap[] = [
-          { x: w / 2, y: 0.75, w: w - 0.1, h: 1.75, deep: 0.05, fit: lights(n, 0.72, i === 1 ? dark : curtain) },
-          { x: w / 2, y: 3.75, w: w - 0.1, h: 1.55, deep: 0.05, fit: lights(n, undefined, i === 1 ? dark : blind) },
+          {
+            x: w / 2,
+            y: 0.75,
+            w: w - 0.1,
+            h: 1.75,
+            deep: 0.05,
+            fit: lights(n, 0.72, i === 1 ? dark : curtain),
+          },
+          {
+            x: w / 2,
+            y: 3.75,
+            w: w - 0.1,
+            h: 1.55,
+            deep: 0.05,
+            fit: lights(n, undefined, i === 1 ? dark : blind),
+          },
         ]
         cut(
           k,
@@ -187,7 +201,12 @@ export function paintBrookHouse(k: Kit, site: Feature) {
       },
       (x) => downpipe(k, x(d0 + 0.18), 3.1, eave, '#dcdcd6', over)
     )
-    side(k, 'w', w0, south.d, { foot: 2.4, top: eave, coat: brick, gaps: [8.2, 11.4, 14.6, 17.6].map((x, i) => upper(x, i)) })
+    side(k, 'w', w0, south.d, {
+      foot: 2.4,
+      top: eave,
+      coat: brick,
+      gaps: [8.2, 11.4, 14.6, 17.6].map((x, i) => upper(x, i)),
+    })
 
     // East wing, to the garden and to the rear.
     const [e0, e1] = east.u,
@@ -239,9 +258,17 @@ export function paintBrookHouse(k: Kit, site: Feature) {
       0.09
     )
     const end = gable(f, b)
-    const endWindows = [mid.east - 0.2].flatMap((x) => [upper(x, 1), { at: x, y: 0, w: 1, h: 2.25, deep: 0.1, fit: door() }])
+    const endWindows = [mid.east - 0.2].flatMap((x) => [
+      upper(x, 1),
+      { at: x, y: 0, w: 1, h: 2.25, deep: 0.1, fit: door() },
+    ])
     side(k, 'e', e1, east.d, { foot, top: end, coat: brick, gaps: endWindows })
-    side(k, 'w', e0, east.d, { foot, top: end, coat: brick, gaps: [upper(mid.east - 1.2, 0), upper(mid.east + 1.4, 3)] })
+    side(k, 'w', e0, east.d, {
+      foot,
+      top: end,
+      coat: brick,
+      gaps: [upper(mid.east - 1.2, 0), upper(mid.east + 1.4, 3)],
+    })
     for (const [face, at] of [
       ['e', e1 + 0.1],
       ['w', e0 - 0.1],
@@ -272,7 +299,12 @@ export function paintBrookHouse(k: Kit, site: Feature) {
     const rear = [31, 34.3, 37.6, 40.9, 44.2]
     side(k, 'e', n1, [g, h], { foot, top: eave, coat: brick, gaps: pairs(rear, 1) })
     side(k, 'w', n0, [g, h], { foot, top: eave, coat: brick, gaps: pairs(rear, 4) })
-    side(k, 'n', h, north.u, { foot: 3, top: gable(n0, n1), coat: brick, gaps: [{ ...upper(mid.north, 2), y: 5, h: 1.1 }] })
+    side(k, 'n', h, north.u, {
+      foot: 3,
+      top: gable(n0, n1),
+      coat: brick,
+      gaps: [{ ...upper(mid.north, 2), y: 5, h: 1.1 }],
+    })
     verge(
       k,
       'n',
@@ -291,7 +323,15 @@ export function paintBrookHouse(k: Kit, site: Feature) {
       [h, high],
       [back, fall],
     ]
-    side(k, 'e', n1, [h, back], { foot, top: [[h, high], [back, fall]], coat: brick, gaps: [lower(48.8, 2, 0.9)] })
+    side(k, 'e', n1, [h, back], {
+      foot,
+      top: [
+        [h, high],
+        [back, fall],
+      ],
+      coat: brick,
+      gaps: [lower(48.8, 2, 0.9)],
+    })
     side(k, 'w', n0, [h, back], { foot, top: flank, coat: brick })
     side(k, 'n', back, north.u, {
       foot,
@@ -367,7 +407,9 @@ export function paintBrookHouse(k: Kit, site: Feature) {
         top: day,
         coat: brick,
         gaps: [
-          ...[2.6, 5.6, 8.6, 15.6, 18.5, 21.4].map((x, i): Opening => ({ ...lower(x, i + 1, 2.3), y: 0.7, h: 2.05 })),
+          ...[2.6, 5.6, 8.6, 15.6, 18.5, 21.4].map(
+            (x, i): Opening => ({ ...lower(x, i + 1, 2.3), y: 0.7, h: 2.05 })
+          ),
           { at: 12.1, y: 0, w: 2.2, h: 2.75, deep: 0.12, fit: door({ leaves: 2, high: 2.1 }) },
         ],
       },
@@ -394,7 +436,8 @@ export function paintBrookHouse(k: Kit, site: Feature) {
       sheet(k, [0, w], [0.34, day - 0.2], -0.05, coat('board:#3d474e'))
       for (let i = 0; i < n; i++)
         k.box(((i + 0.5) * w) / n, 1.62, -0.035, w / n - 0.06, 2.5, 0.012, i % 3 === 1 ? curtain : dark)
-      for (let i = 0; i <= n; i++) k.box(Math.min(w - 0.05, Math.max(0.05, (i * w) / n)), 1.6, 0, 0.1, 2.62, 0.12, white)
+      for (let i = 0; i <= n; i++)
+        k.box(Math.min(w - 0.05, Math.max(0.05, (i * w) / n)), 1.6, 0, 0.1, 2.62, 0.12, white)
       for (const y of [0.36, 2.2]) k.box(w / 2, y, 0.002, w, 0.09, 0.1, white)
     })
     for (const d of [15.6, 18.1]) {
@@ -434,7 +477,14 @@ export function paintBrookHouse(k: Kit, site: Feature) {
       day + 0.02,
       felt
     )
-    quad(k, [26.6, day - 0.2, -(f - 1.65)], [w1, day - 0.2, -(f - 1.65)], [w1, day - 0.2, -f], [26.6, day - 0.2, -f], coat('board:#d5d4cc'))
+    quad(
+      k,
+      [26.6, day - 0.2, -(f - 1.65)],
+      [w1, day - 0.2, -(f - 1.65)],
+      [w1, day - 0.2, -f],
+      [26.6, day - 0.2, -f],
+      coat('board:#d5d4cc')
+    )
     quad(
       k,
       [low.veranda + 0.2, day - 0.21, -low.glass],
@@ -466,7 +516,12 @@ export function paintBrookHouse(k: Kit, site: Feature) {
     flatRoom([9.7, w0], [14, 21.1], room)
     flatRoom([6.15, e0], [21.1, 28.95], day)
     flatRoom([e0 - 0.25, n0], [b, 32.65], room)
-    side(k, 'w', 4.35, [5.9, 13.75], { foot, top: room, coat: brick, gaps: [7.8, 11.6].map((x, i) => ({ ...lower(x, i, 1.6), h: 1.5 })) })
+    side(k, 'w', 4.35, [5.9, 13.75], {
+      foot,
+      top: room,
+      coat: brick,
+      gaps: [7.8, 11.6].map((x, i) => ({ ...lower(x, i, 1.6), h: 1.5 })),
+    })
     side(k, 'n', 13.75, [4.35, 9.95], { foot, top: room, coat: brick, gaps: [{ ...lower(7.2, 2), h: 1.5 }] })
     side(k, 'w', 9.95, [13.75, 21.4], {
       foot,
@@ -480,10 +535,20 @@ export function paintBrookHouse(k: Kit, site: Feature) {
     })
     side(k, 's', 21.4, [6.45, 9.95], { foot, top: day, coat: brick, gaps: [{ ...lower(8.2, 1), h: 1.5 }] })
     side(k, 's', 21.1, [9.7, e0], { foot: 2.6, top: day, coat: brick })
-    side(k, 'w', 6.45, [21.4, 28.7], { foot, top: day, coat: brick, gaps: [23.3, 26.5].map((x, i) => lower(x, i + 2, 1.6)) })
+    side(k, 'w', 6.45, [21.4, 28.7], {
+      foot,
+      top: day,
+      coat: brick,
+      gaps: [23.3, 26.5].map((x, i) => lower(x, i + 2, 1.6)),
+    })
     side(k, 'n', 28.7, [6.45, 13.4], { foot, top: day, coat: brick, gaps: [lower(9.8, 4, 1.6)] })
     side(k, 'w', 13.4, [28.7, 32.4], { foot, top: room, coat: brick })
-    side(k, 'n', 32.4, [13.4, n0], { foot, top: room, coat: brick, gaps: [{ at: 15.8, y: 0, w: 1.05, h: 2.2, deep: 0.1, fit: door({ solid: true, paint: '#5a6a72' }) }] })
+    side(k, 'n', 32.4, [13.4, n0], {
+      foot,
+      top: room,
+      coat: brick,
+      gaps: [{ at: 15.8, y: 0, w: 1.05, h: 2.2, deep: 0.1, fit: door({ solid: true, paint: '#5a6a72' }) }],
+    })
     rim(k, 'w', 4.1, [6.2, 14], room + 0.03)
     rim(k, 'n', 14, [4.1, 9.7], room + 0.03)
     rim(k, 'w', 9.7, [14, 21.1], room + 0.03)
