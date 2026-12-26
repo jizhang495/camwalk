@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "6 Short Street",
+      "address": "6 Short Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/8226631",
+      "windows": "A photograph of 26 December 2025 shows a hooded door, one double sash over another, two blind windows and an arched way at the south end. https://capturingcambridge.org/the-kite/short-street/short-street/"
+    }
+  ],
+  "issues": [
+    "No photograph shows the back, so its windows, door and rooms are an estimate.",
+    "The map shows the path to the yards 1.8 m north of the arch. The model puts the arch where the photograph shows it, beside No. 7, and makes it 0.94 m wide."
+  ],
+  "lastVerified": "2026-12-26"
+}
