@@ -21,6 +21,7 @@ import {
   pitched,
   plainWall,
   sillOf,
+  sillPots,
   stack,
   welsh,
   white,
@@ -111,11 +112,7 @@ export function whiteHouse(k: Kit, site: Feature) {
       for (const s of [-1, 1]) k.box(o.x + s * 0.42, o.sill - 0.15, 0.06, 0.12, 0.16, 0.12, stone)
     }
     // Pots along the sill of the window nearest the walk.
-    for (let i = 0; i < 4; i++) {
-      const x = left.x - 0.36 + i * 0.24
-      k.box(x, left.sill + 0.07, 0.03, 0.2, 0.13, 0.13, 'matte:#a5583c')
-      k.ball(x, left.sill + 0.2, 0.05, 0.14, 0.11, 0.1, i % 2 ? '#58713f' : '#6d8250')
-    }
+    sillPots(k, left.x, left.sill, 0.92, 'matte:#a5583c', 3)
     for (const s of [-1, 1])
       k.box((s * (w / 2 + bay.half)) / 2, 4.62, 0.006, w / 2 - bay.half, 0.045, 0.03, stone)
     consoles(k, w)
@@ -243,7 +240,7 @@ function forecourt(k: Kit, site: Feature) {
       y = (ground(p) + ground(q)) / 2,
       long = Math.hypot(q[0] - p[0], q[1] - p[1])
     k.at((p[0] + q[0]) / 2, 0, (p[1] + q[1]) / 2, Math.atan2(p[1] - q[1], q[0] - p[0]), () => {
-      k.box(0, y + courtWallHigh / 2 - 0.15, 0, long + 0.22, courtWallHigh + 0.3, 0.24, painted)
+      k.box(0, y + courtWallHigh / 2 - 0.15, 0, long + 0.22, courtWallHigh + 0.3, 0.24, 'plaster:#f4f1e8')
       k.box(0, y + courtWallHigh + 0.02, 0, long + 0.28, 0.07, 0.3, '#e6e2d6')
     })
   })
@@ -371,24 +368,19 @@ function lowerPart(k: Kit, site: Feature) {
 /** White-painted bricks of a flared flat arch. */
 function flared(k: Kit, x: number, y: number, w: number, high: number, bow = 0) {
   const n = 7,
-    grow = 0.11
+    grow = 0.1,
+    z = 0.036
+  // Each joint leans towards the ends, so the arch is wider at its top.
+  const low = (t: number): Point => [x + t * w, y + bow * (1 - 4 * t * t), z],
+    top = (t: number): Point => [x + t * (w + grow * 2), y + high + bow * (1 - 4 * t * t), z]
   for (let i = 0; i < n; i++) {
-    const t = (i + 0.5) / n - 0.5,
-      lift = bow * (1 - 4 * t * t),
-      wide = (w + grow * 2) / n
-    k.box(
-      x + t * (w + grow * 2),
-      y + lift + high / 2,
-      0.012,
-      wide - 0.006,
-      high,
-      0.05,
-      plinth,
-      0,
-      0,
-      bow ? -t * 0.35 : 0
-    )
+    const [s, t] = [i / n - 0.5, (i + 1) / n - 0.5]
+    flat(k, [low(s), low(t), top(t), top(s)], plinth, [0, 0, 1])
+    flat(k, [top(s), top(t), [top(t)[0], top(t)[1], 0], [top(s)[0], top(s)[1], 0]], plinth, [0, 1, 0])
+    if (i) k.rod(...low(s), ...top(s), 0.004, '#bdb9ac', 3)
   }
+  for (const t of [-0.5, 0.5])
+    flat(k, [[...low(t)], [low(t)[0], low(t)[1], 0], [top(t)[0], top(t)[1], 0], [...top(t)]], plinth, [t, 0, 0]) // prettier-ignore
 }
 function yellowCottages(k: Kit, site: Feature) {
   const line: [Vec2, Vec2] = [rowPoint(row.south, row.front), rowPoint(row.low, row.front)],
@@ -408,20 +400,20 @@ function yellowCottages(k: Kit, site: Feature) {
     for (const o of upper) joinery(k, o, { cols: 3, rows: 4, sash: true })
     joinery(k, little, { cols: 2, rows: 4, sash: true, frame: 0.06 })
     for (const o of [...big, window, ...upper, little]) sillOf(k, o, plinth, 0.09)
-    // A plain brick arch over the large window, painted ones over the others.
-    for (let i = 0; i < 11; i++) {
-      const t = (i + 0.5) / 11 - 0.5
-      k.box(
-        big[0].x + t * 1.62,
-        big[0].head + 0.13,
-        0.002,
-        0.135,
-        0.25,
-        0.02,
-        i % 2 ? 'stock:#f7dfae' : 'stock:#eed8a8',
+    // Joints of the plain brick arch over the large window. The others are painted.
+    const over = big[0]
+    for (let i = 0; i <= 12; i++) {
+      const t = i / 12 - 0.5
+      k.rod(
+        over.x + t * over.w,
+        over.head,
         0,
+        over.x + t * (over.w + 0.26),
+        over.head + 0.24,
         0,
-        -t * 0.32
+        0.007,
+        'matte:#a68e5c',
+        3
       )
     }
     flared(k, window.x, window.head, window.w, 0.32)
@@ -472,14 +464,8 @@ function yellowCottages(k: Kit, site: Feature) {
       [2.85, 0.18],
       [3.86, 0.18],
       [-3.5, 0.66],
-    ]) {
-      k.box(x, 0.86 + 0.09, 0.02, l, 0.17, 0.15, 'matte:#b8633f')
-      for (let i = 0; i < Math.ceil(l / 0.16); i++) {
-        const u = x - l / 2 + 0.08 + i * 0.16
-        k.ball(u, 1.09, 0.04, 0.11, 0.1, 0.1, '#5b7a3f')
-        k.ball(u + 0.03, 1.18, 0.07, 0.05, 0.045, 0.05, i % 2 ? '#d1476a' : '#c5353b')
-      }
-    }
+    ])
+      sillPots(k, x, 0.86, l, undefined, l * x)
     // The black pipe between the two cottages, with its hopper.
     const px = 1.42
     pipe(k, px, grade(px), high - 0.1)

@@ -15,6 +15,7 @@ import {
   glass,
   gothicSash,
   iron,
+  ivy,
   lead,
   opening,
   painted,
@@ -45,7 +46,6 @@ import {
   yardGates,
 } from './maltingLanePlan'
 import { shrub } from './placeParts'
-import { climber } from './wychfieldParts'
 
 // Malting Cottage, The Loft, Frostlake Cottage and Little Newnham, Malting Lane.
 // Four listed homes in one mapped outline, Grade II, entry 1126168.
@@ -59,9 +59,9 @@ const gault = 'stock:#cbd0c4',
   coping = 'stock:#a8a89c',
   redTiles = 'slate:#cda791',
   mossy = 'slate:#b9a68e',
-  cream = 'portland:#efe6cd',
+  cream = 'plaster:#ece2c8',
   shutters = '#dad9c6',
-  oak = 'matte:#b67c45',
+  oak = 'matte:#bd8a55',
   oakSeam = 'matte:#8d5a2e',
   clay = 'matte:#b8674a',
   buff = 'matte:#c9a56a',
@@ -350,13 +350,15 @@ function theLoft(k: Kit, site: Feature) {
     k.rod(u(12.45), loft.eaves - 0.12, 0.08, u(12.45), loft.eaves - 0.04, 0.3, 0.04, white, 6)
     for (const d of dormers) k.at(u(d), 0, 0, 0, () => leadDormer(k, 0))
     // Climbing hydrangea over the painted wall.
-    climber(k, [u(9.75), u(12.9)], [grade(u(11)) + 0.05, loft.eaves - 0.12], {
-      seed: 5,
-      leaves: 13,
-      rooted: true,
-      thick: 0.2,
-    })
-    climber(k, [u(14.3), u(15.9)], [grade(u(15)) + 0.05, 2.7], { seed: 8, leaves: 8, rooted: true })
+    const fresh = ['#dbe6a8', '#c2d28c', '#ecf0c0', '#a9bd7b']
+    for (const [z, per, seed] of [
+      [0.02, 40, 5],
+      [0.24, 34, 6],
+    ])
+      k.at(0, 0, z, 0, () =>
+        ivy(k, [u(9.7), u(13)], [grade(u(11)), loft.eaves + 0.05], { seed, per, size: 0.46, tints: fresh })
+      )
+    ivy(k, [u(14.2), u(16)], [grade(u(15)), 2.7], { seed: 8, per: 26 })
   })
   if (k.scope === 'district') loftStrip(k, site)
   // Roof between the two taller gables, with its ridge near the garden side.

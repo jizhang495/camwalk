@@ -117,7 +117,9 @@ export function arched(k: Kit, o: Opening, rise: number, tint: string, pointed =
     const [u, v] = [(i / n - 0.5) * o.w, ((i + 1) / n - 0.5) * o.w],
       [a, b] = [top(u), top(v)],
       [l, r] = [o.x + u, o.x + v]
-    flat(k, [[l, o.head, 0], [r, o.head, 0], [r, b, 0], [l, a, 0]], tint, forward) // prettier-ignore
+    // Beside the point of the arch only three corners are left.
+    const lower = [[r, b, 0], [l, a, 0]].filter(([, y]) => y < o.head - 1e-4) as Point[] // prettier-ignore
+    if (lower.length) flat(k, [[l, o.head, 0], [r, o.head, 0], ...lower], tint, forward)
     flat(k, [[l, a, 0], [r, b, 0], [r, b, -o.depth], [l, a, -o.depth]], lining, [-(u + v), -0.3, 0]) // prettier-ignore
   }
 }
@@ -298,6 +300,37 @@ export function paleWall(
       [0, apex],
     ]
     face(k, ring.map(([u, v]): Point => [u, v, 0]), brick, ring) // prettier-ignore
+  }
+}
+
+/** Flowering plants in a pot or trough on a sill, `l` metres long. */
+export function sillPots(k: Kit, x: number, y: number, l: number, pot = 'matte:#b8633f', seed = 1) {
+  const rand = rng(seed * 613 + 5),
+    n = Math.max(6, Math.round(l * 26))
+  k.box(x, y + 0.085, 0.02, l, 0.17, 0.15, pot)
+  for (let i = 0; i < n; i++) {
+    const u = x + ((i + rand()) / n - 0.5) * l,
+      turn = rand(2) - 1,
+      reach = 0.13 + rand(0.08)
+    leafCard(
+      k,
+      (a, b) => [
+        u + (a * 0.32 + b * turn * 0.8) * reach,
+        y + 0.15 + (b * 0.85 - a * 0.1 * turn) * reach,
+        0.03 + b * (0.2 + 0.5 * (i % 2)) * reach,
+      ],
+      i % 3 ? '#a9bd8b' : '#cfdca0'
+    )
+    if (i % 2)
+      k.ball(
+        u + turn * 0.05,
+        y + 0.23 + rand(0.07),
+        0.08 + rand(0.05),
+        0.03,
+        0.026,
+        0.03,
+        i % 4 > 1 ? '#d1476a' : '#c5353b'
+      )
   }
 }
 
