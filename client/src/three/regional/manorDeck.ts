@@ -151,7 +151,7 @@ export function raisedWalk(k: Kit, level: number) {
       )
     }
     const tilt = Math.atan2(foot, long)
-    k.box(ramp.from + 0.08, foot / 2 + 0.06, -long / 2, 0.2, 0.08, Math.hypot(long, foot), coping, -tilt)
+    k.box(ramp.from + 0.08, foot / 2 + 0.06, -long / 2, 0.2, 0.08, Math.hypot(long, foot), coping, tilt)
     rail(k, [ramp.from + 0.08, 0.08, -0.1], [ramp.from + 0.08, foot + 0.08, -long + 0.1])
 
     // Bed of loose shrubs.

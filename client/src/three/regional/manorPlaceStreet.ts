@@ -527,9 +527,14 @@ function courtSide(k: Kit, f: Front, a: Vec2, b: Vec2, seed: number, exit?: Vec2
   const windows: Light[] = []
   const door = wide ? w / 2 + (out > 0 && Math.abs(out - w / 2) < 2 ? 1.6 : 0) : undefined
   for (let i = 0; i < Math.floor(w / 2.3); i++) {
-    const x = (w * (i + 0.5)) / Math.floor(w / 2.3)
-    if (door !== undefined && Math.abs(x - door) < 1.25) continue
-    const wideLight = (i + seed) % 2 === 0
+    let x = (w * (i + 0.5)) / Math.floor(w / 2.3)
+    let wideLight = (i + seed) % 2 === 0
+    if (door !== undefined && Math.abs(x - door) < 1.75) {
+      // Only a narrow window fits beside the door.
+      if (Math.abs(x - door) < 0.9) continue
+      x = door + Math.sign(x - door) * 1.65
+      wideLight = false
+    }
     windows.push({
       x,
       y: 3.75,
