@@ -34,7 +34,7 @@ export const bollard: Vec2 = [743.35, -160.35]
 export { gardenWall, cornerBed, lamps, clarendonNorth, offsetAt }
 
 export default {
-  bounds: [630, -238, 754, -156],
+  bounds: [627, -237, 754, -154],
   ways: ['w3986851'],
   unraised: ['w3986851'],
   walls: [

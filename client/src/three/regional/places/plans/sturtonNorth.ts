@@ -296,7 +296,7 @@ const across = ([u, out]: Vec2): Reach => [
 ]
 
 export default {
-  bounds: [1438, -374, 1568, -7],
+  bounds: [1446, -373, 1569, -6],
   // The mapped footway of the park lies on the pavement drawn here.
   ways: ['w3128389', 'w485502238'],
   // Four planes of the map stand in the traffic lane. Their stems move behind the

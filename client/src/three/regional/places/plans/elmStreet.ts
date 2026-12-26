@@ -34,7 +34,7 @@ const store = [
 ] as ReturnType<typeof box>
 
 export default {
-  bounds: [655, -237, 823, -121],
+  bounds: [655, -237, 811, -121],
   walls: [
     ...fences.map(([name, line]): [string, typeof line, number, number] => [name, line, 0.12, paling.high]),
     ['corner-wall', cornerWall, 0.26, 2],

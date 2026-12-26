@@ -51,7 +51,7 @@ export const lamps: [at: Vec2, yaw: number][] = [
 ]
 
 const plan: PlacePlan = {
-  bounds: [-324, -724, -250, -685],
+  bounds: [-325, -724, -255, -684],
   ways: ['w158932460'],
   walls: [
     ['drive-wall', driveWall, 0.34, 2.3],
@@ -68,7 +68,11 @@ const plan: PlacePlan = {
   solids: [
     ['drive-pier', plot(drivePier.at, driveYaw, drivePier.wide, drivePier.wide), drivePier.height],
     ['corner-bush', plot(cornerBush, 0, 0.9, 0.9), 1.5],
-    ...lamps.map(([at, yaw], i): NonNullable<PlacePlan['solids']>[number] => ['lamp-' + i, plot(at, yaw, 0.2, 0.2), 6]),
+    ...lamps.map(([at, yaw], i): NonNullable<PlacePlan['solids']>[number] => [
+      'lamp-' + i,
+      plot(at, yaw, 0.2, 0.2),
+      6,
+    ]),
   ],
 }
 export default plan

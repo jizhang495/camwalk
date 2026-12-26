@@ -37,7 +37,7 @@ function bed(k: Kit, i: number) {
   const { edge: side, l, r, out, high } = beds[i],
     at = frame(cottages, side),
     tall = high > 0.8
-  pave(k, [at(l, 0.02), at(r, 0.02), at(r, out), at(l, out)], 0.035, 'grass:#6d5d49')
+  pave(k, [at(l, 0.02), at(r, 0.02), at(r, out), at(l, out)], 0.02, 'grass:#6d5d49')
   const line = (a: Vec2, b: Vec2) => {
     const w = Math.hypot(b[0] - a[0], b[1] - a[1]),
       parts = Math.max(1, Math.round(w / 2.4))

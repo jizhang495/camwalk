@@ -48,4 +48,4 @@ export const lines: [side: -1 | 1, from: number, to: number][] = [
 /** Low kerbs at the drive between the flats and 111. */
 export const drives: Vec2[] = [[20.8, 23]]
 
-export default { bounds: [1555, -17, 1595, 65], ways: ['w1113762765'] } satisfies PlacePlan
+export default { bounds: [1554, -13, 1589, 65], ways: ['w1113762765'] } satisfies PlacePlan
