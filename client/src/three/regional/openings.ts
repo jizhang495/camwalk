@@ -16,6 +16,7 @@ import { timberId, timberJetty, timberRing } from './bridgeRowPlan'
 import { economicsCeilings } from './economicsPlan'
 import { peterRing } from './boathousePlan'
 import { hamiltonsRing } from './hamiltonPlan'
+import { flatsId, flatsRing } from './eastRoadPlan'
 import { gardenId, gardenRing, shedId, shedRing } from './tramYardPlan'
 import { honeyCeilings, honeyRings } from './honeyHillPlan'
 import { boatRings } from './kimberleyBoatsPlan'
@@ -137,6 +138,8 @@ openRings.set('w166369116', hamiltonsRing)
 // The Tram Shed leaves room for the gates beside it, and Garden Court fills a notch of the map.
 openRings.set(shedId, shedRing)
 openRings.set(gardenId, gardenRing)
+// The doorway of 44–45 Burleigh Street cuts the corner off below its tower.
+openRings.set(flatsId, flatsRing(points(flatsId)))
 // The corners of Norfolk Street stand behind their mapped fronts, and Beaconsfield House before its own.
 for (const [id, walls] of norfolkRings) openRings.set(id, walls)
 // The flats on Davy Road are shallower than their outlines and stand apart from their stores.
