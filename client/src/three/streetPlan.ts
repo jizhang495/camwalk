@@ -47,6 +47,8 @@ import { bridgeRowEdges } from './regional/bridgeRowPlan'
 import { graftonEdges } from './regional/graftonPlan'
 import { kingStreetEastEdges } from './regional/kingStreetEastPlan'
 import { clareCourtEdges } from './regional/clareCourtPlan'
+import { magdaleneCrippsEdges } from './regional/magdaleneCrippsPlan'
+import { chestertonHouseEdges } from './regional/wentworthPlan'
 import { homertonRails } from './regional/homerton'
 import { emmanuelRails } from './regional/emmanuelBoundary'
 import { johnsRails } from './regional/johnsRails'
@@ -420,6 +422,8 @@ const newerWalls = [
   ...graftonEdges,
   ...kingStreetEastEdges,
   ...clareCourtEdges,
+  ...magdaleneCrippsEdges,
+  ...chestertonHouseEdges,
 ]
 // The gardens of the homes are not in this list. See withHomes above.
 export const regionalFurniture = [

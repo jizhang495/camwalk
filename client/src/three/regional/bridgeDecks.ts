@@ -13,6 +13,7 @@ import { rayDolbyFloors } from './rayDolbyDecks'
 import { libraryFloors } from './libraryPlan'
 import { memorialFloors } from './memorialPlan'
 import { deckFloors } from './manorDeckPlan'
+import { magdaleneCrippsFloors } from './magdaleneCrippsPlan'
 import { mertonFloors } from './mertonPlan'
 import { newParkFloors } from './newParkPlan'
 import { moundFloors } from './moundPlan'
@@ -618,6 +619,7 @@ export const placedFloors = [
   ...cloisterFloors,
   ...arcadeFloors,
   ...crippsFloors,
+  ...magdaleneCrippsFloors,
   ...buckinghamFloors,
   ...chapelWalkFloors,
   ...courtFloors,

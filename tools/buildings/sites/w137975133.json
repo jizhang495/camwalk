@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Clock range from the court",
+      "address": "Cripps Court, Chesterton Road, Cambridge",
+      "source": "https://find-an-architect.architecture.com/freeland-rees-roberts-architects/cambridge/cripps-court-magdalene-college-cambridge",
+      "windows": "2005: seven bays each side of a brick gable with a slate-blue clock, glazed doors to the terrace, boarded top storey, pantiles."
+    },
+    {
+      "name": "The court on 2 October 2005",
+      "address": "Cripps Court, Chesterton Road, Cambridge",
+      "source": "http://www.cambridge2000.com/cambridge2000/html/2005/PA0217412.html",
+      "windows": "The same range above the stone tiers."
+    }
+  ],
+  "issues": [
+    "Ridges and eaves follow the Environment Agency 1 m survey of 11 December 2019.",
+    "The north-west side and the end gables are an estimate.",
+    "The hands of the clock are drawn at a fixed time."
+  ],
+  "lastVerified": "2026-12-26"
+}
