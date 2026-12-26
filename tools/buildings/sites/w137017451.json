@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Gonville & Caius Chapel · Caius Court",
+      "address": "Gonville & Caius College, Trinity Street, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0010/PA172716.html",
+      "windows": "The south elevation on 17 October 2000 shows three tripartite windows above a continuous sill course, weathered pale buttresses, recessed attic panels and the clock on the west pier. The bell stage and dome also appear in the 30 August 2000 detail at https://www.cambridge2000.com/cambridge2000/html/0008/P8302288.html."
+    },
+    {
+      "name": "Gonville & Caius Chapel · Gonville Court",
+      "source": "https://www.cai.cam.ac.uk/chapel/history/chapel-windows",
+      "windows": "Michael Wood’s account and Yao Liang’s views in figures 3 and 4 show the regular 21 ft north bays, the shorter 17 ft bay and false pilaster on the south and the east pair of windows offset by approximately 17 inches."
+    },
+    {
+      "name": "Gonville & Caius Chapel · Tree Court apse",
+      "source": "https://www.cai.cam.ac.uk/sites/default/files/hero-images/Chapel%20East%20outside%20view.jpg",
+      "windows": "The college view dated 14 January 2022 in the image metadata shows tall round heads and a separate half-conical covering below the coped east gable. See also the 11 September 2000 photograph at https://www.cambridge2000.com/cambridge2000/html/0009/P9112475.html."
+    }
+  ],
+  "issues": [
+    "The ridge follows the survey. Attic and belfry heights, tracery, stained glass, apse light spacing, clock hands and projections are approximations. The west passage and the connecting ranges have separate footprints."
+  ],
+  "lastVerified": "2026-12-26"
+}

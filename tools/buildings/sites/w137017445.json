@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Gonville & Caius · West range of Caius Court",
+      "address": "Caius Court, Cambridge",
+      "source": "https://www.cai.cam.ac.uk/discover/buildings/caius-court",
+      "windows": "The college’s Gate of Honour view dated 20 August 2021 in the image metadata shows the southern return on the right. It has three-light groups, a narrow light over stair I, pale paired downpipes and a black bracket lantern. The 2026–27 college plan places stair H further north at https://www.cai.cam.ac.uk/sites/default/files/Caius_Meetings_Brochure_2026-27.pdf#page=15."
+    },
+    {
+      "name": "West range · Senate House Passage and Master’s Garden",
+      "source": "https://archive.org/details/architecturalhis01will/page/175/mode/1up",
+      "windows": "Willis and Clark (1886), volume I, pp. 175–176 and figure 5 give 20 ft eaves, a 36 ft ridge, pointed lights in square frames, two single lights in the gable and two-light windows and dormers on the garden side. A contemporary view along the passage dated 23 November 2023 shows the gable stack beyond the Gate at https://www.cai.cam.ac.uk/sites/default/files/hero-images/Senate%20House%20Passage.JPG."
+    }
+  ],
+  "issues": [
+    "The hoppers, garret window and intermediate chimney positions, glazing, individual bay widths and the weathering on the blank passage wall are estimated. The historic roof profile takes precedence over the higher automatic eaves estimate. The Gate of Honour, passage wall and Bateman Auditorium keep their separate models."
+  ],
+  "lastVerified": "2026-12-26"
+}
