@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { DoubleSide, InstancedMesh, MeshStandardMaterial, type Group } from 'three'
+import { DoubleSide, InstancedMesh, Mesh, MeshStandardMaterial, type Group } from 'three'
 import { build, disposeGroup } from '../../client/src/three/kit'
 import { travelPrograms } from '../../client/src/three/Optics'
 import { casement } from '../../client/src/three/regional/homeFronts'
@@ -31,4 +31,22 @@ test('The opening compiles each shared parked car and glazing bar program once',
   assert.deepEqual(variants, ['instance', 'rgb'])
   assert.equal(opening.group.visible, false)
   assert.deepEqual(stamps(opening.group).sort(), variants)
+})
+
+test('Travel prepares a cutout sign without an emissive or instance variant', (t) => {
+  const opening = travelPrograms()
+  t.after(opening.dispose)
+  const signs = opening.group.children.filter((mesh) => {
+    if (!(mesh instanceof Mesh) || mesh instanceof InstancedMesh) return false
+    const m = mesh.material
+    return (
+      m instanceof MeshStandardMaterial &&
+      m.map &&
+      !m.emissiveMap &&
+      !m.transparent &&
+      !m.vertexColors &&
+      m.alphaTest > 0
+    )
+  })
+  assert.equal(signs.length, 1)
 })

@@ -230,6 +230,9 @@ export function travelPrograms() {
     ),
     new T.Mesh(geometry, shopGlass(map)),
     new T.Mesh(geometry, new T.MeshStandardMaterial({ map })),
+    // Cutout lettering in Gwydir Street and Hemingford Road uses alpha
+    // testing without an emissive map. Its first draw can block a walk.
+    new T.Mesh(geometry, new T.MeshStandardMaterial({ map, alphaTest: 0.42 })),
     new T.Mesh(geometry, new T.MeshStandardMaterial({ map, normalMap: map, vertexColors: true }))
   )
   return {

@@ -466,7 +466,7 @@ function* chapel(k: Kit, low: number) {
   yield
   porch(k, low)
   yield
-  chapelTerrace(k, low)
+  yield* chapelTerrace(k, low)
 }
 
 const model: BuildingDetail = {

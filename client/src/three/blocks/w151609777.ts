@@ -295,7 +295,8 @@ const model: BuildingDetail = {
     if (site.points.length !== 26) return false
     // The frame starts at the north corner of the west wall.
     k.at(-1753.6, 0, -1781.6, 0.979, () => {
-      for (const paint of [wcmcRoof, court, lowRange, westAndSouth, eastWing]) later(k, () => paint(k))
+      later(k, () => wcmcRoof(k))
+      for (const paint of [court, lowRange, westAndSouth, eastWing]) later(k, () => paint(k))
     })
     return true
   },
