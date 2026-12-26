@@ -28,8 +28,8 @@ import { box } from './tramYardParts'
 // gault or painted brick straight on the pavement, round door heads with white rings on two
 // blocks, white wedges over the sashes and a chimney with a row of pots on every party line.
 // Plans are in the frame of a front: S along it from its left end, D into the building.
-export const brown = 'gault:#a3916a',
-  sooty = 'gault:#8f7f61',
+export const brown = 'gault:#998660',
+  sooty = 'gault:#8a7b5f',
   pale = 'gault:#bdab82',
   golden = 'gault:#cdb076',
   whitewash = 'paintedStock:#eeece4',
@@ -182,7 +182,7 @@ export function terrace(
               reveal: joinery,
               ledge: joinery,
               cols: h.cols ?? 3,
-              rows: h.rows ?? 4,
+              rows: h.rows ?? (h.cols === 1 ? 1 : 4),
               stone: h.wedge ? 0.3 : undefined,
             })
       for (const x of h.low ?? []) list.push(window(x, a))
@@ -262,13 +262,12 @@ export const reds = (n: number, odd = -1): string[] => Array.from({ length: n },
 
 export type Back = [s0: number, s1: number, d1: number, high: number, low: number]
 /** Rooms behind the main wall under roofs that fall away from it, with a window to each floor. */
-export function backs(k: Kit, site: Feature, f: Axes, from: number, brick: string, list: Back[], cover?: string) {
+export function backs(k: Kit, site: Feature, f: Axes, from: number, brick: string, list: Back[]) {
   for (const [s0, s1, d1, high, low] of list) {
     const w = s1 - s0,
       open: Opening[] = w > 1.6 ? [rearSash(w * 0.62, 0.95, Math.min(1, w * 0.4), 1.25)] : []
     if (low > 4) open.push(rearSash(w / 2, low - 1.55, Math.min(0.9, w * 0.45), 1.3))
     if (low < 2.4) open.length = 0
-    void cover
     leanTo(k, site, f, [s0, s1], [from, d1], [high, low], brick, open)
   }
 }

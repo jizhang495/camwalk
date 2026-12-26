@@ -131,9 +131,14 @@ const model: BuildingDetail = {
         // Small iron balconet of hoops before the sash over the door.
         const y = 3.78
         for (let i = 0; i < 6; i++) {
-          const x = 1.15 + (i - 2.5) * 0.19
-          k.rod(x, y, 0.2, x, y + 0.26, 0.2, 0.009, iron, 4)
-          k.cyl(x, y + 0.3, 0.2, 0.085, 0.085, 0.014, iron, 8, Math.PI / 2)
+          const x = 1.15 + (i - 2.5) * 0.2,
+            on = (t: number): [number, number] => [x - 0.09 * Math.cos(t), y + 0.24 + 0.1 * Math.sin(t)]
+          for (const s of [-0.09, 0.09]) k.rod(x + s, y, 0.2, x + s, y + 0.24, 0.2, 0.009, iron, 4)
+          for (let j = 0; j < 4; j++) {
+            const [a, b] = on((j * Math.PI) / 4),
+              [c, d] = on(((j + 1) * Math.PI) / 4)
+            k.rod(a, b, 0.2, c, d, 0.2, 0.009, iron, 4)
+          }
         }
         k.box(1.15, y + 0.02, 0.2, 1.22, 0.025, 0.025, iron)
         k.box(1.15, y + 0.2, 0.2, 1.22, 0.02, 0.02, iron)

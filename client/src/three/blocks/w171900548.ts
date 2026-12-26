@@ -15,7 +15,7 @@ import type { BuildingDetail } from './types'
 // Doors, windows, the plaque, both ways through, chimneys and colours are seen there. Widths are
 // read from the pictures to about 0.3 m. Eaves, ridges and the backs follow the survey of 2019. What
 // the plaque shows cannot be read, and the yard behind the gates is an estimate.
-const mottled = 'clay:#c09a74',
+const mottled = 'gault:#c39f7c',
   earth = 'gault:#a08c67',
   tiles = 'tiles:#77706a'
 
@@ -24,11 +24,16 @@ function through(k: Kit, o: Opening, gate: number, wall: string) {
   const { x, sill: foot, w, h } = o,
     end = -3
   const hole = outline({ ...o, sill: foot + 0.01 })
+  let run = 0
+  k.box(x, foot - 0.03, end / 2, w, 0.08, -end - 0.04, 'matte:#6f6a62')
   tinted(k, wall, (scan) =>
     hole.forEach(([a, b], i) => {
       const [c, d] = hole[(i + 1) % hole.length]
-      k.tri([a, b, -0.02], [c, d, -0.02], [c, d, end], i ? scan : 'matte:#6f6a62')
-      k.tri([a, b, -0.02], [c, d, end], [a, b, end], i ? scan : 'matte:#6f6a62')
+      if (!i) return
+      const u = run
+      run += Math.hypot(c - a, d - b)
+      k.tri([a, b, -0.02], [c, d, -0.02], [c, d, end], scan, [[0, u], [0, run], [end, run]])
+      k.tri([a, b, -0.02], [c, d, end], [a, b, end], scan, [[0, u], [end, run], [end, u]])
     })
   )
   plate(k, hole, [], '#3b3a35', end + 0.01)
@@ -40,11 +45,11 @@ function through(k: Kit, o: Opening, gate: number, wall: string) {
   for (const y of [foot + 0.16, foot + 1.05, top - 0.12]) k.box(x, y, gate, w - 0.06, 0.045, 0.035, iron)
   for (const s of [-1, 0, 1]) k.box(x + s * (w / 2 - 0.05), (foot + top) / 2 + 0.06, gate, 0.06, top - foot + 0.12, 0.06, iron)
 }
-const one = (x: number, foot: number, w: number, h: number): Opening => sash(x, foot, w, h, { paint: joinery, reveal: undefined, ledge: joinery, cols: 1, deep: 0.09, head: 'clay:#a9805f', high: 0.23 })
+const one = (x: number, foot: number, w: number, h: number): Opening => sash(x, foot, w, h, { paint: joinery, reveal: undefined, ledge: joinery, cols: 1, deep: 0.09, head: 'gault:#ad8560', high: 0.23 })
 /** Lower window of 5 and 6 with a narrow light over a tall one. */
 const topped = (x: number, foot: number, w: number, h: number): Opening => ({ ...one(x, foot, w, h), rails: [0.72] })
 
-const south: Front[] = [{ w: 4.6, brick: whitewash, door: [0.95, '#46505c', 'flat'], low: [2.85], high: [2.85], cols: 1, foot: '#c08a70', lower: [0.88, 0.85, 1.55], upper: [3.6, 0.85, 1.6] }]
+const south: Front[] = [{ w: 4.6, brick: whitewash, door: [0.95, '#46505c', 'flat'], low: [2.85], high: [2.85], cols: 1, foot: false, lower: [0.88, 0.85, 1.55], upper: [3.6, 0.85, 1.6] }]
 const pair: Front[] = [
   {
     w: 11,
@@ -54,7 +59,7 @@ const pair: Front[] = [
       const foot = ground(from + 1.75) + 0.02
       return [
         {
-          ...sash(from + 1.75, foot, 3, 2.72 - foot, { reveal: undefined, ledge: false, arch: 0.36, deep: 0.02, head: 'clay:#a9805f', high: 0.24 }),
+          ...sash(from + 1.75, foot, 3, 2.72 - foot, { reveal: undefined, ledge: false, arch: 0.36, deep: 0.02, head: 'gault:#ad8560', high: 0.24 }),
           fill: (k, o) => through(k, o, -0.45, mottled),
         },
         one(from + 1.45, 3.82, 0.92, 1.5),
@@ -109,16 +114,21 @@ const model: BuildingDetail = {
     if (p.length !== 24) return false
     const f = axes(p[5], p[6])
     const rows = { lower: [0.95, 0.95, 1.5], upper: [3.75, 0.85, 1.5] } as { lower: [number, number, number]; upper: [number, number, number] }
-    terrace(k, site, f, 0, { eaves: 5.85, ridge: 6.85, rear: 5.35, at: 3.1, deep: 7.5, cover: tiles }, south, { ...rows, ends: ['gable', 'gable'] })
+    terrace(k, site, f, 0, { eaves: 5.85, ridge: 6.85, rear: 5.35, at: 3.1, deep: 7.5, cover: tiles }, south, {
+      ...rows,
+      ends: ['gable', 'gable'],
+      // A course of red tiles along the foot.
+      over: ({ w, ground }) => k.box(w / 2, ground(w / 2) + 0.16, 0.02, w, 0.05, 0.05, '#9c6a55'),
+    })
     terrace(k, site, f, 4.6, { eaves: 5.95, ridge: 6.95, rear: 5.1, at: 3.1, deep: 5.6, cover: tiles }, pair, {
       ends: ['none', 'none'],
       rear: [9, 14],
       back: mottled,
       over: ({ ground }) => {
         // Carved plaque in a square of stone, vents, and the joint beside the arch.
-        k.box(3.27, 4.95, 0.02, 0.6, 0.46, 0.06, 'stone:#d9cfba')
-        k.box(3.27, 4.95, 0.055, 0.28, 0.28, 0.03, 'stone:#c2b295')
-        k.box(3.27, 5.02, 0.075, 0.13, 0.15, 0.03, 'stone:#a8906c')
+        k.box(3.27, 4.95, 0.02, 0.6, 0.46, 0.06, 'plaster:#cfc9b8')
+        k.box(3.27, 4.95, 0.055, 0.28, 0.28, 0.03, 'plaster:#b9b09a')
+        k.box(3.27, 5.02, 0.075, 0.13, 0.15, 0.03, 'plaster:#9c8f76')
         k.box(3.62, ground(3.6) + 1.5, 0.012, 0.025, 2.9, 0.012, '#6f5e4a')
         for (const x of [7.2, 10.5]) k.box(x, 3.05, 0.012, 0.22, 0.08, 0.02, '#8b5b41')
       },

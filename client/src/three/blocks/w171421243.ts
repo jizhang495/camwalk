@@ -62,7 +62,7 @@ function pub(k: Kit, l: number, r: number, foot: number) {
   for (const s of [-1, 1]) k.box(c + s * g * 0.25, foot + 0.46, 0.095, g * 0.42, 0.56, 0.012, dark)
   k.box(c, foot + 0.9, 0.11, g + 0.06, 0.08, 0.16, green)
   k.box(c, foot + 1.66, 0.07, g - 0.06, 1.42, 0.02, glass)
-  k.box(c, foot + 1.62, 0.082, g - 0.2, 1.3, 0.004, 'glass:#c9cdc6')
+  k.box(c, foot + 1.62, 0.082, g - 0.2, 1.3, 0.004, 'glass:#a9b0aa')
   k.box(c, foot + 2.38, 0.09, g, 0.07, 0.06, green)
   k.box(c, foot + 2.6, 0.07, g - 0.06, 0.36, 0.02, glass)
   for (const t of [-1, 1]) k.box(c + (t * g) / 6, foot + 2.6, 0.09, 0.05, 0.36, 0.05, green)
@@ -111,7 +111,9 @@ const model: BuildingDetail = {
       over: ({ ground }) => {
         pub(k, 10.15, 14.55, ground(12.3) + 0.02)
         // Basket of flowers and the lamp bracket on the brick beside the pub.
-        for (const [x, y, c] of [[17.05, 1.85, '#b04f7a'], [17.2, 1.78, '#5f8444'], [16.95, 1.76, '#e3c24a']] as const) k.ball(x, y, 0.16, 0.13, 0.11, 0.12, c.startsWith('#5') ? 'foliage:' + c : 'matte:' + c)
+        k.rod(17.05, 2.2, 0, 17.05, 2.2, 0.26, 0.012, '#2b2d2e', 5)
+        k.ball(17.05, 1.72, 0.2, 0.2, 0.15, 0.17, 'foliage:#4f7a3c')
+        for (let i = 0; i < 9; i++) k.ball(17.05 + 0.17 * Math.cos(i * 2.4), 1.74 + (i % 3) * 0.05, 0.22 + 0.13 * Math.sin(i * 2.4), 0.045, 0.04, 0.045, 'matte:' + ['#b9476f', '#d8c24e', '#c9688f'][i % 3])
       },
     })
     terrace(k, site, f, 14.9, { eaves: 6.15, ridge: 7.6, rear: 5.75, at: 3.1, deep: 6.6 }, tall, { sides: [sooty, pale] })
