@@ -36,6 +36,8 @@ const rowe: HomeOptions = {
   crest: '#cbc4b6',
   dentil: red,
   raise: 1.25,
+  // Rendered walls stand beside the steps, see places/warkworthStreet.ts.
+  rails: false,
   heads: [4.02, 7.45],
   tall: [1.95, 1.75],
   panes: [2, 1],
@@ -108,8 +110,9 @@ export default {
       type: 'tallTownRow',
       eaves: 10.8,
       ridge: 13,
-      setBack: 2.6,
+      setBack: 2.8,
       depth: 11,
+      footway: 3.7,
       outrigger: { two: 3.2, one: 1.8, eaves: 7.6 },
       homes: [
         [

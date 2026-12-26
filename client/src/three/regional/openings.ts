@@ -77,6 +77,8 @@ import { norfolkRings } from './norfolkCornersPlan'
 import { clarendonRings } from './clarendonPlan'
 import { prospectRings } from './prospectPlan'
 import { melbourneRings } from './melbourneRowPlan'
+import { warkworthRings } from './warkworthPlan'
+import { brandonRings } from './brandonPlan'
 import { collegeRings } from './parksideCollegePlan'
 import { parksideRings } from './parksideRowPlan'
 import { stMatthewsBlockRings } from './stMatthewsBlocksPlan'
@@ -248,6 +250,7 @@ for (const [id, ring] of parksideRings) openRings.set(id, ring)
 for (const [id, ring] of collegeRings) openRings.set(id, ring)
 // 1 to 16 Melbourne Place stand in one straight line, longer than the map shows.
 for (const [id, ring] of melbourneRings) openRings.set(id, ring)
+for (const [id, ring] of [...warkworthRings, ...brandonRings]) openRings.set(id, ring)
 // 1 to 10 Jesus Terrace stand behind their mapped fronts.
 for (const [id, ring] of jesusRings) openRings.set(id, ring)
 // The boathouse of Peterhouse and The Hamiltons are narrower than their outlines.

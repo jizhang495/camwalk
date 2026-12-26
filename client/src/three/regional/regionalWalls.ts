@@ -28,6 +28,7 @@ import { prospectSolids } from './prospectPlan'
 import { causewaySolids } from './causewayPlan'
 import { newmarketNorthSolids } from './newmarketNorthPlan'
 import { melbourneSolids } from './melbourneRowPlan'
+import { warkworthSolids } from './warkworthPlan'
 import { collegeSolids } from './parksideCollegePlan'
 import { parksideSolids } from './parksideRowPlan'
 import { millRoadEastSolids } from './millRoadEastPlan'
@@ -261,6 +262,7 @@ export const regionalWalls = [
   ...parksideSolids,
   ...collegeSolids,
   ...melbourneSolids,
+  ...warkworthSolids,
   ...cloughSolids,
   ...kennedySolids,
   ...newSquareSolids,
