@@ -65,6 +65,7 @@ import { newSquareSolids } from './newSquarePlan'
 import { dollsCloseSolids } from './dollsClosePlan'
 import { eastHouseSolids } from './jesusEastHousePlan'
 import { lodgeSolids } from './mastersLodgePlan'
+import { manorSolids } from './manorPlan'
 
 // What walkers and routes have to go round in the eight newer districts:
 // walls, hedges, railings, shut gates, posts and seats. None is on the map.
@@ -131,6 +132,7 @@ export const districtWalls: Record<string, Solid[]> = {
 export const regionalWalls = [
   ...Object.values(districtWalls).flat(),
   ...annsCourtSolids,
+  ...manorSolids,
   ...annsLibrarySolids,
   ...westRoadHouseSolids,
   ...westRoadMusicSolids,
