@@ -69,7 +69,14 @@ export type Gambrel = {
   side?: { v: Vec2; out: number }
 }
 export const twins: Record<'north' | 'south', Gambrel> = {
-  north: { id: 'w170463208', edge: 2, from: -0.3, to: 6, deep: 13, bay: { x: 2.85, half: 1.2, front: 0.84, out: 0.45 } },
+  north: {
+    id: 'w170463208',
+    edge: 2,
+    from: -0.3,
+    to: 6,
+    deep: 13,
+    bay: { x: 2.85, half: 1.2, front: 0.84, out: 0.45 },
+  },
   south: {
     id: 'w170463196',
     edge: 2,
@@ -346,7 +353,12 @@ for (const [name, house] of Object.entries(twins)) {
       ...line(at, 'coleridge-203-more', [gate[1], wide], fence.line, 0.12, fence.high),
       // The open leaf of the gate stands inside the yard.
       ...solidLine('coleridge-203-gate', [at(gate[1], fence.line), at(gate[1], fence.line + 1)], 0.08, 1.8),
-      ...solidLine('coleridge-203-north', [at(fence.from, fence.line), at(fence.from, 0.6), at(black[0], 0.6)], 0.12, fence.high),
+      ...solidLine(
+        'coleridge-203-north',
+        [at(fence.from, fence.line), at(fence.from, 0.6), at(black[0], 0.6)],
+        0.12,
+        fence.high
+      ),
       ...line(next, 'coleridge-205-fence', [0, wideSouth], fence.line, 0.12, fence.high),
       ...solidLine('coleridge-205-end', [next(wideSouth, fence.line), next(wideSouth, 0)], 0.12, fence.high),
       ...solidLine('coleridge-carport-back', [at(u[1], v[1]), at(u[0], v[1])], 0.14, high),

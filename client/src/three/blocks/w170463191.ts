@@ -2,7 +2,17 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { downpipe, plane, side } from '../regional/catharineParts'
 import { broadTree } from '../regional/castleEndTrees'
-import { boards, floor, gutter, leaf, pane, quoins, roofs, shell, verge } from '../regional/coleridgeVillasParts'
+import {
+  boards,
+  floor,
+  gutter,
+  leaf,
+  pane,
+  quoins,
+  roofs,
+  shell,
+  verge,
+} from '../regional/coleridgeVillasParts'
 import { corner as plan } from '../regional/coleridgeVillasPlan'
 import { onFront, ridge, stack, type Bands, type Site } from '../regional/gwydirParts'
 import { coat } from '../regional/homeFinish'
@@ -84,7 +94,10 @@ function walls(k: Kit, s: Site) {
   shell(k, s, [0, wide], [0, deep], bands, {
     right: {
       tops: eaves,
-      items: [pane(5.35, 0.6, 3.75, 5.15, { parts: 1, transom: 0.7 }), pane(6.15, 1.15, 1.05, 2.2, { transom: 0.7, head: red })],
+      items: [
+        pane(5.35, 0.6, 3.75, 5.15, { parts: 1, transom: 0.7 }),
+        pane(6.15, 1.15, 1.05, 2.2, { transom: 0.7, head: red }),
+      ],
       paint: (w) => {
         corners(w)
         downpipe(k, 4.95, s.grade(wide + 0.2, -4.95), eaves - 0.2, 0.08)
@@ -126,8 +139,17 @@ function porchRoom(k: Kit, s: Site) {
     low = 2.5
   const panels: Bands = [[99, coat('board:#e9e8e1')]]
   shell(k, s, [l, r], [-out, 0], panels, {
-    front: { tops: low, items: [pane(1.35, 2.3, 0.72, 2.3, { parts: 4, transom: 0.72, sill: white }), leaf(3.75, 0.95, 2.12, '#e4e4de', { side: 0 })] },
-    left: { tops: low, items: [pane(out / 2, out - 0.24, 0.72, 2.3, { parts: 1, transom: 0.72, sill: white })] },
+    front: {
+      tops: low,
+      items: [
+        pane(1.35, 2.3, 0.72, 2.3, { parts: 4, transom: 0.72, sill: white }),
+        leaf(3.75, 0.95, 2.12, '#e4e4de', { side: 0 }),
+      ],
+    },
+    left: {
+      tops: low,
+      items: [pane(out / 2, out - 0.24, 0.72, 2.3, { parts: 1, transom: 0.72, sill: white })],
+    },
     right: { tops: low },
   })
   const e = 0.24,
@@ -151,10 +173,31 @@ function dormer(k: Kit, s: Site) {
     clad: Bands = [[99, hung]]
   side(k, s, P([l, b]), P([l, f]), { tops: y, base: 5.6, bands: clad })
   for (const [p, q, tops] of [
-    [[l, f], [r, f], [[0, y], [r - l, Y]]],
-    [[r, b], [l, b], [[0, Y], [r - l, y]]],
+    [
+      [l, f],
+      [r, f],
+      [
+        [0, y],
+        [r - l, Y],
+      ],
+    ],
+    [
+      [r, b],
+      [l, b],
+      [
+        [0, Y],
+        [r - l, y],
+      ],
+    ],
   ] as [Vec2, Vec2, Vec2[]][])
-    side(k, s, P(p), P(q), { tops, base: 5.6, bands: clad }, () => verge(k, tops.map(([x, h]): Vec2 => [x, h + 0.04]), '#eceae2', { z: 0.06, high: 0.16, deep: 0.05 }))
+    side(k, s, P(p), P(q), { tops, base: 5.6, bands: clad }, () =>
+      verge(
+        k,
+        tops.map(([x, h]): Vec2 => [x, h + 0.04]),
+        '#eceae2',
+        { z: 0.06, high: 0.16, deep: 0.05 }
+      )
+    )
   k.box(l - 0.06, y, -(f + b) / 2, 0.06, 0.16, b - f + 0.2, '#eceae2')
 }
 
@@ -191,7 +234,13 @@ export default {
           paint: tiles,
           eaves,
         },
-        { u: [0.25, 3.45], v: [0.68, 5.42], slopes: [[0.302, 0, 6.87]], paint: coat('felt:#56585a'), eaves: 6.9 },
+        {
+          u: [0.25, 3.45],
+          v: [0.68, 5.42],
+          slopes: [[0.302, 0, 6.87]],
+          paint: coat('felt:#56585a'),
+          eaves: 6.9,
+        },
       ])
       const crest = '#a85d3d',
         peak = eaves + (deep / 2) * pitch,
@@ -215,7 +264,17 @@ export default {
       const x = wide + chimney.out / 2
       k.box(x, 1.45, -chimney.v, chimney.out, 3.1, 2 * chimney.half, red.tint)
       k.box(x - 0.02, 3.08, -chimney.v, chimney.out - 0.03, 0.18, 2 * chimney.half - 0.14, red.tint)
-      stack(k, { x: x - 0.01, z: -chimney.v, wide: chimney.out - 0.04, long: 0.94, low: 3.1, top: 9.05, pots: 1, brick: red, clay: '#b0583c' })
+      stack(k, {
+        x: x - 0.01,
+        z: -chimney.v,
+        wide: chimney.out - 0.04,
+        long: 0.94,
+        low: 3.1,
+        top: 9.05,
+        pots: 1,
+        brick: red,
+        clay: '#b0583c',
+      })
       floor(
         k,
         [

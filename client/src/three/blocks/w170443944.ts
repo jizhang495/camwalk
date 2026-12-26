@@ -120,12 +120,19 @@ function gable(k: Kit, s: Site, c: number, t: 1 | -1) {
         const wall = line === inner ? innerWall : outerWall
         patch(
           k,
-          [[half, low] as Vec2, [line[3][0], line[3][1]] as Vec2, [line[2][0], line[2][1]] as Vec2, [half, wall] as Vec2].map(
-            ([x, y]): Vec2 => [half + t2 * x, y]
-          ),
+          [
+            [half, low] as Vec2,
+            [line[3][0], line[3][1]] as Vec2,
+            [line[2][0], line[2][1]] as Vec2,
+            [half, wall] as Vec2,
+          ].map(([x, y]): Vec2 => [half + t2 * x, y]),
           cream
         )
-        verge(k, line.map(([x, y]): Vec2 => [half + t2 * x, y]).sort((a, b) => a[0] - b[0]), '#4c443b')
+        verge(
+          k,
+          line.map(([x, y]): Vec2 => [half + t2 * x, y]).sort((a, b) => a[0] - b[0]),
+          '#4c443b'
+        )
       }
       verge(
         k,
@@ -147,13 +154,45 @@ function gable(k: Kit, s: Site, c: number, t: 1 | -1) {
   else side(k, s, P([join, v]), P([join, 0]), { tops: 2.2, bands })
   const front = v - 0.12,
     under = dim('#e6dcb9', 0.55)
-  soffit(k, under, at([join, front], 2.15), at([c - t * 3.95, front], 2.15), at([c - t * 3.95, 0], 2.15), at([join, 0], 2.15))
-  soffit(k, under, at([free, front], 2.5), at([c + t * 3.66, front], 2.5), at([c + t * 3.66, deep], 2.5), at([free, deep], 2.5))
+  soffit(
+    k,
+    under,
+    at([join, front], 2.15),
+    at([c - t * 3.95, front], 2.15),
+    at([c - t * 3.95, 0], 2.15),
+    at([join, 0], 2.15)
+  )
+  soffit(
+    k,
+    under,
+    at([free, front], 2.5),
+    at([c + t * 3.66, front], 2.5),
+    at([c + t * 3.66, deep], 2.5),
+    at([free, deep], 2.5)
+  )
   const place = (line: Vec2[], w: number) => line.map(([x, y]): Vec2 => [c + w * x, y])
   skin(k, s, tiles, eaves, place(outer, t), front, deep + 0.06)
   skin(k, s, tiles, eaves, place(inner, -t), front, 0.02)
-  plane(k, s, tiles, eaves, at([c + t * bend, front], eaves), at([c + t * bend, deep], eaves), at([c, middle], ridge), at([c, front], ridge))
-  plane(k, s, tiles, eaves, at([c - t * bend, front], eaves), at([c - t * bend, 0], eaves), at([c, middle], ridge), at([c, front], ridge))
+  plane(
+    k,
+    s,
+    tiles,
+    eaves,
+    at([c + t * bend, front], eaves),
+    at([c + t * bend, deep], eaves),
+    at([c, middle], ridge),
+    at([c, front], ridge)
+  )
+  plane(
+    k,
+    s,
+    tiles,
+    eaves,
+    at([c - t * bend, front], eaves),
+    at([c - t * bend, 0], eaves),
+    at([c, middle], ridge),
+    at([c, front], ridge)
+  )
   k.rod(c, ridge + 0.02, -front, c, ridge + 0.02, -middle, 0.09, '#5b5046', 6)
   k.rod(c, ridge + 0.02, -middle, c + t * bend, eaves + 0.02, -deep, 0.08, '#5b5046', 6)
   k.box(c + t * 3.7, 2.47, -(front + deep) / 2, 0.1, 0.09, deep - front, dark)
@@ -178,7 +217,10 @@ function middleHomes(k: Kit, s: Site) {
     const { half: h, out } = plan.bay,
       c = mid + x
     shell(k, s, [c - h, c + h], [-out, 0], bands, {
-      front: { tops: 2.32, items: [pane(h, 2 * h - 0.1, 0.8, 2.26, { parts: 4, transom: 0.72, sill: white, deep: 0.05 })] },
+      front: {
+        tops: 2.32,
+        items: [pane(h, 2 * h - 0.1, 0.8, 2.26, { parts: 4, transom: 0.72, sill: white, deep: 0.05 })],
+      },
       left: { tops: 2.32 },
       right: { tops: 2.32 },
     })
@@ -234,7 +276,10 @@ function rear(k: Kit, s: Site) {
   })
   lid(k, plan.back.u, [deep, plan.back.to], plan.back.high + 0.04, '#77766f', white)
   shell(k, s, [r, plan.store.to], plan.store.v, bands, {
-    front: { tops: plan.store.high, items: [pane(0.62, 0.75, 1.1, 1.75, { parts: 1, transom: 0.5, sill: white })] },
+    front: {
+      tops: plan.store.high,
+      items: [pane(0.62, 0.75, 1.1, 1.75, { parts: 1, transom: 0.5, sill: white })],
+    },
     right: { tops: plan.store.high },
     back: { tops: plan.store.high, items: [leaf(0.8, 0.85, 2, '#8b9a92', { lights: 0 })] },
   })
@@ -253,8 +298,26 @@ export default {
       gable(k, s, north, 1)
       rear(k, s)
       const low = eaves - 0.22 * slope
-      plane(k, s, tiles, eaves, at([south + bend + 0.18, -0.22], low), at([north - bend - 0.18, -0.22], low), at([north, middle], ridge), at([south, middle], ridge))
-      plane(k, s, tiles, eaves, at([north + bend, deep + 0.22], low), at([south - bend, deep + 0.22], low), at([south, middle], ridge), at([north, middle], ridge))
+      plane(
+        k,
+        s,
+        tiles,
+        eaves,
+        at([south + bend + 0.18, -0.22], low),
+        at([north - bend - 0.18, -0.22], low),
+        at([north, middle], ridge),
+        at([south, middle], ridge)
+      )
+      plane(
+        k,
+        s,
+        tiles,
+        eaves,
+        at([north + bend, deep + 0.22], low),
+        at([south - bend, deep + 0.22], low),
+        at([south, middle], ridge),
+        at([north, middle], ridge)
+      )
       k.rod(south, ridge + 0.02, -middle, north, ridge + 0.02, -middle, 0.09, '#5b5046', 6)
       gutter(k, [0, 0], [wide, 0], eaves, slope, { trim: dark, tint: dark, out: 0.22 })
       gutter(k, [north + bend, deep], [south - bend, deep], eaves, slope, { trim: dark, tint: dark, out: 0.22 })
@@ -264,7 +327,19 @@ export default {
         [16.72, 0.5],
         [17.34, 0.5],
       ])
-        stack(k, { x, z: -middle, long, wide: 0.6, low: 7, top: 8.55, pots: long > 1 ? 2 : 1, brick: stackBrick, clay: '#a08765', across: true, tall: 0.26 })
+        stack(k, {
+          x,
+          z: -middle,
+          long,
+          wide: 0.6,
+          low: 7,
+          top: 8.55,
+          pots: long > 1 ? 2 : 1,
+          brick: stackBrick,
+          clay: '#a08765',
+          across: true,
+          tall: 0.26,
+        })
       if (k.scope === 'building') return
       const flags = 'flags:#b7b2a6'
       strip(k, [mid + 4.9, 0.25], [13.87, 14.4], 0.95, flags)
@@ -275,7 +350,13 @@ export default {
     const map = frameOf(plan)
     if (k.scope !== 'building' && map) {
       for (const [a, z] of plan.walls)
-        gardenWall(k, [map(a, plan.line), map(z, plan.line)], plan.wallHigh, coat('brick:#8d6b50').tint, coat('brick:#7b5a44').tint)
+        gardenWall(
+          k,
+          [map(a, plan.line), map(z, plan.line)],
+          plan.wallHigh,
+          coat('brick:#8d6b50').tint,
+          coat('brick:#7b5a44').tint
+        )
       for (const [a, z] of plan.hedges)
         hedge(k, [map(a, plan.line + 0.5), map(z, plan.line + 0.5)], plan.hedgeHigh, 0.75, '#4f7236')
     }

@@ -22,7 +22,8 @@ export type Body = {
   eaves: number
 }
 const height = ([a, b, c]: Slope, [u, v]: Vec2) => a * u + b * v + c
-export const roofTop = ({ slopes }: Pick<Body, 'slopes'>, p: Vec2) => Math.min(...slopes.map((s) => height(s, p)))
+export const roofTop = ({ slopes }: Pick<Body, 'slopes'>, p: Vec2) =>
+  Math.min(...slopes.map((s) => height(s, p)))
 const less = (p: Slope, q: Slope, by = 0): Slope => [p[0] - q[0], p[1] - q[1], p[2] - q[2] - by]
 
 /**
@@ -67,11 +68,7 @@ export function roofs(k: Kit, s: Site, bodies: Body[]) {
             cut(ring, [1, 0, -L], [-1, 0, R], [0, -1, F]),
             cut(ring, [1, 0, -L], [-1, 0, R], [0, 1, -B]),
             ...other.slopes.map((q, m) =>
-              cut(
-                inside,
-                less(p, q, tie),
-                ...other.slopes.filter((_, o) => o !== m).map((o) => less(o, q))
-              )
+              cut(inside, less(p, q, tie), ...other.slopes.filter((_, o) => o !== m).map((o) => less(o, q)))
             ),
           ].filter((part) => part.length)
         })
@@ -129,7 +126,12 @@ export const leaf = (
   w: number,
   top: number,
   paint: string,
-  { frame = '#eeeeea', lights: slits = 2, deep = 0.12, side = 0 }: { frame?: string; lights?: number; deep?: number; side?: number } = {}
+  {
+    frame = '#eeeeea',
+    lights: slits = 2,
+    deep = 0.12,
+    side = 0,
+  }: { frame?: string; lights?: number; deep?: number; side?: number } = {}
 ): Item => ({
   from: mid - w / 2,
   to: mid + w / 2,
@@ -143,7 +145,8 @@ export const leaf = (
     const s = Math.abs(side),
       wide = w - s,
       c = x - (Math.sign(side) * s) / 2
-    for (const t of [-1, 1]) k.box(x + t * (w / 2 - f / 2), (low + top) / 2, z + 0.045, f, top - low, 0.09, frame)
+    for (const t of [-1, 1])
+      k.box(x + t * (w / 2 - f / 2), (low + top) / 2, z + 0.045, f, top - low, 0.09, frame)
     k.box(x, top - f / 2, z + 0.045, w - 2 * f, f, 0.09, frame)
     if (s) {
       const g = x + (Math.sign(side) * (w - s)) / 2
@@ -172,9 +175,14 @@ export const garageLeaf = (mid: number, w: number, top: number, paint: string): 
   top,
   deep: 0.14,
   paint: (k, { x, low, deep }) => {
-    for (const t of [-1, 1]) k.box(x + t * (w / 2 - 0.035), (low + top) / 2, 0.045 - deep, 0.07, top - low, 0.09, '#e8e6df')
+    for (const t of [-1, 1])
+      k.box(x + t * (w / 2 - 0.035), (low + top) / 2, 0.045 - deep, 0.07, top - low, 0.09, '#e8e6df')
     k.box(x, top - 0.035, 0.045 - deep, w - 0.14, 0.07, 0.09, '#e8e6df')
-    panel(k, x - w / 2 + 0.07, x + w / 2 - 0.07, low, top - 0.07, 0.02 - deep, { tint: paint, gain: 1, scale: 1 })
+    panel(k, x - w / 2 + 0.07, x + w / 2 - 0.07, low, top - 0.07, 0.02 - deep, {
+      tint: paint,
+      gain: 1,
+      scale: 1,
+    })
     for (let y = low + 0.3; y < top - 0.2; y += 0.3)
       sheet(k, x - w / 2 + 0.07, x + w / 2 - 0.07, y - 0.008, y + 0.008, 0.024 - deep, dim(paint, 0.72))
     k.box(x, low + 0.85, 0.05 - deep, 0.16, 0.04, 0.05, '#55585a')
@@ -242,7 +250,16 @@ export function cantedBay(k: Kit, s: Site, { x, half, front, out }: Bay, look: B
 export function skin(k: Kit, s: Site, paint: Coat, eaves: number, line: Vec2[], from: number, to: number) {
   for (let i = 1; i < line.length; i++) {
     const [a, b] = [line[i - 1], line[i]]
-    plane(k, s, paint, eaves, at([a[0], from], a[1]), at([b[0], from], b[1]), at([b[0], to], b[1]), at([a[0], to], a[1]))
+    plane(
+      k,
+      s,
+      paint,
+      eaves,
+      at([a[0], from], a[1]),
+      at([b[0], from], b[1]),
+      at([b[0], to], b[1]),
+      at([a[0], to], a[1])
+    )
   }
 }
 /** Tiled edge of a gable in the frame of its wall, following its outline. */
@@ -302,7 +319,15 @@ export function boards(k: Kit, line: Vec2[], high: number, tint: string, post = 
     k.box(0, high / 2, -0.012, w - 0.1, high - 0.08, 0.02, dim(tint, 0.7))
     for (let j = 0; j < n; j++) {
       const x = -w / 2 + ((j + 0.5) * w) / n
-      k.box(x, high / 2 + (((i * 3 + j * 5) % 4) - 1.5) * 0.006, 0.008, w / n - 0.016, high - 0.04, 0.02, dim(tint, 0.94 + ((i + j * 3) % 5) * 0.035))
+      k.box(
+        x,
+        high / 2 + (((i * 3 + j * 5) % 4) - 1.5) * 0.006,
+        0.008,
+        w / n - 0.016,
+        high - 0.04,
+        0.02,
+        dim(tint, 0.94 + ((i + j * 3) % 5) * 0.035)
+      )
     }
     for (const y of [0.32, high - 0.28]) k.box(0, y, -0.045, w, 0.08, 0.045, dim(tint, 0.85))
   })
@@ -310,16 +335,27 @@ export function boards(k: Kit, line: Vec2[], high: number, tint: string, post = 
 /** Woven panels of thin overlapping slats between concrete posts, over a concrete board. */
 export function wovenPanels(k: Kit, line: Vec2[], high: number, tint = '#8f8878') {
   along(k, line, 1.92, (w, i, last) => {
-    for (const x of last ? [-w / 2, w / 2] : [-w / 2]) k.box(x, high / 2 + 0.02, 0, 0.12, high + 0.2, 0.12, 'stone:#aaa69a')
+    for (const x of last ? [-w / 2, w / 2] : [-w / 2])
+      k.box(x, high / 2 + 0.02, 0, 0.12, high + 0.2, 0.12, 'stone:#aaa69a')
     k.box(0, 0.1, 0, w - 0.1, 0.32, 0.05, 'stone:#a39f93')
     const n = 9,
       from = 0.25,
       h = (high - from) / n
     const tone = dim(tint, 0.9 + ((i * 7) % 4) * 0.06)
     for (let j = 0; j < n; j++)
-      k.box(0, from + (j + 0.5) * h, 0, w - 0.12, h * 1.12, 0.014, dim(tone, 0.9 + ((i + j * 3) % 4) * 0.06), 0.09)
+      k.box(
+        0,
+        from + (j + 0.5) * h,
+        0,
+        w - 0.12,
+        h * 1.12,
+        0.014,
+        dim(tone, 0.9 + ((i + j * 3) % 4) * 0.06),
+        0.09
+      )
     for (const z of [-0.026, 0.026])
-      for (const x of [-0.47, -0.16, 0.16, 0.47]) k.box(x * w * 0.98, from + (high - from) / 2, z, 0.035, high - from, 0.018, dim(tone, 0.8))
+      for (const x of [-0.47, -0.16, 0.16, 0.47])
+        k.box(x * w * 0.98, from + (high - from) / 2, z, 0.035, high - from, 0.018, dim(tone, 0.8))
     k.box(0, high + 0.005, 0, w - 0.12, 0.03, 0.075, dim(tone, 0.95))
   })
 }

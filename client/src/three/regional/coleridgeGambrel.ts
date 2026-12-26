@@ -56,7 +56,11 @@ export function gambrel(k: Kit, s: Site, plan: Gambrel, look: Look) {
     [2 * half, edge],
   ]
   const trim = () => {
-    verge(k, line.map(([x, y]): Vec2 => [x - from, y]), look.edge)
+    verge(
+      k,
+      line.map(([x, y]): Vec2 => [x - from, y]),
+      look.edge
+    )
     // Five courses step out to carry the tiles.
     for (const [x, t] of [
       [0, -1],
@@ -119,11 +123,31 @@ export function gambrel(k: Kit, s: Site, plan: Gambrel, look: Look) {
     const [f, b] = room.v,
       out = to + room.out
     shell(k, s, [to, out], [f, b], bands, {
-      front: { tops: [[0, 2.55], [room.out, 2.1]], items: [leaf(0.6, 0.8, 2, look.door.paint, { frame: look.bay.frame })] },
+      front: {
+        tops: [
+          [0, 2.55],
+          [room.out, 2.1],
+        ],
+        items: [leaf(0.6, 0.8, 2, look.door.paint, { frame: look.bay.frame })],
+      },
       right: { tops: 2.1, items: [pane(2, 0.9, 1.1, 1.9, { parts: 1, frame: look.bay.frame })] },
-      back: { tops: [[0, 2.1], [room.out, 2.55]] },
+      back: {
+        tops: [
+          [0, 2.1],
+          [room.out, 2.55],
+        ],
+      },
     })
-    plane(k, s, look.cover, 2.1, at([to, f - 0.08], 2.56), at([out + 0.16, f - 0.08], 2.04), at([out + 0.16, b + 0.08], 2.04), at([to, b + 0.08], 2.56))
+    plane(
+      k,
+      s,
+      look.cover,
+      2.1,
+      at([to, f - 0.08], 2.56),
+      at([out + 0.16, f - 0.08], 2.04),
+      at([out + 0.16, b + 0.08], 2.04),
+      at([to, b + 0.08], 2.56)
+    )
   }
 }
 
