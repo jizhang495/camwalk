@@ -90,11 +90,11 @@ export default {
   ],
   // The cars of that view stand along the south-east kerb.
   parking: [
-    [3, 10.5, 1.95, 1],
-    [3, 16, 1.95, 0],
+    [3, 10.5, 1.95, 4],
+    [3, 16, 1.95, 2],
     [3, 22.4, 1.95, 3],
-    [3, 27.8, 1.95, 3],
-    [3, 53, 1.95, 2],
+    [3, 27.8, 1.95, 1],
+    [3, 53, 1.95, 6],
   ],
   homes: [
     // 1 to 4, facing the road.
