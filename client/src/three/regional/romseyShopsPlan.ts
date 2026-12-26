@@ -24,7 +24,15 @@ export const landing = { from: 29.95, to: 34.9, slope: 33.4, out: 1.15, high: 0.
 /** Brick infill and gate between the vicarage and 236. */
 export const infill = { from: 9.76, gate: 11.35, to: 12.56, front: 0.12, back: 4 }
 /** Hedge between the post office and Millcroft Court. */
-export const hedgeLine = { from: -0.55, to: -4.6, d: 1, high: 1.65 }
+export const hedgeLine = {
+  line: [
+    [-0.55, 1],
+    [-2.45, 1],
+    [-2.4, 7],
+  ] as Vec2[],
+  wide: 0.85,
+  high: 1.65,
+}
 export const pillarBox: Vec2 = [0.42, -0.5]
 /** Cut corner of 270 below its cornice. */
 export const cut = 1.1
@@ -44,7 +52,7 @@ export const romseyShopSolids: Solid[] = [
   ),
   ...solidLine(
     'romsey-millcroft-hedge',
-    [place(vicarage, [hedgeLine.from, hedgeLine.d]), place(vicarage, [hedgeLine.to, hedgeLine.d])],
+    hedgeLine.line.map((p) => place(vicarage, p)),
     0.7,
     hedgeLine.high,
     1.5

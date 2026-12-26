@@ -275,8 +275,11 @@ const paint: Record<string, (k: Kit, home: Home) => void> = {
       [6.17, 6.59],
     ])
       tiles(k, l + 0.01, r - 0.01, floor + 0.1, 2.6)
-    letters(k, 'CORAL', [5.4, 3.04, 0.152], [2.9, 0.62], [coral, '#f3f2ee'], { weight: 800, height: 0.86 })
-    pipe(k, 0.12, 3.4, eaves - 0.1, '#d9d6cd')
+    letters(k, 'CORAL', [5.4, 3.04, 0.152], [2.9, 0.62], ['transparent', '#f3f2ee'], {
+      weight: 800,
+      height: 0.86,
+    })
+    run(k, [0, front], [1, front], () => pipe(k, 0.12, 3.4, eaves - 0.1, '#d9d6cd'))
     // Two-storey wing with a hipped end.
     const [l, r, end] = [1.4, 8, 16.35],
       mid = 4.7,
@@ -483,7 +486,7 @@ const paint: Record<string, (k: Kit, home: Home) => void> = {
         { w: 0.7, kind: 'solid' },
       ],
     })
-    letters(k, 'ecigwizard', [32.3, 3.4, 0.152], [3.6, 0.7], [black, '#53b4dc'], {
+    letters(k, 'ecigwizard', [32.3, 3.4, 0.152], [3.6, 0.7], ['transparent', '#53b4dc'], {
       height: 0.78,
       tracking: -0.02,
     })
@@ -755,7 +758,7 @@ export function oldVicarage(k: Kit, site: Feature) {
       ],
     })
     k.box(7, step + 0.56, 0.06, 2.7, 0.66, 0.05, '#8d2430')
-    letters(k, 'WE TREAT', [7, step + 0.66, 0.09], [1.6, 0.3], ['#8d2430', '#efe9dd'], { height: 0.8 })
+    letters(k, 'WE TREAT', [7, step + 0.66, 0.09], [1.6, 0.3], ['transparent', '#efe9dd'], { height: 0.8 })
     letters(k, 'ACUPUNCTURE', [7.75, 3.2, 0.152], [2.2, 0.46], ['#8d2a2c', '#f3efe4'], {
       height: 0.74,
       tracking: 0,
@@ -967,27 +970,25 @@ function gapFiller(k: Kit, floor: number) {
 }
 /** Clipped hedge towards Millcroft Court, with the name of the court in front of it. */
 function millcroft(k: Kit) {
-  const { from, to, d, high } = hedgeLine
+  const { line, wide, high } = hedgeLine
   hedge(
     k,
-    [
-      [from, -d],
-      [to, -d],
-    ],
+    line.map(([u, d]): Vec2 => [u, -d]),
     high,
-    0.85,
-    '#48663a'
+    wide,
+    '#4d6d3d'
   )
-  const y = pavement(k, vicarage, -2.4, 0.2)
-  k.box(-2.4, y + 0.55, 0.06 - d + 0.5, 1.9, 0.26, 0.04, '#b9b3a2')
-  k.sign(-2.4, y + 0.55, 0.085 - d + 0.5, 1.84, 0.22, 'MILLCROFT COURT', '#b9b3a2', '#3b3833', 0, {
+  const [u, z] = [-1.5, 0.52 - line[0][1]],
+    y = pavement(k, vicarage, u, z)
+  k.box(u, y + 0.55, z, 1.76, 0.26, 0.04, '#b9b3a2')
+  k.sign(u, y + 0.55, z + 0.026, 1.7, 0.22, 'MILLCROFT COURT', '#b9b3a2', '#3b3833', 0, {
     font: 'Arial,Helvetica,sans-serif',
     weight: 700,
     height: 0.74,
     border: false,
     pixelsPerMetre: 320,
   })
-  for (const x of [-3.2, -1.6]) k.box(x, y + 0.25, 0.02 - d + 0.5, 0.07, 0.6, 0.05, '#6c5f4e')
+  for (const x of [u - 0.7, u + 0.7]) k.box(x, y + 0.2, z - 0.05, 0.07, 0.7, 0.05, '#6c5f4e')
 }
 function postBox(k: Kit) {
   const [u, d] = pillarBox,

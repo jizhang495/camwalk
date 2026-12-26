@@ -260,7 +260,7 @@ export function shopfront(k: Kit, f: Front) {
         ],
         '#b9b3a6'
       )
-      panel(k, x, (floor + head) / 2, z, w, head - floor, 'glass:#3b444a')
+      panel(k, x, (floor + head) / 2, z, w, head - floor, 'glass:#5a656b')
       for (const s of [-1, 1])
         k.box(x + s * (w / 2 - 0.035), (floor + head) / 2, z + 0.03, 0.07, head - floor, 0.08, paint)
       k.box(x, high, z + 0.03, w, 0.08, 0.08, paint)

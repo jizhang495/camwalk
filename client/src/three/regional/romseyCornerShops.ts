@@ -329,7 +329,7 @@ function fronts(k: Kit) {
       { w: 0.4, kind: 'solid' },
     ],
   })
-  const ink: [string, string] = [slate, '#f1f0ec']
+  const ink: [string, string] = ['transparent', '#f1f0ec']
   letters(k, '264 - 268', [1.25, 3.56, 0.152], [1.5, 0.3], ink, { height: 0.72, weight: 500 })
   letters(k, 'ROMSEY SUPERMARKET', [6.9, 3.5, 0.152], [5.6, 0.52], ink, { height: 0.88 })
   letters(k, 'GROCERS & BUTCHERS', [6.9, 3.1, 0.152], [3.3, 0.27], ink, {
@@ -359,7 +359,7 @@ function fronts(k: Kit) {
       { w: 0.42, kind: 'solid' },
     ],
   })
-  letters(k, 'SALON 262', [at(3.5), 3.23, 0.152], [2.3, 0.44], [black, '#cdb571'], {
+  letters(k, 'SALON 262', [at(3.5), 3.23, 0.152], [2.3, 0.44], ['transparent', '#cdb571'], {
     height: 0.74,
     weight: 500,
     tracking: 0.1,
@@ -387,7 +387,7 @@ function fronts(k: Kit) {
       { w: 0.9, kind: 'glass', lights: 1 },
     ],
   })
-  letters(k, 'Relevant', [at(4) + 1.25, 3.2, 0.152], [1.8, 0.5], [navy, '#eceae6'], {
+  letters(k, 'Relevant', [at(4) + 1.25, 3.2, 0.152], [1.8, 0.5], ['transparent', '#eceae6'], {
     font: 'Georgia,serif',
     weight: 500,
     height: 0.78,
@@ -414,7 +414,7 @@ function fronts(k: Kit) {
       { w: 0.2, kind: 'solid' },
     ],
   })
-  letters(k, "The Children's Society", [at(5.5), 3.22, 0.152], [4, 0.5], [clean, '#24252a'], {
+  letters(k, "The Children's Society", [at(5.5), 3.22, 0.152], [4, 0.5], ['transparent', '#24252a'], {
     font: 'Georgia,serif',
     height: 0.76,
   })
@@ -463,7 +463,7 @@ export function gaultStore(k: Kit, site: Feature) {
   return true
 }
 
-const cream = 'paintedStock:#e8dccb',
+const cream = 'paintedStock:#eddabf',
   brickHead = 'brick:#6d4a3b',
   yellow = gault('#ab9c72'),
   sill = '#5b4a3f',
