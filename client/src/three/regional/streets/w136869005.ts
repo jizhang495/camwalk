@@ -56,7 +56,9 @@ export default {
           'R',
           { road: 'w4076008', edge: 0, paint: red, garden: 'open', plot: 0.6, drive: 'none' },
         ],
-        ['w430114048', 'L', { edge: 1, ridges: 'across', paint: '#526258', garden: 'open' }],
+        // The pavement reaches this side door. A separate walk would
+        // run over the kerb at the narrowing end of the close.
+        ['w430114048', 'L', { edge: 1, ridges: 'across', paint: '#526258', garden: 'none', drive: 'none' }],
         [
           'w136867980',
           'R',

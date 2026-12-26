@@ -346,6 +346,11 @@ export default {
     {
       type: 'stoneBayVilla',
       road: 'w23911370',
+      // Allow a grass verge behind the flags east of Baldock Way. The
+      // walkable area ends at the kerb, so set both boundaries back and
+      // carry the gravel drives across the verge to the footway.
+      footway: 6.45,
+      crossing: 4.68,
       edge: 0,
       eaves: 7.57,
       ridge: 8.92,

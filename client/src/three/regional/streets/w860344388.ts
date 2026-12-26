@@ -60,7 +60,8 @@ export default {
       ...pair,
       road: 'w4076071',
       edge: 4,
-      footway: 5.25,
+      // Keep the end bed behind the taper at the north side of the green.
+      footway: 5.4,
       eaves: 6.3,
       ridge: 8,
       depth: 5.98,
@@ -100,7 +101,8 @@ export default {
       stack: 'door',
       stackIn: 1.6,
       garden: 'open',
-      homes: [['w166961553', 'RL']],
+      // Carry the second path to the gravel shoulder around the bend.
+      homes: [['w166961553', 'RL', { each: { 1: { plot: 4.7, footway: 2.57 } } }]],
     },
     // The drive runs straight to the threshold on this side of the green.
     {

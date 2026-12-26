@@ -244,6 +244,16 @@ export default {
       'gardenCourt',
       {
         front: 2,
+        // Meet the square end of the shared Brookwood House drive on
+        // its axis so neither corner of the path projects onto the asphalt.
+        paths: [
+          [
+            [9.83, -0.02],
+            [9.83, -2.4],
+            [15.31, -7.04],
+            [15.28, -9.07],
+          ],
+        ],
         floors: 2,
         eaves: 6.6,
         ridge: 8.9,

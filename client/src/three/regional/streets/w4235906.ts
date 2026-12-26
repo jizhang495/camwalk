@@ -73,18 +73,20 @@ export default {
           26: ['WwwW'],
           27: ['.wWw.'],
         },
+        // The drive runs obliquely to the stairs. Tuck each path under
+        // the back edge of the footway, clear of the carriageway.
         paths: [
           [
             [14.88, 12.09],
-            [14.88, 16.46],
+            [14.88, 14.66],
           ],
           [
             [33.54, 9.17],
-            [33.54, 15.95],
+            [33.54, 13.99],
           ],
           [
             [52.72, 6.15],
-            [52.72, 15.23],
+            [52.72, 13.3],
           ],
         ],
       },

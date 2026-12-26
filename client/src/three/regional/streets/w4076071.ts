@@ -130,6 +130,17 @@ export default {
           0: ['.'],
           2: ['.'],
         },
+        // Meet the gravel shoulder on the inside of the bend.
+        paths: [
+          [
+            [3.97, 10.88],
+            [-0.53, 10.57],
+          ],
+          [
+            [3.91, 7.93],
+            [-0.55, 8],
+          ],
+        ],
         stacks: [
           [3.5, 3.1, 4],
           [3.7, 15, 4],
@@ -149,6 +160,19 @@ export default {
           { edge: 10, deep: 7.58 },
         ],
         walls: { 4: ['wwww'], 5: ['ww'], 7: ['nn', 'dd'], 9: ['ww'], 10: ['wwww'], 1: ['ww'], 3: ['ww'] },
+        // One path meets the side of the drive and one meets the end.
+        paths: [
+          [
+            [7.34, 8.09],
+            [12.72, 7.95],
+          ],
+          [
+            [7.36, 11.64],
+            [10.65, 11.64],
+            [13.63, 9.84],
+            [13.63, 8.63],
+          ],
+        ],
         stacks: [
           [7.9, 3.3, 4],
           [7.7, 16.3, 4],

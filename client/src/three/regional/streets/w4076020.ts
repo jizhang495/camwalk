@@ -132,6 +132,29 @@ export default {
       'councilFlats',
       {
         front: 3,
+        // The central two paths turn square to the angled spur w4076021.
+        // The end stair connects to the footpath beside the turning head.
+        paths: [
+          [
+            [4.3, -0.02],
+            [4.3, -11.17],
+          ],
+          [
+            [10.03, -0.02],
+            [10.03, -7.8],
+            [11.03, -9.65],
+          ],
+          [
+            [15.77, -0.02],
+            [15.77, -4.64],
+            [16.79, -6.49],
+          ],
+          [
+            [21.48, 2.09],
+            [21.57, 0.69],
+            [22.2, 0.46],
+          ],
+        ],
         floors: 2,
         roof: 'flat',
         eaves: 5.3,

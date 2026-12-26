@@ -124,7 +124,8 @@ export default {
       paving: 'block',
       homes: [
         ['w155192055', 'R'],
-        ['w190746506', 'L'],
+        // The drive stops partway across this frontage.
+        ['w190746506', 'L', { plot: 3.62 }],
         // Three mapped levels but only 5.4 m to the eaves. Show the
         // uppermost rooms in the slope above the parking.
         ['w155192048', 'L', { edge: 0, road: 'w1460179585', eaves: 5.4, depth: 5.9, loft: ['lights'] }],
