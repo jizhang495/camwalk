@@ -7,6 +7,7 @@ import { annsCeilings } from './annsCourtPlan'
 import { libraryCeilings } from './annsLibraryPlan'
 import { catharineRings } from './catharinePlan'
 import { leahRings } from './leahPlan'
+import { coleridgeVillaRings } from './coleridgeVillasPlan'
 import { churchRing as methodistRing } from './castleStreetPlan'
 import { churchId as christId, churchRing as christRing } from './christChurchPlan'
 import {
@@ -311,6 +312,8 @@ for (const [id, walls] of rossRings) openRings.set(id, walls)
 openRings.set(millId, millRing)
 // The middle of the toilets of Vinery Park lies behind the corner that the map draws there.
 openRings.set(wc.id, wcRing)
+// The houses on Coleridge Road and Ashbury Terrace are longer, wider or stepped where the map is plain.
+for (const [id, walls] of coleridgeVillaRings) openRings.set(id, walls)
 // The tower of Castlebrae stands on open arches.
 const brae = points(castlebrae)
 if (brae.length === 16) openRings.set(castlebrae, castlebraeRing(brae))

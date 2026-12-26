@@ -2,6 +2,7 @@ import { janesSolids } from './janesCourtPlan'
 import { lichfieldHouseSolids } from './lichfieldHousesPlan'
 import { catharineSolids } from './catharinePlan'
 import { ridleyCourtSolids } from './ridleyCourtPlan'
+import { coleridgeVillaSolids } from './coleridgeVillasPlan'
 import { ridleySolids } from './ridleyEastPlan'
 import { rossSolids } from './rossPlan'
 import { thodayCourtSolids } from './thodayCourtsPlan'
@@ -169,11 +170,13 @@ export const districtWalls: Record<string, Solid[]> = {
 // Timber Works has two ways through its flats. The blocks to the south of the second one stand here.
 // Park Street Primary School has two walled yards with gates and a barrier at the kerb, 1 Park Parade a garden wall.
 // 286 Mill Road has a shop, a store and yard walls outside its outline, 300 two rear wings.
+// The houses on Coleridge Road have bays, a carport, garden walls, hedges and fences.
 export const regionalWalls = [
   ...lichfieldHouseSolids,
   ...timberSolids,
   ...janesSolids,
   ...yorkMarksSolids,
+  ...coleridgeVillaSolids,
   ...Object.values(districtWalls).flat(),
   ...annsCourtSolids,
   ...paradiseSolids,
