@@ -37,6 +37,8 @@ export const villas = {
   sixteen: villa('w137027724', 6, [764.8, -406.4], [753.3, -405.5], 5.5, { w: 3.11, high: 3.9, deep: 2.4, door: '#1f2b3a' }),
   eighteen: villa('w137027722', 2, [780, -407.3], [767.9, -406.2], 11.2),
 }
+/** Metres from the front of Nos 4 and 6 to the two chimney breasts on the west wall. */
+export const breasts = [2.05, 8.1]
 /** The wall between two villas stands back from their fronts. */
 export const linkBack = 0.75
 /** Front doors: half the width of the steps, their depth, and the floor above the ground at the door. */
@@ -185,6 +187,10 @@ export const solids: NonNullable<PlacePlan['solids']> = [
         ? [['link-' + i, quad(at, -v.link.w, 0, -linkBack, -linkBack - v.link.deep), v.link.high]]
         : []),
     ] as NonNullable<PlacePlan['solids']>
+  }),
+  ...breasts.map((d, i): NonNullable<PlacePlan['solids']>[number] => {
+    const at = frameOfFront(villas.four)
+    return ['breast-' + i, quad(at, villas.four.w - 0.05, villas.four.w + 0.39, 0.79 - d, -0.79 - d), 11]
   }),
   ['bay', [house(x - half, 0), house(x - front, out), house(x + front, out), house(x + half, 0)], 5.8],
   ...shrubs

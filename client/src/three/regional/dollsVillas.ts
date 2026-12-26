@@ -3,7 +3,7 @@ import { opening, panel, type Opening, type Point } from '../blocks/botolphMason
 import type { Kit } from '../kit'
 import { chimney, ridgeTiles, roof, type Section } from './earlStreetParts'
 import { chalk, dark, gauged, lead, lowLight, sash, slate, step, steps } from './dollsCloseParts'
-import { doorSteps, linkBack, type Villa } from './dollsVillasPlan'
+import { breasts, doorSteps, linkBack, type Villa } from './dollsVillasPlan'
 import { roundDoor } from './emmanuelRoadParts'
 import { panelledDoor } from './jesusLaneHouses'
 import { brick, door, downpipe, gable, groove, onFront, type Grade } from './parkerParts'
@@ -20,13 +20,13 @@ import { slope } from './wesleyCourt'
 // Sills, bands and parapets are read from that elevation, roofs and depths from the 2022
 // height survey. Estimates: the backs, the rooms between the villas and their doors,
 // all door colours but that of No 12, and the brick tints, which are matched by eye.
-export const villaBrick = 'stock:#a4a69c',
-  warm = 'stock:#c3bfae',
-  rubbed = 'stock:#c9ccc0',
+export const villaBrick = 'stock:#c5cbc7',
+  warm = 'stock:#d9d8ca',
+  rubbed = 'stock:#e6e7dc',
   buff = '#cfb68a',
   red = '#a05b45'
-const band = 'stone:#a39c8f',
-  coping = 'stone:#9d978b'
+const band = 'stone:#b5afa3',
+  coping = 'stone:#aaa498'
 const both = [-1, 1]
 const bays = [-3.3, 0, 3.3]
 /** Heights of the type: sill band, cornice, top of the parapet, break and ridge of the mansard, rear eaves. */
@@ -199,7 +199,8 @@ export function villaFront(k: Kit, v: Villa, base: number, grade: Grade, look: P
   steps(k, c, foot - 0.02, grade(c, 0.9), 1.55)
   // Stone bands in relief, with short returns at both ends.
   k.box(c, T.band, 0.02, w + 0.08, 0.17, 0.09, band)
-  k.box(c, 0.8, 0.015, 2 * 3.3 + 4.7, 0.11, 0.06, band)
+  // The plinth course stops at the doorcase.
+  for (const s of both) k.box(c + s * (0.84 + (c - 0.84) / 2), 0.86, 0.012, c - 0.84, 0.1, 0.05, band)
   k.box(c, T.cornice, 0.03, w + 0.1, 0.1, 0.12, band)
   k.box(c, T.cornice + 0.1, 0.06, w + 0.16, 0.1, 0.18, band)
   k.box(c, T.cornice + 0.17, 0.05, w + 0.13, 0.05, 0.15, coping)
@@ -335,14 +336,14 @@ export const eight = (k: Kit, site: Feature, v: Villa) =>
 /** No 10, whose long wing on the east side has a roof that sweeps low towards the garden. */
 export const ten = (k: Kit, site: Feature, v: Villa) =>
   type(k, site, v, {
-    tint: 'stock:#aaaca1',
+    tint: 'stock:#cad0ca',
     door: '#22314a',
     pots: [
       [red, buff, red, buff],
       [buff, buff, buff, red],
     ],
     rear: (k, base, grade) => {
-      const tint = 'stock:#aaaca1',
+      const tint = 'stock:#cad0ca',
         ground = grade(9, -7)
       back(k, [7.1, v.w], -v.deep, base, T.rear, tint, [upstairs(1.3), upstairs(3.1), downstairs(1.3), exit(3.1, ground)])
       back(k, [0, 7.1], -v.deep, 4.4, T.rear, tint, [])
@@ -358,7 +359,7 @@ export const ten = (k: Kit, site: Feature, v: Villa) =>
 
 /** No 12, doubled in depth under two roofs that run back from a valley behind the front range. */
 export const twelve = (k: Kit, site: Feature, v: Villa) => {
-  const tint = 'stock:#a09f94',
+  const tint = 'stock:#c0c5c0',
     w = v.w,
     far = -12.75,
     valley = -5.35,
@@ -410,11 +411,11 @@ export const twelve = (k: Kit, site: Feature, v: Villa) => {
         chimney(k, 0.4, 9.2, [0.62, 1.2], 7.5, 11.1, [red, buff], tint, 0.6)
         // The creeper of July 2000 lies over the ground floor and leaves its windows free.
         for (const [l, r, a, b, seed] of [
-          [1.1, w - 1.0, 3.72, 4.5, 3],
-          [3.05, half - 0.95, 0.5, 3.95, 5],
-          [half + 0.95, w - 3.05, 0.5, 3.95, 8],
+          [1.1, w - 1.0, 3.66, 4.55, 3],
+          [2.95, half - 0.86, 0.35, 4.75, 5],
+          [half + 0.86, w - 2.95, 0.35, 4.75, 8],
         ])
-          climber(k, [l, r], [a, b], { seed, thick: 0.1, size: 0.36, leaves: 9 })
+          climber(k, [l, r], [a, b], { seed, thick: 0.1, size: 0.36, leaves: 9, tints: ['#8fa862', '#a3b56c', '#7f9a58', '#b1ba74'] })
       },
     },
     [
@@ -429,14 +430,14 @@ export const twelve = (k: Kit, site: Feature, v: Villa) => {
 /** No 14. The roof runs lower over the deeper rooms at the back. */
 export const fourteen = (k: Kit, site: Feature, v: Villa) =>
   type(k, site, v, {
-    tint: 'stock:#a6a89f',
+    tint: 'stock:#c8cdc8',
     door: '#5b1f24',
     pots: [
       [red, red, buff, red],
       [buff, red],
     ],
     rear: (k, base, grade) => {
-      const tint = 'stock:#a6a89f',
+      const tint = 'stock:#c8cdc8',
         [l, r, far] = [0.4, 8.7, -7.3],
         low = 7.55,
         ground = grade(4, -8)
@@ -460,14 +461,14 @@ export const fourteen = (k: Kit, site: Feature, v: Villa) =>
 /** No 16, the twin of No 8 with a longer wing. */
 export const sixteen = (k: Kit, site: Feature, v: Villa) =>
   type(k, site, v, {
-    tint: 'stock:#a2a59b',
+    tint: 'stock:#c3c9c6',
     door: '#20382f',
     pots: [
       [buff, buff, red, buff],
       [red, buff, buff, red],
     ],
     rear: (k, base, grade) => {
-      const tint = 'stock:#a2a59b',
+      const tint = 'stock:#c3c9c6',
         [l, r] = [3.7, 7.95],
         ground = grade(5, -9)
       back(k, [r, v.w], -v.deep, base, T.rear, tint, [upstairs(1.8), downstairs(1.8)])
@@ -486,7 +487,7 @@ export const sixteen = (k: Kit, site: Feature, v: Villa) =>
 
 /** Nos 18 and 20, two houses behind one front, under a mansard with a flat top. Their doors are at the ends. */
 export function eighteen(k: Kit, site: Feature, v: Villa) {
-  const tint = 'stock:#a7a79b',
+  const tint = 'stock:#c9cdc5',
     { w } = v,
     n = -v.deep
   onFront(k, site, v.edge, (_, base, grade) => {
@@ -495,7 +496,7 @@ export function eighteen(k: Kit, site: Feature, v: Villa) {
       section: Section = [
         [E, T.foot],
         [turn, T.turn],
-        [2, flat, 'matte:#83868a'],
+        [2, flat, 'matte:#5d6064'],
         [v.deep - 2, flat],
         [v.deep - 1, T.turn],
         [v.deep, 8.15],
@@ -619,7 +620,7 @@ export function pair(k: Kit, site: Feature, v: Villa) {
     }
     // Two breasts run up the west wall, and two stacks rise from the east gable.
     const pale = [buff, buff, buff, buff]
-    for (const d of [2.05, 8.1]) {
+    for (const d of breasts) {
       k.box(w + 0.16, (base + 7.7) / 2, -d, 0.44, 7.7 - base, 1.56, warm)
       k.box(w + 0.15, (7.7 + 12.2) / 2, -d, 0.42, 4.5, 1.4, warm)
       k.box(w + 0.17, 10.2, -d, 0.5, 0.09, 1.48, warm)
@@ -634,7 +635,7 @@ export function pair(k: Kit, site: Feature, v: Villa) {
       ...[1.9, w - 1.9].map((x) => downstairs(x, 1.2)),
       exit(c, grade(c, n - 0.5), '#2f3e39'),
     ])
-    link(k, v, base, grade, 'stock:#b6b3a5')
+    link(k, v, base, grade, 'stock:#ccd0c8')
   })
   return true
 }

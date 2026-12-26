@@ -16,6 +16,7 @@ import {
   lattice,
   latticeHigh,
   railHigh,
+  railLine,
   screens,
   shrubAt,
   shrubs,
@@ -86,8 +87,21 @@ function strip(k: Kit, a: Vec2, b: Vec2, wide: number, y: number, finish: string
   )
 }
 
+/** Metres along the footway and between two distances beside it, in pieces short enough to follow the ground. */
+function* beside(k: Kit, from: number, to: number, near: number, far: number, finish: string) {
+  const n = Math.ceil((to - from) / 6),
+    at = (i: number) => from + ((to - from) * i) / n
+  for (let i = 0; i < n; i++) {
+    pave(k, [besideWay(at(i), near), besideWay(at(i + 1), near), besideWay(at(i + 1), far), besideWay(at(i), far)], 0.006, finish)
+    if (i % 4 === 3) yield
+  }
+}
+
 const place: Place = {
   *paint(k) {
+    // The raised footway is paved from the fences to the railings, with a cobbled slope beyond.
+    yield* beside(k, 681.6, 789.6, railLine - 0.12, fenceLine + 0.05, 'asphalt:#c0bcb4')
+    for (const [[a], [b]] of ironRails) yield* beside(k, a, b, railLine - 1.2, railLine - 0.12, 'setts:#8d959b')
     for (const line of lattice) {
       fence(k, line)
       yield
@@ -139,8 +153,13 @@ const place: Place = {
         })
       )
     }
-    const [a, b] = [house(0.1, 0.8), house(7.3, 0.76)]
-    strip(k, a, b, 1.5, 0.008, 'flags:#b9b1a1')
+    // Slabs from the wall of the house to the footway.
+    const front = house(-1, 0)[0]
+    for (let i = 0; i < 4; i++) {
+      const [x, u] = [front - i * 2.2, front - (i + 1) * 2.2]
+      const wall = (x: number): Vec2 => [x, house(680.6 - x, 0.02)[1]]
+      pave(k, [wall(u), wall(x), besideWay(x, 0.4), besideWay(u, 0.4)], 0.005, 'flags:#b9b1a1')
+    }
     yield
   },
 }

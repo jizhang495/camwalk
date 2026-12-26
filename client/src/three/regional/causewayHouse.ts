@@ -63,7 +63,7 @@ function lid(k: Kit, x: number, plan: Plan, y: number) {
 export function causewayHouse(k: Kit, site: Feature) {
   const { w, deep, bay, door: D } = causeway,
     n = -deep,
-    tint = 'stock:#b3b0a3'
+    tint = 'stock:#cfd0c7'
   onFront(k, site, causeway.edge, (_, base, grade) => {
     const g = grade(D, 0.3),
       foot = g + 0.16
@@ -180,11 +180,7 @@ export function causewayHouse(k: Kit, site: Feature) {
       }
     const last = rings[4]
     sheet(k, last[3], last[2], last[1], last[0], chalk, 0.6)
-    for (const [u, low, high] of [
-      [2.3, 0.6, 3],
-      [6.0, 3.4, 5.9],
-    ])
-      k.box(u, (low + high) / 2, 0.07, 0.1, high - low, 0.1, dark)
+    k.box(2.34, 1.8, 0.06, 0.085, 2.4, 0.085, dark)
   })
   return true
 }
