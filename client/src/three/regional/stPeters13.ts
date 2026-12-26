@@ -5,7 +5,7 @@ import { kerbside } from './castleEndGround'
 import { aprons, gardenWall, gardenWallHigh } from './castleRowPlan'
 import { brickRun, roofOf } from './castleRowParts'
 import { archBricks, downpipe, side, type Item } from './catharineParts'
-import { sash, type Opening, type Site } from './gwydirParts'
+import { sash, stack, type Opening, type Site } from './gwydirParts'
 import { coat, dim, sheet, type Coat, type Point } from './homeFinish'
 
 // 13 and 13a St Peter's Street, a pair of houses by Keith Garbett, 1979: mixed stock
@@ -240,8 +240,7 @@ export function garbett(k: Kit, s: Site, a: boolean) {
       k.cyl(x, top + 0.76, z, 0.13, 0.13, 0.12, '#d2d6d7', 10)
     }
     const [x, z] = out(-10.9)
-    k.box(x - 0.75, y + 5.9, z, 0.62, 2.5, 0.62, 'gault:#a98a5c')
-    k.box(x - 0.75, y + 7.18, z, 0.7, 0.1, 0.7, '#8c7450')
+    stack(k, { x: x - 0.75, z, wide: 0.62, long: 0.62, low: y + 4.7, top: y + 7.2, pots: 0, brick: stock })
     k.cyl(x - 0.75, y + 7.4, z, 0.12, 0.12, 0.36, '#c5c9ca', 10)
   }
 }
