@@ -29,6 +29,9 @@ import type { StreetStudy } from '../streetStudies'
 // - Brookfields: https://www.geograph.org.uk/photo/1866635 (1 May 2010), 6923008 and
 //   https://www.geograph.org.uk/photo/776689 (25 April 2008). The pair at the west end
 //   of the north side had a hip at its east end in 2010 and a gable in the survey.
+//   One of the cottages on the south side was painted pale grey then, the next one had
+//   a white hood with a pediment. A white glazed porch stood before 8 to 10 on the north
+//   side. The map leaves too little garden for it, so it is a boarded one here.
 // - Montreal Road: https://www.geograph.org.uk/photo/6767036 (1 March 2021) shows 3 to
 //   5 and the gable of 1 Natal Road, https://www.geograph.org.uk/photo/5538536
 //   (16 September 2017) and 3229202 (17 November 2012) show 6 and 7. The gable of 1A is
@@ -215,7 +218,11 @@ export default {
       garden: 'hedge',
       bins: false,
       homes: [
-        ['w430376541', 'L', { paint: '#e8e7e1', walls: flank.left, drive: 'front', paving: 'gravel', garden: 'open' }],
+        [
+          'w430376541',
+          'L',
+          { paint: '#e8e7e1', walls: flank.left, drive: 'front', paving: 'gravel', garden: 'open' },
+        ],
         ['w132851732', 'R', { paint: '#39556b', walls: flank.right }],
         ['w430376491', 'L', { paint: '#33453a', walls: flank.left }],
         ['w132851735', 'R', { paint: '#e8e7e1', walls: flank.right }],
@@ -305,7 +312,13 @@ export default {
         [
           'w132820871',
           'RLR',
-          { each: { 0: { paint: '#27405a' }, 1: { garden: 'privet', paint: '#26282a' }, 2: { paint: '#e4e2da' } } },
+          {
+            each: {
+              0: { paint: '#27405a' },
+              1: { garden: 'privet', paint: '#26282a' },
+              2: { paint: '#e4e2da' },
+            },
+          },
         ],
       ],
     },
@@ -414,7 +427,11 @@ export default {
             depth: 7.7,
             each: {
               0: { roof: 'hip', paint: '#5d3a2c', add: [{ at: [0, 3, 7.7, 9.6], wing: [2.4, 3, 'lean'] }] },
-              1: { roof: 'gable', paint: '#5d3a2c', add: [{ at: [3.4, 5.85, 7.7, 9.6], wing: [4.2, 5.4, 'lean'] }] },
+              1: {
+                roof: 'gable',
+                paint: '#5d3a2c',
+                add: [{ at: [3.4, 5.85, 7.7, 9.6], wing: [4.2, 5.4, 'lean'] }],
+              },
             },
           },
         ],
@@ -548,7 +565,15 @@ export default {
         [
           'w132851030',
           'R',
-          { pots: 3, paint: '#7a2f2a', garden: 'privet', upperWindows: [[0.3, 0.72, 1], [0.76, 0.72, 1]] },
+          {
+            pots: 3,
+            paint: '#7a2f2a',
+            garden: 'privet',
+            upperWindows: [
+              [0.3, 0.72, 1],
+              [0.76, 0.72, 1],
+            ],
+          },
         ],
         [
           'w430376489',
@@ -636,7 +661,13 @@ export default {
       ],
     },
     // 8 to 11, behind the gardens, seen along their drive.
-    { ...newBuff, homes: [['w596205130', 'R', { plot: 7 }], ['w596205134', 'L', { plot: 7, paint: '#34495a' }]] },
+    {
+      ...newBuff,
+      homes: [
+        ['w596205130', 'R', { plot: 7 }],
+        ['w596205134', 'L', { plot: 7, paint: '#34495a' }],
+      ],
+    },
     { ...newBuff, homes: [['w596204380', 'L', { paint: '#3f5a4a' }]] },
     {
       ...newBuff,
@@ -728,7 +759,16 @@ export default {
       pots: 4,
       porch: 'none',
       door: 3,
-      bay: { shape: 'square', storeys: 2, wide: 2.1, out: 0.5, lights: 3, top: 'flat', apron: 'render:#e6dfc6', at: 0.83 },
+      bay: {
+        shape: 'square',
+        storeys: 2,
+        wide: 2.1,
+        out: 0.5,
+        lights: 3,
+        top: 'flat',
+        apron: 'render:#e6dfc6',
+        at: 0.83,
+      },
       lower: [[0.14, 0.75, 1]],
       upperWindows: [
         [0.15, 1.05, 2],

@@ -78,10 +78,12 @@ const square = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
   [x + r, z + r],
   [x - r, z + r],
 ]
-const along = ([x, z]: Vec2, yaw: number) => (u: number, v: number): Vec2 => [
-  x + u * Math.cos(yaw) + v * Math.sin(yaw),
-  z - u * Math.sin(yaw) + v * Math.cos(yaw),
-]
+const along =
+  ([x, z]: Vec2, yaw: number) =>
+  (u: number, v: number): Vec2 => [
+    x + u * Math.cos(yaw) + v * Math.sin(yaw),
+    z - u * Math.sin(yaw) + v * Math.cos(yaw),
+  ]
 const seat = along(...bench)
 
 export default {

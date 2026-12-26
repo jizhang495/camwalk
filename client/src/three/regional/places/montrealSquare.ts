@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../../geo'
 import { rigid, terrain, type Kit } from '../../kit'
 import { length, yawOf } from '../../streetPlan'
+import { streetParking } from '../parking'
 import type { Place } from '../placePainters'
 import { lampColumn, pave, shrub } from '../placeParts'
 import { bench } from '../wychfieldParts'
@@ -43,12 +44,7 @@ function* roadway(k: Kit) {
       if (i || j) {
         // Joints across and along the middle, filled with tar.
         const w = Math.min(0.5, 0.025 / length(slab[0], slab[1]))
-        pave(
-          k,
-          [slab[0], mix(slab[0], slab[1], w), mix(slab[3], slab[2], w), slab[3]],
-          -0.006,
-          joint
-        )
+        pave(k, [slab[0], mix(slab[0], slab[1], w), mix(slab[3], slab[2], w), slab[3]], -0.006, joint)
         const m = [mix(centre[i], centre[i + 1], s), mix(centre[i], centre[i + 1], t)]
         const o = (p: Vec2, q: Vec2) => mix(p, q, 0.013 / half)
         pave(k, [o(m[0], slab[0]), o(m[1], slab[1]), o(m[1], slab[2]), o(m[0], slab[3])], -0.006, joint)
@@ -59,8 +55,10 @@ function* roadway(k: Kit) {
 }
 
 const place: Place = {
-  // The mapped ribbon is twice as wide.
-  ribbon() {},
+  // The mapped ribbon is twice as wide. Its parked cars stay.
+  ribbon(k, f, index) {
+    streetParking(k, f.id, index)
+  },
   *paint(k: Kit) {
     yield* roadway(k)
     pave(k, green, 0.012, 'grass:#78a556')
