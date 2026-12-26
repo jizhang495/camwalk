@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Clare College Boathouse",
+      "address": "Cutter Ferry Lane, Cambridge",
+      "source": "https://britishlistedbuildings.co.uk/101268361-clare-college-boathouse-cambridge-west-chesterton-ward",
+      "windows": "The August 1996 listing describes two broad arches with timber doors. Four upstairs openings include a French window. The timber balcony has white diagonal braces around small open squares. A June 2000 river view shows the lower western extension. https://www.cambridge2000.com/cambridge2000/html/0006/P6101223.html"
+    }
+  ],
+  "issues": [
+    "Cambridge City Council, Cambridge Boathouses, April 2010, Clare chapter. https://greatercambridgeplanning-uat.azurewebsites.net/media/3pfasb3v/cambridge-boathouses.pdf#page=23",
+    "The annex is part of the same outline. Its width, the depth of the main soffit, brick arch curves, and the treatment of the rear are estimates. The ladder stair and crest are omitted.",
+    "The model uses the w1246837105 street study for its shell. The public viewpoint is on the opposite bank, with no arrival on the private boat apron."
+  ]
+}

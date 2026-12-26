@@ -1,0 +1,170 @@
+import type { StreetStudy } from '../streetStudies'
+
+// Chesterton Road east of the roundabout, south side from the 1930s
+// house to the last pair before the junction. Across the road is the Hall.
+// Chesterton and Ferry Lane appraisal, May 2022, §§4.4.12–16.
+// https://www.greatercambridgeplanning.org/media/5zpfllyt/chesterton-ferry-lane-conservation-area-appraisal-final-may-2022.pdf#page=17
+// EA composite roof ranges averaged over each mirror pair, flight unknown.
+// The gables, central doors, slate canopies, hanging tiles and small panes
+// follow the appraisal. Frame colours, side lights and garden edges estimated.
+const red = 'brick:#a65840'
+const slate = 'slate:#60656a'
+const tile = 'tile:#8f4b36'
+
+export default {
+  homes: [
+    {
+      type: 'detached',
+      edge: 2,
+      eaves: 6.3,
+      ridge: 8.4,
+      depth: 7.3,
+      cover: 'plain:#735043',
+      wall: 'render:#e4dece',
+      bay: { twin: true, storeys: 2, shape: 'square', top: 'hip', wide: 3.2, out: 0.64, at: 0.79, lights: 4 },
+      upperWindows: [[0.5, 1.4, 2]],
+      glazing: 'top',
+      panes: [3, 2],
+      porch: 'arch',
+      paint: '#333d38',
+      walls: { right: { lower: [[0.53, 1.65, 3]], upper: [[0.53, 1.48, 2]] } },
+      garden: 'hedge',
+      drive: 'front',
+      paving: 'gravel',
+      bins: false,
+      homes: [['w131300438', 'C']],
+    },
+    {
+      type: 'tiledSemi',
+      edge: 2,
+      wall: red,
+      roof: 'gable',
+      stackWall: red,
+      stack: 'door',
+      pots: 4,
+      cover: slate,
+      eaves: 6.75,
+      ridge: 8.65,
+      depth: 9.45,
+      heads: [2.76, 5.99],
+      tall: [1.75, 1.58],
+      gutter: '#3c3938',
+      pipe: '#403936',
+      porch: 'lean',
+      hood: slate,
+      fret: '#ebe4d5',
+      doorStyle: 'half',
+      door: 1.27,
+      glazing: 'top',
+      panes: [3, 2],
+      flatBacks: true,
+      bay: {
+        shape: 'square',
+        wide: 3.46,
+        out: 0.77,
+        at: 0.67,
+        lights: 4,
+        top: 'flat',
+        base: red,
+        apron: tile,
+        skirt: true,
+      },
+      gables: [{ wide: 4.06, at: 0.67, wall: red, out: 0.78, window: [0.72, 2, 0.65, 0.23] }],
+      upperWindows: [[0.18, 1.05, 2]],
+      garden: 'wall',
+      gardenWall: red,
+      divider: 'hedge',
+      drive: 'front',
+      paving: 'gravel',
+      bins: false,
+      homes: [
+        ['w131300432', 'R', { paint: '#35443c', garden: 'privet' }],
+        ['w430319369', 'L', { paint: '#643733', paving: 'block' }],
+        ['w131300440', 'R', { paint: '#38545b', depth: 8.93, ridge: 8.55, drive: 'none', paving: 'flags' }],
+        ['w430319378', 'L', { paint: '#434943', depth: 8.93, ridge: 8.55, garden: 'hedge' }],
+        ['w131300434', 'R', { paint: '#672c29', ridge: 8.75, depth: 9.56, frame: '#e2dccf' }],
+        ['w430319384', 'L', { paint: '#2c383e', ridge: 8.75, depth: 9.56, glazing: 'mixed', paving: 'block' }],
+      ],
+    },
+    // Narrower and nearer the footway, a buff pair with a red street wall.
+    // Keep the mapped central two-storey return under a cross roof.
+    {
+      type: 'tiledSemi',
+      edge: 6,
+      wall: red,
+      sides: 'gault:#bfa67c',
+      stackWall: 'gault:#bfa67c',
+      roof: 'gable',
+      eaves: 6.6,
+      ridge: 8.8,
+      depth: 7.24,
+      rear: [5.67, 7.13, 'gable'],
+      cover: slate,
+      porch: 'recess',
+      glazing: 'top',
+      panes: [2, 2],
+      bay: { at: 0.68, wide: 2.42, out: 0.74, top: 'hip', apron: tile },
+      heads: [2.64, 5.81],
+      garden: 'wall',
+      gardenWall: 'gault:#bfa67c',
+      drive: 'none',
+      paving: 'tiles',
+      bins: false,
+      homes: [
+        ['w131300448', 'RL', { each: { 0: { paint: '#293741' }, 1: { paint: '#845341', garden: 'privet' } } }],
+      ],
+    },
+  ],
+  blocks: [
+    // The Hall is residential. NHLE 1126239, listed 1950. Approximate
+    // the shaped tops with three dormers over the banded brick face.
+    // https://historicengland.org.uk/listing/the-list/list-entry/1126239
+    [
+      'w131306508',
+      'councilFlats',
+      {
+        front: 0,
+        floors: 2,
+        eaves: 6.1,
+        ridge: 9.6,
+        roof: 'gable',
+        ridges: 'along',
+        cover: 'plain:#754c3b',
+        wall: 'brick:#9d5b45',
+        bands: [[3.15, 0.21, 'brick:#814337']],
+        sill: '#d9cead',
+        lintel: 'render:#dbd1b9',
+        trim: '#d5caad',
+        frame: '#ddd6c3',
+        glazing: 'top',
+        gutter: '#49423a',
+        door: '#423d35',
+        canopy: 'none',
+        walls: {
+          0: ['WWW', 'WDW'],
+          1: ['ww.ww'],
+          2: ['ww'],
+          3: ['wn'],
+          4: ['wn'],
+          5: ['n'],
+          6: ['w'],
+          7: ['ww'],
+        },
+        sizes: { W: [2.75, 1.82, 4], w: [1.47, 1.64, 2] },
+        dormers: [5.75, 1.48, 1.06],
+        dormerWall: 'brick:#9d5b45',
+        bars: [
+          { edge: 0, deep: 7.5 },
+          { edge: 1, deep: 7.44 },
+          { edge: 4, deep: 5.48, eaves: 8.45, ridge: 8.45, roof: 'flat', parapet: 0.54 },
+        ],
+        stacks: [
+          [1.1, 3.74, 4],
+          [15.8, 3.74, 4],
+          [13.7, 15.6, 3],
+        ],
+        stackWall: 'brick:#96533f',
+      },
+    ],
+  ],
+} satisfies StreetStudy
