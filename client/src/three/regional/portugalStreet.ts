@@ -10,10 +10,10 @@ import { along } from './wallFrame'
 // mansards, stone bays with pierced parapets, raised doors and railed areas. Every painter
 // works in the frame of the front: X from its left end, Y above the foundation, +Z outdoors.
 // Eaves, the break of the roof and the ridge follow the 2022 lidar surface.
-export const gault = 'stock:#ecd9b4',
-  sooty = 'stock:#cdb996',
-  stone = 'stone:#d9c39c',
-  darkStone = 'stone:#a58f6c',
+export const gault = 'stock:#e4dedb',
+  sooty = 'stock:#c4bcb8',
+  stone = 'portland:#c6b69d',
+  darkStone = 'portland:#8f826d',
   slate = 'slate:#9a9fa6',
   iron = 'enamel:#20231f',
   gutter = 'enamel:#26292a',
@@ -97,7 +97,17 @@ function stoneBay(k: Kit, x: number, { half, front, out }: Row['bay'], tall: boo
       const n = i === 1 ? 5 : 3,
         run = Math.min(0.27 * n, w - 0.2)
       for (let j = 0; j < n; j++)
-        k.cyl(w / 2 + ((j + 0.5) / n - 0.5) * run, top + 0.27, 0.062, 0.1, 0.1, 0.012, '#4d4335', 10, Math.PI / 2)
+        k.cyl(
+          w / 2 + ((j + 0.5) / n - 0.5) * run,
+          top + 0.27,
+          0.062,
+          0.1,
+          0.1,
+          0.012,
+          '#4d4335',
+          10,
+          Math.PI / 2
+        )
       k.box(w / 2, 0.32, 0.012, Math.min(0.72, w - 0.3), 0.66, 0.03, white)
       k.box(w / 2, 0.32, 0.026, Math.min(0.6, w - 0.42), 0.55, 0.02, 'glass:#353f49')
     })
@@ -137,7 +147,18 @@ function dormer(k: Kit, x: number, flat: boolean, z = 0.02) {
     z + 0.02
   )
   for (const s of sides) {
-    k.box(x + (s * e) / 2, top + rise / 2 + 0.03, z - 0.02, Math.hypot(e, rise) + 0.05, 0.09, 0.2, darkStone, 0, 0, -s * Math.atan2(rise, e))
+    k.box(
+      x + (s * e) / 2,
+      top + rise / 2 + 0.03,
+      z - 0.02,
+      Math.hypot(e, rise) + 0.05,
+      0.09,
+      0.2,
+      darkStone,
+      0,
+      0,
+      -s * Math.atan2(rise, e)
+    )
     pitch(
       k,
       [
@@ -155,7 +176,8 @@ function stack(k: Kit, x: number, z: number, foot: number, top: number) {
   k.box(x, (foot + top) / 2, z, 0.72, top - foot, 1.5, sooty)
   k.box(x, top - 0.25, z, 0.84, 0.13, 1.62, sooty)
   k.box(x, top + 0.02, z, 0.8, 0.1, 1.58, darkStone)
-  for (let i = 0; i < 4; i++) k.cyl(x, top + 0.26, z - 0.54 + i * 0.36, 0.1, 0.13, 0.42, i % 3 ? '#b8774f' : '#cdb98f', 8)
+  for (let i = 0; i < 4; i++)
+    k.cyl(x, top + 0.26, z - 0.54 + i * 0.36, 0.1, 0.13, 0.42, i % 3 ? '#b8774f' : '#cdb98f', 8)
 }
 
 function door(k: Kit, x: number, floor: number, tint: string) {
@@ -207,7 +229,12 @@ export type Look = {
 export function terraceFront(k: Kit, row: Row, look: Look, base: number) {
   const { bays, doors, dormers, stacks, floor, bay } = row,
     w = row.front.w
-  const upper = [...bays.filter((b) => !b.tall).map((b) => b.x), ...doors].map((x) => ({ x, sill: 4.95, w: 0.95, h: 1.85 }))
+  const upper = [...bays.filter((b) => !b.tall).map((b) => b.x), ...doors].map((x) => ({
+    x,
+    sill: 4.95,
+    w: 0.95,
+    h: 1.85,
+  }))
   plate(
     k,
     rect(0, base, w, eaves),
@@ -249,8 +276,8 @@ export function terraceFront(k: Kit, row: Row, look: Look, base: number) {
       steps = treads(row, flight),
       x = (l + r) / 2
     for (const { from, to, y } of steps) {
-      k.box(x, y / 2 + base / 2, (from + to) / 2, r - l - 0.02, y - base, to - from, 'stone:#b9ab92')
-      k.box(x, y - 0.025, to + 0.012, r - l + 0.02, 0.05, 0.05, 'stone:#cbbd9f')
+      k.box(x, y / 2 + base / 2, (from + to) / 2, r - l - 0.02, y - base, to - from, 'portland:#a69d8d')
+      k.box(x, y - 0.025, to + 0.012, r - l + 0.02, 0.05, 0.05, 'portland:#b5ab99')
     }
     const last = steps[steps.length - 1]
     for (const s of [l + 0.05, r - 0.05]) {
@@ -265,7 +292,7 @@ export function terraceFront(k: Kit, row: Row, look: Look, base: number) {
         const [a, b] = [line[i], line[i + 1]]
         if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 0.2) continue
         // A low stone kerb carries the bars.
-        along(k, a, b, (w) => k.box(w / 2, 0.05, 0, w + 0.08, 0.14, 0.16, 'stone:#a89d8a'))
+        along(k, a, b, (w) => k.box(w / 2, 0.05, 0, w + 0.08, 0.14, 0.16, 'portland:#9d9485'))
         hoops(k, a, b, 0.1)
       }
     // The paved area below the pavement, seen between the bars.

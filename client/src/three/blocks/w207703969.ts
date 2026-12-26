@@ -13,12 +13,12 @@ import type { BuildingDetail } from './types'
 // The same page says that permission was given in 2026 to replace it. The model shows it as
 // it stood in June 2024. The brass plates carry no lettering. Heights follow the 2022 lidar
 // surface. The other walls have not been photographed and are estimates.
-const red = 'brick:#e6a48d',
-  old = 'brick:#c9a08c',
+const red = 'stock:#e6a09c',
+  old = 'stock:#bf948c',
   coping = 'portland:#b9b3a5',
   brown = 'enamel:#5b3a33',
   tile = 'slate:#c98a63',
-  roofing = 'matte:#7e8283'
+  roofing = 'matte:#5e6365'
 const low = 3.35,
   eaves = 5.2,
   apex = 7.5
@@ -33,7 +33,7 @@ function glazedPorch(k: Kit) {
     spring = 3.05,
     R = w / 2 - 0.02,
     deep = 4.2
-  k.box(x, spring / 2, z - 0.04, w, spring, 0.02, 'shopWindow:#6d5f52')
+  k.box(x, spring / 2, z - 0.04, w, spring, 0.02, 'shopWindow:#584d45')
   const posts = [l + 0.05, l + 0.68, x, r - 0.68, r - 0.05]
   for (const u of posts) k.box(u, spring / 2, z, u === x ? 0.09 : 0.1, spring, 0.1, brown)
   k.box(x, spring - 0.2, z + 0.02, w, 0.5, 0.12, brown)
@@ -44,7 +44,10 @@ function glazedPorch(k: Kit) {
   }
   // Barrel vault with a fan light at its front.
   const n = 12,
-    on = (i: number, rr = R): Vec2 => [x - rr * Math.cos((i * Math.PI) / n), spring + rr * Math.sin((i * Math.PI) / n)]
+    on = (i: number, rr = R): Vec2 => [
+      x - rr * Math.cos((i * Math.PI) / n),
+      spring + rr * Math.sin((i * Math.PI) / n),
+    ]
   for (let i = 0; i < n; i++) {
     const [a, b] = [on(i), on(i + 1)]
     k.tri([x, spring, z], [b[0], b[1], z], [a[0], a[1], z], 'glass:#8b979b')
@@ -58,7 +61,18 @@ function glazedPorch(k: Kit) {
       [z - deep + 0.03, 0.08],
     ]) {
       const [u, v] = [b[0] - a[0], b[1] - a[1]]
-      k.box((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, t, Math.hypot(u, v) + 0.03, 0.09, thick, brown, 0, 0, Math.atan2(v, u))
+      k.box(
+        (a[0] + b[0]) / 2,
+        (a[1] + b[1]) / 2,
+        t,
+        Math.hypot(u, v) + 0.03,
+        0.09,
+        thick,
+        brown,
+        0,
+        0,
+        Math.atan2(v, u)
+      )
     }
   }
   for (const i of [2, 4, 6, 8, 10]) {
@@ -125,7 +139,12 @@ const model: BuildingDetail = {
         const v = ring[(i + 1) % 4]
         along(k, q, v, (n) => {
           const lights = [0.22, 0.5, 0.78].map((t) => t * n)
-          plate(k, rect(0, low - 0.2, n, eaves), lights.map((x) => rect(x - 0.5, 3.75, x + 0.5, 4.7)), old)
+          plate(
+            k,
+            rect(0, low - 0.2, n, eaves),
+            lights.map((x) => rect(x - 0.5, 3.75, x + 0.5, 4.7)),
+            old
+          )
           for (const x of lights) {
             lining(k, x - 0.5, 3.75, x + 0.5, 4.7, 0, -0.1, old)
             k.box(x, 4.22, -0.08, 1, 0.95, 0.03, 'glass:#4a5660')
@@ -141,7 +160,15 @@ const model: BuildingDetail = {
           grow = ([x, z]: Vec2): Point => [x + Math.sign(x - cx) * o, eaves - 0.08, z + Math.sign(z - cz) * o]
         const [A, B] = [grow(q), grow(v)]
         pitch(k, [A, B, [cx, apex, cz]], tile)
-        k.box((A[0] + B[0]) / 2, eaves - 0.12, (A[2] + B[2]) / 2, Math.abs(B[0] - A[0]) + 0.08, 0.1, Math.abs(B[2] - A[2]) + 0.08, '#4a4038')
+        k.box(
+          (A[0] + B[0]) / 2,
+          eaves - 0.12,
+          (A[2] + B[2]) / 2,
+          Math.abs(B[0] - A[0]) + 0.08,
+          0.1,
+          Math.abs(B[2] - A[2]) + 0.08,
+          '#4a4038'
+        )
         k.rod(...A, cx, apex + 0.03, cz, 0.1, 'matte:#a56d4e', 6)
       })
       // Square stack beside the hall.
@@ -153,7 +180,12 @@ const model: BuildingDetail = {
     // Plain walls to the yard and the gardens.
     const plain = (a: Vec2, b: Vec2, tint: string, xs: number[]) =>
       along(k, a, b, (w) => {
-        plate(k, rect(0, base, w, low), xs.map((x) => rect(x - 0.6, 1.15, x + 0.6, 2.45)), tint)
+        plate(
+          k,
+          rect(0, base, w, low),
+          xs.map((x) => rect(x - 0.6, 1.15, x + 0.6, 2.45)),
+          tint
+        )
         for (const x of xs) {
           lining(k, x - 0.6, 1.15, x + 0.6, 2.45, 0, -0.1, tint)
           k.box(x, 1.8, -0.09, 1.2, 1.3, 0.02, 'glass:#4a5660')
@@ -175,7 +207,7 @@ const model: BuildingDetail = {
       k.convexGround([at(2.75, 0), at(6.3, 0), at(6.3, -2.7), at(2.75, -2.7)], 0.03, 'herringbone:#b9826a')
       for (const line of [a, b])
         along(k, line[0], line[1], (w) => {
-          k.box(w / 2, 0.36, 0, w, 0.82, 0.22, 'brick:#c79d86')
+          k.box(w / 2, 0.36, 0, w, 0.82, 0.22, 'stock:#c9b3a6')
           k.box(w / 2, 0.81, 0, w + 0.06, 0.09, 0.32, coping)
         })
     })

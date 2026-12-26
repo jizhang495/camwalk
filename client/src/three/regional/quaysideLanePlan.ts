@@ -316,7 +316,14 @@ if (fiveFits) {
     at = fiveFront.map
   laneRings.push([
     fiveId,
-    [five[0], ...five.slice(1, 7), at([8.79, 0]), at([8.79, from]), at([8.79 - deep, from]), at([8.79 - deep, 4.4])],
+    [
+      five[0],
+      ...five.slice(1, 7),
+      at([8.79, 0]),
+      at([8.79, from]),
+      at([8.79 - deep, from]),
+      at([8.79 - deep, 4.4]),
+    ],
   ])
 }
 

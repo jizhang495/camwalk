@@ -1,6 +1,6 @@
 import { plate, rect } from '../regional/magdaleneRiver'
 import { fiveFits, fiveFront, fiveId, recess } from '../regional/quaysideLanePlan'
-import { deck, lining, pane, sides, steel } from '../regional/quaysideLaneParts'
+import { deck, dim, lining, pane, pave, sides, steel } from '../regional/quaysideLaneParts'
 import { along } from '../regional/wallFrame'
 import type { Vec2 } from '../../geo'
 import type { BuildingDetail } from './types'
@@ -12,10 +12,10 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/5333092 (2 April 2017, the side to the lane)
 // The college on the board of 2011 has left, so the board is not shown. Heights follow the
 // 2022 lidar surface. The walls to the garden have not been photographed and are estimates.
-const brick = 'stock:#d9b089',
+const brick = 'stock:#dccac4',
   coping = 'portland:#cfcabd',
-  white = 'plaster:#f3f1ea',
-  roofing = 'matte:#85898b'
+  white = 'matte:#eceae4',
+  roofing = 'matte:#5e6365'
 const high = 6.05,
   low = 4.5,
   last = 3.4,
@@ -44,7 +44,10 @@ const model: BuildingDetail = {
       plate(
         k,
         rect(0, base, w, high),
-        [...slots.map((x) => rect(x - 0.22, 0.35, x + 0.22, high - 0.25)), rect(w - 2, 0, w - 0.05, head - 0.05)],
+        [
+          ...slots.map((x) => rect(x - 0.22, 0.35, x + 0.22, high - 0.25)),
+          rect(w - 2, 0, w - 0.05, head - 0.05),
+        ],
         brick
       )
       for (const x of slots) {
@@ -62,7 +65,7 @@ const model: BuildingDetail = {
       k.box(7.1, 4.6, 0.02, 0.24, 2, 0.05, brick)
       k.box(7.1, 4.95, 0.021, 1.1, 0.24, 0.05, brick)
       lining(k, w - 2, 0, w - 0.05, head - 0.05, 0, -0.16, brick)
-      k.box(w - 1.02, 1.35, -0.12, 1.95, 2.7, 0.03, 'shopWindow:#6f6a60')
+      k.box(w - 1.02, 1.35, -0.12, 1.95, 2.7, 0.03, dim)
       for (const x of [w - 1.97, w - 1.02, w - 0.08]) k.box(x, 1.35, -0.08, 0.06, 2.7, 0.08, steel)
     })
     // The entrance under the blank upper floor.
@@ -72,7 +75,7 @@ const model: BuildingDetail = {
         const [l, r] = [1.75, 3.35]
         plate(k, rect(from, base, w, head), [rect(l, 0.02, r, 2.35)], white)
         lining(k, l, 0.02, r, 2.35, 0, -0.14, white)
-        k.box((l + r) / 2, 1.18, -0.12, r - l, 2.34, 0.03, 'shopWindow:#5b5750')
+        k.box((l + r) / 2, 1.18, -0.12, r - l, 2.34, 0.03, dim)
         for (const x of [l + 0.04, l + 1.08, r - 0.04]) k.box(x, 1.18, -0.07, 0.07, 2.3, 0.08, 'metal:#a9aeb1')
         for (const y of [0.1, 2.3]) k.box((l + r) / 2, y, -0.072, r - l, 0.1, 0.08, 'metal:#a9aeb1')
         k.rod(l + 0.2, 0.85, 0.02, l + 0.2, 1.35, 0.02, 0.018, 'metal:#c6cacc', 6)
@@ -99,12 +102,18 @@ const model: BuildingDetail = {
     along(k, p[1], p[2], (w) => {
       pane(k, 0, base, pier, high, 0, brick)
       const lights = [4, 6, 8].map((x) => ({ x, sill: 0.95, w: 1.4, h: 1.7 }))
-      plate(k, rect(pier, base, w, low), lights.map((o) => rect(o.x - 0.7, o.sill, o.x + 0.7, o.sill + o.h)), brick)
+      plate(
+        k,
+        rect(pier, base, w, low),
+        lights.map((o) => rect(o.x - 0.7, o.sill, o.x + 0.7, o.sill + o.h)),
+        brick
+      )
       for (const { x, sill, h } of lights) {
         lining(k, x - 0.7, sill, x + 0.7, sill + h, 0, -0.1, brick)
         k.box(x, sill + h / 2, -0.09, 1.4, h, 0.02, 'glass:#46535f')
         for (const u of [-0.67, 0, 0.67]) k.box(x + u, sill + h / 2, -0.05, 0.06, h, 0.06, white)
-        for (const y of [sill + 0.03, sill + h * 0.7, sill + h - 0.03]) k.box(x, y, -0.052, 1.4, 0.06, 0.06, white)
+        for (const y of [sill + 0.03, sill + h * 0.7, sill + h - 0.03])
+          k.box(x, y, -0.052, 1.4, 0.06, 0.06, white)
         k.box(x, sill - 0.04, 0.03, 1.54, 0.08, 0.16, coping)
       }
     })
@@ -126,19 +135,41 @@ const model: BuildingDetail = {
     along(k, at(0, 13.8), at(9.88, 13.8), (w) => pane(k, 0, last - 0.2, w, low, 0, brick))
     along(k, at(9.88, 13.8), at(0, 13.8), (w) => k.box(w / 2, low + 0.04, -0.1, w, 0.1, 0.3, coping))
     deck(k, [at(0, 0), at(8.79, 0), at(8.79, 4.4), at(0, 4.4)], high - 0.12, roofing)
-    deck(k, [at(8.79, 4.4), at(10.47, 4.39), at(10.47, 4.39 + pier), at(8.79, 4.39 + pier)], high - 0.12, roofing)
+    deck(
+      k,
+      [at(8.79, 4.4), at(10.47, 4.39), at(10.47, 4.39 + pier), at(8.79, 4.39 + pier)],
+      high - 0.12,
+      roofing
+    )
     deck(k, [at(0, 4.4), at(8.79, 4.4), at(10.47, 4.6), at(10.47, 13.8), at(0, 13.8)], low - 0.12, roofing)
     deck(k, [at(0, 13.8), at(9.88, 13.8), at(9.88, 17.7), at(-0.03, 17.68)], last - 0.1, roofing)
     cap([at(0, 4.4), p[6], p[7], p[0], p[1], at(10.47, 4.39 + pier)], high)
     cap([at(10.47, 4.39 + pier), p[2], p[3]], low)
     cap([p[3], p[4], p[5], at(-0.02, 13.8)], last)
     cap([at(-0.02, 13.8), at(0, 4.4)], low)
+    // Brown blocks from the lane to this front and to the synagogue.
+    pave(
+      k,
+      [
+        [20, -609],
+        [28.5, -634.5],
+        [32.8, -634.8],
+        [37.9, -631.9],
+        [39.6, -622],
+        [42.6, -617.5],
+        [38.8, -608.8],
+        [33.9, -606.6],
+      ],
+      'herringbone:#b9ab9c'
+    )
     // Lantern over the lower roof.
     const [x, z] = at(6.4, 7)
     k.at(x, 0, z, Math.atan2(p[6][1] - p[7][1], p[7][0] - p[6][0]), () => {
       k.box(0, low + 0.9, 0, 3, 2, 2.6, 'glass:#8fa3ae')
-      for (const u of [-1.5, -0.5, 0.5, 1.5]) for (const s of sides) k.box(u, low + 0.9, s * 1.31, 0.07, 2, 0.06, 'metal:#9fa6aa')
-      for (const u of [-0.8, 0.8]) for (const s of sides) k.box(s * 1.51, low + 0.9, u, 0.06, 2, 0.07, 'metal:#9fa6aa')
+      for (const u of [-1.5, -0.5, 0.5, 1.5])
+        for (const s of sides) k.box(u, low + 0.9, s * 1.31, 0.07, 2, 0.06, 'metal:#9fa6aa')
+      for (const u of [-0.8, 0.8])
+        for (const s of sides) k.box(s * 1.51, low + 0.9, u, 0.06, 2, 0.07, 'metal:#9fa6aa')
       k.box(0, low + 1.95, 0, 3.3, 0.14, 2.9, 'metal:#8d969b')
     })
     return true

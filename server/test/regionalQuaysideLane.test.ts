@@ -37,7 +37,15 @@ test('New Jordan’s Yard stays open through the hotel from Jordan’s Yard to P
   }
   for (const walk of open.walks) for (let i = 0; i + 1 < walk.length; i++) clear(walk[i], walk[i + 1], 'A way')
   // The mapped paths of the yard run through the same openings.
-  for (const id of ['w1376789931', 'w1376789933', 'w1376789935', 'w1414963739', 'w1414963740', 'w1414963741', 'w1414963742']) {
+  for (const id of [
+    'w1376789931',
+    'w1376789933',
+    'w1376789935',
+    'w1414963739',
+    'w1414963740',
+    'w1414963741',
+    'w1414963742',
+  ]) {
     const { points } = region.roads.find((r) => r.id === id)!
     for (let i = 0; i + 1 < points.length; i++) clear(points[i], points[i + 1], id)
   }

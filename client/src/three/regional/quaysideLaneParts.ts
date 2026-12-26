@@ -1,6 +1,6 @@
 import * as T from 'three'
 import type { Vec2 } from '../../geo'
-import { paintedSheet, type Kit } from '../kit'
+import { paintedSheet, terrain, type Kit } from '../kit'
 import { pitch, plate, rect, type Point } from './magdaleneRiver'
 import { along } from './wallFrame'
 
@@ -12,8 +12,10 @@ export const steel = 'enamel:#3f474d',
   louvre = 'enamel:#4b5359',
   glass = 'glass:#4a5b68',
   veil = 'glass:#98a3a6',
-  zinc = 'metal:#9aa3a9',
-  zincDark = 'metal:#6d767d'
+  zinc = 'metal:#858d92',
+  zincDark = 'metal:#62696f',
+  /** Glazing of shops and lounges. The rooms behind it are dark by day. */
+  dim = 'shopWindow:#52595c'
 export const sides = [-1, 1]
 
 /** A window or panel by its middle, sill and size. */
@@ -30,7 +32,16 @@ export type Light = {
 const hole = ({ x, sill, w, h }: Light) => rect(x - w / 2, sill, x + w / 2, sill + h)
 
 /** One rectangle of a wall with its own depth. Upright bricks turn the scan by a right angle. */
-export function pane(k: Kit, l: number, b: number, r: number, t: number, z: number, tint: string, upright = false) {
+export function pane(
+  k: Kit,
+  l: number,
+  b: number,
+  r: number,
+  t: number,
+  z: number,
+  tint: string,
+  upright = false
+) {
   if (r - l < 0.005 || t - b < 0.005) return
   const p: Point[] = [
     [l, b, z],
@@ -43,7 +54,16 @@ export function pane(k: Kit, l: number, b: number, r: number, t: number, z: numb
   k.tri(p[0], p[2], p[3], tint, [uv[0], uv[2], uv[3]])
 }
 /** The four sides of an opening from one depth back to another. */
-export function lining(k: Kit, l: number, b: number, r: number, t: number, z: number, back: number, tint: string) {
+export function lining(
+  k: Kit,
+  l: number,
+  b: number,
+  r: number,
+  t: number,
+  z: number,
+  back: number,
+  tint: string
+) {
   const ring: Vec2[] = [
     [l, b],
     [r, b],
@@ -70,7 +90,8 @@ export function steelWindow(
     k.box(x + s * (w / 2 - bar / 2), y, z, bar, h, 0.07, frame)
     k.box(x, y + s * (h / 2 - bar / 2), z, w - 2 * bar, bar, 0.068, frame)
   }
-  for (let i = 1; i < leaves; i++) k.box(x + (i / leaves - 0.5) * w, y, z + 0.002, bar * 1.3, h - 2 * bar, 0.07, frame)
+  for (let i = 1; i < leaves; i++)
+    k.box(x + (i / leaves - 0.5) * w, y, z + 0.002, bar * 1.3, h - 2 * bar, 0.07, frame)
   if (rail) k.box(x, sill + rail, z - 0.002, w - 2 * bar, bar * 0.9, 0.06, frame)
 }
 
@@ -80,13 +101,23 @@ export function windowWall(
   ring: Vec2[],
   lights: Light[],
   tint: string,
-  opts: { cuts?: Vec2[][]; frame?: string; reveal?: number; sill?: string; rail?: number; soldier?: string } = {}
+  opts: {
+    cuts?: Vec2[][]
+    frame?: string
+    reveal?: number
+    sill?: string
+    rail?: number
+    soldier?: string
+  } = {}
 ) {
   const { cuts = [], frame = steel, reveal = 0.1, sill = steel, rail = 0, soldier = tint } = opts
   plate(
     k,
     ring,
-    [...lights.map((o) => (o.panel ? rect(o.panel.l, o.panel.foot, o.panel.r, o.sill + o.h) : hole(o))), ...cuts],
+    [
+      ...lights.map((o) => (o.panel ? rect(o.panel.l, o.panel.foot, o.panel.r, o.sill + o.h) : hole(o))),
+      ...cuts,
+    ],
     tint
   )
   lights.forEach((o, i) => {
@@ -108,7 +139,16 @@ export function windowWall(
 }
 
 /** Standing seams on an upright zinc face, leaving out the windows. */
-export function zincFace(k: Kit, l: number, b: number, r: number, t: number, z: number, lights: Light[] = [], tint = zinc) {
+export function zincFace(
+  k: Kit,
+  l: number,
+  b: number,
+  r: number,
+  t: number,
+  z: number,
+  lights: Light[] = [],
+  tint = zinc
+) {
   plate(k, rect(l, b, r, t), lights.map(hole), tint, z)
   const n = Math.max(1, Math.round((r - l) / 0.5))
   for (let i = 0; i <= n; i++) {
@@ -171,10 +211,30 @@ export function soffit(k: Kit, ring: Vec2[], y: number, tint: string) {
     else k.tri(a, b, c, tint)
   }
 }
+/**
+ * Paving over the hull of some points on the map, just above the lawns that the map assumes
+ * between buildings and streets. Mapped carriageways and footways lie over it.
+ */
+export function pave(k: Kit, points: Vec2[], tint: string, y = -0.034) {
+  if (k.scope === 'building') return
+  const cross = (o: Vec2, a: Vec2, b: Vec2) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+  const half = (list: Vec2[]) => {
+    const line: Vec2[] = []
+    for (const p of list) {
+      while (line.length > 1 && cross(line[line.length - 2], line[line.length - 1], p) >= 0) line.pop()
+      line.push(p)
+    }
+    return line.slice(0, -1)
+  }
+  const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1])
+  terrain(k, () => k.convexGround([...half(sorted), ...half([...sorted].reverse())], y, tint))
+}
 /** Coping along a line of the map. */
 export function coping(k: Kit, line: Vec2[], y: number, tint: string, deep = 0.36, high = 0.1, out = 0.03) {
   for (let i = 0; i + 1 < line.length; i++)
-    along(k, line[i], line[i + 1], (w) => k.box(w / 2, y + high / 2, out - deep / 2 + 0.02, w + 0.04, high, deep, tint))
+    along(k, line[i], line[i + 1], (w) =>
+      k.box(w / 2, y + high / 2, out - deep / 2 + 0.02, w + 0.04, high, deep, tint)
+    )
 }
 
 export type Front = {
@@ -198,10 +258,11 @@ export function glazedFront(k: Kit, f: Front, lined: string) {
     w = r - l,
     head = top - band
   lining(k, l, foot, r, top, 0, z - 0.06, lined)
-  k.box(x, (foot + head) / 2, z - 0.05, w, head - foot, 0.02, 'shopWindow:#7a7468')
+  k.box(x, (foot + head) / 2, z - 0.05, w, head - foot, 0.02, dim)
   if (band) {
     k.box(x, top - band / 2, z + 0.03, w, band, 0.12, louvre)
-    for (let i = 1; i < w / 0.16; i++) k.box(l + i * 0.16, top - band / 2, z + 0.1, 0.045, band - 0.2, 0.03, steel)
+    for (let i = 1; i < w / 0.16; i++)
+      k.box(l + i * 0.16, top - band / 2, z + 0.1, 0.045, band - 0.2, 0.03, steel)
     k.box(x, top - 0.05, z + 0.1, w, 0.1, 0.06, steel)
     k.box(x, head + 0.05, z + 0.1, w, 0.1, 0.06, steel)
   }
@@ -213,7 +274,8 @@ export function glazedFront(k: Kit, f: Front, lined: string) {
     high = Math.min(2.35, head - foot - 0.05)
   k.box(c, foot + high, z + 0.02, each, 0.09, 0.12, steel)
   k.box(c, foot + high / 2, z + 0.03, 0.08, high, 0.08, steel)
-  for (const s of sides) k.rod(c + s * 0.12, foot + 0.8, z + 0.12, c + s * 0.12, foot + 1.5, z + 0.12, 0.016, 'metal:#c2c4c2', 6)
+  for (const s of sides)
+    k.rod(c + s * 0.12, foot + 0.8, z + 0.12, c + s * 0.12, foot + 1.5, z + 0.12, 0.016, 'metal:#c2c4c2', 6)
 }
 
 const prints = new WeakMap<Kit, Map<string, T.MeshStandardMaterial>>()
@@ -221,7 +283,16 @@ const prints = new WeakMap<Kit, Map<string, T.MeshStandardMaterial>>()
  * Upright word in cut metal letters, read from below when `up` is set. X and Y are its
  * middle, `long` the length of the word and `high` that of its ascenders.
  */
-export function uprightWord(k: Kit, x: number, y: number, z: number, long: number, high: number, word: string, up = true) {
+export function uprightWord(
+  k: Kit,
+  x: number,
+  y: number,
+  z: number,
+  long: number,
+  high: number,
+  word: string,
+  up = true
+) {
   const own = prints.get(k) ?? new Map<string, T.MeshStandardMaterial>()
   prints.set(k, own)
   const layer = (tint: string, dx: number, dz: number) => {

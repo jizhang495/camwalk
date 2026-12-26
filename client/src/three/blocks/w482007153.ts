@@ -3,7 +3,7 @@ import { terrain, type Kit } from '../kit'
 import { foliage, leafyShrub } from '../plants'
 import { pitch, plate, rect, type Point } from '../regional/magdaleneRiver'
 import { drum, wyngFits, wyngFrame, wyngId, wyngPlan } from '../regional/quaysideLanePlan'
-import { lining, pane, sides, zincDark } from '../regional/quaysideLaneParts'
+import { dim, lining, pane, sides, zincDark } from '../regional/quaysideLaneParts'
 import { along } from '../regional/wallFrame'
 import type { BuildingDetail } from './types'
 
@@ -15,8 +15,8 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/6615540 (September 2020)
 // Eaves, ridge and the line of the west front follow the 2022 lidar surface. The east and
 // north sides have not been photographed. Their windows are estimates.
-const brick = 'stock:#f6e2bd',
-  strap = 'stock:#b98f70',
+const brick = 'stock:#f6f4fb',
+  strap = 'stock:#b58c80',
   stone = 'portland:#efe4cb',
   slate = 'slate:#a2a8ae',
   lead = 'metal:#6f7a86',
@@ -39,13 +39,20 @@ function casement(k: Kit, { x, sill, w, h, lights = 1 }: Light, z = -0.1) {
     k.box(x + s * (w / 2 - 0.04), sill + h / 2, z + 0.03, 0.08, h, 0.07, white)
     k.box(x, sill + h / 2 + s * (h / 2 - 0.04), z + 0.03, w - 0.16, 0.08, 0.068, white)
   }
-  for (let i = 1; i < lights; i++) k.box(x + (i / lights - 0.5) * w, sill + h / 2, z + 0.032, 0.09, h - 0.1, 0.07, white)
+  for (let i = 1; i < lights; i++)
+    k.box(x + (i / lights - 0.5) * w, sill + h / 2, z + 0.032, 0.09, h - 0.1, 0.07, white)
   k.box(x, sill + h * 0.28, z + 0.034, w - 0.1, 0.07, 0.066, white)
   k.box(x, sill - 0.05, 0.03, w + 0.14, 0.1, 0.14, stone)
   k.box(x, sill + h + 0.07, 0.006, w + 0.2, 0.14, 0.03, stone)
 }
 function brickWall(k: Kit, l: number, b: number, r: number, t: number, lights: Light[], z = 0) {
-  plate(k, rect(l, b, r, t), lights.map((o) => rect(o.x - o.w / 2, o.sill, o.x + o.w / 2, o.sill + o.h)), brick, z)
+  plate(
+    k,
+    rect(l, b, r, t),
+    lights.map((o) => rect(o.x - o.w / 2, o.sill, o.x + o.w / 2, o.sill + o.h)),
+    brick,
+    z
+  )
   k.at(0, 0, z, 0, () => {
     for (const o of lights) {
       lining(k, o.x - o.w / 2, o.sill, o.x + o.w / 2, o.sill + o.h, 0, -0.12, brick)
@@ -53,7 +60,8 @@ function brickWall(k: Kit, l: number, b: number, r: number, t: number, lights: L
     }
   })
 }
-const pair = (x: number, sill: number, h = 1.75): Light[] => [-0.62, 0.62].map((d) => ({ x: x + d, sill, w: 0.72, h }))
+const pair = (x: number, sill: number, h = 1.75): Light[] =>
+  [-0.62, 0.62].map((d) => ({ x: x + d, sill, w: 0.72, h }))
 const rows = [0.95, 3.7, 6.35]
 
 /** Zinc dormer over the parapet. */
@@ -64,7 +72,8 @@ function dormer(k: Kit, x: number, w = 1.75) {
   k.box(x, 9.85, -0.39, w - 0.24, 1.3, 0.04, '#5d666d')
   for (const s of sides) {
     k.box(x + s * (w / 4 - 0.05), 9.85, -0.37, w / 2 - 0.26, 1.12, 0.03, 'glass:#46535f')
-    for (const t of sides) k.box(x + s * (w / 4 - 0.05) + t * (w / 4 - 0.12), 9.85, -0.355, 0.05, 1.16, 0.05, '#7b848b')
+    for (const t of sides)
+      k.box(x + s * (w / 4 - 0.05) + t * (w / 4 - 0.12), 9.85, -0.355, 0.05, 1.16, 0.05, '#7b848b')
   }
 }
 
@@ -89,7 +98,18 @@ function sweep(k: Kit, dir: 1 | -1) {
   ;[[0, crown] as Vec2, ...line].slice(0, -1).forEach((a, i, all) => {
     const b = i + 1 < all.length ? all[i + 1] : line[8],
       [u, v] = [dir * (b[0] - a[0]), b[1] - a[1]]
-    k.box((dir * (a[0] + b[0])) / 2, (a[1] + b[1]) / 2 + 0.03, -0.15, Math.hypot(u, v) + 0.04, 0.08, 0.42, stone, 0, 0, Math.atan2(v, u))
+    k.box(
+      (dir * (a[0] + b[0])) / 2,
+      (a[1] + b[1]) / 2 + 0.03,
+      -0.15,
+      Math.hypot(u, v) + 0.04,
+      0.08,
+      0.42,
+      stone,
+      0,
+      0,
+      Math.atan2(v, u)
+    )
   })
 }
 
@@ -117,14 +137,18 @@ const model: BuildingDetail = {
           top = out ? 9.3 : eaves,
           wide = r - l > 5 ? 1.45 : 0
         k.at(0, 0, -west + out, 0, () => {
-          const lights = rows.flatMap((sill) => (wide ? [...pair(x - wide, sill), ...pair(x + wide, sill)] : pair(x, sill)))
+          const lights = rows.flatMap((sill) =>
+            wide ? [...pair(x - wide, sill), ...pair(x + wide, sill)] : pair(x, sill)
+          )
           brickWall(k, l, base, r, top, lights)
           k.box(x, 8.3, 0.012, r - l, 0.16, 0.04, stone)
           k.box(x, top + 0.05, -0.12, r - l + 0.06, 0.12, 0.42, out ? stone : lead)
           if (out) {
             for (const s of sides) {
               const e = x + (s * (r - l)) / 2
-              along(k, s < 0 ? [e, -out - 0.9] : [e, 0], s < 0 ? [e, 0] : [e, -out - 0.9], (w) => pane(k, 0, base, w, top, 0, brick))
+              along(k, s < 0 ? [e, -out - 0.9] : [e, 0], s < 0 ? [e, 0] : [e, -out - 0.9], (w) =>
+                pane(k, 0, base, w, top, 0, brick)
+              )
             }
             pane(k, l, eaves, r, top, -0.42, brick)
             k.box(x, eaves + 0.02, -0.7, r - l, 0.08, 0.8, lead)
@@ -152,12 +176,41 @@ const model: BuildingDetail = {
         [north + inset, east - inset],
       ]
       const [r0, r1] = [north + inset + 4.6, south - inset - 4.6]
-      pitch(k, [P(a[0], eaves, a[1]), P(end + 0.4, eaves, b[1]), P(n[1][0], kink, n[1][1]), P(n[0][0], kink, n[0][1])], slate)
-      pitch(k, [P(b[0], eaves, west + radius - 0.4), P(c[0], eaves, c[1]), P(n[2][0], kink, n[2][1]), P(n[1][0], kink, n[1][1])], slate)
-      pitch(k, [P(c[0], eaves, c[1]), P(d[0], eaves, d[1]), P(n[3][0], kink, n[3][1]), P(n[2][0], kink, n[2][1])], slate)
-      pitch(k, [P(d[0], eaves, d[1]), P(a[0], eaves, a[1]), P(n[0][0], kink, n[0][1]), P(n[3][0], kink, n[3][1])], slate)
-      pitch(k, [P(n[0][0], kink, n[0][1]), P(n[1][0], kink, n[1][1]), P(r1, ridge, middle), P(r0, ridge, middle)], slate)
-      pitch(k, [P(n[2][0], kink, n[2][1]), P(n[3][0], kink, n[3][1]), P(r0, ridge, middle), P(r1, ridge, middle)], slate)
+      pitch(
+        k,
+        [P(a[0], eaves, a[1]), P(end + 0.4, eaves, b[1]), P(n[1][0], kink, n[1][1]), P(n[0][0], kink, n[0][1])],
+        slate
+      )
+      pitch(
+        k,
+        [
+          P(b[0], eaves, west + radius - 0.4),
+          P(c[0], eaves, c[1]),
+          P(n[2][0], kink, n[2][1]),
+          P(n[1][0], kink, n[1][1]),
+        ],
+        slate
+      )
+      pitch(
+        k,
+        [P(c[0], eaves, c[1]), P(d[0], eaves, d[1]), P(n[3][0], kink, n[3][1]), P(n[2][0], kink, n[2][1])],
+        slate
+      )
+      pitch(
+        k,
+        [P(d[0], eaves, d[1]), P(a[0], eaves, a[1]), P(n[0][0], kink, n[0][1]), P(n[3][0], kink, n[3][1])],
+        slate
+      )
+      pitch(
+        k,
+        [P(n[0][0], kink, n[0][1]), P(n[1][0], kink, n[1][1]), P(r1, ridge, middle), P(r0, ridge, middle)],
+        slate
+      )
+      pitch(
+        k,
+        [P(n[2][0], kink, n[2][1]), P(n[3][0], kink, n[3][1]), P(r0, ridge, middle), P(r1, ridge, middle)],
+        slate
+      )
       pitch(k, [P(n[1][0], kink, n[1][1]), P(n[2][0], kink, n[2][1]), P(r1, ridge, middle)], slate)
       pitch(k, [P(n[3][0], kink, n[3][1]), P(n[0][0], kink, n[0][1]), P(r0, ridge, middle)], slate)
       k.box((r0 + r1) / 2, ridge + 0.03, -middle, r1 - r0, 0.12, 0.3, lead)
@@ -171,8 +224,16 @@ const model: BuildingDetail = {
           s = (i * Math.PI * radius) / 2 / steps
         along(k, [u, -v], [e, -f], (w) => {
           const course = (l: number, b: number, r: number, t: number, z = 0, tint = brick) => {
-            k.tri([l, b, z], [r, b, z], [r, t, z], tint, [[s + l, b], [s + r, b], [s + r, t]])
-            k.tri([l, b, z], [r, t, z], [l, t, z], tint, [[s + l, b], [s + r, t], [s + l, t]])
+            k.tri([l, b, z], [r, b, z], [r, t, z], tint, [
+              [s + l, b],
+              [s + r, b],
+              [s + r, t],
+            ])
+            k.tri([l, b, z], [r, t, z], [l, t, z], tint, [
+              [s + l, b],
+              [s + r, t],
+              [s + l, t],
+            ])
           }
           // Windows take one to three of the facets.
           const near = [[2], [7, 8, 9]].find((g) => g.includes(i)),
@@ -191,7 +252,8 @@ const model: BuildingDetail = {
             course(0, y, w, b)
             if (t > b) {
               k.box(w / 2, (b + t) / 2, -0.1, w + 0.04, t - b, 0.02, 'glass:#46535f')
-              for (const h of [b + 0.04, b + (t - b) * 0.3, t - 0.04]) k.box(w / 2, h, -0.065, w + 0.03, 0.08, 0.06, white)
+              for (const h of [b + 0.04, b + (t - b) * 0.3, t - 0.04])
+                k.box(w / 2, h, -0.065, w + 0.03, 0.08, 0.06, white)
               k.box(w / 2, b - 0.05, 0.02, w + 0.04, 0.1, 0.16, stone)
               k.box(w / 2, t + 0.07, 0.006, w + 0.04, 0.14, 0.03, stone)
               // Frames at the edges of each window and between its lights.
@@ -214,7 +276,7 @@ const model: BuildingDetail = {
           k.cyl(w / 2, 2.72, 0.06, 0.17, 0.17, w + 0.05, stone, 10, 0, 0, Math.PI / 2)
           k.box(w / 2, 2.72, -0.3, w, 0.3, 0.7, stone)
           k.at(0, 0, -0.5, 0, () => {
-            k.box(w / 2, 1.25, 0, w * 0.86, 2.7, 0.03, 'shopWindow:#6f6a60')
+            k.box(w / 2, 1.25, 0, w * 0.86, 2.7, 0.03, dim)
             k.box(0.03, 1.25, 0.03, 0.07, 2.7, 0.09, dark)
             k.box(w / 2, 0.02, 0.03, w, 0.3, 0.09, dark)
           })
@@ -230,20 +292,36 @@ const model: BuildingDetail = {
       }
       k.cyl(cx, crown + 0.02, -cd, radius - 0.02, radius - 0.02, 0.08, lead, 32)
       // Lead dome with rolls and a round cap.
-      const D = 1.85
+      const D = 1.75,
+        foot = crown + 0.5,
+        rise = 0.98
+      k.cyl(cx, crown + 0.27, -cd, D + 0.12, D + 0.12, 0.5, lead, 24)
       for (let j = 0; j < 5; j++) {
         const [t0, t1] = [(j / 5) * 1.25, ((j + 1) / 5) * 1.25]
-        k.cyl(cx, crown + 0.05 + D * 0.72 * (Math.sin(t0) + Math.sin(t1)) * 0.5, -cd, D * Math.cos(t1), D * Math.cos(t0), D * 0.72 * (Math.sin(t1) - Math.sin(t0)) + 0.01, lead, 20)
+        k.cyl(
+          cx,
+          foot + D * rise * (Math.sin(t0) + Math.sin(t1)) * 0.5,
+          -cd,
+          D * Math.cos(t1),
+          D * Math.cos(t0),
+          D * rise * (Math.sin(t1) - Math.sin(t0)) + 0.01,
+          lead,
+          20
+        )
       }
       for (let i = 0; i < 10; i++) {
         const q = (i * Math.PI) / 5
         for (let j = 0; j < 4; j++) {
-          const f = (t: number): Point => [cx + (D + 0.02) * Math.cos(t) * Math.cos(q), crown + 0.06 + D * 0.72 * Math.sin(t), -cd + (D + 0.02) * Math.cos(t) * Math.sin(q)]
+          const f = (t: number): Point => [
+            cx + (D + 0.02) * Math.cos(t) * Math.cos(q),
+            foot + 0.01 + D * rise * Math.sin(t),
+            -cd + (D + 0.02) * Math.cos(t) * Math.sin(q),
+          ]
           const [g, h] = [f((j / 4) * 1.25), f(((j + 1) / 4) * 1.25)]
           k.rod(...g, ...h, 0.025, '#8a94a0', 5)
         }
       }
-      const cap = crown + 0.05 + D * 0.72 * 0.95
+      const cap = foot + D * rise * 0.95
       k.cyl(cx, cap + 0.14, -cd, 0.34, 0.42, 0.34, lead, 14)
       k.cyl(cx, cap + 0.36, -cd, 0.6, 0.6, 0.14, '#5b6570', 18)
       k.cyl(cx, cap + 0.47, -cd, 0.42, 0.56, 0.1, lead, 18)
@@ -272,7 +350,20 @@ const model: BuildingDetail = {
           k.at(x, y, z, 0, () => {
             k.cyl(0, 0, 0, r, r * 0.9, h, bronze, 12, rx, 0, rz)
             k.cyl(0, 0, 0, r * 0.8, r * 0.72, h + 0.02, '#3a251a', 12, rx, 0, rz)
-            for (const t of [-0.4, 0, 0.4]) k.cyl(-Math.sin(rz) * t * h, Math.cos(rz) * Math.cos(rx) * t * h, Math.sin(rx) * t * h, r + 0.025, r + 0.025, 0.05, '#a87449', 12, rx, 0, rz)
+            for (const t of [-0.4, 0, 0.4])
+              k.cyl(
+                -Math.sin(rz) * t * h,
+                Math.cos(rz) * Math.cos(rx) * t * h,
+                Math.sin(rx) * t * h,
+                r + 0.025,
+                r + 0.025,
+                0.05,
+                '#a87449',
+                12,
+                rx,
+                0,
+                rz
+              )
           })
         }
         k.rod(0, 3.4, -0.34, 0, 7.7, -0.34, 0.05, bronze, 6)
@@ -281,13 +372,27 @@ const model: BuildingDetail = {
       // East side with its two lower outshots, and the north end.
       along(k, [south, -east], [north, -east], (w) => {
         const xs = [3.6, 8.9, 17.5, 23, 28.5, 34, 39.5]
-        brickWall(k, 0, base, w, eaves, xs.flatMap((x) => rows.flatMap((sill) => (x < 8 && sill < 3 ? [] : pair(x, sill)))))
+        brickWall(
+          k,
+          0,
+          base,
+          w,
+          eaves,
+          xs.flatMap((x) => rows.flatMap((sill) => (x < 8 && sill < 3 ? [] : pair(x, sill))))
+        )
         k.box(w / 2, 8.3, 0.012, w, 0.16, 0.04, stone)
         k.box(w / 2, eaves + 0.05, -0.1, w, 0.12, 0.36, lead)
         for (const x of [5, 14, 20, 26, 32, 38]) dormer(k, x)
       })
       along(k, [north, -east], [north, -west], (w) => {
-        brickWall(k, 0, base, w, eaves, [3.2, 9.8].flatMap((x) => rows.flatMap((sill) => pair(x, sill))))
+        brickWall(
+          k,
+          0,
+          base,
+          w,
+          eaves,
+          [3.2, 9.8].flatMap((x) => rows.flatMap((sill) => pair(x, sill)))
+        )
         k.box(w / 2, 8.3, 0.012, w, 0.16, 0.04, stone)
         k.box(w / 2, eaves + 0.05, -0.1, w, 0.12, 0.36, lead)
       })
@@ -310,7 +415,12 @@ const model: BuildingDetail = {
     if (k.scope === 'building') return true
     // Planted bed behind a low wall along the lane, and paving round the open corner.
     terrain(k, () => {
-      const line: Vec2[] = [[wyngPlan.bed, west - 0.1], [wyngPlan.bed, 0.16], [0, 0.16], [north, 0.1]].map((q) => at(q as Vec2))
+      const line: Vec2[] = [
+        [wyngPlan.bed, west - 0.1],
+        [wyngPlan.bed, 0.16],
+        [0, 0.16],
+        [north, 0.1],
+      ].map((q) => at(q as Vec2))
       for (let i = 0; i + 1 < line.length; i++)
         along(k, line[i + 1], line[i], (w) => {
           for (let j = 0; j < Math.ceil(w / 4); j++) {
@@ -322,13 +432,29 @@ const model: BuildingDetail = {
         })
       const strip = (l: number, r: number, near: number, far: number, y: number, tint: string) =>
         k.convexGround([at([l, near]), at([r, near]), at([r, far]), at([l, far])], y, tint)
-      for (let s = north; s < wyngPlan.bed - 0.1; s += 6) strip(s, Math.min(s + 6, wyngPlan.bed), 0.2, west, 0.34, '#5b4b3a')
-      k.convexGround([at([wyngPlan.bed, -0.02]), at([26.6, 0.1]), at([28.4, 1.3]), at([29, 3.7]), at([28.9, 6]), at([wyngPlan.bed, west + 1])], 0.025, 'flags:#cfc6b3')
+      for (let s = north; s < wyngPlan.bed - 0.1; s += 6)
+        strip(s, Math.min(s + 6, wyngPlan.bed), 0.2, west, 0.34, '#5b4b3a')
+      k.convexGround(
+        [
+          at([wyngPlan.bed, -0.02]),
+          at([26.6, 0.1]),
+          at([28.4, 1.3]),
+          at([29, 3.7]),
+          at([28.9, 6]),
+          at([wyngPlan.bed, west + 1]),
+        ],
+        0.025,
+        'flags:#cfc6b3'
+      )
     })
     const greens = [foliage('#4f6b3a'), foliage('#5f7d45'), foliage('#73874a')]
     for (let i = 0; i < 17; i++) {
       const [x, z] = at([north + 1.1 + i * 2.06, 0.95 + (i % 3) * 0.12])
-      leafyShrub(k, [x, 0.26, z], 1.15 + (i % 4) * 0.12, 0.75 + ((i * 7) % 5) * 0.2, greens[i % 3], { seed: i, sides: 5, cards: 28 })
+      leafyShrub(k, [x, 0.26, z], 1.15 + (i % 4) * 0.12, 0.75 + ((i * 7) % 5) * 0.2, greens[i % 3], {
+        seed: i,
+        sides: 5,
+        cards: 28,
+      })
     }
     return true
   },

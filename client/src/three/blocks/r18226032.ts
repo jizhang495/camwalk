@@ -16,11 +16,13 @@ import {
 import {
   coping,
   deck,
+  dim,
   glazedFront,
   lining,
   louvre,
   mapPoint,
   pane,
+  pave,
   sides,
   soffit,
   steel,
@@ -47,15 +49,15 @@ import type { BuildingDetail } from './types'
 // old car park, so every height comes from the number of storeys: 3.65 m to the first
 // floor and 2.75 m from there on. The backs towards Portugal Place, Blackmoor Head Yard
 // and Jordan's Yard have not been photographed. Their windows and heights are estimates.
-const brown = 'stock:#d3ab8c',
-  soldier = 'stock:#c29a7d',
-  buff = 'stock:#fbe3bd',
-  buffSoldier = 'stock:#eed3ab',
-  stone = 'portland:#f3e3c6',
-  render = 'plaster:#eceae3',
-  greyRender = 'plaster:#c3c9ce',
+const brown = 'stock:#c6b6b0',
+  soldier = 'stock:#b3a29c',
+  buff = 'stock:#f6ecea',
+  buffSoldier = 'stock:#e4d8d3',
+  stone = 'portland:#efe3cf',
+  render = 'matte:#e6e4dd',
+  greyRender = 'matte:#b9bfc4',
   cream = 'matte:#e6d6a2',
-  roofing = 'matte:#8b9196'
+  roofing = 'matte:#5f6569'
 const first = 3.65,
   sills = [4.75, 7.5, 10.25],
   /** Parapets of the front to Park Street, of the higher ranges and of the brick bays. */
@@ -124,7 +126,15 @@ function brickBay(k: Kit, l: number, r: number, base: number) {
   // Every second header of the middle strip stands out of the wall.
   for (let i = 0; i < 9; i++)
     for (let j = 0; j < 27; j++)
-      k.box(l + 2.62 + (i * (r - l - 5.24)) / 8, 3.95 + j * 0.2, 0.03, 0.11, 0.066, 0.06, j % 7 === i % 5 ? buffSoldier : buff)
+      k.box(
+        l + 2.62 + (i * (r - l - 5.24)) / 8,
+        3.95 + j * 0.2,
+        0.03,
+        0.11,
+        0.066,
+        0.06,
+        j % 7 === i % 5 ? buffSoldier : buff
+      )
   // Stone frame of the third floor, with slats above its two windows.
   lining(k, l + 1.6, 10.28, r - 1.6, bays - 0.2, 0, -0.06, buff)
   k.at(0, 0, -0.06, 0, () => {
@@ -155,7 +165,8 @@ function stoneBay(k: Kit, l: number, r: number, kind: 'gate' | 'shop', base: num
     xs = [l + w * 0.37, l + w * 0.65]
   k.at(0, 0, z, 0, () => {
     windowWall(k, rect(l, first, r, 9.6), grid(xs, [4.75, 7.5], 0.56, 1.5), stone, { reveal: 0.14 })
-    for (const t of [0.03, 0.22, 0.51, 0.8, 0.97]) k.box(l + w * t, (first + 9.6) / 2, 0.06, 0.1, 9.6 - first, 0.13, stone)
+    for (const t of [0.03, 0.22, 0.51, 0.8, 0.97])
+      k.box(l + w * t, (first + 9.6) / 2, 0.06, 0.1, 9.6 - first, 0.13, stone)
     k.box(x, 9.64, -0.24, w, 0.13, 0.82, stone)
     k.box(x, first + 0.04, 0.05, w, 0.12, 0.14, stone)
     if (kind === 'shop') glazedFront(k, { l, r, foot: 0, top: first, panes: 1 }, steel)
@@ -208,10 +219,12 @@ function carPark(k: Kit, w: number, base: number) {
   const xs = [1.4, 4.35, 7.2, 10.05],
     [l, r] = [3, 10.1]
   const lights = sills.flatMap((sill) =>
-    xs.map((x, i): Light => ({
-      ...light(x, sill, i > 2 ? 1.25 : 1.42),
-      panel: { l: x - 0.71 - (i % 2 ? 0.35 : 0), r: x + 0.71 + (i % 2 ? 0 : 0.35), foot: sill - 0.8 },
-    }))
+    xs.map(
+      (x, i): Light => ({
+        ...light(x, sill, i > 2 ? 1.25 : 1.42),
+        panel: { l: x - 0.71 - (i % 2 ? 0.35 : 0), r: x + 0.71 + (i % 2 ? 0 : 0.35), foot: sill - 0.8 },
+      })
+    )
   )
   windowWall(k, rect(0, base, w, high), lights, brown, { cuts: [rect(l, base + 0.01, r, 2.65)], soldier })
   // The mouth goes back into the dark behind its barriers.
@@ -219,22 +232,57 @@ function carPark(k: Kit, w: number, base: number) {
   k.box((l + r) / 2, 1.2, -1.5, r - l, 3.4, 0.05, '#1d1f21')
   k.box((l + r) / 2, 2.5, -0.12, r - l - 0.1, 0.12, 0.05, '#c23a30')
   for (const x of [l + 0.35, (l + r) / 2, r - 0.35]) k.box(x, 0.55, -0.4, 0.3, 1.15, 0.4, 'enamel:#d9b23a')
+  for (const s of [0, 1]) k.box(l + 1.95 + s * 3.4, 0.98, -0.3, 2.9, 0.1, 0.06, '#e9e7e2')
   for (const s of [0, 1])
-    k.box(l + 1.95 + s * 3.4, 0.98, -0.3, 2.9, 0.1, 0.06, '#e9e7e2')
-  for (const s of [0, 1]) for (let i = 0; i < 4; i++) k.box(l + 0.95 + s * 3.4 + i * 0.7, 0.98, -0.27, 0.3, 0.102, 0.03, '#c23a30')
+    for (let i = 0; i < 4; i++) k.box(l + 0.95 + s * 3.4 + i * 0.7, 0.98, -0.27, 0.3, 0.102, 0.03, '#c23a30')
   // A brick pier stands out beside it, and the board above.
   k.box(1.5, 1.7, 0.08, 2.95, 4.4, 0.16, brown)
   k.box(1.5, 3.95, 0.09, 3.02, 0.12, 0.24, soldier)
   k.box(6.7, 3.14, 0.05, 5.2, 0.84, 0.08, '#1578ae')
   const words = { border: false, font: 'Arial,Helvetica,sans-serif', pixelsPerMetre: 200 }
-  k.sign(6.7, 3.3, 0.096, 3.6, 0.24, 'Welcome to', 'transparent', '#ffffff', 0, { ...words, height: 0.8, weight: 400 })
-  k.sign(6.7, 3.02, 0.096, 3.7, 0.36, 'Park Street Car Park', 'transparent', '#ffffff', 0, { ...words, height: 0.86 })
+  k.sign(6.7, 3.37, 0.096, 3.6, 0.3, 'Welcome to', 'transparent', '#ffffff', 0, {
+    ...words,
+    height: 0.86,
+    weight: 600,
+  })
+  k.sign(6.7, 3, 0.096, 3.7, 0.42, 'Park Street Car Park', 'transparent', '#ffffff', 0, {
+    ...words,
+    height: 0.86,
+  })
   for (const s of sides) {
     k.box(6.7 + s * 2.22, 3.14, 0.093, 0.58, 0.58, 0.012, '#ffffff')
     k.box(6.7 + s * 2.22, 3.14, 0.097, 0.52, 0.52, 0.012, '#1578ae')
-    k.sign(6.7 + s * 2.22, 3.14, 0.106, 0.46, 0.46, 'P', 'transparent', '#ffffff', 0, { ...words, height: 0.86 })
+    k.sign(6.7 + s * 2.22, 3.14, 0.106, 0.46, 0.46, 'P', 'transparent', '#ffffff', 0, {
+      ...words,
+      height: 0.86,
+    })
   }
   k.box(w - 0.75, 1.25, 0.03, 1, 2.4, 0.06, louvre)
+}
+
+/** Pale granite from the walls to the kerbs, and the drive to the car park. */
+function pavements(k: Kit, P: Vec2[]) {
+  const granite = 'flags:#dcd5c8'
+  const strip = (a: Vec2, b: Vec2, out: number, l = -0.4, r = 0.4) => {
+    const f = axes(a, b)
+    // Short pieces follow the ground.
+    const n = Math.ceil(f.w / 8)
+    for (let i = 0; i < n; i++) {
+      const [s, e] = [l + ((f.w + r - l) * i) / n, l + ((f.w + r - l) * (i + 1)) / n]
+      pave(k, [f.map([s, 0.1]), f.map([e, 0.1]), f.map([e, -out]), f.map([s, -out])], granite)
+    }
+  }
+  strip(P[4], P[5], 4.2)
+  strip(P[6], P[7], 6.8, 0, 0)
+  pave(
+    k,
+    [P[5], P[6], [140.3, -561], [151, -562.5], [153.5, -567.5], [148.6, -577], axes(P[6], P[7]).map([0, -6.8])],
+    granite
+  )
+  pave(k, [P[7], P[8], P[9], P[10], [141.8, -601.3]], granite)
+  pave(k, [P[10], P[11], [140.2, -611.4], [141.8, -601.3]], granite)
+  pave(k, [P[11], P[12], [125.4, -625.4], [140, -625.2], [140.2, -611.4]], granite)
+  strip(P[1], P[2], 5, -0.4, 0)
 }
 
 function courtGround(k: Kit) {
@@ -272,7 +320,8 @@ function courtGround(k: Kit) {
           [u, v] = [x + Math.cos(t) * 0.72, z + Math.sin(t) * 0.72]
         k.box(u, 0.44, v, 0.42, 0.05, 0.42, '#3b3029', 0, -t)
         k.box(u + Math.cos(t) * 0.19, 0.68, v + Math.sin(t) * 0.19, 0.04, 0.44, 0.4, '#4a3b30', 0, -t)
-        for (const s of sides) for (const q of sides) k.box(u + s * 0.17, 0.21, v + q * 0.17, 0.03, 0.42, 0.03, '#2b2521', 0, -t)
+        for (const s of sides)
+          for (const q of sides) k.box(u + s * 0.17, 0.21, v + q * 0.17, 0.03, 0.42, 0.03, '#2b2521', 0, -t)
       }
     })
   })
@@ -316,7 +365,9 @@ const model: BuildingDetail = {
       k.box(17.15, 4.75, 0.55, 0.12, 2.6, 0.72, '#141617')
       for (const y of [3.7, 5.8]) k.box(17.15, y, 0.12, 0.05, 0.05, 0.3, steel)
       for (const s of sides)
-        k.at(17.15 + s * 0.065, 4.75, 0.55, (s * Math.PI) / 2, () => uprightWord(k, 0, 0, -0.07, 1.9, 0.56, 'Wilde'))
+        k.at(17.15 + s * 0.065, 4.75, 0.55, (s * Math.PI) / 2, () =>
+          uprightWord(k, 0, 0, -0.07, 1.9, 0.56, 'Wilde')
+        )
       k.box(12.9 - 2.5, 1.55, 0.03, 0.5, 0.5, 0.05, '#141617')
       k.sign(10.4, 1.55, 0.058, 0.44, 0.2, 'Wilde', 'transparent', '#e9e7e2', 0, { border: false, height: 0.8 })
     })
@@ -354,14 +405,19 @@ const model: BuildingDetail = {
     deck(k, [front.map([0, 2.1]), front.map([31.1, 2.1]), R2, E, F, P[2], P[3]], crown, roofing)
     coping(k, [E, F], crown - 0.04, zincDark, 0.3, 0.12)
     // Plant behind louvres, and a guard rail along the edge.
-    k.at(...(([x, z]): [number, number, number] => [x, crown, z])(front.map([14, 9])), Math.atan2(0.574, 0.818), () => {
-      k.box(0, 0.65, 0, 15, 1.3, 5, zincDark)
-      for (let i = 0; i < 8; i++) k.box(0, 0.12 + i * 0.16, 0, 15.06, 0.05, 5.06, zinc)
-      for (const s of [-1, 1]) {
-        k.rod(-14, 1.05, s * 6, 16, 1.05, s * 6, 0.024, 'metal:#c6cbce', 6)
-        for (let i = 0; i <= 10; i++) k.rod(-14 + i * 3, 0, s * 6, -14 + i * 3, 1.05, s * 6, 0.02, 'metal:#c6cbce', 6)
+    k.at(
+      ...(([x, z]): [number, number, number] => [x, crown, z])(front.map([14, 9])),
+      Math.atan2(0.574, 0.818),
+      () => {
+        k.box(0, 0.65, 0, 15, 1.3, 5, zincDark)
+        for (let i = 0; i < 8; i++) k.box(0, 0.12 + i * 0.16, 0, 15.06, 0.05, 5.06, zinc)
+        for (const s of [-1, 1]) {
+          k.rod(-14, 1.05, s * 6, 16, 1.05, s * 6, 0.024, 'metal:#c6cbce', 6)
+          for (let i = 0; i <= 10; i++)
+            k.rod(-14 + i * 3, 0, s * 6, -14 + i * 3, 1.05, s * 6, 0.02, 'metal:#c6cbce', 6)
+        }
       }
-    })
+    )
 
     // Park Street. A pale pier divides the two fronts.
     along(k, R1, P[5], (w) => {
@@ -370,10 +426,12 @@ const model: BuildingDetail = {
       k.box(w / 2, base / 2, -0.1, w, -base + 0.02, 0.2, 'flags:#b9b4aa')
     })
     along(k, P[5], P[6], (w) => {
-      const lights = sills.slice(0, 2).map((sill): Light => ({
-        ...light(2.95, sill, 1.65, 1.6),
-        panel: { l: 0.45, r: 3.8, foot: sill - 0.8 },
-      }))
+      const lights = sills.slice(0, 2).map(
+        (sill): Light => ({
+          ...light(2.95, sill, 1.65, 1.6),
+          panel: { l: 0.45, r: 3.8, foot: sill - 0.8 },
+        })
+      )
       windowWall(k, rect(0, base, w, low), lights, brown, { cuts: [rect(0.35, 0, w, 3.5)], soldier })
       glazedFront(k, { l: 0.35, r: w - 0.02, foot: 0, top: 3.5, panes: 5, door: 1 }, steel)
       // Brick frame of the doors under the louvres.
@@ -385,10 +443,12 @@ const model: BuildingDetail = {
     along(k, P[6], southBow[0], (w) => {
       const xs = Array.from({ length: 8 }, (_, i) => 1.18 + i * 3.74)
       const upper = sills.slice(0, 2).flatMap((sill) =>
-        xs.map((x, i): Light => ({
-          ...light(x, sill),
-          panel: { l: x - 0.71 - (i % 2 ? 0.38 : 0), r: x + 0.71 + (i % 2 ? 0 : 0.38), foot: sill - 0.8 },
-        }))
+        xs.map(
+          (x, i): Light => ({
+            ...light(x, sill),
+            panel: { l: x - 0.71 - (i % 2 ? 0.38 : 0), r: x + 0.71 + (i % 2 ? 0 : 0.38), foot: sill - 0.8 },
+          })
+        )
       )
       const ground = xs.slice(1, 7).map((x) => light(x, 0.85, 1.42, 2.36))
       windowWall(k, rect(0, base, w, low), [...upper, ...ground], brown, {
@@ -404,7 +464,7 @@ const model: BuildingDetail = {
     const wrap = (line: Vec2[], head: number) => {
       for (let i = 0; i + 1 < line.length; i++)
         along(k, line[i], line[i + 1], (w) => {
-          k.box(w / 2, 1.4, -0.24, w + 0.1, 2.9, 0.02, 'shopWindow:#7a7468')
+          k.box(w / 2, 1.4, -0.24, w + 0.1, 2.9, 0.02, dim)
           k.box(w / 2, head - 0.36, -0.14, w + 0.06, 0.72, 0.16, louvre)
           k.box(w / 2, 0.06, -0.12, w + 0.06, 0.4, 0.2, steel)
         })
@@ -449,7 +509,11 @@ const model: BuildingDetail = {
     slope(P[5], P[6], U2, U1, low + 0.1, ridge)
     slope(P[6], southBow[0], U3, U2, low + 0.1, ridge)
     for (let i = 0; i + 1 < southBow.length; i++)
-      pitch(k, [mapPoint(southBow[i], low + 0.1), mapPoint(southBow[i + 1], low + 0.1), mapPoint(U3, ridge)], zinc)
+      pitch(
+        k,
+        [mapPoint(southBow[i], low + 0.1), mapPoint(southBow[i + 1], low + 0.1), mapPoint(U3, ridge)],
+        zinc
+      )
     along(k, P[6], P[7], () => {
       for (let i = 0; i < 4; i++) dormer(k, 1.35 + i * 7.6, low + 0.1)
       for (let i = 0; i < 4; i++) roofLight(k, 5 + i * 7.3, low + 0.1, 0, ridge, -2.6)
@@ -483,21 +547,37 @@ const model: BuildingDetail = {
       for (const x of posts) k.box(x, (3.4 + high) / 2, 0.075, 0.15, high - 3.4, 0.17, cream)
       // Brick fills the panels of the top row.
       for (let i = 0; i < posts.length; i += 2)
-        k.box((posts[i] + posts[i + 1]) / 2, 10.85, 0.02, posts[i + 1] - posts[i] - 0.15, 3.3, 0.05, 'stock:#9a7a68')
+        k.box(
+          (posts[i] + posts[i + 1]) / 2,
+          10.85,
+          0.02,
+          posts[i + 1] - posts[i] - 0.15,
+          3.3,
+          0.05,
+          'stock:#9a7a68'
+        )
       zincFace(k, 0, high, w, top, 0, attic)
     })
     coping(k, [C, D, E], top - 0.05, zincDark, 0.3, 0.12)
     along(k, E, F, (w) => {
       const xs = [1.8, 5.2, 8.7, 12.2]
       windowWall(k, rect(0, base, w, high), grid(xs, [1.1, ...sills], 1.02, 1.65), brown, { reveal: 0.12 })
-      zincFace(k, 0, high, w, crown, 0, xs.map((x) => light(x, 13.15, 1.02, 1.75)))
+      zincFace(
+        k,
+        0,
+        high,
+        w,
+        crown,
+        0,
+        xs.map((x) => light(x, 13.15, 1.02, 1.75))
+      )
     })
 
     // The link over the way in from Park Street.
     along(k, B, C, (w) => link(k, w))
     along(k, P[8], P[9], (w) => link(k, w))
     deck(k, [B, C, P[8], P[9]], 15.2, roofing)
-    soffit(k, [B, C, P[8], P[9]], clear, 'plaster:#d8d3c6')
+    soffit(k, [B, C, P[8], P[9]], clear, 'matte:#d5d1c6')
     along(k, P[8], C, (w) => {
       pane(k, 0, base, w, clear + 0.05, 0, brown)
       pane(k, 0, 15.2, w, top, 0, zinc)
@@ -511,38 +591,61 @@ const model: BuildingDetail = {
     const bowN = northBow[northBow.length - 1],
       X1 = at(-24, 38),
       X2 = at(-18.2, 38),
-      X3 = at(-18.2, 0)
+      X3 = at(-18.2, 0),
+      W1 = meet(P[10], P[11], 1.7, P[9], P[10])
     along(k, P[9], northBow[0], (w) => {
       windowWall(k, rect(0, base, w, high), grid([1.6, 4.6], [1.2, ...sills], 0.95, 1.55), brown, {
         cuts: [rect(w - 2.4, 0, w, 3.5)],
       })
       glazedFront(k, { l: w - 2.4, r: w, foot: 0, top: 3.5, panes: 2 }, brown)
-      zincFace(k, 0, high, w + 0.2, top, -0.02)
+      // The zinc ends where the slope over the curved corner begins.
+      const q = axes(P[9], northBow[0]).local(W1)[0]
+      plate(
+        k,
+        [
+          [0, high],
+          [w, high],
+          [q, top],
+          [0, top],
+        ],
+        [],
+        zinc,
+        -0.02
+      )
+      for (let i = 0; i * 0.5 < q; i++) k.box(i * 0.5, (high + top) / 2, -0.008, 0.022, top - high, 0.03, zinc)
     })
     curved(k, northBow, 3.5, high, brown)
     wrap(northBow, 3.5)
     along(k, bowN, P[11], (w) => {
-      const lights = sills.map((sill): Light => ({
-        ...light(1.15, sill, 1.65, 1.6),
-        panel: { l: 0.25, r: 2.05, foot: sill - 0.8 },
-      }))
+      const lights = sills.map(
+        (sill): Light => ({
+          ...light(1.15, sill, 1.65, 1.6),
+          panel: { l: 0.25, r: 2.05, foot: sill - 0.8 },
+        })
+      )
       windowWall(k, rect(0, base, w, high), lights, brown, { cuts: [rect(0, 0, 2.9, 3.5)], soldier })
       glazedFront(k, { l: 0, r: 2.9, foot: 0, top: 3.5, panes: 2, door: 1 }, brown)
       uprightWord(k, 4.7, 9.4, 0.02, 3.5, 1.12, 'Wilde')
       k.box(3.7, 2.35, 0.02, 0.56, 0.72, 0.03, '#1578ae')
-      k.sign(3.7, 2.18, 0.04, 0.5, 0.2, 'Cycle Parking', 'transparent', '#ffffff', 0, {
-        border: false,
-        font: 'Arial,Helvetica,sans-serif',
-        height: 0.5,
-      })
+      for (const s of sides) {
+        k.cyl(3.7 + s * 0.12, 2.5, 0.036, 0.095, 0.095, 0.012, '#ffffff', 16, Math.PI / 2)
+        k.cyl(3.7 + s * 0.12, 2.5, 0.04, 0.07, 0.07, 0.012, '#1578ae', 16, Math.PI / 2)
+      }
+      ;['Cycle', 'Parking'].forEach((word, i) =>
+        k.sign(3.7, 2.27 - i * 0.16, 0.04, 0.52, 0.16, word, 'transparent', '#ffffff', 0, {
+          border: false,
+          font: 'Arial,Helvetica,sans-serif',
+          height: 0.86,
+          pixelsPerMetre: 300,
+        })
+      )
     })
     along(k, P[11], P[12], (w) => carPark(k, w, base))
     along(k, P[12], X1, (w) => {
       windowWall(k, rect(0, base, w, high), grid([2.4, 5.8, 9.2, 12.6], [1.3, ...sills], 1.02, 1.5), brown)
       k.cyl(0.4, high / 2, 0.08, 0.05, 0.05, high - 0.3, zincDark, 7)
     })
-    const W1 = meet(P[10], P[11], 1.7, P[9], P[10]),
-      W2 = meet(P[10], P[11], 1.7, P[11], P[12], 1.7),
+    const W2 = meet(P[10], P[11], 1.7, P[11], P[12], 1.7),
       W3 = meet(P[11], P[12], 1.7, P[12], P[13], 1.7),
       W4 = meet(P[12], P[13], 1.7, X1, X2)
     coping(k, [...northBow, P[11], P[12], X1], high - 0.02, zincDark, 0.42, 0.2, 0.08)
@@ -550,7 +653,11 @@ const model: BuildingDetail = {
     slope(P[11], P[12], W3, W2, high + 0.1, top)
     slope(P[12], X1, W4, W3, high + 0.1, top)
     for (let i = 0; i + 1 < northBow.length; i++)
-      pitch(k, [mapPoint(northBow[i], high + 0.1), mapPoint(northBow[i + 1], high + 0.1), mapPoint(W1, top)], zinc)
+      pitch(
+        k,
+        [mapPoint(northBow[i], high + 0.1), mapPoint(northBow[i + 1], high + 0.1), mapPoint(W1, top)],
+        zinc
+      )
     along(k, P[11], P[12], () => {
       dormer(k, 4.35, high + 0.1, -0.12, 1.9, 2.4)
       roofLight(k, 7.9, high + 0.1, 0, top, -1.7)
@@ -569,7 +676,15 @@ const model: BuildingDetail = {
       pane(k, to, base, w, clear, 0, brown)
       k.box((from + to) / 2, clear + 0.14, 0.02, to - from, 0.28, 0.1, steel)
       for (const { s, d, size } of piers) k.box(s, clear / 2 + base / 2, -d, size, clear - base, size, brown)
-      zincFace(k, 0, high, w, top, 0, [1.9, 8.3].map((x) => light(x, 13.15, 1.02, 1.6)))
+      zincFace(
+        k,
+        0,
+        high,
+        w,
+        top,
+        0,
+        [1.9, 8.3].map((x) => light(x, 13.15, 1.02, 1.6))
+      )
     })
     along(k, F, G, (w) => {
       const f = axes(F, G),
@@ -584,41 +699,91 @@ const model: BuildingDetail = {
         [cut[2], cut[3]],
       ])
         k.box((a + b) / 2, clear + 0.14, 0.02, b - a, 0.28, 0.1, steel)
-      zincFace(k, 0, high, w, top, 0, xs.map((x) => light(x, 13.15, 1.02, 1.75)))
+      zincFace(
+        k,
+        0,
+        high,
+        w,
+        top,
+        0,
+        xs.map((x) => light(x, 13.15, 1.02, 1.75))
+      )
     })
-    soffit(k, [at(from, 0), at(to, 0), at(to, deep), at(from, deep)], clear, 'plaster:#d8d3c6')
-    const wallTo = (a: Vec2, b: Vec2, tint: string) => along(k, a, b, (w) => pane(k, 0, base, w, clear, 0, tint))
+    soffit(k, [at(from, 0), at(to, 0), at(to, deep), at(from, deep)], clear, 'matte:#d5d1c6')
+    const wallTo = (a: Vec2, b: Vec2, tint: string) =>
+      along(k, a, b, (w) => pane(k, 0, base, w, clear, 0, tint))
     wallTo(at(from, deep), at(from, 0), render)
     wallTo(at(to, 0), at(to, deep), render)
     wallTo(at(one[1], walk), at(two[0], walk), render)
     wallTo(at(two[0], walk), at(two[0], deep), brown)
     wallTo(at(one[1], deep), at(one[1], walk), brown)
     for (const s of [3, 9.1])
-      for (const d of [1.5, 5, 8.5]) k.cyl(...at(s, d).flatMap((v, i) => (i ? [clear - 0.02, v] : [v])) as [number, number, number], 0.12, 0.12, 0.04, '!#ffeccb', 10)
+      for (const d of [1.5, 5, 8.5])
+        k.cyl(
+          ...(at(s, d).flatMap((v, i) => (i ? [clear - 0.02, v] : [v])) as [number, number, number]),
+          0.12,
+          0.12,
+          0.04,
+          '!#ffeccb',
+          10
+        )
     // North-west side of the court: buff, brown and white in turn.
     along(k, G, A, (w) => {
       const xs = [1.8, 5.6, 9.4]
       windowWall(k, rect(0, base, w, high), grid(xs, [1.95, ...sills], 1.02, 1.5), buff, { reveal: 0.12 })
-      zincFace(k, 0, high, w, top, 0, xs.map((x) => light(x, 13.15, 1.02, 1.75)))
+      zincFace(
+        k,
+        0,
+        high,
+        w,
+        top,
+        0,
+        xs.map((x) => light(x, 13.15, 1.02, 1.75))
+      )
     })
     along(k, A, B, (w) => {
       const split = 6.7
-      windowWall(k, rect(0, base, split, high), grid([1.5, 5.2], [1.95, ...sills], 1.02, 1.5), brown, { reveal: 0.12 })
-      windowWall(k, rect(split, base, w, high), [...grid([8.8, 10.2], [...sills], 0.72, 1.5), light(9.5, 0.45, 2.2, 1.7)], render, {
+      windowWall(k, rect(0, base, split, high), grid([1.5, 5.2], [1.95, ...sills], 1.02, 1.5), brown, {
         reveal: 0.12,
       })
-      zincFace(k, 0, high, w, top, 0, [1.5, 5.2, 8.8, 10.2].map((x) => light(x, 13.15, x > 6 ? 0.72 : 1.02, 1.75)))
+      windowWall(
+        k,
+        rect(split, base, w, high),
+        [...grid([8.8, 10.2], [...sills], 0.72, 1.5), light(9.5, 0.45, 2.2, 1.7)],
+        render,
+        {
+          reveal: 0.12,
+        }
+      )
+      zincFace(
+        k,
+        0,
+        high,
+        w,
+        top,
+        0,
+        [1.5, 5.2, 8.8, 10.2].map((x) => light(x, 13.15, x > 6 ? 0.72 : 1.02, 1.75))
+      )
     })
     coping(k, [F, G, A, B], top - 0.05, zincDark, 0.3, 0.12)
     coping(k, [P[1], P[2]], top - 0.05, zincDark, 0.3, 0.12)
 
     // Lower range towards the gardens of Portugal Place.
     const rows = [1.3, 4.45, 7.2]
-    along(k, X1, P[13], (w) => windowWall(k, rect(0, base, w, garden), grid([2.2, 6, 9.8, 13.6, 17.2], rows, 1.02, 1.5), brown))
-    along(k, P[13], P[14], (w) =>
-      windowWall(k, rect(0, base, w, garden), grid([2.6, 6.8, 11, 15.2, 19.4, 23.6, 26.8], rows, 1.02, 1.5), brown)
+    along(k, X1, P[13], (w) =>
+      windowWall(k, rect(0, base, w, garden), grid([2.2, 6, 9.8, 13.6, 17.2], rows, 1.02, 1.5), brown)
     )
-    along(k, P[14], P[0], (w) => windowWall(k, rect(0, base, w, garden), grid([2.4, 6.4, 10.4, 14.4], rows, 1.02, 1.5), brown))
+    along(k, P[13], P[14], (w) =>
+      windowWall(
+        k,
+        rect(0, base, w, garden),
+        grid([2.6, 6.8, 11, 15.2, 19.4, 23.6, 26.8], rows, 1.02, 1.5),
+        brown
+      )
+    )
+    along(k, P[14], P[0], (w) =>
+      windowWall(k, rect(0, base, w, garden), grid([2.4, 6.4, 10.4, 14.4], rows, 1.02, 1.5), brown)
+    )
     along(k, P[0], P[1], (w) => {
       windowWall(k, rect(0, base, w, garden), grid([2, 5, 8], rows.slice(1), 1.02, 1.5), brown)
       k.box(5, 1.2, 0.03, 2.2, 2.5, 0.06, louvre)
@@ -634,9 +799,18 @@ const model: BuildingDetail = {
         const xs = Array.from({ length: Math.floor(w / 3.8) }, (_, i) => 1.9 + i * 3.8)
         pane(k, 0, garden - 0.2, w, high, 0, brown)
         for (const x of xs) steelWindow(k, light(x, sills[2], 1.02, 1.5), 0.02)
-        zincFace(k, 0, high, w, top, 0, xs.slice(1).map((x) => light(x, 13.15, 1.02, 1.6)))
+        zincFace(
+          k,
+          0,
+          high,
+          w,
+          top,
+          0,
+          xs.slice(1).map((x) => light(x, 13.15, 1.02, 1.6))
+        )
         k.box(w / 2, top + 0.01, -0.1, w, 0.12, 0.3, zincDark)
       })
+    pavements(k, P)
     courtGround(k)
     return true
   },

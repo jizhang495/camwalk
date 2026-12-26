@@ -43,18 +43,45 @@ const model: BuildingDetail = {
       terraceFront(
         k,
         evenRow,
-        { roofs: [{ l: 0, r: w, roof }], doors: ['matte:#2465a8', 'matte:#2f5b8a', 'matte:#23352f'], flatDormers: true },
+        {
+          roofs: [{ l: 0, r: w, roof }],
+          doors: ['matte:#2465a8', 'matte:#2f5b8a', 'matte:#23352f'],
+          flatDormers: true,
+        },
         base
       )
       const verge = (d: number) => {
         for (const [a, b] of [
-          [[0, eaves], [inset, kink]],
-          [[inset, kink], [d / 2, roof.ridge]],
-          [[d / 2, roof.ridge], [d - inset, kink]],
-          [[d - inset, kink], [d, eaves]],
+          [
+            [0, eaves],
+            [inset, kink],
+          ],
+          [
+            [inset, kink],
+            [d / 2, roof.ridge],
+          ],
+          [
+            [d / 2, roof.ridge],
+            [d - inset, kink],
+          ],
+          [
+            [d - inset, kink],
+            [d, eaves],
+          ],
         ] as [number, number][][]) {
           const [u, v] = [b[0] - a[0], b[1] - a[1]]
-          k.box((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0.05, Math.hypot(u, v) + 0.06, 0.14, 0.14, '#3a3d42', 0, 0, Math.atan2(v, u))
+          k.box(
+            (a[0] + b[0]) / 2,
+            (a[1] + b[1]) / 2,
+            0.05,
+            Math.hypot(u, v) + 0.06,
+            0.14,
+            0.14,
+            '#3a3d42',
+            0,
+            0,
+            Math.atan2(v, u)
+          )
         }
       }
       // The gable on New Park Street, with its door at the far end from the corner.
@@ -70,7 +97,10 @@ const model: BuildingDetail = {
         plate(
           k,
           gable(roof, base),
-          [...lights.map((o) => rect(o.x - o.w / 2, o.sill, o.x + o.w / 2, o.sill + o.h)), rect(dl, 0.42, dr, 2.94)],
+          [
+            ...lights.map((o) => rect(o.x - o.w / 2, o.sill, o.x + o.w / 2, o.sill + o.h)),
+            rect(dl, 0.42, dr, 2.94),
+          ],
           sooty
         )
         for (const o of lights) {
@@ -82,7 +112,15 @@ const model: BuildingDetail = {
         k.box((dl + dr) / 2, 2.7, -0.16, 0.82, 0.4, 0.04, 'glass:#3b4650')
         k.box((dl + dr) / 2, 3.08, 0.02, 1.2, 0.26, 0.08, darkStone)
         for (const [i, y] of [0.42, 0.24].entries())
-          k.box((dl + dr) / 2, (y + base) / 2, 0.14 + i * 0.14, 1.25, y - base, 0.28 + i * 0.28, 'stone:#b9ab92')
+          k.box(
+            (dl + dr) / 2,
+            (y + base) / 2,
+            0.14 + i * 0.14,
+            1.25,
+            y - base,
+            0.28 + i * 0.28,
+            'portland:#a69d8d'
+          )
         k.box(d / 2, 4.3, 0.02, d, 0.09, 0.05, sooty)
         k.box(7.9, 2.35, 0.02, 0.9, 0.42, 0.04, 'stone:#d8d0bd')
         verge(d)

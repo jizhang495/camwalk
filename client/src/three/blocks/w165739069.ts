@@ -6,7 +6,6 @@ import {
   gault,
   inset,
   kink,
-
   rearWall,
   rearWing,
   sash,
@@ -16,8 +15,8 @@ import {
   white,
   type Roof,
 } from '../regional/portugalStreet'
-import { lining, pane, sides } from '../regional/quaysideLaneParts'
-import { oddFits, oddId, oddRow } from '../regional/quaysideLanePlan'
+import { lining, pane, pave, sides } from '../regional/quaysideLaneParts'
+import { evenFits, evenRow, oddFits, oddId, oddRow } from '../regional/quaysideLanePlan'
 import { along } from '../regional/wallFrame'
 import type { Kit } from '../kit'
 import type { BuildingDetail } from './types'
@@ -39,10 +38,12 @@ function oriel(k: Kit, l: number, r: number) {
     out = 0.72,
     [foot, sill, bar, head] = [4.28, 4.98, 6.62, 7.12]
   k.box(x, (foot + sill) / 2, out / 2, w, sill - foot, out, white)
-  for (const s of sides) k.box(x + (s * w) / 4, (foot + sill) / 2, out + 0.008, w / 2 - 0.24, 0.46, 0.02, '#a8946c')
+  for (const s of sides)
+    k.box(x + (s * w) / 4, (foot + sill) / 2, out + 0.008, w / 2 - 0.24, 0.46, 0.02, '#a8946c')
   k.box(x, sill, out / 2 + 0.05, w + 0.12, 0.09, out + 0.1, white)
   k.box(x, (sill + head) / 2, out / 2 - 0.03, w - 0.12, head - sill, out - 0.12, 'glass:#4c5863')
-  for (let i = 0; i <= 4; i++) k.box(l + 0.05 + ((w - 0.1) * i) / 4, (sill + head) / 2, out - 0.05, 0.1, head - sill, 0.1, white)
+  for (let i = 0; i <= 4; i++)
+    k.box(l + 0.05 + ((w - 0.1) * i) / 4, (sill + head) / 2, out - 0.05, 0.1, head - sill, 0.1, white)
   for (const y of [bar, head - 0.05]) k.box(x, y, out - 0.05, w, 0.09, 0.1, white)
   for (const s of sides) {
     const e = x + s * (w / 2 - 0.05)
@@ -71,7 +72,7 @@ function oriel(k: Kit, l: number, r: number) {
 const model: BuildingDetail = {
   id: oddId,
   name: '1–11 Portugal Street',
-  view: [103.6, -648.2, 98.4, -656.2, 4.6],
+  view: [96.6, -645.5, 98.6, -656.7, 4.6],
   wall: gault,
   roof: slate,
   eaves,
@@ -95,9 +96,21 @@ const model: BuildingDetail = {
       )
       // Gable to the garden, with a clean break of the roof beside it.
       along(k, [0, -shallow.depth], [0, 0], (d) =>
-        plate(k, gable(shallow, base).map(([x, y]) => [d - x, y]), [], sooty)
+        plate(
+          k,
+          gable(shallow, base).map(([x, y]) => [d - x, y]),
+          [],
+          sooty
+        )
       )
-      along(k, [split, -deep.depth], [split, 0], (d) => plate(k, gable(deep, 5).map(([x, y]) => [d - x, y]), [], gault))
+      along(k, [split, -deep.depth], [split, 0], (d) =>
+        plate(
+          k,
+          gable(deep, 5).map(([x, y]) => [d - x, y]),
+          [],
+          gault
+        )
+      )
       along(k, [split, -deep.depth], [split, -shallow.depth], (d) => pane(k, 0, base, d, eaves, 0, gault))
       // The gable on New Park Street.
       along(k, [w, 0], [w, -deep.depth], (d) => {
@@ -111,7 +124,10 @@ const model: BuildingDetail = {
         plate(
           k,
           gable(deep, base),
-          [...lights.map((o) => rect(o.x - o.w / 2, o.sill, o.x + o.w / 2, o.sill + o.h)), rect(dl, 0.42, dr, 2.94)],
+          [
+            ...lights.map((o) => rect(o.x - o.w / 2, o.sill, o.x + o.w / 2, o.sill + o.h)),
+            rect(dl, 0.42, dr, 2.94),
+          ],
           sooty
         )
         for (const o of lights) {
@@ -123,19 +139,50 @@ const model: BuildingDetail = {
         k.box((dl + dr) / 2, 2.7, -0.16, 0.82, 0.4, 0.04, 'glass:#3b4650')
         k.box((dl + dr) / 2, 3.08, 0.02, 1.2, 0.26, 0.08, darkStone)
         for (const [i, y] of [0.42, 0.24].entries())
-          k.box((dl + dr) / 2, (y + base) / 2, 0.14 + i * 0.14, 1.25, y - base, 0.28 + i * 0.28, 'stone:#b9ab92')
+          k.box(
+            (dl + dr) / 2,
+            (y + base) / 2,
+            0.14 + i * 0.14,
+            1.25,
+            y - base,
+            0.28 + i * 0.28,
+            'portland:#a69d8d'
+          )
         oriel(k, 0.95, 4.1)
         // Tarred foot of the wall.
         k.box(d / 2 - 0.62, 0.42 + base / 2, 0.012, d - 1.24, 0.84 - base, 0.03, 'matte:#1e1f22')
         k.box(d / 2, 4.3, 0.02, d, 0.09, 0.05, sooty)
         for (const [a, b] of [
-          [[0, eaves], [inset, kink]],
-          [[inset, kink], [d / 2, deep.ridge]],
-          [[d / 2, deep.ridge], [d - inset, kink]],
-          [[d - inset, kink], [d, eaves]],
+          [
+            [0, eaves],
+            [inset, kink],
+          ],
+          [
+            [inset, kink],
+            [d / 2, deep.ridge],
+          ],
+          [
+            [d / 2, deep.ridge],
+            [d - inset, kink],
+          ],
+          [
+            [d - inset, kink],
+            [d, eaves],
+          ],
         ] as [number, number][][]) {
           const [u, v] = [b[0] - a[0], b[1] - a[1]]
-          k.box((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0.05, Math.hypot(u, v) + 0.06, 0.14, 0.14, '#3a3d42', 0, 0, Math.atan2(v, u))
+          k.box(
+            (a[0] + b[0]) / 2,
+            (a[1] + b[1]) / 2,
+            0.05,
+            Math.hypot(u, v) + 0.06,
+            0.14,
+            0.14,
+            '#3a3d42',
+            0,
+            0,
+            Math.atan2(v, u)
+          )
         }
       })
       k.box(w - 0.85, 4.62, 0.02, 1.5, 0.24, 0.025, '#ece8dc')
@@ -154,12 +201,30 @@ const model: BuildingDetail = {
       ]) {
         rearWing(k, l, r, 9.18, 11.97, base)
         for (const x of [neckL, neckR])
-          along(k, x === neckL ? [x, -9.2] : [x, -8.2], x === neckL ? [x, -8.2] : [x, -9.2], (n) => pane(k, 0, base, n, 7.55, 0, gault))
+          along(k, x === neckL ? [x, -9.2] : [x, -8.2], x === neckL ? [x, -8.2] : [x, -9.2], (n) =>
+            pane(k, 0, base, n, 7.55, 0, gault)
+          )
         along(k, [r, -9.18], [l, -9.18], (n) => pane(k, 0, 6.3, n, 7.6, 0, gault))
         along(k, [l, -9.18], [r, -9.18], (n) => pane(k, 0, base, n, 7.6, 0, gault))
         k.box((neckL + neckR) / 2, 7.58, -8.7, neckR - neckL, 0.1, 1.1, 'metal:#80868b')
       }
     })
+    // The street is paved from railing to railing, and to the fence of the garden.
+    if (evenFits) {
+      const [a, b] = [oddRow.front, evenRow.front]
+      pave(
+        k,
+        [
+          a.map([-0.4, 0.1]),
+          a.map([a.w + 0.4, 0.1]),
+          b.map([-0.4, 0.1]),
+          b.map([b.w + 0.4, 0.1]),
+          [103.2, -647.4],
+          [98.7, -639.9],
+        ],
+        'flags:#e3dacc'
+      )
+    }
     return true
   },
 }
