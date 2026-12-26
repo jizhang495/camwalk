@@ -112,3 +112,4 @@ export const collegeSolids: Solid[] = [
   ),
   ...solidLine('college-stack', [block(5.5, 0.25), block(7.2, 0.25)], 0.5, 6.5),
 ]
+export const blockRailAt = block
