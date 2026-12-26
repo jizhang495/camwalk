@@ -41,6 +41,7 @@ const terrace = {
   lintel: white,
   sill: '#eceae2',
   frame: '#f1f0ea',
+  trim: '#3a3a38',
   gutter: '#26282a',
   cover: 'slate:#66686c',
   stackRows: 1,
@@ -188,7 +189,7 @@ export default {
                 upperWindows: [[0.5, 1.75, 2]],
                 lintel: 'render:#e9e6da',
                 sill: '#5b5148',
-                plaque: [0.5, 3.0, 0.72, 0.34, 'LIMETREE COTTAGE. 1887.'],
+                plaque: [0.5, 3.0, 0.8, 0.36, 'LIMETREE COTTAGE. 1887.'],
                 stack: 'none',
                 outrigger: { side: 'left', two: 2.5, one: 4.5 },
               },
@@ -253,14 +254,15 @@ export default {
         ],
       ],
     },
-    // 32 to 42, the tallest chimneys of the street.
+    // 32 to 42, the tallest chimneys of the street. The roof runs on to 44: the survey has
+    // the ridge and a chimney where the outlines leave 1.3 m open.
     {
       ...banded,
       edge: 2,
-      eaves: 5.9,
+      stretch: [0.65, 0],
+      eaves: 5.8,
       ridge: 8.1,
-      depth: 7.5,
-      heads: [2.46, 5],
+      depth: 7.6,
       outrigger: { two: 3, one: 1 },
       stackHigh: 1.2,
       homes: [
@@ -284,6 +286,7 @@ export default {
     {
       ...banded,
       edge: 2,
+      stretch: [0, 0.65],
       eaves: 5.8,
       ridge: 8.1,
       depth: 7.9,
@@ -335,6 +338,7 @@ export default {
       wall: 'gault:#b8a478',
       gutter: '#26282a',
       garden: 'paved',
+      drive: 'none',
       lower: [[0.68, 1.35, 2]],
       upperWindows: [[0.6, 1.35, 2]],
       rear: 5,
