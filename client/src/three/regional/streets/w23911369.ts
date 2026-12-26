@@ -3,7 +3,7 @@ import type { StreetStudy } from '../streetStudies'
 // Blinco Grove opposite the end of Baldock Way. The two street gates
 // face the recessed entrance and the eastern classrooms. The 2016 view
 // shows a low hipped office and high pitched roofs behind. The activity
-// hall in the north-east corner opened in 2018. See also blocks/w172265143.
+// hall in the north-east corner opened in 2018. See blocks/w172265143 and places/morleyGarden.
 // https://www.geograph.org.uk/photo/4928481
 // https://www.geograph.org.uk/photo/6033377
 // https://www.morley.cambs.sch.uk/our-school/building-redevelopment/
@@ -89,10 +89,10 @@ export default {
         finishes: { a: 'board:#c4c8c5', y: 'board:#dbb74a' },
         clad: { 19: ['aya'], 21: ['aaya'], 23: ['aaa'], 24: ['ayaayaaay'], 25: ['ayaaay'] },
         fences: [
-          ['rail', [-3.24, -11.56], [10.86, -11.56], 1.38, green],
-          ['rail', [13.94, -11.56], [60.91, -11.56], 1.38, green],
-          ['rail', [63.41, -11.56], [66.5, -11.56], 1.38, green],
-          ['rail', [66.5, -11.56], [66.5, 0.74], 1.38, green],
+          ['rail', [-3.24, -10.68], [10.86, -10.68], 1.38, green],
+          ['rail', [13.94, -10.68], [60.91, -10.68], 1.38, green],
+          ['rail', [63.41, -10.68], [66.5, -10.68], 1.38, green],
+          ['rail', [66.5, -10.68], [66.5, 0.74], 1.38, green],
         ],
         paths: [
           [

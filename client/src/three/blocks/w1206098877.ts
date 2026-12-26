@@ -35,9 +35,12 @@ const model: BuildingDetail = {
           k.at(0, 0, 0.054, 0, () => glazedEntrance(k, 1.56, 2.25, trim, true))
           k.box(0, 2.271, 0.115, w, 0.072, 0.14, trim)
           panel(k, 0, 3.68, 0.034, 4.04, 0.729, steel)
-          k.sign(0, 3.674, 0.066, 3.79, 0.438, 'ROBINSON THEATRE', 'transparent', '#f7efe0', 0, {
-            weight: 500,
-            tracking: 0.055,
+          k.sign(0, 3.674, 0.066, 3.79, 0.568, 'ROBINSON THEATRE', 'transparent', '#f7efe0', 0, {
+            font: 'Arial,sans-serif',
+            weight: 700,
+            tracking: 0.025,
+            height: 0.78,
+            border: false,
           })
         } else {
           const n = edge === 6 ? 2 : 4

@@ -29,28 +29,34 @@ const school: BuildingDetail = {
       }
       k.box(centre, 3.381, 0.956, 3.557, 0.18, 2.022, 'metal:#667070', 0.073)
       k.box(centre, 3.222, 1.936, 3.858, 0.47, 0.139, green)
-      k.sign(
-        centre,
-        3.212,
-        2.017,
-        3.628,
-        0.302,
-        'Morley Memorial Primary School',
-        'transparent',
-        '#f3f1db',
-        0,
-        { font: 'Arial,sans-serif', weight: 600 }
-      )
+      k.sign(centre, 3.212, 2.017, 2.672, 0.328, 'School office', 'transparent', '#f3f1db', 0, {
+        font: 'Arial,sans-serif',
+        weight: 600,
+      })
 
       // Small louvres in the high gable walls. The coloured courses
       // beneath continue round the office and classroom windows.
-      for (const x of [28.72, 36.88, 62.11]) {
-        const z = x > 60 ? 5.487 : 5.736
+      for (const [x, z, run, rise] of [
+        [28.72, 5.736, 4.18, 3.09],
+        [36.88, 5.736, 4.04, 3.09],
+        [62.11, 5.487, 3.75, 2.88],
+      ]) {
         k.box(x, 4.54, z, 1.13, 0.997, 0.163, 'stone:#d6ccb2')
         k.box(x, 4.54, z + 0.084, 0.951, 0.825, 0.086, 'metal:#39444a')
         for (let i = -2; i <= 2; i++) k.box(x, 4.54 + i * 0.135, z + 0.139, 0.894, 0.081, 0.084, pale, 0.22)
         for (const s of [-1, 1])
-          k.box(x + s * 1.947, 5.213, z + 0.033, 5.172, 0.18, 0.282, slate, 0, 0, -s * 0.644)
+          k.box(
+            x + (s * run) / 2,
+            3.67 + rise / 2,
+            z + 0.033,
+            Math.hypot(run, rise) + 0.1,
+            0.18,
+            0.282,
+            slate,
+            0,
+            0,
+            -s * Math.atan2(rise, run)
+          )
       }
       // Shallow flat cover beside the addition facing the back playground.
       k.box(38.58, 3.387, -31.22, 2.49, 0.19, 15.1, pale)

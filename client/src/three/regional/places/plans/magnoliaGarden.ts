@@ -8,6 +8,6 @@ export function at(x: number, z: number): Vec2 {
 }
 export default {
   homes: ['w172265142'],
-  bounds: [1943, 1982, 1961, 1996],
+  bounds: [1942, 1982, 1961, 1996],
   walls: [['screen', [at(1.1, 1.69), at(4.4, 1.69)], 0.27, 2.2]],
 } satisfies PlacePlan

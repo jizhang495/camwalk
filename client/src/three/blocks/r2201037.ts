@@ -81,17 +81,18 @@ function pediment(k: Kit) {
 // Historic raised entrance with a radial stained transom under the arch.
 function entrance(k: Kit) {
   const timber = '#63392a'
-  for (let i = 0; i < 5; i++) {
-    const top = (i + 1) * 0.153
-    k.box(0, (top - 0.12) / 2, 1.37 - i * 0.307, 3.16, top + 0.12, 0.316, 'stone:#bfae97')
+  for (let i = 0; i < 6; i++) {
+    const top = (i + 1) * 0.1275
+    k.box(0, (top - 0.12) / 2, 1.677 - i * 0.307, 3.16, top + 0.12, 0.316, 'stone:#bfae97')
   }
   k.box(0, 1.93, 0.047, 2.38, 2.34, 0.14, '#352a23')
   for (const side of [-1, 1]) {
-    const x = side * 0.552
-    k.box(x, 1.91, 0.123, 1.074, 2.25, 0.097, timber)
-    panel(k, x, 2.44, 0.179, 0.851, 0.91, 'glass:#6d8586')
-    for (const dx of [-0.22, 0.22]) {
-      k.box(x + dx, 1.37, 0.172, 0.367, 0.79, 0.042, '#80523b')
+    k.box(side * 0.967, 1.933, 0.119, 0.31, 2.34, 0.139, ashlar)
+    const x = side * 0.404
+    k.box(x, 1.91, 0.123, 0.79, 2.25, 0.097, timber)
+    panel(k, x, 2.44, 0.179, 0.627, 0.91, 'glass:#6d8586')
+    for (const dx of [-0.151, 0.151]) {
+      k.box(x + dx, 1.37, 0.172, 0.267, 0.79, 0.042, '#80523b')
       panel(k, x + dx, 2.44, 0.183, 0.034, 0.91, '#d5b580')
     }
     k.box(side * 0.125, 1.81, 0.228, 0.046, 0.31, 0.065, 'metal:#ba9761')
@@ -124,13 +125,14 @@ const model: BuildingDetail = {
   name: 'Hills Road Sixth Form College',
   aliases: [
     'HRSFC',
+    'Hills Road Assembly Hall',
     'The Robinson Theatre',
     'Robinson Theatre',
     'Linda Sinclair Building',
     'Margaret Ingram Guidance Centre',
   ],
   // West footway on Hills Road. Keep out of the private entrance drive.
-  view: [1291.1, 1732.5, 1273.8, 1743.4, 4.68],
+  view: [1289.85, 1728.9, 1274.4, 1744.3, 4.56],
   eaves,
   roofRise: 0,
   wall: brick,
@@ -193,21 +195,25 @@ const model: BuildingDetail = {
         const large = w > 2.12
         k.box(0, 7.44, 0.034, w + 0.08, 0.17, 0.23, ashlar)
         k.box(0, 4.132, 0.031, w + 0.058, 0.132, 0.134, ashlar)
-        if (edge === 38) glazedEntrance(k, 2.72, 3.31, steel, true)
+        if (edge === 38) k.at(0.223, 0, 0, 0, () => glazedEntrance(k, 2.72, 3.31, steel, true))
         else casement(k, 0, 2.58, w * (large ? 0.706 : 0.52), 2.22, large ? 3 : 1, true)
         casement(k, 0, 5.86, w * (large ? 0.706 : 0.52), 2.22, large ? 3 : 1, true)
       })
     }
     // Return classrooms, north range and inner walls. The assembly hall,
     // guidance centre and workshop party walls have no openings.
-    function classrooms(ring: typeof p, rows: [number, number, number?][]) {
-      for (const [edge, count, door] of rows)
+    // OSM w346038951 and w346038952 mark private links through the
+    // school. Align closed doors with both ends of each line. The
+    // teaching ranges and inner court stay separate from the street.
+    function classrooms(ring: typeof p, rows: [number, number, number?, number?][]) {
+      for (const [edge, count, door, shift = 0] of rows)
         elevation(k, ring, edge, (w) => {
           k.box(0, 7.41, 0.038, w, 0.18, 0.18, steel)
           const width = Math.min(2.24, (w / count) * 0.67)
           for (let i = 0; i < count; i++) {
             const x = w * ((i + 0.5) / count - 0.5)
-            if (i === door) k.at(x, 0, 0, 0, () => glazedEntrance(k, Math.min(width, 1.93), 2.73, steel, true))
+            if (i === door)
+              k.at(x + shift, 0, 0, 0, () => glazedEntrance(k, Math.min(width, 1.93), 2.73, steel, true))
             else casement(k, x, 1.958, width, 1.933, 3)
             casement(k, x, 5.742, width, 2.09, 3)
           }
@@ -227,7 +233,7 @@ const model: BuildingDetail = {
       [51, 5, 3],
       [52, 4],
       [53, 2],
-      [54, 5, 2],
+      [54, 5, 2, -0.732],
       [55, 3],
       [57, 1],
       [59, 5],
@@ -237,7 +243,7 @@ const model: BuildingDetail = {
       classrooms(holes[0], [
         [1, 7, 3],
         [5, 2],
-        [6, 1],
+        [6, 1, 0, -0.603],
         [8, 1],
         [9, 1],
         [10, 1],
@@ -246,7 +252,7 @@ const model: BuildingDetail = {
         [17, 5, 1],
         [23, 2],
         [25, 2],
-        [27, 6, 4],
+        [27, 6, 3, -0.195],
       ])
   },
 }

@@ -12,9 +12,9 @@ import plan, { at } from './plans/magnoliaGarden'
 // between the two wings. Fit those to the EA height range and the mapped
 // T footprint. Bay widths, port sizes, board spacing and colours estimated.
 // https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20081218/Agenda/Item%2010.2%20-%205%20Magnolia%20Close.pdf
-const plaster = 'render:#e8e6dc',
-  wood = 'plank:#9f8064',
-  zinc = 'zinc:#62676c',
+const plaster = 'plaster:#e8e6dc',
+  wood = 'matte:#9f8064',
+  zinc = 'metal:#666d73',
   glass = 'glass:#465865',
   trim = 'metal:#565953'
 
@@ -49,7 +49,10 @@ function chestnut(k: Kit) {
         k.box(x, 2.74 + h / 2, -i, 0.035, h, 0.029, '#82684e')
       }
     }
-    k.box(3.09, (low + high) / 2, -mid, 6.93, 0.16, Math.hypot(back - front, high - low) + 0.14, zinc, lean)
+    const length = Math.hypot(back - front, high - low)
+    k.box(3.09, (low + high) / 2, -mid, 6.93, 0.16, length + 0.14, zinc, lean)
+    for (let i = -6; i <= 6; i++)
+      k.box(3.09 + i * 0.521, (low + high) / 2 + 0.102, -mid, 0.038, 0.062, length + 0.086, zinc, lean)
   }
   roof(-0.03, 16.37, 3.29, 6.11)
   roof(16.37, 21.67, 6.11, 5.94)
@@ -72,7 +75,7 @@ function chestnut(k: Kit) {
     }
     k.box(-8.18, 1.368, 0.027, 3.27, 2.777, 0.114, wood)
     light(k, -7.04, 0.564, 0.2, 2.14, 1)
-    k.box(-8.081, 1.188, 0.111, 1.172, 2.426, 0.118, 'plank:#77513b')
+    k.box(-8.081, 1.188, 0.111, 1.172, 2.426, 0.118, 'matte:#77513b')
     k.box(-7.618, 1.097, 0.217, 0.032, 0.638, 0.071, 'metal:#c2c4bc')
     light(k, -2.99, 2.108, 1.725, 0.44, 3)
     light(k, -18.75, 2.6, 0.133, 2.29, 3)

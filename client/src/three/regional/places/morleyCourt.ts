@@ -14,9 +14,9 @@ import plan, { at } from './plans/morleyCourt'
 // photograph. Bay count, end lights and the extent of parking estimated.
 // There is just a narrow strip between west wall and pavement.
 // https://search.savills.com/property-detail/gbcarecal120030l
-const brick = 'brick:#bc8768',
-  red = 'brick:#9f5742',
-  tile = 'tile:#615047',
+const brick = 'brick:#e0b899',
+  red = 'brick:#c79072',
+  tile = 'slate:#b9a79a',
   green = 'enamel:#365345',
   light = 'enamel:#e8e6dc',
   glass = 'glass:#46545e'
@@ -74,7 +74,7 @@ function porch(k: Kit, u: number) {
 // Roof houses emerge from the pitched surfaces, at the same positions
 // over the casements in the wall below.
 function dormer(k: Kit, x: number) {
-  k.box(x, 4.735, -1.32, 1.814, 2.078, 2.268, 'plank:#dbd9cb')
+  k.box(x, 4.735, -1.32, 1.814, 2.078, 2.268, 'matte:#dbd9cb')
   k.box(x, 4.117, -0.147, 1.945, 0.083, 0.35, 'metal:#5a615b')
   k.at(x, 0, -0.182, 0, () => casement(k, 0, 4.913, 1.354, 1.303, 2))
   k.tri([x - 0.897, 5.763, -0.179], [x + 0.897, 5.763, -0.179], [x, 6.36, -0.179], light)

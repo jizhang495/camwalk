@@ -9,8 +9,8 @@ import type { BuildingDetail } from './types'
 // https://friendsofrockroadlibrary.wordpress.com/wp-content/uploads/2014/10/rock_road_library4.pdf
 // The mapped footprint is rectangular. Depths, light-well positions, colours,
 // and divisions of the side windows are estimates. See also places/rockRoadGarden.
-const brick = 'brick:#b2745e',
-  dress = 'stone:#dbd5c7',
+const brick = 'brick:#ebc8a7',
+  dress = 'portland:#fff8eb',
   steel = 'enamel:#e8e6d9',
   frame = 'metal:#3b4040',
   glass = 'glass:#516673',
@@ -86,7 +86,7 @@ function rockRoad(k: Kit, w: number) {
   // The central face stands proud of both wings. Leave deep openings in
   // its face for the three high lights instead of glazing over a flat wall.
   k.box(0, 0.55, 0.117, centre, 1.31, 0.278, brick)
-  k.box(0, 0.161, 0.159, centre + 0.043, 0.316, 0.247, 'brick:#8b5947')
+  k.box(0, 0.161, 0.159, centre + 0.043, 0.316, 0.247, 'brick:#bd967a')
   for (const s of [-1, 1]) {
     k.box(s * 3.143, 2.705, 0.117, 1.074, 3, 0.278, brick)
     k.box(s * 1.068, 2.705, 0.117, 0.406, 3, 0.278, brick)
@@ -107,9 +107,9 @@ function rockRoad(k: Kit, w: number) {
   for (const s of [-1, 1]) k.box(s * 3.14, 5.359, 0.011, 1.132, 0.112, 0.574, dress)
   k.box(0, 5.924, 0.02, 5.32, 0.112, 0.573, dress)
   k.box(0, 5.238, 0.28, 1.51, 0.518, 0.132, dress)
-  k.sign(0, 5.238, 0.352, 1.17, 0.373, '1935', 'transparent', '#84796b', 0, {
+  k.sign(0, 5.238, 0.352, 1.17, 0.373, '1935', 'transparent', '#312e27', 0, {
     tracking: 0.15,
-    weight: 500,
+    weight: 700,
   })
   // Notice case by the entrance. Its contents vary.
   k.box(3.133, 2.095, 0.317, 0.783, 1.143, 0.139, frame)
@@ -124,7 +124,7 @@ const model: BuildingDetail = {
   id: 'w171422730',
   name: 'Rock Road Library',
   view: [1668.4, 1972.83, 1683.15, 1968.8, 2.72],
-  wall: 'brick:#ad6955',
+  wall: 'brick:#eac8a6',
   roof: 'metal:#787771',
   eaves: deck,
   roofRise: 0,

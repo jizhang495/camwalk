@@ -172,7 +172,7 @@ export default {
         [11, 2.81],
       ],
       homes: [
-        ['w176957752', 'R', { edge: 4, paint: '#2d393e' }],
+        ['w176957752', 'R', { edge: 4, paint: '#2d393e', bay: { at: 0.61, wide: 2.62 } }],
         ['w176957754', 'L', { edge: 0, paint: '#264b53', garden: 'privet' }],
       ],
     },

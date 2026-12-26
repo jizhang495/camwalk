@@ -56,7 +56,13 @@ export default {
       doorStyle: 'stained',
       paving: 'gravel',
       homes: [
-        ['w172152137', 'L', { garden: 'open', drive: 'front', paint: green }],
+        // The lane runs directly beside the west wall. Bring the gravel
+        // path a little farther into the front garden.
+        [
+          'w172152137',
+          'L',
+          { door: 2, upperWindows: [[0.273, 0.95, 1]], garden: 'open', drive: 'none', paint: green },
+        ],
         ['w174446712', 'R', { garden: 'open', drive: 'none' }],
       ],
     },
@@ -245,7 +251,14 @@ export default {
               16: { paint: '#422f29' },
               17: { paint: blue, garden: 'hedge' },
               18: { garden: 'wall', paint: '#713f32' },
-              19: { paint: '#354a47' },
+              19: {
+                paint: '#354a47',
+                bay: { at: 0.611, wide: 2.46 },
+                upperWindows: [
+                  [0.204, 0.83, 1],
+                  [0.611, 1.55, 2],
+                ],
+              },
             },
           },
         ],

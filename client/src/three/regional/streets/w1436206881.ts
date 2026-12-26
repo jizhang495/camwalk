@@ -24,15 +24,15 @@ export default {
         trim: '#756d69',
         canopy: 'none',
         usual: ['.'],
-        // The 1.35 m path follows the gap, 1.45 m at the narrow end,
+        // The 1.35 m path follows the gap, 1.39 m at the narrow end,
         // between this room and the Linda Sinclair classrooms. Turn in
         // the inner court to the middle door of the 1935 assembly hall.
         // Paving is estimated. Both building outlines are unchanged.
         paths: [
           [
             [15.04, -1.43],
-            [15.31, 17.92],
-            [15.36, 19.38],
+            [15.28, 17.92],
+            [15.33, 19.38],
             [25.32, 20.53],
             [26.27, 28.11],
           ],
