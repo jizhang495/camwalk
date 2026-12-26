@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Peterhouse Hostel entrance façade",
+      "address": "Trumpington Street, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0004/P4240781.html",
+      "windows": "The 24 April 2000 photograph shows T. H. Lyon's 1926 hostel from the lawn. There are four sash axes, a white plinth and string courses, a parapet with corner urns and four low attic lights. The stone arch and arms are on the lower north wing."
+    },
+    {
+      "name": "Hostel entrance and elevations",
+      "source": "https://www.usmodernist.org/AJUK/AJUK-1927-08-10.pdf#page=16",
+      "windows": "The Architects' Journal, 10 August 1927, PDF pages 16 and 23–24. The entrance elevation gives the circular ornaments, grille and moulded arch below a tall stair window. The street photographs show the companion south wing. The rear photograph shows the two-bay, four-storey gabled projection with a high string and paired ball finials."
+    }
+  ],
+  "issues": [
+    "Heights of the side ranges and parapet are scaled from the photographs against the mapped frontage and 14.8 m survey ridge. Unseen return openings and rear service details remain estimates. The arms and mouldings are simplified in relief.",
+    "The ground-floor shutters visible in 1927 are omitted following the later view. The model keeps the street opening gated on the mapped footprint. The lower link to the Master's Lodge belongs to w151554008."
+  ]
+}
