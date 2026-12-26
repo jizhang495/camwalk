@@ -78,14 +78,16 @@ export default {
   // Grass at the kerb, along the green and between the drives, a telegraph pole and a lamp in it, and cars
   // beside the green: https://www.rightmove.co.uk/properties/161599868. Their places are estimates.
   verges: [
-    [0, -1, 7, 32],
+    [0, -1, 7, 27.5],
     [1, -1, 0.1, 9.9],
-    [2, -1, 0.1, 9.6],
-    [7, -1, 0.2, 42],
+    [2, -1, 0.1, 5.4],
+    [7, -1, 0.2, 4.3],
+    [7, -1, 7.8, 12.2],
+    [7, -1, 18.9, 42],
     [2, 1, 1, 9],
     [6, 1, 1.6, 6.3],
     [7, 1, 11.1, 14.7],
-    [7, 1, 16.3, 22],
+    [7, 1, 18.6, 22],
   ],
   posts: [
     [2, 1, 5, 'pole'],
