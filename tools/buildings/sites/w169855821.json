@@ -9,11 +9,19 @@
     {
       "name": "Inspection of 17 March 2026",
       "source": "https://reports.ofsted.gov.uk/provider/21/110839"
+    },
+    {
+      "name": "School grounds and eastern pitch",
+      "source": "https://www.openstreetmap.org/way/4040900"
+    },
+    {
+      "name": "Playground by Russell Court, New Town and Glisson Road appraisal, 2012",
+      "source": "https://www.greatercambridgeplanning.org/media/oi2fbcnx/new-town-and-glisson-road-conservation-area-appraisal.pdf#page=21"
     }
   ],
   "issues": [
-    "Only the outline, the heights and the two courts are surveyed. The brick, roof finish, windows, entrance and its name board are estimated.",
-    "The boundary to Coronation Street and the playgrounds are not modelled."
+    "The ranges and two internal courtyards follow the surveyed outline and heights. The brick, roof finish, windows, entrance and its name board are estimated.",
+    "The fence follows the mapped school grounds with small offsets for footways. Its construction, entrance position, yard surfaces and games markings are estimates."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }
