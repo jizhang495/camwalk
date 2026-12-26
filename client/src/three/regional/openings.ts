@@ -15,6 +15,7 @@ import { timberId, timberJetty, timberRing } from './bridgeRowPlan'
 import { economicsCeilings } from './economicsPlan'
 import { peterRing } from './boathousePlan'
 import { hamiltonsRing } from './hamiltonPlan'
+import { gardenId, gardenRing, shedId, shedRing } from './tramYardPlan'
 import { boatRings } from './kimberleyBoatsPlan'
 import { richmondCeilings, richmondRings } from './richmondYards'
 import { kimberleyRings } from './kimberleyCorners'
@@ -102,6 +103,9 @@ if (timber.length === 6) openRings.set(timberId, timberRing(timber))
 // The boathouse of Peterhouse and The Hamiltons are narrower than their outlines.
 openRings.set('w14021911', peterRing)
 openRings.set('w166369116', hamiltonsRing)
+// The Tram Shed leaves room for the gates beside it, and Garden Court fills a notch of the map.
+openRings.set(shedId, shedRing)
+openRings.set(gardenId, gardenRing)
 // The flats on Davy Road are shallower than their outlines and stand apart from their stores.
 for (const [id, walls] of davyRings) openRings.set(id, walls)
 // The corner door of 25 Northampton Street cuts its outline, and the shop windows of 21 to 24 bow out.

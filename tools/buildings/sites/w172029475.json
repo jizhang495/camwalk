@@ -1,0 +1,13 @@
+{
+  "frontages": [
+    {
+      "name": "Garden Court",
+      "address": "Garden Court, Adam and Eve Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6766239",
+      "windows": "John Sutton’s view of 1 March 2021 and Tiger’s of 26 November 2021 show the white bay towers with grey panels, the red-brown timber windows and shutters, the zinc dormers, the south gable and the garden wall with grey railings. https://www.geograph.org.uk/photo/7028675 https://www.geograph.org.uk/photo/6588923"
+    }
+  ],
+  "issues": [
+    "Both views look along the street, so the spacing of the towers is scaled from them. The front is drawn through to Adam & Eve Court, where the map leaves a notch, because the height survey and both photographs show no gap. The garden side is an estimate. The rusty vent pipe of March 2021 was gone in November and is left out."
+  ]
+}
