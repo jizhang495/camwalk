@@ -424,6 +424,9 @@ function laneFront(k: Kit, site: Feature) {
     const door = opening(at(laneDoor), 0.92, g + 0.1, g + 2.12, 0.1)
     masonry(k, w, base, 5, gault, [...sashes, ...low, blind, door], white)
     k.box(blind.x, 3.85, -0.075, 0.8, 1.3, 0.012, gault)
+    // The recess is lined with brick.
+    for (const t of [-1, 1]) k.box(blind.x + t * 0.396, 3.85, -0.034, 0.008, 1.3, 0.07, gault)
+    k.box(blind.x, 3.204, -0.034, 0.8, 0.008, 0.07, gault)
     dressings(k, blind, dark, false)
     for (const o of sashes) {
       joinery(k, o, { cols: 3, rows: 4, sash: true })
@@ -669,7 +672,7 @@ function kiln(k: Kit, site: Feature) {
       [-1.9, 3.1, 1.7, 1.1],
       [1.6, 2.2, 2.2, 0.9],
     ])
-      flat(k, patch(x, y, u, v), 'stock:#d6bba8', [0, 0, 1])
+      flat(k, patch(x, y, u, v), 'stock:#d3c8b6', [0, 0, 1])
   })
   elevation(k, site, p[3], p[4], (w, base, grade) => {
     const o = opening(3.1, 0.72, 2.75, 3.95, 0.08)
@@ -680,7 +683,7 @@ function kiln(k: Kit, site: Feature) {
       [-2.4, 3.2, 2.6, 1.2],
       [0.6, 2.9, 1.7, 1.5],
     ])
-      flat(k, patch(x, y, u, v), 'stock:#d6bba8', [0, 0, 1])
+      flat(k, patch(x, y, u, v), 'stock:#d3c8b6', [0, 0, 1])
     k.cyl(-0.2, (eaves + grade(-0.2)) / 2, 0.08, 0.045, 0.045, eaves - grade(-0.2), iron, 8)
   })
   const width = Math.hypot(b[0] - a[0], b[1] - a[1]) / 2,
@@ -749,14 +752,21 @@ function kiln(k: Kit, site: Feature) {
           along = dot(f, e)
         return [along, Math.sqrt(Math.max(0, dot(f, f) - along * along))]
       }
-      for (const tri of [
-        [A, B, C],
-        [A, C, D],
-      ]) {
-        const m = cross(minus(tri[1], tri[0]), minus(tri[2], tri[0]))
-        if (Math.hypot(...m) < 1e-5) continue
-        const order = dot(m, out) > 0 ? tri : [tri[0], tri[2], tri[1]]
-        k.tri(order[0], order[1], order[2], tiles, [run(order[0]), run(order[1]), run(order[2])])
+      // The skirt sweeps up to the hips. Six rings keep its shading even.
+      const rings = 6
+      const between = (p: Point, q: Point, f: number) => p.map((v, c) => v + (q[c] - v) * f) as Point
+      for (let ring = 0; ring < rings; ring++) {
+        const [f, g] = [ring / rings, (ring + 1) / rings]
+        const [P, Q, R, S] = [between(A, D, f), between(B, C, f), between(B, C, g), between(A, D, g)]
+        for (const tri of [
+          [P, Q, R],
+          [P, R, S],
+        ]) {
+          const m = cross(minus(tri[1], tri[0]), minus(tri[2], tri[0]))
+          if (Math.hypot(...m) < 1e-5) continue
+          const order = dot(m, out) > 0 ? tri : [tri[0], tri[2], tri[1]]
+          k.tri(order[0], order[1], order[2], tiles, [run(order[0]), run(order[1]), run(order[2])])
+        }
       }
       k.rod(...D, ...C, 0.055, 'metal:#b9bcb8', 5)
       const turn = (q: Point) => Math.atan2(q[2] + drum, q[0])
