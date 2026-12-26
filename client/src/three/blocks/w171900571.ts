@@ -24,7 +24,7 @@ const leaves = ['enamel:#5a3a2c', 'enamel:#33495a', 'enamel:#6c2f2d', 'enamel:#3
 const model: BuildingDetail = {
   id: 'w171900571',
   name: '13 James Street',
-  view: [1003.6, -400.5, 992.2, -396, 2.8],
+  view: [999, -414, 991.5, -403, 2.8],
   wall: brick,
   roof: tile,
   eaves: 5.4,

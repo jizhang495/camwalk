@@ -4,7 +4,7 @@ import { foliage, leafyShrub } from '../plants'
 import { pipe, plot, rect, rooflight, side, sides, type Plot } from '../regional/fitzroyParts'
 import { cover, level, type Hole } from '../regional/fitzroySouthParts'
 import { passage, planters } from '../regional/paradisePlan'
-import { at, black, cream, door, front, main, otherWalls, painted, returns, sash, small, stack, wall } from '../regional/paradiseParts'
+import { at, black, cream, door, front, main, otherWalls, painted, pave, returns, sash, small, stack, wall } from '../regional/paradiseParts'
 import { wallIvy } from '../regional/wallIvy'
 import type { BuildingDetail } from './types'
 
@@ -38,7 +38,7 @@ const barred = (x: number, y: number, leaf: string): Hole => ({
     for (const v of [0.1, 0.92, 2.02]) k.box(x, y + v, -0.05, 0.86, v > 0.5 && v < 1.5 ? 0.16 : 0.18, 0.06, leaf)
     for (let i = 1; i < 6; i++) k.box(x - 0.42 + i * 0.14, y + 1.05, -0.055, 0.055, 2, 0.05, leaf)
     k.box(x, y + 0.93, -0.01, 0.26, 0.06, 0.02, 'metal:#c0a45f')
-    k.box(x, y - 0.13, 0, 0.96, 0.26, 0.24, 'stone:#a9a296')
+    k.box(x, y - 0.13, 0, 0.96, 0.26, 0.24, 'matte:#bdb7aa')
   }),
 })
 /** Trellis of thin slats on the wall. */
@@ -69,6 +69,7 @@ function newer(k: Kit, p: Plot, top: (q: Vec2) => number) {
   for (const [a, b] of [[[l, 0], [l, back]], [[r, back], [r, 0]]] as [Vec2, Vec2][]) wall(k, a, b, base, low + 0.02, brick)
   level(k, [[l, 0.02], [r, 0.02], [r, back - 0.02], [l, back - 0.02]], low, 'matte:#b9b0a0')
   k.box((l + r) / 2 + 0.1, low + 0.12, 0.012, r - l + 1.9, 0.24, 0.02, 'stock:#a88e76')
+  pave(k, [[l, 0], [r, 0], [r, back], [l, back]], 'asphalt:#5a5a5c')
   round(k, r + 0.68, y(12.8) + 1.42)
   side(k, [l, 0], [l, back], () => round(k, 1.1, y(l) + 1.42))
   trellis(k, 2, y(2) + 2.42, 1.3, 0.34)
@@ -110,7 +111,7 @@ const model: BuildingDetail = {
   id: 'w171152274',
   name: '37–41 Paradise Street',
   aliases: ['Sarnia'],
-  view: [962.5, -203.8, 966.9, -193.4, 2.8],
+  view: [969, -200.5, 973.7, -190.8, 2.8],
   wall: brick,
   roof: tile,
   eaves: eave,

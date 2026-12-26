@@ -65,7 +65,7 @@ function street(k: Kit, p: Plot) {
       k.box(dx, foot + 2.3, -0.33, dw, 0.09, 0.06, 'wood:#46301f')
       plate(k, shape(dx - 0.4, foot + 2.38, dx + 0.4, foot + 2.42, { pointed: true, rise: 0.44 }), [], dim, -0.34)
       k.box(dx + 0.36, foot + 1.05, -0.32, 0.05, 0.14, 0.05, 'metal:#3a3b3b')
-      k.box(dx, foot - 0.1, -0.1, dw - 0.02, 0.24, 0.6, 'stone:#a9a296')
+      k.box(dx, foot - 0.1, -0.1, dw - 0.02, 0.24, 0.6, 'matte:#bdb7aa')
     },
   }
   const gable: Vec2[] = [[0, base], [w, base], [w, eave + 0.55], [w - 0.3, eave + 0.72], [half, crest], [0.3, eave + 0.72], [0, eave + 0.55]]
@@ -138,7 +138,7 @@ const model: BuildingDetail = {
   id: 'w171282496',
   name: 'Jubilee Hall',
   aliases: ['11 Grafton Street'],
-  view: [982.7, -136.4, 985, -142.2, 5],
+  view: [977.5, -141.6, 985.3, -142.8, 5],
   wall: 'stock:#d9cbab',
   roof: clay,
   eaves: eave,

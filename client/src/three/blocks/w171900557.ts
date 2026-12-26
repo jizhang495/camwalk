@@ -17,7 +17,7 @@ import type { BuildingDetail } from './types'
 // No photograph was found. The outline and roofs follow the map and the 2019
 // survey, which also shows the canopy on the south front. The places of windows
 // and doors and the details of the canopies are estimates.
-const gault = 'gault:#b8ab93',
+const gault = 'gault:#aa9e89',
   white = 'enamel:#efede6',
   lead = 'metal:#7d8788',
   rough = 'gault:#bfb094',
@@ -67,7 +67,7 @@ const model: BuildingDetail = {
   id: 'w171900557',
   name: 'Grafton House',
   aliases: ['64 Maids Causeway'],
-  view: [938.5, -376, 943.5, -391.8, 3.6],
+  view: [967, -383, 958.7, -393.6, 3.6],
   wall: gault,
   roof: welsh,
   eaves: e,
@@ -95,7 +95,8 @@ const model: BuildingDetail = {
         at(2.9, grade(3) + 0.75, 1.15, 2.05, tall),
         french(7.95, y), french(11.05, y),
         ...[15.8, 19.2, 22.4].map((x) => at(x, grade(x) + 0.75, 1.1, 2, tall)),
-        ...[2.9, 7.95, 11.05, 15.8, 19.2, 22.4].map((x) => at(x, 4, 1.05, 1.75, tall)),
+        // The appraisal counts three windows below and two above, taken here as the west half.
+        ...[4.4, 9.5, 15.8, 19.2, 22.4].map((x) => at(x, 4, 1.05, 1.75, tall)),
       ])
       veranda(k, mid, y, canopy.r - canopy.l, canopy.out, 2.95, canopy.bays)
       k.box(main1 / 2, 3.62, 0.02, main1, 0.14, 0.07, small('gault:#c9bca1'))

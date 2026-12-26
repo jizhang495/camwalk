@@ -3,7 +3,7 @@ import type { Kit } from '../kit'
 import { panes, pipe, plot, rect, side, sides, type Plot } from '../regional/fitzroyParts'
 import { cover, level, light, oriel, Roof, type Hole } from '../regional/fitzroySouthParts'
 import { mews } from '../regional/paradisePlan'
-import { arc, at, black, front, lean, main, masonry, otherWalls, returns, sash, shape, wall, wing } from '../regional/paradiseParts'
+import { arc, at, black, front, lean, main, masonry, otherWalls, pave, returns, sash, shape, wall, wing } from '../regional/paradiseParts'
 import type { BuildingDetail } from './types'
 
 // 20 to 27 Paradise Street, a mews of about 1985: brick bays with small cross
@@ -18,7 +18,7 @@ const brick = 'gault:#cdb283',
   tile = 'slate:#6f665c',
   red = 'enamel:#6e3236',
   white = 'enamel:#ecebe4',
-  concrete = 'stone:#b5ada0',
+  concrete = 'matte:#c4bcae',
   glass = 'glass:#54626c'
 const { ports, posts, deep, low } = mews
 const eave = 6,
@@ -47,6 +47,7 @@ function port(k: Kit, p: Plot, [l, r]: Vec2, i: number) {
   // Bin store between the doors and a meter box.
   if (i) k.box((l + r) / 2, y + 0.7, -deep + 0.05, 1.6, 1.4, 0.08, 'enamel:#5b2a2c')
   level(k, [[l, back], [r, back], [r, deep], [l, deep]], low, 'matte:#c9c0ae')
+  pave(k, [[l, 0], [r, 0], [r, deep], [l, deep]], 'concrete:#a8a49a')
   k.box((l + r) / 2, low + 0.12, -back - 0.06, r - l, 0.3, 0.3, concrete)
   for (const x of posts.filter((x) => x > l && x < r)) {
     k.cyl(x, (base + low) / 2, -0.42, 0.15, 0.15, low - base, concrete, 14)
@@ -96,7 +97,7 @@ function street(k: Kit, p: Plot, top: (q: Vec2) => number) {
 const model: BuildingDetail = {
   id: 'w171152268',
   name: '20–27 Paradise Street',
-  view: [1052, -169.5, 1040.9, -159.4, 3.6],
+  view: [1052.5, -162.8, 1044.7, -156.8, 3.4],
   wall: brick,
   roof: tile,
   eaves: eave,

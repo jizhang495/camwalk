@@ -17,7 +17,7 @@ import type { BuildingDetail } from './types'
 // Widths are measured in the photograph of 2026 and roof heights in the 2019
 // survey. The south and rear walls are estimates.
 const brick = 'gault:#dccd9e',
-  stone = 'portland:#f1e4ca',
+  stone = 'matte:#e4d6bb',
   frame = 'enamel:#717c79',
   board = 'enamel:#636b6a',
   glass = 'glass:#3c444b',
@@ -155,7 +155,7 @@ function office(x: number, y: number): Hole {
       masonry(k, rect(l + 1.18, y - 0.3, r, y + 1.06), [], brick, -0.02)
       k.box((l + 1.18 + r) / 2, y + 1.1, -0.02, 0.68, 0.1, 0.16, stone)
       panes(k, (l + 1.18 + r) / 2, (y + 1.15 + 2.1) / 2, -0.16, 0.6, 0.95 - y, 4, 6, frame, { bar: 0.014, stile: 0.06, glass })
-      k.box(d, y - 0.1, -0.04, 1.05, 0.22, 0.34, 'stone:#a9a296')
+      k.box(d, y - 0.1, -0.04, 1.05, 0.22, 0.34, 'matte:#bdb7aa')
     },
   }
 }
@@ -184,7 +184,7 @@ function side4(x: number, y: number): Hole {
       k.box(d, (y + 2.33) / 2, z, r - m, 2.33 - y, 0.05, frame)
       k.box(m + 0.04, (y + 2.33) / 2, z + 0.05, 0.08, 2.33 - y, 0.09, frame)
       panes(k, d + 0.03, y + 1.78, z + 0.03, 0.66, 0.68, 3, 3, frame, { stile: 0.04, bar: 0.02, glass })
-      k.box(d, y - 0.12, -0.02, r - m + 0.1, 0.24, 0.42, 'stone:#a9a296')
+      k.box(d, y - 0.12, -0.02, r - m + 0.1, 0.24, 0.42, 'matte:#bdb7aa')
     },
   }
 }
@@ -265,7 +265,7 @@ const model: BuildingDetail = {
   id: 'w171900531',
   name: 'Co-operative Funeral Services',
   aliases: ['Cambridge Funeralcare', '28–34 James Street'],
-  view: [993.5, -379.6, 1003.4, -376.6, 3.6],
+  view: [996.2, -376.8, 1003.3, -376.6, 3.6],
   wall: 'stock:#e6dcb8',
   roof: welsh,
   eaves: eave,

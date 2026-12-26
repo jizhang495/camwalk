@@ -81,7 +81,7 @@ function street(k: Kit, p: Plot, top: (q: Vec2) => number) {
   for (const x of [38.52, 39.92]) k.box(x, y(x) + 2.42, 0.02, 1.2, 0.07, 0.06, white)
   pipe(k, 43.1, base, 5.8, 0.09, black)
   pipe(k, 29.62, base, 4.9, 0.08, black)
-  for (const [x, w] of [[35.6, 0.5], [43.95, 0.48]]) k.box(x, y(x) + 0.42, 0.06, w, 0.62, 0.2, 'enamel:#e4e2db')
+  for (const [x, w] of [[35.6, 0.42], [43.95, 0.46]]) k.box(x, y(x) + 0.42, 0.06, w, 0.58, 0.18, white)
   // Black foot of the lower houses, between the doors.
   const gaps = [yard + 1.05 - 0.45, ...doors.map(([x]) => x), 30.42, yard + 9.4].sort((a, b) => a - b)
   let from = yard

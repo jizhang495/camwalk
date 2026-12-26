@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import type { Kit } from '../kit'
+import { terrain, type Kit } from '../kit'
 import { panes, rect, sides, type Plot } from './fitzroyParts'
 import { masonry, Roof, wall as face, type Eave, type Hole } from './fitzroySouthParts'
 export { masonry } from './fitzroySouthParts'
@@ -14,13 +14,13 @@ import { plate, type Point } from './magdaleneRiver'
 export const sooty = 'gault:#b3a283',
   pale = 'gault:#d9c9a4',
   painted = 'paintedStock:#f1efe8',
-  redBrick = 'gault:#b5613f',
+  redBrick = 'gault:#a95c42',
   cream = 'enamel:#f0ede4',
   welsh = 'slate:#8b8c90',
   clay = 'slate:#a07a68',
   black = 'metal:#2b2d2e',
   dim = 'glass:#3a4550',
-  stone = 'portland:#dccfb4'
+  stone = 'matte:#ddd0b6'
 const pot = 'matte:#b5623f'
 
 /** Tint of a finish for blocks and faces that take no factor. */
@@ -163,7 +163,7 @@ export type Leaf = Head & {
 /** Door in its opening, H metres high up to the springing. */
 export function door(x: number, y: number, w: number, h: number, o: Leaf): Hole {
   const [l, r] = [x - w / 2, x + w / 2],
-    { leaf, frame = cream, face = 'six', light = 0, fill = dim, jamb = sooty, deep = 0.16, step = 'stone:#a9a296', rise = 0 } = o,
+    { leaf, frame = cream, face = 'six', light = 0, fill = dim, jamb = sooty, deep = 0.16, step = 'matte:#bdb7aa', rise = 0 } = o,
     ring = shape(l, y - 0.35, r, y + h, o)
   return {
     l,
@@ -322,4 +322,9 @@ export function quoins(k: Kit, x: number, dir: 1 | -1, low: number, high: number
       t = Math.min(high, y + step)
     masonry(k, dir > 0 ? rect(x, y, x + w, t) : rect(x - w, y, x, t), [], tint, out)
   }
+}
+
+/** Paving inside the outline, under an open ground floor. */
+export function pave(k: Kit, ring: Vec2[], tint: string) {
+  if (k.scope === 'district') terrain(k, () => k.convexGround(ring.map(([s, d]): Vec2 => [s, -d]), 0.006, tint))
 }

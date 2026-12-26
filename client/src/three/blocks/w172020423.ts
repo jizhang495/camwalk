@@ -4,7 +4,7 @@ import { panes, pipe, plot, rect, side, sides, type Plot } from '../regional/fit
 import { cover, facing, glazing, level, light, type Hole } from '../regional/fitzroySouthParts'
 import { plate, type Point } from '../regional/magdaleneRiver'
 import { metalRow } from '../regional/paradisePlan'
-import { at, front, main, otherWalls, returns, sash, small, wall } from '../regional/paradiseParts'
+import { at, front, main, otherWalls, pave, returns, sash, small, wall } from '../regional/paradiseParts'
 import type { BuildingDetail } from './types'
 
 // 80 to 86 Paradise Street, four town houses of the 2010s in a stepped row:
@@ -94,6 +94,10 @@ function street(k: Kit, p: Plot) {
       for (let u = 0; u < 5; u++) for (let v = 0; v < 6; v++) k.box(x + (u - 2) * 0.32 + (v % 2 ? 0.16 : 0), 0.75 + v * 0.26, 0.004, 0.13, 0.13, 0.02, 'matte:#2f2c29')
     }
   })
+  pave(k, [[-7.86, -2.46], [-3.76, -2.42], [-3.76, back], [-7.76, back]], 'pavers:#bcae98')
+  pave(k, [[-3.76, -1.75], [0, -1.2], [0, back], [-3.76, back]], 'pavers:#bcae98')
+  pave(k, [[0, 0], [3.76, 0], [3.76, back], [0, back]], 'pavers:#bcae98')
+  pave(k, [[3.76, 0.63], [6.55, 0.62], [8.39, 1.86], [8.3, back], [3.76, back]], 'pavers:#bcae98')
   for (let i = 0; i < 4; i++) {
     const [l, , d] = fins[i],
       r = fins[i + 1][1]
@@ -104,7 +108,7 @@ function street(k: Kit, p: Plot) {
 const model: BuildingDetail = {
   id: 'w172020423',
   name: '80–86 Paradise Street',
-  view: [1040.5, -159.3, 1049, -168.4, 4.6],
+  view: [1040.5, -159.3, 1051.4, -171.3, 4.6],
   wall: brick,
   roof: 'metal:#7d8486',
   eaves: 8.8,

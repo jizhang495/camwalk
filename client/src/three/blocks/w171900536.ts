@@ -45,7 +45,7 @@ const shopFront = (l: number, r: number, y: number, base: number): Hole => ({
 const model: BuildingDetail = {
   id: 'w171900536',
   name: '35–37 James Street',
-  view: [992, -397.5, 1000.9, -399.4, 3.2],
+  view: [994, -388.5, 1001.3, -397, 3.2],
   wall: gault,
   roof: welsh,
   eaves: 6.6,

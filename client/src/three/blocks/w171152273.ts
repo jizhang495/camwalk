@@ -66,7 +66,7 @@ function wings(k: Kit, x: number, y: number) {
     k.cyl(x + s * 0.1, y + 1.95, z + 0.05, 0.07, 0.07, 0.02, 'wood:#3f2a1b', 12, Math.PI / 2)
   }
   k.box(x, y + 1.02, z + 0.035, 0.02, 2, 0.02, 'wood:#3f2a1b')
-  k.box(x, y - 0.14, -0.06, w - 0.02, 0.28, 0.3, 'stone:#a9a296')
+  k.box(x, y - 0.14, -0.06, w - 0.02, 0.28, 0.3, 'matte:#bdb7aa')
 }
 
 /** The window over the door: a band of lights across an ellipse. */
