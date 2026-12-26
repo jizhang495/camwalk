@@ -39,7 +39,13 @@ export function windowBox(k: Kit, x: number, sill: number, w: number, tint = '#4
   k.box(x, sill + 0.12, 0.17, w, 0.2, 0.2, tint)
   const n = Math.max(3, Math.round(w / 0.24))
   for (let i = 0; i < n; i++)
-    spray(k, x + ((i + 0.5) / n - 0.5) * (w - 0.08), sill + 0.22 + ((i + seed) % 2) * 0.03, 0.17, 0.2 + ((i + seed) % 3) * 0.03)
+    spray(
+      k,
+      x + ((i + 0.5) / n - 0.5) * (w - 0.08),
+      sill + 0.22 + ((i + seed) % 2) * 0.03,
+      0.17,
+      0.2 + ((i + seed) % 3) * 0.03
+    )
 }
 
 /** Round basket of flowers on a bracket. */

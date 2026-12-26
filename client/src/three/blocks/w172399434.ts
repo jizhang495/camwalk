@@ -3,7 +3,6 @@ import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
 import {
   archedDoor,
-  black,
   front,
   gauged,
   guard,
@@ -21,7 +20,7 @@ import { stack } from '../regional/magdaleneStreet'
 import { joints, row } from '../regional/mitrePlan'
 import { rect, windowBox } from '../regional/mitreParts'
 import { brick, cellarGuard, ink, paint, paintedSash, steps } from '../regional/portugalRow'
-import { downpipe, paveWay } from '../regional/quaysideParts'
+import { downpipe, outline, paveWay } from '../regional/quaysideParts'
 import { along, strip } from '../regional/wallFrame'
 import { walkHeight } from '../walkHeight'
 import type { BuildingDetail } from './types'
@@ -38,7 +37,7 @@ import type { BuildingDetail } from './types'
 const eaves = 9.75,
   crown = 10.65,
   ridge = 2.75,
-  blue = 'enamel:#4b5f78'
+  blue = 'enamel:#64788c'
 
 const model: BuildingDetail = {
   id: 'w172399434',
@@ -94,12 +93,22 @@ const model: BuildingDetail = {
         doorFoot = ground(mid[0]) + 0.42
       const shop = { x: mid[1], sill: shopFoot + 1.05, w: 1.75, h: 1.75, arch: 0.13 },
         side = { x: mid[0], sill: doorFoot, w: 1.0, h: 2.4, arch: 0.1 }
-      front(k, w, base, eaves, brick, red, redTrim, [
-        ...lights.map((o) => rect(o.x - o.w / 2, o.sill, o.x + o.w / 2, o.sill + o.h)),
-        ...rings,
-        rect(shop.x - shop.w / 2, shop.sill, shop.x + shop.w / 2, shop.sill + shop.h),
-        rect(side.x - side.w / 2, side.sill, side.x + side.w / 2, side.sill + side.h),
-      ])
+      plate(
+        k,
+        rect(gate, base, w, eaves),
+        [
+          ...red.map(outline),
+          ...lights.map((o) => rect(o.x - o.w / 2, o.sill, o.x + o.w / 2, o.sill + o.h)),
+          ...rings,
+          rect(shop.x - shop.w / 2, shop.sill, shop.x + shop.w / 2, shop.sill + shop.h),
+          rect(side.x - side.w / 2, side.sill, side.x + side.w / 2, side.sill + side.h),
+        ],
+        brick
+      )
+      for (const o of red) {
+        lining(k, outline(o), 0, -0.12, brick)
+        sash(k, o, redTrim)
+      }
       for (const o of lights) paintedSash(k, o)
       doors.forEach(({ x, foot }, i) => {
         const ring = rings[i]
@@ -109,7 +118,8 @@ const model: BuildingDetail = {
         archedDoor(k, x, foot, 0.96, 2.62, -0.31, ink)
         steps(k, x, ground(x) - 0.02, foot, 1.15, 0.26)
         const [l, r] = houses[i]
-        for (const t of [0.21, 0.81]) cellarGuard(k, l + (r - l) * t, ground(l + (r - l) * t), t < 0.5 ? 1.25 : 0.9)
+        for (const t of [0.21, 0.81])
+          cellarGuard(k, l + (r - l) * t, ground(l + (r - l) * t), t < 0.5 ? 1.25 : 0.9)
         for (const t of [0.21, 0.52]) {
           const u = l + (r - l) * t
           if ((i + (t < 0.5 ? 0 : 1)) % 2) windowBox(k, u, 7.2, 0.95, '#26292b', i)
@@ -122,7 +132,15 @@ const model: BuildingDetail = {
       k.box(shop.x, shop.sill + shop.h / 2, -0.34, shop.w, shop.h, 0.03, 'shopWindow:#7a7468')
       k.box(shop.x, shop.sill + shop.h / 2, -0.1, shop.w, shop.h, 0.012, 'plateGlass:#a1b7be')
       for (const u of [-0.5, -0.25, 0, 0.25, 0.5])
-        k.box(shop.x + u * (shop.w - 0.08), shop.sill + shop.h / 2, -0.07, Math.abs(u) === 0.25 ? 0.03 : 0.09, shop.h, 0.1, blue)
+        k.box(
+          shop.x + u * (shop.w - 0.08),
+          shop.sill + shop.h / 2,
+          -0.07,
+          Math.abs(u) === 0.25 ? 0.03 : 0.09,
+          shop.h,
+          0.1,
+          blue
+        )
       for (const y of [0.05, 1.28, shop.h - 0.08]) k.box(shop.x, shop.sill + y, -0.07, shop.w, 0.09, 0.1, blue)
       k.box(shop.x, shop.sill - 0.04, 0.03, shop.w + 0.14, 0.09, 0.2, blue)
       gauged(k, side, redTrim, 0.26)
@@ -132,7 +150,7 @@ const model: BuildingDetail = {
           [0.42, 0.6],
           [1.36, 0.9],
         ])
-          k.box(side.x + s * 0.22, side.sill + y, -0.083, 0.34, h, 0.02, 'enamel:#41536a')
+          k.box(side.x + s * 0.22, side.sill + y, -0.083, 0.34, h, 0.02, 'enamel:#56697d')
       k.box(side.x, side.sill + 2.2, -0.12, side.w, 0.4, 0.03, 'glass:#39434d')
       for (const s of [-1, 1]) k.box(side.x + s * 0.47, side.sill + 1.2, -0.08, 0.07, 2.4, 0.1, blue)
       k.box(side.x, side.sill + 2.02, -0.08, side.w, 0.07, 0.1, blue)
@@ -157,7 +175,18 @@ const model: BuildingDetail = {
       k.box(v / 2, 2.6, 0.01, v, 0.05, 0.03, brick)
     })
     wall([end, 0], [end, 6.7], (v) =>
-      plate(k, [[0, base], [v, base], [v, 8.3], [ridge, crown], [0, eaves]], [], brick)
+      plate(
+        k,
+        [
+          [0, base],
+          [v, base],
+          [v, 8.3],
+          [ridge, crown],
+          [0, eaves],
+        ],
+        [],
+        brick
+      )
     )
     const low = 8.7
     wall([17.35, back], [gate, back], (v) =>
@@ -200,15 +229,37 @@ const model: BuildingDetail = {
       [3, 2],
     ])
       wall(wing[i], wing[j], (v) =>
-        front(k, v, base, 6.9, brick, i === 2 ? [{ x: 1.5, sill: 4, w: 0.95, h: 1.4 }, { x: 3.9, sill: 4, w: 0.95, h: 1.4 }] : [])
+        front(
+          k,
+          v,
+          base,
+          6.9,
+          brick,
+          i === 2
+            ? [
+                { x: 1.5, sill: 4, w: 0.95, h: 1.4 },
+                { x: 3.9, sill: 4, w: 0.95, h: 1.4 },
+              ]
+            : []
+        )
       )
     planes(k, [wing.map(([s, d], i) => pt(s, i % 3 ? 6.8 : 7.6, d))], slate)
 
     planes(
       k,
       [
-        [pt(end, eaves, -0.2), pt(gate - 0.08, eaves, -0.2), pt(gate - 0.08, crown, ridge), pt(end, crown, ridge)],
-        [pt(gate - 0.08, low - 0.03, back + 0.12), pt(17.4, low - 0.03, back + 0.12), pt(17.4, crown, ridge), pt(gate - 0.08, crown, ridge)],
+        [
+          pt(end, eaves, -0.2),
+          pt(gate - 0.08, eaves, -0.2),
+          pt(gate - 0.08, crown, ridge),
+          pt(end, crown, ridge),
+        ],
+        [
+          pt(gate - 0.08, low - 0.03, back + 0.12),
+          pt(17.4, low - 0.03, back + 0.12),
+          pt(17.4, crown, ridge),
+          pt(gate - 0.08, crown, ridge),
+        ],
         [pt(17.3, 8.27, 6.8), pt(end, 8.27, 6.8), pt(end, crown, ridge), pt(17.3, crown, ridge)],
       ],
       slate
@@ -219,8 +270,6 @@ const model: BuildingDetail = {
       // Felt over the narrow yard behind the red door.
       k.box(gate / 2 - 0.05, 2.32, -2.4, gate + 0.05, 0.06, 4.4, 'matte:#7f8280')
     })
-    void sash
-    void black
     return true
   },
 }
@@ -231,7 +280,6 @@ function yardDoor(k: Kit, w: number, foot: number) {
   const x = w / 2 + 0.1,
     top = 2.45
   const ring = rect(x - 0.42, foot, x + 0.42, foot + 1.98)
-  // The upper wall of the opening above was painted with the row, so this one stands 2 cm before it.
   plate(k, rect(-0.02, -0.5, w, top), [ring], 'stock:#b3a68f', 0.02)
   lining(k, ring, 0.02, -0.1, 'stock:#b3a68f')
   k.box(w / 2, top + 0.04, -0.1, w + 0.02, 0.1, 0.34, 'stock:#a99c86')

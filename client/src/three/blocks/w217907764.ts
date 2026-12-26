@@ -35,14 +35,15 @@ function leaves(k: Kit, x: number, sill: number, w: number, h: number) {
     for (const t of sides) k.box(u + t * (each / 2 - 0.03), sill + h / 2, 0.05, 0.06, h, 0.045, green)
     for (const y of [0.04, h / 2, h - 0.04]) k.box(u, sill + y, 0.05, each, 0.07, 0.045, green)
     const n = Math.round(h / 0.075)
-    for (let i = 1; i < n; i++) k.box(u, sill + (i * h) / n, 0.055, each - 0.12, 0.055, 0.012, 'matte:#387353', 0.6)
+    for (let i = 1; i < n; i++)
+      k.box(u, sill + (i * h) / n, 0.055, each - 0.12, 0.055, 0.012, 'matte:#387353', 0.6)
   }
 }
 
 const model: BuildingDetail = {
   id: 'w217907764',
   name: 'Blackmoor Head Yard Range',
-  view: [66.5, -561.5, 76.5, -560.6, 3.6],
+  view: [65.6, -555.4, 77, -559.4, 3.6],
   wall: white,
   roof: tile,
   eaves,
@@ -87,13 +88,13 @@ const model: BuildingDetail = {
       lining(k, cart, 0, -0.2, red)
       halfRound(k, 8, 2.95, 1.1, 0.3, red)
       for (const s of sides) k.box(8 + s * 1.2, (g + 2.95) / 2, 0.006, 0.2, 2.95 - g, 0.02, red)
-      plate(k, cart, [], 'shopWindow:#7a7468', -0.24)
-      plate(k, cart, [], 'plateGlass:#a1b7be', -0.17)
+      plate(k, cart, [], 'glass:#4a5662', -0.17)
       for (const u of [-1.06, -0.55, 0, 0.55, 1.06]) {
         const high = 2.95 + Math.sqrt(Math.max(0, 1.21 - u * u)) - 0.03
         k.box(8 + u, (g + high) / 2, -0.14, 0.07, high - g, 0.08, '#eeece5')
       }
-      for (const y of [g + 0.12, g + 2.1, 2.95]) k.box(8, y, -0.135, 2.16, y > g + 1 ? 0.08 : 0.24, 0.08, '#eeece5')
+      for (const y of [g + 0.12, g + 2.1, 2.95])
+        k.box(8, y, -0.135, 2.16, y > g + 1 ? 0.08 : 0.24, 0.08, '#eeece5')
       // White doors, the right one with a green board above.
       for (const [i, x] of [13.15, 2.4].entries()) {
         lining(k, doors[i], 0, -0.1, white)
@@ -108,7 +109,10 @@ const model: BuildingDetail = {
         k.box(x, g + 0.03, 0.08, 1.05, 0.1, 0.3, 'stone:#a49d8e')
       }
       k.box(13.15, g + 2.38, 0.03, 1.05, 0.42, 0.04, green)
-      k.sign(13.15, g + 2.38, 0.053, 0.98, 0.36, 'RESTAURANT ENTRANCE', '#2f6146', gilt, 0, { border: false, pixelsPerMetre: 500 })
+      k.sign(13.15, g + 2.38, 0.053, 0.98, 0.36, 'RESTAURANT ENTRANCE', '#2f6146', gilt, 0, {
+        border: false,
+        pixelsPerMetre: 500,
+      })
       // Menu case, blank hanging board, lamps and the cooler on its bracket.
       k.box(14.1, g + 1.55, 0.06, 0.42, 0.62, 0.09, '#eceae4')
       k.box(14.1, g + 2.1, 0.03, 0.5, 0.34, 0.04, green)
@@ -125,10 +129,32 @@ const model: BuildingDetail = {
     // White gable over the lock-ups and the far gable, with red brick verges.
     for (const s of [w, 0])
       wall(s ? [w, 0] : [0, deep], s ? [w, deep] : [0, 0], (v) => {
-        plate(k, [[0, base], [v, base], [v, eaves], [v / 2, ridge], [0, eaves]], [], white)
+        plate(
+          k,
+          [
+            [0, base],
+            [v, base],
+            [v, eaves],
+            [v / 2, ridge],
+            [0, eaves],
+          ],
+          [],
+          white
+        )
         for (const t of sides)
           k.at(v / 2 + (t * v) / 4, (eaves + ridge) / 2 - 0.13, 0.02, 0, () =>
-            k.box(0, 0, 0, Math.hypot(v / 2, ridge - eaves) + 0.1, 0.24, 0.06, red, 0, 0, -t * Math.atan2(ridge - eaves, v / 2))
+            k.box(
+              0,
+              0,
+              0,
+              Math.hypot(v / 2, ridge - eaves) + 0.1,
+              0.24,
+              0.06,
+              red,
+              0,
+              0,
+              -t * Math.atan2(ridge - eaves, v / 2)
+            )
           )
         k.box(v / 2, ridge - 0.75, 0.01, 0.14, 0.2, 0.02, '#2e3032')
       })
@@ -142,7 +168,12 @@ const model: BuildingDetail = {
       k,
       [
         [pt(w + 0.1, eaves, -0.17), pt(-0.1, eaves, -0.17), pt(-0.1, ridge, mid), pt(w + 0.1, ridge, mid)],
-        [pt(-0.1, eaves, deep + 0.17), pt(w + 0.1, eaves, deep + 0.17), pt(w + 0.1, ridge, mid), pt(-0.1, ridge, mid)],
+        [
+          pt(-0.1, eaves, deep + 0.17),
+          pt(w + 0.1, eaves, deep + 0.17),
+          pt(w + 0.1, ridge, mid),
+          pt(-0.1, ridge, mid),
+        ],
       ],
       tile
     )

@@ -8,13 +8,14 @@ import { spearRailing } from '../stPetersFront'
 
 // Churchyard of St Clement's Church on Bridge Street: spear railings on a low
 // stone kerb, a flagged strip before the west front and the south door, table
-// tombs in rough grass, and the kiosk, pillar box and cabinet on the pavement.
+// tombs in rough grass, and the kiosk, pillar box and cabinet on the pavement. The
+// ground between the mapped ways of the square and the yard is closed here too.
 // https://commons.wikimedia.org/wiki/File:St_Clement%27s_Church,_Cambridge_2024-03-14_(1).jpg
 // https://www.geograph.org.uk/photo/7797464 (28 April 2024)
 // https://www.geograph.org.uk/photo/6964085 (5 October 2020)
 // The number and places of the tombs, the shrubs and the height of the kerb are
 // estimates. Inscriptions are not legible in the photographs and are left out.
-const kerb = 'stone:#a89d88',
+const kerb = 'stone:#bab5aa',
   flags = 'flags:#bdb29d',
   old = 'stone:#8f897a',
   iron = '#1f2224',
@@ -86,11 +87,55 @@ function pillarBox(k: Kit) {
 function* paint(k: Kit) {
   // Flags before the west front and round the south door, inside the railings.
   pave(k, [nave(0, -0.8), nave(17.4, -0.8), nave(17.4, 0.1), nave(0, 0.1)], -0.014, flags)
+  pave(k, [nave(17.3, -0.8), gate[0], gate[1], rails[6][0], [35.1, -558.1], nave(17.3, 6.3)], -0.016, flags)
+  // Pavement outside the railings on Bridge Street and Thompson's Lane, and the
+  // middle of the square at the turn of Portugal Place, below the mapped ways.
   pave(
     k,
-    [nave(17.3, -0.8), gate[0], gate[1], rails[6][0], [35.1, -558.1], nave(17.3, 6.3)],
-    -0.016,
-    flags
+    [
+      nave(17.4, -0.8),
+      nave(17.4, -3.6),
+      nave(0, -5.4),
+      [8.6, -580.4],
+      [9.6, -584],
+      [14, -595.6],
+      [16, -595.4],
+      [13.3, -582.1],
+      nave(0, -0.8),
+    ],
+    -0.03,
+    'flags:#b9b2a4'
+  )
+  pave(
+    k,
+    [
+      [62.7, -574.2],
+      [71.9, -580],
+      [68.6, -583.6],
+      [64.9, -586.4],
+      [61.9, -586.8],
+      [60, -580],
+    ],
+    -0.03,
+    'flags:#b7ae9e'
+  )
+  // Asphalt of Blackmoor Head Yard from wall to wall, below its mapped way.
+  pave(
+    k,
+    [
+      [59.5, -556.2],
+      [63.6, -558],
+      [71.5, -560.8],
+      [77.8, -565.4],
+      [78.8, -564],
+      [82.8, -566.7],
+      [85.1, -564.7],
+      [72.7, -556.4],
+      [63, -550.1],
+      [61, -551],
+    ],
+    -0.03,
+    'asphalt:#8b8c8c'
   )
   yield
   for (const line of rails) {
@@ -132,6 +177,20 @@ function* paint(k: Kit) {
       k.box(0, 0.62, 0.185, 0.42, 0.95, 0.012, 'enamel:#3d5a48')
     })
   })
+  // Street name on the railings, read in the view of 28 April 2024.
+  terrain(k, () => {
+    const [a, b] = [rails[0][2], rails[0][1]],
+      t = 0.62
+    k.at(a[0] + (b[0] - a[0]) * t, 0, a[1] + (b[1] - a[1]) * t, yawOf(a, b), () => {
+      k.box(0, 1.12, 0.05, 1.5, 0.2, 0.02, '#e9e8e2')
+      k.sign(0, 1.12, 0.063, 1.46, 0.17, 'THOMPSON’S LANE', '#e9e8e2', '#26282a', 0, {
+        border: false,
+        height: 0.8,
+        font: 'Georgia, serif',
+        pixelsPerMetre: 600,
+      })
+    })
+  })
   yield
   for (const [i, [x, z, yaw, w, d, h]] of tombs.entries())
     terrain(k, () => k.at(x, 0, z, yaw, () => (d > 0.3 ? tableTomb(k, w, d, h) : headstone(k, w, d, h, i))))
@@ -153,8 +212,8 @@ function* paint(k: Kit) {
     [40.6, -592, 1.4],
     [49.4, -590.8, 1.5],
     [57.6, -588.9, 1.4],
-    [60.3, -585, 1.2],
-    [57.4, -577.8, 1],
+    [58.9, -584.4, 1.2],
+    [55.4, -577.6, 1],
     [47.4, -567.9, 0.8],
     [41.2, -563.4, 0.7],
     [23.2, -580, 0.8],

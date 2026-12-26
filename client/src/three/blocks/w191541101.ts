@@ -1,10 +1,20 @@
 import type { Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
-import { flatDormer, footway, front, planes, sides, type Light } from '../regional/bridgeLaneParts'
+import { footway, front, planes, sides, type Light } from '../regional/bridgeLaneParts'
 import { plate, type Point } from '../regional/magdaleneRiver'
 import { stack } from '../regional/magdaleneStreet'
-import { barWindow, basket, dark, gilt, green, hangingSign, lantern, rect, windowBox } from '../regional/mitreParts'
+import {
+  barWindow,
+  basket,
+  dark,
+  gilt,
+  green,
+  hangingSign,
+  lantern,
+  rect,
+  windowBox,
+} from '../regional/mitreParts'
 import { axes } from '../regional/quaysidePlan'
 import { downpipe } from '../regional/quaysideParts'
 import { along } from '../regional/wallFrame'
@@ -46,7 +56,15 @@ const model: BuildingDetail = {
       const foot = inStreet ? walkHeight(...F.map([w / 2, -0.4])) - level : 0
       const lights: Light[] = [1.4, 3.85, 6.3].flatMap((x, i): Light[] => [
         { x, sill: 4, w: 1.08, h: 1.95, plain: true, blank: i === 1 ? paint : undefined, ledge: '#e9e7df' },
-        { x, sill: 7.2, w: i === 1 ? 0.95 : 1.05, h: 1.6, plain: true, blank: i === 1 ? paint : undefined, ledge: '#e9e7df' },
+        {
+          x,
+          sill: 7.2,
+          w: i === 1 ? 0.95 : 1.05,
+          h: 1.6,
+          plain: true,
+          blank: i === 1 ? paint : undefined,
+          ledge: '#e9e7df',
+        },
       ])
       front(k, w, low, parapet, paint, lights)
       k.box(w / 2, 9.55, 0.02, w, 0.07, 0.07, paint)
@@ -148,7 +166,6 @@ const model: BuildingDetail = {
       plate(k, rect(0, 9.65, v, parapet), [], 'stock:#a49a88')
     )
     k.at(...([p[6][0], 0, p[6][1]] as Point), Math.atan2(p[6][1] - p[0][1], p[0][0] - p[6][0]), () => {
-      flatDormer(k, 2.4, 8.05, -6.6 + 0.2, 1.3, 1.1, 1.9)
       stack(k, w - 0.42, -5.6, 0.6, 1, 7, 11.7, 'stock:#a89c86', 2)
     })
 
@@ -173,7 +190,15 @@ const model: BuildingDetail = {
         )
         k.box(v / 2, flat + 0.33, -0.1, v + 0.04, 0.08, 0.32, '#b7b0a2')
       })
-    planes(k, [[p[2], p[3], p[4], p[5], F.map([0.3, rear - 0.1]), F.map([5.2, rear - 0.1])].map(([x, z]): Point => [x, flat, z])], 'matte:#8a8d8d')
+    planes(
+      k,
+      [
+        [p[2], p[3], p[4], p[5], F.map([0.3, rear - 0.1]), F.map([5.2, rear - 0.1])].map(
+          ([x, z]): Point => [x, flat, z]
+        ),
+      ],
+      'matte:#8a8d8d'
+    )
     along(k, p[5], e4, (v) => plate(k, rect(0, base, v, flat + 0.3), [], 'stock:#cdc5b2'))
     along(k, [pt(5.2, 0, rear)[0], pt(5.2, 0, rear)[2]], [pt(0.3, 0, rear)[0], pt(0.3, 0, rear)[2]], (v) =>
       plate(k, rect(0, flat - 0.2, v, eaves + 0.02), [], paint)

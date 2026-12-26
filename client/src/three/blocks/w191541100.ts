@@ -78,7 +78,15 @@ const model: BuildingDetail = {
       }
       // The lower house has one wide sash over the bar.
       k.at(tall, 0, 0, 0, () => {
-        front(k, w - tall, shop, lowTop, brick, [{ x: 2.2, sill: 4.15, w: 1.35, h: 1.75, frame: '#e9e7df' }], gaultArch)
+        front(
+          k,
+          w - tall,
+          shop,
+          lowTop,
+          brick,
+          [{ x: 2.2, sill: 4.15, w: 1.35, h: 1.75, frame: '#e9e7df' }],
+          gaultArch
+        )
         k.box((w - tall) / 2, lowTop + 0.04, -0.1, w - tall + 0.02, 0.1, 0.4, 'stone:#a99e88')
         k.box((w - tall) / 2, lowTop - 0.45, 0.02, w - tall, 0.08, 0.08, brick)
         windowBox(k, 2.2, 4.15, 1.3, '#26282a', 3)
@@ -100,7 +108,8 @@ const model: BuildingDetail = {
       )
       diningRoom(k, 4, 8.85, sill, head)
       k.box(6.42, (sill + head) / 2, -0.11, 4.85, head - sill, 0.012, 'plateGlass:#a1b7be')
-      for (let i = 0; i <= 3; i++) k.box(4 + (4.85 * i) / 3, (sill + head) / 2, -0.08, 0.13, head - sill, 0.14, dark)
+      for (let i = 0; i <= 3; i++)
+        k.box(4 + (4.85 * i) / 3, (sill + head) / 2, -0.08, 0.13, head - sill, 0.14, dark)
       for (const y of [sill + 0.05, head - 0.05]) k.box(6.42, y, -0.08, 4.85, 0.11, 0.14, dark)
       k.box(6.42, sill - 0.04, 0.05, 5, 0.09, 0.24, dark)
       for (let i = 0; i < 4; i++) k.box(4.62 + i * 1.21, foot + 0.36, 0.015, 1, 0.46, 0.04, 'enamel:#242626')
@@ -137,8 +146,8 @@ const model: BuildingDetail = {
         plate(k, rect(0, base, v, clear + 0.02), [], lining)
         k.box(v / 2, base / 2 + 0.55, 0.01, v, 1.1 - base, 0.03, dark)
       })
-    inner([l, deep], [l, 0])
-    wayWall.slice(1).forEach((b, i) => inner(wayWall[i], b))
+    inner([l, 0], [l, deep])
+    wayWall.slice(1).forEach((b, i) => inner(b, wayWall[i]))
     const roof = [[l, 0], [r, 0], wayWall[1], wayWall[2], [l, deep]] as Vec2[]
     planes(k, [roof.map(([s, d]) => pt(s, clear, d))], 'matte:#8d877b')
     for (const d of [1.6, 3.4, 5.2, 6.8]) {
@@ -151,19 +160,43 @@ const model: BuildingDetail = {
     if (inStreet) {
       wall([0, 0], [w, 0], () => paveWay(k, l, r, 5.6, 'setts:#b3aea5', 1.6))
       const yard = (ring: Vec2[]) =>
-        terrain(k, () => k.convexGround(ring.map((q) => F.map(q)), -0.034, 'asphalt:#8b8c8c'))
-      yard([[r, 5.2], [l, 5.2], [0, deep + 0.4], [0, 16], [1.5, 15.6], [1.7, deep]].reverse() as Vec2[])
+        terrain(k, () =>
+          k.convexGround(
+            ring.map((q) => F.map(q)),
+            -0.034,
+            'asphalt:#8b8c8c'
+          )
+        )
+      yard(
+        [
+          [r, 5.2],
+          [l, 5.2],
+          [0, deep + 0.4],
+          [0, 16],
+          [1.5, 15.6],
+          [1.7, deep],
+        ].reverse() as Vec2[]
+      )
     }
 
     // Side and rear walls of the tall house.
     const top = 15.5
     const side = (v: number, turned: boolean): Vec2[] => {
       const at = (d: number, h: number): Vec2 => [turned ? v - d : d, h]
-      const line = [at(0, parapet), at(0.35, parapet), at(0.35, 14.9), at(3.4, top), at(5.8, 14.2), at(deep, 12)]
+      const line = [
+        at(0, parapet),
+        at(0.35, parapet),
+        at(0.35, 14.9),
+        at(3.4, top),
+        at(5.8, 14.2),
+        at(deep, 12),
+      ]
       return turned ? line : line.slice().reverse()
     }
     wall([0, deep], [0, 0], (v) => plate(k, [[0, base], [v, base], ...side(v, true)], [], brick))
-    wall([tall, 0], [tall, deep], (v) => plate(k, [[0, lowTop - 1], [v, lowTop - 1], ...side(v, false)], [], brick))
+    wall([tall, 0], [tall, deep], (v) =>
+      plate(k, [[0, lowTop - 1], [v, lowTop - 1], ...side(v, false)], [], brick)
+    )
     wall([tall, deep], [0, deep], (v) => {
       const open: Vec2[] = rect(v - 1.7, base + 0.001, v - l, clear)
       front(
@@ -187,7 +220,12 @@ const model: BuildingDetail = {
       [
         [pt(0, 14.9, 0.35), pt(tall, 14.9, 0.35), pt(tall, top, 3.4), pt(0, top, 3.4)],
         [pt(tall, 14.2, 5.8), pt(0, 14.2, 5.8), pt(0, top, 3.4), pt(tall, top, 3.4)],
-        [pt(tall + 0.02, 11.95, deep + 0.05), pt(-0.02, 11.95, deep + 0.05), pt(0, 14.2, 5.8), pt(tall, 14.2, 5.8)],
+        [
+          pt(tall + 0.02, 11.95, deep + 0.05),
+          pt(-0.02, 11.95, deep + 0.05),
+          pt(0, 14.2, 5.8),
+          pt(tall, 14.2, 5.8),
+        ],
       ],
       slate
     )
@@ -199,7 +237,11 @@ const model: BuildingDetail = {
     })
 
     // Flat roof of the lower house behind its parapet.
-    planes(k, [[pt(tall, 6.95, 0.3), pt(w, 6.95, 0.3), pt(w, 6.95, deep), pt(tall, 6.95, deep)]], 'matte:#85888a')
+    planes(
+      k,
+      [[pt(tall, 6.95, 0.3), pt(w, 6.95, 0.3), pt(w, 6.95, deep), pt(tall, 6.95, deep)]],
+      'matte:#85888a'
+    )
     wall([w, 0.3], [tall, 0.3], (v) => plate(k, rect(0, 6.9, v, lowTop), [], brick))
     wall([w, 0], [w, deep], (v) => plate(k, rect(0, base, v, lowTop), [], brick))
 
@@ -208,20 +250,38 @@ const model: BuildingDetail = {
       crest = 4.7,
       high = 7.95,
       [left, right] = [6.55, 4.75]
-    const eave = (s: number) => (s < crest ? left + ((high - left) * (s - 1.5)) / (crest - 1.5) : high - ((high - right) * (s - crest)) / (w - crest))
+    const eave = (s: number) =>
+      s < crest
+        ? left + ((high - left) * (s - 1.5)) / (crest - 1.5)
+        : high - ((high - right) * (s - crest)) / (w - crest)
     const yardLights: Light[] = [2, 5, 7.2].map((x) => ({ x, sill: 1.1, w: 0.95, h: 1.4, ledge: '#a59b88' }))
     ;[...yardWall].reverse().forEach((a, i, list) => {
       const b = list[i + 1]
       if (!b) return
       wall(a, b, (v) => {
-        const lights = v > 4 ? [...yardLights, ...yardLights.slice(0, 2).map((o) => ({ ...o, sill: 4.1, h: 1.3 }))] : []
+        const lights =
+          v > 4 ? [...yardLights, ...yardLights.slice(0, 2).map((o) => ({ ...o, sill: 4.1, h: 1.3 }))] : []
         const [h0, h1] = [eave(a[0]), eave(b[0])]
         if (v > 4) front(k, v, base, Math.min(h0, h1), brick, lights)
-        else plate(k, [[0, base], [v, base], [v, h1], [0, h0]], [], brick)
+        else
+          plate(
+            k,
+            [
+              [0, base],
+              [v, base],
+              [v, h1],
+              [0, h0],
+            ],
+            [],
+            brick
+          )
       })
     })
     wall([0.2, back], [0.2, 16], (v) =>
-      front(k, v, base, eave(0.2), brick, [{ x: 2.4, sill: 1.1, w: 1, h: 1.4 }, { x: 5, sill: 1.1, w: 1, h: 1.4 }])
+      front(k, v, base, eave(0.2), brick, [
+        { x: 2.4, sill: 1.1, w: 1, h: 1.4 },
+        { x: 5, sill: 1.1, w: 1, h: 1.4 },
+      ])
     )
     wall([w, deep], [w, back], (v) =>
       front(
@@ -234,22 +294,70 @@ const model: BuildingDetail = {
       )
     )
     wall([w, back], [0.2, back], (v) => {
-      plate(k, [[0, base], [v, base], [v, eave(0.2)], [w - crest, high], [0, right]], [], brick)
+      plate(
+        k,
+        [
+          [0, base],
+          [v, base],
+          [v, eave(0.2)],
+          [w - crest, high],
+          [0, right],
+        ],
+        [],
+        brick
+      )
     })
     // Gable of the range where it stands above the flat roof.
     wall([tall, deep], [w, deep], (v) =>
-      plate(k, [[0, 6.5], [v, 4.6], [v, right], [0, eave(tall)]], [], brick)
+      plate(
+        k,
+        [
+          [0, 6.5],
+          [v, 4.6],
+          [v, right],
+          [0, eave(tall)],
+        ],
+        [],
+        brick
+      )
     )
     planes(
       k,
       [
-        [pt(0.05, eave(0.05), back + 0.1), pt(0.05, eave(0.05), 15.95), pt(crest, high, 15.95), pt(crest, high, back + 0.1)],
-        [pt(1.35, eave(1.35), 15.95), pt(1.35, eave(1.35), deep), pt(crest, high, deep), pt(crest, high, 15.95)],
-        [pt(w + 0.15, right - 0.07, deep), pt(w + 0.15, right - 0.07, back + 0.1), pt(crest, high, back + 0.1), pt(crest, high, deep)],
+        [
+          pt(0.05, eave(0.05), back + 0.1),
+          pt(0.05, eave(0.05), 15.95),
+          pt(crest, high, 15.95),
+          pt(crest, high, back + 0.1),
+        ],
+        [
+          pt(1.35, eave(1.35), 15.95),
+          pt(1.35, eave(1.35), deep),
+          pt(crest, high, deep),
+          pt(crest, high, 15.95),
+        ],
+        [
+          pt(w + 0.15, right - 0.07, deep),
+          pt(w + 0.15, right - 0.07, back + 0.1),
+          pt(crest, high, back + 0.1),
+          pt(crest, high, deep),
+        ],
       ],
       roofTile
     )
-    wall([0.05, 15.95], [1.5, 15.95], (v) => plate(k, [[0, 5.6], [v, 5.6], [v, eave(1.5)], [0, eave(0.05)]], [], brick))
+    wall([0.05, 15.95], [1.5, 15.95], (v) =>
+      plate(
+        k,
+        [
+          [0, 5.6],
+          [v, 5.6],
+          [v, eave(1.5)],
+          [0, eave(0.05)],
+        ],
+        [],
+        brick
+      )
+    )
     return true
   },
 }

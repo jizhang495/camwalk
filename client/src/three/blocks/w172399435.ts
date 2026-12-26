@@ -107,13 +107,29 @@ const model: BuildingDetail = {
     )
     for (const s of [0, w])
       wall(s ? [w, 0] : [0, deep], s ? [w, deep] : [0, 0], (v) =>
-        plate(k, [[0, base], [v, base], [v, eaves], [s ? mid : v - mid, ridge], [0, eaves]], [], white)
+        plate(
+          k,
+          [
+            [0, base],
+            [v, base],
+            [v, eaves],
+            [s ? mid : v - mid, ridge],
+            [0, eaves],
+          ],
+          [],
+          white
+        )
       )
     planes(
       k,
       [
         [pt(w, eaves, -0.2), pt(-0.05, eaves, -0.2), pt(-0.05, ridge, mid), pt(w, ridge, mid)],
-        [pt(-0.05, eaves - 0.03, deep + 0.15), pt(w, eaves - 0.03, deep + 0.15), pt(w, ridge, mid), pt(-0.05, ridge, mid)],
+        [
+          pt(-0.05, eaves - 0.03, deep + 0.15),
+          pt(w, eaves - 0.03, deep + 0.15),
+          pt(w, ridge, mid),
+          pt(-0.05, ridge, mid),
+        ],
       ],
       tile
     )

@@ -10,7 +10,7 @@ import { outline } from './quaysideParts'
 // lights. Painters work in the frame of a wall: X from its left end as seen from
 // outside, Y above the foundation and +Z facing outdoors.
 // https://www.geograph.org.uk/photo/7373039 (28 December 2022)
-export const brick = 'stock:#c5bca9',
+export const brick = 'stock:#dedcd2',
   paint = 'paintedStock:#f0eee8',
   ink = 'enamel:#1d2022'
 

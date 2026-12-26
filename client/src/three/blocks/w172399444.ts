@@ -5,7 +5,7 @@ import { front, gauged, guard, lining, planes, sides, slate, type Light } from '
 import { plate, type Point } from '../regional/magdaleneRiver'
 import { stack } from '../regional/magdaleneStreet'
 import { rect, windowBox } from '../regional/mitreParts'
-import { brick, cellarGuard, ink, paint, steps } from '../regional/portugalRow'
+import { cellarGuard, ink, paint, steps } from '../regional/portugalRow'
 import { axes } from '../regional/quaysidePlan'
 import { downpipe, leaf, outline, paveWay } from '../regional/quaysideParts'
 import { sashWindow } from './sashWindow'
@@ -19,7 +19,8 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/6224637 (30 July 2019)
 // https://www.geograph.org.uk/photo/5712018
 // The side and rear walls and the depth of the roof are estimates.
-const eaves = 9.95,
+const brick = 'stock:#c6c3b8',
+  eaves = 9.95,
   crown = 10.95,
   side = 3.9,
   white = '#efede6'
@@ -27,7 +28,7 @@ const eaves = 9.95,
 const model: BuildingDetail = {
   id: 'w172399444',
   name: '4 Portugal Place',
-  view: [55.6, -580.5, 60.3, -572.4, 5],
+  view: [60.6, -580.6, 60.6, -572.4, 5],
   wall: brick,
   roof: slate,
   eaves,
@@ -59,12 +60,12 @@ const model: BuildingDetail = {
       panes.forEach((o, i) => {
         lining(k, outline(o), 0, -0.12, paint)
         gauged(k, o, paint, 0.25)
-        for (const s of sides) k.box(x + s * (o.w / 2 - 0.035), o.sill + o.h / 2 - 0.06, -0.045, 0.07, o.h - 0.1, 0.1, white)
+        for (const s of sides)
+          k.box(x + s * (o.w / 2 - 0.035), o.sill + o.h / 2 - 0.06, -0.045, 0.07, o.h - 0.1, 0.1, white)
         plate(k, outline({ x, sill: o.sill + o.h - 0.16, w: o.w, h: 0.16, arch: 0.13 }), [], white, -0.05)
         const h = o.h - 0.13
         if (i < 2) sashWindow(k, x, o.sill + h / 2, -0.12, o.w - 0.1, h, 3, white)
-        else
-          for (const s of sides) leaf(k, x + s * 0.26, o.sill + h / 2, -0.1, 0.5, h, 2, 4, white, 0.055)
+        else for (const s of sides) leaf(k, x + s * 0.26, o.sill + h / 2, -0.1, 0.5, h, 2, 4, white, 0.055)
         k.box(x, o.sill - 0.045, 0.03, o.w + 0.16, 0.09, 0.2, i ? '#d9d5c9' : '#33352f')
       })
       windowBox(k, x, 1.45, 1.2, '#2c2e2c', 1)
@@ -95,7 +96,17 @@ const model: BuildingDetail = {
         for (let i = 1; i < 5; i++) {
           const t = i / 5,
             z = (out - 0.05) * (1 - t)
-          k.rod(a, ground(u) + (foot - ground(u)) * t, z, a, ground(u) + 0.95 + (foot + 0.03 - ground(u)) * t, z, 0.009, ink, 4)
+          k.rod(
+            a,
+            ground(u) + (foot - ground(u)) * t,
+            z,
+            a,
+            ground(u) + 0.95 + (foot + 0.03 - ground(u)) * t,
+            z,
+            0.009,
+            ink,
+            4
+          )
         }
       }
       // Round plaque between the window and the door. Its text is not legible in the photographs.
@@ -114,7 +125,16 @@ const model: BuildingDetail = {
       [v - mid, crown],
       [0, 9.7],
     ]
-    wall([side, 0], [side, deep], (v) => plate(k, gable(v).map(([x, y]): Vec2 => [v - x, y]).reverse(), [], brick))
+    wall([side, 0], [side, deep], (v) =>
+      plate(
+        k,
+        gable(v)
+          .map(([x, y]): Vec2 => [v - x, y])
+          .reverse(),
+        [],
+        brick
+      )
+    )
     wall([-0.02, deep], [-0.02, 0], (v) => plate(k, gable(v), [], brick))
     wall([side, deep], [-0.02, deep], (v) =>
       front(k, v, base, 9.7, brick, [
@@ -125,8 +145,18 @@ const model: BuildingDetail = {
     planes(
       k,
       [
-        [pt(side + 0.04, eaves, -0.18), pt(-0.06, eaves, -0.18), pt(-0.06, crown, mid), pt(side + 0.04, crown, mid)],
-        [pt(-0.06, 9.68, deep + 0.12), pt(side + 0.04, 9.68, deep + 0.12), pt(side + 0.04, crown, mid), pt(-0.06, crown, mid)],
+        [
+          pt(side + 0.04, eaves, -0.18),
+          pt(-0.06, eaves, -0.18),
+          pt(-0.06, crown, mid),
+          pt(side + 0.04, crown, mid),
+        ],
+        [
+          pt(-0.06, 9.68, deep + 0.12),
+          pt(side + 0.04, 9.68, deep + 0.12),
+          pt(side + 0.04, crown, mid),
+          pt(-0.06, crown, mid),
+        ],
         // Low roof of the passage beside the house.
         [pt(side, 2.42, 0.3), pt(F.w, 2.42, 0.3), pt(F.w - 0.1, 2.5, deep), pt(side, 2.5, deep)],
       ],

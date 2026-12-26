@@ -1,3 +1,4 @@
+import { ShapeUtils, Vector2 } from 'three'
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { lining } from './bridgeLaneParts'
@@ -8,12 +9,12 @@ import { arc } from './stGilesMasonry'
 // painter works in the frame of a wall: X from its left end as seen from
 // outside, Y above the foundation and +Z facing outdoors. Colours are read from
 // https://commons.wikimedia.org/wiki/File:St_Clement%27s_Church,_Cambridge_2024-03-14_(1).jpg
-export const rubble = 'rubble:#c9b998',
-  ashlar = 'stone:#cdbf9f',
-  pale = 'stone:#dccfae',
-  render = 'plaster:#c49d71',
-  brick = 'brick:#a98a78',
-  lead = 'metal:#7f868a',
+export const rubble = 'rubble:#e2dac9',
+  ashlar = 'stone:#d5ccb9',
+  pale = 'stone:#e2d9c4',
+  render = 'plaster:#c3a27c',
+  brick = 'stock:#a98d80',
+  lead = 'matte:#8a9092',
   tile = 'slate:#8d7062',
   iron = 'enamel:#1f2120',
   leaded = 'leaded:#48525a',
@@ -60,6 +61,23 @@ function headAt(o: Arch, x: number) {
     if (x <= a + 1e-6 && x >= b - 1e-6) return h + ((g - h) * (a - x)) / Math.max(1e-6, a - b)
   }
   return o.spring
+}
+
+/** Wall of small rubble. The scan shows large blocks, so it repeats twice as often here. */
+export function rough(k: Kit, outline: Vec2[], holes: Vec2[][], z = 0, tint = rubble) {
+  const flat = [outline, ...holes].flat()
+  const [edge, ...voids] = [outline, ...holes].map((ring) => ring.map((p) => new Vector2(...p)))
+  for (const [i, j, l] of ShapeUtils.triangulateShape(edge, voids)) {
+    const turn = ShapeUtils.area([i, j, l].map((n) => new Vector2(...flat[n]))) > 0
+    const [a, b, c] = (turn ? [i, j, l] : [i, l, j]).map((n) => flat[n])
+    k.tri(
+      [...a, z],
+      [...b, z],
+      [...c, z],
+      tint,
+      [a, b, c].map(([x, y]): Vec2 => [x * 2.1, y * 2.1])
+    )
+  }
 }
 
 /** Quads between two rings of the same length, e.g. a splayed reveal. */

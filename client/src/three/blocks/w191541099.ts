@@ -5,7 +5,6 @@ import {
   footway,
   front,
   gauged,
-
   planes,
   redTrim,
   sash,
@@ -34,8 +33,8 @@ import type { BuildingDetail } from './types'
 // Roofs follow the 2022 lidar surface. The width of the side gable and the
 // yard side are estimates. The blind and the hanging board carry no name.
 const brick = 'stock:#c2b8a3',
-  blue = 'enamel:#4b5f78',
-  blueDark = 'enamel:#3b4c61',
+  blue = 'enamel:#64788c',
+  blueDark = 'enamel:#4d6074',
   board = '#e9e7df',
   eaves = 9.7,
   ridge = 12.75,
@@ -66,7 +65,8 @@ function shopWindow(k: Kit, l: number, r: number, foot: number, panes: number) {
     z = -0.1
   diningRoom(k, l, r, sill, head)
   k.box(x, (sill + head) / 2, z - 0.01, w, head - sill, 0.012, 'plateGlass:#a1b7be')
-  for (let i = 0; i <= panes; i++) k.box(l + (w * i) / panes, (sill + head) / 2, z, 0.06, head - sill, 0.1, blue)
+  for (let i = 0; i <= panes; i++)
+    k.box(l + (w * i) / panes, (sill + head) / 2, z, 0.06, head - sill, 0.1, blue)
   for (const y of [sill + 0.03, head - 0.34, head - 0.03]) k.box(x, y, z, w, 0.06, 0.1, blue)
   const n = Math.round(w / 0.26),
     glass = ['#a7443f', '#3f6f8c', '#cbbd7c', '#5a7f5b']
@@ -105,7 +105,11 @@ const model: BuildingDetail = {
     along(k, p[3], p[0], () => {
       footway(k, w, 1.6)
       const foot = g(w / 2, -0.4)
-      const upper: Light[] = [pair(3.2, 3.95, 1.95), pair(3.35, 6.85, 1.9), { ...pair(3.5, 9.75, 1.62), w: 1.2 }]
+      const upper: Light[] = [
+        pair(3.2, 3.95, 1.95),
+        pair(3.35, 6.85, 1.9),
+        { ...pair(3.5, 9.75, 1.62), w: 1.2 },
+      ]
       const holes = upper.map((o): Vec2[] => rect(o.x - o.w / 2, o.sill, o.x + o.w / 2, o.sill + o.h))
       plate(
         k,
@@ -170,7 +174,17 @@ const model: BuildingDetail = {
       // Flat arch of the fanlight.
       for (let i = 0; i < 6; i++) {
         const [t, u] = [i, i + 1].map((j) => (Math.PI * j) / 6)
-        k.rod(x + half * Math.cos(t), 2.62 + 0.34 * Math.sin(t), 0, x + half * Math.cos(u), 2.62 + 0.34 * Math.sin(u), 0, 0.045, blue, 5)
+        k.rod(
+          x + half * Math.cos(t),
+          2.62 + 0.34 * Math.sin(t),
+          0,
+          x + half * Math.cos(u),
+          2.62 + 0.34 * Math.sin(u),
+          0,
+          0.045,
+          blue,
+          5
+        )
       }
       k.box(x, foot + 0.09, -0.1, 2 * half + 0.5, 0.2, 0.62, 'stone:#b5ab97')
       k.box(x, 3.3, 0.02, v, 0.36, 0.08, blue)
@@ -203,7 +217,18 @@ const model: BuildingDetail = {
       sash(k, attic)
       for (const s of sides) {
         const d = Math.hypot(2.35, peak - eaves + 0.2)
-        k.box(c + s * 1.16, (eaves + peak) / 2 + 0.02, 0.08, d, 0.22, 0.05, board, 0, 0, -s * Math.atan2(peak - eaves + 0.2, 2.3))
+        k.box(
+          c + s * 1.16,
+          (eaves + peak) / 2 + 0.02,
+          0.08,
+          d,
+          0.22,
+          0.05,
+          board,
+          0,
+          0,
+          -s * Math.atan2(peak - eaves + 0.2, 2.3)
+        )
       }
       for (const [l, r] of [
         [0, c - 2.2],
@@ -259,8 +284,18 @@ const model: BuildingDetail = {
     planes(
       k,
       [
-        [pt(-over, eaves - drop, deep), pt(-over, eaves - drop, -0.16), pt(apex, ridge, -0.16), pt(apex, ridge, deep)],
-        [pt(w + 0.1, eaves - 0.08, -0.16), pt(w + 0.1, eaves - 0.08, deep), pt(apex, ridge, deep), pt(apex, ridge, -0.16)],
+        [
+          pt(-over, eaves - drop, deep),
+          pt(-over, eaves - drop, -0.16),
+          pt(apex, ridge, -0.16),
+          pt(apex, ridge, deep),
+        ],
+        [
+          pt(w + 0.1, eaves - 0.08, -0.16),
+          pt(w + 0.1, eaves - 0.08, deep),
+          pt(apex, ridge, deep),
+          pt(apex, ridge, -0.16),
+        ],
         [pt(-over, eaves - 0.12, cross + 2.25), pt(-over, 12.28, cross), pt(reach + 0.2, 12.28, cross)],
         [pt(-over, 12.28, cross), pt(-over, eaves - 0.12, cross - 2.25), pt(reach + 0.2, 12.28, cross)],
       ],

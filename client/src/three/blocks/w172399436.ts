@@ -23,7 +23,7 @@ const tile = 'render:#d3b697',
   fascia = 'enamel:#565d63',
   top = 7.85,
   render = 'render:#8c8b86',
-  red = 'brick:#c99884'
+  red = 'stock:#b98c7c'
 
 /** Joints of the tile slabs over part of the wall. */
 function joints(k: Kit, l: number, r: number, low: number, high: number, z = 0.004) {
@@ -31,15 +31,16 @@ function joints(k: Kit, l: number, r: number, low: number, high: number, z = 0.0
     h = (high - low) / rows
   for (let i = 1; i < rows; i++) k.box((l + r) / 2, low + i * h, z, r - l, 0.009, 0.006, joint)
   for (let i = 0; i < rows; i++)
-    for (let x = l + (i % 2 ? 0.46 : 0.92); x < r - 0.1; x += 0.92) k.box(x, low + (i + 0.5) * h, z, 0.009, h, 0.006, joint)
+    for (let x = l + (i % 2 ? 0.46 : 0.92); x < r - 0.1; x += 0.92)
+      k.box(x, low + (i + 0.5) * h, z, 0.009, h, 0.006, joint)
 }
 
 const model: BuildingDetail = {
   id: 'w172399436',
   name: '5–7 Portugal Place',
-  view: [60.5, -584.5, 67.4, -576.8, 4],
+  view: [62.6, -582.2, 67.4, -576.8, 4],
   wall: tile,
-  roof: 'matte:#8b8d8c',
+  roof: 'matte:#74777a',
   eaves: top,
   mass(k, site) {
     const p = site.points
@@ -66,10 +67,14 @@ const model: BuildingDetail = {
       // The end of the pier is rounded towards the window.
       const bend = 7,
         [a, b] = [1.12, l]
-      const turn: Vec2[] = [[a, -0.02], ...Array.from({ length: bend + 1 }, (_, i): Vec2 => {
-        const t = ((i / bend) * Math.PI) / 2
-        return [b - 0.42 + 0.42 * Math.sin(t), -0.44 + 0.42 * Math.cos(t)]
-      }), [b, back]]
+      const turn: Vec2[] = [
+        [a, -0.02],
+        ...Array.from({ length: bend + 1 }, (_, i): Vec2 => {
+          const t = ((i / bend) * Math.PI) / 2
+          return [b - 0.42 + 0.42 * Math.sin(t), -0.44 + 0.42 * Math.cos(t)]
+        }),
+        [b, back],
+      ]
       let run = 0
       for (let i = 1; i < turn.length; i++) {
         const [[x, z], [u, v]] = [turn[i - 1], turn[i]],
@@ -86,20 +91,25 @@ const model: BuildingDetail = {
         ])
         run = next
       }
-      for (let y = g + 0.46; y < head; y += 0.46) k.box((a + b - 0.42) / 2, y, -0.016, b - a - 0.42, 0.009, 0.008, joint)
+      for (let y = g + 0.46; y < head; y += 0.46)
+        k.box((a + b - 0.42) / 2, y, -0.016, b - a - 0.42, 0.009, 0.008, joint)
       k.box(a, (base + head) / 2, (back - 0.12) / 2, 0.02, head - base, 0.6, tile)
       // Soffit and dark band over the set back front.
       k.box(w / 2, (head + band) / 2, -0.3, w, band - head, 0.68, steel)
       k.box(w / 2, head - 0.01, -0.3, w - 0.1, 0.03, 0.62, '#8f8a80')
 
       // Shop window with a transom and posts.
-      k.box((l + r) / 2, (sill + head) / 2, back - 1.6, r - l, head - sill, 0.04, 'shopWindow:#a49c8d')
+      k.box((l + r) / 2, (sill + head) / 2, back - 1.6, r - l, head - sill, 0.04, 'matte:#a7a59c')
+      k.box(l + 2.2, sill + 1.1, back - 1.57, 1.3, 0.9, 0.02, 'matte:#77848c')
+      k.box(l + 5.6, sill + 1.1, back - 1.57, 0.9, 2, 0.02, 'matte:#6f6a62')
+      k.box((l + r) / 2, head - 0.02, back - 0.8, r - l, 0.04, 1.6, 'matte:#c9c7be')
       k.box((l + r) / 2, sill - 0.03, back - 0.75, r - l, 0.05, 1.7, '#8b8378')
       k.box((l + r) / 2, sill - 0.01, -0.24, r - l, 0.06, 0.56, tile)
       k.box((l + r) / 2, (sill + head) / 2, back, r - l, head - sill, 0.014, 'plateGlass:#a1b7be')
       const posts = [l, l + 0.75, l + 3.35, l + 5.95, r]
       for (const x of posts) k.box(x, (sill + head) / 2, back + 0.03, 0.06, head - sill, 0.1, steel)
-      for (const y of [sill + 0.03, head - 0.62, head - 0.04]) k.box((l + r) / 2, y, back + 0.03, r - l, 0.055, 0.09, steel)
+      for (const y of [sill + 0.03, head - 0.62, head - 0.04])
+        k.box((l + r) / 2, y, back + 0.03, r - l, 0.055, 0.09, steel)
       k.box((l + r) / 2, sill + 0.62, back + 0.012, r - l, 0.2, 0.008, '#c9d3cf')
       for (const s of [l + 1.1, l + 4.4, l + 7]) {
         k.box(s, sill + 0.36, back - 0.8, 1.3, 0.05, 0.6, '#cbb48f')
@@ -121,7 +131,8 @@ const model: BuildingDetail = {
         k.box(x, (low + high) / 2, -0.06, 0.06, high - low, 0.12, steel)
         // Blinds behind every pane.
         if (i < n)
-          for (let j = 0; j < 5; j++) k.box(x + 0.12 + j * 0.18, (low + high) / 2, -0.1, 0.13, high - low - 0.12, 0.006, 'matte:#9aa3a6')
+          for (let j = 0; j < 5; j++)
+            k.box(x + 0.12 + j * 0.18, (low + high) / 2, -0.1, 0.13, high - low - 0.12, 0.006, 'matte:#9aa3a6')
       }
       k.box(w / 2, low - 0.02, 0.03, w + 0.02, 0.09, 0.2, steel)
       k.box(w / 2, (high + top) / 2, -0.02, w + 0.06, top - high, 0.24, fascia)
@@ -149,7 +160,8 @@ const model: BuildingDetail = {
         plate(k, rect(0, base, v, top), holes, i === 4 ? tile : red)
         for (const [[l, b], , [r, t]] of holes) {
           k.box((l + r) / 2, (b + t) / 2, -0.09, r - l, t - b, 0.05, '#dedbd2')
-          for (const s of [-1, 1]) k.box((l + r) / 2 + s * 0.29, (b + t) / 2, -0.06, 0.52, t - b - 0.12, 0.03, 'glass:#354153')
+          for (const s of [-1, 1])
+            k.box((l + r) / 2 + s * 0.29, (b + t) / 2, -0.06, 0.52, t - b - 0.12, 0.03, 'glass:#354153')
           k.box((l + r) / 2, b - 0.04, 0.02, r - l + 0.14, 0.08, 0.18, '#c8c2b4')
         }
       })
@@ -162,7 +174,7 @@ const model: BuildingDetail = {
       [1, 2, 3],
       [1, 3, 4],
     ])
-      k.tri(deck[c], deck[b], deck[a], 'matte:#8b8d8c')
+      k.tri(deck[c], deck[b], deck[a], 'matte:#74777a')
     for (let i = 0; i < p.length; i++) {
       if (i === 5) continue
       along(k, p[i], p[(i + 1) % p.length], (v) => k.box(v / 2, top + 0.02, -0.12, v, 0.14, 0.28, '#7c8082'))

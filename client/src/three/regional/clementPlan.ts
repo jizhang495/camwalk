@@ -54,7 +54,13 @@ export const rails: Vec2[][] = [
   [nave(ends[1].s + 0.5, line), nave(17.4, line)],
   // Round the south door, along Portugal Place and past the east end.
   [nave(17.4, line), [28.86, -556.2]],
-  [[29.45, -555.22], [30, -554.3], [54.7, -572.7], [61.5, -588], [54.8, -592.4]],
+  [
+    [29.45, -555.22],
+    [30, -554.3],
+    [54.7, -572.7],
+    [61.5, -588],
+    [54.8, -592.4],
+  ],
 ]
 /** The small gate towards the south door. It stands shut. */
 export const gate: [Vec2, Vec2] = [
@@ -100,7 +106,11 @@ export const clementSolids: Solid[] = [
   ...sideWalls.flatMap(([name, frame, list]) =>
     list.map(([x, w, out], i) => solidBox('clement-' + name + i, frame, x, out / 2, w + 0.1, out, 4.5))
   ),
-  ...tombs.map(([x, z, yaw, w, d, h], i) => solidBox('clement-tomb' + i, frameAt([x, z], yaw), 0, 0, w, Math.max(d, 0.2), h)),
+  // Foot of the chancel, whose brick wall stands just outside the mapped line.
+  ...solidLine('clement-chancel', [nave(12.15, 31.1), nave(4.95, 31.1)], 0.3, 5),
+  ...tombs.map(([x, z, yaw, w, d, h], i) =>
+    solidBox('clement-tomb' + i, frameAt([x, z], yaw), 0, 0, w, Math.max(d, 0.2), h)
+  ),
   solidPost('clement-cross', cross, 0.7, 2.2),
   ...rails.flatMap((run, i) => solidLine('clement-rail' + i, run, 0.2, 1.3)),
   ...solidLine('clement-gate', gate, 0.12, 1.3),

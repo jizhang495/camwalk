@@ -33,6 +33,7 @@ import {
   quoins,
   red,
   render,
+  rough,
   rubble,
   skin,
   tile,
@@ -89,7 +90,7 @@ const pointed = (x: number, sill: number, w: number, apex: number, rise: number)
 
 /** Wall of an aisle with a course and a coping along its parapet. */
 function aisle(k: Kit, w: number, base: number, top: number, windows: Arch[], rings: Vec2[][] = []) {
-  plate(
+  rough(
     k,
     [
       [0, base],
@@ -97,8 +98,7 @@ function aisle(k: Kit, w: number, base: number, top: number, windows: Arch[], ri
       [w, top],
       [0, top],
     ],
-    [...windows.map((o) => opening(o)), ...rings],
-    rubble
+    [...windows.map((o) => opening(o)), ...rings]
   )
   for (const o of windows) tracery(k, o, 4)
   k.box(w / 2, top - 0.72, 0.05, w, 0.13, 0.12, ashlar)
@@ -116,7 +116,7 @@ function hopper(k: Kit, x: number, low: number, y: number) {
 
 function clerestory(k: Kit, w: number, low: number, sill: number) {
   const windows = [2.55, 6.35, 10.1, 13.8, 17.4].map((x) => pointed(x, sill, 2, 9.05, 0.78))
-  plate(
+  rough(
     k,
     [
       [0, low],
@@ -124,8 +124,7 @@ function clerestory(k: Kit, w: number, low: number, sill: number) {
       [w, naveTop],
       [0, naveTop],
     ],
-    windows.map((o) => opening(o)),
-    rubble
+    windows.map((o) => opening(o))
   )
   for (const o of windows) tracery(k, o, 3, { splay: 0.1, deep: 0.24, bars: 0 })
   // Pale moulded parapet with a dark course under it.
@@ -256,8 +255,12 @@ function towerFaces(k: Kit, base: number, foot: number) {
     [l + q, back - q],
   ]) {
     const [x, , z] = at(s, 0, d)
-    k.at(x, 0, z, Math.atan2(at(0, 0, 0)[2] - at(1, 0, 0)[2], at(1, 0, 0)[0] - at(0, 0, 0)[0]) + Math.PI / 4, () =>
-      pinnacle(k, 14.3, 15.4, 17.05)
+    k.at(
+      x,
+      0,
+      z,
+      Math.atan2(at(0, 0, 0)[2] - at(1, 0, 0)[2], at(1, 0, 0)[0] - at(0, 0, 0)[0]) + Math.PI / 4,
+      () => pinnacle(k, 14.3, 15.4, 17.05)
     )
   }
   // Vane: a green angel on a thin pole.
@@ -313,31 +316,32 @@ function southDoor(k: Kit, x: number, foot: number) {
   const spring = foot + 1.72,
     dark = 'stone:#a3916f'
   const orders = [
-    { r: 1.32, band: 0.2, from: 0, to: 0.1, tint: ashlar },
-    { r: 1.18, band: 0.14, from: -0.14, to: -0.02, tint: dark },
-    { r: 1.04, band: 0.14, from: -0.28, to: -0.14, tint: ashlar },
-    { r: 0.9, band: 0.14, from: -0.42, to: -0.26, tint: dark },
-    { r: 0.76, band: 0.14, from: -0.58, to: -0.4, tint: ashlar },
+    { r: 1.44, band: 0.2, from: 0, to: 0.1, tint: ashlar },
+    { r: 1.28, band: 0.16, from: -0.14, to: -0.02, tint: dark },
+    { r: 1.12, band: 0.16, from: -0.28, to: -0.14, tint: ashlar },
+    { r: 0.96, band: 0.16, from: -0.42, to: -0.26, tint: dark },
+    { r: 0.8, band: 0.16, from: -0.58, to: -0.4, tint: ashlar },
   ]
   for (const { r, band, from, to, tint } of orders) {
     hood(k, x, spring, r, r * 1.24, band, from, to, tint, 7)
     for (const s of [-1, 1]) {
       const c = x + s * (r + band / 2)
       if (to < 0) k.box(c, (foot + spring) / 2, (from + to) / 2, band, spring - foot, to - from, tint)
-      if (to < 0 && r < 1.1) shaft(k, x + s * (r + band * 0.55), foot + 0.05, spring - 0.05, 0.055, to + 0.02, ashlar)
+      if (to < 0 && r < 1.2)
+        shaft(k, x + s * (r + band * 0.55), foot + 0.05, spring - 0.05, 0.055, to + 0.02, ashlar)
     }
   }
   for (const s of [-1, 1]) {
-    k.box(x + s * 1.05, spring + 0.02, -0.2, 0.62, 0.1, 0.5, ashlar)
+    k.box(x + s * 1.12, spring + 0.02, -0.2, 0.66, 0.1, 0.5, ashlar)
     // Weathered heads carry the ends of the hood.
-    k.ball(x + s * 1.43, spring + 0.06, 0.08, 0.12, 0.17, 0.12, ashlar)
+    k.ball(x + s * 1.55, spring + 0.06, 0.08, 0.12, 0.17, 0.12, ashlar)
   }
-  const leaf: Arch = { x, sill: foot, w: 1.54, spring, rise: 0.95, pointed: true }
+  const leaf: Arch = { x, sill: foot, w: 1.62, spring, rise: 1, pointed: true }
   boards(k, leaf, -0.5, oak, '#4b443b', 10)
   for (const y of [0.35, 1.1, 1.7])
-    for (const s of [-1, 1]) k.box(x + s * 0.38, foot + y, -0.47, 0.66, 0.07, 0.03, '#3a342d')
+    for (const s of [-1, 1]) k.box(x + s * 0.4, foot + y, -0.47, 0.7, 0.07, 0.03, '#3a342d')
   k.cyl(x + 0.12, foot + 1.15, -0.45, 0.07, 0.07, 0.03, iron, 10, Math.PI / 2)
-  k.box(x, foot + 0.03, -0.2, 2.6, 0.12, 0.66, 'stone:#b1a78f')
+  k.box(x, foot + 0.03, -0.2, 2.86, 0.12, 0.66, 'stone:#b1a78f')
 }
 
 const model: BuildingDetail = {
@@ -373,10 +377,17 @@ const model: BuildingDetail = {
       for (const x of [5.25, 13.55]) hopper(k, x, 4.95, north.low - 1.15)
     })
     // South aisle: the old door, then three windows towards Portugal Place.
-    const doorX = 3.2,
+    const doorX = 3.5,
       doorFoot = ground(17.8, doorX)
     wall(k, [wide, 0], [wide, long], (w) => {
-      const way: Arch = { x: doorX, sill: doorFoot, w: 2.64, spring: doorFoot + 1.72, rise: 1.64, pointed: true }
+      const way: Arch = {
+        x: doorX,
+        sill: doorFoot,
+        w: 2.88,
+        spring: doorFoot + 1.72,
+        rise: 1.79,
+        pointed: true,
+      }
       aisle(
         k,
         w,
@@ -398,22 +409,22 @@ const model: BuildingDetail = {
         [0.33, 0.56, 'THE PARISH CHURCH OF', 'ST CLEMENT'],
         [-0.3, 0.6, 'ORTHODOX PARISH OF', 'ST EPHRAIM THE SYRIAN'],
       ] as const) {
-        k.box(5.75, y + dy, 0.82, 0.78, h, 0.03, red)
+        k.box(5.66, y + dy, 0.88, 0.78, h, 0.03, red)
         for (const [text, u] of [
           [a, 0.12],
           [b, 0.0],
         ] as const)
-          k.sign(5.75, y + dy + u, 0.838, 0.7, 0.1, text, 'transparent', '#efe6cf', 0, {
+          k.sign(5.66, y + dy + u, 0.898, 0.7, 0.1, text, 'transparent', '#efe6cf', 0, {
             border: false,
             weight: 500,
             height: 0.75,
             pixelsPerMetre: 500,
           })
       }
-      k.box(1.42, y, 0.05, 0.72, 0.68, 0.06, 'matte:#8a5a33')
-      k.box(1.42, y, 0.085, 0.62, 0.58, 0.012, 'matte:#c79a5e')
-      k.box(1.32, y + 0.05, 0.094, 0.28, 0.36, 0.006, '#e9e8e2')
-      k.box(1.58, y + 0.08, 0.094, 0.18, 0.2, 0.006, '#dfe6ea')
+      k.box(1.38, y, 0.05, 0.72, 0.68, 0.06, 'matte:#8a5a33')
+      k.box(1.38, y, 0.085, 0.62, 0.58, 0.012, 'matte:#c79a5e')
+      k.box(1.28, y + 0.05, 0.094, 0.28, 0.36, 0.006, '#e9e8e2')
+      k.box(1.54, y + 0.08, 0.094, 0.18, 0.2, 0.006, '#dfe6ea')
     })
 
     // Sloping west walls of the two aisles, each with one window.
@@ -457,7 +468,7 @@ const model: BuildingDetail = {
     }
     wall(k, [0, 0], [n0, 0], (w) => {
       const o = westWindow(3, 2.15, 1.65, 4.85)
-      plate(k, sloped(north.low, north.high, 1.15, w, 1), [opening(o)], rubble)
+      rough(k, sloped(north.low, north.high, 1.15, w, 1), [opening(o)])
       tracery(k, o, 3)
       raked(k, [
         [0, north.low],
@@ -471,7 +482,7 @@ const model: BuildingDetail = {
     })
     wall(k, [n1, 0], [wide, 0], (w) => {
       const o = westWindow(2.25, 2.0, 1.65, 4.7)
-      plate(k, sloped(south.low, south.high, 1.15, w, -1), [opening(o)], rubble)
+      rough(k, sloped(south.low, south.high, 1.15, w, -1), [opening(o)])
       tracery(k, o, 3)
       raked(k, [
         [0, south.high],
@@ -484,7 +495,7 @@ const model: BuildingDetail = {
     })
     // East walls of the aisles with their blocked windows.
     wall(k, [wide, long], [c1, long], (w) => {
-      plate(k, sloped(south.low, south.high, 1.15, w, 1), [], rubble)
+      rough(k, sloped(south.low, south.high, 1.15, w, 1), [])
       raked(k, [
         [0, south.low],
         [1.15, south.low],
@@ -493,12 +504,12 @@ const model: BuildingDetail = {
       const o = westWindow(2.6, 1.9, 1.9, 4.5)
       hoodMould(k, o, 0.02, 0.13, 0.1)
       skin(k, opening(o, 0.14, 0.1), 0.015, opening(o), 0.015, ashlar)
-      plate(k, opening(o), [], 'rubble:#d3c7ab', 0.01)
+      rough(k, opening(o), [], 0.01)
       quoins(k, 0, -1, 0.6, south.low - 0.8)
       plinth(w)
     })
     wall(k, [n0, long], [0, long], (w) => {
-      plate(k, sloped(north.low, north.high, 1.15, w, -1), [], rubble)
+      rough(k, sloped(north.low, north.high, 1.15, w, -1), [])
       raked(k, [
         [0, north.high],
         [w - 1.15, north.low],
@@ -550,16 +561,27 @@ const model: BuildingDetail = {
         [w / 2, ridge + 0.12],
         [w, naveTop],
       ]
-      plate(k, [[0, 5.4], [w, 5.4], ...line.slice().reverse()], [], rubble)
+      rough(k, [[0, 5.4], [w, 5.4], ...line.slice().reverse()], [])
       for (const [a, b] of [line.slice(0, 2), line.slice(1)]) {
         const tilt = Math.atan2(b[1] - a[1], b[0] - a[0])
-        k.box((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 0.06, -0.12, Math.hypot(b[0] - a[0], b[1] - a[1]) + 0.04, 0.14, 0.5, ashlar, 0, 0, tilt)
+        k.box(
+          (a[0] + b[0]) / 2,
+          (a[1] + b[1]) / 2 + 0.06,
+          -0.12,
+          Math.hypot(b[0] - a[0], b[1] - a[1]) + 0.04,
+          0.14,
+          0.5,
+          ashlar,
+          0,
+          0,
+          tilt
+        )
       }
     })
     // Insides of the parapets, which are seen from the houses round about.
     const inner = (a: Vec2, b: Vec2, low: number, top: number) =>
       wall(k, a, b, (w) =>
-        plate(
+        rough(
           k,
           [
             [0, low],
@@ -567,8 +589,7 @@ const model: BuildingDetail = {
             [w, top],
             [0, top],
           ],
-          [],
-          rubble
+          []
         )
       )
     inner([0.32, 0.3], [0.32, long - 0.3], 5.6, north.low)
@@ -580,10 +601,30 @@ const model: BuildingDetail = {
     planes(
       k,
       [
-        [at(0.3, north.roof[0], long - 0.1), at(0.3, north.roof[0], 0.1), at(n0 + 0.02, north.roof[1], 0.1), at(n0 + 0.02, north.roof[1], long - 0.1)],
-        [at(wide - 0.3, south.roof[0], 0.1), at(wide - 0.3, south.roof[0], long - 0.1), at(n1 - 0.02, south.roof[1], long - 0.1), at(n1 - 0.02, south.roof[1], 0.1)],
-        [at(n0 + 0.3, naveTop - 0.3, nEnd - 0.1), at(n0 + 0.3, naveTop - 0.3, 0.1), at(mid, ridge, 0.1), at(mid, ridge, nEnd - 0.1)],
-        [at(n1 - 0.3, naveTop - 0.3, 0.1), at(n1 - 0.3, naveTop - 0.3, nEnd - 0.1), at(mid, ridge, nEnd - 0.1), at(mid, ridge, 0.1)],
+        [
+          at(0.3, north.roof[0], long - 0.1),
+          at(0.3, north.roof[0], 0.1),
+          at(n0 + 0.02, north.roof[1], 0.1),
+          at(n0 + 0.02, north.roof[1], long - 0.1),
+        ],
+        [
+          at(wide - 0.3, south.roof[0], 0.1),
+          at(wide - 0.3, south.roof[0], long - 0.1),
+          at(n1 - 0.02, south.roof[1], long - 0.1),
+          at(n1 - 0.02, south.roof[1], 0.1),
+        ],
+        [
+          at(n0 + 0.3, naveTop - 0.3, nEnd - 0.1),
+          at(n0 + 0.3, naveTop - 0.3, 0.1),
+          at(mid, ridge, 0.1),
+          at(mid, ridge, nEnd - 0.1),
+        ],
+        [
+          at(n1 - 0.3, naveTop - 0.3, 0.1),
+          at(n1 - 0.3, naveTop - 0.3, nEnd - 0.1),
+          at(mid, ridge, nEnd - 0.1),
+          at(mid, ridge, 0.1),
+        ],
       ],
       lead
     )
@@ -655,7 +696,18 @@ const model: BuildingDetail = {
       k.box(w / 2, base / 2 + 0.25, 0.03, w, 0.5 - base, 0.08, brick)
       for (const [a, b] of [line.slice(0, 2), line.slice(1)]) {
         const tilt = Math.atan2(b[1] - a[1], b[0] - a[0])
-        k.box((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 0.03, -0.1, Math.hypot(b[0] - a[0], b[1] - a[1]) + 0.04, 0.1, 0.42, '#5a4b40', 0, 0, tilt)
+        k.box(
+          (a[0] + b[0]) / 2,
+          (a[1] + b[1]) / 2 + 0.03,
+          -0.1,
+          Math.hypot(b[0] - a[0], b[1] - a[1]) + 0.04,
+          0.1,
+          0.42,
+          '#5a4b40',
+          0,
+          0,
+          tilt
+        )
       }
       for (const x of [0.12, w - 0.12]) k.box(x, eaves - 0.08, 0.03, 0.5, 0.62, 0.3, pale)
       // Thin iron cross on the point of the gable.
@@ -667,8 +719,18 @@ const model: BuildingDetail = {
     planes(
       k,
       [
-        [at(c0 - over, eaves + 0.06 - drop, end - 0.05), at(c0 - over, eaves + 0.06 - drop, long + 0.02), at(cm, peak + 0.06, long + 0.02), at(cm, peak + 0.06, end - 0.05)],
-        [at(c1 + over, eaves + 0.06 - drop, long + 0.02), at(c1 + over, eaves + 0.06 - drop, end - 0.05), at(cm, peak + 0.06, end - 0.05), at(cm, peak + 0.06, long + 0.02)],
+        [
+          at(c0 - over, eaves + 0.06 - drop, end - 0.05),
+          at(c0 - over, eaves + 0.06 - drop, long + 0.02),
+          at(cm, peak + 0.06, long + 0.02),
+          at(cm, peak + 0.06, end - 0.05),
+        ],
+        [
+          at(c1 + over, eaves + 0.06 - drop, long + 0.02),
+          at(c1 + over, eaves + 0.06 - drop, end - 0.05),
+          at(cm, peak + 0.06, end - 0.05),
+          at(cm, peak + 0.06, long + 0.02),
+        ],
       ],
       tile
     )

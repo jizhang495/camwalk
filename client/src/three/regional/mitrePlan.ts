@@ -52,10 +52,16 @@ if (f?.points.length === 5) {
   })
 }
 
-const q: Vec2[] = site(rowId)?.points ?? Array.from({ length: 10 }, (_, i): Vec2 => (i < 9 ? [58.8, -571.2] : [40.2, -557.9]))
+const q: Vec2[] =
+  site(rowId)?.points ?? Array.from({ length: 10 }, (_, i): Vec2 => (i < 9 ? [58.8, -571.2] : [40.2, -557.9]))
 /** Front of 1–3 Portugal Place, from the yard door at its left end. */
 export const row = axes(q[8], q[9])
 /** Joints in that front, in metres: the yard door, three houses and the corner house. */
 export const joints = [1.95, 7.15, 12.3, 17.45, 23.85]
 /** The map leaves a gap of a metre between the row and 20 Bridge Street, where the walls really meet. */
-export const portugalSolids: Solid[] = solidLine('portugal-gap', [row.map([22.87, 0.2]), row.map([23.85, 0.2])], 0.4, 9)
+export const portugalSolids: Solid[] = solidLine(
+  'portugal-gap',
+  [row.map([22.87, 0.2]), row.map([23.85, 0.2])],
+  0.4,
+  9
+)
