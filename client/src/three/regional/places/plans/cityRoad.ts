@@ -160,6 +160,8 @@ export const yard: Yard = {
   paving: [
     // Before and beside the Eden Centre
     { ring: [[935.4, -227], [940.3, -237.2], [932.2, -239], [932.7, -240.9], [929.3, -241.6], [924.2, -224.2], [926.6, -230.4]], finish: 'asphalt:#aba69c' }, // prettier-ignore
+    // Between 1 City Road, Paradise Court and the back of the Burleigh Street shops
+    { ring: [[954.7, -246.1], [963.7, -241.5], [965.8, -243.2], [968.3, -248], [972.1, -251.9], [968, -256], [966.5, -254.5], [964.7, -255.7], [963.1, -249.7], [954.6, -254.3], [953.3, -250]], finish: 'asphalt:#aeaaa3' }, // prettier-ignore
     // Pavement up to the boards
     { ring: [[935.1, -226.8], [936.7, -226.4], [941.4, -236.8], [940.2, -237.4]], finish: 'asphalt:#aeaaa2', y: -0.02 }, // prettier-ignore
   ],
@@ -183,7 +185,7 @@ export const bed: Vec2[] = [
 ]
 
 export default {
-  bounds: [896, -286, 961, -125],
+  bounds: [896, -286, 973, -125],
   ways: [south, closed, north],
   kerbs,
   trees: [tree, forecourtTree],

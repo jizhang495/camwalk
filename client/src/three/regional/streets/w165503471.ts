@@ -346,14 +346,14 @@ export default {
       ],
     },
   ],
-  // Cars stand on the east side only. Which bays are taken is an estimate.
+  // Cars stand on the east side only. Which bays are taken is an estimate. The bay from 48 to 58 m stays empty: the
+  // mapped line runs through it, and people who choose the street arrive at its middle.
   parking: [
     [0, 13.8, -0.26, 1],
     [0, 19, -0.14, 4],
     [0, 30.8, 0.26, 0],
     [0, 38.8, 0.24, 5],
     [0, 44.8, 0.22, 2],
-    [0, 55, 0.18, 7],
     [0, 61.4, 0.14, 3],
     [0, 78, 0.56, 6],
     [0, 87.6, 0.68, 1],

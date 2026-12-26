@@ -41,6 +41,14 @@ test('The closed ends of Eden Street and its Backway let walkers through past th
   for (const s of piers.slice(1)) shut(under(s, 0.2), 'pier')
 })
 
+test('Eden Street, Willow Place and Salmon Lane stay open where people arrive', () => {
+  // Middle of the mapped line of Eden Street, in a bay without a car.
+  for (const [dx, dz] of [[0, 0], [-0.7, 0], [0.7, 0], [0, -0.7], [0, 0.7]]) open([854 + dx, -175.55 + dz], 'Eden Street')
+  for (const id of ['w147495438']) for (const p of steps(region.roads.find((f) => f.id === id)!.points)) open(p, id)
+  open([845, -350.5], 'court of the car park')
+  open([880, -388.5], 'Salmon Lane')
+})
+
 test('One stands before the doors of Eden Chapel', () => {
   open([819.5, -307.55], 'step on the south-west side')
   open([821.6, -306.75], 'step on the south side')
