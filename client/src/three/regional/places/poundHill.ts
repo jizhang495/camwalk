@@ -65,9 +65,11 @@ function wall(k: Kit, stops: [at: Vec2, high: number][], tint: string, cap = cop
         const s = side * (1 + more)
         return [a[0] + (b[0] - a[0]) * t + s * x, y, a[1] + (b[1] - a[1]) * t + s * z]
       }
+      // Lay the courses along the wall, whichever way it runs
+      const uv = ([X, y, Z]: P3): Vec2 => [((X - a[0]) * (b[0] - a[0]) + (Z - a[1]) * (b[1] - a[1])) / d, y]
       const quad = (p: P3, q: P3, r: P3, s: P3, finish: string) => {
-        k.tri(p, q, r, finish)
-        k.tri(p, r, s, finish)
+        k.tri(p, q, r, finish, [uv(p), uv(q), uv(r)])
+        k.tri(p, r, s, finish, [uv(p), uv(r), uv(s)])
       }
       for (let j = 0; j < n; j++) {
         const [l, r] = [j / n, (j + 1) / n],
@@ -82,7 +84,9 @@ function wall(k: Kit, stops: [at: Vec2, high: number][], tint: string, cap = cop
       }
       for (const t of [0, 1]) {
         const h = t ? high : from
-        quad(at(t, 1, -0.35), at(t, -1, -0.35), at(t, -1, h - 0.01), at(t, 1, h - 0.01), tint)
+        const [p, q, r, s] = [at(t, 1, -0.35), at(t, -1, -0.35), at(t, -1, h - 0.01), at(t, 1, h - 0.01)]
+        k.tri(p, q, r, tint, [[0, p[1]], [thick, p[1]], [thick, r[1]]])
+        k.tri(p, r, s, tint, [[0, p[1]], [thick, r[1]], [0, r[1]]])
       }
     })
   })
@@ -179,14 +183,25 @@ function lane(k: Kit) {
 function carPark(k: Kit) {
   // Tarmac before the range, brick pavers before the offices and the terrace
   const split = (out: number) => range(16.4 + out * 0.04, out)
-  pave(k, [range(-1.6, -0.1), range(-1.2, 10.5), split(10.5), split(-0.1)], -0.03, tarmac)
-  pave(k, [split(-0.1), split(10.5), [-356.8, -790.4], [-361.6, -796.6], [-363.7, -797.8], [-368.7, -791.6], [-370, -792.4], [-372.7, -789.3], [-375.4, -791.5], [-378.7, -788.2], [-371.2, -781.9], [-373.7, -778.4]], -0.031, bricks)
+  pave(k, [range(-1.6, -0.1), range(-1.2, 9.5), range(6, 15.5), split(20), split(-0.1)], -0.03, tarmac)
+  pave(k, [split(-0.1), split(20), [-357.6, -791.9], [-360.6, -795.4], [-363.5, -797.8], [-368.7, -791.6], [-370, -792.4], [-372.7, -789.3], [-375.4, -791.5], [-378.7, -788.2], [-371.2, -781.9], [-373.7, -778.4]], -0.031, bricks)
   for (const u of bays) stripe(k, [range(u, 0.4), range(u, 5)], [0, 4.6], 0)
   stand(k, carSign, Math.atan2(0.6178, -0.7863), () => {
     k.cyl(0, 1.05, 0, 0.028, 0.028, 2.3, 'metal:#a4a9aa', 8)
     k.box(0, 2.02, 0.035, 0.4, 0.3, 0.02, '#e6e7e3')
   })
-  hedge(k, island, 1.35, 2, '#6d8644')
+  pave(k, [[-363.5, -797.8], [-360.6, -795.4], [-357.6, -791.9], [-356, -789.5], [-354.5, -797.5], [-361.5, -801.5]], -0.034, 'asphalt:#b9b4ad')
+  const [n, f] = island,
+    long = length(n, f),
+    turn = yawOf(n, f)
+  stand(k, [(n[0] + f[0]) / 2, (n[1] + f[1]) / 2], turn, () => {
+    for (const t of [-1, 1]) {
+      k.box(0, 0.02, t * 1.42, long + 0.7, 0.16, 0.13, 'stone:#b3ada2')
+      k.box(t * (long / 2 + 0.35), 0.02, 0, 0.13, 0.16, 2.84, 'stone:#b3ada2')
+    }
+    k.box(0, 0, 0, long + 0.6, 0.14, 2.75, 'matte:#6b5c48')
+  })
+  hedge(k, island, 1.35, 2.2, '#6d8644')
   wall(k, level(backWall, 1.9), old, coping, 0.24)
 }
 function* parkedCars(k: Kit) {
@@ -233,9 +248,9 @@ function* paint(k: Kit) {
   yield* shrubs(k)
   yield
   // Lawn of the forecourt with a flagged strip along the school, gravel in the back yard
-  pave(k, [school(0, 0.05), school(19.6, 0.05), school(19.6, 5.4), school(27.5, 5.4), school(34.3, 6.4), school(29.2, 6.25), school(21.4, 5.9), school(11, 4.3), school(1.4, 2.7), school(0, 2.6)], -0.02, lawn)
+  pave(k, [school(0, 0.05), school(19.6, 0.05), school(19.6, 5.4), school(27.5, 5.4), school(36, 6.55), school(30.4, 6.3), school(21.4, 5.9), school(11, 4.3), school(1.4, 2.7), school(0, 2.6)], -0.02, lawn)
   pave(k, [school(0.05, 0.05), school(19.6, 0.05), school(19.6, 1.05), school(1.3, 1.05), school(1.3, 2.7), school(0.05, 2.6)], -0.01, flags)
-  pave(k, [school(20.6, -11.1), school(20.6, -5), school(27.6, -5), school(27.6, 5.4), school(34, 6.3), school(36, -10)], -0.028, 'aggregate:#b7a88b')
+  pave(k, [school(20.6, -11.1), school(20.6, -5), school(27.6, -5), school(27.6, 5.4), school(36, 6.55), school(38.1, -10)], -0.028, 'aggregate:#b7a88b')
   yield
   lane(k)
   yield

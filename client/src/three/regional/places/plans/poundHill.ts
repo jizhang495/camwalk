@@ -22,9 +22,9 @@ export const forecourtWall: [at: Vec2, high: number][] = [
   [school(1.35, 2.86), 2.1],
   [school(11, 4.45), 1.95],
   [school(21.4, 6.05), 2.1],
-  [school(29.2, 6.4), 2.2],
-  [school(32.2, 6.5), 3.35],
-  [school(34.3, 6.58), 3.35],
+  [school(30.4, 6.45), 2.2],
+  [school(33.6, 6.6), 3.35],
+  [school(36.1, 6.7), 3.35],
 ]
 /** Boarded door in the gap between School House and that wall. */
 export const sideDoor: Vec2[] = [school(0.1, 2.62), school(1.35, 2.86)]
@@ -37,14 +37,14 @@ export const gardenWalls: [line: Vec2[], high: number][] = [
   [[school(-25.9, -11.25), school(-7.55, -11.25)], 1.9],
 ]
 /** Lane side of the yard behind the later block, up to the range of the pub. */
-export const yardWall: Vec2[] = [school(20.75, -11.25), school(36.2, -10.1)]
+export const yardWall: Vec2[] = [school(20.75, -11.25), school(38.1, -10.1)]
 export const wallThick = 0.34
 export const lanePier: Vec2 = school(-25.95, -11.1)
 
 /** Cobbles beside the walls and flags beyond them, joined to the lower part of the lane. */
 export const lanePaving = {
-  cobbles: [school(-26.3, -11.2), school(-7.3, -11.2), school(20.55, -11.2), school(34.4, -10.6), school(34.6, -12.6), school(-29.5, -12.7), school(-29.4, -11.7)],
-  flags: [school(-29.5, -12.7), school(34.6, -12.6), school(34.8, -14), school(-29.6, -14)],
+  cobbles: [school(-26.3, -11.2), school(-7.3, -11.2), school(20.55, -11.2), school(34.4, -10.6), school(34.6, -12.6), school(-33, -12.7), school(-32, -10.9)],
+  flags: [ school(34.6, -12.6), school(34.8, -14), school(-27.6, -14), school(-29.4, -17), school(-33.5, -17), school(-33, -12.7)],
 }
 export const bollard: Vec2 = school(-28.6, -13.75)
 export const lamps: [at: Vec2, yaw: number][] = [
@@ -54,8 +54,8 @@ export const lamps: [at: Vec2, yaw: number][] = [
 
 /** Clipped hedge on the island between the car park and the road. */
 export const island: Vec2[] = [
-  [-358.3, -780.9],
-  [-358.95, -785.1],
+  [-358.25, -780.7],
+  [-359, -785.4],
 ]
 export const cars: Vehicle[] = [
   [2.2, 0],
@@ -104,7 +104,7 @@ const plan: PlacePlan = {
     ...gardenWalls.map(([line, high], i): NonNullable<PlacePlan['walls']>[number] => ['garden-' + i, line, wallThick, high]),
     ['gate', gate, 0.1, 1.6],
     ['yard', yardWall, wallThick, 2],
-    ['island', island, 2, 1.35],
+    ['island', island, 2.2, 1.35],
     ['back', backWall, 0.24, 1.9],
     ...frontWalls.map((line, i): NonNullable<PlacePlan['walls']>[number] => ['front-' + i, line, 0.24, frontHigh]),
   ],

@@ -125,7 +125,7 @@ test('A walker reaches the doors of Pound Hill, and its walls are solid', () => 
     free([terrace(m, 2.4), terrace(m, 0.5)], 0.33, 'front door ' + i)
   })
   free([inside(3.5, -2.5), inside(3.5, 0.75)], 0.33, 'the glass front')
-  free([school(-26.9, -9.5), school(-15, 1.1), school(-7.4, 3.5), school(11, 5.3), school(34, 7.4)], 0.33, 'the pavement')
+  free([school(-26.8, -9.5), school(-24.8, -5.4), school(-20.6, -1.5), school(-14.8, 0.95), school(-7.6, 3.4), school(1, 3.6), school(11, 5.3), school(21.4, 6.95), school(35.5, 7.6)], 0.33, 'the pavement')
   for (const { id, view } of models) if (!streetClear(view[0], view[1], 0.45)) faults.push(`${id} view`)
   // Drawn things stop a walker too
   const closed = (line: Vec2[], what: string) =>
