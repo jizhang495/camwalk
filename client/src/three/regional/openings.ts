@@ -47,6 +47,7 @@ import { norfolkRings } from './norfolkCornersPlan'
 import { clarendonRings } from './clarendonPlan'
 import { stMatthewsBlockRings } from './stMatthewsBlocksPlan'
 import { stMatthewsRings } from './stMatthewsPlan'
+import { jesusRings } from './squareRowsPlan'
 import { davyRings } from './davyPlan'
 import { storeyRings } from './storeyPlan'
 import { corrieRings } from './corriePlan'
@@ -160,6 +161,8 @@ const timber = points(timberId)
 if (timber.length === 6) openRings.set(timberId, timberRing(timber))
 // 28 Clarendon Street has a cut corner below its first floor, and a way through beside it.
 for (const [id, ring] of clarendonRings) openRings.set(id, ring)
+// 1 to 10 Jesus Terrace stand behind their mapped fronts.
+for (const [id, ring] of jesusRings) openRings.set(id, ring)
 // The boathouse of Peterhouse and The Hamiltons are narrower than their outlines.
 openRings.set('w14021911', peterRing)
 openRings.set('w166369116', hamiltonsRing)
