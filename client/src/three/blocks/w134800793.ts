@@ -26,7 +26,7 @@ import { loggia } from '../regional/places/plans/howardCourt'
 import type { BuildingDetail } from './types'
 
 // Howard Theatre, Downing College. Quinlan and Francis Terry, 2007 to 2009.
-// Court front: https://www.cambridge2000.com/cambridge2000/html/pages/PB2218182.html and
+// Court front: https://www.cambridge2000.com/cambridge2000/html/2009/PB2218182.html and
 //   https://commons.wikimedia.org/wiki/File:Howard_Theatre,_Downing_College_-_geograph.org.uk_-_6217367.jpg
 //   (David Medcalf, 6 July 2019, CC BY-SA 2.0).
 // Heights: Environment Agency 1 m lidar.

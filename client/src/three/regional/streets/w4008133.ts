@@ -194,9 +194,20 @@ export default {
       ...corner,
       homes: [
         [
+          // Brick arch facing the Mariner's Way bend, October 2015.
+          // Its assignment to this recessed doorway is an estimate.
+          // https://www.google.com/maps/@?api=1&map_action=pano&pano=5YNJYK7uYdCBFtyaXCmvMw&heading=64.18&pitch=-6.30&fov=90
           'w131419805',
           'R',
-          { edge: 5, depth: 8.04, rear: [6.22, 8.89, 'hip'], eaves: 6.84, paint: '#35464e', garden: 'open' },
+          {
+            edge: 5,
+            depth: 8.04,
+            rear: [6.22, 8.89, 'hip'],
+            eaves: 6.84,
+            paint: '#35464e',
+            porch: 'arch',
+            garden: 'open',
+          },
         ],
         [
           'w131419815',

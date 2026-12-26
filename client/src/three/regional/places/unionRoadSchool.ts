@@ -158,6 +158,35 @@ function sports(k: Kit) {
 
 const place: Place = {
   *paint(k) {
+    // Union Road. The stepped facade in the architects' views stands
+    // directly on hard paving. Carry it back from the fitted footway
+    // to the recessed west wing and across the return at w172029699.
+    const flags = 'pavement:#cbc5b9'
+    pave(
+      k,
+      [
+        [530.97, 748.51],
+        [547.64, 743.18],
+        [548.22, 745.02],
+        [531.56, 750.38],
+      ],
+      -0.014,
+      flags
+    )
+    pave(
+      k,
+      [
+        [557.07, 740.3],
+        [557.42, 740.19],
+        [564.21, 739.26],
+        [568.95, 737.81],
+        [569.01, 738.08],
+        [557.43, 741.62],
+      ],
+      -0.014,
+      flags
+    )
+    yield
     pave(k, playground, -0.03, 'asphalt:#7f8083')
     yield
     // Netball court and a few games in yellow and white

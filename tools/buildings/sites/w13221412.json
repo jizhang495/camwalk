@@ -3,13 +3,13 @@
     {
       "name": "North-East Range, Downing College",
       "address": "Downing College, Regent Street, Cambridge",
-      "source": "https://www.dow.cam.ac.uk/about/downing-college-history/downing-college-timeline",
-      "windows": "Corner block by Herbert Baker with the same three storeys, cornice and tall blocking course as the range beside the chapel. Its roof and stacks follow the lidar survey."
+      "source": "https://dow.cam.ac.uk/about/downing-college-history/downing-college-timeline",
+      "windows": "The college records construction of Herbert Baker’s north range in 1931 and its opening in October 1932."
     }
   ],
   "issues": [
-    "The bay spacing, the east side and the low link to the north are estimated.",
+    "The three storeys, cornice and blocking course follow the ranges beside the chapel. The bay spacing, east side and low link to the north are estimates. The roof and stacks follow the lidar survey.",
     "The mapped path w134800841 runs through the north-west corner. A plain door marks each end, because no photograph shows the passage."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

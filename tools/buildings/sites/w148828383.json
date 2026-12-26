@@ -4,12 +4,27 @@
       "name": "Janus House",
       "address": "St Andrew’s Street, Cambridge",
       "source": "https://www.cambridge2000.com/cambridge2000/html/0010/PA042658.html",
-      "windows": "Five saw-tooth bays. Each has white panels on the left and three floors of glass between dark grey fins, as on geograph 7061696 (2021) and 7135391 (April 2022)."
+      "windows": "The archive dates Fitzroy Robinson’s building to 1964–66. The 4 October 2000 photograph predates the 2012 replacement of the sawtooth façade."
+    },
+    {
+      "name": "Street front, 2021",
+      "source": "https://www.geograph.org.uk/photo/7061696",
+      "windows": "The model follows the five sawtooth bays with white panels on the left and three floors of glass between dark fins."
+    },
+    {
+      "name": "Street front, April 2022",
+      "source": "https://www.geograph.org.uk/photo/7135391"
+    },
+    {
+      "name": "Janus House offices",
+      "address": "50 St Andrew’s Street, Cambridge CB2 3AH",
+      "source": "https://find-and-update.company-information.service.gov.uk/company/04978210/filing-history?page=2",
+      "windows": "A change of registered office on 6 January 2022 records the former office address here."
     }
   ],
   "issues": [
-    "The street number and the shop tenants were not confirmed, so every fascia is blank.",
+    "No. 50 is an office address. The individual shop numbers and tenants remain unconfirmed, so every fascia stays blank.",
     "The rear wall, the podium and the split of each shopfront are estimates."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

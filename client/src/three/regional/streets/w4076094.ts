@@ -9,6 +9,13 @@ import type { StreetStudy } from '../streetStudies'
 // The drives, doors, hanging tiles and division into units are estimates.
 export default {
   tarmac: true,
+  // Thin grass inside both kerbs (September 2012, see canterburyClose).
+  // Estimate the ends between the two ramps, clear of the garden paths.
+  verges: [
+    [0, -1, 6.65, 27.85],
+    [0, -1, 30.95, 34.8],
+    [0, 1, 6.65, 34.8],
+  ],
   // OSM records lighting. Approximate positions opposite the longer gardens.
   posts: [
     [0, -1, 23.4, 'lamp'],
@@ -53,7 +60,9 @@ export default {
             edge: 2,
             depth: 9.6,
             each: {
-              0: { paint: doors[4], garden: 'open', plot: 2.6 },
+              // Let the front path meet Westland Terrace (w165615206)
+              // beside the end house. Estimate 3–8 cm of overlap.
+              0: { paint: doors[4], garden: 'open', plot: 7.34 },
               1: { paint: doors[3], garden: 'hedge' },
               2: { paint: doors[1] },
               3: { paint: doors[2], garden: 'open' },

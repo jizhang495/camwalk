@@ -48,9 +48,19 @@ const paired: HomeChange = {
 
 export default {
   tarmac: true,
-  // OSM records lighting. Approximate positions at breaks in the frontages.
+  // Looking back towards Huntingdon Road, September 2020. Keep parking on
+  // one side of the narrowing carriageway, past the crossings of the two
+  // mapped footpaths. Positions, colours and occupancy are illustrative.
+  // https://www.google.com/maps/@?api=1&map_action=pano&pano=pDFPoFbG4nPj3AE7RwerjQ&heading=219.80&pitch=-6.30&fov=90
+  parking: [
+    [0, 21.3, 2.06, 2],
+    [0, 27.55, 2.19, 1],
+  ],
+  // OSM records lighting. Estimated positions at breaks in the frontages.
+  // Keep the first on the back course of the taper. The lamp beside the
+  // sloping wall is set out from the wall in halifaxEntrance.
   posts: [
-    [0, -1, 58, 'lamp'],
+    [0, -1, 51.5, 'lamp'],
     [0, -1, 91.7, 'lamp'],
     [0, -1, 130.5, 'lamp'],
     [0, -1, 165.1, 'lamp'],

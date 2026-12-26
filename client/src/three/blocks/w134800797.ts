@@ -35,7 +35,7 @@ import type { BuildingDetail } from './types'
 // https://britishlistedbuildings.co.uk/101125517-downing-college-east-and-west-range-including-the-hall-and-masters-lodge-cambridge
 // French windows, balconettes, climbers and the small windows further south:
 //   undated view along the back from Howard Court on Wikimedia Commons.
-// The quad front copies the East Range, because no photograph of it was found. Its
+// The quad front copies the East Range. A 2013 view is in the site record. The
 // doors stand where the mapped steps meet the wall, and they set the bays.
 // Heights: Environment Agency 1 m lidar.
 const top = 8.8,

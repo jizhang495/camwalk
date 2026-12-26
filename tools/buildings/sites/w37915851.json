@@ -5,11 +5,16 @@
       "address": "Storey’s Way, Cambridge",
       "source": "https://www.alliesandmorrison.com/projects/gatehouse-court-and-auditorium-fitzwilliam-college",
       "windows": "Three large dark windows with coloured shutters on the south side, tall slits, and a glass foyer behind metal louvres."
+    },
+    {
+      "name": "Auditorium, Fitzwilliam College",
+      "source": "https://www.fitz.cam.ac.uk/sites/default/files/2019-04/BuildingFitzwilliamCollege1963-2013-AnArchitecturalJourney.pdf#page=11",
+      "windows": "The college dates the opening to 2004 and describes a sunken lower floor and stainless steel cladding at the west end."
     }
   ],
   "issues": [
     "The north side was not seen. Its windows repeat the south side as an estimate.",
     "The foyer stands on level ground. The real garden round it lies about half a metre below the lawn."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

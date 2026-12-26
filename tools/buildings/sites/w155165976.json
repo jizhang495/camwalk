@@ -15,6 +15,11 @@
       "name": "Court fronts",
       "source": "https://www.waltersandcohen.com/projects/murray-edwards-college-cambridge",
       "windows": "2024: three storeys below a concrete band, with tall strips of windows divided by concrete, deep first-floor balconies with timber doors, narrow door slots to the full height and shrub borders below."
+    },
+    {
+      "name": "New Hall residential ranges",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331922",
+      "windows": "The 1993 listing describes irregularly spaced windows under split roof pitches in the original residential blocks. The upper floor has double-height rooms."
     }
   ],
   "issues": [
@@ -23,5 +28,5 @@
     "The sunken lights in the roofs of the two legs are left out, because no walker can see them.",
     "The bridge to Paula Browne House belongs to w155165988, so the west wall is blank where it lands."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

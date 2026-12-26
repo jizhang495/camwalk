@@ -10,6 +10,11 @@
       "name": "Tennis Court Road end",
       "source": "https://www.geograph.org.uk/photo/3860609",
       "windows": "The 27 October 2013 view shows the same gable and roof above the road."
+    },
+    {
+      "name": "Sanger Building in the 2016 Tennis Court Road appraisal",
+      "source": "https://www.greatercambridgeplanning.org/media/1553/historic-core-appraisal-2016-tennis-court-road.pdf#page=6",
+      "windows": "The appraisal dates the three-storey building by R H Partnership to 1995–97. Brick and sheet metal panels face the walls beneath a tiled roof."
     }
   ],
   "issues": [
@@ -17,5 +22,5 @@
     "The doors to the northern forecourt are an estimate.",
     "Roof shapes and plant rooms come from the Environment Agency 1 m survey, which lies about 5 m from the map here."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

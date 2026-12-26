@@ -1,26 +1,31 @@
 import type { BlockOptions } from '../homeBlocks'
 import type { StreetStudy } from '../streetStudies'
 
-// Huntingdon Road SW, opposite Orchard Drive. Map and EA 1 m height
-// ranges at b4224293. Only w155194942 has a fitted axis (edges 1, 3).
+// Howe Farm, south-west of Huntingdon Road opposite Orchard Drive.
+// On 26 Dec 2026 all six OpenStreetMap ways still had their 2012 corners,
+// within 6 cm of the imported rings. EA 2022 composite height ranges.
+// Only w155194942 has a fitted axis (eaves along edges 1 and 3).
 // Cambridge University Reporter, 22 May 2024, pp. 598–599, records the
 // empty cottages, flats, office and sheds and the security shutters.
 // https://www.admin.cam.ac.uk/reporter/2023-24/weekly/6742/6742-public.pdf#page=5
-// Eddington's September 2025 survey reports demolition at Howe Farm in
-// 2024. Keep these six probable matches in their mapped pre-clearance
-// state until the regional map and its collision outlines are refreshed.
+// Eddington, September 2025. Photo A5.5 looks across the yard towards
+// Girton. The 20 August boundary plan names the house and shows the row
+// and outbuildings. The bat assessment §1.6 confirms that the buildings
+// present in 2024 were demolished that year. Earlier losses are recorded
+// separately in the Reporter. Retain this historical view until a joint
+// map and collision refresh. No new drives or public destinations.
+// https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=37
+// https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=233
 // https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=101
-// The exact uses by outline, shutter pattern, materials, roof form and
-// stacks are estimates. No new drives through the closed yard.
+// Exact uses, rear openings, shutter patterns and finishes are estimates.
 const concrete = 'render:#9f9d90'
-const grey = 'zinc:#777d7c'
 const iron = '#5d6463'
 const shuttered = {
-  wall: 'gault:#b9a181',
-  cover: 'concrete:#62594c',
+  wall: 'brick:#a05943',
+  cover: 'plain:#754744',
   roof: 'gable',
   door: iron,
-  frame: iron,
+  frame: '#d8d8d0',
   glazing: 'top',
   trim: '#cbc6b6',
   gutter: '#494b49',
@@ -31,7 +36,9 @@ const shuttered = {
 } satisfies BlockOptions
 export default {
   blocks: [
-    // The detached shed has its long shuttered side towards the access lane.
+    // Detached range on the far side of the two sheds in A5.5. Pale
+    // gable, red-brown roof and small lights along the yard, possibly
+    // the former office. The position of the doorway is inferred.
     [
       'w155194936',
       'store',
@@ -40,21 +47,19 @@ export default {
         eaves: 3.8,
         ridge: 6,
         roof: 'gable',
-        cover: grey,
-        wall: 'plank:#7d8073',
+        cover: 'plain:#894e44',
+        wall: 'gault:#c5aa7c',
         trim: iron,
         gutter: iron,
-        piers: 0.12,
-        door: '#555d59',
-        garageDoor: '#69736a',
-        bands: [[0.48, 0.94, concrete]],
-        walls: { 0: ['G..LsG'], 1: ['.s.'], 2: ['s..s..s'], 3: ['.G.'] },
-        widths: { 0: [1.25, 1, 1, 0.75, 0.75, 1.25] },
-        sizes: { G: [4.2, 3.45, 0], s: [1.4, 0.58, 2] },
+        door: '#505854',
+        frame: '#d6d4c8',
+        bands: [[0.19, 0.36, concrete]],
+        walls: { 0: ['ww.L.wwww'], 1: ['.s.'], 2: ['s..s..s'], 3: ['.'] },
+        sizes: { L: [1.32, 2.23, 0], w: [1.23, 1.38, 2], s: [1.4, 0.58, 2] },
       },
     ],
-    // One low range immediately behind the taller twin-span hall. Keep
-    // the two facing walls (1 on the low, 3 on the high) entirely blind.
+    // The two parallel ranges at the left of A5.5 each have a single
+    // gable facing the yard. Their facing walls (1 and 3) stay blind.
     [
       'w155194942',
       'store',
@@ -64,8 +69,8 @@ export default {
         ridge: 4.8,
         roof: 'gable',
         ridges: 'across',
-        cover: 'zinc:#7c7f79',
-        wall: 'plank:#68665a',
+        cover: 'zinc:#655457',
+        wall: 'zinc:#989c98',
         trim: '#55524c',
         garageDoor: '#514f46',
         door: '#68665d',
@@ -80,26 +85,26 @@ export default {
       'store',
       {
         front: 0,
-        roof: 'zigzag',
-        gables: 2,
+        roof: 'gable',
         ridges: 'across',
         eaves: 4.8,
         ridge: 7.2,
-        cover: 'zinc:#858883',
-        wall: 'zinc:#788175',
+        cover: 'zinc:#818181',
+        wall: 'zinc:#a6adb0',
         trim: '#535951',
         door: iron,
-        garageDoor: '#5c655a',
+        garageDoor: '#90999e',
         bands: [[0.76, 1.5, concrete]],
         piers: 0.14,
         head: 4.12,
-        walls: { 0: ['.GG..GG.'], 1: ['sss.sss.ss'], 2: ['.L....L.'] },
-        widths: { 0: [0.7, 1.3, 1.3, 0.7, 0.7, 1.3, 1.3, 0.7] },
-        sizes: { G: [3.8, 3.87, 0], L: [2.42, 3.25, 0], s: [2.55, 0.7, 3] },
+        walls: { 0: ['..GG.'], 1: ['sss.sss.ss'], 2: ['.L....L.'] },
+        widths: { 0: [1, 1, 1.25, 1.25, 0.6] },
+        sizes: { G: [5, 3.87, 0], L: [2.42, 3.25, 0], s: [2.55, 0.7, 3] },
       },
     ],
-    // Three repeated narrow fronts under one shallow ridge. Infill the
-    // ground-floor openings with grey metal to keep the disuse legible.
+    // The plan separates the three plots in Howe Farm Close from Howe
+    // Farm House, despite the old house-name tag on this long outline.
+    // The red wall, white frames and dark red roof show through the trees.
     [
       'w171764960',
       'councilFlats',
@@ -116,12 +121,10 @@ export default {
         },
         sizes: { G: [1.82, 2.06, 0], L: [1, 2.15, 0] },
         garageDoor: '#737c7c',
-        stacks: [
-          [9.4, 3.72, 2],
-          [19.4, 3.72, 2],
-        ],
       },
     ],
+    // Detached building at the plan's Howe Farm House label. The hip,
+    // chimney and subdivision into flats remain uncertain.
     [
       'w171764965',
       'councilFlats',
@@ -139,6 +142,8 @@ export default {
         stacks: [[5.35, 4.1, 3]],
       },
     ],
+    // The small block at the east end is drawn in three parts. The
+    // shuttered garage use and opening side are inferred.
     [
       'w171764981',
       'store',
@@ -152,8 +157,8 @@ export default {
         trim: '#797973',
         door: iron,
         garageDoor: '#696c68',
-        walls: { 1: ['LG'], 3: ['ss'] },
-        sizes: { G: [3.4, 2.7, 0] },
+        walls: { 1: ['GGG'], 3: ['s.s'] },
+        sizes: { G: [2.12, 2.32, 0] },
       },
     ],
   ],

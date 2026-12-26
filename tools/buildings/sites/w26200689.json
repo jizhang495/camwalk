@@ -15,6 +15,16 @@
       "name": "West porch and glass ridge",
       "source": "https://www.geograph.org.uk/photo/3108989",
       "windows": "The 26 August 2012 view shows the glass ridge running out over the entrance above a stained timber canopy on paired posts."
+    },
+    {
+      "name": "Original sports pavilion",
+      "source": "https://archives.chu.cam.ac.uk/online-resources/online-exhibitions/architecture-and-art-of-churchill-college/",
+      "windows": "The college archive records a music extension in 1979 and extensive changes to the pavilion for the Study Centre in 1993."
+    },
+    {
+      "name": "Shared ridge and verandah",
+      "source": "https://dsdha.co.uk/projects/the-moller-centre",
+      "windows": "The model uses the section through the adjoining 2007 scheme for the shared roof."
     }
   ],
   "issues": [
@@ -22,5 +32,5 @@
     "Faint steel letters on the brick beside the porch cannot be read in the photograph and are left out.",
     "The ground falls about a metre along the front, so the east end of the deck stands on a brick base."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

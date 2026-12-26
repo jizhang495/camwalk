@@ -15,6 +15,11 @@
       "name": "East side",
       "source": "https://www.geograph.org.uk/photo/6067536",
       "windows": "The 20 February 2019 view shows brown brick, bamboo and the glass ridge from a distance."
+    },
+    {
+      "name": "Study Centre, Churchill College",
+      "source": "https://archives.chu.cam.ac.uk/online-resources/online-exhibitions/architecture-and-art-of-churchill-college/",
+      "windows": "The college archive dates David Thurlow’s Study Centre to 1993 and describes its circular windows. The adjoining Music Centre scheme followed in 2007."
     }
   ],
   "issues": [
@@ -22,5 +27,5 @@
     "The levels of the flat roofs in the middle are simplified. Lidar shows a lower passage that cannot be seen from the ground.",
     "The newest close photograph is from August 2012."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

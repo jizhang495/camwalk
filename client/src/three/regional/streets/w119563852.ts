@@ -1,3 +1,4 @@
+import type { BlockOptions } from '../homeBlocks'
 import type { StreetStudy } from '../streetStudies'
 
 // Inner court on the short branch of Cliveden Close. Compare the
@@ -10,6 +11,16 @@ import type { StreetStudy } from '../streetStudies'
 // the narrow walk around the green in clivedenApproaches.
 const buff = 'gault:#bba47f'
 const tiles = 'concrete:#584d45'
+// Both garage rows measure about 2.3 m above ground in EA TL4060
+// (11 Dec 2019). Allow for a shallow fascia. Piers and plinth estimated.
+const garage: BlockOptions = {
+  eaves: 2.45,
+  ridge: 2.45,
+  wall: buff,
+  trim: '#645e55',
+  piers: 0.055,
+  bands: [[0.075, 0.16, 'brick:#84634c']],
+}
 
 export default {
   tarmac: true,
@@ -31,7 +42,8 @@ export default {
       paving: 'flags',
       flatBacks: true,
       homes: [
-        ['w906588822', 'R', { paint: '#355156', garden: 'beds', flank: 'hedge' }],
+        // Darker end wall on the bend, April 2026 view in clivedenBend.
+        ['w906588822', 'R', { paint: '#355156', sides: 'brick:#865b48', garden: 'beds', flank: 'hedge' }],
         ['w906588823', 'L', { paint: '#604338', porch: 'glazed' }],
         ['w906588824', 'R', { paint: '#333d47', panels: 'board:#725648' }],
         [
@@ -93,12 +105,12 @@ export default {
     [
       'w162923942',
       'store',
-      { front: 3, wall: buff, garageDoor: '#dcd9d0', walls: { 3: ['GGGGG'] }, cover: 'felt:#545658' },
+      { ...garage, front: 3, garageDoor: '#dcd9d0', walls: { 3: ['GGGGG'] }, cover: 'felt:#545658' },
     ],
     [
       'w162923920',
       'store',
-      { front: 1, wall: buff, garageDoor: '#6b797b', walls: { 1: ['GGGGG'] }, cover: 'felt:#5c5a56' },
+      { ...garage, front: 1, garageDoor: '#6b797b', walls: { 1: ['GGGGG'] }, cover: 'felt:#5c5a56' },
     ],
   ],
 } satisfies StreetStudy

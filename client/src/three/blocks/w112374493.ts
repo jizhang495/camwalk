@@ -10,7 +10,7 @@ import type { BuildingDetail } from './types'
 // views of 2003 and 2000. Interior and window grid: Francis Helminski, 11 October 2017.
 // Estimated: the north passage, which repeats the south one, and all plain heights
 // within 0.2 m. The west side joins the range next door, so it has no wall of its own.
-// https://www.cambridge2000.com/cambridge2000/html/0003/P30810587.html
+// https://www.cambridge2000.com/cambridge2000/html/2003/P30810587.html
 // https://www.cambridge2000.com/cambridge2000/html/0009/P9062432.html
 // https://commons.wikimedia.org/wiki/File:Chapel_Fitzwilliam_College_Cambridge_University.jpg
 const centre: Vec2 = [-817.51, -1229.37],

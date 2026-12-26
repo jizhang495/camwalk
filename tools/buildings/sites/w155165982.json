@@ -10,6 +10,11 @@
       "name": "Court front",
       "source": "https://commons.wikimedia.org/wiki/File:Cmglee_Cambridge_New_Hall_Fountain_Court.jpg",
       "windows": "September 2014: two storeys of glass in a concrete grid, with a picture gallery on the upper floor."
+    },
+    {
+      "name": "New Hall walkways",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331922",
+      "windows": "The 1993 listing describes the double-height links between the hall and library. Individual bay widths follow the court photographs."
     }
   ],
   "issues": [
@@ -17,5 +22,5 @@
     "No photograph shows the east and south sides of the wing towards the drive.",
     "The map puts the terrace about 0.7 m below its real level, so each door has a step."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

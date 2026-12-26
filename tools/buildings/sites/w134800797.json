@@ -3,18 +3,22 @@
     {
       "name": "West Range, Downing College",
       "address": "Downing College, Regent Street, Cambridge",
-      "source": "https://britishlistedbuildings.co.uk/101125517-downing-college-east-and-west-range-including-the-hall-and-masters-lodge-cambridge",
-      "windows": "Two storeys of six over six sashes in Ketton stone, drawn from the matching East Range. Doors stand where the mapped steps meet the wall."
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1125517",
+      "windows": "The 1950 listing records two storeys and attics with Ketton stone over gault brick. The model borrows six-over-six sashes from the East Range and places the doors at the mapped steps."
     },
     {
       "name": "Back of the range",
       "source": "https://www.british-history.ac.uk/rchme/cambs/pp58-61",
       "windows": "Gault brick with tall white French windows and lattice balconettes on the first floor, then three rows of small windows, from an undated view on Wikimedia Commons."
+    },
+    {
+      "name": "Hall and West Range, 7 September 2013",
+      "source": "https://commons.wikimedia.org/wiki/File:Downing_College,_Cambridge_-_Hall_and_West_Range.JPG"
     }
   ],
   "issues": [
-    "No photograph of the quad front was found. Its bays, pilasters and stacks follow the East Range and the mapped steps.",
+    "The quad front follows the East Range and mapped steps. Bay spacing, pilasters and stacks remain estimates pending comparison with the 2013 photograph.",
     "The windows at the north end and south of the small windows at the back are estimates."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

@@ -14,7 +14,7 @@ function bay(name: string, a: Vec2, b: Vec2, x: number, w: number): Bay {
   ]
 }
 const plan: PlacePlan = {
-  bounds: [885, 1326, 951, 1591],
+  bounds: [875, 1326, 951, 1591],
   homes: ['w171042097', 'w171042098', 'w171042094', 'w171043450', 'w171043444', 'w171043443', 'w171043446'],
   // The projecting canted windows sit outside the simplified footprints.
   solids: [
@@ -32,6 +32,18 @@ const plan: PlacePlan = {
     bay('elmhurst-east', [893.2, 1367], [913.4, 1364.2], 15.01, 3.97),
   ],
   walls: [
+    // West of w4040827. The hedge and its iron rail share this guard.
+    // Leave the east end of the copse walk w503535807 and the turn into
+    // w503535811 open. The rail is about 22 cm behind the tarmac footway.
+    [
+      'copse',
+      [
+        [877.54, 1395.55],
+        [893.16, 1501.58],
+      ],
+      1,
+      1.46,
+    ],
     [
       'red-brick',
       [
@@ -188,6 +200,12 @@ const plan: PlacePlan = {
     ],
   ],
   trees: [
+    // EA 2022 first-return composite, TL4555. Two high crowns on the
+    // street side of the copse, roughly (883.8,1436.5) and (885.4,1451.5).
+    // Estimate stems behind the rail, clear of the trees in the Accordia plan.
+    // https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_first_return_dsm/2022/1/TL4555
+    [882, 1436.8, 19.8, 13],
+    [884.3, 1449.4, 20.7, 11],
     [891.6, 1346.6, 9.4, 7.2],
     [910.6, 1340.7, 10.1, 7.6],
     [923.5, 1342.1, 9.2, 6.5],

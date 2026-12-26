@@ -3,7 +3,7 @@ import type { BuildingDetail } from './types'
 
 // North side of Kenny Court, Downing College, by Scott and Helbing, 1959 to 1962.
 // Court front: Cambridge 2000 photo P6271559, 27 June 2000,
-//   https://www.cambridge2000.com/cambridge2000/html/2000/P6271559.html
+//   https://www.cambridge2000.com/cambridge2000/html/0006/P6271559.html
 // Date and architects: https://www.dow.cam.ac.uk/about/downing-college-history/downing-college-timeline
 // Parapet and crest of the roof: Environment Agency 1 m lidar. Storeys are scaled to it.
 // Estimated: the side to the drive and both ends, in the pattern of the court front.

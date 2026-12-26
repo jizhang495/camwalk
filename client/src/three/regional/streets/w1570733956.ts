@@ -52,6 +52,11 @@ export default {
     [2, 43.2, 1.9, 1],
     [2, 54.5, 1.9, 5],
     [2, 67.6, 1.9, 0],
+    // October 2024, looking south from the Riverside end. Estimate two
+    // spaces beside the fence, opposite the yellow lines by The Mallards.
+    // https://www.google.com/maps/@?api=1&map_action=pano&pano=wHPxBXfpql3cnCV_kDM1xQ&heading=150.55
+    [1, 11.4, 1.91, 2],
+    [1, 17.1, 1.9, 6],
   ],
   posts: [
     [2, -1, 18.5, 'lamp'],

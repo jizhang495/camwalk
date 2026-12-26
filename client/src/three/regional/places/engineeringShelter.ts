@@ -49,14 +49,19 @@ export default {
       flags
     )
     yield
-    // CAPE. Leave the grass on the outer curve beside The Green.
+    // Return the aggregate to CAPE entrance W048-A (n1738329977) on
+    // the short wall. Leave the grass on the outer curve by The Green.
     pave(
       k,
       [
         [-1698.1, -728.5],
         [-1682.6, -720.5],
-        [-1675.4, -708.1],
-        [-1689.1, -711.6],
+        [-1679.35, -714.9],
+        [-1674.2, -713.7],
+        [-1670.2, -712.7],
+        [-1671.5, -708.05],
+        [-1675.4, -708.24],
+        [-1689.1, -711.68],
         [-1699.1, -724.9],
       ],
       -0.022,

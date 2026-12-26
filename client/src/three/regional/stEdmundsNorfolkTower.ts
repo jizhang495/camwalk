@@ -1,5 +1,16 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import {
+  lodgeApron,
+  lodgeColumns,
+  lodgeLights,
+  lodgeSoffit,
+  porchHeight as porch,
+  towerEaves as eaves,
+  towerFace as face,
+  towerX as cx,
+  towerZ as cz,
+} from './stEdmundsAccess'
 import { tiledSlope } from './stEdmundsHomes'
 import { lamplit, panel, type P3 } from './stEdmundsShell'
 import {
@@ -20,12 +31,7 @@ import {
 // and widths are fitted to the photographs of 2000, 2009 and 2021, which agree
 // with each other to about 20 cm. The surface model reads up to 1 m lower. The
 // eaves are about the size of the mapped octagon but sit 0.4 m further south.
-const cx = 57.6,
-  cz = 37.9,
-  face = 3.7,
-  porch = 2.8,
-  fascia = 4,
-  eaves = 18.6
+const fascia = 4
 // South, south-east, east, north-east, north, then round the hidden west.
 const half = (r: number) => r * Math.tan(Math.PI / 8)
 const octagon = (r: number): Vec2[] => {
@@ -316,36 +322,19 @@ function column(k: Kit, x: number, z: number, yaw: number) {
 
 /** Open porch with the Porters' Lodge entrance on its back wall. */
 function lodge(k: Kit) {
-  const back = 57.6,
-    r = face,
-    s = half(r)
-  // The step follows the mapped outline, so it meets the paving.
-  const apron = (edge: number, mid: number): Vec2[] => [
-    [back, mid + edge],
-    [cx + half(edge), mid + edge],
-    [cx + edge, mid + half(edge)],
-    [cx + edge, mid - half(edge)],
-    [cx + half(edge), mid - edge],
-    [back, mid - edge],
-  ]
-  const floor = apron(4.1, 37.5)
-  deck(k, floor, 0, 'flags:#d9d3c5')
-  deck(k, apron(r, cz), porch, '#b9b4aa', true)
-  along(k, floor, (w) => {
+  deck(k, lodgeApron, 0, 'flags:#d9d3c5')
+  deck(k, lodgeSoffit, porch, '#b9b4aa', true)
+  along(k, lodgeApron, (w) => {
     k.box(0, -0.3, -0.06, w, 0.6, 0.16, 'stone:#d9d1bd')
   })
   // Four corner columns, then a pair beside the back wall.
-  for (const side of [-1, 1]) {
-    column(k, cx + s - 0.1, cz + side * (r - 0.27), Math.PI / 8)
-    column(k, cx + r - 0.27, cz + side * (s - 0.1), Math.PI / 8)
-    column(k, back + 0.36, cz + side * (r - 0.27), Math.PI / 8)
-  }
+  for (const [x, z] of lodgeColumns) column(k, x, z, Math.PI / 8)
   // Blue screen with three glazed oak doors, seen behind the columns.
-  k.at(back, 0, cz, Math.PI / 2, () => {
+  k.at(cx, 0, cz, Math.PI / 2, () => {
     const blue = '#1f78b4',
       oak = '#9a5f34',
       bar = '#b07440'
-    rect(k, -r, r, -0.5, porch, tone.brown)
+    rect(k, -face, face, -0.5, porch, tone.brown)
     k.box(-0.1, 1.4, 0.03, 6.9, 2.8, 0.06, blue)
     for (const [x, w] of [
       [-2.45, 0.95],
@@ -367,7 +356,7 @@ function lodge(k: Kit) {
     }
     for (const x of [-1.55, 1.35, 3.1]) k.box(x, 1.45, 0.075, 0.46, 1.9, 0.02, '#3c9bd8')
     // Lanterns hang from the soffit between the columns.
-    for (const x of [-1.75, 1.75]) {
+    for (const x of lodgeLights) {
       k.box(x, 2.68, 2.2, 0.025, 0.26, 0.025, tone.iron)
       k.cyl(x, 2.4, 2.2, 0.11, 0.07, 0.28, 'light:#ead9ae', 6)
       k.cyl(x, 2.58, 2.2, 0.02, 0.14, 0.1, tone.iron, 6)

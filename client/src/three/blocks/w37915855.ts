@@ -17,11 +17,12 @@ import {
 import { sheet, type P3 } from '../regional/placeParts'
 import type { BuildingDetail } from './types'
 
-// The Grove, a villa of 1813 to 1814 in the grounds of Fitzwilliam College.
+// The Grove, an early 19th-century villa in the grounds of Fitzwilliam College.
 // All four sides follow photographs by Chris, 6 August 2023: entrance front
 // 7565777, bow 7565767, garden front 7565757 and gable end 7565770 on
 // geograph.org.uk. Eaves, ridges and stacks: Environment Agency 1 m lidar.
-// Listed building 1331922 gives the dates.
+// Fitzwilliam gives 1813. Historic England dates the villa to 1814 in its
+// account of the site in the Central Hall listing (1489400).
 // Estimated: sizes of openings read from the photographs, pots and roof hips
 // behind the eaves.
 

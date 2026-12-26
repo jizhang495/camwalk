@@ -63,7 +63,9 @@ export const yard: Vec2[] = [
   [188.2, 4.9],
   [188.2, 5.8],
 ]
-export const planter = { s: [201, 203.4] as Vec2, o: [4.55, 5.6] as Vec2 }
+// Low planter beside the White Swan. Estimate its south end short of
+// the right jamb so the whole width of the corner doors stays clear.
+export const planter = { s: [201, 202.95] as Vec2, o: [4.55, 5.6] as Vec2 }
 export const cabinets: [s: number, o: number, size: number][] = [
   [194.3, 5.35, 1.35],
   [196.2, 5.4, 1.1],

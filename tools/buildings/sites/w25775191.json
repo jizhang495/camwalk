@@ -3,7 +3,8 @@
     {
       "name": "Green Lane, staircases E to J",
       "address": "Wychfield, Storey's Way, Cambridge",
-      "source": "https://www.trinhall.cam.ac.uk/about/gardens/wychfield"
+      "source": "https://www.trinhall.cam.ac.uk/about/facilities/gardens/wychfield/",
+      "windows": "The college describes two parallel ranges facing across a lawn between Storey’s Way and the trees."
     },
     {
       "name": "Storey's Way",
@@ -14,12 +15,21 @@
       "name": "Garden side",
       "source": "https://www.geograph.org.uk/photo/5841124",
       "windows": "Stair bays in glass and oak with steps to the garden, seen on 13 July 2018."
+    },
+    {
+      "name": "Wychfield planning application C/03/1349",
+      "source": "https://democracy.cambridge.gov.uk/Data/Planning/20040303/Agenda/C031349FP%20Wychfield%2C%20Storeys%20Way.pdf#page=2",
+      "windows": "Section 2.3 of the March 2004 report proposes clay roof tiles, mixed brick, painted render, oak cladding, terne-coated steel and aluminium windows."
+    },
+    {
+      "name": "Wychfield staircase plan, 2025",
+      "source": "https://www.trinhall.cam.ac.uk/wp-content/uploads/2025/07/WychfieldVisitor2025-v1_Optimized.pdf#page=1"
     }
   ],
   "issues": [
-    "Planning report C/03/1349 of 2004 proposes clay tile, mixed brick, oak cladding, painted render and terne coated steel. Photographs from 2007 to 2026 agree.",
+    "The report gives proposed materials. The appearance of individual bays follows the photographs and the mapped outlines.",
     "Both ranges are drawn to one design. The photographs and lidar support this for the bays that can be seen.",
     "The side towards Round Court follows the matching side of staircases K to P. The north gable is an estimate."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

@@ -22,9 +22,14 @@
       "windows": "6 August 2023: a bracketed pediment with two lunettes and a bell, a cream stucco oriel over an open porch, and a dark glass dining room with louvred eaves."
     },
     {
-      "name": "History",
-      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331922",
-      "windows": "Listed building 1331922, built in 1813 to 1814."
+      "name": "The Grove, Fitzwilliam College",
+      "source": "https://mcr.fitz.cam.ac.uk/about-the-mcr/the-grove/",
+      "windows": "The college dates the villa to 1813."
+    },
+    {
+      "name": "The Grove in the history of Central Hall",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1489400",
+      "windows": "Historic England dates the villa to 1814 in its 2024 entry for the neighbouring hall."
     }
   ],
   "issues": [
@@ -32,5 +37,5 @@
     "The mapped outline of the garden front runs along the open side of the verandah.",
     "The glass wing reaches about 2.3 m beyond the mapped outline, as the lidar shows."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

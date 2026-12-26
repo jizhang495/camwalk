@@ -10,11 +10,16 @@
       "name": "Range",
       "source": "https://rhpartnership.co.uk/projects/wychfield-trinity-hall",
       "windows": "The architect's photographs of about 2008 show the same section, vents and finishes as the other ranges at Wychfield."
+    },
+    {
+      "name": "Greenhouse Court, Wychfield visitor map",
+      "source": "https://www.trinhall.cam.ac.uk/wp-content/uploads/2025/07/WychfieldVisitor2025-v1_Optimized.pdf#page=1",
+      "windows": "The 2025 map identifies the lodge and staircases B, C and D. Door dimensions are estimates."
     }
   ],
   "issues": [
     "No photograph shows the court side. It follows C and D, with the stair at its mapped steps.",
     "The north gable faces a passage 1.9 m wide. Its small windows are estimates."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

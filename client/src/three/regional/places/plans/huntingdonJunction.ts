@@ -27,7 +27,7 @@ export const signals: Vec2[] = [
   [-1740.6, -2163.1],
   [-1743, -2153.9],
   [-1715, -2131.9],
-  [-1714.7, -2125.5],
+  [-1718, -2121.15],
 ]
 /** One at the approach end of each island */
 export const bollards: Vec2[] = [
@@ -42,7 +42,7 @@ const square = ([x, z]: Vec2, r: number): Outline => [
 ]
 
 export default {
-  bounds: [-1782, -2186, -1666, -2092],
+  bounds: [-1782, -2186, -1666, -2089],
   ways: ['w1032682144', 'w1032682145', 'w1032682140'],
   // As in huntingdon, strips beside the mapped width would lie in the cycle lanes.
   unraised: ['w1032682144', 'w1032682145', 'w1032682140'],

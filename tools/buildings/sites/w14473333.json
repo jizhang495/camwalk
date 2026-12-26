@@ -2,7 +2,7 @@
   "frontages": [
     {
       "name": "Mott Building",
-      "address": "Old Cavendish Laboratory, J J Thomson Avenue, Cambridge CB3 0HE",
+      "address": "Cavendish II, 19 J J Thomson Avenue, Cambridge CB3 0HE",
       "source": "https://www.em.admin.cam.ac.uk/what-we-do/developing-our-estate/demolition-cavendish-ii",
       "windows": "The University’s picture of the east side, put online in February 2026 without a date of its own, shows three tiers in one plane. Each has a high ribbon of white-framed lights about 0.94 m wide. Pairs of lights hang about 1 m lower on the first two tiers. Three glazed doors, wall condensers and ivy sit at the foot. The opening positions are solved from that picture against the mapped wall."
     },
@@ -20,9 +20,11 @@
     }
   ],
   "issues": [
-    "Demolition of six vacant buildings here was reported as approved on 23 March 2026, with works expected from August 2026 to July 2027 (https://www.varsity.co.uk/news/31325). The November 2026 project newsletter reports asbestos cleaning inside this building and no structure pulled down. The model shows the building as it stood in 2026, without site hoarding. Review it in 2027.",
+    "The former TCM address at https://www.tcm.phy.cam.ac.uk/~cc726/ identifies this West Cambridge building. The Old Cavendish on Free School Lane is a separate site. Physics moved to the Ray Dolby Centre in October 2025.",
+    "The University notice of 28 May 2026 lists Mott, Bragg, Link, Rutherford, Kapitza and the Microelectronics Research Centre for demolition. https://www.admin.cam.ac.uk/reporter/2025-26/weekly/6826/6826-public.pdf#page=2",
+    "The November 2026 newsletter reports cleaning inside Mott and Rutherford. The model predates the hoarding. Check the six buildings and connecting routes together before replacing any outlines. https://www.em.admin.cam.ac.uk/sites/default/files/2026-12/Cavendish%20II%20Newsletter%20%28Nov%29.pdf#page=1",
     "Tier, tower and corridor heights come from a 1 m lidar survey whose flight date is unknown. It was fitted to the mapped outline to about 0.5 m.",
     "The low window units on the north, west and south sides, the entrance below the corridor, the corridor’s glazing, the flue heights and most roof units are estimates."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

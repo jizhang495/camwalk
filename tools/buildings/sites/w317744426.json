@@ -9,12 +9,18 @@
     {
       "name": "CyclePoint",
       "source": "https://formationarchitects.co.uk/projects/ibis-hotel",
-      "windows": "Pedestrian entrance towards the station at the east end of the square frontage, cycle access on the west return. Section 8.16 of the July 2013 committee report gives the layout, https://democracy.cambridge.gov.uk/documents/s20058/121622FUL%20-%20Committee%20Report.pdf. Two decks under the hotel also appear in the 30 March 2017 Cambridge 2000 record, https://www.cambridge2000.com/cambridge2000/html/2017/P33019465.html."
+      "windows": "The pedestrian stair faces Station Square at the east end. Sections 8.16 and 8.20–21 of the 3 July 2013 report describe the canopy, brickwork, stone base, glazed terracotta and grey spandrels, https://democracy.cambridge.gov.uk/documents/s20058/121622FUL%20-%20Committee%20Report.pdf#page=41. See also the 30 March 2017 view, https://www.cambridge2000.com/cambridge2000/html/2017/P33019465.html."
+    },
+    {
+      "name": "CyclePoint west entrance",
+      "source": "https://www.falco.co.uk/case-studies/the-uks-largest-cycle-hub-opens-at-cambridge-station-incorporating-3000-spaces.html",
+      "windows": "Two covered entrances facing Great Northern Road serve a dismount area before the stepped ramps. Falco’s opening photographs show the lower-case cycle point signs and metal screens, https://www.falco.co.uk/case-studies/the-uks-largest-cycle-hub-at-cambridge-station-officially-opens-to-the-public-incorporating-3000-falco-cycle-parking-spaces.html (27 July 2016)."
     }
   ],
   "issues": [
-    "The OSM tag has five storeys. Six including the ground floor follow the operator and the December 2021 North East Cambridge typology study, p. 127. The EA composite gives the 18.3 to 19.4 m height range.",
-    "Upper room pitches, shades, vent screens, back wall, display furniture and roof plant are estimates. The entrances are shallow exterior details. The mapped indoor ramps and stairs remain outside the walk."
+    "The OSM tag has five storeys. Six including the ground floor follow the operator and the December 2021 North East Cambridge typology study, p. 127. The EA regional summary gives 18.3 to 19.4 m for the hotel.",
+    "EA flight P_10771 on 11 December 2019 shows a deck about 10 m above ground between the upper wings. Small patches over the square end have median heights of 20.7 and 20.2 m above terrain. The model uses 20.5 and 20.2 m for the plant, following the overall height proposed in section 8.17. The well edges, equipment, room pitches, colours, screens, rear windows and display fittings are estimates.",
+    "The 16 December 2026 OSM extract locates the pedestrian approach w397941172 and the west cycle approach w397822355. The second west opening, canopy size and present sign finish are estimated. The steps w397941173 rise to w1332717281 on level 1. The dismount ramp w397822351 and the route for non-standard cycles w397822353 diverge inside. No measured risers, landings or clearances establish a continuous walkable surface. The model ends at the two exterior approaches."
   ],
   "lastVerified": "2026-12-26"
 }

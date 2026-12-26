@@ -15,6 +15,11 @@
       "name": "Tree Court side",
       "source": "https://www.geograph.org.uk/photo/7565841",
       "windows": "View of 6 August 2023: 0.45 m slots alternate with wide windows in pale frames."
+    },
+    {
+      "name": "Lasdun’s perimeter ranges",
+      "source": "https://www.fitz.cam.ac.uk/sites/default/files/2019-04/BuildingFitzwilliamCollege1963-2013-AnArchitecturalJourney.pdf#page=5",
+      "windows": "The architectural history records two phases in 1961–66 with dark brick, exposed concrete floor bands and irregular narrow openings."
     }
   ],
   "issues": [
@@ -23,5 +28,5 @@
     "Only staircase doors from OpenStreetMap are shown. Their letters follow the college booklet and the map.",
     "The real ramp and steps at the lodge are left out, because the mapped paths leave no room for them."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

@@ -1,12 +1,17 @@
 {
   "frontages": [
     {
-      "name": "Squash Courts, Fitzwilliam College",
+      "name": "Squash Courts, Fitzwilliam College, 22 August 2000",
       "address": "Storey’s Way, Cambridge",
       "source": "https://www.cambridge2000.com/cambridge2000/html/0008/P8222142.html",
       "windows": "Louvred clerestory in red-brown timber and a strip of high windows under the lower eaves."
+    },
+    {
+      "name": "Junction with New Court",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1489406",
+      "windows": "The 2024 New Court entry dates the squash courts to 1981 and describes the blank wall opposite staircases S and T."
     }
   ],
   "issues": ["The west side was not seen. Changes for the gym of 2015 are not dated in any photograph used."],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

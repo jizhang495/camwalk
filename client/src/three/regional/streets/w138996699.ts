@@ -92,25 +92,6 @@ export default {
       },
     ],
     [
-      'w161867962',
-      'gardenCourt',
-      {
-        front: 2,
-        eaves: 7.7,
-        ridge: 9.5,
-        wall: 'brick:#af7654',
-        cover: 'plain:#785344',
-        walls: { 2: ['wwW', 'wdW'], 4: ['ww', 'dw'], 5: ['wnww'], 1: ['wWw'] },
-        usual: ['n'],
-        stacks: [
-          [5.1, 5.5, 3],
-          [10.55, 12.1, 4],
-        ],
-        door: '#374a46',
-        paths: false,
-      },
-    ],
-    [
       'w206268584',
       'councilFlats',
       {

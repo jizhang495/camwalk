@@ -24,14 +24,20 @@ export default {
         base: 'brick:#a77660',
         cover: 'felt:#737879',
         glazing: 'top',
-        frame: '#414b51',
+        frame: '#bcc3c2',
         trim: '#747b7e',
         sill: '#828989',
         head: 3.28,
         piers: 0.13,
         pitch: 3.7,
         usual: ['W'],
-        sizes: { W: [2.6, 2.24, 3], F: [2.1, 2.75, 2] },
+        // In April 2026 the white corner above the drive has continuous
+        // strips of glazing on each floor. Leave a solid pier at the
+        // turn. The light mullion spacing is estimated from the widths.
+        // https://www.google.com/maps/@?api=1&map_action=pano&pano=9z8JHNRvsYK0n764DFJiWw&heading=43.12&pitch=-6.30&fov=90
+        sizes: { W: [2.6, 2.24, 3], F: [2.1, 2.75, 2], w: [15.02, 2.24, 14], n: [13.42, 2.24, 13] },
+        finishes: { p: pale },
+        clad: { 2: ['.', 'p'], 3: ['.', 'p'] },
         bands: [
           [3.91, 0.31, grilles],
           [8.07, 0.31, grilles],
@@ -42,8 +48,8 @@ export default {
         walls: {
           0: ['WWWWWgWWWWgWWWW'],
           1: ['WFWFWWFWFWW', 'WFWWWWFWFWW'],
-          2: ['WPWW', 'WWLL'],
-          3: ['WWWW', 'WWLW'],
+          2: ['w'],
+          3: ['n'],
           5: ['FF'],
           6: ['gg'],
           7: ['FF'],

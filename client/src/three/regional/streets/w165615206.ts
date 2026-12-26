@@ -512,7 +512,9 @@ export default {
               2: { paint: doors[3] },
               3: { paint: doors[2] },
               4: { paint: doors[5] },
-              5: { paint: doors[0], garden: 'open' },
+              // The last path meets the bend in w165615206. Take it to the
+              // first arm with an estimated 5–9 cm of overlap.
+              5: { paint: doors[0], garden: 'open', plot: 13.88 },
             },
           },
         ],
@@ -528,6 +530,9 @@ export default {
             paint: doors[1],
             rear: 2.8,
             garden: 'open',
+            // Face the second leg. Stop these flags just inside the
+            // walk instead of carrying them across into the next lawn.
+            plot: 1.14,
             lower: [
               [0.2, 2.2, 3],
               [0.8, 2.2, 3],

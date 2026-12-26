@@ -10,13 +10,17 @@ import { axisHeight, radius } from '../../client/src/three/motor'
 import { pavementLift } from '../../client/src/three/pavementHeight'
 import { headroom } from '../../client/src/three/regional/estatePlan'
 import { raisedFootway } from '../../client/src/three/regional/footways'
-import { along, blockPlans } from '../../client/src/three/regional/homeBlockPlan'
+import { along, blockPlans, within } from '../../client/src/three/regional/homeBlockPlan'
 import { paintBlockPlan, roofPieces } from '../../client/src/three/regional/homeBlockPaint'
 import { homePlans, toLocal, toWorld } from '../../client/src/three/regional/homePlan'
+import { walk } from '../../client/src/three/regional/kerbside'
 import { pathBends, pathExits } from '../../client/src/three/regional/pathJoints'
 import { placeHomes } from '../../client/src/three/regional/places'
 import girtonPathEnds from '../../client/src/three/regional/places/girtonPathEnds'
 import lawrenceWeaver from '../../client/src/three/regional/places/lawrenceWeaver'
+import marshallEnds from '../../client/src/three/regional/places/marshallEnds'
+import { bank } from '../../client/src/three/regional/places/plans/riversideBank'
+import windsorVerges from '../../client/src/three/regional/places/windsorVerges'
 import { residentialKerbs } from '../../client/src/three/regional/residentialKerbs'
 import { footWidth, profiles, roadSection } from '../../client/src/three/regional/roadSection'
 import { studies } from '../../client/src/three/regional/streetStudies'
@@ -186,8 +190,51 @@ test('Both pavements of Elsworth Place pass the two gables at the Hills Road ent
   }
 })
 
+test('Both pavements stay open through the bends at Randal Way, Longworth Avenue and Comar Mews', () => {
+  // All three houses obstructed the pavement across a survey boundary.
+  // Walk the whole way, including both drops and the opposite frontage.
+  for (const id of ['w656658119', 'w1576149901', 'w486177983']) {
+    for (const side of [-1, 1]) checkPavement(id, side, [0.25, 0.5, 0.75])
+  }
+})
+
+test('The Camside walk stays inside the boundary past the bungalow, garages and lamp', () => {
+  // Only the inside part of the right-hand pavement is in the city.
+  checkPavement('w4008131', 1, [0.6, 0.64, 0.68])
+})
+
+function checkPavement(id: string, side: number, tracks: number[]) {
+  const way = region.roads.find((r) => r.id === id)!
+  const width = footWidth(way)
+  assert.ok(width > 2 * radius, id)
+  for (let i = 0; i + 1 < way.points.length; i++) {
+    const section = roadSection(way, i)
+    const { d, half, point } = section
+    const steps = Math.ceil(d / 0.1)
+    for (let j = 0; j <= steps; j++)
+      for (const track of tracks) {
+        const [x, , z] = point(j / steps, side * (half + track * width), 0)
+        const ok = withinCity(x, z, radius) && streetClear(x, z, radius, false, walkHeight(x, z))
+        assert.ok(ok, id + ' blocked at ' + [x, z])
+      }
+    // Compare the centres of the drawn triangles, including the ramps.
+    // Dropped flags below the asphalt have no effect on walking height.
+    let faces = 0
+    raisedFootway(way, i, side, section, {
+      tri(a, b, c, finish) {
+        if (!/^(pavement|asphalt):/.test(finish)) return
+        const [x, y, z] = a.map((v, k) => (v + b[k] + c[k]) / 3)
+        assert.ok(Math.abs(pavementLift(x, z) - Math.max(0, y)) < 0.006, id + ' height at ' + [x, z])
+        faces++
+      },
+    })
+    assert.ok(faces > 0, id + ' missing pavement on segment ' + i)
+  }
+}
+
 test('The fitted kerbs leave room for a car and keep the inside of each bend from folding over', () => {
-  const ways = new Map(coverage.filter((e) => e.kind === 'roads').map(({ feature }) => [feature.id, feature]))
+  // Later corrections include streets outside the original 128 batches.
+  const ways = new Map(region.roads.map((way) => [way.id, way]))
   for (const [id, fit] of Object.entries(residentialKerbs)) {
     const way = ways.get(id)!
     assert.ok(way && fit, id)
@@ -374,6 +421,89 @@ test('Marshall Road bends around the gable and regains its line after the garage
         painted.some((p) => distance(p, [x, z]) < 0.001),
         'missing kerb at ' + s + ' m'
       )
+    }
+  }
+})
+
+test('The yellow lines on Marshall Road follow the fitted kerbs past the gable', () => {
+  const way = region.roads.find((r) => r.id === 'w4235902')!
+  const { point, d, half } = roadSection(way, 0)
+  const k = new Kit()
+  const marks: Vec2[] = []
+  k.tri = (a, b, c, finish) => {
+    if (!finish.startsWith('marking:')) return
+    for (const [x, y, z] of [a, b, c]) {
+      assert.ok(y > -0.009 && y < 0.01)
+      marks.push([x, z])
+    }
+  }
+  Array.from(marshallEnds.paint(k))
+  // Each edge of each line must turn at the same station as the kerb.
+  // A straight chord between the endpoints cuts across the pavement.
+  for (const s of [11, 23, 42])
+    for (const side of [-1, 1])
+      for (const inset of [0.21, 0.27, 0.36, 0.42]) {
+        const [x, , z] = point(s / d, side * (half - inset), 0)
+        assert.ok(
+          marks.some((p) => distance(p, [x, z]) < 0.001),
+          'missing line at ' + s + ' m'
+        )
+      }
+})
+
+test('The Riverside rail closes the bank and keeps the raised river walk clear', () => {
+  // The short gate between the two runs of rail also needs a solid.
+  for (let i = 1; i < bank.length; i++) {
+    const a = bank[i - 1],
+      b = bank[i]
+    const steps = Math.ceil(distance(a, b) / radius)
+    for (let j = 0; j <= steps; j++) {
+      const x = a[0] + ((b[0] - a[0]) * j) / steps
+      const z = a[1] + ((b[1] - a[1]) * j) / steps
+      assert.ok(!streetClear(x, z, 0.06), 'open rail at ' + [x, z])
+    }
+  }
+  const road = region.roads.find((r) => r.id === 'w3875326')!
+  for (let i = 0; i <= 10; i++) {
+    const { point, half, d } = roadSection(road, i)
+    const n = Math.ceil(d / 0.25)
+    for (let j = 0; j <= n; j++) {
+      const [x, , z] = point(j / n, -half - footWidth(road) / 2, 0)
+      assert.ok(streetClear(x, z, radius), 'narrow river walk at ' + [x, z])
+    }
+  }
+})
+
+test('The two Windsor Road verges share their asphalt walks with the mapped paths', () => {
+  // Both paths run with the garden on their right. The verge draws the
+  // inner half of the walk. A full-width path here would paint it twice.
+  const faces: { garden: boolean; triangle: Vec2[] }[] = []
+  for (const id of ['w4076085', 'w1113776313', 'w1204501395', 'w136841242']) {
+    const f = region.roads.find((r) => r.id === id)!
+    const garden = f.tags.highway === 'footway'
+    const k = new Kit()
+    k.tri = (a, b, c, finish) => {
+      if (finish === walk) faces.push({ garden, triangle: [a, b, c].map(([x, , z]) => [x, z]) })
+    }
+    for (let i = 1; i < f.points.length; i++) windsorVerges.ribbon(k, f, i - 1, roadSection(f, i - 1))
+  }
+  for (const [id, start, end] of [
+    ['w1204501395', 14, 17],
+    ['w136841242', 1, 5],
+  ] as const) {
+    const f = region.roads.find((r) => r.id === id)!
+    for (let i = start; i <= end; i++) {
+      const { point, d } = roadSection(f, i)
+      for (let s = 0.5; s < d; s += 1)
+        for (const offset of [-0.6, -0.05, 0.05, 0.6]) {
+          const [x, , z] = point(s / d, offset, 0)
+          const layers = faces.filter((p) => within([x, z], p.triangle))
+          assert.deepEqual(
+            layers.map((p) => p.garden),
+            [offset > 0],
+            id + ' at ' + [x, z]
+          )
+        }
     }
   }
 })

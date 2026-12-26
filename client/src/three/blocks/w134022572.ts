@@ -6,8 +6,8 @@ import { yawOf } from '../streetPlan'
 import { masonry, opening, panel } from './botolphMasonry'
 import type { BuildingDetail } from './types'
 
-// MRC Toxicology Unit in the Gleeson Building, refitted laboratories in use since March
-// 2018. White panelled front, dark ground floor and slate roof from the Pharmacology
+// The MRC Toxicology Unit moved into the Gleeson Building in 2020.
+// White panelled front, dark ground floor and slate roof from the Pharmacology
 // forecourt: N Chadwick, 27 October 2013, https://www.geograph.org.uk/photo/3860551
 // Upper storeys above Browns: Geograph photo 6535877. Wall and roof heights: Environment
 // Agency 1 m survey, on the mapped outline. The brick front to the yard, the roller

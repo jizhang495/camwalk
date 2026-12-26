@@ -9,12 +9,13 @@
     {
       "name": "Street front and east end",
       "source": "https://www.cambridge2000.com/cambridge2000/html/2015/P40619151.html",
-      "windows": "The view of about 6 April 2015 shows all three dormers, the boarded gable, the side door and every street window."
+      "windows": "The view of 6 April 2015 shows all three dormers, the boarded gable, the side door and every street window.",
+      "address": "64 Storey’s Way, Cambridge"
     }
   ],
   "issues": [
     "The back is an estimate. Its gable and ground floor projection follow the December 2019 lidar.",
     "Window sizes are read from photographs taken at an angle."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

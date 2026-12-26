@@ -7,7 +7,8 @@ import { glass, hole, level, pierced, quad, type Hole } from '../regional/wychfi
 import { length, yawOf } from '../streetPlan'
 import type { BuildingDetail } from './types'
 
-// Paula Browne House, Murray Edwards College, by Austin-Smith:Lord, 1995.
+// Paula Browne House, Murray Edwards College, by Austin-Smith:Lord. The college
+// dates its opening as the Kaetsu Building to 1996 and its renaming to May 2021.
 // Plan from OpenStreetMap. Heights of the drum, its raised roof, the link, the
 // sloping roof of the wing and the bridge: Environment Agency 1 m lidar,
 // December 2019. Entrance slot, curved fin, north-east front of the wing and

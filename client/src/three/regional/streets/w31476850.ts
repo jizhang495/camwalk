@@ -25,7 +25,9 @@ const oak = '#583f31'
 const deep = {
   crossing: 5.78,
   drive: 'side',
-  garden: 'hedge',
+  // huntingdonGardens follows the separate footway across the first
+  // four pairs, including the breaks for these paths and side drives.
+  garden: 'open',
   paving: 'gravel',
   flatBacks: true,
   paint: oak,
@@ -132,6 +134,7 @@ export default {
           'w161652921',
           'RL',
           {
+            garden: 'hedge',
             eaves: 6.3,
             ridge: 9,
             depth: 9.5,

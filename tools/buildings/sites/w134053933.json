@@ -9,24 +9,29 @@
     {
       "name": "Nos. 18 and 19",
       "address": "18–19 Trumpington Street, Cambridge",
-      "source": "https://britishlistedbuildings.co.uk/101126044-18-and-19-trumpington-street-cambridge",
-      "windows": "Five bays of sashes, a black bay on two floors at the north end, a black canted bay at the south end and three black doors."
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126044",
+      "windows": "The 1972 listing gives five bays, with the centre window recessed. No. 18 has a canted bay and No. 19 has a window spanning two floors."
     },
     {
       "name": "Nos. 15 and 16",
       "address": "15–16 Trumpington Street, Cambridge",
       "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126043",
-      "windows": "Three bays of sashes above a coach arch with raised Bistro letters and two black shopfronts with blue-grey folding doors."
+      "windows": "The 1972 listing records three storeys of grey gault brick with sash windows and a carriage arch on the left."
     },
     {
       "name": "Street view along the front",
       "source": "https://www.geograph.org.uk/photo/7185745",
       "windows": "24 December 2021: flags on poles at 45 degrees, wall lanterns, tapered tubs with box balls and spear-topped railings on a stone kerb."
+    },
+    {
+      "name": "Hotel du Vin Cambridge",
+      "address": "15–19 Trumpington Street, Cambridge CB2 1QA",
+      "source": "https://www.hotelduvin.com/locations/cambridge/"
     }
   ],
   "issues": [
     "Party walls come from roof steps in the survey. The backs, the yard buildings and the depth of the coach arch are estimates.",
-    "The photographs of Nos. 15, 16, 18 and 19 on Wikimedia Commons have no recorded date here."
+    "The black paint, folding doors and raised Bistro lettering follow undated views. The hotel confirms the address. The listings describe the older fabric."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-26"
 }

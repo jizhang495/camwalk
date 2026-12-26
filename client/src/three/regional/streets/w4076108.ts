@@ -83,6 +83,11 @@ export default {
       'councilFlats',
       {
         ...flats,
+        // October 2024, looking across the separate parking lane:
+        // https://www.google.com/maps/@?api=1&map_action=pano&pano=1D2oU85xoEcnZgamf8uW0Q&heading=58.72&pitch=-6.30&fov=90
+        // Only this frontage fits the right side of that view (19–45°
+        // from centre). The pale brick tone is an estimate.
+        wall: 'gault:#c9b58f',
         front: 2,
         overhang: 0.18,
         paths: false,
