@@ -65,7 +65,7 @@ const short = garden(11.5)
 const row = {
   type: 'lintelRow',
   edge: 1,
-  ...garden(20.1),
+  ...garden(19.8),
   eaves: 5.4,
   ridge: 7.1,
   depth: 6.5,

@@ -84,7 +84,7 @@ export const yard: Yard = {
   ],
 }
 export default {
-  bounds: [1612, -166, 1676, 16],
+  bounds: [1611, -153, 1673, 14],
   trees: [
     [1648.5, -18.1, 9.7, 4.8],
     [1635.5, -46.6, 6.1, 3.0],

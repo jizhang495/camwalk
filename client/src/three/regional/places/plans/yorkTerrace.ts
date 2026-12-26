@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
 import { wayFrame, type Edge } from '../../sturtonEdges'
+import { guards, type Yard } from '../../yardPlan'
 
 // York Terrace: its kerbs, the garden wall in the south and a lamp.
 //
@@ -69,6 +70,27 @@ export const shrubs = (
   ] as Vec2[]
 ).map(([s, size]) => ({ at: line(s, -5.2).at, size, tint: s % 2 > 1 ? '#5d7f45' : '#6d8a4a' }))
 
+/** Wheeled bins under the windows of 23 to 29. Whose they are was not read. */
+const [black, green, blue] = ['#24272b', '#4f8a35', '#2b4f8f']
+export const bins: NonNullable<Yard['bins']> = (
+  [
+    [86.75, green],
+    [87.38, black],
+    [92.3, black],
+    [96.7, blue],
+    [97.34, black],
+    [97.98, green],
+    [102.1, blue],
+    [102.75, black],
+  ] as [s: number, tint: string][]
+).map(([s, tint]) => {
+  const {
+    at,
+    along: [dx, dz],
+  } = line(s, -5.45)
+  return [...at, Math.atan2(-dz, dx), tint]
+})
+
 const square = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
   [x - r, z - r],
   [x + r, z - r],
@@ -81,6 +103,7 @@ export default {
   kerbs: { w3987067: kerbs },
   walls: [['garden', [wall[0], wallEnd[1]], 0.24, 2]],
   solids: [
+    ...guards({ bins }).solids,
     ['lamp', square(lamp.at, 0.08), 3],
     ...shrubs.map(({ at, size }, i): [string, ReturnType<typeof square>, number] => [
       'shrub-' + i,

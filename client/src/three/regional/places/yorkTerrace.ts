@@ -6,7 +6,8 @@ import { streetParking } from '../parking'
 import type { Place } from '../placePainters'
 import { along, gardenWall, lampColumn, shrub } from '../placeParts'
 import { kerbMarks, kerbOf } from '../sturtonKerb'
-import { drive, gate, kerbs, lamp, lines, mouth, shrubs, wall, wallEnd } from './plans/yorkTerrace'
+import { wheeledBin } from '../yardParts'
+import { bins, drive, gate, kerbs, lamp, lines, mouth, shrubs, wall, wallEnd } from './plans/yorkTerrace'
 
 // York Terrace: kerbs, yellow lines on the west side, the garden wall south of 2, and the
 // shrubs in front of 23 to 35.
@@ -47,6 +48,7 @@ const place: Place = {
     lampColumn(k, ...lamp.at, Math.atan2(lamp.along[1], -lamp.along[0]), 6)
     yield
     for (const { at, size, tint } of shrubs) shrub(k, ...at, size, tint)
+    for (const [x, z, yaw, tint] of bins) wheeledBin(k, x, z, yaw, tint)
   },
 }
 export default place

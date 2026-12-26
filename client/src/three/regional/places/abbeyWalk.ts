@@ -40,6 +40,6 @@ export default {
     noWaiting(k, axis, [6, 57], 2.95)
     noWaiting(k, axis, [52, 57.5], -2.95)
     pave(k, standing, 0.02, 'pavers:#d8c4b4')
-    hedge(k, screen, 2.2, 0.9, '#47683a')
+    hedge(k, screen, 2.2, 0.9, '#648a48')
   },
 } satisfies Place

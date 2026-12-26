@@ -39,6 +39,7 @@ const rooms = (left: Room | 0, right: Room | 0): HomeChange => {
 /**
  * Boarded gardens behind. They meet those of York Street on a line which the survey shows 31 m west of
  * its middle, so they grow 13 cm shorter from house to house. Those of 2 to 6 end at the gardens of Sleaford Street.
+ * On the west side the survey shows a hedge about 8 m behind 23 to 35 and 6 m behind the back rooms of 1 to 15.
  */
 const garden = (deep: number, shed = false): HomeChange => ({
   yard: { deep, kind: 'fence', high: 1.7, gate: 'none', shed },
@@ -103,6 +104,7 @@ const modern = {
   garden: 'open',
   drive: 'full',
   paving: 'tarmac',
+  ...garden(8.2),
 } as const satisfies Omit<NonNullable<StreetStudy['homes']>[number], 'homes'>
 /** Two windows on each floor in the wider ones. */
 const wide: HomeChange = {
@@ -144,6 +146,8 @@ export default {
     {
       ...row,
       edge: 3,
+      // The mapped footway reaches into these fronts. The drawn one ends at them.
+      footway: 2.9,
       homes: [
         [
           'w50920096',
@@ -291,6 +295,7 @@ export default {
       heads: [2.5, 5.25],
       tall: [1.7, 1.55],
       outrigger: false,
+      ...garden(14),
       rear: [4.9, 6, 'shed'],
       homes: [
         ['w50916641', 'L', { paint: '#26384d' }],
@@ -309,6 +314,7 @@ export default {
       heads: [2.5, 5.2],
       tall: [1.7, 1.55],
       outrigger: false,
+      ...garden(13),
       rear: [4.9, 5.9, 'shed'],
       homes: [
         ['w50916640', 'L', { wall: brown, paint: '#1f2123' }],

@@ -33,12 +33,12 @@ export const yard: Yard = {
       depth: 0.7,
       tint: '#4c6b3a',
     },
-    // Beside 118: a brick pier in line with the front, then boards along the end wall.
+    // Beside 118: a brick pier close behind the line of the front, then boards along the end wall.
     {
       kind: 'wall',
       line: [
-        [1610.95, -260.25],
-        [1611.9, -260.57],
+        [1611.75, -260.52],
+        [1612.6, -260.8],
       ],
       height: 1.9,
       tint: 'gault:#a8946c',
@@ -47,7 +47,7 @@ export const yard: Yard = {
     {
       kind: 'board',
       line: [
-        [1611.95, -260.6],
+        [1612.65, -260.82],
         [1619, -262.95],
         [1619.3, -261.95],
       ],
@@ -99,7 +99,7 @@ const pair: NonNullable<PlacePlan['trees']> = [
 ]
 const edges = guards(yard)
 export default {
-  bounds: [1560, -268, 1654, -178],
+  bounds: [1562, -267, 1655, -182],
   trees: [
     ...pair,
     [1596.0, -215.5, 4.7, 2.4],
