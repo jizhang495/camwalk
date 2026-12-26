@@ -19,7 +19,7 @@ const window: Item['paint'] = (k, o) => {
   k.box(o.x, o.low - 0.04, 0.03, o.w + 0.1, 0.06, 0.12, frame)
 }
 const leaf = (x: number, kind: 'glazed' | 'plain' = 'glazed') =>
-  item(x, 1, undefined, 2.12, (k, o) => door(k, o, { paint: grey, frame, kind, step: '#9a958b' }))
+  item(x, 1, undefined, 2.12, (k, o) => door(k, { ...o, low: o.low + 0.014 }, { paint: grey, frame, kind, step: '#9a958b' }))
 
 function hut(k: Kit, s: Site) {
   const [w, d, low, high] = [14.08, 5.4, 2.65, 2.98],

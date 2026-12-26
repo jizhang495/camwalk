@@ -143,6 +143,20 @@ export const plate = (k: Kit, line: Vec2[], z: number, paint: Coat) =>
     line
   )
 
+/** The peaks of a wall over the level `from`, one flat piece each. A wall by itself takes only one peak. */
+export function peaks(k: Kit, line: Vec2[], from: number, paint: Coat, phase = 0) {
+  for (let i = 1; i < line.length - 1; i++)
+    if (line[i][1] > from + 0.01) {
+      const ring = [line[i - 1], line[i + 1], line[i]]
+      face(
+        k,
+        ring.map(([x, y]): Point => [x, y, 0]),
+        paint,
+        ring.map(([x, y]): Vec2 => [x + phase, y])
+      )
+    }
+}
+
 /** Steel mesh between posts on uneven ground. */
 export function meshFence(k: Kit, line: Vec2[], high: number, tint: string, wire = '#8a9196') {
   for (let j = 1; j < line.length; j++) {

@@ -38,6 +38,34 @@ const quad = (at: Frame, [l, r]: Vec2, [f, b]: Vec2): [Vec2, Vec2, Vec2, Vec2] =
 
 /** Front on East Road, from the showroom at the north end to the white wall in the south. */
 export const mackayAt = plot([1354.3, -383.7], [1332.9, -361.3])
+/** Recess of the shop door, in metres along the front, and its depth. */
+export const recessAt: Vec2 = [18.015, 20.485],
+  recessDeep = 1.25
+const mackayOutline: Vec2[] = [
+  [1345.5, -349.4],
+  [1357.8, -335.1],
+  [1376.7, -344.3],
+  [1370.3, -357.8],
+  [1380.6, -363.1],
+  [1371.2, -378.1],
+  [1366.1, -375.2],
+  [1362.6, -379],
+  [1367, -384.1],
+  [1360.1, -391.5],
+  [1353.2, -384.9],
+  [1354.3, -383.7],
+]
+export const mackayRing: Vec2[] = [
+  ...mackayOutline,
+  mackayAt(recessAt[0], 0),
+  mackayAt(recessAt[0], recessDeep),
+  mackayAt(recessAt[1], recessDeep),
+  mackayAt(recessAt[1], 0),
+  [1332.9, -361.3],
+]
+/** Brick wall of the yard on the corner of New Street, up to its grey gates. */
+export const yardWall: Vec2[] = [mackayAt(31.1, 3), [1345.5, -349.4], [1354.356, -339.104]]
+export const yardPier: Vec2 = [1357.43, -335.53]
 /** Fence of the yard on New Street, with its gates standing open on the mapped drive. */
 export const yardFence = { high: 2.3, blue: [1377.9, -344.6] as Vec2, mesh: [1406.2, -357.7] as Vec2 }
 const fence = front(yardFence.blue, yardFence.mesh)
@@ -82,7 +110,7 @@ export const hedge: Vec2[] = [hallAt(9.9, 0.65), hallAt(14, 1.4), hallAt(20.5, 3
 /** From the east end of the front on Geldart Street to the west. */
 export const vicarageAt = plot([1441.1, -193.8], [1423.8, -191.5])
 /** The garage stands outside the outline, beside the east wall. */
-export const garage = { u: [-4.35, 0.25] as Vec2, v: [2.7, 8.6] as Vec2, high: 2.75 }
+export const garage = { u: [-4.35, 0.25] as Vec2, v: [2.7, 7.3] as Vec2, high: 2.75 }
 
 /** Walls of the house and its west wing, which stand back from the outline on the map. */
 export const vicarageRing: Vec2[] = (
@@ -109,6 +137,8 @@ export const newStreetWorksSolids: Solid[] = [
     quad(fenceAt, [hut.u - hut.wide / 2, hut.u + hut.wide / 2], [hut.v - hut.deep / 2, hut.v + hut.deep / 2]),
     hut.high
   ),
+  ...solidLine('mackay-yard', yardWall, 0.26, 2.5),
+  ...[yardWall[0], yardWall[2], yardPier].map((at, i) => post('mackay-pier-' + i, at, 0.5, 2.7)),
   ...hoops.map((at, i) => post('mackay-hoop-' + i, at, 0.7, 0.8)),
   ...balconies.posts.map((u, i) => post('flats-post-' + i, flatsAt(u, -balconies.out), 0.2, 8.4)),
   ...solidLine('flats-patio', patio, 0.24, balconies.high),

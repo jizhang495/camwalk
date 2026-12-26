@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { downpipe, plane, side, type Item } from '../regional/catharineParts'
 import { door, eavesBoard, lights, onFront, sill, stack, type Site } from '../regional/gwydirParts'
-import { coat, dim } from '../regional/homeFinish'
+import { coat, dim, type Point } from '../regional/homeFinish'
 import { cap, flatRoof, item, one, P, up } from '../regional/newStreetWorksParts'
 import { garage, vicarageAt, vicarageId } from '../regional/newStreetWorksPlan'
 import { garageDoor, pave } from '../regional/placeParts'
@@ -47,7 +47,7 @@ function house(k: Kit, s: Site) {
         pair(5.4),
         pair(8),
         pair(10.8),
-        item(5.2, 1.05, undefined, 2.3, (c, o) => door(c, o, { paint: '#4a352a', frame: brown, kind: 'glazed' }), { deep: 0.3 }),
+        item(5.2, 1.05, undefined, 2.3, (c, o) => door(c, { ...o, low: o.low + 0.014 }, { paint: '#4a352a', frame: brown, kind: 'glazed' }), { deep: 0.3 }),
         item(1.8, 0.95, 1.15, 2.4, window(2)),
         item(8, 1.6, 0.95, 2.4, window(3)),
         item(10.9, 1.2, 0.95, 2.4, window(2)),
@@ -78,25 +78,17 @@ function house(k: Kit, s: Site) {
       item(6.4, 2.2, 0.85, 2.3, window(3)),
     ],
   }, band)
-  // The corner cut out of the garden side runs up to the slope of the roof.
-  const rise = (ridge - eaves) / ((B - F) / 2)
   side(k, s, P([notch, B]), P([notch, step]), {
-    tops: [
-      [0, eaves],
-      [B - step, eaves + rise * (B - step)],
-    ],
+    tops: eaves,
     bands: one(brick),
-    items: [item(1.3, 0.9, undefined, 2.15, (c, o) => door(c, o, { paint: '#4a352a', frame: brown, kind: 'glazed' }))],
-  })
-  const top: Vec2 = [4.3, (F + B) / 2],
-    end: Vec2 = [W - 4.3, (F + B) / 2],
-    hip = (top[0] * (B - step)) / (B - top[1])
-  side(k, s, P([notch, step]), P([E, step]), {
-    tops: [
-      [0, eaves + rise * (B - step)],
-      [notch - hip, eaves + rise * (B - step)],
-      [notch, eaves],
+    items: [
+      item(1.3, 0.9, undefined, 2.15, (c, o) =>
+        door(c, { ...o, low: o.low + 0.014 }, { paint: '#4a352a', frame: brown, kind: 'glazed' })
+      ),
     ],
+  })
+  side(k, s, P([notch, step]), P([E, step]), {
+    tops: eaves,
     bands: one(brick),
     items: [item(1.5, 1.2, 3.65, 4.9, window(2)), item(1.5, 1.2, 1, 2.3, window(2))],
   })
@@ -108,30 +100,45 @@ function house(k: Kit, s: Site) {
     { tops: eaves, bands: one(brick), items: [pair(3.6, 1.35, 3.5, 5)] },
     (w) => downpipe(k, 1.6, 2.8, eaves - 0.15, 0.07, '#e6e2d6', 0.04)
   )
-  const T = up(top, ridge),
-    U = up(end, ridge),
+  // Two hipped roofs in one: the high one over the west part, a lower one over the east end.
+  const half = (B - F) / 2,
+    rise = (ridge - eaves) / half,
+    small = (step - F) / 2,
+    y = (d: number) => eaves + rise * d,
     o = 0.32,
-    y = eaves - o * rise
-  plane(k, s, slate, eaves, up([E - o, F - o], y), up([W + o, F - o], y), U, T)
-  plane(k, s, slate, eaves, up([W + o, F - o], y), up([W + o, B + o], y), U)
-  plane(k, s, slate, eaves, up([E - o, F - o], y), up([E - o, step + 0.1], y), up([hip, step + 0.1], eaves + rise * (B - step)), T)
-  plane(k, s, slate, eaves, up([notch - 0.12, B + o], y), up([W + o, B + o], y), U, up([notch - 0.12, step], eaves + rise * (B - step)))
-  plane(k, s, slate, eaves, up([notch - 0.12, step], eaves + rise * (B - step)), U, T, up([hip, step], eaves + rise * (B - step)))
-  crestTiles(k, T, U)
-  for (const [c, r] of [
-    [[E - o, F - o], T],
-    [[W + o, F - o], U],
-    [[W + o, B + o], U],
-  ] as const) {
-    const p = up(c as Vec2, y)
+    corner = (u: number, v: number): Point => up([u, v], y(-o))
+  const a1 = up([E + small, F + small], y(small)),
+    a2 = up([notch + small, F + small], y(small)),
+    b1 = up([notch + half, F + half], ridge),
+    b2 = up([W - half, F + half], ridge),
+    split = up([notch + small, F - o], y(-o)),
+    valley = corner(notch - o, step + o)
+  plane(k, s, slate, eaves, corner(E - o, F - o), split, a2, a1)
+  plane(k, s, slate, eaves, split, corner(W + o, F - o), b2, b1, a2)
+  plane(k, s, slate, eaves, corner(W + o, F - o), corner(W + o, B + o), b2)
+  plane(k, s, slate, eaves, corner(notch - o, B + o), corner(W + o, B + o), b2, b1)
+  plane(k, s, slate, eaves, valley, corner(notch - o, B + o), b1, a2)
+  plane(k, s, slate, eaves, corner(E - o, step + o), valley, a2, a1)
+  plane(k, s, slate, eaves, corner(E - o, F - o), corner(E - o, step + o), a1)
+  crestTiles(k, a1, a2)
+  crestTiles(k, b1, b2)
+  for (const [p, r] of [
+    [corner(E - o, F - o), a1],
+    [corner(E - o, step + o), a1],
+    [corner(W + o, F - o), b2],
+    [corner(W + o, B + o), b2],
+    [corner(notch - o, B + o), b1],
+    [a2, b1],
+  ])
     k.rod(p[0], p[1] + 0.03, p[2], r[0], r[1] + 0.03, r[2], 0.085, '#6e5a4e', 6)
-  }
   const board = { trim: '#3a332d', gutter: '#2b2725', out: o, drop: o * rise, ends: [o, o] as Vec2 }
   eavesBoard(k, P([E, F]), P([W, F]), eaves, board)
   eavesBoard(k, P([W, F]), P([W, B]), eaves, board)
-  eavesBoard(k, P([W, B]), P([notch, B]), eaves, { ...board, ends: [o, 0.1] })
-  eavesBoard(k, P([E, step]), P([E, F]), eaves, { ...board, ends: [0, o] })
-  stack(k, { x: 5.2, z: -7.1, wide: 0.6, long: 0.6, low: 6, top: 8.55, pots: 1, brick, clay: '#b04a32', tall: 1.15 })
+  eavesBoard(k, P([W, B]), P([notch, B]), eaves, board)
+  eavesBoard(k, P([notch, B]), P([notch, step]), eaves, { ...board, ends: [o, -o] })
+  eavesBoard(k, P([notch, step]), P([E, step]), eaves, { ...board, ends: [-o, o] })
+  eavesBoard(k, P([E, step]), P([E, F]), eaves, board)
+  stack(k, { x: 5.6, z: -6.5, wide: 0.6, long: 0.6, low: 5.5, top: 8.45, pots: 1, brick, clay: '#b04a32', tall: 1.15 })
 }
 /** One-storey wing in the west, and the garage in the east. */
 function wings(k: Kit, s: Site) {
@@ -157,7 +164,7 @@ function wings(k: Kit, s: Site) {
   side(k, s, P([L, F]), P([R - 0.25, F]), { tops: g.high, bands: one(brick) }, () =>
     garageDoor(k, 2.25, s.grade(L + 2, -F + 0.3), 2.5, '#5a4335', brown)
   )
-  side(k, s, P([R - 0.25, B]), P([L, B]), { tops: g.high, bands: one(brick), items: [item(2.2, 0.9, undefined, 2.1, (c, o) => door(c, o, { paint: '#5a4335', frame: brown, kind: 'boards' }))] })
+  side(k, s, P([R - 0.25, B]), P([L, B]), { tops: g.high, bands: one(brick), items: [item(2.2, 0.9, undefined, 2.1, (c, o) => door(c, { ...o, low: o.low + 0.014 }, { paint: '#5a4335', frame: brown, kind: 'boards' }))] })
   side(k, s, P([L, B]), P([L, F]), { tops: g.high, bands: one(brick) }, (w) => {
     k.box(w * 0.45, g.high - 0.35, 0.05, 0.12, 0.14, 0.1, '#e4e0d2')
   })

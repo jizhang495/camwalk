@@ -3,7 +3,7 @@ import type { Kit } from '../kit'
 import { side, type Item } from '../regional/catharineParts'
 import { onFront, type Site } from '../regional/gwydirParts'
 import { coat, dim, sheet } from '../regional/homeFinish'
-import { cap, flatRoof, flushDoors, item, metalSlope, metalWindow, one, P, up } from '../regional/newStreetWorksParts'
+import { cap, flatRoof, flushDoors, item, metalSlope, metalWindow, one, P, peaks, plate, up } from '../regional/newStreetWorksParts'
 import { laconId } from '../regional/newStreetWorksPlan'
 import { pave } from '../regional/placeParts'
 import type { BuildingDetail } from './types'
@@ -91,8 +91,9 @@ function flats(k: Kit, s: Site) {
     s,
     P([l, set]),
     P([r, set]),
-    { tops: line, bands: one(zinc), base, items: [0, 1, 2].map((i) => item((i + 0.5) * pitch, 1.9, top + 0.05, 10.35, metalWindow(3, frame))) },
+    { tops: low, bands: one(zinc), base, items: [0, 1, 2].map((i) => item((i + 0.5) * pitch, 1.9, top + 0.05, 10.35, metalWindow(3, frame))) },
     (w) => {
+      peaks(k, line, low, zinc)
       for (let x = 0.3; x < w; x += 0.45) k.box(x, 10.43, 0.012, 0.025, 0.14, 0.03, '#474c50')
     }
   )
@@ -100,10 +101,18 @@ function flats(k: Kit, s: Site) {
     for (let x = 0.3; x < w; x += 0.6) k.box(x, 9.7, 0.012, 0.025, 1.6, 0.03, '#474c50')
   })
   side(k, s, P([r, back]), P([1.3, back]), {
-    tops: turned.filter(([x]) => x <= r - 1.3).concat([[r - 1.3, low]]),
+    tops: low,
     bands: one(zinc),
     base,
     items: [2, 5].map((x) => item(x, 1.6, top + 0.05, 10.35, metalWindow(2, frame))),
+  }, () => {
+    // The last tooth ends at the cut corner of the plan.
+    const cut = r - 1.3,
+      last = turned[turned.length - 2],
+      edge = low + ((high - low) * (r - l - cut)) / (r - l - last[0])
+    peaks(k, turned.slice(0, -2), low, zinc)
+    peaks(k, [turned[turned.length - 3], last, [last[0], low]], low, zinc)
+    plate(k, [[last[0], low], [cut, low], [cut, edge], last], 0, zinc)
   })
   side(k, s, P([1.3, back]), P([l, set]), { tops: low, bands: one(zinc), base })
   for (let i = 0; i < n; i++) {

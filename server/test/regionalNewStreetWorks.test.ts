@@ -65,6 +65,5 @@ test('The models have finite geometry within their limits', () => {
     }
     assert.equal(model.mass!(k, site), true)
     assert.ok(count < (model === mackay ? 60_000 : 25_000), model.id + ' ' + count)
-    console.log(model.id, count)
   }
 })

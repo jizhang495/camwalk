@@ -37,7 +37,7 @@ import { boatRings } from './kimberleyBoatsPlan'
 import { splayRing } from './romseyShopsPlan'
 import { richmondCeilings, richmondRings } from './richmondYards'
 import { youngCampusCeilings, youngCampusRings } from './youngCampusPlan'
-import { vicarageId, vicarageRing } from './newStreetWorksPlan'
+import { mackayId, mackayRing, vicarageId, vicarageRing } from './newStreetWorksPlan'
 import { buttery, butteryRing } from './kennedyPlan'
 import { parkParadeRings } from './parkParadePlan'
 import { houseId as paradeOneId, houseRing as paradeOneRing } from './parkParadeOnePlan'
@@ -134,6 +134,8 @@ for (const [id, ring] of belvoirRings) openRings.set(id, ring)
 for (const [id, ring] of youngCampusRings) openRings.set(id, ring)
 // St Matthew's Vicarage stands back from its mapped front, with a yard before the west wing.
 openRings.set(vicarageId, vicarageRing)
+// The shop door of Mackay's stands in a recess.
+openRings.set(mackayId, mackayRing)
 // The stairs of three of the flats in Beaulands Close stand in deeper recesses.
 for (const [id, ring] of beaulandsRings) openRings.set(id, ring)
 // The doors of some villas on De Freville Avenue stand back between their bays.

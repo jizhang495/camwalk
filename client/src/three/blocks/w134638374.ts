@@ -14,6 +14,7 @@ import {
   metalSlope,
   one,
   P,
+  peaks,
   ribs,
   steel,
   up,
@@ -27,7 +28,11 @@ import {
   hut,
   mackayAt,
   mackayId,
+  recessAt,
+  recessDeep,
   yardFence,
+  yardPier,
+  yardWall,
 } from '../regional/newStreetWorksPlan'
 import { boardFence, gardenWall, pave } from '../regional/placeParts'
 import { slates } from '../regional/rossParts'
@@ -88,20 +93,21 @@ function shopWindow(from: number, to: number, panes: number[]): Item {
   }
 }
 const recess: Item = {
-  from: 18,
-  to: 20.5,
+  from: recessAt[0],
+  to: recessAt[1],
   top: 2.62,
-  deep: 1.25,
+  deep: recessDeep,
   lining: '#252b45',
   paint: (k, { x, low, top }) => {
-    const z = -1.25
-    k.box(x, (low + top) / 2, z + 0.02, 2.48, top - low, 0.04, navy)
+    const z = -recessDeep,
+      w = recessAt[1] - recessAt[0] - 0.01
+    k.box(x, (low + top) / 2, z + 0.02, w, top - low, 0.04, navy)
     for (const s of [-1, 1]) {
       sheet(k, x + s * 0.55 - 0.4, x + s * 0.55 + 0.4, low + 0.25, 2.05, z + 0.044, 'glass:#2c3038')
       k.box(x + s * 0.12, low + 1.1, z + 0.08, 0.03, 0.5, 0.04, '#b9bcbe')
     }
     sheet(k, x - 1.1, x + 1.1, 2.15, 2.5, z + 0.044, 'glass:#39404a')
-    k.box(x, low + 0.012, z / 2, 2.48, 0.025, 1.24, '#8d8578')
+    k.box(x, low + 0.014, z / 2, w, 0.025, recessDeep - 0.01, '#8d8578')
   },
 }
 /** Boards over the two lower windows beside the showroom. */
@@ -385,12 +391,13 @@ function sheds(k: Kit, b: Feature) {
       k.box(3.9, 3.25, 0.03, 1.9, 0.75, 0.05, '#dcdedb')
       for (const x of [10.3, 11.4]) downpipe(k, x, -0.3, valley - 0.2, 0.08, '#4a4640', 0.045)
       // Patches of red brick where the beams go in.
-      for (const x of [13.6, 16.6, 19.6]) sheet(k, x, x + 0.42, 3.95, 4.2, 0.006, '#a65a44')
+      for (const x of [13.6, 16.6, 19.6]) sheet(k, x, x + 0.42, 3.95, 4.2, 0.006, '#8f4c39')
       k.box(19.9, 4.3, 0.16, 0.34, 0.22, 0.24, '#5f666a')
     }
   )
   const yard = teeth(gap(p[2], p[3]), 4)
-  side(k, s, p[2], p[3], { tops: yard, bands: one(white) }, (w) => {
+  side(k, s, p[2], p[3], { tops: valley, bands: one(white) }, (w) => {
+    peaks(k, yard, valley, white)
     flashing(k, yard)
     k.box(w - 5, 4.6, 0.12, 0.3, 0.24, 0.2, '#6b7175')
     k.box(0.5, 4.35, 0.12, 0.4, 0.3, 0.2, '#8a9296')
@@ -405,7 +412,8 @@ function sheds(k: Kit, b: Feature) {
     k.box(w / 2, valley, 0.08, w + 0.2, 0.12, 0.3, trim)
   })
   const lane = teeth(gap(p[4], north), 4)
-  side(k, s, p[4], north, { tops: lane, bands: one(orange), phase: 3 }, (w) => {
+  side(k, s, p[4], north, { tops: valley, bands: one(orange), phase: 3 }, (w) => {
+    peaks(k, lane, valley, orange, 3)
     flashing(k, lane)
     // Old openings filled with brick, and the pipe at the joint.
     for (const x of [2.4, 7.2, 11.6]) {
@@ -435,7 +443,10 @@ function sheds(k: Kit, b: Feature) {
     [west[1], west[0]],
   ]) {
     const line = teeth(gap(a, c), 4, true)
-    side(k, s, a, c, { tops: line, bands: one(works) }, () => flashing(k, line))
+    side(k, s, a, c, { tops: valley, bands: one(works) }, () => {
+      peaks(k, line, valley, works)
+      flashing(k, line)
+    })
   }
   // Lean-to along the west ends, and the low roofs of the middle.
   const lean: Vec2[] = [west[2], [1347.7, -362.6], [1350, -348.3], west[1]],
@@ -471,13 +482,11 @@ function yard(k: Kit, b: Feature) {
   const p = b.points,
     F = (u: number, v: number) => mackayAt(u, v)
   // Wall round the corner of New Street, with a pier at each end and grey gates by the sheds.
-  const start = F(31.1, 3)
-  const gateTo = lerp(p[0], p[1], 0.97),
-    gateFrom = lerp(p[0], p[1], 0.72)
-  gardenWall(k, [start, p[0], gateFrom], 2.5, 'stock:#a5916d', 'brick:#8b7a66', 0.24)
-  for (const q of [start, gateFrom, gateTo])
+  const [start, , gateFrom] = yardWall
+  gardenWall(k, yardWall, 2.5, 'stock:#a5916d', 'brick:#8b7a66', 0.24)
+  for (const q of [start, gateFrom, yardPier])
     terrain(k, () => k.at(q[0], 0, q[1], Math.atan2(p[0][1] - p[1][1], p[1][0] - p[0][0]), () => k.box(0, 1.3, 0, 0.48, 2.75, 0.48, 'stock:#a5916d')))
-  boardFence(k, [gateFrom, gateTo], 2.2, '#3d4246')
+  boardFence(k, [gateFrom, yardPier], 2.2, '#3d4246')
   // Railing gate between the white wall and the pier.
   gateLeaf(k, [F(31.02, 0.35), F(31.02, 2.7)], 2, '#5b4a3c')
   // Boards round the open ground behind the showroom.
