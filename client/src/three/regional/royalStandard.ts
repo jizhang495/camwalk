@@ -308,7 +308,7 @@ function barFront(k: Kit) {
 
 export function paintRoyalStandard(k: Kit) {
   inFront(k, pub, () => {
-    pave(k, [-4.1, 8.5], [-2, 4.2], 'flags:#b9b2a4')
+    pave(k, [-4.1, 9.6], [-2, 5], 'flags:#b9b2a4')
     front(k)
     roofs(k)
     barFront(k)

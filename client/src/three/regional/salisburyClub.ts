@@ -353,6 +353,15 @@ function shopBay(k: Kit, rise: number) {
     // Side door beside it.
     k.box(3.1, rise + 1.03, 0.02, 0.96, 2.06, 0.05, white)
     k.box(3.1, rise + 1.0, 0.05, 0.82, 1.96, 0.04, '#486fae')
+    for (const [y, high] of [
+      [0.52, 0.7],
+      [1.42, 0.86],
+    ])
+      for (const s of [-0.19, 0.19]) {
+        k.box(3.1 + s, rise + y, 0.071, 0.27, high, 0.012, '#2b3f66')
+        k.box(3.1 + s, rise + y, 0.075, 0.23, high - 0.04, 0.014, '#486fae')
+      }
+    k.box(2.78, rise + 0.98, 0.09, 0.03, 0.16, 0.05, 'metal:#b8a473')
   })
   wall(k, [l, 6.5], [l, 0], { foot: 3.6, top: high, coat: bright })
   wall(k, [l + w, 0], [l + w - 0.05, 6.5], { foot, top: high, coat: stock })
@@ -372,7 +381,7 @@ function shopBay(k: Kit, rise: number) {
 
 export function paintSalisbury(k: Kit, site: Feature) {
   inFront(k, club, () => {
-    pave(k, [-0.2, 22.7], [0.05, 4.6], 'flags:#b9b2a4')
+    pave(k, [-0.2, 23.5], [0.05, 4.6], 'flags:#b9b2a4')
     const ground = (u: number) => (k.scope === 'building' ? 0 : k.ground(u, 0.4) - foundationLevel(site))
     oldFront(k, ground(4.7) + 0.09)
     newFront(k, ground(14) + 0.07)
