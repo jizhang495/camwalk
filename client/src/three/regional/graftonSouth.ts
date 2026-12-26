@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import { along as at, point } from './graftonPlan'
+import { along as at, point, shifted } from './graftonPlan'
 import {
   bands,
   brown,
@@ -211,7 +211,7 @@ function store(s: Site) {
     ],
     true
   )
-  fill(k, p, 15.2, tiles)
+  fill(k, shifted(p, -4.3, true), 16, tiles)
 }
 
 /** Buff brick with render above, and a drum below a broad gable. */

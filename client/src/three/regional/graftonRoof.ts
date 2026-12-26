@@ -291,14 +291,14 @@ export function graftonRoof(s: Site) {
     [1159, -304, 2, 14],
   ])
     block(k, x, z, w, dd, 9.4, 10.7, '#b6b9b7', '#c2c5c2')
-  // Cinema.
+  // Cinema. Its walls stay well behind the deep windows towards East Road.
   flatRoof(
     [
       [1152.4, -287.6],
       [1181, -288.6],
       [1182.8, -276.8],
-      [1184.6, -276.6],
-      [1184.4, -273],
+      [1184.1, -276.6],
+      [1184.3, -273],
       [1152.8, -271.6],
     ],
     11.4,
@@ -308,8 +308,8 @@ export function graftonRoof(s: Site) {
   flatRoof(
     [
       [1153, -272.2],
-      [1184.6, -273.2],
-      [1186.3, -247],
+      [1184.3, -273.2],
+      [1185.7, -247.1],
       [1159, -245.7],
       [1155.6, -245.4],
     ],

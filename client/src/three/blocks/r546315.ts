@@ -172,7 +172,7 @@ export default {
     north(s, p[15], p[17], 6)
     north(s, p[17], p[0], 9.5)
     for (let i = 0; i < 5; i++)
-      front(s, p[i], p[i + 1], { brick: brown, base: 9, top: 12.75, coping: '#a79a84' })
+      front(s, p[i], p[i + 1], { brick: brown, base: 4, top: 12.75, coping: '#a79a84' })
     const edge = [...p.slice(0, 7), ...ramp, p[17]]
     fill(k, edge, deckTop, asphalt, false, [well])
     // The well of the ramp is open to the sky.

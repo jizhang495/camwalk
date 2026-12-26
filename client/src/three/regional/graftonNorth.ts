@@ -265,13 +265,15 @@ function sideDoor(s: Site) {
   const { k } = s
   const [a, m, b] = [point(96), at(96, 6.6), point(97)]
   const low: Cut[] = [
-    [0.45, 2.75],
+    [0, 2.75],
+    [0.45, 2.75, flat(timber)],
     [0.45, 2.92, flat(dark)],
     [-2.5, 7.55, tiles],
     [-2.9, 7.6, felt],
   ]
   const high: Cut[] = [
-    [0.12, 4.72],
+    [0, 4.7],
+    [0.12, 4.7, flat(dark)],
     [0.12, 4.85, flat(dark)],
     [-2.5, 7.55, tiles],
     [-2.9, 7.6, felt],
@@ -343,7 +345,8 @@ function ranges(s: Site) {
   const { k } = s
   // Shops with a covered way.
   const lower: Cut[] = [
-    [0.4, 3.05],
+    [0, 3.05],
+    [0.4, 3.05, flat(timber)],
     [0.4, 3.22, flat(dark)],
     [-3.2, 5.85, tiles],
     [-3.6, 5.9, felt],
@@ -363,7 +366,8 @@ function ranges(s: Site) {
     louvre(k, 4.6, 1.3, paving(s, m, b, 4.6) + 0.4, 1.8, '#4c3a33')
   })
   const upper: Cut[] = [
-    [0.12, 6.9],
+    [0, 6.85],
+    [0.12, 6.85, flat(dark)],
     [0.12, 7.05, flat(dark)],
     [-2.6, 8.75, tiles],
     [-3, 8.75, felt],
@@ -375,9 +379,9 @@ function ranges(s: Site) {
     [m, b],
     [
       [0, 6],
-      [0, 6.9],
-      [-2.6, 8.7],
-      [-6, 8.7],
+      [0, 7.1],
+      [-2.6, 8.73],
+      [-6, 8.73],
     ],
     'first',
     brown,
@@ -388,9 +392,9 @@ function ranges(s: Site) {
     [m, b],
     [
       [0, 6],
-      [0, 6.9],
-      [-2.6, 8.7],
-      [-6, 8.7],
+      [0, 7.1],
+      [-2.6, 8.73],
+      [-6, 8.73],
     ],
     'last',
     brown,
@@ -431,7 +435,8 @@ function ranges(s: Site) {
     k,
     [point(73), point(74)],
     [
-      [0.2, 6.62],
+      [0, 6.62],
+      [0.2, 6.62, flat(timber)],
       [0.2, 6.8, flat(dark)],
       [-3.9, 10.45, tiles],
     ]
@@ -502,7 +507,8 @@ function ranges(s: Site) {
     return [east[0] + dx * x + dz * inward, east[1] + dz * x - dx * inward]
   }
   const porch: Cut[] = [
-    [0.3, 3.3],
+    [0, 3.3],
+    [0.3, 3.3, flat(timber)],
     [0.3, 3.46, flat(dark)],
     [-3.4, 6.1, tiles],
   ]
@@ -526,7 +532,8 @@ function ranges(s: Site) {
   front(s, on(3.6, 3.4), on(3.6), { brick: brown, base: 3, top: 8.3 })
   front(s, on(21.6), on(21.6, 3.4), { brick: brown, base: 3, top: 8.3 })
   const lean: Cut[] = [
-    [0.4, 3.95],
+    [0, 3.95],
+    [0.4, 3.95, flat(timber)],
     [0.4, 4.12, flat(dark)],
     [-3.5, 8.2, tiles],
   ]
@@ -558,7 +565,7 @@ function ranges(s: Site) {
       point(70),
       [1146.1, -370.9],
       [1146.3, -366.6],
-      point(66),
+      on(3.6, 3.4),
     ],
     8.22,
     felt
