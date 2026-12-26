@@ -122,7 +122,7 @@ const model: BuildingDetail = {
       wall([8.42, -7.04], [0, -7.04], 2.9, old, () => {
         for (const x of [1.6, 4.2, 6.8]) glazed(k, x, 0.95, 1.2, 1.2, { frame: white, lights: 2 })
       })
-      cap(k, [0, 9.8, -7.04, 0.05], 'x', {
+      cap(k, [0, 8.42, -7.04, 0.05], 'x', {
         eaves: 2.9,
         ridge: 5.2,
         finish: tile,

@@ -149,10 +149,16 @@ function mouth(k: Kit, w: number, from: number, to: number) {
   face(k, from, to, 5.25, 8.1, 0, brick)
   lining(k, hole, depth, brick, 0, 'flags:#c9c2b2')
   // Oak and glass doors at the back of the recess.
-  light(k, [from, -0.1, wide, head + 0.1], -depth + 0.06, { frame: oak, glass, posts: [wide / 2], bar: 0.12 })
-  k.box(mid, head + 0.45, -0.75, wide, 0.9, 0.5, oak)
+  // The oak stands just clear of the brick on both sides.
+  light(k, [from + 0.01, -0.1, wide - 0.02, head + 0.1], -depth + 0.06, {
+    frame: oak,
+    glass,
+    posts: [wide / 2],
+    bar: 0.12,
+  })
+  k.box(mid, head + 0.45, -0.75, wide - 0.02, 0.9, 0.5, oak)
   for (let i = 1; i < 7; i++) k.box(mid, head + i * 0.13, -0.497, wide, 0.015, 0.012, 'matte:#8a5c30')
-  light(k, [from, head + 0.9, wide, 5.25 - head - 0.9], -0.6, {
+  light(k, [from + 0.01, head + 0.9, wide - 0.02, 5.25 - head - 0.9], -0.6, {
     frame: steel,
     glass,
     posts: [wide / 2],

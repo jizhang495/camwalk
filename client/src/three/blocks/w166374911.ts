@@ -54,7 +54,7 @@ function river(k: Kit, foot: number) {
   brickWall(k, [ra, fa], [ra, deep], lintel, foot)
   brickWall(k, [ra, deep], [rb, deep], lintel, foot, [{ x: 1.1, w: 1.2, low: 1.3, top: 2.3 }])
   brickWall(k, [rb, deep], [rb, fa], lintel, foot)
-  slab(k, [ra, rb], [fa, deep], lintel + 0.05, 0.06, '#4a4038')
+  slab(k, [ra, rb], [fa, deep], lintel + 0.05, 0.05, '#4a4038')
   brickWall(k, [rb, fa], [rb, fb], tb, foot)
   brickWall(k, [rb, fb], [step, fb], tb, foot, [
     { x: 7.25 - rb, w: 1.8, low: 1.75, top: 2.9 },
@@ -70,7 +70,7 @@ function river(k: Kit, foot: number) {
   brickWall(k, [step, fc], [step, out], top, foot)
   brickWall(k, [step, out], [room, out], top, foot, [{ x: 10.5 - step, w: 2, low: 1.75, top: 2.87 }])
   brickWall(k, [room, out], [room, fc], top, foot)
-  slab(k, [step, room], [out, fc], top - 0.03, 0.1, '#5a5650')
+  slab(k, [step, room - 0.01], [out + 0.01, fc], top - 0.03, 0.1, '#5a5650')
   k.box((step + room) / 2, top, -out - 0.12, room - step + 0.02, 0.1, 0.27, '#46382f')
   parapet(k, [0, fa], [rb, fa], ta)
   parapet(k, [rb, fb], [step, fb], tb)

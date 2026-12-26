@@ -334,6 +334,15 @@ function roof(k: Kit) {
     e = g.east,
     low = eaves - 0.02
   slate([e, low, g.north - over], [w, low, g.north - over], [w, flat, north], [e, flat, north])
+  // Stone eaves close the slope from below, where the wall turns away from it.
+  const [p, q, r, s]: Point[] = [
+    [w, low - 0.01, g.north - over],
+    [326.98, low - 0.01, g.north - over],
+    [326.47, low - 0.01, -564],
+    [w, low - 0.01, -564],
+  ]
+  k.tri(p, q, r, wesleyStone)
+  k.tri(p, r, s, wesleyStone)
   slate([326.05, low, g.south + over], [e, low, g.south + over], [e, flat, south], [w - 0.05, flat, south])
   slope(k, leadFlat, [w, flat, north], [e, flat, north], [e, flat, south], [w, flat, south])
   for (const z of [north, south]) ridge(k, [w, flat - 0.02, z], [e, flat - 0.02, z])

@@ -131,25 +131,19 @@ function sawtooth(k: Kit, w: number) {
         const a = (j * d) / n,
           b = ((j + 1) * d) / n,
           rise = (x: number) => 8.55 + (0.55 * x) / d
-        for (const [y, tint] of [
-          [from, (i * 3 + j) % 5],
-          [lift, (i * 2 + j * 3 + 1) % 5],
-        ]) {
-          if (y === lift || from < lift) {
-            const Y = y === lift ? [rise(a), rise(b)] : [lift - 0.015, lift - 0.015]
-            if (y === lift || from !== lift)
-              sheet(
-                k,
-                [
-                  [a, y, 0],
-                  [b, y, 0],
-                  [b, Y[1], 0],
-                  [a, Y[0], 0],
-                ],
-                boards[tint]
-              )
-          }
-        }
+        const board = (y: number, Y: Vec2, tint: number) =>
+          sheet(
+            k,
+            [
+              [a, y, 0],
+              [b, y, 0],
+              [b, Y[1], 0],
+              [a, Y[0], 0],
+            ],
+            boards[tint % 5]
+          )
+        if (from < lift) board(from, [lift - 0.015, lift - 0.015], i * 3 + j)
+        board(lift, [rise(a), rise(b)], i * 2 + j * 3 + 1)
       }
       k.rod(0, 8.57, 0.02, d, 9.12, 0.02, 0.045, zinc, 4)
     })

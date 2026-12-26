@@ -1,4 +1,4 @@
-import { brown, house, red, type House } from '../regional/ladyMargaretParts'
+import { brown, house, paintOf, red, type House } from '../regional/ladyMargaretParts'
 import type { BuildingDetail } from './types'
 
 // One of the former villas of St John's College School in Grange Road. The map
@@ -55,7 +55,13 @@ const spec: House = {
       ],
     },
     11: { high: 3.3 },
-    12: { high: 3.2, open: [] },
+    12: {
+      top: [
+        [0, 3.25],
+        [1, 4.19],
+      ],
+      open: [],
+    },
     13: {
       top: [
         [0, 3.25],
@@ -70,7 +76,13 @@ const spec: House = {
         ['w', 0.7, 0.8, 1.7, 1.3, 3],
       ],
     },
-    15: { high: 2.6, open: [] },
+    15: {
+      top: [
+        [0, 3.12],
+        [1, 2.6],
+      ],
+      open: [],
+    },
     16: {
       high: 2.6,
       open: [
@@ -128,6 +140,8 @@ const spec: House = {
     ],
     [[-0.85, 1.3], [-0.85, -6.1], 3.4, 6.2, [['w', 0.6, 4, 1.5, 1.4, 3]]],
     [[-22, -12], [-22, -2], 4.2, 5.7],
+    [[-22.31, -3], [-22, -3], 3.3, 4.3],
+    [[-22, -3], [-22, -2], 3.3, 4.2],
     [[-22, -2], [-19.4, -2], 3.3, 5.7],
     [[-19.4, -2], [-19.4, 1.3], 3.3, 6.2],
   ],
@@ -135,6 +149,13 @@ const spec: House = {
     [-6, -2.4, 11.2, 3, true],
     [-14, -2.4, 11.2, 4, true],
   ],
+  extra(k) {
+    // End of the higher lean-to above the lower one
+    const { tint } = paintOf('tile:#8d4f3b'),
+      u = -9.94
+    k.tri([u, 3.65, 1.3], [u, 2.6, 3.36], [u, 3.12, 3.36], tint)
+    k.tri([u, 3.65, 1.3], [u, 3.12, 3.36], [u, 3.9, 1.3], tint)
+  },
 }
 
 const model: BuildingDetail = {

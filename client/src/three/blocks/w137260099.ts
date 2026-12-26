@@ -49,7 +49,10 @@ const model: BuildingDetail = {
         (d) => range(k, d, 'wwwwwswwwww', { h, storey: 2.7 }),
         null,
       ])
-      cap(k, [-4, w, -13.3, 0], 'x', {
+      // The end stands out behind the knuckle.
+      k.box(-0.15, (h - 0.35) / 2, -12.1, 0.3, h + 0.35, 2.4, brick)
+      from(k, [-0.3, -13.3], [-0.3, -10.9], (d) => range(k, d, '.', { h, bare: true }))
+      cap(k, [-0.3, w, -13.3, 0], 'x', {
         eaves: h + 0.02,
         ridge: 10.9,
         finish: metal,

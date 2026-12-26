@@ -70,8 +70,8 @@ function elevation(k: Kit, site: Feature, face: Elevation, base: number, layout:
         rail: head - sill - 0.42,
         glass: i % 2 ? 'glass:#4e626c' : 'glass:#41535d',
       })
-      band(k, hole[0] - 0.045, hole[1] + 0.045, sill - 0.079, sill, 0.094, 'stone:#c6bca7')
-      if (mark === 'W') band(k, hole[0] - 0.076, hole[1] + 0.076, head, head + 0.102, 0.067, paint)
+      band(k, hole[0] - 0.045, hole[1] + 0.045, sill - 0.079, sill + 0.008, 0.094, 'stone:#c6bca7')
+      if (mark === 'W') band(k, hole[0] - 0.076, hole[1] + 0.076, head - 0.008, head + 0.102, 0.067, paint)
     }
   }
   pierced(k, [-half, half], [base, eaves], holes, finish)

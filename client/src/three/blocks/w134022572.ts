@@ -130,7 +130,7 @@ const model: BuildingDetail = {
         for (let x = -w / 2 + 0.1; x < w / 2; x += 1.55)
           if (Math.abs(x - door) > 1.2) k.box(x, 2.2, 0.03, 0.07, 3.4, 0.07, dark)
         for (const y of [1.75, 3.2]) k.box(0, y, 0.03, w, 0.07, 0.07, dark)
-        k.box(0, 0.8, 0.05, w, 1.1, 0.1, 'matte:#8d8f8c')
+        k.box(0, 0.8, 0.05, w - 0.06, 1.1, 0.1, 'matte:#8d8f8c')
         // Glazed doors on the level of the forecourt
         const y = 1.02
         k.box(door, y + 1.25, 0.12, 2.3, 2.6, 0.08, steel)
@@ -170,7 +170,7 @@ const model: BuildingDetail = {
           ],
           brick
         )
-      end(r, -1.15, back)
+      end(r, -1.15, -3.45)
       end(r - 0.02, back, -1.15)
       end(l + 0.02, 0, back)
       for (const [x, z] of [

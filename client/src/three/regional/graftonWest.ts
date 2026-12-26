@@ -547,6 +547,9 @@ function burleigh(s: Site) {
   section(k, path, roof)
   gable(k, path, [[0, 4], ...roof.slice(1, 5).map(([o, y]): Cut => [Math.min(o, 0), y])], 'last', pink, 4)
   gable(k, path, [[0, 4], ...roof.slice(1, 5).map(([o, y]): Cut => [Math.min(o, 0), y])], 'first', pink, 4)
+  // The eaves run straight on over the cut corner.
+  k.tri([1021.3, 7.45, -278.1], [1021.25, 7.45, -276.1], [1019.9, 7.45, -276.2], timber)
+  k.tri([1021.25, 7.45, -276.1], [998.7, 7.45, -275], [1019.9, 7.45, -276.2], timber)
   k.box(1021.4, 7.4, -276, 0.7, 0.2, 0.7, timber)
 }
 

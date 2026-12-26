@@ -219,7 +219,18 @@ const model: BuildingDetail = {
         (w) => gardenRoom(k, w, { open: 3, n: 8 }),
         (w) => gardenRoom(k, w, { open: 0, n: 6 }),
         (w) => gardenRoom(k, w, { open: 0, n: 8 }),
-        null,
+        // Plain end above the roofs of the old house
+        (w) =>
+          sheet(
+            k,
+            [
+              [0, 5.4, 0],
+              [w, 5.4, 0],
+              [w - 0.45, 6.3, -0.42],
+              [0.45, 6.3, -0.42],
+            ],
+            lead
+          ),
       ])
       cap(k, [25, 34.6, -11.7, -3.7], 'x', {
         eaves: 6.28,

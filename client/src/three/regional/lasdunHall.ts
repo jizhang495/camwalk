@@ -111,7 +111,7 @@ export function light(
   face(k, x, x + w, y, y + h, z, glass)
   for (const s of [bar / 2, w - bar / 2, ...posts]) k.box(x + s, y + h / 2, z + 0.03, bar, h, 0.07, frame)
   for (const v of [bar / 2, h - bar / 2, ...rails])
-    k.box(x + w / 2, y + v, z + 0.03, w - 2 * bar, bar, 0.06, frame)
+    k.box(x + w / 2, y + v, z + 0.035, w - 2 * bar, bar, 0.05, frame)
 }
 
 /** An opening in a drum: its middle as an angle, its sill, width and height. */
@@ -402,7 +402,7 @@ export function doors(k: Kit, [x, y, w, h]: Hole, z: number, frame = timber, gla
     if (slats)
       for (const t of [-0.3, -0.1, 0.1, 0.3])
         k.box(mid + t * (w / 2), y + h / 2, z + 0.03, 0.07, h - 0.3, 0.05, '#6d503f')
-    else k.box(mid, y + 0.2, z + 0.03, w / 2 - 0.14, 0.3, 0.06, frame)
+    else k.box(mid, y + 0.2, z + 0.035, w / 2 - 0.14, 0.3, 0.05, frame)
     k.box(x + w / 2 + s * 0.12, y + 1.05, z + 0.09, 0.035, 0.5, 0.05, 'metal:#b9b4a6')
   }
 }

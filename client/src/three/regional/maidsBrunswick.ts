@@ -498,7 +498,8 @@ const east: Town[] = [
     square: { tint: '#39525c' },
     stack: { back: 4.6, plan: [0.72, 1.7], top: 11.8, pots: [red, red, red] },
   }),
-  e(9.6, 5.6, brown, {
+  // The same for the wall between No 57 and No 59
+  e(9.62, 5.58, brown, {
     section: [
       [0, 6.75],
       [4.6, 9.2],

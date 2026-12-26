@@ -63,8 +63,9 @@ export function coursed(k: Kit, l: number, r: number, open: Vec2[], low: number,
   for (let s = 0; s < storeys; s++) {
     const drop = s * storey
     if (9.5 - drop < low) break
+    // Each band reaches back to the glass, so nobody looks past it from below.
     for (const y of bands)
-      if (y - drop > low - 0.1) k.box((l + r) / 2, y - drop, -0.02, r - l, 0.19, 0.2, stone)
+      if (y - drop > low - 0.1) k.box((l + r) / 2, y - drop, -0.08, r - l, 0.21, 0.32, stone)
     for (const [a, b] of open) {
       for (const [kind, y, Y] of courses)
         if (Y - drop > low)

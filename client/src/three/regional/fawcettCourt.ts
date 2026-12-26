@@ -103,7 +103,9 @@ function timber(k: Kit, w: number, top: number, m: number, lights: Light[], rang
   for (const [p, q] of ranges) {
     const u = Math.min(m * (p - w / 2), m * (q - w / 2)),
       v = Math.max(m * (p - w / 2), m * (q - w / 2))
-    k.box((u + v) / 2, (soffit + top) / 2, -0.15, v - u, top - soffit, 0.3, 'matte:#332a26')
+    // Its foot stays clear of the steel sheet below.
+    const foot = soffit + 0.012
+    k.box((u + v) / 2, (foot + top) / 2, -0.15, v - u, top - foot, 0.3, 'matte:#332a26')
     const rows = [soffit, ...floors.map((i) => sill + i * storey), top]
     for (let i = 1; i < rows.length; i++) boards(k, u, v, rows[i - 1], rows[i], seed + i * 31 + p)
     for (const y of [soffit + 0.05, ...rows.slice(1, -1)])
@@ -341,13 +343,13 @@ export function fawcettCourt(k: Kit, site: Feature) {
 
   // The range at the back carries two floors of timber. Its north side has
   // no photograph, so the windows there repeat the recorded types.
-  const link = (a: Vec2, b: Vec2, lights: Light[], seed: number, openings: number[], lap = 0) =>
+  const link = (a: Vec2, b: Vec2, lights: Light[], seed: number, openings: number[], [lap, end] = [0, 0]) =>
     k.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, yawOf(a, b), () => {
       const w = length(a, b)
       timber(k, w, low, 1, lights, [[0, w]], seed)
       k.at(0, 0, -0.35, 0, () => {
         // The ends reach the walls of both blocks, which stand further back.
-        blockwork(k, -w / 2 - lap, w / 2 + lap, k.scope === 'building' ? -0.12 : -0.45, soffit)
+        blockwork(k, -w / 2 - lap, w / 2 + end, k.scope === 'building' ? -0.12 : -0.45, soffit)
         for (const x of openings) opening(k, x - w / 2, 1.15, 1.8, 1.35, 3)
       })
     })
@@ -361,7 +363,7 @@ export function fawcettCourt(k: Kit, site: Feature) {
     ],
     400,
     [3.6, 8.4],
-    1.3
+    [1.3, 1.3]
   )
   link(
     ln,
@@ -376,8 +378,8 @@ export function fawcettCourt(k: Kit, site: Feature) {
     440,
     [2.6, 6.4, 10.2]
   )
-  link(ei, ln, [[1.8, 0.5, 'slot']], 480, [])
-  link(lm, wi, [[2, 0.5, 'slot']], 500, [])
+  link(ei, ln, [[1.8, 0.5, 'slot']], 480, [], [0.7, 0])
+  link(lm, wi, [[2, 0.5, 'slot']], 500, [], [0, 0.7])
   const y =
     (h: number) =>
     (p: Vec2): P3 => [p[0], h, p[1]]

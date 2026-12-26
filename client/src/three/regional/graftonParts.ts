@@ -148,7 +148,7 @@ export function door(k: Kit, x: number, w: number, low: number, h = 2.2, tint = 
 }
 /** Ventilation doors with level slats. */
 export function louvre(k: Kit, x: number, w: number, low: number, h: number, tint = '#7f8c96') {
-  k.box(x, low + h / 2, 0.01, w, h, 0.07, '#5d6870')
+  k.box(x, low + h / 2, 0.01, w - 0.02, h, 0.07, '#5d6870')
   const n = Math.round(h / 0.19)
   for (let i = 0; i < n; i++)
     k.box(x, low + ((i + 0.5) * h) / n, 0.045, w - 0.12, h / n - 0.05, 0.05, tint, 0.4)

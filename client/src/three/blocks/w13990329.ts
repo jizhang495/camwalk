@@ -18,6 +18,10 @@ export default {
     const paint = '#98b9ca',
       oak = '#50483d'
     k.at(a[0], 0, a[1], yawOf(a, b), () => {
+      // Lead where the lean-to meets the wall of the hall
+      const [l, r, back] = [3.1, 3.55, -22.8]
+      k.tri([l, 4.27, back], [l, 4.27, 0], [r, 4.47, 0], 'metal:#8b9095')
+      k.tri([l, 4.27, back], [r, 4.47, 0], [r, 4.47, back], 'metal:#8b9095')
       boatDoors(k, 1.75, 2.78, 2.48, paint)
       for (const h of [3.09, 3.55, 5.46, 5.94]) k.box(3.5 + span, h, 0.075, 2 * span, 0.131, 0.133, oak)
       for (const c of [3.5 + span / 2, 3.5 + 1.5 * span]) {

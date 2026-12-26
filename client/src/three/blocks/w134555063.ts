@@ -36,7 +36,8 @@ function roundHead(
   archBand(k, { x, w: w + 0.4, spring, rise: rise + 0.2 }, 0.087, 0.135, 0, stone, { n: 10 })
   for (const side of [-1, 1]) {
     const u = x + (r + 0.07) * side
-    k.box(u, (spring + y) / 2, 0.013, 0.14, spring - y, 0.21, stone)
+    // Just inside the brick reveal
+    k.box(u - 0.006 * side, (spring + y) / 2, 0.013, 0.152, spring - y, 0.21, stone)
     k.box(u, spring - 0.08, 0.056, 0.293, 0.161, 0.33, stone)
   }
   if (door) {
@@ -48,7 +49,7 @@ function roundHead(
       k.box(x + side * 0.126, y + 1.17, -0.245, 0.054, 0.31, 0.12, 'metal:#b79b61')
     }
   } else {
-    band(k, x - r - 0.22, x + r + 0.22, y - 0.11, y, 0.16, stone)
+    band(k, x - r - 0.22, x + r + 0.22, y - 0.11, y + 0.01, 0.16, stone)
     for (let j = 1; j < lights; j++) {
       const u = x - r + (j * w) / lights
       k.box(u, (spring + y) / 2, -0.091, 0.101, spring - y + 0.12, 0.22, stone)

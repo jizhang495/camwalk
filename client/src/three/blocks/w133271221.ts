@@ -98,7 +98,7 @@ const model: BuildingDetail = {
       )
       for (const z of [out, -s.d - out]) {
         k.box((x0 + x1) / 2, low - 0.07, z, x1 - x0, 0.14, 0.03, frame)
-        k.box((x0 + x1) / 2, low - 0.13, z - Math.sign(z - mid) * 0.13, x1 - x0, 0.02, 0.26, '#8f8c82')
+        k.box((x0 + x1) / 2, low - 0.13, z - Math.sign(z - mid) * 0.145, x1 - x0, 0.02, 0.26, '#8f8c82')
       }
       for (const [x, turn] of [
         [x1 - 0.01, 1],

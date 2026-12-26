@@ -14,7 +14,7 @@ const model: BuildingDetail = {
     walls(k, site, 3.8, ({ w }, _, i) => {
       if (i !== 26 && i !== 27) return
       k.box(0, 3.51, 0.43, w + 0.1, 0.12, 1.04, '#c7c1af')
-      k.box(0, 3.6, 0.96, w + 0.13, 0.3, 0.12, 'metal:#4b4945')
+      k.box(0, 3.595, 0.96, w + 0.13, 0.31, 0.12, 'metal:#4b4945')
       const n = i === 26 ? 12 : 5
       for (let j = 1; j < n; j++) k.box((j / n - 0.5) * w, 3.39, 0.45, 0.085, 0.15, 0.85, '#776b59')
     })

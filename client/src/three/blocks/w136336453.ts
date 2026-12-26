@@ -321,7 +321,11 @@ function southRange(k: Kit) {
   k.cyl(0, 3.02, -0.35, 0.05, 0.2, 0.16, dark, 6)
   k.cyl(0, 2.74, -0.35, 0.17, 0.11, 0.4, 'glass:#a9b0a8', 6)
   k.cyl(0, 2.52, -0.35, 0.12, 0.04, 0.06, dark, 6)
-  // Upper part of the back wall over the link
+  // Upper part of the back wall over the link, on to the back of the main block
+  onWall(k, [-0.3, north], [-1, north], (w) => {
+    solid(k, w, 2.9, eaves - 0.1)
+    k.box(0, eaves - 0.16, 0.14, w, 0.16, 0.34, dark)
+  })
   onWall(k, [-1, north], [-11.4, north], (w) => {
     solid(k, w, 2.9, eaves - 0.1)
     k.box(0, eaves - 0.16, 0.14, w, 0.16, 0.34, dark)

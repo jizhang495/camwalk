@@ -49,7 +49,7 @@ const hole = ({ x, y, w, h }: Light): Hole => ({ x, y, w, h, deep: 0.11, lining:
 
 function light(k: Kit, l: Light, z = 0) {
   sash(k, l.x, l.y, l.w, l.h, z - 0.11, { ...l, fine: true, glass })
-  k.box(l.x, l.y - 0.055, z + 0.02, l.w + 0.2, 0.11, 0.16, stone)
+  k.box(l.x, l.y - 0.047, z + 0.02, l.w + 0.2, 0.11, 0.16, stone)
 }
 /** Bracketed eaves with the lead gutter along their edge. */
 function cornice(k: Kit, w: number, l = 0, r = w, reach = 0.4) {
@@ -131,7 +131,7 @@ function porch(k: Kit, x: number) {
   k.box(x, 0.02, -0.55, 3.1, 0.2, 1.5, 'stone:#e6dfcf')
   pane(k, l, r, 0.1, 3.4, back, 'plaster:#efe9dc')
   shelf(k, l, r, 3.36, back, -0.12, 'plaster:#efe9dc', -1)
-  k.box(x, 3.5, -0.13, 3.1, 0.28, 0.24, stucco)
+  k.box(x, 3.51, -0.13, 3.1, 0.28, 0.24, stucco)
   pane(k, l, r, 3.62, 4.3, -0.14, shaded)
   archBand(k, arch(x, 3.1), 0.24, gauged)
   // Six-panelled blue door beside a narrow light.
@@ -380,7 +380,7 @@ function gable(k: Kit) {
     pierced(k, [0, w], [foot, eaves], brick, [...upstairs, door, low].map(hole))
     for (const l of [...upstairs, low]) light(k, l)
     sash(k, door.x, door.y, door.w, door.h, -0.11, { ...door, fine: true, glass })
-    k.box(door.x, 0.02, 0.2, 1.3, 0.2, 0.6, stone)
+    k.box(door.x, 0.03, 0.2, 1.3, 0.2, 0.6, stone)
     string(k, w)
     cornice(k, w, end, w)
     k.box(end / 2, eaves - 0.12, 0.03, end, 0.16, 0.14, brick)
