@@ -20,6 +20,7 @@ import { briggsStreet, briggsStreetGround, briggsWest, briggsWestGround } from '
 import { midwinterGround, midwinterId } from './kimberleyCorners'
 import { memorialPassages } from './memorialPlan'
 import { newCourtOpen } from './newCourtPlan'
+import { ridleyGround, ridleyId } from './ridleyEastPlan'
 import { quaysideOpen } from './quaysidePlan'
 import { raisedOpen } from './sidgwickRaisedPlan'
 import { gwydirOpen } from './gwydirPlan'
@@ -296,6 +297,7 @@ for (const site of region.buildings)
   else if (quaysideOpen.has(site)) flats.set(site, quaysideOpen.get(site)!)
   else if (bridgeLaneOpen.has(site)) flats.set(site, bridgeLaneOpen.get(site)!)
   else if (bridgeArcadeOpen.has(site)) flats.set(site, bridgeArcadeOpen.get(site)!)
+  else if (site.id === ridleyId) flats.set(site, ridleyGround)
   else if (forecourtOpen.has(site)) flats.set(site, forecourtOpen.get(site)!)
 /**
  * What navigation needs of each block, and of the homes over a passage: the solid parts of the

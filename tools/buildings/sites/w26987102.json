@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "Ridley Hall",
+      "address": "Ridley Hall Road, Cambridge",
+      "source": "https://britishlistedbuildings.co.uk/101356161",
+      "windows": "The listing describes the entrance block of 1879 to 1881 by C. S. Luck. N Chadwick’s view of 28 May 2014 shows the tower square on: the arch, the stone oriel of two storeys with shields, the three-light window and the battlements. https://www.geograph.org.uk/photo/4055264 Views of 14 April 2008 and 23 April 2020 show the ranges on both sides with their small gables and ribbed stacks. https://www.geograph.org.uk/photo/787416 https://www.geograph.org.uk/photo/6451583"
+    },
+    {
+      "name": "Principal’s Lodge, Newnham Walk",
+      "source": "https://cambridge2000.com/cambridge2000/html/0004/P4070609.html",
+      "windows": "The view of 7 April 2000 shows the gabled bay, the battlemented porch, the paired gable windows and the great stack. The stone bays towards the road follow an undated close view. https://commons.wikimedia.org/wiki/Category:Ridley_Hall,_Cambridge"
+    },
+    {
+      "name": "Hall wing, Sidgwick Avenue",
+      "source": "https://www.geograph.org.uk/photo/5525556",
+      "windows": "N Chadwick’s view of 20 May 2017 shows the four traceried windows between buttresses, the stair block, the lower wing and the yard rooms with their oak doors. The gable with its oriel follows a view of 26 December 2010. https://www.geograph.org.uk/photo/2210859"
+    },
+    {
+      "name": "Gates and front wall, Ridley Hall Road",
+      "source": "https://www.geograph.org.uk/photo/4055250",
+      "windows": "N Chadwick’s view of 28 May 2014 shows the banded piers with ogee caps, the scrolled gates and the name board. The piers and gates are listed as entry 1126107."
+    }
+  ],
+  "issues": [
+    "No photograph of the court side, the west wing of the Lodge or the south side of the hall wing was found. Their windows, doors and the stair block are estimates fitted to the 1 m surface model.",
+    "Bays and heights were scaled from photographs by eye, to about ten per cent. The places of the stacks are good to about a metre. The surface model does not show the stack south of the tower, which the Commons view does.",
+    "The leaves of the great door are drawn folded back. The view of May 2014 shows the south leaf shut.",
+    "The survey has no walls, hedges or gates. Their lines keep a constant distance from the street axes and their heights were scaled from the photographs.",
+    "The large trees between the drive and Ridley Hall Road are not in the survey and are not drawn."
+  ]
+}

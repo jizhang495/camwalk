@@ -1,4 +1,5 @@
 import { catharineSolids } from './catharinePlan'
+import { ridleySolids } from './ridleyEastPlan'
 import { rossSolids } from './rossPlan'
 import { thodayCourtSolids } from './thodayCourtsPlan'
 import { annsCourtSolids } from './annsCourtPlan'
@@ -134,6 +135,7 @@ export const districtWalls: Record<string, Solid[]> = {
 // The 1996 houses on New Park Street and Portugal Street have railed light wells, stairs and a forecourt.
 // School Court and Bill Briggs Court have bays, a porch and stores outside their outlines.
 // The flats at York Terrace have stair towers, steps and railings, York Street Medical Practice posts and shrubs.
+// Ridley Hall has buttresses, bays and yard rooms outside its outline, and walls, hedges and gates.
 export const regionalWalls = [
   ...yorkMarksSolids,
   ...Object.values(districtWalls).flat(),
@@ -185,6 +187,7 @@ export const regionalWalls = [
   ...dollsCloseSolids,
   ...toiletSolids,
   ...eastHouseSolids,
+  ...ridleySolids,
   ...rossSolids,
   ...christChurchSolids,
   ...thodayCourtSolids,

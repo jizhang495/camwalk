@@ -16,6 +16,7 @@ import { deckFloors } from './manorDeckPlan'
 import { mertonFloors } from './mertonPlan'
 import { newParkFloors } from './newParkPlan'
 import { moundFloors } from './moundPlan'
+import { ridleyFloors } from './ridleyEastPlan'
 import { cloisterFloors } from './newCourtPlan'
 import { terraceFloors } from './newnhamTerracePlan'
 import { riverCourtFloors } from './riverCourtPlan'
@@ -629,6 +630,7 @@ export const placedFloors = [
   ...raisedFloors,
   ...economicsFloors,
   ...rampFloors,
+  ...ridleyFloors,
   ...wayFloors,
   ...moundFloors,
   ...terraceFloors,
