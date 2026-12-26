@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "13a St Peter's Street",
+      "address": "13a St Peter's Street, Cambridge",
+      "source": "http://www.cambridge2000.com/cambridge2000/html/2013/P21660215e.html",
+      "windows": "16 February 2013: half of the front with a round plaque and an orange-brown fan window. Keith Garbett, 1979."
+    },
+    {
+      "name": "Air view",
+      "source": "https://www.rightmove.co.uk/properties/89738928",
+      "windows": "Listing of June 2026: north-west gables with arched timber doors."
+    }
+  ],
+  "issues": [
+    "Heights follow the Environment Agency 1 m survey of 11 December 2019.",
+    "The words on the plaque cannot be read in the picture, so it is blank.",
+    "The openings of the north-west side and of the back are partly estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

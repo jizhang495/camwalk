@@ -1,3 +1,4 @@
+import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import { terrain, type Kit } from '../kit'
 import { yawOf } from '../streetPlan'
@@ -16,7 +17,7 @@ import {
   rafterFeet,
   roofOf,
 } from './castleRowParts'
-import { deck, deckPosts, flatsAt, flatsBed, flatsFront, portCars, rear, row } from './castleRowPlan'
+import { deck, deckPosts, flatsAt, flatsBed, flatsFront, portCars, portLevel, rear, row } from './castleRowPlan'
 import { downpipe, ground, side, type Item } from './catharineParts'
 import { stack, type Site } from './gwydirParts'
 import { coat, dim, type Point } from './homeFinish'
@@ -247,7 +248,10 @@ function railing(k: Kit, a: Point, b: Point, high = 1.05) {
 function deckAndStair(k: Kit, s: Site, y: number) {
   const { l, r, out, level, land, wide, foot } = deck,
     at = y + level,
-    far = out - wide
+    far = out - wide,
+    // The ground itself, since the grade of the site counts the deck.
+    earth = (x: number, z: number) =>
+      k.scope === 'building' ? 0 : terrainHeight(...flatsAt(x, z)) - portLevel() + y
   // Boards on joists, open below.
   const slab = (ring: Vec2[]) => {
     for (const [up, tint] of [[0, '#8d8577'], [-0.2, '#5b4650']] as [number, string][]) {
@@ -267,7 +271,7 @@ function deckAndStair(k: Kit, s: Site, y: number) {
   // Posts carry the deck and the plate of the roof above it.
   const plate = y + 4.6
   for (const x of deckPosts) {
-    const foot0 = s.grade(x, out + 0.06)
+    const foot0 = earth(x, out + 0.06)
     k.box(x, (foot0 + plate) / 2, out + 0.06, 0.13, plate - foot0, 0.13, timber)
     for (const t of [-1, 1]) if (x + t * 0.4 > l && x + t * 0.4 < r) k.box(x + t * 0.22, plate - 0.24, out + 0.06, 0.06, 0.62, 0.09, timber, 0, 0, -t * 0.8) // prettier-ignore
   }
@@ -288,7 +292,7 @@ function deckAndStair(k: Kit, s: Site, y: number) {
   railing(k, [r, at, rear(r) - 0.05], [r, at, out])
   railing(k, [land[0], at, out], [land[0], at, far])
   railing(k, [land[0], at, far], [land[1], at, far])
-  const g = s.grade(foot, out - wide / 2),
+  const g = earth(foot, out - wide / 2),
     n = 15,
     going = (foot - land[1]) / n
   for (let i = 0; i < n; i++) {
@@ -304,7 +308,7 @@ function deckAndStair(k: Kit, s: Site, y: number) {
     railing(k, [land[1], at, z], [foot, g + 0.12, z], 1.0)
   }
   for (const z of [far + 0.06, out - 0.1]) {
-    const f0 = s.grade(land[0] + 0.06, z)
+    const f0 = earth(land[0] + 0.06, z)
     k.box(land[0] + 0.06, (f0 + at) / 2 - 0.1, z, 0.12, at - f0 - 0.2, 0.12, timber)
   }
 }

@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "15 St Peter's Street",
+      "address": "15 St Peter's Street, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/89738928",
+      "windows": "Listing of June 2026: north-west gable with a canted window under a lead hood, wide window behind, rooflight and stack."
+    }
+  ],
+  "issues": [
+    "Heights follow the Environment Agency 1 m survey of 11 December 2019.",
+    "The street front is an estimate. The glass room in the yard is not in the mapped outline and is left out."
+  ],
+  "lastVerified": "2026-12-26"
+}
