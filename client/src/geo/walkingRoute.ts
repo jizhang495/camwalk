@@ -951,6 +951,10 @@ const gardenWalks = new Set([
   'w3986813',
   // Mud Lane, where its south end slants between two corners 2 m apart.
   'w147495422',
+  // The alley beside the old warehouse of Ship Lane and the lanes behind Richmond Terrace.
+  'w3992997',
+  'w25751103',
+  'w25751115',
 ])
 function grid() {
   const graph = navigationGrid()
@@ -990,6 +994,20 @@ function grid() {
     true
   )
   for (const gate of laundressGates) stroke(gate, 1, false, 'centreline')
+  // w25751091 enters the passage under 4 and 5 Richmond Terrace beside its middle.
+  stroke(
+    [
+      [40.2, -748.7],
+      [42.3, -747],
+      [49.85, -742.95],
+      [52.4, -741.6],
+      [55, -740.1],
+      [67.7, -728.8],
+    ],
+    1,
+    false,
+    'fitted'
+  )
   // w1364617546 passes through a 1.39 m gap between the river wall
   // and the corner of the Granta Place boathouse (w169783538).
   stroke(
