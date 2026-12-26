@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Dawson’s Gothic printing works",
+      "address": "17 Mill Lane, Silver Street elevation",
+      "source": "https://www.greatercambridgeplanning.org/media/fe1ii40k/mill-lane-historic-environment-analysis.pdf#page=37",
+      "windows": "Beacon Planning, October 2008, p. 33. The photographs and 1893 elevation show paired windows beneath plate tracery, stepped buttresses and taller central lights in all three gables."
+    },
+    {
+      "name": "Upper windows",
+      "source": "https://www.rlpsurveyors.co.uk/portfolio_page/bill-gates-senior-house-cambridge/",
+      "windows": "The RLP Surveyors project gallery shows pointed heads above the three lights and the tall central opening from inside 17 Mill Lane."
+    },
+    {
+      "name": "Slate roof and stone gables",
+      "source": "https://brownandralph.co.uk/projects/mill-lane-cambridge",
+      "windows": "Brown & Ralph’s 2025 repair photographs at 17 Mill Lane show the parallel valleys, ball finials and stone gable copings."
+    }
+  ],
+  "issues": [
+    "The tracery profiles and rear extent of the three roofs are estimates based on the photographs and the 2022 surface grid. The adjoining buildings cover the other elevations."
+  ]
+}

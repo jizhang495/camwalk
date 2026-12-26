@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "Trinity College · Essex range",
+      "address": "Great Court, Trinity College",
+      "source": "https://www.trin.cam.ac.uk/download/trinity-college-annual-record-2009/?wpdmdl=29302#page=55",
+      "windows": "The left side of Richard Glauert’s 2009 Annual Record photograph shows the sashes, hood mouldings and low parapet beside the Hall. Two bays flank the central projection on the Hall side. The far pair is estimated by symmetry."
+    },
+    {
+      "name": "Old Kitchen return",
+      "address": "Nevile’s Court, Trinity College",
+      "source": "https://commons.wikimedia.org/wiki/File:Nevile%27s_Court_at_Trinity_College_Cambridge.jpg",
+      "windows": "The 16 February 2018 view through the arcade shows three-light windows on two levels, a darker main storey, a pale attic, a balustrade and a small roof vent just south of the Allhusen windows."
+    },
+    {
+      "name": "Essex roof and stacks",
+      "source": "https://commons.wikimedia.org/wiki/File:Trinity_College_Great_Court_drone_view.jpg",
+      "windows": "The 28 March 2023 aerial shows the long ridge, raised central bay, transverse stacks along the east slope and the narrower roof behind."
+    },
+    {
+      "name": "R stair and service side",
+      "address": "Windy Passage, Trinity College",
+      "source": "https://prod5.assets-cdn.io/event/11717/assets/8283092110-e69ba9e937.pdf#page=1",
+      "windows": "The college plan distinguishes R in the passage beside Q from S at the central projection. The service side faces the separate Bishop’s Hostel court."
+    },
+    {
+      "name": "East and south materials",
+      "source": "https://www.esc.cam.ac.uk/files/woodcock2023buildingstones.pdf#page=13",
+      "windows": "Nigel Woodcock’s January 2023 Building Stones of Cambridge Colleges identifies Ketton on the east, Gault brick on the south and a Borrowdale slate roof for the Old Combination Rooms."
+    }
+  ],
+  "issues": [
+    "The footprint includes the separately mapped Allhusen Room and Old Combination Room. Their party walls split the upper range into two pieces. The 9.2 m survey eaves are retained on the lower rear section. The dressed court fronts rise to 11.1 m before the parapet.",
+    "The service bays, southern roof junction, vents, stair door and stack heights are estimates. The two service thresholds follow the mapped door points and falling yard levels.",
+    "Foliage and the cloister columns obscure the lower Old Kitchen arches. Their infill, spacing and west return are inferred. The solid footprint allows shallow recesses only."
+  ],
+  "lastVerified": "2026-12-26"
+}

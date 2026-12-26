@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "The Old Granary",
+      "address": "Silver Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6514966",
+      "windows": "John Sutton’s photograph of 22 June 2020 shows two stopped brick arches on each street and yard elevation. On Silver Street there is a white door below the Henry Morris blue plaque on the left and a smaller window on the right. Two slot windows and a single tripartite group sit above the arcade. A small white oriel projects over the lower library link."
+    },
+    {
+      "name": "River return beside the Study Centre",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6171330.html",
+      "windows": "The view of 17 June 2000 shows three stacked windows at the bend towards the reading gallery. The upper light projects from the return below the roof valley."
+    },
+    {
+      "name": "Gable and yard",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1332172",
+      "windows": "The list entry identifies grey gault brick, arched recesses and a tiled roof."
+    }
+  ],
+  "issues": [
+    "The survey does not separate ridge and eaves here. Heights are estimated against the adjoining Granary and the street view. The side door follows the mapped entrance. The link roof, oriel depth, gutter junction and concealed part of the yard arcade are approximate.",
+    "The small plaque has no lettering."
+  ]
+}

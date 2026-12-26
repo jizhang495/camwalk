@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Golden Gate",
+      "address": "East side of Trumpington Street, Cambridge, between New Buildings and New Court",
+      "source": "https://commons.wikimedia.org/wiki/File:Corpusteraced.JPG",
+      "windows": "The right end of the 9 February 2011 photograph shows the gault brick gable, coped edges, rainwater heads, four-light attic window, three-two-three stone window groups and panelled lintel over the rectangular opening. Also visible at the end of the terrace in the 28 May 2014 view at https://www.geograph.org.uk/photo/4050924."
+    },
+    {
+      "name": "Stable Yard entrance",
+      "source": "https://www.corpus.cam.ac.uk/sites/default/files/2025-05/The%20Letter%20No91%202012.pdf#page=25",
+      "windows": "The college dates the building against Wilkins’s north corner tower to 1930. The roof and its junctions with the terrace and New Court appear in the aerial view at https://www.corpus.cam.ac.uk/sites/default/files/downloads/the_courts_of_corpus_christi.pdf#page=6."
+    }
+  ],
+  "issues": [
+    "The 9.4 m eaves and 12.3 m ridge use the EA survey. The stone relief is simplified. Glazing bars, doorway width, lower rail and lamp detail are estimates. The private entrance n1620674956 sits within the opening, about 0.4 m north of the modelled centre.",
+    "The gate is shown closed because the map footprint has no through route. The arrangement of windows towards Stable Yard is inferred. The main gate on w148880379 and the adjacent terrace and railings on w148880393 are unchanged."
+  ]
+}

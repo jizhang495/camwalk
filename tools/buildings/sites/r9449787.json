@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "Trinity College · Nevile’s Court south range",
+      "address": "Nevile’s Court",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_Trinity_Nevile%27s_Court.jpg",
+      "windows": "The westward view dated 1 August 2004 in the camera metadata shows the south walk meeting the Wren Library. Round arches on thin shafts, white casement bars, deep window sills and the pale upper storey follow the rhythm of the opposite range."
+    },
+    {
+      "name": "New Court north elevation",
+      "address": "New Court",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6171361.html",
+      "windows": "The 17 June 2000 photograph shows the recessed arcade, a canopied niche under the central gable, octagonal turret pairs and oriels with crossed stone panels."
+    },
+    {
+      "name": "South range and New Court arcade",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1106371",
+      "windows": "The list describes matching court fronts by Essex. The New Court side has a Roman cement finish, battlements and six four-centred arches."
+    }
+  ],
+  "issues": [
+    "Five groups of four round arches are estimated from the mapped length and the Essex elevation in Willis and Clark, figure 28 (1886). The five stair doors follow mapped entrances. Both recessed walks have solid backs because the collision plan does not open between courts.",
+    "The 11.1 m eaves are surveyed. Ridge, chimney heights, oriel projections, returns and pier widths are estimates. Planting hides some of the lower New Court openings in the photograph and is omitted."
+  ]
+}

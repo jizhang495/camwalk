@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Dining Hall, west bay",
+      "address": "St Catharine’s College, Queens’ Lane, Cambridge",
+      "source": "https://www.usmodernist.org/ARUK/ARUK-1968-12.pdf#page=71",
+      "windows": "The Architectural Review, December 1968, pages 432–433, ground plan and photograph 2. A double-height glazed bay rises above a pale plinth. Small dark ground-floor lights have deep stone slabs. Paired windows rise to a metal mansard with projecting dormers."
+    },
+    {
+      "name": "Queen’s Lane street elevation",
+      "source": "https://greatercambridgeplanning.org/media/1535/historic-core-appraisal-2016-queens-lane-and-kings-lane.pdf#page=2",
+      "windows": "The 2016 appraisal confirms the surviving bay and the red brick and stone palette facing the lane. The building steps against the earlier West Range."
+    },
+    {
+      "name": "Hall courtyard interface",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2023/P5283219o.html",
+      "windows": "28 May 2023. The interior court has the newer red-faced and glazed work below dormers. The mapped sides towards Chapel Court are against the separately drawn ranges."
+    }
+  ],
+  "issues": [
+    "The window spacing, metal seams, bay depth and roof junction behind the dormers are estimated. The canted base is kept shallow at pavement level. The older lane view establishes the arrangement but fittings may have changed."
+  ]
+}

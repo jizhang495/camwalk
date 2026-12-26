@@ -1,0 +1,31 @@
+{
+  "frontages": [
+    {
+      "name": "King Edward’s Tower",
+      "address": "North side of Great Court, Trinity College, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0001/P1010020.html",
+      "windows": "1 January 2000. The edge lights climb the stair turrets. Paired transomed windows flank the king, four lights run behind the lower rim of the gilt dial and the high belfry has three open tiers."
+    },
+    {
+      "name": "Junction with the chapel",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0012/PC283021.html",
+      "windows": "28 December 2000. The tower cornice is close to chapel parapet level, with the two front turrets rising higher. The lantern and vane clear both."
+    },
+    {
+      "name": "King’s Hostel garden elevation",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6081180.html",
+      "windows": "8 June 2000. The garden side has a low arched doorway, a mix of paired and triple lights, traces of filled openings, dark timber-framed upper windows and a row of flat-capped dormers. The chimney shafts vary in height and grouping."
+    },
+    {
+      "name": "Clock tower and hostel masonry",
+      "source": "https://www.esc.cam.ac.uk/files/woodcock2023buildingstones.pdf#page=13",
+      "windows": "Woodcock’s 2023 survey distinguishes the limestone of King Edward’s Tower from the clunch and repaired masonry of the hostel."
+    }
+  ],
+  "issues": [
+    "The arch is a solid boundary at approximately x −46.4, z −379.2 in the game. Closed painted timber leaves stand in for the view of the steps through the open arch in the photographs. Opening it would require a passage and collision changes.",
+    "Tower heights above the shared roof, rear turret positions and clock dimensions are scaled from photographs. The hands are fixed. Shields, vane, niche and statue are simplified.",
+    "The hedge hides the right end of the hostel in the garden photograph. The door treatment there, exact brick patches and windows towards Kitchen Lane are estimates. The shared wall on the St John’s side is blind."
+  ],
+  "lastVerified": "2026-12-26"
+}

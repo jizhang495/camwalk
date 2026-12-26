@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "New Wing, Student Services Centre",
+      "address": "New Museums Site, M045, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2019/P42116300m.html",
+      "windows": "The 21 April 2019 photograph shows the double-height entrance on the left, pale square frame, yellow brick fins, bronze louvres and horizontal sunshades."
+    },
+    {
+      "name": "South portico and adjoining elevations",
+      "source": "https://www.riba.org/explore/awards/uk-awards/regional-awards/2021/east/cambridge-student-services-centre/",
+      "windows": "The 2021 RIBA East Award photographs, plans and south elevation give the three high bays, five sets of glass doors to the right, paired upper modules, east stair and the roof junction with the Arts School."
+    },
+    {
+      "name": "Reused Examination Halls doorway",
+      "source": "https://www.phase-trans.msm.cam.ac.uk/2021/Dept/index.html",
+      "windows": "H. K. D. H. Bhadeshia’s 12 September 2020 photographs show the panelled doors, three small lights, stone shafts and curved hood."
+    }
+  ],
+  "issues": [
+    "The mapped recess is open pavement. Four uprights are set back to its rear edge so the projecting upper floors and soffit leave the walking area clear. The freestanding front line of columns needs collision support.",
+    "Louvre spacing, concealed service elevations and the roof finishes are estimates from the architect’s drawings and the Environment Agency profile. The carved arms are simplified."
+  ],
+  "lastVerified": "2026-12-26"
+}

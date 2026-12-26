@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "St John’s College dining room from the west terrace",
+      "source": "https://barnesconstruction.co.uk/portfolio/the-community-hub-st-johns-college-cambridge/",
+      "windows": "The contractor’s photographs for the February 2023 completion show full-height glazing and timber screening under a dark fascia. The tall brick wall runs beside the raised terrace."
+    },
+    {
+      "name": "Kitchen Lane side above Trinity’s bowling green",
+      "source": "https://architecturetoday.co.uk/old-meets-new-mcw-st-johns-college-cambridge/",
+      "windows": "Aerial photographs taken on 26 January 2023 show five raised rooflights in the seamed copper roof, then exposed plant, the surviving tiled kitchen and low service roofs."
+    },
+    {
+      "name": "Dining room roof and terrace",
+      "source": "https://mcwarchitects.com/work/st-johns-college/",
+      "windows": "MCW’s plan and long section show the terrace level and the varying slopes and heights between the lights and plant room."
+    },
+    {
+      "name": "Venting lights over the buttery",
+      "source": "https://www.iqglassuk.com/news/large-venting-rooflights-installed-at-cambridge-university/bp739/",
+      "windows": "The glazing contractor’s account dated 12 April 2024 confirms the rooflights and their opening frames."
+    }
+  ],
+  "issues": [
+    "The 2019 height survey predates the new dining room. The five wells use faceted slopes and estimated heights. Plant, boundary-wall piers, service grilles and the fittings of the mapped JOH024-B door are approximate.",
+    "The glazing follows the west edge of JOH024. The freestanding eagle piers and steps farther west fall outside the building footprint. The party wall on the Trinity side has no openings."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Johns’ Building, Sherlock Court",
+      "address": "St Catharine’s College, Trumpington Street, Cambridge",
+      "source": "https://www.orconsult.co.uk/projects/sherlock-court-st-catharines-college-university-of-cambridge/",
+      "windows": "OR Consulting’s Sherlock Court study photograph (2023 in the image filename, uploaded in May 2025) shows the glazed central doorway, projecting stone bay, three-light windows, dark pipes, band courses and white flat dormers. Woodcock’s 2023 stone survey identifies red brick and Weldon dressings."
+    },
+    {
+      "name": "Staircases I, J and K",
+      "source": "https://www.caths.cam.ac.uk/sites/default/files/StCatharines-VisitorMap.pdf",
+      "windows": "The June 2015 visitor plan shows three entries along the court frontage. The garage abuts the garden side."
+    }
+  ],
+  "issues": [
+    "The date of the photograph is unconfirmed. The dormer spacing, carved relief and side doors partly obscured by foliage are simplified. The west and end window arrangements are estimates."
+  ]
+}

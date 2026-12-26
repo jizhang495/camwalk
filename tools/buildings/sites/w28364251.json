@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Molteno Institute east portal",
+      "address": "Tennis Court Road, Downing Site",
+      "source": "https://commons.wikimedia.org/wiki/File:Molteno_Institute_of_Parasitology_Cambridge.jpg",
+      "windows": "The Commons photograph, taken on 17 August 2016 according to the camera metadata and uploaded in May 2018, shows the PARASITOLOGY inscription, sandstone surround, sidelights and tall paired casements."
+    },
+    {
+      "name": "Molteno courtyard and south elevation",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/department-of-pathology-molteno-building",
+      "windows": "AccessAble photographs dated 1 August 2024 show both entrances, short lower windows at the corners, raised parapets, three-light attic groups, cast-iron rainwater pipes and the dark window projections along the north lane."
+    }
+  ],
+  "issues": [
+    "Entrance positions follow the door nodes. The two wings differ slightly in width and the raised landings are compressed into the thresholds.",
+    "The north side is partly visible. Bay widths, flues and the low roof behind the parapets are estimates. Survey returns near 15 m are local to the north edge by Anatomy."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Trumpington Street corner house",
+      "address": "54 Trumpington Street",
+      "source": "https://www.theedkins.co.uk/jo/walks/listed/martrump54.jpg",
+      "windows": "The 17 June 2019 photograph shows the green panelled door, tripartite sash over a basement grille, passage on the right, two rows of three sashes with gauged brick heads, pale sill band and dentil cornice."
+    },
+    {
+      "name": "Botolph Lane return",
+      "source": "https://capturingcambridge.org/centre/botolph-lane/1-botolph-lane-the-rutland-arms/",
+      "windows": "The 22 March 2020 photograph of No. 1 shows the eastern stair sash, low dark brick courses and pipe at the join with Espresso Lane. The 2016 Botolph Lane appraisal records advertising boards here."
+    }
+  ],
+  "issues": [
+    "The parapet and stack heights follow the local EA 1 m surface profile. The upper landing, yard sashes, sign and unlettered advertising boards are estimates.",
+    "The photographed passage beside No. 53 is represented by a closed dark door. The mapped footprint is solid and no through route has been verified."
+  ],
+  "lastVerified": "2026-12-26"
+}

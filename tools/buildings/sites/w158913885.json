@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "Hall screens and former kitchens from First Court, St John’s College",
+      "source": "https://commons.wikimedia.org/wiki/File:St_John%27s_College,_Cambridge,_first_court_02.JPG",
+      "windows": "The east side seen on 16 February 2011 has low basement lights, pairs of stone mullioned openings, a Tudor doorway with pinnacles and a figure above."
+    },
+    {
+      "name": "West range of First Court",
+      "source": "https://architecturetoday.co.uk/old-meets-new-mcw-st-johns-college-cambridge/",
+      "windows": "Aerial photographs taken on 26 January 2023 show the small dark dormers behind the parapet, the old tile ridge and the lower bell cupola on the west pitch."
+    },
+    {
+      "name": "Screens from Second Court",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0007/P7261872.html",
+      "windows": "The photograph of 26 July 2000 shows a higher sill over the west doorway. Regular rectangular three-light windows continue south under the gables."
+    },
+    {
+      "name": "First Court screens passage",
+      "source": "https://www.british-history.ac.uk/rchme/cambs/pp187-202",
+      "windows": "The 1959 Royal Commission inventory and plan locate the screens, the Foundress niche, old kitchen and stair turret."
+    }
+  ],
+  "issues": [
+    "JOH013 shares a roof line with JOH012. Stone carving, dormer depths, kitchen fittings, the stair drum and bell are approximations.",
+    "Both doors of the screens passage are closed to match the solid outline between First and Second Courts."
+  ]
+}

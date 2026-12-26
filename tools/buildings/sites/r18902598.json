@@ -1,0 +1,31 @@
+{
+  "frontages": [
+    {
+      "name": "Whale Hall west entrance, University Museum of Zoology",
+      "address": "New Museums Site, Downing Street, Cambridge",
+      "source": "https://www.museums.cam.ac.uk/sites/default/files/zoology%20Museum%20visual%20story.pdf",
+      "windows": "Pages 1–3 of the Museum’s Visual Story, dated April 2019 in the PDF, show the raised entrance court, double-height glazing, flush concrete canopy, turquoise surround and automatic doors."
+    },
+    {
+      "name": "Suspended fin whale and café gallery",
+      "source": "https://cdn.nicholashare.co.uk/uploads/downloads/The-David-Attenborough-Building_University-of-Cambridge.pdf?v=1506608487#page=10",
+      "windows": "The photograph on page 10 of the April 2017 architect’s booklet shows the skull at the café end, the walkway along the eastern windows, the dark structural mullions and the open view through both walls."
+    },
+    {
+      "name": "Fin whale skeleton",
+      "source": "https://www.museum.zoo.cam.ac.uk/highlights/items/fin-whale",
+      "windows": "The museum documents the 21 m skeleton and its return to display in 2017. The shape, spacing of the bones and suspension wires are estimated from views through the hall."
+    },
+    {
+      "name": "South screen facing Pembroke Arch",
+      "source": "https://www.ackroydandharvey.com/slate-works-david-attenborough-building-2016-new-museum-entrance/",
+      "windows": "The Toby Smith photographs marked 20160630 show the slit window, concrete jambs and changes of grain in Ackroyd & Harvey’s Slate Work South."
+    }
+  ],
+  "issues": [
+    "The hand-built skeleton, helical stair and slate branching are simplified for views from outside. East door details and rooflight sizes are estimated from the plan and west side.",
+    "The shallow canopy follows the 2017 section and surveyed eaves. The isolated 14.9 m roof survey peak is inconsistent with the low, flat hall in the photographs.",
+    "The court remains enclosed by existing collision. The Museum of Zoology arrival and street signage stay at Pembroke Arch on w131662340."
+  ],
+  "lastVerified": "2026-12-26"
+}

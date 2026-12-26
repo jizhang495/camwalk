@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Former Great Hall and former Master’s Lodge",
+      "address": "South side of Old Court, Corpus Christi College, Cambridge",
+      "source": "https://www.corpus.cam.ac.uk/sites/default/files/downloads/the_courts_of_corpus_christi.pdf#page=40",
+      "windows": "David Valinsky’s view following the 2017–19 works shows the five-light projecting window, two high three-light windows and short paired dormers all the way to the old lodge. The corner photograph of 16 August 2010 at https://commons.wikimedia.org/wiki/File:Corpus_Christi_College_old_court_corner.JPG shows the broad black and white lodge window and the carved pelican above the arched door. The Cambridge Archaeological Unit’s 2018 report https://www.corpus.cam.ac.uk/sites/default/files/Corpus_Christi_Archaeological_Un.pdf identifies the oriel and records the old roof timbers."
+    },
+    {
+      "name": "Wilkins’s stairhall",
+      "address": "Between New Court and Old Court",
+      "source": "https://www.corpus.cam.ac.uk/sites/default/files/downloads/the_courts_of_corpus_christi.pdf#page=36",
+      "windows": "The college compares the three lights over the entrance from Old Court with the two seen from New Court, where only one is glazed through to the interior. The 16 February 2011 view at https://commons.wikimedia.org/wiki/File:Corpus_Christi_College,_Cambridge_-_New_Court,_looking_North-East.jpg shows the junction with Hall and A staircase."
+    },
+    {
+      "name": "Old lodge gables",
+      "address": "West side of Free School Lane, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Back_of_the_Old_Court,_Corpus_Christi_College,_Cambridge.jpg",
+      "windows": "The 21 January 2011 view shows a small square attic window, off-centre traceried light and unequal lower openings. The 12 November 2006 view at https://commons.wikimedia.org/wiki/File:Free_School_Lane.JPG shows the second, projecting rubble gable with one opening at each level. Materials checked against the council appraisal at https://www.greatercambridgeplanning.org/media/gisb0qtp/free-school-lane.pdf#page=4. The dark slated roof, small door and low rail on its return are visible in N Chadwick’s 15 January 2017 view at https://www.geograph.org.uk/photo/5389578."
+    }
+  ],
+  "issues": [
+    "Eaves follow the 7.1 m EA estimate. The intersecting tiled slopes, stairhall parapets and flue positions approximate the survey and photographs. The pelican is a small relief. The separate photographic frontage on w148880402 begins at the north quoin and remains unchanged.",
+    "The through passage between courts is shown with dark closed doors to respect the existing solid footprint. The positions of the two doors, blind light, concealed slopes and Bursar’s Garden openings are estimates. The garden pergola and separate Free School Lane boundary gate are outside this building."
+  ]
+}

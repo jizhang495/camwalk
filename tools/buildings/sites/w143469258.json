@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "Newnham Grange",
+      "address": "Silver Street, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1115533",
+      "windows": "The five-bay house has six-over-six upper sashes, stone bands, paired gault stacks at each end and five dormers on each slope of the altered attic. Each ground-floor cant has a high central grille and taller sashes on the returns. The garden has two tripartite upper windows flanking a single sash."
+    },
+    {
+      "name": "Silver Street entrance",
+      "source": "https://commons.wikimedia.org/wiki/File:Gwen_Raverat_home_Cambridge.jpg",
+      "windows": "Kevin Taylor’s photograph of 5 March 2006 shows a recessed green six-panel door, white radial fanlight, lantern, climbers, blue plaque to the left, and ironwork below the tall sashes."
+    },
+    {
+      "name": "Former service wing",
+      "source": "https://www.geograph.org.uk/photo/6493065",
+      "windows": "John Sutton’s street view of 31 May 2020 shows the step in the parapet east of the main house, lower upper sashes with pale heads and dormers above."
+    },
+    {
+      "name": "Garden veranda",
+      "source": "https://www.geograph.org.uk/photo/7159639",
+      "windows": "Julian Paren’s 1968 photograph shows the swept roof, bowed window and porch on the western side, with the lower flat-topped projection to the east. The attic has since changed."
+    },
+    {
+      "name": "East extension",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0007/P7301973.html",
+      "windows": "The view of 30 July 2000 shows five pairs of tall windows below two continuous dark timber balconies, a boarded upper storey and a hipped slate roof."
+    }
+  ],
+  "issues": [
+    "One mapped building includes the house, service wing and later extension. Their internal divisions, parapet and dormer depths, stack heights, obscured return windows and balcony projection are estimated from photographs and the surveyed roof envelope.",
+    "The garden bow is faceted. Steps recess into the house to keep the pavement clear. The door colour follows the 2006 close view. Plaques have no lettering."
+  ]
+}

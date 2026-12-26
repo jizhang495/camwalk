@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Blyth Building",
+      "address": "East side of Third Court, Christ's College",
+      "source": "https://www.christs.cam.ac.uk/accommodation-1/Blyth",
+      "windows": "The college exterior view dated 23 May 2019 and banner dated 8 July 2019 by EXIF show the west face. Eight axes of small-pane white sashes between stair bays, a single outboard window at either end, two lanterns and a low green copper hip. Four storeys with the top above a broad string course."
+    },
+    {
+      "name": "Fellows’ Garden elevation",
+      "source": "https://www.christs.cam.ac.uk/facilities/fellows-garden",
+      "windows": "The right of the college banner, dated 8 July 2019 in EXIF, shows the rear ground-floor sashes with three narrow panes across each row and a pale ashlar surround."
+    },
+    {
+      "name": "Northern return",
+      "source": "https://www.christs.cam.ac.uk/sites/default/files/inline-images/Christ%27s%20Third%20Court%205.jpg",
+      "windows": "The path view east past the Stevenson Building shows three upper window axes across the return and a rainwater head just below the copper eaves."
+    }
+  ],
+  "issues": [
+    "Upper east and south end windows follow the mapped breaks and the rhythm of the photographed west face. Their divisions and roof fittings are estimates. EA roof survey used for 12.4 m eaves and 14.2 m ridge, higher than the OSM height."
+  ],
+  "lastVerified": "2026-12-26"
+}

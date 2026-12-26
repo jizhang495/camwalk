@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Oast House",
+      "address": "Mill Lane, west courtyard",
+      "source": "https://www.esc.cam.ac.uk/files/geocam_spring_2021_web.singlespdf.pdf#page=3",
+      "windows": "University of Cambridge, GeoCam, spring 2021, The Oast House. The courtyard side has two high three-light windows, an extract hood, a red door and a stair with a dark metal railing. Tiled hip roof with light ribs, a flared square cowl and a pale cap."
+    },
+    {
+      "name": "Buff brick link to the former Sports and Social Club",
+      "source": "https://www.greatercambridgeplanning.org/media/fe1ii40k/mill-lane-historic-environment-analysis.pdf#page=46",
+      "windows": "Beacon Planning, October 2008, printed page 42, confirms gault kiln and later one- and two-storey extension. GeoCam shows the paired lights and blue louvred doors. The 2016 Historic Core Appraisal also shows the cowl beyond the workshop gable from Laundress Lane (https://www.greatercambridgeplanning.org/media/5lnhsbeg/laundress-lane.pdf#page=2)."
+    }
+  ],
+  "issues": [
+    "The north end of this footprint contains the kiln. The roof transitions follow the photographs and relative heights in the survey grid. The cowl top, stair dimensions, south openings and the obscured north and west walls are estimates.",
+    "The stair is drawn in shallow relief along the existing solid footprint. It does not create a route upstairs. The arrival through 16 Mill Lane gate stays separate from this courtyard view."
+  ]
+}

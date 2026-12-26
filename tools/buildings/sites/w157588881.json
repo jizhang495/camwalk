@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "West wing, Sherlock Court",
+      "address": "Rear of 70 Trumpington Street, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6171366.html",
+      "windows": "17 June 2000. Deep clay-tile slope, external end stack, pale render, dark timber, a broad horizontal slider over the projecting four-part French window and a low pitched metal hood."
+    },
+    {
+      "name": "Early ranges behind the shop",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1402090",
+      "windows": "The 2011 Grade II record identifies the timber-framed end, geometric French-window bars, north gable casement, south chimney and later two-bay return with a mansard and inserted dormers."
+    }
+  ],
+  "issues": [
+    "The mapped projection is drawn at ground level only. The eaves are set from the photographed wall-to-roof proportions, retaining a ridge close to the 9.1 m survey height. The two roof pitches, altered south openings and extent of the concealed repairs are estimated. The nineteenth-century street front belongs to w157588882."
+  ]
+}

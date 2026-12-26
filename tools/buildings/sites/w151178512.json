@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Trinity Hall · Chapel from Front Court",
+      "address": "Trinity Hall, Trinity Lane, Cambridge CB2 1TJ",
+      "source": "https://www.flickr.com/photos/anthonyuk/28162566863",
+      "windows": "26 July 2016. The chapel occupies the west part of the south range. Two tall round-headed lights with deep layered stone surrounds and high sills adjoin a pedimented door with a narrow white-framed arched window over it. Three low dormers sit above."
+    },
+    {
+      "name": "Chapel from Avery Court",
+      "source": "https://darkhearttravel.com/trinity-hall/",
+      "windows": "Jonathan Goddard, 27 August 2014, DSC_0514. Behind the front ashlar are white-painted walls, two high arches with reddish stone dressings, a dark eaves line and three stepped buttresses."
+    },
+    {
+      "name": "Chapel location",
+      "source": "https://www.trinhall.cam.ac.uk/wp-content/uploads/2026/03/CentralMap2026-v3.pdf#page=1",
+      "windows": "The March 2026 plan places the entrance in the south-west corner of Front Court, at the door vertex shared by the two north-facing edges of TRINH013."
+    }
+  ],
+  "issues": [
+    "The leaded grid, profiles and buttress depths are estimates. The doorway beside the eastern end of the white wall is beyond this footprint. The bay of the adjoining Avery Court range conceals part of the western end."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Substation behind Fisher",
+      "address": "West service drive, Queens’ College, Cambridge",
+      "source": "https://docs.planning.org.uk/20240411/179/SB0LC2DXG8300/y9kil5qluw23q83a.pdf#page=5",
+      "windows": "BB&C Architects, Queens’ College Chapel, March 2024 location plan. The small enclosure west of the rounded end of Fisher is labelled El Sub Sta. Its short eastern face looks onto the drive."
+    },
+    {
+      "name": "Brick screen towards Queens’ Green",
+      "source": "https://history.queens.cam.ac.uk/college/buildings/lyon-court",
+      "windows": "The 1990 College Record specifies brick matching Fisher for the electricity substation surround. The boiler house adjoining the end of Fisher is separate."
+    },
+    {
+      "name": "Western service drive and Fisher brickwork",
+      "source": "https://www.accessable.co.uk/queens-college/queen-s-college-8aa7cca7-3892-494c-bdfc-8c239d137526/access-guides/fisher-accommodation",
+      "windows": "AccessAble, Site/Campus Car Park photo 2 and Getting To and Around Queens’ College photo 3, files dated 11 April 2025. The views show the approach, hedge and nearby Fisher entrance brickwork. They do not establish the enclosure details."
+    },
+    {
+      "name": "Wall on the path along Queens’ Green",
+      "source": "https://history.queens.cam.ac.uk/sites/default/files/downloads/record-2014.pdf#page=84",
+      "windows": "Jonathan Holmes, The Fisher Building from Queens Green, Queens’ College Record 2014, page 82. The photograph shows two projecting brick piers, a dark top course, one small hood high in the short wall, sloping ivy on the return and the hedge continuing south."
+    }
+  ],
+  "issues": [
+    "The 2022 Environment Agency 1 m surface composite has no continuous high roof return across the rectangle. The wall is modelled as an open enclosure about 2.3 m high. The dimensions of the piers, the purpose of the hood, air bricks, position and colour of the service gates and small warning plate are estimates.",
+    "The hedge at the southern corner and the mapped underground drain along the north side stay in their existing locations."
+  ]
+}

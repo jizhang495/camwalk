@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "1 Bridge Street, corner of Jesus Lane",
+      "address": "1 Bridge Street, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/1732495",
+      "windows": "7 February 2010. The exposed corner has two upper bays facing Bridge Street and three on Jesus Lane, a single rounded central bay, pale brick, a deep ground colonnade and bowed returns to the recessed entrance."
+    },
+    {
+      "name": "Corner lantern and vane",
+      "source": "https://www.geograph.org.uk/photo/6671363",
+      "windows": "24 September 2019. The pink upstand and its hipped cap rise above the leaded sides. Jo Edkins identifies the cooper and barrel on the weather vane at https://www.theedkins.co.uk/jo/walks/features.htm."
+    },
+    {
+      "name": "The Sushi Co, corner entrance",
+      "address": "1–2 Bridge Street, Cambridge",
+      "source": "https://thesushico.com/wp-content/uploads/2026/12/cambridge-1024x576.jpg",
+      "windows": "The restaurant photograph dated 12 December 2026 shows ivory posts on grey feet, black glazed doors, timber tables, pendant shades and the cream fascia continuing along Jesus Lane. Address checked at https://thesushico.com/cambridge-2/ and https://ratings.food.gov.uk/business/2017495."
+    }
+  ],
+  "issues": [
+    "The round front, its entrance returns and the weather vane are simplified. The arcade depth, hidden roof junctions, stock and fittings are estimated. No adjoining shop walls have been moved.",
+    "Both trading faces use simplified lettering based on the current photograph. The glazed returns and entrance have a shallower setback than in the photographs to match the mapped solid footprint along the posts. The arcade has no through route."
+  ],
+  "lastVerified": "2026-12-26"
+}

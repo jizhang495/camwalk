@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "The Haunted Book Shop",
+      "address": "9 St Edward’s Passage",
+      "source": "https://commons.wikimedia.org/wiki/File:9_St_Edward%27s_Passage,_Cambridge.jpg",
+      "windows": "The 17 September 2022 view shows the north front projecting beyond No. 8. Two red windows with sixteen panes apiece sit under shallow arches below the corbelled eaves. An iron bracket carries the BOOKS board above the red shopfront."
+    },
+    {
+      "name": "Sarah Key Books",
+      "address": "9 St Edward’s Passage",
+      "source": "https://www.geograph.org.uk/photo/7601801",
+      "windows": "The 20 August 2023 close-up shows the six glazed lights and two lower panels in the left door, two separate inscriptions, four book shelves and a round vent below. Sarah Key Books confirms the address."
+    },
+    {
+      "name": "Upper storey and roof",
+      "address": "9 St Edward’s Passage",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126079",
+      "windows": "The 2 November 1972 listing records two sliding sashes in limewashed brick, with a corbel course and a tiled roof. The later photographs determine the present glazing and shop door."
+    }
+  ],
+  "issues": [
+    "Opening and bracket sizes, setback of the door, joinery colours and black plinth height are scaled from the photographs. The roof follows the survey with a dark tile tint.",
+    "The bindings and jackets are illustrative. The temporary trestle of books is omitted to keep the passage clear."
+  ],
+  "lastVerified": "2026-12-26"
+}

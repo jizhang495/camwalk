@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "Covered cycle parking south of the Tennis Court Road gate",
+      "source": "https://www.openstreetmap.org/way/131625129",
+      "windows": "Mapped private bicycle parking on a short, wide footprint with its western end attached to D039."
+    },
+    {
+      "name": "Bicycle shelters behind the street railings",
+      "source": "https://www.greatercambridgeplanning.org/media/tgnpsg3y/tennis-court-road.pdf#page=6",
+      "windows": "The 2016 Cambridge Historic Core Appraisal identifies pantile roofs on the bicycle sheds behind the Downing Site gates on Tennis Court Road."
+    },
+    {
+      "name": "West gate context",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/university-of-cambridge-parking-central-sites",
+      "windows": "The Downing Site photograph of 23 July 2024 (image metadata) establishes the low pantiled roof at D029, stands beside the gate and the adjacent west return of Genetics. The shelter itself is screened behind D029."
+    },
+    {
+      "name": "Comparison with the two eastern shelters",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/genetics-library",
+      "windows": "A photograph of 7 August 2024 shows the two open black-framed, tile-roofed shelters at the other end of the same service lane."
+    }
+  ],
+  "issues": [
+    "No direct dated view of this entire western shelter was found. Its open sides, hips, roof lining, ironwork, stand pattern and heights are inferred from the eastern pair and local roof materials. The existing solid footprint remains occupied by cycle racks."
+  ]
+}

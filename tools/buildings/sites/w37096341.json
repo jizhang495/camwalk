@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Goldsmiths Laboratory, M035",
+      "address": "New Museums Site, Pembroke Street",
+      "source": "https://www.greatercambridgeplanning.org/media/rb1h1ovc/new-museums-site-development-framework-spd.pdf#page=7",
+      "windows": "The 2014 aerial in the council framework locates the narrow workshop between Old Metallurgy and Shell. Plan 6 distinguishes it from the older chemical laboratories."
+    },
+    {
+      "name": "North lights of the 1920 laboratory",
+      "source": "https://www.msm.cam.ac.uk/wp-content/uploads/sites/11/2026/11/Material_Eyes_Issue19_Summer2010.pdf#page=4",
+      "windows": "The department describes a single-storey, north-lit laboratory. The dark divided lights and upper transoms are based on the analytical room photograph from October 1920 in its centenary supplement."
+    }
+  ],
+  "issues": [
+    "Historical glazing reference https://www.msm.cam.ac.uk/wp-content/uploads/sites/11/2026/11/material-eyes-issue37-centenary-supp-2021.pdf#page=1. The photograph is from inside. Present exterior brick colour, opening layout, vents and roof lights are estimates. No public door is assumed.",
+    "The December 2019 roof samples rise sharply along the Old Metallurgy boundary. This may include neighbouring returns. The model concentrates the raised strip against that wall and keeps the north front low."
+  ]
+}

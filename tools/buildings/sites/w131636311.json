@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "Pathology Link courtyard staircase",
+      "address": "Tennis Court Road, Downing Site",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0009/P9052381.html",
+      "windows": "Cambridge 2000, 5 September 2000. The view towards Hopkins shows the three broad strips of glazing, angled glass corner, enclosed stair, deep roof overhang, exposed truss and shaded service entrance."
+    },
+    {
+      "name": "Pathology Link street elevation",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1448988",
+      "windows": "The 11 July 2017 assessment describes metal window frames, glazed canted corners and shallow gables on both faces of the 1988–89 extension."
+    },
+    {
+      "name": "North end of Pathology",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0005/P5160961.html",
+      "windows": "The 16 May 2000 street view shows five bays of the older wing, a projecting cornice and the metal roof shade."
+    }
+  ],
+  "issues": [
+    "The mapped D038 footprint also covers part of the older north wing. The split between the two designs and individual roof spans are estimates from the survey and photographs.",
+    "The street glazing pattern, depths of the cants, stair flights and loading bay finishes are approximate. The shared wall against Hopkins remains closed."
+  ],
+  "lastVerified": "2026-12-26"
+}

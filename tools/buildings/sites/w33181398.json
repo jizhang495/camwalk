@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Darwin College Study Centre",
+      "address": "Silver Street, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6171329.html",
+      "windows": "The photograph of 17 June 2000 shows eight small windows in the river wall, four diagonal braces, a stair at the Granary end, paired and four-light reading bays separated by timber doors, and a continuous high strip of glazing above the canopy."
+    },
+    {
+      "name": "Mill Pond return",
+      "source": "https://www.geograph.org.uk/photo/6382466",
+      "windows": "John Sutton’s oblique view of 3 February 2020 shows the outer stair frame, the balustrade extending past the projecting reading bays and a row of high windows in the taller brick block beside the bridge."
+    },
+    {
+      "name": "Silver Street wall",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0009/P9042351.html",
+      "windows": "The 4 September 2000 photograph shows a pale stock wall with a flush door beside the Granary and closely spaced oak mullions under the low roof. Two gables rise at the bridge, with a timber lantern beside the higher one."
+    },
+    {
+      "name": "Reading gallery",
+      "source": "https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-1996-issue-1.pdf#page=16",
+      "windows": "The Arup Journal, issue 1 of 1996, describes the oak cantilever, stable doors, warped monopitch, acoustic street wall and eastern ventilation lantern."
+    }
+  ],
+  "issues": [
+    "The roof follows the two surveyed street segments and straight water edge. Its pitch, gallery depth, stair position and bridge-end window sizes are estimated from the photographs and height survey.",
+    "The river stair is exterior detail over the water. Access remains at the public college approach."
+  ]
+}

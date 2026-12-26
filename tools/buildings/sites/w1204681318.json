@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Arts School, west entrance and north library range",
+      "address": "New Museums Site, M030, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1121119",
+      "windows": "Historic England’s 2014 description identifies Hubbard and Moore’s 1911 building and distinguishes the west stone entrance, three-bay pediment and seven upper sash bays from the three blind roundels and two projecting chimney breasts on the north wall."
+    },
+    {
+      "name": "West court and south lecture theatre",
+      "source": "https://www.riba.org/explore/awards/uk-awards/regional-awards/2021/east/cambridge-student-services-centre/",
+      "windows": "The 2021 RIBA award photograph shows the west door to the right of the single central sash, the balustrade and vents. The section and south elevation place the side door and three fan-shaped lunettes below the library and beside the New Wing."
+    }
+  ],
+  "issues": [
+    "The Environment Agency grid clips the low bays to the main eave height. The projecting entrance hall, lower lecture theatre and roof lights are estimated separately from the section and plans.",
+    "The west entrance follows the photographed position within the central bays. The basement ramp and fire escape are omitted. Spacing on the east and rear walls, the upper roof finishes and carved detail are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Garden face of the chapel extension",
+      "source": "https://commons.wikimedia.org/wiki/File:Chapel,_Sidney_Sussex_College_-_geograph.org.uk_-_4385000.jpg",
+      "windows": "N Chadwick, 16 February 2015. The dark red brick return at left adjoins the arched windows on the older stone range. The photograph gives only the junction, not the full garden elevation."
+    },
+    {
+      "name": "Chapel, high windows",
+      "source": "https://commons.wikimedia.org/wiki/File:Sidney_Sussex_College_Chapel,_Cambridge.jpg",
+      "windows": "4 July 2018. The interior has tall round-headed lights over deep timber panelling below a long barrel vault. This informs the high sills and plain lower wall outside."
+    },
+    {
+      "name": "Twin gables in the South Court passage",
+      "source": "https://www.sid.cam.ac.uk/sites/default/files/2025-07/guest_handbook.pdf#page=7",
+      "windows": "The 2008 college drawing reproduced in the July 2025 guest handbook shows red brick, contrasting warm roof slopes, twin cross gables with oculi and paired high windows on the passage side."
+    }
+  ],
+  "issues": [
+    "Historic England entry 1106237 attributes the 1910–12 extension to T H Lyon. The principal entrance on Chapel Court and its bellcote are on the adjoining Old Library footprint, w147456520. https://historicengland.org.uk/listing/the-list/list-entry/1106237",
+    "The extension is enclosed by other wings. Side window count and profiles, lower masonry, roof valleys, gable heights and colours are estimates fitted to way 147456533 and the EA eaves of 9.9 m and ridge of 13.2 m. No replica entrance is added in South Court."
+  ]
+}

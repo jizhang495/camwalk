@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Gonville & Caius · St Mary’s Court service building",
+      "address": "St Mary’s Court, behind Trinity Street, Cambridge",
+      "source": "https://docs.planning.org.uk/20251219/179/T748C1DXHIY00/o7i6y3hkuzio4j6d.pdf#page=1",
+      "windows": "The cover photograph of R H Partnership’s December 2025 Murray Easton Building statement shows this lower building between Trinity Street and St Michael’s Church. It has a flat dark roof, broad pale parapet, a stepped entrance bay, three visible white-framed windows and a short brick yard wall with a square inset. Page 3 gives an overhead view."
+    },
+    {
+      "name": "St Mary’s Court · Church-side return",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The Environment Agency 1 m last-return composite, local flight 11 December 2019, gives a strip about 3 m above the yard on the north and a shorter eastern return. Much of the south of the mapped footprint is at ground level. The secondary door is placed at OSM node 1503096354 by the mapped steps."
+    }
+  ],
+  "issues": [
+    "The service use, projections, window subdivisions and church-side vents are estimates. The low chain across the hardstanding marks the existing collision boundary and is not shown in the photograph. Construction plant, temporary fencing and vehicles visible in the 2025 view are omitted."
+  ],
+  "lastVerified": "2026-12-26"
+}

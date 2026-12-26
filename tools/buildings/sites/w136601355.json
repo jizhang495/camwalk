@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Pembroke College service building, Tennis Court Road",
+      "address": "West side of Tennis Court Road immediately south of New Court, beside the service lane behind Orchard Building",
+      "source": "https://www.accessable.co.uk/pembroke-college/access-guides/buttery",
+      "windows": "The fifth image in the Staff Only car park section looks north alongside Orchard Building. Beyond the cycle shelters it shows a low dark-edged roof against the south end of New Court and a circular fan in a rectangular casing on the short return. The image file was last modified on 14 May 2025."
+    },
+    {
+      "name": "Tennis Court Road boundary",
+      "source": "https://www.greatercambridgeplanning.org/media/tgnpsg3y/tennis-court-road.pdf#page=2",
+      "windows": "The 2016 Historic Core Appraisal describes Orchard Building standing behind a high roadside wall to the south of the stone New Court range."
+    }
+  ],
+  "issues": [
+    "The footprint matches the low end building in the yard view. The exact height, roof fall, concealed service door, ventilation and road-side pier spacing are estimated. There is no evidence for a public entrance. The photograph's modification date does not establish its capture date.",
+    "The long cycle shelter continues south beyond this footprint. No extension of its collision outline or changes to the service road have been made."
+  ],
+  "lastVerified": "2026-12-26"
+}

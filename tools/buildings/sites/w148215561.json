@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Gardeners’ building beside the car park ramp",
+      "address": "The Grove, Queens’ College, Cambridge",
+      "source": "https://www.accessable.co.uk/queens-college/queen-s-college-8aa7cca7-3892-494c-bdfc-8c239d137526/access-guides/fisher-accommodation",
+      "windows": "AccessAble, Site/Campus Car Park photograph 4. The file dated 11 April 2025 shows the single-storey yellow-brown brick range to the left of the ramp. There are dark windows and rainwater goods, climbing plants, a small outside light, low grey pitched roofing and short flues."
+    },
+    {
+      "name": "Gardeners’ compound",
+      "source": "https://history.queens.cam.ac.uk/sites/default/files/downloads/cripps_court_phase_iii_-_case_study.pdf#page=2",
+      "windows": "The 1985 site plan places the compound between the new sports range and the Grove. The project account dates construction to March–July 1986 with minor additions in February 1987."
+    },
+    {
+      "name": "Gardens department greenhouses",
+      "source": "https://history.queens.cam.ac.uk/sites/default/files/downloads/record-2018.pdf#page=31",
+      "windows": "The College Record for 2018 describes damage to the greenhouses from a tree behind the gardens department and their subsequent repair."
+    },
+    {
+      "name": "Workshop and greenhouse roofs",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The 2022 Environment Agency 1 m composite has roof returns close to 3 m above the local terrain in the western part of the footprint, with a marked break and sparse returns to the east."
+    }
+  ],
+  "issues": [
+    "The yard photograph shows only part of the workshop. The rear store, eaves and flue heights, opening counts and positions are estimated. The mapped outline and survey break suggest the greenhouses occupy the eastern section. Their exact position, frame, roof pitches and planting benches are inferred.",
+    "No bins or other movable equipment extend across the access lane."
+  ]
+}

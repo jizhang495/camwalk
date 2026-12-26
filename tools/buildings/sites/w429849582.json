@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "Peterhouse Brewhouse, south gable and yard",
+      "source": "https://www.synergyllp.co.uk/wp-content/uploads/2023/11/Brewhouse-Peterhouse-Cambridge-02-scaled.jpg",
+      "windows": "Paul Highnam, 3 July 2023. Two paired green casements and a door below jettied ochre plaster. Three small gable lights, oak stair landing on braced posts, twin chimney pots and a black gutter.",
+      "address": "Trumpington Street"
+    },
+    {
+      "name": "Peterhouse Brewhouse, garden",
+      "source": "https://www.synergyllp.co.uk/wp-content/uploads/2023/11/Brewhouse-Peterhouse-Cambridge-03-scaled.jpg",
+      "windows": "Paul Highnam, 3 July 2023. Low brick wall with two casements and panelled door. One small upper light under the eaves of the buff tiled roof.",
+      "address": "Trumpington Street"
+    },
+    {
+      "name": "Peterhouse Brewhouse, restored music rooms",
+      "source": "https://www.synergyllp.co.uk/projects/brewhouse-peterhouse-college-cambridge/",
+      "windows": "Restoration project and photographic series.",
+      "address": "Trumpington Street"
+    }
+  ],
+  "issues": [
+    "The extent of the oak stair, yard-side openings, paving and the partly hidden garden wall are estimates. Heights follow the survey and restored proportions.",
+    "The stair sits inside the solid mapped footprint and cannot be climbed. A low chain under the landing marks the edge of the walk. It is a game addition absent from the photograph."
+  ],
+  "lastVerified": "2026-12-26"
+}

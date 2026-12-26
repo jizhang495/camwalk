@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Chapel of St John Fisher, Fisher Square elevation",
+      "address": "Fisher House, Guildhall Street, Cambridge CB2 3NH",
+      "source": "https://www.geograph.org.uk/photo/6095017",
+      "windows": "John Sutton's photograph of 23 March 2019 shows the canted hall, light band under the projecting timber clerestory, overhanging slate roof and cross, metal lettering and paler brick closing the low window. The conversion architect's detail supplies the five lines and cross on the plaque at the junction with the west wing. https://frrarchitects.co.uk/projects/fisher-house-catholic-chaplaincy/"
+    },
+    {
+      "name": "West wing facing Guildhall Place",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2010/P10118196.html",
+      "windows": "The oblique view of 1 January 2010 shows the metal-capped oriel, ribbed gable and high strip of lights turning the corner over the recessed entrance. Taking Stock shows the frosted screens and transoms from the lane. Its description of Gerard Goalen & Partner's 1976 hall and the 2011 conversion confirms the octagonal roof and the lean-to towards the inner court. https://taking-stock.org.uk/building/cambridge-cambridge-university-catholic-chaplaincy-fisher-house/"
+    }
+  ],
+  "issues": [
+    "The 2019 height survey and the photographed proportions guide the two roof heights. The octagon's rear facets, overhangs, glazing divisions, door recesses and brick colours are estimates. Views into the court and along the service side are limited. The position and glazing of the court entrance are inferred from the passage and lane entrance.",
+    "The attached older hall on Guildhall Place is a separate model, w1206340006. The Fisher House approach on Guildhall Street, w137152220, remains the directory entrance for the chapel."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Robert Beldam Building",
+      "address": "Bene’t Court, Corpus Christi College",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2004/P61915527.html",
+      "windows": "19 June 2004. Buff brick, dark roof edges, cross-windows on the corners and small punched square openings over a glazed foyer with cylindrical columns. The lettered brick parapet and pergola face the pub."
+    },
+    {
+      "name": "McCrum Lecture Theatre",
+      "address": "Eagle Yard, Bene’t Street",
+      "source": "https://www.nicholashare.co.uk/projects/view/robert-beldham-building",
+      "windows": "Nicholas Hare Architects’ ground, first and third floor plans locate the theatre under the larger terrace, the foyer facing the yard and two bedroom wings around the fly-tower. Project photographs show timber glazing between zinc-coloured cladding and buff brick."
+    }
+  ],
+  "issues": [
+    "The 3.30 m model eaves describe the foyer deck. The upper blocks are built separately to about 12–14 m using the survey and floor plans. Setbacks, rear bays, parapet lengths, roof heights and the elevated door position are estimates.",
+    "The courtyard view is behind the pub. The existing public arrival remains on Bene’t Street. The entrance axis follows the mapped door and the private gate, stairs and college interior are not newly modelled."
+  ],
+  "lastVerified": "2026-12-26"
+}

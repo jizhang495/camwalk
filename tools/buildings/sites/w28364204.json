@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "Sir William Hardy Building, entrance court",
+      "address": "Downing Site, Downing Street, Cambridge",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/department-of-geography-sir-william-hardy-building",
+      "windows": "AccessAble photographs dated 5 August 2024 show two bays each side of a buff stone arched portal, paired groups of three tall lights with an ornamental frieze between them, a gabled centre and a small diamond vent. Two filled segmental heads sit below a square-headed upper light in each flanking bay. The north wing has copper-cheeked dormers and the opposite wing a perforated parapet."
+    },
+    {
+      "name": "Former Low Temperature Research Station",
+      "address": "Downing Site, Downing Street, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6171371.html",
+      "windows": "The 17 June 2000 view confirms the principal entrance proportions, dark rolling pantiles, pale slit lights, upper relief panel and rainwater pipes."
+    },
+    {
+      "name": "South-west wing",
+      "address": "Downing Site, Downing Street, Cambridge",
+      "source": "https://www.memlab.psychol.cam.ac.uk/bcni_map.html",
+      "windows": "The University Memory Laboratory directions place the BCNI door second along the far wing beyond the principal car park. The 5 August 2024 AccessAble door photographs show timber panels below transomed panes, heavy stone hoods and an adjacent black stack pipe."
+    }
+  ],
+  "issues": [
+    "The side entrance positions and western gable use the footprint, directions and partial approach views. The relief is simplified. The lower eaves of the campus survey have been raised to fit three photographed rows while retaining the approximate surveyed ridge. The far north, east and south window counts, roof returns and plant are estimates."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "Lichfield House, garden gable",
+      "address": "1 All Saints’ Passage, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6815564",
+      "windows": "12 April 2021. White plastered gable with a broad sash, paired pointed casement, little vent and tile verge. Historic England 1126243 distinguishes the timber range and the north brick wing."
+    },
+    {
+      "name": "Lichfield House, court",
+      "source": "https://commons.wikimedia.org/wiki/File:1_All_Saints%27_Passage,_Cambridge.jpg",
+      "windows": "17 September 2022. Four white upper sashes with slim guards and three dormers. A dark panelled door has an arched fanlight, pediment and handrails. The projecting white brick wing has three Gothic lights and a glazed door."
+    },
+    {
+      "name": "High return beside the gable",
+      "source": "https://www.geograph.org.uk/photo/5315385",
+      "windows": "17 March 2017. The view past the Quincentennial Gate shows the break between the small tiled gable and the much taller dark brick return along the passage. Its fanlights and bands follow the adjacent detailed elevation of w965378230."
+    }
+  ],
+  "issues": [
+    "The east end of this map polygon reaches 15.5 m in the height survey, consistent with the neighbouring 13.3 m brick parapet. The line of division, covered rear and upper brick windows are estimates, without attributing rooms or altering the neighbouring surgery stop.",
+    "The mapped court face leaves about 5.2 m in front of the projecting wing. The four bays and entrance are compressed to fit and the steps have reduced depth."
+  ],
+  "lastVerified": "2026-12-26"
+}

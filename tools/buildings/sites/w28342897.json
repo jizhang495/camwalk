@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "Anatomy entrance D040-A and goods entry D040-B",
+      "address": "Downing Site, Tennis Court Road, Cambridge CB2 3DY",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/department-of-physiology-development-and-neuroscience-anatomy-building",
+      "windows": "AccessAble main and stores entrance photographs dated 12 August 2024 show the sideways flight with iron handrail, the inscribed pale stone surround, cast-glass stair screen, round windows on the return, and smaller windows at ground level. The exterior overview shows nine bays to the right of the doorway, six attic lights and a set-back glazed lantern."
+    },
+    {
+      "name": "Anatomy north wall",
+      "address": "Downing Site, Tennis Court Road, Cambridge CB2 3DY",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0009/P9052380.html",
+      "windows": "The 5 September 2000 view confirms the long metal casement rows, narrow top hoppers, alternating attic rhythm, slit clerestory over the taller wing and the corner goods entrance."
+    },
+    {
+      "name": "Eastern lecture theatre and service stair",
+      "address": "Downing Site, Tennis Court Road, Cambridge CB2 3DY",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/department-of-physiology-development-and-neuroscience-veterinary-anatomy-building",
+      "windows": "The AccessAble Veterinary Anatomy approach view looks back towards the junction of D040 and D041. It shows a low curved brick end with narrow stone bands, single lights around the curve, a ribbon window on the straight wall, an iron stair and pale framed windows on the high block behind. The entrance close-up in this guide dates to 12 August 2024."
+    }
+  ],
+  "issues": [
+    "The guide gives Tennis Court Road for access. The OSM footprint carries the wider site's Downing Street address. The rounded theatre is faceted to the footprint. The doorway's inner carvings are omitted. The stairs are shallow against their walls to retain the mapped clearances. The stepped heights and roof lantern use the EA survey and photographic estimates. Counts and spacing on the southern laboratories, rear faces and the far end of the curved wing remain estimates."
+  ]
+}

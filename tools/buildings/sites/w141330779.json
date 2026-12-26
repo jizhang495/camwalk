@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "St Columba’s Halls yard",
+      "address": "Downing Place, Cambridge CB2 3EL",
+      "source": "https://urceastern.org.uk/wp-content/uploads/2024/02/Synod-papers-Mar-2024-final.pdf#page=2",
+      "windows": "The March 2024 Eastern Synod plan distinguishes the old yard opening into the Hub from the smaller garden by Gibson Hall. The door is centred at n3773272356. The public approach to the church remains on Downing Place."
+    },
+    {
+      "name": "Halls and garden ranges",
+      "source": "https://www.downingplaceurc.org/redevelopment-blog/",
+      "windows": "The courtyard photograph of 25 September 2019 shows white multi-light windows and buff stock brick. The October 2020 roof photographs show dark slates, a smaller gable, a row of low rooflights and further lights set into the pitches."
+    },
+    {
+      "name": "Downing Street service side",
+      "source": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/3bac6ab307085cf7ce37910e8700bc15-letting340212.pdf",
+      "windows": "In the May 2025 Revolution particulars the aerial view over the roof terrace shows the long slated range, roof windows, a second narrower pitch and a pair of low glazed ridges behind the bar."
+    },
+    {
+      "name": "Courtyard glazing",
+      "source": "https://www.downingplaceurc.org/sustainability/",
+      "windows": "The completed courtyard photographs show dark grey frames on the glazed doors and white-framed casements with pale sills in the flanking walls."
+    }
+  ],
+  "issues": [
+    "The yard elevation is partly hidden. The glazed doors, upper light groups, canopy, window counts and plinth are estimates based on details in the church courtyard and garden photographs. The mapped footprint combines several ranges, so the roof spans, pitches and exact garden-side junctions are approximate.",
+    "The historic iron gateway, planting, internal circulation, garden furniture and furnishings are outside the wall model. The adjacent church and the East Building keep their own footprints."
+  ],
+  "lastVerified": "2026-12-26"
+}

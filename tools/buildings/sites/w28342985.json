@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Courtyard Building, McDonald Institute",
+      "address": "Downing Site, Downing Street",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6171369.html",
+      "windows": "Cambridge 2000 photograph of 17 June 2000. The west elevation has two, five and two lights in limestone frames, panelled aprons and alternating pale courses. A glazed entry sits above a shallow stair between broad ground-floor windows. The top strip of glazing, perforated drum and octagonal louvres are set back."
+    },
+    {
+      "name": "East side by the cycle stands",
+      "source": "https://www.geograph.org.uk/photo/5287910",
+      "windows": "N Chadwick, Geograph, 2016. The left side of the photograph shows the paired upper lights over single ground-floor casements, low basement openings with deep dressed sills and banding that runs around the corner."
+    },
+    {
+      "name": "Approach through the quadrangle",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/department-of-archaeology-courtyard-building-mcdonald-institute",
+      "windows": "The access guide describes one set of double doors at the entrance shared by the stepped and ramped approaches."
+    }
+  ],
+  "issues": [
+    "Heights, parapet setbacks and the size of the rooftop ventilation stack are estimated from the west photograph. The window groups to the north and south, the centre of the east face and the blind corner returns are inferred.",
+    "Entry steps are recessed to preserve the mapped path. There is no change to collision or ground levels for the ramp, raised landing or basement."
+  ]
+}

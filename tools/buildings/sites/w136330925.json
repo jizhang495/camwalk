@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "16 Silver Street",
+      "address": "16 Silver Street",
+      "source": "https://www.greatercambridgeplanning.org/media/cc4dc5wr/mill-lane-site-analysis.pdf#page=23",
+      "windows": "Sheppard Robson, January 2008, photographs 02–05 and the aerial on the cover. The projecting oriel turns the west corner on a curved bracket with a sash in the angled face. The upper drum, metal roof and deep end chimney appear again in the 2016 Cambridge Historic Core Appraisal (https://www.greatercambridgeplanning.org/media/43qfc4ws/silver-street.pdf#page=1)."
+    },
+    {
+      "name": "Corner cupola and shopfront",
+      "source": "https://www.greatercambridgeplanning.org/media/fe1ii40k/mill-lane-historic-environment-analysis.pdf#page=35",
+      "windows": "Beacon Planning, October 2008, printed pages 31–32. Red brick, decorative eaves and a paired sash gable beside the cupola. The former shop with its entrance beside No.17 appears in the University of Cambridge recruitment booklet dated January 2022 (https://www.hr.admin.cam.ac.uk/files/grosvenor.pdf#page=5)."
+    }
+  ],
+  "issues": [
+    "The oriel radius, finial, window divisions, shop return and blind west chimney breast are estimates. The street cornice is shared with Nos.17–21 below the steep lower roof pitch. The smoothed survey height is nearer the mansard shoulder.",
+    "The rear lights, service wing cap and chimney pot spacing are inferred. The office fascia is left without tenant lettering."
+  ]
+}

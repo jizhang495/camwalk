@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "James Walker’s west range",
+      "address": "17 Mill Lane, Pitt court",
+      "source": "https://cambridge2000.com/cambridge2000/html/0011/PB132838.html",
+      "windows": "The court photograph of 13 November 2000 shows three groups of three sash windows, a shallow projecting centre, pale pilasters framing the lower central group, a blue door and continuous upper sills."
+    },
+    {
+      "name": "South wing towards the service yard",
+      "source": "https://www.greatercambridgeplanning.org/media/fe1ii40k/mill-lane-historic-environment-analysis.pdf#page=48",
+      "windows": "The October 2008 assessment, p. 44, identifies the 1821–27 range, its 6/6 sashes and the long horizontal strips of glazing on the altered south wing."
+    }
+  ],
+  "issues": [
+    "The courtyard has a marked dip in the terrain grid. The entrance uses its mapped position with a compressed flight of steps. The rear window divisions, basement rails and pipe runs are estimates. The hips and ridge positions approximate the Environment Agency 2022 surface grid."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "frontages": [
+    {
+      "name": "Carmelite wall, Provost’s Garden",
+      "source": "https://history.queens.cam.ac.uk/sites/default/files/downloads/record-2003.pdf#page=21",
+      "windows": "Jonathan Holmes, The White Friars, Queens’ College Record 2003, p. 19. The north face retains clunch ashlar, brick repairs and raising, a moulded plinth, traces of buttresses dividing seven bays along the whole wall and patching at the former crossing. No window sills survive."
+    },
+    {
+      "name": "Workshops behind Friars’ Building",
+      "address": "Queens’ College, north side of Friars’ Court",
+      "source": "https://history.queens.cam.ac.uk/college/buildings/friars-building-history",
+      "windows": "The archive places the workshops against the old chapel wall on the Queens’ side."
+    },
+    {
+      "name": "Stores and cycle parking",
+      "source": "https://history.queens.cam.ac.uk/sites/default/files/downloads/record-1958-59.pdf#page=11",
+      "windows": "The 1958–59 Queens’ College Record, printed page 7, records five new stores and space for 130 bicycles behind Friars’ Building. The present distribution of the five door bays is an estimate."
+    },
+    {
+      "name": "Workshop alley",
+      "source": "https://history.queens.cam.ac.uk/sites/default/files/downloads/record-1987.pdf#page=6",
+      "windows": "The 1987 Queens’ College Record explains that the college reorganised the workshops behind Friars’ Building to accommodate maintenance staff."
+    },
+    {
+      "name": "Workshop roof",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The Environment Agency 2022 one-metre surface and terrain grids show a low sloping run between OS grid 544648, 258218 and 544690, 258231. Most samples along the southern eaves are around 2.3–2.5 m above the yard."
+    },
+    {
+      "name": "Workshop strip behind Friars’ Building",
+      "source": "https://history.queens.cam.ac.uk/sites/default/files/queens_plan_1983.jpg",
+      "windows": "Scarr’s 1983 Queens’ plan shows a long strip with an inset east end behind Dokett. The passage between Friars’ Building and the workshops is marked along the south side."
+    },
+    {
+      "name": "Early extent of the workshop strip",
+      "source": "https://greatercambridgeplanning.org/media/dqgijlhs/mill-lane-key-issues-report-environment.pdf#page=99",
+      "windows": "The 1966 Ordnance Survey plan at 1:1,250 already records the long narrow range and a separate building on the Webb’s Court side of the boundary."
+    }
+  ],
+  "issues": [
+    "Only part of the historic wall is exposed along this footprint. The surviving pier and patch locations are estimates. No clear photograph of the narrow workshop alley was found. High windows, timber doors, roof finish and drainage are inferred from the use, low surveyed height and mapped bays."
+  ]
+}

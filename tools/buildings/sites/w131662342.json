@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "4 Parsons Court",
+      "address": "4 Parsons Court, Wheeler Street, Cambridge CB2 3QE",
+      "source": "https://www.em.admin.cam.ac.uk/what-we-do/estate-operations/workplace-services/audio-visual-services",
+      "windows": "The University gives this address for Audio Visual Services. Public access and the precise location of the office entrance have not been confirmed."
+    },
+    {
+      "name": "Courtyard elevation",
+      "source": "https://www.greatercambridgeplanning.org/media/mb3hcw3x/wheeler-street-parson-s-court.pdf",
+      "windows": "The 2016 Historic Core Appraisal photograph shows the arched red heads, white sash frames, white door and downpipe at the far end of the west side of the court. The schedule gives three storeys, grey Gault brick and a hipped slate roof."
+    },
+    {
+      "name": "Southern return by the gate",
+      "source": "https://www.cambridge.gov.uk/media/juqe4myw/appendix-08-draft-corn-exchange-design-and-access-statement-part-1.pdf#page=14",
+      "windows": "Cartwright Pickard’s September 2025 Corn Exchange Design and Access Statement, page 14, shows the timber boarding, carved stone roundel, blocked bay and contrasting brick course looking north."
+    }
+  ],
+  "issues": [
+    "The white door is placed at the inferred junction with the next house. The upper lights, rear windows, chimney and proportions of the roundel are estimates.",
+    "Historic England listing 1331899 describes No. 3, formerly listed as No. 4. Its four-window frontage belongs to the adjacent house. The University’s address and the mapped M017 footprint identify the building modelled here."
+  ],
+  "lastVerified": "2026-12-26"
+}

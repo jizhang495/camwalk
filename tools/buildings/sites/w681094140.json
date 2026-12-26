@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "West pier beside Wolfson North",
+      "address": "Trinity College, opposite Whewell’s Court",
+      "source": "https://www.5thstudio.co.uk/projects/trinity-college-cambridge/",
+      "windows": "5th Studio's 2006 project photographs and section show the tall stepped glass room facing Whewell’s Court. Narrow vertical lights on the brick shoulders shift with each slab. The foreground has a masonry retaining wall and a dark downpipe."
+    },
+    {
+      "name": "Wolfson North overlap",
+      "source": "https://www.openstreetmap.org/way/681094140",
+      "windows": "The layer 2 outline shares the north and west corner of w135558509. Its short north edge is the pier immediately west of the suspended room."
+    }
+  ],
+  "issues": [
+    "The pier shares the main shell, bands and roof of w135558509. Its slit positions, drain brackets and low grille are estimates. The higher survey samples include the building behind the room."
+  ],
+  "lastVerified": "2026-12-26"
+}

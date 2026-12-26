@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Queens’ College Chapel, Walnut Tree Court",
+      "address": "Queens’ College, Silver Street, Cambridge",
+      "source": "https://docs.planning.org.uk/20240411/179/SB0LC2DXG8300/y9kil5qluw23q83a.pdf",
+      "windows": "BB+C Architects’ March 2024 heritage assessment, cover and pp. 5–7. The south wall shows a two-light window at the west end, tall moulded south doorway below a small grille, four three-light windows, stepped buttresses, metal pipes and a stone crenellated parapet."
+    },
+    {
+      "name": "Friars’ Court and the east window above Queens’ Lane",
+      "source": "https://history.queens.cam.ac.uk/college/buildings/chapel",
+      "windows": "The archive distinguishes Bodley and Garner’s early elevations from the 1889–91 building. Five choir bays on the north, an ante-chapel with opposing entrances and a seven-light window in the east gable. The low vestry takes up the wedge between the east gable and Queens’ Lane. A 2008 roof repair photograph shows red plain tiles and a cross finial."
+    }
+  ],
+  "issues": [
+    "The main ridge follows the EA survey. The east wall setback follows the archive’s alignment with the roof of the Walnut Tree Building. Vestry openings, gable details and north door use design elevations as estimates. The buttresses are shallower at path level, and tracery, carved stone and stained glass are simplified."
+  ],
+  "lastVerified": "2026-12-26"
+}

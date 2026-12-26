@@ -1,0 +1,12 @@
+{
+  "frontages": [
+    {
+      "name": "Little St Mary’s Parish Centre",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2012/P51456211e.html",
+      "windows": "The 14 May 2012 view shows full-height glazing against the church, a flush vertically boarded door, metal downpipe and horizontal oak boarding below the standing seams. Cowper Griffith’s exterior and interior photographs at https://www.cowpergriffith.co.uk/little-st-marys show the six small staggered lights, apsidal plan and glazed crown."
+    }
+  ],
+  "issues": [
+    "The mapped addition abuts the church. The model rounds the four outer bends. The exact radius, pitch of the glazed top, spacing of the seams and outer window dimensions are estimated. The side door is modelled on the west from the relative positions of the church and the hall."
+  ]
+}

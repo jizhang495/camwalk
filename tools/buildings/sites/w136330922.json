@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Blore’s north range",
+      "address": "17 Mill Lane, Pitt court",
+      "source": "https://www.greatercambridgeplanning.org/media/cc4dc5wr/mill-lane-site-analysis.pdf#page=24",
+      "windows": "Photo 14 in Sheppard Robson’s 2008 site analysis shows five widely spaced ground-floor sashes, closely set upper sashes and climbing foliage across the end of the range by the carriage opening."
+    },
+    {
+      "name": "Return over the drive from Silver Street",
+      "source": "https://www.greatercambridgeplanning.org/media/fe1ii40k/mill-lane-historic-environment-analysis.pdf#page=48",
+      "windows": "The October 2008 assessment identifies the 1831–32 north range and continuous sill courses common to the two early elevations."
+    }
+  ],
+  "issues": [
+    "The opening follows the mapped private undercroft w136330964. Its soffit height and reverse glazing are estimates. The gates are shown closed at both collision boundaries so the court is visible without implying a new walkable route."
+  ]
+}

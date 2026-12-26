@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Peterhouse Lodge link doorway",
+      "address": "Trumpington Street, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0009/P9062399.html",
+      "windows": "The 6 September 2000 photograph of the Master's Lodge shows the low brick screen at its southern corner. The near edge of the pale door has a square stone surround with a stepped moulding. A light plinth and a projecting stone coping cross the brickwork."
+    },
+    {
+      "name": "North side of the Hostel entrance",
+      "source": "https://www.usmodernist.org/AJUK/AJUK-1927-08-10.pdf#page=16",
+      "windows": "The Architects' Journal for 10 August 1927, PDF pages 16 and 23. The photographs show the separate boarded door to the left of the Hostel arch. The coping is just below the Hostel string course and the link has no upper windows."
+    }
+  ],
+  "issues": [
+    "The 12.4 m eaves estimate samples the adjoining buildings. The model uses a 3.92 m coping scaled against the Hostel. Door colours and fastening, flat roof covering, rear wall and drainage are estimates.",
+    "The door follows the mapped private entrance PET/COSIN011-A. The existing low forecourt wall and the adjoining buildings remain separate."
+  ]
+}

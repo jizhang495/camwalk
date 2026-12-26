@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Library Court clock tower, Pembroke College",
+      "address": "South side of Library Court, Pembroke College",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2002/P3115244.html",
+      "windows": "The 11 March 2002 court photograph shows the low projecting gable, triple lower lights, taller paired reading room windows with two transoms, circular ornament in the dormers and the new glazed entrance to the east. The existing William Pitt model supplies one complete lower window."
+    },
+    {
+      "name": "Clock tower",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0008/P8112047.html",
+      "windows": "The 11 August 2000 detail shows the brick lower tower, stone corner shafts, three narrow belfry lights, projecting dial surrounds, steep pediments and a slated octagonal spire."
+    },
+    {
+      "name": "Garden gable and tower door",
+      "source": "https://homepages.bluffton.edu/~sullivanm/england/cambridge/pembrokewaterhouse/waterhouse.html",
+      "windows": "Mary Ann Sullivan's Waterhouse photographs, published in 2003, show the oriel and square vent in the west gable, the entrance on the return of the clock tower and the Gothic lights beside it."
+    },
+    {
+      "name": "West gable from the Red Buildings lawn",
+      "source": "https://commons.wikimedia.org/wiki/File:The_library_and_clock_tower,_Pembroke_College,_Cambridge_-_geograph.org.uk_-_3925967.jpg",
+      "windows": "Richard Humphrey's 10 April 2014 view shows the pair of front lights, canted single lights, blind lower panels and stepped stone corbel, the outer arched window and circular fretwork across a square opening."
+    }
+  ],
+  "issues": [
+    "The grid gives the reading-room ridge. The spire height, dial proportions, carvings, bay spacing and the screened lower garden wall are estimates. The hands are fixed. The lower projection retains its mapped footprint below the continuous reading room.",
+    "The glazed stair and canopy straddle the old library and the adjoining addition w136601357. The entrance is at the mapped PEM014-A point. The statue, its light and planting are unchanged."
+  ],
+  "lastVerified": "2026-12-26"
+}

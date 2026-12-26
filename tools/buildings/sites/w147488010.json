@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Hall, First Court",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0009/P9112492.html",
+      "windows": "11 September 2000. The high end at the Master's Lodge has a sundial and a canted stone bay with three stages of leaded lights. Two more tall windows stand between the bay and the small oriel over the passage. The chimney and lantern sit at opposite ends of a brown roof."
+    },
+    {
+      "name": "Screens passage",
+      "source": "https://www.christs.cam.ac.uk/grounds/first-court",
+      "windows": "College photographs show the painted Tudor head with red and gold emblems at the First Court entrance. The 2025 plan in the college map marks the screens at the foot of F. Historic England 1332166 dates the Hall rebuilding to 1876–79 with an earlier cupola."
+    },
+    {
+      "name": "Hall, Second Court",
+      "source": "https://www.christs.cam.ac.uk/sites/default/files/inline-images/Christ%27s%20Second%20Court%203.jpg",
+      "windows": "The smaller lower oriel looks over the screens entrance. Stepped buttresses separate the lights. Brick stair turret with stone battlements alongside the larger bay, partly behind the low Senior Combination Room."
+    }
+  ],
+  "issues": [
+    "The roof, chimney, square lantern, carved heads and stair turret openings are estimated from the photographs and 2019 height data. The sundial and passage spandrels are simplified.",
+    "The map retains a solid wall at each end of the screens passage. Closed timber leaves stand in for the passage until a through route can be mapped. The large oriels project fully only above head height."
+  ],
+  "lastVerified": "2026-12-26"
+}

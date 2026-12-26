@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "A staircase, north of the Chapel",
+      "address": "East side of New Court, Corpus Christi College, Trumpington Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Corpus_Christi_College_New_Court,_Cambridge,_UK_-_Diliff.jpg",
+      "windows": "The 22 July 2014 photograph shows the four three-light windows of this wing to the left of the chapel, with two-light windows and a timber stair door below. The stepped piers carry crocketed pinnacles. The 16 February 2011 oblique view https://commons.wikimedia.org/wiki/File:Corpus_Christi_College,_Cambridge_-_New_Court,_looking_North-East.jpg shows the square corner projection, rain pipes and openings at the junction with the stairhall. The 16 October 2010 photograph at https://www.geograph.org.uk/photo/2126876 confirms the bay count and paired rainwater pipes."
+    },
+    {
+      "name": "Return to the Bursar’s Garden",
+      "source": "https://www.corpus.cam.ac.uk/sites/default/files/downloads/corpus_map_0.pdf",
+      "windows": "The college’s Old House plan locates A staircase between the Chapel and the steps to Hall. The garden side meets the brick wall of the chapel seen in the 16 August 2010 view at https://commons.wikimedia.org/wiki/File:Corpus_Christi_Bursars_Garden.JPG."
+    }
+  ],
+  "issues": [
+    "The 8.5 m wall and 9.4 m twin roof profile use the EA survey. Window spacing, tracery, roof stacks, pinnacle height and the short corner returns are estimates. A closed grille represents the dark portal on the return.",
+    "The garden photograph mainly covers the chapel. Brick tint, number and arrangement of the rear casements and the garden door are inferred from the plan and the Lodge garden elevation. No passage through the mapped footprint."
+  ]
+}

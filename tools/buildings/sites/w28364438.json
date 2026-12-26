@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Outbuilding immediately south of the west gate",
+      "address": "Tennis Court Road",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/university-of-cambridge-parking-central-sites",
+      "windows": "The first two Downing Site parking photographs, 23 July 2024 (image metadata), show the short red brick end by the entrance, downpipe, plain road wall with a louvred opening behind the sign, dark fascia, rolled pantiles and capped hip."
+    },
+    {
+      "name": "D029 footprint",
+      "source": "https://www.openstreetmap.org/way/28364438",
+      "windows": "The university reference and orientation identify the outbuilding beside the gate, separate from the cycle parking and D039 to its south."
+    },
+    {
+      "name": "Tennis Court Road side of the outbuilding",
+      "source": "https://commons.wikimedia.org/wiki/File:A_stench_pipe_on_Tennis_Court_Road_-_geograph.org.uk_-_6539632.jpg",
+      "windows": "John Sutton’s photograph of 17 July 2020 shows the dark fascia and hipped tiled roof south of the entrance arch. A rectangular ventilation grille faces Tennis Court Road behind the iron railings."
+    }
+  ],
+  "issues": [
+    "Wall height and roof pitch are photo estimates. The road photograph does not show the south and east walls clearly. The service doors and second ventilation opening on these sides are inferred. The building's use is unconfirmed."
+  ]
+}

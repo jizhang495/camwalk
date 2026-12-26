@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Hitcham Building, Pembroke College",
+      "address": "South side of Ivy Court between the Hall and the garden",
+      "source": "https://www.pem.cam.ac.uk/college/about-pembroke",
+      "windows": "The College identifies Hitcham Building as the 1659–61 south range, with the Thomas Gray Room at the Hall end."
+    },
+    {
+      "name": "Hitcham Building from Library Court",
+      "source": "https://ddotero.blogspot.com/2006/05/cambridge-colleges-picturebook-i.html",
+      "windows": "The picturebook published 13 May 2006, photograph 24, shows the Library Court side beside the Hall gable. Projecting brick stacks support groups of two and three flues. There are paired stone lights, lower stair openings, small hipped dormers and a weathered tiled pitch."
+    },
+    {
+      "name": "Ivy Court return at the Hall",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0008/P8092012.html",
+      "windows": "The 9 August 2000 Hall photograph includes the shaded westernmost windows, brick dormer and roof join at its left edge. Cambridge 2000's 11 September view of the opposite north range supplies a comparison for the arch heads, three-light windows and pale stone hoods."
+    },
+    {
+      "name": "Western bays and garden end",
+      "source": "https://www.accessable.co.uk/pembroke-college/access-guides/buttery",
+      "windows": "The Getting Around photos, with file dates in May 2025, show the western Ivy Court bay and eastern gable. The blind brick arch, engraved stone bands and broad curved attic pediment at the Hall end contrast with the single attic light over a larger three-light window at the garden end."
+    }
+  ],
+  "issues": [
+    "Door positions follow the two intermediate wall vertices. The eastern half of the court elevation is partly estimated by comparison with the opposite range. The blind arches, projecting chimney shafts and stonework are simplified.",
+    "The high western roof samples include the adjoining Hall. The long ridge, stack heights and eaves are fitted separately. The existing Hall and its west-side oriel are outside this footprint."
+  ],
+  "lastVerified": "2026-12-26"
+}

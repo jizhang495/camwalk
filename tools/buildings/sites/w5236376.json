@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "Carluccio’s",
+      "address": "1 Fisher Square, Cambridge CB2 3QF",
+      "source": "https://greatercambridgeplanning.org/media/1514/historic-core-appraisal-2016-lion-yard-and-the-grand-arcade.pdf#page=2",
+      "windows": "The 2016 Lion Yard and Grand Arcade appraisal pp2–4 places a two-storey glazed restaurant on the large drum facing Fisher Square. The restaurant photograph at https://www.carluccios.com/pages/restaurants/carluccios-cambridge shows white window frames, metal pendant shades, stocked shelves and a counter. AccessAble gives a level double pull door with a 1.80 m clear opening at https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/carluccio-s."
+    },
+    {
+      "name": "Raised walk to Fisher Square",
+      "source": "https://greatercambridgeplanning.org/media/t2dlztir/corn-exchange-street.pdf#page=3",
+      "windows": "The 2016 Corn Exchange Street appraisal p3 looks north along the walk. The blue vertical panels, slim metal cap and brick wall above continue round the turn over the recessed glazing. Tall narrow openings have projecting dark sills. Page 1 shows the metal guardrail and pale masonry base on the street side."
+    },
+    {
+      "name": "Grand Arcade Cycle Park",
+      "address": "Corn Exchange Street",
+      "source": "https://www.camcycle.org.uk/files/magazine/newsletter78/nl78.pdf#page=16",
+      "windows": "Cambridge Cycling Campaign Newsletter 78, June–July 2008, p16 shows the small entrance off the cycle track north of the vehicle lanes. Blue framing surrounds the shop glazing behind the cycle stands. The shop is left unlettered."
+    }
+  ],
+  "issues": [
+    "Window divisions, the position of the restaurant entrance and lettering, slit window heights, roof setbacks and cycle fittings are estimates. The shop displays interpret the interior photographs. The first row of cycle stands follows the solid pavement edge.",
+    "The overlapping south section is drawn by w163574957. The north steps and walk are fitted inside the outline. They stand in for w375395069 and w375395070 without changing the collidable wall or opening a playable upper route."
+  ]
+}

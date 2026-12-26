@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "D030 booth beside the vehicle barrier",
+      "address": "Tennis Court Road",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/university-of-cambridge-parking-central-sites",
+      "windows": "The first Downing Site parking photograph, 23 July 2024 (image metadata), shows a dark boarded hut with a low pitched roof above the gate-facing white casements. Two triangular warnings are fixed to the right and there is a flower box below."
+    },
+    {
+      "name": "East return of the booth",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/department-of-plant-sciences-botany-building",
+      "windows": "The second exterior photograph, 6 August 2024 (image metadata), looks west along the service lane. The low hut beyond the traffic sign has a lighter triangular panel and a roof falling away from the drive."
+    },
+    {
+      "name": "Custodian’s Hut footprint",
+      "source": "https://www.openstreetmap.org/way/131625061",
+      "windows": "The D030 reference and small detached footprint separate the booth from the pair of Botany outbuildings."
+    }
+  ],
+  "issues": [
+    "Heights, pitch and colours are photographic estimates. The south door and adjoining light are inferred, and the north side is not clearly visible. The barrier and road signs lie outside this building."
+  ]
+}

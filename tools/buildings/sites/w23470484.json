@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "Peterhouse Old Court, north range",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0010/PA172710.html",
+      "windows": "17 October 2000. Two ashlar storeys with recessed pale sashes and stone door surrounds. Dark timber dormers, pale verges, slate roof and chimney stacks.",
+      "address": "Trumpington Street"
+    },
+    {
+      "name": "Peterhouse Old Court, return beside the Hall",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0010/PA172709.html",
+      "windows": "17 October 2000. The return meets the Hall at the west end and continues the sashes, cornice and gabled dormers.",
+      "address": "Trumpington Street"
+    },
+    {
+      "name": "Peterhouse Old Court, west range and churchyard",
+      "source": "https://www.british-history.ac.uk/rchme/cambs/pp156-167",
+      "windows": "RCHME, 1959. Nineteen bays along the north range, eleven to the west. Central archway, pediment and roundel. The rear has a mixture of brick, rubble, altered windows and blocked medieval lights.",
+      "address": "Trumpington Street"
+    },
+    {
+      "name": "Peterhouse, Gisborne Court east front",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0008/P8242173.html",
+      "windows": "24 August 2000. The adjoining north range provides the brick, dressed mullions, caps and battlements. The RCHME account gives the east front’s central niche, paired chimney shafts and stepped outer bays.",
+      "address": "Trumpington Street"
+    }
+  ],
+  "issues": [
+    "The churchyard repairs, exact blocked lights, dormer positions and stacks are estimates. The northern gallery and west passage retain map collision. The gate in the recessed passage is shown closed. The southern Gothic screen is fitted to the junction with the adjoining kitchens."
+  ],
+  "lastVerified": "2026-12-26"
+}

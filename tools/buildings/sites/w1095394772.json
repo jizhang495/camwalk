@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "Indigo Coffee House",
+      "address": "8 St Edward’s Passage",
+      "source": "https://commons.wikimedia.org/wiki/File:8_St_Edward%27s_Passage,_Cambridge.jpg",
+      "windows": "The 17 September 2022 view shows whitewashed brick, a flat-topped attic light and a single raised sash with a wire basket below. Three top lights span the shop window. The dark green fascia stops above the separate right-hand entrance. The second sign projects near the left pipe."
+    },
+    {
+      "name": "Indigo Coffee",
+      "address": "8 St Edward’s Passage",
+      "source": "https://ratings.food.gov.uk/business/1473372/indigo-coffee-house-cambridge",
+      "windows": "The Food Standards Agency record places the café at No. 8, east of the bookshop in the southern arm of the passage."
+    },
+    {
+      "name": "Upper storey and roof",
+      "address": "8 St Edward’s Passage",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126078",
+      "windows": "The 2 November 1972 listing identifies a two-storey brick house with an attic and tiled roof. It describes limewash, one barred window upstairs and the enlarged ground-floor opening."
+    }
+  ],
+  "issues": [
+    "Dimensions of the parapet and attic window, sash opening, sign lettering, basket and entrance recess are estimated from the oblique photograph. The roof follows the survey with a dark tile tint.",
+    "The café fittings are indicative. The folding chairs, pavement table and portable board are omitted to keep the walking line open."
+  ],
+  "lastVerified": "2026-12-26"
+}

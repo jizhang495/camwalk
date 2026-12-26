@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Western end of the low Botany pair",
+      "address": "Downing Site, Tennis Court Road",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/department-of-plant-sciences-botany-building",
+      "windows": "In the second exterior photograph, 6 August 2024 (image metadata), the low dark brick wall west of the narrow light carries a small pale sign beneath a thin grey roof edge."
+    },
+    {
+      "name": "Service additions behind Botany",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1446109",
+      "windows": "Historic England describes two single-storey additions to the south of the main building."
+    },
+    {
+      "name": "Western footprint",
+      "source": "https://www.openstreetmap.org/way/131625060",
+      "windows": "The longer front meets the eastern cell at a slight change of direction. The separate timber booth stands farther west."
+    }
+  ],
+  "issues": [
+    "The photograph does not distinguish the two cells or establish their exact relationship to the additions in the listing. The split of the frontage, eaves height and shallow roof fall are estimated. The concealed grille, door and downpipe are inferred. The mapped gap to Botany stays open."
+  ]
+}

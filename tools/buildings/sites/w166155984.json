@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Trinity College · Nevile’s Court north range",
+      "address": "Nevile’s Court",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0009/P9062409.html",
+      "windows": "The 6 September 2000 view shows four arches between broad piers, dark rainwater pipes, pale sills against warm stone, two ranks of three-light casements and a balustrade in front of the slate roof."
+    },
+    {
+      "name": "North cloister",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6151300.html",
+      "windows": "The 15 June 2000 view down the walk shows column bases on stone flags and stair doors set back against a pale wall."
+    },
+    {
+      "name": "North range garden elevation",
+      "source": "https://commons.wikimedia.org/wiki/File:1106371_I_Trinity_College,_The_Buildings_surrounding,_Nevile%27s_Court,_north_range_Cambridge_20260523_0001.jpg",
+      "windows": "The view from the north on 23 May 2026 shows the larger stair gables among short dormers and tall, ribbed brick chimney stacks. Historic England entry 1106371 describes three stair towers and identifies the stair pavilion at the north end of the Wren Library."
+    },
+    {
+      "name": "Library annexe",
+      "source": "https://docs.planning.org.uk/20250131/179/SQWI42DXG9S00/kocenz8laslr8ml3.pdf#page=3",
+      "windows": "The college history identifies Blomfield’s single-storey red brick library extension with ashlar dressings, commissioned in 1892."
+    }
+  ],
+  "issues": [
+    "The 5.4 m surveyed eaves are assigned to the annexe. The main range follows the opposite 11.1 m eaves and the measured 12.7 m ridge. Stair pavilion openings, annexe bays, lower roof and positions of individual dormers and stacks are estimates.",
+    "Five groups of four arches are fitted to the mapped length using the Essex elevation in Willis and Clark, figure 28 (1886). Two door positions follow mapped entrances. The other stair doors and link to Hall are estimated. The recessed gallery stays inside the solid collision footprint."
+  ]
+}

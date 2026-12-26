@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Master's Lodge, First Court",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0003/P3190297.html",
+      "windows": "19 March 2000, between the Chapel and Hall. Blind upper panel left of the entrance, five lower sashes, glazed oriel and three upper sashes to its right. Four white gabled dormers. The trained trunks are visible before leafing. The same court is shown in September at https://www.cambridge2000.com/cambridge2000/html/0009/P9112492.html."
+    },
+    {
+      "name": "Painted oriel",
+      "source": "https://www.christs.cam.ac.uk/sites/default/files/inline-images/Christ%27s%20First%20Court%2021.jpg",
+      "windows": "The college close-up shows a panel of arms with pale supporters and a crown, red and green stepped base and pointed board door. The flowering wisteria follows the college photograph of 30 May 2021 at https://www.christs.cam.ac.uk/sites/default/files/inline-images/Christ%27s%20First%20Court%2026.jpg."
+    },
+    {
+      "name": "Master's Garden",
+      "source": "https://www.christs.cam.ac.uk/sites/default/files/inline-images/Christ%27s%20Second%20Court%203.jpg",
+      "windows": "Seen above the Senior Combination Room. High stacks, a stepped stone panel with a dark lozenge, a white dormer and sashes beyond the red brick stair turret."
+    }
+  ],
+  "issues": [
+    "The mapped entrance fixes the oriel centre. The carved emblems, door fittings, foliage and depth of the bay are simplified. Rear sashes, stack spacing and roof colours are estimated where hidden by the return and planting.",
+    "This is the older court section, CHRISTS012. The garden wing, CHRISTS013, carries the map label Master's Lodge and is drawn separately as w147488012."
+  ],
+  "lastVerified": "2026-12-26"
+}

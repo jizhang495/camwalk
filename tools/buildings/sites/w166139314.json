@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Wolfson Building south entrance recess",
+      "address": "Trinity College, off Blue Boar Court",
+      "source": "https://www.openstreetmap.org/way/166139314",
+      "windows": "The private pedestrian tunnel on layer −1 is inside w135558509. Two inner nodes are secondary entrances TRIN/BB010-A and TRIN/BB010-B. The mapped steps meet the middle of the outer edge."
+    },
+    {
+      "name": "Underside of the hanging room",
+      "source": "https://malishevengineers.com/portfolio/wolfson-building-trinity-college-cambridge",
+      "windows": "The south elevation shows a shaded rectangular recess directly below the dark lower framing of the glass room. Slab ends and thin vertical windows frame the entrance."
+    },
+    {
+      "name": "South ramp",
+      "source": "https://www.5thstudio.co.uk/projects/trinity-college-cambridge/",
+      "windows": "The 2006 refurbishment section shows the sloping approach under the hanging room. Installation photographs show glazed screens, timber linings and slim metalwork."
+    }
+  ],
+  "issues": [
+    "The opening is part of Wolfson. The survey height belongs to the suspended room above it. Door spacing follows the two mapped entrances. The screen pattern, hardware and level of the threshold are inferred. The doors sit forward at the existing collision line in place of the deeper ramp."
+  ],
+  "lastVerified": "2026-12-26"
+}

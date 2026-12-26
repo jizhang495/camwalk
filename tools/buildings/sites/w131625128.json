@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Service enclosure between Microbiology and Molteno",
+      "address": "Downing Site, Tennis Court Road",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/department-of-pathology-microbiology-building",
+      "windows": "In the rear lane photographs dated 6 August 2024, the short north wall has brown brickwork, a narrow central louvre, raised end courses and a flat coping under tree cover. Vertical dark boards, metal rails and a clasp face the lane."
+    },
+    {
+      "name": "Timber screen beside the Molteno rear entrance",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/department-of-pathology-molteno-building",
+      "windows": "The 1 August 2024 rear view shows the timber screen with an open rail above and a small yellow warning plate."
+    }
+  ],
+  "issues": [
+    "The identification with D028 is by position. The lane photographs suggest one storey, approximately 3.2 m. The 10.1 m survey eave may include the canopy above the roof.",
+    "The timber enclosure is held to the mapped outline to keep the path clear. Vent positions on the concealed east side, the south wall, roof finish and colours are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

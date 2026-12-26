@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Fawcett’s 1877–78 extension",
+      "address": "17 Mill Lane",
+      "source": "https://www.greatercambridgeplanning.org/media/fe1ii40k/mill-lane-historic-environment-analysis.pdf#page=48",
+      "windows": "The October 2008 assessment, p. 44, provides the direct street view. Three replacement window pairs sit below the five-bay upper sash rows. The west side has a continuous top band on small columns and an external iron stair."
+    },
+    {
+      "name": "Court return beside the former Board Room",
+      "source": "https://www.greatercambridgeplanning.org/media/cc4dc5wr/mill-lane-site-analysis.pdf#page=24",
+      "windows": "Sheppard Robson’s 2008 photo 13 shows the short glazed return, tall top band and single lower sash on the narrow adjoining face."
+    }
+  ],
+  "issues": [
+    "The gallery depths, iron flights and west sash spacing are estimates. The lower stair is compressed against the wall. The hips and ridge positions approximate the Environment Agency 2022 surface grid."
+  ]
+}

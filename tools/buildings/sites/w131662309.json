@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Old Metallurgy, former Chemical Laboratories",
+      "address": "North side of Pembroke Street, New Museums Site",
+      "source": "https://www.geograph.org.uk/photo/5605327",
+      "windows": "N Chadwick's 2017 view shows the panelled door and curved hood, grilles beneath segmental arches, paired mullioned windows with two transoms, pilasters and stone bands."
+    },
+    {
+      "name": "Pembroke Street roofline",
+      "source": "https://www.geograph.org.uk/photo/4806998",
+      "windows": "From the west in 2015 the upper storey has seven bays, three curved pediments with finials and a larger modern box set back above."
+    },
+    {
+      "name": "Court by the Phoenix Building",
+      "source": "https://thecambridgeplacebook.com/a-tale-of-two-sites-part-i-new-museums-site/",
+      "windows": "The 2022 views along the passage show the chamfered red-brick end, contrasting string courses and the iron escape stair."
+    }
+  ],
+  "issues": [
+    "The mapped M036-B entrance is west of the apparent photographed centre. The door follows the node, with adjusted bay spacing. Carving, ironwork and blind positions are simplified.",
+    "The upper escape stair is modelled in relief. Its projecting ground sweep is omitted to preserve the alley. Back windows, plant and roof slopes are estimated from the photographs and December 2019 height profile."
+  ]
+}

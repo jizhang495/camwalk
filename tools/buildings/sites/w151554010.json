@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "North Star Restaurant",
+      "address": "37 Trumpington Street, Cambridge",
+      "source": "https://capturingcambridge.org/centre/trumpington-street/37-trumpington-street-the-little-rose-public-house/",
+      "windows": "The RGL 2025 street view and RGL 2026 close view show the dark blue fascias, paired dark lower sashes, old white central door, rose plaque, projecting sign, small iron guards and two hipped dormers. The photograph looks through the southern carriage opening over a long planter. The 2025 view also shows the adjoining houses and the taller No 36."
+    },
+    {
+      "name": "North Star Restaurant, Cambridge",
+      "address": "37 Trumpington Street, Cambridge",
+      "source": "https://www.northstarrestaurants.co.uk/cambridge-trumpington-street",
+      "windows": "The operator's Trumpington Street page confirms the trading name on the dated fascias."
+    },
+    {
+      "name": "The Little Rose Inn",
+      "address": "37–38 Trumpington Street, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1342743",
+      "windows": "The historic building is timber framed with plaster and a tiled roof. The list entry locates the two street gables and a central brick stack, with the carriageway and enriched bargeboards to the south."
+    },
+    {
+      "name": "Northern corner and the carriageway",
+      "address": "39–40 Trumpington Street, Cambridge",
+      "source": "https://www.theedkins.co.uk/jo/walks/listed/martrump39.jpg",
+      "windows": "Jo Edkins' photograph, dated 17 April 2019 in the image metadata. It shows the awning above a shop with a door on its right, the smaller panes above the carriageway, three hipped dormers and an end stack above a dark brick return. The 2025 oblique view takes precedence for the newly exposed southern stock bay."
+    },
+    {
+      "name": "39–40 Trumpington Street",
+      "address": "39–40 Trumpington Street, Cambridge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126048",
+      "windows": "The two houses share a carriageway and have three hipped dormers. The RGL 2025 photograph shows a pale painted elevation, a single exposed stock bay at the south end, and an awning at the north corner."
+    }
+  ],
+  "issues": [
+    "The houses' division, shop fittings, passage fittings, fascia lengths and individual roof pitches are estimated against the surveyed 36.33 m frontage. No occupier is assumed for the northern houses.",
+    "The two carriageways are not through routes in the walk. A gate and the photographed planter mark the closed edges. The restaurant yard behind the planter is abbreviated.",
+    "Rear heights, openings and hip shapes are estimates from the mapped returns and the 1 m roof survey. The walls against No 36 and the shelter at the end of the north-east wing are blind."
+  ]
+}

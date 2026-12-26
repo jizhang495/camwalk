@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Clare Chapel, Fore Court side",
+      "address": "Trinity Lane, Clare College, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Trinity_Lane_-_Clare_College,_founded_in_1326_-_View_NNW_on_Clare_College_Chapel_1763_by_Sir_James_Burrough.jpg",
+      "windows": "The photograph of 12 September 2010 shows the five arched windows, stained glass at the east end, pilasters, paired sill consoles and circular ornament. The photograph of 19 March 2000 shows the low openings and octagonal lantern above the ante-chapel at the west end. https://www.cambridge2000.com/cambridge2000/html/0003/P3190283.html"
+    },
+    {
+      "name": "Clare Chapel east end, Trinity Lane",
+      "address": "Trinity Lane, Clare College, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Clare_College_Chapel_-_geograph.org.uk_-_5893861.jpg",
+      "windows": "The photograph of 22 April 2018 shows three blind arches, the central raised sill, rusticated plinth, wall lamp and the return of the balustrade. John Brushe’s 2000 account describes the omission of the north pilasters and stone facing. https://georgiangroup.org.uk/wp-content/uploads/2020/10/GGJ_2000_08_BRUSHE.pdf"
+    }
+  ],
+  "issues": [
+    "The lead roof pitch, cupola proportions, concealed north glazing and cellar opening spacing are estimates. The lantern and finial set the high point of the building. Capitals, roundel and stained glass are simplified. The court doorway belongs to the Hall range w139308032."
+  ]
+}

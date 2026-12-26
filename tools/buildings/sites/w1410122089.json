@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Sidney Sussex, Fellows’ Lawn",
+      "source": "https://sid.cam.ac.uk/sites/default/files/2019-12/wedding_brochure.pdf#page=11",
+      "windows": "The 2018 college wedding brochure identifies the lawn beside Cloister Court as the place where a marquee may be erected for a large reception."
+    },
+    {
+      "name": "Temporary event space",
+      "source": "https://www.sscsu.org.uk/news/freshers-week-2020",
+      "windows": "The students’ union photographs of Freshers’ Week 2020 show a marquee bar with a low pitched roof lined in pale fabric, tie-back curtains at the sides, runs of warm lights and round tables with light chairs. The photographs show the interior only."
+    }
+  ],
+  "issues": [
+    "Provisional identification. OpenStreetMap way 1410122089 was added on 27 June 2025 from Microsoft building footprints with no name or height. There is no EA roof record for this rectangle. The college drawing in the 2025 handbook shows open lawn here. Neither source establishes that a permanent building occupies the site. https://www.openstreetmap.org/way/1410122089/history https://www.sid.cam.ac.uk/sites/default/files/2025-07/guest_handbook.pdf#page=7",
+    "A demountable marquee is an inference from the 12.2 × 24.8 m outline and the documented use of this particular lawn. The exact event and date, current presence, wall finish, five structural bays, 2.7 m eaves, 4.7 m peak, doors and arrangement of clear vinyl side panels are estimates. A permanent structure or removal of the footprint would require updated evidence."
+  ]
+}

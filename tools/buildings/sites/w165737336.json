@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "Trinity Hall · Old Library",
+      "address": "Trinity Hall, Trinity Lane, Cambridge CB2 1TJ",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0008/P8242179.html",
+      "windows": "Cambridge 2000, 24 August 2000. From Library Court the long tiled roof runs up to a stepped brick gable at the west. Six paired upper lights with pale dressings flank a high timber door."
+    },
+    {
+      "name": "Graham Storey Room and west window",
+      "source": "https://darkhearttravel.com/trinity-hall/",
+      "windows": "Jonathan Goddard, 27 August 2014. DSC_0531 shows the pointed timber entrance with sidelights, sign and lantern below the reading room. DSC_0567–0569 show the four-light west window, individual diamond badges, crescent shield, short ground windows and stone corner blocks. DSC_0571–0572 show the flower border."
+    },
+    {
+      "name": "Visitor plan",
+      "source": "https://www.trinhall.cam.ac.uk/wp-content/uploads/2026/03/CentralMap2026-v3.pdf#page=1",
+      "windows": "The 2026 college plan shows the Graham Storey Room between Library Court and Cherry Tree Court. It is reached from the south door on TRINH018."
+    },
+    {
+      "name": "Old Library fabric",
+      "source": "https://www.trinhall.cam.ac.uk/about/library/old-library/historic-building/",
+      "windows": "The college identifies paired pointed lights on both long faces, four painted diamonds to the west, and a suspended timber door formerly connected to the Lodge via a raised walkway."
+    },
+    {
+      "name": "Stone windows below the library",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331807",
+      "windows": "The listed description records five ground-floor windows of two or three lights and notes the stepped gables."
+    }
+  ],
+  "issues": [
+    "The upper doorway and stepped gable heights, tracery, shield and planting are simplified to the photographed proportions. The northern service doorway follows the mapped vertex. Window spacing on that narrow rear elevation and openings obscured by shrubs are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

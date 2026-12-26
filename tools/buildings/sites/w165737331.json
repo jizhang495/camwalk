@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Trinity Hall · Hall and screens passage",
+      "address": "Trinity Hall, Trinity Lane, Cambridge CB2 1TJ",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0005/P5311029.html",
+      "windows": "Cambridge 2000, 31 May 2000. The west range facing Front Court has seven upper sashes over six shorter ones, a low pediment over the archway, a broader one at the parapet, three dormers to the right and a white octagonal cupola."
+    },
+    {
+      "name": "Library Court elevation",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0008/P8112035.html",
+      "windows": "Cambridge 2000, 11 August 2000. The matching west doorway sits beside a projecting chimney breast with its own gable and paired shafts. The Old Library abuts the north end."
+    },
+    {
+      "name": "Portal and cupola details",
+      "source": "https://darkhearttravel.com/trinity-hall/",
+      "windows": "Jonathan Goddard, 27 August 2014, DSC_0572 and DSC_0584. The west face has a hanging lamp, tall upper white-painted sashes and a grey-skirted lantern with round-headed lights and gilt roundels."
+    },
+    {
+      "name": "Historic fabric",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331807",
+      "windows": "Historic England NHLE 1331807 identifies the Hall and the remodelled ranges of Front Court."
+    }
+  ],
+  "issues": [
+    "The portal centres follow the mapped door vertices at approximately (−132.96, −194.96) and (−140.89, −194.90). Both show closed leaves because w165737331 remains solid across the photographed passage. An open route would require changes to the ground plan and collision.",
+    "The crest, cupola and sash spacing are approximations. The tree masks the last bays at the Library Court end."
+  ],
+  "lastVerified": "2026-12-26"
+}

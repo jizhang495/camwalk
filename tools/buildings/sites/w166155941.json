@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Trinity College · Hall facing Great Court",
+      "address": "Great Court, Trinity College",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0004/P4060465.html",
+      "windows": "The 6 April 2000 photograph shows four tall four-light windows between the Screens bay and the projecting oriel. Pinnacled buttresses rise above the battlements. A narrower window separates the oriel from the Lodge."
+    },
+    {
+      "name": "Hall and Tribune",
+      "address": "Nevile’s Court, Trinity College",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6151299.html",
+      "windows": "The 15 June 2000 view shows the west oriel and the blind arches, columns and central pediment of the Tribune below the high leaded windows."
+    },
+    {
+      "name": "Hall roof and lantern",
+      "source": "https://www.trin.cam.ac.uk/download/trinity-college-annual-record-2009/?wpdmdl=29302#page=54",
+      "windows": "The 2009 Annual Record, printed pages 53–55, describes the stone refacing, slate roof, two oriels, three hexagonal lantern stages and six Tuscan columns. The photograph by Richard Glauert shows the south gable."
+    }
+  ],
+  "issues": [
+    "The mapped Hall stops at the Screens bay. The two meshes share the 12.5 m eaves and 19 m ridge measured over the main range.",
+    "Lantern stage heights, vane, tracery, coping and buttress profiles are estimates. The Tribune relief is shallow to fit the existing court boundary. The north gable lights are inferred from the south."
+  ],
+  "lastVerified": "2026-12-26"
+}

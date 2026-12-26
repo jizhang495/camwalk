@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Cosin Court, Peterhouse",
+      "address": "Peterhouse, off Tennis Court Terrace, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0009/P9112472.html",
+      "windows": "The 11 September 2000 view across the lawn shows three levels between full-height stock brick piers, split lights with a low horizontal rail, grey spandrels, a covered corner with a solid upper balustrade and a slender stack."
+    },
+    {
+      "name": "Cosin Court north wing",
+      "source": "https://docs.planning.org.uk/20230511/179/RUG78ZDXFXF00/rjd5v1od851iw0gh.pdf",
+      "windows": "Bidwells' April 2023 statement, sections 3 and 7. The courtyard photograph shows shallow overhanging eaves, ribbed cladding and raised ground-floor rooms behind brick screens with paired stair openings. The site analysis confirms a concrete tiled roof, metal frames and existing solar panels above this elevation. The college map shows smaller openings facing the car park."
+    }
+  ],
+  "issues": [
+    "The gate screens mark the three entrances of private footway w157556286. The game still treats the whole building footprint as solid. The screens are a modelling convention and are not visible in the dated photograph.",
+    "Bay counts outside the north wing, rear and gable treatments, colours and the extent of the solar array are estimates. The north wing rhythm is continued around the court. The steps and garden screens stay within the collision allowance."
+  ]
+}

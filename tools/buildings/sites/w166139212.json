@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Trinity College BB018",
+      "address": "Behind Sidney Street, east of the Winstanley Lecture Theatre",
+      "source": "https://www.openstreetmap.org/way/166139212",
+      "windows": "A small detached rectangle between the theatre and the steps, recorded as TRIN/BB018. No use, door position or room name is given."
+    },
+    {
+      "name": "Roof of the service yard",
+      "source": "https://files.econ.cam.ac.uk/rjs65conf/docs/winstanley-directions.pdf",
+      "windows": "The April 2014 university directions drawing shows two round cowls and several smaller rectangular upstands in the narrow strip immediately east of the lecture theatre."
+    }
+  ],
+  "issues": [
+    "The drawing does not establish which roof carries the cowls. Their placement on BB018 is an estimate guided by the raised centre of the roof survey. No close photograph of this outbuilding was found. Yellow brick, metal louvres and the north-facing service doors are inferred from the neighbouring ranges and path layout."
+  ]
+}

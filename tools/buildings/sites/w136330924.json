@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Former University Press Board Room",
+      "address": "17 Mill Lane, Pitt court",
+      "source": "https://www.greatercambridgeplanning.org/media/fe1ii40k/mill-lane-historic-environment-analysis.pdf#page=49",
+      "windows": "The October 2008 photograph and plans show Fawcett’s 1893 red brick Board Room, its five court bays, arched blue doors, surviving chimney, Troup’s 1927 paired upper casements and the open balustrade."
+    },
+    {
+      "name": "Mill Lane elevation",
+      "source": "https://www.greatercambridgeplanning.org/media/cc4dc5wr/mill-lane-site-analysis.pdf#page=22",
+      "windows": "The 2008 Sheppard Robson plan shows five street windows, matching the south elevation in the 1893 drawing on p. 45 of the historical assessment. The first floor follows Troup’s balustraded court treatment."
+    },
+    {
+      "name": "Board Room and west link",
+      "source": "https://www.greatercambridgeplanning.org/media/cc4dc5wr/mill-lane-site-analysis.pdf#page=24",
+      "windows": "Photo 13 of the 2008 site analysis places the arched entrance inside the court and shows the glazing of the short connection to the west range."
+    }
+  ],
+  "issues": [
+    "The street upper windows and balustrade, ironwork, side drainage and link details are estimated. The mapped court steps are compressed to keep the paving and existing approach to 17 Mill Lane clear."
+  ]
+}

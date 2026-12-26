@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "Craik-Marshall west entrance, east balcony and south door",
+      "address": "Downing Site, Downing Street, Cambridge",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/department-of-psychology-craik-marshall-building",
+      "windows": "AccessAble photographs of 6 August 2024 show nine bays on each long side, an iron balcony framed by full-height stone jambs, dark metal windows with pale keys on one upper row, vents, rusticated bands below the string and a flat parapet. The west entrance has polished handles and two square glazed panels. The south end has a crossed glazing pattern in the doors."
+    },
+    {
+      "name": "Earlier west elevation",
+      "address": "Downing Site, Downing Street, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0005/P5160955.html",
+      "windows": "This 16 May 2000 image is catalogued with Anatomy. The low balcony, carved shield, central dark spandrel, rainwater hoppers and window spacing match the Craik-Marshall west front in the later guide."
+    },
+    {
+      "name": "Exterior repairs",
+      "address": "Downing Site, Downing Street, Cambridge",
+      "source": "https://www.gippingconstruction.co.uk/news/craik-marshall-project-update/",
+      "windows": "The July 2026 update identifies works to windows, stone sills and balustrades, and identifies the new roof covering as lead. The model follows the unobstructed 2024 views."
+    }
+  ],
+  "issues": [
+    "The north end is inferred from the opposite end. Window vents, carving, sill finishes and balcony heights are simplified. The photographed west portal is centred on the balcony, about four metres south along the wall from the mapped D015-A point. The access ramp and temporary works are omitted."
+  ]
+}

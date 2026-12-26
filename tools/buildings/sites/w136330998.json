@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "Old Press yard shelter",
+      "address": "Mill Lane, yard west of the 1877–78 wing",
+      "source": "https://www.greatercambridgeplanning.org/media/cc4dc5wr/mill-lane-site-analysis.pdf#page=22",
+      "windows": "The 2008 site plan places a narrow strip along this yard boundary. The University Occupational Health map also shows the small footprint between the two street gates."
+    },
+    {
+      "name": "Street wall and low roof",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The Environment Agency 2022 last-return 1 m composite minus the corresponding terrain model shows a strip around 2.4 m high at the street and 2.2 m inside, with local peaks near 3 m. The centre of the yard is open."
+    },
+    {
+      "name": "Press gateway at the west end of the wall",
+      "source": "https://rhollick.wordpress.com/2025/12/15/hinc-lucem-et-pocula-sacra/",
+      "windows": "The December 2025 photograph looking north shows the stepped brick head over the service gate, iron shield, concrete lintel and dark curved timber leaves. The arched blind panels to the left and the west range stair identify the yard."
+    },
+    {
+      "name": "Raised Press arms",
+      "source": "https://capturingcambridge.org/centre/mill-lane/17-mill-lane/",
+      "windows": "The March 2020 detail shows the Latin motto, arms, moulded coping and brick dentils."
+    }
+  ],
+  "issues": [
+    "No complete photograph of the shelter was located. The use is unknown. Its sheet roofing, posts, rails and hoops are estimates. The two leaves are closed across the existing solid street wall w136331002. Plaque details are simplified."
+  ]
+}

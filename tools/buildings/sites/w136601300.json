@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "New Court east staircases, Pembroke College",
+      "address": "West side of Tennis Court Road at Pembroke Street",
+      "source": "https://www.greatercambridgeplanning.org/media/tgnpsg3y/tennis-court-road.pdf#page=2",
+      "windows": "The 2016 Historic Core Appraisal shows the limestone street front with low rectangular vents, barred lower lights in broken stone surrounds, shorter stair pairs, transomed upper windows, rainwater heads and pediments rising through the parapet."
+    },
+    {
+      "name": "New Court east range, lawn side",
+      "source": "https://gilbertscott.org/buildings/pembroke-college-new-court",
+      "windows": "The Cornell photograph, looking across New Court, shows two projecting staircase bays with round hoods and a smaller doorway in the corner by the north gate. Their centres follow the three mapped wall divisions."
+    },
+    {
+      "name": "New Court south return",
+      "source": "https://www.accessable.co.uk/pembroke-college/access-guides/buttery",
+      "windows": "The fifth staff car park photo, file modified 14 May 2025, shows a blind lower end with paired drains, a projecting stone bay, a tall chimney breast and balustrades above."
+    },
+    {
+      "name": "Tennis Court Road and Pembroke Street corner",
+      "source": "https://www.geograph.org.uk/photo/8226619",
+      "windows": "Alan Murray-Rust’s corner view shows a canted bay beside the gate end, a projecting corner carving and the small road plate just above the stone plinth."
+    }
+  ],
+  "issues": [
+    "The detailed carving, street bay intervals, chimney profiles and windows on the two short ends are approximate. The adjacent north wing and the lower service building are separate footprints. The staircase doors are closed."
+  ],
+  "lastVerified": "2026-12-26"
+}

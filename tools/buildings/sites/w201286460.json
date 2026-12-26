@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "North-light works",
+      "address": "16 Mill Lane, rear service yard",
+      "source": "https://www.greatercambridgeplanning.org/media/fe1ii40k/mill-lane-historic-environment-analysis.pdf#page=37",
+      "windows": "The October 2008 assessment describes the north-lit machine room behind the Silver Street range and reproduces the section of its asymmetrical roof trusses."
+    },
+    {
+      "name": "Three roof lights and eastern court edge",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The Environment Agency 2022 composite, checked against the terrain at 1 m spacing, shows three parallel ridges around 6.3 m high. The first two stop about 2 m short of the exposed end."
+    },
+    {
+      "name": "Service recess beside Walker’s range",
+      "source": "https://www.greatercambridgeplanning.org/media/cc4dc5wr/mill-lane-site-analysis.pdf#page=22",
+      "windows": "The 2008 ground plan shows an almost unbroken east wall north of the Troup warehouse, a small break near its southern end and a dotted line across the back of the recess. The more extensively glazed wall belongs to the taller range across the yard."
+    },
+    {
+      "name": "Approach through the former Press gateway",
+      "source": "https://rhollick.wordpress.com/2025/12/15/hinc-lucem-et-pocula-sacra/",
+      "windows": "Richard Hollick’s December 2025 view from Mill Lane shows dark overhead steel beams and plant in the recess behind the gate. The screen hides much of the wall."
+    },
+    {
+      "name": "Warehouse and workshop elevations",
+      "source": "https://www.greatercambridgeplanning.org/media/fe1ii40k/mill-lane-historic-environment-analysis.pdf#page=47",
+      "windows": "The drawing reproduced at lower right on printed page 43 of the 2008 assessment shows small high vents and a narrow upright opening beside the sawtooth roofs. The exact elevation is uncertain. These are precedents for the service wall details."
+    }
+  ],
+  "issues": [
+    "The end of the recess is screened from the street. Vent and light positions, beam spacing, canopy dimensions, plant and roof sheets are estimates. The existing walk stays clear beneath the canopy. The attribution of the surviving roof to the 1925 scheme is uncertain."
+  ]
+}

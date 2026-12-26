@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Pathology Building on Tennis Court Road",
+      "address": "Tennis Court Road, Downing Site",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/downing-site/access-guides/department-of-pathology-pathology-building",
+      "windows": "AccessAble photographs dated 6 August 2024 show the white cross-casements, staircase light, two pediments, shield, oculus, glazed timber doors and the semicircular fanlight at the courtyard entrance."
+    },
+    {
+      "name": "Pathology laboratory wings",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1448988",
+      "windows": "Historic England's assessment of 11 July 2017 describes the 1926–27 wings, brick aprons, stone and brick keys, banded quoins and the later glazed rooftop laboratories."
+    },
+    {
+      "name": "Pathology north recess",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0005/P5160961.html",
+      "windows": "Cambridge 2000, 16 May 2000. The oblique view shows the weathered red brick, groups of three windows set forward in each end wing and projecting metal sun shades."
+    }
+  ],
+  "issues": [
+    "The mapped north recess spans only 8 m. Its seven lights wrap around both returns, including D038. The south end wing is in shallow relief to retain the mapped wall line.",
+    "The porch and steps are shallow to keep the existing approach clear. The site boundary, railings and hedges would need separate ground and collision work.",
+    "Roof lab setbacks follow the height grid approximately. The rear window spacing, service plant, unphotographed door finishes and carved ornament are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

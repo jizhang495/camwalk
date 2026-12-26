@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "Pho",
+      "address": "1 Wheeler Street",
+      "source": "https://www.phocafe.co.uk/locations/cambridge/",
+      "windows": "The right-hand part of the painted brick row has two segmental heads above a three-light window, door and dark fascia. Joinery matches 11 Peas Hill."
+    },
+    {
+      "name": "Cambridge Live Tickets",
+      "address": "2 Wheeler Street",
+      "source": "https://commons.wikimedia.org/wiki/File:2_Wheeler_Street,_Cambridge.jpg",
+      "windows": "17 September 2022. The central box office has a glazed pair of doors between two poster windows. The seven upper sashes and five dormers span the group, under a tiled mansard."
+    },
+    {
+      "name": "Parsons Court corner shop",
+      "address": "1 Parsons Court",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331931",
+      "windows": "Two square-headed sash windows at the left end of the Wheeler Street row. The two display windows, hanging lights and red fascia follow the 2022 photograph. The entrance turns into Parsons Court."
+    }
+  ],
+  "issues": [
+    "The corner tenant has moved. The shop is unsigned and the colours on its return are estimates. The stray Primo Cycles tag is excluded from the camera aliases. The original three exterior arrivals, sign and dark service doors in the court are unchanged.",
+    "The 8.9 m survey value appears to be on the mansard. Street eaves are estimated at 6.52 m. Side window infill, attic cheeks, exact division of shop widths and display graphics are interpretations."
+  ],
+  "lastVerified": "2026-12-26"
+}

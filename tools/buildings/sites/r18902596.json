@@ -1,0 +1,36 @@
+{
+  "frontages": [
+    {
+      "name": "David Attenborough Building, New Museums Site",
+      "address": "Pembroke Street, Cambridge",
+      "source": "https://thecambridgeplacebook.com/a-tale-of-two-sites-part-i-new-museums-site/",
+      "windows": "The Cambridge Placebook view published on 26 October 2022 shows the broad south stair, glazed café, offset ribbons of dark metal windows and white lettering in three lines on the left of two seamed screens."
+    },
+    {
+      "name": "Office ranges, Babbage Lecture Theatre and stair towers",
+      "source": "https://architecturetoday.co.uk/laboratory-of-ideas/",
+      "windows": "The April 2017 plans and sections show two changes of level, deep cantilevers on an exposed frame, the five bays of the long elevations, octagonal stair towers reached by bridges and a sloping atrium roof."
+    },
+    {
+      "name": "Southern podium and western terraces",
+      "source": "https://cdn.nicholashare.co.uk/uploads/downloads/The-David-Attenborough-Building_University-of-Cambridge.pdf?v=1506608487#page=10",
+      "windows": "The April 2017 architect’s booklet shows the concrete piers, fins under the café windows and low paved court beside Whale Hall on page 10. The aerial illustration on page 23 informs the rooftop layout and the west tower."
+    },
+    {
+      "name": "Corn Exchange Street lift and service frontage",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/new-museums-site/access-guides/babbage-lecture-theatre-david-attenborough-building",
+      "windows": "Supplementary undated approach photographs show a stainless lift frame in dark glass, brick reveals, the rail above the louvres and the tower glazing behind the Corn Exchange."
+    },
+    {
+      "name": "Corn Exchange Street steps",
+      "source": "https://www.ackroydandharvey.com/slate-works-david-attenborough-building-corn-exchange-entrance-2016/",
+      "windows": "The Toby Smith series dated 20160630 in the filenames shows the turning stair, dark handrails and the radiating courses of Ackroyd & Harvey’s Slate Work East."
+    }
+  ],
+  "issues": [
+    "Stair runs are shortened to fit the existing solid outline. The raised court and stair landings are visible only. The public approach remains at Pembroke Arch.",
+    "Storey levels, glazing divisions, plant screens, photovoltaic arrays and colours are estimated from the drawings, photographs and surveyed height. The slate fan is a simplified detail.",
+    "The west service doors, rear brickwork and paired vents are approximate. The high bridge to Cockcroft shown in older views is absent in the 2022 photographs."
+  ],
+  "lastVerified": "2026-12-26"
+}

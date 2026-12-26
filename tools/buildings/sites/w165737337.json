@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "Trinity Hall · Yard behind Avery Court",
+      "address": "Trinity Hall, Trinity Lane, Cambridge CB2 1TJ",
+      "source": "https://www.trinhall.cam.ac.uk/wp-content/uploads/2026/03/CentralMap2026-v3.pdf#page=1",
+      "windows": "The 2026 visitor plan places a narrow low wing behind H staircase between the west range of Avery Court and the Lodge. TRINH020 is the flat-roofed rectangle on the Clare side."
+    },
+    {
+      "name": "Yard roof from the west",
+      "source": "https://stories.clare.cam.ac.uk/buildings-report/assets/t3TnWQBkYc/scaffolding-2-1252x938.jpeg",
+      "windows": "Clare College, Buildings Report covering the 2019–20 North Range works, opening aerial photograph. Immediately left of the scaffold and beyond the Lodge is a plain dark flat roof with a low rim, below the white wall of the west range. No prominent rooflights are visible."
+    },
+    {
+      "name": "West wall facing the Lodge",
+      "source": "https://stories.clare.cam.ac.uk/clares-buildings-2020-21/assets/HKEcng65u0/north-range-roof-1379x919.jpeg",
+      "windows": "Clare College, Clare’s Buildings 2020–21, North Range roof photograph looking east. Between the Lodge gable and Clare’s chimney stacks the yard wall shows brown masonry, a pale roof edge, a broad dark opening towards the south and a narrow dark strip beneath it."
+    },
+    {
+      "name": "Service yard plan",
+      "source": "https://atlive-wp.s3.eu-west-2.amazonaws.com/wp-content/uploads/2_Site-plan-Credit-Witherford-Watson-Mann.jpg",
+      "windows": "Witherford Watson Mann, Clare College site plan published by Architecture Today on 18 March 2024. The mass immediately north of the Great Hall (3) adjoins Avery Court’s west range. The narrow gap to the Lodge opens southwards."
+    },
+    {
+      "name": "Earlier plan",
+      "source": "https://cambridgeshiregardenstrust.org.uk/wp-content/uploads/2021/05/cgtnewsletter50email.pdf#page=5",
+      "windows": "Cambridgeshire Gardens Trust, newsletter 50, 2021, p. 5 fig. 1. The earlier campus drawing shows the service gap to the Lodge and a separate roof line behind the west range."
+    },
+    {
+      "name": "Material reference for adjoining range",
+      "source": "https://www.bauwelt.de/dl/2098346/52_bis_55_10_Trinity_ub_p1-4.pdf#page=1",
+      "windows": "Bauwelt 11.2024, pp. 52–53. Pale stock, dark sills and white frames are visible on the west side of Avery Court, one building east of this service yard."
+    }
+  ],
+  "issues": [
+    "The roof survey gives 7.1 m. The aerial photographs date from the works described in the reports, with no exact exposure dates. The Lodge and scaffolding obscure much of the ground floor. The lower dark strip is interpreted as glazing. Door position, vents, joinery, the end walls and brick tint are estimates. No occupancy is inferred."
+  ],
+  "lastVerified": "2026-12-26"
+}

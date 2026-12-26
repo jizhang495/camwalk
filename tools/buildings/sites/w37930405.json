@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Peterhouse Master’s Lodge, east side of Trumpington Street",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0009/P9062399.html",
+      "windows": "6 September 2000. Seven bays of pale sashes with six rows of panes on the lower floors and four on the top storey. Dark red brick, stone bands and alternating quoins, basement slots and a deep modillion cornice.",
+      "address": "Trumpington Street"
+    },
+    {
+      "name": "Peterhouse Master’s Lodge, garden and side walls",
+      "source": "https://www.british-history.ac.uk/rchme/cambs/pp156-167",
+      "windows": "RCHME, 1959. The garden repeats the street treatment. Stone courses return on the north, a brick band on the south. Paired eight-panel doors, central side recesses, tiled roofs and a lower north addition.",
+      "address": "Trumpington Street"
+    }
+  ],
+  "issues": [
+    "The mapped garden setback is interpreted as the two-storey addition. Openings off the street, valley and chimney positions are estimates. The entrance steps are set into the footprint and the garden date stone is left unlettered."
+  ],
+  "lastVerified": "2026-12-26"
+}

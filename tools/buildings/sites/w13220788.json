@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "J Staircase, Downing College",
+      "address": "Downing College, Regent Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:J_Block_at_Downing_-_geograph.org.uk_-_434481.jpg",
+      "windows": "Claire Haystead, 15 January 2005. Four pairs of small-pane sash windows flank a bracketed hood, tall arched stair light and oval attic light. Groups of balusters sit above the cornice, with two tall stone stacks behind."
+    },
+    {
+      "name": "K Staircase, Downing College",
+      "address": "Downing College, Regent Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Downing_College,_Cambridge_-_Chapel_(1).JPG",
+      "windows": "The wub, 7 September 2013, and the chapel view of 17 March 2008. The chapel range steps forward at the rusticated corner. Its taller upper sashes have eared stone frames, paired casements above and a solid blocking course."
+    }
+  ],
+  "issues": [
+    "The 2012 visitor plan places J after I at the north-west corner and K between J and the chapel. The college timeline dates the corner buildings to the early 1930s and the chapel to the 1950s.",
+    "Bay spacing is adjusted to the existing two flights of steps in the Quadrangle. The north elevations, concealed roof pitches, stack positions and finish inside the narrow passage are estimates. The chapel ridge and cornice heights follow the neighbouring model."
+  ],
+  "lastVerified": "2026-12-26"
+}

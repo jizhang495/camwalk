@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Austin Building east entrance",
+      "address": "New Museums Site, Pembroke Street, Cambridge, M038",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0009/P9112478.html",
+      "windows": "Cambridge 2000, 11 September 2000. Two broad four-light steel windows over the stone entrance, smaller paired windows to the south, closer-spaced lights between stone courses on the top floor and a tall stair light to the north."
+    },
+    {
+      "name": "Junction with Cockcroft and north gable",
+      "source": "https://www.phase-trans.msm.cam.ac.uk/2021/Dept/index.html",
+      "windows": "H. K. D. H. Bhadeshia’s photographs of 12 September 2020 show the white frames above the cycle racks and two exposed levels of former internal finishes, infilled doors and projecting joist ends on the north wall."
+    },
+    {
+      "name": "Austin stair tower and exposed end",
+      "source": "https://thecambridgeplacebook.com/a-tale-of-two-sites-part-i-new-museums-site/",
+      "windows": "The Cambridge Placebook, published 26 October 2022. The tall west stair light, two upper windows, cream flue, twin north ducts and copper roof are interpreted from views around the old Cavendish court."
+    }
+  ],
+  "issues": [
+    "The photograph from 2000 shows a passage by the east stair. It is represented as closed because there is no corresponding opening in the collision map.",
+    "The surveyed ridge includes roof plant. The lower parapet, stair tower height, copper shoulders, southern bay count and partly obscured western windows are estimates.",
+    "The University Reporter, issue 6835, describes proposed improvements to the temporary end gable. The model retains the exposed finishes seen in 2020–22 pending photographic evidence of the changes."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Revolution Cambridge",
+      "address": "Downing Street, Cambridge CB2 3DS",
+      "source": "https://www.revolution-bars.co.uk/bar/cambridge/",
+      "windows": "The operator identifies the Downing Street bar and roof terrace."
+    },
+    {
+      "name": "Revolution front and rooftop",
+      "source": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/3bac6ab307085cf7ce37910e8700bc15-letting340212.pdf",
+      "windows": "The sale particulars dated May 2025 in the PDF metadata show the whole frontage, doors and roof from above. The lower painted brick range has six upper windows, a glazed terrace and two rolled blinds over smaller panes. Eight windows per tier, a glazed balustrade, a projecting sunburst and a set-back brick penthouse distinguish the western range."
+    },
+    {
+      "name": "James and Bywaters frontage",
+      "source": "https://www.greatercambridgeplanning.org/media/idupd2qv/downing-street.pdf#page=5",
+      "windows": "The 2016 Historic Core Appraisal credits James and Bywaters and gives the 1967 date, two to four storeys and painted brick and cement finishes."
+    },
+    {
+      "name": "Downing Street bar",
+      "source": "https://ratings.food.gov.uk/business/1923802",
+      "windows": "The Food Standards Agency register confirms the operator name and Downing Street address. Its numbering differs from that of the freehold."
+    }
+  ],
+  "issues": [
+    "The particulars use 3–8 Downing Street and the food hygiene register uses 3–7. Both refer to the same trading frontage west of the corner pub.",
+    "The canopy is shown open. The ground-level projection is compressed to the mapped street edge. Storey heights, display fittings, plant, stair head, window heights, rear doors and service elevations are estimates. The pavement furniture and temporary signs are omitted."
+  ],
+  "lastVerified": "2026-12-26"
+}

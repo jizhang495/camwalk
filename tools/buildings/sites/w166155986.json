@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Old Library range, Great Court",
+      "address": "Great Court A, B and C, Trinity College, Cambridge",
+      "source": "https://trinitycollegelibrarycambridge.wordpress.com/2019/02/15/before-the-wren-library/",
+      "windows": "Trinity College Library photograph dated 31 January 2019 by its EXIF, published 15 February. The three storeys have eight bays between the stair turrets. The third and seventh have shallow arched entrances under lamps. Large iron hoppers and downpipes divide the face into pairs of bays."
+    },
+    {
+      "name": "West junction with the Lodge stair",
+      "source": "https://commons.wikimedia.org/wiki/File:The_west_side_of_Great_Court,_Trinity_College,_Cambridge_-_geograph.org.uk_-_765818.jpg",
+      "windows": "7 September 2002. A lighter top floor sits over the strong horizontal string course. Three-light groups give way to pairs in the top row. Short stacks sit behind the long crenellated parapet."
+    },
+    {
+      "name": "East junction with the clock tower",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0001/P1010020.html",
+      "windows": "1 January 2000. The narrow two-light corner bay dies into the western clock turret. Each hood steps down over the outer jambs."
+    },
+    {
+      "name": "Old Library masonry",
+      "source": "https://www.esc.cam.ac.uk/files/woodcock2023buildingstones.pdf#page=13",
+      "windows": "Woodcock’s 2023 survey records the 1964 Ketton refacing."
+    }
+  ],
+  "issues": [
+    "The trees and neighbouring turret mask some of the lowest lights. The lanterns, chimney depths and lead fittings are simplified. Garden lights and courses around the mapped rear projections are estimates."
+  ],
+  "lastVerified": "2026-12-26"
+}

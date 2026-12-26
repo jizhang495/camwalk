@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "No. 3 Parsons Court",
+      "address": "3 Parsons Court",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331899",
+      "windows": "Four sash bays on the upper floors, a panelled doorway with Tuscan pilasters and a pair of hipped roofs. The 2016 Wheeler Street appraisal (p. 1) and the 2025 Corn Exchange design and access statement (part 1, p. 14) show both directions along this gault brick frontage."
+    }
+  ],
+  "issues": [
+    "The mapped outline includes the lower rear wing. Its 6.3 m survey level is retained, with the street rooflines raised to meet two rows of sashes. The hip lengths, service windows, chimney and precise alignment of the pilastered door are inferred.",
+    "The black service wall and doors at the Wheeler Street end are existing street geometry. Windows stop short of those doors. No changes to the private gate or Corn Exchange stairs."
+  ],
+  "lastVerified": "2026-12-26"
+}

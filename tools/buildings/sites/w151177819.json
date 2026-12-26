@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Trinity Hall · Master’s Lodge",
+      "address": "Trinity Hall, Trinity Lane, Cambridge CB2 1TJ",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0009/P9052364.html",
+      "windows": "Cambridge 2000, 5 September 2000. The lawn front has a pale chimney breast, paired gables, three projecting upper bays with crenellated heads, and a garden door between narrow lights. The photograph is catalogued under Library Court. Its long elevation and lawn fit the west garden front."
+    },
+    {
+      "name": "Library Court entrance",
+      "source": "https://cambridgeshiregardenstrust.org.uk/wp-content/uploads/2021/05/cgtnewsletter50email.pdf#page=7",
+      "windows": "Cambridgeshire Gardens Trust, newsletter 50, 2021, p. 7 fig. 11. Beside the gateway to Fellows’ Garden, the Lodge has two broad groups of six lights, a smaller attic opening and a pointed door to the left."
+    },
+    {
+      "name": "Lodge and Fellows’ Garden",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1000634",
+      "windows": "Historic England NHLE 1000634 locates the private garden to the west. The court door is at the mapped vertex (−154.53, −179.77)."
+    },
+    {
+      "name": "Service wing",
+      "source": "https://www.trinhall.cam.ac.uk/wp-content/uploads/2026/03/CentralMap2026-v3.pdf#page=1",
+      "windows": "The 2026 college plan indicates a lower service wing on the east and a return toward the guest rooms."
+    }
+  ],
+  "issues": [
+    "The photograph-to-elevation match is inferred from the court plan, garden and roof form. The garden frontage ends where the measured roof falls away toward Clare. Bay depths, profiles, steps, attic heights and the less visible service faces are estimated, including the doors in the service yard."
+  ],
+  "lastVerified": "2026-12-26"
+}

@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Old College Office, court turret",
+      "address": "South side of the Great Gate, Trinity College, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Great_Gate,_Trinity_College,_Cambridge_(inside).jpg",
+      "windows": "Hans Wolff’s view from Great Court, 30 March 2008. The southern octagonal stair is blind on this face. Pale quoins break up weathered brickwork between narrow stone strings. A single iron lantern hangs over the pale base."
+    },
+    {
+      "name": "Office location at the gate",
+      "source": "https://www.trin.cam.ac.uk/news/lizzie-and-ellies-top-tips-for-admissions-interviews/",
+      "windows": "The College places the Old College Office opposite the Porters’ Lodge. The mapped upper layer overlaps the Great Gate and the eastern range."
+    }
+  ],
+  "issues": [
+    "The underlying Great Court range w151179441 already supplies the lower walls. TrinityPhoto supplies the tower body and both street turrets. This model adds the south-west turret only and suppresses the duplicate upper-layer shell.",
+    "The hidden three vertices above the roof, quoin lengths and lantern dimensions are inferred. The string heights match the existing street turrets."
+  ],
+  "lastVerified": "2026-12-26"
+}

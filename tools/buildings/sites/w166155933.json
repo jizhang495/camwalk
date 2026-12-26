@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "Trinity College · Bishop’s Hostel D",
+      "address": "Bishop’s Hostel, Trinity College",
+      "source": "https://prod5.assets-cdn.io/event/11717/assets/8283092110-e69ba9e937.pdf#page=1",
+      "windows": "The plan identifies D as the small separate western range between New Court and A–C. Its stair projects to the east."
+    },
+    {
+      "name": "Hostel additions by Garret Hostel Lane",
+      "source": "https://www.greatercambridgeplanning.org/media/k14fr2v5/garret-hostel-lane.pdf#page=5",
+      "windows": "The historic core appraisal records two storeys over basements, red brick and tile for Blomfield’s 1876–78 new ranges. These provide a material reference for D."
+    },
+    {
+      "name": "Comparison with the neighbouring lane range",
+      "source": "https://www.geograph.org.uk/photo/6103733",
+      "windows": "John Sutton’s 29 March 2019 photograph shows the neighbouring Trinity range on the right. The small paired basement openings, dark downpipes, iron window guards and pale projecting sills inform the treatment of D."
+    },
+    {
+      "name": "D range brick and dressings",
+      "source": "https://www.esc.cam.ac.uk/files/woodcock2023buildingstones.pdf#page=13",
+      "windows": "Nigel Woodcock’s January 2023 Building Stones of Cambridge Colleges records red brick and Ketton dressings for all the Bishop’s Hostel ranges."
+    },
+    {
+      "name": "Blomfield’s ranges and stair projection",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/7/72/The_architectural_history_of_the_University_of_Cambridge_%28IA_architecturalhis04will%29.pdf#page=92",
+      "windows": "Willis and Clark, The Architectural History of the University of Cambridge (1886), volume IV, plate 24, figure 9. The plan distinguishes the separate western range and its central projection towards the older hostel. Individual window openings are unresolved."
+    },
+    {
+      "name": "Former stables site",
+      "source": "https://archive.org/details/architecturalhis02will/page/560/mode/2up",
+      "windows": "Willis and Clark, volume II, page 560, date the two new red brick ranges on the stables site to 1876–78."
+    }
+  ],
+  "issues": [
+    "No clear dated photograph of D itself was found. The stair door, grouping of casements, ironwork and chimneys are estimates using the adjacent range and the measured 9.4 m eaves and 11.9 m ridge.",
+    "The columned entrance in the 4 September 2000 photograph at https://www.cambridge2000.com/cambridge2000/html/0009/P9042343.html belongs to the older A–C hostel across the gap."
+  ]
+}
