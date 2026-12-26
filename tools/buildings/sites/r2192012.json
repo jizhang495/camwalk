@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Whittle Laboratory",
+      "address": "1 J J Thomson Avenue, Cambridge CB3 0DY",
+      "source": "https://www.geograph.org.uk/photo/6069498",
+      "windows": "The 21 February 2019 west view shows four tall narrow lights with cross rails between brick piers, a deep brick head, two lines of lettering at the right and a fan on a V support at the left. The 6 May 2022 photograph shows the yard and the silver louvres of the north hall. https://www.geograph.org.uk/photo/7720686"
+    },
+    {
+      "name": "Whittle Laboratory high-speed hall and offices",
+      "source": "https://democracy.cambridge.gov.uk/documents/g384/Public%20reports%20pack%2028th-Oct-2010%2019.30%20West%20Central%20Area%20Committee.pdf?T=10#page=65",
+      "windows": "The 28 October 2010 council papers for 10/0822/FUL locate the tunnel extension in the north-west and the smaller brick extension in the east. See the plan on printed page 61 and paragraphs 8.7–8.11 for aluminium, louvres and ventilation turrets. The 2020 report places the site east of J J Thomson Avenue, south of Madingley Road. It describes single-storey offices beyond the entrance between two double-height halls. https://democracy.cambridge.gov.uk/documents/s49998/191763FUL%20-%20Report.pdf#page=3"
+    }
+  ],
+  "issues": [
+    "The map shows the laboratory before redevelopment. The 2020 plans proposed retaining the halls, removing offices and extending west across the old approach. Trinity Hall dates the opening of the New Whittle Laboratory to 20 July 2026. A current model needs revised footprints and access routes. https://www.trinhall.cam.ac.uk/news/trinity-hall-expertise-help-shape-cambridges-new-whittle-laboratory/",
+    "The survey supplies the 9 m hall datum. The 8.26 m north hall, 4.18 m offices, roof divisions and turrets are estimates. The fan, lettering and lights are scaled from the west photographs. The unobstructed camera looks towards this wall from the west. The entrance aligns with the end of the mapped path in the yard. Its details, the office glazing and the openings and grilles on the other elevations and in both courts are inferred."
+  ]
+}
