@@ -218,7 +218,11 @@ function ground(k: Kit, f: Front) {
     })
   // Lead over the ledge on the lane side and along the front
   const y = second + 0.08
-  const ledge = (p: P2, q: P2, s: P2) => k.tri([p[0], y, p[1]], [q[0], y, q[1]], [s[0], y, s[1]], lead)
+  const ledge = (p: P2, q: P2, s: P2) => {
+    const up = (s[1] - p[1]) * (q[0] - p[0]) - (q[1] - p[1]) * (s[0] - p[0]) < 0
+    const [u, v] = up ? [q, s] : [s, q]
+    k.tri([p[0], y, p[1]], [u[0], y, u[1]], [v[0], y, v[1]], lead)
+  }
   for (let i = 1; i < bend.length; i++) ledge([upper - 0.4, front0 - 0.4], bend[i], bend[i - 1])
   ledge([0, front0 - 0.05], bend[0], [0, 0])
   ledge([0, front0 - 0.05], [upper - 0.4, front0 - 0.4], bend[0])
