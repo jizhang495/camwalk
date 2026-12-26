@@ -23,6 +23,7 @@ import { raisedCeilings } from './sidgwickRaisedPlan'
 import { memorialCeilings } from './memorialPlan'
 import { newCourtCeilings } from './newCourtPlan'
 import { fisherCeilings } from './fisherPlan'
+import { grantaCeilings } from './grantaPlan'
 import { crippsCeilings } from './crippsPlan'
 import { timberId, timberJetty, timberRing } from './bridgeRowPlan'
 import { economicsCeilings } from './economicsPlan'
@@ -377,6 +378,8 @@ overhead.push(...timberCeilings)
   const floor = terrainHeight(...arcadeCeiling[0])
   overhead.push({ roof: arcadeCeiling, low: floor + kingStreetArcade.head, high: floor + 5.9 })
 }
+// The first floor over the carriage way beside The Granta.
+overhead.push(...grantaCeilings)
 // The rooms over the lane and the passage of Napier Street.
 overhead.push(...napierCeilings)
 

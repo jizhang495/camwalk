@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Road front with the carriage way",
+      "source": "https://www.geograph.org.uk/photo/6438338",
+      "windows": "John Sutton's view of 10 April 2020 and JThomas's of 10 June 2017 at https://www.geograph.org.uk/photo/5426559 show the white shopfront with two sashes and a teal door, four twelve-pane sashes above, the open way beside the pub and one slate roof over both."
+    }
+  ],
+  "issues": [
+    "The first floor and the roof run 3.8 m past the mapped outline to the wall of The Granta, as in the photographs and the 1 m laser survey.",
+    "No view shows the back. Its windows and its door are estimates, as is the ceiling of the way.",
+    "No tenant or house number is confirmed, so none is given."
+  ],
+  "lastVerified": "2026-12-26"
+}

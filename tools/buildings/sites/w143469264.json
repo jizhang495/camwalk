@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Gable and south front to Newnham Road",
+      "address": "The Granta, 14 Newnham Terrace, Newnham Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6438338",
+      "windows": "John Sutton's view of 10 April 2020 shows the gambrel gable with four arched openings, the black letters, the picture sign, the gate piers and the wall with railings. JThomas's view of 10 June 2017 at https://www.geograph.org.uk/photo/5426559 and N Chadwick's of 28 May 2014 at https://www.geograph.org.uk/photo/4124303 show the four bays of the south front, the porch, the sunk panels and the dormers. The undated view of 1925 at https://capturingcambridge.org/newnham/newnham-road/14-newnham-road-granta-hotel-inn/ gives the bays without planting."
+    },
+    {
+      "name": "Verandah and east gable to the mill pit",
+      "source": "https://www.geograph.org.uk/photo/2700959",
+      "windows": "Roger Kidd's views of 17 November 2011 (also https://www.geograph.org.uk/photo/2701041) and John Sutton's of 15 May 2020 at https://www.geograph.org.uk/photo/6474041 show the white timber verandah in five bays, the brick wall of the boathouse with its hatches, the stage, both stairs, the pond wall and the attic casement. https://www.geograph.org.uk/photo/6740718 (28 January 2021) shows the sheds and the pontoon, and https://www.geograph.org.uk/photo/7498554 (23 May 2023) the dark board and the blue shades."
+    }
+  ],
+  "issues": [
+    "Roof levels follow the 1 m laser survey. Window sizes and places are scaled from photographs by eye, good to about 0.2 m.",
+    "No view shows the north wall, the kitchen or the inside of the verandah. Their windows and doors are estimates.",
+    "The picture of the hanging sign is only hinted at in plain colours. The menu boards carry no text.",
+    "The terrace behind the pub stands 2.2 m over the river as in the photographs. Its outline, the yard fence and the paving are estimates.",
+    "Porch, stairs, terrace, stage and pontoon stand outside the mapped outline."
+  ],
+  "lastVerified": "2026-12-26"
+}
