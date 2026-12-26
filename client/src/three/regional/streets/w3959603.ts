@@ -28,10 +28,10 @@ import type { StreetStudy } from '../streetStudies'
 // w430813315, side and rear windows, the depth of the gardens, their fences and
 // all of the bungalow but its walls and roof. The map has the fronts of the first
 // eight on the west side 1.5 to 2.5 m too far back. They stay where it has them.
-const red = 'brick:#9c5340',
-  bright = 'brick:#ad6047',
-  scarlet = 'brick:#b04a35',
-  pale = 'gault:#c2b492',
+const red = 'brick:#ab7560',
+  bright = 'brick:#b98468',
+  scarlet = 'brick:#b85c47',
+  pale = 'gault:#c6b18b',
   brown = 'gault:#a4926d',
   stone = 'render:#ebe8df',
   white = '#ebe8df',
@@ -82,7 +82,7 @@ const common = {
   upperWindows: two,
   gutter: black,
   paving: 'tiles',
-  gardenWall: 'brick:#7e5546',
+  gardenWall: 'brick:#8a6a5b',
 } satisfies Partial<HomeRow>
 const east = { ...common, edge: 2 } satisfies Partial<HomeRow>
 const west = { ...common, edge: 0 } satisfies Partial<HomeRow>
@@ -381,7 +381,7 @@ export default {
         [
           'w134023658',
           'L',
-          { paint: crimson, gardenWall: 'brick:#8d5f4b', outrigger: { two: 5.5, eaves: 5.6 } },
+          { paint: crimson, gardenWall: 'brick:#98715f', outrigger: { two: 5.5, eaves: 5.6 } },
         ],
         ['w430376238', 'R', { paint: '#1f3a36', gardenWall: 'gault:#b3a27c', outrigger: { two: 5.5, one: 2 } }],
       ],
@@ -484,11 +484,11 @@ export default {
       bandOn: 'front',
       dentil: red,
       cogged: 'eaves',
-      gardenWall: 'brick:#7e4f40',
+      gardenWall: 'brick:#8c6555',
       yard: plot(6.5),
       homes: [
         ['w134025111', 'R', { paint: '#8c2b2e', outrigger: { two: 3, one: 1 } }],
-        ['w430376580', 'L', { paint: navy, sides: 'brick:#7e5a48', outrigger: { two: 3, one: 1 } }],
+        ['w430376580', 'L', { paint: navy, sides: 'brick:#8f7562', outrigger: { two: 3, one: 1 } }],
         ['w134025097', 'R', { paint: blue, dentil: brown, cogged: 'none', outrigger: { two: 3, one: 1 } }],
       ],
     },
@@ -522,7 +522,8 @@ export default {
       ],
       paint: '#6b4a33',
       garden: 'open',
-      drive: 'front',
+      drive: 'full',
+      plot: 5,
       paving: 'gravel',
       homes: [
         [
@@ -614,7 +615,7 @@ export default {
       cogged: 'eaves',
       heads: [2.45, 5.6],
       loft: ['box', 'lights'],
-      gardenWall: 'brick:#73503f',
+      gardenWall: 'brick:#806251',
       yard: plot(15),
       homes: [
         ['w134025086', 'R', { paint: '#2f7f6d', outrigger: { two: 5.5, one: 2.5 } }],
@@ -678,7 +679,7 @@ export default {
       stack: 'far',
       loft: ['light'],
       garden: 'wall',
-      gardenWall: 'brick:#7e5546',
+      gardenWall: 'brick:#8a6a5b',
       paving: 'flags',
       drive: 'none',
       homes: [['w134025101', 'L', { door: 1.08, paint: door, rear: [5.6, 6.5, 'shed'] }]],
