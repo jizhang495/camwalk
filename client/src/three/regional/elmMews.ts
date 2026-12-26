@@ -11,7 +11,7 @@ import { slope } from './wesleyCourt'
 // Pale buff brick with flush joints under seamed zinc. Each low gable has its ridge to one side.
 // Heights are estimates from the photographs, because the height survey of 2022 is older than the
 // homes. So are all openings away from the lane. The architect was not found.
-const buff = 'stock:#f1f3ec',
+const buff = 'stock:#f4faff',
   zinc = 'metal:#8f999f',
   fold = 'metal:#7c868c',
   stone = 'matte:#e6e0d1',
@@ -254,12 +254,12 @@ const homes: Record<string, Home> = {
   w1189978367: {
     edge: 1,
     parts: [
-      front(0, 4.96, -7.45, { open: { front: [window(1.35, 0.95, 0.85, 2.3)] } }),
-      front(4.97, 9.94, -7.3, {
+      front(0, 4.96, -7.65, { open: { front: [window(1.35, 0.95, 0.85, 2.3)] } }),
+      front(4.97, 9.94, -7.55, {
         open: { front: [window(1.35, 0.95, 0.85, 2.3)], right: [window(3.4, 1.4, 0.4, 2.1)] },
       }),
       {
-        box: [-4.36, 13.93, -7.3, -12.42],
+        box: [-4.36, 13.93, -7.5, -12.42],
         run: 'along',
         eaves: [2.6, 2.5],
         ridge: 3.6,
@@ -415,7 +415,7 @@ const homes: Record<string, Home> = {
       ]
       for (let i = 1; i < ring.length; i++) {
         const [a, b] = [ring[i - 1], ring[i]]
-        brick(k, a, b, 3.15, 5.35, i === 1 ? 'glass:#46525a' : 'matte:#8f999f')
+        brick(k, a, b, 3.15, 5.35, i === 1 ? 'glass:#46525a' : 'matte:#6f787e')
       }
       for (const y of [3.15, 5.35]) {
         const p = ring.map(([x, w]): Point => [x, y, w])

@@ -236,14 +236,17 @@ function paint(
     // Gardens: gravel, earth or slabs, with a paved path and a step at each door.
     plots.forEach(({ l, w, doors }, i) => {
       const parts = w > 8 ? 2 : 1
+      let bed = -Infinity
       for (let j = 0; j < parts; j++) {
         const a = l + (w * j) / parts,
           b = a + w / parts,
-          m = (a + b) / 2
+          m = (a + b) / 2,
+          y = grade(m, 0.8) + 0.02
+        bed = Math.max(bed, y)
         floor(
           k,
           [a, b, 0, deep(m) - 0.1],
-          grade(m, 0.8) + 0.02,
+          y,
           ['aggregate:#c2b294', 'grass:#83805c', 'pavement:#aaa191'][(i + j) % 3]
         )
       }
@@ -251,7 +254,7 @@ function paint(
         const u = l + at,
           ground = grade(u, 0.8),
           top = foot(u)
-        floor(k, [u - 0.5, u + 0.5, 0, deep(u) + 0.2], ground + 0.035, 'pavement:#b9b2a3')
+        floor(k, [u - 0.5, u + 0.5, 0, deep(u) + 0.2], Math.max(ground, bed) + 0.03, 'pavement:#b9b2a3')
         if (top - ground > 0.2) flight(k, u, 1.16, 0.14, top, Math.max(base, ground), 0.27)
       }
     })
