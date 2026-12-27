@@ -1,7 +1,19 @@
+import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { mallPiers } from './mallShops'
+import { cream } from './floor'
+import { first, second, type Slab } from './levels'
 import { mallFar, mallNear } from './plan'
+import {
+  bridgeSpan,
+  crossingHead,
+  galleryDepth,
+  galleryHead,
+  galleryStrip,
+  libraryOpening,
+  mallPiers,
+  northReturn,
+} from './upperGalleries'
 
 // First-floor colonnades and bridges w1539977595/96. The upper crossing
 // w1541037816 ends at the John Lewis court. Only one deck meets Lion Yard.
@@ -13,11 +25,48 @@ const buff = 'portland:#f6d8ac',
   casing = '#333943',
   soffit = '#fff4de',
   lamp = '!#fff1ce'
-const deck = 5.12,
-  upper = 10.08,
-  depth = 2.8
 
-// Small high details, especially the pickets, need just two triangles.
+function horizontal(k: Kit, points: Slab['points'], y: number, colour: string) {
+  k.convexGround(
+    points.map(([x, s]) => [x, -s]),
+    y,
+    colour
+  )
+}
+
+// Work from the actual slab corners, so that stone courses end on their
+// seams even where a crossing meets the two converging galleries.
+export function galleryPaving(k: Kit, points: Slab['points'], y: number) {
+  const [a, b, c, d] = points
+  const length = (p: Vec2, q: Vec2) => Math.hypot(p[0] - q[0], p[1] - q[1])
+  const w = (length(a, b) + length(c, d)) / 2,
+    h = (length(b, c) + length(a, d)) / 2
+  const columns = Math.max(1, Math.round(w / (w > h ? 1.04 : 0.68))),
+    rows = Math.max(1, Math.round(h / (w > h ? 0.68 : 1.04)))
+  const next = rng(Math.floor(a[0] * 7919 + a[1] * 997 + y * 1069))
+  function at(u: number, v: number): [number, number, number] {
+    const x = a[0] + (b[0] - a[0]) * u,
+      s = a[1] + (b[1] - a[1]) * u
+    return [x + (d[0] + (c[0] - d[0]) * u - x) * v, y, -s - (d[1] + (c[1] - d[1]) * u - s) * v]
+  }
+  horizontal(k, points, y - 0.006, '#967d69')
+  const shade = (t: number) => 0.74 + 0.4 * Math.sin(Math.PI * t)
+  for (let i = 0; i < columns; i++) {
+    const l = i / columns + 0.0015 / w,
+      r = (i + 1) / columns - 0.0015 / w
+    for (let j = 0; j < rows; j++) {
+      const lo = j / rows + 0.0015 / h,
+        hi = (j + 1) / rows - 0.0015 / h
+      const tint = 'enamel:' + cream[Math.floor(next(cream.length))]
+      const p = at(l, lo),
+        q = at(r, hi)
+      k.tri(p, at(r, lo), q, tint, undefined, [shade(lo), shade(lo), shade(hi)])
+      k.tri(p, q, at(l, hi), tint, undefined, [shade(lo), shade(hi), shade(hi)])
+    }
+  }
+}
+
+// Two triangles carry the shading across a sheet of glazing or screen.
 function panel(
   k: Kit,
   x: number,
@@ -43,8 +92,15 @@ export function galleryRail(k: Kit, width: number, deckY: number, lit = false) {
   k.box(0, deckY + 1.1, 0.018, width, 0.058, 0.092, '#b67945')
   for (let i = 1; i < count; i++) {
     const x = width * (i / count - 0.5)
-    if (i % 10) panel(k, x, 0.018, 0.021, deckY + 0.12, deckY + 1.08, bronze)
-    else {
+    if (i % 10) {
+      // A pair of crossed strips keeps the pickets visible end-on from
+      // the handrail without paying for a solid box for every upright.
+      const low = deckY + 0.12,
+        high = deckY + 1.08
+      panel(k, x, 0.018, 0.021, low, high, bronze)
+      k.tri([x, low, 0.006], [x, low, 0.03], [x, high, 0.03], bronze)
+      k.tri([x, low, 0.006], [x, high, 0.03], [x, high, 0.006], bronze)
+    } else {
       k.box(x, deckY + 0.343, 0.053, 0.077, 1.479, 0.131, bronze)
       if (lit) k.box(x, deckY + 0.736, 0.121, 0.036, 0.49, 0.013, lamp)
     }
@@ -52,22 +108,19 @@ export function galleryRail(k: Kit, width: number, deckY: number, lit = false) {
 }
 
 function crossDeck(k: Kit, a: number, b: number, y: number) {
-  const span: Vec2[] = [
-    [a, -mallNear(a)],
-    [b, -mallNear(b)],
-    [b, -mallFar(b)],
-    [a, -mallFar(a)],
-  ]
+  const span = bridgeSpan(a, b)
   const below = y - 0.57
-  k.convexGround(span, below + 0.024, soffit)
-  k.convexGround(span, y, '#dfc092')
+  horizontal(k, span, below + 0.024, soffit)
+  galleryPaving(k, span, y)
   for (const edge of [-1, 1]) {
     // Keep the far guard inside the stone reveal at Lion Yard.
     const x = edge < 0 ? a : Math.min(b, 71.65),
       width = mallFar(x) - mallNear(x)
     k.at(x - edge * 0.129, 0, -mallNear(x) - width / 2, (edge * Math.PI) / 2, () => {
       k.box(0, below + 0.096, 0.065, width, 0.154, 0.128, soffit)
-      galleryRail(k, width, y, true)
+      const start = x === 71.65 ? mallNear(72) - mallNear(x) : 0,
+        end = x === 71.65 ? mallFar(x) - libraryOpening : 0
+      k.at((start - end) / 2, 0, 0, 0, () => galleryRail(k, width - start - end, y, true))
     })
   }
   // Short groups of acoustic panels, two rows either side of the downlights.
@@ -118,34 +171,11 @@ function blade(k: Kit, name: string) {
   }
 }
 
-// Warm flashes of the recessed first-floor shop windows through the rails.
-function shop(k: Kit, w: number, index: number, cinema: boolean) {
-  const colour = cinema ? '#66312f' : ['#637783', '#dcbd89', '#afa29b', '#4e515d'][index % 4]
-  panel(k, 0, 0, w, deck, 8.68, colour, 0.55, 1.24)
-  const count = Math.round(w / 1.55),
-    pitch = w / count
-  for (let i = 0; i < count; i++) {
-    const x = (i + 0.5) * pitch - w / 2
-    const inset = cinema ? '#351f24' : i % 2 ? '#847060' : '#a9a59e'
-    panel(k, x, 0.026, pitch - 0.048, deck, 7.92, inset, 0.37, 0.91)
-    if (cinema) {
-      // Brass-edged poster cases against the dark red cinema foyer.
-      panel(k, x, 0.066, 1.09, 5.68, 7.34, '#c99965')
-      panel(k, x, 0.079, 1.024, 5.72, 7.3, i % 2 ? '#80413c' : '#366269')
-      panel(k, x, 0.086, 0.68, 7.06, 7.16, '#ffefca')
-    }
-    panel(k, x, 0.094, 0.21, 8.23, 8.27, lamp)
-  }
-  k.box(0, 7.92, 0.081, w, 0.058, 0.063, bronze)
-  k.box(0, 6.52, 0.124, w - 0.18, 2.77, 0.012, 'plateGlass:#dce9ee')
-  for (const side of [-1, 1]) k.box(side * (w / 2 - 0.078), 6.9, 0.136, 0.156, 3.56, 0.34, buff)
-}
-
 // On the right, tall blue-grey windows with slotted oak reveals. On the
 // Everyman side groups of three projecting lights sit on deep stone piers.
 // https://www.greatercambridgeplanning.org/media/1v1i0wsz/lion-yard-and-the-grand-arcade.pdf#page=1
 function lights(k: Kit, w: number, far: boolean, glass: string) {
-  k.box(0, 8.88, -0.18, w, 0.4, 0.4, far ? shadow : casing)
+  k.box(0, 8.874, -0.18, w, 0.412, 0.4, far ? shadow : casing)
   if (far) {
     k.box(0, 10.72, -0.27, w, 3.28, 0.214, shadow)
     const pitch = (w - 0.47) / 3
@@ -173,6 +203,56 @@ function lights(k: Kit, w: number, far: boolean, glass: string) {
   }
 }
 
+// The downlights are recessed flush with the plaster, in pairs opposite
+// the shop windows. Reserve the acoustic panels for the crossing bridges.
+// https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/912eb9002c357e108ed2bac70214850a-letting33570.pdf#page=10
+export function galleryLights(k: Kit, x: number, y: number, s: number) {
+  for (const u of [x - 0.23, x + 0.23]) {
+    for (const [radius, height, tint] of [
+      [0.068, y - 0.006, casing],
+      [0.051, y - 0.009, lamp],
+    ] as const) {
+      k.convexGround(
+        [
+          [u - radius, -s - radius],
+          [u + radius, -s - radius],
+          [u + radius, -s + radius],
+          [u - radius, -s + radius],
+        ],
+        height,
+        tint
+      )
+    }
+  }
+}
+
+// The turns at the ends of the gallery expose the backs of two bays.
+// Continue the limestone and inset a timber grille under the soffit.
+function returnWall(k: Kit, x: number, s: number, deck: number, head: number) {
+  k.at(x, 0, -s - galleryDepth / 2, -Math.PI / 2, () => {
+    k.box(0, deck + 0.117, 0.017, galleryDepth, 0.234, 0.035, 'stone:#8e7869')
+    const y = head - 0.71
+    panel(k, 0, 0.007, 2.18, y, y + 0.462, casing)
+    for (let i = 0; i < 7; i++)
+      panel(k, 0, 0.019, 2.14, y + 0.021 + i * 0.062, y + 0.062 + i * 0.062, '#bd8550', 0.72, 1.24)
+    for (const side of [-1, 1]) k.box(side * 1.098, y + 0.231, 0.018, 0.056, 0.462, 0.048, '#a16e45')
+  })
+}
+
+// The screen over Starbucks and Hobbs turns into the crossing gallery.
+// Work from floor level, with the public side on +Z.
+export function galleryScreen(k: Kit, w: number, height: number) {
+  k.box(0, height / 2 - 0.28, -0.04, w, height + 0.58, 0.08, buff)
+  k.box(0, 0.24, 0.014, w, 0.48, 0.043, 'stone:#8e7869')
+  const count = Math.ceil(w / 1.42),
+    pitch = w / count
+  for (let i = 0; i < count; i++) {
+    const x = (i + 0.5) * pitch - w / 2
+    panel(k, x, 0.019, pitch - 0.068, 0.52, height - 0.13, 'perforated:#aab7c2', 0.84, 1.48)
+    k.box(x - pitch / 2, height / 2 + 0.16, 0.028, 0.062, height - 0.32, 0.059, '#b98455')
+  }
+}
+
 function colonnade(k: Kit, far: boolean, glass: string) {
   const edge = far ? mallFar : mallNear,
     side = far ? 1 : -1,
@@ -181,63 +261,68 @@ function colonnade(k: Kit, far: boolean, glass: string) {
     const x = (a + b) / 2
     k.at(x, 0, -edge(x) - side * offset, yaw, () => draw(Math.hypot(b - a, edge(b) - edge(a))))
   }
-  function slab(a: number, b: number, y: number) {
-    const s = edge(a),
-      t = edge(b)
-    k.convexGround(
-      [
-        [a, -s],
-        [b, -t],
-        [b, -t - side * depth],
-        [a, -s - side * depth],
-      ],
-      y,
-      soffit
-    )
+  // The near landing through x=24 belongs to the escalator lobby.
+  const start = far ? 12 : 24,
+    ceiling = far ? 15.5 : start
+  galleryPaving(k, galleryStrip(start, 72, far), first)
+  horizontal(k, galleryStrip(ceiling, 72, far), galleryHead, soffit)
+  const pairs = Math.round((72 - ceiling) / 2.76)
+  for (let i = 0; i < pairs; i++) {
+    const x = ceiling + ((72 - ceiling) * (i + 0.5)) / pairs
+    galleryLights(k, x, galleryHead, edge(x) + side * 1.48)
   }
-
-  slab(12, 72, deck)
-  slab(12, 15.5, upper - 0.546)
-  slab(12, 15.5, upper)
-  slab(15.5, 72, 8.68)
+  if (far) {
+    const landing = galleryStrip(12, 15.5, true)
+    horizontal(k, landing, second - 0.546, soffit)
+    galleryPaving(k, landing, second)
+    horizontal(k, landing, crossingHead, soffit)
+    galleryLights(k, 13.75, crossingHead, edge(13.75) + 1.4)
+    k.box(
+      15.5,
+      (crossingHead + galleryHead) / 2,
+      -edge(15.5) - 1.395,
+      0.2,
+      crossingHead - galleryHead,
+      2.81,
+      buff
+    )
+    k.box((northReturn + 72) / 2, 6.9, -edge(72) - galleryDepth / 2, 72 - northReturn, 3.56, galleryDepth, buff)
+    returnWall(k, 15.4, edge(15.5), second, crossingHead)
+    returnWall(k, northReturn, edge(72), first, galleryHead)
+    wall(12, 15.4, galleryDepth, (w) => {
+      panel(k, 0, 0, w, galleryHead, second - 0.57, shadow)
+      k.at(0, second, 0, 0, () => galleryScreen(k, w, crossingHead - second))
+    })
+  }
   wall(12.11, 71.89, 0, (w) => {
     k.box(0, 4.48, -0.144, w, 0.48, 0.35, soffit)
+  })
+  wall(15.5, 71.89, 0, (w) => {
     k.box(0, 12.93, -0.194, w, 1.14, 0.412, buff)
     k.box(0, 13.423, -0.015, w, 0.154, 0.25, buff)
   })
-  wall(15.37, 68.13, 0, (w) => galleryRail(k, w, deck))
-  wall(12, 72, depth, (w) => {
-    panel(k, 0, 0, w, 4.72, deck, shadow)
-    panel(k, 0, 0, w, 8.68, 13.5, shadow)
-  })
+  wall(15.37, 68.13, 0, (w) => galleryRail(k, w, first))
+  wall(start, 72, galleryDepth, (w) => panel(k, 0, 0, w, 4.72, first, shadow))
+  wall(far ? 15.4 : start, 72, galleryDepth, (w) => panel(k, 0, 0, w, galleryHead, 13.5, shadow))
   for (const x of [12, 72]) {
-    // At Sunglass Hut the next gallery turns behind this pier. A full
-    // depth return would cut through its railings above the shop.
-    const back = x === 12 && !far ? 1.07 : depth
-    k.box(
-      x === 12 ? 12.112 : 71.888,
-      8.87,
-      -edge(x) - (side * (back - 0.144)) / 2,
-      0.224,
-      9.26,
-      back + 0.144,
-      buff
-    )
+    // Keep both passages into Lion Yard and both atrium joins open.
+    k.box(x === 12 ? 12.112 : 71.888, 4.68, -edge(x) - side * 0.127, 0.224, 0.86, 0.54, buff)
+    if (x === 72) k.box(71.848, 11.082, -edge(x) - side * 0.127, 0.304, 4.836, 0.54, buff)
   }
-  k.box(15.5, 10.52, -edge(15.5) - side * 1.36, 0.202, 3.68, 2.74, buff)
 
   // Follow the physical piers beneath the gallery. The large first-floor
   // cinema spans three bays. Unverified and changing tenants stay unmarked.
   const stops = far ? [...mallPiers.far, 71.74] : mallPiers.near
   const signs = far
     ? ['', 'PHASE EIGHT', 'RIGBY & PELLER', 'EVERYMAN', 'EVERYMAN', 'EVERYMAN']
-    : ['', '', 'TOWNHOUSE', 'THÉRAPIE CLINIC', 'ELEM HAIR', 'FACEGYM', 'RASPBERRY PI', 'POLARN O. PYRET']
+    : ['', '', 'TOWNHOUSE', 'THÉRAPIE CLINIC', 'ELEM HAIR', 'FACEGYM', '', 'POLARN O. PYRET']
   for (const [i, x] of stops.entries()) {
     const name = signs[i]
     wall(x, x, 0, () => {
       const end = !i || i === stops.length - 1
-      if (far || end) {
-        k.box(0, 8.34, -0.154, end ? 0.314 : 0.5, 8.2, 0.554, buff)
+      if (end) return
+      if (far) {
+        k.box(0, 8.34, -0.154, 0.5, 8.2, 0.554, buff)
         if (!name) {
           k.box(0, 7.85, 0.178, 0.198, 0.462, 0.14, bronze)
           k.box(0, 7.616, 0.192, 0.134, 0.016, 0.079, lamp)
@@ -247,7 +332,6 @@ function colonnade(k: Kit, far: boolean, glass: string) {
     })
     if (i === stops.length - 1) continue
     const next = stops[i + 1]
-    wall(i ? x : 12.12, i === stops.length - 2 ? 71.88 : next, depth, (w) => shop(k, w, i, name === 'EVERYMAN'))
     wall(Math.max(x, 15.5), next, 0, (w) => lights(k, w, far, glass))
   }
 }
@@ -282,10 +366,18 @@ function endWall(k: Kit, glass: string) {
 export function mallGallery(k: Kit, night = false, rain = false) {
   const glass = night ? 'glass:#4b5065' : rain ? 'glass:#8493a2' : 'glass:#89acc3'
   for (const far of [false, true]) k.later(() => colonnade(k, far, glass))
-  crossDeck(k, 12, 15.5, deck)
-  crossDeck(k, 12, 15.5, upper)
-  crossDeck(k, 68, 72, deck)
+  crossDeck(k, 12, 15.5, first)
+  crossDeck(k, 12, 15.5, second)
+  crossDeck(k, 68, 72, first)
   const centre = (mallNear(12) + mallFar(15.5)) / 2
-  k.box(13.75, 12.94, -centre, 3.5, 1.12, mallFar(15.5) - mallNear(12), buff)
+  k.box(13.75, (13.5 + crossingHead) / 2, -centre, 3.5, 13.5 - crossingHead, mallFar(15.5) - mallNear(12), buff)
+  // Keep the deep stone transoms above the rails. The ceiling steps up
+  // between them, giving the upper crossing full walking headroom.
+  for (const x of [12.08, 15.42]) {
+    const lo = mallNear(x),
+      hi = mallFar(x)
+    k.box(x, (crossingHead + 12.36) / 2, -(hi + lo) / 2, 0.172, crossingHead - 12.36, hi - lo, buff)
+  }
+  for (let i = -2; i <= 2; i++) galleryLights(k, 13.75, crossingHead, centre + i * 2.94)
   endWall(k, glass)
 }

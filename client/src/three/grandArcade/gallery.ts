@@ -1,6 +1,9 @@
-import { bridgeSoffit, bridgeStart, hallEnd, hallHalf, hallSpring, hallStart } from '../arcadePlan'
+import { bridgeStart, hallEnd, hallHalf, hallSpring, hallStart } from '../arcadePlan'
 import type { Kit } from '../kit'
 import { leftBays, rightBays } from './bays'
+import { first, rectangle, second } from './levels'
+import { galleryLights, galleryPaving, galleryRail } from './mallGallery'
+import { andrewsHead, hallPierDepth } from './upperGalleries'
 
 // St Andrew's arm seen from the bridge. The upper lights, screens and
 // rails differ on the two sides. The open galleries begin at the turn.
@@ -59,8 +62,7 @@ function panel(
 }
 
 function pier(k: Kit, width: number, right: boolean, index: number) {
-  // At the bridge end the backs of the left piers meet the John Lewis wall.
-  const depth = right ? 0.33 : 0.13
+  const depth = hallPierDepth(right)
   k.box(0, 0.42, -depth / 2, width, 0.84, depth, plinth)
   k.box(0, (coping + 0.84) / 2, -depth / 2, width, coping - 0.84, depth, buff)
   if (width < 0.4) return
@@ -146,26 +148,17 @@ function leftBay(k: Kit, w: number) {
 // balustrade, timber capping and narrow vertical lights on the standards.
 // https://www.geograph.org.uk/photo/6922894
 // https://www.geograph.org.uk/photo/6499387
-function bridge(k: Kit, underside: number) {
+function bridge(k: Kit, deck: number) {
   const span = 2 * hallHalf,
     depth = hallEnd - bridgeStart,
     z = -(hallEnd + bridgeStart) / 2,
-    deck = underside + 0.57
+    underside = deck - 0.57
   k.box(0, underside + 0.097, z, span, 0.146, depth, '#fff4de')
-  k.box(0, underside + 0.37, z, span, 0.4, depth - 0.214, '#fff4de')
+  k.box(0, underside + 0.365, z, span, 0.39, depth - 0.214, '#fff4de')
+  galleryPaving(k, rectangle(-hallHalf, hallHalf, bridgeStart, hallEnd), deck)
   for (const edge of [-1, 1]) {
     const face = z + edge * (depth / 2 - 0.13)
-    k.box(0, deck - 0.175, face, span, 0.45, 0.18, '#333943')
-    k.box(0, deck + 0.096, face, span, 0.067, 0.072, bronze)
-    k.box(0, deck + 1.1, face, span, 0.058, 0.092, '#b67945')
-    for (let i = -29; i <= 29; i++) {
-      const x = (i * span) / 60
-      if (i % 10 !== 0) k.box(x, deck + 0.6, face, 0.018, 0.97, 0.025, bronze)
-      else {
-        k.box(x, deck + 0.343, face + edge * 0.053, 0.077, 1.479, 0.131, bronze)
-        k.box(x, deck + 0.736, face + edge * 0.121, 0.036, 0.49, 0.013, lamp)
-      }
-    }
+    k.at(0, 0, face, edge < 0 ? Math.PI : 0, () => galleryRail(k, span, deck, true))
     // Acoustic panels in the soffit, in two rows either side of the spots.
     const back = z + edge * 0.74
     for (let i = -8; i <= 8; i++) {
@@ -207,18 +200,23 @@ export function gallery(k: Kit) {
     const z = -(hallStart + hallEnd) / 2
     k.box(side * (hallHalf + 0.01), coping + 0.07, z, 0.24, 0.14, hallEnd - hallStart, buff)
     const length = hallEnd - bridgeStart - 0.5,
-      end = -(hallEnd + bridgeStart) / 2
+      end = -(hallEnd + bridgeStart) / 2,
+      top = first - 0.02
     k.box(side * (hallHalf + 0.067), 0.42, end, 0.125, 0.84, length, plinth)
-    k.box(side * (hallHalf + 0.067), (coping + 0.84) / 2, end, 0.125, coping - 0.84, length, buff)
+    k.box(side * (hallHalf + 0.067), (top + 0.84) / 2, end, 0.125, top - 0.84, length, buff)
   }
-  bridge(k, bridgeSoffit)
-  bridge(k, bridgeSoffit + 4.96)
+  bridge(k, first)
+  bridge(k, second)
+  const middle = (bridgeStart + hallEnd) / 2
+  for (const x of [-2.82, 0, 2.82]) galleryLights(k, x, andrewsHead, middle)
+  for (const s of [bridgeStart + 0.079, hallEnd - 0.079])
+    k.box(0, (andrewsHead + 12.6) / 2, -s, hallHalf * 2, andrewsHead - 12.6, 0.166, buff)
   k.box(
     0,
-    (hallSpring + 12.6) / 2,
-    -(bridgeStart + hallEnd) / 2,
+    (hallSpring + andrewsHead) / 2,
+    -middle,
     hallHalf * 2,
-    hallSpring - 12.6,
+    hallSpring - andrewsHead,
     hallEnd - bridgeStart,
     buff
   )

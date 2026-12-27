@@ -1,38 +1,30 @@
 import { ShapeUtils, Vector2 } from 'three'
 import type { Kit } from '../kit'
 import { apple } from './apple'
+import { first } from './levels'
 import { mallDisplay, type MallStock } from './mallDisplays'
 import { link, mallFar, mallNear } from './plan'
+import { libraryOpening, mallPiers } from './upperGalleries'
+
+export { mallPiers }
 
 // Ground floor, walking towards Lion Yard. Project the unit boundaries
 // of w1539098580–85 and w1539104500–08 onto the two splayed shop lines.
 // SU13 was vacant on the July 2026 survey. Keep the hoarding unlettered.
 // https://www.novaloca.com/propertydocuments/34_191A3U00_e9fc649e-1a96-42a2-8766-664a7a75cea5.pdf
 type Shop = MallStock | 'apple' | 'empty'
-type Bay = [end: number, shop: Shop]
-const left: Bay[] = [
-  [20.43, 'office'],
-  [29.42, 'oliver'],
-  [38.57, 'apple'],
-  [47.21, 'empty'],
-  [56.35, 'mango'],
-  [67.73, 'jd'],
+const left: Shop[] = ['office', 'oliver', 'apple', 'empty', 'mango', 'jd']
+const right: Shop[] = [
+  'sunglass',
+  'swarovski',
+  'vodafone',
+  'tag',
+  'beaverbrooks',
+  'tyrwhitt',
+  'skechers',
+  'levis',
+  'three',
 ]
-const right: Bay[] = [
-  [17.36, 'sunglass'],
-  [23.59, 'swarovski'],
-  [29.43, 'vodafone'],
-  [36.07, 'tag'],
-  [43.26, 'beaverbrooks'],
-  [49.51, 'tyrwhitt'],
-  [59.66, 'skechers'],
-  [65.69, 'levis'],
-  [71.74, 'three'],
-]
-export const mallPiers = {
-  near: [12.26, ...right.map(([x]) => x)],
-  far: [12.27, ...left.map(([x]) => x)],
-}
 
 const buff = 'portland:#f6d8ac',
   silver = 'metal:#d0d4d3',
@@ -311,8 +303,12 @@ function lionEnd(k: Kit) {
   const [[x, near], [, far]] = link
   const width = mallFar(x) - mallNear(x)
   const opening = far - near
+  const upperWidth = libraryOpening - mallNear(x)
+  const offset = (near + far - libraryOpening - mallNear(x)) / 2
   k.at(x, 0, -(near + far) / 2, -Math.PI / 2, () => {
-    k.box(0, 6.17, 0.09, width, 4.94, 0.18, buff)
+    // Leave the ends of the first-floor bridge open to both galleries.
+    k.box(0, (3.7 + first) / 2, 0.09, width, first - 3.7, 0.18, buff)
+    k.box(offset, (first + 8.64) / 2, 0.09, upperWidth, 8.64 - first, 0.18, buff)
     for (const s of [-1, 1]) {
       const jamb = s < 0 ? mallFar(x - 0.18) - far : near - mallNear(x - 0.18)
       const centre = (s * (opening + jamb)) / 2
@@ -330,7 +326,7 @@ function lionEnd(k: Kit) {
     k.box(0, 3.768, 0.181, opening + 0.269, 0.133, 0.083, 'metal:#64584b')
     k.at(0, 4.154, 0.216, 0, () => wayfinding(k, 'LION YARD', 2.79))
     for (const i of [-1, 0, 1]) {
-      const centre = (i * width) / 3.8
+      const centre = offset + i * 2.98
       k.box(centre, 6.89, 0.183, 2.78, 2.976, 0.039, '#465459')
       k.box(centre, 6.89, 0.209, 2.66, 2.856, 0.022, '#96a3a4')
       k.box(centre, 8.19, 0.23, 2.46, 0.045, 0.025, warm)
@@ -341,14 +337,14 @@ function lionEnd(k: Kit) {
 }
 
 export function mallShops(k: Kit, night = false) {
-  function row(wall: (x: number) => number, facing: number, first: number, shops: Bay[]) {
+  function row(wall: (x: number) => number, facing: number, piers: number[], shops: Shop[]) {
     const angle = Math.atan(wall(13) - wall(12))
     const along = (x: number) => (x - 12) / Math.cos(angle)
     k.at(12, 0, -wall(12), facing > 0 ? angle : angle + Math.PI, () => {
-      let start = along(first)
+      let start = along(piers[0])
       pier(k, facing * start)
-      for (const [x, kind] of shops) {
-        const end = along(x)
+      for (const [i, kind] of shops.entries()) {
+        const end = along(piers[i + 1])
         const w = end - start - 0.5
         k.at((facing * (start + end)) / 2, 0, 0, 0, () => {
           k.later(() => {
@@ -367,7 +363,7 @@ export function mallShops(k: Kit, night = false) {
       }
     })
   }
-  row(mallFar, 1, mallPiers.far[0], left)
-  row(mallNear, -1, mallPiers.near[0], right)
+  row(mallFar, 1, mallPiers.far, left)
+  row(mallNear, -1, mallPiers.near, right)
   lionEnd(k)
 }
