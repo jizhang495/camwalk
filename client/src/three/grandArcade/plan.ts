@@ -39,9 +39,30 @@ export const north: Vec2[] = [
 function crossing(a: Vec2, b: Vec2, s: number): Vec2 {
   return [a[0] + ((s - a[1]) * (b[0] - a[0])) / (b[1] - a[1]), s]
 }
-export const northCross = crossing(north[6], north[5], north[1][1])
 export const northTurn = crossing(north[1], north[2], north[5][1])
 export const northBend: Vec2 = [north[5][0], north[2][1]]
+// The lift car is recessed beyond the line of the landing. Leave the
+// full 1.90 m shaft in the footprint, with narrower jambs at each stop.
+export const northLobbyEdge: Vec2[] = [
+  north[0],
+  [68, 106.1],
+  [65.75, 106.1],
+  [65.75, 129.5],
+  crossing(north[1], north[2], 129.5),
+  northTurn,
+  north[2],
+]
+export const northLiftEdge: Vec2[] = [
+  north[6],
+  [72, 108.3],
+  [71.75, 117],
+  [71.75, 121.55],
+  [73.5, 121.55],
+  [73.5, 123.45],
+  [71.75, 123.45],
+  [71.75, 127],
+  north[5],
+]
 const apronLength = (v: number) => north[4][0] - 84 + v * (north[3][0] - north[4][0])
 export function northApron(u: number, v: number): Vec2 {
   return [84 + u * apronLength(v), north[4][1] + v * (north[3][1] - north[4][1])]
