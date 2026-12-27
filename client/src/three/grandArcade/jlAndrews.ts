@@ -34,7 +34,7 @@ export function jlStreetCeiling(k: Kit, a: Section, b: Section, height: number) 
     for (const l of [0, 0.5]) {
       const mid = at(l + 0.25, (near + far) / 2)
       const rim = [at(l, near), at(l, far), at(l + 0.5, far), at(l + 0.5, near)]
-      for (let j = 0; j < 4; j++) k.tri(mid, rim[j], rim[(j + 1) % 4], '#f1e4d4', undefined, [1.26, 0.83, 0.83])
+      for (let j = 0; j < 4; j++) k.tri(mid, rim[j], rim[(j + 1) % 4], '!#c5bfb7', undefined, [1.07, 0.95, 0.95])
       jlSpot(k, mid[0], -mid[2], mid[1] - 0.016, false)
     }
   }
