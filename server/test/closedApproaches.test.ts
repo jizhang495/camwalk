@@ -53,6 +53,21 @@ test('A nearby landing across the side wall cannot bypass the Ryle Yard shutter'
   assert.ok(stop && stop.x < door[0] && distance([stop.x, stop.z], door) < 1)
 })
 
+test('The Ryle Yard and Ridgeway approaches to Block 8A remain clear', () => {
+  const [yard, street] = way('w1153597160')
+  const d = distance(yard, street)
+  for (const [a, b] of [
+    [yard, street],
+    [street, yard],
+  ]) {
+    const outside: Vec2 = [a[0] + (2 * (a[0] - b[0])) / d, a[1] + (2 * (a[1] - b[1])) / d]
+    const stop = safeLanding(world, R, player, outside)
+    assert.ok(stop && distance([stop.x, stop.z], outside) < 0.5)
+  }
+  // The mapped link alone does not establish public access past the lobby.
+  assert.ok(!streetClear((yard[0] + street[0]) / 2, (yard[1] + street[1]) / 2, radius))
+})
+
 test('The private IfM stairs keep their street landing', () => {
   const [inside, door] = way('w164365666')
   const street: Vec2 = [-2058, -639.1]
