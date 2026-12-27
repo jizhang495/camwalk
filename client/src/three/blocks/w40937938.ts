@@ -403,7 +403,9 @@ function terraceWing(k: Kit, points: Vec2[]) {
 export default {
   id,
   name: 'Lion Yard · Petty Cury',
-  view: [191, -130.33, 196.82, -127.71, 3.53],
+  // Carry the Petty Cury sightline through the open passage to its
+  // eastern return, preserving the original entrance angle and pitch.
+  view: [191, -130.33, 200.312, -126.138, 4.64],
   shell(b) {
     return { ...b, points: [...b.points.slice(0, 40), ...b.points.slice(54)] }
   },

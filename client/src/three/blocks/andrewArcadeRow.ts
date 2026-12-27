@@ -18,6 +18,7 @@ type House = Pick<BuildingDetail, 'id' | 'name' | 'view'> & {
   shopTop: number
   threshold: number
   inside: string
+  passage?: { floor: number; head: number }
   street: (k: Kit, w: number) => void
 } & ({ hipped: true; roofRise: number } | { hipped?: false; profile: [depthFraction: number, rise: number][] })
 
@@ -151,14 +152,22 @@ export function arcadeHouse(house: House): BuildingDetail {
       const x = (a[0] + b[0]) / 2,
         z = (a[1] + b[1]) / 2,
         yaw = Math.atan2(a[1] - b[1], b[0] - a[0])
-      const floor = streetThreshold(k, id, { x, z, yaw }, house.threshold)
+      const floor = house.passage
+        ? house.passage.floor - foundationLevel(site)
+        : streetThreshold(k, id, { x, z, yaw }, house.threshold)
       const top = eaves + floor
       // Keep the intermediate vertices on the blind returns. The window
       // displays occupy real room behind the surveyed street line.
       for (let i = frontEnd; i < p.length; i++) {
         const u = p[i],
           v = p[(i + 1) % p.length]
-        const base = k.scope === 'district' ? wallFooting(u, v, foundationLevel(site), -0.16) : 0
+        // No. 25 has a through passage to the store behind the old house.
+        const base =
+          house.passage && i === p.length - 2
+            ? house.passage.head - foundationLevel(site)
+            : k.scope === 'district'
+              ? wallFooting(u, v, foundationLevel(site), -0.16)
+              : 0
         k.at((u[0] + v[0]) / 2, 0, (u[1] + v[1]) / 2, Math.atan2(u[1] - v[1], v[0] - u[0]), () => {
           k.box(0, (base + top) / 2, -0.072, distance(u, v) + 0.012, top - base, 0.144, wall)
         })
@@ -166,11 +175,13 @@ export function arcadeHouse(house: House): BuildingDetail {
       roof(k, site, house, top)
       k.at(x, floor, z, yaw, () => {
         k.box(0, (shopTop + eaves) / 2, -0.13, w, eaves - shopTop, 0.26, wall)
-        k.box(0, shopTop / 2, -1.84, w - 0.46, shopTop, 0.12, house.inside)
-        k.box(0, shopTop - 0.06, -0.9, w - 0.23, 0.12, 1.8, '#9b9283')
-        k.box(0, -0.126, -0.88, w - 0.23, 0.28, 1.84, 'stone:#856f59')
-        for (const s of [-1, 1])
-          k.box(s * (w / 2 - 0.268), shopTop / 2, -0.972, 0.088, shopTop, 1.683, house.inside)
+        if (!house.passage) {
+          k.box(0, shopTop / 2, -1.84, w - 0.46, shopTop, 0.12, house.inside)
+          k.box(0, shopTop - 0.06, -0.9, w - 0.23, 0.12, 1.8, '#9b9283')
+          k.box(0, -0.126, -0.88, w - 0.23, 0.28, 1.84, 'stone:#856f59')
+          for (const s of [-1, 1])
+            k.box(s * (w / 2 - 0.268), shopTop / 2, -0.972, 0.088, shopTop, 1.683, house.inside)
+        }
         house.street(k, w)
       })
       return true

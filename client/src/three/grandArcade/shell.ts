@@ -6,6 +6,7 @@ import {
   arcadeLobbyDeck,
   arcadeSoffit,
   arcadeYaw,
+  bridgeStart,
   doorGuard,
   doorHalf,
   doorHalfDepth,
@@ -20,6 +21,7 @@ import {
   lobbyWidth,
 } from '../arcadePlan'
 import { rigid, type Kit } from '../kit'
+import { bridgeHead, gallerySill } from './portals'
 
 const limestone = 'portland:#f6d8ac',
   plinth = 'stone:#8e7869',
@@ -157,7 +159,15 @@ function lining(k: Kit) {
   // Keep the grout bed 6 mm below the stone and lap it under the mat
   // and the atrium paving so there is no open seam at a grazing angle.
   k.box(0, -0.064, middle, w, 0.116, depth + 0.6, '#917f6a')
-  for (const side of [-1, 1]) k.box(side * (w / 2 + 0.061), 8.31, middle, 0.122, 16.71, depth, '#67584a')
+  // The upper walks cross both returns at the end of the barrel vault.
+  for (const side of [-1, 1]) {
+    const x = side * (w / 2 + 0.061)
+    const wall = (end: number, low: number, high: number) =>
+      k.box(x, (low + high) / 2, -(hallStart + end) / 2, 0.122, high - low, end - hallStart, '#67584a')
+    wall(hallEnd, -0.045, gallerySill)
+    wall(bridgeStart, gallerySill, bridgeHead)
+    wall(hallEnd, bridgeHead, 16.665)
+  }
   k.box(0, 16.63, middle, w, 0.139, depth, '#b6c9cf')
   k.box(0, (16.64 + ceiling) / 2, -hallStart + 0.072, w, 16.64 - ceiling, 0.14, limestone)
   const [l, r] = hallOpening

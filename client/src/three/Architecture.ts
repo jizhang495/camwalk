@@ -484,7 +484,8 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
   coveredWalk(k, b.id, wall)
   if (lodge) queens(k, k.scope === 'district' ? foundationLevel(footprint) : undefined)
   const entrances = b.points.filter((p) => doors.has(p.join(',')))
-  const segments = b.id === 'w273015950' || b.id === 'w40937938' ? arcadeWallSegments : wallSegments
+  const segments =
+    b.id === 'w273015950' || b.id === 'w40937938' || b.id === 'w40937939' ? arcadeWallSegments : wallSegments
   for (const loop of [b.points, ...(b.holes ?? [])]) {
     const signed = loop.reduce((s, [x, z], i) => {
       const [a, c] = loop[(i + 1) % loop.length]
@@ -496,7 +497,7 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
         v = outline[(i + 1) % outline.length]
       if (ref === 'SID010' && a[0] < 172.6 && v[0] < 172.6) continue
       if (length(a, v) > 0.015)
-        segments(b.id, a, v, (a, v, bottom) =>
+        segments(b.id, a, v, (a, v, bottom, top = h) =>
           k.at((a[0] + v[0]) / 2, 0, (a[1] + v[1]) / 2, yawOf(a, v), () => {
             const base =
               walks[b.id]?.clearance ??
@@ -507,10 +508,10 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
               return
             k.box(
               0,
-              (h + base) / 2 - 0.04,
+              (top + base) / 2 - 0.04,
               recessed ? -0.151 : -0.105,
               length(a, v) + 0.035,
-              h - base + 0.08,
+              top - base + 0.08,
               0.21,
               wall
             )
