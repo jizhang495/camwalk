@@ -3,7 +3,7 @@ import type { Kit } from '../kit'
 import { leftBays, rightBays } from './bays'
 import { first, rectangle, second } from './levels'
 import { galleryLights, galleryPaving, galleryRail } from './mallGallery'
-import { andrewsHead, hallPierDepth } from './upperGalleries'
+import { andrewsFascia, andrewsHead, hallPierDepth } from './upperGalleries'
 
 // St Andrew's arm seen from the bridge. The upper lights, screens and
 // rails differ on the two sides. The open galleries begin at the turn.
@@ -209,8 +209,9 @@ export function gallery(k: Kit) {
   bridge(k, second)
   const middle = (bridgeStart + hallEnd) / 2
   for (const x of [-2.82, 0, 2.82]) galleryLights(k, x, andrewsHead, middle)
-  for (const s of [bridgeStart + 0.079, hallEnd - 0.079])
-    k.box(0, (andrewsHead + 12.6) / 2, -s, hallHalf * 2, andrewsHead - 12.6, 0.166, buff)
+  const { centres, soffit, depth } = andrewsFascia
+  for (const s of centres)
+    k.box(0, (andrewsHead + soffit) / 2, -s, hallHalf * 2, andrewsHead - soffit, depth, buff)
   k.box(
     0,
     (hallSpring + andrewsHead) / 2,

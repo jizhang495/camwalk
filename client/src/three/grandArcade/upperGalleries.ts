@@ -13,6 +13,7 @@ export const galleryDepth = 2.8
 export const libraryOpening = 103.45
 export const northReturn = 71.88
 export const andrewsHead = 13.55
+export const andrewsFascia = { soffit: 12.6, depth: 0.166, centres: [bridgeStart + 0.079, hallEnd - 0.079] }
 export const crossingHead = 13.4
 export const galleryHead = 8.68
 export const galleryDeck: Deck = emptyDeck()

@@ -26,6 +26,7 @@ import { jlBounds } from './jlPlan'
 import { jlStreetEntrances, jlStreetSections } from './jlStreetPlan'
 import { first, emptyDeck, type Deck, type Slab, type Wall } from './levels'
 import { liftDepth, liftLocal, liftPoint, liftWidth } from './liftPlan'
+import { andrewsFascia, andrewsHead } from './upperGalleries'
 import { southLift, southStairCut } from './upperSouth'
 import {
   church,
@@ -626,4 +627,8 @@ export function arcadeSurfaces(
       if (rail && height < 2.2) guard(a, b, low + 2.2, top, top)
     }
   }
+  // The ceiling is higher than the stone bands above the two open rails.
+  const { centres, soffit, depth } = andrewsFascia
+  for (const s of centres)
+    cover(rect(-hallHalf, hallHalf, s - depth / 2, s + depth / 2), soffit, false, andrewsHead)
 }

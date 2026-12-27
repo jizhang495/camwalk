@@ -219,6 +219,14 @@ function checkArcade(world: R.World, ball: R.Ball) {
     assert.equal(look(crossing, hallYaw, 0, 0, y).reach, 1, 'View over St Andrew’s bridge')
     clearance(look(crossing, hallYaw, 1.2, 0, y).camera.y - arcadeFloor - y, 'Bridge floor ' + y)
   }
+  // A level arm can look over the rail. A rising arm must hit the
+  // dropped stone fascia before it reaches the edge of either opening.
+  for (const side of [-1, 1]) {
+    const yaw = side < 0 ? hallYaw : hallYaw + Math.PI
+    const { camera } = look(crossing, yaw, -0.72, 0, second)
+    const edge = side < 0 ? bridgeStart + 0.162 : hallEnd - 0.162
+    clearance(side * (edge - hallLocal(camera.x, camera.z)[1]), 'St Andrew’s bridge fascia ' + side)
+  }
   for (const y of [0, first, second])
     through('John Lewis sales floor ' + y, [-19.25, 58.75], [-19.25, 55.25], y)
   for (const e of jlStreetEntrances) {
