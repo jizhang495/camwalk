@@ -161,7 +161,14 @@ test('Rapier fields follow both halves of each cell and join the cutouts without
   try {
     const fields: TerrainField[] = []
     const { vertices, indices } = terrainMesh(true, fields)
-    assert.ok(fields.length && fields.length <= 20)
+    // The 64 m Castle Mound inset replaces one outer rectangle with four
+    // surrounding strips and one 2 m field. With the John Lewis basement
+    // cutout this takes the total from 20 to 24.
+    assert.ok(fields.length && fields.length <= 24)
+    assert.ok(
+      fields.some((f) => f.x === -192 && f.z === -896 && f.step === 2 && f.nx === 32 && f.nz === 32),
+      'Castle Mound must use its surveyed 2 m collision field'
+    )
     assert.ok(indices.length / 3 < 50000, 'only local cutouts require explicit collision triangles')
     const body = world.createRigidBody(R.RigidBodyDesc.fixed())
     world.createCollider(R.ColliderDesc.trimesh(vertices, indices).setDensity(0), body)
@@ -197,6 +204,8 @@ test('Rapier fields follow both halves of each cell and join the cutouts without
           check(u + 0.69 * step, v + 0.29 * step)
         }
     }
+    // Climb the mound through the summit and both joins with the city.
+    for (let z = -930; z <= -862; z += 0.25) check(-192.25, z)
     // Mill Lane has a one-metre inset between the water and the street.
     // Cross the old field seam and the steepest part of the retaining wall.
     for (let x = -106; x <= -96; x += 0.25) {

@@ -4,7 +4,8 @@ import unittest
 
 import numpy as np
 
-from generate import DATUM, DOWNSTREAM, GRIDS, MOUND, POND, ROOT, encode, fit_edge, parent_plane, relative_height
+from generate import (CASTLE, DATUM, DOWNSTREAM, GRIDS, MOUND, POND, ROOT, encode,
+                      fit_edge, parent_plane, parent_region, relative_height)
 from hydro import deltas
 
 
@@ -61,12 +62,32 @@ class TerrainTests(unittest.TestCase):
         np.testing.assert_array_equal(plane[0], [0, 2, 4, 6, 8])
         np.testing.assert_array_equal(plane.diagonal(), [0, 5, 10, 15, 20])
         self.assertEqual(plane[3, 1], .25*0 + .5*4 + .25*20)
-        # Both sit on cell corners of the outer grid, clear of each other.
+        # All insets sit on cell corners of the outer grid.
         west, north, _, _, step = GRIDS[0]
-        for x0, z0, x1, z1, _ in (MOUND, POND):
+        for x0, z0, x1, z1, _ in (MOUND, POND, CASTLE):
             self.assertFalse(any((x-west) % step for x in (x0, x1)) or any((z-north) % step for z in (z0, z1)))
         survey = json.loads((ROOT / 'shared/terrainData.json').read_text(encoding='ascii'))
-        self.assertEqual([g['parent'] for g in survey['grids']], [-1, 0, 1, 2, 0, 0])
+        self.assertEqual([g['parent'] for g in survey['grids']], [-1, 0, 1, 2, 0, 0, 0])
+
+    def test_castle_mound(self):
+        survey = json.loads((ROOT / 'shared/terrainData.json').read_text(encoding='ascii'))
+
+        def levels(grid):
+            rows = np.fromiter(deltas(grid['data']), dtype=np.int32)
+            return rows.reshape(grid['height'], grid['width']).cumsum(axis=1)
+
+        parent, ratio = parent_region(levels(survey['grids'][0]), GRIDS[0], CASTLE)
+        data = levels(next(g for g in survey['grids'] if (g['x'], g['z']) == CASTLE[:2]))
+        original = parent_plane(parent, data.shape, ratio)
+        west, north, east, south, step = CASTLE
+        z, x = np.mgrid[north:south+1:step, west:east+1:step]
+        # Preserve the coarse ground at the adjoining buildings to within
+        # half a quantisation unit. The runtime snaps the perimeter exactly.
+        fixed = np.hypot(x + 190, z + 892) >= 28
+        np.testing.assert_allclose(data[fixed], original[fixed], atol=.5)
+        # The plateau runs further south than the single coarse crest.
+        summit = data[(z == -892) & (x == -190)].item() / survey['scale']
+        self.assertAlmostEqual(summit + DATUM, 32.45, delta=.1)
 
     def test_z64(self):
         # Covers signed deltas, continuation digits and the west-edge reset.
