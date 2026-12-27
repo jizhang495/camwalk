@@ -61,6 +61,21 @@ export const yardDeck: Deck = {
     { id: 'yard-library-head', points: rectangle(73.6, 76.89, 105.5, 109.5), y: 8.66, ceiling: true },
     { id: 'yard-court-head', points: rectangle(101.25, 115.75, 87.9, 94), y: 8.66, ceiling: true },
     { id: 'yard-landing-head', points: rectangle(111.5, 115.75, 94, 100.4), y: 8.66, ceiling: true },
+    // The chase camera can swing out over the court from the railings
+    // and escalator. Keep it beneath the diagonal ties of the lantern.
+    { id: 'yard-lantern', points: rectangle(91, 111.5, 94, 105.5), y: 8.26, ceiling: true },
+    {
+      id: 'yard-lantern-corner',
+      points: [
+        [111.5, 103.5],
+        [112.75, 104.75],
+        [112.75, 105.5],
+        [111.5, 105.5],
+      ],
+      y: 8.26,
+      ceiling: true,
+    },
+    { id: 'yard-lantern-end', points: rectangle(94, 112.75, 105.5, 110.4), y: 8.26, ceiling: true },
   ],
   walls: [
     edge([72, 91.15], [72, 87.9]),

@@ -5,6 +5,7 @@ import type { Kit } from '../kit'
 import { escalator } from './courtFixtures'
 import { escalatorBank } from './courtFurniture'
 import { jlEntrance } from './jlApproach'
+import { beautyWall } from './jlBeauty'
 import { first, second } from './levels'
 import { mallDisplay } from './mallDisplays'
 import { galleryLights, galleryPaving, galleryRail, galleryScreen } from './mallGallery'
@@ -143,9 +144,142 @@ function blade(k: Kit, name: string, width: number) {
   })
 }
 
-// Pale slab edges, lit stock and the reflected diamond grid all sit behind
-// a single glazed skin. The side unit is shallower than the entrance bay.
-// https://www.novaloca.com/propertydocuments/34_191A3U00_5c8e7b6f-c8bb-4243-bff6-ddfa1d23fbe7.pdf#page=2
+// Black lacquer counters, lit tester racks and warm pendants either
+// side of the ground entrance. The side window looks into cosmetics.
+// https://www.retail-week.com/health-and-beauty/watch-inside-john-lewis-new-beauty-studio-concept/7030557.article
+function beautyCase(k: Kit, w: number, directory: boolean) {
+  const brass = 'metal:#edb776',
+    black = '#242127'
+  const x = directory ? -0.248 : 0.129
+  const span = w - (directory ? 0.792 : 0.526)
+  panel(k, 0, 0.028, -0.996, w, 4.466, directory ? '#6a4c3b' : '#c89765', 0.53, 1.8)
+  k.box(x, 0.444, -0.542, span, 0.84, 0.636, directory ? black : '#f2d7b3')
+  k.box(x, 0.104, -0.542, span + 0.035, 0.115, 0.656, brass)
+  k.box(x, 0.903, -0.542, span + 0.078, 0.091, 0.694, black)
+  panel(k, x, 0.917, -0.186, span, 0.019, lamp)
+  panel(k, x, 0.953, -0.958, span, 1.749, black)
+  for (const sign of [-1, 1]) {
+    const u = x + sign * (span / 2 - 0.033)
+    k.box(u, 1.796, -0.751, 0.066, 1.746, 0.377, brass)
+    panel(k, u, 0.95, -0.552, 0.029, 1.637, lamp)
+  }
+  const colours = ['#c78868', '#e7c689', '#cab6b4', '#ebddd1', '#a14f52', '#b49980']
+  for (let j = 0; j < 4; j++) {
+    const top = 1.016 + j * 0.398
+    k.box(x, top - 0.023, -0.762, span - 0.112, 0.046, 0.342, brass)
+    panel(k, x, top - 0.021, -0.582, span - 0.134, 0.017, lamp)
+    for (let i = -3; i <= 3; i++) {
+      const u = x + (i * (span - 0.168)) / 7
+      const h = 0.148 + ((i + j + 3) % 3) * 0.047
+      panel(k, u, top, -0.774, 0.114, h, colours[(i + 3 + 2 * j) % 6], 0.61, 1.54)
+      panel(k, u, top + h, -0.772, 0.071, 0.048, j % 2 ? brass : silver)
+      panel(k, u, top + 0.05, -0.763, 0.081, 0.043, '#ffffed')
+    }
+  }
+  k.box(x, 2.71, -0.725, span + 0.032, 0.221, 0.505, black)
+  panel(k, x, 2.556, -0.574, span - 0.114, 0.042, lamp)
+  for (const u of directory ? [-0.287, 0.14] : [-0.23]) {
+    const y = directory && u < 0 ? 3.174 : 3.521
+    k.box(u, (4.54 + y) / 2, -0.316, 0.012, 4.54 - y, 0.012, brass)
+    k.cyl(u, y, -0.316, 0.052, 0.127, 0.321, lamp, 6)
+    k.cyl(u, y + 0.177, -0.316, 0.044, 0.052, 0.044, brass, 6)
+  }
+  if (!directory) return
+  const u = w / 2 - 0.465
+  k.box(u, 1.044, -0.141, 0.641, 2.041, 0.096, '#7a695c')
+  k.sign(u - 0.152, 1.934, -0.082, 0.196, 0.212, 'G', 'transparent', '#fffef5', 0, {
+    font: 'Georgia',
+    height: 0.96,
+  })
+  for (let i = 0; i < 5; i++) {
+    const y = 1.497 - i * 0.302
+    panel(k, u, y, -0.087, 0.598, 0.276, i === 2 ? '#473e3b' : '#f3eddf')
+    for (let j = 0; j < 3; j++)
+      panel(
+        k,
+        u - 0.023 * j,
+        y + 0.069 + j * 0.057,
+        -0.081,
+        0.427 - 0.046 * j,
+        0.018,
+        i === 2 ? '#f9eedd' : '#857873'
+      )
+  }
+}
+
+// The short length of gallery left of the white display wall continues
+// into the adjoining bay. Layer the glass, garment rails and upper
+// lighting display within the metre behind the curtain wall.
+function lewisGallery(k: Kit, x: number, width: number) {
+  for (const y of [4.94, 8.79]) {
+    const upper = y > 8
+    panel(k, x, y, -0.988, width, upper ? 2.14 : 3.7, upper ? '#d7aa7e' : '#c58951', 0.21, 1.36)
+    k.box(x, y - 0.18, -0.602, width, 0.36, 0.816, '#f4eee0')
+    k.box(x, y - 0.387, -0.663, width - 0.108, 0.035, 0.06, lamp)
+    k.box(x, y + 0.494, -0.211, width, 0.94, 0.013, pane)
+    k.box(x, y + 0.971, -0.211, width, 0.043, 0.06, silver)
+    const count = Math.ceil(width / 1.37)
+    for (let i = 0; i < count; i++) {
+      const u = x + width * ((i + 0.5) / count - 0.5)
+      panel(k, u, y, -0.188, 0.035, 0.959, silver)
+      if (upper) {
+        const h = 1.18 + (i % 3) * 0.163
+        panel(k, u, y + h, -0.74, 0.021, 2 - h, rail)
+        panel(k, u, y + h, -0.73, 0.312, 0.235, i % 2 ? '#524239' : '#e4bc8e')
+        panel(k, u, y + h, -0.72, 0.303, 0.038, lamp)
+      } else {
+        panel(k, u - 0.119, y + 2.397, -0.828, 0.097, 0.078, lamp)
+        panel(k, u + 0.217, y + 3.054, -0.614, 0.173, 0.074, lamp)
+      }
+    }
+    if (upper) continue
+    panel(k, x, y + 1.57, -0.792, width, 0.037, rail)
+    panel(k, x, y + 2.433, -0.843, width, 0.083, '#865e43')
+    const hues = ['#614633', '#473e3f', '#341f17', '#c0aa91', '#526066', '#9d6440', '#41332b']
+    const items = Math.round(width / 0.154)
+    for (let i = 0; i < items; i++) {
+      if (i % 12 > 8) continue
+      const u = x + width * ((i + 0.5) / items - 0.5)
+      const h = 0.81 + ((i + 2) % 4) * 0.083
+      const tint = hues[(Math.floor(i / 3) + (i % 2)) % hues.length]
+      panel(k, u, y + 1.556 - h, -0.781, 0.142, h, tint, 0.46, 1.06)
+    }
+  }
+}
+
+// A single deep teal fashion window and five mannequins behind the
+// pale curtain wall. Leave the metal uprights between the figures.
+function lewisFashion(k: Kit, width: number) {
+  const chalk = '#e9ede0'
+  const left = -2.523
+  const right = 2.931
+  const line = left - 0.114
+  const span = width / 2 - line
+  const centre = (line + width / 2) / 2
+  const wall = width / 2 - right - 0.114
+  k.box(centre, 4.755, -0.595, span, 0.37, 0.819, chalk)
+  k.box(centre, 9.98, -0.545, span, 5.094, 0.552, chalk)
+  k.box((width - wall) / 2, 6.17, -0.545, wall, 2.588, 0.552, chalk)
+  lewisGallery(k, (line - width / 2) / 2, width / 2 + line)
+  const mid = (left + right) / 2
+  const w = right - left
+  const y = 4.94
+  panel(k, mid, y, -0.998, w, 2.52, '#077a80', 0.64, 1.83)
+  for (const u of [left, right]) k.box(u, y + 1.245, -0.609, 0.228, 2.55, 0.803, chalk)
+  k.box(mid, y + 2.494, -0.609, w, 0.095, 0.803, chalk)
+  for (const dx of [-1, 0, 1]) k.box(mid + dx * 1.52, y + 2.435, -0.539, 0.47, 0.034, 0.084, lamp)
+  const clothes = ['#812937', '#293847', '#c7c0b7', '#34343f', '#e6dacd']
+  for (const [i, x] of [-1.83, -0.721, 0.047, 0.878, 1.974].entries()) {
+    const step = i % 2 ? 0.231 : 0
+    if (step) k.box(x, y + step / 2, -0.562, 0.62, step, 0.561, '#d4b343')
+    k.at(0, 0, -0.777, 0, () => mannequin(k, x, clothes[i], i === 1 || i === 3, y + step))
+  }
+  k.box(mid, y + 0.93, -0.167, w - 0.205, 0.039, 0.05, silver)
+  for (const u of [left + 0.13, right - 0.13]) k.box(u, y + 0.475, -0.174, 0.029, 0.95, 0.04, silver)
+}
+
+// The modern marks sit above the open threshold and high on the right.
+// https://www.love-cambridge.com/down-your-street-grand-arcade/
 function johnLewis(k: Kit, width: number, entrance: boolean, night: boolean) {
   const w = width - 0.78,
     panes = entrance ? 5 : 4,
@@ -177,65 +311,38 @@ function johnLewis(k: Kit, width: number, entrance: boolean, night: boolean) {
     k.box(0, 0.012, -0.51, w, 0.024, 1.02, ivory)
   }
   k.box(0, 12.59, -0.51, w, 0.079, 1.04, buff)
-  for (const y of [4.94, 9.77, 12.55]) {
-    k.box(0, y - 0.19, -0.66, w, 0.38, 0.76, ivory)
-    k.box(0, y - 0.416, -0.64, w - 0.14, 0.037, 0.065, lamp)
+  if (entrance) {
+    k.later(() => lewisFashion(k, w))
+    for (const side of [-1, 1]) k.at(side * 2 * pitch, 0, 0, 0, () => beautyCase(k, pitch - 0.074, side < 0))
+  } else {
+    lewisGallery(k, 0, w)
+    panel(k, 0, 0.025, -0.996, w, 4.54, '#7c5750', 0.66, 1.93)
+    k.at(-2.988, 0, 0, 0, () => beautyCase(k, 2.683, false))
+    k.at(1.31, 0.023, -0.547, 0, () => k.later(() => beautyWall(k, 1)))
+    for (let i = -1; i <= 1; i++) k.box(1.31 + 1.497 * i, 3.88, -0.438, 0.111, 0.052, 0.102, lamp)
+  }
+  // The crossed reflections of the crown glazing sit high up the
+  // windows, above the sign and the two balconies on the return.
+  panel(k, 0, 10.83, -0.187, w, 1.8, night ? 'glass:#37465c' : 'glass:#b3cad0', 0.85, 1.29)
+  const grid = pitch / 2
+  for (let i = 0; i < 2 * panes; i++) {
+    const x = (i - panes + 0.5) * grid
+    for (const side of [-1, 1]) {
+      const a = x - (side * grid) / 2,
+        b = x + (side * grid) / 2
+      k.tri([a, 10.83, -0.15], [b, 12.54, -0.15], [a, 10.88, -0.15], '#7a929a')
+      k.tri([b, 12.54, -0.15], [b, 12.59, -0.15], [a, 10.88, -0.15], '#7a929a')
+    }
   }
   for (let j = 0; j < panes; j++) {
     const x = (j + 0.5 - panes / 2) * pitch
     const display = !entrance || j === 0 || j === panes - 1
-    if (display) {
-      const tint = ['#4e4844', '#825648', '#bd9271', '#505767'][j % 4]
-      panel(k, x, 0.04, -0.972, pitch - 0.11, 3.78, tint, 0.57, 1.51)
-      k.box(x, 0.204, -0.52, pitch - 0.22, 0.37, 0.71, '#e7ceab')
-      k.box(x, 2.79, -0.43, pitch - 0.36, 0.047, 0.059, lamp)
-      if (j % 2 || (!j && entrance)) {
-        const fabric = j === 3 ? '#dcb96c' : j ? '#b3534c' : '#32626f'
-        k.at(x, 0, -0.726, 0, () => mannequin(k, 0, fabric, j === 1, 0.389))
-        for (const side of [-1, 1]) k.box(x + side * 0.721, 1.48, -0.911, 0.035, 2.19, 0.027, lamp)
-      } else {
-        // Backlit shelves on the approach from St Andrew's Street.
-        for (let n = 0; n < 3; n++) {
-          const y = 0.62 + 0.581 * n
-          k.box(x, y, -0.61, 1.41, 0.05, 0.45, ivory)
-          const finishes = ['#c28d52', '#f6debf', '#966050', '#6f9695', '#39576d']
-          for (let i = -1; i <= 1; i++) {
-            const h = 0.257 + ((i + 1 + n + j) % 3) * 0.052
-            const mid = x + i * 0.415
-            k.box(mid, y + h / 2 + 0.025, -0.55, 0.303, h, 0.21, finishes[(i + 1 + n + j) % finishes.length])
-            k.box(mid, y + h + 0.025, -0.55, 0.316, 0.034, 0.227, ivory)
-          }
-        }
-      }
-    }
-    panel(k, x, 4.94, -0.973, pitch - 0.089, 3.73, j % 3 ? '#796250' : '#53555d', 0.65, 1.82)
-    k.box(x, 7.29, -0.648, pitch - 0.371, 0.059, 0.053, lamp)
-    const fabrics = ['#9a543a', '#533d41', '#f6e5c1', '#c99258', '#40564d']
-    for (let i = -2; i <= 2; i++) {
-      const u = x + i * 0.319
-      const h = 0.97 + 0.08 * ((i + j + 2) % 4)
-      const tint = fabrics[(i + j + 2) % fabrics.length]
-      panel(k, u, 6.37 - h, -0.801, 0.292, h, tint, 0.83, 1.14)
-      k.tri([u - 0.146, 6.37, -0.801], [u + 0.146, 6.37, -0.801], [u, 6.5, -0.729], tint)
-    }
-    k.box(x, 5.883, -0.235, pitch, 0.046, 0.031, graphite)
+    if (display) k.box(x, 2.32, -0.014, pitch - 0.022, 4.64, 0.011, pane)
     const start = entrance && (j === 2 || j === 3) ? 4.62 : 0
     if (j) k.box(x - pitch / 2, (12.64 + start) / 2, -0.021, 0.076, 12.64 - start, 0.129, graphite)
-    if (display) k.box(x, 1.59, -0.014, pitch - 0.022, 3.18, 0.011, pane)
   }
-  const sky = night ? 'glass:#37465c' : 'glass:#a4b8b7'
-  panel(k, 0, 9.65, -0.187, w, 2.96, sky, 0.84, 1.24)
-  for (let j = 0; j < panes; j++) {
-    for (const side of [-1, 1]) {
-      const x = (j + 0.5 - panes / 2) * pitch
-      const a = x - (side * pitch) / 2,
-        b = x + (side * pitch) / 2
-      k.tri([a, 9.66, -0.15], [b, 12.54, -0.15], [a, 9.72, -0.15], '#637881')
-      k.tri([b, 12.54, -0.15], [b, 12.6, -0.15], [a, 9.72, -0.15], '#637881')
-    }
-  }
-  k.box(0, 7.89, -0.012, w, 9.42, 0.012, pane)
-  for (const y of [3.18, 4.64, 6.68, 8.72, 10.76, 12.58]) k.box(0, y, 0.016, w, 0.041, 0.071, graphite)
+  k.box(0, 8.62, -0.012, w, 7.96, 0.012, pane)
+  for (const y of [4.64, 6.087, 7.584, 8.72, 10.76, 11.67, 12.58]) k.box(0, y, 0.016, w, 0.031, 0.066, graphite)
   if (!entrance) return
   // The illuminated portal is framed by a pair of white cheeks.
   const jamb = (portal - clear) / 2
@@ -256,13 +363,15 @@ function johnLewis(k: Kit, width: number, entrance: boolean, night: boolean) {
     tracking: 0.224,
     height: 0.94,
   })
-  k.box(pitch, 7.71, -0.153, pitch - 0.179, 1.81, 0.085, ivory)
-  for (let j = 0; j < 3; j++) k.box(0.57 + 0.197 * j, 7.71, -0.153, 0.08, 1.81, 0.074, ivory)
-  for (const [y, text] of [
-    [7.99, 'JOHN'],
-    [7.44, 'LEWIS'],
+  const plaque = 2 * pitch
+  k.box(plaque, 9.719, -0.153, pitch - 0.179, 1.81, 0.085, ivory)
+  for (let j = 0; j < 3; j++) k.box(pitch + 0.57 + 0.197 * j, 9.719, -0.153, 0.08, 1.81, 0.074, ivory)
+  for (const [y, text, h] of [
+    [10.17, 'JOHN', 0.52],
+    [9.632, 'LEWIS', 0.52],
+    [9.183, '& PARTNERS', 0.219],
   ] as const)
-    k.sign(pitch, y, -0.093, 2.15, 0.54, text, 'transparent', '#413f3a', 0, {
+    k.sign(plaque, y, -0.093, 2.15, h, text, 'transparent', '#413f3a', 0, {
       font: 'Arial',
       tracking: 0.157,
       weight: 600,

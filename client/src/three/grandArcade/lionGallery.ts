@@ -254,6 +254,58 @@ function display(k: Kit, width: number, corner: boolean) {
   }
 }
 
+// A view along the aisle, with the book bays set well beyond the gates.
+// Keep the display inside the footprint of w1539794544.
+function libraryAisle(k: Kit, trim: string) {
+  k.box(0.58, -0.05, -3.38, 4.45, 0.1, 6.76, '#345f96')
+  k.box(0, 0.003, -0.85, 3.29, 0.006, 1.7, '#293e4d')
+  k.box(0.58, 1.38, -6.76, 4.49, 2.78, 0.1, '#aab9bf')
+  k.box(0.58, 2.75, -3.38, 4.48, 0.08, 6.76, white)
+  k.box(-1.682, 1.36, -3.38, 0.08, 2.72, 6.76, '#768590')
+  k.box(2.84, 1.36, -3.38, 0.08, 2.72, 6.76, '#c6b38d')
+  k.box(2.22, 1.36, -0.06, 1.16, 2.72, 0.12, white)
+  for (const z of [-1.26, -3.67, -5.95]) k.box(0, 2.69, z, 2.1, 0.05, 0.21, lamp)
+  for (let i = -2; i <= 4; i++) k.box(i * 0.61, 1.67, -6.69, 0.56, 1.24, 0.06, '!#d8e8ec')
+  k.box(1.33, 0.224, -5.93, 2.2, 0.448, 0.72, '#923541')
+  k.box(1.33, 0.669, -6.229, 2.2, 0.459, 0.18, '#b04152')
+  // Turquoise notice board stands in front of the left book bay.
+  k.at(-1.35, 0, -2.32, 0.47, () => {
+    k.box(0, 0.901, 0, 0.581, 1.8, 0.119, '#317c85')
+    for (let j = 0; j < 3; j++)
+      k.box(0.08 * (j % 2 ? -1 : 1), 0.734 + j * 0.317, 0.061, 0.212, 0.28, 0.014, white)
+  })
+  const books = ['#be7248', '#326275', '#d6b55c', '#8f4f56', '#c4c2b1']
+  for (const side of [-1, 1]) {
+    // Brushed aluminium security hoops and a pair of clipped standards.
+    k.at(side * 0.51, 0, -1.03, 0, () => {
+      k.box(0, 0.21, 0, 0.076, 0.42, 0.5, 'metal:#77818a')
+      k.box(0, 1.695, 0, 0.079, 0.07, 0.5, trim)
+      for (const z of [-0.215, 0.215]) k.box(0, 1.04, z, 0.063, 1.32, 0.07, trim)
+      k.box(0, 1.33, 0.255, 0.14, 0.109, 0.012, white)
+    })
+    k.at(side * 1.23, 0, -0.45, 0, () => {
+      k.box(0, 0.211, 0, 0.281, 0.42, 0.281, '#997e48')
+      k.box(0, 0.439, 0, 0.304, 0.061, 0.304, '#c2a565')
+      k.box(0, 0.47, 0, 0.275, 0.006, 0.275, '#4d4236')
+      k.box(0, 0.78, 0, 0.041, 0.64, 0.041, '#79643f')
+      k.ball(0, 1.149, 0, 0.247, 0.219, 0.244, '#28452e')
+      k.ball(-0.103, 1.18, 0.064, 0.161, 0.145, 0.156, '#375d39')
+      k.ball(0.069, 1.27, -0.04, 0.164, 0.151, 0.163, '#4b683f')
+    })
+    k.at(side * 1.19, 0, side > 0 ? -3.54 : -4.74, side > 0 ? -0.18 : 0, () => {
+      k.box(0, 0.825, -0.35, 0.906, 1.65, 0.508, '#746853')
+      for (let j = 0; j < 5; j++) {
+        const y = 0.155 + j * 0.322
+        k.box(0, y, -0.073, 0.908, 0.034, 0.302, '#c7ac7b')
+        for (let i = -3; i <= 3; i++) {
+          const h = 0.194 + ((i * i + j) % 5) * 0.019
+          k.box(i * 0.126, y + h / 2 + 0.017, 0, 0.117, h, 0.192, books[(i + 2 * j + 5) % 5])
+        }
+      }
+    })
+  }
+}
+
 // Five pale steps and a parallel ramp descend to the blue carpet outside
 // the library. The entrance is a closed shopfront like its neighbours.
 // https://www.access2learn.co.uk/wp-content/uploads/2016/01/Cambridge-Library.jpg
@@ -280,35 +332,29 @@ function library(k: Kit) {
       k.rod(x, y, -s, x, y + 0.96, -s, 0.031, trim)
     }
   }
-  k.box(75.245, libraryFloor - 0.05, -109.6, 3.29, 0.1, 2.6, blueCarpet)
+  k.box(75.245, libraryFloor - 0.05, -108.9, 3.29, 0.1, 1.2, blueCarpet)
   k.at(75.245, libraryFloor, -109.5, 0, () => {
+    libraryAisle(k, trim)
     k.box(0, 3.25, 0, 3.29, 2.1, 0.12, white)
+    k.box(0, 2.266, 0.069, 0.236, 0.056, 0.042, '#20242b')
     k.box(0, 2.616, 0.077, 3.19, 0.52, 0.052, '#28415f')
     k.sign(0, 2.616, 0.114, 2.99, 0.41, 'Central Library', 'transparent', '#fffbed', 0, {
       font: 'Arial',
       weight: 500,
       tracking: 0.04,
     })
-    k.box(0, 1.123, -1.25, 3.54, 2.26, 0.11, '#9aafbb')
-    k.box(0, 2.213, -0.682, 3.31, 0.052, 1.35, white)
-    for (const side of [-1, 1]) k.box(side * 1.674, 1.1, -0.66, 0.08, 2.2, 1.31, white)
-    const books = ['#ce7749', '#326275', '#d6b55c', '#8f4f56', '#c4c2b1']
-    for (const side of [-1, 1]) {
-      k.box(side * 0.871, 0.154, -0.935, 0.986, 0.308, 0.436, '#786453')
-      for (let j = 0; j < 5; j++) {
-        const y = 0.33 + j * 0.34
-        k.box(side * 0.871, y, -0.928, 0.986, 0.04, 0.429, '#b18e5d')
-        for (let i = 0; i < 7; i++) {
-          const h = 0.204 + ((i * i + j) % 5) * 0.019
-          k.box(side * (0.47 + i * 0.136), y + h / 2 + 0.02, -0.892, 0.126, h, 0.152, books[(i + 2 * j) % 5])
-        }
-      }
-    }
-    k.box(0, 2.13, -0.79, 2.4, 0.052, 0.114, lamp)
     k.box(0, 1.1, -0.05, 3.29, 2.2, 0.029, pane)
     for (const x of [-1.62, -1.14, 0, 1.14, 1.62]) k.box(x, 1.1, 0, 0.05, 2.2, 0.096, trim)
     for (const y of [0.042, 2.184]) k.box(0, y, 0, 3.29, 0.075, 0.105, trim)
-    for (let i = -9; i <= 9; i++) k.box(i * 0.167, 1.166, 0.012, 0.069, 0.068, 0.015, '#d6e3eb')
+    const vinyl = { font: 'Arial', weight: 800, height: 0.95, border: false, pixelsPerMetre: 375 }
+    for (const x of [-0.57, 0.57]) {
+      k.sign(x, 1.118, -0.029, 0.475, 0.134, 'central', 'transparent', white, 0, vinyl)
+      k.sign(x, 1.001, -0.029, 0.475, 0.153, 'library', 'transparent', white, 0, vinyl)
+      for (const side of [-1, 1]) {
+        k.box(x + side * 0.26, 1.052, -0.029, 0.027, 0.215, 0.006, white)
+        k.box(x + side * 0.302, 1.068, -0.029, 0.029, 0.246, 0.006, white)
+      }
+    }
   })
 }
 
