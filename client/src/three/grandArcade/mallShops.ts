@@ -2,29 +2,12 @@ import { ShapeUtils, Vector2 } from 'three'
 import type { Kit } from '../kit'
 import { apple } from './apple'
 import { first } from './levels'
-import { mallDisplay, splitDisplay, type MallStock } from './mallDisplays'
+import { jdCampaign, mallDisplay, splitDisplay, type MallStock } from './mallDisplays'
+import { jdPier, mallFronts, mallHead, mallOpening, threeReturn } from './mallRetail'
 import { link, mallFar, mallNear } from './plan'
 import { libraryOpening, mallPiers } from './upperGalleries'
 
 export { mallPiers }
-
-// Ground floor, walking towards Lion Yard. Project the unit boundaries
-// of w1539098580–85 and w1539104500–08 onto the two splayed shop lines.
-// SU13 was vacant on the July 2026 survey. Keep the hoarding unlettered.
-// https://www.novaloca.com/propertydocuments/34_191A3U00_e9fc649e-1a96-42a2-8766-664a7a75cea5.pdf
-type Shop = MallStock | 'apple' | 'empty'
-const left: Shop[] = ['office', 'oliver', 'apple', 'empty', 'mango', 'jd']
-const right: Shop[] = [
-  'sunglass',
-  'swarovski',
-  'vodafone',
-  'tag',
-  'beaverbrooks',
-  'tyrwhitt',
-  'skechers',
-  'levis',
-  'three',
-]
 
 const buff = 'portland:#f6d8ac',
   silver = 'metal:#d0d4d3',
@@ -35,21 +18,21 @@ const buff = 'portland:#f6d8ac',
 // Front elevations from centre photographs. Depths and colours estimated.
 // https://www.grandarcade.co.uk/stores/
 // https://www.novaloca.com/propertydocuments/34_191A3U00_5c8e7b6f-c8bb-4243-bff6-ddfa1d23fbe7.pdf#page=4
-type Front = [name: string, width: number, height: number, board: string, ink: string, room: string]
+type Front = [name: string, width: number, height: number, board: string, ink: string]
 const fronts: Record<MallStock, Front> = {
-  office: ['OFFICE', 2.8, 0.65, white, black, '#f3eadc'],
-  oliver: ['OLIVER BONAS', 4.15, 0.54, '#e5c399', white, '#f5e1cc'],
-  mango: ['MANGO', 3.16, 0.83, '#f9f5e2', black, '#e8dfcb'],
-  jd: ['JD', 1.13, 0.73, black, white, '#343740'],
-  sunglass: ['sunglass hut', 2.56, 0.61, black, white, '#9e714d'],
-  swarovski: ['SWAROVSKI', 2.34, 0.39, '#ffd3c9', white, '#fac5c3'],
-  vodafone: ['vodafone', 2.28, 0.61, red, white, '#ffede4'],
-  tag: ['TAG Heuer', 2.75, 0.61, black, white, '#ae8561'],
-  beaverbrooks: ['Beaverbrooks', 4.47, 0.72, '#151f2f', white, '#f6f4ed'],
-  tyrwhitt: ['CHARLES TYRWHITT', 4.59, 0.39, '#151e32', white, '#946745'],
-  skechers: ['SKECHERS', 3.69, 0.49, black, white, '#384355'],
-  levis: ['Levi’s', 1.23, 0.46, black, '#ffffff', '#c18c5e'],
-  three: ['Three.', 1.57, 0.53, '!#f9fbff', black, '#fff3d7'],
+  office: ['OFFICE', 2.8, 0.65, white, black],
+  oliver: ['OLIVER BONAS', 4.15, 0.54, '#e5c399', white],
+  mango: ['MANGO', 3.16, 0.83, '#f9f5e2', black],
+  jd: ['JD', 1.13, 0.73, black, white],
+  sunglass: ['sunglass hut', 2.56, 0.61, black, white],
+  swarovski: ['SWAROVSKI', 2.34, 0.39, '#ffd3c9', white],
+  vodafone: ['vodafone', 2.28, 0.61, red, white],
+  tag: ['TAG Heuer', 2.75, 0.61, black, white],
+  beaverbrooks: ['Beaverbrooks', 4.47, 0.72, '#151f2f', white],
+  tyrwhitt: ['CHARLES TYRWHITT', 4.59, 0.39, '#151e32', white],
+  skechers: ['SKECHERS', 3.69, 0.49, black, white],
+  levis: ['Levi’s', 1.23, 0.46, black, '#ffffff'],
+  three: ['Three.', 1.57, 0.53, '!#f9fbff', black],
 }
 
 // The luminous lettering is seen nearly edge-on when leaving Lion Yard.
@@ -114,10 +97,10 @@ function sports(k: Kit, shop: 'jd' | 'skechers', w: number) {
     return
   }
   // A separate campaign window beside the wide yellow-framed entry.
-  pier(k, 1.72)
+  pier(k, jdPier)
   for (const [l, r] of [
-    [-w / 2 + 0.04, 1.45],
-    [1.99, w / 2 - 0.04],
+    [-w / 2 + 0.04, jdPier - 0.27],
+    [jdPier + 0.27, w / 2 - 0.04],
   ]) {
     const mid = (l + r) / 2
     k.box(mid, 3.94, -0.093, r - l, 0.52, 0.211, black)
@@ -213,7 +196,6 @@ function lighting(k: Kit, w: number, shop: MallStock) {
     }
     return
   }
-  k.box(0, 4.106, -0.92, w * 0.95, 0.052, 0.06, warm)
   if (shop !== 'levis') return
   k.box(0, 3.136, -0.487, w, 0.067, 0.123, black)
   for (const s of [-1, 1]) {
@@ -227,48 +209,59 @@ function lighting(k: Kit, w: number, shop: MallStock) {
   }
 }
 
-// Shallow cases in the space behind the mapped shop line. The door
-// recess, side windows and stock are in a common local frame, +Z out.
+// Only the enclosed return windows need their own plinth and backing.
+// All the public sales floors run from the shop line into the room.
+function returnWindow(k: Kit, w: number, d: number, back: string) {
+  k.box(0, 2.12, -d + 0.015, w, 4.24, 0.03, back)
+  k.box(0, 0.01, -d / 2, w, 0.02, d, back)
+  k.box(0, 4.19, -d / 2, w, 0.1, d, back)
+  for (const s of [-1, 1]) k.box(s * (w / 2 - 0.02), 2.12, -d / 2, 0.04, 4.24, d, back)
+}
+
+function sideWindow(k: Kit, shop: 'jd' | 'sunglass', w: number) {
+  const jd = shop === 'jd'
+  returnWindow(k, w, jd ? 1.38 : 1.12, jd ? '#343740' : '#9e714d')
+  k.box(0, 2.08, 0, w, 4.16, 0.009, 'plateGlass:#b9d6dc')
+  k.box(0, 0.059, 0.01, w, 0.118, 0.054, black)
+  k.at(0, 0.02, 0, 0, () => {
+    if (jd) jdCampaign(k, w - 0.23)
+    else mallDisplay(k, shop, w, 0)
+  })
+  if (!jd) fascia(k, shop, w)
+}
+
+// Sliding doors are parked behind the sidelights. The transom and
+// jambs frame the same clear rectangle as the walk and night shutter.
 export function shopWindow(k: Kit, shop: MallStock, w: number) {
-  const [, , , board, , back] = fronts[shop]
+  const [, , , board] = fronts[shop]
   const frame = shop === 'oliver' || shop === 'levis' ? black : board
-  const door = Math.min(1.45, Math.max(1.03, w * 0.18))
+  const door = mallOpening(shop, w) / 2
   const side = w / 2 - door
   const slim = shop === 'swarovski' || shop === 'three' || shop === 'mango' || shop === 'jd'
-  const head = shop === 'levis' ? 2.92 : shop === 'skechers' ? 3.04 : shop === 'jd' ? 3.51 : 3.15
+  const head = mallHead(shop)
   const pane = 'plateGlass:#b9d6dc'
   const top = 4.24
   const r = w / 2
-  const peak = shop === 'levis' ? 2.85 : 1.64
-  k.tri([-r, 0, -1.4], [r, 0, -1.4], [r, top, -1.4], back, undefined, [0.69, 0.69, peak])
-  k.tri([-r, 0, -1.4], [r, top, -1.4], [-r, top, -1.4], back, undefined, [0.69, peak, peak])
-  k.box(0, 0.01, -0.7, w, 0.02, 1.4, slim ? '#ece9dc' : '#be966d')
-  k.box(0, 4.19, -0.7, w, 0.1, 1.4, frame)
+  if (shop === 'three') k.at(-r + threeReturn / 2, 0, 0, 0, () => returnWindow(k, threeReturn, 1.39, '#fff3d7'))
   lighting(k, w, shop)
-  k.at(0, 0.02, 0, 0, () => mallDisplay(k, shop, w, door))
+  k.at(0, 0.004, 0, 0, () => mallDisplay(k, shop, w, door))
   if (splitDisplay(shop)) k.later(glazing)
   else glazing()
   function glazing() {
-    k.box(0, head / 2, -0.064, door * 2, head, 0.009, pane)
     k.box(0, (4.15 + head) / 2, 0, 2 * door, 4.15 - head, 0.009, pane)
-    k.box(0, head / 2, -0.047, 0.014, head, 0.027, silver)
-    k.box(0, 0.026, -0.034, 2 * door, 0.052, 0.131, silver)
-    k.box(0, head, -0.034, 2 * door, 0.052, 0.131, head === 3.15 ? silver : black)
+    k.box(0, head + 0.026, -0.034, 2 * door, 0.052, 0.131, head === 3.15 ? silver : black)
     for (const s of [-1, 1]) {
       const mid = s * (door + side / 2)
       k.box(mid, 2.08, 0, side, 4.16, 0.009, pane)
       k.box(mid, 0.059, 0.01, side, 0.118, 0.054, shop === 'skechers' ? silver : frame)
-      k.box(s * (r - 0.028), top / 2, -0.7, 0.056, top, 1.4, back)
       if (shop === 'skechers') {
         k.box(s * (r - 0.116), top / 2, -0.138, 0.232, top, 0.339, black)
-        k.box(s * (door + 0.125), 2.08, -0.107, 0.199, 4.13, 0.187, black)
+        k.box(s * (door + 0.125), 2.08, -0.009, 0.199, 4.13, 0.084, black)
       } else k.box(s * (r - 0.055), top / 2, -0.011, 0.11, top, 0.078, frame)
-      k.box(s * door, head / 2, -0.036, slim ? 0.018 : 0.045, head, 0.111, slim ? silver : frame)
-      k.box(s * 0.101, 1.18, 0.019, 0.037, slim ? 0.48 : 1.08, 0.038, silver)
-      for (const d of [-1, 1])
-        k.box(s * 0.101, 1.18 + d * (slim ? 0.18 : 0.45), -0.023, 0.03, 0.04, 0.085, silver)
+      const post = slim ? 0.018 : 0.045
+      k.box(s * (door + post / 2), head / 2, -0.015, post, head, 0.078, slim ? silver : frame)
     }
-    fascia(k, shop, w)
+    if (shop !== 'jd') fascia(k, shop, w)
   }
 }
 
@@ -341,7 +334,10 @@ function lionEnd(k: Kit) {
 }
 
 export function mallShops(k: Kit, night = false) {
-  function row(wall: (x: number) => number, facing: number, piers: number[], shops: Shop[]) {
+  function row(side: 'near' | 'far') {
+    const wall = side === 'far' ? mallFar : mallNear,
+      facing = side === 'far' ? 1 : -1,
+      piers = mallPiers[side]
     const angle = Math.atan(wall(13) - wall(12))
     const along = (x: number) => (x - 12) / Math.cos(angle)
     // Pause between complete bays so the piers and end glazing keep the
@@ -350,13 +346,18 @@ export function mallShops(k: Kit, night = false) {
     function* bays() {
       let start = along(piers[0])
       pier(k, facing * start)
-      for (const [i, kind] of shops.entries()) {
+      for (const [i, { stock, plan, span }] of mallFronts[side].entries()) {
         const end = along(piers[i + 1])
-        const w = end - start - 0.5
         k.at((facing * (start + end)) / 2, 0, 0, 0, () => {
-          if (kind === 'apple') apple(k, w, night)
-          else if (kind === 'empty') hoarding(k, w)
-          else shopWindow(k, kind, w)
+          if (stock === 'apple') apple(k, span, night)
+          else if (stock === 'empty') hoarding(k, span)
+          else if (stock === 'sunglass') sideWindow(k, stock, span)
+          else if (stock === 'jd' && plan) {
+            const campaign = span - plan.width - 0.5
+            k.at((plan.width - span) / 2, 0, 0, 0, () => shopWindow(k, stock, plan.width))
+            k.at((span - campaign) / 2, 0, 0, 0, () => k.later(() => sideWindow(k, stock, campaign)))
+            k.later(() => sports(k, stock, span))
+          } else shopWindow(k, stock, span)
         })
         yield
         pier(k, facing * end)
@@ -369,7 +370,7 @@ export function mallShops(k: Kit, night = false) {
       }
     }
   }
-  row(mallFar, 1, mallPiers.far, left)
-  row(mallNear, -1, mallPiers.near, right)
+  row('far')
+  row('near')
   k.later(() => lionEnd(k))
 }

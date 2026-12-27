@@ -1,4 +1,5 @@
 import type { Kit } from '../kit'
+import { churchFronts } from './churchRetail'
 import { liftDepth, liftDoor, liftHead, liftWidth } from './liftPlan'
 import { ernest, lionBay, print, specsavers, type LionBay } from './lionShops'
 import { church, rise } from './plan'
@@ -55,15 +56,15 @@ export function kitRail(k: Kit, w: number) {
   if (upper) return
   // From the street the illuminated name appears just past the poster,
   // still beneath the low lobby ceiling.
-  const poster = w / 2 - 1.13
-  k.at(poster - 3.09, 2.73, 0.078, 0, () => sportsSign(k, 4.04))
-  k.box(poster, 1.32, -0.114, 1.62, 2.06, 0.021, '#fff7ee')
-  k.sign(poster, 1.65, -0.097, 1.53, 0.72, 'SALE', 'transparent', '#be162a', 0, {
+  const poster = w / 2 - 0.78
+  k.at(w / 2 - 4.22, 2.73, 0.078, 0, () => sportsSign(k, 4.04))
+  k.box(poster, 1.32, -0.114, 1.26, 2.06, 0.021, '#fff7ee')
+  k.sign(poster, 1.65, -0.097, 1.16, 0.72, 'SALE', 'transparent', '#be162a', 0, {
     font: 'Arial,sans-serif',
     weight: 900,
     border: false,
   })
-  for (const y of [1.18, 1.08]) print(k, poster, y, -0.097, 1.21, 0.047, '#be162a')
+  for (const y of [1.18, 1.08]) print(k, poster, y, -0.097, 0.98, 0.047, '#be162a')
 }
 
 function sports(k: Kit, w: number, door: number) {
@@ -110,10 +111,11 @@ function sports(k: Kit, w: number, door: number) {
 function entranceDisplay(k: Kit, w: number, door: number) {
   const [west, start] = church[3]
   const centre = start + w / 2
-  const half = (w / 2 + door) / 2
+  const edge = churchFronts.gifts.plan.width / 2
+  const half = (edge + door) / 2
   for (const side of [-1, 1]) {
     const x = side * half
-    const span = w / 2 - door - 0.27
+    const span = edge - door - 0.27
     const offset = rise(west, centre + x) - rise(west, centre)
     print(k, x, 2.714, 0.059, span, 0.378, '#e1d4c8')
     k.box(x, 0.369 + offset, -0.456, span, 0.917, 0.54, '#261f2c')
@@ -130,51 +132,60 @@ function entranceDisplay(k: Kit, w: number, door: number) {
     }
     for (const end of [-1, 1]) k.box(x + (end * span) / 2, 1.514, -0.289, 0.026, 1.72, 0.027, steel)
   }
-  const x = -w / 2 + 0.639
-  print(k, x, 1.222, -0.094, 0.998, 2.25, '#1a2c59')
-  k.tri([x - 0.499, 0.941, -0.086], [x + 0.499, 2.347, -0.086], [x - 0.499, 2.347, -0.086], '#3474a2')
+  const x = -edge + 0.586
+  print(k, x, 1.222, -0.175, 0.998, 2.25, '#1a2c59')
+  k.tri([x - 0.499, 0.941, -0.167], [x + 0.499, 2.347, -0.167], [x - 0.499, 2.347, -0.167], '#3474a2')
   for (let i = -1; i <= 1; i++)
-    k.box(x, 1.615 + i * 0.235, -0.068, 0.85 - 0.093 * i, 0.17, 0.012, '#d92c6a', 0, 0, 0.368)
-  for (const y of [0.5, 0.632]) print(k, x, y, -0.086, 0.713, 0.056, light)
+    k.box(x, 1.615 + i * 0.235, -0.149, 0.85 - 0.093 * i, 0.17, 0.012, '#d92c6a', 0, 0, 0.368)
+  for (const y of [0.5, 0.632]) print(k, x, y, -0.167, 0.713, 0.056, light)
 }
 
-function cookies(k: Kit, w: number) {
-  k.box(0, 0.379, -0.447, w - 0.23, 0.86, 0.673, '#da5080')
-  for (const y of [0.84, 1.18]) {
-    k.box(0, y, -0.43, w - 0.19, 0.048, 0.645, steel)
-    k.box(0, y + 0.008, -0.106, w - 0.21, 0.02, 0.012, light)
-    for (let i = -3; i <= 3; i++) {
-      const x = i * w * 0.113
-      k.cyl(x, y + 0.117, -0.335, 0.137, 0.137, 0.044, i % 2 ? '#9d5935' : '#e7ac6d', 8, 0.78)
-      for (const d of [-1, 1]) {
-        const u = x + d * 0.05,
-          v = y + 0.137 + d * 0.02,
-          z = -0.315 - d * 0.02
-        k.tri([u - 0.02, v, z], [u + 0.014, v - 0.014, z + 0.014], [u + 0.015, v + 0.015, z - 0.015], '#542b24')
+function cookies(k: Kit, w: number, door: number) {
+  // Two narrow pastry cases and menu cards flank the open shop.
+  const span = w / 2 - door - 0.23
+  for (const side of [-1, 1]) {
+    const centre = side * (door + 0.05 + span / 2)
+    k.box(centre, 0.379, -0.487, span, 0.86, 0.673, '#da5080')
+    for (const y of [0.84, 1.18]) {
+      k.box(centre, y, -0.47, span, 0.048, 0.645, steel)
+      print(k, centre, y + 0.008, -0.141, span - 0.02, 0.02, light)
+      for (const i of [-1, 1]) {
+        const x = centre + (i * span) / 4
+        k.cyl(x, y + 0.09, -0.335, 0.094, 0.094, 0.044, i === side ? '#9d5935' : '#e7ac6d', 8, 0.78)
+        for (const d of [-1, 1]) {
+          const u = x + d * 0.034,
+            v = y + 0.11 + d * 0.02,
+            z = -0.315 - d * 0.02
+          k.tri(
+            [u - 0.02, v, z],
+            [u + 0.014, v - 0.014, z + 0.014],
+            [u + 0.015, v + 0.015, z - 0.015],
+            '#542b24'
+          )
+        }
       }
     }
-  }
-  for (const i of [-1, 0, 1]) {
-    k.box(i * 0.714, 1.977, -0.781, 0.65, 0.63, 0.064, '#733139')
-    for (let j = -2; j <= 2; j++) print(k, i * 0.714, 1.98 + j * 0.09, -0.744, 0.461, 0.013, light)
+    k.box(centre, 1.977, -0.781, span, 0.63, 0.064, '#733139')
+    for (let j = -2; j <= 2; j++) print(k, centre, 1.98 + j * 0.09, -0.744, span * 0.7, 0.013, light)
   }
 }
 
-function bureau(k: Kit, w: number) {
+function bureau(k: Kit, w: number, door: number) {
   const blue = '#143b74'
-  k.box(0, 0.507, -0.427, w - 0.17, 0.994, 0.54, blue)
-  k.box(0, 1.02, -0.42, w - 0.16, 0.061, 0.566, steel)
-  k.box(0, 0.915, -0.156, w - 0.17, 0.083, 0.029, '#f5ab21')
-  for (const x of [-0.94, 0.34]) {
-    k.box(x, 1.071, -0.224, 0.43, 0.057, 0.228, dark)
-    k.box(x + 0.604, 1.9, -0.308, 0.056, 1.791, 0.143, steel)
-    k.box(x, 1.265, -0.64, 0.476, 0.418, 0.077, dark)
+  const span = w / 2 - door - 0.27
+  const centre = door + 0.08 + span / 2
+  for (const x of [-centre, centre]) {
+    k.box(x, 0.507, -0.427, span, 0.994, 0.54, blue)
+    k.box(x, 1.02, -0.42, span + 0.02, 0.061, 0.566, steel)
+    print(k, x, 0.915, -0.151, span, 0.083, '#f5ab21')
   }
-  k.box(1.487, 1.819, -0.292, 0.881, 1.303, 0.063, blue)
+  k.box(-centre, 1.071, -0.268, 0.43, 0.057, 0.228, dark)
+  k.box(-centre, 1.265, -0.64, 0.476, 0.418, 0.077, dark)
+  k.box(centre, 1.819, -0.292, 0.881, 1.303, 0.063, blue)
   for (let i = 0; i < 8; i++) {
     const y = 2.335 - i * 0.149
-    print(k, 1.269, y, -0.247, 0.267, 0.078, ['#dd6658', '#81ccd8', '#feb835'][i % 3])
-    for (const x of [1.547, 1.757]) print(k, x, y, -0.247, 0.164, 0.037, light)
+    print(k, centre - 0.218, y, -0.247, 0.267, 0.078, ['#dd6658', '#81ccd8', '#feb835'][i % 3])
+    for (const x of [0.06, 0.27]) print(k, centre + x, y, -0.247, 0.164, 0.037, light)
   }
 }
 
@@ -222,44 +233,51 @@ export function churchLanding(k: Kit, level: 0 | 1) {
 // https://www.thelionyard.co.uk/food-and-drink/
 export function churchShops(k: Kit, _night: boolean, _rain: boolean) {
   const [[west, court], [east], [, street]] = church
-  const left = (a: number, b: number, bay: LionBay) => lionBay(k, [west, a], [west, b], bay)
-  const right = (a: number, b: number, bay: LionBay) => lionBay(k, [east, a], [east, b], bay)
-
-  left(street, 58.34, {
-    name: '',
+  const unit = (key: keyof typeof churchFronts, bay: Omit<LionBay, 'name'> & { name?: string }) => {
+    const { a, b, plan } = churchFronts[key]
+    lionBay(k, [plan.x, a], [plan.x, b], { name: plan.name, ...bay, plan })
+  }
+  unit('gifts', {
     fascia: '#342739',
     back: '#211924',
     frame: dark,
     dress: entranceDisplay,
     head: 2.47,
   })
-  left(58.34, 61.2, {
-    name: 'Millie’s Cookies',
+  unit('cookies', {
     fascia: '#bb3559',
     back: '#fae4cc',
     serif: true,
     head: 2.47,
-    door: false,
     dress: cookies,
   })
   // The public stair branches here, opposite Sports Direct.
-  left(63.4, 65.48, { name: 'Mobilise', fascia: '#141c28', back: '#eeebe6', door: false, goods: 'phones' })
+  unit('mobilise', { fascia: '#141c28', back: '#eeebe6', goods: 'phones' })
   churchLanding(k, 0)
-  left(67.56, 71.69, { name: 'eurochange', fascia: '#143b74', back: '#ccd3df', door: false, dress: bureau })
+  unit('bureau', { fascia: '#143b74', back: '#ccd3df', dress: bureau })
+  const start = churchFronts.bureau.b
+  const w = (court - start) / 3
   for (let i = 0; i < 3; i++) {
-    const w = (court - 71.69) / 3
-    left(71.69 + i * w, 71.69 + (i + 1) * w, { ...ernest, door: false })
+    lionBay(k, [west, start + i * w], [west, start + (i + 1) * w], ernest)
   }
 
-  right(court, 85.6, specsavers)
-  right(85.6, 80.83, { name: 'Boots Opticians', fascia: '#183c86', back: '#bbd2d8', goods: 'optical' })
-  right(80.83, 76.49, { name: 'Hotter', fascia: '#293b4c', back: '#e7ccc0', serif: true, goods: 'shoes' })
-  right(76.49, 68.97, { name: '', fascia: dark, back: '#323e50', door: false, goods: 'shoes' })
-  right(68.97, 63, { name: '', fascia: dark, back: '#22252d', dress: sports })
+  unit('specs', specsavers)
+  unit('boots', { fascia: '#183c86', back: '#bbd2d8', goods: 'optical' })
+  unit('hotter', { fascia: '#293b4c', back: '#e7ccc0', serif: true, goods: 'shoes' })
+  const { a: left, b: right, plan } = churchFronts.sports
+  const end = churchFronts.hotter.b
+  lionBay(k, [east, end], [east, left], {
+    name: '',
+    fascia: dark,
+    back: '#323e50',
+    side: plan,
+    goods: 'shoes',
+  })
+  unit('sports', { name: '', fascia: dark, back: '#22252d', dress: sports })
   // Thin bands carry the two colours past the entrance to the shoe wall.
   for (const [a, b] of [
-    [76.49, 68.97],
-    [68.97, 63],
+    [end, left],
+    [left, right],
   ]) {
     const s = (a + b) / 2
     k.at(east, rise(east, s), -s, -Math.PI / 2, () => {
@@ -267,5 +285,12 @@ export function churchShops(k: Kit, _night: boolean, _rain: boolean) {
       print(k, 0, 2.978, 0.063, a - b - 0.18, 0.031, '#cb3341')
     })
   }
-  right(63, street, { name: '', fascia: dark, back: '#d4d1c7', head: 2.47, door: false, dress: kitRail })
+  lionBay(k, [east, right], [east, street], {
+    name: '',
+    fascia: dark,
+    back: '#d4d1c7',
+    head: 2.47,
+    side: plan,
+    dress: kitRail,
+  })
 }

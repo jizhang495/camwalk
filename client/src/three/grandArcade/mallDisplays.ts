@@ -1,6 +1,7 @@
 import { mannequin } from '../blocks/shopDisplays'
 import type { Kit } from '../kit'
 import { display } from './displays'
+import { threeReturn } from './mallRetail'
 import { outfit } from './uniqlo'
 
 type Clothing = 'levis' | 'mango' | 'oliver' | 'tyrwhitt'
@@ -35,6 +36,11 @@ function print(k: Kit, x: number, y: number, z: number, w: number, h: number, ti
 function island(k: Kit, w: number, tint: string, edge: string) {
   k.box(0, 0.45, -0.514, w * 0.91, 0.9, 0.491, tint)
   k.box(0, 0.932, -0.514, w, 0.064, 0.55, edge)
+}
+
+// Paired suspension wires visible from either side of each window.
+function hang(k: Kit, radius: number, top: number, z: number, ceiling = 4.1) {
+  for (const s of sides) k.box(s * radius, (top + ceiling) / 2, z, 0.009, ceiling - top, 0.009, black)
 }
 
 // Twin watch campaigns at TAG, watches and diamonds at Fraser Hart.
@@ -78,10 +84,14 @@ function phones(k: Kit, w: number, side: number, red: boolean) {
   const tint = red ? '#d5192a' : '#36405d'
   island(k, w, red ? white : oak, red ? tint : white)
   const colour = side > 0 ? '!#ffc062' : '!#aa9efa'
-  k.box(0, 1.607, -1.285, w * 0.797, 1.991, 0.122, red ? tint : black)
-  print(k, 0, 1.666, -1.219, 0.613, 1.21, white, side * 0.183)
-  print(k, 0, 1.666, -1.21, 0.54, 1.069, colour, side * 0.183)
-  print(k, -side * 0.078, 2.087, -1.2, 0.116, 0.041, black, side * 0.183)
+  // Pull the smaller poster to the outside of Three's deep left jamb.
+  const x = !red && side < 0 ? -0.155 : 0
+  k.box(x, 1.301, -0.845, w * 0.797, 2.602, 0.122, red ? tint : black)
+  for (const s of sides) {
+    print(k, x, 1.666, -0.845 + s * 0.066, 0.613, 1.21, white, side * 0.183)
+    print(k, x, 1.666, -0.845 + s * 0.075, 0.54, 1.069, colour, side * 0.183)
+    print(k, x - side * 0.078, 2.087, -0.845 + s * 0.085, 0.116, 0.041, black, side * 0.183)
+  }
   for (let i = -1; i <= 1; i++) {
     const x = i * w * 0.283
     const d = i === side ? 0.25 : 0.105
@@ -104,8 +114,9 @@ function sunglasses(k: Kit, w: number, side: number) {
   }
   island(k, w, white, black)
   const hue = side > 0 ? '#c38967' : '#65a7ac'
-  k.box(0, 1.902, -1.287, w * 0.89, 1.328, 0.103, hue)
-  frames(0, 1.91, -1.225, Math.min(0.44, w * 0.21), '#26394a')
+  k.box(0, 1.902, -1.014, w * 0.89, 1.328, 0.103, hue)
+  hang(k, w * 0.295, 2.566, -1.014)
+  frames(0, 1.91, -0.952, Math.min(0.44, w * 0.21), '#26394a')
   for (let i = -2; i <= 2; i++) {
     const x = i * w * 0.176
     const h = 0.303 - 0.071 * Math.abs(i)
@@ -145,7 +156,7 @@ function runner(k: Kit, x: number, y: number, z: number, size: number, tint: str
 // https://greenstreetnews.com/article/uss-signs-trio-of-retailers-for-cambridges-grand-arcade/
 function shoeWall(k: Kit, w: number, jd: boolean, side: number) {
   const colours = ['#db6349', '#79bfd4', '#ebdfb6', '#212735']
-  print(k, 0, 1.497, -1.348, w * 0.966, 2.488, jd ? '#ebecdb' : '#212433')
+  k.box(0, 1.37, -1.335, w * 0.966, 2.74, 0.03, jd ? '#ebecdb' : '#212433')
   for (let j = 0; j < 3; j++) {
     const y = 1.268 + j * 0.468
     k.box(0, y - 0.027, -1.189, w * 0.958, 0.054, 0.274, black)
@@ -161,7 +172,28 @@ function shoeWall(k: Kit, w: number, jd: boolean, side: number) {
   roundel(k, 0, 1.983, -0.905, 0.605, blush ? '#ffc6a7' : '#b7d8f7')
   print(k, 0, 1.536, -0.894, 1.054, 0.037, blush ? '#aa5d4f' : '#507da0')
   runner(k, 0, 1.723, -0.883, 1.298, blush ? '#242333' : '#214686')
-  for (const s of sides) print(k, s * 0.589, 2.765, -0.951, 0.019, 0.113, black)
+  hang(k, 0.589, 2.774, -0.951, 3.026)
+}
+
+// This separate display faces the bridge in front of the north lobby.
+export function jdCampaign(k: Kit, w: number) {
+  for (let i = 0; i < 5; i++)
+    for (const j of [-1, 0, 1])
+      print(k, j * w * 0.282, 0.962 + 0.344 * i, -1.329, w * 0.291, 0.047, light, j ? 0.238 : -0.238)
+  k.box(0, 0.157, -0.568, w * 0.8, 0.314, 0.645, '#f8d625')
+  print(k, 0, 0.179, -0.241, w * 0.79, 0.148, black)
+  k.at(-w * 0.087, 0.314, -0.568, -0.264, () => {
+    outfit(k, '#a5bac3', '#192537', 'zip', '#c93424')
+    for (const s of sides) {
+      print(k, s * 0.086, 1.323, 0.126, 0.153, 0.068, black, s * 0.256)
+      print(k, s * 0.086, 1.244, 0.132, 0.153, 0.044, '#a3cb31', s * 0.256)
+    }
+  })
+  for (let i = 0; i < 4; i++)
+    k.at(0.874, 0.388 + i * 0.148, -0.597, 0.112 * i, () => {
+      k.box(0, 0, 0, 0.391, 0.148, 0.235, i % 2 ? '#677080' : black)
+      print(k, 0.088, -0.012, 0.122, 0.121, 0.058, white)
+    })
 }
 
 // The local JD and Dr. Martens windows have black surrounds and bright
@@ -171,29 +203,11 @@ function trainers(k: Kit, kind: Shoes, w: number, side: number) {
   const boot = kind === 'martens'
   const jd = kind === 'jd'
   const colours = boot ? ['#a83167', '#3e69b1', '#689642'] : ['#54cad4', '#e37855', '#ebeddf']
-  if (jd && side > 0) {
-    for (let i = 0; i < 5; i++)
-      for (const j of [-1, 0, 1])
-        print(k, j * w * 0.282, 0.962 + 0.344 * i, -1.329, w * 0.291, 0.047, light, j ? 0.238 : -0.238)
-    k.box(0, 0.157, -0.568, w * 0.8, 0.314, 0.645, '#f8d625')
-    print(k, 0, 0.179, -0.241, w * 0.79, 0.148, black)
-    k.at(-w * 0.087, 0.314, -0.568, -0.264, () => {
-      outfit(k, '#a5bac3', '#192537', 'zip', '#c93424')
-      for (const s of sides) {
-        print(k, s * 0.086, 1.323, 0.126, 0.153, 0.068, black, s * 0.256)
-        print(k, s * 0.086, 1.244, 0.132, 0.153, 0.044, '#a3cb31', s * 0.256)
-      }
-    })
-    for (let i = 0; i < 4; i++)
-      k.at(0.874, 0.388 + i * 0.148, -0.597, 0.112 * i, () => {
-        k.box(0, 0, 0, 0.391, 0.148, 0.235, i % 2 ? '#677080' : black)
-        print(k, 0.088, -0.012, 0.122, 0.121, 0.058, white)
-      })
-    return
-  } else if (boot) {
+  if (boot) {
     const z = -0.971
     const leather = side < 0 ? black : '#643238'
     print(k, 0, 1.881, z, w * 0.835, 1.49, '#e6c19e')
+    hang(k, w * 0.274, 2.626, z, 3.2)
     print(k, 0, 1.557, z + 0.01, 1.203, 0.166, black)
     print(k, -0.302, 1.998, z + 0.02, 0.498, 0.749, leather)
     k.tri([-0.056, 1.623, z + 0.02], [0.575, 1.623, z + 0.02], [-0.056, 2.021, z + 0.02], leather)
@@ -284,6 +298,8 @@ function clothing(k: Kit, kind: Clothing, w: number, side: number) {
     denimRail(k, w, side)
   } else if (kind === 'tyrwhitt') {
     // Narrow tie displays behind the suit and folded shirts.
+    hang(k, 0.492, 2.39, -1.315)
+    k.box(0, 2.39, -1.315, 1.086, 0.025, 0.025, gold)
     for (let i = -2; i <= 2; i++) {
       const x = i * 0.228
       const silk = i % 2 ? '#932d4c' : '#253c5a'
@@ -293,6 +309,7 @@ function clothing(k: Kit, kind: Clothing, w: number, side: number) {
     }
   } else {
     print(k, 0, 1.73, -1.326, w * 0.853, 1.828, '#f1b397')
+    hang(k, w * 0.286, 2.644, -1.326)
     for (let i = -1; i <= 1; i++)
       print(k, i * w * 0.22, 1.73, -1.319, w * 0.172, 1.279, i ? '#c16754' : white, -side * 0.195)
   }
@@ -320,53 +337,6 @@ function clothing(k: Kit, kind: Clothing, w: number, side: number) {
   }
 }
 
-// Rear shelving reads through the door, with folded stacks on three levels
-// at the clothing stores and smaller illuminated counters at the jewellers.
-function rear(k: Kit, kind: Stock, w: number) {
-  if (kind === 'tyrwhitt' || kind === 'levis' || kind === 'oliver' || kind === 'mango') {
-    const denim = kind === 'levis'
-    const fabrics = denim ? ['#4e6886', '#283949', '#96b3d7'] : ['#9eb2cd', '#e89d76', '#fdf2e3']
-    k.box(0, 1.252, -1.277, w, 2.504, 0.132, denim ? black : '#81523d')
-    for (let row = 0; row < 3; row++) {
-      const y = 0.657 + 0.658 * row
-      k.box(0, y - 0.027, -1.119, w, 0.054, 0.373, oak)
-      if (denim) print(k, 0, y - 0.038, -0.928, w * 0.982, 0.019, light)
-      for (let i = -1; i <= 1; i++)
-        for (let j = 0; j < 4 - ((i + row + 1) % 2); j++)
-          print(k, i * w * 0.32, y + 0.058 + j * 0.116, -1.09, w * 0.271, 0.103, fabrics[(i + j + row + 1) % 3])
-    }
-  } else {
-    const deep = kind !== 'martens' && kind !== 'fraser'
-    const sports = kind === 'jd' || kind === 'skechers'
-    const tint = kind === 'vodafone' ? '#c91928' : sports || kind === 'tag' ? black : oak
-    const z = deep ? -1.1 : -0.909
-    const d = deep ? 0.416 : 0.146
-    k.box(0, 0.484, z, w, 0.968, d, tint)
-    k.box(0, 1.002, z, w + 0.068, 0.068, d + 0.024, light)
-    if (kind === 'fraser' || kind === 'tag' || kind === 'beaverbrooks') {
-      for (const y of [1.48, 2.05]) {
-        k.box(0, y, z, w * 0.89, 0.031, d, gold)
-        for (const s of sides) print(k, s * w * 0.203, y + 0.156, z + 0.061, 0.216, 0.283, tint)
-      }
-    } else {
-      if (sports) {
-        const colour = kind === 'jd' ? '#f6c635' : '#3b7090'
-        print(k, 0, 1.887, -1.337, w * 0.964, 1.614, black)
-        for (let row = 0; row < 3; row++) {
-          const y = 1.35 + 0.481 * row
-          print(k, 0, y, -1.178, w * 0.895, 0.022, light)
-          for (let i = -2; i <= 2; i++) {
-            const h = (i + row) % 2 ? 0.312 : 0.223
-            print(k, i * w * 0.176, y + h / 2, -1.204, w * 0.145, h, (i + row) % 3 ? '#697785' : colour)
-          }
-        }
-      }
-      k.box(-w * 0.197, 1.14, z, 0.087, 0.208, 0.121, black)
-      k.box(-w * 0.197, 1.264, z + 0.041, 0.42, 0.277, 0.036, black, -0.16)
-    }
-  }
-}
-
 // The shoe walls and the dressed denim mannequins can each take a step
 // per window. Queue the glazing after them in the same shop frame.
 export const splitDisplay = (kind: Stock) => kind === 'jd' || kind === 'skechers' || kind === 'levis'
@@ -375,10 +345,9 @@ export const splitDisplay = (kind: Stock) => kind === 'jd' || kind === 'skechers
 export function mallDisplay(k: Kit, kind: Stock, w: number, door: number) {
   if (kind === 'office' || kind === 'swarovski')
     return display(k, kind === 'office' ? 'schuh' : 'pandora', w, door)
-  rear(k, kind, 1.655 * door)
   for (const side of sides) {
-    // The second JD window starts beyond a full-height stone pier.
-    const start = kind === 'jd' && side > 0 ? 2.1 : door
+    // Three's left display is beyond the party wall with Lion Yard.
+    const start = kind === 'three' && side < 0 ? w / 2 - threeReturn + 0.062 : door
     const span = w / 2 - start - 0.148
     const paint = () => {
       if (kind === 'tag' || kind === 'fraser' || kind === 'beaverbrooks') jewellery(k, kind, span, side)

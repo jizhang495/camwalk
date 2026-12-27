@@ -4,6 +4,7 @@ import { arcadeFloor, hallEnd, hallHalf, hallPoint } from '../arcadePlan'
 import { jlBounds, jlHeights, jlLift, jlVoid } from './jlPlan'
 import { first, type Slab } from './levels'
 import { church, court, link, north, petty } from './plan'
+import { localShop, shops } from './retailPlan'
 import { churchDeck } from './upperChurch'
 import { courtDeck } from './upperCourt'
 import { galleryDeck } from './upperGalleries'
@@ -76,12 +77,19 @@ export function sightlines() {
   const origins = new Set<Wing>()
   const visible = new Set<Wing>()
   const prepare = new Set<Wing>()
-  return (x: number, s: number, camera?: Camera, eye = camera ? camera.position.y - arcadeFloor : Infinity) => {
+  return (
+    x: number,
+    s: number,
+    camera?: Camera,
+    eye = camera ? camera.position.y - arcadeFloor : Infinity,
+    occupied?: Wing
+  ) => {
     if (camera)
       view.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse))
     origins.clear()
     visible.clear()
     prepare.clear()
+    if (occupied) origins.add(occupied)
 
     function visit(here: Wing, draw: boolean, previous?: Wing, heading = 0, span = Math.PI) {
       prepare.add(here)
@@ -150,7 +158,30 @@ export function sightlines() {
 }
 
 const sales = ['lower', 'ground', 'first', 'second', 'third'] as const
-export type Section = Wing | 'floor' | 'approaches' | 'store' | 'street' | (typeof sales)[number]
+export type Stock = `shop:${string}`
+export type Section = Wing | 'floor' | 'approaches' | 'store' | 'street' | (typeof sales)[number] | Stock
+
+// A display window can still show the sales floor when the entrance is
+// out of view. The whole frontage is the aperture, whatever the weather.
+export const shopViews = shops.map((shop) => {
+  const [x, z] = hallPoint(shop.x, shop.s)
+  const half = shop.width / 2
+  return {
+    shop,
+    half,
+    key: `shop:${shop.id}` as const,
+    cos: Math.cos(shop.yaw),
+    sin: Math.sin(shop.yaw),
+    bounds: new Sphere(
+      new Vector3(x, arcadeFloor + shop.base + shop.head / 2, z),
+      Math.hypot(half, shop.head / 2) + 0.5
+    ),
+  }
+})
+
+export function isStock(section: Section): section is Stock {
+  return section.startsWith('shop:')
+}
 function nearWell(x: number, s: number, margin = 0) {
   return (
     x > jlVoid.left - 9 - margin &&
@@ -165,6 +196,8 @@ function nearWell(x: number, s: number, margin = 0) {
 // case build the next space before the turn, independently of the doors.
 export function arcadeView() {
   const through = sightlines()
+  const frustum = new Frustum()
+  const clip = new Matrix4()
   const visible = new Set<Section>()
   const prepare = new Set<Section>()
   return (x: number, s: number, eye: number, camera?: Camera) => {
@@ -174,9 +207,10 @@ export function arcadeView() {
       if (draw) visible.add(section)
       prepare.add(section)
     }
-    const inside = x >= jlBounds.left && x < -15 && s >= jlBounds.near && s < 58
+    const occupied = localShop(x, s, eye)
+    const inside = !occupied && x >= jlBounds.left && x < -15 && s >= jlBounds.near && s < 58
     const street = !inside && ((s < 23 && x < -21) || (x < -62 && s < 41))
-    const approach = x < -4 && s >= 55 && s < 83
+    const approach = !occupied && x < -4 && s >= 55 && s < 83
     const inStore = inside || street || approach
     const upper = eye > 4
     const connection = upper ? x < -3.8 && s > 59 && s < 66 : x < -9 && s > 55 && s < 82
@@ -210,8 +244,12 @@ export function arcadeView() {
 
     if (!inStore || connection || approach || (inside && x > -34 && s > 41)) {
       const draw = !inStore || (approach && (upper ? x > -21 : s > 62))
-      const { visible: seen, prepare: nearby } = through(x, s, camera, eye)
+      const { visible: seen, prepare: nearby } = through(x, s, camera, eye, occupied?.wing)
       want('floor', draw)
+      if (occupied) {
+        want(occupied.wing, true)
+        want(`shop:${occupied.id}`, true)
+      }
       for (const wing of nearby) want(wing, draw && seen.has(wing))
       if (connection) want(upper ? 'hall' : 'court', true)
       if (nearby.has('court') || (nearby.has('hall') && s > 28)) {
@@ -222,6 +260,29 @@ export function arcadeView() {
         }
       }
     }
-    return { visible, prepare }
+    if (camera)
+      frustum.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse))
+    for (const { shop, key, half, cos, sin, bounds } of shopViews) {
+      if (shop === occupied || !prepare.has(shop.wing)) continue
+      const dx = x - shop.x,
+        ds = s - shop.s
+      const depth = dx * sin - ds * cos
+      const side = Math.max(0, Math.abs(dx * cos + ds * sin) - half)
+      const height = Math.abs(eye - shop.base - shop.head / 2)
+      // Keep the neighbouring displays ready across a turn. A partition
+      // conceals the next stock room when walking deep into a shop.
+      if (depth < -4 || depth > 21 || height > 7.5 || side > 19) continue
+      const range = depth * depth + side * side + height * height
+      if (range > 21 ** 2) continue
+      const draw =
+        visible.has(shop.wing) &&
+        depth >= -0.4 &&
+        range < 15 ** 2 &&
+        side <= Math.max(1.8, depth * 2) &&
+        height < 2.8 + Math.max(0, depth) * 0.33 &&
+        (!camera || frustum.intersectsSphere(bounds))
+      want(key, draw)
+    }
+    return { visible, prepare, occupied }
   }
 }

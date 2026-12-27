@@ -3,7 +3,9 @@ import type { Kit } from '../kit'
 import { first } from './levels'
 import { churchLanding, kitRail, sportsSign } from './lionChurch'
 import { print } from './lionShops'
+import type { Shop } from './retailTypes'
 import { outfit } from './uniqlo'
+import { ellis, newLookBay, outdoorBay, sportsBay } from './yardUpperRetail'
 
 const dark = 'metal:#303136'
 const white = '#f1eeea'
@@ -11,12 +13,10 @@ const alloy = 'metal:#bfbcb4'
 const lamp = '!#fff0ce'
 const pane = 'plateGlass:#bbd5dd'
 
-// Flat upper galleries. Each display is recessed behind its collision
-// line. Doors are offset to align with the mapped escalator landings.
-function windowWall(k: Kit, width: number, surround: string, shadow: string, door?: number) {
+// Leave the full opening and a pocket behind each pane for the moving
+// leaves. The Sports Direct return over the bridge is a display only.
+function windowWall(k: Kit, width: number, surround: string, room?: Shop) {
   const half = width / 2
-  k.box(0, 1.8, -0.954, width, 3.68, 0.046, shadow)
-  k.box(0, -0.018, -0.465, width, 0.058, 0.93, '#c8a67c')
   k.box(0, 3.23, -0.457, width, 0.808, 0.986, surround)
   k.box(0, 2.8, -0.526, width - 0.12, 0.048, 0.104, lamp)
   for (const side of [-1, 1]) {
@@ -24,35 +24,38 @@ function windowWall(k: Kit, width: number, surround: string, shadow: string, doo
   }
   function display(a: number, b: number) {
     const span = b - a
-    k.box((a + b) / 2, 1.418, 0, span, 2.835, 0.012, pane)
-    k.box((a + b) / 2, 0.061, -0.023, span, 0.126, 0.093, surround)
+    const x = (a + b) / 2
+    k.box(x, 1.418, 0, span, 2.835, 0.012, pane)
+    k.box(x, 0.061, -0.023, span, 0.126, 0.093, surround)
+    // The rear edge of the window plinth is visible from the sales floor.
+    if (room) k.box(x, 0.055, -0.749, span, 0.1, 1.146, surround)
     const count = Math.ceil(span / 2.17)
     for (let i = 1; i < count; i++) k.box(a + (i * span) / count, 1.421, 0.006, 0.024, 2.819, 0.039, alloy)
   }
-  if (door === undefined) {
+  if (!room) {
+    k.box(0, 1.8, -0.954, width, 3.68, 0.046, '#a59681')
+    k.box(0, -0.018, -0.465, width, 0.058, 0.93, '#c8a67c')
     display(-half + 0.124, half - 0.124)
     return
   }
-  display(-half + 0.124, door - 0.95)
-  display(door + 0.95, half - 0.124)
-  k.box(door, 1.422, -0.112, 1.9, 2.844, 0.014, pane)
-  k.box(door, 0.018, -0.061, 1.9, 0.035, 0.148, alloy)
-  k.box(door, 1.192, -0.096, 0.015, 2.384, 0.019, alloy)
-  k.box(door, 2.36, -0.062, 1.9, 0.043, 0.179, dark)
+  const { door, opening, head } = room
+  display(-half + 0.124, door - opening / 2)
+  display(door + opening / 2, half - 0.124)
+  k.box(door, (2.84 + head) / 2, -0.052, opening + 0.1, 2.84 - head, 0.18, surround)
   for (const side of [-1, 1]) {
-    k.box(door + side * 0.95, 1.42, -0.049, 0.046, 2.84, 0.165, surround)
-    k.box(door + side * 0.091, 1.137, -0.021, 0.027, 0.793, 0.034, alloy)
-    for (const y of [0.827, 1.44]) k.box(door + side * 0.091, y, -0.06, 0.025, 0.034, 0.1, alloy)
+    k.box(door + side * (opening / 2 + 0.026), 1.42, -0.009, 0.052, 2.84, 0.092, surround)
   }
 }
 
-// Ellis Brigham expanded in May 2026. Retain an unlettered equipment
-// window in the neighbouring former North Face bay on the older plan.
+// Ellis Brigham expanded in May 2026. The neighbouring former North
+// Face bay on the older plan keeps its equipment display unlettered.
 // https://online.bright-publishing.com/view/583210925/15/
 // https://www.geograph.org.uk/photo/7102341
-function outdoor(k: Kit, width: number, entry: boolean) {
-  windowWall(k, width, dark, '#364453', entry ? 0 : undefined)
-  if (entry) {
+function outdoor(k: Kit, room: Shop) {
+  const branded = room === ellis
+  const width = room.width + 0.26
+  windowWall(k, width, dark, room)
+  if (branded) {
     const style = { font: 'Arial,sans-serif', weight: 800, tracking: -0.035, border: false, height: 1 }
     k.sign(-0.968, 3.351, 0.055, 1.234, 0.492, 'ellis', 'transparent', '#fb5736', 0, style)
     k.sign(0.65, 3.351, 0.055, 1.985, 0.492, 'brigham', 'transparent', '#fffaf1', 0, style)
@@ -61,24 +64,36 @@ function outdoor(k: Kit, width: number, entry: boolean) {
       tracking: 0.29,
       weight: 500,
     })
+  } else {
+    // Continue the outdoor display across the unlettered fascia.
+    for (let i = -2; i <= 2; i++) {
+      const x = i * 1.78
+      k.tri([x - 1.22, 2.834, 0.048], [x + 1, 2.834, 0.048], [x, i % 2 ? 3.17 : 3.48, 0.048], '#536361')
+      k.tri(
+        [x - 0.81, 2.834, 0.054],
+        [x + 1.22, 2.834, 0.054],
+        [x + 0.31, i % 2 ? 3.31 : 3.12, 0.054],
+        '#3b4a4b'
+      )
+    }
   }
   for (const side of [-1, 1]) {
-    const x = side * width * 0.279
-    k.at(x, 0, 0, 0, () => {
-      const stage = entry ? 3.43 : 3.92
+    const x = (side * (room.width + room.opening)) / 4
+    k.at(x, 0, -0.075, 0, () => {
+      const stage = 3.43
       k.box(0, 0.152, -0.495, stage, 0.3, 0.728, '#202635')
       print(k, 0, 0.24, -0.123, stage - 0.12, 0.027, lamp)
       k.tri([-1.72, 0.3, -0.915], [1.72, 0.3, -0.915], [-0.42, 2.58, -0.915], '#65808a')
       k.tri([-0.42, 2.58, -0.91], [-0.81, 1.88, -0.91], [0.018, 2.116, -0.91], '#d5e1dd')
       k.tri([-1.17, 0.3, -0.905], [1.59, 0.3, -0.905], [0.66, 2.122, -0.905], '#293643')
-      if (entry) {
+      if (branded) {
         k.at(0.39 * side, 0.304, -0.492, -side * 0.235, () =>
           outfit(k, side < 0 ? '#e95324' : '#75a557', '#252f42', 'zip', '#f9b344')
         )
       }
       // Packs on stepped stands, with a webbing handle and pocket seam.
       for (const i of [-1, 0, 1]) {
-        const u = side * (entry ? -1.22 + i * 0.35 : i * 0.907)
+        const u = side * (branded ? -1.22 + i * 0.35 : i * 0.907)
         const v = i === 0 ? 1.27 : 0.735
         const colour = ['#aa4239', '#356e74', '#eb9d32'][i + 1]
         k.box(u, v, -0.64, 0.323, 0.479, 0.267, colour)
@@ -97,13 +112,13 @@ function outdoor(k: Kit, width: number, entry: boolean) {
 // with the blue corner display above H.Samuel.
 // https://torridon.london/wp-content/uploads/2025/08/1012777-Lion-Yard-Kiosk-Unit-Leasing-v6.pdf#page=1
 function newLook(k: Kit) {
-  const door = (100.4 + 87.9) / 2 - 96.12
-  windowWall(k, 12.5, white, '#d7aa81', door)
+  const { door, width } = newLookBay
+  windowWall(k, width + 0.26, white, newLookBay)
   for (let i = -4; i <= 4; i++) {
     k.box(i * 1.333, 3.241, 0.047, 1.229, 0.662, 0.025, i % 2 ? '!#eab77a' : '!#cf975a')
     print(k, i * 1.333, 3.509, 0.067, 0.722, 0.043, lamp)
   }
-  k.box(door, 2.597, -0.034, 2.54, 0.476, 0.151, white)
+  k.box(door, 2.597, 0.02, 2.54, 0.476, 0.052, white)
   k.sign(door, 2.597, 0.051, 2.19, 0.479, 'NEW LOOK', '#f1eeea', '#202229', 0, {
     font: 'Arial',
     tracking: 0.31,
@@ -129,13 +144,16 @@ function newLook(k: Kit) {
 
 function sports(k: Kit) {
   k.at(98.525, first, -61.2, Math.PI, () => {
-    windowWall(k, 9.45, dark, '#a59681')
+    windowWall(k, 9.45, dark)
     kitRail(k, 4.9)
     k.at(0, 3.212, 0.072, 0, () => sportsSign(k))
   })
-  k.at(103.25, first, -65.1, -Math.PI / 2, () => {
-    windowWall(k, 7.8, dark, '#29323d', -1.83)
+  k.at(sportsBay.x, first, -sportsBay.s, sportsBay.yaw, () => {
+    windowWall(k, sportsBay.width + 0.26, dark, sportsBay)
+    k.box(-3.275, 0.186, -0.601, 0.79, 0.361, 0.829, '#2454aa')
+    k.at(-3.275, 0.367, -0.822, 0.11, () => mannequin(k, 0, '#ce3835', false, 0))
     k.at(1.429, 0, 0, 0, () => kitRail(k, 4.49))
+    k.at(sportsBay.door, 3.325, 0.072, 0, () => sportsSign(k, 3.34))
     print(k, 0, 3.014, 0.048, 7.52, 0.068, '#2454aa')
     print(k, 0, 2.942, 0.048, 7.52, 0.031, '#cb3341')
   })
@@ -163,9 +181,15 @@ function promenade(k: Kit) {
 }
 
 export function upperYardShops(k: Kit, _night: boolean, _rain: boolean) {
-  k.at(78.105, first, -87.9, Math.PI, () => outdoor(k, 12.21, true))
-  k.at(89.005, first, -87.9, Math.PI, () => outdoor(k, 9.59, false))
-  k.at(115.75, first, -94.15, -Math.PI / 2, () => newLook(k))
+  // Return at the party wall with Grand Arcade.
+  k.box(72.295, first + 1.8, -87.84, 0.59, 3.64, 0.12, white)
+  for (const room of [ellis, outdoorBay]) k.at(room.x, first, -room.s, room.yaw, () => outdoor(k, room))
+  k.at(newLookBay.x, first, -newLookBay.s, newLookBay.yaw, () => newLook(k))
+}
+
+// These fronts remain visible from inside Sports Direct even when
+// looking away from the connecting bridge to the central square.
+export function upperChurchShops(k: Kit) {
   sports(k)
   promenade(k)
 }

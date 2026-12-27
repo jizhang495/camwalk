@@ -58,17 +58,18 @@ export function outfit(
   k: Kit,
   jacket: string,
   trousers: string,
-  style: 'zip' | 'pullover' | 'open',
+  style: 'zip' | 'pullover' | 'open' | 'dress',
   hat?: string
 ) {
   const open = style === 'open'
-  const hem = open ? 0.831 : 0.951
+  const dress = style === 'dress'
+  const hem = dress ? 0.519 : open ? 0.831 : 0.951
   garment(k, jacket, [
     [1.485, 0, 0.077, 0.075],
     [1.408, 0, 0.208, 0.118],
-    [1.123, 0, 0.175, 0.132],
-    [hem + 0.045, 0, 0.197, 0.125],
-    [hem, 0, open ? 0.197 : 0.174, 0.12],
+    [dress ? 1.092 : 1.123, 0, dress ? 0.15 : 0.175, 0.132],
+    [hem + 0.045, 0, dress ? 0.241 : 0.197, 0.125],
+    [hem, 0, dress ? 0.249 : open ? 0.197 : 0.174, 0.12],
   ])
   k.cyl(0, 1.5, 0, 0.059, 0.059, 0.14, white, 6)
   k.ball(0, 1.64, 0.012, 0.099, 0.137, 0.106, white)
@@ -77,7 +78,8 @@ export function outfit(
     k.cyl(0, 1.707, 0.006, 0.118, 0.118, 0.069, hat, 8, -0.08)
   }
   k.cyl(0, 1.458, 0, 0.105, 0.105, 0.092, jacket, 8)
-  if (open) {
+  if (dress) k.box(0, 1.09, 0, 0.301, 0.031, 0.271, '#69432e')
+  else if (open) {
     k.box(0, 1.208, 0.108, 0.094, 0.502, 0.054, '#ded7bf')
     k.tri([-0.087, 1.46, 0.122], [0, 1.231, 0.143], [0.087, 1.46, 0.122], '#ded7bf')
   } else {
@@ -86,14 +88,16 @@ export function outfit(
   }
   for (const s of sides) {
     k.tri([s * 0.076, 1.485, 0.088], [s * 0.145, 1.404, 0.104], [s * 0.045, 1.309, 0.143], jacket)
-    k.box(s * 0.124, 1.091, 0.111, 0.011, 0.095, 0.012, '#4a3c37', 0, 0, -s * 0.583)
+    if (!dress) k.box(s * 0.124, 1.091, 0.111, 0.011, 0.095, 0.012, '#4a3c37', 0, 0, -s * 0.583)
     const ankle = s * (s < 0 ? 0.078 : 0.148)
     const stride = s < 0 ? 0.031 : -0.057
-    garment(k, trousers, [
-      [0.976, s * 0.084, 0.096, 0.11],
-      [0.506, s * 0.098, 0.084, 0.082, stride + 0.035],
-      [0.085, ankle, open ? 0.09 : 0.064, 0.077, stride],
-    ])
+    if (dress) k.rod(s * 0.098, 0.553, 0, ankle, 0.085, stride, 0.047, trousers, 6)
+    else
+      garment(k, trousers, [
+        [0.976, s * 0.084, 0.096, 0.11],
+        [0.506, s * 0.098, 0.084, 0.082, stride + 0.035],
+        [0.085, ankle, open ? 0.09 : 0.064, 0.077, stride],
+      ])
     k.rod(ankle, 0.067, stride - 0.063, ankle + s * 0.017, 0.067, stride + 0.14, 0.066, '#453a32', 6)
     const tucked = s < 0 && style !== 'zip'
     const wrist = s * (tucked ? 0.162 : 0.229)
@@ -110,81 +114,67 @@ export function outfit(
 }
 
 // Chapman Taylor's 2026 fit-out photographs show three bays, 1+3 and
-// 2+2 groups of display forms and a folding security screen in the centre.
+// 2+2 groups of display forms and a broad central entrance.
 // https://www.chapmantaylor.com/news/uniqlo-opens-first-cambridge-store-at-grand-arcade
-function entrance(k: Kit, w: number) {
-  const span = 0.672 * w
+function entrance(k: Kit, w: number, span: number) {
   const side = (w - span) / 2
   for (const s of sides) {
-    k.box((s * (span + side)) / 2, 1.42, -0.127, side, 2.84, 0.27, white)
+    const x = (s * (span + side)) / 2
+    // Leave a pocket between the two cheeks for the retracting glass.
+    k.box(x, 1.42, -0.027, side, 2.84, 0.07, white)
+    k.box(x + s * 0.022, 1.42, -0.201, side - 0.044, 2.84, 0.122, white)
     k.box(s * w * 0.439, 1.921, 0.025, 0.052, 3.842, 0.04, led)
-    k.box(s * (span / 2 - 0.027), 1.424, -0.183, 0.054, 2.83, 0.076, alloy)
-    k.box(s * (span / 2 - 0.027), 1.173, -0.137, 0.038, 0.192, 0.024, '#413f40')
+    k.box(s * (span / 2 + 0.022), 1.42, -0.202, 0.044, 2.84, 0.13, alloy)
     uniqloBadge(k, s * 0.29, 3.345, 0.008, 0.5, s < 0)
   }
   k.box(0, 3.54, -0.127, w, 1.4, 0.27, white)
   k.box(0, 3.863, 0.025, 0.878 * w + 0.052, 0.042, 0.04, led)
-  k.box(0, 0.006, -0.135, span, 0.012, 0.274, '#be9166')
-  for (const s of [-1, 0, 1]) k.cyl(s * span * 0.305, 2.838, -0.101, 0.065, 0.065, 0.015, led, 6)
-  const step = span / 28
-  for (let i = 0; i < 28; i++) {
-    // The white concertina catches three scallops of light from the spots.
-    const fold = (i % 2 ? 1 : -1) * 0.016
-    const x = step * (i - 14)
-    const offset = Math.abs(x / (span * 0.305))
-    const pool = 1 - Math.min(1, Math.abs(offset - Math.round(offset)) * 2)
-    const tint = i % 2 ? '!#e5d7ce' : '!#f1e6dd'
-    const a: [number, number, number] = [x, 0.011, -0.201 + fold]
-    const b: [number, number, number] = [x + step, 0.011, -0.201 - fold]
-    const c: [number, number, number] = [b[0], 2.842, b[2]]
-    const d: [number, number, number] = [a[0], 2.842, a[2]]
-    const top = 0.86 + 0.48 * pool
-    k.tri(a, b, c, tint, undefined, [0.68, 0.8, top])
-    k.tri(a, c, d, tint, undefined, [0.68, top, top - 0.14])
-  }
-  for (const y of [0.074, 1.301, 2.755]) k.box(0, y, -0.174, span, 0.022, 0.025, alloy)
-  k.box(0, 1.423, -0.18, 0.043, 2.836, 0.041, alloy)
 }
 
 // Original landscape prints in place of the seasonal campaigns.
 function lightbox(k: Kit, width: number, first: boolean) {
-  k.box(0, 2.023, -1.305, width, 2.171, 0.072, first ? '!#c1ddea' : '!#ffdec4')
+  for (const s of sides) k.box(s * width * 0.34, 3.49, -1.23, 0.013, 0.79, 0.013, alloy)
+  k.box(0, 2.023, -1.23, width, 2.171, 0.072, first ? '!#c1ddea' : '!#ffdec4')
+  for (const s of sides) k.at(0, 0, -1.23, s > 0 ? 0 : Math.PI, () => landscape(k, width, first))
+}
+
+function landscape(k: Kit, width: number, first: boolean) {
   const sunX = first ? -0.347 : 0.438
   const rim = (a: number): [number, number, number] => [
     sunX + 0.356 * Math.cos(a),
     2.486 + 0.356 * Math.sin(a),
-    -1.259,
+    0.046,
   ]
   for (let i = 0; i < 20; i++) {
     const step = Math.PI / 10
-    k.tri([sunX, 2.486, -1.259], rim(i * step), rim((i + 1) * step), first ? '!#fff6de' : '!#c84d34')
+    k.tri([sunX, 2.486, 0.046], rim(i * step), rim((i + 1) * step), first ? '!#fff6de' : '!#c84d34')
   }
   for (const s of sides) {
-    const x = ((first ? s : -s) * width) / 2
-    const z = -1.236 + s * 0.009
+    const z = 0.069 + s * 0.009
     const tint = first ? (s > 0 ? '!#587988' : '!#92b5bb') : s > 0 ? '!#914039' : '!#db9165'
     const heights =
       s > 0
         ? [1.5, 1.749, 1.703, 1.861, 1.93, 1.874, 2.237, 2.36]
         : [1.658, 1.82, 2.02, 1.925, 2.164, 2.474, 2.372, 2.61]
+    if ((first ? s : -s) < 0) heights.reverse()
+    const step = width / (heights.length - 1)
     for (let i = 1; i < heights.length; i++) {
-      const a = x * ((2 * (i - 1)) / (heights.length - 1) - 1),
-        b = x * ((2 * i) / (heights.length - 1) - 1)
+      const a = (i - 1) * step - width / 2,
+        b = a + step
       k.tri([a, 0.98, z], [b, 0.98, z], [a, heights[i - 1], z], tint)
       k.tri([a, heights[i - 1], z], [b, 0.98, z], [b, heights[i], z], tint)
     }
   }
-  k.box(0, 1.192, -1.208, width, 0.51, 0.013, first ? '!#456168' : '!#672f33')
+  k.box(0, 1.192, 0.097, width, 0.51, 0.013, first ? '!#456168' : '!#672f33')
 }
 
-export function uniqlo(k: Kit, bayIndex: number, w: number) {
-  if (bayIndex === 1) return entrance(k, w)
+export function uniqlo(k: Kit, bayIndex: number, w: number, opening: number) {
+  if (bayIndex === 1) return entrance(k, w, opening)
   const first = bayIndex === 0
-  k.box(0, 2.12, -1.37, w, 4.24, 0.06, '!#f5e5cf')
   k.box(0, 0.084, -0.663, w, 0.168, 1.354, '#efebe5')
   k.box(0, 4.058, -0.663, w, 0.364, 1.354, white)
   for (const s of sides) {
-    k.box(s * (w / 2 - 0.023), 2.022, -0.669, 0.046, 3.708, 1.338, white)
+    k.box(s * (w / 2 - 0.023), 2.022, -0.163, 0.046, 3.708, 0.326, white)
     k.box((s * w) / 6, 2.022, 0.005, 0.012, 3.708, 0.012, alloy)
   }
   k.box(0, 2.022, 0, w - 0.092, 3.708, 0.007, 'plateGlass:#c5deee')
@@ -198,9 +188,9 @@ export function uniqlo(k: Kit, bayIndex: number, w: number) {
   const looks = first
     ? ([
         [-0.376, '#522338', '#686665', 'pullover', '#ec1326'],
-        [0.009, '#614739', '#375470', 'open'],
-        [0.192, '#dd441d', '#342a2a', 'pullover'],
-        [0.375, '#842033', '#cbc5ba', 'zip', '#2d1e25'],
+        [-0.049, '#614739', '#375470', 'open'],
+        [0.165, '#dd441d', '#342a2a', 'pullover'],
+        [0.379, '#842033', '#cbc5ba', 'zip', '#2d1e25'],
       ] as const)
     : ([
         [-0.379, '#cccd62', '#293846', 'pullover'],

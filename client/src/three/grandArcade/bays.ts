@@ -1,4 +1,4 @@
-import { bridgeStart, hallEnd, hallStart } from '../arcadePlan'
+import { bridgeStart, hallEnd, hallHalf, hallStart } from '../arcadePlan'
 
 // Piers on the ground-floor corridor, measured from w375384960 and the
 // adjoining shop polygons w1539109670–83. Subdivide the combined UNIQLO
@@ -18,3 +18,5 @@ export const leftBays = [
   hallEnd,
 ]
 export const rightBays = [hallStart, 15.86, 20.31, 24.77, 31.7, 38.72, 45.87, 53.62, bridgeStart, hallEnd]
+export const hallGlass = hallHalf + 0.12
+export const firstPanel = 8 // Two solid bays against John Lewis, then the bridge.

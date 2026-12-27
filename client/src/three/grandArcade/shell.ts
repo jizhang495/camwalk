@@ -22,6 +22,7 @@ import {
   lobbyWidth,
 } from '../arcadePlan'
 import { rigid, type Kit } from '../kit'
+import { firstPanel, leftBays } from './bays'
 import { bridgeHead, gallerySill } from './portals'
 
 const limestone = 'portland:#f6d8ac',
@@ -151,10 +152,18 @@ function lining(k: Kit) {
   // The upper walks cross both returns at the end of the barrel vault.
   for (const side of [-1, 1]) {
     const x = side * (w / 2 + 0.061)
-    const wall = (end: number, low: number, high: number) =>
-      k.box(x, (low + high) / 2, -(hallStart + end) / 2, 0.122, high - low, end - hallStart, '#67584a')
-    wall(hallEnd, -0.045, gallerySill)
-    wall(bridgeStart, gallerySill, bridgeHead)
+    const wall = (end: number, low: number, high: number, start = hallStart) =>
+      k.box(x, (low + high) / 2, -(start + end) / 2, 0.122, high - low, end - start, '#67584a')
+    // The retail rooms have their own backs. Keep the lining only above
+    // them and behind the solid panels at the ends of the two rows.
+    wall(hallEnd, -0.045, 4.12, side < 0 ? leftBays[firstPanel] : bridgeStart)
+    wall(hallEnd, 4.12, gallerySill)
+    if (side < 0) wall(bridgeStart, gallerySill, bridgeHead)
+    else {
+      // The White Company and Castle Fine Art turn behind the right row.
+      wall(50.95, gallerySill, 13.34)
+      wall(bridgeStart, 13.34, bridgeHead)
+    }
     wall(hallEnd, bridgeHead, 16.665)
   }
   k.box(0, 16.63, middle, w, 0.139, depth, '#b6c9cf')

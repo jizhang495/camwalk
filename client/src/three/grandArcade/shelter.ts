@@ -18,15 +18,21 @@ import {
   petty,
   south,
 } from './plan'
+import { shops } from './retailPlan'
+import { shopPoint, type ShopWing } from './retailTypes'
 import { churchDeck } from './upperChurch'
 import { courtDeck } from './upperCourt'
 import { southDeck } from './upperSouth'
 import { yardDeck } from './upperYard'
 
-// Compile the few broad roof spans once. Allow a return behind the glass
-// so drops don't appear among window displays. At each street opening
-// the actual edge of the plan cuts the span back to the sloping frontage.
-function span(points: Vec2[], margin = 0.05) {
+// At each street opening, cut the roof back to the sloping frontage.
+function inward(points: Vec2[], edge: number) {
+  const [x, s] = points[edge],
+    [u, v] = points[(edge + 1) % points.length]
+  return { x, s, dx: v - s, ds: x - u }
+}
+
+function span(points: Vec2[], margin = 0.05, face?: ReturnType<typeof inward>) {
   function range(axis: 0 | 1) {
     const values = points.map((p) => p[axis])
     const lo = Math.min(...values),
@@ -35,30 +41,37 @@ function span(points: Vec2[], margin = 0.05) {
   }
   const [x, w] = range(0),
     [s, d] = range(1)
-  return `all(lessThanEqual(abs(hall - vec2(${x}, ${s})), vec2(${w}, ${d})))`
+  return { x, s, w, d, face }
 }
 
-function inward(points: Vec2[], edge: number) {
-  const [x, s] = points[edge],
-    [u, v] = points[(edge + 1) % points.length]
-  return `dot(hall - vec2(${x}, ${s}), vec2(${v - s}, ${x - u})) >= 0.`
+function mask({ x, s, w, d, face }: ReturnType<typeof span>) {
+  const box = `all(lessThanEqual(abs(hall - vec2(${x}, ${s})), vec2(${w}, ${d})))`
+  if (!face) return box
+  return `(${box} && dot(hall - vec2(${face.x}, ${face.s}), vec2(${face.dx}, ${face.ds})) >= 0.)`
 }
 
 // Include the upper galleries and projecting stair and lift housings.
-// Each stack of floors still costs one rectangle in the rain shader.
-function roof(deck: Deck, ground: Vec2[] = []) {
-  return span(
-    [...ground, ...deck.slabs.flatMap((s) => s.points), ...deck.walls.flatMap((w) => [w.a, w.b])],
-    1.2
-  )
+function levels(deck: Deck, ground: Vec2[] = []) {
+  return [...ground, ...deck.slabs.flatMap((s) => s.points), ...deck.walls.flatMap((w) => [w.a, w.b])]
+}
+
+// Fold all sales floors into their wing once. Even the angled mall and
+// its upper shops cost a single rectangle per drop in the rain shader.
+function rooms(wing: ShopWing) {
+  return shops
+    .filter((shop) => shop.wing === wing)
+    .flatMap((shop) => {
+      const half = shop.width / 2
+      return rectangle(-half, half, 0, shop.depth).map(([u, d]) => shopPoint(shop, u, d))
+    })
 }
 
 const { left, right, near, far } = jlBounds
-const store = span(rectangle(left, right, near, far), 0.45)
+const store = mask(span(rectangle(left, right, near, far), 0.45))
 const approaches = jlStreetEntrances.map((entry) => {
   const points = jlStreetRing(entry)
   const face = inward([points[1], points[0]], 0)
-  return `(drop.y < ${arcadeFloor + entry.base + jlStreetHead} && ${span(points, 0.45)} && ${face})`
+  return `(drop.y < ${arcadeFloor + entry.base + jlStreetHead} && ${mask(span(points, 0.45, face))})`
 })
 
 const mall: Vec2[] = [
@@ -68,9 +81,36 @@ const mall: Vec2[] = [
   [72, mallNear(72) - 2.9],
 ]
 
+// Split the two doglegs either side of Fisher Square to keep the square wet.
+export const arcadeRoofs = {
+  arcade: {
+    top: 16.6,
+    spans: [
+      span(rooms('hall'), 0.45),
+      span([...levels(courtDeck, court), ...rooms('court')], 1.2),
+      span([...mall, ...rooms('mall')], 0.45),
+      span(levels(southDeck, south), 1.2),
+      span(levels(jlApproach), 1.2),
+      span([...northLobbyEdge, ...northLiftEdge]),
+      span(north.slice(2, 6), 0.05, inward(north, 3)),
+      span(link),
+    ],
+  },
+  yard: {
+    top: 10.6,
+    spans: [
+      span([...levels(yardDeck, lion), ...rooms('yard')], 1.2),
+      span([...levels(churchDeck, church), ...rooms('church')], 1.2, inward(church, 2)),
+      span([...petty, ...rooms('petty')], 1.2, inward(petty, 2)),
+      span([fisher[0], fisher[6]]),
+      span([fisher[2], fisher[6]]),
+      span(fisher.slice(2, 6), 0.05, inward(fisher, 3)),
+    ],
+  },
+}
+
 // Rain follows the camera. Reject individual drops under the roof, so it
 // still rains across the pavement when looking back through the doors.
-// Split the two doglegs either side of Fisher Square to keep the square wet.
 const [x, z] = hallPoint(0, 0)
 export const arcadeShelter = `
   vec3 drop = (modelMatrix * vec4(position, 1.)).xyz;
@@ -81,19 +121,11 @@ export const arcadeShelter = `
     vec2 hall = vec2(dot(offset, right), dot(offset, vec2(right.y, -right.x)));
     vec2 outward = vec2(${Math.sin(arcadeYaw)}, ${Math.cos(arcadeYaw)});
     if (${store} || ${approaches.join(' || ')}) alpha = 0.;
-    else if (drop.y < ${arcadeFloor + 16.6} && (
+    else if (drop.y < ${arcadeFloor + arcadeRoofs.arcade.top} && (
         (abs(hall.x) < 5.3 && hall.y < ${hallEnd + 0.25} &&
          dot(drop.xz - vec2(${arcadeDoor.join(',')}), outward) < ${arcadeLip}) ||
-        ${roof(courtDeck, court)} || ${roof(southDeck, south)} || ${roof(jlApproach)} ||
-        (${span(mall)} && ${inward(mall, 1)} && ${inward(mall, 3)}) ||
-        ${span([...northLobbyEdge, ...northLiftEdge])} ||
-        (${span(north.slice(2, 6))} && ${inward(north, 3)}) ||
-        ${span(link)})) alpha = 0.;
-    else if (drop.y < ${arcadeFloor + 10.6} && (
-        ${roof(yardDeck, lion)} || ${roof(churchDeck)} ||
-        (${span(church, 1.2)} && ${inward(church, 2)}) ||
-        (${span(petty, 1.2)} && ${inward(petty, 2)}) ||
-        ${span([fisher[0], fisher[6]])} || ${span([fisher[2], fisher[6]])} ||
-        (${span(fisher.slice(2, 6))} && ${inward(fisher, 3)}))) alpha = 0.;
+        ${arcadeRoofs.arcade.spans.map(mask).join(' || ')})) alpha = 0.;
+    else if (drop.y < ${arcadeFloor + arcadeRoofs.yard.top} && (
+        ${arcadeRoofs.yard.spans.map(mask).join(' || ')})) alpha = 0.;
   }
 `

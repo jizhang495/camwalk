@@ -307,7 +307,7 @@ function libraryAisle(k: Kit, trim: string) {
 }
 
 // Five pale steps and a parallel ramp descend to the blue carpet outside
-// the library. The entrance is a closed shopfront like its neighbours.
+// the library. The landing ends at the glazed library doors.
 // https://www.access2learn.co.uk/wp-content/uploads/2016/01/Cambridge-Library.jpg
 function library(k: Kit) {
   const trim = 'metal:#c3c4bc',

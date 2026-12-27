@@ -4,6 +4,7 @@ import { mannequin } from '../blocks/shopDisplays'
 import type { Kit } from '../kit'
 import { escalator } from './courtFixtures'
 import { escalatorBank } from './courtFurniture'
+import { courtFronts } from './courtRetail'
 import { jlEntrance } from './jlApproach'
 import { beautyWall } from './jlBeauty'
 import { first, second } from './levels'
@@ -378,27 +379,45 @@ function johnLewis(k: Kit, width: number, entrance: boolean, night: boolean) {
     })
 }
 
+type Front = (typeof courtFronts)[keyof typeof courtFronts]
+
+// Behind part of the glazing the usable room steps around a stair or
+// bridge pier. Close only these shallow display pockets, leaving the
+// opening and the full sales floor clear.
+function reveal(k: Kit, { plan, width }: Front, tint: string) {
+  for (const side of [-1, 1]) {
+    const trim = (width - plan.width) / 2 + side * plan.door
+    if (trim < 0.15) continue
+    const x = (side * (width - trim)) / 2
+    k.box(x, plan.head / 2, -1.063, trim, plan.head, 0.053, tint)
+    k.box(x, -0.02, -0.52, trim, 0.04, 1.04, tint)
+  }
+}
+
 // The rounded jewellery windows turn back into the doorway. The recent
 // turquoise fascia replaces the brown one in earlier views of the court.
 // https://www.novaloca.com/propertydocuments/34_191A3U00_5c8e7b6f-c8bb-4243-bff6-ddfa1d23fbe7.pdf#page=4
 function shop(k: Kit, width: number, kind: 'fraser' | 'martens') {
-  const w = width - 0.72,
-    jewellery = kind === 'fraser'
+  const front = courtFronts[kind]
+  const { width: w, plan } = front
+  const jewellery = kind === 'fraser'
   const tint = jewellery ? '#fff1d9' : '#302f34',
-    door = jewellery ? 1.14 : 1.17
-  panel(k, 0, 0, -1, w, 4.31, tint, jewellery ? 0.94 : 0.65, jewellery ? 2.1 : 1.68)
-  k.box(0, 0.01, -0.5, w, 0.02, 1, jewellery ? '#f2e8cf' : '#bd9162')
-  k.box(0, 4.244, -0.5, w, 0.114, 1, tint)
-  k.box(0, 3.16, -0.5, w, 0.033, 0.052, lamp)
-  k.at(0, 0.02, 0, 0, () => mallDisplay(k, kind, w, door))
-  const radius = jewellery ? 0.188 : 0
+    door = plan.opening / 2 + 0.02
+  reveal(k, front, tint)
+  k.box(0, plan.head + 0.036, -0.519, w, 0.072, 1.078, tint)
+  k.box(0, plan.head + 0.019, 0.03, w, 0.033, 0.024, lamp)
+  mallDisplay(k, kind, w, door)
+  // The curved glass projects just beyond the foot of the pier. Its
+  // recessed jamb still leaves space for the leaves to slide behind it.
+  const radius = jewellery ? 0.094 : 0
+  const face = jewellery ? 0.052 : 0
   for (const side of [-1, 1]) {
     pier(k, side * (width / 2 - 0.18), 0.36, true)
     k.box((side * w) / 2, 2.136, -0.5, 0.072, 4.272, 1, tint)
     const span = w / 2 - door - radius
     const mid = (side * (w - span)) / 2
-    k.box(mid, 1.6, 0, span, 3.2, 0.012, pane)
-    k.box(mid, 0.07, 0, span, 0.14, 0.071, jewellery ? foot : rail)
+    k.box(mid, 1.6, face, span, 3.2, 0.012, pane)
+    k.box(mid, 0.07, face, span, 0.14, 0.048, jewellery ? foot : rail)
     if (jewellery) {
       const cabinet = w / 2 - door - 0.148
       k.box(side * (door + cabinet / 2), 0.973, -0.236, cabinet, 0.023, 0.017, lamp)
@@ -408,16 +427,16 @@ function shop(k: Kit, width: number, kind: 'fraser' | 'martens') {
       for (let j = 0; j < 4; j++) {
         const a = ((j + 0.5) * Math.PI) / 8
         const x = side * (door + radius * (1 - Math.sin(a))),
-          z = radius * (Math.cos(a) - 1)
-        k.box(x, 1.6, z, 0.076, 3.2, 0.012, pane, 0, -side * a)
-        k.box(x, 0.07, z, 0.076, 0.14, 0.071, foot, 0, -side * a)
+          z = face + radius * (Math.cos(a) - 1)
+        k.box(x, 1.6, z, 0.038, 3.2, 0.012, pane, 0, -side * a)
+        k.box(x + side * 0.012 * Math.sin(a), 0.07, z, 0.038, 0.14, 0.048, foot, 0, -side * a)
       }
+    } else {
+      // Suspend the boot campaigns from the black soffit.
+      for (const end of [-1, 1]) k.box(mid - side * 0.074 + end * 0.46, 2.88, -0.971, 0.016, 0.526, 0.02, rail)
     }
-    k.box(side * door, 1.58, -radius, 0.041, 3.16, 0.074, silver)
-    k.box(side * 0.09, 1.18, 0.046 - radius, 0.031, 0.71, 0.035, silver)
+    k.box(side * door, 1.58, face - radius, 0.04, 3.16, 0.058, silver)
   }
-  k.box(0, 1.58, -radius, 2 * door, 3.16, 0.013, pane)
-  k.box(0, 1.58, -radius, 0.019, 3.16, 0.037, silver)
   if (jewellery) {
     k.box(0, 3.74, -0.099, w, 1.08, 0.26, '#dcb684')
     panel(k, 0, 3.246, 0.037, w - 0.08, 0.985, 'perforated:#42a7b2')
@@ -480,10 +499,11 @@ function turn(k: Kit) {
   edge(k, near, corner, (w) => pier(k, 0, w, true))
   edge(k, corner, back, (w) => {
     const start = -w / 2
+    const { offset, width } = courtFronts.sunglass
     pier(k, start + 0.6, 1.2, true)
-    k.at(start + 5.26, 0, 0, 0, () => shopWindow(k, 'sunglass', 8.12))
+    k.at(offset, 0, 0, 0, () => shopWindow(k, 'sunglass', width))
     pier(k, start + 9.54, 0.44, true)
-    k.box(start + 5.26, 4.286, -0.046, 8.12, 0.096, 0.124, buff)
+    k.box(offset, 4.286, -0.046, width, 0.096, 0.124, buff)
     k.box(start + 12.11, 2.28, -0.11, 4.83, 4.56, 0.13, buff)
   })
   edge(k, back, door, (w) => {
@@ -497,33 +517,37 @@ function turn(k: Kit) {
   })
 }
 
-// The White Company and Hobbs have very bright, nearly frameless
-// windows. The other three units reuse the same shallow glazed case.
+// The White Company and Hobbs have bright, nearly frameless windows.
+// The counters and suspended paintings stay behind the side panes.
 // https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/912eb9002c357e108ed2bac70214850a-letting33570.pdf#page=10
 // https://www.novaloca.com/propertydocuments/34_191A3U00_e9fc649e-1a96-42a2-8766-664a7a75cea5.pdf#page=2
-type Unit = 'THE WHITE COMPANY' | 'SØSTRENE GRENE' | 'HOBBS' | 'STARBUCKS COFFEE' | 'CASTLE FINE ART'
-function upperWindow(k: Kit, w: number, height: number, name: Unit) {
-  const art = name === 'CASTLE FINE ART',
-    coffee = name === 'STARBUCKS COFFEE',
-    home = name === 'SØSTRENE GRENE',
-    white = name === 'THE WHITE COMPANY'
+type Unit = 'white' | 'sostrene' | 'hobbs' | 'starbucks' | 'castle'
+function upperWindow(k: Kit, height: number, unit: Unit) {
+  const front = courtFronts[unit]
+  const { width: w, plan } = front
+  const art = unit === 'castle',
+    coffee = unit === 'starbucks',
+    home = unit === 'sostrene',
+    white = unit === 'white'
+  const name = coffee ? 'STARBUCKS COFFEE' : plan.name.toUpperCase()
   const dark = coffee || home || art
   const finish = coffee ? '#164331' : home ? '#453126' : art ? '#1c2228' : '#fffaef'
-  const y = art ? 2.66 : 3.15
-  k.box(0, -0.27, -0.521, w, 0.576, 1.041, '#ddc6ac')
-  k.box(0, y + 0.009, -0.516, w, 0.052, 1.061, soffit)
+  const y = plan.head + 0.03
+  const door = plan.opening / 2 + 0.024
+  const span = w / 2 - door - 0.146
+  const inside = (side: number) => plan.width / 2 - side * plan.door - door
+  reveal(k, front, coffee ? '#654932' : '#e9e0cf')
+  k.box(0, -0.288, -0.052, w, 0.564, 0.104, '#ddc6ac')
+  k.box(0, y, -0.516, w, 0.06, 1.061, soffit)
   k.box(0, (y + height) / 2, -0.09, w, height - y + 0.03, 0.208, finish)
-  panel(k, 0, 0, -1.031, w, y, coffee ? '#654932' : art ? '#e9e0cf' : '#eac5a1', 0.67, 1.94)
   for (const side of [-1, 1]) {
-    k.box(side * (w / 2 - 0.073), y / 2, -0.493, 0.146, y, 1.084, finish)
-    k.box(side * 1.08, y / 2, 0, 0.048, y, 0.083, silver)
-    k.box(side * 0.087, 1.19, 0.052, 0.026, 0.716, 0.043, rail)
-    k.box((side * w) / 4, y - 0.11, -0.54, w / 2 - 0.46, 0.024, 0.056, lamp)
+    const x = side * (door + span / 2)
+    k.box(side * (w / 2 - 0.078), y / 2, -0.493, 0.156, y, 1.084, finish)
+    k.box(side * door, y / 2, 0, 0.048, y, 0.083, silver)
+    k.box(x, y - 0.04, -0.54, span - 0.26, 0.024, 0.056, lamp)
+    k.box(x, y / 2, -0.01, span, y, 0.011, pane)
+    k.box(x, 0.044, -0.018, span, 0.088, 0.077, silver)
   }
-  k.box(0, y / 2, -0.01, w - 0.23, y, 0.011, pane)
-  k.box(0, 0.044, -0.018, w - 0.222, 0.088, 0.077, silver)
-  k.box(0, 1.21, 0, 0.019, 2.42, 0.054, silver)
-  k.box(0, 2.42, 0, 2.14, 0.037, 0.057, silver)
   k.sign(
     0,
     y + (art ? 0.34 : white ? 0.71 : 0.536),
@@ -535,7 +559,7 @@ function upperWindow(k: Kit, w: number, height: number, name: Unit) {
     dark ? '#fffaeb' : '#2c2626',
     0,
     {
-      font: home || name === 'HOBBS' ? 'Georgia,serif' : 'Arial,sans-serif',
+      font: home || unit === 'hobbs' ? 'Georgia,serif' : 'Arial,sans-serif',
       weight: coffee ? 800 : 500,
       tracking: art ? 0.19 : 0.086,
       height: 0.86,
@@ -547,33 +571,38 @@ function upperWindow(k: Kit, w: number, height: number, name: Unit) {
       tracking: 0.173,
     })
   if (art) {
-    // Original abstract landscapes in slim gold-edged mounts.
-    for (let j = -4; j <= 4; j++) {
-      const x = j * 1.749
+    // Pair each suspended landscape with another facing into the gallery.
+    for (const j of [-4, -3, -2, -1, 1, 2, 3, 4]) {
+      const side = Math.sign(j)
+      const x = side * (door + ((Math.abs(j) - 0.5) * inside(side)) / 4)
       const y = 0.847 + (j % 2) * 0.105
+      const h = plan.head - y - 1.25
+      k.box(x, plan.head - h / 2, -0.966, 0.028, h, 0.026, silver)
       k.box(x, y + 0.57, -0.967, 1.417, 1.36, 0.112, '#ab7747')
-      panel(k, x, y - 0.071, -0.897, 1.36, 1.283, '#fff6de')
-      panel(k, x, y, -0.878, 1.214, 1.133, ['#c5b4ae', '#96bcc4', '#f2b367'][(j + 4) % 3])
-      k.tri([x - 0.605, y, -0.857], [x + 0.605, y, -0.857], [x + 0.128 * j, y + 0.746, -0.857], '#536b75')
-      k.tri(
-        [x - 0.605, y, -0.846],
-        [x + 0.605, y, -0.846],
-        [x - 0.117 * j, y + 0.39, -0.846],
-        j % 2 ? '#ae4931' : '#233345'
-      )
-      if (j % 2) k.box(x, 1.28, -0.024, 0.036, 2.56, 0.041, rail)
+      for (const reverse of [0, 1])
+        k.at(x, y, -0.967, reverse * Math.PI, () => {
+          const sky = ['#c5b4ae', '#96bcc4', '#f2b367'][(j + 4 + reverse) % 3]
+          panel(k, 0, -0.071, 0.07, 1.36, 1.283, '#fff6de')
+          panel(k, 0, 0, 0.089, 1.214, 1.133, sky)
+          k.tri([-0.605, 0, 0.11], [0.605, 0, 0.11], [0.128 * j, 0.746, 0.11], '#536b75')
+          k.tri([-0.605, 0, 0.121], [0.605, 0, 0.121], [-0.117 * j, 0.39, 0.121], j % 2 ? '#ae4931' : '#233345')
+        })
+      if (Math.abs(j) === 2) k.box(side * (door + span / 2), 1.32, -0.024, 0.036, 2.64, 0.041, rail)
     }
   } else if (coffee) {
-    // A slatted counter with the backlit menu panels behind.
-    k.box(0, 0.55, -0.578, w - 0.46, 1.08, 0.537, '#76482e')
-    k.box(0, 1.102, -0.547, w - 0.398, 0.069, 0.667, '#272a2c')
-    for (let j = -12; j <= 12; j++) panel(k, (j * (w - 0.737)) / 24, 0.093, -0.297, 0.14, 0.947, '#ad744d')
-    for (const i of [-1, 0, 1]) {
-      const x = 1.546 * i
-      panel(k, x, 1.84, -0.983, 1.483, 0.892, '#1f2826')
+    // A slatted counter beneath the café roundel and menu board.
+    for (const side of [-1, 1]) {
+      const x = side * (door + span / 2)
+      k.box(x, 0.54, -0.578, span - 0.137, 1.08, 0.537, '#76482e')
+      k.box(x, 1.102, -0.547, span - 0.081, 0.069, 0.667, '#272a2c')
+      for (let j = -4; j <= 4; j++)
+        panel(k, x + (j * (span - 0.336)) / 8, 0.093, -0.297, 0.14, 0.947, '#ad744d')
+      k.box(side * (door + inside(side) / 2), 1.34, -0.606, 0.78, 0.43, 0.39, side < 0 ? silver : '#372d26')
+      if (side < 0) continue
+      k.box(x, 2.926, -0.985, 0.038, 0.412, 0.046, silver)
+      k.box(x, 2.286, -0.986, 1.483, 0.892, 0.039, '#1f2826')
       for (let j = 0; j < 6; j++)
         panel(k, x, 1.987 + j * 0.111, -0.961, j % 2 ? 1.087 : 1.209, 0.029, '#ddd3ae')
-      k.box(x, 1.34, -0.606, 0.78, 0.43, 0.39, i ? silver : '#372d26')
     }
     k.at(-w / 2 + 0.773, 2.438, -0.124, 0, () => {
       k.cyl(0, 0, 0, 0.578, 0.578, 0.094, '#007155', 18, Math.PI / 2)
@@ -588,8 +617,8 @@ function upperWindow(k: Kit, w: number, height: number, name: Unit) {
     // Stacked homewares or a single garment stand at each end.
     const colours = ['#ece0c9', '#80523f', '#b57451', '#8fa5a6', '#ceb380']
     for (const side of [-1, 1]) {
-      const x = side * (w / 4 + 0.51)
-      const width = w / 2 - 1.49
+      const x = side * (door + inside(side) / 2)
+      const width = inside(side) - 0.219
       if (!home) {
         const fabric = white ? (side < 0 ? '#f3e9d5' : '#b2a99f') : side < 0 ? '#a32d45' : '#243b59'
         k.box(x, 0.137, -0.526, width - 0.12, 0.248, 0.76, '#f6e8cd')
@@ -599,6 +628,8 @@ function upperWindow(k: Kit, w: number, height: number, name: Unit) {
         // Box pleats on a brass rail behind the Hobbs mannequins.
         const dresses = ['#775255', '#344870', '#ebcd9e', '#604738', '#918f89', '#73252b']
         k.box(x, 2.07, -0.887, width, 0.028, 0.031, 'metal:#c79c60')
+        for (const end of [-1, 1])
+          k.box(x + end * width * 0.41, 2.595, -0.887, 0.021, 1.05, 0.022, 'metal:#c79c60')
         for (const [i, tint] of dresses.entries()) {
           const u = x + width * ((i + 0.5) / dresses.length - 0.5)
           const bottom = i % 3 === 2 ? 0.896 : 0.511 + (i % 2) * 0.116
@@ -615,6 +646,8 @@ function upperWindow(k: Kit, w: number, height: number, name: Unit) {
         }
         continue
       }
+      for (const end of [-1, 1])
+        k.box(x + end * (width / 2 - 0.019), 1.16, -0.827, 0.038, 2.32, 0.282, '#a37856')
       for (let j = 0; j < 4; j++) {
         const y = 0.51 + 0.482 * j
         k.box(x, y, -0.827, width, 0.052, 0.287, '#e6c393')
@@ -626,14 +659,15 @@ function upperWindow(k: Kit, w: number, height: number, name: Unit) {
           panel(k, u, y + h + 0.025, -0.692, width / 5 - 0.042, 0.046, '#faf1e4')
         }
       }
-    }
-    if (home) {
-      k.box(0, 0.783, -0.536, 1.81, 0.084, 0.61, '#b3855d')
-      for (const side of [-1, 1]) k.box(side * 0.773, 0.379, -0.532, 0.051, 0.755, 0.484, rail)
-      for (const i of [-2, -1, 0, 1, 2]) {
-        const h = 0.273 + 0.097 * (i % 3)
-        k.cyl(i * 0.326, 0.825 + h / 2, -0.447, 0.144, 0.092, h, colours[i + 2], 7)
-        k.cyl(i * 0.326, 0.825 + h, -0.447, 0.117, 0.117, 0.012, '#605549', 7)
+      if (home) {
+        k.box(x, 0.783, -0.372, 1.81, 0.084, 0.48, '#b3855d')
+        for (const end of [-1, 1]) k.box(x + end * 0.773, 0.379, -0.372, 0.051, 0.755, 0.424, rail)
+        for (const i of [-2, 0, 2]) {
+          const h = 0.337 + 0.079 * i * side
+          const u = x + i * 0.254
+          k.cyl(u, 0.825 + h / 2, -0.372, 0.144, 0.092, h, colours[i + 2], 7)
+          k.cyl(u, 0.825 + h, -0.372, 0.117, 0.117, 0.012, '#605549', 7)
+        }
       }
     }
   }
@@ -717,23 +751,20 @@ function* galleries(k: Kit) {
 function upperWall(k: Kit, w: number, side: (typeof courtSides)[number]) {
   const height = side.top - side.base
   const firstFloor = side.base === first
+  const draw = (unit: Unit) => k.at(courtFronts[unit].offset, 0, 0, 0, () => upperWindow(k, height, unit))
   if (side.kind === 'window') {
     if (firstFloor) {
-      const white = 7.7
-      k.at(-white / 2, 0, 0, 0, () => upperWindow(k, w - white, height, 'SØSTRENE GRENE'))
-      k.at((w - white) / 2, 0, 0, 0, () => upperWindow(k, white, height, 'THE WHITE COMPANY'))
-    } else upperWindow(k, w, height, 'CASTLE FINE ART')
+      draw('sostrene')
+      draw('white')
+    } else draw('castle')
     return
   }
-  if (firstFloor && side.kind === 'hobbs') {
-    upperWindow(k, w, height, 'HOBBS')
-    return
-  }
+  if (firstFloor && side.kind === 'hobbs') return draw('hobbs')
   if (firstFloor && side.kind === 'coffee') {
     // Set back the first window from the South Lifts stair landing.
-    const reveal = 0.56
-    k.box((reveal - w) / 2, height / 2 - 0.28, -0.04, reveal, height + 0.58, 0.08, buff)
-    k.at(reveal / 2, 0, 0, 0, () => upperWindow(k, w - reveal, height, 'STARBUCKS COFFEE'))
+    const jamb = w - courtFronts.starbucks.width
+    k.box((jamb - w) / 2, height / 2 - 0.28, -0.04, jamb, height + 0.58, 0.08, buff)
+    draw('starbucks')
     return
   }
   if (side.kind === 'coffee' || side.kind === 'hobbs') {
