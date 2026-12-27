@@ -10,8 +10,8 @@ import {
   Vector3,
 } from 'three'
 import { arcadeFloor, hallPoint, hallYaw } from '../arcadePlan'
-import { riverTime, surface } from '../materials'
-import { escalatorHeight, type Escalator } from './escalators'
+import { surface } from '../materials'
+import { escalatorShift, treadHeight, type Escalator } from './escalators'
 
 // One folded steel step, repeated in both directions in a single draw.
 // The front face retracts behind the previous step on the level runs.
@@ -46,8 +46,7 @@ function tread(width: number, depth: number, rise: number) {
 // Travel an integral number of pitches between combs. The extra step is
 // always under a landing plate at wraparound, including on the down lane.
 export function movingSteps(e: Escalator) {
-  const count = Math.round((2 * e.comb * e.rise) / (e.run * 0.2)),
-    pitch = (2 * e.comb) / count
+  const { count, pitch } = e
   const geometry = tread(e.track - 0.38, pitch, (pitch * e.rise) / e.run)
   const material = surface('metal')
   material.vertexColors = true
@@ -65,26 +64,24 @@ export function movingSteps(e: Escalator) {
   mesh.rotation.y = hallYaw + e.yaw
   const place = new Matrix4(),
     lane = (e.up * e.track) / 2
-  let previous = -1
-  function advance() {
-    // Use the city's frame clock so mirror and stereo views stay in phase.
-    const time = riverTime.value
-    if (previous === time) return
-    previous = time
-    const shift = (time * e.speed) % pitch
+  let previous: number | undefined
+  // Three uploads instance matrices before onBeforeRender. Prepare them
+  // during scene traversal so both eyes see the latest physics tick.
+  const update = mesh.updateMatrixWorld
+  mesh.updateMatrixWorld = function (force) {
+    update.call(this, force)
+    const shift = escalatorShift(e)
+    if (previous === shift || !this.visible || this.parent?.visible === false) return
+    previous = shift
     for (let i = 0; i <= count; i++) {
       const station = i * pitch - e.comb
-      const up = station - pitch * 0.5 + shift
-      const down = station + pitch * 0.5 - shift
-      mesh.setMatrixAt(i, place.makeTranslation(lane, escalatorHeight(e, up) - e.base + 0.013, up))
-      mesh.setMatrixAt(
-        i + count + 1,
-        place.makeTranslation(-lane, escalatorHeight(e, down) - e.base + 0.013, down)
-      )
+      const up = station + shift
+      const down = station - shift
+      this.setMatrixAt(i, place.makeTranslation(lane, treadHeight(e, up) - e.base, up))
+      this.setMatrixAt(i + count + 1, place.makeTranslation(-lane, treadHeight(e, down) - e.base, down))
     }
-    mesh.instanceMatrix.needsUpdate = true
+    this.instanceMatrix.needsUpdate = true
   }
-  advance()
-  mesh.onBeforeRender = advance
+  mesh.updateMatrixWorld()
   return mesh
 }

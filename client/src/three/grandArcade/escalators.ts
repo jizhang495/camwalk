@@ -19,6 +19,9 @@ type Pair = {
 export function escalatorPair(p: Pair) {
   const landing = Math.min(1.75, p.depth * 0.14)
   const run = p.depth - 2 * landing
+  // An integral number of pitches between combs, with a ~200 mm riser.
+  const comb = p.depth / 2 - 0.64
+  const count = Math.round((2 * comb * p.rise) / (run * 0.2))
   return {
     ...p,
     up: p.up ?? 1,
@@ -28,7 +31,9 @@ export function escalatorPair(p: Pair) {
     landing,
     run,
     track: p.width / 2 - 0.065,
-    comb: p.depth / 2 - 0.64,
+    comb,
+    count,
+    pitch: (2 * comb) / count,
     // Project a 0.5 m/s inclined belt onto the horizontal walking plane.
     speed: (0.5 * run) / Math.hypot(run, p.rise),
   }
@@ -54,6 +59,39 @@ export function escalatorHeight(e: Escalator, z: number) {
 export function escalatorBelt(e: Escalator, u: number, z: number) {
   if (Math.abs(z) > e.comb || Math.abs(u) >= e.track || u === 0) return 0
   return Math.sign(u) * e.up * e.speed
+}
+
+// The rider travels once per physics tick, which can be zero or several
+// times per rendered frame. Both feet and steel must sample that clock.
+let elapsed = 0
+export function escalatorTime() {
+  return elapsed
+}
+export function advanceEscalators(dt: number) {
+  elapsed += dt
+}
+
+export function escalatorShift(e: Escalator, time = elapsed) {
+  return ((time * e.speed) % e.pitch) - e.pitch / 2
+}
+
+export function treadHeight(e: Escalator, centre: number) {
+  return escalatorHeight(e, centre) + 0.013
+}
+
+export function treadCentre(e: Escalator, speed: number, z: number, time = elapsed) {
+  const shift = Math.sign(speed) * escalatorShift(e, time)
+  // Locate the centre of the tread supporting the foot, including a
+  // partly exposed step as it emerges from beneath a landing plate.
+  // At the riser favour the higher step. A tenth of a millimetre covers
+  // float32 world-coordinate rounding so a foot on the seam won't bob.
+  const index = Math.round((z + e.comb - shift + 0.0001) / e.pitch)
+  return index * e.pitch - e.comb + shift
+}
+
+export function escalatorTread(e: Escalator, u: number, z: number, time = elapsed) {
+  const speed = escalatorBelt(e, u, z)
+  return speed ? treadHeight(e, treadCentre(e, speed, z, time)) : escalatorHeight(e, z)
 }
 
 export function escalatorDeck(e: Escalator): Deck {

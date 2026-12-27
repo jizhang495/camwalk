@@ -3,8 +3,7 @@ import type { Pose } from '@camwalk/shared'
 import type { LiftOffer } from '../../ArcadeLift'
 import { arcadeFloor, hallLocal, hallPoint, hallYaw } from '../arcadePlan'
 import type { StreetScene } from '../life/conditions'
-import { escalators, shafts } from './decks'
-import { escalatorBelt, escalatorHeight, escalatorLocal } from './escalators'
+import { shafts } from './decks'
 import { liftMotion } from './liftMotion'
 import { liftDepth, liftDoor, liftHead, liftHeight, liftLocal, liftPoint, liftWidth } from './liftPlan'
 import { reportLiftDoor } from './sound'
@@ -128,20 +127,5 @@ export function passengerLifts(
       for (const bank of banks) bank.dispose()
       change()
     },
-  }
-}
-
-// Apply the belt velocity only to a supported foot. Guide steering,
-// steering across the landing and camera look stay in the usual frame.
-export function movingStep(p: Pose) {
-  if (p.x < 140 || p.x > 401 || p.z < -144 || p.z > 90) return
-  const [x, s] = hallLocal(p.x, p.z)
-  for (const pair of escalators) {
-    if (Math.abs(x - pair.x) > 8 || Math.abs(s - pair.s) > 8) continue
-    const [u, z] = escalatorLocal(pair, x, s)
-    const speed = escalatorBelt(pair, u, z)
-    if (!speed || Math.abs(p.y - arcadeFloor - escalatorHeight(pair, z)) > 0.14) continue
-    const yaw = hallYaw + pair.yaw
-    return { x: Math.sin(yaw) * speed, z: Math.cos(yaw) * speed }
   }
 }

@@ -38,7 +38,9 @@ import {
 import { axisHeight, halfHeight, radius, pedestrian, standingEyeHeight } from './motor'
 import { followRoute, safeLanding, type Travel } from './navigation'
 import type { LiftOffer } from '../ArcadeLift'
-import { liftAction, movingStep, passengerLifts } from './grandArcade/lifts'
+import { liftAction, passengerLifts } from './grandArcade/lifts'
+import { advanceEscalators } from './grandArcade/escalators'
+import { movingStep, rideStep } from './grandArcade/riding'
 import { StreetConditions } from './life/conditions'
 import { afterArcade, prepareArcade } from './grandArcade/arrival'
 import { arcadeCrossing } from './grandArcade/crossing'
@@ -694,6 +696,7 @@ export function Pilot(props: PilotProps) {
     if (canCharge && castRizz) pendingRizz.current.add(castRizz)
   }, -3)
   useBeforePhysicsStep(() => {
+    advanceEscalators(world.timestep)
     const player = body.current,
       capsule = collider.current,
       kcc = motor.current
@@ -923,8 +926,9 @@ export function Pilot(props: PilotProps) {
         return
       }
     }
-    const belt = movingStep(p)
+    const belt = kcc.supported && movingStep(p)
     if (belt) {
+      if (!dx && !dz && !jump) return rideStep(player, p, belt, world.timestep)
       dx += belt.x
       dz += belt.z
     }

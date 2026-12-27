@@ -104,6 +104,9 @@ export function pedestrian(world: World) {
     reset,
     place,
     mark,
+    get supported() {
+      return (grounded || descending) && velocity <= 0
+    },
     dispose() {
       world.removeCharacterController(k)
     },
