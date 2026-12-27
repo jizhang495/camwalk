@@ -2,7 +2,7 @@ import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
 import { hallEnd } from '../arcadePlan'
 import type { Kit } from '../kit'
-import { courtFixtures, escalator } from './courtFixtures'
+import { courtShadows, escalator } from './courtFixtures'
 import { cream, marble, stoneLight } from './floor'
 import { floorSpan } from './lionFloor'
 import { mallPiers } from './mallShops'
@@ -34,7 +34,7 @@ function cut(row: Vec2[], x: number, side: number) {
 // Both align to the same skewed frame.
 const cos = Math.cos(escalator.yaw),
   sin = Math.sin(escalator.yaw)
-const feet = courtFixtures.map(({ points: [a, b, c], height }) => ({
+const feet = courtShadows.map(({ points: [a, b, c], height }) => ({
   x: (a[0] + c[0]) / 2,
   s: (a[1] + c[1]) / 2,
   w: Math.hypot(c[0] - b[0], c[1] - b[1]) / 2,

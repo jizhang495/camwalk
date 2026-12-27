@@ -1,5 +1,7 @@
 import type { Kit } from '../kit'
 import { escalator, terrace } from './courtFixtures'
+import { movingSteps } from './EscalatorSteps'
+import { escalatorHeight, type Escalator } from './escalators'
 
 // w1038848958 / w1038848959. Work uphill, towards the landing next
 // to The White Company. The level returns and counter depth are estimates.
@@ -10,10 +12,13 @@ const steel = 'metal:#cbd2d6',
   rubber = '#222328',
   glass = 'plateGlass:#b2d0d9',
   cream = '#fff1da',
-  wine = '#841f37'
-const foot = 0.032
+  wine = '#841f37',
+  soffit = '#e9e6de'
 
-function balustrade(k: Kit, x: number, run: number, turn: number, deck: number) {
+function balustrade(k: Kit, e: Escalator, lane: number, middle: boolean) {
+  const { run, rise } = e
+  const turn = e.depth / 2 - 0.82
+  const x = lane * (middle ? 0.066 : e.track)
   // The outside rubber belt turns back round a pair of glass half-discs.
   function belt(z: number, y: number, end: number, top: number) {
     const length = Math.hypot(end - z, top - y)
@@ -25,18 +30,17 @@ function balustrade(k: Kit, x: number, run: number, turn: number, deck: number) 
     belt(z, y + 1, end, top + 1)
     const length = Math.hypot(end - z, top - y)
     const pitch = -Math.atan2(top - y, end - z)
-    for (const sign of [-1, 1]) {
-      if (x * sign > 0) continue
-      k.box(x + sign * 0.095, (top + y) / 2, (z + end) / 2, 0.23, 0.36, length, steel, pitch)
-      k.box(x + sign * 0.186, (top + y) / 2 + 0.188, (z + end) / 2, 0.032, 0.027, length, bronze, pitch)
-    }
+    const support = middle ? lane * 0.105 : x - lane * 0.095
+    const trim = middle ? lane * 0.186 : x - lane * 0.186
+    k.box(support, (top + y) / 2, (z + end) / 2, middle ? 0.21 : 0.23, 0.36, length, steel, pitch)
+    k.box(trim, (top + y) / 2 + 0.188, (z + end) / 2, 0.032, 0.027, length, bronze, pitch)
   }
-  screen(-run / 2, foot, run / 2, deck)
-  screen(-turn, foot, -run / 2, foot)
-  screen(run / 2, deck, turn, deck)
+  screen(-run / 2, 0, run / 2, rise)
+  screen(-turn, 0, -run / 2, 0)
+  screen(run / 2, rise, turn, rise)
   for (const side of [-1, 1]) {
     const z = side * turn,
-      y = (side < 0 ? foot : deck) + 0.59
+      y = (side < 0 ? 0 : rise) + 0.59
     // Enclose the belt return in a brushed steel shoe.
     k.box(x, y - 0.48, z, 0.128, 0.218, 0.314, steel)
     k.box(x, y - 0.406, z + side * 0.134, 0.094, 0.093, 0.082, rubber)
@@ -54,66 +58,72 @@ function balustrade(k: Kit, x: number, run: number, turn: number, deck: number) 
   }
 }
 
-// The second pair at Lion Yard has shorter landings and narrower treads.
-export function escalators(k: Kit, width = 3.6, depth = 12.8, deck = 5.12) {
-  const landing = Math.min(1.75, depth * 0.14),
-    run = depth - landing * 2,
-    turn = depth / 2 - 0.82,
-    track = width / 2 - 0.065,
-    rise = deck - foot,
-    count = Math.round(rise / 0.204),
-    pitch = -Math.atan2(rise, run)
-  for (const x of [-track / 2, track / 2]) {
-    // Keep the comb slots lengthwise on the landings. The grooves on
-    // distant steps alias badly, so shade those into the riser instead.
-    const l = x - track / 2 + 0.19,
-      r = x + track / 2 - 0.19
-    const left: [number, number] = [0, 0],
-      right: [number, number] = [0, (r - l) * 2.35]
-    function strip(y: number, z: number, high: number, end: number, tint: string, a = 1, b = 1) {
-      k.tri([l, y, z], [l, high, end], [r, high, end], tint, [left, left, right], [a, b, b])
-      k.tri([l, y, z], [r, high, end], [r, y, z], tint, [left, right, right], [a, b, a])
-    }
-    for (let i = 0; i < count; i++) {
-      const y = foot + (i * rise) / count,
-        z = (i / count - 0.5) * run,
-        top = y + rise / count
-      strip(y, z, top - 0.009, z, 'metal:#869098', 0.49)
-      strip(top - 0.009, z, top, z, '#debe6c')
-      strip(top, z, top, z + 0.032, '#ead288')
-      strip(top, z + 0.032, top, z + run / count, 'metal:#a1aeb5', 1, 0.55)
+// Brass combs and grooved plates hide the returns of both moving belts.
+// The green chevrons always point in the direction of travel.
+function landing(k: Kit, e: Escalator, side: number) {
+  const y = side < 0 ? 0 : e.rise
+  const end = e.depth / 2,
+    plate = end - e.comb
+  k.box(0, y - 0.23, (end - e.landing / 2) * side, e.width - 0.01, 0.4, e.landing, e.enclosed ? steel : soffit)
+  k.box(0, y - 0.018, (end - plate / 2) * side, e.width - 0.01, 0.08, plate, steel)
+  for (const lane of [-1, 1]) {
+    const x = (e.track * lane) / 2,
+      direction = lane * e.up
+    k.box(x, y + 0.02, side * (e.comb + 0.024), e.track - 0.387, 0.023, 0.058, '#e6c166')
+    k.box(x, y + 0.018, side * (e.comb + 0.104), e.track - 0.39, 0.016, 0.105, 'grate:#8a969e')
+    const middle = (end - 0.245) * side
+    k.box(x, y + 0.02, middle, 0.31, 0.015, 0.31, '#263638')
+    for (const edge of [-1, 1])
+      k.box(x + edge * 0.054, y + 0.029, middle, 0.052, 0.006, 0.184, '!#93ffcd', 0, -edge * direction * 0.72)
+    const entry = direction === -side
+    const shoe = x + lane * (e.track / 2 - 0.104)
+    k.box(shoe, y + 0.123, side * (end - 0.816), 0.091, 0.151, 0.292, rubber)
+    k.cyl(
+      shoe,
+      y + 0.135,
+      side * (end - 0.666),
+      0.037,
+      0.037,
+      0.012,
+      entry ? '!#24ef91' : '!#fb483f',
+      8,
+      Math.PI / 2
+    )
+  }
+}
+
+export function escalatorBank(k: Kit, e: Escalator) {
+  const { x, s, base, yaw, width, run, rise } = e
+  k.at(x, base, -s, yaw, () => {
+    const pitch = -Math.atan2(rise, run),
+      length = Math.hypot(run, rise)
+    // The open flights above the John Lewis sales floors have a pale
+    // panelled underside visible from the lower pair.
+    // https://uk.tortoisepath.com/place/john-lewis-partners-cambridge/
+    k.box(0, rise / 2 - 0.282, 0, width - 0.04, 0.209, length, e.enclosed ? steel : soffit, pitch)
+    if (!e.enclosed) {
+      for (let j = -3; j <= 3; j++) {
+        const y = rise * (0.5 + j / 8) - 0.282 - 0.105 * Math.cos(pitch)
+        k.box(0, y, (j * run) / 8 - 0.105 * Math.sin(pitch), width - 0.06, 0.005, 0.012, '#a6a69e', pitch)
+      }
     }
     for (const side of [-1, 1]) {
-      const y = side < 0 ? foot : deck
-      strip(y, side < 0 ? -turn - 0.15 : run / 2, y, side < 0 ? -run / 2 : turn + 0.15, 'grate:#a3a9b0')
-      k.box(x, y - 0.011, side * (turn + 0.18), track - 0.38, 0.031, 0.06, '#ffd773')
+      k.box(side * (width / 2 - 0.02), rise / 2 - 0.09, 0, 0.04, 0.415, length, steel, pitch)
+      landing(k, e, side)
+      // The two central handrails return independently, one per lane.
+      balustrade(k, e, side, false)
+      balustrade(k, e, side, true)
     }
-  }
-  // Wrap the machinery and continue both flat landings to the bridge.
-  const mid = (deck + foot) / 2,
-    length = Math.hypot(run, rise)
-  k.box(0, mid - 0.23, 0, width - 0.04, 0.326, length, 'metal:#676f76', pitch)
-  for (const side of [-1, 1]) {
-    k.box(side * (width / 2 - 0.02), mid - 0.09, 0, 0.04, 0.415, length, steel, pitch)
-    const y = side < 0 ? foot : deck
-    k.box(0, y - 0.23, ((run + landing) / 2) * side, width - 0.01, 0.4, landing, 'metal:#747d86')
-    k.box(0, y - 0.041, ((depth - 0.61) / 2) * side, width - 0.01, 0.082, 0.61, steel)
-  }
-  // Retractable tape across the stationary pair at the ground-floor limit.
-  for (const x of [-track, 0, track]) {
-    balustrade(k, x, run, turn, deck)
-    k.box(x, 0.534, -depth / 2 + 0.16, 0.085, 1.004, 0.085, bronze)
-    k.box(x, 1.01, -depth / 2 + 0.16, 0.112, 0.088, 0.112, steel)
-    k.box(x, 0.055, -depth / 2 + 0.16, 0.13, 0.046, 0.26, bronze)
-  }
-  k.box(0, 0.916, -depth / 2 + 0.16, 2 * track, 0.075, 0.014, wine)
+  })
+  // Kit.attach takes an object in world coordinates. Keep this draw with
+  // its room so the existing culling and weather disposal still apply.
+  k.attach(movingSteps(e))
 }
 
 // Honey-coloured panelling turns the space under the escalators into
 // the coffee bar. Stop at the service hatch on the side facing the seats.
 function cladding(k: Kit) {
-  const slope = (5.12 - foot) / 9.3
-  const edge = (z: number) => foot - 0.29 + (z + 4.65) * slope
+  const edge = (z: number) => escalatorHeight(escalator, z) - 0.29
   function veneer(side: number, lo: number, near: number, far: number, panels: number) {
     const x = side * 1.79
     for (let i = 0; i < panels; i++) {
@@ -397,8 +407,8 @@ function seating(k: Kit) {
 }
 
 export function courtFurniture(k: Kit, night = false) {
+  escalatorBank(k, escalator)
   k.at(escalator.x, 0, -escalator.s, escalator.yaw, () => {
-    escalators(k)
     costa(k, night)
     k.at(terrace.x, 0, terrace.z, 0, () => seating(k))
   })
