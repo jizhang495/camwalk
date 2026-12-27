@@ -1,9 +1,11 @@
 import type { Vec2 } from './index'
 import { ink, mapPoint, type View } from './atlas'
-import { arcadeFloors, arcadeStops, floorForHeight } from './arcadeStops'
-import { arcadeFloor, hallPoint } from '../three/arcadePlan'
+import { arcadeFloorHeight, arcadeFloors, arcadeStops, floorForHeight } from './arcadeStops'
+import { arcadeFloor, hallLocal, hallPoint } from '../three/arcadePlan'
 import { arcadeHeight, arcadeSolids } from '../three/grandArcade/collision'
 import { arcadeDeck, escalators, cabins, cabinAt } from '../three/grandArcade/decks'
+import { jlStreetEntrances } from '../three/grandArcade/jlStreetPlan'
+import { inLibrary } from '../three/grandArcade/libraryPlan'
 import { sameLevel } from '../three/motor'
 import { streetClear } from '../three/streetPlan'
 import type { WalkPlan, Waypoint } from './walkingRoute'
@@ -14,8 +16,7 @@ type Pen = CanvasRenderingContext2D
 // along the public passages. The full bounding rectangle covers several
 // unrelated streets.
 const passages = [
-  [-81, 42],
-  [-61, -3],
+  ...jlStreetEntrances.map(({ x, s }) => [x, s]),
   [-57, 22],
   [-50, 39],
   [-49, 52],
@@ -39,27 +40,25 @@ const passages = [
   [142, 107],
   [155, 107],
 ].map(([x, s]) => hallPoint(x, s))
-const floorPins = arcadeFloors.map(({ level }) => arcadeStops.filter((p) => p.level === level))
+const floorPins = arcadeFloors.map(({ level }) => arcadeStops.filter((p) => p.level === level && !p.searchOnly))
 const lifts = cabins.map(({ lift, pos }) => ({
   lift,
   pos,
-  levels: lift.stops.map((h) => floorForHeight(arcadeFloor + h).level),
+  levels: lift.stops.map((h) => floorForHeight(arcadeFloor + h, pos).level),
 }))
+const flights = escalators.map(({ x, s, base, rise }) => {
+  const pos = hallPoint(x, s)
+  return { pos, levels: [base, base + rise].map((h) => floorForHeight(arcadeFloor + h, pos).level) }
+})
 // Keep the lift arrows and the middle of each stair symbol free of text.
-export const floorSymbols = arcadeFloors.map(({ level }) => [
-  ...lifts.filter((l) => l.levels.includes(level)).map((l) => l.pos),
-  ...escalators
-    .filter(
-      (e) =>
-        floorForHeight(arcadeFloor + e.base).level === level ||
-        floorForHeight(arcadeFloor + e.base + e.rise).level === level
-    )
-    .map((e) => hallPoint(e.x, e.s)),
-])
+export const floorSymbols = arcadeFloors.map(({ level }) =>
+  [...lifts, ...flights].filter((l) => l.levels.includes(level)).map((l) => l.pos)
+)
 const visible = (v: View, [x, z]: Vec2) =>
   Math.abs(x - v.x) * v.scale < v.width * 0.5 && Math.abs(z - v.z) * v.scale < v.height * 0.5
 export function showsArcade(v: View) {
   if (v.scale < 2.6) return false
+  if (inLibrary(...hallLocal(v.x, v.z))) return true
   if (arcadeHeight(v.x, v.z, arcadeFloors.at(-1)!.y) !== undefined) return true
   const near = ([x, z]: Vec2) =>
     Math.abs(x - v.x) < Math.min(42, (v.width * 0.42) / v.scale) &&
@@ -72,26 +71,34 @@ export function showsArcade(v: View) {
 export function droppedPin(pos: Vec2, level?: number): Waypoint | undefined {
   const pin: Waypoint = { name: 'Dropped pin', pos }
   if (level !== undefined) {
-    if (cabinAt(...pos)) return
-    const feet = arcadeFloors[level + 1].y
+    const feet = arcadeFloorHeight(level, pos)
+    if (cabinAt(...pos, feet)) return
     const y = arcadeHeight(...pos, feet)
-    if (y !== undefined && sameLevel(y, feet)) {
+    if (y !== undefined && sameLevel(y, feet) && floorForHeight(y, pos).level === level) {
       if (!streetClear(...pos, 0.36, false, y)) return
       pin.y = y
-    } else if (level !== 0 && arcadeFloors.some((floor) => arcadeHeight(...pos, floor.y) !== undefined)) return
+    } else if (level !== 0) {
+      // The roof steps back over level two. A missing level-three floor
+      // here is still inside the library, never a street destination.
+      if (
+        inLibrary(...hallLocal(...pos)) ||
+        arcadeFloors.some((floor) => arcadeHeight(...pos, floor.y) !== undefined)
+      )
+        return
+    }
   }
   return pin
 }
 
 export function arcadeLevel({ x, z, y }: { x: number; z: number; y: number }) {
-  const feet = arcadeHeight(x, z, y)
-  if (feet !== undefined && sameLevel(y, feet)) return floorForHeight(feet).level
   // A moving lift carries the marker but is never a fixed pin location.
   const car = cabinAt(x, z, y)
   if (car) {
-    const level = floorForHeight(y).level
-    if (car.stops.some((h) => floorForHeight(arcadeFloor + h).level === level)) return level
+    const level = floorForHeight(y, [x, z]).level
+    if (car.stops.some((h) => floorForHeight(arcadeFloor + h, [x, z]).level === level)) return level
   }
+  const feet = arcadeHeight(x, z, y)
+  if (feet !== undefined && sameLevel(y, feet)) return floorForHeight(feet, [x, z]).level
 }
 
 // The upper galleries do not all extend into Lion Yard. When changing
@@ -112,7 +119,7 @@ export function routeRuns(path: Vec2[], heights?: (number | undefined)[], level?
   let start = -1
   for (let i = 0; i < path.length; i++) {
     const y = heights[i]
-    if (y === undefined || floorForHeight(y).level === level) {
+    if (y === undefined || floorForHeight(y, path[i]).level === level) {
       if (start < 0) start = i
     } else if (start >= 0) {
       runs.push(path.slice(start, i))
@@ -142,20 +149,30 @@ function floorPaths(level: number) {
     walls = new Path2D(),
     fixtures = new Path2D(),
     stairs = new Path2D()
-  const h = arcadeFloors[level + 1].y - arcadeFloor
   if (level !== 0) for (const building of arcadeSolids.keys()) polygon(cover, building.points)
   const world = (point: Vec2) => hallPoint(...point)
+  // Pick the height band at each feature. One map view can contain the
+  // library and the higher gallery beside it on the same numbered floor.
+  const centre = (a: Vec2, b: Vec2) => hallPoint((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
   for (const { points, y, ceiling } of arcadeDeck.slabs) {
     if (ceiling) continue
+    const pos = centre(points[0], points[2])
     const low = typeof y === 'number' ? y : Math.min(...y)
     const high = typeof y === 'number' ? y : Math.max(...y)
-    if (floorForHeight(arcadeFloor + low).level > level || floorForHeight(arcadeFloor + high).level < level)
+    if (
+      floorForHeight(arcadeFloor + low, pos).level > level ||
+      floorForHeight(arcadeFloor + high, pos).level < level
+    )
       continue
     const ramp = high - low > 1.5
     const ring = points.map(world)
     polygon(ramp ? stairs : floor, ring)
     if (ramp) {
-      const [a, b, c, d] = ring
+      // Across the library stairs the first edge points uphill.
+      const [a, b, c, d] =
+        typeof y !== 'number' && Math.abs(y[1] - y[0]) > Math.abs(y[3] - y[0])
+          ? [ring[0], ring[3], ring[2], ring[1]]
+          : ring
       const count = Math.ceil(Math.hypot(a[0] - d[0], a[1] - d[1]) / 0.68)
       for (let i = 1; i < count; i++) {
         const t = i / count
@@ -164,10 +181,13 @@ function floorPaths(level: number) {
       }
     }
   }
-  for (const { points, base, height } of arcadeDeck.fixtures)
+  for (const { points, base, height } of arcadeDeck.fixtures) {
+    const h = arcadeFloorHeight(level, centre(points[0], points[2])) - arcadeFloor
     if (base < h + 1 && base + height > h + 0.06) polygon(fixtures, points.map(world))
-  for (const { a, b, base, top } of arcadeDeck.walls) {
-    if (base > h + 1 || top < h + 0.1) continue
+  }
+  for (const { a, b, base, top, endBase = base, endTop = top } of arcadeDeck.walls) {
+    const h = arcadeFloorHeight(level, centre(a, b)) - arcadeFloor
+    if (Math.min(base, endBase) > h + 1 || Math.max(top, endTop) < h + 0.1) continue
     walls.moveTo(...world(a))
     walls.lineTo(...world(b))
   }

@@ -670,7 +670,7 @@ export function annotations(
     const { name, category } = place
     if (names.has(name) || (filter && category !== filter)) continue
     const indoor = arcadeDirectory.get(name)
-    if (indoor && indoor.level !== floor) continue
+    if (indoor && (indoor.level !== floor || indoor.searchOnly)) continue
     // The two legacy Photo-Me pins retain their exterior approaches.
     if (floor !== undefined && (name === 'Photo-Me' || name === 'Photo-Me · Grand Arcade ground floor'))
       continue

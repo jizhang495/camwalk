@@ -91,7 +91,8 @@
     {
       "name": "Lush",
       "address": "Petty Cury passage · west",
-      "source": "https://www.thelionyard.co.uk/stores/lush/"
+      "source": "https://www.thelionyard.co.uk/stores/lush/",
+      "windows": "The low timber bins, chalk cards and stacks of bath bombs follow Lush’s Cambridge photographs. The 8.6 m room depth is an estimate. https://www.lush.com/uk/en/shops/lush-cambridge?id=UK030"
     },
     {
       "name": "Ann Summers",
@@ -148,7 +149,7 @@
       "name": "Sports Direct",
       "address": "Church Walk entrance · north",
       "source": "https://www.thelionyard.co.uk/stores/sports-direct/",
-      "windows": "The first-floor shop w1540999935 faces the second bridge over Church Walk. Its glazed return and the street-level shoe display are estimates."
+      "windows": "The first-floor shop w1540999935 faces the second bridge over Church Walk. The three ground-floor windows share one sales floor in CamWalk. The glazed return and street-level shoe display are estimates."
     },
     {
       "name": "eurochange",
@@ -175,7 +176,19 @@
       "name": "Cambridge Central Library",
       "address": "First floor · opposite Ellis Brigham",
       "source": "https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/central-library-cambridge",
-      "windows": "Five steps and a parallel ramp lead down to the blue-carpeted landing. The 0.70 m drop and 1.40 m ramp width are estimates. The walk ends at the glazed doors. https://www.access2learn.co.uk/wp-content/uploads/2016/01/Cambridge-Library.jpg"
+      "windows": "Five steps and a parallel ramp lead down to the blue-carpeted landing. The 0.70 m drop and 1.40 m ramp width are estimates. AccessAble records a 2.28 m automatic double door. The sliding motion is inferred from the photographs. CamWalk keeps the two outer detector fins and omits the middle one to leave a clear path. https://www.access2learn.co.uk/wp-content/uploads/2016/01/Cambridge-Library.jpg"
+    },
+    {
+      "name": "Cambridge Central Library",
+      "address": "7 Lion Yard · floors 1 and 2",
+      "source": "https://libraryranking.com/review/cambridge-central-library/",
+      "windows": "The September 2023 photographs show pale shelves on blue carpet in the main aisles and a book train beside the green circle in the children’s library. The July 2017 directory places fiction and children’s books on 1, reference and quiet study on 2 and local studies on 3. https://commons.wikimedia.org/wiki/File:Floor_guide_in_Cambridge_Central_Library_(35116072544).jpg"
+    },
+    {
+      "name": "Cambridge Central Library",
+      "address": "7 Lion Yard · floor 3",
+      "source": "https://www.cambridgeshire.gov.uk/residents/libraries-leisure-culture/local-studies/cambridgeshire-collection",
+      "windows": "The Cambridgeshire Collection holds local maps and newspapers and provides microfilm readers. The navy curtains and mobile screen in EverySpace follow the council’s opening photograph of 21 November 2025. https://www.cambridgeshire.gov.uk/image-library/20251121-114308.x87a3a8b0.jpg"
     },
     {
       "name": "Lion Yard",
@@ -203,9 +216,13 @@
     }
   ],
   "issues": [
-    "Both public levels are walkable. The gallery shares Grand Arcade’s 5.12 m first-floor height, about 4.60 m above the square. The Church Walk lift at n14028797775 serves both levels. Its 1.30 m opening, stair dimensions and landing depths are estimates.",
+    "The gallery shares Grand Arcade’s 5.12 m first-floor height, about 4.60 m above the square. The Church Walk lift at n14028797775 serves both shopping levels. Its 1.30 m opening, stair dimensions and landing depths are estimates.",
+    "All three library floors in w1539794544 are walkable. AccessAble’s January 2018 photograph shows the blue stair with a central rail. The guide places the lift to the right of reception and records upward travel only on the escalators. CamWalk uses a larger lift with a 1.30 m opening. The surveyed opening is 0.90 m.",
+    "The library’s 3.28 m floor spacing, stair dimensions, partitions and furniture positions are estimates. The third floor stops short of the low eaves.",
     "The ground floor rises about 0.53 m from Grand Arcade to the square and falls to meet the pavements. All four street openings allow 3.7 m of headroom for the camera. The Sports Direct recess is shallower in the model.",
-    "The shops, kiosks and library interior are scenery. Roof heights, corner chamfers, glazing and stock are estimates. The display at units 47–48 stays unnamed pending confirmation of a tenant. https://completelyretail.co.uk/property/47-48-lion-yard-shopping-centre-cambridge-22096",
+    "CamWalk includes walkable shops on both shopping levels. The kiosks remain scenery. Room depths, aisles, stock, roof heights, corner chamfers and glazing are estimates. Units 47–48 stay unnamed pending confirmation of a tenant. https://completelyretail.co.uk/property/47-48-lion-yard-shopping-centre-cambridge-22096",
+    "The 2024 leasing plan guides the shop entrances around the square. In CamWalk visitors enter Vision Express and Holland & Barrett from the square. Only their displays face the Fisher Square passage. https://torridon.london/wp-content/uploads/2025/08/1012777-Lion-Yard-Kiosk-Unit-Leasing-v6.pdf#page=2",
+    "In CamWalk the shop doors stay open by day. At night they close between visits and slide open automatically when approached from either side.",
     "Check the roofline of the low shop beside the Post Office Terrace opening."
   ],
   "lastVerified": "2026-12-27"
