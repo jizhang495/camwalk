@@ -129,11 +129,11 @@ test('The three gables stay level above the higher Petty Cury entrance and both 
   }
 })
 
-test('The 17 pairs of doors along Petty Cury step down with the street', () => {
+test('The 15 pairs of shop doors along Petty Cury flank the open Lion Yard passage', () => {
   for (const [a, b, count] of [
     [23, 22, 1],
     [25, 23, 5],
-    [27, 26, 2],
+    [27, 26, 0],
     [28, 27, 9],
   ] as const) {
     const { k, paint, above } = facade(lionYard, a, b)

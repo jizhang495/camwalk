@@ -4,9 +4,11 @@ import type { Vec2 } from '../../geo'
 import { length, yawOf } from '../streetPlan'
 import { terraceShop, terraceUpper } from '../EastFrontages'
 import { streetThreshold } from '../coreFrontage'
+import { lionPortals } from '../grandArcade/lionEntrances'
+import { portalFace } from '../grandArcade/portals'
 import type { BuildingDetail, Elevation } from './types'
 
-// Petty Cury. The two runs meet at the gabled mall entrance, between 8 and 9.
+// Petty Cury. The two runs meet at the open mall entrance, between 8 and 9.
 // https://www.love-cambridge.com/wp-content/uploads/2025/12/Petty-Cury-scaled.jpg
 // https://greenstreetnews.com/tachyon/2025/09/LION-YARD-0525_031-1-scaled.jpg
 // https://torridon.london/wp-content/uploads/2025/08/1012777-Lion-Yard-Kiosk-Unit-Leasing-v6.pdf#page=2
@@ -263,24 +265,6 @@ function run(k: Kit, face: Elevation, units: Tenancy[]) {
   pier(k, face, edge)
 }
 
-function entrance(k: Kit, h: number, step: number) {
-  const lintel = h - 1.571
-  const base = step - footing(k)
-  k.box(0, (h + base) / 2, 0.094, 6.425, h - base, 0.189, 'glass:#293541')
-  for (let i = -2; i <= 2; i++) k.box(i * 0.934, 6.793, 0.252, 0.043, 6.27, 0.138, steel)
-  for (const y of [4.11, 6.2, 8.26]) k.box(0, y, 0.263, 5.649, 0.055, 0.143, steel)
-  for (const s of sides) {
-    k.at(s * 1.245, 0, 0.107, 0, () => doors(k, 2.49, step))
-    k.box(s * 2.777, 1.352 + base / 2, 0.154, 0.479, 2.704 - base, 0.38, 'portland:#dad5cb')
-    k.box(s * 2.777, (lintel + 2.7) / 2, 0.727, 0.479, lintel - 2.7, 1.479, 'portland:#dad5cb')
-    k.box(s * 1.587, lintel + 0.938, 0.788, 3.889, 0.579, 1.624, white, 0, 0, -s * 0.544)
-  }
-  k.box(0, lintel, 0.771, 6.552, 0.421, 1.652, white)
-  k.box(0, 3.125, 0.546, 5.414, 0.944, 0.782, frame)
-  k.sign(0, 3.123, 0.95, 3.38, 0.81, 'Lion Yard', frame, milk, 0, sans)
-  for (let j = -2; j <= 2; j++) k.cyl(j * 1.053, 2.644, 0.722, 0.079, 0.079, 0.037, lamp)
-}
-
 // The 11.4 m eaves calculated across the whole shopping centre obscure
 // the single-storey extension at Post Office Terrace. The 1 m EA TL4555
 // DSM minus terrain (tools/heights) reads about 4–5 m over the shop and
@@ -423,17 +407,15 @@ export default {
   shell(b) {
     return { ...b, points: [...b.points.slice(0, 40), ...b.points.slice(54)] }
   },
-  extra(k, b) {
+  extra(k, b, h) {
     terraceWing(k, b.points)
+    lionPortals(k, h)
   },
   facade(k, face) {
     const { w, h, x, z } = face
     if (z < -132 && w > 60) run(k, face, east)
     else if (z < -119 && x < 180 && w > 40) run(k, face, west)
-    else if (Math.abs(x - 198.375) < 0.1 && z < -127) {
-      // The portal spans both short surveyed segments at the change of direction.
-      k.at(w / 2, 0, 0, 0.047, () => entrance(k, h, streetThreshold(k, id, face, w / 2, 0.36)))
-    } else if (Math.abs(x - 195.305) < 0.1 && z < -126) return true
+    else if (portalFace(face.a, face.b)) return true
     else if (x < 151 && z < -110) {
       upper(k, w, h, true)
       shop(k, west[0], w, true, streetThreshold(k, id, face, 0))

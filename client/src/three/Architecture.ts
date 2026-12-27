@@ -2,7 +2,7 @@ import type { RoofSampler } from '../surveyMesh'
 import { buildingDetails } from './blocks'
 import { blueBoarShells } from './BlueBoar'
 import { gibbsId, wallSegments } from './blocks/gibbsPassage'
-import { arcadeFrontLevel, arcadeRear, arcadeSoffit } from './arcadePlan'
+import { arcadeWallSegments } from './grandArcade/portals'
 import { walks, underStorey, coveredWalk } from './coveredWalks'
 import { eastFacade } from './EastFrontages'
 import { surveyHeight, surveyLift } from '../geo/heights'
@@ -484,6 +484,7 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
   coveredWalk(k, b.id, wall)
   if (lodge) queens(k, k.scope === 'district' ? foundationLevel(footprint) : undefined)
   const entrances = b.points.filter((p) => doors.has(p.join(',')))
+  const segments = b.id === 'w273015950' || b.id === 'w40937938' ? arcadeWallSegments : wallSegments
   for (const loop of [b.points, ...(b.holes ?? [])]) {
     const signed = loop.reduce((s, [x, z], i) => {
       const [a, c] = loop[(i + 1) % loop.length]
@@ -495,10 +496,8 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
         v = outline[(i + 1) % outline.length]
       if (ref === 'SID010' && a[0] < 172.6 && v[0] < 172.6) continue
       if (length(a, v) > 0.015)
-        wallSegments(b.id, a, v, (a, v, bottom) =>
+        segments(b.id, a, v, (a, v, bottom) =>
           k.at((a[0] + v[0]) / 2, 0, (a[1] + v[1]) / 2, yawOf(a, v), () => {
-            if (b.id === 'w273015950' && arcadeRear(a, v))
-              bottom = arcadeFrontLevel() + arcadeSoffit - foundationLevel(footprint) + 0.08
             const base =
               walks[b.id]?.clearance ??
               (bottom || k.scope === 'building'
