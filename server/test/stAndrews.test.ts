@@ -17,7 +17,9 @@ import {
   arcadePoint,
   bench,
   directory,
+  doorGuard,
   doorHalf,
+  doorSide,
   hallHalf,
   hallPoint,
   hallStop,
@@ -64,7 +66,12 @@ test('Grand Arcade keeps the main entrance, service road, and UNIQLO separate', 
   assert.ok(streetClear(...arcadePoint(0, -1 - lobbyDepth), 0.45))
   for (const side of [-1, 1]) {
     assert.ok(!streetClear(...arcadePoint(side * 4, -3)))
-    assert.ok(!streetClear(...arcadePoint(side * (doorHalf + 0.5), -lobbyDepth)))
+    const guard = side * (doorHalf + doorGuard.width / 2)
+    const flank = side * ((doorHalf + doorGuard.width + doorSide) / 2)
+    for (const d of [0, doorGuard.depth - 0.12]) {
+      assert.ok(!streetClear(...arcadePoint(guard, d - lobbyDepth)))
+      assert.ok(streetClear(...arcadePoint(flank, d - lobbyDepth), 0.45))
+    }
     assert.ok(!streetClear(...hallPoint(side * (hallHalf + 0.5), 28)))
   }
   for (const { x, s } of [directory, bench]) {

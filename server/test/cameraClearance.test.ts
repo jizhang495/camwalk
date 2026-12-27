@@ -13,7 +13,10 @@ import {
   arcadeYaw,
   bridgeSoffit,
   bridgeStart,
+  doorGuard,
+  doorHalf,
   doorHead,
+  doorSide,
   hallHalf,
   hallLocal,
   hallPoint,
@@ -113,6 +116,18 @@ function checkArcade(world: R.World, ball: R.Ball) {
   }
   const high = look(doors, arcadeYaw + Math.PI / 2, -1.2).camera
   clearance(arcadeFloor + doorHead - high.y, 'Door head')
+
+  // The open leaves lie within the two guards. All three passages must
+  // clear a straight chase shot. Include the extra rise of the pavement
+  // at takeoff when sprinting downhill into a held jump under the sign.
+  const flank = (doorHalf + doorGuard.width + doorSide) / 2
+  for (const u of [-flank, 0, flank]) {
+    const at = arcadePoint(u, -lobbyDepth)
+    for (const yaw of [arcadeYaw, arcadeYaw + Math.PI]) assert.equal(look(at, yaw).reach, 1)
+    const apex = look(at, arcadeYaw, -1.39, 1.29 + 0.28)
+    assert.ok(apex.reach > 0, 'Camera collapsed at the lintel')
+    clearance(arcadeFloor + doorHead - apex.camera.y, 'Downhill jump')
+  }
 
   const aisle = hallPoint(0, 34)
   for (const side of [-1, 1]) {

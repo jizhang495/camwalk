@@ -9,6 +9,7 @@ import {
   arcadeRear,
   bridgeSoffit,
   bridgeStart,
+  doorGuard,
   doorHalf,
   hallHalf,
   hallPoint,
@@ -65,7 +66,7 @@ test('The painted Grand Arcade is open through the lobby and enclosed up to the 
   }
   // A solid collision check alone would miss a backdrop across the opening.
   for (const side of [-1, 1]) {
-    const u = side * (doorHalf + 0.55)
+    const u = side * (doorHalf + doorGuard.width - 0.02)
     const pane = distance(at(arcadePoint(u, 0), 1.68), at(arcadePoint(u, -lobbyDepth), 1.68))
     assert.ok(Math.abs(pane - lobbyDepth) < 0.15, 'Missing sidelight at ' + u)
   }

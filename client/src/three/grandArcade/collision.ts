@@ -9,9 +9,9 @@ import {
   arcadeSoffit,
   bridgeSoffit,
   bridgeStart,
-  doorHalf,
   doorHalfDepth,
   doorHead,
+  doorSide,
   hallHalf,
   hallPoint,
   hallStart,
@@ -53,7 +53,7 @@ export function arcadeHeight(x: number, z: number) {
   if (surfaceHeight(deck, x, z, 0) > 0) return Math.max(arcadeFloor, terrainHeight(x, z))
 }
 
-// The footprint already closes both side panels, the shops and the far end.
+// The footprint already closes both side walls, the shops and the far end.
 // Give the camera the soffits and both approaches to the low door head too.
 export function arcadeSurfaces(
   level: (ring: Vec2[], y: number) => void,
@@ -71,10 +71,10 @@ export function arcadeSurfaces(
   const head = arcadeFloor + doorHead
   const front = -lobbyDepth + doorHalfDepth
   const back = -lobbyDepth - doorHalfDepth
-  const a = arcadePoint(doorHalf, front)
-  const b = arcadePoint(-doorHalf, front)
-  const c = arcadePoint(-doorHalf, back)
-  const d = arcadePoint(doorHalf, back)
+  const a = arcadePoint(doorSide, front)
+  const b = arcadePoint(-doorSide, front)
+  const c = arcadePoint(-doorSide, back)
+  const d = arcadePoint(doorSide, back)
   level([a, b, c, d], head)
   wall(b, a, ceiling, head)
   wall(d, c, ceiling, head)

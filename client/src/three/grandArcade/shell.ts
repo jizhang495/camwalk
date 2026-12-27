@@ -6,9 +6,11 @@ import {
   arcadeLobbyDeck,
   arcadeSoffit,
   arcadeYaw,
+  doorGuard,
   doorHalf,
   doorHalfDepth,
   doorHead,
+  doorSide,
   hallEnd,
   hallHalf,
   hallOpening,
@@ -28,50 +30,70 @@ const limestone = 'portland:#f6d8ac',
   dark = '#25242a'
 const ceiling = arcadeFrontLevel() + arcadeSoffit - arcadeFloor
 
-// Leave the central leaves open. Retain the narrow steel profiles,
-// protective rails and bands of markings on the glazed sidelights.
-// https://www.geograph.org.uk/photo/6947479
+// The central pair and two singles share one bronze transom. The slim
+// glass screens between openings protect the leaves when fully open.
+// https://www.chapmantaylor.com/news/uniqlo-opens-first-cambridge-store-at-grand-arcade
 function doors(k: Kit) {
   const depth = 2 * doorHalfDepth
   const head = ceiling - doorHead
+  const edge = doorHalf + doorGuard.width
   k.box(0, doorHead + head / 2, 0, 2 * lobbyWidth, head, depth, bronze)
-  k.box(0, doorHead + head / 2, 0, 2.92, head - 0.045, depth + 0.022, dark)
+  k.box(0, doorHead + head / 2 + 0.032, 0, 2 * edge - 0.072, head - 0.098, depth + 0.022, '#131823')
   for (const side of [-1, 1]) {
-    const width = lobbyWidth - doorHalf
-    const x = side * (doorHalf + width / 2)
-    k.box(x, doorHead / 2, 0, width, doorHead, 0.012, 'plateGlass:#c5dbe1')
-    k.box(x, doorHead + head / 2, 0, width - 0.09, head - 0.12, depth + 0.01, 'glass:#c2d6d9')
-    for (const offset of [0.046, width - 0.046]) {
-      const jamb = side * (doorHalf + offset)
-      k.box(jamb, doorHead / 2, 0, 0.092, doorHead, depth, bronze)
-      k.box(jamb, doorHead / 2, 0, 0.029, doorHead, depth + 0.019, satin)
+    const width = lobbyWidth - edge
+    k.box(
+      side * (edge + width / 2),
+      doorHead + head / 2 + 0.032,
+      0,
+      width - 0.12,
+      head - 0.098,
+      depth + 0.01,
+      'glass:#67717a'
+    )
+    const x = side * (doorHalf + doorGuard.width / 2)
+    k.box(x, doorHead / 2, 0, doorGuard.width, doorHead, 0.012, 'plateGlass:#c5dbe1')
+    for (const u of [doorHalf + 0.046, edge - 0.046, doorSide + 0.046]) {
+      const jamb = side * u
+      const span = u < edge ? 0.118 : depth
+      k.box(jamb, doorHead / 2, 0, 0.092, doorHead, span, bronze)
+      k.box(jamb, doorHead / 2, 0, 0.017, doorHead, span + 0.009, satin)
     }
-    for (const y of [0.084, 0.919, 2.744]) k.box(x, y, 0, width, y < 0.1 ? 0.16 : 0.063, 0.129, bronze)
-    for (let j = -4; j <= 4; j++)
-      k.box(x + 0.131 * j, 1.472, 0, 0.046, 0.046, 0.018, '#fff8e3', 0, 0, Math.PI / 4)
-    for (const face of [-1, 1]) {
-      const u = side * (doorHalf + 0.19)
-      k.rod(u, 0.833, face * 0.101, u, 1.532, face * 0.101, 0.021, satin, 8)
-      for (const y of [0.87, 1.495]) k.box(u, y, face * 0.053, 0.033, 0.036, 0.095, satin)
+    k.box(x, 0.089, 0, doorGuard.width, 0.174, 0.094, bronze)
+    const end = doorGuard.depth
+    for (const u of [doorHalf + 0.12, edge - 0.12]) {
+      const guard = side * u
+      k.box(guard, doorHead / 2, end / 2, 0.012, doorHead - 0.26, end - 0.1, 'plateGlass:#c5dbe1')
+      k.box(guard, doorHead / 2, end - 0.038, 0.069, doorHead, 0.076, bronze)
+      k.box(guard, doorHead / 2, end, 0.025, doorHead, 0.007, satin)
+      for (const y of [0.157, 1.046, doorHead - 0.052])
+        k.box(guard, y, end / 2, 0.061, y > 1 && y < 2 ? 0.042 : 0.103, end - 0.02, bronze)
     }
+    k.box(x, doorHead / 2, end - 0.032, doorGuard.width - 0.24, doorHead - 0.24, 0.012, 'plateGlass:#c5dbe1')
+    k.box(x, 1.046, end - 0.032, doorGuard.width - 0.24, 0.042, 0.048, bronze)
+    for (const v of [-0.011, end - 0.021])
+      for (const j of [-1, 0, 1])
+        k.box(x + j * 0.082, 1.472, v, 0.045, 0.045, 0.009, '#fff8e3', 0, 0, Math.PI / 4)
+    for (const u of [doorHalf - 0.424, edge + 0.424])
+      k.box(side * u, doorHead + 0.039, 0, 0.852, 0.056, depth + 0.034, satin)
+    k.box(0, doorHead + 0.037, side * 0.151, 0.184, 0.061, 0.069, dark)
+    for (const y of [0.166, 0.339]) k.box(0, doorHead + y, side * 0.137, 2.16, 0.009, 0.01, '#f6efd9')
     k.sign(
       0,
-      doorHead + 0.372,
+      doorHead + 0.252,
       side * 0.14,
-      2.53,
-      0.323,
+      2.2,
+      0.168,
       'GRAND ARCADE',
       'transparent',
       '#faf0dc',
       side > 0 ? 0 : Math.PI,
-      { font: 'Arial', height: 0.85, weight: 600, tracking: 0.045, pixelsPerMetre: 410 }
+      { font: 'Georgia', height: 0.94, weight: 500, tracking: 0.026, pixelsPerMetre: 410 }
     )
-    k.box(0, doorHead + 0.636, side * 0.152, 0.284, 0.071, 0.06, dark)
   }
-  k.sign(0, doorHead + 0.16, -0.14, 1.84, 0.108, 'SHOPPING CENTRE', 'transparent', '#fcf7e9', Math.PI, {
+  k.sign(0, doorHead + 0.119, -0.14, 1.44, 0.073, 'SHOPPING CENTRE', 'transparent', '#fcf7e9', Math.PI, {
     font: 'Arial',
-    tracking: 0.24,
-    height: 0.92,
+    tracking: 0.21,
+    height: 0.95,
     weight: 600,
     pixelsPerMetre: 440,
   })
@@ -95,8 +117,8 @@ function passage(k: Kit) {
     k.at(0, 0, -lobbyDepth, 0, () => doors(k))
     k.box(0, ceiling + 0.067, -(7.005 + bend) / 2, 2 * lobbyWidth, 0.134, bend - 7.005, '#f2e3ca')
     // Thin metal threshold, then the ribbed inset beyond the swing.
-    k.box(0, -0.01, -lobbyDepth, doorHalf * 2, 0.032, 0.19, satin)
-    for (let i = 0; i < 16; i++) k.box(0, 0.002, -from - i * 0.067, doorHalf * 2, 0.004, 0.026, '#373434')
+    k.box(0, -0.01, -lobbyDepth, doorSide * 2, 0.032, 0.19, satin)
+    for (let i = 0; i < 16; i++) k.box(0, 0.002, -from - i * 0.067, doorSide * 2, 0.004, 0.026, '#373434')
     for (const side of [-1, 1]) {
       for (const d of [7.51, 8.9, 10.32]) {
         k.cyl(side * 2.23, ceiling - 0.02, -d, 0.118, 0.118, 0.043, bronze, 8)

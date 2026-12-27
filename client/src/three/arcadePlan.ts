@@ -62,9 +62,27 @@ export function hallLocal(x: number, z: number): Vec2 {
 // Start the level deck just under the falling flags for a flush crossing.
 export const floorStart = 6.3
 export const arcadeFloor = terrainHeight(...arcadePoint(0, -lobbyDepth)) + 0.012
-export const doorHalf = 2.18
+// A central pair and two singles. The leaves swing towards the street
+// and park against the glass guards. Allow for a downhill sprint jump
+// with the camera at its highest under the operator covers.
+export const doorHalf = 1.58
+export const doorSide = lobbyWidth - 0.14
 export const doorHalfDepth = 0.12
-export const doorHead = 3.12
+export const doorHead = 3.46
+export const doorGuard = { width: 0.56, depth: 1.72 }
+// The leaves swing into the recess. Pick up the street approach earlier
+// to allow the same time to open on the two sides of the threshold.
+export const doorApproach = { street: 4.5, hall: 3.6 }
+export const doorPoint = arcadePoint(0, -lobbyDepth)
+// Coordinates at the threshold, with positive depth towards St Andrew's Street.
+export function doorLocal(x: number, z: number): Vec2 {
+  const dx = x - doorPoint[0],
+    dz = z - doorPoint[1]
+  const c = Math.cos(arcadeYaw),
+    s = Math.sin(arcadeYaw)
+  return [dx * c - dz * s, dx * s + dz * c]
+}
+
 export const hallStart = 11.5
 export const hallOpening: Vec2 = [-4, 2.5]
 export const hallHalf = 4.1
@@ -99,13 +117,28 @@ export const arcadeFurniture = [directory, bench].map(({ x, s, width, depth, hei
     hallPoint(x + width / 2, s - depth / 2),
   ],
 }))
+for (const side of [-1, 1]) {
+  const left = side > 0 ? doorHalf : -doorHalf - doorGuard.width
+  const right = left + doorGuard.width
+  arcadeFurniture.push({
+    id: 'w273015950-guard' + side,
+    tags: {},
+    height: arcadeFrontLevel() + arcadeSoffit - arcadeFloor,
+    points: [
+      arcadePoint(left, -lobbyDepth + doorGuard.depth),
+      arcadePoint(left, -lobbyDepth - doorHalfDepth),
+      arcadePoint(right, -lobbyDepth - doorHalfDepth),
+      arcadePoint(right, -lobbyDepth + doorGuard.depth),
+    ],
+  })
+}
 
 function jamb(side: number) {
   return [
     arcadePoint(side * lobbyWidth, 0),
     arcadePoint(side * lobbyWidth, -lobbyDepth + doorHalfDepth),
-    arcadePoint(side * doorHalf, -lobbyDepth + doorHalfDepth),
-    arcadePoint(side * doorHalf, -lobbyDepth - doorHalfDepth),
+    arcadePoint(side * doorSide, -lobbyDepth + doorHalfDepth),
+    arcadePoint(side * doorSide, -lobbyDepth - doorHalfDepth),
     arcadePoint(side * lobbyWidth, -lobbyDepth - doorHalfDepth),
     arcadeLobbyDeck[side > 0 ? 1 : 4],
     arcadeLobbyDeck[side > 0 ? 2 : 3],
