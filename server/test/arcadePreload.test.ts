@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { PerspectiveCamera } from 'three'
-import { arcadeFloor, hallPoint } from '../../client/src/three/arcadePlan'
+import { PerspectiveCamera, Vector3 } from 'three'
+import { arcadeFloor, hallLocal, hallPoint } from '../../client/src/three/arcadePlan'
+import { cameraArm } from '../../client/src/three/cameraArm'
 import { jlHeights, jlLift } from '../../client/src/three/grandArcade/jlPlan'
 import { jlStreetEntrances, jlStreetPoint } from '../../client/src/three/grandArcade/jlStreetPlan'
 import { first, second } from '../../client/src/three/grandArcade/levels'
 import { rise } from '../../client/src/three/grandArcade/plan'
 import { arcadeView, type Section } from '../../client/src/three/grandArcade/sightlines'
+import { standingEyeHeight } from '../../client/src/three/motor'
 
 type Stop = [x: number, s: number, base?: number]
 
@@ -53,6 +55,51 @@ test('The open links between the two centres prepare both directions on each pub
     const yard: Stop = [75.8, s, base]
     approach(mall, yard, 'yard')
     approach(yard, mall, 'mall')
+  }
+})
+
+test('Turning on an upper gallery always draws the deck under the walker', () => {
+  const view = arcadeView()
+  const camera = new PerspectiveCamera(75, 16 / 9, 0.08, 310)
+  const arm = new Vector3()
+  // Both ends of the Castle escalators, then the east promenade,
+  // New Look landing, and library return above the Lion Yard link.
+  for (const [u, s, base, wing] of [
+    [17.26, 63.38, first, 'court'],
+    [21.1, 64, second, 'court'],
+    [103, 89, first, 'yard'],
+    [112.56, 88.94, first, 'yard'],
+    [75, 108.6, first - 0.7, 'yard'],
+  ] as const) {
+    const [x, z] = hallPoint(u, s)
+    for (let i = 0; i < 16; i++) {
+      // The first view over Søstrene Grene used to put the camera
+      // in the hall, with the ground opening to the court behind it.
+      camera.rotation.set(-0.31, 0.923 + (i * Math.PI) / 8, 0, 'YXZ')
+      cameraArm(arm, camera.getWorldDirection(new Vector3()))
+      camera.position.set(x, arcadeFloor + base + standingEyeHeight, z).add(arm)
+      camera.updateMatrixWorld()
+      const eye = camera.position.y - arcadeFloor
+      const { visible } = view(...hallLocal(camera.position.x, camera.position.z), eye, camera)
+      assert.ok(visible.has(wing), wing + ' at ' + [u, s, base, i])
+    }
+  }
+})
+
+test('Looking across an escalator landing shows the rooms at the edges of the frame', () => {
+  const view = arcadeView()
+  const camera = new PerspectiveCamera(75, 16 / 9, 0.08, 310)
+  // Swept camera positions at Castle, New Look and the east promenade.
+  for (const [x, s, eye, yaw, pitch, wing] of [
+    [21.19, 81.71, 6.38, -1.013, 0.22, 'hall'],
+    [115.52, 98.74, 7.7, -2.761, -0.31, 'church'],
+    [105.39, 88.13, 8.06, 1.798, -0.25, 'petty'],
+  ] as const) {
+    const [u, v] = hallPoint(x, s)
+    camera.position.set(u, arcadeFloor + eye, v)
+    camera.rotation.set(pitch, yaw, 0, 'YXZ')
+    camera.updateMatrixWorld()
+    assert.ok(view(x, s, eye, camera).visible.has(wing), wing)
   }
 })
 

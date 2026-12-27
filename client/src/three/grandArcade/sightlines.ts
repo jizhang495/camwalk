@@ -1,8 +1,15 @@
 import { Frustum, Matrix4, Sphere, Vector3, type Camera } from 'three'
+import type { Vec2 } from '../../geo'
 import { arcadeFloor, hallEnd, hallHalf, hallPoint } from '../arcadePlan'
 import { jlBounds, jlHeights, jlLift, jlVoid } from './jlPlan'
+import { first, type Slab } from './levels'
 import { church, court, link, north, petty } from './plan'
-import type { Vec2 } from '../../geo'
+import { churchDeck } from './upperChurch'
+import { courtDeck } from './upperCourt'
+import { galleryDeck } from './upperGalleries'
+import { northDeck } from './upperNorth'
+import { southDeck } from './upperSouth'
+import { yardDeck } from './upperYard'
 
 export const wings = ['hall', 'court', 'mall', 'north', 'yard', 'church', 'petty'] as const
 export type Wing = (typeof wings)[number]
@@ -36,14 +43,43 @@ function room(x: number, s: number): Wing {
   return s < church[0][1] ? 'church' : 'yard'
 }
 
+// Upstairs the court extends over the shops, well beyond the ground
+// opening. Use the plans of the groups that actually draw the balconies.
+// Include the ceilings over the stair returns and the open wells.
+function balcony(wing: Wing, slabs: Slab[]) {
+  const points = slabs.flatMap((slab) => slab.points)
+  const us = points.map(([u]) => u)
+  const ss = points.map(([, s]) => s)
+  const left = Math.min(...us),
+    right = Math.max(...us)
+  const near = Math.min(...ss),
+    far = Math.max(...ss)
+  return { wing, gap: (u: number, s: number) => Math.max(left - u, u - right, near - s, s - far) }
+}
+const inHall = ({ points }: Slab) => points.every(([x]) => x <= hallHalf)
+const balconies = [
+  balcony('hall', galleryDeck.slabs.filter(inHall)),
+  balcony(
+    'mall',
+    galleryDeck.slabs.filter((slab) => !inHall(slab))
+  ),
+  balcony('court', courtDeck.slabs),
+  balcony('court', southDeck.slabs),
+  balcony('north', northDeck.slabs),
+  balcony('yard', yardDeck.slabs),
+  balcony('church', churchDeck.slabs),
+]
+
 export function sightlines() {
   const view = new Frustum()
   const clip = new Matrix4()
+  const origins = new Set<Wing>()
   const visible = new Set<Wing>()
   const prepare = new Set<Wing>()
-  return (x: number, s: number, camera?: Camera) => {
+  return (x: number, s: number, camera?: Camera, eye = camera ? camera.position.y - arcadeFloor : Infinity) => {
     if (camera)
       view.setFromProjectionMatrix(clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse))
+    origins.clear()
     visible.clear()
     prepare.clear()
 
@@ -82,19 +118,33 @@ export function sightlines() {
         } else if (left - right < 2 / distance) prepare.add(next)
       }
     }
-    const start = room(x, s)
-    visit(start, true)
+    // At full extension the chase camera can be 3.84 m off the deck,
+    // looking up from the open well or back across a different gallery.
+    // A high look angle puts it as low as 3.38 m above the ground floor.
+    if (eye > 3.25) {
+      for (const { wing, gap } of balconies) {
+        const distance = gap(x, s)
+        if (distance <= 4) origins.add(wing)
+        else if (distance < 14) prepare.add(wing)
+      }
+    }
+    // Below the balcony the ground passage can run a different way.
+    // Use it alone for the street entrances beyond the elevated walks.
+    if (eye <= first || !origins.size) origins.add(room(x, s))
     // The two upper links flank the ground-floor link. From either
     // landing the room across the divide spans the whole field of view.
-    if ((!camera || camera.position.y > arcadeFloor + 4) && x >= 54 && x <= 92 && s >= 87 && s <= 112) {
-      visit('mall', true)
-      visit('yard', true)
+    if (eye > 4 && x >= 54 && x <= 92 && s >= 87 && s <= 112) {
+      origins.add('mall')
+      origins.add('yard')
     }
     // Both Fisher Square entrances face the same small landing.
     if (s > 127 && x > 84) {
-      visit('north', true)
-      visit('yard', true)
+      origins.add('north')
+      origins.add('yard')
     }
+    // A balcony may also be visible through a narrow ground opening.
+    // Start there with the full field of view for the next turn.
+    for (const start of origins) visit(start, true)
     return { visible, prepare }
   }
 }
@@ -160,7 +210,7 @@ export function arcadeView() {
 
     if (!inStore || connection || approach || (inside && x > -34 && s > 41)) {
       const draw = !inStore || (approach && (upper ? x > -21 : s > 62))
-      const { visible: seen, prepare: nearby } = through(x, s, camera)
+      const { visible: seen, prepare: nearby } = through(x, s, camera, eye)
       want('floor', draw)
       for (const wing of nearby) want(wing, draw && seen.has(wing))
       if (connection) want(upper ? 'hall' : 'court', true)

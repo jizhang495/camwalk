@@ -43,12 +43,8 @@ for (const gate of jlStreetEntrances) {
 function nearMouth(x: number, z: number, gate: Sphere, margin: number) {
   return (gate.center.x - x) ** 2 + (gate.center.z - z) ** 2 < (30 + margin) ** 2
 }
-function nearby(x: number, z: number, margin = 0, y?: number) {
-  return (
-    arcadeHeight(x, z, y) !== undefined ||
-    nearMouth(x, z, threshold, margin) ||
-    passages.some((gate) => nearMouth(x, z, gate, margin))
-  )
+function nearEntrance(x: number, z: number, margin = 0) {
+  return nearMouth(x, z, threshold, margin) || passages.some((gate) => nearMouth(x, z, gate, margin))
 }
 
 // Prepare during the approach to any of the seven entrances or a map
@@ -67,18 +63,36 @@ export function GrandArcade() {
     const margin = near ? 9 : 0
     const shaft = shafts.some((lift) => (lift.x - u) ** 2 + (lift.s - s) ** 2 < 6.5)
     const indoor = shaft || arcadeHeight(x, z, y - 1.62) !== undefined
-    const approaching = y < arcadeFloor + (u < -15 && s < 58 ? 20.3 : 17) && (indoor || nearby(x, z, margin))
+    const approaching =
+      y < arcadeFloor + (u < -15 && s < 58 ? 20.3 : 17) && (indoor || nearEntrance(x, z, margin))
     // Build during the existing travel fade too. Only draw on arrival.
     const arrival = arcadeArrival(camera)
     const target = effect?.destination
     const player = listener?.current
+    const deck = player ? arcadeHeight(player.x, player.z, player.y) : undefined
     const needed =
       approaching ||
-      !!(player && nearby(player.x, player.z, margin, player.y)) ||
-      !!(target && nearby(target.x, target.z, 0, arrival?.y))
+      deck !== undefined ||
+      !!(player && nearEntrance(player.x, player.z, margin)) ||
+      !!(
+        target &&
+        (arcadeHeight(target.x, target.z, arrival?.y) !== undefined || nearEntrance(target.x, target.z))
+      )
     if (needed !== near) setNear(needed)
     if (!group.current) return
     group.current.visible = false
+    // The lens can swing off the edge of a balcony over empty space.
+    // Keep the occupied deck in view, including while jumping at a rail.
+    if (
+      player &&
+      deck !== undefined &&
+      deck > arcadeFloor + 2 &&
+      player.y < deck + 3 &&
+      (x - player.x) ** 2 + (z - player.z) ** 2 < 16
+    ) {
+      group.current.visible = true
+      return
+    }
     if (!approaching) return
     if (indoor && (s >= hallStart || u < -23)) {
       group.current.visible = true
