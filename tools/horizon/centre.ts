@@ -2,6 +2,7 @@ import { terrainGridAt, terrainHeight } from '@camwalk/shared'
 import { Color, ShapeUtils, Vector2 } from 'three'
 import { city, type Vec2 } from '../../client/src/geo'
 import { coreLawns } from '../../client/src/three/coreLawns'
+import { clipStoreFace } from '../../client/src/three/grandArcade/terrain'
 import { roadSection, streets } from '../../client/src/three/regional/roadSection'
 import { streetAxes } from '../../client/src/three/streetPlan'
 import { clipTerrainTriangle } from '../../client/src/three/terrainDrape'
@@ -83,7 +84,8 @@ export function reduceCentre(emit: TriangleSink) {
     // Always remove the remaining overshoot, even on tiny steep faces.
     const drop = depth + Math.max(0, high - 0.04)
     const flat = ring.map(([x, y, z]): Point => [x, y - drop, z])
-    for (let i = 2; i < flat.length; i++) emit(flat[0], flat[i - 1], flat[i], colour)
+    const ground = (a: Point, b: Point, c: Point) => emit(a, b, c, colour)
+    for (let i = 2; i < flat.length; i++) clipStoreFace(flat[0], flat[i - 1], flat[i], ground)
   }
 
   coreLawns({

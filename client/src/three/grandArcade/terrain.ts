@@ -67,7 +67,11 @@ function surround(points: GroundPoint[], outline: Side[]) {
       const db = side(b)
       if (da * db < 0) {
         const t = da / (da - db)
-        const cut: GroundPoint = [a[0] + (b[0] - a[0]) * t, 0, a[2] + (b[2] - a[2]) * t]
+        const cut: GroundPoint = [
+          a[0] + (b[0] - a[0]) * t,
+          a[1] + (b[1] - a[1]) * t,
+          a[2] + (b[2] - a[2]) * t,
+        ]
         inner.push(cut)
         outer.push(cut)
       }
@@ -83,27 +87,39 @@ function surround(points: GroundPoint[], outline: Side[]) {
   return strips
 }
 
+type Face = (a: GroundPoint, b: GroundPoint, c: GroundPoint) => void
+
+// Share the basement and both ramp openings with the distant ground.
+// Its triangles already have heights, so preserve their planes at the cut.
+export function clipStoreFace(a: GroundPoint, b: GroundPoint, c: GroundPoint, emit: Face) {
+  if (
+    Math.max(a[0], b[0], c[0]) <= storeCut.x ||
+    Math.min(a[0], b[0], c[0]) >= storeCut.east ||
+    Math.max(a[2], b[2], c[2]) <= storeCut.z ||
+    Math.min(a[2], b[2], c[2]) >= storeCut.south
+  )
+    return emit(a, b, c)
+  // Cut just the faces crossing a wall. Keeping the original faces
+  // elsewhere also avoids thin slivers along the stone tile edge.
+  let strips: GroundPoint[][] | undefined
+  for (const outline of outlines) {
+    if (outline.some((d) => d(a) >= 0 && d(b) >= 0 && d(c) >= 0)) continue
+    if (outline.every((d) => d(a) <= 0 && d(b) <= 0 && d(c) <= 0)) return
+    strips = strips ? strips.flatMap((p) => surround(p, outline)) : surround([a, b, c], outline)
+  }
+  if (!strips) return emit(a, b, c)
+  for (const strip of strips) for (let i = 2; i < strip.length; i++) emit(strip[0], strip[i - 1], strip[i])
+}
+
 // Restore the original survey rows, columns and diagonals around all
 // openings, for both the visible stone and the physics mesh.
-export function storeSurround(emit: (a: GroundPoint, b: GroundPoint, c: GroundPoint) => void) {
-  function face(a: GroundPoint, b: GroundPoint, c: GroundPoint) {
-    // Cut just the faces crossing a wall. Keeping the original faces
-    // elsewhere also avoids thin slivers along the stone tile edge.
-    let strips: GroundPoint[][] | undefined
-    for (const outline of outlines) {
-      if (outline.some((d) => d(a) >= 0 && d(b) >= 0 && d(c) >= 0)) continue
-      if (outline.every((d) => d(a) <= 0 && d(b) <= 0 && d(c) <= 0)) return
-      strips = strips ? strips.flatMap((p) => surround(p, outline)) : surround([a, b, c], outline)
-    }
-    if (!strips) return emit(a, b, c)
-    for (const strip of strips) for (let i = 2; i < strip.length; i++) emit(strip[0], strip[i - 1], strip[i])
-  }
+export function storeSurround(emit: Face) {
   for (let z = storeCut.z; z < storeCut.south; z += step) {
     for (let x = storeCut.x; x < storeCut.east; x += step) {
       const a: GroundPoint = [x, 0, z],
         c: GroundPoint = [x + step, 0, z + step]
-      face(a, [x, 0, z + step], c)
-      face(a, c, [x + step, 0, z])
+      clipStoreFace(a, [x, 0, z + step], c, emit)
+      clipStoreFace(a, c, [x + step, 0, z], emit)
     }
   }
 }
