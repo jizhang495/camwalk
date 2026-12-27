@@ -122,17 +122,41 @@ function wayfinding(k: Kit) {
   k.at(90.4, 4.72, -99.75, -Math.PI / 2, () => {
     k.box(0, 0, 0, 6.98, 0.643, 0.124, '#33343d')
     for (const x of [-2.79, 2.79]) k.box(x, 2.16, 0, 0.044, 3.76, 0.044, graphite)
-    for (const [side, label] of [
-      [1, '← Fisher Square     ↖ Petty Cury     Church Walk →'],
-      [-1, '↑ Grand Arcade   ·   St Andrew’s Street'],
-    ] as const)
-      k.sign(0, 0, side * 0.074, 6.64, 0.51, label, 'transparent', '#fffbed', side > 0 ? 0 : Math.PI, {
+    function direction(x: number, label: string, width: number, arrow: number, angle: number) {
+      k.sign(x, 0, 0.074, width, 0.51, label, 'transparent', '#fffbed', 0, {
         font: 'Arial,sans-serif',
-        height: 0.6,
+        height: 0.59,
         weight: 600,
         border: false,
         pixelsPerMetre: 157,
       })
+      // The thin arrow glyphs disappear at the far end of the gallery.
+      // Keep the shaft and the two strokes the same weight as the lettering.
+      const stroke = '!#fffbed'
+      k.box(arrow, 0, 0.072, 0.288, 0.047, 0.008, stroke, 0, 0, angle)
+      for (const side of [-1, 1]) {
+        const u = 0.091,
+          v = side * 0.056
+        k.box(
+          arrow + u * Math.cos(angle) - v * Math.sin(angle),
+          u * Math.sin(angle) + v * Math.cos(angle),
+          0.072,
+          0.18,
+          0.045,
+          0.008,
+          stroke,
+          0,
+          0,
+          angle - (side * Math.PI) / 4
+        )
+      }
+    }
+    direction(-2.07, 'Fisher Square', 1.77, -3.19, Math.PI)
+    direction(0.18, 'Petty Cury', 1.51, -0.8, (3 * Math.PI) / 4)
+    direction(2.05, 'Church Walk', 1.74, 3.19, 0)
+    k.at(0, 0, 0, Math.PI, () =>
+      direction(0.22, 'Grand Arcade   ·   St Andrew’s Street', 6, -2.99, Math.PI / 2)
+    )
   })
 }
 
