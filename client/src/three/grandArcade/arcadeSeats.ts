@@ -28,25 +28,13 @@ function reader(side: number, along: number, action: Activity) {
 reader(-1, -0.7, 'read')
 reader(1, 0.61, 'phone')
 
-// courtFurniture.seating turns each table independently within the
-// terrace. Sit a few cm forward and to one side on the armless chairs
-// so the boots fit between the chair legs and the table pedestal.
-function costa(side: number, row: number, action: Activity) {
-  const turn = (side + row) * 0.135
-  const u = -row * side * 0.077 + (row ? 0.08 : 0.06)
-  const z = -side * (row ? 0.57 : 0.59)
-  const [x, s] = escalatorPoint(
-    escalator,
-    terrace.x + side * 1.04 + u * Math.cos(turn) + z * Math.sin(turn),
-    terrace.z + row * 2.037 + z * Math.cos(turn) - u * Math.sin(turn)
-  )
-  const yaw = escalator.yaw + turn + (side < 0 ? Math.PI : 0) + side * (row ? 0.4 : 0.55)
+// Each visitor sits on the armless chair, clear of the two aisles.
+for (const { side, row, guest } of terrace.tables) {
+  const [x, s] = escalatorPoint(escalator, terrace.x + guest.x, terrace.z + guest.z)
+  const yaw = escalator.yaw + guest.yaw
+  const action = row !== side ? 'coffee' : side > 0 ? 'phone' : 'read'
   arcadeSeats.push({ section: 'court', x, s, yaw, base: 0, seat: 0.5045, action })
 }
-costa(-1, 1, 'coffee')
-costa(1, 0, 'phone')
-costa(-1, 0, 'read')
-costa(1, -1, 'coffee')
 
 // The brow bar on the Church Walk bridge has its own raised deck.
 // Read while waiting, with the second chair free beside the attendant.
