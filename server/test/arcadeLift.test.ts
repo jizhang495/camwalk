@@ -6,7 +6,7 @@ import { arcadeSurfaces } from '../../client/src/three/grandArcade/collision'
 import { first, second } from '../../client/src/three/grandArcade/levels'
 import { liftMotion, type LiftMotion } from '../../client/src/three/grandArcade/liftMotion'
 import { liftDepth, liftLocal, liftPoint } from '../../client/src/three/grandArcade/liftPlan'
-import { liftAction, lifts, passengerLifts } from '../../client/src/three/grandArcade/lifts'
+import { liftAction, lifts, passengerFloor, passengerLifts } from '../../client/src/three/grandArcade/lifts'
 import { gravity, halfHeight, pedestrian, radius } from '../../client/src/three/motor'
 
 function advance(car: LiftMotion, seconds: number, sensors?: Parameters<LiftMotion['step']>[1]) {
@@ -160,16 +160,30 @@ test('A pedestrian can call, board, ride and walk out at every public lift landi
       walk(24, 3)
       assert.ok(depth() > 1 && !bank.offer?.inside, name + ' landing')
     }
+    walk(250)
+    const passer = at(1.45, top)
+    passer.yaw += Math.PI / 2
+    walkers.set('passer', { current: passer })
+    walk(60)
+    assert.ok(motion.idle, name + ' passing across the door')
+    passer.yaw = yaw
+    walk(60)
+    assert.ok(motion.passable, name + ' visitor facing a parked car')
+    walkers.clear()
     const other = at(-0.8, top)
     walkers.set('rider', { current: other })
     other.y += (stops[top - 1] - stops[top]) / 2
     walk(1)
     assert.ok(Math.abs(motion.y + arcadeFloor - other.y) < 0.001, name + ' remote car')
     other.y = arcadeFloor + stops[top - 1]
+    assert.equal(passengerFloor(other), arcadeFloor + motion.y, name + ' between interpolation and physics')
     walk(60)
     assert.ok(motion.passable && motion.floor === top - 1, name + ' remote arrival')
     walk(30, -4)
     assert.ok(depth() >= radius && depth() < 0.4, name + ' only the served landing opens')
+    walkers.clear()
+    walk(1)
+    assert.equal(passengerFloor(other), undefined, name + ' observer released')
   }
 })
 

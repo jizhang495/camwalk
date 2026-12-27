@@ -6,6 +6,7 @@ import { clamp, saxCase, type Item, type Player, type Pose, type PuntPose } from
 import { useTravelTransition } from '../travelTransition'
 import { fitStairFeet, followSurface, walkBob } from './avatarSteps'
 import { escalatorTime } from './grandArcade/escalators'
+import { passengerFloor } from './grandArcade/lifts'
 import { movingStep, restingFeet } from './grandArcade/riding'
 import { rizzGesture } from './rizzGesture'
 import { walkHeight } from './walkHeight'
@@ -1023,7 +1024,8 @@ export function Avatar({ player, pose, local, ages, hudHidden, speaking, reduced
     const height = 1.62 + bob - (controlling ? 0.54 * punt.low : 0)
     const worldHand = m.aim
     person.visible = !clipped
-    person.position.set(x, y + m.drop, z)
+    const cabin = local ? undefined : passengerFloor(pose.current)
+    person.position.set(x, cabin ?? y + m.drop, z)
     // Keep the camera and network pose smooth on the incline. Settle
     // the standing model onto a tread, releasing on either landing.
     if (belt && m.move < 0.55) {

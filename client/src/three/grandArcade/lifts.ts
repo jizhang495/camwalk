@@ -16,6 +16,13 @@ function makeCars() {
 export const lifts = makeCars()
 type Car = (typeof lifts)[number]
 
+// Visitors interpolate after the fixed physics step. Render the rider
+// on the car that consumed their last pose, even on a slow frame.
+const passengerFloors = new WeakMap<Pose, number>()
+export function passengerFloor(p: Pose) {
+  return passengerFloors.get(p)
+}
+
 export function liftAction(offer: LiftOffer, floor: number) {
   const motion = offer.lift.motion
   return offer.inside ? motion.choose(floor) : motion.call(offer.landing)
@@ -55,6 +62,8 @@ export function passengerLifts(
       lift,
       update,
       phase: motion.phase,
+      visitor: undefined as Pose | undefined,
+      waiting: false,
       dispose() {
         for (const box of [floor, roof, ...doors]) world.removeCollider(box, false)
       },
@@ -73,8 +82,15 @@ export function passengerLifts(
     for (const bank of banks) {
       const { lift, update } = bank
       const { motion, stops } = lift
+      if (bank.visitor) {
+        passengerFloors.delete(bank.visitor)
+        bank.visitor = undefined
+      }
       const nearby = Math.abs(x - lift.x) < 55 && Math.abs(s - lift.s) < 55
-      if (!nearby && motion.idle) continue
+      if (!nearby && motion.idle) {
+        bank.waiting = false
+        continue
+      }
       const [u, v] = liftLocal(lift, x, s)
       const y = p.y - arcadeFloor
       const within = Math.abs(u) < liftWidth / 2 && v > -liftDepth
@@ -82,20 +98,38 @@ export function passengerLifts(
       const sill = within && Math.abs(v) <= 0.38 && Math.abs(y - motion.y) < 1.5
       const landing = stops.findIndex((base) => Math.abs(y - base) < 0.4)
       let blocked = sill
-      let remoteY: number | undefined
+      let visitor: Pose | undefined
+      let waiting = false
       if (walkers && nearby) {
         for (const { current: other } of walkers.values()) {
           if (!other || other === p) continue
           const [side, depth] = liftLocal(lift, ...hallLocal(other.x, other.z))
-          if (Math.abs(side) >= liftWidth / 2 || depth < -liftDepth || depth > 0.38) continue
+          if (Math.abs(side) >= liftWidth / 2 || depth < -liftDepth || depth > 1.75) continue
           const at = other.y - arcadeFloor
-          if (depth < -0.38) remoteY = at
+          if (depth > 0.38) {
+            // Button events stay local. An observer can anticipate a
+            // visitor facing an idle car directly at this landing. Never
+            // dispatch a car, block a departure or take another floor.
+            if (
+              Math.abs(side) < liftDoor / 2 &&
+              Math.abs(at - motion.y) < 0.12 &&
+              Math.cos(other.yaw - hallYaw - lift.yaw) > 0.94
+            )
+              waiting = true
+          } else if (depth < -0.38) visitor = other
           else if (Math.abs(at - motion.y) < 1.45) blocked = true
         }
       }
+      if (waiting && !bank.waiting && motion.idle && !aboard && !visitor) motion.call(motion.floor)
+      bank.waiting = waiting
+      const remoteY = visitor && visitor.y - arcadeFloor
       const before = motion.y,
         passable = motion.passable
       motion.step(dt, { occupied: aboard, blocked, remoteY })
+      if (visitor && !aboard && !blocked && Math.abs(visitor.y - arcadeFloor - motion.y) < 0.08) {
+        bank.visitor = visitor
+        passengerFloors.set(visitor, arcadeFloor + motion.y)
+      }
       // Calls can arrive between steps. Compare with the previous tick
       // so a car already waiting at the landing also sounds on opening.
       if (motion.phase !== bank.phase) {
@@ -124,7 +158,10 @@ export function passengerLifts(
       return offer
     },
     dispose() {
-      for (const bank of banks) bank.dispose()
+      for (const bank of banks) {
+        if (bank.visitor) passengerFloors.delete(bank.visitor)
+        bank.dispose()
+      }
       change()
     },
   }
