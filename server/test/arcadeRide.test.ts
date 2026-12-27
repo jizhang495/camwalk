@@ -5,13 +5,17 @@ import { arcadeFloor, hallLocal, hallPoint, hallYaw } from '../../client/src/thr
 import { arcadeSurfaces } from '../../client/src/three/grandArcade/collision'
 import { escalator } from '../../client/src/three/grandArcade/courtFixtures'
 import {
+  advanceEscalators,
   escalatorHeight,
   escalatorLocal,
   escalatorPoint,
+  escalatorTime,
   escalatorTread,
+  treadCentre,
+  treadHeight,
 } from '../../client/src/three/grandArcade/escalators'
 import { jlEscalators } from '../../client/src/three/grandArcade/jlPlan'
-import { movingStep, restingFeet, rideStep } from '../../client/src/three/grandArcade/riding'
+import { movingStep, restingFeet, rideStep, visitingFeet } from '../../client/src/three/grandArcade/riding'
 import { castleEscalator } from '../../client/src/three/grandArcade/upperCourt'
 import { axisHeight, gravity, halfHeight, pedestrian, radius } from '../../client/src/three/motor'
 
@@ -36,6 +40,67 @@ test('Both soles settle on one moving step, even with the ankles just behind a r
           assert.ok(Math.abs(arcadeFloor + escalatorTread(e, u, foot + offset) - step.y) < 0.0001)
       }
     }
+  }
+})
+
+test('A visitor stays on one tread when observed on alternate sides of a moving nosing', () => {
+  const e = jlEscalators[3]
+  for (const dir of [-1, 1]) {
+    const visit = visitingFeet()
+    const lane = (dir * e.track * e.up) / 2
+    const yaw = hallYaw + e.yaw + (dir > 0 ? Math.PI : 0)
+    const start = escalatorTime()
+    const speed = dir * e.speed
+    const first = treadCentre(e, speed, 0)
+    const centre = () => first + speed * (escalatorTime() - start)
+    const edge = () => centre() + e.pitch / 2 - 0.055 * dir
+    function observe(along = edge(), u = lane, jump = 0) {
+      const [x, z] = hallPoint(...escalatorPoint(e, u, along))
+      const y = arcadeFloor + escalatorHeight(e, along) + jump
+      const pose = Object.freeze({ x, y, z, yaw, pitch: 0 })
+      return visit(movingStep(pose), y, yaw)
+    }
+
+    for (let frame = 0; frame < 180; frame++) {
+      const along = edge() + (frame % 2 ? 0.02 : -0.02)
+      const step = observe(along)
+      if (frame < 6) assert.equal(step, undefined)
+      if (frame > 6) {
+        assert.ok(step)
+        const [x, z] = hallPoint(...escalatorPoint(e, lane, along))
+        const [, foot] = escalatorLocal(e, ...hallLocal(x + step.x, z + step.z))
+        assert.ok(Math.abs(foot + 0.055 * dir - centre()) < 1e-6)
+        assert.ok(Math.abs(step.y - arcadeFloor - treadHeight(e, centre())) < 1e-6)
+      }
+      advanceEscalators(1 / 60)
+    }
+
+    // Walking at 240 fps covers only a few millimetres per frame.
+    for (let i = 1; i <= 120; i++) {
+      if (i % 4 === 0) advanceEscalators(1 / 60)
+      const step = observe(edge() + (dir * 1.6 * i) / 240)
+      if (i > 16) assert.equal(step, undefined)
+    }
+    function settle() {
+      assert.equal(observe(), undefined)
+      advanceEscalators(0.12)
+      assert.ok(observe())
+    }
+    settle()
+    assert.equal(observe(edge(), lane + 0.03), undefined)
+    settle()
+    assert.equal(observe(edge(), -lane), undefined)
+    settle()
+    assert.equal(observe(edge(), lane, 0.12), undefined)
+    settle()
+    assert.equal(observe(dir * (e.comb + 0.1)), undefined)
+    assert.equal(observe(), undefined)
+    // A final interpolated walking packet and the next network
+    // correction can together exceed the tolerance for a single step.
+    advanceEscalators(0.12)
+    assert.ok(observe(edge() + dir * 0.065))
+    advanceEscalators(0.08)
+    assert.ok(observe(edge() + dir * 0.09))
   }
 })
 

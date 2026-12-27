@@ -7,6 +7,7 @@ import {
   escalatorBelt,
   escalatorHeight,
   escalatorLocal,
+  escalatorTime,
   treadCentre,
   treadHeight,
   type Escalator,
@@ -32,12 +33,15 @@ type Belt = NonNullable<ReturnType<typeof movingStep>>
 // The boot sole is 55 mm in front of the ankle. If a rider stops at a
 // nosing, the soles can be over the next step even when the hips appear
 // aligned. Rest both shoes in the middle of the nearest tread.
-export function restingFeet(belt: Belt, facing: number) {
-  const { pair, speed, along } = belt
-  const sole = along - 0.055 * Math.cos(hallYaw + pair.yaw - facing)
-  const centre = treadCentre(pair, speed, sole)
-  const offset = (centre - sole) / speed
-  return { x: belt.x * offset, y: arcadeFloor + treadHeight(pair, centre), z: belt.z * offset }
+function sole({ along, pair }: Belt, facing: number) {
+  return along - 0.055 * Math.cos(hallYaw + pair.yaw - facing)
+}
+
+export function restingFeet(belt: Belt, facing: number, held?: number) {
+  const foot = sole(belt, facing)
+  const centre = held ?? treadCentre(belt.pair, belt.speed, foot)
+  const offset = (centre - foot) / belt.speed
+  return { x: belt.x * offset, y: arcadeFloor + treadHeight(belt.pair, centre), z: belt.z * offset }
 }
 
 // The capsule touches the incline a little uphill of its centre. Use
@@ -51,6 +55,38 @@ function support(e: Escalator, along: number) {
   if (t >= 0) return e.rise
   if (t > (-r * slope) / length) return e.rise + Math.sqrt(r * r - t * t) - r
   return Math.max(0, (t + e.run) * slope + r * (length - 1))
+}
+
+// A visitor's interpolated position can straddle a nosing on successive
+// frames. Follow one tread visually while the observed rider stays still
+// relative to the belt. Never feed the correction back into their pose.
+export function visitingFeet() {
+  let anchor: { belt: Belt; time: number; centre: number; settled: boolean } | undefined
+  return (belt: Belt | undefined, y: number, facing: number) => {
+    if (!belt || y > arcadeFloor + belt.pair.base + support(belt.pair, belt.along) + 0.055) {
+      anchor = undefined
+      return
+    }
+    const { pair, speed, u, along } = belt
+    const time = escalatorTime()
+    if (anchor && anchor.belt.pair === pair && anchor.belt.speed === speed) {
+      const elapsed = time - anchor.time
+      const travel = speed * elapsed
+      // Measure accumulated movement. Even a quick walk covers very
+      // little in a single frame at high frame rates.
+      if (Math.abs(u - anchor.belt.u) < 0.025 && Math.abs(along - anchor.belt.along - travel) < 0.08) {
+        const centre = anchor.centre + travel
+        if (!anchor.settled) {
+          if (elapsed < 0.1) return
+          // The visitor is still interpolating the last walking packet
+          // when boarding. Measure from the settled pose on this tread.
+          anchor = { belt, time, centre, settled: true }
+        }
+        return restingFeet(belt, facing, centre)
+      }
+    }
+    anchor = { belt, time, centre: treadCentre(pair, speed, sole(belt, facing), time), settled: false }
+  }
 }
 
 // Only an idle, supported rider moves with the tread. The two guards

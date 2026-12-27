@@ -7,7 +7,7 @@ import { useTravelTransition } from '../travelTransition'
 import { fitStairFeet, followSurface, walkBob } from './avatarSteps'
 import { escalatorTime } from './grandArcade/escalators'
 import { passengerFloor } from './grandArcade/lifts'
-import { movingStep, restingFeet } from './grandArcade/riding'
+import { movingStep, restingFeet, visitingFeet } from './grandArcade/riding'
 import { rizzGesture } from './rizzGesture'
 import { walkHeight } from './walkHeight'
 import { poleLength, poleStroke } from './life/poleStroke'
@@ -909,12 +909,13 @@ export function dispose(root: T.Object3D) {
   resources.forEach((r) => r.dispose())
 }
 
-function rigMotion() {
+function rigMotion(local: boolean) {
   return {
     x: 0,
     z: 0,
     boat: -1,
     beltTime: 0,
+    visitor: local ? undefined : visitingFeet(),
     move: 0,
     step: 0,
     drop: 0,
@@ -959,7 +960,7 @@ export function Avatar({ player, pose, local, ages, hudHidden, speaking, reduced
     [item?.itemName, item?.emoji, item?.servings !== undefined]
   )
   const motion = useRef<ReturnType<typeof rigMotion>>()
-  if (!motion.current) motion.current = rigMotion()
+  if (!motion.current) motion.current = rigMotion(local)
 
   useEffect(() => () => dispose(rig.root), [rig])
   useEffect(() => {
@@ -997,7 +998,7 @@ export function Avatar({ player, pose, local, ages, hudHidden, speaking, reduced
     // Two small nods during the pause at the mouth.
     const chew = eating ? eating * Math.sin((sipAge - 0.33) * 11.3) ** 2 : 0
     const belt = seated || punt ? undefined : movingStep(pose.current)
-    const distance = stride(m, pose.current, belt)
+    const observed = stride(m, pose.current, belt)
     // Turn the whole model, including its hand, by the shortest arc. This
     // visual turn is independent of camera input and the physics velocity.
     const tipAge = t - ages.current.tip
@@ -1006,9 +1007,11 @@ export function Avatar({ player, pose, local, ages, hudHidden, speaking, reduced
     const turn = facing - person.rotation.y
     const maxTurn = 4 * Math.PI * delta
     person.rotation.y =
-      !m.init || seated || controlling || distance > 5
+      !m.init || seated || controlling || observed > 5
         ? bodyYaw
         : person.rotation.y + clamp(Math.atan2(Math.sin(turn), Math.cos(turn)), -maxTurn, maxTurn)
+    const held = m.visitor?.(belt, y, person.rotation.y)
+    const distance = held ? 0 : observed
     const floor = seated || punt ? y : walkHeight(x, z, y)
     m.drop = followSurface(scene, pose.current, floor, !m.init || distance > 5 ? undefined : m.drop, delta)
     m.init = true
@@ -1028,8 +1031,8 @@ export function Avatar({ player, pose, local, ages, hudHidden, speaking, reduced
     person.position.set(x, cabin ?? y + m.drop, z)
     // Keep the camera and network pose smooth on the incline. Settle
     // the standing model onto a tread, releasing on either landing.
-    if (belt && m.move < 0.55) {
-      const step = restingFeet(belt, person.rotation.y)
+    if (belt && m.move < 0.55 && (local || held)) {
+      const step = held ?? restingFeet(belt, person.rotation.y)
       const weight =
         (1 - T.MathUtils.smoothstep(m.move, 0, 0.55)) *
         T.MathUtils.smoothstep(belt.pair.comb - Math.abs(belt.along), 0, 0.34)
