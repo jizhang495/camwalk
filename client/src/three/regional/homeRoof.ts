@@ -470,7 +470,8 @@ export function paintRoof(k: Kit, plan: HomePlan, block: Block) {
     }
     if (!wing) paintSpikes(k, plan, lines)
   }
-  for (const { p, q, edge, out } of eavesLine(block, overhangs(plan, block))) {
+  const eaves = eavesLine(block, overhangs(plan, block))
+  for (const { p, q, edge, out } of eaves) {
     if (block === plan.main && options.parapet && flatRoof) {
       // Between two homes with one roof there is no wall to finish.
       if (!joinedEdge(edge) || !runsOver(plan, block, edge))
@@ -566,6 +567,7 @@ export function paintRoof(k: Kit, plan: HomePlan, block: Block) {
       vergeBoards(k, tops, -0.035, trim)
     })
   }
+  return eaves
 }
 /** Side walls and gutters of a tall wing between its wall and the slope which it runs up to. */
 export function paintCheeks(k: Kit, plan: HomePlan, block: Block, wall: (edge: Edge) => Coat) {
@@ -862,11 +864,61 @@ export function gablet(
     k.box(u, low + 0.05, deep / 2, 0.03, 0.12, deep, options.trim ?? '#e9e8e1')
 }
 
+/** The frame has the same size and stands equally proud on either pitch. */
+function mansardLight(k: Kit, plan: HomePlan, at: number, lower: boolean, up = 0.5) {
+  const { main, eaves, ridge, wide, options } = plan
+  if (!options.knee) return
+  // The steep front comes first. The shallow front precedes the end hips.
+  const steep = main.planes[0],
+    shallow = main.planes.find(
+      ([a, b]) => b >= 0 && b < steep[1] && Math.abs(a * steep[1] - b * steep[0]) < 1e-5
+    )
+  if (!shallow || steep[1] <= 0) return
+  const u = wide * at,
+    a = heightAt(steep, [u, 0]),
+    b = heightAt(shallow, [u, 0]),
+    bend = (b - a) / (steep[1] - shallow[1]),
+    from = lower ? (eaves - a) / steep[1] : bend,
+    to = lower ? bend : shallow[1] > 0.001 ? (ridge - b) / shallow[1] : ridgeLine(plan),
+    plane = lower ? steep : shallow,
+    pitch = Math.atan(Math.hypot(plane[0], plane[1])),
+    yaw = Math.atan2(-steep[0], steep[1]),
+    run = Math.cos(pitch),
+    // Include the frame's outward projection even on a nearly upright pitch.
+    inset = Math.max(0.07, 0.1 * run),
+    length = Math.min(1.14, (to - from - 2 * inset) / run)
+  if (length < 0.55 || u < 0.62 || u > wide - 0.62) return
+  const margin = (length / 2) * run + inset,
+    v = Math.max(from + margin, Math.min(to - margin, from + up * (to - from)))
+  // At a hip all four corners, including the flashing, must be on this face.
+  const c = Math.cos(yaw),
+    s = Math.sin(yaw)
+  for (const x of [-0.5, 0.5])
+    for (const d of [-margin, margin]) {
+      const corner: Vec2 = [u + c * x - s * d, v + s * x + c * d]
+      if (heightAt(plane, corner) > roofHeight(main.planes, corner) + 1e-5) return
+    }
+  if (
+    lower &&
+    options.dormers?.some((d) => {
+      const [place, w] = Array.isArray(d) ? d : [d.at ?? 0.5, d.wide ?? 1.3]
+      return Math.abs(u - wide * (plan.side > 0 ? 1 - place : place)) < 0.6 + w / 2
+    })
+  )
+    return
+  const rise = Math.sin(pitch),
+    lean = pitch - Math.PI / 2
+  k.at(u, heightAt(plane, [u, v]), -v, yaw, () => {
+    k.box(0, 0.015 * run, 0.015 * rise, 0.84, length, 0.06, '#4a4643', lean)
+    k.box(0, 0.045 * run, 0.045 * rise, 0.68, length - 0.16, 0.03, 'glass:#4a5b69', lean)
+  })
+}
+
 /** Flat-roofed room across the back slope, roof lights and solar panels. */
 export function paintLoft(k: Kit, plan: HomePlan) {
   const { options, wide, depth, ridge, eaves, seed } = plan
   const { loft = [] } = options
-  if (!loft.length) return
+  if (!loft.length && !(options.knee && options.roofLights?.length)) return
   const top = ridgeLine(plan)
   const rising = plan.main.planes.filter((p) => p[1] > 0.05)
   const front = (options.knee ? rising.at(-1) : rising[0]) as Plane | undefined
@@ -928,6 +980,10 @@ export function paintLoft(k: Kit, plan: HomePlan) {
       : []
   const lights = options.roofLights ?? usual
   for (const f of lights) {
+    if (typeof f !== 'number') {
+      mansardLight(k, plan, f.at, f.slope === 'lower', f.up)
+      continue
+    }
     const at = 0.62 * top,
       half = 0.57 * Math.cos(pitch)
     const u = room(at - half, at + half, 0.42, wide * f)

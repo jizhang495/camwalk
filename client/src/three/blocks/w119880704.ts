@@ -47,6 +47,7 @@ import {
   bollards,
   east,
   eastArches,
+  eastFront,
   garden,
   gardenWidth,
   pavilionNorth,
@@ -82,8 +83,7 @@ const attic: Dormer = {
   apex: 12.95,
   timber: ripe,
 }
-const pitchOf = 4.88,
-  bays = Array.from({ length: 6 }, (_, i) => 2.7 + i * pitchOf)
+const { pitch: pitchOf, bays } = eastFront
 const rows = [0.75, 3.95, 7]
 
 /** Three pale stone lights with dark casements, flush in the brick. */
@@ -120,14 +120,14 @@ function court(k: Kit, w: number, base: number, level: number) {
   add(triple(last - 0.5, rows[1], 1.25), 2)
   add(triple(last + 1, rows[1], 0.62), 1)
   add(triple(last - 0.95, rows[0], 0.62), 1)
-  const doors = [xs[1], last + 1.12].map((x): Light => light(x, 1.14, base, 2.55, 0, 1.2, orange))
+  const doors = eastFront.entrances.map(
+    (along): Light => light(along - w / 2, eastFront.width, base, 2.55, 0, eastFront.depth, orange)
+  )
   for (const o of doors) {
     stoneDoor(k, o, 0.3, 3.5, stepAt(k, p8, p9, o.x, level), orange)
     wallLantern(k, o.x - 1.35, 2.98)
   }
-  // The brick stands just behind the stone of the door cases.
-  const cut = doors.map((o): Light => ({ ...o, w: o.w + 0.016, spring: o.spring + 0.008 }))
-  pierced(k, -w / 2, w / 2, base, top, orange, [...lights, ...cut, ...rangeTop(k, w, xs)])
+  pierced(k, -w / 2, w / 2, base, top, orange, [...lights, ...doors, ...rangeTop(k, w, xs)])
   const stops = [-w / 2, ...doors.flatMap((o) => [o.x - 0.88, o.x + 0.88]), w / 2]
   for (let i = 0; i < stops.length; i += 2) {
     course(k, stops[i], stops[i + 1], 0.4, 0.55, 0.09)
@@ -490,8 +490,7 @@ const model: BuildingDetail = {
     })
     if (k.scope !== 'building') {
       terrain(k, () => {
-        apron(k, p8, p9, bays[1])
-        apron(k, p8, p9, bays[5] + 1.12)
+        for (const along of eastFront.entrances) apron(k, p8, p9, along)
         k.convexGround([arcadeBack[0], way.south[1], p0, arcadeBack[1]], 0.025, paving)
         k.convexGround(
           [way.north[0], garden(0.86 - gardenWidth / 2, 0), way.south[1], arcadeBack[0], way.north[1]],

@@ -23,6 +23,7 @@ import type { BuildingDetail } from './types'
 // the sixteenth or seventeenth century with one window a floor, incised panels
 // and a steep tiled mansard.
 // https://commons.wikimedia.org/wiki/File:29_Bridge_Street,_Cambridge.jpg (14 August 2022)
+// U3AC identifies the gift shop beside 27–28 in its 2025–26 programme, p. 2.
 // The photograph gives a front of 5.1 m, and the 2022 lidar surface puts the
 // joints of the roofs there too, 0.9 m and 0.6 m outside the map plot. Heights
 // are scaled from the photograph. The back is an estimate.
@@ -57,6 +58,14 @@ const model: BuildingDetail = {
         ],
         { foot: 0.22, head: 2.78, low: 2.84, high: floor, panel: blueDark, cornice: 0.2 }
       )
+      k.sign(w / 2, 3.06, 0.136, w - 0.54, 0.36, 'Typically British', 'transparent', '#f8f2df', 0, {
+        font: 'Georgia, serif',
+        border: false,
+        weight: 600,
+        height: 0.78,
+        tracking: 0.02,
+        pixelsPerMetre: 260,
+      })
       k.box(1.55, 0.2, 0.06, 3, 0.2, 0.2, 'stock:#e3dac6')
       for (let i = 0; i < 3; i++)
         k.box(3.6, 0.1 + i * 0.1, 0.12 - i * 0.14, 1.1 - i * 0.08, 0.1, 0.5, 'stock:#e3dac6')

@@ -114,10 +114,14 @@ function finial(k: Kit, s: number, t: number, y: number) {
   k.box(x, y + 0.9, z, 0.26, 0.04, 0.04, gutter)
 }
 
-function mainSlopes(k: Kit) {
+// Each sheet of pantiles emits hundreds of triangles. Finish a face
+// before pausing so the ridge and hip lines stay in the same frame.
+function* mainSlopes(k: Kit) {
   const hip = (u: number) => crest + Math.max(0, north - u, u - south)
   pantiles(k, east, [-5.7, north, 8], hip, () => 17.1)
+  yield
   pantiles(k, east, [8, south, 42.65], hip, () => 13.75)
+  yield
   pantiles(
     k,
     west,
@@ -125,6 +129,7 @@ function mainSlopes(k: Kit) {
     (s) => 2 * crest - hip(s),
     () => -0.35
   )
+  yield
   const head = (t: number) => north - Math.abs(t - crest)
   pantiles(k, northern, [1.25, 6.4], head, () => -3.45)
   pantiles(k, northern, [6.4, crest, 17.1], head, () => -5.7)
@@ -331,8 +336,10 @@ function openings(k: Kit) {
   for (let i = 0; i < 5; i++) k.box(-30.5, 8.75 + i * 0.32, 3.47, 2.3, 0.08, 0.06, 'metal:#7b7d79')
 }
 
-export function wcmcRoof(k: Kit) {
-  mainSlopes(k)
+export function* wcmcRoof(k: Kit) {
+  yield* mainSlopes(k)
+  yield
   wingSlopes(k)
+  yield
   openings(k)
 }

@@ -9,7 +9,7 @@ import { Environment } from '@react-three/drei'
 import { surveyMesh } from './surveyMesh'
 import { surveyReady } from './surveyReady'
 import { walkHeight } from './three/walkHeight'
-import { streetImage, streetViews } from './geo/previews'
+import { landmarkViews } from './geo/previews'
 import { shopApproaches } from './geo/shopApproaches'
 import { christsGate } from './geo/walkingRoute'
 import sample from '../../tools/streets/sample.json'
@@ -76,9 +76,11 @@ const views = survey
         { ...christsGate, name: 'christs-gate' },
         { name: 'caths-court-gate', pos: [7.92, 104.7], view: [-13.89, 109.23], pitch: 0.08 },
       ]
-    : streetViews
+    : landmarkViews
 window.framesToRender = street
-  ? views.map((site) => (review ? site.name + '.webp' : streetImage(site.name)))
+  ? review || survey
+    ? views.map((site) => site.name + '.webp')
+    : landmarkViews.map((site) => site.src)
   : Array.from({ length: 16 }, (_, i) => '/atlas/' + i + '.webp')
 function Street({ tile }: { tile: number }) {
   const camera = useThree((s) => s.camera)

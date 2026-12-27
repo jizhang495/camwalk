@@ -4,7 +4,7 @@ import { rng } from '../../art/pixel'
 import type { Marker } from '../../geo'
 import { canopySizes, grantaTrees, regionalBranchRadius, trinityTrees } from '../../geo/trees'
 import { formOf, type Form } from './forms'
-import { clearHeight, headroom } from './headroom'
+import { clearHeight, distanceToEdge, canopyLimits, type Limit } from './headroom'
 import { trunkFoot, willowClearance } from './planting'
 import { TreeInstances } from './treeInstances'
 
@@ -75,8 +75,7 @@ function leafPoint(x: number, t: number, trailing: boolean, p: T.Vector3) {
 }
 
 const tips = (trailing: boolean) => [-0.5, 0, 0.5].map((x) => leafPoint(x, 1, trailing, new T.Vector3()))
-const willowTips = tips(true),
-  leafTips = tips(false)
+const willowTips = tips(true)
 
 export function leafyShape(trailing: boolean, rows = trailing ? 5 : 3, columns = 2) {
   const g = new T.PlaneGeometry(1, 1, columns, rows)
@@ -122,6 +121,38 @@ export function bladeShape() {
   return g
 }
 
+// Project a spray onto the normal from the path edge to its root. Its
+// entire bent mesh must stay outside that corner, including both LODs
+// and the full sway of the foliage shader. Shorten at the root.
+function trimSpray(m: T.Matrix4, limits: Limit[], trailing = false) {
+  const p = m.elements
+  const bottom = trailing
+    ? -Infinity
+    : p[13] - (0.52 * Math.abs(p[1]) + Math.max(0, -p[5]) + Math.max(0, 0.55 * p[9]))
+  let fit = 1
+  for (const line of limits) {
+    if (bottom >= line.height) continue
+    const above = Math.max(0, p[13] - line.height)
+    const outside = Math.max(0, distanceToEdge(line, p[12], p[14]))
+    const distance = above * above + outside * outside
+    if (!distance) return false
+    const x = line.x * outside,
+      z = line.z * outside
+    const u = p[0] * x + p[1] * above + p[2] * z
+    const v = p[4] * x + p[5] * above + p[6] * z
+    const w = p[8] * x + p[9] * above + p[10] * z
+    // Wind adds at most 0.020 and 0.009 in local X and Z. The single
+    // column sits 0.08 forward but stays behind the root plane.
+    const reach = trailing
+      ? 0.62 * Math.abs(u) + Math.max(0, -v) + Math.max(0.31 * w, -0.19 * w)
+      : 0.52 * Math.abs(u) + Math.max(0, -v) + Math.max(0.55 * w, 0)
+    if (reach > distance) fit = Math.min(fit, distance / reach)
+  }
+  if (fit < 0.1) return false
+  if (fit < 1) for (let i = 0; i < 12; i++) p[i] *= fit
+  return true
+}
+
 export function grow(g: Grove, { id, point: [x, z], tags }: Marker, simple = false) {
   const r = rng(Number(id.slice(1)))
   const chestnut = id === 'n1106279121',
@@ -136,6 +167,11 @@ export function grow(g: Grove, { id, point: [x, z], tags }: Marker, simple = fal
     (orchard ? 2.41 : (profile?.[1] ?? height * (yew ? 0.23 : 0.294 + r(0.118))))
   // Only the regional layer reads these. Nearby trees keep their fuller structure.
   const form = simple ? formOf(tags) : undefined
+  // Include the full length of a leaning spray beyond its branch tip.
+  const reachOfCrown = (form?.size ?? 1) > 2 ? radius * 2.5 : form?.weeping ? radius + 3 : radius * 2.2
+  const limits = simple ? canopyLimits(x, z, reachOfCrown) : []
+  let highest = -Infinity
+  for (const line of limits) highest = Math.max(highest, line.height)
   const tuft = form ? Math.min(height * 0.25, radius * 0.66) * (form.pointed ? 0.5 : 1) : height * 0.263
   // End the trunk so that the top spray reaches the surveyed height.
   const crest = form ? ((form.heads ?? 1) > 1 ? height * 0.55 : height - tuft * 0.96) : height * 0.754
@@ -177,12 +213,7 @@ export function grow(g: Grove, { id, point: [x, z], tags }: Marker, simple = fal
     scale.set(size * (0.85 + r(0.32)), size, size)
     color.copy(tint).multiplyScalar(brightness * (0.89 + r(0.53)))
     m.compose(start, q, scale)
-    // Prune the few tips that still droop into a walker's way.
-    if (form && start.y - size < base.y + 2.6)
-      for (const tip of leafTips) {
-        d.copy(tip).applyMatrix4(m)
-        if (d.y < terrainHeight(d.x, d.z) + Math.min(2.6, clearHeight(d.x, d.z))) return
-      }
+    if (start.y - 1.3 * size < highest && !trimSpray(m, limits)) return
     ;(extra ? g.detail : g.leaves).add(m, color)
   }
 
@@ -208,7 +239,8 @@ export function grow(g: Grove, { id, point: [x, z], tags }: Marker, simple = fal
       scale.y = Math.max(0.1, length - trim * 1.01)
       m.compose(anchor, q, scale)
     }
-    g.trails.add(m, color.copy(tint).multiplyScalar(0.64 + r(0.61)))
+    color.copy(tint).multiplyScalar(0.64 + r(0.61))
+    if (!limits.length || trimSpray(m, limits, true)) g.trails.add(m, color)
   }
 
   const ground = terrainHeight(x, z)
@@ -277,21 +309,39 @@ export function grow(g: Grove, { id, point: [x, z], tags }: Marker, simple = fal
     for (let i = 0; i < branches; i++) {
       const t = i / branches
       const a = angle + i * 2.4
-      let spread = regionalBranchRadius(x, z, a, reach) * (width?.(t) ?? 1),
-        level = low + span * t
-      if (form) {
-        // Lift the branches over a path. A small tree stops short of it instead.
-        const { height: clear, free } = headroom(x, z, a, radius)
-        const most = low + span * 0.6
-        let least = (clear && clear + (lean && lean[0] > 1.2 ? spread : 0)) / crest
-        if (least > most) {
-          if (free > radius * 0.4) spread = Math.min(spread, free * 0.6)
-          least = free > radius * 0.4 ? 0 : most
+      let spread = regionalBranchRadius(x, z, a, reach) * (width?.(t) ?? 1)
+      const end = polar(a, (0.63 - t * t * 0.34) * spread, height * (0.08 + r(0.09)))
+      const fork = base.clone().lerp(top, low + span * t)
+      // Keep the fork attached to the leaning trunk. Include the thick
+      // end and the bend of the branch mesh in the clearance.
+      const girthAtFork = girth * 0.76
+      if (fork.y < highest + girthAtFork) {
+        let level = low + span * t
+        for (const line of limits) {
+          const y = line.height + girthAtFork
+          if (fork.y > y || top.y < y) continue
+          const toward = Math.max(0, -(end.x * line.x + end.z * line.z))
+          const gap = Math.min(distanceToEdge(line, fork.x, fork.z), distanceToEdge(line, top.x, top.z))
+          if (gap > toward + girthAtFork) continue
+          const first = (y - base.y) / crest
+          level = Math.max(level, first + Math.max(0, low + span - first) * t)
         }
-        if (least > low) level = least + ((level - low) * (low + span - least)) / span
+        fork.lerpVectors(base, top, level)
+        // Where a young tree cannot reach above a way, let the branch
+        // stop short of it. Its leaves get their own limit below.
+        for (const line of limits) {
+          if (fork.y >= line.height + girthAtFork) continue
+          const gap = distanceToEdge(line, fork.x, fork.z) - girthAtFork
+          const toward = -(end.x * line.x + end.z * line.z)
+          if (gap > 0 && toward > gap) {
+            const factor = gap / toward
+            end.x *= factor
+            end.z *= factor
+            spread *= factor
+          }
+        }
       }
-      const fork = base.clone().lerp(top, level)
-      const tip = fork.clone().add(polar(a, (0.63 - t * t * 0.34) * spread, height * (0.08 + r(0.09))))
+      const tip = fork.clone().add(end)
       if (!hidden) limb(fork, tip, girth * (0.47 - 0.26 * t))
       for (const side of [-1, 1]) {
         spray(tip, a + side * 0.74, tilt(0.4, 0.69), spread * size * (0.71 + r(0.28)), 0.67 + 0.52 * t)

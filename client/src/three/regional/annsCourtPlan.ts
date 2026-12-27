@@ -47,6 +47,43 @@ export const pavilionNorth: [Vec2, Vec2] = [
   [-732.23, 227.3],
 ]
 
+/** The two doorways along the west face of the east range, measured from its north end. */
+const pitch = 4.88,
+  bays = Array.from({ length: 6 }, (_, i) => 2.7 + i * pitch)
+export const eastFront = {
+  pitch,
+  bays,
+  entrances: [bays[1], bays[5] + 1.12],
+  width: 1.14,
+  depth: 1.2,
+}
+
+/** Metres from the east end of the court front to each bay. */
+export const southFront = {
+  bays: [3.7, 8.6, 13.45, 18.3, 23.2, 28.1, 33, 37.85],
+  doors: [1, 6],
+  width: 1.3,
+  depth: 1.3,
+}
+const court = frameOf(south[1], south[2])
+/** Walk up to the drawn back of an opening, measured along the wall from a. */
+function recess(a: Vec2, b: Vec2, along: number, width: number, depth: number) {
+  const wall = frameOf(a, b),
+    x = along - Math.hypot(a[0] - b[0], a[1] - b[1]) / 2,
+    l = x - width / 2,
+    r = x + width / 2
+  return [wall(l, 0), wall(l, -depth), wall(r, -depth), wall(r, 0)]
+}
+// The leaves stand just in front of the back wall.
+const eastLobbies = eastFront.entrances.flatMap((along) =>
+  recess(east[8], east[9], along, eastFront.width, eastFront.depth - 0.09)
+)
+const southLobbies = southFront.doors.flatMap((i) =>
+  recess(south[1], south[2], southFront.bays[i], southFront.width, southFront.depth - 0.09)
+)
+// The second arch ends at the window wall, one pier deep.
+const blindArch = recess(east[0], pavilionNorth[1], eastArches[1], arch.wide, arch.pier)
+
 /** Garden front of the south range. */
 export const lawn = frameOf(south[3], south[0])
 export const lawnWidth = 41.67
@@ -90,7 +127,7 @@ export const cloisterBack: [Vec2, Vec2] = [
 export const annsOpen: Record<string, { solid: Vec2[][]; ceilings: Vec2[][]; walks: Vec2[][] }> = {
   [eastId]: {
     solid: [
-      [arcadeBack[1], ...east.slice(1, 10), way.north[1], arcadeBack[0]],
+      [arcadeBack[1], ...blindArch, ...east.slice(1, 9), ...eastLobbies, east[9], way.north[1], arcadeBack[0]],
       // The west wall of the passage between the two ranges.
       [east[10], east[11], [-752.98, 233.7], [-752.94, 217.1]],
     ],
@@ -107,7 +144,7 @@ export const annsOpen: Record<string, { solid: Vec2[][]; ceilings: Vec2[][]; wal
     ],
   },
   [southId]: {
-    solid: [[south[1], south[2], cloisterBack[0], cloisterBack[1]]],
+    solid: [[south[1], ...southLobbies, south[2], cloisterBack[0], cloisterBack[1]]],
     ceilings: [],
     walks: [
       [
@@ -127,7 +164,6 @@ export const bollards: Vec2[] = [236.3, 239.4, 242.4, 246, 250.6].map((z) => [
 
 /** Guard rail over the basement lights on the court side: from and to in metres from the east end. */
 export const lightWell = { from: 16, to: 26, out: 1 }
-const court = frameOf(south[1], south[2])
 const west: Vec2 = [-753.8, 229.6]
 export const annsCourtSolids: Solid[] = [
   // Corners of the way through.

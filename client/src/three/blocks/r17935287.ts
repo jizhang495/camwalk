@@ -1,3 +1,4 @@
+import { later } from '../kit'
 import { rayDolbyCourts } from '../regional/rayDolbyCourts'
 import { rayDolbyNorthWing } from '../regional/rayDolbyNorthWing'
 import { dolbyId } from '../regional/rayDolbyPlan'
@@ -23,11 +24,14 @@ const model: BuildingDetail = {
   eaves: 17.6,
   roofRise: 0,
   mass(k) {
-    rayDolbyShell(k)
-    rayDolbyPublicWing(k)
-    rayDolbySouthWing(k)
-    rayDolbyNorthWing(k)
-    rayDolbyCourts(k)
+    for (const paint of [
+      rayDolbyShell,
+      rayDolbyPublicWing,
+      rayDolbySouthWing,
+      rayDolbyNorthWing,
+      rayDolbyCourts,
+    ])
+      later(k, () => paint(k))
     return true
   },
 }

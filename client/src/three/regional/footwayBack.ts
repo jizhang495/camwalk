@@ -1,6 +1,5 @@
 import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
-import { terrain, type Kit } from '../kit'
 import { raisedFootway, roadSection } from './footways'
 import type { P3 } from './placeParts'
 
@@ -54,7 +53,7 @@ export function footwayBack(id: string, side: -1 | 1, from = -Infinity, to = Inf
  * dropped kerbs of the footway and falls a little towards the walls. Fronts run the same way as
  * the street. The first and the last point say where the paving ends, square to the footway.
  */
-export function forecourt(k: Kit, back: BackPoint[], fronts: Vec2[], finish: string) {
+export function forecourt(back: BackPoint[], fronts: Vec2[], emit: (a: P3, b: P3, c: P3) => void) {
   // Distances along the back edge, and how far a front stands behind it.
   const spans = back.slice(1).map(({ at: b }, i) => {
     const a = back[i].at,
@@ -106,20 +105,14 @@ export function forecourt(k: Kit, back: BackPoint[], fronts: Vec2[], finish: str
     // A front may stand in the footway. The edge itself lies just under the last flag.
     return [at(-0.03 * side, y - 0.003), at(side * Math.max(0, r * side), Math.max(-0.02, y - 0.036))]
   })
-  terrain(k, () => {
-    for (let i = 1; i < row.length; i++) {
-      const [[a, b], [d, c]] = [row[i - 1], row[i]]
-      const faces: [P3, P3, P3][] =
-        side > 0
-          ? [
-              [a, b, c],
-              [a, c, d],
-            ]
-          : [
-              [a, c, b],
-              [a, d, c],
-            ]
-      for (const face of faces) k.tri(...face, finish)
+  for (let i = 1; i < row.length; i++) {
+    const [[a, b], [d, c]] = [row[i - 1], row[i]]
+    if (side > 0) {
+      emit(a, b, c)
+      emit(a, c, d)
+    } else {
+      emit(a, c, b)
+      emit(a, d, c)
     }
-  })
+  }
 }

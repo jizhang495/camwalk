@@ -3,6 +3,7 @@ import { region } from '../../../geo/region'
 import { foundationLevel } from '../../foundations'
 import { rigid, terrain, type Kit } from '../../kit'
 import { footwayBack } from '../footwayBack'
+import { kerbRise, raisedBack as raised } from '../footways'
 import { homePlans, toWorld } from '../homePlan'
 import { closeBoards } from '../closeBoards'
 import { parkedCar } from '../parking'
@@ -159,8 +160,6 @@ const corners: { along: [Vec2, Vec2]; down: Vec2 }[] = [
   },
 ]
 
-/** Usual height of the back of a footway. It drops to the road at the corners. */
-const raised = 0.066
 const road = 'w436110096'
 const street = ([-1, 1] as const).map((side) => footwayBack(road, side))
 const wide = footWidth(region.roads.find((f) => f.id === road)!)
@@ -177,8 +176,8 @@ function onFootway([x, z]: Vec2) {
       const off = Math.hypot(x - a.at[0] - t * u, z - a.at[1] - t * v)
       if (off < best.off) best = { off, y: a.y + t * (b.y - a.y) }
     }
-  const lift = (best.y + 0.037) / 0.103
-  return -0.037 + lift * (0.067 + 0.036 * Math.max(0, 1 - best.off / wide))
+  const lift = kerbRise(best.y, raised)
+  return best.y - 0.036 * lift * Math.min(1, best.off / wide)
 }
 
 /** The back edge between two points with the height of the footway there, in lengths of about 5 m. */

@@ -11,8 +11,9 @@ import type { BuildingDetail } from './types'
 // Jamieson, Prichard and Wright, 1985. Court side: Cambridge 2000 (31 March 2000
 // and 4 June 2023) and Geograph 7209863 (25 June 2022). Studio glazing towards the
 // car park: Cambridge 2000 (22 August 2000) and the photographic survey of 6 April
-// 2016. Roof: 1 m lidar, December 2019. The west side was not seen: its windows
-// are an estimate, as are the exact places of the bays.
+// 2016. Roof: 1 m lidar, December 2019. Historic England describes the stepped
+// west front and corner glazing. Bay positions and projections are estimates.
+// https://historicengland.org.uk/listing/the-list/list-entry/1489406
 // https://www.cambridge2000.com/cambridge2000/html/0003/P3310396.html
 // https://www.geograph.org.uk/photo/7209863
 const brick = 'stock:#877c80',
@@ -38,6 +39,9 @@ function window(k: Kit, l: number, r: number, y: number, Y: number, z: number, l
     k.box((l + r) / 2, v, z + 0.03, r - l, 0.07, 0.07, black)
 }
 
+const bayOffset = (i: number, floor: number) => (i % 2 ? 1 : -1) * [0.25, -0.3, 0.1][floor]
+const bayWidth = (floor: number) => (floor === 1 ? 1.9 : 2.1)
+
 /** Square bay in a stone frame, 0.6 m proud, below a flat black cap. */
 function bay(k: Kit, x: number, y: number, seed: number, w = 2.1) {
   const [l, r, d, Y] = [x - w / 2, x + w / 2, 0.6, y + tall]
@@ -53,6 +57,52 @@ function bay(k: Kit, x: number, y: number, seed: number, w = 2.1) {
   }
   k.box(x, Y + 0.05, d / 2 + 0.1, w + 0.5, 0.13, d + 0.42, cap)
   k.box(x, Y - 0.04, d / 2 + 0.04, w + 0.16, 0.08, d + 0.2, black)
+}
+
+/** Wychfield Lane has the same stepped corner windows but no staircase doors. */
+function lane(k: Kit, w: number, base: number) {
+  const count = 13,
+    pitch = w / count
+  pierced(k, [0, w], [base, eaves], [], brick)
+  floors.forEach((y, j) => {
+    // Keep the shallow ground floor returns close to the wall. The small
+    // roofs project just beyond the high lights, inside the main eaves.
+    const d = [0.23, 0.33, 0.28][j],
+      Y = y + tall,
+      width = bayWidth(j)
+    for (let i = 0; i < count; i++) {
+      const x = (i + 0.5) * pitch + bayOffset(i, j),
+        l = x - width / 2,
+        r = x + width / 2
+      k.box(x, y + 0.08, d / 2, width, 0.16, d, cream)
+      cheek(k, l, y + 0.16, Y, d, 0, -1, panes[2])
+      cheek(k, r, y + 0.16, Y, d, 0, 1, panes[2])
+      pane(k, l, l + 0.1, y + 0.16, Y, d, cream)
+      pane(k, l + 0.1, r - 0.1, y + 0.16, Y, d, panes[(2 * i + j) % 3])
+      pane(k, r - 0.1, r, y + 0.16, Y, d, cream)
+      pane(k, x - 0.035, x + 0.035, y + 0.16, Y, d + 0.012, black)
+      pane(k, l + 0.1, r - 0.1, Y - 0.38, Y - 0.31, d + 0.018, black)
+      k.box(x, Y + 0.04, (d + 0.06) / 2, width + 0.16, 0.08, d + 0.06, cap)
+    }
+  })
+}
+
+/** Historic England describes a timber stair and two glazed corridors between
+ * S and T. The split and board widths are estimates. The ground floor is closed. */
+function southLink(k: Kit, w: number, base: number) {
+  const stair = { l: 0.24, r: 2.34, y: floors[0], Y: floors[2] + tall, deep: 0.08 }
+  const corridors = floors.slice(1).map((y) => ({ l: stair.r + 0.22, r: w - 0.24, y, Y: y + tall }))
+  pierced(k, [0, w], [base, eaves], [stair, ...corridors], brick, 0.14)
+  const { l, r, y, Y, deep } = stair
+  pane(k, l, r, y, Y, -deep, '#47372f')
+  const boards = 14,
+    pitch = (r - l) / boards
+  for (let i = 0; i < boards; i++)
+    k.box(l + (i + 0.5) * pitch, (y + Y) / 2, -0.05, pitch - 0.012, Y - y, 0.06, i % 3 ? '#895b42' : '#79503a')
+  corridors.forEach(({ l, r, y, Y }, j) => {
+    k.box((l + r) / 2, y + 0.07, -0.08, r - l, 0.14, 0.12, cream)
+    window(k, l, r, y + 0.14, Y, -0.14, 6, j + 1)
+  })
 }
 
 /** Recessed doors with a wide window above. */
@@ -97,10 +147,7 @@ function court(k: Kit, w: number, base: number, items: Item[], foot: (x: number)
   }
   for (const [i, [x, kind]] of items.entries())
     if (kind === 'stair') stair(k, x, foot(x))
-    else
-      floors.forEach((y, j) =>
-        bay(k, x + (i % 2 ? 1 : -1) * [0.25, -0.3, 0.1][j], y, i * 2 + j, j === 1 ? 1.9 : 2.1)
-      )
+    else floors.forEach((y, j) => bay(k, x + bayOffset(i, j), y, i * 2 + j, bayWidth(j)))
 }
 
 const model: BuildingDetail = {
@@ -188,23 +235,7 @@ const model: BuildingDetail = {
           courses(0, w)
           k.box(w / 2, eaves - 0.16, 0, w, 0.2, 0.06, cream)
         } else if (i === 12) {
-          const n = 13,
-            pitch = w / n
-          const holes = floors.flatMap((y, j) =>
-            Array.from({ length: n }, (_, m) => {
-              const x = (m + 0.5) * pitch,
-                half = (m + j) % 4 === 3 ? 0.35 : 0.8
-              return { l: x - half, r: x + half, y: y + 0.45, Y: y + 1.95 }
-            })
-          )
-          pierced(k, [0, w], [base, eaves], holes, brick, 0.14)
-          holes.forEach(({ l, r, y, Y }, j) => {
-            pane(k, l, r, y, Y, -0.14, panes[j % 3])
-            const x = (l + r) / 2
-            for (const u of r - l > 1 ? [l + 0.03, x, r - 0.03] : [l + 0.03, r - 0.03])
-              pane(k, u - 0.035, u + 0.035, y, Y, -0.12, black)
-            for (const v of [y + 0.035, Y - 0.035]) pane(k, l, r, v - 0.035, v + 0.035, -0.115, black)
-          })
+          lane(k, w, base)
           courses(0, w)
         } else if (i === 3) {
           // Studio glazing on the top floor, over plain brick
@@ -231,13 +262,11 @@ const model: BuildingDetail = {
           courses(0, 8.3, [2.86])
           k.box(4.5, 8.42, 0.1, 7.9, 0.12, 0.4, cap)
           rake(0, w, from, to)
+        } else if (i === 1) {
+          southLink(k, w, base)
+          rake(0, w, from, to)
         } else {
-          const holes: Hole[] =
-            i === 1
-              ? floors.flatMap((y) => [1.3, 4.3].map((l) => ({ l, r: l + 1.3, y: y + 0.45, Y: y + 1.95 })))
-              : []
-          pierced(k, [0, w], [base, eaves], holes, brick, 0.14)
-          holes.forEach(({ l, r, y, Y }, j) => window(k, l, r, y, Y, -0.13, 2, j))
+          pierced(k, [0, w], [base, eaves], [], brick)
           if (i === 13) {
             // The end of the main ridge
             const m = 6.7

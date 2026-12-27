@@ -7,17 +7,37 @@
       "windows": "The 1950 listing describes a pair of about 1820 on the north side. An iron balcony and metal verandah run across the front, with doorways in the lower wings."
     },
     {
+      "name": "Balcony and front boundary",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0008/P8252194.html",
+      "windows": "The Cambridge 2000 photograph dates from 25 August 2000. Its later caption records a rebuilt balcony and iron railings in place of the hedge during the 2010 conversion for the sixth-form college."
+    },
+    {
       "name": "Street front, 12 January 2014",
       "source": "https://www.geograph.org.uk/photo/3922362"
     },
     {
       "name": "Street front, 18 October 2015",
       "source": "https://www.geograph.org.uk/photo/4904324"
+    },
+    {
+      "name": "4 and 5 Bene't Place",
+      "source": "https://www.loopnet.co.uk/listing/lensfield-rd-cambridge/36841753/",
+      "windows": "The Carter Jonas listing of 21 July 2025 gives three floors for the building. The advertised office space covers the ground and first floors."
+    },
+    {
+      "name": "4 and 5 Bene't Place",
+      "source": "https://docs.planning.org.uk/20260413/179/TCUXONDXFGB00/99odfkwzsocx9abs.pdf#page=1",
+      "windows": "Greater Cambridge Shared Planning acknowledged listed building application 26/01314/LBC on 13 April 2026 for a basement medical practice and external ramp."
+    },
+    {
+      "name": "Basement proposal",
+      "source": "https://plota.co.uk/application/6x9jau77",
+      "windows": "Plota records approval of the related planning application 26/01313/FUL on 26 May 2026. It concerns the basement and access to it."
     }
   ],
   "issues": [
-    "The listing gives two storeys and seven windows. The model follows the later photographs with three storeys and eight windows per row.",
-    "The verandah depth, ironwork pattern and rear elevations are estimates. No dated evidence confirms the present occupier."
+    "The listing gives two storeys and seven windows. The model retains the three rows of eight windows recorded from the later street photographs. The 2025 floor count and surveyed eaves at 12 m are consistent with three levels. The bay count has no independent measurement.",
+    "The verandah depth, ironwork and rear elevations are estimates. The school name on the map reflects the 2010 conversion. The 2026 permission does not establish that the ramp is in place or that a practice has opened. The model omits the ramp and names no occupier."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-27"
 }

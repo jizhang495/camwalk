@@ -97,6 +97,10 @@ export default {
         parapet: 0.19,
       },
     ],
+    // The Stables. Two dormers overlooking the courtyard and a central
+    // chimney in the newer of the two photographs (Spring 2024, p. 3).
+    // https://www.esc.cam.ac.uk/files/geocam_spring_2024_issue_21_single_web.pdf#page=3
+    // Estimate their sizes, the matching pair on the rear slope and the pots.
     [
       'w137226459',
       'store',
@@ -107,7 +111,9 @@ export default {
         roof: 'gable',
         wall: 'brick:#b16d51',
         cover: 'plain:#855444',
-        walls: { 3: ['.s.s.', 'WwDwW'], 0: ['.s.', 'ww.'], 1: ['w..sw'], 2: ['.'] },
+        dormers: [7.5, 1.3, 1.1],
+        stacks: [[7.9, 4.65, 2]],
+        walls: { 3: ['WwDwW'], 0: ['.s.', 'ww.'], 1: ['w..sw'], 2: ['.'] },
         trim: '#e2d7c4',
         door: '#435649',
         glazing: 'bars',

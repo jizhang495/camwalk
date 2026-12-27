@@ -1,5 +1,6 @@
 import { region } from '../../../geo/region'
 import { terrain } from '../../kit'
+import { droppedKerb } from '../footways'
 import { homePlans, toWorld } from '../homePlan'
 import type { Place } from '../placePainters'
 import { footWidth, roadSection } from '../roadSection'
@@ -14,8 +15,8 @@ export default {
     const way = region.roads.find((f) => f.id === 'w4076060')!
     const { point, half, d } = roadSection(way, 0)
     const back = half + footWidth(way)
-    const a = point(1 - 4.1 / d, back, -0.037)
-    const b = point(1, back, -0.037)
+    const a = point(1 - 4.1 / d, back, droppedKerb)
+    const b = point(1, back, droppedKerb)
 
     const house = homePlans.get('w171772049')![0]
     const front = house.garden!.paving[0][0][1]

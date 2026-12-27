@@ -4,7 +4,7 @@ import { region } from '../../geo/region'
 import { rigid, terrain, type Kit } from '../kit'
 import { yawOf } from '../streetPlan'
 import { spray } from '../XuGarden'
-import { raisedFootway } from './footways'
+import { droppedKerb, kerbRise, raisedBack, raisedFootway } from './footways'
 import { laneAt, signalPost, signals } from './jesusLanePlan'
 import {
   axis,
@@ -353,8 +353,8 @@ function backOfFlags(id: string, side: number) {
     const raised: P[] = []
     raisedFootway(way, i, side, section, undefined, (_, b, c) => raised.push(b, c))
     const near = (p: P, q?: P) => q && Math.hypot(p[0] - q[0], p[2] - q[2]) < 0.05
-    const a = section.point(0, r, -0.037),
-      b = section.point(1, r, -0.037)
+    const a = section.point(0, r, droppedKerb),
+      b = section.point(1, r, droppedKerb)
     if (!near(a, raised[0])) push(a)
     raised.forEach(push)
     if (!near(b, raised.at(-1))) push(b)
@@ -391,7 +391,7 @@ function pave(k: Kit, id: string, side: number, wall: Vec2[], reach = 6) {
       if (t > 0 && s >= -0.001 && s <= 1.001) best = Math.min(best, t)
     }
     if (best === reach) return
-    const rise = Math.max(0, Math.min(1, (y + 0.037) / 0.103))
+    const rise = Math.max(0, Math.min(1, kerbRise(y, raisedBack)))
     return [
       [x - 0.03 * nx, y - 0.005, z - 0.03 * nz],
       [x + best * nx, -0.036 + 0.044 * rise, z + best * nz],

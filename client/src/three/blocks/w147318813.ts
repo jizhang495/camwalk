@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import type { Kit } from '../kit'
+import { later, type Kit } from '../kit'
 import {
   chapelDoor,
   chapelStone,
@@ -329,8 +329,8 @@ function aisle(k: Kit, side: -1 | 1, low: number) {
   k.box(inner + side * 0.02, y1 + 0.07, (n + s) / 2, 0.03, 0.17, s - n, lead)
 }
 
-function naveSides(k: Kit, low: number) {
-  for (const side of [-1, 1] as const)
+function* naveSides(k: Kit, low: number) {
+  for (const side of [-1, 1] as const) {
     k.at(axis + side * half, 0, 0, side < 0 ? W : E, () => {
       const at = (v: number) => -side * v
       const lights = upperLights.map((v): Opening => ({ ...clerestory, x: at(v) }))
@@ -350,6 +350,8 @@ function naveSides(k: Kit, low: number) {
       // Hoppers under the kneelers, in the angle with the aisle front.
       rainPipe(k, at(naveSouth - 0.33), 6.72, low)
     })
+    yield
+  }
 }
 
 function porchLantern(k: Kit, x: number, y: number) {
@@ -449,6 +451,24 @@ function porch(k: Kit, low: number) {
   k.rod(axis, 3.9, n, axis, 3.9, s, 0.04, lead, 6)
 }
 
+// Finish a wall before pausing so every step starts back in the college frame.
+function* chapel(k: Kit, low: number) {
+  k.at(axis, 0, naveSouth, S, () => gable(k, southWindow, low))
+  yield
+  k.at(axis, 0, naveNorth, N, () => gable(k, { ...southWindow, sill: 5, spring: 6.08 }, low))
+  yield
+  yield* naveSides(k, low)
+  naveRoof(k)
+  yield
+  aisle(k, -1, low)
+  yield
+  aisle(k, 1, low)
+  yield
+  porch(k, low)
+  yield
+  yield* chapelTerrace(k, low)
+}
+
 const model: BuildingDetail = {
   id: 'w147318813',
   name: 'St Edmund’s College Chapel',
@@ -462,16 +482,7 @@ const model: BuildingDetail = {
     // The lawn falls away from the porch while the ground behind rises
     // above the floor. Take every wall below the lowest corner.
     const low = k.scope === 'building' ? -0.12 : -0.62
-    k.at(origin[0], 0, origin[1], collegeYaw, () => {
-      k.at(axis, 0, naveSouth, S, () => gable(k, southWindow, low))
-      k.at(axis, 0, naveNorth, N, () => gable(k, { ...southWindow, sill: 5, spring: 6.08 }, low))
-      naveSides(k, low)
-      naveRoof(k)
-      aisle(k, -1, low)
-      aisle(k, 1, low)
-      porch(k, low)
-      chapelTerrace(k, low)
-    })
+    k.at(origin[0], 0, origin[1], collegeYaw, () => later(k, () => chapel(k, low)))
     return true
   },
 }

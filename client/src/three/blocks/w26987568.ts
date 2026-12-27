@@ -1,8 +1,10 @@
 import { officeRange } from '../regional/greensRoadParts'
 import type { BuildingDetail } from './types'
 
-// Westbrook Centre, blocks 3 and 4, round the north court. Sources and
-// estimates: regional/greensRoadParts.ts.
+// Westbrook Centre, blocks 3 and 4, round the north court. See
+// regional/greensRoadParts.ts for the original elevations. The approved
+// redevelopment covers the whole centre, including these two blocks.
+// https://consultations.greatercambridgeplanning.org/sites/gcp/files/2025-11/TPGCLPDGCLPSTPA17Dec25.pdf#page=9
 const eaves = 14.2
 const model: BuildingDetail = {
   id: 'w26987568',

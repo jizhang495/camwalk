@@ -2,6 +2,7 @@ import type { Pose } from '@camwalk/shared'
 import { sameLevel } from '../three/motor'
 import { walkHeight } from '../three/walkHeight'
 import type { Vec2 } from './index'
+import { servicePinLevel } from './servicePin'
 
 // A teleport can go straight from a towpath to the street above.
 // Ignore the much smaller vertical movement during a stride or jump.
@@ -20,7 +21,9 @@ export function pinGap(end: Vec2, pin: Vec2) {
 
 // A short map distance can hide a substantial climb to the pin.
 export function onPinLevel(feet: number, pin: Vec2) {
-  return sameLevel(feet, walkHeight(...pin))
+  if (sameLevel(feet, walkHeight(...pin))) return true
+  const lower = servicePinLevel(pin)
+  return lower !== undefined && sameLevel(feet, lower)
 }
 
 export function arrivalMessage({ x, y, z }: Pick<Pose, 'x' | 'y' | 'z'>, pin: Vec2, label: string) {

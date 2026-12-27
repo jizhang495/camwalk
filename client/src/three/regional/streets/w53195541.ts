@@ -494,13 +494,29 @@ export default {
                 outrigger: { two: 3, one: 4 },
               },
               1: { paint: '#e6e4dc', stack: 'far', garden: 'privet', outrigger: { two: 3, one: 4 } },
+              // Nos. 79 and 81. Red paths, privet on the left and a low brick divider.
+              // Street View, September 2020, looking north-east. Wall heights and tile pattern estimated.
+              // https://www.google.com/maps/@?api=1&map_action=pano&pano=l2FBvnIXA8e8Gki7UHOOdA&heading=47&pitch=-18
               2: {
                 coat: 'painted:#e6e0cc',
                 paint: '#26384d',
                 stack: 'none',
+                garden: 'privet',
+                paving: 'tiles',
                 outrigger: { two: 3, one: 3 },
               },
-              3: { wall: gault, dentil: gault, paint: '#33453f', outrigger: { two: 3, one: 3 } },
+              3: {
+                wall: gault,
+                dentil: gault,
+                paint: '#33453f',
+                gardenWall: 'gault:#b3966c',
+                paving: 'tiles',
+                fences: [
+                  ['wall', [0, 0], [0, -0.66], 0.58],
+                  ['wall', [0, -0.66], [0, -0.9], 0.81],
+                ],
+                outrigger: { two: 3, one: 3 },
+              },
               4: {
                 wall: gault,
                 dentil: gault,

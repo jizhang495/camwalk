@@ -23,7 +23,7 @@ for (const b of data.buildings) {
   if (b.model && b.regional && localBlocks.has(b.id + '.webp')) b.preview = 'blocks/' + b.id + '.webp'
   if (b.model && !b.regional && files.has(filename)) b.preview = '../client/public/atlas/views/' + filename
   for (const approach of b.approaches) {
-    const path = approach.image.split('/').pop()
+    const path = approach.image?.split('/').pop()
     if (files.has(path)) approach.preview = '../client/public/atlas/views/' + path
   }
   if (b.survey?.roof) delete b.survey.roof.offsetsDmBase64

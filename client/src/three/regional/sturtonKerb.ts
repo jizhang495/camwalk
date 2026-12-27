@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import { terrain, type Kit } from '../kit'
 import type { Kerbside } from './kerbside'
-import { raisedFootway } from './footways'
+import { kerbRise, raisedFootway } from './footways'
 import { footWidth, roadSection } from './roadSection'
 import { strip } from './ruralParts'
 import { backAt, kerbAt, type Edge } from './sturtonEdges'
@@ -149,7 +149,7 @@ export function patches(
         const a = point(0, side * half, 0)
         const run = (q: number[]) => Math.hypot(q[0] - a[0], q[2] - a[2]) / d
         raisedFootway(f, i, side, section, undefined, (p, _q, _r, v) => {
-          rises.push([run(p), run(v), (p[1] + 0.037) / 0.067, (v[1] + 0.037) / 0.067])
+          rises.push([run(p), run(v), kerbRise(p[1]), kerbRise(v[1])])
         })
         const tar = kind === 'tarmac'
         /** A point `v` of the way from the kerb to the back. */

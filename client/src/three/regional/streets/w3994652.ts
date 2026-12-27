@@ -171,7 +171,9 @@ export default {
         ['w578674160', 'L', { ...porch(2.3, 1.5, 'brick:#b98a4c', '#e6e5df') }],
       ],
     },
-    // 28 to 22, a step nearer to the road. The map gives 22 a store beside its north wall.
+    // 28 to 22, a step nearer to the road. The council's May 2026 plan
+    // (sheet 69) places 22 on the west side at the step back towards 20.
+    // https://www.cambridge.gov.uk/media/pzxaave0/tree-work-schedule-2571-west-chesterton-cambridge-city-council.pdf#page=73
     {
       type: 'steppedRow',
       ...house,
@@ -188,7 +190,14 @@ export default {
           {
             edge: 3,
             ...red,
-            side: { eaves: 2.4, wall: buff },
+            // The 26 cells over the north wing (EA TL4555, P_10771)
+            // show two slopes from front to back. The 3.18 m front
+            // stands 0.72–0.92 m back, meeting the roof at 5.11–5.20 m.
+            // Street View, October 2024, looking west: two storeys,
+            // white boards and a window above, small roof light near
+            // the lower ridge. The brick finish and window are estimates.
+            // https://www.google.com/maps/@?api=1&map_action=pano&pano=wZ48BuxkxrS0JIDxHjqA7A&heading=253&pitch=10&fov=88
+            side: { eaves: 4.8, ridge: 6.7, roof: 'gable', wall: buff },
             rear: { eaves: 2.4, wall: buff },
             garden: 'hedge',
           },

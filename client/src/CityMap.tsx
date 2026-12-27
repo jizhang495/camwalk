@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -777,12 +778,26 @@ function Atlas({
   })
   // Broad searches can show over a thousand buttons. Keep the whole list
   // accessible but independent of pan, zoom, tile loads and teammate motion.
+  const iconPrefix = useId()
   const placeList = useMemo(() => {
     if (roster) return null
     const origin = coords(me)
     const focus = !!category || !!query.trim()
+    // Share the paths of repeated icons while retaining a native button
+    // for every keyboard, controller and screen reader destination.
+    const icons = new Map<LucideIcon, string>()
+    for (const { Icon } of results) {
+      if (!icons.has(Icon)) icons.set(Icon, `${iconPrefix}-${icons.size}`)
+    }
     return (
       <nav aria-label="Places">
+        <svg aria-hidden="true" width="0" height="0" style={{ position: 'absolute' }}>
+          <defs>
+            {[...icons].map(([Icon, id]) => (
+              <Icon key={id} id={id} size={18} />
+            ))}
+          </defs>
+        </svg>
         {!results.length && (
           <span className="city-empty" role="status">
             No match. Try another name or tap the map to drop a pin.
@@ -800,7 +815,9 @@ function Atlas({
               onClick={() => choose(place, focus)}
             >
               <i style={{ color, background: color + '15' }}>
-                <Icon size={18} />
+                <svg aria-hidden="true" width="18" height="18">
+                  <use href={`#${icons.get(Icon)}`} />
+                </svg>
               </i>
               <span>{name}</span>
               <small title="Direct distance">{metres(distance(origin, place.pos))}</small>
@@ -809,7 +826,7 @@ function Atlas({
         })}
       </nav>
     )
-  }, [results, roster, me, category, query, waypoint?.name, choose])
+  }, [results, roster, me, category, query, waypoint?.name, choose, iconPrefix])
   const at = (e: PointerEvent<HTMLCanvasElement>): Vec2 => {
     const { left, top } = e.currentTarget.getBoundingClientRect()
     return [e.clientX - left, e.clientY - top]

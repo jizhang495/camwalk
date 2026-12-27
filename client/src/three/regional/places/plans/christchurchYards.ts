@@ -77,7 +77,8 @@ export default {
     [1031, -397, 12.1, 6],
     [1032.5, -419, 11.8, 5.6],
     [1027.6, -424.6, 3.4, 3],
-    [1221.8, -416.6, 4.6, 3.6],
+    // Set the trunk 0.8 m south of the surveyed crown centre, beside the Wellington Court drive.
+    [1222, -415.8, 4.6, 3.6],
     // Measured 2 m further south-east, where the mapped path runs.
     [1135.2, -404.4, 3.4, 4],
     [1141, -464.8, 9.4, 4.4],

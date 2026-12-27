@@ -35,7 +35,7 @@ try {
   )
   assert.equal(comparison.searchParams.get('map_action'), 'pano')
   assert.equal(await page.getByLabel('Preview camera').inputValue(), 'Tindalls')
-  assert.match(await page.locator('#detail img').getAttribute('src'), /tindalls-art\.webp$/)
+  assert.equal(await page.locator('#detail img').count(), 0)
   await page.getByLabel('Preview camera').selectOption({ index: 0 })
   const overview = new URL(
     await page.getByRole('link', { name: /Compare in Street View/ }).getAttribute('href')
@@ -50,23 +50,23 @@ try {
       .count(),
     1
   )
-  assert.equal(
-    await page.locator('#detail img').evaluate((img) => img.decode().then(() => img.naturalWidth)),
-    850
-  )
-  for (const [name, building, image] of [
-    ['Cambridge Central Post Office', 'w1039073567', 'cambridge-central-post-office'],
-    ['Grand Arcade', 'w273015950', 'grand-arcade'],
-    ['UNIQLO', 'w273015950', 'uniqlo'],
-    ['Metro Bank', 'w4273290', 'metro-bank'],
+  for (const [name, building] of [
+    ['Cambridge Central Post Office', 'w1039073567'],
+    ['Grand Arcade', 'w273015950'],
+    ['UNIQLO', 'w273015950'],
+    ['Metro Bank', 'w4273290'],
   ]) {
     await query.fill(name)
     assert.equal(await active(), building, name)
     assert.equal(await page.getByLabel('Preview camera').inputValue(), name)
-    const preview = page.locator('#detail img')
-    assert.ok((await preview.getAttribute('src')).endsWith('/' + image + '.webp'))
-    await preview.evaluate((img) => img.decode())
+    assert.equal(await page.locator('#detail img').count(), 0)
+    assert.equal(await page.locator('#camera polygon').count(), 1)
   }
+  await query.fill('w148215563')
+  assert.equal(await active(), 'w148215563')
+  const landmark = page.locator('#detail img')
+  assert.match(await landmark.getAttribute('src'), /queens-college-old-gate\.webp$/)
+  assert.equal(await landmark.evaluate((img) => img.decode().then(() => img.naturalWidth)), 850)
   await query.fill('w5639400')
   assert.equal(await active(), 'w5639400')
   assert.match(await page.locator('#detail').innerText(), /Cambridge Railway Station/)

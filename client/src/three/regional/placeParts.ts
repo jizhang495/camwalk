@@ -360,6 +360,51 @@ export function hedge(k: Kit, line: Vec2[], height = 1.3, depth = 0.6, tint = '#
   })
 }
 
+/** Cross sections shared by adjacent spans of a garden wall. */
+function wallMitres(path: Vec2[], radius: number, loop: boolean) {
+  // Sample the grade at the same spacing as the straight walls.
+  const stops = [path[0]]
+  const sides: { x: number; z: number; d: number }[] = []
+  for (let i = 1; i < path.length; i++) {
+    const a = path[i - 1],
+      b = path[i],
+      d = length(a, b),
+      n = Math.max(1, Math.round(d / 3))
+    const side = { x: (a[1] - b[1]) / d, z: (b[0] - a[0]) / d, d: d / n }
+    for (let j = 1; j <= n; j++) {
+      stops.push(j === n ? b : [a[0] + ((b[0] - a[0]) * j) / n, a[1] + ((b[1] - a[1]) * j) / n])
+      sides.push(side)
+    }
+  }
+  const joins = stops.map(([x, z], i) => {
+    const a = sides[i - 1] ?? (loop ? sides.at(-1)! : sides[0])
+    const b = sides[i] ?? (loop ? sides[0] : a)
+    // A mitre advances along the incoming span by tan(half the turn)
+    // for every metre of offset. Limit its reach on sharp bends.
+    const turn = a === b ? 0 : Math.atan2(a.x * b.z - a.z * b.x, a.x * b.x + a.z * b.z)
+    const t = Math.tan(turn / 2)
+    return {
+      x,
+      z,
+      dx: a.x - a.z * t,
+      dz: a.z + a.x * t,
+      run: radius * Math.abs(t),
+      cut: Math.max(1, Math.hypot(1, t) / 1.5),
+    }
+  })
+  if (loop) joins[joins.length - 1] = joins[0]
+  // A short dogleg may not fit both mitres. Trim them together so the
+  // edges of the coping never cross and its triangles still face up.
+  sides.forEach(({ d }, i) => {
+    const a = joins[i],
+      b = joins[i + 1],
+      cut = (a.run + b.run) / (0.95 * d)
+    a.cut = Math.max(a.cut, cut)
+    b.cut = Math.max(b.cut, cut)
+  })
+  return joins
+}
+
 /** Low brick wall with a coping, or any plain wall. */
 export function gardenWall(
   k: Kit,
@@ -369,9 +414,92 @@ export function gardenWall(
   coping = 'stone:#c9c0b0',
   depth = 0.22
 ) {
-  along(k, line, 3, (size) => {
-    k.box(0, height / 2 - 0.15, 0, size + 0.01, height + 0.3, depth, finish)
-    k.box(0, height + 0.03, 0, size + 0.01, 0.06, depth + 0.06, coping)
+  const path: Vec2[] = []
+  for (const p of line) {
+    const b = path.at(-1),
+      a = path.at(-2)
+    if (b && length(b, p) < 0.005) continue
+    // A doubled-back survey segment traces the same wall twice.
+    if (a && b && Math.abs(length(a, b) - length(b, p)) >= length(a, p) - 1e-7) {
+      if (length(a, b) > length(b, p)) continue
+      path.splice(-2, 1)
+    }
+    path.push(p)
+  }
+  // Keep single runs instanced.
+  if (path.length <= 2) {
+    along(k, path, 3, (size) => {
+      k.box(0, height / 2 - 0.15, 0, size + 0.01, height + 0.3, depth, finish)
+      k.box(0, height + 0.03, 0, size + 0.01, 0.06, depth + 0.06, coping)
+    })
+    return
+  }
+  const loop = path.length > 3 && length(path[0], path.at(-1)!) < 0.005
+  if (loop) path[path.length - 1] = path[0]
+  const h = depth / 2,
+    c = h + 0.03
+  const joins = wallMitres(path, c, loop)
+  // Around the outside, including the exposed undersides of both lips.
+  const section: Vec2[] = [
+    [-h, -0.3],
+    [-h, height],
+    [-c, height],
+    [-c, height + 0.06],
+    [c, height + 0.06],
+    [c, height],
+    [h, height],
+    [h, -0.3],
+  ]
+  const ring = (i: number) => {
+    const { x, z, dx, dz, cut } = joins[i]
+    const y = k.scope === 'building' ? 0 : k.ground(x, z)
+    return section.map(([r, v]): P3 => [x + (dx * r) / cut, y + v, z + (dz * r) / cut])
+  }
+  const end = (points: P3[], start: boolean) => {
+    const { cut } = start ? joins[0] : joins[joins.length - 1]
+    const uv = section.map(([r, v]): Vec2 => [r / cut, v])
+    const face = (i: number, j: number, l: number, tint = coping) => {
+      if (start) [j, l] = [l, j]
+      k.tri(points[i], points[j], points[l], tint, [uv[i], uv[j], uv[l]])
+    }
+    face(0, 1, 6, finish)
+    face(0, 6, 7, finish)
+    face(2, 3, 1)
+    face(1, 3, 6)
+    face(6, 3, 4)
+    face(6, 4, 5)
+  }
+  absolute(k, () => {
+    let a = ring(0)
+    if (!loop) end(a, true)
+    const run = section.map(() => 0)
+    for (let i = 1; i < joins.length; i++) {
+      const b = ring(i)
+      for (let j = 0; j < section.length; j++) {
+        const next = (j + 1) % section.length
+        const p = a[j],
+          q = a[next],
+          r = b[next],
+          s = b[j]
+        const tint = j === 0 || j >= 6 ? finish : coping
+        // Carry the brick courses along each face in metres. The flat
+        // surfaces take the Kit's ordinary ground projection.
+        if (p[1] !== q[1]) {
+          const u = run[j],
+            v = u + Math.hypot(s[0] - p[0], s[2] - p[2])
+          run[j] = v
+          const uvP: Vec2 = [u, section[j][1]],
+            uvR: Vec2 = [v, section[next][1]]
+          k.tri(p, q, r, tint, [uvP, [u, uvR[1]], uvR])
+          k.tri(p, r, s, tint, [uvP, uvR, [v, uvP[1]]])
+        } else {
+          k.tri(p, q, r, tint)
+          k.tri(p, r, s, tint)
+        }
+      }
+      a = b
+    }
+    if (!loop) end(a, false)
   })
 }
 

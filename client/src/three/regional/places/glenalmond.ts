@@ -5,7 +5,7 @@ import { apartments } from '../glenalmondParts'
 
 // Kaleidoscope. OSM outlines at b4224293, Environment Agency 11 Dec 2019
 // roof fits. The high ends on Aqua, Cyan and Indigo include a lighter
-// upper floor. Orchid has no fit, so its five levels are estimated.
+// upper floor. Orchid's stepped profile uses individual returns below.
 // GrafiK's rendered fronts with scattered colour panels and glass balconies:
 // https://spsenvirowall.co.uk/wp-content/uploads/2021/06/Kaleidoscope-Case-Study-1.pdf
 // Orchid on the avenue: https://www.geograph.org.uk/photo/7220480 (2022).
@@ -16,6 +16,22 @@ import { apartments } from '../glenalmondParts'
 const warm = ['plaster:#a9b048', 'plaster:#dc843c', 'plaster:#b78964']
 const cool = ['plaster:#6c9aa8', 'plaster:#b8ba53', 'plaster:#b48057', 'plaster:#cb674b']
 const silver = 'metal:#92999c'
+
+// Orchid, EA TL4555 1 m last-return DSM less DTM, P_10771, 11 December
+// 2019. Along edge 0 from the west the roof drops at about 31 m, then
+// rises at the return 38.6 m along. 150 cells within the eastern arm
+// have median height 24.06 m. A seventh-floor flat supports eight levels.
+// https://homes.bidwells.co.uk/properties/glenalmond-avenue-cambridge-cb2-8db5/rps_bid-CAL140036/
+// Keep the two entrance bays, heads and shared foundation. Put the cuts
+// between existing windows. Their continuation to the rear is estimated.
+const orchid = { accents: warm, crown: 'plaster:#dedad0', doorHead: 2.64 }
+const west = 12.1,
+  link = 9.16,
+  tower = 24.06
+
+function divide([x, z]: Vec2, [u, v]: Vec2, t: number): Vec2 {
+  return [x + (u - x) * t, z + (v - z) * t]
+}
 
 // Estimated private paths. Centre each pair on a lobby and the back edge
 // of the nearest pavement, staying off the kerb. Sienna and the round
@@ -231,20 +247,36 @@ export default {
         6: 'wfw',
       },
     }),
-    w326976678: apartments({
-      floors: 5,
-      height: 15.3,
-      accents: warm,
-      crown: 'plaster:#dedad0',
-      faces: {
-        0: 'BfwpfDwfpwB',
-        1: 'fpw',
-        2: 'Bfpf',
-        3: 'wwDwpB',
-        4: 'fpwwBpwfBwwp',
-        7: 'pfBwf',
-      },
-    }),
+    w326976678(k, site) {
+      const [a, b, c, d, e, f, g, h] = site.points
+      const front = divide(a, b, 9 / 11)
+      const back = divide(e, f, 6 / 12)
+      const turn = divide(e, f, 4 / 12)
+      apartments({
+        ...orchid,
+        floors: 4,
+        height: west,
+        outline: [a, front, back, f, g, h],
+        adjoining: { 1: link },
+        faces: { 0: 'BfwpfDwfp', 1: '.', 2: 'wfBwwp', 5: 'pfBwf' },
+      })(k, site)
+      apartments({
+        ...orchid,
+        floors: 3,
+        height: link,
+        outline: [front, b, turn, back],
+        adjoining: { 1: tower, 3: west },
+        faces: { 0: 'wB', 2: 'Bp' },
+      })(k, site)
+      apartments({
+        ...orchid,
+        floors: 8,
+        height: tower,
+        outline: [b, c, d, e, turn],
+        adjoining: { 4: link },
+        faces: { 0: 'fpw', 1: 'Bfpf', 2: 'wwDwpB', 3: 'fpww', 4: '.' },
+      })(k, site)
+    },
     // Three free-standing blocks between the loop and the busway.
     w326978969: apartments({
       floors: 5,

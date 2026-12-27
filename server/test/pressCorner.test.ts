@@ -20,7 +20,7 @@ test('The four addresses keep distinct approaches without claiming either street
   for (const building of buildings) {
     const pos = building.view.slice(0, 2)
     assert.equal(streetViews.filter((s) => s.name === building.name).length, 1)
-    assert.equal(streetPreview(building.name)?.subject, building.name)
+    assert.equal(streetPreview(building.name), undefined)
     for (const address of [building.name, ...(building.aliases ?? [])]) {
       const place = resolveWaypoint(address)!
       assert.deepEqual(place, { name: building.name, pos })

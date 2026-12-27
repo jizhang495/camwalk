@@ -74,7 +74,7 @@ export const lamps: [at: At, s: number, o: number][] = [
   [gate, 13.4, 6.7],
   [parkside, 19, -4.9],
   [parkside, 33.6, 4.75],
-  [farEnd, 23, -4.8],
+  [farEnd, 25, -4.8],
 ]
 /** Beds with shrubs: the front line, its depth and its height. The planting lies to the right. */
 export const beds: [name: string, line: Vec2[], depth: number, height: number][] = [
@@ -155,9 +155,12 @@ export const beds: [name: string, line: Vec2[], depth: number, height: number][]
 export const pits: [at: At, s: number, S: number, o: number, O: number][] = [
   [parkside, 12.4, 16.4, 4.6, 6.2],
   [parkside, 24.8, 28.8, 4.6, 6.7],
-  [farEnd, 7.4, 11.2, -2.9, -1.4],
-  [farEnd, 13.4, 17.2, -2.95, -1.5],
-  [farEnd, 20, 23.6, -3, -1.6],
+  // Beyond Mill Park the north paving continues behind the 4.43 m
+  // raised edge. Fit the three pits to that band and keep the lamp
+  // beyond the last hedge. The limes share this line in streetTrees.ts.
+  [farEnd, 7.4, 11.2, -5.72, -4.58],
+  [farEnd, 13.4, 17.2, -5.72, -4.58],
+  [farEnd, 20, 23.6, -5.72, -4.58],
 ]
 /** Round brick planters in the plaza, each with a mapped tree. */
 export const planters: [x: number, z: number, r: number][] = [

@@ -18,6 +18,11 @@ const quad = (at: Frame, name: string, [u, U]: Vec2, [v, V]: Vec2, height: numbe
 export const cintra = frame([760, 703.5], [-0.4667, -0.8842])
 export const cintraWide = 28.5
 export const cintraDeep = 15.3
+const house = quad(cintra, 'cintra', [0, cintraWide], [-cintraDeep, 0], 19)
+// The party wall with w169704335 is up to 8 cm inside the rectangular
+// model. Share its mapped ends so the atlas's even–odd fill leaves no slit.
+const [southRear, northRear, , southFront] = house[1]
+export const cintraOutline: Vec2[] = [southRear, northRear, [737.2, 683.4], [746.7, 678.3], southFront]
 /** Railings at the back of the footway, which runs at a slight angle to the front. */
 export const edge = (u: number) => cintra(u, 4.75 - u * 0.0255)
 export const gate = { middle: 14.53, half: 2.9 }
@@ -82,7 +87,7 @@ export default {
     ['rails-end', [cintra(cintraWide - 0.1, 0.2), edge(cintraWide - 0.1)], 0.15, 1.2],
   ],
   solids: [
-    quad(cintra, 'cintra', [0, cintraWide], [-cintraDeep, 0], 19),
+    house,
     quad(cintra, 'steps', [middle - half, middle + half], [0, 2.75], 1.5),
     ...piers.map((at, i) =>
       quad((u, v) => [at[0] + u, at[1] + v], 'pier' + i, [-0.35, 0.35], [-0.35, 0.35], 2.4)

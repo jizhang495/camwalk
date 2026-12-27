@@ -1,6 +1,6 @@
 # College and courtyard arrivals in the eastern centre
 
-Checked 18 December 2026 against the [core extract](../../client/src/geo/city.json) and the sources below. The [stop list](../../client/src/geo/eastCourtStops.ts) extends the [campus arrivals](campus-approaches.md). Search and the map keep each original name and pin. Walk, teleport and entrance preview use the same street camera. **Exterior only** means the walk ends outside the gate. Access beyond it can be restricted.
+Checked 18 December 2026 against the [core extract](../../client/src/geo/city.json) and the sources below. The [stop list](../../client/src/geo/eastCourtStops.ts) extends the [campus arrivals](campus-approaches.md). Search and the map keep each original name and pin. Walking and teleportation use the same street camera. **Exterior only** means the walk ends outside the gate. Access beyond it can be restricted.
 
 ## Sidney Sussex College
 

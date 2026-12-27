@@ -22,6 +22,10 @@ import type { StreetStudy } from '../streetStudies'
 // which the photographs show at an angle. Doors which are hidden behind cars and
 // bushes, w136107232, w166456172, all backs, the heights of the lodge and what
 // has been repainted since the photographs.
+// Google Street View, April 2026, shows two dark-framed lights on each steep front
+// pitch, estimated at 28% and 72% across, three fifths of the way up. Carlyle, then Alpha:
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=NJKRIOoJNYu-YIOszfaLSA&heading=317&pitch=19
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=xoL-JUsZQlcwYaOvsAKR6Q&heading=57&pitch=19
 
 const alpha = 'w3994576'
 const red = 'brick:#94604c',
@@ -97,8 +101,10 @@ export default {
                 bay: castle,
                 ridge: 9.1,
                 knee: [1.7, 0.6],
-                roofLights: [0.3, 0.7],
-                loft: ['lights'],
+                roofLights: [
+                  { at: 0.28, slope: 'lower', up: 0.6 },
+                  { at: 0.72, slope: 'lower', up: 0.6 },
+                ],
               },
               5: { paint: green, bay: castle },
               6: { paint: ink, eaves: 6.2, ridge: 7.7, lintel: stone, bay: castle, heads: [2.6, 5.5] },
@@ -424,7 +430,10 @@ export default {
                 lower: [[0.66, 1.02, 1]],
                 ridge: 9.1,
                 knee: [1.7, 0.6],
-                loft: ['lights'],
+                roofLights: [
+                  { at: 0.28, slope: 'lower', up: 0.6 },
+                  { at: 0.72, slope: 'lower', up: 0.6 },
+                ],
               },
               1: {
                 yard: false,

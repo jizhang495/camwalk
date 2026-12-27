@@ -365,8 +365,12 @@ export type HomeOptions = Extra & {
   juliet?: 'glass' | 'bars' | Hex | `glass:${Hex}`
   /** Panels on the front wall: centre as for a window, width, bottom, top and finish. Windows stay open. */
   patches?: [at: number, wide: number, low: number, high: number, finish: Finish][]
-  /** Centres of the roof lights from the left of the front, where `loft` has other places or numbers. */
-  roofLights?: number[]
+  /**
+   * Centres from the left of the front, where `loft` has other places or numbers.
+   * On a mansard, select the steep lower or shallow upper slope for each light.
+   * `up` is the fraction up that slope, halfway by default.
+   */
+  roofLights?: (number | { at: number; slope: 'lower' | 'upper'; up?: number })[]
   garden?: Edging
   /** Between two front gardens. A board fence beside walls and railings, otherwise as `garden`. */
   divider?: Exclude<Edging, 'open' | 'none' | 'paved'>

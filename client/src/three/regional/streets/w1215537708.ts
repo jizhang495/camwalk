@@ -49,6 +49,9 @@ export default {
         canopy: 'hood',
       },
     ],
+    // Brick Barn, inspected 13 August 2024 (report above, pp. 102, 109).
+    // Zinc stands in for the new metal roof. The extent of the timber
+    // cladding over the brickwork is unknown.
     [
       'w23438870',
       'store',
@@ -57,7 +60,7 @@ export default {
         eaves: 5.2,
         ridge: 6.8,
         roof: 'gable',
-        cover: 'slate:#686863',
+        cover: 'zinc:#686863',
         wall: 'brick:#a26347',
         bars: [{ edge: 3, deep: 8.85, more: [0.3, 0.3] }],
         piers: 0.16,

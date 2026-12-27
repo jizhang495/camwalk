@@ -89,6 +89,9 @@ const quays: Record<string, number> = {
   w148215550: 3, // Essex Building
   w148215563: 3.1, // south range, street tower
   r1999159: 1.87, // Cripps Building
+  // Broers Building. Keep its original bare-ground corner median.
+  // The Hauser Forum deck now carries the cell at the south-west corner.
+  w116077927: 9.827,
 }
 
 // Streamed terraces can supply a world-space roof height to Pip without

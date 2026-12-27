@@ -1,4 +1,5 @@
 import survey from './terrainData.json'
+import { hauserTerrain } from './hauserTerrain'
 import { settleLanding } from './landingTerrain'
 
 // The river is the vertical origin for every world pose. Only the offline
@@ -18,6 +19,15 @@ export const terrainGrids = survey.grids.map(({ x, z, step, width, height, paren
 }))
 
 type Grid = (typeof terrainGrids)[number]
+// Include one more parent cell north of the pond. The original inset
+// ends halfway down the square, too close to the head of the bridge.
+const forum = terrainGrids.find((g) => g.x === -1920 && g.z === -528 && g.step === 1)
+if (forum) {
+  const apron = terrainGrids[forum.parent].step
+  forum.z -= apron
+  forum.height += apron / forum.step
+}
+
 const decoded: Float32Array[] = []
 const digit = new Uint8Array(128).fill(255)
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
@@ -27,13 +37,12 @@ for (let i = 0; i < alphabet.length; i++) digit[alphabet.charCodeAt(i)] = i
 // only a few centimetres, so a single printable digit suffices.
 function decode(index: number) {
   const grid = terrainGrids[index]
-  const { width, height, step } = grid
-  const data = survey.grids[index].data
+  const { width, height, step, z: north, data } = survey.grids[index]
   const levels = new Float32Array(width * height)
   let p = 0
   for (let j = 0; j < height; ++j) {
     let units = 0
-    const z = grid.z + j * step
+    const z = north + j * step
     for (let i = 0; i < width; ++i) {
       let value = 0,
         shift = 0,
@@ -53,6 +62,7 @@ function decode(index: number) {
     }
   }
   if (p !== data.length) throw Error('Terrain grid dimensions do not match survey')
+  if (grid === forum) return (decoded[index] = hauserTerrain(grid, levels, (x, z) => sample(grid.parent, x, z)))
   return (decoded[index] = levels)
 }
 

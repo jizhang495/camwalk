@@ -16,6 +16,7 @@ import {
   paintWall,
   paintWindow,
   plinthHigh,
+  room,
   type Hole,
 } from './homeFronts'
 import { paintGarden } from './homeGarden'
@@ -425,7 +426,25 @@ function finishOf(plan: HomePlan, block: Block, edge: Edge): (y: number) => Coat
   return (y) => (y > split ? b : a)
 }
 
-function paintBlock(k: Kit, plan: HomePlan, block: Block) {
+// Fit the same recess with a single plane. The frame meets the panes
+// edge to edge, without a second surface just behind the glass.
+function distantWindow(k: Kit, { options, seed }: HomePlan, { x, w, low, top, deep, lights }: Hole) {
+  const left = x - w / 2
+  const frame = options.frame ?? '#eeece4'
+  const bar = Math.min(0.065, w / (3 * lights), (top - low) / 3)
+  const pitch = (w - bar) / lights
+  const n = seed + Math.round(x * 7 + low * 3)
+  // paintWall allows a centimetre below the sill.
+  sheet(k, left, left + w, low - 0.01, low + bar, -deep, frame)
+  sheet(k, left, left + w, top - bar, top, -deep, frame)
+  for (let i = 0; i <= lights; i++) {
+    const l = left + i * pitch
+    sheet(k, l, l + bar, low + bar, top - bar, -deep, frame)
+    if (i < lights) sheet(k, l + bar, l + pitch, low + bar, top - bar, -deep, room(n + i))
+  }
+}
+
+function paintBlock(k: Kit, plan: HomePlan, block: Block, distant: boolean) {
   const { options, far, datum } = plan
   const inStreet = k.scope === 'district'
   const { wing } = block
@@ -515,6 +534,10 @@ function paintBlock(k: Kit, plan: HomePlan, block: Block) {
       if (options.imposts && street && !far)
         for (const o of holes) if (/round|arch/.test(o.kind)) paintImposts(k, o, w, options.imposts)
       for (const o of holes) {
+        if (distant && o.kind === 'window' && o.lights > 0) {
+          distantWindow(k, plan, o)
+          continue
+        }
         if (
           options.thrift &&
           !far &&
@@ -895,7 +918,33 @@ function paintStacks(k: Kit, plan: HomePlan) {
   }
 }
 
-function paintPipes(k: Kit, plan: HomePlan) {
+// The pipe's position along the front can miss a slanted or stepped rear
+// wall. Keep it on the nearest stretch with eaves above it.
+function rearPipe(roof: ReturnType<typeof paintRoof>, u: number, shared: boolean) {
+  if (!roof) return
+  let best: { x: number; v: number; nx: number; nv: number; out: number } | undefined
+  for (const { edge, p, q, out } of roof) {
+    if (edge.face !== 'rear') continue
+    const { p: a, q: b } = edge
+    const w = lengthOf(edge)
+    if (w < 0.15) continue
+    const du = (b[0] - a[0]) / w,
+      dv = (b[1] - a[1]) / w
+    // Mitres can shorten either end of the roof edge. Measure the common
+    // span along the wall. Only an actual party line needs no corner inset.
+    const from = Math.max(0, (p[0] - a[0]) * du + (p[1] - a[1]) * dv)
+    const to = Math.min(w, (q[0] - a[0]) * du + (q[1] - a[1]) * dv)
+    if (to - from < 0.1) continue
+    const margin = shared && Math.abs(a[0] - u) < 1e-6 ? 0 : Math.min(0.1, (to - from) / 2)
+    const s = Math.max(from + margin, Math.min(to - margin, (u - a[0]) / du))
+    const x = a[0] + s * du,
+      v = a[1] + s * dv
+    if (!best || Math.abs(x - u) < Math.abs(best.x - u)) best = { x, v, nx: dv, nv: -du, out }
+  }
+  return best
+}
+
+function paintPipes(k: Kit, plan: HomePlan, roof: ReturnType<typeof paintRoof>) {
   const { options, joined, wide, eaves, side } = plan
   const { overhang = 0.24 } = options
   const gutter = options.pipe ?? options.gutter ?? '#dedcd5'
@@ -913,44 +962,52 @@ function paintPipes(k: Kit, plan: HomePlan) {
   const party = joined[1] ? wide : joined[0] ? undefined : free
   const corner = joined[0] ? (joined[1] ? undefined : wide - 0.1) : joined[1] ? 0.1 : free
   const u = options.pipes === 'corner' ? corner : party
-  const run = (x: number, z: number, turn: number) => {
-    // Swan neck back from the gutter, which hangs a little below the eaves.
-    const inner = Math.max(0.05, Math.min(wide - 0.05, x))
-    const top = roofHeight(plan.main.planes, [inner, -z - turn * overhang]) - 0.09
+  const run = (x: number, v: number, nx: number, nv: number, out: number) => {
+    // The pipe and its swan neck stand off the wall along its outward normal.
+    const front = nv < 0
+    const inner = front ? Math.max(0.05, Math.min(wide - 0.05, x)) : x + nx * out
+    const top = roofHeight(plan.main.planes, [inner, v + nv * out]) - 0.09
     // It comes down in front of the wall between two bays.
-    if (turn > 0 && x === wide && plan.bay?.top === 'roof') {
+    if (front && x === wide && plan.bay?.top === 'roof') {
       const { shared, level } = bayRoof(plan, plan.bay)
       const foot = plan.bay.out + 0.055
       if (shared[1]) return k.cyl(x, (level - 0.14) / 2, foot, 0.034, 0.034, level - 0.14, gutter, 6)
     }
     // Between two small gables there is no gutter above the pipe.
-    if (turn > 0 && plan.bay?.top === 'gable' && plan.bay.storeys === 2) {
-      k.cyl(x, (top - 0.1) / 2, z + 0.055, 0.034, 0.034, top - 0.1, gutter, 6)
+    if (front && plan.bay?.top === 'gable' && plan.bay.storeys === 2) {
+      k.cyl(x, (top - 0.1) / 2, 0.055, 0.034, 0.034, top - 0.1, gutter, 6)
       return
     }
     // Down to the pavement, also where the street falls away from the floor of the row.
-    const foot = Math.max(-1.5, Math.min(0, terrainHeight(...toWorld(plan.frame, [x, -z])) - plan.datum))
-    k.cyl(x, (top - 0.25 + foot) / 2, z + turn * 0.055, 0.034, 0.034, top - 0.25 - foot, gutter, 6)
-    k.rod(x, top - 0.26, z + turn * 0.055, x, top, z + turn * (overhang + 0.02), 0.034, gutter, 6)
+    const foot = Math.max(-1.5, Math.min(0, terrainHeight(...toWorld(plan.frame, [x, v])) - plan.datum))
+    const px = x + nx * 0.055,
+      pz = -v - nv * 0.055
+    k.cyl(px, (top - 0.25 + foot) / 2, pz, 0.034, 0.034, top - 0.25 - foot, gutter, 6)
+    k.rod(px, top - 0.26, pz, x + nx * (out + 0.02), top, -v - nv * (out + 0.02), 0.034, gutter, 6)
   }
   if (u === undefined) return
-  run(u, 0, 1)
-  if (!plan.wings.some((w) => w.place === 'rear' && w.wing!.eaves > eaves - 1)) {
-    const back = Math.max(...plan.main.ring.map((p) => p[1]))
-    if (Math.abs(back - plan.depth) < 0.7) run(u, -back, -1)
-  }
+  run(u, 0, 0, -1, overhang)
+  // Omit the rear pipe beside a tall wing or where the whole back
+  // falls short of the planned roof depth.
+  if (plan.wings.some((w) => w.place === 'rear' && w.wing!.eaves > eaves - 1)) return
+  if (!plan.main.ring.some(([, v]) => Math.abs(v - plan.depth) < 0.7)) return
+  const back = rearPipe(roof, u, u === wide)
+  if (back) run(back.x, back.v, back.nx, back.nv, back.out)
 }
 
-export function paintHome(k: Kit, plan: HomePlan) {
+export function paintHome(k: Kit, plan: HomePlan, distant = false) {
   const { frame, options, far } = plan
   const inStreet = k.scope === 'district'
+  const simple = inStreet && distant && !far && !options.passage && !options.shop && !options.splay
   const lift = plan.datum - foundationLevel(plan.site)
   const yaw = Math.atan2(-frame.dz, frame.dx)
   k.at(frame.x, lift, frame.z, yaw, () => {
+    let eaves: ReturnType<typeof paintRoof> = undefined
     for (const block of [plan.main, ...plan.wings]) {
       if (block.ring.length < 3) continue
-      paintBlock(k, plan, block)
-      paintRoof(k, plan, block)
+      paintBlock(k, plan, block, simple)
+      const roof = paintRoof(k, plan, block)
+      if (block === plan.main) eaves = roof
     }
     if (inStreet) paintSeam(k, plan)
     const step = threshold(plan, inStreet)
@@ -967,7 +1024,7 @@ export function paintHome(k: Kit, plan: HomePlan) {
           paintBay(k, plan, bay, ground, heads)
       })
     paintStacks(k, plan)
-    if (!far) paintPipes(k, plan)
+    if (!far) paintPipes(k, plan, eaves)
     paintLoft(k, plan)
     if (options.dormers || options.rearDormers || options.upstand || options.juliet || options.patches)
       paintModern(

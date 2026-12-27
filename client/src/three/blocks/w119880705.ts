@@ -46,6 +46,7 @@ import {
   gableArch,
   lightWell,
   south,
+  southFront,
 } from '../regional/annsCourtPlan'
 import { yawOf } from '../streetPlan'
 import type { BuildingDetail } from './types'
@@ -60,9 +61,7 @@ import type { BuildingDetail } from './types'
 const eaves = 10.3,
   top = 11.3,
   roof: Slope = { foot: 0.62, low: 10.3, top: 3.4, high: 15.25 }
-/** Metres from the east end of the court front to the middle of each bay. */
-const bays = [3.7, 8.6, 13.45, 18.3, 23.2, 28.1, 33, 37.85]
-const doors = [1, 6]
+const { bays, doors } = southFront
 /** Chimney slabs, by their map position along the range. */
 const slabs = [-792, -784, -774, -764, -756.5]
 const attic: Dormer = {
@@ -110,7 +109,9 @@ function court(k: Kit, w: number, base: number, level: number) {
   const lights = upper(k, w, xs, (i) => i % 2 === 0)
   const ground = xs.map(
     (x, i): Light =>
-      doors.includes(i) ? light(x, 1.3, base, 2.75, 0, 1.3, russet) : light(x, 1.1, 0.9, 2.6, 0, 0.24)
+      doors.includes(i)
+        ? light(x, southFront.width, base, 2.75, 0, southFront.depth, russet)
+        : light(x, 1.1, 0.9, 2.6, 0, 0.24)
   )
   pierced(k, -w / 2, w / 2, base, top, russet, [...ground, ...lights])
   ground.forEach((o, i) => {

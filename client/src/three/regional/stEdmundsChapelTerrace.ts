@@ -441,7 +441,7 @@ function lens(k: Kit, [x, y, z]: P3, yaw: number) {
   })
 }
 
-export function chapelTerrace(k: Kit, foot: number) {
+export function* chapelTerrace(k: Kit, foot: number) {
   const base = Math.min(foot, -0.12)
   steps(k, base)
   // West of the porch. The taller wall stands on the line of the porch front.
@@ -514,7 +514,8 @@ export function chapelTerrace(k: Kit, foot: number) {
       Math.atan2(b * Math.cos(t), a * Math.sin(t))
     )
   }
-  planting(k)
+  yield
+  yield* planting(k)
 }
 
 const greens = ['#4c5f34', '#5d7040', '#3f522c', '#71804f'],
@@ -688,7 +689,7 @@ function olive(k: Kit, x: number, z: number, ground: number) {
 // Growth fills a bed from edge to edge: leaves crowd over a dark, swelling
 // surface and small daisies stand among them. Silver plants form a few drifts.
 // The first few sides of the ring, counted by coped, carry a coping.
-function growth(k: Kit, ring: Vec2[], coped: number, bloom: string) {
+function* growth(k: Kit, ring: Vec2[], coped: number, bloom: string) {
   const [west, north, east, south] = [Math.min, Math.max].flatMap((end) =>
     [0, 1].map((c) => end(...ring.map((p) => p[c])))
   )
@@ -723,6 +724,8 @@ function growth(k: Kit, ring: Vec2[], coped: number, bloom: string) {
     }
   const n = Math.round(185 * (east - west) * (south - north))
   for (let i = 0; i < n; i++) {
+    // The beds contain thousands of leaves. Pause in the college frame between batches.
+    if (i > 0 && i % 512 === 0) yield
     const root = at(west + (east - west) * part(i, 0.7549), north + (south - north) * part(i, 0.5698))
     if (!root || edge(root[0], root[2]) < 0.1) continue
     const [x, y, z] = root
@@ -750,11 +753,13 @@ function growth(k: Kit, ring: Vec2[], coped: number, bloom: string) {
   }
 }
 
-function planting(k: Kit) {
+function* planting(k: Kit) {
   // White daisies and low plants fill the beds, with a rose under each aisle
   // window. Places follow the photographs, sizes are estimated.
-  growth(k, westBed, 4, '#e9e4d6')
-  growth(k, eastBed, rampBack.length - 1, '#f4f1e8')
+  yield* growth(k, westBed, 4, '#e9e4d6')
+  yield
+  yield* growth(k, eastBed, rampBack.length - 1, '#f4f1e8')
+  yield
   // Clumps trail over the coping behind the ramp.
   for (const [x, z, r] of [
     [11.7, 17.45, 0.26],

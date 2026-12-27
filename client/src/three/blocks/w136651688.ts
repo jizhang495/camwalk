@@ -1,5 +1,5 @@
 import type { Vec2 } from '../../geo'
-import type { Kit } from '../kit'
+import { later, type Kit } from '../kit'
 import {
   buttress,
   coping,
@@ -137,7 +137,7 @@ function crossRoof(k: Kit, [w, e]: Vec2, n: number, s: number, eaves: number, ri
     )
 }
 
-function naveAndChancel(k: Kit) {
+function naveWalls(k: Kit) {
   roof(k, west, arch, [north, south], nave.eaves, nave.ridge, tile)
   const bays = (n: number, w: number) => Array.from({ length: n }, (_, i) => ((i + 0.5) * w) / n)
   // Clerestory over the aisle roofs.
@@ -169,7 +169,9 @@ function naveAndChancel(k: Kit) {
       gable(k, rake(w, nave.eaves, nave.ridge))
       k.box(w / 2, nave.ridge + 0.35, -0.14, 0.34, 0.5, 0.34, coping)
     })
+}
 
+function chancelWalls(k: Kit) {
   // Straight part of the chancel, then five sides of the apse under one roof.
   roof(k, arch, east, [north, south], chancel.eaves, chancel.ridge, tile)
   wall(k, [arch, south], [east, south], box(east - arch, 5, chancel.eaves))
@@ -595,12 +597,8 @@ const model: BuildingDetail = {
     if (points.length !== 16) return false
     const [x, z] = points[1]
     k.at(x, 0, z, yawOf(points[1], points[2]), () => {
-      naveAndChancel(k)
-      chapels(k)
-      aisles(k)
-      extension(k)
-      towerWalls(k)
-      steeple(k)
+      for (const paint of [naveWalls, chancelWalls, chapels, aisles, extension, towerWalls, steeple])
+        later(k, () => paint(k))
     })
     return true
   },

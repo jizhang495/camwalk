@@ -119,6 +119,10 @@ export type BlockOptions = RoofOptions & {
   sill?: string
   frame?: string
   glazing?: 'plain' | 'top' | 'bars'
+  /** A continuous frame behind the panes with applied bars in front. */
+  sheetFrames?: boolean
+  /** Open profiles for roof trim, downpipes and chimney pots. */
+  openProfiles?: boolean
   trim?: string
   gutter?: string
   crest?: string

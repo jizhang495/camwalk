@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Cavendish Building, west range",
+      "address": "Homerton College, Hills Road, Cambridge CB2 8PH",
+      "source": "https://www.openstreetmap.org/way/148113994",
+      "windows": "The 16 December 2026 extract identifies HOMERTON109 immediately west of Great Hall w148113986. Woodcock records red brick and Bath stone dressings in 2023, https://www.esc.cam.ac.uk/files/woodcock2023buildingstones.pdf#page=6."
+    },
+    {
+      "name": "The Tower",
+      "source": "https://www.homerton.cam.ac.uk/sites/default/files/2025-09/Whole-Newsletter-revised-23-Sep-25-compressed.pdf#page=33",
+      "windows": "The College’s 2025 Tower Tales describes the single tower and its coloured glass. The College gallery at https://www.universityrooms.com/en-GB/city/cambridge/college/homertoncambridge shows a polygonal red brick crown with a crenellated parapet and pointed lights. The slender green spire belongs to the Hall."
+    }
+  ],
+  "issues": [
+    "EA flight P_10771 on 11 December 2019 has 19 one-metre last returns over 19 m above terrain inside this outline. The highest is 22.51 m near (1248.25, 2002.49). The return cluster locates the tower at the east end of the lawn elevation. See https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_last_return_dsm/2022/1/TL4555.",
+    "The eight sides, diameter, glass colours, tracery and battlement spacing are estimates. The adjoining roof breaks, stacks, rear windows and doors are also approximate. Visitors use the College approach at the Mary Allan Building."
+  ],
+  "lastVerified": "2026-12-26"
+}

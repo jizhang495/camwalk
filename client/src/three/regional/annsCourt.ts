@@ -160,7 +160,8 @@ export function lantern(k: Kit, x: number, y: number, z: number, size = 1) {
 export function stoneDoor(k: Kit, o: Light, band: number, hoodAt: number, foot: number, walls: string) {
   const w = o.w + 2 * band
   for (const s of both) {
-    k.box(o.x + s * (o.w / 2 + band / 2), (o.spring + foot) / 2, 0.02, band, o.spring - foot, 0.2, dress)
+    // The stone ends at the face of the brick reveal.
+    k.box(o.x + s * (o.w / 2 + band / 2), (o.spring + foot) / 2, 0.06, band, o.spring - foot, 0.12, dress)
     // A raised outer fillet, as on the photographs.
     k.box(
       o.x + s * (w / 2 - 0.04),
@@ -172,7 +173,7 @@ export function stoneDoor(k: Kit, o: Light, band: number, hoodAt: number, foot: 
       dress
     )
   }
-  k.box(o.x, o.spring + band / 2, 0.02, w, band, 0.2, dress)
+  k.box(o.x, o.spring + band / 2, 0.06, w, band, 0.12, dress)
   k.box(o.x, (o.spring + band + hoodAt - 0.16) / 2, 0, w - 0.06, hoodAt - 0.16 - o.spring - band, 0.18, dress)
   k.box(o.x, hoodAt - 0.12, 0.08, w + 0.16, 0.08, 0.36, dress)
   k.box(o.x, hoodAt - 0.04, 0.12, w + 0.3, 0.08, 0.46, dress)

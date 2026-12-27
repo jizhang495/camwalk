@@ -143,7 +143,9 @@ export default {
         sizes: { W: [2.35, 1.62, 3] },
         bands: [[3.22, 0.125, 'gault:#d5bb92']],
         glazing: 'top',
-        canopy: 'slab',
+        // The main entrance facing the car park has no canopy or recess.
+        // https://www.accessable.co.uk/university-of-cambridge/madingley-rise/access-guides/greenwich-house
+        canopy: 'none',
         overhang: 0.28,
         solar: 10,
       },

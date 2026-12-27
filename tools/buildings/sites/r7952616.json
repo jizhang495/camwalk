@@ -3,8 +3,8 @@
     {
       "name": "Butterfield Café and Bar",
       "address": "Downing College, Regent Street, Cambridge",
-      "source": "https://www.dow.cam.ac.uk/current-students/college-spaces-and-facilities/lord-butterfield-cafe-and-bar",
-      "windows": "Downing identifies the café and student bar here."
+      "source": "https://dow.cam.ac.uk/current-students/catering",
+      "windows": "Downing’s timetable for November 2026 confirms the Lord Butterfield Café and student bar in this building. The college directs visitors to AccessAble for the entrance survey."
     },
     {
       "name": "Butterfield Building",
@@ -14,7 +14,12 @@
     {
       "name": "Entrance opposite the library",
       "source": "https://www.accessable.co.uk/downing-college/access-guides/the-butterfield-cafe-bar-inc-jcr",
-      "windows": "The access survey records two steps of 15 cm and a pair of doors with a clear opening of 1.28 m."
+      "windows": "AccessAble records two unsheltered 15 cm steps with treads of 30–45 cm opposite the library. The outer double doors open outwards and give 1.28 m clear. A second pair opens inwards with 1.16 m clear. A separate ramp on the left leads to an 84 cm opening."
+    },
+    {
+      "name": "Main steps and rear entrance",
+      "source": "https://www.rlpsurveyors.co.uk/portfolio_page/butterfield-building-cambridge/",
+      "windows": "The refurbishment team identifies stone steps at the front and a lit glass-block walkway to a new rear entrance. AccessAble locates the Junior Common Room entrance at the rear on the lower ground floor."
     },
     {
       "name": "Proposed student centre",
@@ -24,7 +29,8 @@
   ],
   "issues": [
     "The five bays, pale stone and pilasters are estimates. The survey of roof heights sets the parapet.",
-    "The model uses a level threshold and a 1.9 m door recess. The clear opening, inner doors and steps are simplified. The sign in the undated survey is omitted."
+    "The model uses 30 cm treads and a 1.28 m opening within the estimated 1.9 m surround. The door setback, glazing and handles are estimates. The inner lobby is omitted.",
+    "The side ramp and rear walkway lack surveyed positions and levels in the model. They remain omitted. The entrance lettering in the undated survey does not establish present public access, so the sign is left off and no interior route is assumed."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-27"
 }

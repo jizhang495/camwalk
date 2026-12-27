@@ -1,10 +1,9 @@
 import type { BlockOptions } from '../homeBlocks'
 import type { StreetStudy } from '../streetStudies'
 
-// The folded outer elevations on Turing Way and Ridgeway belong to the
-// 2018 north and west wings. The stairs at the bend meet the deck towards
-// the garden. Buff stock, concrete and bronze follow Maccreanor Lavington.
-// https://maccreanorlavington.com/projects/detail/nw-cambridge-ryle-yard
+// Maccreanor Lavington's northern corner and the shared three-storey
+// range along the Ridgeway. Buff stock, concrete and bronze.
+// https://www.maccreanorlavington.com/work/detail/nw-cambridge-ryle-yard/
 // EA 11 Dec 2019: w583164336 16.5–17.5 m, w501347122 10.4 m,
 // w501347120 16.7 m. Carry the same parapet round onto w583164335,
 // which lacks a fit. Use the map's storey counts. Bay patterns, gallery
@@ -93,6 +92,12 @@ export default {
         balcony: [1.33],
       },
     ],
+    // Witherford Watson Mann's south block. The 6 March 2018 account
+    // shows glazed red brick at the cutback and plum brick in the yard.
+    // Estimate the returns from the ends of w1153597160. The clear width
+    // and public access past the lift lobby remain unconfirmed.
+    // https://architecturetoday.co.uk/ryle-yard/
+    // https://wwmarchitects.co.uk/projects/northwest-cambridge
     [
       'w501347120',
       'cityFlats',
@@ -116,8 +121,10 @@ export default {
           7: ['s', '.'],
           8: ['wJF', 'wFL'],
           9: ['wF', 'wF'],
-          11: ['FRFF', 'XXDF'],
+          11: ['FRFF', 'FXDF'],
         },
+        clad: { 9: ['..', 'pp'], 11: ['....', 'rr..'] },
+        finishes: { r: 'brick:#963d42', p: 'brick:#6e3946' },
       },
     ],
   ],

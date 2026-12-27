@@ -146,6 +146,7 @@ function ground(k: Kit, w: number, count: number, front: boolean, west: boolean)
     const x = edge(i) + step / 2 - w / 2
     const portal = (front && i === 5) || (west && (i === 4 || i === 5))
     const lobby = front && i === 1
+    const tavern = front && (i === 3 || i === 4)
     const shop = front || west
     const shade = step - 0.58
     const finish = shop ? stone : buff
@@ -161,6 +162,14 @@ function ground(k: Kit, w: number, count: number, front: boolean, west: boolean)
     if (portal) {
       cycleEntrance(k, x, shade, front)
       continue
+    }
+    // Unit 1 faces the square immediately west of the pedestrian stair.
+    // Keep the brick returns behind the glass and the pavement clear.
+    // https://brickslips.co.uk/case-studies/station-tavern-cambridge-uk/
+    if (tavern) {
+      for (const s of [-1, 1]) {
+        k.box(x + s * (shade / 2 - 0.2), 1.65, -0.97, 0.4, 3.3, 0.19, 'brick:#a75f46')
+      }
     }
     if ((front && i < 3) || (west && i >= count - 2)) {
       for (const s of [-1, 1]) {
@@ -181,6 +190,10 @@ function ground(k: Kit, w: number, count: number, front: boolean, west: boolean)
     face(k, x, 3.755, z + 0.08, shade, 0.757, frame)
     if (lobby || (front && i === 3) || (west && i === 3)) courtDoors(k, x, z + 0.103, frame)
     if (lobby) k.sign(x, 3.699, z + 0.1, 1.32, 0.594, 'ibis', 'transparent', '#fff8ee', 0, { height: 0.95 })
+    if (tavern) {
+      const name = i === 3 ? 'STATION TAVERN' : 'No. 2 THE SQUARE'
+      k.sign(x, 3.699, z + 0.1, i === 3 ? 3.6 : 2.72, 0.45, name, 'transparent', '#f8eedb', 0)
+    }
   }
   k.box(0, base - 0.05, -0.39, w, 0.19, 0.95, stone)
 }

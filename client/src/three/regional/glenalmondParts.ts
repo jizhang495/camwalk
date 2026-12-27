@@ -50,6 +50,11 @@ function balcony(k: Kit, x: number, y: number, w: number) {
 type Range = {
   floors: number
   height: number
+  // A stepped block keeps one street datum. Draw a range within it and
+  // expose each party wall only above the roof of its neighbour.
+  outline?: Vec2[]
+  adjoining?: Record<number, number>
+  doorHead?: number
   // Edges in map order. D marks a shared entrance with a stair above it,
   // B an open balcony, p a panel next to the window, f a taller opening.
   faces: Record<number, string>
@@ -62,6 +67,9 @@ type Range = {
 export function apartments({
   floors,
   height,
+  outline,
+  adjoining,
+  doorHead,
   faces,
   accents = [],
   plaster = 'plaster:#ecebe4',
@@ -70,13 +78,18 @@ export function apartments({
 }: Range) {
   return (k: Kit, site: Feature) => {
     const step = height / floors
-    cap(k, site, height)
+    cap(k, outline ? { ...site, points: outline } : site, height)
     const draw = (ring: Vec2[], inside: boolean) => {
       walls(
         k,
         site,
         height,
         (face, base, edge) => {
+          const neighbour = inside ? undefined : adjoining?.[edge]
+          if (neighbour !== undefined) {
+            if (neighbour >= height) return
+            base = neighbour
+          }
           const { w } = face
           const repeat = inside ? court : 'wf'
           const n = w < 2.6 ? 0 : Math.max(1, Math.round(w / 3.6))
@@ -101,7 +114,8 @@ export function apartments({
                 pitch * (mark === 'p' ? 0.46 : 0.72),
                 mark === 'w' ? 1.45 : mark === 'p' ? 1.26 : 2.48
               )
-              const rise = foot + step - 0.42 - sill
+              const head = entry && doorHead !== undefined ? doorHead : foot + step - 0.42
+              const rise = head - sill
               if (rise <= 0.25) continue
               holes.push({
                 x,
@@ -119,11 +133,11 @@ export function apartments({
                 if (strip > 0.05)
                   panel(k, x + (width + strip) / 2, (sill + foot + step - 0.42) / 2, 0.012, strip, rise, colour)
               }
-              if (entry) k.box(x, foot + step - 0.29, 0.59, width + 0.48, 0.12, 1.24, silver)
+              if (entry) k.box(x, head + 0.13, 0.59, width + 0.48, 0.12, 1.24, silver)
               if (deck) balcony(k, x, foot + 0.11, Math.min(3.25, pitch - 0.14))
             }
           }
-          if (crown) {
+          if (crown && base < height - step) {
             const split = height - step
             pierced(
               k,
@@ -139,13 +153,13 @@ export function apartments({
               crown,
               holes.filter((o) => o.y >= split)
             )
-          } else pierced(k, [-w / 2, w / 2], [base, height], plaster, holes)
+          } else pierced(k, [-w / 2, w / 2], [base, height], crown ?? plaster, holes)
           panel(k, 0, height - 0.075, 0.022, w, 0.15, silver)
         },
         ring
       )
     }
-    draw(site.points, false)
+    draw(outline ?? site.points, false)
     for (const ring of site.holes ?? []) draw(ring, true)
   }
 }

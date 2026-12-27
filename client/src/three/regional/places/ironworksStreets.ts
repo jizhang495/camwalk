@@ -6,7 +6,7 @@ import { clump } from '../../plants'
 import { length, yawOf } from '../../streetPlan'
 import { panel } from '../../wallPanel'
 import { face } from '../eddingtonGround'
-import { raisedFootway } from '../footways'
+import { droppedKerb, raisedFootway } from '../footways'
 import { parkedCar } from '../parking'
 import type { Place } from '../placePainters'
 import { along, boardFence, cycleStand, gardenWall, lampColumn, pave, shrub, type P3 } from '../placeParts'
@@ -57,6 +57,8 @@ const half = 2.95,
   back = 4.43
 /** The dark carriageway covers the paler one of the map, and paint covers both. */
 const top = -0.003
+// Keep the overlaid flags below the -9 mm carriageway of a crossing road.
+const cover = (y: number) => y + (y < droppedKerb + 0.001 ? 0.003 : 0.006)
 
 /**
  * Asphalt and a pale kerb over a raised footway. The kerb of the map is wider
@@ -64,9 +66,9 @@ const top = -0.003
  */
 function footway(k: Kit, f: Feature, i: number, side: number, s: Section, own = false) {
   raisedFootway(f, i, side, s, { tri() {} }, (a, b, c, d) => {
-    const at = (p: P3, q: P3, t: number, up = 0.006): P3 => [
+    const at = (p: P3, q: P3, t: number): P3 => [
       p[0] + (q[0] - p[0]) * t,
-      p[1] + (q[1] - p[1]) * t + up,
+      cover(p[1] + (q[1] - p[1]) * t),
       p[2] + (q[2] - p[2]) * t,
     ]
     const stone = (own ? 0.13 : 0.17) / 1.48
@@ -75,7 +77,7 @@ function footway(k: Kit, f: Feature, i: number, side: number, s: Section, own = 
       face(k, p, q, r, finish)
       face(k, p, r, v, finish)
     }
-    const flat = Math.max(a[1], d[1]) < -0.036
+    const flat = Math.max(a[1], d[1]) < droppedKerb + 0.001
     // Only the south side of Hazell Street has a kerb without a break at a junction.
     band(0, stone, flat && (side < 0 || own || f.id === 'w1024284329') ? tarmac : concrete)
     band(stone, 1, walk)
@@ -120,7 +122,7 @@ function apron(k: Kit, s: Section, side: number, [from, to]: Vec2, [near, far]: 
 /** Asphalt behind a footway where it ramps from the level of a junction up to its full height. */
 function rampBack(k: Kit, s: Section, side: number, low: number, high: number, far: number) {
   const spots: P3[] = [
-    [low, back, -0.031],
+    [low, back, cover(droppedKerb)],
     [low, far, -0.004],
     [high, far, -0.004],
     [high, back, 0.066],

@@ -14,6 +14,94 @@ export type KerbFit = {
 }
 
 export const residentialKerbs: Record<string, KerbFit | undefined> = {
+  // Fisher Street from Carlyle Road to Victoria Road. The rear corner of
+  // the New Chesterton Institute (w136615541) meets the mapped axis 25.8 m
+  // past Searle Street. Fit both walks between the houses and the club.
+  // The two roads share kerb positions of −4.25 m and +0.65 m at Searle.
+  // See the survey and estimated pavement widths in streets/w3994569.
+  w3994569: {
+    kerbs: [
+      [0, 0],
+      [-1.6, -2],
+    ],
+    bends: {
+      0: [
+        [11.8, -1.14, -1.14],
+        [17.2, -1.6, -1.6],
+        [21.6, -2.28, -2.28],
+        [28.9, -2.2, -2.2],
+      ],
+    },
+  },
+  w45075888: {
+    kerbs: [
+      [-1.8, -1.8],
+      [0, 0],
+    ],
+    bends: {
+      0: [
+        [4.4, -2.1, -2.35],
+        [13.8, -0.63, -1.1],
+        [19.3, -0.75, -1.92],
+        [25.8, -1.85, -3.66],
+        [34, -0.5, -1.4],
+        [42, 0, 0],
+        [47, 0, 0],
+        [55.4, -0.58, -1.15],
+        [70, -0.65, -1],
+      ],
+    },
+  },
+
+  // Lower Searle Street. Follow the six stepped-back gault fronts from
+  // w158220591 to w175576353. Keep the southern boundary walls in place.
+  w45075887: {
+    kerbs: [
+      [0, 0],
+      [0.9, 0],
+      [0.9, 0],
+    ],
+    bends: {
+      0: [
+        [151, 0, 0],
+        [156, 0.5, 0],
+        [161, 0.72, 0],
+        [172, 0.9, 0],
+      ],
+    },
+  },
+
+  // York Street at St Matthew's Piece and Sleaford Street at Vera's Way. The Beehive
+  // transport assessment (Waterman, August 2024, §3.5) gives both walks as about 1.5 m.
+  // https://www.greatercambridgeplanning.org/media/gjjddyy2/cd247a-appendix-131a-transport-assessment-part-1.pdf#page=21
+  // Estimate short curves either side of the mapped bends. Move both edges together
+  // to retain the road and pavement widths. Finish short of the drive on York Street.
+  w3987016: {
+    kerbs: [undefined, undefined, undefined, undefined, undefined, [0, 0], [0.17, 0.17], [0, 0]],
+    bends: {
+      5: [
+        [13.31, 0, 0],
+        [14.81, 0.04, 0.04],
+      ],
+      6: [
+        [1.5, 0.04, 0.04],
+        [3, 0, 0],
+      ],
+    },
+  },
+  w3128391: {
+    kerbs: [undefined, undefined, undefined, undefined, undefined, [0, 0], [0.28, 0.28], [0, 0]],
+    bends: {
+      5: [
+        [5.96, 0, 0],
+        [7.71, 0.07, 0.07],
+      ],
+      6: [
+        [1.75, 0.07, 0.07],
+        [3.5, 0, 0],
+      ],
+    },
+  },
   // Sidgwick Avenue before Newnham College. The mapped line runs close to the south side, only
   // 2.8 m from the Buttery. Bring that kerb in for the pavement and the planes, as in
   // https://www.geograph.org.uk/photo/5525372 (2017), with 4.6 m or more of road left.

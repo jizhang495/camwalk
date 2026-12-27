@@ -1016,23 +1016,21 @@ const greens = [
   ['#f4eca6', '#e6ea96', '#d6dc90'],
   ['#8fae92', '#a4bd9e', '#7c9a82'],
 ]
-function planting(k: Kit) {
-  for (const [a, b, depth, height] of hedges) hedge(k, [a, b], height, depth, shades[4])
+function sunkenBed(k: Kit, bed: Vec2[], n: number, seed: number) {
   // Dense shrubs, silver lavender, grasses and red-hot pokers cover nearly
   // all the soil in the photographs from the library and the terrace.
   const lavender = spike(0.13, 0.022, '#8d7ba6'),
     poker = spike(0.24, 0.034, '#dd5f2c')
-  for (const [bed, n, seed] of [
-    [sunken, 118, 17],
-    [sunkenNorth, 60, 29],
-  ] as const)
-    scatter(bed, n, seed, 0.42, (x, z, i, r) => {
-      if (i % 8 === 0) mound(k, x, z, 0.74, 0.92, greens[(i / 8) % 4], r, { n: 56, size: 0.42 })
-      else if (i % 2 === 0) mound(k, x, z, 0.64, 0.36 + r(0.16), greens[(i / 2) % 4], r)
-      else if (i % 8 === 1) tuft(k, x, z, 0.55, '#98a582', lavender, 15)
-      else if (i % 8 === 3) tuft(k, x, z, 0.92, '#5e7f41', poker, 15)
-      else tuft(k, x, z, i % 8 === 5 ? 0.62 : 0.8, i % 8 === 5 ? '#6f9150' : '#8d9a55', undefined, 15)
-    })
+  scatter(bed, n, seed, 0.42, (x, z, i, r) => {
+    if (i % 8 === 0) mound(k, x, z, 0.74, 0.92, greens[(i / 8) % 4], r, { n: 56, size: 0.42 })
+    else if (i % 2 === 0) mound(k, x, z, 0.64, 0.36 + r(0.16), greens[(i / 2) % 4], r)
+    else if (i % 8 === 1) tuft(k, x, z, 0.55, '#98a582', lavender, 15)
+    else if (i % 8 === 3) tuft(k, x, z, 0.92, '#5e7f41', poker, 15)
+    else tuft(k, x, z, i % 8 === 5 ? 0.62 : 0.8, i % 8 === 5 ? '#6f9150' : '#8d9a55', undefined, 15)
+  })
+}
+
+function entranceBed(k: Kit) {
   // Boulders and railway sleepers hold the planted bank below the path.
   const rock = rng(41)
   for (const [x, z] of [
@@ -1071,6 +1069,9 @@ function planting(k: Kit) {
     [-562.9, -963.3],
   ])
     fern(k, x, z, 0.62 + ((x * 7) % 1) * 0.12, '#e9e6a0')
+}
+
+function parkingBeds(k: Kit) {
   bayBeds.forEach((bed, n) => {
     const r = rng(60 + n)
     trail(k, bed, 0.5, greens[1], r)
@@ -1078,8 +1079,9 @@ function planting(k: Kit) {
       mound(k, x, z, 0.5, 0.52 + (i % 3) * 0.07, greens[1], r, { n: 32, size: 0.33 })
     )
   })
-  lawsWall(k)
-  driveBank(k)
+}
+
+function norfolkBed(k: Kit) {
   // Bed along the south front, up to the tarmac.
   const [first, second] = norfolkDoors
   for (const [from, to, deep] of [
@@ -1100,9 +1102,6 @@ function planting(k: Kit) {
         )
     }
   }
-  orchardFlowers(k)
-  flatsBorder(k)
-  weepingCherry(k)
 }
 
 // Small shrubs trail over the coping of the low wall before the Laws Building
@@ -1779,7 +1778,20 @@ const layers = [
   lampPosts,
   signs,
   entrance,
-  planting,
+  // Each bed has its own seed. Pause between them without changing the planting.
+  (k: Kit) => {
+    for (const [a, b, depth, height] of hedges) hedge(k, [a, b], height, depth, shades[4])
+  },
+  (k: Kit) => sunkenBed(k, sunken, 118, 17),
+  (k: Kit) => sunkenBed(k, sunkenNorth, 60, 29),
+  entranceBed,
+  parkingBeds,
+  lawsWall,
+  driveBank,
+  norfolkBed,
+  orchardFlowers,
+  flatsBorder,
+  weepingCherry,
   sunkenGarden,
   furniture,
   millennium,

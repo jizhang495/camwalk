@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { city } from '../../client/src/geo'
-import { region } from '../../client/src/geo/region'
+import { surveyedBuildings } from '../../client/src/geo/region'
 import { regionalHeight } from '../../client/src/geo/regionalHeights'
 import survey from '../../client/src/geo/regionalHeights.json'
 
 test('Regional roof samples stay keyed to mapped outlines and retain only qualified gable axes', () => {
-  const footprints = new Map(region.buildings.map((b) => [b.id, b]))
+  const footprints = new Map(surveyedBuildings.map((b) => [b.id, b]))
   for (const b of city.buildings) assert.equal(regionalHeight(b.id), undefined, b.id)
   let level = 0,
     gables = 0,

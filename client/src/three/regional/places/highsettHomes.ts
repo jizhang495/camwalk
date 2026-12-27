@@ -101,7 +101,7 @@ function* garageCourt(k: Kit) {
 function* gardens(k: Kit) {
   for (const [name, line, depth, height] of hedges) {
     // The north end of No. 59 shades the copper beech. Allow for the dark foliage scan.
-    hedge(k, line, height, depth, name === 'beech' ? '#e39b84' : name === 'path' ? '#7f9450' : '#6b8a52')
+    hedge(k, line, height, depth, name === 'beech' ? '#fac39d' : name === 'path' ? '#7f9450' : '#6b8a52')
     yield
   }
   // A flagged way across the lawn between 68 to 76 and the two-storey houses.

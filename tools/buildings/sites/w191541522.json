@@ -2,11 +2,24 @@
   "frontages": [
     {
       "name": "29 Bridge Street",
+      "address": "29 Bridge Street, Cambridge CB2 1UJ",
       "source": "https://commons.wikimedia.org/wiki/File:29_Bridge_Street,_Cambridge.jpg",
       "windows": "Smb1001’s view of 14 August 2022 shows one sash a floor with iron baskets, incised plaster panels, the flat dormer in a tiled mansard and the dark blue shopfront lettered Typically British."
+    },
+    {
+      "name": "29 Bridge Street",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126263",
+      "windows": "Historic England places No. 29 on the north-east side. The single window axis, nineteenth-century sashes, one dormer and tiled mansard distinguish the narrow house from its neighbours."
+    },
+    {
+      "name": "29 Bridge Street",
+      "source": "https://www.u3ac.org.uk/wp-content/uploads/2025/06/Programme-website.pdf#page=2",
+      "windows": "The University of the Third Age in Cambridge’s 2025–26 programme gives directions to its door at 27–28, naming Typically British on one side and the closed restaurant on the other. This agrees with the name on No. 29 in the 2022 photograph."
     }
   ],
   "issues": [
-    "The front is 5.1 m wide by the photograph and the 2022 lidar surface, against 3.6 m in the map, so it takes 0.9 m of the plot of No. 30 and 0.6 m of 27–28. The back is an estimate. No source of 2025 or 2026 confirms the shop, so its board is blank in the dark blue of 2022."
-  ]
+    "The front is 5.1 m wide by the photograph and the 2022 lidar surface, against 3.6 m in the map, so it takes 0.9 m of the plot of No. 30 and 0.6 m of 27–28. The back is an estimate.",
+    "The board keeps its 2022 blue. The lettering style and size are estimates. The later directions confirm the name only."
+  ],
+  "lastVerified": "2026-12-26"
 }

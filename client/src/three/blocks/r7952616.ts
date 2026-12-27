@@ -7,8 +7,9 @@ import type { BuildingDetail } from './types'
 // Downing College dates the start of Quinlan Terry’s Butterfield Building to
 // October 1987. Caruso St John describes its 2021 replacement scheme as unbuilt.
 // Outline: OpenStreetMap. Eaves, parapet and ridge: Environment Agency 1 m lidar.
-// The pale stone, pilasters and openings are estimates. The model simplifies
-// the stepped double entrance recorded in the access survey.
+// The pale stone, pilasters and window sizes are estimates. The access survey
+// gives the clear door width and two unsheltered steps opposite the library.
+// https://www.accessable.co.uk/downing-college/access-guides/the-butterfield-cafe-bar-inc-jcr
 // https://carusostjohn.com/projects/downing-college-student-centre/
 const stone = 'portland:#efe5d1',
   dressed = 'portland:#e2d6b8',
@@ -31,7 +32,7 @@ const model: BuildingDetail = {
           run = Math.hypot(q[0] - p[0], q[1] - p[1])
         const centres = long ? [0, 1, 2, 3, 4].map((j) => 0.25 + (j + 0.5) * pitch) : [run / 2]
         const holes = centres.map((x, j) =>
-          i === 0 && j === 2 ? opening(x, 1.9, foot, 2.95, 0.2) : opening(x, 1.4, 0.7, 2.95, 0.16)
+          i === 0 && j === 2 ? opening(x, 1.9, foot, 2.95, 0.41) : opening(x, 1.4, 0.7, 2.95, 0.16)
         )
         wall(k, p, q, [foot, 4.5], stone, {
           holes,
@@ -55,12 +56,28 @@ const model: BuildingDetail = {
                 ledge(k, o.x, o.sill, o.w + 0.2, dressed)
                 continue
               }
-              lattice(k, { ...o, sill: 2.3 }, 4, 1, joinery)
-              for (const s of [-1, 1]) {
-                k.box(o.x + s * 0.48, 1.05, -0.16, 0.92, 2.5, 0.06, '#3d4a45')
-                panel(k, o.x + s * 0.48, 1.45, -0.12, 0.6, 1.2, 'glass:#4b565c')
+              // Two 30 cm treads from the face of the doors. The lower
+              // nosing ends 25 cm beyond the wall, inside the walker radius.
+              const rise = 0.15,
+                tread = 0.3,
+                leaf = 1.28 / 2,
+                jamb = o.w / 2 - leaf,
+                face = 0.06 - o.depth,
+                head = 2.4,
+                h = head - 2 * rise
+              for (const i of [0, 1]) {
+                const top = (2 - i) * rise
+                k.box(o.x, (foot + top) / 2, face + (i + 0.5) * tread, o.w, top - foot, tread, dressed)
               }
-              k.box(o.x, (foot + 0.08) / 2, -0.03, o.w, 0.08 - foot, 0.34, dressed)
+              lattice(k, { ...o, sill: head }, 4, 1, joinery)
+              for (const s of [-1, 1]) {
+                const x = o.x + (s * leaf) / 2,
+                  y = head - h / 2
+                k.box(o.x + s * (leaf + jamb / 2), y, face - 0.03, jamb, h, 0.06, dressed)
+                k.box(x, y, face - 0.03, leaf, h, 0.06, '#3d4a45')
+                panel(k, x, 1.55, face + 0.01, leaf - 0.2, 1.2, 'glass:#4b565c')
+                k.box(o.x + s * 0.065, 1.34, face + 0.025, 0.025, 0.28, 0.05, 'metal:#b69c6b')
+              }
             }
             // The plinth stops at the door case
             const door = holes.find((o) => o.sill < 0),

@@ -2,15 +2,17 @@ import type { BlockOptions } from '../homeBlocks'
 import type { StreetStudy } from '../streetStudies'
 
 // Ridgeway Corner. Stanton Williams, Lot 2: buff plinth, horizontal
-// stone ledges and pale upper walls. RIBA regional awards, 2021.
+// stone ledges and a grid of pale brick above the plinth. RIBA East,
+// 2021, and the masonry contractor distinguish the piers from the ledges.
 // https://www.ribaj.com/buildings/regional-awards-shortlist-2020-east-stanton-williams-key-worker-housing-eddington-cambridge/
+// https://pmwhitlockltd.co.uk/lot-2-north-west-cambridge-development/
 // https://jlg-london.com/Eddington-Cambridge
 // EA flight 11 Dec 2019 gives 18.1 m to the roof of 2B and 15.3–18.9
 // for 2C. Treat the high point on 2C as rooftop plant above its five
 // mapped storeys. The tall ground floor of 2B, window counts, shop glazing,
 // entrance sides and roof details estimated. No tenant labels.
 const stone = {
-  wall: 'render:#dcd9cd',
+  wall: 'gault:#dcd9cd',
   base: 'gault:#c4b395',
   panel: 'zinc:#89877d',
   frame: '#544f48',

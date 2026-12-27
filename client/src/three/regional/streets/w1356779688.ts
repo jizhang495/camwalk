@@ -64,7 +64,8 @@ export default {
   footway: 1.72,
   posts: [
     [0, 1, 26.7, 'lamp'],
-    [0, -1, 57.5, 'lamp'],
+    // Keep the approach to the recessed front of w1300725128 clear.
+    [0, -1, 56.6, 'lamp'],
     [0, 1, 93.8, 'lamp'],
   ],
   homes: [

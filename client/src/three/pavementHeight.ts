@@ -12,6 +12,7 @@ import { eastPaving } from './EastPaving'
 import type { Kit } from './kit'
 import { northPaving } from './NorthPaving'
 import { eachRegionalFootway } from './regional/footways'
+import { eachMillRoadForecourt } from './regional/millRoadForecourts'
 import { senatePassage } from './SenatePassage'
 import { shoppingStreets } from './ShoppingStreets'
 import { eachSidneySurface } from './sidneySurface'
@@ -97,6 +98,7 @@ function indexPavements() {
   shoppingStreets(collector)
   senatePassage(collector)
   eachSidneySurface(add)
+  eachMillRoadForecourt(add)
   const core = index.length
   eachRegionalFootway(index.quad)
   return { ...index.finish(), core }

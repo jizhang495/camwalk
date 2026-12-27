@@ -13,9 +13,12 @@ import type { StreetStudy } from '../streetStudies'
 // The corner building is of 1976 by Fitzroy Robinson. A bank had it in 2014. No later evidence of the
 // tenant was found, so it has no name here.
 //
-// Estimates: backs, doors of the villas and the numbers of windows away from the streets. The kit draws
-// the curved gables of w137148785 with straight slopes. The hostel behind the YMCA was only seen from
-// the side and follows the front building.
+// The New Town and Glisson Road appraisal (2012, Gonville Place) identifies Dutch gables on the
+// pair with parapets over the bays. Google Street View, April 2026, shows double curves, short
+// ledges and a semicircular head about two fifths of each gable's width above the attic sash.
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=mTVRZQXtH7HrMzADfrb3fg&heading=134&pitch=8
+// Estimates: radii, backs, doors of the villas and numbers of windows away from the streets.
+// The hostel behind the YMCA was only seen from the side and follows the front building.
 const gault = 'gault:#a59872',
   red = 'brick:#8a5140',
   slate = 'slate:#66686c',
@@ -152,7 +155,7 @@ export default {
         lights: 1,
         ...coat('#d9cdb0'),
       },
-      gables: [{ wide: 4.1, at: 0.7, top: 9.3, window: [0.8, 1, 1, 0.4] }],
+      gables: [{ wide: 4.1, at: 0.7, top: 9.3, curve: 'ogee', window: [0.8, 1, 1, 0.4] }],
       upstand: '#cfc3a4',
       porch: 'round',
       upperWindows: [[0.17, 0.9, 1]],

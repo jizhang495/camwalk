@@ -1,6 +1,7 @@
 import { cityBoundary, withinCity, type Pose } from '@camwalk/shared'
 import { city, type Vec2, type Feature } from './index'
 import { decode, region } from './region'
+import { siteOutlines } from './glasshouseAndCintra'
 import { roadWidth, bridges, streetAxes } from '../three/streetPlan'
 import { collegePoint, collegeWalls, pembrokeIds, pembrokeRoute } from '../three/pembrokePlan'
 import { allTrees } from './trees'
@@ -113,6 +114,7 @@ function makeVectors() {
       layer.add(points, true, holes)
     }
   }
+  for (const outline of siteOutlines) buildings.add(outline, true)
   const walls = new Layer()
   for (const f of city.walls.filter(visibleWall)) walls.add(f.points)
   for (const [a, b, c, d] of collegeWalls)

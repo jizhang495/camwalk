@@ -2,6 +2,7 @@ import type { Vec2 } from '../../../geo'
 import { region } from '../../../geo/region'
 import { absolute, rigid, terrain, type Kit } from '../../kit'
 import { pavementEdge } from '../../pavementEdge'
+import { droppedKerb } from '../footways'
 import type { Place } from '../placePainters'
 import { alongParts, pave, type P3 } from '../placeParts'
 import { footWidth, profiles, roadSection } from '../roadSection'
@@ -26,9 +27,8 @@ function walk(k: Kit) {
     if (!i) back(3.5 / d)
     back(i === 10 ? 22 / d : 1)
   }
-  const level = -0.037
-  const top = ([x, z]: Vec2): P3 => [x, level, z]
-  pave(k, [...edge, ...bank.slice().reverse()], level, 'aggregate:#c8c0b3')
+  const top = ([x, z]: Vec2): P3 => [x, droppedKerb, z]
+  pave(k, [...edge, ...bank.slice().reverse()], droppedKerb, 'aggregate:#c8c0b3')
   terrain(k, () => {
     pavementEdge(k, top(bank[0]), top(edge[0]))
     pavementEdge(k, top(edge.at(-1)!), top(bank.at(-1)!))

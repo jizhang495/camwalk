@@ -44,9 +44,9 @@ import plan, {
 // 2014), pictures by WilkinsonEyre (about 2010) and Cambridge Enterprise
 // (undated). Rails and timber returns: Live Cambridge (26 September 2013).
 // Levels: Environment Agency 1 m laser survey, 11 December 2019. The terrain has
-// the hollow of the pond and the marsh, with an estimated bed. The ramp and the
-// boards keep the coarse slope around it, so they stand 0.4 to 0.7 m above the
-// water, and the baskets rise from it in two tiers. Rod count, bench size,
+// the hollow of the pond and the marsh, with an estimated bed. The boards
+// run at 9.10 m between the pools. The landing above the treads is at 10.15 m
+// on the ramp profile in shared/hauserTerrain.ts. Rod count, bench size,
 // timber edge height, planting and all tints are estimates.
 const slabs = 'flags:#cfbb9e',
   channel = 'metal:#6a7781',
@@ -128,7 +128,8 @@ function boardwalk(k: Kit) {
       k.at(x, 0, z, yawOf(southLeg[0], southLeg[1]), () => {
         for (let i = -2; i <= 2; i++) k.box(0, 0.42, i * 0.095, 2.4, 0.1, 0.055, weathered)
         for (const s of [-0.85, 0.85]) {
-          for (let i = -2; i <= 2; i++) k.box(s, 0.17, i * 0.095, 0.4, 0.42, 0.055, weathered)
+          // The supports reach down to the lower boards on the pond side.
+          for (let i = -2; i <= 2; i++) k.box(s, 0.08, i * 0.095, 0.4, 0.6, 0.055, weathered)
           // Looped steel arms.
           for (const e of [-0.2, 0.2]) k.rod(s, 0.42, e, s, 0.66, e, 0.014, 'metal:#a9adaf', 5)
           k.rod(s, 0.66, -0.21, s, 0.66, 0.21, 0.014, 'metal:#a9adaf', 5)

@@ -3,7 +3,7 @@ import { region } from '../../../geo/region'
 import { terrain, type Kit } from '../../kit'
 import { length, yawOf } from '../../streetPlan'
 import { face as upward } from '../eddingtonGround'
-import { raisedFootway } from '../footways'
+import { droppedKerb, raisedFootway } from '../footways'
 import { parkedCar } from '../parking'
 import type { Place } from '../placePainters'
 import { along, boardFence, hedge, lampColumn, pave, shrub, type P3 } from '../placeParts'
@@ -38,10 +38,10 @@ const gravel = 'aggregate:#cdb184',
   // As along Churchill Road
   kerb = 'aggregate:#c2c3c0'
 
-/** Asphalt over the flags, 6 mm higher, and a short bank down to the ground behind them. */
+/** Asphalt over the flags, and a short bank down to the ground behind them. */
 function* footways(k: Kit) {
-  const low = (p: P3) => p[1] < -0.036
-  // Side roads cross the line of the footway here and lie over it.
+  const low = (p: P3) => p[1] < droppedKerb + 0.001
+  // Keep a continuous asphalt surface where the two side roads cross.
   const mouths: [x: number, z: number, side: number][] = [
     [-855.3, -1104.2, 1],
     [-881.3, -1026.1, -1],
@@ -49,15 +49,15 @@ function* footways(k: Kit) {
   for (let i = 4; i < street.points.length - 1; i++)
     for (const side of [-1, 1]) {
       const open = (p: P3) => mouths.some(([x, z, s]) => s === side && Math.hypot(p[0] - x, p[2] - z) < 9)
-      const lift = (p: P3, by: number): P3 => [p[0], low(p) ? by - 0.021 : p[1] + by, p[2]]
+      // Halve the overlay at a drop to stay below the -9 mm carriageway.
+      const lift = (p: P3): P3 => [p[0], p[1] + (low(p) ? 0.003 : 0.006), p[2]]
       terrain(k, () =>
         raisedFootway(street, i, side, roadSection(street, i), {
           tri(a, b, c, finish, uv) {
             const flush = low(a) && low(b) && low(c),
               flags = finish.startsWith('pavement')
-            // Under the side road, which lies at -0.021
-            const by = flush && open(a) && open(b) ? -0.009 : flags || !flush ? 0.006 : 0.01
-            upward(k, lift(a, by), lift(b, by), lift(c, by), flags ? walk : kerb, flags ? uv : undefined)
+            const crossing = flush && open(a) && open(b)
+            upward(k, lift(a), lift(b), lift(c), flags || crossing ? walk : kerb, flags ? uv : undefined)
           },
           groundWall(a, _p, _q, b) {
             if (low(a) && low(b)) return
@@ -68,7 +68,7 @@ function* footways(k: Kit) {
                 d = Math.hypot(u - x, v - z)
               return [p[0] + ((u - x) / d) * 0.36, side > 0 ? -0.02 : -0.05, p[2] + ((v - z) / d) * 0.36]
             }
-            const [p, q, r, s] = [lift(a, 0.006), lift(b, 0.006), out(b), out(a)],
+            const [p, q, r, s] = [lift(a), lift(b), out(b), out(a)],
               finish = side > 0 || i < 7 ? walk : earth
             upward(k, p, q, r, finish)
             upward(k, p, r, s, finish)

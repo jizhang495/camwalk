@@ -21,6 +21,7 @@ import {
 import { coat, colourOf, dim, face, panel, shaded, sheet, type Coat, type Point } from './homeFinish'
 import { casement, glass, paintHead, paintWall, room, type Hole } from './homeFronts'
 import { paintItem } from './homeGarden'
+import { flashing, ridgeCap, tube } from './homeBlockProfiles'
 import { balustrade, between, cladding, dormer, steepOver } from './homeModern'
 import { clip, heightAt, roofHeight, toLocal, toWorld, type HomePlan, type Plane } from './homePlan'
 import { alongEdge, convexParts, creases, tiles, type Slope } from './homeRoof'
@@ -124,8 +125,60 @@ function reveals(k: Kit, { x, w, low, top, deep }: Hole, paint: Coat, floor?: st
   if (floor) quad(k, [l, low, 0], [r, low, 0], [r, low, z], [l, low, z], floor)
 }
 
-type Frame = { frame: string; glazing: 'plain' | 'top' | 'bars'; seed: number; close: boolean }
+type Frame = {
+  frame: string
+  glazing: 'plain' | 'top' | 'bars'
+  seed: number
+  close: boolean
+  sheetFrames?: boolean
+}
+
+/** The opaque pane covers the middle of one continuous frame. A single
+ * crossbar runs behind the mullions across the full bank of lights. */
+function slimCasement(
+  k: Kit,
+  x: number,
+  low: number,
+  w: number,
+  h: number,
+  z: number,
+  lights: number,
+  f: Frame
+) {
+  const frame = 0.055
+  const [l, r, top] = [x - w / 2, x + w / 2, low + h]
+  const [a, b] = [l + frame, r - frame]
+  sheet(k, l, r, low, top, z, f.frame)
+  sheet(k, a, b, low + frame, top - frame, z + 0.008, room(f.seed + x * 7 + low * 3))
+  if (!lights) return
+  const bars = f.close && f.glazing === 'bars'
+  if (bars) {
+    for (const row of [1, 2]) {
+      const y = low + (h * row) / 3
+      sheet(k, a, b, y - 0.012, y + 0.012, z + 0.02, f.frame)
+    }
+  } else if (f.glazing === 'top') {
+    const y = top - Math.min(0.4, h * 0.31)
+    sheet(k, a, b, y - 0.025, y + 0.025, z + 0.03, f.frame)
+  }
+  // Match the wider fixed lights of casement() and the even upper grid.
+  const fixed = f.close && lights > 2
+  const unit = (f.close ? b - a : w) / (lights + (fixed ? 0.35 * (lights - 2) : 0))
+  const half = f.close ? 0.031 : 0.035
+  let at = f.close ? a : l
+  for (let i = 0; i < lights; i++) {
+    const span = fixed && i && i < lights - 1 ? 1.35 * unit : unit
+    if (i) sheet(k, at - half, at + half, low + frame, top - frame, z + (f.close ? 0.065 : 0.05), f.frame)
+    if (bars) {
+      const middle = at + span / 2
+      sheet(k, middle - 0.012, middle + 0.012, low + frame, top - frame, z + 0.021, f.frame)
+    }
+    at += span
+  }
+}
+
 function pane(k: Kit, x: number, low: number, w: number, h: number, z: number, lights: number, f: Frame) {
+  if (f.sheetFrames) return slimCasement(k, x, low, w, h, z, lights, f)
   if (f.close) return casement(k, x, low, w, h, z, lights, f.glazing, f.frame, f.seed)
   const [l, r, top] = [x - w / 2, x + w / 2, low + h]
   sheet(k, l, r, low, top, z, room(f.seed + x * 7 + low * 3))
@@ -145,7 +198,7 @@ function pane(k: Kit, x: number, low: number, w: number, h: number, z: number, l
   }
 }
 /** Glass from side to side with upright and level bars, for a stair or a shared entrance. */
-function curtain(k: Kit, o: Hole, floors: number[], frame: string, seed: number) {
+function curtain(k: Kit, o: Hole, floors: number[], frame: string, seed: number, flat = false) {
   const { x, w, low, top, deep } = o
   const [l, r, z] = [x - w / 2, x + w / 2, -deep]
   const count = Math.max(1, Math.round(w / 1.05))
@@ -154,7 +207,8 @@ function curtain(k: Kit, o: Hole, floors: number[], frame: string, seed: number)
   for (let i = 1; i < stops.length; i++) sheet(k, l, r, stops[i - 1], stops[i], z, room(seed + i * 5))
   for (let i = 0; i <= count; i++) {
     const at = Math.max(l + 0.035, Math.min(r - 0.035, l + (w * i) / count))
-    k.box(at, (low + top) / 2, z + 0.03, 0.07, top - low, 0.08, frame)
+    if (flat) sheet(k, at - 0.035, at + 0.035, low, top, z + 0.07, frame)
+    else k.box(at, (low + top) / 2, z + 0.03, 0.07, top - low, 0.08, frame)
   }
   const rows = Math.max(1, Math.round((top - low) / 1.35))
   for (let i = 0; i <= rows; i++) {
@@ -436,6 +490,7 @@ function paintOpening(
     glazing,
     seed: plan.seed + o.floor * 3,
     close: o.level < 4 && plan.volumes[0] === volume,
+    sheetFrames: options.sheetFrames,
   }
   const [h] = holes
   const { letter } = o
@@ -487,7 +542,7 @@ function paintOpening(
   }
   if (letter === 'g' || letter === 'X') {
     reveals(k, h, under)
-    curtain(k, h, volume.floors, options.frame ?? '#50565a', plan.seed + Math.round(o.x))
+    curtain(k, h, volume.floors, options.frame ?? '#50565a', plan.seed + Math.round(o.x), f.sheetFrames)
     return
   }
   if (letter === 'I') {
@@ -516,7 +571,7 @@ function paintOpening(
   }
   reveals(k, h, under)
   pane(k, h.x, h.low, h.w, h.top - h.low, -h.deep, h.lights, f)
-  if (f.close) k.box(h.x, h.low - 0.028, 0.0, h.w + 0.09, 0.055, h.deep + 0.09, sill)
+  if (f.close && !f.sheetFrames) k.box(h.x, h.low - 0.028, 0.0, h.w + 0.09, 0.055, h.deep + 0.09, sill)
   else {
     const [l, r, y] = [h.x - h.w / 2 - 0.045, h.x + h.w / 2 + 0.045, h.low]
     sheet(k, l, r, y - 0.055, y, 0.045, sill)
@@ -613,6 +668,24 @@ function parking(k: Kit, wall: Wall, h: Hole, o: Opening, paint: Coat, foot: num
   if (ring)
     for (let i = 0; i < spans; i++)
       arch(k, l + (i * h.w) / spans, l + ((i + 1) * h.w) / spans, h.top, paint, ring)
+  if (o.exit) {
+    // Transform the two ends of the floor cut into the entrance wall's frame.
+    const d = lengthOf(wall)
+    const [x, z] = wall.p
+    const frame = { x, z, dx: (wall.q[0] - x) / d, dz: (wall.q[1] - z) / d }
+    const [left, right] = o.exit.map((p) => toLocal(frame, p))
+    const inside = shaded(paint, 0.85)
+    const side = (w: number) => panel(k, 0, w, h.low, h.top, 0, shaded(inside, 0.78))
+    between2(k, [l, 0], left, side)
+    between2(k, right, [r, 0], side)
+    const ceiling: Vec2[] = [[r, 0], [l, 0], left, right]
+    return face(
+      k,
+      ceiling.map(([x, z]) => [x, h.top, z]),
+      shaded(inside, 0.52),
+      ceiling.map(([x, z]) => [x, -z])
+    )
+  }
   reveals(k, { ...h, deep: Math.min(h.deep, 12) }, shaded(paint, 0.85))
   if (o.letter === 'U') {
     panel(k, l, r, foot, h.top, z, shaded(paint, 0.5), h.x)
@@ -779,6 +852,11 @@ function outside(ring: Vec2[], hole: Plane[]) {
 }
 /** Visible slopes of every part. The last list is the flat deck where no part reaches. */
 export function roofPieces(volume: Volume): Slope[][] {
+  return [...roofSections(volume)]
+}
+// A staggered terrace can have a separate hip over every house. Clip one
+// section at a time so the builder can pause between them.
+function* roofSections(volume: Volume): Generator<Slope[]> {
   const { walls, parts, options, deck } = volume
   const outer = walls.filter((w) => w.kind !== 'step')
   const pieces = convexParts(
@@ -787,10 +865,13 @@ export function roofPieces(volume: Volume): Slope[][] {
       outer.map((w) => outOf(w, options))
     )
   )
-  const result = parts.map((part, i): Slope[] =>
-    pieces.flatMap((piece) => {
+  const bounds = parts.map(sides)
+  let bare = parts.some((p) => !p.ring) ? [] : pieces
+  for (const [i, part] of parts.entries()) {
+    bare = bare.flatMap((r) => outside(r, bounds[i]))
+    yield pieces.flatMap((piece) => {
       let own = [piece]
-      for (const side of sides(part)) own = own.map((r) => clip(r, side)).filter((r) => r.length)
+      for (const side of bounds[i]) own = own.map((r) => clip(r, side)).filter((r) => r.length)
       return own.flatMap((ring) =>
         part.planes.flatMap((plane, n): Slope[] => {
           let rest = ring
@@ -806,7 +887,7 @@ export function roofPieces(volume: Volume): Slope[][] {
           parts.forEach((other, j) => {
             if (j === i || !left.length) return
             const higher = [
-              ...sides(other),
+              ...bounds[j],
               ...other.planes.map(
                 ([a, b, c]): Plane => [a - plane[0], b - plane[1], c - plane[2] + (j < i ? 1e-5 : -1e-5)]
               ),
@@ -817,30 +898,34 @@ export function roofPieces(volume: Volume): Slope[][] {
         })
       )
     })
-  )
-  let bare = parts.some((p) => !p.ring) ? [] : pieces
-  for (const part of parts) bare = bare.flatMap((r) => outside(r, sides(part)))
-  return [...result, bare.map((ring) => ({ ring, plane: [0, 0, deck] as Plane }))]
+  }
+  yield bare.map((ring) => ({ ring, plane: [0, 0, deck] as Plane }))
 }
 
-function paintTop(k: Kit, plan: BlockPlan, volume: Volume) {
+function* paintTop(k: Kit, plan: BlockPlan, volume: Volume) {
   const { options, parts, walls, ring } = volume
   const { far, seed } = plan
+  const folded = plan.options.openProfiles
   const { trim = '#e9e8e1', gutter = '#2b2d2f', overhang = 0.3 } = options
   // The tiles only ask for the frame and the start of their courses.
   const about = { frame: plan.frame, eaves: options.eaves!, far } as HomePlan
-  roofPieces(volume).forEach((own, i) => {
-    const part = parts[i]
+  let index = 0
+  for (const own of roofSections(volume)) {
+    const part = parts[index++]
     const cover =
       part && !part.flat
         ? (part.cover ?? options.cover ?? 'slate')
         : (options.cover?.startsWith('felt') && options.cover) || 'felt:#6d6f6d'
     for (const slope of own) tiles(k, about, slope, cover)
-    if (!part || part.flat) return
-    const crest = options.crest ?? (cover.startsWith('slate') ? '#53575b' : dim(colourOf(cover), 0.9))
-    for (const { p, q } of creases(own))
-      k.rod(p[0], p[1] + 0.02, p[2], q[0], q[1] + 0.02, q[2], 0.09, crest, far ? 4 : 5)
-  })
+    if (part && !part.flat) {
+      const crest = options.crest ?? (cover.startsWith('slate') ? '#53575b' : dim(colourOf(cover), 0.9))
+      for (const { p, q } of creases(own)) {
+        if (folded) ridgeCap(k, p, q, crest)
+        else k.rod(p[0], p[1] + 0.02, p[2], q[0], q[1] + 0.02, q[2], 0.09, crest, far ? 4 : 5)
+      }
+    }
+    if (parts.length > 1 && part) yield
+  }
   const outer = walls.filter((w) => w.kind !== 'step')
   outer.forEach((wall, i) => {
     if (wall.kind === 'party') return
@@ -869,7 +954,9 @@ function paintTop(k: Kit, plan: BlockPlan, volume: Volume) {
         const [x, w] = [(x0 + x1) / 2, x1 - x0]
         if (w < 0.05) continue
         if (s.part?.parapet || (s.part?.flat && !overhang)) {
-          coping(k, s, options.eaves!, trim, coat(options.upper ?? options.wall ?? 'brick'), far)
+          if (folded && !s.part.parapet)
+            flashing(k, s.x0 - 0.03, s.x1 + 0.03, s.y0, s.y0 + 0.05, -0.28, 0.05, trim, true)
+          else coping(k, s, options.eaves!, trim, coat(options.upper ?? options.wall ?? 'brick'), far)
           continue
         }
         if (!level(s)) {
@@ -878,17 +965,25 @@ function paintTop(k: Kit, plan: BlockPlan, volume: Volume) {
         }
         const y = s.part ? roofHeight(s.part.planes, beside(wall, (s.x0 + s.x1) / 2, out)) : s.y0
         if (!s.part || s.part.flat) {
-          k.box(x, y - 0.09, out / 2, w, 0.24, Math.max(0.06, out), trim)
+          if (folded) flashing(k, x0, x1, y - 0.21, y + 0.03, 0, out, trim)
+          else k.box(x, y - 0.09, out / 2, w, 0.24, Math.max(0.06, out), trim)
           continue
         }
-        k.box(x, y - 0.075, out / 2, w, 0.15, Math.max(0.05, out), trim)
+        if (folded) flashing(k, x0, x1, y - 0.15, y, 0, out, trim)
+        else k.box(x, y - 0.075, out / 2, w, 0.15, Math.max(0.05, out), trim)
         const falls = y < s.y0 - 0.005
-        if (falls && !far) k.box(x, y - 0.03, out + 0.04, w, 0.08, 0.09, gutter)
+        if (falls && !far) {
+          if (folded) flashing(k, x0, x1, y - 0.07, y + 0.01, out, out + 0.085, gutter)
+          else k.box(x, y - 0.03, out + 0.04, w, 0.08, 0.09, gutter)
+        }
         if (falls && !far && w > 4.5 && volume.foot === undefined) {
           const low = wall.openings.some((o) => Math.abs(o.x - s.x0 - 0.14) < o.w / 2 + 0.08)
             ? undefined
             : s.x0 + 0.14
-          if (low !== undefined) k.cyl(low, (y - 0.2) / 2 + 0.05, 0.055, 0.036, 0.036, y - 0.1, gutter, 6)
+          if (low !== undefined) {
+            if (folded) tube(k, low, 0.055, 0, y - 0.1, 0.036, 0.036, 4, gutter)
+            else k.cyl(low, (y - 0.2) / 2 + 0.05, 0.055, 0.036, 0.036, y - 0.1, gutter, 6)
+          }
         }
         slopesParts(k, plan, volume, wall, s)
       }
@@ -924,8 +1019,11 @@ function paintTop(k: Kit, plan: BlockPlan, volume: Volume) {
     const low = roofAt([u, v]) - 0.6
     k.box(u, (low + top) / 2, -v, 0.6, top - low, 0.45 + pots * 0.24, wall.tint)
     k.box(u, top + 0.03, -v, 0.7, 0.1, 0.55 + pots * 0.24, wall.tint)
-    for (let i = 0; i < pots; i++)
-      k.cyl(u, top + 0.26, -v + (i - (pots - 1) / 2) * 0.27, 0.09, 0.11, 0.36, '#a5553c', 7)
+    for (let i = 0; i < pots; i++) {
+      const z = -v + (i - (pots - 1) / 2) * 0.27
+      if (folded) tube(k, u, z, top + 0.08, top + 0.44, 0.11, 0.09, 6, '#a5553c')
+      else k.cyl(u, top + 0.26, z, 0.09, 0.11, 0.36, '#a5553c', 7)
+    }
   }
   if (options.solar) solar(k, plan, volume, ring, options.solar, seed)
 }

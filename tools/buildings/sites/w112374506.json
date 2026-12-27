@@ -4,17 +4,23 @@
       "name": "New Court, Fitzwilliam College, 31 March 2000",
       "address": "Storey’s Way, Cambridge",
       "source": "https://www.cambridge2000.com/cambridge2000/html/0003/P3310396.html",
-      "windows": "Square bays in stone frames step from floor to floor on the court side, beside narrow slits. Studio glazing faces the car park."
+      "windows": "Square bays in pale frames step from floor to floor on the court side, beside narrow slits. Studio glazing faces the car park."
+    },
+    {
+      "name": "Court elevations",
+      "source": "https://www.fitz.cam.ac.uk/sites/default/files/2019-04/BuildingFitzwilliamCollege1963-2013-AnArchitecturalJourney.pdf#page=6",
+      "windows": "Fitzwilliam’s 2013 architectural history identifies three storeys of dark brick with concrete bands, alternating narrow and wide windows and a pitched roof extending over the top bays."
     },
     {
       "name": "New Court, staircases Q to T",
       "source": "https://historicengland.org.uk/listing/the-list/list-entry/1489406",
-      "windows": "The 2024 listing dates the court to 1984–86. The bays step to give rooms corner windows. Central stair entrances line up with the shared kitchen windows above."
+      "windows": "The listing of 19 June 2024 dates New Court to 1984–86. Its blue-brown brick has white concrete dressings. Wychfield Lane repeats the stepped corner windows and projecting roofs over high lights without the court’s staircase entrances. The south link facing the squash courts has a timber-clad stair and two glazed corridors."
     }
   ],
   "issues": [
-    "The listing also describes a stepped west elevation on Wychfield Lane. The model simplifies it to plain paired windows. Their positions and sizes are estimates.",
-    "Bay spacing and staircase positions were read from photographs at an angle."
+    "The west elevation retains the estimated thirteen bays per floor. The offsets and widths follow the court side. Projections of 23, 33 and 28 cm from bottom to top are estimates within the main eaves. Rain chains, planters and spouts are omitted.",
+    "Bay spacing and staircase positions were read from photographs at an angle. The model approximates the concrete with a pale stone finish. The regional height survey gives 8.6 m at the eaves and 10.1 m at the ridge.",
+    "On the 7.02 m south link between S and T the model places the timber stair at the west end and glazing on the first and second floors. The stair position, 2.1 m width, vertical boarding, six lights per corridor and recess depths are estimates. No entrance is assumed here."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-27"
 }

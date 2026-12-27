@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../../geo'
 import type { Kit } from '../../kit'
 import { length } from '../../streetPlan'
+import { droppedKerb as low, raisedBack as high } from '../footways'
 import type { Place } from '../placePainters'
 import { pave } from '../placeParts'
 import { flags, floor, quilt, type Spot } from '../regentRoad'
@@ -12,9 +13,7 @@ import { flags, floor, quilt, type Spot } from '../regentRoad'
 // 7061655 to 7061681 (June 2021). Outlines: OpenStreetMap.
 // Estimated: every joint and level, and the asphalt in the yards.
 const yard = 'asphalt:#c6c1b7'
-const high = 0.066, // Back of a raised footway
-  low = -0.037, // The same where it drops at a side street
-  level = -0.014
+const level = -0.014
 
 const westFoot: Spot[] = [
   [550.52, 310.34, high],

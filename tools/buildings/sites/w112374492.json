@@ -10,8 +10,30 @@
       "name": "Junction with New Court",
       "source": "https://historicengland.org.uk/listing/the-list/list-entry/1489406",
       "windows": "The 2024 New Court entry dates the squash courts to 1981 and describes the blank wall opposite staircases S and T."
+    },
+    {
+      "name": "Gym and squash courts",
+      "source": "https://www.fitz.cam.ac.uk/sites/default/files/RCCA%20Accounts%202015-1.pdf#page=8",
+      "windows": "Fitzwilliam College’s 2015 annual report dates the gym’s move into the squash building to July 2015."
+    },
+    {
+      "name": "Gym and squash courts",
+      "source": "https://www.fitz.cam.ac.uk/sites/default/files/Fitzwilliam%202015%20web%20part%20I.pdf#page=13",
+      "windows": "The 2015 College Journal describes a mezzanine inserted in one of the three courts. The model keeps the surveyed roof profile with eaves at 6.3 m and ridge at 8.3 m."
+    },
+    {
+      "name": "Entrance off the Storey’s Way car park",
+      "source": "https://www.accessable.co.uk/fitzwilliam-college/access-guides/squash-courts",
+      "windows": "AccessAble places the shared entrance off the south car park. A ramp or steps lead to a sheltered single door with an 85 cm opening and a fob reader 96 cm above the floor."
+    },
+    {
+      "name": "Gym and squash courts",
+      "source": "https://mcr.fitz.cam.ac.uk/faq/i-use-gym/",
+      "windows": "Fitzwilliam’s graduate community locates the building by the Fellows’ car park outside the Porters’ Lodge. Members need their university card for entry and a separate induction to use the gym."
     }
   ],
-  "issues": ["The west side was not seen. Changes for the gym of 2015 are not dated in any photograph used."],
-  "lastVerified": "2026-12-26"
+  "issues": [
+    "The west windows use the estimated spacing of the east row. The model shows the low lobby roof at the north end. The survey gives no precise position for the door along the wall or date for its sign. Both are omitted and no public route is assumed."
+  ],
+  "lastVerified": "2026-12-27"
 }

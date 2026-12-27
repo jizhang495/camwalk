@@ -1,4 +1,5 @@
 import data from './region.json'
+import { standingBuildings } from './howeFarm'
 import { city, type Feature, type Marker, type Vec2 } from './index'
 
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
@@ -46,8 +47,11 @@ function features(rows: string[]): Feature[] {
     return { id, points, tags, holes }
   })
 }
+// Roof samples are keyed to the original survey outlines. The game map,
+// scene, physical walls and navigation all use the same standing buildings.
+export const surveyedBuildings = features(data.buildings)
 export const region = {
-  buildings: features(data.buildings),
+  buildings: standingBuildings(surveyedBuildings),
   roads: features(data.roads),
   water: features(data.water),
   grass: features(data.grass),

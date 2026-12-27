@@ -1,6 +1,16 @@
 import type { Vec2 } from '../../geo'
 import { type Kit, rigid, terrain } from '../kit'
-import { annexe, fixed, gateHigh, hostel, leaf, piers, stair } from '../regional/westRoadHousesPlan'
+import {
+  annexe,
+  fixed,
+  gateHigh,
+  hostel,
+  leaf,
+  piers,
+  stair,
+  stairPosts,
+  stairZ,
+} from '../regional/westRoadHousesPlan'
 import {
   apron,
   black,
@@ -426,7 +436,7 @@ function northFront(k: Kit) {
   })
   verges(k)
   // Iron stair from the first floor down to the forecourt.
-  const z = back - stair.wide / 2 - 0.05,
+  const z = stairZ,
     n = 19
   k.box((stair.u0 + stair.u1) / 2, stair.high - 0.04, z, stair.u1 - stair.u0, 0.06, stair.wide, iron)
   for (let i = 1; i < n; i++) {
@@ -446,11 +456,7 @@ function northFront(k: Kit) {
       k.box(u, y + 0.48, v, 0.022, 0.96, 0.022, rail)
     }
   }
-  for (const [u, v] of [
-    [stair.u0 + 0.05, z - stair.wide / 2 + 0.05],
-    [stair.u1, z - stair.wide / 2 + 0.05],
-  ])
-    k.box(u, stair.high / 2 + 0.3, v, 0.07, stair.high + 1.3, 0.07, rail)
+  for (const [u, v] of stairPosts) k.box(u, stair.high / 2 + 0.3, v, 0.07, stair.high + 1.3, 0.07, rail)
 }
 /** Moulded brick under the tiles of the three gables. */
 function verges(k: Kit) {

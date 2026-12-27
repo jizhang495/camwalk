@@ -12,12 +12,8 @@ export type P3 = [number, number, number]
 /** Local X runs along the south ranges (east-south-east), local Z towards the drive. */
 export { collegeYaw } from './stEdmundsAccess'
 
-/**
- * A lamplit interior. The shared light finish has one colour day and night,
- * so this passes for a dark room by day and a dim glow after dark. Cover
- * only part of a pane, with glass around it.
- */
-export const lamplit = 'light:#2b2218'
+/** The occupied part of a pane reflects the sky by day and shows a warm light at night. */
+export const lamplit = 'lamplitGlass:#38434f'
 
 export type Wall = Elevation & {
   /** Edge from site.points[i] to the next point, in the original order. */

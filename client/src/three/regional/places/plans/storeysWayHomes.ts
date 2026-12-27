@@ -67,9 +67,10 @@ export const piers: [Vec2, size: number, height: number][] = [
   [at(55.4, -5.2), 0.5, 1.3],
   [at(60.1, -5.2), 0.5, 1.3],
 ]
-/** Gate posts of No. 74. */
+// No. 74. Fit the rail and south post to the back of the asphalt bank,
+// about 4.8 m from the road axis. Keep the 3.6 m gate and the north hinge.
 export const posts: Vec2[] = [
-  [-862.9, -1085.9],
+  [-864.05, -1086.15],
   [-862.7, -1089.5],
 ]
 /** Mirrors opposite the bend, on a pole and on a lamp column. */
@@ -125,8 +126,8 @@ export default {
     [
       'rail-74',
       [
-        [-863.3, -1085.4],
-        [-865.2, -1080.4],
+        [-864.25, -1085.6],
+        [-866.15, -1080.6],
       ],
       0.12,
       1.15,

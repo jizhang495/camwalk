@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { pavementEdge } from '../pavementEdge'
 import { footWidth, profiles } from './roadSection'
-import { raisedFootway } from './footways'
+import { kerbRise, raisedFootway } from './footways'
 import type { Place } from './placePainters'
 import { strip } from './ruralParts'
 
@@ -76,7 +76,7 @@ export function kerbside(
   const rises: [t: number, u: number, from: number, to: number][] = []
   raisedFootway(f, index, side, section, undefined, (p, _q, _r, v) => {
     const at = (q: number[]) => Math.hypot(q[0] - a[0], q[2] - a[2]) / run
-    rises.push([at(p), at(v), (p[1] + 0.037) / 0.067, (v[1] + 0.037) / 0.067])
+    rises.push([at(p), at(v), kerbRise(p[1]), kerbRise(v[1])])
   })
   const rise = (t: number, mid: number) => {
     const r = rises.find(([p, q]) => mid > p && mid < q)
@@ -93,6 +93,7 @@ export function kerbside(
   const cuts = [
     0,
     1,
+    ...(section.bends ?? []),
     ...rises.flatMap(([p, q]) => [p, q]),
     ...dips
       .flatMap(([p, q], i) => [p - slope, q + slope, (q + (dips[i + 1]?.[0] ?? q)) / 2])

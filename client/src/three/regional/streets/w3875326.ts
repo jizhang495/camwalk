@@ -57,9 +57,8 @@ const rearRooms = [
   [9, [2.4, 3.2, 'lean']],
 ] satisfies HomeChange['rear']
 
-// At the bend the square collision footprint reaches almost 20 cm
-// either side of the post. Keep it inside the kerb and leave the middle
-// of the 1.48 m footway clear for the walking capsule.
+// The post guard extends 15 cm each side along the kerb and across it.
+// Leave the centre of the 1.48 m footway open through the bend.
 const lampSetback = 0.205
 
 export default {

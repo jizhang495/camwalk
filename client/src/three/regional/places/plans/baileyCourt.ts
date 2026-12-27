@@ -1,4 +1,5 @@
 import type { Vec2 } from '../../../../geo'
+import { westDoorSteps } from '../../aucklandPlan'
 import { askew, bushes, type Fittings, fittingSolids, leafEnds, shrubSolids } from '../../graftonFittings'
 import type { PlacePlan } from '../../places'
 import { guards, merge, parked, type Yard } from '../../yardPlan'
@@ -128,6 +129,11 @@ export default {
   walls,
   solids: [
     ...solids,
+    ...westDoorSteps.map(({ id, points, height }): NonNullable<PlacePlan['solids']>[number] => [
+      id,
+      points,
+      height,
+    ]),
     ...fittingSolids(fittings),
     ...globes.map(([x, z], i): NonNullable<PlacePlan['solids']>[number] => [
       'globe-' + i,

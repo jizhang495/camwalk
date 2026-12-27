@@ -259,6 +259,17 @@ function nearbyRoads(key: string) {
   return roads.get(key.split(':')[1]) ?? []
 }
 
+// Keep the survey, exports and individual buildings on the full painter.
+// Checking membership here mustn't plan any houses outside the selection.
+function streetSections(c: Tile, sections: (k: Kit, distant: boolean) => Iterator<void>) {
+  return {
+    ...inSections((k) => sections(k, false)),
+    distantSections: c.buildings.some((b) => !placeHomes.has(b.id) && homePlans.has(b.id))
+      ? (k: Kit) => sections(k, true)
+      : undefined,
+  }
+}
+
 function paintBuilding(k: Kit, b: Feature, nearby: Span[]) {
   const home = painters.get(placeHomes.get(b.id) ?? '')?.homes?.[b.id]
   if (home) return home(k, b)
@@ -430,7 +441,7 @@ function chunks() {
     distance(x: number, z: number) {
       return Math.sqrt(distanceSq(c, x, z))
     },
-    ...inSections(function* (k: Kit) {
+    ...streetSections(c, function* (k, distant) {
       // Clipping a whole neighbourhood to the survey can take longer than
       // a streaming slice, even on a tile with no buildings. Keep each
       // yield outside the height frame so work can be paused or cancelled.
@@ -506,7 +517,7 @@ function chunks() {
         const row = placeHomes.has(b.id) ? undefined : homeRow(b)
         if (row?.length)
           for (const home of row) {
-            rigid(k, level, () => paintHome(k, home))
+            rigid(k, level, () => paintHome(k, home, distant))
             yield
           }
         else {
