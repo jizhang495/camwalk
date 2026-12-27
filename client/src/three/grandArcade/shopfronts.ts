@@ -5,7 +5,7 @@ import { display, type Stock } from './displays'
 import { uniqlo } from './uniqlo'
 
 // Inward from St Andrew’s Street. The three openings in the merged unit
-// are display, entrance, display. K3/K4 has no confirmed tenant.
+// are display, entrance, display. K3/K4 has no confirmed long-term tenant.
 // https://www.novaloca.com/propertydocuments/34_191A3U00_e9fc649e-1a96-42a2-8766-664a7a75cea5.pdf
 // https://www.grandarcade.co.uk/stores/
 type Bay = Stock | 'uniqlo' | 'panel'
