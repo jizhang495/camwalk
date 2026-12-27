@@ -45,7 +45,13 @@ import {
   lobbyDepth,
 } from '../../client/src/three/arcadePlan'
 import { arcadeCrossing } from '../../client/src/three/grandArcade/crossing'
+import { escalators } from '../../client/src/three/grandArcade/decks'
+import { escalatorPoint } from '../../client/src/three/grandArcade/escalators'
+import { jlHeights } from '../../client/src/three/grandArcade/jlPlan'
+import { jlStreetEntrances, jlStreetPoint, jlStreetRing } from '../../client/src/three/grandArcade/jlStreetPlan'
+import { first, second } from '../../client/src/three/grandArcade/levels'
 import { rise } from '../../client/src/three/grandArcade/plan'
+import { stairBank } from '../../client/src/three/grandArcade/stairs'
 import { hiltonPoint } from '../../client/src/three/hiltonPlan'
 import { xuBench, xuFence, xuZhimo } from '../../client/src/geo/xuZhimo'
 import { addressLabels, physicalPosition, sites } from '../../client/src/geo/mapLabels'
@@ -64,6 +70,7 @@ import {
   resolveWaypoint,
   searchWaypoints,
   snapDestination,
+  type Waypoint,
 } from '../../client/src/geo/walkingRoute'
 import { onSidneyStreet } from '../../client/src/three/SidneyPaving'
 import { fountain } from '../../client/src/three/CitySurface'
@@ -1025,17 +1032,22 @@ test('Address labels, unit numbers and neighbouring doors lead to the right stor
 })
 
 test('Map subjects, original shop pins and search select the same approach', () => {
-  function arrival(point: Vec2) {
-    const landing = safeLanding(world, R, player, point)
-    assert.ok(landing, 'No safe landing for ' + point)
+  function arrival(point: Vec2, { name, pos, y }: Waypoint) {
+    const landing = safeLanding(world, R, player, point, y)
+    assert.ok(landing, 'No safe landing for ' + name)
+    if (y !== undefined) {
+      assert.ok(Math.abs(landing.y - y) < 0.04, 'Wrong floor at ' + name)
+      if (point === pos) assert.ok(!landing.snapped, 'Displaced ' + name + ' to ' + [landing.x, landing.z])
+    }
     // Only the raw pin may have been snapped. The final pose must agree.
     return [landing.x, landing.y, landing.z, landing.yaw, landing.pitch]
   }
   for (const place of mapDirectory) {
     const pin = physicalPosition(place)
-    assert.deepEqual(publicApproach(pin), place.pos, place.name)
-    if (pin === place.pos) continue
-    assert.deepEqual(arrival(pin), arrival(place.pos), place.name)
+    assert.deepEqual(publicApproach(pin, place.y), place.pos, place.name)
+    if (pin === place.pos && place.y === undefined) continue
+    const target = arrival(place.pos, place)
+    if (pin !== place.pos) assert.deepEqual(arrival(pin, place), target, place.name)
   }
   for (const [id, name] of Object.entries(frontageNodes)) {
     const pin = city.pois.find((site) => site.id === id)!.point
@@ -1539,7 +1551,7 @@ test('Rapier reaches the St Andrew’s Street shops and every Grand Arcade and L
   const link = hallPoint(70, 99.7)
   const yard = hallPoint(98.6, 99.7)
   walk([lifts, south, court, mall, link], 4)
-  outAndBack(link, hallPoint(71, 118), hallPoint(71.7, 131.7), hallPoint(88, 131.7))
+  outAndBack(link, hallPoint(70.7, 118), hallPoint(71.3, 131.7), hallPoint(88, 131.7))
   walk([link, yard], 4)
   outAndBack(yard, hallPoint(98.6, 49)) // Church Walk
   outAndBack(yard, hallPoint(98.6, 125), hallPoint(91.5, 125), hallPoint(91.5, 130.5))
@@ -1569,6 +1581,168 @@ test('Grand Arcade and Lion Yard floors meet the planned grades and the street f
     assert.ok(floor && Math.abs(floor.y - y) < 0.003, 'Off grade at ' + [x, s])
   }
 })
+
+test('Grand Arcade searches land on each public floor of both centres and John Lewis', () => {
+  for (const [query, height] of [
+    ['John Lewis LG', jlHeights[0]],
+    ['John Lewis ground', 0],
+    ['John Lewis level 1', first],
+    ['John Lewis level 2', second],
+    ['John Lewis level 3', jlHeights[4]],
+    ['Grand Arcade ground floor', 0],
+    ['Grand Arcade first floor', first],
+    ['Grand Arcade second floor', second],
+    ['Lion Yard ground floor', rise(98, 102)],
+    ['Lion Yard first floor', first],
+  ] as const) {
+    const place = resolveWaypoint(query)
+    assert.ok(place, query)
+    const expected = arcadeFloor + height
+    assert.equal(place.y, expected, query)
+    const { p, snapped } = land(place.pos, place.y)
+    assert.ok(!snapped && Math.abs(p.y - expected) < 0.035, query)
+  }
+  // There is no first-floor deck above the centre of the St Andrew’s
+  // aisle. A missing landing must not drop a visitor onto the shop floor.
+  const voidPin = hallPoint(0, 36)
+  assert.ok(safeLanding(world, R, player, voidPin, arcadeFloor))
+  assert.equal(safeLanding(world, R, player, voidPin, arcadeFloor + first), undefined)
+  const above = { name: 'Dropped pin', pos: voidPin, y: arcadeFloor + first }
+  assert.deepEqual(walkingOptions(voidPin, above, arcadeFloor).path, [])
+})
+
+for (const door of jlStreetEntrances) {
+  const name = door.id === 'downing' ? 'Downing Street' : 'St Andrew’s Street'
+  test('Grand Arcade court to the John Lewis ' + name + ' entrance and back', () => {
+    // Follow the angled party wall, then the aisles between departments.
+    // Start and end on opposite sides of both the store and street doors.
+    const court = hallPoint(0, 82)
+    const street = hallPoint(...jlStreetPoint(door, 0, 1.5))
+    const [, , a, b] = jlStreetRing(door)
+    const x = (a[0] + b[0]) / 2
+    const s = (a[1] + b[1]) / 2
+    const mouth = hallPoint(x, s)
+    assert.ok(!land(mouth, arcadeFloor).snapped, name)
+    const path = [
+      court,
+      hallPoint(-10.55, 79.125),
+      hallPoint(-15.65, 77.2),
+      hallPoint(-15.65, 67.3),
+      hallPoint(-19.25, 58),
+      hallPoint(-19.25, 47.5),
+      hallPoint(-41.5, 47.5),
+      hallPoint(-41.5, 38.9),
+      hallPoint(-60.5, 38.9),
+      hallPoint(-60.5, 18.8),
+      door.id === 'downing' ? hallPoint(-60.5, s) : hallPoint(x, 18.8),
+      mouth,
+      hallPoint(...jlStreetPoint(door, 0, -2.3)),
+      street,
+    ]
+    assertGuidedWalk(court, street, 4, door.id + ' out', arcadeFloor, undefined, path)
+    assertGuidedWalk(street, court, 12.8, door.id + ' in', undefined, arcadeFloor, path.reverse())
+  })
+}
+
+test('Grand Arcade upper-floor fixtures leave the ground floor clear', () => {
+  const gallery = arcadeFloor + first
+  for (const [x, s] of [
+    [-36.85, 45.1], // John Lewis café table
+    [99.4, 86.75], // Church Walk kiosk
+  ]) {
+    const pin = hallPoint(x, s)
+    assert.ok(!land(pin, arcadeFloor + rise(x, s)).snapped)
+    assert.ok(!streetClear(...pin, radius, false, gallery))
+    const to = safeLanding(world, R, player, pin, gallery)
+    assert.ok(!to || (to.snapped && Math.abs(to.y - gallery) < 0.04))
+  }
+  // Press the capsule against the 82 cm deep table on the first floor.
+  const { p } = land(hallPoint(-36.85, 47.5), gallery)
+  for (let tick = 0; tick < 45; tick++) {
+    motor.move(player, capsule, p, 4 * Math.sin(hallYaw), 4 * Math.cos(hallYaw), false)
+    world.step()
+  }
+  const gap = hallLocal(p.x, p.z)[1] - (45.1 + 0.82 / 2)
+  assert.ok(gap > radius - 0.02 && gap < radius + 0.08, 'Table clearance ' + gap)
+  assert.ok(Math.abs(p.y - gallery) < 0.035)
+})
+
+test('Grand Arcade stairs and both lanes of each escalator connect their landings on foot', async (t) => {
+  // Pick the lanes explicitly. A route planner could bypass a blocked
+  // flight by choosing a different bank, particularly inside John Lewis.
+  function walk(label: string, path: Vec2[], from: number, to: number) {
+    return t.test(label, () => {
+      const target = arcadeFloor + to
+      const p = assertGuidedWalk(path[0], path.at(-1)!, 4, label, arcadeFloor + from, target, path)
+      assert.ok(Math.abs(p.y - target) < 0.05, 'Wrong landing at ' + label)
+    })
+  }
+  for (const pair of escalators) {
+    const end = pair.depth / 2 + 0.7
+    for (const direction of [-1, 1]) {
+      const u = (direction * pair.up * pair.track) / 2
+      const path = [-end, end].map((z) => hallPoint(...escalatorPoint(pair, u, z)))
+      const high = pair.base + pair.rise
+      if (direction > 0) await walk(pair.id + ' up', path, pair.base, high)
+      else await walk(pair.id + ' down', path.reverse(), high, pair.base)
+    }
+  }
+  for (const bank of Object.values(stairBank)) {
+    const { x, s, levels } = bank
+    const point = (u: number, d: number) => (bank.yaw ? hallPoint(x - d, s + u) : hallPoint(x + u, s + d))
+    const u = bank.width / 4
+    const start = bank.entry - 0.75
+    const turn = bank.depth - bank.turn / 2
+    for (let i = 1; i < levels.length; i++) {
+      const path = [point(-u, start), point(-u, turn), point(u, turn), point(u, start)]
+      await walk(bank.id + ' stair up ' + i, path, levels[i - 1], levels[i])
+      await walk(bank.id + ' stair down ' + i, path.reverse(), levels[i], levels[i - 1])
+    }
+  }
+})
+
+for (const [start, end] of [
+  ['John Lewis LG', 'John Lewis level 3'],
+  ['John Lewis level 3', 'John Lewis LG'],
+  ['John Lewis level 1', 'Lion Yard first floor'],
+  ['John Lewis level 2', 'Grand Arcade second floor'],
+]) {
+  test('Grand Arcade walk from ' + start + ' to ' + end, () => {
+    const from = resolveWaypoint(start)!
+    const to = resolveWaypoint(end)!
+    const { p } = land(from.pos, from.y)
+    const goal = to.y!
+    if (from.y !== goal) {
+      // A coincident map pin cannot finish a walk on an earlier floor.
+      assert.deepEqual(from.pos, to.pos)
+      for (const levels of [undefined, [from.y, goal]]) {
+        const wrong = followRoute(p, to.pos, levels ? undefined : goal, [from.pos, to.pos], levels)
+        assert.equal(wrong.step(p, 4, world.timestep), 'blocked')
+      }
+    }
+    // Click up to the third floor, then use map directions for the
+    // return and for the upper bridges between the three buildings.
+    const ray = new Ray(new Vector3(to.pos[0], goal + 1.45, to.pos[1]), new Vector3(0, -1, 0))
+    const plan =
+      start === 'John Lewis LG' ? groundWalk(world, R, ray, p, 60) : walkingOptions(from.pos, to, p.y)
+    assert.ok(plan && plan.path.length > 2 && plan.heights?.length === plan.path.length, to.name)
+    const guide = followRoute(p, to.pos, goal, plan.path, plan.heights)
+    for (let tick = 0; ; tick++) {
+      assert.ok(tick < 4000, to.name)
+      const step = guide.step(p, 4, world.timestep)
+      if (typeof step === 'string') {
+        assert.equal(step, 'arrived', to.name + ' stopped at ' + [...hallLocal(p.x, p.z), p.y])
+        break
+      }
+      motor.move(player, capsule, p, step.x, step.z, false)
+      world.step()
+      const gap = p.y - walkHeight(p.x, p.z, p.y)
+      assert.ok(gap > -0.035 && gap < 0.13, 'Lost floor at ' + [...hallLocal(p.x, p.z), p.y])
+      if (from.y === goal) assert.ok(Math.abs(p.y - goal) < 0.035, 'Left the gallery at ' + hallLocal(p.x, p.z))
+    }
+    assert.ok(distance([p.x, p.z], to.pos) < 0.16 && Math.abs(p.y - goal) < 0.035, to.name)
+  })
+}
 
 test('Grand Arcade guidance finishes all three door crossings on foot after key release', () => {
   function cross(u: number, entering: boolean, speed: number) {

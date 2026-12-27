@@ -45,7 +45,7 @@ export function land(point: Vec2, referenceY?: number) {
       'Missed ground at ' + JSON.stringify(p)
     )
   }
-  assert.ok(streetClear(p.x, p.z))
+  assert.ok(streetClear(p.x, p.z, undefined, false, p.y))
   return { p, snapped: to.snapped }
 }
 

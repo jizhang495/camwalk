@@ -20,7 +20,7 @@ import { landmarkNames, landmarkViews, streetViews } from '../../client/src/geo/
 import { crippsApproach } from '../../client/src/geo/landmarkSites'
 import { attachWalkSurfaces } from './walkSurfaces.mjs'
 import { safeLanding } from '../../client/src/three/navigation'
-import { radius, halfHeight } from '../../client/src/three/motor'
+import { radius, halfHeight, sameLevel } from '../../client/src/three/motor'
 
 await R.init()
 const world = new R.World({ x: 0, y: -20, z: 0 })
@@ -36,22 +36,23 @@ function inspect() {
   world.createCollider(R.ColliderDesc.capsule(halfHeight, radius), actor)
   world.step()
   return mapDirectory.map((place) => {
-    const { name, pos } = place
+    const { name, pos, y } = place
     const site = sites.find((s) => s.name === name)
     const shot = streetViews.find((v) => v.name === name)
     const landmark = landmarkViews.find((v) => v.name === name)
     const photo = landmark?.src ?? null
     const entrance = exteriorStops.find((s) => s.name === name)?.gate
     const pin = physicalPosition(place)
-    const landing = safeLanding(world, R, actor, pos)
+    const landing = safeLanding(world, R, actor, pos, y)
     const { path: route, gate } = walkingOptions(destinations.parade, place)
     const walk = route.at(-1)
     const shift = landing ? metres(pos, [landing.x, landing.z]) : null
     const gap = walk ? metres(pos, walk) : null
     const flags: string[] = []
     if (resolveWaypoint(name)?.name !== name) flags.push('Name conflict')
-    if (distance(publicApproach(pin), publicApproach(pos)) > 0.01) flags.push('Map pin mismatch')
+    if (distance(publicApproach(pin, y), publicApproach(pos, y)) > 0.01) flags.push('Map pin mismatch')
     if (!landing) flags.push('No safe landing')
+    else if (y !== undefined && !sameLevel(landing.y, y)) flags.push('Wrong floor')
     if (shift !== null && shift > 2) flags.push('Landing over 2 m away')
     if (!walk) flags.push('No route from Parade')
     if (gap !== null && gap > 2) flags.push('Walk ends over 2 m away')
@@ -69,6 +70,7 @@ function inspect() {
       category: site?.category ?? 'Other',
       memorial: memorials.get(name),
       pos,
+      y,
       pin,
       map: mapLink(pin),
       photo,
@@ -129,6 +131,7 @@ if (
   counts['Missing preview'] ||
   counts['Name conflict'] ||
   counts['No safe landing'] ||
+  counts['Wrong floor'] ||
   counts['Map pin mismatch']
 )
   process.exitCode = 1

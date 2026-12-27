@@ -26,7 +26,11 @@ export function companionLanding(
   land: (point: Vec2, feet?: number) => ReturnType<typeof safeLanding>
 ) {
   const friend = travel.leader ?? travel.meet
-  if (!friend) return land(travel.point)
+  if (!friend) {
+    const to = land(travel.point, travel.targetY)
+    if (to && (travel.targetY === undefined || sameLevel(to.y, travel.targetY))) return to
+    return
+  }
   const { pose, slot } = friend
   if (pose.punt) return puntArrival(pose, slot)
   const centre: Vec2 = [pose.x, pose.z]
