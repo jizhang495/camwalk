@@ -3,12 +3,23 @@ import { test } from 'node:test'
 import R from '@dimforge/rapier3d-compat'
 import { terrainHeight } from '@camwalk/shared'
 import { Euler, Vector3 } from 'three'
+import type { Vec2 } from '../../client/src/geo'
 import {
+  arcadeFloor,
   arcadeFrontLevel,
   arcadeLip,
   arcadePoint,
   arcadeSoffit,
   arcadeYaw,
+  bridgeSoffit,
+  bridgeStart,
+  doorHead,
+  hallHalf,
+  hallLocal,
+  hallPoint,
+  hallStop,
+  hallYaw,
+  lobbyDepth,
 } from '../../client/src/three/arcadePlan'
 import { bridgeSection, camHeadroom, raised } from '../../client/src/three/bridgeProfile'
 import { cameraArm, cameraRadius, cameraReach, sweepCamera } from '../../client/src/three/cameraArm'
@@ -77,7 +88,53 @@ test('The punt camera stops at the soffit while walking and map arrivals use the
   }
 })
 
-test('The camera stays clear of sloping ground, cantilevers and long building walls', async (t) => {
+function checkArcade(world: R.World, ball: R.Ball) {
+  function look([x, z]: Vec2, yaw: number, pitch = 0, jump = 0) {
+    const ground = probeFloor(world, R, x, z)
+    assert.ok(ground)
+    const eye = new Vector3(x, ground.y + standingEyeHeight + jump, z)
+    const forward = new Vector3(0, 0, -1).applyEuler(new Euler(pitch, yaw, 0, 'YXZ'))
+    const arm = cameraArm(new Vector3(), forward)
+    const reach = sweepCamera(world, R, eye, arm, ball)
+    const camera = eye.addScaledVector(arm, reach)
+    assert.ok(streetClear(camera.x, camera.z, cameraRadius, true), 'Through a wall at ' + [x, z, yaw])
+    return { camera, reach }
+  }
+  function clearance(gap: number, label: string) {
+    assert.ok(gap >= cameraRadius && gap < cameraRadius + 0.1, label + ' gap ' + gap)
+  }
+
+  // The arm fits in either direction. A turn at the threshold sweeps
+  // across both fixed panes and pitching down lifts it into the header.
+  const doors = arcadePoint(0, -lobbyDepth)
+  for (let i = 0; i < 24; i++) {
+    const { reach } = look(doors, arcadeYaw + (i * Math.PI) / 12)
+    if (i % 12 === 0) assert.equal(reach, 1)
+  }
+  const high = look(doors, arcadeYaw + Math.PI / 2, -1.2).camera
+  clearance(arcadeFloor + doorHead - high.y, 'Door head')
+
+  const aisle = hallPoint(0, 34)
+  for (const side of [-1, 1]) {
+    const camera = look(hallPoint(side * 2, 34), hallYaw + (side * Math.PI) / 2).camera
+    const [x] = hallLocal(camera.x, camera.z)
+    clearance(hallHalf - side * x, 'Shopfront')
+  }
+  clearance(look(aisle, hallYaw, 1.2).camera.y - arcadeFloor, 'Raised floor')
+
+  // By the bridge the terrain has dropped over three metres below the
+  // floor. Even at the peak of a held jump the arm must stay inside.
+  const takeoff = hallPoint(0.82 - hallHalf, bridgeStart - 0.5)
+  const jump = look(takeoff, hallYaw - Math.PI / 2, -1.39, 1.29).camera
+  clearance(hallHalf + hallLocal(jump.x, jump.z)[0], 'Upper shopfront')
+  const end = hallPoint(0, hallStop - 0.75)
+  const back = look(end, hallYaw + Math.PI).camera
+  clearance(hallStop - hallLocal(back.x, back.z)[1], 'End screen')
+  const bridge = look(end, hallYaw + Math.PI / 2, -1.2).camera
+  clearance(arcadeFloor + bridgeSoffit - bridge.y, 'Lower bridge')
+}
+
+test('The camera stays clear of sloping ground, cantilevers, Grand Arcade and long walls', async (t) => {
   await R.init()
   const world = new R.World({ x: 0, y: -20, z: 0 })
   t.after(() => world.free())
@@ -129,6 +186,7 @@ test('The camera stays clear of sloping ground, cantilevers and long building wa
     const gap = depth < 0 ? ceiling - start.y - reach * arm.y : depth - arcadeLip + reach * arm.dot(normal)
     assert.ok(gap > cameraRadius && gap < cameraRadius + 0.1)
   }
+  checkArcade(world, ball)
 
   // A single narrow triangle spanning Eastbrook used to let the entire
   // camera pass through the wall even though a ray hit its front face.

@@ -2,6 +2,7 @@ import type { RoofSampler } from '../surveyMesh'
 import { buildingDetails } from './blocks'
 import { blueBoarShells } from './BlueBoar'
 import { gibbsId, wallSegments } from './blocks/gibbsPassage'
+import { arcadeFrontLevel, arcadeRear, arcadeSoffit } from './arcadePlan'
 import { walks, underStorey, coveredWalk } from './coveredWalks'
 import { eastFacade } from './EastFrontages'
 import { surveyHeight, surveyLift } from '../geo/heights'
@@ -496,6 +497,8 @@ function building(k: Kit, b: Feature, sample?: RoofSampler) {
       if (length(a, v) > 0.015)
         wallSegments(b.id, a, v, (a, v, bottom) =>
           k.at((a[0] + v[0]) / 2, 0, (a[1] + v[1]) / 2, yawOf(a, v), () => {
+            if (b.id === 'w273015950' && arcadeRear(a, v))
+              bottom = arcadeFrontLevel() + arcadeSoffit - foundationLevel(footprint) + 0.08
             const base =
               walks[b.id]?.clearance ??
               (bottom || k.scope === 'building'

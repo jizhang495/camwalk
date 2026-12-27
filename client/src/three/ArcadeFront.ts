@@ -12,6 +12,7 @@ import {
   lobbyWidth,
 } from './arcadePlan'
 import { dressForm } from './blocks/displayForms'
+import { arcadeShell } from './grandArcade/shell'
 
 const trim = '#f1ede4',
   iron = 'metal:#272628',
@@ -24,8 +25,6 @@ const trim = '#f1ede4',
 // https://www.chapmantaylor.com/news/uniqlo-opens-first-cambridge-store-at-grand-arcade
 function arcadeLobby(k: Kit, foot: number) {
   const width = 2 * lobbyWidth
-  // Carry the kick plates below the falling floor at the inner doors.
-  k.box(0, (foot + 0.13) / 2, -lobbyDepth, width, 0.13 - foot, 0.092, iron)
   const span = 7.25
   k.box(0, arcadeSoffit + 0.11, arcadeLip - span / 2, width, 0.22, span, 'stone:#eee0ca')
   k.box(0, 4.114, -4.96, 9.74, 0.49, 10.1, iron)
@@ -37,7 +36,7 @@ function arcadeLobby(k: Kit, foot: number) {
     k.box(s * 4.443, 2.88, 0.198, 0.1, 0.132, 0.026, iron)
     k.box(s * 3.941, 0.165, 0.017, 0.847, 0.27, 0.229, 'metal:#69655b')
     for (const d of [-1, -3.18, -5.36]) {
-      k.box(s * 3.59, 1.76, d, 0.09, 3.427, 2.05, 'retailWindow:#938372')
+      k.box(s * 3.59, 1.76, d, 0.09, 3.427, 2.05, 'portland:#dec397')
       k.box(s * 3.51, 1.809, d - 1.034, 0.224, 3.599, 0.176, iron)
       k.box(s * 3.53, 3.37, d, 0.19, 0.146, 2.11, '#544941')
     }
@@ -49,18 +48,6 @@ function arcadeLobby(k: Kit, foot: number) {
     k.box(s * 2.32, 3.667, -3.269, 0.212, 0.039, 6.43, '#c2ae89')
     k.box(s * 2.326, 3.639, -3.269, 0.113, 0.017, 6.431, lit)
   }
-  // The first set of doors is the playable threshold. A second layer of
-  // glazing behind them suggests the shopping gallery beyond.
-  k.box(0, 1.897, -7.697, width, 3.8, 0.204, 'shopWindow:#ebd6b0')
-  for (let i = -3; i <= 3; i++) {
-    k.box(i * 1.163, 1.475, -lobbyDepth, 0.091, 2.95, 0.142, iron)
-    k.box(i * 1.163, 1.223, -lobbyDepth + 0.077, 0.035, 2.356, 0.018, 'metal:#b3a689')
-  }
-  for (const y of [0.131, 0.915, 2.841, 3.452]) k.box(0, y, -lobbyDepth, width, 0.086, 0.097, iron)
-  for (const s of [-1, 1]) k.rod(s * 0.104, 0.834, -6.505, s * 0.104, 1.504, -6.505, 0.024, 'metal:#caa978')
-  for (let i = -3; i < 3; i++)
-    for (let n = 0; n < 8; n++)
-      k.ball((i + 0.122 + 0.106 * n) * 1.163, 1.479, -6.605, 0.022, 0.022, 0.014, '#d4cdc0')
   // Slightly bowed brass fascia, the lettering follows the projecting rail.
   const copper = 'metal:#a6825f'
   k.box(0, 4.461, -0.102, 9.871, 0.738, 0.25, iron)
@@ -238,6 +225,7 @@ export function arcadeFront(k: Kit, foundation: number) {
   const level = arcadeFrontLevel()
   const foot = k.ground(...arcadePoint(0, -lobbyDepth)) - level - 0.08
   const local = k.scope === 'building'
+  arcadeShell(k, foundation)
   rigid(k, level, () =>
     k.at(arcadeDoor[0], local ? level - foundation : 0, arcadeDoor[1], arcadeYaw, () => {
       arcadeLobby(k, foot)
@@ -249,10 +237,10 @@ export function arcadeFront(k: Kit, foundation: number) {
   // The playable recess drops 28 cm towards its doors. Bake the same
   // survey facets into an individual GLB, relative to the mall origin.
   const floor = [
-    arcadePoint(-lobbyWidth, -lobbyDepth - 0.03),
+    arcadePoint(-lobbyWidth, -lobbyDepth - 0.44),
     arcadePoint(-lobbyWidth, 0.12),
     arcadePoint(lobbyWidth, 0.12),
-    arcadePoint(lobbyWidth, -lobbyDepth - 0.03),
+    arcadePoint(lobbyWidth, -lobbyDepth - 0.44),
   ]
   const lift = 0.005,
     flags = 'flags:#eee2cf'

@@ -1,5 +1,6 @@
 import { landingHeight, terrainHeight, type Pose } from '@camwalk/shared'
 import { anchorSteps, camDeckHeight } from './bridgeProfile'
+import { arcadeHeight } from './grandArcade/collision'
 import { pavementLift } from './pavementHeight'
 import { pembrokeLift } from './pembrokePlan'
 import { regionalDeckHeight } from './regional/bridgeDecks'
@@ -27,6 +28,7 @@ export function walkHeight(x: number, z: number, feet?: number) {
   return (
     anchorSteps.heightAt(x, z) ??
     landingHeight(x, z) ??
+    arcadeHeight(x, z) ??
     regionalFloor(x, z, feet) ??
     (camDeckHeight(x, z) ?? southApronHeight(x, z, terrainHeight(x, z))) +
       Math.max(pavementLift(x, z), pembrokeLift(x, z))

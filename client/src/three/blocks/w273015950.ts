@@ -3,7 +3,7 @@ import { foundationLevel } from '../foundations'
 import { rigid, terrain, type Kit } from '../kit'
 import type { BuildingDetail } from './types'
 import { arcadeFront } from '../ArcadeFront'
-import { arcadeGarage, garagePoint, garageSplitter } from '../arcadePlan'
+import { arcadeGarage, arcadeRear, garagePoint, garageSplitter } from '../arcadePlan'
 
 // On St Tibb's Row, the change from w41189619 to underground w27110491
 // is a node on the arcade's south-east wall. Service access stays behind
@@ -227,8 +227,8 @@ export default {
     const first = b.points.findIndex(([x, z]) => x === 351.64 && z === -15.48)
     return { ...b, points: [...b.points.slice(Math.max(first, 0), i), ...inset, ...b.points.slice(i + 1)] }
   },
-  facade(_k, { x, z }) {
-    if (x > 343 && x < 347 && z > -29 && z < -26) return true
+  facade(_k, { a, b, x, z }) {
+    if (arcadeRear(a, b)) return true
     // Suppress only the repeated sash windows inside the service bay.
     const u = (x - mouth[0]) * cos - (z - mouth[1]) * sin
     const v = (x - mouth[0]) * sin + (z - mouth[1]) * cos

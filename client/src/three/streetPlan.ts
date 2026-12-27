@@ -1,5 +1,5 @@
 import { landingHeight, terrainHeight, withinCity } from '@camwalk/shared'
-import { arcadeEntrance } from './arcadePlan'
+import { arcadeEntrance, arcadeFurniture } from './arcadePlan'
 import { hiltonDoors, hiltonPorch } from './hiltonPlan'
 import { apronRun, bankOpening } from './bridgeProfile'
 import { channels, hostelSlip, rails } from './causeway'
@@ -482,6 +482,7 @@ const newerWalls = [
 ]
 // The gardens of the homes are not in this list. See withHomes above.
 export const regionalFurniture = [
+  ...arcadeFurniture,
   ...trunks,
   ...stationFurniture,
   ...gardenEdges,

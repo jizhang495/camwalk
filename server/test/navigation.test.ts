@@ -30,7 +30,15 @@ import { landmarkSites } from '../../client/src/geo/landmarkSites'
 import { greenFronts } from '../../client/src/geo/greenStreet'
 import { frontageAddresses, frontageNodes } from '../../client/src/geo/frontageNodes'
 import { andrewFronts } from '../../client/src/geo/stAndrews'
-import { arcadePoint, lobbyDepth } from '../../client/src/three/arcadePlan'
+import {
+  arcadeFloor,
+  arcadePoint,
+  hallPoint,
+  hallStart,
+  hallStop,
+  hallYaw,
+  lobbyDepth,
+} from '../../client/src/three/arcadePlan'
 import { hiltonPoint } from '../../client/src/three/hiltonPlan'
 import { xuBench, xuFence, xuZhimo } from '../../client/src/geo/xuZhimo'
 import { addressLabels, physicalPosition, sites } from '../../client/src/geo/mapLabels'
@@ -1468,7 +1476,7 @@ test('The three Downing Street doors have a public approach under the canopy', (
   assert.ok(land(hiltonPoint(2.525, 2.877)).snapped)
 })
 
-test('Rapier reaches the St Andrew’s Street shops and enters and leaves the Grand Arcade lobby', () => {
+test('Rapier reaches the St Andrew’s Street shops and walks through Grand Arcade and back', () => {
   const start = resolveWaypoint('St Andrews Street')!.pos
   let here = start
   for (const site of [...andrewFronts].sort((a, b) => a.pos[1] - b.pos[1])) {
@@ -1477,7 +1485,38 @@ test('Rapier reaches the St Andrew’s Street shops and enters and leaves the Gr
     here = next
   }
   const lobby = arcadePoint(0, 1.25 - lobbyDepth)
-  assertGuidedWalk(here, lobby, 4, 'Grand Arcade lobby')
+  const p = assertGuidedWalk(here, lobby, 4, 'Grand Arcade lobby')
+
+  // Keep the same capsule across the doors, the bend and the return.
+  // Give it straight legs by hand so this walk needs no indoor routing.
+  function walk(path: Vec2[], speed: number) {
+    const guide = followRoute(p, path.at(-1)!, undefined, path)
+    for (let tick = 0; ; tick++) {
+      assert.ok(tick < 1000, 'Stalled inside Grand Arcade')
+      const v = guide.step(p, speed, world.timestep)
+      if (typeof v === 'string') {
+        assert.equal(v, 'arrived')
+        break
+      }
+      const y = p.y
+      motor.move(player, capsule, p, v.x, v.z, false)
+      world.step()
+      assert.ok(Math.abs(p.y - y) < 0.03, 'Step at ' + [p.x, p.z])
+      assert.ok(Math.abs(p.y - walkHeight(p.x, p.z)) < 0.035, 'Lost floor at ' + [p.x, p.z])
+    }
+  }
+  const bend = hallPoint(0, hallStart + 1)
+  const bridge = hallPoint(0, hallStop - 0.75)
+  walk([lobby, bend, bridge], 4)
+  // Continue until the glass screen stops the capsule under the bridge.
+  for (let i = 0; i < 18; i++) {
+    motor.move(player, capsule, p, -4 * Math.sin(hallYaw), -4 * Math.cos(hallYaw), false)
+    world.step()
+  }
+  const gap = distance([p.x, p.z], hallPoint(0, hallStop))
+  assert.ok(gap > radius - 0.02 && gap < radius + 0.08)
+  assert.ok(Math.abs(p.y - arcadeFloor) < 0.02)
+  walk([bridge, bend, lobby], 12.8)
   assertGuidedWalk(lobby, start, 5.5, 'Return past the bus stops')
 })
 test('The player can stand on and take a step from every fixed street survey viewpoint', () => {

@@ -13,7 +13,16 @@ import {
   resolveWaypoint,
   walkingRoute,
 } from '../../client/src/geo/walkingRoute'
-import { arcadePoint, lobbyDepth } from '../../client/src/three/arcadePlan'
+import {
+  arcadePoint,
+  bench,
+  directory,
+  doorHalf,
+  hallHalf,
+  hallPoint,
+  hallStop,
+  lobbyDepth,
+} from '../../client/src/three/arcadePlan'
 import court from '../../client/src/three/blocks/w1039074773'
 import lionYard from '../../client/src/three/blocks/w40937938'
 import arcade from '../../client/src/three/blocks/w273015950'
@@ -45,14 +54,25 @@ test('St Andrew’s Street labels, address searches, routes and business nodes s
 })
 
 test('Grand Arcade keeps the main entrance, service road, and UNIQLO separate', () => {
-  assert.equal(resolveWaypoint('Grand Arcade')?.name, 'Grand Arcade')
+  assert.deepEqual(resolveWaypoint('Grand Arcade'), { name: 'Grand Arcade', pos: [366.45, -28.58] })
   assert.equal(resolveWaypoint('St Tibbs Row')?.name, 'Grand Arcade · St Tibb’s Row')
   assert.equal(resolveWaypoint('Uniqlo Grand Arcade')?.name, 'UNIQLO')
   const lobby = arcadePoint(0, 1 - lobbyDepth)
   assert.deepEqual(publicApproach(lobby), lobby)
   assert.ok(streetClear(...lobby, 0.45))
-  assert.ok(!streetClear(...arcadePoint(0, -1 - lobbyDepth)))
-  assert.ok(!streetClear(...arcadePoint(4, -3)))
+  assert.ok(streetClear(...arcadePoint(0, -lobbyDepth), 0.45))
+  assert.ok(streetClear(...arcadePoint(0, -1 - lobbyDepth), 0.45))
+  for (const side of [-1, 1]) {
+    assert.ok(!streetClear(...arcadePoint(side * 4, -3)))
+    assert.ok(!streetClear(...arcadePoint(side * (doorHalf + 0.5), -lobbyDepth)))
+    assert.ok(!streetClear(...hallPoint(side * (hallHalf + 0.5), 28)))
+  }
+  for (const { x, s } of [directory, bench]) {
+    assert.ok(streetClear(...hallPoint(0, s), 0.45))
+    assert.ok(!streetClear(...hallPoint(x, s)))
+  }
+  assert.ok(!streetClear(...arcadePoint(11.612, -0.46)), 'UNIQLO street threshold')
+  assert.ok(!streetClear(...hallPoint(0, hallStop + 0.5)), 'Beyond the ground-floor closure')
 })
 
 test('Grand Arcade follows both street levels and keeps the portal roof with the mall', (t) => {
