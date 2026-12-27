@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import { emptyDeck, type Deck } from './levels'
 
 // Centre in the arcade frame. Local z points uphill and u runs across
-// the pair. Positive u is on the left of a person facing uphill.
+// the bank. Positive u is on the left of a person facing uphill.
 type Pair = {
   id: string
   x: number
@@ -12,6 +12,7 @@ type Pair = {
   rise: number
   width: number
   depth: number
+  single?: boolean
   up?: 1 | -1
   enclosed?: boolean
 }
@@ -22,6 +23,10 @@ export function escalatorPair(p: Pair) {
   // An integral number of pitches between combs, with a ~200 mm riser.
   const comb = p.depth / 2 - 0.64
   const count = Math.round((2 * comb * p.rise) / (run * 0.2))
+  // Track measures from the centre to either outer handrail. The
+  // library has one uphill lane spanning that whole opening.
+  const track = p.width / 2 - 0.065
+  const lanes = p.single ? [0] : [-track / 2, track / 2]
   return {
     ...p,
     up: p.up ?? 1,
@@ -30,7 +35,9 @@ export function escalatorPair(p: Pair) {
     sin: Math.sin(p.yaw),
     landing,
     run,
-    track: p.width / 2 - 0.065,
+    track,
+    lanes,
+    laneWidth: (2 * track) / lanes.length,
     comb,
     count,
     pitch: (2 * comb) / count,
@@ -57,8 +64,9 @@ export function escalatorHeight(e: Escalator, z: number) {
 }
 
 export function escalatorBelt(e: Escalator, u: number, z: number) {
-  if (Math.abs(z) > e.comb || Math.abs(u) >= e.track || u === 0) return 0
-  return Math.sign(u) * e.up * e.speed
+  if (Math.abs(z) > e.comb || Math.abs(u) >= e.track) return 0
+  if (e.single) return e.speed
+  return u === 0 ? 0 : Math.sign(u) * e.up * e.speed
 }
 
 // The rider travels once per physics tick, which can be zero or several
@@ -114,7 +122,7 @@ export function escalatorDeck(e: Escalator): Deck {
       y: from === to ? from : [from, from, to, to],
       thickness,
     })
-    for (const u of [-track, 0, track]) {
+    for (const u of e.single ? [-track, track] : [-track, 0, track]) {
       const closed = e.enclosed && u !== 0
       deck.walls.push({
         a: escalatorPoint(e, u, low),

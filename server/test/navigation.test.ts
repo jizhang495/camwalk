@@ -47,7 +47,7 @@ import {
 } from '../../client/src/three/arcadePlan'
 import { arcadeCrossing } from '../../client/src/three/grandArcade/crossing'
 import { escalators } from '../../client/src/three/grandArcade/decks'
-import { escalatorPoint } from '../../client/src/three/grandArcade/escalators'
+import { escalatorBelt, escalatorPoint } from '../../client/src/three/grandArcade/escalators'
 import { jlHeights } from '../../client/src/three/grandArcade/jlPlan'
 import { jlStreetEntrances, jlStreetPoint, jlStreetRing } from '../../client/src/three/grandArcade/jlStreetPlan'
 import { first, second } from '../../client/src/three/grandArcade/levels'
@@ -1668,7 +1668,7 @@ test('Grand Arcade upper-floor fixtures leave the ground floor clear', () => {
   assert.ok(Math.abs(p.y - gallery) < 0.035)
 })
 
-test('Grand Arcade stairs and both lanes of each escalator connect their landings on foot', async (t) => {
+test('Grand Arcade stairs and every escalator lane connect their landings on foot', async (t) => {
   // Pick the lanes explicitly. A route planner could bypass a blocked
   // flight by choosing a different bank, particularly inside John Lewis.
   function walk(label: string, path: Vec2[], from: number, to: number) {
@@ -1680,8 +1680,8 @@ test('Grand Arcade stairs and both lanes of each escalator connect their landing
   }
   for (const pair of escalators) {
     const end = pair.depth / 2 + 0.7
-    for (const direction of [-1, 1]) {
-      const u = (direction * pair.up * pair.track) / 2
+    for (const u of pair.lanes) {
+      const direction = escalatorBelt(pair, u, 0)
       const path = [-end, end].map((z) => hallPoint(...escalatorPoint(pair, u, z)))
       const high = pair.base + pair.rise
       if (direction > 0) await walk(pair.id + ' up', path, pair.base, high)

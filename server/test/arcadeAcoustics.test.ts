@@ -6,6 +6,12 @@ import { gameVolume } from '../../client/src/audio/volume'
 import { arcadeFloor, arcadePoint, doorPoint, hallPoint, hallYaw } from '../../client/src/three/arcadePlan'
 import { arcadeAcoustics } from '../../client/src/three/grandArcade/acoustics'
 import { jlHeights, jlLift } from '../../client/src/three/grandArcade/jlPlan'
+import {
+  inLibrary,
+  libraryDoor,
+  libraryFloor,
+  libraryHeights,
+} from '../../client/src/three/grandArcade/libraryPlan'
 import { liftPoint } from '../../client/src/three/grandArcade/liftPlan'
 import { shops } from '../../client/src/three/grandArcade/retailPlan'
 import { shopPoint } from '../../client/src/three/grandArcade/retailTypes'
@@ -142,6 +148,42 @@ test('A walking stride carries across the shop sill as the reflections shorten',
   assert.ok(clips[0].level < open.sole)
   assert.equal(delays.length, 2)
   assert.ok(delays[0].outputs[0].frequency.target < open.cutoff)
+})
+
+test('The library quietens past reception on all three levels, leaving shops below unchanged', () => {
+  const { visit } = lab()
+  const landing = visit(0, at(hallPoint(libraryDoor.x, libraryDoor.s - 0.5), libraryFloor))
+  const foyer = visit(1, at(hallPoint(libraryDoor.x, libraryDoor.s + 1), libraryFloor))
+  assert.ok(foyer.wet < landing.wet && foyer.sole < landing.sole)
+  for (const y of libraryHeights) {
+    const reading = visit(2, at(hallPoint(106, 117), y))
+    assert.ok(reading.sole > 0 && reading.sole < foyer.sole)
+    assert.ok(reading.wet < foyer.wet && reading.cutoff < foyer.cutoff && reading.bounce < foyer.bounce)
+    assert.ok(reading.level < foyer.level && reading.street < foyer.street)
+  }
+  const below = shops.find((unit) => !unit.level && inLibrary(...shopPoint(unit, unit.door, 3)))!
+  const retail = visit(3, at(hallPoint(...shopPoint(below, below.door, 3)), below.base))
+  const ordinary = shops.find((unit) => unit.wing === 'hall')!
+  assert.equal(retail, visit(4, at(hallPoint(...shopPoint(ordinary, ordinary.door, 1)), ordinary.base)))
+})
+
+test('Library carpet dampens the heel strike and shares the filtered sample between steps', () => {
+  const { visit, clips } = lab()
+  for (let i = 0; i <= 10; i++) visit(i * 0.08, at(hallPoint(106 + i * 0.32, 117), libraryFloor))
+  for (let i = 0; i <= 5; i++) visit(2 + i * 0.08, at(hallPoint(0, 20 + i * 0.32)))
+  assert.equal(clips.length, 3)
+  const [first, next, tile] = clips
+  assert.equal(first.clip.buffer, next.clip.buffer)
+  assert.ok(first.level < tile.level / 2)
+  // Compare the energy in rapid sample changes over the same stroke.
+  const frames = first.clip.buffer.getChannelData(0).length
+  function edges(clip: Excerpt) {
+    const data = clip.buffer.getChannelData(0)
+    let energy = 0
+    for (let i = 1; i < frames; i++) energy += (data[i] - data[i - 1]) ** 2
+    return energy
+  }
+  assert.ok(edges(first.clip) > 0 && edges(first.clip) < edges(tile.clip) * 0.2)
 })
 
 test('Only a passing daytime bag carrier rustles, sharing the cached walking sample', (t) => {

@@ -16,8 +16,9 @@ import {
   Vector3,
 } from 'three'
 import { arcadeFloor, hallPoint, hallYaw } from '../arcadePlan'
-import { build, disposeGroup, type Kit } from '../kit'
+import { build, disposeGroup, paintedSheet, type Kit } from '../kit'
 import { surface } from '../materials'
+import { libraryDirectory } from './libraryLift'
 import { liftDepth, liftDoor, liftHead, liftHeight, liftWidth } from './liftPlan'
 import { lifts } from './lifts'
 import { face } from './southLobby'
@@ -175,7 +176,41 @@ function leaves(n: number) {
   return mesh
 }
 
-export function liftCar({ x, s, yaw, name, stops, labels, motion }: Car) {
+// Share a single print and one draw across all three library landings.
+function directory(stops: readonly number[]) {
+  const { x, y, z, size } = libraryDirectory
+  const { map, onBeforeRender } = paintedSheet(512, 512, (ctx) => {
+    ctx.fillStyle = '#f9f8f5'
+    ctx.fillRect(0, 0, 512, 512)
+    const rows = [
+      ['#16566b', 'EverySpace', 'Local studies'],
+      ['#537b36', 'Non-fiction', 'Reference'],
+      ['#97375a', 'Fiction', 'Children'],
+    ]
+    for (const [i, [colour, title, detail]] of rows.entries()) {
+      const top = 5 + i * 169
+      ctx.fillStyle = colour
+      ctx.fillRect(5, top, 502, 164)
+      ctx.fillStyle = '#ffffff30'
+      ctx.fillRect(115, top + 19, 2, 126)
+      ctx.fillStyle = '#ffffff'
+      ctx.font = '108px Arial'
+      ctx.fillText(String(3 - i), 29, top + 119)
+      ctx.font = 'bold 38px Arial'
+      ctx.fillText(title, 143, top + 73)
+      ctx.font = '32px Arial'
+      ctx.fillText(detail, 143, top + 119)
+    }
+  })
+  const print = new MeshStandardMaterial({ map, emissiveMap: map, roughness: 0.63 })
+  print.onBeforeRender = onBeforeRender
+  const signs = new InstancedMesh(new PlaneGeometry(size, size), print, stops.length)
+  const matrix = new Matrix4()
+  stops.forEach((base, i) => signs.setMatrixAt(i, matrix.makeTranslation(x, base + y, z)))
+  return signs
+}
+
+export function liftCar({ id, x, s, yaw, name, stops, labels, motion }: Car) {
   const [u, v] = hallPoint(x, s)
   const root = build((k) => {
     for (const y of stops) k.at(0, y, 0, 0, () => landing(k))
@@ -189,6 +224,7 @@ export function liftCar({ x, s, yaw, name, stops, labels, motion }: Car) {
   light.color.set('#83e1ff')
   const leds = new InstancedMesh(new PlaneGeometry(), light, (stops.length + 1) * 19)
   root.add(car, doors, leds)
+  if (id === 'library') root.add(directory(stops))
   root.traverse((obj) => {
     obj.castShadow = false
     if (obj instanceof Mesh && obj.material instanceof MeshStandardMaterial)

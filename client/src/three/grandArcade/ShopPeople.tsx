@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { Frustum, Matrix4, Sphere, Vector3, type Camera } from 'three'
 import { arcadeFloor, hallLocal, hallPoint, hallYaw } from '../arcadePlan'
 import { StreetConditions, type StreetScene } from '../life/conditions'
+import { libraryVisitors } from './libraryVisitors'
 import { reportShopper } from './shopSound'
 import { passVisitor, shopVisitors } from './shopVisitors'
 import { shopWalkers } from './shopWalkers'
@@ -14,7 +15,7 @@ const [x, z] = hallPoint(0, 0)
 
 function shoppers() {
   const walk = shopWalkers()
-  const cast = [...shopVisitors, ...walk(0)].map((v, seed) => {
+  const cast = [...shopVisitors, ...walk(0), ...libraryVisitors].map((v, seed) => {
     const index = seed - shopVisitors.length
     return {
       v,

@@ -10,10 +10,14 @@ import { reportLiftDoor } from './sound'
 
 // The car, doors, indicator and call panel always read the same motion.
 // The pilot owns the clock, even when the camera looks the other way.
-function makeCars() {
-  return shafts.map((lift) => ({ ...lift, motion: liftMotion(lift.stops, lift.labels.indexOf('G')) }))
+export function makeLifts() {
+  return shafts.map((lift) => {
+    // The library starts upstairs. John Lewis also serves a basement.
+    const entrance = Math.max(0, lift.labels.indexOf('G'))
+    return { ...lift, motion: liftMotion(lift.stops, entrance) }
+  })
 }
-export const lifts = makeCars()
+export const lifts = makeLifts()
 type Car = (typeof lifts)[number]
 
 // Visitors interpolate after the fixed physics step. Render the rider
@@ -116,8 +120,11 @@ export function passengerLifts(
               Math.cos(other.yaw - hallYaw - lift.yaw) > 0.94
             )
               waiting = true
-          } else if (depth < -0.38) visitor = other
-          else if (Math.abs(at - motion.y) < 1.45) blocked = true
+          } else if (depth < -0.38) {
+            // A walker in the shops below an upper shaft can share its
+            // footprint. Keep the last valid passenger in this car.
+            if (at >= stops[0] - 0.05 && at <= stops[stops.length - 1] + 0.05) visitor = other
+          } else if (Math.abs(at - motion.y) < 1.45) blocked = true
         }
       }
       if (waiting && !bank.waiting && motion.idle && !aboard && !visitor) motion.call(motion.floor)

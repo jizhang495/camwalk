@@ -8,6 +8,7 @@ import { gameVolume, voiceVolume } from '../../client/src/audio/volume'
 import { arcadeFloor, arcadePoint, doorPoint, hallPoint } from '../../client/src/three/arcadePlan'
 import { arcadeDeck, shafts } from '../../client/src/three/grandArcade/decks'
 import { jlStreetDeck, jlStreetEntrances, jlStreetPoint } from '../../client/src/three/grandArcade/jlStreetPlan'
+import { libraryDoor, libraryFloor, libraryHeights } from '../../client/src/three/grandArcade/libraryPlan'
 import { liftStroke } from '../../client/src/three/grandArcade/liftMotion'
 import { liftPoint } from '../../client/src/three/grandArcade/liftPlan'
 import { church, fisher, north, petty, rise } from '../../client/src/three/grandArcade/plan'
@@ -15,6 +16,7 @@ import {
   arcadeCover,
   reportArcadeDoor,
   reportJohnLewisDoor,
+  reportLibraryDoor,
   reportLiftDoor,
 } from '../../client/src/three/grandArcade/sound'
 import { saxCorner } from '../../client/src/three/life/saxCorner'
@@ -336,6 +338,51 @@ test('Grand Arcade doors follow the threshold, cancel on reversal and respect mu
   gameVolume.set(100)
   stop()
   reportArcadeDoor(true, stroke)
+  assert.equal(clips.length, count)
+})
+
+test('The quiet library slider follows its landing, cancels reversals and stays silent when muted', async (t) => {
+  const [x, z] = hallPoint(libraryDoor.x, libraryDoor.s)
+  const entry = { ...pose(x - 1, z), y: arcadeFloor + libraryFloor }
+  const { clips, ctx, ear, move, page, stop } = await setup(t, entry)
+  t.after(() => gameVolume.set(100))
+  reportLibraryDoor(true, 0.48)
+  const open = clips.at(-1)!
+  assert.equal(open.duration, 0.48)
+  assert.ok(open.next instanceof Gain && open.next.gain.value > 0 && open.next.gain.value <= 0.013)
+  assert.ok(open.pan.value > 0)
+  move(0.6)
+  reportLibraryDoor(false, 0.68)
+  const close = clips.at(-1)!
+  assert.ok(close.duration! > 0.68, 'The closing leaf seats against its seal')
+  move(0.8)
+  reportLibraryDoor(true, 0.15)
+  assert.ok(close.end! < 0.85)
+  const reverse = clips.at(-1)!
+  assert.equal(reverse.duration, 0.15)
+  reportLibraryDoor(false, 0)
+  assert.ok(reverse.end! < 0.85)
+  reportLibraryDoor(true, 0.48)
+  assert.equal(clips.at(-1)!.buffer, open.buffer)
+  const count = clips.length
+  for (const height of [0, libraryHeights[1]]) {
+    ear.current = { ...entry, y: arcadeFloor + height }
+    reportLibraryDoor(true, 0.48)
+  }
+  ear.current = { ...entry, x: x + 8 }
+  reportLibraryDoor(true, 0.48)
+  ear.current = entry
+  page.hidden = true
+  reportLibraryDoor(true, 0.48)
+  page.hidden = false
+  ctx.state = 'suspended'
+  reportLibraryDoor(false, 0.68)
+  ctx.state = 'running'
+  gameVolume.set(0)
+  reportLibraryDoor(true, 0.48)
+  gameVolume.set(100)
+  stop()
+  reportLibraryDoor(true, 0.48)
   assert.equal(clips.length, count)
 })
 

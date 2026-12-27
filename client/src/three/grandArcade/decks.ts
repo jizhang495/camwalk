@@ -9,6 +9,10 @@ import { jlDeck } from './jlDeck'
 import { jlEscalators, jlLift } from './jlPlan'
 import { jlStreetDeck } from './jlStreetPlan'
 import { emptyDeck } from './levels'
+import { libraryDeck } from './libraryDeck'
+import { libraryEscalators, libraryLift } from './libraryPlan'
+import { libraryShaft } from './libraryShaft'
+import { libraryStairDeck } from './libraryStairDeck'
 import { lionEscalator } from './lionFixtures'
 import { addShopRooms } from './retailCollision'
 import { stairDeck } from './stairs'
@@ -19,8 +23,15 @@ import { northDeck, northEscalator, northLift } from './upperNorth'
 import { southDeck, southLift } from './upperSouth'
 import { yardDeck } from './upperYard'
 
-export const escalators = [escalator, castleEscalator, northEscalator, lionEscalator, ...jlEscalators]
-export const shafts = [southLift, northLift, churchLift, jlLift]
+export const escalators = [
+  escalator,
+  castleEscalator,
+  northEscalator,
+  lionEscalator,
+  ...jlEscalators,
+  ...libraryEscalators,
+]
+export const shafts = [southLift, northLift, churchLift, jlLift, libraryLift]
 // A moving cabin has no fixed floor triangle. Share its footprint with
 // the sound, map and location label without making it a landing target.
 export const cabins = shafts.map((lift) => ({ lift, pos: hallPoint(...liftPoint(lift, 0, -liftDepth / 2)) }))
@@ -46,6 +57,9 @@ for (const deck of [
   jlApproach,
   jlStreetDeck,
   jlDeck,
+  libraryDeck,
+  libraryShaft,
+  libraryStairDeck,
   ...escalators.map(escalatorDeck),
 ]) {
   arcadeDeck.slabs.push(...deck.slabs)

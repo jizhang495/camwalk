@@ -47,6 +47,15 @@ export function arcadeCover(p: Pose) {
   return fade(Math.sqrt(distance2) / 4)
 }
 
+// A lift wall can shorten the camera arm to 70 cm. Fade the local coat
+// and head before they fill the doorway, keeping the view through the
+// cabin and tight shop aisles clear without moving the camera or player.
+export function arcadeSelfOpacity(p: Pose, distance: number) {
+  if (distance >= 1.55) return 1
+  const close = Math.min(1, (1.55 - distance) / 0.5)
+  return 1 - fade(close) * arcadeCover(p)
+}
+
 // The avatar uses Lambert materials without the environment reflections
 // that light the interiors. Bring the colour of the floor and ceiling
 // onto the same cloth as it crosses the fade at each street entrance.

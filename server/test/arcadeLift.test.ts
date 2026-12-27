@@ -1,17 +1,48 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import R from '@dimforge/rapier3d-compat'
+import { Raycaster, Vector3 } from 'three'
 import { arcadeFloor, hallLocal, hallPoint, hallYaw } from '../../client/src/three/arcadePlan'
 import { arcadeSurfaces } from '../../client/src/three/grandArcade/collision'
+import { arcadeSelfOpacity } from '../../client/src/three/grandArcade/cover'
 import { first, second } from '../../client/src/three/grandArcade/levels'
+import { libraryLiftHall } from '../../client/src/three/grandArcade/libraryLift'
+import { libraryCeiling, libraryLift } from '../../client/src/three/grandArcade/libraryPlan'
+import { liftCar } from '../../client/src/three/grandArcade/LiftCar'
 import { liftMotion, type LiftMotion } from '../../client/src/three/grandArcade/liftMotion'
-import { liftDepth, liftLocal, liftPoint } from '../../client/src/three/grandArcade/liftPlan'
-import { liftAction, lifts, passengerFloor, passengerLifts } from '../../client/src/three/grandArcade/lifts'
+import {
+  liftDepth,
+  liftDoor,
+  liftHead,
+  liftHeight,
+  liftLocal,
+  liftPoint,
+} from '../../client/src/three/grandArcade/liftPlan'
+import { liftAction, makeLifts, passengerFloor, passengerLifts } from '../../client/src/three/grandArcade/lifts'
+import { build, disposeGroup } from '../../client/src/three/kit'
 import { gravity, halfHeight, pedestrian, radius } from '../../client/src/three/motor'
 
 function advance(car: LiftMotion, seconds: number, sensors?: Parameters<LiftMotion['step']>[1]) {
   for (let i = 0; i < seconds * 60; i++) car.step(1 / 60, sensors)
 }
+
+test('A short chase camera can see out of the car at a stop and between floors', () => {
+  for (const lift of makeLifts()) {
+    const [x, z] = hallPoint(...liftPoint(lift, 0, -liftDepth / 2))
+    for (let i = 0; i < lift.stops.length; i++) {
+      const stop = lift.stops[i]
+      const next = lift.stops[i + 1] ?? stop
+      for (const h of [stop, (stop + next) / 2]) {
+        const p = { x, z, y: arcadeFloor + h, yaw: 0, pitch: 0 }
+        assert.equal(arcadeSelfOpacity(p, 0.71), 0, lift.name)
+        assert.ok(Math.abs(arcadeSelfOpacity(p, 1.3) - 0.5) < 1e-6)
+        assert.equal(arcadeSelfOpacity(p, 2), 1)
+      }
+    }
+  }
+  const outside = { x: 5.45, y: 0, z: -10, yaw: 0, pitch: 0 }
+  assert.equal(arcadeSelfOpacity(outside, 0.71), 1)
+})
 
 test('Grand Arcade lifts answer calls independently and carry riders continuously through intervening floors', () => {
   const stops = [-4.25, 0, first, second]
@@ -73,6 +104,38 @@ test('A crossing walker reverses the lift doors and prevents departure until cle
   assert.ok(car.passable)
 })
 
+test('Central Library leaves and trims clear only the served landing on both sides', (t) => {
+  const [x, z] = hallPoint(0, 0)
+  const hall = build((k) => k.at(x, arcadeFloor, z, hallYaw, () => libraryLiftHall(k)))
+  const motion = liftMotion(libraryLift.stops)
+  const { root, update } = liftCar({ ...libraryLift, motion })
+  t.after(() => {
+    disposeGroup(root)
+    disposeGroup(hall)
+  })
+  hall.updateMatrixWorld()
+  const yaw = hallYaw + libraryLift.yaw
+  const edge = liftDoor / 2 - 0.002
+  for (const floor of libraryLift.stops.keys()) {
+    assert.ok(floor === 0 ? motion.call(floor) : motion.choose(floor))
+    motion.step(10, { occupied: true })
+    update()
+    root.updateMatrixWorld()
+    for (const [i, y] of libraryLift.stops.entries()) {
+      for (const side of [-1, 1]) {
+        const direction = new Vector3(-side * Math.sin(yaw), 0, -side * Math.cos(yaw))
+        for (const u of [-edge, 0, edge]) {
+          const [x, z] = hallPoint(...liftPoint(libraryLift, u, side * 0.28))
+          for (const h of [0.02, 1.2, liftHead - 0.02]) {
+            const ray = new Raycaster(new Vector3(x, arcadeFloor + y + h, z), direction, 0, 0.56)
+            assert.equal(ray.intersectObjects([hall, root]).length > 0, i !== floor)
+          }
+        }
+      }
+    }
+  }
+})
+
 // Reuse the actual landings, shaft walls and door heads without loading
 // the rest of the city's terrain, scenery or street furniture.
 function landings(world: R.World) {
@@ -93,7 +156,7 @@ test('A pedestrian can call, board, ride and walk out at every public lift landi
   await R.init()
   const world = new R.World({ x: 0, y: gravity, z: 0 })
   landings(world)
-  const cars = lifts.map((lift) => ({ ...lift, motion: liftMotion(lift.stops, lift.labels.indexOf('G')) }))
+  const cars = makeLifts()
   const bank = passengerLifts(world, R, () => {}, cars)
   const motor = pedestrian(world)
   const player = world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased())
@@ -103,9 +166,14 @@ test('A pedestrian can call, board, ride and walk out at every public lift landi
     motor.dispose()
     world.free()
   })
-  assert.equal(cars.length, 4)
+  assert.equal(cars.length, 5)
+  assert.ok(cars.some((car) => car.id === libraryLift.id))
+  assert.ok(libraryLift.stops.at(-1)! + liftHeight + 0.14 <= libraryCeiling, 'Library car roof clearance')
   for (const lift of cars) {
     const { motion, stops, name } = lift
+    const library = lift.id === libraryLift.id
+    assert.equal(lift.labels[motion.floor], library ? '1' : 'G', name + ' entrance level')
+    assert.equal(motion.y, stops[motion.floor])
     const yaw = hallYaw + lift.yaw
     const top = stops.length - 1
     function at(depth: number, floor: number) {
@@ -172,9 +240,12 @@ test('A pedestrian can call, board, ride and walk out at every public lift landi
     walkers.clear()
     const other = at(-0.8, top)
     walkers.set('rider', { current: other })
+    const shopper = { ...other, y: arcadeFloor + 0.525 }
+    if (library) walkers.set('below', { current: shopper })
     other.y += (stops[top - 1] - stops[top]) / 2
     walk(1)
     assert.ok(Math.abs(motion.y + arcadeFloor - other.y) < 0.001, name + ' remote car')
+    assert.equal(passengerFloor(shopper), undefined, 'A lower shop shares only the plan position')
     other.y = arcadeFloor + stops[top - 1]
     assert.equal(passengerFloor(other), arcadeFloor + motion.y, name + ' between interpolation and physics')
     walk(60)

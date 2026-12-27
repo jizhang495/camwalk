@@ -44,6 +44,9 @@ import { roof, vaultLight } from './roof'
 import { shopfronts } from './shopfronts'
 import { shopRooms, stock } from './retail'
 import { ShopDoors } from './ShopDoors'
+import { LibraryDoors } from './LibraryDoors'
+import { libraryCore } from './libraryCore'
+import { readingRoom } from './library'
 import { ShopPeople } from './ShopPeople'
 import { arcadeView, isStock, shopViews, type Section } from './sightlines'
 import { arcadeApproaches, salesFloor, storeStructure } from './johnLewis'
@@ -66,6 +69,12 @@ const rooms = {
   approaches: [arcadeApproaches],
   store: [storeStructure],
   street: [jlStreet],
+  library: [libraryCore],
+  library1: [readingRoom('library1')],
+  library2: [readingRoom('library2')],
+  library3: [readingRoom('library3')],
+  libraryStacks1: [readingRoom('libraryStacks1')],
+  libraryStacks2: [readingRoom('libraryStacks2')],
   lower: [salesFloor(-1)],
   ground: [salesFloor(0)],
   first: [salesFloor(1)],
@@ -148,7 +157,11 @@ function lightHall(model: Group, night: boolean, section: Section) {
   }
   relight(night)
   // The stock has the same geometry and textures at all times of day.
-  return isStock(section) ? relight : undefined
+  return fixedFit(section) ? relight : undefined
+}
+
+function fixedFit(section: Section) {
+  return isStock(section) || (section !== 'library' && section.startsWith('library'))
 }
 
 // From the street most fascia lettering is seen almost edge-on. Estimate
@@ -225,7 +238,10 @@ export function Interior() {
     const next = destination ? arrival : listener?.current
     if (draw && next && (destination || (next.x - at.x) ** 2 + (next.z - at.z) ** 2 > 1)) {
       const ahead = scene.ahead(...hallLocal(next.x, next.z), next.y + 1.65 - arcadeFloor)
-      for (const section of ahead.visible) prepare.add(section)
+      for (const section of ahead.visible) {
+        prepare.add(section)
+        if (!destination && section.startsWith('library')) visible.add(section)
+      }
       // A tight turn at a jamb can leave the camera just outside the
       // display aperture. Keep the avatar's actual room in that frame.
       if (ahead.occupied && !destination) {
@@ -235,7 +251,10 @@ export function Interior() {
       }
     }
     const weather = nightGlow.value + wetness.value * 2
-    const until = progressiveTextures ? performance.now() + (arrival ? 22 : 4) : Infinity
+    // A cold import can finish after the map fade has timed out.
+    // Keep the arrival budget until the first room has a floor.
+    const arriving = arrival || (draw && !root.children.length)
+    const until = progressiveTextures ? performance.now() + (arriving ? 22 : 4) : Infinity
     if (draw && progressiveTextures) budget.reset(camera)
 
     function update(section: Section, inView: boolean) {
@@ -245,8 +264,8 @@ export function Interior() {
         rooms.set(section, room)
       }
       room.lastSeen = clock.elapsedTime
-      const stock = isStock(section)
-      const variant = stock ? nightGlow.value : weather
+      const stock = fixedFit(section)
+      const variant = stock || section === 'library' ? nightGlow.value : weather
       if (room.weather !== variant) {
         room.weather = variant
         if (room.relight) room.relight(!!nightGlow.value)
@@ -314,6 +333,7 @@ export function Interior() {
     <>
       <primitive object={scene.root} />
       <ShopDoors rooms={scene.rooms} />
+      <LibraryDoors />
       <ShopPeople rooms={scene.rooms} />
     </>
   )

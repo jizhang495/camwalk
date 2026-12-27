@@ -13,7 +13,7 @@ import { arcadeFloor, hallPoint, hallYaw } from '../arcadePlan'
 import { surface } from '../materials'
 import { escalatorShift, treadHeight, type Escalator } from './escalators'
 
-// One folded steel step, repeated in both directions in a single draw.
+// One folded steel step, repeated across the bank in a single draw.
 // The front face retracts behind the previous step on the level runs.
 function tread(width: number, depth: number, rise: number) {
   const positions: number[] = [],
@@ -47,10 +47,10 @@ function tread(width: number, depth: number, rise: number) {
 // always under a landing plate at wraparound, including on the down lane.
 export function movingSteps(e: Escalator) {
   const { count, pitch } = e
-  const geometry = tread(e.track - 0.38, pitch, (pitch * e.rise) / e.run)
+  const geometry = tread(e.laneWidth - 0.38, pitch, (pitch * e.rise) / e.run)
   const material = surface('metal')
   material.vertexColors = true
-  const mesh = new InstancedMesh(geometry, material, 2 * (count + 1))
+  const mesh = new InstancedMesh(geometry, material, e.lanes.length * (count + 1))
   mesh.name = e.id + '-steps'
   mesh.receiveShadow = true
   mesh.instanceMatrix.setUsage(DynamicDrawUsage)
@@ -63,7 +63,7 @@ export function movingSteps(e: Escalator) {
   mesh.position.set(x, arcadeFloor + e.base, z)
   mesh.rotation.y = hallYaw + e.yaw
   const place = new Matrix4(),
-    lane = (e.up * e.track) / 2
+    lane = e.single ? 0 : (e.up * e.track) / 2
   let previous: number | undefined
   // Three uploads instance matrices before onBeforeRender. Prepare them
   // during scene traversal so both eyes see the latest physics tick.
@@ -76,9 +76,11 @@ export function movingSteps(e: Escalator) {
     for (let i = 0; i <= count; i++) {
       const station = i * pitch - e.comb
       const up = station + shift
-      const down = station - shift
       this.setMatrixAt(i, place.makeTranslation(lane, treadHeight(e, up) - e.base, up))
-      this.setMatrixAt(i + count + 1, place.makeTranslation(-lane, treadHeight(e, down) - e.base, down))
+      if (!e.single) {
+        const down = station - shift
+        this.setMatrixAt(i + count + 1, place.makeTranslation(-lane, treadHeight(e, down) - e.base, down))
+      }
     }
     this.instanceMatrix.needsUpdate = true
   }

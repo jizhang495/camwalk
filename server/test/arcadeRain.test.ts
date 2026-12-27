@@ -4,6 +4,7 @@ import type { Vec2 } from '../../client/src/geo'
 import { arcadePoint, hallLocal } from '../../client/src/three/arcadePlan'
 import { jlStreetEntrances, jlStreetPoint } from '../../client/src/three/grandArcade/jlStreetPlan'
 import { rectangle } from '../../client/src/three/grandArcade/levels'
+import { libraryAreas, libraryHead, libraryLevels } from '../../client/src/three/grandArcade/libraryPlan'
 import { church, fisher, north, petty } from '../../client/src/three/grandArcade/plan'
 import { shops } from '../../client/src/three/grandArcade/retailPlan'
 import { shopPoint } from '../../client/src/three/grandArcade/retailTypes'
@@ -39,6 +40,24 @@ test('Each shop and its open doorway fit under one roof with room for a rain str
       shop.id
     )
   }
+})
+
+test('Library cover follows the stepped roof above Fisher Square and Petty Cury', () => {
+  for (const level of libraryLevels) {
+    for (const { left, right, near, far } of libraryAreas(level)) {
+      // Include the 28 mm offset between the two ends of a falling drop.
+      const points = rectangle(left - 0.03, right + 0.03, near - 0.03, far + 0.03)
+      assert.ok(covered(points, libraryHead(level) - 0.001), 'Level ' + level + ' at ' + points[0])
+    }
+  }
+  const eaves: Vec2[] = [
+    [145, 120],
+    [110, 125],
+    [90, 124],
+    [86, 126],
+  ]
+  for (const point of eaves) assert.ok(!covered([point], libraryHead(2) + 0.05), 'Low eaves at ' + point)
+  assert.ok(!covered([[93.23, 128.16]], 6), 'Fisher Square canopy')
 })
 
 test('Mall roofs stop at the street and leave both sides of Fisher Square exposed', () => {

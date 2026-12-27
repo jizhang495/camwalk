@@ -5,7 +5,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { clamp, saxCase, type Item, type Player, type Pose, type PuntPose } from '@camwalk/shared'
 import { useTravelTransition } from '../travelTransition'
 import { fitStairFeet, followSurface, walkBob } from './avatarSteps'
-import { arcadeTint } from './grandArcade/cover'
+import { arcadeSelfOpacity, arcadeTint } from './grandArcade/cover'
 import { escalatorTime } from './grandArcade/escalators'
 import { passengerFloor } from './grandArcade/lifts'
 import { movingStep, restingFeet, visitingFeet } from './grandArcade/riding'
@@ -804,9 +804,15 @@ function avatarModel(coat: string, slot: number, name: string, local: boolean) {
   function fade(value: number) {
     if (value === opacity) return
     opacity = value
-    root.visible = value > 0
-    if (depth) depth.opacity = value
-    root.traverse(applyFade)
+    if (local) {
+      // Pip is independent of the close camera.
+      person.traverse(applyFade)
+      hand.traverse(applyFade)
+    } else {
+      root.visible = value > 0
+      if (depth) depth.opacity = value
+      root.traverse(applyFade)
+    }
     shadow.material.opacity = shadowAlpha * value
     fx.steam.material.opacity = steamAlpha * value
   }
@@ -993,7 +999,10 @@ export function Avatar({ player, pose, local, ages, hudHidden, speaking, reduced
       camera.position.z - z
     )
     // A wall can still push the camera inside the local avatar.
-    const clipped = local && cameraDistance < 0.64
+    const opacity = local
+      ? arcadeSelfOpacity(pose.current, cameraDistance)
+      : transition.avatarOpacity(player.id, pose.current, now)
+    const clipped = local && (cameraDistance < 0.64 || opacity === 0)
     const sipAge = t - ages.current.sip,
       stars = t - ages.current.sparkle
     const sip = clamp(Math.min(sipAge, 1.22 - sipAge) * 3, 0, 1)
@@ -1047,7 +1056,7 @@ export function Avatar({ player, pose, local, ages, hudHidden, speaking, reduced
     }
     const look = clamp(pitch, -0.74, 0.86) * Math.max(0, Math.cos(yaw - bodyYaw))
     rig.aboard(punt, look)
-    if (!local) rig.fade(transition.avatarOpacity(player.id, pose.current, now))
+    rig.fade(opacity)
     if (person.visible) {
       arcadeTint(rig.tint, pose.current, nightGlow.value, wetness.value)
       head.blink.scale.y = (t + slot * 1.7) % 4.55 < 0.108 ? 0.1 : 1
