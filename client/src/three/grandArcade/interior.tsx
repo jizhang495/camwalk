@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import {
   Color,
   Group,
+  InstancedMesh,
   Mesh,
   MeshStandardMaterial,
   PerspectiveCamera,
@@ -100,16 +101,24 @@ export function* arcadeSections(k: Kit, night = false, rain = false, section?: S
   }
 }
 
-// The city roof casts a continuous shadow. Account for the diffuse light
-// from the vault and display strips on the Kit's own material instances.
-// Borrow the city maps unmodified, without adding lights to the street.
-function lightHall(model: Group, night: boolean) {
+// Account for the diffuse light from the vault and display strips on
+// Kit's own material instances. Borrow the city maps unmodified.
+function lightHall(model: Group, night: boolean, section: Section) {
   const bounce = night ? new Color(3.5, 2.95, 2.34) : new Color(1.48, 1.51, 1.51)
   const lit = new Set<MeshStandardMaterial>()
   model.traverse((part) => {
-    part.castShadow = false
     if (!(part instanceof Mesh)) return
     const mat = part.material
+    // The roof lights reach the top floor. Only the low-detail backing
+    // plates and solid lining need to block that sun on the floors below.
+    // Keep the tiled finishes, glass, stock and moving treads out of it.
+    part.castShadow =
+      section === 'store' &&
+      !(part instanceof InstancedMesh) &&
+      mat instanceof MeshStandardMaterial &&
+      mat.vertexColors &&
+      !mat.transparent &&
+      mat.metalness < 0.12
     if (!(mat instanceof MeshStandardMaterial) || lit.has(mat)) return
     lit.add(mat)
     if (part.userData.sign) mat.emissive.setHex(night ? 0xcdc3b3 : 0x998b7c)
@@ -215,7 +224,7 @@ export function Interior() {
         if (model) {
           room.cancelPreparation?.()
           if (room.model) disposeGroup(room.model.removeFromParent())
-          lightHall(model, !!nightGlow.value)
+          lightHall(model, !!nightGlow.value, section)
           model.name = section
           root.add(model)
           room.model = model

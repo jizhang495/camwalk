@@ -239,13 +239,13 @@ function ribbed(k: Kit, colour: string, floor: boolean) {
         [0.109, 1.078],
       ]
     : [
-        [0.192, 0],
-        [0.311, 0.124],
-        [0.311, 0.356],
-        [0.192, 0.48],
+        [0.214, 0],
+        [0.343, 0.124],
+        [0.343, 0.356],
+        [0.214, 0.48],
       ]
   const height = profile[profile.length - 1][1]
-  drum(k, 0, height, floor ? 0.12 : 0.174, floor ? 0.829 : 1, glow, true)
+  drum(k, 0, height, floor ? 0.12 : 0.201, floor ? 0.829 : 1, glow, true)
   for (let i = 0; i < 20; i++) {
     const edge = (j: number, side: number): Point => {
       const a = ((i + side * 0.164) * Math.PI) / 10
@@ -266,15 +266,25 @@ function ribbed(k: Kit, colour: string, floor: boolean) {
   }
 }
 
-function pendant(k: Kit, drop: number, colour: string, cage: boolean) {
-  const stem = drop - (cage ? 0.48 : 0.264)
+function pendant(k: Kit, drop: number, colour: string, form: 'cage' | 'bell' | 'drum') {
+  const stem = drop - (form === 'cage' ? 0.48 : form === 'drum' ? 0.323 : 0.264)
   panel(k, 0, -stem / 2, 0, 0.014, stem, ink)
   k.at(0, 0, 0, Math.PI / 2, () => panel(k, 0, -stem / 2, 0, 0.014, stem, ink))
   k.at(0, -drop, 0, 0, () => {
-    if (cage) ribbed(k, colour, false)
+    if (form === 'cage') ribbed(k, colour, false)
+    else if (form === 'drum') drum(k, 0, 0.323, 0.286, 0.89, colour)
     else bell(k, 0.275, colour)
   })
   ticket(k, 0, 0.114 - stem, 0.01)
+}
+
+// Cartons with the profile of the lamp printed on the front.
+function lampBox(k: Kit, x: number, z: number, depth: number, tint: string) {
+  k.box(x, 0.427, z - depth / 2 - 0.003, 0.412, 0.59, depth, chalk)
+  panel(k, x, 0.349, z, 0.031, 0.159, ink)
+  panel(k, x, 0.263, z, 0.164, 0.023, ink)
+  k.tri([x - 0.136, 0.417, z], [x + 0.136, 0.417, z], [x + 0.084, 0.563, z], tint)
+  k.tri([x - 0.136, 0.417, z], [x + 0.084, 0.563, z], [x - 0.084, 0.563, z], tint)
 }
 
 function lighting(k: Kit, wall: boolean, kind: number) {
@@ -296,13 +306,31 @@ function lighting(k: Kit, wall: boolean, kind: number) {
         ? brass
         : '#21524f'
     const x = (i - (lights - 1) / 2) * (wall ? 0.986 : 0.713)
-    const drop = (wall ? 0.716 : 0.944) + ((i * 3 + kind) % 4) * 0.122
-    k.at(x, rail, 0, 0, () => pendant(k, drop, colour, cage))
+    const tier = (i * 3 + kind) % 4
+    if (!wall && cage) {
+      // Across each end, stagger the fittings in plan as well as height.
+      // The slatted shades face opposite aisles on alternate islands.
+      const side = Math.sign(x)
+      const hand = kind % 2 ? side : -side
+      k.at(x, rail - 0.044, 0, 0.456, () => {
+        k.box(0, 0.022, 0, 0.075, 0.044, 1.951, ink)
+        k.at(0, 0, hand * 0.901, (side * Math.PI) / 2, () => pendant(k, 0.917 + tier * 0.082, colour, 'cage'))
+        k.at(0, 0, -hand * 0.901, (side * Math.PI) / 2, () =>
+          pendant(k, hand > 0 ? 0.59 : 1.409, hand > 0 ? brass : '#21524f', 'bell')
+        )
+        pendant(k, hand > 0 ? 1.354 : 0.617, '!#ffdfa8', 'drum')
+      })
+    } else {
+      const drop = (wall ? 0.716 : 0.944) + tier * 0.122
+      k.at(x, rail, 0, 0, () => pendant(k, drop, colour, cage ? 'cage' : 'bell'))
+    }
   }
   if (!wall) {
     // The low end plinths carry the two standing lamps, within the same
     // footprint as the side panels of the other electrical displays.
     const hand = kind % 2 ? 1 : -1
+    for (const s of sides)
+      k.at(0, 0, 0, (s * Math.PI) / 2, () => lampBox(k, hand * 0.743, 1.94, 0.432, colours[kind % 4]))
     k.at(hand * 1.907, 0.132, 0.286, 0, () => ribbed(k, kind % 2 ? oak : '#c9b699', true))
     k.at(-hand * 1.907, 0.132, -0.286, 0, () => {
       k.box(0, 0.029, 0, 0.41, 0.058, 0.391, brass)
@@ -318,13 +346,7 @@ function lighting(k: Kit, wall: boolean, kind: number) {
       const style = (i + kind + 1 + side) % 3
       k.at(x, 0.922, wall ? 0 : 0.77, 0, () => lamp(k, tint, style))
       ticket(k, x, 0.87, d / 2 + 0.003)
-      // Cartons with the profile of the lamp printed on the front.
-      const z = d / 2 - 0.007
-      k.box(x, 0.427, z - 0.048, 0.412, 0.59, 0.09, chalk)
-      panel(k, x, 0.349, z, 0.031, 0.159, ink)
-      panel(k, x, 0.263, z, 0.164, 0.023, ink)
-      k.tri([x - 0.136, 0.417, z], [x + 0.136, 0.417, z], [x + 0.084, 0.563, z], tint)
-      k.tri([x - 0.136, 0.417, z], [x + 0.084, 0.563, z], [x - 0.084, 0.563, z], tint)
+      lampBox(k, x, d / 2 - 0.007, 0.09, tint)
     }
   })
 }

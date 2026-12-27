@@ -144,6 +144,47 @@ function makeupBay(k: Kit) {
   k.at(0, 0, -1.54, 0, () => k.later(() => beauty(k, 0)))
 }
 
+// Original folded strips inspired by the metal ribbon in the perfumery.
+// Keep both sweeps entirely inside the 160 mm wall lining.
+// https://www.workplaceart.co.uk/projects/retail/john-lewis-cambridge/
+function ribbon(k: Kit, span: number, reverse: boolean) {
+  const width = span - 0.64
+  const panel = '#ebdac1'
+  k.box(0, 1.61, -0.146, width, 1.72, 0.038, reverse ? '#58212d' : '#203b40')
+  k.box(0, 0.375, -0.085, span + 0.018, 0.75, 0.16, panel)
+  k.box(0, 2.75, -0.085, span + 0.018, 0.56, 0.16, panel)
+  for (const side of [-1, 1]) {
+    k.box(side * (width / 2 + 0.16), 1.61, -0.085, 0.338, 1.72, 0.16, panel)
+    k.box(side * (width / 2 - 0.016), 1.61, -0.065, 0.032, 1.72, 0.13, brass)
+    k.box(0, 1.61 + side * 0.844, -0.065, width - 0.064, 0.032, 0.13, brass)
+  }
+
+  type Point = [number, number, number]
+  for (const side of [-1, 1]) {
+    const metal = side > 0 ? brass : silver
+    function section(t: number) {
+      const a = Math.PI * (reverse ? 1.76 * t - 0.43 : 2.4 * t + 0.11)
+      const x = (t - 0.5) * (width - 0.32)
+      const sweep = 0.234 * Math.sin(a + (reverse ? 1.84 : 0.96)) - 0.118 * Math.cos(1.83 * a)
+      const y = 1.61 + sweep + side * 0.33 * Math.sin(a)
+      // The bands swap depth at their widest separation.
+      const z = -0.072 + side * 0.037 * Math.cos(a)
+      const twist = Math.sin(1.5 * a + side * 0.55)
+      const radius = 0.009 + Math.sin(Math.PI * t) * (0.056 + 0.118 * twist * twist)
+      const lower: Point = [x, y - radius, z - 0.014 * twist]
+      const upper: Point = [x, y + radius, z + 0.014 * twist]
+      return { lower, upper, light: 1.06 + 0.73 * Math.cos(3 * a) }
+    }
+    let p = section(0)
+    for (let i = 1; i <= 24; i++) {
+      const q = section(i / 24)
+      k.tri(p.lower, q.lower, q.upper, metal, undefined, [0.33 * p.light, 0.33 * q.light, q.light])
+      k.tri(p.lower, q.upper, p.upper, metal, undefined, [0.33 * p.light, q.light, p.light])
+      p = q
+    }
+  }
+}
+
 // The displays are estimates. Reuse the adjacent department's furniture,
 // set back into the wall so the whole concourse stays clear.
 function lining(k: Kit, wall: Wall, level: number) {
@@ -156,9 +197,10 @@ function lining(k: Kit, wall: Wall, level: number) {
     function panelling(l: number, r: number) {
       const centre = (l + r) / 2,
         span = r - l
-      k.box(centre, h / 2, -0.085, span + 0.018, h, 0.16, timber ? '#946544' : '#ebdac1')
       k.box(centre, 0.069, -0.001, span, 0.138, 0.012, silver)
       print(k, centre, 0.166, 0.001, span, 0.024, brass)
+      if (!level && !timber && span > 4) return k.at(centre, 0, 0, 0, () => ribbon(k, span, feature))
+      k.box(centre, h / 2, -0.085, span + 0.018, h, 0.16, timber ? '#946544' : '#ebdac1')
       const count = Math.max(1, Math.round(span / (timber ? 0.39 : 1.24)))
       for (let i = 1; i < count; i++) {
         print(k, l + (i * span) / count, 1.59, 0.002, timber ? 0.021 : 0.012, 2.86, timber ? bronze : '#baa58c')
