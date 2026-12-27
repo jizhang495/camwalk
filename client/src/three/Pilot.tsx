@@ -2,6 +2,7 @@ import { useContext, useEffect, useLayoutEffect, useRef, useState, type MutableR
 import { useFrame, useThree } from '@react-three/fiber'
 import { PointerLockControls } from 'three/examples/jsm/controls/PointerLockControls.js'
 import { Ray, Raycaster, Vector2, Vector3, Euler } from 'three'
+import { streetDepth } from './viewDepth'
 import {
   blinkCooldownMs,
   blinkRange,
@@ -367,7 +368,13 @@ export function Pilot(props: PilotProps) {
         canvas.focus({ preventScroll: true })
         if (pose.current.punt) return current.current.notify('Step ashore before walking.')
         const ray = cursorRay(rememberCursor(e))
-        const walk = groundWalk(world, rapier, ray, beforeSeat.current ?? pose.current, camera.far)
+        const walk = groundWalk(
+          world,
+          rapier,
+          ray,
+          beforeSeat.current ?? pose.current,
+          Math.min(camera.far, streetDepth)
+        )
         if (walk) {
           current.current.learn('walk')
           clearQueuedCasts()
@@ -609,7 +616,7 @@ export function Pilot(props: PilotProps) {
     let direction: [number, number] = [-Math.sin(facing), -Math.cos(facing)]
     let distance = blinkRange
     if (blink === 'aim' && cursor.current && document.pointerLockElement !== gl.domElement) {
-      const point = blinkAim(world, rapier, cursorRay(cursor.current), camera.far, p.y)
+      const point = blinkAim(world, rapier, cursorRay(cursor.current), Math.min(camera.far, streetDepth), p.y)
       if (point) {
         direction = [point.x - p.x, point.z - p.z]
         distance = Math.min(distance, Math.hypot(...direction))

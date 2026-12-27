@@ -1,3 +1,4 @@
+import { streetFrustumDepth } from './viewDepth'
 import {
   Frustum,
   Group,
@@ -33,6 +34,14 @@ export function prepareShader(scene: Scene, object: Mesh | Group) {
   return () => {
     queue.delete(object)
   }
+}
+
+// Link a future group with the current street lights and HDR target.
+// This stand-in never joins the scene or sends vertex data to WebGL.
+export function prepareMaterials(scene: Scene, materials: Material[]) {
+  const batch = new Group().add(new Mesh(undefined, materials))
+  const cancel = prepareShader(scene, batch)
+  return { cancel, pending: () => late.get(scene)?.has(batch) === true }
 }
 
 export function clearPreparation(scene: Scene) {
@@ -129,10 +138,12 @@ export function renderStreet(gl: WebGLRenderer, scene: Scene, camera: Camera) {
   // Several Suspense boundaries can resolve together. Admit a few of
   // these new projections per frame. A single large photo can always pass.
   const perspective = camera instanceof PerspectiveCamera && !gl.xr?.isPresenting
-  if (perspective)
+  if (perspective) {
     frustum.setFromProjectionMatrix(
       projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
     )
+    streetFrustumDepth(frustum, camera)
+  }
   let photos = 0
   let pixels = 0
   try {

@@ -10,7 +10,9 @@ const dress = '#d9cdb3'
 const pale = '#ebe2cd'
 const recess = '#635e55'
 const lead = 'metal:#697273'
-const gilt = '!#e5b758'
+export const clockGold = '#e5b758'
+export const clockRadius = 1.93
+const gilt = '!' + clockGold
 const half = Math.PI / 2
 const sides = [-1, 1]
 
@@ -136,7 +138,7 @@ function clock(k: Kit) {
   const face = '#162234'
   const disc = (r: number, z: number, c: string) => k.cyl(0, 0, z, r, r, 0.06, c, 48, half)
   disc(1.99, 0.04, recess)
-  disc(1.93, 0.09, gilt)
+  disc(clockRadius, 0.09, gilt)
   disc(1.84, 0.14, face)
   disc(1.37, 0.19, gilt)
   disc(1.31, 0.24, face)
@@ -172,7 +174,7 @@ function clock(k: Kit) {
   k.sign(0, 2.12, 0.18, 1.01, 0.35, '1679', face, '#e7bb69')
 }
 
-function tower(k: Kit) {
+function tower(k: Kit, openings: typeof windowBay, dial: typeof clock) {
   // 31 ft 9 in by 27 ft, with the turret tops about 110 ft above ground.
   const length = 9.68,
     width = 8.23
@@ -202,15 +204,15 @@ function tower(k: Kit) {
     k.at(length / 2 + d * Math.sin(a), 0, d * Math.cos(a), a, () => {
       battlements(k, 0, 30.99, faceWidth, 5)
       for (const s of sides) {
-        windowBay(k, s * 1.27, 23.32, 1.78, 5.14, 2, 'belfry')
-        if (i !== 3) windowBay(k, s * 1.17, 18.79, 0.66, 1.76, 1, 'clerestory')
+        openings(k, s * 1.27, 23.32, 1.78, 5.14, 2, 'belfry')
+        if (i !== 3) openings(k, s * 1.17, 18.79, 0.66, 1.76, 1, 'clerestory')
       }
     })
   }
   k.at(0, 0, 0, -half, () => {
     entrance(k, 0, 3.02, 3.15)
-    windowBay(k, 0, 5.21, 4.27, 9.75, 4, 'west')
-    k.at(0, 18.71, 0, 0, () => clock(k))
+    openings(k, 0, 5.21, 4.27, 9.75, 4, 'west')
+    k.at(0, 18.71, 0, 0, () => dial(k))
     for (const s of sides) {
       k.box(s * 2.96, 1.07, 0.27, 0.46, 2.14, 0.42, weathered)
       k.box(s * 2.96, 3.37, 0.18, 0.35, 2.46, 0.38, dress)
@@ -403,7 +405,7 @@ function phoneBox(k: Kit, x: number, z: number, index: number) {
   })
 }
 
-export function stMary(k: Kit): void {
+export function stMary(k: Kit, openings = windowBay, dial = clock): void {
   k.at(33.79, buildingLevel('w26344507'), -147.76, 0.0713, () => {
     k.box(17.73, 4.66, -0.31, 35.42, 10.92, 19.82, stone)
     k.box(19.32, 13.98, 0, 19.32, 8.04, 9.16, stone)
@@ -438,7 +440,7 @@ export function stMary(k: Kit): void {
     k.at(porchX, 0, 13.23, 0, () => southPorch(k))
     k.cyl(28.42, 5.82, 10.19, 0.89, 0.96, 11.64, stone, 8)
     for (const y of [0.9, 5.6, 10.25, 11.67]) k.cyl(28.42, y, 10.19, 1, 1, 0.19, dress, 8)
-    tower(k)
+    tower(k, openings, dial)
   })
   // Row of three telephone kiosks on St Mary's Street, nodes 4341845402–404.
   phoneBox(k, 72.59, -167.24, 0)

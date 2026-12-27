@@ -15,6 +15,7 @@ import {
 import {
   clearPreparation,
   prepareArrivalPhoto,
+  prepareMaterials,
   prepareShader,
   prepareTravel,
   renderStreet,
@@ -110,6 +111,26 @@ function street(camera = new Camera()) {
   }
   return { scene, linking, batches, draw, renderer }
 }
+
+test('Future materials link in the HDR pass without drawing the stand-in or blocking the street', () => {
+  const { scene, linking, batches, draw } = street()
+  const existing = new Mesh(undefined, new MeshBasicMaterial())
+  scene.add(existing)
+  const leaf = new MeshBasicMaterial()
+  linking.add(leaf)
+  const first = prepareMaterials(scene, [existing.material, leaf])
+  assert.equal(first.pending(), true)
+  assert.deepEqual(draw(), [existing])
+  assert.equal(first.pending(), true)
+  linking.clear()
+  assert.deepEqual(draw(), [existing])
+  assert.equal(first.pending(), false)
+  const second = prepareMaterials(scene, [leaf])
+  second.cancel()
+  assert.equal(second.pending(), false)
+  draw()
+  assert.deepEqual(batches, [1])
+})
 
 test('Late shaders link in one batch without withholding unrelated elevations or changing parents', () => {
   const { scene, linking, batches, draw } = street()

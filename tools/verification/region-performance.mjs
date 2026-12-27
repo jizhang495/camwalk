@@ -1,13 +1,20 @@
 // Run after npm run build.
 // node --import tsx tools/verification/region-performance.mjs baseline client/dist
 // Add --entry-only for just the cold and warm joins, --profile for their timelines.
+// --routes <file.json> walks a contributor's fixed approaches and returns to each start.
+// --no-collection keeps those visits and the pilot walks on the natural GC schedule.
+// --continuous drives uninterrupted Sturton Street and Mill Road walks.
+// --skyline tests viewing distance, 1× and 4× turns, zoom and walking on
+// Station Road and Castle Mound. Add --shots in a separate visual run.
+// --touch uses a smaller screen, mobile input and 2× CPU slowdown.
+// Add --trace only on a separate diagnostic run to record Chrome scheduling and GC.
 // Use the same machine, browser and viewport for comparisons. The server
 // serves production files without gzip. Use --settle to include late images
 // and frame gaps, or --throttle to do the same on a slower connection.
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { existsSync } from 'node:fs'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { parseArgs } from 'node:util'
@@ -17,17 +24,42 @@ import { regionView } from '../../client/src/geo/mapView.ts'
 
 const { positionals, values } = parseArgs({
   options: {
+    continuous: { type: 'boolean' },
+    skyline: { type: 'boolean' },
+    shots: { type: 'boolean' },
+    trace: { type: 'boolean' },
     'entry-only': { type: 'boolean' },
     pilots: { type: 'boolean' },
+    routes: { type: 'string' },
+    'no-collection': { type: 'boolean' },
     profile: { type: 'boolean' },
     throttle: { type: 'boolean' },
+    touch: { type: 'boolean' },
     settle: { type: 'boolean' },
   },
   allowPositionals: true,
 })
-if (values.throttle) values.settle = true
-assert(!values.pilots || !values['entry-only'], '--pilots needs the travel pass')
+if (values.throttle || values.skyline) values.settle = true
+const modes = [values.pilots, values.routes, values.continuous, values.skyline, values['entry-only']]
+assert(
+  modes.filter(Boolean).length <= 1,
+  'Choose one of --pilots, --routes, --continuous, --skyline or --entry-only'
+)
+assert(!values.trace || values.continuous, '--trace requires --continuous')
+assert(!values.shots || values.skyline, '--shots requires --skyline')
+const skyline = values.skyline ? await import('./skyline.mjs') : undefined
 const pilots = []
+if (values.routes !== undefined) {
+  const list = JSON.parse((await readFile(values.routes, 'utf8')).trim())
+  assert(Array.isArray(list) && list.length, 'Supply a non-empty array of walks')
+  const point = (p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)
+  for (const { id, name, from, to } of list) {
+    assert(typeof id === 'string' && id && typeof name === 'string' && name, 'Each walk needs an id and name')
+    assert(point(from) && point(to), id + ' needs from and to as [x, z] in metres')
+    assert(from[0] !== to[0] || from[1] !== to[1], id + ' ends where it starts')
+    pilots.push({ id, name, from, to })
+  }
+}
 if (values.pilots) {
   // Match the two street-end views of each fixed development walk. Load
   // the camera catalogue before the browser starts measuring.
@@ -44,7 +76,7 @@ assert(!existsSync(path.join(dist, 'models/cambridge.glb')), 'Expected the proce
 const folder = 'test-results/region-bench'
 await mkdir(folder, { recursive: true })
 const file = path.join(folder, name + '.json')
-const viewport = { width: 1100, height: 650 }
+const viewport = values.touch ? { width: 844, height: 390 } : { width: 1100, height: 650 }
 const world = createWorld(':memory:', { current: path.resolve(dist) })
 world.http.listen(0, '127.0.0.1')
 await once(world.http, 'listening')
@@ -53,8 +85,8 @@ const imagePath = /\.(webp|jpg|png|hdr|avif)$/i
 const errors = []
 
 // Install observers in this browser context only. No telemetry in the game.
-function observe({ profile: profiling, settle, imagePattern }) {
-  performance.setResourceTimingBufferSize(3000)
+function observe({ profile: profiling, settle, imagePattern, skyline }) {
+  performance.setResourceTimingBufferSize(skyline ? 10000 : 3000)
   const stats = (window.bench = { peakHeapBytes: 0, frames: [], entryFrames: [] })
   stats.imagePath = new RegExp(imagePattern, 'i')
   if (settle) stats.settling = []
@@ -112,13 +144,16 @@ function observe({ profile: profiling, settle, imagePattern }) {
   let x = 8,
     z = -13
   window.__THREE_DEVTOOLS__ = new EventTarget()
+  // Daylight extends the same camera when the distant tiles are ready.
+  // Exclude the water reflection and auxiliary cameras at either depth.
+  const mainPass = (camera) => camera.isPerspectiveCamera && camera.near === 0.08 && camera.far >= 310
   window.__THREE_DEVTOOLS__.addEventListener('observe', ({ detail: scene }) => {
     if (!scene.isScene) return
     let passStart
     if (profile) {
       const before = scene.onBeforeRender
       scene.onBeforeRender = function (renderer, scene, camera, ...args) {
-        if (camera.isPerspectiveCamera && camera.far === 310) passStart = performance.now()
+        if (mainPass(camera)) passStart = performance.now()
         before.call(this, renderer, scene, camera, ...args)
       }
     }
@@ -127,7 +162,8 @@ function observe({ profile: profiling, settle, imagePattern }) {
       render.call(this, renderer, scene, camera, ...args)
       // Pilot sets the canvas label when it binds the controls, after the
       // Rapier foundation is ready. Only sample the main PlayScene camera.
-      if (!camera.isPerspectiveCamera || camera.far !== 310 || !stats.start) return
+      if (!mainPass(camera) || !stats.start) return
+      if (skyline && camera.rotation.order !== 'YXZ') return
       const controls = renderer.domElement.hasAttribute('aria-label')
       const time = performance.now()
       if (profile && !stats.ready) {
@@ -179,6 +215,7 @@ function observe({ profile: profiling, settle, imagePattern }) {
         z = pos.z
       }
       stats.memory = renderer.info.memory
+      stats.onWalkFrame?.(time, change, pos, camera, renderer, scene)
       if (document.querySelector('.city-stop')) stats.frames.push({ time, change, x: pos.x, z: pos.z })
     }
   })
@@ -469,14 +506,19 @@ async function visit(page, pose) {
     await stop.waitFor({ state: 'detached', timeout: 90000 })
     arrived(pos)
     const frames = await page.evaluate(() => window.bench.frames)
+    return walkSummary(frames)
+  }
+  function walkSummary(frames, start = frames[0]?.time) {
+    assert(frames.length > 1, 'Expected at least two frames of walking')
     const intervals = frames.slice(1).map((frame, i) => frame.time - frames[i].time)
     const changes = frames.flatMap((f, i) => (f.change ? [i] : []))
-    assert(changes.length && intervals.length, 'Expected a neighbourhood crossing')
+    // A contributor may be inspecting just one frontage within a single cell.
+    if (!values.routes) assert(changes.length, 'Expected a neighbourhood crossing')
     const worst = intervals.indexOf(Math.max(...intervals))
     const { x, z, time } = frames[worst]
     return {
       allMs: times(intervals),
-      worstAt: { x, z, frame: worst, elapsedMs: Math.round(time - frames[0].time) },
+      worstAt: { x, z, frame: worst, elapsedMs: Math.round(time - start) },
       changeCount: changes.length,
       // The crossing interval and 23 following frames allow for a delayed rebuild.
       changeMs: times(changes.flatMap((i) => intervals.slice(Math.max(0, i - 1), i + 23))),
@@ -484,8 +526,11 @@ async function visit(page, pose) {
   }
   const walks = [],
     stops = []
+  // Heap snapshots after an explicit collection are useful for retention.
+  // That collection can also change the timing of the next map or arrival.
+  const collect = !values['no-collection'] && !values.continuous && !skyline
   async function sample(stop) {
-    await cdp.send('HeapProfiler.collectGarbage')
+    if (collect) await cdp.send('HeapProfiler.collectGarbage')
     const { usedSize, backingStorageSize } = await cdp.send('Runtime.getHeapUsage')
     const memory = await page.evaluate(() => ({ ...window.bench.memory }))
     stops.push({
@@ -495,7 +540,29 @@ async function visit(page, pose) {
       backingStorageSize,
     })
   }
-  if (values.pilots) {
+  if (skyline) {
+    await page.bringToFront()
+    const pictures = values.shots ? { folder, name } : undefined
+    for (const site of skyline.views) {
+      const { cursor } = await page.evaluate(skyline.transfers)
+      await teleport(site.id, site.pos)
+      const visit = await skyline.skylineWalk(page, site, pose, times, cursor, pictures)
+      arrived(site.pos)
+      walks.push(visit)
+      await sample(site.id)
+    }
+  } else if (values.continuous) {
+    const { streets, continuousWalk } = await import('./continuous-walk.mjs')
+    for (const street of streets) {
+      await teleport(street.name, street.path[0])
+      const trace = values.trace ? path.join(folder, name + '-' + street.id + '.trace.json.gz') : undefined
+      const { frames, ...details } = await continuousWalk(page, cdp, street, pose(), trace)
+      arrived(street.path.at(street.legs % 2 ? -1 : 0))
+      const result = { name: street.name, ...walkSummary(frames, details.startMs), ...details }
+      walks.push(result)
+      console.log(street.name, JSON.stringify(result))
+    }
+  } else if (pilots.length) {
     for (const { id, name, from, to } of pilots) {
       await teleport(name, from)
       for (const [a, b] of [
@@ -529,7 +596,13 @@ async function visit(page, pose) {
   }
   console.table(stops)
   console.log('Map and arrival times', JSON.stringify(teleports))
-  return { walks, stops, teleports, peakHeapBytes: await page.evaluate(() => window.bench.peakHeapBytes) }
+  return {
+    walks,
+    stops,
+    teleports,
+    forcedCollections: collect ? stops.length : 0,
+    peakHeapBytes: await page.evaluate(() => window.bench.peakHeapBytes),
+  }
 }
 
 let browser
@@ -538,10 +611,18 @@ try {
     channel: process.env.BROWSER_CHANNEL || 'chrome',
     args: ['--disable-background-networking', '--enable-precise-memory-info'],
   })
-  const context = await browser.newContext({ viewport })
+  const mobile = values.touch ? { hasTouch: true, isMobile: true, deviceScaleFactor: 1.5 } : undefined
+  const context = await browser.newContext({ viewport, ...mobile })
   await context.addInitScript(observe, { ...values, imagePattern: imagePath.source })
   const report = { browser: browser.version(), viewport, dist, errors }
+  if (skyline) report.skyline = { shots: !!values.shots }
   const page = await context.newPage()
+  if (mobile) {
+    // Keep network and CPU presets independent. This still uses the host GPU.
+    report.touch = { dpr: mobile.deviceScaleFactor, emulatedCpuRate: 2 }
+    const cpu = await context.newCDPSession(page)
+    await cpu.send('Emulation.setCPUThrottlingRate', { rate: report.touch.emulatedCpuRate })
+  }
   if (values.throttle) await slowerConnection(page, report)
   const settle = values.settle && watchImages(page)
   page.on('pageerror', (e) => errors.push(e.message))
@@ -562,6 +643,7 @@ try {
     scripts.length = 0
     const entry = await enter(page)
     if (settle) entry.settled = await settle()
+    if (skyline) entry.skyline = await page.evaluate(skyline.transfers)
     report[phase] = { ...entry, startScripts: scripts.slice() }
     const { settled, ...summary } = entry
     if (settled) summary.settled = { ...settled, images: settled.images.length }

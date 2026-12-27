@@ -141,12 +141,16 @@ function foil(k: Kit, x: number, y: number, z: number, r: number, color: string)
   for (let i = 0; i < 16; i++) quad(k, point(i, 1), point(i + 1, 1), point(i + 1, 0.71), point(i, 0.71), color)
 }
 
+// The distant pass uses the same placement, arch profile and divisions.
+type HighWindow = (k: Kit, w: number, h: number, lights: number) => void
+export const chapelRise = (lights: number) => (lights === 9 ? 4.35 : 3.91)
+
 function tracery(k: Kit, w: number, h: number, n: number, open = false) {
   const big = h > 10,
     great = n === 9,
     unit = w / n,
     r = w * 0.5
-  const rise = big ? (great ? 4.35 : 3.91) : Math.min(w * 0.32, h * 0.32)
+  const rise = big ? chapelRise(n) : Math.min(w * 0.32, h * 0.32)
   const spring = h - rise,
     bar = big ? 0.152 : 0.078
   const edge = (x: number) => spring + rise * crown(x / r)
@@ -366,7 +370,7 @@ function portal(k: Kit, w: number, h: number) {
   arc(k, 0, h * 0.742, 0.26, r + 0.046, h * 0.258 + 0.046, 0.241, pale, 12)
 }
 
-function chapel(k: Kit) {
+function chapel(k: Kit, highWindow: HighWindow) {
   const { span, halfWidth } = chapelPlan
   const bay = span / 12
   k.box(0, 13.418, 0, span, 26.836, halfWidth * 2, ashlar)
@@ -388,7 +392,7 @@ function chapel(k: Kit) {
       }
       for (let i = 0; i < 12; i++) {
         const x = (i - 5.5) * bay
-        k.at(x, 9.237, 0.027, 0, () => tracery(k, 5.666, 15.911, 5))
+        k.at(x, 9.237, 0.027, 0, () => highWindow(k, 5.666, 15.911, 5))
         if (i > 0) k.at(x - bay / 2, 0, -0.08, 0, () => buttress(k))
         if (i === 0 || i === 11) continue
         // The side chapels stop one bay short of the two great end windows.
@@ -406,7 +410,7 @@ function chapel(k: Kit) {
     })
     // Nine-light west and east fronts, enclosed by the four corner towers.
     k.at((s * span) / 2, 0, 0, s * half, () => {
-      k.at(0, 7.391, 0.024, 0, () => tracery(k, 11.851, 18.168, 9))
+      k.at(0, 7.391, 0.024, 0, () => highWindow(k, 11.851, 18.168, 9))
       for (const y of s < 0 ? [6.933, 26.007, 26.667] : [6.933])
         k.box(0, y, 0.175, 16.078, 0.228, 0.432, ashlar)
       if (s < 0) battlements(k, 16.09, 27.127, 13, 1.198)
@@ -931,8 +935,8 @@ function lodge(k: Kit) {
   cupola(k)
 }
 
-export function kings(k: Kit): void {
-  k.at(...chapelPlan.origin, () => chapel(k))
+export function kings(k: Kit, highWindow: HighWindow = tracery): void {
+  k.at(...chapelPlan.origin, () => chapel(k, highWindow))
   // Centre of the mapped passage between the two porter's lodge entrances.
   k.at(...lodgePlan.origin, () => {
     for (const { origin, bay } of screenPlan) k.at(...origin, () => screen(k, bay))

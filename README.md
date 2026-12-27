@@ -19,6 +19,8 @@ npm run dev
 
 Open [localhost:5173](http://localhost:5173). Vite proxies the API and Socket.IO to Express on port 3001. No key, database setup or image downloads are needed. If a native SQLite binary isn't available for your platform, npm needs the local Node native build tools.
 
+For long daylight views from Castle Mound or down Station Road, run `npm run horizon` and reload. This [builds the distant city](tools/horizon/README.md) locally in a few minutes. The production build includes it automatically. You can work on nearby streets without this step.
+
 CamWalk stores accounts, player profiles, friendships and direct messages in `server/camwalk.db` by default. If your database has a different filename, set `DB_PATH` to its path before starting the server. On upgrade, CamWalk permanently removes the old room, team, ticket and photo tables and compacts the database.
 
 1. Pick a name and coat. **Explore as guest** and **Explore solo** take you straight into the public city. After signing in, **Create a walk** opens a team lobby for one to six players. Choose an open seat to invite a friend. The host can choose **Start walk** to share the public city or **Start exclusive walk** for a [city just for your team](#exclusive-walks). Both buttons work immediately, even when you’re alone. If the host leaves, the next player becomes host.

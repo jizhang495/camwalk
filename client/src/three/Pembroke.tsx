@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useMemo, useState } from 'react'
+import { Suspense, useEffect, useMemo, useState, type RefObject } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { RigidBody } from '@react-three/rapier'
 import * as T from 'three'
@@ -391,7 +391,7 @@ function garden(k: Kit) {
 
 // Keep the foundations below the lowest corner on Pembroke Street.
 const footing = -0.4
-function masonry(k: Kit) {
+export function collegeMasonry(k: Kit) {
   k.at(0, collegeBase, 0, 0, () => {
     collegeWalls.forEach(([x, z, u, v, h], i) => {
       k.box((u + x) / 2, (h + footing) / 2, (z + v) / 2, u - x, h - footing, v - z, i > 5 ? red : stone)
@@ -401,6 +401,10 @@ function masonry(k: Kit) {
     chapel(k)
     hall(k)
   })
+}
+
+function masonry(k: Kit) {
+  collegeMasonry(k)
   garden(k)
 }
 
@@ -429,11 +433,10 @@ export function collegeGeometry() {
   for (const shape of shapes) shape.dispose()
   return joined
 }
-export function Pembroke() {
+export function Pembroke({ model }: { model: RefObject<T.Group> }) {
   const collider = useMemo(collegeGeometry, [])
   useEffect(() => () => collider.dispose(), [collider])
-  // Keep the collision mesh in the world, even when the visual model is
-  // culled by the city fog.
+  // Keep the collision mesh in the world through either visual level.
   const [visible, setVisible] = useState(false)
   const [court, showCourt] = useState(false)
   useFrame(({ camera }) => {
@@ -456,8 +459,8 @@ export function Pembroke() {
         <mesh visible={false} geometry={collider} />
       </RigidBody>
       {visible && (
-        <group position={[gate[0], 0, gate[1]]} rotation-y={collegeYaw}>
-          <Model paint={masonry} />
+        <group ref={model} position={[gate[0], 0, gate[1]]} rotation-y={collegeYaw}>
+          <Model landmark paint={masonry} />
           {court && (
             <Suspense fallback={null}>
               <group position-y={collegeBase}>

@@ -46,6 +46,12 @@ export class DistrictStream {
   private landing?: { target: Landing; jobs: Map<District, Entry>; bytes: number }
   private signBudget = new SignBudget()
 
+  // A requested tile can still be queued or half-built. Only the actual
+  // street geometry on display can take over from the horizon mesh.
+  hasModel(district: District) {
+    return this.active.get(district)?.model?.visible === true
+  }
+
   // Prepare only sectioned, static buildings beside the intended landing.
   // The eye can be a few metres behind the avatar. Include that margin
   // around the 50 m arrival area and the 38 m sightline used below.

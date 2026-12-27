@@ -1,4 +1,5 @@
 import { ArrayCamera, Frustum, Matrix4, Mesh, PerspectiveCamera, Vector3, type Camera, type Group } from 'three'
+import { horizonDepth, streetDepth, streetFrustumDepth } from './viewDepth'
 
 // A turn can expose dozens of small sign canvases together. Count first
 // paints in the current frustum only. Painted signs, nearby lettering and
@@ -11,6 +12,7 @@ export class SignBudget {
     this.frustum.setFromProjectionMatrix(
       this.projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
     )
+    streetFrustumDepth(this.frustum, camera)
     this.remaining = 8
   }
   allow(mesh: Mesh) {
@@ -31,6 +33,7 @@ export function signVisibility(model: Group) {
       return { mesh, x, z }
     })
   const eye = new Vector3()
+  const toCamera = new Matrix4()
   return (camera: Camera, xr: boolean, budget?: SignBudget) => {
     if (!signs.length || !model.visible) return
     model.worldToLocal(camera.getWorldPosition(eye))
@@ -39,8 +42,15 @@ export function signVisibility(model: Group) {
     const m = model.matrixWorld.elements
     const cull =
       !xr && camera instanceof PerspectiveCamera && !(camera instanceof ArrayCamera) && m[4] === 0 && m[6] === 0
+    const cap = cull && camera.far === horizonDepth
+    if (cap) toCamera.multiplyMatrices(camera.matrixWorldInverse, model.matrixWorld)
     for (const { mesh, x, z } of signs) {
       mesh.visible = !cull || x * (eye.x - mesh.position.x) + z * (eye.z - mesh.position.z) >= -0.01
+      if (cap && mesh.visible) {
+        const { x: u, y: v, z: w } = mesh.position,
+          e = toCamera.elements
+        mesh.visible = e[2] * u + e[6] * v + e[10] * w + e[14] >= -streetDepth - 6
+      }
       if (
         mesh.visible &&
         budget &&

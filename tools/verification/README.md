@@ -35,6 +35,15 @@ node tools/verification/check.mjs "test-results/verification/<seed>/<timestamp>"
 
 The requested threshold is at least 96 **whole-street matches out of 100**. Captures and automated checks do not establish any visual matches. A partial run retains all 100 sites in the denominator.
 
+### Checking a material against a photograph
+
+Show the earlier view, the current view and a dated, credited photograph of the same place. Match the camera and framing, then identify the same physical surfaces by their windows, returns and roofline. Check the far side of the street or court as well as the nearest wall. Compare pattern, real-world scale, repetition, relief and joint contrast separately from hue, saturation and brightness.
+
+* Mark several clear patches on equivalent piers in each original frame. Avoid openings, foliage and shadow edges. Inspect sun and shade separately. Use the same patch sizes and viewing scale for local contrast comparisons.
+* Compare the median sRGB colours by eye in the whole scene. For a disputed finish, record the patch coordinates, medians and approximate CIEDE2000 differences in CIELAB (sRGB, D65, 2°). These describe the pictures, including their lighting.
+* Cross-check exposure and white balance against the same neutral, unclipped trim under the same light. As a sensitivity check, convert to linear RGB and multiply each rendered channel by the photograph-to-render trim ratio before comparing again. Keep the raw result. Skip this adjustment when paint, light, reflections or clipping make the reference unreliable.
+* Check the roof, joinery and ground together. A change across the whole scene can come from the light. Record uncertainty and leave unverified surfaces unscored. Repeat at walking distance and zoom before changing a shared finish.
+
 ## What the sample covers
 
 The default centre sampler uses clear points along named ways, stratified across five districts with 20 positions each. It favours different street names before sampling additional metres of eligible road. Each camera is at least 14 m from the other cameras and the frozen survey, and at least 8 m from hand-picked map previews. Like the fixed survey, it looks along the way and 10.9° down to include the paving. The map link uses the camera heading, pitch and horizontal field of view.
@@ -116,6 +125,33 @@ The check also delays the response during a teleport to 44A Mill Road, returns H
 
 Use `node --import tsx tools/verification/region-performance.mjs pilot-base client/dist --pilots --settle` to replace the default travel sequence with [three district walks](../region/CONTRIBUTING.md#cost-as-detail-grows). Each starts at the first fixed development camera and walks to the second and back. The runner teleports to the same starting positions again, recording memory after collection, and saves the results in `test-results/region-bench/pilot-base.json`. Compare retained resources after a walk with those on return. Camera orientation and prefetch state can change the resident set. Keep timed walks separate from screenshots and other browser tests.
 
+Use [the five surface walks](surface-walks.json) to check King’s Parade, Clare Memorial Court, Station Square, Market Square and Gwydir Street in a production build.
+
+```sh
+node --import tsx tools/verification/region-performance.mjs surfaces-base client/dist --routes tools/verification/surface-walks.json --settle
+```
+
+For another district, copy the list into `test-results/` and choose an ID, name and two walkable endpoints in metres `[x, z]` for each approach. Pass that file to `--routes` on both builds. The player lands at the start, walks out and back using the normal route planner and revisits the start later. Keep route order, test machine and browser fixed. Repeat with a different report name each time. Compare the median frame time at the 95th percentile for each leg and retain the worst gaps. Check the heap after collection, draw calls, texture and geometry counts on return alongside cold and warm entry and transferred bytes.
+
+Short approaches in `--routes` can stay inside one neighbourhood. With no crossing, `changeMs.count` is zero and there is no crossing percentile. Use `allMs` for the whole approach. The standard walks still require a crossing.
+
+Repeat the same visit with `--no-collection` to measure timing without forcing the browser to collect garbage at each stop. This matters when a stall follows immediately after a heap sample. Keep the default run for retained heap comparisons. The second run records live allocations, which may include objects awaiting collection. Compare like runs and check `travel.forcedCollections` in each report.
+
+```sh
+node --import tsx tools/verification/region-performance.mjs pilot-play client/dist --pilots --settle --no-collection
+```
+
+For a recurring stall, separate ordinary walking from opening the map. Use a production build and run these commands one at a time.
+
+```sh
+node --import tsx tools/verification/region-performance.mjs walk-base client/dist --continuous
+node --import tsx tools/verification/region-performance.mjs walk-diagnostic client/dist --continuous --trace
+```
+
+The [continuous walk](continuous-walk.mjs) steers the normal controller through Sturton Street and Mill Road and finishes with a 203 m straight control. Each walk lasts at least 25 seconds. The map stays closed during the walk and the runner never requests garbage collection in this mode. Each `travel.walks` record includes the camera and last reported player position at gaps over 50 ms, leg times and a separate `mapOpenMs` after stopping.
+
+Use untraced repeats for timing. For diagnosis, open the per-walk `.trace.json.gz` files next to the report in Chrome’s Performance panel. Compare `gaps[].elapsedMs` to the `walk:<id>:start` mark, the `walk:radar` repaint marks, renderer tasks, V8 collections and the GPU process. A long GPU service task with little thread CPU time only establishes a wait. Check a simple WebGL control on the same device before attributing it to a particular draw or asset. Keep the compact report and remove redundant traces and builds when finished.
+
 The [performance check](region-performance.mjs) writes `test-results/region-bench/current.json`. Use a different report name for each run. Pass a production output directory after the name to test a saved build. Compare the same machine, browser, viewport and street data with other benchmarks stopped. The local server uses unthrottled loopback without compression.
 
 * Before each guest click, wait for the landing page to finish loading. `landingTransferBytes` and its subsets `landingScriptBytes` and `landingImageBytes` use Chrome network events so the CSS backdrop is counted even when absent from Resource Timing. All exclude the HTML document.
@@ -127,6 +163,22 @@ The [performance check](region-performance.mjs) writes `test-results/region-benc
 * After each station and 44A Mill Road measurement, the benchmark requests garbage collection and samples Three.js geometry and texture counts and the JavaScript heap. Compare later visits to the same stop after the initial loads.
 
 Regional building files join a neighbourhood download automatically when their cameras enter `regionalBlockViews.json`. Newly created files stay eager until camera generation. Atlas, verification and geometry tools load all detail before measuring or capturing a scene.
+
+### Distant daylight views
+
+The [skyline check](skyline.mjs) uses the production guest flow. It teleports to Station Road about 434 m from the arcade and then to Castle Mound. At each stop it faces the landmark, turns at 1×, zooms to 4×, turns again, zooms out and walks both ways with controller input. Starting farther west than the 412 m test viewpoint lets you inspect the arcade before the regular district takes over.
+
+```sh
+node --import tsx tools/verification/region-performance.mjs skyline-time client/dist --skyline
+node --import tsx tools/verification/region-performance.mjs skyline-views client/dist --skyline --shots
+node --import tsx tools/verification/region-performance.mjs skyline-small client/dist --skyline --touch --throttle
+```
+
+Use separate output names for each build. The second command also saves four PNGs in `test-results/region-bench/`. Capturing images can cause pauses. Use the first command for timings, repeat serially, and compare p95 within the same action. Both commands wait for entry images and leave garbage collection to the browser. Add `--throttle` for the network simulation.
+
+The third command checks a shorter drawing buffer, where the same distant tower occupies fewer pixels. `--touch` emulates a landscape 844 × 390 CSS viewport at 1.5× density with touch input and 2× CPU slowdown. It works independently of `--throttle`. The GPU and available memory still belong to the host. Repeat on a physical phone before drawing conclusions about mobile performance.
+
+Check `travel.walks[].phases` for frame gaps, draw calls, the last camera position, haze and horizon bytes. The first action at each site includes the teleport’s requests. A request counts when it finishes. Cache hits can have a nonzero body and zero transfer. The [horizon guide](../horizon/README.md) gives the expected landmarks and explains which parts of the scene stay local.
 
 ### Startup profiling
 

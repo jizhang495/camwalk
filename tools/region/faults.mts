@@ -5,11 +5,8 @@
 // HOLE     an opening through which one looks into the inside of a roof or a wall
 // FLICKER  two colours in one plane
 // See "Find faults before you land" in tools/buildings/README.md. Runs from the root of a checkout.
-import { readdirSync } from 'node:fs'
-import { registerHooks } from 'node:module'
-import path from 'node:path'
+import './modelSources.mts'
 import * as T from 'three'
-import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
 import { MeshBVH } from 'three-mesh-bvh'
 import type { Feature, Vec2 } from '../../client/src/geo'
 
@@ -26,40 +23,6 @@ export type Fault = {
   /** A piece of furniture that seems to have nothing drawn on it. */
   solid?: Feature
 }
-
-// Vite collects the models and places. Here they load one at a time, as they are asked for.
-const three = path.resolve('client/src/three')
-const files = (folder: string, names: RegExp) =>
-  readdirSync(path.join(three, folder)).filter((name) => names.test(name))
-const open = async (folder: string, name: string) => (await import(path.join(three, folder, name))).default
-const shared = globalThis as unknown as { faultModels: unknown; faultPlaces: unknown }
-shared.faultModels = files('blocks', /^[wr]\d+(\.\d+)?\.ts$/).map((name) => ({
-  ids: [name.slice(0, -3)],
-  load: async () => [await open('blocks', name)],
-}))
-shared.faultPlaces = Object.fromEntries(
-  files('regional/places', /\.ts$/).map((name) => ['./places/' + name, () => open('regional/places', name)])
-)
-registerHooks({
-  load(url, context, next) {
-    if (url.includes('/three/blocks/discovery.ts'))
-      return {
-        format: 'module',
-        shortCircuit: true,
-        source: 'export const eager = {}; export const deferred = globalThis.faultModels',
-      }
-    const result = next(url, context)
-    const own = /\/(placePainters|districtRoster)\.ts/.exec(url)?.[1]
-    if (!own || !result.source) return result
-    const files = own === 'placePainters' ? 'globalThis.faultPlaces' : '({})'
-    return {
-      ...result,
-      source: String(result.source).replace(/import\.meta\.glob(?:<[^(]*>)?\([^)]*\)/g, files),
-    }
-  },
-})
-T.TextureLoader.prototype.load = () => new T.Texture()
-RGBELoader.prototype.load = () => new T.DataTexture()
 
 const { terrainHeight } = await import('../../shared')
 const { surveyHeight } = await import('../../client/src/geo/heights')
@@ -1450,7 +1413,7 @@ for (const id of wanted) {
   })
   const order: Kind[] = ['WALK', 'BLOCKED', 'HOLE', 'FLICKER']
   faults.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind) || b.size - a.size)
-  const name = buildingDetails.get(id)?.name ?? site.tags.name ?? 'home without a model'
+  const name = buildingDetails.get(id)?.name ?? site.tags.name ?? placeHomes.get(id) ?? 'home without a model'
   if (json) {
     const plain = faults.map(({ solid, ...fault }) => fault)
     console.log(JSON.stringify({ id, name, seconds: (performance.now() - begun) / 1000, faults: plain }))

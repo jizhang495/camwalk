@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useRapier } from '@react-three/rapier'
 import { surveyReady } from './surveyReady'
+import { drawingHorizon } from './three/useHorizon'
 import { PlayScene } from './three/PlayScene'
 import { CrowdMode } from './three/People'
 import { standingEyeHeight } from './three/motor'
@@ -30,6 +31,7 @@ function Camera() {
   const camera = useThree((s) => s.camera)
   const { world, rapier } = useRapier()
   const pending = useRef<ReturnType<typeof surveyReady> | null>(null)
+  const horizonUntil = useRef(0)
   useLayoutEffect(() => {
     window.verifyAt = ({ pos: [x, z], view, pitch, zoom = 1 }) => {
       // Use the same fixed collision surface as teleportation without
@@ -43,6 +45,7 @@ function Camera() {
       camera.updateMatrixWorld()
       window.verifiedFrame = undefined
       pending.current = surveyReady()
+      horizonUntil.current = performance.now() + 6500
       return true
     }
     return () => {
@@ -54,6 +57,7 @@ function Camera() {
   // No preserveDrawingBuffer override, even on the direct WebGL fallback.
   useFrame(({ gl, scene }) => {
     if (!pending.current || !('fov' in camera) || !scene.environment || !pending.current()) return
+    if (drawingHorizon.has(camera) && performance.now() < horizonUntil.current) return
     pending.current = null
     window.verifiedFrame = {
       fov: camera.getEffectiveFOV(),

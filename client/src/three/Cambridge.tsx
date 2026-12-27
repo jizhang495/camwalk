@@ -42,8 +42,11 @@ import { River } from './River'
 import { GroundShadows } from './GroundShadows'
 import { riverside } from './Bridges'
 import { Model } from './Model'
+import { Pembroke } from './Pembroke'
 import { riverTime } from './materials'
 import { useSky } from './Sky'
+import { useHorizon } from './useHorizon'
+import { streetHaze } from './viewDepth'
 
 function NightSky({ rain }: { rain: boolean }) {
   const ref = usePrepareShader<T.Group>()
@@ -167,7 +170,7 @@ export function Sunlight({ night, rain, children }: { night: boolean; rain: bool
         args={[
           night ? '#17243b' : rain ? '#aab5b9' : '#cbd8e1',
           night ? 28 : rain ? 24 : 68,
-          night ? 166 : rain ? 156 : 308,
+          night ? 166 : rain ? 156 : streetHaze,
         ]}
       />
       <hemisphereLight
@@ -202,9 +205,9 @@ function FetchDetail({ pack }: { pack: DetailPack }) {
   return null
 }
 
-type NeighbourhoodProps = { sample?: RoofSampler; preparedGround?: T.Group }
+type NeighbourhoodProps = { sample?: RoofSampler; preparedGround?: T.Group; daylight?: boolean }
 
-export function Neighbourhood({ sample, preparedGround }: NeighbourhoodProps = {}) {
+export function Neighbourhood({ sample, preparedGround, daylight = false }: NeighbourhoodProps = {}) {
   const blocks = useMemo(
     () => [
       ...(sample ? districts.map((d) => ({ ...d, ...inSections((k) => d.sections(k, sample)) })) : districts),
@@ -212,9 +215,10 @@ export function Neighbourhood({ sample, preparedGround }: NeighbourhoodProps = {
     ],
     [sample]
   )
-  // Bound detail to a moving set of blocks. The far edge disappears in the fog.
+  // Keep the detailed neighbourhood bounded independently of the horizon.
   const { effect } = useTravelTransition()
   const stream = useMemo(() => new DistrictStream(), [])
+  const horizon = useHorizon(daylight, stream, districts, regionalDistricts)
   const canvas = useThree((s) => s.gl.domElement)
   const plan = useMemo(() => new DistrictPlan(blocks, regionalDistricts), [blocks])
   const drawn = useRef(false)
@@ -232,14 +236,18 @@ export function Neighbourhood({ sample, preparedGround }: NeighbourhoodProps = {
     setView(plan.current)
     stream.select(plan.current.wanted)
     stream.buildPending(Infinity)
-    const onLoss = () => stream.loseContext()
+    const onLoss = () => {
+      horizon.active.current?.lost()
+      stream.loseContext()
+    }
     canvas.addEventListener('webglcontextlost', onLoss)
     return () => {
       canvas.removeEventListener('webglcontextlost', onLoss)
       stream.dispose()
     }
   }, [stream, plan, canvas])
-  useFrame(({ camera, gl, scene }) => {
+  useFrame((state) => {
+    const { camera, gl, scene } = state
     if (gl.getContext().isContextLost()) return
     const { x, z } = camera.position
     const before = plan.current
@@ -265,12 +273,16 @@ export function Neighbourhood({ sample, preparedGround }: NeighbourhoodProps = {
     // Let the opening view paint all its signs together. Start limiting
     // new canvases after the first street pass, as the camera moves.
     if (!drawn.current && gl.renderLists.get(scene, 0).opaque.length) drawn.current = true
+    horizon.update(state, drawn.current, !!target)
     stream.updateSigns(camera, gl.xr.isPresenting, progressiveTextures && drawn.current)
-  })
+    // After Pilot sets the pose (-1), before the individual street models
+    // use the projection to cull or admit their detail (0).
+  }, -0.5)
   return (
     <>
       <primitive object={stream.root} />
       <GrandArcade />
+      <primitive object={horizon.layer} />
       <Model terrain paint={ground} prepared={preparedGround} />
       {packs.map((pack) => (
         <FetchDetail key={pack.key} pack={pack} />
@@ -279,9 +291,19 @@ export function Neighbourhood({ sample, preparedGround }: NeighbourhoodProps = {
       {memorialModels.map(({ id, view: [x, z], paint }) =>
         Math.hypot(x - at.x, z - at.z) < 158 ? <Model terrain key={id} paint={paint} /> : null
       )}
-      <Model paint={kings} />
-      <ChapelPhoto />
-      <MarketPhoto />
+      <group ref={horizon.west}>
+        <Model landmark paint={kings} />
+        <ChapelPhoto />
+        <Suspense fallback={null}>
+          <ParadePhoto />
+        </Suspense>
+        <CorpusClock />
+      </group>
+      <group ref={horizon.east}>
+        <MarketPhoto />
+        <Model landmark paint={stMary} />
+        <Model paint={stalls} />
+      </group>
       {layer('sidneyCollege', <SidneyCollege />)}
       {layer('northSidney', <NorthSidney />)}
       {layer(
@@ -291,13 +313,7 @@ export function Neighbourhood({ sample, preparedGround }: NeighbourhoodProps = {
       {layer('benet', <BenetStreet />)}
       {layer('trinity', <TrinityPhoto />)}
       {layer('queens', <QueensPhoto />)}
-      <Suspense fallback={null}>
-        <ParadePhoto />
-      </Suspense>
       {layer('oldCavendish', <OldCavendish />)}
-      <CorpusClock />
-      <Model paint={stMary} />
-      <Model paint={stalls} />
       <Model terrain paint={riverside} />
       {view.wanted.has(xuDistrict) && <XuMemorial />}
       {layer('millLane', <MillLane />)}
@@ -306,6 +322,7 @@ export function Neighbourhood({ sample, preparedGround }: NeighbourhoodProps = {
       <GroundShadows />
       <Trees />
       <People />
+      <Pembroke model={horizon.pembroke} />
     </>
   )
 }
