@@ -5,6 +5,8 @@ import { marketStalls, rizzImpactMs, type Pose } from '@camwalk/shared'
 import { streetSound, type Listening } from '../../client/src/audio/streetSound'
 import { durations, sampleRate, synthesise } from '../../client/src/audio/synthesis'
 import { gameVolume, voiceVolume } from '../../client/src/audio/volume'
+import { arcadeFloor, arcadePoint, doorPoint, hallPoint } from '../../client/src/three/arcadePlan'
+import { reportArcadeDoor } from '../../client/src/three/grandArcade/sound'
 import { saxCorner } from '../../client/src/three/life/saxCorner'
 import { reportStreetSound } from '../../client/src/three/life/sources'
 
@@ -50,9 +52,11 @@ class Source extends Output {
   loop = false
   buffer?: { file: string; frames?: number }
   when = 0
+  duration?: number
   end?: number
-  start(when: number) {
+  start(when: number, _offset?: number, duration?: number) {
     this.when = when
+    this.duration = duration
   }
   stop(end: number) {
     this.end = end
@@ -148,8 +152,85 @@ async function setup(t: TestContext, start: Pose) {
   await settle()
   const bed = (hz: number) =>
     clips.find((s) => s.loop && s.next && 'frequency' in s.next && (s.next.frequency as Param).value === hz)!
-  return { clips, move, ctx, page, jump, stop, weather, orders, bed }
+  return { clips, move, ctx, page, jump, stop, weather, orders, bed, ear }
 }
+
+const lobby = { ...pose(...arcadePoint(0, -2)), y: arcadeFloor }
+const hall = { ...pose(...hallPoint(0, 16)), y: arcadeFloor }
+
+test('Grand Arcade shelters the listener gradually and releases the street mix on exit', async (t) => {
+  const { bed, ear, move, weather, stop } = await setup(t, lobby)
+  weather.rain = true
+  const rain = bed(3600)
+  const road = bed(159)
+  const air = bed(245)
+  const vehicle = () => reportStreetSound('car', lobby.x, lobby.z, 8)
+  vehicle()
+  move(0.08)
+  const wet = rain.gain.value
+  const traffic = road.gain.value
+  ear.current = { ...pose(...doorPoint), y: arcadeFloor }
+  move(0.16)
+  assert.ok(rain.gain.value > 0.4 * wet && rain.gain.value < 0.65 * wet)
+  assert.equal(rain.gain.time, 0.26)
+  move(0.24, hall)
+  vehicle()
+  move(0.32)
+  assert.ok(rain.gain.value < 0.1 * wet)
+  assert.ok(road.gain.value > 0 && road.gain.value < 0.1 * traffic)
+  assert.equal(rain.gain.time, 0.09)
+  assert.ok(air.gain.value > 0)
+  move(1, lobby)
+  vehicle()
+  move(1.08)
+  assert.ok(rain.gain.value > 0.9 * wet && road.gain.value === traffic)
+  move(2, { ...pose(...hallPoint(8, 16)), y: arcadeFloor })
+  assert.ok(rain.gain.value > 0.9 * wet, 'Outside the arcade walls')
+  stop()
+})
+
+test('Grand Arcade doors follow the threshold, cancel on reversal and respect mute', async (t) => {
+  const { clips, ctx, ear, move, page, stop } = await setup(t, lobby)
+  t.after(() => gameVolume.set(100))
+  const before = clips.length
+  const stroke = 0.6
+  reportArcadeDoor(true, stroke)
+  const open = clips.at(-1)!
+  assert.equal(clips.length, before + 1)
+  assert.equal(open.duration, stroke)
+  assert.ok(open.pan.value < 0)
+  ear.current = { ...lobby, yaw: Math.PI }
+  move(0.08)
+  assert.ok(open.pan.target.value > 0)
+  move(1)
+  reportArcadeDoor(false, stroke)
+  const close = clips.at(-1)!
+  assert.equal(close.buffer, open.buffer)
+  assert.ok(close.duration! > open.duration, 'Only the closing stroke plays the catch')
+  move(1.2)
+  reportArcadeDoor(true, 0.2)
+  const reversal = clips.at(-1)!
+  assert.equal(close.gain.value, 0)
+  assert.ok(close.end! < 1.25)
+  assert.equal(reversal.duration, 0.2)
+  move(1.25, dock)
+  assert.equal(reversal.gain.value, 0)
+  const count = clips.length
+  reportArcadeDoor(false, stroke)
+  ear.current = hall
+  page.hidden = true
+  reportArcadeDoor(true, stroke)
+  page.hidden = false
+  ctx.state = 'suspended'
+  reportArcadeDoor(true, stroke)
+  ctx.state = 'running'
+  gameVolume.set(0)
+  reportArcadeDoor(true, stroke)
+  gameVolume.set(100)
+  stop()
+  reportArcadeDoor(true, stroke)
+  assert.equal(clips.length, count)
+})
 
 test('Game and voice levels stay independent of each other and the street mix', async (t) => {
   const { ctx, move, weather, stop } = await setup(t, dock)
