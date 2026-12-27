@@ -85,6 +85,22 @@ test('Grand Arcade doors hold for a second walker and the actual camera, then re
   )
 })
 
+test('Grand Arcade doors close with one cue after an exact hold interval', () => {
+  const strokes: number[] = []
+  const advance = doorMotion((opening, seconds) => {
+    assert.equal(opening, false)
+    strokes.push(seconds)
+  })
+  const scene = { night: false, rain: false }
+  const open = Math.PI / 2
+  assert.equal(advance(0.016, at(0), scene), open)
+  assert.equal(advance(1.1, at(8), scene), open)
+  assert.deepEqual(strokes, [])
+  assert.ok(advance(0.016, at(8), scene) < open)
+  assert.equal(advance(0.6, at(8), scene), 0)
+  assert.deepEqual(strokes, [0.6])
+})
+
 test('Grand Arcade guidance requires a clear approach and yields to a change of intent', () => {
   const { step, cancel } = arcadeCrossing()
   const move = (p: ReturnType<typeof at>, f: number, strafe = 0) =>

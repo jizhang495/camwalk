@@ -1567,26 +1567,30 @@ test('Grand Arcade guidance finishes all three door crossings on foot after key 
 
   // A slow diagonal from the inner mat has to travel farther than the
   // projected distance to the glass. It must finish beyond the guard.
-  const { p } = land(arcadePoint(-0.25, -lobbyDepth - 3.59))
-  const crossing = arcadeCrossing()
-  const yaw = arcadeYaw + Math.PI - Math.PI / 6
-  for (let tick = 0; tick < 480; tick++) {
-    const forward = tick === 0 ? 1 : 0
-    const step = crossing.step(
-      p,
-      -forward * Math.sin(yaw),
-      -forward * Math.cos(yaw),
-      forward,
-      1,
-      world.timestep
-    )
-    if (!step) break
-    assert.ok(Math.hypot(step.x, step.z) <= 1.00001)
-    motor.move(player, capsule, p, step.x, step.z, false)
-    world.step()
+  // Check both release and a thumbstick easing back towards neutral.
+  for (const stick of [0, 0.16]) {
+    const { p } = land(arcadePoint(-0.25, -lobbyDepth - 3.59))
+    const crossing = arcadeCrossing()
+    const yaw = arcadeYaw + Math.PI - Math.PI / 6
+    for (let tick = 0; tick < 480; tick++) {
+      const forward = tick === 0 ? 1 : stick
+      const step = crossing.step(
+        p,
+        -forward * Math.sin(yaw),
+        -forward * Math.cos(yaw),
+        forward,
+        1,
+        world.timestep
+      )
+      if (!step) break
+      assert.ok(Math.hypot(step.x, step.z) <= 1.00001)
+      motor.move(player, capsule, p, step.x, step.z, false)
+      world.step()
+    }
+    const [u, v] = doorLocal(p.x, p.z)
+    assert.ok(u < -doorHalf - doorGuard.width - radius && v > doorGuard.depth + radius, 'Delayed at a guard')
+    assert.ok(Math.abs(v - 2.22) < 0.02, 'Handed back too soon at ' + v)
   }
-  const [u, v] = doorLocal(p.x, p.z)
-  assert.ok(u < -doorHalf - doorGuard.width - radius && v > doorGuard.depth + radius, 'Delayed at a guard')
 })
 
 test('The player can stand on and take a step from every fixed street survey viewpoint', () => {

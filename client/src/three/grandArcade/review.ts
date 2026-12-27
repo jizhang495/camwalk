@@ -11,4 +11,5 @@ export const arcadeViews = [
   { name: 'arcade-bridges', pos: hallPoint(-0.6, 48.7), view: hallPoint(0.12, 65), pitch: 0.316 },
   { name: 'arcade-turn', pos: hallPoint(0, 61.5), view: hallPoint(0.25, 24), pitch: 0.2 },
   { name: 'arcade-exit', pos: hallPoint(-2.34, 23.9), view: hallPoint(-0.67, 18.14), pitch: 0.194, zoom: 1.1 },
+  { name: 'arcade-glass', pos: hallPoint(-0.71, 12.45), view: arcadePoint(0, -1), pitch: 0.04 },
 ]
