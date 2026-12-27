@@ -37,6 +37,7 @@ import {
 } from '@react-three/rapier'
 import { axisHeight, halfHeight, radius, pedestrian, standingEyeHeight } from './motor'
 import { followRoute, safeLanding, type Travel } from './navigation'
+import { arcadeCrossing } from './grandArcade/crossing'
 import { blinkAim, castTarget, groundWalk, type GroundWalk } from './groundWalk'
 import type { BlinkEffect } from './BlinkEffects'
 import { besideLeader, companionLanding } from './companions'
@@ -143,6 +144,7 @@ export function Pilot(props: PilotProps) {
   current.current = props
   const keys = useRef(new Set<string>())
   const [gamepad] = useState(gamepadControls)
+  const [arcade] = useState(arcadeCrossing)
   const gamepadUnavailable = useRef(false)
   // A tap can start and end between physics steps. Consume its press once,
   // independently of whether the control is still held on the next step.
@@ -391,6 +393,7 @@ export function Pilot(props: PilotProps) {
       if (jumpPointer.current === e.pointerId) jumpPointer.current = undefined
     }
     function reset() {
+      arcade.cancel()
       keys.current.clear()
       clearCursor()
       input.blink = undefined
@@ -710,6 +713,7 @@ export function Pilot(props: PilotProps) {
     // Keep gravity and camera controls live. A new walk command can
     // start at impact, without waiting for the recovery animation.
     if (casting.current.length && !p.punt && !p.seated) {
+      arcade.cancel()
       kcc.move(player, capsule, p, 0, 0, false, jumpHeld)
       return
     }
@@ -721,6 +725,25 @@ export function Pilot(props: PilotProps) {
     let dx = (s * Math.cos(p.yaw) - f * Math.sin(p.yaw)) * scale
     let dz = (-s * Math.sin(p.yaw) - f * Math.cos(p.yaw)) * scale
 
+    if (
+      paused ||
+      travel ||
+      p.seated ||
+      p.punt ||
+      jump ||
+      k.has('KeyS') ||
+      pad.current.blink ||
+      pad.current.use ||
+      trigger.current
+    )
+      arcade.cancel()
+    else {
+      const step = arcade.step(p, dx, dz, f, speed, world.timestep)
+      if (step) {
+        dx = step.x
+        dz = step.z
+      }
+    }
     if (pad.current.blink) tryBlink(player, p)
     if (!travel) {
       guide.current = undefined

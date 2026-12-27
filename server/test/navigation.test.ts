@@ -33,12 +33,18 @@ import { andrewFronts } from '../../client/src/geo/stAndrews'
 import {
   arcadeFloor,
   arcadePoint,
+  arcadeYaw,
+  doorGuard,
+  doorHalf,
+  doorLocal,
+  doorSide,
   hallPoint,
   hallStart,
   hallStop,
   hallYaw,
   lobbyDepth,
 } from '../../client/src/three/arcadePlan'
+import { arcadeCrossing } from '../../client/src/three/grandArcade/crossing'
 import { hiltonPoint } from '../../client/src/three/hiltonPlan'
 import { xuBench, xuFence, xuZhimo } from '../../client/src/geo/xuZhimo'
 import { addressLabels, physicalPosition, sites } from '../../client/src/geo/mapLabels'
@@ -1519,6 +1525,70 @@ test('Rapier reaches the St Andrew’s Street shops and walks through Grand Arca
   walk([bridge, bend, lobby], 12.8)
   assertGuidedWalk(lobby, start, 5.5, 'Return past the bus stops')
 })
+
+test('Grand Arcade guidance finishes all three door crossings on foot after key release', () => {
+  function cross(u: number, entering: boolean, speed: number) {
+    const start = entering ? 4.4 : -3.5
+    const release = entering ? 2.3 : -1.75
+    const stop = entering ? -1.32 : 2.22
+    const label = [entering ? 'Entering' : 'Leaving', u, speed].join(' ')
+    const { p, snapped } = land(arcadePoint(u, start - lobbyDepth))
+    assert.ok(!snapped, label)
+    p.yaw = entering ? arcadeYaw : arcadeYaw + Math.PI
+    const crossing = arcadeCrossing()
+    let forward = 1,
+      elapsed = 0
+    for (let tick = 0; ; tick++) {
+      assert.ok(tick < 120, 'Did not stop ' + label)
+      const [, v] = doorLocal(p.x, p.z)
+      if (entering ? v <= release : v >= release) forward = 0
+      const dx = -forward * speed * Math.sin(p.yaw)
+      const dz = -forward * speed * Math.cos(p.yaw)
+      const step = crossing.step(p, dx, dz, forward, speed, world.timestep)
+      if (!step) break
+      elapsed += world.timestep
+      const y = p.y
+      motor.move(player, capsule, p, step.x, step.z, false)
+      world.step()
+      assert.ok(streetClear(p.x, p.z, radius), 'Clipped a door guard ' + label)
+      assert.ok(Math.abs(p.y - y) < 0.03 && Math.abs(p.y - walkHeight(p.x, p.z)) < 0.035, label)
+    }
+    const [x, v] = doorLocal(p.x, p.z)
+    assert.ok(Math.abs(x - u) < 0.05 && Math.abs(v - stop) < 0.04, label + ' stopped at ' + [x, v])
+    assert.equal(forward, 0)
+    assert.ok(elapsed >= 1 && elapsed <= 1.55, label + ' took ' + elapsed + ' s')
+  }
+  const outer = (doorHalf + doorGuard.width + doorSide) / 2
+  for (const u of [-outer, 0, outer])
+    for (const speed of [4, 12.8]) {
+      cross(u, true, speed)
+      cross(u, false, speed)
+    }
+
+  // A slow diagonal from the inner mat has to travel farther than the
+  // projected distance to the glass. It must finish beyond the guard.
+  const { p } = land(arcadePoint(-0.25, -lobbyDepth - 3.59))
+  const crossing = arcadeCrossing()
+  const yaw = arcadeYaw + Math.PI - Math.PI / 6
+  for (let tick = 0; tick < 480; tick++) {
+    const forward = tick === 0 ? 1 : 0
+    const step = crossing.step(
+      p,
+      -forward * Math.sin(yaw),
+      -forward * Math.cos(yaw),
+      forward,
+      1,
+      world.timestep
+    )
+    if (!step) break
+    assert.ok(Math.hypot(step.x, step.z) <= 1.00001)
+    motor.move(player, capsule, p, step.x, step.z, false)
+    world.step()
+  }
+  const [u, v] = doorLocal(p.x, p.z)
+  assert.ok(u < -doorHalf - doorGuard.width - radius && v > doorGuard.depth + radius, 'Delayed at a guard')
+})
+
 test('The player can stand on and take a step from every fixed street survey viewpoint', () => {
   const blocked: string[] = []
   assert.equal(sample.length, 100)
